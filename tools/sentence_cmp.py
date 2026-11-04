@@ -1,3 +1,7 @@
+# /// script
+# requires-python = ">=3.9"
+# dependencies = ["phonemizer", "espeakng-loader", "wordfreq"]
+# ///
 """Sentence-level comparison of polyg2p and espeak-ng on a sentence corpus.
 
 Runs both on whole sentences (so context rules, elision and assimilation count),

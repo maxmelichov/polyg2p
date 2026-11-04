@@ -36,19 +36,21 @@ g2p("Всё хорошо, дверь закрыта.", "ru")
 
 ## Install
 
-polyg2p is not on PyPI yet. Build the wheel from this repository. It bundles
-the English and Russian data, so `Phonemizer()` works with no
-arguments.
+Install straight from GitHub. You need a Rust toolchain
+([rustup](https://rustup.rs)); uv builds the extension on install.
 
 ```console
-python tools/build_data.py --out data-out        # English lexicon from sources/cmudict.dict
-python tools/bundle_wheel_data.py                # copy the Apache/BSD data into the wheel
-cd bindings/python && maturin build --release -o ../../dist
-pip install ../../dist/polyg2p-*.whl
+uv pip install "git+https://github.com/maxmelichov/polyg2p#subdirectory=bindings/python"
 ```
 
-The Russian dictionaries come from separate builds; see
-[Data files](#data-files).
+Or add it to a uv project:
+
+```console
+uv add "polyg2p @ git+https://github.com/maxmelichov/polyg2p#subdirectory=bindings/python"
+```
+
+The English and Russian data are committed with the package, so
+`Phonemizer()` works with no arguments.
 
 ## Usage
 
@@ -204,13 +206,15 @@ Raw text can go straight in:
 Rebuild from the public sources in `sources/`:
 
 ```console
-python tools/build_data.py --out data-out            # English
-python tools/build_data.py --out data-out --ccbysa   # + Italian, German
-python tools/ru_build_lex.py /path/to/Russian-G2P/ru_lexicon data-out
-python tools/train_g2p.py build-data/en_train.tsv models/en_small --epochs 24 --d 96 --ff 256 --layers 2
+uv run tools/build_data.py --out data-out            # English
+uv run tools/build_data.py --out data-out --ccbysa   # + Italian, German
+uv run tools/ru_build_lex.py /path/to/Russian-G2P/ru_lexicon data-out
+uv run tools/train_g2p.py build-data/en_train.tsv models/en_small --epochs 24 --d 96 --ff 256 --layers 2
+uv run tools/bundle_wheel_data.py                    # refresh the data shipped in the package
 ```
 
-The build is deterministic and reproduces the lexicons byte for byte.
+The build is deterministic and reproduces the lexicons byte for byte. Scripts
+that need packages declare them inline, so `uv run` installs them.
 
 ## Licensing
 
@@ -244,6 +248,13 @@ are development tools, not part of the package.
 
 ## Development
 
+Build and install a local checkout:
+
+```console
+uv venv && uv pip install ./bindings/python
+cargo test
+```
+
 ```
 src/              Rust core: one file per language, lexicon store, transformer, numbers, normalization
 bindings/python/  pyo3 extension and the Python router
@@ -253,5 +264,5 @@ docs/             benchmarks, Russian, adding a language
 ```
 
 To add a language, follow [docs/adding-a-language.md](docs/adding-a-language.md).
-Measure every change with `tools/eval_acc.py`, on the frequent list and with
-`--all`, before keeping it.
+Measure every change with `uv run tools/eval_acc.py`, on the frequent list and
+with `--all`, before keeping it.

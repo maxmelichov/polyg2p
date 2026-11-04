@@ -13,9 +13,9 @@ not notation such as `ɾ` versus `t` or a tie bar. The collapse rules for each
 language are in `tools/collapse_<lang>.py` and `tools/eval_acc.py`.
 
 ```console
-python tools/eval_acc.py de --data data-out            # 20k most frequent words, frequency-weighted
-python tools/eval_acc.py de --data data-out --all      # every gold word, uniform weights
-python tools/eval_acc.py de --data data-out --show 40  # list the misses
+uv run tools/eval_acc.py de --data data-out            # 20k most frequent words, frequency-weighted
+uv run tools/eval_acc.py de --data data-out --all      # every gold word, uniform weights
+uv run tools/eval_acc.py de --data data-out --show 40  # list the misses
 ```
 
 ## Frequent words
@@ -105,8 +105,8 @@ two columns count only the words it can. Measured on commit 4269d83; later
 fixes reduced the right-hand column further on 200k-sentence samples.
 
 ```console
-python tools/sentence_cmp.py de tatoeba/deu.tsv --data data-out
-SHOW_ESP=40 python tools/sentence_cmp.py de tatoeba/deu.tsv 200000 --data data-out   # list where espeak wins
+uv run tools/sentence_cmp.py de tatoeba/deu.tsv --data data-out
+SHOW_ESP=40 uv run tools/sentence_cmp.py de tatoeba/deu.tsv 200000 --data data-out   # list where espeak wins
 ```
 
 | Language | sentences | words | words that differ | polyg2p right, espeak wrong | espeak right, polyg2p wrong |

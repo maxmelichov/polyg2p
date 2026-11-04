@@ -1,3 +1,7 @@
+# /// script
+# requires-python = ">=3.9"
+# dependencies = ["torch"]
+# ///
 """Tiny char-level transformer G2P (word -> phoneme string), trained on CPU.
 
 Architecture is deliberately plain so the Rust inference (polyg2p/src/nn.rs) can

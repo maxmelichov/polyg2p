@@ -120,6 +120,6 @@ POLYG2P_DATA=<dir with en.lex and en.g2p> cargo test --test en_accent -- --inclu
 
 ```
 cargo build --release --bin en_accent
-python tools/en_gb_build.py britfone.main.3.0.1.csv wikipron_eng_latn_uk_broad.tsv --data <dir with en.lex>
+uv run tools/en_gb_build.py britfone.main.3.0.1.csv wikipron_eng_latn_uk_broad.tsv --data <dir with en.lex>
 cargo build --release
 ```

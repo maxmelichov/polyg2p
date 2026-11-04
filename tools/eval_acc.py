@@ -1,3 +1,7 @@
+# /// script
+# requires-python = ">=3.9"
+# dependencies = ["phonemizer", "espeakng-loader", "wordfreq"]
+# ///
 """Word accuracy of polyg2p vs espeak-ng against Wiktionary (WikiPron) pronunciations.
 
 Both systems' outputs and the gold variants are collapsed to a shared broad phone

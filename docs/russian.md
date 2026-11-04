@@ -84,7 +84,7 @@ The stress dictionaries (`ru_*.lex`) are built from RUAccent's dictionaries,
 Apache-2.0:
 
 ```console
-python tools/ru_build_lex.py /path/to/Russian-G2P/ru_lexicon data-out
+uv run tools/ru_build_lex.py /path/to/Russian-G2P/ru_lexicon data-out
 ```
 
 Without them, stress falls back to suffix rules and is often wrong. The
