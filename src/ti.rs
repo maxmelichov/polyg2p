@@ -104,9 +104,11 @@ fn sonority(c: &str) -> u8 {
 }
 
 /// May the word end in the cluster `c1 c2` by sonority alone (as in `am.rs`)? A guttural does not open one.
-/// `n m` do not close one: they are the suffixes `-ን -ም`.
+/// `n m ʃ x` do not close one (the suffixes `-ን -ም -ሽ -ኽ`), and neither do the other consonants the Wiktionary
+/// pronunciations and romanizations write with `ɨ` before them at the end of a word (`ሓርሽ ħarɨʃ`, `ድንች dɨnɨtʃ`,
+/// `መፍትሕ mɐftɨħ`, `ብርጭቕ bɨrtʃʼɨxʼ`, `በግዕ bɐɡɨʕ`, `ቅንፍዝ kʼɨnɨfz`, `ብርግጽ bɨrɡɨsʼ`): `ʃ tʃ ħ ʕ ʔ xʼ sʼ z`.
 fn coda_ok(c1: &str, c2: &str) -> bool {
-    if matches!(c2, "n" | "m") || c1 == c2 || matches!(c1, "h" | "ħ" | "ʕ" | "ʔ") {
+    if matches!(c2, "n" | "m" | "x" | "ʃ" | "tʃ" | "ħ" | "ʕ" | "ʔ" | "xʼ" | "sʼ" | "z") || c1 == c2 || matches!(c1, "h" | "ħ" | "ʕ" | "ʔ") {
         return false;
     }
     if matches!((c1, c2), ("t", "ʃ") | ("d", "ʒ") | ("d", "z") | ("t", "s")) {
@@ -121,7 +123,7 @@ pub fn word(lw: &str) -> String {
     let letters: Vec<char> = lw.chars().filter(|&c| fidel(c).is_some()).collect();
     let seg: Vec<(&str, bool, &str)> = letters.iter().filter_map(|&c| fidel(c)).collect();
     let n = seg.len();
-    let bare = |i: usize| seg[i].0 != "ʔ" && seg[i].2.is_empty();
+    let bare = |i: usize| seg[i].2.is_empty();
     let (k0, mut ph) = stem(&letters);
     // consonants since the last vowel
     let mut coda = u8::from(ph.last().is_some_and(|p| !is_vowel(p)));
@@ -130,15 +132,11 @@ pub fn word(lw: &str) -> String {
     for i in k0..n {
         let (c, lab, v) = seg[i];
         let last = i + 1 == n;
-        if c == "ʔ" && !lab {
-            // vowel carrier (sixth order እ = ɨ); the stop is written word-initially too
-            if coda == 0 {
-                ph.push("ʔ");
-            }
-            // ረቡዕ rɐbuʔ: no ɨ after a word-final carrier that follows a vowel
-            if !(last && v.is_empty() && !ph.is_empty() && coda == 0) {
-                ph.push(if v.is_empty() { "ɨ" } else { v });
-            }
+        if c == "ʔ" && !lab && !v.is_empty() {
+            // vowel carrier with a vowel (አ ኡ ኢ ኣ ኤ ኦ): the stop is written word-initially, after a vowel and after a
+            // consonant (መልኣኽ mɐlʔax, ሰብኣ sɐbʔa); the sixth-order እ is a bare ʔ like any other bare consonant
+            ph.push("ʔ");
+            ph.push(v);
             coda = 0;
         } else if !v.is_empty() {
             ph.push(c);
@@ -155,10 +153,11 @@ pub fn word(lw: &str) -> String {
         } else if !last
             && ((i + 3 == n && fin)
                 || (seg[i + 1].0 == "ɲ" && !seg[i + 1].1 && !seg[i + 1].2.is_empty())
+                || (seg[i + 1].0 == "x" && !seg[i + 1].1)
                 || matches!((c, seg[i + 1].0), ("t", "ʃ") | ("d", "ʒ") | ("d", "z")))
         {
             // after a vowel, but it still opens a syllable: the final cluster comes first (ስምንት sɨmɨnt),
-            // ɲ is long before a vowel (ማንኛው manɨɲaw), t + ʃ must not read as the affricate (ቤትሻ betɨʃa)
+            // ɲ is long before a vowel (ማንኛው manɨɲaw) and x takes the vowel before it (ንስኻ nɨsɨxa), t + ʃ must not read as the affricate (ቤትሻ betɨʃa)
             ph.push(c);
             ph.push("ɨ");
             coda = 0;
