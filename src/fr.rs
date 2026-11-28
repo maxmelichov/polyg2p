@@ -2070,7 +2070,13 @@ pub fn join(outs: &mut [Out]) {
                 outs[k].ph = re(if next_cons { "yi" } else { "yit" }, stressed);
                 continue;
             }
-            "neuf" if src == last => continue,
+            // fixed lexical sandhi (always applies, like six/dix): neuf takes /v/ before these words
+            "neuf" if src == last => {
+                if matches!(next_src.as_str(), "ans" | "heures" | "autres" | "hommes") {
+                    outs[k].ph = re("nœv", stressed);
+                }
+                continue;
+            }
             "plus" if src == last => {
                 if next_vowel {
                     outs[k].ph = re("plyz", stressed);
