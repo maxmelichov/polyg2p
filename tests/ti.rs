@@ -72,7 +72,7 @@ fn output_symbols() {
 }
 
 /// Regression guard on the Wiktionary dev set (tests/ti_kaikki_dev.tsv: word, gold phones, source): the gold
-/// is read without length. 90.7% of the words matched when this was written; the locked test is not read here.
+/// is read without length. 95.2% of the words matched when this was written; the locked test is not read here.
 #[test]
 fn wiktionary_dev_word_accuracy() {
     let g = G2p::new(None);
@@ -81,7 +81,7 @@ fn wiktionary_dev_word_accuracy() {
         .iter()
         .filter(|r| g.phonemize(&r[0], Lang::Ti) == r[1].replace("tʃ", "ʧ").replace("dʒ", "ʤ"))
         .count();
-    assert!(ok * 100 >= gold.len() * 90, "{ok} of {} dev words match", gold.len());
+    assert!(ok * 100 >= gold.len() * 94, "{ok} of {} dev words match", gold.len());
 }
 
 #[test]
