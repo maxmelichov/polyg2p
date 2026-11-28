@@ -98,7 +98,7 @@ fn fr_word_initial_tient() {
 #[test]
 fn every_language_never_panics() {
     let mut failed = Vec::new();
-    for l in ["en", "es", "es-la", "it", "de", "ru", "he", "fr", "pt", "pl", "uk", "tr", "nl", "cs", "el", "ro", "hu", "fi", "sv", "id", "ca", "ar", "am", "bg", "da", "et", "hr", "lt", "lv", "sk", "sl", "en-gb", "en-au", "en-in"] {
+    for l in ["en", "es", "es-la", "it", "de", "ru", "he", "fr", "pt", "pl", "uk", "tr", "nl", "cs", "el", "ro", "hu", "fi", "sv", "id", "ca", "ar", "am", "ti", "bg", "da", "et", "hr", "lt", "lv", "sk", "sl", "en-gb", "en-au", "en-in"] {
         let Some(lang) = Lang::parse(l) else { continue };
         if !lang.implemented() || (l == "he" && polyg2p::data_dir().is_none()) {
             continue;

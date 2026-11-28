@@ -39,6 +39,7 @@ pub mod id;
 pub mod ca;
 pub mod ar;
 pub mod am;
+pub mod ti;
 pub mod bg;
 pub mod da;
 pub mod et;
@@ -90,6 +91,8 @@ pub enum Lang {
     Lv,
     Sk,
     Sl,
+    /// Tigrinya (Ge'ez script)
+    Ti,
     /// Latin American Spanish (espeak's es-419): seseo, yeísmo
     EsLa,
     /// English accents: the American engine plus `en_accent` (Southern British,
@@ -144,6 +147,7 @@ impl Lang {
             "lv" | "lav" => Some(Lang::Lv),
             "sk" | "slk" => Some(Lang::Sk),
             "sl" | "slv" => Some(Lang::Sl),
+            "ti" | "tir" | "ti-er" | "ti_er" | "ti-et" | "ti_et" => Some(Lang::Ti),
             _ => None,
         }
     }
@@ -175,7 +179,7 @@ impl Lang {
         })
     }
 
-    pub const ALL: &[Lang] = &[Lang::En, Lang::EnGb, Lang::EnAu, Lang::EnNz, Lang::EnIn, Lang::EnSc, Lang::EnIe, Lang::EnCa, Lang::Es, Lang::EsLa, Lang::It, Lang::De, Lang::Ru, Lang::He, Lang::Fr, Lang::Pt, Lang::Pl, Lang::Uk, Lang::Tr, Lang::Nl, Lang::Cs, Lang::El, Lang::Ro, Lang::Hu, Lang::Fi, Lang::Sv, Lang::Id, Lang::Ca, Lang::Ar, Lang::Am, Lang::Bg, Lang::Da, Lang::Et, Lang::Hr, Lang::Lt, Lang::Lv, Lang::Sk, Lang::Sl];
+    pub const ALL: &[Lang] = &[Lang::En, Lang::EnGb, Lang::EnAu, Lang::EnNz, Lang::EnIn, Lang::EnSc, Lang::EnIe, Lang::EnCa, Lang::Es, Lang::EsLa, Lang::It, Lang::De, Lang::Ru, Lang::He, Lang::Fr, Lang::Pt, Lang::Pl, Lang::Uk, Lang::Tr, Lang::Nl, Lang::Cs, Lang::El, Lang::Ro, Lang::Hu, Lang::Fi, Lang::Sv, Lang::Id, Lang::Ca, Lang::Ar, Lang::Am, Lang::Bg, Lang::Da, Lang::Et, Lang::Hr, Lang::Lt, Lang::Lv, Lang::Sk, Lang::Sl, Lang::Ti];
 
     pub fn code(self) -> &'static str {
         match self {
@@ -217,6 +221,7 @@ impl Lang {
             Lang::Lv => "lv",
             Lang::Sk => "sk",
             Lang::Sl => "sl",
+            Lang::Ti => "ti",
         }
     }
 
@@ -250,6 +255,7 @@ impl Lang {
             Lang::Lv => lv::IMPLEMENTED,
             Lang::Sk => sk::IMPLEMENTED,
             Lang::Sl => sl::IMPLEMENTED,
+            Lang::Ti => ti::IMPLEMENTED,
         }
     }
 }
@@ -395,9 +401,9 @@ impl G2p {
             rest = &rest[a + len + 1..];
             // punctuation glued to the tag stays with it: "[laughter]."
             // (Ethiopic marks included: "[laughs]።")
-            let glued: String = rest.chars().take_while(|&c| text::KEPT_PUNCT.contains(&c) || lang == Lang::Am && am::is_mark(c)).collect();
+            let glued: String = rest.chars().take_while(|&c| text::KEPT_PUNCT.contains(&c) || matches!(lang, Lang::Am | Lang::Ti) && am::is_mark(c)).collect();
             rest = &rest[glued.len()..];
-            let punct = if lang == Lang::Am { am::tag_marks(&glued) } else { glued };
+            let punct = if matches!(lang, Lang::Am | Lang::Ti) { am::tag_marks(&glued) } else { glued };
             parts.push(format!("{tag}{punct}"));
         }
         if !found {
@@ -491,6 +497,7 @@ impl G2p {
             Lang::Lv => lv::join(&mut outs),
             Lang::Sk => sk::join(&mut outs),
             Lang::Sl => sl::join(&mut outs),
+            Lang::Ti => ti::join(&mut outs),
         }
         outs
     }
@@ -512,6 +519,9 @@ impl G2p {
         let mapped;
         let text = if lang == Lang::Am {
             mapped = am::marks(text);
+            mapped.as_str()
+        } else if lang == Lang::Ti {
+            mapped = ti::marks(text);
             mapped.as_str()
         } else {
             text
@@ -795,6 +805,7 @@ impl G2p {
             Lang::Lv => lv::word(&lw),
             Lang::Sk => sk::word(&lw),
             Lang::Sl => sl::word(&lw),
+            Lang::Ti => ti::word(&lw),
         };
         outs.push(Out { ph, punct: String::new(), pause_after: false, src: lw, cap: w.chars().next().is_some_and(char::is_uppercase) });
     }
