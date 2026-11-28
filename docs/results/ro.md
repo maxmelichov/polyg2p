@@ -57,9 +57,8 @@ conjugation verbs (`fˈatʃem`), `-ei` genitives (penult), hiatus `-ie -ia -io
 unstressed (`nˈumər`, `pˈasəɾe`, `sˈɨmbətə`; `ă + final -a` is an infinitive:
 `ɨnvətsˈa`), the `u` of a hiatus `au/ou` is unstressed (`kˈauzə`).
 
-`join`: after the infinitive marker `a`, a word in `-a` or consonant + `-i`
-gets final stress (`a lukrˈa`, `a vorbˈi`); otherwise `lucra` is read as the
-articulated noun (`lˈukra`) and `vorbi` as the plural/2sg (`vˈorbʲʲ`).
+`join`: none. The infinitive reading after the marker `a` (`a lukrˈa`, `a vorbˈi`) was decided by that keyword
+and was removed: `lucra` is read as the articulated noun (`lˈukra`) and `vorbi` as the plural/2sg (`vˈorbʲʲ`).
 
 ## Notation (espeak `ro` conventions, verified on the 8k most frequent words)
 

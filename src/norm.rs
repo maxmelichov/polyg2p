@@ -120,7 +120,8 @@ pub fn is_month(lang: Lang, w: &str) -> bool {
     (1..=12).any(|m| month_name(lang, m).is_some_and(|n| n.eq_ignore_ascii_case(w) || n.to_lowercase() == w))
 }
 
-/// German ordinal number word: dritte / dritten (after am, vom, zum, seit, bis …).
+/// German ordinal number word: dritte / dritten. A date takes the dative / accusative -n (am, vom, zum, den):
+/// no preceding-word list decides it, the -n form is the only one a date is read with.
 pub fn de_ordinal(n: u128, dative: bool) -> String {
     let base = match n {
         1 => "erste".to_string(),
@@ -135,13 +136,7 @@ pub fn de_ordinal(n: u128, dative: bool) -> String {
     if dative { format!("{base}n") } else { base }
 }
 
-/// Words after which a German date ordinal takes the dative/accusative -n.
-pub fn de_dative(prev: &str) -> bool {
-    matches!(prev, "am" | "vom" | "zum" | "seit" | "bis" | "ab" | "dem" | "den" | "des" | "nach" | "vor" | "im" | "bis zum")
-}
-
-/// `12/03/2021` (en: month/day/year, others day/month/year) and `3.10.2021`.
-pub fn date(tok: &str, lang: Lang, prev: &str) -> Option<Vec<String>> {
+pub fn date(tok: &str, lang: Lang, _prev: &str) -> Option<Vec<String>> {
     let parts: Vec<&str> = tok.split(['/', '.', '-']).collect();
     if parts.len() != 3 || !parts.iter().all(|p| !p.is_empty() && p.chars().all(|c| c.is_ascii_digit())) {
         return None;
@@ -174,7 +169,7 @@ pub fn date(tok: &str, lang: Lang, prev: &str) -> Option<Vec<String>> {
             year(&mut out);
         }
         Lang::De => {
-            out.push(de_ordinal(day as u128, de_dative(prev) || prev.is_empty()));
+            out.push(de_ordinal(day as u128, true));
             out.push(mon.to_string());
             year(&mut out);
         }

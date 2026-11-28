@@ -568,14 +568,12 @@ pub fn join(outs: &mut [Out]) {
         "egy", "kettő", "három", "négy", "öt", "hat", "hét", "nyolc", "kilenc", "tíz", "húsz", "harminc", "negyven",
         "ötven", "hatvan", "hetven", "nyolcvan", "kilencven", "száz", "ezer", "millió", "milliárd", "nulla",
     ];
-    // the articles a/az and the indefinite egy are proclitic: no stress of their own before their noun phrase
-    // (Siptár & Törkenczy, The Phonology of Hungarian: the article is a clitic; en.wiktionary az/egy list only the
-    // isolated, stressed form). Standing alone (before punctuation) they keep it.
+    // the articles a/az are proclitic: no stress of their own before their noun phrase (Siptár & Törkenczy, The
+    // Phonology of Hungarian: the article is a clitic; en.wiktionary az/egy list only the isolated, stressed form).
+    // Standing alone (before punctuation) they keep it. `egy` and the demonstrative `az a` are not decided by the next
+    // word any more: `egy` keeps its dictionary stress, `az` is always the article.
     for k in 0..outs.len().saturating_sub(1) {
-        // "az a ház": az before the article a is the demonstrative and keeps its stress
-        let article = (matches!(outs[k].src.as_str(), "a" | "az") && !(outs[k].src == "az" && outs[k + 1].src == "a"))
-            || outs[k].src == "egy" && !NUMBER_ENDS.contains(&outs[k + 1].src.as_str()) && !outs[k + 1].src.starts_with("két");
-        if article && !outs[k].pause_after && !outs[k + 1].ph.is_empty() {
+        if matches!(outs[k].src.as_str(), "a" | "az") && !outs[k].pause_after && !outs[k + 1].ph.is_empty() {
             outs[k].ph = outs[k].ph.replace('ˈ', "");
         }
     }

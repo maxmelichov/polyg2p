@@ -118,7 +118,7 @@ stress in compounds (see below).
   as in espeak's dictionary.
 - **Sentence pass (`join`)**: boundary gemination (*loppukahdennus*) in
   the next word's initial consonant, a stop or not, gets `ː`
-  (`tˈule tːˈænne`, `ˌole hːˈyvæ`). Which word triggers it depends on context, following the
+  (`tˈule tːˈænne`, `ˌole hːˈyvæ`). Which word triggers it depends on context (a documented exception kept until a Finnish context model replaces the cue scan), following the
   Wiktionary appendix on Finnish pronunciation (final gemination: nominals in
   `-e`, allative, first infinitives, connegatives, 2nd-person imperatives,
   adverbs in `-itse/-nne/-sti/-lle`):
@@ -169,10 +169,8 @@ stress in compounds (see below).
   - inflected numerals written with a colon: `5:ssä` -> viidessä, `25:n`,
     `3:lla`, `300:aa`, `7:ään`, `2:ksi`, ordinals `5:s`, `3:nnessa`;
   - ordinals before a lower-case word: `5. luokka`, `12. joulukuuta`,
-    `5. kerroksessa` (agrees in -ssa/-sta/-lla/-lta/-lle/-ksi, and päivänä,
-    kertana, vuonna, and a genitive noun in -an/-än/-en/-in/-on/-ön/-un/-yn:
-    `3. luokan` -> kolmannen luokan, `1.–3. luokan` -> ensimmäisen–kolmannen
-    luokan; illatives, pronouns and adverbs in -n stay nominative); `Olen 25.` and `3.5.` stay cardinal / decimal;
+    `5. kerroksessa` (the nominative: no case is
+    guessed from the noun's ending any more, `5. kerroksessa` -> viides kerroksessa); `Olen 25.` and `3.5.` stay cardinal / decimal;
   - dates `24.12.2023`, `24.12.` (day ordinal, month partitive, year
     cardinal), clock times after `klo`/`kello` (also `Kello on 9.05` and the
     second time of a range, `klo 9.05–10.15`) and `14:30` with a colon
