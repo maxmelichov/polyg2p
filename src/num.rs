@@ -4,7 +4,7 @@
 //! (`ein+und+zwanzig`) so the German module can stress them as one compound.
 
 use crate::Lang;
-use crate::{fr, pt, pl, uk, tr, nl, cs, el, ro, hu, fi, sv, id, ca, ar, am, bg, da, et, hr, lt, lv, sk, sl};
+use crate::{fr, pt, pl, uk, tr, nl, cs, el, ro, hu, fi, sv, id, ca, ar, am, bg, da, et, hr, lt, lv, sk, sl, ti};
 
 /// Parse a digit string with separators into (integer part, fractional digits).
 /// en uses `,` for thousands and `.` for decimals; es/it/de the reverse. A single
@@ -232,6 +232,7 @@ fn expand_plain(tok: &str, lang: Lang, prev: &str, next: &str, out: &mut Vec<Str
             Lang::Lv => lv::DECIMAL,
             Lang::Sk => sk::DECIMAL,
             Lang::Sl => sl::DECIMAL,
+            Lang::Ti => ti::DECIMAL,
         }
         .to_string());
         // English and Amharic read the fraction digit by digit
@@ -309,6 +310,7 @@ pub fn symbol(c: char, lang: Lang) -> Option<&'static str> {
         (Lang::Lv, _) => return lv::symbol(c),
         (Lang::Sk, _) => return sk::symbol(c),
         (Lang::Sl, _) => return sl::symbol(c),
+        (Lang::Ti, _) => return ti::symbol(c),
         _ => return None,
     })
 }
@@ -394,6 +396,7 @@ pub fn cardinal(n: u128, lang: Lang) -> Vec<String> {
         Lang::Lv => lv::cardinal(n),
         Lang::Sk => sk::cardinal(n),
         Lang::Sl => sl::cardinal(n),
+        Lang::Ti => ti::cardinal(n),
     }
 }
 
@@ -724,7 +727,7 @@ mod tests {
     fn long_numbers_do_not_panic() {
         let langs = [
             Lang::En, Lang::EnGb, Lang::Es, Lang::EsLa, Lang::It, Lang::De, Lang::Fr, Lang::Pt, Lang::Pl, Lang::Uk,
-            Lang::Tr, Lang::Nl, Lang::Cs, Lang::El, Lang::Ro, Lang::Hu, Lang::Fi, Lang::Sv, Lang::Id, Lang::Ca, Lang::Ar, Lang::Sk, Lang::Et, Lang::Lv, Lang::Sl,
+            Lang::Tr, Lang::Nl, Lang::Cs, Lang::El, Lang::Ro, Lang::Hu, Lang::Fi, Lang::Sv, Lang::Id, Lang::Ca, Lang::Ar, Lang::Sk, Lang::Et, Lang::Lv, Lang::Da, Lang::Sl,
         ];
         for lang in langs {
             for len in 1..=40usize {

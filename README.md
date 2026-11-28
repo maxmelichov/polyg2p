@@ -110,6 +110,7 @@ adds the optional CC BY-SA lexicons described under [Licensing](#licensing).
 | Estonian | `et` | rules; length and palatalisation not marked in the score | **97.9%** | | 24.1% |
 | Latvian | `lv` | rules; tone not marked | **94.2%** | | 73.9% |
 | Slovenian | `sl` | rules, optional accented-lexicon data pack (draft: stress not met) | **95.9%** | | 88.9% |
+| Danish | `da` | lexicon + char transformer data pack (draft: word accuracy 73.6% vs 75% bar) | 73.6% | | n/a |
 | Hungarian | `hu` | rules | **99.8%** | | 95.2% |
 | Greek | `el` | rules | **99.3%** | | 81.0% |
 | Romanian | `ro` | rules | **98.0%** | | 97.8% |
@@ -120,6 +121,7 @@ adds the optional CC BY-SA lexicons described under [Licensing](#licensing).
 | Russian | `ru` | dictionaries, context model ([details](docs/russian.md)) | **98.9%** | | 62.4% |
 | Hebrew | `he` | sentence-level tagger ([details](docs/hebrew.md)) | | | |
 | Amharic | `am` | rules: Ge'ez script to IPA ([results](docs/results/am.md)) | not measured on this scale; 6.8% phone error on a 478-word Wiktionary gold, gemination set aside | | |
+| Tigrinya | `ti` | rules: Ge'ez script to IPA, Amharic's reading with the Tigrinya rows ([results](docs/results/ti.md)) | not measured on this scale; 2.0% phone error on a locked 415-word Wiktionary test (first version), 0.9% on the dev half after the epenthesis fix, gemination set aside | | |
 | Yiddish | `yi` | routed to [phonikud-yi](https://github.com/maxmelichov/phonikud-yi-blue-tts) | | | |
 
 ¹ Built from Wiktionary, so scoring on Wiktionary is optimistic. On a
@@ -129,7 +131,7 @@ Russian is an exact port of [Russian-G2P](https://github.com/maxmelichov/Russian
 with RUAccent's context models distilled into one 1.5M-parameter model.
 Hebrew is distilled from [RenikudPlus](https://github.com/maxmelichov/RenikudPlus).
 Arabic is scaffolded and waits for a context model like Hebrew's.
-Amharic gemination is not written in the script and is not predicted. An optional word table (below, `docs/results/am.md`) adds the unwritten long consonants for the words it lists.
+Amharic and Tigrinya gemination is not written in the script and is not predicted. An optional word table (below, `docs/results/am.md`) adds the unwritten long consonants for the words it lists.
 
 [docs/benchmarks.md](docs/benchmarks.md) has every table: all gold words,
 8.8 million Tatoeba sentences, unknown English words, memory, and how the
@@ -195,10 +197,11 @@ Raw text can go straight in:
 | `he-int8.g2p` | distilled from RenikudPlus | Apache-2.0 | yes | Hebrew needs it or renikud-onnx |
 | `en_homograph.g2p` | trained on Wikipedia Homograph Data, Tatoeba, WordNet (see `LICENCE_NOTES.txt` beside it) | CC BY-SA text, CC BY, WordNet | no | English heteronyms (read, lead, wind, ...) use context rules; `POLYG2P_EN_HOMOGRAPH=off` ignores the file |
 | `de.lex` | ipa-dict, Wiktionary | CC BY-SA | no | German uses rules |
-| `it.lex`, `nl.lex`, `sv.lex`, `pt.lex` | WikiPron, Wiktionary | CC BY-SA | no | rules only |
+| `it.lex`, `nl.lex`, `sv.lex`, `pt.lex` | WikiPron, Wiktionary (`it.lex` also from the stress-marked IPA in the kaikki.org extract, `tools/it_kaikki.py`) | CC BY-SA | no | rules only |
 | `uk.lex` | Wiktionary stress marks (kaikki.org extract, `tools/uk_kaikki.py`) + WikiPron | CC BY-SA 4.0 / GFDL | no | stress from endings and word starts |
 | `pt-ctx.g2p`, `it-ctx.g2p` | Tatoeba sentences labelled by Stanza models trained on CC BY-SA / CC BY treebanks ([heteronyms](docs/heteronyms.md)) | CC BY-SA chain | no | the word list in `data/hetero_<lang>.tsv` keeps the rules' reading |
 | `am-gem.tsv` | hand-marked Amharic gemination lists and Armbruster verb tables (GFF Data Archive), Wiktionary romanisations, CC BY-SA 4.0; heteronym rows from a CC BY 4.0 lexicon | CC BY-SA 4.0 | no | no length marks (`ː`) in Amharic; words not in the table are unchanged |
+| `am-verbs.tsv` | verb rules (root list and templates) learnt from the Armbruster verb tables (GFF Data Archive), CC BY-SA 4.0 | CC BY-SA 4.0 | no | unwritten long consonants in the forms of listed verb roots, for words `am-gem.tsv` does not list; none without the file |
 
 Rebuild from the public sources in `sources/`:
 
