@@ -90,7 +90,7 @@ fn engine_loads_model_from_data_dir() {
 }
 
 #[test]
-fn a_hebrew_tagger_file_is_not_a_polyphone_model() {
+fn a_tagger_file_is_not_a_polyphone_model() {
     let he = std::fs::read(concat!(env!("CARGO_MANIFEST_DIR"), "/data/ru-ctx.g2p")).unwrap();
     assert!(Polyphone::from_bytes(&he).is_err());
 }

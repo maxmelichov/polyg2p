@@ -25,7 +25,7 @@ g2p("Всё хорошо, дверь закрыта.", "ru")
   Italian goes from 87.1% to 99.7%, Greek from 81.0% to 99.3%, Russian from
   62.4% to 98.9%.
 - **Context-aware.** Homographs are read from the sentence: *read*, *record*,
-  *live*, Russian замо́к / за́мок and все / всё, Hebrew without vowel points.
+  *live*, Russian замо́к / за́мок and все / всё.
   Sandhi, elision and liaison apply across words.
 - **Fast.** 400k to 550k sentences per second on a laptop for most languages,
   against about 10k for espeak-ng. The CLI and the batch API use all cores.
@@ -37,7 +37,7 @@ g2p("Всё хорошо, дверь закрыта.", "ru")
 ## Install
 
 polyg2p is not on PyPI yet. Build the wheel from this repository. It bundles
-the English, Russian and Hebrew data, so `Phonemizer()` works with no
+the English and Russian data, so `Phonemizer()` works with no
 arguments.
 
 ```console
@@ -47,7 +47,7 @@ cd bindings/python && maturin build --release -o ../../dist
 pip install ../../dist/polyg2p-*.whl
 ```
 
-The Russian dictionaries and the Hebrew model come from separate builds; see
+The Russian dictionaries come from separate builds; see
 [Data files](#data-files).
 
 ## Usage
@@ -119,18 +119,16 @@ adds the optional CC BY-SA lexicons described under [Licensing](#licensing).
 | Finnish | `fi` | rules | 99.5% | | 99.5% |
 | Indonesian | `id` | rules, e/ə stem table | **99.6%** | | 88.4% |
 | Russian | `ru` | dictionaries, context model ([details](docs/russian.md)) | **98.9%** | | 62.4% |
-| Hebrew | `he` | sentence-level tagger ([details](docs/hebrew.md)) | | | |
 | Amharic | `am` | rules: Ge'ez script to IPA ([results](docs/results/am.md)) | not measured on this scale; 6.8% phone error on a 478-word Wiktionary gold, gemination set aside | | |
 | Tigrinya | `ti` | rules: Ge'ez script to IPA, Amharic's reading with the Tigrinya rows ([results](docs/results/ti.md)) | not measured on this scale; 2.0% phone error on a locked 415-word Wiktionary test (first version), 0.9% on the dev half after the epenthesis fix, gemination set aside | | |
-| Yiddish | `yi` | routed to [phonikud-yi](https://github.com/maxmelichov/phonikud-yi-blue-tts) | | | |
 
 ¹ Built from Wiktionary, so scoring on Wiktionary is optimistic. On a
 held-out 10% split the Dutch lexicon adds 1.8 points and the Swedish one 3.0.
 
 Russian is an exact port of [Russian-G2P](https://github.com/maxmelichov/Russian-G2P),
 with RUAccent's context models distilled into one 1.5M-parameter model.
-Hebrew is distilled from [RenikudPlus](https://github.com/maxmelichov/RenikudPlus).
-Arabic is scaffolded and waits for a context model like Hebrew's.
+Hebrew and Yiddish are not part of polyg2p: Hebrew goes through [RenikudPlus](https://github.com/maxmelichov/RenikudPlus) and Yiddish through its own engine. `g2p he` and `g2p yi` exit with a "not supported" error.
+Arabic is scaffolded and waits for a context model.
 Amharic and Tigrinya gemination is not written in the script and is not predicted. An optional word table (below, `docs/results/am.md`) adds the unwritten long consonants for the words it lists.
 
 [docs/benchmarks.md](docs/benchmarks.md) has every table: all gold words,
@@ -149,14 +147,13 @@ batch mode.
 | German | **549k sent/s** | 8.2k sent/s |
 | Spanish | **495k sent/s** | 11.8k sent/s |
 | Russian, with the context model | **12.0k sent/s** | 9.6k sent/s |
-| Hebrew | **1.9k sent/s** | |
 
-Russian and Hebrew run a neural model over the sentence. On aarch64 CPUs with
+Russian runs a neural model over the sentence. On aarch64 CPUs with
 the dot-product extension it uses an int8 kernel; `POLYG2P_INT8=0` forces f32.
 
 The aarch64 kernels (NEON f32 tiles and the int8 `sdot` kernel) round
 differently from x86_64, so a default arm64 build phonemizes a few sentences
-differently (42 of 200,000 Russian Tatoeba sentences, 3 of 300 Hebrew ones).
+differently (42 of 200,000 Russian Tatoeba sentences).
 Build with `RUSTFLAGS="--cfg polyg2p_portable"` to turn them off and get output
 identical to x86_64 on every platform. Russian then runs about 2.5× slower on
 arm64:
@@ -194,7 +191,6 @@ Raw text can go straight in:
 | `en-large.g2p` | trained on CMUdict | BSD-style | no | `POLYG2P_EN_MODEL=large` uses it |
 | `ru_*.lex` | RUAccent dictionaries | Apache-2.0 | yes | stress falls back to suffix rules |
 | `ru-ctx.g2p` | distilled from RUAccent | Apache-2.0 | compiled in | |
-| `he-int8.g2p` | distilled from RenikudPlus | Apache-2.0 | yes | Hebrew needs it or renikud-onnx |
 | `en_homograph.g2p` | trained on Wikipedia Homograph Data, Tatoeba, WordNet (see `LICENCE_NOTES.txt` beside it) | CC BY-SA text, CC BY, WordNet | no | English heteronyms (read, lead, wind, ...) keep their dictionary reading without it; `POLYG2P_EN_HOMOGRAPH=off` ignores the file |
 | `de.lex` | ipa-dict, Wiktionary | CC BY-SA | no | German uses rules |
 | `it.lex`, `nl.lex`, `sv.lex`, `pt.lex` | WikiPron, Wiktionary (`it.lex` also from the stress-marked IPA in the kaikki.org extract, `tools/it_kaikki.py`) | CC BY-SA | no | rules only |
@@ -253,7 +249,7 @@ src/              Rust core: one file per language, lexicon store, transformer, 
 bindings/python/  pyo3 extension and the Python router
 data/             small tables compiled into the crate
 tools/            data build, training, evaluation and benchmark scripts
-docs/             benchmarks, Russian, Hebrew, adding a language
+docs/             benchmarks, Russian, adding a language
 ```
 
 To add a language, follow [docs/adding-a-language.md](docs/adding-a-language.md).

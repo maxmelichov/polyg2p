@@ -60,8 +60,8 @@ index f9107e7..d768237 100644
 -    # Cache EspeakBackend instances per language: the espeak-ng ctypes binding
 -    # leaks per backend construction and each init costs ~600 ms, so reuse them.
 -    _ESPEAK_BACKENDS: dict = {}
-+    # polyg2p handles every non-Hebrew language (en/es/it/de in Rust; ru and yi
-+    # through their engines). One Phonemizer per process: it loads lazily.
++    # polyg2p handles every non-Hebrew language (en/es/it/de/ru etc. in Rust; yi is not
++    # supported). One Phonemizer per process: it loads lazily.
 +    _POLYG2P = None
  
 -    def _espeak(self, text: str, lang: str) -> str:
