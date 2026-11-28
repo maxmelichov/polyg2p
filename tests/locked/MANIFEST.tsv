@@ -48,3 +48,6 @@ b4e0644bf7ffc4439e61c54655963bfc7c303faddb8834519182f9538d6a90b1	tests/ja_poly_c
 745e8915ea1adc0decb50f508c3c64e4a438d9f5d875585bda0aa04b5368cf4c	/mnt/data30/g2p_eval_1128/strong_sets/sets/fi/rajagem/test/rajagem.items.tsv	test	2026-11-28	fi boundary gemination, hand-labelled from VISK; scored once for data/fi-ctx.g2p (LOOKS.tsv)
 ad488f1621ab170908c842ae45edd6514235088aa0fff4d6077c44144f08148a	/mnt/data30/g2p_eval_1128/strong_sets/sets/fi/rajagem/dev/rajagem.items.tsv	dev	2026-11-28	fi boundary gemination dev half: hit set and teacher mapping chosen here
 745e8915ea1adc0decb50f508c3c64e4a438d9f5d875585bda0aa04b5368cf4c	/mnt/data30/g2p_eval_1128/strong_sets/sets/fi/rajagem/test/rajagem.items.tsv	dev	2026-11-28	scored once for fi-ctx.g2p, so dev from now on; cut a new test before changing the model again
+b854bda7d2896589cd05d05201b3d8a9b25b51d1c8ce1489d05b7e6a34418288	tests/am_cases.tsv	dev	2026-11-28	rules tuned on this gold (fit); four rows updated for listed abbreviations and Ethiopic numerals
+67560dc345b5d5a66976559e302337d6e4e7c50d51db0c22648060b67c30bfa7	tests/am_numerals.tsv	test	2026-11-28	Ethiopic numeral strings, values per Unicode/Wikipedia; scored once (LOOKS.tsv)
+49f18d8e68feb13bd41d863b692b2dc64fae188fa2ce6b615b4168b18bccfe64	tests/am_abbr.tsv	test	2026-11-28	Amharic abbreviations and their readings; scored once (LOOKS.tsv)
