@@ -70,13 +70,38 @@ Errors that remain: 166 tone-only and 70 segmental; most frequent 哦, 到, 成,
 loader: identical on every test token. Reading changes on a sample of 4,000 to 5,000 sentences of each of two
 Cantonese corpora: 38 % of sentences (12 % of polyphonic tokens).
 
-### Japanese: no model
+### Japanese (`data/ja-poly.g2p`, 6.7 MB int8, in the repository)
 
-A Japanese teacher (`sbintuitions/modernbert-ja-130m`, MIT) fine-tuned on the furigana corpora of the National Diet
-Library (Aozora Bunko and bibliographic titles) reads the JSUT heteronym tokens worse than the dictionary route
-(18.9 % against 14.9 % error on the tuning half): the corpora are literary and bibliographic, and the readings they
-teach (後 ノチ, 何 ナニ, 家 ウチ, 日本 ニホン, 中 チュー) differ from modern ones. Free modern text with human
-readings was not found (the candidates are share-alike or restricted), so no Japanese model is shipped.
+Reads the heteronym tokens of the dictionary route (fugashi + UniDic): 38 surfaces account for 78 % of the dictionary
+route's heteronym errors on the JSUT basic5000 sentences (evaluation only), and the model covers 855 surfaces that
+have two or more candidate readings. The model is keyed by **one private-use code per surface**, not by character:
+the caller tokenises, replaces each heteronym token by its code (header field `pu`, surface to code), calls
+`readings`, and takes the katakana of the class `ja:<surface>:<reading>`. The header carries the deployment policy
+(`allow`: 28 surfaces, `cut` 0.6, chosen on JSUT only); with it, `readings` returns only those tokens.
+
+Student: about 2.9 M parameters (d 192, 4 layers). Training data: furigana of the National Diet Library corpora
+(Aozora Bunko, no copyright; bibliographic titles, CC BY 4.0), human-reviewed Tatoeba furigana (CC BY 2.0 FR), and
+readings chosen by an acoustic check on Common Voice ja read speech (CC0): for every sentence token of the 38 surfaces
+the candidate readings are scored by `japanese-hubert-base-phoneme-ctc` (Apache-2.0) and a reading is kept only when
+its margin is at least 8 and no single recording contradicts it. The check itself was measured in both directions on
+JSUT first (decided 85 %, precision 0.999, flipped readings 0.997, recovers 65 % of the dictionary's mistakes).
+
+Test: heteronym tokens of Tatoeba sentences with human-reviewed furigana that were recorded by Common Voice speakers
+held out of every step (466 speakers, hash split; these sentences and speakers are in no training or harvest file),
+locked by sha256 before the harvest and scored once (`tests/locked/LOOKS.tsv`). Bar: at least 25 % lower
+heteronym-surface error than the dictionary route and a paired 95 % bootstrap lower bound above zero.
+
+| locked test, 1,290 heteronym tokens, 3,581 sentences | dictionary route | this model with policy |
+|---|---|---|
+| heteronym-surface error | 15.66 % | **4.88 %** (-68.8 % relative; bootstrap lower bound of the gain +8.9 points) |
+| all kanji tokens (7,994) | 4.45 % | 1.69 % |
+| sentences with every kanji token right | 90.8 % | 96.5 % |
+
+Read this with its limits: the test sentences come from the same family as the Tatoeba training sentences (same
+sentence style and the same reading conventions, but no shared sentence or speaker). On the ITA / ROHAN4600 recitation
+sentences (public domain / CC0, a different register; used as development data) the same model reads heteronym tokens
+at 10.75 % against 16.44 % for the dictionary route. On JSUT (development) 8.8 % against 14.9 %. int8 against the
+Python loader: Rust identical on 1,500 sentences (`tests/ja_poly.rs` pins 42 hand-written targets).
 
 ## Licences of what the Mandarin model was trained on
 
