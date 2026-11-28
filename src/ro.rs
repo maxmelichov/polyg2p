@@ -835,41 +835,9 @@ fn spell_consonants(chars: &[char]) -> String {
     out
 }
 
-/// Sentence pass: after the infinitive marker `a`, a word ending in `-a` (two
-/// or more syllables) or in consonant + `i` is an infinitive stressed on the
-/// ending (`a lukrˈa`, `a vorbˈi`).
-pub fn join(outs: &mut [Out]) {
-    for k in 1..outs.len() {
-        let (a, b) = outs.split_at_mut(k);
-        let prev = &a[k - 1];
-        let cur = &mut b[0];
-        if prev.src != "a" || prev.pause_after || cur.ph.is_empty() {
-            continue;
-        }
-        let src = norm(&cur.src);
-        let chars: Vec<char> = src.chars().collect();
-        let n = chars.len();
-        if n < 3 || lexicon().contains_key(&src) && !src.ends_with('a') {
-            continue;
-        }
-        let last = chars[n - 1];
-        let before = chars[n - 2];
-        if last == 'a' && !is_v(before) && before != 'i' && chars.iter().filter(|&&c| is_v(c)).count() >= 2 {
-            // infinitive -a: final stress
-            let segs = segment(&chars);
-            let nn = segs.iter().filter(|s| s.nucleus).count();
-            cur.ph = render(&segs, nn - 1, Level::Primary);
-        } else if last == 'i' && !is_v(before) && !matches!(before, 'r' | 'l') && !src.ends_with("ii") {
-            // infinitive -i: syllabic stressed i
-            let mut segs = segment(&chars[..n - 1]);
-            segs.push(v("i", n - 1));
-            let nn = segs.iter().filter(|s| s.nucleus).count();
-            if nn >= 2 {
-                cur.ph = render(&segs, nn - 1, Level::Primary);
-            }
-        }
-    }
-}
+/// Sentence pass: none. The infinitive reading after the marker `a` (`a lucra`, final stress) was decided by that
+/// keyword and is gone; every word keeps its dictionary / rule reading.
+pub fn join(_outs: &mut [Out]) {}
 
 const ONES: [&str; 20] = [
     "zero", "unu", "doi", "trei", "patru", "cinci", "șase", "șapte", "opt", "nouă", "zece", "unsprezece",
