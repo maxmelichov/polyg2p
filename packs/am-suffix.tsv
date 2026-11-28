@@ -1,0 +1,19 @@
+# am-suffix.tsv: Amharic suffix gemination rules (hand-written from the grammar, no third-party data in the file)
+# S<TAB>name<TAB>core suffix<TAB>long offsets in the core<TAB>prev<TAB>tails<TAB>min letters before the core
+#   prev: * any | V:o,a vowels of the letter before the core (ɨ = sixth order) | L:ታያ letters before the core + the word must read as a noun
+#   tails: clitics that may follow the core, separated by |, - = none; the marks stay inside the core
+S	conj_nna	ና	0	*	-	3
+S	nnat	ነት	0	*	-	2
+S	nna_adj	ኛ	0	*	-|ው|ውን|ዋ|ዋን|ን|ም|ና	2
+S	nna_pl	ኞች	0	V:ə	-|ን|ም|ና	2
+S	nna_pl_u	ኞቹ	0	V:ə	-|ን	2
+S	ccn	ችን	0	V:a,o	-|ን	2
+S	ccaw	ችው	0	V:a,ə	-|ን	2
+S	ccm	ችም	0	V:o	-	2
+S	pl_u	ቹ	0	V:o	-|ን|ም|ና	2
+S	pl_wa	ቿ	0	V:o	-|ን|ም	2
+S	pl_e	ቼ	0	V:o	-|ን|ም	2
+S	pl_acn	ቻችን	0,1	V:o	-|ን	2
+S	pl_acw	ቻቸው	0,1	V:o	-|ን|ም	2
+S	poss_accaw	ቸው	0	L:ታያ	-|ን	3
+S	pl_achu	ቻችሁ	0,1	V:o	-|ን	2

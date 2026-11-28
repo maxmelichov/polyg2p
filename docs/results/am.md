@@ -237,6 +237,25 @@ others. Without the file nothing changes (byte-identical to the table-only readi
 * `src/bin/am_verbs_check.rs` prints the marks of a word list for the parity test against the Python reference
   that built the pack: 100,761 words, 2,975 marked, 0 differences.
 
+### Suffix rules (`am-suffix.tsv`)
+
+A third optional pack (`packs/am-suffix.tsv`), looked up in the same data directory and switched off by the same
+`POLYG2P_AM_GEM=0`. Words the word table lists keep the table's marks; for the others the suffix rules are added to the
+verb rules. Without the file nothing changes.
+
+* A rule is a closed suffix string, the letters of it that are long, the vowel of the letter before it (or, for the
+  possessive `-aččäw`, a short letter set plus a noun-only test: no verb prefix after any reading of the leading
+  prepositions) and the clitic tails that may follow. The marks stay inside the suffix. Rules: conjunction `-nna`
+  (`ና`), `-nnät` (`ነት`), `-ñña` (`ኛ`, `ኞች`, `ኞቹ`), `-aččɨn` / `-aččäw` after a plural or a noun (`ችን`, `ችው`, `ችም`,
+  `ቹ ቿ ቼ ቻችን ቻቸው ቻችሁ` after an `o` letter, `ቸው` after `ታ ያ` in a noun). Not marked: `ቸው` / `ችሁ` after other
+  letters (verb objects read short in the analyzer reference), `ችና` (the hand lists mark only the final `ና`), nouns
+  built on verb roots (no template reached the 90% / Wilson 0.80 bar from the free references, so none ships).
+* Fresh test (stems the rules were not tuned on, md5 folds 7-9, scored once): 2,879 marked types with a reference, per-type
+  precision 98.4% (Wilson lower bound 97.9%); against the hand lists and Wiktionary alone 96.0% on 496 types.
+  Running text: marks per 100 consonants 1.11 (table + verb rules) -> 2.58.
+* `src/bin/am_suffix_check.rs` prints the marks of a word list for the parity test against the Python spec of the
+  pack: 97,276 words, 14,231 marked, 0 differences.
+
 ### What was checked
 
 The marks the table puts on the words of a pool of Amharic sentences (449

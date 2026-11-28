@@ -466,25 +466,33 @@ pub fn fold(c: char) -> char {
 pub struct Gem {
     table: Option<std::collections::HashMap<String, Vec<bool>>>,
     verbs: Option<Verbs>,
+    suffixes: Option<Suffixes>,
 }
 
 impl Gem {
     pub fn load(data_dir: Option<&std::path::Path>) -> Self {
         if std::env::var_os("POLYG2P_AM_GEM").is_some_and(|v| v == "0") {
-            return Gem { table: None, verbs: None };
+            return Gem { table: None, verbs: None, suffixes: None };
         }
         let table = data_dir.and_then(|d| std::fs::read_to_string(d.join("am-gem.tsv")).ok()).map(|t| Self::parse_table(&t));
         let verbs = data_dir.and_then(|d| std::fs::read_to_string(d.join("am-verbs.tsv")).ok()).map(|t| Verbs::parse(&t));
-        Gem { table, verbs }
+        let suffixes = data_dir.and_then(|d| std::fs::read_to_string(d.join("am-suffix.tsv")).ok()).map(|t| Suffixes::parse(&t));
+        Gem { table, verbs, suffixes }
     }
 
     pub fn from_table(table: Option<&str>) -> Self {
-        Gem { table: table.map(Self::parse_table), verbs: None }
+        Gem { table: table.map(Self::parse_table), verbs: None, suffixes: None }
     }
 
     /// The word table and the verb rules ([`Verbs`], `am-verbs.tsv`) given as text.
     pub fn from_packs(table: Option<&str>, verbs: Option<&str>) -> Self {
-        Gem { table: table.map(Self::parse_table), verbs: verbs.map(Verbs::parse) }
+        Gem { table: table.map(Self::parse_table), verbs: verbs.map(Verbs::parse), suffixes: None }
+    }
+
+    /// Adds the suffix rules ([`Suffixes`], `am-suffix.tsv`) given as text.
+    pub fn with_suffix_pack(mut self, suffixes: Option<&str>) -> Self {
+        self.suffixes = suffixes.map(Suffixes::parse);
+        self
     }
 
     fn parse_table(t: &str) -> std::collections::HashMap<String, Vec<bool>> {
@@ -508,7 +516,7 @@ impl Gem {
     }
 
     pub fn is_empty(&self) -> bool {
-        self.table.is_none() && self.verbs.is_none()
+        self.table.is_none() && self.verbs.is_none() && self.suffixes.is_none()
     }
 
     /// Flags (one per fidel letter) for every word; a word the table does not know has none.
@@ -518,10 +526,19 @@ impl Gem {
             .map(|w| {
                 let l: Vec<char> = w.chars().filter(|&c| fidel(c).is_some()).collect();
                 let key: String = l.iter().map(|&c| fold(c)).collect();
-                // a word the table lists keeps the table's marks (even none); the verb rules only see the others
+                // a word the table lists keeps the table's marks (even none); the verb and suffix rules only see the others
                 let mut f = match self.table.as_ref().and_then(|t| t.get(&key)) {
                     Some(f) => f.clone(),
-                    None => self.verbs.as_ref().map(|v| v.flags(&key)).unwrap_or_else(|| vec![false; l.len()]),
+                    None => {
+                        let mut f = self.verbs.as_ref().map(|v| v.flags(&key)).unwrap_or_else(|| vec![false; l.len()]);
+                        if let Some(s) = &self.suffixes {
+                            let kl: Vec<char> = key.chars().collect();
+                            for i in s.marks(&kl) {
+                                f[i] = true;
+                            }
+                        }
+                        f
+                    }
                 };
                 let ok = guards(&l);
                 for (i, x) in f.iter_mut().enumerate() {
@@ -544,6 +561,104 @@ impl Gem {
                 o.ph = word_gem(&o.src, &f);
             }
         }
+    }
+}
+
+/// Prefixes a noun may carry (prepositions) and what a verb form starts with after them: the possessive
+/// rule reads a word as a noun only when no reading of the leading prepositions is followed by a verb prefix.
+const NOUN_PREP: [&str; 12] = ["", "በ", "ከ", "ለ", "የ", "ስለ", "እንደ", "እስከ", "ወደ", "ከየ", "በየ", "ለየ"];
+const VERB_PREFIX: [&str; 20] =
+    ["ሚ", "ሊ", "ይ", "ሲ", "ያ", "ል", "እንዲ", "እንዳ", "ም", "ስ", "ት", "ን", "እ", "አ", "ተ", "እየ", "አል", "አይ", "ባ", "ካ"];
+
+fn nounish(l: &[char]) -> bool {
+    NOUN_PREP.iter().all(|p| {
+        let n = p.chars().count();
+        !starts(l, p) || !VERB_PREFIX.iter().any(|v| starts(&l[n..], v))
+    })
+}
+
+enum Prev {
+    Any,
+    /// the letter before the core ends in one of these vowels (`ɨ` = sixth order)
+    Vowels(Vec<String>),
+    /// the letter before the core is one of these and the word reads as a noun ([`nounish`])
+    NounLetters(Vec<char>),
+}
+
+struct SuffixRule {
+    core: Vec<char>,
+    pos: Vec<usize>,
+    prev: Prev,
+    tails: Vec<Vec<char>>,
+    min_stem: usize,
+}
+
+/// Suffix rules (optional pack `am-suffix.tsv`): unwritten long consonants that a suffix carries whatever the stem is
+/// (plural -očč and its clitics, possessive -aččäw / -aččɨn, conjunction -nna, -ñña, -nnät ...). A rule is a
+/// closed suffix string, the letters of it that are long, the vowel of the letter before it and the clitic tails that may
+/// follow; the marks stay inside the core. They apply to words the word table does not list, together with the
+/// verb rules. Where the analysis is ambiguous (a verb prefix before the possessive) nothing is marked.
+pub struct Suffixes {
+    rules: Vec<SuffixRule>,
+}
+
+impl Suffixes {
+    /// `S<TAB>name<TAB>core<TAB>long offsets<TAB>prev<TAB>tails<TAB>min stem`; prev = `*` | `V:o,a` | `L:ታያ`; tails separated by `|`, `-` = none.
+    pub fn parse(t: &str) -> Self {
+        let mut rules = Vec::new();
+        let fold_s = |s: &str| -> Vec<char> { s.chars().map(fold).collect() };
+        for l in t.lines() {
+            if l.starts_with('#') || l.trim().is_empty() {
+                continue;
+            }
+            let a: Vec<&str> = l.split('\t').collect();
+            if a.len() < 7 || a[0] != "S" {
+                continue;
+            }
+            let prev = match a[4].split_once(':') {
+                Some(("V", v)) => Prev::Vowels(v.split(',').map(str::to_string).collect()),
+                Some(("L", v)) => Prev::NounLetters(fold_s(v)),
+                _ => Prev::Any,
+            };
+            rules.push(SuffixRule {
+                core: fold_s(a[2]),
+                pos: a[3].split(',').filter_map(|x| x.parse().ok()).collect(),
+                prev,
+                tails: a[5].split('|').map(|t| if t == "-" { Vec::new() } else { fold_s(t) }).collect(),
+                min_stem: a[6].parse().unwrap_or(2),
+            });
+        }
+        Suffixes { rules }
+    }
+
+    /// Indices of the long letters of a folded word (before the guards).
+    fn marks(&self, l: &[char]) -> Vec<usize> {
+        let n = l.len();
+        let mut out = Vec::new();
+        for r in &self.rules {
+            for t in &r.tails {
+                let sl = r.core.len() + t.len();
+                if n < sl || l[n - sl..n - t.len()] != r.core[..] || l[n - t.len()..] != t[..] {
+                    continue;
+                }
+                let st = n - sl;
+                if st < r.min_stem.max(1) {
+                    continue;
+                }
+                let ok = match &r.prev {
+                    Prev::Any => true,
+                    Prev::Vowels(vs) => fidel(l[st - 1]).is_some_and(|(_, _, v)| {
+                        let v = if v.is_empty() { "ɨ" } else { v };
+                        vs.iter().any(|x| x == v)
+                    }),
+                    Prev::NounLetters(ls) => ls.contains(&l[st - 1]) && nounish(l),
+                };
+                if ok {
+                    out.extend(r.pos.iter().map(|p| st + p).filter(|&i| i < n));
+                }
+            }
+        }
+        out
     }
 }
 
