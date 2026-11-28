@@ -1,0 +1,51 @@
+# Slovenian (`sl`), draft: stress gate not met
+
+Rules (`src/sl.rs`) plus an optional data pack built from Sloleks 3.0 (CLARIN.SI 11356/1745, CC BY-SA 4.0,
+manually checked part only): `sl.lex` (form -> finished IPA with stress, length and vowel quality), `sl.sfx`
+(ending -> stressed vowel from the end) and `sl.vq` (context -> vowel symbol). All three live in the data
+pack, not in `src/`. Without the pack the stress is on the penultimate vowel, every `e o` is open and nothing is
+long. The pitch accent is not written.
+
+## Accuracy vs Wiktionary (WikiPron `slv_latn_broad.tsv`)
+
+Through `tools/collapse_sl.py`: drops accent marks, length and stress and merges `e ɛ ə`, `o ɔ`; the glide
+`u̯` and a word-final / pre-consonantal `ʋ` are one phone.
+
+| set | word acc | PER |
+|---|---|---|
+| held-out 10% of the gold words (md5 of the word, 493 words, rules only) | 96.2% | 0.65% |
+| all 5 177 gold words, uniform, rules only | 95.9% | 0.7% |
+| espeak-ng on the same list | 88.9% | 2.6% |
+
+Expert passage (Wikipedia "Slovene phonology", first sentence of the North Wind text, 96 phones, after
+removing the glottal stop and the `ɪ` notation that the passage writes and this module does not): PER 4.2%
+(pass is 10%). The misses are `kateri` (`ɪ` for `i`), final devoicing of `od` before `nj`, and the `v topel` word
+boundary.
+
+## Stress
+
+Held-out sets are forms of lemmas, kept out of the lexicon, the ending table and the stress tagger. Lexicon off, so every
+word goes through the stress tagger alone. The scorer counts nuclei before the stress mark and does not count the glide
+`u̯` (written for `v` before a consonant) as a nucleus; the first version of this page did, which put the ending-table
+baseline at 75.4% instead of 79.0%.
+
+| model | dev (forms of 10% of the lemmas, 88 480 forms) | fresh test (76 405 forms) | gate |
+|---|---|---|---|
+| ending statistics (first version of this PR) | 79.0% (75.4% with the old scorer) | not scored | 88% |
+| character-level stress tagger (`sl_stress.g2p`, int8, 0.75 MB) | 91.0% DEV | **91.4%** (met) | 88% |
+
+The tagger is the encoder trunk of `tagger.rs` (4 layers, width 128) over the letters, one logit per letter, the stressed
+syllable being the nucleus with the largest logit. Trained for 30 epochs on 705 016 forms. The fresh test was cut from
+forms of former-training lemmas (10% of the lemmas by md5 of `f7|lemma`, a form counts only if all its lemmas are in that
+tenth) before any model work, and the model was retrained from scratch without them; it was scored once
+(`tests/locked/LOOKS.tsv`). The earlier 10% held-out set was scored many times while choosing the model, so it is dev.
+Learning curve on dev (8 epochs): 25% of the forms 85.9%, 50% 88.2%, 100% 89.6%.
+Limit of the number: held-out lemmas can share stems with training lemmas (prefixed derivatives); that is also true of
+new words in text.
+
+Running text (3 589 Tatoeba sentences, 17 508 tokens): lexicon hit rate 97.2% with the shipped pack, 89.0% when the
+held-out lemmas are removed. Estimated token stress error = (1 - hit) x (1 - G2); with G2 = 91.4%, 0.2%
+shipped and 0.9% with the held-out pack (limit 3%): met.
+
+Native-accented running text (G3b): not run, no free accented running text was found.
+Sources: Sloleks 3.0 manual part (CLARIN.SI, CC BY-SA 4.0) for the pack; the pack is not in the repo.
