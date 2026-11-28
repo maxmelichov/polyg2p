@@ -38,6 +38,14 @@ def make():
 
 
 class InlineTags(unittest.TestCase):
+    def test_hebrew_and_yiddish_are_refused(self):
+        g = make()
+        for code in ("he", "heb", "iw", "yi", "yid"):
+            with self.assertRaisesRegex(ValueError, "not supported"):
+                g.phonemize("x", code)
+        with self.assertRaisesRegex(ValueError, "not supported"):
+            g.phonemize("a <he>b</he>", "en")
+
     def test_known_codes_switch(self):
         g = make()
         out = g.phonemize("a <es>b</es> c <en-gb>d</en-gb>", "en", tags=True)
