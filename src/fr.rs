@@ -2018,22 +2018,11 @@ fn liaison(src: &str) -> Option<&'static str> {
     }
 }
 
-/// Sentence pass: phrase-final stress on function words, number sandhi
-/// (six/dix/huit/plus/tous), and obligatory liaison.
+/// Sentence pass: phrase-final stress on function words, number sandhi (six/dix/huit/plus/tous) by the next sound,
+/// and obligatory liaison. No keyword decides a sense here: `l'est` is the compass point and `tous` before a consonant
+/// the determiner /tu/ (the dictionary readings), and a `-tions` form keeps its noun reading /sjɔ̃/ (no clause cue picks
+/// the verb /tjɔ̃/); the next-sound sandhi stays.
 pub fn join(outs: &mut [Out]) {
-    join_sense(outs, sense_default())
-}
-
-/// `POLYG2P_FR_SENSE_DEFAULT=1` (label path, off by default): the sense decisions that the keyword lists made are
-/// given up and each word takes the majority sense of the dev gold, with the deterministic next-sound sandhi kept:
-/// `l'est` is always the compass point (the preposition list is not read), `tous` before a consonant is always the
-/// determiner /tu/ (the list of 16 following words is not read). `plus` has no sense keyword (next-sound sandhi only).
-pub fn sense_default() -> bool {
-    static F: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    *F.get_or_init(|| std::env::var("POLYG2P_FR_SENSE_DEFAULT").is_ok_and(|v| v == "1"))
-}
-
-fn join_sense(outs: &mut [Out], sense_default: bool) {
     let n = outs.len();
     for k in 0..n {
         let src = outs[k].src.clone();
@@ -2046,33 +2035,13 @@ fn join_sense(outs: &mut [Out], sense_default: bool) {
             "sud-est" => Some("sydˈɛst"),
             "nord-ouest" => Some("nɔʁwˈɛst"),
             "sud-ouest" => Some("sydwˈɛst"),
-            // the compass point only after a preposition ("à l'est", "vers l'est"); elsewhere l'est is the verb: "elle l'est"
-            "l'est" | "l’est"
-                if sense_default
-                    || k > 0
-                        && matches!(outs[k - 1].src.as_str(), "à" | "de" | "du" | "vers" | "dans" | "en" | "au" | "sur")
-                        && !outs[k - 1].pause_after =>
-            {
-                Some("lˈɛst")
-            }
+            // always the compass point: the verb reading ("elle l'est") is a context decision no keyword makes
+            "l'est" | "l’est" => Some("lˈɛst"),
             _ => None,
         };
         if let Some(c) = compass {
             outs[k].ph = c.to_string();
             continue;
-        }
-        // "nous portions": a -tions form right after nous (through ne/le/la/les/l'/lui/leur/y/en) is the verb: tj, not sj
-        // (fr.wiktionary portions: noun /pɔʁ.sjɔ̃/, verb /pɔʁ.tjɔ̃/)
-        if src.len() > 5 && src.ends_with("tions") && outs[k].ph.ends_with("sjˈɔ̃") {
-            const CL: &[&str] = &["ne", "n'", "le", "la", "les", "l'", "lui", "leur", "y", "en", "vous", "nous", "n’", "l’"];
-            let mut j = k;
-            while j > 0 && CL.contains(&outs[j - 1].src.as_str()) && outs[j - 1].src != "nous" {
-                j -= 1;
-            }
-            if j > 0 && outs[j - 1].src == "nous" {
-                let ph = outs[k].ph.clone();
-                outs[k].ph = format!("{}tjˈɔ̃", &ph[..ph.len() - "sjˈɔ̃".len()]);
-            }
         }
         let next_vowel = !phrase_final && starts_with_vowel_phone(&next_ph) && !h_aspire(&next_src);
         let next_cons = !phrase_final && !next_ph.is_empty() && !next_vowel;
@@ -2101,12 +2070,7 @@ fn join_sense(outs: &mut [Out], sense_default: bool) {
                 outs[k].ph = re(if next_cons { "yi" } else { "yit" }, stressed);
                 continue;
             }
-            "neuf" if src == last => {
-                if matches!(next_src.as_str(), "ans" | "heures" | "autres" | "hommes") {
-                    outs[k].ph = re("nœv", stressed);
-                }
-                continue;
-            }
+            "neuf" if src == last => continue,
             "plus" if src == last => {
                 if next_vowel {
                     outs[k].ph = re("plyz", stressed);
@@ -2118,8 +2082,7 @@ fn join_sense(outs: &mut [Out], sense_default: bool) {
                 continue;
             }
             "tous" if src == last => {
-                if sense_default && next_cons
-                    || !sense_default && matches!(next_src.as_str(), "les" | "ces" | "mes" | "tes" | "ses" | "nos" | "vos" | "leurs" | "deux" | "trois" | "quatre" | "cinq" | "six" | "sept" | "huit" | "neuf" | "dix" | "la" | "le" | "ceux") {
+                if next_cons {
                     outs[k].ph = re("tu", stressed);
                 } else if next_vowel {
                     outs[k].ph = re("tuz", stressed);
