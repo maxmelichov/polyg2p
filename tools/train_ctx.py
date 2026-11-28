@@ -2,7 +2,7 @@
 """Train the heteronym context encoder for one language (src/hetero.rs).
 
 Same encoder block and file format as the Russian student (tools/train_ru.py,
-tools/train_he.py, src/tagger.rs); only the heads are used differently:
+tools/g2pt_common.py, src/tagger.rs); only the heads are used differently:
   vow  (4)  reading class of a table word, read at the word's FIRST character
   cons (18) universal POS of every word, read at its first character (auxiliary
             task: teaches syntax from every word of every sentence; ignored at run time)
@@ -30,7 +30,7 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from train_he import Block  # noqa: E402
+from g2pt_common import Block  # noqa: E402
 from hetero_common import UPOS  # noqa: E402
 
 PAD, UNK = 0, 1

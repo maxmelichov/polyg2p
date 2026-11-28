@@ -1,5 +1,5 @@
 //! Pure-Rust inference for the character-level transformer **encoder tagger**
-//! used by the Hebrew engine (trained by `tools/train_he.py`). Mirrors it
+//! used by the Russian and heteronym models. Mirrors it
 //! exactly: learned positions, pre-LayerNorm blocks, ReLU FFN, final LayerNorm,
 //! three linear heads per position (consonant / vowel / stress).
 //!
@@ -389,7 +389,7 @@ pub struct Tagger {
     vocab: HashMap<char, usize>,
     pub cons_vocab: Vec<String>,
     pub vow_vocab: Vec<String>,
-    /// legal consonant classes per Hebrew letter
+    /// legal consonant classes per letter
     pub letter_cons: HashMap<char, Vec<usize>>,
     emb: Vec<f32>,
     enc: Encoder,
@@ -423,7 +423,7 @@ fn bad(m: &str) -> io::Error {
     io::Error::new(io::ErrorKind::InvalidData, m.to_string())
 }
 
-/// Parse the `G2PT` container shared by every model in this crate (Hebrew tagger,
+/// Parse the `G2PT` container shared by every model in this crate (context taggers,
 /// heteronym models): returns the JSON header and the tensors. Weights marked
 /// `i8` stay int8 where the int8 kernel runs, and are dequantized otherwise.
 pub(crate) fn load_g2pt(bytes: &[u8]) -> io::Result<(serde_json::Value, Bag)> {
@@ -498,7 +498,7 @@ impl Bag {
     }
 }
 
-/// The transformer encoder trunk shared by the Hebrew tagger and the heteronym
+/// The transformer encoder trunk shared by the context tagger and the heteronym
 /// models: learned positions, `layers` pre-LayerNorm blocks (self-attention,
 /// ReLU FFN), final LayerNorm. Tensor names `pos.weight`, `enc.{l}.*`, `norm.*`.
 /// Callers embed their input themselves, add the positions with `add_pos`, run

@@ -20,7 +20,7 @@ fn names(lang: Lang) -> Option<&'static [&'static str; 26]> {
         Lang::Es | Lang::EsLa => Some(&ES),
         Lang::It => Some(&IT),
         Lang::De => Some(&DE),
-        Lang::En | Lang::Ru | Lang::He => None,
+        Lang::En | Lang::Ru => None,
         Lang::EnGb | Lang::EnAu | Lang::EnNz | Lang::EnIn | Lang::EnSc | Lang::EnIe | Lang::EnCa => None,
         Lang::Fr => fr::LETTERS,
         Lang::Pt => pt::LETTERS,

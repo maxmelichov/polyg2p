@@ -11,7 +11,7 @@ use crate::{fr, pt, pl, uk, tr, nl, cs, el, ro, hu, fi, sv, id, ca, ar, am, bg, 
 /// separator followed by exactly three digits is read as a thousands separator.
 fn parse(s: &str, lang: Lang) -> Option<(u128, Option<String>)> {
     let (thou, dec) = match lang {
-        Lang::En | Lang::He | Lang::Ar | Lang::Am => (',', '.'),
+        Lang::En | Lang::Ar | Lang::Am => (',', '.'),
         _ => ('.', ','),
     };
     let mut int_part = String::new();
@@ -206,7 +206,6 @@ fn expand_plain(tok: &str, lang: Lang, _prev: &str, next: &str, out: &mut Vec<St
             Lang::It => "virgola",
             Lang::De => "Komma",
             Lang::Ru => "запятая",
-            Lang::He => "נקודה",
             Lang::Fr => fr::DECIMAL,
             Lang::Pt => pt::DECIMAL,
             Lang::Pl => pl::DECIMAL,
@@ -370,7 +369,7 @@ pub fn cardinal(n: u128, lang: Lang) -> Vec<String> {
         Lang::It => it_card(n),
         Lang::De => de_card(n),
         // Russian text never reaches this module (ru.rs normalizes its own numbers)
-        Lang::Ru | Lang::He => en_card(n),
+        Lang::Ru => en_card(n),
         Lang::Fr => fr::cardinal(n),
         Lang::Pt => pt::cardinal(n),
         Lang::Pl => pl::cardinal(n),

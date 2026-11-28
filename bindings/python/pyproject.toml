@@ -5,13 +5,10 @@ build-backend = "maturin"
 [project]
 name = "polyg2p"
 version = "0.2.0"
-description = "Fast multilingual grapheme-to-phoneme for TTS (en, es, it, de in Rust; he, ru, yi routed), espeak-compatible output, Apache-2.0"
+description = "Fast multilingual grapheme-to-phoneme for TTS (en, es, it, de, ru and more in Rust; Hebrew and Yiddish are not supported), espeak-compatible output, Apache-2.0"
 license = { text = "Apache-2.0" }
 requires-python = ">=3.9"
 classifiers = ["License :: OSI Approved :: Apache Software License", "Programming Language :: Rust"]
-
-[project.optional-dependencies]
-he = ["renikud-onnx"]
 
 [tool.maturin]
 python-source = "python"

@@ -16,7 +16,7 @@
 //! `T` on the target unit only. Hash: FNV-1a 64 over the UTF-8 bytes of the feature
 //! string, modulo `n_buckets`; the Python trainer uses the same function.
 //!
-//! **Network.** The trunk of `tagger::Encoder` (the Hebrew tagger's block) and one
+//! **Network.** The trunk of `tagger::Encoder` (the context tagger's block) and one
 //! linear head read at the target position, one logit per row of the reading table,
 //! masked to the rows of the target word.
 //!
