@@ -247,7 +247,7 @@ fn window_start(sc: &[char], focus: usize, max: usize, lead: usize) -> usize {
 /// advances about `max / 2` characters. Returns the window starts (at most `cap`) and, per hit,
 /// the window that covers it (None = beyond the cap: the rules stay).
 /// `hits` = (char offset, char length) in the text of `n` characters.
-fn plan_windows(sc: &[char], hits: &[(usize, usize)], max: usize, cap: usize) -> (Vec<usize>, Vec<Option<usize>>) {
+pub(crate) fn plan_windows(sc: &[char], hits: &[(usize, usize)], max: usize, cap: usize) -> (Vec<usize>, Vec<Option<usize>>) {
     let n = sc.len();
     let margin = max / 4;
     let mut starts: Vec<usize> = Vec::new();
