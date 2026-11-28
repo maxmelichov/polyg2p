@@ -37,6 +37,8 @@ _ALIASES = {
     "en-uk": "en-gb", "en-gb-x-rp": "en-gb", "en-gb-scotland": "en-sc", "en-scotland": "en-sc",
     # Amharic: the codes Lang::parse accepts (am_ET arrives here as am-et)
     "amh": "am", "am-et": "am",
+    # Tigrinya: the codes Lang::parse accepts
+    "tir": "ti", "ti-er": "ti", "ti-et": "ti",
 }
 # language codes may carry a region: <en-gb>…</en-gb>, <es-419>…</es-419>
 _INLINE = re.compile(r"<(\w+(?:[-_]\w+)*)>(.*?)</\1>", re.DOTALL)

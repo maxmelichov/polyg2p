@@ -11,3 +11,4 @@
 2026-11-28	/mnt/data30/g2p_hetero_1128/gold/ro_rrt_test.conllu	32a2f7b9fc82c1e82d9959ce8c5ec7b7840f725177aa06b497b51f6834801989	-	-	22 fired, precision .955
 2026-11-28	/mnt/data30/g2p_plans_1128/ctx_work/h7/en_fresh_locked_1128.tsv	2d897cc3bdbde6b00d81e517167ba1fd5b3872829acd79f3d7453842cd69adcc	-	aef6e122117e8029e04744dae4d9a57d2d7e3dad042a147874522fbe9a936164	round 3 96.3% vs rules 84.0% (n 1091)
 2026-11-28	/mnt/data30/g2p_plans_1128/ctx_work/fi_h8/halfB_words.txt	2806a3103da632db604097318c325c82c9b42e3e3cc3544078d55a9b08279b35	-	-	lists from half A: precision 99.5 recall 68.1; shipped (in-sample) 99.7/98.8
+2026-11-28_17:08:51	tests/ti_kaikki_test.tsv	98c90f292bbdbb7e4e86cf2bbe16e10daf347a5c55f4e7d01911d11cc4baff90	-	-	PER 2.00% (word acc 382/415), gate <= 3% passed

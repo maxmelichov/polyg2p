@@ -1,0 +1,60 @@
+# rule	input	expected phonemize(input, ti). Pinned against ti_g2p.py (parity run, see docs/results/ti.md); regression pin, not a result.
+first-order-ɐ	ሰላም	sɐlam
+first-order-ɐ	ከተማ	kɐtɐma
+carrier-ɐ-vs-a	አፍ	ʔɐf
+carrier-ɐ-vs-a	ኣብ	ʔab
+pharyngeal-ħ	ሓደ	ħadɐ
+pharyngeal-ħ	ሓሙሽተ	ħamuʃtɐ
+pharyngeal-ʕ	ዕጣን	ʕɨtʼan
+pharyngeal-ʕ	ዓሰርተ	ʕasɐrtɐ
+pharyngeal-ʕ-final	ረቡዕ	rɐbuʕ
+ħ-ʕ-labialised	ሗ ዐ	ħʷa ʕɐ
+glottal-initial	እዚ	ʔɨzi
+glottal-initial	ኤርትራ	ʔerɨtra
+lone-carrier	እ	ʔ
+x-series	ኸተለ	xɐtɐlɐ
+x-series	ኸ ኹ ኺ ኻ ኼ ኽ ኾ	xɐ xu xi xa xe x xo
+xʼ-series	ቐ ቑ ቒ ቓ ቔ ቕ ቖ	xʼɐ xʼu xʼi xʼa xʼe xʼ xʼo
+xʼʷ	ቘ ቚ ቛ ቜ ቝ	xʼʷɐ xʼʷi xʼʷa xʼʷe xʼʷ
+xʷ	ዀ ዂ ዃ ዄ ዅ	xʷɐ xʷi xʷa xʷe xʷ
+h-series	ኀ ኃ ኅ ሀ	hɐ ha h hɐ
+kʼʷ-labialised	ቈ ቋ ቍ	kʼʷɐ kʼʷa kʼʷ
+labial-eighth	ሏ ቧ ጧ ጯ	lʷa bʷa tʼʷa ʧʼʷa
+ejectives	ጠ ጨ ጰ ፀ ጸ ቀ	tʼɐ ʧʼɐ pʼɐ sʼɐ sʼɐ kʼɐ
+sixth-order-epenthesis	ንስኻ	nɨsxa
+sixth-order-epenthesis	ምስ	mɨs
+final-cluster	ልብስ	lɨbs
+final-cluster	ስምንት	sɨmɨnt
+final-cluster-n-m	ሃገርን	haɡɐrɨn
+final-cluster-n-m	ሰላም	sɐlam
+guttural-opens-no-cluster	እኅት	ʔɨhɨt
+affricate-fold-guard	ቤትሻ	betɨʃa
+affricate-fold-guard	ጀርመን	ʤɐrmɐn
+ɲ-before-vowel	ማንኛው	manɨɲaw
+stem-ክልተ	ክልተ	kɨlɨtɐ
+stem-ክልተ	ብክልተ	bɨkɨlɨtɐ
+stem-ሽድሽተ	ሽድሽተ	ʃɨdɨʃtɐ
+stem-ኤርትራ	ኤርትራዊ	ʔerɨtrawi
+stem-ኤርትራ	ንኤርትራ	nɨʔertɨra
+proclitic	ዝነበረ	zɨnɐbɐrɐ
+proclitic	ከም ዘለዎ	kɐm zɐlɐwo
+no-gemination	ሓደ ኣቦ	ħadɐ ʔabo
+punct	ሰላም። ኣበይ ኣለኻ፧	sɐlam. ʔabɐj ʔalɐxa?
+punct	ሰላም፣ ዓለም፤ እዚ፡ እቲ	sɐlam, ʕalɐm, ʔɨzi ʔɨti
+punct	ሰላም፡፡ ዓለም	sɐlam. ʕalɐm
+punct	(ሰላም) — ዓለም	sɐlam, ʕalɐm
+punct-dedupe	ሰላም?።	sɐlam?
+punct-leading	።ሰላም	sɐlam
+digits-not-read	ሰላም 5 ሰባት	sɐlam sɐbat
+digits-not-read	ሰላም5ዓለም	sɐlam ʕalɐm
+symbols-not-read	ሰላም % ዓለም	sɐlam ʕalɐm
+latin-skipped	ሰላም abc ዓለም	sɐlam ʕalɐm
+quotes-deleted	«ሰላም» “ዓለም”	sɐlam ʕalɐm
+tag	ሰላም [laughs]። ዓለም	sɐlam [laughs]. ʕalɐm
+tag	ሰላም [laughs]፡፡ ዓለም	sɐlam [laughs]. ʕalɐm
+empty		
+empty	12 abc	
+unassigned-in-word	ሰ጑ላም	sɐlam
+supplement-skipped	ሰⶀላም	sɐlam
+gutteral-fidel-orders	አ ኡ ኢ ኣ ኤ እ ኦ	ʔɐ ʔu ʔi ʔa ʔe ʔ ʔo
+specials	ፘ ፙ ፚ ኧ	rja mja fja ʔɐ
