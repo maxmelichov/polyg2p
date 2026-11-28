@@ -66,8 +66,14 @@ fn line(r: &mut Rng) -> String {
     s
 }
 
+/// The engine the tests use: loads `POLYG2P_DATA` when it is set (models live there), else the built-in data only.
+fn engine() -> G2p {
+    let d = std::env::var_os("POLYG2P_DATA");
+    G2p::new(d.as_deref().map(std::path::Path::new))
+}
+
 fn fuzz(l: Lang, n: usize, seed: u64) -> Vec<String> {
-    let g = G2p::new(None);
+    let g = engine();
     let mut r = Rng(seed);
     std::panic::set_hook(Box::new(|_| {}));
     let mut bad = Vec::new();
@@ -89,7 +95,7 @@ fn fr_never_panics() {
 /// Word-initial `tient…`: `ti_is_s` looked at the letter before the word start.
 #[test]
 fn fr_word_initial_tient() {
-    let g = G2p::new(None);
+    let g = engine();
     for w in ["tiente", "tientes", "tientr", "Tiente", "TIENTE", "x tiente", "(tientes)"] {
         g.phonemize(w, Lang::Fr);
     }
@@ -98,6 +104,10 @@ fn fr_word_initial_tient() {
 #[test]
 fn every_language_never_panics() {
     let mut failed = Vec::new();
+    // with POLYG2P_DATA set a Hebrew model is expected: a missing one fails the test, it is not skipped
+    if std::env::var_os("POLYG2P_DATA").is_some() {
+        assert!(engine().hebrew().has_model(), "POLYG2P_DATA is set but no Hebrew model (he-int8.g2p / he.g2p) loaded from it");
+    }
     for l in ["en", "es", "es-la", "it", "de", "ru", "he", "fr", "pt", "pl", "uk", "tr", "nl", "cs", "el", "ro", "hu", "fi", "sv", "id", "ca", "ar", "am", "ti", "bg", "da", "et", "hr", "lt", "lv", "sk", "sl", "en-gb", "en-au", "en-in"] {
         let Some(lang) = Lang::parse(l) else { continue };
         if !lang.implemented() || (l == "he" && polyg2p::data_dir().is_none()) {
