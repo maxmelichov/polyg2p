@@ -67,7 +67,7 @@ The student runs only on sentences that contain a homograph, at about
   crate, so Russian works with no data folder.
 - A `ru-ctx.g2p` in the data folder overrides the built-in copy.
 - `POLYG2P_RU_CTX=0` turns the student off. Homographs then take the
-  dictionary's first candidate and все/всё is decided by rule.
+  dictionary's first candidate; все/всё keeps the dictionary spelling (no neighbour-word rule).
 
 On aarch64 CPUs with the dot-product extension, Apple Silicon included, the
 int8 weights run an inline-assembly `sdot` kernel. It is 3× faster than the

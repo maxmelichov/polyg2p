@@ -630,7 +630,7 @@ impl G2p {
                     if month_after && n.chars().all(|c| c.is_ascii_digit()) && n.len() <= 2 && lang == Lang::De {
                         // am 3. Oktober
                         let d: u128 = n.parse().unwrap_or(0);
-                        words.push(norm::de_ordinal(d, norm::de_dative(&prev)));
+                        words.push(norm::de_ordinal(d, true));
                         skip = ti + 2;
                     } else {
                         num::expand(n, lang, &prev, next.unwrap_or(""), &mut words);
@@ -819,15 +819,8 @@ fn ordinal_tokens(lang: Lang, n: &str, toks: &[Tok], ti: usize, out: &mut Vec<St
             }
             let r = if lang == Lang::Cs {
                 const GEN: [&str; 12] = ["ledna", "února", "března", "dubna", "května", "června", "července", "srpna", "září", "října", "listopadu", "prosince"];
-                let g = cs::noun_gender(w);
-                // locative after v / ve / na ("v 19. století"); only with a recognised feminine or neuter noun
-                let loc = g != cs::Gender::Masc
-                    && toks[..ti]
-                        .iter()
-                        .rev()
-                        .find(|t| !matches!(t, Tok::Sep))
-                        .is_some_and(|t| matches!(t, Tok::Word(p) if matches!(p.to_lowercase().as_str(), "v" | "ve" | "na")));
-                cs::ordinal_agr(v, GEN.contains(&w), g, loc)
+                // no gender / locative guess from the noun or the word before it: the masculine ordinal, genitive only before a month name
+                cs::ordinal(v, GEN.contains(&w))
             } else {
                 hu::ordinal(v)
             };
