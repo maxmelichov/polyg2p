@@ -124,7 +124,11 @@ Polyphone models (zh-poly.g2p, yue-poly.g2p, ja-poly.g2p; trained with tools/tra
     zh-poly.g2p (optional pack, not in the wheel): trained on the g2pM benchmark and model (Apache-2.0, Kakao Brain;
     sentences from Chinese Wikipedia, CC BY-SA), on Common Voice sentences (CC0), Tatoeba sentences (CC BY 2.0 FR),
     with readings from a teacher fine-tuned from bert-base-chinese (Apache-2.0). Treated as a CC BY-SA derivative.
-    ja-poly.g2p: none.
+    ja-poly.g2p (shipped in data/): trained on the furigana corpora of the National Diet Library (Aozora Bunko, no
+    copyright; bibliographic titles, CC BY 4.0), on human-reviewed furigana of Tatoeba sentences (CC BY 2.0 FR,
+    attribution: Tatoeba contributors, https://tatoeba.org), and on readings chosen with
+    japanese-hubert-base-phoneme-ctc (Apache-2.0) over Common Voice ja recordings (CC0). Evaluation only (nothing
+    shipped): JSUT basic5000 (CC BY-SA 4.0), ITA corpus (public domain), ROHAN4600 (CC0).
 
 ti (src/ti.rs): own rules, no data. Evaluation only (nothing of it is shipped): tests/ti_kaikki_dev.tsv and
     tests/ti_kaikki_test.tsv are derived from the Tigrinya entries of the English Wiktionary (CC BY-SA 4.0 / GFDL,
