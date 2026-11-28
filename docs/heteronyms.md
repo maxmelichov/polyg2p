@@ -69,8 +69,37 @@ with 50 or more gold decisions is below its rule accuracy):
   accent, so the tonal pairs are out of scope), Greek (the pairs differ in the written accent already),
   Turkish and Catalan (not measured further: Catalan `dona` is a noun in 98 of 99 treebank tokens, which is a
   lexicon fix, not a context decision).
-- Spanish, Polish, Czech, Hungarian, Finnish: no context-dependent class found (written accents, fixed stress
+- Spanish, Polish, Czech, Hungarian: no context-dependent class found (written accents, fixed stress
   or word-level lexicon matters), so there is no table.
+
+## Finnish boundary gemination
+
+Finnish doubles the first consonant of the next word after some verb forms (VISK § 34: *tule tänne*, *en otak
+kahvia*, *saako tullas sisään*). The forms that decide it are spelled like others: *antaa* is an A-infinitive
+(doubles) or a 3rd person (does not); *käy*, *voi*, *tee*, *halua*, *usko* are an imperative or connegative
+(double) or a 3rd person, a noun, a partitive (do not). `fi.rs` settles what the word itself settles
+(`DOUBLE`, `INFINITIVE`, the suffix rules for -lle, -nne, -tse, -sti, tuote-type -e, ta-forms). Every other
+vowel-final word of two or more syllables is `Trigger::Context`: `fi_ctx.rs` runs the encoder
+(`data/fi-ctx.g2p`, class 0 / 1 at the word's first character, same file format and windowing as the table
+models above) and the word doubles when it says 1. Without the file, or with `POLYG2P_CTX=0`, those words keep
+the dictionary default: no gemination. There is no cue-word code left in `fi.rs`.
+
+- Labels come from a morphological analyser, not from `fi.rs`: Stanza's Finnish UD features mapped to the VISK
+  classes (`tools/fi_ctx_rows.py`; connegative, A-infinitive, 2sg imperative, a 2sg "indicative" without the
+  final -t, the verb after a negative verb). Voikko (GPL) would do as the analyser and was not needed.
+- Model: 1.47 M parameters (d 192, 4 layers), int8 file 1.76 MB.
+- Measured on a hand-labelled set built from the grammar and independent of `fi.rs` (one row per word boundary
+  of a real sentence; test half locked, scored once; `tests/locked/`): boundary accuracy on the pre-registered
+  primary set (the four types VISK calls most regular, plus every non-trigger category, comma boundaries
+  excluded), 395 items: keyword rule 86.33%, model 93.16%; paired bootstrap of the difference: +6.8 points,
+  95% interval +3.8 to +10.1. Tier A alone 77.17 -> 92.39 (connegative 59.1 -> 90.9, imperative 71.7 -> 84.8,
+  A-infinitive 95.6 -> 97.8); the other trigger types and boundaries before a comma are unchanged (85.71, 100).
+- Where the model is worse than the rule: a 3rd person spelled like the trigger (*pitää*, *antaa*, *vaikuttaa*
+  before a verb; 2 of 51 such items, the rule 0). A noun spelled like an imperative (*tee* 'tea') is still wrong
+  in 5 of 37 nominal items (the rule: 6).
+  Known quirk: the analyser's features make the model double after *älä* itself; VISK § 34 gives no doubling
+  there, the evaluation set leaves it out as uncertain.
+- Not covered: the 3rd person possessive suffix *-nsa* (tier B), which neither the rule nor the model doubles.
 
 ## Cost bound and confidence
 
