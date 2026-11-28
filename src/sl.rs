@@ -9,13 +9,15 @@
 //! * stress, vowel length (`ː`, only under stress) and the vowel quality of `e o` (`ɛ e ə`, `ɔ o`) are
 //!   lexical. With the optional data pack, `sl.lex` (word -> finished IPA), `sl.sfx` (ending -> stressed
 //!   vowel counted from the end) and `sl.vq` (context -> vowel symbol) supply them; the lexicon wins,
-//!   `sfx` and `vq` guess for words outside it. Without the pack the stress is on the penultimate vowel,
+//!   `sfx` and `vq` guess for words outside it; an optional character-level stress tagger (`sl_stress.g2p`)
+//!   replaces the ending statistics for the stress of those words. Without the pack the stress is on the penultimate vowel,
 //!   every `e o` is open and nothing is long. The pitch accent is not written.
 
 use std::collections::HashMap;
 use std::sync::OnceLock;
 
 use crate::lexicon::Lexicon;
+use crate::tagger::{load_g2pt, Encoder, Lin};
 use crate::Out;
 
 pub const IMPLEMENTED: bool = true;
@@ -29,8 +31,74 @@ const UNSTRESSED: &[&str] = &[
     "mu", "ji", "nam", "vam", "jim", "me", "te", "nas", "vas", "jih",
 ];
 
+/// Character-level stress tagger (data pack file `sl_stress.g2p`, G2PT container, trained on accented forms of
+/// the pack's lemmas): the encoder trunk of `tagger.rs` over the letters with one logit per letter; the stressed
+/// syllable is the nucleus whose first letter has the largest logit.
+struct StressNet {
+    vocab: HashMap<char, usize>,
+    emb: Vec<f32>,
+    enc: Encoder,
+    out: Lin,
+    d: usize,
+    max_len: usize,
+}
+
+impl StressNet {
+    fn open(path: &std::path::Path) -> Option<StressNet> {
+        let bytes = std::fs::read(path).ok()?;
+        let (hv, mut bag) = load_g2pt(&bytes).ok()?;
+        if hv.get("kind")?.as_str()? != "stress" {
+            return None;
+        }
+        let c = hv.get("config")?;
+        let g = |k: &str| c.get(k).and_then(|v| v.as_u64()).map(|v| v as usize);
+        let (d, heads, layers, ff, max_len) = (g("d")?, g("heads")?, g("layers")?, g("ff")?, g("max_len")?);
+        if d == 0 || heads == 0 || d % heads != 0 || max_len == 0 {
+            return None;
+        }
+        let vocab: HashMap<char, usize> =
+            hv.get("vocab")?.as_object()?.iter().filter_map(|(k, v)| Some((k.chars().next()?, v.as_u64()? as usize))).collect();
+        let emb = bag.tensor("emb.weight").ok()?;
+        if emb.len() % d != 0 || vocab.values().any(|&i| (i + 1) * d > emb.len()) {
+            return None;
+        }
+        let enc = Encoder::from_bag(&mut bag, d, heads, layers, ff).ok()?;
+        let out = bag.lin("out").ok()?;
+        if out.out_dim() != 1 {
+            return None;
+        }
+        Some(StressNet { vocab, emb, enc, out, d, max_len })
+    }
+
+    /// Index (among the nuclei, `nuc` = char position of each nucleus) of the stressed syllable.
+    fn predict(&self, chars: &[char], nuc: &[usize]) -> Option<usize> {
+        let l = chars.len().min(self.max_len);
+        if l == 0 {
+            return None;
+        }
+        let d = self.d;
+        let mut x = vec![0f32; l * d];
+        for (p, ch) in chars.iter().take(l).enumerate() {
+            let id = self.vocab.get(ch).copied().unwrap_or(1);
+            x[p * d..(p + 1) * d].copy_from_slice(&self.emb[id * d..(id + 1) * d]);
+        }
+        self.enc.add_pos(&mut x, l);
+        let h = self.enc.run(x, l);
+        let mut logits = vec![0f32; l];
+        self.out.apply(&h, l, &mut logits);
+        let mut best: Option<(usize, f32)> = None;
+        for (k, &p) in nuc.iter().enumerate() {
+            if p < l && best.is_none_or(|b| logits[p] > b.1) {
+                best = Some((k, logits[p]));
+            }
+        }
+        best.map(|b| b.0)
+    }
+}
+
 struct Res {
     lex: Option<Lexicon>,
+    tag: Option<StressNet>,
     sfx: HashMap<String, usize>,
     vq: HashMap<String, String>,
 }
@@ -63,7 +131,8 @@ fn res() -> &'static Res {
                 }
             }
         }
-        Res { lex, sfx, vq }
+        let tag = crate::data_dir().map(|d| d.join("sl_stress.g2p")).filter(|p| p.exists()).and_then(|p| StressNet::open(&p));
+        Res { lex, tag, sfx, vq }
     })
 }
 
@@ -153,7 +222,14 @@ fn render(c: &[char], clitic: bool) -> String {
         Some(0)
     } else {
         let mut g = nv - 2;
+        let tagged = r.tag.as_ref().and_then(|t| t.predict(c, &nuc)).filter(|&i| i < nv);
+        if let Some(i) = tagged {
+            g = i;
+        }
         for k in (1..=8.min(n)).rev() {
+            if tagged.is_some() {
+                break;
+            }
             let suf: String = c[n - k..].iter().collect();
             if let Some(&fe) = r.sfx.get(&suf) {
                 if fe < nv {
