@@ -13,6 +13,8 @@ pass are `am.rs`'s.
    with `ɨ` before them (`ሓርሽ ħarɨʃ`, `መፍትሕ mɐftɨħ`); a guttural (`h ħ ʕ ʔ`) opens none. The Amharic cluster word list and the
    perfective endings are not carried over.
    A bare `x` takes the vowel before it (`ንስኻ nɨsɨxa`, `ፍሽኽታ fɨʃɨxta`; five of five dev words, none the other way).
+   A bare velar fricative (`x xʷ xʼ xʼʷ`) after a sixth-order `ɨ` does not close a syllable before a bare guttural (`ʔ ʕ ħ h`) that is
+   not the last letter: `ዝኽእል zɨxɨʔɨl`, `ይኽእል jɨxɨʔɨl` (a native rater's report; the rule is fitted to that one pattern, see below).
    The sixth-order `እ` is a bare `ʔ` like any bare consonant (`ምእሳር mɨʔsar`), and a carrier with a vowel keeps its stop after a
    consonant (`መልኣኽ mɐlʔax`).
 5. Proclitics for the three stems kept from Amharic's `STEMS` list: `ን ብ ዝ ከ ዘ` (`ክልተ`, `ሽድሽተ`, `ኤርትራ`).
@@ -59,3 +61,33 @@ vocabulary and no panic (`tests/ti.rs`, `tests/fuzz_panic.rs`).
 
 * Loans and clusters the syllabifier does not get: `ፕሮጀክት` gold `prodʒɐkt`, ours `pɨroʤɐkt`; `ሚኒስትሪ`; `ፊልም`.
 * One-off `ɨ` before an affricate or ejective (`ምጅማር`, `ምፍጻም`, `ምቕማጥ`): too few words to make a rule.
+
+## Gutturals and the sixth-order vowel (2026-11-28, `fix/ti-guttural-epenthesis`)
+
+A native rater reported `ዝኽእል` (*who can*) read `zɨxʔɨl`; the correct reading is `zɨxɨʔɨl`.
+
+What the sources say (NOTES in `docs/results/ti-guttural-notes.md`): Tigrinya syllables are CV and CVC; a medial cluster of three
+consonants and any word-initial cluster are broken by `ɨ`, a word-final two-consonant cluster takes a final vowel. None of the grammars
+read states a rule that `ɨ` is kept before a guttural as such. Wiktionary and the Rayya grammar show the opposite for most
+guttural contexts: a consonant plus a guttural makes a cluster (`ንሕና nɨħna`, `ምዕራብ mɨʕrab`, `ሰብዓ sɐbʕa`, `ዘርእና zɐrʔɨna`,
+`ቅንዕና kʼɨnʕɨna`, `ምስእዞም mɨsʔɨzom`). A general "gutturals keep `ɨ`" rule was tried (any non-guttural before a bare `ʔ ʕ ħ h`
+after `ɨ`): on the old Wiktionary test PER 1.53% -> 1.62% (`ቅንዕና` breaks), so it was rejected under the pre-registered criterion.
+The shipped rule is narrower: only the spirantised velars `x xʷ xʼ xʼʷ` (`ኸ ኽ ኾ ቐ`...), which Wikipedia and the Eastern Tigrinya
+description give as the allophone of `k kʼ` after a vowel or guttural, so `xʔ` is not a stable coda-onset pair.
+
+Evidence is thin and this is stated plainly: no Wiktionary or grammar word contains `x` followed by a bare guttural (checked on
+5,202 Ethiopic strings of the kaikki extract, forms included, plus 608 words of the Rayya grammar), so the rule rests on the rater's
+report and on the stem-initial reading (`ኽእል` alone is `xɨʔɨl`, and `ዝ-` is a proclitic). It changes no Wiktionary word.
+
+Measured (`tools/ti_eval.py`, same binary before/after):
+
+| set | before | after |
+|---|---|---|
+| old locked test (`ti_kaikki_test.tsv`, now dev: looked at twice) | PER 1.53% | PER 1.53% |
+| old dev | 0.90% | 0.90% |
+| guttural mini-test (`ti_guttural_test.tsv`, 85 words, sha256 `28c45576...`, scored once) | 79/85 words (92.9%), PER 1.37% | 79/85 words, PER 1.37% (identical) |
+
+The mini-test is Wiktionary headword-table forms (`forms[].roman`, not headwords, so disjoint from dev and test) whose letters are
+a guttural or a sixth-order consonant next to one. It was cut before the rule was written and not tuned on, but its diff against
+the old engine was looked at while exploring (the gold is romanization, so it measures agreement). It contains no `x`+guttural
+word, so it checks that the rule does not damage the other guttural contexts; it cannot measure the rule itself.
