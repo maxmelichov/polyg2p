@@ -27,7 +27,7 @@ class AmharicCodes(unittest.TestCase):
 
     def test_inline_alias_is_rewritten(self):
         g = polyg2p.Phonemizer.__new__(polyg2p.Phonemizer)
-        g._he = g._yi = g._ru = None
+        g._ru = None
         seen = []
 
         class Engine:

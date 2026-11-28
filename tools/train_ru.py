@@ -2,7 +2,7 @@
 """Russian context student: a character-level transformer ENCODER distilled from
 RUAccent's homograph classifier and ё tagger (labels from tools/ru_distill.py).
 
-Same block and weight file as the Hebrew tagger (tools/train_he.py, src/tagger.rs),
+Same block and weight file as the other context taggers (tools/g2pt_common.py, src/tagger.rs),
 so src/ru.rs runs it through `tagger::Tagger` unchanged. Heads per character:
   stress (2): is this character the stressed vowel of its word
   vow    (2): is this е really ё                           (the "yo" head)
@@ -30,7 +30,7 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from train_he import MHA, Block  # noqa: E402,F401  (same encoder block)
+from g2pt_common import MHA, Block  # noqa: E402,F401  (same encoder block)
 
 PAD, UNK = 0, 1
 N_CONS, N_VOW = 1, 2
@@ -173,7 +173,7 @@ def evaluate(model, rows, vocab, max_len, dev, tokens_per_batch=16000):
 
 
 def export(model, vocab, path, cfg, int8=False):
-    """G2PT file, identical layout to train_he.export (see src/tagger.rs)."""
+    """G2PT file, identical layout to g2pt_common.write_g2pt (see src/tagger.rs)."""
     sd = {k: v.detach().float().cpu().contiguous() for k, v in model.state_dict().items()}
     header = {"magic": "G2PT", "config": cfg, "vocab": vocab, "cons_vocab": ["-"], "vow_vocab": ["е", "ё"],
               "letter_cons": {}, "tensors": []}

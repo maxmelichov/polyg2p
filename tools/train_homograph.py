@@ -1,7 +1,7 @@
 """Sentence-level heteronym model: which reading of "lead", "read", "wind", ... a word has in its sentence.
 
 One design for every language (src/homograph.rs documents the input, the features and the file):
-a fastText-style hashed bag of features per unit, the encoder block of tools/train_he.py, and one
+a fastText-style hashed bag of features per unit, the encoder block of tools/g2pt_common.py, and one
 linear head read at the target word, masked to the target word's rows of the reading table. Only the
 reading table, the unit extractor (`en_homograph --units` for English), the silver recipes and the
 benchmark are per language.
@@ -27,7 +27,7 @@ import torch.nn.functional as F
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..")
 sys.path.insert(0, HERE)
-from train_he import Block, write_g2pt  # noqa: E402  (the encoder block src/tagger.rs mirrors)
+from g2pt_common import Block, write_g2pt  # noqa: E402  (the encoder block src/tagger.rs mirrors)
 import en_homograph_bench as bench  # noqa: E402
 
 N_BUCKETS, D, HEADS, LAYERS, FF, MAX_LEN = 16384, 160, 4, 4, 640, 128
@@ -338,7 +338,7 @@ def export(model, table, a, path, int8):
     cfg = {"d": D, "heads": HEADS, "layers": a.layers, "ff": FF, "max_len": MAX_LEN, "n_buckets": model.n_buckets, "n_out": len(table)}
     header = {"magic": "G2PT", "kind": "homograph", "lang": "en", "features": "v1", "config": cfg,
               "readings": [f"{w}\t{r}" for w, r, *_ in table], "tensors": []}
-    # the sentence encoder trunk uses the names of train_he.Tagger: pos.weight, enc.{l}.*, norm.*
+    # the sentence encoder trunk uses the names of the Tagger encoder trunk: pos.weight, enc.{l}.*, norm.*
     size = write_g2pt(sd, header, path, int8)
     print(f"{path}: {size / 1e6:.1f} MB")
 

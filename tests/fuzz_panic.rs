@@ -104,13 +104,18 @@ fn fr_word_initial_tient() {
 #[test]
 fn every_language_never_panics() {
     let mut failed = Vec::new();
-    // with POLYG2P_DATA set a Hebrew model is expected: a missing one fails the test, it is not skipped
+    // with POLYG2P_DATA set, every model this list expects must have loaded: a missing one fails the test, it is not
+    // skipped. Only languages polyg2p actually ships a model for belong here (not Hebrew or Yiddish: separate engines).
     if std::env::var_os("POLYG2P_DATA").is_some() {
-        assert!(engine().hebrew().has_model(), "POLYG2P_DATA is set but no Hebrew model (he-int8.g2p / he.g2p) loaded from it");
+        let g = engine();
+        let expected: &[(&str, bool)] = &[("ru (ru-ctx.g2p)", g.russian().has_context_model())];
+        for (name, loaded) in expected {
+            assert!(loaded, "POLYG2P_DATA is set but the {name} model did not load");
+        }
     }
-    for l in ["en", "es", "es-la", "it", "de", "ru", "he", "fr", "pt", "pl", "uk", "tr", "nl", "cs", "el", "ro", "hu", "fi", "sv", "id", "ca", "ar", "am", "ti", "bg", "da", "et", "hr", "lt", "lv", "sk", "sl", "en-gb", "en-au", "en-in"] {
+    for l in ["en", "es", "es-la", "it", "de", "ru", "fr", "pt", "pl", "uk", "tr", "nl", "cs", "el", "ro", "hu", "fi", "sv", "id", "ca", "ar", "am", "ti", "bg", "da", "et", "hr", "lt", "lv", "sk", "sl", "en-gb", "en-au", "en-in"] {
         let Some(lang) = Lang::parse(l) else { continue };
-        if !lang.implemented() || (l == "he" && polyg2p::data_dir().is_none()) {
+        if !lang.implemented() {
             continue;
         }
         let bad = fuzz(lang, 10_000, 0x2545f4914f6cdd1d);
@@ -119,4 +124,16 @@ fn every_language_never_panics() {
         }
     }
     assert!(failed.is_empty(), "{failed:#?}");
+}
+
+/// Hebrew and Yiddish are not part of polyg2p: the codes must be refused with a reason, not parsed into an engine
+/// that returns empty output.
+#[test]
+fn hebrew_and_yiddish_are_refused() {
+    for c in ["he", "heb", "iw", "he-il", "hep", "yi", "yid", "ji", "HE"] {
+        assert!(Lang::parse(c).is_none(), "{c} parsed");
+        let why = Lang::unsupported(c).unwrap_or_else(|| panic!("{c} has no refusal"));
+        assert!(why.starts_with("not supported"), "{why}");
+    }
+    assert!(Lang::unsupported("en").is_none());
 }

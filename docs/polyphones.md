@@ -12,15 +12,15 @@ the reading step.
 ## How it works
 
 `src/tagger.rs` now exposes its encoder body (character embedding, learned positions, pre-LayerNorm blocks, ReLU FFN,
-final LayerNorm, int8 kernels) as a shared type. The Hebrew / Russian tagger keeps its three heads on top
+final LayerNorm, int8 kernels) as a shared type. The Russian tagger keeps its three heads on top
 (`tests/tagger_parity.rs` records a digest of the committed `ru-ctx.g2p` outputs, identical before and after the
-refactor, and `tests/he_render.rs` passes unchanged). `src/polyphone.rs` puts one linear head over the reading
+refactor). `src/polyphone.rs` puts one linear head over the reading
 classes on the same encoder; the logits are masked to the character's own candidate readings (`char_classes` in the
 header), so a character can never receive a reading it does not have. Texts longer than the 128-character window are
 read in windows centred on each target.
 
 Weight file: G2PT container, header `"kind": "polyphone"`, plus `classes` and `char_classes`; a header without `kind`
-is the Hebrew tagger and loads as before. Files are looked up in the data directory as `zh-poly.g2p`,
+is the Russian-style tagger and loads as before. Files are looked up in the data directory as `zh-poly.g2p`,
 `yue-poly.g2p`, `ja-poly.g2p`; without the file `readings` returns an empty list. Train with
 `tools/train_polyphone.py` (tsv of `sentence<TAB>char_index<TAB>reading`, candidate-reading JSON).
 

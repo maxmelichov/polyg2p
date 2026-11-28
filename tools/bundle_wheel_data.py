@@ -30,7 +30,6 @@ ALLOW = {
     "ru_train.lex": "RUAccent dictionaries (Apache-2.0)",
     "ru_yo.lex": "RUAccent dictionaries (Apache-2.0)",
     "ru_yo_homographs.lex": "RUAccent dictionaries (Apache-2.0)",
-    "he-int8.g2p": "distilled from RenikudPlus (Apache-2.0)",
 }
 
 

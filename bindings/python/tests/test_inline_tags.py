@@ -33,7 +33,7 @@ import polyg2p  # noqa: E402
 def make():
     g = polyg2p.Phonemizer.__new__(polyg2p.Phonemizer)
     g.engine = _Engine()
-    g._he = g._yi = g._ru = None
+    g._ru = None
     return g
 
 

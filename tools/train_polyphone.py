@@ -1,4 +1,4 @@
-"""Polyphone reader trainer: char-level transformer encoder (the Hebrew student's block, tools/train_he.py) + one masked
+"""Polyphone reader trainer: char-level transformer encoder (the shared encoder block, tools/g2pt_common.py) + one masked
 classification head. Writes the G2PT file src/polyphone.rs loads (header kind=polyphone).
 
 usage: train_polyphone.py --train a.tsv b.tsv:2 --dev dev.tsv --test test.tsv --cands cands.json --out dir [--d 256 --layers 6 --ff 768]

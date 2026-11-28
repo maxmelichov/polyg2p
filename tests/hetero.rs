@@ -2,7 +2,7 @@
 //!
 //! `tables`, `no_model_unchanged` and the tagger-file tests need no model. `cases*`, `fr_never_leaks_into_phonemize`
 //! and `long_line_passes_are_bounded` need the model files and skip (do not
-//! fail) when a language's `<lang>-ctx.g2p` is not in POLYG2P_DATA, like the Hebrew tests:
+//! fail) when a language's `<lang>-ctx.g2p` is not in POLYG2P_DATA:
 //!   POLYG2P_DATA=<dir with pt-ctx.g2p, it-ctx.g2p ...> cargo test --test hetero -- --nocapture
 //! `tests/hetero_cases.tsv`: hand-written sentences, the class the reading must have; a leading `!` marks a
 //! case the shipped model misses (counted and printed, not asserted).
@@ -217,7 +217,7 @@ fn truncated_model_file_falls_back_to_rules() {
     let _ = std::fs::remove_dir(&dir);
 }
 
-/// The valid shipped Russian tagger still loads and runs (same loader as Hebrew).
+/// The valid shipped Russian tagger still loads and runs (same loader as the heteronym models).
 #[test]
 fn valid_tagger_still_runs() {
     let t = Tagger::from_bytes(&valid_model()).unwrap();

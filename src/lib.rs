@@ -9,7 +9,6 @@ pub mod en;
 pub mod en_accent;
 pub mod es;
 pub mod fold;
-pub mod he;
 pub mod hetero;
 pub mod homograph;
 pub mod tagger;
@@ -66,7 +65,6 @@ pub enum Lang {
     It,
     De,
     Ru,
-    He,
     Fr,
     Pt,
     Pl,
@@ -108,6 +106,15 @@ pub enum Lang {
 }
 
 impl Lang {
+    /// Why a language code is deliberately not served here (Hebrew and Yiddish have their own engines).
+    pub fn unsupported(s: &str) -> Option<&'static str> {
+        match s.to_ascii_lowercase().as_str() {
+            "he" | "heb" | "iw" | "he-il" | "hep" => Some("not supported: Hebrew is not part of polyg2p, use RenikudPlus"),
+            "yi" | "yid" | "ji" => Some("not supported: Yiddish is not part of polyg2p, use its own engine (phonikud-yi)"),
+            _ => None,
+        }
+    }
+
     pub fn parse(s: &str) -> Option<Lang> {
         match s.to_ascii_lowercase().as_str() {
             "en" | "en-us" | "en_us" | "eng" => Some(Lang::En),
@@ -123,7 +130,6 @@ impl Lang {
             "it" | "it-it" | "ita" => Some(Lang::It),
             "de" | "ge" | "de-de" | "deu" | "ger" => Some(Lang::De),
             "ru" | "ru-ru" | "rus" => Some(Lang::Ru),
-            "he" | "heb" | "iw" | "he-il" => Some(Lang::He),
             "fr" | "fr-fr" | "fra" | "fre" => Some(Lang::Fr),
             "pt" | "pt-br" | "por" => Some(Lang::Pt),
             "pl" | "pol" => Some(Lang::Pl),
@@ -180,7 +186,7 @@ impl Lang {
         })
     }
 
-    pub const ALL: &[Lang] = &[Lang::En, Lang::EnGb, Lang::EnAu, Lang::EnNz, Lang::EnIn, Lang::EnSc, Lang::EnIe, Lang::EnCa, Lang::Es, Lang::EsLa, Lang::It, Lang::De, Lang::Ru, Lang::He, Lang::Fr, Lang::Pt, Lang::Pl, Lang::Uk, Lang::Tr, Lang::Nl, Lang::Cs, Lang::El, Lang::Ro, Lang::Hu, Lang::Fi, Lang::Sv, Lang::Id, Lang::Ca, Lang::Ar, Lang::Am, Lang::Bg, Lang::Da, Lang::Et, Lang::Hr, Lang::Lt, Lang::Lv, Lang::Sk, Lang::Sl, Lang::Ti];
+    pub const ALL: &[Lang] = &[Lang::En, Lang::EnGb, Lang::EnAu, Lang::EnNz, Lang::EnIn, Lang::EnSc, Lang::EnIe, Lang::EnCa, Lang::Es, Lang::EsLa, Lang::It, Lang::De, Lang::Ru, Lang::Fr, Lang::Pt, Lang::Pl, Lang::Uk, Lang::Tr, Lang::Nl, Lang::Cs, Lang::El, Lang::Ro, Lang::Hu, Lang::Fi, Lang::Sv, Lang::Id, Lang::Ca, Lang::Ar, Lang::Am, Lang::Bg, Lang::Da, Lang::Et, Lang::Hr, Lang::Lt, Lang::Lv, Lang::Sk, Lang::Sl, Lang::Ti];
 
     pub fn code(self) -> &'static str {
         match self {
@@ -197,7 +203,6 @@ impl Lang {
             Lang::It => "it",
             Lang::De => "de",
             Lang::Ru => "ru",
-            Lang::He => "he",
             Lang::Fr => "fr",
             Lang::Pt => "pt",
             Lang::Pl => "pl",
@@ -231,7 +236,6 @@ impl Lang {
         match self {
             Lang::En | Lang::Es | Lang::EsLa | Lang::It | Lang::De | Lang::Ru => true,
             Lang::EnGb | Lang::EnAu | Lang::EnNz | Lang::EnIn | Lang::EnSc | Lang::EnIe | Lang::EnCa => true,
-            Lang::He => he::IMPLEMENTED,
             Lang::Fr => fr::IMPLEMENTED,
             Lang::Pt => pt::IMPLEMENTED,
             Lang::Pl => pl::IMPLEMENTED,
@@ -286,7 +290,6 @@ pub struct G2p {
     de: OnceLock<de::German>,
     it: OnceLock<it::Italian>,
     ru: OnceLock<ru::Russian>,
-    he: OnceLock<he::Hebrew>,
     poly: [OnceLock<Option<polyphone::Polyphone>>; 3],
     am: OnceLock<am::Gem>,
 }
@@ -296,7 +299,7 @@ impl G2p {
     /// Without it, each language falls back to its built-in resources and rules.
     pub fn new(data_dir: Option<&Path>) -> Self {
         let _ = DATA_DIR.set(data_dir.map(|p| p.to_path_buf()));
-        G2p { data_dir: data_dir.map(|p| p.to_path_buf()), en: OnceLock::new(), de: OnceLock::new(), it: OnceLock::new(), ru: OnceLock::new(), he: OnceLock::new(), poly: [OnceLock::new(), OnceLock::new(), OnceLock::new()], am: OnceLock::new() }
+        G2p { data_dir: data_dir.map(|p| p.to_path_buf()), en: OnceLock::new(), de: OnceLock::new(), it: OnceLock::new(), ru: OnceLock::new(), poly: [OnceLock::new(), OnceLock::new(), OnceLock::new()], am: OnceLock::new() }
     }
 
     fn file(&self, name: &str) -> Option<PathBuf> {
@@ -364,10 +367,6 @@ impl G2p {
         self.am.get_or_init(|| am::Gem::load(self.data_dir.as_deref()))
     }
 
-    pub fn hebrew(&self) -> &he::Hebrew {
-        self.he.get_or_init(|| he::Hebrew::load(self.data_dir.as_deref()))
-    }
-
     /// Phonemize running text. Bracketed tags (`[laughs]`, `[sighs]`) pass through unchanged.
     pub fn phonemize(&self, text: &str, lang: Lang) -> String {
         if text.contains('[') {
@@ -421,9 +420,6 @@ impl G2p {
         if lang == Lang::Ru {
             return self.russian().phonemize(text);
         }
-        if lang == Lang::He {
-            return self.hebrew().phonemize(text);
-        }
         let outs = self.plain_outs(text, lang, accent);
         let mut s = String::with_capacity(text.len() * 2);
         for o in &outs {
@@ -445,9 +441,9 @@ impl G2p {
     /// The words of `text` after the sentence pass, each with its source word
     /// (lower-case) and phonemes, before they are joined into one string. For
     /// tools that score one word in context (`tools/en_homograph_bench.py`).
-    /// Empty for Russian and Hebrew, which phonemize whole sentences.
+    /// Empty for Russian, which phonemizes whole sentences.
     pub fn phonemize_words(&self, text: &str, lang: Lang) -> Vec<(String, String)> {
-        if matches!(lang.base(), Lang::Ru | Lang::He) {
+        if matches!(lang.base(), Lang::Ru) {
             return Vec::new();
         }
         self.plain_outs(text, lang.base(), lang.accent())
@@ -479,7 +475,7 @@ impl G2p {
                 }
             }
             Lang::It => it::join(&mut outs),
-            Lang::De | Lang::Ru | Lang::He => {}
+            Lang::De | Lang::Ru => {}
             Lang::Fr => fr::join(&mut outs),
             Lang::Pt => pt::join(&mut outs),
             Lang::Pl => pl::join(&mut outs),
@@ -778,7 +774,6 @@ impl G2p {
             Lang::It => self.italian().word(&lw),
             Lang::De => self.german().word(w),
             Lang::Ru => self.russian().phonemize(w),
-            Lang::He => self.hebrew().phonemize(w),
             Lang::Fr => fr::word(&lw),
             Lang::Pt => pt::word(&lw),
             Lang::Pl => pl::word(&lw),
