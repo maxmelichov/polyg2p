@@ -1,0 +1,200 @@
+//! Tigrinya grapheme-to-phoneme: Ge'ez script (fidel) to IPA. Rules only.
+//!
+//! The script, the punctuation pass and the sentence pass are Amharic's ([`crate::am`]); what differs is
+//! the reading of a few rows and the first order:
+//!
+//! * `ሐ` is `ħ`, `ዐ` is `ʕ` (a consonant here, not a vowel carrier), `ኸ ዀ` are `x xʷ`, `ቐ ቘ` are `xʼ xʼʷ`
+//!   (`ʷ` before `ʼ`, the order the trained Amharic `kʼʷ` has); `ኀ` stays `h`. The letter table agrees with
+//!   HornMorpho's `ti_conv_ipa.txt` (Gasser), see `docs/results/ti.md`.
+//! * The first order is `ɐ`, and no guttural takes `a` there: `አ` `ʔɐ`, `ኣ` `ʔa`, `ሐ` `ħɐ`, `ዐ` `ʕɐ`.
+//! * A word does not start with a vowel: the glottal stop is written word-initially too, and a final bare
+//!   `እ` after a vowel is `ʔ` only.
+//! * The sixth-order `ɨ` is placed by the syllabification of `am.rs`, with the Tigrinya suffix set: only `-ን`
+//!   and `-ም` (`n m`) never close a final cluster, and a guttural (`h ħ ʕ ʔ`) opens none. The Amharic
+//!   cluster word list and the perfective endings do not apply and are not carried over.
+//! * `STEMS` keeps three stems whose `ɨ` stands next to a long consonant the script does not write.
+//!
+//! Gemination is not written in fidel and is not predicted: no sourced Tigrinya table exists, and none is
+//! guessed. Spirantisation of `k`/`q` after a vowel is not written either and not predicted. Digits and
+//! symbols are not read: they are word boundaries.
+
+use crate::am;
+use crate::Out;
+
+pub const IMPLEMENTED: bool = true;
+pub const DECIMAL: &str = "";
+pub const LETTERS: Option<&[&str; 26]> = None;
+
+/// One fidel as (consonant, labialized, vowel), Tigrinya reading. Built on [`am::fidel`]: the rows and
+/// the orders that differ are rewritten, everything else is Amharic's table.
+pub fn fidel(ch: char) -> Option<(&'static str, bool, &'static str)> {
+    let (c, lab, v) = am::fidel(ch)?;
+    let r = ch as u32 & !7;
+    let c = match r {
+        0x1210 => "ħ",
+        0x12B8 => "x",
+        0x1250 => "xʼ",
+        0x1258 => "xʼʷ",
+        0x12C0 => "xʷ",
+        0x12D0 => "ʕ",
+        _ => c,
+    };
+    // first order ɐ everywhere (am has ə, and a for the gutturals)
+    let v = if v == "ə" || (v == "a" && ch as u32 & 7 == 0 && ch != 'ፘ') { "ɐ" } else { v };
+    Some((c, lab, v))
+}
+
+fn is_vowel(p: &str) -> bool {
+    matches!(p, "ɐ" | "u" | "i" | "a" | "e" | "ɨ" | "o")
+}
+
+/// One-letter proclitics (and / negative, in, of / that, as, that), used for [`STEMS`].
+const PROCLITICS: [(char, &str); 5] = [('ን', "nɨ"), ('ብ', "bɨ"), ('ዝ', "zɨ"), ('ከ', "kɐ"), ('ዘ', "zɐ")];
+
+/// Stems read as listed when one of the letters in `.1` follows: (letters, next letter, phonemes, also after
+/// a proclitic). `ክልተ` *two* (Wiktionary `kɨlɨtːɐ`), `ሽድሽተ` *six* (`ʃɨdːɨʃtɐ`), `ኤርትራ` Eritrea (`ʔerɨtra`).
+const STEMS: [(&str, &str, &[&str], bool); 3] = [
+    ("ክል", "ተቲታቴ", &["k", "ɨ", "l", "ɨ"], true),
+    ("ሽድሽ", "ተቲታ", &["ʃ", "ɨ", "d", "ɨ", "ʃ"], true),
+    ("ኤር", "ት", &["ʔ", "e", "r", "ɨ"], false),
+];
+
+fn starts(w: &[char], p: &str) -> bool {
+    let mut n = 0;
+    p.chars().all(|c| {
+        n += 1;
+        w.get(n - 1) == Some(&c)
+    })
+}
+
+/// The [`STEMS`] entry the word starts with, with or without a proclitic: (letters consumed, phonemes).
+fn stem(w: &[char]) -> (usize, Vec<&'static str>) {
+    let procl = std::iter::once(None).chain(PROCLITICS.iter().map(Some));
+    for p in procl {
+        let skip = usize::from(p.is_some());
+        if p.is_some_and(|(c, _)| w.first() != Some(c)) {
+            continue;
+        }
+        for (s, next, ph, proclitic) in STEMS {
+            let k = skip + s.chars().count();
+            if (proclitic || skip == 0) && starts(&w[skip..], s) && w.get(k).is_some_and(|c| next.contains(*c)) {
+                let mut out = Vec::with_capacity(ph.len() + 2);
+                if let Some((_, pre)) = p {
+                    out.push(*pre);
+                    // hiatus after the proclitic: በአምስት bɐʔamɨst
+                    if is_vowel(ph[0]) {
+                        out.push("ʔ");
+                    }
+                }
+                out.extend_from_slice(ph);
+                return (k, out);
+            }
+        }
+    }
+    (0, Vec::new())
+}
+
+fn sonority(c: &str) -> u8 {
+    match c.trim_end_matches('ʷ') {
+        "w" | "j" => 4,
+        "l" | "r" => 3,
+        "m" | "n" | "ɲ" | "ŋ" => 2,
+        _ => 1,
+    }
+}
+
+/// May the word end in the cluster `c1 c2` by sonority alone (as in `am.rs`)? A guttural does not open one.
+/// `n m ʃ x` do not close one (the suffixes `-ን -ም -ሽ -ኽ`), and neither do the other consonants the Wiktionary
+/// pronunciations and romanizations write with `ɨ` before them at the end of a word (`ሓርሽ ħarɨʃ`, `ድንች dɨnɨtʃ`,
+/// `መፍትሕ mɐftɨħ`, `ብርጭቕ bɨrtʃʼɨxʼ`, `በግዕ bɐɡɨʕ`, `ቅንፍዝ kʼɨnɨfz`, `ብርግጽ bɨrɡɨsʼ`): `ʃ tʃ ħ ʕ ʔ xʼ sʼ z`.
+fn coda_ok(c1: &str, c2: &str) -> bool {
+    if matches!(c2, "n" | "m" | "x" | "ʃ" | "tʃ" | "ħ" | "ʕ" | "ʔ" | "xʼ" | "sʼ" | "z") || c1 == c2 || matches!(c1, "h" | "ħ" | "ʕ" | "ʔ") {
+        return false;
+    }
+    if matches!((c1, c2), ("t", "ʃ") | ("d", "ʒ") | ("d", "z") | ("t", "s")) {
+        return false;
+    }
+    let (s1, s2) = (sonority(c1), sonority(c2));
+    if s2 > 1 { s1 > s2 } else { s1 >= s2 }
+}
+
+/// Context-free phonemes of one word: its fidel letters as one run (anything else in the token is skipped).
+pub fn word(lw: &str) -> String {
+    let letters: Vec<char> = lw.chars().filter(|&c| fidel(c).is_some()).collect();
+    let seg: Vec<(&str, bool, &str)> = letters.iter().filter_map(|&c| fidel(c)).collect();
+    let n = seg.len();
+    let bare = |i: usize| seg[i].2.is_empty();
+    let (k0, mut ph) = stem(&letters);
+    // consonants since the last vowel
+    let mut coda = u8::from(ph.last().is_some_and(|p| !is_vowel(p)));
+    // may the last two consonants end the word as a cluster?
+    let fin = n >= 2 && bare(n - 2) && bare(n - 1) && coda_ok(seg[n - 2].0, seg[n - 1].0);
+    for i in k0..n {
+        let (c, lab, v) = seg[i];
+        let last = i + 1 == n;
+        if c == "ʔ" && !lab && !v.is_empty() {
+            // vowel carrier with a vowel (አ ኡ ኢ ኣ ኤ ኦ): the stop is written word-initially, after a vowel and after a
+            // consonant (መልኣኽ mɐlʔax, ሰብኣ sɐbʔa); the sixth-order እ is a bare ʔ like any other bare consonant
+            ph.push("ʔ");
+            ph.push(v);
+            coda = 0;
+        } else if !v.is_empty() {
+            ph.push(c);
+            if lab {
+                ph.push("ʷ");
+            }
+            ph.push(v);
+            coda = 0;
+        } else if !last && (ph.is_empty() || coda > 0) {
+            // opens a syllable
+            ph.push(c);
+            ph.push("ɨ");
+            coda = 0;
+        } else if !last
+            && ((i + 3 == n && fin)
+                || (seg[i + 1].0 == "ɲ" && !seg[i + 1].1 && !seg[i + 1].2.is_empty())
+                || (seg[i + 1].0 == "x" && !seg[i + 1].1)
+                || matches!((c, seg[i + 1].0), ("t", "ʃ") | ("d", "ʒ") | ("d", "z")))
+        {
+            // after a vowel, but it still opens a syllable: the final cluster comes first (ስምንት sɨmɨnt),
+            // ɲ is long before a vowel (ማንኛው manɨɲaw) and x takes the vowel before it (ንስኻ nɨsɨxa), t + ʃ must not read as the affricate (ቤትሻ betɨʃa)
+            ph.push(c);
+            ph.push("ɨ");
+            coda = 0;
+        } else if !last || coda == 0 {
+            // coda after a vowel (a word that is one bare consonant stays bare)
+            ph.push(c);
+            coda = 1;
+        } else if coda == 1 && fin {
+            ph.push(c);
+            coda = 2;
+        } else {
+            ph.push("ɨ");
+            ph.push(c);
+            coda = 1;
+        }
+    }
+    ph.concat()
+}
+
+/// The punctuation pass before the shared tokenizer: Amharic's ([`am::marks`]), and digits and symbols are
+/// word boundaries (nothing reads them). An unassigned code point inside the Ethiopic blocks is dropped
+/// without splitting the word, as every other letter [`fidel`] does not read.
+pub fn marks(text: &str) -> String {
+    let kept: String = text.chars().filter(|&c| c.is_alphabetic() || !matches!(c as u32, 0x1200..=0x135A | 0x1380..=0x138F | 0x2D80..=0x2DDF | 0xAB01..=0xAB2E)).collect();
+    am::marks(&kept).chars().map(|c| if c.is_ascii_digit() || matches!(c, '%' | '$' | '€' | '£' | '₪' | '¥' | '₽' | '&' | '+' | '@' | '°' | '=') { ' ' } else { c }).collect()
+}
+
+/// Number words: none.
+pub fn cardinal(_n: u128) -> Vec<String> {
+    Vec::new()
+}
+
+pub fn symbol(_c: char) -> Option<&'static str> {
+    None
+}
+
+/// Sentence pass: Amharic's (a mark never stands alone).
+pub fn join(outs: &mut Vec<Out>) {
+    am::join(outs);
+}

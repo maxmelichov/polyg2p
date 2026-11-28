@@ -120,6 +120,7 @@ adds the optional CC BY-SA lexicons described under [Licensing](#licensing).
 | Russian | `ru` | dictionaries, context model ([details](docs/russian.md)) | **98.9%** | | 62.4% |
 | Hebrew | `he` | sentence-level tagger ([details](docs/hebrew.md)) | | | |
 | Amharic | `am` | rules: Ge'ez script to IPA ([results](docs/results/am.md)) | not measured on this scale; 6.8% phone error on a 478-word Wiktionary gold, gemination set aside | | |
+| Tigrinya | `ti` | rules: Ge'ez script to IPA, Amharic's reading with the Tigrinya rows ([results](docs/results/ti.md)) | not measured on this scale; 2.0% phone error on a locked 415-word Wiktionary test (first version), 0.9% on the dev half after the epenthesis fix, gemination set aside | | |
 | Yiddish | `yi` | routed to [phonikud-yi](https://github.com/maxmelichov/phonikud-yi-blue-tts) | | | |
 
 ¹ Built from Wiktionary, so scoring on Wiktionary is optimistic. On a
@@ -129,7 +130,7 @@ Russian is an exact port of [Russian-G2P](https://github.com/maxmelichov/Russian
 with RUAccent's context models distilled into one 1.5M-parameter model.
 Hebrew is distilled from [RenikudPlus](https://github.com/maxmelichov/RenikudPlus).
 Arabic is scaffolded and waits for a context model like Hebrew's.
-Amharic gemination is not written in the script and is not predicted. An optional word table (below, `docs/results/am.md`) adds the unwritten long consonants for the words it lists.
+Amharic and Tigrinya gemination is not written in the script and is not predicted. An optional word table (below, `docs/results/am.md`) adds the unwritten long consonants for the words it lists.
 
 [docs/benchmarks.md](docs/benchmarks.md) has every table: all gold words,
 8.8 million Tatoeba sentences, unknown English words, memory, and how the
