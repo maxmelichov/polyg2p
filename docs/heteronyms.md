@@ -4,7 +4,7 @@ A heteronym is a word spelled one way and read two ways. A keyword rule ("the wo
 fragile, so for the languages below a small character-level encoder reads the whole sentence and picks the
 reading of each listed word. The rules stay as the fallback: **without the model file nothing changes, and the
 output is byte-identical to the rules.** English has its own work and Russian has `ru-ctx.g2p`
-([russian.md](russian.md)); Hebrew and Yiddish are not covered here.
+([russian.md](russian.md)); Hebrew and Yiddish are not part of polyg2p.
 
 ## How it works
 
@@ -14,8 +14,8 @@ output is byte-identical to the rules.** English has its own work and Russian ha
   `ph:<phonemes>` or `sub:<from>><to>` (the rules' phonemes with the last `<from>` replaced).
   A word `*suffix` stands for an open class (French `*tions`). `tag` is the part of speech or lemma a tagger
   gives for that reading (used to label training sentences). `mode = rule` keeps the rules for that word.
-- `<lang>-ctx.g2p` (optional pack, in the data directory): the encoder, the same `G2PT` file as the Hebrew and
-  Russian taggers, 1.46 M parameters, 1.7 MB as int8. The class of a word is the `vow` head read at its first
+- `<lang>-ctx.g2p` (optional pack, in the data directory): the encoder, the same `G2PT` file as the Russian
+  tagger, 1.46 M parameters, 1.7 MB as int8. The class of a word is the `vow` head read at its first
   character. The `cons` head is trained to predict the part of speech of every word (an auxiliary task that
   teaches syntax); it is ignored at run time.
 - `src/hetero.rs` runs after the per-word pass and before the language's sentence pass, only on sentences

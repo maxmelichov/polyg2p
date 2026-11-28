@@ -1,12 +1,11 @@
 """polyg2p: fast grapheme-to-phoneme for TTS, espeak-compatible IPA, Apache-2.0.
 
-Every language except Yiddish runs in the Rust core. The wheel bundles the
-English, Russian and Hebrew data; point ``POLYG2P_DATA`` (or ``data_dir``) at a
-folder with the optional CC BY-SA lexicons for German, Italian and others. Yiddish, and Hebrew
-when ``he.g2p`` is missing, are routed to their Python engines when installed:
+Every supported language runs in the Rust core. The wheel bundles the
+English and Russian data; point ``POLYG2P_DATA`` (or ``data_dir``) at a
+folder with the optional CC BY-SA lexicons for German, Italian and others.
 
-* he -> renikud-onnx (``pip install renikud-onnx``), only without ``he.g2p``
-* yi -> phonikud-yi (the ``yiddish_phonikud`` package from phonikud-yi-blue-tts)
+Hebrew and Yiddish are not part of polyg2p: Hebrew goes through RenikudPlus and Yiddish through
+its own engine. Asking for ``he`` or ``yi`` raises ``ValueError``.
 
     >>> from polyg2p import Phonemizer
     >>> g2p = Phonemizer()
@@ -30,9 +29,14 @@ from .vocab import unknown_symbols, VOCAB
 
 __all__ = ["Phonemizer", "Engine", "unknown_symbols", "VOCAB", "SUPPORTED_LANGS", "default_data_dir"]
 
-SUPPORTED_LANGS = tuple(dict.fromkeys(list(CORE_LANGS) + ["he", "yi"]))
+SUPPORTED_LANGS = tuple(CORE_LANGS)
+# codes that are refused on purpose, with the reason
+_UNSUPPORTED = {
+    "he": "Hebrew is not part of polyg2p, use RenikudPlus",
+    "yi": "Yiddish is not part of polyg2p, use its own engine (phonikud-yi)",
+}
 _ALIASES = {
-    "ge": "de", "en-us": "en", "eng": "en", "heb": "he", "iw": "he", "rus": "ru", "yid": "yi", "ji": "yi",
+    "ge": "de", "en-us": "en", "eng": "en", "heb": "he", "iw": "he", "he-il": "he", "hep": "he", "rus": "ru", "yid": "yi", "ji": "yi",
     # English accents: the aliases the Rust core accepts
     "en-uk": "en-gb", "en-gb-x-rp": "en-gb", "en-gb-scotland": "en-sc", "en-scotland": "en-sc",
     # Amharic: the codes Lang::parse accepts (am_ET arrives here as am-et)
@@ -43,7 +47,6 @@ _ALIASES = {
 # language codes may carry a region: <en-gb>…</en-gb>, <es-419>…</es-419>
 _INLINE = re.compile(r"<(\w+(?:[-_]\w+)*)>(.*?)</\1>", re.DOTALL)
 _TAG = re.compile(r"</?\w+(?:[-_]\w+)*>")
-_HEBREW = re.compile(r"[֐-׿]")
 
 
 def default_data_dir() -> Optional[Path]:
@@ -66,60 +69,20 @@ class Phonemizer:
 
     Args:
         data_dir: folder with lexicon/model files for the Rust core (default: shipped data).
-        hebrew: optional callable text -> IPA overriding the renikud backend.
-        yiddish: optional callable text -> IPA overriding the phonikud-yi backend.
         russian: optional callable text -> IPA overriding the built-in Russian path.
-        hebrew_speaker / hebrew_target_speaker: renikud speaker hints (0 unknown, 1 male, 2 female).
     """
 
     def __init__(
         self,
         data_dir: Optional[os.PathLike] = None,
-        hebrew: Optional[Callable[[str], str]] = None,
-        yiddish: Optional[Callable[[str], str]] = None,
         russian: Optional[Callable[[str], str]] = None,
-        hebrew_speaker: int = 0,
-        hebrew_target_speaker: int = 0,
     ):
         d = Path(data_dir) if data_dir else default_data_dir()
         self.engine = Engine(str(d) if d else None)
-        self._he, self._yi, self._ru = hebrew, yiddish, russian
-        self._he_spk = (hebrew_speaker, hebrew_target_speaker)
+        self._ru = russian
         self._lock = threading.Lock()
 
     # ------------------------------------------------------------ backends
-    def _hebrew(self, text: str) -> str:
-        if self._he is None:
-            with self._lock:
-                if self._he is None:
-                    try:
-                        from renikud_onnx import G2P  # type: ignore
-                    except ImportError as e:
-                        raise RuntimeError("Hebrew needs renikud-onnx: pip install renikud-onnx") from e
-                    g = G2P()
-                    spk, tgt = self._he_spk
-
-                    def he(t: str, _g=g) -> str:
-                        try:
-                            return _g.phonemize(t, speaker=spk, target_speaker=tgt)
-                        except TypeError:  # plain renikud-onnx without speaker hints
-                            return _g.phonemize(t)
-
-                    self._he = he
-        return self._he(text)
-
-    def _yiddish(self, text: str) -> str:
-        if self._yi is None:
-            with self._lock:
-                if self._yi is None:
-                    try:
-                        from yiddish_phonikud import engine  # type: ignore
-                    except ImportError as e:
-                        raise RuntimeError("Yiddish needs the phonikud-yi engine (yiddish_phonikud)") from e
-                    engine.load()
-                    self._yi = engine.text_to_ipa
-        return self._yi(text)
-
     def _russian(self, text: str) -> str:
         if self._ru is not None:
             return self._ru(text)
@@ -133,15 +96,8 @@ class Phonemizer:
         text = _TAG.sub("", text).strip()
         if not text:
             return ""
-        if lang == "he" or (lang not in ("yi",) and _HEBREW.search(text) and lang not in CORE_LANGS):
-            # the native Hebrew core wins when this build has it and no override was passed
-            if self._he is None and "he" in CORE_LANGS:
-                out = self.engine.phonemize(text, "he")
-                if out:  # empty = the Rust core has no he.g2p in its data dir
-                    return out
-            return self._hebrew(text)
-        if lang == "yi":
-            return self._yiddish(text)
+        if lang in _UNSUPPORTED:
+            raise ValueError(f"not supported: {_UNSUPPORTED[lang]}")
         if lang == "ru":
             return self._russian(text)
         if lang in CORE_LANGS:

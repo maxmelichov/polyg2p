@@ -203,10 +203,9 @@ cores, in order. espeak-ng runs in `phonemizer` batch mode with one job.
 | French | **394k sent/s** | 11.7k sent/s |
 | Portuguese | **477k sent/s** | 10.6k sent/s |
 | Russian, with the context model | **12.0k sent/s** | 9.6k sent/s |
-| Hebrew (`he-int8.g2p`, a 4.9M-param tagger on every sentence) | **1.9k sent/s** | |
 
 Single-threaded, a Russian sentence with a homograph costs about 0.35 ms in
-the context model and a Hebrew sentence about 1.7 ms. An unknown English word
+the context model. An unknown English word
 costs about 0.5 ms in the default model and 1.6 ms in the large one; results
 are cached, and affix and compound splitting resolves many words before the
 model is needed.

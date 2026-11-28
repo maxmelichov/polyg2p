@@ -28,8 +28,12 @@ fn main() {
         }
         return readings_main(l, &args);
     }
+    if let Some(why) = args.get(1).and_then(|l| polyg2p::Lang::unsupported(l)) {
+        eprintln!("g2p: {why}");
+        std::process::exit(2)
+    }
     let lang = args.get(1).and_then(|l| polyg2p::Lang::parse(l)).unwrap_or_else(|| {
-        eprintln!("usage: g2p <en|es|it|de|ru|he|...> [--data DIR] [--words]");
+        eprintln!("usage: g2p <en|es|it|de|ru|...> [--data DIR] [--words]");
         std::process::exit(2)
     });
     let data = args.iter().position(|a| a == "--data").and_then(|i| args.get(i + 1)).map(std::path::PathBuf::from);
