@@ -154,6 +154,9 @@ pub fn word(lw: &str) -> String {
             && ((i + 3 == n && fin)
                 || (seg[i + 1].0 == "ɲ" && !seg[i + 1].1 && !seg[i + 1].2.is_empty())
                 || (seg[i + 1].0 == "x" && !seg[i + 1].1)
+                // a velar fricative (spirantised k) does not close a syllable before a bare guttural that opens one:
+                // ዝኽእል zɨxɨʔɨl, not zɨxʔɨl (see docs/results/ti.md)
+                || (matches!(c, "x" | "xʷ" | "xʼ" | "xʼʷ") && ph.last() == Some(&"ɨ") && bare(i + 1) && matches!(seg[i + 1].0, "ʔ" | "ʕ" | "ħ" | "h") && i + 2 < n)
                 || matches!((c, seg[i + 1].0), ("t", "ʃ") | ("d", "ʒ") | ("d", "z")))
         {
             // after a vowel, but it still opens a syllable: the final cluster comes first (ስምንት sɨmɨnt),
