@@ -8,3 +8,4 @@ Three roles per evaluation file: **train**, **dev** (look as often as needed), *
 * Rules, list entries, thresholds and per-word switches are chosen on dev only. A test failure is never copied into a table or a training seed.
 * Agreement with another G2P is reported as "agreement with <name>", not as accuracy.
 * An erroneous manifest row is never edited or deleted (the append-only check would fail). Append a corrected row; the check treats a row whose path column is a path and whose hash column is 64 hex digits (swapped columns) as void. Done once: the two Slovenian stress rows of 9964467.
+* A pin for a removed rule is retired, not deleted: its file stays (hash unchanged) and gets a new manifest row whose note says RETIRED. Done for `tests/en_read_cases.tsv` when the English keyword rules were removed.
