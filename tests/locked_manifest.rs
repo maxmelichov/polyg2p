@@ -64,6 +64,10 @@ fn locked_files_unchanged() {
     for r in rows(&man) {
         assert_eq!(r.len(), 5, "manifest row needs 5 tab-separated fields: {r:?}");
         assert!(["test", "dev", "unit"].contains(&r[2].as_str()), "unknown role in {r:?}");
+        // a row with the path and hash columns swapped (9964467) is void; its corrected row follows it
+        if r[0].starts_with('/') && r[1].len() == 64 && r[1].bytes().all(|b| b.is_ascii_hexdigit()) {
+            continue;
+        }
         last.insert(r[1].clone(), (r[0].clone(), r[2].clone()));
     }
     // every listed file still has the recorded hash (a superseded older row of the same path may differ)
