@@ -1482,132 +1482,31 @@ fn syllables(w: &str) -> usize {
         .count()
 }
 
-/// Imperative / connegative forms spelled like another form: the 3rd person
-/// singular (hän käy, juo, syö, vie, luo, avaa, saa), a noun (tee, jää, voi) or a
-/// pronoun (muista). They geminate only as an imperative or connegative: after
-/// a negative verb, or (second field) at the start of a clause.
-const IMPERATIVE_CTX: &[(&str, bool)] = &[
-    ("käy", true),
-    ("juo", true),
-    ("syö", true),
-    ("vie", true),
-    ("luo", true),
-    ("tee", true),
-    ("muista", true),
-    ("avaa", true),
-    ("pelaa", true),
-    ("tapaa", true),
-    ("lupaa", true),
-    ("herää", true),
-    ("palaa", true),
-    ("saa", false),
-    ("jää", false),
-    ("voi", false),
-    ("ui", false),
-    ("myy", false),
-    ("lyö", false),
-    ("osaa", false),
+/// Forms of the imperative / connegative spelled like another form: the 3rd person singular (hän käy, juo, syö,
+/// vie, luo, avaa, saa), a noun (tee, jää, voi) or a pronoun (muista). Whether they geminate depends on their
+/// reading in the sentence: the context model decides (`fi_ctx`).
+const IMPERATIVE_CTX: &[&str] = &[
+    "käy",
+    "juo",
+    "syö",
+    "vie",
+    "luo",
+    "tee",
+    "muista",
+    "avaa",
+    "pelaa",
+    "tapaa",
+    "lupaa",
+    "herää",
+    "palaa",
+    "saa",
+    "jää",
+    "voi",
+    "ui",
+    "myy",
+    "lyö",
+    "osaa",
 ];
-
-/// Imperatives that open a clause another imperative can be coordinated with
-/// (ole hyvä ja avaa ovi; tule ja syö).
-const IMPERATIVE_HEAD: &[&str] = &[
-    "ole", "anna", "tule", "mene", "ota", "sano", "katso", "kuule", "odota", "laita", "pane", "lue", "istu", "lähde",
-    "nouse", "älä",
-];
-
-/// Words that start a new clause without a comma: the search for a governing
-/// verb or a negation stops there.
-const CLAUSE_BREAK: &[&str] = &[
-    "että", "kun", "jos", "koska", "vaikka", "kunnes", "jotta", "mutta", "vaan", "sillä", "joka", "jota", "jonka",
-    "jotka", "mikä", "minkä", "kuin",
-];
-
-/// Verb forms that take a first infinitive (VISK § 469-470: voida, saada,
-/// täytyä, pitää, haluta, osata, aikoa, yrittää, tarvita, kannattaa, alkaa,
-/// antaa, tahtoa, taitaa, saattaa, ehtiä, jaksaa, uskaltaa, viitsiä, muistaa,
-/// unohtaa, luvata, päättää, …) and the nouns and adjectives of `on pakko /
-/// aika / helppo / mahdollista tehdä`.
-const GOVERNOR: &[&str] = &[
-    "voi", "voin", "voit", "voimme", "voitte", "voivat", "voida", "voidaan", "voitiin", "voinut", "voineet", "voitu",
-    "voinee", "saa", "saan", "saat", "saamme", "saatte", "saavat", "sai", "sain", "sait", "saimme", "saitte", "saivat",
-    "saada", "saadaan", "saatiin", "saanut", "saaneet", "saatu", "pitää", "piti", "pidä", "pitänyt", "pitäneet", "osaa",
-    "osaan", "osaat", "osaamme", "osaatte", "osaavat", "osasi", "osasin", "osasit", "osasimme", "osasivat", "osata",
-    "osannut", "osanneet", "aikoo", "aikoi", "aikovat", "aikoivat", "aikonut", "aikoneet", "aikoa", "tarvita",
-    "kannata", "kannatti", "alkaa", "alkoi", "alkavat", "alkoivat", "alkanut", "alkaneet", "alan", "alat", "alamme",
-    "alatte", "aloin", "aloit", "aloimme", "anna", "antaa", "antoi", "annan", "annat", "annamme", "annatte", "antavat",
-    "antoivat", "annoin", "annoit", "antanut", "taitaa", "taitavat", "taisi", "taisin", "taisit", "päätti", "päätin",
-    "päätit", "päätimme", "päättivät", "päättää", "päätän", "päättänyt", "muista", "muistan", "muistat", "muisti",
-    "muistin", "muistaa", "muistanut", "mahtaa", "mahdan", "mahdat", "mahtoi", "sopii", "sopisi", "kuuluu", "kuului",
-    "kuuluisi", "helppo", "helppoa", "vaikea", "vaikeaa", "vaikeata", "hauska", "hauskaa", "mukava", "mukavaa", "kiva",
-    "kivaa", "ihana", "ihanaa", "hyvä", "parempi", "parasta", "paras", "pakko", "aika", "aikaa", "syytä", "tapana",
-    "tarkoitus", "varaa", "lupa", "oikeus", "tilaisuus", "mahdollisuus", "tärkeää", "tärkeä", "turha", "turhaa",
-    "vaarallista", "kiellettyä", "sallittua", "tarpeen", "kyky", "vaikeuksia", "ongelmia", "hankala", "hankalaa",
-    "järkevää", "viisasta", "pakollista", "mahdollista", "mahdotonta", "mahdoton", "tapa", "keino", "tarve",
-];
-const GOVERNOR_PREFIX: &[&str] = &[
-    "vois", "voitais", "sais", "saatais", "täyty", "pitäis", "halu", "osais", "aio", "aikois", "yrit", "tarvits",
-    "tarvin", "kannatta", "alkais", "antais", "tahdo", "tahto", "taida", "saata", "saatta", "saatto", "ehdi", "ehti",
-    "jaksa", "uskal", "viitsi", "kehta", "kehda", "unoh", "lupa", "luva", "käske", "käski", "salli", "tykkä", "tykä",
-    "rakasta",
-];
-
-/// The word without one enclitic particle (-ko, -han, -pa, -kin, -kaan, -kä).
-fn strip_clitic(s: &str) -> &str {
-    for enc in ["kaan", "kään", "kin", "han", "hän", "pa", "pä", "ko", "kö", "kä"] {
-        if let Some(r) = s.strip_suffix(enc) {
-            if r.chars().count() >= 2 {
-                return r;
-            }
-        }
-    }
-    s
-}
-
-/// Does this word form take a first infinitive as its complement?
-fn governs_infinitive(src: &str) -> bool {
-    let gov = |s: &str| {
-        GOVERNOR.contains(&s)
-            || GOVERNOR_PREFIX.iter().any(|p| s.starts_with(p)) && !s.starts_with("yrity")
-    };
-    gov(src) || {
-        let s = strip_clitic(src);
-        s != src && gov(s)
-    }
-}
-
-/// The negative verb: en, et, ei, emme, ette, eivät, the imperative älä, with
-/// an enclitic (eikä, enhän, eikö) or fused to a conjunction (ettei, ellen,
-/// miksei, muttei, vaikkei, jottei).
-fn is_negative(src: &str) -> bool {
-    const NEG: [&str; 7] = ["en", "et", "ei", "emme", "ette", "eivät", "älä"];
-    let s = strip_clitic(src);
-    NEG.contains(&src)
-        || NEG.contains(&s)
-        || ["ett", "ell", "joll", "miks", "mutt", "vaikk", "jott"]
-            .iter()
-            .any(|p| s.strip_prefix(p).is_some_and(|r| NEG[..6].contains(&r)))
-}
-
-/// Is there a word satisfying `hit` earlier in the same clause, at most `window`
-/// words back, with no pause or clause-opening conjunction in between?
-fn earlier_in_clause(outs: &[Out], k: usize, window: usize, hit: impl Fn(&str) -> bool) -> bool {
-    let mut j = k;
-    while j > 0 && k - j < window {
-        j -= 1;
-        if outs[j].pause_after {
-            return false;
-        }
-        let s = outs[j].src.as_str();
-        if hit(s) {
-            return true;
-        }
-        if CLAUSE_BREAK.contains(&s) {
-            return false;
-        }
-    }
-    false
-}
 
 /// An adverb in -sti (nopeasti, yleisesti, normaalisti, varmasti), as opposed to
 /// a noun (turisti, eversti, protesti) or a past tense (varasti, pelasti, järjesti).
@@ -1730,10 +1629,9 @@ fn possessive_nne(src: &str) -> bool {
 enum Trigger {
     No,
     Always,
-    /// only as a first infinitive (antaa, oppia, ilmaista)
-    Infinitive,
-    /// only as an imperative / connegative; `true`: also clause-initially
-    Imperative(bool),
+    /// the form can be an A-infinitive, 2nd person imperative or connegative (antaa, käy, tee, halua, usko) or
+    /// another word (3rd person, noun, partitive): the context model decides, and without it no gemination
+    Context,
 }
 
 fn trigger_class(src: &str) -> Trigger {
@@ -1741,14 +1639,14 @@ fn trigger_class(src: &str) -> Trigger {
     if NO_DOUBLE.contains(&src) || !src.chars().last().is_some_and(is_vowel) {
         return Trigger::No;
     }
-    if let Some((_, initial)) = IMPERATIVE_CTX.iter().find(|(w, _)| *w == src) {
-        return Trigger::Imperative(*initial);
+    if IMPERATIVE_CTX.contains(&src) {
+        return Trigger::Context;
     }
     if DOUBLE.contains(&src) || INFINITIVE.binary_search(&src).is_ok() {
         return Trigger::Always;
     }
     if INFINITIVE_CTX.binary_search(&src).is_ok() {
-        return Trigger::Infinitive;
+        return Trigger::Context;
     }
     let n = syllables(src);
     if n < 2 {
@@ -1766,43 +1664,23 @@ fn trigger_class(src: &str) -> Trigger {
     if hit {
         Trigger::Always
     } else {
-        Trigger::No
+        Trigger::Context
     }
 }
 
-/// Does word `k` geminate the initial consonant of the next one?
-///
-/// DOCUMENTED EXCEPTION: the `Infinitive` and `Imperative` branches below decide by a hand-written cue scan (a governor
-/// verb within 6 words back in the clause, a negative verb within 4, `GOVERNOR`, `INFINITIVE_CTX`, `IMPERATIVE_CTX`,
-/// `CLAUSE_BREAK`). That is the kind of rule the other languages lost; it stays only because the owner approved it
-/// until a Finnish context model replaces it (measured on the locked Finnish test: rule 87.6 / 98.7 against the plain
-/// default 44.1 / 79.7). Remove it when that model lands.
-fn doubles(outs: &[Out], k: usize) -> bool {
+/// Does word `k` geminate the initial consonant of the next one? `ctx` = the context model's decision for the
+/// ambiguous verb forms (`fi_ctx::decisions`); without a model they keep the dictionary default: no gemination.
+fn doubles(outs: &[Out], ctx: &[Option<bool>], k: usize) -> bool {
     match trigger_class(&outs[k].src) {
         Trigger::No => false,
         Trigger::Always => true,
-        Trigger::Infinitive => earlier_in_clause(outs, k, 6, governs_infinitive),
-        Trigger::Imperative(initial) => {
-            if earlier_in_clause(outs, k, 4, is_negative) {
-                return true;
-            }
-            if !initial {
-                return false;
-            }
-            if k == 0 || outs[k - 1].pause_after {
-                return true;
-            }
-            // ole hyvä ja avaa ovi: coordinated with the imperative that opens the clause
-            if matches!(outs[k - 1].src.as_str(), "ja" | "tai" | "sekä") {
-                let mut h = k - 1;
-                while h > 0 && !outs[h - 1].pause_after {
-                    h -= 1;
-                }
-                return IMPERATIVE_HEAD.contains(&outs[h].src.as_str());
-            }
-            false
-        }
+        Trigger::Context => ctx.get(k).copied().flatten().unwrap_or(false),
     }
+}
+
+/// Is this word one the context model decides (any vowel-final word the lists and suffix rules do not settle)?
+pub fn ctx_word(o: &Out) -> bool {
+    trigger_class(&o.src) == Trigger::Context
 }
 
 /// First consonant phone of a word's phonemes, if it starts with one.
@@ -1822,13 +1700,13 @@ fn initial_consonant(ph: &str) -> Option<(usize, &str)> {
 
 /// Sentence pass: boundary gemination and word-final n before k/p, the way
 /// espeak writes them.
-pub fn join(outs: &mut [Out]) {
+pub fn join(outs: &mut [Out], ctx: &[Option<bool>]) {
     let n = outs.len();
     for k in 0..n.saturating_sub(1) {
         if outs[k].pause_after || outs[k].ph.is_empty() || outs[k + 1].ph.is_empty() {
             continue;
         }
-        let geminate = doubles(outs, k);
+        let geminate = doubles(outs, ctx, k);
         let (a, b) = outs.split_at_mut(k + 1);
         let prev = &mut a[k];
         let cur = &mut b[0];
@@ -2785,27 +2663,27 @@ mod tests {
         }
     }
 
-    /// Boundary gemination by context: an infinitive geminates only after a
-    /// governing verb, an imperative only after a negative verb or clause-initially
-    /// (Wiktionary, Appendix:Finnish pronunciation, "final gemination").
+    /// Lexically settled gemination (imperatives, -e nominatives, -lle, -nne, ...) and the default for the forms the
+    /// context model decides (A-infinitive / imperative / connegative spelled like another form: antaa, käy, voi, tee):
+    /// without `fi-ctx.g2p` they do not geminate. The model's decisions are pinned in tests/fi_ctx.rs.
     #[test]
-    fn gemination_context() {
+    fn gemination_without_model() {
         check(&[
             ("Hän antaa meille vaatteet.", "hæn ˈantaː mˈeilːe vːˈaːtːeːt."),
-            ("Voisitko antaa hänelle tämän?", "vˈoisɪtko ˈantaː hːˈænelːe tːˈæmæn?"),
+            ("Voisitko antaa hänelle tämän?", "vˈoisɪtko ˈantaː hˈænelːe tːˈæmæn?"),
             ("Tomi käy kirkossa.", "tˈomɪ kˈæy kˈirkosːa."),
-            ("Se ei käy päinsä.", "se ei kˈæy pːˈæinsæ."),
+            ("Se ei käy päinsä.", "se ei kˈæy pˈæinsæ."),
             ("Tule tänne.", "tˈule tːˈænːe."),
             ("Gangsterijoukko varasti rahaa.", "ɡˈaŋsterɪjˌoukːo vˈarastɪ rˈahaː."),
             ("Tom pitää siitä.", "tˈom pˈitæː sˈiːtæ."),
             ("Minun pitää lähteä.", "mˈinum pˈitæː lˈæhteæ."),
             ("Hän haluaa tehdä sen.", "hæn hˈaluaː tˈehdæ sːˈen."),
-            ("Voin antaa sen sinulle.", "vˈoin ˈantaː sːˈen sˈinulːe."),
-            ("En voi tehdä sitä.", "en vˈoi tːˈehdæ sːˈitæ."),
-            ("Ei saa tulla sisään.", "ei sˈaː tːˈulːa sːˈisæːn."),
+            ("Voin antaa sen sinulle.", "vˈoin ˈantaː sˈen sˈinulːe."),
+            ("En voi tehdä sitä.", "en vˈoi tˈehdæ sːˈitæ."),
+            ("Ei saa tulla sisään.", "ei sˈaː tˈulːa sːˈisæːn."),
             ("Tom käy koulua.", "tˈom kˈæy kˈoulua."),
-            ("Älä käy kimppuun.", "ˈælæ kˈæy kːˈimpːuːn."),
-            ("Mene ja avaa kaikki ovet.", "mˈene jːa ˈavaː kːˈaikːɪ ˈovet."),
+            ("Älä käy kimppuun.", "ˈælæ kˈæy kˈimpːuːn."),
+            ("Mene ja avaa kaikki ovet.", "mˈene jːa ˈavaː kˈaikːɪ ˈovet."),
             ("He puhuvat helposti kaikesta.", "he pˈuhuvat hˈelpostɪ kːˈaikesta."),
             ("Turisti kävi kaupassa.", "tˈurɪstɪ kˈævɪ kˈaupasːa."),
             ("Hän pelasti kissan.", "hæm pˈelastɪ kˈisːan."),
@@ -2865,7 +2743,7 @@ mod tests {
         for w in super::NO_DOUBLE.iter() {
             assert_eq!(trigger_class(w), Trigger::No, "{w}");
         }
-        assert_eq!(trigger_class("antaa"), Trigger::Infinitive);
+        assert_eq!(trigger_class("antaa"), Trigger::Context);
         assert_eq!(trigger_class("tehdä"), Trigger::Always);
     }
 

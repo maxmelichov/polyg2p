@@ -33,6 +33,7 @@ pub mod el;
 pub mod ro;
 pub mod hu;
 pub mod fi;
+mod fi_ctx;
 mod fi_verbs;
 pub mod sv;
 pub mod id;
@@ -456,6 +457,15 @@ impl G2p {
             .collect()
     }
 
+    /// For training and checking the Finnish boundary-gemination model (`tools/fi_ctx_check.py`): the encoder
+    /// input of `text` and, per word, (character offset in it, word, is one of the ambiguous verb forms).
+    pub fn fi_ctx_input(&self, text: &str) -> (String, Vec<(usize, String, bool)>) {
+        let outs = self.token_outs(text, Lang::Fi);
+        let (t, offs) = fi_ctx::encoder_input(&outs);
+        let words = outs.iter().zip(offs).filter_map(|(o, p)| p.map(|p| (p, o.src.clone(), fi::ctx_word(o)))).collect();
+        (t, words)
+    }
+
     /// The sentence pass of `lang` over the words of `text` (`token_outs`).
     fn plain_outs(&self, text: &str, lang: Lang, accent: Option<en_accent::Accent>) -> Vec<Out> {
         let mut outs = self.token_outs(text, lang);
@@ -480,7 +490,10 @@ impl G2p {
             Lang::El => el::join(&mut outs),
             Lang::Ro => ro::join(&mut outs),
             Lang::Hu => hu::join(&mut outs),
-            Lang::Fi => fi::join(&mut outs),
+            Lang::Fi => {
+                let ctx = fi_ctx::decisions(self, &outs, fi::ctx_word);
+                fi::join(&mut outs, &ctx)
+            }
             Lang::Sv => sv::join(&mut outs),
             Lang::Id => id::join(&mut outs),
             Lang::Ca => ca::join(&mut outs),

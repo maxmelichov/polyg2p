@@ -98,6 +98,12 @@ OPTIONAL data packs (not part of the Apache-2.0 distribution)
     The label chain carries CC BY-SA terms, so these files are distributed apart from the wheel,
     like the CC BY-SA lexicons. See docs/heteronyms.md.
 
+fi-ctx.g2p (Finnish boundary-gemination model, data/, not in the wheel)
+    Character-level encoder trained on sentences from freely licensed running text (CC BY 2.0 FR and CC0 sentence
+    collections), labelled by a Stanza (Apache-2.0) Finnish model trained on Universal Dependencies treebanks
+    (CC BY-SA 4.0). The label chain carries CC BY-SA terms, so the file stays out of the wheel like the
+    <lang>-ctx.g2p models above. Voikko (GPL) was not used. See docs/heteronyms.md.
+
 uk.lex (optional Ukrainian stress lexicon, data pack, not in the wheel)
     Built by tools/uk_kaikki.py from the kaikki.org extract of en.wiktionary (stress-marked headwords and inflected
     forms) plus tools/uk_stress.py output from WikiPron / Wiktionary. Wiktionary text is dual-licensed CC BY-SA 4.0
