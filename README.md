@@ -94,7 +94,7 @@ adds the optional CC BY-SA lexicons described under [Licensing](#licensing).
 
 | Language | Code | How it works | polyg2p | with lexicon pack | espeak-ng |
 |---|---|---|---|---|---|
-| English | `en` | CMUdict, context rules, small transformer for unknown words | **97.9%** | | 96.7% |
+| English | `en` | CMUdict, optional heteronym model, small transformer for unknown words | **97.9%** | | 96.7% |
 | English accents | `en-gb`, `en-au`, `en-nz`, `en-in`, `en-sc`, `en-ie`, `en-ca` | the English engine plus accent rules; `en-gb` adds a Britfone word list ([docs/english-accents.md](docs/english-accents.md)) | not measured on this scale; `en-gb` against a UK dictionary: see the linked page | | |
 | Spanish | `es`, `es-419` | rules; `es-419` writes Latin American seseo and yeísmo | **99.5%** | | 99.3% |
 | Italian | `it` | rules, stress and vowel-quality statistics | **98.6%** | **99.7%** | 87.1% |
@@ -195,7 +195,7 @@ Raw text can go straight in:
 | `ru_*.lex` | RUAccent dictionaries | Apache-2.0 | yes | stress falls back to suffix rules |
 | `ru-ctx.g2p` | distilled from RUAccent | Apache-2.0 | compiled in | |
 | `he-int8.g2p` | distilled from RenikudPlus | Apache-2.0 | yes | Hebrew needs it or renikud-onnx |
-| `en_homograph.g2p` | trained on Wikipedia Homograph Data, Tatoeba, WordNet (see `LICENCE_NOTES.txt` beside it) | CC BY-SA text, CC BY, WordNet | no | English heteronyms (read, lead, wind, ...) use context rules; `POLYG2P_EN_HOMOGRAPH=off` ignores the file |
+| `en_homograph.g2p` | trained on Wikipedia Homograph Data, Tatoeba, WordNet (see `LICENCE_NOTES.txt` beside it) | CC BY-SA text, CC BY, WordNet | no | English heteronyms (read, lead, wind, ...) keep their dictionary reading without it; `POLYG2P_EN_HOMOGRAPH=off` ignores the file |
 | `de.lex` | ipa-dict, Wiktionary | CC BY-SA | no | German uses rules |
 | `it.lex`, `nl.lex`, `sv.lex`, `pt.lex` | WikiPron, Wiktionary (`it.lex` also from the stress-marked IPA in the kaikki.org extract, `tools/it_kaikki.py`) | CC BY-SA | no | rules only |
 | `uk.lex` | Wiktionary stress marks (kaikki.org extract, `tools/uk_kaikki.py`) + WikiPron | CC BY-SA 4.0 / GFDL | no | stress from endings and word starts |

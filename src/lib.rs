@@ -559,19 +559,6 @@ impl G2p {
                 }
             }
             match t {
-                Tok::Word(w) if lang == Lang::En && w == "St" && toks.get(ti + 1) == Some(&Tok::Punct('.')) => {
-                    // Baker St. is → street; St. Paul → saint (en.rs)
-                    let nw = next_word(ti + 2);
-                    let saint = nw.is_some_and(|w| w.chars().next().is_some_and(|c| c.is_uppercase()));
-                    if saint {
-                        self.push_word(&mut outs, w, lang);
-                    } else {
-                        self.push_word(&mut outs, "street", lang);
-                        if nw.is_some() {
-                            skip = ti + 2;
-                        }
-                    }
-                }
                 Tok::Word(w) if toks.get(ti + 1) == Some(&Tok::Punct('.')) && {
                     let lw = w.to_lowercase();
                     // multi-part abbreviations: z.B., d.h., sig.ra, i.d.R., d.v.s. (the longest key wins)
