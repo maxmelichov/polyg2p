@@ -13,3 +13,4 @@
 2026-11-28	/mnt/data30/g2p_plans_1128/ctx_work/fi_h8/halfB_words.txt	2806a3103da632db604097318c325c82c9b42e3e3cc3544078d55a9b08279b35	-	-	lists from half A: precision 99.5 recall 68.1; shipped (in-sample) 99.7/98.8
 2026-11-28_17:08:51	tests/ti_kaikki_test.tsv	98c90f292bbdbb7e4e86cf2bbe16e10daf347a5c55f4e7d01911d11cc4baff90	-	-	PER 2.00% (word acc 382/415), gate <= 3% passed
 2026-11-28	/mnt/data30/g2p_plans_1128/failed7_work/da/da_test2.tsv	ef4f9685644439419f691ca927bc2e3fcec8e0ac2e34aebfe5fe8fa6f5fcd44b	-	ea9c0bdd40e95b7276b0ab35bd65ab5373edabfce6f26c3e1fd716db8e040b9d	word acc 80.92% (n 18074), PER 3.42%, stod F1 0.922; gates 75 / 6.0 / 0.85 met; model-only pack, no lexicon
+2026-11-28	/mnt/data30/g2p_plans_1128/failed7_work/stress/sl/test2.tsv	516bad0a3b0170a992487352424f70357d9f7fba5eee601d893883f41d4dd396	-	ad38e216f1a12378138ef2bae6a3d666fb1ba85817c4048ea7103ca635bacdff	stress acc 91.37% (n 76405), gate 88% met; tagger only, lexicon off
