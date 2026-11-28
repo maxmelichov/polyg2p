@@ -65,7 +65,7 @@ liaison (`peut-être` pøtɛtʁ, `va-t-il`, `est-ce`), and hyphenated numbers
 `quand/dont/dans/chez/sans/sous/en/on/un/mon`, prenominal adjectives, number words
 incl. the last part of a hyphenated number) blocked by h-aspiré and punctuation.
 No keyword picks a sense: `l'est` is always the compass point, `-tions` keeps the noun reading /sjɔ̃/, `neuf`
-keeps /nœf/ before every word. The optional liaison consonant of `est`, `pas`, `tout` ... is a lexical latent
+takes /nœv/ before ans/heures/autres/hommes as fixed lexical sandhi (like six/dix). The optional liaison consonant of `est`, `pas`, `tout` ... is a lexical latent
 consonant applied before a vowel and is kept; whether a speaker makes it has no text cue.
 
 `cardinal`: 1990 hyphenated spelling below a million, `million(s)`/`milliard(s)` as

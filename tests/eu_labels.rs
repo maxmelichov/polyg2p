@@ -154,11 +154,13 @@ fn cs_se_not_joined() {
 }
 
 /// No keyword sense lists in French: `l'est` is the compass point, `tous` before a consonant the determiner /tu/,
-/// before a vowel /tuz/ (next-sound sandhi), `neuf` keeps its dictionary reading.
+/// before a vowel /tuz/ (next-sound sandhi), `neuf` /nœv/ before ans/heures/autres/hommes is fixed sandhi.
 #[test]
 fn fr_no_sense_keywords() {
     assert_eq!(p("fr", "Il l'est aussi."), "il lˈɛst osˈi.");
     assert_eq!(p("fr", "Ils sont tous partis."), "il sˈɔ̃ tu paʁtˈi.");
     assert!(p("fr", "Ils sont tous ensemble.").contains("tuz"));
-    assert!(p("fr", "neuf heures").starts_with("nˈœf "), "{}", p("fr", "neuf heures"));
+    // neuf is fixed lexical sandhi (/v/ before ans, heures, autres, hommes), not a sense decision
+    assert!(p("fr", "neuf heures").starts_with("nˈœv "), "{}", p("fr", "neuf heures"));
+    assert!(p("fr", "neuf euros").starts_with("nˈœf "), "{}", p("fr", "neuf euros"));
 }
