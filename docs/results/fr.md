@@ -59,11 +59,14 @@ clitics (`l'homme`, `qu'il`, `jusqu'à`, `p'tit`), hyphen compounds with interna
 liaison (`peut-être` pøtɛtʁ, `va-t-il`, `est-ce`), and hyphenated numbers
 (`vingt-et-un`, `dix-huit` dizɥit, `quatre-vingt-dix-neuf`, `deux-cents`).
 
-`join`: phrase-final stress for function words, sandhi of `six/dix/huit/neuf/plus/tous`
-(`si mwa` / `siz ɑ̃` / `sis`; `plyz`/`ply`/`plys`; `tu le ʒuʁ`), obligatory liaison
+`join`: phrase-final stress for function words, sandhi of `six/dix/huit/plus/tous` by the next sound
+(`si mwa` / `siz ɑ̃` / `sis`; `plyz`/`ply`/`plys`; `tu` / `tuz`), obligatory liaison
 (determiners, clitic pronouns, `est/c'est/ont/sont`, `très/plus/bien/rien`,
 `quand/dont/dans/chez/sans/sous/en/on/un/mon`, prenominal adjectives, number words
 incl. the last part of a hyphenated number) blocked by h-aspiré and punctuation.
+No keyword picks a sense: `l'est` is always the compass point, `-tions` keeps the noun reading /sjɔ̃/, `neuf`
+keeps /nœf/ before every word. The optional liaison consonant of `est`, `pas`, `tout` ... is a lexical latent
+consonant applied before a vowel and is kept; whether a speaker makes it has no text cue.
 
 `cardinal`: 1990 hyphenated spelling below a million, `million(s)`/`milliard(s)` as
 separate words, `et` in 21/31/.../71, `quatre-vingts`/`cents` plural rule.
