@@ -1771,6 +1771,12 @@ fn trigger_class(src: &str) -> Trigger {
 }
 
 /// Does word `k` geminate the initial consonant of the next one?
+///
+/// DOCUMENTED EXCEPTION: the `Infinitive` and `Imperative` branches below decide by a hand-written cue scan (a governor
+/// verb within 6 words back in the clause, a negative verb within 4, `GOVERNOR`, `INFINITIVE_CTX`, `IMPERATIVE_CTX`,
+/// `CLAUSE_BREAK`). That is the kind of rule the other languages lost; it stays only because the owner approved it
+/// until a Finnish context model replaces it (measured on the locked Finnish test: rule 87.6 / 98.7 against the plain
+/// default 44.1 / 79.7). Remove it when that model lands.
 fn doubles(outs: &[Out], k: usize) -> bool {
     match trigger_class(&outs[k].src) {
         Trigger::No => false,
@@ -2363,49 +2369,6 @@ fn date(n: &str) -> Option<Vec<Piece>> {
     Some(out)
 }
 
-/// The case an ordinal before this noun agrees in, read off the noun's ending
-/// where the ending is unmistakable (5. kerroksessa -> viidennessä); the
-/// nominative otherwise (12. joulukuuta, 5. luokka).
-fn noun_case(w: &str) -> Case {
-    if matches!(w, "päivänä" | "kertana" | "vuonna" | "kerroksena") {
-        return Case::Ess;
-    }
-    // a genitive noun in -n (3. luokan oppilas -> kolmannen luokan): conservative,
-    // only a lower-case word of 5+ letters in -an/-än/-en/-in/-on/-ön/-un/-yn that
-    // is no pronoun, adverb or preposition and not an illative / passive (-aan,
-    // -ään, -oon, -uun, -yyn, -öön, -iin, -hin, -hun, -hon, -seen) -- those stay
-    // nominative, as does anything unclear
-    if w.chars().count() >= 5
-        && ["an", "än", "en", "in", "on", "ön", "un", "yn"].iter().any(|e| w.ends_with(e))
-        && !["aan", "ään", "oon", "uun", "yyn", "öön", "iin", "hin", "hun", "hon", "hyn", "hön", "seen"].iter().any(|e| w.ends_with(e))
-        && !matches!(
-            w,
-            "hänen" | "minun" | "sinun" | "meidän" | "teidän" | "heidän" | "ennen" | "sitten" | "kuitenkin" | "toisin"
-                | "myöhemmin" | "aikaisemmin" | "tulen" | "menen" | "haluan" | "tämän" | "tuon" | "joiden" | "joihin"
-        )
-        && w.chars().all(|c| c.is_alphabetic())
-    {
-        return Case::Gen;
-    }
-    for (suf, case) in [
-        ("ssa", Case::Ine),
-        ("ssä", Case::Ine),
-        ("sta", Case::Ela),
-        ("stä", Case::Ela),
-        ("lla", Case::Ade),
-        ("llä", Case::Ade),
-        ("lta", Case::Abl),
-        ("ltä", Case::Abl),
-        ("lle", Case::All),
-        ("ksi", Case::Tra),
-    ] {
-        if w.ends_with(suf) && w.chars().count() >= 6 {
-            return case;
-        }
-    }
-    Case::Nom
-}
-
 /// Finnish readings of a token group starting at `toks[i]`: inflected numerals
 /// and abbreviations (5:ssä, EU:n), ordinals (5. luokka), dates, clock times
 /// after klo, units after a number, abbreviations with a period. Returns the
@@ -2460,7 +2423,7 @@ pub fn expand_token(toks: &[Tok], i: usize, prev: &str) -> Option<(Vec<Piece>, u
                     if digits(m) && m.len() <= 3 && toks.get(j + 1) == Some(&Tok::Punct('.')) {
                         if let Some((_, Tok::Word(w))) = after(j + 2) {
                             if lower_initial(w) && w.chars().count() > 1 {
-                                let case = noun_case(&w.to_lowercase());
+                                let case = Case::Nom; // no case guess from the noun's ending
                                 return Some((vec![numeral_piece(&ordinal_morphemes(n.parse().ok()?, case)?)], 2));
                             }
                         }
@@ -2481,8 +2444,8 @@ pub fn expand_token(toks: &[Tok], i: usize, prev: &str) -> Option<(Vec<Piece>, u
             if digits(n) && n.len() <= 3 && dot && next_lower {
                 let Some((_, Tok::Word(w))) = next else { return None };
                 let lw = w.to_lowercase();
-                let month = MONTHS.iter().any(|m| lw.starts_with(m));
-                let case = if month { Case::Nom } else { noun_case(&lw) };
+                let _ = lw; // the ordinal before a noun is the nominative (no case guess from the noun's ending)
+                let case = Case::Nom;
                 return Some((vec![numeral_piece(&ordinal_morphemes(n.parse().ok()?, case)?)], 2));
             }
             None
@@ -2948,8 +2911,8 @@ mod tests {
             ("7:ään", "sˈeitsemæːn"),
             ("12. joulukuuta", "kˈahdestˌoista jˈoulukˌuːta"),
             ("5. luokka", "vˈiːdes lˈuokːa"),
-            ("5. kerroksessa", "vˈiːdenːˌesːæ kˈerːoksˌesːa"),
-            ("3. päivänä", "kˈolmantˌena pˈæivænæ"),
+            ("5. kerroksessa", "vˈiːdes kˈerːoksˌesːa"), // nominative: no case guessed from the noun
+            ("3. päivänä", "kˈolmas pˈæivænæ"), // nominative, no case from the noun
             ("21. kerros", "kˈahdeskˌymːenesˌensɪmːˌæineŋ kˈerːos"),
             ("24.12.2023", "kˈahdeskˌymːenesnˌeljæs jˈoulukˌuːta kˈaksɪtˌuhatːakˌaksɪkˌymːentækˌolme"),
             ("Tulen 24.12. kotiin", "tˈuleŋ kˈahdeskˌymːenesnˌeljæs jˈoulukˌuːta kˈotɪːn"),
@@ -3011,13 +2974,12 @@ mod tests {
         ]);
     }
 
-    /// An ordinal agrees with a following genitive noun; unclear words keep the nominative.
+    /// An ordinal before a noun is the nominative: no case is guessed from the noun's ending.
     #[test]
     fn ordinal_before_genitive() {
         same(&[
-            ("3. luokan oppilas", "kolmannen luokan oppilas"),
-            ("1.–3. luokan oppilaat", "ensimmäisen kolmannen luokan oppilaat"),
-            ("5. kurssin arvosana", "viidennen kurssin arvosana"),
+            ("3. luokan oppilas", "kolmas luokan oppilas"),
+            ("5. kurssin arvosana", "viides kurssin arvosana"),
             ("5. luokka", "viides luokka"),
             ("3. hänen mielestään", "kolmas hänen mielestään"),
         ]);

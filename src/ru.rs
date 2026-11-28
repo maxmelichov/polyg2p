@@ -30,7 +30,7 @@
 //! | `ru_yo.lex`             | `yo.tsv.gz`                 | ё-spelling                    |
 //! | `ru_yo_homographs.lex`  | `yo_homographs.tsv.gz`      | ё-spelling (context decides)  |
 //! | `ru_homographs.lex`     | `homographs.tsv.gz`         | `i1,i2,...` most likely first |
-//! | `ru_homograph_ctx.lex`  | `homograph_ctx.tsv.gz`      | stress index for `p|prev|w` / `n|w|next` |
+//! | `ru_homograph_ctx.lex`  | `homograph_ctx.tsv.gz`      | no longer read (neighbour-word keyed stress table, removed) |
 //! | `ru_suffix.lex`         | `suffix_stress.tsv.gz`      | stress position from the end  |
 //! | `ru_train.lex`          | `train_words.tsv.gz`        | stressed-vowel index          |
 
@@ -1182,9 +1182,8 @@ fn number_repl(num: Num, frac: Option<Num>, frac_len: usize, nxt_w: &str) -> Str
     if MONTHS_GEN.contains(&nxt_w) && num.in_range(1, 31) {
         return ordinal(number_to_words(&num, false), "neut");
     }
-    let feminine = (nxt_w.ends_with('а') || nxt_w.ends_with('я') || nxt_w.ends_with('ь'))
-        && !matches!(nxt_w, "человека" | "года" | "раза" | "дня" | "рубля");
-    let fem = feminine && matches!(num.m100 % 10, 1 | 2) && !matches!(num.m100, 11 | 12);
+    // no gender guess from the ending of the next word: the masculine / default form
+    let fem = false;
     number_to_words(&num, fem).join(" ")
 }
 
@@ -1404,28 +1403,7 @@ fn py_split(s: &str) -> Vec<String> {
 // the sentence pipeline
 // ===========================================================================
 
-const VSE_PLURAL_NEXT: &[&str] = &[
-    "были", "ваши", "вместе", "вы", "двое", "другие", "люди", "мои", "мы", "наши", "они", "остальные", "свои", "стали",
-    "такие", "те", "трое", "эти",
-];
-const VSE_SINGULAR_NEXT: &[&str] = &[
-    "ближе", "более", "будет", "было", "в", "время", "дело", "еще", "ещё", "же", "знаю", "и", "как", "кончено", "кругом",
-    "ли", "на", "не", "одно", "остальное", "от", "по", "понятно", "равно", "с", "так", "таки", "то", "у", "хорошо",
-    "что", "это",
-];
 const YO_LITERARY_E: &[&str] = &["далеко", "недалеко"];
-
-/// все (all, plural) vs всё (everything): the orthography rarely writes ё.
-fn vse(next_word: Option<&str>) -> &'static str {
-    let Some(n) = next_word else { return "всё" };
-    if VSE_SINGULAR_NEXT.contains(&n) {
-        return "всё";
-    }
-    if VSE_PLURAL_NEXT.contains(&n) || ["ые", "ие", "ия", "ы", "ют", "ят", "ли", "ны", "и"].iter().any(|e| n.ends_with(e)) {
-        return "все";
-    }
-    "всё"
-}
 
 fn is_ru_vowel(c: char) -> bool {
     matches!(c, 'а' | 'е' | 'ё' | 'и' | 'о' | 'у' | 'ы' | 'э' | 'ю' | 'я')
@@ -1621,7 +1599,6 @@ pub struct Russian {
     hom: Tier,
     suf: Tier,
     train: Tier,
-    ctx: Tier,
     yo_hom: Tier,
     latin: Option<LatinFn>,
     /// `ru-ctx.g2p`: the native homograph / ё context student, if present
@@ -1640,7 +1617,6 @@ impl Russian {
             hom: Tier::open(dir, "ru_homographs.lex"),
             suf: Tier::open(dir, "ru_suffix.lex"),
             train: Tier::open(dir, "ru_train.lex"),
-            ctx: Tier::open(dir, "ru_homograph_ctx.lex"),
             yo_hom: Tier::open(dir, "ru_yo_homographs.lex"),
             latin: None,
             ctx_model: Self::load_ctx(dir),
@@ -1668,9 +1644,9 @@ impl Russian {
         self
     }
 
-    /// Which lexicon tiers are loaded: (accents, yo, homographs, suffix, train, ctx, yo_homographs).
-    pub fn tiers_loaded(&self) -> [bool; 7] {
-        [&self.acc, &self.yo, &self.hom, &self.suf, &self.train, &self.ctx, &self.yo_hom].map(|t| t.0.is_some())
+    /// Which lexicon tiers are loaded: (accents, yo, homographs, suffix, train, yo_homographs).
+    pub fn tiers_loaded(&self) -> [bool; 6] {
+        [&self.acc, &self.yo, &self.hom, &self.suf, &self.train, &self.yo_hom].map(|t| t.0.is_some())
     }
 
     /// Russian text -> normalized IPA in the training-label conventions.
@@ -1752,8 +1728,8 @@ impl Russian {
         &self,
         tok: &str,
         idx: usize,
-        nxt: Option<&str>,
-        prv: Option<&str>,
+        _nxt: Option<&str>,
+        _prv: Option<&str>,
         yo_label: Option<bool>,
         models: Option<&dyn ContextModels>,
         marked: Option<&dyn Fn() -> String>,
@@ -1765,12 +1741,6 @@ impl Russian {
                 if lbl && let Some(v) = self.yo_hom.get(&w) {
                     w = v.to_string();
                 }
-            } else if w == "все" && (nxt.is_some() || prv.is_some()) {
-                let v = vse(nxt);
-                if v == "все" {
-                    return ("вс+е".to_string(), "context");
-                }
-                w = v.to_string();
             }
         } else if no_yo && let Some(v) = self.yo.get(&w) {
             w = v.to_string();
@@ -1800,16 +1770,8 @@ impl Russian {
                     return (m.choose_stress(idx, &marked(), &hyps), "homograph-model");
                 }
             }
-            let mut kk = cands.first().copied().unwrap_or(0);
-            let mut tt = "homograph-prior";
-            let keys = [format!("p|{}|{}", prv.unwrap_or("<s>"), w), format!("n|{}|{}", w, nxt.unwrap_or("</s>"))];
-            for key in &keys {
-                if let Some(v) = self.ctx.int(key) {
-                    kk = v;
-                    tt = "homograph-prior-ctx";
-                    break;
-                }
-            }
+            let kk = cands.first().copied().unwrap_or(0);
+            let tt = "homograph-prior";
             k = kk;
             tier = tt;
         } else if let Some(v) = self.acc.int(&w) {
@@ -2229,7 +2191,7 @@ mod tests {
     fn numbers() {
         assert_eq!(expand_numbers("9 мая"), "девятое мая");
         assert_eq!(expand_numbers("2000 году"), "двухтысячном году");
-        assert_eq!(expand_numbers("21 книга"), "двадцать одна книга");
+        assert_eq!(expand_numbers("21 книга"), "двадцать один книга"); // no gender guess from the next word
         assert_eq!(expand_numbers("1 000 000"), "один миллион");
         assert_eq!(expand_numbers("5%"), "пять процентов");
         assert_eq!(expand_numbers("1,25"), "одна целая двадцать пять сотых");

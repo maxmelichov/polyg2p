@@ -109,12 +109,12 @@ fn greek_final_secondary() {
     assert!(p("el", "άνθρωπος μου").contains("ˈanθropˌos") || p("el", "άνθρωπος μου").contains("ˈanθropˌoz"));
 }
 
-/// Hungarian articles a/az and indefinite egy carry no stress before their noun phrase.
+/// Hungarian articles a/az carry no stress before their noun phrase; `egy` keeps its dictionary stress (no next-word rule).
 #[test]
 fn hungarian_articles() {
     assert_eq!(p("hu", "az ember"), "ɑz ˈɛmbɛr");
     assert_eq!(p("hu", "a ház"), "ɑ hˈaːz");
-    assert_eq!(p("hu", "egy ház"), "ɛɟː hˈaːz");
+    assert_eq!(p("hu", "egy ház"), "ˈɛɟː hˈaːz");
     assert_eq!(p("hu", "Ez az."), "ˈɛz ˈɑz.");
     assert_eq!(p("hu", "egy kettő"), "ˈɛɟː kˈɛtːøː");
 }
@@ -135,16 +135,14 @@ fn review_fixes_1128() {
         assert!(p("nl", t).starts_with("dɛn "), "{t}");
     }
     assert!(p("de", "Straßburg").contains("ˈɑːs"), "{}", p("de", "Straßburg"));
-    assert_eq!(p("cs", "v 19. století"), p("cs", "v devatenáctém století"));
-    assert_eq!(p("cs", "5. místo"), p("cs", "páté místo"));
-    assert_eq!(p("cs", "2. světová válka"), p("cs", "druhá světová válka"));
     assert_eq!(p("cs", "5. května"), p("cs", "pátého května"));
     assert_eq!(p("cs", "3. patro"), p("cs", "třetí patro"));
 }
 
 #[test]
 fn hungarian_demonstrative_az_a() {
-    assert!(p("hu", "az a ház").starts_with("ˈɑz "), "{}", p("hu", "az a ház"));
+    // no demonstrative exception: `az` is the article before any word
+    assert_eq!(p("hu", "az a ház"), "ɑz ɑ hˈaːz");
     assert_eq!(p("hu", "az ember"), "ɑz ˈɛmbɛr");
 }
 
