@@ -223,6 +223,7 @@ def main():
     ap.add_argument("--hours", type=float, default=99)
     ap.add_argument("--eval-every", type=int, default=1000)
     ap.add_argument("--int8", action="store_true")
+    ap.add_argument("--init", default=None, help="start from this ru-ctx.pt (state dict) instead of random weights")
     a = ap.parse_args()
     random.seed(0)
     torch.manual_seed(0)
@@ -235,6 +236,8 @@ def main():
     cfg = dict(d=a.d, heads=a.heads, layers=a.layers, ff=a.ff, max_len=a.max_len,
                n_vocab=len(vocab) + 2, n_cons=N_CONS, n_vow=N_VOW)
     model = Student(cfg["n_vocab"], a.d, a.heads, a.layers, a.ff, a.max_len).to(dev)
+    if a.init:
+        model.load_state_dict(torch.load(a.init, map_location=dev))
     nparam = sum(p.numel() for p in model.parameters())
     print(f"train {len(train)} test {len(test)} vocab {len(vocab)} params {nparam/1e6:.2f}M dev {dev} cfg {cfg}", flush=True)
     opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=0.01, betas=(0.9, 0.98))

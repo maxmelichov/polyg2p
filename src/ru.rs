@@ -299,6 +299,25 @@ fn stress_exceptions() -> &'static HashMap<&'static str, i64> {
     })
 }
 
+/// `data/ru_hom_single.tsv`: forms the homograph table lists with several candidates but that OpenRussian and
+/// Wiktionary both give ONE stress (`tools/ru_single_stress.py`). The sentence cannot change the stress of such a
+/// form, so the context student never decides it. Applies only where the homograph table is loaded.
+const HOM_SINGLE_TSV: &str = include_str!("../data/ru_hom_single.tsv");
+
+fn hom_single() -> &'static HashMap<&'static str, i64> {
+    static T: std::sync::OnceLock<HashMap<&'static str, i64>> = std::sync::OnceLock::new();
+    T.get_or_init(|| {
+        HOM_SINGLE_TSV
+            .lines()
+            .filter(|l| !l.starts_with('#') && !l.trim().is_empty())
+            .filter_map(|l| {
+                let mut f = l.split('\t');
+                Some((f.next()?, f.next()?.trim().parse().ok()?))
+            })
+            .collect()
+    })
+}
+
 fn lookup(table: &[(&str, &'static str)], k: &str) -> Option<&'static str> {
     table.iter().find(|(a, _)| *a == k).map(|(_, v)| *v)
 }
@@ -1761,6 +1780,10 @@ impl Russian {
             k = e;
             tier = "exception";
         } else if let Some(hv) = self.hom.get(&w) {
+            if let Some(&e) = hom_single().get(w.as_str()) {
+                // one stress in both dictionaries: not a homograph, the student is not consulted
+                return (insert_plus(&w, py_pick(&vs, e)), "dict-single");
+            }
             let cands: Vec<i64> = hv.split(',').filter_map(|x| x.trim().parse().ok()).collect();
             if let (Some(m), Some(marked)) = (models, marked) {
                 // [c for c in hom[w] if c < len(vs)], then vs[c] (Python indexing)
@@ -2169,6 +2192,25 @@ mod tests {
             assert_eq!(f.len(), 3, "{l}");
             let k: usize = f[1].parse().expect(l);
             assert!(k < vowel_offsets(f[0]).len(), "{l}");
+        }
+    }
+
+    #[test]
+    fn hom_single_table_is_well_formed() {
+        // forms with one stress in both dictionaries: a vowel index inside the word, no clash with the exceptions
+        let t = hom_single();
+        assert!(t.len() > 1000);
+        for (w, &k) in t {
+            assert!(k >= 0 && (k as usize) < vowel_offsets(w).len(), "{w}");
+            assert!(stress_exceptions().get(w).is_none_or(|&e| e == k), "{w}");
+        }
+        // the forms the context student used to get wrong in sentences
+        for (w, k) in [("могут", 0), ("быстро", 0), ("гораздо", 1), ("живы", 0)] {
+            assert_eq!(t.get(w), Some(&k), "{w}");
+        }
+        // real homographs stay with the student
+        for w in ["руки", "замок", "стоит", "дома"] {
+            assert!(!t.contains_key(w), "{w}");
         }
     }
 

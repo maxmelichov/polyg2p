@@ -14,7 +14,7 @@ fn digest() {
         }
     }
     println!("DIGEST {acc}");
-    // value recorded on x86_64 from the commit before the encoder was factored out of the tagger
+    // value recorded on x86_64 for the committed ru-ctx.g2p (int8, 14M parameters, tools/train_ru.py --d 384 --layers 8); it replaced the earlier 1.5M student (9220334301654860735)
     #[cfg(not(target_arch = "aarch64"))]
-    assert_eq!(acc, 9220334301654860735);
+    assert_eq!(acc, 5807916490573078541);
 }
