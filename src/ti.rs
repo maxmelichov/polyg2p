@@ -185,7 +185,7 @@ pub fn word(lw: &str) -> String {
 /// without splitting the word, as every other letter [`fidel`] does not read.
 pub fn marks(text: &str) -> String {
     let kept: String = text.chars().filter(|&c| c.is_alphabetic() || !matches!(c as u32, 0x1200..=0x135A | 0x1380..=0x138F | 0x2D80..=0x2DDF | 0xAB01..=0xAB2E)).collect();
-    am::marks(&kept).chars().map(|c| if c.is_ascii_digit() || matches!(c, '%' | '$' | '€' | '£' | '₪' | '¥' | '₽' | '&' | '+' | '@' | '°' | '=') { ' ' } else { c }).collect()
+    am::marks_plain(&kept).chars().map(|c| if c.is_ascii_digit() || matches!(c, '%' | '$' | '€' | '£' | '₪' | '¥' | '₽' | '&' | '+' | '@' | '°' | '=') { ' ' } else { c }).collect()
 }
 
 /// Number words: none.

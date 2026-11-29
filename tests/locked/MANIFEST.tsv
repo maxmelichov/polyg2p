@@ -51,3 +51,6 @@ ad488f1621ab170908c842ae45edd6514235088aa0fff4d6077c44144f08148a	/mnt/data30/g2p
 28c45576dca1b769a5716419237dd602eed82bebcebdca60a51b9478c2a20005	tests/ti_guttural_test.tsv	test	2026-11-28	ti guttural mini-test: 85 Wiktionary table forms (forms[].roman, disjoint from dev/test) with a guttural next to a sixth-order consonant; romanization gold; cut before the rule, not tuned on, diff looked at; scored once
 98c90f292bbdbb7e4e86cf2bbe16e10daf347a5c55f4e7d01911d11cc4baff90	tests/ti_kaikki_test.tsv	dev	2026-11-28	scored a second time (ti guttural work, 11-28): two looks, so dev from now on
 7fefdb87bf7919ad9bd450c85166d256a81fdd5ba2ce39daaab7488aa30f64bc	tests/ti_cases.tsv	unit	2026-11-28	ti rule pins + x-before-guttural pins (native rater report)
+b854bda7d2896589cd05d05201b3d8a9b25b51d1c8ce1489d05b7e6a34418288	tests/am_cases.tsv	dev	2026-11-28	rules tuned on this gold (fit); four rows updated for listed abbreviations and Ethiopic numerals
+67560dc345b5d5a66976559e302337d6e4e7c50d51db0c22648060b67c30bfa7	tests/am_numerals.tsv	test	2026-11-28	Ethiopic numeral strings, values per Unicode/Wikipedia; scored once (LOOKS.tsv)
+49f18d8e68feb13bd41d863b692b2dc64fae188fa2ce6b615b4168b18bccfe64	tests/am_abbr.tsv	test	2026-11-28	Amharic abbreviations and their readings; scored once (LOOKS.tsv)

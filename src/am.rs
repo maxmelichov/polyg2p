@@ -910,11 +910,35 @@ const SPOKEN: &[char] = &['%', '$', '€', '£', '₪', '¥', '₽', '&', '+', '
 /// * Anything else is a space: hyphens and dashes, slashes, Latin letters, other
 ///   scripts, Ethiopic numerals.
 pub fn marks(text: &str) -> String {
+    marks_with(text, true)
+}
+
+/// [`marks`] without the Amharic numeral and abbreviation readings (Tigrinya shares the punctuation pass).
+pub fn marks_plain(text: &str) -> String {
+    marks_with(text, false)
+}
+
+fn marks_with(text: &str, read: bool) -> String {
     let src: Vec<char> = text.chars().collect();
     let mut s = String::with_capacity(text.len() + 16);
     let mut i = 0;
     while i < src.len() {
         let c = src[i];
+        if read && is_numeral(c) {
+            // Ethiopic numerals become the digits they stand for, so that the shared number
+            // code (and the prefix / suffix gluing: `፭ኛ` -> `5ኛ` -> `አምስተኛ`) reads them.
+            let n = src[i..].iter().take_while(|&&d| is_numeral(d)).count();
+            s.push_str(&numeral_value(&src[i..i + n]).to_string());
+            i += n;
+            continue;
+        }
+        if let Some((n, exp)) = abbr_at(&src, i).filter(|_| read) {
+            s.push(' ');
+            s.push_str(exp);
+            s.push(' ');
+            i += n;
+            continue;
+        }
         i += 1;
         if matches!(c, '፡' | ':') && src.get(i) == Some(&c) {
             while src.get(i) == Some(&c) {
@@ -935,6 +959,94 @@ pub fn marks(text: &str) -> String {
     s
 }
 
+/// Ethiopic numeral signs: ፩-፱ (1-9), ፲-፺ (10-90), ፻ (100), ፼ (10 000), U+1369..U+137C.
+fn is_numeral(c: char) -> bool {
+    matches!(c as u32, 0x1369..=0x137C)
+}
+
+/// Value of a run of Ethiopic numerals (Unicode Standard, Ethiopic: ፻ multiplies the digits written
+/// before it by 100 and ፼ by 10 000; a bare sign means one: `፻` 100, `፼` 10 000;
+/// `፬፻፸፭` 475, `፰፼፴፮፻፺፪` 83 692, `፼፼` 10^8).
+pub fn numeral_value(run: &[char]) -> u128 {
+    let (mut total, mut group, mut small) = (0u128, 0u128, 0u128);
+    for &c in run {
+        let v = c as u32 - 0x1369; // 0..=8 digits, 9..=17 tens, 18 hundred, 19 myriad
+        match v {
+            0..=8 => small = small.saturating_add(v as u128 + 1),
+            9..=17 => small = small.saturating_add((v as u128 - 8) * 10),
+            18 => {
+                group = group.saturating_add(small.max(1).saturating_mul(100));
+                small = 0;
+            }
+            _ => {
+                let g = group.saturating_add(small);
+                total = if g == 0 {
+                    if total == 0 { 10_000 } else { total.saturating_mul(10_000) }
+                } else {
+                    total.saturating_add(g.saturating_mul(10_000))
+                };
+                group = 0;
+                small = 0;
+            }
+        }
+    }
+    total.saturating_add(group).saturating_add(small)
+}
+
+static ABBR: std::sync::OnceLock<Vec<(Vec<char>, String)>> = std::sync::OnceLock::new();
+
+/// The closed abbreviation list (`am_abbr.tsv`), longest key first.
+fn abbreviations() -> &'static Vec<(Vec<char>, String)> {
+    ABBR.get_or_init(|| {
+        let mut v: Vec<(Vec<char>, String)> = include_str!("am_abbr.tsv")
+            .lines()
+            .filter(|l| !l.starts_with('#') && !l.trim().is_empty())
+            .filter_map(|l| l.split_once('\t'))
+            .map(|(k, e)| (k.chars().collect(), e.to_string()))
+            .collect();
+        v.sort_by(|a, b| b.0.len().cmp(&a.0.len()));
+        v
+    })
+}
+
+/// An abbreviation of the closed list that starts at `src[i]`: its length in `src` and its reading.
+/// A `/` in the key matches `.` or `/` as typed. It must start a word (not follow a letter, nor a
+/// separator that follows a letter) and must end it: a key whose last segment is a whole word
+/// (`ት/ቤት`) may take letters after it (`ት/ቤቱ`). The dot after a dotted abbreviation (`ዓ.ም.`)
+/// belongs to it.
+fn abbr_at(src: &[char], i: usize) -> Option<(usize, &'static str)> {
+    if !in_run(src[i]) {
+        return None;
+    }
+    if i > 0 {
+        let p = src[i - 1];
+        if in_run(p) || (matches!(p, '.' | '/') && i > 1 && in_run(src[i - 2])) {
+            return None;
+        }
+    }
+    'next: for (key, exp) in abbreviations() {
+        let mut j = i;
+        for &k in key {
+            let ok = if k == '/' { matches!(src.get(j), Some('.' | '/')) } else { src.get(j) == Some(&k) };
+            if !ok {
+                continue 'next;
+            }
+            j += 1;
+        }
+        let dotted = key.contains(&'/');
+        let last = key.iter().rev().take_while(|&&k| k != '/').count();
+        let tail = src.get(j).is_some_and(|&c| c == '/' || in_run(c) && !(dotted && last >= 2));
+        if tail && key.last() != Some(&'/') {
+            continue;
+        }
+        if dotted && src.get(j) == Some(&'.') {
+            j += 1;
+        }
+        return Some((j - i, exp.as_str()));
+    }
+    None
+}
+
 /// Is `c` Ethiopic punctuation? (`lib.rs` keeps it with an inline tag: `[laughs]።`.)
 pub fn is_mark(c: char) -> bool {
     matches!(c, '።' | '፨' | '፣' | '፤' | '፥' | '፦' | '፧' | '፡' | '፠')
@@ -952,7 +1064,7 @@ fn dedupe(punct: &mut String) {
 
 /// The kept marks of a run of punctuation that follows an inline tag.
 pub fn tag_marks(run: &str) -> String {
-    let mut p: String = marks(run).chars().filter(|c| KEPT.contains(c)).collect();
+    let mut p: String = marks_plain(run).chars().filter(|c| KEPT.contains(c)).collect();
     dedupe(&mut p);
     p
 }
@@ -1385,8 +1497,10 @@ mod tests {
         assert_eq!(marks("3፣4"), "3, 4");
         // deleted: quotation marks, apostrophes, combining marks
         assert_eq!(marks("«የ'ሰ\u{135F}ላ\u{0301}ም'»"), "የሰላም");
-        // a space: hyphens, the minus sign, slashes, Latin letters, Ethiopic numerals
-        assert_eq!(marks("ሥነ-ሥርዓት −5 ዶ/ር COVID-19 ፩"), "ሥነ ሥርዓት  5 ዶ ር       19  ");
+        // a space: hyphens, the minus sign, other slashes, Latin letters; listed abbreviations are
+        // expanded and Ethiopic numerals become digits
+        assert_eq!(marks("ሥነ-ሥርዓት −5 ዶ/ር COVID-19 ፩"), "ሥነ ሥርዓት  5  ዶክተር        19 1");
+        assert_eq!(marks("ሰ/ሀ ፬፻፸፭"), "ሰ ሀ 475");
         assert_eq!(marks("$5 50% 3:30 1,000.5"), "$5 50% 3:30 1,000.5");
         assert_eq!(tag_marks("።"), ".");
         assert_eq!(tag_marks("?።"), "?");

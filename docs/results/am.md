@@ -178,14 +178,15 @@ forms (`ነበርን`, `ካልን`, `ነበርሽ`) and loans (`ታውን`, `ዲ
 alone was right for only 48% of the `-ን` words, because most words in `-ይን`
 in that sample are loans (*line*, *coin*, *-tine*). `መርህ` (17 words) is
 among the unjudged: if its reading is `mərh`, the `-ህ` row is 92%.
-* **Abbreviations are read letter by letter as written.** The period and the
-  slash are not expanded: `ዓ.ም.` → `a. m.`, `ዶ/ር` → `do r`. Write the words
-  out (`ዓመተ ምሕረት`, `ዶክተር`).
+* **Abbreviations: a closed list only.** `src/am_abbr.tsv` (72 keys: titles, offices, units, `ዓ.ም.`,
+  `ት/ቤት`, `ወዘተ`) is expanded to the words it stands for; `.` and `/` are interchangeable as typed and the dot
+  after a dotted abbreviation is part of it. Anything not on the list is read as before (`ሰ/ሀ` → `sə ha`). A
+  prefix written against an abbreviation (`በአ.አ`) is not recognised.
 * **Only the Ethiopic block is read** (U+1200–U+135A). Letters of the Ethiopic
   Supplement, Extended and Extended-A blocks (Sebat Bet, Me'en, Bilen and
   other languages) are skipped without splitting the word.
 * Latin-script words and other scripts inside Amharic text are skipped, not
-  read. Ethiopic numerals (`፩ ፪ …`) are skipped; write digits.
+  read. Ethiopic numerals (`፩ ፪ ፻ ፼ …`) are converted to their value and read like digits (`፬፻፸፭` → 475, `፭ኛ` → `አምስተኛ`).
 * A minus sign is not read (`-5` and `−5` → `አምስት`), like in the other
   languages; a hyphen between numbers is a boundary (`1-2` → `አንድ ሁለት`).
   Symbols without a word here (`+ = @`, other currency signs) are skipped.
