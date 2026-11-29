@@ -3,6 +3,7 @@
 //! Fails when: a listed file's sha256 differs (an edited test); a tests/*.tsv is not listed; a manifest line that
 //! `origin/main` has is missing or changed; a `test` file has two or more rows in `LOOKS.tsv` (a second score
 //! makes it dev: append a new row with role dev). A path that starts with `/` is external data: hashed only when present.
+//! An in-repo path whose file was moved out is accepted only if a later row with the same sha256 lists an external path.
 use std::collections::HashMap;
 use std::path::Path;
 use std::process::Command;
@@ -76,6 +77,9 @@ fn locked_files_unchanged() {
         match std::fs::read(&full) {
             Ok(b) => assert_eq!(&sha256(&b), sha, "{p} was edited after it was locked; add a new file or a new manifest row"),
             Err(_) if p.starts_with('/') => eprintln!("external file {p} not present, not checked"),
+            // a test file moved out of the repo (private HF dataset): its old in-repo row stays, and a later row
+            // with the same sha256 must point at an external path. Nothing else may be missing.
+            Err(_) if rows(&man).iter().any(|r| r[0] == *sha && r[1].starts_with('/') && r[1] != *p) => {}
             Err(e) => panic!("{p}: {e}"),
         }
     }
