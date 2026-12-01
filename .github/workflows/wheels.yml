@@ -1,0 +1,198 @@
+name: wheels
+
+# Builds the abi3 wheels (one per platform, CPython >= 3.9) and the sdist, installs every
+# wheel and runs .github/smoke on it, and publishes to PyPI on a v* tag.
+#
+# aarch64 targets are built with `--cfg polyg2p_portable`: the tagger then uses the same
+# generic f32 kernels as x86-64, so every platform gives the same output.
+#
+# The smoke test also runs with the public (Apache-2.0 / BSD) data folder from DATA_COMMIT;
+# release wheels never contain a data folder.
+
+on:
+  push:
+    branches: ["release/**"]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  MATURIN_VERSION: v1.16.0
+  RUST_TOOLCHAIN: "1.97.1"
+  DATA_COMMIT: a3f1db6dae3eb3dd5312da90391f1d123b3d4e96
+  DATA_PATH: bindings/python/python/polyg2p/data
+
+jobs:
+  linux:
+    name: linux ${{ matrix.platform.libc }} ${{ matrix.platform.target }}
+    runs-on: ${{ matrix.platform.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        platform:
+          - { runner: ubuntu-24.04, target: x86_64, libc: manylinux, compat: "2014", rustflags: "" }
+          - { runner: ubuntu-24.04-arm, target: aarch64, libc: manylinux, compat: "2014", rustflags: "--cfg polyg2p_portable" }
+          - { runner: ubuntu-24.04, target: x86_64, libc: musllinux, compat: musllinux_1_2, rustflags: "" }
+          - { runner: ubuntu-24.04-arm, target: aarch64, libc: musllinux, compat: musllinux_1_2, rustflags: "--cfg polyg2p_portable" }
+    steps:
+      - uses: actions/checkout@v4
+      - name: build
+        uses: PyO3/maturin-action@v1
+        env:
+          RUSTFLAGS: ${{ matrix.platform.rustflags }}
+        with:
+          maturin-version: ${{ env.MATURIN_VERSION }}
+          rust-toolchain: ${{ env.RUST_TOOLCHAIN }}
+          target: ${{ matrix.platform.target }}
+          manylinux: ${{ matrix.platform.compat }}
+          args: --release --out dist -m bindings/python/Cargo.toml
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.DATA_COMMIT }}
+          path: smokedata
+          sparse-checkout: ${{ env.DATA_PATH }}
+      - uses: astral-sh/setup-uv@v6
+      - name: smoke test (manylinux, on the runner)
+        if: matrix.platform.libc == 'manylinux'
+        run: sh .github/smoke/run.sh dist "smokedata/$DATA_PATH"
+      - name: smoke test (musllinux, in Alpine)
+        if: matrix.platform.libc == 'musllinux'
+        run: |
+          docker run --rm -v "$PWD:/w" -w /w -e SMOKE_PYTHONS="3.12" \
+            ghcr.io/astral-sh/uv:python3.12-alpine \
+            sh .github/smoke/run.sh dist "smokedata/$DATA_PATH"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wheels-linux-${{ matrix.platform.libc }}-${{ matrix.platform.target }}
+          path: dist/*.whl
+          if-no-files-found: error
+
+  macos:
+    name: macos ${{ matrix.platform.target }}
+    runs-on: ${{ matrix.platform.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        platform:
+          - { runner: macos-14, target: aarch64-apple-darwin, rustflags: "--cfg polyg2p_portable" }
+          - { runner: macos-15-intel, target: x86_64-apple-darwin, rustflags: "" }
+    steps:
+      - uses: actions/checkout@v4
+      - name: build
+        uses: PyO3/maturin-action@v1
+        env:
+          RUSTFLAGS: ${{ matrix.platform.rustflags }}
+        with:
+          maturin-version: ${{ env.MATURIN_VERSION }}
+          rust-toolchain: ${{ env.RUST_TOOLCHAIN }}
+          target: ${{ matrix.platform.target }}
+          args: --release --out dist -m bindings/python/Cargo.toml
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.DATA_COMMIT }}
+          path: smokedata
+          sparse-checkout: ${{ env.DATA_PATH }}
+      - uses: astral-sh/setup-uv@v6
+      - name: smoke test
+        run: sh .github/smoke/run.sh dist "smokedata/$DATA_PATH"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wheels-macos-${{ matrix.platform.target }}
+          path: dist/*.whl
+          if-no-files-found: error
+
+  windows:
+    name: windows ${{ matrix.platform.target }}
+    runs-on: ${{ matrix.platform.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        platform:
+          - { runner: windows-latest, target: x86_64-pc-windows-msvc, rustflags: "", pythons: "3.9 3.12" }
+          - { runner: windows-11-arm, target: aarch64-pc-windows-msvc, rustflags: "--cfg polyg2p_portable", pythons: "3.12 3.13" }
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: build
+        uses: PyO3/maturin-action@v1
+        env:
+          RUSTFLAGS: ${{ matrix.platform.rustflags }}
+        with:
+          maturin-version: ${{ env.MATURIN_VERSION }}
+          rust-toolchain: ${{ env.RUST_TOOLCHAIN }}
+          target: ${{ matrix.platform.target }}
+          args: --release --out dist -m bindings/python/Cargo.toml --features pyo3/generate-import-lib
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.DATA_COMMIT }}
+          path: smokedata
+          sparse-checkout: ${{ env.DATA_PATH }}
+      - uses: astral-sh/setup-uv@v6
+      - name: smoke test
+        env:
+          SMOKE_PYTHONS: ${{ matrix.platform.pythons }}
+        run: sh .github/smoke/run.sh dist "smokedata/$DATA_PATH"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wheels-windows-${{ matrix.platform.target }}
+          path: dist/*.whl
+          if-no-files-found: error
+
+  sdist:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: build sdist
+        uses: PyO3/maturin-action@v1
+        with:
+          maturin-version: ${{ env.MATURIN_VERSION }}
+          command: sdist
+          args: --out dist -m bindings/python/Cargo.toml
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.DATA_COMMIT }}
+          path: smokedata
+          sparse-checkout: ${{ env.DATA_PATH }}
+      - uses: astral-sh/setup-uv@v6
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: ${{ env.RUST_TOOLCHAIN }}
+      - name: build a wheel from the sdist and smoke test it
+        run: |
+          if tar -tzf dist/*.tar.gz | grep -q 'polyg2p/data/'; then echo "sdist contains polyg2p/data/"; exit 1; fi
+          uv build --wheel --out-dir fromsdist dist/*.tar.gz
+          SMOKE_PYTHONS="3.12" sh .github/smoke/run.sh fromsdist "smokedata/$DATA_PATH"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wheels-sdist
+          path: dist/*.tar.gz
+          if-no-files-found: error
+
+  publish:
+    name: publish to PyPI
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: [linux, macos, windows, sdist]
+    runs-on: ubuntu-24.04
+    environment:
+      name: pypi
+      url: https://pypi.org/project/polyg2p/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: tag matches the package version
+        run: |
+          version=$(sed -n 's/^version = "\(.*\)"/\1/p' bindings/python/pyproject.toml)
+          test "${GITHUB_REF_NAME}" = "v${version}" || { echo "tag ${GITHUB_REF_NAME} != v${version}"; exit 1; }
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: wheels-*
+          path: dist
+          merge-multiple: true
+      - run: ls -l dist
+      - uses: pypa/gh-action-pypi-publish@release/v1
