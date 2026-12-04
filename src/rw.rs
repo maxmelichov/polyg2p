@@ -154,8 +154,19 @@ fn rw_number(n: u128, out: &mut Vec<String>) {
     }
 }
 
-pub fn symbol(_c: char) -> Option<&'static str> {
-    None
+pub fn symbol(c: char) -> Option<&'static str> {
+    Some(match c {
+        '%' => "ku ijana",
+        '$' => "amadolari",
+        '€' => "amayero",
+        '£' => "amapawundi",
+        '&' => "na",
+        '+' => "kongeraho",
+        '@' => "at",
+        '°' => "dogere",
+        '=' => "angana na",
+        _ => return None,
+    })
 }
 
 #[cfg(test)]

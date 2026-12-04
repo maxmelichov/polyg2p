@@ -94,6 +94,7 @@ pub fn symbol(c: char) -> Option<&'static str> {
         '°' => "டிகிரி",
         '=' => "சமம்",
         '¥' => "யென்",
+        '₹' => "ரூபாய்",
         _ => return None,
     })
 }

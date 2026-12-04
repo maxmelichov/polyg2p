@@ -88,6 +88,7 @@ pub fn symbol(c: char) -> Option<&'static str> {
         '°' => "డిగ్రీలు",
         '=' => "సమానం",
         '¥' => "యెన్",
+        '₹' => "రూపాయలు",
         _ => return None,
     })
 }

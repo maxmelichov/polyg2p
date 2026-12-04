@@ -83,6 +83,7 @@ pub fn symbol(c: char) -> Option<&'static str> {
         '°' => "අංශක",
         '=' => "සමාන",
         '¥' => "යෙන්",
+        '₹' => "රුපියල්",
         _ => return None,
     })
 }

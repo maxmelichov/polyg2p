@@ -80,6 +80,7 @@ pub fn symbol(c: char) -> Option<&'static str> {
         '°' => "ಡಿಗ್ರಿ",
         '=' => "ಸಮ",
         '¥' => "ಯೆನ್",
+        '₹' => "ರೂಪಾಯಿ",
         _ => return None,
     })
 }

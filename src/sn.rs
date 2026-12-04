@@ -177,8 +177,19 @@ fn sn_number(n: u128, out: &mut Vec<String>) {
     }
 }
 
-pub fn symbol(_c: char) -> Option<&'static str> {
-    None
+pub fn symbol(c: char) -> Option<&'static str> {
+    Some(match c {
+        '%' => "muzana",
+        '$' => "madhora",
+        '€' => "mayuro",
+        '£' => "mapaundi",
+        '&' => "uye",
+        '+' => "pamwe na",
+        '@' => "at",
+        '°' => "madhigirii",
+        '=' => "zvakaenzana na",
+        _ => return None,
+    })
 }
 
 #[cfg(test)]

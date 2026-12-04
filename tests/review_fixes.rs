@@ -103,3 +103,17 @@ fn spelled_acronyms_carry_one_stress_per_letter() {
     }
     assert_eq!(p("ms", "RM"), "ˌarˈɛm");
 }
+
+#[test]
+fn symbols_are_named_in_every_new_language() {
+    for l in ["zu", "xh", "rw", "sn", "om"] {
+        let n = p(l, "5");
+        for sym in ["%", "$", "€", "£", "&", "+", "@", "°", "="] {
+            assert_ne!(p(l, &format!("5{sym}")), n, "{l} {sym}");
+        }
+    }
+    for l in ["hi", "mr", "ne", "bn", "pa", "gu", "ta", "te", "kn", "ml", "si"] {
+        let n = p(l, "5");
+        assert_ne!(p(l, "₹5"), n, "{l} rupee sign dropped");
+    }
+}

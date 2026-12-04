@@ -57,6 +57,7 @@ pub fn symbol(c: char) -> Option<&'static str> {
         '°' => "ਡਿਗਰੀ",
         '=' => "ਬਰਾਬਰ",
         '¥' => "ਯੇਨ",
+        '₹' => "ਰੁਪਏ",
         _ => return None,
     })
 }

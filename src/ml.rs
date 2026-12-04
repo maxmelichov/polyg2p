@@ -90,6 +90,7 @@ pub fn symbol(c: char) -> Option<&'static str> {
         '°' => "ഡിഗ്രി",
         '=' => "സമം",
         '¥' => "യെൻ",
+        '₹' => "രൂപ",
         _ => return None,
     })
 }

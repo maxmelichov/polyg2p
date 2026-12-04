@@ -181,8 +181,19 @@ fn om_number(n: u128, out: &mut Vec<String>) {
     }
 }
 
-pub fn symbol(_c: char) -> Option<&'static str> {
-    None
+pub fn symbol(c: char) -> Option<&'static str> {
+    Some(match c {
+        '%' => "dhibbantaa",
+        '$' => "doolaara",
+        '€' => "yuuroo",
+        '£' => "paawundii",
+        '&' => "fi",
+        '+' => "dabaluu",
+        '@' => "at",
+        '°' => "digirii",
+        '=' => "walqixa",
+        _ => return None,
+    })
 }
 
 #[cfg(test)]

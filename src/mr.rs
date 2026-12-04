@@ -55,6 +55,7 @@ pub fn symbol(c: char) -> Option<&'static str> {
         '°' => "अंश",
         '=' => "बरोबर",
         '¥' => "येन",
+        '₹' => "रुपये",
         _ => return None,
     })
 }

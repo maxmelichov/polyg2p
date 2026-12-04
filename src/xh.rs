@@ -369,8 +369,19 @@ fn modifier_c6(q: u128, out: &mut Vec<String>) {
     }
 }
 
-pub fn symbol(_c: char) -> Option<&'static str> {
-    None
+pub fn symbol(c: char) -> Option<&'static str> {
+    Some(match c {
+        '%' => "ipesenti",
+        '$' => "iidola",
+        '€' => "iyuro",
+        '£' => "iipawundi",
+        '&' => "kunye",
+        '+' => "ukongeza",
+        '@' => "at",
+        '°' => "iidigri",
+        '=' => "ilingana na",
+        _ => return None,
+    })
 }
 
 #[cfg(test)]
