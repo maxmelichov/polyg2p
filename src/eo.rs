@@ -130,12 +130,6 @@ pub fn cardinal(n: u128) -> Vec<String> {
                 below_1000(v, &mut out);
             }
             out.push(if v == 1 { name.into() } else { pl.into() });
-            if v == 1 && name != "mil" {
-                // "unu miliono"
-                let last = out.pop().unwrap();
-                out.push("unu".into());
-                out.push(last);
-            }
         }
     }
     if n % 1000 > 0 {

@@ -83,3 +83,23 @@ fn comma_grouped_numbers_in_new_languages() {
     assert_eq!(p("hi", "1,234.56"), p("hi", "1234.56"));
     assert!(p("hi", "1,234.56").ends_with(&format!("{} {}", p("hi", "5"), p("hi", "6"))));
 }
+
+#[test]
+fn esperanto_millions_say_unu_once() {
+    let one = p("eo", "unu");
+    for n in ["1000000", "1500000", "1000000000"] {
+        let out = p("eo", n);
+        assert_eq!(out.matches(&one).count(), 1, "{n}: {out}");
+    }
+}
+
+#[test]
+fn spelled_acronyms_carry_one_stress_per_letter() {
+    for l in ["ms", "sw", "ha", "zu", "xh", "rw", "sn", "om", "uz", "az", "sq", "la", "lb"] {
+        let tv = p(l, "TV");
+        assert!(!tv.contains("ˈˌ") && !tv.contains("ˌˈˈ") && !tv.contains("ˈˈ"), "{l}: {tv}");
+        assert_eq!(tv.matches('ˌ').count(), 1, "{l}: {tv}");
+        assert_eq!(tv.matches('ˈ').count(), 1, "{l}: {tv}");
+    }
+    assert_eq!(p("ms", "RM"), "ˌarˈɛm");
+}
