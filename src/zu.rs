@@ -181,10 +181,125 @@ pub fn word(w: &str) -> String {
 
 pub fn join(_outs: &mut [Out]) {}
 
-/// Not tabulated: a number is kept as digits. Zulu number words agree with the noun and no sourced
-/// agreement table is carried here.
+/// Cardinals 0 to 999,999,999 in the noun-class-neutral counting forms: the abstract numbers 1 to 10 (`kunye`,
+/// `kubili`, ... `ishumi`), `ishumi na-` for 11 to 19, `amashumi` + the class 6 concord for the tens, `ikhulu` /
+/// `amakhulu`, `inkulungwane` / `izinkulungwane`, `isigidi` / `izigidi`. The conjunction `na` coalesces with a
+/// vowel-initial word (`na` + `isithupha` = `nesithupha`, `na` + `amashumi` = `namashumi`). Multipliers of 11 and
+/// more before `izinkulungwane` / `izigidi` (`ezingamashumi amabili`) are the least certain forms.
 pub fn cardinal(n: u128) -> Vec<String> {
-    vec![n.to_string()]
+    if n == 0 {
+        return vec!["iqanda".into()];
+    }
+    if n >= 1_000_000_000 {
+        return n.to_string().chars().flat_map(|d| cardinal(d as u128 - '0' as u128)).collect();
+    }
+    let mut out = Vec::new();
+    zu_number(n, &mut out);
+    out
+}
+
+const ABSTRACT: [&str; 10] = ["", "kunye", "kubili", "kuthathu", "kune", "kuhlanu", "isithupha", "isikhombisa", "isishiyagalombili", "isishiyagalolunye"];
+/// the unit after `na` (11 to 19, 21, ...)
+const AFTER_NA: [&str; 10] = ["", "nanye", "nambili", "nantathu", "nane", "nanhlanu", "nesithupha", "nesikhombisa", "nesishiyagalombili", "nesishiyagalolunye"];
+/// class 6 concord (`amashumi amabili`)
+const C6: [&str; 10] = ["", "linye", "amabili", "amathathu", "amane", "amahlanu", "ayisithupha", "ayisikhombisa", "ayisishiyagalombili", "ayisishiyagalolunye"];
+/// class 8 / 10 concord (`izinkulungwane ezimbili`)
+const C10: [&str; 10] = ["", "linye", "ezimbili", "ezintathu", "ezine", "ezinhlanu", "eziyisithupha", "eziyisikhombisa", "eziyisishiyagalombili", "eziyisishiyagalolunye"];
+
+/// `na` + a word: the vowel coalesces (na+a = na, na+i = ne, na+u = no, na+e = ne, na+o = no).
+fn na_join(w: &str) -> String {
+    let mut c = w.chars();
+    match c.next() {
+        Some('a') => format!("na{}", c.as_str()),
+        Some('i') | Some('e') => format!("ne{}", c.as_str()),
+        Some('u') | Some('o') => format!("no{}", c.as_str()),
+        _ => format!("na{w}"),
+    }
+}
+
+/// 1..=99 as a phrase; `joined` puts the first word after `na`.
+fn zu_below_100(n: u128, joined: bool, out: &mut Vec<String>) {
+    let (t, u) = ((n / 10) as usize, (n % 10) as usize);
+    let first = |w: &str, out: &mut Vec<String>| out.push(if joined { na_join(w) } else { w.to_string() });
+    match (t, u) {
+        (0, _) => out.push(if joined { AFTER_NA[u].to_string() } else { ABSTRACT[u].to_string() }),
+        (1, 0) => first("ishumi", out),
+        (1, _) => {
+            first("ishumi", out);
+            out.push(AFTER_NA[u].into());
+        }
+        _ => {
+            first("amashumi", out);
+            out.push(C6[t].into());
+            if u > 0 {
+                out.push(AFTER_NA[u].into());
+            }
+        }
+    }
+}
+
+/// a multiplier written as a modifier of a plural noun: `ezimbili`, `eziyishumi`, `ezingamashumi amabili nanye`
+fn modifier(q: u128, concord: &[&str; 10], prefix: &str, out: &mut Vec<String>) {
+    if q < 10 {
+        out.push(concord[q as usize].into());
+    } else if q == 10 {
+        out.push(format!("{prefix}yishumi"));
+    } else if q < 20 {
+        out.push(format!("{prefix}yishumi"));
+        out.push(AFTER_NA[(q % 10) as usize].into());
+    } else if q < 100 {
+        out.push(format!("{prefix}ngamashumi"));
+        out.push(C6[(q / 10) as usize].into());
+        if q % 10 > 0 {
+            out.push(AFTER_NA[(q % 10) as usize].into());
+        }
+    } else {
+        let (h, r) = (q / 100, q % 100);
+        out.push(format!("{prefix}ngamakhulu"));
+        out.push(C6[h as usize].into());
+        if r > 0 {
+            zu_below_100(r, true, out);
+        }
+    }
+}
+
+fn zu_number(n: u128, out: &mut Vec<String>) {
+    let (m, k, r) = (n / 1_000_000, (n / 1000) % 1000, n % 1000);
+    let mut started = false;
+    let mut link = |out: &mut Vec<String>, started: &mut bool, first: String| {
+        out.push(if *started { na_join(&first) } else { first });
+        *started = true;
+    };
+    if m > 0 {
+        if m == 1 {
+            link(out, &mut started, "isigidi".into());
+        } else {
+            link(out, &mut started, "izigidi".into());
+            modifier(m, &C10, "ezi", out);
+        }
+    }
+    if k > 0 {
+        if k == 1 {
+            link(out, &mut started, "inkulungwane".into());
+        } else {
+            link(out, &mut started, "izinkulungwane".into());
+            modifier(k, &C10, "ezi", out);
+        }
+    }
+    if r > 0 {
+        let (h, rest) = (r / 100, r % 100);
+        if h > 0 {
+            if h == 1 {
+                link(out, &mut started, "ikhulu".into());
+            } else {
+                link(out, &mut started, "amakhulu".into());
+                out.push(C6[h as usize].into());
+            }
+        }
+        if rest > 0 {
+            zu_below_100(rest, started, out);
+        }
+    }
 }
 
 pub fn symbol(_c: char) -> Option<&'static str> {
@@ -224,4 +339,22 @@ mod tests {
             assert_eq!(word(w), p, "{w}");
         }
     }
+
+    #[test]
+    fn numbers() {
+        for (n, w) in [
+            (1, "kunye"), (5, "kuhlanu"), (6, "isithupha"), (10, "ishumi"), (11, "ishumi nanye"), (12, "ishumi nambili"),
+            (19, "ishumi nesishiyagalolunye"), (20, "amashumi amabili"), (21, "amashumi amabili nanye"), (60, "amashumi ayisithupha"),
+            (99, "amashumi ayisishiyagalolunye nesishiyagalolunye"), (100, "ikhulu"), (101, "ikhulu nanye"), (110, "ikhulu neshumi"),
+            (120, "ikhulu namashumi amabili"), (200, "amakhulu amabili"), (600, "amakhulu ayisithupha"),
+            (1000, "inkulungwane"), (1100, "inkulungwane nekhulu"), (2000, "izinkulungwane ezimbili"),
+            (10000, "izinkulungwane eziyishumi"), (20000, "izinkulungwane ezingamashumi amabili"),
+            (1_000_000, "isigidi"), (3_000_000, "izigidi ezintathu"), (2_500_000, "izigidi ezimbili nezinkulungwane ezingamakhulu amahlanu"),
+        ] {
+            assert_eq!(cardinal(n).join(" "), w, "{n}");
+        }
+        assert_eq!(cardinal(0), ["iqanda"]);
+        assert!(cardinal(999_999_999).len() > 10);
+    }
+
 }

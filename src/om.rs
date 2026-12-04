@@ -112,9 +112,71 @@ pub fn word(w: &str) -> String {
 
 pub fn join(_outs: &mut [Out]) {}
 
-/// Not tabulated (no sourced number table): the number stays digits.
+/// Cardinals 0 to 999,999,999. Oromo writes a number as a juxtaposition: `tokko lama sadii afur shan jaha torba
+/// saddeet sagal kudhan`; 11 to 19 `kudha` + unit (`kudha tokko`); the tens `digdama soddoma afurtama shantama
+/// jaatama torbaatama saddeettama sagaltama` followed by the unit (`digdama tokko`); `dhibba` + multiplier;
+/// `kuma` + multiplier; `miliyoona` + multiplier (the multiplier follows the noun: `dhibba lama`, `kuma shan`).
 pub fn cardinal(n: u128) -> Vec<String> {
-    vec![n.to_string()]
+    if n == 0 {
+        return vec!["zeeroo".into()];
+    }
+    if n >= 1_000_000_000 {
+        return n.to_string().chars().flat_map(|d| cardinal(d as u128 - '0' as u128)).collect();
+    }
+    let mut out = Vec::new();
+    om_number(n, &mut out);
+    out
+}
+
+const ONES: [&str; 10] = ["", "tokko", "lama", "sadii", "afur", "shan", "jaha", "torba", "saddeet", "sagal"];
+const TENS: [&str; 10] = ["", "kudha", "digdama", "soddoma", "afurtama", "shantama", "jaatama", "torbaatama", "saddeettama", "sagaltama"];
+
+fn below_100(n: u128, out: &mut Vec<String>) {
+    let (t, u) = ((n / 10) as usize, (n % 10) as usize);
+    if t == 0 {
+        out.push(ONES[u].into());
+    } else if t == 1 && u == 0 {
+        out.push("kudhan".into());
+    } else {
+        out.push(TENS[t].into());
+        if u > 0 {
+            out.push(ONES[u].into());
+        }
+    }
+}
+
+fn below_1000(n: u128, out: &mut Vec<String>) {
+    let (h, r) = (n / 100, n % 100);
+    if h > 0 {
+        out.push("dhibba".into());
+        if h > 1 {
+            out.push(ONES[h as usize].into());
+        }
+    }
+    if r > 0 {
+        below_100(r, out);
+    }
+}
+
+fn om_number(n: u128, out: &mut Vec<String>) {
+    let (m, k, r) = (n / 1_000_000, (n / 1000) % 1000, n % 1000);
+    if m > 0 {
+        out.push("miliyoona".into());
+        if m > 1 {
+            below_1000(m, out);
+        } else {
+            out.push("tokko".into());
+        }
+    }
+    if k > 0 {
+        out.push("kuma".into());
+        if k > 1 {
+            below_1000(k, out);
+        }
+    }
+    if r > 0 {
+        below_1000(r, out);
+    }
 }
 
 pub fn symbol(_c: char) -> Option<&'static str> {
@@ -144,4 +206,16 @@ mod tests {
         }
         assert_eq!(word("ba'aa"), "baʔˈaː");
     }
+
+    #[test]
+    fn numbers() {
+        for (n, w) in [
+            (1, "tokko"), (10, "kudhan"), (11, "kudha tokko"), (20, "digdama"), (21, "digdama tokko"), (100, "dhibba"),
+            (250, "dhibba lama shantama"), (1000, "kuma"), (2000, "kuma lama"), (1_000_000, "miliyoona tokko"),
+        ] {
+            assert_eq!(cardinal(n).join(" "), w, "{n}");
+        }
+        assert_eq!(cardinal(0), ["zeeroo"]);
+    }
+
 }

@@ -216,10 +216,155 @@ pub fn word(w: &str) -> String {
 
 pub fn join(_outs: &mut [Out]) {}
 
-/// Not tabulated: a number is kept as digits. Zulu number words agree with the noun and no sourced
-/// agreement table is carried here.
+/// Cardinals 0 to 999,999,999. Counting forms `kunye kubini kuthathu kune kuhlanu isithandathu isixhenxe isibhozo
+/// isithoba ishumi`; `ishumi elinanye` ... for 11 to 19 (relative concord + `na` + the unit noun); `amashumi` + class 6
+/// concord for the tens, `ikhulu`/`amakhulu`, `iwaka`/`amawaka`, `isigidi`/`izigidi`. The conjunction `na` coalesces
+/// with a vowel-initial word (`nesibini`, `namashumi`). Least certain: the stems of 5 to 9 as modifiers (`-thandathu`,
+/// `-xhenxe`, `-bhozo`, `-thoba`), and the linking `a-`/`eli-`/`esi-` + `na` before a unit after a ten or hundred.
 pub fn cardinal(n: u128) -> Vec<String> {
-    vec![n.to_string()]
+    if n == 0 {
+        return vec!["iqanda".into()];
+    }
+    if n >= 1_000_000_000 {
+        return n.to_string().chars().flat_map(|d| cardinal(d as u128 - '0' as u128)).collect();
+    }
+    let mut out = Vec::new();
+    xh_number(n, &mut out);
+    out
+}
+
+const ABSTRACT: [&str; 10] = ["", "kunye", "kubini", "kuthathu", "kune", "kuhlanu", "isithandathu", "isixhenxe", "isibhozo", "isithoba"];
+/// the unit noun after `na`
+const AFTER_NA: [&str; 10] = ["", "nanye", "nesibini", "nesithathu", "nesine", "nesihlanu", "nesithandathu", "nesixhenxe", "nesibhozo", "nesithoba"];
+/// class 6 concord
+const C6: [&str; 10] = ["", "linye", "amabini", "amathathu", "amane", "amahlanu", "amathandathu", "asixhenxe", "asibhozo", "asithoba"];
+/// class 8 / 10 concord
+const C10: [&str; 10] = ["", "linye", "zibini", "zintathu", "zine", "zihlanu", "zisithandathu", "zisixhenxe", "zisibhozo", "zisithoba"];
+
+fn na_join(w: &str) -> String {
+    let mut c = w.chars();
+    match c.next() {
+        Some('a') => format!("na{}", c.as_str()),
+        Some('i') | Some('e') => format!("ne{}", c.as_str()),
+        Some('u') | Some('o') => format!("no{}", c.as_str()),
+        _ => format!("na{w}"),
+    }
+}
+
+/// head noun's relative concord + `na` + the next word: `elinanye`, `anesibini`
+fn link(rel: &str, w: &str) -> String {
+    format!("{rel}{}", na_join(w))
+}
+
+fn tens_units(n: u128, rel: Option<&str>, out: &mut Vec<String>) {
+    let (t, u) = ((n / 10) as usize, (n % 10) as usize);
+    let put = |w: &str, out: &mut Vec<String>| out.push(match rel { Some(r) => link(r, w), None => w.to_string() });
+    match (t, u) {
+        (0, _) => match rel {
+            Some(r) => out.push(format!("{r}{}", AFTER_NA[u])),
+            None => out.push(ABSTRACT[u].into()),
+        },
+        (1, 0) => put("ishumi", out),
+        (1, _) => {
+            put("ishumi", out);
+            out.push(format!("eli{}", AFTER_NA[u]));
+        }
+        _ => {
+            put("amashumi", out);
+            out.push(C6[t].into());
+            if u > 0 {
+                out.push(format!("a{}", AFTER_NA[u]));
+            }
+        }
+    }
+}
+
+fn modifier(q: u128, out: &mut Vec<String>) {
+    if q < 10 {
+        out.push(format!("e{}", C10[q as usize]));
+    } else if q == 10 {
+        out.push("eziyishumi".into());
+    } else if q < 20 {
+        out.push("eziyishumi".into());
+        out.push(format!("ezi{}", AFTER_NA[(q % 10) as usize]));
+    } else if q < 100 {
+        out.push("ezingamashumi".into());
+        out.push(C6[(q / 10) as usize].into());
+        if q % 10 > 0 {
+            out.push(format!("ezi{}", AFTER_NA[(q % 10) as usize]));
+        }
+    } else {
+        out.push("ezingamakhulu".into());
+        out.push(C6[(q / 100) as usize].into());
+        if q % 100 > 0 {
+            tens_units(q % 100, Some("ezi"), out);
+        }
+    }
+}
+
+fn xh_number(n: u128, out: &mut Vec<String>) {
+    let (m, k, r) = (n / 1_000_000, (n / 1000) % 1000, n % 1000);
+    let mut prev: Option<&str> = None; // relative concord of the head noun just written
+    let mut head = |out: &mut Vec<String>, prev: &mut Option<&'static str>, w: &str, rel: &'static str| {
+        out.push(match *prev { Some(p) => link(p, w), None => w.to_string() });
+        *prev = Some(rel);
+    };
+    if m > 0 {
+        if m == 1 {
+            head(out, &mut prev, "isigidi", "esi");
+        } else {
+            head(out, &mut prev, "izigidi", "ezi");
+            modifier(m, out);
+        }
+    }
+    if k > 0 {
+        if k == 1 {
+            head(out, &mut prev, "iwaka", "eli");
+        } else {
+            head(out, &mut prev, "amawaka", "a");
+            if k < 10 {
+                out.push(C6[k as usize].into());
+            } else {
+                modifier_c6(k, out);
+            }
+        }
+    }
+    if r > 0 {
+        let (h, rest) = (r / 100, r % 100);
+        if h > 0 {
+            if h == 1 {
+                head(out, &mut prev, "ikhulu", "eli");
+            } else {
+                head(out, &mut prev, "amakhulu", "a");
+                out.push(C6[h as usize].into());
+            }
+        }
+        if rest > 0 {
+            tens_units(rest, prev, out);
+        }
+    }
+}
+
+/// a number of ten or more counting `amawaka`: `ayishumi`, `amashumi amabini`
+fn modifier_c6(q: u128, out: &mut Vec<String>) {
+    if q == 10 {
+        out.push("ayishumi".into());
+    } else if q < 20 {
+        out.push("ayishumi".into());
+        out.push(format!("a{}", AFTER_NA[(q % 10) as usize]));
+    } else if q < 100 {
+        out.push("angamashumi".into());
+        out.push(C6[(q / 10) as usize].into());
+        if q % 10 > 0 {
+            out.push(format!("a{}", AFTER_NA[(q % 10) as usize]));
+        }
+    } else {
+        out.push("angamakhulu".into());
+        out.push(C6[(q / 100) as usize].into());
+        if q % 100 > 0 {
+            tens_units(q % 100, Some("a"), out);
+        }
+    }
 }
 
 pub fn symbol(_c: char) -> Option<&'static str> {
@@ -257,4 +402,17 @@ mod tests {
             assert_eq!(word(w), p, "{w}");
         }
     }
+
+    #[test]
+    fn numbers() {
+        for (n, w) in [
+            (1, "kunye"), (10, "ishumi"), (11, "ishumi elinanye"), (12, "ishumi elinesibini"), (20, "amashumi amabini"),
+            (21, "amashumi amabini ananye"), (100, "ikhulu"), (101, "ikhulu elinanye"), (200, "amakhulu amabini"),
+            (1000, "iwaka"), (2000, "amawaka amabini"), (1_000_000, "isigidi"), (2_000_000, "izigidi ezibini"),
+        ] {
+            assert_eq!(cardinal(n).join(" "), w, "{n}");
+        }
+        assert_eq!(cardinal(0), ["iqanda"]);
+    }
+
 }

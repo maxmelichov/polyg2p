@@ -89,9 +89,90 @@ pub fn word(w: &str) -> String {
 
 pub fn join(_outs: &mut [Out]) {}
 
-/// Not tabulated (no sourced number table): the number stays digits.
+/// Cardinals 0 to 999,999,999. Counting forms `potsi piri tatu china shanu tanhatu nomwe sere pfumbamwe gumi`;
+/// `makumi` + class 6 concord for the tens (`maviri matatu mana mashanu matanhatu manomwe masere mapfumbamwe`),
+/// `zana` / `mazana`, `chiuru` / `zviuru`, `miriyoni`. Parts are joined with `ne` (`gumi nemwe`). Least certain: the
+/// unit forms after `ne` and the plural of `miriyoni`.
 pub fn cardinal(n: u128) -> Vec<String> {
-    vec![n.to_string()]
+    if n == 0 {
+        return vec!["zero".into()];
+    }
+    if n >= 1_000_000_000 {
+        return n.to_string().chars().flat_map(|d| cardinal(d as u128 - '0' as u128)).collect();
+    }
+    let mut out = Vec::new();
+    sn_number(n, &mut out);
+    out
+}
+
+const ONES: [&str; 10] = ["", "potsi", "piri", "tatu", "china", "shanu", "tanhatu", "nomwe", "sere", "pfumbamwe"];
+/// the unit after `ne`
+const AFTER: [&str; 10] = ["", "nemwe", "nembiri", "netatu", "nechina", "neshanu", "netanhatu", "nenomwe", "nesere", "nepfumbamwe"];
+/// class 6 concord (`makumi maviri`, `mazana matatu`)
+const C6: [&str; 10] = ["", "rimwe", "maviri", "matatu", "mana", "mashanu", "matanhatu", "manomwe", "masere", "mapfumbamwe"];
+/// class 8 concord (`zviuru zviviri`)
+const C8: [&str; 10] = ["", "chimwe", "zviviri", "zvitatu", "zvina", "zvishanu", "zvitanhatu", "zvinomwe", "zvisere", "zvipfumbamwe"];
+
+fn below_100(n: u128, joined: bool, out: &mut Vec<String>) {
+    let (t, u) = ((n / 10) as usize, (n % 10) as usize);
+    match (t, u) {
+        (0, _) => out.push(if joined { AFTER[u] } else { ONES[u] }.into()),
+        (1, 0) => out.push(if joined { "negumi" } else { "gumi" }.into()),
+        (1, _) => {
+            out.push(if joined { "negumi" } else { "gumi" }.into());
+            out.push(AFTER[u].into());
+        }
+        _ => {
+            out.push(if joined { "nemakumi" } else { "makumi" }.into());
+            out.push(C6[t].into());
+            if u > 0 {
+                out.push(AFTER[u].into());
+            }
+        }
+    }
+}
+
+fn below_1000(n: u128, joined: bool, out: &mut Vec<String>) {
+    let (h, r) = (n / 100, n % 100);
+    if h == 1 {
+        out.push(if joined { "nezana" } else { "zana" }.into());
+    } else if h > 1 {
+        out.push(if joined { "nemazana" } else { "mazana" }.into());
+        out.push(C6[h as usize].into());
+    }
+    if r > 0 {
+        below_100(r, h > 0 || joined, out);
+    }
+}
+
+fn sn_number(n: u128, out: &mut Vec<String>) {
+    let (m, k, r) = (n / 1_000_000, (n / 1000) % 1000, n % 1000);
+    let mut started = false;
+    if m > 0 {
+        out.push(if m == 1 { "miriyoni" } else { "mamiriyoni" }.into());
+        if m == 1 {
+            out.push("imwe".into());
+        } else if m < 10 {
+            out.push(C6[m as usize].into());
+        } else {
+            below_1000(m, false, out);
+        }
+        started = true;
+    }
+    if k > 0 {
+        let w = if k == 1 { "chiuru" } else { "zviuru" };
+        out.push(if started { format!("ne{w}") } else { w.to_string() });
+        if k == 1 {
+        } else if k < 10 {
+            out.push(C8[k as usize].into());
+        } else {
+            below_1000(k, false, out);
+        }
+        started = true;
+    }
+    if r > 0 {
+        below_1000(r, started, out);
+    }
 }
 
 pub fn symbol(_c: char) -> Option<&'static str> {
@@ -114,4 +195,16 @@ mod tests {
         assert_eq!(word("nyika"), "ɲˈika");
         assert_eq!(word("n'anga"), "ŋˈaŋɡa");
     }
+
+    #[test]
+    fn numbers() {
+        for (n, w) in [
+            (1, "potsi"), (10, "gumi"), (11, "gumi nemwe"), (20, "makumi maviri"), (21, "makumi maviri nemwe"),
+            (100, "zana"), (200, "mazana maviri"), (1000, "chiuru"), (3000, "zviuru zvitatu"), (1_000_000, "miriyoni imwe"),
+        ] {
+            assert_eq!(cardinal(n).join(" "), w, "{n}");
+        }
+        assert_eq!(cardinal(0), ["zero"]);
+    }
+
 }

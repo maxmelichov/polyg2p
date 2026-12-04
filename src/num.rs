@@ -424,6 +424,7 @@ pub fn cardinal(n: u128, lang: Lang) -> Vec<String> {
         Lang::Fr => 1_000_000_000_000_000_000_000_000,
         Lang::Tr | Lang::Ro => 1_000_000_000_000_000_000_000,
         Lang::Id | Lang::Sw | Lang::Ha | Lang::Af => 1_000_000_000_000_000_000,
+        Lang::Zu | Lang::Xh | Lang::Rw | Lang::Sn | Lang::Om => 1_000_000_000,
         Lang::Sk | Lang::Et | Lang::Lv | Lang::Sl => 1_000_000_000_000,
         Lang::Uk => 1_000_000_000_000_000,
         _ => u128::MAX,

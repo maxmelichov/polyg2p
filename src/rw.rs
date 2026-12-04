@@ -50,9 +50,106 @@ pub fn word(w: &str) -> String {
 
 pub fn join(_outs: &mut [Out]) {}
 
-/// Not tabulated (no sourced number table): the number stays digits.
+/// Cardinals 0 to 999,999,999. Counting forms `rimwe kabiri gatatu kane gatanu gatandatu karindwi umunani icyenda
+/// icumi`; `makumyabiri` for 20 and `mirongo` + the ten's concord (`itatu ine itanu itandatu irindwi inani cyenda`)
+/// for 30 to 90; `ijana` / `magana` + concord; `igihumbi` / `ibihumbi` + concord; `miliyoni` + concord. Parts are
+/// joined with `na` (`icumi na rimwe`); a unit after `na` loses a vowel-initial `u-`/`i-` prefix (`na munani`,
+/// `na cyenda`, `na cumi`), which is the least certain detail.
 pub fn cardinal(n: u128) -> Vec<String> {
-    vec![n.to_string()]
+    if n == 0 {
+        return vec!["zeru".into()];
+    }
+    if n >= 1_000_000_000 {
+        return n.to_string().chars().flat_map(|d| cardinal(d as u128 - '0' as u128)).collect();
+    }
+    let mut out = Vec::new();
+    rw_number(n, &mut out);
+    out
+}
+
+const ONES: [&str; 10] = ["", "rimwe", "kabiri", "gatatu", "kane", "gatanu", "gatandatu", "karindwi", "umunani", "icyenda"];
+const AFTER_NA: [&str; 10] = ["", "rimwe", "kabiri", "gatatu", "kane", "gatanu", "gatandatu", "karindwi", "munani", "cyenda"];
+/// concord for the ten's `mirongo` (30 to 90)
+const TENS: [&str; 10] = ["", "", "makumyabiri", "mirongo itatu", "mirongo ine", "mirongo itanu", "mirongo itandatu", "mirongo irindwi", "mirongo inani", "mirongo cyenda"];
+/// `magana` (class 6)
+const C6: [&str; 10] = ["", "rimwe", "abiri", "atatu", "ane", "atanu", "atandatu", "arindwi", "umunani", "icyenda"];
+/// `ibihumbi` (class 8)
+const C8: [&str; 10] = ["", "kimwe", "bibiri", "bitatu", "bine", "bitanu", "bitandatu", "birindwi", "umunani", "icyenda"];
+/// `miliyoni` (class 9)
+const C9: [&str; 10] = ["", "imwe", "ebyiri", "eshatu", "enye", "eshanu", "esheshatu", "indwi", "umunani", "icyenda"];
+
+fn push_words(s: &str, out: &mut Vec<String>) {
+    out.extend(s.split(' ').map(str::to_string));
+}
+
+fn below_100(n: u128, after_na: bool, out: &mut Vec<String>) {
+    let (t, u) = ((n / 10) as usize, (n % 10) as usize);
+    if t == 0 {
+        out.push(if after_na { AFTER_NA[u] } else { ONES[u] }.into());
+        return;
+    }
+    if t == 1 {
+        out.push(if after_na { "cumi" } else { "icumi" }.into());
+    } else {
+        push_words(TENS[t], out);
+    }
+    if u > 0 {
+        out.push("na".into());
+        out.push(AFTER_NA[u].into());
+    }
+}
+
+fn below_1000(n: u128, out: &mut Vec<String>) {
+    let (h, r) = (n / 100, n % 100);
+    if h == 1 {
+        out.push("ijana".into());
+    } else if h > 1 {
+        out.push("magana".into());
+        out.push(C6[h as usize].into());
+    }
+    if r > 0 {
+        if h > 0 {
+            out.push("na".into());
+        }
+        below_100(r, h > 0, out);
+    }
+}
+
+fn rw_number(n: u128, out: &mut Vec<String>) {
+    let (m, k, r) = (n / 1_000_000, (n / 1000) % 1000, n % 1000);
+    let mut started = false;
+    let mut and = |out: &mut Vec<String>, started: &mut bool| {
+        if *started {
+            out.push("na".into());
+        }
+        *started = true;
+    };
+    if m > 0 {
+        and(out, &mut started);
+        out.push("miliyoni".into());
+        if m < 10 {
+            out.push(C9[m as usize].into());
+        } else {
+            below_1000(m, out);
+        }
+    }
+    if k > 0 {
+        and(out, &mut started);
+        if k == 1 {
+            out.push("igihumbi".into());
+        } else {
+            out.push("ibihumbi".into());
+            if k < 10 {
+                out.push(C8[k as usize].into());
+            } else {
+                below_1000(k, out);
+            }
+        }
+    }
+    if r > 0 {
+        and(out, &mut started);
+        below_1000(r, out);
+    }
 }
 
 pub fn symbol(_c: char) -> Option<&'static str> {
@@ -72,4 +169,17 @@ mod tests {
         assert_eq!(word("ingoma"), "iŋɡoma");
         assert_eq!(word("pfunda"), "pfunda");
     }
+
+    #[test]
+    fn numbers() {
+        for (n, w) in [
+            (1, "rimwe"), (10, "icumi"), (11, "icumi na rimwe"), (20, "makumyabiri"), (21, "makumyabiri na rimwe"),
+            (30, "mirongo itatu"), (100, "ijana"), (120, "ijana na makumyabiri"), (200, "magana abiri"),
+            (1000, "igihumbi"), (3000, "ibihumbi bitatu"), (1_000_000, "miliyoni imwe"),
+        ] {
+            assert_eq!(cardinal(n).join(" "), w, "{n}");
+        }
+        assert_eq!(cardinal(0), ["zeru"]);
+    }
+
 }
