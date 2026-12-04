@@ -19,8 +19,8 @@ use crate::Out;
 pub const IMPLEMENTED: bool = true;
 pub const DECIMAL: &str = "perpuluhan";
 pub const LETTERS: Option<&[&str; 26]> = Some(&[
-    "ˈei", "bˈi", "sˈi", "dˈi", "ˈi", "ˈɛf", "dʒˈi", "ˈeitʃ", "ˈai", "dʒˈei", "kˈei", "ˈɛl", "ˈɛm", "ˈɛn", "ˈo", "pˈi", "kjˈu", "ˈar", "ˈɛs", "tˈi", "jˈu", "vˈi",
-    "dˈabəljˌu", "ˈɛks", "wˈai", "zˈɛd",
+    "ei", "bi", "si", "di", "i", "ɛf", "dʒi", "eitʃ", "ai", "dʒei", "kei", "ɛl", "ɛm", "ɛn", "o", "pi", "kju", "ar", "ɛs", "ti", "ju", "vi",
+    "dabəlju", "ɛks", "wai", "zɛd",
 ]);
 
 pub fn word(lw: &str) -> String {

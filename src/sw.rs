@@ -18,7 +18,9 @@ use crate::Out;
 
 pub const IMPLEMENTED: bool = true;
 pub const DECIMAL: &str = "nukta";
-pub const LETTERS: Option<&[&str; 26]> = None;
+pub const LETTERS: Option<&[&str; 26]> = Some(&[
+    "a", "bi", "si", "di", "i", "ɛf", "ɟi", "ɛtʃ", "ai", "ɟei", "kei", "ɛl", "ɛm", "ɛn", "o", "pi", "kju", "a", "ɛs", "ti", "ju", "vi", "dabuliju", "ɛks", "wai", "zɛd",
+]);
 
 fn is_v(c: u8) -> bool {
     matches!(c, b'a' | b'e' | b'i' | b'o' | b'u')

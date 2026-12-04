@@ -11,7 +11,9 @@ use crate::Out;
 
 pub const IMPLEMENTED: bool = true;
 pub const DECIMAL: &str = "ponti";
-pub const LETTERS: Option<&[&str; 26]> = None;
+pub const LETTERS: Option<&[&str; 26]> = Some(&[
+    "e", "bi", "si", "di", "i", "ef", "ʤi", "eʧ", "ai", "ʤe", "ke", "el", "em", "en", "o", "pi", "kiju", "a", "es", "ti", "ju", "vi", "dabuliju", "eks", "wai", "zed",
+]);
 
 fn is_v(c: char) -> bool {
     matches!(c, 'a' | 'e' | 'i' | 'o' | 'u')

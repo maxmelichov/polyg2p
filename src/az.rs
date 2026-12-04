@@ -16,7 +16,9 @@ use crate::Out;
 
 pub const IMPLEMENTED: bool = true;
 pub const DECIMAL: &str = "tam";
-pub const LETTERS: Option<&[&str; 26]> = None;
+pub const LETTERS: Option<&[&str; 26]> = Some(&[
+    "a", "be", "ʤe", "de", "e", "fe", "ɡe", "he", "i", "ʒe", "ke", "el", "em", "en", "o", "pe", "ɡe", "er", "se", "te", "u", "ve", "dublve", "iks", "je", "ze",
+]);
 
 fn is_vowel(c: char) -> bool {
     matches!(c, 'a' | 'e' | 'ə' | 'i' | 'ı' | 'o' | 'ö' | 'u' | 'ü')

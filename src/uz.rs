@@ -12,7 +12,9 @@ use crate::Out;
 
 pub const IMPLEMENTED: bool = true;
 pub const DECIMAL: &str = "butun";
-pub const LETTERS: Option<&[&str; 26]> = None;
+pub const LETTERS: Option<&[&str; 26]> = Some(&[
+    "a", "be", "se", "de", "e", "ɛf", "ɡe", "ha", "i", "ʤe", "ka", "ɛl", "ɛm", "ɛn", "ɒ", "pe", "qe", "ɛr", "ɛs", "te", "u", "ve", "dublve", "iks", "je", "ze",
+]);
 
 fn is_apostrophe(c: char) -> bool {
     matches!(c, '\'' | 'ʻ' | 'ʼ' | '’' | '‘' | '`' | '´' | '′')

@@ -18,7 +18,9 @@ use crate::Out;
 
 pub const IMPLEMENTED: bool = true;
 pub const DECIMAL: &str = "Komma";
-pub const LETTERS: Option<&[&str; 26]> = None;
+pub const LETTERS: Option<&[&str; 26]> = Some(&[
+    "aː", "beː", "tseː", "deː", "eː", "ɛf", "ɡeː", "haː", "iː", "jɔt", "kaː", "ɛl", "ɛm", "ɛn", "oː", "peː", "kuː", "ɛʁ", "ɛs", "teː", "uː", "fau", "veː", "iks", "ipsilɔn", "tsɛt",
+]);
 
 fn is_vowel(c: char) -> bool {
     matches!(c, 'a' | 'e' | 'i' | 'o' | 'u' | 'ä' | 'ë' | 'é' | 'è' | 'ê' | 'ö' | 'ü' | 'y')

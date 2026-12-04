@@ -17,7 +17,9 @@ use crate::Out;
 
 pub const IMPLEMENTED: bool = true;
 pub const DECIMAL: &str = "waƙafi";
-pub const LETTERS: Option<&[&str; 26]> = None;
+pub const LETTERS: Option<&[&str; 26]> = Some(&[
+    "ei", "bi", "si", "di", "i", "ɛf", "ʤi", "ɛʧ", "ai", "ʤei", "kei", "ɛl", "ɛm", "ɛn", "o", "pi", "kju", "a", "ɛs", "ti", "ju", "vi", "dabuliju", "ɛks", "wai", "zɛd",
+]);
 
 fn is_v(c: char) -> bool {
     matches!(c, 'a' | 'e' | 'i' | 'o' | 'u')

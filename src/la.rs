@@ -25,7 +25,9 @@ use crate::Out;
 
 pub const IMPLEMENTED: bool = true;
 pub const DECIMAL: &str = "virgula";
-pub const LETTERS: Option<&[&str; 26]> = None;
+pub const LETTERS: Option<&[&str; 26]> = Some(&[
+    "a", "be", "ke", "de", "e", "ɛf", "ɡe", "ha", "i", "ja", "ka", "ɛl", "ɛm", "ɛn", "o", "pe", "ku", "ɛr", "ɛs", "te", "u", "ve", "dublve", "iks", "ɪpsɪlɔn", "zeta",
+]);
 
 fn is_vowel(c: char) -> bool {
     matches!(c, 'a' | 'e' | 'i' | 'o' | 'u' | 'y' | 'ā' | 'ē' | 'ī' | 'ō' | 'ū' | 'ȳ' | 'ă' | 'ĕ' | 'ĭ' | 'ŏ' | 'ŭ' | 'æ' | 'œ')

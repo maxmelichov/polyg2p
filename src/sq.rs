@@ -20,7 +20,9 @@ use crate::Out;
 
 pub const IMPLEMENTED: bool = true;
 pub const DECIMAL: &str = "presje";
-pub const LETTERS: Option<&[&str; 26]> = None;
+pub const LETTERS: Option<&[&str; 26]> = Some(&[
+    "a", "be", "tse", "de", "e", "fe", "ɡe", "he", "i", "je", "ke", "le", "me", "ne", "o", "pe", "ce", "re", "se", "te", "u", "ve", "dublve", "iks", "y", "ze",
+]);
 
 fn is_vowel_letter(c: char) -> bool {
     matches!(c, 'a' | 'e' | 'ë' | 'i' | 'o' | 'u' | 'y')
