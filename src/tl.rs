@@ -17,7 +17,11 @@ use crate::Out;
 
 pub const IMPLEMENTED: bool = true;
 pub const DECIMAL: &str = "kuwit";
-pub const LETTERS: Option<&[&str; 26]> = None;
+/// Filipino letter names are the English ones (ey bi si di i ef dyi eyts ay dyey key el em en o pi kyu ar es ti yu vi dobolyu eks way zi).
+pub const LETTERS: Option<&[&str; 26]> = Some(&[
+    "ei", "bi", "si", "di", "i", "ef", "ʤi", "eiʧ", "ai", "ʤei", "kei", "el", "em", "en", "o", "pi", "kju", "ar", "es", "ti", "ju", "vi",
+    "dobolju", "eks", "wai", "zi",
+]);
 
 fn is_vowel(c: char) -> bool {
     matches!(c, 'a' | 'e' | 'i' | 'o' | 'u' | 'á' | 'é' | 'í' | 'ó' | 'ú' | 'à' | 'è' | 'ì' | 'ò' | 'ù' | 'â' | 'ê' | 'î' | 'ô' | 'û')

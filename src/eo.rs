@@ -11,7 +11,12 @@ use crate::Out;
 
 pub const IMPLEMENTED: bool = true;
 pub const DECIMAL: &str = "komo";
-pub const LETTERS: Option<&[&str; 26]> = None;
+/// Esperanto letter names (a bo co do e fo go ho i jo ko lo mo no o po ro so to u vo zo); the letters outside the
+/// alphabet (q w x y) are read `kuo`, `vo`, `ikso`, `ipsilono`.
+pub const LETTERS: Option<&[&str; 26]> = Some(&[
+    "a", "bo", "tso", "do", "e", "fo", "ɡo", "ho", "i", "jo", "ko", "lo", "mo", "no", "o", "po", "kuo", "ro", "so", "to", "u", "vo",
+    "vo", "ikso", "ipsilono", "zo",
+]);
 
 fn vowel(c: char) -> bool {
     matches!(c, 'a' | 'e' | 'i' | 'o' | 'u')

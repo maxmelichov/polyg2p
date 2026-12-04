@@ -156,6 +156,13 @@ pub fn tokenize_for(text: &str, indic: bool) -> Vec<Tok> {
         } else if c == '…' {
             out.push(Tok::Punct('.'));
             i += 1;
+        } else if indic && matches!(c, '\u{0964}' | '\u{0965}' | '\u{0DF4}') {
+            // danda, double danda, Sinhala kunddaliya: the full stop of the Brahmic scripts
+            out.push(Tok::Punct('.'));
+            i += 1;
+        } else if indic && c == '₹' {
+            out.push(Tok::Sym(c));
+            i += 1;
         } else if matches!(c, '%' | '$' | '€' | '£' | '₪' | '&' | '+' | '@' | '°' | '=' | '¥' | '₽') {
             out.push(Tok::Sym(c));
             i += 1;

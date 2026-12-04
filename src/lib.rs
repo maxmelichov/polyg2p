@@ -374,6 +374,11 @@ impl Lang {
         matches!(self, Lang::Hi | Lang::Mr | Lang::Ne | Lang::Bn | Lang::Pa | Lang::Gu | Lang::Ta | Lang::Te | Lang::Kn | Lang::Ml | Lang::Si)
     }
 
+    /// Languages whose own script is not Latin and that new text mixes with Latin words (see `push_word`).
+    pub fn is_non_latin(self) -> bool {
+        self.is_indic() || matches!(self, Lang::Ko | Lang::Ka | Lang::Hy | Lang::Be | Lang::Kk | Lang::Mn)
+    }
+
     /// Does this build have a working engine for the language (stubs return false)?
     pub fn implemented(self) -> bool {
         match self {
@@ -755,6 +760,14 @@ impl G2p {
             _ => None,
         };
         let text = pre.as_deref().unwrap_or(text);
+        // native digits of the Brahmic scripts are read as the ASCII digits
+        let digits;
+        let text = if lang.is_indic() && text.chars().any(|c| native_digit(c).is_some()) {
+            digits = text.chars().map(|c| native_digit(c).unwrap_or(c)).collect::<String>();
+            digits.as_str()
+        } else {
+            text
+        };
         // Finnish: thousands written with a space, minus signs, km/h (fi.rs)
         let fi_text = if lang == Lang::Fi { Some(fi::prenormalize(text)) } else { None };
         let toks = text::tokenize_for(fi_text.as_deref().unwrap_or(text), lang.is_indic());
@@ -966,6 +979,14 @@ impl G2p {
                 return;
             }
         }
+        // a Latin-script word inside text of a non-Latin-script language (iPhone, KBS): the English engine reads it,
+        // and the language's letter names (else English's) spell it when English has nothing
+        if lang.is_non_latin() && is_latin_word(w) {
+            let ph = self.english().word(w, outs);
+            let ph = if ph.trim().is_empty() { spell::spell(w, lang).or_else(|| spell::spell(w, Lang::Es)).unwrap_or_default() } else { ph };
+            outs.push(Out { ph, punct: String::new(), pause_after: false, src: w.to_lowercase(), cap: w.chars().next().is_some_and(char::is_uppercase) });
+            return;
+        }
         // Turkish has dotted and dotless i: I -> ı, İ -> i
         let lw = if matches!(lang, Lang::Tr | Lang::Az) {
             w.chars().map(|c| match c { 'I' => 'ı', 'İ' => 'i', c => c }).collect::<String>().to_lowercase()
@@ -1058,6 +1079,29 @@ impl G2p {
         };
         outs.push(Out { ph, punct: String::new(), pause_after: false, src: lw, cap: w.chars().next().is_some_and(char::is_uppercase) });
     }
+}
+
+/// The ASCII digit for a Devanagari, Bengali, Gurmukhi, Gujarati, Odia, Tamil, Telugu, Kannada, Malayalam or Sinhala digit.
+fn native_digit(c: char) -> Option<char> {
+    let u = c as u32;
+    for base in [0x0966u32, 0x09E6, 0x0A66, 0x0AE6, 0x0B66, 0x0BE6, 0x0C66, 0x0CE6, 0x0D66, 0x0DE6] {
+        if (base..base + 10).contains(&u) {
+            return char::from_digit(u - base, 10);
+        }
+    }
+    None
+}
+
+/// A word written only in Latin letters.
+fn is_latin_word(w: &str) -> bool {
+    let mut any = false;
+    for c in w.chars().filter(|c| c.is_alphabetic()) {
+        if !(c.is_ascii_alphabetic() || matches!(c as u32, 0x00C0..=0x024F)) {
+            return false;
+        }
+        any = true;
+    }
+    any
 }
 
 /// `N.` + a lower-case word (cs, hu) or digits + a Greek ordinal ending (el) read as the ordinal word(s).
