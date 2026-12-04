@@ -168,6 +168,19 @@ fn linked(n: usize, raan: bool) -> Vec<String> {
     .collect()
 }
 
+/// The linker on the last word of a count before a noun: vowel + `ng`, `n` + `g`, otherwise ` na`
+/// (dalawampu't isang libo, isang daang libo, apat na raang libo, dalawampung libo).
+fn link_last(out: &mut Vec<String>) {
+    let Some(last) = out.last_mut() else { return };
+    if last.ends_with('n') {
+        last.push('g');
+    } else if last.ends_with(|c| "aeiou".contains(c)) {
+        last.push_str("ng");
+    } else {
+        out.push("na".into());
+    }
+}
+
 fn below_100(n: u128, out: &mut Vec<String>) {
     let (t, u) = ((n / 10) as usize, (n % 10) as usize);
     match t {
@@ -215,7 +228,7 @@ pub fn cardinal(n: u128) -> Vec<String> {
                 out.push("sampung".into());
             } else {
                 below_1000(v, &mut out);
-                out.push("na".into());
+                link_last(&mut out);
             }
             out.push(name.into());
             if n % 1_000_000 > 0 || name != "libo" {

@@ -138,3 +138,10 @@ fn mongolian_attributive_numerals_before_scale_words() {
     assert_eq!(p("mn", "25000"), p("mn", "хорин таван мянга"));
     assert_eq!(p("mn", "150"), p("mn", "зуун тавь"));
 }
+
+#[test]
+fn tagalog_and_sinhala_scale_words() {
+    assert_eq!(p("tl", "21000"), p("tl", "dalawampu't isang libo"));
+    assert_eq!(p("tl", "400000"), p("tl", "apat na raang libo"));
+    assert_eq!(p("si", "2000"), p("si", "දෙදහස"));
+}
