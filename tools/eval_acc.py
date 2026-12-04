@@ -33,6 +33,11 @@ GOLD = {"en": "eng_latn_us_broad.tsv", "es": "spa_latn_ca_broad.tsv", "it": "ita
 ESPEAK = {"en": "en-us", "es": "es", "it": "it", "de": "de", "fr": "fr-fr", "pt": "pt-br", "pl": "pl", "uk": "uk", "tr": "tr",
           "nl": "nl", "cs": "cs", "el": "el", "ro": "ro", "hu": "hu", "fi": "fi", "sv": "sv", "id": "id", "ca": "ca", "ar": "ar",
           "ru": "ru", "sk": "sk", "et": "et", "lv": "lv", "bg": "bg", "hr": "hr", "sl": "sl", "lt": "lt", "da": "da", "sw": "sw", "af": "af", "om": "om"}
+# Indic abugidas (see docs/results/<code>.md)
+GOLD.update({"hi": "hin_deva_broad.tsv", "mr": "mar_deva_broad.tsv", "ne": "nep_deva_narrow.tsv", "bn": "ben_beng_rarh_broad.tsv",
+             "pa": "pan_guru_broad.tsv", "gu": "guj_gujr_broad.tsv", "ta": "tam_taml_broad.tsv", "te": "tel_telu_broad.tsv",
+             "kn": "kan_knda_broad.tsv", "ml": "mal_mlym_broad.tsv", "si": "sin_sinh_broad.tsv"})
+ESPEAK.update({c: c for c in "hi mr ne bn pa gu ta te kn ml si".split()})
 # languages beyond the original four plug their collapse rules in as tools/collapse_<lang>.py (def collapse(s) -> s)
 import importlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -186,7 +191,7 @@ def main():
     lang = a.lang
     gold = load_gold(lang)
     if a.all:
-        words = [w for w in gold if all(c.isalpha() or c in "'’-·" for c in w)]
+        words = [w for w in gold if all(c.isalpha() or c in "'’-·" or unicodedata.category(c) in ("Mn", "Mc") for c in w)]
         weights = {w: 1.0 for w in words}
         kind = f"all {len(words)} gold words (uniform)"
     elif a.words:

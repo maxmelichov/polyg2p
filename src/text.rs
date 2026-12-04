@@ -18,12 +18,18 @@ pub enum Tok {
 pub const KEPT_PUNCT: &[char] = &['.', ',', '!', '?', ':', ';'];
 
 fn is_word_char(c: char) -> bool {
-    c.is_alphabetic() || is_mark(c)
+    c.is_alphabetic() || is_mark(c) || is_indic_mark(c)
 }
 
 /// Combining marks (Hebrew points, stress accents typed as combining chars, …).
 pub fn is_mark(c: char) -> bool {
     matches!(c as u32, 0x0300..=0x036F | 0x0591..=0x05C7 | 0x1AB0..=0x1AFF | 0x1DC0..=0x1DFF)
+}
+
+/// Indic signs the `Alphabetic` property misses (nukta, virama, avagraha-like signs, Tamil/Sinhala virama)
+/// and the joiners that sit inside a conjunct; without them a word breaks at every virama.
+pub fn is_indic_mark(c: char) -> bool {
+    matches!(c as u32, 0x093C | 0x094D | 0x09BC | 0x09CD | 0x0A3C | 0x0A4D | 0x0ABC | 0x0ACD | 0x0BCD | 0x0C4D | 0x0CBC | 0x0CCD | 0x0D4D | 0x0DCA | 0x200C | 0x200D)
 }
 
 /// Split text into tokens. Apostrophes and hyphens stay inside words when they

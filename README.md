@@ -131,6 +131,17 @@ adds the optional CC BY-SA lexicons described under [Licensing](#licensing).
 | Kinyarwanda | `rw` | rules: orthography table to IPA; tone and length not written ([results](docs/results/rw.md)) | unmeasured (no gold, no espeak voice) | | no espeak voice |
 | Shona | `sn` | rules: orthography table to IPA, penultimate stress assumed ([results](docs/results/sn.md)) | unmeasured (no gold, no espeak voice) | | no espeak voice |
 | Oromo | `om` | rules: Qubee to IPA, length, gemination, ejectives, penultimate stress ([results](docs/results/om.md)) | unmeasured against gold (no WikiPron list); stress and length agree with espeak on a 14-word probe | | n/a |
+| Hindi | `hi` | rules: Devanagari, schwa deletion ([results](docs/results/hi.md)) | **98.4%** (86.0% on all gold words) | | 94.2% (77.2%) |
+| Marathi | `mr` | rules: Devanagari, right-to-left schwa deletion ([results](docs/results/mr.md)) | **94.5%** (all gold words, uniform) | | 69.0% |
+| Nepali | `ne` | rules: Devanagari, final-schwa rule ([results](docs/results/ne.md)) | 71.6% (narrow gold, uniform) | | 44.0% |
+| Bengali | `bn` | rules: inherent-vowel harmony, final / second-syllable deletion ([results](docs/results/bn.md)) | **81.1%** (64.8% on all gold words) | | 68.9% (48.7%) |
+| Punjabi | `pa` | rules: Gurmukhi, Chao tone letters, devoicing, addak, nasals ([results](docs/results/pa.md)) | **82.4%** tone dropped; 78.2% with tone class counted ([results](docs/results/pa.md)) | | 32.1% |
+| Gujarati | `gu` | rules: Gujarati script, schwa deletion, flap ડ ([results](docs/results/gu.md)) | **83.7%** (all gold words, uniform) | | 64.6% |
+| Tamil | `ta` | rules: Tamil script, stop-voicing rules ([results](docs/results/ta.md)) | **99.4%** (98.1% on all gold words) | | 54.3% (45.5%) |
+| Telugu | `te` | rules: Telugu script via the shared Dravidian reader ([results](docs/results/te.md)) | **99.0%** (all gold words, uniform) | | 79.9% |
+| Kannada | `kn` | rules: Kannada script via the shared Dravidian reader ([results](docs/results/kn.md)) | **99.4%** (all gold words, uniform) | | 62.8% |
+| Malayalam | `ml` | rules: Malayalam script, stop voicing, chandrakkala ([results](docs/results/ml.md)) | **90.5%** (all gold words, uniform) | | 60.1% |
+| Sinhala | `si` | rules: Sinhala script, al-lakuna, prenasalised letters ([results](docs/results/si.md)) | 88.1% on a 378-word gold (indicative only; vowel a/ə not scored) | | 82.0% |
 
 ¹ Built from Wiktionary, so scoring on Wiktionary is optimistic. On a
 held-out 10% split the Dutch lexicon adds 1.8 points and the Swedish one 3.0.
