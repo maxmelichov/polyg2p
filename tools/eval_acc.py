@@ -32,8 +32,8 @@ GOLD = {"en": "eng_latn_us_broad.tsv", "es": "spa_latn_ca_broad.tsv", "it": "ita
 ESPEAK = {"en": "en-us", "es": "es", "it": "it", "de": "de", "fr": "fr-fr", "pt": "pt-br", "pl": "pl", "uk": "uk", "tr": "tr",
           "nl": "nl", "cs": "cs", "el": "el", "ro": "ro", "hu": "hu", "fi": "fi", "sv": "sv", "id": "id", "ca": "ca", "ar": "ar",
           "ru": "ru", "sk": "sk", "et": "et", "lv": "lv", "bg": "bg", "hr": "hr", "sl": "sl", "lt": "lt", "da": "da"}
-GOLD.update({"ko": "kor_hang_narrow.tsv", "vi": "vie_latn_hanoi_narrow.tsv", "ka": "kat_geor_narrow.tsv", "hy": "hye_armn_e_broad.tsv", "kk": "kaz_cyrl_narrow.tsv", "uz": "uzb_latn_broad.tsv", "az": "aze_latn_narrow.tsv", "sq": "sqi_latn_broad.tsv", "tl": "tgl_latn_broad.tsv", "ms": "msa_latn_broad.tsv", "eo": "epo_latn_broad.tsv", "la": "lat_latn_clas_narrow.tsv"})
-ESPEAK.update({"ko": "ko", "vi": "vi", "ka": "ka", "hy": "hy", "kk": "kk", "uz": "uz", "az": "az", "sq": "sq", "tl": "tl", "ms": "ms", "eo": "eo", "la": "la"})
+GOLD.update({"ko": "kor_hang_narrow.tsv", "vi": "vie_latn_hanoi_narrow.tsv", "ka": "kat_geor_narrow.tsv", "hy": "hye_armn_e_broad.tsv", "kk": "kaz_cyrl_narrow.tsv", "uz": "uzb_latn_broad.tsv", "az": "aze_latn_narrow.tsv", "sq": "sqi_latn_broad.tsv", "tl": "tgl_latn_broad.tsv", "ms": "msa_latn_broad.tsv", "eo": "epo_latn_broad.tsv", "la": "lat_latn_clas_narrow.tsv", "mn": "mon_cyrl_broad.tsv"})
+ESPEAK.update({"ko": "ko", "vi": "vi", "ka": "ka", "hy": "hy", "kk": "kk", "uz": "uz", "az": "az", "sq": "sq", "tl": "tl", "ms": "ms", "eo": "eo", "la": "la", "mn": "mn"})
 # languages beyond the original four plug their collapse rules in as tools/collapse_<lang>.py (def collapse(s) -> s)
 import importlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
