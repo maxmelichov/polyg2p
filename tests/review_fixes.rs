@@ -210,3 +210,15 @@ fn kinyarwanda_uses_dot_thousands_comma_decimal() {
 fn uzbek_ninety_has_the_okina() {
     assert_eq!(p("uz", "90"), p("uz", "toʻqson"));
 }
+
+#[test]
+fn precomposed_and_nukta_letters_read_alike() {
+    assert_eq!(p("pa", "\u{0a33}"), p("pa", "\u{0a32}\u{0a3c}"));
+    assert_eq!(p("pa", "ਕ\u{0a33}"), p("pa", "ਕ\u{0a32}\u{0a3c}"));
+    for l in ["mr", "hi", "ne"] {
+        for w in ["कऱ्हाड", "ऱ्हास", "कऴ"] {
+            let d = w.replace('\u{0931}', "\u{0930}\u{093c}").replace('\u{0934}', "\u{0933}\u{093c}");
+            assert_eq!(p(l, w), p(l, &d), "{l} {w}");
+        }
+    }
+}

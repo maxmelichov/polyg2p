@@ -58,8 +58,15 @@ pub fn decode(w: &str, base: u32) -> Vec<U> {
         let off = if cp >= base && cp < base + 0x80 { cp - base } else { u32::MAX };
         match off {
             0x3C => {
-                if let Some(U::C { nukta, .. }) = out.last_mut() {
-                    *nukta = true;
+                if let Some(U::C { off, nukta }) = out.last_mut() {
+                    // letter + nukta that Unicode also has as one code point reads like it: Devanagari ऱ ऴ = ऱ ऴ,
+                    // Gurmukhi ਲ਼ = ਲ + nukta
+                    match (base, *off) {
+                        (0x0900, 0x30) if !*nukta => *off = 0x31,
+                        (0x0900, 0x33) if !*nukta => *off = 0x34,
+                        (0x0A00, 0x32) if !*nukta => *off = 0x33,
+                        _ => *nukta = true,
+                    }
                 }
                 continue;
             }
