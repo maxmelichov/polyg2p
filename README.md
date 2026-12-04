@@ -204,9 +204,10 @@ The flag has no effect on other architectures.
 
 Raw text can go straight in:
 
-- **Numbers** in every language that has a number table (all but Arabic digits in non-Western scripts, which are read
-  digit by digit; Indic native digits are converted for the Indic languages): cardinals, decimals, thousands separators,
-  currency, percent. zu, xh, rw, sn and om read 0 to 999,999,999 from hand-written grammar tables (see their results pages for the uncertain forms).
+- **Numbers** in every language: cardinals, decimals, thousands separators, currency, percent. A number past a
+  language's largest scale word is read digit by digit. Native digits (`५`, `৫`, ...) are converted for the Indic
+  languages only. zu, xh, rw, sn and om read 0 to 999,999,999 from hand-written grammar tables; their results pages
+  list the uncertain forms.
 - **Years, decades, times and dates** in English, German, Spanish, Italian,
   Portuguese and French: `1990s` → nineteen nineties, `14:30 Uhr`,
   `12/03/2021`, `am 3. Oktober` → am dritten Oktober.
