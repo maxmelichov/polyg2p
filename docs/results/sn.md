@@ -6,4 +6,4 @@ consonant + `ʱ`; `bv dz pf ts`; the whistled sibilants `sv zv tsv dzv` approxim
 `ny` `ɲ`, `y` `j`.
 
 One assumption not taken from the source: stress `ˈ` on the penultimate syllable (the article gives no stress rule).
-Not covered: tone; the unusual `sw`, `ty`, `dy` values; numerals stay digits.
+Not covered: tone; the unusual `sw`, `ty`, `dy` values; numbers: `cardinal` reads 0 to 999,999,999 (`makumi maviri`, `zana`, `mazana`, `chiuru`, `zviuru`, `miriyoni`), larger ones digit by digit. Uncertain: the `ne-` forms after a ten or hundred (`gumi nemwe`) and the plural of `miriyoni`; unit tests only.

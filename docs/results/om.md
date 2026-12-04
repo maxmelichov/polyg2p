@@ -7,4 +7,4 @@ agree on all 14; the differences are deliberate notation: ejectives `x q c ph` a
 
 Rules from the Wikipedia article "Oromo language" (CC BY-SA, documentation only): doubled vowel long (`aa` `aː`), doubled
 consonant long (`kk` `kː`), doubled digraph long, `ch sh ny` `tʃ ʃ ɲ`, `'` `ʔ` between vowels. Stress: penultimate syllable, or the last
-when it is long and the penult short. Pitch accent is not written and not predicted. Numerals stay digits.
+when it is long and the penult short. Pitch accent is not written and not predicted. Numbers: `cardinal` reads 0 to 999,999,999 as juxtaposed words (`kudha tokko`, `digdama tokko`, `dhibba lama`, `kuma shan`, `miliyoona`), larger numbers digit by digit. Written from a reference grammar from memory, not checked against a native speaker: the forms are standard but unverified here.

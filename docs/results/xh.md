@@ -6,7 +6,7 @@ so there is no espeak baseline.
 ## What is not predicted
 
 Tone is not written and not predicted; vowel lengthening under penultimate stress is not written. Stress is `ˈ` on the
-vowel of the penultimate syllable. Numerals stay digits (no sourced agreement table).
+vowel of the penultimate syllable. Numbers: `cardinal` reads 0 to 999,999,999 in noun-class-neutral counting forms (`kunye`, `ishumi elinanye`, `amashumi amabini`, `ikhulu`, `iwaka`, `isigidi`), larger ones digit by digit. Uncertain, and the least sure of the five number tables: the stems of 5 to 9 as modifiers (`-thandathu`, `-xhenxe`, `-bhozo`, `-thoba`) and the linking `a-`/`eli-` + `na` before a unit after a ten or hundred (`amashumi amabini ananye`). Unit tests only.
 
 ## Accuracy vs Wiktionary (WikiPron `xho_latn_narrow.tsv`)
 

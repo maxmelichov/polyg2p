@@ -7,8 +7,7 @@ IPA from the project vocabulary (clicks `ǀ ǃ ǁ`, implosives `ɓ ɠ`, laterals
 
 Zulu is tonal and the spelling does not write tone; none is predicted. Stress is written like the other
 penultimate-stress languages here (`ˈ` on the vowel of the penultimate syllable); the vowel lengthening that goes with it
-is not written. Zulu number words agree with the noun class and no sourced agreement table is carried: numerals stay
-digits (`cardinal` returns the digit string).
+is not written. Numbers: `cardinal` reads 0 to 999,999,999 in the noun-class-neutral counting forms (`kunye kubili kuthathu`, `ishumi nanye`, `amashumi amabili`, `ikhulu`, `amakhulu`, `inkulungwane`, `izinkulungwane`, `isigidi`), larger ones digit by digit. Not checked against a native speaker; least certain: multipliers of 11 and more before `izinkulungwane`/`izigidi` (`ezingamashumi amabili`) and 0 as `iqanda`.
 
 ## Accuracy vs Wiktionary (WikiPron `zul_latn_broad.tsv`)
 
