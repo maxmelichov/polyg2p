@@ -130,3 +130,11 @@ fn nepali_seventy_nine_eighty_nine_ninety_nine() {
     assert_eq!(p("ne", "89"), p("ne", "उनान्नब्बे"));
     assert_eq!(p("ne", "99"), p("ne", "उनान्सय"));
 }
+
+#[test]
+fn mongolian_attributive_numerals_before_scale_words() {
+    assert_eq!(p("mn", "500"), p("mn", "таван зуу"));
+    assert_eq!(p("mn", "10000"), p("mn", "арван мянга"));
+    assert_eq!(p("mn", "25000"), p("mn", "хорин таван мянга"));
+    assert_eq!(p("mn", "150"), p("mn", "зуун тавь"));
+}

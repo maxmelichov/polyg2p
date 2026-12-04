@@ -198,19 +198,24 @@ const TENS: [&str; 10] = ["", "арав", "хорь", "гуч", "дөч", "та�
 /// The attributive tens (before a unit): арван нэг, хорин хоёр ...
 const TENS_ATTR: [&str; 10] = ["", "арван", "хорин", "гучин", "дөчин", "тавин", "жаран", "далан", "наян", "ерэн"];
 
-fn below_1000(n: u128, out: &mut Vec<String>, lead_one: bool) {
+/// The forms before a noun or scale word: таван зуу, арван мянга, гурван сая (1 and 2 do not change).
+const ONES_ATTR: [&str; 10] = ["тэг", "нэг", "хоёр", "гурван", "дөрвөн", "таван", "зургаан", "долоон", "найман", "есөн"];
+
+/// `attr`: the group is followed by a scale word (мянга, сая ...), so its last word takes the attributive form.
+fn below_1000(n: u128, out: &mut Vec<String>, lead_one: bool, attr: bool) {
     let (h, t, u) = ((n / 100) as usize, ((n / 10) % 10) as usize, (n % 10) as usize);
     if h > 0 {
         if h > 1 || lead_one {
-            out.push(ONES[h].into());
+            out.push(ONES_ATTR[h].into());
         }
-        out.push("зуу".into());
+        // зуу at the very end, зуун before anything that follows it
+        out.push(if n % 100 == 0 && !attr { "зуу" } else { "зуун" }.into());
     }
     if t > 0 {
-        out.push(if u > 0 { TENS_ATTR[t].into() } else { TENS[t].into() });
+        out.push(if u > 0 || attr { TENS_ATTR[t].into() } else { TENS[t].into() });
     }
     if u > 0 {
-        out.push(ONES[u].into());
+        out.push(if attr { ONES_ATTR[u] } else { ONES[u] }.into());
     }
 }
 
@@ -225,13 +230,13 @@ pub fn cardinal(n: u128) -> Vec<String> {
     for (v, name) in [(n / 1_000_000_000_000, "их наяд"), ((n / 1_000_000_000) % 1000, "тэрбум"), ((n / 1_000_000) % 1000, "сая"), ((n / 1000) % 1000, "мянга")] {
         if v > 0 {
             if !(name == "мянга" && v == 1) {
-                below_1000(v, &mut out, true);
+                below_1000(v, &mut out, true, true);
             }
             out.extend(name.split(' ').map(String::from));
         }
     }
     if n % 1000 > 0 {
-        below_1000(n % 1000, &mut out, false);
+        below_1000(n % 1000, &mut out, false, false);
     }
     out
 }
