@@ -1,0 +1,22 @@
+"""Hindi: map polyg2p / espeak / WikiPron (broad) output to one broad phone set.
+
+Merged: length and quality pairs the gold and espeak spell differently (ɑ/a, ʌ/ə, ɪ/i, ʊ/u, vowel length),
+dental marks, aspiration spelling (ʰ ʱ), c/ɟ vs t͡ʃ/d͡ʒ, r-sounds, h/ɦ, schwa-like ᵊ. Kept: aspiration,
+nasal vowels, retroflexes, nukta letters.
+"""
+import unicodedata
+
+
+def collapse_raw(s):
+    s = unicodedata.normalize("NFD", s)
+    for a, b in [("ʱ", "H"), ("ʰ", "H"), ("̃", "N"), ("ᵊ", "ə")]:
+        s = s.replace(a, b)
+    s = "".join(c for c in s if unicodedata.category(c) != "Mn")
+    return s
+
+
+def collapse(s):
+    for a, b in [("ː", ""), ("ɑ", "a"), ("ä", "a"), ("ʌ", "ə"), ("ɪ", "i"), ("ʊ", "u"), ("ɦ", "h"), ("ɾ", "r"), ("c", "tʃ"), ("ɟ", "dʒ"),
+                 ("ʋ", "v"), ("w", "v"), ("ʂ", "ʃ"), ("ɛ", "e"), ("ɔ", "o"), ("ɭ", "l"), ("ʔ", ""), ("ɽ", "r"), ("ĕ", "e")]:
+        s = s.replace(a, b)
+    return s
