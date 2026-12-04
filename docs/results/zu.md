@@ -28,3 +28,5 @@ Clicks: `c q x` `ǀ ǃ ǁ`; `ch qh xh` aspirated; `gc gq gx` `ɡǀʱ…`; `nc nq
 `ɬ ɮ kx h`. `b` is `ɓ` (plain `b` for `bh`, after `m`, except in the prefix `um-`: `umbala` `umɓala`). `ph th kh` aspirated.
 `k` is `ɠ` word-initially and between vowels, `k` after `n`. `j` `dʒ`, `n` before `j`/`tsh` `ɲ`, `ng` `ŋɡ`, `nk` `ŋk`.
 A nasal `m` before a non-labial consonant (`umdwebo`, `umzali`) is syllabic `m̩`.
+
+Known limitation: the thousands multiplier and the added part are both joined with the same word, so 10 001 and 11 000 are read identically. The language has no separate standard spoken form that the module could use, so none is invented.

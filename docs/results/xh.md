@@ -28,3 +28,5 @@ for `x`.
 `h` is `ɦ`; `rh` `x`, loan `r` stays `r`; `kr` `kx`; `tl` `tɬ`; `ty tyh dy` `c cʰ ɟ`; `dz`; `ngc nkc nc` all the nasal click
 `ŋǀ`; `k` is always `k`; `nz mf mv` read as `ndz mpf mbv` except after the noun prefix `um-`; `ndl` is `ndɮ`; `nyh` `ɲ̥`;
 `nj` `ɲdʒ`; `ng'` `ŋ`.
+
+Known limitation: the thousands multiplier and the added part are both joined with the same word, so 10 001 and 11 000 are read identically. The language has no separate standard spoken form that the module could use, so none is invented.

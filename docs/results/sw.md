@@ -30,3 +30,5 @@ dropped, `ruksa` with `x`, and the bare `ng'` / `nywa`.
 
 No stress exceptions (espeak leaves a few function words unmarked), no Arabic-loan vowel adjustments, no Swahili letter
 names (acronyms use the default path).
+
+Known limitation: the thousands multiplier and the added part are both joined with the same word, so 10 001 and 11 000 are read identically. The language has no separate standard spoken form that the module could use, so none is invented.
