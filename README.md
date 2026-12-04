@@ -130,7 +130,8 @@ adds the optional CC BY-SA lexicons described under [Licensing](#licensing).
 | Punjabi | `pa` | rules: Gurmukhi, tone-trace devoicing, addak, nasals ([results](docs/results/pa.md)) | **82.4%** (tone letters not scored) | | 32.1% |
 | Gujarati | `gu` | rules: Gujarati script, schwa deletion, flap ડ ([results](docs/results/gu.md)) | **83.7%** (all gold words, uniform) | | 64.6% |
 | Tamil | `ta` | rules: Tamil script, stop-voicing rules ([results](docs/results/ta.md)) | **99.4%** (98.1% on all gold words) | | 54.3% (45.5%) |
-| Telugu | `te` | rules: Telugu script via the shared Dravidian reader ([results](docs/results/te.md)) | **98.9%** (all gold words, uniform) | | 78.3% |
+| Telugu | `te` | rules: Telugu script via the shared Dravidian reader ([results](docs/results/te.md)) | **99.0%** (all gold words, uniform) | | 79.9% |
+| Kannada | `kn` | rules: Kannada script via the shared Dravidian reader ([results](docs/results/kn.md)) | **99.4%** (all gold words, uniform) | | 62.8% |
 
 ¹ Built from Wiktionary, so scoring on Wiktionary is optimistic. On a
 held-out 10% split the Dutch lexicon adds 1.8 points and the Swedish one 3.0.

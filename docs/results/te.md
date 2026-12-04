@@ -18,8 +18,8 @@ spellings, aspirate spelling, gemination spelled `ː` or doubled; it does NOT me
 
 | set | word acc | PER |
 |---|---|---|
-| all gold words, uniform | 98.9% | 0.2% |
-| espeak-ng | 78.3% | 4.1% |
+| all gold words, uniform | 99.0% | 0.2% |
+| espeak-ng | 79.9% | 3.6% |
 
 No Telugu frequency list in wordfreq. Rules tuned on this list (a few choices: `ర్ర`, `ళ్ల`, `ౘ`); no held-out
 split. Remaining misses are gold entries with a shortened vowel (`ఈసా`) and the `ౘ` letter read as `ts` in the gold

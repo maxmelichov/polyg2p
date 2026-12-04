@@ -22,7 +22,7 @@ def collapse(s):
                  ("ɪ", "i"), ("ʊ", "u"), ("ɯ", "u"), ("ɨ", "u"), ("ɻ", "ru"), ("ŭ", "u"), ("ɾ", "r"), ("ɡ", "g"), ("ɦ", "h"), ("ʔ", ""), ("ˑ", ""),
                  ("ɛ", "e"), ("ɔ", "o"), ("w", "ʋ"), ("ʲ", "")]:
         s = s.replace(a, b)
-    s = s.replace("ttʃ", "tʃː").replace("ddʒ", "dʒː")
+    s = s.replace("ttʃ", "tʃː").replace("ddʒ", "dʒː").replace("tʃtʃ", "tʃː").replace("dʒdʒ", "dʒː")
     s = re.sub(r"(.)\1", r"\1ː", s)
     s = s.replace("ːː", "ː")
     return s
