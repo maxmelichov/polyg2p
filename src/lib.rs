@@ -26,6 +26,7 @@ pub mod pt;
 pub mod pl;
 pub mod uk;
 pub mod tr;
+pub mod kk;
 pub mod hy;
 pub mod ka;
 pub mod vi;
@@ -96,6 +97,7 @@ pub enum Lang {
     Sl,
     /// Tigrinya (Ge'ez script)
     Ti,
+    Kk,
     Hy,
     Ka,
     Vi,
@@ -167,6 +169,7 @@ impl Lang {
             "vi" | "vie" => Some(Lang::Vi),
             "ka" | "kat" => Some(Lang::Ka),
             "hy" | "hye" => Some(Lang::Hy),
+            "kk" | "kaz" => Some(Lang::Kk),
             _ => None,
         }
     }
@@ -240,6 +243,7 @@ impl Lang {
             Lang::Sk => "sk",
             Lang::Sl => "sl",
             Lang::Ti => "ti",
+            Lang::Kk => "kk",
             Lang::Hy => "hy",
             Lang::Ka => "ka",
             Lang::Vi => "vi",
@@ -277,6 +281,7 @@ impl Lang {
             Lang::Sk => sk::IMPLEMENTED,
             Lang::Sl => sl::IMPLEMENTED,
             Lang::Ti => ti::IMPLEMENTED,
+            Lang::Kk => kk::IMPLEMENTED,
             Lang::Hy => hy::IMPLEMENTED,
             Lang::Ka => ka::IMPLEMENTED,
             Lang::Vi => vi::IMPLEMENTED,
@@ -527,6 +532,7 @@ impl G2p {
             Lang::Sk => sk::join(&mut outs),
             Lang::Sl => sl::join(&mut outs),
             Lang::Ti => ti::join(&mut outs),
+            Lang::Kk => kk::join(&mut outs),
             Lang::Hy => hy::join(&mut outs),
             Lang::Ka => ka::join(&mut outs),
             Lang::Vi => vi::join(&mut outs),
@@ -825,6 +831,7 @@ impl G2p {
             Lang::Sk => sk::word(&lw),
             Lang::Sl => sl::word(&lw),
             Lang::Ti => ti::word(&lw),
+            Lang::Kk => kk::word(&lw),
             Lang::Hy => hy::word(&lw),
             Lang::Ka => ka::word(&lw),
             Lang::Vi => vi::word(&lw),
