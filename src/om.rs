@@ -156,6 +156,10 @@ fn below_1000(n: u128, out: &mut Vec<String>) {
         }
     }
     if r > 0 {
+        // `dhibba lama` is 200, `dhibba fi lama` is 102
+        if h > 0 {
+            out.push("fi".into());
+        }
         below_100(r, out);
     }
 }
@@ -171,12 +175,19 @@ fn om_number(n: u128, out: &mut Vec<String>) {
         }
     }
     if k > 0 {
+        // the added part follows `fi` (kuma lama 2000, kuma fi lama 1002)
+        if m > 0 {
+            out.push("fi".into());
+        }
         out.push("kuma".into());
         if k > 1 {
             below_1000(k, out);
         }
     }
     if r > 0 {
+        if m > 0 || k > 0 {
+            out.push("fi".into());
+        }
         below_1000(r, out);
     }
 }
@@ -224,11 +235,22 @@ mod tests {
     fn numbers() {
         for (n, w) in [
             (1, "tokko"), (10, "kudhan"), (11, "kudha tokko"), (20, "digdama"), (21, "digdama tokko"), (100, "dhibba"),
-            (250, "dhibba lama shantama"), (1000, "kuma"), (2000, "kuma lama"), (1_000_000, "miliyoona tokko"),
+            (250, "dhibba lama fi shantama"), (102, "dhibba fi lama"), (1002, "kuma fi lama"), (1000, "kuma"), (2000, "kuma lama"), (1_000_000, "miliyoona tokko"),
         ] {
             assert_eq!(cardinal(n).join(" "), w, "{n}");
         }
         assert_eq!(cardinal(0), ["zeeroo"]);
+    }
+
+    #[test]
+    fn no_two_numbers_share_a_reading() {
+        let mut seen = std::collections::HashMap::new();
+        for n in 0..100_000u128 {
+            let w = cardinal(n).join(" ");
+            if let Some(m) = seen.insert(w.clone(), n) {
+                panic!("{m} and {n} are both read '{w}'");
+            }
+        }
     }
 
 }

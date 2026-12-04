@@ -12,7 +12,7 @@ this is below the 500-word line: the figure below is indicative only, not an acc
 
 | set | polyg2p word acc | espeak word acc |
 |---|---|---|
-| all Latin-letter gold headwords (330, uniform; `tools/collapse_uz.py`) | 96.4% (PER 0.8%) | 39.1% (PER 16.5%) |
+| all Latin-letter gold headwords (330, uniform; `tools/collapse_uz.py`) | 96.1% (PER 0.9%) | 39.1% (PER 16.5%) |
 
 The rules were written from the orthography, not fitted to this file, with two exceptions: the `ng`
 before a vowel rule and the `ng` + `gʻ` rule came from looking at the first diff. The gold is mostly

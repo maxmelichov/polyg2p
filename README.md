@@ -1,6 +1,6 @@
 # polyg2p
 
-Grapheme-to-phoneme conversion for TTS in 64 languages, written in Rust.
+Grapheme-to-phoneme conversion for TTS in 60 languages, written in Rust.
 It writes espeak-ng's IPA notation, so models trained on espeak phonemes can
 switch without retraining. Measured against Wiktionary pronunciations it is at
 or above espeak-ng's word accuracy in most languages; the exceptions (Afrikaans
@@ -127,9 +127,9 @@ adds the optional CC BY-SA lexicons described under [Licensing](#licensing).
 | Georgian | `ka` | rules: Mkhedruli letter table, final devoicing ([results](docs/results/ka.md)) | **99.95%** (all gold headwords, uniform; no frequency list) | | 86.9% |
 | Armenian (Eastern) | `hy` | rules: letter table, initial/final schwa, espeak stress ([results](docs/results/hy.md)) | **84.6%** (all gold headwords, uniform; no frequency list) | | 81.4% |
 | Kazakh | `kk` | rules: Cyrillic letter table, espeak stress ([results](docs/results/kk.md)) | 41.6% (1 626 noisy, loan-heavy gold words; weak evidence) | | 35.1% |
-| Uzbek (Latin) | `uz` | rules: digraphs, ng/gʻ rules, final stress ([results](docs/results/uz.md)) | unmeasured: 96.4% on a 330-word gold, indicative only | | |
+| Uzbek (Latin) | `uz` | rules: digraphs, ng/gʻ rules, final stress ([results](docs/results/uz.md)) | unmeasured: 96.1% on a 330-word gold, indicative only | | |
 | Azerbaijani | `az` | rules: front/back-sensitive stops, final stress ([results](docs/results/az.md)) | **94.0%** (3 927 gold words, uniform; generous collapse) | | 88.8% |
-| Albanian | `sq` | rules: digraphs, schwa, statistical stress ([results](docs/results/sq.md)) | **91.2%** (4 900 gold words, uniform; the earlier 99.1% was a 206-word set) | | 75.8% |
+| Albanian | `sq` | rules: digraphs, schwa, statistical stress ([results](docs/results/sq.md)) | **91.1%** (4 900 gold words, uniform; the earlier 99.1% was a 206-word set) | | 75.8% |
 | Tagalog | `tl` | rules: glottal stop, penultimate-stress default ([results](docs/results/tl.md)) | 98.8% phones; stress unmeasured, no espeak voice | | n/a |
 | Malay | `ms` | Indonesian rules with Malay numbers and `sy` ([results](docs/results/ms.md)) | **98.3%** | | 95.5% |
 | Esperanto | `eo` | rules, penultimate stress ([results](docs/results/eo.md)) | 99.8% on all 41 245 gold words, uniform (the 99.9% on the results page is a 853-word set weighted by English word frequencies) | | 99.8% |
@@ -165,6 +165,8 @@ held-out 10% split the Dutch lexicon adds 1.8 points and the Swedish one 3.0.
 
 Russian is an exact port of [Russian-G2P](https://github.com/maxmelichov/Russian-G2P),
 with RUAccent's context models distilled into one 1.5M-parameter model.
+`ar`, `bg`, `hr` and `lt` exist only as placeholder modules (they return nothing) and are not counted in the number of languages above.
+
 Hebrew and Yiddish are not part of polyg2p: Hebrew goes through [RenikudPlus](https://github.com/maxmelichov/RenikudPlus) and Yiddish through its own engine. `g2p he` and `g2p yi` exit with a "not supported" error.
 Arabic is scaffolded and waits for a context model.
 Amharic and Tigrinya gemination is not written in the script and is not predicted. An optional word table (below, `docs/results/am.md`) adds the unwritten long consonants for the words it lists.

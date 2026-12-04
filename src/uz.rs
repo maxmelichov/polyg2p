@@ -87,7 +87,7 @@ pub fn word(lw: &str) -> String {
 pub fn join(_outs: &mut [Out]) {}
 
 const ONES: [&str; 10] = ["nol", "bir", "ikki", "uch", "toʻrt", "besh", "olti", "yetti", "sakkiz", "toʻqqiz"];
-const TENS: [&str; 10] = ["", "oʻn", "yigirma", "oʻttiz", "qirq", "ellik", "oltmish", "yetmish", "sakson", "toqson"];
+const TENS: [&str; 10] = ["", "oʻn", "yigirma", "oʻttiz", "qirq", "ellik", "oltmish", "yetmish", "sakson", "toʻqson"];
 
 fn below_1000(n: u128, out: &mut Vec<String>, one: bool) {
     let (h, t, u) = ((n / 100) as usize, ((n / 10) % 10) as usize, (n % 10) as usize);

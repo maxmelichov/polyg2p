@@ -204,7 +204,11 @@ def main():
         weights = {w: 1.0 for w in words}
         kind = f"{len(words)} listed words (uniform)"
     else:
-        cand = top_n_list(lang, a.top * 3)
+        try:
+            cand = top_n_list(lang, a.top * 3)
+        except LookupError:
+            print(f"[{lang}] wordfreq has no word list for this language; use --all or --words FILE")
+            sys.exit(0)
         words = []
         for w in cand:
             # WikiPron keys are case-sensitive (German nouns); try both

@@ -205,3 +205,8 @@ fn kinyarwanda_uses_dot_thousands_comma_decimal() {
     assert_eq!(p("rw", "1.500"), p("rw", "1500"));
     assert_ne!(p("rw", "1,5"), p("rw", "15"));
 }
+
+#[test]
+fn uzbek_ninety_has_the_okina() {
+    assert_eq!(p("uz", "90"), p("uz", "toʻqson"));
+}
