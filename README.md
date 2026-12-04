@@ -127,7 +127,7 @@ adds the optional CC BY-SA lexicons described under [Licensing](#licensing).
 | Kazakh | `kk` | rules: Cyrillic letter table, espeak stress ([results](docs/results/kk.md)) | 41.6% (1 626 noisy, loan-heavy gold words; weak evidence) | | 35.1% |
 | Uzbek (Latin) | `uz` | rules: digraphs, ng/gʻ rules, final stress ([results](docs/results/uz.md)) | unmeasured: 96.4% on a 330-word gold, indicative only | | |
 | Azerbaijani | `az` | rules: front/back-sensitive stops, final stress ([results](docs/results/az.md)) | **94.0%** (3 927 gold words, uniform; generous collapse) | | 88.8% |
-| Albanian | `sq` | rules: digraphs, schwa, statistical stress ([results](docs/results/sq.md)) | **99.1%** | | 93.3% |
+| Albanian | `sq` | rules: digraphs, schwa, statistical stress ([results](docs/results/sq.md)) | **91.2%** (4 900 gold words, uniform; the earlier 99.1% was a 206-word set) | | 75.8% |
 | Tagalog | `tl` | rules: glottal stop, penultimate-stress default ([results](docs/results/tl.md)) | 98.8% phones; stress unmeasured, no espeak voice | | n/a |
 | Malay | `ms` | Indonesian rules with Malay numbers and `sy` ([results](docs/results/ms.md)) | **98.3%** | | 95.5% |
 | Esperanto | `eo` | rules, penultimate stress ([results](docs/results/eo.md)) | 99.9% | | 99.9% |
@@ -139,24 +139,24 @@ adds the optional CC BY-SA lexicons described under [Licensing](#licensing).
 | Amharic | `am` | rules: Ge'ez script to IPA ([results](docs/results/am.md)) | not measured on this scale; 6.8% phone error on a 478-word Wiktionary gold, gemination set aside | | |
 | Tigrinya | `ti` | rules: Ge'ez script to IPA, Amharic's reading with the Tigrinya rows ([results](docs/results/ti.md)) | not measured on this scale; 2.0% phone error on a locked 415-word Wiktionary test (first version), 0.9% on the dev half after the epenthesis fix, gemination set aside | | |
 | Swahili | `sw` | rules: orthography to IPA, penultimate stress ([results](docs/results/sw.md)) | 97.7% (307-word gold, uniform) | | 96.1% |
-| Hausa | `ha` | rules: boko orthography to IPA; tone and vowel length not written, not predicted ([results](docs/results/ha.md)) | 99.0% on a 1 849-word gold, uniform, tone/length folded | | no espeak voice |
-| Zulu | `zu` | rules: orthography to IPA, clicks, penultimate stress; tone not predicted ([results](docs/results/zu.md)) | 99.4% on a 1 754-word gold, in-sample | | no espeak voice |
-| Xhosa | `xh` | rules: orthography to IPA, clicks, penultimate stress; tone not predicted ([results](docs/results/xh.md)) | 98.5% on an 874-word gold, in-sample | | no espeak voice |
-| Afrikaans | `af` | rules: syllable-based vowel quality, prefixes, devoicing ([results](docs/results/af.md)) | 84.6% on 1 961 lower-case gold words, in-sample (parity with espeak) | | 84.2% |
+| Hausa | `ha` | rules: boko orthography to IPA; tone and vowel length not written, not predicted ([results](docs/results/ha.md)) | 99.1% on a 1 857-word gold, uniform, tone/length folded | | no espeak voice |
+| Zulu | `zu` | rules: orthography to IPA, clicks, penultimate stress; tone not predicted ([results](docs/results/zu.md)) | 99.4% on a 1 754-word gold, in-sample (96.4% if the click accompaniment must match) | | no espeak voice |
+| Xhosa | `xh` | rules: orthography to IPA, clicks, penultimate stress; tone not predicted ([results](docs/results/xh.md)) | 98.6% on an 874-word gold, in-sample | | no espeak voice |
+| Afrikaans | `af` | rules: syllable-based vowel quality, prefixes, devoicing ([results](docs/results/af.md)) | 84.6% on 1 961 lower-case gold words, in-sample: parity with espeak (84.2%), not a win; scored with length and stress it is 79.9% against espeak's 81.2% | | 84.2% |
 | Kinyarwanda | `rw` | rules: orthography table to IPA; tone and length not written ([results](docs/results/rw.md)) | unmeasured (no gold, no espeak voice) | | no espeak voice |
 | Shona | `sn` | rules: orthography table to IPA, penultimate stress assumed ([results](docs/results/sn.md)) | unmeasured (no gold, no espeak voice) | | no espeak voice |
 | Oromo | `om` | rules: Qubee to IPA, length, gemination, ejectives, penultimate stress ([results](docs/results/om.md)) | unmeasured against gold (no WikiPron list); stress and length agree with espeak on a 14-word probe | | n/a |
-| Hindi | `hi` | rules: Devanagari, schwa deletion ([results](docs/results/hi.md)) | **98.4%** (86.0% on all gold words) | | 94.2% (77.2%) |
-| Marathi | `mr` | rules: Devanagari, right-to-left schwa deletion ([results](docs/results/mr.md)) | **94.5%** (all gold words, uniform) | | 69.0% |
-| Nepali | `ne` | rules: Devanagari, final-schwa rule ([results](docs/results/ne.md)) | 71.6% (narrow gold, uniform) | | 44.0% |
-| Bengali | `bn` | rules: inherent-vowel harmony, final / second-syllable deletion ([results](docs/results/bn.md)) | **81.1%** (64.8% on all gold words) | | 68.9% (48.7%) |
-| Punjabi | `pa` | rules: Gurmukhi, Chao tone letters, devoicing, addak, nasals ([results](docs/results/pa.md)) | **82.4%** tone dropped; 78.2% with tone class counted ([results](docs/results/pa.md)) | | 32.1% |
-| Gujarati | `gu` | rules: Gujarati script, schwa deletion, flap ડ ([results](docs/results/gu.md)) | **83.7%** (all gold words, uniform) | | 64.6% |
-| Tamil | `ta` | rules: Tamil script, stop-voicing rules ([results](docs/results/ta.md)) | **99.4%** (98.1% on all gold words) | | 54.3% (45.5%) |
-| Telugu | `te` | rules: Telugu script via the shared Dravidian reader ([results](docs/results/te.md)) | **99.0%** (all gold words, uniform) | | 79.9% |
-| Kannada | `kn` | rules: Kannada script via the shared Dravidian reader ([results](docs/results/kn.md)) | **99.4%** (all gold words, uniform) | | 62.8% |
-| Malayalam | `ml` | rules: Malayalam script, stop voicing, chandrakkala ([results](docs/results/ml.md)) | **90.5%** (all gold words, uniform) | | 60.1% |
-| Sinhala | `si` | rules: Sinhala script, al-lakuna, prenasalised letters ([results](docs/results/si.md)) | 88.1% on a 378-word gold (indicative only; vowel a/ə not scored) | | 82.0% |
+| Hindi | `hi` | rules: Devanagari, schwa deletion ([results](docs/results/hi.md)) | 98.4% in-sample (87.0% on all 30 377 gold words, PER 2.5%) | | 94.2% (77.2%) |
+| Marathi | `mr` | rules: Devanagari, right-to-left schwa deletion ([results](docs/results/mr.md)) | 94.5% in-sample (all gold words, uniform) | | 69.0% |
+| Nepali | `ne` | rules: Devanagari, final-schwa rule ([results](docs/results/ne.md)) | 71.6% in-sample (narrow gold, uniform) | | 44.0% |
+| Bengali | `bn` | rules: inherent-vowel harmony, final / second-syllable deletion ([results](docs/results/bn.md)) | 81.1% in-sample (64.8% on all gold words) | | 68.9% (48.7%) |
+| Punjabi | `pa` | rules: Gurmukhi, Chao tone letters, devoicing, addak, nasals ([results](docs/results/pa.md)) | 82.4% in-sample, tone dropped; 78.2% with tone class counted ([results](docs/results/pa.md)) | | 32.1% |
+| Gujarati | `gu` | rules: Gujarati script, schwa deletion, flap ડ ([results](docs/results/gu.md)) | 83.7% in-sample (all gold words, uniform) | | 64.6% |
+| Tamil | `ta` | rules: Tamil script, stop-voicing rules ([results](docs/results/ta.md)) | 99.4% in-sample (98.1% on all gold words) | | 54.3% (45.5%) |
+| Telugu | `te` | rules: Telugu script via the shared Dravidian reader ([results](docs/results/te.md)) | 99.0% in-sample (all gold words, uniform) | | 79.9% |
+| Kannada | `kn` | rules: Kannada script via the shared Dravidian reader ([results](docs/results/kn.md)) | 99.4% in-sample (all gold words, uniform) | | 62.8% |
+| Malayalam | `ml` | rules: Malayalam script, stop voicing, chandrakkala ([results](docs/results/ml.md)) | 90.5% in-sample (all gold words, uniform) | | 60.1% |
+| Sinhala | `si` | rules: Sinhala script, al-lakuna, prenasalised letters ([results](docs/results/si.md)) | 88.1% in-sample on a 378-word gold (indicative only; vowel a/ə not scored) | | 82.0% |
 
 ¹ Built from Wiktionary, so scoring on Wiktionary is optimistic. On a
 held-out 10% split the Dutch lexicon adds 1.8 points and the Swedish one 3.0.
@@ -204,8 +204,9 @@ The flag has no effect on other architectures.
 
 Raw text can go straight in:
 
-- **Numbers** in every language: cardinals, decimals, thousands separators,
-  currency, percent.
+- **Numbers** in every language that has a number table (all but Arabic digits in non-Western scripts, which are read
+  digit by digit; Indic native digits are converted for the Indic languages): cardinals, decimals, thousands separators,
+  currency, percent. zu, xh, rw, sn and om read 0 to 999,999,999 from hand-written grammar tables (see their results pages for the uncertain forms).
 - **Years, decades, times and dates** in English, German, Spanish, Italian,
   Portuguese and French: `1990s` → nineteen nineties, `14:30 Uhr`,
   `12/03/2021`, `am 3. Oktober` → am dritten Oktober.
