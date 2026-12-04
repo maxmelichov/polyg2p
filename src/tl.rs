@@ -237,6 +237,16 @@ pub fn cardinal(n: u128) -> Vec<String> {
         }
     }
     if n % 1000 > 0 {
+        // a remainder below 100 after a scale word is joined with `at`: isang libo't isa
+        if n >= 1000 && n % 1000 < 100 {
+            if let Some(last) = out.last_mut() {
+                if last.ends_with(|c| "aeiou".contains(c)) {
+                    last.push_str("'t");
+                } else {
+                    out.push("at".into());
+                }
+            }
+        }
         below_1000(n % 1000, &mut out);
     }
     out

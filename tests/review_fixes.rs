@@ -248,3 +248,9 @@ fn kannada_tens_and_units_are_one_word() {
     assert_eq!(p("kn", "21"), p("kn", "ಇಪ್ಪತ್ತೊಂದು"));
     assert_eq!(p("kn", "23"), p("kn", "ಇಪ್ಪತ್ತಮೂರು"));
 }
+
+#[test]
+fn tagalog_at_after_scale_and_sinhala_ten_thousand() {
+    assert_eq!(p("tl", "1001"), p("tl", "isang libo't isa"));
+    assert_eq!(p("si", "10000"), p("si", "දසදහස"));
+}
