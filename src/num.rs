@@ -423,7 +423,7 @@ pub fn cardinal(n: u128, lang: Lang) -> Vec<String> {
     let limit: u128 = match lang {
         Lang::Fr => 1_000_000_000_000_000_000_000_000,
         Lang::Tr | Lang::Ro => 1_000_000_000_000_000_000_000,
-        Lang::Id => 1_000_000_000_000_000_000,
+        Lang::Id | Lang::Sw | Lang::Ha | Lang::Af => 1_000_000_000_000_000_000,
         Lang::Sk | Lang::Et | Lang::Lv | Lang::Sl => 1_000_000_000_000,
         Lang::Uk => 1_000_000_000_000_000,
         _ => u128::MAX,

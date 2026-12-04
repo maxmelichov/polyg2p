@@ -113,7 +113,7 @@ fn every_language_never_panics() {
             assert!(loaded, "POLYG2P_DATA is set but the {name} model did not load");
         }
     }
-    for l in ["en", "es", "es-la", "it", "de", "ru", "fr", "pt", "pl", "uk", "tr", "nl", "cs", "el", "ro", "hu", "fi", "sv", "id", "ca", "ar", "am", "ti", "bg", "da", "et", "hr", "lt", "lv", "sk", "sl", "en-gb", "en-au", "en-in"] {
+    for l in ["en", "es", "es-la", "it", "de", "ru", "fr", "pt", "pl", "uk", "tr", "nl", "cs", "el", "ro", "hu", "fi", "sv", "id", "ca", "ar", "am", "ti", "bg", "da", "et", "hr", "lt", "lv", "sk", "sl", "en-gb", "en-au", "en-in", "sw", "ha", "zu", "xh", "af", "rw", "sn", "om", "hi", "mr", "ne", "bn", "pa", "gu", "ta", "te", "kn", "ml", "si", "ko", "lb", "be", "mn", "la", "eo", "ms", "tl", "sq", "az", "uz", "kk", "hy", "ka", "vi"] {
         let Some(lang) = Lang::parse(l) else { continue };
         if !lang.implemented() {
             continue;
@@ -136,4 +136,25 @@ fn hebrew_and_yiddish_are_refused() {
         assert!(why.starts_with("not supported"), "{why}");
     }
     assert!(Lang::unsupported("en").is_none());
+}
+
+/// Numbers longer than a language's largest scale word must not index past its tables: every digit count up to 45,
+/// as an integer, a decimal and an ordinal-looking token, in every implemented language.
+#[test]
+fn huge_numbers_never_panic() {
+    let g = engine();
+    std::panic::set_hook(Box::new(|_| {}));
+    let mut bad = Vec::new();
+    for lang in Lang::ALL.iter().copied().filter(|l| l.implemented()) {
+        for n in 1..=45usize {
+            let digits: String = (0..n).map(|i| char::from(b'1' + (i % 9) as u8)).collect();
+            let pow: String = format!("1{}", "0".repeat(n));
+            for t in [digits.clone(), pow, format!("{digits}.5"), format!("{digits}th")] {
+                if catch_unwind(AssertUnwindSafe(|| g.phonemize(&t, lang))).is_err() {
+                    bad.push(format!("{} {t}", lang.code()));
+                }
+            }
+        }
+    }
+    assert!(bad.is_empty(), "{} panics, first {:?}", bad.len(), &bad[..bad.len().min(5)]);
 }
