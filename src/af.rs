@@ -270,7 +270,6 @@ pub fn word(w: &str) -> String {
     if !NOT_PREFIX.contains(&ws.as_str()) {
         for (p, ph, k) in [("ver", "fər", 3usize), ("ont", "ɔnt", 3), ("her", "hər", 3), ("be", "bə", 2), ("ge", "xə", 2)] {
             if ws.starts_with(p) && ws.chars().count() >= k + 3 && ws.chars().skip(k).any(|c| "aeiouyêôëï".contains(c)) {
-                let next = ws.chars().nth(k).unwrap();
                 let chars: Vec<char> = ws.chars().collect();
                 // what follows the prefix must start like a syllable: a vowel-initial rest is not a prefix case,
                 // the consonants before the first vowel must form a legal onset (begrip, bedrog, beskou; not berg)
@@ -295,16 +294,14 @@ pub fn word(w: &str) -> String {
     let stress_syl = if prefix.is_some() { 0 } else { 0 };
     let stressed = |idx: usize| -> bool { nucl.get(stress_syl) == Some(&idx) };
     // resolve single vowel letters
-    for (si, &ix) in nucl.iter().enumerate() {
+    for &ix in nucl.iter() {
         let c = match toks[ix].k {
             K::V(c) => c,
             _ => continue,
         };
         // consonants up to the next vowel
         let mut j = ix + 1;
-        let mut nc = 0;
         while j < toks.len() && toks[j].k == K::C {
-            nc += 1;
             j += 1;
         }
         let has_next = j < toks.len();

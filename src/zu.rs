@@ -46,7 +46,7 @@ fn units(w: &[u8]) -> Vec<(String, bool)> {
         // clicks, with their accompaniments
         if c == b'n' && a == b'g' && click(b).is_some() {
             let asp = d == b'h';
-            push(&format!("ŋɡ{}{}", click(b).unwrap(), if asp { "ʱ" } else { "ʱ" }), false);
+            push(&format!("ŋɡ{}{}", click(b).unwrap(), if asp { "ʰ" } else { "ʱ" }), false);
             i += if asp { 4 } else { 3 };
             continue;
         }
