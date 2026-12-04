@@ -118,6 +118,7 @@ fn every_language_never_panics() {
         if !lang.implemented() {
             continue;
         }
+        assert!(Lang::ALL.contains(&lang), "{l} is implemented but missing from Lang::ALL");
         let bad = fuzz(lang, 10_000, 0x2545f4914f6cdd1d);
         if !bad.is_empty() {
             failed.push(format!("{l}: {} panicking lines, first {:?}", bad.len(), &bad[..bad.len().min(3)]));
