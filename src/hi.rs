@@ -66,20 +66,20 @@ fn vowel(v: u32) -> &'static str {
 }
 
 #[derive(Clone, Copy, PartialEq)]
-enum K {
+pub(crate) enum K {
     V,
     C,
 }
 
-struct Seg {
-    ph: String,
-    k: K,
-    schwa: bool,
-    long: bool,
-    off: u32,
+pub(crate) struct Seg {
+    pub ph: String,
+    pub k: K,
+    pub schwa: bool,
+    pub long: bool,
+    pub off: u32,
 }
 
-fn place(off: u32) -> u8 {
+pub(crate) fn place(off: u32) -> u8 {
     match off {
         0x15..=0x19 => 1,
         0x1A..=0x1D => 4, 0x1E => 2,
@@ -91,7 +91,7 @@ fn place(off: u32) -> u8 {
     }
 }
 
-fn nasal_of(p: u8) -> &'static str {
+pub(crate) fn nasal_of(p: u8) -> &'static str {
     match p {
         1 => "ŋ",
         2 => "ɲ",
@@ -233,7 +233,7 @@ pub fn word(lw: &str) -> String {
 }
 
 /// Mark the stressed syllable: ˈ goes before its onset consonants.
-fn stress(segs: &mut Vec<Seg>) {
+pub(crate) fn stress(segs: &mut Vec<Seg>) {
     // nucleus indices
     let nuc: Vec<usize> = (0..segs.len()).filter(|&i| segs[i].k == K::V).collect();
     if nuc.is_empty() {

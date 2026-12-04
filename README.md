@@ -124,6 +124,8 @@ adds the optional CC BY-SA lexicons described under [Licensing](#licensing).
 | Amharic | `am` | rules: Ge'ez script to IPA ([results](docs/results/am.md)) | not measured on this scale; 6.8% phone error on a 478-word Wiktionary gold, gemination set aside | | |
 | Tigrinya | `ti` | rules: Ge'ez script to IPA, Amharic's reading with the Tigrinya rows ([results](docs/results/ti.md)) | not measured on this scale; 2.0% phone error on a locked 415-word Wiktionary test (first version), 0.9% on the dev half after the epenthesis fix, gemination set aside | | |
 | Hindi | `hi` | rules: Devanagari, schwa deletion ([results](docs/results/hi.md)) | **98.4%** (86.0% on all gold words) | | 94.2% (77.2%) |
+| Marathi | `mr` | rules: Devanagari, right-to-left schwa deletion ([results](docs/results/mr.md)) | **94.5%** (all gold words, uniform) | | 69.0% |
+| Nepali | `ne` | rules: Devanagari, final-schwa rule ([results](docs/results/ne.md)) | 71.6% (narrow gold, uniform) | | 44.0% |
 
 ¹ Built from Wiktionary, so scoring on Wiktionary is optimistic. On a
 held-out 10% split the Dutch lexicon adds 1.8 points and the Swedish one 3.0.
