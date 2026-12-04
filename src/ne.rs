@@ -14,18 +14,48 @@ use crate::indic::{self, U};
 use crate::Out;
 
 pub const IMPLEMENTED: bool = true;
-pub const DECIMAL: &str = "";
+pub const DECIMAL: &str = "दशमलव";
 pub const LETTERS: Option<&[&str; 26]> = None;
 
 pub fn join(_outs: &mut [Out]) {}
 
-/// Stub: the number is kept as digits (no panic for any size).
+const NUM: indic::Indian = indic::Indian {
+    ones: "शून्य एक दुई तीन चार पाँच छ सात आठ नौ \
+           दश एघार बाह्र तेह्र चौध पन्ध्र सोह्र सत्र अठार उन्नाइस \
+           बीस एक्काइस बाइस तेइस चौबीस पच्चीस छब्बीस सत्ताइस अठ्ठाइस उनन्तीस \
+           तीस एकतीस बत्तीस तेत्तीस चौँतीस पैँतीस छत्तीस सैँतीस अठतीस उनन्चालीस \
+           चालीस एकचालीस बयालीस त्रिचालीस चौवालीस पैँतालीस छयालीस सट्चालीस अठचालीस उनन्चास \
+           पचास एकाउन्न बाउन्न त्रिपन्न चौवन्न पचपन्न छपन्न सन्ताउन्न अन्ठाउन्न उनन्साठी \
+           साठी एकसट्ठी बासट्ठी त्रिसट्ठी चौसट्ठी पैँसट्ठी छयसट्ठी सतसट्ठी अठसट्ठी उनन्सत्तरी \
+           सत्तरी एकहत्तर बहत्तर त्रिहत्तर चौहत्तर पचहत्तर छयहत्तर सतहत्तर अठहत्तर उनन्असी \
+           असी एकासी बयासी त्रियासी चौरासी पचासी छयासी सतासी अठासी उनन्नब्बे \
+           नब्बे एकानब्बे बयानब्बे त्रियानब्बे चौरानब्बे पन्चानब्बे छयानब्बे सन्तानब्बे अन्ठानब्बे उनन्सय",
+    hundred: "एक_सय दुई_सय तीन_सय चार_सय पाँच_सय छ_सय सात_सय आठ_सय नौ_सय",
+    hundred_rem: "एक_सय दुई_सय तीन_सय चार_सय पाँच_सय छ_सय सात_सय आठ_सय नौ_सय",
+    scales: ["हजार", "लाख", "करोड", "अर्ब", "खर्ब"],
+    max: 1_000_000_000_000_000,
+};
+
+/// Cardinals in the Indian system; numbers the scale words do not reach are read digit by digit.
 pub fn cardinal(n: u128) -> Vec<String> {
-    vec![n.to_string()]
+    NUM.cardinal(n)
 }
 
-pub fn symbol(_c: char) -> Option<&'static str> {
-    None
+/// Spoken symbols (% $ € £ & + @ ° =); the amount comes first, the unit word after it.
+pub fn symbol(c: char) -> Option<&'static str> {
+    Some(match c {
+        '%' => "प्रतिशत",
+        '$' => "डलर",
+        '€' => "युरो",
+        '£' => "पाउन्ड",
+        '&' => "र",
+        '+' => "प्लस",
+        '@' => "एट",
+        '°' => "डिग्री",
+        '=' => "बराबर",
+        '¥' => "येन",
+        _ => return None,
+    })
 }
 
 fn cons(off: u32, nukta: bool) -> &'static str {
@@ -171,5 +201,27 @@ mod tests {
         ] {
             assert_eq!(p(w), e, "{w}");
         }
+    }
+
+    #[test]
+    fn numbers() {
+        for (n, e) in [
+            (0, "शून्य"),
+            (21, "एक्काइस"),
+            (100, "एक सय"),
+            (101, "एक सय एक"),
+            (2024, "दुई हजार चौबीस"),
+            (100000, "एक लाख"),
+            (12345678, "एक करोड तेइस लाख पैँतालीस हजार छ सय अठहत्तर"),
+            (999999999, "उनन्सय करोड उनन्सय लाख उनन्सय हजार नौ सय उनन्सय"),
+        ] {
+            assert_eq!(super::cardinal(n).join(" "), e, "{n}");
+        }
+        // never empty, never a panic, however large
+        assert!(!super::cardinal(u128::MAX).is_empty());
+        // the number words and symbols reach the phonemes (they were dropped when cardinal returned digits)
+        assert!(!p("5").is_empty() && !p("2024").is_empty() && !p("20%").is_empty() && !p("$5").is_empty());
+        assert_eq!(super::symbol('%'), Some("प्रतिशत"));
+        assert!(p("3.14").split(' ').count() >= 3);
     }
 }

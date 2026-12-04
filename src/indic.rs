@@ -147,3 +147,90 @@ pub fn mark_stress(out: &str) -> String {
     s.push_str(&out[at..]);
     s
 }
+
+/// Number words of the Indo-Aryan languages that count in the Indian system (lakh = 10^5, crore = 10^7).
+/// Words are space-separated lists so a table reads like the printed reference.
+pub struct Indian {
+    /// 0..=99, one entry each (every one of these languages has an irregular 1-99 list).
+    pub ones: &'static str,
+    /// 100, 200 .. 900 on their own (`_` stands for a space inside an entry).
+    pub hundred: &'static str,
+    /// 100 .. 900 when something follows (Marathi `शंभर` but `एकशे पाच`).
+    pub hundred_rem: &'static str,
+    /// thousand, lakh, crore, arab (10^9), kharab (10^11).
+    pub scales: [&'static str; 5],
+    /// From this value up the digits are read one by one (the scale words run out).
+    pub max: u128,
+}
+
+const INDIAN_SCALES: [u128; 5] = [1_000, 100_000, 10_000_000, 1_000_000_000, 100_000_000_000];
+
+impl Indian {
+    fn pick(list: &str, i: usize) -> Vec<String> {
+        list.split_whitespace().nth(i).map(|w| w.replace('_', " ").split(' ').map(String::from).collect()).unwrap_or_default()
+    }
+
+    /// Cardinal words of `n`; numbers from `max` up are read digit by digit.
+    pub fn cardinal(&self, n: u128) -> Vec<String> {
+        if n >= self.max {
+            return n.to_string().chars().flat_map(|d| Self::pick(self.ones, d as usize - '0' as usize)).collect();
+        }
+        self.words(n)
+    }
+
+    fn words(&self, n: u128) -> Vec<String> {
+        if n < 100 {
+            return Self::pick(self.ones, n as usize);
+        }
+        if let Some(k) = (0..5).rev().find(|&k| n >= INDIAN_SCALES[k]) {
+            let (q, r) = (n / INDIAN_SCALES[k], n % INDIAN_SCALES[k]);
+            let mut out = self.words(q);
+            out.extend(self.scales[k].split_whitespace().map(String::from));
+            if r > 0 {
+                out.extend(self.words(r));
+            }
+            return out;
+        }
+        let (h, r) = ((n / 100) as usize, n % 100);
+        let mut out = Self::pick(if r == 0 { self.hundred } else { self.hundred_rem }, h - 1);
+        if r > 0 {
+            out.extend(Self::pick(self.ones, r as usize));
+        }
+        out
+    }
+}
+
+/// Native digits of every Brahmic script (Devanagari, Bengali, Gurmukhi, Gujarati, Tamil, Telugu, Kannada,
+/// Malayalam, Sinhala Lith) to ASCII. The tokenizer only knows ASCII digits, so text with native digits must
+/// pass through this first.
+pub fn ascii_digits(s: &str) -> String {
+    s.chars()
+        .map(|c| {
+            let cp = c as u32;
+            let base = match cp {
+                0x0966..=0x096F => 0x0966,
+                0x09E6..=0x09EF => 0x09E6,
+                0x0A66..=0x0A6F => 0x0A66,
+                0x0AE6..=0x0AEF => 0x0AE6,
+                0x0BE6..=0x0BEF => 0x0BE6,
+                0x0C66..=0x0C6F => 0x0C66,
+                0x0CE6..=0x0CEF => 0x0CE6,
+                0x0D66..=0x0D6F => 0x0D66,
+                0x0DE6..=0x0DEF => 0x0DE6,
+                _ => return c,
+            };
+            char::from_digit(cp - base, 10).unwrap_or(c)
+        })
+        .collect()
+}
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn native_digits_become_ascii() {
+        for (native, n) in [("२०२४", 2024), ("২০২৪", 2024), ("੨੦੨੪", 2024), ("૨૦૨૪", 2024), ("௨௦௨௪", 2024), ("౨౦౨౪", 2024), ("೨೦೨೪", 2024), ("൨൦൨൪", 2024), ("෨෦෨෪", 2024)] {
+            assert_eq!(super::ascii_digits(native), "2024", "{native}");
+            assert_eq!(crate::hi::cardinal(n), crate::hi::cardinal(super::ascii_digits(native).parse().unwrap()));
+        }
+        assert_eq!(super::ascii_digits("a१b"), "a1b");
+    }
+}

@@ -15,18 +15,48 @@ use crate::indic::{self, U};
 use crate::Out;
 
 pub const IMPLEMENTED: bool = true;
-pub const DECIMAL: &str = "";
+pub const DECIMAL: &str = "ਦਸ਼ਮਲਵ";
 pub const LETTERS: Option<&[&str; 26]> = None;
 
 pub fn join(_outs: &mut [Out]) {}
 
-/// Stub: the number is kept as digits (no panic for any size).
+const NUM: indic::Indian = indic::Indian {
+    ones: "ਸਿਫ਼ਰ ਇੱਕ ਦੋ ਤਿੰਨ ਚਾਰ ਪੰਜ ਛੇ ਸੱਤ ਅੱਠ ਨੌਂ \
+           ਦਸ ਗਿਆਰਾਂ ਬਾਰਾਂ ਤੇਰਾਂ ਚੌਦਾਂ ਪੰਦਰਾਂ ਸੋਲਾਂ ਸਤਾਰਾਂ ਅਠਾਰਾਂ ਉੱਨੀ \
+           ਵੀਹ ਇੱਕੀ ਬਾਈ ਤੇਈ ਚੌਵੀ ਪੰਝੀ ਛੱਬੀ ਸਤਾਈ ਅਠਾਈ ਉਨੱਤੀ \
+           ਤੀਹ ਇਕੱਤੀ ਬੱਤੀ ਤੇਤੀ ਚੌਂਤੀ ਪੈਂਤੀ ਛੱਤੀ ਸੈਂਤੀ ਅਠੱਤੀ ਉਨਤਾਲੀ \
+           ਚਾਲੀ ਇਕਤਾਲੀ ਬਤਾਲੀ ਤਰਤਾਲੀ ਚੌਤਾਲੀ ਪੰਜਤਾਲੀ ਛਿਆਲੀ ਸੰਤਾਲੀ ਅਠਤਾਲੀ ਉਨੰਜਾ \
+           ਪੰਜਾਹ ਇਕਵੰਜਾ ਬਵੰਜਾ ਤਰਵੰਜਾ ਚਰਵੰਜਾ ਪਚਵੰਜਾ ਛਪੰਜਾ ਸਤਵੰਜਾ ਅਠਵੰਜਾ ਉਨਾਹਠ \
+           ਸੱਠ ਇਕਾਹਠ ਬਾਹਠ ਤਰੇਹਠ ਚੌਂਹਠ ਪੈਂਹਠ ਛਿਆਹਠ ਸਤਾਹਠ ਅਠਾਹਠ ਉਨੱਤਰ \
+           ਸੱਤਰ ਇਕਹੱਤਰ ਬਹੱਤਰ ਤਿਹੱਤਰ ਚੌਹੱਤਰ ਪਚੱਤਰ ਛਿਹੱਤਰ ਸਤੱਤਰ ਅਠੱਤਰ ਉਨਾਸੀ \
+           ਅੱਸੀ ਇਕਾਸੀ ਬਿਆਸੀ ਤਿਰਾਸੀ ਚੁਰਾਸੀ ਪਚਾਸੀ ਛਿਆਸੀ ਸਤਾਸੀ ਅਠਾਸੀ ਉਨਾਨਵੇਂ \
+           ਨੱਬੇ ਇਕਾਨਵੇਂ ਬਾਨਵੇਂ ਤਰਾਨਵੇਂ ਚੌਰਾਨਵੇਂ ਪਚਾਨਵੇਂ ਛਿਆਨਵੇਂ ਸਤਾਨਵੇਂ ਅਠਾਨਵੇਂ ਨੜਿੰਨਵੇਂ",
+    hundred: "ਇੱਕ_ਸੌ ਦੋ_ਸੌ ਤਿੰਨ_ਸੌ ਚਾਰ_ਸੌ ਪੰਜ_ਸੌ ਛੇ_ਸੌ ਸੱਤ_ਸੌ ਅੱਠ_ਸੌ ਨੌਂ_ਸੌ",
+    hundred_rem: "ਇੱਕ_ਸੌ ਦੋ_ਸੌ ਤਿੰਨ_ਸੌ ਚਾਰ_ਸੌ ਪੰਜ_ਸੌ ਛੇ_ਸੌ ਸੱਤ_ਸੌ ਅੱਠ_ਸੌ ਨੌਂ_ਸੌ",
+    scales: ["ਹਜ਼ਾਰ", "ਲੱਖ", "ਕਰੋੜ", "ਅਰਬ", "ਖਰਬ"],
+    max: 1_000_000_000_000_000,
+};
+
+/// Cardinals in the Indian system; numbers the scale words do not reach are read digit by digit.
 pub fn cardinal(n: u128) -> Vec<String> {
-    vec![n.to_string()]
+    NUM.cardinal(n)
 }
 
-pub fn symbol(_c: char) -> Option<&'static str> {
-    None
+/// Spoken symbols (% $ € £ & + @ ° =); the amount comes first, the unit word after it.
+pub fn symbol(c: char) -> Option<&'static str> {
+    Some(match c {
+        '%' => "ਪ੍ਰਤੀਸ਼ਤ",
+        '$' => "ਡਾਲਰ",
+        '€' => "ਯੂਰੋ",
+        '£' => "ਪੌਂਡ",
+        '&' => "ਅਤੇ",
+        '+' => "ਪਲੱਸ",
+        '@' => "ਐਟ",
+        '°' => "ਡਿਗਰੀ",
+        '=' => "ਬਰਾਬਰ",
+        '¥' => "ਯੇਨ",
+        _ => return None,
+    })
 }
 
 /// `initial`: word-initial position (voiced aspirates devoice there).
@@ -263,5 +293,27 @@ mod tests {
         for c in p("ਘਾਤ ਸੋਧਣਾ").chars().filter(|c| "˥˦˧˨˩".contains(*c)) {
             assert!("˥˦˧˨˩".contains(c));
         }
+    }
+
+    #[test]
+    fn numbers() {
+        for (n, e) in [
+            (0, "ਸਿਫ਼ਰ"),
+            (21, "ਇੱਕੀ"),
+            (100, "ਇੱਕ ਸੌ"),
+            (101, "ਇੱਕ ਸੌ ਇੱਕ"),
+            (2024, "ਦੋ ਹਜ਼ਾਰ ਚੌਵੀ"),
+            (100000, "ਇੱਕ ਲੱਖ"),
+            (12345678, "ਇੱਕ ਕਰੋੜ ਤੇਈ ਲੱਖ ਪੰਜਤਾਲੀ ਹਜ਼ਾਰ ਛੇ ਸੌ ਅਠੱਤਰ"),
+            (999999999, "ਨੜਿੰਨਵੇਂ ਕਰੋੜ ਨੜਿੰਨਵੇਂ ਲੱਖ ਨੜਿੰਨਵੇਂ ਹਜ਼ਾਰ ਨੌਂ ਸੌ ਨੜਿੰਨਵੇਂ"),
+        ] {
+            assert_eq!(super::cardinal(n).join(" "), e, "{n}");
+        }
+        // never empty, never a panic, however large
+        assert!(!super::cardinal(u128::MAX).is_empty());
+        // the number words and symbols reach the phonemes (they were dropped when cardinal returned digits)
+        assert!(!p("5").is_empty() && !p("2024").is_empty() && !p("20%").is_empty() && !p("$5").is_empty());
+        assert_eq!(super::symbol('%'), Some("ਪ੍ਰਤੀਸ਼ਤ"));
+        assert!(p("3.14").split(' ').count() >= 3);
     }
 }

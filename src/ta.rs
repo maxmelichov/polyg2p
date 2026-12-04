@@ -14,18 +14,87 @@ use crate::indic::{self, U};
 use crate::Out;
 
 pub const IMPLEMENTED: bool = true;
-pub const DECIMAL: &str = "";
+pub const DECIMAL: &str = "புள்ளி";
 pub const LETTERS: Option<&[&str; 26]> = None;
 
 pub fn join(_outs: &mut [Out]) {}
 
-/// Stub: the number is kept as digits (no panic for any size).
-pub fn cardinal(n: u128) -> Vec<String> {
-    vec![n.to_string()]
+const ONES: [&str; 20] = ["பூஜ்ஜியம்", "ஒன்று", "இரண்டு", "மூன்று", "நான்கு", "ஐந்து", "ஆறு", "ஏழு", "எட்டு", "ஒன்பது", "பத்து", "பதினொன்று", "பன்னிரண்டு", "பதின்மூன்று", "பதினான்கு", "பதினைந்து", "பதினாறு", "பதினேழு", "பதினெட்டு", "பத்தொன்பது"];
+const TENS: [&str; 8] = ["இருபது", "முப்பது", "நாற்பது", "ஐம்பது", "அறுபது", "எழுபது", "எண்பது", "தொண்ணூறு"];
+/// Tens stem used when a unit follows (இருபத்து ஒன்று).
+const TENS_STEM: [&str; 8] = ["இருபத்து", "முப்பத்து", "நாற்பத்து", "ஐம்பத்து", "அறுபத்து", "எழுபத்து", "எண்பத்து", "தொண்ணூற்று"];
+const HUNDREDS: [&str; 9] = ["நூறு", "இருநூறு", "முந்நூறு", "நானூறு", "ஐந்நூறு", "அறுநூறு", "எழுநூறு", "எண்ணூறு", "தொள்ளாயிரம்"];
+/// Hundreds stem used when something follows (நூற்று ஒன்று).
+const HUNDREDS_STEM: [&str; 9] = ["நூற்று", "இருநூற்று", "முந்நூற்று", "நானூற்று", "ஐந்நூற்று", "அறுநூற்று", "எழுநூற்று", "எண்ணூற்று", "தொள்ளாயிரத்து"];
+
+fn below_1000(n: u128, out: &mut Vec<String>) {
+    let (h, r) = ((n / 100) as usize, (n % 100) as usize);
+    if h > 0 {
+        out.push((if r == 0 { HUNDREDS[h - 1] } else { HUNDREDS_STEM[h - 1] }).to_string());
+    }
+    if r == 0 {
+        return;
+    }
+    if r < 20 {
+        out.push(ONES[r].to_string());
+    } else if r % 10 == 0 {
+        out.push(TENS[r / 10 - 2].to_string());
+    } else {
+        out.push(TENS_STEM[r / 10 - 2].to_string());
+        out.push(ONES[r % 10].to_string());
+    }
 }
 
-pub fn symbol(_c: char) -> Option<&'static str> {
-    None
+/// Cardinals: the standard compounding (tens and hundreds change their stem before a following number),
+/// thousand ஆயிரம், lakh லட்சம், crore கோடி; from 10^14 up the digits are read one by one.
+pub fn cardinal(n: u128) -> Vec<String> {
+    if n >= 100_000_000_000_000 {
+        return n.to_string().chars().map(|d| ONES[d as usize - '0' as usize].to_string()).collect();
+    }
+    let mut out = Vec::new();
+    words(n, &mut out);
+    out
+}
+
+fn words(n: u128, out: &mut Vec<String>) {
+    if n == 0 {
+        out.push(ONES[0].to_string());
+        return;
+    }
+    // (value, word alone, word before a remainder)
+    for (v, alone, stem) in [(10_000_000u128, "கோடி", "கோடியே"), (100_000, "லட்சம்", "லட்சத்து"), (1_000, "ஆயிரம்", "ஆயிரத்து")] {
+        if n >= v {
+            let (q, r) = (n / v, n % v);
+            if q == 1 && v != 1_000 {
+                out.push("ஒரு".to_string());
+            } else if q > 1 {
+                words(q, out);
+            }
+            out.push((if r == 0 { alone } else { stem }).to_string());
+            if r > 0 {
+                words(r, out);
+            }
+            return;
+        }
+    }
+    below_1000(n, out);
+}
+
+/// Spoken symbols (% $ € £ & + @ ° =); the amount comes first, the unit word after it.
+pub fn symbol(c: char) -> Option<&'static str> {
+    Some(match c {
+        '%' => "சதவீதம்",
+        '$' => "டாலர்",
+        '€' => "யூரோ",
+        '£' => "பவுண்டு",
+        '&' => "மற்றும்",
+        '+' => "பிளஸ்",
+        '@' => "அட்",
+        '°' => "டிகிரி",
+        '=' => "சமம்",
+        '¥' => "யென்",
+        _ => return None,
+    })
 }
 
 #[derive(Clone, Copy, PartialEq)]
@@ -182,5 +251,27 @@ mod tests {
         ] {
             assert_eq!(p(w), e, "{w}");
         }
+    }
+
+    #[test]
+    fn numbers() {
+        for (n, e) in [
+            (0, "பூஜ்ஜியம்"),
+            (21, "இருபத்து ஒன்று"),
+            (100, "நூறு"),
+            (101, "நூற்று ஒன்று"),
+            (2024, "இரண்டு ஆயிரத்து இருபத்து நான்கு"),
+            (100000, "ஒரு லட்சம்"),
+            (12345678, "ஒரு கோடியே இருபத்து மூன்று லட்சத்து நாற்பத்து ஐந்து ஆயிரத்து அறுநூற்று எழுபத்து எட்டு"),
+            (999999999, "தொண்ணூற்று ஒன்பது கோடியே தொண்ணூற்று ஒன்பது லட்சத்து தொண்ணூற்று ஒன்பது ஆயிரத்து தொள்ளாயிரத்து தொண்ணூற்று ஒன்பது"),
+        ] {
+            assert_eq!(super::cardinal(n).join(" "), e, "{n}");
+        }
+        // never empty, never a panic, however large
+        assert!(!super::cardinal(u128::MAX).is_empty());
+        // the number words and symbols reach the phonemes (they were dropped when cardinal returned digits)
+        assert!(!p("5").is_empty() && !p("2024").is_empty() && !p("20%").is_empty() && !p("$5").is_empty());
+        assert_eq!(super::symbol('%'), Some("சதவீதம்"));
+        assert!(p("3.14").split(' ').count() >= 3);
     }
 }
