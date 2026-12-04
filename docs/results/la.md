@@ -27,3 +27,5 @@ diphthongs, the vowel letters and the syllable count. `wordfreq` has no Latin li
 Remaining mismatches: the consonantal i after a prefix (`abiectus` abjektus), Greek-loan `ou`
 (`acoustica`), `h` between vowels. Stress is not in the gold and the heavy/light call for an
 open penult with a long vowel (`amīcus`) cannot be made without macrons: stress is unmeasured here.
+
+The frequency-weighted figure from `tools/eval_acc.py la` (559 words: polyg2p 89.6%, espeak 90.6%) is weighted by wordfreq's Italian fallback list, since wordfreq has no Latin list; treat it as indicative only.
