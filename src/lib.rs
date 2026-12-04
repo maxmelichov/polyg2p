@@ -26,6 +26,7 @@ pub mod pt;
 pub mod pl;
 pub mod uk;
 pub mod tr;
+pub mod az;
 pub mod uz;
 pub mod kk;
 pub mod hy;
@@ -98,6 +99,7 @@ pub enum Lang {
     Sl,
     /// Tigrinya (Ge'ez script)
     Ti,
+    Az,
     Uz,
     Kk,
     Hy,
@@ -173,6 +175,7 @@ impl Lang {
             "hy" | "hye" => Some(Lang::Hy),
             "kk" | "kaz" => Some(Lang::Kk),
             "uz" | "uzb" => Some(Lang::Uz),
+            "az" | "aze" => Some(Lang::Az),
             _ => None,
         }
     }
@@ -246,6 +249,7 @@ impl Lang {
             Lang::Sk => "sk",
             Lang::Sl => "sl",
             Lang::Ti => "ti",
+            Lang::Az => "az",
             Lang::Uz => "uz",
             Lang::Kk => "kk",
             Lang::Hy => "hy",
@@ -285,6 +289,7 @@ impl Lang {
             Lang::Sk => sk::IMPLEMENTED,
             Lang::Sl => sl::IMPLEMENTED,
             Lang::Ti => ti::IMPLEMENTED,
+            Lang::Az => az::IMPLEMENTED,
             Lang::Uz => uz::IMPLEMENTED,
             Lang::Kk => kk::IMPLEMENTED,
             Lang::Hy => hy::IMPLEMENTED,
@@ -537,6 +542,7 @@ impl G2p {
             Lang::Sk => sk::join(&mut outs),
             Lang::Sl => sl::join(&mut outs),
             Lang::Ti => ti::join(&mut outs),
+            Lang::Az => az::join(&mut outs),
             Lang::Uz => uz::join(&mut outs),
             Lang::Kk => kk::join(&mut outs),
             Lang::Hy => hy::join(&mut outs),
@@ -783,7 +789,7 @@ impl G2p {
             }
         }
         // Turkish has dotted and dotless i: I -> ı, İ -> i
-        let lw = if lang == Lang::Tr {
+        let lw = if matches!(lang, Lang::Tr | Lang::Az) {
             w.chars().map(|c| match c { 'I' => 'ı', 'İ' => 'i', c => c }).collect::<String>().to_lowercase()
         } else if lang == Lang::Fi && !w.is_ascii() {
             // composed form, so a + combining diaeresis is ä in the context rules too
@@ -837,6 +843,7 @@ impl G2p {
             Lang::Sk => sk::word(&lw),
             Lang::Sl => sl::word(&lw),
             Lang::Ti => ti::word(&lw),
+            Lang::Az => az::word(&lw),
             Lang::Uz => uz::word(&lw),
             Lang::Kk => kk::word(&lw),
             Lang::Hy => hy::word(&lw),
