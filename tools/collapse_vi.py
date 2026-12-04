@@ -5,7 +5,7 @@ glottal stop before every vowel-initial syllable, and the Hanoi allophony (labia
 `w k͡p`, palatal glides before `ch nh`) that espeak and polyg2p do not write. collapse_raw runs
 before eval_acc's common stripping and:
 
-* turns the gold tone letters into the digits espeak writes (ngang 7, huyền 2, sắc ɜ, hỏi 4, ngã 5,
+* turns the gold tone letters into the digits espeak writes (ngang 7 [1 in ours inside a clause: folded], huyền 2, sắc ɜ, hỏi 4, ngã 5,
   nặng 6), then moves every tone to the end of the word in order, so only the tone sequence is
   compared, not where in the syllable it is written;
 * rewrites the gold allophony to the espeak spelling (`ə w ŋ͡m` -> `o ŋ`, `a j ŋ̟` -> `e- ɲ`);
@@ -41,6 +41,8 @@ def collapse_raw(s):
     s = s.replace("ˈ", "").replace("ˌ", "")
     for m in ("̚", "̟", "̠", "̪", "̥", "̞", "̩", "̯", "̃", "̹", "̈"):
         s = s.replace(m, "")
+    # espeak writes the level tone 1 inside a clause and 7 on its last stressed syllable; the gold's ngang is one tone
+    s = s.replace("1", "7")
     tones = "".join(re.findall("[2-7ɜ]", s))
     s = re.sub("[2-7ɜ]", "", s)
     return s + "|" + tones

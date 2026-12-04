@@ -226,13 +226,18 @@ fn syllable(s: &[char], tone: u8, func: bool) -> Option<String> {
         "nh" => out.push('ɲ'),
         "ng" => out.push('ŋ'),
         "t" => out.push_str("t̪"),
-        "c" => out.push(if matches!(nuc.last(), Some('o') | Some('O')) { 'k' } else { 'c' }),
+        // c after a lone o/ô is k (học, sốc); after the uô of quốc, cuốc, buộc, thuốc espeak keeps the palatal c
+        "c" => out.push(if matches!(nuc.last(), Some('o') | Some('O')) && !(nuc.len() >= 2 && nuc[nuc.len() - 2] == 'u') { 'k' } else { 'c' }),
         f => out.push_str(f),
     }
     Some(out)
 }
 
 pub fn word(lw: &str) -> String {
+    // a hyphenated compound (quốc-gia, Nguyễn-Du) is read syllable by syllable
+    if lw.contains('-') && lw.chars().any(char::is_alphabetic) {
+        return lw.split('-').map(word).filter(|p| !p.is_empty()).collect::<Vec<_>>().join(" ");
+    }
     let (s, tone) = letters(lw);
     if s.is_empty() {
         return String::new();
@@ -278,7 +283,30 @@ pub fn word(lw: &str) -> String {
     format!("ˈ{o}")
 }
 
-pub fn join(_outs: &mut [Out]) {}
+/// espeak writes the level tone (ngang) as `1`, and as `7` only on the last stressed syllable of a clause (a clause
+/// ends at `, ! ? : ;` or at the end of the text; a full stop followed by more words does not end one). A function
+/// word (`ˌ`) is always `1`. `word()` writes `7` everywhere; this pass puts the `1`s in.
+pub fn join(outs: &mut [Out]) {
+    let last_word = outs.iter().rposition(|o| !o.ph.is_empty());
+    let mut keep = true; // going backwards: the next stressed syllable is the last one of its clause
+    for (i, o) in outs.iter_mut().enumerate().rev() {
+        if o.punct.chars().any(|c| matches!(c, ',' | '!' | '?' | ':' | ';')) || Some(i) == last_word {
+            keep = true;
+        }
+        if o.ph.is_empty() {
+            continue;
+        }
+        if o.ph.contains('ˌ') {
+            o.ph = o.ph.replace('7', "1");
+        } else if o.ph.contains('ˈ') {
+            if keep {
+                keep = false;
+            } else {
+                o.ph = o.ph.replace('7', "1");
+            }
+        }
+    }
+}
 
 const ONES: [&str; 10] = ["không", "một", "hai", "ba", "bốn", "năm", "sáu", "bảy", "tám", "chín"];
 
@@ -376,7 +404,7 @@ mod tests {
             ("việt", "vˈiɛ6t̪"),
             ("người", "ŋˈyə2j"),
             ("của", "kˌuə4"),
-            ("quốc", "kˈuəɜk"),
+            ("quốc", "kˈuəɜc"),
             ("quả", "kwˈaː4"),
             ("hoa", "hwˈaː7"),
             ("thuê", "twˈe7"),

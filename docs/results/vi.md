@@ -2,8 +2,11 @@
 
 Rules only (`src/vi.rs`), Northern (Hanoi) standard. A written syllable is parsed into initial +
 nucleus + final + tone; there is no lexicon. Notation is espeak-ng's `vi` voice: tones as digits and
-`ɜ` right after the nucleus (ngang `7`, huyền `2`, sắc `ɜ`, hỏi `4`, ngã `5`, nặng `6`), `y` for ư,
-`e-` for `a` before `ch nh`, `t̪` for `t`, the 40 function syllables espeak leaves unstressed take `ˌ`.
+`ɜ` right after the nucleus (ngang `1`, or `7` on the last stressed syllable of a clause; huyền `2`, sắc `ɜ`, hỏi `4`, ngã `5`, nặng `6`), `y` for ư,
+`e-` for `a` before `ch nh`, `t̪` for `t`, the 40 function syllables espeak leaves unstressed take `ˌ` (their level tone is always `1`).
+The level tone follows espeak: `1` inside a clause and `7` on the last stressed syllable before `, ! ? : ;` or the end of the text
+(`xin chào các bạn` sˈi1n …, `xin` alone sˈi7n), checked against espeak on 16 sentences (every tone digit equal). `c` after
+`uô` stays `c` (`quốc` kˈuəɜc, `buộc`), after a lone `o`/`ô` it is `k` (`học`, `sốc`), as espeak. A hyphenated compound is read syllable by syllable.
 
 ## Accuracy vs Wiktionary (WikiPron `vie_latn_hanoi_narrow.tsv`)
 
