@@ -192,3 +192,10 @@ fn bengali_final_vowel_ra_zwj_and_initial_kkha() {
     assert_eq!(p("bn", "ক্ষমা"), "kʰˈɔma");
     assert_eq!(p("bn", "বক্ষ"), "bˈɔkkʰo");
 }
+
+#[test]
+fn native_digits_read_as_ascii_digits() {
+    for (l, native) in [("hi", "२०२४"), ("bn", "২০২৪"), ("pa", "੨੦੨੪"), ("gu", "૨૦૨૪"), ("ta", "௨௦௨௪"), ("te", "౨౦౨౪"), ("kn", "೨೦೨೪"), ("ml", "൨൦൨൪"), ("si", "෨෦෨෪")] {
+        assert_eq!(p(l, native), p(l, "2024"), "{l}");
+    }
+}

@@ -199,38 +199,3 @@ impl Indian {
         out
     }
 }
-
-/// Native digits of every Brahmic script (Devanagari, Bengali, Gurmukhi, Gujarati, Tamil, Telugu, Kannada,
-/// Malayalam, Sinhala Lith) to ASCII. The tokenizer only knows ASCII digits, so text with native digits must
-/// pass through this first.
-pub fn ascii_digits(s: &str) -> String {
-    s.chars()
-        .map(|c| {
-            let cp = c as u32;
-            let base = match cp {
-                0x0966..=0x096F => 0x0966,
-                0x09E6..=0x09EF => 0x09E6,
-                0x0A66..=0x0A6F => 0x0A66,
-                0x0AE6..=0x0AEF => 0x0AE6,
-                0x0BE6..=0x0BEF => 0x0BE6,
-                0x0C66..=0x0C6F => 0x0C66,
-                0x0CE6..=0x0CEF => 0x0CE6,
-                0x0D66..=0x0D6F => 0x0D66,
-                0x0DE6..=0x0DEF => 0x0DE6,
-                _ => return c,
-            };
-            char::from_digit(cp - base, 10).unwrap_or(c)
-        })
-        .collect()
-}
-#[cfg(test)]
-mod tests {
-    #[test]
-    fn native_digits_become_ascii() {
-        for (native, n) in [("२०२४", 2024), ("২০২৪", 2024), ("੨੦੨੪", 2024), ("૨૦૨૪", 2024), ("௨௦௨௪", 2024), ("౨౦౨౪", 2024), ("೨೦೨೪", 2024), ("൨൦൨൪", 2024), ("෨෦෨෪", 2024)] {
-            assert_eq!(super::ascii_digits(native), "2024", "{native}");
-            assert_eq!(crate::hi::cardinal(n), crate::hi::cardinal(super::ascii_digits(native).parse().unwrap()));
-        }
-        assert_eq!(super::ascii_digits("a१b"), "a1b");
-    }
-}

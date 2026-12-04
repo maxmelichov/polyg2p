@@ -59,7 +59,6 @@ Stress is not in the gold and is unscored. Re-measured on 2026-12-04 after the c
 and amounts are spoken (they used to be dropped). `DECIMAL` is the word read for the decimal point and `symbol()` has
 `% $ € £ & + @ ° = ¥`. Numbers the scale words do not reach are read digit by digit. The tables were written from
 standard references for the language and are covered by `numbers` unit tests; a native-speaker pass is still open.
-Native-script digits (and the sentence-final danda) need the shared tokenizer: `indic::ascii_digits` is the
-conversion, but `text.rs` does not call it yet.
+Native-script digits are converted to ASCII digits before tokenizing, and the sentence-final danda is read as a full stop.
 
 `LETTERS` holds the English letter names as read in running text (ए बी सी style, spelled in the language's script and phonemized by its own rules), for acronyms.
