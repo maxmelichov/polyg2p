@@ -29,6 +29,12 @@ fn front_vowel(c: char) -> bool {
 }
 
 pub fn word(lw: &str) -> String {
+    // sechs is zæks (gold z æ k s: chs is ks, as in German); merci is the French loan with a sibilant c
+    match lw {
+        "sechs" => return "zˈæks".into(),
+        "merci" => return "mˈɛʁsiː".into(),
+        _ => {}
+    }
     let s: Vec<char> = lw.chars().flat_map(|c| c.to_lowercase()).collect();
     let n = s.len();
     let at = |k: usize| s.get(k).copied().unwrap_or(' ');
@@ -61,6 +67,13 @@ pub fn word(lw: &str) -> String {
         }
         if starts("sch") {
             eat!("ʃ", 3)
+        }
+        if starts("chs") && i + 3 == n {
+            // word-final chs: ks (wuchs, Dachs, Fuchs)
+            ph.push(("k".to_string(), false));
+            ph.push(("s".to_string(), false));
+            i += 3;
+            continue;
         }
         if starts("ch") {
             eat!(if last_vowel.is_some_and(front_vowel) || last_vowel.is_none() { "ç" } else { "χ" }, 2)

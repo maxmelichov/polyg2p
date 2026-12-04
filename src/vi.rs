@@ -25,7 +25,12 @@ use unicode_normalization::UnicodeNormalization;
 
 pub const IMPLEMENTED: bool = true;
 pub const DECIMAL: &str = "phẩy";
-pub const LETTERS: Option<&[&str; 26]> = None;
+/// Vietnamese letter names, in espeak's notation (a spelled acronym such as `TP` or `HCM`; the level tone of the non-final
+/// letters is rewritten to `1` in `join`).
+pub const LETTERS: Option<&[&str; 26]> = Some(&[
+    "aː7", "be7", "se7", "de7", "ɛ7", "ɛɜp", "ðe7", "haɜt", "i7", "ɡi7", "kaː7", "ɛ7ləː2", "ɛ7məː2", "ɛ7nəː2", "ɔ7", "pe7", "kwi7", "ɛ7ʐəː2",
+    "ɛɜs", "te7", "u7", "ve7", "ve7kɛɜp", "iɜc", "i7", "zɛɜt",
+]);
 
 /// Syllables espeak's dictionary leaves unstressed (`ˌ`).
 const FUNC: [&str; 40] = [
@@ -286,6 +291,16 @@ pub fn word(lw: &str) -> String {
 /// espeak writes the level tone (ngang) as `1`, and as `7` only on the last stressed syllable of a clause (a clause
 /// ends at `, ! ? : ;` or at the end of the text; a full stop followed by more words does not end one). A function
 /// word (`ˌ`) is always `1`. `word()` writes `7` everywhere; this pass puts the `1`s in.
+/// `TP.HCM`, `T.Ư.`: the full stops between capitals of an abbreviation are dropped, so it is spelled as one acronym.
+pub fn prenormalize(text: &str) -> String {
+    let cs: Vec<char> = text.chars().collect();
+    cs.iter()
+        .enumerate()
+        .filter(|&(i, &c)| !(c == '.' && i > 0 && cs[i - 1].is_ascii_uppercase() && cs.get(i + 1).is_some_and(|n| n.is_ascii_uppercase())))
+        .map(|(_, &c)| c)
+        .collect()
+}
+
 pub fn join(outs: &mut [Out]) {
     let last_word = outs.iter().rposition(|o| !o.ph.is_empty());
     let mut keep = true; // going backwards: the next stressed syllable is the last one of its clause
@@ -295,6 +310,20 @@ pub fn join(outs: &mut [Out]) {
         }
         if o.ph.is_empty() {
             continue;
+        }
+        if let (Some(a), Some(b)) = (o.ph.find('ˌ'), o.ph.rfind('ˈ')) {
+            // a spelled acronym: every letter but the last has the level tone 1
+            if a < b {
+                let (head, tail) = o.ph.split_at(b);
+                let (head, tail) = (head.replace('7', "1"), tail.to_string());
+                o.ph = if keep {
+                    keep = false;
+                    format!("{head}{tail}")
+                } else {
+                    format!("{head}{}", tail.replace('7', "1"))
+                };
+                continue;
+            }
         }
         if o.ph.contains('ˌ') {
             o.ph = o.ph.replace('7', "1");

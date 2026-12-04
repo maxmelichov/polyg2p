@@ -756,6 +756,7 @@ impl G2p {
             Lang::Ko => Some({ use unicode_normalization::UnicodeNormalization; text.nfc().collect() }),
             Lang::Uz => Some(uz::prenormalize(text)),
             Lang::Hy => Some(hy::prenormalize(text)),
+            Lang::Vi => Some(vi::prenormalize(text)),
             Lang::Ha => Some(ha::prenormalize(text)),
             _ => None,
         };
