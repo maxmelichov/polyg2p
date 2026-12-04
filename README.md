@@ -146,16 +146,16 @@ adds the optional CC BY-SA lexicons described under [Licensing](#licensing).
 | Kinyarwanda | `rw` | rules: orthography table to IPA; tone and length not written ([results](docs/results/rw.md)) | unmeasured (no gold, no espeak voice) | | no espeak voice |
 | Shona | `sn` | rules: orthography table to IPA, penultimate stress assumed ([results](docs/results/sn.md)) | unmeasured (no gold, no espeak voice) | | no espeak voice |
 | Oromo | `om` | rules: Qubee to IPA, length, gemination, ejectives, penultimate stress ([results](docs/results/om.md)) | unmeasured against gold (no WikiPron list); stress and length agree with espeak on a 14-word probe | | n/a |
-| Hindi | `hi` | rules: Devanagari, schwa deletion ([results](docs/results/hi.md)) | 98.4% in-sample (87.0% on all 30 377 gold words, PER 2.5%) | | 94.2% (77.2%) |
+| Hindi | `hi` | rules: Devanagari, schwa deletion ([results](docs/results/hi.md)) | 98.9% in-sample (89.7% on all 30 377 gold words, PER 2.1%) | | 93.3% (73.6%) |
 | Marathi | `mr` | rules: Devanagari, right-to-left schwa deletion ([results](docs/results/mr.md)) | 94.5% in-sample (all gold words, uniform) | | 69.0% |
 | Nepali | `ne` | rules: Devanagari, final-schwa rule ([results](docs/results/ne.md)) | 71.6% in-sample (narrow gold, uniform) | | 44.0% |
-| Bengali | `bn` | rules: inherent-vowel harmony, final / second-syllable deletion ([results](docs/results/bn.md)) | 81.1% in-sample (64.8% on all gold words) | | 68.9% (48.7%) |
-| Punjabi | `pa` | rules: Gurmukhi, Chao tone letters, devoicing, addak, nasals ([results](docs/results/pa.md)) | 82.4% in-sample, tone dropped; 78.2% with tone class counted ([results](docs/results/pa.md)) | | 32.1% |
+| Bengali | `bn` | rules: inherent-vowel harmony, final / second-syllable deletion ([results](docs/results/bn.md)) | 82.9% in-sample (65.3% on all gold words) | | 68.9% (48.7%) |
+| Punjabi | `pa` | rules: Gurmukhi, Chao tone letters, devoicing, addak, nasals ([results](docs/results/pa.md)) | 83.2% in-sample, tone dropped; 79.0% with tone class counted ([results](docs/results/pa.md)) | | 32.1% |
 | Gujarati | `gu` | rules: Gujarati script, schwa deletion, flap ડ ([results](docs/results/gu.md)) | 83.7% in-sample (all gold words, uniform) | | 64.6% |
 | Tamil | `ta` | rules: Tamil script, stop-voicing rules ([results](docs/results/ta.md)) | 99.4% in-sample (98.1% on all gold words) | | 54.3% (45.5%) |
 | Telugu | `te` | rules: Telugu script via the shared Dravidian reader ([results](docs/results/te.md)) | 99.0% in-sample (all gold words, uniform) | | 79.9% |
 | Kannada | `kn` | rules: Kannada script via the shared Dravidian reader ([results](docs/results/kn.md)) | 99.4% in-sample (all gold words, uniform) | | 62.8% |
-| Malayalam | `ml` | rules: Malayalam script, stop voicing, chandrakkala ([results](docs/results/ml.md)) | 90.5% in-sample (all gold words, uniform) | | 60.1% |
+| Malayalam | `ml` | rules: Malayalam script, stop voicing, chandrakkala ([results](docs/results/ml.md)) | 90.3% in-sample (all gold words, uniform) | | 60.1% |
 | Sinhala | `si` | rules: Sinhala script, al-lakuna, prenasalised letters ([results](docs/results/si.md)) | 88.1% in-sample on a 378-word gold (indicative only; vowel a/ə not scored) | | 82.0% |
 
 ¹ Built from Wiktionary, so scoring on Wiktionary is optimistic. On a
