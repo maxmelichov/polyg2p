@@ -176,3 +176,11 @@ fn decomposed_input_reads_like_composed() {
         assert_eq!(p(l, &d), p(l, t), "{l}");
     }
 }
+
+#[test]
+fn hausa_every_apostrophe_marks_hooked_letters() {
+    let want = p("ha", "ʼyar ʼbata ʼdan");
+    for a in ["'", "’", "‘"] {
+        assert_eq!(p("ha", &format!("{a}yar {a}bata {a}dan")), want, "{a}");
+    }
+}

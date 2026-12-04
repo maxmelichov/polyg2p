@@ -284,8 +284,15 @@ pub fn prenormalize(text: &str) -> String {
     let mut i = 0;
     while i < cs.len() {
         let c = cs[i];
-        if matches!(c, '\'' | '’') && (i == 0 || !cs[i - 1].is_alphabetic()) && matches!(cs.get(i + 1), Some('y' | 'Y')) {
-            out.push(if cs[i + 1] == 'Y' { 'Ƴ' } else { 'ƴ' });
+        if matches!(c, '\'' | '’' | '‘' | '`') && (i == 0 || !cs[i - 1].is_alphabetic()) && matches!(cs.get(i + 1), Some('y' | 'Y' | 'b' | 'B' | 'd' | 'D')) {
+            out.push(match cs[i + 1] {
+                'y' => 'ƴ',
+                'Y' => 'Ƴ',
+                'b' => 'ɓ',
+                'B' => 'Ɓ',
+                'd' => 'ɗ',
+                _ => 'Ɗ',
+            });
             i += 2;
         } else {
             out.push(c);
