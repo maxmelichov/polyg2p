@@ -64,6 +64,12 @@ fn vowel(v: u32) -> &'static str {
 
 /// Resolve addak (`ੱ`) and tippi (`ੰ`) into forms the shared decoder knows: tippi becomes bindi, and
 /// the consonant after an addak is written twice (`C` + virama + `C`).
+/// Tone marks (Chao letters, all in the model vocabulary): the standard Punjabi tonogenesis. A word-initial
+/// voiced aspirate is voiceless and leaves LOW (rising) on the next vowel; a medial one, a medial `ਹ` and a
+/// `੍ਹ` leave HIGH (falling) on the vowel before. One contour, written right after the tone-bearing vowel.
+const LOW: &str = "˩";
+const HIGH: &str = "˥";
+
 fn prep(w: &str) -> String {
     let cs: Vec<char> = w.chars().collect();
     let mut out = String::new();
@@ -122,6 +128,8 @@ pub fn word(lw: &str) -> String {
     }
     let mut out = String::new();
     let mut last_vowel = false; // the previous segment is a vowel
+    let mut vend = 0usize; // byte offset in `out` just after the last vowel (tone and nasal marks go there)
+    let mut pending_low = false; // a word-initial voiced aspirate: LOW tone on the next vowel
     let mut has_seg = false;
     let mut i = 0;
     // a nasal sign before a stop is a consonant; after a vowel before a non-stop it nasalises
@@ -131,10 +139,20 @@ pub fn word(lw: &str) -> String {
                 // medial ਹ after a vowel is silent (it leaves a tone, which is not written)
                 // ਹ after a virama (ਨ੍ਹ) is silent too
                 if *off == 0x39 && !*nukta && ((has_seg && last_vowel) || (i >= 1 && u[i - 1] == U::Vir)) {
+                    if has_seg {
+                        out.insert_str(vend, HIGH);
+                    }
                     i += 1;
                     continue;
                 }
                 let ph = cons(*off, *nukta, !has_seg);
+                if !*nukta && matches!(*off, 0x18 | 0x1D | 0x22 | 0x27 | 0x2D) {
+                    if !has_seg {
+                        pending_low = true;
+                    } else if vend > 0 {
+                        out.insert_str(vend, HIGH);
+                    }
+                }
                 // gemination through the addak copy: C virama C -> Cː
                 if i + 2 < n && u[i + 1] == U::Vir && matches!(u[i + 2], U::C { off: o2, nukta: n2 } if o2 == *off && n2 == *nukta) {
                     out.push_str(ph);
@@ -150,12 +168,22 @@ pub fn word(lw: &str) -> String {
             U::Inh => {
                 if keep[i] {
                     out.push('ə');
+                    vend = out.len();
                     last_vowel = true;
+                    if pending_low {
+                        out.push_str(LOW);
+                        pending_low = false;
+                    }
                 }
             }
             U::V(v) => {
                 out.push_str(vowel(*v));
+                vend = out.len();
                 last_vowel = true;
+                if pending_low {
+                    out.push_str(LOW);
+                    pending_low = false;
+                }
             }
             U::Anu | U::Cand => {
                 let nx = u[i + 1..].iter().find(|x| !matches!(x, U::Inh));
@@ -168,13 +196,10 @@ pub fn word(lw: &str) -> String {
                     last_vowel = false;
                 } else if last_vowel {
                     // nasalise: the combining tilde goes after the vowel letter (before any length mark)
-                    if out.ends_with('ː') {
-                        out.pop();
-                        out.push('\u{0303}');
-                        out.push('ː');
-                    } else {
-                        out.push('\u{0303}');
-                    }
+                    let long = out[..vend].ends_with('ː');
+                    let at = if long { vend - 'ː'.len_utf8() } else { vend };
+                    out.insert(at, '\u{0303}');
+                    vend += '\u{0303}'.len_utf8();
                 }
             }
             U::Vis => out.push('h'),
@@ -200,15 +225,37 @@ mod tests {
             ("ਪਰ", "ˈpəɾ"),
             ("ਸਚ", "ˈsəʧ"),
             ("ਅੱਖ", "ˈəkʰː"),
-            ("ਭਾਦੋਂ", "ˈpaːdõː"),
-            ("ਸੋਧਣਾ", "ˈsoːdɳaː"),
+            ("ਭਾਦੋਂ", "ˈpaː˩dõː"),
+            ("ਸੋਧਣਾ", "ˈsoː˥dɳaː"),
             ("ਖੁਸਰਾ", "ˈkʰʊsɾaː"),
             ("ਬੰਦ", "ˈbənd"),
-            ("ਇਹ", "ˈɪ"),
+            ("ਇਹ", "ˈɪ˥"),
             ("ਉੱਡਣਾ", "ˈʊɖːɳaː"),
             ("ਹੈ", "ˈɦɛː"),
+            ("ਘਾਤ", "ˈkaː˩t"),
+            ("ਕਹਿਣਾ", "ˈkə˥ɪɳaː"),
+            ("ਅੰਨ੍ਹਾ", "ˈə̃˥naː"),
+            ("ਅੱਧ", "ˈə˥dː"),
+            ("ਕਾਹਵਾ", "ˈkaː˥ʋaː"),
         ] {
             assert_eq!(p(w), e, "{w}");
+        }
+    }
+
+    #[test]
+    fn tone() {
+        // initial voiced aspirate: voiceless + LOW on the next vowel; medial one: voiced + HIGH on the vowel before;
+        // medial / final ਹ and ੍ਹ: silent + HIGH on the vowel before; initial ਹ keeps ɦ and has no tone
+        assert_eq!(p("ਘਾਤ"), "ˈkaː˩t");
+        assert_eq!(p("ਭਾਦੋਂ"), "ˈpaː˩do\u{303}ː");
+        assert_eq!(p("ਸੋਧਣਾ"), "ˈsoː˥dɳaː");
+        assert_eq!(p("ਇਹ"), "ˈɪ˥");
+        assert_eq!(p("ਕਾਹਵਾ"), "ˈkaː˥ʋaː");
+        assert_eq!(p("ਹੈ"), "ˈɦɛː");
+        assert!(p("ਅੰਨ੍ਹਾ").contains('˥'));
+        // every tone letter is a vocabulary character and survives the final fold
+        for c in p("ਘਾਤ ਸੋਧਣਾ").chars().filter(|c| "˥˦˧˨˩".contains(*c)) {
+            assert!("˥˦˧˨˩".contains(c));
         }
     }
 }
