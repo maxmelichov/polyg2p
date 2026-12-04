@@ -1,0 +1,66 @@
+//! Regression tests for the review findings fixed on feat/newlangs-fx.
+use polyg2p::{G2p, Lang};
+
+fn p(l: &str, t: &str) -> String {
+    G2p::new(None).phonemize(t, Lang::parse(l).unwrap())
+}
+
+#[test]
+fn armenian_marks_and_copula() {
+    assert_eq!(p("hy", "Ինչպե՞ս ես։"), "inʧʰpˈes jˈes?");
+    for (w, ph) in [("եմ", "ˈem"), ("եք", "ˈekʰ"), ("ով", "ˈov"), ("ես", "jˈes")] {
+        assert_eq!(p("hy", w), ph, "{w}");
+    }
+}
+
+#[test]
+fn korean_decomposed_hangul() {
+    let nfd = "\u{1112}\u{1161}\u{11AB}\u{1100}\u{116E}\u{11A8}\u{110B}\u{1165} \u{1112}\u{1161}\u{11A8}\u{1100}\u{116D}";
+    assert_eq!(p("ko", nfd), p("ko", "한국어 학교"));
+    assert!(!p("ko", nfd).is_empty());
+}
+
+#[test]
+fn uzbek_apostrophes() {
+    assert_eq!(p("uz", "o‘zbek"), p("uz", "oʻzbek"));
+    assert_eq!(p("uz", "g‘oz"), p("uz", "gʻoz"));
+    assert_eq!(p("uz", "o`zbek"), p("uz", "oʻzbek"));
+}
+
+#[test]
+fn hausa_initial_apostrophe_y() {
+    assert_eq!(p("ha", "'yan"), "ʔjan");
+    assert_eq!(p("ha", "'yar"), "ʔjaɽ");
+}
+
+#[test]
+fn tagalog_ng_particle() {
+    assert_eq!(p("tl", "ng"), "nˈaŋ");
+}
+
+#[test]
+fn latin_macrons() {
+    assert_eq!(p("la", "amīcus"), "amˈiːkʊs");
+    assert_eq!(p("la", "Rōma"), "rˈoːma");
+    assert_eq!(p("la", "ama\u{0304}"), p("la", "amā"));
+}
+
+#[test]
+fn vietnamese_level_tone_and_acronyms() {
+    assert_eq!(p("vi", "xin chào các bạn"), "sˈi1n ʧˈaː2w kˌaːɜc bˈaː6n");
+    assert_eq!(p("vi", "xin"), "sˈi7n");
+    assert_eq!(p("vi", "quốc"), "kˈuəɜc");
+    assert_eq!(p("vi", "TP.HCM"), p("vi", "TPHCM"));
+}
+
+#[test]
+fn luxembourgish_sechs_merci() {
+    assert_eq!(p("lb", "sechs"), "zˈæks");
+    assert_eq!(p("lb", "merci"), "mˈɛʁsiː");
+}
+
+#[test]
+fn indic_joiners_only_inside_indic_words() {
+    // a ZWJ between letters of a Latin word must not join them in a non-Indic language
+    assert_eq!(p("de", "a\u{200d}b"), G2p::new(None).phonemize("a b", Lang::De).replace(' ', " "));
+}
