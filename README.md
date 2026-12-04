@@ -125,6 +125,7 @@ adds the optional CC BY-SA lexicons described under [Licensing](#licensing).
 | Tigrinya | `ti` | rules: Ge'ez script to IPA, Amharic's reading with the Tigrinya rows ([results](docs/results/ti.md)) | not measured on this scale; 2.0% phone error on a locked 415-word Wiktionary test (first version), 0.9% on the dev half after the epenthesis fix, gemination set aside | | |
 | Swahili | `sw` | rules: orthography to IPA, penultimate stress ([results](docs/results/sw.md)) | 97.7% (307-word gold, uniform) | | 96.1% |
 | Hausa | `ha` | rules: boko orthography to IPA; tone and vowel length not written, not predicted ([results](docs/results/ha.md)) | 99.0% on a 1 849-word gold, uniform, tone/length folded | | no espeak voice |
+| Zulu | `zu` | rules: orthography to IPA, clicks, penultimate stress; tone not predicted ([results](docs/results/zu.md)) | 99.4% on a 1 754-word gold, in-sample | | no espeak voice |
 
 ¹ Built from Wiktionary, so scoring on Wiktionary is optimistic. On a
 held-out 10% split the Dutch lexicon adds 1.8 points and the Swedish one 3.0.
