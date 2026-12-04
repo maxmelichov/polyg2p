@@ -18,7 +18,36 @@ pub enum Tok {
 pub const KEPT_PUNCT: &[char] = &['.', ',', '!', '?', ':', ';'];
 
 fn is_word_char(c: char) -> bool {
-    c.is_alphabetic() || is_mark(c) || is_indic_mark(c)
+    c.is_alphabetic() || is_mark(c)
+}
+
+/// Brahmic and Sinhala blocks (Devanagari .. Sinhala, Malayalam included): the scripts whose words contain viramas
+/// and joiners.
+fn is_brahmic(c: char) -> bool {
+    matches!(c as u32, 0x0900..=0x0DFF)
+}
+
+/// Word-character test with the position-dependent Indic rules: the signs `is_indic_mark` lists (virama, nukta) count
+/// inside a word that is already Brahmic, and a ZWJ/ZWNJ only when it sits between two Brahmic characters (or after a
+/// virama, Malayalam chillu). Everywhere else, and for every non-Indic language, it is the plain test.
+fn is_word_at(chars: &[char], i: usize, indic: bool) -> bool {
+    let c = chars[i];
+    if is_word_char(c) {
+        return true;
+    }
+    if !indic || !is_indic_mark(c) {
+        return false;
+    }
+    if matches!(c as u32, 0x200C | 0x200D) {
+        let prev = i.checked_sub(1).map(|j| chars[j]);
+        let next = chars.get(i + 1).copied();
+        return prev.is_some_and(|p| is_brahmic(p) && (next.is_some_and(is_brahmic) || is_indic_virama(p)));
+    }
+    is_brahmic(c)
+}
+
+fn is_indic_virama(c: char) -> bool {
+    matches!(c as u32, 0x094D | 0x09CD | 0x0A4D | 0x0ACD | 0x0BCD | 0x0C4D | 0x0CCD | 0x0D4D | 0x0DCA)
 }
 
 /// Combining marks (Hebrew points, stress accents typed as combining chars, …).
@@ -35,6 +64,11 @@ pub fn is_indic_mark(c: char) -> bool {
 /// Split text into tokens. Apostrophes and hyphens stay inside words when they
 /// sit between letters (`don't`, `l'uomo`, `Baden-Württemberg`).
 pub fn tokenize(text: &str) -> Vec<Tok> {
+    tokenize_for(text, false)
+}
+
+/// `tokenize`, with `indic` set for the Brahmic-script languages (see `is_word_at`).
+pub fn tokenize_for(text: &str, indic: bool) -> Vec<Tok> {
     let chars: Vec<char> = text.chars().collect();
     let mut out = Vec::new();
     let mut i = 0;
@@ -42,18 +76,18 @@ pub fn tokenize(text: &str) -> Vec<Tok> {
         let c = chars[i];
         // a clitic written with a leading apostrophe ('s morgens, 't, 'em) stays one token
         let clitic = matches!(c, '\'' | '’')
-            && (i == 0 || !is_word_char(chars[i - 1]))
+            && (i == 0 || !is_word_at(&chars, i - 1, indic))
             && i + 1 < chars.len()
-            && is_word_char(chars[i + 1])
-            && !(i + 2 < chars.len() && is_word_char(chars[i + 2]) && i + 3 < chars.len() && is_word_char(chars[i + 3]));
-        if is_word_char(c) || clitic {
+            && is_word_at(&chars, i + 1, indic)
+            && !(i + 2 < chars.len() && is_word_at(&chars, i + 2, indic) && i + 3 < chars.len() && is_word_at(&chars, i + 3, indic));
+        if is_word_at(&chars, i, indic) || clitic {
             let start = i;
             i += 1;
             while i < chars.len() {
                 let d = chars[i];
-                if is_word_char(d) {
+                if is_word_at(&chars, i, indic) {
                     i += 1;
-                } else if matches!(d, '\'' | '’' | '-' | '‐' | '·') && i + 1 < chars.len() && is_word_char(chars[i + 1]) {
+                } else if matches!(d, '\'' | '’' | '-' | '‐' | '·') && i + 1 < chars.len() && is_word_at(&chars, i + 1, indic) {
                     i += 1;
                 } else {
                     break;

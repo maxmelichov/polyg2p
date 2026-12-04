@@ -369,6 +369,11 @@ impl Lang {
         }
     }
 
+    /// The Brahmic-script languages, whose words contain viramas and joiners (see `text::tokenize_for`).
+    pub fn is_indic(self) -> bool {
+        matches!(self, Lang::Hi | Lang::Mr | Lang::Ne | Lang::Bn | Lang::Pa | Lang::Gu | Lang::Ta | Lang::Te | Lang::Kn | Lang::Ml | Lang::Si)
+    }
+
     /// Does this build have a working engine for the language (stubs return false)?
     pub fn implemented(self) -> bool {
         match self {
@@ -743,7 +748,7 @@ impl G2p {
         };
         // Finnish: thousands written with a space, minus signs, km/h (fi.rs)
         let fi_text = if lang == Lang::Fi { Some(fi::prenormalize(text)) } else { None };
-        let toks = text::tokenize(fi_text.as_deref().unwrap_or(text));
+        let toks = text::tokenize_for(fi_text.as_deref().unwrap_or(text), lang.is_indic());
         let mut outs: Vec<Out> = Vec::with_capacity(toks.len());
         let mut words: Vec<String> = Vec::new();
         let mut skip = 0usize;
