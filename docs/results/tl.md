@@ -17,7 +17,7 @@ the gold's `iya`/`uwa` -> `ia`/`ua` glide dropping is folded, stress is not in t
 
 | set | polyg2p word acc | PER |
 |---|---|---|
-| top 20k frequent words found in the gold (8 353, frequency-weighted; `wordfreq` maps `tl` to `fil`) | 97.2% | 2.3% |
+| top 20k frequent words found in the gold (8 353, frequency-weighted; `wordfreq` maps `tl` to `fil`) | 98.8% | 1.7% |
 | all lower-case gold headwords (21 492, uniform) | 96.7% | 0.5% |
 
 Phones only: **stress is unmeasured here.** Tagalog stress is lexical and not in the spelling; the module

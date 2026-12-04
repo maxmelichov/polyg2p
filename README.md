@@ -128,7 +128,7 @@ adds the optional CC BY-SA lexicons described under [Licensing](#licensing).
 | Uzbek (Latin) | `uz` | rules: digraphs, ng/gʻ rules, final stress ([results](docs/results/uz.md)) | unmeasured: 96.4% on a 330-word gold, indicative only | | |
 | Azerbaijani | `az` | rules: front/back-sensitive stops, final stress ([results](docs/results/az.md)) | **94.0%** (3 927 gold words, uniform; generous collapse) | | 88.8% |
 | Albanian | `sq` | rules: digraphs, schwa, statistical stress ([results](docs/results/sq.md)) | **99.1%** | | 93.3% |
-| Tagalog | `tl` | rules: glottal stop, penultimate-stress default ([results](docs/results/tl.md)) | 97.2% phones; stress unmeasured, no espeak voice | | n/a |
+| Tagalog | `tl` | rules: glottal stop, penultimate-stress default ([results](docs/results/tl.md)) | 98.8% phones; stress unmeasured, no espeak voice | | n/a |
 | Russian | `ru` | dictionaries, context model ([details](docs/russian.md)) | **98.9%** | | 62.4% |
 | Amharic | `am` | rules: Ge'ez script to IPA ([results](docs/results/am.md)) | not measured on this scale; 6.8% phone error on a 478-word Wiktionary gold, gemination set aside | | |
 | Tigrinya | `ti` | rules: Ge'ez script to IPA, Amharic's reading with the Tigrinya rows ([results](docs/results/ti.md)) | not measured on this scale; 2.0% phone error on a locked 415-word Wiktionary test (first version), 0.9% on the dev half after the epenthesis fix, gemination set aside | | |
