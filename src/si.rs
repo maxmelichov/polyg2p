@@ -47,6 +47,9 @@ pub fn cardinal(n: u128) -> Vec<String> {
     out
 }
 
+/// Number prefixes that fuse with the scale word (2000 = දෙදහස).
+const MULT: [&str; 10] = ["", "", "දෙ", "තුන්", "හාර", "පන්", "හය", "හත්", "අට", "නව"];
+
 fn words(n: u128, out: &mut Vec<String>) {
     if n < 100 {
         below_100(n as usize, out);
@@ -55,8 +58,13 @@ fn words(n: u128, out: &mut Vec<String>) {
     for (v, scale) in [(10_000_000u128, "කෝටි"), (100_000, "ලක්ෂ"), (1_000, "දහස")] {
         if n >= v {
             let (q, r) = (n / v, n % v);
-            words(q, out);
-            out.push(scale.to_string());
+            if (2..10).contains(&q) {
+                // one word: දෙදහස, තුන්දහස, හාරලක්ෂ
+                out.push(format!("{}{}", MULT[q as usize], scale));
+            } else {
+                words(q, out);
+                out.push(scale.to_string());
+            }
             if r > 0 {
                 words(r, out);
             }
@@ -221,7 +229,7 @@ mod tests {
             (21, "විසි එක"),
             (100, "සීය"),
             (101, "එකසිය එක"),
-            (2024, "දෙක දහස විසි හතර"),
+            (2024, "දෙදහස විසි හතර"),
             (100000, "එක ලක්ෂ"),
             (12345678, "එක කෝටි විසි තුන ලක්ෂ හතලිස් පහ දහස හයසිය හැත්තෑ අට"),
             (999999999, "අනූ නවය කෝටි අනූ නවය ලක්ෂ අනූ නවය දහස නවසිය අනූ නවය"),
