@@ -39,7 +39,7 @@ GOLD.update({"hi": "hin_deva_broad.tsv", "mr": "mar_deva_broad.tsv", "ne": "nep_
              "kn": "kan_knda_broad.tsv", "ml": "mal_mlym_broad.tsv", "si": "sin_sinh_broad.tsv"})
 ESPEAK.update({c: c for c in "hi mr ne bn pa gu ta te kn ml si".split()})
 GOLD.update({"ko": "kor_hang_narrow.tsv", "vi": "vie_latn_hanoi_narrow.tsv", "ka": "kat_geor_narrow.tsv", "hy": "hye_armn_e_broad.tsv", "kk": "kaz_cyrl_narrow.tsv", "uz": "uzb_latn_broad.tsv", "az": "aze_latn_narrow.tsv", "sq": "sqi_latn_broad.tsv", "tl": "tgl_latn_broad.tsv", "ms": "msa_latn_broad.tsv", "eo": "epo_latn_broad.tsv", "la": "lat_latn_clas_narrow.tsv", "mn": "mon_cyrl_broad.tsv", "be": "bel_cyrl_narrow.tsv", "lb": "ltz_latn_broad.tsv"})
-ESPEAK.update({"ko": "ko", "vi": "vi", "ka": "ka", "hy": "hy", "kk": "kk", "uz": "uz", "az": "az", "sq": "sq", "tl": "tl", "ms": "ms", "eo": "eo", "la": "la", "mn": "mn", "be": "be", "lb": "lb"})
+ESPEAK.update({"ko": "ko", "vi": "vi", "ka": "ka", "hy": "hy", "kk": "kk", "uz": "uz", "az": "az", "sq": "sq", "ms": "ms", "eo": "eo", "la": "la", "be": "be", "lb": "lb"})
 # languages beyond the original four plug their collapse rules in as tools/collapse_<lang>.py (def collapse(s) -> s)
 import importlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -213,7 +213,13 @@ def main():
             if len(words) >= a.top:
                 break
         weights = {w: word_frequency(w.lower(), lang) for w in words}
+        if words and not sum(weights.values()):
+            # wordfreq has no list for this language (ka, hy, ...): no frequency to weight by, so score uniformly
+            weights = {w: 1.0 for w in words}
+            print(f"[{lang}] no word-frequency data: scoring the {len(words)} words uniformly (use --all or --words)")
         kind = f"top {len(words)} frequent words (frequency-weighted)"
+    if not words:
+        sys.exit(f"[{lang}] no words to score (no frequency list overlaps the gold list; use --all or --words FILE)")
     po = ours(words, lang, a.data)
     acc, per = score(words, po, gold, lang, weights)
     print(f"[{lang}] {kind} {a.label}")
