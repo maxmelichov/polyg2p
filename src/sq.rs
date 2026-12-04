@@ -194,10 +194,12 @@ pub fn cardinal(n: u128) -> Vec<String> {
         if v > 0 {
             if v == 1 {
                 out.push("një".into());
+                out.push(name.into());
             } else {
                 below_1000(v, &mut out);
+                // dy milionë, tre miliardë (mijë does not change)
+                out.push(if name == "mijë" { name.into() } else { format!("{name}ë") });
             }
-            out.push(name.into());
         }
     }
     if n % 1000 > 0 {

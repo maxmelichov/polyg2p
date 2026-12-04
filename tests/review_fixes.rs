@@ -145,3 +145,13 @@ fn tagalog_and_sinhala_scale_words() {
     assert_eq!(p("tl", "400000"), p("tl", "apat na raang libo"));
     assert_eq!(p("si", "2000"), p("si", "දෙදහස"));
 }
+
+#[test]
+fn albanian_and_luxembourgish_million_agreement() {
+    assert_eq!(p("sq", "2000000"), p("sq", "dy milionë"));
+    assert_eq!(p("sq", "3000000000"), p("sq", "tre miliardë"));
+    assert_eq!(p("sq", "1000000"), p("sq", "një milion"));
+    assert_eq!(p("lb", "1000000"), p("lb", "eng Millioun"));
+    assert_eq!(p("lb", "2000000"), p("lb", "zwou Milliounen"));
+    assert_eq!(p("lb", "3000000"), p("lb", "dräi Milliounen"));
+}

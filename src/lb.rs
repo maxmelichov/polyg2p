@@ -273,10 +273,23 @@ pub fn cardinal(n: u128) -> Vec<String> {
     let mut out = vec![];
     for (v, name) in [(n / 1_000_000_000, "Milliard"), ((n / 1_000_000) % 1000, "Millioun"), ((n / 1000) % 1000, "dausend")] {
         if v > 0 {
-            if !(name == "dausend" && v == 1) {
-                below_1000(v, &mut out);
+            if name == "dausend" {
+                if v != 1 {
+                    below_1000(v, &mut out);
+                }
+                out.push(name.into());
+            } else if v == 1 {
+                // feminine nouns: eng Millioun, zwou Milliounen, dräi Milliounen
+                out.push("eng".into());
+                out.push(name.into());
+            } else {
+                if v == 2 {
+                    out.push("zwou".into());
+                } else {
+                    below_1000(v, &mut out);
+                }
+                out.push(if name == "Millioun" { "Milliounen".into() } else { "Milliarden".into() });
             }
-            out.push(name.into());
         }
     }
     if n % 1000 > 0 {
