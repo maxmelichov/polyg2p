@@ -167,3 +167,12 @@ fn bantu_loanword_letters_are_read() {
     assert_eq!(p("rw", "taxi"), p("rw", "taksi"));
     assert_eq!(p("rw", "quiz"), p("rw", "kuiz"));
 }
+
+#[test]
+fn decomposed_input_reads_like_composed() {
+    use unicode_normalization::UnicodeNormalization;
+    for (l, t) in [("bn", "বোন কৌ"), ("ta", "கொண்டு கோவில்"), ("ml", "കൊച്ചി കോളേജ്"), ("si", "කොළඹ කෝපි"), ("be", "ёлка йод")] {
+        let d: String = t.nfd().collect();
+        assert_eq!(p(l, &d), p(l, t), "{l}");
+    }
+}

@@ -753,7 +753,11 @@ impl G2p {
         };
         // per-language spelling fixes that must happen before words are split (ko.rs/uz.rs/hy.rs)
         let pre: Option<String> = match lang {
-            Lang::Ko => Some({ use unicode_normalization::UnicodeNormalization; text.nfc().collect() }),
+            // composed (NFC) input: two-part vowel signs (ො ொ ে+া), precomposed Latin/Cyrillic letters
+            Lang::Ko | Lang::Bn | Lang::Ta | Lang::Te | Lang::Kn | Lang::Ml | Lang::Si | Lang::Af | Lang::Az | Lang::Sq
+            | Lang::Eo | Lang::Tl | Lang::Kk | Lang::Mn | Lang::Be | Lang::Lb => {
+                Some({ use unicode_normalization::UnicodeNormalization; text.nfc().collect() })
+            }
             Lang::Uz => Some(uz::prenormalize(text)),
             Lang::Hy => Some(hy::prenormalize(text)),
             Lang::Vi => Some(vi::prenormalize(text)),
