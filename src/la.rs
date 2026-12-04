@@ -343,11 +343,12 @@ pub fn cardinal(n: u128) -> Vec<String> {
     let (m, k) = ((n / 1_000_000) % 1000, (n / 1000) % 1000);
     if m > 0 {
         if m == 1 {
+            // Neo-Latin `milio` (the adverbs milies / miliens count thousands, not millions)
             out.push("unus".into());
-            out.push("miliens".into());
+            out.push("milio".into());
         } else {
             below_1000(m, &mut out);
-            out.push("milies".into());
+            out.push("miliones".into());
         }
     }
     if k > 0 {

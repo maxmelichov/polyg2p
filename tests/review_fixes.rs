@@ -117,3 +117,16 @@ fn symbols_are_named_in_every_new_language() {
         assert_ne!(p(l, "₹5"), n, "{l} rupee sign dropped");
     }
 }
+
+#[test]
+fn latin_millions_use_milio() {
+    assert_eq!(p("la", "1000000"), format!("{} {}", p("la", "unus"), p("la", "milio")));
+    assert!(p("la", "2000000").ends_with(&p("la", "miliones")));
+}
+
+#[test]
+fn nepali_seventy_nine_eighty_nine_ninety_nine() {
+    assert_eq!(p("ne", "79"), p("ne", "उनासी"));
+    assert_eq!(p("ne", "89"), p("ne", "उनान्नब्बे"));
+    assert_eq!(p("ne", "99"), p("ne", "उनान्सय"));
+}
