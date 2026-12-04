@@ -26,10 +26,28 @@ fn below_100(n: usize, out: &mut Vec<String>) {
     if n < 20 {
         out.push(ONES[n].to_string());
     } else {
-        out.push(TENS[n / 10 - 2].to_string());
-        if n % 10 > 0 {
-            out.push(ONES[n % 10].to_string());
+        let tens = TENS[n / 10 - 2];
+        if n % 10 == 0 {
+            out.push(tens.to_string());
+            return;
         }
+        // one word with sandhi: ಇಪ್ಪತ್ತು + ಒಂದು = ಇಪ್ಪತ್ತೊಂದು, ಇಪ್ಪತ್ತು + ಮೂರು = ಇಪ್ಪತ್ತಮೂರು
+        let unit = ONES[n % 10];
+        let stem = tens.strip_suffix('\u{0CC1}').unwrap_or(tens);
+        let mut chars = unit.chars();
+        let first = chars.next().unwrap_or(' ');
+        let sign = match first {
+            'ಒ' => Some('\u{0CCA}'),
+            'ಎ' => Some('\u{0CC6}'),
+            'ಐ' => Some('\u{0CC8}'),
+            'ಆ' => Some('\u{0CBE}'),
+            'ಏ' => Some('\u{0CC7}'),
+            _ => None,
+        };
+        out.push(match sign {
+            Some(sg) => format!("{stem}{sg}{}", chars.as_str()),
+            None => format!("{stem}{unit}"),
+        });
     }
 }
 
@@ -142,13 +160,13 @@ mod tests {
     fn numbers() {
         for (n, e) in [
             (0, "ಸೊನ್ನೆ"),
-            (21, "ಇಪ್ಪತ್ತು ಒಂದು"),
+            (21, "ಇಪ್ಪತ್ತೊಂದು"),
             (100, "ನೂರು"),
             (101, "ನೂರ ಒಂದು"),
-            (2024, "ಎರಡು ಸಾವಿರದ ಇಪ್ಪತ್ತು ನಾಲ್ಕು"),
+            (2024, "ಎರಡು ಸಾವಿರದ ಇಪ್ಪತ್ತನಾಲ್ಕು"),
             (100000, "ಒಂದು ಲಕ್ಷ"),
-            (12345678, "ಒಂದು ಕೋಟಿಯ ಇಪ್ಪತ್ತು ಮೂರು ಲಕ್ಷದ ನಲವತ್ತು ಐದು ಸಾವಿರದ ಆರುನೂರ ಎಪ್ಪತ್ತು ಎಂಟು"),
-            (999999999, "ತೊಂಬತ್ತು ಒಂಬತ್ತು ಕೋಟಿಯ ತೊಂಬತ್ತು ಒಂಬತ್ತು ಲಕ್ಷದ ತೊಂಬತ್ತು ಒಂಬತ್ತು ಸಾವಿರದ ಒಂಬೈನೂರ ತೊಂಬತ್ತು ಒಂಬತ್ತು"),
+            (12345678, "ಒಂದು ಕೋಟಿಯ ಇಪ್ಪತ್ತಮೂರು ಲಕ್ಷದ ನಲವತ್ತೈದು ಸಾವಿರದ ಆರುನೂರ ಎಪ್ಪತ್ತೆಂಟು"),
+            (999999999, "ತೊಂಬತ್ತೊಂಬತ್ತು ಕೋಟಿಯ ತೊಂಬತ್ತೊಂಬತ್ತು ಲಕ್ಷದ ತೊಂಬತ್ತೊಂಬತ್ತು ಸಾವಿರದ ಒಂಬೈನೂರ ತೊಂಬತ್ತೊಂಬತ್ತು"),
         ] {
             assert_eq!(super::cardinal(n).join(" "), e, "{n}");
         }

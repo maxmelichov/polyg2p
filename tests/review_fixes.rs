@@ -242,3 +242,9 @@ fn dravidian_thousand_sandhi() {
     assert_eq!(p("ml", "2000"), p("ml", "രണ്ടായിരം"));
     assert_eq!(p("ml", "10000"), p("ml", "പത്തായിരം"));
 }
+
+#[test]
+fn kannada_tens_and_units_are_one_word() {
+    assert_eq!(p("kn", "21"), p("kn", "ಇಪ್ಪತ್ತೊಂದು"));
+    assert_eq!(p("kn", "23"), p("kn", "ಇಪ್ಪತ್ತಮೂರು"));
+}
