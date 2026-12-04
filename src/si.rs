@@ -125,7 +125,7 @@ pub fn word(lw: &str) -> String {
     if !any {
         return String::new();
     }
-    format!("ˈ{out}")
+    crate::indic::mark_stress(&out)
 }
 
 #[cfg(test)]
@@ -139,14 +139,14 @@ mod tests {
     #[test]
     fn rules() {
         for (w, e) in [
-            ("කන", "ˈkɐnə"),
-            ("කුරුල්ලා", "ˈkurulːaː"),
+            ("කන", "kˈɐnə"),
+            ("කුරුල්ලා", "kˈurulːaː"),
             ("අප්පා", "ˈɐpːaː"),
             ("ඉස්සර", "ˈisːərə"),
-            ("බඳිනවා", "ˈbɐndinəʋaː"),
-            ("කොම්බුව", "ˈkombuʋə"),
-            ("රත්නපුර", "ˈrɐtnəpurə"),
-            ("ගිගුරනවා", "ˈɡiɡurənəʋaː"),
+            ("බඳිනවා", "bˈɐndinəʋaː"),
+            ("කොම්බුව", "kˈombuʋə"),
+            ("රත්නපුර", "rˈɐtnəpurə"),
+            ("ගිගුරනවා", "ɡˈiɡurənəʋaː"),
         ] {
             assert_eq!(p(w), e, "{w}");
         }

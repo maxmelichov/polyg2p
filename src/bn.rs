@@ -69,15 +69,16 @@ fn c(ph: &str) -> Seg {
 }
 
 pub fn word(lw: &str) -> String {
-    let w = lw.replace('ৎ', "ত্");
+    // অ্যা is the vowel æ (অ্যাপ ˈæp, অ্যানিমেশন): swapped for a Latin marker the decoder passes through
+    let w = lw.replace('ৎ', "ত্").replace("অ্যা", "æ");
     let mut u = indic::decode(&w, indic::BENG);
-    u.retain(|x| !matches!(x, U::Other(_)));
-    if !u.iter().any(|x| matches!(x, U::C { .. } | U::V(_))) {
+    u.retain(|x| matches!(x, U::Other('æ')) || !matches!(x, U::Other(_)));
+    if !u.iter().any(|x| matches!(x, U::C { .. } | U::V(_) | U::Other('æ'))) {
         return String::new();
     }
     let n = u.len();
     let mut keep = vec![true; n];
-    let nuc = |u: &Vec<U>, j: usize| matches!(u[j], U::V(_) | U::Inh);
+    let nuc = |u: &Vec<U>, j: usize| matches!(u[j], U::V(_) | U::Inh | U::Other('æ'));
     if n >= 2 && u[n - 1] == U::Inh && (0..n - 1).any(|j| nuc(&u, j)) {
         let i = n - 1;
         let cluster = i >= 3 && u[i - 2] == U::Vir;
@@ -97,7 +98,7 @@ pub fn word(lw: &str) -> String {
             continue;
         }
         // a word-initial অ does not open the VC_CV frame: অকচা okotʃa keeps its second syllable (33 of 33 in the gold)
-        let before = (0..i).filter(|&j| (matches!(u[j], U::V(_)) && !(j == 0 && u[0] == U::V(0x05))) || (u[j] == U::Inh && keep[j])).count();
+        let before = (0..i).filter(|&j| matches!(u[j], U::Other('æ')) || (matches!(u[j], U::V(_)) && !(j == 0 && u[0] == U::V(0x05))) || (u[j] == U::Inh && keep[j])).count();
         if before == 0 || before != 1 {
             continue;
         }
@@ -175,7 +176,11 @@ pub fn word(lw: &str) -> String {
                 // য় between vowels: after ি it replaces the vowel by a glide (নিয়ে nje), after ে ɔ it is silent
                 if *nukta && *off == 0x2F && matches!(segs.last(), Some(s) if s.vowel) {
                     let prev = segs.last().map(|s| s.ph.clone()).unwrap_or_default();
-                    if prev == "i" && segs.len() > 1 {
+                    // word-final য় is the glide j after any vowel (হয় hɔj, সময় ʃɔmɔj, দেয় dej, প্রিয় pɾij)
+                    let final_pos = i + 1 == n || (i + 2 == n && u[i + 1] == U::Inh);
+                    if final_pos {
+                        segs.push(c("j"));
+                    } else if prev == "i" && segs.len() > 1 {
                         segs.pop();
                         segs.push(c("j"));
                     } else if prev == "i" {
@@ -222,6 +227,7 @@ pub fn word(lw: &str) -> String {
                 }
             }
             U::Vis => segs.push(c("h")),
+            U::Other('æ') => segs.push(Seg { ph: "æ".into(), vowel: true, inh: false }),
             U::Vir | U::Other(_) => {}
         }
         i += 1;
@@ -244,10 +250,13 @@ pub fn word(lw: &str) -> String {
             l.ph = "o".into();
         }
     }
-    let mut out: String = segs.iter().map(|s| s.ph.as_str()).collect();
-    out.insert(0, 'ˈ');
-    // the stress mark goes before the first syllable's onset: a word-initial vowel takes it directly
-    out
+    // espeak puts the mark right before the first vowel, after the onset (ভারত bʰˈaɾo, not ˈbʰaɾo)
+    if let Some(f) = segs.iter_mut().find(|s| s.vowel) {
+        f.ph.insert(0, 'ˈ');
+    } else if let Some(f) = segs.first_mut() {
+        f.ph.insert(0, 'ˈ');
+    }
+    segs.iter().map(|s| s.ph.as_str()).collect()
 }
 
 #[cfg(test)]
@@ -260,7 +269,13 @@ mod tests {
 
     #[test]
     fn rules() {
-        for (w, e) in [("আগ", "ˈaɡ"), ("ছিল", "ˈʧʰilo"), ("করতে", "ˈkɔɾte"), ("এই", "ˈej"), ("ব্যবহার", "ˈbæbhaɾ"), ("নিয়ে", "ˈnje"), ("পাওয়া", "ˈpawa")] {
+        for (w, e) in [
+            ("হয়", "hˈɔj"),
+            ("নয়", "nˈɔj"),
+            ("সময়", "ʃˈɔmɔj"),
+            ("দেয়", "dˈej"),
+            ("প্রিয়", "pɾˈij"),
+            ("অ্যাপ", "ˈæp"),("আগ", "ˈaɡ"), ("ছিল", "ʧʰˈilo"), ("করতে", "kˈɔɾte"), ("এই", "ˈej"), ("ব্যবহার", "bˈæbhaɾ"), ("নিয়ে", "njˈe"), ("পাওয়া", "pˈawa")] {
             assert_eq!(p(w), e, "{w}");
         }
     }

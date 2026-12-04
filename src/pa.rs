@@ -129,6 +129,7 @@ pub fn word(lw: &str) -> String {
     let mut out = String::new();
     let mut last_vowel = false; // the previous segment is a vowel
     let mut vend = 0usize; // byte offset in `out` just after the last vowel (tone and nasal marks go there)
+    let mut vstart: Option<usize> = None; // byte offset of the first vowel: espeak puts ˈ right before it
     let mut pending_low = false; // a word-initial voiced aspirate: LOW tone on the next vowel
     let mut has_seg = false;
     let mut i = 0;
@@ -167,6 +168,7 @@ pub fn word(lw: &str) -> String {
             }
             U::Inh => {
                 if keep[i] {
+                    vstart.get_or_insert(out.len());
                     out.push('ə');
                     vend = out.len();
                     last_vowel = true;
@@ -177,6 +179,7 @@ pub fn word(lw: &str) -> String {
                 }
             }
             U::V(v) => {
+                vstart.get_or_insert(out.len());
                 out.push_str(vowel(*v));
                 vend = out.len();
                 last_vowel = true;
@@ -208,7 +211,8 @@ pub fn word(lw: &str) -> String {
         has_seg = true;
         i += 1;
     }
-    format!("ˈ{out}")
+    out.insert(vstart.unwrap_or(0), 'ˈ');
+    out
 }
 
 #[cfg(test)]
@@ -222,21 +226,21 @@ mod tests {
     #[test]
     fn rules() {
         for (w, e) in [
-            ("ਪਰ", "ˈpəɾ"),
-            ("ਸਚ", "ˈsəʧ"),
+            ("ਪਰ", "pˈəɾ"),
+            ("ਸਚ", "sˈəʧ"),
             ("ਅੱਖ", "ˈəkʰː"),
-            ("ਭਾਦੋਂ", "ˈpaː˩dõː"),
-            ("ਸੋਧਣਾ", "ˈsoː˥dɳaː"),
-            ("ਖੁਸਰਾ", "ˈkʰʊsɾaː"),
-            ("ਬੰਦ", "ˈbənd"),
+            ("ਭਾਦੋਂ", "pˈaː˩dõː"),
+            ("ਸੋਧਣਾ", "sˈoː˥dɳaː"),
+            ("ਖੁਸਰਾ", "kʰˈʊsɾaː"),
+            ("ਬੰਦ", "bˈənd"),
             ("ਇਹ", "ˈɪ˥"),
             ("ਉੱਡਣਾ", "ˈʊɖːɳaː"),
-            ("ਹੈ", "ˈɦɛː"),
-            ("ਘਾਤ", "ˈkaː˩t"),
-            ("ਕਹਿਣਾ", "ˈkə˥ɪɳaː"),
+            ("ਹੈ", "ɦˈɛː"),
+            ("ਘਾਤ", "kˈaː˩t"),
+            ("ਕਹਿਣਾ", "kˈə˥ɪɳaː"),
             ("ਅੰਨ੍ਹਾ", "ˈə̃˥naː"),
             ("ਅੱਧ", "ˈə˥dː"),
-            ("ਕਾਹਵਾ", "ˈkaː˥ʋaː"),
+            ("ਕਾਹਵਾ", "kˈaː˥ʋaː"),
         ] {
             assert_eq!(p(w), e, "{w}");
         }
@@ -246,12 +250,12 @@ mod tests {
     fn tone() {
         // initial voiced aspirate: voiceless + LOW on the next vowel; medial one: voiced + HIGH on the vowel before;
         // medial / final ਹ and ੍ਹ: silent + HIGH on the vowel before; initial ਹ keeps ɦ and has no tone
-        assert_eq!(p("ਘਾਤ"), "ˈkaː˩t");
-        assert_eq!(p("ਭਾਦੋਂ"), "ˈpaː˩do\u{303}ː");
-        assert_eq!(p("ਸੋਧਣਾ"), "ˈsoː˥dɳaː");
+        assert_eq!(p("ਘਾਤ"), "kˈaː˩t");
+        assert_eq!(p("ਭਾਦੋਂ"), "pˈaː˩do\u{303}ː");
+        assert_eq!(p("ਸੋਧਣਾ"), "sˈoː˥dɳaː");
         assert_eq!(p("ਇਹ"), "ˈɪ˥");
-        assert_eq!(p("ਕਾਹਵਾ"), "ˈkaː˥ʋaː");
-        assert_eq!(p("ਹੈ"), "ˈɦɛː");
+        assert_eq!(p("ਕਾਹਵਾ"), "kˈaː˥ʋaː");
+        assert_eq!(p("ਹੈ"), "ɦˈɛː");
         assert!(p("ਅੰਨ੍ਹਾ").contains('˥'));
         // every tone letter is a vocabulary character and survives the final fold
         for c in p("ਘਾਤ ਸੋਧਣਾ").chars().filter(|c| "˥˦˧˨˩".contains(*c)) {

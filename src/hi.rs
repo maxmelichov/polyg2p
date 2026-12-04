@@ -145,6 +145,11 @@ pub fn word(lw: &str) -> String {
         if i >= 2 && u[i - 2] == U::Inh && !keep[i - 2] {
             continue;
         }
+        // a schwa straight after a written conjunct stays: deleting it would leave a three-consonant coda
+        // (धन्यवाद dʰənjəʋaːd, not dʰənjʋaːd)
+        if i >= 2 && u[i - 2] == U::Vir {
+            continue;
+        }
         // VC_CV: exactly one consonant, then a pronounced vowel (a conjunct after it keeps the schwa:
         // सुरक्षा, राजस्थान, समस्या)
         if matches!(u.get(i + 1), Some(U::C { .. })) && matches!(u.get(i + 2), Some(U::V(_)) | Some(U::Inh)) {
@@ -258,26 +263,15 @@ pub(crate) fn stress(segs: &mut Vec<Seg>) {
     } else {
         0
     };
-    // onset start: walk back over consonants that belong to the onset (the last one, or all word-initial)
+    // espeak writes ˈ immediately before the stressed vowel, after the onset (भारत bʰˈaːɾət, not ˈbʰaːɾət)
     let p = nuc[pick];
-    let prev_nuc = if pick == 0 { None } else { Some(nuc[pick - 1]) };
-    let mut start = p;
-    match prev_nuc {
-        None => {
-            while start > 0 && segs[start - 1].k == K::C {
-                start -= 1;
-            }
-        }
-        Some(_) => {
-            if start > 0 && segs[start - 1].k == K::C {
-                start -= 1;
-            }
-        }
-    }
     if segs[p].schwa {
-        segs[p].ph = "ʌ".into();
+        // keep a nasalisation mark: हँसना hˈʌ̃snaː
+        segs[p].ph = segs[p].ph.replacen('ə', "ʌ", 1);
     }
-    segs[start].ph.insert(0, 'ˈ');
+    // ऋ is written ɾ + vowel in one segment: the mark goes after the ɾ (कृष्ण kɾˈɪʂɳə)
+    let at = if segs[p].ph.starts_with('ɾ') && segs[p].ph.chars().count() > 1 { 'ɾ'.len_utf8() } else { 0 };
+    segs[p].ph.insert(at, 'ˈ');
 }
 
 #[cfg(test)]
@@ -291,21 +285,25 @@ mod tests {
     #[test]
     fn rules() {
         for (w, e) in [
-            ("कमल", "ˈkʌməl"),          // final schwa dropped, medial kept (next C has no vowel)
-            ("जंगल", "ˈɟʌŋɡəl"),         // anusvara = velar nasal before ग
-            ("अंगूर", "əŋˈɡuːɾ"),
-            ("हिंदी", "ˈhɪndi"),         // final ई is short in espeak notation
-            ("करना", "ˈkʌɾnaː"),         // VC_CV: the ra schwa goes
+            ("धन्यवाद", "dʰənjəʋˈaːd"),
+            ("भारत", "bʰˈaːɾət"),
+            ("हँसना", "hˈʌ̃snaː"),
+            ("संयम", "sˈʌ̃jəm"),
+            ("कमल", "kˈʌməl"),          // final schwa dropped, medial kept (next C has no vowel)
+            ("जंगल", "ɟˈʌŋɡəl"),         // anusvara = velar nasal before ग
+            ("अंगूर", "əŋɡˈuːɾ"),
+            ("हिंदी", "hˈɪndi"),         // final ई is short in espeak notation
+            ("करना", "kˈʌɾnaː"),         // VC_CV: the ra schwa goes
             ("अच्छा", "ˈʌtcʰaː"),        // geminate palatal aspirate: t + cʰ
             ("ईश्वर", "ˈiːʃʋəɾ"),
-            ("कृष्ण", "ˈkɾɪʂɳə"),         // final cluster keeps the schwa after ṣ + nasal
+            ("कृष्ण", "kɾˈɪʂɳə"),         // final cluster keeps the schwa after ṣ + nasal
             ("आँख", "ˈa\u{303}kʰ"),             // chandrabindu nasalises the vowel
-            ("ज़िंदगी", "ˈzɪndɡi"),
-            ("क़ीमत", "ˈqiːmət"),        // nukta letters
-            ("पढ़ना", "ˈpʌɽʰnaː"),
-            ("ज्ञान", "ˈɡjaːn"),
-            ("क्षेत्र", "ˈkʃeːtɾə"),
-            ("राष्ट्रीय", "ɾaːʂʈˈɾiːjə"),
+            ("ज़िंदगी", "zˈɪndɡi"),
+            ("क़ीमत", "qˈiːmət"),        // nukta letters
+            ("पढ़ना", "pˈʌɽʰnaː"),
+            ("ज्ञान", "ɡjˈaːn"),
+            ("क्षेत्र", "kʃˈeːtɾə"),
+            ("राष्ट्रीय", "ɾaːʂʈɾˈiːjə"),
         ] {
             assert_eq!(p(w), e, "{w}");
         }

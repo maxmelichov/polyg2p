@@ -144,5 +144,5 @@ pub fn word(lw: &str, cfg: &Cfg) -> String {
     if !any {
         return String::new();
     }
-    format!("ˈ{out}")
+    indic::mark_stress(&out)
 }

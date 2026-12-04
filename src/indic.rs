@@ -136,3 +136,14 @@ pub fn vowel_letter(v: u32) -> u32 {
         x => x,
     }
 }
+
+/// Put the primary-stress mark right before the first vowel letter of `out`, after the onset, the way
+/// espeak-ng writes it (`bʰˈaːɾətə`, not `ˈbʰaːɾətə`). A word with no vowel letter gets it in front.
+pub fn mark_stress(out: &str) -> String {
+    let at = out.find(|c: char| "aeiouɐəʌʉæɨɔɛɪʊɑɯ".contains(c)).unwrap_or(0);
+    let mut s = String::with_capacity(out.len() + 2);
+    s.push_str(&out[..at]);
+    s.push('ˈ');
+    s.push_str(&out[at..]);
+    s
+}
