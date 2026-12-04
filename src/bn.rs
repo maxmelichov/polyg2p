@@ -102,9 +102,10 @@ fn c(ph: &str) -> Seg {
 
 pub fn word(lw: &str) -> String {
     // অ্যা is the vowel æ (অ্যাপ ˈæp, অ্যানিমেশন): swapped for a Latin marker the decoder passes through
-    let w = lw.replace('ৎ', "ত্").replace("অ্যা", "æ");
+    // র‍্যা (ra, ZWJ, ya-phala: র‍্যাব, র‍্যাঙ্ক) is ɾæ; the ZWJ is dropped by the decoder, so it is marked here
+    let w = lw.replace('ৎ', "ত্").replace("অ্যা", "æ").replace("র\u{200d}্যা", "ɾæ");
     let mut u = indic::decode(&w, indic::BENG);
-    u.retain(|x| matches!(x, U::Other('æ')) || !matches!(x, U::Other(_)));
+    u.retain(|x| matches!(x, U::Other('æ' | 'ɾ')) || !matches!(x, U::Other(_)));
     if !u.iter().any(|x| matches!(x, U::C { .. } | U::V(_) | U::Other('æ'))) {
         return String::new();
     }
@@ -120,7 +121,7 @@ pub fn word(lw: &str) -> String {
             || (i >= 2 && matches!(u[i - 1], U::C { off: 0x24, .. }) && matches!(u[i - 2], U::V(0x13F)));
         // frequent words that keep a final ɔ although it follows a single consonant (the gold: ছিল ʧʰilo, গত ɡoto)
         let lexical = lw.ends_with("ছিল") || matches!(lw, "গত" | "এত" | "কত" | "যেন" | "ছোট" | "দ্রুত" | "অন্যতম");
-        if !cluster && !nasal && !suffix && !lexical && matches!(u[i - 1], U::C { .. }) {
+        if !cluster && !(nasal && !matches!(u[i - 1], U::C { off: 0x15, .. })) && !suffix && !lexical && matches!(u[i - 1], U::C { .. }) {
             keep[i] = false;
         }
     }
@@ -153,7 +154,10 @@ pub fn word(lw: &str) -> String {
                 if !*nukta && i + 2 < n && u[i + 1] == U::Vir {
                     if let U::C { off: o2, .. } = u[i + 2] {
                         if *off == 0x15 && o2 == 0x37 {
-                            segs.push(c("k"));
+                            // word-initially the conjunct is one kʰ, not a long kkʰ (ক্ষমা kʰɔma)
+                            if !segs.is_empty() {
+                                segs.push(c("k"));
+                            }
                             segs.push(c("kʰ"));
                             i += 3;
                             continue;
@@ -260,6 +264,7 @@ pub fn word(lw: &str) -> String {
             }
             U::Vis => segs.push(c("h")),
             U::Other('æ') => segs.push(Seg { ph: "æ".into(), vowel: true, inh: false }),
+            U::Other('ɾ') => segs.push(c("ɾ")),
             U::Vir | U::Other(_) => {}
         }
         i += 1;

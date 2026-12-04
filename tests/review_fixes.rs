@@ -184,3 +184,11 @@ fn hausa_every_apostrophe_marks_hooked_letters() {
         assert_eq!(p("ha", &format!("{a}yar {a}bata {a}dan")), want, "{a}");
     }
 }
+
+#[test]
+fn bengali_final_vowel_ra_zwj_and_initial_kkha() {
+    assert_eq!(p("bn", "ব্যাংক"), "bˈæŋk");
+    assert_eq!(p("bn", "র\u{200d}্যাব"), "ɾˈæb");
+    assert_eq!(p("bn", "ক্ষমা"), "kʰˈɔma");
+    assert_eq!(p("bn", "বক্ষ"), "bˈɔkkʰo");
+}
