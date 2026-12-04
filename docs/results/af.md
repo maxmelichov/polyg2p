@@ -5,7 +5,7 @@ Rules only (`src/af.rs`), no lexicon or model. Notation follows espeak-ng's `af`
 quality depends on the syllable (open or closed) and on stress, and compound words carry a second stress the spelling
 does not show.
 
-## Accuracy vs Wiktionary (WikiPron `afr_latn_broad_filtered.tsv`)
+## Accuracy vs Wiktionary (WikiPron `afr_latn_broad.tsv`)
 
 `tools/eval_acc.py af --words <lower-case gold words>` with `tools/collapse_af.py` (folds the gold's glide marks `ʊə̯ ɪə̯ œʏ̯ ɛi̯`,
 `χ`/`x`, `ɦ`/`h`, `ɑ ɐ a`, `ɛ æ`, `ɔ`, `ɪ`, `œy`/`œi`, length and stress). Proper names are excluded (the gold respells

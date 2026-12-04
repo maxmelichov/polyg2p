@@ -130,6 +130,7 @@ adds the optional CC BY-SA lexicons described under [Licensing](#licensing).
 | Afrikaans | `af` | rules: syllable-based vowel quality, prefixes, devoicing ([results](docs/results/af.md)) | 84.6% on 1 961 lower-case gold words, in-sample (parity with espeak) | | 84.2% |
 | Kinyarwanda | `rw` | rules: orthography table to IPA; tone and length not written ([results](docs/results/rw.md)) | unmeasured (no gold, no espeak voice) | | no espeak voice |
 | Shona | `sn` | rules: orthography table to IPA, penultimate stress assumed ([results](docs/results/sn.md)) | unmeasured (no gold, no espeak voice) | | no espeak voice |
+| Oromo | `om` | rules: Qubee to IPA, length, gemination, ejectives, penultimate stress ([results](docs/results/om.md)) | unmeasured against gold (no WikiPron list); stress and length agree with espeak on a 14-word probe | | n/a |
 
 ¹ Built from Wiktionary, so scoring on Wiktionary is optimistic. On a
 held-out 10% split the Dutch lexicon adds 1.8 points and the Swedish one 3.0.
