@@ -40,6 +40,14 @@ pub mod ca;
 pub mod ar;
 pub mod am;
 pub mod ti;
+pub mod sw;
+pub mod ha;
+pub mod zu;
+pub mod xh;
+pub mod af;
+pub mod rw;
+pub mod sn;
+pub mod om;
 pub mod bg;
 pub mod da;
 pub mod et;
@@ -92,6 +100,14 @@ pub enum Lang {
     Sl,
     /// Tigrinya (Ge'ez script)
     Ti,
+    Sw,
+    Ha,
+    Zu,
+    Xh,
+    Af,
+    Rw,
+    Sn,
+    Om,
     /// Latin American Spanish (espeak's es-419): seseo, yeísmo
     EsLa,
     /// English accents: the American engine plus `en_accent` (Southern British,
@@ -154,6 +170,14 @@ impl Lang {
             "lv" | "lav" => Some(Lang::Lv),
             "sk" | "slk" => Some(Lang::Sk),
             "sl" | "slv" => Some(Lang::Sl),
+            "sw" | "swa" => Some(Lang::Sw),
+            "ha" | "hau" => Some(Lang::Ha),
+            "zu" | "zul" => Some(Lang::Zu),
+            "xh" | "xho" => Some(Lang::Xh),
+            "af" | "afr" => Some(Lang::Af),
+            "rw" | "kin" => Some(Lang::Rw),
+            "sn" | "sna" => Some(Lang::Sn),
+            "om" | "orm" => Some(Lang::Om),
             "ti" | "tir" | "ti-er" | "ti_er" | "ti-et" | "ti_et" => Some(Lang::Ti),
             _ => None,
         }
@@ -186,7 +210,7 @@ impl Lang {
         })
     }
 
-    pub const ALL: &[Lang] = &[Lang::En, Lang::EnGb, Lang::EnAu, Lang::EnNz, Lang::EnIn, Lang::EnSc, Lang::EnIe, Lang::EnCa, Lang::Es, Lang::EsLa, Lang::It, Lang::De, Lang::Ru, Lang::Fr, Lang::Pt, Lang::Pl, Lang::Uk, Lang::Tr, Lang::Nl, Lang::Cs, Lang::El, Lang::Ro, Lang::Hu, Lang::Fi, Lang::Sv, Lang::Id, Lang::Ca, Lang::Ar, Lang::Am, Lang::Bg, Lang::Da, Lang::Et, Lang::Hr, Lang::Lt, Lang::Lv, Lang::Sk, Lang::Sl, Lang::Ti];
+    pub const ALL: &[Lang] = &[Lang::En, Lang::EnGb, Lang::EnAu, Lang::EnNz, Lang::EnIn, Lang::EnSc, Lang::EnIe, Lang::EnCa, Lang::Es, Lang::EsLa, Lang::It, Lang::De, Lang::Ru, Lang::Fr, Lang::Pt, Lang::Pl, Lang::Uk, Lang::Tr, Lang::Nl, Lang::Cs, Lang::El, Lang::Ro, Lang::Hu, Lang::Fi, Lang::Sv, Lang::Id, Lang::Ca, Lang::Ar, Lang::Am, Lang::Bg, Lang::Da, Lang::Et, Lang::Hr, Lang::Lt, Lang::Lv, Lang::Sk, Lang::Sl, Lang::Ti, Lang::Sw, Lang::Ha, Lang::Zu, Lang::Xh, Lang::Af, Lang::Rw, Lang::Sn, Lang::Om];
 
     pub fn code(self) -> &'static str {
         match self {
@@ -228,6 +252,14 @@ impl Lang {
             Lang::Sk => "sk",
             Lang::Sl => "sl",
             Lang::Ti => "ti",
+            Lang::Sw => "sw",
+            Lang::Ha => "ha",
+            Lang::Zu => "zu",
+            Lang::Xh => "xh",
+            Lang::Af => "af",
+            Lang::Rw => "rw",
+            Lang::Sn => "sn",
+            Lang::Om => "om",
         }
     }
 
@@ -261,6 +293,14 @@ impl Lang {
             Lang::Sk => sk::IMPLEMENTED,
             Lang::Sl => sl::IMPLEMENTED,
             Lang::Ti => ti::IMPLEMENTED,
+            Lang::Sw => sw::IMPLEMENTED,
+            Lang::Ha => ha::IMPLEMENTED,
+            Lang::Zu => zu::IMPLEMENTED,
+            Lang::Xh => xh::IMPLEMENTED,
+            Lang::Af => af::IMPLEMENTED,
+            Lang::Rw => rw::IMPLEMENTED,
+            Lang::Sn => sn::IMPLEMENTED,
+            Lang::Om => om::IMPLEMENTED,
         }
     }
 }
@@ -507,6 +547,14 @@ impl G2p {
             Lang::Sk => sk::join(&mut outs),
             Lang::Sl => sl::join(&mut outs),
             Lang::Ti => ti::join(&mut outs),
+            Lang::Sw => sw::join(&mut outs),
+            Lang::Ha => ha::join(&mut outs),
+            Lang::Zu => zu::join(&mut outs),
+            Lang::Xh => xh::join(&mut outs),
+            Lang::Af => af::join(&mut outs),
+            Lang::Rw => rw::join(&mut outs),
+            Lang::Sn => sn::join(&mut outs),
+            Lang::Om => om::join(&mut outs),
         }
         outs
     }
@@ -801,6 +849,14 @@ impl G2p {
             Lang::Sk => sk::word(&lw),
             Lang::Sl => sl::word(&lw),
             Lang::Ti => ti::word(&lw),
+            Lang::Sw => sw::word(&lw),
+            Lang::Ha => ha::word(&lw),
+            Lang::Zu => zu::word(&lw),
+            Lang::Xh => xh::word(&lw),
+            Lang::Af => af::word(&lw),
+            Lang::Rw => rw::word(&lw),
+            Lang::Sn => sn::word(&lw),
+            Lang::Om => om::word(&lw),
         };
         outs.push(Out { ph, punct: String::new(), pause_after: false, src: lw, cap: w.chars().next().is_some_and(char::is_uppercase) });
     }
