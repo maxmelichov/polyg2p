@@ -222,3 +222,15 @@ fn precomposed_and_nukta_letters_read_alike() {
         }
     }
 }
+
+#[test]
+fn apostrophe_and_hyphen_variants_inside_words() {
+    for l in ["sw", "ha", "om"] {
+        assert_eq!(p(l, "sa‘a"), p(l, "sa'a"), "{l}");
+        assert_eq!(p(l, "ng‘ombe"), p(l, "ng'ombe"), "{l}");
+    }
+    assert_eq!(p("tl", "mag\u{2010}aral"), p("tl", "mag-aral"));
+    for a in ["ŉ", "ʼn", "‘n", "'n"] {
+        assert_eq!(p("af", &format!("{a} boek")), p("af", "'n boek"), "{a}");
+    }
+}

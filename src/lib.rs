@@ -476,6 +476,15 @@ pub struct G2p {
     am: OnceLock<am::Gem>,
 }
 
+/// `‘` between two letters becomes `'` (it would otherwise split the word).
+fn mid_word_quote(text: &str) -> String {
+    let cs: Vec<char> = text.chars().collect();
+    cs.iter()
+        .enumerate()
+        .map(|(i, &c)| if c == '\u{2018}' && i > 0 && cs[i - 1].is_alphabetic() && cs.get(i + 1).map_or(false, |d| d.is_alphabetic()) { '\'' } else { c })
+        .collect()
+}
+
 impl G2p {
     /// `data_dir` holds optional lexicon/model files (`en.lex`, `en.g2p`, `de.lex`, ...).
     /// Without it, each language falls back to its built-in resources and rules.
@@ -765,6 +774,17 @@ impl G2p {
             _ => None,
         };
         let text = pre.as_deref().unwrap_or(text);
+        // second stage: apostrophe and hyphen variants that the tokenizer does not know
+        let pre2: Option<String> = match lang {
+            // a left single quote between letters is the apostrophe of sa'a / ng'ombe
+            Lang::Sw | Lang::Ha | Lang::Om => Some(mid_word_quote(text)),
+            // the article 'n may be written ŉ, ʼn or ‘n
+            Lang::Af => Some(text.replace('\u{0149}', "'n").replace("\u{02BC}n", "'n").replace("\u{2018}n", "'n")),
+            // U+2010 is a hyphen
+            Lang::Tl => Some(text.replace('\u{2010}', "-")),
+            _ => None,
+        };
+        let text = pre2.as_deref().unwrap_or(text);
         // native digits of the Brahmic scripts are read as the ASCII digits
         let digits;
         let text = if lang.is_indic() && text.chars().any(|c| native_digit(c).is_some()) {
