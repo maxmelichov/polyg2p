@@ -57,6 +57,31 @@ pub fn cardinal(n: u128) -> Vec<String> {
     out
 }
 
+/// A one-word multiplier below 100 fused with ஆயிரம் (the final உ drops: இரண்டு -> இரண்டாயிரம்; 3, 4, 5 are
+/// irregular: மூவாயிரம், நாலாயிரம், ஐயாயிரம்).
+fn thousand_sandhi(q: u128, alone: bool) -> Option<String> {
+    let mut one = Vec::new();
+    if !(2..100).contains(&q) {
+        return None;
+    }
+    words(q, &mut one);
+    if one.len() != 1 {
+        return None;
+    }
+    let tail = if alone { "யிரம்" } else { "யிரத்து" };
+    let head = match q {
+        3 => "மூவா".to_string(),
+        4 => "நாலா".to_string(),
+        5 => "ஐயா".to_string(),
+        _ => {
+            let w = &one[0];
+            let base = w.strip_suffix('ு')?;
+            format!("{base}\u{0BBE}")
+        }
+    };
+    Some(format!("{head}{tail}"))
+}
+
 fn words(n: u128, out: &mut Vec<String>) {
     if n == 0 {
         out.push(ONES[0].to_string());
@@ -66,12 +91,18 @@ fn words(n: u128, out: &mut Vec<String>) {
     for (v, alone, stem) in [(10_000_000u128, "கோடி", "கோடியே"), (100_000, "லட்சம்", "லட்சத்து"), (1_000, "ஆயிரம்", "ஆயிரத்து")] {
         if n >= v {
             let (q, r) = (n / v, n % v);
-            if q == 1 && v != 1_000 {
-                out.push("ஒரு".to_string());
-            } else if q > 1 {
-                words(q, out);
+            // sandhi: இரண்டு + ஆயிரம் = இரண்டாயிரம், பத்து + ஆயிரம் = பத்தாயிரம்
+            let fused = if v == 1_000 { thousand_sandhi(q, r == 0) } else { None };
+            if let Some(w) = fused {
+                out.push(w);
+            } else {
+                if q == 1 && v != 1_000 {
+                    out.push("ஒரு".to_string());
+                } else if q > 1 {
+                    words(q, out);
+                }
+                out.push((if r == 0 { alone } else { stem }).to_string());
             }
-            out.push((if r == 0 { alone } else { stem }).to_string());
             if r > 0 {
                 words(r, out);
             }
