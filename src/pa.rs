@@ -1,9 +1,10 @@
 //! Punjabi (Gurmukhi) grapheme-to-phoneme rules in espeak-ng notation, rules only.
 //!
 //! Built on the Brahmic decoder (`indic.rs`). The Punjabi rules:
-//! * tones are not written (the model vocabulary has no tone letters); their segmental trace is: the
-//!   voiced aspirates `ਘ ਝ ਢ ਧ ਭ` are voiceless unaspirated word-initially (`ਭਾਦੋਂ pˈaːdõː`) and plain voiced
-//!   elsewhere (`ਸੋਧਣਾ`), and a medial `ਹ` is silent (the gold carries a tone mark there);
+//! * tones are written as Chao letters right after the tone-bearing vowel: the voiced aspirates
+//!   `ਘ ਝ ਢ ਧ ਭ` are voiceless unaspirated word-initially with a low tone `˩` on the next vowel
+//!   (`ਘਾਤ kaː˩t`), plain voiced elsewhere with a high tone `˥` on the vowel before (`ਸੋਧਣਾ soː˥dɳaː`),
+//!   and a medial or final `ਹ` is silent with a high tone on the vowel before (`ਇਹ ɪ˥`);
 //! * `ੱ` (addak) lengthens the next consonant (`ਉੱਡਣਾ ʊɖːɳaː`); `ੰ` and `ਂ` are the homorganic nasal before a
 //!   stop and a nasalised vowel elsewhere; `ਁ` nasalises;
 //! * schwa: word-final dropped (kept after a conjunct, which Gurmukhi hardly writes), medial dropped left
