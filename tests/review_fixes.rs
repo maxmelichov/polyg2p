@@ -1,4 +1,4 @@
-//! Regression tests for the review findings fixed on feat/newlangs-fx.
+//! Regression tests for review findings in the new language modules.
 use polyg2p::{G2p, Lang};
 
 fn p(l: &str, t: &str) -> String {
@@ -62,5 +62,5 @@ fn luxembourgish_sechs_merci() {
 #[test]
 fn indic_joiners_only_inside_indic_words() {
     // a ZWJ between letters of a Latin word must not join them in a non-Indic language
-    assert_eq!(p("de", "a\u{200d}b"), G2p::new(None).phonemize("a b", Lang::De).replace(' ', " "));
+    assert_eq!(p("de", "a\u{200d}b"), G2p::new(None).phonemize("a b", Lang::De));
 }
