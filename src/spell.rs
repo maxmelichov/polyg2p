@@ -1,7 +1,7 @@
 //! Letter-name spelling for acronyms (es, it, de; English has its own in en.rs).
 
 use crate::Lang;
-use crate::{fr, pt, pl, uk, tr, nl, cs, el, ro, hu, fi, sv, id, ca, ar, am, bg, da, et, hr, lt, lv, sk, sl, ti, ko};
+use crate::{fr, pt, pl, uk, tr, nl, cs, el, ro, hu, fi, sv, id, ca, ar, am, bg, da, et, hr, lt, lv, sk, sl, ti, ko, vi};
 
 fn names(lang: Lang) -> Option<&'static [&'static str; 26]> {
     const ES: [&str; 26] = [
@@ -47,6 +47,7 @@ fn names(lang: Lang) -> Option<&'static [&'static str; 26]> {
         Lang::Sk => sk::LETTERS,
         Lang::Sl => sl::LETTERS,
         Lang::Ti => ti::LETTERS,
+        Lang::Vi => vi::LETTERS,
         Lang::Ko => ko::LETTERS,
     }
 }

@@ -26,6 +26,7 @@ pub mod pt;
 pub mod pl;
 pub mod uk;
 pub mod tr;
+pub mod vi;
 pub mod ko;
 pub mod nl;
 pub mod cs;
@@ -93,6 +94,7 @@ pub enum Lang {
     Sl,
     /// Tigrinya (Ge'ez script)
     Ti,
+    Vi,
     Ko,
     /// Latin American Spanish (espeak's es-419): seseo, yeísmo
     EsLa,
@@ -158,6 +160,7 @@ impl Lang {
             "sl" | "slv" => Some(Lang::Sl),
             "ti" | "tir" | "ti-er" | "ti_er" | "ti-et" | "ti_et" => Some(Lang::Ti),
             "ko" | "kor" => Some(Lang::Ko),
+            "vi" | "vie" => Some(Lang::Vi),
             _ => None,
         }
     }
@@ -231,6 +234,7 @@ impl Lang {
             Lang::Sk => "sk",
             Lang::Sl => "sl",
             Lang::Ti => "ti",
+            Lang::Vi => "vi",
             Lang::Ko => "ko",
         }
     }
@@ -265,6 +269,7 @@ impl Lang {
             Lang::Sk => sk::IMPLEMENTED,
             Lang::Sl => sl::IMPLEMENTED,
             Lang::Ti => ti::IMPLEMENTED,
+            Lang::Vi => vi::IMPLEMENTED,
             Lang::Ko => ko::IMPLEMENTED,
         }
     }
@@ -512,6 +517,7 @@ impl G2p {
             Lang::Sk => sk::join(&mut outs),
             Lang::Sl => sl::join(&mut outs),
             Lang::Ti => ti::join(&mut outs),
+            Lang::Vi => vi::join(&mut outs),
             Lang::Ko => ko::join(&mut outs),
         }
         outs
@@ -807,6 +813,7 @@ impl G2p {
             Lang::Sk => sk::word(&lw),
             Lang::Sl => sl::word(&lw),
             Lang::Ti => ti::word(&lw),
+            Lang::Vi => vi::word(&lw),
             Lang::Ko => ko::word(&lw),
         };
         outs.push(Out { ph, punct: String::new(), pause_after: false, src: lw, cap: w.chars().next().is_some_and(char::is_uppercase) });
