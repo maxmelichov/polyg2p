@@ -257,8 +257,13 @@ fn modifier(q: u128, concord: &[&str; 10], prefix: &str, out: &mut Vec<String>) 
         }
     } else {
         let (h, r) = (q / 100, q % 100);
-        out.push(format!("{prefix}ngamakhulu"));
-        out.push(C6[h as usize].into());
+        if h == 1 {
+            // one hundred is the singular noun: `izinkulungwane eziyikhulu`, not `ezingamakhulu linye`
+            out.push(format!("{prefix}yikhulu"));
+        } else {
+            out.push(format!("{prefix}ngamakhulu"));
+            out.push(C6[h as usize].into());
+        }
         if r > 0 {
             zu_below_100(r, true, out);
         }

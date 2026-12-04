@@ -296,8 +296,12 @@ fn modifier(q: u128, out: &mut Vec<String>) {
             out.push(format!("ezi{}", AFTER_NA[(q % 10) as usize]));
         }
     } else {
-        out.push("ezingamakhulu".into());
-        out.push(C6[(q / 100) as usize].into());
+        if q / 100 == 1 {
+            out.push("ezilikhulu".into());
+        } else {
+            out.push("ezingamakhulu".into());
+            out.push(C6[(q / 100) as usize].into());
+        }
         if q % 100 > 0 {
             tens_units(q % 100, Some("ezi"), out);
         }
@@ -361,8 +365,12 @@ fn modifier_c6(q: u128, out: &mut Vec<String>) {
             out.push(format!("a{}", AFTER_NA[(q % 10) as usize]));
         }
     } else {
-        out.push("angamakhulu".into());
-        out.push(C6[(q / 100) as usize].into());
+        if q / 100 == 1 {
+            out.push("alikhulu".into());
+        } else {
+            out.push("angamakhulu".into());
+            out.push(C6[(q / 100) as usize].into());
+        }
         if q % 100 > 0 {
             tens_units(q % 100, Some("a"), out);
         }
