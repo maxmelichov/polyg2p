@@ -8,7 +8,7 @@
 //!   stop and a nasalised vowel elsewhere; `ਁ` nasalises;
 //! * schwa: word-final dropped (kept after a conjunct, which Gurmukhi hardly writes), medial dropped left
 //!   to right in VC_CV (`ਖੁਸਰਾ`, `ਸਵਰਨ`), never in the first syllable and never straight after a dropped one;
-//! * nukta letters `ਸ਼ ਖ਼ ਗ਼ ਜ਼ ਫ਼ ਲ਼ ੜ` are `ʃ x ɣ z f ɭ ɽ`. Stress on the first syllable.
+//! * nukta letters `ਸ਼ ਕ਼ ਖ਼ ਗ਼ ਜ਼ ਫ਼ ਲ਼ ੜ` are `ʃ q x ɣ z f ɭ ɽ`. Stress on the first syllable.
 
 use crate::hi::{nasal_of, place};
 use crate::indic::{self, U};
@@ -33,6 +33,7 @@ pub fn symbol(_c: char) -> Option<&'static str> {
 fn cons(off: u32, nukta: bool, initial: bool) -> &'static str {
     if nukta {
         match off {
+            0x15 => return "q", // ਕ਼ (ਕ਼ਿਸਮ qɪsəm)
             0x16 => return "x",
             0x17 => return "ɣ",
             0x1C => return "z",
@@ -226,6 +227,7 @@ mod tests {
     #[test]
     fn rules() {
         for (w, e) in [
+            ("ਕ਼ਿਸਮ", "qˈɪsəm"),
             ("ਪਰ", "pˈəɾ"),
             ("ਸਚ", "sˈəʧ"),
             ("ਅੱਖ", "ˈəkʰː"),
