@@ -128,6 +128,7 @@ adds the optional CC BY-SA lexicons described under [Licensing](#licensing).
 | Nepali | `ne` | rules: Devanagari, final-schwa rule ([results](docs/results/ne.md)) | 71.6% (narrow gold, uniform) | | 44.0% |
 | Bengali | `bn` | rules: inherent-vowel harmony, final / second-syllable deletion ([results](docs/results/bn.md)) | **81.1%** (64.8% on all gold words) | | 68.9% (48.7%) |
 | Punjabi | `pa` | rules: Gurmukhi, tone-trace devoicing, addak, nasals ([results](docs/results/pa.md)) | **82.4%** (tone letters not scored) | | 32.1% |
+| Gujarati | `gu` | rules: Gujarati script, schwa deletion, flap ડ ([results](docs/results/gu.md)) | **83.7%** (all gold words, uniform) | | 64.6% |
 
 ¹ Built from Wiktionary, so scoring on Wiktionary is optimistic. On a
 held-out 10% split the Dutch lexicon adds 1.8 points and the Swedish one 3.0.

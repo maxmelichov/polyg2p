@@ -1,15 +1,21 @@
-//! Gu grapheme-to-phoneme: scaffold stub (`IMPLEMENTED = false`), see `docs/adding-a-language.md`.
-//! The engine lands in a later change; until then the language is listed but not served.
+//! Gujarati grapheme-to-phoneme rules in espeak-ng notation, rules only.
+//!
+//! Built on the Brahmic decoder (`indic.rs`) and the segment / stress code of `hi.rs`. Gujarati's own:
+//! * inherent vowel `ə`, `આ` is `a`, `ે` / `ો` are `eː oː` (`ɛ ɔ` for `ઍ ઑ ૅ ૉ`), `ઐ ઔ` are `əi əu`, `ઋ` `ɾu`;
+//! * `ું` is `ũ` (the usual neuter ending); `ં` is the homorganic nasal before a stop, a nasalised vowel
+//!   elsewhere (`ગોમાંસ`);
+//! * schwa: the final one is dropped (after a conjunct too, as the gold has it), a medial one goes in VC_CV, processed
+//!   left to right, never in the first syllable and never straight after a dropped one (`કરડવું kəɾɖʋũ`);
+//! * `ક્ષ` is `kʂ`, `જ્ઞ` is `ɡn`, `ળ` is `ɭ`; `ડ` is the flap `ɽ` except word-initially, doubled or after a nasal;
+//!   `ં` before a palatal is `ɲ`; a geminate aspirate loses the aspiration on its first half.
 
+use crate::hi::{nasal_of, place, stress, Seg, K};
+use crate::indic::{self, U};
 use crate::Out;
 
-pub const IMPLEMENTED: bool = false;
+pub const IMPLEMENTED: bool = true;
 pub const DECIMAL: &str = "";
 pub const LETTERS: Option<&[&str; 26]> = None;
-
-pub fn word(_lw: &str) -> String {
-    String::new()
-}
 
 pub fn join(_outs: &mut [Out]) {}
 
@@ -20,4 +26,163 @@ pub fn cardinal(n: u128) -> Vec<String> {
 
 pub fn symbol(_c: char) -> Option<&'static str> {
     None
+}
+
+fn cons(off: u32, nukta: bool) -> &'static str {
+    if nukta {
+        match off {
+            0x15 => return "q",
+            0x16 => return "x",
+            0x17 => return "ɣ",
+            0x1C => return "z",
+            0x21 => return "ɽ",
+            0x22 => return "ɽʰ",
+            0x2B => return "f",
+            _ => {}
+        }
+    }
+    match off {
+        0x15 => "k", 0x16 => "kʰ", 0x17 => "ɡ", 0x18 => "ɡʰ", 0x19 => "ŋ",
+        0x1A => "c", 0x1B => "cʰ", 0x1C => "ɟ", 0x1D => "ɟʰ", 0x1E => "ɲ",
+        0x1F => "ʈ", 0x20 => "ʈʰ", 0x21 => "ɖ", 0x22 => "ɖʰ", 0x23 => "ɳ",
+        0x24 => "t", 0x25 => "tʰ", 0x26 => "d", 0x27 => "dʰ", 0x28 | 0x29 => "n",
+        0x2A => "p", 0x2B => "pʰ", 0x2C => "b", 0x2D => "bʰ", 0x2E => "m",
+        0x2F => "j", 0x30 | 0x31 => "ɾ", 0x32 => "l", 0x33 | 0x34 => "ɭ", 0x35 => "ʋ",
+        0x36 => "ʃ", 0x37 => "ʂ", 0x38 => "s", 0x39 => "h",
+        _ => "",
+    }
+}
+
+fn vowel(v: u32) -> &'static str {
+    match indic::vowel_letter(v) {
+        0x05 => "ə", 0x06 => "a", 0x07 | 0x08 => "i", 0x09 | 0x0A => "u", 0x0B | 0x60 => "ɾu",
+        0x0D | 0x11 | 0x45 | 0x49 => "ɔ", 0x0E | 0x46 => "ɛ", 0x0F | 0x47 => "eː", 0x10 | 0x48 => "əi",
+        0x12 | 0x13 | 0x4A | 0x4B => "oː", 0x14 => "əu",
+        _ => "",
+    }
+}
+
+pub fn word(lw: &str) -> String {
+    let mut u = indic::decode(lw, indic::GUJR);
+    u.retain(|x| !matches!(x, U::Other(_)));
+    if !u.iter().any(|x| matches!(x, U::C { .. } | U::V(_))) {
+        return String::new();
+    }
+    let n = u.len();
+    let mut keep = vec![true; n];
+    let nuc = |u: &Vec<U>, keep: &Vec<bool>, j: usize| matches!(u[j], U::V(_)) || (u[j] == U::Inh && keep[j]);
+    if n >= 2 && u[n - 1] == U::Inh && (0..n - 1).any(|j| nuc(&u, &keep, j)) {
+        let i = n - 1;
+        // dropped after a conjunct too (અંક əŋk, અત્યંત ətjənt, અંતરિક્ષ əntrikʂ): measured on the gold
+        if matches!(u[i - 1], U::C { .. }) {
+            keep[i] = false;
+        }
+    }
+    for i in 1..n {
+        if u[i] != U::Inh || !keep[i] || i == n - 1 || !matches!(u[i - 1], U::C { .. }) {
+            continue;
+        }
+        if !(0..i).any(|j| nuc(&u, &keep, j) ) {
+            continue;
+        }
+        if i >= 2 && u[i - 2] == U::Inh && !keep[i - 2] {
+            continue;
+        }
+        if matches!(u.get(i + 1), Some(U::C { .. })) && matches!(u.get(i + 2), Some(U::V(_)) | Some(U::Inh)) {
+            if u[i + 2] == U::Inh && !keep[i + 2] {
+                continue;
+            }
+            keep[i] = false;
+        }
+    }
+    let mut segs: Vec<Seg> = Vec::new();
+    for i in 0..n {
+        match &u[i] {
+            U::C { off, nukta } => {
+                let mut ph = cons(*off, *nukta).to_string();
+                // ડ is the flap ɽ except word-initially, doubled or after a nasal (ઝાડુ d͡ʒaɽu, દાંડી ɖ)
+                if *off == 0x21 && !*nukta && !segs.is_empty() && !matches!(u[i - 1], U::Anu | U::Vir) && !segs.last().is_some_and(|s| s.k == K::C) {
+                    ph = "ɽ".into();
+                }
+                // geminate: the first half is never aspirated (અઠ્ઠાવન əʈʈʰaʋən)
+                if i + 2 < n && u[i + 1] == U::Vir {
+                    if let U::C { off: o2, .. } = u[i + 2] {
+                        if *off == o2 || (*off + 1 == o2 && matches!(*off, 0x15 | 0x17 | 0x1F | 0x21 | 0x24 | 0x26 | 0x2A | 0x2C)) {
+                            ph = ph.trim_end_matches('ʰ').to_string();
+                        }
+                        if *off == 0x1A && o2 == 0x1B {
+                            ph = "t".into();
+                        }
+                    }
+                }
+                // ક્ષ kʂ, જ્ઞ ɡn
+                if i + 2 < n && u[i + 1] == U::Vir {
+                    if let U::C { off: o2, .. } = u[i + 2] {
+                        if *off == 0x1C && o2 == 0x1E {
+                            ph = "ɡ".into();
+                        }
+                    }
+                }
+                if *off == 0x1E && i >= 2 && u[i - 1] == U::Vir && matches!(u[i - 2], U::C { off: 0x1C, .. }) {
+                    ph = "n".into();
+                }
+                segs.push(Seg { ph, k: K::C, schwa: false, long: false, off: *off });
+            }
+            U::Inh => {
+                if keep[i] {
+                    segs.push(Seg { ph: "ə".into(), k: K::V, schwa: true, long: false, off: 0 });
+                }
+            }
+            U::V(v) => {
+                let ph = vowel(*v);
+                segs.push(Seg { ph: ph.to_string(), k: K::V, schwa: ph == "ə", long: ph.ends_with('ː'), off: 0 });
+            }
+            U::Anu | U::Cand => {
+                let nx = u[i + 1..].iter().find(|x| !matches!(x, U::Inh));
+                let pl = match nx {
+                    Some(U::C { off: 0x1A..=0x1E, .. }) if u[i] == U::Anu => 2, // palatal ɲ (અંજીર əɲɟir)
+                    Some(U::C { off, .. }) if u[i] == U::Anu && !matches!(*off, 0x36..=0x39 | 0x35 | 0x2F | 0x30 | 0x32 | 0x33 | 0x28) => place(*off),
+                    _ => 0,
+                };
+                if pl > 0 {
+                    segs.push(Seg { ph: nasal_of(pl).into(), k: K::C, schwa: false, long: false, off: 0 });
+                } else if let Some(last) = segs.last_mut() {
+                    if last.k == K::V {
+                        last.ph = format!("{}\u{0303}", last.ph);
+                    }
+                }
+            }
+            U::Vis => segs.push(Seg { ph: "h".into(), k: K::C, schwa: false, long: false, off: 0 }),
+            U::Vir | U::Other(_) => {}
+        }
+    }
+    // a word-final े is ə after a consonant cluster-free stem is lexical; not guessed
+    stress(&mut segs);
+    segs.iter().map(|s| s.ph.as_str()).collect()
+}
+
+#[cfg(test)]
+mod tests {
+    use crate::{G2p, Lang};
+
+    fn p(t: &str) -> String {
+        G2p::new(None).phonemize(t, Lang::Gu)
+    }
+
+    #[test]
+    fn rules() {
+        for (w, e) in [
+            ("અનલ", "ˈʌnəl"),
+            ("કરડવું", "ˈkʌɾɖəʋũ"),
+            ("ઝાડુ", "ˈɟʰaɽu"),
+            ("દાંડી", "ˈdaɳɖi"),
+            ("ગોમાંસ", "ɡoːˈmãs"),
+            ("અંજીર", "ˈʌɲɟiɾ"),
+            ("ખાધું", "ˈkʰadʰũ"),
+            ("અઠ્ઠાવન", "ˈʌʈʈʰaʋən"),
+            ("જ્ઞાન", "ˈɡnan"),
+        ] {
+            assert_eq!(p(w), e, "{w}");
+        }
+    }
 }
