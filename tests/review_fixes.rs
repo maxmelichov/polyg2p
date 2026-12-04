@@ -64,3 +64,22 @@ fn indic_joiners_only_inside_indic_words() {
     // a ZWJ between letters of a Latin word must not join them in a non-Indic language
     assert_eq!(p("de", "a\u{200d}b"), G2p::new(None).phonemize("a b", Lang::De));
 }
+
+#[test]
+fn comma_grouped_numbers_in_new_languages() {
+    for (l, grouped, plain) in [
+        ("hi", "₹1,50,000", "₹150000"),
+        ("hi", "12,34,567", "1234567"),
+        ("bn", "12,34,567", "1234567"),
+        ("ko", "10,000원", "10000원"),
+        ("sw", "5,000", "5000"),
+        ("tl", "5,000", "5000"),
+        ("ms", "1,234", "1234"),
+        ("zu", "5,000", "5000"),
+    ] {
+        assert_eq!(p(l, grouped), p(l, plain), "{l} {grouped}");
+    }
+    // 1,234.56: thousands separator, then the fraction digit by digit
+    assert_eq!(p("hi", "1,234.56"), p("hi", "1234.56"));
+    assert!(p("hi", "1,234.56").ends_with(&format!("{} {}", p("hi", "5"), p("hi", "6"))));
+}

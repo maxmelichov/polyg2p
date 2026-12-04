@@ -6,21 +6,52 @@
 use crate::Lang;
 use crate::{fr, pt, pl, uk, tr, nl, cs, el, ro, hu, fi, sv, id, ca, ar, am, bg, da, et, hr, lt, lv, sk, sl, ti, sw, ha, zu, xh, af, rw, sn, om, hi, mr, ne, bn, pa, gu, ta, te, kn, ml, si, ko, vi, ka, hy, kk, uz, az, sq, tl, ms, eo, la, mn, be, lb};
 
+/// Languages that write `,` for thousands and `.` for decimals (the rest of the table is `.` / `,`).
+fn comma_thousands(lang: Lang) -> bool {
+    matches!(
+        lang,
+        Lang::En | Lang::Ar | Lang::Am | Lang::Sw | Lang::Ha | Lang::Zu | Lang::Xh | Lang::Rw | Lang::Sn | Lang::Om
+            | Lang::Hi | Lang::Mr | Lang::Ne | Lang::Bn | Lang::Pa | Lang::Gu | Lang::Ta | Lang::Te | Lang::Kn | Lang::Ml
+            | Lang::Si | Lang::Ko | Lang::Tl | Lang::Ms | Lang::Mn
+    )
+}
+
+/// Indic languages also group as 12,34,567 (lakh / crore).
+fn indian_grouping(lang: Lang) -> bool {
+    matches!(
+        lang,
+        Lang::Hi | Lang::Mr | Lang::Ne | Lang::Bn | Lang::Pa | Lang::Gu | Lang::Ta | Lang::Te | Lang::Kn | Lang::Ml | Lang::Si
+    )
+}
+
+/// Languages added after the original set: they read a decimal fraction digit by digit.
+fn digitwise_fraction(lang: Lang) -> bool {
+    matches!(
+        lang,
+        Lang::Sw | Lang::Ha | Lang::Zu | Lang::Xh | Lang::Af | Lang::Rw | Lang::Sn | Lang::Om | Lang::Hi | Lang::Mr | Lang::Ne
+            | Lang::Bn | Lang::Pa | Lang::Gu | Lang::Ta | Lang::Te | Lang::Kn | Lang::Ml | Lang::Si | Lang::Lb | Lang::Be
+            | Lang::Mn | Lang::La | Lang::Eo | Lang::Ms | Lang::Tl | Lang::Sq | Lang::Az | Lang::Uz | Lang::Kk | Lang::Hy
+            | Lang::Ka | Lang::Vi | Lang::Ko
+    )
+}
+
 /// Parse a digit string with separators into (integer part, fractional digits).
 /// en uses `,` for thousands and `.` for decimals; es/it/de the reverse. A single
 /// separator followed by exactly three digits is read as a thousands separator.
 fn parse(s: &str, lang: Lang) -> Option<(u128, Option<String>)> {
-    let (thou, dec) = match lang {
-        Lang::En | Lang::Ar | Lang::Am => (',', '.'),
-        _ => ('.', ','),
-    };
+    let (thou, dec) = if comma_thousands(lang) { (',', '.') } else { ('.', ',') };
     let mut int_part = String::new();
     let mut frac: Option<String> = None;
     let groups: Vec<&str> = s.split(|c| c == thou || c == '\u{202F}' || c == '\u{00A0}' || c == '\'').collect();
-    let thousands_ok = groups.len() > 1 && groups[1..].iter().all(|g| {
-        let g = g.split(dec).next().unwrap_or("");
-        g.len() == 3
-    });
+    let glen = |g: &str| g.split(dec).next().unwrap_or("").len();
+    let western = groups.len() > 1 && groups[1..].iter().all(|g| glen(g) == 3);
+    // Indian grouping: 1,00,000 / 12,34,567 (twos, then a final three)
+    let indian = indian_grouping(lang)
+        && groups.len() > 2
+        && groups[0].len() <= 2
+        && groups[1..groups.len() - 1].iter().all(|g| g.len() == 2)
+        && glen(groups[groups.len() - 1]) == 3;
+    let thousands_ok = western || indian;
     if groups.len() > 1 && !thousands_ok {
         // e.g. "3.5" in German text is a decimal written English-style
         let (a, b) = s.split_once(thou)?;
@@ -268,7 +299,7 @@ fn expand_plain(tok: &str, lang: Lang, _prev: &str, next: &str, out: &mut Vec<St
         }
         .to_string());
         // English and Amharic read the fraction digit by digit
-        if f.len() <= 2 && !f.starts_with('0') && !matches!(lang, Lang::En | Lang::Am) {
+        if f.len() <= 2 && !f.starts_with('0') && !matches!(lang, Lang::En | Lang::Am) && !digitwise_fraction(lang) {
             out.extend(cardinal(f.parse().unwrap_or(0), lang));
         } else {
             for d in f.chars() {
