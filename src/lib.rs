@@ -26,6 +26,7 @@ pub mod pt;
 pub mod pl;
 pub mod uk;
 pub mod tr;
+pub mod ka;
 pub mod vi;
 pub mod ko;
 pub mod nl;
@@ -94,6 +95,7 @@ pub enum Lang {
     Sl,
     /// Tigrinya (Ge'ez script)
     Ti,
+    Ka,
     Vi,
     Ko,
     /// Latin American Spanish (espeak's es-419): seseo, yeísmo
@@ -161,6 +163,7 @@ impl Lang {
             "ti" | "tir" | "ti-er" | "ti_er" | "ti-et" | "ti_et" => Some(Lang::Ti),
             "ko" | "kor" => Some(Lang::Ko),
             "vi" | "vie" => Some(Lang::Vi),
+            "ka" | "kat" => Some(Lang::Ka),
             _ => None,
         }
     }
@@ -234,6 +237,7 @@ impl Lang {
             Lang::Sk => "sk",
             Lang::Sl => "sl",
             Lang::Ti => "ti",
+            Lang::Ka => "ka",
             Lang::Vi => "vi",
             Lang::Ko => "ko",
         }
@@ -269,6 +273,7 @@ impl Lang {
             Lang::Sk => sk::IMPLEMENTED,
             Lang::Sl => sl::IMPLEMENTED,
             Lang::Ti => ti::IMPLEMENTED,
+            Lang::Ka => ka::IMPLEMENTED,
             Lang::Vi => vi::IMPLEMENTED,
             Lang::Ko => ko::IMPLEMENTED,
         }
@@ -517,6 +522,7 @@ impl G2p {
             Lang::Sk => sk::join(&mut outs),
             Lang::Sl => sl::join(&mut outs),
             Lang::Ti => ti::join(&mut outs),
+            Lang::Ka => ka::join(&mut outs),
             Lang::Vi => vi::join(&mut outs),
             Lang::Ko => ko::join(&mut outs),
         }
@@ -813,6 +819,7 @@ impl G2p {
             Lang::Sk => sk::word(&lw),
             Lang::Sl => sl::word(&lw),
             Lang::Ti => ti::word(&lw),
+            Lang::Ka => ka::word(&lw),
             Lang::Vi => vi::word(&lw),
             Lang::Ko => ko::word(&lw),
         };

@@ -4,7 +4,7 @@
 //! (`ein+und+zwanzig`) so the German module can stress them as one compound.
 
 use crate::Lang;
-use crate::{fr, pt, pl, uk, tr, nl, cs, el, ro, hu, fi, sv, id, ca, ar, am, bg, da, et, hr, lt, lv, sk, sl, ti, ko, vi};
+use crate::{fr, pt, pl, uk, tr, nl, cs, el, ro, hu, fi, sv, id, ca, ar, am, bg, da, et, hr, lt, lv, sk, sl, ti, ko, vi, ka};
 
 /// Parse a digit string with separators into (integer part, fractional digits).
 /// en uses `,` for thousands and `.` for decimals; es/it/de the reverse. A single
@@ -231,6 +231,7 @@ fn expand_plain(tok: &str, lang: Lang, _prev: &str, next: &str, out: &mut Vec<St
             Lang::Sk => sk::DECIMAL,
             Lang::Sl => sl::DECIMAL,
             Lang::Ti => ti::DECIMAL,
+            Lang::Ka => ka::DECIMAL,
             Lang::Vi => vi::DECIMAL,
             Lang::Ko => ko::DECIMAL,
         }
@@ -311,6 +312,7 @@ pub fn symbol(c: char, lang: Lang) -> Option<&'static str> {
         (Lang::Sk, _) => return sk::symbol(c),
         (Lang::Sl, _) => return sl::symbol(c),
         (Lang::Ti, _) => return ti::symbol(c),
+        (Lang::Ka, _) => return ka::symbol(c),
         (Lang::Vi, _) => return vi::symbol(c),
         (Lang::Ko, _) => return ko::symbol(c),
         _ => return None,
@@ -399,6 +401,7 @@ pub fn cardinal(n: u128, lang: Lang) -> Vec<String> {
         Lang::Sk => sk::cardinal(n),
         Lang::Sl => sl::cardinal(n),
         Lang::Ti => ti::cardinal(n),
+        Lang::Ka => ka::cardinal(n),
         Lang::Vi => vi::cardinal(n),
         Lang::Ko => ko::cardinal(n),
     }
