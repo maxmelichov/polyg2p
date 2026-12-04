@@ -199,3 +199,9 @@ fn native_digits_read_as_ascii_digits() {
         assert_eq!(p(l, native), p(l, "2024"), "{l}");
     }
 }
+
+#[test]
+fn kinyarwanda_uses_dot_thousands_comma_decimal() {
+    assert_eq!(p("rw", "1.500"), p("rw", "1500"));
+    assert_ne!(p("rw", "1,5"), p("rw", "15"));
+}

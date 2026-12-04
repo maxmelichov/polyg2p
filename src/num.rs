@@ -10,7 +10,7 @@ use crate::{fr, pt, pl, uk, tr, nl, cs, el, ro, hu, fi, sv, id, ca, ar, am, bg, 
 fn comma_thousands(lang: Lang) -> bool {
     matches!(
         lang,
-        Lang::En | Lang::Ar | Lang::Am | Lang::Sw | Lang::Ha | Lang::Zu | Lang::Xh | Lang::Rw | Lang::Sn | Lang::Om
+        Lang::En | Lang::Ar | Lang::Am | Lang::Sw | Lang::Ha | Lang::Zu | Lang::Xh | Lang::Sn | Lang::Om
             | Lang::Hi | Lang::Mr | Lang::Ne | Lang::Bn | Lang::Pa | Lang::Gu | Lang::Ta | Lang::Te | Lang::Kn | Lang::Ml
             | Lang::Si | Lang::Ko | Lang::Tl | Lang::Ms | Lang::Mn
     )
@@ -455,7 +455,7 @@ pub fn cardinal(n: u128, lang: Lang) -> Vec<String> {
         Lang::Fr => 1_000_000_000_000_000_000_000_000,
         Lang::Tr | Lang::Ro => 1_000_000_000_000_000_000_000,
         Lang::Id | Lang::Sw | Lang::Ha | Lang::Af => 1_000_000_000_000_000_000,
-        Lang::Zu | Lang::Xh | Lang::Rw | Lang::Sn | Lang::Om => 1_000_000_000,
+        Lang::Zu | Lang::Xh | Lang::Sn | Lang::Om => 1_000_000_000,
         Lang::Sk | Lang::Et | Lang::Lv | Lang::Sl => 1_000_000_000_000,
         Lang::Uk => 1_000_000_000_000_000,
         _ => u128::MAX,
