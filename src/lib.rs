@@ -48,6 +48,18 @@ pub mod lt;
 pub mod lv;
 pub mod sk;
 pub mod sl;
+pub mod indic;
+pub mod hi;
+pub mod mr;
+pub mod ne;
+pub mod bn;
+pub mod pa;
+pub mod gu;
+pub mod ta;
+pub mod te;
+pub mod kn;
+pub mod ml;
+pub mod si;
 
 
 use std::path::{Path, PathBuf};
@@ -92,6 +104,17 @@ pub enum Lang {
     Sl,
     /// Tigrinya (Ge'ez script)
     Ti,
+    Hi,
+    Mr,
+    Ne,
+    Bn,
+    Pa,
+    Gu,
+    Ta,
+    Te,
+    Kn,
+    Ml,
+    Si,
     /// Latin American Spanish (espeak's es-419): seseo, yeísmo
     EsLa,
     /// English accents: the American engine plus `en_accent` (Southern British,
@@ -155,6 +178,17 @@ impl Lang {
             "sk" | "slk" => Some(Lang::Sk),
             "sl" | "slv" => Some(Lang::Sl),
             "ti" | "tir" | "ti-er" | "ti_er" | "ti-et" | "ti_et" => Some(Lang::Ti),
+            "hi" | "hin" => Some(Lang::Hi),
+            "mr" | "mar" => Some(Lang::Mr),
+            "ne" | "nep" => Some(Lang::Ne),
+            "bn" | "ben" => Some(Lang::Bn),
+            "pa" | "pan" => Some(Lang::Pa),
+            "gu" | "guj" => Some(Lang::Gu),
+            "ta" | "tam" => Some(Lang::Ta),
+            "te" | "tel" => Some(Lang::Te),
+            "kn" | "kan" => Some(Lang::Kn),
+            "ml" | "mal" => Some(Lang::Ml),
+            "si" | "sin" => Some(Lang::Si),
             _ => None,
         }
     }
@@ -186,7 +220,7 @@ impl Lang {
         })
     }
 
-    pub const ALL: &[Lang] = &[Lang::En, Lang::EnGb, Lang::EnAu, Lang::EnNz, Lang::EnIn, Lang::EnSc, Lang::EnIe, Lang::EnCa, Lang::Es, Lang::EsLa, Lang::It, Lang::De, Lang::Ru, Lang::Fr, Lang::Pt, Lang::Pl, Lang::Uk, Lang::Tr, Lang::Nl, Lang::Cs, Lang::El, Lang::Ro, Lang::Hu, Lang::Fi, Lang::Sv, Lang::Id, Lang::Ca, Lang::Ar, Lang::Am, Lang::Bg, Lang::Da, Lang::Et, Lang::Hr, Lang::Lt, Lang::Lv, Lang::Sk, Lang::Sl, Lang::Ti];
+    pub const ALL: &[Lang] = &[Lang::En, Lang::EnGb, Lang::EnAu, Lang::EnNz, Lang::EnIn, Lang::EnSc, Lang::EnIe, Lang::EnCa, Lang::Es, Lang::EsLa, Lang::It, Lang::De, Lang::Ru, Lang::Fr, Lang::Pt, Lang::Pl, Lang::Uk, Lang::Tr, Lang::Nl, Lang::Cs, Lang::El, Lang::Ro, Lang::Hu, Lang::Fi, Lang::Sv, Lang::Id, Lang::Ca, Lang::Ar, Lang::Am, Lang::Bg, Lang::Da, Lang::Et, Lang::Hr, Lang::Lt, Lang::Lv, Lang::Sk, Lang::Sl, Lang::Ti, Lang::Hi, Lang::Mr, Lang::Ne, Lang::Bn, Lang::Pa, Lang::Gu, Lang::Ta, Lang::Te, Lang::Kn, Lang::Ml, Lang::Si];
 
     pub fn code(self) -> &'static str {
         match self {
@@ -228,6 +262,17 @@ impl Lang {
             Lang::Sk => "sk",
             Lang::Sl => "sl",
             Lang::Ti => "ti",
+            Lang::Hi => "hi",
+            Lang::Mr => "mr",
+            Lang::Ne => "ne",
+            Lang::Bn => "bn",
+            Lang::Pa => "pa",
+            Lang::Gu => "gu",
+            Lang::Ta => "ta",
+            Lang::Te => "te",
+            Lang::Kn => "kn",
+            Lang::Ml => "ml",
+            Lang::Si => "si",
         }
     }
 
@@ -261,6 +306,17 @@ impl Lang {
             Lang::Sk => sk::IMPLEMENTED,
             Lang::Sl => sl::IMPLEMENTED,
             Lang::Ti => ti::IMPLEMENTED,
+            Lang::Hi => hi::IMPLEMENTED,
+            Lang::Mr => mr::IMPLEMENTED,
+            Lang::Ne => ne::IMPLEMENTED,
+            Lang::Bn => bn::IMPLEMENTED,
+            Lang::Pa => pa::IMPLEMENTED,
+            Lang::Gu => gu::IMPLEMENTED,
+            Lang::Ta => ta::IMPLEMENTED,
+            Lang::Te => te::IMPLEMENTED,
+            Lang::Kn => kn::IMPLEMENTED,
+            Lang::Ml => ml::IMPLEMENTED,
+            Lang::Si => si::IMPLEMENTED,
         }
     }
 }
@@ -507,6 +563,17 @@ impl G2p {
             Lang::Sk => sk::join(&mut outs),
             Lang::Sl => sl::join(&mut outs),
             Lang::Ti => ti::join(&mut outs),
+            Lang::Hi => hi::join(&mut outs),
+            Lang::Mr => mr::join(&mut outs),
+            Lang::Ne => ne::join(&mut outs),
+            Lang::Bn => bn::join(&mut outs),
+            Lang::Pa => pa::join(&mut outs),
+            Lang::Gu => gu::join(&mut outs),
+            Lang::Ta => ta::join(&mut outs),
+            Lang::Te => te::join(&mut outs),
+            Lang::Kn => kn::join(&mut outs),
+            Lang::Ml => ml::join(&mut outs),
+            Lang::Si => si::join(&mut outs),
         }
         outs
     }
@@ -801,6 +868,17 @@ impl G2p {
             Lang::Sk => sk::word(&lw),
             Lang::Sl => sl::word(&lw),
             Lang::Ti => ti::word(&lw),
+            Lang::Hi => hi::word(&lw),
+            Lang::Mr => mr::word(&lw),
+            Lang::Ne => ne::word(&lw),
+            Lang::Bn => bn::word(&lw),
+            Lang::Pa => pa::word(&lw),
+            Lang::Gu => gu::word(&lw),
+            Lang::Ta => ta::word(&lw),
+            Lang::Te => te::word(&lw),
+            Lang::Kn => kn::word(&lw),
+            Lang::Ml => ml::word(&lw),
+            Lang::Si => si::word(&lw),
         };
         outs.push(Out { ph, punct: String::new(), pause_after: false, src: lw, cap: w.chars().next().is_some_and(char::is_uppercase) });
     }
