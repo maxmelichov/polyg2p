@@ -17,7 +17,7 @@ sides) are folded.
 
 | set | polyg2p word acc | PER |
 |---|---|---|
-| whole gold (874 words, uniform) | 98.5% | 0.3% |
+| whole gold (874 words, uniform) | 98.6% | 0.3% |
 
 **In-sample**: the rules were fitted while reading this gold, the only Xhosa reference used; no held-out set. The misses
 are gold variants (`inja` `indʒa`, `ipalamente` with `d`, `imhemhe`, `utyuthu` with `p`) and `ingxabela` where the gold has `ǃ`

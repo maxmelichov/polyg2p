@@ -121,7 +121,7 @@ adds the optional CC BY-SA lexicons described under [Licensing](#licensing).
 | Finnish | `fi` | rules | 99.5% | | 99.5% |
 | Indonesian | `id` | rules, e/ə stem table | **99.6%** | | 88.4% |
 | Korean | `ko` | rules: Hangul jamo and the standard sound changes ([results](docs/results/ko.md)) | **98.5%** | | 88.2% |
-| Vietnamese (Northern) | `vi` | rules: syllable parse, tones as espeak writes them ([results](docs/results/vi.md)) | **99.3%** | | 74.2% |
+| Vietnamese (Northern) | `vi` | rules: syllable parse, tones as espeak writes them ([results](docs/results/vi.md)) | **99.3%** | | 74.5% |
 | Georgian | `ka` | rules: Mkhedruli letter table, final devoicing ([results](docs/results/ka.md)) | **99.95%** (all gold headwords, uniform; no frequency list) | | 86.9% |
 | Armenian (Eastern) | `hy` | rules: letter table, initial/final schwa, espeak stress ([results](docs/results/hy.md)) | **84.6%** (all gold headwords, uniform; no frequency list) | | 81.4% |
 | Kazakh | `kk` | rules: Cyrillic letter table, espeak stress ([results](docs/results/kk.md)) | 41.6% (1 626 noisy, loan-heavy gold words; weak evidence) | | 35.1% |

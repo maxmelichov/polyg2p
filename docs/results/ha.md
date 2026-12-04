@@ -17,7 +17,7 @@ sides; `ɽ`/`r` and `dʒ`/`ʒ` are folded; geminates are folded to one letter.
 
 | set | polyg2p word acc | PER |
 |---|---|---|
-| whole gold (1 849 words, uniform) | 99.0% | 0.2% |
+| whole gold (1 857 words, uniform) | 99.1% | 0.2% |
 
 Remaining misses are Arabic and English loans the gold respells (`Ahmad` `ʔamad`, `Mustapha` `mustafa`, final `f` -> `p` in
 `kaf`, `tukuf`), `tsintsiya` where the gold has an `n` the spelling does not, and `ts` read as `sʼ` or `tsʼ` (both are in

@@ -17,7 +17,7 @@ dropped) and folds c/k, ɓ/b, ɨ/y, tʰ vs t̪.
 
 | set | polyg2p word acc | PER | espeak word acc | PER |
 |---|---|---|---|---|
-| top 20k frequent words found in the gold (4 207, frequency-weighted) | **99.3%** | 2.1% | 74.2% | 6.8% |
+| top 20k frequent words found in the gold (4 207, frequency-weighted) | **99.3%** | 2.1% | 74.5% | 6.5% |
 | lower-case gold entries, multi-syllable (25 261, uniform) | **97.2%** | 0.8% | 57.0% | 6.6% |
 | every gold entry, with acronyms and names (27 496, uniform) | 96.7% | 1.1% | 55.2% | 7.2% |
 
