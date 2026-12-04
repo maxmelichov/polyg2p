@@ -13,8 +13,8 @@ after a vowel are one symbol).
 
 | set | polyg2p word acc | PER | espeak word acc | PER |
 |---|---|---|---|---|
-| top 20k frequent words found in the gold (853, frequency-weighted) | 99.9% | 0.1% | 99.9% | 0.2% |
-| all gold headwords of the alphabet (39 788, uniform) | 99.8% | 0.0% | 99.8% | 0.0% |
+| top 20k frequent words found in the gold (853, weighted by English word frequencies: wordfreq has no Esperanto list) | 99.9% | 0.1% | 99.9% | 0.2% |
+| all gold headwords of the alphabet (41 245, uniform; `--all`) | 99.8% | 0.0% | 99.8% | 0.0% |
 
 Both systems are at the ceiling of this gold: the language has no pronunciation ambiguity to resolve.
 The remaining mismatches are the gold's voicing assimilation in clusters (`abstini` apstini, `ekz-`

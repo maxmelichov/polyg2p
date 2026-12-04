@@ -1,9 +1,11 @@
 # polyg2p
 
-Grapheme-to-phoneme conversion for TTS in 21 languages, written in Rust.
+Grapheme-to-phoneme conversion for TTS in 64 languages, written in Rust.
 It writes espeak-ng's IPA notation, so models trained on espeak phonemes can
-switch without retraining. It matches or beats espeak-ng's accuracy in every
-language measured and is 35 to 65 times faster for most of them. Apache-2.0,
+switch without retraining. Measured against Wiktionary pronunciations it is at
+or above espeak-ng's word accuracy in most languages; the exceptions (Afrikaans
+scored with length and stress, Latin on frequency-weighted words) are marked in
+the table. It is 35 to 65 times faster for most of them. Apache-2.0,
 with no espeak code or data.
 
 ```python
@@ -130,8 +132,8 @@ adds the optional CC BY-SA lexicons described under [Licensing](#licensing).
 | Albanian | `sq` | rules: digraphs, schwa, statistical stress ([results](docs/results/sq.md)) | **91.2%** (4 900 gold words, uniform; the earlier 99.1% was a 206-word set) | | 75.8% |
 | Tagalog | `tl` | rules: glottal stop, penultimate-stress default ([results](docs/results/tl.md)) | 98.8% phones; stress unmeasured, no espeak voice | | n/a |
 | Malay | `ms` | Indonesian rules with Malay numbers and `sy` ([results](docs/results/ms.md)) | **98.3%** | | 95.5% |
-| Esperanto | `eo` | rules, penultimate stress ([results](docs/results/eo.md)) | 99.9% | | 99.9% |
-| Latin (classical restored) | `la` | rules; vowel length not scored ([results](docs/results/la.md)) | 96.7% (6 897 gold words, uniform; no vowel length) | | 95.0% |
+| Esperanto | `eo` | rules, penultimate stress ([results](docs/results/eo.md)) | 99.8% on all 41 245 gold words, uniform (the 99.9% on the results page is a 853-word set weighted by English word frequencies) | | 99.8% |
+| Latin (classical restored) | `la` | rules; vowel length not scored ([results](docs/results/la.md)) | 96.7% (6 897 gold words, uniform; no vowel length); frequency-weighted it is 89.6% against espeak's 90.6% | | 95.0% |
 | Mongolian (Khalkha) | `mn` | rules: Cyrillic letter table, long vowels ([results](docs/results/mn.md)) | 70.2% (3 270 inconsistent gold words; no espeak voice) | | n/a |
 | Belarusian | `be` | rules: consonants, softness, dzekanne; vowels as spelled unless stress is marked ([results](docs/results/be.md)) | 93.3% (6 618 gold words; reading as spelled, akanne not applied) | | 91.9% |
 | Luxembourgish | `lb` | rules: digraphs, vowel length, ch/g allophones; no eifeler Regel ([results](docs/results/lb.md)) | 73.7% (3 849 noisy gold words; indicative) | | 66.5% |
