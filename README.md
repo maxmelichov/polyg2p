@@ -206,7 +206,7 @@ The flag has no effect on other architectures.
 
 Raw text can go straight in:
 
-- **Numbers** in every language: cardinals, decimals, thousands separators, currency, percent. A number past a
+- **Numbers** in every language: cardinals, decimals, thousands separators, percent, and the currency signs `$ € £` (`₹` in the Indic languages; `¥` only in some). A number past a
   language's largest scale word is read digit by digit. Native digits (`५`, `৫`, ...) are converted for the Indic
   languages only. zu, xh, rw, sn and om read 0 to 999,999,999 from hand-written grammar tables; their results pages
   list the uncertain forms.
