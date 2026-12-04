@@ -155,3 +155,15 @@ fn albanian_and_luxembourgish_million_agreement() {
     assert_eq!(p("lb", "2000000"), p("lb", "zwou Milliounen"));
     assert_eq!(p("lb", "3000000"), p("lb", "dräi Milliounen"));
 }
+
+#[test]
+fn bantu_loanword_letters_are_read() {
+    assert_eq!(p("sw", "taxi"), p("sw", "taksi"));
+    assert_eq!(p("sw", "cable"), p("sw", "kable"));
+    assert_eq!(p("sw", "cent"), p("sw", "sent"));
+    assert_eq!(p("sn", "taxi"), p("sn", "taksi"));
+    assert_eq!(p("sn", "quiz"), p("sn", "kuiz"));
+    assert_eq!(p("sn", "cable"), p("sn", "kable"));
+    assert_eq!(p("rw", "taxi"), p("rw", "taksi"));
+    assert_eq!(p("rw", "quiz"), p("rw", "kuiz"));
+}

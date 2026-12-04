@@ -56,6 +56,11 @@ pub fn word(w: &str) -> String {
                 ('n', 'g') if b == '\'' || b == '’' => ("ŋ", 3),
                 ('n', 'g') => ("ŋɡ", 2),
                 ('n', '\'' | '’') => ("ŋ", 2),
+                // loanword letters: c is s before e i y and k elsewhere, q is k, x is ks
+                ('c', 'e' | 'i' | 'y') => ("s", 1),
+                ('c', _) => ("k", 1),
+                ('q', _) => ("k", 1),
+                ('x', _) => ("ks", 1),
                 ('y', _) => ("j", 1),
                 ('g', _) => ("ɡ", 1),
                 ('a' | 'e' | 'i' | 'o' | 'u', _) => {

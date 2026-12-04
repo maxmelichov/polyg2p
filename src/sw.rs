@@ -58,6 +58,8 @@ fn units(w: &[u8]) -> Vec<Unit> {
                 u.push(("tʃ", false));
                 i += 1;
             }
+            // c outside `ch` is a loanword letter: s before e i y (cent), k elsewhere (cable)
+            b'c' => u.push((if matches!(nx, b'e' | b'i' | b'y') { "s" } else { "k" }, false)),
             b's' if nx == b'h' => {
                 u.push(("ʃ", false));
                 i += 1;
