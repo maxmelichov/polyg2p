@@ -67,6 +67,8 @@ fn is_vowel(p: &str) -> bool {
     matches!(p, "a" | "e" | "i" | "o" | "u" | "ə" | "ɪ")
 }
 
+const COPULA_NO_GLIDE: [&str; 4] = ["եմ", "ենք", "եք", "են"];
+
 pub fn word(lw: &str) -> String {
     let src: Vec<char> = lw.chars().flat_map(|c| c.to_lowercase()).collect();
     let mut ph: Vec<String> = vec![];
@@ -95,6 +97,9 @@ pub fn word(lw: &str) -> String {
             continue;
         };
         let p = match c {
+            // the copula forms and the pronoun ով begin with a plain vowel in espeak (ˈem, ˈekʰ, ˈov); ես stays jˈes there
+            'ե' if ph.is_empty() && COPULA_NO_GLIDE.contains(&src.iter().collect::<String>().as_str()) => "e",
+            'ո' if ph.is_empty() && src.iter().collect::<String>() == "ով" => "o",
             'ե' if ph.is_empty() => {
                 ph.push("j".into());
                 "e"
@@ -260,4 +265,32 @@ mod tests {
             assert_eq!(cardinal(n).join(" "), w, "{n}");
         }
     }
+}
+
+/// Armenian punctuation. The question mark ՞ and exclamation mark ՜ (and the emphasis mark ՛) are written over
+/// the stressed vowel inside a word and split it in the tokenizer; they are removed there and the sentence they
+/// mark ends in `?` / `!`. The full stop is ։ (U+0589), the comma ՝ (U+055D).
+pub fn prenormalize(text: &str) -> String {
+    let mut out = String::with_capacity(text.len());
+    let mut pending: Option<char> = None;
+    for c in text.chars() {
+        match c {
+            '\u{055E}' => pending = Some('?'),
+            '\u{055C}' => pending = Some('!'),
+            '\u{055B}' => {}
+            '\u{0589}' => {
+                out.push(pending.take().unwrap_or('.'));
+            }
+            '\u{055D}' => out.push(','),
+            '.' | '?' | '!' => {
+                pending = None;
+                out.push(c);
+            }
+            _ => out.push(c),
+        }
+    }
+    if let Some(p) = pending {
+        out.push(p);
+    }
+    out
 }

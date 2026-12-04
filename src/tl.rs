@@ -28,6 +28,10 @@ pub fn word(lw: &str) -> String {
         // mangá: the plural marker is read with its vowels
         return "maŋˈa".into();
     }
+    if lw == "ng" {
+        // the particle ng is read nang
+        return "nˈaŋ".into();
+    }
     // (phoneme, is a vowel nucleus, glide-forming w/y after a vowel is not a nucleus)
     let s: Vec<char> = lw.chars().collect();
     let mut ph: Vec<(String, bool)> = vec![];

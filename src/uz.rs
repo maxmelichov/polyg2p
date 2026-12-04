@@ -169,3 +169,17 @@ mod tests {
         }
     }
 }
+
+/// U+2018 and the backtick are written for the oʻ/gʻ apostrophe (`o‘zbek`, `g‘oz`); the tokenizer treats both as
+/// quotes and would split the word. Between two letters they become ʻ (a letter, so the word stays whole); at the
+/// edge of a word they stay quotes.
+pub fn prenormalize(text: &str) -> String {
+    let cs: Vec<char> = text.chars().collect();
+    cs.iter()
+        .enumerate()
+        .map(|(i, &c)| {
+            let inside = i > 0 && cs[i - 1].is_alphabetic() && cs.get(i + 1).is_some_and(|n| n.is_alphabetic());
+            if inside && matches!(c, '‘' | '`') { 'ʻ' } else { c }
+        })
+        .collect()
+}

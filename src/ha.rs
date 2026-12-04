@@ -272,3 +272,23 @@ mod tests {
         assert_eq!(cardinal(2024).join(" "), "dubu biyu da ashirin da huɗu");
     }
 }
+
+/// A word-initial `'y` is the plain-keyboard spelling of `ƴ` (`'yan`, `'yar`, `'yanci`). The tokenizer drops a leading
+/// apostrophe that is followed by three letters (it takes it for a quote mark), which lost the glottal onset; the
+/// spelling is rewritten to `ƴ` before the words are split.
+pub fn prenormalize(text: &str) -> String {
+    let cs: Vec<char> = text.chars().collect();
+    let mut out = String::with_capacity(text.len());
+    let mut i = 0;
+    while i < cs.len() {
+        let c = cs[i];
+        if matches!(c, '\'' | '’') && (i == 0 || !cs[i - 1].is_alphabetic()) && matches!(cs.get(i + 1), Some('y' | 'Y')) {
+            out.push(if cs[i + 1] == 'Y' { 'Ƴ' } else { 'ƴ' });
+            i += 2;
+        } else {
+            out.push(c);
+            i += 1;
+        }
+    }
+    out
+}

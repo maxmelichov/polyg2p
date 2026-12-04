@@ -15,7 +15,8 @@
 //! syllables is stressed on the first; of three or more on the penult if it is heavy (a diphthong, or a
 //! vowel before two consonants other than stop + liquid, `x` and `z` counting as two), else on the
 //! antepenult. A long vowel in an open penult (`amīcus`) cannot be known without macrons and is read
-//! light, as espeak does.
+//! light, as espeak does; with macrons written (`amīcus` amˈiːkʊs, `Rōma` rˈoːma) the vowel is long (`Vː`, as
+//! espeak) and the syllable heavy.
 //!
 //! The gold is scored without vowel length and quality of the short/long pairs (see the results page).
 //! Ecclesiastical Latin (`c` as `tʃ` before e i, `ae` as `e`, `v` as `v`) is not provided.
@@ -47,20 +48,29 @@ struct P {
     s: String,
     nucleus: bool,
     diph: bool,
+    /// a vowel written with a macron (long by nature: makes its syllable heavy)
+    long: bool,
     /// a consonant unit with its letter (for muta cum liquida, x z)
     cons: Option<char>,
 }
 
 fn v(s: &str, diph: bool) -> P {
-    P { s: s.into(), nucleus: true, diph, cons: None }
+    P { s: s.into(), nucleus: true, diph, long: false, cons: None }
+}
+
+/// A long vowel: espeak writes it with ː (`amīcus` amˈiːkʊs, `Rōma` rˈoːma).
+fn vl(s: &str) -> P {
+    P { s: format!("{s}ː"), nucleus: true, diph: false, long: true, cons: None }
 }
 
 fn c(s: &str, l: char) -> P {
-    P { s: s.into(), nucleus: false, diph: false, cons: Some(l) }
+    P { s: s.into(), nucleus: false, diph: false, long: false, cons: Some(l) }
 }
 
 pub fn word(lw: &str) -> String {
-    let mut raw: Vec<char> = lw.chars().collect();
+    // macrons may arrive as base letter + U+0304
+    use unicode_normalization::UnicodeNormalization;
+    let mut raw: Vec<char> = lw.nfc().collect();
     // the prefix ad- assimilates to a following consonant (adcurro accurro, adsentor assentor); adf- is atf-
     if raw.len() > 3 && raw[0] == 'a' && raw[1] == 'd' && matches!(raw[2], 'c' | 'g' | 'l' | 'p' | 'r' | 's' | 't') {
         raw.remove(1);
@@ -77,6 +87,7 @@ pub fn word(lw: &str) -> String {
         let ch = s[i];
         let vowel_next = |k: usize| is_vowel(at(k));
         // macron / breve letters decide diphthong-ness: ae oe au eu ui are diphthongs only unmarked
+        let long = matches!(raw[i], 'ā' | 'ē' | 'ī' | 'ō' | 'ū' | 'ȳ');
         let marked_long_next = raw.get(i + 1).is_some_and(|x| *x != at(i + 1));
         match ch {
             'a' if at(i + 1) == 'e' && !marked_long_next => {
@@ -107,20 +118,40 @@ pub fn word(lw: &str) -> String {
                 ph.push(v("ɔɪ", true));
                 i += 1;
             }
+            'a' if long => {
+                ph.push(vl("a"));
+                i += 1;
+            }
             'a' => {
                 ph.push(v("a", false));
+                i += 1;
+            }
+            'e' if long => {
+                ph.push(vl("e"));
                 i += 1;
             }
             'e' => {
                 ph.push(v("ɛ", false));
                 i += 1;
             }
+            'o' if long => {
+                ph.push(vl("o"));
+                i += 1;
+            }
             'o' => {
                 ph.push(v("ɔ", false));
                 i += 1;
             }
+            'y' if long => {
+                ph.push(vl("y"));
+                i += 1;
+            }
             'y' => {
                 ph.push(v("y", false));
+                i += 1;
+            }
+            'i' if long => {
+                ph.push(vl("i"));
                 i += 1;
             }
             'i' => {
@@ -136,6 +167,10 @@ pub fn word(lw: &str) -> String {
             }
             'j' => {
                 ph.push(c(if i > 0 && is_vowel(s[i - 1]) && vowel_next(i + 1) { "jj" } else { "j" }, 'j'));
+                i += 1;
+            }
+            'u' if long => {
+                ph.push(vl("u"));
                 i += 1;
             }
             'u' => {
@@ -247,7 +282,7 @@ pub fn word(lw: &str) -> String {
         0
     } else {
         let pen = nuc[ns - 2];
-        let heavy = ph[pen].diph || {
+        let heavy = ph[pen].diph || ph[pen].long || {
             let cons: Vec<char> = ph[pen + 1..nuc[ns - 1]].iter().filter_map(|p| p.cons).collect();
             let two = cons.len() >= 2;
             let mcl = cons.len() == 2 && matches!(cons[0], 'b' | 'c' | 'd' | 'g' | 'p' | 't' | 'f') && matches!(cons[1], 'l' | 'r') && ph[pen + 1].s.chars().count() <= 2;
@@ -365,6 +400,12 @@ mod tests {
             ("veni", "wˈɛnɪ"),
             ("pax", "pˈaks"),
             ("deus", "dˈɛʊs"),
+            ("amīcus", "amˈiːkʊs"),
+            ("rōma", "rˈoːma"),
+            ("māter", "mˈaːtɛr"),
+            ("rēgīna", "reːɡˈiːna"),
+            ("ōrātiō", "oːrˈaːtɪoː"),
+            ("cōnsul", "kˈoːnsʊl"),
         ] {
             assert_eq!(word(w), p, "{w}");
         }

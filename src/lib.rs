@@ -746,6 +746,15 @@ impl G2p {
         } else {
             text
         };
+        // per-language spelling fixes that must happen before words are split (ko.rs/uz.rs/hy.rs)
+        let pre: Option<String> = match lang {
+            Lang::Ko => Some({ use unicode_normalization::UnicodeNormalization; text.nfc().collect() }),
+            Lang::Uz => Some(uz::prenormalize(text)),
+            Lang::Hy => Some(hy::prenormalize(text)),
+            Lang::Ha => Some(ha::prenormalize(text)),
+            _ => None,
+        };
+        let text = pre.as_deref().unwrap_or(text);
         // Finnish: thousands written with a space, minus signs, km/h (fi.rs)
         let fi_text = if lang == Lang::Fi { Some(fi::prenormalize(text)) } else { None };
         let toks = text::tokenize_for(fi_text.as_deref().unwrap_or(text), lang.is_indic());
