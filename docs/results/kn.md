@@ -23,4 +23,23 @@ gemination spelled `ː` or doubled; vowel length is kept).
 The list is small (1 707 words) and the rules are close to a letter table, so the number is mostly a check
 that the table is right. No Kannada frequency list in wordfreq; no held-out split.
 Weak: final `ɐ` after a consonant is `ə` in some gold entries (merged by the collapse), `ಕ್ಷ` is `kʂ` in the
-gold and `kʂ` here; digits stay digits.
+gold and `kʂ` here.
+
+## Scores are in-sample
+
+The rules were written and tuned against the same Wiktionary list the scores above come from; there is no held-out
+split, so the numbers are optimistic and say how well the rules reproduce that list, not how they generalise.
+Stress is not in the gold and is unscored. Re-measured on 2026-12-04 after the changes below (`tools/eval_acc.py kn --all`).
+
+`ˈ` is written before the first vowel (espeak placement).
+
+## Numbers and symbols
+
+`cardinal()` returns real number words (tens + unit as two words, hundreds as one word with a stem before a remainder, `ಸಾವಿರ`, `ಲಕ್ಷ`, `ಕೋಟಿ`); each is read back through `word`, so digits, years, percentages
+and amounts are spoken (they used to be dropped). `DECIMAL` is the word read for the decimal point and `symbol()` has
+`% $ € £ & + @ ° = ¥`. Numbers the scale words do not reach are read digit by digit. The tables were written from
+standard references for the language and are covered by `numbers` unit tests; a native-speaker pass is still open.
+Native-script digits (and the sentence-final danda) need the shared tokenizer: `indic::ascii_digits` is the
+conversion, but `text.rs` does not call it yet.
+
+`LETTERS` holds the English letter names as read in running text (ए बी सी style, spelled in the language's script and phonemized by its own rules), for acronyms.

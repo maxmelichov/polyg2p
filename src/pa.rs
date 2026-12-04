@@ -16,7 +16,8 @@ use crate::Out;
 
 pub const IMPLEMENTED: bool = true;
 pub const DECIMAL: &str = "ਦਸ਼ਮਲਵ";
-pub const LETTERS: Option<&[&str; 26]> = None;
+/// English letter names as spoken in pa text (ए बी सी style), phonemized by this module's own rules.
+pub const LETTERS: Option<&[&str; 26]> = Some(&["ˈeː", "bˈiː", "sˈiː", "ɖˈiː", "ˈiː", "ˈɛːpʰː", "ʤˈiː", "ˈɛːʧː", "ˈaːiː", "ʤˈeː", "kˈeː", "ˈɛːlː", "ˈɛːmː", "ˈɛːnː", "ˈoː", "pˈiː", "kˈɪuː", "ˈaːɾ", "ˈɛːsː", "ʈˈiː", "jˈuː", "ʋˈiː", "ɖˈəbləjuː", "ˈɛːkəs", "ʋˈaːiː", "zˈɛːɖː"]);
 
 pub fn join(_outs: &mut [Out]) {}
 

@@ -16,7 +16,8 @@ use crate::Out;
 
 pub const IMPLEMENTED: bool = true;
 pub const DECIMAL: &str = "দশমিক";
-pub const LETTERS: Option<&[&str; 26]> = None;
+/// English letter names as spoken in bn text (ए बी सी style), phonemized by this module's own rules.
+pub const LETTERS: Option<&[&str; 26]> = Some(&["ˈe", "bˈi", "ʃˈi", "ɖˈi", "ˈi", "ˈef", "ɟˈi", "ˈejʧ", "ˈaj", "ɟˈe", "kˈe", "ˈel", "ˈem", "ˈen", "ˈo", "pˈi", "kˈiu", "ˈaɾ", "ˈeʃ", "ʈˈi", "ˈiu", "bʰˈi", "ɖˈabliu", "ˈekʃo", "wˈaj", "ɟˈeɖ"]);
 
 pub fn join(_outs: &mut [Out]) {}
 

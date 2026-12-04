@@ -13,7 +13,8 @@ use crate::Out;
 
 pub const IMPLEMENTED: bool = true;
 pub const DECIMAL: &str = "දශම";
-pub const LETTERS: Option<&[&str; 26]> = None;
+/// English letter names as spoken in si text (ए बी सी style), phonemized by this module's own rules.
+pub const LETTERS: Option<&[&str; 26]> = Some(&["ˈe", "bˈiː", "sˈiː", "ɖˈiː", "ˈiː", "ˈef", "ʤˈiː", "ˈeʧ", "ˈɐji", "ʤˈeː", "kˈeː", "ˈel", "ˈem", "ˈen", "ˈoː", "pˈiː", "kˈiʋ", "ˈaːr", "ˈes", "ʈˈiː", "jˈuː", "ʋˈiː", "ɖˈɐbliʋ", "ˈeks", "ʋˈɐji", "sˈeɖ"]);
 
 pub fn join(_outs: &mut [Out]) {}
 
