@@ -14,18 +14,49 @@ use crate::indic::{self, U};
 use crate::Out;
 
 pub const IMPLEMENTED: bool = true;
-pub const DECIMAL: &str = "";
-pub const LETTERS: Option<&[&str; 26]> = None;
+pub const DECIMAL: &str = "દશાંશ";
+/// English letter names as spoken in gu text (ए बी सी style), phonemized by this module's own rules.
+pub const LETTERS: Option<&[&str; 26]> = Some(&["ˈeː", "bˈi", "sˈi", "ɖˈi", "ˈi", "ˈeːpʰ", "ɟˈi", "ˈeːc", "ˈai", "ɟˈeː", "kˈeː", "ˈeːl", "ˈeːm", "ˈeːn", "ˈoː", "pˈi", "kjˈu", "ˈaɾ", "ˈeːs", "ʈˈi", "jˈu", "ʋˈi", "ɖəbˈʌlju", "ˈeːks", "ʋˈaj", "zˈeːɖ"]);
 
 pub fn join(_outs: &mut [Out]) {}
 
-/// Stub: the number is kept as digits (no panic for any size).
+const NUM: indic::Indian = indic::Indian {
+    ones: "શૂન્ય એક બે ત્રણ ચાર પાંચ છ સાત આઠ નવ \
+           દસ અગિયાર બાર તેર ચૌદ પંદર સોળ સત્તર અઢાર ઓગણીસ \
+           વીસ એકવીસ બાવીસ તેવીસ ચોવીસ પચીસ છવીસ સત્તાવીસ અઠ્ઠાવીસ ઓગણત્રીસ \
+           ત્રીસ એકત્રીસ બત્રીસ તેત્રીસ ચોત્રીસ પાંત્રીસ છત્રીસ સાડત્રીસ અડત્રીસ ઓગણચાળીસ \
+           ચાલીસ એકતાલીસ બેતાલીસ તેંતાલીસ ચુમ્માલીસ પિસ્તાલીસ છેતાલીસ સુડતાલીસ અડતાલીસ ઓગણપચાસ \
+           પચાસ એકાવન બાવન ત્રેપન ચોપન પંચાવન છપ્પન સત્તાવન અઠ્ઠાવન ઓગણસાઠ \
+           સાઠ એકસઠ બાસઠ ત્રેસઠ ચોસઠ પાંસઠ છાસઠ સડસઠ અડસઠ ઓગણોસિત્તેર \
+           સિત્તેર એકોતેર બોતેર તોતેર ચુમોતેર પંચોતેર છોતેર સિત્યોતેર ઇઠ્યોતેર ઓગણએંસી \
+           એંસી એક્યાસી બ્યાસી ત્યાસી ચોર્યાસી પંચાસી છ્યાસી સત્યાસી અઠ્યાસી નેવ્યાસી \
+           નેવું એક્યાણું બાણું ત્રાણું ચોરાણું પંચાણું છન્નું સત્તાણું અઠ્ઠાણું નવ્વાણું",
+    hundred: "સો બસો ત્રણસો ચારસો પાંચસો છસો સાતસો આઠસો નવસો",
+    hundred_rem: "એકસો બસો ત્રણસો ચારસો પાંચસો છસો સાતસો આઠસો નવસો",
+    scales: ["હજાર", "લાખ", "કરોડ", "અબજ", "ખર્વ"],
+    max: 1_000_000_000_000_000,
+};
+
+/// Cardinals in the Indian system; numbers the scale words do not reach are read digit by digit.
 pub fn cardinal(n: u128) -> Vec<String> {
-    vec![n.to_string()]
+    NUM.cardinal(n)
 }
 
-pub fn symbol(_c: char) -> Option<&'static str> {
-    None
+/// Spoken symbols (% $ € £ & + @ ° =); the amount comes first, the unit word after it.
+pub fn symbol(c: char) -> Option<&'static str> {
+    Some(match c {
+        '%' => "ટકા",
+        '$' => "ડૉલર",
+        '€' => "યુરો",
+        '£' => "પાઉન્ડ",
+        '&' => "અને",
+        '+' => "પ્લસ",
+        '@' => "એટ",
+        '°' => "ડિગ્રી",
+        '=' => "બરાબર",
+        '¥' => "યેન",
+        _ => return None,
+    })
 }
 
 fn cons(off: u32, nukta: bool) -> &'static str {
@@ -172,17 +203,41 @@ mod tests {
     #[test]
     fn rules() {
         for (w, e) in [
+            ("હંસ", "hˈʌ̃s"),
+            ("ભારત", "bʰˈaɾət"),
             ("અનલ", "ˈʌnəl"),
-            ("કરડવું", "ˈkʌɾɖəʋũ"),
-            ("ઝાડુ", "ˈɟʰaɽu"),
-            ("દાંડી", "ˈdaɳɖi"),
-            ("ગોમાંસ", "ɡoːˈmãs"),
+            ("કરડવું", "kˈʌɾɖəʋũ"),
+            ("ઝાડુ", "ɟʰˈaɽu"),
+            ("દાંડી", "dˈaɳɖi"),
+            ("ગોમાંસ", "ɡoːmˈãs"),
             ("અંજીર", "ˈʌɲɟiɾ"),
-            ("ખાધું", "ˈkʰadʰũ"),
+            ("ખાધું", "kʰˈadʰũ"),
             ("અઠ્ઠાવન", "ˈʌʈʈʰaʋən"),
-            ("જ્ઞાન", "ˈɡnan"),
+            ("જ્ઞાન", "ɡnˈan"),
         ] {
             assert_eq!(p(w), e, "{w}");
         }
+    }
+
+    #[test]
+    fn numbers() {
+        for (n, e) in [
+            (0, "શૂન્ય"),
+            (21, "એકવીસ"),
+            (100, "સો"),
+            (101, "એકસો એક"),
+            (2024, "બે હજાર ચોવીસ"),
+            (100000, "એક લાખ"),
+            (12345678, "એક કરોડ તેવીસ લાખ પિસ્તાલીસ હજાર છસો ઇઠ્યોતેર"),
+            (999999999, "નવ્વાણું કરોડ નવ્વાણું લાખ નવ્વાણું હજાર નવસો નવ્વાણું"),
+        ] {
+            assert_eq!(super::cardinal(n).join(" "), e, "{n}");
+        }
+        // never empty, never a panic, however large
+        assert!(!super::cardinal(u128::MAX).is_empty());
+        // the number words and symbols reach the phonemes (they were dropped when cardinal returned digits)
+        assert!(!p("5").is_empty() && !p("2024").is_empty() && !p("20%").is_empty() && !p("$5").is_empty());
+        assert_eq!(super::symbol('%'), Some("ટકા"));
+        assert!(p("3.14").split(' ').count() >= 3);
     }
 }

@@ -10,18 +10,86 @@ use crate::indic;
 use crate::Out;
 
 pub const IMPLEMENTED: bool = true;
-pub const DECIMAL: &str = "";
-pub const LETTERS: Option<&[&str; 26]> = None;
+pub const DECIMAL: &str = "పాయింట్";
+/// English letter names as spoken in te text (ए बी सी style), phonemized by this module's own rules.
+pub const LETTERS: Option<&[&str; 26]> = Some(&["ˈeː", "bˈi", "sˈi", "ɖˈi", "ˈiː", "ˈepʰ", "ɟˈi", "ˈec", "ˈai", "ɟˈeː", "kˈeː", "ˈel", "ˈem", "ˈen", "ˈoː", "pˈi", "kjˈuː", "ˈaːɾ", "ˈes", "ʈˈi", "jˈuː", "ʋˈi", "ɖˈabljuː", "ˈeks", "ʋˈai", "ɟˈeɖ"]);
 
 pub fn join(_outs: &mut [Out]) {}
 
-/// Stub: the number is kept as digits (no panic for any size).
-pub fn cardinal(n: u128) -> Vec<String> {
-    vec![n.to_string()]
+const ONES: [&str; 20] = ["సున్నా", "ఒకటి", "రెండు", "మూడు", "నాలుగు", "ఐదు", "ఆరు", "ఏడు", "ఎనిమిది", "తొమ్మిది", "పది", "పదకొండు", "పన్నెండు", "పదమూడు", "పద్నాలుగు", "పదిహేను", "పదహారు", "పదిహేడు", "పద్దెనిమిది", "పంతొమ్మిది"];
+const TENS: [&str; 8] = ["ఇరవై", "ముప్పై", "నలభై", "యాభై", "అరవై", "డెబ్బై", "ఎనభై", "తొంభై"];
+
+fn below_100(n: usize, out: &mut Vec<String>) {
+    if n < 20 {
+        out.push(ONES[n].to_string());
+    } else {
+        out.push(TENS[n / 10 - 2].to_string());
+        if n % 10 > 0 {
+            out.push(ONES[n % 10].to_string());
+        }
+    }
 }
 
-pub fn symbol(_c: char) -> Option<&'static str> {
-    None
+/// Cardinals: 21-99 are tens + unit; hundreds, thousands (వేలు), lakhs (లక్షలు) and crores (కోట్లు) take the
+/// plural before the unit alone and the genitive stem (వందల, వేల, లక్షల) before a remainder; 100 is వంద but
+/// నూట before a remainder. From 10^14 up the digits are read one by one.
+pub fn cardinal(n: u128) -> Vec<String> {
+    if n >= 100_000_000_000_000 {
+        return n.to_string().chars().map(|d| ONES[d as usize - '0' as usize].to_string()).collect();
+    }
+    let mut out = Vec::new();
+    words(n, &mut out);
+    out
+}
+
+fn words(n: u128, out: &mut Vec<String>) {
+    if n < 100 {
+        below_100(n as usize, out);
+        return;
+    }
+    // (value, word for one, plural alone, genitive before a remainder)
+    for (v, one, plural, genitive) in [(10_000_000u128, "కోటి", "కోట్లు", "కోట్ల"), (100_000, "లక్ష", "లక్షలు", "లక్షల"), (1_000, "వెయ్యి", "వేలు", "వేల")] {
+        if n >= v {
+            let (q, r) = (n / v, n % v);
+            if q == 1 {
+                out.push(one.to_string());
+            } else {
+                words(q, out);
+                out.push((if r == 0 { plural } else { genitive }).to_string());
+            }
+            if r > 0 {
+                words(r, out);
+            }
+            return;
+        }
+    }
+    let (h, r) = (n / 100, n % 100);
+    if h == 1 {
+        out.push((if r == 0 { "వంద" } else { "నూట" }).to_string());
+    } else {
+        below_100(h as usize, out);
+        out.push((if r == 0 { "వందలు" } else { "వందల" }).to_string());
+    }
+    if r > 0 {
+        below_100(r as usize, out);
+    }
+}
+
+/// Spoken symbols (% $ € £ & + @ ° =); the amount comes first, the unit word after it.
+pub fn symbol(c: char) -> Option<&'static str> {
+    Some(match c {
+        '%' => "శాతం",
+        '$' => "డాలర్లు",
+        '€' => "యూరో",
+        '£' => "పౌండ్",
+        '&' => "మరియు",
+        '+' => "ప్లస్",
+        '@' => "ఎట్",
+        '°' => "డిగ్రీలు",
+        '=' => "సమానం",
+        '¥' => "యెన్",
+        _ => return None,
+    })
 }
 
 fn cons(off: u32) -> &'static str {
@@ -69,14 +137,36 @@ mod tests {
             ("అని", "ˈani"),
             ("అంబలి", "ˈambali"),
             ("ఇంకొక", "ˈiŋkoka"),
-            ("చట్టములు", "ˈcaʈːamulu"),
-            ("కర్ర", "ˈkara"),
-            ("కృష్ణ", "ˈkɾuʂɳa"),
-            ("గుర్రము", "ˈɡuramu"),
-            ("కాళ్లు", "ˈkaːɭːu"),
+            ("చట్టములు", "cˈaʈːamulu"),
+            ("కర్ర", "kˈara"),
+            ("కృష్ణ", "kɾˈuʂɳa"),
+            ("గుర్రము", "ɡˈuramu"),
+            ("కాళ్లు", "kˈaːɭːu"),
             ("ఎంత", "ˈenta"),
         ] {
             assert_eq!(p(w), e, "{w}");
         }
+    }
+
+    #[test]
+    fn numbers() {
+        for (n, e) in [
+            (0, "సున్నా"),
+            (21, "ఇరవై ఒకటి"),
+            (100, "వంద"),
+            (101, "నూట ఒకటి"),
+            (2024, "రెండు వేల ఇరవై నాలుగు"),
+            (100000, "లక్ష"),
+            (12345678, "కోటి ఇరవై మూడు లక్షల నలభై ఐదు వేల ఆరు వందల డెబ్బై ఎనిమిది"),
+            (999999999, "తొంభై తొమ్మిది కోట్ల తొంభై తొమ్మిది లక్షల తొంభై తొమ్మిది వేల తొమ్మిది వందల తొంభై తొమ్మిది"),
+        ] {
+            assert_eq!(super::cardinal(n).join(" "), e, "{n}");
+        }
+        // never empty, never a panic, however large
+        assert!(!super::cardinal(u128::MAX).is_empty());
+        // the number words and symbols reach the phonemes (they were dropped when cardinal returned digits)
+        assert!(!p("5").is_empty() && !p("2024").is_empty() && !p("20%").is_empty() && !p("$5").is_empty());
+        assert_eq!(super::symbol('%'), Some("శాతం"));
+        assert!(p("3.14").split(' ').count() >= 3);
     }
 }

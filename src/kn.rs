@@ -10,18 +10,78 @@ use crate::indic;
 use crate::Out;
 
 pub const IMPLEMENTED: bool = true;
-pub const DECIMAL: &str = "";
-pub const LETTERS: Option<&[&str; 26]> = None;
+pub const DECIMAL: &str = "ದಶಮಾಂಶ";
+/// English letter names as spoken in kn text (ए बी सी style), phonemized by this module's own rules.
+pub const LETTERS: Option<&[&str; 26]> = Some(&["ˈe", "bˈi", "sˈi", "ɖˈi", "ˈi", "ˈepʰ", "ɟˈi", "ˈec", "ˈai", "ɟˈe", "kˈe", "ˈel", "ˈem", "ˈen", "ˈo", "pˈi", "kjˈuː", "ˈaːɾ", "ˈes", "ʈˈi", "jˈu", "ʋˈi", "ɖˈɐblju", "ˈeks", "ʋˈai", "zˈeɖ"]);
 
 pub fn join(_outs: &mut [Out]) {}
 
-/// Stub: the number is kept as digits (no panic for any size).
-pub fn cardinal(n: u128) -> Vec<String> {
-    vec![n.to_string()]
+const ONES: [&str; 20] = ["ಸೊನ್ನೆ", "ಒಂದು", "ಎರಡು", "ಮೂರು", "ನಾಲ್ಕು", "ಐದು", "ಆರು", "ಏಳು", "ಎಂಟು", "ಒಂಬತ್ತು", "ಹತ್ತು", "ಹನ್ನೊಂದು", "ಹನ್ನೆರಡು", "ಹದಿಮೂರು", "ಹದಿನಾಲ್ಕು", "ಹದಿನೈದು", "ಹದಿನಾರು", "ಹದಿನೇಳು", "ಹದಿನೆಂಟು", "ಹತ್ತೊಂಬತ್ತು"];
+const TENS: [&str; 8] = ["ಇಪ್ಪತ್ತು", "ಮೂವತ್ತು", "ನಲವತ್ತು", "ಐವತ್ತು", "ಅರವತ್ತು", "ಎಪ್ಪತ್ತು", "ಎಂಬತ್ತು", "ತೊಂಬತ್ತು"];
+const HUNDREDS: [&str; 9] = ["ನೂರು", "ಇನ್ನೂರು", "ಮುನ್ನೂರು", "ನಾನೂರು", "ಐನೂರು", "ಆರುನೂರು", "ಏಳುನೂರು", "ಎಂಟುನೂರು", "ಒಂಬೈನೂರು"];
+/// Hundreds before a remainder (ನೂರ ಒಂದು).
+const HUNDREDS_STEM: [&str; 9] = ["ನೂರ", "ಇನ್ನೂರ", "ಮುನ್ನೂರ", "ನಾನೂರ", "ಐನೂರ", "ಆರುನೂರ", "ಏಳುನೂರ", "ಎಂಟುನೂರ", "ಒಂಬೈನೂರ"];
+
+fn below_100(n: usize, out: &mut Vec<String>) {
+    if n < 20 {
+        out.push(ONES[n].to_string());
+    } else {
+        out.push(TENS[n / 10 - 2].to_string());
+        if n % 10 > 0 {
+            out.push(ONES[n % 10].to_string());
+        }
+    }
 }
 
-pub fn symbol(_c: char) -> Option<&'static str> {
-    None
+/// Cardinals: 21-99 are tens + unit; hundreds are one word (ಇನ್ನೂರು) with a stem before a remainder;
+/// ಸಾವಿರ, ಲಕ್ಷ and ಕೋಟಿ take the genitive (ಸಾವಿರದ) before a remainder. From 10^14 up the digits are read one by one.
+pub fn cardinal(n: u128) -> Vec<String> {
+    if n >= 100_000_000_000_000 {
+        return n.to_string().chars().map(|d| ONES[d as usize - '0' as usize].to_string()).collect();
+    }
+    let mut out = Vec::new();
+    words(n, &mut out);
+    out
+}
+
+fn words(n: u128, out: &mut Vec<String>) {
+    if n < 100 {
+        below_100(n as usize, out);
+        return;
+    }
+    for (v, alone, genitive) in [(10_000_000u128, "ಕೋಟಿ", "ಕೋಟಿಯ"), (100_000, "ಲಕ್ಷ", "ಲಕ್ಷದ"), (1_000, "ಸಾವಿರ", "ಸಾವಿರದ")] {
+        if n >= v {
+            let (q, r) = (n / v, n % v);
+            words(q, out);
+            out.push((if r == 0 { alone } else { genitive }).to_string());
+            if r > 0 {
+                words(r, out);
+            }
+            return;
+        }
+    }
+    let (h, r) = ((n / 100) as usize, (n % 100) as usize);
+    out.push((if r == 0 { HUNDREDS[h - 1] } else { HUNDREDS_STEM[h - 1] }).to_string());
+    if r > 0 {
+        below_100(r, out);
+    }
+}
+
+/// Spoken symbols (% $ € £ & + @ ° =); the amount comes first, the unit word after it.
+pub fn symbol(c: char) -> Option<&'static str> {
+    Some(match c {
+        '%' => "ಶೇಕಡಾ",
+        '$' => "ಡಾಲರ್",
+        '€' => "ಯೂರೋ",
+        '£' => "ಪೌಂಡ್",
+        '&' => "ಮತ್ತು",
+        '+' => "ಪ್ಲಸ್",
+        '@' => "ಅಟ್",
+        '°' => "ಡಿಗ್ರಿ",
+        '=' => "ಸಮ",
+        '¥' => "ಯೆನ್",
+        _ => return None,
+    })
 }
 
 fn cons(off: u32) -> &'static str {
@@ -66,14 +126,36 @@ mod tests {
     fn rules() {
         for (w, e) in [
             ("ಅತ್ತರು", "ˈɐtːɐɾu"),
-            ("ಹುಚ್ಚು", "ˈhucːu"),
-            ("ಸಂಬಳ", "ˈsɐmbɐɭɐ"),
-            ("ರೋಗ", "ˈɾoːɡɐ"),
+            ("ಹುಚ್ಚು", "hˈucːu"),
+            ("ಸಂಬಳ", "sˈɐmbɐɭɐ"),
+            ("ರೋಗ", "ɾˈoːɡɐ"),
             ("ಐದು", "ˈaidu"),
-            ("ಕ್ಷಣ", "ˈkʂɐɳɐ"),
-            ("ಬೆಳಗು", "ˈbeɭɐɡu"),
+            ("ಕ್ಷಣ", "kʂˈɐɳɐ"),
+            ("ಬೆಳಗು", "bˈeɭɐɡu"),
         ] {
             assert_eq!(p(w), e, "{w}");
         }
+    }
+
+    #[test]
+    fn numbers() {
+        for (n, e) in [
+            (0, "ಸೊನ್ನೆ"),
+            (21, "ಇಪ್ಪತ್ತು ಒಂದು"),
+            (100, "ನೂರು"),
+            (101, "ನೂರ ಒಂದು"),
+            (2024, "ಎರಡು ಸಾವಿರದ ಇಪ್ಪತ್ತು ನಾಲ್ಕು"),
+            (100000, "ಒಂದು ಲಕ್ಷ"),
+            (12345678, "ಒಂದು ಕೋಟಿಯ ಇಪ್ಪತ್ತು ಮೂರು ಲಕ್ಷದ ನಲವತ್ತು ಐದು ಸಾವಿರದ ಆರುನೂರ ಎಪ್ಪತ್ತು ಎಂಟು"),
+            (999999999, "ತೊಂಬತ್ತು ಒಂಬತ್ತು ಕೋಟಿಯ ತೊಂಬತ್ತು ಒಂಬತ್ತು ಲಕ್ಷದ ತೊಂಬತ್ತು ಒಂಬತ್ತು ಸಾವಿರದ ಒಂಬೈನೂರ ತೊಂಬತ್ತು ಒಂಬತ್ತು"),
+        ] {
+            assert_eq!(super::cardinal(n).join(" "), e, "{n}");
+        }
+        // never empty, never a panic, however large
+        assert!(!super::cardinal(u128::MAX).is_empty());
+        // the number words and symbols reach the phonemes (they were dropped when cardinal returned digits)
+        assert!(!p("5").is_empty() && !p("2024").is_empty() && !p("20%").is_empty() && !p("$5").is_empty());
+        assert_eq!(super::symbol('%'), Some("ಶೇಕಡಾ"));
+        assert!(p("3.14").split(' ').count() >= 3);
     }
 }

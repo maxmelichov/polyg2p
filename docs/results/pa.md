@@ -27,20 +27,39 @@ marks, and merges `ɑ/a/ä`, `ɪ/i`, `ʊ/u`, `ɦ/h`, gemination spelled `ː` or 
 
 | set | word acc | PER |
 |---|---|---|
-| all gold words, uniform | 82.4% | 4.9% |
+| all gold words, uniform | 83.2% | 4.7% |
 | espeak-ng (no Punjabi tone or devoicing rules) | 32.1% | 26.8% |
 
 Tone-aware scores (`PA_TONE=class`: tone class L/H counted at the vowel before it; `PA_TONE=strict`: exact
-contour and position as written), on all 1 360 words and on the 263 tone-marked gold words:
+contour and position as written), on all 1 360 words and on the 227 distinct tone-marked gold words:
 
-| score | all: ours / espeak | tone-marked 263: ours / espeak |
+| score | all: ours / espeak | tone-marked 227: ours / espeak |
 |---|---|---|
-| tone dropped (old score, `PA_TONE` unset) | 82.4% / 32.1% | 67.7% / 7.2% |
-| tone class + position counted | 78.2% / 31.8% | 44.9% / 4.6% |
-| exact contour counted | 73.6% / 31.8% | 19.4% / 4.6% |
+| tone dropped (`PA_TONE` unset) | 83.2% / 32.1% | 68.3% / 6.6% |
+| tone class + position counted | 79.0% / 31.8% | 47.6% / 4.4% |
+| exact contour counted | 74.5% / 31.8% | 20.3% / 4.4% |
 
-Rules tuned on this list; no held-out split; no frequency list exists for Punjabi in wordfreq.
+Rules tuned on this list; no held-out split (see below); no frequency list exists for Punjabi in wordfreq.
 
-Weak: the gold's contours are lexical (strict score 19.4% on tone words); the medial `ਹ` rule and the `ਅ` + C + C
+Weak: the gold's contours are lexical (strict score 20.3% on tone words); the medial `ਹ` rule and the `ਅ` + C + C
 schwa pattern are lexical in the gold (`ਅਹਾਰ` keeps `h`, `ਅਹਿਣ` loses it); a bindi after a long vowel is
 both a nasal vowel and a consonant in the gold, the rules always emit the consonant before a stop.
+
+## Scores are in-sample
+
+The rules were written and tuned against the same Wiktionary list the scores above come from; there is no held-out
+split, so the numbers are optimistic and say how well the rules reproduce that list, not how they generalise.
+Stress is not in the gold and is unscored. Re-measured on 2026-12-04 after the changes below (`tools/eval_acc.py pa --all`).
+
+`ਕ਼` is `q` (`ਕ਼ਿਸਮ qɪsəm`), joining the other nukta letters; `ˈ` is written before the first vowel.
+
+## Numbers and symbols
+
+`cardinal()` returns real number words (Indian system with Punjabi's 0-99 list, `ਸੌ`, `ਹਜ਼ਾਰ`, `ਲੱਖ`, `ਕਰੋੜ`); each is read back through `word`, so digits, years, percentages
+and amounts are spoken (they used to be dropped). `DECIMAL` is the word read for the decimal point and `symbol()` has
+`% $ € £ & + @ ° = ¥`. Numbers the scale words do not reach are read digit by digit. The tables were written from
+standard references for the language and are covered by `numbers` unit tests; a native-speaker pass is still open.
+Native-script digits (and the sentence-final danda) need the shared tokenizer: `indic::ascii_digits` is the
+conversion, but `text.rs` does not call it yet.
+
+`LETTERS` holds the English letter names as read in running text (ए बी सी style, spelled in the language's script and phonemized by its own rules), for acronyms.

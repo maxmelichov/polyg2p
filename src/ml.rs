@@ -13,18 +13,85 @@ use crate::indic;
 use crate::Out;
 
 pub const IMPLEMENTED: bool = true;
-pub const DECIMAL: &str = "";
-pub const LETTERS: Option<&[&str; 26]> = None;
+pub const DECIMAL: &str = "ദശാംശം";
+/// English letter names as spoken in ml text (ए बी सी style), phonemized by this module's own rules.
+pub const LETTERS: Option<&[&str; 26]> = Some(&["ˈe", "bˈi", "sˈi", "ɖˈi", "ˈi", "ˈefɨ", "ɟˈi", "ˈecːɨ", "ˈai", "ɟˈe", "kˈe", "ˈel", "ˈem", "ˈen", "ˈo", "pˈi", "kjˈu", "ˈaːɾ", "ˈesɨ", "ʈˈi", "jˈu", "ʋˈi", "ɖˈɐblju", "ˈeksɨ", "ʋˈai", "sˈeɖɨ"]);
 
 pub fn join(_outs: &mut [Out]) {}
 
-/// Stub: the number is kept as digits (no panic for any size).
-pub fn cardinal(n: u128) -> Vec<String> {
-    vec![n.to_string()]
+const ONES: [&str; 20] = ["പൂജ്യം", "ഒന്ന്", "രണ്ട്", "മൂന്ന്", "നാല്", "അഞ്ച്", "ആറ്", "ഏഴ്", "എട്ട്", "ഒൻപത്", "പത്ത്", "പതിനൊന്ന്", "പന്ത്രണ്ട്", "പതിമൂന്ന്", "പതിനാല്", "പതിനഞ്ച്", "പതിനാറ്", "പതിനേഴ്", "പതിനെട്ട്", "പത്തൊൻപത്"];
+const TENS: [&str; 8] = ["ഇരുപത്", "മുപ്പത്", "നാല്പത്", "അൻപത്", "അറുപത്", "എഴുപത്", "എൺപത്", "തൊണ്ണൂറ്"];
+/// Tens stem that joins the unit (ഇരുപത്തി + രണ്ട്).
+const TENS_STEM: [&str; 8] = ["ഇരുപത്തി", "മുപ്പത്തി", "നാല്പത്തി", "അൻപത്തി", "അറുപത്തി", "എഴുപത്തി", "എൺപത്തി", "തൊണ്ണൂറ്റി"];
+/// The unit after a tens stem: vowel-initial units take a glide (ഇരുപത്തി + യൊന്ന്).
+const UNITS_JOINED: [&str; 10] = ["", "യൊന്ന്", "രണ്ട്", "മൂന്ന്", "നാല്", "യഞ്ച്", "യാറ്", "യേഴ്", "യെട്ട്", "യൊൻപത്"];
+const HUNDREDS: [&str; 9] = ["നൂറ്", "ഇരുനൂറ്", "മുന്നൂറ്", "നാനൂറ്", "അഞ്ഞൂറ്", "അറുനൂറ്", "എഴുനൂറ്", "എണ്ണൂറ്", "തൊള്ളായിരം"];
+const HUNDREDS_STEM: [&str; 9] = ["നൂറ്റി", "ഇരുനൂറ്റി", "മുന്നൂറ്റി", "നാനൂറ്റി", "അഞ്ഞൂറ്റി", "അറുനൂറ്റി", "എഴുനൂറ്റി", "എണ്ണൂറ്റി", "തൊള്ളായിരത്തി"];
+
+fn below_100(n: usize, out: &mut Vec<String>) {
+    if n < 20 {
+        out.push(ONES[n].to_string());
+    } else if n % 10 == 0 {
+        out.push(TENS[n / 10 - 2].to_string());
+    } else {
+        out.push(format!("{}{}", TENS_STEM[n / 10 - 2], UNITS_JOINED[n % 10]));
+    }
 }
 
-pub fn symbol(_c: char) -> Option<&'static str> {
-    None
+/// Cardinals: tens and units compound into one word (ഇരുപത്തിയൊന്ന്), hundreds have a stem before a remainder
+/// (നൂറ് / നൂറ്റി), then ആയിരം, ലക്ഷം, കോടി (ആയിരത്തി, ലക്ഷത്തി before a remainder). From 10^14 up the digits are
+/// read one by one.
+pub fn cardinal(n: u128) -> Vec<String> {
+    if n >= 100_000_000_000_000 {
+        return n.to_string().chars().map(|d| ONES[d as usize - '0' as usize].to_string()).collect();
+    }
+    let mut out = Vec::new();
+    words(n, &mut out);
+    out
+}
+
+fn words(n: u128, out: &mut Vec<String>) {
+    if n < 100 {
+        below_100(n as usize, out);
+        return;
+    }
+    for (v, alone, stem) in [(10_000_000u128, "കോടി", "കോടി"), (100_000, "ലക്ഷം", "ലക്ഷത്തി"), (1_000, "ആയിരം", "ആയിരത്തി")] {
+        if n >= v {
+            let (q, r) = (n / v, n % v);
+            if q == 1 && v != 1_000 {
+                out.push("ഒരു".to_string());
+            } else if q > 1 {
+                words(q, out);
+            }
+            out.push((if r == 0 { alone } else { stem }).to_string());
+            if r > 0 {
+                words(r, out);
+            }
+            return;
+        }
+    }
+    let (h, r) = ((n / 100) as usize, (n % 100) as usize);
+    out.push((if r == 0 { HUNDREDS[h - 1] } else { HUNDREDS_STEM[h - 1] }).to_string());
+    if r > 0 {
+        below_100(r, out);
+    }
+}
+
+/// Spoken symbols (% $ € £ & + @ ° =); the amount comes first, the unit word after it.
+pub fn symbol(c: char) -> Option<&'static str> {
+    Some(match c {
+        '%' => "ശതമാനം",
+        '$' => "ഡോളർ",
+        '€' => "യൂറോ",
+        '£' => "പൗണ്ട്",
+        '&' => "ആൻഡ്",
+        '+' => "പ്ലസ്",
+        '@' => "അറ്റ്",
+        '°' => "ഡിഗ്രി",
+        '=' => "സമം",
+        '¥' => "യെൻ",
+        _ => return None,
+    })
 }
 
 fn cons(off: u32) -> &'static str {
@@ -53,7 +120,11 @@ const CFG: Cfg = Cfg { base: indic::MLYM, inh: "ɐ", cons, vowel, voicing: true,
 
 pub fn word(lw: &str) -> String {
     // ന before a dental stop is dental (അന്താക്ഷരി ɐn̪t̪aːkʂɐɾi)
-    dravid::word(lw, &CFG).replace("nt", "n̪t").replace("nd", "n̪d")
+    // ന്റ is the alveolar stop cluster with a trill release, standard ndr (എന്റെ ˈendre); the ന + virama + റ
+    // cluster reads "nr" here. Stops after a nasal stay voiceless (സന്തോഷം sɐn̪t̪oːʂɐm): Malayalam contrasts ന്ത
+    // with ന്ദ, and all 539 gold words with ന്ത മ്പ ങ്ക ഞ്ച are voiceless, so voicing them (espeak does) would merge
+    // the two letters.
+    dravid::word(lw, &CFG).replace("nt", "n̪t").replace("nd", "n̪d").replace("nr", "ndr")
 }
 
 #[cfg(test)]
@@ -67,9 +138,12 @@ mod tests {
     #[test]
     fn rules() {
         for (w, e) in [
+            ("എന്റെ", "ˈendre"),
+            ("സന്തോഷം", "sˈɐn̪toːʂɐm"),
+            ("അവന്‍", "ˈɐʋɐn"), // legacy chillu: n + virama + ZWJ, no closing vowel
             ("അട്ടുക", "ˈɐʈːuɡɐ"),
             ("അങ്കം", "ˈɐŋkɐm"),
-            ("കടുപ്പ്", "ˈkɐɖupːɨ"),
+            ("കടുപ്പ്", "kˈɐɖupːɨ"),
             ("ആചരിക്കുക", "ˈaːɟɐɾikːuɡɐ"),
             ("അടിയന്തര", "ˈɐɖijɐn̪tɐɾɐ"),
             ("അണ്ടി", "ˈɐɳɖi"),
@@ -78,5 +152,27 @@ mod tests {
         ] {
             assert_eq!(p(w), e, "{w}");
         }
+    }
+
+    #[test]
+    fn numbers() {
+        for (n, e) in [
+            (0, "പൂജ്യം"),
+            (21, "ഇരുപത്തിയൊന്ന്"),
+            (100, "നൂറ്"),
+            (101, "നൂറ്റി ഒന്ന്"),
+            (2024, "രണ്ട് ആയിരത്തി ഇരുപത്തിനാല്"),
+            (100000, "ഒരു ലക്ഷം"),
+            (12345678, "ഒരു കോടി ഇരുപത്തിമൂന്ന് ലക്ഷത്തി നാല്പത്തിയഞ്ച് ആയിരത്തി അറുനൂറ്റി എഴുപത്തിയെട്ട്"),
+            (999999999, "തൊണ്ണൂറ്റിയൊൻപത് കോടി തൊണ്ണൂറ്റിയൊൻപത് ലക്ഷത്തി തൊണ്ണൂറ്റിയൊൻപത് ആയിരത്തി തൊള്ളായിരത്തി തൊണ്ണൂറ്റിയൊൻപത്"),
+        ] {
+            assert_eq!(super::cardinal(n).join(" "), e, "{n}");
+        }
+        // never empty, never a panic, however large
+        assert!(!super::cardinal(u128::MAX).is_empty());
+        // the number words and symbols reach the phonemes (they were dropped when cardinal returned digits)
+        assert!(!p("5").is_empty() && !p("2024").is_empty() && !p("20%").is_empty() && !p("$5").is_empty());
+        assert_eq!(super::symbol('%'), Some("ശതമാനം"));
+        assert!(p("3.14").split(' ').count() >= 3);
     }
 }

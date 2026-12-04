@@ -27,4 +27,23 @@ Rules tuned on this list (the `ச`, cluster and final-stop voicing choices were
 split. Espeak writes no Tamil voicing at all, which is most of its gap.
 
 Weak: compound-word boundaries (`அடிபந்தாட்டம்` starts its second word voiceless), `ஃ` other than before `ப ஜ`,
-loan-word `ட` (voiced word-initially in `டாக்டர்`), `ஸ ஷ ஹ` clusters; digits stay digits.
+loan-word `ட` (voiced word-initially in `டாக்டர்`), `ஸ ஷ ஹ` clusters.
+
+## Scores are in-sample
+
+The rules were written and tuned against the same Wiktionary list the scores above come from; there is no held-out
+split, so the numbers are optimistic and say how well the rules reproduce that list, not how they generalise.
+Stress is not in the gold and is unscored. Re-measured on 2026-12-04 after the changes below (`tools/eval_acc.py ta --all`).
+
+`ˈ` is written before the first vowel (espeak placement).
+
+## Numbers and symbols
+
+`cardinal()` returns real number words (compounding: tens and hundreds take a stem before a following number (`இருபத்து ஒன்று`, `நூற்று ஒன்று`), `ஆயிரம்`, `லட்சம்`, `கோடி`); each is read back through `word`, so digits, years, percentages
+and amounts are spoken (they used to be dropped). `DECIMAL` is the word read for the decimal point and `symbol()` has
+`% $ € £ & + @ ° = ¥`. Numbers the scale words do not reach are read digit by digit. The tables were written from
+standard references for the language and are covered by `numbers` unit tests; a native-speaker pass is still open.
+Native-script digits (and the sentence-final danda) need the shared tokenizer: `indic::ascii_digits` is the
+conversion, but `text.rs` does not call it yet.
+
+`LETTERS` holds the English letter names as read in running text (ए बी सी style, spelled in the language's script and phonemized by its own rules), for acronyms.

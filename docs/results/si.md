@@ -28,4 +28,23 @@ Rules tuned on these lists (the `ණ ළ` choice was set by measuring); no held-
 the gap is small.
 
 Weak: the `a` / `ə` split and the `u / o` pairs in the gold (`ඔද` is `uda`) are lexical; `ඥ`, `ඏ ඐ` and
-other rare letters; the vowel `ඇ` vs `ඈ` length; digits stay digits.
+other rare letters; the vowel `ඇ` vs `ඈ` length.
+
+## Scores are in-sample
+
+The rules were written and tuned against the same Wiktionary list the scores above come from; there is no held-out
+split, so the numbers are optimistic and say how well the rules reproduce that list, not how they generalise.
+Stress is not in the gold and is unscored. Re-measured on 2026-12-04 after the changes below (`tools/eval_acc.py si --all`).
+
+`ˈ` is written before the first vowel (espeak placement).
+
+## Numbers and symbols
+
+`cardinal()` returns real number words (tens stem + unit (`විසි එක`), hundreds as one word (`දෙසිය`), `දහස`, `ලක්ෂ`, `කෝටි`); each is read back through `word`, so digits, years, percentages
+and amounts are spoken (they used to be dropped). `DECIMAL` is the word read for the decimal point and `symbol()` has
+`% $ € £ & + @ ° = ¥`. Numbers the scale words do not reach are read digit by digit. The tables were written from
+standard references for the language and are covered by `numbers` unit tests; a native-speaker pass is still open.
+Native-script digits (and the sentence-final danda) need the shared tokenizer: `indic::ascii_digits` is the
+conversion, but `text.rs` does not call it yet.
+
+`LETTERS` holds the English letter names as read in running text (ए बी सी style, spelled in the language's script and phonemized by its own rules), for acronyms.

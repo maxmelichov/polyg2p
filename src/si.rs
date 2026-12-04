@@ -12,18 +12,79 @@
 use crate::Out;
 
 pub const IMPLEMENTED: bool = true;
-pub const DECIMAL: &str = "";
-pub const LETTERS: Option<&[&str; 26]> = None;
+pub const DECIMAL: &str = "දශම";
+/// English letter names as spoken in si text (ए बी सी style), phonemized by this module's own rules.
+pub const LETTERS: Option<&[&str; 26]> = Some(&["ˈe", "bˈiː", "sˈiː", "ɖˈiː", "ˈiː", "ˈef", "ʤˈiː", "ˈeʧ", "ˈɐji", "ʤˈeː", "kˈeː", "ˈel", "ˈem", "ˈen", "ˈoː", "pˈiː", "kˈiʋ", "ˈaːr", "ˈes", "ʈˈiː", "jˈuː", "ʋˈiː", "ɖˈɐbliʋ", "ˈeks", "ʋˈɐji", "sˈeɖ"]);
 
 pub fn join(_outs: &mut [Out]) {}
 
-/// Stub: the number is kept as digits (no panic for any size).
-pub fn cardinal(n: u128) -> Vec<String> {
-    vec![n.to_string()]
+const ONES: [&str; 20] = ["බිංදුව", "එක", "දෙක", "තුන", "හතර", "පහ", "හය", "හත", "අට", "නවය", "දහය", "එකොළහ", "දොළහ", "දහතුන", "දහහතර", "පහළොව", "දහසය", "දහහත", "දහඅට", "දහනවය"];
+const TENS: [&str; 8] = ["විස්ස", "තිහ", "හතළිහ", "පනහ", "හැට", "හැත්තෑව", "අසූව", "අනූව"];
+/// Tens stem that joins a unit (විසි එක).
+const TENS_STEM: [&str; 8] = ["විසි", "තිස්", "හතලිස්", "පනස්", "හැට", "හැත්තෑ", "අසූ", "අනූ"];
+const HUNDREDS: [&str; 9] = ["සීය", "දෙසීය", "තුන්සීය", "හාරසීය", "පන්සීය", "හයසීය", "හත්සීය", "අටසීය", "නවසීය"];
+const HUNDREDS_STEM: [&str; 9] = ["එකසිය", "දෙසිය", "තුන්සිය", "හාරසිය", "පන්සිය", "හයසිය", "හත්සිය", "අටසිය", "නවසිය"];
+
+fn below_100(n: usize, out: &mut Vec<String>) {
+    if n < 20 {
+        out.push(ONES[n].to_string());
+    } else if n % 10 == 0 {
+        out.push(TENS[n / 10 - 2].to_string());
+    } else {
+        out.push(TENS_STEM[n / 10 - 2].to_string());
+        out.push(ONES[n % 10].to_string());
+    }
 }
 
-pub fn symbol(_c: char) -> Option<&'static str> {
-    None
+/// Cardinals: 21-99 are a tens stem + unit; hundreds are one word (දෙසිය) with a stem before a remainder;
+/// දහස, ලක්ෂ, කෝටි. From 10^14 up the digits are read one by one.
+pub fn cardinal(n: u128) -> Vec<String> {
+    if n >= 100_000_000_000_000 {
+        return n.to_string().chars().map(|d| ONES[d as usize - '0' as usize].to_string()).collect();
+    }
+    let mut out = Vec::new();
+    words(n, &mut out);
+    out
+}
+
+fn words(n: u128, out: &mut Vec<String>) {
+    if n < 100 {
+        below_100(n as usize, out);
+        return;
+    }
+    for (v, scale) in [(10_000_000u128, "කෝටි"), (100_000, "ලක්ෂ"), (1_000, "දහස")] {
+        if n >= v {
+            let (q, r) = (n / v, n % v);
+            words(q, out);
+            out.push(scale.to_string());
+            if r > 0 {
+                words(r, out);
+            }
+            return;
+        }
+    }
+    let (h, r) = ((n / 100) as usize, (n % 100) as usize);
+    out.push((if r == 0 { HUNDREDS[h - 1] } else { HUNDREDS_STEM[h - 1] }).to_string());
+    if r > 0 {
+        below_100(r, out);
+    }
+}
+
+/// Spoken symbols (% $ € £ & + @ ° =); the amount comes first, the unit word after it.
+pub fn symbol(c: char) -> Option<&'static str> {
+    Some(match c {
+        '%' => "සියයට",
+        '$' => "ඩොලර්",
+        '€' => "යුරෝ",
+        '£' => "පවුම්",
+        '&' => "සහ",
+        '+' => "ප්ලස්",
+        '@' => "ඇට්",
+        '°' => "අංශක",
+        '=' => "සමාන",
+        '¥' => "යෙන්",
+        _ => return None,
+    })
 }
 
 fn cons(c: char) -> Option<&'static str> {
@@ -125,7 +186,7 @@ pub fn word(lw: &str) -> String {
     if !any {
         return String::new();
     }
-    format!("ˈ{out}")
+    crate::indic::mark_stress(&out)
 }
 
 #[cfg(test)]
@@ -139,16 +200,38 @@ mod tests {
     #[test]
     fn rules() {
         for (w, e) in [
-            ("කන", "ˈkɐnə"),
-            ("කුරුල්ලා", "ˈkurulːaː"),
+            ("කන", "kˈɐnə"),
+            ("කුරුල්ලා", "kˈurulːaː"),
             ("අප්පා", "ˈɐpːaː"),
             ("ඉස්සර", "ˈisːərə"),
-            ("බඳිනවා", "ˈbɐndinəʋaː"),
-            ("කොම්බුව", "ˈkombuʋə"),
-            ("රත්නපුර", "ˈrɐtnəpurə"),
-            ("ගිගුරනවා", "ˈɡiɡurənəʋaː"),
+            ("බඳිනවා", "bˈɐndinəʋaː"),
+            ("කොම්බුව", "kˈombuʋə"),
+            ("රත්නපුර", "rˈɐtnəpurə"),
+            ("ගිගුරනවා", "ɡˈiɡurənəʋaː"),
         ] {
             assert_eq!(p(w), e, "{w}");
         }
+    }
+
+    #[test]
+    fn numbers() {
+        for (n, e) in [
+            (0, "බිංදුව"),
+            (21, "විසි එක"),
+            (100, "සීය"),
+            (101, "එකසිය එක"),
+            (2024, "දෙක දහස විසි හතර"),
+            (100000, "එක ලක්ෂ"),
+            (12345678, "එක කෝටි විසි තුන ලක්ෂ හතලිස් පහ දහස හයසිය හැත්තෑ අට"),
+            (999999999, "අනූ නවය කෝටි අනූ නවය ලක්ෂ අනූ නවය දහස නවසිය අනූ නවය"),
+        ] {
+            assert_eq!(super::cardinal(n).join(" "), e, "{n}");
+        }
+        // never empty, never a panic, however large
+        assert!(!super::cardinal(u128::MAX).is_empty());
+        // the number words and symbols reach the phonemes (they were dropped when cardinal returned digits)
+        assert!(!p("5").is_empty() && !p("2024").is_empty() && !p("20%").is_empty() && !p("$5").is_empty());
+        assert_eq!(super::symbol('%'), Some("සියයට"));
+        assert!(p("3.14").split(' ').count() >= 3);
     }
 }

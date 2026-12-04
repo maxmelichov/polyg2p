@@ -1,38 +1,71 @@
 //! Punjabi (Gurmukhi) grapheme-to-phoneme rules in espeak-ng notation, rules only.
 //!
 //! Built on the Brahmic decoder (`indic.rs`). The Punjabi rules:
-//! * tones are not written (the model vocabulary has no tone letters); their segmental trace is: the
-//!   voiced aspirates `ਘ ਝ ਢ ਧ ਭ` are voiceless unaspirated word-initially (`ਭਾਦੋਂ pˈaːdõː`) and plain voiced
-//!   elsewhere (`ਸੋਧਣਾ`), and a medial `ਹ` is silent (the gold carries a tone mark there);
+//! * tones are written as Chao letters right after the tone-bearing vowel: the voiced aspirates
+//!   `ਘ ਝ ਢ ਧ ਭ` are voiceless unaspirated word-initially with a low tone `˩` on the next vowel
+//!   (`ਘਾਤ kaː˩t`), plain voiced elsewhere with a high tone `˥` on the vowel before (`ਸੋਧਣਾ soː˥dɳaː`),
+//!   and a medial or final `ਹ` is silent with a high tone on the vowel before (`ਇਹ ɪ˥`);
 //! * `ੱ` (addak) lengthens the next consonant (`ਉੱਡਣਾ ʊɖːɳaː`); `ੰ` and `ਂ` are the homorganic nasal before a
 //!   stop and a nasalised vowel elsewhere; `ਁ` nasalises;
 //! * schwa: word-final dropped (kept after a conjunct, which Gurmukhi hardly writes), medial dropped left
 //!   to right in VC_CV (`ਖੁਸਰਾ`, `ਸਵਰਨ`), never in the first syllable and never straight after a dropped one;
-//! * nukta letters `ਸ਼ ਖ਼ ਗ਼ ਜ਼ ਫ਼ ਲ਼ ੜ` are `ʃ x ɣ z f ɭ ɽ`. Stress on the first syllable.
+//! * nukta letters `ਸ਼ ਕ਼ ਖ਼ ਗ਼ ਜ਼ ਫ਼ ਲ਼ ੜ` are `ʃ q x ɣ z f ɭ ɽ`. Stress on the first syllable.
 
 use crate::hi::{nasal_of, place};
 use crate::indic::{self, U};
 use crate::Out;
 
 pub const IMPLEMENTED: bool = true;
-pub const DECIMAL: &str = "";
-pub const LETTERS: Option<&[&str; 26]> = None;
+pub const DECIMAL: &str = "ਦਸ਼ਮਲਵ";
+/// English letter names as spoken in pa text (ए बी सी style), phonemized by this module's own rules.
+pub const LETTERS: Option<&[&str; 26]> = Some(&["ˈeː", "bˈiː", "sˈiː", "ɖˈiː", "ˈiː", "ˈɛːpʰː", "ʤˈiː", "ˈɛːʧː", "ˈaːiː", "ʤˈeː", "kˈeː", "ˈɛːlː", "ˈɛːmː", "ˈɛːnː", "ˈoː", "pˈiː", "kˈɪuː", "ˈaːɾ", "ˈɛːsː", "ʈˈiː", "jˈuː", "ʋˈiː", "ɖˈəbləjuː", "ˈɛːkəs", "ʋˈaːiː", "zˈɛːɖː"]);
 
 pub fn join(_outs: &mut [Out]) {}
 
-/// Stub: the number is kept as digits (no panic for any size).
+const NUM: indic::Indian = indic::Indian {
+    ones: "ਸਿਫ਼ਰ ਇੱਕ ਦੋ ਤਿੰਨ ਚਾਰ ਪੰਜ ਛੇ ਸੱਤ ਅੱਠ ਨੌਂ \
+           ਦਸ ਗਿਆਰਾਂ ਬਾਰਾਂ ਤੇਰਾਂ ਚੌਦਾਂ ਪੰਦਰਾਂ ਸੋਲਾਂ ਸਤਾਰਾਂ ਅਠਾਰਾਂ ਉੱਨੀ \
+           ਵੀਹ ਇੱਕੀ ਬਾਈ ਤੇਈ ਚੌਵੀ ਪੰਝੀ ਛੱਬੀ ਸਤਾਈ ਅਠਾਈ ਉਨੱਤੀ \
+           ਤੀਹ ਇਕੱਤੀ ਬੱਤੀ ਤੇਤੀ ਚੌਂਤੀ ਪੈਂਤੀ ਛੱਤੀ ਸੈਂਤੀ ਅਠੱਤੀ ਉਨਤਾਲੀ \
+           ਚਾਲੀ ਇਕਤਾਲੀ ਬਤਾਲੀ ਤਰਤਾਲੀ ਚੌਤਾਲੀ ਪੰਜਤਾਲੀ ਛਿਆਲੀ ਸੰਤਾਲੀ ਅਠਤਾਲੀ ਉਨੰਜਾ \
+           ਪੰਜਾਹ ਇਕਵੰਜਾ ਬਵੰਜਾ ਤਰਵੰਜਾ ਚਰਵੰਜਾ ਪਚਵੰਜਾ ਛਪੰਜਾ ਸਤਵੰਜਾ ਅਠਵੰਜਾ ਉਨਾਹਠ \
+           ਸੱਠ ਇਕਾਹਠ ਬਾਹਠ ਤਰੇਹਠ ਚੌਂਹਠ ਪੈਂਹਠ ਛਿਆਹਠ ਸਤਾਹਠ ਅਠਾਹਠ ਉਨੱਤਰ \
+           ਸੱਤਰ ਇਕਹੱਤਰ ਬਹੱਤਰ ਤਿਹੱਤਰ ਚੌਹੱਤਰ ਪਚੱਤਰ ਛਿਹੱਤਰ ਸਤੱਤਰ ਅਠੱਤਰ ਉਨਾਸੀ \
+           ਅੱਸੀ ਇਕਾਸੀ ਬਿਆਸੀ ਤਿਰਾਸੀ ਚੁਰਾਸੀ ਪਚਾਸੀ ਛਿਆਸੀ ਸਤਾਸੀ ਅਠਾਸੀ ਉਨਾਨਵੇਂ \
+           ਨੱਬੇ ਇਕਾਨਵੇਂ ਬਾਨਵੇਂ ਤਰਾਨਵੇਂ ਚੌਰਾਨਵੇਂ ਪਚਾਨਵੇਂ ਛਿਆਨਵੇਂ ਸਤਾਨਵੇਂ ਅਠਾਨਵੇਂ ਨੜਿੰਨਵੇਂ",
+    hundred: "ਇੱਕ_ਸੌ ਦੋ_ਸੌ ਤਿੰਨ_ਸੌ ਚਾਰ_ਸੌ ਪੰਜ_ਸੌ ਛੇ_ਸੌ ਸੱਤ_ਸੌ ਅੱਠ_ਸੌ ਨੌਂ_ਸੌ",
+    hundred_rem: "ਇੱਕ_ਸੌ ਦੋ_ਸੌ ਤਿੰਨ_ਸੌ ਚਾਰ_ਸੌ ਪੰਜ_ਸੌ ਛੇ_ਸੌ ਸੱਤ_ਸੌ ਅੱਠ_ਸੌ ਨੌਂ_ਸੌ",
+    scales: ["ਹਜ਼ਾਰ", "ਲੱਖ", "ਕਰੋੜ", "ਅਰਬ", "ਖਰਬ"],
+    max: 1_000_000_000_000_000,
+};
+
+/// Cardinals in the Indian system; numbers the scale words do not reach are read digit by digit.
 pub fn cardinal(n: u128) -> Vec<String> {
-    vec![n.to_string()]
+    NUM.cardinal(n)
 }
 
-pub fn symbol(_c: char) -> Option<&'static str> {
-    None
+/// Spoken symbols (% $ € £ & + @ ° =); the amount comes first, the unit word after it.
+pub fn symbol(c: char) -> Option<&'static str> {
+    Some(match c {
+        '%' => "ਪ੍ਰਤੀਸ਼ਤ",
+        '$' => "ਡਾਲਰ",
+        '€' => "ਯੂਰੋ",
+        '£' => "ਪੌਂਡ",
+        '&' => "ਅਤੇ",
+        '+' => "ਪਲੱਸ",
+        '@' => "ਐਟ",
+        '°' => "ਡਿਗਰੀ",
+        '=' => "ਬਰਾਬਰ",
+        '¥' => "ਯੇਨ",
+        _ => return None,
+    })
 }
 
 /// `initial`: word-initial position (voiced aspirates devoice there).
 fn cons(off: u32, nukta: bool, initial: bool) -> &'static str {
     if nukta {
         match off {
+            0x15 => return "q", // ਕ਼ (ਕ਼ਿਸਮ qɪsəm)
             0x16 => return "x",
             0x17 => return "ɣ",
             0x1C => return "z",
@@ -129,6 +162,7 @@ pub fn word(lw: &str) -> String {
     let mut out = String::new();
     let mut last_vowel = false; // the previous segment is a vowel
     let mut vend = 0usize; // byte offset in `out` just after the last vowel (tone and nasal marks go there)
+    let mut vstart: Option<usize> = None; // byte offset of the first vowel: espeak puts ˈ right before it
     let mut pending_low = false; // a word-initial voiced aspirate: LOW tone on the next vowel
     let mut has_seg = false;
     let mut i = 0;
@@ -167,6 +201,7 @@ pub fn word(lw: &str) -> String {
             }
             U::Inh => {
                 if keep[i] {
+                    vstart.get_or_insert(out.len());
                     out.push('ə');
                     vend = out.len();
                     last_vowel = true;
@@ -177,6 +212,7 @@ pub fn word(lw: &str) -> String {
                 }
             }
             U::V(v) => {
+                vstart.get_or_insert(out.len());
                 out.push_str(vowel(*v));
                 vend = out.len();
                 last_vowel = true;
@@ -208,7 +244,8 @@ pub fn word(lw: &str) -> String {
         has_seg = true;
         i += 1;
     }
-    format!("ˈ{out}")
+    out.insert(vstart.unwrap_or(0), 'ˈ');
+    out
 }
 
 #[cfg(test)]
@@ -222,21 +259,22 @@ mod tests {
     #[test]
     fn rules() {
         for (w, e) in [
-            ("ਪਰ", "ˈpəɾ"),
-            ("ਸਚ", "ˈsəʧ"),
+            ("ਕ਼ਿਸਮ", "qˈɪsəm"),
+            ("ਪਰ", "pˈəɾ"),
+            ("ਸਚ", "sˈəʧ"),
             ("ਅੱਖ", "ˈəkʰː"),
-            ("ਭਾਦੋਂ", "ˈpaː˩dõː"),
-            ("ਸੋਧਣਾ", "ˈsoː˥dɳaː"),
-            ("ਖੁਸਰਾ", "ˈkʰʊsɾaː"),
-            ("ਬੰਦ", "ˈbənd"),
+            ("ਭਾਦੋਂ", "pˈaː˩dõː"),
+            ("ਸੋਧਣਾ", "sˈoː˥dɳaː"),
+            ("ਖੁਸਰਾ", "kʰˈʊsɾaː"),
+            ("ਬੰਦ", "bˈənd"),
             ("ਇਹ", "ˈɪ˥"),
             ("ਉੱਡਣਾ", "ˈʊɖːɳaː"),
-            ("ਹੈ", "ˈɦɛː"),
-            ("ਘਾਤ", "ˈkaː˩t"),
-            ("ਕਹਿਣਾ", "ˈkə˥ɪɳaː"),
+            ("ਹੈ", "ɦˈɛː"),
+            ("ਘਾਤ", "kˈaː˩t"),
+            ("ਕਹਿਣਾ", "kˈə˥ɪɳaː"),
             ("ਅੰਨ੍ਹਾ", "ˈə̃˥naː"),
             ("ਅੱਧ", "ˈə˥dː"),
-            ("ਕਾਹਵਾ", "ˈkaː˥ʋaː"),
+            ("ਕਾਹਵਾ", "kˈaː˥ʋaː"),
         ] {
             assert_eq!(p(w), e, "{w}");
         }
@@ -246,16 +284,38 @@ mod tests {
     fn tone() {
         // initial voiced aspirate: voiceless + LOW on the next vowel; medial one: voiced + HIGH on the vowel before;
         // medial / final ਹ and ੍ਹ: silent + HIGH on the vowel before; initial ਹ keeps ɦ and has no tone
-        assert_eq!(p("ਘਾਤ"), "ˈkaː˩t");
-        assert_eq!(p("ਭਾਦੋਂ"), "ˈpaː˩do\u{303}ː");
-        assert_eq!(p("ਸੋਧਣਾ"), "ˈsoː˥dɳaː");
+        assert_eq!(p("ਘਾਤ"), "kˈaː˩t");
+        assert_eq!(p("ਭਾਦੋਂ"), "pˈaː˩do\u{303}ː");
+        assert_eq!(p("ਸੋਧਣਾ"), "sˈoː˥dɳaː");
         assert_eq!(p("ਇਹ"), "ˈɪ˥");
-        assert_eq!(p("ਕਾਹਵਾ"), "ˈkaː˥ʋaː");
-        assert_eq!(p("ਹੈ"), "ˈɦɛː");
+        assert_eq!(p("ਕਾਹਵਾ"), "kˈaː˥ʋaː");
+        assert_eq!(p("ਹੈ"), "ɦˈɛː");
         assert!(p("ਅੰਨ੍ਹਾ").contains('˥'));
         // every tone letter is a vocabulary character and survives the final fold
         for c in p("ਘਾਤ ਸੋਧਣਾ").chars().filter(|c| "˥˦˧˨˩".contains(*c)) {
             assert!("˥˦˧˨˩".contains(c));
         }
+    }
+
+    #[test]
+    fn numbers() {
+        for (n, e) in [
+            (0, "ਸਿਫ਼ਰ"),
+            (21, "ਇੱਕੀ"),
+            (100, "ਇੱਕ ਸੌ"),
+            (101, "ਇੱਕ ਸੌ ਇੱਕ"),
+            (2024, "ਦੋ ਹਜ਼ਾਰ ਚੌਵੀ"),
+            (100000, "ਇੱਕ ਲੱਖ"),
+            (12345678, "ਇੱਕ ਕਰੋੜ ਤੇਈ ਲੱਖ ਪੰਜਤਾਲੀ ਹਜ਼ਾਰ ਛੇ ਸੌ ਅਠੱਤਰ"),
+            (999999999, "ਨੜਿੰਨਵੇਂ ਕਰੋੜ ਨੜਿੰਨਵੇਂ ਲੱਖ ਨੜਿੰਨਵੇਂ ਹਜ਼ਾਰ ਨੌਂ ਸੌ ਨੜਿੰਨਵੇਂ"),
+        ] {
+            assert_eq!(super::cardinal(n).join(" "), e, "{n}");
+        }
+        // never empty, never a panic, however large
+        assert!(!super::cardinal(u128::MAX).is_empty());
+        // the number words and symbols reach the phonemes (they were dropped when cardinal returned digits)
+        assert!(!p("5").is_empty() && !p("2024").is_empty() && !p("20%").is_empty() && !p("$5").is_empty());
+        assert_eq!(super::symbol('%'), Some("ਪ੍ਰਤੀਸ਼ਤ"));
+        assert!(p("3.14").split(' ').count() >= 3);
     }
 }
