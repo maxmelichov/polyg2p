@@ -1,0 +1,31 @@
+# Sinhala (`si`)
+
+Rules only (`src/si.rs`; Sinhala's block layout differs from the other abugidas, so it has its own decoder).
+Notation is espeak-ng's.
+
+## Rules
+
+* The al-lakuna is written, so the inherent vowel is read wherever it shows: `ɐ` in the first syllable and `ə`
+  after it (espeak's pattern). The `a` / `ə` choice is lexical in Sinhala and the gold mixes them, so the
+  collapse merges `ɐ ə a` and it is not scored.
+* Prenasalised letters `ඟ ඦ ඬ ඳ ඹ` are `ŋɡ ɲdʒ ɳɖ nd mb`; aspirates (`ඛ ඝ ඡ ඣ ඨ ඪ ථ ධ ඵ භ`) are the plain stops;
+  `ෂ ශ` are `ʃ`; `ණ ළ` are read `n l` (the gold writes `n l`); a doubled consonant is long (`ස්ස sː`).
+* Stress on the first syllable (espeak writes secondary stress too; not written here).
+
+## Accuracy vs Wiktionary (WikiPron `sin_sinh_broad.tsv`)
+
+**Indicative only: the broad list has just 378 words after the letters-only filter (< 500).**
+`tools/collapse_si.py` merges `ɐ ə a`, prenasalisation spellings, glide marks, `ɾ ɹ r`, gemination spelled
+`ː` or doubled.
+
+| set | word acc | PER |
+|---|---|---|
+| all 378 broad gold words, uniform | 88.1% | 2.5% |
+| the 621-word narrow list, same rules and collapse | 85.8% | 2.5% |
+| espeak-ng, broad / narrow | 82.0% / 83.4% | 3.4% / 3.2% |
+
+Rules tuned on these lists (the `ණ ළ` choice was set by measuring); no held-out split; espeak is close, so
+the gap is small.
+
+Weak: the `a` / `ə` split and the `u / o` pairs in the gold (`ඔද` is `uda`) are lexical; `ඥ`, `ඏ ඐ` and
+other rare letters; the vowel `ඇ` vs `ඈ` length; digits stay digits.

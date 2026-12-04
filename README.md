@@ -133,6 +133,7 @@ adds the optional CC BY-SA lexicons described under [Licensing](#licensing).
 | Telugu | `te` | rules: Telugu script via the shared Dravidian reader ([results](docs/results/te.md)) | **99.0%** (all gold words, uniform) | | 79.9% |
 | Kannada | `kn` | rules: Kannada script via the shared Dravidian reader ([results](docs/results/kn.md)) | **99.4%** (all gold words, uniform) | | 62.8% |
 | Malayalam | `ml` | rules: Malayalam script, stop voicing, chandrakkala ([results](docs/results/ml.md)) | **90.5%** (all gold words, uniform) | | 60.1% |
+| Sinhala | `si` | rules: Sinhala script, al-lakuna, prenasalised letters ([results](docs/results/si.md)) | 88.1% on a 378-word gold (indicative only; vowel a/ə not scored) | | 82.0% |
 
 ¹ Built from Wiktionary, so scoring on Wiktionary is optimistic. On a
 held-out 10% split the Dutch lexicon adds 1.8 points and the Swedish one 3.0.
