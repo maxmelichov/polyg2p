@@ -305,7 +305,7 @@ fn modifier(q: u128, out: &mut Vec<String>) {
 fn xh_number(n: u128, out: &mut Vec<String>) {
     let (m, k, r) = (n / 1_000_000, (n / 1000) % 1000, n % 1000);
     let mut prev: Option<&str> = None; // relative concord of the head noun just written
-    let mut head = |out: &mut Vec<String>, prev: &mut Option<&'static str>, w: &str, rel: &'static str| {
+    let head = |out: &mut Vec<String>, prev: &mut Option<&'static str>, w: &str, rel: &'static str| {
         out.push(match *prev { Some(p) => link(p, w), None => w.to_string() });
         *prev = Some(rel);
     };

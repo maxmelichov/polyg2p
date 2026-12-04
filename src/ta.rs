@@ -145,9 +145,8 @@ pub fn word(lw: &str) -> String {
     let mut any = false;
     // ஃ before ப / ஜ writes the loan consonant f / z (ஃபோன் foːn); the consonant that follows is replaced
     let mut loan: Option<&str> = None;
-    let mut prev_nya = false;
     while i < n {
-        prev_nya = i >= 2 && u[i - 1] == U::Vir && matches!(u[i - 2], U::C { off: 0x1E, .. });
+        let prev_nya = i >= 2 && u[i - 1] == U::Vir && matches!(u[i - 2], U::C { off: 0x1E, .. });
         match &u[i] {
             U::C { off, .. } => {
                 any = true;

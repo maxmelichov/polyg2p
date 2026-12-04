@@ -266,7 +266,7 @@ fn modifier(q: u128, concord: &[&str; 10], prefix: &str, out: &mut Vec<String>) 
 fn zu_number(n: u128, out: &mut Vec<String>) {
     let (m, k, r) = (n / 1_000_000, (n / 1000) % 1000, n % 1000);
     let mut started = false;
-    let mut link = |out: &mut Vec<String>, started: &mut bool, first: String| {
+    let link = |out: &mut Vec<String>, started: &mut bool, first: String| {
         out.push(if *started { na_join(&first) } else { first });
         *started = true;
     };

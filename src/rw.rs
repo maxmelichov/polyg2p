@@ -118,7 +118,7 @@ fn below_1000(n: u128, out: &mut Vec<String>) {
 fn rw_number(n: u128, out: &mut Vec<String>) {
     let (m, k, r) = (n / 1_000_000, (n / 1000) % 1000, n % 1000);
     let mut started = false;
-    let mut and = |out: &mut Vec<String>, started: &mut bool| {
+    let and = |out: &mut Vec<String>, started: &mut bool| {
         if *started {
             out.push("na".into());
         }
