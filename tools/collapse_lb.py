@@ -1,0 +1,27 @@
+"""Broad-phone collapse for Luxembourgish (used by eval_acc.py). Very generous, because the gold mixes the
+conventions of its contributors: ë as `ə` or `e`, r as `r ʀ ʁ ɐ`, ch as `ç χ ɕ x`, diphthongs as `æ i̯` / `æɪ`,
+dark vowels with length marks. Folded: ə/e/ɛ/æ?/ɐ (one reduced class), ɑ/a/ä, length, glide marks,
+r variants, the dorsal fricatives, ʊ/u, ɪ/i, voicing of final obstruents, ɜ/ə, stress.
+Not folded: consonant identity otherwise, the diphthong vs vowel+glide count (written as two phones)."""
+import re
+import unicodedata
+
+
+def collapse_raw(s):
+    s = unicodedata.normalize("NFD", s.strip())
+    s = s.replace("͡", "").replace(" ", "")
+    for m in ("̯", "̪", "̠", "̟", "̝", "̞", "̥", "̊", "̈", "̃", "̹", "̜", "̩", "̚", "̬", "ˑ"):
+        s = s.replace(m, "")
+    s = unicodedata.normalize("NFC", s)
+    return s.replace("ˈ", "").replace("ˌ", "")
+
+
+PAIRS = [("ɑ", "a"), ("ä", "a"), ("ɛ", "e"), ("æ", "e"), ("ə", "e"), ("ɐ", "e"), ("ɜ", "e"), ("ʊ", "u"), ("ɪ", "i"), ("ɔ", "o"), ("ø", "e"),
+         ("ʀ", "r"), ("ʁ", "r"), ("ɾ", "r"), ("ɹ", "r"), ("ç", "x"), ("χ", "x"), ("ɕ", "x"), ("ʑ", "x"), ("ʒ", "ʃ"), ("ː", ""), ("ɡ", "g"),
+         ("b", "p"), ("d", "t"), ("g", "k")]
+
+
+def collapse(s):
+    for a, b in PAIRS:
+        s = s.replace(a, b)
+    return re.sub(r"(.)\1", r"\1", s)

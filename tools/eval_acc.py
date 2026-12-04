@@ -38,6 +38,8 @@ GOLD.update({"hi": "hin_deva_broad.tsv", "mr": "mar_deva_broad.tsv", "ne": "nep_
              "pa": "pan_guru_broad.tsv", "gu": "guj_gujr_broad.tsv", "ta": "tam_taml_broad.tsv", "te": "tel_telu_broad.tsv",
              "kn": "kan_knda_broad.tsv", "ml": "mal_mlym_broad.tsv", "si": "sin_sinh_broad.tsv"})
 ESPEAK.update({c: c for c in "hi mr ne bn pa gu ta te kn ml si".split()})
+GOLD.update({"ko": "kor_hang_narrow.tsv", "vi": "vie_latn_hanoi_narrow.tsv", "ka": "kat_geor_narrow.tsv", "hy": "hye_armn_e_broad.tsv", "kk": "kaz_cyrl_narrow.tsv", "uz": "uzb_latn_broad.tsv", "az": "aze_latn_narrow.tsv", "sq": "sqi_latn_broad.tsv", "tl": "tgl_latn_broad.tsv", "ms": "msa_latn_broad.tsv", "eo": "epo_latn_broad.tsv", "la": "lat_latn_clas_narrow.tsv", "mn": "mon_cyrl_broad.tsv", "be": "bel_cyrl_narrow.tsv", "lb": "ltz_latn_broad.tsv"})
+ESPEAK.update({"ko": "ko", "vi": "vi", "ka": "ka", "hy": "hy", "kk": "kk", "uz": "uz", "az": "az", "sq": "sq", "tl": "tl", "ms": "ms", "eo": "eo", "la": "la", "mn": "mn", "be": "be", "lb": "lb"})
 # languages beyond the original four plug their collapse rules in as tools/collapse_<lang>.py (def collapse(s) -> s)
 import importlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

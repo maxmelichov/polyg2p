@@ -1,7 +1,7 @@
 //! Letter-name spelling for acronyms (es, it, de; English has its own in en.rs).
 
 use crate::Lang;
-use crate::{fr, pt, pl, uk, tr, nl, cs, el, ro, hu, fi, sv, id, ca, ar, am, bg, da, et, hr, lt, lv, sk, sl, ti, sw, ha, zu, xh, af, rw, sn, om, hi, mr, ne, bn, pa, gu, ta, te, kn, ml, si};
+use crate::{fr, pt, pl, uk, tr, nl, cs, el, ro, hu, fi, sv, id, ca, ar, am, bg, da, et, hr, lt, lv, sk, sl, ti, sw, ha, zu, xh, af, rw, sn, om, hi, mr, ne, bn, pa, gu, ta, te, kn, ml, si, ko, vi, ka, hy, kk, uz, az, sq, tl, ms, eo, la, mn, be, lb};
 
 fn names(lang: Lang) -> Option<&'static [&'static str; 26]> {
     const ES: [&str; 26] = [
@@ -66,6 +66,21 @@ fn names(lang: Lang) -> Option<&'static [&'static str; 26]> {
         Lang::Kn => kn::LETTERS,
         Lang::Ml => ml::LETTERS,
         Lang::Si => si::LETTERS,
+        Lang::Lb => lb::LETTERS,
+        Lang::Be => be::LETTERS,
+        Lang::Mn => mn::LETTERS,
+        Lang::La => la::LETTERS,
+        Lang::Eo => eo::LETTERS,
+        Lang::Ms => ms::LETTERS,
+        Lang::Tl => tl::LETTERS,
+        Lang::Sq => sq::LETTERS,
+        Lang::Az => az::LETTERS,
+        Lang::Uz => uz::LETTERS,
+        Lang::Kk => kk::LETTERS,
+        Lang::Hy => hy::LETTERS,
+        Lang::Ka => ka::LETTERS,
+        Lang::Vi => vi::LETTERS,
+        Lang::Ko => ko::LETTERS,
     }
 }
 

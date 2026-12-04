@@ -4,7 +4,7 @@
 //! (`ein+und+zwanzig`) so the German module can stress them as one compound.
 
 use crate::Lang;
-use crate::{fr, pt, pl, uk, tr, nl, cs, el, ro, hu, fi, sv, id, ca, ar, am, bg, da, et, hr, lt, lv, sk, sl, ti, sw, ha, zu, xh, af, rw, sn, om, hi, mr, ne, bn, pa, gu, ta, te, kn, ml, si};
+use crate::{fr, pt, pl, uk, tr, nl, cs, el, ro, hu, fi, sv, id, ca, ar, am, bg, da, et, hr, lt, lv, sk, sl, ti, sw, ha, zu, xh, af, rw, sn, om, hi, mr, ne, bn, pa, gu, ta, te, kn, ml, si, ko, vi, ka, hy, kk, uz, az, sq, tl, ms, eo, la, mn, be, lb};
 
 /// Parse a digit string with separators into (integer part, fractional digits).
 /// en uses `,` for thousands and `.` for decimals; es/it/de the reverse. A single
@@ -250,6 +250,21 @@ fn expand_plain(tok: &str, lang: Lang, _prev: &str, next: &str, out: &mut Vec<St
             Lang::Kn => kn::DECIMAL,
             Lang::Ml => ml::DECIMAL,
             Lang::Si => si::DECIMAL,
+            Lang::Lb => lb::DECIMAL,
+            Lang::Be => be::DECIMAL,
+            Lang::Mn => mn::DECIMAL,
+            Lang::La => la::DECIMAL,
+            Lang::Eo => eo::DECIMAL,
+            Lang::Ms => ms::DECIMAL,
+            Lang::Tl => tl::DECIMAL,
+            Lang::Sq => sq::DECIMAL,
+            Lang::Az => az::DECIMAL,
+            Lang::Uz => uz::DECIMAL,
+            Lang::Kk => kk::DECIMAL,
+            Lang::Hy => hy::DECIMAL,
+            Lang::Ka => ka::DECIMAL,
+            Lang::Vi => vi::DECIMAL,
+            Lang::Ko => ko::DECIMAL,
         }
         .to_string());
         // English and Amharic read the fraction digit by digit
@@ -347,6 +362,21 @@ pub fn symbol(c: char, lang: Lang) -> Option<&'static str> {
         (Lang::Kn, _) => return kn::symbol(c),
         (Lang::Ml, _) => return ml::symbol(c),
         (Lang::Si, _) => return si::symbol(c),
+        (Lang::Lb, _) => return lb::symbol(c),
+        (Lang::Be, _) => return be::symbol(c),
+        (Lang::Mn, _) => return mn::symbol(c),
+        (Lang::La, _) => return la::symbol(c),
+        (Lang::Eo, _) => return eo::symbol(c),
+        (Lang::Ms, _) => return ms::symbol(c),
+        (Lang::Tl, _) => return tl::symbol(c),
+        (Lang::Sq, _) => return sq::symbol(c),
+        (Lang::Az, _) => return az::symbol(c),
+        (Lang::Uz, _) => return uz::symbol(c),
+        (Lang::Kk, _) => return kk::symbol(c),
+        (Lang::Hy, _) => return hy::symbol(c),
+        (Lang::Ka, _) => return ka::symbol(c),
+        (Lang::Vi, _) => return vi::symbol(c),
+        (Lang::Ko, _) => return ko::symbol(c),
         _ => return None,
     })
 }
@@ -452,6 +482,21 @@ pub fn cardinal(n: u128, lang: Lang) -> Vec<String> {
         Lang::Kn => kn::cardinal(n),
         Lang::Ml => ml::cardinal(n),
         Lang::Si => si::cardinal(n),
+        Lang::Lb => lb::cardinal(n),
+        Lang::Be => be::cardinal(n),
+        Lang::Mn => mn::cardinal(n),
+        Lang::La => la::cardinal(n),
+        Lang::Eo => eo::cardinal(n),
+        Lang::Ms => ms::cardinal(n),
+        Lang::Tl => tl::cardinal(n),
+        Lang::Sq => sq::cardinal(n),
+        Lang::Az => az::cardinal(n),
+        Lang::Uz => uz::cardinal(n),
+        Lang::Kk => kk::cardinal(n),
+        Lang::Hy => hy::cardinal(n),
+        Lang::Ka => ka::cardinal(n),
+        Lang::Vi => vi::cardinal(n),
+        Lang::Ko => ko::cardinal(n),
     }
 }
 

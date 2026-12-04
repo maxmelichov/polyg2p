@@ -120,6 +120,21 @@ adds the optional CC BY-SA lexicons described under [Licensing](#licensing).
 | Turkish | `tr` | rules | 99.7% | | 99.7% |
 | Finnish | `fi` | rules | 99.5% | | 99.5% |
 | Indonesian | `id` | rules, e/ə stem table | **99.6%** | | 88.4% |
+| Korean | `ko` | rules: Hangul jamo and the standard sound changes ([results](docs/results/ko.md)) | **98.5%** | | 88.2% |
+| Vietnamese (Northern) | `vi` | rules: syllable parse, tones as espeak writes them ([results](docs/results/vi.md)) | **99.3%** | | 74.2% |
+| Georgian | `ka` | rules: Mkhedruli letter table, final devoicing ([results](docs/results/ka.md)) | **99.95%** (all gold headwords, uniform; no frequency list) | | 86.9% |
+| Armenian (Eastern) | `hy` | rules: letter table, initial/final schwa, espeak stress ([results](docs/results/hy.md)) | **84.6%** (all gold headwords, uniform; no frequency list) | | 81.4% |
+| Kazakh | `kk` | rules: Cyrillic letter table, espeak stress ([results](docs/results/kk.md)) | 41.6% (1 626 noisy, loan-heavy gold words; weak evidence) | | 35.1% |
+| Uzbek (Latin) | `uz` | rules: digraphs, ng/gʻ rules, final stress ([results](docs/results/uz.md)) | unmeasured: 96.4% on a 330-word gold, indicative only | | |
+| Azerbaijani | `az` | rules: front/back-sensitive stops, final stress ([results](docs/results/az.md)) | **94.0%** (3 927 gold words, uniform; generous collapse) | | 88.8% |
+| Albanian | `sq` | rules: digraphs, schwa, statistical stress ([results](docs/results/sq.md)) | **99.1%** | | 93.3% |
+| Tagalog | `tl` | rules: glottal stop, penultimate-stress default ([results](docs/results/tl.md)) | 98.8% phones; stress unmeasured, no espeak voice | | n/a |
+| Malay | `ms` | Indonesian rules with Malay numbers and `sy` ([results](docs/results/ms.md)) | **98.3%** | | 95.5% |
+| Esperanto | `eo` | rules, penultimate stress ([results](docs/results/eo.md)) | 99.9% | | 99.9% |
+| Latin (classical restored) | `la` | rules; vowel length not scored ([results](docs/results/la.md)) | 96.7% (6 897 gold words, uniform; no vowel length) | | 95.0% |
+| Mongolian (Khalkha) | `mn` | rules: Cyrillic letter table, long vowels ([results](docs/results/mn.md)) | 70.2% (3 270 inconsistent gold words; no espeak voice) | | n/a |
+| Belarusian | `be` | rules: consonants, softness, dzekanne; vowels as spelled unless stress is marked ([results](docs/results/be.md)) | 93.3% (6 618 gold words; reading as spelled, akanne not applied) | | 91.9% |
+| Luxembourgish | `lb` | rules: digraphs, vowel length, ch/g allophones; no eifeler Regel ([results](docs/results/lb.md)) | 73.7% (3 849 noisy gold words; indicative) | | 66.5% |
 | Russian | `ru` | dictionaries, context model ([details](docs/russian.md)) | **98.9%** | | 62.4% |
 | Amharic | `am` | rules: Ge'ez script to IPA ([results](docs/results/am.md)) | not measured on this scale; 6.8% phone error on a 478-word Wiktionary gold, gemination set aside | | |
 | Tigrinya | `ti` | rules: Ge'ez script to IPA, Amharic's reading with the Tigrinya rows ([results](docs/results/ti.md)) | not measured on this scale; 2.0% phone error on a locked 415-word Wiktionary test (first version), 0.9% on the dev half after the epenthesis fix, gemination set aside | | |

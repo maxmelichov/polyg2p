@@ -26,6 +26,21 @@ pub mod pt;
 pub mod pl;
 pub mod uk;
 pub mod tr;
+pub mod lb;
+pub mod be;
+pub mod mn;
+pub mod la;
+pub mod eo;
+pub mod ms;
+pub mod tl;
+pub mod sq;
+pub mod az;
+pub mod uz;
+pub mod kk;
+pub mod hy;
+pub mod ka;
+pub mod vi;
+pub mod ko;
 pub mod nl;
 pub mod cs;
 pub mod el;
@@ -132,6 +147,21 @@ pub enum Lang {
     Kn,
     Ml,
     Si,
+    Lb,
+    Be,
+    Mn,
+    La,
+    Eo,
+    Ms,
+    Tl,
+    Sq,
+    Az,
+    Uz,
+    Kk,
+    Hy,
+    Ka,
+    Vi,
+    Ko,
     /// Latin American Spanish (espeak's es-419): seseo, yeísmo
     EsLa,
     /// English accents: the American engine plus `en_accent` (Southern British,
@@ -214,6 +244,21 @@ impl Lang {
             "kn" | "kan" => Some(Lang::Kn),
             "ml" | "mal" => Some(Lang::Ml),
             "si" | "sin" => Some(Lang::Si),
+            "ko" | "kor" => Some(Lang::Ko),
+            "vi" | "vie" => Some(Lang::Vi),
+            "ka" | "kat" => Some(Lang::Ka),
+            "hy" | "hye" => Some(Lang::Hy),
+            "kk" | "kaz" => Some(Lang::Kk),
+            "uz" | "uzb" => Some(Lang::Uz),
+            "az" | "aze" => Some(Lang::Az),
+            "sq" | "sqi" | "als" => Some(Lang::Sq),
+            "tl" | "tgl" | "fil" => Some(Lang::Tl),
+            "ms" | "msa" | "zsm" | "may" => Some(Lang::Ms),
+            "eo" | "epo" => Some(Lang::Eo),
+            "la" | "lat" => Some(Lang::La),
+            "mn" | "mon" | "khk" => Some(Lang::Mn),
+            "be" | "bel" => Some(Lang::Be),
+            "lb" | "ltz" => Some(Lang::Lb),
             _ => None,
         }
     }
@@ -245,7 +290,7 @@ impl Lang {
         })
     }
 
-    pub const ALL: &[Lang] = &[Lang::En, Lang::EnGb, Lang::EnAu, Lang::EnNz, Lang::EnIn, Lang::EnSc, Lang::EnIe, Lang::EnCa, Lang::Es, Lang::EsLa, Lang::It, Lang::De, Lang::Ru, Lang::Fr, Lang::Pt, Lang::Pl, Lang::Uk, Lang::Tr, Lang::Nl, Lang::Cs, Lang::El, Lang::Ro, Lang::Hu, Lang::Fi, Lang::Sv, Lang::Id, Lang::Ca, Lang::Ar, Lang::Am, Lang::Bg, Lang::Da, Lang::Et, Lang::Hr, Lang::Lt, Lang::Lv, Lang::Sk, Lang::Sl, Lang::Ti, Lang::Sw, Lang::Ha, Lang::Zu, Lang::Xh, Lang::Af, Lang::Rw, Lang::Sn, Lang::Om, Lang::Hi, Lang::Mr, Lang::Ne, Lang::Bn, Lang::Pa, Lang::Gu, Lang::Ta, Lang::Te, Lang::Kn, Lang::Ml, Lang::Si];
+    pub const ALL: &[Lang] = &[Lang::En, Lang::EnGb, Lang::EnAu, Lang::EnNz, Lang::EnIn, Lang::EnSc, Lang::EnIe, Lang::EnCa, Lang::Es, Lang::EsLa, Lang::It, Lang::De, Lang::Ru, Lang::Fr, Lang::Pt, Lang::Pl, Lang::Uk, Lang::Tr, Lang::Nl, Lang::Cs, Lang::El, Lang::Ro, Lang::Hu, Lang::Fi, Lang::Sv, Lang::Id, Lang::Ca, Lang::Ar, Lang::Am, Lang::Bg, Lang::Da, Lang::Et, Lang::Hr, Lang::Lt, Lang::Lv, Lang::Sk, Lang::Sl, Lang::Ti, Lang::Sw, Lang::Ha, Lang::Zu, Lang::Xh, Lang::Af, Lang::Rw, Lang::Sn, Lang::Om, Lang::Hi, Lang::Mr, Lang::Ne, Lang::Bn, Lang::Pa, Lang::Gu, Lang::Ta, Lang::Te, Lang::Kn, Lang::Ml, Lang::Si, Lang::Ko];
 
     pub fn code(self) -> &'static str {
         match self {
@@ -306,6 +351,21 @@ impl Lang {
             Lang::Kn => "kn",
             Lang::Ml => "ml",
             Lang::Si => "si",
+            Lang::Lb => "lb",
+            Lang::Be => "be",
+            Lang::Mn => "mn",
+            Lang::La => "la",
+            Lang::Eo => "eo",
+            Lang::Ms => "ms",
+            Lang::Tl => "tl",
+            Lang::Sq => "sq",
+            Lang::Az => "az",
+            Lang::Uz => "uz",
+            Lang::Kk => "kk",
+            Lang::Hy => "hy",
+            Lang::Ka => "ka",
+            Lang::Vi => "vi",
+            Lang::Ko => "ko",
         }
     }
 
@@ -358,6 +418,21 @@ impl Lang {
             Lang::Kn => kn::IMPLEMENTED,
             Lang::Ml => ml::IMPLEMENTED,
             Lang::Si => si::IMPLEMENTED,
+            Lang::Lb => lb::IMPLEMENTED,
+            Lang::Be => be::IMPLEMENTED,
+            Lang::Mn => mn::IMPLEMENTED,
+            Lang::La => la::IMPLEMENTED,
+            Lang::Eo => eo::IMPLEMENTED,
+            Lang::Ms => ms::IMPLEMENTED,
+            Lang::Tl => tl::IMPLEMENTED,
+            Lang::Sq => sq::IMPLEMENTED,
+            Lang::Az => az::IMPLEMENTED,
+            Lang::Uz => uz::IMPLEMENTED,
+            Lang::Kk => kk::IMPLEMENTED,
+            Lang::Hy => hy::IMPLEMENTED,
+            Lang::Ka => ka::IMPLEMENTED,
+            Lang::Vi => vi::IMPLEMENTED,
+            Lang::Ko => ko::IMPLEMENTED,
         }
     }
 }
@@ -623,6 +698,21 @@ impl G2p {
             Lang::Kn => kn::join(&mut outs),
             Lang::Ml => ml::join(&mut outs),
             Lang::Si => si::join(&mut outs),
+            Lang::Lb => lb::join(&mut outs),
+            Lang::Be => be::join(&mut outs),
+            Lang::Mn => mn::join(&mut outs),
+            Lang::La => la::join(&mut outs),
+            Lang::Eo => eo::join(&mut outs),
+            Lang::Ms => ms::join(&mut outs),
+            Lang::Tl => tl::join(&mut outs),
+            Lang::Sq => sq::join(&mut outs),
+            Lang::Az => az::join(&mut outs),
+            Lang::Uz => uz::join(&mut outs),
+            Lang::Kk => kk::join(&mut outs),
+            Lang::Hy => hy::join(&mut outs),
+            Lang::Ka => ka::join(&mut outs),
+            Lang::Vi => vi::join(&mut outs),
+            Lang::Ko => ko::join(&mut outs),
         }
         outs
     }
@@ -863,7 +953,7 @@ impl G2p {
             }
         }
         // Turkish has dotted and dotless i: I -> ı, İ -> i
-        let lw = if lang == Lang::Tr {
+        let lw = if matches!(lang, Lang::Tr | Lang::Az) {
             w.chars().map(|c| match c { 'I' => 'ı', 'İ' => 'i', c => c }).collect::<String>().to_lowercase()
         } else if lang == Lang::Fi && !w.is_ascii() {
             // composed form, so a + combining diaeresis is ä in the context rules too
@@ -936,6 +1026,21 @@ impl G2p {
             Lang::Kn => kn::word(&lw),
             Lang::Ml => ml::word(&lw),
             Lang::Si => si::word(&lw),
+            Lang::Lb => lb::word(&lw),
+            Lang::Be => be::word(&lw),
+            Lang::Mn => mn::word(&lw),
+            Lang::La => la::word(&lw),
+            Lang::Eo => eo::word(&lw),
+            Lang::Ms => ms::word(&lw),
+            Lang::Tl => tl::word(&lw),
+            Lang::Sq => sq::word(&lw),
+            Lang::Az => az::word(&lw),
+            Lang::Uz => uz::word(&lw),
+            Lang::Kk => kk::word(&lw),
+            Lang::Hy => hy::word(&lw),
+            Lang::Ka => ka::word(&lw),
+            Lang::Vi => vi::word(&lw),
+            Lang::Ko => ko::word(&lw),
         };
         outs.push(Out { ph, punct: String::new(), pause_after: false, src: lw, cap: w.chars().next().is_some_and(char::is_uppercase) });
     }
