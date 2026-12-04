@@ -49,6 +49,7 @@ pub mod lv;
 pub mod sk;
 pub mod sl;
 pub mod indic;
+pub mod dravid;
 pub mod hi;
 pub mod mr;
 pub mod ne;
