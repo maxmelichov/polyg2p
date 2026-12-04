@@ -46,7 +46,7 @@ fn vowel(v: u32) -> &'static str {
     }
 }
 
-const CFG: Cfg = Cfg { base: indic::KNDA, inh: "ɐ", cons, vowel, voicing: false, final_virama: "" };
+const CFG: Cfg = Cfg { base: indic::KNDA, inh: "ɐ", cons, vowel, voicing: false, final_virama: "", anu_m: false };
 
 pub fn word(lw: &str) -> String {
     // ೞ (old ḻa) read as ಳ

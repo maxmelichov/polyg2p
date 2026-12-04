@@ -132,6 +132,7 @@ adds the optional CC BY-SA lexicons described under [Licensing](#licensing).
 | Tamil | `ta` | rules: Tamil script, stop-voicing rules ([results](docs/results/ta.md)) | **99.4%** (98.1% on all gold words) | | 54.3% (45.5%) |
 | Telugu | `te` | rules: Telugu script via the shared Dravidian reader ([results](docs/results/te.md)) | **99.0%** (all gold words, uniform) | | 79.9% |
 | Kannada | `kn` | rules: Kannada script via the shared Dravidian reader ([results](docs/results/kn.md)) | **99.4%** (all gold words, uniform) | | 62.8% |
+| Malayalam | `ml` | rules: Malayalam script, stop voicing, chandrakkala ([results](docs/results/ml.md)) | **90.5%** (all gold words, uniform) | | 60.1% |
 
 ¹ Built from Wiktionary, so scoring on Wiktionary is optimistic. On a
 held-out 10% split the Dutch lexicon adds 1.8 points and the Swedish one 3.0.

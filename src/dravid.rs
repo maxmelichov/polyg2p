@@ -1,7 +1,7 @@
 //! Shared reading of the Telugu, Kannada and Malayalam scripts (pulli / virama written, inherent vowel
 //! pronounced). A language file supplies its tables and flags in a [`Cfg`]; this module does the rest:
 //! doubled consonants become one long consonant, `ం` is the homorganic nasal before a stop and `m` at
-//! the end, and (Malayalam only) stops voice between vowels and after nasals and liquids the way Tamil's do.
+//! the end, and (Malayalam only) stops voice between vowels (not in clusters).
 
 use crate::indic::{self, U};
 
@@ -13,10 +13,12 @@ pub struct Cfg {
     pub cons: fn(u32) -> &'static str,
     /// Vowel by independent-letter offset or `0x100 + sign offset` (letters and signs both accepted).
     pub vowel: fn(u32) -> &'static str,
-    /// Malayalam: voice the stops after a vowel / nasal / liquid, as Tamil does.
+    /// Malayalam: voice the stops between vowels.
     pub voicing: bool,
     /// What a word-final virama (chandrakkala) is read as; empty means silent.
     pub final_virama: &'static str,
+    /// Malayalam: the anusvara is always `m`, never a homorganic nasal.
+    pub anu_m: bool,
 }
 
 fn voiced(p: &'static str) -> &'static str {
@@ -95,7 +97,10 @@ pub fn word(lw: &str, cfg: &Cfg) -> String {
                 }
                 if cfg.voicing && is_stop {
                     let before_cluster = i + 2 < n && u[i + 1] == U::Vir && matches!(&u[i + 2], U::C { .. });
-                    let v = !before_cluster && matches!(ctx, Ctx::Vowel | Ctx::Nasal | Ctx::Liquid);
+                    // only between vowels: after a nasal or liquid the cluster stays voiceless (അങ്കം ɐŋkɐm, അകമ്പടി)
+                    // ണ്ട is the one voiced nasal cluster (അണ്ടി ɐɳɖi)
+                    let after_retroflex = i >= 2 && u[i - 1] == U::Vir && matches!(u[i - 2], U::C { off: 0x23, .. });
+                    let v = !before_cluster && (ctx == Ctx::Vowel || (after_retroflex && off == 0x1F));
                     out.push_str(if v { voiced(ph) } else { ph });
                 } else {
                     out.push_str(ph);
@@ -119,6 +124,7 @@ pub fn word(lw: &str, cfg: &Cfg) -> String {
             U::Anu => {
                 let nx = u[i + 1..].iter().find(|x| !matches!(x, U::Inh | U::V(_)));
                 match nx {
+                    _ if cfg.anu_m => out.push('m'),
                     Some(U::C { off, .. }) if place(*off).is_some() && !matches!(u.get(i + 1), Some(U::V(_))) => out.push_str(place(*off).unwrap()),
                     _ => out.push('m'),
                 }
