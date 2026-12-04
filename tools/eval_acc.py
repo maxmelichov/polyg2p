@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.9"
-# dependencies = ["phonemizer", "espeakng-loader", "wordfreq"]
+# dependencies = ["phonemizer", "espeakng-loader", "wordfreq[cjk]"]
 # ///
 """Word accuracy of polyg2p vs espeak-ng against Wiktionary (WikiPron) pronunciations.
 
@@ -191,6 +191,9 @@ def main():
     global LENIENT
     LENIENT = a.lenient
     lang = a.lang
+    if lang not in GOLD:
+        print(f"[{lang}] no gold pronunciation list for this language (nothing to score against); skipping")
+        sys.exit(0)
     gold = load_gold(lang)
     if a.all:
         words = [w for w in gold if all(c.isalpha() or c in "'’-·" or unicodedata.category(c) in ("Mn", "Mc") for c in w)]
@@ -224,7 +227,9 @@ def main():
     acc, per = score(words, po, gold, lang, weights)
     print(f"[{lang}] {kind} {a.label}")
     print(f"  polyg2p : word acc {acc:.1%}   PER {per:.1%}")
-    if not a.no_espeak:
+    if lang not in ESPEAK and not a.no_espeak:
+        print(f"  espeak  : no espeak-ng voice mapped for '{lang}' (use --no-espeak to silence this)")
+    elif not a.no_espeak:
         pe = espeak(words, lang)
         acc_e, per_e = score(words, pe, gold, lang, weights)
         print(f"  espeak  : word acc {acc_e:.1%}   PER {per_e:.1%}")
