@@ -70,6 +70,10 @@ pub fn word(lw: &str, cfg: &Cfg) -> String {
                 final_chillu = true;
             }
         } else {
+            // legacy chillu: consonant + virama + ZWJ (അവന്‍ = അവൻ) is a bare consonant at word end, no closing vowel
+            if cfg.base == indic::MLYM && cp == 0x0D4D && cs.get(k + 1) == Some(&'\u{200D}') && k + 2 == cs.len() {
+                final_chillu = true;
+            }
             buf.push(c);
         }
     }

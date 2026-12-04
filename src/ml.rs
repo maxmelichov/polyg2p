@@ -53,7 +53,11 @@ const CFG: Cfg = Cfg { base: indic::MLYM, inh: "ɐ", cons, vowel, voicing: true,
 
 pub fn word(lw: &str) -> String {
     // ന before a dental stop is dental (അന്താക്ഷരി ɐn̪t̪aːkʂɐɾi)
-    dravid::word(lw, &CFG).replace("nt", "n̪t").replace("nd", "n̪d")
+    // ന്റ is the alveolar stop cluster with a trill release, standard ndr (എന്റെ ˈendre); the ന + virama + റ
+    // cluster reads "nr" here. Stops after a nasal stay voiceless (സന്തോഷം sɐn̪t̪oːʂɐm): Malayalam contrasts ന്ത
+    // with ന്ദ, and all 539 gold words with ന്ത മ്പ ങ്ക ഞ്ച are voiceless, so voicing them (espeak does) would merge
+    // the two letters.
+    dravid::word(lw, &CFG).replace("nt", "n̪t").replace("nd", "n̪d").replace("nr", "ndr")
 }
 
 #[cfg(test)]
@@ -67,6 +71,9 @@ mod tests {
     #[test]
     fn rules() {
         for (w, e) in [
+            ("എന്റെ", "ˈendre"),
+            ("സന്തോഷം", "sˈɐn̪toːʂɐm"),
+            ("അവന്‍", "ˈɐʋɐn"), // legacy chillu: n + virama + ZWJ, no closing vowel
             ("അട്ടുക", "ˈɐʈːuɡɐ"),
             ("അങ്കം", "ˈɐŋkɐm"),
             ("കടുപ്പ്", "kˈɐɖupːɨ"),
