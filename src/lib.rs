@@ -26,6 +26,7 @@ pub mod pt;
 pub mod pl;
 pub mod uk;
 pub mod tr;
+pub mod la;
 pub mod eo;
 pub mod ms;
 pub mod tl;
@@ -103,6 +104,7 @@ pub enum Lang {
     Sl,
     /// Tigrinya (Ge'ez script)
     Ti,
+    La,
     Eo,
     Ms,
     Tl,
@@ -188,6 +190,7 @@ impl Lang {
             "tl" | "tgl" | "fil" => Some(Lang::Tl),
             "ms" | "msa" | "zsm" | "may" => Some(Lang::Ms),
             "eo" | "epo" => Some(Lang::Eo),
+            "la" | "lat" => Some(Lang::La),
             _ => None,
         }
     }
@@ -261,6 +264,7 @@ impl Lang {
             Lang::Sk => "sk",
             Lang::Sl => "sl",
             Lang::Ti => "ti",
+            Lang::La => "la",
             Lang::Eo => "eo",
             Lang::Ms => "ms",
             Lang::Tl => "tl",
@@ -305,6 +309,7 @@ impl Lang {
             Lang::Sk => sk::IMPLEMENTED,
             Lang::Sl => sl::IMPLEMENTED,
             Lang::Ti => ti::IMPLEMENTED,
+            Lang::La => la::IMPLEMENTED,
             Lang::Eo => eo::IMPLEMENTED,
             Lang::Ms => ms::IMPLEMENTED,
             Lang::Tl => tl::IMPLEMENTED,
@@ -562,6 +567,7 @@ impl G2p {
             Lang::Sk => sk::join(&mut outs),
             Lang::Sl => sl::join(&mut outs),
             Lang::Ti => ti::join(&mut outs),
+            Lang::La => la::join(&mut outs),
             Lang::Eo => eo::join(&mut outs),
             Lang::Ms => ms::join(&mut outs),
             Lang::Tl => tl::join(&mut outs),
@@ -867,6 +873,7 @@ impl G2p {
             Lang::Sk => sk::word(&lw),
             Lang::Sl => sl::word(&lw),
             Lang::Ti => ti::word(&lw),
+            Lang::La => la::word(&lw),
             Lang::Eo => eo::word(&lw),
             Lang::Ms => ms::word(&lw),
             Lang::Tl => tl::word(&lw),
