@@ -26,6 +26,21 @@ pub mod pt;
 pub mod pl;
 pub mod uk;
 pub mod tr;
+pub mod lb;
+pub mod be;
+pub mod mn;
+pub mod la;
+pub mod eo;
+pub mod ms;
+pub mod tl;
+pub mod sq;
+pub mod az;
+pub mod uz;
+pub mod kk;
+pub mod hy;
+pub mod ka;
+pub mod vi;
+pub mod ko;
 pub mod nl;
 pub mod cs;
 pub mod el;
@@ -40,6 +55,14 @@ pub mod ca;
 pub mod ar;
 pub mod am;
 pub mod ti;
+pub mod sw;
+pub mod ha;
+pub mod zu;
+pub mod xh;
+pub mod af;
+pub mod rw;
+pub mod sn;
+pub mod om;
 pub mod bg;
 pub mod da;
 pub mod et;
@@ -48,6 +71,19 @@ pub mod lt;
 pub mod lv;
 pub mod sk;
 pub mod sl;
+pub mod indic;
+pub mod dravid;
+pub mod hi;
+pub mod mr;
+pub mod ne;
+pub mod bn;
+pub mod pa;
+pub mod gu;
+pub mod ta;
+pub mod te;
+pub mod kn;
+pub mod ml;
+pub mod si;
 
 
 use std::path::{Path, PathBuf};
@@ -92,6 +128,40 @@ pub enum Lang {
     Sl,
     /// Tigrinya (Ge'ez script)
     Ti,
+    Sw,
+    Ha,
+    Zu,
+    Xh,
+    Af,
+    Rw,
+    Sn,
+    Om,
+    Hi,
+    Mr,
+    Ne,
+    Bn,
+    Pa,
+    Gu,
+    Ta,
+    Te,
+    Kn,
+    Ml,
+    Si,
+    Lb,
+    Be,
+    Mn,
+    La,
+    Eo,
+    Ms,
+    Tl,
+    Sq,
+    Az,
+    Uz,
+    Kk,
+    Hy,
+    Ka,
+    Vi,
+    Ko,
     /// Latin American Spanish (espeak's es-419): seseo, yeísmo
     EsLa,
     /// English accents: the American engine plus `en_accent` (Southern British,
@@ -154,7 +224,41 @@ impl Lang {
             "lv" | "lav" => Some(Lang::Lv),
             "sk" | "slk" => Some(Lang::Sk),
             "sl" | "slv" => Some(Lang::Sl),
+            "sw" | "swa" => Some(Lang::Sw),
+            "ha" | "hau" => Some(Lang::Ha),
+            "zu" | "zul" => Some(Lang::Zu),
+            "xh" | "xho" => Some(Lang::Xh),
+            "af" | "afr" => Some(Lang::Af),
+            "rw" | "kin" => Some(Lang::Rw),
+            "sn" | "sna" => Some(Lang::Sn),
+            "om" | "orm" => Some(Lang::Om),
             "ti" | "tir" | "ti-er" | "ti_er" | "ti-et" | "ti_et" => Some(Lang::Ti),
+            "hi" | "hin" => Some(Lang::Hi),
+            "mr" | "mar" => Some(Lang::Mr),
+            "ne" | "nep" => Some(Lang::Ne),
+            "bn" | "ben" => Some(Lang::Bn),
+            "pa" | "pan" => Some(Lang::Pa),
+            "gu" | "guj" => Some(Lang::Gu),
+            "ta" | "tam" => Some(Lang::Ta),
+            "te" | "tel" => Some(Lang::Te),
+            "kn" | "kan" => Some(Lang::Kn),
+            "ml" | "mal" => Some(Lang::Ml),
+            "si" | "sin" => Some(Lang::Si),
+            "ko" | "kor" => Some(Lang::Ko),
+            "vi" | "vie" => Some(Lang::Vi),
+            "ka" | "kat" => Some(Lang::Ka),
+            "hy" | "hye" => Some(Lang::Hy),
+            "kk" | "kaz" => Some(Lang::Kk),
+            "uz" | "uzb" => Some(Lang::Uz),
+            "az" | "aze" => Some(Lang::Az),
+            "sq" | "sqi" | "als" => Some(Lang::Sq),
+            "tl" | "tgl" | "fil" => Some(Lang::Tl),
+            "ms" | "msa" | "zsm" | "may" => Some(Lang::Ms),
+            "eo" | "epo" => Some(Lang::Eo),
+            "la" | "lat" => Some(Lang::La),
+            "mn" | "mon" | "khk" => Some(Lang::Mn),
+            "be" | "bel" => Some(Lang::Be),
+            "lb" | "ltz" => Some(Lang::Lb),
             _ => None,
         }
     }
@@ -186,7 +290,7 @@ impl Lang {
         })
     }
 
-    pub const ALL: &[Lang] = &[Lang::En, Lang::EnGb, Lang::EnAu, Lang::EnNz, Lang::EnIn, Lang::EnSc, Lang::EnIe, Lang::EnCa, Lang::Es, Lang::EsLa, Lang::It, Lang::De, Lang::Ru, Lang::Fr, Lang::Pt, Lang::Pl, Lang::Uk, Lang::Tr, Lang::Nl, Lang::Cs, Lang::El, Lang::Ro, Lang::Hu, Lang::Fi, Lang::Sv, Lang::Id, Lang::Ca, Lang::Ar, Lang::Am, Lang::Bg, Lang::Da, Lang::Et, Lang::Hr, Lang::Lt, Lang::Lv, Lang::Sk, Lang::Sl, Lang::Ti];
+    pub const ALL: &[Lang] = &[Lang::En, Lang::EnGb, Lang::EnAu, Lang::EnNz, Lang::EnIn, Lang::EnSc, Lang::EnIe, Lang::EnCa, Lang::Es, Lang::EsLa, Lang::It, Lang::De, Lang::Ru, Lang::Fr, Lang::Pt, Lang::Pl, Lang::Uk, Lang::Tr, Lang::Nl, Lang::Cs, Lang::El, Lang::Ro, Lang::Hu, Lang::Fi, Lang::Sv, Lang::Id, Lang::Ca, Lang::Ar, Lang::Am, Lang::Bg, Lang::Da, Lang::Et, Lang::Hr, Lang::Lt, Lang::Lv, Lang::Sk, Lang::Sl, Lang::Ti, Lang::Sw, Lang::Ha, Lang::Zu, Lang::Xh, Lang::Af, Lang::Rw, Lang::Sn, Lang::Om, Lang::Hi, Lang::Mr, Lang::Ne, Lang::Bn, Lang::Pa, Lang::Gu, Lang::Ta, Lang::Te, Lang::Kn, Lang::Ml, Lang::Si, Lang::Ko, Lang::Lb, Lang::Be, Lang::Mn, Lang::La, Lang::Eo, Lang::Ms, Lang::Tl, Lang::Sq, Lang::Az, Lang::Uz, Lang::Kk, Lang::Hy, Lang::Ka, Lang::Vi];
 
     pub fn code(self) -> &'static str {
         match self {
@@ -228,7 +332,51 @@ impl Lang {
             Lang::Sk => "sk",
             Lang::Sl => "sl",
             Lang::Ti => "ti",
+            Lang::Sw => "sw",
+            Lang::Ha => "ha",
+            Lang::Zu => "zu",
+            Lang::Xh => "xh",
+            Lang::Af => "af",
+            Lang::Rw => "rw",
+            Lang::Sn => "sn",
+            Lang::Om => "om",
+            Lang::Hi => "hi",
+            Lang::Mr => "mr",
+            Lang::Ne => "ne",
+            Lang::Bn => "bn",
+            Lang::Pa => "pa",
+            Lang::Gu => "gu",
+            Lang::Ta => "ta",
+            Lang::Te => "te",
+            Lang::Kn => "kn",
+            Lang::Ml => "ml",
+            Lang::Si => "si",
+            Lang::Lb => "lb",
+            Lang::Be => "be",
+            Lang::Mn => "mn",
+            Lang::La => "la",
+            Lang::Eo => "eo",
+            Lang::Ms => "ms",
+            Lang::Tl => "tl",
+            Lang::Sq => "sq",
+            Lang::Az => "az",
+            Lang::Uz => "uz",
+            Lang::Kk => "kk",
+            Lang::Hy => "hy",
+            Lang::Ka => "ka",
+            Lang::Vi => "vi",
+            Lang::Ko => "ko",
         }
+    }
+
+    /// The Brahmic-script languages, whose words contain viramas and joiners (see `text::tokenize_for`).
+    pub fn is_indic(self) -> bool {
+        matches!(self, Lang::Hi | Lang::Mr | Lang::Ne | Lang::Bn | Lang::Pa | Lang::Gu | Lang::Ta | Lang::Te | Lang::Kn | Lang::Ml | Lang::Si)
+    }
+
+    /// Languages whose own script is not Latin and that new text mixes with Latin words (see `push_word`).
+    pub fn is_non_latin(self) -> bool {
+        self.is_indic() || matches!(self, Lang::Ko | Lang::Ka | Lang::Hy | Lang::Be | Lang::Kk | Lang::Mn)
     }
 
     /// Does this build have a working engine for the language (stubs return false)?
@@ -261,6 +409,40 @@ impl Lang {
             Lang::Sk => sk::IMPLEMENTED,
             Lang::Sl => sl::IMPLEMENTED,
             Lang::Ti => ti::IMPLEMENTED,
+            Lang::Sw => sw::IMPLEMENTED,
+            Lang::Ha => ha::IMPLEMENTED,
+            Lang::Zu => zu::IMPLEMENTED,
+            Lang::Xh => xh::IMPLEMENTED,
+            Lang::Af => af::IMPLEMENTED,
+            Lang::Rw => rw::IMPLEMENTED,
+            Lang::Sn => sn::IMPLEMENTED,
+            Lang::Om => om::IMPLEMENTED,
+            Lang::Hi => hi::IMPLEMENTED,
+            Lang::Mr => mr::IMPLEMENTED,
+            Lang::Ne => ne::IMPLEMENTED,
+            Lang::Bn => bn::IMPLEMENTED,
+            Lang::Pa => pa::IMPLEMENTED,
+            Lang::Gu => gu::IMPLEMENTED,
+            Lang::Ta => ta::IMPLEMENTED,
+            Lang::Te => te::IMPLEMENTED,
+            Lang::Kn => kn::IMPLEMENTED,
+            Lang::Ml => ml::IMPLEMENTED,
+            Lang::Si => si::IMPLEMENTED,
+            Lang::Lb => lb::IMPLEMENTED,
+            Lang::Be => be::IMPLEMENTED,
+            Lang::Mn => mn::IMPLEMENTED,
+            Lang::La => la::IMPLEMENTED,
+            Lang::Eo => eo::IMPLEMENTED,
+            Lang::Ms => ms::IMPLEMENTED,
+            Lang::Tl => tl::IMPLEMENTED,
+            Lang::Sq => sq::IMPLEMENTED,
+            Lang::Az => az::IMPLEMENTED,
+            Lang::Uz => uz::IMPLEMENTED,
+            Lang::Kk => kk::IMPLEMENTED,
+            Lang::Hy => hy::IMPLEMENTED,
+            Lang::Ka => ka::IMPLEMENTED,
+            Lang::Vi => vi::IMPLEMENTED,
+            Lang::Ko => ko::IMPLEMENTED,
         }
     }
 }
@@ -292,6 +474,15 @@ pub struct G2p {
     ru: OnceLock<ru::Russian>,
     poly: [OnceLock<Option<polyphone::Polyphone>>; 3],
     am: OnceLock<am::Gem>,
+}
+
+/// `‘` between two letters becomes `'` (it would otherwise split the word).
+fn mid_word_quote(text: &str) -> String {
+    let cs: Vec<char> = text.chars().collect();
+    cs.iter()
+        .enumerate()
+        .map(|(i, &c)| if c == '\u{2018}' && i > 0 && cs[i - 1].is_alphabetic() && cs.get(i + 1).map_or(false, |d| d.is_alphabetic()) { '\'' } else { c })
+        .collect()
 }
 
 impl G2p {
@@ -507,6 +698,40 @@ impl G2p {
             Lang::Sk => sk::join(&mut outs),
             Lang::Sl => sl::join(&mut outs),
             Lang::Ti => ti::join(&mut outs),
+            Lang::Sw => sw::join(&mut outs),
+            Lang::Ha => ha::join(&mut outs),
+            Lang::Zu => zu::join(&mut outs),
+            Lang::Xh => xh::join(&mut outs),
+            Lang::Af => af::join(&mut outs),
+            Lang::Rw => rw::join(&mut outs),
+            Lang::Sn => sn::join(&mut outs),
+            Lang::Om => om::join(&mut outs),
+            Lang::Hi => hi::join(&mut outs),
+            Lang::Mr => mr::join(&mut outs),
+            Lang::Ne => ne::join(&mut outs),
+            Lang::Bn => bn::join(&mut outs),
+            Lang::Pa => pa::join(&mut outs),
+            Lang::Gu => gu::join(&mut outs),
+            Lang::Ta => ta::join(&mut outs),
+            Lang::Te => te::join(&mut outs),
+            Lang::Kn => kn::join(&mut outs),
+            Lang::Ml => ml::join(&mut outs),
+            Lang::Si => si::join(&mut outs),
+            Lang::Lb => lb::join(&mut outs),
+            Lang::Be => be::join(&mut outs),
+            Lang::Mn => mn::join(&mut outs),
+            Lang::La => la::join(&mut outs),
+            Lang::Eo => eo::join(&mut outs),
+            Lang::Ms => ms::join(&mut outs),
+            Lang::Tl => tl::join(&mut outs),
+            Lang::Sq => sq::join(&mut outs),
+            Lang::Az => az::join(&mut outs),
+            Lang::Uz => uz::join(&mut outs),
+            Lang::Kk => kk::join(&mut outs),
+            Lang::Hy => hy::join(&mut outs),
+            Lang::Ka => ka::join(&mut outs),
+            Lang::Vi => vi::join(&mut outs),
+            Lang::Ko => ko::join(&mut outs),
         }
         outs
     }
@@ -535,9 +760,42 @@ impl G2p {
         } else {
             text
         };
+        // per-language spelling fixes that must happen before words are split (ko.rs/uz.rs/hy.rs)
+        let pre: Option<String> = match lang {
+            // composed (NFC) input: two-part vowel signs (ො ொ ে+া), precomposed Latin/Cyrillic letters
+            Lang::Ko | Lang::Bn | Lang::Ta | Lang::Te | Lang::Kn | Lang::Ml | Lang::Si | Lang::Af | Lang::Az | Lang::Sq
+            | Lang::Eo | Lang::Tl | Lang::Kk | Lang::Mn | Lang::Be | Lang::Lb => {
+                Some({ use unicode_normalization::UnicodeNormalization; text.nfc().collect() })
+            }
+            Lang::Uz => Some(uz::prenormalize(text)),
+            Lang::Hy => Some(hy::prenormalize(text)),
+            Lang::Vi => Some(vi::prenormalize(text)),
+            Lang::Ha => Some(ha::prenormalize(text)),
+            _ => None,
+        };
+        let text = pre.as_deref().unwrap_or(text);
+        // second stage: apostrophe and hyphen variants that the tokenizer does not know
+        let pre2: Option<String> = match lang {
+            // a left single quote between letters is the apostrophe of sa'a / ng'ombe
+            Lang::Sw | Lang::Ha | Lang::Om => Some(mid_word_quote(text)),
+            // the article 'n may be written ŉ, ʼn or ‘n
+            Lang::Af => Some(text.replace('\u{0149}', "'n").replace("\u{02BC}n", "'n").replace("\u{2018}n", "'n")),
+            // U+2010 is a hyphen
+            Lang::Tl => Some(text.replace('\u{2010}', "-")),
+            _ => None,
+        };
+        let text = pre2.as_deref().unwrap_or(text);
+        // native digits of the Brahmic scripts are read as the ASCII digits
+        let digits;
+        let text = if lang.is_indic() && text.chars().any(|c| native_digit(c).is_some()) {
+            digits = text.chars().map(|c| native_digit(c).unwrap_or(c)).collect::<String>();
+            digits.as_str()
+        } else {
+            text
+        };
         // Finnish: thousands written with a space, minus signs, km/h (fi.rs)
         let fi_text = if lang == Lang::Fi { Some(fi::prenormalize(text)) } else { None };
-        let toks = text::tokenize(fi_text.as_deref().unwrap_or(text));
+        let toks = text::tokenize_for(fi_text.as_deref().unwrap_or(text), lang.is_indic());
         let mut outs: Vec<Out> = Vec::with_capacity(toks.len());
         let mut words: Vec<String> = Vec::new();
         let mut skip = 0usize;
@@ -746,8 +1004,16 @@ impl G2p {
                 return;
             }
         }
+        // a Latin-script word inside text of a non-Latin-script language (iPhone, KBS): the English engine reads it,
+        // and the language's letter names (else English's) spell it when English has nothing
+        if lang.is_non_latin() && is_latin_word(w) {
+            let ph = self.english().word(w, outs);
+            let ph = if ph.trim().is_empty() { spell::spell(w, lang).or_else(|| spell::spell(w, Lang::Es)).unwrap_or_default() } else { ph };
+            outs.push(Out { ph, punct: String::new(), pause_after: false, src: w.to_lowercase(), cap: w.chars().next().is_some_and(char::is_uppercase) });
+            return;
+        }
         // Turkish has dotted and dotless i: I -> ı, İ -> i
-        let lw = if lang == Lang::Tr {
+        let lw = if matches!(lang, Lang::Tr | Lang::Az) {
             w.chars().map(|c| match c { 'I' => 'ı', 'İ' => 'i', c => c }).collect::<String>().to_lowercase()
         } else if lang == Lang::Fi && !w.is_ascii() {
             // composed form, so a + combining diaeresis is ä in the context rules too
@@ -801,9 +1067,66 @@ impl G2p {
             Lang::Sk => sk::word(&lw),
             Lang::Sl => sl::word(&lw),
             Lang::Ti => ti::word(&lw),
+            Lang::Sw => sw::word(&lw),
+            Lang::Ha => ha::word(&lw),
+            Lang::Zu => zu::word(&lw),
+            Lang::Xh => xh::word(&lw),
+            Lang::Af => af::word(&lw),
+            Lang::Rw => rw::word(&lw),
+            Lang::Sn => sn::word(&lw),
+            Lang::Om => om::word(&lw),
+            Lang::Hi => hi::word(&lw),
+            Lang::Mr => mr::word(&lw),
+            Lang::Ne => ne::word(&lw),
+            Lang::Bn => bn::word(&lw),
+            Lang::Pa => pa::word(&lw),
+            Lang::Gu => gu::word(&lw),
+            Lang::Ta => ta::word(&lw),
+            Lang::Te => te::word(&lw),
+            Lang::Kn => kn::word(&lw),
+            Lang::Ml => ml::word(&lw),
+            Lang::Si => si::word(&lw),
+            Lang::Lb => lb::word(&lw),
+            Lang::Be => be::word(&lw),
+            Lang::Mn => mn::word(&lw),
+            Lang::La => la::word(&lw),
+            Lang::Eo => eo::word(&lw),
+            Lang::Ms => ms::word(&lw),
+            Lang::Tl => tl::word(&lw),
+            Lang::Sq => sq::word(&lw),
+            Lang::Az => az::word(&lw),
+            Lang::Uz => uz::word(&lw),
+            Lang::Kk => kk::word(&lw),
+            Lang::Hy => hy::word(&lw),
+            Lang::Ka => ka::word(&lw),
+            Lang::Vi => vi::word(&lw),
+            Lang::Ko => ko::word(&lw),
         };
         outs.push(Out { ph, punct: String::new(), pause_after: false, src: lw, cap: w.chars().next().is_some_and(char::is_uppercase) });
     }
+}
+
+/// The ASCII digit for a Devanagari, Bengali, Gurmukhi, Gujarati, Odia, Tamil, Telugu, Kannada, Malayalam or Sinhala digit.
+fn native_digit(c: char) -> Option<char> {
+    let u = c as u32;
+    for base in [0x0966u32, 0x09E6, 0x0A66, 0x0AE6, 0x0B66, 0x0BE6, 0x0C66, 0x0CE6, 0x0D66, 0x0DE6] {
+        if (base..base + 10).contains(&u) {
+            return char::from_digit(u - base, 10);
+        }
+    }
+    None
+}
+
+/// A word written only in Latin letters.
+fn is_latin_word(w: &str) -> bool {
+    let mut any = false;
+    for c in w.chars().filter(|c| c.is_alphabetic()) {
+        if !(c.is_ascii_alphabetic() || matches!(c as u32, 0x00C0..=0x024F)) {
+            return false;
+        }
+        any = true;
+    }
+    any
 }
 
 /// `N.` + a lower-case word (cs, hu) or digits + a Greek ordinal ending (el) read as the ordinal word(s).

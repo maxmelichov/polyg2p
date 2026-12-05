@@ -1,0 +1,496 @@
+//! Afrikaans grapheme-to-phoneme, espeak-style notation. Rules only.
+//!
+//! The vowel letters are read from the syllable they stand in: a single vowel letter is long in an open
+//! syllable (one consonant, then a vowel) and short in a closed one, `i` is `ə` when short, `u` is `œ`, and
+//! every vowel letter in an unstressed syllable reduces (`e i` -> `ə`, `ei` -> `əi`).
+//!
+//! * long: `a` `ɑː`, `e` `iə`, `o` `ʊə`, `u` `y`; short: `a` `ɐ`, `e` `ɛ`, `i` `ə`, `o` `ɔ`, `u` `œ`;
+//! * digraphs: `aa ee oo uu` -> `ɑː iə ʊə y`, `ie oe` -> `i u`, `eu` -> `iø`, `ui` -> `œy`, `ei` -> `ɛi`
+//!   (`əi` unstressed), `eë ië oë oeë` -> `iə iə oə u`, `y ij` -> `əi`, `ou au` -> `œu`, `ooi oei eeu` -> `ʊəi ui iəu`; `ê ô` -> `ɛː ɔː`;
+//! * consonants: `g ch` -> `x`, `v` -> `f`, `w` -> `v`, `sj` -> `ʃ`, `tj` -> `c`, `ng` -> `ŋ`, `nk` -> `ŋk`, `r` -> `r`,
+//!   `h` -> `h`, doubled consonants are one; word-final (and pre-consonant) `b d` are devoiced to `p t`;
+//! * stress: first syllable, or the one after an unstressed prefix `be- ge- ver- her- ont-`; marked `ˈ` before
+//!   the vowel as espeak does, function words are unmarked; `'n` is `ə`.
+//!
+//! Gaps: no morphology beyond the five prefixes (a prefix-like start such as `beter` is a wrong read of
+//! the exception list below), no loan-word spelling tables, numbers are read by the rules below.
+
+use crate::Out;
+
+pub const IMPLEMENTED: bool = true;
+pub const DECIMAL: &str = "komma";
+pub const LETTERS: Option<&[&str; 26]> = Some(&[
+    "ɑː", "beː", "seː", "deː", "iə", "ɛf", "xeː", "hɑː", "i", "jeː", "kɑː", "ɛl", "ɛm", "ɛn", "ʊə", "peː", "ky", "ɛr",
+    "ɛs", "teː", "y", "veː", "vɑː", "ɛks", "əi", "zɛt",
+]);
+
+/// Function words read without a stress mark.
+const UNSTRESSED: &[&str] = &[
+    "die", "n", "'n", "is", "en", "van", "vir", "by", "met", "in", "op", "om", "te", "tot", "of", "ek", "jy", "ons", "jul", "my", "jou", "sy", "haar",
+    "hul", "ons", "wat", "dat", "het", "was", "nie", "dit", "as", "maar", "so", "al", "ook", "nog", "se", "te", "kan", "sal", "sou", "moet", "gaan",
+    "hy", "ek", "ons",
+];
+/// Words that start like a prefix but are not one.
+const NOT_PREFIX: &[&str] = &["beter", "besig", "beker", "beneden", "gebed", "gebied", "gerus", "verder"];
+
+#[derive(Clone, Copy, PartialEq)]
+enum K {
+    C,
+    /// a single vowel letter, quality decided from its syllable
+    V(char),
+    /// a fixed vowel
+    F,
+}
+
+struct Tok {
+    ph: &'static str,
+    k: K,
+    /// alternative reading in an unstressed syllable
+    unst: &'static str,
+    /// consonant letters it stands for (2 for a doubled consonant)
+    w: u8,
+}
+
+fn t(ph: &'static str, k: K) -> Tok {
+    Tok { ph, k, unst: ph, w: 1 }
+}
+
+fn tokens(w: &[char]) -> Vec<Tok> {
+    let n = w.len();
+    let at = |k: usize| -> char { if k < n { w[k] } else { '\0' } };
+    let mut u: Vec<Tok> = Vec::new();
+    let mut i = 0;
+    let is_vl = |c: char| matches!(c, 'a' | 'e' | 'i' | 'o' | 'u' | 'y' | 'ê' | 'ô' | 'ë' | 'ï' | 'é' | 'è' | 'û' | 'ü' | 'á' | 'ó' | 'â' | 'ä' | 'î' | 'ö' | 'ú');
+    while i < n {
+        let c = w[i];
+        let (a, b) = (at(i + 1), at(i + 2));
+        let s3: String = [c, a, b].iter().collect();
+        let s2: String = [c, a].iter().collect();
+        if s3 == "oeë" {
+            u.push(t("u", K::F));
+            i += 3;
+            continue;
+        }
+        if s3 == "aai" {
+            u.push(t("ɑi", K::F));
+            i += 3;
+            continue;
+        }
+        if s3 == "eeu" {
+            u.push(t("iəu", K::F));
+            i += 3;
+            continue;
+        }
+        if s3 == "ooi" {
+            u.push(t("ʊəi", K::F));
+            i += 3;
+            continue;
+        }
+        if s3 == "oei" {
+            u.push(t("ui", K::F));
+            i += 3;
+            continue;
+        }
+        if s3 == "ieu" {
+            u.push(t("iu", K::F));
+            i += 3;
+            continue;
+        }
+        match s2.as_str() {
+            "aa" => {
+                u.push(t("ɑː", K::F));
+                i += 2;
+                continue;
+            }
+            "ee" => {
+                u.push(t("iə", K::F));
+                i += 2;
+                continue;
+            }
+            "oo" => {
+                u.push(t("ʊə", K::F));
+                i += 2;
+                continue;
+            }
+            "uu" => {
+                u.push(t("y", K::F));
+                i += 2;
+                continue;
+            }
+            "ie" => {
+                u.push(t("i", K::F));
+                i += 2;
+                continue;
+            }
+            "oe" => {
+                u.push(t("u", K::F));
+                i += 2;
+                continue;
+            }
+            "eu" => {
+                u.push(t("iø", K::F));
+                i += 2;
+                continue;
+            }
+            "ui" => {
+                u.push(t("œy", K::F));
+                i += 2;
+                continue;
+            }
+            "ei" => {
+                u.push(Tok { ph: "ɛi", k: K::F, unst: "əi", w: 1 });
+                i += 2;
+                continue;
+            }
+            "ij" => {
+                u.push(t("əi", K::F));
+                i += 2;
+                continue;
+            }
+            "ou" | "au" => {
+                u.push(t("œu", K::F));
+                i += 2;
+                continue;
+            }
+            "ng" => {
+                u.push(t("ŋ", K::C));
+                i += 2;
+                continue;
+            }
+            "sj" => {
+                u.push(t("ʃ", K::C));
+                i += 2;
+                continue;
+            }
+            "tj" | "kj" | "dj" => {
+                // -tjie, -djie are `ki` (bietjie, baadjie); elsewhere a palatal affricate
+                if b == 'i' {
+                    u.push(t("k", K::C));
+                } else {
+                    u.push(t(if c == 'd' { "dʒ" } else { "tʃ" }, K::C));
+                }
+                i += 2;
+                continue;
+            }
+            "ch" => {
+                u.push(t("x", K::C));
+                i += 2;
+                continue;
+            }
+            "gg" | "ck" => {
+                u.push(Tok { ph: if c == 'g' { "x" } else { "k" }, k: K::C, unst: "", w: 2 });
+                i += 2;
+                continue;
+            }
+            "eë" | "ië" => {
+                u.push(t("iə", K::F));
+                i += 2;
+                continue;
+            }
+            "oë" => {
+                u.push(t("oə", K::F));
+                i += 2;
+                continue;
+            }
+            _ => {}
+        }
+        match c {
+            'a' | 'e' | 'i' | 'o' | 'u' => u.push(Tok { ph: "", k: K::V(c), unst: "", w: 1 }),
+            'ê' | 'è' | 'é' => u.push(t("ɛː", K::F)),
+            'ô' | 'ó' => u.push(t("ɔː", K::F)),
+            'û' | 'ü' | 'ú' => u.push(t("œː", K::F)),
+            'ë' | 'ï' | 'î' => u.push(Tok { ph: "", k: K::V(if c == 'ë' { 'e' } else { 'i' }), unst: "", w: 1 }),
+            'â' | 'á' | 'ä' => u.push(t("ɑː", K::F)),
+            'ö' => u.push(t("ʊə", K::F)),
+            'y' => u.push(t("əi", K::F)),
+            'b' => u.push(t("b", K::C)),
+            'c' => u.push(t(if matches!(a, 'e' | 'i' | 'y') { "s" } else { "k" }, K::C)),
+            'd' => u.push(t("d", K::C)),
+            'f' => u.push(t("f", K::C)),
+            'g' => u.push(t("x", K::C)),
+            'h' => u.push(t("h", K::C)),
+            'j' => u.push(t("j", K::C)),
+            'k' => u.push(t("k", K::C)),
+            'l' => u.push(t("l", K::C)),
+            'm' => u.push(t("m", K::C)),
+            'n' => u.push(t("n", K::C)),
+            'p' => u.push(t("p", K::C)),
+            'q' => u.push(t("k", K::C)),
+            'r' => u.push(t("r", K::C)),
+            's' => u.push(t("s", K::C)),
+            't' => u.push(t("t", K::C)),
+            'v' => u.push(t("f", K::C)),
+            'w' => u.push(t("v", K::C)),
+            'x' => u.push(t("ks", K::C)),
+            'z' => u.push(t("z", K::C)),
+            _ => {}
+        }
+        let _ = is_vl;
+        i += 1;
+    }
+    // doubled consonants are one
+    let mut v: Vec<Tok> = Vec::new();
+    for tk in u {
+        if tk.k == K::C {
+            if let Some(p) = v.last() {
+                if p.k == K::C && p.ph == tk.ph && tk.ph != "ŋ" {
+                    v.last_mut().unwrap().w = 2;
+                    continue;
+                }
+            }
+        }
+        v.push(tk);
+    }
+    // nk is ŋk
+    for j in 0..v.len().saturating_sub(1) {
+        if v[j].ph == "n" && v[j + 1].ph == "k" && v[j].k == K::C {
+            v[j].ph = "ŋ";
+        }
+    }
+    v
+}
+
+pub fn word(w: &str) -> String {
+    if w.contains('-') && w.chars().any(char::is_alphabetic) {
+        return w.split('-').map(word).filter(|p| !p.is_empty()).collect::<Vec<_>>().join(" ");
+    }
+    if w == "'n" || w == "’n" {
+        return "ə".into();
+    }
+    let lw: Vec<char> = w.chars().filter(|c| c.is_alphabetic()).collect();
+    if lw.is_empty() {
+        return String::new();
+    }
+    let ws: String = lw.iter().collect();
+    if ws == "baie" {
+        return "bˈɑjə".into();
+    }
+    // unstressed prefix
+    let mut prefix: Option<(usize, &'static str)> = None;
+    if !NOT_PREFIX.contains(&ws.as_str()) {
+        for (p, ph, k) in [("ver", "fər", 3usize), ("ont", "ɔnt", 3), ("her", "hər", 3), ("be", "bə", 2), ("ge", "xə", 2)] {
+            if ws.starts_with(p) && ws.chars().count() >= k + 3 && ws.chars().skip(k).any(|c| "aeiouyêôëï".contains(c)) {
+                let chars: Vec<char> = ws.chars().collect();
+                // what follows the prefix must start like a syllable: a vowel-initial rest is not a prefix case,
+                // the consonants before the first vowel must form a legal onset (begrip, bedrog, beskou; not berg)
+                let rest: Vec<char> = chars[k..].to_vec();
+                let nv = rest.iter().position(|c| "aeiouyêôëï".contains(*c)).unwrap_or(0);
+                let on: String = rest[..nv].iter().collect();
+                let dbl = on.len() == 2 && on.chars().nth(0) == on.chars().nth(1);
+                let legal = !dbl && matches!(on.len(), 1)
+                    || (on.len() == 2 && !dbl && (matches!(on.chars().nth(1), Some('r' | 'l' | 'w' | 'j')) || on.starts_with('s') || on == "kn" || on == "ts"))
+                    || matches!(on.as_str(), "str" | "skr" | "spr" | "spl" | "skl" | "sch");
+                if (nv > 0 && legal) || p == "ont" {
+                    prefix = Some((k, ph));
+                    break;
+                }
+            }
+        }
+    }
+    let body: Vec<char> = lw[prefix.map_or(0, |p| p.0)..].to_vec();
+    let mut toks = tokens(&body);
+    // syllable nuclei
+    let nucl: Vec<usize> = toks.iter().enumerate().filter(|(_, x)| x.k != K::C).map(|(i, _)| i).collect();
+    let stress_syl = if prefix.is_some() { 0 } else { 0 };
+    let stressed = |idx: usize| -> bool { nucl.get(stress_syl) == Some(&idx) };
+    // resolve single vowel letters
+    for &ix in nucl.iter() {
+        let c = match toks[ix].k {
+            K::V(c) => c,
+            _ => continue,
+        };
+        // consonants up to the next vowel
+        let mut j = ix + 1;
+        while j < toks.len() && toks[j].k == K::C {
+            j += 1;
+        }
+        let has_next = j < toks.len();
+        let weight: u8 = (ix + 1..j).map(|q| toks[q].w).sum();
+        let open = if has_next { weight <= 1 } else { weight == 0 };
+        let first = stressed(ix);
+        let next_ph = toks.get(ix + 1).map_or("", |x| x.ph);
+        let rest_ph: String = toks[ix + 1..].iter().map(|x| x.ph).collect();
+        let ph: &'static str = match c {
+            'e' if open && has_next && first => "iə",
+            'e' if open && has_next => "ə",
+            'e' if !has_next && weight == 0 => "ə",
+            'e' if first => "ɛ",
+            'e' if matches!(next_ph, "r" | "l" | "m") => "ə",
+            'e' if matches!(rest_ph.as_str(), "n" | "ns" | "nt" | "nts") => "ə",
+            'e' if weight >= 2 => "ɛ",
+            'e' if matches!(next_ph, "t" | "k" | "p" | "s" | "f" | "x") => "ɛ",
+            'e' => "ə",
+            'i' if open && has_next => "i",
+            'i' if !has_next && weight == 0 => "i",
+            'i' => "ə",
+            'a' if open => "ɑː",
+            'a' => "ɐ",
+            'o' if open && first => "ʊə",
+            'o' => "ɔ",
+            'u' if open && first => "y",
+            'u' => "œ",
+            _ => "",
+        };
+        toks[ix].ph = ph;
+    }
+    // devoicing of b d before a consonant or at the end
+    for j in 0..toks.len() {
+        if toks[j].k == K::C && (toks[j].ph == "b" || toks[j].ph == "d") {
+            let end = j + 1 == toks.len() || (toks[j + 1].k == K::C && !matches!(toks[j + 1].ph, "l" | "r" | "v" | "j" | "n" | "m"));
+            let after_r = j > 0 && toks[j - 1].ph == "r";
+            if end && !after_r {
+                toks[j].ph = if toks[j].ph == "b" { "p" } else { "t" };
+            }
+        }
+    }
+    let ws2: &str = &ws;
+    let mark = !UNSTRESSED.contains(&ws2) || nucl.len() > 1 && prefix.is_some();
+    let mut out = String::new();
+    if let Some((_, ph)) = prefix {
+        out.push_str(ph);
+    }
+    let stress_at = if prefix.is_some() { nucl.first().copied() } else { nucl.first().copied() };
+    for (j, tk) in toks.iter().enumerate() {
+        if Some(j) == stress_at && mark && (nucl.len() > 1 || prefix.is_some() || true) && !UNSTRESSED.contains(&ws2) {
+            out.push('ˈ');
+        }
+        let ph = if Some(j) != stress_at && tk.k == K::F { tk.unst } else { tk.ph };
+        out.push_str(ph);
+    }
+    out
+}
+
+pub fn join(_outs: &mut [Out]) {}
+
+const ONES: [&str; 20] = [
+    "nul", "een", "twee", "drie", "vier", "vyf", "ses", "sewe", "agt", "nege", "tien", "elf", "twaalf", "dertien", "veertien", "vyftien",
+    "sestien", "sewentien", "agtien", "negentien",
+];
+const TENS: [&str; 10] = ["", "", "twintig", "dertig", "veertig", "vyftig", "sestig", "sewentig", "tagtig", "negentig"];
+
+fn below_100(n: u128, out: &mut Vec<String>) {
+    if n < 20 {
+        out.push(ONES[n as usize].into());
+    } else {
+        let (t, o) = (n / 10, n % 10);
+        if o > 0 {
+            out.push(ONES[o as usize].into());
+            out.push("en".into());
+        }
+        out.push(TENS[t as usize].into());
+    }
+}
+
+fn below_1000(n: u128, out: &mut Vec<String>) {
+    let (h, r) = (n / 100, n % 100);
+    if h > 0 {
+        if h > 1 {
+            out.push(ONES[h as usize].into());
+        }
+        out.push("honderd".into());
+        if r > 0 {
+            out.push("en".into());
+        }
+    }
+    if r > 0 {
+        below_100(r, out);
+    }
+}
+
+/// Cardinal number words (`een en twintig`, `honderd`, `twee duisend`, `een miljoen`).
+pub fn cardinal(n: u128) -> Vec<String> {
+    if n == 0 {
+        return vec!["nul".into()];
+    }
+    const SCALES: [(u128, &str); 5] = [
+        (1_000_000_000_000_000, "biljard"),
+        (1_000_000_000_000, "biljoen"),
+        (1_000_000_000, "miljard"),
+        (1_000_000, "miljoen"),
+        (1_000, "duisend"),
+    ];
+    let mut out = Vec::new();
+    let mut rest = n;
+    for (val, name) in SCALES {
+        let q = rest / val;
+        if q > 0 {
+            if q == 1 && val == 1_000 {
+                out.push("duisend".into());
+            } else {
+                below_1000(q, &mut out);
+                out.push(name.into());
+            }
+            rest %= val;
+            if rest > 0 && rest < 100 {
+                out.push("en".into());
+            }
+        }
+    }
+    if rest > 0 {
+        below_1000(rest, &mut out);
+    }
+    out
+}
+
+pub fn symbol(c: char) -> Option<&'static str> {
+    Some(match c {
+        '%' => "persent",
+        '$' => "dollar",
+        '€' => "euro",
+        '£' => "pond",
+        '&' => "en",
+        '+' => "plus",
+        '@' => "by",
+        '°' => "grade",
+        '=' => "is gelyk aan",
+        _ => return None,
+    })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn words() {
+        for (w, p) in [
+            ("huis", "hˈœys"),
+            ("baie", "bˈɑjə"),
+            ("dankie", "dˈɐŋki"),
+            ("water", "vˈɑːtər"),
+            ("vrou", "frˈœu"),
+            ("lekker", "lˈɛkər"),
+            ("kinders", "kˈəndərs"),
+            ("lewe", "lˈiəvə"),
+            ("skool", "skˈʊəl"),
+            ("bietjie", "bˈiki"),
+            ("verlig", "fərlˈəx"),
+            ("gebou", "xəbˈœu"),
+            ("onthou", "ɔnthˈœu"),
+            ("groot", "xrˈʊət"),
+            ("boek", "bˈuk"),
+            ("jaar", "jˈɑːr"),
+            ("môre", "mˈɔːrə"),
+            ("liefde", "lˈifdə"),
+            ("die", "di"),
+            ("'n", "ə"),
+        ] {
+            assert_eq!(word(w), p, "{w}");
+        }
+    }
+
+    #[test]
+    fn devoicing() {
+        assert!(word("brand").ends_with("nt"));
+        assert!(word("hond").ends_with("nt"));
+    }
+
+    #[test]
+    fn numbers() {
+        assert_eq!(cardinal(0), vec!["nul"]);
+        assert_eq!(cardinal(21).join(" "), "een en twintig");
+        assert_eq!(cardinal(100).join(" "), "honderd");
+        assert_eq!(cardinal(101).join(" "), "honderd en een");
+        assert_eq!(cardinal(2024).join(" "), "twee duisend en vier en twintig");
+    }
+}

@@ -4,23 +4,54 @@
 //! (`ein+und+zwanzig`) so the German module can stress them as one compound.
 
 use crate::Lang;
-use crate::{fr, pt, pl, uk, tr, nl, cs, el, ro, hu, fi, sv, id, ca, ar, am, bg, da, et, hr, lt, lv, sk, sl, ti};
+use crate::{fr, pt, pl, uk, tr, nl, cs, el, ro, hu, fi, sv, id, ca, ar, am, bg, da, et, hr, lt, lv, sk, sl, ti, sw, ha, zu, xh, af, rw, sn, om, hi, mr, ne, bn, pa, gu, ta, te, kn, ml, si, ko, vi, ka, hy, kk, uz, az, sq, tl, ms, eo, la, mn, be, lb};
+
+/// Languages that write `,` for thousands and `.` for decimals (the rest of the table is `.` / `,`).
+fn comma_thousands(lang: Lang) -> bool {
+    matches!(
+        lang,
+        Lang::En | Lang::Ar | Lang::Am | Lang::Sw | Lang::Ha | Lang::Zu | Lang::Xh | Lang::Sn | Lang::Om
+            | Lang::Hi | Lang::Mr | Lang::Ne | Lang::Bn | Lang::Pa | Lang::Gu | Lang::Ta | Lang::Te | Lang::Kn | Lang::Ml
+            | Lang::Si | Lang::Ko | Lang::Tl | Lang::Ms | Lang::Mn
+    )
+}
+
+/// Indic languages also group as 12,34,567 (lakh / crore).
+fn indian_grouping(lang: Lang) -> bool {
+    matches!(
+        lang,
+        Lang::Hi | Lang::Mr | Lang::Ne | Lang::Bn | Lang::Pa | Lang::Gu | Lang::Ta | Lang::Te | Lang::Kn | Lang::Ml | Lang::Si
+    )
+}
+
+/// Languages added after the original set: they read a decimal fraction digit by digit.
+fn digitwise_fraction(lang: Lang) -> bool {
+    matches!(
+        lang,
+        Lang::Sw | Lang::Ha | Lang::Zu | Lang::Xh | Lang::Af | Lang::Rw | Lang::Sn | Lang::Om | Lang::Hi | Lang::Mr | Lang::Ne
+            | Lang::Bn | Lang::Pa | Lang::Gu | Lang::Ta | Lang::Te | Lang::Kn | Lang::Ml | Lang::Si | Lang::Lb | Lang::Be
+            | Lang::Mn | Lang::La | Lang::Eo | Lang::Ms | Lang::Tl | Lang::Sq | Lang::Az | Lang::Uz | Lang::Kk | Lang::Hy
+            | Lang::Ka | Lang::Vi | Lang::Ko
+    )
+}
 
 /// Parse a digit string with separators into (integer part, fractional digits).
 /// en uses `,` for thousands and `.` for decimals; es/it/de the reverse. A single
 /// separator followed by exactly three digits is read as a thousands separator.
 fn parse(s: &str, lang: Lang) -> Option<(u128, Option<String>)> {
-    let (thou, dec) = match lang {
-        Lang::En | Lang::Ar | Lang::Am => (',', '.'),
-        _ => ('.', ','),
-    };
+    let (thou, dec) = if comma_thousands(lang) { (',', '.') } else { ('.', ',') };
     let mut int_part = String::new();
     let mut frac: Option<String> = None;
     let groups: Vec<&str> = s.split(|c| c == thou || c == '\u{202F}' || c == '\u{00A0}' || c == '\'').collect();
-    let thousands_ok = groups.len() > 1 && groups[1..].iter().all(|g| {
-        let g = g.split(dec).next().unwrap_or("");
-        g.len() == 3
-    });
+    let glen = |g: &str| g.split(dec).next().unwrap_or("").len();
+    let western = groups.len() > 1 && groups[1..].iter().all(|g| glen(g) == 3);
+    // Indian grouping: 1,00,000 / 12,34,567 (twos, then a final three)
+    let indian = indian_grouping(lang)
+        && groups.len() > 2
+        && groups[0].len() <= 2
+        && groups[1..groups.len() - 1].iter().all(|g| g.len() == 2)
+        && glen(groups[groups.len() - 1]) == 3;
+    let thousands_ok = western || indian;
     if groups.len() > 1 && !thousands_ok {
         // e.g. "3.5" in German text is a decimal written English-style
         let (a, b) = s.split_once(thou)?;
@@ -231,10 +262,44 @@ fn expand_plain(tok: &str, lang: Lang, _prev: &str, next: &str, out: &mut Vec<St
             Lang::Sk => sk::DECIMAL,
             Lang::Sl => sl::DECIMAL,
             Lang::Ti => ti::DECIMAL,
+            Lang::Sw => sw::DECIMAL,
+            Lang::Ha => ha::DECIMAL,
+            Lang::Zu => zu::DECIMAL,
+            Lang::Xh => xh::DECIMAL,
+            Lang::Af => af::DECIMAL,
+            Lang::Rw => rw::DECIMAL,
+            Lang::Sn => sn::DECIMAL,
+            Lang::Om => om::DECIMAL,
+            Lang::Hi => hi::DECIMAL,
+            Lang::Mr => mr::DECIMAL,
+            Lang::Ne => ne::DECIMAL,
+            Lang::Bn => bn::DECIMAL,
+            Lang::Pa => pa::DECIMAL,
+            Lang::Gu => gu::DECIMAL,
+            Lang::Ta => ta::DECIMAL,
+            Lang::Te => te::DECIMAL,
+            Lang::Kn => kn::DECIMAL,
+            Lang::Ml => ml::DECIMAL,
+            Lang::Si => si::DECIMAL,
+            Lang::Lb => lb::DECIMAL,
+            Lang::Be => be::DECIMAL,
+            Lang::Mn => mn::DECIMAL,
+            Lang::La => la::DECIMAL,
+            Lang::Eo => eo::DECIMAL,
+            Lang::Ms => ms::DECIMAL,
+            Lang::Tl => tl::DECIMAL,
+            Lang::Sq => sq::DECIMAL,
+            Lang::Az => az::DECIMAL,
+            Lang::Uz => uz::DECIMAL,
+            Lang::Kk => kk::DECIMAL,
+            Lang::Hy => hy::DECIMAL,
+            Lang::Ka => ka::DECIMAL,
+            Lang::Vi => vi::DECIMAL,
+            Lang::Ko => ko::DECIMAL,
         }
         .to_string());
         // English and Amharic read the fraction digit by digit
-        if f.len() <= 2 && !f.starts_with('0') && !matches!(lang, Lang::En | Lang::Am) {
+        if f.len() <= 2 && !f.starts_with('0') && !matches!(lang, Lang::En | Lang::Am) && !digitwise_fraction(lang) {
             out.extend(cardinal(f.parse().unwrap_or(0), lang));
         } else {
             for d in f.chars() {
@@ -309,6 +374,40 @@ pub fn symbol(c: char, lang: Lang) -> Option<&'static str> {
         (Lang::Sk, _) => return sk::symbol(c),
         (Lang::Sl, _) => return sl::symbol(c),
         (Lang::Ti, _) => return ti::symbol(c),
+        (Lang::Sw, _) => return sw::symbol(c),
+        (Lang::Ha, _) => return ha::symbol(c),
+        (Lang::Zu, _) => return zu::symbol(c),
+        (Lang::Xh, _) => return xh::symbol(c),
+        (Lang::Af, _) => return af::symbol(c),
+        (Lang::Rw, _) => return rw::symbol(c),
+        (Lang::Sn, _) => return sn::symbol(c),
+        (Lang::Om, _) => return om::symbol(c),
+        (Lang::Hi, _) => return hi::symbol(c),
+        (Lang::Mr, _) => return mr::symbol(c),
+        (Lang::Ne, _) => return ne::symbol(c),
+        (Lang::Bn, _) => return bn::symbol(c),
+        (Lang::Pa, _) => return pa::symbol(c),
+        (Lang::Gu, _) => return gu::symbol(c),
+        (Lang::Ta, _) => return ta::symbol(c),
+        (Lang::Te, _) => return te::symbol(c),
+        (Lang::Kn, _) => return kn::symbol(c),
+        (Lang::Ml, _) => return ml::symbol(c),
+        (Lang::Si, _) => return si::symbol(c),
+        (Lang::Lb, _) => return lb::symbol(c),
+        (Lang::Be, _) => return be::symbol(c),
+        (Lang::Mn, _) => return mn::symbol(c),
+        (Lang::La, _) => return la::symbol(c),
+        (Lang::Eo, _) => return eo::symbol(c),
+        (Lang::Ms, _) => return ms::symbol(c),
+        (Lang::Tl, _) => return tl::symbol(c),
+        (Lang::Sq, _) => return sq::symbol(c),
+        (Lang::Az, _) => return az::symbol(c),
+        (Lang::Uz, _) => return uz::symbol(c),
+        (Lang::Kk, _) => return kk::symbol(c),
+        (Lang::Hy, _) => return hy::symbol(c),
+        (Lang::Ka, _) => return ka::symbol(c),
+        (Lang::Vi, _) => return vi::symbol(c),
+        (Lang::Ko, _) => return ko::symbol(c),
         _ => return None,
     })
 }
@@ -355,7 +454,8 @@ pub fn cardinal(n: u128, lang: Lang) -> Vec<String> {
     let limit: u128 = match lang {
         Lang::Fr => 1_000_000_000_000_000_000_000_000,
         Lang::Tr | Lang::Ro => 1_000_000_000_000_000_000_000,
-        Lang::Id => 1_000_000_000_000_000_000,
+        Lang::Id | Lang::Sw | Lang::Ha | Lang::Af => 1_000_000_000_000_000_000,
+        Lang::Zu | Lang::Xh | Lang::Sn | Lang::Om => 1_000_000_000,
         Lang::Sk | Lang::Et | Lang::Lv | Lang::Sl => 1_000_000_000_000,
         Lang::Uk => 1_000_000_000_000_000,
         _ => u128::MAX,
@@ -395,6 +495,40 @@ pub fn cardinal(n: u128, lang: Lang) -> Vec<String> {
         Lang::Sk => sk::cardinal(n),
         Lang::Sl => sl::cardinal(n),
         Lang::Ti => ti::cardinal(n),
+        Lang::Sw => sw::cardinal(n),
+        Lang::Ha => ha::cardinal(n),
+        Lang::Zu => zu::cardinal(n),
+        Lang::Xh => xh::cardinal(n),
+        Lang::Af => af::cardinal(n),
+        Lang::Rw => rw::cardinal(n),
+        Lang::Sn => sn::cardinal(n),
+        Lang::Om => om::cardinal(n),
+        Lang::Hi => hi::cardinal(n),
+        Lang::Mr => mr::cardinal(n),
+        Lang::Ne => ne::cardinal(n),
+        Lang::Bn => bn::cardinal(n),
+        Lang::Pa => pa::cardinal(n),
+        Lang::Gu => gu::cardinal(n),
+        Lang::Ta => ta::cardinal(n),
+        Lang::Te => te::cardinal(n),
+        Lang::Kn => kn::cardinal(n),
+        Lang::Ml => ml::cardinal(n),
+        Lang::Si => si::cardinal(n),
+        Lang::Lb => lb::cardinal(n),
+        Lang::Be => be::cardinal(n),
+        Lang::Mn => mn::cardinal(n),
+        Lang::La => la::cardinal(n),
+        Lang::Eo => eo::cardinal(n),
+        Lang::Ms => ms::cardinal(n),
+        Lang::Tl => tl::cardinal(n),
+        Lang::Sq => sq::cardinal(n),
+        Lang::Az => az::cardinal(n),
+        Lang::Uz => uz::cardinal(n),
+        Lang::Kk => kk::cardinal(n),
+        Lang::Hy => hy::cardinal(n),
+        Lang::Ka => ka::cardinal(n),
+        Lang::Vi => vi::cardinal(n),
+        Lang::Ko => ko::cardinal(n),
     }
 }
 

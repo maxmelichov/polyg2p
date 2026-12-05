@@ -1,0 +1,205 @@
+//! Malayalam grapheme-to-phoneme rules in espeak-ng notation, rules only.
+//!
+//! The shared Dravidian reader (`dravid.rs`) over the Malayalam tables, with stop voicing switched on: the stops
+//! `ക ച ട ത പ` are voiceless word-initially, doubled and in clusters (`അങ്കം ɐŋkɐm`), and voiced between vowels
+//! (`അട്ടുക ɐʈːuɡɐ`, `ആചരിക്കുക aːɟɐɾikːuɡɐ`). Also:
+//! * the inherent vowel `ɐ` is always read; a word-final chandrakkala `്` is the closing vowel `ɨ`
+//!   (`കടുപ്പ് kɐɖupːɨ`), the chillu letters `ൺ ൻ ർ ൽ ൾ ൿ` are bare consonants;
+//! * `ം` is the homorganic nasal before a stop and `m` finally; `ന` is dental `n̪` before a dental stop; `ഴ` `ɻ`, `ള` `ɭ`, `റ` `r`, `ര` `ɾ`, `ഫ` `f`;
+//! * stress on the first syllable (espeak writes secondary stress too; not written here).
+
+use crate::dravid::{self, Cfg};
+use crate::indic;
+use crate::Out;
+
+pub const IMPLEMENTED: bool = true;
+pub const DECIMAL: &str = "ദശാംശം";
+/// English letter names as spoken in ml text (ए बी सी style), phonemized by this module's own rules.
+pub const LETTERS: Option<&[&str; 26]> = Some(&["ˈe", "bˈi", "sˈi", "ɖˈi", "ˈi", "ˈefɨ", "ɟˈi", "ˈecːɨ", "ˈai", "ɟˈe", "kˈe", "ˈel", "ˈem", "ˈen", "ˈo", "pˈi", "kjˈu", "ˈaːɾ", "ˈesɨ", "ʈˈi", "jˈu", "ʋˈi", "ɖˈɐblju", "ˈeksɨ", "ʋˈai", "sˈeɖɨ"]);
+
+pub fn join(_outs: &mut [Out]) {}
+
+const ONES: [&str; 20] = ["പൂജ്യം", "ഒന്ന്", "രണ്ട്", "മൂന്ന്", "നാല്", "അഞ്ച്", "ആറ്", "ഏഴ്", "എട്ട്", "ഒൻപത്", "പത്ത്", "പതിനൊന്ന്", "പന്ത്രണ്ട്", "പതിമൂന്ന്", "പതിനാല്", "പതിനഞ്ച്", "പതിനാറ്", "പതിനേഴ്", "പതിനെട്ട്", "പത്തൊൻപത്"];
+const TENS: [&str; 8] = ["ഇരുപത്", "മുപ്പത്", "നാല്പത്", "അൻപത്", "അറുപത്", "എഴുപത്", "എൺപത്", "തൊണ്ണൂറ്"];
+/// Tens stem that joins the unit (ഇരുപത്തി + രണ്ട്).
+const TENS_STEM: [&str; 8] = ["ഇരുപത്തി", "മുപ്പത്തി", "നാല്പത്തി", "അൻപത്തി", "അറുപത്തി", "എഴുപത്തി", "എൺപത്തി", "തൊണ്ണൂറ്റി"];
+/// The unit after a tens stem: vowel-initial units take a glide (ഇരുപത്തി + യൊന്ന്).
+const UNITS_JOINED: [&str; 10] = ["", "യൊന്ന്", "രണ്ട്", "മൂന്ന്", "നാല്", "യഞ്ച്", "യാറ്", "യേഴ്", "യെട്ട്", "യൊൻപത്"];
+const HUNDREDS: [&str; 9] = ["നൂറ്", "ഇരുനൂറ്", "മുന്നൂറ്", "നാനൂറ്", "അഞ്ഞൂറ്", "അറുനൂറ്", "എഴുനൂറ്", "എണ്ണൂറ്", "തൊള്ളായിരം"];
+const HUNDREDS_STEM: [&str; 9] = ["നൂറ്റി", "ഇരുനൂറ്റി", "മുന്നൂറ്റി", "നാനൂറ്റി", "അഞ്ഞൂറ്റി", "അറുനൂറ്റി", "എഴുനൂറ്റി", "എണ്ണൂറ്റി", "തൊള്ളായിരത്തി"];
+
+fn below_100(n: usize, out: &mut Vec<String>) {
+    if n < 20 {
+        out.push(ONES[n].to_string());
+    } else if n % 10 == 0 {
+        out.push(TENS[n / 10 - 2].to_string());
+    } else {
+        out.push(format!("{}{}", TENS_STEM[n / 10 - 2], UNITS_JOINED[n % 10]));
+    }
+}
+
+/// Cardinals: tens and units compound into one word (ഇരുപത്തിയൊന്ന്), hundreds have a stem before a remainder
+/// (നൂറ് / നൂറ്റി), then ആയിരം, ലക്ഷം, കോടി (ആയിരത്തി, ലക്ഷത്തി before a remainder). From 10^14 up the digits are
+/// read one by one.
+pub fn cardinal(n: u128) -> Vec<String> {
+    if n >= 100_000_000_000_000 {
+        return n.to_string().chars().map(|d| ONES[d as usize - '0' as usize].to_string()).collect();
+    }
+    let mut out = Vec::new();
+    words(n, &mut out);
+    out
+}
+
+/// A one-word multiplier below 100 fused with ആയിരം (the chandrakkala drops: രണ്ട് -> രണ്ടായിരം; 3 and 5 are
+/// irregular: മൂവായിരം, അയ്യായിരം).
+fn thousand_sandhi(q: u128, alone: bool) -> Option<String> {
+    if !(2..100).contains(&q) {
+        return None;
+    }
+    let mut one = Vec::new();
+    words(q, &mut one);
+    if one.len() != 1 {
+        return None;
+    }
+    let tail = if alone { "ായിരം" } else { "ായിരത്തി" };
+    let head = match q {
+        3 => "മൂവ".to_string(),
+        5 => "അയ്യ".to_string(),
+        _ => one[0].strip_suffix('\u{0D4D}')?.to_string(),
+    };
+    Some(format!("{head}{tail}"))
+}
+
+fn words(n: u128, out: &mut Vec<String>) {
+    if n < 100 {
+        below_100(n as usize, out);
+        return;
+    }
+    for (v, alone, stem) in [(10_000_000u128, "കോടി", "കോടി"), (100_000, "ലക്ഷം", "ലക്ഷത്തി"), (1_000, "ആയിരം", "ആയിരത്തി")] {
+        if n >= v {
+            let (q, r) = (n / v, n % v);
+            // sandhi: രണ്ട് + ആയിരം = രണ്ടായിരം, പത്ത് + ആയിരം = പത്തായിരം
+            let fused = if v == 1_000 { thousand_sandhi(q, r == 0) } else { None };
+            if let Some(w) = fused {
+                out.push(w);
+            } else {
+                if q == 1 && v != 1_000 {
+                    out.push("ഒരു".to_string());
+                } else if q > 1 {
+                    words(q, out);
+                }
+                out.push((if r == 0 { alone } else { stem }).to_string());
+            }
+            if r > 0 {
+                words(r, out);
+            }
+            return;
+        }
+    }
+    let (h, r) = ((n / 100) as usize, (n % 100) as usize);
+    out.push((if r == 0 { HUNDREDS[h - 1] } else { HUNDREDS_STEM[h - 1] }).to_string());
+    if r > 0 {
+        below_100(r, out);
+    }
+}
+
+/// Spoken symbols (% $ € £ & + @ ° =); the amount comes first, the unit word after it.
+pub fn symbol(c: char) -> Option<&'static str> {
+    Some(match c {
+        '%' => "ശതമാനം",
+        '$' => "ഡോളർ",
+        '€' => "യൂറോ",
+        '£' => "പൗണ്ട്",
+        '&' => "ആൻഡ്",
+        '+' => "പ്ലസ്",
+        '@' => "അറ്റ്",
+        '°' => "ഡിഗ്രി",
+        '=' => "സമം",
+        '¥' => "യെൻ",
+        '₹' => "രൂപ",
+        _ => return None,
+    })
+}
+
+fn cons(off: u32) -> &'static str {
+    match off {
+        0x15 => "k", 0x16 => "kʰ", 0x17 => "ɡ", 0x18 => "ɡʰ", 0x19 => "ŋ",
+        0x1A => "c", 0x1B => "cʰ", 0x1C => "ɟ", 0x1D => "ɟʰ", 0x1E => "ɲ",
+        0x1F => "ʈ", 0x20 => "ʈʰ", 0x21 => "ɖ", 0x22 => "ɖʰ", 0x23 => "ɳ",
+        0x24 => "t", 0x25 => "tʰ", 0x26 => "d", 0x27 => "dʰ", 0x28 | 0x29 => "n",
+        0x2A => "p", 0x2B => "f", 0x2C => "b", 0x2D => "bʰ", 0x2E => "m",
+        0x2F => "j", 0x30 => "ɾ", 0x31 => "r", 0x32 => "l", 0x33 => "ɭ", 0x34 => "ɻ", 0x35 => "ʋ",
+        0x36 => "ʃ", 0x37 => "ʂ", 0x38 => "s", 0x39 => "h",
+        _ => "",
+    }
+}
+
+fn vowel(v: u32) -> &'static str {
+    match v {
+        0x05 => "ɐ", 0x06 | 0x13E => "aː", 0x07 | 0x13F => "i", 0x08 | 0x140 => "iː", 0x09 | 0x141 => "u", 0x0A | 0x142 => "uː",
+        0x0B | 0x143 => "ɾu", 0x0E | 0x146 => "e", 0x0F | 0x147 => "eː", 0x10 | 0x148 => "ai", 0x12 | 0x14A => "o",
+        0x13 | 0x14B => "oː", 0x14 | 0x14C => "au",
+        _ => "",
+    }
+}
+
+const CFG: Cfg = Cfg { base: indic::MLYM, inh: "ɐ", cons, vowel, voicing: true, final_virama: "ɨ", anu_m: false };
+
+pub fn word(lw: &str) -> String {
+    // ന before a dental stop is dental (അന്താക്ഷരി ɐn̪t̪aːkʂɐɾi)
+    // ന്റ is the alveolar stop cluster with a trill release, standard ndr (എന്റെ ˈendre); the ന + virama + റ
+    // cluster reads "nr" here. Stops after a nasal stay voiceless (സന്തോഷം sɐn̪t̪oːʂɐm): Malayalam contrasts ന്ത
+    // with ന്ദ, and all 539 gold words with ന്ത മ്പ ങ്ക ഞ്ച are voiceless, so voicing them (espeak does) would merge
+    // the two letters.
+    dravid::word(lw, &CFG).replace("nt", "n̪t").replace("nd", "n̪d").replace("nr", "ndr")
+}
+
+#[cfg(test)]
+mod tests {
+    use crate::{G2p, Lang};
+
+    fn p(t: &str) -> String {
+        G2p::new(None).phonemize(t, Lang::Ml)
+    }
+
+    #[test]
+    fn rules() {
+        for (w, e) in [
+            ("എന്റെ", "ˈendre"),
+            ("സന്തോഷം", "sˈɐn̪toːʂɐm"),
+            ("അവന്‍", "ˈɐʋɐn"), // legacy chillu: n + virama + ZWJ, no closing vowel
+            ("അട്ടുക", "ˈɐʈːuɡɐ"),
+            ("അങ്കം", "ˈɐŋkɐm"),
+            ("കടുപ്പ്", "kˈɐɖupːɨ"),
+            ("ആചരിക്കുക", "ˈaːɟɐɾikːuɡɐ"),
+            ("അടിയന്തര", "ˈɐɖijɐn̪tɐɾɐ"),
+            ("അണ്ടി", "ˈɐɳɖi"),
+            ("ഉണക്കമുന്തിരി", "ˈuɳɐkːɐmun̪tiɾi"),
+            ("അവൻ", "ˈɐʋɐn"),
+        ] {
+            assert_eq!(p(w), e, "{w}");
+        }
+    }
+
+    #[test]
+    fn numbers() {
+        for (n, e) in [
+            (0, "പൂജ്യം"),
+            (21, "ഇരുപത്തിയൊന്ന്"),
+            (100, "നൂറ്"),
+            (101, "നൂറ്റി ഒന്ന്"),
+            (2024, "രണ്ടായിരത്തി ഇരുപത്തിനാല്"),
+            (100000, "ഒരു ലക്ഷം"),
+            (12345678, "ഒരു കോടി ഇരുപത്തിമൂന്ന് ലക്ഷത്തി നാല്പത്തിയഞ്ചായിരത്തി അറുനൂറ്റി എഴുപത്തിയെട്ട്"),
+            (999999999, "തൊണ്ണൂറ്റിയൊൻപത് കോടി തൊണ്ണൂറ്റിയൊൻപത് ലക്ഷത്തി തൊണ്ണൂറ്റിയൊൻപതായിരത്തി തൊള്ളായിരത്തി തൊണ്ണൂറ്റിയൊൻപത്"),
+        ] {
+            assert_eq!(super::cardinal(n).join(" "), e, "{n}");
+        }
+        // never empty, never a panic, however large
+        assert!(!super::cardinal(u128::MAX).is_empty());
+        // the number words and symbols reach the phonemes (they were dropped when cardinal returned digits)
+        assert!(!p("5").is_empty() && !p("2024").is_empty() && !p("20%").is_empty() && !p("$5").is_empty());
+        assert_eq!(super::symbol('%'), Some("ശതമാനം"));
+        assert!(p("3.14").split(' ').count() >= 3);
+    }
+}

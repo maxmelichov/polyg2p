@@ -1,0 +1,303 @@
+//! Hausa grapheme-to-phoneme (Latin "boko" script). Rules only.
+//!
+//! Hausa spelling is phonemic for consonants and vowel quality. Two things the spelling does not write are
+//! **not** predicted: lexical tone and vowel length (so the output is a toneless string of short vowels;
+//! `baba` is `baba`, not `báː bà`). Consonant length *is* written and is kept as `Cː` (`kunne` `kunːe`).
+//!
+//! * the hooked letters `ɓ ɗ ƙ ƴ` -> `ɓ ɗ kʼ ʔj`; the plain-keyboard spellings `b' d' k'` and `'b 'd 'k 'y`
+//!   read the same; any other apostrophe is a glottal stop `ʔ` (`na'ibi`);
+//! * `c j sh ts` -> `tʃ dʒ ʃ tsʼ` (the ejective affricate, as WikiPron has it); `r` -> `ɽ` (retroflex flap),
+//!   `r̃` (r + combining tilde) -> `r` (trill); `y` -> `j`; `kw gw ƙw` -> `kʷ ɡʷ kʼʷ`, `ky gy ƙy` ->
+//!   `tʃ dʒ tʃʼ` (the palatalised velars are affricates, `kyau` `tʃau`);
+//! * `ai`, `au` are written as the two vowels; a word that starts with a vowel starts with `ʔ`
+//!   (no Hausa word begins with a bare vowel);
+//! * no stress marks: Hausa has tone, not stress.
+
+use crate::Out;
+
+pub const IMPLEMENTED: bool = true;
+pub const DECIMAL: &str = "waƙafi";
+pub const LETTERS: Option<&[&str; 26]> = Some(&[
+    "ei", "bi", "si", "di", "i", "ɛf", "ʤi", "ɛʧ", "ai", "ʤei", "kei", "ɛl", "ɛm", "ɛn", "o", "pi", "kju", "a", "ɛs", "ti", "ju", "vi", "dabuliju", "ɛks", "wai", "zɛd",
+]);
+
+fn is_v(c: char) -> bool {
+    matches!(c, 'a' | 'e' | 'i' | 'o' | 'u')
+}
+
+fn is_apos(c: char) -> bool {
+    matches!(c, '\'' | '’' | 'ʼ' | '‘' | '`')
+}
+
+pub fn word(w: &str) -> String {
+    if w.contains('-') && w.chars().any(char::is_alphabetic) {
+        return w.split('-').map(word).filter(|p| !p.is_empty()).collect::<Vec<_>>().join(" ");
+    }
+    let cs: Vec<char> = w.chars().collect();
+    let n = cs.len();
+    // (phoneme text, is a plain consonant that may geminate)
+    let mut u: Vec<(String, bool)> = Vec::new();
+    let mut i = 0;
+    let at = |k: usize| -> char { if k < n { cs[k] } else { '\0' } };
+    while i < n {
+        let c = cs[i];
+        let nx = at(i + 1);
+        let mut push = |s: &str, g: bool| u.push((s.to_string(), g));
+        match c {
+            'a' | 'e' | 'i' | 'o' | 'u' => push(&c.to_string(), false),
+            'ɓ' => push("ɓ", true),
+            'ɗ' => push("ɗ", true),
+            'ƙ' => {
+                if nx == 'w' {
+                    push("kʼʷ", true);
+                    i += 1;
+                } else if nx == 'y' {
+                    push("tʃʼ", true);
+                    i += 1;
+                } else {
+                    push("kʼ", true);
+                }
+            }
+            'ƴ' => push("ʔj", false),
+            'b' | 'd' | 'k' if is_apos(nx) => {
+                // b' d' k' (plain-keyboard hooked letters)
+                match c {
+                    'b' => push("ɓ", true),
+                    'd' => push("ɗ", true),
+                    _ => push("kʼ", true),
+                }
+                i += 1;
+            }
+            'k' | 'g' if nx == 'w' => {
+                push(if c == 'k' { "kʷ" } else { "ɡʷ" }, true);
+                i += 1;
+            }
+            'k' | 'g' if nx == 'y' => {
+                push(if c == 'k' { "tʃ" } else { "dʒ" }, true);
+                i += 1;
+            }
+            c if is_apos(c) => {
+                // 'b 'd 'k 'y after a consonant or at the start: hooked; otherwise a glottal stop
+                let prev_c = i == 0 || !is_v(cs[i - 1]);
+                if prev_c && nx == 'y' {
+                    push("ʔj", false);
+                    i += 1;
+                } else if prev_c && matches!(nx, 'b' | 'd' | 'k') {
+                    push(match nx { 'b' => "ɓ", 'd' => "ɗ", _ => "kʼ" }, true);
+                    i += 1;
+                } else if i > 0 && i + 1 < n {
+                    push("ʔ", false);
+                }
+            }
+            's' if nx == 'h' => {
+                push("ʃ", true);
+                i += 1;
+            }
+            't' if nx == 's' => {
+                push("tsʼ", true);
+                i += 1;
+            }
+            'c' => push("tʃ", true),
+            'j' => push("dʒ", true),
+            'r' => {
+                if nx == '\u{303}' {
+                    push("r", true);
+                    i += 1;
+                } else {
+                    push("ɽ", true);
+                }
+            }
+            '\u{303}' => {}
+            'y' => push("j", true),
+            'g' => push("ɡ", true),
+            'x' => push("ks", false),
+            'q' => push("kʼ", true),
+            'b' | 'd' | 'f' | 'h' | 'k' | 'l' | 'm' | 'n' | 'p' | 's' | 't' | 'v' | 'w' | 'z' => push(&c.to_string(), true),
+            _ => {}
+        }
+        i += 1;
+    }
+    // geminates written double
+    let mut out: Vec<String> = Vec::new();
+    let mut prev: Option<(String, bool)> = None;
+    for (s, g) in u {
+        if g {
+            if let Some((p, true)) = &prev {
+                if *p == s {
+                    let last = out.pop().unwrap();
+                    out.push(format!("{last}ː"));
+                    prev = None;
+                    continue;
+                }
+            }
+        }
+        out.push(s.clone());
+        prev = Some((s, g));
+    }
+    if out.is_empty() {
+        return String::new();
+    }
+    let mut r = out.concat();
+    if r.chars().next().is_some_and(is_v) {
+        r.insert(0, 'ʔ');
+    }
+    r
+}
+
+pub fn join(_outs: &mut [Out]) {}
+
+const ONES: [&str; 10] = ["sifili", "ɗaya", "biyu", "uku", "huɗu", "biyar", "shida", "bakwai", "takwas", "tara"];
+const TENS: [&str; 10] = ["", "goma", "ashirin", "talatin", "arba'in", "hamsin", "sittin", "saba'in", "tamanin", "casa'in"];
+
+fn below_100(n: u128, out: &mut Vec<String>) {
+    let (t, o) = (n / 10, n % 10);
+    if t > 0 {
+        out.push(TENS[t as usize].into());
+        if o > 0 {
+            // goma sha ɗaya (11-19), ashirin da ɗaya (21...)
+            out.push(if t == 1 { "sha" } else { "da" }.into());
+        }
+    }
+    if o > 0 {
+        out.push(ONES[o as usize].into());
+    }
+}
+
+fn below_1000(n: u128, out: &mut Vec<String>) {
+    let (h, r) = (n / 100, n % 100);
+    if h > 0 {
+        out.push("ɗari".into());
+        if h > 1 {
+            out.push(ONES[h as usize].into());
+        }
+        if r > 0 {
+            out.push("da".into());
+        }
+    }
+    if r > 0 {
+        below_100(r, out);
+    }
+}
+
+/// Cardinal number words (`goma sha ɗaya`, `ashirin da biyu`, `ɗari biyu`, `dubu ɗaya`).
+pub fn cardinal(n: u128) -> Vec<String> {
+    if n == 0 {
+        return vec!["sifili".into()];
+    }
+    const SCALES: [(u128, &str); 5] = [
+        (1_000_000_000_000_000, "kwadiriliyan"),
+        (1_000_000_000_000, "tiriliyan"),
+        (1_000_000_000, "biliyan"),
+        (1_000_000, "miliyan"),
+        (1_000, "dubu"),
+    ];
+    let mut out = Vec::new();
+    let mut rest = n;
+    for (val, name) in SCALES {
+        let q = rest / val;
+        if q > 0 {
+            out.push(name.to_string());
+            if q > 1 || val > 1_000 {
+                below_1000(q, &mut out);
+            } else {
+                out.push("ɗaya".into());
+            }
+            rest %= val;
+            if rest > 0 {
+                out.push("da".into());
+            }
+        }
+    }
+    if rest > 0 {
+        below_1000(rest, &mut out);
+    }
+    out
+}
+
+pub fn symbol(c: char) -> Option<&'static str> {
+    Some(match c {
+        '%' => "kashi cikin ɗari",
+        '$' => "dala",
+        '€' => "yuro",
+        '£' => "fam",
+        '&' => "da",
+        '+' => "ƙari",
+        '@' => "at",
+        '°' => "digiri",
+        '=' => "daidai da",
+        _ => return None,
+    })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn words() {
+        for (w, p) in [
+            ("baba", "baba"),
+            ("aboka", "ʔaboka"),
+            ("sarki", "saɽki"),
+            ("shawarar", "ʃawaɽaɽ"),
+            ("ciwo", "tʃiwo"),
+            ("jahili", "dʒahili"),
+            ("tsibiri", "tsʼibiɽi"),
+            ("gwaiba", "ɡʷaiba"),
+            ("kunne", "kunːe"),
+            ("tasalla", "tasalːa"),
+            ("haɗari", "haɗaɽi"),
+            ("ƙasa", "kʼasa"),
+            ("k'asa", "kʼasa"),
+            ("ɓarna", "ɓaɽna"),
+            ("b'arna", "ɓaɽna"),
+            ("'yar", "ʔjaɽ"),
+            ("ƴa", "ʔja"),
+            ("na'ibi", "naʔibi"),
+            ("maraya", "maɽaja"),
+            ("kamyo", "kamjo"),
+            ("kyau", "tʃau"),
+            ("hajji", "hadʒːi"),
+            ("labudda", "labudːa"),
+        ] {
+            assert_eq!(word(w), p, "{w}");
+        }
+    }
+
+    #[test]
+    fn numbers() {
+        assert_eq!(cardinal(11).join(" "), "goma sha ɗaya");
+        assert_eq!(cardinal(21).join(" "), "ashirin da ɗaya");
+        assert_eq!(cardinal(100).join(" "), "ɗari");
+        assert_eq!(cardinal(205).join(" "), "ɗari biyu da biyar");
+        assert_eq!(cardinal(1000).join(" "), "dubu ɗaya");
+        assert_eq!(cardinal(2024).join(" "), "dubu biyu da ashirin da huɗu");
+    }
+}
+
+/// A word-initial `'y` is the plain-keyboard spelling of `ƴ` (`'yan`, `'yar`, `'yanci`). The tokenizer drops a leading
+/// apostrophe that is followed by three letters (it takes it for a quote mark), which lost the glottal onset; the
+/// spelling is rewritten to `ƴ` before the words are split.
+pub fn prenormalize(text: &str) -> String {
+    let cs: Vec<char> = text.chars().collect();
+    let mut out = String::with_capacity(text.len());
+    let mut i = 0;
+    while i < cs.len() {
+        let c = cs[i];
+        if matches!(c, '\'' | '’' | '‘' | '`') && (i == 0 || !cs[i - 1].is_alphabetic()) && matches!(cs.get(i + 1), Some('y' | 'Y' | 'b' | 'B' | 'd' | 'D')) {
+            out.push(match cs[i + 1] {
+                'y' => 'ƴ',
+                'Y' => 'Ƴ',
+                'b' => 'ɓ',
+                'B' => 'Ɓ',
+                'd' => 'ɗ',
+                _ => 'Ɗ',
+            });
+            i += 2;
+        } else {
+            out.push(c);
+            i += 1;
+        }
+    }
+    out
+}

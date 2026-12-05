@@ -1,9 +1,11 @@
 # polyg2p
 
-Grapheme-to-phoneme conversion for TTS in 21 languages, written in Rust.
+Grapheme-to-phoneme conversion for TTS in 60 languages, written in Rust.
 It writes espeak-ng's IPA notation, so models trained on espeak phonemes can
-switch without retraining. It matches or beats espeak-ng's accuracy in every
-language measured and is 35 to 65 times faster for most of them. Apache-2.0,
+switch without retraining. Measured against Wiktionary pronunciations it is at
+or above espeak-ng's word accuracy in most languages; the exceptions (Afrikaans
+scored with length and stress, Latin on frequency-weighted words) are marked in
+the table. It is 35 to 65 times faster for most of them. Apache-2.0,
 with no espeak code or data.
 
 ```python
@@ -120,15 +122,51 @@ adds the optional CC BY-SA lexicons described under [Licensing](#licensing).
 | Turkish | `tr` | rules | 99.7% | | 99.7% |
 | Finnish | `fi` | rules | 99.5% | | 99.5% |
 | Indonesian | `id` | rules, e/ə stem table | **99.6%** | | 88.4% |
+| Korean | `ko` | rules: Hangul jamo and the standard sound changes ([results](docs/results/ko.md)) | **98.5%** | | 88.2% |
+| Vietnamese (Northern) | `vi` | rules: syllable parse, tones as espeak writes them ([results](docs/results/vi.md)) | **99.3%** | | 74.5% |
+| Georgian | `ka` | rules: Mkhedruli letter table, final devoicing ([results](docs/results/ka.md)) | **99.95%** (all gold headwords, uniform; no frequency list) | | 86.9% |
+| Armenian (Eastern) | `hy` | rules: letter table, initial/final schwa, espeak stress ([results](docs/results/hy.md)) | **84.6%** (all gold headwords, uniform; no frequency list) | | 81.4% |
+| Kazakh | `kk` | rules: Cyrillic letter table, espeak stress ([results](docs/results/kk.md)) | 41.6% (1 626 noisy, loan-heavy gold words; weak evidence) | | 35.1% |
+| Uzbek (Latin) | `uz` | rules: digraphs, ng/gʻ rules, final stress ([results](docs/results/uz.md)) | unmeasured: 96.1% on a 330-word gold, indicative only | | |
+| Azerbaijani | `az` | rules: front/back-sensitive stops, final stress ([results](docs/results/az.md)) | **94.0%** (3 927 gold words, uniform; generous collapse) | | 88.8% |
+| Albanian | `sq` | rules: digraphs, schwa, statistical stress ([results](docs/results/sq.md)) | **91.1%** (4 900 gold words, uniform; the earlier 99.1% was a 206-word set) | | 75.8% |
+| Tagalog | `tl` | rules: glottal stop, penultimate-stress default ([results](docs/results/tl.md)) | 98.8% phones; stress unmeasured, no espeak voice | | n/a |
+| Malay | `ms` | Indonesian rules with Malay numbers and `sy` ([results](docs/results/ms.md)) | **98.3%** | | 95.5% |
+| Esperanto | `eo` | rules, penultimate stress ([results](docs/results/eo.md)) | 99.8% on all 41 245 gold words, uniform (the 99.9% on the results page is a 853-word set weighted by English word frequencies) | | 99.8% |
+| Latin (classical restored) | `la` | rules; vowel length not scored ([results](docs/results/la.md)) | 96.7% (6 897 gold words, uniform; no vowel length); on 559 top words weighted by wordfreq's Italian fallback list (it has none for Latin) it is 89.6% against espeak's 90.6% | | 95.0% |
+| Mongolian (Khalkha) | `mn` | rules: Cyrillic letter table, long vowels ([results](docs/results/mn.md)) | 70.2% (3 270 inconsistent gold words; no espeak voice) | | n/a |
+| Belarusian | `be` | rules: consonants, softness, dzekanne; vowels as spelled unless stress is marked ([results](docs/results/be.md)) | 93.3% (6 618 gold words; reading as spelled, akanne not applied) | | 91.9% |
+| Luxembourgish | `lb` | rules: digraphs, vowel length, ch/g allophones; no eifeler Regel ([results](docs/results/lb.md)) | 73.7% (3 849 noisy gold words; indicative) | | 66.5% |
 | Russian | `ru` | dictionaries, context model ([details](docs/russian.md)) | **98.9%** | | 62.4% |
 | Amharic | `am` | rules: Ge'ez script to IPA ([results](docs/results/am.md)) | not measured on this scale; 6.8% phone error on a 478-word Wiktionary gold, gemination set aside | | |
 | Tigrinya | `ti` | rules: Ge'ez script to IPA, Amharic's reading with the Tigrinya rows ([results](docs/results/ti.md)) | not measured on this scale; 2.0% phone error on a locked 415-word Wiktionary test (first version), 0.9% on the dev half after the epenthesis fix, gemination set aside | | |
+| Swahili | `sw` | rules: orthography to IPA, penultimate stress ([results](docs/results/sw.md)) | 97.7% (307-word gold, uniform) | | 96.1% |
+| Hausa | `ha` | rules: boko orthography to IPA; tone and vowel length not written, not predicted ([results](docs/results/ha.md)) | 99.1% on a 1 857-word gold, uniform, tone/length folded | | no espeak voice |
+| Zulu | `zu` | rules: orthography to IPA, clicks, penultimate stress; tone not predicted ([results](docs/results/zu.md)) | 99.4% on a 1 754-word gold, in-sample (96.4% if the click accompaniment must match) | | no espeak voice |
+| Xhosa | `xh` | rules: orthography to IPA, clicks, penultimate stress; tone not predicted ([results](docs/results/xh.md)) | 98.6% on an 874-word gold, in-sample | | no espeak voice |
+| Afrikaans | `af` | rules: syllable-based vowel quality, prefixes, devoicing ([results](docs/results/af.md)) | 84.6% on 1 961 lower-case gold words, in-sample: parity with espeak (84.2%), not a win; scored with length and stress it is 79.9% against espeak's 81.2% | | 84.2% |
+| Kinyarwanda | `rw` | rules: orthography table to IPA; tone and length not written ([results](docs/results/rw.md)) | unmeasured (no gold, no espeak voice) | | no espeak voice |
+| Shona | `sn` | rules: orthography table to IPA, penultimate stress assumed ([results](docs/results/sn.md)) | unmeasured (no gold, no espeak voice) | | no espeak voice |
+| Oromo | `om` | rules: Qubee to IPA, length, gemination, ejectives, penultimate stress ([results](docs/results/om.md)) | unmeasured against gold (no WikiPron list); stress and length agree with espeak on a 14-word probe | | n/a |
+| Hindi | `hi` | rules: Devanagari, schwa deletion ([results](docs/results/hi.md)) | 98.9% in-sample (89.7% on all 30 377 gold words, PER 2.1%) | | 93.3% (73.6%) |
+| Marathi | `mr` | rules: Devanagari, right-to-left schwa deletion ([results](docs/results/mr.md)) | 94.5% in-sample (all gold words, uniform) | | 69.0% |
+| Nepali | `ne` | rules: Devanagari, final-schwa rule ([results](docs/results/ne.md)) | 71.6% in-sample (narrow gold, uniform) | | 44.0% |
+| Bengali | `bn` | rules: inherent-vowel harmony, final / second-syllable deletion ([results](docs/results/bn.md)) | 82.9% in-sample (65.3% on all gold words) | | 68.9% (48.7%) |
+| Punjabi | `pa` | rules: Gurmukhi, Chao tone letters, devoicing, addak, nasals ([results](docs/results/pa.md)) | 83.2% in-sample, tone dropped; 79.0% with tone class counted ([results](docs/results/pa.md)) | | 32.1% |
+| Gujarati | `gu` | rules: Gujarati script, schwa deletion, flap ડ ([results](docs/results/gu.md)) | 83.7% in-sample (all gold words, uniform) | | 64.6% |
+| Tamil | `ta` | rules: Tamil script, stop-voicing rules ([results](docs/results/ta.md)) | 99.4% in-sample (98.1% on all gold words) | | 54.3% (45.5%) |
+| Telugu | `te` | rules: Telugu script via the shared Dravidian reader ([results](docs/results/te.md)) | 99.0% in-sample (all gold words, uniform) | | 79.9% |
+| Kannada | `kn` | rules: Kannada script via the shared Dravidian reader ([results](docs/results/kn.md)) | 99.4% in-sample (all gold words, uniform) | | 62.8% |
+| Malayalam | `ml` | rules: Malayalam script, stop voicing, chandrakkala ([results](docs/results/ml.md)) | 90.3% in-sample (all gold words, uniform) | | 60.1% |
+| Sinhala | `si` | rules: Sinhala script, al-lakuna, prenasalised letters ([results](docs/results/si.md)) | 88.1% in-sample on a 378-word gold (indicative only; vowel a/ə not scored) | | 82.0% |
 
 ¹ Built from Wiktionary, so scoring on Wiktionary is optimistic. On a
 held-out 10% split the Dutch lexicon adds 1.8 points and the Swedish one 3.0.
 
 Russian is an exact port of [Russian-G2P](https://github.com/maxmelichov/Russian-G2P),
 with RUAccent's context models distilled into one 1.5M-parameter model.
+`ar`, `bg`, `hr` and `lt` exist only as placeholder modules (they return nothing) and are not counted in the number of languages above.
+
 Hebrew and Yiddish are not part of polyg2p: Hebrew goes through [RenikudPlus](https://github.com/maxmelichov/RenikudPlus) and Yiddish through its own engine. `g2p he` and `g2p yi` exit with a "not supported" error.
 Arabic is scaffolded and waits for a context model.
 Amharic and Tigrinya gemination is not written in the script and is not predicted. An optional word table (below, `docs/results/am.md`) adds the unwritten long consonants for the words it lists.
@@ -170,8 +208,10 @@ The flag has no effect on other architectures.
 
 Raw text can go straight in:
 
-- **Numbers** in every language: cardinals, decimals, thousands separators,
-  currency, percent.
+- **Numbers** in every language: cardinals, decimals, thousands separators, percent, and the currency signs `$ € £` (`₹` in the Indic languages; `¥` only in some). A number past a
+  language's largest scale word is read digit by digit. Native digits (`५`, `৫`, ...) are converted for the Indic
+  languages only. zu, xh, rw, sn and om read 0 to 999,999,999 from hand-written grammar tables; their results pages
+  list the uncertain forms.
 - **Years, decades, times and dates** in English, German, Spanish, Italian,
   Portuguese and French: `1990s` → nineteen nineties, `14:30 Uhr`,
   `12/03/2021`, `am 3. Oktober` → am dritten Oktober.

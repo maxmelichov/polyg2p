@@ -1,0 +1,37 @@
+# Georgian (`ka`)
+
+Rules only (`src/ka.rs`), Mkhedruli (Mtavruli capitals fold onto it). The script is phonemic, so the
+module is a letter table plus three allophonic changes and espeak's stress placement. Notation is
+espeak-ng's `ka` voice: aspirates `kʰ tʰ pʰ tsʰ` (ქ თ ფ ც), the ejectives written plain (`k t p ts`:
+კ ტ პ წ), `q` ყ, `x` ხ, `ɣ` ღ, `tʃ` ჩ, `c` ჭ, `r` რ.
+
+## Accuracy vs Wiktionary (WikiPron `kat_geor_narrow.tsv`)
+
+`tools/eval_acc.py ka --words` on every all-Georgian headword of the gold (20 856, uniform), with
+`tools/collapse_ka.py`. `wordfreq` has no Georgian list, so there is no frequency-weighted row.
+
+| set | polyg2p word acc | PER | espeak word acc | PER |
+|---|---|---|---|---|
+| all Georgian-script gold headwords (20 856, uniform) | **99.95%** | 0.0% | 86.9% | 1.6% |
+
+This is the agreement of a phonemic orthography with a rule-based Wiktionary module, not a measure
+against speakers, and the collapse is generous: it folds the devoiced `ɡ̊ b̥ d̥`, dark `ɫ`, `ɾ`, vowel
+diacritics, the ejective mark, and the labialisation: the gold writes a ვ after a consonant as `ʷ`
+(`tʰʷ`, `ʃʷ`), so a `v`/`f` right after a consonant is dropped on our side. The ejective/aspirated
+contrast of ც/წ, ქ/კ, თ/ტ, ფ/პ and the uvular ყ are all kept.
+
+espeak's 13 points come from the three changes it does not make: the gold devoices word-final `b d ɡ`
+(`ადვილად` ...tʰ), reads ვ as `f` before a voiceless obstruent (`ავთანდილ` aftʰandil) and ნ as `ŋ`
+before გ ქ კ (`ავანგარდი`). All three are implemented.
+
+## Stress
+
+espeak's pattern, measured on 4 000 headwords: `ˈ` on the first syllable, `ˌ` on every odd syllable
+from the third on, never on the last (3 syllables: 1st only, 4: 1st and 3rd, 5: 1st and 3rd, 6: 1st,
+3rd, 5th). Georgian stress is weak and its position is not lexical in this model.
+
+## Known gaps
+
+* The ten gold words that disagree are `ბ გ დ` as lone letters (letter names), loans (`ტუალეტი`) and
+  consonant clusters the gold writes with an epenthetic vowel (`ლგბტ`, `ჩრდილოეთი`).
+* Palatalised/uvular nuances, the labialised consonants before ვ and harmonic clusters are not written.

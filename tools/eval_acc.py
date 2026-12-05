@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.9"
-# dependencies = ["phonemizer", "espeakng-loader", "wordfreq"]
+# dependencies = ["phonemizer", "espeakng-loader", "wordfreq[cjk]"]
 # ///
 """Word accuracy of polyg2p vs espeak-ng against Wiktionary (WikiPron) pronunciations.
 
@@ -28,10 +28,18 @@ GOLD = {"en": "eng_latn_us_broad.tsv", "es": "spa_latn_ca_broad.tsv", "it": "ita
         "ro": "ron_latn_broad.tsv", "hu": "hun_latn_narrow.tsv", "fi": "fin_latn_broad.tsv", "sv": "swe_latn_broad.tsv",
         "id": "ind_latn_broad.tsv", "ca": "cat_latn_central.tsv", "ar": "ara_arab_broad.tsv",
         "ru": "rus_cyrl_narrow.tsv", "sk": "slk_latn_broad.tsv", "et": "est_latn_broad.tsv", "lv": "lav_latn_narrow.tsv",
-        "bg": "bul_cyrl_narrow.tsv", "hr": "hbs_latn_broad.tsv", "sl": "slv_latn_broad.tsv", "lt": "lit_latn_narrow.tsv", "da": "dan_latn_narrow.tsv"}
+        "bg": "bul_cyrl_narrow.tsv", "hr": "hbs_latn_broad.tsv", "sl": "slv_latn_broad.tsv", "lt": "lit_latn_narrow.tsv", "da": "dan_latn_narrow.tsv",
+        "sw": "swa_latn_broad.tsv", "ha": "hau_latn_broad.tsv", "zu": "zul_latn_broad.tsv", "xh": "xho_latn_narrow.tsv", "af": "afr_latn_broad.tsv"}
 ESPEAK = {"en": "en-us", "es": "es", "it": "it", "de": "de", "fr": "fr-fr", "pt": "pt-br", "pl": "pl", "uk": "uk", "tr": "tr",
           "nl": "nl", "cs": "cs", "el": "el", "ro": "ro", "hu": "hu", "fi": "fi", "sv": "sv", "id": "id", "ca": "ca", "ar": "ar",
-          "ru": "ru", "sk": "sk", "et": "et", "lv": "lv", "bg": "bg", "hr": "hr", "sl": "sl", "lt": "lt", "da": "da"}
+          "ru": "ru", "sk": "sk", "et": "et", "lv": "lv", "bg": "bg", "hr": "hr", "sl": "sl", "lt": "lt", "da": "da", "sw": "sw", "af": "af", "om": "om"}
+# Indic abugidas (see docs/results/<code>.md)
+GOLD.update({"hi": "hin_deva_broad.tsv", "mr": "mar_deva_broad.tsv", "ne": "nep_deva_narrow.tsv", "bn": "ben_beng_rarh_broad.tsv",
+             "pa": "pan_guru_broad.tsv", "gu": "guj_gujr_broad.tsv", "ta": "tam_taml_broad.tsv", "te": "tel_telu_broad.tsv",
+             "kn": "kan_knda_broad.tsv", "ml": "mal_mlym_broad.tsv", "si": "sin_sinh_broad.tsv"})
+ESPEAK.update({c: c for c in "hi mr ne bn pa gu ta te kn ml si".split()})
+GOLD.update({"ko": "kor_hang_narrow.tsv", "vi": "vie_latn_hanoi_narrow.tsv", "ka": "kat_geor_narrow.tsv", "hy": "hye_armn_e_broad.tsv", "kk": "kaz_cyrl_narrow.tsv", "uz": "uzb_latn_broad.tsv", "az": "aze_latn_narrow.tsv", "sq": "sqi_latn_broad.tsv", "tl": "tgl_latn_broad.tsv", "ms": "msa_latn_broad.tsv", "eo": "epo_latn_broad.tsv", "la": "lat_latn_clas_narrow.tsv", "mn": "mon_cyrl_broad.tsv", "be": "bel_cyrl_narrow.tsv", "lb": "ltz_latn_broad.tsv"})
+ESPEAK.update({"ko": "ko", "vi": "vi", "ka": "ka", "hy": "hy", "kk": "kk", "uz": "uz", "az": "az", "sq": "sq", "ms": "ms", "eo": "eo", "la": "la", "be": "be", "lb": "lb"})
 # languages beyond the original four plug their collapse rules in as tools/collapse_<lang>.py (def collapse(s) -> s)
 import importlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -183,9 +191,12 @@ def main():
     global LENIENT
     LENIENT = a.lenient
     lang = a.lang
+    if lang not in GOLD:
+        print(f"[{lang}] no gold pronunciation list for this language (nothing to score against); skipping")
+        sys.exit(0)
     gold = load_gold(lang)
     if a.all:
-        words = [w for w in gold if all(c.isalpha() or c in "'’-·" for c in w)]
+        words = [w for w in gold if all(c.isalpha() or c in "'’-·" or unicodedata.category(c) in ("Mn", "Mc") for c in w)]
         weights = {w: 1.0 for w in words}
         kind = f"all {len(words)} gold words (uniform)"
     elif a.words:
@@ -193,7 +204,11 @@ def main():
         weights = {w: 1.0 for w in words}
         kind = f"{len(words)} listed words (uniform)"
     else:
-        cand = top_n_list(lang, a.top * 3)
+        try:
+            cand = top_n_list(lang, a.top * 3)
+        except LookupError:
+            print(f"[{lang}] wordfreq has no word list for this language; use --all or --words FILE")
+            sys.exit(0)
         words = []
         for w in cand:
             # WikiPron keys are case-sensitive (German nouns); try both
@@ -205,12 +220,20 @@ def main():
             if len(words) >= a.top:
                 break
         weights = {w: word_frequency(w.lower(), lang) for w in words}
+        if words and not sum(weights.values()):
+            # wordfreq has no list for this language (ka, hy, ...): no frequency to weight by, so score uniformly
+            weights = {w: 1.0 for w in words}
+            print(f"[{lang}] no word-frequency data: scoring the {len(words)} words uniformly (use --all or --words)")
         kind = f"top {len(words)} frequent words (frequency-weighted)"
+    if not words:
+        sys.exit(f"[{lang}] no words to score (no frequency list overlaps the gold list; use --all or --words FILE)")
     po = ours(words, lang, a.data)
     acc, per = score(words, po, gold, lang, weights)
     print(f"[{lang}] {kind} {a.label}")
     print(f"  polyg2p : word acc {acc:.1%}   PER {per:.1%}")
-    if not a.no_espeak:
+    if lang not in ESPEAK and not a.no_espeak:
+        print(f"  espeak  : no espeak-ng voice mapped for '{lang}' (use --no-espeak to silence this)")
+    elif not a.no_espeak:
         pe = espeak(words, lang)
         acc_e, per_e = score(words, pe, gold, lang, weights)
         print(f"  espeak  : word acc {acc_e:.1%}   PER {per_e:.1%}")

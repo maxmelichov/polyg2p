@@ -1,0 +1,34 @@
+# Malay (`ms`, also `msa`, `zsm`)
+
+`src/ms.rs` is [`id::word`](id.md) with the one Malay difference in the word reading (`sy` is `ʃ`; the
+Indonesian module writes espeak's `ç`), Malay number words (`sifar`, `lapan`, `seratus`, `sebilion`),
+symbol names (`peratus`, `paun sterling`) and English-style letter names for acronyms. Malay and
+Indonesian share the spelling to the letter for every sound and for the e / ə ambiguity, so the
+rules, the stress (penultimate, or the last syllable when the penult is a schwa) and the e-table
+are Indonesian's. See `docs/results/id.md` for the rule list.
+
+## Accuracy vs Wiktionary (WikiPron `msa_latn_broad.tsv`)
+
+`tools/eval_acc.py ms` with `tools/collapse_ms.py` (the Indonesian collapse plus word-final `a` / `ə`,
+which the gold lists as variants).
+
+| set | polyg2p word acc | PER | espeak word acc | PER |
+|---|---|---|---|---|
+| top 20k frequent words found in the gold (3 310, frequency-weighted) | **98.3%** | 1.3% | 95.5% | 3.5% |
+| all lower-case gold headwords (4 578, uniform) | **92.2%** | 1.5% | 79.7% | 3.8% |
+
+Because of the final-`a`/`ə` fold the score does not test final `a` at all; see below. The e-table
+was built from Indonesian data, so Malay words with a different e reading (`abet` abət, `ape` apə,
+`anteng`) are the main remaining mismatches, with loans (`bank` baŋk, `aluminium`).
+
+## Differences from espeak's `ms`
+
+espeak reads Johor-Riau Malay: a word-final open `a` is `ə` (`bahasa` bahˈasə), a final `k` is `ʔ`
+(`anak` ˈanaʔ), and it stresses the first syllable in some words with a schwa penult. Standard
+(baku) Malay and the broad gold keep `a` and `k`, so this module does too. A model trained on
+espeak's `ms` text has to be retrained for these.
+
+## Known gaps
+
+* e / ə stems that differ between Malay and Indonesian (the table is Indonesian's).
+* Johor-Riau pronunciation is not offered; `k` before a consonant is not glottalised.

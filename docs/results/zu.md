@@ -1,0 +1,32 @@
+# Zulu (`zu`)
+
+Rules only (`src/zu.rs`), no lexicon or model. espeak-ng has no Zulu voice, so there is no espeak baseline. Symbols are
+IPA from the project vocabulary (clicks `ǀ ǃ ǁ`, implosives `ɓ ɠ`, laterals `ɬ ɮ`, aspiration `ʰ`, breathy `ʱ`).
+
+## What is not predicted
+
+Zulu is tonal and the spelling does not write tone; none is predicted. Stress is written like the other
+penultimate-stress languages here (`ˈ` on the vowel of the penultimate syllable); the vowel lengthening that goes with it
+is not written. Numbers: `cardinal` reads 0 to 999,999,999 in the noun-class-neutral counting forms (`kunye kubili kuthathu`, `ishumi nanye`, `amashumi amabili`, `ikhulu`, `amakhulu`, `inkulungwane`, `izinkulungwane`, `isigidi`), larger ones digit by digit. Not checked against a native speaker; least certain: multipliers of 11 and more before `izinkulungwane`/`izigidi` (`ezingamashumi amabili`) and 0 as `iqanda`.
+
+## Accuracy vs Wiktionary (WikiPron `zul_latn_broad.tsv`)
+
+`tools/eval_acc.py zu --all --no-espeak` with `tools/collapse_zu.py` (shared with Xhosa): tone, length, phonation
+diacritics, superscript prenasalisation and the velar/nasal that accompanies a click in the gold are dropped.
+
+| set | polyg2p word acc | PER |
+|---|---|---|
+| whole gold (1 754 words, uniform) | 99.4% | 0.1% |
+
+**In-sample.** The rules were written and adjusted while reading this same gold, which is the only Zulu reference used;
+there is no held-out set, so treat the figure as an upper bound. The ten misses are gold respellings (`inkwashu` without
+`w`, `thwala` as `tala`, an initial `ʔ` on `oda`/`ayina`, `manje` with plain `n`) and `Botswana`.
+
+## Rules
+
+Clicks: `c q x` `ǀ ǃ ǁ`; `ch qh xh` aspirated; `gc gq gx` `ɡǀʱ…`; `nc nq nx` `ŋǀ…`; `ngc ngq ngx` `ŋɡǀʱ…`. `hl dl kl hh` ->
+`ɬ ɮ kx h`. `b` is `ɓ` (plain `b` for `bh`, after `m`, except in the prefix `um-`: `umbala` `umɓala`). `ph th kh` aspirated.
+`k` is `ɠ` word-initially and between vowels, `k` after `n`. `j` `dʒ`, `n` before `j`/`tsh` `ɲ`, `ng` `ŋɡ`, `nk` `ŋk`.
+A nasal `m` before a non-labial consonant (`umdwebo`, `umzali`) is syllabic `m̩`.
+
+Known limitation: the thousands multiplier and the added part are both joined with the same word, so 10 001 and 11 000 are read identically. The language has no separate standard spoken form that the module could use, so none is invented.

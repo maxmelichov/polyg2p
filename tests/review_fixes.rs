@@ -1,0 +1,256 @@
+//! Regression tests for review findings in the new language modules.
+use polyg2p::{G2p, Lang};
+
+fn p(l: &str, t: &str) -> String {
+    G2p::new(None).phonemize(t, Lang::parse(l).unwrap())
+}
+
+#[test]
+fn armenian_marks_and_copula() {
+    assert_eq!(p("hy", "Ինչպե՞ս ես։"), "inʧʰpˈes jˈes?");
+    for (w, ph) in [("եմ", "ˈem"), ("եք", "ˈekʰ"), ("ով", "ˈov"), ("ես", "jˈes")] {
+        assert_eq!(p("hy", w), ph, "{w}");
+    }
+}
+
+#[test]
+fn korean_decomposed_hangul() {
+    let nfd = "\u{1112}\u{1161}\u{11AB}\u{1100}\u{116E}\u{11A8}\u{110B}\u{1165} \u{1112}\u{1161}\u{11A8}\u{1100}\u{116D}";
+    assert_eq!(p("ko", nfd), p("ko", "한국어 학교"));
+    assert!(!p("ko", nfd).is_empty());
+}
+
+#[test]
+fn uzbek_apostrophes() {
+    assert_eq!(p("uz", "o‘zbek"), p("uz", "oʻzbek"));
+    assert_eq!(p("uz", "g‘oz"), p("uz", "gʻoz"));
+    assert_eq!(p("uz", "o`zbek"), p("uz", "oʻzbek"));
+}
+
+#[test]
+fn hausa_initial_apostrophe_y() {
+    assert_eq!(p("ha", "'yan"), "ʔjan");
+    assert_eq!(p("ha", "'yar"), "ʔjaɽ");
+}
+
+#[test]
+fn tagalog_ng_particle() {
+    assert_eq!(p("tl", "ng"), "nˈaŋ");
+}
+
+#[test]
+fn latin_macrons() {
+    assert_eq!(p("la", "amīcus"), "amˈiːkʊs");
+    assert_eq!(p("la", "Rōma"), "rˈoːma");
+    assert_eq!(p("la", "ama\u{0304}"), p("la", "amā"));
+}
+
+#[test]
+fn vietnamese_level_tone_and_acronyms() {
+    assert_eq!(p("vi", "xin chào các bạn"), "sˈi1n ʧˈaː2w kˌaːɜc bˈaː6n");
+    assert_eq!(p("vi", "xin"), "sˈi7n");
+    assert_eq!(p("vi", "quốc"), "kˈuəɜc");
+    assert_eq!(p("vi", "TP.HCM"), p("vi", "TPHCM"));
+}
+
+#[test]
+fn luxembourgish_sechs_merci() {
+    assert_eq!(p("lb", "sechs"), "zˈæks");
+    assert_eq!(p("lb", "merci"), "mˈɛʁsiː");
+}
+
+#[test]
+fn indic_joiners_only_inside_indic_words() {
+    // a ZWJ between letters of a Latin word must not join them in a non-Indic language
+    assert_eq!(p("de", "a\u{200d}b"), G2p::new(None).phonemize("a b", Lang::De));
+}
+
+#[test]
+fn comma_grouped_numbers_in_new_languages() {
+    for (l, grouped, plain) in [
+        ("hi", "₹1,50,000", "₹150000"),
+        ("hi", "12,34,567", "1234567"),
+        ("bn", "12,34,567", "1234567"),
+        ("ko", "10,000원", "10000원"),
+        ("sw", "5,000", "5000"),
+        ("tl", "5,000", "5000"),
+        ("ms", "1,234", "1234"),
+        ("zu", "5,000", "5000"),
+    ] {
+        assert_eq!(p(l, grouped), p(l, plain), "{l} {grouped}");
+    }
+    // 1,234.56: thousands separator, then the fraction digit by digit
+    assert_eq!(p("hi", "1,234.56"), p("hi", "1234.56"));
+    assert!(p("hi", "1,234.56").ends_with(&format!("{} {}", p("hi", "5"), p("hi", "6"))));
+}
+
+#[test]
+fn esperanto_millions_say_unu_once() {
+    let one = p("eo", "unu");
+    for n in ["1000000", "1500000", "1000000000"] {
+        let out = p("eo", n);
+        assert_eq!(out.matches(&one).count(), 1, "{n}: {out}");
+    }
+}
+
+#[test]
+fn spelled_acronyms_carry_one_stress_per_letter() {
+    for l in ["ms", "sw", "ha", "zu", "xh", "rw", "sn", "om", "uz", "az", "sq", "la", "lb"] {
+        let tv = p(l, "TV");
+        assert!(!tv.contains("ˈˌ") && !tv.contains("ˌˈˈ") && !tv.contains("ˈˈ"), "{l}: {tv}");
+        assert_eq!(tv.matches('ˌ').count(), 1, "{l}: {tv}");
+        assert_eq!(tv.matches('ˈ').count(), 1, "{l}: {tv}");
+    }
+    assert_eq!(p("ms", "RM"), "ˌarˈɛm");
+}
+
+#[test]
+fn symbols_are_named_in_every_new_language() {
+    for l in ["zu", "xh", "rw", "sn", "om"] {
+        let n = p(l, "5");
+        for sym in ["%", "$", "€", "£", "&", "+", "@", "°", "="] {
+            assert_ne!(p(l, &format!("5{sym}")), n, "{l} {sym}");
+        }
+    }
+    for l in ["hi", "mr", "ne", "bn", "pa", "gu", "ta", "te", "kn", "ml", "si"] {
+        let n = p(l, "5");
+        assert_ne!(p(l, "₹5"), n, "{l} rupee sign dropped");
+    }
+}
+
+#[test]
+fn latin_millions_use_milio() {
+    assert_eq!(p("la", "1000000"), format!("{} {}", p("la", "unus"), p("la", "milio")));
+    assert!(p("la", "2000000").ends_with(&p("la", "miliones")));
+}
+
+#[test]
+fn nepali_seventy_nine_eighty_nine_ninety_nine() {
+    assert_eq!(p("ne", "79"), p("ne", "उनासी"));
+    assert_eq!(p("ne", "89"), p("ne", "उनान्नब्बे"));
+    assert_eq!(p("ne", "99"), p("ne", "उनान्सय"));
+}
+
+#[test]
+fn mongolian_attributive_numerals_before_scale_words() {
+    assert_eq!(p("mn", "500"), p("mn", "таван зуу"));
+    assert_eq!(p("mn", "10000"), p("mn", "арван мянга"));
+    assert_eq!(p("mn", "25000"), p("mn", "хорин таван мянга"));
+    assert_eq!(p("mn", "150"), p("mn", "зуун тавь"));
+}
+
+#[test]
+fn tagalog_and_sinhala_scale_words() {
+    assert_eq!(p("tl", "21000"), p("tl", "dalawampu't isang libo"));
+    assert_eq!(p("tl", "400000"), p("tl", "apat na raang libo"));
+    assert_eq!(p("si", "2000"), p("si", "දෙදහස"));
+}
+
+#[test]
+fn albanian_and_luxembourgish_million_agreement() {
+    assert_eq!(p("sq", "2000000"), p("sq", "dy milionë"));
+    assert_eq!(p("sq", "3000000000"), p("sq", "tre miliardë"));
+    assert_eq!(p("sq", "1000000"), p("sq", "një milion"));
+    assert_eq!(p("lb", "1000000"), p("lb", "eng Millioun"));
+    assert_eq!(p("lb", "2000000"), p("lb", "zwou Milliounen"));
+    assert_eq!(p("lb", "3000000"), p("lb", "dräi Milliounen"));
+}
+
+#[test]
+fn bantu_loanword_letters_are_read() {
+    assert_eq!(p("sw", "taxi"), p("sw", "taksi"));
+    assert_eq!(p("sw", "cable"), p("sw", "kable"));
+    assert_eq!(p("sw", "cent"), p("sw", "sent"));
+    assert_eq!(p("sn", "taxi"), p("sn", "taksi"));
+    assert_eq!(p("sn", "quiz"), p("sn", "kuiz"));
+    assert_eq!(p("sn", "cable"), p("sn", "kable"));
+    assert_eq!(p("rw", "taxi"), p("rw", "taksi"));
+    assert_eq!(p("rw", "quiz"), p("rw", "kuiz"));
+}
+
+#[test]
+fn decomposed_input_reads_like_composed() {
+    use unicode_normalization::UnicodeNormalization;
+    for (l, t) in [("bn", "বোন কৌ"), ("ta", "கொண்டு கோவில்"), ("ml", "കൊച്ചി കോളേജ്"), ("si", "කොළඹ කෝපි"), ("be", "ёлка йод")] {
+        let d: String = t.nfd().collect();
+        assert_eq!(p(l, &d), p(l, t), "{l}");
+    }
+}
+
+#[test]
+fn hausa_every_apostrophe_marks_hooked_letters() {
+    let want = p("ha", "ʼyar ʼbata ʼdan");
+    for a in ["'", "’", "‘"] {
+        assert_eq!(p("ha", &format!("{a}yar {a}bata {a}dan")), want, "{a}");
+    }
+}
+
+#[test]
+fn bengali_final_vowel_ra_zwj_and_initial_kkha() {
+    assert_eq!(p("bn", "ব্যাংক"), "bˈæŋk");
+    assert_eq!(p("bn", "র\u{200d}্যাব"), "ɾˈæb");
+    assert_eq!(p("bn", "ক্ষমা"), "kʰˈɔma");
+    assert_eq!(p("bn", "বক্ষ"), "bˈɔkkʰo");
+}
+
+#[test]
+fn native_digits_read_as_ascii_digits() {
+    for (l, native) in [("hi", "२०२४"), ("bn", "২০২৪"), ("pa", "੨੦੨੪"), ("gu", "૨૦૨૪"), ("ta", "௨௦௨௪"), ("te", "౨౦౨౪"), ("kn", "೨೦೨೪"), ("ml", "൨൦൨൪"), ("si", "෨෦෨෪")] {
+        assert_eq!(p(l, native), p(l, "2024"), "{l}");
+    }
+}
+
+#[test]
+fn kinyarwanda_uses_dot_thousands_comma_decimal() {
+    assert_eq!(p("rw", "1.500"), p("rw", "1500"));
+    assert_ne!(p("rw", "1,5"), p("rw", "15"));
+}
+
+#[test]
+fn uzbek_ninety_has_the_okina() {
+    assert_eq!(p("uz", "90"), p("uz", "toʻqson"));
+}
+
+#[test]
+fn precomposed_and_nukta_letters_read_alike() {
+    assert_eq!(p("pa", "\u{0a33}"), p("pa", "\u{0a32}\u{0a3c}"));
+    assert_eq!(p("pa", "ਕ\u{0a33}"), p("pa", "ਕ\u{0a32}\u{0a3c}"));
+    for l in ["mr", "hi", "ne"] {
+        for w in ["कऱ्हाड", "ऱ्हास", "कऴ"] {
+            let d = w.replace('\u{0931}', "\u{0930}\u{093c}").replace('\u{0934}', "\u{0933}\u{093c}");
+            assert_eq!(p(l, w), p(l, &d), "{l} {w}");
+        }
+    }
+}
+
+#[test]
+fn apostrophe_and_hyphen_variants_inside_words() {
+    for l in ["sw", "ha", "om"] {
+        assert_eq!(p(l, "sa‘a"), p(l, "sa'a"), "{l}");
+        assert_eq!(p(l, "ng‘ombe"), p(l, "ng'ombe"), "{l}");
+    }
+    assert_eq!(p("tl", "mag\u{2010}aral"), p("tl", "mag-aral"));
+    for a in ["ŉ", "ʼn", "‘n", "'n"] {
+        assert_eq!(p("af", &format!("{a} boek")), p("af", "'n boek"), "{a}");
+    }
+}
+
+#[test]
+fn dravidian_thousand_sandhi() {
+    assert_eq!(p("ta", "2000"), p("ta", "இரண்டாயிரம்"));
+    assert_eq!(p("ta", "10000"), p("ta", "பத்தாயிரம்"));
+    assert_eq!(p("ml", "2000"), p("ml", "രണ്ടായിരം"));
+    assert_eq!(p("ml", "10000"), p("ml", "പത്തായിരം"));
+}
+
+#[test]
+fn kannada_tens_and_units_are_one_word() {
+    assert_eq!(p("kn", "21"), p("kn", "ಇಪ್ಪತ್ತೊಂದು"));
+    assert_eq!(p("kn", "23"), p("kn", "ಇಪ್ಪತ್ತಮೂರು"));
+}
+
+#[test]
+fn tagalog_at_after_scale_and_sinhala_ten_thousand() {
+    assert_eq!(p("tl", "1001"), p("tl", "isang libo't isa"));
+    assert_eq!(p("si", "10000"), p("si", "දසදහස"));
+}
