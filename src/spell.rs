@@ -36,7 +36,7 @@ fn names(lang: Lang) -> Option<&'static [&'static str; 26]> {
         Lang::Sv => sv::LETTERS,
         Lang::Id => id::LETTERS,
         Lang::Ca => ca::LETTERS,
-        Lang::Ar => ar::LETTERS,
+        Lang::Ar | Lang::ArLev | Lang::ArLb | Lang::ArSy | Lang::ArJo | Lang::ArPs | Lang::ArPsRural => ar::LETTERS,
         Lang::Am => am::LETTERS,
         Lang::Bg => bg::LETTERS,
         Lang::Da => da::LETTERS,

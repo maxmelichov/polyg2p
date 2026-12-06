@@ -164,6 +164,13 @@ pub enum Lang {
     Ko,
     /// Latin American Spanish (espeak's es-419): seseo, yeísmo
     EsLa,
+    /// Levantine Arabic: generic, Lebanese, Syrian, Jordanian, Palestinian urban and rural
+    ArLev,
+    ArLb,
+    ArSy,
+    ArJo,
+    ArPs,
+    ArPsRural,
     /// English accents: the American engine plus `en_accent` (Southern British,
     /// Australian, New Zealand, Indian, Scottish, Irish, Canadian)
     EnGb,
@@ -214,7 +221,13 @@ impl Lang {
             "sv" | "swe" => Some(Lang::Sv),
             "id" | "ind" => Some(Lang::Id),
             "ca" | "cat" => Some(Lang::Ca),
-            "ar" | "ara" => Some(Lang::Ar),
+            "ar" | "ara" | "arb" => Some(Lang::Ar),
+            "apc" | "ar-lev" => Some(Lang::ArLev),
+            "ar-lb" | "apc-lb" => Some(Lang::ArLb),
+            "ar-sy" | "apc-sy" => Some(Lang::ArSy),
+            "ar-jo" | "ajp" | "ajp-jo" => Some(Lang::ArJo),
+            "ar-ps" | "ajp-ps" => Some(Lang::ArPs),
+            "ar-ps-rural" | "ajp-ps-rural" => Some(Lang::ArPsRural),
             "am" | "amh" | "am-et" | "am_et" => Some(Lang::Am),
             "bg" | "bul" => Some(Lang::Bg),
             "da" | "dan" => Some(Lang::Da),
@@ -265,7 +278,20 @@ impl Lang {
 }
 
 impl Lang {
-    /// Every language code the crate knows, in a stable order.
+    /// The Arabic variety a code selects (`None` for other languages).
+    pub fn ar_dialect(self) -> Option<ar::Dialect> {
+        Some(match self {
+            Lang::Ar => ar::Dialect::Msa,
+            Lang::ArLev => ar::Dialect::Lev,
+            Lang::ArLb => ar::Dialect::Lebanese,
+            Lang::ArSy => ar::Dialect::Syrian,
+            Lang::ArJo => ar::Dialect::Jordanian,
+            Lang::ArPs => ar::Dialect::PalUrban,
+            Lang::ArPsRural => ar::Dialect::PalRural,
+            _ => return None,
+        })
+    }
+
     /// The engine a dialect code runs on (es-419 uses the Spanish rules).
     pub fn base(self) -> Lang {
         match self {
@@ -290,7 +316,8 @@ impl Lang {
         })
     }
 
-    pub const ALL: &[Lang] = &[Lang::En, Lang::EnGb, Lang::EnAu, Lang::EnNz, Lang::EnIn, Lang::EnSc, Lang::EnIe, Lang::EnCa, Lang::Es, Lang::EsLa, Lang::It, Lang::De, Lang::Ru, Lang::Fr, Lang::Pt, Lang::Pl, Lang::Uk, Lang::Tr, Lang::Nl, Lang::Cs, Lang::El, Lang::Ro, Lang::Hu, Lang::Fi, Lang::Sv, Lang::Id, Lang::Ca, Lang::Ar, Lang::Am, Lang::Bg, Lang::Da, Lang::Et, Lang::Hr, Lang::Lt, Lang::Lv, Lang::Sk, Lang::Sl, Lang::Ti, Lang::Sw, Lang::Ha, Lang::Zu, Lang::Xh, Lang::Af, Lang::Rw, Lang::Sn, Lang::Om, Lang::Hi, Lang::Mr, Lang::Ne, Lang::Bn, Lang::Pa, Lang::Gu, Lang::Ta, Lang::Te, Lang::Kn, Lang::Ml, Lang::Si, Lang::Ko, Lang::Lb, Lang::Be, Lang::Mn, Lang::La, Lang::Eo, Lang::Ms, Lang::Tl, Lang::Sq, Lang::Az, Lang::Uz, Lang::Kk, Lang::Hy, Lang::Ka, Lang::Vi];
+    /// Every language code the crate knows, in a stable order.
+    pub const ALL: &[Lang] = &[Lang::En, Lang::EnGb, Lang::EnAu, Lang::EnNz, Lang::EnIn, Lang::EnSc, Lang::EnIe, Lang::EnCa, Lang::Es, Lang::EsLa, Lang::It, Lang::De, Lang::Ru, Lang::Fr, Lang::Pt, Lang::Pl, Lang::Uk, Lang::Tr, Lang::Nl, Lang::Cs, Lang::El, Lang::Ro, Lang::Hu, Lang::Fi, Lang::Sv, Lang::Id, Lang::Ca, Lang::Ar, Lang::ArLev, Lang::ArLb, Lang::ArSy, Lang::ArJo, Lang::ArPs, Lang::ArPsRural, Lang::Am, Lang::Bg, Lang::Da, Lang::Et, Lang::Hr, Lang::Lt, Lang::Lv, Lang::Sk, Lang::Sl, Lang::Ti, Lang::Sw, Lang::Ha, Lang::Zu, Lang::Xh, Lang::Af, Lang::Rw, Lang::Sn, Lang::Om, Lang::Hi, Lang::Mr, Lang::Ne, Lang::Bn, Lang::Pa, Lang::Gu, Lang::Ta, Lang::Te, Lang::Kn, Lang::Ml, Lang::Si, Lang::Ko, Lang::Lb, Lang::Be, Lang::Mn, Lang::La, Lang::Eo, Lang::Ms, Lang::Tl, Lang::Sq, Lang::Az, Lang::Uz, Lang::Kk, Lang::Hy, Lang::Ka, Lang::Vi];
 
     pub fn code(self) -> &'static str {
         match self {
@@ -322,6 +349,12 @@ impl Lang {
             Lang::Id => "id",
             Lang::Ca => "ca",
             Lang::Ar => "ar",
+            Lang::ArLev => "ar-lev",
+            Lang::ArLb => "ar-lb",
+            Lang::ArSy => "ar-sy",
+            Lang::ArJo => "ar-jo",
+            Lang::ArPs => "ar-ps",
+            Lang::ArPsRural => "ar-ps-rural",
             Lang::Am => "am",
             Lang::Bg => "bg",
             Lang::Da => "da",
@@ -398,7 +431,7 @@ impl Lang {
             Lang::Sv => sv::IMPLEMENTED,
             Lang::Id => id::IMPLEMENTED,
             Lang::Ca => ca::IMPLEMENTED,
-            Lang::Ar => ar::IMPLEMENTED,
+            Lang::Ar | Lang::ArLev | Lang::ArLb | Lang::ArSy | Lang::ArJo | Lang::ArPs | Lang::ArPsRural => ar::IMPLEMENTED,
             Lang::Am => am::IMPLEMENTED,
             Lang::Bg => bg::IMPLEMENTED,
             Lang::Da => da::IMPLEMENTED,
@@ -474,6 +507,8 @@ pub struct G2p {
     ru: OnceLock<ru::Russian>,
     poly: [OnceLock<Option<polyphone::Polyphone>>; 3],
     am: OnceLock<am::Gem>,
+    /// optional Arabic diacritization taggers: MSA (`ar-msa.g2p`) and Levantine (`ar-lev.g2p`)
+    ar: [OnceLock<Option<tagger::Tagger>>; 2],
 }
 
 /// `‘` between two letters becomes `'` (it would otherwise split the word).
@@ -490,7 +525,7 @@ impl G2p {
     /// Without it, each language falls back to its built-in resources and rules.
     pub fn new(data_dir: Option<&Path>) -> Self {
         let _ = DATA_DIR.set(data_dir.map(|p| p.to_path_buf()));
-        G2p { data_dir: data_dir.map(|p| p.to_path_buf()), en: OnceLock::new(), de: OnceLock::new(), it: OnceLock::new(), ru: OnceLock::new(), poly: [OnceLock::new(), OnceLock::new(), OnceLock::new()], am: OnceLock::new() }
+        G2p { data_dir: data_dir.map(|p| p.to_path_buf()), en: OnceLock::new(), de: OnceLock::new(), it: OnceLock::new(), ru: OnceLock::new(), poly: [OnceLock::new(), OnceLock::new(), OnceLock::new()], am: OnceLock::new(), ar: [OnceLock::new(), OnceLock::new()] }
     }
 
     fn file(&self, name: &str) -> Option<PathBuf> {
@@ -518,6 +553,16 @@ impl G2p {
     }
     pub fn italian(&self) -> &it::Italian {
         self.it.get_or_init(|| it::Italian::load(self.file("it.lex").as_deref()))
+    }
+
+    /// The Arabic diacritization tagger for a variety: `ar-msa.g2p` for MSA, `ar-lev.g2p` for the
+    /// Levantine dialects, each falling back to the other when its file is missing.
+    pub fn arabic_tagger(&self, d: ar::Dialect) -> Option<&tagger::Tagger> {
+        let load = |k: usize| {
+            self.ar[k].get_or_init(|| self.file(["ar-msa.g2p", "ar-lev.g2p"][k]).and_then(|p| tagger::Tagger::open(&p).ok())).as_ref()
+        };
+        let k = usize::from(d != ar::Dialect::Msa);
+        load(k).or_else(|| load(1 - k))
     }
 
     pub fn russian(&self) -> &ru::Russian {
@@ -655,6 +700,29 @@ impl G2p {
 
     /// The sentence pass of `lang` over the words of `text` (`token_outs`).
     fn plain_outs(&self, text: &str, lang: Lang, accent: Option<en_accent::Accent>) -> Vec<Out> {
+        // Arabic-Indic digits (٢٥, ۱۲) and separators read as ASCII ones
+        let digits;
+        let text = if lang.ar_dialect().is_some() && text.chars().any(|c| ('\u{0660}'..='\u{066C}').contains(&c) || ('\u{06F0}'..='\u{06F9}').contains(&c)) {
+            digits = text.chars().map(|c| match c {
+                '\u{0660}'..='\u{0669}' => char::from(b'0' + (c as u32 - 0x0660) as u8),
+                '\u{06F0}'..='\u{06F9}' => char::from(b'0' + (c as u32 - 0x06F0) as u8),
+                '\u{066B}' => '.',
+                '\u{066C}' => ',',
+                c => c,
+            }).collect::<String>();
+            digits.as_str()
+        } else {
+            text
+        };
+        // Arabic: the tagger restores the vowel marks the text leaves out, then the rules read them
+        let marked;
+        let text = match lang.ar_dialect().and_then(|d| self.arabic_tagger(d).map(|tg| (tg, d))) {
+            Some((tg, d)) => {
+                marked = ar::diacritize(tg, text, d);
+                marked.as_str()
+            }
+            None => text,
+        };
         let mut outs = self.token_outs(text, lang);
         hetero::apply(self, lang, &mut outs);
         match lang {
@@ -684,7 +752,7 @@ impl G2p {
             Lang::Sv => sv::join(&mut outs),
             Lang::Id => id::join(&mut outs),
             Lang::Ca => ca::join(&mut outs),
-            Lang::Ar => ar::join(&mut outs),
+            Lang::Ar | Lang::ArLev | Lang::ArLb | Lang::ArSy | Lang::ArJo | Lang::ArPs | Lang::ArPsRural => ar::join(&mut outs, lang.ar_dialect().unwrap_or(ar::Dialect::Msa)),
             Lang::Am => {
                 am::join(&mut outs);
                 self.amharic().apply(&mut outs);
@@ -1056,7 +1124,7 @@ impl G2p {
             Lang::Sv => sv::word(&lw),
             Lang::Id => id::word(&lw),
             Lang::Ca => ca::word(&lw),
-            Lang::Ar => ar::word(&lw),
+            Lang::Ar | Lang::ArLev | Lang::ArLb | Lang::ArSy | Lang::ArJo | Lang::ArPs | Lang::ArPsRural => ar::word_in(&lw, lang.ar_dialect().unwrap_or(ar::Dialect::Msa)),
             Lang::Am => am::word(&lw),
             Lang::Bg => bg::word(&lw),
             Lang::Da => da::word(&lw),

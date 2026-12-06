@@ -1,6 +1,6 @@
 # polyg2p
 
-Grapheme-to-phoneme conversion for TTS in 60 languages, written in Rust.
+Grapheme-to-phoneme conversion for TTS in 61 languages, written in Rust.
 It writes espeak-ng's IPA notation, so models trained on espeak phonemes can
 switch without retraining. Measured against Wiktionary pronunciations it is at
 or above espeak-ng's word accuracy in most languages; the exceptions (Afrikaans
@@ -138,6 +138,8 @@ adds the optional CC BY-SA lexicons described under [Licensing](#licensing).
 | Belarusian | `be` | rules: consonants, softness, dzekanne; vowels as spelled unless stress is marked ([results](docs/results/be.md)) | 93.3% (6 618 gold words; reading as spelled, akanne not applied) | | 91.9% |
 | Luxembourgish | `lb` | rules: digraphs, vowel length, ch/g allophones; no eifeler Regel ([results](docs/results/lb.md)) | 73.7% (3 849 noisy gold words; indicative) | | 66.5% |
 | Russian | `ru` | dictionaries, context model ([details](docs/russian.md)) | **98.9%** | | 62.4% |
+| Arabic (MSA) | `ar` | char tagger restores the vowel marks, then rules; pausal reading ([details](docs/arabic.md)) | 10.1% without a tagger file (all 14 272 gold words, uniform; they were also the MSA dev set) | **53.1%** with `ar-msa.g2p` | 42.4% |
+| Levantine Arabic | `ar-lev`, `ar-lb`, `ar-sy`, `ar-jo`, `ar-ps`, `ar-ps-rural` | the same, with each variety's qāf, ث/ذ, ج, ē/ō and tāʾ marbūṭa ([details](docs/arabic.md)) | not on this scale: SHAMS dev CER 28.0% without a tagger file | SHAMS test CER 13.2% with `ar-lev.g2p` (Gemini 3.5 Flash 12.0%, Levanti G2P 20.8%) | no espeak voice |
 | Amharic | `am` | rules: Ge'ez script to IPA ([results](docs/results/am.md)) | not measured on this scale; 6.8% phone error on a 478-word Wiktionary gold, gemination set aside | | |
 | Tigrinya | `ti` | rules: Ge'ez script to IPA, Amharic's reading with the Tigrinya rows ([results](docs/results/ti.md)) | not measured on this scale; 2.0% phone error on a locked 415-word Wiktionary test (first version), 0.9% on the dev half after the epenthesis fix, gemination set aside | | |
 | Swahili | `sw` | rules: orthography to IPA, penultimate stress ([results](docs/results/sw.md)) | 97.7% (307-word gold, uniform) | | 96.1% |
@@ -165,10 +167,10 @@ held-out 10% split the Dutch lexicon adds 1.8 points and the Swedish one 3.0.
 
 Russian is an exact port of [Russian-G2P](https://github.com/maxmelichov/Russian-G2P),
 with RUAccent's context models distilled into one 1.5M-parameter model.
-`ar`, `bg`, `hr` and `lt` exist only as placeholder modules (they return nothing) and are not counted in the number of languages above.
+`bg`, `hr` and `lt` exist only as placeholder modules (they return nothing) and are not counted in the number of languages above.
 
 Hebrew and Yiddish are not part of polyg2p: Hebrew goes through [RenikudPlus](https://github.com/maxmelichov/RenikudPlus) and Yiddish through its own engine. `g2p he` and `g2p yi` exit with a "not supported" error.
-Arabic is scaffolded and waits for a context model.
+Arabic needs a tagger file for the vowels: the two in the table below are optional packs (their training data is GPLv2 / CC BY-SA), so the wheel alone reads Arabic poorly.
 Amharic and Tigrinya gemination is not written in the script and is not predicted. An optional word table (below, `docs/results/am.md`) adds the unwritten long consonants for the words it lists.
 
 [docs/benchmarks.md](docs/benchmarks.md) has every table: all gold words,
@@ -208,7 +210,7 @@ The flag has no effect on other architectures.
 
 Raw text can go straight in:
 
-- **Numbers** in every language: cardinals, decimals, thousands separators, percent, and the currency signs `$ € £` (`₹` in the Indic languages; `¥` only in some). A number past a
+- **Numbers** in every language: cardinals, decimals, thousands separators, percent, and the currency signs `$ € £` (`₹` in the Indic languages; `¥` only in some; Arabic reads numbers but not yet the percent and currency signs). A number past a
   language's largest scale word is read digit by digit. Native digits (`५`, `৫`, ...) are converted for the Indic
   languages only. zu, xh, rw, sn and om read 0 to 999,999,999 from hand-written grammar tables; their results pages
   list the uncertain forms.
@@ -242,6 +244,8 @@ Raw text can go straight in:
 | `am-gem.tsv` | hand-marked Amharic gemination lists and Armbruster verb tables (GFF Data Archive), Wiktionary romanisations, CC BY-SA 4.0; heteronym rows from a CC BY 4.0 lexicon | CC BY-SA 4.0 | no | no length marks (`ː`) in Amharic; words not in the table are unchanged |
 | `am-verbs.tsv` | verb rules (root list and templates) learnt from the Armbruster verb tables (GFF Data Archive), CC BY-SA 4.0 | CC BY-SA 4.0 | no | unwritten long consonants in the forms of listed verb roots, for words `am-gem.tsv` does not list; none without the file |
 | `am-suffix.tsv` (`packs/`) | hand-written suffix rules (plural -očč and its clitics, possessive -aččäw / -aččɨn, conjunction -nna, -ñña, -nnät), no third-party data in the file | Apache-2.0 | no | unwritten long consonants carried by a suffix, for words `am-gem.tsv` does not list; none without the file |
+| `ar-lev.g2p` | Levanti diacritized sentences plus Levanti-diacritizer labels, and pausal MSA ([docs/arabic.md](docs/arabic.md)) | CC BY-SA 4.0 chain | no | the Levantine codes read through `ar-msa.g2p`, or without vowels if that is missing too |
+| `ar-msa.g2p` | pausal sentences from Abdou/arabic-tashkeel-dataset (Tashkeela GPLv2, Wikipedia CC BY-SA, Shamela) | GPLv2 / CC BY-SA chain | no | MSA reads through `ar-lev.g2p`, or without vowels |
 
 Rebuild from the public sources in `sources/`:
 

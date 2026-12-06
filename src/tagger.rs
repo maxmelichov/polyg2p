@@ -667,6 +667,11 @@ impl Tagger {
         Ok(tg)
     }
 
+    /// Whether the model has an embedding for `c` (used for variety tags).
+    pub fn knows(&self, c: char) -> bool {
+        self.vocab.contains_key(&c)
+    }
+
     /// Character ids for `text` (unknown characters -> 1), truncated to the window.
     pub fn encode(&self, text: &str) -> Vec<usize> {
         text.chars().take(self.cfg.max_len).map(|c| *self.vocab.get(&c).unwrap_or(&1)).collect()
