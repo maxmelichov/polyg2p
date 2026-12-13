@@ -83,7 +83,7 @@ target/release/g2p de --data data-out < sentences.txt > phonemes.txt
 
 `--text` prints text instead of phonemes: the part of the written-text pass that runs before
 words are split. Unit symbols, written abbreviations and numeric dates come back as words where
-the language has rules for them, symbols and minus signs as words, plain numbers stay digits.
+the language has rules for them, minus signs and some symbols as words, plain numbers stay digits.
 It is not everything `g2p` reads out: readings made word by word (English and German
 abbreviations, ordinals, clock times) are not in it. The library call is
 `polyg2p::text_pass(text, lang)`.

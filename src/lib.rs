@@ -489,8 +489,9 @@ fn mid_word_quote(text: &str) -> String {
 
 /// The part of the written-text pass that runs before words are split, without phonemes.
 /// What it writes out depends on the language: unit symbols, written abbreviations and numeric
-/// dates where `lang` has rules for them, Roman numerals as digits, minus signs and symbols as
-/// words. Plain numbers stay digits and every other word is returned as written.
+/// dates where `lang` has rules for them, Roman numerals as digits or ordinal words, minus signs
+/// and some symbols as words (`%` and `§` stay). Plain numbers stay digits and every other word
+/// is returned as written.
 ///
 /// Readings made later, word by word, inside [`G2p::phonemize`] are not part of it (English and
 /// German abbreviations, ordinals and clock times, Finnish units), so this is not the full
