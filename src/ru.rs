@@ -1660,10 +1660,8 @@ impl Russian {
         self.ctx_model.is_some()
     }
 
-    /// Route Latin-script runs to `f` (e.g. an English G2P). It receives the run of
-    /// consecutive Latin words joined by spaces and returns their IPA; if the result
-    /// has as many whitespace-separated words as the run, they are kept one per
-    /// word, else as one token (as Python does with eSpeak's output).
+    /// Route Latin-script words to `f` (e.g. an English G2P). It is called once per
+    /// word of a run of consecutive Latin words and returns that word's IPA.
     pub fn with_latin<F: Fn(&str) -> String + Send + Sync + 'static>(mut self, f: F) -> Self {
         self.latin = Some(Box::new(f));
         self
@@ -1820,9 +1818,9 @@ impl Russian {
             return;
         }
         if let Some(f) = &self.latin {
-            let o = f(&latin_run.join(" "));
-            let parts = py_split(&o);
-            let ipas = if parts.len() == latin_run.len() { parts } else { vec![py_strip(&o).to_string()] };
+            // one call per word: a word-level G2P given the whole run reads it as one long unknown word
+            // (`Long Hot Summer Night` came out as a single garbled token)
+            let ipas: Vec<String> = latin_run.iter().map(|w| py_split(&f(w)).join(" ")).collect();
             if let Some(r) = report.as_deref_mut() {
                 for (w, p) in latin_run.iter().zip(&ipas) {
                     r.push((w.to_string(), "latin", p.clone()));
@@ -2229,6 +2227,15 @@ mod tests {
         assert_eq!(ru.phonemize(""), "");
         let en = Russian::load(None).with_latin(|s| s.to_uppercase());
         assert!(en.phonemize("это test").ends_with("TEST."));
+        // every Latin word goes to the callback on its own
+        let seen = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+        let s2 = seen.clone();
+        let en = Russian::load(None).with_latin(move |s| {
+            s2.lock().unwrap().push(s.to_string());
+            s.to_uppercase()
+        });
+        assert!(en.phonemize("песня Long Hot Summer Night вышла").contains("LONG HOT SUMMER NIGHT"), "{}", en.phonemize("песня Long Hot Summer Night вышла"));
+        assert_eq!(*seen.lock().unwrap(), ["long", "hot", "summer", "night"]);
         let rep = ru.stress_report("Он повесил замок");
         assert_eq!(rep.len(), 3);
         assert_eq!(rep[0].1, "mono");
