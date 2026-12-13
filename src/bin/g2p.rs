@@ -1,6 +1,7 @@
 //! CLI: `g2p <lang> [--data DIR] [--words] [--text]` reads lines on stdin, writes phonemes.
-//! With --text only the written-text pass runs: each line comes back as text with units, dates and
-//! abbreviations spelled out, numbers still in digits.
+//! With --text each line comes back as text, after the part of the written-text pass that runs
+//! before words are split (units, abbreviations and dates of the languages that have rules for
+//! them; numbers still in digits).
 //! With --words each input line is a single word and is phonemized in isolation.
 //! Piped input is phonemized in chunks on all cores (order preserved); a terminal
 //! is answered line by line.
@@ -44,7 +45,7 @@ fn main() {
     }
     let data = args.iter().position(|a| a == "--data").and_then(|i| args.get(i + 1)).map(std::path::PathBuf::from);
     let g = polyg2p::G2p::new(data.as_deref());
-    // --text: the written-text pass only (units, dates, abbreviations spelled out; no phonemes)
+    // --text: the pre-tokenizer written-text pass only, no phonemes (see `polyg2p::text_pass`)
     let text_only = args.iter().any(|a| a == "--text");
     let stdin = io::stdin();
     let interactive = stdin.is_terminal();

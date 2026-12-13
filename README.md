@@ -81,9 +81,12 @@ echo "La città è bella." | target/release/g2p it --data data-out
 target/release/g2p de --data data-out < sentences.txt > phonemes.txt
 ```
 
-`--text` runs only the written-text pass and prints text instead of phonemes: units, dates,
-abbreviations, ordinals and symbols come back as words of the language, plain numbers stay
-digits. The library call is `polyg2p::text_pass(text, lang)`.
+`--text` prints text instead of phonemes: the part of the written-text pass that runs before
+words are split. Unit symbols, written abbreviations and numeric dates come back as words where
+the language has rules for them, symbols and minus signs as words, plain numbers stay digits.
+It is not everything `g2p` reads out: readings made word by word (English and German
+abbreviations, ordinals, clock times) are not in it. The library call is
+`polyg2p::text_pass(text, lang)`.
 
 ```console
 echo "Een oppervlakte van 41 km²." | target/release/g2p nl --text

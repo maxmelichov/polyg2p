@@ -1,4 +1,4 @@
-//! `text_pass`: the written-text pass without phonemes (also `g2p <lang> --text`).
+//! `text_pass`: the pre-tokenizer written-text pass without phonemes (also `g2p <lang> --text`).
 use polyg2p::{text_pass, Lang};
 
 fn l(code: &str) -> Lang {
@@ -23,6 +23,16 @@ fn plain_text_comes_back_as_written() {
         assert_eq!(text_pass(s, l(code)), s, "{code}");
     }
     assert_eq!(text_pass("", l("en")), "");
+    // untouched text keeps its spacing; changed text has no padding left in it
+    assert_eq!(text_pass("  two  spaces  ", l("en")), "  two  spaces  ");
+    let nl = text_pass("Het is 41 km² groot.", l("nl"));
+    assert!(!nl.contains("  ") && nl == nl.trim(), "{nl:?}");
+}
+
+#[test]
+fn word_level_readings_are_not_part_of_it() {
+    // read out by `phonemize`, but later than this pass: the text comes back unchanged
+    assert_eq!(text_pass("Dr. Smith came at 14:30.", l("en")), "Dr. Smith came at 14:30.");
 }
 
 #[test]

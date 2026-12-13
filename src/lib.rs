@@ -487,19 +487,26 @@ fn mid_word_quote(text: &str) -> String {
         .collect()
 }
 
-/// The written-text pass on its own, without phonemes: abbreviations, unit symbols, numeric dates,
-/// ordinals, Roman numerals, clock times, minus signs and symbols are written out as words of
-/// `lang`; plain numbers stay digits and every other word is returned as written. For callers
-/// that read the letters themselves and want the same wording as [`G2p::phonemize`].
+/// The part of the written-text pass that runs before words are split, without phonemes.
+/// What it writes out depends on the language: unit symbols, written abbreviations and numeric
+/// dates where `lang` has rules for them, Roman numerals as digits, minus signs and symbols as
+/// words. Plain numbers stay digits and every other word is returned as written.
+///
+/// Readings made later, word by word, inside [`G2p::phonemize`] are not part of it (English and
+/// German abbreviations, ordinals and clock times, Finnish units), so this is not the full
+/// wording `phonemize` reads. Text the pass changes may come back with single spaces where the
+/// input had runs of them; text it does not change is returned as given.
 pub fn text_pass(text: &str, lang: Lang) -> String {
     let pre = norm::prenormalize(text, lang);
     let t = pre.as_deref().unwrap_or(text);
     let t = text::spell_minus(t, lang);
     let t = text::spell_symbols(&t, lang);
-    if lang == Lang::El {
-        return el_text::prenormalize(&t);
+    let out = if lang == Lang::El { el_text::prenormalize(&t) } else { t.into_owned() };
+    if out == text {
+        return out;
     }
-    t.into_owned()
+    // a replacement is padded with spaces: do not hand the padding back
+    out.split(' ').filter(|w| !w.is_empty()).collect::<Vec<_>>().join(" ")
 }
 
 impl G2p {
