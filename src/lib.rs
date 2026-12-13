@@ -487,6 +487,21 @@ fn mid_word_quote(text: &str) -> String {
         .collect()
 }
 
+/// The written-text pass on its own, without phonemes: abbreviations, unit symbols, numeric dates,
+/// ordinals, Roman numerals, clock times, minus signs and symbols are written out as words of
+/// `lang`; plain numbers stay digits and every other word is returned as written. For callers
+/// that read the letters themselves and want the same wording as [`G2p::phonemize`].
+pub fn text_pass(text: &str, lang: Lang) -> String {
+    let pre = norm::prenormalize(text, lang);
+    let t = pre.as_deref().unwrap_or(text);
+    let t = text::spell_minus(t, lang);
+    let t = text::spell_symbols(&t, lang);
+    if lang == Lang::El {
+        return el_text::prenormalize(&t);
+    }
+    t.into_owned()
+}
+
 impl G2p {
     /// `data_dir` holds optional lexicon/model files (`en.lex`, `en.g2p`, `de.lex`, ...).
     /// Without it, each language falls back to its built-in resources and rules.

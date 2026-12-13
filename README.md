@@ -81,6 +81,15 @@ echo "La città è bella." | target/release/g2p it --data data-out
 target/release/g2p de --data data-out < sentences.txt > phonemes.txt
 ```
 
+`--text` runs only the written-text pass and prints text instead of phonemes: units, dates,
+abbreviations, ordinals and symbols come back as words of the language, plain numbers stay
+digits. The library call is `polyg2p::text_pass(text, lang)`.
+
+```console
+echo "Een oppervlakte van 41 km²." | target/release/g2p nl --text
+# Een oppervlakte van 41 vierkante kilometer.
+```
+
 One line in, one line out. Piped input runs in parallel and keeps its order.
 
 ### Rust
