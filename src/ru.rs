@@ -1252,6 +1252,12 @@ fn expand_numbers(text: &str) -> String {
             }
             j += 1;
         }
+        // groups joined by a space must be one number written with thousands spaces (1-3 digits, then groups of 3);
+        // anything else ("+48 22 123 45 67") is separate numbers: keep only the first group
+        let grp: Vec<&[char]> = t[st..=last].split(|c| *c == ' ' || *c == '\u{a0}').collect();
+        if grp.len() > 1 && !(grp[0].len() <= 3 && py_digit(grp[0][0]) != Some(0) && grp[1..].iter().all(|g| g.len() == 3)) {
+            last = st + grp[0].len() - 1;
+        }
         let g1_end = last + 1;
         let num = Num::new(t[st..g1_end].iter().filter_map(|&c| py_digit(c)).collect());
         let mut end = g1_end;

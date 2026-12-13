@@ -1,0 +1,92 @@
+# written<TAB>spoken
+# units after a number
+5 km	오 킬로미터
+1 km	일 킬로미터
+2 kg	이 킬로그램
+10 m	십 미터
+5km	오 킬로미터
+5 cm	오 센티미터
+1.5 km	일 점 오 킬로미터
+2.5 kg	이 점 오 킬로그램
+5 000 km	오천 킬로미터
+5,000 km	오천 킬로미터
+5 m2	오 제곱미터
+5 m²	오 제곱미터
+5 km. 2 kg.	오 킬로미터. 이 킬로그램.
+5 km, 2 kg	오 킬로미터, 이 킬로그램
+(5 km)	(오 킬로미터)
+100 ml	백 밀리리터
+5 kW	오 킬로와트
+21 km	이십일 킬로미터
+22 kg	이십이 킬로그램
+11 cm	십일 센티미터
+0 km	영 킬로미터
++3 kg	플러스 삼 킬로그램
+5–10 km	5에서 10 킬로미터
+5-10 kg	5에서 10 킬로그램
+5 – 10 km	5에서 10 킬로미터
+5 min	오 분
+3 s	삼 초
+5 g	오 그램
+2 l	이 리터
+2 L	이 리터
+5 mg	오 밀리그램
+5 mm	오 밀리미터
+5 t	오 톤
+5t 트럭	오 톤 트럭
+500cc	오백 시시
+5 ha	오 헥타르
+5 m3	오 세제곱미터
+5 km²	오 제곱킬로미터
+5 MW	오 메가와트
+5 kWh	오 킬로와트시
+5 Hz	오 헤르츠
+5 V	오 볼트
+5 W	오 와트
+5 GB	오 기가바이트
+5 MB	오 메가바이트
+5 kcal	오 킬로칼로리
+5 dB	오 데시벨
+5 hPa	오 헥토파스칼
+5 mA	오 밀리암페어
+5 Ω	오 옴
+5 µm	오 마이크로미터
+거리는 5 km. 멀다.	거리는 오 킬로미터. 멀다.
+5 m 높이	오 미터 높이
+5,000원에 2 kg	오천 원에 이 킬로그램
+5%	오 퍼센트
+5,000	오천
+1.5	일 점 오
+5,000원	오천 원
+21	이십일
+22	이십이
+11	십일
+100	백
+1000	천
+0	영
+# pins: a native word after a number stays as it is
+5 미터	오 미터
+10 분	십 분
+5 킬로그램	오 킬로그램
+2 곱하기 2	이 곱하기 이
+
+# one-letter symbols and look-alikes; no table entry for h, km/h, °C (other numerals or word order)
+5 s	오 초
+3 V	삼 볼트
+3 L	삼 리터
+5 cc	오 시시
+10 kWh	십 킬로와트시
+16 GB	십육 기가바이트
+5G 통신	5 G 통신
+5분	오 분
+$5	오 달러
+10,000원	만 원
+# a minus sign in front
+-5 km	마이너스 오 킬로미터
+−5 km	마이너스 오 킬로미터
+-5	마이너스 오
+# the tilde is the usual range sign; the range word is a particle on the first number
+5~10 km	5에서 10 킬로미터
+5~10km	5에서 10 킬로미터
+50~60%	50에서 60 퍼센트
+2×3	이 곱하기 삼

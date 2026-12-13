@@ -128,7 +128,16 @@ pub fn expand(tok: &str, lang: Lang, prev: &str, next: &str, out: &mut Vec<Strin
             let _ = prev;
         }
     }
-    expand_plain(tok, lang, prev, next, out)
+    let start = out.len();
+    expand_plain(tok, lang, prev, next, out);
+    // a plain number directly before a word takes the form the language uses before a noun (hu két, mn гурван)
+    if !next.is_empty() && tok.chars().all(|c| c.is_ascii_digit()) {
+        match lang.base() {
+            Lang::Hu => crate::hu::before_noun(&mut out[start..], next),
+            Lang::Mn => crate::mn::before_noun(&mut out[start..], next),
+            _ => {}
+        }
+    }
 }
 
 /// `$5.50`, `€1`, `£20`: the amount, then the unit (singular for one), then cents.

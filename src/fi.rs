@@ -2121,6 +2121,30 @@ fn unit(w: &str, one: bool) -> Option<&'static str> {
         "MB" => ("megatavu", "megatavua"),
         "mrd" => ("miljardi", "miljardia"),
         "milj" => ("miljoona", "miljoonaa"),
+        "V" => ("voltti", "volttia"),
+        "kV" => ("kilovoltti", "kilovolttia"),
+        "mA" => ("milliampeeri", "milliampeeria"),
+        "Ω" => ("ohmi", "ohmia"),
+        "Hz" => ("hertsi", "hertsiä"),
+        "kHz" => ("kilohertsi", "kilohertsiä"),
+        "MHz" => ("megahertsi", "megahertsiä"),
+        "GHz" => ("gigahertsi", "gigahertsiä"),
+        "GW" => ("gigawatti", "gigawattia"),
+        "MWh" => ("megawattitunti", "megawattituntia"),
+        "kB" => ("kilotavu", "kilotavua"),
+        "TB" => ("teratavu", "teratavua"),
+        "kJ" => ("kilojoule", "kilojoulea"),
+        "kcal" => ("kilokalori", "kilokaloria"),
+        "dB" => ("desibeli", "desibeliä"),
+        "bar" => ("baari", "baaria"),
+        "Pa" => ("pascal", "pascalia"),
+        "hPa" => ("hehtopascal", "hehtopascalia"),
+        "kPa" => ("kilopascal", "kilopascalia"),
+        "hl" => ("hehtolitra", "hehtolitraa"),
+        "µm" | "μm" => ("mikrometri", "mikrometriä"),
+        "nm" => ("nanometri", "nanometriä"),
+        "µg" | "μg" => ("mikrogramma", "mikrogrammaa"),
+        "ms" => ("millisekunti", "millisekuntia"),
         _ => return None,
     };
     Some(if one { sg } else { pl })
@@ -2481,6 +2505,17 @@ pub fn prenormalize(text: &str) -> Cow<'_, str> {
             out.push_str("miinus ");
             i += 1;
             continue;
+        }
+        // m², km³ ...: the superscript becomes the digit that the m2 / km3 path below reads
+        if matches!(ch, '²' | '³') && i > 0 && c[i - 1] == 'm' && !c.get(i + 1).is_some_and(|x| x.is_alphanumeric()) {
+            let prefixed = i >= 2 && matches!(c[i - 2], 'k' | 'c' | 'm') && (i < 3 || !c[i - 3].is_alphanumeric());
+            let u = if prefixed { i - 2 } else { i - 1 };
+            let b = if u >= 1 && matches!(c[u - 1], ' ' | '\u{00A0}') { u.checked_sub(2) } else { u.checked_sub(1) };
+            if (prefixed || u < 1 || !c[u - 1].is_alphanumeric()) && b.is_some_and(|b| c[b].is_ascii_digit()) {
+                out.push(if ch == '²' { '2' } else { '3' });
+                i += 1;
+                continue;
+            }
         }
         if ch == '°' && c.get(i + 1) == Some(&'C') && !c.get(i + 2).is_some_and(|x| x.is_alphanumeric()) {
             out.push_str("celsiusastetta");

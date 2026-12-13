@@ -1,0 +1,56 @@
+# written<TAB>spoken (the unit is said before the number)
+5 km	kilomita tano
+1 km	kilomita moja
+2 kg	kilogramu mbili
+10 m	mita kumi
+5km	kilomita tano
+5 cm	sentimita tano
+3 mm	milimita tatu
+1.5 km	kilomita moja nukta tano
+2.5 kg	kilogramu mbili nukta tano
+5,000 km	kilomita elfu tano
+100 ml	mililita mia moja
+21 km	kilomita ishirini na moja
+22 kg	kilogramu ishirini na mbili
+11 cm	sentimita kumi na moja
+8 l	lita nane
+4 g	gramu nne
+0 km	kilomita sifuri
+5 m2	mita za mraba tano
+5 m²	mita za mraba tano
+5 km²	kilomita za mraba tano
+5 m3	mita za ujazo tano
+5 ha	hekta tano
+5 t	tani tano
+5 min	dakika tano
+30 s	sekunde thelathini
+5 MW	megawati tano
+5 kW	kilowati tano
+5 V	volti tano
+5 ft	futi tano
+5 mg	miligramu tano
+5 km. 2 kg.	kilomita tano. kilogramu mbili.
+5 km, 2 kg	kilomita tano, kilogramu mbili
+(5 km)	(kilomita tano)
+Umbali ni 5 km. Ni mbali sana.	Umbali ni kilomita tano. Ni mbali sana.
+5 m ndefu	mita tano ndefu
+2×3	mbili mara tatu
+# no table entry: the hour (saa mbili is a clock time) and compounds with the number inside
+5 h	tano h
+5 km/h	tano km h
+# number-side constructs
+5,000	elfu tano
+1.5	moja nukta tano
+21	ishirini na moja
+11	kumi na moja
+100	mia moja
+0	sifuri
+# pins: a native word next to a number stays as it is
+kilomita 5	kilomita tano
+watu 5	watu tano
+dakika 10	dakika kumi
+5 na 6	tano na sita
+5–10 km	kilomita tano hadi kumi
+5-10 kg	kilogramu tano hadi kumi
+-5 km	kilomita hasi tano
+5 000 km	elfu tano km

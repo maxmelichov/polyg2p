@@ -219,6 +219,48 @@ fn below_1000(n: u128, out: &mut Vec<String>, lead_one: bool, attr: bool) {
     }
 }
 
+/// A number written in digits directly before a noun takes the attributive form of its last word (`3 ном` -> гурван
+/// ном, `20 хүн` -> хорин хүн, `100 төгрөг` -> зуун төгрөг); нэг and хоёр do not change. Before a conjunction, a
+/// particle or an ordinal marker (`3 ба 4`, `3 дугаар`) the number stands alone.
+pub fn before_noun(words: &mut [String], next: &str) {
+    const ALONE: &[&str] = &[
+        "ба", "болон", "буюу", "эсвэл", "бөгөөд", "нь", "бол", "юм", "байна", "байв", "байсан", "гэж", "гэсэн", "гэдэг", "дугаар", "дүгээр", "дахь", "дэх", "ч", "л", "хүртэл",
+        "орчим", "гаруй", "шахам", "илүү", "дээр", "нэмэх", "хасах",
+    ];
+    // an ending written after the digits (`7-ийн`, `80-аас`, `128-хан`, `14-нд`) belongs to the number itself
+    const ENDINGS: &[&str] = &[
+        "ийн", "ын", "ны", "ний", "ий", "ийг", "ыг", "аас", "ээс", "оос", "өөс", "наас", "нээс", "ноос", "нөөс", "аар", "ээр", "оор", "өөр", "тай", "тэй", "той", "руу", "рүү",
+        "луу", "лүү", "хан", "хэн", "хон", "хөн", "аад", "ээд", "оод", "өөд", "нд", "ад", "эд", "од", "өд", "ийнх", "ынх", "аа", "ээ", "оо", "өө", "уул", "үүл",
+    ];
+    let lower = next.to_lowercase();
+    if ALONE.contains(&lower.as_str()) || ENDINGS.contains(&lower.as_str()) || next.chars().count() < 2 || !next.chars().all(|c| matches!(c, 'а'..='я' | 'А'..='Я' | 'ё' | 'Ё' | 'ө' | 'Ө' | 'ү' | 'Ү')) {
+        return;
+    }
+    let Some(last) = words.last_mut() else { return };
+    let attr = match last.as_str() {
+        "гурав" => "гурван",
+        "дөрөв" => "дөрвөн",
+        "тав" => "таван",
+        "зургаа" => "зургаан",
+        "долоо" => "долоон",
+        "найм" => "найман",
+        "ес" => "есөн",
+        "арав" => "арван",
+        "хорь" => "хорин",
+        "гуч" => "гучин",
+        "дөч" => "дөчин",
+        "тавь" => "тавин",
+        "жар" => "жаран",
+        "дал" => "далан",
+        "ная" => "наян",
+        "ер" => "ерэн",
+        "зуу" => "зуун",
+        "мянга" => "мянган",
+        _ => return,
+    };
+    *last = attr.to_string();
+}
+
 pub fn cardinal(n: u128) -> Vec<String> {
     if n == 0 {
         return vec!["тэг".into()];

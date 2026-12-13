@@ -12,8 +12,8 @@ fn readings_main(lang: &str, args: &[String]) {
     let data = args.iter().position(|a| a == "--data").and_then(|i| args.get(i + 1)).map(std::path::PathBuf::from);
     let g = polyg2p::G2p::new(data.as_deref());
     let mut out = BufWriter::new(io::stdout().lock());
-    for line in io::stdin().lock().lines() {
-        let line = line.unwrap();
+    for line in io::stdin().lock().split(b'\n') {
+        let line = String::from_utf8_lossy(&line.unwrap()).trim_end_matches('\r').to_string();
         let r: Vec<String> = g.readings(&line, lang).into_iter().map(|(i, r)| format!("{i}:{r}")).collect();
         writeln!(out, "{}", r.join(" ")).unwrap();
     }
@@ -36,17 +36,29 @@ fn main() {
         eprintln!("usage: g2p <en|es|it|de|ru|...> [--data DIR] [--words]");
         std::process::exit(2)
     });
+    if !lang.implemented() {
+        eprintln!("g2p: language '{}' is not implemented", args[1]);
+        std::process::exit(2)
+    }
     let data = args.iter().position(|a| a == "--data").and_then(|i| args.get(i + 1)).map(std::path::PathBuf::from);
     let g = polyg2p::G2p::new(data.as_deref());
     let stdin = io::stdin();
     let interactive = stdin.is_terminal();
     let mut out = BufWriter::new(io::stdout().lock());
-    let mut lines = stdin.lock().lines();
+    // invalid UTF-8 in one line must not lose the batch: decode each line lossily
+    let mut lines = stdin.lock().split(b'\n').map(|l| {
+        l.map(|mut b| {
+            if b.last() == Some(&b'\r') {
+                b.pop();
+            }
+            String::from_utf8_lossy(&b).into_owned()
+        })
+    });
     loop {
         let mut chunk: Vec<String> = Vec::with_capacity(if interactive { 1 } else { CHUNK });
         while chunk.len() < chunk.capacity() {
             match lines.next() {
-                Some(l) => chunk.push(l.unwrap()),
+                Some(l) => chunk.push(l.expect("stdin")),
                 None => break,
             }
         }

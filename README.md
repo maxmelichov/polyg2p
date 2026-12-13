@@ -165,7 +165,7 @@ held-out 10% split the Dutch lexicon adds 1.8 points and the Swedish one 3.0.
 
 Russian is an exact port of [Russian-G2P](https://github.com/maxmelichov/Russian-G2P),
 with RUAccent's context models distilled into one 1.5M-parameter model.
-`ar`, `bg`, `hr` and `lt` exist only as placeholder modules (they return nothing) and are not counted in the number of languages above.
+`ar`, `bg`, `hr` and `lt` exist only as placeholder modules (the library returns nothing for them, the command-line tool exits with status 2 and the Python `Phonemizer` raises `ValueError`) and are not counted in the number of languages above.
 
 Hebrew and Yiddish are not part of polyg2p: Hebrew goes through [RenikudPlus](https://github.com/maxmelichov/RenikudPlus) and Yiddish through its own engine. `g2p he` and `g2p yi` exit with a "not supported" error.
 Arabic is scaffolded and waits for a context model.
@@ -208,19 +208,55 @@ The flag has no effect on other architectures.
 
 Raw text can go straight in:
 
-- **Numbers** in every language: cardinals, decimals, thousands separators, percent, and the currency signs `$ € £` (`₹` in the Indic languages; `¥` only in some). A number past a
+- **Numbers** in every language: cardinals, decimals, thousands separators (also written with spaces, `200 000`), a minus sign before a digit (about 50 languages), percent, and the currency signs `$ € £` with or without a space (`₹` in the Indic languages; `¥` only in some; `R$`, `Rp`). Nine digits written `600 123 456` are read as a phone number, group by group. A number past a
   language's largest scale word is read digit by digit. Native digits (`५`, `৫`, ...) are converted for the Indic
   languages only. zu, xh, rw, sn and om read 0 to 999,999,999 from hand-written grammar tables; their results pages
   list the uncertain forms.
 - **Years, decades, times and dates** in English, German, Spanish, Italian,
   Portuguese and French: `1990s` → nineteen nineties, `14:30 Uhr`,
-  `12/03/2021`, `am 3. Oktober` → am dritten Oktober.
-- **Abbreviations** written with a period: `Dr.`, `z.B.`, `bzw.`, `e.g.`,
-  `Sr.`, `dott.`, `sig.ra`, `Mme`.
-- **Letters, acronyms and web addresses**: `la h y la ñ`, `FBI`,
+  `12/03/2021`, `2021-03-12`, `am 3. Oktober` → am dritten Oktober. Numeric
+  dates (`12.3.2021`) and clock times are also read in Dutch, Swedish, Danish,
+  Polish, Czech, Romanian, Turkish, Finnish, Indonesian, Russian, Ukrainian
+  and Greek; clock times also in Hungarian. These rules look at the words around the number and leave the text
+  alone when the context is unclear.
+- **Units** after a number in 51 languages (`src/units/`, plus Finnish in its
+  own reader): `5 km`, `20°C`, `3 m²`, `5 m2`, `16 GB`, `100 km/h`, with the
+  form the number asks for (pl `2 kilometry`, `5 kilometrów`; sl dual;
+  lv, ro, et rules) and, in Swahili, Hausa and Oromo, the unit before the
+  number. A range in front of a unit takes the language's word (`5–10 km` →
+  fünf bis zehn Kilometer; ko `5~10 km`), and `2×3`, `5x10 cm` are read as a
+  product. `1` takes the word the unit's gender asks for in German, French,
+  Spanish, Italian and Portuguese (`1 h` → eine Stunde, une heure). One-letter
+  symbols are listed only where the letter is not a common word of the
+  language, and are refused before an apostrophe or a hyphenated clitic
+  (it `2021 l'Italia`, ro `2020 s-a născut`); a few short symbols can still
+  coincide with a word (sv `min`). Languages whose numbers must agree with the noun class (zu, xh,
+  rw, sn), si and tl have no unit table yet.
+- **Ordinals written with digits**: de `3.`, es `1.º`, it `1°`, sv `3:e`,
+  ru/uk `1990-х`, `3-го`, `2-га`.
+- **Roman numerals** where the text shows they are numbers (en de fr es pt it
+  ru pl): `siglo XX`, `XXe siècle`, `w XVI wieku`, `в XX веке`, `Henry VIII`,
+  `Louis XIV`, `Chapter IV`, `Section V`. A numeral needs a context word:
+  a century or heading word, or a regnal name. A single `I` is the English
+  pronoun far more often, so it is read only at the end of a clause
+  (`Part I.`), after a capitalized heading word inside a sentence
+  (`World War I began`, `Phase I trial`) or between a regnal name and `of`
+  (`Henry I of England`); `After the war I went home` and
+  `I told Mary I would come` keep the pronoun, and initials
+  (`John V. Smith`) stay letters. A numeral this rule does not recognise
+  (`Henry I was king`) is left as written.
+- **Abbreviations** written with a period: `Dr.`, `z.B.`, `z. B.`, `bzw.`,
+  `e.g.`, `p.m.`, `Sr.`, `dott.`, `sig.ra`, `Mme`, `av. J.-C.`; tables also
+  for Dutch, Turkish, Danish, Russian, Polish, Hungarian, Romanian, Ukrainian,
+  Indonesian and Greek. Capital initials before a name (`D. H. Lawrence`) stay
+  letters.
+- **Letters, acronyms and web addresses**: `la h y la ñ`, `FBI`, `l'ADN`,
+  `КГБ`, `ΔΝΤ` → Διεθνές Νομισματικό Ταμείο,
   `www.example.com` → double-u double-u double-u dot example dot com.
-- **Tags** in square brackets, such as `[laughs]` or `[sighs]`, pass through
-  unchanged.
+- **Tags** in square brackets, such as `[laughs]`, `[clears throat]`, `[S1]`
+  or `[pause 0.5]`, pass through unchanged. A tag is at most 40 characters,
+  starts with an ASCII letter and holds only ASCII letters, digits, spaces and
+  `_ - ' .`; any other text in brackets is read as text.
 
 ## Data files
 

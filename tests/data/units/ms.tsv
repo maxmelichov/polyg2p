@@ -1,0 +1,49 @@
+# written<TAB>spoken
+# units after a number
+5 km	lima kilometer
+1 km	satu kilometer
+2 kg	dua kilogram
+10 m	sepuluh meter
+5km	lima kilometer
+5 cm	lima sentimeter
+1.5 km	satu perpuluhan lima kilometer
+2.5 kg	dua perpuluhan lima kilogram
+5 000 km	lima ribu kilometer
+5,000 km	lima ribu kilometer
+5 m2	lima meter persegi
+5 m²	lima meter persegi
+5 km. 2 kg.	lima kilometer. dua kilogram.
+5 km, 2 kg	lima kilometer, dua kilogram
+(5 km)	(lima kilometer)
+100 ml	seratus mililiter
+5 kW	lima kilowatt
+21 km	dua puluh satu kilometer
+22 kg	dua puluh dua kilogram
+11 cm	sebelas sentimeter
+0 km	sifar kilometer
+5–10 km	lima hingga sepuluh kilometer
+5-10 kg	lima hingga sepuluh kilogram
+5 – 10 km	lima hingga sepuluh kilometer
+5 km/j	lima kilometer sejam
+5 km/h	lima kilometer sejam
+5 min	lima minit
+5 g	lima gram
+2 l	dua liter
+5 ha	lima hektar
+5 m3	lima meter padu
+5 km²	lima kilometer persegi
+5 MW	lima megawatt
+5 kWh	lima kilowatt jam
+5 Hz	lima hertz
+5 dB	lima desibel
+5 mg	lima miligram
+# pins: a native word after a number stays as it is
+5 hari	lima hari
+5 minggu	lima minggu
+5 gelas	lima gelas
+5 liter	lima liter
+10 minit	sepuluh minit
+# a minus sign in front
+-5 km	negatif lima kilometer
+−5 km	negatif lima kilometer
+-5	negatif lima

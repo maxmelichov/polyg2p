@@ -650,6 +650,27 @@ pub fn ordinal(n: u128) -> Option<Vec<String>> {
     Some(vec![w])
 }
 
+/// A number written in digits directly before a noun ends in `két`, not `kettő` (`2 alma` -> két alma, `12 ember` ->
+/// tizenkét ember). Before a conjunction, a postposition, a verb or a particle the number stands alone and keeps
+/// `kettő` (`2 és 3`, `2 vagy 3`, `2 volt`).
+pub fn before_noun(words: &mut [String], next: &str) {
+    const ALONE: &[&str] = &[
+        "és", "s", "meg", "vagy", "illetve", "valamint", "de", "hogy", "mint", "is", "sem", "nem", "se", "a", "az", "van", "volt", "lesz", "lett", "vannak", "voltak",
+        "után", "előtt", "között", "közül", "óta", "helyett", "mellett", "felé", "körül", "alatt", "fölött", "felett", "szerint", "miatt", "nélkül", "ellen", "pedig", "már", "még",
+        "csak", "akkor", "ha", "akár", "plusz", "mínusz", "per", "egész", "kerül", "jön", "jött", "maradt", "marad", "kell", "elég", "ért",
+    ];
+    let lower = next.to_lowercase();
+    // a case ending written after the digits (`1492-ben`, `2-es`) joins the full form: kilencvenkettőben
+    if ALONE.contains(&lower.as_str()) || SUFFIXES.contains(&lower.as_str()) || !next.chars().all(|c| c.is_alphabetic()) || next.chars().count() < 2 {
+        return;
+    }
+    if let Some(last) = words.last_mut() {
+        if let Some(stem) = last.strip_suffix("kettő") {
+            *last = format!("{stem}két");
+        }
+    }
+}
+
 pub fn cardinal(n: u128) -> Vec<String> {
     if n == 0 {
         return vec!["nulla".into()];

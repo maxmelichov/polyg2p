@@ -416,3 +416,18 @@ mod tests {
         assert_eq!(e.spell("UK"), "jˌuːkˈeɪ");
     }
 }
+
+/// Letter names of the dotted acronyms (p.m., U.S.) the pipeline spells without stops.
+pub fn letter_name(l: &str) -> &'static str {
+    match l {
+        "a" => "ˈeɪ",
+        "e" => "ˈiː",
+        "k" => "kˈeɪ",
+        "m" => "ˈɛm",
+        "n" => "ˈɛn",
+        "p" => "pˈiː",
+        "s" => "ˈɛs",
+        "u" => "jˈuː",
+        _ => "",
+    }
+}

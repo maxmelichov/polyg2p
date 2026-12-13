@@ -18,6 +18,7 @@ pub mod lexicon;
 pub mod nn;
 pub mod num;
 pub mod norm;
+pub mod units;
 pub mod ru;
 pub mod spell;
 pub mod text;
@@ -44,6 +45,7 @@ pub mod ko;
 pub mod nl;
 pub mod cs;
 pub mod el;
+pub mod el_text;
 pub mod ro;
 pub mod hu;
 pub mod fi;
@@ -577,13 +579,22 @@ impl G2p {
         let mut parts: Vec<String> = Vec::new();
         let mut rest = text;
         let mut found = false;
-        while let Some(a) = rest.find('[') {
+        let mut search = 0;
+        while let Some(off) = rest[search..].find('[') {
+            let a = search + off;
             let Some(len) = rest[a..].find(']') else { break };
             let tag = &rest[a..a + len + 1];
             let inner = &tag[1..tag.len() - 1];
-            if inner.is_empty() || inner.len() > 40 || !inner.chars().all(|c| c.is_alphanumeric() || matches!(c, ' ' | '_' | '-' | '.' | '\'')) {
-                break;
+            // a tag is a short ASCII word or two ([laughs], [clears throat]); anything else in brackets
+            // ([4], [βλ. επίσης 7], [sic!]) is text and is read with the words around it
+            let is_tag = inner.len() <= 40
+                && inner.chars().next().is_some_and(|c| c.is_ascii_alphabetic())
+                && inner.chars().all(|c| c.is_ascii_alphanumeric() || matches!(c, ' ' | '_' | '-' | '\'' | '.'));
+            if !is_tag {
+                search = a + len + 1;
+                continue;
             }
+            search = 0;
             found = true;
             let before = self.phonemize(rest[..a].trim(), lang);
             if !before.is_empty() {
@@ -608,9 +619,21 @@ impl G2p {
     }
 
     fn phonemize_plain(&self, text: &str, lang: Lang, accent: Option<en_accent::Accent>) -> String {
+        // written abbreviations, units, numeric dates, ordinals and clock times of some languages are read out (norm.rs)
+        let pre = norm::prenormalize(text, lang);
+        let text = pre.as_deref().unwrap_or(text);
+        let text = &*text::spell_minus(text, lang);
+        let text = &*text::spell_symbols(text, lang);
         if lang == Lang::Ru {
-            return self.russian().phonemize(text);
+            return self.russian().phonemize(&spell::spell_cyrillic_acronyms(text, lang));
         }
+        let spelled;
+        let text = if lang == Lang::Uk {
+            spelled = spell::spell_cyrillic_acronyms(text, lang);
+            spelled.as_str()
+        } else {
+            text
+        };
         let outs = self.plain_outs(text, lang, accent);
         let mut s = String::with_capacity(text.len() * 2);
         for o in &outs {
@@ -771,6 +794,8 @@ impl G2p {
             Lang::Hy => Some(hy::prenormalize(text)),
             Lang::Vi => Some(vi::prenormalize(text)),
             Lang::Ha => Some(ha::prenormalize(text)),
+            // abbreviations, Greek-capital acronyms, ranges, fractions, degrees (el_text.rs)
+            Lang::El => Some(el_text::prenormalize(text)),
             _ => None,
         };
         let text = pre.as_deref().unwrap_or(text);
@@ -795,7 +820,7 @@ impl G2p {
         };
         // Finnish: thousands written with a space, minus signs, km/h (fi.rs)
         let fi_text = if lang == Lang::Fi { Some(fi::prenormalize(text)) } else { None };
-        let toks = text::tokenize_for(fi_text.as_deref().unwrap_or(text), lang.is_indic());
+        let toks = text::tokenize_full(fi_text.as_deref().unwrap_or(text), lang.is_indic(), lang != Lang::Fi);
         let mut outs: Vec<Out> = Vec::with_capacity(toks.len());
         let mut words: Vec<String> = Vec::new();
         let mut skip = 0usize;
@@ -828,52 +853,163 @@ impl G2p {
             match t {
                 Tok::Word(w) if toks.get(ti + 1) == Some(&Tok::Punct('.')) && {
                     let lw = w.to_lowercase();
-                    // multi-part abbreviations: z.B., d.h., sig.ra, i.d.R., d.v.s. (the longest key wins)
-                    let mut found = norm::abbrev(lang, &lw).map(|x| (x, ti + 2, lw.clone()));
+                    // multi-part abbreviations: z.B., z. B., d.h., sig.ra, i.d.R., d.v.s., J.-C. (the longest key wins);
+                    // at most 4 parts, one separator (a space or hyphen) may follow each period
+                    let mut found = abbrev_key(lang, &lw).map(|x| (x, ti + 2, lw.clone()));
+                    // ALL-CAPS tokens (nl `BV.`) are never the lower-case one-part abbreviation
+                    if w.chars().count() >= 2 && w.chars().all(|c| c.is_uppercase()) && !(lang.base() == Lang::Fr && lw == "mm") {
+                        found = None;
+                    }
+                    let single_found = found.clone();
+                    // initials: every part one letter and the first a capital (`D. H. Lawrence`)
+                    let mut cur_init = w.chars().count() == 1 && w.chars().all(|c| c.is_uppercase());
+                    let mut initials = false;
+                    let (mut cur_sp, mut hit_sp) = (false, false);
                     let (mut key, mut pos) = (lw.clone(), ti + 2);
-                    while let Some(Tok::Word(b)) = toks.get(pos) {
-                        key = format!("{key}.{}", b.to_lowercase());
-                        let dotted = toks.get(pos + 1) == Some(&Tok::Punct('.'));
-                        if let Some(x) = norm::abbrev(lang, &key) {
-                            found = Some((x, if dotted { pos + 2 } else { pos + 1 }, key.clone()));
+                    for _ in 1..4 {
+                        let sp = matches!(toks.get(pos), Some(Tok::Sep));
+                        let wpos = pos + sp as usize;
+                        let Some(Tok::Word(b)) = toks.get(wpos) else { break };
+                        cur_init &= b.chars().count() == 1;
+                        cur_sp |= sp;
+                        let b = b.to_lowercase();
+                        let dotted = toks.get(wpos + 1) == Some(&Tok::Punct('.'));
+                        let plain = format!("{key}.{b}");
+                        // fr: the hyphen of "J.-C." / "c.-à-d." is a separator token
+                        let hyph = if sp && lang == Lang::Fr { Some(format!("{key}.-{b}")) } else { None };
+                        let hit = [Some(&plain), hyph.as_ref()].into_iter().flatten().find_map(|k| abbrev_key(lang, k).map(|x| (x, k.clone())));
+                        match hit {
+                            Some((x, k)) => {
+                                found = Some((x, if dotted { wpos + 2 } else { wpos + 1 }, k.clone()));
+                                initials = cur_init;
+                                hit_sp = cur_sp;
+                                key = k;
+                            }
+                            None => key = plain,
                         }
                         if !dotted {
                             break;
                         }
-                        pos += 2;
+                        pos = wpos + 2;
+                    }
+                    // a multi-part hit written as initials, or an era marker (a. C., d. C., J.-C.) with no year before it
+                    if found.as_ref().is_some_and(|f| f.2.contains('.')) {
+                        let era = matches!(found.as_ref().map(|f| f.2.as_str()), Some("a.c" | "d.c" | "j.-c" | "j.c"));
+                        let era_bad = era && !toks[..ti].iter().rev().find(|t| !matches!(t, Tok::Sep)).is_some_and(|t| match t {
+                            Tok::Num(_) => true,
+                            // `apr. J.-C.`, `av. J.-C.`: the era follows its own abbreviation
+                            Tok::Punct('.') => true,
+                            Tok::Word(r) => r.chars().all(|c| matches!(c, 'I' | 'V' | 'X' | 'L' | 'C' | 'M')),
+                            _ => false,
+                        });
+                        // (dotted letter acronyms U.S.A. stay when written without spaces)
+                        if (initials && !era && !(!hit_sp && found.as_ref().is_some_and(|f| f.0.starts_with('#')))) || era_bad {
+                            found = single_found;
+                        }
                     }
                     if let Some((full, end, key)) = found {
-                        for part in full.split(' ') {
-                            self.push_word(&mut outs, part, lang);
+                        if let Some(letters) = full.strip_prefix('#') {
+                            // dotted letter acronym (en p.m., U.S.): letter names, no stops
+                            for l in letters.split(' ') {
+                                outs.push(Out { ph: en::letter_name(l).to_string(), punct: String::new(), pause_after: false, src: l.to_string(), cap: false });
+                            }
+                        } else {
+                            for part in full.split(' ') {
+                                self.push_word(&mut outs, part, lang);
+                            }
                         }
                         // the period is the abbreviation's, not a sentence end, unless a sentence
                         // can end there (etc.) and the next word is capitalized
                         let cap_next = next_word(end).is_some_and(|w| w.chars().next().is_some_and(|c| c.is_uppercase()));
                         let title = norm::is_title(lang, &key);
                         let keep_dot = next_word(end).is_none() || cap_next && (norm::sentence_final(&key) || lang != Lang::De && !title);
+                        // a number straight after the abbreviation (Nr. 5, ca. 20 km) continues the phrase
+                        let keep_dot = keep_dot && !(matches!(toks[end..].iter().find(|t| !matches!(t, Tok::Sep)), Some(Tok::Num(_))) && !norm::sentence_final(&key));
                         skip = if keep_dot { end - 1 } else { end };
                         true
                     } else {
                         false
                     }
                 } => {}
-                // a sentence-initial capital one-letter preposition (pl W/Z, cs S/Z/K/V) is the word, not a letter name
+                // a sentence-initial capital one-letter preposition (pl W/Z, cs S/Z/K/V, hu S), also before a number or a quote is the word, not a letter name
                 Tok::Word(w) if prep_capital(lang, w)
                     && outs.last().is_none_or(|o| o.punct.ends_with(['.', '?', '!', ':']))
                     && matches!(toks.get(ti + 1), Some(Tok::Sep))
-                    && matches!(toks.get(ti + 2), Some(Tok::Word(_))) =>
+                    && matches!(toks[ti + 1..].iter().find(|t| !matches!(t, Tok::Sep)), Some(Tok::Word(_) | Tok::Num(_))) =>
                 {
-                    self.push_word(&mut outs, &w.to_lowercase(), lang)
+                    if lang == Lang::Hu {
+                        outs.push(Out { ph: "ʃ".into(), punct: String::new(), pause_after: false, src: "s".into(), cap: true });
+                    } else {
+                        self.push_word(&mut outs, &w.to_lowercase(), lang)
+                    }
+                }
+                // id Rp 5.000 / Rp. 5.000: the amount, then rupiah
+                Tok::Word(w) if lang == Lang::Id && w.eq_ignore_ascii_case("rp") && {
+                    let mut k = ti + 1;
+                    if toks.get(k) == Some(&Tok::Punct('.')) {
+                        k += 1;
+                    }
+                    while toks.get(k) == Some(&Tok::Sep) {
+                        k += 1;
+                    }
+                    matches!(toks.get(k), Some(Tok::Num(_)))
+                } => {
+                    let mut k = ti + 1;
+                    if toks.get(k) == Some(&Tok::Punct('.')) {
+                        k += 1;
+                    }
+                    while toks.get(k) == Some(&Tok::Sep) {
+                        k += 1;
+                    }
+                    let Some(Tok::Num(n)) = toks.get(k) else { unreachable!() };
+                    words.clear();
+                    num::expand(n, lang, "", "", &mut words);
+                    words.push("rupiah".into());
+                    for w in words.drain(..) {
+                        self.push_word(&mut outs, &w, lang);
+                    }
+                    skip = k + 1;
                 }
                 Tok::Word(w) => self.push_word(&mut outs, w, lang),
-                Tok::Sym(c) if num::is_currency(*c) && matches!(toks.get(ti + 1), Some(Tok::Num(_))) => {
-                    let Some(Tok::Num(n)) = toks.get(ti + 1) else { unreachable!() };
+                // pt R$ 12,50 / R$12,50: reais, then centavos (the R is the sign's, not a letter)
+                Tok::Sym('$') if lang == Lang::Pt && ti > 0 && matches!(&toks[ti - 1], Tok::Word(w) if w == "R")
+                    && matches!(toks[ti + 1..].iter().find(|t| !matches!(t, Tok::Sep)), Some(Tok::Num(_))) => {
+                    let k = ti + 1 + toks[ti + 1..].iter().position(|t| !matches!(t, Tok::Sep)).unwrap_or(0);
+                    let Tok::Num(n) = &toks[k] else { unreachable!() };
+                    if outs.last().is_some_and(|o| o.src == "r") {
+                        outs.pop();
+                    }
+                    let (int, cents) = match n.rsplit_once(',') {
+                        Some((a, b)) if (1..=2).contains(&b.len()) && b.chars().all(|c| c.is_ascii_digit()) => (a, Some(if b.len() == 1 { format!("{b}0") } else { b.to_string() })),
+                        _ => (n.as_str(), None),
+                    };
+                    words.clear();
+                    num::expand(int, lang, "", "", &mut words);
+                    words.push(if int == "1" { "real" } else { "reais" }.into());
+                    if let Some(c) = cents.filter(|c| c != "00") {
+                        words.push("e".into());
+                        num::expand(c.trim_start_matches('0'), lang, "", "", &mut words);
+                        words.push(if c == "01" { "centavo" } else { "centavos" }.into());
+                    }
+                    for w in words.drain(..) {
+                        self.push_word(&mut outs, &w, lang);
+                    }
+                    skip = k + 1;
+                }
+                Tok::Sym(c) if num::is_currency(*c) && {
+                    // the sign may be followed by a space: "€ 12,50" (not "12,50 € 3": a number before it owns the sign)
+                    let before = toks[..ti].iter().rev().find(|t| !matches!(t, Tok::Sep));
+                    !(toks.get(ti + 1) == Some(&Tok::Sep) && matches!(before, Some(Tok::Num(_))))
+                        && matches!(toks[ti + 1..].iter().find(|t| !matches!(t, Tok::Sep)), Some(Tok::Num(_)))
+                } => {
+                    let k = ti + 1 + toks[ti + 1..].iter().position(|t| !matches!(t, Tok::Sep)).unwrap_or(0);
+                    let Tok::Num(n) = &toks[k] else { unreachable!() };
                     words.clear();
                     num::currency(*c, n, lang, &mut words);
                     for w in words.drain(..) {
                         self.push_word(&mut outs, &w, lang);
                     }
-                    skip = ti + 2;
+                    skip = k + 1;
                 }
                 // ordinals written with a digit: cs/hu `5. května` (period dropped), el `21ου`
                 Tok::Num(n) if ordinal_tokens(lang, n, &toks, ti, &mut words) => {
@@ -1028,6 +1164,25 @@ impl G2p {
                     // la h, la ñ: lower-case single consonants are letter names in languages with no one-letter words
                     || c.is_lowercase() && !"aeiouyàèìòùáéíóúâêôäöüãõ".contains(c) && matches!(lang, Lang::Es | Lang::It | Lang::De | Lang::Pt | Lang::Fr)
             });
+        // fr l'ADN, d'EDF, qu'EDF: the elided article, then the acronym's letter names
+        if lang == Lang::Fr {
+            if let Some((pre, rest)) = w.split_once('\'') {
+                let pre_ph = match pre {
+                    "l" | "L" => Some("l"),
+                    "d" | "D" => Some("d"),
+                    "qu" => Some("k"),
+                    _ => None,
+                };
+                if let (Some(pre_ph), true) = (pre_ph, spell::is_acronym(rest)) {
+                    if let Some(sp) = spell::spell(rest, lang) {
+                        if sp.chars().find(|&c| c != 'ˌ' && c != 'ˈ').is_some_and(|c| "aeiouyɛɔøœəɑ".contains(c)) {
+                            outs.push(Out { ph: format!("{pre_ph}{sp}"), punct: String::new(), pause_after: false, src: lw, cap: false });
+                            return;
+                        }
+                    }
+                }
+            }
+        }
         if lang != Lang::En && (spell::is_acronym(w) || single_letter) {
             if let Some(ph) = spell::spell(w, lang) {
                 outs.push(Out { ph, punct: String::new(), pause_after: false, src: lw, cap: w.chars().next().is_some_and(char::is_uppercase) });
@@ -1186,6 +1341,8 @@ fn prep_capital(lang: Lang, w: &str) -> bool {
     match lang {
         Lang::Pl => matches!(w, "W" | "Z"),
         Lang::Cs => matches!(w, "S" | "Z" | "K" | "V"),
+        // hu "S" = "s", the short form of "és" (and)
+        Lang::Hu => w == "S",
         _ => false,
     }
 }
@@ -1203,4 +1360,21 @@ pub fn data_dir() -> Option<PathBuf> {
 pub fn default_engine() -> &'static G2p {
     static E: OnceLock<G2p> = OnceLock::new();
     E.get_or_init(|| G2p::new(std::env::var_os("POLYG2P_DATA").as_deref().map(Path::new)))
+}
+
+/// `norm::abbrev` plus the dotted forms the pipeline needs that norm.rs does not carry: fr "av. J.-C." (wins over
+/// avenue), en dotted letter acronyms (`#` prefix: spelled as letter names, no stops).
+fn abbrev_key(lang: Lang, key: &str) -> Option<&'static str> {
+    let extra = match (lang.base(), key) {
+        (Lang::Fr, "av.j.-c" | "av.j.c") => Some("avant Jésus-Christ"),
+        (Lang::En, "a.m") => Some("#a m"),
+        (Lang::En, "p.m") => Some("#p m"),
+        (Lang::En, "u.s") => Some("#u s"),
+        (Lang::En, "u.s.a") => Some("#u s a"),
+        (Lang::En, "u.k") => Some("#u k"),
+        (Lang::En, "u.n") => Some("#u n"),
+        (Lang::En, "e.u") => Some("#e u"),
+        _ => None,
+    };
+    extra.or_else(|| norm::abbrev(lang, key))
 }

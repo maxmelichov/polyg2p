@@ -254,3 +254,35 @@ fn tagalog_at_after_scale_and_sinhala_ten_thousand() {
     assert_eq!(p("tl", "1001"), p("tl", "isang libo't isa"));
     assert_eq!(p("si", "10000"), p("si", "දසදහස"));
 }
+
+#[test]
+fn bracketed_text_is_read_and_tags_pass_through() {
+    // a short ASCII word in brackets is a tag; numbers and other text in brackets are read
+    assert_eq!(p("el", "Είπε ναι [laughs] και μετά [1] έφυγε."), "ˈipe nˈe [laughs] ce metˈa ˈena ˈefije.");
+    let out = p("el", "Αρκετές έρευνες [4][5][6] υποστηρίζουν την άποψη αυτή [βλ. επίσης 7].");
+    assert!(!out.contains('[') && !out.contains('β') && out.ends_with("vlˈepe epˈisis eptˈa."), "{out}");
+    assert_eq!(p("en", "Yes [clears throat] no."), format!("{} [clears throat] {}", p("en", "Yes"), p("en", "no.")));
+}
+
+#[test]
+fn greek_abbreviations_and_acronyms() {
+    // acronyms in Greek capitals are no longer read as a consonant cluster, abbreviations no longer as letters
+    assert_eq!(p("el", "Το ΔΝΤ"), p("el", "Το Διεθνές Νομισματικό Ταμείο"));
+    assert_eq!(p("el", "το 438 π.Χ. και άλλα"), p("el", "το 438 προ Χριστού και άλλα"));
+    assert_eq!(p("el", "περίπου 500 χλμ. μέσω"), p("el", "περίπου 500 χιλιόμετρα μέσω"));
+    assert_eq!(p("el", "τα 2/3 των εξαγωγών"), p("el", "τα δύο τρίτα των εξαγωγών"));
+    // ordinary text is untouched by the pass
+    assert_eq!(polyg2p::el_text::prenormalize("Η Αθήνα είναι η πρωτεύουσα της χώρας."), "Η Αθήνα είναι η πρωτεύουσα της χώρας.");
+}
+
+// a bracket that starts with an ASCII letter and holds ASCII letters, digits, spaces and _ - ' . is a tag
+#[test]
+fn speaker_and_pause_tags_pass_through() {
+    let g = polyg2p::G2p::new(None);
+    for t in ["[S1]", "[speaker 2]", "[pause 0.5]", "[laughs]", "[clears throat]"] {
+        let o = g.phonemize(&format!("Hola {t} mundo."), polyg2p::Lang::parse("es").unwrap());
+        assert!(o.contains(t), "{t}: {o}");
+    }
+    let o = g.phonemize("Hola [mundo árbol] y [2020].", polyg2p::Lang::parse("es").unwrap());
+    assert!(!o.contains('['), "{o}");
+}

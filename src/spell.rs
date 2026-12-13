@@ -111,6 +111,10 @@ pub fn is_acronym(w: &str) -> bool {
     }
     if n >= 3 && !vowel(&letters[n - 1]) && !vowel(&letters[n - 2]) {
         let coda: String = letters[n - 2..].iter().collect::<String>().to_ascii_lowercase();
+        // "ds" ends AIDS but not ODS / NDS
+        if coda == "ds" && letters[n - 3] != 'I' {
+            return true;
+        }
         return !CODAS.contains(&coda.as_str());
     }
     false
@@ -146,4 +150,72 @@ pub fn spell(w: &str, lang: Lang) -> Option<String> {
         out.push_str(&name[pos..]);
     }
     Some(out)
+}
+
+/// Cyrillic capitals (ru, uk): the letter names, in Cyrillic so the language's own engine reads them, when `w` is an
+/// acronym: 2-5 letters with no vowel at all, or one of the short explicit list (США, ЕС). Vowelled acronyms read as words stay words.
+pub fn cyrillic_acronym(w: &str, lang: Lang, shouted: bool) -> Option<String> {
+    let uk = lang == Lang::Uk;
+    let letters: Vec<char> = w.chars().collect();
+    let n = letters.len();
+    if !(2..=5).contains(&n) {
+        return None;
+    }
+    let vowels = if uk { "АЕЄИІЇОУЮЯ" } else { "АЕЁИОУЫЭЮЯ" };
+    let vowel = |c: &char| vowels.contains(*c);
+    let names: Vec<&str> = letters.iter().map(|&c| cyrillic_letter(c, uk)).collect::<Option<_>>()?;
+    let cluster = |s: &[char]| s.iter().all(|c| !vowel(c));
+    // a vowelless token (СССР, КГБ, ФСБ, ВВП, РФ) is an acronym; the few vowelled ones read letter by letter are listed
+    // (США, ЕС); every other token with a vowel (СМИ, СПИД, МКАД, БРИКС, МГИМО, ООН, ЗМІ) is a word the engine reads
+    if !uk && w == "США" {
+        return Some("сэ шэ а".into());
+    }
+    if cluster(&letters) || (!uk && matches!(w, "США" | "ЕС")) {
+        return Some(names.join(" "));
+    }
+    let _ = shouted;
+    None
+}
+
+fn cyrillic_letter(c: char, uk: bool) -> Option<&'static str> {
+    Some(match c {
+        'А' => "а", 'Б' => if uk { "бе" } else { "бэ" }, 'В' => if uk { "ве" } else { "вэ" }, 'Г' => if uk { "ге" } else { "гэ" },
+        'Д' => if uk { "де" } else { "дэ" }, 'Е' => "е", 'Ж' => if uk { "же" } else { "жэ" }, 'З' => if uk { "зе" } else { "зэ" }, 'И' => "и",
+        'К' => "ка", 'Л' => if uk { "ел" } else { "эль" }, 'М' => if uk { "ем" } else { "эм" }, 'Н' => if uk { "ен" } else { "эн" },
+        'О' => "о", 'П' => if uk { "пе" } else { "пэ" }, 'Р' => if uk { "ер" } else { "эр" }, 'С' => if uk { "ес" } else { "эс" }, 'Т' => if uk { "те" } else { "тэ" }, 'У' => "у",
+        'Ф' => if uk { "еф" } else { "эф" }, 'Х' => "ха", 'Ц' => if uk { "це" } else { "цэ" }, 'Ч' => if uk { "че" } else { "чэ" }, 'Ш' => "ша", 'Щ' => "ща", 'Ю' => "ю", 'Я' => "я",
+        'Ы' if !uk => "ы", 'Э' if !uk => "э", 'Ё' if !uk => "ё", 'Й' if !uk => "и краткое",
+        'Ґ' if uk => "ґе", 'Є' if uk => "є", 'І' if uk => "і", 'Ї' if uk => "ї", 'Й' if uk => "йот",
+        _ => return None,
+    })
+}
+
+/// Replace the Cyrillic acronyms of a ru/uk line by their letter names (see `cyrillic_acronym`). A line with no
+/// lower-case letter is shouted text: only vowelless tokens are spelled. A token joined to a hyphen/apostrophe is
+/// left alone.
+pub fn spell_cyrillic_acronyms(text: &str, lang: Lang) -> String {
+    let shouted = !text.chars().any(|c| c.is_lowercase());
+    let chars: Vec<char> = text.chars().collect();
+    let mut out = String::with_capacity(text.len() * 2);
+    let mut i = 0;
+    while i < chars.len() {
+        if !chars[i].is_alphabetic() {
+            out.push(chars[i]);
+            i += 1;
+            continue;
+        }
+        let st = i;
+        while i < chars.len() && chars[i].is_alphabetic() {
+            i += 1;
+        }
+        let w: String = chars[st..i].iter().collect();
+        let joined = |k: Option<&char>| k.is_some_and(|c| matches!(c, '-' | '\'' | '’' | '‐' | '_'));
+        let spelled = if w.chars().all(|c| c.is_uppercase()) && !joined(st.checked_sub(1).and_then(|k| chars.get(k))) && !joined(chars.get(i)) {
+            cyrillic_acronym(&w, lang, shouted)
+        } else {
+            None
+        };
+        out.push_str(&spelled.unwrap_or(w));
+    }
+    out
 }

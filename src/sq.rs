@@ -159,7 +159,8 @@ fn below_100(n: u128) -> Vec<String> {
             }
         }
         t => {
-            v.push(format!("{}dhjetë", ONES[t as usize]));
+            // thirty is tridhjetë (tri-, not tre-)
+            v.push(if t == 3 { "tridhjetë".into() } else { format!("{}dhjetë", ONES[t as usize]) });
             if u > 0 {
                 v.push("e".into());
                 v.push(ONES[u].into());
@@ -249,7 +250,7 @@ mod tests {
 
     #[test]
     fn numbers() {
-        for (n, w) in [(0, "zero"), (10, "dhjetë"), (21, "njëzet e një"), (100, "njëqind"), (101, "njëqind e një"), (1000, "një mijë"), (2024, "dy mijë e njëzet e katër")] {
+        for (n, w) in [(0, "zero"), (10, "dhjetë"), (21, "njëzet e një"), (30, "tridhjetë"), (33, "tridhjetë e tre"), (100, "njëqind"), (101, "njëqind e një"), (1000, "një mijë"), (2024, "dy mijë e njëzet e katër")] {
             assert_eq!(cardinal(n).join(" "), w, "{n}");
         }
     }
