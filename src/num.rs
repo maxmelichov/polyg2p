@@ -452,6 +452,21 @@ fn year(n: u128, lang: Lang) -> Option<Vec<String>> {
             }
             Some(vec![s])
         }
+        // Danish, Swedish and Dutch count the hundreds of 1100-1999: nitten hundrede og nioghalvtreds,
+        // nittonhundra femtionio, negentienhonderd negenenvijftig
+        Lang::Da | Lang::Sv | Lang::Nl if (1100..=1999).contains(&n) => {
+            let hi = n / 100;
+            let lo = n % 100;
+            let mut v = cardinal(hi, lang);
+            v.push(match lang { Lang::Da => "hundrede", Lang::Sv => "hundra", _ => "honderd" }.into());
+            if lo > 0 {
+                if lang == Lang::Da {
+                    v.push("og".into());
+                }
+                v.extend(cardinal(lo, lang));
+            }
+            Some(v)
+        }
         _ => None,
     }
 }

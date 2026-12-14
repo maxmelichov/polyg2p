@@ -1358,7 +1358,7 @@ fn ordinal_tokens(lang: Lang, n: &str, toks: &[Tok], ti: usize, out: &mut Vec<St
     }
 }
 
-/// Capital one-letter prepositions/conjunctions that open a sentence (Wiktionary: pl `w`, `z`; cs `s`, `z`, `k`, `v`).
+/// Capital one-letter prepositions/conjunctions that open a sentence (Wiktionary: pl `w`, `z`; cs `s`, `z`, `k`, `v`; sl `v`, `s`, `z`, `k`, `h`).
 /// Anywhere else a lone capital (vitamín K, bod Z) stays a letter name.
 fn prep_capital(lang: Lang, w: &str) -> bool {
     match lang {
@@ -1366,6 +1366,8 @@ fn prep_capital(lang: Lang, w: &str) -> bool {
         Lang::Cs => matches!(w, "S" | "Z" | "K" | "V"),
         // hu "S" = "s", the short form of "és" (and)
         Lang::Hu => w == "S",
+        // sl `v`, `s`, `z`, `k`, `h`
+        Lang::Sl => matches!(w, "V" | "S" | "Z" | "K" | "H"),
         _ => false,
     }
 }

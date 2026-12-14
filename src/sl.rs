@@ -22,7 +22,11 @@ use crate::Out;
 
 pub const IMPLEMENTED: bool = true;
 pub const DECIMAL: &str = "vejica";
-pub const LETTERS: Option<&[&str; 26]> = None;
+/// Letter names for acronyms (a, be, ce, de, e, ef, ge, ha, i, je, ka, el, em, en, o, pe, ku, er, es, te, u, ve, dvojni ve, iks, ipsilon, ze).
+pub const LETTERS: Option<&[&str; 26]> = Some(&[
+    "a", "bɛ", "tsɛ", "dɛ", "ɛ", "ɛf", "ɡɛ", "xa", "i", "jɛ", "ka", "ɛl", "ɛm", "ɛn", "ɔ", "pɛ", "ku", "ɛr", "ɛs", "tɛ", "u",
+    "ʋɛ", "dʋɔjniʋɛ", "iks", "ipsilɔn", "zɛ",
+]);
 
 /// Clitics and one-letter prepositions read without a stress mark.
 const UNSTRESSED: &[&str] = &[

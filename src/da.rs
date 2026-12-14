@@ -17,7 +17,11 @@ use crate::Out;
 
 pub const IMPLEMENTED: bool = true;
 pub const DECIMAL: &str = "komma";
-pub const LETTERS: Option<&[&str; 26]> = None;
+/// Letter names for acronyms (a, be, se, de, e, æf, ge, hå, i, jåd, kå, æl, æm, æn, o, pe, ku, ær, æs, te, u, ve, dobbelt-ve, æks, y, sæt).
+pub const LETTERS: Option<&[&str; 26]> = Some(&[
+    "a", "be", "se", "de", "e", "ɛf", "ɡe", "hɔ", "i", "jɔd", "kɔ", "ɛl", "ɛm", "ɛn", "o", "pe", "ku", "ɛʁ", "ɛs", "te", "u",
+    "ve", "dobbeltve", "ɛks", "y", "sɛt",
+]);
 
 struct Res {
     lex: Option<Lexicon>,
