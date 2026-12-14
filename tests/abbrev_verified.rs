@@ -23,6 +23,12 @@ fn dotted_abbreviations() {
         ("ro", "este d.ex. bine", "este de exemplu bine"),
         ("tr", "kitabı çev. olarak", "kitabı çeviren olarak"),
         ("uk", "це див. нижче", "це дивись нижче"),
+        ("uk", "місто (див. Список міст) тут", "місто (дивись Список міст) тут"),
+        ("da", "kirken Skt. Hans ligger her", "kirken sankt Hans ligger her"),
+        ("da", "efter stk. 2 i loven", "efter stykke 2 i loven"),
+        ("da", "bundter med 20 stk. i hver", "bundter med 20 styk i hver"),
+        ("ru", "всего 5 тыс.руб. в месяц", "всего 5 тысяч рублей в месяц"),
+        ("ru", "около 5 тыс.человек и 3 млн.долларов", "около 5 тысяч человек и 3 миллиона долларов"),
         ("cs", "všichni vč. dětí", "všichni včetně dětí"),
         ("sk", "je to napr. dobré", "je to napríklad dobré"),
         ("sl", "to je npr. dobro", "to je na primer dobro"),
@@ -93,6 +99,21 @@ fn words_that_only_look_like_abbreviations_stay() {
     assert_eq!(polyg2p::text_pass("A.R.S.D. Ratulangi", Lang::parse("id").unwrap()), "A.R.S.D. Ratulangi");
     assert_eq!(polyg2p::text_pass("lulusan S.D. Negeri", Lang::parse("id").unwrap()), "lulusan S.D. Negeri");
     assert_eq!(polyg2p::text_pass("na ул.Ленина", Lang::parse("ru").unwrap()), "na улица Ленина");
+    // ordinary words that close a sentence, and readings that hold only in one setting
+    for (code, text) in [
+        ("uk", "одне з семи див. Потім"),
+        ("da", "gr. χήν, skt. hamsá"),
+        ("pl", "w pt. byłem tam"),
+        // capital initials before a name
+        ("nl", "E.A. Poe schreef"),
+        ("nl", "aan het M.I.T. in Boston"),
+        ("da", "T.H. White skrev"),
+        ("hu", "I.E. Smith"),
+        ("pl", "N.E. Smith"),
+        ("tr", "M.S. Dhoni"),
+    ] {
+        assert_eq!(polyg2p::text_pass(text, Lang::parse(code).unwrap()), text, "{code}");
+    }
     // a capital after a spaced period opens a new sentence, not a second part
     assert_eq!(polyg2p::text_pass("это пункт т. К вечеру", Lang::parse("ru").unwrap()), "это пункт т. К вечеру");
 }

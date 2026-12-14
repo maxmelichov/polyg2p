@@ -53,7 +53,7 @@ pub fn abbrev(lang: Lang, key: &str) -> Option<&'static str> {
             ("prof", "professor"), ("profa", "professora"), ("av", "avenida"), ("pág", "página"), ("etc", "etcétera"),
             ("tel", "telefone"), ("ex", "exemplo"), ("p.ex", "por exemplo"), ("n", "número"), ("nº", "número"),
             ("a.c", "antes de Cristo"), ("d.c", "depois de Cristo"), ("aprox", "aproximadamente"), ("pp", "páginas"),
-            ("cap", "capítulo"), ("art", "artigo"), ("obs", "observação"), ("hab", "habitantes"), ("lda", "limitada"),
+            ("cap", "capítulo"), ("obs", "observação"), ("hab", "habitantes"), ("lda", "limitada"),
             ("ltda", "limitada"), ("sta", "santa"), ("sto", "santo"),
         ],
         Lang::Fr => &[
@@ -115,11 +115,11 @@ pub fn abbrev(lang: Lang, key: &str) -> Option<&'static str> {
             ("ca", "cirka"), ("nr", "nummer"), ("kl", "klokken"), ("evt", "eventuelt"), ("pga", "på grund af"),
             ("mht", "med hensyn til"), ("m.fl", "med flere"), ("o.l", "og lignende"), ("m.m", "med mere"), ("jf", "jævnfør"),
             ("mfl", "med flere"),
-            ("dr", "doktor"), ("prof", "professor"), ("skt", "sankt"), ("e.kr", "efter Kristus"), ("f.kr", "før Kristus"),
+            ("dr", "doktor"), ("prof", "professor"), ("e.kr", "efter Kristus"), ("f.kr", "før Kristus"),
             ("fhv", "forhenværende"), ("hhv", "henholdsvis"), ("pct", "procent"), ("pr", "per"), ("vha", "ved hjælp af"),
             ("t.o.m", "til og med"), ("f.o.m", "fra og med"), ("inkl", "inklusive"), ("ekskl", "eksklusive"), ("ang", "angående"),
             ("vedr", "vedrørende"), ("iht", "i henhold til"), ("ifm", "i forbindelse med"), ("ift", "i forhold til"),
-            ("sml", "sammenlign"), ("tlf", "telefon"), ("adr", "adresse"), ("stk", "styk"), ("mdr", "måneder"),
+            ("sml", "sammenlign"), ("tlf", "telefon"), ("adr", "adresse"), ("mdr", "måneder"),
             ("t.v", "til venstre"), ("t.h", "til højre"),
         ],
         Lang::Ru => &[
@@ -320,14 +320,14 @@ fn text_abbrev(lang: Lang, key: &str) -> Option<&'static str> {
             
             ("mjr", "major"), ("szt", "sztuk"), 
             ("ds", "do spraw"), ("n.e", "naszej ery"), ("p.n.e", "przed naszą erą"), ("pw", "pod wezwaniem"), ("zob", "zobacz"),
-            ("ws", "w sprawie"), ("pt", "pod tytułem"), ("cdn", "ciąg dalszy nastąpi"), ("ub.r", "ubiegłego roku"),
+            ("ws", "w sprawie"), ("cdn", "ciąg dalszy nastąpi"), ("ub.r", "ubiegłego roku"),
         ],
         Lang::Hu => &[
             ("dr", "doktor"), ("kb", "körülbelül"), ("pl", "például"), ("stb", "satöbbi"), ("ill", "illetve"), ("ld", "lásd"),
             ("vö", "vesd össze"), ("ún", "úgynevezett"), ("ui", "ugyanis"), ("db", "darab"), ("tkp", "tulajdonképpen"),
             ("ker", "kerület"), ("szt", "szent"), ("old", "oldal"),
             ("kr.e", "Krisztus előtt"), ("kr.u", "Krisztus után"), ("i.e", "időszámításunk előtt"), ("i.sz", "időszámításunk szerint"),
-            ("id", "idősebb"), ("ifj", "ifjabb"), ("krt", "körút"), ("rkp", "rakpart"), ("em", "emelet"), ("tel", "telefon"),
+            ("id", "idősebb"), ("ifj", "ifjabb"), ("krt", "körút"), ("rkp", "rakpart"), ("tel", "telefon"),
             ("mill", "millió"), ("ált", "általános"), ("max", "maximum"),
         ],
         Lang::Ro => &[
@@ -341,7 +341,7 @@ fn text_abbrev(lang: Lang, key: &str) -> Option<&'static str> {
             ("тис", "тисяч"), ("млн", "мільйонів"), ("млрд", "мільярдів"), ("грн", "гривень"), ("т.д", "так далі"), ("т.п", "тому подібне"),
             ("т.зв", "так званий"), ("напр", "наприклад"), ("буд", "будинок"), ("стор", "сторінка"),
             ("т.ч", "тому числі"), 
-            ("н.е", "нашої ери"), ("див", "дивись"),
+            ("н.е", "нашої ери"),
         ],
         Lang::Id => &[
             ("jl", "jalan"), ("jln", "jalan"), ("bpk", "bapak"), ("sdr", "saudara"), ("no", "nomor"), ("dll", "dan lain-lain"),
@@ -448,7 +448,7 @@ fn needs_number(lang: Lang, key: &str) -> bool {
 fn title_like(lang: Lang, key: &str) -> bool {
     match lang {
         Lang::Ru => matches!(key, "ул" | "проф" | "акад" | "обл"),
-        Lang::Uk => matches!(key, "вул" | "проф" | "акад" | "св" | "обл" | "ім"),
+        Lang::Uk => matches!(key, "вул" | "проф" | "акад" | "св" | "обл" | "ім" | "див"),
         Lang::Pl => matches!(key, "prof" | "ul" | "al" | "dr" | "mgr" | "ks" | "św" | "bp" | "mjr" | "woj" | "pw"),
         Lang::Hu => matches!(key, "dr" | "szt" | "id" | "ifj"),
         Lang::Ro => matches!(key, "dl" | "dna" | "dnei" | "str" | "dr" | "prof" | "acad"),
@@ -496,6 +496,15 @@ fn abbrev_ctx(lang: Lang, key: &str, prev: &PrevKind, next: Option<char>, chars:
         (Lang::Pl, "ww") if matches!(prev, PrevKind::Num(_) | PrevKind::Roman) => Some("wieków".into()),
         // `ok. 5`, `ok. połowy`: before a capital it may be the word closing a sentence
         (Lang::Pl, "ok") if next.is_some_and(|c| c.is_ascii_digit() || c.is_lowercase()) => Some("około".into()),
+        // uk `див. нижче`, `(див. Список)`, `Див. також`: lower case before a capital it is the word "wonders" closing a sentence
+        (Lang::Uk, "див") if next.is_some_and(char::is_lowercase) || chars[i].is_uppercase() || (i > 0 && chars[i - 1] == '(') => Some("дивись".into()),
+        // da `Skt. Hans` (sankt); lower-case `skt.` is sanskrit in word histories
+        (Lang::Da, "skt") if upper_next && chars[i].is_uppercase() => Some("sankt".into()),
+        // da `5 stk.` (styk), `stk. 2` of a law (stykke)
+        (Lang::Da, "stk") if matches!(prev, PrevKind::Num(_)) => Some("styk".into()),
+        (Lang::Da, "stk") if next.is_some_and(|c| c.is_ascii_digit()) => Some("stykke".into()),
+        // pl `film pt. „Rejs”`: before a title; elsewhere `pt.` is Friday
+        (Lang::Pl, "pt") if next.is_some_and(|c| c.is_uppercase() || matches!(c, '„' | '"' | '«' | '”' | '“')) => Some("pod tytułem".into()),
         // pl `w czerwcu br.`, `10 bm.`: lower case only (`Br.` is a name cut short)
         (Lang::Pl, "br") if chars[i].is_lowercase() => Some("bieżącego roku".into()),
         (Lang::Pl, "bm") if chars[i].is_lowercase() => Some("bieżącego miesiąca".into()),
@@ -570,9 +579,18 @@ fn expand_abbrevs(text: &str, lang: Lang) -> Option<String> {
                 if first_caps && !k.contains('.') && !(lang == Lang::Fr && k == "mm") {
                     continue;
                 }
-                // lower-case letters straight after the period belong to something longer (dr.dk, dr.jur.)
-                if chars.get(*end).is_some_and(|c| c.is_lowercase()) {
-                    continue;
+                // lower-case letters straight after the period of a one-part key belong to something longer
+                // (dr.dk, dr.jur.), unless a number stands before it (5 тыс.человек) or they are an abbreviation
+                // themselves (тыс.руб.)
+                if !k.contains('.') && chars.get(*end).is_some_and(|c| c.is_lowercase()) && !matches!(prev_kind(&chars, i), PrevKind::Num(_)) {
+                    let mut e2 = *end;
+                    while e2 < n && chars[e2].is_alphabetic() {
+                        e2 += 1;
+                    }
+                    let w2: String = chars[*end..e2].iter().collect::<String>().to_lowercase();
+                    if !(chars.get(e2) == Some(&'.') && text_abbrev(lang, &w2).is_some()) {
+                        continue;
+                    }
                 }
                 // the tail of a longer run of initials (A.R.S.D.) is not a several-part abbreviation
                 if k.contains('.') && i >= 2 && chars[i - 1] == '.' && chars[i - 2].is_alphabetic() {
@@ -583,6 +601,10 @@ fn expand_abbrevs(text: &str, lang: Lang) -> Option<String> {
                     j += 1;
                 }
                 let next = chars.get(j).copied();
+                // capital initials (E.A. Poe, M.I.T.) are not a several-part abbreviation; before a number they are an era (M.Ö. 500)
+                if k.contains('.') && k.split('.').all(|p| p.chars().count() == 1) && !chars[i..*end].iter().any(|c| c.is_lowercase()) && !next.is_some_and(|c| c.is_ascii_digit()) {
+                    continue;
+                }
                 let prev = prev_kind(&chars, i);
                 let v = abbrev_ctx(lang, k, &prev, next, &chars, i, *end)
                     .or_else(|| text_abbrev(lang, k).filter(|_| !needs_number(lang, k) || next.is_some_and(|c| c.is_ascii_digit())).map(String::from));
