@@ -1526,6 +1526,38 @@ fn numeric_pass(text: &str, lang: Lang) -> Option<String> {
         }
         let e1 = digits_at(&chars, i);
         let d1: String = chars[i..e1].iter().collect();
+        // a span of years (`1939–1945`, `1939-1945`, `1939 – 1945`): the language's word for "to" between them
+        // (languages whose plain "to" word is what a reader says between two years; the others inflect or rephrase)
+        let year_span = matches!(
+            base,
+            Lang::En | Lang::De | Lang::Da | Lang::Sv | Lang::Nl | Lang::Fr | Lang::Es | Lang::Pt | Lang::Pl | Lang::Cs | Lang::Sk | Lang::Sl | Lang::Et | Lang::Id | Lang::Vi
+        );
+        if year_span && e1 - i == 4 && !(i > 0 && matches!(chars[i - 1], '-' | '–' | '—')) && range_before_unit(&chars, e1, base).is_none() {
+            let rw = crate::units::lang(base).map_or("", |u| u.range);
+            let s2 = match (chars.get(e1), chars.get(e1 + 1), chars.get(e1 + 2)) {
+                (Some('-' | '–' | '—'), Some(d), _) if is_digit(*d) => Some(e1 + 1),
+                (Some(' '), Some('–' | '—'), Some(' ')) if chars.get(e1 + 3).is_some_and(|d| is_digit(*d)) => Some(e1 + 3),
+                _ => None,
+            };
+            if let Some(s2) = s2.filter(|_| !rw.is_empty()) {
+                let e2 = digits_at(&chars, s2);
+                let d2: String = chars[s2..e2].iter().collect();
+                let (y1, y2) = (d1.parse::<u32>().unwrap_or(0), d2.parse::<u32>().unwrap_or(0));
+                // nothing joined to the second year: no further group (a phone number), no decimals, no letters
+                let free = !chars.get(e2).is_some_and(|c| c.is_alphanumeric() || matches!(c, '-' | '–' | '—' | '/' | ':'))
+                    && !(matches!(chars.get(e2), Some('.' | ',')) && chars.get(e2 + 1).is_some_and(|c| is_digit(*c)));
+                if e2 - s2 == 4 && (1000..=2099).contains(&y1) && y1 < y2 && y2 <= 2099 && free {
+                    out.push_str(&d1);
+                    out.push(' ');
+                    out.push_str(rw);
+                    out.push(' ');
+                    out.push_str(&d2);
+                    i = e2;
+                    changed = true;
+                    continue;
+                }
+            }
+        }
         // ISO date yyyy-mm-dd
         if e1 - i == 4 && chars.get(e1) == Some(&'-') && !(i > 0 && chars[i - 1] == '-') {
             let e2 = digits_at(&chars, e1 + 1);

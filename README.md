@@ -228,7 +228,10 @@ Raw text can go straight in:
   Portuguese and French: `1990s` → nineteen nineties, `14:30 Uhr`,
   `12/03/2021`, `2021-03-12`, `am 3. Oktober` → am dritten Oktober. Danish,
   Swedish and Dutch count the hundreds of 1100 to 1999 (`1959` → nitten hundrede
-  og nioghalvtreds, nitton hundra femtionio, negentien honderd negenenvijftig). Numeric
+  og nioghalvtreds, nitton hundra femtionio, negentien honderd negenenvijftig). A span of
+  years (`1939–1945`) is read with the word for "to" in English, German, Danish,
+  Swedish, Dutch, French, Spanish, Portuguese, Polish, Czech, Slovak, Slovene,
+  Estonian, Indonesian and Vietnamese (`1939 bis 1945`). Numeric
   dates (`12.3.2021`) and clock times are also read in Dutch, Swedish, Danish,
   Polish, Czech, Romanian, Turkish, Finnish, Indonesian, Russian, Ukrainian
   and Greek; clock times also in Hungarian. These rules look at the words around the number and leave the text
