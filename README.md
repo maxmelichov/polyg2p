@@ -261,9 +261,13 @@ Raw text can go straight in:
   (`Henry I was king`) is left as written.
 - **Abbreviations** written with a period: `Dr.`, `z.B.`, `z. B.`, `bzw.`,
   `e.g.`, `p.m.`, `Sr.`, `dott.`, `sig.ra`, `Mme`, `av. J.-C.`; tables also
-  for Dutch, Turkish, Danish, Russian, Polish, Hungarian, Romanian, Ukrainian,
-  Indonesian and Greek. Capital initials before a name (`D. H. Lawrence`) stay
-  letters.
+  for Dutch, Turkish, Danish, Swedish, Russian, Polish, Czech, Slovak, Slovene,
+  Latvian, Finnish, Hungarian, Romanian, Ukrainian, Indonesian and Greek. Eras
+  are read with or without a space (`f.Kr.`, `f. Kr.`, `př. n. l.`, `до н. е.`).
+  A few abbreviations written without a period are read too: Danish `fx`,
+  Estonian `nt`, `jne`, `eKr`, Czech and Slovak `cca`, and Vietnamese titles and
+  institution names (`TS.`, `TP`, `UBND`). Capital initials before a name
+  (`D. H. Lawrence`) stay letters.
 - **Letters, acronyms and web addresses**: `la h y la ñ`, `FBI`, `l'ADN`,
   `КГБ`, `ΔΝΤ` → Διεθνές Νομισματικό Ταμείο,
   `www.example.com` → double-u double-u double-u dot example dot com.

@@ -45,12 +45,16 @@ pub fn abbrev(lang: Lang, key: &str) -> Option<&'static str> {
             ("tel", "telefono"), ("s", "san"), ("sant", "sant'"), ("cap", "capitolo"), ("a.c", "avanti Cristo"),
             ("d.c", "dopo Cristo"), ("c.a", "circa"), ("spa", "S p A"), ("srl", "S r l"), ("ass", "associazione"),
             ("max", "massimo"), ("min", "minimo"), ("km", "chilometri"), ("kg", "chilogrammi"),
+            ("v.le", "viale"),
         ],
         Lang::En => &[("e.g", "for example"), ("i.e", "that is"), ("et al", "et al"), ("cf", "compare"), ("viz", "namely")],
         Lang::Pt => &[
             ("sr", "senhor"), ("sra", "senhora"), ("srta", "senhorita"), ("dr", "doutor"), ("dra", "doutora"),
             ("prof", "professor"), ("profa", "professora"), ("av", "avenida"), ("pág", "página"), ("etc", "etcétera"),
             ("tel", "telefone"), ("ex", "exemplo"), ("p.ex", "por exemplo"), ("n", "número"), ("nº", "número"),
+            ("a.c", "antes de Cristo"), ("d.c", "depois de Cristo"), ("aprox", "aproximadamente"), ("pp", "páginas"),
+            ("cap", "capítulo"), ("art", "artigo"), ("obs", "observação"), ("hab", "habitantes"), ("lda", "limitada"),
+            ("ltda", "limitada"), ("sta", "santa"), ("sto", "santo"),
         ],
         Lang::Fr => &[
             ("m", "monsieur"), ("mm", "messieurs"), ("mme", "madame"), ("mmes", "mesdames"), ("mlle", "mademoiselle"),
@@ -58,7 +62,7 @@ pub fn abbrev(lang: Lang, key: &str) -> Option<&'static str> {
             ("etc", "etcétéra"), ("ex", "exemple"), ("p.ex", "par exemple"), ("tél", "téléphone"), ("env", "environ"),
             ("st", "saint"), ("ste", "sainte"), ("n", "numéro"), ("nº", "numéro"), ("c.-à-d", "c'est-à-dire"),
             ("cf", "confèr"), ("vol", "volume"), ("chap", "chapitre"), ("art", "article"), ("réf", "référence"),
-            ("j.-c", "Jésus-Christ"),
+            ("j.-c", "Jésus-Christ"), ("hab", "habitants"), ("pp", "pages"),
         ],
         Lang::Sv => &[
             ("t.ex", "till exempel"), ("bl.a", "bland annat"), ("d.v.s", "det vill säga"), ("o.s.v", "och så vidare"),
@@ -66,27 +70,57 @@ pub fn abbrev(lang: Lang, key: &str) -> Option<&'static str> {
             ("f.n", "för närvarande"), ("ca", "cirka"), ("kl", "klockan"), ("bl.a", "bland annat"), ("osv", "och så vidare"),
             ("dvs", "det vill säga"), ("mfl", "med flera"), ("fr.o.m", "från och med"),
             ("jfr", "jämför"), ("resp", "respektive"), ("nr", "nummer"),
+            ("e.kr", "efter Kristus"), ("f.kr", "före Kristus"), ("inkl", "inklusive"), ("exkl", "exklusive"), ("prof", "professor"),
+            ("p.g.a", "på grund av"), ("ang", "angående"), ("betr", "beträffande"), ("tel", "telefon"), ("f.d", "före detta"),
+            ("dr", "doktor"),
         ],
         Lang::Cs => &[
             ("tzv", "takzvaný"), ("atd", "a tak dále"), ("apod", "a podobně"), ("např", "například"), ("tj", "to je"),
             ("resp", "respektive"), ("mj", "mimo jiné"), ("popř", "popřípadě"), ("tzn", "to znamená"), ("atp", "a tak podobně"),
             ("příp", "případně"), ("zvl", "zvláště"), ("pozn", "poznámka"), ("srov", "srovnej"),
+            ("n.l", "našeho letopočtu"), ("př.n.l", "před naším letopočtem"), ("vč", "včetně"), ("zejm", "zejména"),
+            ("odd", "oddělení"), ("kupř", "kupříkladu"), ("v.r", "vlastní rukou"),
         ],
+        Lang::Sk => &[
+            ("atď", "a tak ďalej"), ("napr", "napríklad"), ("resp", "respektíve"), ("t.j", "to jest"), ("tj", "to jest"),
+            ("tzn", "to znamená"), ("tzv", "takzvaný"), ("apod", "a podobne"), ("n.l", "nášho letopočtu"), ("vč", "vrátane"),
+        ],
+        Lang::Sl => &[
+            ("npr", "na primer"), ("tj", "to je"), ("itd", "in tako dalje"), ("ipd", "in podobno"), ("oz", "oziroma"),
+            ("pr.n.št", "pred našim štetjem"), ("n.št", "našega štetja"),
+        ],
+        Lang::Lv => &[
+            ("piem", "piemēram"), ("t.i", "tas ir"), ("u.tml", "un tamlīdzīgi"), ("utt", "un tā tālāk"),
+            ("p.m.ē", "pirms mūsu ēras"), ("sk", "skatīt"),
+        ],
+        Lang::Vi => &[("v.v", "vân vân")],
         Lang::Nl => &[
             ("bv", "bijvoorbeeld"), ("bijv", "bijvoorbeeld"), ("d.w.z", "dat wil zeggen"), ("nr", "nummer"), ("blz", "bladzijde"),
             ("o.a", "onder andere"), ("enz", "enzovoort"), ("m.b.t", "met betrekking tot"), ("t.o.v", "ten opzichte van"),
             ("i.p.v", "in plaats van"), ("ca", "circa"), ("evt", "eventueel"), ("dhr", "de heer"), ("mevr", "mevrouw"),
             ("dr", "doctor"), ("prof", "professor"), ("etc", "et cetera"),
+            ("m.n", "met name"), ("n.chr", "na Christus"), ("v.chr", "voor Christus"), ("i.v.m", "in verband met"),
+            ("m.a.w", "met andere woorden"), ("t.b.v", "ten behoeve van"), ("m.i", "mijns inziens"), ("e.d", "en dergelijke"),
+            ("e.a", "en anderen"), ("incl", "inclusief"), ("excl", "exclusief"), ("mln", "miljoen"), ("mld", "miljard"),
+            ("resp", "respectievelijk"), ("mw", "mevrouw"),
         ],
         Lang::Tr => &[
             ("vb", "ve benzeri"), ("vs", "vesaire"), ("bkz", "bakınız"), ("örn", "örneğin"), ("dr", "doktor"),
             ("prof", "profesör"), ("cad", "caddesi"), ("yy", "yüzyıl"), ("vd", "ve diğerleri"), ("doç", "doçent"),
+            ("m.s", "milattan sonra"), ("m.ö", "milattan önce"), ("no", "numara"), ("yrd", "yardımcı"), ("uzm", "uzman"),
+            ("çev", "çeviren"), ("haz", "hazırlayan"),
         ],
         Lang::Da => &[
             ("f.eks", "for eksempel"), ("bl.a", "blandt andet"), ("osv", "og så videre"), ("dvs", "det vil sige"),
             ("ca", "cirka"), ("nr", "nummer"), ("kl", "klokken"), ("evt", "eventuelt"), ("pga", "på grund af"),
             ("mht", "med hensyn til"), ("m.fl", "med flere"), ("o.l", "og lignende"), ("m.m", "med mere"), ("jf", "jævnfør"),
             ("mfl", "med flere"),
+            ("dr", "doktor"), ("prof", "professor"), ("skt", "sankt"), ("e.kr", "efter Kristus"), ("f.kr", "før Kristus"),
+            ("fhv", "forhenværende"), ("hhv", "henholdsvis"), ("pct", "procent"), ("pr", "per"), ("vha", "ved hjælp af"),
+            ("t.o.m", "til og med"), ("f.o.m", "fra og med"), ("inkl", "inklusive"), ("ekskl", "eksklusive"), ("ang", "angående"),
+            ("vedr", "vedrørende"), ("iht", "i henhold til"), ("ifm", "i forbindelse med"), ("ift", "i forhold til"),
+            ("sml", "sammenlign"), ("tlf", "telefon"), ("adr", "adresse"), ("stk", "styk"), ("mdr", "måneder"),
+            ("t.v", "til venstre"), ("t.h", "til højre"),
         ],
         Lang::Ru => &[
             ("т.д", "так далее"), ("т.е", "то есть"), ("т.п", "тому подобное"), ("т.к", "так как"), ("др", "другие"),
@@ -101,7 +135,7 @@ pub fn abbrev(lang: Lang, key: &str) -> Option<&'static str> {
 
 /// Abbreviations a sentence can end with (etc.).
 pub fn sentence_final(key: &str) -> bool {
-    matches!(key, "etc" | "usw" | "ecc" | "u.ä" | "o.ä" | "u.v.m" | "osv" | "o.s.v" | "m.m" | "m.fl" | "atd" | "apod" | "atp" | "enz" | "vb" | "vs" | "т.д" | "т.п" | "т.е" | "др" | "f.eks" | "o.l" | "mfl")
+    matches!(key, "etc" | "usw" | "ecc" | "u.ä" | "o.ä" | "u.v.m" | "osv" | "o.s.v" | "m.m" | "m.fl" | "atd" | "apod" | "atp" | "atď" | "itd" | "ipd" | "utt" | "enz" | "vb" | "vs" | "т.д" | "т.п" | "т.е" | "др" | "f.eks" | "o.l" | "mfl")
 }
 
 /// Titles and other abbreviations normally followed by a capitalized name.
@@ -285,29 +319,36 @@ fn text_abbrev(lang: Lang, key: &str) -> Option<&'static str> {
             ("płn", "północny"), ("płd", "południowy"), ("wsch", "wschodni"), ("zach", "zachodni"), 
             
             ("mjr", "major"), ("szt", "sztuk"), 
+            ("ds", "do spraw"), ("n.e", "naszej ery"), ("p.n.e", "przed naszą erą"), ("pw", "pod wezwaniem"), ("zob", "zobacz"),
+            ("ws", "w sprawie"), ("pt", "pod tytułem"), ("cdn", "ciąg dalszy nastąpi"), ("ub.r", "ubiegłego roku"),
         ],
         Lang::Hu => &[
             ("dr", "doktor"), ("kb", "körülbelül"), ("pl", "például"), ("stb", "satöbbi"), ("ill", "illetve"), ("ld", "lásd"),
             ("vö", "vesd össze"), ("ún", "úgynevezett"), ("ui", "ugyanis"), ("db", "darab"), ("tkp", "tulajdonképpen"),
             ("ker", "kerület"), ("szt", "szent"), ("old", "oldal"),
+            ("kr.e", "Krisztus előtt"), ("kr.u", "Krisztus után"), ("i.e", "időszámításunk előtt"), ("i.sz", "időszámításunk szerint"),
+            ("id", "idősebb"), ("ifj", "ifjabb"), ("krt", "körút"), ("rkp", "rakpart"), ("em", "emelet"), ("tel", "telefon"),
+            ("mill", "millió"), ("ált", "általános"), ("max", "maximum"),
         ],
         Lang::Ro => &[
             ("dl", "domnul"), ("dna", "doamna"), ("dnei", "doamnei"), ("nr", "numărul"), ("str", "strada"), 
             ("tel", "telefon"), ("art", "articolul"), 
-            
-            
+            ("d.hr", "după Hristos"), ("î.hr", "înainte de Hristos"), ("d.ex", "de exemplu"), ("dr", "doctor"),
+            ("prof", "profesor"), ("max", "maxim"), ("obs", "observație"), ("acad", "academician"),
         ],
         Lang::Uk => &[
             ("вул", "вулиця"), ("обл", "область"), ("ім", "імені"), ("св", "святий"), ("проф", "професор"), ("акад", "академік"),
             ("тис", "тисяч"), ("млн", "мільйонів"), ("млрд", "мільярдів"), ("грн", "гривень"), ("т.д", "так далі"), ("т.п", "тому подібне"),
             ("т.зв", "так званий"), ("напр", "наприклад"), ("буд", "будинок"), ("стор", "сторінка"),
             ("т.ч", "тому числі"), 
+            ("н.е", "нашої ери"), ("див", "дивись"),
         ],
         Lang::Id => &[
             ("jl", "jalan"), ("jln", "jalan"), ("bpk", "bapak"), ("sdr", "saudara"), ("no", "nomor"), ("dll", "dan lain-lain"),
             ("dsb", "dan sebagainya"), ("dst", "dan seterusnya"), ("tsb", "tersebut"), ("yg", "yang"), ("dgn", "dengan"),
             ("kec", "kecamatan"), ("kab", "kabupaten"), ("prov", "provinsi"), ("tgl", "tanggal"), ("thn", "tahun"), ("hlm", "halaman"),
             ("rp", "rupiah"), ("prof", "profesor"), ("ir", "insinyur"), ("drs", "doktorandus"), ("dkk", "dan kawan-kawan"),
+            ("hal", "halaman"), ("yth", "yang terhormat"),
         ],
         _ => return abbrev(lang, key),
     };
@@ -400,7 +441,7 @@ fn is_month_any(w: &str) -> bool {
 
 /// Abbreviations that are also ordinary words: expanded only before a number (`рис. 5`, `old. 12`).
 fn needs_number(lang: Lang, key: &str) -> bool {
-    matches!((lang, key), (Lang::Ru, "рис") | (Lang::Hu, "old"))
+    matches!((lang, key), (Lang::Ru, "рис") | (Lang::Hu, "old") | (Lang::Id, "hal"))
 }
 
 /// Titles and prefixes that always precede a name, so a capital after them is not a new sentence.
@@ -408,12 +449,13 @@ fn title_like(lang: Lang, key: &str) -> bool {
     match lang {
         Lang::Ru => matches!(key, "ул" | "проф" | "акад" | "обл"),
         Lang::Uk => matches!(key, "вул" | "проф" | "акад" | "св" | "обл" | "ім"),
-        Lang::Pl => matches!(key, "prof" | "ul" | "al" | "dr" | "mgr" | "ks" | "św" | "bp" | "mjr" | "woj"),
-        Lang::Hu => matches!(key, "dr" | "szt"),
-        Lang::Ro => matches!(key, "dl" | "dna" | "dnei" | "str"),
+        Lang::Pl => matches!(key, "prof" | "ul" | "al" | "dr" | "mgr" | "ks" | "św" | "bp" | "mjr" | "woj" | "pw"),
+        Lang::Hu => matches!(key, "dr" | "szt" | "id" | "ifj"),
+        Lang::Ro => matches!(key, "dl" | "dna" | "dnei" | "str" | "dr" | "prof" | "acad"),
+        Lang::Da => matches!(key, "dr" | "prof" | "skt"),
         Lang::Id => matches!(key, "jl" | "jln" | "bpk" | "sdr" | "ir" | "drs" | "prof"),
-        Lang::Nl => matches!(key, "dhr" | "mevr" | "dr" | "prof"),
-        Lang::Tr => matches!(key, "dr" | "prof" | "doç" | "cad"),
+        Lang::Nl => matches!(key, "dhr" | "mevr" | "dr" | "prof" | "mw"),
+        Lang::Tr => matches!(key, "dr" | "prof" | "doç" | "cad" | "yrd" | "uzm" | "av"),
         _ => false,
     }
 }
@@ -452,7 +494,25 @@ fn abbrev_ctx(lang: Lang, key: &str, prev: &PrevKind, next: Option<char>, chars:
         (Lang::Pl, "rr") if matches!(prev, PrevKind::Num(_)) => Some("lat".into()),
         (Lang::Pl, "w") if matches!(prev, PrevKind::Num(_) | PrevKind::Roman) => Some("wieku".into()),
         (Lang::Pl, "ww") if matches!(prev, PrevKind::Num(_) | PrevKind::Roman) => Some("wieków".into()),
-        (Lang::Pl, "ok") if next.is_some_and(|c| c.is_ascii_digit()) => Some("około".into()),
+        // `ok. 5`, `ok. połowy`: before a capital it may be the word closing a sentence
+        (Lang::Pl, "ok") if next.is_some_and(|c| c.is_ascii_digit() || c.is_lowercase()) => Some("około".into()),
+        // pl `w czerwcu br.`, `10 bm.`: lower case only (`Br.` is a name cut short)
+        (Lang::Pl, "br") if chars[i].is_lowercase() => Some("bieżącego roku".into()),
+        (Lang::Pl, "bm") if chars[i].is_lowercase() => Some("bieżącego miesiąca".into()),
+        // id `s.d.`, `a.n.`, `u.b.`: lower case only (capitals are initials or a degree)
+        (Lang::Id, "s.d") if chars[i].is_lowercase() => Some("sampai dengan".into()),
+        (Lang::Id, "a.n") if chars[i].is_lowercase() => Some("atas nama".into()),
+        (Lang::Id, "u.b") if chars[i].is_lowercase() => Some("untuk beliau".into()),
+        // ro `ca` is also the word "as": the abbreviation only before a number
+        (Lang::Ro, "ca") if next.is_some_and(|c| c.is_ascii_digit()) => Some("circa".into()),
+        // tr `Av. Ahmet` (avukat); lower-case `av` is the word "hunt"
+        (Lang::Tr, "av") if upper_next && chars[i].is_uppercase() => Some("avukat".into()),
+        // tr `s. 12` (sayfa), `c. 3` (cilt): lower case, before a number
+        (Lang::Tr, "s") if chars[i].is_lowercase() && next.is_some_and(|c| c.is_ascii_digit()) => Some("sayfa".into()),
+        (Lang::Tr, "c") if chars[i].is_lowercase() && next.is_some_and(|c| c.is_ascii_digit()) => Some("cilt".into()),
+        (Lang::Tr, "dk") if matches!(prev, PrevKind::Num(_)) => Some("dakika".into()),
+        (Lang::Tr, "sa") if matches!(prev, PrevKind::Num(_)) => Some("saat".into()),
+        (Lang::Tr, "kr") if matches!(prev, PrevKind::Num(_)) => Some("kuruş".into()),
         _ => None,
     }
 }
@@ -474,7 +534,13 @@ fn expand_abbrevs(text: &str, lang: Lang) -> Option<String> {
             let mut cands: Vec<(String, usize)> = Vec::new(); // (key, index after the dot)
             let (mut pos, mut key) = (i, String::new());
             // at most 4 parts (the longest key), so a run of `a.a.a.` is not walked to its end from every word
-            for _ in 0..4 {
+            for part in 0..4 {
+                // one space may follow the period of an earlier part (`т. д.`, `f. Kr.`) when the next part is
+                // lower case or the name in an era (Kr., Chr., Hr.); a capital otherwise opens a new sentence
+                let spaced = part > 0 && chars.get(pos) == Some(&' ');
+                if spaced {
+                    pos += 1;
+                }
                 let mut e = pos;
                 while e < n && chars[e].is_alphabetic() {
                     e += 1;
@@ -482,7 +548,11 @@ fn expand_abbrevs(text: &str, lang: Lang) -> Option<String> {
                 if e == pos || chars.get(e) != Some(&'.') {
                     break;
                 }
-                let w: String = chars[pos..e].iter().collect::<String>().to_lowercase();
+                let raw: String = chars[pos..e].iter().collect();
+                let w = raw.to_lowercase();
+                if spaced && !(raw.starts_with(char::is_lowercase) || matches!(w.as_str(), "kr" | "chr" | "hr")) {
+                    break;
+                }
                 key = if key.is_empty() { w } else { format!("{key}.{w}") };
                 cands.push((key.clone(), e + 1));
                 pos = e + 1;
@@ -498,6 +568,14 @@ fn expand_abbrevs(text: &str, lang: Lang) -> Option<String> {
             for (k, end) in cands.iter().rev() {
                 // ALL-CAPS tokens (`BV.`) are never the lower-case one-part abbreviation
                 if first_caps && !k.contains('.') && !(lang == Lang::Fr && k == "mm") {
+                    continue;
+                }
+                // lower-case letters straight after the period belong to something longer (dr.dk, dr.jur.)
+                if chars.get(*end).is_some_and(|c| c.is_lowercase()) {
+                    continue;
+                }
+                // the tail of a longer run of initials (A.R.S.D.) is not a several-part abbreviation
+                if k.contains('.') && i >= 2 && chars[i - 1] == '.' && chars[i - 2].is_alphabetic() {
                     continue;
                 }
                 let mut j = *end;
@@ -527,6 +605,10 @@ fn expand_abbrevs(text: &str, lang: Lang) -> Option<String> {
                 out.push_str(&v);
                 if !drop {
                     out.push('.');
+                }
+                // written without a space (ул.Ленина): the full word needs one
+                if chars.get(end).is_some_and(|c| c.is_alphabetic()) {
+                    out.push(' ');
                 }
                 i = end;
                 changed = true;
@@ -1793,11 +1875,89 @@ fn numeric_pass(text: &str, lang: Lang) -> Option<String> {
     changed.then_some(out)
 }
 
+/// Abbreviations written without a period, matched as whole tokens in the spelling given (da `fx`, et `nt`,
+/// vi `UBND`). A key that ends in a period is a title: it takes its period with it before a name (vi `TS. Lan`).
+fn bare_abbrev(lang: Lang, tok: &str) -> Option<&'static str> {
+    let table: &[(&str, &str)] = match lang {
+        Lang::Da => &[("fx", "for eksempel")],
+        Lang::Sv => &[("dr", "doktor"), ("jfr", "jämför")],
+        Lang::Cs | Lang::Sk => &[("cca", "cirka")],
+        Lang::Ro => &[("cca", "circa")],
+        Lang::Hu => &[("mrd", "milliárd")],
+        Lang::Et => &[
+            ("nt", "näiteks"), ("jne", "ja nii edasi"), ("sh", "sealhulgas"), ("nn", "niinimetatud"), ("vt", "vaata"),
+            ("vrd", "võrdle"), ("eKr", "enne Kristust"), ("pKr", "pärast Kristust"),
+        ],
+        Lang::Vi => &[
+            ("BS.", "bác sĩ"), ("GS.", "giáo sư"), ("PGS.", "phó giáo sư"), ("TS.", "tiến sĩ"), ("Ts.", "tiến sĩ"),
+            ("ThS.", "thạc sĩ"), ("TP.", "thành phố"), ("Tp.", "thành phố"), ("tp.", "thành phố"), ("TP", "thành phố"),
+            ("TCN", "trước Công nguyên"), ("ĐH", "đại học"), ("VN", "Việt Nam"), ("UBND", "Ủy ban Nhân dân"),
+            ("HĐND", "Hội đồng Nhân dân"), ("CHXHCN", "Cộng hòa Xã hội Chủ nghĩa"), ("TNHH", "trách nhiệm hữu hạn"),
+            ("KCN", "khu công nghiệp"), ("KTX", "ký túc xá"), ("THPT", "trung học phổ thông"), ("THCS", "trung học cơ sở"),
+            ("NXB", "nhà xuất bản"), ("NSND", "nghệ sĩ nhân dân"), ("NSƯT", "nghệ sĩ ưu tú"), ("TAND", "tòa án nhân dân"),
+            ("VKSND", "viện kiểm sát nhân dân"), ("BĐS", "bất động sản"), ("CSGT", "cảnh sát giao thông"),
+            ("CLB", "câu lạc bộ"), ("ĐTVN", "đội tuyển Việt Nam"),
+        ],
+        _ => return None,
+    };
+    table.iter().find(|(k, _)| *k == tok).map(|(_, v)| *v)
+}
+
+fn bare_pass(text: &str, lang: Lang) -> Option<String> {
+    if !matches!(lang, Lang::Da | Lang::Sv | Lang::Cs | Lang::Sk | Lang::Ro | Lang::Hu | Lang::Et | Lang::Vi) {
+        return None;
+    }
+    let joins = |c: char| c.is_alphanumeric() || matches!(c, '-' | '\'' | '’');
+    let chars: Vec<char> = text.chars().collect();
+    let n = chars.len();
+    let mut out = String::with_capacity(text.len() + 16);
+    let (mut i, mut changed) = (0usize, false);
+    while i < n {
+        let c = chars[i];
+        if c.is_alphabetic() && (i == 0 || !(joins(chars[i - 1]) || chars[i - 1] == '.')) {
+            let mut e = i;
+            while e < n && chars[e].is_alphabetic() {
+                e += 1;
+            }
+            let w: String = chars[i..e].iter().collect();
+            // a title with its period, before a space and a word
+            if chars.get(e) == Some(&'.') && chars.get(e + 1) == Some(&' ') && chars.get(e + 2).is_some_and(|c| c.is_alphabetic()) {
+                if let Some(v) = bare_abbrev(lang, &format!("{w}.")) {
+                    out.push_str(v);
+                    i = e + 1;
+                    changed = true;
+                    continue;
+                }
+            }
+            // a whole token: nothing joined to it, and a period after it does not lead into more letters (TP.HCM)
+            let free = match chars.get(e) {
+                None => true,
+                Some('.') => !chars.get(e + 1).is_some_and(|c| c.is_alphanumeric()),
+                Some(c) => !joins(*c),
+            };
+            if let Some(v) = bare_abbrev(lang, &w).filter(|_| free) {
+                out.push_str(v);
+                changed = true;
+            } else {
+                out.extend(&chars[i..e]);
+            }
+            i = e;
+            continue;
+        }
+        out.push(c);
+        i += 1;
+    }
+    changed.then_some(out)
+}
+
 /// The text pass: `None` when nothing changed.
 pub fn prenormalize(text: &str, lang: Lang) -> Option<String> {
     let mut cur: Option<String> = None;
     if abbrev_pass_lang(lang) {
         cur = expand_abbrevs(text, lang);
+    }
+    if let Some(t) = bare_pass(cur.as_deref().unwrap_or(text), lang) {
+        cur = Some(t);
     }
     if let Some(t) = roman_pass(cur.as_deref().unwrap_or(text), lang) {
         cur = Some(t);

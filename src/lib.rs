@@ -1392,6 +1392,7 @@ pub fn default_engine() -> &'static G2p {
 fn abbrev_key(lang: Lang, key: &str) -> Option<&'static str> {
     let extra = match (lang.base(), key) {
         (Lang::Fr, "av.j.-c" | "av.j.c") => Some("avant Jésus-Christ"),
+        (Lang::Fr, "apr.j.-c" | "apr.j.c") => Some("après Jésus-Christ"),
         (Lang::En, "a.m") => Some("#a m"),
         (Lang::En, "p.m") => Some("#p m"),
         (Lang::En, "u.s") => Some("#u s"),

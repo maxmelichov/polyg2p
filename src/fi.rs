@@ -2155,6 +2155,8 @@ fn unit(w: &str, one: bool) -> Option<&'static str> {
 fn abbrev(lw: &str, before_number: bool) -> Option<&'static str> {
     Some(match lw {
         "esim" => "esimerkiksi",
+        "eaa" => "ennen ajanlaskun alkua",
+        "tjs" => "tai jotain sellaista",
         "jne" => "ja niin edelleen",
         "ym" => "ynnä muuta",
         "yms" => "ynnä muuta sellaista",
