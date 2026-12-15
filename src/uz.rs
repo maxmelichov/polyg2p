@@ -5,6 +5,8 @@
 //! `ng` `ŋ` (`ŋɡ` before a vowel: `menga`), `x` `χ`, `q` `q`, `h` `h`, `j` `dʒ`, `y` `j`, `r` `r`, the tutuq belgisi (`ʼ`, as in `maʼno`) `ʔ`.
 //! espeak-ng's `uz` voice was not followed for the vowels: it writes `a` `æ`/`ɑ` by a harmony it applies
 //! unevenly, `o` `ɑ`, `i` `y` and leaves an `S` for sh in some words (`chiroyli` tSyɾˈɑjɫy).
+//! Text in the Cyrillic alphabet (still in wide use) is first transliterated to the Latin one by the official
+//! letter correspondence ([`cyrillic_to_latin`]).
 //! Stress is the last syllable (espeak places it there for most words; Uzbek stress is final, with
 //! the exceptions of some particles and loan words, which are not listed).
 
@@ -165,6 +167,20 @@ mod tests {
     }
 
     #[test]
+    fn cyrillic_reads_like_latin() {
+        use super::cyrillic_to_latin;
+        for (c, l) in [
+            ("Ўзбекистон", "Oʻzbekiston"), ("ғалаба", "gʻalaba"), ("қишлоқ", "qishloq"), ("шаҳар", "shahar"), ("ер", "yer"),
+            ("поезд", "poyezd"), ("келди", "keldi"), ("мавзуъ", "mavzuʼ"), ("ёш", "yosh"), ("юз", "yuz"), ("ЯНГИ", "YANGI"),
+            ("Садиківна", "Sadikivna"), ("європа", "yevropa"), ("ҷаҳон", "jahon"),
+        ] {
+            assert_eq!(cyrillic_to_latin(c), l, "{c}");
+        }
+        let g = crate::G2p::new(None);
+        assert_eq!(g.phonemize("Тошкент шаҳри", crate::Lang::Uz), g.phonemize("Toshkent shahri", crate::Lang::Uz));
+    }
+
+    #[test]
     fn numbers() {
         for (n, w) in [(0, "nol"), (10, "oʻn"), (21, "yigirma bir"), (100, "yuz"), (1000, "ming"), (2024, "ikki ming yigirma toʻrt")] {
             assert_eq!(cardinal(n).join(" "), w, "{n}");
@@ -176,6 +192,7 @@ mod tests {
 /// quotes and would split the word. Between two letters they become ʻ (a letter, so the word stays whole); at the
 /// edge of a word they stay quotes.
 pub fn prenormalize(text: &str) -> String {
+    let text = if text.chars().any(|c| matches!(c as u32, 0x0400..=0x04FF)) { cyrillic_to_latin(text) } else { text.to_string() };
     let cs: Vec<char> = text.chars().collect();
     cs.iter()
         .enumerate()
@@ -184,4 +201,39 @@ pub fn prenormalize(text: &str) -> String {
             if inside && matches!(c, '‘' | '`') { 'ʻ' } else { c }
         })
         .collect()
+}
+
+/// The Uzbek Cyrillic alphabet in the Latin one (the official correspondence of the 1995 alphabet): `ў` `oʻ`, `ғ` `gʻ`,
+/// `қ` `q`, `ҳ` `h`, `х` `x`, `ж` `j`, `й` `y`, `ч` `ch`, `ш` `sh`, `ц` `ts`, `ё` `yo`, `ю` `yu`, `я` `ya`, `ъ` the tutuq
+/// belgisi `ʼ`, `ь` dropped, `э` `e`, and `е` `ye` at the start of a word and after a vowel or a sign (`ер` `yer`,
+/// `поезд` `poyezd`), else `e` (`келди` `keldi`). An upper-case letter gives upper-case Latin letters.
+pub fn cyrillic_to_latin(text: &str) -> String {
+    let cs: Vec<char> = text.chars().collect();
+    let mut out = String::with_capacity(text.len() + 8);
+    for (i, &c) in cs.iter().enumerate() {
+        let lc = c.to_lowercase().next().unwrap_or(c);
+        let prev = if i > 0 { cs[i - 1].to_lowercase().next().unwrap_or(' ') } else { ' ' };
+        let lat: &str = match lc {
+            'а' => "a", 'б' => "b", 'в' => "v", 'г' => "g", 'д' => "d",
+            'е' => if !prev.is_alphabetic() || "аеёиоуўэюяъьіїєӣӯүұөә".contains(prev) { "ye" } else { "e" },
+            'ё' => "yo", 'ж' => "j", 'з' => "z", 'и' => "i", 'й' => "y", 'к' => "k", 'л' => "l", 'м' => "m", 'н' => "n",
+            'о' => "o", 'п' => "p", 'р' => "r", 'с' => "s", 'т' => "t", 'у' => "u", 'ф' => "f", 'х' => "x", 'ц' => "ts",
+            'ч' => "ch", 'ш' => "sh", 'щ' => "sh", 'ъ' => "ʼ", 'ы' => "i", 'ь' => "", 'э' => "e", 'ю' => "yu", 'я' => "ya",
+            'ў' => "oʻ", 'қ' => "q", 'ғ' => "gʻ", 'ҳ' => "h",
+            // letters of neighbouring Cyrillic alphabets that turn up in Uzbek text (names, Tajik and Kazakh
+            // spellings): the nearest Uzbek letter, so the word is not cut (Садиківна sadikivna)
+            'і' | 'ӣ' => "i", 'ї' => "yi", 'є' => "ye", 'ґ' => "g", 'ҷ' => "j", 'ӯ' | 'ү' | 'ұ' => "u", 'ө' => "oʻ",
+            'ә' => "a", 'ң' => "ng", 'ҡ' => "q", 'ҫ' => "s",
+            _ => {
+                out.push(c);
+                continue;
+            }
+        };
+        if c != lc {
+            out.extend(lat.chars().map(|x| x.to_uppercase().next().unwrap_or(x)));
+        } else {
+            out.push_str(lat);
+        }
+    }
+    out
 }

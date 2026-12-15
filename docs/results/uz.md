@@ -27,3 +27,13 @@ tSyɾˈɑjɫy), so its 39% is mostly notation. Vowels follow the Wiktionary broa
 * No vowel harmony or reduction (`a` is not lowered, `i` is not centralised).
 * Stress is always final; the exceptions (particles, some loans) are not listed.
 * Russian loans keep their spelling reading (`Rossiya`, which the gold writes with a Russian reduction).
+
+## Cyrillic script
+
+Text in the Uzbek Cyrillic alphabet is transliterated to the Latin one before it is read (`uz::cyrillic_to_latin`, the
+official letter correspondence; `е` is `ye` at the start of a word and after a vowel or a sign). Before 2026-12-15 it
+was dropped. Each of the 327 gold words of the 2026-12-15 audit, written in Cyrillic, now reads exactly as its Latin
+spelling (327/327; before: 324 empty outputs).
+Letters of the neighbouring Cyrillic alphabets that turn up in Uzbek text (`і ї є ґ ҷ ӣ ӯ ү ұ ө ә ң ҡ ҫ`, in names and in
+Tajik or Kazakh spellings) are read as the nearest Uzbek letter instead of being dropped inside the word
+(`Садиківна` `sadikivnˈa`, before `sadikvna`).
