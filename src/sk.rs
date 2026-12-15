@@ -11,7 +11,9 @@
 //! * `r l` between consonants (or consonant and word end) are syllabic, `ŕ ĺ` their long forms;
 //! * `ch` is `x`, `h` is written `h` as `cs.rs` writes it, `dz dž` are affricates;
 //! * voicing assimilation (`vták` -> `ftaːk`) and final devoicing; sonorants do not trigger voicing,
-//!   `v` takes the voicing of what follows but does not give it;
+//!   `v` takes the voicing of what follows but does not give it, and after a vowel it stays `v`
+//!   (`dievča` `ɟɪ̯evtʃa`);
+//! * `-cia` loans (`polícia`, `generácia`) and `ten tento teda vtedy jeden` keep `d t n l` hard;
 //! * `v` is written `v` except word-initially before a voiceless obstruent, where it is `f` (`vták`).
 //! A monosyllabic preposition and the following word form one stress unit (`join`).
 
@@ -103,9 +105,20 @@ fn covered(c: &[char], i: usize, stems: &[&str]) -> bool {
     false
 }
 
+/// Native words with hard `d t n` before `e`: the demonstratives `ten tento tej tejto teda vtedy` and the
+/// numeral `jeden jedenásť` (all hard in the Wiktionary pronunciations; `tenký`, `jedenie` stay soft).
+const HARD_WORDS: &[&str] = &["^tent", "^tej", "^ted", "^vted", "^jeden$", "^jedenás", "^jedenk"];
+
+/// Loan nouns in `-cia` (`-ácia -ícia -encia -kcia`, all cases): every `d t n l` of the word is hard (`polícia`,
+/// `lekcia`, `generácia`, `existencia`; 112 of 112 such words in the Wiktionary pronunciations).
+fn cia_loan(c: &[char]) -> bool {
+    let w: String = c.iter().collect();
+    ["cia", "cie", "cii", "ciu", "ciou", "cií", "ciám", "ciách", "ciami"].iter().any(|e| w.ends_with(e) && w.chars().count() > e.chars().count() + 1)
+}
+
 /// d t n l before a front vowel: soft in native words.
 fn soft_here(c: &[char], i: usize) -> bool {
-    matches!(c.get(i + 1), Some('i' | 'í' | 'e' | 'ä')) && !covered(c, i, HARD)
+    matches!(c.get(i + 1), Some('i' | 'í' | 'e' | 'ä')) && !covered(c, i, HARD) && !covered(c, i, HARD_WORDS) && !cia_loan(c)
 }
 
 pub fn word(w: &str) -> String {
@@ -307,7 +320,9 @@ fn assimilate(segs: &mut Vec<Seg>) {
                         segs[i].ph = v;
                     }
                 } else if nx != "v" {
-                    let v = voiceless_of(ph);
+                    // after a vowel v keeps its voicing before a voiceless obstruent (dievča ɟɪ̯evtʃa, ovca, najnovší:
+                    // 198 such words in the Wiktionary pronunciations write v, 14 u̯ and 6 f)
+                    let v = if ph == "v" && i > 0 && segs[i - 1].k == K::V { "" } else { voiceless_of(ph) };
                     if !v.is_empty() {
                         segs[i].ph = v;
                     }
@@ -543,7 +558,9 @@ mod tests {
             ("krv", "kˈr̩v"), ("vlk", "vˈl̩k"), ("auto", "ˈaʊto"), ("obchod", "ˈopxot"), ("kniha", "kɲˈiha"),
             ("slnko", "sˈl̩ŋko"), ("dedina", "ɟˈeɟina"), ("mesto", "mˈesto"), ("zvuk", "zvˈuk"), ("shoda", "zhˈoda"),
             ("teória", "tˈeoːria"), ("dcéra", "tsˈeːra"), ("ďakujem", "ɟˈakujem"), ("každý", "kˈaʒdiː"),
-            ("izmus", "ˈizmus"), ("dobrý deň", "dˈobriː ɟˈeɲ"),
+            ("izmus", "ˈizmus"), ("dobrý deň", "dˈobriː ɟˈeɲ"), ("dievča", "ɟˈɪ̯evtʃa"), ("ovca", "ˈovtsa"),
+            ("polícia", "pˈoliːtsia"), ("generácia", "ɡˈeneraːtsia"), ("teda", "tˈeda"), ("tento", "tˈento"),
+            ("vtedy", "ftˈedi"), ("jeden", "jˈeden"), ("tenký", "cˈeŋkiː"), ("jedenie", "jˈeɟeɲɪ̯e"), ("deti", "ɟˈeci"),
         ] {
             assert_eq!(p(w).replace('ʦ', "ts").replace('ʧ', "tʃ"), e.replace('ʦ', "ts"), "{w}");
         }

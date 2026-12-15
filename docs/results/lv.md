@@ -25,4 +25,8 @@ words with exactly one `e`: 82% on 587 words, 77% on the 48 held-out ones. This 
 the plan wanted reported as a target; it is not part of the G1 PER because the collapse merges the two.
 Native `o` is written `uo`, loan-shaped words keep `o`; this choice is not scored either.
 
+`j` between a consonant and a consonant or the end of the word is the consonant's palatalization
+(`rupjš` `rupʲʃ`, `skumjš` `skumʲʃ`), as in all six such gold words (2026-12-15: all gold words
+94.2% -> 94.5%, PER 1.17% -> 1.11%).
+
 Not done: tone, lexicon for `e`/`o` quality, secondary stress.

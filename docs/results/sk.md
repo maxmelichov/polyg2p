@@ -31,7 +31,13 @@ for `ɣ` before the next word's voiced `j`, `ʃ` for `ʂ`.
   after an accented vowel); `ô` = `u̯o`, `ä` = `æ`, `au eu ou` diphthongs;
 - syllabic `r l` (`vlk`, `krv`) and long `ŕ ĺ`; `ch` = `x`; `dz dž`;
 - voicing assimilation and final devoicing; `v` is `f` word-initially before a voiceless
-  obstruent (`vták`), otherwise `v`;
+  obstruent (`vták`), otherwise `v`, also after a vowel before a voiceless obstruent
+  (`dievča` `ɟɪ̯evtʃa`, `ovca`: the Wiktionary pronunciations write `v` in 198 such words, `u̯` in 14, `f` in 6);
+- `-cia` loans (`polícia`, `lekcia`, `generácia`, `existencia`; 112 of 112 hard in the gold) and the native
+  `ten tento tej tejto teda vtedy jeden jedenásť` keep `d t n l` hard;
 - a one-syllable preposition and its word form one stress unit; a few clitics are unstressed.
 
-Not done: loan-word palatalisation beyond the stem list, the rhythmic law, secondary stress.
+Not done: loan-word palatalisation beyond the stem list and the `-cia` ending, the rhythmic law, secondary stress.
+
+2026-12-15 (v after a vowel, `-cia`, demonstratives): all 15 894 gold words 92.3% -> 94.0% exact, PER 1.44% -> 1.19%
+(scored in-sample: the counts above come from the same list).

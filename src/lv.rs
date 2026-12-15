@@ -9,6 +9,7 @@
 //! * `ķ ģ ļ ņ` are the palatals `c ɟ ʎ ɲ`; `c č dz dž š ž` are `ts tʃ dz dʒ ʃ ʒ`; `h` is `x`;
 //! * a doubled consonant is long; `n` before `k g` is `ŋ`;
 //! * `v` before a consonant or at the end is the glide `w`; word-final `-šs -žs` is one sibilant;
+//! * `j` between a consonant and a consonant or the end palatalizes the consonant (`rupjš` `rupʲʃ`);
 //! * obstruent clusters assimilate in voicing (regressive).
 
 use crate::Out;
@@ -167,14 +168,26 @@ pub fn word(w: &str) -> String {
     if segs.len() >= 2 && segs[segs.len() - 1].ph == "s" && matches!(segs[segs.len() - 2].ph.as_str(), "ʃ" | "ʒ") {
         segs.pop();
     }
+    // j between a consonant and a consonant or the end is the consonant's palatalization: rupjš rupʲʃ,
+    // skumjš skumʲʃ (every such word in the Wiktionary pronunciations); the palatalized stop then takes the
+    // voicing of what follows like any other (klēpjdators klɛːbʲdators)
+    let mut j = 1;
+    while j < segs.len() {
+        if segs[j].ph == "j" && segs[j - 1].k != K::V && segs.get(j + 1).is_none_or(|s| s.k != K::V) {
+            segs[j - 1].ph.push('ʲ');
+            segs.remove(j);
+        } else {
+            j += 1;
+        }
+    }
     // regressive voicing assimilation in obstruent clusters
     for j in (0..segs.len().saturating_sub(1)).rev() {
         if segs[j].k == K::Obs && segs[j + 1].k == K::Obs {
             let nx = segs[j + 1].ph.clone();
-            let nxb = nx.trim_end_matches('ː');
+            let nxb = nx.trim_end_matches(['ː', 'ʲ']);
             let want_voiced = !voiceless_of(nxb).is_empty();
             let cur = segs[j].ph.clone();
-            let curb = cur.trim_end_matches('ː');
+            let curb = cur.trim_end_matches(['ː', 'ʲ']);
             let rep = if want_voiced { voiced_of(curb) } else { voiceless_of(curb) };
             if !rep.is_empty() {
                 let suffix = &cur[curb.len()..];
@@ -277,7 +290,8 @@ mod tests {
         for (w, e) in [
             ("māja", "mˈaːja"), ("ļoti", "ʎˈuoti"), ("ziema", "zˈiema"), ("jūra", "jˈuːra"),
             ("ģimene", "ɟˈimɛnɛ"), ("pulkstenis", "pˈulkstɛnis"), ("ceļš", "tsˈɛʎʃ"), ("cilvēks", "tsˈilvɛːks"),
-            ("un", "un"), ("dzeltens", "ʣˈɛltɛns"),
+            ("un", "un"), ("dzeltens", "ʣˈɛltɛns"), ("rupjš", "rˈupʲʃ"), ("skumjš", "skˈumʲʃ"), ("dobjš", "dˈuopʲʃ"),
+            ("kurpju", "kˈurpju"),
         ] {
             assert_eq!(p(w), e, "{w}");
         }
