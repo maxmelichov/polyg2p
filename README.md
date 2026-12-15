@@ -126,7 +126,7 @@ adds the optional CC BY-SA lexicons described under [Licensing](#licensing).
 | Estonian | `et` | rules; length and palatalisation not marked in the score | **97.9%** | | 24.1% |
 | Latvian | `lv` | rules; tone not marked | **94.2%** | | 73.9% |
 | Slovenian | `sl` | rules, optional accented-lexicon data pack and stress tagger | **95.9%** | | 88.9% |
-| Danish | `da` | lexicon + char transformer data pack (draft: word accuracy 73.6% vs 75% bar) | 73.6% | | n/a |
+| Danish | `da` | NST lexicon (CC0, in the wheel), lexicon compound splitting, letter rules for the rest ([docs/results/da.md](docs/results/da.md)) | **86.9%** ² | | 49.8% ² |
 | Hungarian | `hu` | rules | **99.8%** | | 95.2% |
 | Greek | `el` | rules | **99.3%** | | 81.0% |
 | Romanian | `ro` | rules | **98.0%** | | 97.8% |
@@ -175,6 +175,11 @@ adds the optional CC BY-SA lexicons described under [Licensing](#licensing).
 
 ¹ Built from Wiktionary, so scoring on Wiktionary is optimistic. On a
 held-out 10% split the Dutch lexicon adds 1.8 points and the Swedish one 3.0.
+
+² Danish: WikiPron `dan_latn_narrow`, a frequency-stratified sample of 1,000 words (250 from each rank band
+1-1k, 1k-5k, 5k-20k, >20k), weighted by frequency; stress, stød and length are not scored. Unweighted the
+figure is 71.7% (letter rules alone 48.0%). Most remaining differences are notation: the narrow Wiktionary
+transcriptions drop schwas into syllabic consonants and write r-vowels differently from the NST lexicon.
 
 Russian is an exact port of [Russian-G2P](https://github.com/maxmelichov/Russian-G2P),
 with RUAccent's context models distilled into one 1.5M-parameter model.
@@ -290,6 +295,7 @@ Raw text can go straight in:
 | `en.g2p` | trained on CMUdict | BSD-style | yes | unknown words are spelled out |
 | `en-large.g2p` | trained on CMUdict | BSD-style | no | `POLYG2P_EN_MODEL=large` uses it |
 | `ru_*.lex` | RUAccent dictionaries | Apache-2.0 | yes | stress falls back to suffix rules |
+| `da.lex` | NST pronunciation lexicon for Danish (Språkbanken, National Library of Norway), `tools/da_build_lex.py` | CC0 | yes | letter rules (no compound splitting) |
 | `ru-ctx.g2p` | distilled from RUAccent | Apache-2.0 | compiled in | |
 | `en_homograph.g2p` | trained on Wikipedia Homograph Data, Tatoeba, WordNet (see `LICENCE_NOTES.txt` beside it) | CC BY-SA text, CC BY, WordNet | no | English heteronyms (read, lead, wind, ...) keep their dictionary reading without it; `POLYG2P_EN_HOMOGRAPH=off` ignores the file |
 | `de.lex` | ipa-dict, Wiktionary | CC BY-SA | no | German uses rules |
@@ -316,7 +322,7 @@ that need packages declare them inline, so `uv run` installs them.
 
 ## Licensing
 
-The code is Apache-2.0. The bundled data is Apache-2.0 or BSD-compatible; the
+The code is Apache-2.0. The bundled data is Apache-2.0, BSD-compatible or public domain (CC0); the
 CMUdict notice is in `NOTICE`.
 
 The German, Italian, Ukrainian, Dutch, Swedish and Portuguese lexicons come

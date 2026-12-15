@@ -11,6 +11,11 @@ Data files and their sources
 data/en_func.tsv, data/en_merge.tsv, data/de_func.tsv, data/hetero_<lang>.tsv
     Short lists of function-word forms and of heteronyms with their readings, written by the polyg2p authors.
 
+da.lex (Danish lexicon)
+    Converted from the NST Pronunciation Lexicon for Danish (dan030224NST.pron), published by Språkbanken at
+    the National Library of Norway (https://www.nb.no/sprakbanken/en/resource-catalogue/oai-nb-no-sbr-26/),
+    licence "CC Zero (public domain)". SAMPA converted to IPA by tools/da_build_lex.py.
+
 en.lex (English lexicon) and en.g2p (English out-of-vocabulary model)
     Derived from the CMU Pronouncing Dictionary:
     Copyright (C) 1993-2015 Carnegie Mellon University. All rights reserved.

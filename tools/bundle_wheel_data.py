@@ -30,6 +30,7 @@ ALLOW = {
     "ru_train.lex": "RUAccent dictionaries (Apache-2.0)",
     "ru_yo.lex": "RUAccent dictionaries (Apache-2.0)",
     "ru_yo_homographs.lex": "RUAccent dictionaries (Apache-2.0)",
+    "da.lex": "NST Danish pronunciation lexicon (CC0), tools/da_build_lex.py",
 }
 
 

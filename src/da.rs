@@ -2,9 +2,12 @@
 //!
 //! Danish spelling hides most of the sound (stød, soft `d`, reduced vowels, silent letters), so the module is
 //! built around a pronunciation lexicon. Lookup order for a word:
-//! 1. `da.lex` from the optional data pack (word -> IPA with stress and the stød mark `ˀ`);
-//! 2. the char-level transformer `da.g2p` of the data pack (`tools/train_g2p.py`), greedy decoding;
-//! 3. without a pack: plain letter rules (stress on the first vowel, no stød, no soft `d`).
+//! 1. `da.lex` (shipped in the wheel): the NST Danish pronunciation lexicon (Språkbanken, CC0), converted by
+//!    `tools/da_build_lex.py` (word -> IPA with stress and the stød mark `ˀ`);
+//! 2. a listed word + genitive `s`, or + a definite / plural ending (virusset);
+//! 3. the optional char-level transformer `da.g2p` (`tools/train_g2p.py`), when a data directory has one;
+//! 4. a split into listed words (`split_compound`);
+//! 5. letter rules (`letters`): stress, schwa, r-vocalisation, soft d and g, silent letters, predictable stød.
 //!
 //! Notation sources: Wikipedia "Danish phonology" (CC BY-SA, read 2026-11-28). Stød is `ˀ` placed after the vowel
 //! (or sonorant) that carries it, length `ː` on vowels, the strong-stress mark `ˈ` right before the vowel.
@@ -45,59 +48,585 @@ fn lookup(w: &str) -> Option<String> {
 }
 
 /// Join head and tail of a compound: the head keeps the primary stress, the tail's primary becomes secondary.
-#[allow(dead_code)]
 fn compound(head: &str, link: &str, tail: &str) -> String {
     format!("{head}{link}{}", tail.replace('ˈ', "ˌ"))
 }
 
-#[allow(dead_code)]
-fn split_compound(w: &str) -> Option<String> {
-    let c: Vec<char> = w.chars().collect();
-    let n = c.len();
-    if n < 8 {
+/// A word missing from the lexicon read as two lexicon words (NST lists most compounds' parts): the longest head
+/// that leaves a known tail, with an optional linking `s` or `e` (arbejds+dag, børne+have). Parts are at least
+/// three letters, so short function words do not split a word (ind+tag, af+tale stay whole unless both are listed).
+fn split_compound(w: &[char], depth: u8) -> Option<String> {
+    let n = w.len();
+    if n < 6 || depth > 2 {
         return None;
     }
-    // longest tail first (so the head is the shortest word that still leaves a known tail)
-    for i in 4..n.saturating_sub(3) {
-        let (a, rest): (String, String) = (c[..i].iter().collect(), c[i..].iter().collect());
+    for i in (3..=n - 3).rev() {
+        let head: String = w[..i].iter().collect();
+        let Some(ph) = lookup(&head) else { continue };
         for (link, lp) in [("", ""), ("s", "s"), ("e", "ə")] {
-            let b: String = if link.is_empty() { rest.clone() } else if rest.starts_with(link) { rest[link.len()..].to_string() } else { continue };
-            if b.chars().count() < 4 {
+            let rest = &w[i..];
+            let ll = link.chars().count();
+            if !link.is_empty() && !rest.iter().take(ll).copied().eq(link.chars()) {
                 continue;
             }
-            if let (Some(pa), Some(pb)) = (lookup(&a), lookup(&b).or_else(|| split_compound(&b))) {
-                return Some(compound(&pa, lp, &pb));
+            let tail = &rest[ll..];
+            if tail.len() < 3 {
+                continue;
+            }
+            let ts: String = tail.iter().collect();
+            if let Some(pt) = lookup(&ts).or_else(|| split_compound(tail, depth + 1)) {
+                return Some(compound(&ph, lp, &pt));
             }
         }
     }
     None
 }
 
-fn letters(c: &[char]) -> String {
-    let mut out = String::new();
-    let mut stressed = false;
-    for (i, &ch) in c.iter().enumerate() {
-        let v = match ch {
-            'a' => "a", 'e' => "e", 'i' => "i", 'o' => "o", 'u' => "u", 'y' => "y", 'æ' => "ɛ", 'ø' => "ø", 'å' => "ɔ",
-            'b' => "b", 'c' => "k", 'd' => "d", 'f' => "f", 'g' => "ɡ", 'h' => "h", 'j' => "j", 'k' => "k", 'l' => "l",
-            'm' => "m", 'n' => "n", 'p' => "p", 'q' => "k", 'r' => "ʁ", 's' => "s", 't' => "t", 'v' => "v", 'w' => "v",
-            'x' => "ks", 'z' => "s", _ => "",
-        };
-        let vowel = matches!(ch, 'a' | 'e' | 'i' | 'o' | 'u' | 'y' | 'æ' | 'ø' | 'å');
-        if vowel && !stressed {
-            out.push('ˈ');
-            stressed = true;
+/// Definite / plural endings after a listed stem, the stem's final consonant possibly doubled (virus-set).
+fn inflected(c: &[char]) -> Option<String> {
+    const ENDS: [(&str, &str); 7] = [("erne", "ɐnə"), ("ene", "ənə"), ("ens", "əns"), ("ets", "əðs"), ("et", "əð"), ("en", "ən"), ("er", "ɐ")];
+    let w: String = c.iter().collect();
+    for (end, ph) in ENDS {
+        let Some(stem) = w.strip_suffix(end) else { continue };
+        let sc: Vec<char> = stem.chars().collect();
+        if sc.len() < 3 {
+            continue;
         }
-        let _ = i;
-        out.push_str(v);
+        let mut cands = vec![stem.to_string()];
+        if sc.len() >= 4 && sc[sc.len() - 1] == sc[sc.len() - 2] && !is_v(sc[sc.len() - 1]) {
+            cands.push(sc[..sc.len() - 1].iter().collect());
+        }
+        for st in cands {
+            if let Some(p) = lookup(&st) {
+                return Some(format!("{p}{ph}"));
+            }
+        }
+    }
+    None
+}
+
+fn is_v(c: char) -> bool {
+    matches!(c, 'a' | 'e' | 'i' | 'o' | 'u' | 'y' | 'æ' | 'ø' | 'å')
+}
+
+fn is_son(c: char) -> bool {
+    matches!(c, 'l' | 'm' | 'n')
+}
+
+/// Letters folded to the Danish alphabet: old `aa` is å, accented loan letters drop the accent.
+fn plain_letters(c: &[char]) -> Vec<char> {
+    let mut out = Vec::with_capacity(c.len());
+    let mut i = 0;
+    while i < c.len() {
+        let ch = match c[i] {
+            'á' | 'à' | 'â' | 'ã' => 'a',
+            'é' | 'è' | 'ê' | 'ë' => 'e',
+            'í' | 'ì' | 'î' | 'ï' => 'i',
+            'ó' | 'ò' | 'ô' | 'õ' => 'o',
+            'ú' | 'ù' | 'û' => 'u',
+            'ü' => 'y',
+            'ä' => 'æ',
+            'ö' => 'ø',
+            'ç' => 's',
+            'ñ' => 'n',
+            x => x,
+        };
+        if ch == 'a' && c.get(i + 1) == Some(&'a') {
+            out.push('å');
+            i += 2;
+            continue;
+        }
+        if ch.is_alphabetic() {
+            out.push(ch);
+        }
+        i += 1;
     }
     out
+}
+
+/// Stressed loan endings: (ending, offset of the stressed vowel in it, long vowel with stød). Matched before an
+/// inflection (`INFL`), so studerede, nationen, universiteter, direktører, soldaterne are found too.
+const LOAN: &[(&str, usize, bool)] = &[
+    ("tion", 2, true),
+    ("sion", 2, true),
+    ("eri", 2, true),
+    ("isme", 0, false),
+    ("itet", 2, true),
+    ("ering", 0, false),
+    ("erende", 0, true),
+    ("ere", 0, true),
+    ("ør", 0, false),
+    ("øse", 0, true),
+    ("ik", 0, false),
+    ("at", 0, true),
+    ("ur", 0, false),
+    ("al", 0, true),
+    ("ent", 0, false),
+    ("ant", 0, false),
+    ("ist", 0, false),
+];
+const INFL: &[&str] = &["", "e", "en", "er", "erne", "et", "ne", "s", "ens", "ers", "es", "ets", "de", "des"];
+
+/// Index of the vowel letter that carries the primary stress, and whether a loan ending put it there with a long
+/// vowel and stød (studere -ˈeːˀɐ, soldat -ˈaːˀd, nation -ˈoːˀn). Danish stresses the first syllable, except after
+/// the unstressed prefixes be-, ge-, for- (betale, fortalte) and on the stressed loan endings.
+fn stress_at(c: &[char], nuc: &[usize]) -> (usize, bool) {
+    let n = c.len();
+    let w: String = c.iter().collect();
+    if nuc.len() >= 2 {
+        for &(suf, off, long) in LOAN {
+            for infl in INFL {
+                let full = format!("{suf}{infl}");
+                if !w.ends_with(&full) {
+                    continue;
+                }
+                let start = n - full.chars().count();
+                // a vowel before the ending, and the -ere family only on words of three syllables or more
+                if !c[..start].iter().any(|&x| is_v(x)) || suf.starts_with("er") && nuc.len() < 3 || start == 0 {
+                    continue;
+                }
+                if suf.starts_with("er") && is_v(c[start - 1]) {
+                    continue;
+                }
+                return (start + off, long);
+            }
+        }
+        // -ie after a consonant stresses the vowel before it (historie, familie, linien)
+        for infl in ["", "n", "r", "rne", "s", "ns", "rnes"] {
+            let full = format!("ie{infl}");
+            if nuc.len() >= 3 && w.ends_with(&full) {
+                let at_i = n - full.chars().count();
+                if at_i > 0 && !is_v(c[at_i - 1]) {
+                    if let Some(&v) = nuc.iter().rev().find(|&&v| v < at_i) {
+                        return (v, false);
+                    }
+                }
+            }
+        }
+        let pre = |p: &str| w.starts_with(p) && c.get(p.chars().count()).is_some_and(|&x| !is_v(x)) && n >= 6;
+        if pre("be") || pre("ge") || pre("for") {
+            return (nuc[1], false);
+        }
+    }
+    (nuc[0], false)
+}
+
+/// Letter rules for a word outside the lexicon. Notation as the lexicon (`ˈ` before the vowel, `ː`, stød `ˀ`):
+/// unstressed e is ə; postvocalic r is ɐ̯ (ɐ in unstressed -er, absorbed into ɑː ɒː after a, å); d is soft (ð) after
+/// a vowel and silent in -nd -ld -rd -dt -ds; postvocalic g is silent or a glide (-ig, -lig, dag, jeg ɑj, bog ɔw);
+/// v after a vowel before a consonant is w; p t k are unaspirated b d ɡ outside the stressed onset; hv- hj- lose
+/// the h; sj, ch, -tion give ɕ. Stød is written only where it is predictable: a long stressed vowel in a one-syllable
+/// word ending in a consonant (hus, dag), a short one before sonorant + consonant (land, folk, ung).
+fn letters(c0: &[char]) -> String {
+    let c = plain_letters(c0);
+    let n = c.len();
+    let nuc: Vec<usize> = (0..n).filter(|&i| is_v(c[i])).collect();
+    if nuc.is_empty() {
+        return c.iter().map(|&ch| cons_plain(ch)).collect();
+    }
+    let (st, loan_long) = stress_at(&c, &nuc);
+    let mono = nuc.len() == 1;
+    let at = |k: usize| c.get(k).copied();
+    let next_v = |k: usize| (k..n).find(|&j| is_v(c[j]));
+    // p t k d at k sit in the onset of the stressed syllable (the legal onset at the end of the consonant run
+    // before the stressed vowel; a run at the start of the word is all onset)
+    let stressed_onset = |k: usize| {
+        if next_v(k) != Some(st) {
+            return false;
+        }
+        let Some(pv) = (0..st).rev().find(|&j| is_v(c[j])) else { return true };
+        k >= st - onset_len(&c[pv + 1..st])
+    };
+    let mut ph: Vec<String> = Vec::new();
+    let mut stress_pos: Option<usize> = None;
+    let mut stod: Option<usize> = None;
+    let mut i = 0;
+    while i < n {
+        let ch = c[i];
+        let prev = if i > 0 { Some(c[i - 1]) } else { None };
+        if is_v(ch) {
+            let stressed = i == st;
+            // the prefix af- (afgang, aftale) is ɑw
+            if i == 0 && ch == 'a' && at(1) == Some('f') && at(2).is_some_and(|x| !is_v(x) && x != 'f') && n >= 5 {
+                if stressed {
+                    stress_pos = Some(ph.len());
+                }
+                ph.push("ɑw".into());
+                i += 2;
+                continue;
+            }
+            if stressed {
+                stress_pos = Some(ph.len());
+            }
+            // consonant letters up to the next vowel
+            let mut k = i + 1;
+            while k < n && !is_v(c[k]) {
+                k += 1;
+            }
+            let ncons = k - i - 1;
+            let rest: String = c[i + 1..].iter().collect();
+            let word_end_cons = k == n && ncons > 0;
+
+            // r after the vowel, not before a vowel: vocalised
+            if at(i + 1) == Some('r') && at(i + 2).is_none_or(|x| !is_v(x)) {
+                let (v, absorb) = if stressed && loan_long {
+                    (match ch {
+                        'a' => "ɑː",
+                        'å' => "ɒː",
+                        'o' => "oɐ̯",
+                        'u' => "uɐ̯",
+                        'ø' => "øɐ̯",
+                        _ => "eɐ̯",
+                    }, true)
+                } else if stressed {
+                    match ch {
+                        'a' => ("ɑː", true),
+                        'å' => ("ɒː", true),
+                        'e' | 'æ' => ("ɛɐ̯", true),
+                        'ø' => ("œɐ̯", true),
+                        'o' => ("oɐ̯", true),
+                        'i' => ("iɐ̯", true),
+                        'y' => ("yɐ̯", true),
+                        _ => ("uɐ̯", true),
+                    }
+                } else {
+                    match ch {
+                        'e' => ("ɐ", true),
+                        'a' => ("ɑ", true),
+                        'o' | 'å' => ("ɒ", true),
+                        'æ' => ("ɛɐ̯", true),
+                        'ø' => ("œɐ̯", true),
+                        'i' => ("iɐ̯", true),
+                        'y' => ("yɐ̯", true),
+                        _ => ("uɐ̯", true),
+                    }
+                };
+                ph.push(v.to_string());
+                // bord, dør, dyr, år, går: stød on the r-vowel of a one-syllable word ending in r or rd
+                if stressed && (loan_long || mono && (at(i + 2).is_none() || at(i + 2) == Some('d') && at(i + 3).is_none())) {
+                    stod = Some(ph.len() - 1);
+                }
+                i += if absorb { 2 } else { 1 };
+                continue;
+            }
+            // stressed vowel + r + e: the r and the unstressed e merge into ɐ after a long vowel (lære lɛːɐ, lærer,
+            // studerede -ˈeːˀɐðə); -ering keeps the r-vowel before -ing (-ˈeɐ̯ˀeŋ)
+            if stressed && at(i + 1) == Some('r') && at(i + 2) == Some('e') {
+                ph.push(long_v(ch).to_string());
+                if loan_long {
+                    stod = Some(ph.len() - 1);
+                }
+                ph.push("ɐ".to_string());
+                i += 3;
+                if at(i) == Some('r') && at(i + 1).is_none_or(|x| !is_v(x)) {
+                    i += 1;
+                }
+                continue;
+            }
+            if stressed && at(i + 1) == Some('r') && rest.starts_with("ring") {
+                ph.push(format!("{}ɐ̯ˀ", short_v(ch).replace('ɛ', "e")));
+                i += 2;
+                continue;
+            }
+            // vowel + g / v glides
+            let g_glide = at(i + 1) == Some('g') && at(i + 2).is_none_or(|x| !is_v(x) && x != 'g');
+            if g_glide && matches!(ch, 'e' | 'ø' | 'a' | 'o' | 'å') && !(ch == 'a' && at(i + 2).is_some_and(|x| x == 't' || x == 's')) {
+                let v = match ch {
+                    'e' if stressed => "ɑj",
+                    'e' => "əj",
+                    'ø' => "ʌj",
+                    'a' => "aː",
+                    _ => "ɔw",
+                };
+                ph.push(v.to_string());
+                if stressed && mono && (at(i + 2).is_none() || ch == 'e') {
+                    stod = Some(ph.len() - 1);
+                }
+                i += 2;
+                continue;
+            }
+            if matches!(ch, 'e' | 'a') && at(i + 1) == Some('j') && stressed {
+                ph.push("ɑj".to_string());
+                i += 2;
+                continue;
+            }
+            if ch == 'ø' && at(i + 1) == Some('j') {
+                ph.push("ʌj".to_string());
+                i += 2;
+                continue;
+            }
+            if !stressed {
+                let last_v = !c[i + 1..].iter().any(|&x| is_v(x));
+                let v = match ch {
+                    // -re after a consonant: andre, affodre -ʁɐ
+                    'e' if prev_l(&c, i) == Some('r') && i + 1 == n && i >= 2 && !is_v(c[i - 2]) => "ɐ".to_string(),
+                    'e' => "ə".to_string(),
+                    // -ie, -ien, -ier after a consonant: historie -ʁjə, familie
+                    'i' if at(i + 1) == Some('e') && i > 0 && !is_v(c[i - 1]) && c[i + 2..].iter().all(|&x| !is_v(x)) => "j".to_string(),
+                    x => short_quality(x, &rest_of(&c, i)),
+                };
+                let _ = last_v;
+                ph.push(v);
+                i += 1;
+                continue;
+            }
+            // stressed: long before one consonant + vowel, at the end, before a silent g + e (kage, sige),
+            // before final s in one syllable (hus, lys)
+            let single = ncons == 1 && k < n && !matches!(c[i + 1], 'x' | 'j');
+            let silent_g = at(i + 1) == Some('g') && (at(i + 2) == Some('e') || at(i + 2).is_none() && matches!(ch, 'i' | 'u' | 'y'));
+            let long = single || ncons == 0 && k == n || silent_g || mono && rest == "s" && matches!(ch, 'u' | 'y' | 'i' | 'ø' | 'æ' | 'o');
+            let loan_final = loan_long && ncons <= 1;
+            let long = long || loan_final;
+            let v = if long {
+                long_v(ch).to_string()
+            } else {
+                let two = |s: &str| rest.starts_with(s);
+                match ch {
+                    'i' if ["kk", "ck", "sk", "st", "sp", "dt", "nd", "nn", "gt", "ft"].iter().any(|s| two(s)) => "e".into(),
+                    'o' => "ʌ".into(),
+                    x => short_quality(x, &rest),
+                }
+            };
+            ph.push(v);
+            if loan_final || mono && word_end_cons && long {
+                stod = Some(ph.len() - 1);
+            } else if mono && !long && ncons >= 2 && is_son(c[i + 1]) && c[i + 2] != c[i + 1] && !(c[i + 1] == 'l' && c[i + 2] == 'd' && ch == 'u') {
+                // the stød goes on the sonorant: mark it after that consonant's phone below
+                stod = Some(usize::MAX);
+            }
+            i += 1;
+            continue;
+        }
+        // consonants; a doubled letter is one sound
+        if prev == Some(ch) {
+            i += 1;
+            continue;
+        }
+        let after_v = prev.is_some_and(is_v);
+        let nx = at(i + 1);
+        let fin = nx.is_none();
+        let before_cons = nx.is_some_and(|x| !is_v(x));
+        let strong = |k: usize| k == 0 || stressed_onset(k);
+        let out: &str = match ch {
+            'h' if i == 0 && matches!(nx, Some('v') | Some('j')) => "",
+            'h' => "h",
+            's' if matches!(nx, Some('j')) => {
+                i += 1;
+                "ɕ"
+            }
+            's' if nx == Some('c') && at(i + 2) == Some('h') => {
+                i += 2;
+                "ɕ"
+            }
+            'c' if nx == Some('h') => {
+                i += 1;
+                "ɕ"
+            }
+            't' | 's' if nx == Some('i') && at(i + 2) == Some('o') && at(i + 3) == Some('n') && i > 0 => {
+                ph.push("ɕ".into());
+                if st == i + 2 {
+                    stress_pos = Some(ph.len());
+                }
+                ph.push(if i + 4 == n { "oːˀn" } else { "oːn" }.into());
+                i += 4;
+                continue;
+            }
+            'c' if nx.is_some_and(|x| matches!(x, 'e' | 'i' | 'y' | 'æ' | 'ø')) => "s",
+            'c' if nx == Some('k') => "",
+            'p' | 't' | 'k' | 'c' | 'q' => {
+                if ch == 't' && prev == Some('d') {
+                    // -dt: one stop
+                    if strong(i) { "t" } else { "d" }
+                } else if ch == 't' && fin && prev == Some('e') && i >= 2 && st != i - 1 {
+                    "ð"
+                } else if prev == Some('s') || !strong(i) {
+                    match ch {
+                        'p' => "b",
+                        't' => "d",
+                        _ => "ɡ",
+                    }
+                } else {
+                    match ch {
+                        'p' => "p",
+                        't' => "t",
+                        _ => "k",
+                    }
+                }
+            }
+            'd' => {
+                let son_before = prev.is_some_and(|p| matches!(p, 'n' | 'l' | 'r'));
+                if nx == Some('t') || nx == Some('s') && (after_v || son_before) && i > 0 {
+                    ""
+                } else if son_before && (fin || before_cons && nx != Some('r') || nx == Some('e')) && !stressed_onset(i) {
+                    ""
+                } else if after_v && !stressed_onset(i) {
+                    "ð"
+                } else {
+                    "d"
+                }
+            }
+            'g' => {
+                if prev == Some('n') {
+                    ""
+                } else if i == 0 || !after_v && prev != Some('g') {
+                    "ɡ"
+                } else if stressed_onset(i) {
+                    "ɡ"
+                } else if nx == Some('e')
+                    || fin && prev.is_some_and(|p| matches!(p, 'i' | 'u' | 'y'))
+                    || prev == Some('i') && nx == Some('t') && i + 2 == n
+                    || prev == Some('u') && nx == Some('l')
+                {
+                    // soft g: lige, sige, -ig, syg, -igt, fugl
+                    ""
+                } else {
+                    "ɡ"
+                }
+            }
+            'n' if nx == Some('g') => "ŋ",
+            'n' if nx == Some('k') => "ŋ",
+            'v' if after_v && (fin || before_cons) => "w",
+            'v' if prev == Some('l') && fin => "",
+            'r' if after_v && c[i + 1..].starts_with(&['i', 'n', 'g']) && i + 1 != st => "ɐ̯",
+            'r' => {
+                if nx.is_some_and(is_v) || i == 0 || !after_v {
+                    "ʁ"
+                } else {
+                    "ɐ̯"
+                }
+            }
+            'x' if i == 0 => "s",
+            'x' => "ɡs",
+            'w' if after_v && (fin || before_cons) => "w",
+            x => cons_plain(x),
+        };
+        if !out.is_empty() {
+            ph.push(out.to_string());
+            if stod == Some(usize::MAX) && is_son(ch) {
+                stod = Some(ph.len() - 1);
+            }
+        }
+        i += 1;
+    }
+    let mut s = String::new();
+    for (k, p) in ph.iter().enumerate() {
+        if Some(k) == stress_pos {
+            s.push('ˈ');
+        }
+        s.push_str(p);
+        if Some(k) == stod {
+            s.push('ˀ');
+        }
+    }
+    if stress_pos.is_none() {
+        s.insert(0, 'ˈ');
+    }
+    s
+}
+
+/// Consonants at the end of `run` that open the next syllable: one consonant, or a cluster Danish starts words
+/// with (stop or f + r/l/j/v, s + stop (+ r/l/j), sj, sn, sm, sl, sv).
+fn onset_len(run: &[char]) -> usize {
+    let n = run.len();
+    if n == 0 {
+        return 0;
+    }
+    let ok2 = |a: char, b: char| {
+        matches!(a, 'p' | 't' | 'k' | 'b' | 'd' | 'g' | 'f') && matches!(b, 'r' | 'l' | 'j' | 'v')
+            || a == 's' && matches!(b, 'p' | 't' | 'k' | 'j' | 'n' | 'm' | 'l' | 'v')
+    };
+    if n >= 3 && run[n - 3] == 's' && matches!(run[n - 2], 'p' | 't' | 'k') && matches!(run[n - 1], 'r' | 'l' | 'j') {
+        return 3;
+    }
+    if n >= 2 && run[n - 2] != run[n - 1] && ok2(run[n - 2], run[n - 1]) {
+        return 2;
+    }
+    1
+}
+
+fn prev_l(c: &[char], i: usize) -> Option<char> {
+    if i > 0 { Some(c[i - 1]) } else { None }
+}
+
+fn rest_of(c: &[char], i: usize) -> String {
+    c[i + 1..].iter().collect()
+}
+
+/// A short vowel's quality from what follows: i is e and u is ɔ before ng / nk (ting, ung, -ing); u is ɔ before
+/// kk, gg, kt, ks, ft, mp (lukke, luft, stump); a is ɑ before a labial or velar (tak, lappe, mange, hav) and a is
+/// a otherwise (kat, land); y is ø before kk, gg, nd, ng, nk (stykke, tynd, yngre); ø is œ before a nasal (søn,
+/// dømme).
+fn short_quality(ch: char, rest: &str) -> String {
+    let two = |s: &str| rest.starts_with(s);
+    match ch {
+        'i' if two("ng") || two("nk") => "e".into(),
+        'u' if ["ng", "nk", "kk", "gg", "kt", "ks", "ft", "mp", "mm"].iter().any(|s| two(s)) => "ɔ".into(),
+        'y' if ["kk", "gg", "nd", "ng", "nk"].iter().any(|s| two(s)) => "ø".into(),
+        'ø' if rest.starts_with(['m', 'n']) => "œ".into(),
+        'a' if rest.starts_with(['p', 'b', 'f', 'v', 'm', 'k', 'g', 'w']) || two("ng") || two("nk") => "ɑ".into(),
+        x => short_v(x).into(),
+    }
+}
+
+fn long_v(c: char) -> &'static str {
+    match c {
+        'a' => "aː",
+        'e' => "eː",
+        'i' => "iː",
+        'o' => "oː",
+        'u' => "uː",
+        'y' => "yː",
+        'æ' => "ɛː",
+        'ø' => "øː",
+        _ => "ɔː",
+    }
+}
+
+fn short_v(c: char) -> &'static str {
+    match c {
+        'a' => "a",
+        'e' => "ɛ",
+        'i' => "i",
+        'o' => "o",
+        'u' => "u",
+        'y' => "y",
+        'æ' => "ɛ",
+        'ø' => "ø",
+        _ => "ɔ",
+    }
+}
+
+fn cons_plain(c: char) -> &'static str {
+    match c {
+        'b' => "b",
+        'c' => "k",
+        'd' => "d",
+        'f' => "f",
+        'g' => "ɡ",
+        'h' => "h",
+        'j' => "j",
+        'k' => "k",
+        'l' => "l",
+        'm' => "m",
+        'n' => "n",
+        'p' => "p",
+        'q' => "k",
+        'r' => "ʁ",
+        's' => "s",
+        't' => "t",
+        'v' => "v",
+        'w' => "v",
+        'x' => "ks",
+        'z' => "s",
+        _ => "",
+    }
 }
 
 pub fn word(w: &str) -> String {
     let lw = w.to_lowercase();
     if lw.contains('-') {
-        return lw.split('-').filter(|p| !p.is_empty()).map(word).filter(|p| !p.is_empty()).collect::<Vec<_>>().join("");
+        let parts: Vec<String> = lw.split('-').filter(|p| !p.is_empty()).map(word).filter(|p| !p.is_empty()).collect();
+        return parts.iter().enumerate().map(|(k, p)| if k == 0 { p.clone() } else { p.replace('ˈ', "ˌ") }).collect();
     }
     let c: Vec<char> = lw.chars().filter(|c| c.is_alphabetic()).collect();
     if c.is_empty() {
@@ -107,12 +636,26 @@ pub fn word(w: &str) -> String {
     if let Some(p) = lookup(&plain) {
         return p;
     }
+    // genitive / plural -s on a listed word (Danmarks, bilens)
+    if c.len() > 3 && c[c.len() - 1] == 's' {
+        let stem: String = c[..c.len() - 1].iter().collect();
+        if let Some(p) = lookup(&stem) {
+            return format!("{p}s");
+        }
+    }
+    // an inflected form of a listed word (virusset, campussen, laptoppene): the stem's reading + the ending
+    if let Some(p) = inflected(&c) {
+        return p;
+    }
     let r = res();
     if let Some(m) = &r.model {
         let p = m.predict(&plain);
         if !p.is_empty() {
             return p;
         }
+    }
+    if let Some(p) = split_compound(&c, 0) {
+        return p;
     }
     letters(&c)
 }
@@ -202,9 +745,43 @@ mod tests {
     }
 
     #[test]
-    fn plain_rules_without_pack() {
-        assert_eq!(p("kat"), "kˈat");
-        assert_eq!(p("sol"), "sˈol");
+    fn letter_rules_without_pack() {
+        // stress, unaspirated final stop, long vowel + stød in a closed monosyllable
+        assert_eq!(p("kat"), "kˈad");
+        assert_eq!(p("hus"), "hˈuːˀs");
+        // silent d in -nd with stød on the sonorant; hv- and hj- lose the h; soft d
+        assert_eq!(p("land"), "lˈanˀ");
+        assert_eq!(p("hvid"), "vˈið");
+        assert_eq!(p("hjemme"), "jˈɛmə");
+        assert_eq!(p("gade"), "ɡˈaːðə");
+        // r-vocalisation: unstressed -er is ɐ, the r-vowel after a stressed vowel ɐ̯, -re after a long vowel ɐ
+        assert_eq!(p("spiser"), "sbˈiːsɐ");
+        assert_eq!(p("bord"), "bˈoɐ̯ˀ");
+        assert_eq!(p("lære"), "lˈɛːɐ");
+        // soft g: -lig, -ig, sige; glides in dag, jeg, bog
+        assert_eq!(p("venlig"), "vˈɛnli");
+        assert_eq!(p("sige"), "sˈiːə");
+        assert_eq!(p("dag"), "dˈaːˀ");
+        assert_eq!(p("bog"), "bˈɔwˀ");
+        // -else, sj, stressed loan endings, unstressed prefixes
+        assert_eq!(p("følelse"), "fˈøːləlsə");
+        assert_eq!(p("sjov"), "ɕˈʌw");
+        assert_eq!(p("nation"), "naɕˈoːˀn");
+        assert_eq!(p("studere"), "sdudˈeːˀɐ");
+        assert_eq!(p("betale"), "bətˈaːˀlə");
+        // short vowel qualities before clusters
+        assert_eq!(p("fisk"), "fˈesɡ");
+        assert_eq!(p("ting"), "tˈeŋˀ");
+        assert_eq!(p("lukke"), "lˈɔɡə");
+    }
+
+    #[test]
+    fn letters_never_empty_or_raw() {
+        for w in ["x", "rrr", "aa", "æøå", "hvad", "skt", "tjener", "chef", "cykel", "quiz", "zoo", "wc", "øjeblikkeligt"] {
+            let out = p(w);
+            assert!(!out.is_empty(), "{w}");
+            assert!(!out.contains(|c: char| c.is_ascii_uppercase()), "{w}: {out}");
+        }
     }
 
     #[test]

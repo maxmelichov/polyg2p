@@ -120,7 +120,7 @@ pub fn abbrev(lang: Lang, key: &str) -> Option<&'static str> {
             ("t.o.m", "til og med"), ("f.o.m", "fra og med"), ("inkl", "inklusive"), ("ekskl", "eksklusive"), ("ang", "angående"),
             ("vedr", "vedrørende"), ("iht", "i henhold til"), ("ifm", "i forbindelse med"), ("ift", "i forhold til"),
             ("sml", "sammenlign"), ("tlf", "telefon"), ("adr", "adresse"), ("mdr", "måneder"),
-            ("t.v", "til venstre"), ("t.h", "til højre"),
+            ("t.v", "til venstre"), ("t.h", "til højre"), ("kr", "kroner"), ("mio", "millioner"), ("mia", "milliarder"),
         ],
         Lang::Ru => &[
             ("т.д", "так далее"), ("т.е", "то есть"), ("т.п", "тому подобное"), ("т.к", "так как"), ("др", "другие"),
@@ -707,6 +707,8 @@ fn date_text(lang: Lang, d: u32, m: u32, y: &str) -> Option<String> {
         Lang::Pl | Lang::Ru | Lang::Uk => format!("{} {mon} {y}", slavic_day(lang, d)?),
         Lang::Hu => format!("{y} {mon} {d}"),
         Lang::Cs => format!("{d}. {mon} {y}"),
+        // da: the day is an ordinal (12.3.2021: tolvte marts)
+        Lang::Da => format!("{} {mon} {y}", da_ordinal(d)?),
         _ => format!("{d} {mon} {y}"),
     })
 }
@@ -1023,6 +1025,22 @@ fn ord_small(lang: Lang, n: u32, fem: bool, apocope: bool) -> Option<String> {
         Lang::Es | Lang::It | Lang::Pt if fem => format!("{}a", w.trim_end_matches('o')),
         _ => w.to_string(),
     })
+}
+
+/// Danish ordinal 1-99: første ... tyvende, then unit + og + the tens ordinal (enogtyvende, fireogtyvende,
+/// enogtredivte, halvtredsindstyvende).
+pub fn da_ordinal(n: u32) -> Option<String> {
+    const UNITS: [&str; 10] = ["", "en", "to", "tre", "fire", "fem", "seks", "syv", "otte", "ni"];
+    const TENS: [&str; 10] = [
+        "", "", "tyvende", "tredivte", "fyrretyvende", "halvtredsindstyvende", "tresindstyvende", "halvfjerdsindstyvende",
+        "firsindstyvende", "halvfemsindstyvende",
+    ];
+    match n {
+        1..=20 => ord_small(Lang::Da, n, false, false),
+        21..=99 if n % 10 == 0 => Some(TENS[(n / 10) as usize].to_string()),
+        21..=99 => Some(format!("{}og{}", UNITS[(n % 10) as usize], TENS[(n / 10) as usize])),
+        _ => None,
+    }
 }
 
 fn tr_ordinal(n: u32) -> Option<String> {
@@ -1798,8 +1816,8 @@ fn numeric_pass(text: &str, lang: Lang) -> Option<String> {
                                 }
                             }
                             Lang::Tr if v <= 100 && w.chars().next().is_some_and(char::is_lowercase) && !matches!(w.as_str(), "sonra" | "ve" | "ama") => rep = tr_ordinal(v).map(|w| (w, e1 + 1)),
-                            Lang::Da if v <= 20 && w.chars().next().is_some_and(char::is_lowercase) && !is_month(Lang::Da, &w) => {
-                                rep = ord_small(Lang::Da, v, false, false).map(|w| (w, e1 + 1))
+                            Lang::Da if v <= 99 && w.chars().next().is_some_and(char::is_lowercase) && !is_month(Lang::Da, &w) => {
+                                rep = da_ordinal(v).map(|w| (w, e1 + 1))
                             }
                             Lang::Hu if e1 - i == 4 || v > 31 => {
                                 // `2020. május`: the year's period is not a stop

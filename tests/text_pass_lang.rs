@@ -51,7 +51,8 @@ fn l1_numeric_dates() {
     assert_eq!(p("tr", "12.05.2020"), p("tr", "12 Mayıs 2020"));
     assert_eq!(p("id", "12/03/2021"), p("id", "12 Maret 2021"));
     assert_eq!(p("ro", "1.1.2020"), p("ro", "1 ianuarie 2020"));
-    assert_eq!(p("da", "1.1.2020"), p("da", "1 januar 2020"));
+    // da: the day of a date is an ordinal (første januar)
+    assert_eq!(p("da", "1.1.2020"), p("da", "første januar 2020"));
     assert_eq!(p("el", "25/3/1821"), p("el", "25 Μαρτίου 1821"));
     assert_eq!(p("ru", "Сегодня 12.03.2021"), p("ru", "Сегодня двенадцатого марта 2021"));
     assert_eq!(p("de", "Am 3.10. war es so."), p("de", "Am dritten Oktober war es so."));
