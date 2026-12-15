@@ -193,8 +193,10 @@ impl English {
         p
     }
 
-    /// Known word + productive suffix / prefix, or two known words (cheap, and
-    /// more reliable than the model when it applies).
+    /// Known word + productive suffix / prefix (cheap, and more reliable than the
+    /// model when it applies). There is no split into two known words: on words
+    /// held out of the lexicon it was right for under a third (hatred = hat+red,
+    /// theories = theo+ries), well below the model.
     fn decompose(&self, lw: &str) -> Option<String> {
         let lex = self.lex.as_ref()?;
         let n = lw.len();
@@ -209,12 +211,14 @@ impl English {
         ];
         for (suf, sp) in SUF {
             if let Some(stem) = lw.strip_suffix(suf) {
-                if stem.len() < 3 {
+                // a 3-letter stem is too often a different word (belly = bel+ly)
+                if stem.len() < 4 {
                     continue;
                 }
                 let mut cands = vec![stem.to_string()];
                 if matches!(*suf, "ed" | "er" | "ers" | "ing" | "ings" | "able" | "es") {
-                    cands.push(format!("{stem}e"));
+                    // the silent-e stem first: hides -> hide, not hid
+                    cands.insert(0, format!("{stem}e"));
                     let b = stem.as_bytes();
                     if b.len() >= 2 && b[b.len() - 1] == b[b.len() - 2] {
                         cands.push(stem[..stem.len() - 1].to_string()); // stopped -> stop
@@ -260,15 +264,6 @@ impl English {
                     if let Some(p) = lex.get(rest) {
                         return Some(format!("{pp}{p}"));
                     }
-                }
-            }
-        }
-        // compound of two known words (both >= 3 letters), head stress on the first
-        for i in 3..=n.saturating_sub(3) {
-            let (a, b) = lw.split_at(i);
-            if let (Some(pa), Some(pb)) = (lex.get(a), lex.get(b)) {
-                if a.len() >= 3 && b.len() >= 3 && !self.func.contains_key(a) && !self.func.contains_key(b) {
-                    return Some(format!("{pa}{}", pb.replace('ˈ', "ˌ")));
                 }
             }
         }
