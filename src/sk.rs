@@ -12,7 +12,8 @@
 //! * `ch` is `x`, `h` is written `h` as `cs.rs` writes it, `dz dž` are affricates;
 //! * voicing assimilation (`vták` -> `ftaːk`) and final devoicing; sonorants do not trigger voicing,
 //!   `v` takes the voicing of what follows but does not give it, and after a vowel it stays `v`
-//!   (`dievča` `ɟɪ̯evtʃa`);
+//!   (`dievča` `ɟɪ̯evtʃa`) unless a preposition or a prefix ends on that vowel (`pre všetky`, `avšak` `afʃak`,
+//!   `návšteva`, `povstanie`);
 //! * `-cia` loans (`polícia`, `generácia`) and `ten tento teda vtedy jeden` keep `d t n l` hard;
 //! * `v` is written `v` except word-initially before a voiceless obstruent, where it is `f` (`vták`).
 //! A monosyllabic preposition and the following word form one stress unit (`join`).
@@ -54,10 +55,12 @@ enum K {
 struct Seg {
     ph: &'static str,
     k: K,
+    /// a preposition or a prefix ends right before this segment (`pre|všetky`, `po|vstanie`)
+    joint: bool,
 }
 
 fn s(ph: &'static str, k: K) -> Seg {
-    Seg { ph, k }
+    Seg { ph, k, joint: false }
 }
 
 fn voiced_of(p: &str) -> &'static str {
@@ -86,7 +89,8 @@ fn is_vowel_letter(c: char) -> bool {
 
 fn covered(c: &[char], i: usize, stems: &[&str]) -> bool {
     // `^` and `$` in a stem anchor it to the start / end of the word
-    let w: String = std::iter::once('^').chain(c.iter().copied()).chain(std::iter::once('$')).collect();
+    // a word glued to its preposition (`v|tejto`) starts after the `|`
+    let w: String = std::iter::once('^').chain(c.iter().map(|&x| if x == '|' { '^' } else { x })).chain(std::iter::once('$')).collect();
     let i = i + 1;
     for st in stems {
         let n = st.chars().count();
@@ -114,6 +118,24 @@ const HARD_WORDS: &[&str] = &["^tent", "^tej", "^ted", "^vted", "^jeden$", "^jed
 fn cia_loan(c: &[char]) -> bool {
     let w: String = c.iter().collect();
     ["cia", "cie", "cii", "ciu", "ciou", "cií", "ciám", "ciách", "ciami"].iter().any(|e| w.ends_with(e) && w.chars().count() > e.chars().count() + 1)
+}
+
+/// Prefixes that end in a vowel, and the onsets of the v-initial stems they attach to (`a|však`, `ná|všteva`,
+/// `po|vstanie`, `predo|všetkým`, `do|vtedy`, `o|vplyvniť`). `vc vč` are left out: ovca, ovčí are one stem.
+const V_PREFIXES: &[&str] = &["a", "do", "na", "ná", "nado", "naj", "ne", "nie", "o", "po", "pod", "podo", "pre", "pred", "predo",
+    "pri", "prí", "u", "ú", "vy", "vý", "za", "zá", "zo", "so", "od", "odo", "ob", "obo", "roz", "rozo", "pa"];
+const V_STEMS: &[&str] = &["vš", "vst", "vs", "vt", "vp", "vk", "vch"];
+
+/// `c[i]` is a `v` that opens a word after its preposition (`pre|všetky`) or a stem after a prefix (`a|však`):
+/// it takes the voicing of what follows like a word-initial v, even after a vowel.
+fn v_after_joint(c: &[char], i: usize) -> bool {
+    let start = c[..i].iter().rposition(|&x| x == '|').map_or(0, |p| p + 1);
+    if i > 0 && c[i - 1] == '|' {
+        return true;
+    }
+    let pre: String = c[start..i].iter().collect();
+    let rest: String = c[i..].iter().collect();
+    V_PREFIXES.contains(&pre.as_str()) && V_STEMS.iter().any(|st| rest.starts_with(st))
 }
 
 /// d t n l before a front vowel: soft in native words.
@@ -268,7 +290,7 @@ fn segments(c: &[char]) -> Vec<Seg> {
                 }
             }
             'ť' => out.push(s("c", K::Obs)),
-            'v' | 'w' => out.push(s("v", K::Obs)),
+            'v' | 'w' => out.push(Seg { joint: v_after_joint(c, i), ..s("v", K::Obs) }),
             'x' => {
                 out.push(s("k", K::Obs));
                 out.push(s("s", K::Obs));
@@ -322,7 +344,10 @@ fn assimilate(segs: &mut Vec<Seg>) {
                 } else if nx != "v" {
                     // after a vowel v keeps its voicing before a voiceless obstruent (dievča ɟɪ̯evtʃa, ovca, najnovší:
                     // 198 such words in the Wiktionary pronunciations write v, 14 u̯ and 6 f)
-                    let v = if ph == "v" && i > 0 && segs[i - 1].k == K::V { "" } else { voiceless_of(ph) };
+                    // (a syllabic r̩ l̩ is not a vowel here: prvky keeps f; nor is the vowel of a preposition or prefix:
+                    // pre všetky, avšak, návšteva, povstanie take f)
+                    let after_vowel = i > 0 && segs[i - 1].k == K::V && !segs[i - 1].ph.starts_with(['r', 'l']) && !segs[i].joint;
+                    let v = if ph == "v" && after_vowel { "" } else { voiceless_of(ph) };
                     if !v.is_empty() {
                         segs[i].ph = v;
                     }
@@ -561,6 +586,7 @@ mod tests {
             ("izmus", "ˈizmus"), ("dobrý deň", "dˈobriː ɟˈeɲ"), ("dievča", "ɟˈɪ̯evtʃa"), ("ovca", "ˈovtsa"),
             ("polícia", "pˈoliːtsia"), ("generácia", "ɡˈeneraːtsia"), ("teda", "tˈeda"), ("tento", "tˈento"),
             ("vtedy", "ftˈedi"), ("jeden", "jˈeden"), ("tenký", "cˈeŋkiː"), ("jedenie", "jˈeɟeɲɪ̯e"), ("deti", "ɟˈeci"),
+            ("avšak", "ˈafʃak"), ("návšteva", "nˈaːfʃceva"), ("povstanie", "pˈofstaɲɪ̯e"), ("predovšetkým", "prˈedofʃetkiːm"),
         ] {
             assert_eq!(p(w).replace('ʦ', "ts").replace('ʧ', "tʃ"), e.replace('ʦ', "ts"), "{w}");
         }
@@ -570,6 +596,10 @@ mod tests {
     fn clitics_and_prepositions() {
         assert_eq!(p("v lese"), "vʎˈese");
         assert_eq!(p("a sa"), "a sa");
+        // v opening the word after a preposition is f before a voiceless obstruent; hard words stay hard there
+        assert_eq!(p("pre všetky"), "prˈefʃetki");
+        assert_eq!(p("pre vtedajšiu"), "prˈeftedajʃɪ̯u");
+        assert_eq!(p("v tejto"), "ftˈejto");
     }
 
     #[test]

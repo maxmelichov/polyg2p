@@ -32,12 +32,14 @@ for `ɣ` before the next word's voiced `j`, `ʃ` for `ʂ`.
 - syllabic `r l` (`vlk`, `krv`) and long `ŕ ĺ`; `ch` = `x`; `dz dž`;
 - voicing assimilation and final devoicing; `v` is `f` word-initially before a voiceless
   obstruent (`vták`), otherwise `v`, also after a vowel before a voiceless obstruent
-  (`dievča` `ɟɪ̯evtʃa`, `ovca`: the Wiktionary pronunciations write `v` in 198 such words, `u̯` in 14, `f` in 6);
+  (`dievča` `ɟɪ̯evtʃa`, `ovca`: the Wiktionary pronunciations write `v` in 198 such words, `u̯` in 14, `f` in 6),
+  but not when that vowel ends a preposition or a prefix: there `v` opens the word or the stem and is `f` as at
+  the start of a word (`pre všetky` `prefʃetki`, `avšak` `afʃak`, `návšteva`, `predovšetkým`, `povstanie`);
 - `-cia` loans (`polícia`, `lekcia`, `generácia`, `existencia`; 112 of 112 hard in the gold) and the native
-  `ten tento tej tejto teda vtedy jeden jedenásť` keep `d t n l` hard;
+  `ten tento tej tejto teda vtedy jeden jedenásť` keep `d t n l` hard, also after a preposition (`v tejto`);
 - a one-syllable preposition and its word form one stress unit; a few clitics are unstressed.
 
 Not done: loan-word palatalisation beyond the stem list and the `-cia` ending, the rhythmic law, secondary stress.
 
-2026-12-15 (v after a vowel, `-cia`, demonstratives): all 15 894 gold words 92.3% -> 94.0% exact, PER 1.44% -> 1.19%
-(scored in-sample: the counts above come from the same list).
+2026-12-15 (v after a vowel except after a preposition or a prefix, `-cia`, demonstratives): all 15 894 gold words
+92.3% -> 94.0% exact, PER 1.44% -> 1.18% (scored in-sample: the counts above come from the same list).
