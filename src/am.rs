@@ -393,6 +393,7 @@ fn run(w: &str, gem: &[bool], out: &mut String) {
             && ((i + 3 == n && fin)
                 || (seg[i + 1].0 == "ɲ" && !seg[i + 1].1 && !seg[i + 1].2.is_empty())
                 || folds(c, seg[i + 1].0)
+                || medial_split(&seg, i, &g)
                 // R2: a long bare consonant opens a syllable too (ምሽት → mɨʃːɨt), except before a glide (ኢትዮጵያ → itjopʼːja)
                 || (g[i] && !(!seg[i + 1].1 && !seg[i + 1].2.is_empty() && matches!(seg[i + 1].0, "j" | "w")))
                 // R1: a bare consonant before a long one takes ɨ (ሀብታምነት → habtamɨnːət)
@@ -426,6 +427,31 @@ fn run(w: &str, gem: &[bool], out: &mut String) {
     for p in ph {
         out.push_str(p);
     }
+}
+
+/// Three consonants between vowels, `V C1 C2 C3V` with `C1` and `C2` bare: where does the `ɨ` go? Either
+/// `VC1.C2ɨ.C3V` (the left-to-right default: `C1` is a coda) or `V.C1ɨC2.C3V` (`C2` is the coda). The split
+/// with the better syllable contact (the larger sonority fall from coda to onset) wins, so `C1` opens with `ɨ`
+/// when `son(C2) - son(C3) > son(C1) - son(C2)`, or when all three are obstruents (the stem keeps its final
+/// cluster: `ንግሥት` `nɨɡɨst`, `ንግሥቶች` → `nɨɡɨstotʃ`): `አፍንጫ` → `afɨntʃʼa`, `እግርጌ` → `ɨɡɨrɡe`, while
+/// `እንግሊዝ` → `ɨnɡɨliz`, `ምክንያት` → `mɨknɨjat` and `እርምጃ` → `ɨrmɨdʒa` keep the default (Wiktionary
+/// `ərməǧǧa`: a tie that is not all obstruents stays left to right). Not when a length
+/// flag is set on any of the three (the gemination rules R1/R2 place the vowel then), when `C2` is `ʔ`/`h`
+/// (no coda), or when the pair would fold into an affricate.
+fn medial_split(seg: &[(&str, bool, &str)], i: usize, g: &[bool]) -> bool {
+    let long = |k: usize| g.get(k).copied().unwrap_or(false);
+    if i + 2 >= seg.len() || long(i) || long(i + 1) || long(i + 2) {
+        return false;
+    }
+    let (c1, c2, c3) = (seg[i], seg[i + 1], seg[i + 2]);
+    if !c2.2.is_empty() || c3.2.is_empty() || c2.1 || matches!(c2.0, "ʔ" | "h") || c3.0 == "ʔ" || c1.0 == c2.0 || c2.0 == c3.0 {
+        return false;
+    }
+    if folds(c2.0, c3.0) || c3.0 == "ɲ" {
+        return false;
+    }
+    let (s1, s2, s3) = (sonority(c1.0) as i8, sonority(c2.0) as i8, sonority(c3.0) as i8);
+    s2 - s3 > s1 - s2 || (s1 == 1 && s2 == 1 && s3 == 1)
 }
 
 /// Where a length mark may stand: not word-initial, not on a vowel carrier,
@@ -586,6 +612,7 @@ enum Prev {
 }
 
 struct SuffixRule {
+    name: String,
     core: Vec<char>,
     pos: Vec<usize>,
     prev: Prev,
@@ -600,18 +627,26 @@ struct SuffixRule {
 /// verb rules. Where the analysis is ambiguous (a verb prefix before the possessive) nothing is marked.
 pub struct Suffixes {
     rules: Vec<SuffixRule>,
+    /// `X` lines: rule name -> folded stems that end in the rule's core themselves (ቻይና, ፈተና: no -nna there)
+    stems: Vec<(String, Vec<Vec<char>>)>,
 }
 
 impl Suffixes {
     /// `S<TAB>name<TAB>core<TAB>long offsets<TAB>prev<TAB>tails<TAB>min stem`; prev = `*` | `V:o,a` | `L:ታያ`; tails separated by `|`, `-` = none.
+    /// `X<TAB>name<TAB>stems separated by |`: words (after a preposition `በ ከ ለ የ ...`) the rule leaves alone.
     pub fn parse(t: &str) -> Self {
         let mut rules = Vec::new();
+        let mut stems = Vec::new();
         let fold_s = |s: &str| -> Vec<char> { s.chars().map(fold).collect() };
         for l in t.lines() {
             if l.starts_with('#') || l.trim().is_empty() {
                 continue;
             }
             let a: Vec<&str> = l.split('\t').collect();
+            if a.len() >= 3 && a[0] == "X" {
+                stems.push((a[1].to_string(), a[2].split('|').filter(|x| !x.is_empty()).map(fold_s).collect()));
+                continue;
+            }
             if a.len() < 7 || a[0] != "S" {
                 continue;
             }
@@ -621,6 +656,7 @@ impl Suffixes {
                 _ => Prev::Any,
             };
             rules.push(SuffixRule {
+                name: a[1].to_string(),
                 core: fold_s(a[2]),
                 pos: a[3].split(',').filter_map(|x| x.parse().ok()).collect(),
                 prev,
@@ -628,7 +664,14 @@ impl Suffixes {
                 min_stem: a[6].parse().unwrap_or(2),
             });
         }
-        Suffixes { rules }
+        Suffixes { rules, stems }
+    }
+
+    /// The word, or the word after one of the prepositions of [`NOUN_PREP`], is a stem listed for rule `name`.
+    fn listed(&self, name: &str, l: &[char]) -> bool {
+        self.stems.iter().filter(|(n, _)| n == name).any(|(_, ws)| {
+            ws.iter().any(|w| NOUN_PREP.iter().any(|p| starts(l, p) && l[p.chars().count()..] == w[..]))
+        })
     }
 
     /// Indices of the long letters of a folded word (before the guards).
@@ -653,7 +696,7 @@ impl Suffixes {
                     }),
                     Prev::NounLetters(ls) => ls.contains(&l[st - 1]) && nounish(l),
                 };
-                if ok {
+                if ok && !self.listed(&r.name, l) {
                     out.extend(r.pos.iter().map(|p| st + p).filter(|&i| i < n));
                 }
             }
@@ -905,10 +948,11 @@ const SPOKEN: &[char] = &['%', '$', '€', '£', '₪', '¥', '₽', '&', '+', '
 /// * Ethiopic punctuation becomes `. , : ?`; the word space `፡` becomes a space.
 /// * `፡፡` and `::`, the usual ways to type `።`, are a full stop; `፡-` is `፦`.
 /// * Quotation marks, apostrophes and combining marks are deleted.
-/// * Fidel, digits, `. , ? ! :`, white space and the symbols that are read
-///   (`%`, currency signs, `&`, `°`) pass through.
-/// * Anything else is a space: hyphens and dashes, slashes, Latin letters, other
-///   scripts, Ethiopic numerals.
+/// * Fidel, Latin letters, digits, `. , ? ! :`, white space and the symbols that
+///   are read (`%`, currency signs, `&`, `°`) pass through. A Latin word goes to
+///   the English engine; a space is put where fidel and Latin letters touch.
+/// * Anything else is a space: hyphens and dashes, slashes, other scripts,
+///   Ethiopic numerals.
 pub fn marks(text: &str) -> String {
     marks_with(text, true)
 }
@@ -950,7 +994,14 @@ fn marks_with(text: &str, read: bool) -> String {
             s.push_str(": ");
         } else if let Some(p) = punct(c) {
             s.push_str(p);
-        } else if in_run(c) || c.is_ascii_digit() || c.is_whitespace() || KEPT.contains(&c) || SPOKEN.contains(&c) {
+        } else if is_latin(c) || in_run(c) {
+            // a Latin word is read by the English engine (lib.rs `push_word`); where it is written
+            // against fidel (`Googleን`) the two are split, so each script is read by its own engine
+            if s.chars().next_back().is_some_and(|p| (is_latin(p) && in_run(c)) || (in_run(p) && is_latin(c))) {
+                s.push(' ');
+            }
+            s.push(c);
+        } else if c.is_ascii_digit() || c.is_whitespace() || KEPT.contains(&c) || SPOKEN.contains(&c) {
             s.push(c);
         } else {
             s.push(' ');
@@ -1048,6 +1099,11 @@ fn abbr_at(src: &[char], i: usize) -> Option<(usize, &'static str)> {
 }
 
 /// Is `c` Ethiopic punctuation? (`lib.rs` keeps it with an inline tag: `[laughs]።`.)
+/// A Latin letter: ASCII, Latin-1 and Latin Extended-A/B (`é`, `ñ`, `ł`), not `×` `÷`.
+fn is_latin(c: char) -> bool {
+    c.is_ascii_alphabetic() || (matches!(c as u32, 0x00C0..=0x024F) && c.is_alphabetic())
+}
+
 pub fn is_mark(c: char) -> bool {
     matches!(c, '።' | '፨' | '፣' | '፤' | '፥' | '፦' | '፧' | '፡' | '፠')
 }
@@ -1497,9 +1553,11 @@ mod tests {
         assert_eq!(marks("3፣4"), "3, 4");
         // deleted: quotation marks, apostrophes, combining marks
         assert_eq!(marks("«የ'ሰ\u{135F}ላ\u{0301}ም'»"), "የሰላም");
-        // a space: hyphens, the minus sign, other slashes, Latin letters; listed abbreviations are
-        // expanded and Ethiopic numerals become digits
-        assert_eq!(marks("ሥነ-ሥርዓት −5 ዶ/ር COVID-19 ፩"), "ሥነ ሥርዓት  5  ዶክተር        19 1");
+        // a space: hyphens, the minus sign, other slashes; listed abbreviations are expanded and
+        // Ethiopic numerals become digits. Latin letters pass (the English engine reads them)
+        assert_eq!(marks("ሥነ-ሥርዓት −5 ዶ/ር COVID-19 ፩"), "ሥነ ሥርዓት  5  ዶክተር  COVID 19 1");
+        // fidel written against Latin letters is split from them
+        assert_eq!(marks("Googleን café"), "Google ን café");
         assert_eq!(marks("ሰ/ሀ ፬፻፸፭"), "ሰ ሀ 475");
         assert_eq!(marks("$5 50% 3:30 1,000.5"), "$5 50% 3:30 1,000.5");
         assert_eq!(tag_marks("።"), ".");

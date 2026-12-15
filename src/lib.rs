@@ -386,7 +386,7 @@ impl Lang {
 
     /// Languages whose own script is not Latin and that new text mixes with Latin words (see `push_word`).
     pub fn is_non_latin(self) -> bool {
-        self.is_indic() || matches!(self, Lang::Ko | Lang::Ka | Lang::Hy | Lang::Be | Lang::Kk | Lang::Mn)
+        self.is_indic() || matches!(self, Lang::Ko | Lang::Ka | Lang::Hy | Lang::Be | Lang::Kk | Lang::Mn | Lang::Am | Lang::Ti)
     }
 
     /// Does this build have a working engine for the language (stubs return false)?

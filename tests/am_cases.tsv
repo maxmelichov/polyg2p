@@ -66,6 +66,10 @@ epenthesis-medial	አንድነት	andɨnət
 epenthesis-medial	ምክንያት	mɨknɨjat
 epenthesis-medial	እንግሊዝ	ɨnɡɨliz
 epenthesis-medial	ፍርፍር	fɨrfɨr
+epenthesis-medial-contact	አፍንጫ	afɨnʧʼa
+epenthesis-medial-contact	እግርጌ	ɨɡɨrɡe
+epenthesis-medial-contact	ንግሥቶች	nɨɡɨstoʧ
+epenthesis-medial-contact	እርምጃ	ɨrmɨʤa
 epenthesis-final-cc-first	ስምንት	sɨmɨnt
 epenthesis-final-cc-first	አምስት	amɨst
 epenthesis-final-cc-first	ስድስት	sɨdɨst
@@ -146,16 +150,16 @@ number-decimal	3.14	sost nətʼb and arat
 number-date-slashes	12/03/2021	asra hulət zero sost hulət ʃih haja and
 symbol	30° ነው	səlasa diɡri nəw
 symbol-skipped	2+2=4	hulət hulət arat
-latin-skipped	ሰላም hello ዓለም	səlam aləm
-latin-skipped	COVID-19 ነው	asra zətʼəɲ nəw
+other-script-skipped	ሰላም привет ዓለም	səlam aləm
+other-script-skipped	Ω-19 ነው	asra zətʼəɲ nəw
 apostrophe-deleted	የ'ሰላም' ጽሑፍ	jəsəlam sʼɨhuf
 hyphen-word-boundary	ሥነ-ሥርዓት	sɨnə sɨrat
 hyphen-word-boundary	ሰላም - ዓለም	səlam aləm
 dash-comma	ሰላም — ዓለም	səlam, aləm
 no-bare-mark	። ሰላም	səlam
 no-bare-mark	- ' ። ?	
-no-bare-mark	hello. ሰላም	səlam
-no-bare-mark	ሰላም hello። ዓለም	səlam. aləm
+no-bare-mark	привет. ሰላም	səlam
+no-bare-mark	ሰላም привет። ዓለም	səlam. aləm
 no-bare-mark	(ሰላም)	səlam,
 abbreviation-listed	ዓ.ም.	amətə mɨhrət
 abbreviation-listed	ዶ/ር	doktər

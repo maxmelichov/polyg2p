@@ -87,7 +87,7 @@ fn wiktionary_dev_word_accuracy() {
 #[test]
 fn numbers_and_symbols_are_not_read() {
     let g = G2p::new(None);
-    for s in ["5", "12.5", "%", "$ 3", "ሰላም 2024", "abc"] {
+    for s in ["5", "12.5", "%", "$ 3", "ሰላም 2024", "абв"] {
         let got = g.phonemize(s, Lang::Ti);
         assert!(got.is_empty() || got == "sɐlam", "{s} -> {got}");
     }
@@ -101,7 +101,7 @@ fn amharic_is_untouched() {
 }
 
 /// Random text over the whole Ethiopic block (unassigned code points included), marks, digits, Latin and tags: no
-/// panic, and nothing outside the symbols above.
+/// panic, and nothing outside the symbols above where the line has no Latin letter.
 #[test]
 fn ethiopic_fuzz_never_panics() {
     const OK: &str = "ɐuiaeɨo hlmsrʃkbvtnɲʔwzʒjdɡŋpfxħʕʧʤʼʷ.,?!:";
@@ -118,7 +118,8 @@ fn ethiopic_fuzz_never_panics() {
             pool[(x % pool.len() as u64) as usize]
         }).collect();
         let got = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| g.phonemize(&line, Lang::Ti))).unwrap_or_else(|_| panic!("panic on {line:?}"));
-        if !line.contains('[') {
+        // a Latin word is read by the English engine (tests/ethiopic_latin.rs), in its own symbols
+        if !line.contains('[') && !line.chars().any(|c| c.is_ascii_alphabetic()) {
             assert!(got.chars().all(|c| OK.contains(c)), "{line:?} -> {got}");
         }
         x ^= x << 13;

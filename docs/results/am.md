@@ -55,7 +55,11 @@ which the spelling does not show.
    of the word, it opens a syllable and takes `ɨ` (`ትምህርት` → `tɨmhɨrt`). The
    last consonant of the word joins the coda when sonority does not rise
    (`ልብስ` → `lɨbs`, `አንድ` → `and`); otherwise `ɨ` goes between the two
-   (`ክፍል` → `kɨfɨl`, `እግር` → `ɨɡɨr`). A word-final pair that can stand as a
+   (`ክፍል` → `kɨfɨl`, `እግር` → `ɨɡɨr`). Three consonants between vowels
+   (`V C1 C2 C3V`) are split where the sonority falls more from coda to onset,
+   or after `C1` when all three are obstruents: `አፍንጫ` → `afɨnʧʼa`, `እግርጌ` →
+   `ɨɡɨrɡe`, `ንግሥቶች` → `nɨɡɨstoʧ`, but `እንግሊዝ` → `ɨnɡɨliz`, `እርምጃ` →
+   `ɨrmɨʤa`. A word-final pair that can stand as a
    cluster is kept, and the consonant before it takes the vowel (`ስምንት` →
    `sɨmɨnt`). A bare consonant before `ɲ` + vowel takes `ɨ` (`አማርኛ` →
    `amarɨɲa`). `h` does not open a cluster (`እኅት` → `ɨhɨt`).
@@ -185,8 +189,10 @@ among the unjudged: if its reading is `mərh`, the `-ህ` row is 92%.
 * **Only the Ethiopic block is read** (U+1200–U+135A). Letters of the Ethiopic
   Supplement, Extended and Extended-A blocks (Sebat Bet, Me'en, Bilen and
   other languages) are skipped without splitting the word.
-* Latin-script words and other scripts inside Amharic text are skipped, not
-  read. Ethiopic numerals (`፩ ፪ ፻ ፼ …`) are converted to their value and read like digits (`፬፻፸፭` → 475, `፭ኛ` → `አምስተኛ`).
+* Latin-script words inside Amharic (and Tigrinya) text are read by the English
+  engine, as in the other non-Latin-script languages (`Google`, `December`,
+  `iPhone`); fidel written against a Latin word is split from it (`Googleን` →
+  `Google ን`). Other scripts are skipped, not read. Ethiopic numerals (`፩ ፪ ፻ ፼ …`) are converted to their value and read like digits (`፬፻፸፭` → 475, `፭ኛ` → `አምስተኛ`).
 * A minus sign is not read (`-5` and `−5` → `አምስት`), like in the other
   languages; a hyphen between numbers is a boundary (`1-2` → `አንድ ሁለት`).
   Symbols without a word here (`+ = @`, other currency signs) are skipped.
@@ -240,9 +246,10 @@ others. Without the file nothing changes (byte-identical to the table-only readi
 
 ### Suffix rules (`am-suffix.tsv`)
 
-A third optional pack (`packs/am-suffix.tsv`), looked up in the same data directory and switched off by the same
-`POLYG2P_AM_GEM=0`. Words the word table lists keep the table's marks; for the others the suffix rules are added to the
-verb rules. Without the file nothing changes.
+A third pack (`packs/am-suffix.tsv`), looked up in the same data directory and switched off by the same
+`POLYG2P_AM_GEM=0`. It is hand-written (Apache-2.0, no third-party data), so the Python wheel ships it
+(`tools/bundle_wheel_data.py`) while the two CC BY-SA files stay out. Words the word table lists keep the table's marks;
+for the others the suffix rules are added to the verb rules. Without the file nothing changes.
 
 * A rule is a closed suffix string, the letters of it that are long, the vowel of the letter before it (or, for the
   possessive `-aččäw`, a short letter set plus a noun-only test: no verb prefix after any reading of the leading
@@ -251,6 +258,9 @@ verb rules. Without the file nothing changes.
   `ቹ ቿ ቼ ቻችን ቻቸው ቻችሁ` after an `o` letter, `ቸው` after `ታ ያ` in a noun). Not marked: `ቸው` / `ችሁ` after other
   letters (verb objects read short in the analyzer reference), `ችና` (the hand lists mark only the final `ና`), nouns
   built on verb roots (no template reached the 90% / Wilson 0.80 bar from the free references, so none ships).
+* `X` lines list words that end in a rule's suffix as part of the stem, bare or after a preposition: place and
+  personal names in `-ና` (`በቻይና` `bəʧajna`, `አርጀንቲና`, `ካሮሊና`) and nouns such as `ፈተና`, `ጤና`, `ዜና`, `ቡና` keep
+  their single `n`; the conjunction `-nna` is marked everywhere else (`ሰላምና` `səlamɨnːa`).
 * Fresh test (stems the rules were not tuned on, md5 folds 7-9, scored once): 2,879 marked types with a reference, per-type
   precision 98.4% (Wilson lower bound 97.9%); against the hand lists and Wiktionary alone 96.0% on 496 types.
   Running text: marks per 100 consonants 1.11 (table + verb rules) -> 2.58.

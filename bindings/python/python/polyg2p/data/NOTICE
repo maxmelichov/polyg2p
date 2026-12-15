@@ -212,3 +212,6 @@ ja-dic/ (Japanese dictionary, optional data pack, not in the wheel): open_jtalk_
     Technology (2009), The UniDic Consortium (2011-2017) and Nagoya Institute of Technology (2008-2016); ship that
     file with the pack. Evaluation only (nothing shipped): JSUT basic5000 accent labels (jsut-label, CC BY-SA 4.0)
     and the JVS kana benchmark (CC BY-SA 4.0).
+
+am-suffix.tsv - Amharic suffix gemination rules (packs/), in the wheel: hand-written from the grammar, no
+    third-party data; Apache-2.0 like the code.

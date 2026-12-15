@@ -63,3 +63,12 @@ fn other_languages_are_byte_identical() {
         assert_eq!(plain.phonemize(s, l), am.phonemize(s, l), "{s}");
     }
 }
+
+#[test]
+fn names_and_stems_in_na_are_not_the_conjunction() {
+    let g = am::Gem::from_packs(None, None).with_suffix_pack(Some(&format!("{PACK}X\tconj_nna\tቻይና|አርጀንቲና|ፈተና\n")));
+    for w in ["በቻይና", "አርጀንቲና", "ከአርጀንቲና", "በፈተና"] {
+        assert_eq!(flags(&g, w), Vec::<usize>::new(), "{w}");
+    }
+    assert_eq!(flags(&g, "ሀገሯንና"), vec![4]); // the conjunction itself
+}

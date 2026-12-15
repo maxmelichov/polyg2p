@@ -33,6 +33,11 @@ ALLOW = {
     "da.lex": "NST Danish pronunciation lexicon (CC0), tools/da_build_lex.py",
 }
 
+# hand-written tables kept in packs/ (no third-party data) -> licence
+PACKS = {
+    "am-suffix.tsv": "hand-written Amharic suffix gemination rules (Apache-2.0)",
+}
+
 
 def main() -> None:
     src = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "data-out")
@@ -45,6 +50,11 @@ def main() -> None:
     total = 0
     for f, lic in ALLOW.items():
         shutil.copy2(os.path.join(src, f), os.path.join(DEST, f))
+        size = os.path.getsize(os.path.join(DEST, f))
+        total += size
+        print(f"{f:24s} {size / 1e6:6.1f} MB  {lic}")
+    for f, lic in PACKS.items():
+        shutil.copy2(os.path.join(ROOT, "packs", f), os.path.join(DEST, f))
         size = os.path.getsize(os.path.join(DEST, f))
         total += size
         print(f"{f:24s} {size / 1e6:6.1f} MB  {lic}")

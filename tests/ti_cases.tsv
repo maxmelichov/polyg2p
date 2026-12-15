@@ -48,12 +48,12 @@ punct-leading	።ሰላም	sɐlam
 digits-not-read	ሰላም 5 ሰባት	sɐlam sɐbat
 digits-not-read	ሰላም5ዓለም	sɐlam ʕalɐm
 symbols-not-read	ሰላም % ዓለም	sɐlam ʕalɐm
-latin-skipped	ሰላም abc ዓለም	sɐlam ʕalɐm
+other-script-skipped	ሰላም абв ዓለም	sɐlam ʕalɐm
 quotes-deleted	«ሰላም» “ዓለም”	sɐlam ʕalɐm
 tag	ሰላም [laughs]። ዓለም	sɐlam [laughs]. ʕalɐm
 tag	ሰላም [laughs]፡፡ ዓለም	sɐlam [laughs]. ʕalɐm
 empty		
-empty	12 abc	
+empty	12 абв	
 unassigned-in-word	ሰ጑ላም	sɐlam
 supplement-skipped	ሰⶀላም	sɐlam
 gutteral-fidel-orders	አ ኡ ኢ ኣ ኤ እ ኦ	ʔɐ ʔu ʔi ʔa ʔe ʔ ʔo
