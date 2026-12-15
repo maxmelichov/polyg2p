@@ -93,6 +93,12 @@ rules can reach.
 * No compound splitter without the lexicon: linking -e-/-en- before consonants, ŋ/n at seams and
   secondary stress inside compounds are heuristic (werkgever, boekenkast are right; hogeschool,
   daadwerkelijk are not).
+* 2026-12-15, two seam rules (no lexicon, no frequency data): a stressed or unstressed prefix is not
+  split off when what follows is only consonants + `-erlijk` (`mee|sterlijk`, `in|nerlijk`, `her|derlijk`)
+  or, after a stressed prefix, `-lijk` + an ending (`achter|lijke`); and `n` stays alveolar before `g` after
+  `aan`/`in`, as after `on` (`aangeven` `aːnɣ`, `ingaan`; espeak-ng and most gold entries write `nɣ`,
+  `ŋ` stays before `k`). All 45 872 gold words: 81.96% -> 82.03%; gold words with `lijk`: 431 -> 438 of 535.
+  No permissively licensed Dutch pronunciation lexicon was found to ship instead.
 * Loanword layers (English, French, Latin) beyond the exception table are read with Dutch
   letter values (frame → fraːmə, tournee → tʌʊrneː).
 * Stress is not evaluated by the gold (WikiPron has none); the suffix list and first-syllable

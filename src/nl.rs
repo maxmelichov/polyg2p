@@ -586,6 +586,17 @@ fn has_full_syllable(rem: &str) -> bool {
     real_full_syllable(rem) || (nvowels(rem) >= 2 && !rem.starts_with(is_v))
 }
 
+/// Is `rem` only the reduced tail of one word rather than a stem after a prefix? Consonants + `erlijk` (+ an ending):
+/// `mee|sterlijk`, `in|nerlijk`, `her|derlijk` are meesterlijk, innerlijk, herderlijk (-er + -lijk, both reduced);
+/// and, after a stressed prefix only, `-lijk` with an ending: `achter|lijke`, `achter|lijkheid` (achterlijke,
+/// achterlijkheid; after `ge-` the `lijk` is the stem: gelijke).
+fn erlijk_tail(rem: &str, stressed_prefix: bool) -> bool {
+    const ENDS: [&str; 7] = ["", "e", "er", "st", "ste", "heid", "heden"];
+    let body = rem.trim_start_matches(|c: char| !is_v(c));
+    let er = body.len() < rem.len() && body.strip_prefix("erlijk").is_some_and(|e| ENDS.contains(&e));
+    er || (stressed_prefix && rem.strip_prefix("lijk").is_some_and(|e| !e.is_empty() && ENDS.contains(&e)))
+}
+
 fn real_full_syllable(rem: &str) -> bool {
     let c: Vec<char> = rem.chars().collect();
     let u = units(&c);
@@ -661,7 +672,7 @@ fn analyze(w: &str, depth: usize) -> String {
                 || matches!(rc, 'ë' | 'ï' | 'ö' | 'ü' | 'ä')
                 || matches!(*p, "ver" | "her" | "ont" | "er" | "inter")
                 || (matches!(*p, "be" | "ge") && matches!(rc, 'a' | 'o'));
-            if !first_ok || rem.chars().count() < if *p == "er" { 2 } else { 3 } || !has_full_syllable(rem) {
+            if !first_ok || rem.chars().count() < if *p == "er" { 2 } else { 3 } || !has_full_syllable(rem) || erlijk_tail(rem, false) {
                 continue;
             }
             if *p == "er" && !ER_STEMS.iter().any(|s| rem.starts_with(s)) {
@@ -691,7 +702,7 @@ fn analyze(w: &str, depth: usize) -> String {
                     continue;
                 }
             }
-            if rem.chars().count() < 3 || !has_full_syllable(rem) {
+            if rem.chars().count() < 3 || !has_full_syllable(rem) || erlijk_tail(rem, true) {
                 continue;
             }
             // in-nemen, op-peren: across a doubled consonant only a stem with a full vowel counts
@@ -701,10 +712,14 @@ fn analyze(w: &str, depth: usize) -> String {
             let head = match (*p, rem.chars().next().unwrap_or('#')) {
                 ("mis", 'd') => "mˈɪz".to_string(),
                 ("af", 'd') => "ˈɑv".to_string(),
-                ("aan", 'g' | 'k') => "ˈaːŋ".to_string(),
-                ("in", 'g' | 'k') => "ˈɪŋ".to_string(),
+                ("aan", 'k') => "ˈaːŋ".to_string(),
+                ("in", 'k') => "ˈɪŋ".to_string(),
                 ("on", 'k') => "ˈɔŋ".to_string(),
-                ("on", 'g') => "ˈɔn".to_string(), // ongeluk: n stays alveolar before the fricative ɣ
+                // n stays alveolar before the fricative ɣ: ongeluk, aangeven, ingaan (espeak-ng writes nɣ, and so does
+                // Wiktionary for most such words: aan+g 36 n / 21 ŋ, in+g 22 / 6)
+                ("on", 'g') => "ˈɔn".to_string(),
+                ("aan", 'g') => "ˈaːn".to_string(),
+                ("in", 'g') => "ˈɪn".to_string(),
                 _ => stem(p),
             };
             let tail = analyze(rem, depth + 1);
@@ -996,7 +1011,8 @@ fn stem(w: &str) -> String {
                 final_schwa(on, cd)
             } else {
                 (next_schwa || erij)
-                    && (matches!(cd, "r" | "l" | "n" | "tj") || (cd == "ll" && !last && kind[k + 1] == K::Lijk))
+                    // -erlijk: the e before r + lijk is a schwa (meesterlijk, innerlijk, herderlijk)
+                    && (matches!(cd, "r" | "l" | "n" | "tj") || (matches!(cd, "ll" | "rl") && !last && kind[k + 1] == K::Lijk))
                     && !(cd == "r" && ((kind[k + 1] == K::Schwa && coda(k + 1) != "") || ing_at == Some(k + 1)) && !eren_schwa(&before(k)))
                     // -ele is mostly the inflected loan suffix -eel (originele); native -ele words are listed
                     && !(cd == "l" && last_e_open && k + 2 == m && m >= 3 && !ELE_NATIVE.iter().any(|x| w.ends_with(x)))
@@ -1531,7 +1547,7 @@ mod tests {
             ("leveren", "lˈeːvərən"), ("studeren", "stydˈeːrən"), ("kinderen", "kˈɪndərən"), ("regelen", "rˈeːɣələn"),
             ("vriendelijk", "vrˈindələk"), ("mogelijk", "mˈoːɣələk"), ("eigenlijk", "ˈɛɪɣənlək"), ("gelijk", "ɣəlˈɛɪk"),
             ("twintig", "tʋˈɪntəx"), ("weinig", "ʋˈɛɪnəx"), ("nodige", "nˈoːdəɣə"), ("mogelijkheid", "mˈoːɣələkhɛɪt"),
-            ("ontwikkeling", "ɔntʋˈɪkəlɪŋ"), ("onafhankelijk", "ˈɔnˌɑfhˌɑŋkələk"), ("ongeveer", "ˈɔnɣəvˌeːr"), ("aangeven", "ˈaːŋɣˌeːvən"),
+            ("ontwikkeling", "ɔntʋˈɪkəlɪŋ"), ("onafhankelijk", "ˈɔnˌɑfhˌɑŋkələk"), ("ongeveer", "ˈɔnɣəvˌeːr"), ("aangeven", "ˈaːnɣˌeːvən"),
             ("interessant", "ɪntərɛsˈɑnt"), ("universiteit", "ˌynivɛrsitˈɛɪt"), ("telefoon", "teːləfˈoːn"),
             ("generaal", "ɣeːnərˈaːl"), ("materiaal", "maːteːriˈaːl"), ("student", "stydˈɛnt"), ("energie", "eːnərʒˈi"),
             ("economie", "eːkoːnoːmˈi"), ("familie", "fˈaːmili"), ("regering", "rəɣˈeːrɪŋ"), ("verandering", "vərˈɑndərɪŋ"),
