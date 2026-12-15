@@ -67,3 +67,42 @@ fn lexicon_default_variant() {
         assert_eq!(en(&g, w), want, "{w}");
     }
 }
+
+/// When both the plain stem and the silent-e stem are words, the reading nearer the model's
+/// reading of the whole word wins (butted is butt+ed, not butte+d); th, v and c stems keep the e.
+#[test]
+fn suffix_plain_stem_when_both_are_words() {
+    let g = engine();
+    for (w, want) in [
+        ("butted", "bˈʌtᵻd"),
+        ("ballers", "bˈɔːlɚz"),
+        ("psyching", "sˈaɪkɪŋ"),
+        ("hoped", "hˈoʊpt"),
+        ("bathed", "bˈeɪðd"),
+        ("slaved", "slˈeɪvd"),
+    ] {
+        assert_eq!(en(&g, w), want, "{w}");
+    }
+}
+
+/// -less, -ness and -ful take a three-letter stem that is a word of its own.
+#[test]
+fn short_stem_with_less_ness_ful() {
+    let g = engine();
+    assert_eq!(en(&g, "carless"), "kˈɑːɹləs");
+    assert_eq!(en(&g, "hatless"), "hˈætləs");
+    // not in a word written with a capital, more often a name: Bowness is not bow + ness
+    assert!(!en(&g, "Bowness").starts_with("bˈaʊ"), "{}", en(&g, "Bowness"));
+}
+
+/// An inflected form of an overridden entry reads with the same variant (router, routers).
+#[test]
+fn overrides_cover_inflected_forms() {
+    let g = engine();
+    for (w, want) in [("routers", "ɹˈaʊɾɚz"), ("tissues", "tˈɪʃuz"), ("inaugurates", "ɪnˈɔːɡjɚɹeɪʦ")] {
+        assert_eq!(en(&g, w), want, "{w}");
+    }
+    // British accents keep the network router as "rooter"
+    assert_eq!(g.phonemize("router", Lang::parse("en-gb").unwrap()).trim(), "ɹˈuːtə");
+    assert_eq!(g.phonemize("routers", Lang::parse("en-gb").unwrap()).trim(), "ɹˈuːtəz");
+}

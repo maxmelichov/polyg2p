@@ -939,6 +939,9 @@ pub fn word(en: &English, ph: &str, src: &str, a: Accent) -> (String, bool) {
 /// As `word`, with the word list switched off (`use_lex` false: rules only, for
 /// tools/en_gb_build.py) or the word standing before a pause (`strong`).
 pub fn word_at(en: &English, ph: &str, src: &str, a: Accent, strong: bool, use_lex: bool) -> (String, bool) {
+    // an accented word is looked up, and its spelling read, as its base spelling (café: the list's cafe)
+    let folded = crate::en::fold_accents(src).map(|b| b.to_lowercase());
+    let src = folded.as_deref().unwrap_or(src);
     // a hyphenated compound comes as its parts: each part is a word of its own (half-past, far-off)
     if src.contains('-') && ph.contains(' ') {
         let (pp, sp): (Vec<&str>, Vec<&str>) = (ph.split(' ').collect(), src.split('-').filter(|x| !x.is_empty()).collect());

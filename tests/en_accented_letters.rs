@@ -19,7 +19,6 @@ const PAIRS: &[(&str, &str)] = &[
     ("Zoë", "Zoe"),
     ("Chloë", "Chloe"),
     ("jalapeño", "jalapeno"),
-    ("piñata", "pinata"),
     ("façade", "facade"),
     ("über", "uber"),
     ("Renée", "Renee"),
@@ -77,4 +76,56 @@ fn final_e_acute_is_sounded() {
 fn ring_a_reads_as_aa() {
     let g = g2p();
     assert_eq!(g.phonemize("Åland", Lang::En), g.phonemize("Aaland", Lang::En));
+}
+
+#[test]
+fn every_accent_finds_its_list_entry_for_an_accented_word() {
+    let g = g2p();
+    for a in ["en-gb", "en-au", "en-nz", "en-in", "en-sc", "en-ie", "en-ca"] {
+        let l = Lang::parse(a).unwrap();
+        assert_eq!(g.phonemize("café", l), g.phonemize("cafe", l), "{a}");
+    }
+    assert_eq!(g.phonemize("café", Lang::parse("en-gb").unwrap()), "kˈæfeɪ");
+}
+
+#[test]
+fn plural_and_possessive_of_final_e_acute() {
+    let g = g2p();
+    assert_eq!(g.phonemize("rosés", Lang::En), "ɹˌoʊzˈeɪz");
+    assert_eq!(g.phonemize("résumés", Lang::En), "ɹˈɛzəmˌeɪz");
+    assert_eq!(g.phonemize("exposés", Lang::En), "ˌɛkspoʊzˈeɪz");
+    assert_eq!(g.phonemize("exposé's", Lang::En), "ˌɛkspoʊzˈeɪz");
+}
+
+#[test]
+fn final_ee_acute_is_ei() {
+    let g = g2p();
+    assert_eq!(g.phonemize("née", Lang::En), "nˈeɪ");
+    assert_eq!(g.phonemize("brûlée", Lang::En), "bɹulˈeɪ");
+    assert_eq!(g.phonemize("entrée", Lang::En), "ˈɑːntɹˌeɪ");
+}
+
+#[test]
+fn cedilla_and_tilde_keep_their_sound() {
+    let g = g2p();
+    assert!(g.phonemize("Barça", Lang::En).contains('s'));
+    assert!(g.phonemize("soupçon", Lang::En).contains("ps"));
+    assert!(g.phonemize("Peña", Lang::En).contains("nj"));
+    assert!(g.phonemize("piñata", Lang::En).contains("nj"));
+    // a base spelling the lexicon already reads with the sound is unchanged
+    assert_eq!(g.phonemize("façade", Lang::En), g.phonemize("facade", Lang::En));
+    assert_eq!(g.phonemize("jalapeño", Lang::En), g.phonemize("jalapeno", Lang::En));
+    // a Turkish ç (a ç before e or i, or a word with ğ ı ş) is tʃ before a vowel and at the end
+    for w in ["Çelik", "Açık", "Kılıç", "Çiçek"] {
+        let p = g.phonemize(w, Lang::En);
+        assert!(p.contains('ʧ') && !p.contains('s'), "{w}: {p}");
+    }
+}
+
+#[test]
+fn letters_of_other_scripts_are_not_folded() {
+    let g = g2p();
+    // a Hangul particle glued to a Latin word is not decomposed into jamo and read as letters
+    let p = g.phonemize("Samsung은", Lang::En);
+    assert!(p.starts_with("sˈæms") && !p.contains('k') && !p.ends_with(['ˈ', 'ˌ']), "{p}");
 }

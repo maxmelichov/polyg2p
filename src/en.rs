@@ -44,18 +44,15 @@ pub struct English {
 /// naïve -> naive, Mötley Crüe, jalapeño, façade), from composed or decomposed input; `None`
 /// when there is nothing to fold. The lexicon's keys and the letter-to-sound model's input
 /// alphabet are plain a-z, so an accented letter missed the one and was an unknown symbol to
-/// the other (Beyoncé read as "beyon-k", café as "caf").
-fn fold_accents(w: &str) -> Option<String> {
+/// the other (Beyoncé read as "beyon-k", café as "caf"). Only Latin letters are folded: a letter
+/// of another script in the same token (Samsung은, a Cyrillic й typed for é) is left as it is.
+pub(crate) fn fold_accents(w: &str) -> Option<String> {
     if w.is_ascii() {
         return None;
     }
     let mut out = String::with_capacity(w.len());
-    for c in w.nfd() {
+    for c in w.nfc() {
         match c {
-            // å is its own letter, written aa before the spelling reform (Aalborg, Åland -> aaland)
-            '\u{030A}' if out.ends_with(['a', 'A']) => out.push('a'),
-            // a combining mark on a Latin letter is dropped; on anything else it stays
-            '\u{0300}'..='\u{036F}' if out.chars().last().is_some_and(|p| p.is_ascii_alphabetic()) => {}
             'æ' => out.push_str("ae"),
             'Æ' => out.push_str("Ae"),
             'œ' => out.push_str("oe"),
@@ -68,10 +65,91 @@ fn fold_accents(w: &str) -> Option<String> {
             'đ' => out.push('d'),
             'Đ' => out.push('D'),
             'ı' => out.push('i'),
+            // a combining mark left over after composition (no precomposed letter exists): dropped
+            // on a Latin letter, kept on anything else
+            '\u{0300}'..='\u{036F}' if out.chars().last().is_some_and(|p| p.is_ascii_alphabetic()) => {}
+            c if !c.is_ascii() => {
+                // a precomposed Latin letter: its base letter (the marks are dropped)
+                let mut parts = c.nfd();
+                match (parts.next(), parts.clone().all(|m| ('\u{0300}'..='\u{036F}').contains(&m))) {
+                    (Some(base), true) if base.is_ascii_alphabetic() => {
+                        out.push(base);
+                        // å is its own letter, written aa before the spelling reform (Aalborg, Åland -> aaland)
+                        if matches!(base, 'a' | 'A') && parts.any(|m| m == '\u{030A}') {
+                            out.push('a');
+                        }
+                    }
+                    _ => out.push(c),
+                }
+            }
             c => out.push(c),
         }
     }
     (out != w).then_some(out)
+}
+
+/// A letter of the Latin script (with the IPA letters and the click letters of the Latin blocks).
+fn is_latin(c: char) -> bool {
+    matches!(c, '\0'..='\u{24F}' | '\u{250}'..='\u{2AF}' | '\u{1D00}'..='\u{1DBF}' | '\u{1E00}'..='\u{1EFF}' | '\u{2C60}'..='\u{2C7F}' | '\u{A720}'..='\u{A7FF}' | '\u{AB30}'..='\u{AB6F}')
+}
+
+/// Is the ç of this word tʃ, as in Turkish and Azerbaijani, rather than the s of French, Portuguese and Catalan?
+/// Yes when the word has a Turkish letter (ğ ı ş) or a ç before e, i or ı, which French spelling cannot have
+/// (Çelik, Açık). Barça, garçon, soupçon, façade and feliç stay s.
+fn cedilla_is_ch(w: &str) -> bool {
+    let c: Vec<char> = w.nfc().flat_map(char::to_lowercase).collect();
+    c.iter().any(|&x| matches!(x, 'ğ' | 'ı' | 'ş')) || c.windows(2).any(|p| p[0] == 'ç' && matches!(p[1], 'e' | 'i' | 'ı'))
+}
+
+/// ç and ñ written as the letters that carry their sound (Barça -> Barsa, Peña -> Penya), for a word whose base
+/// spelling the lexicon does not read with that sound. A Turkish ç (`cedilla_is_ch`) before a vowel or at the end
+/// is ch at the start and tch after a letter (Çelik -> Chelik, Açık -> Atchık, Kılıç -> Kılıtch), the spellings the
+/// letter-to-sound model reads as tʃ; before a consonant it stays s, where ch and tch made the model loop
+/// (Gençlerbirliği) or read k (Kılıçdaroğlu).
+fn respell_cedilla_tilde(w: &str) -> String {
+    let ch = cedilla_is_ch(w);
+    let c: Vec<char> = w.nfc().collect();
+    let mut out = String::with_capacity(w.len());
+    for (i, &x) in c.iter().enumerate() {
+        let next_vowel = c.get(i + 1).map_or(true, |&n| "aeiouıöüâîûAEIOUIÖÜ".contains(n));
+        match x {
+            'ç' | 'Ç' if ch && next_vowel => out.push_str(match (i, x) {
+                (0, 'Ç') => "Ch",
+                (0, _) => "ch",
+                _ => "tch",
+            }),
+            'ç' => out.push('s'),
+            'Ç' => out.push('S'),
+            'ñ' => out.push_str("ny"),
+            'Ñ' => out.push_str("Ny"),
+            c => out.push(c),
+        }
+    }
+    out
+}
+
+/// The ending a plural or possessive adds after this pronunciation.
+fn s_ending(p: &str) -> &'static str {
+    match p.chars().last().unwrap_or(' ') {
+        's' | 'z' | 'ʃ' | 'ʒ' | 'ʧ' | 'ʤ' => "ᵻz",
+        'p' | 't' | 'k' | 'f' | 'θ' => "s",
+        _ => "z",
+    }
+}
+
+/// Edit distance between two pronunciations, stress marks ignored.
+fn edit(a: &str, b: &str) -> usize {
+    let a: Vec<char> = a.chars().filter(|c| !matches!(c, 'ˈ' | 'ˌ')).collect();
+    let b: Vec<char> = b.chars().filter(|c| !matches!(c, 'ˈ' | 'ˌ')).collect();
+    let mut prev: Vec<usize> = (0..=b.len()).collect();
+    for (i, x) in a.iter().enumerate() {
+        let mut cur = vec![i + 1];
+        for (j, y) in b.iter().enumerate() {
+            cur.push((prev[j] + usize::from(x != y)).min(prev[j + 1] + 1).min(cur[j] + 1));
+        }
+        prev = cur;
+    }
+    prev[b.len()]
 }
 
 fn table(s: &'static str) -> HashMap<&'static str, &'static str> {
@@ -177,11 +255,18 @@ impl English {
         out
     }
 
-    fn oov(&self, lw: &str) -> String {
-        if let Some(p) = self.cache.lock().unwrap().get(lw) {
+    /// `name`: the word is written with a capital (Bowness, Furness), so a 3-letter stem is not split off
+    fn oov(&self, lw: &str, name: bool) -> String {
+        // the cache key keeps the two readings of a word apart when only the capital differs
+        let key = if name { format!("^{lw}") } else { lw.to_string() };
+        if let Some(p) = self.cache.lock().unwrap().get(&key) {
             return p.clone();
         }
-        let p = self.decompose(lw).unwrap_or_else(|| match &self.model {
+        let p = self.decompose(lw, name).unwrap_or_else(|| match &self.model {
+            // a letter of another script glued to the word (Samsung은) is not something the model can read
+            Some(m) if lw.chars().any(|c| c.is_alphabetic() && !is_latin(c)) && lw.chars().any(|c| c.is_ascii_alphabetic()) => {
+                m.predict(&lw.chars().filter(|&c| !c.is_alphabetic() || is_latin(c)).collect::<String>())
+            }
             Some(m) => m.predict(lw),
             None => self.spell(lw),
         });
@@ -189,7 +274,7 @@ impl English {
         if c.len() > 50_000 {
             c.clear();
         }
-        c.insert(lw.to_string(), p.clone());
+        c.insert(key, p.clone());
         p
     }
 
@@ -197,7 +282,7 @@ impl English {
     /// model when it applies). There is no split into two known words: on words
     /// held out of the lexicon it was right for under a third (hatred = hat+red,
     /// theories = theo+ries), well below the model.
-    fn decompose(&self, lw: &str) -> Option<String> {
+    fn decompose(&self, lw: &str, name: bool) -> Option<String> {
         let lex = self.lex.as_ref()?;
         let n = lw.len();
         if n < 5 || !lw.is_ascii() {
@@ -211,8 +296,11 @@ impl English {
         ];
         for (suf, sp) in SUF {
             if let Some(stem) = lw.strip_suffix(suf) {
-                // a 3-letter stem is too often a different word (belly = bel+ly)
-                if stem.len() < 4 {
+                // a 3-letter stem is too often a different word (belly = bel+ly); -less, -ness and -ful
+                // take one that is a word of its own (carless, hatless, wetness, joyful), but not in a word
+                // written with a capital, which is more often a name (Bowness is not bow + ness)
+                let short_ok = !name && matches!(*suf, "less" | "ness" | "ful") && stem.len() == 3 && lex.contains(stem);
+                if stem.len() < 4 && !short_ok {
                     continue;
                 }
                 let mut cands = vec![stem.to_string()];
@@ -229,27 +317,34 @@ impl English {
                         cands.push(format!("{s2}y")); // happily -> happy
                     }
                 }
-                for c in cands {
-                    if let Some(p) = lex.get(&c) {
-                        let last = p.chars().last().unwrap_or(' ');
-                        let tail = match *suf {
-                            "s" | "es" => match last {
-                                's' | 'z' | 'ʃ' | 'ʒ' | 'ʧ' | 'ʤ' => "ᵻz",
-                                'p' | 't' | 'k' | 'f' | 'θ' => "s",
-                                _ => "z",
-                            }
-                            .to_string(),
-                            "ed" => match last {
-                                't' | 'd' => "ᵻd",
-                                'p' | 'k' | 'f' | 'θ' | 's' | 'ʃ' | 'ʧ' => "t",
-                                _ => "d",
-                            }
-                            .to_string(),
-                            _ => sp.to_string(),
-                        };
-                        return Some(format!("{p}{tail}"));
+                let tail = |p: &str| -> &str {
+                    match *suf {
+                        "s" | "es" => s_ending(p),
+                        "ed" => match p.chars().last().unwrap_or(' ') {
+                            't' | 'd' => "ᵻd",
+                            'p' | 'k' | 'f' | 'θ' | 's' | 'ʃ' | 'ʧ' => "t",
+                            _ => "d",
+                        },
+                        _ => sp,
+                    }
+                };
+                let found: Vec<String> = cands.iter().filter_map(|c| lex.get(c)).map(|p| format!("{p}{}", tail(p))).collect();
+                let Some(first) = found.first() else { continue };
+                // the silent-e stem is certain when the plain stem cannot end an English word the
+                // same way: breathed, bathed (th + e is ð), served, traced
+                let e_spelling = (stem.ends_with("th") || stem.ends_with('v') || stem.ends_with('c')) && cands[0].len() == stem.len() + 1;
+                if found.len() > 1 && found.iter().any(|f| f != first) && !(e_spelling && lex.contains(&cands[0])) {
+                    // more than one stem is a word (called: call, calle; butted: butt, butte; hoped: hop, hope):
+                    // the reading nearest to the letter-to-sound model's reading of the whole word, the
+                    // earlier candidate on a tie. Held out of the lexicon, CMUdict inflections of 289 common
+                    // stems: 1,050 -> 1,088 of 1,107 right
+                    if let Some(m) = &self.model {
+                        let pred = m.predict(lw);
+                        let best = found.iter().enumerate().min_by_key(|&(i, f)| (edit(f, &pred), i)).map(|(i, _)| i).unwrap_or(0);
+                        return Some(found[best].clone());
                     }
                 }
+                return Some(first.clone());
             }
         }
         const PRE: &[(&str, &str)] = &[
@@ -278,6 +373,44 @@ impl English {
             let lw: String = w.to_lowercase().nfc().collect();
             if let Some(p) = self.lookup(&lw) {
                 return p.to_string();
+            }
+            // the plural or possessive of a final-é word keeps the é sounded: rosés, résumés, exposé's, entrées
+            // (only of a word the lexicon knows in its base spelling: Garcés, Cortés are names, not plurals)
+            for suf in ["'s", "s'", "s"] {
+                let known = |st: &str| fold_accents(st).is_some_and(|b| self.lookup(&b).is_some());
+                if let Some(stem) = lw.strip_suffix(suf).filter(|st| st.trim_end_matches('e').ends_with('é') && known(st)) {
+                    let p = self.word(stem, _prev);
+                    if !p.is_empty() && !p.contains(' ') {
+                        return format!("{p}{}", s_ending(&p));
+                    }
+                }
+            }
+            // ç and ñ keep their sound (s, nj): the base spelling's lexicon reading that has it (façade,
+            // jalapeño, Peña: the pˈeɪnjə reading of pena), else the word respelled with s and ny for the
+            // model (Barça is not barca, açaí, soupçon)
+            let base = if lw.contains(['ç', 'ñ']) && lw.chars().count() > 1 {
+                let c_sound = if cedilla_is_ch(&lw) { "ʧ" } else { "s" };
+                let sounded = |v: &str| (!lw.contains('ç') || v.contains(c_sound)) && (!lw.contains('ñ') || v.contains("nj"));
+                match self.lex.as_ref().and_then(|l| l.get_all(&base.to_lowercase())).map(|all| all.split('\t').position(sounded).map(|i| all.split('\t').nth(i).unwrap_or(""))) {
+                    Some(Some(v)) if self.lookup(&base.to_lowercase()) != Some(v) => return v.to_string(),
+                    Some(Some(_)) => base,
+                    _ => {
+                        let r = respell_cedilla_tilde(w);
+                        fold_accents(&r).unwrap_or(r)
+                    }
+                }
+            } else {
+                base
+            };
+            // a final -ée is sounded eɪ (née, brûlée, fiancée) where the base spelling reads its ee as iː
+            if lw.ends_with("ée") {
+                let p = self.word(&base, _prev);
+                if !p.contains(' ') {
+                    if let Some(head) = p.strip_suffix("iː").or_else(|| p.strip_suffix('i')) {
+                        return format!("{}ˈeɪ", head.trim_end_matches(['ˈ', 'ˌ']).replace('ˈ', "ˌ"));
+                    }
+                }
+                return p;
             }
             // a final é marks the loanword reading of a heteronym (résumé, exposé, maté, saké)
             if lw.ends_with('é') {
@@ -336,7 +469,7 @@ impl English {
         if !lw.chars().any(|c| c.is_ascii_alphabetic()) {
             return String::new();
         }
-        self.oov(&lw)
+        self.oov(&lw, w.chars().next().is_some_and(char::is_uppercase))
     }
 
     /// Title / unit abbreviations ("Dr. Smith" reads "doctor smith" without a pause): the first step of `join`.
