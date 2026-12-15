@@ -7,6 +7,8 @@
 use std::collections::HashMap;
 use std::path::Path;
 
+use unicode_normalization::UnicodeNormalization;
+
 use crate::homograph;
 use crate::lexicon::Lexicon;
 use crate::nn::Model;
@@ -36,6 +38,40 @@ pub struct English {
     merge: HashMap<&'static str, &'static str>,
     /// optional sentence-level model for the words of data/en_homograph.tsv (`en_homograph.g2p`)
     hg: Option<homograph::Model>,
+}
+
+/// A word with accented Latin letters spelled with their base letters (café -> cafe,
+/// naïve -> naive, Mötley Crüe, jalapeño, façade), from composed or decomposed input; `None`
+/// when there is nothing to fold. The lexicon's keys and the letter-to-sound model's input
+/// alphabet are plain a-z, so an accented letter missed the one and was an unknown symbol to
+/// the other (Beyoncé read as "beyon-k", café as "caf").
+fn fold_accents(w: &str) -> Option<String> {
+    if w.is_ascii() {
+        return None;
+    }
+    let mut out = String::with_capacity(w.len());
+    for c in w.nfd() {
+        match c {
+            // å is its own letter, written aa before the spelling reform (Aalborg, Åland -> aaland)
+            '\u{030A}' if out.ends_with(['a', 'A']) => out.push('a'),
+            // a combining mark on a Latin letter is dropped; on anything else it stays
+            '\u{0300}'..='\u{036F}' if out.chars().last().is_some_and(|p| p.is_ascii_alphabetic()) => {}
+            'æ' => out.push_str("ae"),
+            'Æ' => out.push_str("Ae"),
+            'œ' => out.push_str("oe"),
+            'Œ' => out.push_str("Oe"),
+            'ß' => out.push_str("ss"),
+            'ø' => out.push('o'),
+            'Ø' => out.push('O'),
+            'ł' => out.push('l'),
+            'Ł' => out.push('L'),
+            'đ' => out.push('d'),
+            'Đ' => out.push('D'),
+            'ı' => out.push('i'),
+            c => out.push(c),
+        }
+    }
+    (out != w).then_some(out)
 }
 
 fn table(s: &'static str) -> HashMap<&'static str, &'static str> {
@@ -242,6 +278,33 @@ impl English {
     /// Context-free pronunciation of one word (a heteronym gets its dictionary default here;
     /// the heteronym model, when loaded, revisits it in `join`).
     pub fn word(&self, w: &str, _prev: &[Out]) -> String {
+        if let Some(base) = fold_accents(w) {
+            // a lexicon that carries the accented spelling wins
+            let lw: String = w.to_lowercase().nfc().collect();
+            if let Some(p) = self.lookup(&lw) {
+                return p.to_string();
+            }
+            // a final é marks the loanword reading of a heteronym (résumé, exposé, maté, saké)
+            if lw.ends_with('é') {
+                let key = base.to_lowercase();
+                if let Some(p) = HOMOGRAPH_TSV
+                    .lines()
+                    .filter_map(|l| l.split('\t').collect::<Vec<_>>().get(..4).map(|f| (f[0], f[3])))
+                    .find(|&(word, ipa)| word == key && ipa.ends_with("eɪ"))
+                    .map(|(_, ipa)| ipa)
+                {
+                    return p.to_string();
+                }
+                // otherwise a final é is still sounded: a base reading that ends in a consonant is a
+                // silent-e word (rosé -> rose), so the é adds a final stressed eɪ
+                let p = self.word(&base, _prev);
+                if !p.contains(' ') && p.chars().last().is_some_and(|c| !VOWEL_START.contains(c) && c != 'ː') {
+                    return format!("{}ˈeɪ", p.replace('ˈ', "ˌ"));
+                }
+                return p;
+            }
+            return self.word(&base, _prev);
+        }
         let lw = w.to_lowercase();
         if let Some(f) = self.func.get(lw.as_str()) {
             return f.to_string();
