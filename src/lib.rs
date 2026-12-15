@@ -14,6 +14,10 @@ pub mod homograph;
 pub mod tagger;
 pub mod polyphone;
 pub mod it;
+pub mod ja;
+mod ja_mecab;
+mod ja_njd;
+mod ja_tables;
 pub mod lexicon;
 pub mod nn;
 pub mod num;
@@ -99,6 +103,8 @@ const TLD: &[&str] = &["com", "org", "net", "edu", "gov", "io", "co", "de", "fr"
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum Lang {
     En,
+    /// Japanese (needs the `ja-dic/` dictionary of the data pack; see `ja.rs`)
+    Ja,
     Es,
     It,
     De,
@@ -247,6 +253,7 @@ impl Lang {
             "ml" | "mal" => Some(Lang::Ml),
             "si" | "sin" => Some(Lang::Si),
             "ko" | "kor" => Some(Lang::Ko),
+            "ja" | "jpn" | "ja-jp" | "ja_jp" => Some(Lang::Ja),
             "vi" | "vie" => Some(Lang::Vi),
             "ka" | "kat" => Some(Lang::Ka),
             "hy" | "hye" => Some(Lang::Hy),
@@ -368,6 +375,7 @@ impl Lang {
             Lang::Ka => "ka",
             Lang::Vi => "vi",
             Lang::Ko => "ko",
+            Lang::Ja => "ja",
         }
     }
 
@@ -445,6 +453,7 @@ impl Lang {
             Lang::Ka => ka::IMPLEMENTED,
             Lang::Vi => vi::IMPLEMENTED,
             Lang::Ko => ko::IMPLEMENTED,
+            Lang::Ja => true,
         }
     }
 }
@@ -476,6 +485,7 @@ pub struct G2p {
     ru: OnceLock<ru::Russian>,
     poly: [OnceLock<Option<polyphone::Polyphone>>; 3],
     am: OnceLock<am::Gem>,
+    ja: OnceLock<Option<ja::Japanese>>,
 }
 
 /// `‘` between two letters becomes `'` (it would otherwise split the word).
@@ -515,7 +525,7 @@ impl G2p {
     /// Without it, each language falls back to its built-in resources and rules.
     pub fn new(data_dir: Option<&Path>) -> Self {
         let _ = DATA_DIR.set(data_dir.map(|p| p.to_path_buf()));
-        G2p { data_dir: data_dir.map(|p| p.to_path_buf()), en: OnceLock::new(), de: OnceLock::new(), it: OnceLock::new(), ru: OnceLock::new(), poly: [OnceLock::new(), OnceLock::new(), OnceLock::new()], am: OnceLock::new() }
+        G2p { data_dir: data_dir.map(|p| p.to_path_buf()), en: OnceLock::new(), de: OnceLock::new(), it: OnceLock::new(), ru: OnceLock::new(), poly: [OnceLock::new(), OnceLock::new(), OnceLock::new()], am: OnceLock::new(), ja: OnceLock::new() }
     }
 
     fn file(&self, name: &str) -> Option<PathBuf> {
@@ -578,6 +588,12 @@ impl G2p {
         self
     }
 
+    /// The Japanese engine, if the dictionary (`ja-dic/sys.dic`, `unk.dic`, `matrix.bin`, `char.bin`)
+    /// is in the data directory.
+    pub fn japanese(&self) -> Option<&ja::Japanese> {
+        self.ja.get_or_init(|| self.file("ja-dic/sys.dic").and_then(|p| ja::Japanese::load(p.parent()?).ok())).as_ref()
+    }
+
     /// Optional Amharic gemination layer (empty without its table).
     pub fn amharic(&self) -> &am::Gem {
         self.am.get_or_init(|| am::Gem::load(self.data_dir.as_deref()))
@@ -589,6 +605,10 @@ impl G2p {
             if let Some(out) = self.phonemize_with_tags(text, lang) {
                 return out;
             }
+        }
+        if lang == Lang::Ja {
+            // whole sentences: morphological analysis, then accent phrases (ja.rs); empty without the dictionary
+            return self.japanese().map(|j| j.phonemize(text)).unwrap_or_default();
         }
         let out = self.phonemize_plain(text, lang.base(), lang.accent());
         match lang {
@@ -778,6 +798,8 @@ impl G2p {
             Lang::Ka => ka::join(&mut outs),
             Lang::Vi => vi::join(&mut outs),
             Lang::Ko => ko::join(&mut outs),
+            // Japanese does not use the word pipeline (see `phonemize`)
+            Lang::Ja => {}
         }
         outs
     }
@@ -1279,6 +1301,7 @@ impl G2p {
             Lang::Ka => ka::word(&lw),
             Lang::Vi => vi::word(&lw),
             Lang::Ko => ko::word(&lw),
+            Lang::Ja => String::new(),
         };
         outs.push(Out { ph, punct: String::new(), pause_after: false, src: lw, cap: w.chars().next().is_some_and(char::is_uppercase) });
     }

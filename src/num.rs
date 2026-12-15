@@ -305,6 +305,8 @@ fn expand_plain(tok: &str, lang: Lang, _prev: &str, next: &str, out: &mut Vec<St
             Lang::Ka => ka::DECIMAL,
             Lang::Vi => vi::DECIMAL,
             Lang::Ko => ko::DECIMAL,
+            // Japanese numbers are read sentence by sentence in ja.rs
+            Lang::Ja => "",
         }
         .to_string());
         // English and Amharic read the fraction digit by digit
@@ -553,6 +555,7 @@ pub fn cardinal(n: u128, lang: Lang) -> Vec<String> {
         Lang::Ka => ka::cardinal(n),
         Lang::Vi => vi::cardinal(n),
         Lang::Ko => ko::cardinal(n),
+        Lang::Ja => Vec::new(),
     }
 }
 

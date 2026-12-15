@@ -22,8 +22,34 @@ fn readings_main(lang: &str, args: &[String]) {
     }
 }
 
+/// `g2p ja-kana [--data DIR]`: Japanese readings in katakana with accent marks (JSUT label notation:
+/// `^` start, `[` rise, `]` fall, `#` accent phrase boundary, `_` pause, `$` end).
+/// `g2p ja-words [--data DIR]`: the word chain after the accent passes, one word per tab-separated
+/// field `surface/pron/accent/morae/chain flag` (for checking against Open JTalk).
+fn ja_main(mode: &str, args: &[String]) {
+    let data = args.iter().position(|a| a == "--data").and_then(|i| args.get(i + 1)).map(std::path::PathBuf::from);
+    let g = polyg2p::G2p::new(data.as_deref());
+    let Some(ja) = g.japanese() else {
+        eprintln!("g2p: the Japanese dictionary (ja-dic/) is not in the data directory");
+        std::process::exit(2)
+    };
+    let mut out = BufWriter::new(io::stdout().lock());
+    for line in io::stdin().lock().split(b'\n') {
+        let line = String::from_utf8_lossy(&line.unwrap()).trim_end_matches('\r').to_string();
+        let r = if mode == "ja-kana" {
+            ja.prosody_kana(&line)
+        } else {
+            ja.words(&line).iter().map(|w| format!("{}/{}/{}/{}/{}", w.string, w.pron, w.acc, w.mora_size, w.chain_flag)).collect::<Vec<_>>().join("\t")
+        };
+        writeln!(out, "{r}").unwrap();
+    }
+}
+
 fn main() {
     let args: Vec<String> = std::env::args().collect();
+    if let Some(m @ ("ja-kana" | "ja-words")) = args.get(1).map(String::as_str) {
+        return ja_main(m, &args);
+    }
     if let Some(l) = args.get(1).and_then(|a| a.strip_suffix("-readings")) {
         if polyg2p::polyphone::PolyLang::parse(l).is_none() {
             eprintln!("usage: g2p <zh|yue|ja>-readings [--data DIR]");

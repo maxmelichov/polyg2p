@@ -1,0 +1,59 @@
+# Japanese (`ja`)
+
+A Rust port of the Open JTalk 1.11 front end (`src/ja.rs`, `src/ja_mecab.rs`, `src/ja_njd.rs`,
+`src/ja_tables.rs`). Needs the Open JTalk dictionary (`open_jtalk_dic_utf_8-1.11`) as `ja-dic/`
+in the data directory; without it `ja` returns empty strings.
+
+1. `text2mecab`: ASCII and half-width katakana to full width.
+2. MeCab tokenizer and Viterbi search over the compiled dictionary (`sys.dic`, `unk.dic`,
+   `matrix.bin`, `char.bin`), including MeCab's unknown-word grouping and tie order.
+3. NJD passes: readings of kana fillers and symbols, numbers and counters (`njd_set_digit`:
+   place values, decimal points, rendaku of counters, days of the month, people), accent phrase
+   boundaries (18 part-of-speech rules) and accent combination inside a phrase (the dictionary's
+   `F1-F5`, `C1-C5`, `P1/P2/P6/P14` rules, number accents).
+4. Accent phrases as Open JTalk's label stage builds them, written as IPA.
+
+Not ported: vowel devoicing marks (`njd_set_unvoiced_vowel`). A word that Open JTalk would chain
+to the previous phrase across a pause starts a new phrase here (8 of the 5,000 JSUT sentences,
+all around a character the dictionary cannot read).
+
+## Notation
+
+Accent phrases are separated by a space. `↓` follows the accent nucleus; a heavy syllable keeps
+the mark at its end (`ɕɯː↓`, `hoɴ↓`), and before a geminate the mark sits before the doubled
+consonant (`ka↓tta`). Unaccented phrases and phrases accented on their last mora carry no mark (the
+fall is not realised inside the phrase; Open JTalk's labels treat the two alike). Vowels `a i ɯ e o`,
+length `ː`, `ɕ tɕ dʑ ts ɸ ç ɾ j w ɲ`, palatalised `Cʲ`, moraic nasal `m n ŋ ɴ` by the following
+consonant, geminates doubled (`ʔ` before a vowel or a pause). Pauses keep `,` `.` `?` `!`.
+
+    箸を持って橋を渡る   ha↓ɕio mo↓tte haɕi↓o wataɾɯ
+    雨が降る           a↓meɡa ɸɯ↓ɾɯ
+    飴を舐める         ameo name↓ɾɯ
+
+`g2p ja-kana` writes the same analysis in the notation of the JSUT labels
+(`^ハ]シヲ#モ]ッテ#ハ[シ]ヲ#ワ[タル$`); `g2p ja-words` prints the word chain.
+
+## Agreement with Open JTalk
+
+Word chain (surface, reading, accent, mora count, chain flag) against pyopenjtalk 0.4.1
+`run_frontend`, devoicing marks removed: identical on all 5,000 JSUT basic5000 sentences, all
+3,000 JVS kana-benchmark sentences and a set of number/counter/half-width cases. This is
+agreement with Open JTalk, not accuracy.
+
+## Accuracy
+
+Readings, JVS kana benchmark (Koriyama 2026; 3,000 hand-checked readings, kana CER after
+long-vowel expansion, `を` read `オ`): **1.05%** (pyopenjtalk 1.06%).
+
+Accent, JSUT basic5000 hand labels (jsut-label, evaluation only), on the 3,806 sentences whose
+mora sequence matches the label:
+
+| | this port | pyopenjtalk |
+|---|---|---|
+| mora H/L accuracy | 86.9% | 86.9% |
+| accent phrase boundary P / R / F1 | 80.6 / 95.6 / 87.5 | 80.6 / 95.6 / 87.5 |
+| nucleus correct, on phrases whose span matches | 80.6% | 80.6% |
+| gold phrases matched in span | 76.2% | 76.2% |
+| whole sentence exact | 6.5% | 6.5% |
+
+Boundary precision is the weak point: the phrase rules split more than speakers do.

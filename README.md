@@ -135,6 +135,7 @@ adds the optional CC BY-SA lexicons described under [Licensing](#licensing).
 | Finnish | `fi` | rules | 99.5% | | 99.5% |
 | Indonesian | `id` | rules, e/ə stem table | **99.6%** | | 88.4% |
 | Korean | `ko` | rules: Hangul jamo and the standard sound changes ([results](docs/results/ko.md)) | **98.5%** | | 88.2% |
+| Japanese | `ja` | Open JTalk front end ported to Rust: morphological analysis over the Open JTalk build of NAIST-jdic (data pack), readings, numbers and counters, accent phrases and accent combination; writes the accent nucleus as `↓` ([results](docs/results/ja.md)) | kana CER 1.05% (JVS kana benchmark); accent: see the linked page | | n/a |
 | Vietnamese (Northern) | `vi` | rules: syllable parse, tones as espeak writes them ([results](docs/results/vi.md)) | **99.3%** | | 74.5% |
 | Georgian | `ka` | rules: Mkhedruli letter table, final devoicing ([results](docs/results/ka.md)) | **99.95%** (all gold headwords, uniform; no frequency list) | | 86.9% |
 | Armenian (Eastern) | `hy` | rules: letter table, initial/final schwa, espeak stress ([results](docs/results/hy.md)) | **84.6%** (all gold headwords, uniform; no frequency list) | | 81.4% |
@@ -339,6 +340,10 @@ the same form; words they lack are kept on a stress check alone (a check, no
 Wiktionary text is copied). Empty the file down to its header line if you
 want none of it, and `en-gb` falls back to its rules
 ([docs/english-accents.md](docs/english-accents.md)).
+
+Japanese needs the Open JTalk dictionary (`open_jtalk_dic_utf_8-1.11`: NAIST-jdic with
+Open JTalk's additions, modified BSD; the notice is in `NOTICE`) as `ja-dic/` in the data
+directory: `sys.dic`, `unk.dic`, `matrix.bin`, `char.bin`. It is not in the wheel.
 
 The evaluation scripts call espeak-ng through `phonemizer`, which is GPL. They
 are development tools, not part of the package.
