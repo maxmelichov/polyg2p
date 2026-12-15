@@ -178,7 +178,7 @@ held-out 10% split the Dutch lexicon adds 1.8 points and the Swedish one 3.0.
 
 ² Danish: WikiPron `dan_latn_narrow`, a frequency-stratified sample of 1,000 words (250 from each rank band
 1-1k, 1k-5k, 5k-20k, >20k), weighted by frequency; stress, stød and length are not scored. Unweighted the
-figure is 71.7% (letter rules alone 48.0%). Most remaining differences are notation: the narrow Wiktionary
+figure is 71.7% (letter rules alone 49.1%). Most remaining differences are notation: the narrow Wiktionary
 transcriptions drop schwas into syllabic consonants and write r-vowels differently from the NST lexicon.
 
 Russian is an exact port of [Russian-G2P](https://github.com/maxmelichov/Russian-G2P),
@@ -313,6 +313,7 @@ Rebuild from the public sources in `sources/`:
 uv run tools/build_data.py --out data-out            # English
 uv run tools/build_data.py --out data-out --ccbysa   # + Italian, German
 uv run tools/ru_build_lex.py /path/to/Russian-G2P/ru_lexicon data-out
+uv run tools/da_build_lex.py /path/to/dan030224NST.pron data-out   # Danish (NST lexicon, CC0; writes data-out/da.lex)
 uv run tools/train_g2p.py build-data/en_train.tsv models/en_small --epochs 24 --d 96 --ff 256 --layers 2
 uv run tools/bundle_wheel_data.py                    # refresh the data shipped in the package
 ```

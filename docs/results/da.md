@@ -2,16 +2,20 @@
 
 Lookup order for a word:
 
-1. `da.lex` (in the wheel): 198,390 words converted from the NST Pronunciation Lexicon for Danish
+1. `da.lex` (in the wheel): 198,061 words converted from the NST Pronunciation Lexicon for Danish
    (Språkbanken, National Library of Norway, licence "CC Zero (public domain)") by `tools/da_build_lex.py`.
    SAMPA becomes the notation `sv.rs` and `de.rs` use: `ˈ`/`ˌ` right before the vowel, length `ː`, stød `ˀ`
    after its carrier, `ɐ̯` for the r-vowel after a vowel, `ʌ` for SAMPA `6` as a stressed nucleus, `ɕ` for `s'`,
-   b d ɡ for the unaspirated stops. Abbreviation, acronym and multi-word rows are skipped; a lower-case
-   spelling beats a capitalised name; the most frequent transcription wins, ties go to the function-word
-   reading (`i`, `en`, `af` unstressed).
+   b d ɡ for the unaspirated stops. Abbreviation, acronym, multi-word rows and rows that carry an expansion
+   (NST field 10: `hm` hektometer, `pt` platin) are skipped, and so are a word's rows that hold a multi-word
+   reading (field 3 `New_Zealand`, `de_facto`), Roman numerals (`XI` elleve), a 2-3 letter token read as a longer
+   word (`if` ifølge, `kgm`) and a lone letter read as a name (`j`, a surname; it is read as its letter name); a lower-case spelling beats a capitalised name; a
+   closed-class reading wins (`i` ˈi rather than the letter name ˈiːˀ, `en` ˈen rather than the numeral ˈeːˀn,
+   `af` ˈa, `man` mˈan), otherwise the most frequent transcription. Single words keep their stress mark.
 2. A listed word + `s` (genitive, Danmarks), or + a definite / plural ending (virusset).
 3. An optional char model `da.g2p`, when a data directory has one (none ships).
-4. A split into two or three listed words, with a linking `s` or `e` (the head keeps the primary stress).
+4. A split into two or three listed words, with a linking `s` or `e` (the head keeps the primary stress);
+   a derivational ending (lig, ning, eri, ring, hed, ...) is never a part.
 5. Letter rules: stress on the first syllable, after be-/ge-/for-, or on a stressed loan ending (-tion, -ere,
    -eri, -itet, -at, -ør, ...); unstressed e is ə; postvocalic r is ɐ̯ / ɐ; soft d (ð) after a vowel, silent in
    -nd -ld -rd -dt -ds; soft g (-ig, -lig, sige, dag, jeg ɑj, bog ɔw); hv- hj- lose the h; p t k are b d ɡ
@@ -28,7 +32,7 @@ frequency list, 250 words per rank band), scored with `tools/collapse_da.py` (st
 | | weighted | top 1k | rarer (1k+) | PER |
 |---|---|---|---|---|
 | before | 26.6% | 8.0% | 5.5% | 46.9% |
-| letter rules only (no `da.lex`) | 54.7% | 58.0% | 44.7% | 16.4% |
+| letter rules only (no `da.lex`) | 54.9% | 58.4% | 46.0% | 16.0% |
 | lexicon + rules (shipped) | **86.9%** | **74.4%** | **70.8%** | **6.9%** |
 | espeak-ng 1.52 | 49.8% | 19.2% | 11.3% | 37.5% |
 
@@ -38,14 +42,14 @@ Most residual differences are notation: Wiktionary's narrow forms drop schwas in
 
 ## Words outside the lexicon
 
-5% of NST (9,808 words, `md5("da-held|" + word) % 20 == 0`, `--held 20`) left out of the lexicon, then read
+5% of NST (9,791 words, `md5("da-held|" + word) % 20 == 0`, `--held 20`) left out of the lexicon, then read
 back. Exact match against NST with stress, stød and length, and collapsed as above:
 
 | | exact, all marks | PER | exact, collapsed | PER collapsed |
 |---|---|---|---|---|
 | before | 0.2% | 58.0% | 2.4% | 46.2% |
-| letter rules only | 8.3% | 32.5% | 29.8% | 16.1% |
-| lexicon inflection / split + rules (shipped path) | **33.5%** | **16.8%** | **63.1%** | **7.3%** |
+| letter rules only | 8.6% | 32.3% | 30.9% | 15.8% |
+| lexicon inflection / split + rules (shipped path) | **34.2%** | **16.3%** | **63.7%** | **7.0%** |
 
 These are mostly long compounds and names; secondary stress inside a compound is the largest error class.
 
@@ -53,8 +57,8 @@ These are mostly long compounds and names; secondary stress inside a compound is
 
 30 sentences with times, dates, ordinals, amounts and abbreviations, plus every lexicon entry: 0 symbols outside
 a 256-slot IPA inventory built on the Piper phoneme set (after NFD normalisation). The pass now reads `kr.`, `mio.`, `mia.`,
-ordinals up to 99 (`24. december` fireogtyvende) and numeric dates with an ordinal day (`12.3.2021`
-tolvte marts).
+ordinals up to 100 (`24. december` fireogtyvende, `100. gang` hundrede), `d.` before a date as den,
+`sek.`, `m.v.`, `pt.`/`p.t.`, and numeric dates with an ordinal day (`12.3.2021` tolvte marts).
 
 Not modelled: weak forms of function words in running speech, stød in derived and inflected words outside the
 lexicon.

@@ -47,6 +47,13 @@ fn lookup(w: &str) -> Option<String> {
     Some(v.split('\t').next().unwrap_or(v).to_string())
 }
 
+/// Endings listed in the lexicon as words (lig "corpse", ring, eri) that must not end a compound split.
+const SUFFIX_PARTS: &[&str] = &[
+    "lig", "ligt", "lige", "ligere", "ligste", "ning", "ninger", "ningen", "ningerne", "eri", "erier", "eriet", "ring", "ringer",
+    "ringen", "hed", "heden", "heder", "else", "elsen", "elser", "isk", "iske", "ende", "inde", "inden", "agtig", "agtige", "ere",
+    "erne", "ene", "ens", "ste", "sten", "som", "somt", "somme", "bar", "bart", "bare", "dom", "dommen",
+];
+
 /// Join head and tail of a compound: the head keeps the primary stress, the tail's primary becomes secondary.
 fn compound(head: &str, link: &str, tail: &str) -> String {
     format!("{head}{link}{}", tail.replace('ˈ', "ˌ"))
@@ -62,6 +69,10 @@ fn split_compound(w: &[char], depth: u8) -> Option<String> {
     }
     for i in (3..=n - 3).rev() {
         let head: String = w[..i].iter().collect();
+        // be + consonant / ge + consonant is the unstressed prefix, not a word (beg+rønne): no split there
+        if i == 3 && depth == 0 && matches!(w[0], 'b' | 'g') && w[1] == 'e' && !is_v(w[2]) && w.get(3).is_some_and(|&x| !is_v(x)) {
+            continue;
+        }
         let Some(ph) = lookup(&head) else { continue };
         for (link, lp) in [("", ""), ("s", "s"), ("e", "ə")] {
             let rest = &w[i..];
@@ -74,6 +85,10 @@ fn split_compound(w: &[char], depth: u8) -> Option<String> {
                 continue;
             }
             let ts: String = tail.iter().collect();
+            // a derivational ending is not a word of its own here (brå+lig, regn+ing): no split
+            if SUFFIX_PARTS.contains(&ts.as_str()) {
+                continue;
+            }
             if let Some(pt) = lookup(&ts).or_else(|| split_compound(tail, depth + 1)) {
                 return Some(compound(&ph, lp, &pt));
             }
@@ -329,7 +344,8 @@ fn letters(c0: &[char]) -> String {
                 continue;
             }
             // vowel + g / v glides
-            let g_glide = at(i + 1) == Some('g') && at(i + 2).is_none_or(|x| !is_v(x) && x != 'g');
+            // not when the g opens the stressed syllable (be-grønne, ge-gr...)
+            let g_glide = at(i + 1) == Some('g') && at(i + 2).is_none_or(|x| !is_v(x) && x != 'g') && !stressed_onset(i + 1);
             if g_glide && matches!(ch, 'e' | 'ø' | 'a' | 'o' | 'å') && !(ch == 'a' && at(i + 2).is_some_and(|x| x == 't' || x == 's')) {
                 let v = match ch {
                     'e' if stressed => "ɑj",
@@ -358,6 +374,8 @@ fn letters(c0: &[char]) -> String {
             if !stressed {
                 let last_v = !c[i + 1..].iter().any(|&x| is_v(x));
                 let v = match ch {
+                    // the unstressed prefixes be- and ge- keep a full e, as the lexicon writes them (betale betˈaːˀlə)
+                    'e' if i == 1 && matches!(c[0], 'b' | 'g') && st > i => "e".to_string(),
                     // -re after a consonant: andre, affodre -ʁɐ
                     'e' if prev_l(&c, i) == Some('r') && i + 1 == n && i >= 2 && !is_v(c[i - 2]) => "ɐ".to_string(),
                     'e' => "ə".to_string(),
@@ -398,7 +416,7 @@ fn letters(c0: &[char]) -> String {
             continue;
         }
         // consonants; a doubled letter is one sound
-        if prev == Some(ch) {
+        if prev == Some(ch) && !(ch == 'c' && at(i + 1).is_some_and(|x| matches!(x, 'e' | 'i' | 'y'))) {
             i += 1;
             continue;
         }
@@ -552,20 +570,26 @@ fn rest_of(c: &[char], i: usize) -> String {
     c[i + 1..].iter().collect()
 }
 
-/// A short vowel's quality from what follows: i is e and u is ɔ before ng / nk (ting, ung, -ing); u is ɔ before
-/// kk, gg, kt, ks, ft, mp (lukke, luft, stump); a is ɑ before a labial or velar (tak, lappe, mange, hav) and a is
+/// A short vowel's quality from what follows: i is e and u is ɔ before ng / nk (ting, ung, -ing) and before m +
+/// consonant (himmel, simpel, dumt, pumpe); u is ɔ before kk, gg, kt, ks, ft (lukke, luft); a is ɑ before a labial or velar (tak, lappe, mange, hav) and a is
 /// a otherwise (kat, land); y is ø before kk, gg, nd, ng, nk (stykke, tynd, yngre); ø is œ before a nasal (søn,
 /// dømme).
 fn short_quality(ch: char, rest: &str) -> String {
     let two = |s: &str| rest.starts_with(s);
     match ch {
-        'i' if two("ng") || two("nk") => "e".into(),
-        'u' if ["ng", "nk", "kk", "gg", "kt", "ks", "ft", "mp", "mm"].iter().any(|s| two(s)) => "ɔ".into(),
+        'i' if two("ng") || two("nk") || m_cluster(rest) => "e".into(),
+        'u' if ["ng", "nk", "kk", "gg", "kt", "ks", "ft"].iter().any(|s| two(s)) || m_cluster(rest) => "ɔ".into(),
         'y' if ["kk", "gg", "nd", "ng", "nk"].iter().any(|s| two(s)) => "ø".into(),
         'ø' if rest.starts_with(['m', 'n']) => "œ".into(),
         'a' if rest.starts_with(['p', 'b', 'f', 'v', 'm', 'k', 'g', 'w']) || two("ng") || two("nk") => "ɑ".into(),
         x => short_v(x).into(),
     }
+}
+
+/// m followed by a consonant (himmel, simpel, dumt, pumpe): short i and u are lowered before it.
+fn m_cluster(rest: &str) -> bool {
+    let mut it = rest.chars();
+    it.next() == Some('m') && it.next().is_some_and(|x| !is_v(x))
 }
 
 fn long_v(c: char) -> &'static str {
@@ -635,6 +659,14 @@ pub fn word(w: &str) -> String {
     let plain: String = c.iter().collect();
     if let Some(p) = lookup(&plain) {
         return p;
+    }
+    // a lone letter the lexicon does not list (j: its only NST row is a surname) is its letter name
+    if let [ch] = c.as_slice() {
+        if ch.is_ascii_lowercase() {
+            if let Some(p) = crate::spell::spell(&plain, crate::Lang::Da) {
+                return p;
+            }
+        }
     }
     // genitive / plural -s on a listed word (Danmarks, bilens)
     if c.len() > 3 && c[c.len() - 1] == 's' {
@@ -768,7 +800,7 @@ mod tests {
         assert_eq!(p("sjov"), "ɕˈʌw");
         assert_eq!(p("nation"), "naɕˈoːˀn");
         assert_eq!(p("studere"), "sdudˈeːˀɐ");
-        assert_eq!(p("betale"), "bətˈaːˀlə");
+        assert_eq!(p("betale"), "betˈaːˀlə");
         // short vowel qualities before clusters
         assert_eq!(p("fisk"), "fˈesɡ");
         assert_eq!(p("ting"), "tˈeŋˀ");

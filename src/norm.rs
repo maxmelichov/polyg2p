@@ -121,6 +121,7 @@ pub fn abbrev(lang: Lang, key: &str) -> Option<&'static str> {
             ("vedr", "vedrørende"), ("iht", "i henhold til"), ("ifm", "i forbindelse med"), ("ift", "i forhold til"),
             ("sml", "sammenlign"), ("tlf", "telefon"), ("adr", "adresse"), ("mdr", "måneder"),
             ("t.v", "til venstre"), ("t.h", "til højre"), ("kr", "kroner"), ("mio", "millioner"), ("mia", "milliarder"),
+            ("m.v", "med videre"), ("sek", "sekunder"), ("pt", "for tiden"), ("p.t", "for tiden"),
         ],
         Lang::Ru => &[
             ("т.д", "так далее"), ("т.е", "то есть"), ("т.п", "тому подобное"), ("т.к", "так как"), ("др", "другие"),
@@ -503,6 +504,8 @@ fn abbrev_ctx(lang: Lang, key: &str, prev: &PrevKind, next: Option<char>, chars:
         // da `5 stk.` (styk), `stk. 2` of a law (stykke)
         (Lang::Da, "stk") if matches!(prev, PrevKind::Num(_)) => Some("styk".into()),
         (Lang::Da, "stk") if next.is_some_and(|c| c.is_ascii_digit()) => Some("stykke".into()),
+        // da `d. 24.12.1985`, `d. 3. maj`: lower-case d. before a date is the article den
+        (Lang::Da, "d") if chars[i] == 'd' && next.is_some_and(|c| c.is_ascii_digit()) => Some("den".into()),
         // pl `film pt. „Rejs”`: before a title; elsewhere `pt.` is Friday
         (Lang::Pl, "pt") if next.is_some_and(|c| c.is_uppercase() || matches!(c, '„' | '"' | '«' | '”' | '“')) => Some("pod tytułem".into()),
         // pl `w czerwcu br.`, `10 bm.`: lower case only (`Br.` is a name cut short)
@@ -1027,8 +1030,8 @@ fn ord_small(lang: Lang, n: u32, fem: bool, apocope: bool) -> Option<String> {
     })
 }
 
-/// Danish ordinal 1-99: første ... tyvende, then unit + og + the tens ordinal (enogtyvende, fireogtyvende,
-/// enogtredivte, halvtredsindstyvende).
+/// Danish ordinal 1-100: første ... tyvende, then unit + og + the tens ordinal (enogtyvende, fireogtyvende,
+/// enogtredivte, halvtredsindstyvende); 100. is hundrede, as the cardinal.
 pub fn da_ordinal(n: u32) -> Option<String> {
     const UNITS: [&str; 10] = ["", "en", "to", "tre", "fire", "fem", "seks", "syv", "otte", "ni"];
     const TENS: [&str; 10] = [
@@ -1039,6 +1042,7 @@ pub fn da_ordinal(n: u32) -> Option<String> {
         1..=20 => ord_small(Lang::Da, n, false, false),
         21..=99 if n % 10 == 0 => Some(TENS[(n / 10) as usize].to_string()),
         21..=99 => Some(format!("{}og{}", UNITS[(n % 10) as usize], TENS[(n / 10) as usize])),
+        100 => Some("hundrede".to_string()),
         _ => None,
     }
 }
@@ -1816,7 +1820,7 @@ fn numeric_pass(text: &str, lang: Lang) -> Option<String> {
                                 }
                             }
                             Lang::Tr if v <= 100 && w.chars().next().is_some_and(char::is_lowercase) && !matches!(w.as_str(), "sonra" | "ve" | "ama") => rep = tr_ordinal(v).map(|w| (w, e1 + 1)),
-                            Lang::Da if v <= 99 && w.chars().next().is_some_and(char::is_lowercase) && !is_month(Lang::Da, &w) => {
+                            Lang::Da if v <= 100 && w.chars().next().is_some_and(char::is_lowercase) && !is_month(Lang::Da, &w) => {
                                 rep = da_ordinal(v).map(|w| (w, e1 + 1))
                             }
                             Lang::Hu if e1 - i == 4 || v > 31 => {

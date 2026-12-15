@@ -4,14 +4,14 @@
 
 NST.pron is `dan030224NST.pron` from https://www.nb.no/sprakbanken/en/resource-catalogue/oai-nb-no-sbr-26/
 (licence on that record: "CC Zero (public domain)"). It is Latin-1, `;`-separated; field 0 is the spelling,
-1 the part of speech, 7 a GARB flag, 9 ABBR/ACR, 11 the SAMPA transcription (`"` primary and `%` secondary
+1 the part of speech, 7 a GARB flag, 9 ABBR/ACR, 10 an expansion, 11 the SAMPA transcription (`"` primary and `%` secondary
 stress at the start of a syllable, `$` syllable boundary, `?` stød after its carrier, `:` length).
 
 Output (OUT_DIR): da_lex.tsv (word<TAB>IPA, lower case keys) and, if target/release/build_lex exists, da.lex.
 With --held N, words with md5("da-held|" + word) % N == 0 go to da_held.tsv instead and are left out of the
 lexicon: that split scores the letter rules on words the lexicon never saw.
 
-Entry choice: abbreviations, acronyms, GARB rows and multi-word rows are skipped; a lower-case spelling wins over
+Entry choice: abbreviations, acronyms, rows with an expansion, GARB rows and multi-word rows are skipped; a lower-case spelling wins over
 a capitalised one (name); a closed-class reading (preposition, article, pronoun, conjunction) wins over the
 others, so `i`, `en`, `af`, `man` get their function-word form rather than the noun/numeral one; among the
 remaining rows the most frequent transcription wins, ties go by part of speech, then to the capitalised rows.
@@ -92,7 +92,25 @@ def read_nst(path):
         orth = f[0]
         if f[7] == "GARB" or f[9] in ("ABBR", "ACR"):
             continue
+        # field 10 holds the expansion of an abbreviation or a source note even on rows not flagged in field 9
+        # (hm hektometer, pt platin, v verbum): such a row is read as its expansion, so it is left out
+        if f[10] and f[10].replace("_", " ").lower() != orth.lower():
+            continue
         if not orth.isalpha():
+            continue
+        # field 3 joins the words of a multi-word expression with _ (Buenos_Aires, New_Zealand, de_facto): field 11
+        # is then the reading of the whole phrase, stored under each of its words, so the phrase would be read twice
+        if "_" in f[3]:
+            continue
+        # a single letter is its letter name or a function word, not a name (j: a surname row, ˈʌjsdɑjn)
+        if len(orth) == 1 and f[1].startswith("PM"):
+            continue
+        # Roman numerals are numbers, not words: XI elleve, XV femten, and II, VII and XII carry two values each
+        if f[1] == "RG" and orth.isupper() and set(orth) <= set("IVXLCDM"):
+            continue
+        # a short token whose reading has more syllables than it has letters is a different word's reading, an
+        # abbreviation not flagged in fields 9 or 10: if ifølge, evt eventuelt, hg hektogram, kgm, co kompagni
+        if 2 <= len(orth) <= 3 and f[11].count("$") + 1 > len(orth):
             continue
         rows[orth.lower()].append((orth == orth.lower(), f[1], f[11]))
     return rows
