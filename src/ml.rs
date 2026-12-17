@@ -149,8 +149,8 @@ const CFG: Cfg = Cfg { base: indic::MLYM, inh: "ɐ", cons, vowel, voicing: true,
 
 pub fn word(lw: &str) -> String {
     // ന before a dental stop is dental (അന്താക്ഷരി ɐn̪t̪aːkʂɐɾi)
-    // ന്റ is the alveolar stop cluster with a trill release, standard ndr (എന്റെ ˈendre); the ന + virama + റ
-    // cluster reads "nr" here. Stops after a nasal stay voiceless (സന്തോഷം sɐn̪t̪oːʂɐm): Malayalam contrasts ന്ത
+    // ന്റ is the alveolar nasal + alveolar stop nd (എന്റെ ˈende), as in the standard descriptions of Malayalam
+    // phonology and Wiktionary's ml-IPA; the ന + virama + റ cluster reads "nr" here. Stops after a nasal stay voiceless (സന്തോഷം sɐn̪t̪oːʂɐm): Malayalam contrasts ന്ത
     // with ന്ദ, and all 539 gold words with ന്ത മ്പ ങ്ക ഞ്ച are voiceless, so voicing them (espeak does) would merge
     // the two letters.
     // after a consonant റ്റ is the plain alveolar stop t, not the geminate (സ്റ്റ st, ക്റ്റ kt: loans); it is read
@@ -159,7 +159,7 @@ pub fn word(lw: &str) -> String {
     // the au length mark ൗ (U+0D57) alone is the modern spelling of the au sign ൌ (U+0D4C = െ + ൗ); it was dropped
     // (പൗരൻ read as pɐɾɐn)
     let lw = lw.replace("\u{0D46}\u{0D57}", "\u{0D4C}").replace('\u{0D57}', "\u{0D4C}");
-    dravid::word(&lw, &CFG).replace("nt", "n̪t").replace("nd", "n̪d").replace("nr", "ndr")
+    dravid::word(&lw, &CFG).replace("nt", "n̪t").replace("nd", "n̪d").replace("nr", "nd")
 }
 
 #[cfg(test)]
@@ -173,7 +173,7 @@ mod tests {
     #[test]
     fn rules() {
         for (w, e) in [
-            ("എന്റെ", "ˈendre"),
+            ("എന്റെ", "ˈende"),
             ("സന്തോഷം", "sˈɐn̪toːʂɐm"),
             ("അവന്‍", "ˈɐʋɐn"), // legacy chillu: n + virama + ZWJ, no closing vowel
             ("അട്ടുക", "ˈɐʈːuɡɐ"),
