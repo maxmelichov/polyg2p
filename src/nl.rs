@@ -264,7 +264,8 @@ fn eren_schwa(before: &str) -> bool {
         }
     }
     if s + e == 0 {
-        return true;
+        // consonant + u before -eren is a loan verb in stressed -éren (evalueren, situeren, attenueren); ui/eu/ou are native
+        return !(last == 'u' && !key.starts_with(is_v));
     }
     s > e
 }
@@ -906,6 +907,13 @@ enum K {
 
 /// Rewrite loan spellings whose sound is not derivable letter by letter (ti/ci + vowel -> ʃ).
 fn rewrite(w: &str) -> String {
+    let kr;
+    let w = if let Some(r) = w.strip_prefix("christ") {
+        kr = format!("krist{r}");
+        kr.as_str()
+    } else {
+        w
+    };
     let c: Vec<char> = w.chars().collect();
     let n = c.len();
     let mut out = String::with_capacity(n + 2);
@@ -980,7 +988,11 @@ fn stem(w: &str) -> String {
     let coda = |k: usize| -> &str { if vi[k] + 1 < u.len() && !u[vi[k] + 1].v { u[vi[k] + 1].s.as_str() } else { "" } };
     let onset = |k: usize| -> &str { if vi[k] > 0 && !u[vi[k] - 1].v { u[vi[k] - 1].s.as_str() } else { "" } };
     let before = |k: usize| -> String { c[..unit_start(&u, vi[k])].iter().collect() };
-    let plain_e = |k: usize| -> bool { letters(k) == "e" && (u[vi[k]].acc == ' ' || (u[vi[k]].acc == 'ë' && (coda(k).is_empty() || coda(k).starts_with('n')))) };
+    let plain_e = |k: usize| -> bool {
+        // ë before a closing r is a schwa too (Australiër, Hebreeër, Arriërveld); before r + vowel it is the stressed eː of -ëren
+        let er_close = coda(k).starts_with('r') && !(coda(k) == "r" && k + 1 < m);
+        letters(k) == "e" && (u[vi[k]].acc == ' ' || (u[vi[k]].acc == 'ë' && (coda(k).is_empty() || coda(k).starts_with('n') || er_close)))
+    };
 
     // -- trailing chain of unstressed syllables (-en, -er, -el, -ig, -lijk, -eren …)
     let mut kind = vec![K::Full; m];
@@ -1136,7 +1148,7 @@ fn stem(w: &str) -> String {
                     if hiatus {
                         "eː".to_string()
                     } else {
-                        e_quality(k, m, stressed, open, &kind, cd, next_i, next_ing, prev_reduced)
+                        e_quality(k, m, stressed, open, &kind, cd, next_i, next_ing, prev_reduced, k > 0 && k - 1 == stress)
                     }
                 } else if l == "ai" && cd.starts_with('r') {
                     "ɛː".to_string()
@@ -1201,7 +1213,7 @@ fn final_schwa(onset: &str, coda: &str) -> bool {
 
 /// Quality of a full (non-tail) `e`.
 #[allow(clippy::too_many_arguments)]
-fn e_quality(k: usize, m: usize, stressed: bool, open: bool, kind: &[K], cd: &str, next_i: bool, next_ing: bool, prev_reduced: bool) -> String {
+fn e_quality(k: usize, m: usize, stressed: bool, open: bool, kind: &[K], cd: &str, next_i: bool, next_ing: bool, prev_reduced: bool, prev_stressed: bool) -> String {
     if k == 0 || stressed || k == m - 1 {
         return (if open { "eː" } else { "ɛ" }).to_string();
     }
@@ -1229,8 +1241,13 @@ fn e_quality(k: usize, m: usize, stressed: bool, open: bool, kind: &[K], cd: &st
         'n' => {
             let next_tail = kind[k + 1] != K::Full;
             let loan = matches!(cd, "nt" | "ns" | "nc" | "nz" | "ntr" | "nts" | "nsi");
-            (if cd.starts_with("ng") || (loan && !(next_tail && matches!(cd, "nd" | "ns"))) { "ɛ" } else { "ə" }).to_string()
+            // a linking -en- right after the stressed syllable, before s/z (wapensysteem, koeiensap): the n is part of the
+            // linker, not of a loan cluster -ens-/-enz- (an -ent- after the stress is often a stem: student, centrum)
+            let linker = prev_stressed && (cd.starts_with("ns") || cd.starts_with("nz")) && !cd.starts_with("nst");
+            (if cd.starts_with("ng") || (loan && !linker && !(next_tail && matches!(cd, "nd" | "ns"))) { "ɛ" } else { "ə" }).to_string()
         }
+        // the linker -es- right after the stressed syllable (damesmantel, bijltjesdag): ə; -est-/-esp-/-esk- stay full (loan clusters)
+        's' if prev_stressed && !matches!(c1, 't' | 'p' | 'k' | 's') => "ə".to_string(),
         _ => "ɛ".to_string(),
     }
 }
@@ -1331,7 +1348,8 @@ fn cons(s: &str, cx: Ctx) -> String {
             'c' => {
                 if nx == 'h' {
                     if cx.first && i == 0 {
-                        out.push(if matches!(n2, 'r' | 'l') { 'k' } else { 'ʃ' });
+                        // chl-/chr- (chloor, chronisch) are Greek x; christ- is rewritten to krist- in `rewrite`
+                        out.push(if matches!(n2, 'r' | 'l') { 'x' } else { 'ʃ' });
                     } else if i > 0 && c[i - 1] == 't' {
                         out.push('ʃ');
                     } else {
@@ -1552,6 +1570,22 @@ mod tests {
             ("generaal", "ɣeːnərˈaːl"), ("materiaal", "maːteːriˈaːl"), ("student", "stydˈɛnt"), ("energie", "eːnərʒˈi"),
             ("economie", "eːkoːnoːmˈi"), ("familie", "fˈaːmili"), ("regering", "rəɣˈeːrɪŋ"), ("verandering", "vərˈɑndərɪŋ"),
             ("eenentwintig", "ˈeːnəntʋɪntəx"), ("zevenentwintig", "zˈeːvənəntʋɪntəx"),
+        ] {
+            assert_eq!(word(w), p, "{w}");
+        }
+    }
+
+    #[test]
+    fn linkers_loans() {
+        for (w, p) in [
+            // ë before a closing r is a schwa; -ëren keeps the stressed eː
+            ("belgiër", "bˈɛlɣiər"), ("stratiër", "strˈaːtiər"),
+            // linking -es- / -ens- right after the stressed syllable
+            ("dameshoed", "dˈaːməshut"), ("rijtjeshuis", "rˈɛɪtjəshœys"),
+            // chl-/chr- are x, christ- stays kr
+            ("chloor", "xlˈoːr"), ("chronisch", "xrˈoːnis"), ("christus", "krˈɪstɵs"),
+            // consonant + u before -eren: stressed -éren
+            ("evalueren", "eːvaːlyˈeːrən"), ("situeren", "sityˈeːrən"),
         ] {
             assert_eq!(word(w), p, "{w}");
         }
