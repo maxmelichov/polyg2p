@@ -71,7 +71,7 @@ unknown_symbols(ipa)                     # [] when every symbol is in the espeak
 ```
 
 `<xx>…</xx>` spans switch language inside a sentence. `POLYG2P_DATA` sets the
-data folder for every `Phonemizer`.
+data folder for every `Phonemizer` and for the `g2p` command when `--data` is not given.
 
 ### Command line
 
