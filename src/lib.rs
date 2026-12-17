@@ -622,7 +622,71 @@ impl G2p {
         if lang == Lang::Ja {
             // whole sentences: morphological analysis, then accent phrases (ja.rs). Empty without the dictionary:
             // callers that must not get that silently check `japanese_status()` first (the CLI exits 2, Python raises)
-            return self.japanese().map(|j| j.phonemize(text)).unwrap_or_default();
+            let Some(j) = self.japanese() else { return String::new() };
+            // a run of Latin-script words that the dictionary does not know would be spelled letter by letter
+            // (Maps: emɯeːpiːesɯ): the English engine reads such a run. Words the dictionary reads (iPhone, Google
+            // in their Japanese form) and capital-letter acronyms (CD, NHK), which are spelled in Japanese too, stay
+            // compared without accent marks, spaces and length, and with ei as e (A alone is ei, in a word eː)
+            let flat = |s: String| s.chars().filter(|c| !matches!(c, ' ' | '↓')).collect::<String>().replace("ei", "e").replace('ː', "");
+            // a word is spelled when the reading of its whole run holds its letter names (Google Maps: emɯeːpiːesɯ);
+            // New York, read whole by the dictionary, is not
+            let spelled = |w: &str, run: &str| {
+                // short words, acronyms (as many capitals as small letters: NHK, iOS, mRNA) and vowelless abbreviations
+                // (km, GmbH) are spelled in Japanese too
+                let upper = w.chars().filter(|c| c.is_uppercase()).count();
+                if w.chars().count() < 3 || upper >= w.chars().count() - upper || !w.chars().any(|c| "aeiouyAEIOUY".contains(c)) {
+                    return false;
+                }
+                if !w.is_ascii() {
+                    return true;
+                }
+                let names: String = w.chars().map(|c| flat(j.phonemize(&c.to_ascii_uppercase().to_string()))).collect();
+                run.contains(&names)
+            };
+            // sentence marks after a run the English engine reads stay with it (hello。 hello、world), also past a
+            // closing bracket or quote (「hello」。); an ellipsis is a comma, and a run of marks gives one (hello...)
+            let mark = |c: char| match c {
+                '。' | '.' => Some('.'),
+                '、' | ',' | '…' => Some(','),
+                '！' | '!' => Some('!'),
+                '？' | '?' => Some('?'),
+                _ => None,
+            };
+            let closing = |c: char| matches!(c, '」' | '』' | '）' | ')' | '”' | '’');
+            let mut parts: Vec<String> = Vec::new();
+            let mut pending = String::new();
+            let runs = latin_runs(text);
+            let mut strip = 0usize;
+            for (k, &(latin, seg)) in runs.iter().enumerate() {
+                let seg = &seg[std::mem::take(&mut strip)..];
+                // letters written against digits (2nd, 4th, 5G) are read with them
+                let digit_next = |r: Option<&(bool, &str)>, last: bool| {
+                    r.and_then(|(_, t)| if last { t.chars().last() } else { t.chars().next() }).is_some_and(|c| c.is_ascii_digit())
+                };
+                let by_digit = digit_next(k.checked_sub(1).and_then(|i| runs.get(i)), true) || digit_next(runs.get(k + 1), false);
+                let run = if latin { flat(j.phonemize(seg)) } else { String::new() };
+                if latin && !by_digit && seg.split(|c: char| !c.is_alphabetic()).any(|w| spelled(w, &run)) {
+                    let p = j.phonemize(&pending);
+                    let mut en = self.phonemize(seg, Lang::En).trim().to_string();
+                    if let Some((_, next)) = runs.get(k + 1) {
+                        let close: usize = next.chars().take_while(|&c| closing(c)).map(char::len_utf8).sum();
+                        let lead: String = next[close..].chars().take_while(|&c| mark(c).is_some()).collect();
+                        if let Some(m) = lead.chars().find_map(mark) {
+                            en.push(m);
+                            strip = close + lead.len();
+                        }
+                    }
+                    parts.extend([p.trim().to_string(), en]);
+                    pending.clear();
+                } else {
+                    pending.push_str(seg);
+                }
+            }
+            if !pending.is_empty() {
+                parts.push(j.phonemize(&pending).trim().to_string());
+            }
+            parts.retain(|p| !p.is_empty());
+            return parts.join(" ");
         }
         let out = self.phonemize_plain(text, lang.base(), lang.accent());
         match lang {
@@ -1497,6 +1561,40 @@ fn script_of(l: Lang) -> u8 {
         Lang::Ar => 17,
         _ => 0,
     }
+}
+
+/// `text` cut into runs of Latin-script words (ASCII or Latin-1/Extended letters, with the spaces, apostrophes,
+/// hyphens and periods between them) and the text around them, in order, as (is Latin, run).
+fn latin_runs(text: &str) -> Vec<(bool, &str)> {
+    let is_l = |c: char| c.is_alphabetic() && (c.is_ascii_alphabetic() || matches!(c as u32, 0x00C0..=0x024F));
+    let mut out = Vec::new();
+    let (mut start, mut in_l) = (0usize, false);
+    let mut last_l_end = 0usize;
+    for (i, c) in text.char_indices() {
+        let e = i + c.len_utf8();
+        if is_l(c) {
+            if !in_l {
+                if i > start {
+                    out.push((false, &text[start..i]));
+                }
+                start = i;
+                in_l = true;
+            }
+            last_l_end = e;
+        } else if in_l && !matches!(c, ' ' | '\'' | '’' | '-' | '.' | '&') {
+            out.push((true, &text[start..last_l_end]));
+            start = last_l_end;
+            in_l = false;
+        }
+    }
+    if in_l {
+        out.push((true, &text[start..last_l_end]));
+        start = last_l_end;
+    }
+    if start < text.len() {
+        out.push((false, &text[start..]));
+    }
+    out
 }
 
 /// A word written only in Latin letters.
