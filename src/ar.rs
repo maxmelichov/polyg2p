@@ -162,9 +162,11 @@ impl Dialect {
     /// How ث ذ ظ are read.
     fn interdentals(self) -> Interdentals {
         match self {
-            Dialect::Lebanese | Dialect::Syrian | Dialect::Moroccan | Dialect::Algerian => Interdentals::Stops,
-            // Egypt and the Hijaz: learned words have s z zˤ, inherited words t d dˤ
-            Dialect::Egyptian | Dialect::Saidi | Dialect::Hijazi => Interdentals::InheritedSibilant,
+            Dialect::Moroccan | Dialect::Algerian => Interdentals::Stops,
+            Dialect::Lebanese | Dialect::Syrian if opt("oldlev") => Interdentals::Stops,
+            // Egypt and the Hijaz: learned words have s z zˤ, inherited words t d dˤ. Damascus and Beirut too
+            // (masalan, saqāfe against tlāte, tūm)
+            Dialect::Egyptian | Dialect::Saidi | Dialect::Hijazi | Dialect::Lebanese | Dialect::Syrian => Interdentals::InheritedSibilant,
             // Khartoum: s z in learned words, as its descriptions say
             Dialect::Sudanese if !opt("oldsd") => Interdentals::InheritedSibilant,
             Dialect::Sudanese => Interdentals::Inherited,
@@ -210,7 +212,7 @@ impl Dialect {
 
     /// The conservative peninsular varieties keep ay / aw (bayt, yawm) where the others have ē / ō.
     /// A reflex this variety does not have, though its region's pooled measurements and the tagger may offer
-    /// it: Upper Egypt has g for ق and dʒ for ج where Cairo has ʔ and g. `kind`: 0 ق, 1 ج, 5 ظ, 6 ض.
+    /// it: Upper Egypt has g for ق and dʒ for ج where Cairo has ʔ and g. `kind`: 0 ق, 1 ج, 3 ث, 4 ذ, 5 ظ, 6 ض.
     fn never(self, kind: usize, reflex: &str) -> bool {
         if opt("nonever") {
             return false;
@@ -223,9 +225,30 @@ impl Dialect {
             // k for ق is rural Palestinian. Elsewhere a k from the lexicon or the tagger stands for a devoiced g:
             // read as g where the variety has g (`heard`), not read at all where it has q or ʔ.
             (_, 0) if reflex == "k" && !matches!(self.qaf(), "k" | "g") && !opt("kq") => true,
+            // a variety that keeps θ ð has no t d for them by word: a stop from the lexicon or the tagger would
+            // split one word's forms (taːxuð, w-taːxud). Not the Levant, whose towns have stops in inherited words,
+            // nor Bahrain, where the stop is one of the two local readings (id-dahab)
+            (_, 3 | 4) if self.interdentals() == Interdentals::Kept && self.region() != Region::Lev && self != Dialect::Bahraini && !opt("keptstops") => {
+                matches!(reflex, "t" | "d")
+            }
             (Dialect::Saidi, 0) => reflex == "ʔ",
             (Dialect::Saidi, 1) => reflex == "g",
             (Dialect::Egyptian, 0) => reflex == "g",
+            _ => false,
+        }
+    }
+
+    /// A reading of ث ذ ظ that the tagger may not choose for this variety (the word lists and the variety decide
+    /// then; a lexicon entry is still read). The tagger's reading is its region's, and it carried the learned
+    /// reading into everyday words: θ ð into Cairo (θalāta, ðahab), s z zˤ into the varieties that keep θ ð ðˤ
+    /// (Tunis ظل zˤill).
+    fn unread(self, kind: usize, reflex: &str) -> bool {
+        if !matches!(kind, 3..=5) || opt("nounread") {
+            return false;
+        }
+        match self {
+            Dialect::Egyptian | Dialect::Saidi | Dialect::Sudanese => matches!(reflex, "θ" | "ð" | "ðˤ"),
+            _ if self.region() != Region::Lev && matches!(self.interdentals(), Interdentals::Kept | Interdentals::Inherited) => matches!(reflex, "s" | "z" | "zˤ"),
             _ => false,
         }
     }
@@ -332,12 +355,18 @@ fn lex_sym(v: &str) -> Option<&'static str> {
 /// the header is skipped). Later lines for the same (node, word) override earlier ones field by field.
 pub fn parse_lexicon(text: &str) -> std::collections::HashMap<(String, String), LexEntry> {
     let mut m: std::collections::HashMap<(String, String), LexEntry> = std::collections::HashMap::new();
+    let mut order: Vec<(String, String)> = Vec::new();
     for line in text.lines() {
         let f: Vec<&str> = line.split('\t').collect();
         if f.len() < 3 || line.starts_with('#') || f[0] == "node" {
             continue;
         }
-        let word: String = f[1].chars().filter(|&c| !is_mark(c) && c != TATWEEL).map(|c| if matches!(c, 'أ' | 'إ' | 'آ') { 'ا' } else { c }).collect();
+        // the word as spelled; its spelling without the hamza seats is a second key that an entry
+        // spelled that way keeps for itself: يقرأ (q) and يقرا (g) are two words to the file
+        let word: String = f[1].chars().filter(|&c| !is_mark(c) && c != TATWEEL).collect();
+        if !m.contains_key(&(f[0].to_string(), word.clone())) {
+            order.push((f[0].to_string(), word.clone()));
+        }
         let e = m.entry((f[0].to_string(), word)).or_default();
         for kv in f[2].split(';') {
             let Some((k, v)) = kv.split_once('=') else { continue };
@@ -355,7 +384,42 @@ pub fn parse_lexicon(text: &str) -> std::collections::HashMap<(String, String), 
             }
         }
     }
+    // The second keys: a word's spelling without its hamza seats, for text that leaves them out (تاخذ for تأخذ),
+    // unless the file has that spelling itself. Built in the order of the file (a map's own order changes
+    // from run to run), the later line overriding. Where several spellings fold alike, those with a hamza
+    // only at the start are the same word (أقرا and اقرا) and decide; the others fill the fields left open.
+    let mut alias: std::collections::HashMap<(String, String), LexEntry> = std::collections::HashMap::new();
+    for inner in [false, true] {
+        for (n, w) in &order {
+            let f = fold_hamza(w);
+            if f == *w || m.contains_key(&(n.clone(), f.clone())) || (fold_first_hamza(w) != f) != inner {
+                continue;
+            }
+            let e = m[&(n.clone(), w.clone())];
+            let t = alias.entry((n.clone(), f)).or_default();
+            let (a, b) = if inner { (*t, e) } else { (e, *t) };
+            *t = LexEntry {
+                qaf: a.qaf.or(b.qaf), jim: a.jim.or(b.jim), kaf: a.kaf.or(b.kaf), th: a.th.or(b.th), dh: a.dh.or(b.dh), zah: a.zah.or(b.zah),
+                dad: a.dad.or(b.dad), taa: a.taa.or(b.taa),
+            };
+        }
+    }
+    m.extend(alias);
     m
+}
+
+fn fold_hamza(w: &str) -> String {
+    w.chars().map(|c| if matches!(c, 'أ' | 'إ' | 'آ') { 'ا' } else { c }).collect()
+}
+
+/// The word with the hamza seat at its start written as a bare alif, as writers often leave it (also after one
+/// proclitic letter: وأنا). A hamza inside the word stays: it is part of the spelling (قرأ is not قرا).
+fn fold_first_hamza(w: &str) -> String {
+    let at = match w.chars().next() {
+        Some('و' | 'ف' | 'ب' | 'ل' | 'ك') => 1,
+        _ => 0,
+    };
+    w.chars().enumerate().map(|(i, c)| if i == at && matches!(c, 'أ' | 'إ' | 'آ') { 'ا' } else { c }).collect()
 }
 
 /// Install the per-word lexicon (first call wins; `G2p` calls it with the pack's `ar-lex.tsv`).
@@ -373,15 +437,19 @@ pub fn lex_lookup(d: Dialect, skel: &str) -> LexEntry {
         return out;
     }
     let path = d.path();
-    for core in cores(skel) {
-        for node in path.iter().rev() {
-            if let Some(e) = lex.get(&(node.to_string(), core.clone())) {
+    // each core as written (with its hamza seats), then without them for the fields it left open. A hamza
+    // inside the word is part of its spelling (قرأ is not قرا); the one at its start is often left unwritten
+    // (أكثر and اكثر are one word)
+    for core in cores_of(skel, false) {
+        let folded = Some(fold_hamza(&core)).filter(|f| *f != core && !core.chars().skip(1).any(|x| matches!(x, 'أ' | 'إ' | 'آ')));
+        for (key, node) in std::iter::once(core.clone()).chain(folded).flat_map(|k| path.iter().rev().map(move |n| (k.clone(), n))) {
+            if let Some(e) = lex.get(&(node.to_string(), key)) {
                 // (a region entry pools its varieties: Cairo's ʔ and g are not Upper Egypt's, nor the reverse)
                 out.qaf = out.qaf.or(e.qaf.filter(|v| !d.never(0, v)).map(|v| d.heard(0, v)));
                 out.jim = out.jim.or(e.jim.filter(|v| !d.never(1, v)));
                 out.kaf = out.kaf.or(e.kaf);
-                out.th = out.th.or(e.th);
-                out.dh = out.dh.or(e.dh);
+                out.th = out.th.or(e.th.filter(|v| !d.never(3, v)));
+                out.dh = out.dh.or(e.dh.filter(|v| !d.never(4, v)));
                 out.zah = out.zah.or(e.zah.filter(|v| !d.never(5, v)));
                 out.dad = out.dad.or(e.dad.filter(|v| !d.never(6, v)));
                 out.taa = out.taa.or(e.taa);
@@ -396,7 +464,11 @@ pub fn lex_lookup(d: Dialect, skel: &str) -> LexEntry {
 
 /// The word without one-letter proclitics and the article (أ إ آ folded to ا), as candidates for the word lists.
 fn cores(skel: &str) -> Vec<String> {
-    let s: String = skel.chars().map(|c| if matches!(c, 'أ' | 'إ' | 'آ') { 'ا' } else { c }).collect();
+    cores_of(skel, true)
+}
+
+fn cores_of(skel: &str, fold: bool) -> Vec<String> {
+    let s: String = if fold { fold_hamza(skel) } else { skel.to_string() };
     let mut out = vec![s.clone()];
     let mut cur = s.as_str();
     for p in ["و", "ف"] {
@@ -429,7 +501,7 @@ const INHERITED_STOPS: &[&str] = &[
     "ثوم", "ثور", "ثمن", "ثقيل", "ثقيلة", "ثلج", "ثوب", "ثعلب", "ذهب", "ذيل", "ذبح", "ذباب", "ذبانة", "ذقن", "ذرة",
     "ذراع", "كذب", "كذاب", "خذ", "اخذ", "خذت", "ياخذ", "بذر", "بذرة", "ظهر", "ظل", "ظفر", "نظيف", "نظيفة", "نظف", "عظم",
     "ضفر", "ذاكر", "ذكر", "ذوق", "ثدي", "ذا", "ذاك", "ذي", "ذيك", "ذاب", "ذوب", "يذوب", "ذايب", "ذاق", "يذوق", "ذيب", "ذياب", "ماخذ",
-    "ثمنية", "اثاري", "كراث",
+    "ثمنية", "اثاري", "كراث", "اثنا", "اثني", "اثنتين", "ثنتين",
 ];
 /// Gulf words read with j for ج (Kuwait, Qatar, the Emirates, Bahrain).
 const GULF_J: &[&str] = &[
@@ -437,12 +509,28 @@ const GULF_J: &[&str] = &[
     "جوع", "عجوز", "حجي", "شجرة", "جمعة",
 ];
 /// Maghrebi words read with g for ق.
+/// The words of `INHERITED_STOPS` that are one word with one reading (numerals, animals, the body, food): the
+/// list holds for them against the tagger's reading. The others have a learned twin that the tagger tells by
+/// its context (Cairo ثانية tanya "other", sanya "a second"; ذهب dahab "gold", zahab "went").
+const INHERITED_FIRM: &[&str] = &[
+    "ثلاثة", "ثلاث", "ثلاثين", "ثلث", "اثنين", "اثنا", "اثني", "اثنتين", "ثنتين", "ثمانية", "ثمان", "ثمانين", "ثمنية", "ثوم", "ثور", "ثلج", "ثوب", "ثعلب", "ذيل", "ذباب", "ذبانة",
+    "ذقن", "ذرة", "ذراع", "ظفر", "ضفر", "ظهر", "ظل", "نظيف", "نظيفة", "عظم", "ذيب", "ذياب", "كراث", "ثدي", "بذرة",
+];
+/// Words of `INHERITED_STOPS` that Damascus and Beirut say with the sibilant (kizb, zōʔ, zakar).
+const LEV_SIBILANT: &[&str] = &["كذب", "كذاب", "ذوق", "ذاق", "يذوق", "ذاكر", "ذكر"];
+/// And inherited words of theirs that the shared list does not have, because other regions say them otherwise
+/// (aktar, mitl).
+const LEV_STOPS: &[&str] = &["اكثر", "مثل", "ثالث", "ثالثة"];
+/// The written demonstratives keep d in Damascus and Beirut (hāda).
+const LEV_DEMONSTRATIVES: &[&str] = &["هذا", "هذه", "هذي", "هذول", "هذاك", "هذيك", "هاذا", "هاذه", "هاذي", "هاذول"];
 const MAG_G: &[&str] = &["قال", "قالت", "قالو", "يقول", "تقول", "نقول", "قدام", "بقرة", "قنفود", "قمح", "قصير", "قصيرة"];
 /// ك read as tʃ (ts in Najd) in the Gulf and Iraq: a short list per variety; the rest keep k. (aku and māku
 /// never have it.)
-const K_TSH: &[(&str, &[&str])] = &[("IQ", &["كلب", "سمك", "ديك", "كذب"]), ("GULF", &["كلب", "سمك", "ديك"])];
-/// More of them in everyday talk (the casual register); the default register keeps k in these.
-const K_TSH_CASUAL: &[(&str, &[&str])] = &[("IQ", &["كان", "كانت", "كانو", "كبير", "كبيرة"]), ("GULF", &["كبير", "كبيرة", "كيف", "كم"])];
+const K_TSH: &[(&str, &[&str])] = &[("IQ", &["كلب", "سمك", "ديك", "كذب"])];
+/// More of them in everyday talk (the casual register); the default register keeps k in these. Iraq's nouns
+/// above follow the descriptions of Baghdad.
+const K_TSH_CASUAL: &[(&str, &[&str])] =
+    &[("IQ", &["كان", "كانت", "كانو", "كبير", "كبيرة"]), ("GULF", &["كلب", "سمك", "ديك", "كبير", "كبيرة", "كيف", "كم"])];
 
 impl Reflex {
     fn new(d: Dialect, skel: &str) -> Reflex {
@@ -460,16 +548,31 @@ impl Reflex {
         if d.region() == Region::Mag && has(MAG_G) {
             qaf = "g";
         }
+        // the verb "read" written with its hamza is the standard word (q in every region: يقرأ); the
+        // everyday verb is written يقرا, قريت
+        if qaf != "q" && reg != Register::Casual && ["قرأ", "قرؤ", "قرئ"].iter().any(|x| skel.contains(x)) && !opt("noqara") {
+            qaf = "q";
+        }
         let jim = if matches!(d, Dialect::Gulf | Dialect::Bahraini) && has(GULF_J) { "j" } else { d.jim() };
+        // every form of the verb أخذ is an inherited word (byāxdu, axadit), not only the listed ones. Not the
+        // learned مؤاخذة (also written مواخذة) and its verb (لا تواخذني); و at the start is "and" (w-axad)
+        let axad = {
+            let f = fold_hamza(skel);
+            f.contains("اخذ") && !skel.contains("ؤاخذ") && !f.char_indices().any(|(i, _)| i > 0 && f[i..].starts_with("واخذ")) && !opt("noaxad")
+        };
+        let inherited = has(INHERITED_STOPS) || axad;
         let stops = match d.interdentals() {
             Interdentals::Kept => false,
             Interdentals::Stops => true,
-            Interdentals::Inherited | Interdentals::InheritedSibilant => has(INHERITED_STOPS),
+            Interdentals::Inherited | Interdentals::InheritedSibilant if matches!(d, Dialect::Syrian | Dialect::Lebanese) => {
+                inherited && !has(LEV_SIBILANT) || has(LEV_DEMONSTRATIVES) || has(LEV_STOPS)
+            }
+            Interdentals::Inherited | Interdentals::InheritedSibilant => inherited,
         };
         let sibilant = !stops && d.interdentals() == Interdentals::InheritedSibilant;
         let (th, dh) = if stops { ("t", "d") } else if sibilant { ("s", "z") } else { ("θ", "ð") };
-        // the Levant keeps ðˤ for ظ even where ث ذ are stops; Muscat merges ظ into dˤ
-        let zah = if sibilant { "zˤ" } else if (stops && d.region() != Region::Lev) || d == Dialect::Omani { "dˤ" } else { "ðˤ" };
+        // ظ is dˤ where ث ذ are stops; Muscat merges ظ into dˤ
+        let zah = if sibilant { "zˤ" } else if (stops && (d.region() != Region::Lev || !opt("oldlev"))) || d == Dialect::Omani { "dˤ" } else { "ðˤ" };
         let region = d.region().node();
         // Muscat and the Hijaz keep k
         let tsh = !matches!(d, Dialect::Omani | Dialect::Hijazi);
@@ -492,6 +595,20 @@ impl Reflex {
                 (e.th, e.dh, e.zah) = (e.th.filter(|v| *v == "t"), e.dh.filter(|v| *v == "d"), e.zah.filter(|v| *v == "dˤ"));
             }
             r.fixed = [e.qaf.is_some(), e.jim.is_some(), e.kaf.is_some(), e.th.is_some(), e.dh.is_some(), e.zah.is_some(), e.dad.is_some()];
+            // a word of the firm inherited list or of the tʃ list is read as its list says, whatever the tagger
+            // reads (Cairo ثوم tūm, ثلاثة talāta; Baghdad كلب tʃalb)
+            if !opt("nofixlist") {
+                if stops && d.interdentals() != Interdentals::Stops && has(INHERITED_FIRM) {
+                    (r.fixed[3], r.fixed[4], r.fixed[5]) = (true, true, true);
+                }
+                // (the verb أخذ too: byāxdu, not the tagger's byāxzu)
+                if stops && d.interdentals() != Interdentals::Stops && axad {
+                    r.fixed[4] = true;
+                }
+                if kaf != "k" {
+                    r.fixed[2] = true;
+                }
+            }
             r.qaf = e.qaf.unwrap_or(r.qaf);
             r.jim = e.jim.unwrap_or(r.jim);
             r.kaf = e.kaf.unwrap_or(r.kaf);
@@ -955,7 +1072,7 @@ fn consonant_of(l: &Letter, r: &Reflex, d: Dialect) -> Option<&'static str> {
         // two the variety decides, and the tagger only says g or j
         Some("dʒ" | "ʒ") if kind == 1 && matches!(consonant(l.c, r), Some("dʒ" | "ʒ")) && !opt("jimreading") => consonant(l.c, r),
         // (the casual register does not take the standard reading from the tagger either)
-        Some(m) if d.colloquial() && (!r.fixed[kind] || opt("modelfirst")) && !opt("nomodel") && !d.never(kind, m) && !(register() == Register::Casual && (standard(kind).contains(&m) || matches!(kind, 3..=5) && !matches!(m, "t" | "d" | "dˤ"))) => Some(d.heard(kind, m)),
+        Some(m) if d.colloquial() && (!r.fixed[kind] || opt("modelfirst")) && !opt("nomodel") && !d.never(kind, m) && !d.unread(kind, m) && !(register() == Register::Casual && (standard(kind).contains(&m) || matches!(kind, 3..=5) && !matches!(m, "t" | "d" | "dˤ"))) => Some(d.heard(kind, m)),
         _ => consonant(l.c, r),
     }
 }
@@ -1341,12 +1458,24 @@ const COLLOQ_LEX: &[(&str, &str, &str)] = &[
     ("هو", "GULF", "h u w a"),
     ("كانت", "GULF", "k aː n a t"),
     ("شلون", "GULF", "ʃ l oː n"),
+    ("شلونك", "GULF", "ʃ l oː n a k"),
+    ("شلونج", "GULF", "ʃ l oː n i tʃ"),
+    ("شلونكم", "GULF", "ʃ l oː n k u m"),
+    ("شلونه", "GULF", "ʃ l oː n a"),
+    ("شلونها", "GULF", "ʃ l oː n h a"),
+    ("شلونهم", "GULF", "ʃ l oː n h u m"),
     ("وايد", "GULF", "w aː j i d"),
     ("الحين", "GULF", "a l ħ iː n"),
     ("هي", "IQ", "h i j j a"),
     ("هو", "IQ", "h u w w a"),
     ("كانت", "IQ", "k aː n a t"),
     ("شلون", "IQ", "ʃ l oː n"),
+    ("شلونك", "IQ", "ʃ l oː n a k"),
+    ("شلونج", "IQ", "ʃ l oː n i tʃ"),
+    ("شلونكم", "IQ", "ʃ l oː n k u m"),
+    ("شلونه", "IQ", "ʃ l oː n a"),
+    ("شلونها", "IQ", "ʃ l oː n h a"),
+    ("شلونهم", "IQ", "ʃ l oː n h u m"),
     ("اكو", "IQ", "a k u"),
     ("ماكو", "IQ", "m aː k u"),
     // Maghreb
@@ -1988,7 +2117,8 @@ pub fn diacritize(tg: &crate::tagger::Tagger, text: &str, d: Dialect) -> String 
                     let name = tg.cons_vocab.get(best).map(String::as_str).unwrap_or("");
                     let word_end = plain.get(start + k - off + 1).is_none_or(|&n| !(('\u{0621}'..='\u{064A}').contains(&n) || "پڤچگ".contains(n)));
                     // the construct state needs a second noun: tāʾ marbūṭa takes its t only when a word follows
-                    let followed = plain[start + k - off + 1..].iter().find(|&&n| n != ' ').is_some_and(|&n| is_ar(n));
+                    let followed = plain[start + k - off + 1..].iter().find(|&&n| n != ' ').is_some_and(|&n| is_ar(n))
+                        && !(c == 'ة' && d.colloquial() && !opt("oldconstruct") && no_construct(&plain, start + k - off));
                     if let Some(idx) = readings(c).iter().position(|r| *r == name).filter(|&i| 1.0 / z >= tau && (c != 'ة' || i == 1 && word_end && followed)) {
                         out.push(READING[idx]);
                     } else if c == 'ة' && word_end && !followed {
@@ -2032,6 +2162,108 @@ pub fn diacritize(tg: &crate::tagger::Tagger, text: &str, d: Dialect) -> String 
             }
         }
         start = end;
+    }
+    if opt("norepair") { out } else { repair_marks(&out, d, &given) }
+}
+
+/// Numerals and question words written with ة that are not the head of a construct in the dialects (talāta,
+/// not talātit), and the words after which nothing is: prepositions, the possessive particles and the
+/// demonstratives (tlāta dyāl ən-nās). Not ما and اللي: liɣāyit ma, ʕayyinit illi.
+const NO_CONSTRUCT: &[&str] = &[
+    "ثلاثة", "تلاتة", "ثلاثه", "اربعة", "أربعة", "خمسة", "ستة", "سبعة", "ثمانية", "تمانية", "تسعة", "عشرة", "شنوة", "شنية", "برشة", "هكة", "توة",
+];
+const NOT_A_NOUN: &[&str] = &[
+    "ديال", "متاع", "تاع", "نتاع", "بتاع", "بتاعت", "في", "فى", "من", "على", "عن", "مع", "الى", "إلى", "او", "أو", "هذا", "هذه", "هذي", "هاد",
+    "هادي", "ده", "دي", "هو", "هي",
+];
+
+/// An Arabic letter (not a mark, a digit or a sign).
+fn is_letter(c: char) -> bool {
+    (('\u{0621}'..='\u{064A}').contains(&c) && c != TATWEEL) || "پڤچگ".contains(c)
+}
+
+/// ة at `p` in `plain` ends a word that the dialects do not read in the construct state before the next one.
+fn no_construct(plain: &[char], p: usize) -> bool {
+    let a = plain[..p].iter().rposition(|&c| !is_letter(c)).map_or(0, |i| i + 1);
+    let word: String = plain[a..=p].iter().collect();
+    let next: String = plain[p + 1..].iter().skip_while(|&&c| c == ' ').take_while(|&&c| is_letter(c)).collect();
+    let bare = |w: &str| ["و", "ف"].iter().find_map(|x| w.strip_prefix(x).filter(|r| r.chars().count() >= 3)).map_or(w.to_string(), str::to_string);
+    NO_CONSTRUCT.contains(&bare(&word).as_str()) || NOT_A_NOUN.contains(&next.as_str()) || NOT_A_NOUN.contains(&bare(&next).as_str())
+}
+
+/// Marks of the tagger that no word has, put right before the rules read them:
+/// - a doubled letter with sukūn before a final ي (تسوّْي): the ي is the vowel (tsawwi, not tsawwj);
+/// - سنة with u and no doubled n is neither sana nor sunna: sana;
+/// - ميز in Iraq and the Gulf is the table, mēz;
+/// - Khartoum has no cluster at the start of a word (kabīr, kitāb, takūn): a first letter with sukūn takes a
+///   vowel. The tagger starts 0.8% of Khartoum's words with one, most of them verbs.
+fn repair_marks(text: &str, d: Dialect, given: &[String]) -> String {
+    let chars: Vec<char> = text.chars().collect();
+    let in_word = |x: char| is_letter(x) || is_mark(x);
+    let mut out = String::with_capacity(text.len());
+    let mut a = 0;
+    // `given`: the marks the writer put on each unmarked character of the text, in order (empty: none written)
+    let mut at = 0;
+    while a < chars.len() {
+        let b = a + chars[a..].iter().position(|&x| in_word(x) != in_word(chars[a])).unwrap_or(chars.len() - a);
+        let run = &chars[a..b];
+        a = b;
+        let first = at;
+        at += run.iter().filter(|x| !is_mark(**x)).count();
+        if !is_letter(run[0]) {
+            out.extend(run);
+            continue;
+        }
+        // the letters of the word, each with its marks (the reading marks among them stay where they are)
+        let mut l: Vec<(char, Vec<char>)> = Vec::new();
+        for &x in run {
+            match l.last_mut() {
+                Some(last) if is_mark(x) => last.1.push(x),
+                _ => l.push((x, Vec::new())),
+            }
+        }
+        let n = l.len();
+        let swap = |m: &mut Vec<char>, from: char, to: char| m.iter_mut().filter(|x| **x == from).for_each(|x| *x = to);
+        if n >= 2 && l[n - 1].0 == 'ي' && l[n - 2].1.contains(&SHADDA) && l[n - 2].1.contains(&SUKUN) {
+            swap(&mut l[n - 2].1, SUKUN, KASRA);
+        }
+        let skel: String = l.iter().map(|x| x.0).collect();
+        if cores(&skel).iter().any(|x| x == "سنة") {
+            if let (Some(k), Some(j)) = (l.iter().rposition(|x| x.0 == 'س'), l.iter().rposition(|x| x.0 == 'ن')) {
+                if l[k].1.contains(&DAMMA) && !l[j].1.contains(&SHADDA) {
+                    // a damma the writer put there is the word sunna, written without its shadda
+                    if given.get(first + k).is_some_and(|g| g.contains(DAMMA)) {
+                        l[j].1.insert(0, SHADDA);
+                    } else {
+                        swap(&mut l[k].1, DAMMA, FATHA);
+                    }
+                }
+            }
+        }
+        // Iraq and the Gulf: ميز is the table (mēz), which the tagger reads as the verb mayyiz or as mīz
+        if matches!(d.region(), Region::Iq | Region::Gulf) && n >= 3 && skel.ends_with("ميز") && cores(&skel).iter().any(|x| x == "ميز") {
+            (l[n - 3].1, l[n - 2].1, l[n - 1].1) = (vec![FATHA], vec![SUKUN], Vec::new());
+        }
+        // (not w- before a hamza: w-ana, w-iza)
+        let hamza = |x: char| matches!(x, 'ا' | 'أ' | 'إ' | 'آ' | 'ء');
+        if d == Dialect::Sudanese && n >= 3 && l[0].1.contains(&SUKUN) && !hamza(l[0].0) && !hamza(l[1].0) {
+            // ta- ya- na- of the verb (takūn), bi- before them, mu- of the participle (musāfir), u before ū
+            // (gurūʃ), i before ā (kitāb), else a (kabīr)
+            let long = |v: char, x: char| l[1].1.contains(&v) && l[2].0 == x;
+            let v = match l[0].0 {
+                'ت' | 'ي' | 'ن' => FATHA,
+                'ب' => KASRA,
+                'م' => DAMMA,
+                _ if long(DAMMA, 'و') => DAMMA,
+                _ if long(FATHA, 'ا') => KASRA,
+                _ => FATHA,
+            };
+            swap(&mut l[0].1, SUKUN, v);
+        }
+        for (x, m) in l {
+            out.push(x);
+            out.extend(m);
+        }
     }
     out
 }

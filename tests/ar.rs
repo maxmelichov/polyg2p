@@ -68,7 +68,9 @@ fn sub_dialect_consonants() {
     assert_eq!(ar("ar-eg", "ثَلْج"), "ˈtalg");
     assert_eq!(ar("ar-tn", "ثَلْج"), "ˈθalʒ");
     assert_eq!(ar("ar-eg", "ظُهْر"), "ˈdˤuhr");
-    assert_eq!(ar("ar-sy", "ظُهْر"), "ˈðˤuhr");
+    assert_eq!(ar("ar-sy", "ظُهْر"), "ˈdˤuhr");
+    // Damascus: s z in learned words, t d in the inherited ones
+    assert_eq!((ar("ar-sy", "مَثَلاً"), ar("ar-sy", "ثُوم"), ar("ar-ma", "مَثَلاً")), ("ˈmasalan".into(), "ˈtuːm".into(), "ˈmətlan".into()));
 }
 
 /// Lexicon variants resolve most specific first: sub-dialect, region, every dialect.

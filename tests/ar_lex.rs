@@ -8,7 +8,7 @@ fn lexicon_overrides_by_node() {
     std::fs::create_dir_all(&dir).unwrap();
     std::fs::write(
         dir.join("ar-lex.tsv"),
-        "node\tword\tslots\nLEV\tقَلْب\tq=q\nar-lb\tقلب\tq=g\nGULF\tورق\tq=k\nEG\tورق\tq=k\nLEV\tمدرسة\tta=a\nGULF\tثلاثة\tth=t\nGULF\tثوم\tbogus=x;th=nope\n",
+        "node\tword\tslots\nLEV\tقَلْب\tq=q\nar-lb\tقلب\tq=g\nGULF\tورق\tq=k\nEG\tورق\tq=k\nLEV\tمدرسة\tta=a\nLEV\tثلاثة\tth=t\nLEV\tثوم\tbogus=x;th=nope\nGULF\tيقرأ\tq=q\nGULF\tيقرا\tq=g\nLEV\tأكثر\tk=k\nLEV\tاكثر\tth=t\nGULF\tوتأخذ\tdh=d\nGULF\tثالث\tth=t\nLEV\tوتأخذ\tdh=d\nar-bh\tالذهب\tdh=d\nGULF\tذهب\tdh=d\n",
     )
     .unwrap();
     let g = G2p::new(Some(&dir));
@@ -21,8 +21,22 @@ fn lexicon_overrides_by_node() {
     // tāʾ marbūṭa vowel from the lexicon (the Levant default is -e)
     assert!(ar("ar-lb", "مَدْرَسَة").ends_with('a'), "{}", ar("ar-lb", "مَدْرَسَة"));
     // interdentals; unknown kinds and values are ignored
-    assert!(ar("ar-gulf", "ثَلَاثَة").starts_with("t"), "{}", ar("ar-gulf", "ثَلَاثَة"));
-    assert!(ar("ar-gulf", "ثُوم").contains('θ'));
+    assert!(ar("ar-jo", "ثَلَاثَة").starts_with("t"), "{}", ar("ar-jo", "ثَلَاثَة"));
+    assert!(ar("ar-jo", "ثُوم").contains('θ'));
+    // a word keeps its hamza spelling (يقرأ q, يقرا g); the fields it leaves open come from its spelling without
+    // the initial hamza (أكثر: th from اكثر)
+    assert_eq!((ar("ar-gulf", "يِقْرَأ"), ar("ar-gulf", "يِقْرَا")), ("ˈjiqraʔ".into(), "ˈjigra".into()));
+    assert!(ar("ar-jo", "أَكْثَر").contains('t'), "{}", ar("ar-jo", "أَكْثَر"));
+    // a variety that keeps θ ð reads no stop for them from the file (one word, one reading: taːxuð, w-taːxuð);
+    // the Levant does
+    for code in ["ar-gulf", "ar-najd", "ar-iq", "ar-tn"] {
+        let (a, b, c) = (ar(code, "تَأْخُذ"), ar(code, "وَتَأْخُذ"), ar(code, "ثَالِث"));
+        assert!(a.ends_with('ð') && b.ends_with('ð') && c.starts_with("ˈθ"), "{code} {a} {b} {c}");
+    }
+    assert!(ar("ar-jo", "وَتَأْخُذ").ends_with('d'), "{}", ar("ar-jo", "وَتَأْخُذ"));
+    // Bahrain reads the file's stops, its own and its region's; the rest of the Gulf does not
+    assert_eq!((ar("ar-bh", "الذَهَب"), ar("ar-bh", "ذَهَب")), ("idˈdahab".into(), "ˈdahab".into()));
+    assert_eq!((ar("ar-gulf", "الذَهَب"), ar("ar-gulf", "ذَهَب")), ("iðˈðahab".into(), "ˈðahab".into()));
     // MSA never reads the dialect lexicon; a word outside it keeps the rules
     assert_eq!(ar("ar", "قَلْب"), "ˈqalb");
     assert_eq!(ar("ar-sy", "قَمَر"), "ˈʔamar");
