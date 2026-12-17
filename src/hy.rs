@@ -4,14 +4,18 @@
 //! aspirates `tʰ kʰ pʰ tsʰ tʃʰ` (թ ք փ ց չ), plain `t k p ts tʃ` (տ կ պ ծ ճ), voiced `b d ɡ dz dʒ` (բ դ գ
 //! ձ ջ), `ʀ` for ղ (espeak's symbol), `ɹ` for ր before a vowel and `r` elsewhere (espeak writes
 //! ռ `r` always), `ɪ` for յ after a vowel (`ձայն` dzˈaɪn) and `j` elsewhere, `vo` for a word-initial ո and
-//! `je` for a word-initial ե, ու as `u`, և as `ev` (`jev` word-initially).
+//! `je` for a word-initial ե, ու as `u`, և as `ev` (`jev` word-initially and after a vowel).
 //!
 //! Stress (espeak's placement, measured on 3 000 words): `ˈ` before the vowel of the last syllable,
 //! `ˌ` on every odd syllable (1st, 3rd, ...) up to but not including the penultimate.
 //!
 //! A schwa is written for an unwritten vowel in a word-initial two-consonant cluster (`բրդյա` bərdjˈa,
 //! `քնար` kʰənˈar), except a sibilant before an obstruent (`ստանալ` stanˈal, `սպիտակ` spitˈak), as espeak and
-//! the Wiktionary data do; medial epenthesis is not predicted.
+//! the Wiktionary data do. Inside a word, r between two consonants and n/m between two obstruents take a schwa
+//! before them (ակնկալիք akənkalˈikʰ), as do a final ռն (խառն χˈarən) and a final vs (ևս jˈevəs).
+//!
+//! Voicing: դ and ձ after ր are voiceless aspirates (վարդ vˈartʰ, բարձր), and գ ջ too before an obstruent or ն;
+//! ջ is tʃʰ in the roots առաջ, մեջ, միջ; վ after a vowel before a voiceless obstruent is f (Մովսես mofsˈes).
 
 use crate::Out;
 
@@ -67,6 +71,25 @@ fn is_vowel(p: &str) -> bool {
     matches!(p, "a" | "e" | "i" | "o" | "u" | "ə" | "ɪ")
 }
 
+/// Roots in which ջ is read tʃʰ; the second field is the index of ջ in the root.
+const ROOTS_TSH: [(&str, usize); 3] = [("առաջ", 3), ("մեջ", 2), ("միջ", 2)];
+
+/// The root occurs in `src` with its marked letter at position `i`, and is not the surname suffix -ջյան.
+fn in_root(src: &[char], i: usize, roots: &[(&str, usize)]) -> bool {
+    if src.get(i + 1) == Some(&'յ') && src.get(i + 2) == Some(&'ա') && src.get(i + 3) == Some(&'ն') && i + 4 == src.len() {
+        return false;
+    }
+    roots.iter().any(|(r, k)| {
+        let r: Vec<char> = r.chars().collect();
+        i >= *k && i - k + r.len() <= src.len() && src[i - k..i - k + r.len()] == r[..]
+    })
+}
+
+/// A consonant letter (ւ only occurs in ու, a vowel; և begins with a vowel).
+fn is_cons_letter(c: char) -> bool {
+    c != 'ւ' && c != 'և' && base(c).is_some_and(|p| !is_vowel(p))
+}
+
 const COPULA_NO_GLIDE: [&str; 4] = ["եմ", "ենք", "եք", "են"];
 
 pub fn word(lw: &str) -> String {
@@ -84,7 +107,8 @@ pub fn word(lw: &str) -> String {
             continue;
         }
         if c == 'և' {
-            if ph.is_empty() {
+            // և is jev at the start of a word and after a vowel (նաև najˈev, այլև), ev after a consonant
+            if ph.is_empty() || prev_vowel {
                 ph.push("j".into());
             }
             ph.push("e".into());
@@ -109,6 +133,20 @@ pub fn word(lw: &str) -> String {
                 "o"
             }
             'յ' if prev_vowel => "ɪ",
+            // ջ is a voiceless aspirate in the roots առաջ, մեջ, միջ (առաջին aɹatʃʰˈin, մեջ mˈetʃʰ, միջազգային)
+            'ջ' if in_root(&src, i, &ROOTS_TSH) => "tʃʰ",
+            // գ is kʰ in the root օգն- (օգնել okʰnˈel)
+            'գ' if i == 1 && src[0] == 'օ' && next == Some('ն') => "kʰ",
+            // after ր: դ and ձ are voiceless aspirates (վարդ vartʰ, բարձր bartsʰəɹ); գ and ջ before a consonant
+            // other than a sonorant or յ (երգչուհի, վերջնական). Other voiced stops after ր keep their voicing (երբեմն is mixed in use).
+            'դ' if prev_char == Some('ր') => "tʰ",
+            'ձ' if prev_char == Some('ր') => "tsʰ",
+            'գ' | 'ջ' if prev_char == Some('ր') && next.is_some_and(|n| is_cons_letter(n) && !"յրռլմվ".contains(n)) => {
+                if c == 'գ' { "kʰ" } else { "tʃʰ" }
+            }
+            // վ after a vowel before a voiceless obstruent is f (Մովսես mofsˈes, ավտոբուս)
+            // (not in a final վս, which takes a schwa instead: հյուրովս)
+            'վ' if prev_vowel && next.is_some_and(|n| "պտկփթքծցճչսշխ".contains(n)) && !(next == Some('ս') && i + 2 == src.len()) => "f",
             // ղ before an obstruent is χ and a following voiced stop or affricate is voiceless
             'ղ' if next.is_some_and(|n| "բգդձջկտպթցչծճխսշ".contains(n)) => "χ",
             'ր' if !next.is_some_and(|n| n == 'և' || base(n).is_some_and(is_vowel) && !(n == 'ւ') || n == 'ո' && src.get(i + 2) != Some(&'ւ')) => "r",
@@ -135,6 +173,23 @@ pub fn word(lw: &str) -> String {
             ph.insert(1, "ǝ".into()); // epenthetic: not a syllable for stress
         }
     }
+    // inside a word, r between two consonants and n/m between two obstruents is syllabic: a schwa is written before
+    // it (երկրպագու, ժողովրդական, ակնկալիք akənkalˈikʰ); a stem-initial cluster is handled above
+    let obstruent = |p: &str| {
+        matches!(p, "b" | "d" | "ɡ" | "p" | "t" | "k" | "ts" | "dz" | "tʃ" | "dʒ" | "tʰ" | "kʰ" | "pʰ" | "tsʰ" | "tʃʰ" | "χ" | "s" | "ʃ" | "z" | "ʒ" | "f")
+    };
+    let consonant = |p: &str| !is_vowel(p) && p != "j" && p != "ǝ";
+    let mut k = 1;
+    while k + 1 < ph.len() {
+        let (a, b, c) = (ph[k - 1].as_str(), ph[k].as_str(), ph[k + 1].as_str());
+        let r_mid = matches!(b, "ɹ" | "r") && consonant(a) && consonant(c);
+        let n_mid = matches!(b, "n" | "m") && obstruent(a) && obstruent(c);
+        if r_mid || n_mid {
+            ph.insert(k, "ǝ".into());
+            k += 1;
+        }
+        k += 1;
+    }
     // a word-final obstruent + r/n/l cluster takes a schwa between (ալեբաստր alebastǝr, ազդր azdǝr)
     let stop = |p: &str| matches!(p, "b" | "d" | "ɡ" | "p" | "t" | "k" | "ts" | "dz" | "tʃ" | "dʒ" | "tʰ" | "kʰ" | "pʰ" | "tsʰ" | "tʃʰ" | "χ" | "s" | "ʃ" | "z");
     let mut k = 1;
@@ -148,6 +203,11 @@ pub fn word(lw: &str) -> String {
             k += 1;
         }
         k += 1;
+    }
+    // a final ռն and a final vs (ևս, այլևս) take a schwa: խառն χarən, ևս jevəs
+    let n = ph.len();
+    if n >= 3 && (src.ends_with(&['ռ', 'ն']) || ph[n - 2] == "v" && ph[n - 1] == "s" && is_vowel(&ph[n - 3])) {
+        ph.insert(n - 1, "ǝ".into());
     }
     let nucleus = |p: &str| is_vowel(p) && p != "ɪ" && p != "ǝ";
     let n_syl = ph.iter().filter(|p| nucleus(p)).count();
@@ -254,6 +314,24 @@ mod tests {
             ("քնար", "kʰənˈar"),
             ("շնորհակալություն", "ʃənˌorhakˌalutʰjˈun"),
             ("հայերեն", "hˌaɪeɹˈen"),
+        ] {
+            assert_eq!(word(w), p, "{w}");
+        }
+    }
+
+    #[test]
+    fn devoicing_and_syllabic_consonants() {
+        for (w, p) in [
+            ("բարձր", "bˈartsʰər"),
+            ("երգչուհի", "jˌerkʰtʃʰuhˈi"),
+            ("առաջին", "ˌaratʃʰˈin"),
+            ("մեջ", "mˈetʃʰ"),
+            ("նաև", "najˈev"),
+            ("Մովսես", "mofsˈes"),
+            ("ժողովրդական", "ʒˌoʀovərtʰakˈan"),
+            ("ակնկալիք", "ˌakənkalˈikʰ"),
+            ("խառն", "χˈarən"),
+            ("ևս", "jˈevəs"),
         ] {
             assert_eq!(word(w), p, "{w}");
         }
