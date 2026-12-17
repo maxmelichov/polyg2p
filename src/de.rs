@@ -1050,11 +1050,12 @@ fn open_head(seg: &str) -> bool {
 
 /// Split a word into compound parts (each with its linking element) using the stem list: fewest parts,
 /// every part a listed stem with prefixes/endings, except that the head may be an unlisted word of five or
-/// more letters when the first part is a listed stem of four or more. None for fewer than two parts.
+/// more letters when the first part is a listed stem of four or more. None for fewer than two parts, and for
+/// tokens over 64 letters (the search is quadratic in the length; no real compound is that long).
 pub fn split_compound(w: &str) -> Option<Vec<String>> {
     let c: Vec<char> = w.chars().collect();
     let n = c.len();
-    if n < 7 {
+    if !(7..=64).contains(&n) {
         return None;
     }
     let s = |a: usize, b: usize| -> String { c[a..b].iter().collect() };

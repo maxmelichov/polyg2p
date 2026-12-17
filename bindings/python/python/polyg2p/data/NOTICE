@@ -11,6 +11,9 @@ Data files and their sources
 data/en_func.tsv, data/en_merge.tsv, data/de_func.tsv, data/hetero_<lang>.tsv
     Short lists of function-word forms and of heteronyms with their readings, written by the polyg2p authors.
 
+data/de_stems.txt
+    A list of common German word stems used to split compounds, written by the polyg2p authors.
+
 da.lex (Danish lexicon)
     Converted from the NST Pronunciation Lexicon for Danish (dan030224NST.pron), published by Språkbanken at
     the National Library of Norway (https://www.nb.no/sprakbanken/en/resource-catalogue/oai-nb-no-sbr-26/),
