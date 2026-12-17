@@ -179,8 +179,28 @@ ja (src/ja.rs, src/ja_mecab.rs, src/ja_njd.rs, src/ja_tables.rs): a Rust port of
     LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY
     OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-    The MeCab reader follows MeCab 0.996 as bundled with Open JTalk (MeCab: Copyright (c) 2001-2008 Taku Kudo,
-    Copyright (c) 2004-2008 Nippon Telegraph and Telephone Corporation; available under the BSD licence among others).
+    src/ja_mecab.rs follows the tokenizer and Viterbi search of MeCab 0.996 as bundled with Open JTalk 1.11
+    (open_jtalk-1.11/src/mecab), which Open JTalk distributes under the following licence (src/mecab/COPYING,
+    reproduced as written):
+
+    Copyright (c) 2001-2008, Taku Kudo
+    Copyright (c) 2004-2008, Nippon Telegraph and Telephone Corporation
+    All rights reserved.
+    Redistribution and use in source and binary forms, with or without modification, are permitted provided that
+    the following conditions are met:
+     * Redistributions of source code must retain the above copyright notice, this list of conditions and the
+       following disclaimer.
+     * Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the
+       following disclaimer in the documentation and/or other materials provided with the distribution.
+     * Neither the name of the Nippon Telegraph and Telegraph Corporation nor the names of its contributors may be
+       used to endorse or promote products derived from this software without specific prior written permission.
+    THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED
+    WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+    PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT,
+    INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE
+    GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
+    LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY
+    OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ja-dic/ (Japanese dictionary, optional data pack, not in the wheel): open_jtalk_dic_utf_8-1.11, the Open JTalk
     build of NAIST-jdic. Its COPYING file carries three modified BSD notices: Nara Institute of Science and

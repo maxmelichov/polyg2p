@@ -2,7 +2,9 @@
 
 A Rust port of the Open JTalk 1.11 front end (`src/ja.rs`, `src/ja_mecab.rs`, `src/ja_njd.rs`,
 `src/ja_tables.rs`). Needs the Open JTalk dictionary (`open_jtalk_dic_utf_8-1.11`) as `ja-dic/`
-in the data directory; without it `ja` returns empty strings.
+in the data directory. Without it, or with a missing or damaged file, `g2p ja` exits with status 2
+and Python raises, naming the file (`G2p::phonemize` returns an empty string; `G2p::japanese_status`
+gives the reason).
 
 1. `text2mecab`: ASCII and half-width katakana to full width.
 2. MeCab tokenizer and Viterbi search over the compiled dictionary (`sys.dic`, `unk.dic`,
@@ -36,9 +38,9 @@ consonant, geminates doubled (`ʔ` before a vowel or a pause). Pauses keep `,` `
 ## Agreement with Open JTalk
 
 Word chain (surface, reading, accent, mora count, chain flag) against pyopenjtalk 0.4.1
-`run_frontend`, devoicing marks removed: identical on all 5,000 JSUT basic5000 sentences, all
-3,000 JVS kana-benchmark sentences and a set of number/counter/half-width cases. This is
-agreement with Open JTalk, not accuracy.
+`run_frontend`, devoicing marks removed: identical on 6,171 unique sentences (JSUT basic5000,
+4,995 distinct; the JVS kana benchmark, 2,999 distinct, 1,838 of them also in JSUT; 15
+number/counter/half-width cases). This is agreement with Open JTalk, not accuracy.
 
 ## Accuracy
 

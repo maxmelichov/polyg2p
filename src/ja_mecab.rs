@@ -1,3 +1,8 @@
+// Port of MeCab 0.996 as bundled with Open JTalk 1.11 (r9y9/open_jtalk), BSD licence:
+// Copyright (c) 2001-2008, Taku Kudo
+// Copyright (c) 2004-2008, Nippon Telegraph and Telephone Corporation
+// and of Open JTalk 1.11, modified BSD licence:
+// Copyright (c) 2008-2016 Nagoya Institute of Technology, Department of Computer Science. See NOTICE.
 //! Morphological analysis for Japanese: a reader for MeCab's compiled dictionary format
 //! (`sys.dic`, `unk.dic`, `matrix.bin`, `char.bin`) and its Viterbi search, written to give
 //! the same best path as MeCab 0.996 as bundled with Open JTalk 1.11 (modified BSD; see NOTICE),
@@ -49,11 +54,12 @@ impl Dic {
     fn open(path: &Path) -> io::Result<Dic> {
         let map = unsafe { Mmap::map(&File::open(path)?)? };
         if map.len() < DIC_HEADER {
-            return Err(bad("dictionary too short"));
+            return Err(bad("too short for a MeCab dictionary"));
         }
-        let magic = u32_at(&map, 0);
-        if (magic ^ DIC_MAGIC) as usize != map.len() {
-            return Err(bad("not a MeCab dictionary (bad magic)"));
+        // the magic number is the file size xor a constant: a truncated or padded copy fails here too
+        let want = (u32_at(&map, 0) ^ DIC_MAGIC) as usize;
+        if want != map.len() {
+            return Err(bad(&format!("not a MeCab dictionary, or truncated (its header gives {want} bytes, the file has {})", map.len())));
         }
         let dsize = u32_at(&map, 24) as usize;
         let tsize = u32_at(&map, 28) as usize;
@@ -64,7 +70,7 @@ impl Dic {
             return Err(bad("the Japanese dictionary must be compiled as UTF-8"));
         }
         if DIC_HEADER + dsize + tsize + fsize > map.len() {
-            return Err(bad("dictionary sizes do not match the file"));
+            return Err(bad("section sizes do not match the file (truncated?)"));
         }
         Ok(Dic { da: DIC_HEADER, da_units: dsize / 8, tok: DIC_HEADER + dsize, feat: DIC_HEADER + dsize + tsize, feat_len: fsize, map })
     }
@@ -190,25 +196,32 @@ pub struct Mecab {
 
 impl Mecab {
     /// Opens `sys.dic`, `unk.dic`, `matrix.bin` and `char.bin` in `dir`.
+    /// An error names the file it concerns.
     pub fn open(dir: &Path) -> io::Result<Mecab> {
-        let sys = Dic::open(&dir.join("sys.dic"))?;
-        let unk = Dic::open(&dir.join("unk.dic"))?;
-        let matrix = unsafe { Mmap::map(&File::open(dir.join("matrix.bin"))?)? };
+        // the error of a file, prefixed with its path
+        let at = |name: &str| {
+            let p = dir.join(name);
+            move |e: io::Error| io::Error::new(e.kind(), format!("{}: {e}", p.display()))
+        };
+        let map = |name: &str| File::open(dir.join(name)).and_then(|f| unsafe { Mmap::map(&f) }).map_err(at(name));
+        let sys = Dic::open(&dir.join("sys.dic")).map_err(at("sys.dic"))?;
+        let unk = Dic::open(&dir.join("unk.dic")).map_err(at("unk.dic"))?;
+        let matrix = map("matrix.bin")?;
         if matrix.len() < 4 {
-            return Err(bad("matrix.bin too short"));
+            return Err(at("matrix.bin")(bad("too short")));
         }
         let lsize = u16_at(&matrix, 0) as usize;
         let rsize = u16_at(&matrix, 2) as usize;
         if matrix.len() != 4 + 2 * lsize * rsize {
-            return Err(bad("matrix.bin size does not match its header"));
+            return Err(at("matrix.bin")(bad("size does not match its header")));
         }
-        let chars = unsafe { Mmap::map(&File::open(dir.join("char.bin"))?)? };
+        let chars = map("char.bin")?;
         if chars.len() < 4 {
-            return Err(bad("char.bin too short"));
+            return Err(at("char.bin")(bad("too short")));
         }
         let csize = u32_at(&chars, 0) as usize;
         if chars.len() != 4 + 32 * csize + 4 * 0xffff {
-            return Err(bad("char.bin size does not match its header"));
+            return Err(at("char.bin")(bad("size does not match its header")));
         }
         let mut unk_tokens = Vec::with_capacity(csize);
         for i in 0..csize {
@@ -251,10 +264,11 @@ impl Mecab {
     }
 
     /// `seekToOtherType`: from `p`, skip characters while each shares a class bit with the one before
-    /// (starting from `c`). Returns (end, class of the failing character, its byte length, characters skipped).
-    fn seek_other(&self, s: &[u8], mut p: usize, mut c: CharInfo) -> (usize, CharInfo, usize, usize) {
+    /// (starting from `c`), at most `limit` of them. Returns (end, class of the failing character, its byte
+    /// length, characters skipped).
+    fn seek_other(&self, s: &[u8], mut p: usize, mut c: CharInfo, limit: usize) -> (usize, CharInfo, usize, usize) {
         let (mut fail, mut mblen, mut clen) = (CharInfo(0), 0, 0);
-        while p != s.len() {
+        while p != s.len() && clen < limit {
             let (f, n) = self.char_at(s, p);
             fail = f;
             mblen = n;
@@ -276,7 +290,7 @@ impl Mecab {
     /// The nodes that start at byte `begin`, in MeCab's `bnext` order.
     fn lookup(&self, s: &[u8], begin: usize, nodes: &mut Vec<Node>, buf: &mut Vec<(u32, usize)>) -> Vec<usize> {
         let mut made: Vec<usize> = Vec::new();
-        let (begin2, cinfo, mblen, _) = self.seek_other(s, begin, self.space);
+        let (begin2, cinfo, mblen, _) = self.seek_other(s, begin, self.space, usize::MAX);
         self.sys.common_prefix(&s[begin2..], buf);
         for &(value, len) in buf.iter() {
             for t in self.sys.tokens(value) {
@@ -308,7 +322,11 @@ impl Mecab {
         }
         if cinfo.group() {
             let tmp = begin3;
-            let (b, _, _, clen) = self.seek_other(s, begin3, cinfo);
+            // MeCab scans the whole run from every position, quadratic on a long run (100,000 digits took
+            // 30 s). Only whether it is longer than MAX_GROUPING_SIZE matters: past that `b` is more than 15
+            // characters (the largest `length`) away and the loop below can never reach it, so stopping one
+            // character past the limit gives the same nodes.
+            let (b, _, _, clen) = self.seek_other(s, begin3, cinfo, MAX_GROUPING_SIZE + 1);
             if clen <= MAX_GROUPING_SIZE {
                 add_unknown(b, nodes, &mut made);
             }

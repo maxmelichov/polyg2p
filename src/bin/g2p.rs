@@ -26,13 +26,19 @@ fn readings_main(lang: &str, args: &[String]) {
 /// `^` start, `[` rise, `]` fall, `#` accent phrase boundary, `_` pause, `$` end).
 /// `g2p ja-words [--data DIR]`: the word chain after the accent passes, one word per tab-separated
 /// field `surface/pron/accent/morae/chain flag` (for checking against Open JTalk).
+/// The Japanese engine, or exit 2 naming the missing or bad dictionary file: without it `ja` would
+/// write empty lines.
+fn japanese_or_exit(g: &polyg2p::G2p) -> &polyg2p::ja::Japanese {
+    g.japanese_status().unwrap_or_else(|why| {
+        eprintln!("g2p: Japanese needs the Open JTalk dictionary as ja-dic/ in --data DIR: {why}");
+        std::process::exit(2)
+    })
+}
+
 fn ja_main(mode: &str, args: &[String]) {
     let data = args.iter().position(|a| a == "--data").and_then(|i| args.get(i + 1)).map(std::path::PathBuf::from);
     let g = polyg2p::G2p::new(data.as_deref());
-    let Some(ja) = g.japanese() else {
-        eprintln!("g2p: the Japanese dictionary (ja-dic/) is not in the data directory");
-        std::process::exit(2)
-    };
+    let ja = japanese_or_exit(&g);
     let mut out = BufWriter::new(io::stdout().lock());
     for line in io::stdin().lock().split(b'\n') {
         let line = String::from_utf8_lossy(&line.unwrap()).trim_end_matches('\r').to_string();
@@ -71,6 +77,9 @@ fn main() {
     }
     let data = args.iter().position(|a| a == "--data").and_then(|i| args.get(i + 1)).map(std::path::PathBuf::from);
     let g = polyg2p::G2p::new(data.as_deref());
+    if lang == polyg2p::Lang::Ja && !args.iter().any(|a| a == "--text") {
+        japanese_or_exit(&g);
+    }
     // --text: the pre-tokenizer written-text pass only, no phonemes (see `polyg2p::text_pass`)
     let text_only = args.iter().any(|a| a == "--text");
     let stdin = io::stdin();

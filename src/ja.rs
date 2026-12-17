@@ -1,3 +1,5 @@
+// Port of Open JTalk 1.11 (r9y9/open_jtalk), modified BSD licence:
+// Copyright (c) 2008-2016 Nagoya Institute of Technology, Department of Computer Science. See NOTICE.
 //! Japanese: text -> readings -> IPA with Tokyo pitch accent.
 //!
 //! Pipeline (a port of Open JTalk 1.11's front end, modified BSD, see NOTICE):
@@ -16,12 +18,14 @@
 //!   exactly as Open JTalk's labels treat them;
 //! * punctuation that Open JTalk reads as a pause is kept (`,` `.` `?` `!`).
 
-use std::io;
 use std::path::Path;
 
 use crate::ja_mecab::Mecab;
 use crate::ja_njd::Njd;
 use crate::ja_tables::{JPCOMMON_MORA_LIST, TEXT2MECAB_CONV_LIST};
+
+/// The files of the dictionary pack (`ja-dic/`) the engine reads.
+pub const DIC_FILES: [&str; 4] = ["sys.dic", "unk.dic", "matrix.bin", "char.bin"];
 
 /// Mark written after the accent nucleus.
 pub const DOWNSTEP: char = '↓';
@@ -167,9 +171,17 @@ fn geminate_ipa(next: Option<&Mora>) -> String {
 }
 
 impl Japanese {
-    /// Opens the dictionary in `dir` (`sys.dic`, `unk.dic`, `matrix.bin`, `char.bin`).
-    pub fn load(dir: &Path) -> io::Result<Japanese> {
-        Ok(Japanese { mecab: Mecab::open(dir)? })
+    /// Opens the dictionary in `dir` (`sys.dic`, `unk.dic`, `matrix.bin`, `char.bin`). The error names
+    /// the directory or the files that are missing, or the file that is not a valid dictionary and why.
+    pub fn load(dir: &Path) -> Result<Japanese, String> {
+        if !dir.is_dir() {
+            return Err(format!("{}: not found (the Japanese dictionary pack, open_jtalk_dic_utf_8-1.11)", dir.display()));
+        }
+        let missing: Vec<&str> = DIC_FILES.iter().copied().filter(|f| !dir.join(f).is_file()).collect();
+        if !missing.is_empty() {
+            return Err(format!("{}: incomplete Japanese dictionary, missing {}", dir.display(), missing.join(", ")));
+        }
+        Ok(Japanese { mecab: Mecab::open(dir).map_err(|e| format!("bad Japanese dictionary: {e}"))? })
     }
 
     fn njd(&self, text: &str) -> Njd {

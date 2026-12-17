@@ -1,7 +1,7 @@
 //! Python bindings for polyg2p (the Rust core: en, es, it, de).
 use std::path::PathBuf;
 
-use pyo3::exceptions::PyValueError;
+use pyo3::exceptions::{PyRuntimeError, PyValueError};
 use pyo3::prelude::*;
 
 #[pyclass(frozen, module = "polyg2p._polyg2p")]
@@ -11,6 +11,16 @@ struct Engine {
 
 fn lang(l: &str) -> PyResult<polyg2p::Lang> {
     polyg2p::Lang::parse(l).ok_or_else(|| PyValueError::new_err(format!("unsupported language for the Rust core: {l}")))
+}
+
+/// Japanese without its dictionary would come back empty: raise instead, naming the missing or bad file.
+fn ready(g: &polyg2p::G2p, l: polyg2p::Lang) -> PyResult<()> {
+    if l == polyg2p::Lang::Ja {
+        if let Err(why) = g.japanese_status() {
+            return Err(PyRuntimeError::new_err(format!("Japanese needs the Open JTalk dictionary as ja-dic/ in data_dir: {why}")));
+        }
+    }
+    Ok(())
 }
 
 #[pymethods]
@@ -25,6 +35,7 @@ impl Engine {
     /// Phonemize one text. The GIL is released while Rust works.
     fn phonemize(&self, py: Python<'_>, text: &str, lang_code: &str) -> PyResult<String> {
         let l = lang(lang_code)?;
+        ready(&self.inner, l)?;
         let text = text.to_owned();
         Ok(py.allow_threads(|| self.inner.phonemize(&text, l)))
     }
@@ -43,6 +54,7 @@ impl Engine {
     /// Phonemize many texts in one call (cheaper per item than repeated calls).
     fn phonemize_batch(&self, py: Python<'_>, texts: Vec<String>, lang_code: &str) -> PyResult<Vec<String>> {
         let l = lang(lang_code)?;
+        ready(&self.inner, l)?;
         Ok(py.allow_threads(|| self.inner.phonemize_batch(&texts, l)))
     }
 }

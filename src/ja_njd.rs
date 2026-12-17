@@ -1,3 +1,5 @@
+// Port of Open JTalk 1.11 (r9y9/open_jtalk), modified BSD licence:
+// Copyright (c) 2008-2016 Nagoya Institute of Technology, Department of Computer Science. See NOTICE.
 //! Japanese word chain after morphological analysis: readings, numbers and counters, accent
 //! phrases and accent combination (sandhi). A port of Open JTalk 1.11's NJD stage
 //! (`mecab2njd`, `njd_set_pronunciation`, `njd_set_digit`, `njd_set_accent_phrase`,

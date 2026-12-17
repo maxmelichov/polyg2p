@@ -299,7 +299,7 @@ impl Lang {
         })
     }
 
-    pub const ALL: &[Lang] = &[Lang::En, Lang::EnGb, Lang::EnAu, Lang::EnNz, Lang::EnIn, Lang::EnSc, Lang::EnIe, Lang::EnCa, Lang::Es, Lang::EsLa, Lang::It, Lang::De, Lang::Ru, Lang::Fr, Lang::Pt, Lang::Pl, Lang::Uk, Lang::Tr, Lang::Nl, Lang::Cs, Lang::El, Lang::Ro, Lang::Hu, Lang::Fi, Lang::Sv, Lang::Id, Lang::Ca, Lang::Ar, Lang::Am, Lang::Bg, Lang::Da, Lang::Et, Lang::Hr, Lang::Lt, Lang::Lv, Lang::Sk, Lang::Sl, Lang::Ti, Lang::Sw, Lang::Ha, Lang::Zu, Lang::Xh, Lang::Af, Lang::Rw, Lang::Sn, Lang::Om, Lang::Hi, Lang::Mr, Lang::Ne, Lang::Bn, Lang::Pa, Lang::Gu, Lang::Ta, Lang::Te, Lang::Kn, Lang::Ml, Lang::Si, Lang::Ko, Lang::Lb, Lang::Be, Lang::Mn, Lang::La, Lang::Eo, Lang::Ms, Lang::Tl, Lang::Sq, Lang::Az, Lang::Uz, Lang::Kk, Lang::Hy, Lang::Ka, Lang::Vi];
+    pub const ALL: &[Lang] = &[Lang::En, Lang::EnGb, Lang::EnAu, Lang::EnNz, Lang::EnIn, Lang::EnSc, Lang::EnIe, Lang::EnCa, Lang::Es, Lang::EsLa, Lang::It, Lang::De, Lang::Ru, Lang::Fr, Lang::Pt, Lang::Pl, Lang::Uk, Lang::Tr, Lang::Nl, Lang::Cs, Lang::El, Lang::Ro, Lang::Hu, Lang::Fi, Lang::Sv, Lang::Id, Lang::Ca, Lang::Ar, Lang::Am, Lang::Bg, Lang::Da, Lang::Et, Lang::Hr, Lang::Lt, Lang::Lv, Lang::Sk, Lang::Sl, Lang::Ti, Lang::Sw, Lang::Ha, Lang::Zu, Lang::Xh, Lang::Af, Lang::Rw, Lang::Sn, Lang::Om, Lang::Hi, Lang::Mr, Lang::Ne, Lang::Bn, Lang::Pa, Lang::Gu, Lang::Ta, Lang::Te, Lang::Kn, Lang::Ml, Lang::Si, Lang::Ko, Lang::Lb, Lang::Be, Lang::Mn, Lang::La, Lang::Eo, Lang::Ms, Lang::Tl, Lang::Sq, Lang::Az, Lang::Uz, Lang::Kk, Lang::Hy, Lang::Ka, Lang::Vi, Lang::Ja];
 
     pub fn code(self) -> &'static str {
         match self {
@@ -485,7 +485,7 @@ pub struct G2p {
     ru: OnceLock<ru::Russian>,
     poly: [OnceLock<Option<polyphone::Polyphone>>; 3],
     am: OnceLock<am::Gem>,
-    ja: OnceLock<Option<ja::Japanese>>,
+    ja: OnceLock<Result<ja::Japanese, String>>,
 }
 
 /// `‘` between two letters becomes `'` (it would otherwise split the word).
@@ -589,9 +589,21 @@ impl G2p {
     }
 
     /// The Japanese engine, if the dictionary (`ja-dic/sys.dic`, `unk.dic`, `matrix.bin`, `char.bin`)
-    /// is in the data directory.
+    /// is in the data directory and loads. [`G2p::japanese_status`] says why it is not there.
     pub fn japanese(&self) -> Option<&ja::Japanese> {
-        self.ja.get_or_init(|| self.file("ja-dic/sys.dic").and_then(|p| ja::Japanese::load(p.parent()?).ok())).as_ref()
+        self.japanese_status().ok()
+    }
+
+    /// The Japanese engine, or why it could not be loaded: no data directory, no `ja-dic/`, a missing
+    /// file (named), or a file that is not a valid dictionary (named, with the reason).
+    pub fn japanese_status(&self) -> Result<&ja::Japanese, &str> {
+        self.ja
+            .get_or_init(|| match &self.data_dir {
+                None => Err("no data directory: the Japanese dictionary is read from <data>/ja-dic/".to_string()),
+                Some(d) => ja::Japanese::load(&d.join("ja-dic")),
+            })
+            .as_ref()
+            .map_err(String::as_str)
     }
 
     /// Optional Amharic gemination layer (empty without its table).
@@ -607,7 +619,8 @@ impl G2p {
             }
         }
         if lang == Lang::Ja {
-            // whole sentences: morphological analysis, then accent phrases (ja.rs); empty without the dictionary
+            // whole sentences: morphological analysis, then accent phrases (ja.rs). Empty without the dictionary:
+            // callers that must not get that silently check `japanese_status()` first (the CLI exits 2, Python raises)
             return self.japanese().map(|j| j.phonemize(text)).unwrap_or_default();
         }
         let out = self.phonemize_plain(text, lang.base(), lang.accent());

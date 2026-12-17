@@ -343,7 +343,10 @@ want none of it, and `en-gb` falls back to its rules
 
 Japanese needs the Open JTalk dictionary (`open_jtalk_dic_utf_8-1.11`: NAIST-jdic with
 Open JTalk's additions, modified BSD; the notice is in `NOTICE`) as `ja-dic/` in the data
-directory: `sys.dic`, `unk.dic`, `matrix.bin`, `char.bin`. It is not in the wheel.
+directory: `sys.dic`, `unk.dic`, `matrix.bin`, `char.bin`, and the dictionary's `COPYING`
+(its licence, which must ship with the pack). It is not in the wheel. Without it, or with a
+missing or damaged file, `g2p ja` exits with status 2 and Python raises `RuntimeError`, both
+naming the file.
 
 The evaluation scripts call espeak-ng through `phonemizer`, which is GPL. They
 are development tools, not part of the package.
