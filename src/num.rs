@@ -10,7 +10,7 @@ use crate::{fr, pt, pl, uk, tr, nl, cs, el, ro, hu, fi, sv, id, ca, ar, am, bg, 
 fn comma_thousands(lang: Lang) -> bool {
     matches!(
         lang,
-        Lang::En | Lang::Ar | Lang::Am | Lang::Sw | Lang::Ha | Lang::Zu | Lang::Xh | Lang::Sn | Lang::Om
+        Lang::En | Lang::Ar | Lang::ArLev | Lang::ArLb | Lang::ArSy | Lang::ArJo | Lang::ArPs | Lang::ArPsRural | Lang::ArEg | Lang::ArSaid | Lang::ArGulf | Lang::ArNajd | Lang::ArHijz | Lang::ArBh | Lang::ArOm | Lang::ArBdw | Lang::ArIq | Lang::ArYe | Lang::ArSd | Lang::ArMa | Lang::ArDz | Lang::ArTn | Lang::ArLy | Lang::Am | Lang::Sw | Lang::Ha | Lang::Zu | Lang::Xh | Lang::Sn | Lang::Om
             | Lang::Hi | Lang::Mr | Lang::Ne | Lang::Bn | Lang::Pa | Lang::Gu | Lang::Ta | Lang::Te | Lang::Kn | Lang::Ml
             | Lang::Si | Lang::Ko | Lang::Tl | Lang::Ms | Lang::Mn
     )
@@ -260,7 +260,7 @@ fn expand_plain(tok: &str, lang: Lang, _prev: &str, next: &str, out: &mut Vec<St
             Lang::Sv => sv::DECIMAL,
             Lang::Id => id::DECIMAL,
             Lang::Ca => ca::DECIMAL,
-            Lang::Ar => ar::DECIMAL,
+            Lang::Ar | Lang::ArLev | Lang::ArLb | Lang::ArSy | Lang::ArJo | Lang::ArPs | Lang::ArPsRural | Lang::ArEg | Lang::ArSaid | Lang::ArGulf | Lang::ArNajd | Lang::ArHijz | Lang::ArBh | Lang::ArOm | Lang::ArBdw | Lang::ArIq | Lang::ArYe | Lang::ArSd | Lang::ArMa | Lang::ArDz | Lang::ArTn | Lang::ArLy => ar::DECIMAL,
             Lang::Am => am::DECIMAL,
             Lang::Bg => bg::DECIMAL,
             Lang::Da => da::DECIMAL,
@@ -374,7 +374,7 @@ pub fn symbol(c: char, lang: Lang) -> Option<&'static str> {
         (Lang::Sv, _) => return sv::symbol(c),
         (Lang::Id, _) => return id::symbol(c),
         (Lang::Ca, _) => return ca::symbol(c),
-        (Lang::Ar, _) => return ar::symbol(c),
+        (Lang::Ar | Lang::ArLev | Lang::ArLb | Lang::ArSy | Lang::ArJo | Lang::ArPs | Lang::ArPsRural | Lang::ArEg | Lang::ArSaid | Lang::ArGulf | Lang::ArNajd | Lang::ArHijz | Lang::ArBh | Lang::ArOm | Lang::ArBdw | Lang::ArIq | Lang::ArYe | Lang::ArSd | Lang::ArMa | Lang::ArDz | Lang::ArTn | Lang::ArLy, _) => return ar::symbol_in(c, lang.ar_dialect().unwrap_or(ar::Dialect::Msa)),
         (Lang::Am, _) => return am::symbol(c),
         (Lang::Bg, _) => return bg::symbol(c),
         (Lang::Da, _) => return da::symbol(c),
@@ -510,7 +510,7 @@ pub fn cardinal(n: u128, lang: Lang) -> Vec<String> {
         Lang::Sv => sv::cardinal(n),
         Lang::Id => id::cardinal(n),
         Lang::Ca => ca::cardinal(n),
-        Lang::Ar => ar::cardinal(n),
+        Lang::Ar | Lang::ArLev | Lang::ArLb | Lang::ArSy | Lang::ArJo | Lang::ArPs | Lang::ArPsRural | Lang::ArEg | Lang::ArSaid | Lang::ArGulf | Lang::ArNajd | Lang::ArHijz | Lang::ArBh | Lang::ArOm | Lang::ArBdw | Lang::ArIq | Lang::ArYe | Lang::ArSd | Lang::ArMa | Lang::ArDz | Lang::ArTn | Lang::ArLy => ar::cardinal_in(n, lang.ar_dialect().unwrap_or(ar::Dialect::Msa)),
         Lang::Am => am::cardinal(n),
         Lang::Bg => bg::cardinal(n),
         Lang::Da => da::cardinal(n),

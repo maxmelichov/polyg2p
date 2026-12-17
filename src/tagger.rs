@@ -27,6 +27,9 @@ pub struct Cfg {
     pub max_len: usize,
     pub n_cons: usize,
     pub n_vow: usize,
+    /// width of the variety embedding of a FiLM-conditioned model (0 = none)
+    #[serde(default)]
+    pub cond: usize,
 }
 
 #[derive(serde::Deserialize)]
@@ -45,6 +48,12 @@ struct Header {
     cons_vocab: Vec<String>,
     vow_vocab: Vec<String>,
     letter_cons: HashMap<String, Vec<usize>>,
+    /// node names of a FiLM-conditioned model's variety tree (row order of `emb_dialect.weight`)
+    #[serde(default)]
+    dialect_nodes: Vec<String>,
+    /// the nodes that read through their own path (older files: absent)
+    #[serde(default)]
+    trained_nodes: Vec<String>,
 }
 
 // ---------------------------------------------------------------- kernels
@@ -396,6 +405,12 @@ pub struct Tagger {
     h_cons: Lin,
     h_vow: Lin,
     h_stress: Lin,
+    /// FiLM conditioning (empty for models without it): the variety tree's node names, their
+    /// embeddings `[nodes, cond]`, and one `cond -> 2d` map per block giving (γ, β)
+    dialect_nodes: Vec<String>,
+    trained_nodes: Vec<String>,
+    emb_dialect: Vec<f32>,
+    film: Vec<Lin>,
 }
 
 type Tensors = HashMap<String, (Vec<usize>, Vec<f32>)>;
@@ -561,7 +576,13 @@ impl Encoder {
     }
 
     /// The trunk over `l` rows (`x`: `[l, d]`, positions already added); returns the normalized `[l, d]`.
-    pub(crate) fn run(&self, mut x: Vec<f32>, l: usize) -> Vec<f32> {
+    pub(crate) fn run(&self, x: Vec<f32>, l: usize) -> Vec<f32> {
+        self.run_film(x, l, None)
+    }
+
+    /// `run` with feature-wise modulation after every block: `x = (1 + γ) ⊙ x + β`, where
+    /// `film[block]` holds `γ ‖ β` (`2d` values, the same for every position).
+    pub(crate) fn run_film(&self, mut x: Vec<f32>, l: usize, film: Option<&[Vec<f32>]>) -> Vec<f32> {
         let (d, heads, ff) = (self.d, self.heads, self.ff);
         let hd = d / heads;
         let scale = 1.0 / (hd as f32).sqrt();
@@ -574,7 +595,7 @@ impl Encoder {
         let mut att = vec![0f32; l * d];
         let mut o = vec![0f32; l * d];
         let mut f1 = vec![0f32; l * ff];
-        for b in &self.blocks {
+        for (bi, b) in self.blocks.iter().enumerate() {
             b.ln1.apply(&x, l, d, &mut h);
             b.q.apply(&h, l, &mut q);
             b.k.apply(&h, l, &mut k);
@@ -619,6 +640,14 @@ impl Encoder {
             for (xi, oi) in x.iter_mut().zip(&o) {
                 *xi += oi;
             }
+            if let Some(gb) = film.and_then(|f| f.get(bi)) {
+                let (g, be) = gb.split_at(d);
+                for row in x.chunks_exact_mut(d) {
+                    for j in 0..d {
+                        row[j] = (1.0 + g[j]) * row[j] + be[j];
+                    }
+                }
+            }
         }
         self.norm.apply(&x, l, d, &mut h);
         h
@@ -640,7 +669,21 @@ impl Tagger {
         let enc = Encoder::from_bag(&mut bag, cfg.d, cfg.heads, cfg.layers, cfg.ff)?;
         let vocab: HashMap<char, usize> = h.vocab.into_iter().filter_map(|(k, v)| k.chars().next().map(|c| (c, v))).collect();
         let letter_cons = h.letter_cons.into_iter().filter_map(|(k, v)| k.chars().next().map(|c| (c, v))).collect();
+        let (emb_dialect, film) = if h.dialect_nodes.is_empty() {
+            (Vec::new(), Vec::new())
+        } else {
+            let e = bag.tensor("emb_dialect.weight")?;
+            let film = (0..cfg.layers).map(|l| bag.lin(&format!("film.{l}"))).collect::<io::Result<Vec<_>>>()?;
+            if cfg.cond == 0 || e.len() != h.dialect_nodes.len() * cfg.cond || film.iter().any(|f| f.i != cfg.cond || f.o != 2 * cfg.d) {
+                return Err(bad("FiLM tensor sizes do not match the config"));
+            }
+            (e, film)
+        };
         let tg = Tagger {
+            dialect_nodes: h.dialect_nodes,
+            trained_nodes: h.trained_nodes,
+            emb_dialect,
+            film,
             emb: bag.tensor("emb.weight")?,
             enc,
             h_cons: bag.lin("cons")?,
@@ -667,13 +710,36 @@ impl Tagger {
         Ok(tg)
     }
 
+    /// Whether the model has an embedding for `c` (used for variety tags).
+    pub fn knows(&self, c: char) -> bool {
+        self.vocab.contains_key(&c)
+    }
+
     /// Character ids for `text` (unknown characters -> 1), truncated to the window.
     pub fn encode(&self, text: &str) -> Vec<usize> {
         text.chars().take(self.cfg.max_len).map(|c| *self.vocab.get(&c).unwrap_or(&1)).collect()
     }
 
+    /// Whether the model is conditioned on the variety by FiLM (then use `forward_dialect`).
+    pub fn has_dialects(&self) -> bool {
+        !self.film.is_empty()
+    }
+
+    /// Does the file list this node of the variety tree as having its own path? (false for files that do not say)
+    pub fn trained_node(&self, node: &str) -> bool {
+        self.trained_nodes.iter().any(|m| m == node)
+    }
+
     /// Run the encoder over one window of character ids.
     pub fn forward(&self, ids: &[usize]) -> Logits {
+        self.forward_dialect(ids, &[])
+    }
+
+    /// `forward` for a FiLM-conditioned model: the variety is the sum of the embeddings of the
+    /// `path` nodes (root first, e.g. `["colloquial", "LEV", "ar-lb"]`). Nodes the model does not
+    /// know are skipped, so an unseen sub-dialect reads as its region. A model without FiLM ignores
+    /// the path; an empty path on a FiLM model is the zero vector (no variety).
+    pub fn forward_dialect(&self, ids: &[usize], path: &[&str]) -> Logits {
         let d = self.cfg.d;
         let l = ids.len();
         let mut x = vec![0f32; l * d];
@@ -681,7 +747,24 @@ impl Tagger {
             x[p * d..(p + 1) * d].copy_from_slice(&self.emb[id * d..(id + 1) * d]);
         }
         self.enc.add_pos(&mut x, l);
-        let h = self.enc.run(x, l);
+        let film = (!self.film.is_empty()).then(|| {
+            let k = self.cfg.cond;
+            let mut c = vec![0f32; k];
+            for n in path {
+                if let Some(i) = self.dialect_nodes.iter().position(|m| m == n) {
+                    c.iter_mut().zip(&self.emb_dialect[i * k..(i + 1) * k]).for_each(|(a, b)| *a += b);
+                }
+            }
+            self.film
+                .iter()
+                .map(|f| {
+                    let mut gb = vec![0f32; f.out_dim()];
+                    f.apply(&c, 1, &mut gb);
+                    gb
+                })
+                .collect::<Vec<_>>()
+        });
+        let h = self.enc.run_film(x, l, film.as_deref());
         let mut cons = vec![0f32; l * self.cfg.n_cons];
         let mut vow = vec![0f32; l * self.cfg.n_vow];
         let mut stress = vec![0f32; l * 2];
@@ -775,5 +858,78 @@ mod bench {
             let dt = t0.elapsed().as_secs_f64() / reps as f64;
             eprintln!("{l}x{i}x{o}: {:.3} ms  {:.1} GFLOP/s", dt * 1e3, 2.0 * (l * i * o) as f64 / dt / 1e9);
         }
+    }
+}
+
+#[cfg(test)]
+mod film {
+    use super::*;
+
+    /// A tiny FiLM-conditioned G2PT file (d 4, one block, four variety nodes), built in memory.
+    fn tiny() -> Tagger {
+        let (d, ff, ml, cond) = (4usize, 4usize, 8usize, 2usize);
+        let nodes = ["msa", "colloquial", "LEV", "ar-lb"];
+        let mut seed = 7u32;
+        let mut rnd = |n: usize| -> Vec<f32> {
+            (0..n)
+                .map(|_| {
+                    seed = seed.wrapping_mul(1_103_515_245).wrapping_add(12345);
+                    ((seed >> 16) % 1000) as f32 / 1000.0 - 0.5
+                })
+                .collect()
+        };
+        let mut t: Vec<(String, Vec<usize>, Vec<f32>)> = vec![
+            ("emb.weight".into(), vec![3, d], rnd(3 * d)),
+            ("pos.weight".into(), vec![ml, d], rnd(ml * d)),
+        ];
+        for (n, o, i) in [("sa.q", d, d), ("sa.k", d, d), ("sa.v", d, d), ("sa.o", d, d), ("ff1", ff, d), ("ff2", d, ff)] {
+            t.push((format!("enc.0.{n}.weight"), vec![o, i], rnd(o * i)));
+            t.push((format!("enc.0.{n}.bias"), vec![o], rnd(o)));
+        }
+        for n in ["enc.0.ln1", "enc.0.ln3", "norm"] {
+            t.push((format!("{n}.weight"), vec![d], vec![1.0; d]));
+            t.push((format!("{n}.bias"), vec![d], vec![0.0; d]));
+        }
+        for (n, o) in [("cons", 1), ("vow", 2), ("stress", 2)] {
+            t.push((format!("{n}.weight"), vec![o, d], rnd(o * d)));
+            t.push((format!("{n}.bias"), vec![o], rnd(o)));
+        }
+        // msa, colloquial, LEV non-zero; ar-lb zero (a sub-dialect without an embedding of its own)
+        let mut e = rnd(nodes.len() * cond);
+        e[3 * cond..].iter_mut().for_each(|v| *v = 0.0);
+        t.push(("emb_dialect.weight".into(), vec![nodes.len(), cond], e));
+        t.push(("film.0.weight".into(), vec![2 * d, cond], rnd(2 * d * cond)));
+        t.push(("film.0.bias".into(), vec![2 * d], vec![0.0; 2 * d]));
+        let (mut metas, mut blob) = (Vec::new(), Vec::new());
+        for (name, shape, v) in &t {
+            metas.push(serde_json::json!({"name": name, "shape": shape, "offset": blob.len()}));
+            v.iter().for_each(|x| blob.extend_from_slice(&x.to_le_bytes()));
+        }
+        let header = serde_json::json!({
+            "config": {"d": d, "heads": 1, "layers": 1, "ff": ff, "max_len": ml, "n_cons": 1, "n_vow": 2, "cond": cond},
+            "vocab": {"a": 2}, "cons_vocab": ["-"], "vow_vocab": ["-", "a"], "letter_cons": {},
+            "dialect_nodes": nodes, "tensors": metas,
+        });
+        let hj = serde_json::to_vec(&header).unwrap();
+        let mut bytes = b"G2PT".to_vec();
+        bytes.extend_from_slice(&(hj.len() as u32).to_le_bytes());
+        bytes.extend_from_slice(&hj);
+        bytes.extend_from_slice(&blob);
+        Tagger::from_bytes(&bytes).unwrap()
+    }
+
+    #[test]
+    fn path_conditions_and_falls_back() {
+        let tg = tiny();
+        assert!(tg.has_dialects());
+        let ids = [2usize, 2, 2];
+        let v = |p: &[&str]| tg.forward_dialect(&ids, p).vow;
+        // MSA and the dialects read differently
+        assert_ne!(v(&["msa"]), v(&["colloquial", "LEV"]));
+        // a sub-dialect with a zero embedding and an unknown one both read as the region
+        assert_eq!(v(&["colloquial", "LEV", "ar-lb"]), v(&["colloquial", "LEV"]));
+        assert_eq!(v(&["colloquial", "LEV", "ar-xx"]), v(&["colloquial", "LEV"]));
+        // an unknown region reads as plain colloquial
+        assert_eq!(v(&["colloquial", "EG", "ar-eg"]), v(&["colloquial"]));
     }
 }

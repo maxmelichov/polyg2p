@@ -172,6 +172,29 @@ pub enum Lang {
     Ko,
     /// Latin American Spanish (espeak's es-419): seseo, yeísmo
     EsLa,
+    /// Levantine Arabic: generic, Lebanese, Syrian, Jordanian, Palestinian urban and rural
+    ArLev,
+    ArLb,
+    ArSy,
+    ArJo,
+    ArPs,
+    ArPsRural,
+    /// Other Arabic varieties (Egyptian, Gulf, Iraqi, Yemeni, Sudanese, Maghrebi; see `ar::Dialect`)
+    ArEg,
+    ArSaid,
+    ArGulf,
+    ArNajd,
+    ArHijz,
+    ArBh,
+    ArOm,
+    ArBdw,
+    ArIq,
+    ArYe,
+    ArSd,
+    ArMa,
+    ArDz,
+    ArTn,
+    ArLy,
     /// English accents: the American engine plus `en_accent` (Southern British,
     /// Australian, New Zealand, Indian, Scottish, Irish, Canadian)
     EnGb,
@@ -222,7 +245,28 @@ impl Lang {
             "sv" | "swe" => Some(Lang::Sv),
             "id" | "ind" => Some(Lang::Id),
             "ca" | "cat" => Some(Lang::Ca),
-            "ar" | "ara" => Some(Lang::Ar),
+            "ar" | "ara" | "arb" => Some(Lang::Ar),
+            "apc" | "ar-lev" => Some(Lang::ArLev),
+            "ar-lb" | "apc-lb" => Some(Lang::ArLb),
+            "ar-sy" | "apc-sy" => Some(Lang::ArSy),
+            "ar-jo" | "ajp" | "ajp-jo" => Some(Lang::ArJo),
+            "ar-ps" | "ajp-ps" => Some(Lang::ArPs),
+            "ar-ps-rural" | "ajp-ps-rural" => Some(Lang::ArPsRural),
+            "ar-eg" | "arz" | "ar-egy" => Some(Lang::ArEg),
+            "ar-said" | "aec" => Some(Lang::ArSaid),
+            "ar-gulf" | "afb" => Some(Lang::ArGulf),
+            "ar-najd" | "ars" => Some(Lang::ArNajd),
+            "ar-hijz" | "acw" => Some(Lang::ArHijz),
+            "ar-bh" | "abv" => Some(Lang::ArBh),
+            "ar-om" | "acx" => Some(Lang::ArOm),
+            "ar-bdw" | "avl" => Some(Lang::ArBdw),
+            "ar-iq" | "acm" => Some(Lang::ArIq),
+            "ar-ye" | "ayy" | "ayn" | "acq" => Some(Lang::ArYe),
+            "ar-sd" | "apd" => Some(Lang::ArSd),
+            "ar-ma" | "ary" => Some(Lang::ArMa),
+            "ar-dz" | "arq" => Some(Lang::ArDz),
+            "ar-tn" | "aeb" => Some(Lang::ArTn),
+            "ar-ly" | "ayl" => Some(Lang::ArLy),
             "am" | "amh" | "am-et" | "am_et" => Some(Lang::Am),
             "bg" | "bul" => Some(Lang::Bg),
             "da" | "dan" => Some(Lang::Da),
@@ -274,7 +318,35 @@ impl Lang {
 }
 
 impl Lang {
-    /// Every language code the crate knows, in a stable order.
+    /// The Arabic variety a code selects (`None` for other languages).
+    pub fn ar_dialect(self) -> Option<ar::Dialect> {
+        Some(match self {
+            Lang::Ar => ar::Dialect::Msa,
+            Lang::ArLev => ar::Dialect::Lev,
+            Lang::ArLb => ar::Dialect::Lebanese,
+            Lang::ArSy => ar::Dialect::Syrian,
+            Lang::ArJo => ar::Dialect::Jordanian,
+            Lang::ArPs => ar::Dialect::PalUrban,
+            Lang::ArPsRural => ar::Dialect::PalRural,
+            Lang::ArEg => ar::Dialect::Egyptian,
+            Lang::ArSaid => ar::Dialect::Saidi,
+            Lang::ArGulf => ar::Dialect::Gulf,
+            Lang::ArNajd => ar::Dialect::Najdi,
+            Lang::ArHijz => ar::Dialect::Hijazi,
+            Lang::ArBh => ar::Dialect::Bahraini,
+            Lang::ArOm => ar::Dialect::Omani,
+            Lang::ArBdw => ar::Dialect::Bedouin,
+            Lang::ArIq => ar::Dialect::Iraqi,
+            Lang::ArYe => ar::Dialect::Yemeni,
+            Lang::ArSd => ar::Dialect::Sudanese,
+            Lang::ArMa => ar::Dialect::Moroccan,
+            Lang::ArDz => ar::Dialect::Algerian,
+            Lang::ArTn => ar::Dialect::Tunisian,
+            Lang::ArLy => ar::Dialect::Libyan,
+            _ => return None,
+        })
+    }
+
     /// The engine a dialect code runs on (es-419 uses the Spanish rules).
     pub fn base(self) -> Lang {
         match self {
@@ -299,7 +371,8 @@ impl Lang {
         })
     }
 
-    pub const ALL: &[Lang] = &[Lang::En, Lang::EnGb, Lang::EnAu, Lang::EnNz, Lang::EnIn, Lang::EnSc, Lang::EnIe, Lang::EnCa, Lang::Es, Lang::EsLa, Lang::It, Lang::De, Lang::Ru, Lang::Fr, Lang::Pt, Lang::Pl, Lang::Uk, Lang::Tr, Lang::Nl, Lang::Cs, Lang::El, Lang::Ro, Lang::Hu, Lang::Fi, Lang::Sv, Lang::Id, Lang::Ca, Lang::Ar, Lang::Am, Lang::Bg, Lang::Da, Lang::Et, Lang::Hr, Lang::Lt, Lang::Lv, Lang::Sk, Lang::Sl, Lang::Ti, Lang::Sw, Lang::Ha, Lang::Zu, Lang::Xh, Lang::Af, Lang::Rw, Lang::Sn, Lang::Om, Lang::Hi, Lang::Mr, Lang::Ne, Lang::Bn, Lang::Pa, Lang::Gu, Lang::Ta, Lang::Te, Lang::Kn, Lang::Ml, Lang::Si, Lang::Ko, Lang::Lb, Lang::Be, Lang::Mn, Lang::La, Lang::Eo, Lang::Ms, Lang::Tl, Lang::Sq, Lang::Az, Lang::Uz, Lang::Kk, Lang::Hy, Lang::Ka, Lang::Vi, Lang::Ja];
+    /// Every language code the crate knows, in a stable order.
+    pub const ALL: &[Lang] = &[Lang::En, Lang::EnGb, Lang::EnAu, Lang::EnNz, Lang::EnIn, Lang::EnSc, Lang::EnIe, Lang::EnCa, Lang::Es, Lang::EsLa, Lang::It, Lang::De, Lang::Ru, Lang::Fr, Lang::Pt, Lang::Pl, Lang::Uk, Lang::Tr, Lang::Nl, Lang::Cs, Lang::El, Lang::Ro, Lang::Hu, Lang::Fi, Lang::Sv, Lang::Id, Lang::Ca, Lang::Ar, Lang::ArLev, Lang::ArLb, Lang::ArSy, Lang::ArJo, Lang::ArPs, Lang::ArPsRural, Lang::ArEg, Lang::ArSaid, Lang::ArGulf, Lang::ArNajd, Lang::ArHijz, Lang::ArBh, Lang::ArOm, Lang::ArBdw, Lang::ArIq, Lang::ArYe, Lang::ArSd, Lang::ArMa, Lang::ArDz, Lang::ArTn, Lang::ArLy, Lang::Am, Lang::Bg, Lang::Da, Lang::Et, Lang::Hr, Lang::Lt, Lang::Lv, Lang::Sk, Lang::Sl, Lang::Ti, Lang::Sw, Lang::Ha, Lang::Zu, Lang::Xh, Lang::Af, Lang::Rw, Lang::Sn, Lang::Om, Lang::Hi, Lang::Mr, Lang::Ne, Lang::Bn, Lang::Pa, Lang::Gu, Lang::Ta, Lang::Te, Lang::Kn, Lang::Ml, Lang::Si, Lang::Ko, Lang::Lb, Lang::Be, Lang::Mn, Lang::La, Lang::Eo, Lang::Ms, Lang::Tl, Lang::Sq, Lang::Az, Lang::Uz, Lang::Kk, Lang::Hy, Lang::Ka, Lang::Vi, Lang::Ja];
 
     pub fn code(self) -> &'static str {
         match self {
@@ -331,6 +404,27 @@ impl Lang {
             Lang::Id => "id",
             Lang::Ca => "ca",
             Lang::Ar => "ar",
+            Lang::ArLev => "ar-lev",
+            Lang::ArLb => "ar-lb",
+            Lang::ArSy => "ar-sy",
+            Lang::ArJo => "ar-jo",
+            Lang::ArPs => "ar-ps",
+            Lang::ArPsRural => "ar-ps-rural",
+            Lang::ArEg => ar::Dialect::Egyptian.code(),
+            Lang::ArSaid => ar::Dialect::Saidi.code(),
+            Lang::ArGulf => ar::Dialect::Gulf.code(),
+            Lang::ArNajd => ar::Dialect::Najdi.code(),
+            Lang::ArHijz => ar::Dialect::Hijazi.code(),
+            Lang::ArBh => ar::Dialect::Bahraini.code(),
+            Lang::ArOm => ar::Dialect::Omani.code(),
+            Lang::ArBdw => ar::Dialect::Bedouin.code(),
+            Lang::ArIq => ar::Dialect::Iraqi.code(),
+            Lang::ArYe => ar::Dialect::Yemeni.code(),
+            Lang::ArSd => ar::Dialect::Sudanese.code(),
+            Lang::ArMa => ar::Dialect::Moroccan.code(),
+            Lang::ArDz => ar::Dialect::Algerian.code(),
+            Lang::ArTn => ar::Dialect::Tunisian.code(),
+            Lang::ArLy => ar::Dialect::Libyan.code(),
             Lang::Am => "am",
             Lang::Bg => "bg",
             Lang::Da => "da",
@@ -386,7 +480,32 @@ impl Lang {
 
     /// Languages whose own script is not Latin and that new text mixes with Latin words (see `push_word`).
     pub fn is_non_latin(self) -> bool {
-        self.is_indic() || matches!(self, Lang::Ko | Lang::Ka | Lang::Hy | Lang::Be | Lang::Kk | Lang::Mn | Lang::Am | Lang::Ti)
+        self.is_indic() || matches!(self, Lang::Ko | Lang::Ka | Lang::Hy | Lang::Be | Lang::Kk | Lang::Mn | Lang::Am | Lang::Ti) || self.ar_dialect().is_some()
+    }
+
+    /// A code with an optional private-use register subtag, Arabic dialects only: `ar-eg-x-casual`,
+    /// `ar-hijz-x-formal`, `ar-sy-x-observed` (the default; `ar::Register`). Returns the code without the subtag
+    /// and the register; a code without one comes back whole (`en-gb-x-rp` is such a code).
+    pub fn split_register(code: &str) -> (&str, Option<ar::Register>) {
+        let low = code.to_ascii_lowercase();
+        match low.rfind("-x-").and_then(|k| ar::Register::parse(&low[k + 3..]).map(|r| (k, r))) {
+            Some((k, r)) => (&code[..k], Some(r)),
+            None => (code, None),
+        }
+    }
+
+    /// A code with an optional BCP-47 script subtag: the language and whether its text is written in Latin
+    /// letters. Only the Arabic codes take one: `ar-eg-Latn` (or `ar-Latn-EG`) is Egyptian Arabic in Arabizi
+    /// (read by `ar::arabizi`), `-Arab` is the default script. Codes without a subtag parse as `Lang::parse`.
+    pub fn parse_script(s: &str) -> Option<(Lang, bool)> {
+        let low = s.to_ascii_lowercase().replace('_', "-");
+        let parts: Vec<&str> = low.split('-').collect();
+        let Some(k) = parts.iter().skip(1).position(|p| matches!(*p, "latn" | "arab")).map(|k| k + 1) else {
+            return Lang::parse(s).map(|l| (l, false));
+        };
+        let rest: Vec<&str> = parts.iter().enumerate().filter(|&(j, _)| j != k).map(|(_, p)| *p).collect();
+        let l = Lang::parse(&rest.join("-"))?;
+        l.ar_dialect().is_some().then_some((l, parts[k] == "latn"))
     }
 
     /// Does this build have a working engine for the language (stubs return false)?
@@ -408,7 +527,7 @@ impl Lang {
             Lang::Sv => sv::IMPLEMENTED,
             Lang::Id => id::IMPLEMENTED,
             Lang::Ca => ca::IMPLEMENTED,
-            Lang::Ar => ar::IMPLEMENTED,
+            Lang::Ar | Lang::ArLev | Lang::ArLb | Lang::ArSy | Lang::ArJo | Lang::ArPs | Lang::ArPsRural | Lang::ArEg | Lang::ArSaid | Lang::ArGulf | Lang::ArNajd | Lang::ArHijz | Lang::ArBh | Lang::ArOm | Lang::ArBdw | Lang::ArIq | Lang::ArYe | Lang::ArSd | Lang::ArMa | Lang::ArDz | Lang::ArTn | Lang::ArLy => ar::IMPLEMENTED,
             Lang::Am => am::IMPLEMENTED,
             Lang::Bg => bg::IMPLEMENTED,
             Lang::Da => da::IMPLEMENTED,
@@ -486,6 +605,11 @@ pub struct G2p {
     poly: [OnceLock<Option<polyphone::Polyphone>>; 3],
     am: OnceLock<am::Gem>,
     ja: OnceLock<Result<ja::Japanese, String>>,
+    /// optional Arabic diacritization taggers: MSA (`ar-msa.g2p`), Levantine (`ar-lev.g2p`) and the
+    /// variety-conditioned one (`ar-dialect.g2p`, FiLM over the variety tree)
+    ar: [OnceLock<Option<tagger::Tagger>>; 3],
+    /// optional per-word dialect reflexes (`ar-lex.tsv`), installed into `ar` on first use
+    ar_lex: OnceLock<()>,
 }
 
 /// `‘` between two letters becomes `'` (it would otherwise split the word).
@@ -525,7 +649,7 @@ impl G2p {
     /// Without it, each language falls back to its built-in resources and rules.
     pub fn new(data_dir: Option<&Path>) -> Self {
         let _ = DATA_DIR.set(data_dir.map(|p| p.to_path_buf()));
-        G2p { data_dir: data_dir.map(|p| p.to_path_buf()), en: OnceLock::new(), de: OnceLock::new(), it: OnceLock::new(), ru: OnceLock::new(), poly: [OnceLock::new(), OnceLock::new(), OnceLock::new()], am: OnceLock::new(), ja: OnceLock::new() }
+        G2p { data_dir: data_dir.map(|p| p.to_path_buf()), en: OnceLock::new(), de: OnceLock::new(), it: OnceLock::new(), ru: OnceLock::new(), poly: [OnceLock::new(), OnceLock::new(), OnceLock::new()], am: OnceLock::new(), ja: OnceLock::new(), ar: [OnceLock::new(), OnceLock::new(), OnceLock::new()], ar_lex: OnceLock::new() }
     }
 
     fn file(&self, name: &str) -> Option<PathBuf> {
@@ -553,6 +677,29 @@ impl G2p {
     }
     pub fn italian(&self) -> &it::Italian {
         self.it.get_or_init(|| it::Italian::load(self.file("it.lex").as_deref()))
+    }
+
+    /// The Arabic diacritization tagger for a variety: `ar-dialect.g2p` (one model for every variety,
+    /// conditioned on it) when present; otherwise `ar-msa.g2p` for MSA and `ar-lev.g2p` for the dialects,
+    /// each falling back to the other when its file is missing.
+    pub fn arabic_tagger(&self, d: ar::Dialect) -> Option<&tagger::Tagger> {
+        self.arabic_lexicon();
+        let load = |k: usize| {
+            self.ar[k]
+                .get_or_init(|| self.file(["ar-msa.g2p", "ar-lev.g2p", "ar-dialect.g2p"][k]).and_then(|p| tagger::Tagger::open(&p).ok()))
+                .as_ref()
+        };
+        let k = usize::from(d != ar::Dialect::Msa);
+        load(2).or_else(|| load(k)).or_else(|| load(1 - k))
+    }
+
+    /// Install the per-word Arabic dialect lexicon of the data pack (`ar-lex.tsv`), once.
+    pub fn arabic_lexicon(&self) {
+        self.ar_lex.get_or_init(|| {
+            if let Some(t) = self.file("ar-lex.tsv").and_then(|p| std::fs::read_to_string(p).ok()) {
+                ar::set_lexicon(&t);
+            }
+        });
     }
 
     pub fn russian(&self) -> &ru::Russian {
@@ -674,7 +821,40 @@ impl G2p {
         Some(parts.join(" "))
     }
 
+    /// `phonemize` for a language code that may carry a script subtag (`Lang::parse_script`): Arabic tagged
+    /// `-Latn` is Arabizi, transliterated by `ar::arabizi` and read by the rules (without the tagger, the
+    /// transliteration writes every vowel). `None` for an unknown code.
+    pub fn phonemize_code(&self, text: &str, code: &str) -> Option<String> {
+        let (code, register) = Lang::split_register(code);
+        // a local Arabic variety (`ar-iq-mosul`, `ar-kw`): its parent's engine with its own consonants
+        let local = ar::Accent::parse(code);
+        let (lang, latn) = Lang::parse_script(local.map_or(code, |a| a.parent.code()))?;
+        let run = || match lang.ar_dialect() {
+            Some(d) if latn => ar::without_tagger(|| self.phonemize(&ar::arabizi(text, d), lang)),
+            _ => self.phonemize(text, lang),
+        };
+        let run = || match local {
+            Some(a) => ar::with_accent(a, run),
+            None => run(),
+        };
+        Some(match register {
+            Some(r) if lang.ar_dialect().is_some() => ar::with_register(r, run),
+            Some(_) => return None,
+            None => run(),
+        })
+    }
+
     fn phonemize_plain(&self, text: &str, lang: Lang, accent: Option<en_accent::Accent>) -> String {
+        // Arabic: letter variants, presentation forms and both digit sets first (ar::normalize), so the minus
+        // sign and the symbols below see ASCII digits
+        let arn;
+        let text = if lang.ar_dialect().is_some() {
+            self.arabic_lexicon();
+            arn = ar::normalize(text);
+            arn.as_str()
+        } else {
+            text
+        };
         // written abbreviations, units, numeric dates, ordinals and clock times of some languages are read out (norm.rs)
         let pre = norm::prenormalize(text, lang);
         let text = pre.as_deref().unwrap_or(text);
@@ -734,6 +914,34 @@ impl G2p {
 
     /// The sentence pass of `lang` over the words of `text` (`token_outs`).
     fn plain_outs(&self, text: &str, lang: Lang, accent: Option<en_accent::Accent>) -> Vec<Out> {
+        // Arabic: letter variants, presentation forms, Arabic-Indic digits (٢٥, ۱۲) and separators (ar::normalize)
+        let digits;
+        let text = if lang.ar_dialect().is_some() {
+            // the per-word lexicon is read by the rules, so it is installed here too: an Arabizi (`-Latn`) or
+            // tagger-off session never asks for the tagger, which installs it otherwise
+            self.arabic_lexicon();
+            digits = ar::normalize(text);
+            digits.as_str()
+        } else {
+            text
+        };
+        // Arabic: the tagger restores the vowel marks the text leaves out, then the rules read them
+        let marked;
+        let text = match lang.ar_dialect().filter(|_| !ar::tagger_off()).and_then(|d| self.arabic_tagger(d).map(|tg| (tg, d))) {
+            Some((tg, d)) => {
+                marked = ar::diacritize(tg, text, d);
+                marked.as_str()
+            }
+            None => text,
+        };
+        // Arabic punctuation (، ؛ ؟) after the tagger, which reads it as written
+        let punct;
+        let text = if lang.ar_dialect().is_some() {
+            punct = ar::punct(text);
+            &*punct
+        } else {
+            text
+        };
         let mut outs = self.token_outs(text, lang);
         hetero::apply(self, lang, &mut outs);
         match lang {
@@ -763,7 +971,7 @@ impl G2p {
             Lang::Sv => sv::join(&mut outs),
             Lang::Id => id::join(&mut outs),
             Lang::Ca => ca::join(&mut outs),
-            Lang::Ar => ar::join(&mut outs),
+            Lang::Ar | Lang::ArLev | Lang::ArLb | Lang::ArSy | Lang::ArJo | Lang::ArPs | Lang::ArPsRural | Lang::ArEg | Lang::ArSaid | Lang::ArGulf | Lang::ArNajd | Lang::ArHijz | Lang::ArBh | Lang::ArOm | Lang::ArBdw | Lang::ArIq | Lang::ArYe | Lang::ArSd | Lang::ArMa | Lang::ArDz | Lang::ArTn | Lang::ArLy => ar::join(&mut outs, lang.ar_dialect().unwrap_or(ar::Dialect::Msa)),
             Lang::Am => {
                 am::join(&mut outs);
                 self.amharic().apply(&mut outs);
@@ -1269,7 +1477,7 @@ impl G2p {
             Lang::Sv => sv::word(&lw),
             Lang::Id => id::word(&lw),
             Lang::Ca => ca::word(&lw),
-            Lang::Ar => ar::word(&lw),
+            Lang::Ar | Lang::ArLev | Lang::ArLb | Lang::ArSy | Lang::ArJo | Lang::ArPs | Lang::ArPsRural | Lang::ArEg | Lang::ArSaid | Lang::ArGulf | Lang::ArNajd | Lang::ArHijz | Lang::ArBh | Lang::ArOm | Lang::ArBdw | Lang::ArIq | Lang::ArYe | Lang::ArSd | Lang::ArMa | Lang::ArDz | Lang::ArTn | Lang::ArLy => ar::word_in(&lw, lang.ar_dialect().unwrap_or(ar::Dialect::Msa)),
             Lang::Am => am::word(&lw),
             Lang::Bg => bg::word(&lw),
             Lang::Da => da::word(&lw),
