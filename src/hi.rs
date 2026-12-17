@@ -135,7 +135,8 @@ pub fn word(lw: &str) -> String {
     }
     // the sign-less letter ऑ ॉ etc. are handled in `vowel`; drop danda-like leftovers
     u.retain(|x| !matches!(x, U::Other(_)));
-    // --- schwa deletion on the Inh units. Pass 1: the word-final schwa. Pass 2: medial, left to right.
+    // --- schwa deletion on the Inh units. Pass 1: the word-final schwa. Pass 2: medial, right to left, so a
+    // verb stem or the first part of a compound keeps its own vowel (निकलना nɪkəlnaː, पकड़ने pəkəɽneː, मोहनदास).
     let n = u.len();
     let mut keep = vec![true; n];
     let has_nucleus_before = |u: &Vec<U>, keep: &Vec<bool>, i: usize| (0..i).any(|j| matches!(u[j], U::V(_)) || (u[j] == U::Inh && keep[j]));
@@ -160,16 +161,11 @@ pub fn word(lw: &str) -> String {
             keep[i] = false;
         }
     }
-    for i in 1..n {
+    for i in (1..n).rev() {
         if u[i] != U::Inh || !keep[i] || i == n - 1 {
             continue;
         }
         if !has_nucleus_before(&u, &keep, i) || !matches!(u[i - 1], U::C { .. }) {
-            continue;
-        }
-        // the consonant of this schwa follows a nucleus directly or through a written cluster, but not a
-        // deleted schwa (लोकसभा loksəbʰa: the s keeps its schwa)
-        if i >= 2 && u[i - 2] == U::Inh && !keep[i - 2] {
             continue;
         }
         // a schwa straight after a written conjunct stays: deleting it would leave a three-consonant coda
@@ -321,6 +317,9 @@ mod tests {
             ("अंगूर", "əŋɡˈuːɾ"),
             ("हिंदी", "hˈɪndi"),         // final ई is short in espeak notation
             ("करना", "kˈʌɾnaː"),         // VC_CV: the ra schwa goes
+            ("निकलना", "nɪkˈʌlnaː"),      // right to left: the stem keeps its second schwa
+            ("समझने", "səmˈʌɟʰneː"),
+            ("सहनशील", "səhənʃˈiːl"),
             ("अच्छा", "ˈʌtcʰaː"),        // geminate palatal aspirate: t + cʰ
             ("ईश्वर", "ˈiːʃʋəɾ"),
             ("कृष्ण", "kɾˈɪʂɳə"),         // final cluster keeps the schwa after ṣ + nasal
