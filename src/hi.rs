@@ -128,6 +128,40 @@ pub(crate) fn nasal_of(p: u8) -> &'static str {
     }
 }
 
+/// Right to left, `C1 ə C2 ə C3 V` deletes the second schwa, which is right for a stem before a suffix
+/// (निकलना nɪkəlnaː) but wrong when `C2 ə C3 V` is a final two-syllable word of its own and `C1 ə` ends
+/// the first part of a compound (लोकसभा loːksəbʰaː, दिलजला, जनवरी): there the first schwa goes,
+/// as left to right. True when the schwa at `i` opens such a final element: `C3 V` closes the word (a
+/// nasal sign may follow) or is followed only by `-ाबाद`, `C3 V` is not a verb or ordinal suffix
+/// (-ना -नी -ने -ता -ती -ते -के -वा -वी -वे), and the schwa before `C2` can itself be deleted. Measured on
+/// held-out dictionary words: the exclusions below are where right to left reads them better.
+fn final_element(u: &[U], keep: &[bool], i: usize) -> bool {
+    let (Some(U::C { off: c3, .. }), Some(U::V(v))) = (u.get(i + 1), u.get(i + 2)) else { return false };
+    let rest = &u[i + 3..];
+    let closes = rest.iter().all(|x| matches!(x, U::Anu | U::Cand))
+        || (*v == 0x13E && matches!(rest, [U::C { off: 0x2C, .. }, U::V(0x13E), U::C { off: 0x26, .. }, U::Inh]));
+    let suffix = match c3 {
+        0x28 | 0x24 => matches!(v, 0x13E | 0x140 | 0x147),
+        0x15 => *v == 0x147,
+        0x35 => matches!(v, 0x13E | 0x140 | 0x147),
+        _ => false,
+    };
+    if !closes || suffix || i < 3 || u[i - 2] != U::Inh || !keep[i - 2] {
+        return false;
+    }
+    // not next to h, whose schwa follows its own pattern (सुनहरा sʊnəɦɾaː, तहलका), not before a final -रा
+    // (छरहरा, कैनबरा) and not before ण (उपकरणों ʊpkəɾɳõ)
+    let c2 = match u[i - 1] { U::C { off, .. } => off, _ => 0 };
+    let c1 = match u[i - 3] { U::C { off, .. } => off, _ => 0 };
+    if c1 == 0x39 || c2 == 0x39 || (*c3 == 0x30 && *v == 0x13E) || *c3 == 0x23 {
+        return false;
+    }
+    let j = i - 2;
+    matches!(u[j - 1], U::C { .. })
+        && !(j >= 2 && u[j - 2] == U::Vir)
+        && (0..j).any(|k| matches!(u[k], U::V(_)) || (u[k] == U::Inh && keep[k]))
+}
+
 pub fn word(lw: &str) -> String {
     let mut u = indic::decode(lw, indic::DEVA);
     if !u.iter().any(|x| matches!(x, U::C { .. } | U::V(_))) {
@@ -177,6 +211,9 @@ pub fn word(lw: &str) -> String {
         // सुरक्षा, राजस्थान, समस्या)
         if matches!(u.get(i + 1), Some(U::C { .. })) && matches!(u.get(i + 2), Some(U::V(_)) | Some(U::Inh)) {
             if u[i + 2] == U::Inh && !keep[i + 2] {
+                continue;
+            }
+            if final_element(&u, &keep, i) {
                 continue;
             }
             keep[i] = false;
@@ -320,6 +357,9 @@ mod tests {
             ("निकलना", "nɪkˈʌlnaː"),      // right to left: the stem keeps its second schwa
             ("समझने", "səmˈʌɟʰneː"),
             ("सहनशील", "səhənʃˈiːl"),
+            ("लोकसभा", "lˈoːksəbʰaː"),   // a final two-syllable element keeps its schwa, the first part loses its own
+            ("जनवरी", "ɟˈʌnʋəɾi"),
+            ("कमला", "kˈʌmlaː"),         // ...but only when the first part's schwa is deletable
             ("अच्छा", "ˈʌtcʰaː"),        // geminate palatal aspirate: t + cʰ
             ("ईश्वर", "ˈiːʃʋəɾ"),
             ("कृष्ण", "kɾˈɪʂɳə"),         // final cluster keeps the schwa after ṣ + nasal
