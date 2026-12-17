@@ -4,7 +4,8 @@
 //! syllable (one consonant, then a vowel) and short in a closed one, `i` is `ə` when short, `u` is `œ`, and
 //! every vowel letter in an unstressed syllable reduces (`e i` -> `ə`, `ei` -> `əi`).
 //!
-//! * long: `a` `ɑː`, `e` `iə`, `o` `ʊə`, `u` `y`; short: `a` `ɐ`, `e` `ɛ`, `i` `ə`, `o` `ɔ`, `u` `œ`;
+//! * long: `a` `ɑː`, `e` `iə`, `o` `ʊə`, `u` `y`; short: `a` `ɐ`, `e` `ɛ`, `i` `ə`, `o` `ɔ`, `u` `œ`; `o u` keep the long
+//!   value in an open syllable whether stressed or not (`dokument`, `hobo`), and `ng` closes the syllable;
 //! * digraphs: `aa ee oo uu` -> `ɑː iə ʊə y`, `ie oe` -> `i u`, `eu` -> `iø`, `ui` -> `œy`, `ei` -> `ɛi`
 //!   (`əi` unstressed), `eë ië oë oeë` -> `iə iə oə u`, `y ij` -> `əi`, `ou au` -> `œu`, `ooi oei eeu` -> `ʊəi ui iəu`; `ê ô` -> `ɛː ɔː`;
 //! * consonants: `g ch` -> `x`, `v` -> `f`, `w` -> `v`, `sj` -> `ʃ`, `tj` -> `c`, `ng` -> `ŋ`, `nk` -> `ŋk`, `r` -> `r`,
@@ -153,7 +154,8 @@ fn tokens(w: &[char]) -> Vec<Tok> {
                 continue;
             }
             "ng" => {
-                u.push(t("ŋ", K::C));
+                // ŋ closes the syllable before it (hongersnood hɔŋ-, verjonging): it weighs as two consonants
+                u.push(Tok { ph: "ŋ", k: K::C, unst: "ŋ", w: 2 });
                 i += 2;
                 continue;
             }
@@ -165,6 +167,10 @@ fn tokens(w: &[char]) -> Vec<Tok> {
             "tj" | "kj" | "dj" => {
                 // -tjie, -djie are `ki` (bietjie, baadjie); elsewhere a palatal affricate
                 if b == 'i' {
+                    // after a or aa the palatal leaves an i glide (katjie kaiki, baadjie bɑːiki)
+                    if i > 0 && w[i - 1] == 'a' {
+                        u.push(t("i", K::C));
+                    }
                     u.push(t("k", K::C));
                 } else {
                     u.push(t(if c == 'd' { "dʒ" } else { "tʃ" }, K::C));
@@ -269,7 +275,7 @@ pub fn word(w: &str) -> String {
     let mut prefix: Option<(usize, &'static str)> = None;
     if !NOT_PREFIX.contains(&ws.as_str()) {
         for (p, ph, k) in [("ver", "fər", 3usize), ("ont", "ɔnt", 3), ("her", "hər", 3), ("be", "bə", 2), ("ge", "xə", 2)] {
-            if ws.starts_with(p) && ws.chars().count() >= k + 3 && ws.chars().skip(k).any(|c| "aeiouyêôëï".contains(c)) {
+            if ws.starts_with(p) && ws.chars().count() >= k + 2 && ws.chars().skip(k).any(|c| "aeiouyêôëï".contains(c)) {
                 let chars: Vec<char> = ws.chars().collect();
                 // what follows the prefix must start like a syllable: a vowel-initial rest is not a prefix case,
                 // the consonants before the first vowel must form a legal onset (begrip, bedrog, beskou; not berg)
@@ -280,7 +286,9 @@ pub fn word(w: &str) -> String {
                 let legal = !dbl && matches!(on.len(), 1)
                     || (on.len() == 2 && !dbl && (matches!(on.chars().nth(1), Some('r' | 'l' | 'w' | 'j')) || on.starts_with('s') || on == "kn" || on == "ts"))
                     || matches!(on.as_str(), "str" | "skr" | "spr" | "spl" | "skl" | "sch");
-                if (nv > 0 && legal) || p == "ont" {
+                // ver- her- before a vowel other than e are prefixes too (veral, verander, herinner)
+                let v_start = nv == 0 && matches!(p, "ver" | "her") && chars.len() >= 5 && rest.first().is_some_and(|c| "aiou".contains(*c));
+                if (nv > 0 && legal && rest.len() >= 3) || (nv > 0 && legal && rest.len() == 2 && rest[1] == 'y') || v_start || p == "ont" {
                     prefix = Some((k, ph));
                     break;
                 }
@@ -315,19 +323,23 @@ pub fn word(w: &str) -> String {
             'e' if open && has_next => "ə",
             'e' if !has_next && weight == 0 => "ə",
             'e' if first => "ɛ",
-            'e' if matches!(next_ph, "r" | "l" | "m") => "ə",
+            // before r l m the e reduces (bottel, somers, wêreld), unless r and one more consonant end the word (beperk, vuurwerk)
+            'e' if matches!(next_ph, "r" | "l" | "m") && !(next_ph == "r" && rest_ph.chars().count() == 2 && !rest_ph.ends_with('s') && toks[ix + 1..].iter().all(|x| x.k == K::C)) => "ə",
             'e' if matches!(rest_ph.as_str(), "n" | "ns" | "nt" | "nts") => "ə",
             'e' if weight >= 2 => "ɛ",
             'e' if matches!(next_ph, "t" | "k" | "p" | "s" | "f" | "x") => "ɛ",
             'e' => "ə",
+            // the suffix -ige -iger -iges: ə (skuldige, ywerige)
+            'i' if next_ph == "x" && matches!(toks[ix + 2..].iter().map(|x| if x.k == K::C { x.ph } else { "V" }).collect::<String>().as_str(), "V" | "Vr" | "Vs" | "Vn") && toks.get(ix + 2).is_some_and(|x| x.k == K::V('e')) => "ə",
             'i' if open && has_next => "i",
             'i' if !has_next && weight == 0 => "i",
             'i' => "ə",
             'a' if open => "ɑː",
             'a' => "ɐ",
-            'o' if open && first => "ʊə",
+            // o and u in an open syllable keep their long value unstressed too (dokumentêr, novelle, hobo)
+            'o' if open => "ʊə",
             'o' => "ɔ",
-            'u' if open && first => "y",
+            'u' if open => "y",
             'u' => "œ",
             _ => "",
         };
@@ -474,6 +486,17 @@ mod tests {
             ("liefde", "lˈifdə"),
             ("die", "di"),
             ("'n", "ə"),
+            // o and u keep their long value in an open unstressed syllable; ŋ closes a syllable
+            ("hobo", "hˈʊəbʊə"),
+            ("dokument", "dˈʊəkymənt"),
+            ("honger", "hˈɔŋər"),
+            // i glide after a before -tjie/-djie; -ige; e before r/l + a final consonant
+            ("katjie", "kˈɐiki"),
+            ("skuldige", "skˈœldəxə"),
+            ("beperk", "bəpˈɛrk"),
+            // ver- before a vowel and on a short stem
+            ("verander", "fərˈɐndər"),
+            ("verby", "fərbˈəi"),
         ] {
             assert_eq!(word(w), p, "{w}");
         }
