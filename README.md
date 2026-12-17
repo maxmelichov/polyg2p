@@ -118,7 +118,7 @@ adds the optional CC BY-SA lexicons described under [Licensing](#licensing).
 | French | `fr` | rules, exception lexicon, liaison | **99.0%** | | 97.7% |
 | Portuguese (Brazil) | `pt` | rules, vowel-quality statistics | **99.6%** | **99.7%** | 96.9% |
 | Dutch | `nl` | rules: vowel length, schwa, prefixes | **99.1%** | **99.9%** ¹ | 96.8% |
-| Swedish | `sv` | rules, compound splitter | **98.7%** | **99.3%** ¹ | 95.6% |
+| Swedish | `sv` | rules, compound splitter, NST lexicon (CC0, in the wheel) | **98.7%** | **99.3%** ¹ | 95.6% |
 | Ukrainian | `uk` | rules, stress statistics | **99.3%** | | 79.5% |
 | Polish | `pl` | rules | **99.8%** | | 91.5% |
 | Czech | `cs` | rules | **99.9%** | | 96.4% |
@@ -298,6 +298,7 @@ Raw text can go straight in:
 | `da.lex` | NST pronunciation lexicon for Danish (Språkbanken, National Library of Norway), `tools/da_build_lex.py` | CC0 | yes | letter rules (no compound splitting) |
 | `ru-ctx.g2p` | distilled from RUAccent | Apache-2.0 | compiled in | |
 | `en_homograph.g2p` | trained on Wikipedia Homograph Data, Tatoeba, WordNet (see `LICENCE_NOTES.txt` beside it) | CC BY-SA text, CC BY, WordNet | no | English heteronyms (read, lead, wind, ...) keep their dictionary reading without it; `POLYG2P_EN_HOMOGRAPH=off` ignores the file |
+| `sv-nst.lex` | NST Pronunciation Lexicon for Swedish (Språkbanken, National Library of Norway), converted by `tools/sv_nst_lex.py`; names, acronyms and abbreviations left out | CC0 1.0 | yes | Swedish words outside the built-in tables go to the rules and the compound splitter |
 | `de.lex` | ipa-dict, Wiktionary | CC BY-SA | no | German uses rules |
 | `it.lex`, `nl.lex`, `sv.lex`, `pt.lex` | WikiPron, Wiktionary (`it.lex` also from the stress-marked IPA in the kaikki.org extract, `tools/it_kaikki.py`) | CC BY-SA | no | rules only |
 | `uk.lex` | Wiktionary stress marks (kaikki.org extract, `tools/uk_kaikki.py`) + WikiPron | CC BY-SA 4.0 / GFDL | no | stress from endings and word starts |
@@ -312,6 +313,7 @@ Rebuild from the public sources in `sources/`:
 ```console
 uv run tools/build_data.py --out data-out            # English
 uv run tools/build_data.py --out data-out --ccbysa   # + Italian, German
+uv run tools/sv_nst_lex.py swe030224NST.pron build-data/sv_nst.tsv && target/release/build_lex build-data/sv_nst.tsv data-out/sv-nst.lex
 uv run tools/ru_build_lex.py /path/to/Russian-G2P/ru_lexicon data-out
 uv run tools/da_build_lex.py /path/to/dan030224NST.pron data-out   # Danish (NST lexicon, CC0; writes data-out/da.lex)
 uv run tools/train_g2p.py build-data/en_train.tsv models/en_small --epochs 24 --d 96 --ff 256 --layers 2
@@ -323,8 +325,8 @@ that need packages declare them inline, so `uv run` installs them.
 
 ## Licensing
 
-The code is Apache-2.0. The bundled data is Apache-2.0, BSD-compatible or public domain (CC0); the
-CMUdict notice is in `NOTICE`.
+The code is Apache-2.0. The bundled data is Apache-2.0, BSD-compatible or public domain (CC0: the NST
+Danish and Swedish lexicons `da.lex`, `sv-nst.lex`); the CMUdict and NST notices are in `NOTICE`.
 
 The German, Italian, Ukrainian, Dutch, Swedish and Portuguese lexicons come
 from Wiktionary. Its share-alike license does not fit an Apache package, so

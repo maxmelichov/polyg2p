@@ -7,6 +7,48 @@ follow Central Standard Swedish as transcribed by Wiktionary, and beat
 espeak where the two disagree. An optional lexicon `sv.lex` (WikiPron,
 CC BY-SA, built by `tools/sv_lex.py`) is loaded lazily from `$POLYG2P_DATA`.
 
+The package also ships `sv-nst.lex`, about 761 000 word forms of the NST Pronunciation
+Lexicon for Swedish (Språkbanken, National Library of Norway, CC0 1.0), converted to this
+notation by `tools/sv_nst_lex.py`. It is consulted after the built-in table and `sv.lex`, and
+gives the compound splitter its parts. The conversion:
+
+- writes NST's short `e` (NST has no schwa) as the rules here write an e: `ɛ` stressed and before
+  the stress, `ə` after it and in the prefix be- (`eftersom` `ɛftɛʂˈɔm`, `sextiofem`
+  `sɛkstɪʊfˈɛm`, `president` `prɛsɪdˈɛnt`, `betala` `bətˈɑːla`); in a compound whose members NST
+  gives, the stress of the e's own member counts, so a member keeps its standalone vowels
+  (`abiturientexamen` `abɪtʉːrɪˈɛntɛksˌɑːmən`, as `examen`);
+- leaves out proper names, acronyms and abbreviations, the ABBR rows and the untagged ones read
+  longer than they are spelled (`mag` = magister, `utb`, `tis`, `kl`), which were otherwise taken
+  as compound parts (`Magnus` `mˈaŋnɵs`, `utbredda` `ˈʉːtbrˌɛda`, `Arktis` `ˈarktɪs`);
+- repairs NST source errors found by aligning each spelling with its transcription: four stem
+  families that drop a consonant in their compounds (788 `industri-` without the d, 55
+  `konsulent`/`konsument`, 75 `ockup-`, 33 `kooperation`), a consonant NST repeats across a
+  syllable (`handlande` `hand$land$de`, about 4 500 entries; the `s` before the sj-sound `sx` is not
+  such a repeat: `polischef` `pʊlˈiːssxˌeːf`), an `r` written twice before a retroflex (`Arlanda`,
+  1 456), `r` + retroflex `s` as one `ʂ` (`marsch` `mˈaʂ`, `särskilja`), or for the sh-sound of
+  `bransch`, `match`; picks among an entry's variants the one that matches the spelling (65 words:
+  `ignorans`, `ockuperad`); and leaves out 1 816 more entries in which a consonant letter that opens
+  a syllable has no sound (`påpälsade`, `iskruvning`), which the rules rebuild from stem and ending
+  or compound parts.
+
+Measured on the 2026-12-15 audit sample (1 000 gold words, 250 per frequency band) and on all
+5 082 gold words, wheel configuration. "Folded" is `tools/collapse_sv.py` (ə, e and ɛ are one
+vowel there); "unfolded" keeps ə, e and ɛ apart. The WikiPron gold has no stress marks, so
+neither scorer can check stress.
+
+| band | rules only, folded | with `sv-nst.lex`, folded | rules only, unfolded | with `sv-nst.lex`, unfolded |
+|---|---|---|---|---|
+| top 1k | 98.0% | 97.6% | 80.8% | 80.4% |
+| 1k-5k | 93.6% | 95.6% | 78.8% | 80.4% |
+| 5k-20k | 77.6% | 90.4% | 68.4% | 78.4% |
+| > 20k | 67.2% | 85.6% | 56.8% | 72.0% |
+| PER (all 1 000) | 4.7% | 2.0% | 7.9% | 5.4% |
+| all 5 082 gold words | 71.1% (PER 7.4%) | 83.7% (PER 3.9%) | 57.8% (PER 10.8%) | 67.2% (PER 7.4%) |
+
+Most of the gap between the two scorers is the `ə` the rules write after the stress where the
+gold has `ɛ` (`Abbe` `ˈabə`, gold `abɛ`), and NST's own conventions (vowel length in unstressed
+syllables, `ɔ`/`ʊ`), not reading errors.
+
 ## Accuracy vs Wiktionary (WikiPron `swe_latn_broad.tsv`, 5 856 entries)
 
 `tools/eval_acc.py sv` with `tools/collapse_sv.py` (strips tone accents

@@ -34,6 +34,13 @@ fn data_lex() -> Option<&'static Lexicon> {
         })
         .as_ref()
 }
+/// Lexicon `sv-nst.lex`: the NST Swedish pronunciation lexicon (Språkbanken, National Library of Norway,
+/// CC0 1.0; built by `tools/sv_nst_lex.py`, shipped with the package). Consulted after `sv.lex`, and as a
+/// source of compound parts.
+fn nst_lex() -> Option<&'static Lexicon> {
+    static LEX_FILE: OnceLock<Option<Lexicon>> = OnceLock::new();
+    LEX_FILE.get_or_init(|| Lexicon::open(&crate::data_dir()?.join("sv-nst.lex")).ok()).as_ref()
+}
 pub const DECIMAL: &str = "komma";
 pub const LETTERS: Option<&[&str; 26]> = Some(&[
     "ɑː", "beː", "seː", "deː", "eː", "ɛf", "ɡeː", "hoː", "iː", "jiː", "koː", "ɛl", "ɛm", "ɛn", "uː", "peː", "kʉː",
@@ -1336,7 +1343,7 @@ const INFLECT: &[(&str, &str)] = &[
     ("na", "na"), ("ns", "ns"), ("de", "də"), ("s", "s"), ("n", "n"), ("t", "t"), ("a", "a"), ("e", "ə"),
 ];
 
-/// Built-in table (later entries override earlier ones), then the data-pack lexicon.
+/// Built-in table (later entries override earlier ones), then the data-pack lexicon, then the NST lexicon.
 fn lex_get(w: &str) -> Option<String> {
     static MAP: OnceLock<std::collections::HashMap<&'static str, &'static str>> = OnceLock::new();
     // later entries override earlier ones, as the linear scan from the end did
@@ -1344,7 +1351,7 @@ fn lex_get(w: &str) -> Option<String> {
     if let Some(p) = map.get(w) {
         return Some(p.to_string());
     }
-    data_lex().and_then(|l| l.get(w)).map(|p| p.to_string())
+    data_lex().and_then(|l| l.get(w)).or_else(|| nst_lex().and_then(|l| l.get(w))).map(|p| p.to_string())
 }
 
 /// A lexicon word plus a native ending (person-lig, hotell-et, bil-arna).

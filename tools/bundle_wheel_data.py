@@ -3,7 +3,7 @@
 
 The wheel bundles ``bindings/python/python/polyg2p/data/`` (see pyproject.toml),
 so ``Phonemizer()`` works with no arguments. Only Apache/BSD-compatible files
-go in; the CC BY-SA Wiktionary lexicons (de, it, uk, nl, sv, pt) stay out and
+go in (CC0 counts: the NST Swedish lexicon `sv-nst.lex`); the CC BY-SA Wiktionary lexicons (de, it, uk, nl, sv, pt) stay out and
 can be added at run time with ``POLYG2P_DATA`` or ``Phonemizer(data_dir=...)``.
 The heteronym context models (``<lang>-ctx.g2p``, docs/heteronyms.md) have CC BY-SA labels in their chain
 and stay out for the same reason; ``ru-ctx.g2p`` is compiled into the crate.
@@ -31,6 +31,7 @@ ALLOW = {
     "ru_yo.lex": "RUAccent dictionaries (Apache-2.0)",
     "ru_yo_homographs.lex": "RUAccent dictionaries (Apache-2.0)",
     "da.lex": "NST Danish pronunciation lexicon (CC0), tools/da_build_lex.py",
+    "sv-nst.lex": "NST Swedish pronunciation lexicon, Språkbanken (CC0 1.0; tools/sv_nst_lex.py)",
 }
 
 # hand-written tables kept in packs/ (no third-party data) -> licence

@@ -215,3 +215,10 @@ ja-dic/ (Japanese dictionary, optional data pack, not in the wheel): open_jtalk_
 
 am-suffix.tsv - Amharic suffix gemination rules (packs/), in the wheel: hand-written from the grammar, no
     third-party data; Apache-2.0 like the code.
+
+sv-nst.lex - Swedish pronunciation lexicon, in the wheel: converted by tools/sv_nst_lex.py from the NST
+    Pronunciation Lexicon for Swedish (swe030224NST.pron, originally produced by Nordisk Språkteknologi, published
+    by Språkbanken at the National Library of Norway, https://www.nb.no/sprakbanken/en/resource-catalogue/oai-nb-no-sbr-22/,
+    licence "CC Zero (public domain)", https://creativecommons.org/publicdomain/zero/1.0/). Proper names,
+    acronyms and abbreviations are left out, some source errors are repaired or left out, and the notation is
+    changed to the one of src/sv.rs.
