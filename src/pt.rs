@@ -100,6 +100,8 @@ const CLOSED: &[&str] = &[
     "outra", "outros", "outras", "pouco", "pouca", "poucos", "poucas", "lobo", "bolo", "soco", "coco", "coisa",
     "vez", "vezes", "mês", "três", "inglês", "você", "vocês", "dele", "deles", "nele", "deste", "desse", "neste",
     "nesse", "verde", "perdeu", "perder", "sede", "rede", "redes", "selo", "cabelo", "modelo", "modelos", "sobre",
+    // noun (or adjective) over the rarer 1sg verb, as for jogo / olho / acordo above
+    "molho", "molhos", "conforto", "desprezo", "apego", "gelo", "tolo", "tola", "tolos", "tolas",
 ];
 /// Function words espeak reads with a secondary stress only.
 const SECONDARY: &[&str] = &[
@@ -792,6 +794,12 @@ fn word_full(lw: &str, stress: Stress, force: Option<(usize, bool)>) -> (String,
 /// Sentence pass: a word-final s is voiced before a vowel or voiced consonant
 /// (os amigos -> ʊz ˌæmˈiɡʊs, mais ou menos -> mˈaɪz ow).
 pub fn join(words: &mut [Out]) {
+    // `em torno (de)` (around) has the closed o of the noun torno, not the open o of the verb form (eu torno)
+    for k in 1..words.len() {
+        if words[k].src == "torno" && words[k - 1].src == "em" && !words[k - 1].pause_after {
+            words[k].ph = words[k].ph.replacen("ˈɔ", "ˈo", 1);
+        }
+    }
     for k in 1..words.len() {
         let (a, b) = words.split_at_mut(k);
         let prev = &mut a[k - 1];
