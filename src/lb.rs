@@ -6,7 +6,9 @@
 //! `Land` lˈɑnt, `Mamm`), `ch`/`g` as `ç` after a front vowel and `χ` after a back one, `z tz` `ts`,
 //! `w` `v`, initial `s` before a vowel `z`, `sp st` initial `ʃp ʃt`, final devoicing (`Land`, `Dag` daːχ),
 //! `r` as `ʁ`. Stress is on the first syllable (`ˈ` before its vowel); the unstressed prefixes
-//! (`be- ge- ver- zer-`) are not special-cased.
+//! `be- ge-` (`bə ɡə`) and `ver- zer-` (`fɐ tsɐ`) pass it to the stem. `g` between vowels before an unstressed
+//! syllable is `ʑ`/`ʁ` (`Spigel`, `Dugend`), `st sp` after a prefix are `ʃt ʃp`, and a few French loan endings
+//! (`-tioun -age -ette -esse -eur`, initial `ch`) are read the French way.
 //!
 //! No espeak-ng notation was followed: its `lb` voice is not usable (it writes `ɕ` for `ch`, `ʀ`,
 //! `vˈɑseːʀ` for `Wasser`). **This is the weakest module of the set**: the Wiktionary data it is
@@ -30,6 +32,39 @@ fn front_vowel(c: char) -> bool {
     matches!(c, 'e' | 'i' | 'ä' | 'ë' | 'é' | 'è' | 'ê' | 'ö' | 'ü' | 'y')
 }
 
+// prefixes after which a stem starts: st/sp there are ʃt/ʃp (bestëmmen, Opstand, ofspriechen) as at the start
+// of a word, and a g after their r stays a stop (vergiessen)
+const PREFIXES: [&str; 26] = [
+    "be", "ge", "ver", "zer", "ent", "er", "of", "op", "zou", "aus", "ëm", "un", "no", "bäi", "vir", "an", "mat", "ënner", "iwwer",
+    "duerch", "eran", "erof", "erop", "eraus", "fort", "weider",
+];
+
+fn is_prefix(p: &[char]) -> bool {
+    let p: String = p.iter().collect();
+    PREFIXES.contains(&p.as_str())
+}
+
+/// The unstressed prefixes be- ge- (before one consonant or an onset cluster and a vowel: bedeiten, Gefier,
+/// gesprongen) and ver- zer- (before a consonant: Verhalen fɐhaːlən). Returns the prefix's sounds and length.
+fn unstressed_prefix(s: &[char]) -> Option<(&'static str, usize)> {
+    let at = |k: usize| s.get(k).copied().unwrap_or(' ');
+    let onset_then_vowel = |k: usize| {
+        let run = s[k..].iter().take_while(|&&c| !is_vowel(c)).count();
+        let on: String = s[k..k + run].iter().collect();
+        k + run < s.len()
+            && (run == 1
+                || matches!(on.as_str(), "sch" | "ch" | "st" | "sp" | "tz" | "str" | "spr" | "schr" | "schl" | "schm" | "schn" | "schw" | "zw" | "kw")
+                || (run == 2 && matches!(at(k), 'b' | 'p' | 'd' | 't' | 'g' | 'k' | 'f') && matches!(at(k + 1), 'l' | 'r')))
+    };
+    if s.len() >= 5 && matches!(at(0), 'b' | 'g') && at(1) == 'e' && !is_vowel(at(2)) && at(2) != at(3) && onset_then_vowel(2) {
+        return Some((if at(0) == 'b' { "bə" } else { "ɡə" }, 2));
+    }
+    if s.len() >= 6 && (s[..3] == ['v', 'e', 'r'] || s[..3] == ['z', 'e', 'r']) && !is_vowel(at(3)) && s[3..].iter().any(|&c| is_vowel(c)) {
+        return Some((if at(0) == 'v' { "fɐ" } else { "tsɐ" }, 3));
+    }
+    None
+}
+
 pub fn word(lw: &str) -> String {
     // sechs is zæks (gold z æ k s: chs is ks, as in German); merci is the French loan with a sibilant c
     match lw {
@@ -43,6 +78,20 @@ pub fn word(lw: &str) -> String {
     // (phoneme, vowel, is first-syllable nucleus marker handled later)
     let mut ph: Vec<(String, bool)> = vec![];
     let mut i = 0;
+    // an unstressed prefix: its vowel is not a stress candidate (pushed as a non-nucleus), so the stem's first
+    // vowel takes the stress and a stem-initial e is read as stressed
+    if let Some((p, len)) = unstressed_prefix(&s) {
+        let mut it = p.chars();
+        let c0 = it.next().unwrap();
+        if c0 == 't' {
+            ph.push(("ts".into(), false));
+            it.next();
+        } else {
+            ph.push(((if c0 == 'g' { "ɡ" } else { &p[..c0.len_utf8()] }).to_string(), false));
+        }
+        ph.push((it.collect::<String>(), false));
+        i = len;
+    }
     let cons_run_after = |k: usize| -> usize { s[k..].iter().take_while(|&&c| !is_vowel(c)).count() };
     while i < n {
         let c = s[i];
@@ -63,6 +112,43 @@ pub fn word(lw: &str) -> String {
                 i += $len;
                 continue;
             }};
+        }
+        // French loans: final -age aːʃ (Plage, Garage), -ette ɛt, -esse ɛs (Boulette, Adresse), -ice is (Police),
+        // initial chau- ʃoː (Chauffeur), -eur øː (Chauffeur, Auteur), initial ch before a vowel ʃ (Champignon)
+        let tail: String = rest.iter().collect();
+        if i >= 2 {
+            match tail.as_str() {
+                "age" => {
+                    ph.push(("aː".into(), true));
+                    ph.push(("ʃ".into(), false));
+                    break;
+                }
+                "ette" | "esse" => {
+                    ph.push(("ɛ".into(), true));
+                    ph.push((if tail == "ette" { "t" } else { "s" }.into(), false));
+                    break;
+                }
+                "ice" if i >= 3 => {
+                    ph.push(("i".into(), true));
+                    ph.push(("s".into(), false));
+                    break;
+                }
+                _ => {}
+            }
+        }
+        if i == 0 && starts("chau") {
+            ph.push(("ʃ".into(), false));
+            vow!("oː", 4)
+        }
+        if i == 0 && starts("ch") && is_vowel(at(2)) {
+            eat!("ʃ", 2)
+        }
+        if starts("eur") && (i + 3 == n || matches!(at(i + 3), 's' | 'e' | 'i')) && i > 0 {
+            vow!("øː", 2)
+        }
+        // word-final -ie after another syllable is iː (Epidemie, Astrologie, Genie), not the diphthong iə
+        if starts("ie") && i + 2 == n && ph.iter().any(|x| x.1) {
+            vow!("iː", 2)
         }
         if starts("tsch") {
             eat!("tʃ", 4)
@@ -98,6 +184,17 @@ pub fn word(lw: &str) -> String {
         if starts("tz") {
             eat!("ts", 2)
         }
+        // ck is one k (Bäcker, Dreck, Stéck), never a doubled kk
+        if starts("ck") {
+            eat!("k", 2)
+        }
+        // -ioun (Natioun, Millioun, Televisioun): the i is a glide, and t before it is s as in French
+        if starts("tioun") {
+            eat!("s", 1)
+        }
+        if starts("ss") && is_prefix(&s[..i + 1]) {
+            eat!("s", 1)
+        }
         if starts("ss") || starts("ß") {
             eat!("s", if c == 'ß' { 1 } else { 2 })
         }
@@ -128,7 +225,15 @@ pub fn word(lw: &str) -> String {
         if starts("ue") {
             vow!("uə", 2)
         }
-        if starts("ei") || starts("äi") {
+        if starts("ioun") && i > 0 {
+            ph.push(("j".into(), false));
+            vow!("əʊ", 3)
+        }
+        // ei is ɑɪ (Zeit, weider, Rei); äi is the long-onset æːɪ (dräi, Zäit)
+        if starts("ei") {
+            vow!("ɑɪ", 2)
+        }
+        if starts("äi") {
             vow!("æɪ", 2)
         }
         if starts("ai") {
@@ -172,7 +277,24 @@ pub fn word(lw: &str) -> String {
             'c' => "k",
             'd' => "d",
             'f' => "f",
-            'g' => "ɡ",
+            // g between vowels before an unstressed e/ë (or -ung), and after a vowel + r that is not a prefix's r,
+            // is a fricative: ʑ after a front vowel, ʁ after a back one (Spigel, Dugend, Bedeelegung, Bierger)
+            'g' => {
+                let unstressed_next = (matches!(at(i + 1), 'e' | 'ë') && !is_vowel(at(i + 2))) || (at(i + 1) == 'u' && at(i + 2) == 'n' && at(i + 3) == 'g');
+                let after_v = i > 0 && is_vowel(s[i - 1]);
+                let after_vr = i > 1 && s[i - 1] == 'r' && is_vowel(s[i - 2]) && !is_prefix(&s[..i]);
+                if unstressed_next && (after_v || after_vr) {
+                    let front = ph.iter().rev().find(|x| x.1).is_some_and(|x| matches!(x.0.as_str(), "ɪ" | "iː" | "ɛ" | "eː" | "e" | "æ" | "æː" | "ə" | "iə" | "æɪ" | "ɑɪ" | "ɜɪ" | "ø" | "øː" | "y"));
+                    // after a centring diphthong the r is vocalised into its ə (Bierger biəʑəʁ), and before ʁ it
+                    // merges with it (Burgen buʁən): drop it
+                    if after_vr && ph.last().is_some_and(|x| x.0 == "ʁ") && (!front || ph.iter().rev().find(|x| x.1).is_some_and(|x| x.0.ends_with('ə'))) {
+                        ph.pop();
+                    }
+                    if front { "ʑ" } else { "ʁ" }
+                } else {
+                    "ɡ"
+                }
+            }
             'h' => "h",
             'j' => "j",
             'k' => "k",
@@ -183,19 +305,20 @@ pub fn word(lw: &str) -> String {
             'q' => "k",
             'r' => "ʁ",
             's' => {
-                if i == 0 && at(1) == 'p' {
+                if (i == 0 || is_prefix(&s[..i])) && matches!(at(i + 1), 'p' | 't') {
                     "ʃ"
-                } else if i == 0 && at(1) == 't' {
-                    "ʃ"
-                } else if is_vowel(at(i + 1)) && (i == 0 || is_vowel(s[i - 1])) {
+                } else if is_vowel(at(i + 1)) && (i == 0 || is_vowel(s[i - 1]) || matches!(s[i - 1], 'l' | 'n' | 'r')) {
+                    // also after l n r before a vowel: Bensin, Insel, Personal
                     "z"
                 } else {
                     "s"
                 }
             }
             't' => "t",
-            'v' => "f",
-            'w' => "v",
+            // v between vowels inside a stem is v (Provënz, Televisioun); initial and after be-/ge- it is f
+            'v' => if i > 0 && is_vowel(s[i - 1]) && is_vowel(at(i + 1)) && !is_prefix(&s[..i]) { "v" } else { "f" },
+            // w after a consonant of the same syllable (schw, zw, kw) is w: schwaach, zwee
+            'w' => if (i > 0 && matches!(s[i - 1], 'z' | 'k')) || (i > 2 && s[i - 3..i] == ['s', 'c', 'h']) { "w" } else { "v" },
             'x' => "ks",
             'z' => "ts",
             _ => "",
@@ -209,7 +332,7 @@ pub fn word(lw: &str) -> String {
     let last = ph.len();
     for k in 0..last {
         let nx_voiceless = ph.get(k + 1).is_none_or(|nx| matches!(nx.0.as_str(), "t" | "s" | "k" | "f" | "p" | "ʃ" | "ç" | "χ" | "ts"));
-        let prev_front = ph[..k].iter().rev().find(|x| x.1).is_some_and(|x| matches!(x.0.as_str(), "ɪ" | "iː" | "ɛ" | "eː" | "e" | "æ" | "æː" | "ə" | "iə" | "æɪ" | "ɜɪ" | "ø" | "y"));
+        let prev_front = ph[..k].iter().rev().find(|x| x.1).is_some_and(|x| matches!(x.0.as_str(), "ɪ" | "iː" | "ɛ" | "eː" | "e" | "æ" | "æː" | "ə" | "iə" | "æɪ" | "ɑɪ" | "ɜɪ" | "ø" | "y"));
         match ph[k].0.as_str() {
             "ɡ" if ph.get(k + 1).is_none() || (nx_voiceless && ph.get(k + 1).is_some_and(|nx| !nx.1)) => {
                 ph[k].0 = if prev_front { "ç".into() } else { "χ".into() }
@@ -330,6 +453,22 @@ mod tests {
             ("zäit", "tsˈæɪt"),
             ("gutt", "ɡˈut"),
             ("sonn", "zˈɔn"),
+            // ei ɑɪ, äi æɪ; ck one k; w after z/sch; -tioun
+            ("zeit", "tsˈɑɪt"),
+            ("bäcker", "bˈækəʁ"),
+            ("zwee", "tswˈeː"),
+            ("natioun", "nˈaːsjəʊn"),
+            // intervocalic g before an unstressed vowel; s after n; prefixes; French endings
+            ("spigel", "ʃpˈiːʑəl"),
+            ("dugend", "dˈuːʁənt"),
+            ("bensin", "bˈɛnziːn"),
+            ("opstand", "ˈɔpʃtɑnt"),
+            ("bezuelen", "bətsˈuələn"),
+            ("verkéier", "fɐkˈɜɪəʁ"),
+            ("vergiessen", "fɐɡˈiəsən"),
+            ("garage", "ɡˈaːʁaːʃ"),
+            ("chauffeur", "ʃˈoːføːʁ"),
+            ("biologie", "bˈiːoːloːɡiː"),
         ] {
             assert_eq!(word(w), p, "{w}");
         }
