@@ -1,0 +1,359 @@
+# Arabic and its varieties
+
+Arabic is written without most of its vowels, so polyg2p reads it in two steps:
+
+1. A small character tagger restores the vowel marks (fatha, kasra, damma, sukun, tanwin) and shadda.
+   It is the same encoder as the other context models (`src/tagger.rs`).
+   Marks the writer already wrote are kept (a few closed-class words read from a table, below, override
+   them).
+2. Rules (`src/ar.rs`) turn the vowelled text into IPA: the article and sun letters, hamza, the
+   long-vowel letters, tāʾ marbūṭa, gemination, stress, and the sound changes of each variety.
+
+Without a tagger file the rules still run, but on bare text they can only read the consonants and
+long vowels, so the output is poor (10.1% word accuracy on WikiPron Arabic, 28.0% CER on SHAMS dev).
+
+## Codes
+
+Every code is a node of one variety tree: MSA, or *colloquial* → region → sub-dialect. A generic code (in
+italics) stands for its region. The ISO 639-3 codes in brackets are aliases.
+
+| Region | Code | Variety | ق | ث ذ ظ | ض | ج | -a / -e | article |
+|---|---|---|---|---|---|---|---|---|
+| MSA | `ar` (`arb`) | Modern Standard Arabic (pausal reading: no case endings) | q | θ ð ðˤ | dˤ | dʒ | a | al- |
+| Levant | *`ar-lev`* (`apc`) | Levantine, generic | ʔ | θ ð ðˤ | dˤ | dʒ | e | il- |
+| | `ar-lb` | Lebanese | ʔ | s z zˤ; list: t d dˤ | dˤ | ʒ | e | il- |
+| | `ar-sy` | Syrian | ʔ | s z zˤ; list: t d dˤ | dˤ | ʒ | e | il- |
+| | `ar-jo` (`ajp`) | Jordanian | q | θ ð ðˤ | dˤ | dʒ | a | il- |
+| | `ar-ps` | Palestinian, urban | q | θ ð ðˤ | dˤ | dʒ | e | il- |
+| | `ar-ps-rural` | Palestinian, rural | k | θ ð ðˤ | dˤ | dʒ | a | il- |
+| Egypt | `ar-eg` (`arz`) | Egyptian (Cairo) | ʔ | list | dˤ | g | a | il- |
+| | `ar-said` (`aec`) | Upper Egyptian (Ṣaʿīdi) | g | list | dˤ | dʒ | a | il- |
+| Gulf | *`ar-gulf`* (`afb`) | Gulf, generic (Kuwait, Qatar, the Emirates) | g | θ ð ðˤ | ðˤ | dʒ (list: j) | a | il- |
+| | `ar-najd` (`ars`) | Najdi | g | θ ð ðˤ | ðˤ | dʒ | a | al- |
+| | `ar-hijz` (`acw`) | Hijazi | g | list | dˤ | dʒ | a | al- |
+| | `ar-bh` (`abv`) | Bahraini | g | θ ð ðˤ | ðˤ | dʒ (list: j) | a | il- |
+| | `ar-om` (`acx`) | Omani (Muscat) | q | θ ð ðˤ | ðˤ | g | a | il- |
+| | `ar-bdw` (`avl`) | Bedouin | g | θ ð ðˤ | ðˤ | dʒ | a | al- |
+| Iraq | *`ar-iq`* (`acm`) | Iraqi (Baghdad) | g | θ ð ðˤ | ðˤ | dʒ | a | il- |
+| Yemen | *`ar-ye`* (`ayy`) | Yemeni (Sanaa) | g | θ ð ðˤ | ðˤ | dʒ | a | al- |
+| Sudan | *`ar-sd`* (`apd`) | Sudanese (Khartoum) | g | list | dˤ | dʒ | a | al- |
+| Maghreb | `ar-ma` (`ary`) | Moroccan | q (list: g) | t d dˤ | dˤ | ʒ | a | l- |
+| | `ar-dz` (`arq`) | Algerian (Algiers) | q (list: g) | t d dˤ | dˤ | ʒ | a | l- |
+| | `ar-tn` (`aeb`) | Tunisian | q (list: g) | θ ð ðˤ | ðˤ | ʒ | a | l- |
+| | `ar-ly` (`ayl`) | Libyan (Tripoli) | g | θ ð ðˤ (list: t d dˤ) | dˤ | ʒ | a | l- |
+
+Where usage is mixed, the MSA consonant is the default and short word lists in `src/ar.rs` override it:
+
+- `Q_KEEP`: formal and religious words (qānūn, iqtiṣād, qaḍiyya, ...) keep q in every variety whose ق is ʔ, g
+  or k.
+- `INHERITED_STOPS` ("list" in the ث ذ ظ column): in Egypt, the Hijaz, Sudan, Damascus and Beirut, inherited
+  everyday words (tlāta, tāni, ktīr, dahab, ḍahr, ...) have t d dˤ and every other word s z zˤ (masalan, izā).
+  In Damascus and Beirut the written demonstratives keep d (hāda), a few listed words have the sibilant
+  (`LEV_SIBILANT`: kizb, zōʔ) and a few more have the stop (`LEV_STOPS`: aktar, mitl). Every form of the verb
+  أخذ counts as listed and keeps its d against the tagger (byāxdu); the learned مؤاخذة does not.
+  The tagger's reading of a letter can replace the list's (below), with two limits. For the words of the list
+  that have one reading only (`INHERITED_FIRM`: the numerals, tūm, tōr, talg, dēl, ḍahr, ...) the list holds;
+  the others have a learned twin that the tagger tells by its context (Cairo ثانية tanya "other", sanya "a
+  second"; ذهب dahab "gold", zahab "went"). And the tagger may not choose θ ð ðˤ in Cairo, Upper Egypt and
+  Khartoum, nor s z zˤ in a variety that keeps θ ð ðˤ outside the
+  Levant (Tunis ظل ðˤill): its reading is its region's, and it carried each into the other's everyday words.
+- `GULF_J`: the Gulf and Bahraini words with j for ج (diyāy, masyid, yidīd, ...).
+- `MAG_G`: the Maghrebi words with g for ق (gāl, guddām, bagra, ...).
+- `K_TSH`: a list for ك → tʃ in Iraq: tʃalb, simatʃ, diːtʃ, as the descriptions of Baghdad have them; the list
+  holds against the tagger's reading. The casual register (`K_TSH_CASUAL`) adds tʃaːn, tʃibiːr in Iraq and
+  tʃalb, simatʃ, diːtʃ, tʃibiːr, tʃeːf, tʃam in the Gulf (ts in Najd); the default register has k in all of
+  those. The local varieties have their own lists (`K_OLD`: Kuwait tʃalb). aku and maːku never have tʃ. There
+  is no context rule, and ق → dʒ is not modelled.
+- The demonstratives هذا هذه هذي are read hāðā / hāðī with their long ā and the variety's own ذ, and each is
+  looked up in the lexicon as written (the entry of the spelling هاذا is not theirs): ð in the peninsula and
+  Iraq; in the Levant d or ð; d in Morocco; z in Egypt and Sudan.
+
+Where the column says e, tāʾ marbūṭa is still -a after emphatics, gutturals and r; outside the Levant it is -a
+after every consonant. The colloquial codes also apply: ay → ē before a consonant (bēt), kasra + يْ /
+damma + وْ → ē / ō, no word-initial glottal stop (except ʾinnu), final long vowels shortened in words of more
+than one syllable, the article vowel dropped after a vowel (fi l-bēt), short fi- before pronouns, and -an on
+a list of adverbs (ṭabʿan, masalan). MSA reads a short table of words whose final vowel belongs to the word
+(huwa, hiya, hāḏā, allaḏī, allatī, ʔallāh).
+
+Vowels by region:
+
+- **Levant**: the tagger vowels the text with the code's own sub-dialect setting. Long vowels before a stressed
+  long vowel are read short (ʕalaˈmaːt, maʕluˈmaːt, ħawaˈleːn; SHAMS dev CER 12.20 → 11.80); dictionaries write
+  them long (Wiktionary South Levantine dev 12.89 → 13.08).
+- **Egypt**: with the current file the tagger writes surface vowels (below), and the rules only shorten a long
+  vowel in a closed syllable. With an older file it gives caseless MSA-like vowelling and the rules reduce it:
+  a short i / u in an open non-initial syllable is dropped, and three consonants in a row take an i. Stress
+  goes on a final superheavy syllable, else on a heavy penult; after a light penult it counts the light
+  syllables before the last one, back to a heavy syllable or the start of the word: an odd run stresses the
+  penult (madˈrasa), an even run the antepenult (ˈkatabit). In Cairo only the stressed vowel stays long
+  (kitaˈbiːn, istaˈkuːza); Upper Egypt keeps its own stress rule and its long vowels.
+- **Maghreb**: caseless MSA-like vowelling, then a vowel collapse from right to left. A short a / i in an
+  open syllable is dropped and in a closed one becomes ə; long vowels, u, a word-initial vowel and the last
+  vowel are kept. The old diphthongs are ī ū in Morocco, Algeria and Tunisia (bīt, yūm). Tunis raises long ā
+  to ē (bēb, klēm) unless an emphatic, r, q or ɣ stands next to it or x before it.
+- **Gulf, Iraq, Sudan**: the tagger's own setting for the region, then the rules. The Gulf, the Hijaz, Najd
+  and Iraq break a word-final cluster of rising sonority with a vowel (ħukm → ħukum, ʕagl → ʕagil, ʃahr →
+  ʃahar; galb, bint and taħt stay). Hijazi derived verbs written with a bare alif start with a- (atkallam,
+  aʃtara, astanna); their verbal nouns keep i- (intigām).
+- **Yemen**: keeps the diphthongs ay / aw (bayt, yawm), as Sanaa and Ḥaḍramawt do. Najd, Oman and the Bedouin
+  read ē ō like their neighbours (bēt, yōm, baʕdēn).
+
+Closed-class words (pronouns, demonstratives, a few particles) come from a small table whose entries are
+tagged with a scope: every dialect, a region, or one code. A word is looked up most specific first:
+هو is huwwe in the Levant, huwwa in Egypt and Iraq, huwa in the Gulf and the Maghreb; كانت is kānet in the
+Levant but kānit for `ar-jo` and `ar-ps-rural`, whose own entries win over the region's.
+
+Outside the Levant the consonant columns, the word lists and the vowel passes follow the usual
+descriptions of each variety's urban or dominant speech. Scores for the varieties that public sets cover are
+under Results; all of them are development scores.
+
+Numbers are read as words (Levantine forms in every dialect, MSA forms for `ar`), also written with
+Arabic-Indic digits (٢٥).
+
+MSA reads the linking alif: after a word that ends in a vowel the article has no vowel of its own and the
+long vowel before it is short (fi l-bajt, ʔila l-madrasa). Before a pause the tagger's -un / -in, and -an on
+tāʾ marbūṭa, are not written (naðˤiːfa, not naðˤiːfatan).
+
+### Local varieties
+
+Twenty-four codes name a town, a coast or a community inside one of the varieties above (`ar::ACCENTS`). A local
+variety has no tagger node of its own: it is read with the vowels, the rules and the node of its parent, and with
+its own consonants. For the letters a local variety names, the parent's lexicon entries and the tagger's
+reading of the letter are not used (both are the parent's); the word lists are.
+
+| Code | Parent | Variety | What differs from the parent |
+|---|---|---|---|
+| `ar-kw` | `ar-gulf` | Kuwaiti | g for ق, dʒ in the old words (`Q_FRONT`: tˤiriːdʒ, sˤidiːdʒ); tʃ in the old k words (`K_OLD`: tʃalb, simatʃ, tʃibiːr); j in the `GULF_J` words; ðˤ for ض |
+| `ar-ae` | `ar-gulf` | Emirati | as Kuwaiti, with j for every ج |
+| `ar-qa` | `ar-gulf` | Qatari | g for ق, j in the `GULF_J` words |
+| `ar-sa-south` | `ar-gulf` | south-western Saudi | g; θ ð ðˤ kept, ðˤ for ض |
+| `ar-om-bdw` | `ar-gulf` | Bedouin Omani (the interior) | g, j for ج, θ ð ðˤ kept |
+| `ar-bh-baharna` | `ar-bh` | Baḥārna villages | f for ث, d for ذ, dˤ for ظ ض; dʒ; tʃ in the old k words |
+| `ar-hijz-bdw` | `ar-najd` | Bedouin Hijazi | g, θ ð ðˤ kept, ðˤ for ض |
+| `ar-bdw-pen` | `ar-najd` | Bedouin of the peninsula | alias |
+| `ar-jo-bdw` | `ar-jo` | Bedouin Jordanian | g, tʃ in the old k words, θ ð ðˤ kept, ðˤ for ض |
+| `ar-ps-bdw` | `ar-bdw` | Negev Bedouin | g |
+| `ar-iq-mosul` | `ar-iq` | Mosul and the other qeltu towns | q and k kept, ɣ for ر |
+| `ar-iq-south` | `ar-iq` | rural southern Iraq | g, dʒ in the old words; tʃ in the old k words; j in the `GULF_J` words |
+| `ar-sy-aleppo` | `ar-sy` | Aleppo | dʒ for ج |
+| `ar-eg-alex` | `ar-eg` | Alexandria | alias |
+| `ar-dz-const` | `ar-dz` | Constantine | q, dʒ, θ ð ðˤ kept |
+| `ar-dz-oran` | `ar-dz` | Oran | g, t d dˤ |
+| `ar-dz-rural` | `ar-dz` | rural Algerian | g, θ ð ðˤ kept |
+| `ar-ly-benghazi` | `ar-ly` | Benghazi and the east | θ ð ðˤ kept, ðˤ for ض |
+| `ar-ma-hilali` | `ar-ma` | Hilali Moroccan | alias |
+| `ar-mr` | `ar-ma` | Hassaniya | g, θ ð ðˤ kept, ðˤ for ض (its vowels are Moroccan here, which they are not) |
+| `ar-tn-sahel`, `ar-tn-sfax` | `ar-tn` | the Sahel, Sfax | alias |
+| `ar-ye-hadr` | `ar-ye` | Ḥaḍramawt | g, j for ج |
+| `ar-ye-taiz` | `ar-ye` | Taʿizz and the south-west | q, g for ج, t d dˤ; ē ō for ay aw |
+
+The consonants follow the standard descriptions (Holes on the Gulf and Bahrain, Johnstone and Ingham on eastern
+and central Arabia, Jastrow on the qeltu dialects, Blanc on Baghdad, Marçais on the Maghreb, Taine-Cheikh on
+Hassaniya, Watson on Yemen, the Behnstedt–Woidich atlas). They are the traditional dialect of the place, which
+public speech from the same place often is not. `G2p::phonemize_code` and the CLI read these codes (also with
+a register subtag: `ar-kw-x-casual`); `Lang::parse` does not know them, and `ar::with_accent` sets one for a
+closure. Morphology that belongs to a place (the Gulf's feminine -itʃ, Mosul's -tu) is not modelled.
+
+### Registers
+
+Which consonant a speaker uses is also a matter of register: the same Hijazi speaker says tagnija in everyday
+talk and tiqnijja in an interview. A dialect code can carry a register subtag (`ar::Register`):
+
+| Code | Register | ق ث ذ ظ ض ك |
+|---|---|---|
+| `ar-hijz`, `ar-hijz-x-observed` | observed (default) | educated spoken Arabic: the per-word lexicon, then the tagger's reading of the letter, then the word lists and the variety's default |
+| `ar-hijz-x-casual` | casual | the variety's own reflex in every word: a standard reflex (q θ ð ðˤ k) from the lexicon or the tagger is not taken. q stays in a few fixed words (القرآن, القاهرة, قطر, العراق) and, where ق is ʔ or k, in the learned words of `Q_KEEP`. Urban Palestinian and Jordanian ق is ʔ |
+| `ar-hijz-x-formal` | formal | the standard consonants q θ ð ðˤ dˤ k in every word |
+
+Vowels, tāʾ marbūṭa and ج do not change with the register, and `ar` has none. `G2p::phonemize_code` and the
+CLI read the subtag; `ar::with_register` sets a register for a closure. The observed register is the default
+because it is the one that matches connected speech (SHAMS); the casual one matches dictionaries and grammars.
+
+## The variety-conditioned tagger
+
+One tagger file, `ar-dialect.g2p`, serves every code. The variety enters each block of the encoder as a
+feature-wise modulation computed from the variety's path in a tree: `msa`, or `colloquial` → region →
+sub-dialect (`Dialect::path`). A path is a sum, so a sub-dialect is its region plus a residual, and a node the
+file does not know is skipped: an unknown sub-dialect reads as its region.
+
+- The Levantine codes read their own path. A region the file lists in its `trained_nodes` header reads its own
+  path too; any other region reads a fallback path (`Dialect::tagger_path`).
+- Egypt and the generic Levantine code read through an extra node, `gold`, when the file has it. On that path
+  the tagger writes surface vowels (every letter marked, sukun and helping vowels written), and the rules read
+  the marks as they are, without syncope or epenthesis on top.
+- Text is read in windows of at most 180 characters, cut after sentence punctuation when there is any, else at
+  a space.
+- Marks the writer wrote are kept. A letter with only a shadda still takes its vowel from the tagger.
+
+`ar_diac CODE DATA_DIR` prints the vowelled text; `ar_diac --readings` shows the reading marks too.
+
+### The reading head
+
+Vowel marks cannot say everything the rules need. The tagger has a third head (next to the vowel and shadda
+heads) for the letters whose sound depends on the word and the variety, and `diacritize` writes its choice
+as an internal mark after the letter (U+06D6 to U+06D9; `normalize` removes these Quranic signs from input
+text, so only the tagger can set them):
+
+| Letter | Readings |
+|---|---|
+| ق ج ك ث ذ ظ ض | the reflex (q / ʔ / g / k, dʒ / ʒ / g / j, k / tʃ / ts, θ / t / s, ð / d / z, ðˤ / dˤ / zˤ, dˤ / ðˤ) |
+| ة | silent, or t in the construct state (madrasit il-banāt; -it in Egypt, Jordan and rural Palestine, -et in the rest of the Levant, -at elsewhere) |
+| و ي | a plain long vowel (ī ū), or the mid vowel of an old diphthong (ē ō) |
+
+How sure the tagger must be before its reading is taken depends on the letter and the variety
+(`reading_tau`): one half for tāʾ marbūṭa and the long-vowel letters everywhere, for ق ج ث ذ ظ in Egypt (ك is
+not read there), and for ق ظ in the generic Levantine code; 0.9 for ق ج ك ظ elsewhere; never for ث ذ
+elsewhere, where the word lists decide. ض is the variety's own everywhere, by rule: ðˤ where it has merged with ظ (the Gulf,
+Najd, Bahrain, Iraq, Yemen, Tunisia, the Bedouin; ar-gulf قاضي qāðˤi, أخضر axðˤar), dˤ elsewhere. For ج the
+tagger only says g or j; dʒ against ʒ is the variety's.
+
+Three things are put right in the tagger's marks before the rules read them (`repair_marks`), each a
+pattern no word has: a doubled letter with sukūn before a final ي (تسوّْي read tsawwj: the ي is the vowel,
+tsawwi); سنة with u and a single n, which is neither sana nor sunna (sana); and a cluster at the start of a
+word in Khartoum (tkūn → takūn, kbīr → kabīr, ktāb → kitāb, msāfir → musāfir). One word is read by rule the
+same way: ميز in Iraq and the Gulf is the table, mēz. And the construct t is not taken in the dialects on a
+numeral or a question word written with ة (ثلاثة talāta, شنوة ʃnuwa), nor before a preposition, a possessive
+particle or a demonstrative (tlāta dyāl ən-nās).
+
+The lexicon comes first: a letter it decides is not read from the tagger.
+
+## The per-word dialect lexicon (`ar-lex.tsv`)
+
+Which ق, ج, ك, ث, ذ a speaker uses is a property of the word as much as of the dialect: the same Cairene
+says ʔalb but qanuːn, the same Syrian tlaːte but saqaːfe. The rules give each variety its default and short
+word lists; the optional pack file `ar-lex.tsv` overrides them word by word. One line per (variety node,
+written word): `EG<TAB>قلب<TAB>q=ʔ`, kinds `q j k th dh` and `ta` (the vowel of a final tāʾ marbūṭa, `a` or
+`e`). Lookup follows the variety's path, most specific node first and field by field, so a sub-dialect line
+holds only where it differs from its region; the whole word is tried before its cores (without proclitics
+and the article). A word is looked up as it is written: يقرأ (q) and يقرا (g) are two entries, and a word with
+a hamza inside it is not looked up without it. Only the hamza at the start, which writers leave out, is
+folded: the fields that أكثر leaves open come from اكثر. The other way round, text that leaves a hamza out
+(تاخذ) reads the entry of the full spelling (تأخذ) when the file has none for the spelling as written. A letter that occurs twice in a word (ثلاثة, لذيذ) has
+one value in the file. MSA never reads the file. Without it nothing changes. Runtime order: lexicon, then the
+tagger's reading, then the word lists and the variety's default.
+
+Some values are not read. ض and ظ are not in the file. A reflex a variety does not have is skipped
+(`Dialect::never`): Cairo's ʔ and g are not Upper Egypt's, nor the reverse; k for ق is read as g where the
+variety has g and not read where it has q or ʔ (it is rural Palestinian only); a stop for ث ذ is not read,
+from the file or from the tagger, by a variety that keeps θ ð (Gulf تأخذ and وتأخذ both end in ð), except in
+the Levant and Bahrain, where the stop is a local reading (Bahrain الذهب id-dahab).
+
+`ar_reflex CODE [DATA_DIR]` prints the reflexes the rules (and the file) give each input word.
+
+## Files
+
+| File | What it is | Licence | In the wheel |
+|---|---|---|---|
+| `ar-dialect.g2p` | the tagger: vowel marks, shadda and the reading head, for every code | CC BY-SA 4.0 | no (optional pack) |
+| `ar-lex.tsv` | per-word consonant reflexes for the dialects | CC BY-SA 4.0 | no (optional pack) |
+| `ar-msa.g2p`, `ar-lev.g2p` | older taggers, read only when `ar-dialect.g2p` is missing | GPLv2 / CC BY-SA chain | no (not in the pack) |
+
+Attributions are in `NOTICE`. Without any file the rules still run on the bare text.
+
+## Results
+
+Every number here is a development score: each set was used to choose rules or settings, and none is a
+held-out test. That includes the sets whose authors call them test sets, and the halves of SHAMS, DialG2P and
+Wiktionary that were first set aside as test splits and later scored more than once
+(`tests/locked/LOOKS.tsv`). The pack is `ar-dialect.g2p` with `ar-lex.tsv`; text is bare unless a row says
+otherwise.
+
+| Set (all dev) | Measure | Score |
+|---|---|---|
+| WikiNews (Darwish et al. 2017), MSA | diacritic error rate without / with case endings | 3.32% / 17.70% |
+| Tashkeela benchmark file of Fadel et al. 2019, MSA | diacritic error rate without / with case endings | 4.77% / 20.03% |
+| SHAMS dev split, Levantine speech transliterated by hand | neutral CER | 11.78% (Jordanian 12.2, Lebanese 13.5, Palestinian rural 11.5, urban 10.4, Syrian 11.7) |
+| SHAMS dev split | consonant reflexes right | 89.9% |
+| QCRI DialG2P, Egyptian / Levantine (first half of its eval split) | phone error rate | 3.75% / 5.70% |
+| QCRI DialG2P, the same, from the gold vowels | phone error rate | 0.91% / 1.29% |
+| Wiktionary Egyptian / Moroccan (half of the headwords) | phone error rate | 10.74% / 15.09% |
+| Wiktionary Hijazi / Gulf | phone error rate | 11.81% / 15.21% |
+| Wiktionary South / North Levantine | phone error rate | 13.08% / 17.91% |
+| Wiktionary Tunisian | phone error rate | 21.11% |
+
+Notes on the sets:
+
+- MSA is read in pause form, so the diacritic error rate with case endings counts every ending as an error;
+  the rate without them is the one that describes the output (`tools/ar_der.py`).
+- SHAMS (`tools/shams_score.py`, the leaderboard's own scorer) is split by `sha256(seg_id) % 5`; the dev split
+  has 278 utterances. Without a tagger file the rules alone score 28.0%.
+- DialG2P gives written/spoken pairs with hand-written vowels. Stress, length, e/i and o/u, the initial
+  glottal stop, the article vowel and ʒ/dʒ are folded, because its notation cannot encode them. It does not
+  write the t of a construct before the article (riħi litrab), which counts against a correct riħit.
+- Wiktionary dialect entries (kaikki.org extracts of the English Wiktionary, CC BY-SA 4.0, evaluation only)
+  are isolated headwords in citation form, read in the default register; a single word gives the tagger no
+  context, and most of the remaining error is of that kind (Limits).
+
+Speed: 26-29 ms per sentence on one core.
+
+### MSA: WikiPron
+
+All 14,272 WikiPron Arabic headwords (undiacritized, uniform weight), compared after
+`tools/collapse_ar.py`. These words were the development set for the MSA choices (the pause form, the
+collapse, the article vowel). The rows were scored with the older files:
+
+| Configuration | word accuracy | PER |
+|---|---|---|
+| polyg2p with `ar-msa.g2p` | **53.1%** | 11.0% |
+| polyg2p without a tagger file | 10.1% | 24.7% |
+| espeak-ng | 42.4% | 14.9% |
+
+### Other dialects: arabic-dialects-gold20 (synthetic)
+
+[TigreGotico/arabic-dialects-gold20](https://huggingface.co/datasets/TigreGotico/arabic-dialects-gold20)
+(CC BY 4.0, eval only) has 20 sentences per lect with IPA written by a language model from the
+dialectology literature; no speaker checked it. Read for 40 rows: the dialect words and the consonants
+are right, but about a quarter of the rows have a slip, mostly the MSA article al- / as- where the lect
+says il- / l- / əl- (and not consistently within one lect), or stress on the article. So the consonant
+column is the more useful one, and a CER difference under a few points means little. CER after folding
+notation (stress, ɑ → a, tie bars), and consonant CER (vowels and length removed), 20 sentences each, scored
+with an earlier pack (dev):
+
+| Lect (code read) | CER | consonant CER |
+|---|---|---|
+| Egypt (`ar-eg`) | 10.2 | 4.9 |
+| Kuwait (`ar-gulf`) | 11.7 | 4.0 |
+| Qatar (`ar-gulf`) | 10.1 | 4.4 |
+| UAE (`ar-gulf`) | 12.4 | 6.5 |
+| Gulf, group (`ar-gulf`) | 13.8 | 6.7 |
+| Bahrain (`ar-bh`) | 12.3 | 6.0 |
+| Najd (`ar-najd`) | 9.3 | 5.1 |
+| Hijaz (`ar-hijz`) | 8.0 | 4.1 |
+| Oman (`ar-om`) | 11.3 | 5.2 |
+| Yemen (`ar-ye`) | 4.1 | 1.1 |
+| Iraq (`ar-iq`) | 9.5 | 3.3 |
+| Sudan (`ar-sd`) | 8.7 | 4.3 |
+| Morocco (`ar-ma`) | 15.4 | 5.4 |
+| Algeria (`ar-dz`) | 14.5 | 4.7 |
+| Tunisia (`ar-tn`) | 17.3 | 3.2 |
+| Libya (`ar-ly`) | 16.1 | 6.2 |
+
+The MSA file of the set (`ar`) writes full case endings, which polyg2p does not read, so it is left out.
+
+### Known errors
+
+Tunis ثلاثة is tlāθa, two readings of one letter in one word, which the lexicon file cannot hold; it is read
+θlāθa. A word list with no sentence around it can get a verb reading (Khartoum كتبت kutabit after مكتبة;
+katabt in a sentence). Cairo ثاني and ذهب keep the tagger's reading, sāni and zahab where it takes them for
+the learned word.
+
+## Limits
+
+- Lexical variation the spelling does not show (ʿala / ʿa, bass / bas, fi / fī) is a coin flip in the
+  gold, and polyg2p takes the more frequent form.
+- A loanword that starts like a proclitic plus the article (كالسيوم) is read with the article, since
+  the marks cannot tell them apart.
+- MSA in running text: only the closed-class words in the table keep their final vowel; other
+  words are read in pause form.
+- Numbers: 10⁹ and above stay as digits; the construct forms of thousands and hundreds are not used
+  (3000 is ثلاثة آلاف read as tlāte ālāf); the percent sign is read (bil-miʔa, bil-miyya); currency signs are not read in Arabic.
+- Gulf k → tʃ and ج → j follow the lexicon, the tagger's reading and short word lists; Najdi affrication and the finer Maghrebi vowel loss are
+  not modelled.
+- A single word is harder than a sentence: a citation form like أبرز can be a perfect (abraz) or an imperative
+  (abriz), form II verbs are written like form I (علم ʕallam / ʕilim), and the tagger has no context to choose.
+  Most of the remaining error on the Wiktionary sets is of this kind.
+- Loanword vowels: و ي in a loanword are often ō ē (balkōn, asˤansˤēr) and the unstressed long-vowel letters
+  short; the tagger reads them as in native words.
+- Phrase level: the article after a vowel and the MSA linking alif are handled; cross-word epenthesis (bint
+  kbīre → binit kbīre) and the Egyptian assimilation of the article to ج ك are not.
+- Homographs the context does not settle are read with the commoner vowelling (وكتب as wa-katab or wa-kutub).
