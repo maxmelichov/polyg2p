@@ -613,6 +613,12 @@ impl G2p {
 
     /// Phonemize running text. Bracketed tags (`[laughs]`, `[sighs]`) pass through unchanged.
     pub fn phonemize(&self, text: &str, lang: Lang) -> String {
+        // canonically equivalent spellings read the same: decomposed input (a + U+0308, й as и + U+0306,
+        // kana with a separate voicing mark) is composed first, since the letter rules match composed letters
+        if !unicode_normalization::is_nfc(text) {
+            use unicode_normalization::UnicodeNormalization;
+            return self.phonemize(&text.nfc().collect::<String>(), lang);
+        }
         if text.contains('[') {
             if let Some(out) = self.phonemize_with_tags(text, lang) {
                 return out;
@@ -715,6 +721,10 @@ impl G2p {
     pub fn phonemize_words(&self, text: &str, lang: Lang) -> Vec<(String, String)> {
         if matches!(lang.base(), Lang::Ru) {
             return Vec::new();
+        }
+        if !unicode_normalization::is_nfc(text) {
+            use unicode_normalization::UnicodeNormalization;
+            return self.phonemize_words(&text.nfc().collect::<String>(), lang);
         }
         self.plain_outs(text, lang.base(), lang.accent())
             .into_iter()
