@@ -966,8 +966,223 @@ const NOT_PREFIXED: &[&str] = &[
     "bern", "berner", "beten", "betet", "betete", "besen", "beere", "beeren", "gern", "gerne", "geier", "geiern", "gelten", "geltend", "geben", "gebend", "erbe", "erben", "erbt", "erbte", "erz", "erze", "erzes", "vers", "verse", "versen", "ente", "enten", "beet", "beete", "beeten", "beugen", "beugt", "beugte", "beugst", "beutel", "beuteln", "beute", "beule", "beulen", "geiz", "geizig", "geizige", "geizigen", "beton", "betons", "ende", "enden", "endet", "endete", "genus", "genuss", "genüsse", "zerren", "zerrt", "zerrte", "zerrten",
 ];
 
+// ---------------------------------------------------------------- compounds (rules path)
+
+/// Hand-written stems that open or close a compound (`data/de_stems.txt`).
+const STEMS_TXT: &str = include_str!("../data/de_stems.txt");
+static STEMS: std::sync::OnceLock<std::collections::HashSet<String>> = std::sync::OnceLock::new();
+
+fn stems() -> &'static std::collections::HashSet<String> {
+    STEMS.get_or_init(|| {
+        let mut h = std::collections::HashSet::new();
+        for l in STEMS_TXT.lines().map(str::trim).filter(|l| !l.is_empty() && !l.starts_with('#')) {
+            // Schule -> Schul- (Schulhof), Sprache -> Sprach- (Sprachkurs)
+            if l.ends_with('e') && l.chars().count() >= 5 {
+                h.insert(l[..l.len() - 1].to_string());
+            }
+            h.insert(l.to_string());
+        }
+        h
+    })
+}
+
+/// Endings after which a compound part takes the linking s.
+const FUGEN_S: &[&str] = &["ung", "heit", "keit", "schaft", "ion", "tät", "ling", "tum"];
+
+/// Prefixes a compound part may carry before its stem (Haupt|darsteller, Völker|verständigung).
+const PART_PREFIX: &[&str] = &[
+    "zusammen", "zurück", "wieder", "gegen", "durch", "unter", "über", "fort", "nach", "miss", "auf", "aus", "bei", "ein", "mit",
+    "vor", "weg", "her", "hin", "dar", "ver", "zer", "ent", "emp", "um", "ab", "an", "zu", "be", "ge", "er", "un", "ur",
+];
+/// Inflectional and derivational endings a compound part may carry (one to three in a row).
+const PART_SUFFIX: &[&str] = &[
+    "schaften", "schaft", "heiten", "keiten", "ungen", "lichen", "licher", "liches", "liche", "lich", "innen", "heit", "keit",
+    "nisse", "ieren", "ierung", "iert", "isch", "ische", "ischen", "ung", "ige", "igen", "iger", "iges", "ig", "chen", "lein",
+    "bar", "los", "lose", "nis", "sam", "ler", "ner", "ling", "linge", "tum", "haft", "erei", "ei", "end", "ern", "er", "en", "em",
+    "es", "et", "te", "ten", "st", "in", "e", "n", "s", "t",
+];
+
+fn suffix_seq(s: &str, depth: usize) -> bool {
+    s.is_empty() || depth < 3 && PART_SUFFIX.iter().any(|x| s.strip_prefix(x).is_some_and(|r| suffix_seq(r, depth + 1)))
+}
+
+/// Is `seg` one compound part: prefixes + a listed stem + endings? Returns the stem length in letters.
+fn part_stem(seg: &str, depth: usize) -> Option<usize> {
+    part_stem_x(seg, depth, true)
+}
+
+/// As `part_stem`; without endings when `endings` is false (prefixes still allowed).
+fn part_stem_x(seg: &str, depth: usize, endings: bool) -> Option<usize> {
+    let st = stems();
+    let c: Vec<(usize, char)> = seg.char_indices().collect();
+    for k in (3..=c.len()).rev() {
+        let cut = c.get(k).map_or(seg.len(), |x| x.0);
+        if st.contains(&seg[..cut]) && (if endings { suffix_seq(&seg[cut..], 0) } else { cut == seg.len() }) {
+            return Some(k);
+        }
+    }
+    if depth < 2 {
+        for p in PART_PREFIX {
+            if let Some(r) = seg.strip_prefix(p) {
+                if r.chars().count() >= 3 && let Some(k) = part_stem_x(r, depth + 1, endings) {
+                    return Some(k);
+                }
+            }
+        }
+    }
+    None
+}
+
+/// An unlisted last part: long enough, starting with a legal consonant onset, and not a consonant
+/// plus a foreign suffix (Mini|mierung, Kasu|istik are one word).
+fn open_head(seg: &str) -> bool {
+    if seg.chars().count() < 5 || seg.starts_with(is_v) || seg.starts_with("ch") || !legal_onset(seg) || seg.chars().filter(|&c| is_v(c)).count() < 2 {
+        return false;
+    }
+    let v = seg.find(is_v).unwrap_or(0);
+    const LOAN_TAIL: &[&str] = &[
+        "ierung", "ierungen", "ieren", "iert", "ierte", "ierten", "istik", "istiken", "ität", "itäten", "ation", "ationen", "ismus",
+        "ist", "isten", "ik", "iker", "ikern", "ion", "ionen", "ell", "elle", "ellen", "eur", "eure", "euren", "ant", "anten", "ent", "enten",
+        "ativ", "ative", "ativen", "ativer", "iv", "ive", "iven", "iver",
+    ];
+    !LOAN_TAIL.contains(&&seg[v..])
+}
+
+/// Split a word into compound parts (each with its linking element) using the stem list: fewest parts,
+/// every part a listed stem with prefixes/endings, except that the head may be an unlisted word of five or
+/// more letters when the first part is a listed stem of four or more. None for fewer than two parts.
+pub fn split_compound(w: &str) -> Option<Vec<String>> {
+    let c: Vec<char> = w.chars().collect();
+    let n = c.len();
+    if n < 7 {
+        return None;
+    }
+    let s = |a: usize, b: usize| -> String { c[a..b].iter().collect() };
+    // best[i] = ((parts, unlisted heads, penalty), cuts) for c[i..]
+    // (parts, unlisted heads, penalty, letters in the unlisted head)
+    type Key = (usize, usize, usize, usize);
+    let mut best: Vec<Option<(Key, Vec<usize>)>> = vec![None; n + 1];
+    best[n] = Some(((0, 0, 0, 0), vec![]));
+    for i in (0..n).rev() {
+        let mut cand: Option<(Key, Vec<usize>)> = None;
+        for j in (i + 3)..=n {
+            let Some(((parts, open, pen, olen), cuts)) = best[j].clone() else { continue };
+            let piece = s(i, j);
+            let mut ok = false;
+            let mut opened = 0;
+            // the next part is an unlisted head: this part must end in its stem or a linking element
+            // (not Streich-in|strument)
+            let before_open = j < n && open > 0 && cuts.len() == 1;
+            if j == n {
+                if part_stem(&piece, 0).is_some() {
+                    ok = true;
+                } else if i > 0 && open_head(&piece) {
+                    ok = true;
+                    opened = 1;
+                }
+            } else {
+                for (link, _) in LINKS {
+                    if let Some(stem) = piece.strip_suffix(link) {
+                        if stem.chars().count() >= 3 && (part_stem_x(stem, 0, !before_open).is_some()) {
+                            ok = true;
+                            break;
+                        }
+                    }
+                }
+            }
+            // an unlisted head s + prefix after a part that takes the linking s: the s is the link
+            // (Gehalts|erhöhung, not Gehalt|serhöhung)
+            if ok && before_open && c[j] == 's' {
+                let h1 = s(j + 1, n);
+                let p2 = format!("{piece}s");
+                if PART_PREFIX.iter().any(|x| (x.chars().count() >= 3 || *x == "er") && h1.starts_with(x))
+                    && LINKS.iter().any(|(l, _)| p2.strip_suffix(l).is_some_and(|st| st.chars().count() >= 3 && part_stem_x(st, 0, false).is_some()))
+                {
+                    ok = false;
+                }
+            }
+            if !ok {
+                continue;
+            }
+            // the linking s: obligatory after -ung, -heit, -keit, -schaft, -ion, -tät, -ling, -tum
+            // (Wiederholungs|täter), otherwise a following st/sp starts the next part (Zahn|stocher)
+            let mut p = 0;
+            if j < n {
+                let next: String = c[j..(j + 3).min(n)].iter().collect();
+                let fugen = |x: &str| FUGEN_S.iter().any(|e| x.ends_with(e));
+                if piece.ends_with('s') && matches!(c[j], 't' | 'p') && !fugen(&piece[..piece.len() - 1]) {
+                    p += 1;
+                }
+                if !piece.ends_with('s') && next.starts_with('s') && !next.starts_with("sch") && fugen(&piece) {
+                    p += 1;
+                }
+            }
+            // a later part rarely starts with e (er-, ent-, en-): that e usually closes the part before
+            // (Kinder|zeit, Akten|tasche)
+            if i > 0 && piece.starts_with('e') {
+                p += 1;
+            }
+            let key = (parts + 1, open + opened, pen + p, olen + if opened > 0 { n - i } else { 0 });
+            if cand.as_ref().map_or(true, |(k, _)| key < *k) {
+                let mut cv = vec![i];
+                cv.extend(cuts.iter());
+                cand = Some((key, cv));
+            }
+        }
+        best[i] = cand;
+    }
+    let ((parts, open, _, _), cuts) = best[0].clone()?;
+    if parts < 2 {
+        return None;
+    }
+    let mut out = vec![];
+    for (k, &a) in cuts.iter().enumerate() {
+        let b = cuts.get(k + 1).copied().unwrap_or(n);
+        out.push(s(a, b));
+    }
+    // an unlisted head needs a substantial listed first part (not Ber|gamotte, Le|gende)
+    if open > 0 && out[0].chars().count() < 4 {
+        return None;
+    }
+    Some(out)
+}
+
 /// Basic German letter-to-sound rules (used only without the lexicon/model).
 pub fn rules(w: &str) -> String {
+    if let Ok(k) = FREQUENT.binary_search_by(|(k, _)| (*k).cmp(w)) {
+        return FREQUENT[k].1.to_string();
+    }
+    if let Some(parts) = split_compound(w) {
+        // each part keeps its own syllable-initial st/sp, final devoicing and full vowels;
+        // the first part carries the main stress
+        let mut out = String::new();
+        for (k, part) in parts.iter().enumerate() {
+            // a later -sucht is the noun (Gelbsucht), not the verb form sucht
+            let p = if k > 0 && part == "sucht" {
+                "zˈʊxt".to_string()
+            } else if k + 1 < parts.len() && part.ends_with("chs") && !stems().contains(part.as_str()) && part_stem(&part[..part.len() - 1], 0).is_some() {
+                // a linking s after ch keeps the fricative: Reichs-, Gesprächs- (not the ks of Fuchs)
+                format!("{}s", rules_word(&part[..part.len() - 1]))
+            } else {
+                rules_word(part)
+            };
+            // acht + zehn: one t (achtzehn, as the number words built in num.rs)
+            if k > 0 && parts[k - 1] == "acht" && p.trim_start_matches(['ˈ', 'ˌ']).starts_with("ts") {
+                out.pop();
+            }
+            if k == 0 {
+                out.push_str(&p);
+            } else {
+                out.push_str(&secondary(&p));
+            }
+        }
+        return out;
+    }
+    rules_word(w)
+}
+
+/// Letter-to-sound rules for one word or compound part.
+fn rules_word(w: &str) -> String {
     if let Ok(k) = FREQUENT.binary_search_by(|(k, _)| (*k).cmp(w)) {
         return FREQUENT[k].1.to_string();
     }
@@ -1126,6 +1341,11 @@ fn core(w: &str, stem_initial: bool) -> String {
                 i += 1;
                 continue;
             }
+            if ch == 'y' && !stressed && i > 0 && !is_v(c[i - 1]) && (i + 1 == n || i + 2 == n && nx == 's') {
+                out.push('i'); // final y after a consonant in English loans: Baby, Hobby, Party
+                i += 1;
+                continue;
+            }
             let ph = match ch {
                 'a' => if long { "ɑː" } else { "a" },
                 'e' => {
@@ -1170,6 +1390,10 @@ fn core(w: &str, stem_initial: bool) -> String {
                 }
                 if i == 0 && matches!(nx, 'p' | 't') {
                     out.push('ʃ');
+                } else if nx == 's' && n2 == 'c' && at(i as isize + 3) == 'h' && !c[i + 2..].iter().collect::<String>().starts_with("chen") {
+                    out.push('s'); // s|sch at a joint: Bremsschwelle, Ausschuss
+                    i += 1;
+                    continue;
                 } else if nx == 's' {
                     out.push('s');
                     i += 2;
@@ -1188,7 +1412,10 @@ fn core(w: &str, stem_initial: bool) -> String {
                     continue;
                 }
                 if nx == 'h' {
-                    if n2 == 's' {
+                    let n3c = at(i as isize + 3);
+                    let gen_s = n2 == 's' && n3c != '#' && !is_v(n3c) && !matches!(n3c, 't' | 'l' | 'n')
+                        || n2 == 's' && n3c == 't' && i >= 2 && c[i - 2] == 'l' && c[i - 1] == 'i';
+                    if n2 == 's' && !gen_s {
                         out.push_str("ks");
                         i += 3;
                         continue;
@@ -1218,6 +1445,12 @@ fn core(w: &str, stem_initial: bool) -> String {
                     continue;
                 }
                 if nx == 'h' {
+                    let rest: String = c[i + 1..].iter().collect();
+                    if i > 0 && ["heit", "heim", "haus", "hof"].iter().any(|x| rest.starts_with(x)) {
+                        out.push('t'); // t + h at a seam: Gottheit, Westheim, Rathaus
+                        i += 1;
+                        continue;
+                    }
                     out.push('t');
                     i += 2;
                     continue;
@@ -1250,7 +1483,13 @@ fn core(w: &str, stem_initial: bool) -> String {
                 }
                 out.push('p');
             }
-            'v' => out.push('f'),
+            'v' => {
+                // v between vowels is v in loans (Lokomotive, Novum, Revolution), not before the native
+                // vor/von/ver/viel/voll/vier (bevor, davon, zuverlässig)
+                let tail: String = c[i + 1..].iter().take(3).collect();
+                let native = ["or", "on", "er", "iel", "oll", "ier"].iter().any(|x| tail.starts_with(x));
+                out.push(if i > 0 && is_v(c[i - 1]) && is_v(nx) && !native { 'v' } else { 'f' });
+            }
             'w' => out.push('v'),
             'j' => out.push('j'),
             'b' => out.push(if last || (!is_v(nx) && !matches!(nx, 'l' | 'r') && nx != 'b') { 'p' } else { 'b' }),
@@ -1266,6 +1505,13 @@ fn core(w: &str, stem_initial: bool) -> String {
                 }
             }
             'n' => {
+                let schwa_before = i >= 1 && c[i - 1] == 'e' && i - 1 > sp && !(i >= 2 && is_v(c[i - 2]));
+                let ung = n2 == 'u' && at(i as isize + 3) == 'n';
+                if schwa_before && matches!(nx, 'g' | 'k') && (is_v(n2) || matches!(n2, 'l' | 'r')) && !ung {
+                    out.push('n');
+                    i += 1;
+                    continue;
+                }
                 if nx == 'g' {
                     out.push('ŋ');
                     i += 2;
@@ -1287,7 +1533,7 @@ fn core(w: &str, stem_initial: bool) -> String {
                 }
             }
             'h' => {
-                if is_v(nx) && (i == 0 || !prev_v) {
+                if is_v(nx) && (i == 0 || !prev_v || i == bound) {
                     out.push('h');
                 }
             }
@@ -1412,7 +1658,8 @@ fn long_vowel(c: &[char], i: usize) -> bool {
     if k >= c.len() && matches!(tail.as_str(), "bt" | "dt" | "gt" | "bst" | "gst" | "bte" | "gte" | "bten" | "gten") && !tail.starts_with("dt") && c[i] != 'i' {
         return true;
     }
-    if c[i] == 'u' && (tail == "ch" || tail.starts_with("chs") && i > 0 && c[i - 1] == 'w') {
+    let ruch = i >= 2 && c[i - 1] == 'r' && matches!(c[i - 2], 'b' | 'p'); // Bruch, Spruch are short
+    if c[i] == 'u' && !ruch && (tail == "ch" || tail.starts_with("chs") && i > 0 && c[i - 1] == 'w') {
         return true; // Buch, suchen, Versuch, Wuchs (not Bucht, Frucht, Fuchs)
     }
     if c[i] == 'e' && tail.starts_with("rd") {
@@ -1460,6 +1707,27 @@ mod tests {
             assert_eq!(super::reform_ss(keep), None, "{keep}");
         }
         assert_eq!(g.word("Fuß"), "fˈuːs");
+    }
+
+    /// Compounds split on the hand-written stem list: each part keeps its own st/sp, final devoicing
+    /// and full vowels; the linking s after ch keeps the fricative; v between vowels in loans.
+    #[test]
+    fn compounds() {
+        assert_eq!(super::split_compound("gartenstuhl"), Some(vec!["garten".to_string(), "stuhl".to_string()]));
+        assert_eq!(super::split_compound("tagesspiegel"), Some(vec!["tages".to_string(), "spiegel".to_string()]));
+        assert_eq!(super::split_compound("haus"), None);
+        assert_eq!(super::split_compound("kartoffel"), None);
+        for (w, p) in [
+            ("holzstuhl", "hˈɔltsʃtˌuːl"),
+            ("gartenstuhl", "ɡˈɑːɾtənʃtˌuːl"),
+            ("tagesspiegel", "tˈɑːɡəsʃpˌiːɡəl"),
+            ("rindsbraten", "rˈɪntsbɾˌɑːtən"),
+            ("achtzehn", "ˈaxtsˌeːn"),
+            ("lokomotive", "loːkoːmoːtˈiːvə"),
+            ("babys", "bˈɑːbis"),
+        ] {
+            assert_eq!(rules(w), p, "{w}");
+        }
     }
 
     #[test]
