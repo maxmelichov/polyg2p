@@ -1330,6 +1330,18 @@ impl G2p {
             outs.push(Out { ph, punct: String::new(), pause_after: false, src: w.to_lowercase(), cap: w.chars().next().is_some_and(char::is_uppercase) });
             return;
         }
+        // a word written wholly in another script that a served language reads (a Cyrillic or Greek name in
+        // Latin-script text, Hangul in Hindi text) is read by that language instead of being dropped
+        // (a lone letter is a symbol or a label there: 2π, α β γ, γ rays)
+        if let Some(other) = script_lang(w).filter(|&o| o.implemented() && script_of(o) != script_of(lang.base()) && w.chars().filter(|c| c.is_alphabetic()).count() > 1) {
+            {
+                let mut sub = Vec::new();
+                self.push_word(&mut sub, w, other);
+                let ph: String = sub.into_iter().map(|o| o.ph.trim_end_matches(['.', ',', '!', '?', ';', ':']).to_string()).filter(|p| !p.is_empty()).collect::<Vec<_>>().join(" ");
+                outs.push(Out { ph, punct: String::new(), pause_after: false, src: w.to_lowercase(), cap: w.chars().next().is_some_and(char::is_uppercase) });
+                return;
+            }
+        }
         // letters of other Latin alphabets that this language's rules do not read keep their base letter
         let folded;
         let w = match lang.base() {
@@ -1418,6 +1430,73 @@ fn fold_letter(c: char) -> Option<String> {
     }
     let b = c.nfd().next()?;
     (b != c && b.is_ascii_alphabetic()).then(|| b.to_string())
+}
+
+/// The served language that reads a word written wholly in one non-Latin script (Cyrillic: Ukrainian, Kazakh,
+/// Mongolian or Belarusian when the word has a letter only that alphabet has, else Russian; Greek, Hangul, Georgian, Armenian, Ethiopic and the Indic scripts:
+/// their language). `None` for Latin, mixed scripts and scripts no served language reads (Han, kana, Arabic).
+fn script_lang(w: &str) -> Option<Lang> {
+    let mut found: Option<Lang> = None;
+    for c in w.chars().filter(|c| c.is_alphabetic()) {
+        let l = match c as u32 {
+            // Serbian/Macedonian and Tajik letters: no served reader
+            0x0400..=0x04FF if "ђћџљњјѓќѕӯҷҳӣЂЋЏЉЊЈЃЌЅӮҶҲӢ".contains(c) => return None,
+            0x0400..=0x04FF if "әғқңұһӘҒҚҢҰҺ".contains(c) => Lang::Kk,
+            0x0400..=0x04FF if "үөҮӨ".contains(c) => Lang::Mn,
+            0x0400..=0x04FF if "ўЎ".contains(c) => Lang::Be,
+            0x0400..=0x04FF => if "іїєґІЇЄҐ".contains(c) { Lang::Uk } else { Lang::Ru },
+            0x0370..=0x03FF | 0x1F00..=0x1FFF => Lang::El,
+            0xAC00..=0xD7A3 | 0x1100..=0x11FF | 0x3130..=0x318F => Lang::Ko,
+            0x10A0..=0x10FF => Lang::Ka,
+            0x0530..=0x058F => Lang::Hy,
+            0x1200..=0x139F | 0x2D80..=0x2DDF => Lang::Am,
+            0x0900..=0x097F => Lang::Hi,
+            0x0980..=0x09FF => Lang::Bn,
+            0x0A00..=0x0A7F => Lang::Pa,
+            0x0A80..=0x0AFF => Lang::Gu,
+            0x0B80..=0x0BFF => Lang::Ta,
+            0x0C00..=0x0C7F => Lang::Te,
+            0x0C80..=0x0CFF => Lang::Kn,
+            0x0D00..=0x0D7F => Lang::Ml,
+            0x0D80..=0x0DFF => Lang::Si,
+            _ => return None,
+        };
+        match found {
+            None => found = Some(l),
+            // a letter of one Cyrillic alphabet anywhere (ї, ә, ө, ў) makes the whole word that language's;
+            // і alone is Ukrainian unless the word has a Kazakh or Belarusian letter
+            Some(Lang::Ru) if script_of(l) == 1 => found = Some(l),
+            Some(Lang::Uk) if matches!(l, Lang::Kk | Lang::Be) => found = Some(l),
+            Some(f) if script_of(f) == 1 && script_of(l) == 1 => {}
+            Some(f) if f != l => return None,
+            _ => {}
+        }
+    }
+    found
+}
+
+/// The writing system a language is read from (languages sharing one never hand words to each other).
+fn script_of(l: Lang) -> u8 {
+    match l {
+        Lang::Ru | Lang::Uk | Lang::Be | Lang::Kk | Lang::Mn | Lang::Bg => 1,
+        Lang::El => 2,
+        Lang::Ko => 3,
+        Lang::Ka => 4,
+        Lang::Hy => 5,
+        Lang::Am | Lang::Ti => 6,
+        Lang::Hi | Lang::Mr | Lang::Ne => 7,
+        Lang::Bn => 8,
+        Lang::Pa => 9,
+        Lang::Gu => 10,
+        Lang::Ta => 11,
+        Lang::Te => 12,
+        Lang::Kn => 13,
+        Lang::Ml => 14,
+        Lang::Si => 15,
+        Lang::Ja => 16,
+        Lang::Ar => 17,
+        _ => 0,
+    }
 }
 
 /// A word written only in Latin letters.
