@@ -132,9 +132,12 @@ pub(crate) fn nasal_of(p: u8) -> &'static str {
 /// (निकलना nɪkəlnaː) but wrong when `C2 ə C3 V` is a final two-syllable word of its own and `C1 ə` ends
 /// the first part of a compound (लोकसभा loːksəbʰaː, दिलजला, जनवरी): there the first schwa goes,
 /// as left to right. True when the schwa at `i` opens such a final element: `C3 V` closes the word (a
-/// nasal sign may follow) or is followed only by `-ाबाद`, `C3 V` is not a verb or ordinal suffix
-/// (-ना -नी -ने -ता -ती -ते -के -वा -वी -वे), and the schwa before `C2` can itself be deleted. Measured on
-/// held-out dictionary words: the exclusions below are where right to left reads them better.
+/// nasal sign may follow) or is followed only by `-ाबाद` (असलमाबाद əsləmaːbaːd; अहमदाबाद is left to the h
+/// exclusion below), `C3 V` is not a verb or ordinal suffix (-ना -नी -ने -ता -ती -ते -के -वा -वी -वे), the
+/// schwa before `C2` can itself be deleted, and `C1` does not follow another deletable schwa: in a run of
+/// three (खुशखबरी, एकतरफ़ा, हथकरघा, हमसफ़रों) the element boundary is not known and plain right to left
+/// reads them (kʰʊʃkʰəbɾiː, eːktəɾfaː). Measured on held-out dictionary words: the exclusions below are
+/// where right to left reads them better.
 fn final_element(u: &[U], keep: &[bool], i: usize) -> bool {
     let (Some(U::C { off: c3, .. }), Some(U::V(v))) = (u.get(i + 1), u.get(i + 2)) else { return false };
     let rest = &u[i + 3..];
@@ -157,6 +160,10 @@ fn final_element(u: &[U], keep: &[bool], i: usize) -> bool {
         return false;
     }
     let j = i - 2;
+    // a third schwa before C1 that could itself go (not the first syllable's): no element boundary is assumed
+    if j >= 2 && u[j - 2] == U::Inh && keep[j - 2] && (0..j - 2).any(|k| matches!(u[k], U::V(_)) || u[k] == U::Inh) {
+        return false;
+    }
     matches!(u[j - 1], U::C { .. })
         && !(j >= 2 && u[j - 2] == U::Vir)
         && (0..j).any(|k| matches!(u[k], U::V(_)) || (u[k] == U::Inh && keep[k]))
@@ -358,6 +365,10 @@ mod tests {
             ("समझने", "səmˈʌɟʰneː"),
             ("सहनशील", "səhənʃˈiːl"),
             ("लोकसभा", "lˈoːksəbʰaː"),   // a final two-syllable element keeps its schwa, the first part loses its own
+            ("खुशखबरी", "kʰʊʃkʰˈʌbɾi"),   // three deletable schwas in a row: plain right to left, no element boundary
+            ("एकतरफ़ा", "eːktˈʌɾfaː"),
+            ("हथकरघा", "hətʰkˈʌɾɡʰaː"),
+            ("असलमाबाद", "əsləmaːbˈaːd"),   // a final element before -ाबाद
             ("जनवरी", "ɟˈʌnʋəɾi"),
             ("कमला", "kˈʌmlaː"),         // ...but only when the first part's schwa is deletable
             ("अच्छा", "ˈʌtcʰaː"),        // geminate palatal aspirate: t + cʰ
