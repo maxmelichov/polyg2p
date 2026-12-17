@@ -113,7 +113,14 @@ fn nucleus(n: &[char], fin: &str) -> Option<(&'static str, &'static str, &'stati
         "iE" | "yE" => ("", "iɛ", ""),
         "ua" | "uO" => ("", "uə", ""),
         "Ua" | "UQ" => ("", "yə", ""),
-        "oa" => ("w", "aː", ""),
+        // oa before ch nh is the on-glide + the a of anh/ach (hoạch, doanh hwˈe-6c, zwˈe-7ɲ)
+        "oa" => {
+            if fin == "ch" || fin == "nh" {
+                ("w", "e-", "")
+            } else {
+                ("w", "aː", "")
+            }
+        }
         "oW" => ("w", "a", ""),
         "oe" => ("w", "ɛ", ""),
         "uE" => ("w", "e", ""),
@@ -175,8 +182,15 @@ fn syllable(s: &[char], tone: u8, func: bool) -> Option<String> {
     } else if starts(s, "gh") {
         Some(("ɣ", 2))
     } else if starts(s, "gi") {
-        // gi + vowel: the i belongs to the digraph; gì, gin: g is z and the i is the nucleus
-        if s.get(2).is_some_and(|&c| is_vowel(c)) { Some(("z", 2)) } else { Some(("z", 1)) }
+        // gi + vowel: the i belongs to the digraph; gì, gin: g is z and the i is the nucleus.
+        // gi + ê + a final or u is z + iê: the spelling writes one i for both (giết, giếng, giễu ziɛ)
+        if s.get(2) == Some(&'E') && s.get(3).is_some() {
+            Some(("z", 1))
+        } else if s.get(2).is_some_and(|&c| is_vowel(c)) {
+            Some(("z", 2))
+        } else {
+            Some(("z", 1))
+        }
     } else if starts(s, "qu") {
         // quốc: the u is the first half of uô
         if s.get(2) == Some(&'O') { Some(("k", 1)) } else { Some(("kw", 2)) }
@@ -446,6 +460,12 @@ mod tests {
             ("nghiêng", "ŋˈiɛ7ŋ"),
             ("tuyết", "t̪wˈiɛɜt̪"),
             ("loạn", "lwˈaː6n"),
+            ("hoạch", "hwˈe-6c"),
+            ("doanh", "zwˈe-7ɲ"),
+            ("giết", "zˈiɛɜt̪"),
+            ("giếng", "zˈiɛɜŋ"),
+            ("giễu", "zˈiɛ5w"),
+            ("giê", "zˈe7"),
             ("cơm", "kˈəː7m"),
             ("và", "vˌaː2"),
         ] {
