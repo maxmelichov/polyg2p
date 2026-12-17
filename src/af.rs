@@ -323,8 +323,17 @@ pub fn word(w: &str) -> String {
             'e' if open && has_next => "ə",
             'e' if !has_next && weight == 0 => "ə",
             'e' if first => "ɛ",
-            // before r l m the e reduces (bottel, somers, wêreld), unless r and one more consonant end the word (beperk, vuurwerk)
-            'e' if matches!(next_ph, "r" | "l" | "m") && !(next_ph == "r" && rest_ph.chars().count() == 2 && !rest_ph.ends_with('s') && toks[ix + 1..].iter().all(|x| x.k == K::C)) => "ə",
+            // before r l m the e reduces (bottel, somers, wêreld), unless r and one more consonant end the word (beperk,
+            // vuurwerk); final -erd after a consonant cluster is the reduced suffix (honderd, mosterd; luiperd keeps ɛ)
+            'e' if matches!(next_ph, "r" | "l" | "m")
+                && !(next_ph == "r"
+                    && rest_ph.chars().count() == 2
+                    && !rest_ph.ends_with('s')
+                    && toks[ix + 1..].iter().all(|x| x.k == K::C)
+                    && !(rest_ph == "rd" && ix >= 2 && toks[ix - 1].k == K::C && toks[ix - 2].k == K::C)) =>
+            {
+                "ə"
+            }
             'e' if matches!(rest_ph.as_str(), "n" | "ns" | "nt" | "nts") => "ə",
             'e' if weight >= 2 => "ɛ",
             'e' if matches!(next_ph, "t" | "k" | "p" | "s" | "f" | "x") => "ɛ",
@@ -494,6 +503,7 @@ mod tests {
             ("katjie", "kˈɐiki"),
             ("skuldige", "skˈœldəxə"),
             ("beperk", "bəpˈɛrk"),
+            ("honderd", "hˈɔndərd"),
             // ver- before a vowel and on a short stem
             ("verander", "fərˈɐndər"),
             ("verby", "fərbˈəi"),
