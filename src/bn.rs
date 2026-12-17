@@ -3,10 +3,13 @@
 //! Built on the Brahmic decoder (`indic.rs`). The Bengali rules:
 //! * the inherent vowel is `ɔ`; it is raised to `o` when the next vowel is `i` or `u` (right to left, so a
 //!   raised vowel does not raise its neighbour: the gold shows no chain and no raising in the last syllable);
+//!   the second vowel of a two-syllable `CɔCɔC` word is `o` (`গরম ɡɔɾom`, `খবর kʰɔbor`);
 //! * a final inherent vowel is dropped after a single consonant, and kept (as `o`) after a conjunct, in
 //!   `-ীয় -িত` and in a few frequent words; the inherent vowel of the second syllable goes in VC_CV
 //!   (`করতে korte`), but a word-initial `অ` does not open that frame;
-//! * `য়` is a glide; `ড় ঢ়` are `ɽ ɽʱ`; `ক্ষ` is `kkʰ`, `জ্ঞ` is `ɡɡ`; `C্য` doubles the consonant and an
+//! * `য়` is a glide (also before a consonant: `হয়তো hɔjto`); `ড় ঢ়` are `ɽ ɽʱ`; a ba-phala after a consonant is
+//!   not read and doubles it (`বিশ্ব biʃʃo`, `স্বাধীন ʃadʰin`), except after `ম ব হ র` and in `উদ্ব`; an inherent
+//!   vowel before a final `ও` is silent (`আরও aɾo`); `ক্ষ` is `kkʰ`, `জ্ঞ` is `ɡɡ`; `C্য` doubles the consonant and an
 //!   `া` after it is `æ` (`ব্যাকরণ bæk..`); `শ ষ` are `ʃ`; `স` is `ʃ`, but `s` before a dental / labial in a conjunct;
 //! * `ং` is `ŋ`, `ঁ` nasalises the vowel; stress on the first syllable (espeak writes secondary stress too;
 //!   it is not written here).
@@ -125,6 +128,10 @@ pub fn word(lw: &str) -> String {
             keep[i] = false;
         }
     }
+    // an inherent vowel right before a word-final independent ও is not read: the ও is the vowel (আরও aɾo)
+    if n >= 3 && u[n - 1] == U::V(0x13) && u[n - 2] == U::Inh && matches!(u[n - 3], U::C { .. }) {
+        keep[n - 2] = false;
+    }
     // medial: the inherent vowel of the second syllable goes in VC_CV (করতে korte, আমরা amra, সরকার ʃorkar)
     for i in 1..n {
         if u[i] != U::Inh || !keep[i] || i == n - 1 || !matches!(u[i - 1], U::C { .. }) {
@@ -194,6 +201,21 @@ pub fn word(lw: &str) -> String {
                             }
                             continue;
                         }
+                        // ba-phala after a consonant is not read; the consonant doubles inside the word (বিশ্ব biʃʃo,
+                        // স্বাধীন ʃadʰin, দ্বারা daɾa); it stays b after ম, ব, হ, the ref র (সর্ব ʃɔɾbo), after ৎ
+                        // (কৎবেল) and in উদ্ব (উদ্বেগ)
+                        let ud = *off == 0x26 && i == 1 && matches!(u[0], U::V(0x09));
+                        let khanda = *off == 0x24 && lw.contains("ৎব");
+                        if o2 == 0x2C && !matches!(*off, 0x2E | 0x2C | 0x30 | 0x31 | 0x39) && !ud && !khanda {
+                            let ph = cons(*off, false);
+                            // doubled only after a vowel, not as the last letter of a longer cluster (উচ্ছ্বাস)
+                            if !segs.is_empty() && !(i >= 1 && u[i - 1] == U::Vir) {
+                                segs.push(c(ph));
+                            }
+                            segs.push(c(ph));
+                            i += 3;
+                            continue;
+                        }
                         // स before a dental / labial in a conjunct is s
                         if *off == 0x38 && matches!(o2, 0x24 | 0x25 | 0x28 | 0x32 | 0x2E | 0x2A | 0x2B | 0x30) {
                             segs.push(c("s"));
@@ -214,7 +236,9 @@ pub fn word(lw: &str) -> String {
                     let prev = segs.last().map(|s| s.ph.clone()).unwrap_or_default();
                     // word-final য় is the glide j after any vowel (হয় hɔj, সময় ʃɔmɔj, দেয় dej, প্রিয় pɾij)
                     let final_pos = i + 1 == n || (i + 2 == n && u[i + 1] == U::Inh);
-                    if final_pos {
+                    // before a consonant (its own vowel not read) it is the glide j too (হয়তো hɔjto)
+                    let coda = prev != "i" && (matches!(u.get(i + 1), Some(U::C { .. }) | Some(U::Vir)) || (u.get(i + 1) == Some(&U::Inh) && !keep[i + 1]));
+                    if final_pos || coda {
                         segs.push(c("j"));
                     } else if prev == "i" && segs.len() > 1 {
                         segs.pop();
@@ -281,6 +305,11 @@ pub fn word(lw: &str) -> String {
             segs[vi[k]].ph = "o".into();
         }
     }
+    // a two-syllable CɔCɔC word with one consonant between the vowels reads its second ɔ as o (গরম ɡɔɾom, খবর kʰɔbor,
+    // নকল nɔkol), not before a final glide (সময় ʃɔmɔj)
+    if vi.len() == 2 && vi[1] == vi[0] + 2 && vi[1] + 2 == segs.len() && segs[vi[0]].ph == "ɔ" && segs[vi[1]].inh && segs[vi[1]].ph == "ɔ" && segs[vi[1] + 1].ph != "j" {
+        segs[vi[1]].ph = "o".into();
+    }
     // a final retained inherent vowel after a conjunct is o
     if let Some(l) = segs.last_mut() {
         if l.inh && l.ph == "ɔ" && vi.len() > 1 {
@@ -312,7 +341,8 @@ mod tests {
             ("সময়", "ʃˈɔmɔj"),
             ("দেয়", "dˈej"),
             ("প্রিয়", "pɾˈij"),
-            ("অ্যাপ", "ˈæp"),("আগ", "ˈaɡ"), ("ছিল", "ʧʰˈilo"), ("করতে", "kˈɔɾte"), ("এই", "ˈej"), ("ব্যবহার", "bˈæbhaɾ"), ("নিয়ে", "njˈe"), ("পাওয়া", "pˈawa")] {
+            ("অ্যাপ", "ˈæp"),("আগ", "ˈaɡ"), ("ছিল", "ʧʰˈilo"), ("করতে", "kˈɔɾte"), ("এই", "ˈej"), ("ব্যবহার", "bˈæbhaɾ"), ("নিয়ে", "njˈe"), ("পাওয়া", "pˈawa"),
+            ("আরও", "ˈaɾo"), ("হয়তো", "hˈɔjto"), ("বিশ্ব", "bˈiʃʃo"), ("দ্বারা", "dˈaɾa"), ("সর্ব", "ʃˈɔɾbo"), ("গরম", "ɡˈɔɾom")] {
             assert_eq!(p(w), e, "{w}");
         }
     }
