@@ -4,9 +4,12 @@
 //! * inherent vowel `ə`, `આ` is `a`, `ે` / `ો` are `eː oː` (`ɛ ɔ` for `ઍ ઑ ૅ ૉ`), `ઐ ઔ` are `əi əu`, `ઋ` `ɾu`;
 //! * `ું` is `ũ` (the usual neuter ending); `ં` is the homorganic nasal before a stop, a nasalised vowel
 //!   elsewhere (`ગોમાંસ`);
-//! * schwa: the final one is dropped (after a conjunct too, as the gold has it), a medial one goes in VC_CV, processed
-//!   left to right, never in the first syllable and never straight after a dropped one (`કરડવું kəɾɖʋũ`);
-//! * `ક્ષ` is `kʂ`, `જ્ઞ` is `ɡn`, `ળ` is `ɭ`; `ડ` is the flap `ɽ` except word-initially, doubled or after a nasal;
+//! * schwa: the final one is dropped (after a conjunct too), except after a conjunct that ends in a sonorant
+//!   (`કાર્ય kaɾjə`, `ચક્ર cəkɾə`, `ધર્મ dʰəɾmə`); a medial one goes in VC_CV, processed right to left (so a compound
+//!   or a suffixed stem keeps its own vowels: `બદલવું bədəlʋũ`, `જનવરી ɟənəʋɾi`), never in the first syllable, never
+//!   next to a dropped one and never straight after a conjunct (`ફેક્ટરી pʰeːkʈəɾi`);
+//! * `ક્ષ` is `kʂ`, `જ્ઞ` is `ɡn`, `ળ` is `ɭ`; `ડ` is the flap `ɽ` except word-initially, doubled, after a nasal or `ર`,
+//!   and after another consonant it is `ɽ` only before a vowel (`ચામડી camɽi`);
 //!   `ં` before a palatal is `ɲ`; a geminate aspirate loses the aspiration on its first half.
 
 use crate::hi::{nasal_of, place, stress, Seg, K};
@@ -105,19 +108,24 @@ pub fn word(lw: &str) -> String {
     let nuc = |u: &Vec<U>, keep: &Vec<bool>, j: usize| matches!(u[j], U::V(_)) || (u[j] == U::Inh && keep[j]);
     if n >= 2 && u[n - 1] == U::Inh && (0..n - 1).any(|j| nuc(&u, &keep, j)) {
         let i = n - 1;
-        // dropped after a conjunct too (અંક əŋk, અત્યંત ətjənt, અંતરિક્ષ əntrikʂ): measured on the gold
-        if matches!(u[i - 1], U::C { .. }) {
+        // dropped after a conjunct too (અંક əŋk, અત્યંત ətjənt, અંતરિક્ષ əntrikʂ, માર્ગ maɾɡ, રક્ત ɾəkt), except
+        // when the conjunct ends in a sonorant ય ર વ મ લ ન ણ: કાર્ય kaɾjə, ચક્ર cəkɾə, ધર્મ dʰəɾmə, લગ્ન ləɡnə
+        let son = |o: u32| matches!(o, 0x2F | 0x30 | 0x35 | 0x2E | 0x32 | 0x28 | 0x23);
+        let conj_son = i >= 3 && u[i - 2] == U::Vir && matches!(u[i - 1], U::C { off, nukta: false } if son(off));
+        if matches!(u[i - 1], U::C { .. }) && !conj_son {
             keep[i] = false;
         }
     }
-    for i in 1..n {
+    // right to left: the rightmost deletable schwa goes first, its neighbours keep theirs
+    for i in (1..n).rev() {
         if u[i] != U::Inh || !keep[i] || i == n - 1 || !matches!(u[i - 1], U::C { .. }) {
             continue;
         }
         if !(0..i).any(|j| nuc(&u, &keep, j) ) {
             continue;
         }
-        if i >= 2 && u[i - 2] == U::Inh && !keep[i - 2] {
+        // never straight after a cluster (a conjunct or ં + consonant): ફેક્ટરી pʰeːkʈəɾi, જિંદગી ɟindəɡi
+        if i >= 2 && matches!(u[i - 2], U::Vir) {
             continue;
         }
         if matches!(u.get(i + 1), Some(U::C { .. })) && matches!(u.get(i + 2), Some(U::V(_)) | Some(U::Inh)) {
@@ -132,8 +140,16 @@ pub fn word(lw: &str) -> String {
         match &u[i] {
             U::C { off, nukta } => {
                 let mut ph = cons(*off, *nukta).to_string();
-                // ડ is the flap ɽ except word-initially, doubled or after a nasal (ઝાડુ d͡ʒaɽu, દાંડી ɖ)
-                if *off == 0x21 && !*nukta && !segs.is_empty() && !matches!(u[i - 1], U::Anu | U::Vir) && !segs.last().is_some_and(|s| s.k == K::C) {
+                // ડ is the flap ɽ except word-initially, doubled or after a nasal or ર (ઝાડુ d͡ʒaɽu, દાંડી ɖ, ઘરડું ɖ);
+                // after another consonant only before a pronounced vowel (ચામડી camɽi, લાકડું lakɽũ)
+                let vowel_next = match u.get(i + 1) {
+                    Some(U::V(_)) => true,
+                    Some(U::Inh) => keep[i + 1],
+                    _ => false,
+                };
+                let after_c = segs.last().is_some_and(|s| s.k == K::C);
+                let after_r = matches!(u.get(i.wrapping_sub(2)), Some(U::C { off: 0x30, .. })) && after_c;
+                if *off == 0x21 && !*nukta && !segs.is_empty() && !matches!(u[i - 1], U::Anu | U::Vir) && !after_r && (!after_c || vowel_next) {
                     ph = "ɽ".into();
                 }
                 // geminate: the first half is never aspirated (અઠ્ઠાવન əʈʈʰaʋən)
@@ -207,7 +223,15 @@ mod tests {
             ("હંસ", "hˈʌ̃s"),
             ("ભારત", "bʰˈaɾət"),
             ("અનલ", "ˈʌnəl"),
-            ("કરડવું", "kˈʌɾɖəʋũ"),
+            ("કરડવું", "kəɾˈʌɽʋũ"),
+            ("બદલવું", "bədˈʌlʋũ"),
+            ("કાર્ય", "kˈaɾjə"),
+            ("ચક્ર", "cˈʌkɾə"),
+            ("માર્ગ", "mˈaɾɡ"),
+            ("રક્ત", "ɾˈʌkt"),
+            ("ફેક્ટરી", "pʰˈeːkʈəɾi"),
+            ("ચામડી", "cˈamɽi"),
+            ("ઘરડું", "ɡʰˈʌɾɖũ"),
             ("ઝાડુ", "ɟʰˈaɽu"),
             ("દાંડી", "dˈaɳɖi"),
             ("ગોમાંસ", "ɡoːmˈãs"),
