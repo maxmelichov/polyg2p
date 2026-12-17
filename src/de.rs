@@ -1092,8 +1092,11 @@ pub fn split_compound(w: &str) -> Option<Vec<String>> {
             // the next part is an unlisted head: this part must end in its stem or a linking element
             // (not Streich-in|strument)
             let before_open = j < n && open > 0 && cuts.len() == 1;
-            // sch + endings is the end of a verb stem in -sch (herrsch|er, forsch|en), not a part of its own
-            let sch_tail = i > 0 && piece.starts_with("sch") && !piece[3..].starts_with("ere") && suffix_seq(&piece[3..], 0);
+            // sch + one inflectional ending is the end of a verb stem in -sch (herrsch|er, forsch|en), not a part of
+            // its own; a longer tail is a real part (Führer|schein, Gut|schein, Tür|schloss)
+            const SCH_ENDINGS: &[&str] =
+                &["", "e", "em", "en", "end", "er", "erin", "erinnen", "ern", "ers", "es", "et", "st", "t", "te", "tem", "ten", "ter", "tes"];
+            let sch_tail = i > 0 && piece.starts_with("sch") && SCH_ENDINGS.contains(&&piece[3..]);
             if sch_tail {
                 ok = false;
             } else if j == n {
@@ -1115,7 +1118,9 @@ pub fn split_compound(w: &str) -> Option<Vec<String>> {
             }
             // an unlisted head s + prefix after a part that takes the linking s: the s is the link
             // (Gehalts|erhöhung, not Gehalt|serhöhung)
-            if ok && before_open && c[j] == 's' {
+            // (unless the head itself opens with a listed stem: Bunt|sandsteinbruch)
+            let head_listed = stems().iter().any(|st| st.chars().count() >= 4 && j < n && s(j, n).starts_with(st.as_str()));
+            if ok && before_open && c[j] == 's' && !head_listed {
                 let h1 = s(j + 1, n);
                 let p2 = format!("{piece}s");
                 // also any vowel-initial prefix with a stem-sized rest (Rechts|anwalt, Arbeits|umgebung: no split,
@@ -1136,7 +1141,12 @@ pub fn split_compound(w: &str) -> Option<Vec<String>> {
                 let next: String = c[j..(j + 3).min(n)].iter().collect();
                 let fugen = |x: &str| FUGEN_S.iter().any(|e| x.ends_with(e));
                 // (not after the unambiguous link -es: Bundes|tag, Jahres|pacht)
-                let es_link = piece.strip_suffix("es").is_some_and(|b| b.chars().count() >= 3 && stems().contains(b));
+                // ... nor where the s belongs to the head: after an e-final noun (Ruhe|stätte, Frage|struktur) or the
+                // participle ge- after a particle (zuge|sprochen)
+                let e_noun = piece.strip_suffix('s').is_some_and(|b| stems().contains(b));
+                let ge_participle = PART_PREFIX.iter().any(|x| piece.strip_prefix(x) == Some("ges"));
+                let es_link = !(before_open && (e_noun || ge_participle))
+                    && piece.strip_suffix("es").is_some_and(|b| b.chars().count() >= 3 && stems().contains(b));
                 if piece.ends_with('s') && matches!(c[j], 't' | 'p') && !fugen(&piece[..piece.len() - 1]) && !es_link {
                     p += 1;
                 }
@@ -1532,9 +1542,10 @@ fn core(w: &str, stem_initial: bool) -> String {
                 // v between vowels is v in loans (Lokomotive, Novum, Revolution), not before the native
                 // vor/von/ver/viel/voll/vier (bevor, davon, zuverlässig)
                 let tail: String = c[i + 1..].iter().take(3).collect();
-                let rest: String = c[i + 1..].iter().collect();
-                // nor before a final unstressed -el (Frevel, Havel)
-                let native = ["or", "on", "er", "iel", "oll", "ier"].iter().any(|x| tail.starts_with(x)) || matches!(rest.as_str(), "el" | "els" | "eln" | "elt");
+                // nor in the native Frevel, Havel, Hövel (Level, Travel are loans with v)
+                let word: String = c.iter().collect();
+                let native = ["or", "on", "er", "iel", "oll", "ier"].iter().any(|x| tail.starts_with(x))
+                    || ["frevel", "havel", "hövel"].iter().any(|x| word.starts_with(x));
                 out.push(if i > 0 && is_v(c[i - 1]) && is_v(nx) && !native { 'v' } else { 'f' });
             }
             'w' => out.push('v'),
@@ -1772,6 +1783,12 @@ mod tests {
         assert_eq!(super::split_compound("herrscher"), None);
         assert_eq!(super::split_compound("ortsteil"), Some(vec!["orts".to_string(), "teil".to_string()]));
         assert_eq!(super::split_compound("bundestagswahl").map(|v| v[0].clone()), Some("bundes".to_string()));
+        // sch + a longer tail is a part (Führer|schein); stem + e before an unlisted st/sp head (Ruhe|stätte);
+        // the participle ge- after a particle; a head that opens with a listed stem (Bunt|sandsteinbruch)
+        assert_eq!(super::split_compound("führerschein"), Some(vec!["führer".to_string(), "schein".to_string()]));
+        assert_eq!(super::split_compound("ruhestätte"), Some(vec!["ruhe".to_string(), "stätte".to_string()]));
+        assert_eq!(super::split_compound("zugesprochen").map(|v| v[0].clone()), Some("zuge".to_string()));
+        assert_eq!(super::split_compound("buntsandsteinbruch").map(|v| v[0].clone()), Some("bunt".to_string()));
         for (w, p) in [
             ("holzstuhl", "hˈɔltsʃtˌuːl"),
             ("gartenstuhl", "ɡˈɑːɾtənʃtˌuːl"),
@@ -1785,6 +1802,11 @@ mod tests {
             ("rechtsanwalt", "rˈɛçtsanvalt"),
             ("herrscher", "hˈɛɾʃɜ"),
             ("babys", "bˈɑːbis"),
+            ("level", "lˈeːvəl"),
+            ("travel", "tɾˈɑːvəl"),
+            ("hövel", "hˈøːfəl"),
+            ("herrscherin", "hˈɛɾʃərɪn"),
+            ("jahrespachten", "jˈɑːrəspˌaxtən"),
         ] {
             assert_eq!(rules(w), p, "{w}");
         }
