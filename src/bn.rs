@@ -3,7 +3,7 @@
 //! Built on the Brahmic decoder (`indic.rs`). The Bengali rules:
 //! * the inherent vowel is `ɔ`; it is raised to `o` when the next vowel is `i` or `u` (right to left, so a
 //!   raised vowel does not raise its neighbour: the gold shows no chain and no raising in the last syllable);
-//!   the second vowel of a two-syllable `CɔCɔC` word is `o` (`গরম ɡɔɾom`, `খবর kʰɔbor`);
+//!   the second vowel of a two-syllable `CɔCɔC` word is `o` (`গরম ɡɔɾom`, `খবর kʰɔbor`), not after an initial `অ`;
 //! * a final inherent vowel is dropped after a single consonant, and kept (as `o`) after a conjunct, in
 //!   `-ীয় -িত` and in a few frequent words; the inherent vowel of the second syllable goes in VC_CV
 //!   (`করতে korte`), but a word-initial `অ` does not open that frame;
@@ -306,8 +306,8 @@ pub fn word(lw: &str) -> String {
         }
     }
     // a two-syllable CɔCɔC word with one consonant between the vowels reads its second ɔ as o (গরম ɡɔɾom, খবর kʰɔbor,
-    // নকল nɔkol), not before a final glide (সময় ʃɔmɔj)
-    if vi.len() == 2 && vi[1] == vi[0] + 2 && vi[1] + 2 == segs.len() && segs[vi[0]].ph == "ɔ" && segs[vi[1]].inh && segs[vi[1]].ph == "ɔ" && segs[vi[1] + 1].ph != "j" {
+    // নকল nɔkol), not before a final glide (সময় ʃɔmɔj) and not after a word-initial অ (অটল ɔʈɔl, অখল)
+    if vi.len() == 2 && vi[0] > 0 && vi[1] == vi[0] + 2 && vi[1] + 2 == segs.len() && segs[vi[0]].ph == "ɔ" && segs[vi[1]].inh && segs[vi[1]].ph == "ɔ" && segs[vi[1] + 1].ph != "j" {
         segs[vi[1]].ph = "o".into();
     }
     // a final retained inherent vowel after a conjunct is o
@@ -342,7 +342,7 @@ mod tests {
             ("দেয়", "dˈej"),
             ("প্রিয়", "pɾˈij"),
             ("অ্যাপ", "ˈæp"),("আগ", "ˈaɡ"), ("ছিল", "ʧʰˈilo"), ("করতে", "kˈɔɾte"), ("এই", "ˈej"), ("ব্যবহার", "bˈæbhaɾ"), ("নিয়ে", "njˈe"), ("পাওয়া", "pˈawa"),
-            ("আরও", "ˈaɾo"), ("হয়তো", "hˈɔjto"), ("বিশ্ব", "bˈiʃʃo"), ("দ্বারা", "dˈaɾa"), ("সর্ব", "ʃˈɔɾbo"), ("গরম", "ɡˈɔɾom")] {
+            ("আরও", "ˈaɾo"), ("হয়তো", "hˈɔjto"), ("বিশ্ব", "bˈiʃʃo"), ("দ্বারা", "dˈaɾa"), ("সর্ব", "ʃˈɔɾbo"), ("গরম", "ɡˈɔɾom"), ("অটল", "ˈɔʈɔl")] {
             assert_eq!(p(w), e, "{w}");
         }
     }
