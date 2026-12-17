@@ -135,6 +135,12 @@ pub fn expand(tok: &str, lang: Lang, prev: &str, next: &str, out: &mut Vec<Strin
         match lang.base() {
             Lang::Hu => crate::hu::before_noun(&mut out[start..], next),
             Lang::Mn => crate::mn::before_noun(&mut out[start..], next),
+            // miljon and miljard are common-gender nouns: `1 miljon` is en miljon, not ett
+            Lang::Sv if matches!(next.to_lowercase().as_str(), "miljon" | "miljard") => {
+                if let Some(last) = out[start..].last_mut().filter(|w| *w == "ett") {
+                    *last = "en".into();
+                }
+            }
             _ => {}
         }
     }
