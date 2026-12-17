@@ -5,6 +5,8 @@
 //! (`അട്ടുക ɐʈːuɡɐ`, `ആചരിക്കുക aːɟɐɾikːuɡɐ`). Also:
 //! * the inherent vowel `ɐ` is always read; a word-final chandrakkala `്` is the closing vowel `ɨ`
 //!   (`കടുപ്പ് kɐɖupːɨ`), the chillu letters `ൺ ൻ ർ ൽ ൾ ൿ` are bare consonants;
+//! * `റ്റ` after a vowel is the geminate `rː`, after a consonant the stop `t` (`ലിസ്റ്റ് lˈistɨ`); a stop before the
+//!   vowel sign `ൃ` stays voiceless (`അതൃപ്തി ˈɐtɾupti`); the au sign is written `ൗ` or `ൌ`;
 //! * `ം` is the homorganic nasal before a stop and `m` finally; `ന` is dental `n̪` before a dental stop; `ഴ` `ɻ`, `ള` `ɭ`, `റ` `r`, `ര` `ɾ`, `ഫ` `f`;
 //! * stress on the first syllable (espeak writes secondary stress too; not written here).
 
@@ -151,7 +153,13 @@ pub fn word(lw: &str) -> String {
     // cluster reads "nr" here. Stops after a nasal stay voiceless (സന്തോഷം sɐn̪t̪oːʂɐm): Malayalam contrasts ന്ത
     // with ന്ദ, and all 539 gold words with ന്ത മ്പ ങ്ക ഞ്ച are voiceless, so voicing them (espeak does) would merge
     // the two letters.
-    dravid::word(lw, &CFG).replace("nt", "n̪t").replace("nd", "n̪d").replace("nr", "ndr")
+    // after a consonant റ്റ is the plain alveolar stop t, not the geminate (സ്റ്റ st, ക്റ്റ kt: loans); it is read
+    // through ത, which this table also writes t. After a vowel it keeps the geminate reading.
+    let lw = lw.replace("\u{0D4D}\u{0D31}\u{0D4D}\u{0D31}", "\u{0D4D}\u{0D24}");
+    // the au length mark ൗ (U+0D57) alone is the modern spelling of the au sign ൌ (U+0D4C = െ + ൗ); it was dropped
+    // (പൗരൻ read as pɐɾɐn)
+    let lw = lw.replace("\u{0D46}\u{0D57}", "\u{0D4C}").replace('\u{0D57}', "\u{0D4C}");
+    dravid::word(&lw, &CFG).replace("nt", "n̪t").replace("nd", "n̪d").replace("nr", "ndr")
 }
 
 #[cfg(test)]
@@ -176,6 +184,11 @@ mod tests {
             ("അണ്ടി", "ˈɐɳɖi"),
             ("ഉണക്കമുന്തിരി", "ˈuɳɐkːɐmun̪tiɾi"),
             ("അവൻ", "ˈɐʋɐn"),
+            ("ലിസ്റ്റ്", "lˈistɨ"),
+            ("ഡോക്റ്റർ", "ɖˈoːktɐɾ"),
+            ("അതൃപ്തി", "ˈɐtɾupti"),
+            ("കൗശലം", "kˈauʃɐlɐm"),
+            ("പൗരൻ", "pˈauɾɐn"),
         ] {
             assert_eq!(p(w), e, "{w}");
         }

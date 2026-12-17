@@ -100,7 +100,8 @@ pub fn word(lw: &str, cfg: &Cfg) -> String {
                     continue;
                 }
                 if cfg.voicing && is_stop {
-                    let before_cluster = i + 2 < n && u[i + 1] == U::Vir && matches!(&u[i + 2], U::C { .. });
+                    // the vowel sign ൃ is read as a cluster (r + vowel): a stop before it stays voiceless (ആകൃതി)
+                    let before_cluster = i + 2 < n && u[i + 1] == U::Vir && matches!(&u[i + 2], U::C { .. }) || u.get(i + 1) == Some(&U::V(0x143));
                     // only between vowels: after a nasal or liquid the cluster stays voiceless (അങ്കം ɐŋkɐm, അകമ്പടി)
                     // ണ്ട is the one voiced nasal cluster (അണ്ടി ɐɳɖi)
                     let after_retroflex = i >= 2 && u[i - 1] == U::Vir && matches!(u[i - 2], U::C { off: 0x23, .. });
