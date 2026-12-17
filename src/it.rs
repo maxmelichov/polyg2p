@@ -526,6 +526,12 @@ const FIXED: &[(&str, &str)] = &[
     ("zone", "ʣˈɔne"),
 ];
 const CLOSED_STEMS: &[&str] = &["scegli", "scelg"];
+/// Stems (before -ia/-ie) of the learned suffixes stressed on the i: -logìa, -grafìa, -nomìa, -terapìa, … . Only
+/// endings without unstressed -ia words: not -opia (còpia, Etiòpia), -odia (custòdia), -demia (accadèmia), -mania (Germània).
+const STRESSED_IA: &[&str] = &[
+    "log", "graf", "fon", "sof", "pat", "terap", "scop", "nom", "tom", "metr", "craz", "arch", "fob", "fil", "erg", "urg",
+    "alg", "pleg", "gnos", "trof", "card", "fag", "rrag", "gam", "trop", "tip", "lod", "sod", "rod", "oman", "nem", "cem", "rem", "hem", "top",
+];
 /// Enclitic pronouns that attach to imperatives, infinitives and gerunds (smettila, parlatemi).
 const ENCLITIC: &[&str] = &[
     "glielo", "gliela", "glieli", "gliele", "gliene", "melo", "mela", "meli", "mele", "mene", "telo", "tela", "teli",
@@ -712,6 +718,16 @@ impl Italian {
                     left.push('z');
                 }
                 return format!("{left}{right}");
+            }
+        }
+        // biologia, geografia, anatomia: the learned (mostly Greek) suffixes in -ìa / -ìe are stressed on the i, and after
+        // g/c that i is a vowel, not a spelling of ʤ/ʧ (bioloʤˈia, not bjolˈɔʤa). A lexicon entry still wins.
+        if self.lex.as_ref().is_none_or(|l| !l.contains(&lw)) {
+            if let Some(stem) = lw.strip_suffix("ia").or_else(|| lw.strip_suffix("ie")) {
+                if stem.chars().filter(|&c| is_v(c)).count() >= 2 && STRESSED_IA.iter().any(|s| stem.ends_with(s)) {
+                    let last = if lw.ends_with('a') { 'a' } else { 'e' };
+                    return self.realize(&format!("{stem}ì{last}"), level);
+                }
             }
         }
         self.realize(&lw, level)
@@ -1275,6 +1291,25 @@ pub fn join(_w: &mut [Out]) {}
 #[cfg(test)]
 mod tests {
     use super::Italian;
+    #[test]
+    fn stressed_ia_suffixes() {
+        let it = Italian::load(None);
+        for (w, p) in [
+            ("biologia", "bjoloʤˈia"),
+            ("biologie", "bjoloʤˈie"),
+            ("nostalgia", "nostalʤˈia"),
+            ("anatomia", "anatomˈia"),
+            ("melodia", "melodˈia"),
+            ("anemia", "anemˈia"),
+            // unstressed -ia stays on the stem
+            ("copia", "kˈɔpia"),
+            ("custodia", "kʊstˈɔdia"),
+            ("accademia", "akːadˈɛmia"),
+            ("storia", "stˈɔria"),
+        ] {
+            assert_eq!(it.word(w), p, "{w}");
+        }
+    }
     #[test]
     fn basics() {
         let it = Italian::load(None);
