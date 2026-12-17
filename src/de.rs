@@ -986,6 +986,24 @@ fn stems() -> &'static std::collections::HashSet<String> {
     })
 }
 
+/// The stems listed under the adjective sections of `data/de_stems.txt`.
+static ADJ_STEMS: std::sync::OnceLock<std::collections::HashSet<String>> = std::sync::OnceLock::new();
+
+fn adj_stems() -> &'static std::collections::HashSet<String> {
+    ADJ_STEMS.get_or_init(|| {
+        let mut h = std::collections::HashSet::new();
+        let mut adj = false;
+        for l in STEMS_TXT.lines().map(str::trim).filter(|l| !l.is_empty()) {
+            if let Some(head) = l.strip_prefix("# ---") {
+                adj = head.contains("adjectives");
+            } else if adj && !l.starts_with('#') {
+                h.insert(l.to_string());
+            }
+        }
+        h
+    })
+}
+
 /// Endings after which a compound part takes the linking s.
 const FUGEN_S: &[&str] = &["ung", "heit", "keit", "schaft", "ion", "tät", "ling", "tum"];
 
@@ -1074,7 +1092,11 @@ pub fn split_compound(w: &str) -> Option<Vec<String>> {
             // the next part is an unlisted head: this part must end in its stem or a linking element
             // (not Streich-in|strument)
             let before_open = j < n && open > 0 && cuts.len() == 1;
-            if j == n {
+            // sch + endings is the end of a verb stem in -sch (herrsch|er, forsch|en), not a part of its own
+            let sch_tail = i > 0 && piece.starts_with("sch") && !piece[3..].starts_with("ere") && suffix_seq(&piece[3..], 0);
+            if sch_tail {
+                ok = false;
+            } else if j == n {
                 if part_stem(&piece, 0).is_some() {
                     ok = true;
                 } else if i > 0 && open_head(&piece) {
@@ -1096,7 +1118,9 @@ pub fn split_compound(w: &str) -> Option<Vec<String>> {
             if ok && before_open && c[j] == 's' {
                 let h1 = s(j + 1, n);
                 let p2 = format!("{piece}s");
-                if PART_PREFIX.iter().any(|x| (x.chars().count() >= 3 || *x == "er") && h1.starts_with(x))
+                // also any vowel-initial prefix with a stem-sized rest (Rechts|anwalt, Arbeits|umgebung: no split,
+                // rather than Recht|sanwalt)
+                if PART_PREFIX.iter().any(|x| (x.chars().count() >= 3 || *x == "er" || (x.starts_with(is_v) && h1.chars().count() >= x.chars().count() + 4)) && h1.starts_with(x))
                     && LINKS.iter().any(|(l, _)| p2.strip_suffix(l).is_some_and(|st| st.chars().count() >= 3 && part_stem_x(st, 0, false).is_some()))
                 {
                     ok = false;
@@ -1111,7 +1135,9 @@ pub fn split_compound(w: &str) -> Option<Vec<String>> {
             if j < n {
                 let next: String = c[j..(j + 3).min(n)].iter().collect();
                 let fugen = |x: &str| FUGEN_S.iter().any(|e| x.ends_with(e));
-                if piece.ends_with('s') && matches!(c[j], 't' | 'p') && !fugen(&piece[..piece.len() - 1]) {
+                // (not after the unambiguous link -es: Bundes|tag, Jahres|pacht)
+                let es_link = piece.strip_suffix("es").is_some_and(|b| b.chars().count() >= 3 && stems().contains(b));
+                if piece.ends_with('s') && matches!(c[j], 't' | 'p') && !fugen(&piece[..piece.len() - 1]) && !es_link {
                     p += 1;
                 }
                 if !piece.ends_with('s') && next.starts_with('s') && !next.starts_with("sch") && fugen(&piece) {
@@ -1140,6 +1166,24 @@ pub fn split_compound(w: &str) -> Option<Vec<String>> {
     for (k, &a) in cuts.iter().enumerate() {
         let b = cuts.get(k + 1).copied().unwrap_or(n);
         out.push(s(a, b));
+    }
+    // X|st… against Xs|t…: when the st/sp head is an adjective stem and the s-less head a listed noun or verb
+    // stem, the s is the link (Orts|teil, not Ort|steil; Wert|steuer stays)
+    for k in 1..out.len() {
+        let (a, b) = (out[k - 1].clone(), out[k].clone());
+        let as_head = |x: &str, adj: bool| {
+            stems().iter().any(|st| x.strip_prefix(st.as_str()).is_some_and(|r| suffix_seq(r, 0)) && adj_stems().contains(st) == adj)
+        };
+        if !a.ends_with('s')
+            && (b.starts_with("st") || b.starts_with("sp"))
+            && as_head(&b, true)
+            && !as_head(&b, false)
+            && as_head(&b[1..], false)
+            && LINKS.iter().any(|(l, _)| format!("{a}s").strip_suffix(l).is_some_and(|st| st.chars().count() >= 3 && part_stem_x(st, 0, false).is_some()))
+        {
+            out[k - 1] = format!("{a}s");
+            out[k] = b[1..].to_string();
+        }
     }
     // an unlisted head needs a substantial listed first part (not Ber|gamotte, Le|gende)
     if open > 0 && out[0].chars().count() < 4 {
@@ -1488,7 +1532,9 @@ fn core(w: &str, stem_initial: bool) -> String {
                 // v between vowels is v in loans (Lokomotive, Novum, Revolution), not before the native
                 // vor/von/ver/viel/voll/vier (bevor, davon, zuverlässig)
                 let tail: String = c[i + 1..].iter().take(3).collect();
-                let native = ["or", "on", "er", "iel", "oll", "ier"].iter().any(|x| tail.starts_with(x));
+                let rest: String = c[i + 1..].iter().collect();
+                // nor before a final unstressed -el (Frevel, Havel)
+                let native = ["or", "on", "er", "iel", "oll", "ier"].iter().any(|x| tail.starts_with(x)) || matches!(rest.as_str(), "el" | "els" | "eln" | "elt");
                 out.push(if i > 0 && is_v(c[i - 1]) && is_v(nx) && !native { 'v' } else { 'f' });
             }
             'w' => out.push('v'),
@@ -1718,6 +1764,14 @@ mod tests {
         assert_eq!(super::split_compound("tagesspiegel"), Some(vec!["tages".to_string(), "spiegel".to_string()]));
         assert_eq!(super::split_compound("haus"), None);
         assert_eq!(super::split_compound("kartoffel"), None);
+        // the linking s: no false Recht|sanwalt / Arbeit|sumgebung, Orts|teil (adjective head steil), Bundes|tag
+        // after -es, no Herr|scher (sch + ending closes a verb stem)
+        assert_eq!(super::split_compound("rechtsanwalt"), None);
+        assert_eq!(super::split_compound("staatsanwalt"), None);
+        assert_eq!(super::split_compound("arbeitsumgebung"), None);
+        assert_eq!(super::split_compound("herrscher"), None);
+        assert_eq!(super::split_compound("ortsteil"), Some(vec!["orts".to_string(), "teil".to_string()]));
+        assert_eq!(super::split_compound("bundestagswahl").map(|v| v[0].clone()), Some("bundes".to_string()));
         for (w, p) in [
             ("holzstuhl", "hˈɔltsʃtˌuːl"),
             ("gartenstuhl", "ɡˈɑːɾtənʃtˌuːl"),
@@ -1725,6 +1779,11 @@ mod tests {
             ("rindsbraten", "rˈɪntsbɾˌɑːtən"),
             ("achtzehn", "ˈaxtsˌeːn"),
             ("lokomotive", "loːkoːmoːtˈiːvə"),
+            ("havel", "hˈɑːfəl"),
+            ("frevel", "frˈeːfəl"),
+            ("bevölkerung", "bəfˈœlkərʊŋ"),
+            ("rechtsanwalt", "rˈɛçtsanvalt"),
+            ("herrscher", "hˈɛɾʃɜ"),
             ("babys", "bˈɑːbis"),
         ] {
             assert_eq!(rules(w), p, "{w}");
