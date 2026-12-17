@@ -10,7 +10,7 @@ use crate::{fr, pt, pl, uk, tr, nl, cs, el, ro, hu, fi, sv, id, ca, ar, am, bg, 
 fn comma_thousands(lang: Lang) -> bool {
     matches!(
         lang,
-        Lang::En | Lang::Ar | Lang::Am | Lang::Sw | Lang::Ha | Lang::Zu | Lang::Xh | Lang::Sn | Lang::Om
+        Lang::En | Lang::Ar | Lang::Am | Lang::Ti | Lang::Sw | Lang::Ha | Lang::Zu | Lang::Xh | Lang::Sn | Lang::Om
             | Lang::Hi | Lang::Mr | Lang::Ne | Lang::Bn | Lang::Pa | Lang::Gu | Lang::Ta | Lang::Te | Lang::Kn | Lang::Ml
             | Lang::Si | Lang::Ko | Lang::Tl | Lang::Ms | Lang::Mn
     )

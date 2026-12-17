@@ -85,9 +85,13 @@ fn wiktionary_dev_word_accuracy() {
 }
 
 #[test]
-fn numbers_and_symbols_are_not_read() {
+fn numbers_are_read() {
     let g = G2p::new(None);
-    for s in ["5", "12.5", "%", "$ 3", "ሰላም 2024", "абв"] {
+    for (n, w) in [("5", "ሓሙሽተ"), ("15", "ዓሰርተ ሓሙሽተ"), ("62", "ሱሳን ክልተን"), ("100", "ሚእቲ"), ("2000", "ክልተ ሽሕ"),
+                   ("1946", "ሽሕን ትሽዓተ ሚእትን ኣርብዓን ሽድሽተን"), ("3.2", "ሰለስተ ነጥቢ ክልተ"), ("50%", "ሓምሳ ሚእታዊ")] {
+        assert_eq!(g.phonemize(n, Lang::Ti), g.phonemize(w, Lang::Ti), "{n}");
+    }
+    for s in ["абв", "ሰላም ="] {
         let got = g.phonemize(s, Lang::Ti);
         assert!(got.is_empty() || got == "sɐlam", "{s} -> {got}");
     }

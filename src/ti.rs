@@ -15,14 +15,15 @@
 //! * `STEMS` keeps three stems whose `ɨ` stands next to a long consonant the script does not write.
 //!
 //! Gemination is not written in fidel and is not predicted: no sourced Tigrinya table exists, and none is
-//! guessed. Spirantisation of `k`/`q` after a vowel is not written either and not predicted. Digits and
-//! symbols are not read: they are word boundaries.
+//! guessed. Spirantisation of `k`/`q` after a vowel is not written either and not predicted. ASCII
+//! digits are read as Tigrinya number words ([`cardinal`]) and `%` `$` `€` `£` `°` as words; Ethiopic numerals and
+//! other symbols are not read.
 
 use crate::am;
 use crate::Out;
 
 pub const IMPLEMENTED: bool = true;
-pub const DECIMAL: &str = "";
+pub const DECIMAL: &str = "ነጥቢ";
 pub const LETTERS: Option<&[&str; 26]> = None;
 
 /// One fidel as (consonant, labialized, vowel), Tigrinya reading. Built on [`am::fidel`]: the rows and
@@ -121,6 +122,12 @@ fn coda_ok(c1: &str, c2: &str) -> bool {
 /// Context-free phonemes of one word: its fidel letters as one run (anything else in the token is skipped).
 pub fn word(lw: &str) -> String {
     let letters: Vec<char> = lw.chars().filter(|&c| fidel(c).is_some()).collect();
+    // a proclitic written against digits (ብ13, ን2) is split off by the tokenizer: it keeps its vowel
+    if let [c] = letters[..] {
+        if let Some((_, p)) = PROCLITICS.iter().find(|(k, _)| *k == c) {
+            return p.to_string();
+        }
+    }
     let seg: Vec<(&str, bool, &str)> = letters.iter().filter_map(|&c| fidel(c)).collect();
     let n = seg.len();
     let bare = |i: usize| seg[i].2.is_empty();
@@ -180,21 +187,124 @@ pub fn word(lw: &str) -> String {
     ph.concat()
 }
 
-/// The punctuation pass before the shared tokenizer: Amharic's ([`am::marks`]), and digits and symbols are
-/// word boundaries (nothing reads them). An unassigned code point inside the Ethiopic blocks is dropped
-/// without splitting the word, as every other letter [`fidel`] does not read.
+/// The punctuation pass before the shared tokenizer: Amharic's ([`am::marks`]). ASCII digits and the symbols
+/// [`symbol`] names stay for the shared number code; other symbols are word boundaries. An unassigned code point
+/// inside the Ethiopic blocks is dropped without splitting the word, as every other letter [`fidel`] does not read.
 pub fn marks(text: &str) -> String {
     let kept: String = text.chars().filter(|&c| c.is_alphabetic() || !matches!(c as u32, 0x1200..=0x135A | 0x1380..=0x138F | 0x2D80..=0x2DDF | 0xAB01..=0xAB2E)).collect();
-    am::marks_plain(&kept).chars().map(|c| if c.is_ascii_digit() || matches!(c, '%' | '$' | '€' | '£' | '₪' | '¥' | '₽' | '&' | '+' | '@' | '°' | '=') { ' ' } else { c }).collect()
+    am::marks_plain(&kept).chars().map(|c| if matches!(c, '₪' | '¥' | '₽' | '&' | '+' | '@' | '=') { ' ' } else { c }).collect()
 }
 
-/// Number words: none.
-pub fn cardinal(_n: u128) -> Vec<String> {
-    Vec::new()
+const UNITS: [&str; 10] = ["ዜሮ", "ሓደ", "ክልተ", "ሰለስተ", "ኣርባዕተ", "ሓሙሽተ", "ሽድሽተ", "ሸውዓተ", "ሸሞንተ", "ትሽዓተ"];
+const TENS: [&str; 10] = ["", "ዓሰርተ", "ዕስራ", "ሰላሳ", "ኣርብዓ", "ሓምሳ", "ሱሳ", "ሰብዓ", "ሰማንያ", "ተስዓ"];
+const SCALES: [&str; 4] = ["", "ሽሕ", "ሚልዮን", "ቢልዮን"];
+
+/// A number word with the coordinating suffix `-ን` (*and*): `ሓደ` `ሓደን`; a final third-order syllable gives up
+/// its vowel (`ሚእቲ` `ሚእትን`).
+fn and(w: &str) -> String {
+    let mut cs: Vec<char> = w.chars().collect();
+    if let Some(&l) = cs.last() {
+        let u = l as u32;
+        if (0x1200..=0x135A).contains(&u) && (u - 0x1200) % 8 == 2 {
+            *cs.last_mut().unwrap() = char::from_u32(u + 3).unwrap_or(l);
+        }
+    }
+    cs.into_iter().collect::<String>() + "ን"
 }
 
-pub fn symbol(_c: char) -> Option<&'static str> {
-    None
+/// 1..=99 as one conjunct list: `ዓሰርተ ሓደ` (11-19 one part), `ዕስራ` + `ሓደ` (21: two parts).
+fn below_hundred(n: u128, parts: &mut Vec<Vec<String>>) {
+    let (t, u) = ((n / 10) as usize, (n % 10) as usize);
+    match (t, u) {
+        (0, 0) => {}
+        (0, u) => parts.push(vec![UNITS[u].into()]),
+        (1, 0) => parts.push(vec![TENS[1].into()]),
+        (1, u) => parts.push(vec![TENS[1].into(), UNITS[u].into()]),
+        (t, 0) => parts.push(vec![TENS[t].into()]),
+        (t, u) => {
+            parts.push(vec![TENS[t].into()]);
+            parts.push(vec![UNITS[u].into()]);
+        }
+    }
+}
+
+/// 1..=999: hundreds (`ሚእቲ`, `ክልተ ሚእቲ`), then the rest.
+fn below_thousand(n: u128, parts: &mut Vec<Vec<String>>) {
+    let h = (n / 100) as usize;
+    if h == 1 {
+        parts.push(vec!["ሚእቲ".into()]);
+    } else if h > 1 {
+        parts.push(vec![UNITS[h].into(), "ሚእቲ".into()]);
+    }
+    below_hundred(n % 100, parts);
+}
+
+/// Number words. The parts of a compound number are joined with `-ን` on each of them, the Tigrinya
+/// coordination (`ሱሳን ክልተን` 62, `ሽሕን ትሽዓተ ሚእትን ሰማንያን ሓደን` 1981); a number of one part has none
+/// (`ዓሰርተ ሓሙሽተ` 15, `ክልተ ሽሕ` 2000). Past the billions the digits are read one by one.
+pub fn cardinal(n: u128) -> Vec<String> {
+    if n == 0 {
+        return vec![UNITS[0].into()];
+    }
+    if n >= 1_000_000_000_000 {
+        return n.to_string().bytes().map(|b| UNITS[(b - b'0') as usize].to_string()).collect();
+    }
+    let mut groups = Vec::new();
+    let mut m = n;
+    while m > 0 {
+        groups.push(m % 1000);
+        m /= 1000;
+    }
+    let mut parts: Vec<Vec<String>> = Vec::new();
+    for (k, &g) in groups.iter().enumerate().rev() {
+        if g == 0 {
+            continue;
+        }
+        if k == 0 {
+            below_thousand(g, &mut parts);
+        } else if g == 1 {
+            parts.push(vec![SCALES[k].into()]);
+        } else {
+            // the multiplier and its scale are one part: ክልተ ሽሕ, ሱሳን ክልተን ሽሕ
+            let mut sub = Vec::new();
+            below_thousand(g, &mut sub);
+            let many = sub.len() > 1;
+            let mut p: Vec<String> = Vec::new();
+            for mut q in sub {
+                if many {
+                    if let Some(l) = q.last_mut() {
+                        *l = and(l);
+                    }
+                }
+                p.extend(q);
+            }
+            p.push(SCALES[k].into());
+            parts.push(p);
+        }
+    }
+    if parts.len() == 1 {
+        return parts.pop().unwrap_or_default();
+    }
+    let mut out = Vec::new();
+    for mut p in parts {
+        if let Some(l) = p.last_mut() {
+            *l = and(l);
+        }
+        out.extend(p);
+    }
+    out
+}
+
+/// Words for a spoken symbol after or before a number.
+pub fn symbol(c: char) -> Option<&'static str> {
+    match c {
+        '%' => Some("ሚእታዊ"),
+        '$' => Some("ዶላር"),
+        '€' => Some("ዩሮ"),
+        '£' => Some("ፓውንድ"),
+        '°' => Some("ዲግሪ"),
+        _ => None,
+    }
 }
 
 /// Sentence pass: Amharic's (a mark never stands alone).
