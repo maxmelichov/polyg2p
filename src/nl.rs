@@ -908,8 +908,8 @@ enum K {
 /// Rewrite loan spellings whose sound is not derivable letter by letter (ti/ci + vowel -> ʃ).
 fn rewrite(w: &str) -> String {
     let kr;
-    let w = if let Some(r) = w.strip_prefix("christ") {
-        kr = format!("krist{r}");
+    let w = if let Some(r) = w.strip_prefix("chris") {
+        kr = format!("kris{r}");
         kr.as_str()
     } else {
         w
@@ -1148,7 +1148,9 @@ fn stem(w: &str) -> String {
                     if hiatus {
                         "eː".to_string()
                     } else {
-                        e_quality(k, m, stressed, open, &kind, cd, next_i, next_ing, prev_reduced, k > 0 && k - 1 == stress)
+                        // a Latin prefix is not a stem: no linker after con-/com-/dis-/ex-/pro-/trans- (consensus, condensator)
+                        let latin_prefix = k == 1 && ["con", "com", "kon", "kom", "dis", "ex", "pro", "trans"].iter().any(|p| wb.starts_with(p));
+                        e_quality(k, m, stressed, open, &kind, cd, next_i, next_ing, prev_reduced, k > 0 && k - 1 == stress && !latin_prefix)
                     }
                 } else if l == "ai" && cd.starts_with('r') {
                     "ɛː".to_string()
@@ -1583,7 +1585,9 @@ mod tests {
             // linking -es- / -ens- right after the stressed syllable
             ("dameshoed", "dˈaːməshut"), ("rijtjeshuis", "rˈɛɪtjəshœys"),
             // chl-/chr- are x, christ- stays kr
-            ("chloor", "xlˈoːr"), ("chronisch", "xrˈoːnis"), ("christus", "krˈɪstɵs"),
+            ("chloor", "xlˈoːr"), ("chronisch", "xrˈoːnis"), ("christus", "krˈɪstɵs"), ("chris", "krˈɪs"),
+            // no linker after a Latin prefix
+            ("consensus", "kˈɔnsɛnsɵs"), ("condensator", "kˈɔndɛnsaːtɔr"),
             // consonant + u before -eren: stressed -éren
             ("evalueren", "eːvaːlyˈeːrən"), ("situeren", "sityˈeːrən"),
         ] {
