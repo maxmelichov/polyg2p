@@ -5,7 +5,7 @@ use polyg2p::{G2p, Lang};
 fn unread_script_gives_no_stray_marks() {
     let g = G2p::new(None);
     for l in [Lang::Vi, Lang::Ml, Lang::De, Lang::Fr] {
-        for s in ["Москва — столица России.", "北京", "שלום עולם", "ഌ"] {
+        for s in ["北京", "שלום עולם", "สวัสดี", "ഌ"] {
             let out = g.phonemize(s, l);
             assert!(!out.contains('ˈ') && !out.contains('ˌ'), "{}: {s:?} -> {out:?}", l.code());
         }
