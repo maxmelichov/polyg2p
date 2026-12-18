@@ -88,7 +88,9 @@ fn wiktionary_dev_word_accuracy() {
 fn numbers_are_read() {
     let g = G2p::new(None);
     for (n, w) in [("5", "ሓሙሽተ"), ("15", "ዓሰርተ ሓሙሽተ"), ("62", "ሱሳን ክልተን"), ("100", "ሚእቲ"), ("2000", "ክልተ ሽሕ"),
-                   ("1946", "ሽሕን ትሽዓተ ሚእትን ኣርብዓን ሽድሽተን"), ("3.2", "ሰለስተ ነጥቢ ክልተ"), ("50%", "ሓምሳ ሚእታዊ")] {
+                   ("1946", "ሽሕን ትሽዓተ ሚእትን ኣርብዓን ሽድሽተን"), ("3.2", "ሰለስተ ነጥቢ ክልተ"), ("50%", "ሓምሳ ሚእታዊ"),
+                   ("5.000 ፊደላት", "ሓሙሽተ ሽሕ ፊደላት"), ("1.250.000", "1250000"), ("3.14", "ሰለስተ ነጥቢ ሓደ ኣርባዕተ"), ("0.500", "ዜሮ ነጥቢ ሓሙሽተ ዜሮ ዜሮ"),
+                   ("3.141", "ሰለስተ ነጥቢ ሓደ ኣርባዕተ ሓደ"), ("1.609", "ሓደ ነጥቢ ሽድሽተ ዜሮ ትሽዓተ"), ("10.000", "ዓሰርተ ሽሕ")] {
         assert_eq!(g.phonemize(n, Lang::Ti), g.phonemize(w, Lang::Ti), "{n}");
     }
     for s in ["абв", "ሰላም ="] {
@@ -130,4 +132,14 @@ fn ethiopic_fuzz_never_panics() {
         x ^= x >> 7;
         x ^= x << 17;
     }
+}
+
+#[test]
+fn proclitic_before_digits_only() {
+    let g = G2p::new(None);
+    let five = g.phonemize("ሓሙሽተ", Lang::Ti);
+    assert_eq!(g.phonemize("ብ5", Lang::Ti), format!("bɨ {five}"));
+    // after the digits the letter is the coordinating suffix, not a proclitic
+    assert_eq!(g.phonemize("5ን", Lang::Ti), format!("{five} n"));
+    assert_eq!(g.phonemize("ን", Lang::Ti), "n");
 }

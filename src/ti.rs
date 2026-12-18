@@ -16,8 +16,8 @@
 //!
 //! Gemination is not written in fidel and is not predicted: no sourced Tigrinya table exists, and none is
 //! guessed. Spirantisation of `k`/`q` after a vowel is not written either and not predicted. ASCII
-//! digits are read as Tigrinya number words ([`cardinal`]) and `%` `$` `€` `£` `°` as words; Ethiopic numerals and
-//! other symbols are not read.
+//! digits and Ethiopic numerals are read as Tigrinya number words ([`cardinal`]) and `%` `$` `€` `£` `°` as
+//! words; other symbols are not read.
 
 use crate::am;
 use crate::Out;
@@ -119,15 +119,20 @@ fn coda_ok(c1: &str, c2: &str) -> bool {
     if s2 > 1 { s1 > s2 } else { s1 >= s2 }
 }
 
+/// A proclitic written against the digits that follow it (`ብ13`, `ን2`) is a word of its own after tokenizing and
+/// keeps its vowel (`bɨ`); the same letter after the digits (`5ን`, the coordinating suffix) does not.
+pub fn proclitic(w: &str) -> Option<&'static str> {
+    let mut cs = w.chars();
+    let c = cs.next()?;
+    if cs.next().is_some() {
+        return None;
+    }
+    PROCLITICS.iter().find(|(k, _)| *k == c).map(|(_, p)| *p)
+}
+
 /// Context-free phonemes of one word: its fidel letters as one run (anything else in the token is skipped).
 pub fn word(lw: &str) -> String {
     let letters: Vec<char> = lw.chars().filter(|&c| fidel(c).is_some()).collect();
-    // a proclitic written against digits (ብ13, ን2) is split off by the tokenizer: it keeps its vowel
-    if let [c] = letters[..] {
-        if let Some((_, p)) = PROCLITICS.iter().find(|(k, _)| *k == c) {
-            return p.to_string();
-        }
-    }
     let seg: Vec<(&str, bool, &str)> = letters.iter().filter_map(|&c| fidel(c)).collect();
     let n = seg.len();
     let bare = |i: usize| seg[i].2.is_empty();
@@ -187,12 +192,61 @@ pub fn word(lw: &str) -> String {
     ph.concat()
 }
 
-/// The punctuation pass before the shared tokenizer: Amharic's ([`am::marks`]). ASCII digits and the symbols
+/// The punctuation pass before the shared tokenizer: Amharic's ([`am::marks`]). Digits and the symbols
 /// [`symbol`] names stay for the shared number code; other symbols are word boundaries. An unassigned code point
 /// inside the Ethiopic blocks is dropped without splitting the word, as every other letter [`fidel`] does not read.
 pub fn marks(text: &str) -> String {
-    let kept: String = text.chars().filter(|&c| c.is_alphabetic() || !matches!(c as u32, 0x1200..=0x135A | 0x1380..=0x138F | 0x2D80..=0x2DDF | 0xAB01..=0xAB2E)).collect();
+    // Ethiopic numerals (፭, ፳፻፱) become the digits they stand for, read by [`cardinal`]
+    let src: Vec<char> = text.chars().collect();
+    let mut num = String::with_capacity(text.len());
+    let mut i = 0;
+    while i < src.len() {
+        let n = src[i..].iter().take_while(|&&c| matches!(c as u32, 0x1369..=0x137C)).count();
+        if n > 0 {
+            num.push_str(&am::numeral_value(&src[i..i + n]).to_string());
+            i += n;
+        } else {
+            num.push(src[i]);
+            i += 1;
+        }
+    }
+    // dots that group thousands: two or more (1.250.000), or one before 000 (5.000); 3.141 stays a decimal
+    let num = dot_thousands(&num);
+    let kept: String = num.chars().filter(|&c| c.is_alphabetic() || !matches!(c as u32, 0x1200..=0x135A | 0x1380..=0x138F | 0x2D80..=0x2DDF | 0xAB01..=0xAB2E)).collect();
     am::marks_plain(&kept).chars().map(|c| if matches!(c, '₪' | '¥' | '₽' | '&' | '+' | '@' | '=') { ' ' } else { c }).collect()
+}
+
+/// `5.000` and `1.250.000` with the dots removed. The decimal point of Tigrinya text is the dot and its
+/// thousands separator the comma (CLDR `ti`), so a single dot before three digits is a decimal point (`3.141`,
+/// `1.609`) unless those digits are `000`; two or more dots before groups of three can only be thousands.
+fn dot_thousands(t: &str) -> String {
+    let cs: Vec<char> = t.chars().collect();
+    let mut out = String::with_capacity(t.len());
+    let mut i = 0;
+    while i < cs.len() {
+        if !cs[i].is_ascii_digit() || (i > 0 && (cs[i - 1].is_ascii_digit() || cs[i - 1] == '.' || cs[i - 1] == ',')) {
+            out.push(cs[i]);
+            i += 1;
+            continue;
+        }
+        let mut j = i;
+        while j < cs.len() && (cs[j].is_ascii_digit() || (cs[j] == '.' && cs.get(j + 1).is_some_and(char::is_ascii_digit))) {
+            j += 1;
+        }
+        let run: String = cs[i..j].iter().collect();
+        let groups: Vec<&str> = run.split('.').collect();
+        let grouped = (groups.len() > 2 || groups.get(1) == Some(&"000"))
+            && (1..=3).contains(&groups[0].len())
+            && !groups[0].starts_with('0')
+            && groups[1..].iter().all(|g| g.len() == 3);
+        if grouped {
+            out.extend(groups);
+        } else {
+            out.push_str(&run);
+        }
+        i = j;
+    }
+    out
 }
 
 const UNITS: [&str; 10] = ["ዜሮ", "ሓደ", "ክልተ", "ሰለስተ", "ኣርባዕተ", "ሓሙሽተ", "ሽድሽተ", "ሸውዓተ", "ሸሞንተ", "ትሽዓተ"];
