@@ -1122,6 +1122,16 @@ impl G2p {
                         };
                         am::glue(before.as_deref(), &mut words, after);
                     }
+                    if lang == Lang::Ti && !words.is_empty() {
+                        // a proclitic written against the digits keeps its vowel: ብ13 → bɨ (ti.rs)
+                        if let Some(Tok::Word(w)) = ti.checked_sub(1).map(|k| &toks[k]) {
+                            if let (Some(p), Some(o)) = (ti::proclitic(w), outs.last_mut()) {
+                                if o.src == *w {
+                                    o.ph = p.to_string();
+                                }
+                            }
+                        }
+                    }
                     if lang == Lang::De && words.iter().any(|w| w == "Uhr") {
                         // 14:30 Uhr: the expansion already says Uhr
                         if let Some(k) = toks[ti + 1..].iter().position(|t| !matches!(t, Tok::Sep)) {
