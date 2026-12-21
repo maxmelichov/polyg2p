@@ -163,6 +163,32 @@ am-verbs.tsv - Amharic verb gemination rules, optional data pack, not in the whe
     against hand lists, Wiktionary romanisations and an analyzer-labelled lexicon (evaluation only; none of it is in
     the pack). The engine runs without it (output is then identical to before).
 
+ar-dialect.g2p - Arabic tagger, optional data pack, not in the wheel, CC BY-SA 4.0 (share-alike terms apply to the
+    file). Attribution:
+    Levanti (guymorlan), CC BY-SA 4.0, https://huggingface.co/datasets/guymorlan/levanti
+    levanti_arabic2diacritics (guymorlan), CC BY-SA 4.0, https://huggingface.co/guymorlan/levanti_arabic2diacritics
+    Arabic Wikipedia (its contributors), CC BY-SA 4.0, https://ar.wikipedia.org
+    Arabic Wikisource (its contributors), CC BY-SA 4.0, https://ar.wikisource.org
+    arabic-tashkeel-dataset (Abdou), MIT, https://huggingface.co/datasets/Abdou/arabic-tashkeel-dataset
+    QCRI DialG2P, MIT, https://github.com/qcri/DialG2P
+    Cohere-Speech-Tashkeel-3 (NAMAA-Space), Apache-2.0, https://huggingface.co/NAMAA-Space/Cohere-Speech-Tashkeel-3
+    Omnilingual ASR Corpus (Omnilingual ASR Team, Meta FAIR, 2025), CC BY 4.0,
+        https://huggingface.co/datasets/facebook/omnilingual-asr-corpus
+    SHAMS, LangMedia-derived rows (shams-nlp), CC BY-SA 4.0, https://huggingface.co/datasets/shams-nlp/shams
+    PhoneticXEUS (changelinglab), snapshot 8d83dee, Apache-2.0 (the licence of that snapshot, downloaded 2026-08-30;
+        later snapshots carry a different licence),
+        https://huggingface.co/changelinglab/PhoneticXeus/tree/8d83dee94817a07dc150f87d08f7e0ee01bdb66d
+
+ar-lex.tsv - Arabic per-word dialect reflexes, optional data pack, not in the wheel, CC BY-SA 4.0 (share-alike terms
+    apply to the file), (c) 2026 Maxim Melichov. Attribution:
+    Omnilingual ASR Corpus (Omnilingual ASR Team, Meta FAIR, 2025), CC BY 4.0,
+        https://huggingface.co/datasets/facebook/omnilingual-asr-corpus
+    Iraqi Dialect TTS Corpus (H. Kharrufa et al.), CC BY 4.0, doi:10.5281/zenodo.11170567
+    SHAMS, LangMedia-derived rows (shams-nlp), CC BY-SA 4.0, https://huggingface.co/datasets/shams-nlp/shams
+    PhoneticXEUS (changelinglab), snapshot 8d83dee, Apache-2.0 (the licence of that snapshot, downloaded 2026-08-30;
+        later snapshots carry a different licence),
+        https://huggingface.co/changelinglab/PhoneticXeus/tree/8d83dee94817a07dc150f87d08f7e0ee01bdb66d
+
 ja (src/ja.rs, src/ja_mecab.rs, src/ja_njd.rs, src/ja_tables.rs): a Rust port of the front end of Open JTalk 1.11
     (text2mecab, the MeCab tokenizer and Viterbi search, mecab2njd, njd_set_pronunciation, njd_set_digit,
     njd_set_accent_phrase, njd_set_accent_type, and the mora table of jpcommon), as distributed in
