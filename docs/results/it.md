@@ -21,3 +21,12 @@ Changes:
 What stays wrong is mostly the lexicon's own disagreement with Wiktionary: Wiktionary writes an open vowel for potrebbe,
 sarebbe, centri, remi, tutela and lists both qualities for esempio, membro, debba; the lexicon has the closed one. Forms
 Wiktionary has no transcription for (conditionals in -ebbe, many derived forms) fall back to the rules.
+
+## Doubled i / u: the glide is the letter before the vowel (2026-12-21)
+
+famiglia has two i and one /i/. `tools/it_stress.py align` had no preference between them and gave the /i/ to the second one, so
+`it.lex` stressed famiglia, figlio, servizio, notizia, inizio, alluminio and dunque on the glide (fiʎˈio, servitsˈio, dʊnkˈwe).
+A letter without a nucleus is now preferably an i / u directly before a vowel. The PhonItalia score above could not see it: counting
+only the nuclei after the stress, `fiʎˈio` and `fˈiʎo` are equal. Counted on both sides of the stress, over the 81,130 lower-case
+headwords with a stress-marked transcription: 659 outputs change, 651 from wrong to right, none from right to wrong.
+`it.lex` has to be rebuilt with `tools/it_kaikki.py`.
