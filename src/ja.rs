@@ -189,6 +189,7 @@ impl Japanese {
         let features = self.mecab.parse(&t).into_iter().map(|m| format!("{},{}", m.surface, m.feature));
         let mut njd = Njd::from_features(features);
         njd.set_pronunciation();
+        njd.set_iu_pronunciation();
         njd.set_digit();
         njd.set_accent_phrase();
         njd.set_accent_type();
