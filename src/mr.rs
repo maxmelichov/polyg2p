@@ -189,6 +189,12 @@ pub fn word(lw: &str) -> String {
             U::Vir | U::Other(_) => {}
         }
     }
+    // a doubled aspirate is a plain stop + the aspirate: ठ्ठ ʈʈʰ, ख्ख kkʰ (पुठ्ठा, अठ्ठावीस, अख्खा)
+    for k in 1..segs.len() {
+        if segs[k].k == K::C && segs[k - 1].k == K::C && segs[k].ph == segs[k - 1].ph && segs[k].ph.ends_with('ʰ') {
+            segs[k - 1].ph.pop();
+        }
+    }
     // a word-final े is ə after a consonant cluster-free stem is lexical; not guessed
     stress(&mut segs);
     segs.iter().map(|s| s.ph.as_str()).collect()
@@ -215,6 +221,8 @@ mod tests {
             ("उन्हाळा", "ˈunʰaɭa"),
             ("अंग", "ˈʌŋɡə"),
             ("आम्ही", "ˈamʰi"),
+            ("पुठ्ठा", "pˈuʈʈʰa"),
+            ("अख्खा", "ˈʌkkʰa"),
         ] {
             assert_eq!(p(w), e, "{w}");
         }
