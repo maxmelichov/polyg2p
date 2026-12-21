@@ -486,6 +486,7 @@ pub struct G2p {
     poly: [OnceLock<Option<polyphone::Polyphone>>; 3],
     am: OnceLock<am::Gem>,
     ja: OnceLock<Result<ja::Japanese, String>>,
+    dropped: std::sync::Mutex<std::collections::HashMap<Lang, std::sync::Arc<Vec<char>>>>,
 }
 
 /// `‘` between two letters becomes `'` (it would otherwise split the word).
@@ -525,7 +526,7 @@ impl G2p {
     /// Without it, each language falls back to its built-in resources and rules.
     pub fn new(data_dir: Option<&Path>) -> Self {
         let _ = DATA_DIR.set(data_dir.map(|p| p.to_path_buf()));
-        G2p { data_dir: data_dir.map(|p| p.to_path_buf()), en: OnceLock::new(), de: OnceLock::new(), it: OnceLock::new(), ru: OnceLock::new(), poly: [OnceLock::new(), OnceLock::new(), OnceLock::new()], am: OnceLock::new(), ja: OnceLock::new() }
+        G2p { data_dir: data_dir.map(|p| p.to_path_buf()), en: OnceLock::new(), de: OnceLock::new(), it: OnceLock::new(), ru: OnceLock::new(), poly: [OnceLock::new(), OnceLock::new(), OnceLock::new()], am: OnceLock::new(), ja: OnceLock::new(), dropped: Default::default() }
     }
 
     fn file(&self, name: &str) -> Option<PathBuf> {
@@ -1205,6 +1206,129 @@ impl G2p {
         out.into_iter().flatten().collect()
     }
 
+    /// The word reader of `lang` alone (no acronym, foreign-script or letter-folding step).
+    fn read_word(&self, w: &str, lw: &str, lang: Lang, outs: &mut Vec<Out>) -> String {
+            match lang {
+                Lang::Es | Lang::EsLa => es::word(&lw),
+                Lang::En | Lang::EnGb | Lang::EnAu | Lang::EnNz | Lang::EnIn | Lang::EnSc | Lang::EnIe | Lang::EnCa => self.english().word(w, outs),
+                Lang::It => self.italian().word(&lw),
+                Lang::De => self.german().word(w),
+                Lang::Ru => self.russian().phonemize(w),
+                Lang::Fr => fr::word(&lw),
+                Lang::Pt => pt::word(&lw),
+                Lang::Pl => pl::word(&lw),
+                Lang::Uk => uk::word(&lw),
+                Lang::Tr => tr::word(&lw),
+                Lang::Nl => nl::word(&lw),
+                Lang::Cs => cs::word(&lw),
+                Lang::El => el::word(&lw),
+                Lang::Ro => ro::word(&lw),
+                Lang::Hu => hu::word(&lw),
+                Lang::Fi => fi::word(&lw),
+                // capitalised Tom is the name (tˈɔm); the adjective tom is lower case (sv.wiktionary tom: tʊm / toːm)
+                Lang::Sv if w == "Tom" => "tˈɔm".to_string(),
+                Lang::Sv => sv::word(&lw),
+                Lang::Id => id::word(&lw),
+                Lang::Ca => ca::word(&lw),
+                Lang::Ar => ar::word(&lw),
+                Lang::Am => am::word(&lw),
+                Lang::Bg => bg::word(&lw),
+                Lang::Da => da::word(&lw),
+                Lang::Et => et::word(&lw),
+                Lang::Hr => hr::word(&lw),
+                Lang::Lt => lt::word(&lw),
+                Lang::Lv => lv::word(&lw),
+                Lang::Sk => sk::word(&lw),
+                Lang::Sl => sl::word(&lw),
+                Lang::Ti => ti::word(&lw),
+                Lang::Sw => sw::word(&lw),
+                Lang::Ha => ha::word(&lw),
+                Lang::Zu => zu::word(&lw),
+                Lang::Xh => xh::word(&lw),
+                Lang::Af => af::word(&lw),
+                Lang::Rw => rw::word(&lw),
+                Lang::Sn => sn::word(&lw),
+                Lang::Om => om::word(&lw),
+                Lang::Hi => hi::word(&lw),
+                Lang::Mr => mr::word(&lw),
+                Lang::Ne => ne::word(&lw),
+                Lang::Bn => bn::word(&lw),
+                Lang::Pa => pa::word(&lw),
+                Lang::Gu => gu::word(&lw),
+                Lang::Ta => ta::word(&lw),
+                Lang::Te => te::word(&lw),
+                Lang::Kn => kn::word(&lw),
+                Lang::Ml => ml::word(&lw),
+                Lang::Si => si::word(&lw),
+                Lang::Lb => lb::word(&lw),
+                Lang::Be => be::word(&lw),
+                Lang::Mn => mn::word(&lw),
+                Lang::La => la::word(&lw),
+                Lang::Eo => eo::word(&lw),
+                Lang::Ms => ms::word(&lw),
+                Lang::Tl => tl::word(&lw),
+                Lang::Sq => sq::word(&lw),
+                Lang::Az => az::word(&lw),
+                Lang::Uz => uz::word(&lw),
+                Lang::Kk => kk::word(&lw),
+                Lang::Hy => hy::word(&lw),
+                Lang::Ka => ka::word(&lw),
+                Lang::Vi => vi::word(&lw),
+                Lang::Ko => ko::word(&lw),
+                Lang::Ja => String::new(),
+            }
+    }
+
+    /// Non-ASCII Latin letters that `lang`'s reader drops without a sound (ø, ł, ř, ñ in a language whose
+    /// rules have no reading for them), found once per language by reading each letter alone and between
+    /// vowels. Names and loans keep their base letter instead of losing it: Dvořák, Łódź, Ærø.
+    fn dropped_letters(&self, lang: Lang) -> std::sync::Arc<Vec<char>> {
+        if let Some(v) = self.dropped.lock().unwrap().get(&lang) {
+            return v.clone();
+        }
+        let sounds = |s: String| s.chars().filter(|c| c.is_alphabetic() && !matches!(c, 'ˈ' | 'ˌ' | 'ː' | 'ˑ')).collect::<String>();
+        let mut scratch = Vec::new();
+        let mut rd = |t: &str| sounds(self.read_word(t, t, lang, &mut scratch));
+        // a dropped letter adds no sound; it may still shift a neighbour (a German vowel before it reads short)
+        let n = |s: String| s.chars().count();
+        let (pata, ka) = (n(rd("pata")), n(rd("ka")));
+        let mut v = Vec::new();
+        for c in (0x00C0u32..=0x024F).chain(0x1E00..=0x1EFF).filter_map(char::from_u32) {
+            if !c.is_lowercase() || fold_letter(c).is_none() {
+                continue;
+            }
+            if rd(&c.to_string()).is_empty() && n(rd(&format!("pa{c}ta"))) == pata && n(rd(&format!("ka{c}"))) == ka {
+                v.push(c);
+            }
+        }
+        let v = std::sync::Arc::new(v);
+        self.dropped.lock().unwrap().insert(lang, v.clone());
+        v
+    }
+
+    /// `w` with each letter that `lang` drops replaced by its base letter(s), or `None` when nothing changes.
+    fn fold_dropped(&self, w: &str, lang: Lang) -> Option<String> {
+        let cand = |c: char| !c.is_ascii() && c.is_alphabetic() && fold_letter(c).is_some();
+        if !w.chars().any(cand) {
+            return None;
+        }
+        let drop = self.dropped_letters(lang);
+        let mut out = String::with_capacity(w.len());
+        let mut changed = false;
+        for c in w.chars() {
+            let mut lc = c.to_lowercase();
+            let l = lc.next().filter(|_| lc.next().is_none()).unwrap_or(c);
+            match (cand(c) && drop.contains(&l)).then(|| fold_letter(c)).flatten() {
+                Some(f) => {
+                    out.push_str(&f);
+                    changed = true;
+                }
+                None => out.push(c),
+            }
+        }
+        changed.then_some(out)
+    }
+
     fn push_word(&self, outs: &mut Vec<Out>, w: &str, lang: Lang) {
         if lang == Lang::Fi && (w.eq_ignore_ascii_case("www") || spell::is_acronym(w)) {
             // W inside an abbreviation is read vee in Finnish (fi.rs)
@@ -1226,6 +1350,21 @@ impl G2p {
             outs.push(Out { ph, punct: String::new(), pause_after: false, src: w.to_lowercase(), cap: w.chars().next().is_some_and(char::is_uppercase) });
             return;
         }
+        // letters of other Latin alphabets that this language's rules do not read keep their base letter
+        let folded;
+        let w = match lang.base() {
+            Lang::En | Lang::Ja | Lang::Ru | Lang::Uk | Lang::El | Lang::Ar | Lang::Bg => w,
+            l if l.is_non_latin() || !l.implemented() => w,
+            // a lone letter the language has a name for (de ç, it ß, es ß) is spelled below, not folded
+            _ if w.chars().count() == 1 && matches!(lang, Lang::Es | Lang::It | Lang::De | Lang::Pt | Lang::Fr) && spell::spell(w, lang).is_some_and(|s| !s.is_empty()) => w,
+            _ => match self.fold_dropped(w, lang) {
+                Some(f) => {
+                    folded = f;
+                    folded.as_str()
+                }
+                None => w,
+            },
+        };
         // Turkish has dotted and dotless i: I -> ı, İ -> i
         let lw = if matches!(lang, Lang::Tr | Lang::Az) {
             w.chars().map(|c| match c { 'I' => 'ı', 'İ' => 'i', c => c }).collect::<String>().to_lowercase()
@@ -1267,75 +1406,7 @@ impl G2p {
                 return;
             }
         }
-        let ph = match lang {
-            Lang::Es | Lang::EsLa => es::word(&lw),
-            Lang::En | Lang::EnGb | Lang::EnAu | Lang::EnNz | Lang::EnIn | Lang::EnSc | Lang::EnIe | Lang::EnCa => self.english().word(w, outs),
-            Lang::It => self.italian().word(&lw),
-            Lang::De => self.german().word(w),
-            Lang::Ru => self.russian().phonemize(w),
-            Lang::Fr => fr::word(&lw),
-            Lang::Pt => pt::word(&lw),
-            Lang::Pl => pl::word(&lw),
-            Lang::Uk => uk::word(&lw),
-            Lang::Tr => tr::word(&lw),
-            Lang::Nl => nl::word(&lw),
-            Lang::Cs => cs::word(&lw),
-            Lang::El => el::word(&lw),
-            Lang::Ro => ro::word(&lw),
-            Lang::Hu => hu::word(&lw),
-            Lang::Fi => fi::word(&lw),
-            // capitalised Tom is the name (tˈɔm); the adjective tom is lower case (sv.wiktionary tom: tʊm / toːm)
-            Lang::Sv if w == "Tom" => "tˈɔm".to_string(),
-            Lang::Sv => sv::word(&lw),
-            Lang::Id => id::word(&lw),
-            Lang::Ca => ca::word(&lw),
-            Lang::Ar => ar::word(&lw),
-            Lang::Am => am::word(&lw),
-            Lang::Bg => bg::word(&lw),
-            Lang::Da => da::word(&lw),
-            Lang::Et => et::word(&lw),
-            Lang::Hr => hr::word(&lw),
-            Lang::Lt => lt::word(&lw),
-            Lang::Lv => lv::word(&lw),
-            Lang::Sk => sk::word(&lw),
-            Lang::Sl => sl::word(&lw),
-            Lang::Ti => ti::word(&lw),
-            Lang::Sw => sw::word(&lw),
-            Lang::Ha => ha::word(&lw),
-            Lang::Zu => zu::word(&lw),
-            Lang::Xh => xh::word(&lw),
-            Lang::Af => af::word(&lw),
-            Lang::Rw => rw::word(&lw),
-            Lang::Sn => sn::word(&lw),
-            Lang::Om => om::word(&lw),
-            Lang::Hi => hi::word(&lw),
-            Lang::Mr => mr::word(&lw),
-            Lang::Ne => ne::word(&lw),
-            Lang::Bn => bn::word(&lw),
-            Lang::Pa => pa::word(&lw),
-            Lang::Gu => gu::word(&lw),
-            Lang::Ta => ta::word(&lw),
-            Lang::Te => te::word(&lw),
-            Lang::Kn => kn::word(&lw),
-            Lang::Ml => ml::word(&lw),
-            Lang::Si => si::word(&lw),
-            Lang::Lb => lb::word(&lw),
-            Lang::Be => be::word(&lw),
-            Lang::Mn => mn::word(&lw),
-            Lang::La => la::word(&lw),
-            Lang::Eo => eo::word(&lw),
-            Lang::Ms => ms::word(&lw),
-            Lang::Tl => tl::word(&lw),
-            Lang::Sq => sq::word(&lw),
-            Lang::Az => az::word(&lw),
-            Lang::Uz => uz::word(&lw),
-            Lang::Kk => kk::word(&lw),
-            Lang::Hy => hy::word(&lw),
-            Lang::Ka => ka::word(&lw),
-            Lang::Vi => vi::word(&lw),
-            Lang::Ko => ko::word(&lw),
-            Lang::Ja => String::new(),
-        };
+        let ph = self.read_word(w, &lw, lang, outs);
         // a word with no reading (a script the language's rules do not know) gives nothing, not a bare stress mark
         let ph = if ph.chars().any(|c| c.is_alphabetic() && !matches!(c, 'ˈ' | 'ˌ' | 'ː' | 'ˑ')) { ph } else { String::new() };
         outs.push(Out { ph, punct: String::new(), pause_after: false, src: lw, cap: w.chars().next().is_some_and(char::is_uppercase) });
@@ -1351,6 +1422,22 @@ fn native_digit(c: char) -> Option<char> {
         }
     }
     None
+}
+
+/// The base letter(s) of a Latin letter with a diacritic or of a special letter (ł l, ø o, æ ae, ß ss, þ th, ç s), with its case.
+fn fold_letter(c: char) -> Option<String> {
+    use unicode_normalization::UnicodeNormalization;
+    let special = match c {
+        'ł' => "l", 'Ł' => "L", 'ø' => "o", 'Ø' => "O", 'æ' => "ae", 'Æ' => "Ae", 'œ' => "oe", 'Œ' => "Oe", 'ß' => "ss",
+        'đ' | 'ð' => "d", 'Đ' | 'Ð' => "D", 'þ' => "th", 'Þ' => "Th", 'ı' => "i", 'ħ' => "h", 'Ħ' => "H", 'ŋ' => "ng",
+        'Ŋ' => "Ng", 'ŧ' => "t", 'Ŧ' => "T", 'ƒ' => "f", 'ſ' => "s", 'ĸ' => "k", 'ç' => "s", 'Ç' => "S",
+        _ => "",
+    };
+    if !special.is_empty() {
+        return Some(special.to_string());
+    }
+    let b = c.nfd().next()?;
+    (b != c && b.is_ascii_alphabetic()).then(|| b.to_string())
 }
 
 /// A word written only in Latin letters.
