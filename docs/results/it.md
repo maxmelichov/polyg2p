@@ -34,3 +34,10 @@ stress-marked transcription, 657 outputs change: 648 from wrong to right by the 
 are right too, the comparison counts their other vowels differently. `it.lex` has to be rebuilt with `tools/it_kaikki.py`.
 
 Word table: nessun (was nˈessʊn), ricerche, rimane and rimani (were split as rima + ne, rima + ni), occupo / occupi / occupa / occupano.
+
+## Homographs of the imperative + clitic (2026-12-21)
+
+en.wiktionary lists trovati first as the imperative "find yourself" (ˈtrɔvati) and then as the participle (troˈvati). The builder took
+the first entry. An entry glossed as a second-person singular imperative, alone or with a clitic, now decides only when the word has
+no other reading (trovati, lasciati, preparati, abituati, stivali, servili). Word table: averla (the verb, not the bird), messe,
+ponga, pongo, gregge, greggi, amatori, avevate, desidero.
