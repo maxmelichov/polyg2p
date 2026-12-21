@@ -70,6 +70,14 @@ impl German {
     }
 
     pub fn word(&self, w: &str) -> String {
+        // spelling before 1901: Mittheilung, Hintertheil, Schalthier, Thür, vermuthen have a plain t, not t + h at a seam
+        let mut old = w.to_string();
+        for (a, b) in OLD_TH {
+            old = old.replace(a, b);
+        }
+        if old != w {
+            return self.word(&old);
+        }
         if w.contains('+') {
             // number words built by num.rs: ein+und+zwanzig
             let mut out = String::new();
@@ -923,6 +931,12 @@ const FREQUENT: &[(&str, &str)] = &[
 
 /// Prefixes whose vowel is short although they stand alone (an-, un-, mit-).
 /// Lexicon entries overridden by hand (wrong stress or seam consonants in the source).
+/// Stems written with th before the 1901 reform, and their modern spelling
+const OLD_TH: &[(&str, &str)] = &[
+    ("theil", "teil"), ("Theil", "Teil"), ("thier", "tier"), ("Thier", "Tier"), ("thür", "tür"), ("Thür", "Tür"),
+    ("muth", "mut"), ("Muth", "Mut"),
+];
+
 const OVERRIDE: &[(&str, &str)] = &[
     ("cafe", "kafˈeː"),
     ("cafes", "kafˈeːs"),
@@ -1831,6 +1845,15 @@ mod tests {
         assert_eq!(rules("verstehen"), "fɛɾʃtˈeːən");
         assert_eq!(rules("information"), "ɪnfɔɾmatsjˈoːn");
         assert_eq!(rules("lesen"), "lˈeːzən");
+    }
+
+    #[test]
+    fn spelling_before_1901() {
+        let g = super::German::load(None, None);
+        for (old, new) in [("Mittheilung", "Mitteilung"), ("Hintertheile", "Hinterteile"), ("Schalthiere", "Schaltiere"), ("vermuthen", "vermuten")] {
+            assert_eq!(g.word(old), g.word(new), "{old}");
+        }
+        assert!(g.word("Bestimmtheit").contains("th"));
     }
 
     /// OVERRIDE is read by binary search; loan words with a final accent are looked up with and without it
