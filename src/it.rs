@@ -193,6 +193,7 @@ const FIXED: &[(&str, &str)] = &[
     ("evidente", "evidˈɛnte"),
     ("evita", "ˈɛvita"),
     ("farei", "farˈɛi"),
+    ("fatiche", "fatˈike"),
     ("fatto", "fˈatːo"),
     ("fece", "fˈeʧe"),
     ("felice", "felˈiʧe"),
@@ -324,6 +325,7 @@ const FIXED: &[(&str, &str)] = &[
     ("organi", "ˈɔrɡanɪ"),
     ("organo", "ˈɔrɡano"),
     ("oriente", "oriˈɛnte"),
+    ("ortiche", "ortˈike"),
     ("oscar", "ˈɔskar"),
     ("ossia", "ossˈia"),
     ("ottima", "ˈɔtːima"),
@@ -427,6 +429,8 @@ const FIXED: &[(&str, &str)] = &[
     ("rossi", "rˈossɪ"),
     ("rosso", "rˈosso"),
     ("rotto", "rˈotːo"),
+    ("rubrica", "rʊbrˈika"),
+    ("rubriche", "rʊbrˈike"),
     ("sabato", "sˈabato"),
     ("saremo", "sarˈemo"),
     ("scelta", "ʃˈelta"),
@@ -522,6 +526,7 @@ const FIXED: &[(&str, &str)] = &[
     ("veri", "vˈerɪ"),
     ("vero", "vˈero"),
     ("verso", "vˈɛrso"),
+    ("vesciche", "veʃˈike"),
     ("vescovo", "vˈeskovo"),
     ("vetro", "vˈetro"),
     ("via", "vˈia"),
@@ -1373,7 +1378,7 @@ mod tests {
             ("perché", "perkˈe"),
             ("sbaglio", "zbˈaʎo"),
             ("bello", "bˈɛllo"),
-            ("nessun", "nessˈun"), ("rimane", "rimˈane"), ("rimani", "rimˈanɪ"), ("averla", "avˈerla"), ("messe", "mˈesse"), ("ricerche", "riʧˈerke"), ("occupa", "ˈɔkːʊpa"),
+            ("nessun", "nessˈun"), ("rimane", "rimˈane"), ("rimani", "rimˈanɪ"), ("averla", "avˈerla"), ("messe", "mˈesse"), ("fatiche", "fatˈike"), ("ricerche", "riʧˈerke"), ("occupa", "ˈɔkːʊpa"),
         ] {
             assert_eq!(it.word(w), p, "{w}");
         }
