@@ -461,12 +461,13 @@ fn year(n: u128, lang: Lang) -> Option<Vec<String>> {
             Some(vec![s])
         }
         // Danish, Swedish and Dutch count the hundreds of 1100-1999: nitten hundrede og nioghalvtreds,
-        // nittonhundra femtionio, negentienhonderd negenenvijftig; Afrikaans too (negentienhonderd vyf en negentig)
-        Lang::Da | Lang::Sv | Lang::Nl | Lang::Af if (1100..=1999).contains(&n) => {
+        // nittonhundra femtionio, negentienhonderd negenenvijftig; Afrikaans too (negentienhonderd vyf en negentig),
+        // and Luxembourgish (nonzéng honnert fënnefannonzeg)
+        Lang::Da | Lang::Sv | Lang::Nl | Lang::Af | Lang::Lb if (1100..=1999).contains(&n) => {
             let hi = n / 100;
             let lo = n % 100;
             let mut v = cardinal(hi, lang);
-            v.push(match lang { Lang::Da => "hundrede", Lang::Sv => "hundra", Lang::Af => "honderd", _ => "honderd" }.into());
+            v.push(match lang { Lang::Da => "hundrede", Lang::Sv => "hundra", Lang::Af => "honderd", Lang::Lb => "honnert", _ => "honderd" }.into());
             if lo > 0 {
                 // nitten hundrede og ni, negentien honderd en vyf (as the cardinals write honderd en vyf)
                 match lang {
