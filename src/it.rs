@@ -1046,6 +1046,20 @@ impl Italian {
         if sp > 0 && IMPERFECT.iter().any(|e| tail == *e) {
             return false;
         }
+        // the adjective suffix -évole is closed (piacevole, favorevole, ragionevole); the plurals of benèvolo and
+        // malèvolo (benevole, benevoli, malevole, malevoli) are not that suffix and keep the open ɛ
+        if sp >= 2 && matches!(tail.as_str(), "evole" | "evoli") && !matches!(lw.as_str(), "benevole" | "benevoli" | "malevole" | "malevoli") {
+            return false;
+        }
+        // the derivational -éggio/-éggia (-eggiare verbs and their nouns: parcheggio, festeggia, noleggio) is closed;
+        // a bare stem before it keeps the open root vowel (sèggio, pèggio, règgia)
+        if c[..sp].iter().any(|&x| is_v(x)) && matches!(tail.as_str(), "eggio" | "eggia" | "eggiano" | "eggino") {
+            return false;
+        }
+        // stressed -iòlo/-iòla (fagiolo, figliola, boscaiolo, carriola, viola) is open, like -uòlo
+        if sp >= 2 && c[sp - 1] == 'i' && matches!(tail.as_str(), "olo" | "ola" | "oli" | "ole") {
+            return true;
+        }
         let full = format!("{tail}#");
         if let Some(&p) = self.open.get(&full) {
             return p >= 0.5;
@@ -1291,6 +1305,16 @@ pub fn join(_w: &mut [Out]) {}
 #[cfg(test)]
 mod tests {
     use super::Italian;
+    #[test]
+    fn evole_suffix_closed_benevolo_open() {
+        let it = Italian::load(None);
+        for w in ["piacevole", "favorevoli", "ragionevole"] {
+            assert!(it.word(w).contains("ˈevol"), "{w}: {}", it.word(w));
+        }
+        for w in ["benevole", "benevoli", "malevole", "malevoli"] {
+            assert!(it.word(w).contains("ˈɛvol"), "{w}: {}", it.word(w));
+        }
+    }
     #[test]
     fn stressed_ia_suffixes() {
         let it = Italian::load(None);
