@@ -73,7 +73,10 @@ impl German {
         // spelling before 1901: Mittheilung, Hintertheil, Schalthier, Thür, vermuthen have a plain t, not t + h at a seam
         let mut old = w.to_string();
         for (a, b) in OLD_TH {
-            old = old.replace(a, b);
+            // Thüringen / Thüringer keep their th today and are in the lexicon that way
+            if !(b.ends_with("ür") && old.to_lowercase().contains("thüring")) {
+                old = old.replace(a, b);
+            }
         }
         if old != w {
             return self.word(&old);
@@ -1854,6 +1857,7 @@ mod tests {
             assert_eq!(g.word(old), g.word(new), "{old}");
         }
         assert!(g.word("Bestimmtheit").contains("th"));
+        assert_eq!(g.word("Thüringen"), "tˈyːrɪŋən");
     }
 
     /// OVERRIDE is read by binary search; loan words with a final accent are looked up with and without it
