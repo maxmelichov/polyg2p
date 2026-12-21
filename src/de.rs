@@ -924,11 +924,14 @@ const FREQUENT: &[(&str, &str)] = &[
 /// Prefixes whose vowel is short although they stand alone (an-, un-, mit-).
 /// Lexicon entries overridden by hand (wrong stress or seam consonants in the source).
 const OVERRIDE: &[(&str, &str)] = &[
+    ("cafe", "kafˈeː"),
+    ("cafes", "kafˈeːs"),
     ("café", "kafˈeː"),
     ("cafés", "kafˈeːs"),
     ("dagegen", "daɡˈeːɡən"),
     ("heutzutage", "hˈɔøtsuːtˌɑːɡə"),
     ("offenherzigkeit", "ˈɔfənhˌɛɾtsɪçkaɪt"),
+    ("rene", "rənˈeː"),
     ("rené", "rənˈeː"),
     ("unproblematisch", "ˈʊnpɾoːbleːmˌɑːtɪʃ"),
     ("unproblematische", "ˈʊnpɾoːbleːmˌɑːtɪʃə"),
@@ -1828,5 +1831,15 @@ mod tests {
         assert_eq!(rules("verstehen"), "fɛɾʃtˈeːən");
         assert_eq!(rules("information"), "ɪnfɔɾmatsjˈoːn");
         assert_eq!(rules("lesen"), "lˈeːzən");
+    }
+
+    /// OVERRIDE is read by binary search; loan words with a final accent are looked up with and without it
+    #[test]
+    fn override_table() {
+        assert!(super::OVERRIDE.windows(2).all(|w| w[0].0 < w[1].0));
+        for (w, p) in [("café", "kafˈeː"), ("cafe", "kafˈeː"), ("rené", "rənˈeː"), ("unproblematisch", "ˈʊnpɾoːbleːmˌɑːtɪʃ")] {
+            let k = super::OVERRIDE.binary_search_by(|(k, _)| (*k).cmp(w)).unwrap();
+            assert_eq!(super::OVERRIDE[k].1, p, "{w}");
+        }
     }
 }
