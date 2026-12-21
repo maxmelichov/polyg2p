@@ -191,20 +191,28 @@ pub fn word(w: &str) -> String {
         let parts: Vec<String> = w.split('-').map(word).filter(|p| !p.is_empty()).collect();
         return parts.join(" ");
     }
-    let lw = ascii_letters(w);
+    let mut lw = ascii_letters(w);
     if lw.is_empty() {
         return String::new();
     }
-    let s = std::str::from_utf8(&lw).unwrap_or("");
-    if let Some(&(_, full)) = ABBREV.iter().find(|&&(a, _)| a == s) {
-        if full != s {
+    if let Some(&(_, full)) = ABBREV.iter().find(|&&(a, _)| a.as_bytes() == lw.as_slice()) {
+        if full.as_bytes() != lw.as_slice() {
             return full.split(' ').map(word).collect::<Vec<_>>().join(" ");
         }
     }
+    // a final y after a consonant is the vowel i: names and loans (Henry, Mary, Tommy, Lily); native words never end so
+    // (a final sy stays the digraph ʃ)
+    // the e/ə pattern is read off the spelling as written (Kelly, Henry keep the e of their first syllable)
+    let spelled = lw.clone();
+    let n = lw.len();
+    if n >= 3 && lw[n - 1] == b'y' && !is_vowel(lw[n - 2]) && !matches!(lw[n - 2], b'y' | b's') && lw[..n - 2].iter().any(|&c| is_vowel(c)) {
+        lw[n - 1] = b'i';
+    }
+    let s = std::str::from_utf8(&lw).unwrap_or("");
     if nv(&lw) == 0 {
         return spell_consonants(&lw);
     }
-    let schwa = e_pattern(&lw);
+    let schwa = e_pattern(&spelled);
     let stress = if UNSTRESSED.contains(&s) {
         Stress::None
     } else if SECONDARY.contains(&s) {
@@ -766,6 +774,16 @@ mod tests {
             ("video", "vidˈɛo"),
             ("film", "fˈilm"),
             ("quran", "kˈuran"),
+            ("mary", "mˈari"),
+            ("tommy", "tˈomi"),
+            ("monkey", "mˈonkɛj"),
+            ("kelly", "kˈɛli"),
+            ("henry", "hˈɛnri"),
+            ("wendy", "wˈɛndi"),
+            ("sexy", "sˈɛksi"),
+            ("lily", "lˈili"),
+            ("party", "pˈarti"),
+            ("hobby", "hˈobi"),
         ] {
             assert_eq!(word(w), p, "{w}");
         }
