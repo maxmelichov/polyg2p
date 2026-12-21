@@ -18,6 +18,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from it_stress import align, vowel_letters, VL
 
 IPA_V = "aeiouɛɔ"
+OFFGLIDE = re.compile("(?<=[aeouɛɔ])([jw])(?![ˈ.ˌ]*[aeiouɛɔjw])")
 
 
 def parse(word, ipa):
@@ -28,7 +29,15 @@ def parse(word, ipa):
     pre, post = ipa.split("ˈ", 1)
     j = sum(c in IPA_V for c in pre)
     wl = word.lower()
-    a = align(wl, pre + post)
+    # an offglide is a written i / u with its own letter (sbraitio /zbrajˈti.o/): read it as a vowel, so that `align` does not
+    # look for the letter without a nucleus there; foreign spellings that then no longer align (hockey) keep the glide reading
+    v_pre, v_post = (OFFGLIDE.sub(lambda m: "i" if m[1] == "j" else "u", x) for x in (pre + "ˈ", "ˈ" + post))
+    v_pre, v_post = v_pre.replace("ˈ", ""), v_post.replace("ˈ", "")
+    a = align(wl, v_pre + v_post)
+    if a is not None:
+        j = sum(c in IPA_V for c in v_pre)
+    else:
+        a = align(wl, pre + post)
     if a is None:
         return None
     m, _, nuc = a

@@ -282,7 +282,7 @@ const FIXED: &[(&str, &str)] = &[
     ("nemmeno", "nemmˈeno"),
     ("nera", "nˈera"),
     ("nero", "nˈero"),
-    ("nessun", "nˈessʊn"),
+    ("nessun", "nessˈun"),
     ("nessuno", "nessˈuno"),
     ("niente", "njˈɛnte"),
     ("noi", "nˈoi"),
@@ -301,6 +301,10 @@ const FIXED: &[(&str, &str)] = &[
     ("obbligo", "ˈɔbːliɡo"),
     ("occhi", "ˈɔkːɪ"),
     ("occhio", "ˈɔkːio"),
+    ("occupa", "ˈɔkːʊpa"),
+    ("occupano", "ˈɔkːʊpano"),
+    ("occupi", "ˈɔkːʊpɪ"),
+    ("occupo", "ˈɔkːʊpo"),
     ("oddio", "odːˈio"),
     ("oggetti", "oʤːˈɛtːɪ"),
     ("oggetto", "oʤːˈɛtːo"),
@@ -394,6 +398,7 @@ const FIXED: &[(&str, &str)] = &[
     ("rete", "rˈete"),
     ("reti", "rˈetɪ"),
     ("ricerca", "riʧˈerka"),
+    ("ricerche", "riʧˈerke"),
     ("ricetta", "riʧˈɛtːa"),
     ("ricevere", "riʧˈevere"),
     ("ricorda", "rikˈɔrda"),
@@ -402,7 +407,9 @@ const FIXED: &[(&str, &str)] = &[
     ("riesce", "riˈɛʃe"),
     ("riesco", "riˈɛsko"),
     ("riescono", "riˈɛskono"),
+    ("rimane", "rimˈane"),
     ("rimangono", "rimˈaŋɡono"),
+    ("rimani", "rimˈanɪ"),
     ("rio", "rˈio"),
     ("rispetto", "rispˈɛtːo"),
     ("romani", "romˈanɪ"),
@@ -1334,6 +1341,12 @@ mod tests {
             assert_eq!(it.word(w), p, "{w}");
         }
     }
+    /// FIXED is read by binary search: an entry out of order is silently never found
+    #[test]
+    fn fixed_table_is_sorted() {
+        assert!(super::FIXED.windows(2).all(|w| w[0].0 < w[1].0));
+    }
+
     #[test]
     fn basics() {
         let it = Italian::load(None);
@@ -1351,6 +1364,7 @@ mod tests {
             ("perché", "perkˈe"),
             ("sbaglio", "zbˈaʎo"),
             ("bello", "bˈɛllo"),
+            ("nessun", "nessˈun"), ("rimane", "rimˈane"), ("rimani", "rimˈanɪ"), ("ricerche", "riʧˈerke"), ("occupa", "ˈɔkːʊpa"),
         ] {
             assert_eq!(it.word(w), p, "{w}");
         }
