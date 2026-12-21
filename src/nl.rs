@@ -191,7 +191,7 @@ const EXC: &[(&str, &str)] = &[
     ("finale", "finˈaːlə"), ("box", "bɔks"), ("display", "dɪsplˈeː"), ("gamer", "ɡˈeːmər"), ("gamers", "ɡˈeːmərs"), ("level", "lˈɛvəl"),
     ("levels", "lˈɛvəls"), ("upgrade", "ˈɵpɡreːt"), ("upload", "ˈɵploːt"), ("uploaden", "ˈɵploːdən"), ("file", "fɑil"), ("files", "fɑils"),
     ("folder", "fˈɔldər"), ("desktop", "dˈɛsktɔp"), ("browser", "brˈɑuzər"), ("link", "lɪŋk"), ("links", "lɪŋks"), ("offline", "ɔflˈɑin"),
-    ("post", "poːst"), ("posts", "poːsts"), ("like", "lɑik"), ("likes", "lɑiks"), ("followers", "fˈɔloːʋərs"), ("account", "ɑkˈɑunt"),
+    ("posts", "poːsts"), ("like", "lɑik"), ("likes", "lɑiks"), ("followers", "fˈɔloːʋərs"), ("account", "ɑkˈɑunt"),
     ("accounts", "ɑkˈɑunts"), ("password", "pˈɑsʋɵrt"), ("login", "lˈɔɣɪn"), ("user", "jˈuzər"), ("users", "jˈuzərs"), ("cookie", "kˈuki"),
     ("cookies", "kˈukis"), ("spam", "spɛm"), ("hacker", "hˈɛkər"), ("hackers", "hˈɛkərs"), ("hack", "hɛk"), ("virus", "vˈirɵs"),
     ("backup", "bˈɛkɵp"), ("server", "sˈɵrvər"), ("servers", "sˈɵrvərs"), ("cloud", "klɑut"), ("data", "dˈaːtaː"), ("bug", "bɵx"),
