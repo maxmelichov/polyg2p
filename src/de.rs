@@ -924,8 +924,17 @@ const FREQUENT: &[(&str, &str)] = &[
 /// Prefixes whose vowel is short although they stand alone (an-, un-, mit-).
 /// Lexicon entries overridden by hand (wrong stress or seam consonants in the source).
 const OVERRIDE: &[(&str, &str)] = &[
+    ("café", "kafˈeː"),
+    ("cafés", "kafˈeːs"),
     ("dagegen", "daɡˈeːɡən"),
     ("heutzutage", "hˈɔøtsuːtˌɑːɡə"),
+    ("offenherzigkeit", "ˈɔfənhˌɛɾtsɪçkaɪt"),
+    ("rené", "rənˈeː"),
+    ("unproblematisch", "ˈʊnpɾoːbleːmˌɑːtɪʃ"),
+    ("unproblematische", "ˈʊnpɾoːbleːmˌɑːtɪʃə"),
+    ("unproblematischen", "ˈʊnpɾoːbleːmˌɑːtɪʃən"),
+    ("unproblematischer", "ˈʊnpɾoːbleːmˌɑːtɪʃɜ"),
+    ("unproblematisches", "ˈʊnpɾoːbleːmˌɑːtɪʃəs"),
     ("warum", "vaːrˈʊm"),
     ("zufolge", "tsuːfˈɔlɡə"),
 ];
