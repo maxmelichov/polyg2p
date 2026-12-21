@@ -3,7 +3,8 @@
 //! Rules (Wikipedia, "Slovene phonology", and the Wiktionary Slovene pronunciation appendix,
 //! both CC BY-SA, read 2026-11-28):
 //! * `č š ž` = `tʃ ʃ ʒ`, `c` = `ts`, `h` = `x`, `dž` = `dʒ`, `v` is `ʋ` before a vowel and the glide
-//!   `u̯` before a consonant or at the end of a word, `n` is `ŋ` before `k g`;
+//!   `u̯` before a consonant or at the end of a word, `n` is `ŋ` before `k g`; a word-final `l` after a vowel
+//!   is `u̯` too (bil, rekel, misel), except in loans (`final_l_glide`);
 //! * `r` between consonants is syllabic and written `ər`;
 //! * obstruents devoice at the end of a word and assimilate in voicing to the next obstruent;
 //! * stress, vowel length (`ː`, only under stress) and the vowel quality of `e o` (`ɛ e ə`, `ɔ o`) are
@@ -215,6 +216,39 @@ fn vowel_sym(c: &[char], i: usize, stressed: bool, fin: bool) -> String {
     }
 }
 
+/// Loans whose final `l` stays a lateral (the native -l of participles and adjectives is `u̯`).
+const FINAL_L_LOANS: &[&str] = &[
+    "april", "profil", "stil", "mobil", "avtomobil", "krokodil", "fosil", "azil", "tekstil", "civil", "model", "motel",
+    "hostel", "kartel", "pastel", "tunel", "panel", "karamel", "pavel", "karel", "festival", "rival", "kanal", "signal", "kristal",
+    "žal", "val", "šal", "spol", "metal", "portal", "skandal", "admiral", "interval", "karneval", "angel",
+    "kabel", "bokal", "šakal", "vokal", "lokal", "pedal", "gol", "klorofil", "emil", "ciril", "nil", "ahil", "nepal",
+    "senegal", "aristotel",
+];
+
+/// Word-final `l` after a vowel (or a syllabic `r`) is the glide `u̯` in the l-participle (bil, rekel, delal, umrl),
+/// in adjectives (cel, vesel) and in most native nouns (misel, žival, pol); loans keep `l` (hotel and moral are left to
+/// the participles of hoteti and morati, which are far more frequent than the nouns). Suffixes of learned loans (-ial -ual -eal
+/// -ital -ntal -anal -inal -onal -rnal -eral, names in -ail -ael -iel) and polysyllables in -ol (alkohol, simbol) keep `l`;
+/// so does -ul (Istanbul).
+fn final_l_glide(c: &[char]) -> bool {
+    let n = c.len();
+    if n < 2 || !(is_v(c[n - 2]) || syllabic_r(c, n - 2)) || c[n - 2] == 'u' {
+        return false;
+    }
+    let w: String = c.iter().collect();
+    if FINAL_L_LOANS.contains(&w.as_str()) {
+        return false;
+    }
+    const LOAN_SFX: &[&str] = &["ial", "ual", "eal", "ail", "ital", "ntal", "anal", "inal", "onal", "rnal", "eral", "ael", "iel"];
+    if LOAN_SFX.iter().any(|s| w.ends_with(s)) {
+        return false;
+    }
+    if c[n - 2] == 'o' && c.iter().filter(|&&x| is_v(x)).count() > 1 {
+        return false;
+    }
+    true
+}
+
 fn render(c: &[char], clitic: bool) -> String {
     let n = c.len();
     let nuc: Vec<usize> = (0..n).filter(|&i| is_v(c[i]) || syllabic_r(c, i)).collect();
@@ -281,6 +315,7 @@ fn render(c: &[char], clitic: bool) -> String {
             'j' if i > 0 && matches!(c[i - 1], 'l' | 'n') && (nx.is_none() || cons_next) => ("", K::Son, 1),
             'j' => ("j", K::Son, 1),
             'k' => ("k", K::Obs, 1),
+            'l' if nx.is_none() && final_l_glide(c) => ("u̯", K::Son, 1),
             'l' => ("l", K::Son, 1),
             'm' => ("m", K::Son, 1),
             'n' => if matches!(nx, Some('k') | Some('g')) { ("ŋ", K::Son, 1) } else { ("n", K::Son, 1) },
@@ -419,6 +454,16 @@ mod tests {
 
     fn p(t: &str) -> String {
         G2p::new(None).phonemize(t, Lang::Sl)
+    }
+
+    #[test]
+    fn final_l() {
+        for w in ["bil", "rekel", "žival", "moral", "hotel"] {
+            assert!(p(w).ends_with("u̯"), "{w}: {}", p(w));
+        }
+        for w in ["žal", "val", "spol", "metal", "skandal", "interval", "karneval", "angel", "kabel", "gol", "klorofil", "Emil", "Nepal", "Aristotel", "festival", "rival"] {
+            assert!(p(w).ends_with('l'), "{w}: {}", p(w));
+        }
     }
 
     #[test]
