@@ -1,4 +1,4 @@
-//! Years counted in hundreds (da, sv, nl) and acronyms spelled with letter names (da, sl).
+//! Years counted in hundreds (da, sv, nl, af) and acronyms spelled with letter names (da, sl).
 use polyg2p::{G2p, Lang};
 
 fn l(code: &str) -> Lang {
@@ -17,6 +17,9 @@ fn years_from_1100_to_1999_count_the_hundreds() {
         ("sv", "1900", "nitton hundra"),
         ("nl", "1959", "negentien honderd negenenvijftig"),
         ("nl", "1682", "zestien honderd tweeëntachtig"),
+        ("af", "1905", "negentien honderd en vyf"),
+        ("af", "1995", "negentien honderd en vyf en negentig"),
+        ("af", "1900", "negentien honderd"),
     ] {
         assert_eq!(g.phonemize(digits, l(code)), g.phonemize(words, l(code)), "{code} {digits}");
     }
