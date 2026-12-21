@@ -1879,6 +1879,11 @@ impl Russian {
                 sentence.push_str(t);
                 pos += t.chars().count();
             }
+            // The student expects a sentence-final stop: without one, a short line flips its
+            // homographs to the rare reading (уже -> у́же, дома -> дома́, руки -> руки́). Words keep their offsets.
+            if sentence.chars().last().is_some_and(char::is_alphanumeric) {
+                sentence.push('.');
+            }
             let n_words = is_p.iter().filter(|&&p| !p).count();
             if m.has_yo_model() && n_words >= 3 && words.iter().any(|t| self.yo_hom.has(t)) {
                 let lab = m.yo_labels(&sentence, &words, &offsets);
@@ -1949,6 +1954,20 @@ impl Russian {
             // the particle -то (кто-то, что-то, как-то) is an unstressed enclitic
             if tok == "то" && hyphen_before[i] {
                 ipa = "tə".to_string();
+            }
+            // so are -либо, -таки, -ка (кто-либо, всё-таки, скажи-ка); a free-standing либо / таки keeps its
+            // own stress, and so do the doubled либо-либо and на-ка (на is then the host, not a preposition)
+            if hyphen_before[i] {
+                match (tok.as_str(), prv) {
+                    ("либо", Some(p)) if p != "либо" => ipa = "lʲɪbə".to_string(),
+                    ("таки", _) => ipa = "təkʲɪ".to_string(),
+                    ("ка", Some(p)) if p != "на" => ipa = "kə".to_string(),
+                    _ => {}
+                }
+            }
+            // кое- keeps a weak stress on [o] like через, and its e reduces (кое-что [kˈojɪ ʂto])
+            if tok == "кое" && hyphen_before.get(i + 1) == Some(&true) {
+                ipa = "kˈojɪ".to_string();
             }
             if let Some(r) = report.as_deref_mut() {
                 r.push((tok.clone(), tier, ipa.clone()));
