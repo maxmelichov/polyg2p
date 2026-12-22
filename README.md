@@ -339,9 +339,9 @@ Raw text can go straight in:
 | `en.lex` | CMUdict; words it lacks from Moby Pronunciator; hand-written corrections and newer words (`tools/en_fix.tsv`, `tools/en_new.tsv`) | BSD-style, public domain, Apache-2.0 | yes | English needs it |
 | `en.g2p` | trained on `en.lex` | BSD-style, public domain | yes | unknown words are spelled out |
 | `en-large.g2p` | trained on CMUdict | BSD-style | no | `POLYG2P_EN_MODEL=large` uses it |
-| `ru_*.lex` | RUAccent dictionaries | Apache-2.0 | yes | stress falls back to suffix rules |
+| `ru_*.lex` | RUAccent dictionaries | MIT | yes | stress falls back to suffix rules |
 | `da.lex` | NST pronunciation lexicon for Danish (Språkbanken, National Library of Norway), `tools/da_build_lex.py` | CC0 | yes | letter rules (no compound splitting) |
-| `ru-ctx.g2p` | distilled from RUAccent | Apache-2.0 | compiled in | |
+| `ru-ctx.g2p` | distilled from RUAccent | MIT | compiled in | |
 | `en_homograph.g2p` | trained on CC BY, CC0 and public-domain sentences ([sources](docs/en_homograph_licence_notes.txt)) | CC BY attribution in NOTICE | yes | English heteronyms (read, lead, wind, ...) keep their dictionary reading; `POLYG2P_EN_HOMOGRAPH=off` ignores the file |
 | `sv-nst.lex` | NST Pronunciation Lexicon for Swedish (Språkbanken, National Library of Norway), converted by `tools/sv_nst_lex.py`; names, acronyms and abbreviations left out | CC0 1.0 | yes | Swedish words outside the built-in tables go to the rules and the compound splitter |
 | `de-vietor.lex`, `de.l2s` | Viëtor, *Deutsches Aussprachewörterbuch* (1921), and letter-to-sound trees trained on it | CC0 | yes | German uses rules |

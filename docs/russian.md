@@ -83,7 +83,7 @@ and the NEON f32 tiles, so arm64 output matches x86_64 bit for bit (see
 ## Data
 
 The stress dictionaries (`ru_*.lex`) are built from RUAccent's dictionaries,
-Apache-2.0:
+MIT since July 2026:
 
 ```console
 uv run tools/ru_build_lex.py /path/to/Russian-G2P/ru_lexicon data-out

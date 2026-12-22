@@ -143,6 +143,16 @@ data/it_suffix.tsv, data/it_open.tsv (Italian stress / vowel-openness statistics
     from Wiktionary (CC BY-SA). The tables hold only per-ending statistics, not
     pronunciations; see "Data licensing" in README.md before redistributing.
 
+data/ca_open.tsv, data/pt_open.tsv, data/nl_eren.tsv (Catalan and Portuguese open / closed e and o, Dutch -eren)
+    Aggregate counts per word ending, computed from pronunciations extracted from the English Wiktionary (CC BY-SA 4.0 / GFDL):
+    Central Catalan (tools/ca_open.py), and WikiPron's Brazilian Portuguese and Dutch lists (tools/pt_open.py, weighted with
+    word frequencies of wordfreq; tools/nl_eren.py). The tables hold no transcriptions, as data/it_suffix.tsv.
+
+data/rules/*.rules, the [units] sections marked "Unicode CLDR", and the Armenian, Georgian and Indic unit symbols of src/units
+    Unit names and symbols from the Unicode Common Locale Data Repository (https://github.com/unicode-org/cldr, common/main;
+    Unicode License v3, https://www.unicode.org/license.txt, copyright Unicode, Inc.), written by tools/cldr_units.py. The
+    thousands signs of the rule files (tools/number_separators.py) follow the number symbols of the same files.
+
 data/ipa/symbols.tsv, data/ipa/lookalikes.tsv, data/ipa/segments.tsv (IPA inventory, see docs/ipa.md)
     Written by the polyg2p authors from the published IPA, extIPA and VoQS charts; the enumerated segments are generated
     by src/bin/ipa.rs. The character names and the letters behind the superscripts come from the Unicode Character
@@ -188,6 +198,39 @@ data/uk_hrinchenko.tsv (Ukrainian stress of 6,459 forms)
     100 років тому." Only headwords, accents, grammatical labels and printed endings were read (tools/uk_hrinchenko.py), and
     the forms were chosen by their occurrence in Tatoeba (CC BY 2.0 FR) and Common Voice (CC0) sentences.
 data/uk_stress_hand.tsv: written by hand for this project.
+
+data/uk_homograph_fix.tsv (stressed vowel of 32 Ukrainian word forms)
+    Word-level data: the stress positions follow the stressed forms in the kaikki.org extract of en.wiktionary (CC BY-SA 4.0 /
+    GFDL), chosen by the polyg2p authors. Individual stress positions are facts about words; no Wiktionary text is included.
+
+ru_accents.lex, ru_yo.lex, ru_yo_homographs.lex, ru_homographs.lex, ru_homograph_ctx.lex, ru_suffix.lex, ru_train.lex
+(Russian stress and ё dictionaries, in the wheel)
+    Built by tools/ru_build_lex.py from the dictionaries of RUAccent (https://github.com/Den4ikAI/ruaccent), as published in
+    https://huggingface.co/ruaccent/accentuator, revision b78ae5ea1e62 of 2026-07-17, "license: mit". ru_suffix.lex holds
+    statistics of word endings computed from them; ru_homograph_ctx.lex and ru_train.lex are empty tables.
+    Copyright 2026 Denis Petrov
+    Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+    documentation files (the “Software”), to deal in the Software without restriction, including without limitation
+    the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and
+    to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+    The above copyright notice and this permission notice shall be included in all copies or substantial portions of
+    the Software.
+    THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO
+    THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF
+    CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+    DEALINGS IN THE SOFTWARE.
+
+data/ru-ctx.g2p (Russian context model for stress homographs and ё, compiled into the library)
+    Trained by the polyg2p authors on readings that RUAccent's two context models (turbo3.1 and the ё tagger; same licence
+    and notice as above) gave to sentences of Tatoeba (https://tatoeba.org, CC BY 2.0 FR) and to news, web and Wikipedia
+    sentences of the Leipzig Corpora Collection. See docs/russian.md. RUAccent's models and the sentences are not included.
+
+data/ru_hom_single.tsv, data/ru_stress_exceptions.tsv (stressed vowel of 1,686 and 13 Russian word forms)
+    Forms of RUAccent's homograph table and frequent past-tense forms for which OpenRussian (https://en.openrussian.org,
+    CC BY-SA) and the kaikki.org extract of en.wiktionary (CC BY-SA 4.0 / GFDL) both give the same single stress
+    (tools/ru_single_stress.py). Word-level data: each row is a word, the position of its stressed vowel and the names of the
+    two sources; no text or transcription of either is included. Individual stress positions are facts about words.
 
 it.lex also from tools/it_kaikki.py: stress-marked IPA of single-word headwords in the kaikki.org extract of en.wiktionary
     (CC BY-SA 4.0 / GFDL), merged over the WikiPron entries; optional pack, not in the wheel.
