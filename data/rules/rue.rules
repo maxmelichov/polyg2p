@@ -1,0 +1,180 @@
+// Carpathian Rusyn, the literary language of the Prešov region (Slovakia); the Lemko and Subcarpathian spellings (і after
+// soft consonants, ў ӱ ӯ о̄) are read too.
+// Sources: Wikipedia "Rusyn language" (inventory after Pugh 2009, alphabet table); numerals with their stress from
+// Wiktionary's list of numerals (facts).
+// и [ɪ], ы [ɤ], і [i]; ї є ё ю я and ь soften д т з с ц н л р and are [j] + vowel elsewhere; г [h], ґ [ɡ];
+// в is [w] in the coda; final devoicing (г to [x]).
+// What the spelling does not show: the stress. It is free and mobile in the east and on the penult in the Lemko region;
+// the file reads an acute accent when the text has one and writes the penult otherwise.
+name = Rusyn
+alias = rue-sk rue-ua rue-pl
+script = Cyrl
+gold = rue_cyrl_narrow
+status = indicative
+decimal = кома
+minus = мінус
+range = до
+times = раз
+
+[classes]
+SL = д т з с ц н л р
+S = dʲ tʲ zʲ sʲ t͡sʲ nʲ lʲ rʲ
+D = b d dʲ ɡ z zʲ ʒ d͡z d͡zʲ d͡ʒ
+T = p t tʲ k s sʲ ʃ t͡s t͡sʲ t͡ʃ
+CP = {D} {T} f x h v m n nʲ l lʲ r rʲ
+VP = a ɛ i ɪ ɤ y ɔ u
+
+[pre]
+’ > '
+ʼ > '
+ѣ > ї
+э > е
+ӯ > ӱ
+о̄ > о
+ӯ > ӱ
+у̂ > ӱ
+
+[map]
+а > a
+а́ > ˈa
+б > b
+в > v
+г > h
+ґ > ɡ
+д > d
+дж > d͡ʒ
+дз > d͡z
+дзь > d͡zʲ
+е > ɛ
+е́ > ˈɛ
+є > jɛ
+є́ > jˈɛ
+ё > jɔ
+ё́ > jˈɔ
+ж > ʒ
+з > z
+и > ɪ
+и́ > ˈɪ
+і > i
+і́ > ˈi
+ї > ji
+ї́ > jˈi
+й > j
+к > k
+л > l
+м > m
+н > n
+о > ɔ
+о́ > ˈɔ
+п > p
+р > r
+с > s
+т > t
+у > u
+у́ > ˈu
+ӱ > y
+ӱ́ > ˈy
+ф > f
+х > x
+ц > t͡s
+ч > t͡ʃ
+ш > ʃ
+щ > ʃt͡ʃ
+ы > ɤ
+ы́ > ˈɤ
+ю > ju
+ю́ > jˈu
+я > ja
+я́ > jˈa
+ь > 0
+ъ > 0
+' > 0
+{SL}ь > {S}
+{SL}я > {S}a
+{SL}я́ > {S}ˈa
+{SL}є > {S}ɛ
+{SL}є́ > {S}ˈɛ
+{SL}ю > {S}u
+{SL}ю́ > {S}ˈu
+{SL}ї > {S}i
+{SL}ї́ > {S}ˈi
+{SL}ё > {S}ɔ
+{SL}ё́ > {S}ˈɔ
+{SL}ьо > {S}ɔ
+
+[post]
+v > w / {VP}_{CP} | {VP}_#
+h > x / _#
+{D} > {T} / {*}_#
+{D} << {T} / _(p|t|tʲ|k|f|s|sʲ|ʃ|t͡s|t͡sʲ|t͡ʃ|x)
+{T} << {D} / _(b|d|dʲ|ɡ|z|zʲ|ʒ|d͡z|d͡zʲ|d͡ʒ)
+t > tʲ / _(tʲ|t͡sʲ)
+n > ŋ / _(k|ɡ)
+
+[stress]
+penult
+
+[clitics]
+і а у в з із зо со на до по од за при о ся ём мі му го ю бы же не
+
+[num]
+%main
+0: ну́ла
+1: єде́н
+2: два
+3: три
+4: шты́ри
+5: пять
+6: шість
+7: сїм
+8: ву́сям
+9: де́вять
+10: де́сять
+11: єдена́дцять
+12: двана́дцять
+13: трина́дцять
+14: штырина́дцять
+15: пятна́дцять
+16: шістна́дцять
+17: сїмна́дцять
+18: вусямна́дцять
+19: девятна́дцять
+20: два́дцять[ >>]
+30: три́дцять[ >>]
+40: со́рок[ >>]
+50: пятьдеся́ть[ >>]
+60: шістьдеся́ть[ >>]
+70: сїмдеся́ть[ >>]
+80: вусямдеся́ть[ >>]
+90: девятьдеся́ть[ >>]
+100: сто[ >>]
+200: двасто[ >>]
+300: тристо[ >>]
+400: штыристо[ >>]
+500: пятьсто[ >>]
+600: шістьсто[ >>]
+700: сїмсто[ >>]
+800: вусямсто[ >>]
+900: девятьсто[ >>]
+1000: ти́сяч[ >>]
+2000: << ти́сячі[ >>]
+5000: << ти́сяч[ >>]
+1000000: міліо́н[ >>]
+2000000: << міліо́ны[ >>]
+5000000: << міліо́нів[ >>]
+1000000000: мілія́рд[ >>]
+2000000000: << мілія́рды[ >>]
+
+[symbols]
+% = проце́нтів
+& = і
++ = плюс
+€ = е́вро
+$ = до́ларів
+° = сту́пнїв
+
+[units]
+км = кіломе́тер, кіломе́трів
+м = ме́тер, ме́трів
+см = сантіме́тер, сантіме́трів
+кг = кілогра́м, кілогра́мів
