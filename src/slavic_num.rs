@@ -1174,6 +1174,23 @@ impl Pass<'_> {
                 let h = ordinal(lang, n, self.hour(i, n)?)?;
                 return Some((if m.raw == "00" { h } else { format!("{h} {}", m.raw) }, m.e));
             }
+            // o 17:30, od 8:00 do 16:00: the hour is an ordinal in the case of the preposition. With a period it may be
+            // an amount (o 10.50 zł), so only before the end of a phrase or a time word.
+            let next = self.word(i + 3);
+            let time = matches!(next, "" | "rano" | "wieczorem" | "po" | "w" | "we" | "na" | "i" | "do" | "czasu");
+            let form = match self.prev(i, 1) {
+                "o" | "po" => Form::Lf,
+                "od" | "do" | "około" | "koło" => Form::Gf,
+                "przed" | "między" => Form::If,
+                "na" | "za" => Form::Af,
+                _ => return None,
+            };
+            if m.e - m.a == 2 && matches!(m.k, K::Num(0..60)) && (1..=24).contains(&n) && !self.c.get(m.e).is_some_and(|x| x.is_alphanumeric() || matches!(x, ':' | '%'))
+                && next != "procent" && (after == Some(':') || time && n >= 6)
+            {
+                let h = ordinal(lang, n, form)?;
+                return Some((if m.raw == "00" { h } else { format!("{h} {}", m.raw) }, m.e));
+            }
         }
         if after.is_some_and(|x| x.is_alphanumeric() || matches!(x, '/' | ':' | '°' | '²' | '³' | '_')) || (matches!(after, Some('.' | ',')) && digit(tok.e + 1)) {
             return None;
@@ -1975,6 +1992,10 @@ mod tests {
             ("o godzinie 17", "o godzinie siedemnastej"),
             ("do 10 cm", "do dziesięciu centymetrów"),
             ("o godzina 8.30", "o godzinie ósmej 30"),
+            ("o 17:30", "o siedemnastej 30"),
+            ("od 8:00 do 16.30.", "od ósmej do szesnastej 30."),
+            ("przed 9:15 rano", "przed dziewiątą 15 rano"),
+            ("wygrali 21:19", "wygrali 21:19"),
             ("2 tys. osób", "2 tysiące osób"),
             ("5 mln zł", "5 milionów złotych"),
             ("2 rzeczy", "dwie rzeczy"),

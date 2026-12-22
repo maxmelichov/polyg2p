@@ -353,3 +353,36 @@ fn amounts_with_a_scale_word() {
         assert_eq!(p(l, t), p(l, said), "{l} {t}");
     }
 }
+
+#[test]
+fn titles_and_contractions() {
+    for (l, t, said) in [
+        ("hi", "डॉ. शर्मा आए।", "डॉक्टर शर्मा आए।"),
+        ("hi", "डॉ शर्मा", "डॉक्टर शर्मा"),
+        ("mr", "डॉ. शर्मा", "डॉक्टर शर्मा"),
+        ("ne", "डा. शर्मा", "डाक्टर शर्मा"),
+        ("bn", "ডা. রহমান", "ডাক্তার রহমান"),
+        ("bn", "ডঃ রহমান", "ডক্টর রহমান"),
+        ("gu", "ડૉ. પટેલ", "ડૉક્ટર પટેલ"),
+        ("pa", "ਡਾ. ਸਿੰਘ", "ਡਾਕਟਰ ਸਿੰਘ"),
+        ("te", "డా. రావు", "డాక్టర్ రావు"),
+        ("kn", "ಡಾ. ರಾವ್", "ಡಾಕ್ಟರ್ ರಾವ್"),
+        ("ml", "ഡോ. നായർ", "ഡോക്ടർ നായർ"),
+        ("ru", "Д-р Иванов и г-жа Петрова", "Доктор Иванов и госпожа Петрова"),
+        ("ru", "кто-то из-за угла", "кто-то из-за угла"),
+        ("uk", "д-р Іванов", "доктор Іванов"),
+        ("cy", "Dr Jones a Dr. Evans", "doctor Jones a doctor Evans"),
+        ("ga", "Dr Mac Gabhann", "dochtúir Mac Gabhann"),
+        ("gl", "Dr. Castro", "doutor Castro"),
+        ("ca", "Dr. Puig", "doctor Puig"),
+        ("cs", "Dr. Novák", "doktor Novák"),
+        ("sv", "Dr. Berg", "doktor Berg"),
+        ("en", "on Main St., near the park", "on Main St, near the park"),
+        ("it", "libri, penne, ecc.?", "libri, penne, eccetera?"),
+        ("de", "Hans usw., und Eva", "Hans und so weiter, und Eva"),
+        ("pl", "o 17:30", "o siedemnastej trzydzieści"),
+        ("pl", "od 8:00 do 16:00", "od ósmej do szesnastej"),
+    ] {
+        assert_eq!(p(l, t), p(l, said), "{l} {t}");
+    }
+}

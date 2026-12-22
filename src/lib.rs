@@ -1560,6 +1560,13 @@ impl G2p {
                     }
                     skip = k + 1;
                 }
+                // Dr Jones, without the period
+                Tok::Word(w) if w == "Dr" && toks.get(ti + 1) == Some(&Tok::Sep) && matches!(toks.get(ti + 2), Some(Tok::Word(x)) if x.starts_with(char::is_uppercase))
+                    && abbrev_key(lang, "dr").is_some() => {
+                    for part in abbrev_key(lang, "dr").unwrap_or(w).split(' ') {
+                        self.push_word(&mut outs, part, lang);
+                    }
+                }
                 Tok::Word(w) => self.push_word(&mut outs, w, lang),
                 // pt R$ 12,50 / R$12,50: reais, then centavos (the R is the sign's, not a letter)
                 Tok::Sym('$') if lang == Lang::Pt && ti > 0 && matches!(&toks[ti - 1], Tok::Word(w) if w == "R")
@@ -1742,6 +1749,8 @@ impl G2p {
                     };
                     self.push_word(&mut outs, dot, lang);
                 }
+                // etc., St.; ecc.?: the period belongs to the abbreviation, the next mark is the pause
+                Tok::Punct('.') if ti > 0 && matches!(toks[ti - 1], Tok::Word(_)) && matches!(toks.get(ti + 1), Some(Tok::Punct(',' | ';' | ':' | '?' | '!'))) => {}
                 Tok::Punct(p) => {
                     if let Some(o) = outs.last_mut() {
                         if !o.punct.is_empty() && *p == '.' && o.punct.ends_with('.') {

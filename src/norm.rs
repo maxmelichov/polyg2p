@@ -6,6 +6,28 @@ use crate::Lang;
 /// Abbreviations read in full when written with a period (`Dr.`, `z.B.`).
 /// Keys are lower case; a two-part key holds its inner period (`z.b`).
 pub fn abbrev(lang: Lang, key: &str) -> Option<&'static str> {
+    // the title of a doctor in languages with no entry of their own below
+    let doctor = match (lang, key) {
+        (Lang::Ca | Lang::La, "dr") => "doctor",
+        (Lang::Cs | Lang::Sk | Lang::Sl | Lang::Et | Lang::Sq | Lang::Az, "dr") => "doktor",
+        (Lang::Af, "dr") => "dokter",
+        (Lang::Lb, "dr") => "Dokter",
+        (Lang::Lv, "dr") => "doktors",
+        (Lang::Sw, "dr") => "daktari",
+        (Lang::Hi | Lang::Mr, "डॉ") => "डॉक्टर",
+        (Lang::Ne, "डा" | "डॉ") => "डाक्टर",
+        (Lang::Bn, "ডা") => "ডাক্তার",
+        (Lang::Bn, "ড") => "ডক্টর",
+        (Lang::Gu, "ડૉ" | "ડો") => "ડૉક્ટર",
+        (Lang::Pa, "ਡਾ") => "ਡਾਕਟਰ",
+        (Lang::Te, "డా") => "డాక్టర్",
+        (Lang::Kn, "ಡಾ") => "ಡಾಕ್ಟರ್",
+        (Lang::Ml, "ഡോ") => "ഡോക്ടർ",
+        _ => "",
+    };
+    if !doctor.is_empty() {
+        return Some(doctor);
+    }
     let table: &[(&str, &str)] = match lang {
         Lang::De => &[
             ("dr", "Doktor"), ("prof", "Professor"), ("hr", "Herr"), ("hrn", "Herrn"), ("fr", "Frau"), ("frl", "Fräulein"),
@@ -235,7 +257,7 @@ pub fn is_title(lang: Lang, key: &str) -> bool {
         Lang::Bg | Lang::Mk => matches!(key, "ул" | "бул" | "гр" | "проф" | "доц" | "акад" | "инж" | "св"),
         Lang::Hr | Lang::Sr | Lang::Bs => matches!(crate::dates::latin(key).as_str(), "dr" | "prof" | "mr" | "gosp" | "sv" | "ul" | "ing" | "inž"),
         Lang::Lt => matches!(key, "dr" | "prof" | "doc" | "šv" | "kun"),
-        _ => false,
+        _ => key == "dr",
     }
 }
 
@@ -2196,6 +2218,18 @@ fn bare_abbrev(lang: Lang, tok: &str) -> Option<&'static str> {
         Lang::Cs | Lang::Sk => &[("cca", "cirka")],
         Lang::Ro => &[("cca", "circa")],
         Lang::Hu => &[("mrd", "milliárd")],
+        // the first and last letters with a hyphen (GOST R 7.0.12), whole tokens only
+        Lang::Ru => &[
+            ("д-р", "доктор"), ("д-ра", "доктора"), ("д-ру", "доктору"), ("г-н", "господин"), ("г-на", "господина"), ("г-ну", "господину"),
+            ("г-жа", "госпожа"), ("г-жи", "госпожи"), ("г-же", "госпоже"), ("г-жу", "госпожу"), ("г-да", "господа"), ("р-н", "район"), ("р-на", "района"),
+            ("р-не", "районе"), ("б-р", "бульвар"), ("пр-т", "проспект"), ("ин-т", "институт"), ("ун-т", "университет"), ("з-д", "завод"),
+            ("кол-во", "количество"), ("изд-во", "издательство"), ("об-во", "общество"),
+        ],
+        Lang::Uk => &[("д-р", "доктор"), ("р-н", "район"), ("б-р", "бульвар"), ("пр-т", "проспект"), ("ін-т", "інститут"), ("ун-т", "університет")],
+        Lang::Be => &[("д-р", "доктар"), ("р-н", "раён"), ("ін-т", "інстытут"), ("ун-т", "універсітэт")],
+        // written with a period (`abbrev`), without one, and in Bengali with a visarga
+        Lang::Hi | Lang::Mr => &[("डॉ", "डॉक्टर")],
+        Lang::Bn => &[("ডঃ", "ডক্টর"), ("ডাঃ", "ডাক্তার")],
         Lang::Et => &[
             ("nt", "näiteks"), ("jne", "ja nii edasi"), ("sh", "sealhulgas"), ("nn", "niinimetatud"), ("vt", "vaata"),
             ("vrd", "võrdle"), ("eKr", "enne Kristust"), ("pKr", "pärast Kristust"),
@@ -2216,7 +2250,9 @@ fn bare_abbrev(lang: Lang, tok: &str) -> Option<&'static str> {
 }
 
 fn bare_pass(text: &str, lang: Lang) -> Option<String> {
-    if !matches!(lang, Lang::Da | Lang::Sv | Lang::Cs | Lang::Sk | Lang::Ro | Lang::Hu | Lang::Et | Lang::Vi) {
+    let hyphens = matches!(lang, Lang::Ru | Lang::Uk | Lang::Be);
+    let indic = matches!(lang, Lang::Hi | Lang::Mr | Lang::Bn);
+    if !hyphens && !indic && !matches!(lang, Lang::Da | Lang::Sv | Lang::Cs | Lang::Sk | Lang::Ro | Lang::Hu | Lang::Et | Lang::Vi) || hyphens && !text.contains('-') {
         return None;
     }
     let joins = |c: char| c.is_alphanumeric() || matches!(c, '-' | '\'' | '’');
@@ -2228,10 +2264,13 @@ fn bare_pass(text: &str, lang: Lang) -> Option<String> {
         let c = chars[i];
         if c.is_alphabetic() && (i == 0 || !(joins(chars[i - 1]) || chars[i - 1] == '.')) {
             let mut e = i;
-            while e < n && chars[e].is_alphabetic() {
+            while e < n && (chars[e].is_alphabetic() || hyphens && chars[e] == '-' && chars.get(e + 1).is_some_and(|c| c.is_alphabetic())) {
                 e += 1;
             }
-            let w: String = chars[i..e].iter().collect();
+            let mut w: String = chars[i..e].iter().collect();
+            if hyphens {
+                w = w.to_lowercase();
+            }
             // a title with its period, before a space and a word
             if chars.get(e) == Some(&'.') && chars.get(e + 1) == Some(&' ') && chars.get(e + 2).is_some_and(|c| c.is_alphabetic()) {
                 if let Some(v) = bare_abbrev(lang, &format!("{w}.")) {
@@ -2244,7 +2283,8 @@ fn bare_pass(text: &str, lang: Lang) -> Option<String> {
             // a whole token: nothing joined to it, and a period after it does not lead into more letters (TP.HCM)
             let free = match chars.get(e) {
                 None => true,
-                Some('.') => !chars.get(e + 1).is_some_and(|c| c.is_alphanumeric()),
+                // (the abbreviation tables take the Indic titles with their period)
+                Some('.') => !indic && !chars.get(e + 1).is_some_and(|c| c.is_alphanumeric()),
                 Some(c) => !joins(*c),
             };
             if let Some(v) = bare_abbrev(lang, &w).filter(|_| free) {
