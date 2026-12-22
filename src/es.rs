@@ -75,7 +75,7 @@ const LOAN: &[(&str, &str)] = &[
     ("twitter", "twˈiteɾ"), ("instagram", "ˈinstaɣɾam"), ("netflix", "nˈetfliks"), ("spotify", "espˈotifaɪ"), ("paypal", "pˈeɪpal"),
     ("iphone", "ˈaɪfon"), ("ipad", "ˈaɪpad"), ("skype", "skˈaɪp"), ("zoom", "sˈum"), ("tablet", "tˈaβlet"), ("tablets", "tˈaβlets"),
     ("online", "onlˈaɪn"), ("offline", "oflˈaɪn"), ("laptop", "lˈaptop"), ("laptops", "lˈaptops"), ("podcast", "pˈodkast"), ("podcasts", "pˈodkasts"),
-    ("streaming", "estɾˈimiŋ"), ("hashtag", "xˈastaɡ"), ("spa", "espˈa"), ("ballet", "balˈet"), ("suite", "swˈit"), ("express", "ekspɾˈes"),
+    ("streaming", "estɾˈimiŋ"), ("hashtag", "xˈastaɡ"), ("spa", "espˈa"), ("ballet", "balˈe"), ("suite", "swˈit"), ("express", "ekspɾˈes"),
     ("football", "fˈutbol"), ("basketball", "bˈasketbol"), ("rugby", "rˈuɣβi"), ("surf", "sˈuɾf"), ("jeans", "ʝˈins"), ("baby", "bˈeɪβi"),
     ("hollywood", "xˈoliwud"), ("washington", "wˈaʃinton"), ("shakespeare", "ʃˈekspiɾ"), ("mozart", "mˈotsaɾt"), ("rousseau", "rusˈo"),
     ("hamlet", "xˈamlet"), ("macbeth", "makβˈet"), ("beethoven", "betˈoβen"), ("brian", "bɾˈaʝan"), ("mary", "mˈeɾi"), ("william", "wˈiljam"),
@@ -93,9 +93,10 @@ fn accent_missing(w: &str) -> Option<String> {
     if w.len() < 3 || w.chars().any(accented) {
         return None;
     }
-    // -cion -sion -xion -gion -nion: always stressed on the ending; so are the vosotros forms -ais -eis
+    // -cion -sion -xion -gion -nion: always stressed on the ending. Not -ais -eis: fuisteis, erais, jugabais are spelled
+    // right without an accent; the present-tense forms (sabeis, estais) are in the list
     if w.len() >= 5 {
-        for (e, a) in [("cion", "ción"), ("sion", "sión"), ("xion", "xión"), ("gion", "gión"), ("nion", "nión"), ("ais", "áis"), ("eis", "éis")] {
+        for (e, a) in [("cion", "ción"), ("sion", "sión"), ("xion", "xión"), ("gion", "gión"), ("nion", "nión")] {
             if let Some(stem) = w.strip_suffix(e) {
                 return Some(format!("{stem}{a}"));
             }
@@ -468,6 +469,12 @@ fn nucleus(c: char) -> Seg {
 /// Sentence pass: soften word-initial b/d/g after a vowel or continuant in the
 /// previous word, and assimilate a word-final n before a velar.
 pub fn join(words: &mut [Out]) {
+    // `rio` is the river without its accent (el rio) but the verb after a clitic pronoun (se rio)
+    for k in 1..words.len() {
+        if words[k].src == "rio" && matches!(words[k - 1].src.as_str(), "me" | "te" | "se" | "nos" | "os" | "le" | "les") {
+            words[k].ph = word("rió");
+        }
+    }
     for k in 1..words.len() {
         let (a, b) = words.split_at_mut(k);
         let prev = &mut a[k - 1];
@@ -548,18 +555,20 @@ mod tests {
     #[test]
     fn missing_accents() {
         for (bare, full) in [
-            ("habia", "había"), ("tambien", "también"), ("despues", "después"), ("cancion", "canción"), ("sabeis", "sabéis"),
+            ("habia", "había"), ("tambien", "también"), ("despues", "después"), ("cancion", "canción"), ("sabeis", "sabéis"), ("estais", "estáis"), ("sereis", "seréis"),
             ("dia", "día"), ("musica", "música"), ("respondio", "respondió"), ("arboles", "árboles"),
         ] {
             assert_eq!(word(bare), word(full), "{bare}");
         }
-        for (w, p) in [("cambio", "kˈambjo"), ("sabia", "sˈaβja"), ("estudian", "estˈuðjan"), ("seis", "sˈeɪs"), ("papa", "pˈapa"), ("hablo", "ˈaβlo")] {
+        for (w, p) in [("cambio", "kˈambjo"), ("sabia", "sˈaβja"), ("estudian", "estˈuðjan"), ("seis", "sˈeɪs"), ("papa", "pˈapa"), ("hablo", "ˈaβlo"),
+            ("fuisteis", "fwˈisteɪs"), ("erais", "ˈeɾaɪs"), ("jugabais", "xuɣˈaβaɪs"), ("tuvierais", "tuβjˈeɾaɪs"), ("hablaseis", "aβlˈaseɪs"),
+            ("estabais", "estˈaβaɪs"), ("osea", "osˈea"), ("sabanas", "saβˈanas"), ("frio", "fɾˈio")] {
             assert_eq!(word(w), p, "{w}");
         }
     }
     #[test]
     fn loans_and_abbreviations() {
-        for (w, p) in [("Google", "ɡˈuɣel"), ("mail", "mˈeɪl"), ("tv", "tˌeˈuβe"), ("vd", "ustˈed"), ("Mr", "mˈisteɾ"), ("ballet", "balˈet")] {
+        for (w, p) in [("Google", "ɡˈuɣel"), ("mail", "mˈeɪl"), ("tv", "tˌeˈuβe"), ("vd", "ustˈed"), ("Mr", "mˈisteɾ"), ("ballet", "balˈe")] {
             assert_eq!(word(w), p, "{w}");
         }
     }

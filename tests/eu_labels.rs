@@ -188,3 +188,15 @@ fn fr_liaison_forms() {
     assert!(p("fr", "la vie est belle").contains("vˈi"));
     assert_eq!(p("fr", "le ver"), "lə vˈɛʁ");
 }
+    assert!(p("fr", "un film classé ixe").ends_with("ˈiks"), "{}", p("fr", "un film classé ixe"));
+    assert!(p("fr", "au ixe siècle").contains("nœvjˈɛm"));
+    assert_eq!(p("fr", "Séville"), "sevˈij");
+    assert_eq!(p("fr", "Belleville"), "bɛlvˈil");
+}
+
+/// Spanish: `Mr.` is a title (no pause), `rio` without its accent is the river except after a clitic pronoun.
+#[test]
+fn es_mr_and_rio() {
+    assert_eq!(p("es", "Mr. Smith"), "mˈisteɾ smˈit");
+    assert!(p("es", "El rio es largo.").contains("rˈio"));
+    assert!(p("es", "Juan se rio mucho.").contains("riˈo"));

@@ -25,7 +25,7 @@ pub fn abbrev(lang: Lang, key: &str) -> Option<&'static str> {
         ],
         Lang::Es => &[
             ("sr", "señor"), ("sra", "señora"), ("srta", "señorita"), ("sres", "señores"), ("dr", "doctor"),
-            ("dra", "doctora"), ("ud", "usted"), ("uds", "ustedes"), ("vd", "usted"), ("vds", "ustedes"),
+            ("dra", "doctora"), ("mr", "míster"), ("mrs", "mises"), ("ud", "usted"), ("uds", "ustedes"), ("vd", "usted"), ("vds", "ustedes"),
             ("d", "don"), ("dña", "doña"), ("prof", "profesor"), ("profa", "profesora"), ("lic", "licenciado"),
             ("ing", "ingeniero"), ("av", "avenida"), ("avda", "avenida"), ("pág", "página"), ("págs", "páginas"),
             ("pag", "página"), ("núm", "número"), ("num", "número"), ("tel", "teléfono"), ("etc", "etcétera"),
@@ -142,7 +142,7 @@ pub fn sentence_final(key: &str) -> bool {
 /// Titles and other abbreviations normally followed by a capitalized name.
 pub fn is_title(lang: Lang, key: &str) -> bool {
     match lang {
-        Lang::Es => matches!(key, "sr" | "sra" | "srta" | "sres" | "dr" | "dra" | "d" | "dña" | "prof" | "profa" | "lic" | "ing" | "av" | "avda" | "sta" | "sto" | "gral" | "cía"),
+        Lang::Es => matches!(key, "mr" | "mrs" | "sr" | "sra" | "srta" | "sres" | "dr" | "dra" | "d" | "dña" | "prof" | "profa" | "lic" | "ing" | "av" | "avda" | "sta" | "sto" | "gral" | "cía"),
         Lang::It => matches!(key, "dott" | "dr" | "dott.ssa" | "dr.ssa" | "sig" | "sigg" | "sig.ra" | "sig.na" | "prof" | "prof.ssa" | "ing" | "avv" | "arch" | "geom" | "rag" | "on" | "s" | "sant"),
         Lang::Pt => matches!(key, "sr" | "sra" | "srta" | "dr" | "dra" | "prof" | "profa" | "av"),
         Lang::Fr => matches!(key, "m" | "mm" | "mme" | "mmes" | "mlle" | "dr" | "pr" | "av" | "bd" | "bvd" | "st" | "ste"),
