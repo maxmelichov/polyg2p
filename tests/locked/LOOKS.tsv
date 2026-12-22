@@ -41,3 +41,5 @@
 2026-12-22	lzz_geor_broad words sha256%5==0	803101c04264500f391d3de6aa1491c26c7f6f4820d1d5ebdca03e316cc3c000	-	-	rule file lzz: polyg2p broad acc 72.4% PER 5.6%; polyg2p lang acc 94.8% PER 1.2% (n 58)
 2026-12-22	bbl_geor_broad words sha256%5==0	9c918918d7c9b2ae076951d753ba75665b4b61bff6d09e91a7d2af867816c107	-	-	rule file bbl: polyg2p broad acc 75.0% PER 7.3%; polyg2p lang acc 92.4% PER 2.2% (n 92)
 2026-12-22	uby_cyrl_narrow words sha256%5==0	f289cb6056c639e9cc26a10e353b8e7cece776cb67b4456cc4c4a83251efd49a	-	-	rule file uby: polyg2p broad acc 73.5% PER 6.2%; polyg2p lang acc 91.8% PER 2.5% (n 257)
+2026-12-22	wikt_sva words sha256%5==0	706063d26ba4fe8dda3bf872c246a27f0c0edf4c30ce05db564cab9899bcde90	-	-	rule file sva: polyg2p broad acc 25.0% PER 40.9%; polyg2p lang acc 62.5% PER 13.6% (n 8)
+2026-12-22	wikt_ddo words sha256%5==0	f29a03e90db5e87ee038cd7a813a1be0bfe36b54aae62c6cdd9b4cdf8103b7cb	-	-	rule file ddo: polyg2p broad acc 66.7% PER 8.3%; polyg2p lang acc 66.7% PER 8.3% (n 3)

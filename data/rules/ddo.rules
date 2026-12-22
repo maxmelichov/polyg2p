@@ -1,0 +1,134 @@
+// Tsez (Dido), Kidero dialect, in the Cyrillic spelling proposed by M. Alekseev (1993); the language has little written use.
+// Sources: Wikipedia "Tsez language" (inventory, letter values) and Russian "Цезский язык", letter chart of Omniglot; numbers:
+// languagesandnumbers.com (rules with 333 and 3345 as examples).
+// The spelling is phonemic. A palochka after a vowel marks the pharyngealised syllable; it is written on the vowel (къаӏно qʼaˤno).
+// The automatic glottal stop before an initial vowel is not written.
+// Stress is not shown and not described in the sources; it is put on the last syllable but one, the default of the sister language Hunzib
+// (H. van der Hulst, Word accent systems in the languages of Europe). The Wiktionary entries, all of two syllables, agree.
+name = Tsez
+alias = dido ddo-ru
+script = Cyrl
+status = indicative
+gold = wikt_ddo
+minus = минус
+decimal = запятая
+typed = 1:ӏ |:ӏ
+
+[classes]
+CW = ɡ ʁ h d ʒ z k kʼ qʼ t͡ɬʼ t͡ɬ ɬ r s t tʼ χ q͡χ ħ t͡s t͡sʼ t͡sʼː t͡ʃ t͡ʃʼ t͡ʃʼː ʃ
+CU = ɡʷ ʁʷ hʷ dʷ ʒʷ zʷ kʷ kʷʼ qʷʼ t͡ɬʷʼ t͡ɬʷ ɬʷ rʷ sʷ tʷ tʷʼ χʷ q͡χʷ ħʷ t͡sʷ t͡sʷʼ t͡sʷʼː t͡ʃʷ t͡ʃʷʼ t͡ʃʷʼː ʃʷ
+VO = a e i o u æ aː aˤ eˤ iˤ oˤ uˤ
+// Latin lookalikes met inside Cyrillic words
+HL = a e o p c x y k m t h á é ó ý
+HC = а е о р с х у к м т н а е о у
+
+[pre]
+[iіlı|1ǀӀ] > ӏ
+{HL} > {HC}
+́ > 0
+
+[map]
+а > a
+б > b
+в > w
+г > ɡ
+д > d
+е > e
+ё > jo
+ж > ʒ
+з > z
+и > i
+й > j
+к > k
+л > l
+м > m
+н > n
+о > o
+п > p
+р > r
+с > s
+т > t
+у > u
+ф > f
+х > χ
+ц > t͡s
+ч > t͡ʃ
+ш > ʃ
+щ > ʃː
+ы > i
+э > e
+ю > ju
+я > ja
+гъ > ʁ
+гь > h
+гӏ > ʕ
+къ > qʼ
+кь > t͡ɬʼ
+кӏ > kʼ
+лъ > ɬ
+лӏ > t͡ɬ
+пӏ > pʼ
+тӏ > tʼ
+хъ > q͡χ
+хӏ > ħ
+цӏ > t͡sʼ
+цӏцӏ > t͡sʼː
+чӏ > t͡ʃʼ
+чӏчӏ > t͡ʃʼː
+ъ > 0
+ь > 0
+ӏ > 0
+аь > æ
+а̄ > aː
+ā > aː
+// the palochka after a vowel: the syllable is pharyngealised
+аӏ > aˤ
+еӏ > eˤ
+эӏ > eˤ
+иӏ > iˤ
+оӏ > oˤ
+уӏ > uˤ
+
+[post]
+// labialised consonants
+{CW}w > {CU} / _{VO}
+
+[stress]
+-2
+
+[num]
+%main
+0: ноль
+1: сис
+2: къаӏно
+3: лъоӏно
+4: уйно
+5: лъено
+6: илъно
+7: гӏолӏно
+8: билӏно
+9: очӏчӏино
+10: оцӏцӏино[ >>]
+20: хъуно[ >>]
+40/20: къаӏнохъу
+41/20: къаӏнохъуно >>
+60/20: лъоӏнохъу
+61/20: лъоӏнохъуно >>
+80/20: уйнохъу
+81/20: уйнохъуно >>
+100: бишон
+101/100: бишомно >>
+200: << бишон
+201/100: << бишомно >>
+1000: гӏазар
+1001/1000: гӏазарно >>
+2000: << гӏазар
+2001/1000: << гӏазарно >>
+1000000: миллион[ >>]
+2000000: << миллион[ >>]
+
+[symbols]
+% = процент
++ = плюс
+€ = евро
+$ = доллар
