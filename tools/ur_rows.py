@@ -148,12 +148,31 @@ with open(B+"/ur/rows.jsonl","w",encoding="utf8") as f:
             assert len(T)==len(lab)
             f.write(json.dumps({"t":T,"c":[x[0] for x in lab],"v":[x[1] for x in lab],"g":"".join(str(x[2]) for x in lab),"k":k(T),"src":src},ensure_ascii=False)+"\n"); st[src]+=1
 print(st)
+# news text has few sentences with مَیں "I" and میں "in" together: templates with random words of the list
+MAI=("میں",[("=","",0),("ɛː","",0),("~","",0)])
+MEN=("میں",[("=","",0),("eː","",0),("~","",0)])
+def rd(w): return (w,lex[w][1] if w in lex and w not in AMB else [(None,None,0)]*len(w))
+def templates(n):
+    nouns=[w for w,(_,_,_,_,c) in lex.items() if w not in AMB and c<1 and 2<len(w)<9 and U.get(w,0)>300]
+    one="رہتا ہوں|رہتی ہوں|کام کرتا ہوں|کام کرتی ہوں|پڑھتا ہوں|پڑھتی ہوں|جا رہا ہوں|جا رہی ہوں|رہوں گا|جاؤں گا|جاؤں گی|تھا|تھی|ہوں|بیٹھا ہوں|بیٹھی ہوں|سوتا ہوں|دیکھتا ہوں|لکھ رہا ہوں|گیا تھا|گئی تھی|آیا ہوں|پیدا ہوا تھا|نہیں رہتا|نہیں جاتا".split("|")
+    he="رہتا ہے|رہتی ہے|رہتے ہیں|کام کرتا ہے|کام کرتے ہیں|گیا|گئے|ہے|ہیں|تھا|تھی|تھے|پڑھتی ہے|نہیں ہے".split("|")
+    for _ in range(n):
+        N=lambda: [rd(w) for w in rng.sample(nouns,rng.choice((1,1,2)))]
+        v=lambda x: [rd(w) for w in rng.choice(x).split()]
+        w=rng.randrange(9)
+        t=([MAI,*N(),MEN,*v(one)] if w<3 else [MAI,rd("نے"),*N(),MEN,*N(),rd("دیکھا")] if w==3 else [*N(),MEN,MAI,*v(one)] if w==4
+           else [rng.choice((rd("وہ"),rd("ہم"),rd("یہ"),*N())),*N(),MEN,*v(he)] if w<7 else [MAI,*N(),MEN,*v(one),rd("اور"),rd("وہ"),*N(),MEN,*v(he)] if w==7
+           else [*N(),rd("نے"),rd("کہا"),rd("کہ"),MAI,*N(),MEN,*v(one)])
+        T=" ".join(x for x,_ in t); la=[]
+        for x,l in t: la+=l+[("","",0)]
+        yield T+"۔",la,"hi"
+
 # more of the words that the sentence decides, for a second short training (--init)
 with open(B+"/ur/rows2.jsonl","w",encoding="utf8") as f:
     old=[l for l in open(B+"/ur/rows.jsonl",encoding="utf8")]
     f.writelines(l for l in old if '"src": "hi"' in l)
     f.writelines(rng.sample([l for l in old if '"src": "ur"' in l],30000))
-    for g in (hindi(B+"/cv/hi.txt",20000,True),hindi(B+"/icorp/hi.txt",60000,True)):
+    for g in (hindi(B+"/cv/hi.txt",20000,True),hindi(B+"/icorp/hi.txt",60000,True),templates(8000)):
         for T,lab,src in g:
             f.write(json.dumps({"t":T,"c":[x[0] for x in lab],"v":[x[1] for x in lab],"g":"".join(str(x[2]) for x in lab),"k":k(T),"src":src},ensure_ascii=False)+"\n"); st["loose"]+=1
 print(st)
