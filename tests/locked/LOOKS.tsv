@@ -31,3 +31,5 @@
 2026-12-22	/Users/maxm/.cache/polyg2p-wt/bench/semitic/arc_voc.tsv words sha256%5==0	02b521fc1210dfa651007e4c73904138b4b7d7551a7ef4cf2f28ccabd0920b1a	-	-	rule file arc: polyg2p broad acc 21.5% PER 27.8%; polyg2p lang acc 60.8% PER 9.7% (n 79)
 2026-12-22	/Users/maxm/.cache/polyg2p-wt/bench/semitic/syc_voc.tsv words sha256%5==0	4ed2477b56be09bfc0a5e0d0868e9fe149d80709db21e720398d14e9d4ffcfe9	-	-	rule file syc: polyg2p broad acc 58.3% PER 16.4%; polyg2p lang acc 66.7% PER 12.5% (n 12)
 2026-12-22	/Users/maxm/.cache/polyg2p-wt/bench/semitic/arc_voc.tsv words sha256%5==0	02b521fc1210dfa651007e4c73904138b4b7d7551a7ef4cf2f28ccabd0920b1a	-	-	rule file arc: polyg2p broad acc 21.5% PER 28.0%; polyg2p lang acc 59.5% PER 9.9% (n 79)
+2026-12-22	akk_latn_broad words sha256%5==0	82645671d8208f1b619610c903f4f4f6388f28663a5429cca40d43e9a72d7a9c	-	-	rule file akk: polyg2p broad acc 100.0% PER 0.0%; polyg2p lang acc 100.0% PER 0.0% (n 133)
+2026-12-22	egy_latn_broad words sha256%5==0	fda06500f70977229ee9ca84856e4281ed15f43c37528d721de188b45ac9c5dc	-	-	rule file egy: polyg2p broad acc 92.6% PER 2.0%; polyg2p lang acc 92.6% PER 2.0% (n 420)
