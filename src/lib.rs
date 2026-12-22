@@ -1534,6 +1534,8 @@ impl G2p {
             Lang::Ko => ko::word(&lw),
             Lang::Ja => String::new(),
         };
+        // a word with no reading (a script the language's rules do not know) gives nothing, not a bare stress mark
+        let ph = if ph.chars().any(|c| c.is_alphabetic() && !matches!(c, 'ˈ' | 'ˌ' | 'ː' | 'ˑ')) { ph } else { String::new() };
         outs.push(Out { ph, punct: String::new(), pause_after: false, src: lw, cap: w.chars().next().is_some_and(char::is_uppercase) });
     }
 }
