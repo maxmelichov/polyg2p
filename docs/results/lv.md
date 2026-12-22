@@ -30,3 +30,17 @@ Native `o` is written `uo`, loan-shaped words keep `o`; this choice is not score
 94.2% -> 94.5%, PER 1.17% -> 1.11%).
 
 Not done: tone, lexicon for `e`/`o` quality, secondary stress.
+
+## Numbers in running text (2026-12-22)
+
+`src/slavic_num.rs` gives a number the case and gender of its sentence: `2 sievietes` divas sievietes, `5. maijā` piektajā maijā, `2020. gadā` divi tūkstoši divdesmitajā gadā. Preposition, noun ending, month, year
+and century words decide; units, thousands and millions are written out before the number is read.
+
+Benchmark: Tatoeba and Common Voice sentences with spelled-out numerals, the numerals rewritten as digits; right = the digits are read exactly as
+the writer spelled them (for espeak-ng: as espeak-ng reads the spelled-out sentence). Cut by sha256 of the sentence before
+scoring; test was scored once.
+
+| set | part | n | before | after | espeak-ng |
+|---|---|---|---|---|---|
+| spelled-out numerals | dev | 370 | 51.4 % | **86.8 %** | 48.6 % |
+| spelled-out numerals | test | 92 | 47.8 % | **82.6 %** | 45.6 % |

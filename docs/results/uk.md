@@ -73,7 +73,10 @@ Independent benchmark: the [Ukrainian lexical stress benchmark](https://github.c
 (Apache-2.0, 1,026 hand-marked sentences), cut by sha256 of the sentence into dev (four fifths) and test before it was read;
 stressed vowel right on words of two or more vowels (`tools/stress_eval.py`):
 
-UK_TABLE
+| set | part | n | before | after | espeak-ng |
+|---|---|---|---|---|---|
+| lexical stress benchmark | dev | 5 980 | 86.9 % | **93.6 %** | 57.3 % |
+| lexical stress benchmark | test | 1 307 | 88.6 % | **94.3 %** | 59.5 % |
 
 Of the forms the benchmark contains, those with several dictionary readings are still the largest error group; about a third of them
 are free variants (за́хідний / захі́дний) that no context decides.
@@ -174,3 +177,17 @@ and reads numbers wrongly (1000000 → "один тисяча").
 The lexicon is read from `$POLYG2P_DATA/uk.lex` inside the module (a `OnceLock`
 in `uk.rs`); `G2p::new(data_dir)` / `g2p --data` do not reach it until `lib.rs`
 gains a `uk` resource slot like `it.lex`.
+
+## Numbers in running text (2026-12-22)
+
+`src/slavic_num.rs` gives a number the case and gender of its sentence: `2 книжки` дві книжки, `5 травня` п'ятого травня, `у 2020 році` ... двадцятому році, `о 5 годині` о п'ятій годині. Preposition, noun ending, month, year
+and century words decide; units, thousands and millions are written out before the number is read. The gender comes from an ending table (`data/num_gender.tsv`).
+
+Benchmark: Tatoeba sentences with spelled-out numerals, the numerals rewritten as digits; right = the digits are read exactly as
+the writer spelled them (for espeak-ng: as espeak-ng reads the spelled-out sentence). Cut by sha256 of the sentence before
+scoring; test was scored once. The ending table was learned without the test sentences.
+
+| set | part | n | before | after | espeak-ng |
+|---|---|---|---|---|---|
+| spelled-out numerals | dev | 2 398 | 73.3 % | **96.0 %** | 22.3 % |
+| spelled-out numerals | test | 619 | 74.5 % | **94.8 %** | 21.8 % |

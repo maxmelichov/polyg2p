@@ -106,3 +106,17 @@ are not listed: they vary in modern speech.
 Consequence for `tools/ru_parity.py`: the sentence-level comparison with the Python original now differs on exactly these
 words (checked on the first 12 mismatches and 2,500 sentences: every difference is a preposition or `-то`); the
 word-level parity is unchanged (845/845 gold words, 555,229/555,229 Wiktionary words exact).
+
+## Numbers in running text (2026-12-22)
+
+`src/slavic_num.rs` gives a number the case and gender of its sentence: `с 5 до 10` с пяти до десяти, `2 книги` две книги, `в XXI веке`, `5-летний`, `до 50 км/ч` до пятидесяти километров в час, `1,5 млн` миллиона. Preposition, noun ending, month, year
+and century words decide; units, thousands and millions are written out before the number is read.
+
+Benchmark: Tatoeba sentences with spelled-out numerals, the numerals rewritten as digits; right = the digits are read exactly as
+the writer spelled them (for espeak-ng: as espeak-ng reads the spelled-out sentence). Cut by sha256 of the sentence before
+scoring; test was scored once.
+
+| set | part | n | before | after | espeak-ng |
+|---|---|---|---|---|---|
+| spelled-out numerals | dev | 3 824 | 73.1 % | **97.4 %** | 25.8 % |
+| spelled-out numerals | test | 959 | 72.6 % | **96.9 %** | 28.5 % |

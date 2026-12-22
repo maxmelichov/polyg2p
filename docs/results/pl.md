@@ -96,3 +96,17 @@ covered; the only native-word misses come from gold entries that look wrong
   → `ʑi…` instead of `zi…`; *nadzwyczajny* reads `dz` as the affricate,
   which the broad transcription does not distinguish anyway).
 * Cross-word voicing before *w*/*rz* (Cracow-Poznań style) is not applied.
+
+## Numbers in running text (2026-12-22)
+
+`src/slavic_num.rs` gives a number the case and gender of its sentence: `2 kobiety` dwie kobiety, `10 policjantów` dziesięciu policjantów, `w 2020 roku` ... dwudziestym roku, `5 maja` piątego maja. Preposition, noun ending, month, year
+and century words decide; units, thousands and millions are written out before the number is read. The gender comes from an ending table learned from SGJP (`data/num_gender.tsv`, BSD-2-Clause).
+
+Benchmark: Tatoeba sentences with spelled-out numerals, the numerals rewritten as digits; right = the digits are read exactly as
+the writer spelled them (for espeak-ng: as espeak-ng reads the spelled-out sentence). Cut by sha256 of the sentence before
+scoring; test was scored once. The ending table was learned without the test sentences.
+
+| set | part | n | before | after | espeak-ng |
+|---|---|---|---|---|---|
+| spelled-out numerals | dev | 2 331 | 66.4 % | **93.4 %** | 59.3 % |
+| spelled-out numerals | test | 548 | 69.3 % | **92.2 %** | 62.4 % |
