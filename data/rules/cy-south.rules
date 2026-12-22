@@ -1,0 +1,55 @@
+// Welsh, southern standard: u and clear y are ɪ iː, the diphthongs in ɨ̯ end in i̯, a stressed vowel in the second-last
+// syllable is long before one b d g f dd th ch l n r (tadau, not cariad, mesur).
+// Everything else comes from cy.rules.
+// Sources: Wikipedia "Welsh phonology"; G. King, Modern Welsh (1993); G. E. Jones in Ball & Jones, Welsh Phonology (1984).
+name = Welsh (South)
+alias = cy-sw
+script = Latn
+gold = cym_latn_sw_broad
+include = cy
+
+[classes]
+// consonants that leave a stressed vowel before them long
+LC = b d ɡ v ð θ χ l n r
+V3 = a ɛ ɪ ɔ ʊ ɨ aː eː iː oː uː ɨː ə
+
+[map]
+// nn rr keep the vowel before them short
+nn > nː
+rr > rː
+// dangos has ŋɡ in the south, loans everywhere
+ng > ŋ ɡ / #d?da_ | #[bcm]a_
+
+[final]
+ɨ̯ > i̯
+ɨː > iː
+ɨ > ɪ
+// no long diphthongs in the south
+ˈaː > ˈa / _i̯
+ˈoː > ˈɔ / _i̯
+ˈuː > ˈʊ / _i̯
+ˈ{SV} > ˈ{LV} / _{LC}{V3}
+nː > n
+rː > r
+
+[words]
+hyd hˈiːd
+cymraeg kəmrˈai̯ɡ
+gymraeg ɡəmrˈai̯ɡ
+ymlaen əmlˈai̯n
+ynghyd əŋhˈiːd
+ynghylch əŋhˈɪlχ
+ynglŷn əŋlˈiːn
+erioed ɛrjˈɔi̯d
+a'u ai̯
+o'u ɔi̯
+'u ɪ
+dyn dˈiːn
+ddyn ðˈiːn
+yw ˈɪu̯
+eisiau ˈei̯ʃai̯
+
+[letters]
+h = ai̯t͡ʃ
+q = kɪu̯
+u = iː

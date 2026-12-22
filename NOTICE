@@ -271,3 +271,7 @@ data/rules/pam.rules, data/rules/cbk.rules hold the stress of about 530 Kapampan
 data/rules/ceb.rules holds the stress and glottal stops of about 1,760 words from John U. Wolff, A Dictionary of
     Cebuano Visayan (1972, Cornell University; "all portions of this work covered by this copyright will be in the
     public domain" after 1982), Project Gutenberg eBook 40074.
+data/rules/is.rules (Icelandic): the rules follow "A Short Overview of the Icelandic Sound System" (Eiríkur Rögnvaldsson,
+    SÍM, 2020), and the lists of compound members are counted from the Icelandic Pronunciation Dictionary for Language
+    Technology (Anna Björk Nikulásdóttir, Bjarki Ármannsson, Bryndís Bergþórsdóttir, Eiríkur Rögnvaldsson; Grammatek ehf),
+    https://github.com/grammatek/iceprondict, both CC BY 4.0. Number words from Unicode CLDR (Unicode licence).
