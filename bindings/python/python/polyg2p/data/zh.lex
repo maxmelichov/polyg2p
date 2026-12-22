@@ -19244,7 +19244,7 @@ zuo5	咗
 下大力	145
 下头	144
 下嫁	139
-下子	148
+下子	148	xia4 zi3
 下学	147
 下官	124
 下定	132
@@ -19323,7 +19323,7 @@ zuo5	咗
 下界	131
 下疳	153
 下礼拜	161
-下种	151
+下种	151	xia4 zhong4
 下移	142
 下端	133
 下笔	133
@@ -20011,9 +20011,9 @@ zuo5	咗
 与人为善	141
 与人无争	158
 与众不同	119
-与会	111
-与会国	157
-与会者	122
+与会	111	yu4 hui4
+与会国	157	yu4 hui4 guo2
+与会者	122	yu4 hui4 zhe3
 与其	101
 与其说	138
 与否	118	yu2 fou3
@@ -20761,7 +20761,7 @@ zuo5	咗
 两万	124
 两万两	160
 两万五千	160
-两万五千里长征	160
+两万五千里长征	160	liang3 wan4 wu3 qian1 li3 chang2 zheng1
 两万余	135
 两万元	144
 两万名	150
@@ -20843,7 +20843,7 @@ zuo5	咗
 两具	130
 两册	152
 两刀	137
-两分	129
+两分	129	liang3 fen4
 两分钟	135
 两列	124
 两则	147
@@ -22372,11 +22372,11 @@ zuo5	咗
 为政之道	161
 为政以德	163
 为政者	147
-为数	116
-为数不多	127
-为数不少	138
+为数	116	wei4 shuo4
+为数不多	127	wei4 shuo4 bu4 duo1
+为数不少	138	wei4 shuo4 bu4 shao3
 为数众多	134
-为数甚少	149
+为数甚少	149	wei4 shuo4 shen4 shao3
 为时不晚	161
 为时不远	153
 为时尚早	146
@@ -23913,7 +23913,7 @@ zuo5	咗
 二万两	147
 二万五千	157
 二万五千里	144
-二万五千里长征	129
+二万五千里长征	129	er4 wan4 wu3 qian1 li3 chang2 zheng1
 二万余	151
 二万名	160
 二万多	142
@@ -25475,8 +25475,8 @@ zuo5	咗
 亟待	132
 亟待解决	145
 亟盼	155
-亟需	140
-亟须	149
+亟需	140	qi4 xu1
+亟须	149	qi4 xu1
 亡佚	135
 亡友	155
 亡命	133
@@ -26463,7 +26463,7 @@ zuo5	咗
 介休县	160
 介入	114
 介入性	158
-介壳	141
+介壳	141	jie4 qiao4
 介子	131	jie4 zi3
 介导	154
 介怀	153
@@ -28482,7 +28482,7 @@ zuo5	咗
 何相干	154	he2 xiang1 gan1
 何祚庥	150
 何秀玲	147
-何种	119
+何种	119	he2 zhong4
 何等	111
 何红药	131
 何绍华	153
@@ -29027,13 +29027,13 @@ zuo5	咗
 供求	117
 供油	149
 供热	136
-供状	150
+供状	150	gong4 zhuang4
 供献	149
 供电	122
 供电局	141
 供电系统	147
 供种	163	gong4 zhong4
-供称	163
+供称	163	gong4 cheng1
 供稿	142
 供给	108	gong1 ji3
 供给制	142	gong1 ji3 zhi4
@@ -29049,7 +29049,7 @@ zuo5	咗
 供货	128
 供货商	147
 供过于求	142
-供述	144
+供述	144	gong4 shu4
 供销	130
 供销员	156
 供销社	131
@@ -30305,7 +30305,7 @@ zuo5	咗
 偕行	163
 做不了	130	zuo4 bu5 liao3
 做东	148
-做为	126
+做为	126	zuo4 wei4
 做主	127
 做事	112
 做人	115
@@ -32752,7 +32752,7 @@ zuo5	咗
 关二哥	160
 关二爷	161
 关于	84
-关云长	142
+关云长	142	guan1 yun2 chang2
 关停	150
 关停并转	154
 关健	163
@@ -32913,7 +32913,7 @@ zuo5	咗
 兴南	156
 兴县	143
 兴发	145
-兴叹	139
+兴叹	139	xing4 tan4
 兴味	136	xing4 wei4
 兴味索然	152	xing4 wei4 suo3 ran2
 兴和	163
@@ -34408,7 +34408,7 @@ zuo5	咗
 冷觉	163
 冷言冷语	147
 冷语	161
-冷轧	151
+冷轧	151	leng3 zha2
 冷遇	138
 冷酷	124
 冷锋	146
@@ -35016,7 +35016,7 @@ zuo5	咗
 几等	153
 几箱	153
 几篇	136
-几米	138
+几米	138	ji1 mi3
 几类	129
 几粒	137
 几级	149
@@ -35560,7 +35560,7 @@ zuo5	咗
 函谷关	141
 凿井	143
 凿冰	153
-凿子	139
+凿子	139	zao2 zi3
 凿孔	156
 凿岩	153
 凿岩机	154
@@ -35627,7 +35627,7 @@ zuo5	咗
 刁蛮	150
 刁钻	133
 刁钻古怪	140
-刁难	133
+刁难	133	diao1 nan4
 刁顽	155
 刃具	161
 刃口	143
@@ -35649,7 +35649,7 @@ zuo5	咗
 分公司	114
 分内	135	fen4 nei4
 分册	142
-分出	121
+分出	121	fen4 chu1
 分分合合	158
 分分秒秒	156
 分切	158	fen1 qie1
@@ -35669,7 +35669,7 @@ zuo5	咗
 分卷	147
 分厂	133
 分压器	161
-分叉	132
+分叉	132	fen1 cha4
 分发	127
 分句	153
 分号	150
@@ -35719,7 +35719,7 @@ zuo5	咗
 分开	109
 分式	155
 分形	145
-分得	136
+分得	136	fen4 de2
 分心	130
 分忧	132
 分成	102
@@ -35775,7 +35775,7 @@ zuo5	咗
 分母	147
 分毫	128
 分毫不差	130
-分水	136
+分水	136	fen4 shui3
 分水岭	115
 分水线	155
 分治	120
@@ -35806,7 +35806,7 @@ zuo5	咗
 分离机	154
 分离法	151
 分科	137
-分秒	152
+分秒	152	fen4 miao3
 分秒必争	148
 分税制	153	fen4 shui4 zhi4
 分立	124
@@ -35991,7 +35991,7 @@ zuo5	咗
 刑警队	154
 刑讯	150
 刑讯室	160
-刑讯逼供	147
+刑讯逼供	147	xing2 xun4 bi1 gong4
 刑部	103
 刑部尚	163
 划一	123
@@ -36231,7 +36231,7 @@ zuo5	咗
 刘小姐	153
 刘小明	160
 刘小枫	149
-刘少奇	110
+刘少奇	110	liu2 shao4 qi2
 刘尔卓	151
 刘尚勇	163
 刘履丁	139
@@ -37114,7 +37114,7 @@ zuo5	咗
 剃头匠	144
 剃度	139
 剃须刀	150
-削价	151
+削价	151	xue1 jia4
 削减	116	xue1 jian3
 削发	139	xue1 fa4
 削壁	154
@@ -38740,7 +38740,7 @@ zuo5	咗
 北明翰	155
 北曲	161
 北朝	127
-北朝鲜	132
+北朝鲜	132	bei3 chao2 xian3
 北条	163
 北极	119
 北极光	149
@@ -38828,7 +38828,7 @@ zuo5	咗
 北镇	138
 北镇抚	147
 北门	113
-北门锁钥	163
+北门锁钥	163	bei3 men2 suo3 yue4
 北陆	160
 北陵	158
 北青旅	161
@@ -40361,7 +40361,7 @@ zuo5	咗
 卓行	151
 卓见	145
 卓识	149
-卓越	115
+卓越	115	zhuo1 yue4
 单一	110
 单一制	143
 单一化	150
@@ -42347,7 +42347,7 @@ zuo5	咗
 双全	146
 双关	141
 双关语	151
-双冠王	150
+双冠王	150	shuang1 guan4 wang2
 双刀	125
 双刃	147
 双刃剑	137
@@ -44399,7 +44399,7 @@ zuo5	咗
 叹赏	153
 叽叽	136
 叽叽喳喳	137	ji1 ji1 zha1 zha1
-叽叽嘎嘎	161
+叽叽嘎嘎	161	ji1 ji1 ga2 ga2
 叽咕	152
 叽哩咕噜	133	ji1 li5 gu1 lu1
 叽里咕噜	161	ji1 li5 gu1 lu1
@@ -45290,7 +45290,7 @@ zuo5	咗
 后备军	134
 后备箱	161
 后天	120
-后天下之乐而乐	150
+后天下之乐而乐	150	hou4 tian1 xia4 zhi1 yue4 er2 le4
 后天性	146
 后头	122	hou4 tou5
 后妃	125
@@ -46487,7 +46487,7 @@ zuo5	咗
 周邦彦	149
 周郎顾	163
 周锡生	157
-周长	117
+周长	117	zhou1 chang2
 周阿三	160
 周阿六	158
 周青臣	140
@@ -47139,10 +47139,10 @@ zuo5	咗
 哈梅内伊	150
 哈欠	133
 哈比布拉	163	ha3 bi3 bu4 la1
-哈气	151
+哈气	151	ha3 qi4
 哈沃斯	161
-哈特	136
-哈特曼	160
+哈特	136	ha3 te4
+哈特曼	160	ha3 te4 man4
 哈珀	154
 哈瑙	158
 哈瓦利	153
@@ -47177,8 +47177,8 @@ zuo5	咗
 哈谢	142
 哈谢克	163
 哈赤和尚	160	ha1 chi4 he2 shang5
-哈达	133
-哈达铺	150
+哈达	133	ha3 da2
+哈达铺	150	ha3 da2 pu4
 哈迪	163	ha3 di2
 哈迪扬	156	ha3 di2 yang2
 哈里	121
@@ -47837,7 +47837,7 @@ zuo5	咗
 喀喇昆仑	163
 喀喇昆仑山	139
 喀喇沁旗	161
-喀嚓	138
+喀嚓	138	ka1 cha1
 喀土穆	140
 喀尔巴阡山	151
 喀尔巴阡山脉	144
@@ -50696,7 +50696,7 @@ zuo5	咗
 埃斯特	142
 埃斯金	163
 埃格林	161
-埃格蒙特	161
+埃格蒙特	161	ai1 ge2 meng3 te4
 埃森	147
 埃涅阿斯	163
 埃特	134
@@ -51508,7 +51508,7 @@ zuo5	咗
 士卒	122
 士大夫	122
 士女	153
-士子	134
+士子	134	shi4 zi3
 士官	118
 士心	163
 士族	125
@@ -51646,7 +51646,7 @@ zuo5	咗
 处士	142	chu3 shi4
 处处	107
 处女	130	chu3 nv3
-处女作	138
+处女作	138	chu3 nv3 zuo4
 处女地	145
 处女膜	153	chu3 nv3 mo2
 处子	148	chu3 zi3
@@ -52611,7 +52611,7 @@ zuo5	咗
 夜光表	163
 夜勤	158
 夜半	135
-夜半更深	161
+夜半更深	161	ye4 ban4 geng1 shen1
 夜叉	136
 夜场	158
 夜壶	144
@@ -53957,7 +53957,7 @@ zuo5	咗
 天方	147
 天方夜谭	136
 天方药业	160
-天旋地转	136
+天旋地转	136	tian1 xuan2 di4 zhuan4
 天无绝人之路	142
 天日	139
 天时	128
@@ -54032,7 +54032,7 @@ zuo5	咗
 天然林	138
 天然气	108
 天然水	149
-天然湖泊	153
+天然湖泊	153	tian1 ran2 hu2 po1
 天然碱	151
 天父	141
 天牛	142
@@ -54902,7 +54902,7 @@ zuo5	咗
 套现	145
 套用	135
 套票	160
-套种	145
+套种	145	tao4 zhong4
 套筒	146
 套管	141
 套索	147
@@ -55432,7 +55432,7 @@ zuo5	咗
 好景	156
 好景不长	144	hao3 jing3 bu4 chang2
 好望角	131
-好来宝	153
+好来宝	153	hao4 lai2 bao3
 好样	137
 好榜样	155
 好歹	116
@@ -59101,7 +59101,7 @@ zuo5	咗
 密语	153
 密谈	135
 密谋	125
-密钥	138
+密钥	138	mi4 yue4
 密锣紧鼓	146
 密闭	132
 密闭式	156
@@ -59359,7 +59359,7 @@ zuo5	咗
 对外贸易	114
 对外部	144
 对头	126	dui4 tou5
-对子	132
+对子	132	dui4 zi3
 对对子	158	dui4 dui4 zi3
 对射	147
 对局	144
@@ -60490,7 +60490,7 @@ zuo5	咗
 尖峰	148
 尖峰岭	160
 尖椒	108
-尖沙咀	163
+尖沙咀	163	jian1 sha1 zui3
 尖牙	152
 尖石	138
 尖碑	160
@@ -61175,7 +61175,7 @@ zuo5	咗
 屯驻	137
 山上	106
 山下	112
-山不转路转	163
+山不转路转	163	shan1 bu4 zhuan4 lu4 zhuan4
 山丘	126
 山丘区	153
 山丘陵	152
@@ -61453,7 +61453,7 @@ zuo5	咗
 岁寒三友	158
 岁尾	130
 岁岁年年	161
-岁差	144
+岁差	144	sui4 cha4
 岁数	129	sui4 shu5
 岁星	146
 岁暮	156
@@ -62347,7 +62347,7 @@ zuo5	咗
 巫者	157
 巫陵	163
 巫陵王	147
-差一点	127
+差一点	127	cha4 yi1 dian3
 差一点儿	152	cha4 yi1 dian3 r5
 差不了	179	cha4 bu5 liao3
 差不多	101	cha4 bu5 duo1
@@ -62511,9 +62511,9 @@ zuo5	咗
 巴尔卡尔	158
 巴尔喀什	163
 巴尔喀什湖	141
-巴尔干	127
-巴尔干半岛	127
-巴尔干地区	149
+巴尔干	127	ba1 er3 gan1
+巴尔干半岛	127	ba1 er3 gan1 ban4 dao3
+巴尔干地区	149	ba1 er3 gan1 di4 qu1
 巴尔扎	160
 巴尔扎克	139
 巴尔斯	158
@@ -66530,10 +66530,10 @@ zuo5	咗
 强身健体	143
 强辩	147	qiang3 bian4
 强迫	109	qiang3 po4
-强迫性	143
-强迫症	143
+强迫性	143	qiang3 po4 xing4
+强迫症	143	qiang3 po4 zheng4
 强逞暴	151
-强逼	144
+强逼	144	qiang3 bi1
 强邦	151
 强邻相	151
 强酸	139
@@ -66660,7 +66660,7 @@ zuo5	咗
 当场	108
 当堂	150
 当夜	125
-当天	105
+当天	105	dang4 tian1
 当头	122
 当头一棒	147
 当头棒喝	146	dang1 tou2 bang4 he4
@@ -72281,12 +72281,12 @@ zuo5	咗
 抹不开	158
 抹头	163
 抹布	134
-抹掉	139
+抹掉	139	mo4 diao4
 抹杀	135
 抹灰	158
 抹煞	140	mo3 sha1
-抹粉	153
-抹胸	161
+抹粉	153	mo4 fen3
+抹胸	161	mo4 xiong1
 抹脖子	149
 抹额	150
 抹香鲸	147
@@ -72302,7 +72302,7 @@ zuo5	咗
 押金	134
 押韵	137
 抽丝	154
-抽丝剥茧	163
+抽丝剥茧	163	chou1 si1 bao1 jian3
 抽出	111
 抽动	135
 抽取	128
@@ -72848,7 +72848,7 @@ zuo5	咗
 拙著	157
 招之即来	160
 招亲	138
-招供	142
+招供	142	zhao1 gong4
 招儿	148	zhao1 r5
 招兵	141
 招兵买马	141
@@ -73413,11 +73413,11 @@ zuo5	咗
 挑灯	145	tiao3 deng1
 挑灯夜战	151	tiao3 deng1 ye4 zhan4
 挑肥拣瘦	151
-挑花	151
+挑花	151	tiao3 hua1
 挑落	163
 挑衅	121	tiao3 xin4
 挑衅性	147	tiao3 xin4 xing4
-挑起	119
+挑起	119	tiao3 qi3
 挑选	111
 挑逗	137	tiao3 dou4
 挑逗性	155	tiao3 dou4 xing4
@@ -73518,7 +73518,7 @@ zuo5	咗
 挨户	160
 挨打	122	ai2 da3
 挨批	147	ai2 pi1
-挨揍	151
+挨揍	151	ai2 zou4
 挨整	148	ai2 zheng3
 挨斗	143
 挨板子	160	ai2 ban3 zi5
@@ -73529,7 +73529,7 @@ zuo5	咗
 挨门挨户	160
 挨饿	135	ai2 e4
 挨饿受冻	163
-挨骂	135
+挨骂	135	ai2 ma4
 挪借	155
 挪动	129
 挪威	111
@@ -74912,7 +74912,7 @@ zuo5	咗
 撒克逊	139
 撒切尔	142	sa4 qie4 er3
 撒哈拉	126
-撒哈拉沙漠	129
+撒哈拉沙漠	129	sa3 ha1 la1 sha1 mo4
 撒娇	129
 撒娇撒痴	156
 撒尿	130
@@ -75024,7 +75024,7 @@ zuo5	咗
 擀杖	155
 擀面杖	146
 擂台	125	lei4 tai2
-擂台赛	137
+擂台赛	137	lei4 tai2 sai4
 擂鼓	126
 擅于	128
 擅离	146
@@ -76018,9 +76018,9 @@ zuo5	咗
 散场	142
 散失	132
 散客	132
-散射	120
-散射光	142
-散居	126
+散射	120	san3 she4
+散射光	142	san3 she4 guang1
+散居	126	san3 ju1
 散工	160	san3 gong1
 散布	115
 散席	151
@@ -76053,12 +76053,12 @@ zuo5	咗
 散热片	157
 散热量	155
 散瞳	158
-散碎	141
+散碎	141	san3 sui4
 散结	146
 散落	125
 散装	136	san3 zhuang1
-散见	150
-散见于	141
+散见	150	san3 jian4
+散见于	141	san3 jian4 yu2
 散记	154	san3 ji4
 散货	122	san3 huo4
 散货船	151	san3 huo4 chuan2
@@ -76309,8 +76309,8 @@ zuo5	咗
 数据共享	156
 数据分析	137
 数据包	145
-数据处理	131
-数据处理系统	151
+数据处理	131	shu4 ju4 chu3 li3
+数据处理系统	151	shu4 ju4 chu3 li3 xi4 tong3
 数据备份	161
 数据安全	157
 数据库	115
@@ -79411,7 +79411,7 @@ zuo5	咗
 星图	137
 星型	163
 星夜	122
-星子	132
+星子	132	xing1 zi3
 星子县	163	xing1 zi3 xian4
 星宿	116	xing1 xiu4
 星岛	156
@@ -79744,11 +79744,11 @@ zuo5	咗
 晕厥	138
 晕头转向	136	yun1 tou2 zhuan4 xiang4
 晕晕乎乎	154	yun1 yun5 hu1 hu1
-晕机	155
-晕染	153
+晕机	155	yun4 ji1
+晕染	153	yun4 ran3
 晕眩	132
-晕船	147
-晕车	144
+晕船	147	yun4 chuan2
+晕车	144	yun4 che1
 晚上	93	wan3 shang5
 晚会	112
 晚唐	134
@@ -80381,7 +80381,7 @@ zuo5	咗
 更替	122	geng1 ti4
 更有甚者	135
 更正	133	geng1 zheng4
-更深	122
+更深	122	geng1 shen1
 更深人静	163	geng1 shen1 ren2 jing4
 更生	145	geng1 sheng1
 更胜一筹	143	geng1 sheng4 yi1 chou2
@@ -80504,7 +80504,7 @@ zuo5	咗
 曾图南	151
 曾培炎	144
 曾士楚	160
-曾子墨	124	zeng1 zi5 mo4
+曾子墨	124	zeng1 zi3 mo4
 曾孙	136	zeng1 sun1
 曾宪林	163
 曾宪梓	123
@@ -81166,17 +81166,17 @@ zuo5	咗
 朝露	151	zhao1 lu4
 朝鲜	95	chao2 xian3
 朝鲜中央通讯社	163	chao2 xian3 zhong1 yang1 tong1 xun4 she4
-朝鲜人	123
-朝鲜人民军	132
+朝鲜人	123	chao2 xian3 ren2
+朝鲜人民军	132	chao2 xian3 ren2 min2 jun1
 朝鲜劳动党	150	chao2 xian3 lao2 dong4 dang3
 朝鲜劳动党中央	157	chao2 xian3 lao2 dong4 dang3 zhong1 yang1
-朝鲜半岛	123
+朝鲜半岛	123	chao2 xian3 ban4 dao3
 朝鲜外务省	163	chao2 xian3 wai4 wu4 sheng3
 朝鲜战争	123	chao2 xian3 zhan4 zheng1
 朝鲜政府	146	chao2 xian3 zheng4 fu3
 朝鲜文	156	chao2 xian3 wen2
 朝鲜族	114	chao2 xian3 zu2
-朝鲜语	143
+朝鲜语	143	chao2 xian3 yu3
 朝鲜队	158	chao2 xian3 dui4
 期中	140
 期交所	163
@@ -81868,7 +81868,7 @@ zuo5	咗
 机场	90
 机场路	163
 机型	120
-机壳	158
+机壳	158	ji1 qiao4
 机头	127
 机子	144
 机宜	138
@@ -81925,7 +81925,7 @@ zuo5	咗
 机电式	144
 机票	114
 机票价	157
-机种	132
+机种	132	ji1 zhong4
 机箱	136
 机系统	161
 机组	119
@@ -83820,7 +83820,7 @@ zuo5	咗
 林铭球	137
 林镇夷	160
 林长老	160
-林间	134
+林间	134	lin2 jian4
 林震南	125
 林青霞	153
 林风眠	143
@@ -84395,7 +84395,7 @@ zuo5	咗
 柿饼	143
 栀子	142
 栀子花	153
-栅极	154
+栅极	154	shan1 ji2
 栅栏	131	zha4 lan5
 栅栏门	153	zha4 lan5 men2
 栅格	160	shan1 ge2
@@ -84538,7 +84538,7 @@ zuo5	咗
 栓子	147
 栓皮	160
 栓皮栎	142
-栖居	140
+栖居	140	xi1 ju1
 栖息	111
 栖息地	135
 栖身	137
@@ -87842,7 +87842,7 @@ zuo5	咗
 毛色	130
 毛茛	142
 毛茶	153
-毛茸茸	132
+毛茸茸	132	mao2 rong1 rong1
 毛莨科	163
 毛虫	142
 毛虾	149
@@ -89897,7 +89897,7 @@ zuo5	咗
 没脸	132
 没脸没皮	156
 没良心	135
-没药	145
+没药	145	mo4 yao4
 没落	127	mo4 luo4
 没著没落	149	mei2 zhe5 mo4 luo4
 没计奈何	161
@@ -92220,7 +92220,7 @@ zuo5	咗
 海陆	127
 海陆交	156
 海陆珍	151
-海陆空	138
+海陆空	138	hai3 lu4 kong4
 海陆风	163
 海陵	145
 海陵区	151
@@ -93562,7 +93562,7 @@ zuo5	咗
 湖心岛	152
 湖水	112
 湖沼	132
-湖泊	98
+湖泊	98	hu2 po1
 湖泽	160
 湖湘	153
 湖湾	148
@@ -93653,7 +93653,7 @@ zuo5	咗
 溃不成军	139
 溃决	144
 溃口	163
-溃散	129
+溃散	129	kui4 san3
 溃灭	149
 溃烂	137
 溃疡	121
@@ -95023,14 +95023,14 @@ zuo5	咗
 炸掉	136
 炸死	134
 炸毁	122
-炸糕	153
+炸糕	153	zha2 gao1
 炸药	115
 炸药包	138
-炸薯条	153
+炸薯条	153	zha2 shu3 tiao2
 炸裂	141
 炸酱面	151	zha2 jiang4 mian4
 炸雷	137
-炸鱼	155
+炸鱼	155	zha2 yu2
 炸鸡	153
 点中	124
 点亮	98
@@ -95171,7 +95171,7 @@ zuo5	咗
 烟云	137
 烟具	151
 烟农	153
-烟卷	147
+烟卷	147	yan1 juan4
 烟厂	150
 烟台	117
 烟台万华	153
@@ -95660,7 +95660,7 @@ zuo5	咗
 照映	145
 照本宣科	140
 照样	114
-照片	102
+照片	102	zhao4 pian1
 照猫画虎	155
 照理	135
 照直	151
@@ -96015,7 +96015,7 @@ zuo5	咗
 爱新觉罗	136
 爱普生	158
 爱民	132
-爱民如子	153
+爱民如子	153	ai4 min2 ru2 zi3
 爱沙尼亚	127
 爱沙尼亚人	156
 爱沙尼亚共和国	163
@@ -96107,11 +96107,11 @@ zuo5	咗
 片刻间	122
 片剂	138	pian1 ji4
 片区	151
-片名	125
+片名	125	pian1 ming2
 片商	160
 片场	155
 片头	157
-片子	127
+片子	127	pian1 zi5
 片层	152
 片山	144
 片式	144
@@ -98660,7 +98660,7 @@ zuo5	咗
 球菌	134
 球虫	161
 球蛋白	131
-球衣	135
+球衣	135	qiu2 yi4
 球裤	163
 球赛	140
 球迷	108
@@ -100376,7 +100376,7 @@ zuo5	咗
 留连	146
 留连忘返	158
 留退路	163
-留难	148
+留难	148	liu2 nan4
 留驻	137
 留鸟	153
 畛域	155
@@ -100775,7 +100775,7 @@ zuo5	咗
 瘦长	132	shou4 chang2
 瘦骨嶙峋	143
 瘦高	143
-瘪三	151
+瘪三	151	bie1 san1
 瘫痪	118
 瘫软	135
 瘰疬	149
@@ -101780,7 +101780,7 @@ zuo5	咗
 皮茨	154
 皮萨罗	140
 皮蛋	148
-皮衣	143
+皮衣	143	pi2 yi4
 皮袄	137
 皮袋	139
 皮袍	146
@@ -101928,8 +101928,8 @@ zuo5	咗
 盐铁使	135
 盐铁论	145
 盐霜	143
-监事	122
-监事会	121
+监事	122	jian4 shi4
+监事会	121	jian4 shi4 hui4
 监利	110
 监利县	117
 监制	142
@@ -102266,7 +102266,7 @@ zuo5	咗
 直升飞机	133
 直取	128
 直喷	145
-直奔	117
+直奔	117	zhi2 ben4
 直射	127
 直尺	148
 直属	113
@@ -102825,7 +102825,7 @@ zuo5	咗
 眨巴眼	153	zha3 ba5 yan3
 眨眼	130
 眩光	163
-眩晕	126
+眩晕	126	xuan4 yun4
 眩目	149
 眯缝	135	mi1 feng5
 眷属	124
@@ -103326,7 +103326,7 @@ zuo5	咗
 石头寨	163	shi2 tou5 zhai4
 石头山	158	shi2 tou5 shan1
 石头缝	151	shi2 tou5 feng4
-石子	117
+石子	117	shi2 zi3
 石子儿	154	shi2 zi3 r5
 石子路	153
 石存	161
@@ -104217,7 +104217,7 @@ zuo5	咗
 磨坊	137	mo4 fang2
 磨墨	147
 磨头	149
-磨子	151	mo4 zi5
+磨子	151	mo4 zi3
 磨工	157
 磨床	140
 磨房	149
@@ -104236,7 +104236,7 @@ zuo5	咗
 磨盘	138	mo4 pan2
 磨石	152
 磨砺	135
-磨碎	142
+磨碎	142	mo4 sui4
 磨磨蹭蹭	144
 磨粉	150
 磨练	128
@@ -105276,7 +105276,7 @@ zuo5	咗
 种元素	163
 种养	145	zhong4 yang3
 种别	151
-种地	127
+种地	127	zhong4 di4
 种城邦	144
 种姓	120
 种子	103
@@ -105320,7 +105320,7 @@ zuo5	咗
 种粮	151	zhong4 liang2
 种群	122
 种花	146	zhong4 hua1
-种苗	147
+种苗	147	zhong4 miao2
 种草	151	zhong4 cao3
 种菜	127	zhong4 cai4
 种蛋	163
@@ -105438,7 +105438,7 @@ zuo5	咗
 科摩	160
 科摩罗	138
 科教	122
-科教兴农	160
+科教兴农	160	ke1 jiao4 xing4 nong2
 科教兴国	135
 科教兴市	124
 科教文	157
@@ -106148,7 +106148,7 @@ zuo5	咗
 穷寇	148
 穷尽	135
 穷山恶水	152
-穷年累月	153
+穷年累月	153	qiong2 nian2 lei4 yue4
 穷极无聊	157
 穷汉	139
 穷竭	153
@@ -106176,7 +106176,7 @@ zuo5	咗
 空乏	161
 空乘	145
 空位	134	kong4 wei4
-空余	142
+空余	142	kong4 yu2
 空值	155
 空儿	131	kong4 r5
 空军	93
@@ -106357,7 +106357,7 @@ zuo5	咗
 穿著	132	chuan1 zhe5
 穿行	123
 穿衣	128
-穿衣镜	143
+穿衣镜	143	chuan1 yi4 jing4
 穿越	115
 穿过	106
 穿透	122
@@ -106443,7 +106443,7 @@ zuo5	咗
 窗户	114	chuang1 hu5
 窗户纸	140	chuang1 hu5 zhi3
 窗扇	153
-窗明几净	147
+窗明几净	147	chuang1 ming2 ji1 jing4
 窗格	136
 窗格子	147
 窗框	148
@@ -107871,10 +107871,10 @@ zuo5	咗
 笼头	144	long2 tou5
 笼子	127
 笼屉	158	long2 ti4
-笼络	118
+笼络	118	long3 luo4
 笼络人心	143	long3 luo4 ren2 xin1
 笼统	130
-笼罩	111
+笼罩	111	long3 zhao4
 筇竹	161
 等不及	135
 等于	98
@@ -107961,7 +107961,7 @@ zuo5	咗
 答理	140	da1 li5
 答疑	139
 答礼	134
-答腔	145
+答腔	145	da1 qiang1
 答词	153
 答话	118
 答谢	137
@@ -109230,7 +109230,7 @@ zuo5	咗
 紫雪	163
 紫黑色	143
 累人	148	lei4 ren2
-累加	142
+累加	142	lei4 jia1
 累卵	151
 累及	133
 累垮	154	lei4 kua3
@@ -109406,9 +109406,9 @@ zuo5	咗
 红日西	163
 红星	129
 红晕	125	hong2 yun4
-红曲	147
-红曲米	144
-红曲红	140
+红曲	147	hong2 qu1
+红曲米	144	hong2 qu1 mi3
+红曲红	140	hong2 qu1 hong2
 红木	128
 红杉	136
 红杏出墙	151
@@ -109516,7 +109516,7 @@ zuo5	咗
 红蜘蛛	154
 红螺	153
 红血球	156
-红衣	128
+红衣	128	hong2 yi4
 红衣主教	140
 红衫	156
 红衫儿	134	hong2 shan1 r5
@@ -110340,7 +110340,7 @@ zuo5	咗
 经剑谱	153
 经办	137
 经办人	152
-经卷	134
+经卷	134	jing1 juan4
 经历	93
 经受	113
 经变	151
@@ -110635,7 +110635,7 @@ zuo5	咗
 绘声绘色	140
 绘画	104
 绘画史	144
-给与	127
+给与	127	ji3 yu3
 给予	98	ji3 yu3
 给事中	120
 给付	133
@@ -110685,7 +110685,7 @@ zuo5	咗
 绝域	155
 绝境	124
 绝壁	129
-绝处逢生	147
+绝处逢生	147	jue2 chu3 feng2 sheng1
 绝大	140
 绝大多数	107
 绝大多数站	151
@@ -111347,7 +111347,7 @@ zuo5	咗
 缝纫	137	feng2 ren4
 缝纫工	163	feng2 ren4 gong1
 缝纫机	132	feng2 ren4 ji1
-缝线	150
+缝线	150	feng2 xian4
 缝缀	153	feng2 zhui4
 缝缝	153
 缝缝补补	158	feng2 feng2 bu3 bu3
@@ -112395,7 +112395,7 @@ zuo5	咗
 翱翔	133
 翻两番	133
 翻云覆雨	148
-翻供	150
+翻供	150	fan1 gong4
 翻修	116
 翻倒	138
 翻刻	150
@@ -112550,7 +112550,7 @@ zuo5	咗
 老城	132
 老城区	136
 老城镇	163
-老处女	155
+老处女	155	lao3 chu3 nv3
 老外	126
 老大	109
 老大不小	147
@@ -112999,7 +112999,7 @@ zuo5	咗
 耗能	147
 耗费	115
 耗资	122
-耙子	152
+耙子	152	pa2 zi5
 耙齿	160
 耦合	128
 耳光	115
@@ -117068,7 +117068,7 @@ zuo5	咗
 茉莉	135
 茉莉花	135	mo4 li5 hua1
 茉莉花茶	145	mo4 li5 hua1 cha2
-茎干	149
+茎干	149	jing1 gan1
 茎杆	163
 茎秆	142
 茚三酮	163
@@ -117119,7 +117119,7 @@ zuo5	咗
 茶商	135
 茶园	124
 茶场	148
-茶坊	132
+茶坊	132	cha2 fang2
 茶堂	163
 茶壶	126
 茶多酚	145
@@ -117525,8 +117525,8 @@ zuo5	咗
 荷兰队	127
 荷包	127
 荷包蛋	141
-荷叶	114
-荷塘	140
+荷叶	114	he4 ye4
+荷塘	140	he4 tang2
 荷尔	161
 荷尔德林	154
 荷尔蒙	132
@@ -117915,7 +117915,7 @@ zuo5	咗
 萎缩性	149
 萎蔫	158
 萎谢	163
-萎靡	138
+萎靡	138	wei3 mi3
 萎靡不振	143	wei3 mi3 bu4 zhen4
 萎顿	148
 萎黄	148
@@ -118527,17 +118527,17 @@ zuo5	咗
 蒙博托	147
 蒙受	129
 蒙古	93	meng3 gu3
-蒙古人	114
-蒙古人民革命党	147
-蒙古人种	129
-蒙古包	134
+蒙古人	114	meng3 gu3 ren2
+蒙古人民革命党	147	meng3 gu3 ren2 min2 ge2 ming4 dang3
+蒙古人种	129	meng3 gu3 ren2 zhong3
+蒙古包	134	meng3 gu3 bao1
 蒙古国	125	meng3 gu3 guo2
 蒙古政府	161	meng3 gu3 zheng4 fu3
 蒙古文	144
-蒙古族	104
-蒙古族人	157
+蒙古族	104	meng3 gu3 zu2
+蒙古族人	157	meng3 gu3 zu2 ren2
 蒙古营	156	meng3 gu3 ying2
-蒙古语	126
+蒙古语	126	meng3 gu3 yu3
 蒙古马	142	meng3 gu3 ma3
 蒙古高原	133
 蒙台梭	161
@@ -118586,15 +118586,15 @@ zuo5	咗
 蒙混	151
 蒙混过关	145
 蒙牛	141	meng3 niu2
-蒙特	144
+蒙特	144	meng3 te4
 蒙特利尔	131
 蒙特利尔市	161
 蒙特卡洛	145
-蒙特卡罗	155
-蒙特哥	163
-蒙特塞	157
-蒙特港	160
-蒙特苏	153
+蒙特卡罗	155	meng3 te4 ka3 luo2
+蒙特哥	163	meng3 te4 ge1
+蒙特塞	157	meng3 te4 sai1
+蒙特港	160	meng3 te4 gang3
+蒙特苏	153	meng3 te4 su1
 蒙特雷	155
 蒙玉帝	161
 蒙皮	144
@@ -118930,7 +118930,7 @@ zuo5	咗
 薄甲藻	163
 薄皇后	163
 薄礼	141
-薄纱	149
+薄纱	149	bao2 sha1
 薄纸	147
 薄胎	163
 薄脆	151	bao2 cui4
@@ -119267,7 +119267,7 @@ zuo5	咗
 虽败犹荣	156
 虾仁	145
 虾兵蟹将	152	xia1 bing1 xie4 jiang4
-虾子	123
+虾子	123	xia1 zi3
 虾皮	156
 虾米	150
 虾类	141
@@ -119977,8 +119977,8 @@ zuo5	咗
 衣履	143
 衣巾	160
 衣带诏	153
-衣帽	136
-衣帽架	156
+衣帽	136	yi4 mao4
+衣帽架	156	yi4 mao4 jia4
 衣御史	161
 衣扣	144
 衣料	136
@@ -120005,7 +120005,7 @@ zuo5	咗
 衣被	139
 衣装	148
 衣裙	134
-衣裤	130
+衣裤	130	yi4 ku4
 衣裳	115
 衣褶	160
 衣襟	114
@@ -123060,17 +123060,17 @@ zuo5	咗
 诸般	121
 诸色	161
 诸艺未	163
-诸葛	129
-诸葛丞相	158	zhu1 ge2 cheng2 xiang4
+诸葛	129	zhu1 ge3
+诸葛丞相	158	zhu1 ge3 cheng2 xiang4
 诸葛亮	109	zhu1 ge3 liang4
-诸葛孔明	150
+诸葛孔明	150	zhu1 ge3 kong3 ming2
 诸葛武侯	151
-诸葛爽	163
-诸葛瑾	145
-诸葛瞻	157
-诸葛绪	160
-诸葛绪分	163
-诸葛辉	157
+诸葛爽	163	zhu1 ge3 shuang3
+诸葛瑾	145	zhu1 ge3 jin3
+诸葛瞻	157	zhu1 ge3 zhan1
+诸葛绪	160	zhu1 ge3 xu4
+诸葛绪分	163	zhu1 ge3 xu4 fen1
+诸葛辉	157	zhu1 ge3 hui1
 诸语言	156
 诸贝勒	156
 诸路	160
@@ -123297,7 +123297,7 @@ zuo5	咗
 调解书	163	tiao2 jie3 shu1
 调解人	151	tiao2 jie3 ren2
 调试	127	tiao2 shi4
-调调	144
+调调	144	tiao2 tiao2
 调谐	143	tiao2 xie2
 调质	163
 调车	163
@@ -123651,7 +123651,7 @@ zuo5	咗
 豁免权	145	huo4 mian3 quan2
 豁出	127
 豁出去	146	huo1 chu5 qu5
-豁口	139
+豁口	139	huo4 kou3
 豁嘴	160
 豁朗	150
 豁然	126	huo4 ran2
@@ -124525,7 +124525,7 @@ zuo5	咗
 费用率	151
 费神	140
 费米	133
-费米子	144
+费米子	144	fei4 mi3 zi3
 费罗	152
 费耀色	141
 费胜潮	124
@@ -125617,8 +125617,8 @@ zuo5	咗
 超常	136
 超常规	153
 超度	135
-超强	135
-超强度	157
+超强	135	chao1 qiang3
+超强度	157	chao1 qiang3 du4
 超微	148
 超拔	163
 超支	146
@@ -126364,13 +126364,13 @@ zuo5	咗
 轧光	161
 轧制	144	zha2 zhi4
 轧断	163
-轧机	147
+轧机	147	zha2 ji1
 轧死	156
 轧花	145
 轧花厂	161
 轧花机	144
-轧辊	155
-轧钢	142
+轧辊	155	zha2 gun3
+轧钢	142	zha2 gang1
 轧钢厂	155	zha2 gang1 chang3
 轨枕	150
 轨距	145
@@ -126449,7 +126449,7 @@ zuo5	咗
 转引	147
 转弯	122
 转弯处	143
-转弯抹角	144
+转弯抹角	144	zhuan3 wan1 mo4 jiao3
 转归	144
 转录	138
 转念	115
@@ -126485,7 +126485,7 @@ zuo5	咗
 转生	147
 转用	144
 转益多师	158
-转盘	142
+转盘	142	zhuan4 pan2
 转眼	121
 转眼之间	132
 转眼间	124
@@ -126511,7 +126511,7 @@ zuo5	咗
 转诊	154
 转译	146
 转调	140
-转败为胜	144
+转败为胜	144	zhuan4 bai4 wei2 sheng4
 转账	140
 转赠	151
 转赴	143
@@ -126521,7 +126521,7 @@ zuo5	咗
 转转	130	zhuan4 zhuan5
 转轮	138	zhuan4 lun2
 转轮手枪	150	zhuan4 lun2 shou3 qiang1
-转轴	130
+转轴	130	zhuan4 zhou2
 转载	123
 转达	122
 转过	102
@@ -126530,7 +126530,7 @@ zuo5	咗
 转述	133
 转送	136
 转递	156
-转速	124
+转速	124	zhuan4 su4
 转道	145
 转销	158
 转门	158	zhuan4 men2
@@ -126583,7 +126583,7 @@ zuo5	咗
 轮训	146
 轮距	139
 轮轨	160
-轮转	142
+轮转	142	lun2 zhuan4
 轮轴	153
 轮辋	155
 软乎乎	163
@@ -127458,7 +127458,7 @@ zuo5	咗
 过街老鼠	151
 过路	139
 过路人	144
-过载	139
+过载	139	guo4 zai4
 过速	141
 过道	130
 过重	126
@@ -127584,9 +127584,9 @@ zuo5	咗
 运走	139
 运距	157
 运转	114
-运载	119
+运载	119	yun4 zai4
 运载火箭	123	yun4 zai4 huo3 jian4
-运载车	160
+运载车	160	yun4 zai4 che1
 运输	92
 运输业	131
 运输工	163
@@ -128282,7 +128282,7 @@ zuo5	咗
 迷路	129
 迷迭香	156
 迷迷瞪瞪	154
-迷迷糊糊	122
+迷迷糊糊	122	mi2 mi2 hu1 hu1
 迷迷蒙蒙	160
 迷途	140
 迷途知返	152
@@ -128500,7 +128500,7 @@ zuo5	咗
 逃出	116
 逃匿	148
 逃命	118
-逃奔	136
+逃奔	136	tao2 ben4
 逃婚	157
 逃学	144
 逃往	120
@@ -129017,9 +129017,9 @@ zuo5	咗
 逢山开路	152
 逢年过节	133
 逢迎	138
-逮捕	107
-逮捕令	156
-逮捕证	156
+逮捕	107	dai4 bu3
+逮捕令	156	dai4 bu3 ling4
+逮捕证	156	dai4 bu3 zheng4
 逶迤	137
 逸乐	155
 逸事	144
@@ -129042,7 +129042,7 @@ zuo5	咗
 逼人	125
 逼仄	153
 逼使	148
-逼供	142
+逼供	142	bi1 gong4
 逼债	156
 逼婚	149
 逼宫	152
@@ -130427,7 +130427,7 @@ zuo5	咗
 酒徒	154
 酒性	150
 酒意	135
-酒曲	150
+酒曲	150	jiu3 qu1
 酒杯	113
 酒柜	158
 酒桌	153
@@ -130838,7 +130838,7 @@ zuo5	咗
 里运河	142
 里通外国	153
 里里外外	124
-里长	138
+里长	138	li3 chang2
 里间	127
 里面	92
 里马	154
@@ -132510,7 +132510,7 @@ zuo5	咗
 铺设	119	pu1 she4
 铺路	134	pu1 lu4
 铺路石	161	pu1 lu4 shi2
-铺轨	145
+铺轨	145	pu1 gui3
 铺陈	141	pu1 chen2
 铺面	135	pu1 mian4
 链子	130
@@ -132570,7 +132570,7 @@ zuo5	咗
 锁片	149
 锁眼	161
 锁簧	161
-锁钥	149
+锁钥	149	suo3 yue4
 锁链	136
 锁门	146
 锁闭	155
@@ -135770,7 +135770,7 @@ zuo5	咗
 难耐	136
 难能可贵	133
 难舍难分	148
-难色	144
+难色	144	nan4 se4
 难觅	142
 难解	132
 难解之谜	157
@@ -135819,7 +135819,7 @@ zuo5	咗
 雄大	163
 雄奇	141
 雄姿	125
-雄姿英发	160
+雄姿英发	160	xiong2 zi1 ying1 fa4
 雄威	153
 雄居	158
 雄师	145
@@ -136484,7 +136484,7 @@ zuo5	咗
 霏霏	153
 霓虹	148
 霓虹灯	134
-霓裳	144
+霓裳	144	ni2 chang2
 霖生	153
 霖雨	163
 霜冻	133
@@ -136511,7 +136511,7 @@ zuo5	咗
 露地	143
 露天	114
 露天矿	143
-露头	137
+露头	137	lou4 tou2
 露头角	157	lou4 tou2 jiao3
 露宿	135
 露布	161
@@ -137070,7 +137070,7 @@ zuo5	咗
 面酱	160
 面陈	141
 面霜	153
-面露难色	157
+面露难色	157	mian4 lu4 nan4 se4
 面面俱到	142
 面面相觑	119
 面面观	158
@@ -140032,7 +140032,7 @@ zuo5	咗
 高崖	145
 高州	144
 高工	156
-高差	128
+高差	128	gao1 cha4
 高带宽	158
 高帽	139
 高帽子	145
@@ -142536,6 +142536,7 @@ zuo5	咗
 予	yu2 yu3
 事	shi5 shi4
 亚	ya4 ya3
+亟	qi4 ji2
 亮	liang5 liang4
 亲	qin5 qin1
 亲	qing4 qin4
@@ -142564,6 +142565,7 @@ zuo5	咗
 分	fen5 fen4
 划	hua5 hua4
 剔	ti5 ti1
+剥	bao1 bo1
 剽	piao1 piao4
 务	wu5 wu4
 劲	jing4 jin4
@@ -142571,6 +142573,7 @@ zuo5	咗
 匙	shi5 shi3
 匠	jiang5 jiang4
 午	wu5 huo5
+卓	zhuo1 zhuo2
 卖	mai5 mai4
 卜	bo5 bo1
 危	wei1 wei2
@@ -142594,6 +142597,7 @@ zuo5	咗
 呼	hu5 hu1
 咄	duo1 duo4
 咕	gu5 gu1
+哈	ha3 ha1
 哝	nong5 nong2
 哟	yo1 yao1
 哥	ge5 ge1
@@ -142729,6 +142733,7 @@ zuo5	咗
 携	xie2 xi1
 摸	mo5 mo1
 撷	xie2 jie2
+擂	lei4 lei2
 敛	lian3 lian4
 敞	chang5 chang3
 散	san5 san3
@@ -142838,6 +142843,7 @@ zuo5	咗
 篷	peng5 peng2
 粱	liang5 liang2
 精	jing5 jing1
+糊	hu1 hu2
 糊	hu5 hu2
 系	xi5 xi4
 紊	wen3 wen4
@@ -142871,6 +142877,7 @@ zuo5	咗
 艘	sou1 sao1
 芦	lu5 lu2
 花	hua5 hua1
+茸	rong1 rong2
 药	yao5 yao4
 荷	he5 he2
 莉	li5 li4
@@ -142884,6 +142891,7 @@ zuo5	咗
 蒙	meng3 meng2
 蔗	zhe5 zhe4
 蕃	bo1 fan1
+薄	bao2 bo2
 薇	wei1 wei2
 藩	fan1 fan2
 虎	hu5 hu1
@@ -142892,8 +142900,10 @@ zuo5	咗
 蝇	ying5 ying2
 蠡	li3 li2
 血	xue4 xie3
+衣	yi4 yi1
 袋	dai5 dai4
 袱	fu5 fu2
+裳	shang5 shang1
 褐	he4 he2
 褪	tui4 tun4
 西	xi5 xi1
@@ -142918,16 +142928,19 @@ zuo5	咗
 跌	die1 die2
 蹈	dao3 dao4
 蹊	qi1 xi1
+轧	zha2 ya4
 辑	ji5 ji2
 辰	chen5 chen2
 边	bian5 bian1
 过	guo5 guo4
 迫	pai3 po4
 迹	ji4 ji1
+逮	dai4 dai3
 道	dao5 dao4
 酬	chou5 chou2
 酵	jiao4 xiao4
 里	li5 li3
+钥	yue4 yao4
 钱	qian5 qian2
 铀	you2 you4
 铵	an3 an1
@@ -142997,6 +143010,8 @@ zuo5	咗
 上臂	shang4 bei4
 上颌	shang4 han2
 下不了台	xia4 bu4 liao3 tai2
+下子	xia4 zi5
+下种	xia4 zhong3
 下载	xia4 zai3
 下颌	xia4 han4
 不一会	bu4 yi1 hui3
@@ -143176,12 +143191,14 @@ zuo5	咗
 不顾一切	bu2 gu4 yi1 qie4
 不顾大局	bu2 gu4 da4 ju2
 不骄不躁	bu4 jiao1 bu2 zao4
+两分	liang3 fen1
 个个	ge4 ge5
 中用	zhong4 yong4
 中规中矩	zhong1 gui1 zhong1 ju3
 临洮	lin2 yao2
 为何	wei2 he2
 为啥	wei2 sha2
+为数	wei2 shu4
 主从	zhu3 zong4
 丽水	li4 shui3
 举棋不定	ju3 qi2 bu2 ding4
@@ -143221,6 +143238,7 @@ zuo5	咗
 低不就	di1 bu2 jiu4
 体己	ti3 ji3
 何不	he2 bu2
+何种	he2 zhong3
 作坊	zuo4 fang1
 作料	zuo2 liao4
 作践	zuo2 jian4
@@ -143230,8 +143248,11 @@ zuo5	咗
 侍从	shi4 zong4
 供不应求	gong1 bu2 ying4 qiu2
 供暖	gong4 nuan3
+供状	gong1 zhuang4
+供称	gong1 cheng1
 供认	gong1 ren4
 供词	gong1 ci2
+供述	gong1 shu4
 便宜行事	pian2 yi2 xing2 shi4
 便溺	bian4 ni4
 便秘	bian4 bi4
@@ -143255,6 +143276,7 @@ zuo5	咗
 值得	zhi2 de2
 值得一提	zhi2 de2 yi1 ti2
 值得一提的是	zhi2 de2 yi4 ti2 de5 shi4
+做为	zuo4 wei2
 做作	zuo4 zuo4
 傍晚	bang1 wan3
 傍若无人	pang2 ruo4 wu2 ren2
@@ -143269,7 +143291,9 @@ zuo5	咗
 公转	gong1 zhuan3
 六个	liu4 ge5
 六亲不认	liu4 qin1 bu2 ren4
+关云长	guan1 yun2 zhang3
 关卡	guan1 ka3
+兴叹	xing1 tan4
 兵不厌诈	bing1 bu2 yan4 zha4
 兵不血刃	bing1 bu2 xue4 ren4
 兽行	shou4 xing4
@@ -143282,17 +143306,26 @@ zuo5	咗
 凄切	qi1 qie1
 几个	ji3 ge5
 几匹	ji3 pi1
+几米	ji3 mi3
 出其不意	chu1 qi2 bu2 yi4
 出师不利	chu1 shi1 bu2 li4
 出言不逊	chu1 yan2 bu2 xun4
+凿子	zao2 zi5
 刀枪不入	dao1 qiang1 bu2 ru4
+刁难	diao1 nan2
+分出	fen1 chu1
+分叉	fen1 cha1
+分得	fen1 de2
 分枝	fen1 qi2
+分水	fen1 shui3
+分秒	fen1 miao3
 切中	qie1 zhong4
 切近	qie1 jin4
 刊载	kan1 zai4
 划出	hua2 chu1
 划得来	hua2 de2 lai2
 划著	hua2 zhe5
+刘少奇	liu2 shao3 qi2
 初露头角	chu1 lou4 tou2 jiao3
 刨床	pao2 chuang2
 利索	li4 suo3
@@ -143312,6 +143345,7 @@ zuo5	咗
 刻舟求剑	ke1 zhou1 qiu2 jian4
 刻薄	ke1 bo2
 刽子手	kuai4 zi5 shou3
+削价	xiao1 jia4
 削减	xiao1 jian3
 削发	xiao1 fa3
 削平	xiao1 ping2
@@ -143322,7 +143356,6 @@ zuo5	咗
 剖白	pou1 bo2
 剥削	bo1 xue4
 剥削阶级	bo1 xue4 jie1 ji2
-剥皮	bo1 pi2
 劈头	pi1 tou2
 力拼	li4 pan4
 力臂	li4 bei4
@@ -143331,6 +143364,7 @@ zuo5	咗
 势不可当	shi4 bu4 ke3 dang3
 勾搭	gou1 da1
 包涵	bao1 han2
+北朝鲜	bei3 chao2 xian1
 匹兹堡	pi1 zi1 bao3
 匹马单枪	pi1 ma3 dan1 qiang1
 十恶不赦	shi2 e4 bu2 she4
@@ -143368,6 +143402,7 @@ zuo5	咗
 可不	ke3 bu2
 可不是	ke3 bu2 shi4
 右臂	you4 bei4
+叽叽嘎嘎	ji1 ji1 ga1 ga1
 叽哩咕噜	ji1 li1 gu1 lu1
 吃不了	chi1 bu4 liao3
 吃不了兜著走	chi1 bu4 liao3 dou1 zhe5 zou3
@@ -143396,13 +143431,13 @@ zuo5	咗
 听天由命	ting4 tian1 you2 ming4
 听讼	ting4 song4
 吸著	xi1 zhe5
+周长	zhou1 zhang3
 呱呱	gu1 gu1
 呼哧	hu1 chi4
 咖哩	ga1 li3
 哀乐	ai1 le4
 品行	pin3 xing4
 哆嗦	duo1 suo1
-哈巴狗	ha1 ba1 gou3
 哑然	e4 ran2
 哥儿们	ge1 er1 men5
 哥儿俩	ge1 er1 lia3
@@ -143414,6 +143449,7 @@ zuo5	咗
 唯唯诺诺	wei3 wei3 nuo4 nuo4
 商量	shang1 liang2
 喀喇昆仑山	ka4 la3 kun1 lun2 shan1
+喀嚓	ka1 ca1
 喀布尔	ke4 bu4 er3
 喀麦隆	ke4 mai4 long2
 喜不自胜	xi3 bu2 zi4 sheng1
@@ -143439,9 +143475,11 @@ zuo5	咗
 坦白	tan3 bo2
 塞北	se4 bei3
 塞纳河	se4 na4 he2
+士子	shi4 zi5
 壮士断腕	zhuang4 shi4 duan4 wan3
 声名远播	sheng1 ming2 yuan3 bo4
 处女	chu4 nv3
+处女作	chu4 nv3 zuo4
 处女膜	chu4 nv3 mo2
 备而不用	bei4 er2 bu2 yong4
 外甥女	wai4 sheng1 nv3
@@ -143465,6 +143503,7 @@ zuo5	咗
 天与人归	tian1 yu4 ren2 gui1
 天公不作美	tian1 gong1 bu2 zuo4 mei3
 天呀	tian1 ya1
+天旋地转	tian1 xuan2 di4 zhuan3
 天晓得	tian1 xiao3 de2
 天有不测风云	tian1 you3 bu2 ce4 feng1 yun2
 天涯若比邻	tian1 ya2 ruo4 bi4 lin2
@@ -143475,6 +143514,7 @@ zuo5	咗
 奉养	feng4 yang4
 奋不顾身	fen4 bu2 gu4 shen1
 套套	tao4 tao4
+套种	tao4 zhong3
 奢靡	she1 mi3
 奥林匹亚	ao4 lin2 pi1 ya3
 奥林匹克	ao4 lin2 pi1 ke4
@@ -143512,6 +143552,7 @@ zuo5	咗
 寸步不让	cun4 bu4 bu2 rang4
 对不住	dui4 bu2 zhu4
 对不起	dui4 bu4 qi3
+对子	dui4 zi5
 射干	ye4 gan1
 将就	jiang1 jiu4
 小不点	xiao3 bu4 dian3
@@ -143522,6 +143563,7 @@ zuo5	咗
 少不得	shao3 bu4 de2
 少时	shao3 shi2
 尖削	jian1 xue4
+尖沙咀	jian1 sha1 ju3
 尸横遍野	shi1 heng2 pian4 ye3
 尽力	jin3 li4
 尽快	jin3 kuai4
@@ -143531,6 +143573,7 @@ zuo5	咗
 居丧	ju1 sang1
 居高不下	ju1 gao1 bu2 xia4
 展露	zhan3 lou4
+山不转路转	shan1 bu4 zhuan3 lu4 zhuan3
 崭露头角	zhan3 lou4 tou2 jiao3
 川芎	chuan1 qiong1
 左拥右抱	zuo3 yong1 you4 bao4
@@ -143541,6 +143584,8 @@ zuo5	咗
 己所不欲	ji3 suo3 bu2 yu4
 巴不得	ba1 bu4 de2
 巴尔喀什	ba1 er3 ke4 shi2
+巴尔干	ba1 er3 gan4
+巴尔干半岛	ba1 er3 gan4 ban4 dao3
 帆布	fan1 bu4
 带子	dai4 zi3
 席卷	xi2 juan4
@@ -143571,10 +143616,14 @@ zuo5	咗
 强忍	qiang3 ren3
 强攻	qiang3 gong1
 强行	qiang3 xing2
+强迫性	qiang2 po4 xing4
+强迫症	qiang2 po4 zheng4
+强逼	qiang2 bi1
 当仁不让	dang1 ren2 bu2 rang4
 当作	dang1 zuo4
 当做	dang1 zuo4
 当儿	dang1 er1
+当天	dang1 tian1
 当成	dang1 cheng2
 当断不断	dang1 duan4 bu2 duan4
 当真	dang1 zhen1
@@ -143644,6 +143693,7 @@ zuo5	咗
 打发	da3 fa1
 打哈哈	da3 ha1 ha1
 打拼	da3 pan4
+打擂台	da3 lei4 tai2
 打烊	da3 yang2
 打躬作揖	da3 gong1 zuo1 yi1
 打量	da3 liang4
@@ -143657,11 +143707,15 @@ zuo5	咗
 折本	zhe2 ben3
 护发	hu4 fa3
 披露	pi1 lou4
+抹掉	mo3 diao4
+抹粉	mo3 fen3
+抹胸	mo3 xiong1
 押解	ya1 jie3
 拉杆	la1 gan3
 拌种	ban4 zhong4
 拖累	tuo1 lei4
 拗不过	ao4 bu2 guo4
+招供	zhao1 gong1
 招权纳贿	zhao1 quan2 na4 hui3
 招架不住	zhao1 jia4 bu2 zhu4
 拦不住	lan2 bu2 zhu4
@@ -143675,6 +143729,8 @@ zuo5	咗
 挎包	ku1 bao1
 挑大梁	tiao1 da4 liang2
 挑拨离间	tiao1 bo1 li2 jian4
+挑花	tiao1 hua1
+挑起	tiao1 qi3
 挖苦	wa1 ku3
 挟带	jia2 dai4
 挣脱	zheng1 tuo1
@@ -143701,6 +143757,7 @@ zuo5	咗
 摹刻	mo2 ke1
 撇清	pie1 qing1
 撒克逊	sa4 ke4 xun4
+撒哈拉沙漠	sa1 ha1 la1 sha1 mo4
 撒播	sa3 bo4
 撬动	qiao1 dong4
 播下	bo4 xia4
@@ -143715,7 +143772,6 @@ zuo5	咗
 播送	bo4 song4
 播音	bo4 yin1
 播音员	bo4 yin1 yuan2
-擂台	lei2 tai2
 操行	cao1 xing4
 攘夺	rang2 duo2
 攻其不备	gong1 qi2 bu2 bei4
@@ -143731,8 +143787,13 @@ zuo5	咗
 教研	jiao1 yan2
 教研室	jiao1 yan2 shi4
 教诲	jiao4 hui3
+散射	san4 she4
+散居	san4 ju1
 散播	san4 bo4
+散碎	san4 sui4
+散见	san4 jian4
 敬而远之	jing4 er2 yuan4 zhi1
+数据处理	shu4 ju4 chu4 li3
 数见不鲜	shuo4 jian4 bu4 xian3
 整个	zheng3 ge5
 文不对题	wen2 bu2 dui4 ti2
@@ -143758,6 +143819,7 @@ zuo5	咗
 明人不做暗事	ming2 ren2 bu2 zuo4 an4 shi4
 明晃晃	ming2 huang4 huang4
 明朝	ming2 zhao1
+星子	xing1 zi5
 春华	chun1 hua1
 春华秋实	chun1 hua1 qiu1 shi2
 春播	chun1 bo4
@@ -143766,6 +143828,10 @@ zuo5	咗
 晃晃悠悠	huang4 huang4 you1 you1
 晃荡	huang4 dang4
 晓得	xiao3 de2
+晕机	yun1 ji1
+晕染	yun1 ran3
+晕船	yun1 chuan2
+晕车	yun1 che1
 暴露	pu4 lu4
 曲度	qu1 du4
 曲棍球	qu1 gun4 qiu2
@@ -143773,18 +143839,23 @@ zuo5	咗
 曲阳	qu1 yang2
 曲霉	qu2 mei2
 曲高和寡	qu3 gao1 he2 gua3
+更深	geng4 shen1
 最长	zui4 zhang3
 有条不紊	you3 tiao2 bu2 wen4
 有眼不识泰山	you3 yan3 bu2 shi4 tai4 shan1
 朋比为奸	peng2 bi4 wei2 jian1
 朝阳	zhao1 yang2
 朝鲜	chao2 xian1
+朝鲜人	chao2 xian1 ren2
+朝鲜半岛	chao2 xian1 ban4 dao3
+朝鲜语	chao2 xian1 yu3
 木刻	mu4 ke1
 木杆	mu4 gan3
 木犀	mu4 xi1
 木讷	mu4 na4
 木贼	mu4 ze2
 朱子	zhu1 zi3
+机种	ji1 zhong3
 杀人不见血	sha1 ren2 bu2 jian4 xie3
 杏子	xing4 zi3
 条播	tiao2 bo4
@@ -143798,15 +143869,18 @@ zuo5	咗
 枇杷	pi2 pa2
 枕戈待旦	zhen4 ge1 dai4 dan4
 枕藉	zhen4 jie4
+林间	lin2 jian1
 枯萎	ku1 wei1
 架不住	jia4 bu2 zhu4
 架势	jia4 shi4
 架式	jia4 shi4
 染坊	ran3 fang1
+栅极	zha4 ji2
 栅栏	zha4 lan2
 标准杆	biao1 zhun3 gan3
 栉比	jie2 bi4
 栓塞	shuan1 sai1
+栖居	qi1 ju1
 校官	jiao4 guan1
 校本	jiao4 ben3
 核子	he2 zi3
@@ -143849,6 +143923,7 @@ zuo5	咗
 汗流浃背	han4 liu2 jia2 bei4
 沏茶	qi4 cha2
 没法子	mei2 fa2 zi5
+没药	mei2 yao4
 没齿不忘	mo4 chi3 bu2 wang4
 河水不犯井水	he2 shui3 bu2 fan4 jing3 shui3
 油坊	you2 fang1
@@ -143872,6 +143947,7 @@ zuo5	咗
 浑沌	hun4 dun4
 浣熊	wan3 xiong2
 海军陆战队	hai3 jun1 liu4 zhan4 dui4
+海陆空	hai3 lu4 kong1
 涨红	zhang3 hong2
 混乱	hun3 luan4
 混响	hun3 xiang3
@@ -143884,6 +143960,7 @@ zuo5	咗
 渑池	min3 chi2
 游移不定	you2 yi2 bu2 ding4
 湮灭	yan1 mie4
+溃散	kui4 san4
 源源不断	yuan2 yuan2 bu2 duan4
 溜达	liu1 da1
 满山遍野	man3 shan1 pian4 ye3
@@ -143894,10 +143971,14 @@ zuo5	咗
 澎湃	peng1 pai4
 炮仗	pao2 zhang4
 炮烙	pao2 lao4
+炸糕	zha4 gao1
+炸薯条	zha4 shu3 tiao2
+炸鱼	zha4 yu2
 点播	dian3 bo4
 点数	dian3 shu3
 点著	dian3 zhao2
 烙铁	lao4 tie3
+烟卷	yan1 juan3
 烟筒	yan1 tong3
 烷基	wan3 ji1
 熙攘	xi1 rang2
@@ -143906,6 +143987,7 @@ zuo5	咗
 熟路	shu2 lu4
 爱不释手	ai4 bu2 shi4 shou3
 爱乐	ai4 yue4
+爱民如子	ai4 min2 ru2 zi5
 爷儿们	ye2 er1 men5
 爷儿俩	ye2 er1 lia3
 版刻	ban3 ke1
@@ -143932,6 +144014,7 @@ zuo5	咗
 电子书	dian4 zi3 shu1
 画卷	hua4 juan4
 留一手	liu2 yi4 shou3
+留难	liu2 nan2
 番石榴	fan1 shi2 liu3
 疏而不漏	shu1 er2 bu2 lou4
 疖子	jie2 zi5
@@ -143940,6 +144023,7 @@ zuo5	咗
 痛痛快快	tong4 tong4 kuai4 kuai4
 瘦削	shou4 xue4
 瘦骨嶙峋	shou4 gu3 lin2 xun1
+瘪三	bie3 san1
 瘴气	zhang1 qi4
 瘴疠	zhang1 li4
 癞蛤蟆	lai4 ge2 ma5
@@ -143951,6 +144035,7 @@ zuo5	咗
 皇历	huang2 li4
 皮笑肉不笑	pi2 xiao4 rou4 bu2 xiao4
 皱褶	zhou4 zhe2
+监事	jian1 shi4
 盗伐	dao4 fa2
 目不暇给	mu4 bu4 xia2 ji3
 目不识丁	mu4 bu2 shi4 ding1
@@ -143969,6 +144054,7 @@ zuo5	咗
 看得起	kan4 de2 qi3
 真个	zhen1 ge5
 真人不露相	zhen1 ren2 bu2 lou4 xiang4
+眩晕	xuan4 yun1
 眼不见为净	yan3 bu2 jian4 wei2 jing4
 睚眦	yai2 zi4
 瞟一眼	piao3 yi4 yan3
@@ -143976,6 +144062,7 @@ zuo5	咗
 瞧不起	qiao2 bu4 qi3
 瞭望台	liao3 wang4 tai2
 石刻	shi2 ke1
+石子	shi2 zi5
 石榴	shi2 liu2
 砝码	fa2 ma3
 硬朗	ying4 lang3
@@ -143983,6 +144070,8 @@ zuo5	咗
 碌碡	lu4 du2
 碑帖	bei1 tie3
 磨坊	mo2 fang3
+磨子	mo4 zi5
+磨碎	mo2 sui4
 磨豆腐	mo2 dou4 fu3
 磨蹭	mo2 ceng4
 神曲	shen2 qu2
@@ -143990,8 +144079,10 @@ zuo5	咗
 禁不住	jin1 bu2 zhu4
 禁不起	jin1 bu4 qi3
 秋播	qiu1 bo4
+种地	zhong3 di4
 种子	zhong3 zi3
 种子岛	zhong3 zi3 dao3
+种苗	zhong3 miao2
 种麻	zhong4 ma2
 称职	cheng4 zhi2
 稍息	shao1 xi2
@@ -143999,10 +144090,12 @@ zuo5	咗
 穴位	xue2 wei4
 穴道	xue2 dao4
 空位	kong1 wei4
+空余	kong1 yu2
 空档	kong1 dang3
 空白	kong1 bai2
 空穴	kong1 xue4
 空钟	kong1 zhong1
+窗明几净	chuang1 ming2 ji3 jing4
 窘困	jun3 kun4
 窘态	jun3 tai4
 窝窝头	wo1 wo1 tou2
@@ -144017,8 +144110,11 @@ zuo5	咗
 第五个	di4 wu3 ge5
 第六个	di4 liu4 ge5
 第四个	di4 si4 ge5
+笼络	long2 luo4
+笼罩	long2 zhao4
 答不答应	da1 bu4 da1 ying1
 答应	da1 ying4
+答腔	da2 qiang1
 算不上	suan4 bu2 shang4
 算子	suan4 zi3
 箪食壶浆	dan1 si4 hu2 jiang1
@@ -144031,6 +144127,7 @@ zuo5	咗
 糊弄	hu2 nong4
 糌粑	zan2 ba1
 紫禁城	zi3 jin1 cheng2
+累加	lei3 jia1
 累及	lei4 ji2
 累累	lei3 lei3
 累赘	lei2 zhui4
@@ -144051,25 +144148,32 @@ zuo5	咗
 纹丝不动	wen2 si1 bu2 dong4
 绉纱	zhou4 sha1
 经不起	jing1 bu4 qi3
+经卷	jing1 juan3
 经营不善	jing1 ying2 bu2 shan4
 结子	jie2 zi3
 结巴	jie2 ba5
 结结实实	jie1 jie1 shi2 shi2
+给与	gei3 yu3
 给予	gei3 yu3
 给付	ji3 fu4
 绝不	jue2 bu2
+绝处逢生	jue2 chu4 feng2 sheng1
 综合体	zong1 he2 ti3
 缓不济急	huan3 bu2 ji4 ji2
 编发	bian1 fa3
+缝线	feng4 xian4
 置之不顾	zhi4 zhi1 bu2 gu4
 美不胜收	mei3 bu4 sheng1 shou1
 羧酸	zui1 suan1
+翻供	fan1 gong1
 老一套	lao3 yi2 tao4
 老一辈	lao3 yi2 bei4
+老处女	lao3 chu4 nv3
 老子	lao3 zi3
 老学究	lao3 xue2 jiu1
 老泪纵横	lao3 lei4 zong1 heng2
 老父	lao3 fu3
+耙子	ba4 zi5
 耳朵眼	er3 duo1 yan3
 肚子	du3 zi5
 背著	bei1 zhe5
@@ -144082,6 +144186,7 @@ zuo5	咗
 脉冲	mo4 chong1
 脊梁	ji3 liang2
 脑膜炎	nao3 mo4 yan2
+脸皮薄	lian3 pi2 bao2
 腋臭	ye4 chou4
 腕力	wan3 li4
 腕骨	wan3 gu3
@@ -144116,14 +144221,19 @@ zuo5	咗
 苜蓿	mu4 su4
 苯并芘	ben3 bing4 bi4
 茅厕	mao2 ce4
+茎干	jing1 gan4
 茬口	chi2 kou3
+茶坊	cha2 fang1
 草庵	cao3 an4
 荨麻	xun2 ma2
+荷叶	he2 ye4
+荷塘	he2 tang2
 荸荠	bo2 ji4
 莨菪	lang2 dang4
 莫不	mo4 bu2
 莫不是	mo4 bu2 shi4
 萎缩	wei1 suo1
+萎靡	wei3 mi2
 萎靡不振	wei1 mi3 bu2 zhen4
 落下	lao4 xia4
 落发	luo4 fa3
@@ -144145,10 +144255,9 @@ zuo5	咗
 蓖麻子	bi4 ma2 zi3
 蓦地	mo4 di4
 蕹菜	yong1 cai4
-薄片	bo2 pian4
-薄饼	bo2 bing3
 藏头露尾	cang2 tou2 lou4 wei3
 虹鳟	hong2 zun4
+虾子	xia1 zi5
 蚀刻	shi2 ke1
 蚂蚱	ma3 zha4
 蚊子	wen2 zi3
@@ -144161,8 +144270,6 @@ zuo5	咗
 行不通	xing2 bu4 tong1
 行规	hang2 gui1
 衣不蔽体	yi1 bu2 bi4 ti3
-衣裳	yi1 shang1
-衣锦还乡	yi1 jin3 huan2 xiang1
 补丁	bu3 ding1
 补钉	bu3 ding1
 表露	biao3 lou4
@@ -144203,20 +144310,25 @@ zuo5	咗
 说不过去	shuo1 bu2 guo4 qu4
 说得过去	shuo1 de2 guo4 qu4
 说服力	shui4 fu2 li4
+诸葛	zhu1 ge2
 读数	du2 shu3
 调处	tiao2 chu3
+调调	diao4 diao4
 谆谆教诲	zhun1 zhun1 jiao4 hui3
 谈不上	tan2 bu2 shang4
 谥号	shi4 hao2
 谩骂	man2 ma4
 豁出去	huo1 chu1 qu4
+豁口	huo1 kou3
 负载	fu4 zai3
 贪多嚼不烂	tan1 duo1 jiao2 bu2 lan4
+费米子	fei4 mi3 zi5
 赔不是	pei2 bu2 shi4
 赤身露体	chi4 shen1 lou4 ti3
 赤道几内亚	chi4 dao4 ji3 nei4 ya3
 赶得及	gan3 de5 ji2
 起哄	qi3 hong1
+超强	chao1 qiang2
 跃然纸上	yao4 ran2 zhi3 shang4
 跌跌撞撞	die2 die2 zhuang4 zhuang4
 跑遍	pao3 pian4
@@ -144229,8 +144341,14 @@ zuo5	咗
 车辙	che1 che4
 车长	che1 zhang3
 车骑	che1 ji4
+转弯抹角	zhuan3 wan1 mo3 jiao3
 转播	zhuan3 bo4
+转盘	zhuan3 pan2
+转败为胜	zhuan3 bai4 wei2 sheng4
 转转	zhuan3 zhuan3
+转轴	zhuan3 zhou2
+转速	zhuan3 su4
+轮转	lun2 zhuan3
 轰动一时	hong1 dong4 yi4 shi2
 轻佻	qing1 tiao2
 轻车熟路	qing1 ju1 shou2 lu4
@@ -144252,6 +144370,8 @@ zuo5	咗
 过得去	guo4 de5 qu4
 过意不去	guo4 yi4 bu2 qu4
 过目不忘	guo4 mu4 bu2 wang4
+过载	guo4 zai3
+运载	yun4 zai3
 这一下	zhe4 yi2 xia4
 这一来	zhe4 yi4 lai2
 这么著	zhe4 mo5 zhao2
@@ -144264,6 +144384,7 @@ zuo5	咗
 述而不作	shu4 er2 bu2 zuo4
 逐个	zhu2 ge5
 逛逛	guang4 guang4
+逼供	bi1 gong1
 道行	dao4 hang2
 邂逅	xie4 gou4
 邋遢	la2 ta4
@@ -144285,6 +144406,7 @@ zuo5	咗
 采伐	cai3 fa2
 采邑	cai4 yi4
 里外不是人	li3 wai4 bu2 shi4 ren2
+里长	li3 zhang3
 重播	chong2 bo4
 重晶石	chong2 jing1 shi2
 重氮化	chong4 dan4 hua4
@@ -144303,6 +144425,7 @@ zuo5	咗
 铣床	xian3 chuang2
 铺垫	pu4 dian4
 铺盖	pu4 gai4
+铺轨	pu4 gui3
 锋芒毕露	feng1 mang2 bi4 lou4
 镂刻	lou4 ke1
 镌刻	juan1 ke1
@@ -144329,6 +144452,7 @@ zuo5	咗
 难为	nan2 wei2
 难处	nan2 chu3
 难得一见	nan2 de2 yi2 jian4
+难色	nan2 se4
 雀儿山	que4 er1 shan1
 雇佣	gu4 yong4
 雕刻	diao1 ke1
@@ -144337,7 +144461,9 @@ zuo5	咗
 雪白	xue4 bai2
 零散	ling2 san3
 零零散散	ling2 ling2 san3 san3
+霓裳	ni2 shang5
 露出	lou4 chu1
+露头	lu4 tou2
 露齿	lou4 chi3
 非得	fei1 de2
 靠不住	kao4 bu2 zhu4
