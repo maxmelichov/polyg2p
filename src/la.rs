@@ -51,10 +51,10 @@ fn plain(c: char) -> char {
 const QUANTITY: &str = include_str!("../data/la_quantity.txt");
 
 /// 2nd-conjugation stems: the infinitive and imperfect subjunctive in `-ēre -ērī -ērem` (3rd: `-ere`, short).
-const CONJ2: &str = "hab vid mon doc tim ten man mov iac plac tac pat lat lic sed ard aug cav cens deb del dol eg exerc coerc arc fav fl flor gaud haer \
- horr iub langu luc lug maer mer misc mord nit noc oport pall pav pend suad pud rid spond splend stud stup sorb tep terr tond torqu \
- torr tum turg urg val ver vig vir vov cal car pl fat fit pollic miser med tin hib displic retic ol sil sol cand frig rig alg fulg indulg mulg terg \
- squal sord tab torp poll prand conniv ferv ud mad cand liv niv strid hort torr vieg aeg alb can clar flacc iub";
+const CONJ2: &str = "hab vid mon doc tim ten man mov iac plac tac pat lat ^lic sed ard aug cav cens deb del dol ^eg ^indig exerc coerc ^arc fav fl flor gaud haer \
+ horr iub langu luc lug maer mer misc mord nit noc oport pall pav pend suad pud rid spond splend stud stup sorb tep terr tond torqu torr tum \
+ turg ^urg val ver vig vir vov cal car pl fat fit pollic miser med tin hib displic retic ^ol ^redol sil sol cand frig ^rig alg fulg indulg \
+ mulg terg squal sord tab torp poll prand conniv ferv mad liv niv strid hort vieg aeg alb clar flacc possid obsid praesid";
 
 /// 4th-conjugation stems (and compounds of `eo`): `-īmus -ītis -ītur`, where the 3rd conjugation has a short i.
 const CONJ4: &str = "aud ven sent ^sc nesc dorm fin mun mol nutr pun sepel vest serv reper comper aper oper sal haur vinc sanc fulc farc sarc part sort ment \
@@ -83,6 +83,8 @@ fn quantities() -> &'static std::collections::HashMap<String, Vec<Entry>> {
         for st in CONJ2.split_whitespace() {
             m.entry(format!("{st}er")).or_default().push((vec!["e", "i", "em", "es", "et", "ent", "emus", "etur"], true));
         }
+        // dividere is not a compound of videre
+        m.entry("divider".into()).or_default().push((vec![], false));
         for st in CONJ4.split_whitespace() {
             m.entry(format!("{st}im")).or_default().push((vec!["us", "ur"], true));
             m.entry(format!("{st}it")).or_default().push((vec!["is", "ur", "e"], true));
@@ -565,7 +567,7 @@ mod tests {
             ("sanctus", "sˈaŋktʊs"),
             ("philosophia", "pʰɪlɔsˈɔpʰɪa"),
             ("puella", "pʊˈɛlla"),
-            ("amicus", "ˈamɪkʊs"),
+            ("amicus", "amˈiːkʊs"),
             ("civitas", "kˈɪwɪtas"),
             ("veni", "wˈɛnɪ"),
             ("pax", "pˈaks"),
@@ -576,6 +578,27 @@ mod tests {
             ("rēgīna", "reːɡˈiːna"),
             ("ōrātiō", "oːrˈaːtɪoː"),
             ("cōnsul", "kˈoːnsʊl"),
+        ] {
+            assert_eq!(word(w), p, "{w}");
+        }
+    }
+
+    #[test]
+    fn penult_from_morphology() {
+        for (w, p) in [
+            ("regina", "rɛɡˈiːna"),
+            ("fortuna", "fɔrtˈuːna"),
+            ("habere", "habˈeːrɛ"),
+            ("capere", "kˈapɛrɛ"),
+            ("legere", "lˈɛɡɛrɛ"),
+            ("colere", "kˈɔlɛrɛ"),
+            ("dividere", "dɪwˈɪdɛrɛ"),
+            ("romanus", "rɔmˈaːnʊs"),
+            ("oculus", "ˈɔkʊlʊs"),
+            ("cogito", "kˈɔɡɪtɔ"),
+            ("virtutem", "wɪrtˈuːtɛm"),
+            ("iniuria", "ɪnjˈʊrɪa"),
+            ("adhuc", "adhˈʊk"),
         ] {
             assert_eq!(word(w), p, "{w}");
         }
