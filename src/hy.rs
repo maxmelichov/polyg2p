@@ -6,16 +6,21 @@
 //! ռ `r` always), `ɪ` for յ after a vowel (`ձայն` dzˈaɪn) and `j` elsewhere, `vo` for a word-initial ո and
 //! `je` for a word-initial ե, ու as `u`, և as `ev` (`jev` word-initially and after a vowel).
 //!
-//! Stress (espeak's placement, measured on 3 000 words): `ˈ` before the vowel of the last syllable,
-//! `ˌ` on every odd syllable (1st, 3rd, ...) up to but not including the penultimate.
+//! Stress (`ˈ` before the vowel): the last syllable whose vowel is not ə, so the article -ը, the possessives -ս -դ and
+//! every inserted schwa stay outside it (մեկը mˈekə). Exceptions: -իա (Գերմանիա ɡermˈania), ordinals in -երորդ
+//! (վեցերորդ vˈetsʰeɹortʰ) and a short list of adverbs and names. `ˌ` stands on every odd syllable (1st, 3rd, ...) up to
+//! but not including the penultimate.
 //!
-//! A schwa is written for an unwritten vowel in a word-initial two-consonant cluster (`բրդյա` bərdjˈa,
-//! `քնար` kʰənˈar), except a sibilant before an obstruent (`ստանալ` stanˈal, `սպիտակ` spitˈak), as espeak and
-//! the Wiktionary data do. Inside a word, r between two consonants and n/m between two obstruents take a schwa
-//! before them (ակնկալիք akənkalˈikʰ), as do a final ռն (խառն χˈarən) and a final vs (ևս jˈevəs).
+//! Schwa: Armenian writes no vowel in most consonant clusters. The insertion follows the syllable template of
+//! Dolatian (2023) and the JIPA illustration (Seyfarth, Dolatian et al. 2023), an onset of one consonant (plus j) and a
+//! coda of falling sonority: գրտնակ ɡərtnˈak, պղնձարջասպ pəʀəndz-, ակնկալիք akənkalˈikʰ, համր hˈaməɹ, սառն sˈarən. A
+//! sibilant before a stop needs none at the start of a word (ստանալ), nor do the clusters of recent loans (պրոտոն,
+//! Ֆրանսիա). A root that begins with a schwa keeps it in a compound (լուսանկար lusanəkˈar).
 //!
-//! Voicing: դ and ձ after ր are voiceless aspirates (վարդ vˈartʰ, բարձր), and գ ջ too before an obstruent or ն;
-//! ջ is tʃʰ in the roots առաջ, մեջ, միջ; վ after a vowel before a voiceless obstruent is f (Մովսես mofsˈes).
+//! Voicing: the letters բ դ գ ձ ջ are voiceless aspirates in a closed set of roots (հոգի hokʰˈi, կենդանի kentʰanˈi, մեջ
+//! mˈetʃʰ, օձ ˈotsʰ), listed below from general knowledge of the language; դ and ձ after ր are so by default (վարդ
+//! vˈartʰ), with the exceptions listed. ղ is χ before a voiceless consonant, վ is f there (Մովսես mofsˈes).
+//! ի before a vowel is `j` after the first syllable (ֆրանսիացի fɹansjatsʰˈi), a vowel in it (միակ miˈak) and in final -իա.
 
 use crate::Out;
 
@@ -71,164 +76,380 @@ fn is_vowel(p: &str) -> bool {
     matches!(p, "a" | "e" | "i" | "o" | "u" | "ə" | "ɪ")
 }
 
-/// Roots in which ջ is read tʃʰ; the second field is the index of ջ in the root.
-const ROOTS_TSH: [(&str, usize); 3] = [("առաջ", 3), ("մեջ", 2), ("միջ", 2)];
+/// Roots written with a voiced letter and read with a voiceless aspirate, each with its spelling by sound. `^` binds the
+/// root to the start of the word, `$` to its end.
+#[rustfmt::skip]
+const ASPIRATED: &[(&str, &str)] = &[
+    // բ
+    ("հակոբ", "հակոփ"), ("սերոբ", "սերոփ"), ("քերոբ", "քերոփ"), ("^խաբել", "խափել"), ("^խաբե", "խափե"), ("^խաբվ", "խափվ"), ("^խաբն", "խափն"), ("^խաբու", "խափու"), ("շաբաթ", "շափաթ"), ("շաբթ", "շափթ"), ("գաբրիել", "գափրիել"), ("^իբր", "իփր"), ("համբույր", "համփույր"), ("համբյուր", "համփյուր"),
+    ("համբուր", "համփուր"), ("համբեր", "համփեր"), ("^երբ", "երփ"), ("սուրբ", "սուրփ"), ("^սրբ", "սրփ"), ("նուրբ", "նուրփ"), ("^նրբ", "նրփ"), ("լիրբ", "լիրփ"), ("^լրբ", "լրփ"), ("ուրբաթ", "ուրփաթ"), ("^հարբ", "հարփ"),
+    ("^դարբին", "դարփին"), ("^արբ", "արփ"), ("^որբ", "որփ"), ("ձերբ", "ձերփ"), ("վամբ$", "վամփ"), ("մամբ$", "մամփ"), ("յամբ$", "յամփ"), ("բխ", "փխ"),
+    // գ
+    ("^ձգ", "ձք"), ("աձգ", "աձք"), ("ձիգ", "ձիք"), ("օգն", "օքն"), ("օգտ", "օքտ"), ("օգուտ", "օքուտ"), ("^հոգ", "հոք"), ("ահոգ", "ահոք"), ("^թագ", "թաք"), ("^ծագ", "ծաք"), ("ածագ", "ածաք"), ("հագնվ", "հաքնվ"), ("^հագ", "հաք"), ("^զուգ", "զուք"), ("^զույգ", "զույք"),
+    ("վարագույր", "վարաքույր"), ("^տագր", "տաքր"), ("^տեգ", "տեք"), ("գրիգոր", "գրիքոր"), ("^էգ", "էք"), ("կարագ", "կարաք"), ("^մուգ", "մուք"), ("պատարագ", "պատարաք"), ("^ձագ", "ձաք"), ("^ճիգ", "ճիք"), ("^ճգն", "ճքն"), ("^սուգ", "սուք"), ("^սգ", "սք"),
+    ("գոգ$", "գոք"), ("^ոգ", "ոք"), ("^թարգման", "թարքման"), ("նորոգ", "նորոք"), ("^գգվ", "գքվ"), ("^ավագ", "ավաք"), ("նժույգ", "նժույք"), ("^շոգ", "շոք"), ("^սագ$", "սաք"), ("^կարգ", "կարք"), ("ակարգ", "ակարք"), ("^միրգ", "միրք"), ("^մրգ", "մրք"), ("գևորգ", "գևորք"), ("^երգ", "երք"),
+    ("ողբերգ", "ողբերք"), ("կատակերգ", "կատակերք"), ("այլերգ", "այլերք"), ("^մեներգ", "մեներք"), ("վերջերգ", "վերջերք"), ("պարերգ", "պարերք"), ("^մարգար", "մարքար"), ("^մարգագ", "մարքագ"), ("^սարգ", "սարք"), ("արգել", "արքել"), ("^արգելք", "արքելք"),
+    // դ
+    ("^օդ", "օթ"), ("վառոդ", "վառոթ"), ("սեդրակ", "սեթրակ"), ("անդադար", "անդաթար"), ("ընդուն", "ընթուն"), ("ընդամ", "ընթամ"), ("ընդհան", "ընթհան"), ("ընդարձ", "ընթարձ"), ("ընդարմ", "ընթարմ"), ("ընդմեջ", "ընթմեջ"), ("խնդր", "խնթր"), ("խնդիր", "խնթիր"),
+    ("կենդան", "կենթան"), ("^անդամ", "անթամ"), ("անանդամ", "անանթամ"), ("^դադար", "դաթար"), ("^գդալ", "գթալ"), 
+    // ձ
+    ("^օձ", "օց"), ("դեղձ", "դեղց"),
+    // ջ
+    ("առաջ", "առաչ"), ("մեջ", "մեչ"), ("միջ", "միչ"), ("^աջ$", "աչ"), ("^աջի", "աչի"), ("^աջլ", "աչլ"), ("^աջակ", "աչակ"), ("^իջն", "իչն"), ("^իջե", "իչե"), ("^իջա", "իչա"), ("^զղջ", "զղչ"), ("զիջ", "զիչ"), ("ոջիլ", "ոչիլ"), ("առջ", "առչ"), ("քրոջ", "քրոչ"), ("ողջ", "ողչ"), ("աղջիկ", "աղչիկ"), ("աղջկ", "աղչկ"), ("^վերջ", "վերչ"), ("ավերջ", "ավերչ"), ("անվերջ", "անվերչ"), ("^արջ", "արչ"), ("^թրջ", "թրչ"), ("^քրջ", "քրչ"), ("թուրջ", "թուրչ"),
+];
 
-/// The root occurs in `src` with its marked letter at position `i`, and is not the surname suffix -ջյան.
-fn in_root(src: &[char], i: usize, roots: &[(&str, usize)]) -> bool {
-    if src.get(i + 1) == Some(&'յ') && src.get(i + 2) == Some(&'ա') && src.get(i + 3) == Some(&'ն') && i + 4 == src.len() {
-        return false;
+/// Roots that keep d or dz after ր.
+#[rustfmt::skip]
+const VOICED_AFTER_R: &[&str] = &[
+    "հորդա", "նարդի", "սարդ", "հրդեհ", "քուրդ", "^քրդ", "խլուրդ", "^լորդ", "^կորդ", "ակորդ", "ռեկորդ", "^նորդ", "ուրդիս", "^գերդաստ", "^արդի$", "^արդիա", "բորդ", "^հարդ", "հորդոր", "խարդախ", "լոմբարդ", "կարդինալ", "քարդաշ", "ռիչարդ", "^հորդ$", "մակարդ", "թակարդ", "կախարդ", "դղրդ", "դղիրդ", "դղորդ", "ֆորդ", "^խորդ", "^դարդ", "բարդի", "ուրդու", "երդամ", "վերդի", "^ներդ", "արդյամբ",
+    "արձան", "արձագ", "մորձ", "հերձ", "լորձ", "ձորձ", "ուղերձ", "մերձ", "քուրձ", "խոլորձ",
+];
+
+/// Roots beginning with a schwa syllable, which they keep after the linking vowel of a compound.
+#[rustfmt::skip]
+const SCHWA_ROOTS: &[&str] = &[
+    "մտած", "մտութ", "նկար", "նշան", "նմուշ", "նման", "գնաց", "բնակ", "պտուղ", "պտուկ", "պզուկ", "ծծիչ", "թթու", "թթվ", "պսակ", "կշիռ", "սխալ", "սրահ", "զրույց", "հրավեր", "հրեշ", "վճար", "վթար", "նվեր", "նվագ", "նվաճ", "գլուխ", "գլոր", "բլիթ", "դրամ", "քրոջ",
+    "շքեղ", "շփոթ", "շփակ", "խցիկ", "խնամ", "մթերք", "մղում", "մղձ", "գրպան", "խնձոր", "ջրվեժ",
+];
+
+/// Starts of loans whose first cluster has no schwa, besides ֆլ ֆր, պր- and the clusters of sibilant and stop.
+#[rustfmt::skip]
+const LOAN_STARTS: &[&str] = &[
+    "գրան", "գրեն", "գրեյ", "գրավիտ", "գրոս", "գրիգ", "գրիք", "գրիժ", "գլադ", "գլաս", "գլեն", "գլյ", "դրամատ", "դրասխ", "կրիկ", "կրեդ", "կրեմ", "կրեո", "կրեա", "կրես", "կրաս", "կրիպ", "բրազ", "բրատ", "բրետ", "բրեն", "բրեժ", "բրիտ", "բրյ", "բրոն", "բրոկ", "բրուտ", "բրուց", "բրուն", "բրահմ",
+    "տրիպ", "տրիբ", "տրոմ", "տրոլ", "տրոց", "տրոպ", "տրան", "տրայ", "տրակ", "տրապ", "տրավ", "տրեն", "տրամվ", "տրիլ", "տրիո", "տրուս", "քրոմ", "քրիստ", "խրուշչ", "խրիմ", "խրիզ", "կլար", "կլիմ", "կլեր", "կլուբ", "կլաս", "կլին", "կլոն", "պլ", "բլոգ", "բլոկ", "պռո", "պռա",
+    "սվ", "շվ", "քս", "սմոգ", "սմոլ", "սմար", "սմետ", "սլով", "սլավ", "սլայ", "սնուկ", "սնոբ", "վլադ", "քլոր", "քլին", "քվար", "քվազ", "տվեր", "գվին", "գվատ", "կվաս", "կվան", "թվիտ", "թվիթ", "թրեյ", "թրեն", "ղրիմ", "շլագ", "դնեստր", "փսիխ", "ցխինվ", "զմյ",
+];
+
+/// Native words with a schwa in the clusters that loans leave alone.
+#[rustfmt::skip]
+const NATIVE_STARTS: &[&str] = &["պրծ", "պրկ", "պրակ$", "պրաս", "պրպտ", "սվին$", "սվոր", "սվաղ", "քսան", "քսակ", "քսել", "քսուք", "պլոկ", "պլոճ", "պլուզ", "շվար", "շվաք"];
+
+/// Words stressed before the last syllable: the number of full vowels from the stressed one to the end.
+#[rustfmt::skip]
+const EARLY_STRESS: &[(&str, usize)] = &[
+    ("միթե", 2), ("դաժե", 2), ("գրեթե", 2), ("գոնե", 2), ("գուցե", 2), ("իհարկե", 2), ("որպեսզի", 2), ("երբևէ", 3), ("որևէ", 3), ("որևիցե", 4), ("նույնպես", 2), ("նույնիսկ", 2), ("արդյոք", 2), ("կարծես", 2), ("մանավանդ", 2), ("եվրո", 2), ("բրավո", 2),
+    ("ուկրաինա", 2), ("ամերիկա", 3), ("աֆրիկա", 3), ("կորեա", 2), ("կուբա", 2), ("գվինեա", 2), ("օդեսա", 2), ("վարշավա", 2), ("վիեննա", 2), ("վենեսուելա", 2), ("սահարա", 2), ("ռուանդա", 2), ("ուգանդա", 2), ("ռիգա", 2), ("պրահա", 2), ("ճամայկա", 2), ("նիկարագուա", 3), ("մեքսիկա", 3),
+    ("կանադա", 3), ("կոստառիկա", 2), ("գանա", 2), ("քենիա", 3), ("մարոկկո", 2), ("մոնակո", 3), ("մոնտենեգրո", 2), ("թբիլիսի", 2), ("վլադիմիր", 2), ("կոալա", 2), ("լոգիկա", 3), ("էկոնոմիկա", 3), ("ստատիստիկա", 3), ("կատաստրոֆա", 2), ("կորոնավիրուս", 3), ("նատօ", 2), ("հաիթի", 2),
+    ("մալթա", 2), ("լիմա", 2), ("վիկիպեդիա", 3), ("ալյասկա", 2), ("հելսինկի", 3), ("տոկիո", 3), ("սարաևո", 3), ("բրազավիլ", 1),
+];
+
+/// Replace `root` wherever it stands in `w`, letter for letter.
+fn respell(w: &mut Vec<char>, root: &str, by: &str) {
+    let (start, end) = (root.starts_with('^'), root.ends_with('$'));
+    let r: Vec<char> = root.chars().filter(|c| !matches!(c, '^' | '$')).collect();
+    let by: Vec<char> = by.chars().collect();
+    if r.len() > w.len() {
+        return;
     }
-    roots.iter().any(|(r, k)| {
-        let r: Vec<char> = r.chars().collect();
-        i >= *k && i - k + r.len() <= src.len() && src[i - k..i - k + r.len()] == r[..]
-    })
+    for i in 0..=w.len() - r.len() {
+        if w[i..i + r.len()] == r[..] && !(start && i > 0) && !(end && i + r.len() != w.len()) {
+            w[i..i + r.len()].copy_from_slice(&by);
+        }
+    }
 }
 
-/// A consonant letter (ւ only occurs in ու, a vowel; և begins with a vowel).
-fn is_cons_letter(c: char) -> bool {
-    c != 'ւ' && c != 'և' && base(c).is_some_and(|p| !is_vowel(p))
+/// Does the pattern (`^` start, `$` end) cover position `at` of the word?
+fn covers(w: &[char], pat: &str, at: usize) -> bool {
+    let (start, end) = (pat.starts_with('^'), pat.ends_with('$'));
+    let r: Vec<char> = pat.chars().filter(|c| !matches!(c, '^' | '$')).collect();
+    (at.saturating_sub(r.len() - 1)..=at).any(|i| w.len() >= i + r.len() && w[i..i + r.len()] == r[..] && !(start && i > 0) && !(end && i + r.len() != w.len()))
+}
+
+fn starts(w: &str, list: &[&str]) -> bool {
+    list.iter().any(|p| p.strip_suffix('$').map_or(w.starts_with(p), |q| w == q))
+}
+
+fn is_vowel_letter(c: char) -> bool {
+    matches!(c, 'ա' | 'ե' | 'է' | 'ը' | 'ի' | 'ո' | 'օ' | 'և')
 }
 
 const COPULA_NO_GLIDE: [&str; 4] = ["եմ", "ենք", "եք", "են"];
 
+/// Sonority class of a consonant phone: r, l, nasal, v, ʀ, sibilant or fricative, plural kʰ, other stop.
+fn class(p: &str) -> char {
+    match p {
+        "ɹ" | "r" => 'R',
+        "l" => 'L',
+        "n" | "m" => 'N',
+        "v" => 'V',
+        "ʀ" => 'G',
+        "h" => 'H',
+        "s" | "z" | "ʃ" | "ʒ" | "χ" | "f" => 'S',
+        "kʰ" => 'K',
+        _ => 'T',
+    }
+}
+
+/// Where schwas go in a cluster: `true` at k puts one before consonant k. `start` and `end` say whether the cluster
+/// touches the edge of the word, `article` that a final n is the article.
+fn schwas(c: &[&str], start: bool, end: bool, loan: bool, article: bool) -> Vec<bool> {
+    let n = c.len();
+    let k: Vec<char> = c.iter().map(|p| class(p)).collect();
+    let mut at = vec![false; n];
+    let obstruent = |x: char| matches!(x, 'T' | 'S' | 'K' | 'G');
+    let sibilant_stop = |i: usize| match c[i] {
+        "s" => c.get(i + 1).is_some_and(|p| matches!(*p, "t" | "p" | "k" | "tʰ" | "pʰ" | "kʰ" | "tsʰ")),
+        "ʃ" => c.get(i + 1).is_some_and(|p| matches!(*p, "t" | "p" | "k")),
+        "z" => c.get(i + 1).is_some_and(|p| matches!(*p, "b" | "ɡ")),
+        _ => false,
+    };
+    if start && !end {
+        if n < 2 {
+            return at;
+        }
+        // where the first syllable of the word begins: a sibilant and a stop are one onset
+        let o = if sibilant_stop(0) && n == 2 {
+            return at;
+        } else if sibilant_stop(0) && (loan || matches!(k[2], 'V' | 'S') || n == 3 && k[2] == 'R' && matches!(c[1], "t" | "p" | "k") || n > 3 && k[2] == 'R' && c[1] == "t") {
+            if n == 3 && !matches!(k[2], 'V' | 'S') {
+                return at;
+            }
+            1
+        } else if loan && n == 2 && matches!(k[1], 'R' | 'L' | 'V' | 'S' | 'N') {
+            return at;
+        } else {
+            0
+        };
+        // o . ə a (b): one consonant closes the syllable, or two when the second falls away
+        at[o + 1] = true;
+        let rest = &k[o + 1..];
+        match rest.len() {
+            0..=2 => {}
+            _ => {
+                let falling = matches!(rest[0], 'R' | 'L' | 'N') && obstruent(rest[1]);
+                let closes = matches!(rest[1], 'R' | 'L' | 'N') && obstruent(rest[2]) || rest[1] == 'S' && rest[2] == 'T';
+                if closes {
+                    at[o + 2] = true;
+                } else if falling && (matches!(rest[2], 'N' | 'K' | 'T' | 'V' | 'S') || rest[2] == 'R' && rest[0] == 'N') {
+                    // ɡərt.nak, χəntʰ.ɹel
+                } else {
+                    at[o + 3] = true;
+                }
+            }
+        }
+        return at;
+    }
+    for i in 1..n {
+        let (a, b, next) = (k[i - 1], k[i], k.get(i + 1).copied());
+        if at[i - 1] && i + 1 < n {
+            continue;
+        }
+        let last = i + 1 == n;
+        if !last {
+            // a sonorant between consonants is the nucleus: a-kən-ka-likʰ, ʒama-naka-ʃər-dʒan
+            let liquid = matches!(b, 'R' | 'L');
+            let nasal = b == 'N' && (next.is_some_and(|x| matches!(x, 'T' | 'S' | 'G') || x == 'K' && i + 2 < n || x == 'N' && c[i] == "n" && a == 'K') && a != 'N');
+            let doubled = c[i - 1] == "n" && c[i] == "n";
+            if b == 'N' && ((a == 'V' || doubled) && next.is_some_and(obstruent) || a == 'T' && next == Some('N')) || b == 'H' && matches!(next, Some('N') | Some('R')) {
+                at[i + 1] = true;
+            } else if liquid && a != 'L' || nasal {
+                at[i] = true;
+            } else if b == 'N' && next == Some('V') && (obstruent(a) || a == 'R') {
+                at[i + 1] = true;
+            } else if c[i - 1] == "ʒ" && c[i] == "ʃ" && next == Some('T') {
+                at[i] = true;
+            } else if b == 'S' && next == Some('T') && i >= 2 && matches!(k[i - 2], 'N' | 'R') && obstruent(a) && !end {
+                at[i] = true;
+            }
+        } else if end {
+            let (p, q) = (c[i - 1], c[i]);
+            let ins = match b {
+                'R' | 'L' | 'G' => !matches!(a, 'R') && !(a == 'L' && b == 'L') && !(p == q),
+                'N' if q == "n" => !article && obstruent(a) || p == "m" || p == "r" && !article || a == 'V',
+                'N' => p == "ʒ",
+                _ if q == "d" => p == "tsʰ" || p == "s" || p == "kʰ",
+                _ if q == "s" => p == "tsʰ" || p == "v",
+                _ => false,
+            };
+            at[i] = ins;
+        }
+    }
+    at
+}
+
 pub fn word(lw: &str) -> String {
-    let src: Vec<char> = lw.chars().flat_map(|c| c.to_lowercase()).collect();
-    let mut ph: Vec<String> = vec![];
+    let mut src: Vec<char> = lw.chars().flat_map(|c| c.to_lowercase()).filter(|&c| base(c).is_some() || c == 'և').collect();
+    let w: String = src.iter().collect();
+    // the ջ of the surname suffix -ջյան stay voiced
+    let surname = w.ends_with("ջյան");
+    let n = src.len();
+    // դ ձ after ր
+    let keep: Vec<bool> = (0..n).map(|i| VOICED_AFTER_R.iter().any(|r| covers(&src, r, i))).collect();
+    for i in 1..n {
+        if src[i - 1] == 'ր' && !keep[i] {
+            src[i] = match src[i] {
+                'դ' => 'թ',
+                'ձ' => 'ց',
+                c => c,
+            };
+        }
+    }
+    for (root, by) in ASPIRATED {
+        let was = src.clone();
+        respell(&mut src, root, by);
+        if surname {
+            src[n - 4] = was[n - 4];
+        }
+    }
+    let loan = starts(&w, LOAN_STARTS) || w.starts_with('ֆ') && !w.starts_with("ֆռ") || w.starts_with("պր");
+    let loan = loan && !starts(&w, NATIVE_STARTS);
+    // հ is silent after ր in the roots խորհուրդ, աշխարհ, շնորհ, խոնարհ, ճանապարհ
+    let silent: Vec<bool> = (0..n).map(|i| src[i] == 'հ' && i > 0 && src[i - 1] == 'ր' && ["խորհր", "խորհու", "աշխարհ", "շնորհ", "խոնարհ", "ճանապարհ"].iter().any(|r| covers(&src, r, i))).collect();
+    // phones, with the letter each comes from
+    let mut ph: Vec<(&'static str, usize)> = vec![];
     let mut i = 0;
-    while i < src.len() {
+    while i < n {
         let c = src[i];
-        let prev_vowel = ph.last().is_some_and(|p| is_vowel(p));
-        let prev_char = i.checked_sub(1).map(|k| src[k]);
+        if silent[i] {
+            i += 1;
+            continue;
+        }
+        let prev_vowel = ph.last().is_some_and(|p| is_vowel(p.0));
         let next = src.get(i + 1).copied();
         if c == 'ո' && next == Some('ւ') {
-            ph.push("u".into());
+            ph.push(("u", i));
             i += 2;
             continue;
         }
         if c == 'և' {
             // և is jev at the start of a word and after a vowel (նաև najˈev, այլև), ev after a consonant
             if ph.is_empty() || prev_vowel {
-                ph.push("j".into());
+                ph.push(("j", i));
             }
-            ph.push("e".into());
-            ph.push("v".into());
+            ph.push(("e", i));
+            ph.push((if next.is_some_and(voiceless) && next != Some('ս') { "f" } else { "v" }, i));
             i += 1;
             continue;
         }
-        let Some(b) = base(c) else {
-            i += 1;
-            continue;
-        };
+        let b = base(c).unwrap_or("");
         let p = match c {
             // the copula forms and the pronoun ով begin with a plain vowel in espeak (ˈem, ˈekʰ, ˈov); ես stays jˈes there
-            'ե' if ph.is_empty() && COPULA_NO_GLIDE.contains(&src.iter().collect::<String>().as_str()) => "e",
-            'ո' if ph.is_empty() && src.iter().collect::<String>() == "ով" => "o",
+            'ե' if ph.is_empty() && COPULA_NO_GLIDE.contains(&w.as_str()) => "e",
+            'ո' if ph.is_empty() && (w == "ով" || w.starts_with("ովքեր")) => "o",
             'ե' if ph.is_empty() => {
-                ph.push("j".into());
+                ph.push(("j", i));
                 "e"
             }
             'ո' if ph.is_empty() => {
-                ph.push("v".into());
+                ph.push(("v", i));
                 "o"
             }
-            'յ' if prev_vowel => "ɪ",
-            // ջ is a voiceless aspirate in the roots առաջ, մեջ, միջ (առաջին aɹatʃʰˈin, մեջ mˈetʃʰ, միջազգային)
-            'ջ' if in_root(&src, i, &ROOTS_TSH) => "tʃʰ",
-            // գ is kʰ in the root օգն- (օգնել okʰnˈel)
-            'գ' if i == 1 && src[0] == 'օ' && next == Some('ն') => "kʰ",
-            // after ր: դ and ձ are voiceless aspirates (վարդ vartʰ, բարձր bartsʰəɹ); գ and ջ before a consonant
-            // other than a sonorant or յ (երգչուհի, վերջնական). Other voiced stops after ր keep their voicing (երբեմն is mixed in use).
-            'դ' if prev_char == Some('ր') => "tʰ",
-            'ձ' if prev_char == Some('ր') => "tsʰ",
-            'գ' | 'ջ' if prev_char == Some('ր') && next.is_some_and(|n| is_cons_letter(n) && !"յրռլմվ".contains(n)) => {
-                if c == 'գ' { "kʰ" } else { "tʃʰ" }
+            // ի before a vowel: a glide after a consonant, i + glide in the first syllable; -իա stays two syllables
+            // (nor do -իերեն, -իորեն and -իություն: բոսնիերեն bosnieɹˈen)
+            'ի' if next.is_some_and(|c| is_vowel_letter(c) && c != 'ի')
+                && !(i + 2 == n && next == Some('ա'))
+                && !["երեն", "որեն", "ություն"].iter().any(|t| w.char_indices().nth(i + 1).is_some_and(|(b, _)| w[b..].starts_with(t))) =>
+            {
+                if ph.iter().any(|p| is_vowel(p.0)) && !prev_vowel {
+                    "j"
+                } else {
+                    "i"
+                }
             }
-            // վ after a vowel before a voiceless obstruent is f (Մովսես mofsˈes, ավտոբուս)
-            // (not in a final վս, which takes a schwa instead: հյուրովս)
-            'վ' if prev_vowel && next.is_some_and(|n| "պտկփթքծցճչսշխ".contains(n)) && !(next == Some('ս') && i + 2 == src.len()) => "f",
-            // ղ before an obstruent is χ and a following voiced stop or affricate is voiceless
-            'ղ' if next.is_some_and(|n| "բգդձջկտպթցչծճխսշ".contains(n)) => "χ",
-            'ր' if !next.is_some_and(|n| n == 'և' || base(n).is_some_and(is_vowel) && !(n == 'ւ') || n == 'ո' && src.get(i + 2) != Some(&'ւ')) => "r",
-            // a voiced obstruent before խ or ս is voiceless (աբխազ apχaz, աբստրակտ apstrakt)
-            'բ' | 'գ' | 'դ' | 'ձ' | 'ջ' | 'զ' | 'ժ' if matches!(next, Some('խ') | Some('ս')) || prev_char == Some('ղ') => match c {
-                'բ' => "p",
-                'գ' => "k",
-                'դ' => "t",
-                'ձ' => "ts",
-                'ջ' => "tʃ",
-                'զ' => "s",
-                _ => "ʃ",
-            },
+            'յ' if prev_vowel => "ɪ",
+            // վ and ղ before a voiceless consonant (not in a final վս, which takes a schwa instead: հյուրովս)
+            'վ' if prev_vowel && next.is_some_and(voiceless) && !(next == Some('ս') && i + 2 == n) => "f",
+            'ղ' if next.is_some_and(voiceless) => "χ",
+            'ր' if !next.is_some_and(|n| is_vowel_letter(n)) => "r",
             _ => b,
         };
-        ph.push(p.into());
+        ph.push((p, i));
         i += 1;
     }
-    // word-initial CC: a schwa after the first consonant, except sibilant + obstruent
-    if ph.len() >= 2 && !is_vowel(&ph[0]) && !is_vowel(&ph[1]) && ph[1] != "j" {
-        let sib = matches!(ph[0].as_str(), "s" | "z" | "ʃ" | "ʒ");
-        let sonorant = matches!(ph[1].as_str(), "ɹ" | "r" | "n" | "l" | "m" | "v");
-        if !sib || sonorant {
-            ph.insert(1, "ǝ".into()); // epenthetic: not a syllable for stress
-        }
-    }
-    // inside a word, r between two consonants and n/m between two obstruents is syllabic: a schwa is written before
-    // it (երկրպագու, ժողովրդական, ակնկալիք akənkalˈikʰ); a stem-initial cluster is handled above
-    let obstruent = |p: &str| {
-        matches!(p, "b" | "d" | "ɡ" | "p" | "t" | "k" | "ts" | "dz" | "tʃ" | "dʒ" | "tʰ" | "kʰ" | "pʰ" | "tsʰ" | "tʃʰ" | "χ" | "s" | "ʃ" | "z" | "ʒ" | "f")
-    };
-    let consonant = |p: &str| !is_vowel(p) && p != "j" && p != "ǝ";
-    let mut k = 1;
-    while k + 1 < ph.len() {
-        let (a, b, c) = (ph[k - 1].as_str(), ph[k].as_str(), ph[k + 1].as_str());
-        let r_mid = matches!(b, "ɹ" | "r") && consonant(a) && consonant(c);
-        let n_mid = matches!(b, "n" | "m") && obstruent(a) && obstruent(c);
-        if r_mid || n_mid {
-            ph.insert(k, "ǝ".into());
-            k += 1;
-        }
-        k += 1;
-    }
-    // a word-final obstruent + r/n/l cluster takes a schwa between (ալեբաստր alebastǝr, ազդր azdǝr)
-    let stop = |p: &str| matches!(p, "b" | "d" | "ɡ" | "p" | "t" | "k" | "ts" | "dz" | "tʃ" | "dʒ" | "tʰ" | "kʰ" | "pʰ" | "tsʰ" | "tʃʰ" | "χ" | "s" | "ʃ" | "z");
-    let mut k = 1;
-    while k < ph.len() {
-        let c1 = ph[k - 1].clone();
-        let c2 = ph[k].clone();
-        let last = k + 1 == ph.len();
-        let final_rule = last && matches!(c2.as_str(), "ɹ" | "r" | "l" | "n") && stop(&c1) && !is_vowel(&c1) && k >= 2;
-        if final_rule {
-            ph.insert(k, "ǝ".into());
-            k += 1;
-        }
-        k += 1;
-    }
-    // a final ռն and a final vs (ևս, այլևս) take a schwa: խառն χarən, ևս jevəs
-    let n = ph.len();
-    if n >= 3 && (src.ends_with(&['ռ', 'ն']) || ph[n - 2] == "v" && ph[n - 1] == "s" && is_vowel(&ph[n - 3])) {
-        ph.insert(n - 1, "ǝ".into());
-    }
-    let nucleus = |p: &str| is_vowel(p) && p != "ɪ" && p != "ǝ";
-    let n_syl = ph.iter().filter(|p| nucleus(p)).count();
-    let mut out = String::new();
-    let mut syl = 0;
-    for p in &ph {
-        if p == "ǝ" {
-            out.push('ə');
-            continue;
-        }
-        if nucleus(p) {
-            syl += 1;
-            if syl == n_syl {
-                out.push('ˈ');
-            } else if syl % 2 == 1 && syl + 1 < n_syl {
-                out.push('ˌ');
+    // ղբ is χp in the roots աղբ, ողբ, եղբայր, աղբյուր
+    for root in ["աղբ", "ողբ", "եղբ"] {
+        if let Some(at) = w.find(root) {
+            let i = w[..at].chars().count();
+            for p in ph.iter_mut() {
+                if p.1 == i + 1 && p.0 == "ʀ" {
+                    p.0 = "χ";
+                } else if p.1 == i + 2 && p.0 == "b" {
+                    p.0 = "p";
+                }
             }
         }
-        out.push_str(p);
     }
-    out
+    // schwas, cluster by cluster; the article -ն after a consonant is said with the next word and gets none (դաշտերն)
+    let article = ["րն", "ստն", "շտն", "խտն", "ղտն", "րտն", "րդն"].iter().any(|e| w.ends_with(e));
+    let mut out: Vec<(&str, bool)> = vec![]; // phone, inserted schwa
+    let mut k = 0;
+    while k < ph.len() {
+        if is_vowel(ph[k].0) {
+            out.push((ph[k].0, false));
+            k += 1;
+            continue;
+        }
+        let mut e = k;
+        while e < ph.len() && !is_vowel(ph[e].0) {
+            e += 1;
+        }
+        // a glide after the last consonant belongs to it
+        let glide = e < ph.len() && e - k > 1 && ph[e - 1].0 == "j";
+        let end = e - glide as usize;
+        let cl: Vec<&str> = ph[k..end].iter().map(|p| p.0).collect();
+        let mut at = schwas(&cl, k == 0, e == ph.len(), loan, article);
+        if k > 0 && e < ph.len() {
+            for j in 0..cl.len() {
+                let i = ph[k + j].1;
+                // a compound after its linking vowel, with at least two letters before that
+                let here: String = src[i..].iter().collect();
+                if j == 0 && i >= 3 && cl.len() >= 2 && matches!(src[i - 1], 'ա' | 'ե' | 'ո' | 'ի') && starts(&here, SCHWA_ROOTS) {
+                    at[1] = true;
+                }
+            }
+        }
+        for (j, p) in cl.iter().enumerate() {
+            if at[j] {
+                out.push(("ə", true));
+            }
+            out.push((p, false));
+        }
+        if glide {
+            out.push(("j", false));
+        }
+        k = e;
+    }
+    // letters without a vowel are read one by one: ՀՀ həhˈə
+    if !out.is_empty() && !ph.iter().any(|p| is_vowel(p.0)) {
+        let n = ph.len();
+        return ph.iter().enumerate().map(|(i, p)| format!("{}{}ə", p.0, if i + 1 == n { "ˈ" } else { "" })).collect();
+    }
+    // stress: full vowels only, ə when there is no other
+    let nucleus = |p: &str| is_vowel(p) && p != "ɪ" && p != "ə";
+    let n_syl = out.iter().filter(|p| nucleus(p.0)).count();
+    let from_end = if let Some(&(_, k)) = EARLY_STRESS.iter().find(|(e, _)| *e == w) {
+        k
+    } else if w.ends_with("իա") && n_syl >= 3 {
+        3
+    } else if ["երորդ", "երորդը", "երորդն"].iter().any(|e| w.ends_with(e)) && n_syl >= 3 {
+        3
+    } else {
+        1
+    };
+    let stressed = (n_syl + 1).saturating_sub(from_end.min(n_syl.max(1)));
+    let mut s = String::new();
+    let mut syl = 0;
+    let mut marked = false;
+    for (p, _) in &out {
+        if nucleus(p) {
+            syl += 1;
+            if syl == stressed {
+                s.push('ˈ');
+            } else if syl % 2 == 1 && syl + 1 < stressed {
+                s.push('ˌ');
+            }
+        } else if *p == "ə" && n_syl == 0 && !marked {
+            s.push('ˈ');
+            marked = true;
+        }
+        s.push_str(p);
+    }
+    s
+}
+
+/// A letter with a voiceless value.
+fn voiceless(c: char) -> bool {
+    "պտկփթքծճցչսշխֆ".contains(c)
 }
 
 pub fn join(_outs: &mut [Out]) {}
@@ -312,7 +533,7 @@ mod tests {
             ("սիրում", "siɹˈum"),
             ("ստանալ", "stanˈal"),
             ("քնար", "kʰənˈar"),
-            ("շնորհակալություն", "ʃənˌorhakˌalutʰjˈun"),
+            ("շնորհակալություն", "ʃənˌorakˌalutʰjˈun"),
             ("հայերեն", "hˌaɪeɹˈen"),
         ] {
             assert_eq!(word(w), p, "{w}");
