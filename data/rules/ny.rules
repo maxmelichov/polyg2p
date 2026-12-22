@@ -1,6 +1,5 @@
 // Chichewa / Chinyanja (Malawi, Zambia), standard orthography.
 // Source: Wikipedia "Chewa language" (phonology).
-// (It cites Mchombo, The Syntax of Chichewa (2004), not consulted here.)
 // Not in the spelling: tone. l and r are one sound, a retroflex tap; e and o are written e o.
 name = Chichewa
 alias = nya ny-mw chewa nyanja

@@ -1,6 +1,5 @@
-// Hamer (Hamer-Banna, southern Ethiopia), Latin orthography of the published grammar.
+// Hamer (Hamer-Banna, southern Ethiopia), Latin orthography with an acute for the high tone.
 // Source: Wikipedia "Hamer language".
-// (It cites Petrollino, A Grammar of Hamar (2016), not consulted here.)
 // An acute marks the high tone (˥); text without it is read without tone. A word that begins with a vowel begins with ʔ.
 name = Hamer
 alias = hamar amf-et

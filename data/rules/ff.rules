@@ -1,6 +1,5 @@
 // Fula (Pulaar, Pular, Fulfulde), Latin orthography.
 // Source: Wikipedia "Fula language" (sounds, Latin alphabet).
-// (It cites Arnott, The Nominal and Verbal Systems of Fula (1970), not consulted here.)
 // The spelling is phonemic: length and doubling are written. There is no word
 // list to measure against. Numbers: omniglot.com; zero, minus and the decimal word from the Unicode CLDR (common/rbnf/ff.xml,
 // Unicode licence); the plurals teemedde, ujunaaji are not checked.

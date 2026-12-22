@@ -1,6 +1,5 @@
 // Luganda (Ganda), standard orthography of 1947.
 // Source: Wikipedia "Luganda" (phonology, orthography).
-// (It cites Hyman & Katamba, "The Syllable in Luganda Phonology and Morphology" (1999), not consulted here.)
 // Vowel length that the spelling leaves out follows from the rules: long after consonant + w/y and before a nasal + consonant,
 // short at the end of the word and before a double consonant. Not in the spelling: tone.
 name = Luganda

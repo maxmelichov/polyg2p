@@ -20,4 +20,4 @@ The sets are small, hence `status = indicative`. espeak-ng has no Igbo voice.
 
 * Tone, and vowel assimilation across words.
 * `n'ụlọ`: the vowel of `na` is elided in the spelling and the `n` is read with the next word.
-* Numbers use the decimal count of the 1961 standard, not checked by a native speaker.
+* Numbers use the decimal count of the standard language, not checked by a native speaker.

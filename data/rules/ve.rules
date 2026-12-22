@@ -1,5 +1,5 @@
 // Venda (Tshivenḓa), standard orthography.
-// Sources: Poulos, A Linguistic Analysis of Venda (1990), as summarised in Wikipedia "Venda language" (letters, phonology).
+// Source: Wikipedia "Venda language" (letters, phonology).
 // Not in the spelling: tone. e and o are written ɛ ɔ.
 name = Venda
 alias = ven ve-za tshivenda

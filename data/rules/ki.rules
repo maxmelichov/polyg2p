@@ -1,5 +1,5 @@
 // Kikuyu (Gĩkũyũ, Kenya), standard orthography with ĩ ũ.
-// Sources: Englebretson (ed.), A Basic Sketch Grammar of Gĩkũyũ (2015), as summarised in Wikipedia "Kikuyu language".
+// Source: Wikipedia "Kikuyu language".
 // Not in the spelling: tone and most of the vowel length (a doubled letter is long). Without the tilde i and u are read as written.
 name = Kikuyu
 alias = kik ki-ke gikuyu

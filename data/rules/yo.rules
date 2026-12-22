@@ -1,5 +1,5 @@
 // Yoruba (standard, Nigeria). Tone-marked spelling to phones and tones.
-// Sources: Bamgboṣe, A Grammar of Yoruba (1966) as summarised in Wikipedia "Yoruba language" / "Yoruba alphabet".
+// The letter values were written first and then checked against Wikipedia "Yoruba language" (phonology); no grammar was opened.
 // The spelling writes the three tones (acute high, grave low, unmarked mid) and vowel quality (dot below). Text typed
 // without marks is read with mid tones and plain e o s: nothing is guessed.
 // Tone letters follow the vowel: ˥ high, ˧ mid, ˩ low.

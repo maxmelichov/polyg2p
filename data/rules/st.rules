@@ -1,5 +1,5 @@
 // Southern Sotho (Sesotho), South African orthography; the Lesotho spelling (li, oa, ea, ch, kh, ts') is not read.
-// Sources: Doke & Mofokeng, Textbook of Southern Sotho Grammar (1957), as summarised in Wikipedia "Sotho phonology".
+// Source: Wikipedia "Sotho phonology".
 // Not in the spelling: tone, and the height of e and o (e is [ɪ e ɛ], o is [ʊ o ɔ]); one value each is written, ɛ ɔ.
 name = Southern Sotho
 alias = sot st-za st-ls

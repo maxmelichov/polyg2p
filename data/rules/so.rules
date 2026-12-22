@@ -1,5 +1,5 @@
-// Somali (Northern / Benadir standard), Latin script of 1972.
-// Sources: Saeed, Somali (1999), as summarised in Wikipedia "Somali phonology" and "Somali Latin alphabet".
+// Somali (Northern / Benadir standard), Latin script.
+// Source: Wikipedia "Somali phonology" and "Somali Latin alphabet".
 // Not in the spelling: the pitch accent (last or last but one mora) and the front/back set of the vowels (a [æ], e [e], i [i],
 // o [ɞ], u [ʉ] against [ɑ ɛ ɪ ɔ u]). Neither is guessed: no accent is written and the vowels are a e i o u.
 name = Somali

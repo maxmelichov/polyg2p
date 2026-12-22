@@ -1,5 +1,5 @@
 // Mooré (Mossi, Burkina Faso), official orthography.
-// Source: the letter table of Wikipedia "Mooré".
+// The letter values were written first and then checked against Wikipedia "Mooré" (alphabet with IPA); no grammar was opened.
 // Numbers: the table of omniglot.com (Mooré) and the numbers in the FLORES-200 sentences.
 // Not in the spelling: tone.
 name = Mooré

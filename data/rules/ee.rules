@@ -1,6 +1,5 @@
 // Ewe (Eʋegbe; Ghana, Togo), standard orthography.
 // Source: Wikipedia "Ewe language" (phonology, orthography).
-// (It cites Capo, A Comparative Phonology of Gbe (1991), not consulted here.)
 // Ordinary text marks tone on a few words only; a written mark is read (˥ high, ˩ low, ˩˥ rising, ˥˩ falling), nothing is guessed.
 // Numbers: the Ewe rules of the Unicode CLDR (common/rbnf/ee.xml, Unicode licence).
 name = Ewe

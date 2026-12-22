@@ -22,5 +22,5 @@ espeak-ng has no voice.
 * The plain `k` and `t` vary between ejective and weakly voiced.
 * Breathy voice of `d g j` is not written.
 * English names inside a sentence are read with the letters of the language.
-* The simple number words come from Wiktionary and Wikipedia; how they are joined in compounds was written without a grammar at
-  hand and needs a native speaker's check.
+* The number words come from Wiktionary's numeral entries where it has them and from general knowledge elsewhere, the compounds
+  too; no grammar was opened. They need a native speaker's check.

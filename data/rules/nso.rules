@@ -1,5 +1,5 @@
 // Northern Sotho (Sepedi, Sesotho sa Leboa), standard orthography.
-// Sources: Poulos & Louwrens, A Linguistic Analysis of Northern Sotho (1994), as summarised in Wikipedia "Northern Sotho language".
+// Source: Wikipedia "Northern Sotho language".
 // Not in the spelling: tone, and the height of e and o (e is [ɪ e ɛ], o is [ʊ o ɔ]); one value each is written, ɛ ɔ.
 name = Northern Sotho
 alias = nso-za sepedi

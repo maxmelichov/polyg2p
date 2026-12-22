@@ -1,6 +1,5 @@
 // Tswana (Setswana), standard orthography; South African and Botswanan spelling (š and sh).
 // Source: Wikipedia "Tswana language".
-// (It cites Bennett et al., "Setswana (South African)", Journal of the IPA 46 (2016), not consulted here.)
 // Not in the spelling: tone, and the height of e and o (e is [ɪ e ɛ], o is [ʊ o ɔ]); one value each is written, ɛ ɔ.
 name = Tswana
 alias = tsn tn-za tn-bw

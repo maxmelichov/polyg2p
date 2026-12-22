@@ -1,6 +1,5 @@
 // Edo (Bini, Nigeria).
 // Source: Wikipedia "Edo language" (sounds, nasal vowels).
-// (It cites Agheyisi, An Edo-English Dictionary (1986), not consulted here.)
 // Not in the spelling: tone. A vowel before a syllable-final n and after m n is nasal.
 name = Edo
 alias = bini bin-ng

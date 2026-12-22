@@ -1,6 +1,5 @@
 // Malagasy (standard, based on Merina).
 // Source: Wikipedia "Malagasy language" (phonology, stress).
-// (It cites Rasoloson & Rubino, "Malagasy", in The Austronesian Languages of Asia and Madagascar (2005), not consulted here.)
 // Final unstressed i u a are weakly voiced or whispered in speech; they are written
 // as full vowels. ao, ai may contract to [o e] in fast speech; the careful form is written.
 name = Malagasy

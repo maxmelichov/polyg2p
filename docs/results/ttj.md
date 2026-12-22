@@ -20,5 +20,5 @@ espeak-ng has no voice for the language.
 
 * The accent moves in phrases; every word is written as said alone.
 * A few numerals and pronouns have a long first vowel that the rules miss (`isatu`, `ibiri`).
-* The simple number words come from Wiktionary and Wikipedia; how they are joined in compounds was written without a grammar at
-  hand and needs a native speaker's check.
+* The number words come from Wiktionary's numeral entries where it has them and from general knowledge elsewhere, the compounds
+  too; no grammar was opened. They need a native speaker's check.

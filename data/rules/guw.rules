@@ -1,6 +1,5 @@
 // Gun (Gungbe; Ogun, Lagos, Ouémé), Nigerian (ẹ ọ, p for kp) and Beninese (ɛ ɔ ɖ) orthography, tone-marked.
-// Source: Wikipedia "Gun language" (orthography).
-// (It cites Aboh, The Morphosyntax of Complement-Head Sequences (2004, on Gungbe), not consulted here.)
+// The letter values were written first and then checked against Wikipedia "Gun language" (sounds, alphabet); no grammar was opened.
 // Tone letters follow the vowel: ˥ high, ˩ low, ˧ no mark. Text typed without marks is read with mid tones: nothing is guessed.
 // h stands for x, ɣ and h, d for d and ɖ in the Nigerian spelling; the most frequent value is written. Numbers are left out:
 // no checked source for the compounds.

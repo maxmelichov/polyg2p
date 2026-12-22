@@ -13,6 +13,10 @@ Gold: WikiPron `sid_latn_broad`, CC BY-SA, evaluation only, split by `sha256(wor
 
 The broad errors are double consonants written as two letters.
 
+The test words were looked at twice on 2026-12-22: once with this file (above), once with another rule file for the same language
+written in parallel and dropped since (84.1% / 95.2%, PER 4.5% / 0.9%). Only totals were read, no test error, and neither file was changed
+afterwards.
+
 espeak-ng has no voice for the language.
 
 ## Known gaps

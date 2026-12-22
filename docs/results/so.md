@@ -21,4 +21,4 @@ espeak-ng has no Somali voice.
 
 * Pitch accent (`ínan` boy, `inán` girl) and vowel harmony are not written.
 * A final apostrophe (`lo'`) is dropped with the punctuation.
-* Compound numbers follow Saeed's order, units before tens (21 `kow iyo labaatan`); not checked by a native speaker.
+* Compound numbers put the unit before the ten (21 `kow iyo labaatan`); not checked by a native speaker.

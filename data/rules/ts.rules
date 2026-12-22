@@ -1,6 +1,5 @@
 // Tsonga (Xitsonga), South African orthography.
 // Source: Wikipedia "Tsonga language" (phonology, orthography).
-// (It cites Baumbach, Analytical Tsonga Grammar (1987), not consulted here.)
 // Not in the spelling: tone. e and o are written ɛ ɔ (closer before i and u in speech).
 name = Tsonga
 alias = tso ts-za shangaan

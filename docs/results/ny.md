@@ -22,5 +22,5 @@ espeak-ng has no voice for the language.
 
 * `b d` in some loans stay plain (`dotolo`).
 * English month and place names keep some English letters in the gold.
-* The simple number words come from Wiktionary and Wikipedia; how they are joined in compounds was written without a grammar at
-  hand and needs a native speaker's check.
+* The number words come from Wiktionary's numeral entries where it has them and from general knowledge elsewhere, the compounds
+  too; no grammar was opened. They need a native speaker's check.

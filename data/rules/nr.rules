@@ -1,6 +1,5 @@
 // Southern Ndebele (isiNdebele of South Africa), standard orthography.
-// Sources: Skhosana, The Linguistic Relationship between Southern and Northern Ndebele (2009), as summarised in Wikipedia
-// "Southern Ndebele language". Not in the spelling: tone and breathy voice. e and o are written ɛ ɔ.
+// Source: Wikipedia "Southern Ndebele language". Not in the spelling: tone and breathy voice. e and o are written ɛ ɔ.
 name = Southern Ndebele
 alias = nbl nr-za
 script = Latn

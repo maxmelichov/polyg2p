@@ -1,6 +1,6 @@
 # Hamer (`amf`)
 
-Rule file `data/rules/amf.rules`: Hamer (Ethiopia) in the orthography of the published grammar. An acute is the high tone `˥`, a word of one syllable is high without the mark, doubled letters are long, a word that begins with a vowel begins with `ʔ`.
+Rule file `data/rules/amf.rules`: Hamer (Ethiopia) in the Latin orthography with accents. An acute is the high tone `˥`, a word of one syllable is high without the mark, doubled letters are long, a word that begins with a vowel begins with `ʔ`.
 
 ## Accuracy
 

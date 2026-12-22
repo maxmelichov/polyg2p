@@ -4,7 +4,7 @@
 //! `sh` `ʃ`, `shy` `ç`, `ts` `ts`, `pf` `pf`, `ny` `ɲ`, `r` `ɾ`, `y` `j`, `g` `ɡ`, five short vowels. A nasal before a
 //! velar stop (`nk ng`) is `ŋ`. `b` is the fricative `β` before a vowel (`ejobundi` `eʒoβuːndi`), a stop after `m` and
 //! before a glide. A vowel before a nasal + consonant is long unless it opens the word (`umuganga` `umuɡaːnɡa`,
-//! `ikiganza` `ikiɡaːnza` in Wiktionary; the compensatory lengthening of the Bantu grammars); other long vowels are not
+//! `ikiganza` `ikiɡaːnza` in Wiktionary; read as a general rule by analogy, no description of it was opened); other long vowels are not
 //! written and not predicted. No stress marks (the language has tone, not stress).
 
 use crate::Out;

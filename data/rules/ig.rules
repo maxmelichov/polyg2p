@@ -1,5 +1,5 @@
-// Igbo (standard, Nigeria), Ọnwụ orthography of 1961.
-// Sources: Ikekeonwu, "Igbo", Handbook of the IPA (1999), and Emenanjo's grammar, as summarised in Wikipedia "Igbo language".
+// Igbo (standard, Nigeria), Ọnwụ orthography.
+// Source: Wikipedia "Igbo language".
 // Tone is not marked in ordinary text. A written mark is read (á ˥ high, à ˩ low, ā ꜜ-high as ˧); an unmarked vowel gets no tone
 // letter, nothing is guessed. The dot below (ị ọ ụ) is read when it is typed.
 name = Igbo
