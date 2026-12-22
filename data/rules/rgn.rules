@@ -1,6 +1,5 @@
 // Romagnol, the central type (Ravenna, Forlì), in the spelling of Ercolani and Masotti as used by the Schürr institute.
-// Sources: Ercolani, Vocabolario romagnolo-italiano (1960); Masotti, Grammatica romagnola (1999); Pelliciardi, Grammatica del dialetto
-// romagnolo (1977); Schürr, La voce della Romagna (1974); Wikipedia "Romagnol language"; Omniglot (number words).
+// Letter values written from general knowledge, no source opened; checked against the dev part of wikt_rgn.
 // The accents write the stressed vowel: é ó ì ù long, ë ö long open, è ò short open, à aɐ, ê ô eə oə; before n: ê ô õː, â ɤ̃, and the
 // n of -én, -ént is lost (cuntént kutˈeːt). Unstressed a is ɐ. z θ, ẓ ð, ṣ ṡ z. Stress is on the accent, else penult or last.
 name = Romagnol

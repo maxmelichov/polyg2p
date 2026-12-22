@@ -1,6 +1,6 @@
 // Asturian, the central standard of the Academia de la Llingua Asturiana.
-// Sources: ALLA, Normes ortográfiques (8th ed. 2021) and Gramática de la llingua asturiana (2001); Muñiz-Cachón, "Asturian"
-// (JIPA 48, 2018); Wikipedia "Asturian language", "Asturian alphabet".
+// Letter values and number words written from general knowledge, no source opened; checked against the dev part of
+// ast_latn_broad and ast_latn_narrow.
 // Spelling and stress follow the sound closely. Written as phonemes: b d ɡ also where they are spirants; final n is ŋ.
 // ḷḷ is the "che vaqueira" of the west (t͡s), ḥ the aspirate of the east.
 name = Asturian

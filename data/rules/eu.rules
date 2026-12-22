@@ -1,6 +1,6 @@
 // Basque (standard, batua), southern pronunciation.
-// Sources: Euskaltzaindia, Araua 87 "Euskara Batuaren Ahoskera Zaindua" (pronunciation norm) and Araua 7 (numerals);
-// Hualde & Ortiz de Urbina (eds.), A Grammar of Basque, ch. 1; Wikipedia "Basque language", "Basque alphabet".
+// Letter values and number words written from general knowledge, no source opened; checked against the dev part of
+// eus_latn_broad and eus_latn_narrow.
 // h is silent in the south (the north aspirates it) and equal vowels around it contract: zahar /s̻ar/. The one written h
 // with a sound is that of joan "go": dihoa, zihoazen /x/ (older spelling dijoa).
 // Rhotics contrast only between vowels: trill at the start, in the coda and after l n s, tap after a stop or f.

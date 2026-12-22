@@ -1,6 +1,6 @@
 // Haitian Creole in the official spelling of 1979 (IPN, now of the Akademi Kreyòl Ayisyen): one letter or digraph, one sound.
-// Sources: Valdman, Haitian Creole: Structure, Variation, Status, Origin (2015); Cadely, "Nasality in Haitian Creole";
-// Wikipedia "Haitian Creole" (orthography and phonology).
+// Letter values and number words written from general knowledge, no source opened; checked against the dev part of
+// hat_latn_broad.
 // an en on are nasal vowels before a consonant or at the end; àn èn òn, oun, in and a doubled n keep the consonant.
 // r is the voiced velar ɣ; where it became w the spelling writes w (gwo, wouj). Stress is weak and final.
 name = Haitian Creole

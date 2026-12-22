@@ -3,8 +3,9 @@
 Status: indicative. Rule file `data/rules/mfe.rules`: the *Lortograf Kreol Morisien* (2011). `ɑ̃ ɛ̃ ɔ̃` for an, en/in, on before a consonant or at the
 end, `ʁ` before a vowel (many speakers: ɰ), elsewhere r lengthens the vowel (*zordi* `zoːdˈi`), final stress.
 
-Sources: Akademi Kreol Morisien, *Lortograf Kreol Morisien* and *Gramer Kreol Morisien* (2011); Baker and Kriegel, "Mauritian Creole" (APiCS);
-Omniglot (number words). No word list is shipped.
+Letter values written from general knowledge, no description opened; checked against the dev part of mfe_latn_broad and
+mfe_latn_narrow. Number words: Omniglot "Mauritian Creole". Further reading (not consulted): Baker and Kriegel, "Mauritian Creole"
+(APiCS, 2013). No word list is shipped.
 
 ## Score (WikiPron `mfe_latn_broad` + `narrow`; espeak-ng has no voice for it)
 

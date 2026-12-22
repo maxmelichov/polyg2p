@@ -4,8 +4,9 @@ Status: indicative. Rule file `data/rules/nap.rules`: the speech of the city in 
 after the stress are `ə`, unstressed o before it is `u`; stops are voiced after a nasal (*quanto* `kwˈandə`), s before p f c g b v m is `ʃ ʒ`,
 single d is `ɾ`, infinitives lose *-re*, *ie uo* are `je wo`, long consonants `Cː`.
 
-Sources: Ledgeway, *Grammatica diacronica del napoletano*; Bichelli; De Blasi and Imperatore; Wikipedia; Omniglot (number words). No word list
-is shipped.
+Letter values written from general knowledge, no description opened; checked against the dev part of nap_latn_broad and
+nap_latn_narrow. Number words: Omniglot "Neapolitan". Further reading (not consulted): Ledgeway, *Grammatica diacronica del napoletano*
+(2009). No word list is shipped.
 
 ## Score (WikiPron `nap_latn_broad` + `narrow`; espeak-ng has no Neapolitan voice)
 

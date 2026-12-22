@@ -1,6 +1,6 @@
 // Mauritian Creole in the Lortograf Kreol Morisien (2011), one letter or digraph for one sound.
-// Sources: Akademi Kreol Morisien, Lortograf Kreol Morisien (2011) and Gramer Kreol Morisien (2011); Carpooran, Diksioner
-// Morisien; Baker & Kriegel, "Mauritian Creole" (APiCS, 2013); Omniglot (number words).
+// Letter values written from general knowledge, no description opened; checked against the dev part of mfe_latn_broad and
+// mfe_latn_narrow. Number words: Omniglot "Mauritian Creole".
 // an on en in are nasal vowels before a consonant or at the end; a doubled n is an oral vowel + n. r is ʁ before a vowel and
 // lengthens the vowel before it elsewhere. ch j are tʃ dʒ. Stress is final.
 name = Mauritian Creole

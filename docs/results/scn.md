@@ -4,8 +4,9 @@ Rule file `data/rules/scn.rules`: a general koine in the usual literary spelling
 Vowels `a ɛ i ɔ u`, long consonants `Cː`, `ɖː` for ḍḍ/dd, `ʈɽ ʂɽ` for tr/str, `ʐ` for initial r and rr, *c* before e, i `ʃ` between
 vowels, *g* `ɣ` between vowels.
 
-Sources: Cademia Siciliana, *Orthography proposal*; *Oxford Guide to the Romance Languages*, ch. 28; Wikipedia; Omniglot for the number
-words. No word list is shipped.
+Letter values written from general knowledge, no description opened; checked against the dev part of scn_latn_broad and
+scn_latn_narrow. Number words: Omniglot "Sicilian". Further reading (not consulted): Cademia Siciliana, *Orthography proposal* (2017);
+*The Oxford Guide to the Romance Languages*. No word list is shipped.
 
 ## Score (WikiPron `scn_latn_broad` + `narrow`; espeak-ng has no Sicilian voice)
 

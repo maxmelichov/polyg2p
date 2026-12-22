@@ -1,6 +1,6 @@
 // Aragonese, general (central) pronunciation; reads the spellings of 1987 (Uesca), 2010 (Academia) and 2023.
-// Sources: Academia de l'Aragonés, Propuesta ortografica (2010); Nagore, Gramática de la lengua aragonesa (1989); Wikipedia
-// "Aragonese language" (orthography table), Omniglot (number words).
+// Sources: Wikipedia "Aragonese language" (orthography table), Omniglot (number words; forms vary by valley, quatre,
+// dotze, ueitanta are used here).
 // The written accents follow the Spanish rules, except that learned words are paroxytone and carry none (pachina, musica).
 // ix after a vowel is ʃ; final t after n is silent (chent); the final r of infinitives is kept, as written, although most
 // valleys drop it before a pause. Written as phonemes: b d ɡ also where they are spirants.

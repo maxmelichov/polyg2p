@@ -1,6 +1,6 @@
 // Emilian: Bolognese, in the spelling of Lepri & Vitali (Ortografia Lessicale Moderna).
-// Sources: Lepri & Vitali, Dizionario Bolognese-Italiano (2007); Canepari & Vitali, "Pronuncia e grafia del bolognese" (Rivista
-// Italiana di Dialettologia 19, 1995); Vitali, Dscarret in bulgnais? (2005); Wikipedia "Bolognese dialect"; Omniglot (numbers).
+// Letter values written from general knowledge, no description opened; checked against the dev part of wikt_egl. Number
+// words: Omniglot "Emilian" and "Romagnol" (its forms are Bolognese), put into this spelling from general knowledge.
 // The accents write quality and length: à é í ó ú å ä short, â è ê î ò ô û long. z θ, ż ð, ṡ z, c' t͡ʃ and g' d͡ʒ; n in the coda is ŋ,
 // a doubled consonant is a short vowel + single consonant (vén vˈeŋ, pänn pˈæn). Stress is on the accent, else penult or last.
 name = Emilian

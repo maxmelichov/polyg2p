@@ -1,7 +1,6 @@
 // Sicilian, a general western-central koine, in the spelling of the dictionaries and of Cademia Siciliana (ḍḍ or dd).
-// Sources: Cademia Siciliana, Orthography proposal (2017); Piccitto & Tropea, Vocabolario siciliano; Varvaro & Sottile,
-// articles in the Lessico etimologico; Ledgeway & Maiden (eds.), Oxford Guide to the Romance Languages, ch. 28;
-// Wikipedia "Sicilian language", "Sicilian orthography".
+// Letter values written from general knowledge, no description opened; checked against the dev part of scn_latn_broad and
+// scn_latn_narrow. Number words: Omniglot "Sicilian".
 // Five stressed vowels a ɛ i ɔ u; unstressed i u are phonetically ɪ ʊ. ḍḍ/dd is ɖː, tr ʈɽ, str ʂɽ, initial r and rr ʐ,
 // c before e i is ʃ between vowels and at the start, g before a o u is weak (ɣ) between vowels. The accent marks stress off the penult.
 name = Sicilian

@@ -1,6 +1,6 @@
 // Piedmontese, the Turin-based koine in the Pacòt-Viglongo spelling (1930).
-// Sources: Brero & Bertodatti, Grammatica della lingua piemontese (2000); Parry, "Piedmont" (The Dialects of Italy, 1997);
-// Wikipedia "Piedmontese language" (phonology, alphabet).
+// Sources: Wikipedia "Piedmontese language" (phonology, alphabet). Number words from general knowledge, compounds by
+// regular formation.
 // o is /u/, ò /ɔ/, u /y/, eu /ø/, ë /ə/; n is ŋ at the end of a syllable (n- marks it between vowels: lun-a); final v is w;
 // s between vowels and before voiced consonants is z. e is ɛ before r, n, m + consonant and in final -er -et, else e.
 name = Piedmontese

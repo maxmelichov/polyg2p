@@ -1,6 +1,6 @@
 // Neapolitan, the speech of the city in the literary spelling.
-// Sources: Ledgeway, Grammatica diacronica del napoletano (2009); Bichelli, Grammatica del dialetto napoletano (1974); De Blasi &
-// Imperatore, Il napoletano parlato e scritto (2000); Wikipedia "Neapolitan language"; Omniglot (number words).
+// Letter values written from general knowledge, no description opened; checked against the dev part of nap_latn_broad and
+// nap_latn_narrow. Number words: Omniglot "Neapolitan".
 // Unstressed final vowels are ə, unstressed e is ə and unstressed o is u; after a nasal p t c s z are voiced (tante tˈandə); s is ʃ
 // before p f c g b v m; single d is ɾ at the start and between vowels; infinitives in -are -ere -ire lose -re.
 // The quality of stressed e o is not written: ie and uo are je wo, e o are closed except where [final] opens them.

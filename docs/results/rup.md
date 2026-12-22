@@ -3,8 +3,8 @@
 Rule file `data/rules/rup.rules`: the standard Latin alphabet (Bitola 1997). *ã* is `ɨ` under stress and `ə` elsewhere, *lj* `ʎ`, *nj* `ɲ`, *ts* `ʦ`, *dz* `ʣ`,
 *dh* `ð`, *ea oa* are diphthongs (written `ea oa`, the stress mark stands on the a), final u after one consonant is `ʷ`.
 
-Sources: Caragiu Marioteanu, *Compendiu de dialectologie romana*; Cunia, *Dictsiunar a limbiljei armãneascã*; Capidan, *Aromanii*; Wikipedia
-"Aromanian language", "Aromanian alphabet"; Omniglot (number words). No word list is shipped.
+Sources: Wikipedia "Aromanian alphabet"; Omniglot (number words). Further reading (not consulted): Caragiu Marioteanu, *Compendiu de
+dialectologie română* (1975); Capidan, *Aromânii* (1932). No word list is shipped.
 
 ## Score (WikiPron `rup_latn_narrow` + Wiktionary `rup`; espeak-ng has no Aromanian voice)
 

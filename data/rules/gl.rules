@@ -1,9 +1,9 @@
 // Galician, the standard of the Real Academia Galega: distinction of /θ/ and /s/, no gheada, /ʎ/ kept.
-// Sources: RAG/ILG, Normas ortográficas e morfolóxicas do idioma galego (2003); Regueira, "Galician" (JIPA 26, 1996);
-// Freixeiro Mato, Gramática da lingua galega I; Wikipedia "Galician phonology", "Galician alphabet".
+// Letter values and number words written from general knowledge, no source opened; checked against the dev part of
+// glg_latn_broad and glg_latn_narrow.
 // Written as phonemes: b d ɡ also where they are spirants, final e o a not raised (phonetically ɪ ʊ ɐ).
 // Open and closed e/o contrast under stress and are not written. The [final] section opens them by the ending of the
-// word where the grammars give a rule or the class is regular, and leaves the rest closed.
+// word where the class is regular in the dev words, and leaves the rest closed.
 name = Galician
 alias = glg gl-es
 script = Latn

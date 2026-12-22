@@ -3,12 +3,13 @@
 Rule file `data/rules/gl.rules`: the standard of the Real Academia Galega (θ and s distinguished, no gheada, `ʎ` for ll).
 Phonemes: `b d ɡ` also where they are spirants, final *e o a* as `e o a` (phonetically ɪ ʊ ɐ); `ŋ` at the end of a word and in *unha*.
 
-Sources: RAG/ILG, *Normas ortográficas e morfolóxicas do idioma galego* (2003); Regueira, "Galician" (JIPA 26, 1996); Freixeiro
-Mato, *Gramática da lingua galega* I; RAG dictionary for the quality of some fifty frequent words. No word list is shipped.
+Letter values and number words written from general knowledge, no source opened; checked against the dev part of glg_latn_broad and
+glg_latn_narrow. Further reading (not consulted): RAG/ILG, *Normas ortográficas e morfolóxicas do idioma galego*; Regueira, "Galician"
+(JIPA 26, 1996); Freixeiro Mato, *Gramática da lingua galega*. No word list is shipped.
 
 **Open and closed e/o** are not written. The `[final]` section opens the stressed vowel by the ending (*-el -elo -erra -eca -ega
 -ol -ote -oca -orta -oria*, learned words stressed on the antepenult) and leaves the rest closed (*-eiro -ello -eza -edo -mento
--mente -oso -or*). The endings were chosen on the dev words and by the grammars.
+-mente -oso -or*). The endings were chosen on the dev words and from general knowledge.
 
 ## Score (WikiPron `glg_latn_broad` + `narrow`, `tools/eval_rules.py`; espeak-ng has no Galician voice)
 
