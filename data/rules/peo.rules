@@ -1,10 +1,12 @@
-// Old Persian, in the usual transcription (xšāyaθiya, dārayavahuš, aʰ r̥) and in cuneiform.
-// Sounds after R. G. Kent, Old Persian (2nd ed. 1953) and P. O. Skjærvø's grammar: c j are tʃ dʒ, v is w, θ θ, x x, ç a sibilant of its
-// own (from *θr), written ç here; r̥ is a syllabic r. The final -y -v of the spellings -iy -uv are only spelling, ʰ is h.
-// The cuneiform syllabary leaves out n and h before consonants and does not tell Ca from C or ai from i, so a cuneiform word
-// is only exact when it stands in [words] (the names and formulas of the royal inscriptions); others are read sign by sign.
-// Stress is not known. It is placed as in later Iranian and Sanskrit: a heavy penult, else the antepenult.
-// Numbers are not read: only one, nine, ten and a few ordinals are attested.
+// Old Persian, in the usual transcription (xšāyaθiya, dārayavahuš, aʰ r̥, also ạr ạ) and in cuneiform.
+// Sounds: https://en.wikipedia.org/wiki/Old_Persian (table: c j are tʃ dʒ, v is w, ç ts, r̥ a syllabic r) and P. O. Skjærvø, An Introduction
+// to Old Persian (2016), lesson 1, read at https://web.archive.org/web/2016id_/http://www.fas.harvard.edu/~iranian/OldPersian/opcomplete.pdf
+// (ạ is ə; he reads ç as s and calls its sound unknown). The final -y -v of the spellings -iy -uv are only spelling, ʰ is h.
+// Stress: Skjærvø's probable rule, the heavy syllable nearest the end without counting the last one, else the first syllable
+// (kā́ra, Vištā́spa, mártiya); he calls the rules unknown.
+// Signs: https://en.wikipedia.org/wiki/Old_Persian_cuneiform . The syllabary leaves out n and h before consonants and does not tell Ca from C or
+// ai from i, so a cuneiform word is only exact when it stands in [words] (names and formulas of the royal inscriptions, spelt
+// after the same two sources and general knowledge); others are read sign by sign. Numbers are not read.
 name = Old Persian
 script = Latn
 status = unmeasured
@@ -14,8 +16,8 @@ status = unmeasured
 \) > 0
 
 [classes]
-PC = b p t d k ɡ f θ x s z ʃ ç m n r l w j h t͡ʃ d͡ʒ
-VL = aː iː uː eː oː ai̯ au̯
+PC = b p t d k ɡ f θ x s z ʃ m n r l w j h t͡ʃ d͡ʒ t͡s
+VL = aː iː uː eː oː ai̯ au̯ aːi̯ aːu̯ r̩
 VC = a i u
 
 [pre]
@@ -81,14 +83,17 @@ i > i
 u > u
 ū > uː
 e > eː
+ạ > ə
 ai > ai̯
 au > au̯
+āi > aːi̯
+āu > aːu̯
 ay > aj
 av > aw
 b > b
 c > t͡ʃ
 č > t͡ʃ
-ç > ç
+ç > t͡s
 d > d
 f > f
 g > ɡ
@@ -122,43 +127,49 @@ z > z
 [stress]
 -2 {VL}
 -2 / _{PC}{PC}
-antepenult
+-3 {VL}
+-3 / _{PC}{PC}
+-4 {VL}
+-4 / _{PC}{PC}
+-5 {VL}
+-5 / _{PC}{PC}
+initial
 
 [words]
 𐎠𐎭𐎶 ˈadam
-𐎭𐎠𐎼𐎹𐎺𐎢𐏁 daːrajˈawauʃ
+𐎭𐎠𐎼𐎹𐎺𐎢𐏁 dˈaːrajawauʃ
 𐎧𐏁𐎹𐎠𐎼𐏁𐎠 xʃajˈaːrʃaː
-𐎠𐎼𐎫𐎧𐏁𐏂𐎠 r̩taxʃˈaçaː
-𐎧𐏁𐎠𐎹𐎰𐎡𐎹 xʃaːjˈaθija
+𐎠𐎼𐎫𐎧𐏁𐏂𐎠 r̩tˈaxʃat͡saː
+𐎧𐏁𐎠𐎹𐎰𐎡𐎹 xʃˈaːjaθija
 𐎧𐏁𐎠𐎹𐎰𐎡𐎹𐎠𐎴𐎠𐎶 xʃaːjaθijˈaːnaːm
-𐏋 xʃaːjˈaθija
-𐎺𐏀𐎼𐎣 wˈazr̩ka
+𐏋 xʃˈaːjaθija
+𐎺𐏀𐎼𐎣 wazˈr̩ka
 𐎱𐎠𐎼𐎿 pˈaːrsa
 𐎱𐎠𐎼𐎿𐎹 pˈaːrsaj
 𐎠𐎢𐎼𐎶𐏀𐎭𐎠 ahuramˈazdaː
-𐎠𐎢𐎼𐎶𐏀𐎭𐎠𐏃 ahuramˈazdaːha
-𐎻𐏁𐎫𐎠𐎿𐎱𐏃𐎹𐎠 wiʃtaːspahjˈaː
+𐎠𐎢𐎼𐎶𐏀𐎭𐎠𐏃 ahuramazdˈaːha
+𐎻𐏁𐎫𐎠𐎿𐎱𐏃𐎹𐎠 wiʃtaːspˈahjaː
 𐎻𐏁𐎫𐎠𐎿𐎱 wiʃtˈaːspa
-𐏃𐎧𐎠𐎶𐎴𐎡𐏁𐎡𐎹 haxaːmanˈiʃija
+𐏃𐎧𐎠𐎶𐎴𐎡𐏁𐎡𐎹 haxˈaːmaniʃija
 𐎰𐎠𐎫𐎡𐎹 θˈaːti
-𐎤𐎢𐎽𐎢𐏁 kˈuːruʃ
+𐎤𐎢𐎽𐎢𐏁 kˈuruʃ
 𐎣𐎲𐎢𐎪𐎡𐎹 kambˈuːd͡ʒija
 𐎢𐎫𐎠 ˈutaː
 𐎲𐎢𐎶𐎡𐎶 bˈuːmim
 𐎠𐎿𐎶𐎠𐎴𐎶 asmˈaːnam
 𐎶𐎼𐎫𐎡𐎹𐎶 mˈartijam
-𐎭𐏃𐎹𐎠𐎢𐏁 dahjˈaːuʃ
+𐎭𐏃𐎹𐎠𐎢𐏁 dˈahjaːuʃ
 𐎭𐏃𐎹𐎢𐎴𐎠𐎶 dahjˈuːnaːm
 𐎲𐎥 bˈaɡa
 𐏃𐎹 hja
-𐎱𐎢𐏂 pˈuça
+𐎱𐎢𐏂 pˈut͡sa
 𐎶𐎠𐎭 mˈaːda
-𐎲𐎠𐎲𐎡𐎽𐎢𐏁 baːbˈiruʃ
+𐎲𐎠𐎲𐎡𐎽𐎢𐏁 bˈaːbiruʃ
 𐏃𐎧𐎠𐎶𐎴𐎡𐏁 haxˈaːmaniʃ
 𐏈 ahuramˈazdaː
 𐏉 ahuramˈazdaː
-𐏊 ahuramˈazdaːha
-𐏌 dahjˈaːuʃ
-𐏍 dahjˈaːuʃ
+𐏊 ahuramazdˈaːha
+𐏌 dˈahjaːuʃ
+𐏍 dˈahjaːuʃ
 𐏎 bˈaɡa
 𐏏 bˈuːmiʃ

@@ -1,7 +1,9 @@
-// Middle Persian (Pahlavi), in the transcription of D. N. MacKenzie, A Concise Pahlavi Dictionary (1971): pad nām ī yazdān.
-// Sounds are his: č tʃ, ǰ or j dʒ, š ʃ, ž ʒ, x x, ɣ ɣ, w w, y j, the majhul vowels ē ō apart from ī ū. The letter-by-letter
+// Middle Persian (Pahlavi), in the usual transcription (pad nām ī yazdān).
+// Sounds, transcription, stress and numbers: https://en.wikipedia.org/wiki/Middle_Persian : č tʃ, ǰ (or j) dʒ, š ʃ, ž ʒ, x x, xw xʷ, γ (ɣ) ɣ, w w,
+// y j, long ē ō apart from ī ū; stress on the last syllable. n is read ŋ before k g (an assumption). The letter-by-letter
 // transliteration of the script (MLKA, ʾwhrmzd) is not read: the script does not write the vowels and uses Aramaic heterograms.
-// Stress on the last syllable, as in New Persian (the enclitic ī and u- are unstressed).
+// The words i ud u o ō pad az are read without stress (general knowledge, no source opened). Numbers: ud "and" joins the parts,
+// which the page calls optional.
 name = Middle Persian
 alias = pahlavi
 script = Latn
@@ -67,8 +69,7 @@ final
 ī i ud u o ō pad az
 
 [num]
-0: nēst
-1: ēk
+1: yak
 2: dō
 3: sē
 4: čahār
@@ -84,18 +85,19 @@ final
 14: čahārdah
 15: pānzdah
 16: šāzdah
-17: haftdah
-18: haštdah
+17: hafdah
+18: hašdah
 19: nōzdah
 20: wīst[ ud >>]
 30: sīh[ ud >>]
 40: čihil[ ud >>]
-50: panǰāh[ ud >>]
+50: panǰah[ ud >>]
 60: šast[ ud >>]
 70: haftād[ ud >>]
 80: haštād[ ud >>]
 90: nawad[ ud >>]
 100: sad[ ud >>]
-200: << sad[ ud >>]
+200: duwēst[ ud >>]
+300: << sad[ ud >>]
 1000: hazār[ ud >>]
 2000: << hazār[ ud >>]

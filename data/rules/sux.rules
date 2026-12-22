@@ -1,10 +1,11 @@
 // Sumerian, in transliteration (lugal-e e₂ mu-na-du₃; also ATF e2, sz, and g̃ = ŋ = ĝ, ETCSL's j and c).
-// Sounds after A. H. Jagersma, A Descriptive Grammar of Sumerian (2010): b d g z are voiceless unaspirated p t k ts and p t k
-// ř aspirated pʰ tʰ kʰ tsʰ, as in the third millennium; ḫ is x, r a tap, g̃ is ŋ. The older school reads b d g voiced.
+// Sounds: https://en.wikipedia.org/wiki/Sumerian_language , which gives A. H. Jagersma's reconstruction (thesis, Leiden 2010; only its abstract
+// was opened, https://scholarlypublications.universiteitleiden.nl/handle/1887/16107 ): b d g z are voiceless unaspirated p t k ts and
+// p t k ř aspirated pʰ tʰ kʰ tsʰ, as in the third millennium; ḫ is x, r a tap, g̃ is ŋ. The older school reads b d g voiced.
 // Determinatives ({d} {ki}, raised letters) are not read, sign indices are silent, and a consonant written at the end of one
-// sign and the start of the next is one consonant (lugal-la lukala). Stress: the last syllable, the tendency Jagersma
-// finds in the Akkadian loans; its place is disputed. Vowel length is not written.
-// Numbers are the sexagesimal system (g̃eš₂ 60, g̃eš₂-u 600, šar₂ 3600); 0 is read nu-g̃al₂ "is not there".
+// sign and the start of the next is one consonant (lugal-la lukala). Stress: the last syllable, the tendency the page
+// reports from Jagersma; its place is disputed. Vowel length is not written.
+// Numbers: the sexagesimal system of the same page (g̃eš₂ 60, g̃eš₂-u 600, šar₂ 3600), the smaller unit after the larger one.
 name = Sumerian
 script = Latn
 status = unmeasured
@@ -111,13 +112,12 @@ y > j
 final
 
 [num]
-0: nu-g̃al₂
 1: diš
 2: min
 3: eš₅
 4: limmu
 5: ia₂
-6: aš₃
+6: aš
 7: imin
 8: ussu
 9: ilimmu
