@@ -665,30 +665,40 @@ const MN: UnitLang = UnitLang {
     form: invariant,
 };
 
-/// Armenian (Latin symbols only: the Armenian abbreviations take hyphenated case endings): the noun stays in the singular
+/// Armenian (the Armenian symbols are those of the CLDR; `norm::unit_after` joins hyphenated case endings): the noun stays in the singular
 /// after a number. `km/h` is left out (the denominator comes first: `ժամում`).
 const HY: UnitLang = UnitLang {
     units: &[
         "km²=քառակուսի կիլոմետր",
+        "կմ²=քառակուսի կիլոմետր",
         "m²=քառակուսի մետր",
+        "մ²=քառակուսի մետր",
         "cm²=քառակուսի սանտիմետր",
         "m³=խորանարդ մետր",
         "cm³=խորանարդ սանտիմետր",
         "km=կիլոմետր",
+        "կմ=կիլոմետր",
         "cm=սանտիմետր",
+        "սմ=սանտիմետր",
         "mm=միլիմետր",
+        "մմ=միլիմետր",
         "µm=միկրոմետր",
         "nm=նանոմետր",
         "m=մետր",
+        "մ=մետր",
         "kg=կիլոգրամ",
+        "կգ=կիլոգրամ",
         "mg=միլիգրամ",
+        "մգ=միլիգրամ",
         "µg=միկրոգրամ",
         "g=գրամ",
+        "գ=գրամ",
         "ml=միլիլիտր",
         "cl=սանտիլիտր",
         "dl=դեցիլիտր",
         "hl=հեկտոլիտր",
         "l=լիտր",
+        "լ=լիտր",
         "ha=հեկտար",
         "min=րոպե",
         "h=ժամ",
@@ -724,30 +734,40 @@ const HY: UnitLang = UnitLang {
     form: invariant,
 };
 
-/// Georgian (Latin symbols only: the Georgian abbreviations take hyphenated case endings): the noun is the nominative
+/// Georgian (the Georgian symbols are those of the CLDR; `norm::unit_after` joins hyphenated case endings): the noun is the nominative
 /// singular after a number. `km/h` is left out (`საათში` follows the number).
 const KA: UnitLang = UnitLang {
     units: &[
         "km²=კვადრატული კილომეტრი",
+        "კმ²=კვადრატული კილომეტრი",
         "m²=კვადრატული მეტრი",
+        "მ²=კვადრატული მეტრი",
         "cm²=კვადრატული სანტიმეტრი",
         "m³=კუბური მეტრი",
         "cm³=კუბური სანტიმეტრი",
         "km=კილომეტრი",
+        "კმ=კილომეტრი",
         "cm=სანტიმეტრი",
+        "სმ=სანტიმეტრი",
         "mm=მილიმეტრი",
+        "მმ=მილიმეტრი",
         "µm=მიკრომეტრი",
         "nm=ნანომეტრი",
         "m=მეტრი",
+        "მ=მეტრი",
         "kg=კილოგრამი",
+        "კგ=კილოგრამი",
         "mg=მილიგრამი",
+        "მგ=მილიგრამი",
         "µg=მიკროგრამი",
         "g=გრამი",
+        "გ=გრამი",
         "ml=მილილიტრი",
         "cl=სანტილიტრი",
         "dl=დეცილიტრი",
         "hl=ჰექტოლიტრი",
         "l=ლიტრი",
+        "ლ=ლიტრი",
         "ha=ჰექტარი",
         "min=წუთი",
         "h=საათი",

@@ -424,3 +424,18 @@ fn chinese_and_japanese_words_in_other_text() {
     // with no dictionary loaded there is nothing to read it with
     assert_eq!(p("en", "one 北京 two"), p("en", "one two"));
 }
+
+#[test]
+fn georgian_and_armenian_unit_symbols() {
+    for (l, t, said) in [
+        ("ka", "5 კმ და 3 კგ", "5 კილომეტრი და 3 კილოგრამი"),
+        ("ka", "5 კმ-ის", "5 კილომეტრის"),
+        ("ka", "5 მ.", "5 მეტრი."),
+        ("hy", "5 կմ, 3 կգ", "5 կիլոմետր, 3 կիլոգրամ"),
+        ("hy", "5 կմ-ից", "5 կիլոմետրից"),
+        ("te", "3 కిగ్రా", "3 కిలోగ్రాములు"),
+        ("gu", "3 કિગ્રા", "3 કિલોગ્રામ"),
+    ] {
+        assert_eq!(p(l, t), p(l, said), "{l} {t}");
+    }
+}

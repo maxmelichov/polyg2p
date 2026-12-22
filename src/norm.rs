@@ -924,6 +924,10 @@ pub(crate) fn unit_after(chars: &[char], i: usize, lang: Lang, num: &str, start:
         return Some((w, end));
     }
     let idx = (ul.form)(num, f.len()).min(f.len() - 1);
+    // 5 კმ-ის, 5 կմ-ից: the case ending joins the noun, in Georgian in place of its nominative -ი
+    if matches!(lang, Lang::Ka | Lang::Hy) && chars.get(end) == Some(&'-') && chars.get(end + 1).is_some_and(|c| c.is_alphabetic() && !c.is_ascii()) {
+        return Some((f[idx].trim_end_matches('ი').to_string(), end + 1));
+    }
     // German Std. / Min. / Sek.: the period belongs to the abbreviation
     if lang == Lang::De && chars.get(end) == Some(&'.') && rest.starts_with(['S', 'M']) {
         let mut k = end + 1;
