@@ -2,9 +2,9 @@
 // [ə], oo = [u], b d g dz j dl plain, p t k ts ch tl aspirated, lh [ɬ], kh [x], gh [ɣ], wh [xʷ], ' glottal stop or
 // ejective). The dental row (s̲ z̲ ts̲ dz̲) has merged for most speakers and is read as s z ts dz. Nasals before a consonant at
 // the start of a word are syllables. The pitch accent is not written and not marked.
-// Sources: Wikipedia "Dakelh language", "Carrier syllabics" (letter table after Morice and Poser); Antoine et al., Central
-// Carrier Bilingual Dictionary (1974). Syllable values: the Unicode character names, checked against the letter table.
-// Numbers up to 999 in the CLC spelling.
+// Sources: Wikipedia "Dakelh language", "Carrier syllabics" (letter table). Syllable values: the Unicode character names,
+// checked against the letter table.
+// Numbers up to 999 in the CLC spelling: languagesandnumbers.com.
 name = Carrier
 alias = caf dakelh
 script = Latn

@@ -6,7 +6,7 @@ Nasal harmony is written out: every vowel before a nasal vowel, a nasal consonan
 
 Notation (`tools/collapse_gn.py`): the gold mixes phonemic and phonetic lines. Folded on both sides: predictable nasality to the left, prenasalisation written as one symbol, nasalised consonants, j as ʝ / dʒ / ɟ, x for h, gu as ɰʷ / ɡw.
 
-Sources: Wikipedia (Guarani language, Guarani alphabet), Estigarribia, A Grammar of Paraguayan Guarani (UCL Press 2020), Walker 1999. Numbers: the official Paraguayan numerals (pa, sa, su, sua).
+Sources: Wikipedia (Guarani language, after Estigarribia 2020 and Walker 1999), languagesandnumbers.com (the Paraguayan numerals pa, sa, su, sua).
 
 Known gaps: Spanish names keep oral vowels in part of the gold (Amérika), the rules nasalise them; nasal spread across compound boundaries (ñe'ãkuaaty) is a matter of speaker and tempo.
 

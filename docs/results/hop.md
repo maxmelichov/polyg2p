@@ -1,6 +1,6 @@
 # Hopi (`hop`)
 
-Third Mesa Hopi in the spelling of the Hopi Dictionary: u ɨ, ö ø, v β (p at the end of a syllable), r ʐ, ky c, q the back k. The falling tone (grave accent) is ˥˩; level tones are not written. Stress by Jeanne's rule.
+Third Mesa Hopi in the spelling of the Hopi Dictionary: u ɨ, ö ø, v β (p at the end of a syllable), r ʐ, ky c, q the back k. The falling tone (grave accent) is ˥˩; level tones are not written. Stress by the rule given in Wikipedia.
 
 Indicative only: 12 public words, half of them film titles. Most vowels, tones and the stress rule rest on the descriptions.
 
@@ -8,7 +8,8 @@ Notation (`tools/collapse_hop.py`): q/k̠, ø/œ, tone.
 
 Numbers: 1 to 100 are the published forms; larger ones digit by digit, zero as "qa hìita" (nothing).
 
-Sources: Wikipedia (Hopi language), Hopi Dictionary 1998, Jeanne 1978, Omniglot and languagesandnumbers.com.
+Sources: Wikipedia (Hopi language), Omniglot and languagesandnumbers.com. Further reading (not consulted): Hopi Dictionary (University
+of Arizona 1998); Jeanne, Aspects of Hopi Grammar (1978).
 
 ## Scores
 

@@ -2,8 +2,8 @@
 // vowels); the five-vowel spelling of Cusco (e, o written next to q) reads the same.
 // The spelling does not show: the open vowels next to the uvulars (sunqu [ˈsoɴqo]), the fricative stops at the end of
 // a syllable (llaqta [ˈʎaχta], pachak [ˈpat͡ʃax]) and the place of n. The rules add them.
-// Sources: Wikipedia "Cusco Quechua", "Southern Quechua", "Help:IPA/Quechua"; Cerrón-Palomino, Quechumara (1994) for
-// the lowering across n, r, l, ll, s and y. Number words: common Southern Quechua (CLDR rbnf qu checked).
+// Sources: Wikipedia "Cusco Quechua", "Southern Quechua", "Help:IPA/Quechua". The lowering across n, r, l, ll, s and y is
+// from general knowledge. Number words: common Southern Quechua (CLDR rbnf qu checked).
 name = Quechua
 alias = que quz qve quh cuz qu-pe qu-bo
 script = Latn

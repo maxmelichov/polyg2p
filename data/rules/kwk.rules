@@ -1,7 +1,7 @@
 // Kwak'wala in the U'mista alphabet (a̱ = [ə], ḵ g̱ x̱ uvular, tł dł ł lateral, a comma above or an apostrophe for the
 // ejectives, 'm 'n 'l 'w 'y the glottalised resonants) and in the NAPA letters (ə q ǧ x̌ ƛ ꟛ c dᶻ kʷ).
 // Stress: the first heavy syllable (a full vowel, or ə before a resonant that closes the syllable), else the last vowel.
-// Sources: Wikipedia "Kwakʼwala"; U'mista Cultural Society, Kwak'wala alphabet; Bach, Howe & Shaw 2005; Zec 1994 (stress).
+// Sources: Wikipedia "Kwakʼwala" (stress after Zec 1994).
 // No [num]: the number words take classifiers and no complete list was found.
 name = Kwak'wala
 alias = kwakiutl kwakwala

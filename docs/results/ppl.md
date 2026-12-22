@@ -4,7 +4,8 @@ El Salvador, spelling of the revival movement (k, kw, w, tz, sh, ch, j = h); the
 
 Notation (`tools/collapse_ppl.py`): vowel length and the automatic glide in ia, ua, which the spelling never writes.
 
-Sources: Wikipedia (Nawat language), Campbell 1985, King 2011.
+Letter values written from general knowledge, no source opened; checked against the dev part of ppl_latn_broad. Further reading (not
+consulted): Campbell, The Pipil Language of El Salvador (1985).
 
 ## Scores
 

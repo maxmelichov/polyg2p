@@ -1,9 +1,9 @@
-// Garifuna in the spelling of the People's Garifuna Dictionary (Cayetano): ü = [ɨ], ñ = [ɲ], ch, r = [ɾ], y = [j], e o mostly
+// Garifuna: ü = [ɨ], ñ = [ɲ], ch, r = [ɾ], y = [j], e o mostly
 // open but written [e o]. A vowel before n or m and a consonant, or before n at the end, is nasal. y between i and a is weak.
 // Stress: where written, else the first syllable in words of two syllables and the second in longer ones (many longer words
 // have the first: fáluma, uguchili; the spelling often leaves the accent out).
-// Sources: Wikipedia "Garifuna language"; Cayetano, The People's Garifuna Dictionary (1993); Munro & Gallagher, Garifuna
-// phonology and stress (UCLA). Number words: languagesandnumbers.com and Omniglot (count by twenties, French words).
+// Letter values written from general knowledge, no source opened; checked against the dev part of cab_wikt. Sources of
+// the number words: languagesandnumbers.com and Omniglot (count by twenties, French words).
 name = Garifuna
 alias = garifuna
 script = Latn

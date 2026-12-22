@@ -1,8 +1,7 @@
 // K'iche' in the ALMG alphabet. The spelling does not write the vowel length that western dialects keep, so a e i o u
 // are read short; ä (the central vowel of the six-vowel dialects) is ə, doubled vowels are long.
-// Stops and affricates are aspirated before a pause or consonant in the grammars; that detail is left out.
-// Sources: Wikipedia "Kʼicheʼ language"; Larsen 1988, Manifestations of Ergativity in Quiché Grammar; López Ixcoy,
-// Gramática K'ichee' (1997). Final stress.
+// Stops and affricates are aspirated before a pause or consonant; that detail is left out.
+// Sources: Wikipedia "Kʼicheʼ language" (after Larsen 1988). Final stress. Number words from general knowledge.
 name = K'iche'
 alias = quc-gt
 script = Latn

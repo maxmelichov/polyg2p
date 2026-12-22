@@ -1,9 +1,9 @@
 // Chickasaw in the spelling of Munro & Willmond: aa ii oo long, an underlined vowel nasal (and long), lh [ɬ], ꞌ or ' the
 // glottal stop. An acute accent is the pitch accent and gives the stress; words without one take it on a long vowel of
 // the last two syllables, else on the last syllable.
-// Sources: Wikipedia "Chickasaw language"; Munro & Willmond, Chickasaw: An Analytical Dictionary (1994); Gordon, Munro &
-// Ladefoged, Chickasaw (JIPA 2001); Gordon 2004 for the place of the accent. The lengthening of short vowels in even open
-// syllables (pisali [pɪsəˑlɪ]) is automatic and not written out. Numbers: Munro & Willmond's forms.
+// Sources: Wikipedia "Chickasaw language" (vowels after Gordon, Munro & Ladefoged 2001). The lengthening of short vowels
+// in even open
+// syllables (pisali [pɪsəˑlɪ]) is automatic and not written out. Numbers: languagesandnumbers.com.
 name = Chickasaw
 script = Latn
 gold = cic_latn_broad

@@ -4,9 +4,11 @@ y dialect, in SRO (circumflex or macron) and in Western Cree syllabics. p t k t�
 
 Notation (`tools/collapse_crk.py`): the automatic lengthening of stops after a short vowel is not written out.
 
-Numbers after Okimâsis & Wolvengrey (nîstanaw pêyakosâp, nîswâw mitâtahtomitanaw).
+Numbers (nîstanaw pêyakosâp, nîswâw mitâtahtomitanaw) are written from general knowledge.
 
-Sources: Wikipedia (Cree phonology, Western Cree syllabics), How to Spell it in Cree, Wolfart 1973.
+Sources: Wikipedia (Cree syllabics). Values of the Roman letters and stress written from general knowledge, no source opened, checked
+against the dev part of crk_latn_narrow. Further reading (not consulted): Okimâsis & Wolvengrey, How to Spell it in Cree (2008);
+Wolfart, Plains Cree: A Grammatical Study (1973).
 
 ## Scores
 

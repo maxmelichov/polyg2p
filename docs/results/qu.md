@@ -6,7 +6,7 @@ The rules add what the spelling leaves out: i, u open to e, o next to q and acro
 
 Notation: plain i u a e o; the gold writes the exact allophones ɪ ʊ ɑ ɛ ɔ (`tools/collapse_qu.py`).
 
-Sources: Wikipedia (Cusco Quechua, Southern Quechua, Help:IPA/Quechua), Cerrón-Palomino, Quechumara. Numbers from the common Southern Quechua counting with -yuq / -niyuq.
+Sources: Wikipedia (Cusco Quechua, Southern Quechua, Help:IPA/Quechua), Unicode CLDR. Numbers from the common Southern Quechua counting with -yuq / -niyuq.
 
 Known gaps: Cusco aspiration and ejection vary by speaker and are read as spelled. The test set is small (16 words): indicative only.
 

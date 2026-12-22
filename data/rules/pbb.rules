@@ -2,8 +2,8 @@
 // [ʃ], nx [ɲ], lx [ʎ], jx [xʲ], kx [kʲ]), h after a stop aspirates (ph txh çh kh), b d g z are prenasalised, ç = [ts], j =
 // [x], f = [ɸ], v = [β]. Vowels: a e i u, tilde nasal, doubled long, ' glottalised, h aspirated. ë ü are typed for ẽ ũ.
 // Stress on the last syllable but one.
-// Sources: Wikipedia "Páez language" (inventory after Rojas, Nieves & Yule 1991); Rojas Curieux, La lengua páez (1998);
-// unified alphabet as used by the Consejo Regional Indígena del Cauca. The SIL spelling of Slocum (c, qu, y after the
+// Sources: Wikipedia "Páez language" (inventory; Rojas, Nieves & Yule 1991 cited there); Omniglot "Páez". The SIL
+// spelling of Slocum (c, qu, y after the
 // consonant) is not covered. No [num]: no checked list.
 name = Nasa Yuwe
 alias = paez nasa

@@ -6,7 +6,7 @@ Notation (`tools/collapse_lut.py`): a/ɑ, order of ʼ and ʷ, l̰ = lˀ, o/u (on
 
 Numbers: 0 to 9,999 are the published forms (thousands count hundreds: padac sbək̓ʷačiʔ 1,000); larger ones continue the same pattern and are ours.
 
-Sources: Wikipedia (Lushootseed), Bates, Hess & Hilbert 1994, languagesandnumbers.com (number facts).
+Sources: Wikipedia (Lushootseed), languagesandnumbers.com. Further reading (not consulted): Bates, Hess & Hilbert, Lushootseed Dictionary (1994).
 
 ## Scores
 

@@ -2,8 +2,7 @@
 // The obstruents have one row: voiced when the only neighbours are vowels (also at the start of a word before a vowel and
 // at the end after one), voiceless next to another consonant and after the initial apostrophe, which stands for a lost
 // consonant. Pitch accent is not written and not marked.
-// Sources: Wikipedia "Malecite-Passamaquoddy language"; Leavitt, Passamaquoddy-Maliseet (1996); LeSourd, Accent and
-// Syllable Structure in Passamaquoddy (1993); the pronunciation key of the Passamaquoddy-Maliseet Language Portal.
+// Sources: Wikipedia "Malecite-Passamaquoddy language"; number words: languagesandnumbers.com.
 name = Maliseet-Passamaquoddy
 alias = passamaquoddy maliseet
 script = Latn

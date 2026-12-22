@@ -6,7 +6,7 @@ Notation (`tools/collapse_mic.py`): the broad gold writes the single obstruent r
 
 Numbers: Francis-Smith forms (newtiska'q jel ne'wt 11, kaskimtlnaqn 100, pituimtlnaqn 1000).
 
-Sources: Wikipedia (Miꞌkmaq language), Francis & Hewson.
+Sources: Wikipedia (Miꞌkmaq language), languagesandnumbers.com.
 
 ## Scores
 

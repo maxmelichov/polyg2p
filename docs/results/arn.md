@@ -2,11 +2,12 @@
 
 Alfabeto Mapuche Unificado (ü ɨ, ng ŋ, g ɣ, d θ, tr ʈʂ). Raguileo and Azümchefe letters are read in words that show them (z v x q c; g is then ŋ); a word of those alphabets with only g is read with ɣ. Stress by syllable weight.
 
-Indicative only: 17 public words. Notation (`tools/collapse_arn.py`): exact vowel quality of Sadowsky et al., ʐ/ɻ, ð/θ.
+Indicative only: 17 public words. Notation (`tools/collapse_arn.py`): exact vowel quality, ʐ/ɻ, ð/θ.
 
 Numbers to 999,999,999 (decimal; mijon is a loan).
 
-Sources: Wikipedia (Mapudungun), Zúñiga 2006, Sadowsky et al. 2013, Omniglot number list.
+Sources: Wikipedia (Mapudungun, vowels after Sadowsky et al. 2013), Omniglot number list. Further reading (not consulted): Zúñiga,
+Mapudungun: El habla mapuche (2006).
 
 ## Scores
 

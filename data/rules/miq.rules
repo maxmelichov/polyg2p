@@ -1,8 +1,8 @@
 // Miskito in the school spelling of Nicaragua: a i u and long â î û, ng = [ŋ], mh nh ngh lh rh the voiceless sonorants, h at
 // the end of a syllable a devoicing of the vowel, written [h]. e o only in loans. Many texts leave the length mark out.
 // Stress on the first syllable.
-// Sources: Wikipedia "Miskito language" (after Salamanca, El miskito en la Mosquitia hondureña y nicaragüense, 1988).
-// Number words: Omniglot (count by twenties to 99, then hundreds and thousands with English loans).
+// Sources: Wikipedia "Miskito language" and Omniglot "Miskito". Number words: Omniglot (count by twenties to 99, then
+// hundreds and thousands with English loans).
 name = Miskito
 alias = miskitu
 script = Latn

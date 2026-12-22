@@ -3,8 +3,7 @@
 // û after g is one sound with it ([ɡʷ]; Navarro also has [w]). Final unstressed a is [ə] in part of the descriptions, [a] here.
 // Stress: where the accent or a tilde is written; words in a e o without accent on the last syllable but one; all others
 // (i u y, semivowel, consonant) on the last.
-// Sources: Wikipedia "Tupi language"; Navarro, Dicionário de Tupi Antigo (2013) and Método Moderno de Tupi Antigo (2005);
-// Barbosa, Curso de Tupi Antigo (1956). No [num]: the old language counts to four.
+// Sources: Wikipedia "Tupi language" (after Navarro and Barbosa). No [num]: the old language counts to four.
 name = Old Tupi
 alias = tpn tupi
 script = Latn

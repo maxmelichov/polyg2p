@@ -1,12 +1,12 @@
 // Muscogee (Creek, Seminole) in the traditional spelling of 1853: v = short a, a = long, e = short i, ē = long, u = short o,
 // r = [ɬ], c = [t͡ʃ], i = [ej], ue = [ʊj], vo = [əw]. o writes the long and the short vowel: long here in an open syllable
 // that is not the first or the last sound of the word.
-// p t c k f s are voiced between vowels and after l m n w y before a vowel (Haas; Martin): efēke [ivˈiːɡi].
+// p t c k f s are voiced between vowels and after l m n w y before a vowel: efēke [ivˈiːɡi].
 // Short vowels are lax [ɪ ə ʊ] in closed syllables and next to t c s r l n. k is [q ɢ] after o.
-// Stress (the last high pitch): feet from the left, light-light or light-heavy or heavy; the head of the last foot
-// (Haas 1977): Mvskoke, hvcetekv with the stress on the last syllable, nake on the first.
-// Sources: Wikipedia "Muscogee language"; Martin, A Grammar of Creek (2011); Martin & Mauldin, Dictionary of Creek (2000);
-// Haas, Tonal accent in Creek (1977). Number words: Loughridge & Hodge 1890, as listed on Omniglot.
+// Stress (the last high pitch): feet from the left, light-light or light-heavy or heavy; the head of the last foot:
+// Mvskoke, hvcetekv with the stress on the last syllable, nake on the first.
+// Sources: Wikipedia "Muscogee language". Number words: Omniglot. The rule for the stress is written from general
+// knowledge and checked against the dev part of mus_wikt.
 name = Muscogee
 alias = creek muskogee seminole
 script = Latn

@@ -1,8 +1,7 @@
 // Slavey (Dene Dháh / South Slavey) in the standard alphabet: ɂ the glottal stop, th dh and the dental affricates ddh tth
 // tthʼ, acute = high tone, ogonek = nasal, e [ɛ], ə [e]. Low tone is not written and marked ˩. l between vowels is [ɮ].
 // k g x gh are fronted before e and i in speech; that is left out.
-// Sources: Wikipedia "Slavey language"; Rice, A Grammar of Slave (1989); South Slavey Topical Dictionary (Teaching and
-// Learning Centre, Fort Providence). No [num]: no checked list of number words above ten.
+// Sources: Wikipedia "Slavey language". No [num]: no checked list of number words above ten.
 name = Slavey
 alias = slavey den scs
 script = Latn

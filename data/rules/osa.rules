@@ -3,8 +3,8 @@
 // ą į ǫ nasal vowels, macron or double letter long. e is [ɛ], u the front rounded to central [ʉ].
 // Marks of the script: dot = nasal, acute = high, macron = long, double acute = high and long. The stress (high pitch) is
 // marked only where the spelling writes it. Letters e + in: the nasal diphthongs [ɑ̃ĩ ɛ̃ĩ õĩ].
-// Sources: Wikipedia "Osage language", "Osage script" (letter table); Unicode names; Quintero, Osage Grammar (2004) and Osage
-// Dictionary (2009). Numbers: only those attested (1 to 10, round tens, 100, 1000); others are read digit by digit.
+// Sources: Wikipedia "Osage language", "Osage script" (letter table); Unicode names. Numbers: Omniglot, only those
+// attested (1 to 10, round tens, 100, 1000); others are read digit by digit.
 name = Osage
 script = Latn
 gold = osa_wikt

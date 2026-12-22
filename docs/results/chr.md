@@ -6,7 +6,7 @@ Notation (`tools/collapse_chr.py`): length, tone, nasality of final vowels, h, a
 
 Numbers: Unicode CLDR rbnf (Unicode licence).
 
-Sources: Wikipedia (Cherokee language, Cherokee syllabary), Montgomery-Anderson 2015, Uchihara 2016. The espeak voice reads the syllabary letters by other names, none of its words match.
+Sources: Wikipedia (Cherokee language, after Uchihara 2016 and Montgomery-Anderson 2015). The espeak voice reads the syllabary letters by other names, none of its words match.
 
 ## Scores
 

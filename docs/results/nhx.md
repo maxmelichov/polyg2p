@@ -6,7 +6,7 @@ Notation: the gold leaves the place of n before k out (`tools/collapse_nhx.py`).
 
 No numbers: above the first few the variety uses Spanish ones.
 
-Sources: Wikipedia (Isthmus Nahuatl), Wolgemuth 2002.
+Letter values written from general knowledge, no source opened; checked against the dev part of nhx_latn_broad.
 
 ## Scores
 

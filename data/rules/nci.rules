@@ -1,7 +1,8 @@
-// Classical Nahuatl in the usual spelling (Molina, Carochi, Andrews): macrons (ā ē ī ō) and h for the glottal stop are
+// Classical Nahuatl in the usual spelling: macrons (ā ē ī ō) and h for the glottal stop are
 // read when they are written; texts without them give short vowels and no saltillo, because the spelling does not say.
-// Sources: Wikipedia "Classical Nahuatl", "Nahuatl orthography"; Launey, An Introduction to Classical Nahuatl (2011);
-// Andrews 2003. Penultimate stress (the vocative -é is written with its accent). Numbers: the vigesimal count.
+// Letter values and number words written from general knowledge, no source opened; checked against the dev part of
+// nci_latn_broad and nci_latn_narrow. Penultimate stress (the vocative -é is written with its accent). Numbers: the
+// vigesimal count.
 name = Classical Nahuatl
 alias = nah azc nah-classical
 script = Latn

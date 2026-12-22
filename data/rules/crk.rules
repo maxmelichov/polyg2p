@@ -2,8 +2,8 @@
 // in Western Cree syllabics, which are first rewritten as SRO. Pointed syllabics show the long vowels; in unpointed text
 // they are read short. The stops are plain p t k, c is [t͡s], h before a stop is preaspiration.
 // Stress: the last syllable but two; the last one in words of two syllables.
-// Sources: Wikipedia "Plains Cree language", "Cree phonology", "Western Cree syllabics"; Okimâsis & Wolvengrey, How to Spell
-// it in Cree (2008); Wolfart, Plains Cree: A Grammatical Study (1973). Syllable values: the Unicode character names.
+// Sources: Wikipedia "Cree syllabics"; syllable values: the Unicode character names. Values of the Roman letters, stress
+// and number words written from general knowledge, no source opened; checked against the dev part of crk_latn_narrow.
 name = Plains Cree
 alias = cr cre cwd csw crm
 script = Latn

@@ -1,6 +1,7 @@
 // Isthmus-Mecayapan Nahuatl (Veracruz) in the spelling of the Summer Institute of Linguistics: an underlined vowel is
 // long, ꞌ or ʼ the glottal stop, j the fricative [h], and the old tl is plain t.
-// Sources: Wikipedia "Isthmus Nahuatl"; Wolgemuth, Gramática náhuatl de Mecayapan (SIL 2002). Penultimate stress unless
+// Letter values written from general knowledge, no source opened; checked against the dev part of nhx_latn_broad.
+// Penultimate stress unless
 // an accent is written. Numbers above the first few are Spanish in the variety; no [num] section.
 name = Isthmus Nahuatl (Mecayapan)
 alias = nhk nhp

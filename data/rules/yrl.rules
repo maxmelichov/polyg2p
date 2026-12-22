@@ -2,8 +2,9 @@
 // [ʃ], nh = [ɲ], w = [w], mb nd ng prenasalised, a vowel before n or m and a consonant nasal. Older spellings with c, ç, i
 // for y are read only in part. t d before i are [tʃ dʒ] for many speakers under Portuguese influence; [t d] here.
 // Stress: written accent or tilde; else the last syllable but one; words that end in a diphthong on the last.
-// Sources: Wikipedia "Nheengatu"; Navarro, Curso de Língua Geral (2011); Ávila, Proposta de dicionário nheengatu-português
-// (2021); Moore, Facundes & Pires 1994. Numbers: the hand-based words of the dictionary to 24; above that speakers use the
+// Letter values written from general knowledge, no source opened (of Wikipedia "Nheengatu" only sample sentences were
+// read); checked against the dev part of yrl_latn_broad and yrl_latn_narrow. Numbers: 1 to 10 after Omniglot, the
+// hand-based words to 24 formed from them; above that speakers use the
 // Portuguese numbers, which are written here in Nheengatu letters.
 name = Nheengatu
 alias = nheengatu lga

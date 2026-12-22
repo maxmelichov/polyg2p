@@ -4,7 +4,7 @@
 // [β v] before o and i.
 // Short vowels are lengthened in every second open syllable of a run of open syllables from the left, never the last
 // syllable and not in words of two syllables: ejema [eheːma]. The high pitch falls on the last syllable but one (stress mark).
-// Sources: Wikipedia "Yeꞌkuana language" (after Cáceres, Grammaire fonctionnelle-typologique du ye'kwana, 2011).
+// Sources: Wikipedia "Yeꞌkuana language" (after Cáceres 2011).
 // No [num]: no checked list of number words.
 name = Ye'kwana
 alias = yekuana makiritare

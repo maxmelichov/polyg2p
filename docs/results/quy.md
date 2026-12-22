@@ -4,7 +4,7 @@ Chanka variety of Southern Quechua in the unified spelling. q is [χ] everywhere
 
 Notation: part of the gold leaves the open vowels next to q out (`tools/collapse_quy.py`); e and o are not phonemes in the variety.
 
-Sources: Wikipedia (Ayacucho Quechua, Help:IPA/Quechua), Soto Ruiz, Quechua: manual de enseñanza. The test set is small (11 words): indicative only.
+Sources: Wikipedia (Ayacucho Quechua, Help:IPA/Quechua). Further reading (not consulted): Soto Ruiz, Quechua: manual de enseñanza. The test set is small (11 words): indicative only.
 
 ## Scores
 

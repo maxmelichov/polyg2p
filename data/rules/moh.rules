@@ -1,8 +1,7 @@
 // Mohawk (Kanien'kéha) in the 1993 standard spelling: en and on are the nasal vowels [ʌ̃ ũ], a colon is length, ' the
 // glottal stop, i or y before a vowel the glide. An acute accent is the high (long: rising) stressed vowel, a grave with a
 // colon the falling one, written ˥˩ after the syllable. ts before i or y is [d͡ʒ], else [d͡z]. Built on one.rules.
-// Sources: Wikipedia "Mohawk language"; Mithun, Iroquoian; Mohawk Language Standardisation Project (1993). Numbers: the
-// standard forms; those above 9,999 are formed by analogy.
+// Sources: Wikipedia "Mohawk language". Numbers: languagesandnumbers.com; those above 9,999 are formed by analogy.
 name = Mohawk
 alias = kanienkeha
 script = Latn

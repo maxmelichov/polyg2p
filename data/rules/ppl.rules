@@ -1,7 +1,8 @@
 // Nawat (Pipil), El Salvador, in the spelling of the revival movement (IRIN: k, kw, w, tz, sh, ch, j = [h]); the older
 // c / qu, cu, hu, z are read too. Vowel length was lost or is not written. n at the end of a word is [ŋ].
-// Sources: Wikipedia "Nawat language"; Campbell, The Pipil Language of El Salvador (1985); King, Timumachtikan! (2011).
-// The four vowels are a e i u; o of the older spelling is u. Penultimate stress. Numbers: the vigesimal school count exists only up to 20 in general use; no [num] section.
+// Letter values written from general knowledge, no source opened; checked against the dev part of ppl_latn_broad. The
+// four vowels are a e i u; o of the older spelling is u. Penultimate stress. Numbers: the vigesimal school count exists
+// only up to 20 in general use; no [num] section.
 name = Nawat (Pipil)
 alias = pipil
 script = Latn
