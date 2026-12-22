@@ -456,6 +456,14 @@ impl English {
         if n < 5 || !lw.is_ascii() {
             return None;
         }
+        // British -ise, -yse of a verb the lexicon has with z (stigmatising, prioritisation, catalysed)
+        for end in ["e", "ed", "es", "ing", "er", "ers", "able", "ation", "ations"] {
+            let Some(stem) = lw.strip_suffix(end).and_then(|s| s.strip_suffix('s')).filter(|s| s.ends_with(['i', 'y'])) else { continue };
+            if lex.contains(&format!("{stem}ze")) {
+                let z = format!("{stem}z{end}");
+                return lex.get(&z).map(str::to_string).or_else(|| self.decompose(&z, name));
+            }
+        }
         // suffixes with their pronunciation; `voice` picks s/z/ᵻz style allomorphs
         const SUF: &[(&str, &str)] = &[
             ("ness", "nəs"), ("less", "ləs"), ("ful", "fəl"), ("ment", "mənt"), ("able", "əbəl"), ("ly", "li"),

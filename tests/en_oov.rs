@@ -124,6 +124,7 @@ fn suffix_joins() {
             ("hypocritically", "hˌɪpəkɹˈɪɾɪkli"),
             ("moodily", "mˈuːdɪli"),
             ("readabilities", "ɹˌiːdəbˈɪlɪɾiz"),
+            ("stigmatising", "stˈɪɡməɾaɪzɪŋ"),
             ("repainted", "ɹᵻpˈeɪntᵻd"),
         ],
     );

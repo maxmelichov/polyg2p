@@ -81,7 +81,11 @@ def build_en(work, out):
     with open(os.path.join(ROOT, "data", "en_compound_tails.tsv"), encoding="utf8") as f:
         tails = dict(l.rstrip("\n").split("\t") for l in f)
     for w, prons in en_moby.load(os.path.join(SRC, "moby_mpron.txt")).items():
-        lex.setdefault(w, prons[:2])
+        # un- + a CMUdict word: src/en.rs joins the two when it reads the word, better than Moby has it (of 111 words in
+        # Wiktionary's list 100 right against 86)
+        m = re.match("(un|non|out|mis|under|trans)(.{4,})", w)
+        if not (m and m[2] in cmu):
+            lex.setdefault(w, prons[:2])
     tsv = os.path.join(work, "en_lex.tsv")
     fix = {}
     for line in open(os.path.join(HERE, "en_fix.tsv"), encoding="utf8"):
