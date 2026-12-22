@@ -1,0 +1,124 @@
+// Kwak'wala in the U'mista alphabet (a̱ = [ə], ḵ g̱ x̱ uvular, tł dł ł lateral, a comma above or an apostrophe for the
+// ejectives, 'm 'n 'l 'w 'y the glottalised resonants) and in the NAPA letters (ə q ǧ x̌ ƛ ꟛ c dᶻ kʷ).
+// Stress: the first heavy syllable (a full vowel, or ə before a resonant that closes the syllable), else the last vowel.
+// Sources: Wikipedia "Kwakʼwala"; U'mista Cultural Society, Kwak'wala alphabet; Bach, Howe & Shaw 2005; Zec 1994 (stress).
+// No [num]: the number words take classifiers and no complete list was found.
+name = Kwak'wala
+alias = kwakiutl kwakwala
+script = Latn
+gold = kwk_latn_broad
+apostrophe = ʼ always
+typed = 7:ʔ
+
+[classes]
+V = a e i o u ə ɘ
+F = a e i o u ɘ
+R = m n l j w
+C = p t k kʷ q qʷ ʔ b d ɡ ɡʷ ɢ ɢʷ pʼ tʼ kʼ kʷʼ qʼ qʷʼ t͡s d͡z t͡sʼ t͡ɬ d͡ɮ t͡ɬʼ s ɬ x xʷ χ χʷ h m n l j w mˀ nˀ lˀ jˀ wˀ
+
+[pre]
+(̓|̕|ꞌ) > ʼ
+w̱ > ̱w
+ḵ > q
+g̱ > ǧ
+x̱ > x̌
+ē > e
+ō > o
+λ > ꟛ
+
+[map]
+a > a
+a̱ > ə
+ə > ə
+ǝ > ə
+e > e
+i > i
+o > o
+u > u
+b > b
+c > t͡s
+cʼ > t͡sʼ
+d > d
+dł > d͡ɮ
+dl > d͡ɮ
+dz > d͡z
+dᶻ > d͡z
+ꟛ > d͡ɮ
+g > ɡ
+gw > ɡʷ
+gʷ > ɡʷ
+ǧ > ɢ
+ǧw > ɢʷ
+ǧʷ > ɢʷ
+h > h
+k > k
+kw > kʷ
+kʷ > kʷ
+kʼ > kʼ
+kʼw > kʷʼ
+kwʼ > kʷʼ
+kʼʷ > kʷʼ
+kʷʼ > kʷʼ
+q > q
+qw > qʷ
+qʷ > qʷ
+qʼ > qʼ
+qʼw > qʷʼ
+qwʼ > qʷʼ
+qʼʷ > qʷʼ
+qʷʼ > qʷʼ
+l > l
+ł > ɬ
+ɬ > ɬ
+ƛ > t͡ɬ
+ƛʼ > t͡ɬʼ
+m > m
+n > n
+lʼ > lˀ
+mʼ > mˀ
+nʼ > nˀ
+wʼ > wˀ
+yʼ > jˀ
+ʼl > lˀ
+ʼm > mˀ
+ʼn > nˀ
+ʼw > wˀ
+ʼy > jˀ
+p > p
+pʼ > pʼ
+s > s
+t > t
+tʼ > tʼ
+tł > t͡ɬ
+tl > t͡ɬ
+tʼł > t͡ɬʼ
+tłʼ > t͡ɬʼ
+tʼl > t͡ɬʼ
+ts > t͡s
+tʼs > t͡sʼ
+tsʼ > t͡sʼ
+w > w
+x > x
+xw > xʷ
+xʷ > xʷ
+x̌ > χ
+x̌w > χʷ
+x̌ʷ > χʷ
+y > j
+z > z
+ʼ > ʔ
+ʔ > ʔ
+- > 0
+
+[post]
+ə > ɘ / _{R}{C} | _{R}#
+
+[stress]
+first {F}
+final
+
+[final]
+ɘ > ə
+
+[symbols]
+& = dłu'
