@@ -1,7 +1,7 @@
 // Meadow Mari (Eastern Mari literary language), Cyrillic. ы is the reduced vowel [ə], в is [β], р a tap.
 // Stress: the last full vowel, but a final е о ӧ (from a reduced vowel) does not count; words with reduced vowels only have
 // it on the first syllable. д г after a vowel are fricatives [ð ɣ] in careful native speech; plain stops are written.
-// Sources: Wikipedia "Mari language", "Meadow Mari language" (after Riese, Bradley, Guseva; Alhoniemi), Wiktionary
+// Sources: Wikipedia "Mari language", "Meadow Mari language" (after Alhoniemi; Riese and Bradley), Wiktionary
 // number list, Chan, Numeral Systems (number words).
 // gold for the evaluation: IPA of the English Wiktionary, not in the WikiPron set (see docs/results/mhr.md).
 name = Meadow Mari

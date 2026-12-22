@@ -1,6 +1,6 @@
 // Komi-Zyrian, standard (Syktyvkar) in the 1938 Cyrillic spelling. ы is the unrounded close vowel [ɯ], ӧ is [ɘ].
 // Stress is not distinctive in Komi-Zyrian and usually falls on the first syllable; that is what is written.
-// Sources: Wikipedia "Komi language", "Komi-Permyak language" (after Hausenberg, Batalova), Wiktionary number list and
+// Sources: Wikipedia "Komi language", "Komi-Permyak language", Wiktionary number list and
 // Chan, Numeral Systems (number words).
 name = Komi-Zyrian
 alias = kpv kom

@@ -3,7 +3,7 @@
 Rule file `data/rules/sma.rules`. Variety: northern dialect values, spelling of 1978 (æ/ä and ø/ö both read). b d g are
 voiceless, p t k aspirated at the start of a word, o = [u], u = [ʉ], å = [o], ae = [aː], ï = [ɨ], infinitive -dh = [t].
 Stress on the first syllable, secondary on the last but one in longer words.
-Sources: Wikipedia "Southern Sámi", Ylikoski 2017 (Norsk Lingvistisk Tidsskrift) for -dh, Wiktionary number list, Chan.
+Sources: Wikipedia "Southern Sámi", Ylikoski 2017 for -dh (read only as a search extract), Wiktionary number list, Chan.
 
 **Accuracy unmeasured**: no pronunciation list exists and espeak-ng has no voice. Checked by reading 59 Tatoeba sentences.
 

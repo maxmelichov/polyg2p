@@ -1,6 +1,6 @@
 // Votic, the Luuditsa (Lower Luga) dialect in the Latin spelling of Markus & Rozhanskiy: õ and e at the end of a word
 // are reduced [ə], consonants are soft before front vowels, l is dark except before front vowels, j is a fricative.
-// Sources: Wikipedia "Votic language" (after Ariste; Markus & Rozhanskiy), Wiktionary number list (number words),
+// Sources: Wikipedia "Votic language" (after Ariste), Wiktionary number list (number words),
 // Chan, Numeral Systems of the World's Languages. The other spellings (Muslimov's c = č, tš) are accepted.
 name = Votic
 script = Latn

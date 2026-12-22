@@ -3,7 +3,7 @@
 Rule file `data/rules/se.rules`. Variety: Western Finnmark (Kautokeino): ŋ and nj are one [ɲ] except before k/g, final `-t`
 is [ht], b d g are voiceless outside overlong geminates. Notation: length `ː` marks the third quantity (`rːt`) and long
 vowels, diphthongs are written without a mark, ˈ on the first syllable, ˌ on later odd ones.
-Sources: Wikipedia "Northern Sámi" (after Sammallahti, Svonni, Baal/Odden/Rice), CLDR rbnf for the numbers.
+Sources: Wikipedia "Northern Sámi" (which follows Sammallahti in part), CLDR rbnf for the numbers.
 
 | set (WikiPron `sme_latn_broad`) | n | word acc | PER |
 |---|---|---|---|

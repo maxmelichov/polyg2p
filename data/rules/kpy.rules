@@ -2,7 +2,7 @@
 // is read there. Surface vowels: а is [æ] before й ч and soft consonants, [ɑ] before ŋ and [ɐ] at
 // the end, у [ʊ], и [ɪ] before ŋ and at the end.
 // Consonants are soft before и е ё ю я; final к is preaspirated.
-// Sources: Wikipedia "Koryak language" (after Zhukova 1972), Chan, Numeral Systems (S. Kodzasov, V. Dedyk; number words).
+// Sources: Wikipedia "Koryak language", Chan, Numeral Systems (S. Kodzasov, V. Dedyk; number words).
 name = Koryak
 script = Cyrl
 gold = wikt_kpy

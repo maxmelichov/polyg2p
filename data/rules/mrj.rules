@@ -1,5 +1,6 @@
 // Hill Mari (Western Mari literary language), Cyrillic. Letters as in Meadow Mari (mhr.rules) with ӓ [æ], ӹ [ə̈], ц [t͡s],
-// ч [t͡ʃ]; the velar nasal is written нг. Stress is on the last syllable but one (Alhoniemi; Savatkova; Saarinen 2022).
+// ч [t͡ʃ]; the velar nasal is written нг. Stress is on the last syllable but one (no source opened says so; checked on
+// the dev part of the gold).
 // Sources: Wikipedia "Mari language", "Hill Mari language", Chan, Numeral Systems (number words, data by A. Künnap).
 name = Hill Mari
 script = Cyrl

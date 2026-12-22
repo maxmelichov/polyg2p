@@ -2,7 +2,7 @@
 
 Rule file `data/rules/sjd.rules`. Variety: Kildin Sámi in the 1985 Cyrillic spelling with the extra letters ҋ ӎ ӊ ҏ ӆ һ ӈ ҍ ӭ and
 macrons. A doubled consonant is long (`Cː`), е̄ and я̄ are diphthongs, `h` before a stop is preaspiration.
-Sources: Wikipedia "Kildin Sámi" (after Rießler 2022), "Kildin Sámi orthography", Wiktionary number list (number words).
+Sources: Wikipedia "Kildin Sámi", "Kildin Sámi orthography", Wiktionary number list (number words).
 Gold: WikiPron `sjd_cyrl_broad`; no language fold. espeak-ng has no Kildin Sámi voice.
 
 | set | n | system | broad acc | broad PER | lang acc | lang PER |

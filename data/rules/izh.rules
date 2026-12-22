@@ -1,6 +1,6 @@
 // Ingrian (Izhorian), the Soikkola dialect in the post-2005 spelling, phonemic (no quick-speech reduction, no
-// half-voiced stops). Sources: Wikipedia "Ingrian phonology" and "Ingrian language" (after Kuznetsova, Markus,
-// Muslimov); numbers from Chan, Numeral Systems of the World's Languages (data by A. Künnap).
+// half-voiced stops). Sources: Wikipedia "Ingrian phonology" and "Ingrian language"; numbers from Chan, Numeral Systems
+// of the World's Languages (data by A. Künnap).
 name = Ingrian
 script = Latn
 gold = izh_latn_broad

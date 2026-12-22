@@ -2,7 +2,7 @@
 // The standard spelling does not write the broken tone (dictionaries mark it with ’, which is read here). It is
 // predictable in short first syllables: always before bb dd gg zz žž jj vv ḑḑ and before a voiced obstruent + consonant,
 // mostly in words like kad, im. Elsewhere it is lexical and is left out.
-// ō is [ɒː]: many texts write ō for ǭ. Sources: Wikipedia "Livonian language" (after Viitso, Tuisk), Wiktionary number
+// ō is [ɒː]: many texts write ō for ǭ. Sources: Wikipedia "Livonian language", Wiktionary number
 // list (number words).
 name = Livonian
 script = Latn

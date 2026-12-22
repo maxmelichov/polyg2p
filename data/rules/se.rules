@@ -1,6 +1,6 @@
 // Northern Sámi, Western Finnmark (Kautokeino) reading: ŋ and nj are both [ɲ] except before k/g, final -t is [ht].
-// Sources: descriptions of the phonology and orthography on Wikipedia ("Northern Sámi", after Sammallahti 1998,
-// Svonni, Baal & Odden & Rice 2012), CLDR rbnf (numbers, Unicode licence).
+// Sources: descriptions of the phonology and orthography on Wikipedia ("Northern Sámi", which follows Sammallahti in
+// part), CLDR rbnf (numbers, Unicode licence).
 // Not in the spelling: the third quantity of nasals, liquids and s (manˈnat / mannen), the vowel length left by
 // diphthong simplification (goarrut / gōrro). Both are guessed from the vowel of the next syllable.
 name = Northern Sámi

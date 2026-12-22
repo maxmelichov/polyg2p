@@ -1,6 +1,7 @@
 // South Sámi, northern dialect values, standard spelling of 1978. b d g are voiceless [p t k], p t k are aspirated at the start
 // of a word; -dh of the infinitive is [t]. i for [ɨ] is only written ï in careful texts.
-// Sources: Wikipedia "Southern Sámi" (letter values), J. Ylikoski 2017 (-dh), Wiktionary number list and Chan, Numeral Systems
+// Sources: Wikipedia "Southern Sámi" (letter values), J. Ylikoski 2017 for -dh (read only as a search extract),
+// Wiktionary number list and Chan, Numeral Systems
 // (number words).
 name = South Sámi
 script = Latn
