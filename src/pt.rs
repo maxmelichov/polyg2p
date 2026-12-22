@@ -128,34 +128,34 @@ enum Stress {
 }
 
 #[derive(Clone, Debug)]
-struct Seg {
-    ph: String,
-    nucleus: bool,
-    v: char,
+pub(crate) struct Seg {
+    pub(crate) ph: String,
+    pub(crate) nucleus: bool,
+    pub(crate) v: char,
     /// 0 none, 1 acute (open), 2 circumflex (closed), 3 tilde
-    acc: u8,
+    pub(crate) acc: u8,
     /// second letter of a falling/nasal diphthong, '\0' if none
-    glide: char,
+    pub(crate) glide: char,
     /// nasal coda after this vowel: '\0', 'm', 'ŋ', 'F' (word-final m/n)
-    nasal: char,
+    pub(crate) nasal: char,
     /// an m/n/nh onset follows
-    nasal_onset: bool,
+    pub(crate) nasal_onset: bool,
     /// nh follows (a is nasal even unstressed: manhã)
-    nh: bool,
+    pub(crate) nh: bool,
     /// epenthetic vowel (not counted for stress placement)
-    epen: bool,
-    pos: usize,
-    len: usize,
+    pub(crate) epen: bool,
+    pub(crate) pos: usize,
+    pub(crate) len: usize,
 }
 
-fn cons(ph: &str) -> Seg {
+pub(crate) fn cons(ph: &str) -> Seg {
     Seg { ph: ph.to_string(), nucleus: false, v: '\0', acc: 0, glide: '\0', nasal: '\0', nasal_onset: false, nh: false, epen: false, pos: 0, len: 0 }
 }
 
-fn is_v(c: char) -> bool {
+pub(crate) fn is_v(c: char) -> bool {
     matches!(c, 'a' | 'e' | 'i' | 'o' | 'u' | 'á' | 'é' | 'í' | 'ó' | 'ú' | 'â' | 'ê' | 'ô' | 'ã' | 'õ' | 'ü')
 }
-fn base(c: char) -> char {
+pub(crate) fn base(c: char) -> char {
     match c {
         'á' | 'â' | 'ã' => 'a',
         'é' | 'ê' => 'e',
@@ -173,7 +173,7 @@ fn acc_of(c: char) -> u8 {
         _ => 0,
     }
 }
-fn norm_char(c: char) -> char {
+pub(crate) fn norm_char(c: char) -> char {
     match c {
         'y' => 'i',
         'w' => 'u',
@@ -205,11 +205,15 @@ fn open_table() -> &'static HashMap<&'static str, f32> {
 
 /// Is the stressed e/o at `pos` open? Longest matching ending wins, with two,
 /// one or no letters of left context.
-fn is_open(lw: &str, c: &[char], pos: usize) -> bool {
+pub(crate) fn is_open(lw: &str, c: &[char], pos: usize) -> bool {
     if OPEN.contains(&lw) {
         return true;
     }
     if CLOSED.contains(&lw) {
+        return false;
+    }
+    // plurals of the nouns in -or (vendedores, valores); maiores, piores are in OPEN
+    if c[pos..] == ['o', 'r', 'e', 's'] && pos >= 2 && !matches!(lw, "melhores" | "suores") {
         return false;
     }
     let t = open_table();
@@ -294,6 +298,14 @@ fn x_kind(c: &[char], i: usize) -> &'static str {
     if prev == 'n' {
         return "ʃ";
     }
+    // learned stems with ks: dióxido, inoxidável, anorexia, taxonomia, tóxico
+    let from = |k: usize| w.chars().skip(i.saturating_sub(k)).collect::<String>();
+    if ["oxid", "oxig", "oxic", "oxin"].iter().any(|p| from(1).starts_with(p)) || from(2).starts_with("rexi") || from(2).starts_with("taxon") || from(2).starts_with("mexican") {
+        return "ks";
+    }
+    if ["capixab", "texug", "cartax", "pixa"].iter().any(|p| w.starts_with(p)) {
+        return "ʃ";
+    }
     // stems (the letters before the x) read with ks; roxo/coxa/lixo/taxa keep ʃ
     for s in [
         "fi", "ne", "fle", "ple", "le", "de", "se", "ta", "ma", "to", "bo", "do", "sa", "gala", "sinta", "flu", "pi",
@@ -318,15 +330,42 @@ fn x_kind(c: &[char], i: usize) -> &'static str {
     "ʃ"
 }
 
+thread_local! {
+    static EUROPEAN: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+
+/// Run `f` with the European reading (`pt-pt`, `pt_pt.rs`): word, join, cardinal and letter names.
+pub fn european<T>(f: impl FnOnce() -> T) -> T {
+    struct Reset(bool);
+    impl Drop for Reset {
+        fn drop(&mut self) {
+            EUROPEAN.set(self.0);
+        }
+    }
+    let _reset = Reset(EUROPEAN.replace(true));
+    f()
+}
+
+pub(crate) fn is_european() -> bool {
+    EUROPEAN.get()
+}
+
+pub fn letters() -> Option<&'static [&'static str; 26]> {
+    if is_european() { Some(&crate::pt_pt::LETTERS) } else { LETTERS }
+}
+
 /// Phonemize one lower-case word (hyphen/apostrophe parts are read one by one).
 pub fn word(lw: &str) -> String {
+    if is_european() {
+        return crate::pt_pt::word(lw);
+    }
     drop_adjacent_secondary(&word_stressed(lw))
 }
 
 /// A secondary stress on the syllable directly before the primary one is dropped (cidade `sidˈadʒy`, not `sˌidˈadʒy`):
 /// the two marks would sit on neighbouring syllables, which stress alternation does not produce. A secondary mark with a
 /// whole unstressed syllable between it and the primary one (fˌeɪsibˈuki) stays.
-fn drop_adjacent_secondary(ph: &str) -> String {
+pub(crate) fn drop_adjacent_secondary(ph: &str) -> String {
     let c: Vec<char> = ph.chars().collect();
     let is_nuc = |x: char| "aeiouɛɔɐyæɪʊəɨ".contains(x);
     let mut out = String::new();
@@ -413,26 +452,7 @@ fn word_one(w: &str) -> String {
     // adverbs in -mente keep the adjective's open/closed vowel (nova -> nɔvamente)
     if let Some(stem) = lw.strip_suffix("mente") {
         if stem.chars().filter(|&c| is_v(c)).count() >= 2 && stem != "sim" {
-            let mut stem = stem.to_string();
-            if let Some(adj) = stem.strip_suffix("vel") {
-                if adj.ends_with('a') || adj.ends_with('i') {
-                    let acc = if adj.ends_with('a') { "á" } else { "í" };
-                    stem = format!("{}{acc}vel", &adj[..adj.len() - 1]);
-                }
-            } else if let Some(adj) = stem.strip_suffix("ia") {
-                // séria-mente, própria-mente, diária-mente: the accent is dropped in writing
-                let ch: Vec<char> = adj.chars().collect();
-                if ch.len() >= 2 && !is_v(ch[ch.len() - 1]) && ch.iter().filter(|&&x| is_v(x)).count() >= 1 {
-                    if let Some(k) = ch.iter().rposition(|&x| is_v(x)) {
-                        let acc = match ch[k] {
-                            'e' => 'é', 'a' => 'á', 'o' => 'ó', 'i' => 'í', 'u' => 'ú', x => x,
-                        };
-                        let mut ch2 = ch.clone();
-                        ch2[k] = acc;
-                        stem = format!("{}ia", ch2.iter().collect::<String>());
-                    }
-                }
-            }
+            let stem = adverb_stem(stem);
             let (_, quality) = word_full(&stem, Stress::Primary, None);
             return word_full(&lw, Stress::Primary, Some(quality)).0;
         }
@@ -441,14 +461,73 @@ fn word_one(w: &str) -> String {
     word_inner(&lw, st)
 }
 
+/// Feminine adjectives with antepenultimate stress, as they stand (without
+/// their accent) in an adverb: the letter index of the stressed vowel.
+fn antepenult_stem(stem: &str) -> Option<usize> {
+    const STEMS: &[&str] = &[
+        "rapida", "valida", "solida", "timida", "liquida", "rigida", "nitida", "lucida", "placida", "estupida", "intrepida", "hibrida",
+        "ultima", "proxima", "maxima", "minima", "legitima", "intima", "otima", "pessima", "anonima", "unanime", "simultanea", "instantanea",
+        "espontanea", "momentanea", "contemporanea", "subterranea", "erronea", "homogenea", "continua", "mutua", "perpetua", "ambigua",
+        "assidua", "ingenua", "prospera", "aspera", "integra", "solidaria", "unica", "publica", "comoda", "incomoda",
+    ];
+    // -ica: prática, típica, económica (rica, antiga keep the penult)
+    let ica = stem.ends_with("ica") && stem.chars().filter(|&c| is_v(c)).count() >= 3 && !stem.ends_with("rrica");
+    let exact = STEMS.iter().any(|s| stem == *s || stem.strip_prefix("in").or(stem.strip_prefix("i")) == Some(s));
+    if !(ica || exact) || stem.chars().any(|c| acc_of(c) != 0) {
+        return None;
+    }
+    let ch: Vec<char> = stem.chars().collect();
+    let last_v = ch.iter().rposition(|&c| is_v(c))?;
+    // -ea, -ua count as one syllable
+    let end = if last_v > 0 && matches!(ch[last_v - 1], 'e' | 'u') && ch[last_v] == 'a' { last_v - 1 } else { last_v };
+    let pen = if end < last_v { end } else { ch[..end].iter().rposition(|&c| is_v(c))? };
+    ch[..pen].iter().rposition(|&c| is_v(c)).map(|k| if k > 0 && matches!(ch[k], 'i' | 'u') && is_v(ch[k - 1]) { k - 1 } else { k })
+}
+
+/// The adjective inside an adverb in -mente, with the accent the adverb drops
+/// (amável-mente, séria-mente).
+pub(crate) fn adverb_stem(stem: &str) -> String {
+    let mut stem = stem.to_string();
+    if let Some(adj) = stem.strip_suffix("vel") {
+        if adj.ends_with('a') || adj.ends_with('i') {
+            let acc = if adj.ends_with('a') { "á" } else { "í" };
+            stem = format!("{}{acc}vel", &adj[..adj.len() - 1]);
+        }
+    } else if let Some(at) = antepenult_stem(&stem) {
+        // rápida-mente, prática-mente, última-mente, instantânea-mente
+        let mut ch: Vec<char> = stem.chars().collect();
+        let nasal = ch.get(at + 1).is_some_and(|x| matches!(x, 'm' | 'n')) && !is_european();
+        ch[at] = match (ch[at], nasal) {
+            ('a', false) => 'á', ('e', false) => 'é', ('o', false) => 'ó',
+            ('a', _) => 'â', ('e', _) => 'ê', ('o', _) => 'ô', ('i', _) => 'í', ('u', _) => 'ú', (x, _) => x,
+        };
+        stem = ch.into_iter().collect();
+    } else if let Some(adj) = stem.strip_suffix("ia") {
+        // séria-mente, própria-mente, diária-mente: the accent is dropped in writing
+        let ch: Vec<char> = adj.chars().collect();
+        if ch.len() >= 2 && !is_v(ch[ch.len() - 1]) && ch.iter().filter(|&&x| is_v(x)).count() >= 1 {
+            if let Some(k) = ch.iter().rposition(|&x| is_v(x)) {
+                let acc = match ch[k] {
+                    'e' => 'é', 'a' => 'á', 'o' => 'ó', 'i' => 'í', 'u' => 'ú', x => x,
+                };
+                let mut ch2 = ch.clone();
+                ch2[k] = acc;
+                stem = format!("{}ia", ch2.iter().collect::<String>());
+            }
+        }
+    }
+    stem
+}
+
 fn word_inner(lw: &str, stress: Stress) -> String {
     word_full(lw, stress, None).0
 }
 
-/// Phonemize; also returns (letter index, is open) of the stressed vowel. `force`
-/// fixes the quality of the vowel at a letter index (the adjective inside -mente).
-fn word_full(lw: &str, stress: Stress, force: Option<(usize, bool)>) -> (String, (usize, bool)) {
-    let c: Vec<char> = lw.chars().collect();
+/// Letters to segments with the stress placed: consonants carry their phone,
+/// nuclei only their letters. Returns the index of the stressed nucleus, or
+/// `None` for a word without vowels. `eu`: European reading (no epenthetic i,
+/// coda l stays, sc before e/i keeps both sibilants).
+pub(crate) fn analyse(lw: &str, c: &[char], eu: bool) -> (Vec<Seg>, Option<usize>) {
     let n = c.len();
     let at = |i: isize| -> char { if i < 0 || i as usize >= n { '#' } else { c[i as usize] } };
     let mut segs: Vec<Seg> = Vec::with_capacity(n + 2);
@@ -459,7 +538,7 @@ fn word_full(lw: &str, stress: Stress, force: Option<(usize, bool)>) -> (String,
         let nx2 = at(i as isize + 2);
         let pv = at(i as isize - 1);
         if is_v(ch) {
-            let (len, glide) = nucleus_at(&c, i);
+            let (len, glide) = nucleus_at(c, i);
             let mut s = cons("");
             s.nucleus = true;
             s.v = base(ch);
@@ -482,6 +561,10 @@ fn word_full(lw: &str, stress: Stress, force: Option<(usize, bool)>) -> (String,
         };
         match ch {
             'b' => segs.push(cons("b")),
+            'p' if nx == 'h' => {
+                segs.push(cons("f"));
+                i += 1;
+            }
             'p' => segs.push(cons("p")),
             'f' => segs.push(cons("f")),
             'v' => segs.push(cons("v")),
@@ -489,7 +572,7 @@ fn word_full(lw: &str, stress: Stress, force: Option<(usize, bool)>) -> (String,
             't' | 'd' => {
                 segs.push(cons(if ch == 't' { "t" } else { "d" }));
                 let cluster = !next_v && nx != '#' && !matches!(nx, 'l' | 'r' | 'h' | 's' | 'z' | 'c' | 'x' | 'ɲ') && nx != ch;
-                if cluster && i > 0 {
+                if cluster && i > 0 && !eu {
                     let mut e = cons("i");
                     e.nucleus = true;
                     e.v = 'i';
@@ -520,7 +603,10 @@ fn word_full(lw: &str, stress: Stress, force: Option<(usize, bool)>) -> (String,
                     segs.push(cons("ʃ"));
                     i += 1;
                 } else if nx == 'ç' || (nx == 'c' && matches!(nx2, 'e' | 'i' | 'é' | 'ê' | 'í')) {
-                    // sç, sce, sci: one s (from the ç / c)
+                    // sç, sce, sci: one s (from the ç / c); ʃs in Europe (nascer)
+                    if eu {
+                        segs.push(cons("ʃ"));
+                    }
                 } else if i > 0 && is_v(pv) && next_v {
                     segs.push(cons("z"));
                 } else if matches!(nx, 'b' | 'd' | 'g' | 'v' | 'm' | 'n' | 'l' | 'r' | 'z' | 'j') {
@@ -533,14 +619,16 @@ fn word_full(lw: &str, stress: Stress, force: Option<(usize, bool)>) -> (String,
             }
             'z' => segs.push(cons(if nx == '#' { "s" } else { "z" })),
             'x' => {
-                let k = x_kind(&c, i);
+                let k = x_kind(c, i);
                 if k == "ks" {
                     segs.push(cons("k"));
                     segs.push(cons("s"));
                 } else {
                     segs.push(cons(k));
                 }
-                if nx == 'c' && matches!(nx2, 'e' | 'i' | 'é' | 'ê' | 'í') || nx == 's' {
+                if eu && k == "s" && nx == 'c' && matches!(nx2, 'e' | 'i' | 'é' | 'ê' | 'í') {
+                    segs.last_mut().unwrap().ph = "ʃ".into(); // exceto: ʃs
+                } else if nx == 'c' && matches!(nx2, 'e' | 'i' | 'é' | 'ê' | 'í') || nx == 's' {
                     i += 1; // exceto, exsudar: one s
                 }
             }
@@ -580,7 +668,7 @@ fn word_full(lw: &str, stress: Stress, force: Option<(usize, bool)>) -> (String,
                 } else if nx == 'l' {
                     segs.push(cons("l"));
                     i += 1;
-                } else if !next_v && nx != 'h' {
+                } else if !next_v && !eu {
                     segs.push(cons(if matches!(base(pv), 'o' | 'u') { "w" } else { "ʊ" }));
                 } else {
                     segs.push(cons("l"));
@@ -634,7 +722,7 @@ fn word_full(lw: &str, stress: Stress, force: Option<(usize, bool)>) -> (String,
     let nuclei = |segs: &[Seg]| -> Vec<usize> { segs.iter().enumerate().filter(|(_, s)| s.nucleus).map(|(i, _)| i).collect() };
     let nk: Vec<usize> = nuclei(&segs).into_iter().filter(|&i| !segs[i].epen).collect();
     if nk.is_empty() {
-        return (segs.iter().map(|s| s.ph.as_str()).collect(), (0, false));
+        return (segs, None);
     }
     let primary = nk.iter().position(|&ix| matches!(segs[ix].acc, 1 | 2)).or_else(|| {
         nk.iter().position(|&ix| {
@@ -669,7 +757,18 @@ fn word_full(lw: &str, stress: Stress, force: Option<(usize, bool)>) -> (String,
             }
         }
     }
-    let nk = nuclei(&segs);
+    (segs, Some(pidx))
+}
+
+/// Phonemize; also returns (letter index, is open) of the stressed vowel. `force`
+/// fixes the quality of the vowel at a letter index (the adjective inside -mente).
+fn word_full(lw: &str, stress: Stress, force: Option<(usize, bool)>) -> (String, (usize, bool)) {
+    let c: Vec<char> = lw.chars().collect();
+    let (mut segs, pidx) = analyse(lw, &c, false);
+    let Some(pidx) = pidx else {
+        return (segs.iter().map(|s| s.ph.as_str()).collect(), (0, false));
+    };
+    let nk: Vec<usize> = segs.iter().enumerate().filter(|(_, s)| s.nucleus).map(|(i, _)| i).collect();
     let total = nk.len();
     let primary = nk.iter().position(|&x| x == pidx).unwrap_or(0);
     // ---- vowel rendering ----
@@ -794,6 +893,9 @@ fn word_full(lw: &str, stress: Stress, force: Option<(usize, bool)>) -> (String,
 /// Sentence pass: a word-final s is voiced before a vowel or voiced consonant
 /// (os amigos -> ʊz ˌæmˈiɡʊs, mais ou menos -> mˈaɪz ow).
 pub fn join(words: &mut [Out]) {
+    if is_european() {
+        return crate::pt_pt::join(words);
+    }
     // `em torno (de)` (around) has the closed o of the noun torno, not the open o of the verb form (eu torno)
     for k in 1..words.len() {
         if words[k].src == "torno" && words[k - 1].src == "em" && !words[k - 1].pause_after {
@@ -851,6 +953,10 @@ fn below_1000(n: u128, out: &mut Vec<String>) {
 
 /// Number words (masculine forms).
 pub fn cardinal(n: u128) -> Vec<String> {
+    if is_european() { crate::pt_pt::cardinal(n) } else { cardinal_br(n) }
+}
+
+pub(crate) fn cardinal_br(n: u128) -> Vec<String> {
     if n < 1000 {
         let mut out = Vec::new();
         below_1000(n, &mut out);
