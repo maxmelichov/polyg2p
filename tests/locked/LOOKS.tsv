@@ -39,3 +39,4 @@
 2026-12-22	wikt_dar words sha256%5==0	d75722a0809e5d69b89cbef3c01b1451f4ad0369673555e5fa13b86045d7144e	-	-	rule file dar: polyg2p broad acc 100.0% PER 0.0%; polyg2p lang acc 100.0% PER 0.0% (n 2)
 2026-12-22	wikt_xmf words sha256%5==0	998a5fdaa33ebacc5d3c96f571a86a235555bcee340e83437d6754c6e8683308	-	-	rule file xmf: polyg2p broad acc 75.0% PER 12.2%; polyg2p lang acc 100.0% PER 0.0% (n 8)
 2026-12-22	lzz_geor_broad words sha256%5==0	803101c04264500f391d3de6aa1491c26c7f6f4820d1d5ebdca03e316cc3c000	-	-	rule file lzz: polyg2p broad acc 72.4% PER 5.6%; polyg2p lang acc 94.8% PER 1.2% (n 58)
+2026-12-22	bbl_geor_broad words sha256%5==0	9c918918d7c9b2ae076951d753ba75665b4b61bff6d09e91a7d2af867816c107	-	-	rule file bbl: polyg2p broad acc 75.0% PER 7.3%; polyg2p lang acc 92.4% PER 2.2% (n 92)
