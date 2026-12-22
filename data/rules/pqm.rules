@@ -48,8 +48,8 @@ y > j
 - > 0
 
 [post]
-{O} > {D} / (#|{V})_({V}|#)
-{O} > {D} / (#|{V})_[wj]{V}
+{O} > {D} / {V}_{V}
+{O} > {D} / {V}_[wj]{V}
 ʔ > 0
 // h is heard before a vowel only
 h > 0 / _{C} | _#
