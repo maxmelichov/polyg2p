@@ -108,10 +108,23 @@ descriptions of each variety's urban or dominant speech. Scores for the varietie
 under Results; all of them are development scores.
 
 Numbers are read as words (Levantine forms in every dialect, MSA forms for `ar`), also written with
-Arabic-Indic digits (٢٥).
+Arabic-Indic digits (٢٥). `src/ar_text.rs` writes them out before the tagger runs, where it can see what stands
+next to a number:
+
+- cardinals up to 10¹⁸ (مليار, تريليون), decimals, minus and percent signs on either side (25%, ٪25);
+- MSA: 3-19 agree with the counted noun and hundreds and thousands take the construct form (xamsat ʔajjaːm, xams
+  sanawaːt, miʔat riyaːl), numbers after a preposition and years are oblique (fiː ʕiʃriːn dawla);
+- MSA ordinals for the hour, the day of a month and the number of a century or a rank (as-saːʕa l-xaːmisa,
+  al-qarn al-ħaːdiː wa-l-ʕiʃriːn); the dialects read cardinals there;
+- numeric dates (12/5/2024, 2024-05-12; day before month) with the month names of the region, Hijri years, clock
+  times, ranges (20-30; not a match result such as فاز 3-1), fractions;
+- money ($ € £ ¥ ₪ ₺, ر.س, ج.م, د.إ ..., ISO codes) with its hundredths, and units (كم, كجم, م², °م, كم/س);
+- د. and م. before a name, إلخ, ق.م, the signs = + × ÷, phone numbers digit by digit. Web and mail addresses are left.
 
 MSA reads the linking alif: after a word that ends in a vowel the article has no vowel of its own and the
-long vowel before it is short (fi l-bajt, ʔila l-madrasa). Before a pause the tagger's -un / -in, and -an on
+long vowel before it is short (fi l-bajt, ʔila l-madrasa). So do allaːh, allaðiː and the derived verbs and nouns
+(huwa llaðiː, ħajθu staxdama). Pronouns, demonstratives and laːkin(na) are read from a table, also behind wa- fa- bi-
+li- ka- (wahaːðaː, liðaːlika). Before a pause the tagger's -un / -in, and -an on
 tāʾ marbūṭa, are not written (naðˤiːfa, not naðˤiːfatan).
 
 ### Local varieties
@@ -345,8 +358,9 @@ the learned word.
   the marks cannot tell them apart.
 - MSA in running text: only the closed-class words in the table keep their final vowel; other
   words are read in pause form.
-- Numbers: 10⁹ and above stay as digits; the construct forms of thousands and hundreds are not used
-  (3000 is ثلاثة آلاف read as tlāte ālāf); the percent sign is read (bil-miʔa, bil-miyya); currency signs are not read in Arabic.
+- Numbers: the gender of a counted noun comes from a list of the plurals that follow numbers most often, and from
+  -āt; an unlisted broken plural leaves the number in its free form. Outside the Levant the dialects say the Levantine
+  number words with their own consonants. A date with both parts up to 12 is read day first.
 - Gulf k → tʃ and ج → j follow the lexicon, the tagger's reading and short word lists; Najdi affrication and the finer Maghrebi vowel loss are
   not modelled.
 - A single word is harder than a sentence: a citation form like أبرز can be a perfect (abraz) or an imperative

@@ -1286,6 +1286,7 @@ pub fn segments(w: &str, d: Dialect) -> Vec<String> {
             "والله" => Some("w a l l aː h"),
             "بالله" => Some("b i l l aː h"),
             "لله" => Some("l i l l aː h"),
+            "ولله" => Some("w l i l l aː h"),
             "يالله" => Some("j a l l a"),
             _ => None,
         };
@@ -2743,6 +2744,27 @@ mod robust_tests;
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn msa_closed_class_behind_proclitics() {
+        let w = |t: &str| word_in(t, Dialect::Msa).replace('ˈ', "");
+        for (t, ph) in [("وهذا", "wahaːðaː"), ("لذلك", "liðaːlika"), ("فهو", "fahuwa"), ("والذي", "wallaðiː"), ("للذين", "lillaðiːna"), ("ولكن", "walaːkin"),
+            ("لكنه", "laːkinnahu"), ("أولئك", "ʔulaːʔika"), ("لهؤلاء", "lihaːʔulaːʔi"), ("والله", "wallaːh"), ("ولله", "walillaːh"), ("إله", "ʔilaːh"), ("لَكِنَّ", "laːkinna")] {
+            assert_eq!(w(t), ph, "{t}");
+        }
+        assert_eq!(word_in("ولله", Dialect::Syrian).replace('ˈ', ""), "wlillaːh");
+    }
+
+    #[test]
+    fn msa_partly_marked_words() {
+        let w = |t: &str| word_in(t, Dialect::Msa).replace('ˈ', "");
+        assert_eq!(w("الْشَمْسُ"), "aʃʃamsu");
+        assert_eq!(w("أَلشَّمْسُ"), "ʔaʃʃamsu");
+        assert_eq!(w("الْتِمَاسُ"), "iltimaːsu");
+        assert_eq!(w("الْغَرْبيَّةِ"), "alɣarbijjati");
+        assert_eq!(w("مَحْو"), "maħw");
+        assert_eq!(w("سَعْي"), "saʕj");
+    }
 
     #[test]
     fn final_ha_after_long_vowel() {
