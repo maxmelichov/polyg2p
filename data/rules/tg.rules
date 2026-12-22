@@ -1,0 +1,254 @@
+// Tajik (tg), the literary standard of Tajikistan in the Cyrillic alphabet of 1998.
+// Sources: J. R. Perry, A Tajik Persian Reference Grammar (2005), ch. 1-2 (sounds, stress, enclitics); Wikipedia "Tajik
+// alphabet", "Tajik language"; own knowledge of the orthography.
+// Not in the spelling: the glides between vowels (шоир = шойир), the stress. Stress falls on the last syllable of the
+// word proper; the endings that never carry it (ezafe, -ро, -е, personal enclitics, verb endings) are cut off by "·" in [pre].
+// The spelling helps: a final stressed i is written ӣ, the ezafe и.
+name = Tajik
+alias = tgk tg-tj
+script = Cyrl
+gold = tgk_cyrl_broad
+decimal = вергул
+minus = минус
+
+[classes]
+V = а о у э и е ӯ ё ю я ӣ ы
+P = a ɔ u e i ɵ
+C = b v w ɡ ɣ d ʒ z j k q l m n ŋ p r s t f x h t͡ʃ d͡ʒ ʃ ʔ t͡s
+// letters after which е is plain e and и plain i
+K = б в г ғ д ж з й к қ л м н п р с т ф х ҳ ч ҷ ш ц щ ъ ь
+
+[pre]
+ԝ > в
+// alternative and Uzbek/Russian letters
+ң > нг
+// enclitics that never carry stress, only where they cannot be anything else
+0 > · / {V}{*}*_ро#
+0 > · / о_(ямон|ятон|яшон)# | о_(ямон|ятон|яшон)· | ҳо_(ям|ят|яш)# | ҳо_(ям|ят|яш)·
+0 > · / а_(аст|ам|анд|ед|ем)#
+0 > · / {V}{K}+_(амон|атон|ашон|ам|ат|аш)·ро#
+0 > · / {V}{K}+_ашон#
+0 > · / {V}{K}*{K}~к_аш#
+0 > · / {V}{K}+_ам#
+0 > · / {V}{*}*_и#
+0 > · / {V}{K}+_е# | {V}{K}+_е·
+// past tense: the ending is not stressed (гу́фтам, ка́рданд), a negative prefix is (на́рафтанд)
+0 > · / {V}(хт|фт|шт|ст|нд|рд)_(ам|ем|ед|анд)#
+0 > · / #(на)?(бу|шу|ди|до|за|о?ма)д_(ам|ем|ед|анд)#
+0 > · / {V}{K}+_(ем|ед)#
+0 > · / {V}{K}*{K}~(м|в|б|қ|х|п|з|л|ф|с|ҷ|н)_анд#
+0 > · / {V}{K}*(ш|х|м|р|б)он_анд#
+0 > · / (ҳаст|нест)_{V}{K}+#
+· > 0 / #на{*}*_
+0 > · / #на_{*}*(хт|фт|шт|ст|нд|рд)(ам|ем|ед|анд)#
+0 > · / #на_(бу|шу|ди|до|за|ома)д(ам|ем|ед|анд)?#
+// present: the prefix carries the stress (ме́равам, на́меравам)
+0 > · / #на_ме{*}*{V}{*}*(ам|ӣ|ад|ем|ед|анд|ям|яд|янд)#
+0 > · / #ме_~(ҳ|ъ|х|ж){*}*{V}{*}*(ам|ӣ|ад|ем|ед|анд|ям|яд|янд)#
+
+[map]
+а > a
+б > b
+в > v
+г > ɡ
+ғ > ɣ
+д > d
+е > je
+е > e / {K}·?_
+ъе > je
+ё > jɔ
+ж > ʒ
+з > z
+и > i
+и > ji / [аоуэиеӯёюя]·?_
+ӣ > i
+ӣ > ji / [аоуэиеӯёюя]_
+й > j
+к > k
+қ > q
+л > l
+м > m
+н > n
+о > ɔ
+п > p
+р > r
+с > s
+т > t
+у > u
+ӯ > ɵ
+ф > f
+х > x
+ҳ > h
+ч > t͡ʃ
+ҷ > d͡ʒ
+ш > ʃ
+щ > ʃ
+ъ > ʔ
+ъ > 0 / _[еёюя]
+ы > i
+ц > t͡s
+ь > 0
+э > e
+ю > ju
+я > ja
+· > ·
+
+[post]
+// av before a consonant or at the end is the diphthong aw (давлат, нав)
+v > w / a_{C} | a_# | a_·
+n > ŋ / _[kɡ]
+n > m / _[bp]
+
+[stress]
+mono = yes
+first / _{C}*·
+// Russian loans in -ика and -ция keep their stress (физика, политика; комиссия, революсия, география)
+antepenult / _{C}+ika#
+antepenult / _(t͡s|ts|ss|jus|ɡ|f)ija#
+final
+
+[final]
+· > 0
+
+[clitics]
+ва
+у
+ю
+ба
+аз
+дар
+то
+бо
+ки
+аст
+ҳам
+агар
+чун
+барои
+
+[words]
+// words in -ам, -аш, -ед that are not a stem with an ending: final stress
+одам ɔdˈam
+қадам qadˈam
+қалам qalˈam
+маҳрам mahrˈam
+марҳам marhˈam
+рустам rustˈam
+мотам mɔtˈam
+карам karˈam
+ҳарам harˈam
+олам ɔlˈam
+хотам xɔtˈam
+мубҳам mubhˈam
+мусаллам musallˈam
+шабнам ʃabnˈam
+санам sanˈam
+алам alˈam
+барҳам barhˈam
+дарҳам darhˈam
+аҷам ad͡ʒˈam
+шикам ʃikˈam
+мақдам maqdˈam
+ҳамдам hamdˈam
+қасам qasˈam
+ситам sitˈam
+адам adˈam
+ҳашам haʃˈam
+рақам raqˈam
+фароҳам farɔhˈam
+муҳаррам muharrˈam
+парчам part͡ʃˈam
+хуррам xurrˈam
+кадам kadˈam
+оташ ɔtˈaʃ
+умед umˈed
+ноумед nɔumˈed
+сафед safˈed
+ҷамшед d͡ʒamʃˈed
+хуршед xurʃˈed
+ҷовед d͡ʒɔvˈed
+наҷед nad͡ʒˈed
+// third person of the short verbs: stress on the stem
+кунад kˈunad
+шавад ʃˈavad
+дорад dˈɔrad
+бошад bˈɔʃad
+равад rˈavad
+хоҳад xˈɔhad
+набошад nˈabɔʃad
+надорад nˈadɔrad
+накунад nˈakunad
+нашавад nˈaʃavad
+душанбе duʃambˈe
+оре ˈɔre
+гӯяд ɡˈɵjad
+ояд ˈɔjad
+бухоро buxɔrˈɔ
+россия rɔssˈija
+доктор dˈɔktɔr
+поезд pˈɔjezd
+профессор prɔfˈessɔr
+бале bˈale
+аммо ˈammɔ
+лекин lˈekin
+шояд ʃˈɔjad
+
+[num]
+0: сифр
+1: як
+2: ду
+3: се
+4: чор
+5: панҷ
+6: шаш
+7: ҳафт
+8: ҳашт
+9: нӯҳ
+10: даҳ
+11: ёздаҳ
+12: дувоздаҳ
+13: сездаҳ
+14: чордаҳ
+15: понздаҳ
+16: шонздаҳ
+17: ҳабдаҳ
+18: ҳаждаҳ
+19: нуздаҳ
+20: бист[у >>]
+30: сӣ
+31: сию >>
+40: чил[у >>]
+50: панҷоҳ[у >>]
+60: шаст[у >>]
+70: ҳафтод[у >>]
+80: ҳаштод[у >>]
+90: навад[у >>]
+100: сад[у >>]
+200: дусад[у >>]
+300: сесад[у >>]
+400: чорсад[у >>]
+500: панҷсад[у >>]
+600: шашсад[у >>]
+700: ҳафтсад[у >>]
+800: ҳаштсад[у >>]
+900: нӯҳсад[у >>]
+1000: ҳазор[у >>]
+2000: << ҳазор[у >>]
+1000000: << миллион[у >>]
+1000000000: << миллиард[у >>]
+1000000000000: << триллион[у >>]
+
+[symbols]
+% = фоиз
+& = ва
++ = ҷамъи
+= = баробар
+@ = ат
+° = дараҷа
+$ = доллар
+€ = евро
+£ = фунт
+
+[abbrev]
+ғ = ғайра
+ш = шаҳри
