@@ -615,8 +615,10 @@ fn return_letter(c: char) -> &'static str {
 /// espeak writes the level tone (ngang) as `1`, and as `7` only on the last stressed syllable of a clause (a clause
 /// ends at `, ! ? : ;` or at the end of the text; a full stop followed by more words does not end one). A function
 /// word (`ˌ`) is always `1`. `word()` writes `7` everywhere; this pass puts the `1`s in.
-/// `TP.HCM`, `T.Ư.`: the full stops between capitals of an abbreviation are dropped, so it is spelled as one acronym.
+/// `TP.HCM`: the full stops between capitals of an abbreviation are dropped, so it is spelled as one acronym.
 pub fn prenormalize(text: &str) -> String {
+    // T.Ư. (trung ương) is not spelled
+    let text = text.replace("T.Ư.", "Trung ương").replace("T.Ư", "Trung ương");
     let cs: Vec<char> = text.chars().collect();
     let c: Vec<char> = cs
         .iter()
@@ -909,7 +911,8 @@ mod tests {
             ("tháng 4", "tháng tư"),
             ("thứ 4", "thứ tư"),
             ("thế kỷ XXI", "thế kỷ 21"),
-            ("T.Ư.", "TƯ."),
+            ("T.Ư. Đảng", "Trung ương Đảng"),
+            ("TP.HCM", "TPHCM"),
         ] {
             assert_eq!(prenormalize(a), b, "{a}");
         }
