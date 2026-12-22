@@ -197,6 +197,7 @@ fn fr_liaison_forms() {
     assert_eq!(p("fr", "le ver"), "lə vˈɛʁ");
     assert!(p("fr", "un film classé ixe").ends_with("ˈiks"), "{}", p("fr", "un film classé ixe"));
     assert!(p("fr", "au ixe siècle").contains("nœvjˈɛm"));
+    assert!(p("fr", "la ixe olympiade").contains("nœvjˈɛm"));
     assert_eq!(p("fr", "Séville"), "sevˈij");
     assert_eq!(p("fr", "Belleville"), "bɛlvˈil");
 }

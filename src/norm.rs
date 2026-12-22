@@ -1284,8 +1284,9 @@ fn fr_roman_capitals(text: &str) -> Option<String> {
             let bare_century = century && suffix.is_empty() && matches!(prev.as_str(), "le" | "du" | "au" | "et" | "ou");
             let king = suffix.is_empty() && upper != ['I'] && regnal(&prev, REGNAL);
             let heading = suffix.is_empty() && ROMAN_AFTER.iter().any(|(l, w, _)| *l == Lang::Fr && *w == prev);
-            // `vie` is a word and `ixe` the name of the letter
-            let word = upper == ['V', 'I'] || upper == ['I', 'X'] && suffix == "e" && !word_after(&chars, w).0.to_lowercase().starts_with("arrondissement");
+            // `vie` is a word and `ixe` the name of the letter (le film classé ixe, but la ixe république, le ixe arrondissement)
+            let letter = || prev != "la" && !word_after(&chars, w).0.to_lowercase().starts_with("arrondissement");
+            let word = upper == ['V', 'I'] || upper == ['I', 'X'] && suffix == "e" && letter();
             let ordinal = matches!(suffix.as_str(), "e" | "ème") && (century || upper.len() > 1 && !word)
                 || suffix == "er" && upper == ['I'] && (matches!(prev.as_str(), "le" | "du" | "au") || regnal(&prev, REGNAL));
             if king || heading || ordinal || bare_century {
