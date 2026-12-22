@@ -273,6 +273,39 @@ const NOUN_TAILS: &[&str] = &[
 
 const VOWEL_START: &str = "aeiouæɑɔəɛɜɪʊʌɚᵻɐ";
 
+/// A heteronym whose reading the words before it settle, whatever the heteronym model says: "long live the king",
+/// "they went live", "to wound" (the past of "wind" never follows "to" or a modal, but "was not wound" is one), "had better
+/// read" but "is better read than", "takes supplements". `prev` is the word before, `prev2` the one before that.
+fn fixed_reading(prev2: &str, prev: &str, w: &str) -> Option<&'static str> {
+    let base = |x: &str| {
+        matches!(
+            x,
+            "to" | "will" | "would" | "shall" | "should" | "can" | "could" | "may" | "might" | "must" | "did" | "do" | "does" | "cannot" | "can't" | "won't"
+                | "wouldn't" | "couldn't" | "didn't" | "don't" | "doesn't"
+        )
+    };
+    match w {
+        "live" if prev == "long" => Some("lˈɪv"),
+        "live" if matches!(prev, "goes" | "went" | "going") => Some("lˈaɪv"),
+        "wound" if base(prev) || prev == "not" && base(prev2) => Some("wˈuːnd"),
+        "read" if prev == "better" && (prev2 == "had" || prev2.ends_with("'d")) => Some("ɹˈiːd"),
+        "read" if prev == "better" && matches!(prev2, "is" | "are" | "was" | "were" | "be" | "been" | "i'm" | "he's" | "she's" | "you're" | "we're" | "they're") => {
+            Some("ɹˈɛd")
+        }
+        // the verb follows its subject, never another verb
+        "supplements"
+            if matches!(
+                prev,
+                "take" | "takes" | "took" | "taken" | "taking" | "buy" | "buys" | "bought" | "buying" | "sell" | "sells" | "sold" | "selling" | "need"
+                    | "needs" | "use" | "uses" | "used" | "using" | "give" | "gives" | "gave" | "giving"
+            ) =>
+        {
+            Some("sˈʌpləmənʦ")
+        }
+        _ => None,
+    }
+}
+
 fn starts_with_vowel(ph: &str) -> bool {
     ph.chars().find(|&c| c != 'ˈ' && c != 'ˌ').map_or(false, |c| VOWEL_START.contains(c))
 }
@@ -731,7 +764,9 @@ impl English {
         if let Some((m, u, at)) = &hg {
             for k in 0..n {
                 if m.covers(&outs[k].src) {
-                    if let Some(p) = m.pick(u, at[k]) {
+                    let prev = if k > 0 && !outs[k - 1].pause_after { outs[k - 1].src.as_str() } else { "" };
+                    let prev2 = if k > 1 && !prev.is_empty() && !outs[k - 2].pause_after { outs[k - 2].src.as_str() } else { "" };
+                    if let Some(p) = fixed_reading(prev2, prev, &outs[k].src).or_else(|| m.pick(u, at[k])) {
                         outs[k].ph = p.to_string();
                     }
                 } else if outs[k].src.contains('-') {
