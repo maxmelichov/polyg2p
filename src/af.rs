@@ -284,7 +284,13 @@ pub fn word(w: &str) -> String {
     if c.chars().count() < 2 || c.contains(['c', 'q', 'x', 'z']) && !r.lists(&c) {
         return rules(w);
     }
-    r.read(&c).unwrap_or_else(|| rules(w))
+    match c.as_str() {
+        "mnr" => return "mənˈiər".into(),
+        "mev" => return "məfrˈœu".into(),
+        _ => {}
+    }
+    // sj is one sound (Sjina, sjokolade)
+    r.read(&c).map(|p| if c.contains("sj") { p.replace("sʃ", "ʃ") } else { p }).unwrap_or_else(|| rules(w))
 }
 
 /// The letter rules, for an installation without the data files.
