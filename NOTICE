@@ -530,8 +530,8 @@ data/la_quantity.txt (Latin vowel quantity of the penult), compiled in
     Written by the polyg2p authors from the grammar.
 
 data/be_stress.bin - Belarusian stress model, compiled into the crate: converted by tools/stress_ngram_export.py from
-    the Belarusian "simple accentor" of silero-stress (https://github.com/snakers4/silero-stress), distributed under
-    the MIT License:
+    the Belarusian "simple accentor" of silero-stress (https://github.com/snakers4/silero-stress), a trained model that its
+    authors distribute under the MIT License; they do not say what it was trained on:
 
     Copyright (c) 2020-present Silero Team
 
