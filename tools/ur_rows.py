@@ -71,6 +71,7 @@ with open(B + "/ur/ur-read.tsv", "w", encoding="utf8") as f:
     for w, (_, lab, _, _, cost) in sorted(lex.items()):
         if len(w) > 1 and w not in AMB and cost < 1.2:
             f.write(w + "\t" + "".join((ch if WRITE_C[c] == "=" else WRITE_C[c]) + WRITE_V[v] + ("ّ" if g else "") for ch, (c, v, g) in zip(w, lab)) + "\n")
+    f.write("چھ\tچھۓ\n")  # six: its vowel has no letter
 if "--words-only" in sys.argv:
     sys.exit()
 # Hindi word -> Urdu word and label

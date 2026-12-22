@@ -15,10 +15,6 @@ decimal = مُمَيِّز
 minus = مَنفې
 thousands = ,
 
-[text]
-٬ > 0 / {digit}_{digit}
-٫ > . / {digit}_{digit}
-
 [classes]
 A = َ ِ ُ
 K = ب پ ت ث ج چ ح خ د ذ ر ز ژ س ش ص ض ط ظ ع غ ف ق ک گ ل م ن ه ڤ ي ء
@@ -46,7 +42,7 @@ VS = kon kard raft rav bud bɑʃ dɑʃt dɑr ʃod ʃav did bin ɡoft ɡu ɡujad 
 {A}ّ > ّ{A}
 {K}ّ > {K}{K}
 // the prefixes of the verb
-0 > · / #(ن?ِ?)?مې_‌
+0 > · / #مې_‌ | #نِمې_‌
 0 > · / #مې_{K}{*}*(َم|َد|ېم|ېد|َند)#
 // enclitics without stress: my, his, our ..., am, are; the endings of the past tense after its stem
 0 > · / {*}{*}*({K}|{N}|ٮ|ٮِ)_‌(ء|ٮ)?(َم|َت|َش|ېم|ېد|َند|َست)#

@@ -1197,7 +1197,7 @@ impl G2p {
             Lang::Ha => Some(ha::prenormalize(text)),
             // abbreviations, Greek-capital acronyms, ranges, fractions, degrees (el_text.rs)
             Lang::El => Some(el_text::prenormalize(text)),
-            Lang::Rules(_) if lang.is_non_latin() => Some(ruleset::punct(text).into_owned()),
+            Lang::Rules(i) if lang.is_non_latin() => Some(ruleset::punct(text, ruleset::entry(i).rules().comma_thousands).into_owned()),
             _ => None,
         };
         let text = pre.as_deref().unwrap_or(text);

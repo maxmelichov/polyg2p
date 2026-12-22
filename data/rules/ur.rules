@@ -14,10 +14,6 @@ decimal = َشٲرِيٲ
 minus = مَنفې
 thousands = ,
 
-[text]
-٬ > 0 / {digit}_{digit}
-٫ > . / {digit}_{digit}
-
 [classes]
 A = َ ِ ُ ٰ
 K = ب پ ت ٹ ث ج چ ح خ د ڈ ذ ر ڑ ز ژ س ش ص ض ط ظ غ ف ق ک گ ل م ن ڤ ي
@@ -156,10 +152,6 @@ first
 · > 0
 ˈə > ˈʌ
 ˈə̃ > ˈʌ̃
-
-[words]
-چھ cʰˈɛː
-چھَ cʰˈɛː
 
 [num]
 0: سِفَر
