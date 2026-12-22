@@ -1,8 +1,10 @@
 // Classical Syriac, vocalised (East Syriac points; the West Syriac vowels are accepted too), in the traditional eastern
-// pronunciation that keeps ā apart from ō. Letter values and number words written from general knowledge, no source
+// pronunciation that keeps ā apart from ō. Letter values written from general knowledge, no source
 // opened; checked against the dev part of the gold (kaikki.org extract). Reads the vowel points: a word written without
 // them comes out as consonants.
 // Added: soft b g d k p t after a vowel when the dots are missing, long consonants after short vowels, vocal schwa.
+// Numbers: the Wiktionary entries and the Wiktionary translations, Classical Syriac and Aramaic in Syriac script
+// (ܚܕܥܣܪ 11, ܐܪܒܥܣܪ 14, ܥܣܪܝܢ 20, ܡܐܐ 100, ܡܐܬܝܢ 200); the vowel signs are ours.
 name = Classical Syriac
 alias = syc
 script = Syrc
@@ -149,17 +151,17 @@ none
 11: ܚܕ݂ܲܥܣܲܪ
 12: ܬܪܸܥܣܲܪ
 13: ܬܠܵܬܲܥܣܲܪ
-14: ܐܲܪܒܲܥܬܲܥܣܲܪ
-15: ܚܲܡܸܫܬܲܥܣܲܪ
-16: ܐܸܫܬܲܥܣܲܪ
-17: ܫܒ݂ܲܥܬܲܥܣܲܪ
-18: ܬܡܵܢܬܲܥܣܲܪ
-19: ܬܫܲܥܬܲܥܣܲܪ
+14: ܐܲܪܒܲܥܣܲܪ
+15: ܚܲܡܫܲܥܣܲܪ
+16: ܫܬܲܥܣܲܪ
+17: ܫܒܲܥܣܲܪ
+18: ܬܡܵܢܲܥܣܲܪ
+19: ܬܫܲܥܣܲܪ
 20: ܥܸܣܪܝܼܢ[ ܘ>>]
 30: ܬܠܵܬ݂ܝܼܢ[ ܘ>>]
 40: ܐܲܪܒܥܝܼܢ[ ܘ>>]
 50: ܚܲܡܫܝܼܢ[ ܘ>>]
-60: ܐܸܫܬܝܼܢ[ ܘ>>]
+60: ܫܬܝܼܢ[ ܘ>>]
 70: ܫܲܒ݂ܥܝܼܢ[ ܘ>>]
 80: ܬܡܵܢܝܼܢ[ ܘ>>]
 90: ܬܸܫܥܝܼܢ[ ܘ>>]

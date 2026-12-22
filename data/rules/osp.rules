@@ -1,8 +1,13 @@
 // Old Spanish (Castilian, 13th-15th century) in the spelling of the manuscripts and of the usual editions.
-// Letter values and number words written from general knowledge, no source opened; checked against the dev part of
+// Letter values written from general knowledge, no source opened; checked against the dev part of
 // osp_latn_broad.
 // Six sibilants: c ç t͡s, z d͡z, s ss s, -s- z, x ʃ, j g+e,i ʒ; v and the consonant u are β, b is b; ll ʎ, nn ñ ɲ, ch t͡ʃ.
 // f is kept (before rr, l and ue it was never lost). Stress as in Modern Spanish: penult after a vowel, n or s, else last.
+// Numbers: the Wiktionary entries (diez, onze, veynte, ochenta, mil) and the etymologies of the Spanish numerals
+// there (quinze, doze, treze, catorze, mill; Spanish Wiktionary: setenta, cinquaenta), cuento 10⁶ (obsolete Spanish);
+// texts of the Spanish Wikisource: dozientos and trezientos (Nebrija; Fuero de Peñafiel), sieteçientos et sessenta et
+// tres (Crónica del moro Rasis), mill e cuatroçientos e diez e siete (Los doce trabajos de Hércules). 500, 600, 800,
+// 900 by the same pattern.
 name = Old Spanish
 alias = spa-old
 script = Latn
@@ -171,7 +176,7 @@ el la lo los las un a e et o de del en con por que se me te le les su sus mi mis
 400: quatroçientos[ e >>]
 500: quinientos[ e >>]
 600: seisçientos[ e >>]
-700: seteçientos[ e >>]
+700: sieteçientos[ e >>]
 800: ochoçientos[ e >>]
 900: noveçientos[ e >>]
 1000: mill[ e >>]

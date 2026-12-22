@@ -3,6 +3,10 @@
 Rule file `data/rules/st.rules`: Southern Sotho, South African orthography; the Lesotho spelling (`li`, `oa`, `kh` for `kg`) is not covered. `kg` is `kx`, `hl` `ɬ`, `q` `ǃ`, the plain stops are ejective, nasals before a consonant and the first of `ll` are syllabic. Stress is on the penult, words of one syllable carry none. Tone is not in the
 spelling and is not written.
 
+Numbers: 1 to 200 and 2000 from Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Southern Sotho" (leshome le metso e
+mene, mashome a mabedi a metso e mene, also in the FLORES-200 sentences, which have dimilione tse leshome 10 million); milione, bilione as
+in UniNum, Google's table of number names (Ritchie et al. 2019, Numeralbank copy).
+
 ## Accuracy
 
 Reference: the NCHLT-inlang pronunciation dictionary (CTexT / SADiLaR, https://hdl.handle.net/20.500.12185/365, CC BY 3.0), 15,000
@@ -22,5 +26,3 @@ espeak-ng has no voice.
 * `e o` stand for three vowels each; one value is written.
 * `v` in loans is often said as `f`; it stays `v`.
 * English names inside a sentence are read with the letters of the language.
-* The number words come from Wiktionary's numeral entries where it has them and from general knowledge elsewhere, the compounds
-  too; no grammar was opened. They need a native speaker's check.

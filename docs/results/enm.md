@@ -2,8 +2,11 @@
 
 Rule file `data/rules/enm.rules`. Variety: London English about 1400, the reading pronunciation used for Chaucer, before
 the Great Vowel Shift: `name` `nˈaːmə`, `whan` `hwˈan`, `knight` `knˈixt`, final `-e` as [ə], French endings stressed
-(`vertu`, `licour`, `corage`). Letters þ ð ȝ are read. Letter values and number words written from general knowledge, no source opened;
+(`vertu`, `licour`, `corage`). Letters þ ð ȝ are read. Letter values written from general knowledge, no source opened;
 checked against the dev part of enm_latn_broad.
+
+Numbers: the Wiktionary number module for Middle English (thrittene … nyntene, thritty, eightety, nynty, thousend, milioun); the unit stands
+first in 21 to 99.
 
 ## Accuracy
 

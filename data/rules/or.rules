@@ -2,7 +2,9 @@
 // always read, at the end of the word too (ଭାରତ bʱaɾɔtɔ), unlike in the neighbouring languages; ɳ and ɭ are phonemes.
 // Sources: en.wikipedia.org Odia_language (read 2026-12-22): phonemes, the final ɔ, nasals before stops. What it
 // does not give (the stress, ଋ, single conjuncts) is general knowledge, checked only on the dev part of the gold.
-// Number words, decimal, minus and symbols: Unicode CLDR.
+// Decimal, minus and symbols: Unicode CLDR. Numbers: Unicode CLDR; between 24 and 99 the forms of the Wiktionary
+// number module and of UniNum (Ritchie et al. 2019) where both and the spoken list of the South Asian Numeral
+// Database (SAND) differ from it (ଅଣଚାଳିଶ 39, ଏକସ୍ତରି 71, ଅନେଶତ 99).
 // The spelling shows the rest: ଶ ଷ ସ are s, ଯ is d͡ʒ and ୟ j, ଋ is ɾu, long vowel signs are read short.
 name = Odia
 alias = ori ory or-in oriya
@@ -107,32 +109,32 @@ initial
 21: ଏକୋଇଶ
 22: ବାଇଶ
 23: ତେଇଶ
-24: ଚଉବିଶ
+24: ଚବିଶ
 25: ପଚିଶ
 26: ଛବିଶ
 27: ସତାଇଶ
 28: ଅଠାଇଶ
-29: ଊଣାତିରିଶ
+29: ଅଣତିରିଶ
 30: ତିରିଶ
 31: ଏକତିରିଶ
 32: ବତିଶ
 33: ତେତିଶ
 34: ଚଉତିରିଶ
-35: ପଞ୍ଚତିରିଶ
+35: ପଇଁତିରିଶ
 36: ଛତିଶ
 37: ସତତିରିଶ
 38: ଅଠତିରିଶ
-39: ଊଣଚାଳିଶ
+39: ଅଣଚାଳିଶ
 40: ଚାଳିଶ
 41: ଏକଚାଳିଶ
 42: ବୟାଳିଶ
-43: ତେତାଳିଶ
+43: ତେୟାଳିଶ
 44: ଚଉରାଳିଶ
-45: ପଞ୍ଚଚାଳିଶ
-46: ଛେଚାଳିଶ
+45: ପଇଁଚାଳିଶ
+46: ଛୟାଳିଶ
 47: ସତଚାଳିଶ
 48: ଅଠଚାଳିଶ
-49: ଊଣପଚାଶ
+49: ଅଣଚାଶ
 50: ପଚାଶ
 51: ଏକାବନ
 52: ବାବନ
@@ -142,7 +144,7 @@ initial
 56: ଛପନ
 57: ସତାବନ
 58: ଅଠାବନ
-59: ଊଣଷାଠିଏ
+59: ଅଣଷଠି
 60: ଷାଠିଏ
 61: ଏକଷଠି
 62: ବାଷଠି
@@ -152,37 +154,37 @@ initial
 66: ଛଅଷଠି
 67: ସତଷଠି
 68: ଅଠଷଠି
-69: ଊଣସତୁରୀ
-70: ସତୁରୀ
-71: ଏକସତୁରୀ
-72: ବାସତୁରୀ
-73: ତେସତୁରୀ
-74: ଚଉସତୁରୀ
-75: ପଞ୍ଚସତୁରୀ
-76: ଛଅସତୁରୀ
-77: ସତସତୁରୀ
-78: ଅଠସତୁରୀ
-79: ଊଣାଶୀ
+69: ଅଣସତୁରି
+70: ସତୁରି
+71: ଏକସ୍ତରି
+72: ବାସ୍ତରି
+73: ତେସ୍ତରି
+74: ଚଉସ୍ତରି
+75: ପଞ୍ଚସ୍ତରି
+76: ଛଅସ୍ତରି
+77: ସତସ୍ତରି
+78: ଅଠସ୍ତରି
+79: ଅଣାଅଶୀ
 80: ଅଶୀ
-81: ଏକାଶୀ
-82: ବୟାଶୀ
-83: ତେରାଶୀ
-84: ଚଉରାଶୀ
-85: ପଞ୍ଚାଶୀ
-86: ଛିଆଶୀ
-87: ସତାଶୀ
-88: ଅଠାଶୀ
-89: ଊଣାନବେ
+81: ଏକାଅଶୀ
+82: ବୟାଅଶୀ
+83: ତେୟାଅଶୀ
+84: ଚଉରାଅଶୀ
+85: ପଞ୍ଚାଅଶୀ
+86: ଛୟାଅଶୀ
+87: ସତାଅଶୀ
+88: ଅଠାଅଶୀ
+89: ଅଣାନବେ
 90: ନବେ
 91: ଏକାନବେ
 92: ବୟାନବେ
-93: ତେରାନବେ
+93: ତେୟାନବେ
 94: ଚଉରାନବେ
 95: ପଞ୍ଚାନବେ
-96: ଛିଆନବେ
+96: ଛୟାନବେ
 97: ସତାନବେ
 98: ଅଠାନବେ
-99: ନିଆଁନବେ
+99: ଅନେଶତ
 100: ଶହେ[ >>]
 200: << ଶହ[ >>]
 1000: << ହଜାର[ >>]

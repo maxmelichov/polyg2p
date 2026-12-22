@@ -1,8 +1,9 @@
 // Aymara (Central, La Paz and Puno) in the unified alphabet. Three vowels, long ones with a diaeresis; they open to e, o
 // next to the uvulars q qh q' x (also with n, r, l, ll between). The loss of final vowels inside a phrase is not
 // written and not modelled: words are read in full.
-// Sources: Wikipedia "Aymara language"; languagesandnumbers.com (numbers). Numbers: the common La Paz forms, in part from
-// general knowledge (kimsaqallqu 8, llatunka 9, compound units with -ni).
+// Sources: Wikipedia "Aymara language"; languagesandnumbers.com (numbers). Numbers: the common La Paz forms
+// (kimsaqallqu 8, llatunka 9, compound units with -ni), checked against the Wiktionary entries and Chan's "Numeral
+// Systems of the World's Languages" (Numeralbank copy), "Aymara" (F. T. McGourn).
 name = Aymara
 alias = aym ayr ayc ay-bo ay-pe
 script = Latn

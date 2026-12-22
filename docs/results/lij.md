@@ -3,8 +3,11 @@
 Rule file `data/rules/lij.rules`: Genoese in the *grafia ofiçiâ*, with the older *sc-c, nn-* also read. `u` o, `y` u, `ø` eu, `ɛː` æ, `ʒ` x,
 `s` ç, `ŋ` for n and m before a consonant and at the end and for ñ; long vowels where the spelling marks them.
 
-Sources: Wikipedia "Ligurian language" (orthography and phonology tables, after Toso 1997). Number words from general knowledge, the
-Genoese forms (*sciusciànta* 60, *duxénto*, *doî mîa*), compounds by regular formation. No word list is shipped.
+Sources: Wikipedia "Ligurian language" (orthography and phonology tables, after Toso 1997). No word list is shipped.
+
+Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Ligurian" (Sivero), and the Wiktionary entries (ùnze,
+trézze, chìnze, dîsètte), in the grafia ofiçiâ; 2000 is doemîa (Chan doemila, doemia in the Ligurian Wikipedia),
+milioìn, miliardi as in the FLORES-200 sentences.
 
 ## Score (WikiPron `lij_latn_broad`; espeak-ng has no Ligurian voice)
 

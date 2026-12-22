@@ -5,8 +5,9 @@
 // Short vowels are lax [ɪ ə ʊ] in closed syllables and next to t c s r l n. k is [q ɢ] after o.
 // Stress (the last high pitch): feet from the left, light-light or light-heavy or heavy; the head of the last foot:
 // Mvskoke, hvcetekv with the stress on the last syllable, nake on the first.
-// Sources: Wikipedia "Muscogee language". Number words: Omniglot. The rule for the stress is written from general
-// knowledge and checked against the dev part of mus_wikt.
+// Sources: Wikipedia "Muscogee language". Number words: Omniglot, checked against Chan's "Numeral Systems of the
+// World's Languages" (Numeralbank copy), "Muskogee (Creek)" (J. Martin), to 2000. The rule for the stress is written
+// from general knowledge and checked against the dev part of mus_wikt.
 name = Muscogee
 alias = creek muskogee seminole
 script = Latn
@@ -133,6 +134,7 @@ t͡ʃt͡ʃ > t͡ʃː
 20: pale-<<[ >%teen>]
 100: cokpe-<<[ >>]
 1000: cokpe-rakko <<[ >>]
+1000000: =%none=
 %teen
 1: hvmkontvlâken
 2: hokkolohkâken

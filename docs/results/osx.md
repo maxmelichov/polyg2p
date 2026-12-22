@@ -2,8 +2,11 @@
 
 Rule file `data/rules/osx.rules`. The language of the Heliand, in normalised spelling (â or ā, ƀ đ) or plain spelling. Marked length is read;
 without marks the long vowels come from a list of stems. `ƀ` between vowels [v], `g` [ɣ] ([ɡ] after n), `th` θ, `đ` ð,
-`h` before a consonant [x], `io` iɔ̯. Letter values and number words written from general knowledge, no source opened; checked against
+`h` before a consonant [x], `io` iɔ̯. Letter values written from general knowledge, no source opened; checked against
 the dev part of osx_latn_broad and wikt_osx.
+
+Numbers: the Wiktionary entries (ēn … ahtotein, niguntein, twēntig … sehstig, antsivuntig, antahtotig, antniguntig, hunderod, thūsund) and
+the descendants listed on the Wiktionary pages of the Proto-Germanic and Proto-West Germanic numerals.
 
 ## Accuracy
 

@@ -1,6 +1,9 @@
 // Swati (siSwati), standard orthography.
 // Source: Wikipedia "Swazi language" (orthography table).
 // Not in the spelling: tone and breathy voice (all voiced obstruents are depressors). e and o are written ɛ ɔ.
+// Numbers: the words and the tens from Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Swati"
+// (P. C. Taljaard); lishumi nakubili 12, emashumi lamabili nakune 24, imfica 9, tinkhulungwane letintsatfu 3000,
+// sigidzi, tigidzi 10⁶ as in the FLORES-200 sentences.
 name = Swati
 alias = ssw ss-za ss-sz swazi
 script = Latn
@@ -93,7 +96,7 @@ penult
 6: sitfupha
 7: sikhombisa
 8: siphohlongo
-9: yimfica
+9: imfica
 10: lishumi[ >%na>]
 20: emashumi <%la<[ >%na>]
 100: likhulu[ >%ne>]

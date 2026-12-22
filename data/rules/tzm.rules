@@ -5,6 +5,8 @@
 // next to uvulars and pharyngeals and in a word with an emphatic consonant; i and u are ɪ ʊ there.
 // Numbers above three are the Arabic ones, as that page says; their Tifinagh spelling is ours.
 // Not said here: the assimilations between words, the variation between the tribes. No word stress is marked.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Central Atlas Tamazight" (M.
+// Ennaji), and Wikipedia "Central Atlas Tamazight grammar", section Numerals: Berber 1 and 2, Arabic words above.
 name = Central Atlas Tamazight
 alias = tzm
 script = Tfng

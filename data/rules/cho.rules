@@ -3,7 +3,9 @@
 // second of two light syllables is long unless it ends the word (talowa [taloːwa]). Other long and nasal vowels are not
 // written in the traditional spelling and stay short.
 // Sources: Wikipedia "Choctaw language". The pitch accent is not written; the last syllable is stressed, the usual place
-// in nouns. Numbers (pokoli tuklo akucha achʋffa 21): written from general knowledge, no list opened.
+// in nouns.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Choctaw" (E. Kickham): auah in the
+// teens, akucha after tens and hundreds, tahlepa sipokni 1000. From 1,000,000 on the digits are read.
 name = Choctaw
 script = Latn
 include = cic
@@ -47,10 +49,12 @@ final
 9: chakali
 10: pokoli
 11: auah >>
+19: abichakali
 20: pokoli <<[ akucha >>]
 100: tahlepa <<[ akucha >>]
-1000: tahlepa sipokni <<[ akucha >>]
-1000000: million <<[ akucha >>]
+1000: tahlepa sipokni[ akucha >>]
+2000: tahlepa sipokni <<[ akucha >>]
+1000000: =%none=
 
 [symbols]
 & = micha

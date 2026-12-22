@@ -1,9 +1,11 @@
 // Friulian in the official spelling (Grafie uficial dal furlan, 1996/2002), the central common language.
-// Letter values written from general knowledge, no description opened; checked against the dev part of wikt_fur. Number
-// words: Omniglot "Friulian".
+// Letter values written from general knowledge, no description opened; checked against the dev part of wikt_fur.
 // cj gj are the palatal stops c ɟ, ç c+e,i t͡ʃ, z d͡z at the start and t͡s after it, 's and s between vowels z, ss s, gn ɲ; the
 // circumflex is a long stressed vowel, the grave a short one. n is ŋ at the end. Stress: penult after a vowel (or vowel + s), else last.
 // The quality of stressed e and o is not written (è ò are open, long ê ô closed): open before a consonant group and in final syllables.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Friulian" (P. Benincà), and the
+// Wiktionary entries; cutuardis, miliarts as in the FLORES-200 sentences. dusinte 200, tresinte 300 are not in these
+// lists (Chan: doicent).
 name = Friulian
 alias = fur-it furlan
 script = Latn

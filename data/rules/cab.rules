@@ -2,8 +2,10 @@
 // open but written [e o]. A vowel before n or m and a consonant, or before n at the end, is nasal. y between i and a is weak.
 // Stress: where written, else the first syllable in words of two syllables and the second in longer ones (many longer words
 // have the first: fáluma, uguchili; the spelling often leaves the accent out).
-// Letter values written from general knowledge, no source opened; checked against the dev part of cab_wikt. Sources of
-// the number words: languagesandnumbers.com and Omniglot (count by twenties, French words).
+// Letter values written from general knowledge, no source opened; checked against the dev part of cab_wikt. Sources
+// of the number words: languagesandnumbers.com and Omniglot (count by twenties, French words), checked against
+// Wikipedia "Garifuna language", section Numerals (milu 1000, míñonu 10⁶), and Chan's "Numeral Systems of the World's
+// Languages" (Numeralbank copy), "Garifuna" (R. Reeck).
 name = Garifuna
 alias = garifuna
 script = Latn

@@ -3,6 +3,8 @@
 // tzm_tfng_broad.
 // One letter is one phoneme. ⴻ (ə) is written only where IRCAM wants it, between two equal consonants and more.
 // Not said here: the spirants of the Middle Atlas (see tzm) and the emphasis that spreads to unmarked letters.
+// Numbers: ⵙⵉⵎⵔⴰⵡ ⴷ ⵙⵉⵏ 22, ⴽⵕⴰⵎⵔⴰⵡ 30, ⵙⵎⵎⵓⵎⵔⴰⵡ 50, ⵙⵎⵎⵓⵙⵜ ⵜⵎⴰⴹ 500, ⴽⴽⵓⵥ ⵉⴷ ⵎⵍⵢⵓⵏ as in Tatoeba and the FLORES-200
+// sentences; ⵜⴰⵎⵔⴰⵡ 80 follows the pattern.
 name = Standard Moroccan Amazigh
 alias = zgh amazigh
 script = Tfng
@@ -128,7 +130,8 @@ none
 2000: << ⵡⴰⴼⴹⴰⵏ[ ⴷ >>]
 11000/1000: << ⵏ ⵢⵉⴼⴹ[ ⴷ >>]
 1000000: ⵎⵍⵢⵓⵏ[ ⴷ >>]
-2000000: << ⵏ ⵎⵍⵢⵓⵏ[ ⴷ >>]
+2000000: << ⵉⴷ ⵎⵍⵢⵓⵏ[ ⴷ >>]
+10000000/1000000: << ⵏ ⵉⴷ ⵎⵍⵢⵓⵏ[ ⴷ >>]
 %f
 1: ⵢⴰⵜ
 2: ⵙⵏⴰⵜ

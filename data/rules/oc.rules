@@ -1,8 +1,11 @@
 // Occitan in the classical (Alibert) spelling, read in the Lengadocian way, the base of the standard ("occitan larg").
-// Letter values and number words written from general knowledge, no source opened; checked against the dev part of
+// Letter values written from general knowledge, no source opened; checked against the dev part of
 // oci_latn_broad and oci_latn_narrow.
 // o is /u/, ò /ɔ/, u /y/, v /b/, unstressed final a /ɔ/. Final n and the r of infinitives are silent, final groups are
 // reduced (nt > n, lh > l, nh > n), final stops are voiceless. Written as phonemes: b d ɡ also where they are spirants.
+// Numbers: the Wiktionary translations of the English number words (0 to 20, the tens, cent, mila, milion, miliard)
+// and Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Languedocien"; vint e cinc, trenta-sèt,
+// miliards as in the FLORES-200 sentences and in Tatoeba.
 name = Occitan
 alias = oci oc-fr oc-lnc lnc prv auv gsc
 script = Latn

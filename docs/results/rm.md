@@ -6,6 +6,9 @@ Status: indicative (25 words of gold). Rule file `data/rules/rm.rules`: Rumantsc
 Sources: Wikipedia "Romansh language" (it describes mainly Sursilvan); Omniglot (number words, the RG column). What is special to
 Rumantsch Grischun is from general knowledge.
 
+Numbers: the Wiktionary translations of the English number words for Rumantsch Grischun (tschintg, otg, diesch, ventg); Chan's list is of
+another variety. Hundreds above 200, milliun and milliarda by the same pattern.
+
 ## Score (Wiktionary `rm`, 25 words from five varieties; espeak-ng has no Romansh voice)
 
 | split | words | broad acc / PER | lang acc / PER |

@@ -2,6 +2,10 @@
 
 Rule file `data/rules/ln.rules`: Lingala, with or without `ɛ ɔ` and tone marks. Written tones are read (`˥ ˥˩ ˩˥`), others are not guessed; `e o` typed for `ɛ ɔ` stay `e o`, as in Kinshasa.
 
+Numbers: 1 to 2000 from Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Lingala" (S. Lukusa), in the words of the
+Wiktionary translations of the English number words (nsambo, ntuku, nkama, nkoto); milio, miliare as in the FLORES-200 sentences. na joins
+every part.
+
 ## Accuracy
 
 Gold: the English Wiktionary's Lingala entries (kaikki.org extract, CC BY-SA, evaluation only), 31 rows, split by `sha256(word) % 5`.
@@ -20,7 +24,6 @@ espeak-ng has no voice for the language.
 
 ## Known gaps
 
+* Compounds above 100 follow the pattern of the numbers below; not checked by a native speaker.
 * Tone.
 * French words and names inside a sentence are read with Lingala letters.
-* The number words come from Wiktionary's numeral entries where it has them and from general knowledge elsewhere, the compounds
-  too; no grammar was opened. They need a native speaker's check.

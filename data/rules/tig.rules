@@ -3,6 +3,8 @@
 // The sixth order is a bare consonant or has ɨ, which the script does not show: ɨ opens a cluster at the start of a word, stands
 // between the second and third of three consonants and before a last consonant that is more sonorous than the one before it
 // (እግር ʔɨɡɨr, but ከልብ kɐlb). Consonant length is not written and not predicted. Stress on the last syllable but one.
+// Numbers: Wikipedia "Tigre language", section Numerals, and Chan's "Numeral Systems of the World's Languages"
+// (Numeralbank copy), "Tigre" (R. Hetzron); the spellings ዕስረ ወሐምስ, ምእት, አልፍ, ሚልዮን as in the Tatoeba sentences.
 name = Tigre
 alias = tig
 script = Ethi

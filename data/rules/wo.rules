@@ -1,6 +1,9 @@
 // Wolof (Senegal), Latin orthography of the CLAD decrees.
 // Source: Wikipedia "Wolof language" (phonology, numerals).
 // Final b j g are voiceless in speech; they are written as spelled. à is the long a of closed syllables (jàmm, làkk).
+// Numbers: 1 to 100, 1000 and the powers of ten from UniNum, Google's table of number names (Ritchie et al. 2019,
+// Numeralbank copy); fanweer 30 as in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Wolof",
+// and in the FLORES-200 sentences; tus 0 from the Wiktionary number module. ak joins every part.
 name = Wolof
 alias = wol wo-sn
 status = indicative
@@ -105,12 +108,14 @@ initial
 9: juróom-ñeent
 10: fukk[ ak >>]
 20: <<-fukk[ ak >>]
+30: fanweer[ ak >>]
+40: <<-fukk[ ak >>]
 100: téeméer[ ak >>]
 200: <%i< téeméer[ ak >>]
 1000: junni[ ak >>]
 2000: <%i< junni[ ak >>]
-1000000: benn milioŋ[ ak >>]
-2000000: <%i< milioŋ[ ak >>]
+1000000: benn miliyoŋ[ ak >>]
+2000000: <%i< miliyoŋ[ ak >>]
 1000000000: benn miliyaar[ ak >>]
 2000000000: <%i< miliyaar[ ak >>]
 %i
@@ -127,9 +132,13 @@ initial
 11: fukk ak >>
 20: <%spellout<-fukki
 21/10: <%spellout<-fukk ak >>
+30: fanweeri
+31: fanweer ak >>
+40/10: <%spellout<-fukki
+41/10: <%spellout<-fukk ak >>
 100: téeméeri
 101/100: téeméer ak >>
-200: <<  téeméeri
+200: << téeméeri
 201/100: << téeméer ak >>
 
 [symbols]

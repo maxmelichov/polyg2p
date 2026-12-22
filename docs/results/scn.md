@@ -5,7 +5,10 @@ Vowels `a ɛ i ɔ u`, long consonants `Cː`, `ɖː` for ḍḍ/dd, `ʈɽ ʂɽ` f
 vowels, *g* `ɣ` between vowels.
 
 Letter values written from general knowledge, no description opened; checked against the dev part of scn_latn_broad and
-scn_latn_narrow. Number words: Omniglot "Sicilian".
+scn_latn_narrow.
+
+Numbers: UniNum, Google's table of number names (Ritchie et al. 2019, Numeralbank copy) and Chan's "Numeral Systems of the World's
+Languages" (Numeralbank copy), "Sicilian"; miliuna, miliardi as in the FLORES-200 sentences.
 
 ## Score (WikiPron `scn_latn_broad` + `narrow`; espeak-ng has no Sicilian voice)
 

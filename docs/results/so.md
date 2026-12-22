@@ -4,6 +4,10 @@ Rule file `data/rules/so.rules`: standard Somali in the Latin script. Long vowel
 word-initial vowel gets its glottal stop, `c x q dh kh` are `ʕ ħ q ɖ χ`. The spelling shows neither the pitch accent nor the
 front/back set of the vowels (`a` [æ] or [ɑ]); neither is guessed.
 
+Numbers: the words and the order unit, iyo, ten from Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Somali" (M.
+Tosco); the same words, but the ten first (labaatan iyo kow), in UniNum, Google's table of number names (Ritchie et al. 2019, Numeralbank
+copy), which gives 100 before a noun as boqol oo. milyan and bilyan as in the FLORES-200 sentences; iyo above 100 by the same pattern.
+
 ## Accuracy
 
 Gold: the English Wiktionary's Somali entries (kaikki.org extract, CC BY-SA, evaluation only), 315 rows, split by
@@ -22,6 +26,6 @@ espeak-ng has no Somali voice.
 
 ## Known gaps
 
+* Compound numbers put the unit before the ten (21 `kow iyo labaatan`); many speakers say the ten first. Not checked by a native speaker.
 * Pitch accent (`ínan` boy, `inán` girl) and vowel harmony are not written.
 * A final apostrophe (`lo'`) is dropped with the punctuation.
-* Compound numbers put the unit before the ten (21 `kow iyo labaatan`); not checked by a native speaker.

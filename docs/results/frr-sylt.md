@@ -1,8 +1,11 @@
 # North Frisian (Sylt) (`frr-sylt`)
 
 Rule file `data/rules/frr-sylt.rules`, on top of `frr.rules`: Söl'ring. `aa` oː, `ia ua` ɛɐ̯ ɔɐ̯, final `-i` ə, `đ` [l], v and d voiceless at the end, p t k between vowels
-as lax [b d ɡ]. Letter values and number words written from general knowledge, no source opened; checked against the dev part of
+as lax [b d ɡ]. Letter values written from general knowledge, no source opened; checked against the dev part of
 wikt_frr (rows of this dialect).
+
+Numbers: the Wiktionary entries marked Sylt: fif, soks, soowen, elev, twelev, trötain … niigentain, twuntig … neegentig, hönert, düüsend,
+and jenentwuntig 21 for the compounds. nul and miljoon are those of frr.rules.
 
 ## Accuracy
 

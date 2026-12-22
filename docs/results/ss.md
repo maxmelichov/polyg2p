@@ -3,6 +3,9 @@
 Rule file `data/rules/ss.rules`: Swati, standard orthography. `tf dv` are `tɸ dβ`, `c` the dental click, `hl dl` `ɬ ɮ`, `b` the implosive `ɓ`, `ng` `ŋ`. Stress is on the penult, words of one syllable carry none. Tone is not in the
 spelling and is not written.
 
+Numbers: the words and the tens from Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Swati" (P. C. Taljaard); lishumi
+nakubili 12, emashumi lamabili nakune 24, imfica 9, tinkhulungwane letintsatfu 3000, sigidzi, tigidzi 10⁶ as in the FLORES-200 sentences.
+
 ## Accuracy
 
 Reference: the NCHLT-inlang pronunciation dictionary (CTexT / SADiLaR, https://hdl.handle.net/20.500.12185/365, CC BY 3.0), 15,000
@@ -22,5 +25,3 @@ espeak-ng has no voice.
 * The plain `k` and `t` vary between ejective and weakly voiced.
 * Breathy voice of `d g j` is not written.
 * English names inside a sentence are read with the letters of the language.
-* The number words come from Wiktionary's numeral entries where it has them and from general knowledge elsewhere, the compounds
-  too; no grammar was opened. They need a native speaker's check.

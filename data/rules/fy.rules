@@ -1,5 +1,5 @@
 // West Frisian (Westerlauwersk Frysk), standard language on Klaaifrysk (Clay Frisian) basis.
-// Letter values and number words written from general knowledge, no source opened; checked against the dev part of
+// Letter values written from general knowledge, no source opened; checked against the dev part of
 // fry_latn_broad.
 // What the spelling does not show, and what this file does:
 // - breaking (ea [ɪə] or [jɛ], oa [oə] or [wa], ie [iə] or [jɪ]): broken before a double consonant, before r + labial or
@@ -7,6 +7,8 @@
 // - oe is [uə] or [u]: [uə], with [u] in a short list
 // - o is [o] or [ɔ]: [o], with [ɔ] in a few contexts
 // - r before d t s n l z is silent (bern [bɛːn], hert [hɛt])
+// Numbers: UniNum, Google's table of number names (Ritchie et al. 2019, Numeralbank copy) and the Wiktionary
+// translations of the English number words: sechstich 60, tachtich 80, tûzen, miljoen, miljard.
 name = West Frisian
 alias = fry fy-nl
 script = Latn

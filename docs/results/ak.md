@@ -19,4 +19,6 @@ espeak-ng has no voice for the language.
 
 * Tone is not in the spelling and is not written.
 * `e` and `o` stand for two vowels each ([e ɪ], [o ʊ]); `e o` are written.
-* Numbers are the Twi table of omniglot.com with `ne` between the parts, as in the FLORES-200 sentences; not checked by a native speaker.
+* Numbers are the Twi table of omniglot.com with `ne` between the parts, as in the FLORES-200 sentences, checked against
+  the Akan number module of Wiktionary and the Asante list of UniNum (Ritchie et al. 2019), from which `ɔpepepem` 10⁹
+  comes; not checked by a native speaker.

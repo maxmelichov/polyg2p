@@ -4,6 +4,10 @@ Rule file `data/rules/lg.rules`: Luganda, standard orthography. Vowel length tha
 nasal + consonant, short at the end of a word), double consonants are written `ː`, `k g` before `i` and `ky gy` are `tʃ dʒ`, `r` is `ɾ`. Tone is not
 written.
 
+Numbers: 1 to 200, 1000 and 2000 from Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Ganda" (F. Katamba); enkumi
+ssatu 3000, emitwalo ebiri 20,000, akakadde kamu, obukadde kumi (10 million) and obuwumbi as in the FLORES-200 sentences; the agreeing forms
+of the units (gumu, kamu, bubiri) by the noun classes of these words.
+
 ## Accuracy
 
 Gold: the English Wiktionary's Luganda entries with IPA (96 pages, CC BY-SA, evaluation only), split by `sha256(word) % 5`.
@@ -20,7 +24,6 @@ espeak-ng has no voice for the language.
 
 ## Known gaps
 
+* mu joins every part; not checked by a native speaker.
 * Length at the start of a word (`enzige`) is read short, as in the gold.
 * Whether a vowel before `Cw` in loans is long (`enkwale`) is not regular.
-* The number words come from Wiktionary's numeral entries where it has them and from general knowledge elsewhere, the compounds
-  too; no grammar was opened. They need a native speaker's check.

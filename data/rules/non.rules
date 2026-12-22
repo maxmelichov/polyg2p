@@ -1,8 +1,9 @@
 // Old Norse in the normalised spelling of the editions (Old West Norse, about 1200).
-// Letter values and number words written from general knowledge, no source opened; checked against the dev part of
+// Letter values written from general knowledge, no source opened; checked against the dev part of
 // non_latn_broad.
 // The normalised spelling writes length and nearly every phoneme. This file adds the allophones: f is [v] and g is [ɣ]
 // inside words, hl hr hn hv are voiceless, n is [ŋ] before g k; v is [w]; nasal vowels are not written.
+// Numbers: the Wiktionary number module (1 to 99, þrír tigir 30); hundrað is read as 100, in the sources also 120.
 name = Old Norse
 alias = old-norse
 script = Latn

@@ -6,6 +6,9 @@ a short non-syllabic e elsewhere (written `e`). *ç, s, ss* are `s`, coda n is `
 Sources: Wikipedia "Venetian language" (phonology); CLDR rbnf vec (Unicode licence) and Omniglot for the number words.
 No word list is shipped.
 
+Numbers: Unicode CLDR (common/rbnf/vec.xml) and UniNum, Google's table of number names (Ritchie et al. 2019, Numeralbank copy); mijoni as in
+the FLORES-200 sentences.
+
 ## Score (WikiPron `vec_latn_broad` + Wiktionary `vec`; espeak-ng has no Venetian voice)
 
 | split | words | broad acc / PER | lang acc / PER |

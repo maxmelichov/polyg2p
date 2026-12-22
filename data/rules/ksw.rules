@@ -5,8 +5,8 @@
 // Notation: the tones as described there and in the transcriptions of its grammar section: no sign high ˥, ၤ mid and
 // even ˧, ၣ် low ˩, ၢ် falling ˥˩, း short with ʔ at the middle pitch ʔ˧, ာ် short with ʔ and low ʔ˩. The pitch differs
 // by dialect.
-// Numbers: 1 to 10 fit the readings of the digits on the alphabet page; the words for 100, 1000 and 10 000 (ကယၤ ကထိ ကလး)
-// come from no source that was opened and need a native check.
+// Numbers: the Wiktionary entries (တၢ, ခံ … တဆံတၢ 11, ခံဆံ 20, တကယၤ 100, ကထိ 10³, ကလး 10⁴, ကလီၢ် 10⁵); the order as
+// in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Sgaw Karen" (M. Wannemacher), to 2000.
 name = S'gaw Karen
 alias = sgaw kar
 script = Mymr
@@ -101,6 +101,7 @@ none
 100: <%unit<ကယၤ[ >>]
 1000: <%unit<ကထိ[ >>]
 10000: <%unit<ကလး[ >>]
+100000: <%unit<ကလီၢ်[ >>]
 %unit
 1: တ
 2: =%main=

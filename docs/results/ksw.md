@@ -2,6 +2,9 @@
 
 Rule file `data/rules/ksw.rules`, Myanmar script. The script was made for the language and is regular. Status: indicative.
 
+Numbers: the Wiktionary entries (တၢ, ခံ … တဆံတၢ 11, ခံဆံ 20, တကယၤ 100, ကထိ 10³, ကလး 10⁴, ကလီၢ် 10⁵); the order as in Chan's "Numeral Systems
+of the World's Languages" (Numeralbank copy), "Sgaw Karen" (M. Wannemacher), to 2000.
+
 ## Accuracy (WikiPron `ksw_mymr_broad.tsv`)
 
 | set | n | polyg2p broad acc / PER | polyg2p lang acc / PER |

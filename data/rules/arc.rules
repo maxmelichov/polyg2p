@@ -1,8 +1,10 @@
 // Jewish Aramaic (Targum, Talmud, liturgy) in Hebrew letters WITH vowel points: the reading of the Tiberian signs, not the
-// Ashkenazi or Sephardi school pronunciations. Letter values and number words written from general knowledge, no source
+// Ashkenazi or Sephardi school pronunciations. Letter values written from general knowledge, no source
 // opened; checked against the dev part of the gold (kaikki.org extract). An unpointed word comes out as consonants.
 // b g d k p t without a dagesh are v ɣ ð x f θ, a dagesh after a vowel is a long consonant, the sheva is ə at the start of
 // a word, after another sheva and under a long consonant. Stress on the last syllable. Vowel length is not written.
+// Numbers: the Wiktionary number module for Aramaic and the Wiktionary entries (masculine forms; חְדַעְסַר 11,
+// תְּרֵעְסַר 12, תְּלָתִין 30, מאתן 200); 300 to 900 are two words here, one word there.
 name = Aramaic (Jewish, pointed)
 alias = arc jpa tmr
 script = Hebr
@@ -117,15 +119,15 @@ final
 8: תְּמָנְיָא
 9: תִּשְׁעָא
 10: עַסְרָא
-11: חַד עֲסַר
-12: תְּרֵי עֲסַר
-13: תְּלָתַת עֲסַר
-14: אַרְבְּעַת עֲסַר
-15: חַמְשַׁת עֲסַר
-16: שִׁתַּת עֲסַר
-17: שַׁבְעַת עֲסַר
-18: תְּמָנְיַת עֲסַר
-19: תִּשְׁעַת עֲסַר
+11: חְדַעְסַר
+12: תְּרֵעְסַר
+13: תְּלָתַעְסַר
+14: אַרְבַּעְסַר
+15: חַמְשַׁעְסַר
+16: שְׁתַעְסַר
+17: שְׁבַעְסַר
+18: תְּמָנֵעְסַר
+19: תְּשַׁעְסַר
 20: עֶסְרִין[ וְ>>]
 30: תְּלָתִין[ וְ>>]
 40: אַרְבְּעִין[ וְ>>]

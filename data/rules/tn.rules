@@ -1,6 +1,10 @@
 // Tswana (Setswana), standard orthography; South African and Botswanan spelling (š and sh).
 // Source: Wikipedia "Tswana language".
 // Not in the spelling: tone, and the height of e and o (e is [ɪ e ɛ], o is [ʊ o ɔ]); one value each is written, ɛ ɔ.
+// Numbers: the numerals, tens and hundreds as in Chan's "Numeral Systems of the World's Languages" (Numeralbank
+// copy), "Tswana", and UniNum, Google's table of number names (Ritchie et al. 2019, Numeralbank copy); lesome le
+// bongwe 11, masome a mabedi le bone 24, dikete tse tharo 3000 as in the FLORES-200 sentences (the two lists count
+// some nngwe).
 name = Tswana
 alias = tsn tn-za tn-bw
 script = Latn

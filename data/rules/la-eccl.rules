@@ -1,11 +1,14 @@
 // Ecclesiastical (church) Latin in the Roman pronunciation. The classical one is `la`.
-// Letter values and number words written from general knowledge, no source opened; checked against the dev part of
+// Letter values written from general knowledge, no source opened; checked against the dev part of
 // lat_latn_eccl_narrow.
 // ae oe are e; c and g are tʃ dʒ before e i y ae oe, sc ʃ, gn ɲ, ti + vowel tsi, x ks (exV eɡz, exce ekʃe), h silent (mihi,
 // nihil k), s between vowels is z. e o are open under stress.
 // Stress: the penult if heavy, else the antepenult. With macrons (ā) or accents (á, ǽ) in the text it is exact. Plain text
 // does not show the length of an open penult; it is taken from the ending (-atus -orum -abat -are long; -icus -idus -ibus
 // -ilis short), so verbs in -ēre and -īre, and words like amicus, need the lists or the macron.
+// Numbers: the Wiktionary number module for Latin and Chan's "Numeral Systems of the World's Languages" (Numeralbank
+// copy), "Classic Latin" (R. Wallace); milliō after UniNum, Google's table of number names (Ritchie et al. 2019,
+// Numeralbank copy).
 name = Ecclesiastical Latin
 alias = lat-eccl la-va la-x-eccl
 script = Latn

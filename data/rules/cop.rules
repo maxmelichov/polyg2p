@@ -1,8 +1,10 @@
 // Coptic, Bohairic dialect, in the Greco-Bohairic pronunciation of the Coptic Orthodox church (reform of the 19th century), the one
-// that is spoken today. Letter values and number words written from general knowledge, no source opened; checked against
+// that is spoken today. Letter values written from general knowledge, no source opened; checked against
 // the dev part of the gold (kaikki.org extract, tag Greco-Bohairic). ⲃ is v before a vowel, ϫ is ɡ before a back vowel, a
 // jinkim over a consonant reads e before it.
 // Sahidic and the reconstructed classical sounds are a different reading of the same letters.
+// Numbers: the Wiktionary entries for Bohairic (ⲟⲩⲁⲓ … ⲙⲏⲧ, ϫⲱⲧ 20, ⲙⲁⲡ 30, ϣⲉ, ϣⲟ) and the Wiktionary translations
+// (ϩⲙⲉ 40). No page with the words from 50 to 90 was found: these numbers are read digit by digit.
 name = Coptic (Bohairic, church)
 alias = cop
 script = Copt
@@ -96,11 +98,7 @@ final
 20: ϫⲱⲧ[ >>]
 30: ⲙⲁⲡ[ >>]
 40: ϩⲙⲉ[ >>]
-50: ⲧⲁⲓⲟⲩ[ >>]
-60: ⲥⲉ[ >>]
-70: ϣⲃⲉ[ >>]
-80: ϧⲁⲙⲛⲉ[ >>]
-90: ⲡⲓⲥⲧⲁⲩ[ >>]
+50: =%none=
 100: ϣⲉ[ >>]
 200: << ⲛ̀ϣⲉ[ >>]
 1000: ϣⲟ[ >>]

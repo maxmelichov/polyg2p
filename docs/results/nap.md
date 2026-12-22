@@ -5,7 +5,10 @@ after the stress are `ə`, unstressed o before it is `u`; stops are voiced after
 single d is `ɾ`, infinitives lose *-re*, *ie uo* are `je wo`, long consonants `Cː`.
 
 Letter values written from general knowledge, no description opened; checked against the dev part of nap_latn_broad and
-nap_latn_narrow. Number words: Omniglot "Neapolitan".
+nap_latn_narrow.
+
+Numbers: UniNum, Google's table of number names (Ritchie et al. 2019, Numeralbank copy) and Chan's "Numeral Systems of the World's
+Languages" (Numeralbank copy), "Neapolitan".
 
 ## Score (WikiPron `nap_latn_broad` + `narrow`; espeak-ng has no Neapolitan voice)
 

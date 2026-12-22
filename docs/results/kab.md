@@ -14,3 +14,7 @@ Gold: Wiktionary, written by one template, phonemic (stops, no spirants). `tools
 
 The broad score is low on purpose: Kabyle speakers say the spirants. The gold comes from spelling rules too, so `lang` measures
 the reading of the letters, not speech. Not measured: stress (put on the last syllable), the spirants themselves, `n w` > bbʷ. No espeak voice.
+
+Numbers: the Wiktionary number module (xmesṭac 15, tseɛṭac 19) and Chan's "Numeral Systems of the World's Languages" (Numeralbank copy),
+"Kabyle"; waḥed u ṛebɛin, tseɛ meyya as in the Tatoeba sentences.
+

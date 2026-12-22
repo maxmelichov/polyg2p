@@ -1,9 +1,12 @@
 // Sardinian in the Limba Sarda Comuna spelling, read in the central Logudorese-based way; Campidanese spellings (x, ç) too.
 // Letter values written from general knowledge, no description opened; checked against the dev part of srd_latn_broad and
-// srd_latn_narrow. Number words: Omniglot "Sardinian".
+// srd_latn_narrow.
 // ch gh are k ɡ before e i, c g before e i are tʃ dʒ, tz is ts, z is dz, dd is ɖː, s between vowels is z.
 // e o are written e o; phonetically they are open (ɛ ɔ) unless i or u follows in the next syllable. The echo vowel after a
 // final consonant (tempus > tempuzu) and the spirants of b d ɡ between vowels are left to the voice.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Sardinian, Logudorese"; UniNum,
+// Google's table of number names (Ritchie et al. 2019, Numeralbank copy) has the same words in another spelling;
+// miliones as in the FLORES-200 sentences.
 name = Sardinian
 alias = srd sro src
 script = Latn

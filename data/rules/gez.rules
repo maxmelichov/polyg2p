@@ -1,9 +1,11 @@
 // Ge'ez (Classical Ethiopic) in fidel, read with the old consonants that the Tigrinya-speaking churches keep (ħ ʕ x) and
-// the merged sibilants of the church reading (ሠ s, ፀ sʼ). Letter values and number words written from general knowledge,
+// the merged sibilants of the church reading (ሠ s, ፀ sʼ). Letter values written from general knowledge,
 // no source opened; checked against the dev part of the gold (kaikki.org extract). First order ɐ, fourth a.
 // The sixth order is a bare consonant or has ɨ, which the script does not show: ɨ opens a cluster at the start of a word and
 // between the second and third of three consonants; two consonants may end a word (ልብ lɨbb is not known to be long).
 // Consonant length is not written and not predicted. Stress on the last syllable but one.
+// Numbers: the Wiktionary number module and the Wiktionary entries (አሐዱ, ክልኤቱ … ዐሠርቱ, ዕሥራ, ስሳ 60, ምእት 100); thousands
+// as tens of hundreds, as in the numeral signs ፲፻. From 10,000 on the digits are read.
 name = Ge'ez
 alias = gez geez
 script = Ethi
@@ -382,7 +384,7 @@ penult
 30: ሠላሳ[ ወ>>]
 40: አርብዓ[ ወ>>]
 50: ኀምሳ[ ወ>>]
-60: ስድሳ[ ወ>>]
+60: ስሳ[ ወ>>]
 70: ሰብዓ[ ወ>>]
 80: ሰማንያ[ ወ>>]
 90: ተስዓ[ ወ>>]
@@ -390,8 +392,7 @@ penult
 200: << ምእት[ ወ>>]
 1000: ዐሠርቱ ምእት[ ወ>>]
 2000/100: << ምእት[ ወ>>]
-10000: እልፍ[ ወ>>]
-20000/10000: << እልፍ[ ወ>>]
+10000: =%none=
 
 [clitics]
 ወ ለ በ ዘ

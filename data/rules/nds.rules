@@ -1,10 +1,12 @@
 // Low German (Low Saxon): Northern Low Saxon of Hamburg, Holstein and Bremen in the Sass spelling.
-// Letter values and number words written from general knowledge, no source opened; checked against the dev part of
+// Letter values written from general knowledge, no source opened; checked against the dev part of
 // nds_latn_broad.
 // What the spelling does not show, and what this file does:
 // - a in an open syllable, aa and ah are [ɔː] (maken, Water), with [aː] in loans that end in -a and before stressed suffixes
 // - ee oo öö are written [eː oː øː] (many speakers have [ɛɪ ɔʊ ɔɪ])
 // - st sp sl sm sn sw keep [s], as in the north; younger speakers have [ʃ]
+// Numbers: the Wiktionary number module for Low German and Chan's "Numeral Systems of the World's Languages"
+// (Numeralbank copy), "Low Saxon" (R. F. Hahn).
 name = Low German
 alias = nds-de lowgerman
 script = Latn

@@ -2,7 +2,9 @@
 // (ph) / with velar friction (pȟ) / ejective (pʼ). ƞ, n at the end of a syllable and ogonek vowels of older spellings are
 // nasal vowels as well. A short [ə] stands between b, g and l, m (automatic, not written). The accent is written; a word
 // without one is stressed on the second syllable. dak.rules (Dakota) builds on this file.
-// Sources: Wikipedia "Lakota language". Numbers: languagesandnumbers.com (wikčémna núŋpa aké waŋží, opáwiŋǧe sáŋm ...).
+// Sources: Wikipedia "Lakota language". Numbers: languagesandnumbers.com (wikčémna núŋpa aké waŋží, opáwiŋǧe sáŋm
+// ...), checked to 2000 against Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Lakota" (B.
+// Ingham). No source was found for a word for a million: from 1,000,000 on the digits are read.
 name = Lakota
 alias = lak lakhota
 script = Latn
@@ -136,8 +138,7 @@ initial
 1000: khektópawiŋǧe
 1001: kȟoktá sáŋm >>
 2000: kȟoktá <<[ sáŋm >>]
-1000000: kȟoktášiča[ sáŋm >>]
-2000000: kȟoktášiča <<[ sáŋm >>]
+1000000: =%none=
 
 [symbols]
 & = na

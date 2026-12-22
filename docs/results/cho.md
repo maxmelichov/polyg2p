@@ -6,9 +6,10 @@ Notation (`tools/collapse_cho.py`): the lax and tense values of the three short 
 
 Known gap: the traditional spelling leaves most long and nasal vowels out (ahli ãːɬih), which is nearly all of the remaining error; a dictionary with length would be needed.
 
-Numbers: Choctaw Nation forms (pokoli tuklo akucha achʋffa).
+Sources: Wikipedia (Choctaw language).
 
-Sources: Wikipedia (Choctaw language); number words from general knowledge.
+Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Choctaw" (E. Kickham): auah in the teens, akucha after tens
+and hundreds, tahlepa sipokni 1000. From 1,000,000 on the digits are read.
 
 ## Scores
 

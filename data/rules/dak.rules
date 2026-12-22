@@ -1,7 +1,10 @@
 // Dakota (Santee-Sisseton and Yankton) in the modern spelling (č š ž ȟ ǧ ŋ, ph th kh čh) and in Riggs' (ć ś ź ḣ ġ ƞ, ḳ ṗ ṭ
 // for the ejectives). Built on lkt.rules; Dakota has d where Lakota has l, and hd, bd without a vowel between.
 // Letter values written from general knowledge on top of lkt.rules, no source on Dakota opened; checked against the dev
-// part of dak_wikt. Numbers as in Lakota with the Dakota forms of 8 and 9 (from general knowledge).
+// part of dak_wikt.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Dakota" (A. R. Taylor), and the
+// Wiktionary number module: aké- in the teens, sáŋm in 21 to 99 and after hundreds. From 1,000,000 on the digits are
+// read.
 name = Dakota
 alias = dakota
 script = Latn
@@ -23,15 +26,23 @@ r > ɾ
 6: šákpe
 7: šakówiŋ
 8: šahdóǧaŋ
-9: napčíŋwaŋka
-10: wikčémna[ aké >>]
-20: wikčémna <<[ aké >>]
-100: opáwiŋǧe[ sáŋpa >>]
-200: opáwiŋǧe <<[ sáŋpa >>]
-1000: kektópawiŋǧe[ sáŋpa >>]
-2000: kektópawiŋǧe <<[ sáŋpa >>]
-1000000: woyáwa táŋka[ sáŋpa >>]
-2000000: woyáwa táŋka <<[ sáŋpa >>]
+9: napčíwaŋka
+10: wikčémna
+11: akéwaŋži
+12: akénuŋpa
+13: akéyamni
+14: akétopa
+15: akézaptaŋ
+16: akéšakpe
+17: akéšakowiŋ
+18: akéšahdoǧaŋ
+19: akénapčiwaŋka
+20: wikčémna <<[ sáŋm >>]
+100: opáwiŋǧe[ sáŋm >>]
+200: opáwiŋǧe <<[ sáŋm >>]
+1000: kektópawiŋǧe[ sáŋm >>]
+2000: kektópawiŋǧe <<[ sáŋm >>]
+1000000: =%none=
 
 [symbols]
 & = k'a

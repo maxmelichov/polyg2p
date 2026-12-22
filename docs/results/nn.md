@@ -9,6 +9,8 @@ NB Uttale (Språkbanken, National Library of Norway, CC0), for words that Nynors
 Development measure on running text (Tatoeba and Wikipedia, words that are also in NB Uttale, which is the source of
 the word list, so this is not a held-out score): 81.0% of the tokens read exactly as NB Uttale does.
 
+Numbers: Unicode CLDR (common/rbnf/nn.xml); milliardar as in the FLORES-200 sentences.
+
 ## Accuracy
 
 Gold: WikiPron `nno_latn_broad`, split by `sha256(word) % 5` (bucket 0 = test). espeak-ng has no voice for this language.

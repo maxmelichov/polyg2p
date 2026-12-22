@@ -4,9 +4,11 @@ INALI alphabet: a short, aa long low, áa long high, a'a rearticulated high; old
 
 Notation (`tools/collapse_yua.py`): the gold marks tones in three ways or not at all, so tones are removed on both sides in the last column; they follow directly from the spelling. The automatic glottal stop before a first vowel is ignored.
 
-Numbers: the vigesimal school count (k'áal 20, bak 400, pik 8000). In daily speech numbers above four are mostly Spanish: a native speaker should say which one a TTS should use.
+Sources: Wikipedia (Yucatec Maya language).
 
-Sources: Wikipedia (Yucatec Maya language); number words from general knowledge.
+Numbers: the vigesimal count of the Wiktionary number module: 21 to 39 count towards the next twenty (jun tu kaʼakʼáal 21), junbaakʼ 400,
+junpiik 8000, junkʼalab 160,000, to 3,199,999; larger numbers are read digit by digit. In daily speech numbers above four are mostly
+Spanish.
 
 ## Scores
 
@@ -18,3 +20,7 @@ Gold: yua_wikt. Word accuracy / phone error rate, split by sha256(word) % 5 (202
 | test | 31 | polyg2p | 51.6% / 22.4% | 93.5% / 1.6% |
 
 `*_wikt` sets are transcriptions from the English Wiktionary (CC BY-SA, evaluation only, not in the repo).
+
+## Known gaps
+
+* In daily speech numbers above four are mostly Spanish: a native speaker should say which count to use.

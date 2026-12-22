@@ -22,3 +22,7 @@ affricates `dʒ tʃ` where the literary norm has `ʑ ɕ`); its test part has two
 
 Changed 2026-12-22 after the test score, for a defect seen in running text: к before a second consonant at the start of a word (only in Russian
 loans: класс, кран) is [k], not [q]; dev unchanged.
+
+Numbers: UniNum, Google's table of number names (Ritchie et al. 2019, Numeralbank copy), the Wiktionary translations of the English number
+words and Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Tatar".
+

@@ -3,8 +3,12 @@
 Rule file `data/rules/oc.rules`: classical (Alibert) spelling read in the Lengadocian way: *o* `u`, *v* `b`, unstressed final *a* `ɔ`,
 silent final *n* and infinitive *r*, `ct pt` as a long t, `x` and `cc` as ts. Phonemes: `b d ɡ` also where they are spirants.
 
-Letter values and number words written from general knowledge, no source opened; checked against the dev part of oci_latn_broad and
+Letter values written from general knowledge, no source opened; checked against the dev part of oci_latn_broad and
 oci_latn_narrow.
+
+Numbers: the Wiktionary translations of the English number words (0 to 20, the tens, cent, mila, milion, miliard) and Chan's "Numeral
+Systems of the World's Languages" (Numeralbank copy), "Languedocien"; vint e cinc, trenta-sèt, miliards as in the FLORES-200 sentences and
+in Tatoeba.
 
 ## Score (WikiPron `oci_latn_broad` + `narrow`; espeak-ng has no Occitan voice)
 

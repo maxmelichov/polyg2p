@@ -4,8 +4,11 @@ Rule file `data/rules/eu.rules`: standard Basque (batua) in the southern pronunc
 contracted: *zahar* `s̻ar`; the h of *dihoa, zihoazen* is `x`). `s̺` apical (s), `s̻` laminal (z), `ʦ̺ ʦ̻ ʧ` (ts tz tx), `c ɟ`
 (tt dd), `ɲ ʎ` also for in/il between vowels, trill `r` against tap `ɾ`.
 
-Letter values and number words written from general knowledge, no source opened; checked against the dev part of eus_latn_broad and
+Letter values written from general knowledge, no source opened; checked against the dev part of eus_latn_broad and
 eus_latn_narrow.
+
+Numbers: UniNum, Google's table of number names (Ritchie et al. 2019, Numeralbank copy), the Wiktionary number module and Chan's "Numeral
+Systems of the World's Languages" (Numeralbank copy), "Basque".
 
 ## Score (WikiPron `eus_latn_broad` + `narrow`, `tools/eval_rules.py`)
 

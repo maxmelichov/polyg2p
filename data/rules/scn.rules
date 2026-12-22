@@ -1,8 +1,10 @@
 // Sicilian, a general western-central koine, in the spelling of the dictionaries and of Cademia Siciliana (ḍḍ or dd).
 // Letter values written from general knowledge, no description opened; checked against the dev part of scn_latn_broad and
-// scn_latn_narrow. Number words: Omniglot "Sicilian".
+// scn_latn_narrow.
 // Five stressed vowels a ɛ i ɔ u; unstressed i u are phonetically ɪ ʊ. ḍḍ/dd is ɖː, tr ʈɽ, str ʂɽ, initial r and rr ʐ,
 // c before e i is ʃ between vowels and at the start, g before a o u is weak (ɣ) between vowels. The accent marks stress off the penult.
+// Numbers: UniNum, Google's table of number names (Ritchie et al. 2019, Numeralbank copy) and Chan's "Numeral Systems
+// of the World's Languages" (Numeralbank copy), "Sicilian"; miliuna, miliardi as in the FLORES-200 sentences.
 name = Sicilian
 alias = it-scn
 script = Latn

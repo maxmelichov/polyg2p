@@ -1,11 +1,14 @@
 // Middle Dutch (Flemish and Brabantian literary language, 13th to 15th century).
-// Letter values and number words written from general knowledge, no source opened; checked against the dev part of
+// Letter values written from general knowledge, no source opened; checked against the dev part of
 // dum_latn_broad and wikt_dum.
 // What the spelling does not show, and what this file does:
 // - vowels in open syllables are long (beter, maken, over), i u in closed syllables are [ɪ ʏ]
 // - ij and i in open syllables are [iː], not yet diphthongs; ui uy uu ue are [yː], oe is [uə], ie [iə]
 // - v z are written f s at the end of a word, s before a vowel is [z]; sc sch is [sk] ([sx] later)
 // - unstressed e is [ə]
+// Numbers: the Wiktionary entries (een, twee, dri / drie … tien, twintich, dertich, seventich, tachtich, negentich,
+// hondert, dusent) and the descendants listed on the Wiktionary pages of the Proto-Germanic and Proto-West Germanic
+// numerals (ellef, twalef, dertiene, viertien, vijftien, seventien, neghentien); sestien is formed like them.
 name = Middle Dutch
 alias = middle-dutch
 script = Latn
@@ -178,23 +181,23 @@ die de dat den der des een ende in van te ic hi si so es is met op om
 8: achte
 9: negene
 10: tiene
-11: elleve
-12: twaleve
+11: ellef
+12: twalef
 13: dertiene
-14: viertiene
-15: vijftiene
-16: sestiene
-17: seventiene
-18: achtiene
-19: negentiene
+14: viertien
+15: vijftien
+16: sestien
+17: seventien
+18: achttien
+19: neghentien
 20: [>> ende ]twintich
 30: [>> ende ]dertich
 40: [>> ende ]viertich
 50: [>> ende ]vijftich
 60: [>> ende ]sestich
-70: [>> ende ]tseventich
+70: [>> ende ]seventich
 80: [>> ende ]tachtich
-90: [>> ende ]tnegentich
+90: [>> ende ]negentich
 100: hondert[ ende >>]
 200: << hondert[ ende >>]
 1000: dusent[ ende >>]

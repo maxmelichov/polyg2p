@@ -3,6 +3,10 @@
 Rule file `data/rules/ve.rules`: Venda, standard orthography. the dentals `ṱ ḓ ṋ ḽ` are `t̪ʼ d̪ n̪ l̪`, `fh vh` `ɸ β`, `tsh dzh` `tʃʰ dʒ`, the plain stops are ejective. Stress is on the penult, words of one syllable carry none. Tone is not in the
 spelling and is not written.
 
+Numbers: 1 to 10 as on the page "Dzinomboro" of the Venda Wikipedia (rathi, sumbe, malo, ṱahe; Chan's "Numeral Systems of the World's
+Languages" (Numeralbank copy), "Venda" (M. J. Mafela), has ṱhanu na nthihi … for 6 to 9), the tens and hundreds as in Chan; maḓana mavhili,
+mavunḓu a ṱahe, milioni in the Venda Wikipedia. From 10⁹ on the digits are read.
+
 ## Accuracy
 
 Reference: the NCHLT-inlang pronunciation dictionary (CTexT / SADiLaR, https://hdl.handle.net/20.500.12185/365, CC BY 3.0), 15,000
@@ -19,7 +23,6 @@ espeak-ng has no voice.
 
 ## Known gaps
 
+* The agreement of 6 to 9 after mahumi, maḓana and zwigidi, and the thousands above 2000, need a native speaker's check.
 * A labialised `bw pw` is said with a velar (`bɡw`) by some speakers.
 * English names inside a sentence are read with the letters of the language.
-* The number words come from Wiktionary's numeral entries where it has them and from general knowledge elsewhere, the compounds
-  too; no grammar was opened. They need a native speaker's check.

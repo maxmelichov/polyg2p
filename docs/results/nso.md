@@ -3,6 +3,9 @@
 Rule file `data/rules/nso.rules`: Northern Sotho, Sepedi standard orthography. `g` is `ɣ`, `b` `β`, `d` before i and u the retroflex `ɭ`, `kg` `kx`, the plain stops are ejective, nasals before a consonant are syllabic. Stress is on the penult, words of one syllable carry none. Tone is not in the
 spelling and is not written.
 
+Numbers: 0 to 100, 1000 and 10⁶ from UniNum, Google's table of number names (Ritchie et al. 2019, Numeralbank copy); dikete tše, dimilione
+tše as in the FLORES-200 sentences (UniNum has dikete lesome without tše); compounds above 100 by the same pattern.
+
 ## Accuracy
 
 Reference: the NCHLT-inlang pronunciation dictionary (CTexT / SADiLaR, https://hdl.handle.net/20.500.12185/365, CC BY 3.0), 15,000
@@ -21,5 +24,3 @@ espeak-ng has no voice.
 
 * `e o` stand for three vowels each; one value is written.
 * English names inside a sentence are read with the letters of the language.
-* The number words come from Wiktionary's numeral entries where it has them and from general knowledge elsewhere, the compounds
-  too; no grammar was opened. They need a native speaker's check.

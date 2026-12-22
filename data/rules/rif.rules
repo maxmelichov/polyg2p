@@ -1,9 +1,11 @@
 // Tarifit (Riffian) in the Latin orthography, read as in Central Tarifit (Iqeřɛiyen, Nador). Source: Wikipedia, Tarifit
-// (phoneme table, vocalised r, geminates, spreading of emphasis), after Mourigh and Kossmann. Number words from general
-// knowledge, as far as possible in the spelling of the gold and Tatoeba.
+// (phoneme table, vocalised r, geminates, spreading of emphasis), after Mourigh and Kossmann.
 // Single b d t are β ð θ, double ones stops; ř (old l) is ɾ; r at the end of a syllable is lost and colours the vowel
 // (adrar ɛðɾa, uyur ʊjɔa, ssird sːɛað). a is ɛ, but a next to uvulars and pharyngeals and ɑ in emphatic words.
 // Not said here: the assimilations between words. No word stress is marked.
+// Numbers: the Wiktionary number module for Tarifit (ḥiḍɛac 11, tenɛac 12, ɛicrin 20) and Chan's "Numeral Systems of
+// the World's Languages" (Numeralbank copy), "Tarifit" (M. Mourigh); large numbers by the pattern of the Arabic
+// words.
 name = Tarifit
 alias = rif riffian tmazight-rif
 script = Latn
@@ -160,8 +162,8 @@ none
 8: tmenya
 9: tesɛa
 10: ɛecra
-11: ḥḍac
-12: tnɛac
+11: ḥiḍɛac
+12: tenɛac
 13: třeṭṭac
 14: arbɛṭac
 15: xemsṭac
@@ -198,8 +200,8 @@ none
 8: tmenya
 9: tesɛa
 10: ɛecra
-11: ḥḍac
-12: tnɛac
+11: ḥiḍɛac
+12: tenɛac
 13: třeṭṭac
 14: arbɛṭac
 15: xemsṭac

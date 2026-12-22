@@ -342,6 +342,10 @@ data/rules/{as,awa,bho,brx,doi,hne,kok,mag,mai,mni,new,or,raj,sa,sat,syl}.rules 
     decimal and minus, the Odia number words and Sylheti 51 to 99 (transliterated from Bengali): Unicode CLDR,
     Unicode License v3 (https://www.unicode.org/license.txt), Copyright (c) 1991-2026 Unicode, Inc.
 
+data/rules/*.rules whose header names them - number words checked against or taken from three tables in the CLDF copies of
+    Numeralbank (https://github.com/numeralbank), all CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/): UniNum
+    (Sandy Ritchie and others, 2019, Google), Numeral Systems of the World's Languages (Eugene Chan) and the South Asian
+    Numerals Database. Changed: single words, respelled where the spelling of the file differs.
 zh.lex - Mandarin lexicon (src/zh.rs), 2.1 MB, in the wheel: built by tools/build_zh.py from permissively licensed sources
     Unihan database, Unihan_Readings.txt of Unicode 18.0 (kMandarin, kHanyuPinlu, kTGHZ2013, kXHC1983): Unicode License
         v3, Copyright (c) 1991-2026 Unicode, Inc., https://www.unicode.org/terms_of_use.html

@@ -1,8 +1,10 @@
 // Asturian, the central standard of the Academia de la Llingua Asturiana.
-// Letter values and number words written from general knowledge, no source opened; checked against the dev part of
+// Letter values written from general knowledge, no source opened; checked against the dev part of
 // ast_latn_broad and ast_latn_narrow.
 // Spelling and stress follow the sound closely. Written as phonemes: b d ɡ also where they are spirants; final n is ŋ.
 // ḷḷ is the "che vaqueira" of the west (t͡s), ḥ the aspirate of the east.
+// Numbers: the Wiktionary number module and Chan's "Numeral Systems of the World's Languages" (Numeralbank copy),
+// "Asturian"; miles de millones as in the FLORES-200 sentences.
 name = Asturian
 alias = ast-es
 script = Latn

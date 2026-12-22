@@ -1,9 +1,11 @@
 // Saterland Frisian (Seeltersk), the East Frisian of the Saterland, in the spelling of Marron C. Fort.
-// Letter values and number words written from general knowledge, no source opened; checked against the dev part of
+// Letter values written from general knowledge, no source opened; checked against the dev part of
 // stq_latn_broad and wikt_stq.
 // The spelling is close to phonemic: long and short ie uu are told apart by the accent (íe úu long, ie uu short), oa ää öä are
 // long open vowels, ou au äi are the diphthongs. What it does not show: vowels in open syllables are long; final b d g v z keep
 // their voice only partly (written forms are read, final g is [x] after a short vowel); s and z are [s].
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Saterland Frisian" (M. C. Fort), to
+// 2000; Million, Milliarde as in the Saterland Frisian Wikipedia.
 name = Saterland Frisian
 alias = saterfrisian
 script = Latn
@@ -211,7 +213,7 @@ z = tsɛt
 18: achtien
 19: njuugentien
 20: [>>-un-]twintich
-30: [>>-un-]träitich
+30: [>>-un-]trüütich
 40: [>>-un-]fjautich
 50: [>>-un-]füüftich
 60: [>>-un-]säkstich
@@ -223,6 +225,7 @@ z = tsɛt
 1000: duusend[ >>]
 2000: << duusend[ >>]
 1000000: << millione[ >>]
+1000000000: << milliarde[ >>]
 
 [symbols]
 % = prozänt

@@ -1,8 +1,11 @@
 # West Frisian (`fy`)
 
 Rule file `data/rules/fy.rules`. Variety: standard West Frisian on Clay Frisian basis, spelling of the Fryske Akademy.
-`hawwe` `hˈavə`, `moanne` `mwˈanə` (breaking), `bern` `bˈɛn` (silent r). Letter values and number words written from general knowledge,
+`hawwe` `hˈavə`, `moanne` `mwˈanə` (breaking), `bern` `bˈɛn` (silent r). Letter values written from general knowledge,
 no source opened; checked against the dev part of fry_latn_broad.
+
+Numbers: UniNum, Google's table of number names (Ritchie et al. 2019, Numeralbank copy) and the Wiktionary translations of the English
+number words: sechstich 60, tachtich 80, tûzen, miljoen, miljard.
 
 ## Accuracy
 

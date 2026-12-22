@@ -1,9 +1,13 @@
 // Cape Verdean Creole (Santiago) in the official alphabet ALUPEC (1998, 2009).
-// Sources: Wikipedia "Cape Verdean Creole" (the passages on ALUPEC, stress and nasals). The rest and the number words are
-// from general knowledge, checked against the dev part of wikt_kea.
+// Sources: Wikipedia "Cape Verdean Creole" (the passages on ALUPEC, stress and nasals). The rest is from general
+// knowledge, checked against the dev part of wikt_kea.
 // tx t͡ʃ, dj d͡ʒ, x ʃ, j ʒ, lh ʎ, nh ɲ, n̈ ŋ, rr r; a vowel + n in the coda is nasal; é ó are open, ê ô and plain e o closed;
 // a is ɐ without stress. Stress: penult after a vowel, last after a consonant, else the accent; the verbs, stressed on the last syllable
 // in dictionaries and on the root in the Santiago present, are read by the general rule. The pronoun N is a syllabic n.
+// Numbers: dos, tres, sais, onzi, treizi, vinti, the tens, sen, duzentus, trezentus, kuátusentus, kinhentus, mil,
+// milion from the Wiktionary category "Kabuverdianu numerals", here with the accent of ALUPEC; sais, katorzi, kinzi,
+// dizoitu, sinkuénta, três mil, milhon also in the FLORES-200 sentences. 17, 19 and 600 to 900 follow the pattern of
+// the others; i between tens and units and after the hundreds is not in these sources.
 name = Cape Verdean Creole
 alias = kea-cv kabuverdianu
 status = indicative
@@ -100,17 +104,17 @@ n u e nu bu nhos es a di na ku ta sta ki pa pe si se nha bo un kel kes
 3: tres
 4: kuátu
 5: sinku
-6: sax
+6: sais
 7: séti
 8: oitu
 9: nóvi
 10: dés
 11: ónzi
 12: dózi
-13: trézi
+13: treizi
 14: katórzi
 15: kinzi
-16: dizasax
+16: dizasais
 17: dizaséti
 18: dizoitu
 19: dizanóvi
@@ -124,8 +128,8 @@ n u e nu bu nhos es a di na ku ta sta ki pa pe si se nha bo un kel kes
 51: sinkuénta i >>
 60: sasénta
 61: sasénta i >>
-70: saténta
-71: saténta i >>
+70: seténta
+71: seténta i >>
 80: oiténta
 81: oiténta i >>
 90: novénta

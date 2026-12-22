@@ -6,6 +6,9 @@ Rule file `data/rules/an.rules`: general pronunciation; the spellings of 1987 (U
 Sources: Wikipedia "Aragonese language" (orthography table), Omniglot (number words; forms vary by valley, quatre, dotze, ueitanta are
 used here).
 
+Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Aragonese", and the Wiktionary entries; the forms vary by
+valley (quatre / quatro, ueito / ueit).
+
 ## Score (WikiPron `arg_latn_broad`)
 
 | split | words | broad acc / PER | lang acc / PER | espeak-ng broad | espeak-ng lang |
