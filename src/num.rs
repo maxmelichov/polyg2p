@@ -4,7 +4,7 @@
 //! (`ein+und+zwanzig`) so the German module can stress them as one compound.
 
 use crate::Lang;
-use crate::{fr, pt, pl, uk, tr, nl, cs, el, ro, hu, fi, sv, id, ca, ar, am, bg, da, et, hr, lt, lv, sk, sl, ti, sw, ha, zu, xh, af, rw, sn, om, hi, mr, ne, bn, pa, gu, ta, te, kn, ml, si, ko, vi, ka, hy, kk, uz, az, sq, tl, ms, eo, la, mn, be, lb};
+use crate::{fr, pt, pl, uk, tr, nl, cs, el, ro, hu, fi, sv, id, ca, ar, am, bg, da, et, hr, lt, lv, sk, sl, ti, sw, ha, zu, xh, af, rw, sn, om, hi, mr, ne, bn, pa, gu, ta, te, kn, ml, si, ko, vi, my, km, ka, hy, kk, uz, az, sq, tl, ms, eo, la, mn, be, lb};
 
 /// Languages that write `,` for thousands and `.` for decimals (the rest of the table is `.` / `,`).
 fn comma_thousands(lang: Lang) -> bool {
@@ -15,7 +15,7 @@ fn comma_thousands(lang: Lang) -> bool {
         lang,
         Lang::En | Lang::Ar | Lang::ArLev | Lang::ArLb | Lang::ArSy | Lang::ArJo | Lang::ArPs | Lang::ArPsRural | Lang::ArEg | Lang::ArSaid | Lang::ArGulf | Lang::ArNajd | Lang::ArHijz | Lang::ArBh | Lang::ArOm | Lang::ArBdw | Lang::ArIq | Lang::ArYe | Lang::ArSd | Lang::ArMa | Lang::ArDz | Lang::ArTn | Lang::ArLy | Lang::Am | Lang::Ti | Lang::Sw | Lang::Ha | Lang::Zu | Lang::Xh | Lang::Sn | Lang::Om
             | Lang::Hi | Lang::Mr | Lang::Ne | Lang::Bn | Lang::Pa | Lang::Gu | Lang::Ta | Lang::Te | Lang::Kn | Lang::Ml
-            | Lang::Si | Lang::Ko | Lang::Tl | Lang::Ms | Lang::Mn
+            | Lang::Si | Lang::Ko | Lang::My | Lang::Tl | Lang::Ms | Lang::Mn
     )
 }
 
@@ -34,7 +34,7 @@ fn digitwise_fraction(lang: Lang) -> bool {
         Lang::Sw | Lang::Ha | Lang::Zu | Lang::Xh | Lang::Af | Lang::Rw | Lang::Sn | Lang::Om | Lang::Hi | Lang::Mr | Lang::Ne
             | Lang::Bn | Lang::Pa | Lang::Gu | Lang::Ta | Lang::Te | Lang::Kn | Lang::Ml | Lang::Si | Lang::Lb | Lang::Be
             | Lang::Mn | Lang::La | Lang::Eo | Lang::Ms | Lang::Tl | Lang::Sq | Lang::Az | Lang::Uz | Lang::Kk | Lang::Hy
-            | Lang::Ka | Lang::Vi | Lang::Ko | Lang::Ti | Lang::Rules(_)
+            | Lang::Ka | Lang::Vi | Lang::My | Lang::Km | Lang::Ko | Lang::Ti | Lang::Rules(_)
     )
 }
 
@@ -314,6 +314,8 @@ fn expand_plain(tok: &str, lang: Lang, _prev: &str, next: &str, out: &mut Vec<St
             Lang::Hy => hy::DECIMAL,
             Lang::Ka => ka::DECIMAL,
             Lang::Vi => vi::DECIMAL,
+            Lang::My => my::DECIMAL,
+            Lang::Km => km::DECIMAL,
             Lang::Ko => ko::DECIMAL,
             // Japanese numbers are read sentence by sentence in ja.rs
             Lang::Ja => "",
@@ -429,6 +431,8 @@ pub fn symbol(c: char, lang: Lang) -> Option<&'static str> {
         (Lang::Hy, _) => return hy::symbol(c),
         (Lang::Ka, _) => return ka::symbol(c),
         (Lang::Vi, _) => return vi::symbol(c),
+        (Lang::My, _) => return my::symbol(c),
+        (Lang::Km, _) => return km::symbol(c),
         (Lang::Ko, _) => return ko::symbol(c),
         _ => return None,
     })
@@ -569,6 +573,8 @@ pub fn cardinal(n: u128, lang: Lang) -> Vec<String> {
         Lang::Hy => hy::cardinal(n),
         Lang::Ka => ka::cardinal(n),
         Lang::Vi => vi::cardinal(n),
+        Lang::My => my::cardinal(n),
+        Lang::Km => km::cardinal(n),
         Lang::Ko => ko::cardinal(n),
         Lang::Ja => Vec::new(),
         Lang::Rules(i) => crate::ruleset::entry(i).rules().cardinal(n),

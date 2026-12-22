@@ -80,6 +80,8 @@ fn names(lang: Lang) -> Option<&'static [&'static str; 26]> {
         Lang::Hy => hy::LETTERS,
         Lang::Ka => ka::LETTERS,
         Lang::Vi => vi::LETTERS,
+        Lang::My => crate::my::LETTERS,
+        Lang::Km => crate::km::LETTERS,
         Lang::Ko => ko::LETTERS,
         Lang::Ja => None,
         Lang::Rules(i) => crate::ruleset::entry(i).rules().letters,
