@@ -35,3 +35,4 @@
 2026-12-22	got_goth_broad+got_goth_narrow words sha256%5==0	d332a16de8435404092be6d458ead35cae0b1095c85a3a58e3d5460b1a4be8df	-	-	rule file got: polyg2p broad acc 78.9% PER 3.3%; polyg2p lang acc 91.1% PER 1.4% (n 360)
 2026-12-22	non_latn_broad words sha256%5==0	2d19eaf640bf10791d389fcadbe10904bfbf3a1ad3f24d5b8640de1193c49615	-	-	rule file non: polyg2p broad acc 31.2% PER 22.1%; polyg2p lang acc 84.4% PER 3.2% (n 64)
 2026-12-22	goh_latn_broad+wikt_goh words sha256%5==0	441a77f0cc0fb8d078283bed4ac2921676e84fed7bc25f58c8fbc1b738519148	-	-	rule file goh: polyg2p broad acc 76.0% PER 7.3%; polyg2p lang acc 76.0% PER 6.9% (n 50)
+2026-12-22	gmh_latn_broad+wikt_gmh words sha256%5==0	308a9bca78968635f9f7f916da5b90b016ac147d6594e84255a55a1c9a71386e	-	-	rule file gmh: polyg2p broad acc 72.8% PER 7.3%; polyg2p lang acc 82.0% PER 3.7% (n 372)
