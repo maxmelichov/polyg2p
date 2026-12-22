@@ -455,7 +455,8 @@ pub fn word(lw: &str) -> String {
         let pen = nuc[ns - 2];
         let heavy = ph[pen].diph || ph[pen].long || {
             let cons: Vec<char> = ph[pen + 1..nuc[ns - 1]].iter().filter_map(|p| p.cons).collect();
-            let two = cons.len() >= 2 || ph[pen + 1].s.ends_with('ː') || ph[pen + 1].s == "jj";
+            // a double stop is one unit (kː); a long vowel right after the penult (ōrātiō) is not one
+            let two = cons.len() >= 2 || !ph[pen + 1].nucleus && ph[pen + 1].s.ends_with('ː') || ph[pen + 1].s == "jj";
             let mcl = cons.len() == 2 && matches!(cons[0], 'b' | 'c' | 'd' | 'g' | 'p' | 't' | 'f') && matches!(cons[1], 'l' | 'r') && ph[pen + 1].s.chars().count() <= 2;
             (two && !mcl) || ph[pen].enclitic || cons.iter().any(|&c| c == 'x' || c == 'z')
         };
@@ -577,6 +578,8 @@ mod tests {
             ("māter", "mˈaːtɛr"),
             ("rēgīna", "reːɡˈiːna"),
             ("ōrātiō", "oːrˈaːtɪoː"),
+            ("audiō", "ˈaʊdɪoː"),
+            ("natiō", "nˈatɪoː"),
             ("cōnsul", "kˈoːnsʊl"),
         ] {
             assert_eq!(word(w), p, "{w}");
