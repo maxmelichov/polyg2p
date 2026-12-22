@@ -35,6 +35,8 @@ right when it matches any listed pronunciation. "all" = phones, stress and final
 |---|---|---|---|---|---|---|
 | dev (19 969 lower-case words) | uniform | 97.8% | 81.2% | 96.0% | **76.7%** | 52.5% |
 | dev | word frequency | 99.5% | 98.1% | 99.5% | **97.7%** | 67.0% |
+| **test** (4 872 lower-case words) | uniform | 97.6% | 80.8% | 95.9% | **75.9%** | 51.3% |
+| **test** | word frequency | 99.7% | 98.8% | 98.8% | **97.9%** | 88.3% |
 Before, stress was always penultimate (59.0% uniform, 72.8% by frequency).
 
 ## Text pass

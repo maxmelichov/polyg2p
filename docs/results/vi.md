@@ -35,6 +35,8 @@ over the whole file, test words included; single errors were read on the dev par
 |---|---|---|---|
 | Saigon dev | 21 860 | **99.1%** | 58.5% |
 | Hue dev | 21 860 | **99.0%** | 66.5% |
+| Saigon **test** | 5 638 | **98.8%** | 58.5% |
+| Hue **test** | 5 638 | **98.8%** | 66.5% |
 What differs from Hanoi: `tr` ʈ, `ch` c, `r` ɹ (Saigon) ʐ (Hue), `d gi` j, `v` j in Saigon; final `n t` are ŋ k except after
 i ê; `anh ach` an at̪ (Hue anh ɛɲ), `inh ich` yn yt̪; `ông ong` əwŋ awŋ; `hỏi` and `ngã` are one tone (4); `hoa` waː and
 `quốc` wək in Saigon. The gold is Wiktionary's rule module, so agreement shows the same system, not a speaker.
