@@ -40,8 +40,8 @@ writes these two the same way.
 
 `tools/collapse_ptpt.py` folds spelling differences only (spirants, dark l, r symbols,
 off-glides, ei/ɐj, nasal spellings, e/ɐ before a palatal, the lost first vowel of
-es-); a/ɐ, e/ɛ/ɨ/i, o/ɔ/u and ʃ/ʒ are scored. The first row was read while the rules
-were written and is a development score. The Wiktionary list (Portuguese entries of
+es-); a/ɐ, e/ɛ/ɨ/i, o/ɔ/u and ʃ/ʒ are scored. WikiPron comes from the same Wiktionary
+entries, so its two rows are development scores. The Wiktionary list (Portuguese entries of
 the kaikki.org extract labelled Portugal, CC BY-SA, evaluation only) is split by
 sha256(word) % 5; bucket 0 is the test part, scored once. The shared `data/pt_open.tsv`
 was counted on Brazilian transcriptions of words from both parts.
