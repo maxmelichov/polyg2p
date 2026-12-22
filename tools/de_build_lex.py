@@ -24,8 +24,9 @@ SHORT = {"a": "a", "e": "ɛ", "ä": "ɛ", "i": "ɪ", "o": "ɔ", "u": "ʊ", "ö":
 VOICE = {"b": ("p", "b"), "d": ("t", "d"), "g": ("k", "ɡ"), "s": ("s", "z"), "v": ("f", "v")}
 # loan spellings of 1921 that are written otherwise now
 MODERN = [("telephon", "telefon"), ("photo", "foto"), ("graphik", "grafik"), ("delphin", "delfin"), ("bureau", "büro")]
-# rare nouns spelled like everyday inflected forms (kommende, chemischen), a row with letters missing, a noun form that hides the verb
-DROP = {"Kommende", "Chemischen", "dementsprechend", "übertragen"}
+# rare nouns and names spelled like everyday words (kommende, chemischen, seines, jenen), a row with letters missing, a noun form that hides the verb
+DROP = {"Kommende", "Chemischen", "Seine", "Diese", "Jen", "dementsprechend", "übertragen"}
+OWN = {"übertragen": "yːbɜtɾˈɑːɡən"}  # our own readings, the verb of the noun dropped above
 SEP = ["zurück", "zusammen", "herunter", "hinunter", "heraus", "hinaus", "herein", "hinein", "herum", "vorbei", "weiter", "nieder", "wieder",
        "nach", "auf", "aus", "bei", "ein", "fest", "fort", "frei", "her", "hin", "los", "mit", "vor", "weg", "ab", "an", "um", "zu", "da"]
 
@@ -144,7 +145,7 @@ def misfit(w, p):
 def devoice(st, ph):
     """The phones of a stem before an ending with t or s, or at the end of the word."""
     d = {"b": "p", "d": "t", "ɡ": "k", "z": "s", "v": "f", "ʒ": "ʃ", "ʤ": "ʧ"}
-    if st.endswith("ig") and ph.endswith("ɪɡ"):
+    if st.endswith("ig") and ph.endswith("ɪɡ") and not ph.endswith("aɪɡ"):  # wenig, not zeig
         return ph[:-1] + "ç"
     if ph and ph[-1] in d and not (ph.endswith("v") and st.endswith("w")):
         ph = ph[:-1] + d[ph[-1]]
@@ -303,8 +304,8 @@ def main():
     for w, p in head.items():
         (test if held(w) else words)[w] = p
     forms = {}
-    # the longer headword first: Jacken is Jacke + n, not Jack + en
-    for w, p in sorted(words.items(), key=lambda x: -len(x[0])):
+    # the longer headword first: Jacken is Jacke + n, not Jack + en; but nationales is not Nationale (-eː) + s
+    for w, p in sorted(words.items(), key=lambda x: (x[1].endswith("eː"), -len(x[0]))):
         for f, q in inflect(w, p):
             if f.lower() not in DROP and f not in head and f.lower() not in head and f.capitalize() not in head and not held(f):
                 forms.setdefault(f, q)
@@ -348,6 +349,7 @@ def main():
             w, p = l.rstrip("\n").split("\t")[:2]
             exc[w] = p
         exc.update(lex)
+        exc.update(OWN)
         with open(f("de_lex.tsv"), "w", encoding="utf8") as o:
             o.writelines(f"{w}\t{p}\n" for w, p in sorted(exc.items()))
         run("build_lex", f("de_lex.tsv"), f("de-vietor.lex"))

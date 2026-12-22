@@ -109,6 +109,10 @@ impl German {
         if known.is_none() && (lw.chars().count() < 3 || !lw.contains(is_v)) {
             return rules_word(&lw);
         }
+        // be|eindrucken, be|einträchtigen: neither Bee- nor a compound
+        if known.is_none() && lw.starts_with("beein") {
+            return rules_word(&lw);
+        }
         let join = |ps: Vec<String>| join_parts(&ps, &part);
         if let Some(p) = numeral(&lw).map(|ps| join(ps)) {
             return p;
@@ -1216,14 +1220,18 @@ fn split_listed(w: &str, listed: &dyn Fn(&str) -> bool, depth: usize) -> Option<
     for k in 3..n - 3 {
         let (a, b) = at(k);
         // the s after -ung -heit -ion is the link (Veranstaltungs|teilnehmer)
-        // a short listed head after a longer word (Beulen|pest); -ende after a noun (Winter|ende), not a participle
-        let short = k >= 5 && len(b) == 4 && !b.starts_with(is_v) && !b.starts_with("st") && legal_onset(b) && listed(b);
+        // a short listed head after a longer word (Beulen|pest), not the end of -ung (Vorstel|lung); -ende after a noun (Winter|ende), not a participle
+        let short = k >= 5 && len(b) == 4 && !b.starts_with(is_v) && !b.starts_with("st") && !b.ends_with("ung") && legal_onset(b) && listed(b);
         let ende = matches!(b, "ende" | "enden" | "endes") && k >= 4 && (listed(a) || a.ends_with('s')) && !listed(&format!("{a}en"));
         if PREFIX_STRESSED.contains(&a) || !(head(b) && b != "ende" || short || ende) || b.starts_with('s') && FUGEN_S.iter().any(|e| a.ends_with(e)) {
             continue;
         }
         // wunder|baren, not wund|erbaren; zu|geben, not zug|eben
         if b.starts_with("er") && first(&format!("{a}er")) && head(&b[2..]) {
+            continue;
+        }
+        // du soll|test: a past form, not a Test; stems in t and d take -etest (Blut|test)
+        if b == "test" && !a.ends_with(['t', 'd']) && listed(&format!("{a}en")) {
             continue;
         }
         if first(a) && !(b.starts_with(is_v) && (2..k).any(|j| PREFIX_STRESSED.contains(&at(j).0) && (listed(at(j).1) || inflection(at(j).1, listed)))) {
