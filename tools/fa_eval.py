@@ -90,7 +90,7 @@ def main():
     cli = os.environ.get("G2P_CLI", "g2p")
     systems = {"polyg2p": subprocess.run([cli, "fa", "--data", a.data], input="\n".join(text) + "\n", capture_output=True, text=True).stdout.split("\n")}
     if a.espeak:
-        systems["espeak"] = [" ".join(subprocess.run(["espeak-ng", "-v", "fa", "-q", "--ipa", t], capture_output=True, text=True).stdout.split()) for t in text]
+        systems["espeak"] = [" ".join(subprocess.run(["espeak-ng", "-v", "fa", "-q", "--ipa", t], capture_output=True, text=True, errors="replace").stdout.split()) for t in text]
     for name, out in systems.items():
         err = tot = ok = n = 0
         homo, bad = collections.defaultdict(lambda: [0, 0]), []
