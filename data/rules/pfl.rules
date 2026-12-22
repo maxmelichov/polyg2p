@@ -1,0 +1,279 @@
+// Palatine German (Pfälzisch), mostly of the Vorderpfalz, in the spelling that follows Standard German, as the Palatine
+// Wikipedia and dialect writers have it: doubled letters for length, sch for ch after front vowels, siwwe, Schdää, oi for ei.
+// There is no official spelling; writers differ.
+// Sources: German Wikipedia "Pfälzische Dialekte" (sounds with spelled examples, gh bh, final -er), Wikipedia "Palatine German
+// dialects" (examples with sounds). Numbers and their sounds: W. Sauer in E. Chan, Numeral systems of the world.
+// ch is ʃ after front vowels (coronalisation, now general), x after a o u; ö ü do not exist and are read e i; b d g keep
+// their letter, also at the end, as the examples of the source have them.
+// What the spelling does not show: d between vowels as r or l, nasal vowels, the closeness of e before r.
+name = Palatine German
+alias = pfaelzisch pfälzisch palatinate-german
+script = Latn
+status = unmeasured
+
+[classes]
+V = a e i o u y ä ö ü å ə é à è ì ò ù õ ã
+C = b c d f g h j k l m n p q r s t v w x z χ ʃ ß
+F = e i ä ö ü y é è ì
+KO = {C} bl br dr fl fr gl gr kl kn kr pl pr tr ʃl ʃm ʃn ʃb ʃp ʃt ʃd ʃr ʃw zw bh gh
+FV = a aː ɛ ɛː e eː ɪ iː ɔ ɔː o oː ʊ uː ã ãː ɔ̃ ɔ̃ː
+
+[pre]
+[’'] > 0
+sch > ʃ
+tsch > tʃ
+ch > χ
+ck > kk
+tz > zz
+ß > ss
+ph > f
+dt > dd
+qu > kw
+be > bə / #_{KO}{V}
+ge > gə / #_{KO}{V}
+va > fɐ / #_{KO}{V}{C}
+ver > fɐ / #_{KO}{V} | #_{V}
+de > də / #_(w|g){V}
+e > ə / {V}{C}+_# | {V}{C}+_(n|l|s|t|d|m|r|ns|rs|rʃ|ls|nt|nd|lt|rt|rd|re|le|ne|m|rer|ler|ner|te|de|zwa|zwanz)# | {V}{C}+_[lrn]{V}
+e > ə / {V}[iu]_[nrsl]*# | {V}{V}_# | {V}h_[nrs]*#
+a > ɐ / {V}{C}+_#
+
+[map]
+// long: doubled, with h, before one consonant and a vowel, or (a o u) before one final b d g t l, as in the Standard German words
+// (Rad, Dag, rot, gut); short before the other final consonants
+a > a
+a > aː / _{C}{V} | _r# | _h | _[bdgtl]#
+aa > aː
+ah > aː
+ä > ɛ
+ä > ɛː / _{C}{V} | _r{V} | _r#
+ää > ɛː
+äh > ɛː
+e > ɛ
+e > eː / _~r{C}{V} | #{C}+_#
+e > ɛː / _r{V} | _r#
+ee > eː
+eh > eː
+é > eː
+i > ɪ
+i > iː / _{C}{V} | _#
+i > ɪ / {V}{C}+_{C}
+ie > iː
+ii > iː
+ih > iː
+ieh > iː
+o > ɔ
+o > oː / _~r{C}{V} | _# | _[bdgtl]#
+o > oː / _r{V} | _r#
+oo > oː
+oh > oː
+u > ʊ
+u > uː / _{C}{V} | _# | _r# | _[bdgtl]#
+uu > uː
+uh > uː
+ö > ɛ
+ö > eː / _{C}{V}
+öö > eː
+öh > eː
+ü > ɪ
+ü > iː / _{C}{V}
+üü > iː
+üh > iː
+y > ɪ
+y > iː / _{C}{V} | _#
+å > ɔ
+åå > ɔː
+ə > ə
+// marks of single writers: grave accent for the open short vowel, tilde for the nasal one
+à > a
+è > ɛ
+ì > ɪ
+ò > ɔ
+ù > ʊ
+ã > ã
+ãã > ãː
+õ > ɔ̃
+õõ > ɔ̃ː
+a > a / _[χʃ]
+ä > ɛ / _[χʃ]
+e > ɛ / _[χʃ]
+i > ɪ / _[χʃ]
+o > ɔ / _[χʃ]
+u > ʊ / _[χʃ]
+ei > a ɪ̯
+ai > a ɪ̯
+au > a ʊ̯
+ou > o ʊ̯
+oi > ɔ ɪ̯
+eu > ɔ ɪ̯
+äu > ɔ ɪ̯
+ui > u ɪ̯
+ea > eː ɐ̯
+eea > eː ɐ̯
+oa > oː ɐ̯
+ia > iː ɐ̯
+ua > uː ɐ̯
+// consonants
+b > b
+bb > b
+bh > p
+c > k
+c > t͡s / _[eiäöü]
+d > d
+dd > d
+f > f
+ff > f
+g > ɡ
+gg > ɡ
+gh > k / #_
+h > h
+h > 0 / {V}_{C} | {V}_# | {V}_ə
+j > j
+k > k
+kk > k
+kw > k v
+l > l
+ll > l
+m > m
+mm > m
+n > n
+n > ŋ / _[kg]
+nn > n
+ng > ŋ
+nng > ŋ
+ngg > ŋ ɡ
+p > p
+pp > p
+pf > p͡f
+r > ʁ
+r > ɐ̯ / {V}h?_{C} | {V}h?_#
+rr > ʁ
+rr > ɐ̯ / {V}_{C} | {V}_#
+rh > ʁ
+ər > ɐ / _# | _{C}
+ɐ > ɐ
+s > s
+ss > s
+sp > ʃ p
+st > ʃ t / #_ | #gə_
+ʃ > ʃ
+ʃʃ > ʃ
+t > t
+tt > t
+th > t
+tʃ > t͡ʃ
+v > f
+v > v / {V}_{V}
+w > v
+ww > v
+x > k s
+z > t͡s
+zz > t͡s
+χ > x
+χ > ʃ / {F}_ | [eäo][iuü]_ | {C}_
+χs > k s
+
+[stress]
+first {FV}
+
+[clitics]
+de der die des dem en em e un in im am zu vun mit isch ich du er se mer ma is hot hat
+
+[words]
+e ə
+de də
+en ən
+em əm
+'m əm
+se sə
+es ɛs
+isch ɪʃ
+// short in spite of the one consonant
+hat hat
+hot hɔt
+had had
+hod hɔd
+ab ab
+ob ɔb
+// no source at hand for the sound of the word: spelled so on the Wikipedia in this dialect, stress and long o as in Standard German
+million mɪljˈoːn
+millione mɪljˈoːnə
+
+[num]
+%m
+0: null
+1: ääns
+2: zwee
+3: drei
+4: vier
+5: fimf
+6: sechs
+7: siwwe
+8: acht
+9: nein
+10: zäh
+11: elf
+12: zwelf
+13: dreizäh
+14: värzäh
+15: fuchzäh
+16: sechzäh
+17: sippzäh
+18: achzäh
+19: neinzäh
+20: [>%u>]zwanzisch
+30: [>%u>]dreißisch
+40: [>%u>]värzisch
+50: [>%u>]fuchzisch
+60: [>%u>]sechzisch
+70: [>%u>]sippzisch
+80: [>%u>]achzisch
+90: [>%u>]neinzisch
+100: hunnert[ >>]
+200: << hunnert[ >>]
+1000: dausend[ >>]
+2000: << dausend[ >>]
+1000000: e million[ >>]
+2000000: << millione[ >>]
+%u
+1: äänə
+2: zweeə
+3: dreiə
+4: vierə
+5: fimfə
+6: sechsə
+7: siwwənə
+8: achdə
+9: neinə
+
+[symbols]
+& = un
+
+// the letter names of German in the sounds of the dialect
+[letters]
+a = aː
+b = beː
+c = t͡seː
+d = deː
+e = eː
+f = ɛf
+g = ɡeː
+h = haː
+i = iː
+j = jɔt
+k = kaː
+l = ɛl
+m = ɛm
+n = ɛn
+o = oː
+p = peː
+q = kuː
+r = ɛɐ̯
+s = ɛs
+t = teː
+u = uː
+v = faʊ̯
+w = veː
+x = ɪks
+y = ɪpsilɔn
+z = t͡sɛt

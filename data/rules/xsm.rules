@@ -1,0 +1,162 @@
+// Kasem (Kassem; Ghana, Burkina Faso), the spelling of Burkina Faso.
+// Sources: Wikipedia "Kasena language" (consonants, vowels, three tones, example words); U. Niggli's sound chart in Chan's "Numeral Systems of
+// the World's Languages" (Numeralbank copy; vowels ɩ ɛ a ʋ ɔ and i e ə u o, consonants c j ny ŋ); French Wikipedia "Alphabet national
+// burkinabè" (letters).
+// The Ghanaian spelling is not covered: it has ch for c, and e o also for ɪ ʊ (logo, nɔɔno, de, ne in the Universal Declaration; Chan's list from
+// Ghana has nogo beside nʊgʊ "nine"), and nothing shows which one is meant. Such a text gets the consonants right and e o for these vowels.
+// Tone is written rarely; a written mark is read (˥ acute, ˧ macron, ˩ grave), nothing is guessed.
+// Numbers are left out: how hundreds and thousands are joined to the rest is not in the source.
+name = Kasem
+alias = kassem kasena xsm-bf
+script = Latn
+thousands = ,
+status = unmeasured
+
+[classes]
+V = a e ɛ i ɩ o ɔ u ʋ ə
+C = b c d f g h j k l m n ŋ ɣ p r s t v w y z
+
+[pre]
+[ͻᴐ] > ɔ
+ε > ɛ
+ι > ɩ
+[υ] > ʊ
+ǝ > ə
+ʊ > ʋ
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+́ > 1
+ā > a2
+ē > e2
+ī > i2
+ō > o2
+ū > u2
+̄ > 2
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+̀ > 3
+ń > n1
+ǹ > n3
+['’ʼ‘ʻ] > 0
+
+[map]
+a > a
+aa > aː
+a1a1 > aː˥
+a2a2 > aː˧
+a3a3 > aː˩
+e > e
+ee > eː
+e1e1 > eː˥
+e2e2 > eː˧
+e3e3 > eː˩
+ɛ > ɛ
+ɛɛ > ɛː
+ɛ1ɛ1 > ɛː˥
+ɛ2ɛ2 > ɛː˧
+ɛ3ɛ3 > ɛː˩
+i > i
+ii > iː
+i1i1 > iː˥
+i2i2 > iː˧
+i3i3 > iː˩
+ɩ > ɪ
+ɩɩ > ɪː
+ɩ1ɩ1 > ɪː˥
+ɩ2ɩ2 > ɪː˧
+ɩ3ɩ3 > ɪː˩
+o > o
+oo > oː
+o1o1 > oː˥
+o2o2 > oː˧
+o3o3 > oː˩
+ɔ > ɔ
+ɔɔ > ɔː
+ɔ1ɔ1 > ɔː˥
+ɔ2ɔ2 > ɔː˧
+ɔ3ɔ3 > ɔː˩
+u > u
+uu > uː
+u1u1 > uː˥
+u2u2 > uː˧
+u3u3 > uː˩
+ʋ > ʊ
+ʋʋ > ʊː
+ʋ1ʋ1 > ʊː˥
+ʋ2ʋ2 > ʊː˧
+ʋ3ʋ3 > ʊː˩
+ə > ə
+əə > əː
+ə1ə1 > əː˥
+ə2ə2 > əː˧
+ə3ə3 > əː˩
+1 > ˥
+2 > ˧
+3 > ˩
+b > b
+c > t͡ʃ
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+ɣ > ɣ
+h > h
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+// a nasal before a consonant at the beginning of a word is a syllable (nlɛ "two")
+m > m̩ / #_[bpfv]
+n > n̩ / #_[bcdfgjklmnpstvz]
+ny > ɲ
+ɲ > ɲ
+ŋ > ŋ
+p > p
+r > r
+s > s
+t > t
+v > v
+w > w
+y > j
+z > z
+// letters of names
+q > k
+x > ks
+
+[stress]
+none
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = d͡ʒe
+h = aʃ
+i = i
+j = d͡ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

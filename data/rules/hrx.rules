@@ -1,0 +1,233 @@
+// Hunsrik (Riograndenser Hunsrückisch, southern Brazil) in the German-based spellings: that of Altenhofen and others and that
+// of Boll, which Wiktionary uses. The Portuguese-based spelling of Wiesemann (tx, x, ay) is another system and is not read.
+// Sources: Wiktionary "Appendix:Hunsrik pronunciation" (table of letters by position), Wikipedia "Hunsrik" (phonology,
+// orthography), Wiktionary number list of Hunsrik; stress of prefixes and of the suffix -iere: Wikipedia "Standard German phonology".
+// b d g have no voice: p t k; p t k at the beginning before a vowel are pʰ tʰ kʰ; d between vowels is a tap; r is silent
+// before d l n s t z sch and a vowel ɐ at the end.
+// What the spelling does not show: the stress and vowel length of loanwords (Medizin, Kanon).
+name = Hunsrik
+alias = riograndenser-hunsrückisch hunsriqueano
+script = Latn
+gold = hrx_latn_broad
+decimal = komma
+
+[classes]
+V = a e i o u ä ë ï ö ü y é
+C = b c d f g h j k l m n p q r s t v w x z χ ʃ ß ŋ
+K = p b t d k ɡ f v s ʃ ç x h m n ŋ l ɾ r j pʰ tʰ kʰ t͡s t͡ʃ
+KO = {C} bl br dr fl fr gl gr kl kn kr pl pr tr ʃl ʃm ʃn ʃp ʃt ʃr ʃw sp st zw gn
+SV = a ɛ e i o ɔ u
+FV = a aː ɛ ɛː e eː i iː o oː ɔ ɔː u uː
+
+[pre]
+[’'] > 0
+sch > ʃ
+tsch > tʃ
+chs > ks
+ck > kk
+tz > zz
+ß > ss
+ph > f
+th > t
+dt > tt
+ch > χ
+gh > χ
+c > s / _[eiëï]
+c > k
+y > i
+// prefixes and endings with ə (not fer- in ferzen, ferzich: 14, 40)
+be > bə / #_{KO}{V}
+ge > gə / #_~(ster|ld){KO}{V}
+er > ər / #[fv]_~(zen#|ziχ#){C}?{C}?{V} | #_~r{KO}{V}
+er > ər / #z_{KO}{V}
+e > ə / {V}{C}+_# | {V}{C}+_(n|l|r|s|t|m|d|ns|rs|ls|st|rt|lt|nd|rd|rn|ln|χə|jə)# | {V}{C}+_[lrn]{C}?{V}
+e > ə / {V}[iu]_[nrst]*# | u_r#
+e > ə / i_r#
+
+[map]
+// vowels: long at the end and before one consonant, short before more
+a > aː
+a > a / _{C}{C} | _{C}*# | _χ | _ʃ
+a > aː / _# | _h | {C}_[lmnrst]#
+aa > ɔː
+ä > ɛː
+ä > ɛ / _{C}{C}
+ää > ɛː
+ai > a ɪ̯
+au > a ʊ̯
+aau > ɔː u
+aai > ɔː i
+äu > ɔ ɪ̯
+e > eː
+e > ɛ / _r{C} | _mm | _nn | _n{C} | _m{C} | _ŋ
+e > e / _{C}{C} | _χ | _ʃ
+e > e / _{C}#
+ee > eː
+eh > eː
+ë > e
+ëe > eː ə
+ei > a ɪ̯
+eu > ɔ ɪ̯
+ëu > e ʊ̯
+i > iː
+i > iː / {V}{C}+_n#
+io > iː oː / _n#
+i > i / _{C}{C} | _{C}*# | _χ | _ʃ
+ie > iː
+ï > iː
+o > oː
+o > o / _{C}{C} | _{C}*# | _χ | _ʃ
+o > ɔ / _r{C}
+o > oː / _# | {C}_[nlrst]#
+oo > oː
+ö > eː
+ö > e / _{C}{C}
+oi > o ɪ̯
+u > uː
+u > u / _{C}{C} | _{C}*# | _χ | _ʃ
+uu > uː
+ui > u ɪ̯
+ü > iː
+ü > i / _{C}{C}
+ə > ə
+ier > iː ɐ / _#
+iər > iː ɐ
+é > e
+aah > ɔː
+ah > aː
+ih > iː
+ieh > iː
+oh > oː
+uh > uː
+äh > ɛː
+eeh > eː
+ooh > oː
+// consonants
+b > p
+bb > p
+d > t
+d > ɾ / {V}_{V} | {V}h_{V} | {V}_ə | {V}h_ə
+dd > t
+f > f
+ff > f
+g > k
+gg > k
+h > h
+h > 0 / {V}_
+j > j
+k > kʰ / #_{V}
+k > k
+kk > k
+kw > k v
+l > l
+ll > l
+əl > l̩ / [tdsk]_#
+m > m
+mm > m
+n > n
+n > ŋ / _[kg]
+nn > n
+ng > ŋ
+nk > ŋ k
+p > pʰ / #_{V}
+p > p
+pp > p
+pf > p f
+q > k
+qu > k v
+r > ɾ
+rr > ɾ
+r > 0 / {V}_[dlnstzʃ] | a_# | aa_#
+r > ɐ / e_# | o_#
+er > eː ɐ / _#
+eer > eː ɐ / _# | _{C}
+ehr > eː ɐ
+ier > iː ɐ / _{C} | _#
+ihr > iː ɐ / _#
+ur > uː ɐ / _#
+uhr > uː ɐ / _#
+or > oː ɐ / _#
+oer > oː ɐ
+ohr > oː ɐ / _# | _{C}
+ər > ɐ / _# | _{C}
+ər > ə ɾ / _{V}
+s > s
+ss > s
+sp > ʃ p
+st > ʃ t
+ʃ > ʃ
+ʃt > ʃ t
+t > tʰ / #_{V}
+t > t
+tt > t
+tʃ > t͡ʃ
+v > f
+v > v / {V}_{V} | {V}_ə | [lr]_ə
+w > v
+x > k s
+χ > x
+χ > ʃ / #_
+χ > ç / [eiäëüöï]_ | {C}_
+z > t͡s
+zz > t͡s
+əs > ə s
+
+[stress]
+first iː / _ɾ ə#
+// loanwords in -ion -in -iene
+first oː / iː_n ə?#
+first iː / {FV}{K}*_n ə?#
+first {FV}
+
+[final]
+// without the stress the vowels are short: Kapitel, Januer
+%aː > a
+%iː > i
+%uː > u
+%oː > o
+
+[clitics]
+de die das dass un in im em en der den dem is von fon met mit zu
+
+[num]
+%m
+0: null
+1: een
+2: zweu
+3: drei
+4: fier
+5: finnef
+6: sechs
+7: sieve
+8: acht
+9: nein
+10: zehn
+11: ellef
+12: zwellef
+13: dreizen
+14: ferzen
+15: fufzen
+16: sechzen
+17: sibzen
+18: achtzen
+19: neinzen
+20: [>%u> un ]zwanzich
+30: [>%u> un ]dreisich
+40: [>%u> un ]ferzich
+50: [>%u> un ]fufzich
+60: [>%u> un ]sechzich
+70: [>%u> un ]sibzich
+80: [>%u> un ]achtzich
+90: [>%u> un ]neinzich
+100: hunnerd[ >>]
+200: << hunnerd[ >>]
+1000: tausend[ >>]
+2000: << tausend[ >>]
+1000000: een million[ >>]
+2000000: << millione[ >>]
+%u
+1: enn
+2: =%m=
+
+[symbols]
+& = un

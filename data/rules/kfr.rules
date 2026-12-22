@@ -1,0 +1,94 @@
+// Kutchi (Kachhi), in the Gujarati script, the usual one for the language.
+// Sources: Wikipedia "Kutchi language" (table of sounds after Mukherjee 1990, name of the language [kətːʃʰiː], words with a Latin reading:
+// છોકરો chokro, આવજો aavjo), "Gujarati script" (values of the letters, vowel signs, ં as the nasal of the next consonant),
+// "Gujarati phonology" (loss of the inherent vowel; taken over from the neighbour).
+// No source for the stress of Kutchi, none is written.
+// Kutchi sounds win over the Gujarati ones: ળ is not in its table and is written ɭ. The implosives ɓ ᶑ exist, but the usual spelling
+// does not mark them: બ ડ are read b ɖ.
+name = Kachhi
+alias = kutchi kachchi kfr-gujr
+script = Gujr
+status = unmeasured  // no public word list with transcriptions
+thousands = ,
+
+[classes]
+C = ક ખ ગ ઘ ઙ ચ છ જ ઝ ઞ ટ ઠ ડ ઢ ણ ત થ દ ધ ન પ ફ બ ભ મ ય ર લ ળ વ શ ષ સ હ
+P = k kʰ ɡ ɡʱ ŋ t͡ʃ t͡ʃʰ d͡ʒ d͡ʒʱ ɲ ʈ ʈʰ ɖ ɖʱ ɳ t tʰ d dʱ n p pʰ b bʱ m j ɾ l ɭ ʋ ʃ ʃ s ɦ
+// signs that take the place of the inherent vowel
+S = ા િ ી ુ ૂ ૃ ૅ ે ૈ ૉ ો ૌ ્ ઼
+O = ə ɪ ʊ i u a e o ɛ ɔ
+N = ə̃ ɪ̃ ʊ̃ ĩ ũ ã ẽ õ ɛ̃ ɔ̃
+V = {O} {N}
+K = k kʰ ɡ ɡʱ ŋ t͡ʃ t͡ʃʰ d͡ʒ d͡ʒʱ ɲ ʈ ʈʰ ɖ ɖʱ ɳ t tʰ d dʱ n p pʰ b bʱ m j ɾ l ɭ ʋ ʃ s ɦ ɽ ɽʱ x ɣ z f
+// second consonants of the clusters that end a word
+E = k kʰ ɡ ɡʱ t͡ʃ t͡ʃʰ d͡ʒ d͡ʒʱ ʈ ʈʰ ɖ ɖʱ t tʰ d dʱ p pʰ b bʱ s ʃ
+
+[pre]
+‌ > 0
+‍ > 0
+ઃ > 0
+
+[map]
+{C} > {P}
+{C} > {P} ə / _~{S}
+ડ઼ > ɽ
+ડ઼ > ɽ ə / _~{S}
+ઢ઼ > ɽʱ
+ઢ઼ > ɽʱ ə / _~{S}
+ખ઼ > x
+ખ઼ > x ə / _~{S}
+ગ઼ > ɣ
+ગ઼ > ɣ ə / _~{S}
+જ઼ > z
+જ઼ > z ə / _~{S}
+ફ઼ > f
+ફ઼ > f ə / _~{S}
+અ > ə
+આ > a
+ઇ > ɪ
+ઈ > i
+ઉ > ʊ
+ઊ > u
+ઋ > ɾ ʊ
+ઍ > ɛ
+એ > e
+ઐ > ə ɪ̯
+ઑ > ɔ
+ઓ > o
+ઔ > ə ʊ̯
+ા > a
+િ > ɪ
+ી > i
+ુ > ʊ
+ૂ > u
+ૃ > ɾ ʊ
+ૅ > ɛ
+ે > e
+ૈ > ə ɪ̯
+ૉ > ɔ
+ો > o
+ૌ > ə ʊ̯
+્ > 0
+઼ > 0
+ઽ > 0
+જ્ઞ > ɡ n
+જ્ઞ > ɡ n ə / _~{S}
+ં > X
+ઁ > X
+
+[post]
+// ં: the nasal of the consonant after it, else a nasal vowel
+X > ŋ / _[kɡ] | _kʰ | _ɡʱ
+X > ɲ / _t͡ʃ | _d͡ʒ | _t͡ʃʰ | _d͡ʒʱ
+X > ɳ / _[ʈɖ] | _ʈʰ | _ɖʱ
+X > n / _[td] | _tʰ | _dʱ
+X > m / _[pbm] | _pʰ | _bʱ
+{O}X > {N}
+X > 0
+// the inherent vowel: dropped at the end, and between VC and CV
+ə > 0 / {V}{K}_#
+ə > 0 / {V}[nmŋɳɲɾlsʃkptʈdbɡ]{E}_#
+ə << 0 / {V}{K}_{K}{V}
+
+[stress]
+none

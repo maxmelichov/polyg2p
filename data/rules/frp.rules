@@ -1,0 +1,211 @@
+// Arpitan (Francoprovençal) in the phonetic spellings of Savoy (Graphie de Conflans) and of the Aosta Valley (BREL). The etymological ORB
+// spelling stands for all dialects and has no single pronunciation; its words are read letter by letter here, which is only a makeshift.
+// Sources: French Wikipedia "Francoprovençal" (table of the Graphie de Conflans with IPA); Wikipedia "Franco-Provençal" (sounds, spellings
+// compared, stress); Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Francoprovençal" (J.-B. Martin, Lyon), for the
+// numbers.
+// sh zh are θ ð, as in the parts of Savoy and Bresse whose words are written so; ts dz tch dj are affricates; y j, ly ʎ, ny gn ɲ; eû ø, eù eu œ,
+// ô o, o and ò ɔ, â ɑ, e ə. The line under a vowel (o̱) marks the stress; else a final -e -a -o -ou without accent gives the penult, any
+// other ending the last syllable.
+name = Arpitan
+alias = frp-fr frp-it frp-ch francoprovencal arpetan
+script = Latn
+gold = frp_latn_narrow
+status = indicative
+
+[classes]
+V = a e i o u y à â á é è ê ë ì í î ò ó ô ö ù û ü ï
+C = b c ç d f g h j k l m n p q r s t v w x z
+F = e i y é è ê ë î ì
+K = p b t d k ɡ f v s z ʃ ʒ θ ð h ç t͡s d͡z t͡ʃ d͡ʒ m n ɲ ŋ l ʎ r j w ɥ
+W = à â é è ê ô û ù ò ì î
+
+[pre]
+͟ > ̱
+n· > nn
+' > 0
+
+[map]
+a > a
+à > a
+à > ˈa / _#
+á > ˈa
+â > ɑ
+â > ˈɑ / _s?#
+ai > ɛ
+ae > aɛ
+an > ã / _{C} | _#
+am > ã / _[bp]
+aou > au̯
+b > b
+bb > b
+c > k
+c > s / _{F}
+cc > kk
+ç > s
+çl > çl
+çly > çʎ
+çy > çj
+ch > ʃ
+tch > t͡ʃ
+d > d
+dd > dd
+dj > d͡ʒ
+dz > d͡z
+e > ə
+é > e
+é > ˈe / _s?#
+è > ɛ
+è > ˈɛ / _#
+ê > ɛ
+ë > ə
+èi > ɛi̯
+éi > ei̯
+eu > œ
+eû > ø
+eû > ˈø / _#
+eù > œ
+eun > ø̃ / _{C} | _#
+en > ɛ̃ / _{C}
+en > ẽ / _{C}{C}*{V}
+em > ẽ / _[bp]
+èn > ɛ̃ / _{C} | _#
+f > f
+ff > f
+g > ɡ
+g > ʒ / _{F}
+gu > ɡ / _{F}
+gn > ɲ
+h > h
+i > i
+ì > i
+ì > ˈi / _#
+í > i
+î > i
+i > j / {C}_[aoéèôâêuàòù] | {V}_{V}
+in > ɛ̃ / _{C} | _#
+im > ɛ̃ / _[bp]
+ï > i
+j > ʒ
+k > k
+l > l
+ll > l
+lly > ʎ
+ly > ʎ
+lh > ʎ
+cll > kʎ
+m > m
+mm > m
+n > n
+nn > n
+ny > ɲ
+o > ɔ
+o > o / {V}{C}+_#
+ò > ɔ
+ó > ɔ
+ô > o
+ô > ˈo / _s?#
+ö > ø
+on > õ / _{C} | _#
+om > õ / _[bp]
+òn > ɔ̃ / _{C} | _#
+ou > u
+oun > ũ / _{C} | _#
+ou > w / _{W} | {C}_[aoi]{C}
+p > p
+pp > p
+ph > f
+q > k
+qu > k
+r > r
+rr > r
+s > s
+s > z / {V}_{V}
+ss > s
+sh > θ
+t > t
+tt > t
+th > θ
+ts > t͡s
+u > y
+u > ɥ / _i
+ù > y
+û > y
+ü > y
+un > œ̃ / _{C} | _#
+v > v
+w > w
+x > ks
+y > j
+y > i / {C}_{C} | {C}_# | #_#
+z > z
+zh > ð
+a̱ > ˈa
+â̱ > ˈɑ
+e̱ > ˈɛ
+é̱ > ˈe
+è̱ > ˈɛ
+i̱ > ˈi
+o̱ > ˈɔ
+ò̱ > ˈɔ
+ô̱ > ˈo
+u̱ > ˈy
+a̱n > ˈã / _{C} | _#
+i̱n > ˈɛ̃ / _{C} | _#
+o̱n > ˈõ / _{C} | _#
+e̱u > ˈœ
+o̱u > ˈu
+̱ > 0
+
+[post]
+n > ŋ / _[kɡ]
+
+[stress]
+penult / _i̯?{K}+j?[aəo]#
+penult / _[ao]#
+last
+
+[clitics]
+la lo le lou lu lè lé li dè de du dou d l on na è é a à ke que en in per pè por se me te
+
+[num]
+0: zérô
+1: on
+2: dô
+3: trè
+4: katre
+5: sin
+6: si
+7: sè
+8: ui
+9: nou
+10: di
+11: onze
+12: doze
+13: trèze
+14: katòrze
+15: kinze
+16: sèze
+17: dissè
+18: dizui
+19: diznou
+20: vin
+21: vintyon
+22: vint>>
+30: trinta[ >>]
+40: karanta[ >>]
+50: sinkanta[ >>]
+60: souansanta[ >>]
+70: sèptanta[ >>]
+80: uitanta[ >>]
+90: nonanta[ >>]
+100: san[ >>]
+200: dwè san[ >>]
+300: << san[ >>]
+1000: mila[ >>]
+2000: dwè mila[ >>]
+3000: << mila[ >>]
+1000000: on milyon[ >>]
+2000000: << milyon[ >>]
+
+[symbols]
+& = é

@@ -1,0 +1,182 @@
+// Marshallese (Kajin M̧ajeļ), the new spelling (ļ m̧ ņ n̄ o̧, also typed ḷ ṃ ṇ ñ ọ); the old mission spelling is read with the same letters.
+// Source: Wikipedia "Marshallese language" (sounds, spelling, assimilation, voicing, number words). The surface sounds are written, not the
+// abstract four vowels: b pˠ, p pʲ, j tʲ, t tˠ, d rʲ; stops are voiced between voiced sounds inside a word (j is zʲ), a doubled one is not.
+// The spelling does not tell the two mid heights apart (e ɛ, ō ɤ ʌ, o ɔ): one of each is written. The short vowels between consonants of different
+// places are not spelled and not written. No rule of word stress is given there, so none is written.
+name = Marshallese
+alias = kajin-majel mh mh-mh
+script = Latn
+gold = mah_latn_narrow
+apostrophe = ʼ
+thousands = ,
+
+[classes]
+V = a ā e i o ō u ū Q
+B = o u Q
+C0 = b d j k l L m M n N G p r t
+P = pʲ pˠ tʲ tˠ k kʷ
+PV = bʲ bˠ zʲ dˠ ɡ ɡʷ
+VO = ɑ æ ɛ e i o ɒ ʌ ɤ u ɯ ɑː æː ɛː eː iː oː ɒː ʌː ɤː uː ɯː
+VD = {VO} mʲ mˠ nʲ nˠ nʷ ŋ ŋʷ rʲ rˠ rʷ lʲ lˠ lʷ w j
+
+[pre]
+ḷ > ļ
+l̩ > ļ
+ḽ > ļ
+ṃ > m̧
+ṇ > ņ
+ñ > n̄
+// one sign for each letter written with a mark
+ļ > L
+ļ > L
+ņ > N
+ņ > N
+m̧ > M
+n̄ > G
+o̧ > Q
+ọ > Q
+
+[map]
+a > ɑ
+aa > ɑː
+ā > æ
+āā > æː
+e > ɛ
+ea > æ / {C0}_{C0} | #_{C0}
+e > j / #_[oōQ]
+ee > eː
+i > i
+i > j / #_[aāeouQō]
+ii > iː
+o > o
+o > w o / #_
+oo > oː
+oo > w oː / #_
+Q > ɒ
+QQ > ɒː
+ō > ʌ
+ōō > ɤː
+u > u
+u > w u / #_
+uu > uː
+ū > ɯ
+ūū > ɯː
+b > pˠ
+bw > pˠ
+c > k
+d > rʲ
+dr > rʲ
+f > pʲ
+g > ɡ
+h > 0
+j > tʲ
+k > k
+// next to a short written round vowel k r ļ n̄ are round
+k > kʷ / ~[aouQ]{B}_ | #{B}_ | _{B}~{V} | {B}_u | _ua
+kk > kː
+kw > kʷ
+l > lʲ
+L > lˠ
+L > lʷ / ~[aouQ]{B}_# | ~[aouQ]{B}_{C0} | #_{B}~{V}
+Lw > lʷ
+m > mʲ
+mw > mˠ
+M > mˠ
+Mw > mˠ
+n > nʲ
+N > nˠ
+Nw > nʷ
+G > ŋ
+G > ŋʷ / ~[aouQ]{B}_# | ~[aouQ]{B}_{C0} | eQ_
+Gw > ŋʷ
+ng > ŋ
+p > pʲ
+q > k
+r > rˠ
+r > rʷ / ~[aouQ]{B}_# | #_o~{V} | ~[ouQ]u_{B}~{V}
+rw > rʷ
+s > tʲ
+t > tˠ
+v > w
+w > w
+x > k tʲ
+y > j
+z > tʲ
+ʼ > 0
+- > 0
+
+[post]
+// stops are voiced between voiced sounds, a doubled one is not; next to another stop too, over the short vowel that is not spelled
+pʲ > p / _(pʲ|pˠ)
+pˠ > p / _(pˠ|pʲ)
+tʲ > t / _(tʲ|tˠ)
+tˠ > t / _(tˠ|tʲ)
+{P} > {PV} / {VD}_{VD} | {VO}_{P} | {P}_{VD}
+// the first of two consonants at the same place has the colour of the second (written once)
+mˠ > m / _(mˠ|pˠ|bˠ)
+mʲ > m / _(mʲ|pʲ|bʲ)
+nˠ > n / _(nˠ|tˠ|dˠ|rˠ|lˠ)
+nʲ > n / _(nʲ|tʲ|zʲ|rʲ|lʲ|tˠ|dˠ)
+lˠ > l / _lˠ
+lʲ > l / _lʲ
+rˠ > r / _rˠ
+rˠ > n / _nˠ
+
+[stress]
+none
+
+[num]
+0: ejeļok
+1: juon
+2: ruo
+3: jilu
+4: emān
+5: ļalem
+6: jiljino
+7: jimjuon
+8: ralitōk
+9: ratimjuon
+10: jon̄oul[ >>]
+20: ron̄oul[ >>]
+30: jiln̄uul[ >>]
+40: en̄oul[ >>]
+50: lemn̄oul[ >>]
+60: jiljinon̄oul[ >>]
+70: jimjuonn̄oul[ >>]
+80: ralitōkn̄oul[ >>]
+90: ratimjuonn̄oul[ >>]
+100: jibukwi[ >>]
+200: rubukwi[ >>]
+300: << bukwi[ >>]
+1000: << taujin[ >>]
+
+[symbols]
+& = im
+
+[letters]
+a = ej
+b = bi
+c = si
+d = di
+e = i
+f = ef
+g = d͡ʒi
+h = ejt͡ʃ
+i = aj
+j = d͡ʒej
+k = kej
+l = el
+m = em
+n = en
+o = ow
+p = pi
+q = kju
+r = ar
+s = es
+t = ti
+u = ju
+v = vi
+w = dabolju
+x = eks
+y = waj
+z = zi

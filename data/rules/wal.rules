@@ -1,0 +1,160 @@
+// Wolaytta (Wolaitta, Ethiopia) in the Latin orthography. Double letters are long; c ph x q are the ejectives t͡ʃʼ pʼ tʼ kʼ,
+// ch is t͡ʃ, dh ɗ. The glottal stop is the apostrophe, 7 in older texts.
+// Source: https://en.wikipedia.org/wiki/Wolaytta_language (consonant table with the letters, after Wakasa 2008; vowels). f is not in
+// that table and is read as f (it is in uddufuna "nine"); v only in loans.
+// dh: the page gives ɗ and says that Wakasa calls the sound glottalized, not implosive. m7 n7 l7 are clusters with ʔ.
+// Not in the spelling: the tone accent (Wakasa writes it; high tone on one or more syllables of a word). No stress is marked.
+// Numbers: the English Wiktionary's number list for Wolaytta (0 to 100,000), checked against Chan's "Numeral Systems of the World's
+// Languages" (github.com/numeralbank/channumerals, "Wolaitta"), which has the forms before xeeta and sha'a (naa'u, heezzu)
+// and istta as the 1 of 21. -nne "and" behind xeeta, sha'a and miiloone is by analogy with tammanne. miiloone "million": the language note of the same entry.
+name = Wolaytta
+alias = wolaitta welayta wolaytta
+script = Latn
+thousands = ,
+status = unmeasured
+apostrophe = ʼ
+typed = 7:ʼ
+
+[classes]
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+ʼ > ʔ
+ʼʼ > ʔː
+b > b
+bb > bː
+c > t͡ʃʼ
+cc > t͡ʃʼː
+ch > t͡ʃ
+chch > t͡ʃː
+cch > t͡ʃː
+d > d
+dd > dː
+dh > ɗ
+dhdh > ɗː
+ddh > ɗː
+f > f
+ff > fː
+g > ɡ
+gg > ɡː
+h > h
+hh > hː
+nh > h̃
+j > d͡ʒ
+jj > d͡ʒː
+k > k
+kk > kː
+l > l
+ll > lː
+m > m
+mm > mː
+n > n
+nn > nː
+p > p
+pp > pː
+ph > pʼ
+phph > pʼː
+pph > pʼː
+q > kʼ
+qq > kʼː
+r > r
+rr > rː
+s > s
+ss > sː
+sh > ʃ
+shsh > ʃː
+ssh > ʃː
+t > t
+tt > tː
+v > v
+w > w
+ww > wː
+x > tʼ
+xx > tʼː
+y > j
+yy > jː
+z > z
+zz > zː
+zh > ʒ
+zhzh > ʒː
+zzh > ʒː
+
+[stress]
+none
+
+[num]
+%spellout
+0: mela
+1: issuwa
+2: naaʼa
+3: heezza
+4: oydda
+5: ichchasha
+6: usuppuna
+7: laappuna
+8: hosppuna
+9: uddufuna
+10: tamma
+11: tammanne isiino
+12: tammanne >%u>
+20: laatama
+21: laatamanne >%u>
+30: hasttama
+31: hasttamanne >%u>
+40: oytama
+41: oytamanne >%u>
+50: ishatama
+51: ishatamanne >%u>
+60: <%m< tamma[nne >%u>]
+100: xeeta[nne >%u>]
+200: <%m< xeeta[nne >%u>]
+1000: shaʼa[nne >%u>]
+2000: <%m< shaʼa[nne >%u>]
+1000000: miiloone[nne >%u>]
+2000000: <%m< miiloone[nne >%u>]
+%u
+1: istta
+2: =%spellout=
+// before xeeta, shaʼa, tamma
+%m
+1: issi
+2: naaʼu
+3: heezzu
+4: oyddu
+5: ichchashu
+6: usuppun
+7: laappun
+8: hosppun
+9: uddufun
+10: tammu
+11: tammanne >>
+20: laatamu
+21: laatamanne >>
+30: hasttamu
+31: hasttamanne >>
+40: oytamu
+41: oytamanne >>
+50: ishatamu
+51: ishatamanne >>
+60: << tammu
+61: << tammanne >>
+70: << tammu
+71: << tammanne >>
+80: << tammu
+81: << tammanne >>
+90: << tammu
+91: << tammanne >>
+100: xeetu
+101: xeetanne >>
+200: << xeetu
+201: << xeetanne >>
+1000: << shaʼu

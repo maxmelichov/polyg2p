@@ -1,0 +1,128 @@
+// Sãotomense (Santome, Forro). Official alphabet ALUSTP (2010); the older Portuguese-like spelling of the Universal Declaration
+// (cu, quê, ç, ss, hómé) is read too.
+// Sources: Agostinho & Bandeira 2017, "Línguas nacionais de São Tomé e Príncipe e ortografia unificada", RILP 31 (letter tables with
+// IPA); APiCS survey 35 "Santome" (sounds, palatals before i). Letter names: Portuguese.
+// ê ô = e o, plain e o = ɛ ɔ, tx t͡ʃ, dj d͡ʒ, x ʃ, j ʒ, nh ɲ, lh ʎ. A vowel + m or n before a consonant or at the end is a nasal
+// vowel, the consonant is not pronounced (konta kõta, inen inẽ). The
+// spelling does not tell close from open nasal e o, both are written ẽ õ.
+// m or n before a consonant at the start of a word is pronounced. t d s z before i are t͡ʃ d͡ʒ ʃ ʒ (sedi sɛd͡ʒi).
+// No stress mark: the spelling writes neither stress nor tone, and sources do not agree which of the two the language has.
+// An accent of the older spelling (á é ó) does give the stress; é ó are then open.
+// b d are implosive in part of the descriptions (APiCS) and plain in the letter table, written b d here.
+// g before e i of the Portuguese-like spelling (geral) is read ɡ, the value of the alphabet.
+// No [num]: no source with the whole system was opened.
+name = Sãotomense
+alias = santome forro cri-st
+status = unmeasured
+script = Latn
+
+[classes]
+F = e i é í ê
+O = a ɛ e i ɔ o u
+N = ã ẽ ẽ ĩ õ õ ũ
+C = p b t d k ɡ f v s z ʃ ʒ t͡ʃ d͡ʒ l ʎ ɾ ʀ h
+
+[pre]
+gu > ǥ / _{F}
+qu > k / _{F}
+qu > kw
+ch > x
+
+[map]
+a > a
+á > ˈa
+â > a
+ã > ã
+b > b
+c > k
+c > s / _{F}
+ç > s
+d > d
+d > d͡ʒ / _i
+dj > d͡ʒ
+e > ɛ
+é > ˈɛ
+ê > e
+f > f
+g > ɡ
+ǥ > ɡ
+gb > ɡ͡b
+h > 0
+i > i
+i > j / _[aeouáéêóôú]
+í > ˈi
+ĩ > ĩ
+j > ʒ
+k > k
+l > l
+lh > ʎ
+m > m
+n > n
+nh > ɲ
+o > ɔ
+ó > ˈɔ
+ô > o
+õ > õ
+p > p
+q > k
+r > ɾ
+rr > r
+s > s
+s > ʃ / _i
+ss > s
+ss > ʃ / _i
+t > t
+t > t͡ʃ / _i
+tx > t͡ʃ
+u > u
+u > w / _[aeiáéêíoóô]
+ú > ˈu
+ũ > ũ
+v > v
+w > w
+x > ʃ
+y > j
+z > z
+z > ʒ / _i
+' > 0
+
+[post]
+n > ŋ / #_[kɡ]
+{O}[mn] > {N} / _{C} | _#
+
+[stress]
+none
+
+[words]
+ua ũa
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ɛ
+f = ˈɛfi
+g = ʒe
+h = ɐɡˈa
+i = i
+j = ʒˈɔta
+k = kˈapa
+l = ˈɛli
+m = ˈɛmi
+n = ˈɛni
+o = ɔ
+p = pe
+q = ke
+r = ˈɛri
+s = ˈɛsi
+t = te
+u = u
+v = ve
+w = dˈabliu
+x = ʃiʃ
+y = ˈipsilɔn
+z = ze
+
+[symbols]
+& = ku

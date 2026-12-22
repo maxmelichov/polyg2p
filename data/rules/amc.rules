@@ -1,0 +1,116 @@
+// Amahuaca (Peru, Brazil) in the SIL spelling of the dictionary, the Bible and the UN text: h is the glottal stop, j is h, u is ɨ, z is s, v is w.
+// Sources: native-languages.org, "Amahuaca Pronunciation and Spelling Guide" (letter by letter); Wikipedia "Amahuaca language" (sounds);
+// R. Zariquiey, P. Valenzuela and C. Angulo, "Tono léxico y estructura métrica de la palabra amahuaca" (Lexis 48, 2024: sounds, nasal vowels, tone);
+// C. Karadamou in E. Chan, "Numeral Systems of the World's Languages".
+// x is ç, between ç and [x] (Zariquiey et al.); the guide has ʂ. v is w, for some β. o is between o and u. Doubled vowels are long.
+// n after a vowel and not before one makes the vowel nasal; the n itself is heard inside the word and lost at its end (a simplification: it is lost in
+// even syllables).
+// Tone: one high tone, not predictable and not written in most texts; a written acute is ˥, no mark means that nothing is known. There is no stress.
+// No [num]: only 1 to 5 are agreed on, larger numbers are Spanish.
+name = Amahuaca
+alias = amawaka
+script = Latn
+thousands = ,
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+O = a i ɨ o e aː iː ɨː oː
+N = ã ĩ ɨ̃ õ ẽ ãː ĩː ɨ̃ː õː
+V = {O} {N}
+C = p t k ʔ m n ɾ t͡s t͡ʃ s ʃ ç h w j b d f ɡ l ɲ r
+
+[pre]
+[ꞌʔ] > ʼ
+
+[map]
+a > a
+i > i
+o > o
+u > ɨ
+aa > aː
+ii > iː
+oo > oː
+uu > ɨː
+á > a˥
+í > i˥
+ó > o˥
+ú > ɨ˥
+áa > a˥aː
+íi > i˥iː
+óo > o˥oː
+úu > ɨ˥ɨː
+c > k
+ch > t͡ʃ
+h > ʔ
+ʼ > ʔ
+j > h
+k > k
+m > m
+n > n
+p > p
+qu > k / _[eiéí]
+q > k
+r > ɾ
+s > s
+sh > ʃ
+t > t
+tz > t͡s
+ts > t͡s
+v > w
+w > w
+x > ç
+y > j
+z > s
+- > 0
+// loans
+b > b
+d > d
+e > e
+é > e˥
+f > f
+g > ɡ
+l > l
+ñ > ɲ
+rr > r
+
+[post]
+a˥aː > aː˥
+i˥iː > iː˥
+o˥oː > oː˥
+ɨ˥ɨː > ɨː˥
+{O}n > {N} / _#
+{O}n > {N}n / _{C}
+{O}˥n > {N}˥ / _#
+{O}˥n > {N}˥n / _{C}
+
+[stress]
+none
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = e
+f = ˈefe
+g = xe
+h = ˈat͡ʃe
+i = i
+j = xˈota
+k = ka
+l = ˈele
+m = ˈeme
+n = ˈene
+o = o
+p = pe
+q = ku
+r = ˈere
+s = ˈese
+t = te
+u = u
+v = be
+w = dˈoble u
+x = ˈekis
+y = je
+z = sˈeta

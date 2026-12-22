@@ -19,9 +19,11 @@ import xml.etree.ElementTree as ET
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEAD = """ae akk ang arc cel-pro bnt-pro cmg cop dlm dum egy emy enm ett fro gem-pro gez gmh gml gmq-pro gmy goh got grc grc-byz
 grc-koine grc-koine4 hit ine-pro itc-ola kaw la-eccl map-pro nci non non-runr ofs ojp okm orv osc osp osx pal peo pgd pox poz-pro
-sem-pro sla-pro sog sux syc tpw trk-pro txb uby urj-fin-pro urj-pro xbc xcl xlc xld xlu xtg xto xum zlw-opl""".split()
+sem-pro sga mga sla-pro wlm sog sux syc tpw trk-pro txb uby urj-fin-pro urj-pro xbc xcl xlc xld xlu xtg xto xum zlw-opl""".split()
 # constructed languages: the locale whose writing their grammars and texts follow
-INVENTED = {"io": "eo", "nov": "eo", "vo": "eo", "lfn": "eo", "jbo": "en", "tlh": "en", "qya": "en", "sjn": "en", "art-x-navi": "en"}
+INVENTED = {"io": "eo", "nov": "eo", "vo": "eo", "lfn": "eo", "jbo": "en", "tlh": "en", "qya": "en", "sjn": "en", "art-x-navi": "en", "avk": "fr", "isv": "pl"}
+# languages for which likelySubtags.xml has no country
+REGION = {"bxk": "KE", "hea": "CN", "emk": "GN", "jii": "SO", "nmy": "CN", "sjs": "MA", "zyb": "CN"}
 # the language most text of a country is written in, for the countries the rule files need
 COUNTRY = {
     "RU": "ru", "UA": "uk", "GE": "ka", "AZ": "az", "MD": "ro_MD", "RO": "ro", "RS": "sr", "PL": "pl", "LV": "lv", "LT": "lt", "HR": "hr",
@@ -31,6 +33,12 @@ COUNTRY = {
     "PH": "en_PH", "ID": "id", "MY": "ms", "TL": "pt_TL", "MM": "my", "CN": "zh", "TW": "zh_Hant", "IN": "en_IN", "NP": "ne", "BD": "bn", "BT": "en_BT",
     "MV": "en_MV", "IR": "fa", "IQ": "ar_IQ", "IL": "he", "ET": "am", "ER": "ti", "UG": "en_UG", "MW": "en_MW", "NG": "en_NG", "SL": "en_SL",
     "BJ": "fr_BJ", "BF": "fr_BF", "ML": "fr_ML", "MG": "fr_MG", "MU": "en_MU", "FJ": "en_FJ", "KI": "en_KI", "NU": "en_NU", "FM": "en_FM",
+    "GH": "en_GH", "ZM": "en_ZM", "ZW": "en_ZW", "KE": "en_KE", "TZ": "en_TZ", "SS": "en_SS", "LR": "en_LR", "NA": "en_NA", "ZA": "en_ZA", "SD": "ar_SD",
+    "SO": "so", "DZ": "fr_DZ", "MA": "fr_MA", "SN": "fr_SN", "GN": "fr_GN", "CI": "fr_CI", "TG": "fr_TG", "NE": "fr_NE", "CM": "fr_CM", "CD": "fr_CD",
+    "KM": "fr_KM", "YT": "fr_YT", "SC": "fr_SC", "GQ": "es_GQ", "AO": "pt_AO", "MZ": "pt_MZ", "ST": "pt_ST", "GW": "pt_GW", "PT": "pt_PT", "IM": "en_IM",
+    "JE": "en_JE", "AT": "de_AT", "CH": "de_CH", "XK": "sq_XK", "GR": "el", "EE": "et", "KG": "ky", "KR": "ko", "PK": "en_PK", "TH": "th", "VN": "vi",
+    "BN": "ms_BN", "AU": "en_AU", "PG": "en_PG", "SB": "en_SB", "VU": "en_VU", "MH": "en_MH", "LC": "en_LC", "JM": "en_JM", "GF": "fr_GF", "SR": "nl_SR",
+    "PY": "es_PY", "AR": "es_AR",
     "PW": "en_PW", "CK": "en_CK", "TK": "en_TK", "TV": "en_TV", "WS": "en_WS", "TO": "en_TO", "PF": "fr_PF",
 }
 SPACE = {"\xa0": "space", " ": "space", "'": "apostrophe", "’": "apostrophe", ".": "point", ",": "comma"}
@@ -71,7 +79,7 @@ def main():
         base = h.get("include", code) if "-" in code else code
         names = [code.replace("-", "_").split("_")[0] if "-" in code and code not in have else code, base, *h.get("alias", "").split()]
         own = next((n for n in names if n in have and (stated(n, "decimal") or n in checked)), None)
-        region = next((likely[n].split("_")[-1] for n in names if n in likely), "")
+        region = REGION.get(code) or next((likely[n].split("_")[-1] for n in names if n in likely), "")
         if code in DEAD:
             comma[code], why = True, "no longer spoken"
         elif own:

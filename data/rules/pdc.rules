@@ -1,0 +1,196 @@
+// Pennsylvania German (Pennsylvania Dutch) in the German-based spelling of Buffington and Barba and its later forms. The
+// English-based spelling (Unsah Faddah, vi, tayklich) is another system and is not read.
+// Sources: the tables of vowels and consonants of ancest4.com/Tim ("Pennsylvania Dutch Dialect: Pronunciation", after
+// Buffington-Barba), Wikipedia "Pennsylvania Dutch language" (sounds against Standard German: b w, final n, st as ʃt, American r);
+// stress of the prefixes: Wikipedia "Standard German phonology". Numbers: M. Louden in E. Chan, Numeral
+// systems of the world, with the spelling of Wiktionary entries.
+// A vowel is long when it is doubled, has an h after it or stands before a single consonant inside the word; before a final
+// consonant it is short. final b d g are p t k; g between vowels is j; r is silent before a consonant and ɐ in the ending -er.
+// What the spelling does not show: a long vowel before one final consonant (Buffington-Barba rely on Standard German).
+name = Pennsylvania German
+alias = pennsylvania-dutch
+script = Latn
+thousands = ,
+gold = pdc_latn_broad
+
+[classes]
+V = a e i o u ə
+C = b c d f g h j k l m n p q r s t v w x y z χ ʃ
+K = p b t d k ɡ f v s ʃ ç x h m n ŋ l ɹ j pʰ tʰ kʰ t͡s t͡ʃ ɐ̯
+KO = {C} bl br dr fl fr gl gr kl kn kr pl pr tr ʃl ʃm ʃn ʃb ʃp ʃt ʃd ʃr ʃw zw gn schd
+FV = a aː æː ɛ eː ɪ iː ɔ ɔː oː ʊ uː æ ʌ
+
+[pre]
+[’'] > 0
+sch > ʃ
+tsch > tʃ
+ch > χ
+ck > kk
+tz > zz
+ß > ss
+ph > f
+dt > tt
+ä > ae
+ö > e
+ü > i
+be > bə / #_{KO}{V}
+ge > gə / #_{KO}{V}
+// the same after a separable first part: aagebasst, uffgewwe
+be > bə / #(aa|uff|aus|zu|noh)_{KO}{V}
+ge > gə / #(aa|uff|aus|zu|noh)_{KO}{V}
+er > ər / #[fv]_{C}?{C}?{V} | #z_{KO}{V}
+e > ə / {V}{C}+_# | {V}{C}+_(n|l|s|t|m|r|ns|rs|ls|rt|lt|rn|lə|rə|nə|st|re|le|ne|m|rer|ner|ler|res|les|nes|rem|lem|nem|ʃder|ʃde|ʃdəm|ʃdes|ʃdem)# | {V}{C}+_[lrn]{V} | {V}{C}*_ʃd | {V}{C}+_z(eh|ich) | {V}[gdtw]_r{C}
+e > ə / [aeiou][iu]_[nrstm]*# | {V}h_[nrstm]*#
+
+[map]
+a > a
+a > aː / _{C}{V}
+aa > ɔː
+aah > ɔː
+ah > ɔː
+ae > æ
+ae > æː / _{C}{V} | _r{V} | _r# | _[gd]
+ae > ɛ / _r{C}
+aeh > æː
+au > a ʊ̯
+e > ɛ
+e > eː / _{C}{V}
+ee > eː
+eh > eː
+eeh > eː
+ei > a ɪ̯
+eu > ɔ ɪ̯
+i > ɪ
+i > iː / _r#
+ie > iː
+ih > iː
+ieh > iː
+o > ɔ
+o > oː / _{C}{V}
+oo > oː
+oh > oː
+ooh > oː
+oi > ɔ ɪ̯
+u > ʊ
+u > uː / _{C}{V}
+uu > uː
+uh > uː
+ə > ə
+i > i / {V}{C}+_# | {V}{C}+_s#
+u > u / {V}{C}+_# | {V}{C}+_s# | y_
+// consonants
+b > b
+b > p / _#
+bb > b
+c > k
+χ > x
+χ > ç / [ei]_ | {C}_
+χs > k s
+d > d
+d > t / _#
+dd > d
+f > f
+ff > f
+g > ɡ
+g > k / _#
+g > j / {V}_{V} | r_{V}
+gg > j
+gə > ɡ ə / #(aa|uff|aus|zu|noh)_
+gh > k / #_{V}
+bh > p / #_{V}
+h > h
+h > 0 / {V}_
+j > t͡ʃ
+j > j / {C}_
+k > k
+k > kʰ / #_{V}
+kk > k
+l > l
+ll > l
+m > m
+mm > m
+n > n
+n > ŋ / _k
+nn > n
+ng > ŋ
+p > p
+p > pʰ / #_{V}
+pp > p
+q > k
+qu > k w
+r > ɹ
+rr > ɹ
+r > ɐ̯ / {V}_#
+r > 0 / a_{C}
+r > ɐ̯ / [ei]_{C}
+ər > ɐ / _# | _{C}
+ər > ə ɹ / _ə
+s > s
+ss > s
+ʃ > ʃ
+t > t
+t > tʰ / #_{V}
+tt > t
+tʃ > t͡ʃ
+dʃ > t͡ʃ
+v > f
+w > v
+ww > v
+x > k s
+y > j
+z > t͡s
+zz > t͡s
+
+[stress]
+first {FV}
+
+[clitics]
+de der die dem des en un in im em is vun fer mit mer se es ihr ich
+
+[words]
+// no source at hand for the sound of the word: spelled so on the Wikipedia in this dialect, stress and long o as in Standard German
+million mɪljˈoːn
+millione mɪljˈoːnə
+
+[num]
+%m
+1: eens
+2: zwee
+3: drei
+4: vier
+5: fimf
+6: sex
+7: siwwe
+8: acht
+9: nein
+10: zehe
+11: elf
+12: zwelf
+13: dreizeh
+14: varzeh
+15: fuffzeh
+16: sechzeh
+17: siwwəzeh
+18: achtzeh
+19: neinzeh
+20: [>%u> un ]zwansich
+30: [>%u> un ]dreissich
+40: [>%u> un ]varzich
+50: [>%u> un ]fuffzich
+60: [>%u> un ]sechzich
+70: [>%u> un ]siwwəzich
+80: [>%u> un ]achtzich
+90: [>%u> un ]neinzich
+100: hunnert[ >>]
+200: << hunnert[ >>]
+// written by its sound, daːsənt in Louden's list
+1000: dasənt[ >>]
+2000: << dasənt[ >>]
+1000000: een million[ >>]
+2000000: << millione[ >>]
+%u
+1: een
+2: =%m=
+
+[symbols]
+& = un

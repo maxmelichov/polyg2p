@@ -1,0 +1,214 @@
+// Min Nan Chinese (Taiwanese Hokkien, Taigi) in the Latin orthography Pe̍h-ōe-jī (POJ); the spellings of Tâi-lô (ts, tsh, oo, nn, ua, ue, ik,
+// ing) are read as well. Chinese characters are not read by this file.
+// Sources: Wikipedia "Pe̍h-ōe-jī" (letters, IPA, tone marks), "Taiwanese Hokkien" (Taipei tone values, tone sandhi, sandhi before -á, the
+// neutral tone after --), "Hokkien numerals" (number words, IPA of eng); Wiktionary, transcriptions of Hokkien entries (ian iat with ɛ).
+// Syllables of a word are joined by hyphens: every syllable but the last takes its sandhi tone. Sandhi between separate words depends on the
+// phrase and is not modelled.
+// Numbers: colloquial words, with it and jī after ten; a number is read as one word, so its sandhi is that of a word.
+// o is the northern Taiwan [o]; the south says ɤ.
+name = Min Nan
+alias = nan-latn poj min-nan minnan hokkien taigi zh-min-nan
+script = Latn
+thousands = ,
+status = unmeasured
+decimal = tiám
+
+[classes]
+V0 = a e i o u m n
+VA = á é í ó ú ḿ ń
+VG = à è ì ò ù m̀ ǹ
+VC = â ê î ô û m̂ n̂
+VK = ǎ ě ǐ ǒ ǔ m̌ ň
+VM = ā ē ī ō ū m̄ n̄
+VL = a̍ e̍ i̍ o̍ u̍ m̍ n̍
+VB = ă ĕ ĭ ŏ ŭ m̆ n̆
+VD = a̋ e̋ i̋ ő ű m̋ n̋
+D = 1 2 3 4 5 7 8 9
+L = a e i o u ɔ b c g h j k l m n p s t ⁿ
+V = a e i o u ɔ
+A = a e o ɔ
+N = ã ẽ õ ɔ̃
+K = b g h j k l m n p s t
+T = 1 2 3 4 5 7 8 9 A B C D E F H
+
+[text]
+// two hyphens: what follows has the neutral tone (q is no letter of the orthography)
+\-\- > -q / {letter}_{letter}
+
+[pre]
+// tone marks become numbers
+{VA} > {V0}2
+{VG} > {V0}3
+{VC} > {V0}5
+{VK} > {V0}2
+{VM} > {V0}7
+{VL} > {V0}8
+{VB} > {V0}9
+{VD} > {V0}9
+ᴺ > ⁿ
+{D}͘ > ͘{D}
+o͘ > ɔ
+o{D}o > ɔ{D}
+oo > ɔ
+// Tâi-lô letters
+tsh > chh
+ts > ch
+n{D}n > ⁿ{D} / {V}_
+nn > ⁿ / {V}_(h|{D}|-|#)
+nn > ⁿ / {V}{D}_(h|-|#)
+// the number is copied to the end of its syllable
+0 > 2 / 2{L}+_(-|#)
+0 > 3 / 3{L}+_(-|#)
+0 > 5 / 5{L}+_(-|#)
+0 > 7 / 7{L}+_(-|#)
+0 > 8 / 8{L}+_(-|#)
+0 > 9 / 9{L}+_(-|#)
+{D} > 0 / _{L}
+// syllables without a mark: tone 4 after a stop, else tone 1
+0 > 4 / [ptkh]_(-|#)
+0 > 4 / hⁿ_(-|#)
+0 > 1 / {L}_(-|#)
+// neutral tone: low, or low and stopped
+[48] > E / q{*}*_
+{D} > D / q{*}*_
+// before the suffix -á
+[57] > H / _-a2#
+1 > H / _-a2#
+[23] > A / _-a2#
+8 > H / h_-a2# | hⁿ_-a2#
+4 > A / h_-a2# | hⁿ_-a2#
+8 > E / _-a2#
+4 > F / _-a2#
+// every other syllable but the last of the word
+[57] > C / _-{L}
+3 > B / _-{L}
+2 > A / _-{L}
+1 > H / _-{L}
+8 > C / h_-{L} | hⁿ_-{L}
+4 > B / h_-{L} | hⁿ_-{L}
+8 > E / _-{L}
+4 > F / _-{L}
+// nasal vowels: written with ⁿ, or after m n ng at the beginning of the syllable; the open vowel of a diphthong takes the mark
+0 > ⁿ / (#|-|q)(m|n|ng){V}+_(h|{T})
+{A} > {N} / _[iu]?h?ⁿ
+i > ĩ / {V}_h?ⁿ | (#|-|{K})_h?ⁿ
+u > ũ / {V}_h?ⁿ | (#|-|{K})_h?ⁿ
+
+[map]
+- > 0
+q > 0
+// tones
+1 > ˥
+2 > ˥˩
+3 > ˨˩
+4 > ˧˨
+5 > ˨˦
+7 > ˧
+8 > ˦
+9 > ˧˥
+A > ˥
+B > ˥˩
+C > ˨˩
+D > ˨˩
+E > ˧˨
+F > ˦
+H > ˧
+// initials
+p > p
+ph > pʰ
+b > b
+m > m
+t > t
+th > tʰ
+n > n
+l > l
+k > k
+kh > kʰ
+g > ɡ
+ng > ŋ
+h > h
+ch > t͡s
+ch > t͡ɕ / _i
+chh > t͡sʰ
+chh > t͡ɕʰ / _i
+j > d͡z
+j > d͡ʑ / _i
+s > s
+s > ɕ / _i
+// finals
+p > p̚ / _{T}
+t > t̚ / _{T}
+k > k̚ / _{T}
+h > ʔ / _{T} | _ⁿ
+ⁿ > 0
+a > a
+e > e
+i > i
+o > o
+ɔ > ɔ
+u > u
+oa > ua
+oe > ue
+oai > uai
+ian > iɛn
+iat > iɛt̚ / _{T}
+ek > iɪk̚ / _{T}
+eng > iɪŋ / _{T}
+ik > iɪk̚ / _{T}
+ing > iɪŋ / _{T}
+// syllabic m and ng
+m > m̩ / (#|-|h)_{T} | (#|-|h)_h
+ng > ŋ̍ / (#|-|p|h|t|k|s|m|n)_({T}|h)
+ã > ã
+ẽ > ẽ
+ĩ > ĩ
+õ > ɔ̃
+ɔ̃ > ɔ̃
+ũ > ũ
+oã > uã
+oãi > uãi
+oẽ > uẽ
+o > ɔ / _(k{T}|ng{T}|m{T}|p{T})
+
+[stress]
+none
+
+[num]
+%cardinal
+0: khòng;
+1: chi̍t;
+2: nn̄g;
+3: saⁿ;
+4: sì;
+5: gō͘;
+6: la̍k;
+7: chhit;
+8: peh;
+9: káu;
+10: cha̍p[->%%unit>];
+20: jī-cha̍p[->%%unit>];
+30: <<-cha̍p[->%%unit>];
+100: <<-pah[->%%rest>];
+1000: <<-chheng[->%%restth>];
+10000: <<-bān[->%%restth>];
+100000000: << >>;
+%%unit
+1: it;
+2: jī;
+3: =%cardinal=;
+%%rest
+1: khòng-=%%unit=;
+3: khòng-=%cardinal=;
+10: it-cha̍p[->%%unit>];
+20: jī-cha̍p[->%%unit>];
+21: =%cardinal=;
+%%restth
+1: khòng-=%%rest1=;
+100: =%cardinal=;
+%%rest1
+1: =%%unit=;
+10: =%%rest=;
+
+[symbols]
+& = kap
+% = phă-siàn-tò͘

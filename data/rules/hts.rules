@@ -1,0 +1,178 @@
+// Hadza (Hazane, Tanzania) in the practical spelling of K. Miller and M. Anyawire.
+// Source: Wikipedia "Hadza language" (table of sounds and letters, the section on the spelling, numerals).
+// Clicks: c dental ǀ, q alveolar ǃ, x lateral ǁ; ch qh xh aspirated, nc nq nx nasal, cc qq xx nasal with glottal closure. bb zz jj gg ggw dl are
+// ejectives, tl tlh dl palatal laterals (written with ʎ̥), tc tch as in Sandawe, sl ɬ, r and l between vowels one flap ɾ. In mb nd ng nz nj the stop
+// has no voice, in mp nt nk nts ntc it is aspirated. Two vowels in a row stand for a glottal stop between them; y next to i or e and w next to u or o
+// only part two vowels; a first vowel begins with ʔ. â ê î ô û are long. No lexical tone or stress is known: an accent is read where written.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Hadza" (B. Sands), 1 to 14, with Swahili words from 6 on;
+// other numbers cannot be said without Swahili (Wikipedia): the Swahili words are given, in the Hadza spelling.
+name = Hadza
+alias = hazane hadzane hatsa
+script = Latn
+gold = hts_latn_broad
+apostrophe = ʼ
+decimal = nukta
+thousands = ,
+
+[classes]
+V = a e i o u â ê î ô û á é í ó ú
+P = a e i o u aː eː iː oː uː ã ẽ ĩ õ ũ
+
+[pre]
+ā > â
+ē > ê
+ī > î
+ō > ô
+ū > û
+// transitions between vowels
+y > ‿ / {V}_[ieîêíé] | [ieîêíé]_{V}
+w > ‿ / {V}_[uoûôúó] | [uoûôúó]_{V}
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+â > aː
+ê > eː
+î > iː
+ô > oː
+û > uː
+// a nasal vowel where no consonant follows
+an > ã / _# | _h
+en > ẽ / _# | _h
+in > ĩ / _# | _h
+on > õ / _# | _h
+un > ũ / _# | _h
+// clicks
+c > k͡ǀ
+ch > k͡ǀʰ
+nc > ŋ͡ǀ
+cc > ŋ͡ǀˀ
+q > k͡ǃ
+qh > k͡ǃʰ
+nq > ŋ͡ǃ
+qq > ŋ͡ǃˀ
+x > k͡ǁ
+xh > k͡ǁʰ
+nx > ŋ͡ǁ
+xx > ŋ͡ǁˀ
+mcw > ŋ͡ʘˀ
+ngc > ŋ k͡ǀ
+nch > ŋ k͡ǀʰ
+ngq > ŋ k͡ǃ
+nqh > ŋ k͡ǃʰ
+ngx > ŋ k͡ǁ
+nxh > ŋ k͡ǁʰ
+b > b
+bb > pʼ
+d > d
+f > fʷ
+g > ɡ
+gw > ɡʷ
+gg > k͡xʼ
+ggw > k͡xʷʼ
+h > ɦ
+hh > x
+j > d͡ʒ
+jj > t͡ʃʼ
+k > k
+kh > kʰ
+kw > kʷ
+khw > kʷʰ
+l > l
+l > ɾ / {V}_{V}
+r > ɾ
+m > m
+mb > m p
+mp > m pʰ
+n > n
+nd > n t
+nt > n tʰ
+ng > ŋ k
+ngw > ŋ kʷ
+nk > ŋ kʰ
+ngʼ > ŋ
+ngʼw > ŋʷ
+nts > n t͡sʰ
+ns > n t͡sʰ
+nz > n t͡s
+nj > n t͡ʃ
+ntc > n t͡ʃʰ
+ny > ɲ
+p > p
+ph > pʰ
+s > s
+sh > ʃ
+sl > ɬ
+t > t
+th > tʰ
+tc > t͡ʃ
+tch > t͡ʃʰ
+tl > c͡ʎ̥
+tlh > c͡ʎ̥ʰ
+dl > c͡ʎ̥ʼ
+ts > t͡s
+tsh > t͡sʰ
+w > w
+y > j
+z > d͡z
+zz > t͡sʼ
+‿ > ‿
+ʼ > ʔ
+- > 0
+// names and Swahili words
+v > v
+
+[post]
+0 > ʔ / #_{P} | {P}_{P}
+‿ > 0
+
+[stress]
+none
+
+[num]
+%main
+0: sifuri
+1: itchâme
+2: piye
+3: samaka
+4: bone
+5: botâno
+6: sita
+7: saba
+8: nani
+9: thisa
+10: ikhumi
+11: ikhumi a >>
+20: =%sw=
+%sw
+0: sifuri
+1: moja
+2: mbili
+3: tatu
+4: nne
+5: tano
+6: sita
+7: saba
+8: nane
+9: tisa
+10: kumi[ na >>]
+20: ishirini[ na >>]
+30: thelathini[ na >>]
+40: arobayini[ na >>]
+50: hamsini[ na >>]
+60: sitini[ na >>]
+70: sabini[ na >>]
+80: themanini[ na >>]
+90: tisini[ na >>]
+100: miya moja[ na >>]
+200: miya <<[ na >>]
+1000: elfu <<[ na >>]
+1000000: milioni <<[ na >>]

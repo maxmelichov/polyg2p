@@ -1,0 +1,133 @@
+// Bena (Ekibena, Tanzania), the orthography used by M. Morrison.
+// Sources: M. Morrison in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Bena": numerals in spelling and in IPA, with notes on dz
+// (t͡s, usually voiceless), ky (between t͡ʃ and cç), ndz (nz); Wikipedia "Bena language" (consonants, vowels; after Morrison 2011);
+// alphabet of the Unicode CLDR.
+// A vowel is long before a nasal + consonant inside the word in those IPA forms (mutanda mútaːⁿda, mugondza múɡoːⁿza). p t k are mostly
+// aspirated; that is not written. Tone is not in the spelling; no word stress is written.
+// Zero and million are the Swahili words, as other high numbers in the region; the source does not give them.
+name = Bena
+alias = ekibena kibena hibena bez-tz
+script = Latn
+status = unmeasured
+thousands = ,
+
+[classes]
+V = a e i o u
+L = á é í ó ú
+C = b c d f g h j k l m n ɲ ŋ p r s t v w y z
+
+[pre]
+[’ʼ‘`] > '
+ng' > ŋ
+' > 0
+ny > ɲ
+(aa) > á
+(ee) > é
+(ii) > í
+(oo) > ó
+(uu) > ú
+{V} > {L} / {C}_[mn]~[mnwy]{C}
+
+[map]
+a > a
+e > ɛ
+i > i
+o > o
+u > u
+á > aː
+é > eː
+í > iː
+ó > oː
+ú > uː
+b > b
+c > t͡ʃ
+ch > t͡ʃ
+d > d
+dz > t͡s
+dz > z / n_
+f > f
+g > ɡ
+h > h
+j > ɟ
+k > k
+ky > t͡ʃ
+l > l
+m > m
+n > n
+n > ŋ / _[kgq]
+ɲ > ɲ
+ŋ > ŋ
+p > p
+q > k
+r > r
+s > s
+sh > ʃ
+t > t
+ts > t͡s
+v > v
+w > w
+x > ks
+y > j
+z > z
+
+[stress]
+none
+
+[num]
+%spellout
+0: sifuri
+1: yimwi
+2: dzivili
+3: dzidatu
+4: dzitaayi
+5: dzihaanu
+6: mutanda
+7: mufung'ati
+8: munaana
+9: mugondza
+10: nyikyumi[ na >>]
+20: makyumi <%ma<[ na >>]
+100: ligana limwi[ na >>]
+200: magana <%ma<[ na >>]
+1000: mbilima[ na >>]
+2000: mbilima <<[ na >>]
+1000000: milioni[ na >>]
+2000000: milioni <<[ na >>]
+%ma
+2: gavili
+3: gadatu
+4: gataayi
+5: gahaanu
+6: =%spellout=
+
+[symbols]
+& = na
++ = na
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

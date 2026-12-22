@@ -1,0 +1,101 @@
+// Temne (Kʌthemnɛ, Sierra Leone), the standard spelling (ʌ or ȧ, ə ɛ ɔ ŋ, th gb kp sh ch).
+// Sources: Wikipedia "Temne language" (sounds, alphabet); Kanu and Tucker 2010, "Temne", Journal of the IPA 40 (the letters have their
+// IPA values except y = [j] and th = the dental stop; the tones are not written). Numbers: Chan's "Numeral Systems of the World's Languages",
+// "Themne", first list (Kərata dialect, up to 100,000), in the spelling of the texts.
+// th = [t̪], t is the alveolar stop, gb = [ɡ͡b]. The tones are not guessed.
+// Numbers: parts are set side by side, as in the listed ones; no words for zero and a million were found.
+name = Temne
+alias = themne timne
+script = Latn
+thousands = ,
+status = unmeasured
+
+[pre]
+ȧ > ʌ
+ε > ɛ
+ǝ > ə
+‐ > -
+
+[map]
+a > a
+ʌ > ʌ
+e > e
+ɛ > ɛ
+ə > ə
+i > i
+o > o
+ɔ > ɔ
+u > u
+b > b
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+gb > ɡ͡b
+h > h
+k > k
+kp > k͡p
+l > l
+m > m
+n > n
+n > ŋ / _[kg]
+ŋ > ŋ
+p > p
+r > r
+s > s
+sh > ʃ
+t > t
+th > t̪
+w > w
+y > j
+- > 0
+
+[stress]
+none
+
+[num]
+%main
+1: pin
+2: pərəŋ
+3: pəsas
+4: panlɛ
+5: tamath
+6: dukin
+7: dɛrəŋ
+8: dɛsas
+9: dɛŋanlɛ
+10: tɔfɔt[ >%teen>]
+20/20: kəgba[ >%score>]
+40/20: təgba <%tens<[ >%score>]
+100: kɛmɛ kin[ >>]
+200: tɛmɛ <%tens<[ >>]
+1000: ʌwul ŋin[ >>]
+2000: ɛwul <%thou<[ >>]
+%teen
+1: pin
+2: pərəŋ
+3: pəsas
+4: panlɛ
+5: tamath
+6: tamthrukin
+7: tamthədɛrəŋ
+8: tamthərɛsas
+9: tamthərɛŋanlɛ
+%score
+1: win
+2: marəŋ
+3: məsas
+4: manlɛ
+5: =%teen=
+10: tɔfɔt[ >%teen>]
+%tens
+2: tərəŋ
+3: təsas
+4: tanlɛ
+5: =%teen=
+%thou
+2: yɛrəŋ
+3: ɛsas
+4: yanlɛ
+5: =%teen=
+10: =%main=

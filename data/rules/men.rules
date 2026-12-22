@@ -1,0 +1,124 @@
+// Mende (Sierra Leone), the Latin alphabet of the Ministry of Education (1980).
+// Sources: Wikipedia "Mende language" (alphabet, sounds, sample text); French Wikipedia "Mendé (langue)" (alphabet with mb nd ng nj); PHOIBLE inventory
+// 784; numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Mende", spelled as in the Universal Declaration (nu gbɔyɔngɔ,
+// puu mahu).
+// mb nd nj ng are nasal + voiced stop. The language also has a plain [ŋ]; the alphabet has no letter for it (some writers use ŋ), so a word with [ŋ] spelled
+// ng gets [ŋɡ] here. Doubled vowels are long. The tones are not in the spelling and not guessed.
+// Numbers: forty is made like the attested sixty and eighty (nu sawa gbɔyɔngɔ 60); mahu after hundreds and thousands is not attested. No word for zero was found. Letter
+// names are the English ones, as in kri.rules.
+name = Mende
+alias = mende-sl mɛnde
+script = Latn
+status = unmeasured
+thousands = ,
+
+[pre]
+ε > ɛ
+[áàâǎ] > a
+[éèê] > e
+[íìî] > i
+[óòô] > o
+[úùû] > u
+
+[map]
+a > a
+e > e
+ɛ > ɛ
+i > i
+o > o
+ɔ > ɔ
+u > u
+aa > aː
+ee > eː
+ɛɛ > ɛː
+ii > iː
+oo > oː
+ɔɔ > ɔː
+uu > uː
+b > b
+c > t͡ʃ
+d > d
+f > f
+g > ɡ
+gb > ɡ͡b
+h > h
+j > d͡ʒ
+k > k
+kp > k͡p
+l > l
+m > m
+n > n
+n > ŋ / _[gk]
+n > ɲ / _j
+n > m / _b
+ny > ɲ
+ŋ > ŋ
+p > p
+r > r
+s > s
+sh > ʃ
+t > t
+v > v
+w > w
+x > ks
+y > j
+z > z
+- > 0
+‐ > 0
+' > 0
+
+[stress]
+none
+
+[words]
+// pronouns and particles of one letter, also as capitals at the start of a sentence
+a a
+i i
+e e
+
+[num]
+%card
+1: yila
+2: fele
+3: sawa
+4: naani
+5: lɔɔlu
+6: wɔita
+7: wɔfila
+8: wayakpa
+9: taalu
+10: puu[ mahu >>]
+20/20: nu gbɔyɔngɔ[ mahu >>]
+40/20: nu fele gbɔyɔngɔ[ mahu >>]
+60/20: nu sawa gbɔyɔngɔ[ mahu >>]
+80/20: nu naani gbɔyɔngɔ[ mahu >>]
+100: hɔndɔ <<[ mahu >>]
+1000: tausiŋ <<[ mahu >>]
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

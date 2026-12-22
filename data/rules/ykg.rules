@@ -1,0 +1,137 @@
+// Northern (Tundra) Yukaghir, Cyrillic spelling of G. N. Kurilov: ҕ [ʁ], ҥ [ŋ], ԝ [w], х [q], ч [c], дь льль нь palatal, long vowels
+// doubled, иэ уө уо the diphthongs. Unlike in Kolyma Yukaghir (yux) the short vowels of later syllables are spelled as they sound.
+// В is [w], but [v] in Russian words (told by their letters е ё ж з ф ц ш щ ъ ы ю я). St Petersburg books: ӷ ӈ for ҕ ҥ.
+// Stress: the last heavy syllable (long vowel, diphthong or closed), else the last one; it does not tell words apart, and C. Odé doubts it is lexical.
+// Sources: Russian Wikipedia "Северноюкагирский язык" (phonemes with letters, stress after Nikolaeva and Helimski 1997), "Юкагирская
+// письменность"; Chan, Numeral Systems, "Northern Yukaghir" (number words, spelled here with the letters above; кингуниль as in the text of the UDHR).
+name = Tundra Yukaghir
+alias = ykg-tundra wadul
+script = Cyrl
+status = unmeasured
+decimal = запятая
+minus = минус
+
+[classes]
+v = а и о ө у э ы е ё ю я
+c = б в ԝ г ҕ д ж з й к л м н ҥ п р с т ф х ц ч ш щ ь
+r = е ё ж з ф ц ш щ ъ ы ю я
+L = aː eː iː oː øː uː ɨː ie̯ uø̯ uo̯
+C = p b t d c ɟ k ɡ q ʁ m n ɲ ŋ w v f s z ʃ ʒ l ʎ r j t͡s ʡ
+
+[pre]
+ӈ > ҥ
+ң > ҥ
+ӷ > ҕ
+ғ > ҕ
+w > ԝ
+қ > х
+
+[map]
+а > a
+аа > aː
+б > b
+в > w
+в > v / {r}{*}*_ | _{*}*{r}
+ԝ > w
+г > ɡ
+ҕ > ʁ
+д > d
+дь > ɟ
+дьдь > ɟ ɟ
+е > e
+е > j e / #_ | {v}_ | [ъь]_
+ё > o
+ё > j o / #_ | {v}_ | [ъь]_
+ж > ʒ
+з > z
+и > i
+ии > iː
+иэ > ie̯
+й > j
+к > k
+л > l
+ль > ʎ
+лль > ʎ ʎ
+льль > ʎ ʎ
+м > m
+н > n
+нь > ɲ
+ннь > ɲ ɲ
+ҥ > ŋ
+о > o
+оо > oː
+ө > ø
+өө > øː
+п > p
+р > r
+с > s
+т > t
+у > u
+уу > uː
+уө > uø̯
+уо > uo̯
+ф > f
+х > q
+ц > t͡s
+ч > c
+ш > ʃ
+щ > ʃ
+ъ > 0
+ы > ɨ
+ыы > ɨː
+ь > 0
+э > e
+ээ > eː
+ю > u
+ю > j u / #_ | {v}_ | [ъь]_
+я > a
+я > j a / #_ | {v}_ | [ъь]_
+
+[post]
+// ʡ stands for the second half of a long vowel, so that the stress rule sees it as a closed syllable; [final] takes it out
+0 > ʡ / {L}_
+
+[stress]
+last / _{C}# | _{C}{C} | _ʡ | _(e̯|o̯|ø̯)
+last
+
+[final]
+ʡ > 0
+
+[num]
+%main
+0: ноль
+1: маархуонь
+2: кийуонь
+3: йалуонь
+4: йалаклань
+5: имдальдьань
+6: маалайлань
+7: пускийань
+8: маалайлаклань
+9: ԝальҕарумкуруонь
+10: кунильань
+11: куниль >>
+20: кингуниль[ >>]
+30: йаан куниль[ >>]
+40: << куниль[ >>]
+100: маархан истуо[ >>]
+200: <%attr< истуо[ >>]
+1000: маархан тысяча[ >>]
+2000: <%attr< тысяча[ >>]
+1000000: маархан миллион[ >>]
+2000000: <%attr< миллион[ >>]
+%attr
+1: маархан
+2: кин
+3: йаан
+4: =%main=
+
+[units]
+// words: no source found for this language, borrowed: the Russian words, as is the practice in the country
+km = километр
+км = километр
+m = метр
+м = метр
+kg = килограмм
+кг = килограмм

@@ -1,0 +1,217 @@
+// Dagbani (Ghana), orthography of the Orthography Committee (1998).
+// Sources: Wikipedia "Dagbani language" (alphabet, phonemes, allophones); Hartell (ed.), "Alphabets of Africa" (UNESCO 1993), page Dagbani (letters with their sounds).
+// The spelling does not write tone; a written mark is read (˥ acute, ˩ grave), nothing is guessed.
+// The apostrophe stands for a dropped vowel (sal' for sala, luɣ' for luɣa) and is silent.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Dagbani"; the spelling of 1 to 30 as in the article titles
+// of the Dagbani Universal Declaration of Human Rights. The million as in articles of the Dagbani
+// Wikipedia (miliyɔŋ yini, miliyɔŋ dibaa ayi, miliyɔŋ pihita ni yini). Units 8 and 9 count down from the next ten (pihita ayi ka = 28).
+name = Dagbani
+alias = dagbanli dagomba dag-gh
+script = Latn
+status = unmeasured
+thousands = ,
+
+[classes]
+V = a e ɛ i o ɔ u
+T = 1 2 3 4 5
+C = b c d f g ɣ h j k l m n ŋ p q r s t v x z ʒ
+
+[pre]
+[ͻᴐ] > ɔ
+[εԑ] > ɛ
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+ń > n1
+ḿ > m1
+́ > 1
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+ǹ > n3
+̀ > 3
+ā > a2
+ē > e2
+ī > i2
+ō > o2
+ū > u2
+̄ > 2
+ǎ > a4
+ě > e4
+ǐ > i4
+ǒ > o4
+ǔ > u4
+̌ > 4
+â > a5
+ê > e5
+î > i5
+ô > o5
+û > u5
+̂ > 5
+ӡ > ʒ
+γ > ɣ
+['’ʼ‘ꞌ] > 0
+
+[map]
+1 > ˥
+2 > ˧
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+// a nasal before a consonant at the beginning of the word, or alone, is a syllable
+n > ŋ̩ / #_[kg]
+ŋ > ŋ̩ / #_[kg]
+m > m̩ / #_{C} | #_# | _{T}
+n > n̩ / #_{C} | #_# | _{T}
+// letters
+a > a
+aa > aː
+e > e
+ee > eː
+ɛ > ɛ
+ɛɛ > ɛː
+i > i
+ii > iː
+o > o
+oo > oː
+ɔ > ɔ
+ɔɔ > ɔː
+u > u
+uu > uː
+b > b
+c > k
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+gb > ɡ͡b
+ɣ > ɣ
+h > h
+j > d͡ʒ
+k > k
+kp > k͡p
+l > l
+ll > lː
+m > m
+mm > mː
+n > n
+nn > nː
+n > ŋ / _[kg]
+ny > ɲ
+ŋ > ŋ
+ŋm > ŋ͡m
+p > p
+q > k
+r > ɾ
+s > s
+sh > ʃ
+t > t
+v > v
+w > w
+x > x
+y > j
+z > z
+ʒ > ʒ
+
+[stress]
+none
+
+[num]
+%card
+1: yini
+2: ayi
+3: ata
+4: anahi
+5: anu
+6: ayobu
+7: ayopɔin
+8: anii
+9: awei
+10: pia
+11: piniyini
+12: pina>%a>
+18: pishi ayi ka
+19: pishi yini ka
+20: pishi[ ni >>]
+28: pihita ayi ka
+29: pihita yini ka
+30: pihi<%b<[ ni >>]
+38: pihinahi ayi ka
+39: pihinahi yini ka
+40: pihi<%b<[ ni >>]
+48: pihinu ayi ka
+49: pihinu yini ka
+50: pihi<%b<[ ni >>]
+58: pihiyobu ayi ka
+59: pihiyobu yini ka
+60: pihi<%b<[ ni >>]
+68: pihiyopɔin ayi ka
+69: pihiyopɔin yini ka
+70: pihi<%b<[ ni >>]
+78: pihinii ayi ka
+79: pihinii yini ka
+80: pihi<%b<[ ni >>]
+88: pihiwei ayi ka
+89: pihiwei yini ka
+90: pihi<%b<[ ni >>]
+98: kɔbiga ayi ka
+99: kɔbiga yini ka
+100: kɔbiga[ ni >>]
+200: kɔbisi<%b<[ ni >>]
+999: tuhili yini ka
+1000: tuhili[ ni >>]
+2000: tusa <<[ ni >>]
+1000000: miliyɔŋ yini[ ni >>]
+2000000: miliyɔŋ dibaa <<[ ni >>]
+10000000/1000000: miliyɔŋ <<[ ni >>]
+%a
+2: ayi
+3: ata
+4: anahi
+5: anu
+6: ayobu
+7: ayopɔin
+%b
+2: yi
+3: ta
+4: nahi
+5: nu
+6: yobu
+7: yopɔin
+8: nii
+9: wei
+
+[symbols]
+& = ni
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

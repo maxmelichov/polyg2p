@@ -1,0 +1,188 @@
+// Northern Tiwa of Taos, in the spelling of Trager (1948) used on Wikipedia: c t͡ʃ, ł ɬ, y j, o ɑ, a æ, ə ɤ, ph th aspirated, ’ after a
+// stop an ejective, a hook below the letter a nasal vowel. A glottal stop at the start of a word is not written and is added.
+// Sources: Wikipedia "Taos language" (transcription tables) and "Taos phonology".
+// Marks give stress and tone together: á ˈ mid, à ˌ mid, a̋ ˈ high, ǎ ˌ high, â ˈ low, ȁ ˌ low; no mark, no stress.
+// Tone letters: ˥ high, ˧ mid, ˩ low, after the vowel or vowel group (ia ie io uo ue əo įę); unstressed vowels have none.
+// t͡ʃ is t͡s with some speakers, ph is f before r. Not written: length and the shades of the vowels.
+// Picuris, the other Northern Tiwa variety, is not covered.
+// No [num]: the list in Chan's "Numeral Systems of the World's Languages" has another transcription, with tones that do not
+// fit this spelling.
+name = Northern Tiwa
+alias = taos twf-us
+script = Latn
+thousands = ,
+gold = twf_latn_broad
+status = indicative
+apostrophe = ʼ
+
+[classes]
+V = æ e i ɑ u ɤ æ̃ ẽ ĩ ɑ̃ ũ
+
+[pre]
+[ꞌʔ] > ʼ
+
+[map]
+a > æ
+ą > æ̃
+á > ˈæ˧
+ą́ > ˈæ̃˧
+à > ˌæ˧
+ą̀ > ˌæ̃˧
+a̋ > ˈæ˥
+ą̋ > ˈæ̃˥
+ǎ > ˌæ˥
+ą̌ > ˌæ̃˥
+â > ˈæ˩
+ą̂ > ˈæ̃˩
+ȁ > ˌæ˩
+ą̏ > ˌæ̃˩
+e > e
+ę > ẽ
+é > ˈe˧
+ę́ > ˈẽ˧
+è > ˌe˧
+ę̀ > ˌẽ˧
+e̋ > ˈe˥
+ę̋ > ˈẽ˥
+ě > ˌe˥
+ę̌ > ˌẽ˥
+ê > ˈe˩
+ę̂ > ˈẽ˩
+ȅ > ˌe˩
+ę̏ > ˌẽ˩
+i > i
+į > ĩ
+í > ˈi˧
+į́ > ˈĩ˧
+ì > ˌi˧
+į̀ > ˌĩ˧
+i̋ > ˈi˥
+į̋ > ˈĩ˥
+ǐ > ˌi˥
+į̌ > ˌĩ˥
+î > ˈi˩
+į̂ > ˈĩ˩
+ȉ > ˌi˩
+į̏ > ˌĩ˩
+o > ɑ
+ǫ > ɑ̃
+ó > ˈɑ˧
+ǫ́ > ˈɑ̃˧
+ò > ˌɑ˧
+ǫ̀ > ˌɑ̃˧
+ő > ˈɑ˥
+ǫ̋ > ˈɑ̃˥
+ǒ > ˌɑ˥
+ǫ̌ > ˌɑ̃˥
+ô > ˈɑ˩
+ǫ̂ > ˈɑ̃˩
+ȍ > ˌɑ˩
+ǫ̏ > ˌɑ̃˩
+u > u
+ų > ũ
+ú > ˈu˧
+ų́ > ˈũ˧
+ù > ˌu˧
+ų̀ > ˌũ˧
+ű > ˈu˥
+ų̋ > ˈũ˥
+ǔ > ˌu˥
+ų̌ > ˌũ˥
+û > ˈu˩
+ų̂ > ˈũ˩
+ȕ > ˌu˩
+ų̏ > ˌũ˩
+ə > ɤ
+ə́ > ˈɤ˧
+ə̀ > ˌɤ˧
+ə̋ > ˈɤ˥
+ə̌ > ˌɤ˥
+ə̂ > ˈɤ˩
+ə̏ > ˌɤ˩
+ía > ˈiæ˧
+ìa > ˌiæ˧
+i̋a > ˈiæ˥
+ǐa > ˌiæ˥
+îa > ˈiæ˩
+ȉa > ˌiæ˩
+íe > ˈie˧
+ìe > ˌie˧
+i̋e > ˈie˥
+ǐe > ˌie˥
+îe > ˈie˩
+ȉe > ˌie˩
+ío > ˈiɑ˧
+ìo > ˌiɑ˧
+i̋o > ˈiɑ˥
+ǐo > ˌiɑ˥
+îo > ˈiɑ˩
+ȉo > ˌiɑ˩
+úo > ˈuɑ˧
+ùo > ˌuɑ˧
+űo > ˈuɑ˥
+ǔo > ˌuɑ˥
+ûo > ˈuɑ˩
+ȕo > ˌuɑ˩
+úe > ˈue˧
+ùe > ˌue˧
+űe > ˈue˥
+ǔe > ˌue˥
+ûe > ˈue˩
+ȕe > ˌue˩
+úi > ˈui˧
+ùi > ˌui˧
+űi > ˈui˥
+ǔi > ˌui˥
+ûi > ˈui˩
+ȕi > ˌui˩
+ə́o > ˈɤɑ˧
+ə̀o > ˌɤɑ˧
+ə̋o > ˈɤɑ˥
+ə̌o > ˌɤɑ˥
+ə̂o > ˈɤɑ˩
+ə̏o > ˌɤɑ˩
+į́ę > ˈĩẽ˧
+į̀ę > ˌĩẽ˧
+į̋ę > ˈĩẽ˥
+į̌ę > ˌĩẽ˥
+į̂ę > ˈĩẽ˩
+į̏ę > ˌĩẽ˩
+b > b
+c > t͡ʃ
+cʼ > t͡ʃʼ
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+k > k
+kʼ > kʼ
+kw > kʷ
+kwʼ > kʷʼ
+kʼw > kʷʼ
+l > l
+ł > ɬ
+m > m
+n > n
+p > p
+pʼ > pʼ
+ph > pʰ
+ph > f / _r
+r > ɾ
+s > s
+t > t
+tʼ > tʼ
+th > tʰ
+v > b
+w > w
+x > x
+xw > xʷ
+y > j
+ʼ > ʔ
+
+[post]
+0 > ʔ / #_{V}
+0 > ʔ / #_[ˈˌ]{V}
+
+[stress]
+none

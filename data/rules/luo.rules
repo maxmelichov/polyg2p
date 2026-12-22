@@ -1,0 +1,134 @@
+// Luo (Dholuo; western Kenya, northern Tanzania) in the standard spelling: th dh = dental [t̪ d̪] (stops, not fricatives), ch j = [t͡ʃ d͡ʒ]
+// (the palatal stops c ɟ of the phonologies), ng' = [ŋ], ng = [ŋɡ], ny = [ɲ], y = [j].
+// Sources: Wikipedia "Dholuo" (consonants with their letters; ten vowels in two tongue root sets, tone); French Wikipedia "Luo (langue)"
+// (table of letters and sounds; numbers).
+// Not in the spelling: tone, and the tongue root sets i e o u / ɪ ɛ ɔ ʊ: the plain vowels are written. A doubled vowel letter is long.
+// Number words: French Wikipedia and the lists of J. Okello and I. Otieno (Numeralbank copy of E. Chan, "Numeral Systems of the World's
+// Languages"), up to alufu (thousand); for a million the English loan milion is written.
+name = Luo
+alias = dholuo luo-ke luo-tz kavirondo
+script = Latn
+status = unmeasured
+thousands = ,
+apostrophe = ʼ always
+
+[classes]
+V = a e i o u
+
+[pre]
+[’ʼ‘`ꞌ] > '
+n'g > ng'
+[áàâ] > a
+[éè] > e
+[íì] > i
+[óò] > o
+[úù] > u
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+b > b
+c > t͡ʃ
+ch > t͡ʃ
+d > d
+dh > d̪
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+n > ɲ / _j | _ch
+n > n̪ / _th | _dh
+n > ŋ / _k
+ng > ŋɡ
+ng' > ŋ
+ny > ɲ
+p > p
+r > r
+s > s
+sh > s
+t > t
+th > t̪
+w > w
+y > j
+// letters of foreign names
+q > k
+v > v
+x > ks
+z > z
+' > 0
+- > 0
+
+[stress]
+none
+
+[num]
+%card
+0: nono
+1: achiel
+2: ariyo
+3: adek
+4: ang'wen
+5: abich
+6: auchiel
+7: abiriyo
+8: aboro
+9: ochiko
+10: apar[ >%ga>]
+20: piero <<[ >%ga>]
+100: mia <<[ >>]
+1000: alufu <<[ >>]
+1000000: milion <<[ >>]
+%ga
+1: gachiel
+2: gariyo
+3: gadek
+4: gang'wen
+5: gabich
+6: gauchiel
+7: gabiriyo
+8: gaboro
+9: gochiko
+
+[symbols]
+& = gi
++ = gi
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

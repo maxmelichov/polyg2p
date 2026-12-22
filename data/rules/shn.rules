@@ -1,0 +1,161 @@
+// Shan (Myanmar, Thailand, China), the reformed Shan form of the Myanmar script.
+// Sources: Wikipedia "Shan alphabet" (letters, medial and final vowel signs, tone signs, syllable tables) and "Shan language" (consonants, tones, checked
+// syllables). The reformed script is phonetic: a syllable is a consonant with at most one medial, a vowel sign (none = a), a final written with ် and a
+// tone sign; without a tone sign the tone is rising.
+// Notation: tones as in the syllable tables of "Shan alphabet": no sign ˨˦, ႇ ˩, ႈ ˧˧˨, း ˥, ႉ ˦˨ˀ, ႊ ˧˦˧. The letter သ is /s/ (aspirated for many speakers).
+// The clusters ၵျ ၶျ သျ have the values of the English Wiktionary (Module:shn-pron).
+// Letters for Pali and foreign sounds (ၷ ၹ ၻ ၿ ႀ and others) have the values of the letter table of "Shan alphabet".
+// Numbers: P. Hopple in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy) for the words to 2000,
+// spelled as in the number list of the English Wiktionary (0 to 100) and its entries ႁဵင် 10³, မိုၼ်ႇ 10⁴, သႅၼ် 10⁵; no word for a million was found, it is
+// read as ten times 10⁵.
+name = Shan
+alias = shn-mm tai-yai
+script = Mymr
+gold = shn_mymr_broad
+thousands = ,
+
+[classes]
+C = ၵ ၶ ၷ ꧠ င ၸ ꧡ ၹ ꧢ ၺ ꩦ ꩧ ꩨ ꩩ ꧣ တ ထ ၻ ꩪ ၼ ပ ၽ ၾ ၿ ꧤ မ ယ ရ လ ဝ သ ႀ ႁ ꩮ ဢ က ခ ဂ ဃ စ ဆ ဇ ည ဒ ဓ န ဖ ဗ ဘ ဟ အ
+M = ျ ြ ႂ
+V = ၢ ႃ ာ ိ ီ ု ူ ေ ဵ ႄ ႅ ႆ ွ ႂ်
+F = ်
+T = ႇ ႈ း ႉ ႊ
+// tone after a syllable that writes none
+R = 1
+
+[pre]
+[​‌‍] > 0
+// letters of the Burmese alphabet typed for the Shan ones
+ာ > ႃ
+ါ > ႃ
+္ > ်
+ံ > မ်
+ဝ်ႂ > ႂဝ်
+// orders of typing
+ႃေ > ေႃ
+ူိ > ိူ
+ုိ > ို
+// inherent vowel: no vowel sign and no final sign after the consonant and its medial
+0 > a / (#|{T}|{F}|{V}|{C}){C}_({C}|{T}|#) | {C}{M}_({C}|{T}|#)
+// rising tone where no tone is written, at the end of a syllable
+0 > 1 / ({V}|a|{F})_(#|{C}~{F})
+
+[map]
+ၵ > k
+က > k
+ၶ > kʰ
+ခ > kʰ
+ၷ > ɡ
+ဂ > ɡ
+ꧠ > ɡʰ
+ဃ > ɡʰ
+င > ŋ
+ၸ > t͡ɕ
+စ > t͡ɕ
+ꧡ > t͡ɕʰ
+ဆ > t͡ɕʰ
+ၹ > z
+ဇ > z
+ꧢ > d͡zʰ
+ၺ > ɲ
+ည > ɲ
+ꩦ > ʈ
+ꩧ > ʈʰ
+ꩨ > ɖ
+ꩩ > ɖʰ
+ꧣ > ɳ
+တ > t
+ထ > tʰ
+ၻ > d
+ဒ > d
+ꩪ > dʰ
+ဓ > dʰ
+ၼ > n
+န > n
+ပ > p
+ၽ > pʰ
+ဖ > pʰ
+ၾ > f
+ၿ > b
+ဗ > b
+ꧤ > bʰ
+ဘ > bʰ
+မ > m
+ယ > j
+ရ > r
+လ > l
+ဝ > w
+သ > s
+ႀ > θ
+ႁ > h
+ဟ > h
+ꩮ > ɭ
+ဢ > ʔ
+အ > ʔ
+ျ > j
+ၵျ > d͡ʑ
+ၶျ > t͡ɕʰ
+သျ > ʃ
+ြ > r
+ႂ > w
+် > 0
+a > a
+ၢ > aː
+ႃ > aː
+ိ > i
+ီ > iː
+ု > u
+ူ > uː
+ူ > o / _{C}်
+ူဝ် > oː
+ေ > eː
+ဵ > e
+ႄ > ɛː
+ႅ > ɛ
+ေႃ > ɔː
+ွ > ɔ
+ို > ɯ
+ိုဝ် > ɯː
+ိူ > ɤ
+ိူဝ် > ɤː
+ႆ > aj
+ၢႆ > aːj
+ွႆ > ɔj
+ဝ် > aw / {C}_ | {C}{M}_
+ဝ် > w / {V}_
+ၺ် > j
+ႂ် > aɰ
+1 > ˨˦
+ႇ > ˩
+ႈ > ˧˧˨
+း > ˥
+ႉ > ˦˨ˀ
+ႊ > ˧˦˧
+
+[stress]
+none
+
+[num]
+%main
+0: သူၼ်
+1: ၼိုင်ႈ
+2: သွင်
+3: သၢမ်
+4: သီႇ
+5: ႁႃႈ
+6: ႁူၵ်း
+7: ၸဵတ်း
+8: ပႅတ်ႇ
+9: ၵဝ်ႈ
+10: သိပ်း[>%%unit>]
+20: သၢဝ်း[>%%unit>]
+30: <<သိပ်း[>%%unit>]
+100: ပၢၵ်ႇ ၼိုင်ႈ[ >>]
+200: << ပၢၵ်ႇ[ >>]
+1000: ႁဵင် ၼိုင်ႈ[ >>]
+2000: << ႁဵင်[ >>]
+10000: << မိုၼ်ႇ[ >>]
+100000: << သႅၼ်[ >>]
+%%unit
+1: ဢဵတ်း
+2: =%main=

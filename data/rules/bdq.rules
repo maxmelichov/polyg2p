@@ -1,0 +1,132 @@
+// Bahnar (Central Highlands of Vietnam), the Latin alphabet of Banker, Banker & Mo.
+// Sources: J. and E. Banker and Mo, "Bahnar Dictionary: Plei Bong - Mang Yang Dialect" (SIL, 1979), chapters "Bahnar phonological system"
+// and "Orthography" (letter values, breve = short vowel or final glottal stop, unwritten initial glottal stop, i u o as y and w,
+// stress on the last, main syllable); Wikipedia "Bahnar language" (consonants and vowels).
+// A vowel without a breve is long, except before h, before ih and u, and in a presyllable, where length does not contrast.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Bahnar" (J. and E. Banker), to 2000. No word for zero is given there.
+name = Bahnar
+alias = ba-na bdq-vn
+script = Latn
+gold = bdq_latn_broad
+status = indicative
+apostrophe = ʼ
+
+[classes]
+// S = the breve
+V = a e ê i o ô ơ u ư
+C = b c d đ g h j k l m n p r s t w x y ʼ
+P = ɓ ɗ ʄ b c d ɟ ɡ h j k l m n ɲ ŋ p r s t w ʔ pʰ tʰ kʰ cʰ
+
+[pre]
+['’ʻ‘`] > ʼ
+ă > aS
+ĕ > eS
+ê̆ > êS
+ĭ > iS
+ŏ > oS
+ô̆ > ôS
+ơ̆ > ơS
+ŭ > uS
+ư̆ > ưS
+â > ơS
+̆ > S
+// the presyllable Cơ- or a- : its vowel is short and the main syllable begins with a glottal stop if no consonant is written
+0 > ʼ / {C}ơ_[aeêoôơư]
+0 > S / #{C}*{V}_{C}+{V}
+0 > S / ʼ{V}_{C}+{V}
+// a breve at the end of a word is a final glottal stop
+0 > ʼ / S_#
+
+[map]
+a > aː
+aS > a
+a > a / _h | _ih | _u# | _y
+e > ɛː
+eS > ɛ
+e > ɛ / _h | _ih | _u#
+ê > eː
+êS > e
+ê > e / _h | _ih | _u#
+i > j / _[aeêoôơu]S | _[aeêoôơ] | {V}_# | {V}_h# | {V}S_# | {V}S_h# | {V}_ʼ# 
+i > iː
+iS > i
+iS > j / {V}_ʼ#
+i > i / _h | _u#
+o > ɔː
+oS > ɔ
+o > ɔ / _h | _ih | _u#
+ô > oː
+ôS > o
+ô > o / _h | _ih
+ơ > əː
+ơS > ə
+ơ > ə / _h | _ih | _u#
+u > uː
+uS > u
+u > u / _h | _ih
+ư > ɨː
+ưS > ɨ
+ư > ɨ / _h | _ih
+S > 0
+// glides
+u > w / _[aeêoôơ] | {V}_# | {V}S_#
+o > w / [ae]_# | #_ei
+y > j
+// consonants
+b > b
+c > c
+ch > c
+d > d
+đ > ɗ
+g > ɡ
+h > h
+j > ɟ
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+nh > ɲ
+p > p
+r > r
+s > s
+t > t
+w > w
+x > s
+ph > pʰ
+th > tʰ
+kh > kʰ
+chh > cʰ
+ʼb > ɓ
+ʼd > ɗ
+ʼđ > ɗ
+ʼj > ʄ
+ʼ > ʔ
+// letters of loans
+f > f
+q > k
+v > w
+z > s
+
+[post]
+0 > ʔ / #_(a|ɛ|e|i|ɔ|o|ə|u|ɨ|aː|ɛː|eː|iː|ɔː|oː|əː|uː|ɨː)
+0 > ʔ / #_j{*}
+0 > ʔ / #_wɛ
+
+[stress]
+final
+
+[num]
+1: mônh
+2: ʼbar
+3: pêng
+4: puăn
+5: pơđăm
+6: tơdrơu
+7: tơpơh
+8: tơhngam
+9: tơsĭn
+10: mĭnh jĭt[ >>]
+20: << jĭt[ >>]
+100: << hrĕng[ >>]
+1000: << rơbâu[ >>]

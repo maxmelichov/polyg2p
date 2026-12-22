@@ -1,0 +1,140 @@
+// Chuukese (Trukese; Chuuk, Micronesia), the spelling with á é ó ú, and older texts without the accents.
+// Source: Wikipedia "Chuukese language" (table of spelling and IPA, sounds): a ɐ, á a, é ə, ó ɑ, ú ɨ; doubled consonants are long, also at the
+// start of a word; ch and older tr ʈ͡ʂ, mw mˠ, pw pʷ. Doubled vowels are read long. Older texts leave the accents out, and those vowels are then
+// read as the plain letters.
+// No description of word stress was found, so none is written. Number words: E. Chan, "Numeral Systems of the World's Languages" (Numeralbank
+// copy), "Trukese", the counting set in -w, spelled by the table above. It has 100, 200, 1000 and 2000 only. The other hundreds and thousands are one word
+// each (a prefix form of the numeral with pwúkú, ngérou) that no source at hand gives: numbers with them (300 to 999, 1300 to 1999, 2300 on) are
+// not read. No word for zero was found: 0 is not read.
+name = Chuukese
+alias = trukese chuuk chk-fm
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+thousands = ,
+
+[map]
+a > ɐ
+á > a
+e > e
+é > ə
+i > i
+o > o
+ó > ɑ
+u > u
+ú > ɨ
+aa > ɐː
+áá > aː
+ee > eː
+éé > əː
+ii > iː
+oo > oː
+óó > ɑː
+uu > uː
+úú > ɨː
+ö > ɑ
+ü > ɨ
+â > a
+b > p
+c > k
+cch > ʈː͡ʂ
+ch > ʈ͡ʂ
+tr > ʈ͡ʂ
+d > t
+f > f
+ff > fː
+g > k
+h > 0
+j > j
+k > k
+kk > kː
+l > l
+ll > lː
+m > m
+mm > mː
+mw > mˠ
+mmw > mˠː
+n > n
+nn > nː
+ng > ŋ
+nng > ŋː
+p > p
+pp > pː
+pw > pʷ
+ppw > pʷː
+q > k
+r > r
+rr > rː
+s > s
+ss > sː
+t > t
+tt > tː
+v > f
+w > w
+x > k s
+y > j
+z > s
+ʼ > 0
+- > 0
+
+[stress]
+none
+
+[num]
+%main
+1: eew
+2: ruuw
+3: únúngát
+4: rúáánú
+5: nimuuw
+6: wonuuw
+7: fúsuuw
+8: wanúúw
+9: tiuuw
+10: engoon[ me >>]
+20: rúe[ me >>]
+30: iniik[ me >>]
+40: fáik[ me >>]
+50: nime[ me >>]
+60: wone[ me >>]
+70: fiik[ me >>]
+80: waniik[ me >>]
+90: tiwe[ me >>]
+100: ipwúkú[ me >>]
+200: rúwopwúkú[ me >>]
+300: 0
+1000: engérou[ me >>]
+1300: 0
+2000: rúwongérou[ me >>]
+2300: 0
+
+[symbols]
+& = me
+
+[letters]
+a = ej
+b = bi
+c = si
+d = di
+e = i
+f = ef
+g = d͡ʒi
+h = ejt͡ʃ
+i = aj
+j = d͡ʒej
+k = kej
+l = el
+m = em
+n = en
+o = ow
+p = pi
+q = kju
+r = ar
+s = es
+t = ti
+u = ju
+v = vi
+w = dabolju
+x = eks
+y = waj
+z = zi

@@ -1,0 +1,162 @@
+// Bouyei (Guizhou, China), the Latin spelling of 1985 (Wangmo base).
+// Source: Wikipedia "Bouyei language": initials, finals, tone letters and their contours. Each syllable is initial, final, tone letter. The spelling says
+// all but the cut between syllables: an initial is a consonant before a vowel, the tone letters l z c x s h t (native) q j f y (loans) end one.
+// Notation: tones 1 to 8 as ˨˦ ˩ ˥˧ ˧˩ ˧˥ ˧ ˧˥ ˧; the tones of Chinese loans have the contour of the native tone the source pairs them with (q ˨˦, j ˥˧,
+// f ˧˩, y ˧). oo, ee, oi are long before a final (the vowel table has oː; e has the same place in the system).
+// Numbers: digits and ten from the numeral entries of the English Wiktionary; the way they are joined from Sun Hongkai in Chan's "Numeral Systems of the
+// World's Languages" (Numeralbank copy), which stops at 2000 and has the words ȵi⁶ (2 in 12, 20), it⁷ (11) and paːʔ⁷ (100), spelled here nyih idt bagt by the
+// letter table. No thousand with a known spelling: 1000 and above are read digit by digit.
+name = Bouyei
+alias = buyi
+script = Latn
+gold = pcc_latn_broad
+status = indicative
+thousands = ,
+
+[classes]
+V = a e i o u
+ON = mb nd by my gv ny ngv ng b p m f v d t n l z c s r j q x y g k h w
+CODA = m n ng b d g
+T = l z c x s h t q j f y
+
+[pre]
+' > .
+{ON} > .{ON} / _{V}
+// hr sl qv qy: only at the beginning or after a tone letter
+h.r > .hr / (#|{T}|.)_
+s.l > .sl / (#|{T}|.)_
+q.v > .qv / (#|{T}|.)_
+q.y > .qy / (#|{T}|.)_
+0 > . / #_
+0 > . / _#
+..+ > .
+. > .ʔ / _{V}
+i > I / [zcs]_[yjf].
+// tone letters as digits: 1 to 8 are the native tones, stops without a letter have tone 8
+[lq] > 1 / _.
+z > 2 / _.
+[cj] > 3 / _.
+[xf] > 4 / _.
+s > 5 / _.
+[hy] > 6 / _.
+t > 7 / _.
+0 > 8 / [bdg]_.
+g > ŋ / n_[12345678]
+b > p / _[78]
+d > t / _[78]
+g > k / _[78]
+
+[map]
+. > 0
+ʔ > ʔ
+b > p
+p > pʰ
+p > p / _[78]
+mb > ɓ
+m > m
+my > mʲ
+by > pʲ
+f > f
+v > v
+v > w / _u
+qv > ʔv
+w > w
+d > t
+t > tʰ
+t > t / _[78]
+nd > ɗ
+n > n
+l > l
+sl > ɬ
+s > s
+r > z
+z > t͡s
+c > t͡sʰ
+j > t͡ɕ
+q > t͡ɕʰ
+x > ɕ
+ny > ɲ
+y > j
+qy > ʔj
+hr > ɣ
+g > k
+gv > kʷ
+k > kʰ
+k > k / _[78]
+ng > ŋ
+nŋ > ŋ
+ngv > ŋʷ
+h > x
+// vowels
+a > a
+aa > aː
+a > ɐ / _({CODA}|ŋ|p|t|k)
+ai > ɐi
+aai > aːi
+au > ɐu
+aau > aːu
+ae > ɐɯ
+ao > aːu
+o > o
+o > ɔ / _({CODA}|ŋ|p|t|k)
+oo > oː
+oi > oːi
+ou > əu
+e > ɯ
+ei > ɯi
+ee > e
+ee > eː / _({CODA}|ŋ|p|t|k|u)
+er > ɚ
+ea > ɯə
+i > i
+ie > iə
+ia > iə / _({CODA}|ŋ|p|t|k)
+ia > ia
+io > io
+iu > iu
+iao > iɐu
+u > u
+ue > uə
+ua > uə / _({CODA}|ŋ|p|t|k)
+ua > ua
+uai > uɐi
+ui > ui
+// Mandarin zi ci si in loans
+I > z̩
+1 > ˨˦
+2 > ˩
+3 > ˥˧
+4 > ˧˩
+5 > ˧˥
+6 > ˧
+7 > ˧˥
+8 > ˧
+
+[stress]
+none
+
+[num]
+%main
+0: lingz
+1: ndeeul
+2: soongl
+3: saaml
+4: sis
+5: hac
+6: rogt
+7: xadt
+8: beedt
+9: guc
+10: xib[>%%unit>]
+20: nyihxib[>%%unit>]
+30: <<xib[>%%unit>]
+100: bagt ndeeul[ >>]
+200: << bagt[ >>]
+1000: =%%digits=
+%%unit
+1: ''idt
+2: nyih
+3: =%main=
+%%digits
+0: =%main=
+10: << >>

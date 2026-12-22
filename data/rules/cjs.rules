@@ -1,0 +1,102 @@
+// Shor (literary, Cyrillic alphabet as reformed in 1980). One letter, one sound; doubled vowels are long.
+// к г stand beside front vowels and қ ғ beside back ones; Wikipedia writes the pairs [c ɟ] and [k ɡ], Schönig in Chan, Numeral Systems
+// (tʃɛɡirbɛ, qɯrɯq, toɣuz) [k ɡ] and [q ɣ]. The second is used here, as for the related languages of this package.
+// ч is also [d͡ʒ]; no source says where, so it is t͡ʃ. ж is ʒ. No stress mark: no source gives the rule.
+// Sources: en.wikipedia.org/wiki/Shor_language and ru.wikipedia.org/wiki/Шорский_язык (tables with the letters); numbers: Chan,
+// Numeral Systems (C. Schönig), in the spelling of the English Wiktionary (Category:Shor cardinal numbers).
+name = Shor
+alias = shor-tili cjs-ru
+script = Cyrl
+status = unmeasured
+
+[classes]
+v = а о у ы и е э ё ю я ӧ ӱ
+
+[pre]
+// older and typed forms of the same letters (нъ: the spelling before 1980)
+нъ > ң
+ҥ > ң
+ӊ > ң
+ö > ӧ
+ÿ > ӱ
+ҷ > ӌ
+
+[map]
+а > a
+аа > aː
+б > b
+в > v
+г > ɡ
+ғ > ɣ
+д > d
+е > e
+ее > eː
+е > je / #_ | {v}_ | [ъь]_
+ё > jo
+ж > ʒ
+з > z
+и > i
+ии > iː
+й > j
+к > k
+қ > q
+л > l
+м > m
+н > n
+ң > ŋ
+о > o
+оо > oː
+ӧ > ø
+ӧӧ > øː
+п > p
+р > r
+с > s
+т > t
+у > u
+уу > uː
+ӱ > y
+ӱӱ > yː
+ф > f
+х > x
+ц > t͡s
+ч > t͡ʃ
+ӌ > d͡ʒ
+ш > ʃ
+щ > ɕː
+ъ > 0
+ы > ɯ
+ыы > ɯː
+ь > 0
+э > e
+ээ > eː
+ю > ju
+я > ja
+
+[stress]
+none
+
+[num]
+0: ноль
+1: пир
+2: ийги
+3: ӱш
+4: тӧрт
+5: пеш
+6: алты
+7: четти
+8: сегис
+9: тоғус
+10: он[ >>]
+20: чегирбе[ >>]
+30: одус[ >>]
+40: қырық[ >>]
+50: элиг[ >>]
+60: алтон[ >>]
+70: четтон[ >>]
+80: сегизон[ >>]
+90: тоғузон[ >>]
+100: чӱс[ >>]
+200: << чӱс[ >>]
+1000: муң[ >>]
+2000: << муң[ >>]
+1000000: << миллион[ >>]

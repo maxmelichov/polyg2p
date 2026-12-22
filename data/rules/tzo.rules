@@ -1,0 +1,194 @@
+// Tzotzil (Tsotsil, Chiapas): the spelling of the INALI norm (ts, k, j) and the older one of Bible and dictionary texts (tz, c, qu).
+// Sources: Wikipedia "Tzotzil language" (letters, sounds, processes, stress); Spanish Wikipedia "Idioma tzotzil"; INALI, "Norma de escritura de la
+// lengua Tsotsil" (alphabet, stress on the last syllable, hyphen for the glottal stop, % and "and").
+// b is implosive, [ʔm] before a consonant and voiceless [ʔm̥] at the end of a word. Final stops are aspirated. Two equal fricatives or n are one.
+// j is [h] as in the English page (the Spanish page has [x]). Every word that begins with a vowel letter begins with [ʔ]; the norm does not write it.
+// An acute accent marks irregular stress. The lengthening before ejectives is left out.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "San Andrés Larráinzar Tzotzil", with voʼ for 5 as in the norm:
+// 21 to 39 count towards the next twenty (jun xchaʼvinik 21; the norm has jun svoʼvinik 81). The twenties from 120 on are formed like 40 to 100.
+// 381 to 399 and other numbers above 380 are read digit by digit. Zero is the Spanish cero.
+name = Tzotzil
+alias = tsotsil tzc tze tzu tzs tzo-mx
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+typed = 7:ʔ
+decimal = punto
+thousands = ,
+minus = menos
+
+[classes]
+V = a e i o u
+P = p t k t͡s t͡ʃ
+PH = pʰ tʰ kʰ t͡sʰ t͡ʃʰ
+C = ɓ b d f ɡ h j k kʼ l m n ɲ p pʼ ɾ r s ʃ t tʼ t͡ʃ t͡ʃʼ t͡s t͡sʼ v w
+
+[pre]
+[ʔꞌ] > ʼ
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+b > ɓ
+bʼ > ɓ
+c > k
+c > s / _[eéií]
+cʼ > kʼ
+ch > t͡ʃ
+chʼ > t͡ʃʼ
+d > d
+f > f
+g > ɡ
+gu > ɡ / _[eéií]
+h > h
+j > h
+k > k
+kʼ > kʼ
+l > l
+ll > j / _[aeiou]
+m > m
+n > n
+ñ > ɲ
+p > p
+pʼ > pʼ
+q > k
+qu > k / _[eéií]
+quʼ > kʼ
+r > ɾ
+rr > r
+s > s
+t > t
+tʼ > tʼ
+ts > t͡s
+tsʼ > t͡sʼ
+tz > t͡s
+tzʼ > t͡sʼ
+v > v
+w > w
+x > ʃ
+y > j
+z > s
+ʼ > ʔ
+// the hyphen is a glottal stop before a vowel (ch-okʼ)
+- > 0
+- > ʔ / _{V}
+
+[post]
+ss > s
+ʃʃ > ʃ
+nn > n
+hh > h
+0 > ʔ / #_{V}
+ɓ > ʔm / _{C}
+ɓ > ʔm̥ / _#
+{P} > {PH} / _#
+
+[stress]
+final
+
+[symbols]
+% = svoʼvinikalil
+& = xchiʼuk
++ = xchiʼuk
+
+[num]
+%card
+0: sero
+1: jun
+2: chib
+3: oxib
+4: chanib
+5: voʼob
+6: vakib
+7: jukub
+8: vaxakib
+9: baluneb
+10: lajuneb
+11: buluchib
+12: lajchaeb
+13: oxlajuneb
+14: chanlajuneb
+15: voʼlajuneb
+16: vaklajuneb
+17: juklajuneb
+18: vaxaklajuneb
+19: balunlajuneb
+20: jtob
+21/20: >> xchaʼvinik
+40/20: chaʼvinik
+41/20: >> yoxvinik
+60/20: oxvinik
+61/20: >> xchanvinik
+80/20: chanvinik
+81/20: >> svoʼvinik
+100/20: voʼvinik
+101/20: >> svakvinik
+120/20: vakvinik
+121/20: >> sjukvinik
+140/20: jukvinik
+141/20: >> svaxakvinik
+160/20: vaxakvinik
+161/20: >> sbalunvinik
+180/20: balunvinik
+181/20: >> slajunvinik
+200/20: lajunvinik
+201/20: >> sbuluchvinik
+220/20: buluchvinik
+221/20: >> slajchaʼvinik
+240/20: lajchaʼvinik
+241/20: >> yoxlajunvinik
+260/20: oxlajunvinik
+261/20: >> xchanlajunvinik
+280/20: chanlajunvinik
+281/20: >> svoʼlajunvinik
+300/20: voʼlajunvinik
+301/20: >> svaklajunvinik
+320/20: vaklajunvinik
+321/20: >> sjuklajunvinik
+340/20: juklajunvinik
+341/20: >> svaxaklajunvinik
+360/20: vaxaklajunvinik
+361/20: >> sbalunlajunvinik
+380: balunlajunvinik
+381: =%none=
+400: jbokʼ
+401: =%none=
+1000: jmil
+1001: =%none=
+
+[letters]
+// the Spanish names of the letters
+a = a
+b = be
+c = se
+d = de
+e = e
+f = efe
+g = xe
+h = at͡ʃe
+i = i
+j = xota
+k = ka
+l = ele
+m = eme
+n = ene
+o = o
+p = pe
+q = ku
+r = ere
+s = ese
+t = te
+u = u
+v = be
+w = doble u
+x = ekis
+y = je
+z = seta

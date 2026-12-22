@@ -1,0 +1,74 @@
+// West-Central Limba (Hulimba, Sierra Leone), the spelling with ɛ ɔ ŋ; ẹ ọ ň of the first grammars are read too.
+// Sources: Wikipedia "Limba language" (sounds); Hyman and Kamara 2025, "Linguistique et langues africaines" 11 (Thɔnkɔ Limba: th is the
+// dental stop [t̪], y = [j], doubled vowels are long); numbers: Chan's "Numeral Systems of the World's Languages", "West-Central Limba".
+// gb is [ɡ͡b] as in most dialects ([k͡p] in Thɔnkɔ). n before k g is [ŋ]. The tones are not in the spelling and are not guessed.
+// Numbers: from 3000 on the thousands take the counting form of the word, which no source confirms; no word for zero was found.
+name = West-Central Limba
+alias = limba hulimba
+script = Latn
+thousands = ,
+status = unmeasured
+
+[pre]
+ẹ > ɛ
+ọ > ɔ
+ň > ŋ
+ñ > ŋ
+ε > ɛ
+
+[map]
+a > a
+e > e
+ɛ > ɛ
+i > i
+o > o
+ɔ > ɔ
+u > u
+aa > aː
+ee > eː
+ɛɛ > ɛː
+ii > iː
+oo > oː
+ɔɔ > ɔː
+uu > uː
+b > b
+d > d
+f > f
+g > ɡ
+gb > ɡ͡b
+h > h
+k > k
+kp > k͡p
+l > l
+m > m
+n > n
+n > ŋ / _[kg]
+ŋ > ŋ
+p > p
+r > r
+s > s
+t > t
+th > t̪
+w > w
+y > j
+- > 0
+
+[stress]
+none
+
+[num]
+1: hanthe
+2: kaaye
+3: kataati
+4: kanaŋ
+5: kasɔhi
+6: kasɔŋ hanthe
+7: kasɔŋ kaaye
+8: kasɔŋ kataati
+9: kasɔŋ kanaŋ
+10: kɔɔhi[ e >>]
+20: kɔnthɔ <<[ e >>]
+100: kɛmɛ <<[ e >>]
+1000: wulu wunthe[ e >>]
+2000: wulu biyee[ e >>]
+3000: wulu <<[ e >>]

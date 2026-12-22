@@ -1,0 +1,184 @@
+// Mirandese in the official spelling (Convenção Ortográfica da Língua Mirandesa, 1999, with its addendum), central variety.
+// Sources: Wikipedia "Mirandese language" (table of letters, consonants with spellings, the seven sibilants, final o); Portuguese Wikipedia
+// "Língua mirandesa". Numbers: the forms of the Mirandese Wikipedia (dezasseis, dezassiete, dezuito, dezanuobe, uitenta, nobenta i nuobe,
+// ciento i dous, duzientos, uitocientos); 600 and 900 by the same pattern.
+// c ç are the laminal s̻, z z̻; s ss are the apical s̺, s between vowels z̺. x ʃ, ch t͡ʃ, j and g before e i ʒ, lh ʎ, nh ɲ, y j. No v: b.
+// A vowel before n or m and a consonant, or before final n, is nasal; ũa (also typed ua) is ũŋa. A final o or os is read u.
+// Written as phonemes: b d ɡ also where they are spirants; weak a e (ɐ, ɨ in speech) stay a e, as the source gives no condition.
+// Stress as in Portuguese, on whose spelling this one is based: the written accent; last after l r z ç i u and a nasal vowel, else the penult;
+// final -an -en are unstressed verb endings, except -ien.
+name = Mirandese
+alias = mwl-pt mirandes
+script = Latn
+status = unmeasured
+decimal = bírgula
+
+[classes]
+V = a e i o u y á à â ã é ê í ó ô õ ú ũ
+A = a e o á à â ã é ê ó ô
+C = b c ç d f g h j k l m n p q r s t v w x z
+// not h: nh is one consonant (anho)
+M = b c ç d f g j k l m n p q r s t v w x z
+F = e i é ê í
+D = b d g j l m n r v z
+N = ã ẽ ĩ õ ũ
+K = p b t d k ɡ f v s̺ s̻ z̺ z̻ ʃ ʒ t͡ʃ m n ŋ ɲ ʎ l r ɾ j w
+
+[map]
+a > a
+á > ˈa
+à > ˈa
+â > ˈa
+ã > ã
+an > ã / _{M} | _#
+am > ã / _[bp]
+án > ˈã / _{M} | _#
+ân > ˈã / _{M} | _#
+ám > ˈã / _[bp]
+b > b
+c > k
+c > s̻ / _{F}
+cc > ks̻ / _{F}
+ch > t͡ʃ
+ç > s̻
+d > d
+e > e
+é > ˈe
+ê > ˈe
+en > ẽ / _{M} | _#
+em > ẽ / _[bp]
+én > ˈẽ / _{M} | _#
+ên > ˈẽ / _{M} | _#
+ém > ˈẽ / _[bp]
+f > f
+g > ɡ
+g > ʒ / _{F}
+gu > ɡ / _{F}
+gu > ɡw / _[aoáó]
+h > 0
+i > i
+// the u of qu gu is silent here
+i > j / [qg]u_{A}
+i > i / [qg]u_
+i > j / {C}_{A} | {A}_ | [úu]_ | #_{A}
+í > ˈi
+in > ĩ / _{M} | _#
+im > ĩ / _[bp]
+ín > ˈĩ / _{M} | _#
+j > ʒ
+k > k
+l > l
+lh > ʎ
+m > m
+n > n
+nh > ɲ
+o > o
+o > u / _# | _s#
+ó > ˈo
+ô > ˈo
+õ > õ
+on > õ / _{M} | _#
+om > õ / _[bp]
+ón > ˈõ / _{M} | _#
+p > p
+ph > f
+q > k
+qu > k / _{F}
+qu > kw / _[aoáó]
+r > ɾ
+r > r / #_ | [lns]_
+rr > r
+s > s̺
+s > z̺ / {V}_{V} | _{D}
+ss > s̺
+t > t
+th > t
+u > u
+u > w / _[aeoáéóâêô] | [aeoáéóiêô]_
+ú > ˈu
+ũ > ˈũŋ / _a
+ũ > ũ
+un > ũ / _{M} | _#
+um > ũ / _[bp]
+ún > ˈũ / _{M} | _#
+v > b
+w > w
+x > ʃ
+y > j
+y > i / {C}_
+z > z̻
+z > s̻ / _#
+ñ > ɲ
+' > 0
+
+[stress]
+-1 / _[lɾ]#
+-1 / _s̻#
+-1 / _[wj]s̺?#
+penult / _{K}*[aeu]s̺?#
+-1 [ẽ] / j_#
+penult / _{K}+[ãẽ]#
+-1 / _#
+penult
+
+[words]
+ua ˈũŋa
+uas ˈũŋas̺
+dua dˈũŋa
+nua nˈũŋa
+cua kˈũŋa
+algua alɡˈũŋa
+algues alɡˈũŋes̺
+i i
+çtrito s̻tɾˈitu
+
+[clitics]
+l la ls las a al als de del dun an ne na nun un i que se me te le lo cun por pula pul ou cumo mas sou sue
+
+[num]
+0: zero
+1: un
+2: dous
+3: trés
+4: quatro
+5: cinco
+6: seis
+7: siete
+8: uito
+9: nuobe
+10: dieç
+11: onze
+12: duoze
+13: treze
+14: quatorze
+15: quinze
+16: dezasseis
+17: dezassiete
+18: dezuito
+19: dezanuobe
+20: binte[ i >>]
+30: trinta[ i >>]
+40: quarenta[ i >>]
+50: cinquenta[ i >>]
+60: sessenta[ i >>]
+70: setenta[ i >>]
+80: uitenta[ i >>]
+90: nobenta[ i >>]
+100: cien
+101: ciento i >>
+200: duzientos[ i >>]
+300: trezientos[ i >>]
+400: quatrocientos[ i >>]
+500: quinhentos[ i >>]
+600: seiscientos[ i >>]
+700: setecientos[ i >>]
+800: uitocientos[ i >>]
+900: nobecientos[ i >>]
+1000: mil[ >>]
+2000: << mil[ >>]
+1000000: un milhon[ >>]
+2000000: << milhones[ >>]
+
+[symbols]
+& = i
+% = por ciento

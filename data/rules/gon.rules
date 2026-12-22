@@ -1,0 +1,161 @@
+// Gondi (Koitur), central India, in Devanagari and in its own two scripts, Masaram Gondi and Gunjala Gondi.
+// Sources: Wikipedia "Gondi language" (sounds, allophones, sample text in Devanagari); r12a.github.io, "Masaram Gondi" and "Gunjala Gondi"
+// orthography notes (letter values, loss of the inherent vowel); E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy; M.
+// Penny: the numbers of Adilabad and southern Gondi).
+// Gondi has no one written standard and its dialects differ (s is h or lost in the south). The letters have the values they have in
+// Devanagari: inherent a, long vowels where written, e and o long (their length is not in the spelling). The inherent vowel is not said at
+// the end of a word, except in Masaram Gondi, which writes a halanta there. Inside a word it is always said: Gondi texts write a virama.
+// n takes the place of the next stop, s is ʂ before ʈ, v is w before u and o. The two scripts are read by way of Devanagari ([pre]).
+// No stress is written: no source describes it. Texts in the Telugu script are not read by this file.
+name = Gondi
+alias = gondi koitur gno ggo wsg esg gon-deva gon-gonm gon-gong
+script = Deva
+status = unmeasured
+thousands = ,
+
+[classes]
+MG = 𑴀 𑴁 𑴂 𑴃 𑴄 𑴅 𑴆 𑴈 𑴉 𑴋 𑴌 𑴍 𑴎 𑴏 𑴐 𑴑 𑴒 𑴓 𑴔 𑴕 𑴖 𑴗 𑴘 𑴙 𑴚 𑴛 𑴜 𑴝 𑴞 𑴟 𑴠 𑴡 𑴢 𑴣 𑴤 𑴥 𑴦 𑴧 𑴨 𑴩 𑴪 𑴫 𑴬 𑴭 𑴱 𑴲 𑴳 𑴴 𑴵 𑴶 𑴺 𑴼 𑴽 𑴿 𑵀 𑵁 𑵅
+MD = अ आ इ ई उ ऊ ए ऐ ओ औ क ख ग घ ङ च छ ज झ ञ ट ठ ड ढ ण त थ द ध न प फ ब भ म य र ल व श ष स ह ळ ा ि ी ु ू ृ े ै ो ौ ं ः ्
+MC = 𑴌 𑴍 𑴎 𑴏 𑴐 𑴑 𑴒 𑴓 𑴔 𑴕 𑴖 𑴗 𑴘 𑴙 𑴚 𑴛 𑴜 𑴝 𑴞 𑴟 𑴠 𑴡 𑴢 𑴣 𑴤 𑴥 𑴦 𑴧 𑴨 𑴩 𑴪 𑴫 𑴬 𑴭 𑴮 𑴯 𑴰
+GG = 𑵠 𑵡 𑵢 𑵣 𑵤 𑵥 𑵧 𑵨 𑵪 𑵫 𑵬 𑵭 𑵮 𑵯 𑵰 𑵱 𑵲 𑵳 𑵴 𑵵 𑵶 𑵷 𑵸 𑵹 𑵺 𑵻 𑵼 𑵽 𑵾 𑵿 𑶀 𑶁 𑶂 𑶃 𑶄 𑶅 𑶆 𑶇 𑶈 𑶉 𑶊 𑶋 𑶌 𑶍 𑶎 𑶐 𑶑 𑶓 𑶔 𑶕 𑶖 𑶗
+GD = अ आ इ ई उ ऊ ए ऐ ओ औ य व ब भ म क ख त थ ल ग घ द ध न च छ ट ठ ळ ज झ ड ढ ङ प फ ह र स ा ि ी ु ू े ै ो ौ ं ः ्
+C = क ख ग घ ङ च छ ज झ ञ ट ठ ड ढ ण त थ द ध न प फ ब भ म य र ल व श ष स ह ळ ड़ ढ़ ज़ फ़
+P = k kʰ ɡ ɡʱ ŋ t͡ʃ t͡ʃʰ d͡ʒ d͡ʒʱ ɲ ʈ ʈʰ ɖ ɖʱ ɳ t tʰ d dʱ n p pʰ b bʱ m j ɾ l v s s s h l ɽ ɽ d͡ʒ pʰ
+S = ा ि ी ु ू ृ े ै ो ौ ॉ ॅ ् Q
+O = ʌ a aː i iː u uː eː oː æ ɔ
+
+[text]
+[‌‍] > 0
+
+[pre]
+// Masaram: conjunct letters, repha, ra-kara; an unmarked last consonant keeps its vowel (Q)
+0 > Q / {MC}_#
+𑴮 > क्ष
+𑴯 > ज्ञ
+𑴰 > त्र
+𑵆 > र्
+𑵇 > ्र
+𑵄 > ्
+𑴱𑵃 > ॉ
+𑴆𑵃 > ऍ
+𑵃 > ॅ
+{MG} > {MD}
+{GG} > {GD}
+
+[map]
+अ > a
+आ > aː
+इ > i
+ई > iː
+उ > u
+ऊ > uː
+ऋ > ɾ i
+ए > eː
+ऎ > eː
+ऍ > æ
+ऐ > a i̯
+ओ > oː
+ऒ > oː
+ऑ > ɔ
+औ > a u̯
+ा > aː
+ि > i
+ी > iː
+ु > u
+ू > uː
+ृ > ɾ i
+े > eː
+ॆ > eː
+ै > a i̯
+ो > oː
+ॊ > oː
+ॉ > ɔ
+ॅ > æ
+ौ > a u̯
+् > 0
+Q > a
+़ > 0
+𑵂 > 0
+ः > h
+ः > 0 / _#
+ऽ > 0
+ं > n
+ं > ŋ / _[कखगघ] | _#
+ं > ɲ / _[चछजझ]
+ं > ɳ / _[टठडढ]
+ं > m / _[पफबभम]
+ँ > n
+ँ > ŋ / _[कखगघ] | _#
+ँ > ɲ / _[चछजझ]
+ँ > ɳ / _[टठडढ]
+ँ > m / _[पफबभम]
+- > 0
+{C} > {P}
+{C} > {P} ʌ / _~{S}
+
+[post]
+// the inherent vowel at the end of a word
+ʌ > 0 / {O}{P}_# | {O}{P}{P}_# | {O}[i̯u̯]{P}_#
+ʌ > a
+n > ɲ / _(t͡ʃ|t͡ʃʰ|d͡ʒ|d͡ʒʱ)
+n > ɳ / _(ʈ|ʈʰ|ɖ|ɖʱ)
+n > ŋ / _(k|kʰ|ɡ|ɡʱ)
+s > ʂ / _(ʈ|ʈʰ)
+v > w / _(u|uː|oː|ɔ)
+kk > kː
+ɡɡ > ɡː
+t͡ʃt͡ʃ > t͡ʃː
+d͡ʒd͡ʒ > d͡ʒː
+ʈʈ > ʈː
+ɖɖ > ɖː
+ɳɳ > ɳː
+tt > tː
+dd > dː
+nn > nː
+pp > pː
+bb > bː
+mm > mː
+jj > jː
+ll > lː
+vv > vː
+ŋŋ > ŋː
+
+[stress]
+none
+
+[num]
+%main
+// zero is the Hindi word
+0: शून्य
+1: उन्दि
+2: रण्ड्
+3: मून्द्
+4: नालुङ्ग्
+5: सियुङ्ग्
+6: सारुङ्ग्
+7: येडुङ्ग्
+8: अव्ट्
+9: पिट्
+10: पद्
+11: पद>>
+20: सरे[ >>]
+30: नरे[ >>]
+40: लरे[ >>]
+50: सय्गरे[ >>]
+60: सोरे[ >>]
+70: सुरे[ >>]
+80: हुरे[ >>]
+90: जुरे[ >>]
+100: नूर्[ >>]
+200: << नुह्क्[ >>]
+1000: हजर्[ >>]
+2000: << हजर्क्[ >>]
+// parevay 10,000, vayki 100,000, parevayki 1,000,000, kaḍā 10,000,000 (Penny); the numbers between them follow the pattern of the thousands
+10000: परेवय्[ >>]
+11000/1000: << हजर्क्[ >>]
+100000: वय्कि[ >>]
+200000: << वय्कि[ >>]
+1000000: परेवय्कि[ >>]
+1100000/100000: << वय्कि[ >>]
+10000000: कडा[ >>]
+20000000: << कडा[ >>]

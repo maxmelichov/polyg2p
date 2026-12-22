@@ -1,0 +1,150 @@
+// Harauti (Hadauti, Hadoti), the speech of Kota, Bundi, Baran and Jhalawar, Devanagari.
+// Source: Kanhaiyalal Sharma, "Hadoti boli aur sahitya", ch. 2 "Hadoti dhvaniyan" (archive.org in.ernet.dli.2015.308084,
+// read 2026-12-22 from the page images): each vowel and consonant letter with its articulation, after W. S. Allen.
+// Number words: Harauti in E. Chan, "Numeral Systems of the World's Languages" (up to 30 and the tens) and in UniNum
+// (Ritchie et al. 2019, Numeralbank copy: the spelling, and 31 to 99). The place of the stress is the Hindi one, not
+// from a source. Decimal, minus and the symbols are the Hindi words of Unicode CLDR.
+// Eight vowels: ऐ is a half-close central long vowel (ɘː); इ and औ are not in the list and are read ɪ and ɔː in words
+// spelled as in Hindi. व is made with both lips (w), र is a trill, श ष are s, ळ is ɭ. न्ह म्ह ल्ह at the start of a word are
+// one breathy sound. The loss of the inherent vowel follows Sharma's own spelling, which marks it (घर्, पगड्यो).
+name = Harauti
+alias = harauti haroti hadauti hadoti hadothi hoj-in
+script = Deva
+status = unmeasured
+include = raj
+decimal = दशमलव
+thousands = ,
+minus = ऋण
+
+[classes]
+P = k kʰ ɡ ɡʱ ŋ t͡ʃ t͡ʃʰ d͡ʒ d͡ʒʱ ɲ ʈ ʈʰ ɖ ɖʱ ɳ t tʰ d dʱ n n p pʰ b bʱ m j r r l ɭ w s s s h k kʰ ɡ d͡ʒ ɽ ɽʱ f j ɡ d͡ʒ ɖ b
+K = k kʰ ɡ ɡʱ ŋ t͡ʃ t͡ʃʰ d͡ʒ d͡ʒʱ ɲ ʈ ʈʰ ɖ ɖʱ ɳ t tʰ d dʱ n nʱ p pʰ b bʱ m mʱ j r l lʱ ɭ w s h ɽ ɽʱ f
+O = ə ʌ ɪ ʊ iː uː aː eː oː ɘː ɛː ɔː e o ɛ ɔ æ ɪ̯ ʊ̯
+N = ə̃ ʌ̃ ɪ̃ ʊ̃ ĩː ũː ãː ẽː õː ɘ̃ː ɛ̃ː ɔ̃ː ẽ õ ɛ̃ ɔ̃ æ̃ ɪ̯̃ ʊ̯̃
+V = {O} {N}
+L = iː uː aː eː oː ɘː ɛː ɔː ĩː ũː ãː ẽː õː ɘ̃ː ɛ̃ː ɔ̃ː
+
+[map]
+ऐ > ɘː
+ै > ɘː
+ऋ > rɪ
+ृ > rɪ
+ॄ > rɪ
+
+// anusvara is a nasal vowel, also before a stop (ऊंदरो, कैंकड़ो): a nasal consonant is written with its letter
+ं > X / _[कखगघङ]
+ं > X / _[चछजझतथदधन]
+ं > X / _[टठडढण]
+ं > X / _[पफबभम]
+
+[post]
+nh > nʱ / #_
+mh > mʱ / #_
+lh > lʱ / #_
+
+[num]
+0: बिन्दी
+1: एक
+2: दो
+3: तीन
+4: चार
+5: पाँच
+6: छे
+7: सात
+8: आठ
+9: नो
+10: दस
+11: ग्यारा
+12: बारा
+13: तेरा
+14: चोदा
+15: पन्दरा
+16: सोळा
+17: सतरा
+18: अठारा
+19: उणनीस
+20: बीस
+21: ईक्कीस
+22: बाईस
+23: तेईस
+24: चोबीस
+25: पचीस
+26: छबीस
+27: सताईस
+28: अठाईस
+29: गुणत्तीस
+30: तीस
+31: ईगतीस
+32: बत्तीस
+33: तेतीस
+34: चोतीस
+35: पेतीस
+36: छतीस
+37: सेतीस
+38: अड़तीस
+39: गुणाताळीस
+40: चाळीस
+41: ईगताळीस
+42: बीयाळीस
+43: तीयाळीस
+44: चवाळीस
+45: पेताळीस
+46: छियाळीस
+47: सेताळीस
+48: अड़ताळीस
+49: गुणचास
+50: पचास
+51: ईक्यावन
+52: बावन
+53: तरेपन
+54: चोवन
+55: पचपन
+56: छपन
+57: सतावन
+58: अठावन
+59: उणसठ
+60: साठ
+61: ईगसट
+62: बहसट
+63: तरेसट
+64: चोसट
+65: पेसट
+66: छियासट
+67: सड़सट
+68: अड़सट
+69: गुणनतर
+70: सत्तर
+71: ईगतर
+72: बत्तर
+73: तेतर
+74: चोतर
+75: पचेतर
+76: छिनतर
+77: सतनतर
+78: अठनतर
+79: गुन्यासी
+80: अस्सी
+81: ईक्यासी
+82: बियासी
+83: तर्यासी
+84: चोरांसी
+85: पच्यांसी
+86: छियासी
+87: सत्यासी
+88: अठ्यासी
+89: नेवासी
+90: नब्बे
+91: इकराणम
+92: बाणम
+93: तर्याणम
+94: चोराणम
+95: पच्याणम
+96: छिनम
+97: सत्याणम
+98: अठ्याणम
+99: नन्याणम
+100: << सौ[ >>]
+1000: << हजार[ >>]
+100000: << लाख[ >>]
+10000000: << करोड़[ >>]
+1000000000: << अरब[ >>]

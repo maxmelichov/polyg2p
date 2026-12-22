@@ -1,0 +1,119 @@
+// Kituba, Kikongo ya leta (Democratic Republic of the Congo).
+// Sources: Wikipedia "Kituba language" (phonology); French Wikipedia "Kituba" (alphabet, examples in IPA: nionso [ɲonso], nkento [ŋkento]).
+// The nasal of mp nt nk ns is kept (some speakers drop it); s z before i stay s z. Not in the spelling: tone, vowel length; accents (vé, ké) are left out.
+// Numbers: "Kikongo. Livre du formateur" (Peace Corps, 1986, ERIC ED294442): 1 to 20, makumi zole, makumi tatu;
+// Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Kikongo (Koongo)" (S. Lukusa): the same series up to mafunda zole 2000.
+// No source at hand gives the million: 1,000,000 is read as a thousand thousands.
+name = Kituba
+alias = ktu-cd kikongo-ya-leta
+script = Latn
+status = unmeasured
+thousands = .
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v x z
+
+[pre]
+[’ʼ‘`] > '
+[áàâā] > a
+[éèêē] > e
+[íìîī] > i
+[óòôō] > o
+[úùûū] > u
+[́̀̂̄] > 0
+// spelling with u and i for w and y: kuvuanda, dia, nionso
+u > w / {C}_[aeio]
+i > y / {C}_[aeou]
+' > 0
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+b > b
+c > t͡ʃ
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+ng > ŋɡ
+ny > ɲ
+p > p
+q > k
+r > ɾ
+s > s
+sh > ʃ
+t > t
+v > v
+w > w
+x > ks
+y > j
+z > z
+ŋ > ŋ
+m > ɱ / _[fv]
+n > ŋ / _[kq]
+
+[stress]
+none
+
+[num]
+%spellout
+1: mosi
+2: zole
+3: tatu
+4: iya
+5: tanu
+6: sambanu
+7: nsambwadi
+8: nana
+9: uvwa
+10: kumi[ na >>]
+20: makumi <<[ na >>]
+100: nkama <<[ na >>]
+1000: difunda mosi[ na >>]
+2000: mafunda <<[ na >>]
+
+[symbols]
+& = na
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

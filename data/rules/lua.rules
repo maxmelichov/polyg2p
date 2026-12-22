@@ -1,0 +1,159 @@
+// Luba-Lulua, Ciluba / Tshiluba (Democratic Republic of the Congo): the standard orthography (c, w, y) and the older one (tsh, dia, lua).
+// Sources: Wikipedia "Tshiluba language" (alphabet, phonology, ⟨tsh⟩ replaced by ⟨c⟩); French Wikipedia "Luba-kasaï" (table of letters, ng = ŋ).
+// The language has no ɡ of its own: ng is ŋ. The free variants ɸ of p and d͡ʒ of d before i are not written.
+// A written tone mark is read (˥ acute, ˩ grave, ˥˩ circumflex, ˩˥ caron); an unmarked vowel gets no tone letter.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Ciluba" (S. Lukusa);
+// 300 and up with the prefixes of 200 and 2000; the larger parts joined with ne as in the tens.
+// No source at hand gives the million: 1,000,000 is read as a thousand thousands.
+name = Luba-Lulua
+alias = lua-cd tshiluba ciluba luba-kasai
+script = Latn
+status = unmeasured
+thousands = .
+
+[classes]
+V = a e i o u
+T = 1 3 4 5
+C = b c d f g h j k l m n p q r s t v x z
+
+[pre]
+[’ʼ‘`] > '
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+́ > 1
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+̀ > 3
+ǎ > a4
+ě > e4
+ǐ > i4
+ǒ > o4
+ǔ > u4
+̌ > 4
+â > a5
+ê > e5
+î > i5
+ô > o5
+û > u5
+̂ > 5
+// older spelling: dia lua tshia bia are dya lwa cya bya; di- before a vowel inside longer words keeps its vowel (diabanya)
+tsh > c
+i > y / #{C}+_a{T}?#
+u > w / {C}_[aeio]
+
+[map]
+1 > ˥
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+a > a
+e > e
+i > i
+o > o
+u > u
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+b > b
+c > t͡ʃ
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+j > ʒ
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+ny > ɲ
+p > p
+q > k
+r > ɾ
+s > s
+sh > ʃ
+t > t
+v > v
+w > w
+x > ks
+y > j
+z > z
+ŋ > ŋ
+m > ɱ / _[fv]
+n > ŋ / _[kq]
+' > 0
+
+[stress]
+none
+
+[num]
+%spellout
+1: umwe
+2: ibidi
+3: isatu
+4: inayi
+5: itanu
+6: isambombo
+7: mwanda mutekete
+8: mwanda mukulu
+9: citema
+10: dikumi[ ne >>]
+20: makumi <%a<[ ne >>]
+100: lukama[ ne >>]
+200: nkama <<[ ne >>]
+1000: cinunu[ ne >>]
+2000: binunu <%bi<[ ne >>]
+%a
+1: umwe
+2: abidi
+3: asatu
+4: anayi
+5: atanu
+6: =%spellout=
+%bi
+1: umwe
+2: bibidi
+3: bisatu
+4: binayi
+5: bitanu
+6: =%spellout=
+
+[symbols]
+& = ne
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

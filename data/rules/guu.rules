@@ -1,0 +1,71 @@
+// Yanomamö (Yanomamɨ), the practical spelling of Venezuela (as in the UDHR translation): ë [ə], ɨ (also ö) [ɨ], th [tʰ], sh [ʃ], y [j], a tilde
+// or a hook is a nasal vowel. Many texts, the UDHR too, print i for ɨ, which cannot be undone here.
+// The value of each consonant letter is taken from the phoneme table of the family (one aspirated stop, one postalveolar fricative): no page with a
+// letter table for Venezuela could be opened. Nasal vowels are read as written; that nasality spreads to the vowels after it is not applied.
+// Stress: no source. Numbers: only words for 1 to 3 are recorded, so no [num].
+// Sources: Wikipedia "Yanomaman languages" (vowels with the letters y/ö and ë/ä, consonants), "Yanomamö language"; SAPhon, "Yanomámi".
+name = Yanomamö
+alias = guu-ve yanomamo
+script = Latn
+status = unmeasured
+
+[pre]
+[’'ʼ] > 0
+ą > ã
+ę > ẽ
+į > ĩ
+ǫ > õ
+ų > ũ
+ɨ̃ > ɨ̨
+ö > ɨ
+ä > ë
+á > a
+é > e
+í > i
+ó > o
+ú > u
+
+[map]
+a > a
+ã > ã
+e > e
+ẽ > ẽ
+ë > ə
+ë̃ > ə̃
+ə > ə
+i > i
+ĩ > ĩ
+ɨ > ɨ
+ɨ̨ > ɨ̃
+o > o
+õ > õ
+u > u
+ũ > ũ
+b > b
+c > k
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+j > h
+k > k
+l > ɾ
+m > m
+n > n
+ñ > ɲ
+p > p
+qu > k
+r > ɾ
+s > s
+sh > ʃ
+t > t
+th > tʰ
+v > b
+w > w
+x > ʃ
+y > j
+z > s
+
+[stress]
+none

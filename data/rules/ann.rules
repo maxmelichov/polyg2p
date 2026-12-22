@@ -1,0 +1,172 @@
+// Obolo (Andoni; Nigeria), orthography of 1991/2000.
+// Sources: Wikipedia "Obolo language" (alphabet, tone marks, numerals); "Learn Obolo language" (naijacliff.blogspot.com, vowels, long vowels,
+// digraphs, no nasal vowel phonemes); the transcriptions of Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Obolo",
+// for gw j n̄ and the final stops; PHOIBLE inventory 972 (after N. Faraclas), for ch t͡ʃ, j d͡ʒ and nw nʷ (it has no ŋʷ). No grammar was opened.
+// The spelling marks low and falling tone on some words; a written mark is read (˩, ˥˩, also ˥ ˧ ˩˥), nothing is guessed.
+name = Obolo
+alias = andoni ann-ng
+script = Latn
+status = unmeasured
+thousands = ,
+
+[classes]
+V = a e i o ọ u
+T = 1 2 3 4 5
+C = b c d f g h j k l m n ŋ p q r s t v z
+
+[pre]
+o̩ > ọ
+[ɔͻᴐ] > ọ
+// ŋ is typed n̄ ñ
+n̄ > ŋ
+ñ > ŋ
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+ń > n1
+ḿ > m1
+́ > 1
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+ǹ > n3
+̀ > 3
+ā > a2
+ē > e2
+ī > i2
+ō > o2
+ū > u2
+̄ > 2
+ǎ > a4
+ě > e4
+ǐ > i4
+ǒ > o4
+ǔ > u4
+ň > n4
+̌ > 4
+â > a5
+ê > e5
+î > i5
+ô > o5
+ộ > ọ5
+û > u5
+̂ > 5
+['’ʼ] > 0
+
+[map]
+1 > ˥
+2 > ˧
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+a > a
+e > e
+i > i
+o > o
+ọ > ɔ
+u > u
+// doubled vowels are long
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+ọọ > ɔː
+uu > uː
+b > b
+c > k
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+gb > ɡ͡b
+gw > ɡʷ
+h > h
+j > d͡ʒ
+k > k
+kp > k͡p
+kw > kʷ
+l > l
+m > m
+n > n
+ŋ > ŋ
+nw > nʷ
+ny > ɲ
+// a nasal at the beginning before a consonant is a syllable
+m > m̩ / #_{C} | _{T}
+n > ŋ̩ / #_[kg]
+n > ŋ / _[kg]
+n > n̩ / #_{C} | _{T}
+ŋ > ŋ̩ / #_{C} | _{T}
+p > p
+q > k
+r > r
+s > s
+sh > ʃ
+t > t
+v > v
+w > w
+x > ks
+y > j
+y > i / {C}_#
+z > z
+
+[stress]
+none
+
+[num]
+%spellout
+0: ofok
+1: ge
+2: iba
+3: ita
+4: ini
+5: go
+6: gweregwen
+7: jaaba
+8: jeeta
+9: onaaŋge
+10: akọp[ mè >>]
+20: akọp <<[ mè >>]
+100: efit[ mè >>]
+200: efit <<[ mè >>]
+1000: obop[ mè >>]
+2000: obop <<[ mè >>]
+1000000: efie[ mè >>]
+2000000: efie <<[ mè >>]
+1000000000: ego[ mè >>]
+2000000000: ego <<[ mè >>]
+
+[symbols]
+& = mè
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

@@ -1,0 +1,143 @@
+// Tausug (Bahasa Sug; Sulu, Sabah), Latin alphabet with ' for the glottal stop and macrons for long vowels.
+// Sources: Wikipedia "Tausug language" (alphabet with sound values, allophones, long consonants, stress usually final, numerals); Malay
+// Wikipedia "Bahasa Suluk" (ch, ng, ny, long vowels, diphthongs written with y and w); Chan's "Numeral Systems of the World's Languages"
+// (Numeralbank copy), "Tausug" (S. and L. Ashley): transcribed numerals, and the rule that two vowels side by side have a glottal stop between them.
+// b, g, h are β, ɣ, ɦ between vowels, r is ɹ before m n ŋ g k. f and p are one letter in the older script: f is read p, o and e of loans u and i.
+name = Tausug
+alias = sulu suluk joloano tsg-ph
+script = Latn
+thousands = ,
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+VP = a i u aː iː uː
+
+[pre]
+[áàâ] > a
+[íìî] > i
+[úùû] > u
+
+[map]
+a > a
+i > i
+u > u
+ā > aː
+ī > iː
+ū > uː
+e > i
+o > u
+b > b
+bb > bː
+c > k
+ch > t͡ʃ
+d > d
+dd > dː
+dj > d͡ʒ
+f > p
+g > ɡ
+gg > ɡː
+h > h
+j > d͡ʒ
+k > k
+kk > kː
+l > l
+ll > lː
+m > m
+mm > mː
+n > n
+nn > nː
+ng > ŋ
+ngg > ŋ ɡ
+ny > ɲ
+p > p
+pp > pː
+q > k
+r > r
+rr > rː
+s > s
+ss > sː
+sh > s
+t > t
+tt > tː
+v > b
+w > w
+ww > wː
+x > k s
+y > j
+yy > jː
+z > d͡ʒ
+ʼ > ʔ
+ʼ > 0 / #_
+- > 0
+- > ʔ / _[aiuāīū]
+
+[post]
+0 > ʔ / {VP}_{VP}
+b > β / {VP}_{VP}
+ɡ > ɣ / {VP}_{VP}
+h > ɦ / {VP}_{VP}
+r > ɹ / _[mnŋɡk]
+
+[stress]
+final
+
+[clitics]
+in sin ha hi kan iban tag
+
+[num]
+1: isa
+2: duwa
+3: tū
+4: upat
+5: lima
+6: unum
+7: pitu
+8: walu
+9: siyam
+10: hangpūʼ[ tag >>]
+20: kawhaʼan[ tag >>]
+30: katluʼan[ tag >>]
+40: kapatan[ tag >>]
+50: kayʼman[ tag >>]
+60: kanuman[ tag >>]
+70: kapituwan[ tag >>]
+80: kawaluwan[ tag >>]
+90: kasiyaman[ tag >>]
+100: hanggatus[ tag >>]
+200: duwang gatus[ tag >>]
+300: << gatus[ tag >>]
+1000: hangibu[ tag >>]
+2000: << ngaʼibu[ tag >>]
+
+[symbols]
+& = iban
+
+[letters]
+// the names of the alphabet table; the letters of loans by the letter that is read
+a = alˈip
+b = bˈaːʔ
+c = t͡ʃˈaːʔ
+d = dˈaːl
+e = ˈiː
+f = pˈaːʔ
+g = ɡˈaːʔ
+h = hˈaːʔ
+i = ˈiː
+j = d͡ʒˈiːm
+k = kˈaːp
+l = lˈaːm
+m = mˈiːm
+n = nˈuːn
+o = ˈuː
+p = pˈaːʔ
+q = kˈaːp
+r = rˈaːʔ
+s = sˈiːn
+t = tˈaːʔ
+u = ˈuː
+v = bˈaːʔ
+w = wˈaːw
+x = ˈiks
+y = jˈaːʔ
+z = d͡ʒˈaːʔ

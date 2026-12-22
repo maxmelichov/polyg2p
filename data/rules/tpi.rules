@@ -1,0 +1,107 @@
+// Tok Pisin (Papua New Guinea), the standard spelling of 1955 and of Mihalic's dictionary (1971).
+// Sources: Wikipedia "Tok Pisin" (alphabet of 21 letters, digraphs ai au oi ng, r as a tap); APiCS Online, survey chapter "Tok Pisin" by
+// Smith and Siegel (sounds, two sounds of ng, state of the study of stress); Wikivoyage "Tok Pisin phrasebook" (respelled words, numbers,
+// j only at the start of a word).
+// Stress: no full description exists (APiCS). The respellings of Wikivoyage have it on the first syllable, the words that differ are in
+// [words]. Numbers are the ones built on ten (wanpela ten wan = 11); the English ones (eleven, twenti) are also in daily use.
+name = Tok Pisin
+alias = pidgin-png new-guinea-pidgin neo-melanesian
+script = Latn
+status = unmeasured  // no public word list with transcriptions
+thousands = ,
+decimal = poin  // the English word in this spelling, no source found
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[pre]
+[’ʼ'] > 0
+
+[map]
+a > a
+ai > a i̯
+au > a u̯
+e > e
+ei > e i̯
+i > i
+// tenkiu, skius
+i > j / {C}_u
+o > o
+oi > o i̯
+u > u
+b > b
+d > d
+f > f
+g > ɡ
+h > h
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+// Inglis, Ingran
+ng > ŋ ɡ / _[lr]
+nk > ŋ k
+p > p
+r > ɾ
+s > s
+t > t
+v > v
+w > w
+y > j
+- > 0
+// letters of loanwords and names
+c > k
+c > s / _[ei]
+ch > t͡ʃ
+j > d͡ʒ
+q > k
+sh > s
+x > k s
+z > s
+
+[stress]
+initial
+
+[clitics]
+i long bilong na bai ol
+
+[words]
+nogat noɡˈat
+bihain bihˈai̯n
+tumas tumˈas
+apinun apinˈun
+julai d͡ʒulˈai̯
+septemba septˈemba
+oktoba oktˈoba
+novemba novˈemba
+disemba disˈemba
+
+[num]
+0: siro
+1: wan
+2: tu
+3: tri
+4: foa
+5: faiv
+6: sikis
+7: seven
+8: et
+9: nain
+10: ten
+11: wanpela ten >>
+20: tupela ten[ >>]
+30: tripela ten[ >>]
+40: fopela ten[ >>]
+50: faipela ten[ >>]
+60: sikispela ten[ >>]
+70: sevenpela ten[ >>]
+80: etpela ten[ >>]
+90: nainpela ten[ >>]
+100: << handet[ >>]
+1000: << tausen[ >>]
+1000000: << milien[ >>]
+
+[symbols]
+& = na

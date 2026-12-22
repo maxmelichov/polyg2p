@@ -1,0 +1,109 @@
+// Shipibo-Konibo (Peru), in both alphabets: the official one of 2007 (k w x) and the older one of SIL (c qu hu s̈h).
+// Sources: Wikipedia "Shipibo–Konibo language" (letter table and sounds after Valenzuela, Márquez Pinedo and Maddieson 2001); XPF Corpus,
+// "Shipibo-Konibo" (letters, nh; after Wise 1993 and Valenzuela 2003); C. González, "Laryngeals and prosody in Panoan"; stress:
+// J. Elias-Ulloa 2021 (Languages 6/4, 158, with examples for a nasal at the end of the second syllable); J. Elias-Ulloa in E. Chan, "Numeral Systems of the World's Languages".
+// e is ɯ (unrounded, nearer ɨ after t n s), j is h, b is β, r is ɻ. n after a vowel and not before one makes the vowel nasal; nh is a real n.
+// Stress: the second syllable when it is closed (by a consonant or a nasal vowel), else the first; a written accent wins.
+// Left out: b as [b] at the start of a stressed syllable, w as [ɥ] before i and [ɰ] before e, the glottal stop between words, vowels
+// that are nasal after m n.
+// No [num]: 1 to 10 are known (3 and up from Quechua), the way larger numbers are built was not found in a source.
+name = Shipibo-Konibo
+alias = shipibo conibo shipibo-conibo
+script = Latn
+thousands = ,
+status = unmeasured
+
+[classes]
+O = a i ɯ o u
+N = ã ĩ ɯ̃ õ ũ
+V = {O} {N}
+C = p t k t͡s t͡ʃ β s ʂ ʃ h m n w ɻ j d ɡ f l ɲ
+
+[pre]
+// n that is a consonant although no vowel follows
+nh > M / _~u
+
+[map]
+a > a
+e > ɯ
+i > i
+o > o
+á > ˈa
+é > ˈɯ
+í > ˈi
+ó > ˈo
+b > β
+c > k
+ch > t͡ʃ
+hu > w / _[aeiáéí]
+h > h
+j > h
+k > k
+m > m
+M > M
+n > n
+p > p
+qu > k / _[eiéí]
+q > k
+r > ɻ
+s > s
+sh > ʃ
+s̈h > ʂ
+s̈ > ʂ
+t > t
+ts > t͡s
+w > w
+x > ʂ
+y > j
+- > 0
+// loans
+d > d
+f > f
+g > ɡ
+l > l
+ñ > ɲ
+u > u
+ú > ˈu
+ü > u
+v > β
+z > s
+
+[post]
+{O}n > {N} / _(#|{C}|M)
+
+[stress]
+2 {N}
+2 / _{C}(#|{C})
+2 / _M
+initial
+
+[final]
+M > n
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = e
+f = ˈefe
+g = xe
+h = ˈat͡ʃe
+i = i
+j = xˈota
+k = ka
+l = ˈele
+m = ˈeme
+n = ˈene
+o = o
+p = pe
+q = ku
+r = ˈere
+s = ˈese
+t = te
+u = u
+v = be
+w = dˈoble u
+x = ˈekis
+y = je
+z = sˈeta

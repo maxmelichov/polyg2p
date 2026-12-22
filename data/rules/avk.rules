@@ -1,0 +1,122 @@
+// Kotava (constructed, 1978), the spelling after the 2011 reform; lh mh nh of older texts are read as ly my ny.
+// Sources: "Kotava Grammar, Complete English Version IV-03", kotava.org (letters with IPA and their names, stress, numerals, signs);
+// Wikipedia "Kotava".
+// One letter, one sound: c [ʃ], j [ʒ], x [x], y [j]. e and o are written e, o; the grammar leaves e/ɛ and o/ɔ free.
+// Stress on the last syllable when a consonant or semivowel ends the word, else on the penult; é á í ó ú on the last vowel
+// of a first person verb. The name of h is the one it had before 2011 (nhe), that of q has no source. A compound numeral is one word with hyphens.
+name = Kotava
+alias = kotava
+script = Latn
+status = unmeasured
+decimal = u
+minus = vol
+
+[classes]
+V = a e i o u
+C = b ʃ d f ɡ ʒ k l m n p r s t v x z w j h
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+b > b
+c > ʃ
+d > d
+f > f
+g > ɡ
+j > ʒ
+k > k
+l > l
+m > m
+n > n
+p > p
+r > r
+s > s
+t > t
+v > v
+w > w
+x > x
+y > j
+z > z
+lh > l j
+mh > m j
+nh > n j
+// letters of proper nouns only
+h > h
+q > k
+- > 0
+
+[stress]
+final / _{C}+#
+penult
+
+[num]
+0: nedoy
+1: =%stem=oy
+10: =%stem=oy
+%stem
+0: ned
+1: tan
+2: tol
+3: bar
+4: balem
+5: alub
+6: tev
+7: per
+8: anyust
+9: lerd
+10: san[->>]
+20: <<-san[->>]
+100: decem[->>]
+200: <<-decem[->>]
+1000: decit[->>]
+2000: <<-decit[->>]
+10000: kun[->>]
+20000: <<-kun[->>]
+100000: vunt[->>]
+200000: <<-vunt[->>]
+1000000: celem[->>]
+2000000: <<-celem[->>]
+1000000000: felem[->>]
+2000000000: <<-felem[->>]
+
+[symbols]
+% = fuxe decem
+& = is
++ = do
+= = dum
+
+[letters]
+a = a
+b = be
+c = ʃe
+d = de
+e = e
+f = fe
+g = ɡe
+h = nje
+i = i
+j = ʒe
+k = ke
+l = le
+m = me
+n = ne
+o = o
+p = pe
+q = ku
+r = re
+s = se
+t = te
+u = u
+v = ve
+w = we
+x = xe
+y = je
+z = ze

@@ -1,0 +1,118 @@
+// Southern Kurdish (Xwarîn: Kalhori, Kermanshahi, Feyli), in the Kurdish Arabic alphabet with ۊ, as in its test Wikipedia.
+// Sources: Wikipedia "Southern Kurdish" (alphabet, ۊ), "Kurdish phonology" (vowel table with a column for Xwarîn after Fattah 2000 and Soane
+// 1922: a ɑː, e ɛ, i ɨ, ü ʉː; ɥ w j before a vowel), "Kurdish alphabets". The readings of و and ی by their neighbours and the place of the
+// unwritten short i (here ɨ) are those of ckb.rules (Sorani), which has the same alphabet; final stress is taken over from there too.
+name = Southern Kurdish
+alias = xwarin kalhori kermanshahi feyli
+script = Arab
+status = unmeasured
+thousands = ,
+
+[classes]
+// the vowel letters
+A = ا ە ێ ۆ ۊ
+K = ب پ ت ج چ ح خ د ر ڕ ز ژ س ش ع غ ف ڤ ق ک گ ل ڵ م ن ه ئ
+P = ɑː ɛ eː oː iː uː ʉː ʊ ɨ
+C = b p t d͡ʒ t͡ʃ ħ x d ɾ r z ʒ s ʃ ʕ ɣ f v q k ɡ l ɫ m n h ʔ w j ŋ
+// obstruents, the sonorants that need a vowel after them
+O = b p t d͡ʒ t͡ʃ ħ x d z ʒ s ʃ ʕ ɣ f v q k ɡ h ʔ
+R = ɾ r l ɫ n m
+
+[pre]
+// Arabic code points and the older ways to write ە
+ك > ک
+(ي|ى) > ی
+ھ > ه
+ه‌ > ە
+ة > ە
+‌ > 0
+ـ > 0
+أ > ئە
+إ > ئی
+آ > ئا
+(ض|ظ|ذ) > ز
+(ص|ث) > س
+ط > ت
+رر > ڕ
+لل > ڵ
+ؤ > ئۆ
+وو > U
+ر > ڕ / #_
+
+[map]
+ا > ɑː
+ا > ʔɑː / #_
+ە > ɛ
+ە > ʔɛ / #_
+ێ > eː
+ێ > ʔeː / #_
+// ێ before or behind another vowel is the glide (گێانی, نانەێل, براێی)
+ێ > j / _[اەۆۊوی] | [اە]_
+ۆ > oː
+U > uː
+U > ʊ w / _{A}
+// the letter Southern Kurdish has of its own
+ۊ > ʉː
+ۊ > ʔʉː / #_
+ب > b
+پ > p
+ت > t
+ج > d͡ʒ
+چ > t͡ʃ
+ح > ħ
+خ > x
+د > d
+ر > ɾ
+ڕ > r
+ز > z
+ژ > ʒ
+س > s
+ش > ʃ
+ع > ʕ
+غ > ɣ
+ف > f
+ڤ > v
+ق > q
+ک > k
+گ > ɡ
+ل > l
+ڵ > ɫ
+م > m
+ن > n
+ه > h
+ئ > ʔ
+و > ʊ
+و > w / _{A} | {A}_ | #_ | _ی | ی_
+ی > iː
+ی > j / _{A} | {A}_ | #_
+یی > iː
+یی > iːj / _{A}
+یی > jiː / {A}_
+
+[post]
+// 1. an obstruent and a sonorant that no vowel follows: the vowel comes between them (ئاگر > ʔɑːɡɨɾ), from the end
+0 << ɨ / {O}_{R}{C} | {O}_{R}#
+0 << ɨ / (ɾ|r|l|ɫ|m|w)_n{C} | (ɾ|r|l|ɫ|m|w|n)_n# | (n|l|ɫ|w|ɾ|r|m)_m# | (n|m)_(ɾ|r|l|ɫ)#
+// 2. two obstruents at the end that do not make a coda; a fricative and a stop do (دەست dɛst)
+0 << ɨ / {O}~(s|ʃ|x|f|z|ʒ)_{O}# | (s|ʃ|x|f|z|ʒ)_(s|z|ʃ|ʒ|f|v|h|ħ)# | (ɾ|n|m)_ʃ# | m_(t|d|s|z|k|ɡ|q|d͡ʒ|t͡ʃ)# | n_(s|z|f|q|k)#
+0 > ɨ / n_(s|z)(t|d|k)
+// 3. no syllable begins with two consonants, unless the second is w or j before a vowel (دوێ dweː)
+0 > ɨ / #{C}_~(w|j){C} | #{C}_(w|j){C}
+// 4. inside a word an obstruent and ɾ after a consonant, and k g d t before ɾ (دەکرێ dɛkɨɾeː); tn, dn after a consonant
+0 > ɨ / {C}{O}_ɾ{P} | (k|ɡ|d|t)_(ɾ|r){P} | t_n{P} | {C}d_n{P} | {C}{O}_{O}{O}#
+
+n > ŋ / _[kɡ]
+
+[stress]
+mono = yes
+final
+
+[clitics]
+لە
+وە
+کە
+ئەو
+
+[words]
+و ʊ
+ک kɨ

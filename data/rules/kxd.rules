@@ -1,0 +1,83 @@
+// Brunei Malay, the spelling of Malay with a for its e.
+// Sources: Wikipedia "Brunei Malay" (sounds: three vowels a i u, e of the dictionary spelling is ə, k q-like at the end of a syllable, h not at the
+// beginning of native words). The letters have their Malay values. No page at hand gives the stress or a list of numerals: none are written.
+name = Brunei Malay
+alias = brunei kedayan kxd-bn
+script = Latn
+gold = kxd_latn_broad
+apostrophe = ʼ
+
+[map]
+a > a
+e > ə
+é > e
+è > e
+i > i
+o > o
+u > u
+b > b
+b > p / _#
+c > t͡ʃ
+d > d
+d > t / _#
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+kh > x
+l > l
+m > m
+n > n
+n > ŋ / _k
+n > ɲ / _[cj]
+ng > ŋ
+ngg > ŋ ɡ
+ny > ɲ
+p > p
+q > k
+r > r
+s > s
+sy > ʃ
+t > t
+v > v
+w > w
+x > k s
+y > j
+z > z
+ʼ > ʔ
+- > 0
+aa > a ʔ a
+i > j / [aou]_(#|-)
+u > w / a_(#|-)
+
+[stress]
+none
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ef
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = el
+m = em
+n = en
+o = o
+p = pi
+q = kju
+r = ar
+s = es
+t = ti
+u = ju
+v = vi
+w = dabəlju
+x = eks
+y = wai
+z = zed

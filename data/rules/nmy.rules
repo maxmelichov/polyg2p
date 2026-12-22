@@ -1,0 +1,247 @@
+// Namuyi (Namuzi; Sichuan, China), the Latin transcription of Š. Pavlík as the English Wiktionary spells the language. No
+// spelling is in public use; this is the one in which texts and a dictionary list exist.
+// Sources: Š. Pavlík, "The Description of Namuzi Language" (Charles University 2017), the tables of initials, finals and tones and
+// the numerals; https://en.wiktionary.org/wiki/Wiktionary:About_Namuyi (tones after Li Jianfu 2017; hn xn written h x, ky khy also ty thy).
+// Tones: à ˥˧, a ˧, ā ˧˩, and in words of several syllables â ˥, ă ˨, á ˧˥.
+// Notation: c ch dzh sh zh are retroflex; ky khy gy t͡ɕ t͡ɕʰ d͡ʑ; gh ɢ, xr χ, hr ʁ; bb db pb tb are trilled (b͡ʙ d͡ʙ p͡ʙ t͡ʙ). ih is no vowel of
+// its own: ʙ̩ after a trill, ɯ after a retroflex, ɨ after s z ts; vih is v̩. ü is y after a palatal, else ʉ. a is ɑ after q gh xr hr
+// (Pavlík: can move back). h before a close or mid vowel is nasal with it (ɦ̃ĩ), and so is the vowel before it.
+// Numbers: Pavlík, 5.3.2.1; the tone of a unit in a compound (nyî, sô) is left as in the single word.
+name = Namuyi
+alias = namuzi naimuci
+script = Latn
+thousands = ,
+gold = nmy_latn_narrow
+
+[classes]
+V = a æ ɑ i e ɤ o u y ʉ ɨ ɯ ɚ
+VN = ã æ̃ ɑ̃ ĩ ẽ ɤ̃ õ ũ ỹ ʉ̃ ɨ̃ ɯ̃ ɚ̃
+S = v̩ ʙ̩
+VL = a ä e i o u ü
+T = A B C D E
+
+[pre]
+// the accent becomes a letter behind the vowel, then behind the whole vowel sign (uo, ih, er)
+à > aA
+à > aA
+ä̀ > äA
+è > eA
+è > eA
+ì > iA
+ì > iA
+ò > oA
+ò > oA
+ù > uA
+ù > uA
+ǜ > üA
+ǜ > üA
+ā > aB
+ā > aB
+ǟ > äB
+ǟ > äB
+ē > eB
+ē > eB
+ī > iB
+ī > iB
+ō > oB
+ō > oB
+ū > uB
+ū > uB
+ǖ > üB
+ǖ > üB
+â > aC
+â > aC
+ä̂ > äC
+ê > eC
+ê > eC
+î > iC
+î > iC
+ô > oC
+ô > oC
+û > uC
+û > uC
+ü̂ > üC
+ă > aD
+ă > aD
+ä̆ > äD
+ĕ > eD
+ĕ > eD
+ĭ > iD
+ĭ > iD
+ŏ > oD
+ŏ > oD
+ŭ > uD
+ŭ > uD
+ü̆ > üD
+á > aE
+á > aE
+ä́ > äE
+é > eE
+é > eE
+í > iE
+í > iE
+ó > oE
+ó > oE
+ú > uE
+ú > uE
+ǘ > üE
+ǘ > üE
+ǎ > aD
+ǎ > aD
+ä̌ > äD
+ě > eD
+ě > eD
+ǐ > iD
+ǐ > iD
+ǒ > oD
+ǒ > oD
+ǔ > uD
+ǔ > uD
+ǚ > üD
+ǚ > üD
+ä̑ > äC
+ü̑ > üC
+ȃ > aC
+ȏ > oC
+ȇ > eC
+ȋ > iC
+ȗ > uC
+{T}{VL} > {VL:2}{T:1}
+{T}h > h{T} / [ieu]_(#|~{VL})
+{T}r > r{T} / e_(#|~{VL})
+(’|'|-) > 0
+
+[map]
+a > a
+a > ɑ / (q|qh|gh|xr|hr)_
+ä > æ
+i > i
+// a retroflex stands only before a, u, o and ih (Pavlík), so i behind it is ih
+i > ɯ / (c|ch|dzh|sh|zh)_
+e > e
+eh > ɤ
+er > ɚ
+o > o
+u > u
+ü > ʉ
+ü > y / (ky|khy|gy|ny|ty|thy|y|j)_
+uh > ʉ
+ih > ɨ
+ih > ɯ / (c|ch|dzh|sh|zh)_
+ih > ʙ̩ / (bb|db|pb|tb)_
+vih > v̩
+ie > i̯e
+ia > i̯a
+io > i̯o
+ua > wa
+uo > wo
+uä > wæ
+b > b
+bb > b͡ʙ
+c > t͡ʂ
+ch > t͡ʂʰ
+d > d
+db > d͡ʙ
+dz > d͡z
+dzh > d͡ʐ
+f > f
+g > ɡ
+gh > ɢ
+gy > d͡ʑ
+h > ɦ
+h > ɦ̃ / _[ieou]
+hn > ɦ̃
+hr > ʁ
+j > j
+k > k
+kh > kʰ
+khy > t͡ɕʰ
+ky > t͡ɕ
+l > l
+lh > l̥
+m > m
+n > n
+ng > ŋ
+ngg > ŋɡ
+nkh > ŋkʰ
+ngh > ɴɢ
+nqh > ɴqʰ
+nxr > ɴχ
+ngy > nd͡ʑ
+ny > ɲ
+p > p
+pb > p͡ʙ
+ph > pʰ
+phs > pʰs
+phsh > pʰʂ
+psh > pʰʂ
+q > q
+qh > qʰ
+r > ɹ
+s > s
+sh > ʂ
+t > t
+t > t͡ɕ / _i
+tb > t͡ʙ
+th > tʰ
+th > t͡ɕʰ / _i
+thy > t͡ɕʰ
+ty > t͡ɕ
+ts > t͡s
+tsh > t͡sʰ
+v > v
+w > w
+x > x
+xn > x
+xr > χ
+y > j
+z > z
+zh > ʐ
+A > A
+B > B
+C > C
+D > D
+E > E
+
+[post]
+{V} > {VN} / ɦ̃_
+{V} > {VN} / _{T}?ɦ̃
+A > ˥˧
+B > ˧˩
+C > ˥
+D > ˨
+E > ˧˥
+// a syllable without a consonant begins with ʔ (the null initial)
+0 > ʔ / #_{V}
+// no accent: mid tone
+0 > ˧ / {V}_~({V}|{VN}|˥|˧|˨|̯)
+0 > ˧ / {VN}_~({V}|{VN}|˥|˧|˨)
+0 > ˧ / {S}_~(˥|˧|˨)
+
+[stress]
+none
+
+[num]
+%main
+1: khyì
+2: nyĭ
+3: sô
+4: zìh
+5: ngà
+6: qhvìh
+7: shìh
+8: hnì
+9: ngvìh
+10: xruò[>>]
+20: nyò[>>]
+30: suō[>>]
+40: zô[>>]
+50: ngò[>>]
+60: qhuò[>>]
+70: shò[>>]
+80: hniō[>>]
+90: nguò[>>]
+100: hniò[ >>]
+200: <<-hniò[ >>]
+1000: tbìh[ >>]
+2000: <<tbìh[ >>]

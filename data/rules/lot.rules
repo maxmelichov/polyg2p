@@ -1,0 +1,158 @@
+// Otuho (Lotuko, South Sudan), the spelling of present texts: ng for ŋ, h for the x of older books, doubled letters for the strong consonants.
+// Sources: H. Coates, "Otuho Phonology and Orthography", Occasional Papers in the Study of Sudanese Languages 4 (1985, Rosetta Project copy);
+// C. Muratori, "Grammatica Lotuxo" (1938): alphabet, letter by letter, and numbers.
+// Strong and weak: tt t, t θ; dd d, d a flap (tongue blade, written ɽ here); rr r, r ɾ; nn ll ww yy long. At the end of a word only the strong t d r occur.
+// h (x) varies between x ɣ h: read h. f and v are one sound: f. ' at the beginning of a word marks a strong consonant, at the end a glottal stop (mostly
+// left unwritten). Many texts double the letters irregularly, and then t and d come out weak. Vowels: the open and the close set are not told apart in this
+// spelling and are read a e i o u. Tone is not written; there is no stress mark (Muratori: the accent weighs little and is not to be confused with tone).
+// Numbers: Muratori, with his units joined by xo (h' before a vowel or ngwan) and tens, hundreds, thousands by iko. Zero is the English word.
+name = Otuho
+alias = lotuko lotuho lotuxo lot-ss
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+thousands = ,
+
+[classes]
+V = a e i o u
+C = t d r n l s y w
+
+[pre]
+[ʔꞌ] > ʼ
+[ẹɛ] > e
+[ọɔ] > o
+[ịɩɪ] > i
+[ụʊ] > u
+[áàạ] > a
+[éè] > e
+[íì] > i
+[óò] > o
+[úù] > u
+// Muratori's sign of a strong consonant at the beginning of a word
+ʼ{C} > {C}{C} / #_
+ñ > ŋ
+
+[map]
+a > a
+aa > aː
+e > e
+ee > eː
+i > i
+ii > iː
+o > o
+oo > oː
+u > u
+uu > uː
+b > b
+bb > b
+c > t͡ʃ
+cc > t͡ʃ
+ch > t͡ʃ
+d > ɽ
+d > d / _#
+dd > d
+f > f
+g > ɡ
+gg > ɡ
+h > h
+hh > h
+j > ɟ
+k > k
+kk > k
+l > l
+ll > lː
+m > m
+mm > m
+n > n
+nn > nː
+ng > ŋ
+ngg > ŋɡ
+ny > ɲ
+nyy > ɲj
+ŋ > ŋ
+p > p
+pp > p
+q > k
+r > ɾ
+r > r / _#
+rr > r
+s > s
+ss > s
+sh > ʃ
+t > θ
+t > t / _#
+tt > t
+v > f
+w > w
+ww > wː
+x > h
+y > j
+yy > jː
+z > z
+ʼ > 0
+ʼ > ʔ / {V}_#
+- > 0
+
+[stress]
+none
+
+[words]
+// written with a plain d, but strong (Muratori, Coates): all
+dang daŋ
+
+[symbols]
+& = iko
++ = iko
+
+[num]
+%card
+0: zero
+1: abotye
+2: arrehai
+3: hunihoi
+4: angwan
+5: miet
+6: ille
+7: hattarik
+8: hottohunik
+9: hottongwan
+10: ttomon[ >%ho>]
+20: atomwana <<[ >%ho>]
+100: essiha <<[ iko >>]
+1000: ttausand <<[ iko >>]
+1000000: millyon <<[ iko >>]
+%ho
+1: habotye
+2: harrehai
+3: ho hunihoi
+4: hangwan
+5: ho =%card=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

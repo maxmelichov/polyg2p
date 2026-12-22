@@ -1,0 +1,255 @@
+// Fur (poor'íŋ belé; Darfur, Sudan) in the Latin orthography of Kutsch Lojenga and Waag 2004, which writes tone.
+// Sources: https://en.wikipedia.org/wiki/Fur_language (sounds; letters a̱ ɨ ʉ ŋ ny; tone: acute high, circumflex falling, caron rising, no mark
+// low); https://github.com/oyd11/fur-language (summary of the orthography: a̱ ɨ ʉ are the +ATR vowels, j is ɟ, y is j, c f q x are not
+// used). That ɨ ʉ are the tense vowels and plain i u the lax ones was checked on words of https://starlingdb.org/new100/fur.pdf, which
+// quotes the same study in phonetic letters: eye (nʉ́ŋɨ́), ear (dɨ́ló) and new (dɨwwô) have i u there, tooth (dági) has not.
+// e o are ɛ ɔ; that they are raised beside tense vowels is said by some sources and denied by others: not written. p is said p to f.
+// The apostrophe parts the genitive ending (-ꞌŋ, -ꞌíŋ) from the noun and has no sound of its own in the sources.
+// Two vowel letters are a long vowel; the tones of its halves are written one after the other, equal ones once.
+// Numbers: left out: the list of github.com/numeralbank/channumerals has no vowel quality and an error in 60 to 90.
+name = Fur
+alias = fur-sudan konjara poor
+script = Latn
+thousands = ,
+status = unmeasured
+apostrophe = ʼ always
+
+[classes]
+V = a e i o u ɨ ʉ A
+C = b c d f g h j k l m n ŋ p q r s t v w x y z
+
+[pre]
+ʼ > 0
+ᵾ > ʉ
+ꞌ > 0
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+ɨ́ > ɨ1
+ʉ́ > ʉ1
+ǎ > a4
+ě > e4
+ǐ > i4
+ǒ > o4
+ǔ > u4
+ɨ̌ > ɨ4
+ʉ̌ > ʉ4
+â > a5
+ê > e5
+î > i5
+ô > o5
+û > u5
+ɨ̂ > ɨ5
+ʉ̂ > ʉ5
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+ɨ̀ > ɨ3
+ʉ̀ > ʉ3
+// the line below may come before or after the tone mark; A is the letter a with a line
+a1̱ > A1
+a3̱ > A3
+a4̱ > A4
+a5̱ > A5
+a̱ > A
+́ > 1
+̌ > 4
+̂ > 5
+̀ > 3
+̱ > 0
+0 > 3 / {V}_~(1|3|4|5)
+a1a1 > aa1
+a1a3 > aa13
+a1a4 > aa14
+a1a5 > aa15
+a3a1 > aa31
+a3a3 > aa3
+a3a4 > aa34
+a3a5 > aa35
+a4a1 > aa41
+a4a3 > aa43
+a4a4 > aa4
+a4a5 > aa45
+a5a1 > aa51
+a5a3 > aa53
+a5a4 > aa54
+a5a5 > aa5
+e1e1 > ee1
+e1e3 > ee13
+e1e4 > ee14
+e1e5 > ee15
+e3e1 > ee31
+e3e3 > ee3
+e3e4 > ee34
+e3e5 > ee35
+e4e1 > ee41
+e4e3 > ee43
+e4e4 > ee4
+e4e5 > ee45
+e5e1 > ee51
+e5e3 > ee53
+e5e4 > ee54
+e5e5 > ee5
+i1i1 > ii1
+i1i3 > ii13
+i1i4 > ii14
+i1i5 > ii15
+i3i1 > ii31
+i3i3 > ii3
+i3i4 > ii34
+i3i5 > ii35
+i4i1 > ii41
+i4i3 > ii43
+i4i4 > ii4
+i4i5 > ii45
+i5i1 > ii51
+i5i3 > ii53
+i5i4 > ii54
+i5i5 > ii5
+o1o1 > oo1
+o1o3 > oo13
+o1o4 > oo14
+o1o5 > oo15
+o3o1 > oo31
+o3o3 > oo3
+o3o4 > oo34
+o3o5 > oo35
+o4o1 > oo41
+o4o3 > oo43
+o4o4 > oo4
+o4o5 > oo45
+o5o1 > oo51
+o5o3 > oo53
+o5o4 > oo54
+o5o5 > oo5
+u1u1 > uu1
+u1u3 > uu13
+u1u4 > uu14
+u1u5 > uu15
+u3u1 > uu31
+u3u3 > uu3
+u3u4 > uu34
+u3u5 > uu35
+u4u1 > uu41
+u4u3 > uu43
+u4u4 > uu4
+u4u5 > uu45
+u5u1 > uu51
+u5u3 > uu53
+u5u4 > uu54
+u5u5 > uu5
+ɨ1ɨ1 > ɨɨ1
+ɨ1ɨ3 > ɨɨ13
+ɨ1ɨ4 > ɨɨ14
+ɨ1ɨ5 > ɨɨ15
+ɨ3ɨ1 > ɨɨ31
+ɨ3ɨ3 > ɨɨ3
+ɨ3ɨ4 > ɨɨ34
+ɨ3ɨ5 > ɨɨ35
+ɨ4ɨ1 > ɨɨ41
+ɨ4ɨ3 > ɨɨ43
+ɨ4ɨ4 > ɨɨ4
+ɨ4ɨ5 > ɨɨ45
+ɨ5ɨ1 > ɨɨ51
+ɨ5ɨ3 > ɨɨ53
+ɨ5ɨ4 > ɨɨ54
+ɨ5ɨ5 > ɨɨ5
+ʉ1ʉ1 > ʉʉ1
+ʉ1ʉ3 > ʉʉ13
+ʉ1ʉ4 > ʉʉ14
+ʉ1ʉ5 > ʉʉ15
+ʉ3ʉ1 > ʉʉ31
+ʉ3ʉ3 > ʉʉ3
+ʉ3ʉ4 > ʉʉ34
+ʉ3ʉ5 > ʉʉ35
+ʉ4ʉ1 > ʉʉ41
+ʉ4ʉ3 > ʉʉ43
+ʉ4ʉ4 > ʉʉ4
+ʉ4ʉ5 > ʉʉ45
+ʉ5ʉ1 > ʉʉ51
+ʉ5ʉ3 > ʉʉ53
+ʉ5ʉ4 > ʉʉ54
+ʉ5ʉ5 > ʉʉ5
+A1A1 > AA1
+A1A3 > AA13
+A1A4 > AA14
+A1A5 > AA15
+A3A1 > AA31
+A3A3 > AA3
+A3A4 > AA34
+A3A5 > AA35
+A4A1 > AA41
+A4A3 > AA43
+A4A4 > AA4
+A4A5 > AA45
+A5A1 > AA51
+A5A3 > AA53
+A5A4 > AA54
+A5A5 > AA5
+
+[map]
+1 > ˥
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+a > a
+A > ə
+e > ɛ
+i > ɪ
+o > ɔ
+u > ʊ
+ɨ > i
+ʉ > u
+aa > aː
+AA > əː
+ee > ɛː
+ii > ɪː
+oo > ɔː
+uu > ʊː
+ɨɨ > iː
+ʉʉ > uː
+b > b
+c > k
+d > d
+f > f
+g > ɡ
+h > h
+j > ɟ
+k > k
+l > l
+m > m
+n > n
+ny > ɲ
+ŋ > ŋ
+p > p
+q > k
+r > r
+s > s
+t > t
+v > v
+w > w
+x > ks
+y > j
+z > z
+bb > bː
+dd > dː
+gg > ɡː
+jj > ɟː
+kk > kː
+ll > lː
+mm > mː
+nn > nː
+ŋŋ > ŋː
+pp > pː
+rr > rː
+ss > sː
+tt > tː
+ww > wː
+yy > jː
+
+[stress]
+none

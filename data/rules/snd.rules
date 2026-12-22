@@ -1,0 +1,406 @@
+// Sindhi (Sindh and India), Arabic script of 52 letters; Devanagari (the Indian spelling) is read by the same file.
+// Sources, read 2026-12-22: en.wikipedia.org Sindhi_language (phonology after Nihalani 1995, the letter tables of both
+// scripts, the tables of pronouns and postpositions after Trumpp 1872); R. Ishida, r12a.github.io/scripts/arab/sd.html
+// (how vowels, nasals and the kinds of heh are written). Number words: Wikipedia (0 to 19), Sindhi in E. Chan, "Numeral
+// Systems of the World's Languages" (sounds up to 30 and the tens), UniNum (Ritchie et al. 2019, spelling of 21 to 99).
+// Symbols: Unicode CLDR (sd). The decimal word is the Urdu one in Sindhi form, not from a source.
+// The Arabic script leaves ə ɪ ʊ out (also at the end of the word, where most Sindhi words have one) and does not tell
+// iː from eː or oː from uː. Written marks are read. Without them the file is a guess: ə where two consonants need a
+// vowel, no vowel at the end, ي iː and و oː. Devanagari writes them all.
+// Not written: the lengthening of a consonant after a short vowel (automatic); the stress (no source states it).
+name = Sindhi
+alias = sd sindhi snd-arab snd-deva sd-pk sd-in
+script = Arab
+gold = snd_arab_narrow snd_arab_broad
+decimal = اَعشارِيو
+thousands = ,
+minus = ڪاٽو
+
+[classes]
+// Arabic consonant letters (without ا و ي ه after them see [pre]), with ھ as the sign of aspiration
+AC = ب ٻ ڀ ت ٿ ٽ ٺ ث پ ج ڄ ڃ چ ڇ ح خ د ڌ ڏ ڊ ڍ ذ ر ڙ ز ژ س ش ص ض ط ظ غ ف ڦ ق ڪ ک گ ڳ ڱ ل م ن ڻ ه
+AL = ب ٻ ڀ ت ٿ ٽ ٺ ث پ ج ڄ ڃ چ ڇ ح خ د ڌ ڏ ڊ ڍ ذ ر ڙ ز ژ س ش ص ض ط ظ غ ف ڦ ق ڪ ک گ ڳ ڱ ل م ن ڻ ه ھ
+AS = ڪ ک گ ج چ ڇ ٽ ٺ ڊ ڍ ت ٿ د ڌ ب ڀ ٻ
+A = َ ِ ُ
+// Devanagari
+C = क ख ग घ ङ च छ ज झ ञ ट ठ ड ढ ण त थ द ध न प फ ब भ म य र ल ळ व श ष स ह क़ ख़ ग़ ज़ ड़ ढ़ फ़ ॻ ॼ ॾ ॿ
+P = k kʰ ɡ ɡʱ ŋ t͡ʃ t͡ʃʰ d͡ʒ d͡ʒʱ ɲ ʈ ʈʰ ɖ ɖʱ ɳ t tʰ d dʱ n p pʰ b bʱ m j r l l ʋ ʂ ʂ s h q x ɣ z ɽ ɽʱ f ɠ ʄ ɗ ɓ
+M = ा ि ी ु ू े ै ो ौ
+S = ा ि ी ु ू ृ े ै ो ौ ॅ ॉ ् ़
+// phones
+O = ə ɪ ʊ iː uː aː eː oː ɛː ɔː
+N = ə̃ ɪ̃ ʊ̃ ĩː ũː ãː ẽː õː ɛ̃ː ɔ̃ː
+K = k kʰ ɡ ɡʱ ŋ t͡ʃ t͡ʃʰ d͡ʒ d͡ʒʱ ɲ ʈ ʈʰ ɖ ɖʱ ɳ t tʰ d dʱ n p pʰ b bʱ m j r l ʋ ʂ ʒ s h q x ɣ z ɽ ɽʱ f ɠ ʄ ɗ ɓ
+T = k kʰ ɡ ɡʱ t͡ʃ t͡ʃʰ d͡ʒ d͡ʒʱ ʈ ʈʰ ɖ ɖʱ t tʰ d dʱ b bʱ ɓ
+
+[text]
+[‌‍ـ] > 0
+ھ > ه
+ك > ڪ
+(ی|ى) > ي
+ۃ > ة
+؛ > ;
+⁏ > ;
+، > ,
+⹁ > ,
+۔ > .
+؟ > \?
+// the two signs that are words: "and", "in"
+۽ > اَين
+۾ > مين
+: > ः / {letter}_{letter}
+
+[pre]
+{M}़ > ़{M}
+(أ|إ|ٱ) > ا
+{A}ّ > {A}
+// a consonant after a short vowel is long by itself
+ّ > 0
+// aspirates written with heh: جه گه ڙه; the heh after them at the end is only a sign
+جه > جھ
+گه > گھ
+ڙه > ڙھ
+(ه|ہ) > 0 / ھ_#
+ہ > 0 / [اوي]_#
+ہ > ه
+// heh after a consonant at the end stands for ə
+ه > َ / {AC}_#
+ة > ت
+// ع: no sound of its own beside a vowel letter, else ə
+ع > اَ / #_و
+ع > 0 / _[اويآ] | [اويآ]_ | _{A} | {A}_
+ع > اِ / #_ي
+ع > ا / #_
+ع > َ
+// hamza on ي: a seat for the vowel
+(ئ|يئ) > E / {AL}_{AC}
+ئ > َئ / {AL}_
+ئ > ِ / [او]_{AC}
+ؤ > َو / {AL}_
+ؤ > و
+ء > َ / [اوي]_#
+// nasal vowels: نه inside the word (not انهن), a last ين ون, and ان of a short word
+ن > ں / #{AC}{A}?_ه{A}?ن | {AC}{A}_ه{A}?ن | [وي]_ه{A}?ن | {*}ا_ه{A}?ن
+ن > ں / ںه{A}?_#
+ن > ں / {AC}ي_# | ئي_# | [يئ]و_# | {AC}و_# | #{AC}ا_# | #اسا_# | يا_#
+// • = no vowel is written between these two consonants
+0 > • / {AL}_{AC} | #[وي]_{AC} | #{AL}_و[اآي] | [اآ]و_{AC}
+• > 0 / {*}ن_{AS}
+
+[map]
+ب > b
+ٻ > ɓ
+ڀ > bʱ
+ت > t
+ٿ > tʰ
+ٽ > ʈ
+ٺ > ʈʰ
+ث > s
+پ > p
+ج > d͡ʒ
+جھ > d͡ʒʱ
+ڄ > ʄ
+ڃ > ɲ
+چ > t͡ʃ
+ڇ > t͡ʃʰ
+ح > h
+خ > x
+د > d
+ڌ > dʱ
+ڏ > ɗ
+ڊ > ɖ
+ڍ > ɖʱ
+ذ > z
+ر > r
+ڙ > ɽ
+ڙھ > ɽʱ
+ز > z
+ژ > ʒ
+س > s
+ش > ʂ
+ص > s
+ض > z
+ط > t
+ظ > z
+غ > ɣ
+ف > f
+ڦ > pʰ
+ق > q
+ڪ > k
+ک > kʰ
+گ > ɡ
+گھ > ɡʱ
+ڳ > ɠ
+ڱ > ŋ
+ل > l
+م > m
+ن > n
+ڻ > ɳ
+ه > h
+ھ > 0
+ں > X
+ں > ə̃ / {AC}_
+• > ·
+E > ɪə
+// vowels
+َ > ə
+ِ > ɪ
+ُ > ʊ
+ْ > 0
+ٰ > aː
+ً > ən
+آ > aː
+ا > aː
+َا > aː
+ئ > 0
+ء > 0
+ا > 0 / #_{A}
+ا > ə / #_
+اي > eː / #_
+او > oː / #_
+ي > iː
+ي > j / #_ | _[اآ] | _و~([ايآ]|{A}) | [اآ]_ | _{A}
+ي > iː / [اآ]_#
+ي > iː / _ء
+// in a word with marks a bare ي is eː
+ي > eː / {A}{*}*{AL}_~{A} | {AL}_~{A}{*}*{A}
+ِي > iː
+ِي > ɪj / _[اوآ] | _{A}
+َي > ɛː
+َي > əj / _[اوآ] | _{A}
+و > oː
+و > uː / _ں#
+و > ʋ / #_ | _[ايآ] | [اآ]_ | _{A}
+ُو > uː
+َو > ɔː
+َو > əʋ / _[ايآ] | _{A}
+// Devanagari
+अ > ə
+आ > aː
+इ > ɪ
+ई > iː
+उ > ʊ
+ऊ > uː
+ऋ > rɪ
+ए > eː
+ऐ > ɛː
+ओ > oː
+औ > ɔː
+ऍ > ɛː
+ऑ > ɔː
+ा > aː
+ि > ɪ
+ी > iː
+ु > ʊ
+ू > uː
+ृ > rɪ
+े > eː
+ै > ɛː
+ो > oː
+ौ > ɔː
+ॅ > ɛː
+ॉ > ɔː
+् > 0
+़ > 0
+ः > h
+ँ > X
+ं > X
+ं > ŋ / _[कखगघङॻ]
+ं > ɲ / _[चछजझञॼ]
+ं > ɳ / _[टठडढणॾ]
+ं > n / _[तथदधन]
+ं > m / _[पफबभमॿ]
+{C} > {P}
+{C} > {P}ə / _~{S}
+
+[post]
+{O}X > {N}
+X > 0
+// where a short vowel has to stand: after the first consonant of the word, before a last consonant, and in a group of
+// three; from the right (səmənd, məsəlmaːn, moːkləɳ)
+· << ə / _{K}# | _{K}{K} | _{K}· | #{K}_ | n{T}_
+· > 0
+// ɪ before j after the first consonant (siːaːroː is sɪjaːroː)
+0 > ɪ / #{K}_j
+n > ŋ / _k | _kʰ | _ɡ | _ɡʱ
+n > ɲ / _t͡ʃ | _t͡ʃʰ | _d͡ʒ | _d͡ʒʱ
+n > ɳ / _ʈ | _ʈʰ | _ɖ | _ɖʱ
+n > m / _b | _bʱ | _ɓ
+
+[stress]
+none
+
+[words]
+// from the tables of pronouns, postpositions and numerals in the sources
+اَين ɛ̃ː
+مين mẽː
+هڪ hɪkʊ
+ٻه ɓə
+ٽي ʈeː
+چار t͡ʃaːrɪ
+پنج pəɲd͡ʒə
+ست sətə
+اٺ əʈʰə
+نو nəʋə
+نون nəʋə̃
+سئو səʊ
+سؤ səʊ
+کي kʰeː
+تي teː
+ڪري kəreː
+آهي aːheː
+آهن aːhɪnɪ
+ان ɪn
+اهو ɪhoː
+اها ɪhaː
+هو huː
+هي hiː
+هن hɪnə
+هنن hɪnənɪ
+انهن ɪnʱənɪ
+مون mũː
+تون tũː
+توهان təʋʱãː
+توهين təʋʱĩː
+منهنجو mũhɪ̃d͡ʒoː
+تنهنجو tũhɪ̃d͡ʒoː
+جنهن d͡ʒə̃hɪ̃
+ڪنهن kə̃hɪ̃
+تنهن tə̃hɪ̃
+جن d͡ʒɪnɪ
+ڪن kɪnɪ
+جيڪو d͡ʒeːkoː
+تيڪو teːkoː
+ڪير keːrʊ
+ڪي keː
+اندر əndərɪ
+ٻاهر ɓaːhərɪ
+وچ ʋɪt͡ʃɪ
+ويجهو ʋeːd͡ʒʱoː
+باري baːreː
+ذريعي zəriːeː
+واسطي ʋaːsteː
+پاسي paːseː
+ساڻ saːɳʊ
+وانگر ʋãːɡʊrʊ
+سنڌي sɪndʱiː
+سنڌ sɪndʱə
+پاڪستان paːkɪstaːn
+
+[num]
+0: ٻُڙِي
+1: هڪ
+2: ٻه
+3: ٽي
+4: چار
+5: پنج
+6: ڇهه
+7: ست
+8: اٺ
+9: نو
+10: ڏهه
+11: يارَنهَن
+12: ٻارَنهَن
+13: تيرَنهَن
+14: چوڏَنهَن
+15: پَندرَنهَن
+16: سورَنهَن
+17: سَترَنهَن
+18: اَرِڙَنهَن
+19: اُڻوِيهه
+20: وِيهه
+21: ايڪِيهه
+22: ٻاوِيهه
+23: ٽيوِيهه
+24: چووِيهه
+25: پَنجَوِيهه
+26: ڇَهَوِيهه
+27: سَتاوِيهه
+28: اَٺاوِيهه
+29: اُڻَٽِيهه
+30: ٽِيهه
+31: ايڪٽِيهه
+32: ٻَٽِيهه
+33: ٽيٽِيهه
+34: چوٽِيهه
+35: پَنجَٽِيهه
+36: ڇَهَٽِيهه
+37: سَتَٽِيهه
+38: اَٺَٽِيهه
+39: اُڻيتالِيهه
+40: چالِيهه
+41: ايڪيتالِيهه
+42: ٻائيتالِيهه
+43: ٽيتالِيهه
+44: چوئيتالِيهه
+45: پَنجيتالِيهه
+46: ڇَهيتالِيهه
+47: سَتيتالِيهه
+48: اَٺيتالِيهه
+49: اُڻوَنجاهُ
+50: پَنجاهُ
+51: ايڪوَنجاهُ
+52: ٻاوَنجاهُ
+53: ٽيوَنجاهُ
+54: چووَنجاهُ
+55: پَنجوَنجاهُ
+56: ڇَهوَنجاهُ
+57: سَتوَنجاهُ
+58: اَٺوَنجاهُ
+59: اُڻاهَٺِ
+60: سَٺِ
+61: ايڪاهَٺِ
+62: ٻاهَٺِ
+63: ٽيهَٺِ
+64: چوهَٺِ
+65: پَنجَهَٺِ
+66: ڇَهاهَٺِ
+67: سَتَهَٺِ
+68: اَٺَهَٺِ
+69: اُڻَهَتَرِ
+70: سَتَرِ
+71: ايڪَهَتَرِ
+72: ٻَهَتَرِ
+73: ٽيهَتَرِ
+74: چوهَتَرِ
+75: پَنجَهَتَرِ
+76: ڇَهَتَرِ
+77: سَتَهَتَرِ
+78: اَٺَهَتَرِ
+79: اُڻاسِي
+80: اَسِي
+81: ايڪاسِي
+82: ٻَياسِي
+83: ٽِياسِي
+84: چورَاسِي
+85: پَنجاسِي
+86: ڇَهاسِي
+87: سَتاسِي
+88: اَٺاسِي
+89: اُڻانَوي
+90: نَوي
+91: ايڪانَوي
+92: ٻِيانَوي
+93: ٽِيانَوي
+94: چورَانَوي
+95: پَنجانَوي
+96: ڇَهانَوي
+97: سَتانَوي
+98: اَٺانَوي
+99: نَوانَوي
+100: << سئو[ >>]
+1000: << هَزارَ[ >>]
+100000: << لَکَ[ >>]
+10000000: << ڪِروڙَ[ >>]
+
+[symbols]
+% = سيڪِڙو
+& = ۽
++ = واڌو
+= = بَرابَرِ
+@ = ايٽ
+° = ڊِگري
+$ = ڊالَرَ
+£ = پائونڊَ
+¥ = يين
+€ = يورو

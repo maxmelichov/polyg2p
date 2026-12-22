@@ -1,0 +1,181 @@
+// Kabiyè (Togo, Benin), standard orthography of the Académie Kabiyè.
+// Sources: Wikipedia "Kabiye language" (letters and phonemes, allophones of ɖ, the vowels written with ɣ); C. Padayodi, "Kabiye", Journal of the
+// International Phonetic Association 38 (2008) (letter values, ɖ = ʈ at the beginning, ɽ between vowels).
+// A vowel with ɣ is a long unrounded back vowel (aɣ ɑː, ɛɣ ʌː, eɣ ɤː, iɣ and ɩɣ ɯː). ñ is ɲ, y is j, j is d͡ʒ, c is t͡ʃ.
+// Tone is not in the spelling; a written mark is read, nothing is guessed.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Kabiyé", in the spelling; 60 with hiu waa (ten times), 70 to 90 with hiu waa nii.
+name = Kabiyè
+alias = kabiye kabye kabre kbp-tg
+script = Latn
+status = unmeasured
+
+[classes]
+V = a e ɛ i ɩ o ɔ u ʊ
+T = 1 2 3 4 5
+C = b c d ɖ f g h j k l m n ñ ŋ p r s t v w y z
+
+[pre]
+[ͻᴐ] > ɔ
+[εԑ] > ɛ
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+ń > n1
+ḿ > m1
+́ > 1
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+ǹ > n3
+̀ > 3
+ā > a2
+ē > e2
+ī > i2
+ō > o2
+ū > u2
+̄ > 2
+ǎ > a4
+ě > e4
+ǐ > i4
+ǒ > o4
+ǔ > u4
+̌ > 4
+â > a5
+ê > e5
+î > i5
+ô > o5
+û > u5
+̂ > 5
+ι > ɩ
+[υʋ] > ʊ
+γ > ɣ
+ñ > ñ
+['’ʼ‘] > 0
+
+[map]
+1 > ˥
+2 > ˧
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+// a nasal before a consonant at the beginning of the word, or alone, is a syllable
+ŋ > ŋ̩ / #_{C} | #_# | _{T}
+m > m̩ / #_{C} | #_# | _{T}
+n > n̩ / #_{C} | #_# | _{T}
+// letters
+a > a
+aa > aː
+e > e
+ee > eː
+ɛ > ɛ
+ɛɛ > ɛː
+i > i
+ii > iː
+ɩ > ɪ
+ɩɩ > ɪː
+o > o
+oo > oː
+ɔ > ɔ
+ɔɔ > ɔː
+u > u
+uu > uː
+ʊ > ʊ
+ʊʊ > ʊː
+aɣ > ɑː / _~{V}
+ɛɣ > ʌː / _~{V}
+eɣ > ɤː / _~{V}
+iɣ > ɯː / _~{V}
+ɩɣ > ɯː / _~{V}
+ɣ > ɣ
+b > b
+c > t͡ʃ
+d > d
+ɖ > ɖ
+ɖ > ʈ / #_
+ɖ > ɽ / {V}_{V}
+f > f
+g > ɡ
+gb > ɡ͡b
+h > h
+j > d͡ʒ
+k > k
+kp > k͡p
+l > l
+m > m
+n > n
+ñ > ɲ
+ŋ > ŋ
+p > p
+q > k
+r > r
+s > s
+t > t
+v > v
+w > w
+x > ks
+y > j
+z > z
+
+[stress]
+none
+
+[num]
+%card
+1: kʊyʊm
+2: naalɛ
+3: naadozo
+4: naanza
+5: kagbaanzɩ
+6: loɖo
+7: lʊbɛ
+8: lutozo
+9: nakʊ
+10: hiu[ nɛ >>]
+20: nɛɛlɛ[ nɛ >>]
+30: niidozo[ nɛ >>]
+40: niinaza[ nɛ >>]
+50: niinʊwa[ nɛ >>]
+60: hiu waa <<[ nɛ >>]
+70: hiu waa nii <<[ nɛ >>]
+100: mɩnʊʊ[ nɛ >>]
+200: nasɩlɛ[ nɛ >>]
+300: alfa <<[ nɛ >>]
+1000: kudoku[ nɛ >>]
+2000: kudokiŋ <<[ nɛ >>]
+1000000: miliyɔɔ kʊyʊm[ nɛ >>]
+2000000: miliyɔɔnaa <<[ nɛ >>]
+
+[symbols]
+& = nɛ
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

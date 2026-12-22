@@ -1,0 +1,17 @@
+# Sindhi (`snd`)
+
+Rules in `data/rules/snd.rules`: the Arabic script of 52 letters and, in the same file, the Devanagari spelling of India. Implosives,
+aspirates, ʂ, nasal vowels from ن.
+**The short vowels are a guess.** The Arabic script leaves out ə ɪ ʊ and does not tell iː from eː or oː from uː. The file puts ə where two
+consonants need a vowel, nothing at the end of a word, iː for ي and oː for و; about 55 frequent words are listed. Written
+marks are read, and Devanagari has all vowels.
+
+**Score.** Reference: WikiPron `snd_arab_narrow` and `snd_arab_broad` (CC BY-SA, evaluation only). Development part, 472 words:
+32.0%, 25.2% phone errors; with the folds of `tools/collapse_snd.py` (notation, final short vowel) 58.1%, 13.8%. Most errors are ə for ɪ or ʊ.
+
+Sources: Wikipedia "Sindhi language", "Sindhi transliteration"; r12a.github.io Sindhi orthography notes; E. Chan and UniNum (numerals); CLDR.
+
+Known gaps: no reading model for the vowels (as Urdu has); no stress; ان ين ون at the end are nasal only by rule; numbers 21 to 99
+have the spelling of UniNum with the vowels of the words around them; the decimal word is not from a source.
+
+**Test.** Words with sha256 % 5 = 0 were kept apart and scored once (2026-12-22): **63.4%** of 112 words, 13.0% phone errors (without the folds of `tools/collapse_snd.py`: 34.8%).

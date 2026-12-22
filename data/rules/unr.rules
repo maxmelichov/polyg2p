@@ -1,0 +1,179 @@
+// Mundari (Jharkhand, Odisha, West Bengal), in its own alphabet Mundari Bani (Nag Mundari) and in Devanagari.
+// Sources: Wikipedia "Mundari Bani" (each letter with its Devanagari letter and IPA) and "Mundari language" (sounds after Osada 2008; the number
+// table to a lakh), R. Ishida, "Nag Mundari" orthography notes (the sign for w, the check mark).
+// Mundari Bani writes every sound: 𞓭 length, 𞓬 a nasal vowel, 𞓮 a w before the vowel it stands on, 𞓫 the checked b, d at the end (ʔb ʔd).
+// Devanagari: both अ and आ are a, visarga is ʔ, the inherent vowel is dropped at the end of a word and between VC and CV (मियद mijad̪, उपनिआ upnia).
+// Length and nasal vowels are not contrastive (Osada), so only written ones appear. No description of word stress was found, so none is written.
+// Numbers count by twenties. 500 to 900 and the like use the counting form (moɽea saye), which the sources do not show; zero is the Indian word.
+name = Mundari
+alias = mundari unr-nagm unr-deva unr-in muw
+script = Nagm
+status = unmeasured
+thousands = ,
+
+[classes]
+N = 𞓑 𞓒 𞓓 𞓔 𞓖 𞓗 𞓘 𞓙 𞓛 𞓜 𞓝 𞓞 𞓠 𞓡 𞓢 𞓣 𞓥 𞓦 𞓧 𞓨 𞓩 𞓪
+NP = p l j ŋ d͡ʑ b ɲ ʔ s ɖ t̪ h t͡ɕ d̪ k r ɳ ɡ m n ʈ ɽ
+W = 𞓐 𞓕 𞓚 𞓟 𞓤
+WP = o a i u e
+WN = õ ã ĩ ũ ẽ
+C = क ख ग घ ङ च छ ज झ ञ ट ठ ड ढ ण त थ द ध न प फ ब भ म य र ल ळ व श ष स ह
+P = k kʰ ɡ ɡʱ ŋ t͡ɕ t͡ɕʰ d͡ʑ d͡ʑʱ ɲ ʈ ʈʰ ɖ ɖʱ ɳ t̪ t̪ʰ d̪ d̪ʱ n p pʰ b bʱ m j r l ɽ w s s s h
+M = ा ि ी ु ू े ै ो ौ
+MP = a i i u u e ai o au
+I = अ आ इ ई उ ऊ ए ऐ ओ औ
+IP = a a i i u u e ai o au
+O = a i u e o ã ĩ ũ ẽ õ
+OP = ã ĩ ũ ẽ õ ã ĩ ũ ẽ õ
+
+X = ा ि ी ु ू े ै ो ौ अ आ इ ई उ ऊ ए ऐ ओ औ A
+
+[text]
+[‌‍] > 0
+𞓰 > 0
+𞓱 > 1
+𞓲 > 2
+𞓳 > 3
+𞓴 > 4
+𞓵 > 5
+𞓶 > 6
+𞓷 > 7
+𞓸 > 8
+𞓹 > 9
+
+[pre]
+ड़ > ड़
+ढ़ > ढ़
+य़ > य
+// the inherent vowel A
+0 > A / {C}_~[ािीुूेैोौृ़्]
+0 > A / {C}़_~[ािीुूेैोौृ्]
+A > 0 / {C}_# | {C}़_#
+A > 0 / {X}{C}_{C}{X} | {X}{C}_{C}़{X} | {X}{C}़_{C}{X}
+
+[map]
+{N} > {NP}
+𞓢𞓞 > kʰ
+𞓦𞓞 > ɡʱ
+𞓠𞓞 > t͡ɕʰ
+𞓖𞓞 > d͡ʑʱ
+𞓩𞓞 > ʈʰ
+𞓜𞓞 > ɖʱ
+𞓝𞓞 > t̪ʰ
+𞓡𞓞 > d̪ʱ
+𞓑𞓞 > pʰ
+𞓗𞓞 > bʱ
+𞓛𞓯 > ɕ
+{W} > {WP}
+{W}𞓬 > {WN}
+{W}𞓭 > {WP}ː
+{W}𞓮 > w {WP}
+{W}𞓮𞓬 > w {WN}
+{W}𞓮𞓬 > w {WN}
+𞓐𞓯 > ɔ
+𞓫 > ʔ / _(𞓗|𞓡)#
+𞓫 > 0
+𞓬 > 0
+𞓭 > 0
+𞓮 > w
+𞓯 > 0
+A > a
+{C} > {P}
+ड़ > ɽ
+ढ़ > ɽ
+क़ > k
+ख़ > kʰ
+ग़ > ɡ
+ज़ > d͡ʑ
+फ़ > pʰ
+{M} > {MP}
+{I} > {IP}
+ऋ > r i
+ृ > r i
+् > 0
+़ > 0
+ः > ʔ
+ँ > X
+ं > ŋ
+ं > m / _[पफबभम]
+ं > n / _[तथदधनस]
+ं > ɳ / _[टठडढ]
+ं > ɲ / _[चछजझ]
+ऽ > 0
+॰ > 0
+‐ > 0
+- > 0
+
+[post]
+n > ɳ / _(ʈ|ʈʰ|ɖ|ɖʱ)
+n > ɲ / _(t͡ɕ|d͡ʑ)
+{O}X > {OP}
+X > 0
+
+[stress]
+none
+
+[num]
+%main
+0: 𞓛𞓟𞓨
+1: 𞓧𞓚𞓓𞓕𞓡
+2: 𞓗𞓕𞓣𞓚𞓕
+3: 𞓕𞓑𞓚𞓕
+4: 𞓟𞓑𞓟𞓨𞓚𞓕
+5: 𞓧𞓐𞓪𞓤𞓕
+6: 𞓝𞓟𞓣𞓚𞓕
+7: 𞓤𞓓𞓕
+8: 𞓚𞓣𞓚𞓒𞓚𞓕
+9: 𞓕𞓣𞓤𞓕
+10: 𞓦𞓤𞓒𞓤𞓕
+11: 𞓦𞓤𞓒 >>
+20: 𞓧𞓚𞓡 𞓞𞓚𞓛𞓚
+21: 𞓞𞓚𞓛𞓚 >>
+30: 𞓧𞓚𞓡 𞓞𞓚𞓛𞓚 𞓦𞓤𞓒
+31: 𞓞𞓚𞓛𞓚 𞓦𞓤𞓒 >>
+40: 𞓗𞓕𞓣 𞓞𞓚𞓛𞓚[ >>]
+50: 𞓗𞓕𞓣 𞓞𞓚𞓛𞓚 𞓦𞓤𞓒[ >>]
+60: 𞓕𞓑𞓚 𞓞𞓚𞓛𞓚[ >>]
+70: 𞓕𞓑𞓚 𞓞𞓚𞓛𞓚 𞓦𞓤𞓒[ >>]
+80: 𞓟𞓑𞓟𞓨 𞓞𞓚𞓛𞓚[ >>]
+90: 𞓟𞓑𞓟𞓨 𞓞𞓚𞓛𞓚 𞓦𞓤𞓒[ >>]
+100: <%att< 𞓛𞓕𞓓𞓤[ >>]
+1000: <%att< 𞓞𞓕𞓖𞓕𞓣[ >>]
+100000: <%att< 𞓒𞓕𞓢[ >>]
+%att
+0: =%main=
+1: 𞓧𞓚𞓡
+2: 𞓗𞓕𞓣
+3: 𞓕𞓑𞓚
+4: 𞓟𞓑𞓟𞓨
+5: =%main=
+10: 𞓦𞓤𞓒[ >>]
+20: =%main=
+
+[letters]
+a = ej
+b = bi
+c = si
+d = di
+e = i
+f = ef
+g = d͡ʒi
+h = ejt͡ʃ
+i = aj
+j = d͡ʒej
+k = kej
+l = el
+m = em
+n = en
+o = ow
+p = pi
+q = kju
+r = ar
+s = es
+t = ti
+u = ju
+v = vi
+w = dabolju
+x = eks
+y = waj
+z = zi

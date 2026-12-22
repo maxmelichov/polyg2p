@@ -1,0 +1,189 @@
+// Ga (Accra, Ghana), standard orthography.
+// Sources: Wikipedia "Ga language" (phonology, alphabet, digraphs and trigraphs, syllabic nasals); French Wikipedia "Ga (langue)".
+// The spelling does not write tone; a written mark is read (˥ acute, ˩ grave), nothing is guessed. Nasal vowels only where the tilde is written.
+// Numbers: the Ga number module of the English Wiktionary (1 to 21, 100, 1000; tens nyɔŋmai + unit); 200 and 2000 take the same plural -i.
+name = Ga
+alias = gaa-gh
+script = Latn
+status = unmeasured
+thousands = ,
+
+[classes]
+V = a e ɛ i o ɔ u
+T = 1 2 3 4 5
+C = b c d f g h j k m n ŋ p q r s t v x z
+
+[pre]
+[ͻᴐ] > ɔ
+ε > ɛ
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+ń > n1
+ḿ > m1
+́ > 1
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+ǹ > n3
+̀ > 3
+ā > a2
+ē > e2
+ī > i2
+ō > o2
+ū > u2
+̄ > 2
+ǎ > a4
+ě > e4
+ǐ > i4
+ǒ > o4
+ǔ > u4
+ň > n4
+̌ > 4
+â > a5
+ê > e5
+î > i5
+ô > o5
+û > u5
+̂ > 5
+['’ʼ] > 0
+
+[map]
+1 > ˥
+2 > ˧
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+a > a
+e > e
+ɛ > ɛ
+i > i
+o > o
+ɔ > ɔ
+u > u
+ã > ã
+ɛ̃ > ɛ̃
+ĩ > ĩ
+ɔ̃ > ɔ̃
+ũ > ũ
+// doubled vowels are long, tripled ones extra long (written long)
+aa > aː
+ee > eː
+ɛɛ > ɛː
+ii > iː
+oo > oː
+ɔɔ > ɔː
+uu > uː
+aaa > aː
+eee > eː
+ɛɛɛ > ɛː
+iii > iː
+ooo > oː
+ɔɔɔ > ɔː
+uuu > uː
+// a tilde on the first letter of a long vowel
+ãa > ãː
+ɛ̃ɛ > ɛ̃ː
+ĩi > ĩː
+ɔ̃ɔ > ɔ̃ː
+ũu > ũː
+b > b
+c > k
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+gb > ɡ͡b
+gw > ɡʷ
+h > h
+hw > hʷ
+j > d͡ʒ
+jw > d͡ʒʷ
+k > k
+kp > k͡p
+kw > kʷ
+l > l
+m > m
+mm > mː / _#
+n > n
+nn > nː / _#
+ŋ > ŋ
+ŋŋ > ŋː / _#
+ŋm > ŋ͡m
+ŋw > ŋʷ
+ny > ɲ
+// a nasal at the beginning before a consonant other than l is a syllable: ŋshɔ
+m > m̩ / #_{C} | _{T}
+n > n̩ / #_{C} | _{T}
+ŋ > ŋ̩ / #_{C} | _{T}
+p > p
+q > k
+// r is the sound of l between a consonant and a vowel
+r > ɹ
+s > s
+sh > ʃ
+shw > ʃʷ
+t > t
+ts > t͡ʃ
+tsw > t͡ʃʷ
+v > v
+w > w
+x > ks
+y > j
+y > i / {C}_#
+z > z
+
+[stress]
+none
+
+[num]
+1: ekome
+2: enyɔ
+3: etɛ
+4: ejwɛ
+5: enumɔ
+6: ekpaa
+7: kpawo
+8: kpaanyɔ
+9: nɛɛhu
+10: nyɔŋma[ kɛ >>]
+20: nyɔŋmai <<[ kɛ >>]
+100: oha[ kɛ >>]
+200: ohai <<[ kɛ >>]
+1000: akpe[ kɛ >>]
+2000: akpei <<[ kɛ >>]
+
+[symbols]
+& = kɛ
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

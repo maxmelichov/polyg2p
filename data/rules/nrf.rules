@@ -1,0 +1,231 @@
+// Jèrriais, the Norman of Jersey, in the standard spelling of the Office du Jèrriais.
+// Sources: Wikipedia "Jèrriais" (tables of consonants and vowels, th, length, C'C); French Wikipedia "Jersiais" (li ly, ou as w); Office du
+// Jèrriais, "Numbers 1 to 10" (iun, chîn, quat', dgiêx, vîngt-tch'ieune); numbersdata.com "Numbers in Jèrriais" (11 to 90).
+// th is ð, θ beside a voiceless consonant; tch t͡ʃ, dg d͡ʒ; ch ʃ; l before i or y and a vowel is silent (pliat pjat), but not in l'y; ngn gn ɲ;
+// the circumflex is a long vowel; ou before a vowel is w; C'C is a long consonant (pâl'la). r, d, p, s, t, x, z at the end are silent.
+// en is ɑ̃ here: the vowel table of the page (marked as unsourced there) gives ɛ̃, the word list ɑ̃. ein and ien are ɛ̃.
+// h is written both sounded and silent; silent here in histouaithe, heuthe, houme and before ui, sounded elsewhere.
+// Stress on the last syllable, as in French; no description of it was found.
+name = Jèrriais
+alias = nrf-je jerriais
+script = Latn
+gold = nrf_latn_broad
+status = indicative
+thousands = ,
+
+[classes]
+V = a e i o u y à â é è ê ë î ï ô û ŷ ù
+C = b c ç d f g h j k l m n p q r s t v w x z
+F = e i y é è ê ë î ï ŷ
+T = p t k f s ʃ t͡ʃ
+S = p b t d k ɡ f v s z ʃ ʒ m n l r ð θ
+
+[pre]
+aïe > aii / _#
+
+[map]
+a > a
+à > a
+â > aː
+ai > ɛ
+aî > ɛː
+aï > ai
+au > ɔ
+aû > ɔː
+an > ɑ̃ / _{C} | _#
+ân > ɑ̃ː / _{C} | _#
+am > ɑ̃ / _[bp]
+aun > ɑ̃ / _{C}
+b > b
+bb > b
+c > k
+c > s / _{F}
+cc > k
+ç > s
+ch > ʃ
+d > d
+dd > d
+dg > d͡ʒ
+dgi > d͡ʒ / _[eaoêéu]
+e > ə
+e > ɛ / _{C}{C} | _{C}#
+e > 0 / {V}{C}+_# | {V}{C}+_s# | {V}_# | {V}_s#
+e > 0 / '{C}+_#
+er > e / {C}_# | i_# | y_#
+ez > e / _#
+et > ɛ / _#
+é > e
+è > ɛ
+ê > ɛː
+ée > eː
+ei > e
+eî > eː
+ein > ɛ̃ / _{C} | _#
+eu > œ
+eu > ø / _# | _x# | _s#
+eû > øː
+en > ɑ̃ / _{C} | _#
+ên > ɑ̃ː / _{C} | _#
+em > ɑ̃ / _[bp]
+ien > jɛ̃ / _{C} | _#
+ie > i / _# | _s#
+aill > aj / _{V}
+aille > aj / _s?#
+eill > ej / _{V}
+ouill > uj / _{V}
+f > f
+ff > f
+g > ɡ
+g > ʒ / _{F} | _'n
+gu > ɡ / _{F}
+gn > ɲ
+ngn > ɲ
+h > h
+h > 0 / #_(ist|eu[rt]|oum) | _ui | {V}_{V}
+i > i
+i > j / _{V} | {V}_{V}
+î > iː
+in > ẽ / _{C} | _#
+în > ẽː / _{C} | _#
+îngt > ẽː / _s?#
+ill > ij
+ill > j / {V}_
+ille > j / {V}_#
+j > ʒ
+k > k
+ck > k
+l > l
+l > 0 / _i[aoueéèêâôî] | _y{V}
+ll > l
+m > m
+mm > m
+n > n
+nn > n
+o > o
+o > ɔ / _{C}{C} | _{C}# | _{C}e#
+ô > oː
+oe > ø
+oê > øː
+òe > œ
+òê > œː
+oeu > œ
+œu > ø
+œ > œ
+oi > wa
+on > õ / _{C} | _#
+ôn > õː / _{C} | _#
+om > õ / _[bp]
+ou > u
+ou > w / _[aeiéèêâoî]
+ou > u / _e# | _es#
+oû > uː
+p > p
+pp > p
+ph > f
+q > k
+qu > k
+r > r
+rr > r
+s > s
+s > z / {V}_{V}
+ss > s
+sc > s / _{F}
+t > t
+tt > t
+tch > t͡ʃ
+tchi > t͡ʃ / _[aoeê]
+th > ð
+tion > sjõ
+ntion > nsjõ
+u > y
+u > ɥ / _i
+û > yː
+un > ø̃ / _{C} | _#
+ûn > ø̃ː / _{C} | _#
+v > v
+w > w
+x > s
+x > z / {V}_{V}
+xi > ɡzi / #e_
+y > j
+y > i / {C}_{C} | {C}_# | #_#
+yi > ji
+ŷ > iː
+z > z
+' > 0
+- > 0
+d > 0 / _s?#
+g > 0 / _s?#
+p > 0 / _t?s?#
+r > 0 / e_#
+s > 0 / _#
+t > 0 / _s?#
+x > 0 / _#
+z > 0 / _#
+
+[post]
+ð > θ / {T}_ | _{T}
+n > ŋ / _[kɡ]
+ff > fː
+ll > lː
+nn > nː
+ss > sː
+ʃʃ > ʃː
+tt > tː
+ðð > ðː
+rr > rː
+
+[stress]
+final
+
+[words]
+les lɛ
+des dɛ
+souaixante swɛsˈɑ̃t
+mille mˈil
+million miljˈõ
+millions miljˈõ
+
+[clitics]
+la lé l' les un eune dé d' du des au as à et i' il j' jé tu ou oulle nou n' né qu' qué qui à en dans par pouor sus
+
+[num]
+0: zéro
+1: ieune
+2: deux
+3: trais
+4: quatt'
+5: chîn
+6: six
+7: sé
+8: hui
+9: neu
+10: dgix
+11: onze
+12: douze
+13: treize
+14: quatorze
+15: tchînze
+16: seize
+17: dgiêx-sé
+18: dgiêx-hui
+19: dgiêx-neu
+20: vîngt
+21: vîngt tch'ieune
+22: vîngt >>
+30: trente[ >>]
+40: quarante[ >>]
+50: chînquante[ >>]
+60: souaixante[ >>]
+70: septante[ >>]
+80: quatré vîngts[ >>]
+90: nénante[ >>]
+100: chent[ >>]
+200: << chents[ >>]
+1000: mille[ >>]
+2000: << mille[ >>]
+1000000: un million[ >>]
+2000000: << millions[ >>]
+
+[symbols]
+& = et

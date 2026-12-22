@@ -1,0 +1,132 @@
+// Shambala (Kishambaa, Tanzania), the Latin spelling in use, close to that of Swahili.
+// Sources: Wikipedia "Shambala language" (five vowels i ɛ a ɔ u, consonants); A. Werner, Notes on the Shambala and some allied languages of East
+// Africa (1905): gh is ɣ, sh ʃ, ch as in cherry; the alphabet of the Unicode CLDR (a to z without q r x); ng' as in the numerals below.
+// No statement on stress was found: none is written. Tone is not in the spelling.
+// The nasal of mp nt nk is voiceless in the consonant table; it is written plain here.
+// Numbers: J. Willis in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Shambala": to 100, 200, 1000 and 2000. magana and kulija take
+// the class 6 forms (maili, matatu) by the pattern of milongo mitatu.
+// Zero and million are the Swahili words, as other high numbers in the region; the source does not give them.
+name = Shambala
+alias = shambaa sambaa kishambaa kisambaa ksb-tz
+script = Latn
+status = unmeasured
+thousands = ,
+
+[pre]
+[’ʼ‘`] > '
+ng' > ŋ
+' > 0
+
+[map]
+a > a
+e > ɛ
+i > i
+o > ɔ
+u > u
+aa > aː
+ee > ɛː
+ii > iː
+oo > ɔː
+uu > uː
+b > b
+c > t͡ʃ
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+gh > ɣ
+h > h
+j > ɟ
+k > k
+l > l
+m > m
+n > n
+n > ŋ / _[kg]
+n > ɲ / _j | _c
+ny > ɲ
+ŋ > ŋ
+p > p
+q > k
+r > r
+s > s
+sh > ʃ
+t > t
+v > v
+w > w
+x > ks
+y > j
+z > z
+
+[stress]
+none
+
+[num]
+%spellout
+0: sifuri
+1: bosi
+2: kaili
+3: katatu
+4: kaane
+5: kashano
+6: mtandatu
+7: mfungate
+8: mnaane
+9: keenda
+10: kumi[ na >%na>]
+20: milongo <%mi<[ na >%na>]
+100: gana ing'we[ na >%na>]
+200: magana <%ma<[ na >%na>]
+1000: kulija ing'we[ na >%na>]
+2000: kulija <%ma<[ na >%na>]
+1000000: milioni[ na >%na>]
+2000000: milioni <<[ na >%na>]
+%na
+1: ng'wenga
+2: kaili
+3: ntatu
+4: nne
+5: =%spellout=
+%mi
+2: mili
+3: mitatu
+4: minne
+5: mishano
+6: =%spellout=
+%ma
+2: maili
+3: matatu
+4: manne
+5: mashano
+6: =%spellout=
+
+[symbols]
+& = na
++ = na
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

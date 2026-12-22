@@ -1,0 +1,202 @@
+// Jju (Kaje, Nigeria), standard orthography.
+// Sources: Wikipedia "Jju language" (consonants with the fortis series after McKinney 1990, vowels i ɨ u e ə o a, numerals); Wikivoyage "Jju
+// phrasebook" (letter values, rounded and palatalized consonants, -ww -yy as their long forms, numbers).
+// a̱ is ə; i̱ and u̱ are ɨ, the one other central vowel (6 is a̱kitat, a̱ku̱tat). A doubled consonant is fortis and written long.
+// Tone is not written, and no source speaks of a word stress. A mark, if there is one, is read.
+// Numbers: Wikivoyage "Jju phrasebook" (jring swa tsat nyaai tsson after cyi and cyikop, ba̱ before the units), 60 to 90 as there; ba̱ also joins
+// the parts above 100, by the same pattern.
+name = Jju
+alias = kaj-ng kaje bajju
+script = Latn
+status = unmeasured
+thousands = ,
+
+[classes]
+V = a ə e i ɨ o u
+C = b c d f g h j k l m n p q r s t v x z
+
+[pre]
+[’ʼ‘`'] > 0
+// the line below is typed as a macron, a low line, a tilde or not joined
+[̲̰] > ̱
+ḭ > i̱
+ṵ > u̱
+á̱ > ə1
+í̱ > ɨ1
+ú̱ > ɨ1
+a̱ > ə
+i̱ > ɨ
+u̱ > ɨ
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+́ > 1
+[̀̄̇̌] > 0
+ȧ > a
+ǎ > a
+ý > y
+à > a
+ā > a
+è > e
+ē > e
+ì > i
+ò > o
+ù > u
+a1a > aa1
+e1e > ee1
+i1i > ii1
+o1o > oo1
+u1u > uu1
+ə1ə > əə1
+11 > 1
+
+[map]
+1 > ˥
+a > a
+ə > ə
+e > e
+i > i
+ɨ > ɨ
+o > o
+u > u
+aa > aː
+əə > əː
+ee > eː
+ii > iː
+ɨɨ > ɨː
+oo > oː
+uu > uː
+b > b
+bv > b͡v
+c > t͡ʃ
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+gb > ɡ͡b
+gh > ɣ
+h > h
+hw > ʍ
+hy > ç
+j > d͡ʒ
+jh > ʒ
+k > k
+kh > x
+kp > k͡p
+l > l
+m > m
+n > n
+ng > ŋ
+ny > ɲ
+p > p
+pf > p͡f
+r > r
+s > s
+sh > ʃ
+t > t
+tf > t͡f
+ts > t͡s
+v > v
+z > d͡z
+ngg > ŋɡ
+nw > ŋʷ / _{V}
+mm > mː
+nn > nː
+nng > ŋː
+q > k
+x > ks
+// a doubled letter is a fortis consonant, which is longer
+bb > bː
+cc > t͡ʃː
+dd > dː
+ff > fː
+gg > ɡː
+jj > d͡ʒː
+kk > kː
+ll > lː
+pp > pː
+rr > rː
+ss > sː
+tt > tː
+zz > d͡zː
+bvv > b͡vː
+pff > p͡fː
+tss > t͡sː
+ssh > ʃː
+hww > ʍː
+hyy > çː
+nyy > ɲː
+ww > wː
+yy > jː
+ww > ʷː / {C}_ | {C}y_
+yy > ʲː / {C}_
+w > w
+y > j
+// w y after a consonant are its rounding and palatalization
+w > ʷ / {C}_{V} | {C}y_{V}
+y > ʲ / {C}_{V} | {C}_w
+
+[stress]
+none
+
+[num]
+%spellout
+1: a̱yring
+2: a̱hwa
+3: a̱tat
+4: a̱naai
+5: a̱pfon
+6: a̱ku̱tat
+7: a̱tu̱yring
+8: a̱ninai
+9: a̱kumbvuyring
+10: swak[ ba̱ >>]
+20: nswak <%n<[ ba̱ >>]
+100: cyi <%e<[ ba̱ >>]
+1000: cyikop <%e<[ ba̱ >>]
+%n
+2: nhwa
+3: ntat
+4: nnaai
+5: npfon
+6: =%spellout=
+%e
+1: jring
+2: swa
+3: tsat
+4: nyaai
+5: tsson
+6: =%spellout=
+
+[symbols]
+& = bu̱
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

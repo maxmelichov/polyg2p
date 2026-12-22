@@ -1,0 +1,163 @@
+// Ladin: the spelling shared by Gherdëina, Val Badia and Ladin Dolomitan.
+// Sources: German Wikipedia "Ladinische Sprache" (table of letters with IPA for the South Tyrolean varieties, stress rule); Wikipedia "Ladin
+// language" (table IPA to spelling); Italian Wikipedia "Lingua ladina" (number words by valley, the Badiot column here); Chan's "Numeral Systems
+// of the World's Languages" (Numeralbank copy), "Ladin" (D. Valentin), for the tens and hundreds; miliun as in the
+// Ladin Wikipedia.
+// c is t͡ʃ before e i ë and at the end, ch k, ć t͡ɕ (Badia), z t͡s, j ʒ, s between vowels z; s before a consonant is ʃ or ʒ, sc ʃk, sc before
+// e i and at the end ʃ. n at the end is ŋ, nn n. ë is a stressed ɐ (also described as ə), a weak e ə. ü ö occur in Badia.
+// Stress: the written accent or ë; else the penult of a word in a vowel or s, the last syllable of one in another consonant; weak -er, -esc.
+// The quality of stressed e o without an accent is not in the spelling: open in closed syllables here.
+name = Ladin
+alias = lld-it ladino-dolomitan
+script = Latn
+status = unmeasured
+
+[classes]
+V = a e i o u y à è é ì í ò ó ù â ê î ô û ë ö ü
+B = a o u à ò ó ù â ô û ö ü
+F = e i è é ì ê î ë
+C = b c ć d f g h j k l m n p q r s ś t v w x z ź
+D = b d g j l m n r v
+K = p b t d k ɡ f v s z ʃ ʒ t͡s d͡z t͡ʃ d͡ʒ t͡ɕ m n ŋ ɲ l r h j w
+
+[map]
+a > a
+à > ˈa
+â > ˈaː
+á > ˈa
+b > b
+bb > b
+c > k
+c > t͡ʃ / _{F} | _# | _s#
+ci > t͡ʃ / _{B} | _ë
+ch > k
+ć > t͡ɕ
+ći > t͡ɕ / _{V}
+cu > kw / _[aeiou]
+d > d
+dd > d
+e > e
+è > ˈɛ
+é > ˈe
+ê > ˈeː
+ë > ˈɐ
+f > f
+ff > f
+g > ɡ
+g > d͡ʒ / _{F} | _#
+gi > d͡ʒ / _{B} | _ë
+gh > ɡ
+gn > ɲ
+gni > ɲ / _{B}
+h > h
+i > i
+i > i / [bdfghlmnprtvs]_a#
+i > j / {C}_{V} | {V}_ | #_{B}
+ì > ˈi
+í > ˈi
+î > ˈiː
+j > ʒ
+j > ʃ / _#
+k > k
+l > l
+ll > l
+m > m
+mm > m
+n > n
+n > ŋ / _# | _[cgkq]
+nn > n
+o > o
+ò > ˈɔ
+ó > ˈo
+ô > ˈoː
+ö > ø
+p > p
+pp > p
+qu > kw
+r > r
+rr > r
+s > s
+s > z / {V}_{V}
+s > ʃ / _[ptcfkq]
+s > ʒ / _{D}
+ss > s
+sc > ʃk
+sc > ʃ / _{F} | _#
+sci > ʃ / _{B} | _ë
+sch > ʃk
+sć > ʃt͡ʃ
+ś > z
+š > ʃ
+t > t
+tt > t
+u > u
+u > w / [aeoëéêóôà]_
+ù > ˈu
+ú > ˈu
+û > ˈuː
+ü > y
+ü > ˈy / _#
+v > v
+w > v
+x > ks
+y > i
+z > t͡s
+zz > t͡s
+ź > d͡z
+' > 0
+
+[stress]
+penult / _{K}+j?er#
+penult / _{K}+eʃ#
+penult / _{K}+[jw]?[aeiouøy]s#
+penult / _[aeiouøy]s#
+-1 / _{K}+#
+penult
+
+[final]
+ˈe > ˈɛ / _{K}{K} | _{K}#
+ˈo > ˈɔ / _{K}{K} | _{K}#
+ˈɔ > ˈo / _[nmŋ]
+%e > %ə
+
+[clitics]
+l la le les i y de da di dl dla dles dl al a en n na che se tl per cun te ie sun ti
+
+[num]
+0: zero
+1: un
+2: dui
+3: trëi
+4: cater
+5: cinch
+6: sis
+7: set
+8: ot
+9: nü
+10: diesc
+11: ünesc
+12: dodesc
+13: trëdesc
+14: catordesc
+15: chinesc
+16: sëdesc
+17: dejesset
+18: dejedot
+19: dejenü
+20: vint[ >>]
+30: tranta[ >>]
+40: caranta[ >>]
+50: cincanta[ >>]
+60: sessanta[ >>]
+70: setanta[ >>]
+80: otanta[ >>]
+90: nonanta[ >>]
+100: cënt[ >>]
+200: << cënt[ >>]
+1000: mile[ >>]
+2000: << mila[ >>]
+1000000: n miliun[ >>]
+2000000: << miliuns[ >>]
+
+[symbols]
+& = y

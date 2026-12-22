@@ -1,0 +1,192 @@
+// Rundi (Kirundi, Burundi), standard orthography.
+// Sources: Wikipedia "Kirundi" (letter table), "Rwanda-Rundi" (spelling compared with Kinyarwanda); the Kirundi lessons of matana.de (part 1,
+// "suggestions on pronunciation"): b is soft except after m; bw is said bɡ; a g between r and w, a slight one between r and y; a slight
+// k in sw and sy. D. Zorc, L. Nibagwire, Kinyarwanda and Kirundi Comparative Grammar (2007), contents: long vowels before a nasal +
+// consonant (as in umǔsi, gukûnda of the Wikipedia table), first and last vowels short.
+// j: ʒ as in the numerals of J. Ntakirutimana (iʒana), a native linguist, and in Kinyarwanda; the lessons say that many have d͡ʒ, and the letter
+// table of Wikipedia gives ɟ. Tone and other long vowels are not in the spelling and are not written.
+// Numbers: UniNum, Google's table of number names (Ritchie et al. 2019, Numeralbank copy); amajana abiri from Chan's "Numeral Systems of the
+// World's Languages", "Rundi", and from the lessons.
+name = Rundi
+alias = rn kirundi ikirundi rn-bi
+script = Latn
+status = unmeasured
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n ɲ ŋ p r s t v w y z š ť ž
+N = m n ɲ ŋ
+
+[pre]
+[’ʼ‘`] > '
+ng' > ŋ
+' > 0
+ny > ɲ
+ň > ɲ
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+// written tones of dictionaries
+á > a
+é > e
+í > i
+ó > o
+ú > u
+â > aː
+ê > eː
+î > iː
+ô > oː
+û > uː
+ā > aː
+ē > eː
+ī > iː
+ō > oː
+ū > uː
+ǎ > aː
+ě > eː
+ǐ > iː
+ǒ > oː
+ǔ > uː
+ä > aː
+ë > eː
+ï > iː
+ö > oː
+ü > uː
+b > β
+b > b / m_ | _w | _y
+bw > bɡ
+bg > bɡ
+c > t͡ʃ
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+j > ʒ
+k > k
+l > l
+m > m
+n > n
+nn > n
+nɲ > nŋj
+n > ŋ / _[kgq]
+ɲ > ɲ
+ŋ > ŋ
+p > p
+pf > p͡f
+q > k
+r > ɾ
+rw > ɾɡw
+ry > ɾɡj
+s > s
+sh > ʃ
+š > ʃ
+sw > skw
+sy > skj
+t > t
+ts > t͡s
+ť > t͡s
+v > v
+w > w
+x > ks
+y > j
+z > z
+ž > ʒ
+a > aː / {C}_{N}~{N}~[wy]{C}
+e > eː / {C}_{N}~{N}~[wy]{C}
+i > iː / {C}_{N}~{N}~[wy]{C}
+o > oː / {C}_{N}~{N}~[wy]{C}
+u > uː / {C}_{N}~{N}~[wy]{C}
+
+[stress]
+none
+
+[num]
+%spellout
+0: ubusa
+1: rimwe
+2: kabiri
+3: gatatu
+4: kane
+5: gatanu
+6: gatandatu
+7: indwi
+8: umunani
+9: icenda
+10: cumi[ >%na>]
+20: mirongo <%mi<[ >%na>]
+100: ijana[ >%na>]
+200: amajana <%ma<[ >%na>]
+1000: igihumbi[ >%na>]
+2000: ibihumbi <%bi<[ >%na>]
+1000000: umuriyoni[ >%na>]
+2000000: imiriyoni <%mi<[ >%na>]
+1000000000: umuriyaridi[ >%na>]
+2000000000: imiriyaridi <%mi<[ >%na>]
+%na
+0: na =%spellout=
+7: n'=%spellout=
+10: na =%spellout=
+100: n'=%spellout=
+%mi
+2: ibiri
+3: itatu
+4: ine
+5: itanu
+6: itandatu
+7: =%spellout=
+%ma
+2: abiri
+3: atatu
+4: ane
+5: atanu
+6: atandatu
+7: =%spellout=
+%bi
+2: bibiri
+3: bitatu
+4: bine
+5: bitanu
+6: bitandatu
+7: =%spellout=
+
+[symbols]
+& = na
++ = na
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

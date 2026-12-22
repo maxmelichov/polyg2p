@@ -1,0 +1,157 @@
+// Papantla Totonac (Veracruz, Mexico), the practical alphabet of the schools (kg or q, tl, lh, ts, ch, x, j, ') .
+// Sources: C. García Ramos, "Manual de fonética totonaca" (Tajín, Papantla; values of all letters, stress, allophones); "Diccionario totonaco-español
+// español-totonaco" of the Papantla variety (balsas-nahuatl.org: the practical alphabet, stress marks, numerals).
+// kg = q; ' after a stop or affricate is its glottalised member (written here as an ejective), elsewhere a glottal stop; e and o are i and u beside q and are
+// written. A double vowel is long; length and glottalisation are often left out in print (the dictionary makes both optional) and cannot be restored.
+// Stress: the accent is written on the last and the antepenultimate syllable; a word without one has it on the penult.
+// p is b after m; k after n varies between k and ɡ and is written k. Most words with a final vowel close it with a glottal stop, which is not written.
+// Numbers: the same dictionary: base twenty to 119, with akg-, the prefix for things in general; above, ciento, milh, miyón, which it gives for today's use.
+name = Papantla Totonac
+alias = papantla-totonac lowland-totonac
+script = Latn
+thousands = ,
+status = unmeasured
+
+[classes]
+V = a e i o u á é í ó ú
+
+[pre]
+[’‘ʼʻ´`ꞌ] > '
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+áa > ˈaː
+aá > ˈaː
+ée > ˈeː
+eé > ˈeː
+íi > ˈiː
+ií > ˈiː
+óo > ˈoː
+oó > ˈoː
+úu > ˈuː
+uú > ˈuː
+p > p
+p > b / m_
+p' > pʼ
+t > t
+t' > tʼ
+k > k
+k' > kʼ
+kg > q
+kg' > qʼ
+q > q
+q' > qʼ
+ts > t͡s
+ts' > t͡sʼ
+tz > t͡s
+ch > t͡ʃ
+ch' > t͡ʃʼ
+tl > t͡ɬ
+tl' > t͡ɬʼ
+' > ʔ
+s > s
+x > ʃ
+lh > ɬ
+j > x
+m > m
+n > n
+n > ŋ / _k
+l > l
+w > w
+y > j
+r > ɾ
+rr > r
+// letters of Spanish loans and names
+b > b
+c > k
+c > s / _[eiéí]
+d > d
+f > f
+g > ɡ
+h > 0
+ñ > ɲ
+v > b
+z > s
+
+[stress]
+penult
+
+[num]
+%main
+1: akg=%%unit=
+20: akgpuxám
+21/20: puxama>%%unit>
+40: tipuxám
+41/20: tipuxama>%%unit>
+60: tutumpuxám
+61/20: tutumpuxama>%%unit>
+80: tatipuxám
+81/20: tatipuxama>%%unit>
+100: kitsispuxám
+101/20: kitsispuxama>%%unit>
+120/100: << ciento[ >>]
+200: << ciento[ >>]
+1000: << milh[ >>]
+1000000: << miyón[ >>]
+%%unit
+1: túm
+2: túy
+3: tutu
+4: tati
+5: kitsis
+6: chaxán
+7: tujún
+8: tsayán
+9: najatsa
+10: káw
+11: kawitu
+12: kutúy
+13: kututu
+14: kutati
+15: kukitsis
+16: kuchaxán
+17: kutujún
+18: kutsayán
+19: kunajatsa
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = e
+f = efe
+g = xe
+h = at͡ʃe
+i = i
+j = xota
+k = ka
+l = ele
+m = eme
+n = ene
+o = o
+p = pe
+q = ku
+r = ere
+s = ese
+t = te
+u = u
+v = ube
+w = doble be
+x = ekis
+y = je
+z = seta

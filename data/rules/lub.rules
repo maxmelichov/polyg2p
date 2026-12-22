@@ -1,0 +1,167 @@
+// Luba-Katanga, Kiluba (Democratic Republic of the Congo).
+// Sources: Wikipedia "Luba-Katanga language" (alphabet, phonology, p and b between vowels and before w y); French Wikipedia "Luba-katanga".
+// Tone is written in linguistic texts only; a written mark is read (˥ acute, ˩ grave), nothing is guessed. The macron of some printed texts
+// (bānapabo) is not explained by the sources and is left out.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Luba-Katanga"
+// (N. M. Mpanzu, B. Bukas-Yakabuul); 300 to 500 with the prefix tu- of 200, larger parts joined with ne as in the tens.
+// No source at hand gives the million: 1,000,000 is read as a thousand thousands.
+name = Luba-Katanga
+alias = lu lu-cd lub-cd kiluba
+script = Latn
+status = unmeasured
+thousands = .
+
+[classes]
+V = a e i o u
+T = 1 3 4 5
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[pre]
+[’ʼ‘`] > '
+ñ > ŋ
+ā > a
+ē > e
+ī > i
+ō > o
+ū > u
+̄ > 0
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+́ > 1
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+̀ > 3
+ǎ > a4
+ě > e4
+ǐ > i4
+ǒ > o4
+ǔ > u4
+̌ > 4
+â > a5
+ê > e5
+î > i5
+ô > o5
+û > u5
+̂ > 5
+
+[map]
+1 > ˥
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+a > a
+e > e
+i > i
+o > o
+u > u
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+// after m the stops stay
+p > p / m_
+b > b / m_
+p > ɸ / {V}{T}?_{V} | _[wy]
+b > β / {V}{T}?_{V} | _[wy]
+b > b
+c > t͡ʃ
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+j > ʒ
+k > k
+l > l
+m > m
+n > n
+ng > ŋɡ
+ny > ɲ
+p > p
+q > k
+r > ɾ
+s > s
+sh > ʃ
+t > t
+v > v
+w > w
+x > ks
+y > j
+z > z
+ŋ > ŋ
+m > ɱ / _[fv]
+n > ŋ / _[kq]
+' > 0
+
+[stress]
+none
+
+[num]
+%spellout
+1: kamo
+2: ibindi
+3: isatu
+4: ina
+5: itano
+6: isamba
+7: isambaibindi
+8: mwanda
+9: kitema
+10: dikumi[ ne >>]
+20: makumi <%a<[ ne >>]
+100: katwa[ ne >>]
+200: tutwa <%tu<[ ne >>]
+1000: elefu imo[ ne >>]
+2000: elefu <<[ ne >>]
+%a
+1: kamo
+2: abindi
+3: asatu
+4: ana
+5: atano
+6: =%spellout=
+%tu
+1: kamo
+2: tubindi
+3: tusatu
+4: tuna
+5: tutano
+6: =%spellout=
+
+[symbols]
+& = ne
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

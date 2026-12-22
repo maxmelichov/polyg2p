@@ -1,0 +1,140 @@
+// Tsimaneʼ (Chimane, Bolivia) in the alphabet of W. Gill, as in the Bible, schools and the grammar by S. Ritchie.
+// Sources: S. Ritchie, "Una gramática pedagógica de la lengua Tsimaneʼ" (2018), pronunciation notes and numbers; Wikipedia "Mosetén–Chimane
+// language" (sounds, alphabet); SAPhon, Berkeley, "Tsimané" (sounds, after Sakel 2011).
+// u is the central vowel ɨ and ä ə; a dot below makes a vowel nasal. j is h; c and qu k, ty tʲ, dy dʲ, v ʋ. A sign above p c qu ch ts marks
+// aspiration (p̂ ĉ q̂u, also ṕ ć q́u ćh tś). ʼ is the glottal stop after a vowel or a sonorant, in running speech mostly creaky voice.
+// Stress is read where an accent is written; the sources give no rule for the rest.
+// Numbers: the same grammar; above 99 the words are Spanish (sien, mir). What stands between hundred and rest is not described: side by side.
+name = Tsimaneʼ
+alias = tsimane chimane tsimané
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+
+[pre]
+ṕ > p̂
+ć > ĉ
+q́ > q̂
+ś > ŝ
+â > ạ
+// c with its sign before h is the aspirated ch
+ĉh > čh
+
+[map]
+a > a
+ä > ə
+e > e
+i > i
+o > o
+u > ɨ
+á > ˈa
+ä́ > ˈə
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈɨ
+ạ > ã
+ạ̈ > ə̃
+ẹ > ẽ
+ị > ĩ
+ọ > õ
+ụ > ɨ̃
+ạ́ > ˈã
+ẹ́ > ˈẽ
+ị́ > ˈĩ
+ọ́ > ˈõ
+ụ́ > ˈɨ̃
+b > b
+c > k
+ĉ > kʰ
+ch > t͡ʃ
+čh > t͡ʃʰ
+d > d
+dy > dʲ
+f > f
+j > h
+jj > h
+k > k
+l > l
+m > m
+n > n
+ñ > ɲ
+p > p
+p̂ > pʰ
+qu > k
+q > k
+q̂u > kʰ
+q̂ > kʰ
+r > r
+rr > r
+s > s
+sh > ʃ
+t > t
+ts > t͡s
+tŝ > t͡sʰ
+ty > tʲ
+v > ʋ
+y > j
+ʼ > ʔ
+- > 0
+// Spanish names and loans
+g > ɡ
+gu > ɡ / _[eiéí]
+h > 0
+hu > w
+ll > j
+w > w
+x > h
+z > s
+
+[stress]
+none
+
+[num]
+%main
+1: yiris
+2: päräʼ
+3: chibin
+4: vajpedyeʼ
+5: ĉanamʼ
+6: jäbän
+7: yävätidyeʼ
+8: quencan
+9: arajtac
+10: yiriʼ tac[ >>]
+20: << qui tac[ >>]
+100: yiriʼ sien[ >>]
+200: << qui sien[ >>]
+1000: yiriʼ mir[ >>]
+2000: << qui mir[ >>]
+10000: tac qui mir[ >>]
+11000/1000: << qui mir[ >>]
+
+[letters]
+// the Spanish names of the letters
+a = a
+b = be
+c = se
+d = de
+e = e
+f = efe
+g = xe
+h = atʃe
+i = i
+j = xota
+k = ka
+l = ele
+m = eme
+n = ene
+o = o
+p = pe
+q = ku
+r = ere
+s = ese
+t = te
+u = u
+v = be
+w = doblebe
+x = ekis
+y = je
+z = seta

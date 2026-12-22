@@ -1,0 +1,64 @@
+// Gamilaraay (Kamilaroi, with Yuwaalaraay and Yuwaaliyaay in the same spelling), New South Wales, in the practical spelling of the dictionaries.
+// Sources: Wikipedia "Gamilaraay language" (letter value of every consonant and vowel, stress); numerals page of J. Giacon in
+// E. Chan, "Numeral Systems of the World's Languages" (a check on b d g dh, r, rr and long vowels).
+// dh nh are dental, dj ny palatal, r is ɻ and rr the trill r, ng is ŋ also in the middle of a word, doubled vowels are long.
+// Stops have no voicing contrast and are written voiced; p t k th tj of other spellings are read as b d g dh dj.
+// Stress: all long vowels have equal stress: the first has the main mark here, the others the secondary one. Without a long
+// vowel the first syllable. The secondary stress of short vowels two syllables away is left out, and so is wa said as [wo].
+// No [num]: words for 1 to 10, 100, 1000 were made in recent years (Giacon), but how they are joined was not found.
+name = Gamilaraay
+alias = kamilaroi gamilaroi yuwaalaraay
+script = Latn
+thousands = ,
+gold = kld_latn_broad
+
+[classes]
+S = a i u
+L = aː iː uː
+V = {S} {L}
+C = b d̪ d ɟ ɡ m n̪ n ɲ ŋ l r ɻ w j
+
+[pre]
+ā > aa
+ī > ii
+ū > uu
+
+[map]
+a > a
+i > i
+u > u
+aa > aː
+ii > iː
+uu > uː
+b > b
+d > d
+dh > d̪
+dj > ɟ
+g > ɡ
+m > m
+n > n
+nh > n̪
+ny > ɲ
+ng > ŋ
+ngg > ŋɡ
+ndh > n̪d̪
+ndj > ɲɟ
+l > l
+r > ɻ
+rr > r
+w > w
+y > j
+- > 0
+// other spellings
+p > b
+t > d
+th > d̪
+tj > ɟ
+k > ɡ
+
+[stress]
+first {L}
+initial
+
+[final]
+%{L} > ˌ{L}

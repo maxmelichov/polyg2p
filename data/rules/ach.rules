@@ -1,0 +1,137 @@
+// Acholi (Acoli; northern Uganda, Magwi in South Sudan) in the school spelling: c = [t͡ʃ], j = [d͡ʒ], ny = [ɲ], ng = [ŋ] at every place
+// (also written ŋ or ng'), y = [j]; the letters f h q s v x z are not used in Acholi words.
+// Sources: Peace Corps, "Acholi Language Manual" (2009: alphabet, sounds, number words up to 900,000) and "An Introduction to Survival Acholi"
+// (letters); Wikipedia "Acholi dialect" (consonants, ten vowels in two tongue root sets, tone).
+// Not in the spelling: tone, and the tongue root sets i e o u / ɪ ɛ ɔ ʊ: the plain vowels are written. A doubled vowel letter is long, a
+// doubled consonant is long (long ny is written nny). The [x] and [r] that the manual hears for k and t between vowels in a few words are not written.
+// wiye joins tens and ones, ki the larger parts (alip acel ki miya abic, 1500); for a million the English loan milion is written.
+name = Acholi
+alias = acoli ach-ug leb-acoli lwo-ach
+script = Latn
+status = unmeasured
+thousands = ,
+apostrophe = ʼ always
+
+[classes]
+V = a e i o u
+
+[pre]
+[’ʼ‘`ꞌ] > '
+ng' > ŋ
+[áàâ] > a
+[éè] > e
+[íì] > i
+[óò] > o
+[úù] > u
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+ɛ > ɛ
+ɔ > ɔ
+ɪ > ɪ
+ʊ > ʊ
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+b > b
+bb > bː
+c > t͡ʃ
+cc > tt͡ʃ
+ch > t͡ʃ
+d > d
+dd > dː
+g > ɡ
+gg > ɡː
+j > d͡ʒ
+k > k
+kk > kː
+l > l
+ll > lː
+m > m
+mm > mː
+n > n
+nn > nː
+n > ŋ / _k
+ng > ŋ
+ŋ > ŋ
+ngng > ŋː
+ŋŋ > ŋː
+ngg > ŋɡ
+ny > ɲ
+nny > ɲː
+nyny > ɲː
+p > p
+pp > pː
+r > r
+t > t
+tt > tː
+w > w
+y > j
+// letters of foreign names
+f > f
+h > h
+q > k
+s > s
+v > v
+x > ks
+z > z
+' > 0
+- > 0
+
+[stress]
+none
+
+[num]
+%card
+1: acel
+2: aryo
+3: adek
+4: angwen
+5: abic
+6: abicel
+7: abiro
+8: aboro
+9: abongwen
+10: apar[ wiye >>]
+20: pyere <<[ wiye >>]
+100: miya <<[ ki >>]
+1000: alip <<[ ki >>]
+1000000: milion <<[ ki >>]
+
+[symbols]
+& = ki
++ = ki
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

@@ -1,0 +1,184 @@
+// Hassaniyya Arabic in the Latin alphabet of Senegal (decree 2005-980 of 21 October 2005). Doubled vowels are long, doubled
+// consonants geminate, ë is the short central vowel, ’ is ʿayn: ḥ [ħ], ŝ [ʃ], ŧ [θ], ẓ [ð], ż [ðˤ], x [χ], ẋ [ʁ], c [c], ñ [ɲ].
+// The decree gives a word with its meaning for every letter, not a sound; the values are those of the words in the Hassaniyya
+// sound system: ẓiib jackal, ẓë this, haaẓu these [ð]; żalmë darkness [ðˤ]; ẋaar hole [ʁ]; ’iid feast, na’ja sheep [ʕ].
+// Sources: Journal officiel de la République du Sénégal 6280, 27 May 2006, pages 495 to 499 (the decree); Wikipedia "Hassaniya
+// Arabic" (the letters with their marks, sound system). Numbers: Chan's "Numeral Systems of the World's Languages"
+// (Numeralbank copy), "Hassaniyya" (C. Taine-Cheikh, 2014), counting forms, put into the letters of the decree; 13 is cut off
+// there and completed from its parts. The multipliers of hundred and thousand are its forms for use before a noun (arbaʼt ëlaav); the source
+// shows 8000 this way, the others follow its rule. Zero and million are the common Arabic words, which the source does not list.
+// Stress is not described in the sources: none is written. Arabic script goes to the Arabic engine.
+name = Hassaniyya Arabic
+alias = hassaniya hassanya hasaniyya
+script = Latn
+status = unmeasured
+apostrophe = ʼ always
+
+[classes]
+A = d h s t z
+B = ḍ ḥ ṣ ṭ ẓ
+
+[pre]
+// a line below stands for the dot in print
+{A}[̱̲] > {B}
+[ʻʿʕʔ] > ʼ
+
+[map]
+a > a
+e > e
+ë > ə
+i > i
+o > o
+u > u
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+b > b
+c > c
+d > d
+ḍ > dˤ
+f > f
+g > ɡ
+h > h
+ḥ > ħ
+j > ʒ
+k > k
+l > l
+m > m
+n > n
+ñ > ɲ
+p > p
+q > q
+r > r
+s > s
+ṣ > sˤ
+ŝ > ʃ
+t > t
+ṭ > tˤ
+ŧ > θ
+v > v
+w > w
+x > χ
+ẋ > ʁ
+y > j
+z > z
+ż > ðˤ
+ẓ > ð
+ʼ > ʕ
+bb > bː
+cc > cː
+dd > dː
+ḍḍ > dˤː
+ff > fː
+gg > ɡː
+hh > hː
+ḥḥ > ħː
+jj > ʒː
+kk > kː
+ll > lː
+mm > mː
+nn > nː
+ññ > ɲː
+qq > qː
+rr > rː
+ss > sː
+ṣṣ > sˤː
+ŝŝ > ʃː
+tt > tː
+ṭṭ > tˤː
+ŧŧ > θː
+vv > vː
+ww > wː
+xx > χː
+ẋẋ > ʁː
+yy > jː
+zz > zː
+żż > ðˤː
+ẓẓ > ðː
+ʼʼ > ʕː
+- > 0
+
+[stress]
+none
+
+[num]
+%card
+0: ṣifr
+1: waaḥëd
+2: ëŧneyn
+3: ŧlaaŧë
+4: arbʼa
+5: xamsë
+6: sëttë
+7: sëbʼa
+8: ŧmaanyë
+9: tësʼa
+10: ʼaŝra
+11: aḥdaʼŝ
+12: ëŧnaʼŝ
+13: ëŧlëṭṭaʼŝ
+14: arbaʼṭaʼŝ
+15: axmësṭaʼŝ
+16: sëṭṭaʼŝ
+17: ësbaʼaṭaʼŝ
+18: ëŧmënṭaʼŝ
+19: ëtsaʼaṭaʼŝ
+20: ʼëŝriin
+21: >> u ʼëŝriin
+30: ŧlaaŧiin
+31: >> u ŧlaaŧiin
+40: arbʼeyn
+41: >> u arbʼeyn
+50: xamseyn
+51: >> u xamseyn
+60: sëtteyn
+61: >> u sëtteyn
+70: sëbʼeyn
+71: >> u sëbʼeyn
+80: ŧmaanyiin
+81: >> u ŧmaanyiin
+90: tësʼeyn
+91: >> u tësʼeyn
+100: miyyë[ u >>]
+200: miiteyn[ u >>]
+300: <%bef< miyyë[ u >>]
+1000: ëlv[ u >>]
+2000: ëlveyn[ u >>]
+3000: <%bet< ëlaav[ u >>]
+11000/1000: <%bef< ëlv[ u >>]
+1000000: milyuun[ u >>]
+2000000: <%bef< milyuun[ u >>]
+%bef
+0: =%card=
+3: ëŧlët
+4: arbaʼ
+5: axmës
+6: sëtt
+7: ësbaʼ
+8: ëŧmën
+9: ëtsaʼ
+10: aʼŝër
+11: aḥdaʼŝër
+12: ëŧnaʼŝër
+13: ëŧlëṭṭaʼŝër
+14: arbaʼṭaʼŝër
+15: axmësṭaʼŝër
+16: sëṭṭaʼŝër
+17: ësbaʼaṭaʼŝër
+18: ëŧmënṭaʼŝër
+19: ëtsaʼaṭaʼŝër
+20: =%card=
+%bet
+0: =%bef=
+4: arbaʼt
+5: axmëst
+6: =%bef=
+7: ësbaʼt
+8: ëŧmënt
+9: ëtsaʼt
+10: aʼŝart
+
+[symbols]
+& = u

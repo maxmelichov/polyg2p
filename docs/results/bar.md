@@ -1,0 +1,17 @@
+# Bavarian (`bar`)
+
+Rules in `data/rules/bar.rules`: Central Bavarian. There is no standard spelling; the letters are read as the Boarische Umschrift of the Bavarian Wikipedia explains them.
+`å` ɔ, `a à` a, `ia ua oa ea` with ɐ̯, `ei` aɪ̯, `-er -a` ɐ, `p t` as `b d`, `k` before l r n as ɡ, long vowels before one consonant letter, syllabic l n.
+
+**Score.** Scored on the development part (words with sha256 % 5 != 0) of WikiPron `bar_latn_broad` (English Wiktionary, CC BY-SA, evaluation only). 1096 words: **74.8%** with the folds of `tools/collapse_bar.py`, 6.7% phone errors; 14.8% without them, because
+the gold writes the voiceless lenes with a ring and several towns side by side.
+
+Sources: Bavarian Wikipedia "Boarische Umschrift"; German Wikipedia "Bairisch"; English Wikipedia "Bavarian language", "Viennese German", "Standard German phonology".
+
+## Known gaps
+
+* Words written with `a` or `o` for å (Wassa, Voda) are read with the letter that stands there; vowel length is right only where the spelling follows the one-consonant rule.
+* The sources state no stress for Bavarian: the first syllable, or the second after be- ge- ver-, as in Standard German. Loans and place names can be wrong.
+* No joining word in 101 to 199; Million, Komma and null are the Standard German words.
+
+**Test.** Words with sha256 % 5 = 0 were kept apart and scored once (2026-12-22): **70.8%** of 284 words, 8.3% phone errors (without the folds of `tools/collapse_bar.py`: 12.7%).

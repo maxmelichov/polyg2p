@@ -1,0 +1,247 @@
+// Sadri (Sadani, Nagpuri), the lingua franca of Chota Nagpur, Devanagari.
+// Sources: en.wikipedia.org Sadri_language / Nagpuri_language (read 2026-12-22): sounds, after J. Peterson and S. Baraik,
+// "A grammar of Chotanagpuri Sadri" (2022), and phrases in letters and romanization (रउरे raure, लीखतही likhathi, मन mʌn).
+// Number words: the Nagpuri list of the South Asian Numeral Database (SAND, 1 to 99, हजार, लाख, करोर) and the Sadani list in
+// E. Chan, "Numeral Systems of the World's Languages"; both give sounds only, the spelling here is written from them. 0,
+// decimal, minus and the symbols are the Hindi words of Unicode CLDR.
+// अ is ʌ, ए ओ are ɛː ɔː, ऐ औ are ʌi ʌʊ, ह is ɦ between vowels, ड ढ inside a word are ɽ ɽʱ between vowels; श ष are s. The
+// raised variants (ʌ as ə, ɛ as e, ɔ as o) are not written. The places of the dropped inherent vowels follow Hindi. No
+// source states the stress.
+name = Sadri
+alias = nagpuri sadani sdr sck-in
+script = Deva
+status = unmeasured
+decimal = दशमलव
+thousands = ,
+minus = ऋण
+
+[classes]
+C = क ख ग घ ङ च छ ज झ ञ ट ठ ड ढ ण त थ द ध न ऩ प फ ब भ म य र ऱ ल ळ व श ष स ह क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़
+P = k kʰ ɡ ɡʱ ŋ t͡ʃ t͡ʃʰ d͡ʒ d͡ʒʱ n ʈ ʈʰ ɖ ɖʱ ɳ t tʰ d dʱ n n p pʰ b bʱ m j ɾ ɾ l l ʋ s s s h k kʰ ɡ d͡ʒ ɽ ɽʱ pʰ j
+// signs that take the place of the inherent vowel
+M = ा ि ी ु ू े ै ो ौ
+S = ा ि ी ु ू ृ ॄ े ै ो ौ ॅ ॉ ॆ ॊ ॏ ॖ ॗ ऺ ऻ ् ़
+O = ʌ aː i iː ʊ ʊː ɛː ʌi̯ ɔː ʌʊ̯ e o æː ɔ ɛ i̯ ʊ̯
+N = ʌ̃ ãː ĩ ĩː ʊ̃ ʊ̃ː ɛ̃ː ʌĩ̯ ɔ̃ː ʌʊ̯̃ ẽ õ æ̃ː ɔ̃ ɛ̃ ĩ̯ ʊ̯̃
+V = {O} {N}
+K = k kʰ ɡ ɡʱ ŋ t͡ʃ t͡ʃʰ d͡ʒ d͡ʒʱ n ʈ ʈʰ ɖ ɖʱ ɳ t tʰ d dʱ p pʰ b bʱ m j ɾ l ʋ s h ɽ ɽʱ mʱ nʱ ɳʱ lʱ ɭʱ ʋʱ ɾʱ ɭ
+// second consonants of the clusters that end a word
+E = k kʰ ɡ ɡʱ t͡ʃ t͡ʃʰ d͡ʒ d͡ʒʱ ʈ ʈʰ ɖ ɖʱ t tʰ d dʱ p pʰ b bʱ s
+H = kʰ ɡʱ t͡ʃʰ d͡ʒʱ ʈʰ ɖʱ tʰ dʱ pʰ bʱ
+U = k ɡ t͡ʃ d͡ʒ ʈ ɖ t d p b
+
+[text]
+// joiners; a colon typed for visarga
+[‌‍] > 0
+: > ः / {letter}_{letter}
+
+[pre]
+// a nukta typed after the vowel sign
+{M}़ > ़{M}
+ॐ > ओम
+
+[map]
+अ > ʌ
+आ > aː
+इ > i
+ई > iː
+उ > ʊ
+ऊ > ʊː
+ए > ɛː
+ऐ > ʌi̯
+ओ > ɔː
+औ > ʌʊ̯
+ऋ > ɾi
+ऍ > æː
+ऑ > ɔː
+ऎ > e
+ऒ > o
+ॲ > æː
+इ > i̯ / {C}_ | [अआाोे]_
+उ > ʊ̯ / {C}_ | [अआाोे]_
+इ > i / {C}_[ँं]
+उ > ʊ / {C}_[ँं]
+ा > aː
+ि > i
+ी > iː
+ु > ʊ
+ू > ʊː
+े > ɛː
+ै > ʌi̯
+ो > ɔː
+ौ > ʌʊ̯
+ृ > ɾi
+ॄ > ɾi
+ॅ > æː
+ॉ > ɔː
+ॆ > e
+ॊ > o
+् > 0
+ः > h
+ँ > X
+// anusvara: the nasal of the next stop, else a nasal vowel
+ं > X
+ं > ŋ / _[कखगघङ]
+ं > n / _[चछजझतथदधन]
+ं > ɳ / _[टठडढण]
+ं > m / _[पफबभम]
+ञ > n / _्[चछजझ]
+क्ष > k s
+क्ष > k sʌ / _~{S}
+ज्ञ > ɡj
+ज्ञ > ɡjʌ / _~{S}
+// तोयं, गेलयं, हयं: romanized toen, gelaen, haen in the source; कईसन kaisan
+यं > ɛ̃ː / _#
+ई > i̯ / {C}_{C}
+{C} > {P}
+{C} > {P}ʌ / _~{S}
+
+[post]
+{O}X > {N}
+X > 0
+{H}{H} > {U}{H}
+t͡ʃt͡ʃʰ > tt͡ʃʰ
+t͡ʃt͡ʃ > tt͡ʃ
+d͡ʒd͡ʒ > dd͡ʒ
+d͡ʒd͡ʒʱ > dd͡ʒʱ
+// ऽ: the vowel before it is read, and long
+ʌ ː > ʌː
+ː > 0
+// the inherent vowel: dropped at the end after one consonant, and after a cluster a syllable can end with (not
+// before y, r, v and nasals: सत्य, मित्र, जन्म keep it) ...
+ʌ > 0 / {V}{K}_#
+ʌ > 0 / {V}[nmŋɳɾlsʃkptʈdbɡ]{E}_# | {V}(nn|mm|ll|ɾm|lm|ɾn)_#
+// ... and inside the word between VC and CV, from the right
+ʌ << 0 / {V}{K}_{K}{V}
+h > ɦ / {V}_{V}
+ɖ > ɽ / {V}_{V}
+ɖʱ > ɽʱ / {V}_{V}
+
+[stress]
+none
+
+[num]
+0: सून्य
+1: एक
+2: दुई
+3: तीन
+4: चाइर
+5: पांच
+6: छौ
+7: सात
+8: आठ
+9: नौ
+10: दस
+11: गारा
+12: बारा
+13: तेरा
+14: चउदा
+15: पेन्द्रा
+16: सोला
+17: सत्रा
+18: अठारा
+19: उन्नीस
+20: बीस
+21: एक्कीस
+22: बाईस
+23: तेईस
+24: चोबीस
+25: पचीस
+26: छबीस
+27: सताईस
+28: अठाईस
+29: उन्तीस
+30: तीस
+31: एक्तीस
+32: बत्तीस
+33: तेत्तीस
+34: चौतीस
+35: पैतीस
+36: छत्तीस
+37: सैतीस
+38: अड़्तीस
+39: उन्चालीस
+40: चालीस
+41: एक्तालीस
+42: बेयालीस
+43: तेतालीस
+44: चौवालीस
+45: पैतालीस
+46: छेयालीस
+47: सैतालीस
+48: अड़्तालीस
+49: उन्चास
+50: पचास
+51: एकावन
+52: बावन
+53: तिर्पन
+54: चौवन
+55: पच्पन
+56: छप्पन
+57: सन्तावन
+58: अन्ठावन
+59: उन्सठ
+60: साठ
+61: एक्सठ
+62: बासठ
+63: तिर्सठ
+64: चौसठ
+65: पैसठ
+66: छेयासठ
+67: सर्सठ
+68: अड़्सठ
+69: उन्हत्तर
+70: सत्तर
+71: एक्हत्तर
+72: बहत्तर
+73: तिहत्तर
+74: चोहत्तर
+75: पच्हत्तर
+76: छिहत्तर
+77: सत्ततर
+78: अठत्तर
+79: उनासी
+80: अस्सी
+81: एकासी
+82: बेरासी
+83: तेरासी
+84: चुरासी
+85: पचासी
+86: छेआसी
+87: सतासी
+88: अठासी
+89: नवासी
+90: नब्बे
+91: एकान्बे
+92: बान्बे
+93: तिरान्बे
+94: चुरान्बे
+95: पन्चान्बे
+96: छियान्बे
+97: सन्तान्बे
+98: अन्ठान्बे
+99: निन्यान्बे
+100: << सौ[ >>]
+1000: << हजार[ >>]
+100000: << लाख[ >>]
+10000000: << करोर[ >>]
+1000000000: << अरब[ >>]
+
+[symbols]
+% = प्रतिशत
+₹ = रुपया
+$ = डॉलर
+€ = यूरो
+£ = पाउंड
+¥ = येन
+° = डिग्री
+
+[units]
+// words: no source found for this language, borrowed: the Hindi words (Unicode CLDR, hi)
+km = किलोमीटर
+m = मीटर
+cm = सेंटीमीटर
+mm = मिलीमीटर
+kg = किलोग्राम
+g = ग्राम
+l = लीटर

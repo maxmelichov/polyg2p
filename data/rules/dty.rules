@@ -1,0 +1,110 @@
+// Doteli (Dotyali), the language of the far west of Nepal, Devanagari.
+// Sources: en.wikipedia.org Doteli (read 2026-12-22): the sound of every consonant letter, the vowels, romanized phrases
+// (तम tam, तमरो tamaro, घर ghar). The inherent vowel ʌ is dropped at the end of a word after one consonant and kept inside
+// it (तमरो), as those phrases have it; other places follow Nepali spelling, which writes a virama on the verb forms
+// that end in a consonant. च छ ज झ are t͡s t͡sʰ d͡z d͡zʱ. The source has no letter values for ऐ औ (read as ʌi ʌu) and for ण
+// ञ श ष, letters of loans (read as n n s s). No source found for the number words: numbers are not read. No stress stated.
+name = Doteli
+alias = dotyali dotiyali dty-np
+script = Deva
+status = unmeasured
+thousands = ,
+
+[classes]
+C = क ख ग घ ङ च छ ज झ ञ ट ठ ड ढ ण त थ द ध न ऩ प फ ब भ म य र ऱ ल ळ व श ष स ह क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़
+P = k kʰ ɡ ɡʱ ŋ t͡s t͡sʰ d͡z d͡zʱ n ʈ ʈʰ ɖ ɖʱ n t tʰ d dʱ n n p pʰ b bʱ m j r r l l w s s s ɦ k kʰ ɡ d͡z ɖ ɖʱ pʰ j
+// signs that take the place of the inherent vowel
+M = ा ि ी ु ू े ै ो ौ
+S = ा ि ी ु ू ृ ॄ े ै ो ौ ॅ ॉ ॆ ॊ ॏ ॖ ॗ ऺ ऻ ् ़
+O = ʌ a i u e ʌi̯ o ʌu̯ ɔː ɛː æː ɔ ɛ i̯ u̯
+N = ʌ̃ ã ĩ ũ ẽ ʌĩ̯ õ ʌũ̯ ɔ̃ː ɛ̃ː æ̃ː ɔ̃ ɛ̃ ĩ̯ ũ̯
+V = {O} {N}
+K = k kʰ ɡ ɡʱ ŋ t͡s t͡sʰ d͡z d͡zʱ n ʈ ʈʰ ɖ ɖʱ t tʰ d dʱ p pʰ b bʱ m j r l w s ɦ mʱ nʱ ɳʱ lʱ ɭʱ ʋʱ ɾʱ h ɳ ɭ
+// second consonants of the clusters that end a word
+E = k kʰ ɡ ɡʱ t͡s t͡sʰ d͡z d͡zʱ ʈ ʈʰ ɖ ɖʱ t tʰ d dʱ p pʰ b bʱ s
+H = kʰ ɡʱ t͡sʰ d͡zʱ ʈʰ ɖʱ tʰ dʱ pʰ bʱ
+U = k ɡ t͡s d͡z ʈ ɖ t d p b
+
+[text]
+// joiners; a colon typed for visarga
+[‌‍] > 0
+: > ः / {letter}_{letter}
+
+[pre]
+// a nukta typed after the vowel sign
+{M}़ > ़{M}
+ॐ > ओम
+
+[map]
+अ > ʌ
+आ > a
+इ > i
+ई > i
+उ > u
+ऊ > u
+ए > e
+ऐ > ʌi̯
+ओ > o
+औ > ʌu̯
+ऋ > ri
+ऍ > æ
+ऑ > ɔ
+ऎ > e
+ऒ > o
+ॲ > æ
+इ > i̯ / {C}_ | [अआाोे]_
+उ > u̯ / {C}_ | [अआाोे]_
+इ > i / {C}_[ँं]
+उ > u / {C}_[ँं]
+ा > a
+ि > i
+ी > i
+ु > u
+ू > u
+े > e
+ै > ʌi̯
+ो > o
+ौ > ʌu̯
+ृ > ri
+ॄ > ri
+ॅ > æ
+ॉ > ɔ
+ॆ > e
+ॊ > o
+् > 0
+ः > ɦ
+ँ > X
+// anusvara: the nasal of the next stop, else a nasal vowel
+ं > X
+ं > ŋ / _[कखगघङ]
+ं > n / _[चछजझतथदधन]
+ं > ɳ / _[टठडढण]
+ं > m / _[पफबभम]
+ञ > n / _्[चछजझ]
+क्ष > k s
+क्ष > k sʌ / _~{S}
+ज्ञ > ɡj
+ज्ञ > ɡjʌ / _~{S}
+{C} > {P}
+{C} > {P}ʌ / _~{S}
+
+[post]
+{O}X > {N}
+X > 0
+{H}{H} > {U}{H}
+t͡st͡sʰ > tt͡sʰ
+t͡st͡s > tt͡s
+d͡zd͡z > dd͡z
+d͡zd͡zʱ > dd͡zʱ
+// no long vowels: ऽ changes nothing
+ː > 0
+// the inherent vowel: dropped at the end after one consonant, and after a cluster a syllable can end with (not
+// before y, r, v and nasals: सत्य, मित्र, जन्म keep it)
+ʌ > 0 / {V}{K}_#
+ʌ > 0 / {V}[nmŋɳrlsʃkptʈdbɡ]{E}_# | {V}(nn|mm|ll|rm|lm|rn)_#
+
+[stress]
+none
+
+[symbols]
+% = प्रतिशत

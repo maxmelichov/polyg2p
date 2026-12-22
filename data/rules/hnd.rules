@@ -1,0 +1,218 @@
+// Hindko, southern (Peshawar, Kohat, Attock), in the Perso-Arabic script (Shahmukhi with ڨ ݨ ݩ ڇ ݬ).
+// Sources: Wikipedia "Hindko" (alphabet with values, consonants, vowels, tone), "Shahmukhi" (vowel signs, aspirates, the vowel letters by
+// position). No rule for the stress was found, so none is written.
+// This file is also the common part of skr, pnb and hno.
+// The script leaves ə ɪ ʊ and doubling out, and ی و stand for two or three vowels each. Written signs are read as they stand. In bare text
+// the missing vowel is written ə, ی between consonants is eː (iː at the end), و is oː: a guess where only a dictionary knows.
+// Tone, as the source gives it for Kohat (and eastern Awankari): a voiced aspirate after a vowel loses its breath and leaves ˥˩, high falling,
+// on the vowel; before the vowel it stays (دھی dʱiː). In Peshawar it is lost there too (tˀiː with a falling tone), which is not written.
+name = Southern Hindko
+alias = hindko peshawari
+script = Arab
+status = unmeasured  // no public word list with transcriptions
+decimal = اِعشَارِیَہ  // the Urdu word, no source for Hindko
+thousands = ,
+
+[classes]
+A = َ ِ ُ ٰ ٗ ٖ
+K = ب پ ت ٹ ث ج چ ح خ د ڈ ذ ر ڑ ز ژ س ش ص ض ط ظ غ ف ق ک گ ل م ن ݨ ں ٻ ڄ ݙ ڳ ڨ ڇ ݬ ݩ ࣇ
+L = aː iː uː eː ɛː oː ɔː ãː ĩː ũː ẽː ɛ̃ː õː ɔ̃ː
+S = ə ɪ ʊ ə̃ ɪ̃ ʊ̃
+W = aː iː uː eː ɛː oː ɔː ə ɪ ʊ ɨ
+V = aː iː uː eː ɛː oː ɔː ə ɪ ʊ ãː ĩː ũː ẽː ɛ̃ː õː ɔ̃ː ə̃ ɪ̃ ʊ̃
+C = b p t ʈ s d͡ʒ t͡ʃ h x d ɖ z ɾ ɽ ʒ ʃ ɕ ɣ f q v k ɡ l ɭ m n ɳ ɲ ŋ ʋ j ɓ ʄ ɗ ɠ pʰ tʰ ʈʰ t͡ʃʰ kʰ bʱ dʱ ɖʱ d͡ʒʱ ɡʱ ɾʱ ɽʱ lʱ mʱ nʱ ɳʱ ʋʱ jʱ
+// aspirates with voice, and what is left of them
+H = bʱ dʱ ɖʱ d͡ʒʱ ɡʱ ɾʱ ɽʱ lʱ mʱ nʱ ɳʱ
+U = b d ɖ d͡ʒ ɡ ɾ ɽ l m n ɳ
+// stops that close a word behind n
+T = t d ʈ ɖ k ɡ p b t͡ʃ d͡ʒ tʰ ʈʰ kʰ dʱ ɖʱ ɡʱ
+TN = ˥ ˩
+
+[pre]
+(ي|ى) > ی
+ك > ک
+(ه|ة|ۃ|ۂ|ۀ) > ہ
+(ڻ|ڼ) > ݨ
+ڱ > ڳ
+ڋ > ݙ
+لؕ > ࣇ
+ٔ > ء
+{A}ّ > ّ{A}
+ھّ > ّھ
+ّ > 0 / _# | _ھ#
+{K}ّ > {K}{K}
+وّ > وو
+یّ > یی
+‌ > 0
+‍ > 0
+ـ > 0
+ٓ > 0
+// n that nasalises, with its own sign
+ن٘ > ں
+ْھ > ھ
+٘ > ں
+الل > ل / _ہ
+
+[map]
+ب > b
+پ > p
+ت > t
+ٹ > ʈ
+ث > s
+ج > d͡ʒ
+چ > t͡ʃ
+ح > h
+خ > x
+د > d
+ڈ > ɖ
+ذ > z
+ر > ɾ
+ڑ > ɽ
+ز > z
+ژ > ʒ
+س > s
+ش > ʃ
+ص > s
+ض > z
+ط > t
+ظ > z
+غ > ɣ
+ف > f
+ق > q
+ک > k
+گ > ɡ
+ل > l
+ࣇ > ɭ
+م > m
+ن > n
+ݨ > ɳ
+ݩ > ɲ
+ݩگ > ŋ
+ڨ > v
+ڇ > ʄ
+ݬ > ɕ
+ٻ > ɓ
+ڄ > ʄ
+ݙ > ɗ
+ڳ > ɠ
+بھ > bʱ
+پھ > pʰ
+تھ > tʰ
+ٹھ > ʈʰ
+جھ > d͡ʒʱ
+چھ > t͡ʃʰ
+دھ > dʱ
+ڈھ > ɖʱ
+رھ > ɾʱ
+ڑھ > ɽʱ
+کھ > kʰ
+گھ > ɡʱ
+لھ > lʱ
+مھ > mʱ
+نھ > nʱ
+ݨھ > ɳʱ
+وھ > ʋʱ
+یھ > jʱ
+ھ > h
+ں > N
+// vowel signs
+َ > ə
+ِ > ɪ
+ُ > ʊ
+ٗ > ʊ
+ٰ > aː
+یٰ > aː / _#
+ْ > X
+ً > ə n
+اً > ə n
+ٍ > ɪ n
+ٌ > ʊ n
+// alif and ain carry a vowel at the beginning
+ا > aː
+آ > aː
+ا > 0 / #_[َُِ]
+ا > ə / #_{K} | #_[حہع]
+ای > eː / #_
+ایی > iː / #_
+اِی > iː / #_
+اَی > ɛː / #_
+اے > eː / #_
+اَے > ɛː / #_
+او > oː / #_
+اُو > uː / #_
+اَو > ɔː / #_
+ع > 0
+ع > ə / #_{K} | {K}_{K}
+عا > aː
+عی > iː
+خوا > x aː
+// ye
+ی > iː
+ی > eː / {K}_{K} | {K}_[ہئءھ] | ھ_{K} | ھ_[ہئءھ]
+ی > iː / _ع | _حہ | {K}_ہ#
+ی > iː / {*}{K}ا{K}_{K}#
+ی > j / #_ | _[اآَُِ] | [اآ]_[اآو]
+ی > iː / _و
+ِی > ɪ j / _[َاآ]
+َا > aː
+ِی > iː
+َی > ɛː
+َے > ɛː
+یی > iː
+یا > j aː
+ے > eː
+ئی > iː
+ئے > eː
+ئ > 0
+ء > 0
+ؤ > oː
+أ > ə
+// waw
+و > oː
+و > ʋ / #_ | _[اآَُِیے] | [اآی]_ | _ہہ
+و > oː / [اآی]_# | #_#
+و > oː / _ی{K}{*}{*} | _ئ
+ُو > uː
+ٗو > uː
+ٷ > uː
+َو > ɔː
+وو > oː ʋ
+وو > ʋ oː / #_ | ا_
+وو > ʋ ʋ / َ_ | ِ_ | ُ_
+// he
+ہ > h
+ہ > aː / {K}_# | ھ_# | {*}{*}{*}ی_#
+َہ > aː / _#
+ہہ > h
+نہہ > N h / _#
+
+[post]
+// the missing vowels, from the left (ɨ until it is settled): after the first consonant, then in every second gap
+0 > ɨ / #{C}_{C} | #{C}_N
+0 >> ɨ / {W}{C}_[ɳn]# | {W}N{C}_[ɳn]#
+0 >> ɨ / {W}{C}{C}_{C}
+ɨ > 0 / [nN]{T}_[ɾkln]
+0 >> ɨ / {W}{C}_{C}#
+// not in the groups that close a word (دوست گوشت سخت بند وقت مرد)
+ɨ > 0 / {W}[ʃsxf]_[tdk]# | {W}n_{T}# | {W}[qɾ]_[td]#
+ɨ > ə
+X > 0
+// nasals
+aːN > ãː
+iːN > ĩː
+uːN > ũː
+eːN > ẽː
+ɛːN > ɛ̃ː
+oːN > õː
+ɔːN > ɔ̃ː
+əN > ə̃
+ɪN > ɪ̃
+ʊN > ʊ̃
+N > n
+n > ŋ / _k | _ɡ | _kʰ | _ɡʱ | _ɠ
+n > m / _b | _bʱ | _p | _pʰ | _ɓ
+// a voiced aspirate after a vowel is a plain consonant, the vowel has the tone; before the vowel it stays (Kohat)
+{V}{H} > {V}˥˩{U}
+
+[stress]
+none

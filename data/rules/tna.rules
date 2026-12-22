@@ -1,0 +1,104 @@
+// Tacana (Bolivia), in the Spanish-based spelling of the SIL books and of the Universal Declaration of Human Rights: c and qu are [k], cu
+// before a vowel [kʷ], hu before a vowel [w], j [h], dh [ð], ts [t͡s]; d' (dy in the alphabet of the Tacana institute at Tumupasa) is
+// the affricate [d͡ʑ]. Four vowels a e i u; o is in loans. The glottal stop (at the start of words, in a few words between vowels) is
+// not written and not added.
+// Sources: Wikipedia "Tacana language" (sounds); Intercontinental Dictionary Series, "Tacana" (M. R. Key; phonemic forms, compared with
+// the spelling: d'ei, dh, ecuana, mahue, cuana); a 2020 article in Con-Sciencias Sociales (UCB) on the affricates of Maropa, with
+// Tacana words in phonetic writing (dy, ts, ch).
+// No source states a stress rule: only a written accent is marked. No source states the letter values in one table. ai, ei, ui are taken as one syllable, as in the relative Maropa (same article).
+// No [num]: only 1 to 6 and 10 were found (piada, beta, then loans from Aymara and Quechua).
+name = Tacana
+alias = tna-bo
+script = Latn
+apostrophe = ʼ
+status = unmeasured
+decimal = coma
+
+[classes]
+V = a e i o u á é í ó ú
+
+[map]
+a > a
+á > ˈa
+ai > ai̯
+b > b
+c > k
+c > s / _[eiéí]
+cu > kʷ / _{V}
+ch > t͡ʃ
+d > d
+dh > ð
+dʼ > d͡ʑ
+dy > d͡ʑ
+e > e
+é > ˈe
+ei > ei̯
+f > f
+g > ɡ
+gu > ɡ / _[eiéí]
+h > 0
+hu > w / _{V}
+i > i
+í > ˈi
+j > h
+k > k
+kw > kʷ
+l > l
+ll > j
+m > m
+n > n
+ñ > ɲ
+o > o
+ó > ˈo
+p > p
+qu > k / _[eiéí]
+r > ɾ
+rr > r
+s > s
+sh > ʃ
+t > t
+ts > t͡s
+u > u
+ú > ˈu
+ui > ui̯
+v > b
+w > w
+x > ks
+y > j
+z > s
+ʼ > ʔ / {V}_{V}
+ʼ > 0
+
+[stress]
+none
+
+[symbols]
+% = por ciento
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = e
+f = ˈefe
+g = xe
+h = ˈat͡ʃe
+i = i
+j = ˈxota
+k = ka
+l = ˈele
+m = ˈeme
+n = ˈene
+o = o
+p = pe
+q = ku
+r = ˈere
+s = ˈese
+t = te
+u = u
+v = ˈuβe
+w = ˈdoβleβe
+x = ˈekis
+y = je
+z = ˈseta

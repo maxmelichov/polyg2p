@@ -1,0 +1,320 @@
+// Scots (Lowland Scots), the literary spelling. There is no official standard; the file reads the usual spellings of the older and the
+// newer kind (guid, hoose / house, nicht, wrocht, -ie / -y). Values of Central Scots where dialects differ: guid ɡɪd, puir peːr, law lɔː.
+// Sources: Wikipedia "Modern Scots" (letters, digraphs, silent letters), "Phonological history of Scots" (Aitken's 19 vowels,
+// the Scottish Vowel Length Rule: long before r v ð z ʒ and at the end of a word);
+// scots-online.org, "Numbers", "Pronunciation" (word stress), and C. Young, "Scots Learners' Grammar" (number words, fower hunner an fowertie fower).
+// Stress: on the root, usually the first syllable; many Romance words keep their own (scots-online.org). So not on the prefixes a- be- de- re-
+// pre- pro- for- the-, whose vowel is ə, and before -tion, -sion as in English.
+name = Scots
+alias = lallans doric scots-leid
+script = Latn
+gold = sco_latn_broad
+decimal = pynt
+thousands = ,
+
+[classes]
+O = b c d f g h j k l m n p r s t v w th ch sh qu bl br cl cr dr fl fr gl gr pl pr sl st str tw thr cht sk
+F = a e i o u aa ae ai au aw ea ee ei eu ew ie oa oi oo ou ow ui uy oy ei
+V = a e i o u y à è ì ò ù ä ö ü é
+C = b c d f g h j k l m n p q r s t v w x z
+D = ch th sh gh
+P = b k d f ɡ h m n p r s t v w z x ʃ ʒ θ ð ŋ l j ʍ d͡ʒ t͡ʃ
+// vowels that can have the stress; ɘ stands for the ə of the diphthong əi
+FULL = ɛ ɪ i iː u uː e eː o oː ɔ ɔː a aː ʌ ɘ
+
+[text]
+// a' (all), o' (of)
+[aA]\' > aw / ({space}|#)_{space}
+[aA]’ > aw / ({space}|#)_{space}
+
+[pre]
+[’ʼ‘] > '
+' > 0 / #_
+// older letters and signs
+ü > ui
+ö > ui
+ä > a
+é > ai
+[áà] > a
+è > e
+ȝ > y
+// Menzies, brulzie, capercailzie
+lz > ly / _ie
+nz > ng / _ie
+
+[map]
+some > s ə m / {V}{C}_# | {V}{C}{C}_# | {V}{D}_#
+somely > s ə m l i
+// vowel 17, 4, 12
+a > a
+a > ɔː / #tw_# | #wh_# | #aw_# | #sn_# | #_# | #[bcfghsw]_'
+a > e / _{C}le# | _{C}re#
+a > e / #_gent | #_cres?#
+// the prefix a-: one full syllable follows (again, aboot, abuin), not an ending
+a > ə / #_{O}{F}{C}+# | #_{O}{F}{C}+e# | #_{O}(ae|ai|aw|au|ee|ie|oo|ou|ow|ui|ye|y|a')#
+a > ə / #_{O}{F}{C}{C}+(it|in|ed|ment)#
+ation > ˈe ʃ ə n
+ations > ˈe ʃ ə n z
+a > a / #_{O}(et|er|en|el|ie|y|ae|in|it|il|ey|on)#
+a > ə / {V}{C}_# | {V}{C}{C}_# | {V}{C}{C}{C}_# | {V}{D}_#
+a > e / _{C}e# | _{C}e- | _{D}e# | _{C}e[sdr]# | _{C}ement | _{C}efu | _{C}eless | _{C}le# | _nge
+a > a / _{C}e{C}{V}
+ae > e
+aa > aː
+ai > e
+ai > ə / {V}{C}_n#
+ay > e
+aye > ɘ i̯
+ayes > ɘ i̯ z
+au > ɔː
+au > a / _nce | _nt
+aw > ɔː
+aw > ə w / #_a#
+aw > a w / _a | _[ei]{C}
+// vowel 16, 2, 3
+e > ɛ
+e > 0 / {C}y_#
+e > i / #y_#
+e > i / #{C}_# | #{D}_# | #{C}{C}_#
+e > ɛ / #(b|d|r|pr)_{O}(et|er|en|el|ie|y|ae|in|it|il|ey|on|al|is|us)# | #r_dd | #[bdr]_{C}{C}
+e > i / _{C}e# | _{C}es# | #p_ter
+e > ə / #b_{C}{V} | #b_(gr|tw|cl) | #(b|d|r|pr)_{O}({F}|y){C}*e?# | #(d|r|pr)_{O}(ee|ei|ai|oo|ou|ui|ie){*}+
+e > ə / #th_[gdnm](i|o|ae|ay) | #_l(ei|ee|ect)
+e > 0 / #nin_t
+e > 0 / {V}{C}_# | {V}{C}_- | {V}{C}{C}_# | {V}{D}_# | {V}{C}{D}_# | {V}{C}{C}{C}_# | {V}{V}_#
+e > 0 / {V}{C}_s# | {V}{C}{C}_s# | {V}{V}_s#
+es > ə z / {V}[sxz]_# | {V}(ch|sh|ss)_# | {V}[cg]_#
+es > ə z / {V}n[cg]_#
+ed > d / {V}[lrnmvz]_# | {V}{V}_#
+ea > i
+ea > ɛ / _r{C}
+ee > i
+eo > i
+ei > i
+eu > j u
+ew > j u
+ey > ɘ i̯
+ey > e / #th_#
+ey > i / {V}{C}_# | {V}{C}{C}_# | {V}{C}{C}{C}_# | {V}{C}{C}{C}_#
+// vowel 15, 1
+i > ɪ
+i > ɘ i̯ / #{C}_{C}le# | #{C}{C}_{C}le# | _{C}e# | _{C}es# | _{D}e# | _{C}ed# | _re{C}
+i > ɪ / _ve# | {V}{C}_{C}le# | {V}{C}_ce#
+i > ɘ i̯ / #wh_les |#f_ve | #h_ve | #n_ne | #l_ve | #dr_ve | #str_ve | #thr_ve
+i > ɘ i̯ / #{C}_ld# | #{C}_gh# | _gh
+ie > i
+ie > i / #{C}_{C} 
+ie > ɘ i̯ / #{C}_# | #{C}{C}_#
+i > 0 / [tcs]_on# | [tcs]_ons# | [tcs]_al#
+io > j ɔ / [ln]_n
+// vowel 18, 5
+o > ɔ
+o > o / _{C}e# | _{C}es# | _{C}ed# | _{D}e# | _#
+o > ə / [st]i_n
+o > ə / #pr_{O}(ai|ee|ei|oo|ou|ea|aw) | #pr_{O}[aou]{C}e(d|s)?# | #pr_(vide|tect) | #f_r(gie|giv|git|get|gat|got|by|bid|bad|leet|fo|sak)
+oa > o
+oe > o
+oi > ɔ i̯
+oy > ɔ i̯
+oo > u
+ou > u
+ous > ə s / {V}{C}_# | {V}{C}{C}_# | i_#
+ough > ɔ x
+ow > ʌ u̯
+owe > ʌ u̯ / _# | _s# | _d# | _r
+// vowel 19, 7, 6
+u > ʌ
+u > u / #j_{C}[ie]
+u > j u / #_[ns]i | #t_be
+u > Y / _{C}e# | _{C}es# | _{C}ed#
+// an open first syllable in learned words: human, music; ruler
+u > ʌ / #p_ni
+u > j u / #[bcdfghkmnpt]_{C}[eiao] | #st_{C}[eiao]
+u > u / #{C}+_{C}[eiao]
+ur > ə r / {V}{C}_# | {V}t_e# | {V}{C}_s#
+ui > Y
+uy > ɘ i̯
+ue > u
+y > ɘ i̯
+y > i / {V}{C}_# | {V}{C}{C}_# | {V}{C}{C}{C}_# | {V}{D}_# | {V}{C}{D}_# | {V}{V}{C}_#
+y > j / #_{V} | {V}_{V} | {C}_a | {C}_e{C} | {C}_ie{*}
+y > ɘ i̯ / #{C}_# | #{C}{C}_# | #{D}_#
+// consonants
+b > b
+b > 0 / m_# | m_s#
+bb > b
+c > k
+c > s / _[eiy]
+cc > k
+cc > k s / _[ei]
+ch > x
+ch > t͡ʃ / #_ | r_ | t_
+ch > ʃ / n_
+ci > ʃ / _a | _ou
+ck > k
+d > d
+dd > d
+d > 0 / n_# | l_#
+dge > d͡ʒ
+dg > d͡ʒ
+f > f
+ff > f
+g > ɡ
+g > ɡ / #_e(t|s|a|e|i|y) | _et# | _en# | #for_e
+g > d͡ʒ / _e | _i{C}io | n_e#
+gg > ɡ
+gh > x
+gh > ɡ / #_
+gn > n / #_ | _#
+h > h
+h > 0 / {V}_# | {V}_{C}
+j > d͡ʒ
+k > k
+kk > k
+kn > n / #_
+l > l
+le > ə l / {V}{C}_# | {V}{C}{C}_# | {V}{D}_#
+les > ə l z / {V}{C}_# | {V}{C}{C}_#
+ll > l
+m > m
+mm > m
+n > n
+nn > n
+ng > ŋ
+ng > n ɡ / #i_
+nge > n d͡ʒ
+nger > ŋ ə r
+nk > ŋ k
+p > p
+ph > f
+pp > p
+p > 0 / m_t
+pt > p / {V}_#
+ps > s / #_
+q > k
+qu > k w
+cqu > k w
+r > r
+rr > r
+rh > r
+s > s
+// hoose, moose, loose, hoosie against choose, roose
+s > z / #(ch|r|bl)(oo|ou)_e
+s > s / #{C}*(oo|ou)_(e|es|ie|ies)# | #h(oo|ou)_e
+s > z / {V}_{V} | [bdglmnrvw]_# | {V}{V}_#
+s > s / #{*}_{V}
+s > z / #i_# | #hi_# | #wa_# | #ha_# | #he_# | #a_#
+ss > s
+sh > ʃ
+sch > ʃ
+sion > ʃ ə n
+ssion > ʃ ə n
+stle > s ə l
+t > t
+t > 0 / f_en#
+tt > t
+t > 0 / f_en#
+tch > t͡ʃ
+ct > k / {V}_#
+cht > x t
+ch > k / s_ | _r
+sci > ʃ / _ou | _e
+ti > ʃ / {*}_on | _al | _ent
+th > θ
+th > θ / #_ee{C} | #_ea | #_eft
+th > ð / {V}_{V} | {V}_r{V} | _e# | #_e | #_ae | #_ai | #_at# | #_is# | #_ay | #_ey | #_ir# | #_ou# | #_y# | #_ine# | #_us#
+v > v
+w > w
+wh > ʍ
+wr > r
+x > k s
+x > z / #_
+z > z
+zz > z
+' > 0
+- > 0
+
+[post]
+// one mark for vowel 7: ɪ, before r v ð z ʒ and at the end of a word eː
+Y > j u / #_
+Y > eː / _[rvðzʒ] | _#
+Y > ɪ
+// the Scottish Vowel Length Rule
+i > iː / {P}_[rvðzʒ]# | #_[rvðzʒ]#
+u > uː / _[rvðzʒ]# | #{P}_# | #{P}{P}_#
+e > eː / _[rvðzʒ] | #{P}_# | #{P}{P}_# | #_#
+o > oː / _[rvðzʒ] | #{P}_# | #{P}{P}_#
+ɘ i̯ > a ɪ̯ / _[rvðzʒ] | _#
+i > iː / #{P}_# | #{P}{P}_#
+
+[stress]
+last {FULL} / _{P}*ʃən#
+last {FULL} / _{P}*ʃənz#
+first {FULL}
+first
+
+[final]
+// the first half of the diphthong of five, my, bide
+ɘ > ə
+// vowels without stress: a o e are ə, before the r l n of the next syllable too; i is ɪ
+%ɔ > ə / _{P}
+%a > ə / _{P}
+%ɛ > ə / _{P}
+%ʌ > ə / _{P}
+
+[clitics]
+the a an o o' tae an' and
+
+[words]
+gie ɡˈiː
+the ðə
+a ə
+o ə
+o' ə
+an ən
+an' ən
+and ən
+ye jˈiː
+// one, once: the forms of Central Scots
+ane ˈen
+yin jˈɪn
+yince jˈɪns
+
+[num]
+0: nocht
+1: ane
+2: twa
+3: three
+4: fower
+5: five
+6: sax
+7: seiven
+8: echt
+9: nine
+10: ten
+11: eleiven
+12: twal
+13: thirteen
+14: fowerteen
+15: fifteen
+16: saxteen
+17: seiventeen
+18: echteen
+19: nineteen
+20: twinty[ >>]
+30: thirty[ >>]
+40: fowerty[ >>]
+50: fifty[ >>]
+60: saxty[ >>]
+70: seiventy[ >>]
+80: echty[ >>]
+90: ninety[ >>]
+100: << hunder[ an >>]
+1000: << thoosand[ >%r>]
+1000000: << million[ >%r>]
+%r
+0: an =%main=
+100: =%main=
+
+[symbols]
+& = an

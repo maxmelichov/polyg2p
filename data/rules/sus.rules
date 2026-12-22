@@ -1,0 +1,141 @@
+// Susu (Soso, Guinea, Sierra Leone), the national alphabet of Guinea of 1989; the older letters è ë ö kh ny are read too.
+// Sources: French Wikipedia "Soussou (langue)" (old and new letters with IPA, sample words after IRLA 2015); Wikipedia "Susu language"
+// (sounds); French Wikipedia "Alphabet national guinéen"; numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy),
+// "Susu", spelled as in the Universal Declaration (fu nun keren, mɔxɔɲɛn, tongo saxan).
+// A vowel + n before a consonant or at the end of a word is a nasal vowel, before nd and ng too (tenge [tẽɡe]); at the start of a word nd ng are
+// nasal + stop. x = [x]. Tone (high, low) is not in the usual spelling and not guessed; tone accents of teaching texts are dropped.
+// Numbers: thousands join the rest with nun like the smaller ones (not attested); a million is read as a thousand thousands. No word for zero was found. Letter names are the French ones, as in wo.rules.
+name = Susu
+alias = soso soussou sosoxui
+script = Latn
+status = unmeasured
+
+[classes]
+C = b c d f g h j k l m n ɲ ŋ p q r s t v w x y z
+
+[pre]
+ε > ɛ
+[èë] > ɛ
+ö > ɔ
+[áàâǎ] > a
+[éê] > e
+[íìîǐ] > i
+[óòôǒ] > o
+[úùûǔ] > u
+kh > x
+ny > ɲ / _[aeɛioɔu]
+
+[map]
+a > a
+e > e
+ɛ > ɛ
+i > i
+o > o
+ɔ > ɔ
+u > u
+aa > aː
+ee > eː
+ɛɛ > ɛː
+ii > iː
+oo > oː
+ɔɔ > ɔː
+uu > uː
+an > ã / _# | _{C}
+aan > ãː / _# | _{C}
+en > ẽ / _# | _{C}
+een > ẽː / _# | _{C}
+ɛn > ɛ̃ / _# | _{C}
+ɛɛn > ɛ̃ː / _# | _{C}
+in > ĩ / _# | _{C}
+iin > ĩː / _# | _{C}
+on > õ / _# | _{C}
+oon > õː / _# | _{C}
+ɔn > ɔ̃ / _# | _{C}
+ɔɔn > ɔ̃ː / _# | _{C}
+un > ũ / _# | _{C}
+uun > ũː / _# | _{C}
+b > b
+c > t͡ʃ
+d > d
+f > f
+g > ɡ
+gb > ɡ͡b
+h > h
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+n > ŋ / #_g
+n > n̩ / #_#
+ɲ > ɲ
+ŋ > ŋ
+p > p
+q > k
+r > r
+s > s
+t > t
+v > v
+w > w
+x > x
+y > j
+z > z
+- > 0
+' > 0
+
+[stress]
+none
+
+[words]
+// the pronoun of the first person, also as a capital at the start of a sentence
+n n̩
+
+[num]
+1: keren
+2: firin
+3: saxan
+4: naani
+5: suli
+6: senni
+7: solofere
+8: solomasaxan
+9: solomanaani
+10: fu[ nun >>]
+20: mɔxɔɲɛn[ nun >>]
+30: tongo <<[ nun >>]
+100: kɛmɛ[ nun >>]
+200: kɛmɛ <<[ nun >>]
+1000: wulu[ nun >>]
+2000: wulu <<[ nun >>]
+
+[symbols]
+& = nun
++ = nun
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = d͡ʒe
+h = aʃ
+i = i
+j = d͡ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

@@ -1,0 +1,321 @@
+// Mon (Myanmar, Thailand), Mon form of the Myanmar script.
+// Sources: M. Jenny, "The Verb System of Mon" (University of Zurich, 2005), section 1.5: letters, the two registers, inherent vowels, vowel
+// signs, sample syllables, presyllables, initial clusters; Wikipedia "Mon alphabet" (values of every letter and vowel sign after clear and
+// breathy consonants) and "Mon language".
+// A syllable is clear or breathy by its first consonant: g gh j jh d dh b bh and the sonorants are breathy, the others clear; a sonorant
+// after a clear consonant is clear. The breathy register is written with ̤ under the vowel. The spelling is historical and has more than one
+// reading for many rhymes (ံ is m or ʔ, ု ူ ဳ vary by word); the rules give the commonest one, and the frequent words that Jenny writes otherwise
+// (not, get, exist, finish, the particle ra, one) are read by themselves, also inside a phrase written without spaces. No word stress is described.
+// Presyllables have ə and no register; voiced letters, s and th in them are h, t is k (Jenny).
+// Numbers: Jenny in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), in the usual spelling;
+// 5, 6 and 1000 are in [words], because he has pəsɔn, pərao, ŋìm. From a million on, for which no word was found, the digits are read.
+name = Mon
+alias = mnw-mm mnw-th
+script = Mymr
+thousands = ,
+gold = mnw_mymr_broad
+
+[classes]
+// sonorants, breathy unless a clear consonant stands before them
+N = ၚ ည ဉ န မ ယ ရ လ ဝ
+// clear consonants that pass their register to a sonorant, all clear ones, breathy ones
+LP = က ခ စ ဆ ဋ ဌ တ ထ ပ ဖ သ
+LB = G က ခ စ ဆ ဋ ဌ ဍ ဏ တ ထ ပ ဖ သ ဟ ဠ ၜ အ ဿ ၐ ၑ
+HB = ဂ ဃ ဇ ၛ ဒ ဓ ဎ ဗ ဘ ၝ
+C = {N} {LB} {HB}
+// without အ, which is a presyllable before a cluster
+CA = {N} {HB} က ခ စ ဆ ဋ ဌ ဍ ဏ တ ထ ပ ဖ သ ဟ ဠ ၜ
+M = ျ ြ ွ ှ ၠ
+V = ာ ိ ဳ ီ ု ူ ေ ဲ ဴ ဵ ံ း
+// L and H are the clear and the breathy register, written by [pre] after the first consonants of a syllable
+R = L H
+
+[pre]
+[​‌‍] > 0
+င > ၚ
+ါ > ာ
+ဈ > ၛ
+ဧ > ဨ
+ဤ > ဣဳ
+ဦ > ဥူ
+ိံ > ီ
+ံု > ုံ
+ုိ > ို
+ုဵ > ဵု
+ုီ > ီု
+ဲာ > ာဲ
+// ကေုာံ, the common "and": read like ော, a value no source gives
+ေုာ > ော
+ံာ > ာံ
+ဲေ > ေဲ
+ါဲ > ာဲ
+့ > 0
+ံ့ > ံ
+ဥု > ဥ
+ဣိ > ဣ
+// two consonants one above the other inside a word: the first closes the syllable; in ၚ်္က it is written with ်
+်္ > ်
+္ > ် / {V}{C}_ | {CA}{C}_
+// g and d are dropped before a subscript n, which stays breathy; the other subscript n and m are letters of their own
+[ဂဒ]ၞ > န
+ၞ > ္န
+ၟ > ္မ
+// at the beginning of a word the first one is a presyllable or part of the cluster
+သ္န > နှ
+သ္မ > မှ
+သၠ > လှ
+သ္ၚ > ဟ
+// t is dropped before ŋ and leaves the clear register (Jenny: tṅay "day")
+တ္ၚ > G / (#|်|း|ံ)_
+သွ > ဝှ
+သြ > သ / (#|်|း|ံ)_
+// tr tl tw are not among the clusters of the language: kr kl kw
+တြ > ကြ
+တၠ > ကၠ
+တွ > ကွ
+ဒြ > ဂြ
+ဒၠ > ဂၠ
+ဒွ > ဂွ
+္ > 0
+// h as a final: ှ်, also written before the vowel sign
+ှ်ေ > ေဟ်
+ှော် > ောဟ် / [ကခစဆတထပဖဂဇဒဗ]_
+ှေ် > ေဟ် / [ကခစဆတထပဖဂဇဒဗ]_
+ှ် > ဟ်
+// registers
+0 > L / {LB}{M}*_~({M}|်) | {LP}{N}{M}*_~({M}|်) | [ၚညဉနမယရလဝ]ှ_~်
+0 > H / {HB}{M}*_~({M}|်) | {N}[ျြွၠ]*_~({M}|်|L)
+// frequent words that do not follow the general values (Jenny 2005: hùʔ 2.3, kɤ̀ʔ 6.3.12, nùm 2.5.4.3, raʔ and noŋ 5); Mon writes them together with
+// the words around them. ရ and ရောၚ် are the particles at the end of a phrase
+ဟွLံ > ဟHု / _~({C}်)
+ဂွHံ > ဂE / _~({C}်)
+နွHံ > နHုံ / _~({C}်)
+ရH > ရL / _#
+ရHောၚ် > နLောၚ် / _#
+// presyllables: a consonant without vowel sign before another first consonant
+{R} > ə / _{C}{M}*{R}
+[ဂဇဒဓဗသထ] > ဟ / (#|်|း|ံ)_ə
+[တလ] > က / (#|်|း|ံ)_ə
+
+[map]
+က > k
+ခ > kʰ
+ဂ > k
+ဃ > kʰ
+ၚ > ŋ
+G > ŋ
+စ > c
+ဆ > cʰ
+ဇ > c
+ၛ > cʰ
+ည > ɲ
+ဉ > ɲ
+ဋ > t
+ဌ > tʰ
+ဍ > ɗ
+ဎ > tʰ
+ဏ > n
+တ > t
+ထ > tʰ
+ဒ > t
+ဓ > tʰ
+န > n
+ပ > p
+ဖ > pʰ
+ဗ > p
+ဘ > pʰ
+မ > m
+ယ > j
+ရ > r
+လ > l
+ဝ > w
+သ > s
+ဿ > s
+ၐ > ʃ
+ၑ > s
+ဟ > h
+ဠ > l
+ၜ > ɓ
+ၝ > ɓ
+အ > ʔ
+// clusters; k and kh with y are palatal stops in most of the area
+ျ > j
+ကျ > c
+ချ > cʰ
+ဂျ > c
+ဃျ > cʰ
+ြ > r
+// mr is no cluster of the language
+မြ > pər
+ၠ > l
+ွ > w
+// sonorants with ှ are aspirated
+ှ > h
+ယျ > j
+မွ > m / _Hဲ
+ၚှ > h
+ညှ > hɲ
+နှ > hn
+မှ > hm
+ယှ > hj
+ရှ > ʃ
+လှ > hl
+ဝှ > hw
+// independent vowels
+ဣ > ʔi
+ဣဳ > ʔi
+ဥ > ʔu
+ဥူ > ʔu
+ဨ > ʔe
+ဩ > ʔao
+ဪ > ʔao
+ə > ə
+// final consonants
+် > 0
+က် > k
+ခ် > k
+ဂ် > k
+ၚ် > ŋ
+စ် > c
+ဇ် > t
+ည် > ɲ
+ဉ် > ɲ
+တ် > t
+ထ် > t
+ဒ် > t
+ဓ် > t
+ဋ် > t
+ဌ် > t
+ဍ် > t
+န် > n
+ဏ် > n
+ပ် > p
+ဗ် > p
+ဘ် > p
+မ် > m
+ယ် > j
+ရ် > 0
+လ် > 0
+ဝ် > 0
+သ် > h
+ဟ် > h
+အ် > ʔ
+// clear rhymes
+L > aʔ
+L > ɛ / _[ကခဂၚ]်
+L > a / _[ညယ]်
+L > ɔ / _{C}်
+Lာ > a
+Lာ် > ac
+Lာၚ် > aɲ
+Lာံ > am
+Lာဲ > aj
+Lိ > ɔeʔ
+Lိ > i / _ဟ် | [စဆကခဂအ]_{C}်
+Lိ > oi / _[ကၚ]်
+Lိ > ɛ / _{C}်
+Lဳ > i
+Lီ > ɛm
+Lီု > ɒm
+Lု > aoʔ
+Lု > uʔ / [စဆ]_
+Lု > ɜ / _[ကၚ]်
+Lု > u / _{C}်
+Lုံ > um
+Lုဲ > ui
+// "finish, then", Jenny 6.3.16
+Lုဲ > oə / တ_
+Lူ > ao
+Lူ > u / [စဆသ]_ | _{C}်
+Lေ > e
+Lေ > ɔi / _က်
+Lေ > ea / _ၚ်
+Lေံ > eʔ
+Lေဲ > ea
+Lဲ > oa
+Lော > ao
+Lော > o / _{C}်
+Lော် > ok
+Lောံ > om
+Lဴ > ao
+Lံ > ɔm
+Lံ > ɔ / _[ကၚ]်
+Lး > ah
+Lဵု > ɒ
+Lို > ɒ
+Lို > a / _[ကၚ]်
+Lိုဲ > oj
+// breathy rhymes
+H > ɛ̤ʔ
+H > ɛ̤a / _[ကခဂၚ]်
+H > ɛ̤ / _ယ်
+H > o̤ / _{C}်
+Hာ > ɛ̤a
+Hာ > a̤ / _{C}်
+Hာ် > a̤c
+Hာၚ် > a̤ɲ
+Hာံ > e̤m
+Hာဲ > a̤j
+Hိ > i̤ʔ
+Hိ > o̤i / _[ကၚ]်
+Hိ > i̤ / _{C}်
+Hဳ > i̤
+Hီ > i̤m
+Hီု > ɜ̤m
+Hု > ṳʔ
+Hု > ɜ̤ / _[ကၚ]်
+Hု > ṳ / _{C}်
+Hုံ > ṳm
+Hုဲ > ṳi
+Hူ > ṳ
+Hေ > e̤
+Hေ > ɛ̤a / _ၚ်
+Hေ > o̤i / _က်
+Hေံ > e̤ʔ
+Hေဲ > ɛ̤a
+Hဲ > o̤a
+// "one", mùə in Jenny
+Hဲ > ṳə / မွ_
+Hော > ɜ̤
+Hော > o̤ / _{C}်
+Hော် > o̤k
+Hောံ > o̤m
+Hဴ > ɛ̤a
+Hံ > o̤m
+Hံ > o̤ / _[ကၚ]်
+Hး > ɛ̤h
+Hဵု > ɜ̤
+Hို > ɜ̤
+Hို > a̤ / _[ကၚ]်
+Hိုဲ > ɜ̤j
+ဵ > 0
+E > ɤ̤ʔ
+
+[post]
+h > 0 / hə_[mnlɲ]
+
+[stress]
+none
+
+[words]
+// numbers as Jenny has them in Chan's list
+မသုန် pəsɔn
+တရဴ pərao
+လ္ၚီ ŋi̤m
+
+[num]
+0: သုန်ည
+1: မွဲ
+2: ၜါ
+3: ပိ
+4: ပန်
+5: မသုန်
+6: တရဴ
+7: ထပှ်
+8: ဒ္စာံ
+9: ဒစိတ်
+10: စှ်[ >>]
+20: << စှ်[ >>]
+100: << ကၠံ[ >>]
+1000: << လ္ၚီ[ >>]
+1000000: =%none=

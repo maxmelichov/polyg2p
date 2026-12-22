@@ -1,0 +1,137 @@
+// Makonde (Chimakonde, Tanzania), the spelling with ch, v, ng' and n' m' for a syllabic nasal.
+// Sources: Wikipedia "Makonde language" (phonemes: v is ʋ, nj ɲɟ, ng ŋɡ); French Wikipedia "Makondé (langue)" (alphabet: ny, ng', sh; acute = high,
+// grave = low tone); P. Kraal, A grammar of Makonde (Leiden 2005), chapter 2: the nasal of the prefix mu- before a consonant is a
+// syllable of its own and takes the place of that consonant; ly, dy and the like are consonants with a palatal glide; vowel length is not distinctive.
+// Read as a syllable here: a nasal with an apostrophe, and a nasal at the start of a word before a consonant other than a glide or b d g j,
+// where it can also be part of the consonant (mbili).
+// Stress: penult, as D. Odden describes the Tanzanian dialects (reported by Kraal, chapter 3); Kraal himself calls the long penult the mark of the
+// end of a phrase, not stress. The length is heard only there and is not written. Tone is not in the common spelling; written tone marks are passed over.
+// Numbers: B. Leach in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Makonde": five is the base, 60 is fifty and ten.
+// Zero and million are the Swahili words, as other high numbers in the region; the source does not give them.
+name = Makonde
+alias = chimakonde kimakonde shimakonde kde-tz
+script = Latn
+status = unmeasured
+thousands = ,
+
+[classes]
+V = a e i o u
+
+[pre]
+[’ʼ‘`] > '
+ng' > ŋ
+[áà] > a
+[éè] > e
+[íì] > i
+[óò] > o
+[úù] > u
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+b > b
+c > t͡ʃ
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+j > ɟ
+k > k
+l > l
+m > m
+m' > m̩
+n > n
+n' > n̩
+n > ŋ / _[kg]
+n' > ŋ̩ / _[kg]
+n > ɲ / _j | _c
+n' > ɲ̩ / _j | _c | _ny
+ny > ɲ
+ŋ > ŋ
+p > p
+q > k
+r > r
+s > s
+sh > ʃ
+t > t
+v > ʋ
+w > w
+x > ks
+y > j
+z > z
+
+[post]
+m > m̩ / #_[mpfʋslh]
+n > n̩ / #_[ntslh]
+ɲ > ɲ̩ / #_t͡ʃ
+ŋ > ŋ̩ / #_k
+
+[stress]
+mono = no
+penult
+
+[num]
+%spellout
+0: sifuri
+1: imo
+2: mbili
+3: nnatu
+4: ncheche
+5: mwanu
+6: mwanu na imo
+7: mwanu na mbili
+8: mwanu na natu
+9: mwanu na ncheche
+10: likumi[ limo na >%u>]
+20: makumi mavili[ na >%u>]
+30: makumi matatu[ na >%u>]
+40: makumi ncheche[ na >%u>]
+50: makumi mwanu[ na >%u>]
+60: makumi mwanu na likumi limo[ na >%u>]
+70: makumi mwanu na makumi mavili[ na >%u>]
+80: makumi mwanu na makumi matatu[ na >%u>]
+90: makumi mwanu na makumi ncheche[ na >%u>]
+100: mia[ na >%u>]
+200: dimia <<[ na >%u>]
+1000: alupu[ na >%u>]
+2000: dyalupu <<[ na >%u>]
+1000000: milioni[ na >%u>]
+2000000: milioni <<[ na >%u>]
+%u
+1: =%spellout=
+
+[symbols]
+& = na
++ = na
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

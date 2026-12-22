@@ -1,0 +1,9 @@
+// Tetun Dili (Tetun Prasa), the Tetum of Dili and the co-official language of Timor-Leste. The rules of tet.rules were written for this
+// variety; this file gives it its own code.
+// Sources: Wikipedia "Tetun language" (sounds, spelling of 2004 and its variants); E. Chan, "Numeral Systems of the World's Languages"
+// (Numeralbank copy; G. Hull: the Tetum numbers).
+name = Tetun Dili
+alias = tetun-dili tetun-prasa tdt-tl
+script = Latn
+status = unmeasured
+include = tet

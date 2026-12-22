@@ -1,0 +1,124 @@
+// Hani (Yunnan, China; Laos, Vietnam), the Latin orthography of 1957, based on the Lüchun dialect. The letter behind the
+// vowel is the tone: l ˥, none ˧, q ˧˩, f ˨˦; v before it marks a tense vowel, written here with the retraction mark a̠.
+// Sources: https://en.wikipedia.org/wiki/Hani_language (sounds, vowel letters, hh ss, tones; the other consonants "as in
+// pinyin"); https://zh.wikipedia.org/wiki/哈尼语 (the voiceless stops are aspirated before a lax vowel and plain before a
+// tense one, and only so in native words).
+// p t k c q are therefore p t k t͡s t͡ɕ before a vowel with v and pʰ tʰ kʰ t͡sʰ t͡ɕʰ before the others, as in the numbers: kuv 6
+// ku̠, tivq 1 ti̠, ceil 10 t͡sʰe; b d g z j are the third series, b d ɡ d͡z d͡ʑ. The page has no table for these two points: they
+// follow from the three series and from the number words of Sun Hongkai beside those of the declaration of human rights.
+// Chinese loans, which have the plain stops under b d g z j, are read with the voiced ones.
+// Numbers: the system is that of Sun Hongkai's list in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), to
+// 2000; 1 to 30 are spelled as in the declaration (qiq niq saol yuvq ngavq kuvq siivq xeivq hhyuq ceil, ceiltivq, saoqceil), which has
+// the low tone where the list has ˥ in 1 2 4-9. 3 is saoq before a unit there (saoqkaol, saoqceil), saol elsewhere.
+name = Hani
+alias = hani haqniqdoq
+script = Latn
+thousands = ,
+status = unmeasured
+
+[classes]
+V = a o e i u y
+// letters that begin a syllable
+O = b p m f d t n l g k h j q x z c s w y r
+PP = p t k t͡s t͡ɕ
+PH = pʰ tʰ kʰ t͡sʰ t͡ɕʰ
+VO = a ɔ ɤ ɯ e i o u ø ɨ
+VT = a̠ ɔ̠ ɤ̠ ɯ̠ e̠ i̠ o̠ u̠ ø̠ ɨ̠
+
+[pre]
+(’|'|ʼ) > 0
+// tone letters stand at the end of a syllable; before a vowel l and f begin the next one, and so does q before i and yu
+v > T / {V}_
+l > L / ({V}|T)_(#|{O}|v)
+q > Q / ({V}|T)_(#|{O}|v)
+q > Q / ({V}|T)_[aoeu]
+f > F / ({V}|T)_(#|{O})
+// q before y is the tone (meeq|yaovq)
+qy > Qy / ({V}|T)_
+
+[map]
+a > a
+ao > ɔ
+e > ɤ
+ee > ɯ
+ei > e
+i > i
+o > o
+u > u
+yu > ø
+ii > ɨ
+ia > ia
+iao > iɔ
+ie > iɤ
+iei > ie
+ua > ua
+uei > ue
+ui > ue
+b > b
+p > pʰ
+m > m
+f > f
+d > d
+t > tʰ
+n > n
+n > ɲ / _(i|yu)
+ny > ɲ
+l > l
+g > ɡ
+k > kʰ
+ng > ŋ
+h > x
+hh > ɣ
+j > d͡ʑ
+q > t͡ɕʰ
+x > ɕ
+y > j
+z > d͡z
+c > t͡sʰ
+s > s
+ss > z
+r > ʐ
+w > w
+nyu > ɲø
+T > T
+L > ˥
+Q > ˧˩
+F > ˨˦
+
+[post]
+// plain stops before a tense vowel
+{PH} > {PP} / _j?{VO}+T
+{VO} > {VT} / _{VO}*T
+T > 0
+0 > ˧ / {VO}_~({VO}|˥|˧|˨)
+0 > ˧ / {VT}_~({VT}|˥|˧|˨)
+
+[stress]
+none
+
+[num]
+%main
+1: qiq
+2: niq
+3: saol
+4: =%m=
+10: ceil[>%u>]
+20: <%m<ceil[>%u>]
+100: yal[ >>]
+200: <%m<yal[ >>]
+1000: taol[ >>]
+2000: <%m<taol[ >>]
+%u
+1: tivq
+2: =%main=
+%m
+1: qiq
+2: niq
+3: saoq
+4: yuvq
+5: ngavq
+6: kuvq
+7: siivq
+8: xeivq
+9: hhyuq
+10: =%main=

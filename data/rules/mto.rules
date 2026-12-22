@@ -1,0 +1,167 @@
+// Totontepec Mixe (Ayöök, Oaxaca): the spelling with ä ë ö ü and v; c and qu of the older books and w ï of newer ones are read as well.
+// Sources: Wikipedia "Totontepec Mixe" (letters, palatalized series); J. C. Crawford's "Sonidos" in A. and L. Schoenhals, "Vocabulario mixe de Totontepec"
+// (1965, Rosetta Project copy): nine vowels; x retroflex; the letters for the vowels between a and e, below o, and u with the lips of i.
+// ä is æ, ë is ə, ü (ï) is ɨ. ö is ɔ, the vowel below o of the vocabulary: Wikipedia's table leaves this letter out.
+// Consonant + y is one palatalized sound, also at the end of a word. v (w) is β. Doubled vowels are long, ' is a glottal stop (creaky vowels are not
+// told apart). d and g are written where t and k are voiced, so t and k between vowels stay voiceless. No stress is marked: no source gives a rule.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Totontepec Mixe", in this spelling: 1 to 100 by twenties, 200, and
+// Spanish mil; 300 to 900 are formed like 200. Zero is the Spanish cero.
+name = Totontepec Mixe
+alias = ayöök mto-mx
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+typed = 7:ʔ
+decimal = punto
+thousands = ,
+minus = menos
+
+[classes]
+V = a e i o u ä ë ï ö ü
+
+[pre]
+[ʔꞌ] > ʼ
+ï > ü
+á > a
+é > e
+í > i
+ó > o
+ú > u
+
+[map]
+a > a
+aa > aː
+e > e
+ee > eː
+i > i
+ii > iː
+o > o
+oo > oː
+u > u
+uu > uː
+ä > æ
+ää > æː
+ë > ə
+ëë > əː
+ö > ɔ
+öö > ɔː
+ü > ɨ
+üü > ɨː
+p > p
+py > pʲ
+t > t
+ty > tʲ
+k > k
+ky > kʲ
+b > b
+by > bʲ
+d > d
+dy > dʲ
+g > ɡ
+gy > ɡʲ
+m > m
+my > mʲ
+n > n
+ny > nʲ
+v > β
+vy > βʲ
+w > β
+wy > βʲ
+x > ʂ
+xy > ʂʲ
+j > h
+jy > hʲ
+ts > t͡s
+tsy > t͡sʲ
+s > s
+sy > sʲ
+c > k
+cy > kʲ
+l > l
+ly > lʲ
+r > ɾ
+ry > ɾʲ
+c > s / _[ei]
+ch > t͡ʃ
+f > f
+h > h
+ll > j / _[aeiou]
+ñ > ɲ
+q > k
+qu > k / _[eëiä]
+rr > r
+tz > t͡s
+tzy > t͡sʲ
+y > j
+z > s
+ʼ > ʔ
+- > 0
+
+[stress]
+none
+
+[symbols]
+% = por ciento
+& = jats
++ = jats
+
+[num]
+%card
+0: sero
+1: toʼk
+2: mäjtsk
+3: toojk
+4: maktaaxk
+5: mugööxk
+6: tojtük
+7: vuxtojtük
+8: toodojtük
+9: taaxtojtük
+10: majk
+11: maktoʼk
+12: makmäjtsk
+13: maktoojk
+14: makmajkts
+15: makmökx
+16: maktojt
+17: makvuxtojt
+18: maktoodojt
+19: maktaaxtojt
+20/20: iiʼpx[ >>]
+40/20: vuxtkupx[ >>]
+60/20: toogupx[ >>]
+80/20: majktupx[ >>]
+100: mökupx[ >>]
+200: << mökupx[ >>]
+1000: mil[ >>]
+2000: << mil[ >>]
+1000000: =%none=
+
+[letters]
+// the Spanish names of the letters
+a = a
+b = be
+c = se
+d = de
+e = e
+f = efe
+g = xe
+h = at͡ʃe
+i = i
+j = xota
+k = ka
+l = ele
+m = eme
+n = ene
+o = o
+p = pe
+q = ku
+r = ere
+s = ese
+t = te
+u = u
+v = be
+w = doble u
+x = ekis
+y = je
+z = seta

@@ -1,0 +1,168 @@
+// Tzeltal (Bats'il k'op, Chiapas, Mexico), the common alphabet (ch, ch', j, ts, ts', x); tz and tz' are read like ts and ts'.
+// Sources: Spanish Wikipedia "Idioma tzeltal" (alphabet of 26 letters, sounds, number words); Wikipedia "Tzeltal language" (sounds and their
+// variants after Kaufman and Polian; stress); numbers also Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Bachajon Tzeltal".
+// j = [x], h = [h], b = [b], after a vowel [ʔb] as the source says for the central dialect is not written. w is [β] before a consonant and at the end
+// of a word. Stress on the last syllable of the word; a written accent (Spanish loans) sets it.
+// Length is debated and not in the spelling. Numbers: 1 to 100 count towards the next twenty (lajuneb xcha'winik 30); 61 to 79 and 81 to 99 follow the pattern of the
+// attested 21 to 59. Above 100 only 200, 400, 2000 and 8000 are known, all others are read digit by digit. Zero is the Spanish cero. Letter names are the Spanish ones.
+name = Tzeltal
+alias = tseltal tzeltal bats'il-k'op
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+typed = 7:ʔ
+decimal = punto
+thousands = ,
+minus = menos
+
+[classes]
+V = a e i o u
+C = b d f ɡ h j k kʼ l m n ɲ p pʼ r s ʃ t tʼ t͡ʃ t͡ʃʼ t͡s t͡sʼ x ʔ
+
+[text]
+// a loose acute accent typed for the apostrophe
+´ > ' / {letter}_
+´ > ' / _{letter}
+
+[pre]
+[ʔꞌ] > ʼ
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+b > b
+bʼ > b
+c > k
+c > s / _[ei]
+ch > t͡ʃ
+chʼ > t͡ʃʼ
+d > d
+f > f
+g > ɡ
+h > h
+j > x
+k > k
+kʼ > kʼ
+l > l
+ll > j / _[aeiou]
+m > m
+n > n
+ñ > ɲ
+p > p
+pʼ > pʼ
+q > k
+qu > k / _[ei]
+r > r
+s > s
+t > t
+tʼ > tʼ
+ts > t͡s
+tsʼ > t͡sʼ
+tz > t͡s
+tzʼ > t͡sʼ
+v > b
+w > w
+x > ʃ
+y > j
+z > s
+ʼ > ʔ
+- > 0
+
+[post]
+w > β / _{C} | _#
+
+[stress]
+final
+
+[num]
+0: cero
+1: jun
+2: cheb
+3: oxeb
+4: chaneb
+5: joʼeb
+6: wakeb
+7: jukeb
+8: waxakeb
+9: baluneb
+10: lajuneb
+11: bulucheb
+12: lajchayeb
+13: oxlajuneb
+14: chanlajuneb
+15: joʼlajuneb
+16: waklajuneb
+17: juklajuneb
+18: waxaklajuneb
+19: balunlajuneb
+20/20: jtab
+21/20: >> xchaʼwinik
+40/20: chaʼwinik
+41/20: >> yoxwinik
+60/20: oxwinik
+61/20: >> xchanwinik
+80/20: chanwinik
+81/20: >> yoʼwinik
+100: joʼwinik
+101: =%none=
+200: lajunwinik
+201: =%none=
+400: jbajkʼ
+401: =%none=
+2000: joʼbajkʼ
+2001: =%none=
+8000: jpik
+8001: =%none=
+
+[symbols]
+% = por ciento
+& = sok
++ = sok
+€ = euro
+$ = peso
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = e
+f = efe
+g = xe
+h = at͡ʃe
+i = i
+j = xota
+k = ka
+l = ele
+m = eme
+n = ene
+o = o
+p = pe
+q = ku
+r = ere
+s = ese
+t = te
+u = u
+v = be
+w = doble u
+x = ekis
+y = je
+z = seta
+
+[units]
+// words: no source found for this language, borrowed: the Spanish words
+km = kilómetro
+m = metro
+cm = centímetro
+mm = milímetro
+kg = kilo
+g = gramo
+l = litro

@@ -1,0 +1,309 @@
+// Manx in the spelling of the Bible, which is the spelling in use today. It follows English habits and is only partly regular.
+// Sources: Wikipedia "Manx language" (stress, phonemes, the table of spelling and sound, mutations, numbers), Wiktionary number
+// list of Manx. Where the table has several values, the phonemic one that the development list has most is taken.
+// Written phonemically: the optional weakening between vowels (cabbyl with v, eddin with ð) and the short stop before a final
+// m n l ng (pre-occlusion) are not given.
+// Consonants are slender (ʲ) before and after a written i, k and g also before e; final n of -een and d of -eed too.
+// What the spelling does not show: aa a..e ai as ɛː (aː before r + consonant), ea as eː or əː, slender l n r t at the end.
+// Numbers by twenties: nane as feed 21, daeed 40, jeih as daeed 50, three feed 60. Hundreds and thousands are multiplied.
+name = Manx
+alias = gv manx-gaelic
+script = Latn
+gold = glv_latn_broad glv_latn_narrow
+thousands = ,
+
+[classes]
+V = a e i o u y
+C = b c d f g h j k l m n p q r s t v w x z ç χ ʃ ğ λ ρ
+E = ey e
+SV = a e i o u ɛ ɔ ə
+LV = aː ɛː eː iː oː uː əː
+K = b d ɡ p t k v f s z ʃ x h l r m n ŋ j w ɣ t͡ʃ d͡ʒ bʲ dʲ ɡʲ pʲ tʲ kʲ vʲ fʲ ʃʲ lʲ rʲ mʲ nʲ ŋʲ
+
+[pre]
+’ > '
+' > 0
+tçh > ç
+çh > ç
+gh > ğ
+ch > χ
+sh > ʃ
+lh > λ / #_
+rh > ρ / #_
+th > t
+dh > d
+ph > f
+wh > w
+// a silent final e makes the vowel before one consonant long
+le > yl / [bcdfgkpstv]_#
+a > ā / (#|{C})_{C}e# | (#|{C})_[rn]ey#
+e > ē / {C}_{C}e#
+i > ī / {C}_{C}e#
+o > ō / (#|{C}|i)_{C}e#
+u > ū / (#|{C}|i)_{C}e#
+ia > iā / _[lnrs]e#
+e > 0 / [āēīōū]{C}_#
+e > 0 / {V}{V}{C}_#
+e > 0 / {V}{C}{C}_#
+
+[map]
+// a
+a > a
+a > aː / _r[dlnst]
+ā > ɛː
+iā > ʲ ɛː
+eh > eː / _#
+e > eː / #{C}+_#
+o > oː / #{C}+_#
+oe > oː
+oeğ > oː ɣ
+ayie > ɛː i̯
+aie > ɛː i̯
+aa > ɛː
+aa > aː / _r{C}
+aaie > ɛː i̯
+aai > ɛː i̯
+ae > ɛː
+ae > e / _l
+aew > a u̯
+ah > ə / _#
+ah > aː / #{C}*_#
+ai > ɛː
+aiğ > ɛː i̯ / _#
+aih > ɛː i̯
+aiy > ɛː
+aue > ɛː u̯
+au > a u̯
+aw > a u̯
+ay > ɛː
+ay > aː / _r{C} | _nr
+ay > u / #_n
+ay > eː / _#
+// e
+e > e
+e > ə / {V}{C}+_
+ē > eː
+ea > eː
+ea > ɨ ə̯ / _ğ
+ea > əː / _ʃ
+eign > eː nʲ
+eai > eː
+eau > uː
+eay > ɨ ə̯
+ee > iː
+ee > i / {V}{C}+_#
+eea > i ə̯
+eei > iː
+eey > iː
+ei > e
+ei > eː / _[nr] | _l{E}
+eih > ə i̯
+eiğ > ə i̯ / _#
+eiy > ə i̯
+eoie > ə i̯
+eoaie > ə i̯
+eu > e u̯
+eu > uː / _r
+ey > əː
+ey > eː / #{C}+_#
+ey > ə / {V}{C}+_
+ey > ə / {V}{C}+_[nrs]
+// i
+i > i
+i > ə / {V}{C}+_
+ī > a i̯
+ia > ʲ a
+ia > ʲ aː / _r
+ia > i ə̯ / _n
+iau > ʲ a u̯
+ie > a i̯ / _#
+ie > ʲ e
+ieau > ʲ uː
+ieu > ʲ e u̯
+io > ʲ o
+io > ʲ oː / _#
+iō > ʲ oː
+ioo > ʲ uː
+ioa > ʲ oː
+iu > ʲ u
+iui > ʲ u
+iū > ʲ uː
+iy > ə i̯
+// o
+o > o
+ō > oː
+oa > oː
+oaie > ə i̯
+oay > oː
+oh > o / _#
+oi > o
+oi > oː / _n# | _l#
+oie > iː
+oee > oː i̯
+oo > uː
+oo > u / {V}{C}+_#
+ooh > uː
+ooa > u ə̯
+ooi > uː
+ooi > u / _nn
+ooie > u i̯ / _#
+ooy > uː
+ou > a u̯
+ow > a u̯
+oy > o
+oy > oː / _{C}#
+// u
+u > u
+u > ə / _{C}{C}?ā
+ū > uː
+ua > uː a
+ue > u / _#
+ui > u
+uiy > ə i̯
+uy > ə i̯
+uyğ > ə i̯ / _#
+// y
+y > ə
+y > j / #_{V}
+y > i / #{C}*_
+y > ə / #{C}*_#
+yy > iː
+// consonants
+b > b
+bb > b
+c > k
+cc > k
+ck > k
+ck > kʲ / i_#
+ç > t͡ʃ
+χ > x
+ğ > x
+ğ > ɣ / #_
+ğt > x t
+d > d
+d > dʲ / [aeou]i_# | ee_#
+dd > d
+f > f
+ff > f
+g > ɡ
+g > ɡʲ / _~(eay)[ei] | [aeou]i_#
+gg > ɡ
+gg > ɡʲ / [aeou]i_
+h > h
+h > 0 / {V}_{C} | {C}_#
+j > d͡ʒ
+dj > d͡ʒ
+k > k
+k > kʲ / _~(eay)[eiy]
+k > kʲ / eai_ | eai_{C}
+kk > k
+l > l
+l > lʲ / _[iī]{V} | [bfg]_ein | i_#
+ll > l
+ll > lʲ / i_
+λ > l
+λ > lʲ / _[eiīuū]
+m > m
+mm > m
+n > n
+n > nʲ / #_[ieī] | _i{V} | [aeou]i_ | i_# | ee_# | _j
+nn > n
+nn > nʲ / i_
+n > ŋ / _[kg]
+ng > ŋ
+ng > ŋʲ / _[ei]
+p > p
+pp > p
+q > k
+qu > k w
+r > r
+r > rʲ / [aeou]i_{V} | i_#
+rr > r
+rr > rʲ / i_ | _iu
+rr > rʲ / e_ee
+ρ > r
+ρ > rʲ / _[iy]
+s > s
+s > ʃ / #_n[ie]
+ss > s
+ʃ > ʃ
+t > t
+t > tʲ / ʃ_ | i_#
+tt > t
+tt > tʲ / i_
+v > v
+w > w
+w > u̯ / {V}_# | {V}_{C}
+x > k s
+z > z
+
+[post]
+ʲ > 0 / t͡ʃ_ | d͡ʒ_ | ʃ_ | #_ | j_
+lʲ ʲ > lʲ
+nʲ ʲ > nʲ
+kʲ ʲ > kʲ
+ɡʲ ʲ > ɡʲ
+rʲ ʲ > rʲ
+
+[stress]
+// a long vowel in the second syllable has it: buggane, tarroogh, reeoil
+2 {LV}
+initial
+
+[clitics]
+yn y ny dy my nyn e ec er as ayns da jeh gys lesh va ta cha nagh ro
+
+[words]
+yn ən
+y ə
+ny nə
+dy də
+my mə
+nyn nən
+as as
+sy sə
+er erʲ
+aym em
+ayd ed
+// irregular
+ta ta
+va va
+da da
+doo dˈuː
+lhie lˈai̯
+hene hˈiːn
+bee bˈiː
+
+[num]
+%m
+0: veg
+1: nane
+2: jees
+3: three
+4: kiare
+5: queig
+6: shey
+7: shiaght
+8: hoght
+9: nuy
+10: jeih
+11: nane jeig
+12: daa yeig
+13: >> jeig
+20: feed
+21/20: >> as feed
+40: daeed
+41/20: >> as daeed
+60: three feed
+61/20: >> as three feed
+80: kiare feed
+81/20: >> as kiare feed
+100: keead[ as >>]
+200: daa cheead[ as >>]
+300: << keead[ as >>]
+1000: thousane[ as >>]
+2000: daa housane[ as >>]
+3000: << thousane[ as >>]
+
+[symbols]
+& = as

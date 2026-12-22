@@ -1,0 +1,94 @@
+// Luvale (Zambia, Angola), the orthography approved for the Zambian languages in 1977; x and c of the Angolan spelling are read too.
+// Sources: French Wikipedia "Orthographe des langues de Zambie" (table of letter values); Wikipedia "Luvale language" (phonology);
+// PHOIBLE inventory "Luvale" after Horton 1949 (v = ʋ, j = ʒ, nj with an affricate).
+// b d g only occur after a nasal. Not in the spelling: tone, vowel length. No number words: no open source at hand.
+name = Luvale
+alias = lue-zm lue-ao chiluvale
+script = Latn
+status = unmeasured
+thousands = ,
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[pre]
+[’ʼ‘`] > '
+ng' > ŋ
+ñ > ŋ
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+b > b
+c > t͡ʃ
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+j > ʒ
+k > k
+l > l
+m > m
+n > n
+ng > ŋɡ
+ny > ɲ
+p > p
+q > k
+r > ɾ
+s > s
+sh > ʃ
+t > t
+v > ʋ
+w > w
+x > ʃ
+y > j
+z > z
+ph > pʰ
+th > tʰ
+kh > kʰ
+nj > nd͡ʒ
+ŋ > ŋ
+m > ɱ / _f
+n > ŋ / _[kq]
+' > 0
+
+[stress]
+none
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

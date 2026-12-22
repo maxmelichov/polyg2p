@@ -1,0 +1,146 @@
+// Sena (Cisena, Mozambique), orthography of 1989/2008; j of that standard and dj of the Bible are both read d͡ʒ.
+// Sources: A. Ngunga and O. Faquir, Padronização da Ortografia de Línguas Moçambicanas (2012), chapter 2.8 (letters, digraphs, syllabic
+// nasals, stress on the penult, no tone); Wikipedia "Sena language" (consonants); Portuguese Wikipedia "Língua sena" (letters, numbers).
+// b d are the implosives, plain stops after m n of the same syllable (mbale); m' n' are syllables and leave the implosive (m'bale). m n before
+// a plain p t k at the beginning are syllables too (mpunga, nkazi).
+// Numbers: the counting forms of class 8 as in the Sena New Testament of 1983 (khumi na piwiri, makumawiri, pyaka makumasere na pinai,
+// madzana matatu, pikwi makumawiri); cikwi 1000 is the singular of pikwi; na before every part, above 100 by the same pattern.
+name = Sena
+alias = seh-mz cisena chisena
+script = Latn
+status = unmeasured
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[pre]
+[’ʼ‘`] > '
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+b > ɓ
+b > b / m_
+bh > b
+bv > b͡v
+bz > b͡z
+c > t͡ʃ
+ch > t͡ʃʰ
+d > ɗ
+d > d / n_
+dh > d
+dj > d͡ʒ
+dz > d͡z
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+kh > kʰ
+l > l
+m > m
+m > m̩ / #_p{V} | #_p[wy]
+m' > m̩
+n > n
+n > ŋ / _[kg]
+n > ŋ̩ / #_k{V} | #_k[wy]
+n > n̩ / #_t{V} | #_t[wy]
+n' > n̩
+n' > ŋ̩ / _[kg]
+ng' > ŋ
+ny > ɲ
+n'ny > n̩ɲ
+p > p
+ph > pʰ
+pf > p͡f
+ps > p͡s
+q > k
+r > r
+s > s
+sh > ʃ
+t > t
+th > tʰ
+ts > t͡s
+v > v
+w > w
+x > ʃ
+// kx and x before a consonant in Christian names: Kirixtu
+xj > ʒ
+y > j
+z > z
+zh > ʒ
+
+[stress]
+mono = no
+penult
+
+[num]
+%spellout
+1: cibodzi
+2: piwiri
+3: pitatu
+4: pinai
+5: pixanu
+6: pitanthatu
+7: pinomwe
+8: pisere
+9: pipfemba
+10: khumi[ na >>]
+20: makumawiri[ na >>]
+30: makumatatu[ na >>]
+40: makumanai[ na >>]
+50: makumaxanu[ na >>]
+60: makumatanthatu[ na >>]
+70: makumanomwe[ na >>]
+80: makumasere[ na >>]
+90: makumapfemba[ na >>]
+100: dzana[ na >>]
+200: madzana <%ma<[ na >>]
+1000: cikwi[ na >>]
+2000/1000: pikwi <<[ na >>]
+%ma
+1: m'bodzi
+2: mawiri
+3: matatu
+4: manai
+5: maxanu
+6: matanthatu
+7: manomwe
+8: masere
+9: mapfemba
+
+[symbols]
+& = na
+
+[letters]
+// the names of the letters are the consonant + e
+a = a
+b = ɓe
+c = t͡ʃe
+d = ɗe
+e = e
+f = fe
+g = ɡe
+h = he
+i = i
+j = d͡ʒe
+k = ke
+l = le
+m = me
+n = ne
+o = o
+p = pe
+q = ke
+r = re
+s = se
+t = te
+u = u
+v = ve
+w = we
+x = ʃe
+y = je
+z = ze

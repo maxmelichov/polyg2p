@@ -1,0 +1,12 @@
+# Umbundu (`umb`)
+
+Rules in `data/rules/umb.rules`: the Angolan alphabet and the older spelling with `u i` for `w y`. `c nj` t͡ʃ nd͡ʒ, `ñ` ŋ, tilde for nasal vowels; written acute and grave are read as tones.
+
+**Score.** Not measured: no word list with pronunciations was at hand.
+
+Sources: the institute's general table of alphabets; Wikipedia "Umbundu"; numbers: Chan (Numeralbank copy).
+
+## Known gaps
+
+* Nasal vowels are read only where the tilde is written; many texts leave it out. The circumflex is left out.
+* 300 to 500 follow the pattern of 200; `akwĩ` for the tens is the form of the Declaration, Chan has `ekwĩĩ`. No source at hand gives the million: 1,000,000 is read as a thousand thousands.

@@ -1,0 +1,25 @@
+// Nimadi (Nimari), the speech of Khandwa, Khargone and Barwani, Devanagari.
+// Sources: G. A. Grierson, Linguistic Survey of India IX/2 (1908, archive.org in.ernet.dli.2015.76297, read 2026-12-22),
+// pp. 4-5 (sounds of Rajasthani) and 60-63, 296 ff. (Nimadi, with texts and their transliteration): letters as in
+// Rajasthani, from whose file this one starts. e has become a, which is written (घरऽ, मऽ, आग for age). Also there, and not
+// written here because it is said to be frequent, not regular: झ as z, च and ज for each other, n for l, lost aspiration,
+// lost nasal vowels. en.wikipedia.org Nimadi_language: script and area only.
+// Number words: no list for Nimadi was found (Grierson's text has only दुई "two"), so digits are not read. The loss of the
+// inherent vowel and the stress follow Hindi; not from a source. ऽ keeps the inherent vowel before it, as Grierson's
+// transliteration shows; its length is not known.
+name = Nimadi
+alias = nimadi nimari noe-in
+script = Deva
+status = unmeasured
+include = raj
+decimal = दशमलव
+thousands = ,
+minus = ऋण
+
+[post]
+// ऽ keeps the inherent vowel; raj.rules makes it long as well
+əː > ə
+
+[num]
+// no numbers: an empty text, so that those of raj.rules are not taken
+0:

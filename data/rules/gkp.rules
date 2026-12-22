@@ -1,0 +1,163 @@
+// Guinea Kpelle (Guerzé, Kpɛlɛwoo), the national alphabet of Guinea of 1989; the older letters è ë ö bh gh ny nh dy are read too.
+// Sources: French Wikipedia "Alphabet national guinéen" and "Kpelle (langue)" (old and new letters, nasal vowels, tone accents); PHOIBLE inventories 1514
+// (after Konoshenko 2009) and 754 (after Hartell 1993) for the sounds.
+// ɠ = [ɣ]: both inventories have [ɣ] and no implosive g. hw = [hʷ] (754; the other writes hv), nw = [ŋʷ]. j, the older dy, is [dʲ] (754; the other has [dz]).
+// A vowel with a tilde, or a vowel + n before a consonant or at the end of a word, is nasal. The three tones are left out of the usual spelling and not guessed;
+// tone accents are dropped.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Guinea Kpelle", spelled as in the Universal Declaration (pou kɔu
+// hweelɛ); how hundreds and thousands join the rest (kɔu, like the smaller ones) is not attested; a million is read as a thousand thousands. No word for zero was found. Letter names are the French ones, as in wo.rules.
+name = Guinea Kpelle
+alias = kpelle guerze guerzé kpɛlɛwoo
+script = Latn
+status = unmeasured
+
+[classes]
+// w is not in C: n + w is the letter nw (kɔnwɔ)
+C = b c d f g h j k l m n ɲ ŋ p r s t v x y z ɓ ɗ ɠ
+
+[pre]
+[ǝә] > ə
+ε > ɛ
+è > ɛ
+ë > ə
+ö > ɔ
+[áàâ] > a
+[éê] > e
+[íìî] > i
+[óòô] > o
+[úùû] > u
+bh > ɓ
+gh > ɠ
+nh > ŋ
+ny > ɲ / _[aeɛəioɔu]
+dy > j
+ɉ > j
+// hwweelɛ: a doubled letter of the text
+hww > hw
+
+[map]
+a > a
+e > e
+ɛ > ɛ
+ə > ə
+i > i
+o > o
+ɔ > ɔ
+u > u
+aa > aː
+ee > eː
+ɛɛ > ɛː
+əə > əː
+ii > iː
+oo > oː
+ɔɔ > ɔː
+uu > uː
+an > ã / _# | _{C}
+aan > ãː / _# | _{C}
+en > ẽ / _# | _{C}
+een > ẽː / _# | _{C}
+ɛn > ɛ̃ / _# | _{C}
+ɛɛn > ɛ̃ː / _# | _{C}
+ən > ə̃ / _# | _{C}
+əən > ə̃ː / _# | _{C}
+in > ĩ / _# | _{C}
+iin > ĩː / _# | _{C}
+on > õ / _# | _{C}
+oon > õː / _# | _{C}
+ɔn > ɔ̃ / _# | _{C}
+ɔɔn > ɔ̃ː / _# | _{C}
+un > ũ / _# | _{C}
+uun > ũː / _# | _{C}
+ã > ã
+ẽ > ẽ
+ɛ̃ > ɛ̃
+ĩ > ĩ
+õ > õ
+ɔ̃ > ɔ̃
+ũ > ũ
+b > b
+ɓ > ɓ
+c > t͡ʃ
+d > d
+ɗ > ɗ
+f > f
+g > ɡ
+gb > ɡ͡b
+gw > ɡʷ
+ɠ > ɣ
+h > h
+hw > hʷ
+j > dʲ
+k > k
+kp > k͡p
+kw > kʷ
+l > l
+m > m
+n > n
+nw > ŋʷ / _[aeɛəioɔu]
+n > ŋ / #_g
+ɲ > ɲ
+ŋ > ŋ
+p > p
+r > r
+s > s
+t > t
+v > v
+w > w
+x > x
+y > j
+z > z
+- > 0
+' > 0
+
+[stress]
+none
+
+[num]
+%card
+1: taaŋ
+2: hweelɛ
+3: haaba
+4: naaŋ
+5: lɔɔli
+6: mɛi da
+7: mɛi hweelɛ
+8: mɛi haaba
+9: mɛi naaŋ
+10: pou[ kɔu >%unit>]
+20: pou <<[ kɔu >%unit>]
+100: nwuŋ tɔnɔ[ kɔu >>]
+200: nwuŋ <<[ kɔu >>]
+1000: waa tɔnɔ[ kɔu >>]
+2000: waa <<[ kɔu >>]
+%unit
+1: tanɔŋ
+2: =%card=
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = d͡ʒe
+h = aʃ
+i = i
+j = d͡ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

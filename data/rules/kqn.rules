@@ -1,0 +1,96 @@
+// Kaonde (Zambia), the orthography approved for the Zambian languages in 1977.
+// Sources: French Wikipedia "Orthographe des langues de Zambie" (table of letter values: b β, ch t͡ʃ, sh ʃ, ñ ŋ, doubled vowels long);
+// Wikipedia "Kaonde language". In that table j and zh stand in rows shared with Lunda; they are read as in Lunda, where Kawasha (2021,
+// "Imbrication Patterns of Lunda") gives zh = ʒ.
+// b is a stop after m (mb), β elsewhere. Not in the spelling: tone. No number words: no open source at hand.
+name = Kaonde
+alias = kqn-zm kikaonde
+script = Latn
+status = unmeasured
+thousands = ,
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[pre]
+[’ʼ‘`] > '
+ng' > ŋ
+ñ > ŋ
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+b > b / m_
+b > β
+c > t͡ʃ
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+ng > ŋɡ
+ny > ɲ
+p > p
+q > k
+r > ɾ
+s > s
+sh > ʃ
+t > t
+v > v
+w > w
+x > ks
+y > j
+z > z
+zh > ʒ
+ŋ > ŋ
+m > ɱ / _[fv]
+n > ŋ / _[kq]
+' > 0
+
+[stress]
+none
+
+[symbols]
+& = ne
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

@@ -1,0 +1,113 @@
+// Northern Kissi (Kisiei, Guinea, Sierra Leone), the national alphabet of Guinea of 1989; the 1976 letters è ö ty ny nh are read too.
+// Sources: Wikipedia "Kissi language" (sounds, sample words with IPA); French Wikipedia "Alphabet national guinéen" (letters, nasal vowels an en
+// ɛn in on ɔn un) and "Kissi (langue)"; Wikipedia "Guinean languages alphabet" (old letters).
+// b d = [ɓ ɗ], c = [t͡ʃ], v and w as written; mb (nb) nd ng before a vowel are nasal + stop, ng elsewhere [ŋ]. A vowel + n is nasal at the end
+// of the word and before a consonant other than b d g y w. The word y is [i]. The four tones are not in the spelling and are not guessed.
+// ndy, dy are the old nj, j. th, thy = [t͡ʃ]: no source; the Universal Declaration writes the same words with c and with th (cɛucɛuvo, thɛuthɛuvo; wanacio, wanathyéo).
+// No [num]: the one list found is of the southern language. Letter names are the French ones, as in wo.rules.
+name = Northern Kissi
+alias = kissi kisi kisiei
+script = Latn
+status = unmeasured
+
+[pre]
+è > ɛ
+ö > ɔ
+ε > ɛ
+é > e
+ny > ɲ
+nh > ŋ
+nb > mb
+thy > c
+th > c
+ty > c
+ndy > nj
+dy > j
+dj > j
+
+[map]
+a > a
+e > e
+ɛ > ɛ
+i > i
+o > o
+ɔ > ɔ
+u > u
+aa > aː
+ee > eː
+ɛɛ > ɛː
+ii > iː
+oo > oː
+ɔɔ > ɔː
+uu > uː
+an > ã / _# | _~(b|d|g|y|w|n|a|e|ɛ|i|o|ɔ|u){*}
+en > ẽ / _# | _~(b|d|g|y|w|n|a|e|ɛ|i|o|ɔ|u){*}
+ɛn > ɛ̃ / _# | _~(b|d|g|y|w|n|a|e|ɛ|i|o|ɔ|u){*}
+in > ĩ / _# | _~(b|d|g|y|w|n|a|e|ɛ|i|o|ɔ|u){*}
+on > õ / _# | _~(b|d|g|y|w|n|a|e|ɛ|i|o|ɔ|u){*}
+ɔn > ɔ̃ / _# | _~(b|d|g|y|w|n|a|e|ɛ|i|o|ɔ|u){*}
+un > ũ / _# | _~(b|d|g|y|w|n|a|e|ɛ|i|o|ɔ|u){*}
+b > ɓ
+mb > m b
+c > t͡ʃ
+d > ɗ
+f > f
+g > ɡ
+gb > ɡ͡b
+h > h
+j > d͡ʒ
+k > k
+kp > k͡p
+l > l
+m > m
+n > n
+n > ɲ / _[cj]
+n > n̩ / #_#
+ng > ŋ ɡ / _[aeɛioɔu]
+ng > ŋ
+nd > n d
+ɲ > ɲ
+ŋ > ŋ
+p > p
+r > r
+s > s
+t > t
+v > v
+w > w
+y > j
+y > i / #_#
+ll > lː
+nn > nː
+' > 0
+- > 0
+
+[stress]
+none
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = d͡ʒe
+h = aʃ
+i = i
+j = d͡ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

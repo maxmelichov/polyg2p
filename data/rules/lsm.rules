@@ -1,0 +1,132 @@
+// Saamia (Lusaamia, Samia; Kenya and Uganda), the common Luyia spelling.
+// Sources: G. Wafula (Bible Translation and Literacy) in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Saamia" (numerals in ordinary
+// spelling: ekhumi, chibili, kadatu); E. Kisembe, A linguistic analysis of Luyia varieties spoken in western Kenya (MA thesis, Memorial University 2005), appendix (Saamia words in
+// phonetic letters: x β d f s, five vowels); Wikipedia "Luhya language" (sounds of the neighbour Wanga: ts t͡ʃ ʃ x, stops voiced after a nasal).
+// The two lists together give kh x, b β. sh ts ch have the values of the Luyia group. b is b after m; bh, proposed for β by CASAS 249 (2012), is read too.
+// ng' is ŋ, ng ŋɡ. A double vowel is long. Tone is not in the spelling and is not written. No spelling guide for Saamia was found.
+// Numbers: Wafula, to 100, 200, 1000 and 2000. Zero and the million are the English loans.
+name = Saamia
+alias = lusaamia samia olusamia lusamia lsm-ug
+script = Latn
+status = unmeasured
+thousands = ,
+
+[pre]
+[’ʼ‘`] > '
+ng' > ŋ
+' > 0
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+b > β
+bh > β
+b > b / m_
+c > t͡ʃ
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+kh > x
+l > l
+m > m
+mm > mː
+n > n
+nn > nː
+n > ŋ / _[kg]
+ny > ɲ
+ŋ > ŋ
+p > p
+r > r
+s > s
+sh > ʃ
+t > t
+ts > t͡s
+w > w
+y > j
+z > z
+// foreign words
+q > k
+v > v
+x > ks
+
+[post]
+n > ɲ / _(t͡ʃ|d͡ʒ)
+mː > m̩m / #_
+nː > n̩n / #_
+
+[stress]
+none
+
+[num]
+%spellout
+0: ziro
+1: ndala
+2: chibili
+3: chidatu
+4: chine
+5: chitanu
+6: chisasaba
+7: saba
+8: munane
+9: tisa
+10: ekhumi[ na >>]
+20: amakhumi <%ka<[ na >>]
+100: emia ndala[ na >>]
+200: emia <<[ na >>]
+1000: elifu[ na >>]
+2000: elifu <<[ na >>]
+1000000: milioni ndala[ na >>]
+2000000: milioni <<[ na >>]
+%ka
+2: kabili
+3: kadatu
+4: kane
+5: katanu
+6: kasasaba
+7: saba
+8: munane
+9: tisa
+
+[symbols]
+& = na
++ = na
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

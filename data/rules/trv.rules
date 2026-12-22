@@ -1,0 +1,126 @@
+// Seediq, the Truku (Taroko) dialect, the official spelling of 2005.
+// Sources: Wikipedia "Seediq language" (after Tsukida 2005: letters, sounds, stress on the penult), Wikipedia "Writing systems of Formosan
+// languages" (the table of letters: Taroko c t͡ɕ, g ɣ, h ħ, j ɟ). Number words: E. Chan, "Numeral Systems of the World's Languages"
+// (Numeralbank copy), "Seediq", the Truku list, written here by the official
+// spelling; thousands are counted in hundreds (maxal kbkuy 1000), and
+// 3000 to 9999 go on in the same way, which the list does not show; from
+// 10,000 on they go on in hundreds. No word for zero was found: 0 is not read.
+// The spelling leaves the ə of weak syllables out (Dxgal, tmsamat, spac): a ə is put after every consonant of a cluster but the last at the start
+// of a word, as the lists of Chan write it (səpat, dəha, təɾu; mŋaɾi keeps its cluster, so m is left before a consonant). Inside a word nothing is put in.
+// This ə is weak and never has the stress (the vowel before the stress is the one that is lost, Wikipedia): it is put in after the stress is placed.
+// Tkdaya and Toda have plain ɡ for g; o and e (ey) of these dialects are read o, ə (ej).
+name = Seediq
+alias = sediq truku taroko trv-tw
+script = Latn
+status = unmeasured
+apostrophe = ʼ always
+thousands = ,
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+K = p b t d k ɡ m n ŋ ɲ l r ɾ s h f x ʃ w j ʔ z ɟ t͡ʃ d͡ʒ t͡ɕ ħ ɣ q
+KS = p b t d k ɡ q s x ħ ɣ t͡ɕ ɟ ɾ l
+K2 = p b t d k ɡ m n ŋ l ɾ s h f x ʔ z ɟ t͡ɕ ħ ɣ q
+
+[map]
+a > a
+e > ə
+i > i
+o > o
+u > u
+aa > aː
+ii > iː
+uu > uː
+ee > əː
+oo > oː
+ay > a j
+aw > a w
+uy > u j
+ow > o w
+ey > e j
+b > b
+c > t͡ɕ
+d > d
+f > f
+g > ɣ
+h > ħ
+j > ɟ
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+p > p
+q > q
+r > ɾ
+s > s
+t > t
+v > v
+w > w
+x > x
+y > j
+z > z
+ʼ > ʔ
+- > 0
+_ > 0
+
+[stress]
+penult
+
+[final]
+0 > ə / #{KS}_{K2} | #{K}{K}*{KS}_{K2}
+
+[clitics]
+ka ni mi na nii ga
+
+[num]
+1: kingal
+2: dha
+3: tru
+4: spat
+5: rima
+6: mataru
+7: mpitu
+8: maspat
+9: mngari
+10: maxal[ >>]
+20: mpusal[ >>]
+30: mtrul[ >>]
+40: mspatul[ >>]
+50: mrimal[ >>]
+60: << kmxalan[ >>]
+100: kbkuy[ >>]
+200: << kbkuy[ >>]
+1000/100: << kbkuy[ >>]
+
+[symbols]
+& = ni
+
+[letters]
+a = ej
+b = bi
+c = si
+d = di
+e = i
+f = ef
+g = d͡ʒi
+h = ejt͡ʃ
+i = aj
+j = d͡ʒej
+k = kej
+l = el
+m = em
+n = en
+o = ow
+p = pi
+q = kju
+r = ar
+s = es
+t = ti
+u = ju
+v = vi
+w = dabolju
+x = eks
+y = waj
+z = zi

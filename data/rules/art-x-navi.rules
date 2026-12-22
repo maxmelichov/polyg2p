@@ -78,11 +78,11 @@ none
 49/48: puvo>%one>
 56: kívol
 57/56: kivo>%one>
-64: zam[ >>]
+64/64: zam[ >>]
 128/64: <%mul<zam[ >>]
-512: vózam[ >>]
+512/512: vózam[ >>]
 1024/512: <%pre<vozam[ >>]
-4096: zazam[ >>]
+4096/4096: zazam[ >>]
 8192/4096: <%pre<zazam[ >>]
 %mul
 2: mé

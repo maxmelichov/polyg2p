@@ -1,0 +1,63 @@
+// Juba Arabic (South Sudan), Latin script as in Watson's course and the dictionaries of 1985 and 2005; there is no official norm.
+// f = [ɸ], j = [ɟ], sh = [ɕ], v = [β], ny = [ɲ], ng = [ŋ]. A doubled vowel is the stressed one, not a long one.
+// Stress is written only where the spelling shows it, by a doubled vowel or an accent. It distinguishes words (weledu, weleduu), and the source
+// states no rule for a word spelled without either.
+// The more open vowels before r and in unstressed syllables, [ɪ ɛ ɔ ʊ], are not written.
+// Sources: Wikipedia "Juba Arabic" (after R. L. Watson, "Juba Arabic for Beginners", SIL 2015).
+// No [num]: only one to five were found in a readable source (Wiktionary, Swadesh list), with two spellings.
+name = Juba Arabic
+alias = juba-arabic sudanese-creole-arabic
+script = Latn
+thousands = ,
+gold = pga_latn_broad
+status = indicative
+apostrophe = ʼ
+
+[classes]
+V = a e i o u
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+[áà] > ˈa
+[éè] > ˈe
+[íì] > ˈi
+[óò] > ˈo
+[úù] > ˈu
+aa > ˈa
+ee > ˈe
+ii > ˈi
+oo > ˈo
+uu > ˈu
+b > b
+p > p
+d > d
+f > ɸ
+g > ɡ
+h > h
+j > ɟ
+k > k
+kh > k
+l > l
+m > m
+n > n
+ny > ɲ
+ng > ŋ
+ngg > ŋ ɡ
+r > ɾ
+s > s
+sh > ɕ
+t > t
+v > β
+w > w
+y > j
+z > z
+ʼ > ʔ
+[ʿʕ] > 0
+- > 0
+
+[stress]
+none

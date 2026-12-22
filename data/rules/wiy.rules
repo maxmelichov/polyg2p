@@ -1,0 +1,62 @@
+// Wiyot (California, no first-language speakers since 1962) in the practical spelling of Teeter's grammar: c = [t͡s], č [t͡ʃ], d [ɾ], g [ɣ],
+// b [β], o [ɑ], h after a stop aspirates it, h elsewhere inside a word is [ʔ]. The accented vowel, á or à, carries stress and high pitch:
+// both are written as stress; the fall of one of them is not.
+// Source: Wikipedia "Wiyot language" (consonant and vowel tables, h, final aspirates, pitch accent; after K. V. Teeter, "The Wiyot
+// Language", 1964). The other spelling, that of the Wiyot Tribe (b d g = [p t k]), uses the same letters for other sounds and is not read.
+// No [num]: no source was opened.
+name = Wiyot
+alias = wiyot
+script = Latn
+gold = wiy_latn_broad
+status = indicative
+thousands = ,
+
+[classes]
+V = i e a ɑ u
+
+[pre]
+// aspiration is lost at the end of a word
+h > 0 / [ptkcč]_# | kw_#
+
+[map]
+i > i
+e > e
+a > a
+o > ɑ
+u > u
+[íì] > ˈi
+[éè] > ˈe
+[áà] > ˈa
+[óò] > ˈɑ
+[úù] > ˈu
+p > p
+ph > pʰ
+t > t
+th > tʰ
+k > k
+kh > kʰ
+kw > kʷ
+kwh > kʷʰ
+c > t͡s
+ch > t͡sʰ
+č > t͡ʃ
+čh > t͡ʃʰ
+b > β
+d > ɾ
+g > ɣ
+h > ʔ
+h > h / #_
+s > s
+š > ʃ
+ł > ɬ
+l > l
+m > m
+n > n
+r > ɹ
+w > w
+y > j
+ʼ > ʔ
+- > 0
+
+[stress]
+none

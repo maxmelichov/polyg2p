@@ -1,0 +1,146 @@
+// Nyah Kur (Thailand), Thai letters in the spelling of the Royal Society of Thailand.
+// Sources: Thai Wikipedia "ภาษาญัฮกุร", which gives the letter, vowel and voice tables of the Society's manual (2016): one value for every
+// letter, บ ด are p t at the end of a syllable, ซ is ç there, ฮ + sonorant is voiceless, ฮึ before a consonant is a nasal syllable of the
+// same place, a short vowel without a final consonant ends in ʔ, ʔ is written after a long vowel, ่ over the end of a syllable is the low,
+// breathy voice; English Wikipedia "Nyah Kur language" (consonants, breathy vowels).
+// The vowel written แ is æ in the manual, ɛ in other descriptions. No stress is described.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Nyah Kur" (M. Jenny), written by the same tables.
+name = Nyah Kur
+alias = nyahkur chaobon cbn-th
+script = Thai
+thousands = ,
+gold = cbn_thai_broad
+status = indicative
+
+[classes]
+C = ก ค ง จ ช ซ ญ ด ต ท น บ ป พ ฟ ม ย ร ล ว ฮ อ G N M R L W
+// written before the consonant they follow in speech
+F = เ แ โ ไ
+// first consonants of a cluster, and the second ones
+K = ก ค จ ช ซ ต ท บ ป พ ฟ
+Q = ร ล ว
+// vowel signs after the consonant
+S = ะ ั า ิ ี ึ ื ุ ู ็
+// phones for the breathy voice
+VO = a aː i iː ɯ ɯː u uː e eː æ æː o oː ɔ ɔː ɤ ɤː ʌ
+VB = a̤ a̤ː i̤ i̤ː ɯ̤ ɯ̤ː ṳ ṳː e̤ e̤ː æ̤ æ̤ː o̤ o̤ː ɔ̤ ɔ̤ː ɤ̤ ɤ̤ː ʌ̤
+E = k ŋ c ɲ t n p m ʔ h ç r l w j a
+
+[pre]
+// voiceless sonorants at the beginning of a syllable
+ฮง > G / (#|ะ){F}?_~(#|่)
+ฮน > N / (#|ะ){F}?_~(#|่)
+ฮม > M / (#|ะ){F}?_~(#|่)
+ฮร > R / (#|ะ){F}?_~(#|่)
+ฮล > L / (#|ะ){F}?_~(#|่)
+ฮว > W / (#|ะ){F}?_~(#|่)
+// a vowel sign written first goes behind its consonant, and behind a cluster
+{F}{C} > {C:2}{F:1}
+{K}{F}{Q} > {K:1}{Q:3}{F:2} / _({S}|อ|ʔ|{C}(#|่|{C}|{F}))
+// ่ before ʔ stands behind it, as with every other final consonant
+่ʔ > ʔ่
+// a consonant followed by another at the end of a word: unwritten o
+0 > โ็ / (#|{C})[กคงจชซญดตทนบปพมยรลฮGNMRLW]_[กคงจชซญดตทนบปพมยรลฮ]่?#
+
+[map]
+ก > k
+ค > kʰ
+ง > ŋ
+จ > c
+ช > cʰ
+ซ > s
+ซ > ç / {S}_~({S}|{F}|อ) | [อเแโʔ]_~({S}|{F}|อ) | {C}ว_
+ญ > ɲ
+ด > d
+ด > t / {S}_~({S}|{F}|อ|ว{C}#) | [อเแโ]_~({S}|{F}|อ) | {C}ว_
+ต > t
+ท > tʰ
+น > n
+บ > b
+บ > p / {S}_~({S}|{F}|อ|ว{C}#) | [อเแโ]_~({S}|{F}|อ) | {C}ว_
+ป > p
+พ > pʰ
+ฟ > f
+ม > m
+ย > j
+ร > r
+ล > l
+ว > w
+// between consonants ว is the vowel ua
+ว > ua / {C}_{C}~({S}|{F}|อ)
+ฮ > h
+G > ŋ̥
+N > n̥
+M > m̥
+R > r̥
+L > l̥
+W > ʍ
+ʔ > ʔ
+// nasal syllables
+ฮึ > m̩ / _[ปพบม]({S}|{F}|อ|[รล])
+ฮึ > ŋ̩ / _[กคง]({S}|{F}|อ|[รล])
+ฮึ > ɲ̩ / _[จชญ]({S}|{F}|อ|[รล])
+ฮึ > n̩ / _[ตทดนลร]({S}|{F}|อ|[รล])
+// อ is a glottal stop before a vowel, a vowel after a consonant
+อ > ɔː
+อ > ʔ / #_ | _{S} | _{F} | _อ | _ว{C}
+อะ > ʔaʔ
+อ็อ > ʔɔ
+็อ > ɔ
+ะ > aʔ
+ะ > a / _{C}
+ั > a
+า > aː
+ิ > i
+ี > iː
+ึ > ɯ
+ื > ɯː
+ือ > ɯː
+ุ > u
+ู > uː
+ิ > iʔ / _# | _่
+ึ > ɯʔ / _# | _่
+ุ > uʔ / _# | _่
+เ > eː
+เะ > eʔ
+เ็ > e
+แ > æː
+แะ > æʔ
+แ็ > æ
+โ > oː
+โะ > oʔ
+โ็ > o
+เาะ > ɔʔ
+เอ > ɤː
+เอะ > ɤʔ
+เิ > ɤː
+เ็อฺ > ʌ
+เา > aw
+เีย > ia
+เือ > ɯa
+ัว > ua
+ไ > aj
+่ > ˩
+
+[post]
+// the low voice: every vowel of the syllable is breathy
+{VO} > {VB} / _{E}?˩ | _a{E}?˩
+˩ > 0
+
+[stress]
+none
+
+[num]
+1: มวย่
+2: บาร
+3: ปีʔ
+4: ปัน
+5: ชูน
+6: เตรา
+7: ฮึป็อฮ
+8: ฮึจาม
+9: ฮึจีด
+10: จัซ[ >>]
+20: << ชวซ[ >>]
+100: << โชก่[ >>]
+1000: << ชะมูร[ >>]

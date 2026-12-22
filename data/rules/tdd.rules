@@ -1,0 +1,108 @@
+// Tai Nüa (Dehong Dai; Yunnan, China), the Tai Le script with the tone letters of 1988 or the accents of 1963.
+// Sources: Wikipedia "Tai Nuea language" (letters, finals, tones, examples; after Wang, Wang and Lu 2026) and "Tai Le script" (table of all finals).
+// The spelling is phonetic. A syllable is an initial, a vowel sign (none = a, only before a final), a final and a tone letter; the tone without a letter is
+// mid. The pronunciation is that of Mangshi: tones ᥴ ˧˥, ᥰ ˥, ᥲ ˧˩, ᥳ ˥˧, ᥱ ˩, none ˧, and in stopped syllables none ˥˧; n at the beginning is l.
+// (Menglian has other contours, keeps n and has pʰ for f.)
+// Numbers: Sun Hongkai in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), to 2000, spelled as in the numeral entries of the English
+// Wiktionary. The multiplier follows hundred and thousand. No source for a word for ten thousand: 10000 is
+// read as ten thousands.
+name = Tai Nüa
+alias = tai-nuea dehong-dai
+script = Tale
+status = unmeasured
+thousands = ,
+
+[classes]
+C = ᥐ ᥑ ᥒ ᥓ ᥔ ᥕ ᥖ ᥗ ᥘ ᥙ ᥚ ᥛ ᥜ ᥝ ᥞ ᥟ ᥠ ᥡ ᥢ
+V = ᥣ ᥤ ᥥ ᥦ ᥧ ᥨ ᥩ ᥪ ᥫ ᥬ
+F = ᥛ ᥢ ᥒ ᥙ ᥖ ᥐ ᥝ ᥭ
+T = ᥰ ᥱ ᥲ ᥳ ᥴ
+
+[pre]
+[​‌‍] > 0
+// accents of 1963
+̈ > ᥰ
+̌ > ᥱ
+̀ > ᥲ
+̇ > ᥳ
+́ > ᥴ
+// initials: at the beginning, after a tone letter, before a vowel sign, and after a final
+{C} > .{C} / _{V}
+{C} > .{C} / (#|{T})_
+.. > .
+{C} >> .{C} / .{C}{V}?{F}_
+{C} >> .{C} / .{C}ᥬ_
+0 > . / _#
+// a without a sign
+0 > A / .{C}_({F}|.|{T})
+// the tone without a letter: 6, in stopped syllables 8
+0 > 8 / [ᥙᥖᥐ]_.
+0 > 6 / ({V}|[ᥛᥢᥒᥝᥭ])_.
+0 > 6 / A_.
+
+[map]
+. > 0
+ᥐ > k
+ᥑ > x
+ᥒ > ŋ
+ᥓ > t͡s
+ᥔ > s
+ᥕ > j
+ᥖ > t
+ᥗ > tʰ
+ᥘ > l
+ᥙ > p
+ᥚ > pʰ
+ᥛ > m
+ᥜ > f
+ᥝ > w
+ᥞ > h
+ᥟ > ʔ
+ᥠ > kʰ
+ᥡ > t͡sʰ
+ᥢ > n
+ᥢ > l / ._
+A > a
+ᥣ > aː
+ᥤ > i
+ᥥ > e
+ᥦ > ɛ
+ᥧ > u
+ᥨ > o
+ᥨᥝ > o / _[678ᥰᥱᥲᥳᥴ]
+ᥩ > ɔ
+ᥪ > ɯ
+ᥫ > ə
+ᥬ > aɯ
+ᥭ > i
+ᥝ > u / ({V}|A)_
+6 > ˧
+8 > ˥˧
+ᥰ > ˥
+ᥱ > ˩
+ᥲ > ˧˩
+ᥳ > ˥˧
+ᥴ > ˧˥
+
+[stress]
+none
+
+[num]
+%main
+1: ᥘᥫᥒ
+2: ᥔᥩᥒᥴ
+3: ᥔᥣᥛᥴ
+4: ᥔᥤᥱ
+5: ᥞᥣᥲ
+6: ᥞᥨᥐᥱ
+7: ᥓᥥᥖᥱ
+8: ᥙᥦᥖᥱ
+9: ᥐᥝᥲ
+10: ᥔᥤᥙᥴ[>%%unit>]
+20: ᥔᥣᥝᥰ[>%%unit>]
+30: <<ᥔᥤᥙᥴ[>%%unit>]
+100: ᥙᥣᥐᥱ <<[ >>]
+1000: ᥞᥥᥒᥴ <<[ >>]
+%%unit
+1: ᥟᥥᥖᥱ
+2: =%main=

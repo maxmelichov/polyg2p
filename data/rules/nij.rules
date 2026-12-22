@@ -1,0 +1,132 @@
+// Ngaju (Dayak Ngaju, Pulau Petak), the present Indonesian-like spelling (ai au ei) and the one with ay aw ey.
+// Sources: T. W. J. Mihing and W. A. L. Stokhof, "On the Ngaju Dayak sound system (Pulau Petak dialect)", NUSA 4 (1977): sounds, spelling,
+// stress on the penult; Wikipedia "Ngaju language" (letter table). Number words: E. Chan, "Numeral Systems of the World's Languages"
+// (Numeralbank copy), "Ngaju" (ut͡ʃu beside ud͡ʒu for 7 is not followed), in the spelling of the Ngaju Wikipedia in the Incubator (sapuluh, sawalas, jalatien).
+// e is ɛ and o ɔ, e before j is e (NUSA); a doubled vowel is long; b d g at the end of a word are p t k. j and c are d͡ʒ t͡ʃ as in Chan (the
+// older papers write ɟ c). The final glottal stop, which NUSA has only as the mark of a pause, is not written.
+// The endings of the third person (-ah) keep the stress of the bare word; the spelling does not show them, so that is not done.
+name = Ngaju
+alias = ngaju dayak-ngaju nij-id
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+decimal = koma
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+K = p b t d k ɡ m n ŋ ɲ l r ɾ s h f x ʃ w j ʔ z ɟ t͡ʃ d͡ʒ t͡ɕ ħ ɣ q
+
+[map]
+a > a
+e > ɛ
+i > i
+o > ɔ
+u > u
+aa > aː
+ee > ɛː
+ii > iː
+oo > ɔː
+uu > uː
+é > ɛ
+è > ɛ
+ai > a j / _# | _{C}
+ay > a j
+au > a w / _# | _{C}
+aw > a w
+ei > e j / _# | _{C}
+ey > e j
+oi > ɔ j / _#
+oy > ɔ j
+ui > u j / _#
+uy > u j
+b > b
+b > p / _#
+c > t͡ʃ
+d > d
+d > t / _#
+f > f
+g > ɡ
+g > k / _#
+h > h
+j > d͡ʒ
+k > k
+kh > x
+l > l
+m > m
+n > n
+n > ŋ / _k
+n > ɲ / _c | _j
+ng > ŋ
+ngg > ŋ ɡ
+ny > ɲ
+p > p
+q > k
+r > r
+s > s
+sy > ʃ
+t > t
+v > f
+w > w
+x > k s
+y > j
+z > z
+ʼ > ʔ
+- > 0
+
+[stress]
+penult
+
+[num]
+0: nol
+1: ije
+2: due
+3: telu
+4: epat
+5: lime
+6: jahawen
+7: uju
+8: hanya
+9: jalatien
+10: sapuluh
+11: sawalas
+12: >> walas
+20: << puluh[ >>]
+100: saratus[ >>]
+200: << ratus[ >>]
+1000: sakuyan[ >>]
+2000: << kuyan[ >>]
+1000000: sajuta[ >>]
+2000000: << juta[ >>]
+
+[symbols]
+% = persen
+& = tuntang
+
+[letters]
+a = a
+b = be
+c = t͡ʃe
+d = de
+e = e
+f = ef
+g = ɡe
+h = ha
+i = i
+j = d͡ʒe
+k = ka
+l = el
+m = em
+n = en
+o = o
+p = pe
+q = ki
+r = er
+s = es
+t = te
+u = u
+v = fe
+w = we
+x = eks
+y = je
+z = zet

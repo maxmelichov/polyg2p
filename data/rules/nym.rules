@@ -1,0 +1,145 @@
+// Nyamwezi (Kinyamwezi, Tanzania), the spelling of Bible and rights texts, close to that of Sukuma and Swahili.
+// Sources: Wikipedia "Nyamwezi language" (phonemes, sample text), "Sukuma language" (class prefixes and nouns in IPA). No page lists the letters
+// one by one. nh mh ng'h are the voiceless nasals of the phoneme table: written banhu, munhu, hanhu are βaan̥ʊ, muun̥ʊ, haan̥ʊ in the
+// noun list for Sukuma, which forms one dialect chain with Nyamwezi. b is β, but b after m (class prefix ba-, βa-).
+// The spelling does not tell ɪ ʊ from i u, nor long from short, nor tone: i u, short, no tone.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Nyamwezi".
+// Zero and million are the Swahili words, as other high numbers in the region; the source does not give them.
+name = Nyamwezi
+alias = kinyamwezi nym-tz
+script = Latn
+status = unmeasured
+thousands = ,
+
+[pre]
+[’ʼ‘`] > '
+ng'h > ŋh
+ng' > ŋ
+ngw' > ŋw
+' > 0
+
+[map]
+a > a
+e > ɛ
+i > i
+ɪ > ɪ
+o > ɔ
+u > u
+ʊ > ʊ
+aa > aː
+ee > ɛː
+ii > iː
+oo > ɔː
+uu > uː
+b > β
+b > b / m_
+bb > b
+c > t͡ʃ
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+j > ɟ
+k > k
+l > l
+m > m
+n > n
+n > ŋ / _[kg]
+n > ɲ / _j | _c | _sh
+ny > ɲ
+ŋ > ŋ
+// voiceless nasals
+mh > m̥
+nh > n̥
+nyh > ɲ̥
+nhy > ɲ̥
+ŋh > ŋ̥
+p > p
+q > k
+r > r
+s > s
+sh > ʃ
+t > t
+v > v
+w > w
+x > ks
+y > j
+z > z
+
+[stress]
+none
+
+[num]
+%spellout
+0: sifuri
+1: solo
+2: bili
+3: datu
+4: inne
+5: itano
+6: handatu
+7: mpungati
+8: nane
+9: kenda
+10: ikumi[ >%na>]
+20: makumi <%a<[ >%na>]
+100: igana limo[ >%na>]
+200: magana <%a<[ >%na>]
+1000: shihumbi shimo[ >%na>]
+2000: shihumbi <%shi<[ >%na>]
+1000000: milioni[ >%na>]
+2000000: milioni <<[ >%na>]
+%na
+1: na imo
+2: ni bili
+3: ni datu
+4: ni nne
+5: ni tano
+6: ni =%spellout=
+9: na =%spellout=
+10: ni =%spellout=
+%a
+2: abili
+3: adatu
+4: anne
+5: atano
+6: =%spellout=
+%shi
+2: shibili
+3: shidatu
+4: shinne
+5: shitano
+6: =%spellout=
+
+[symbols]
+& = na
++ = na
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

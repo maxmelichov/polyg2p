@@ -1,0 +1,148 @@
+// Huastec (Tének, San Luis Potosí and Veracruz): the INALI norm (long vowels á é í ó ú), texts with doubled vowels (aa) and texts with - for the glottal
+// stop (k-al = k'al).
+// Sources: INALI, "Norma de escritura de la lengua Tének" (letters and sounds; accent = long vowel; one long vowel in a word; initial glottal stop;
+// n before b is m); Spanish Wikipedia "Idioma huasteco" (sounds, stress, numbers); Wikipedia "Tének language" (allophones).
+// Stress: the long vowel, else the first syllable. dh (older z) is θ, tx the retroflex stop of the Veracruz varieties, ä is ə. The free variants
+// (aspiration, voicing of k' inside a word, voiceless final w y l) are left out.
+// Numbers: Spanish Wikipedia, with Chan's "Numeral Systems of the World's Languages" (Numeralbank copy, "San Luis Potosí Huastec") for the units
+// after twenty and mil: twenties to 99, then Spanish ciento and mil, joined with k'al.
+name = Huastec
+alias = tenek teenek tének wastek hva hsf hus-mx
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+typed = 7:ʔ
+decimal = punto
+thousands = ,
+minus = menos
+
+[classes]
+V = a e i o u ə aː eː iː oː uː
+L = aː eː iː oː uː
+
+[pre]
+[ʔꞌ-] > ʼ
+à > á
+wʼ > ʼw / k_
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+ä > ə
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+á > aː
+é > eː
+í > iː
+ó > oː
+ú > uː
+b > b
+bʼ > ɓ
+c > k
+c > s / _[eéií]
+ch > t͡ʃ
+chʼ > t͡ʃʼ
+d > d
+dh > θ
+f > f
+g > ɡ
+h > h
+j > h
+k > k
+kʼ > kʼ
+kw > kʷ
+kʼw > kʷʼ
+l > l
+ll > j / _[aeiou]
+m > m
+n > n
+n > m / _b
+ñ > ɲ
+p > p
+pʼ > pʼ
+q > k
+qu > k / _[eéií]
+r > ɾ
+rr > r
+s > s
+t > t
+tʼ > tʼ
+ts > t͡s
+tsʼ > t͡sʼ
+tx > ʈ
+v > b
+w > w
+x > ʃ
+y > j
+z > θ
+ʼ > ʔ
+// named here so that the word is not split at it; [pre] has made it ʼ
+- > ʔ
+
+[post]
+0 > ʔ / #_{V}
+
+[stress]
+first {L}
+initial
+
+[symbols]
+% = por ciento
+& = ani
++ = ani
+
+[num]
+%card
+0: pʼopo
+1: jún
+2: tsáb
+3: óx
+4: tséʼ
+5: bóʼ
+6: akak
+7: búk
+8: waxik
+9: belew
+10: laju[ >>]
+20/20: jún inik[ >>]
+40/20: tsáb inik[ >>]
+60/20: óx inik[ >>]
+80/20: tséʼ inik[ >>]
+100: << ciento[ kʼal >>]
+1000: << mil[ kʼal >>]
+1000000: =%none=
+
+[letters]
+// the Spanish names of the letters
+a = a
+b = be
+c = se
+d = de
+e = e
+f = efe
+g = xe
+h = at͡ʃe
+i = i
+j = xota
+k = ka
+l = ele
+m = eme
+n = ene
+o = o
+p = pe
+q = ku
+r = ere
+s = ese
+t = te
+u = u
+v = be
+w = doble u
+x = ekis
+y = je
+z = seta

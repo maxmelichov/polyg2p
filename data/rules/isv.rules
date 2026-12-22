@@ -1,0 +1,171 @@
+// Interslavic (constructed), the standard Latin and Cyrillic alphabets and the etymological letters (ę ų å ė ȯ ć đ ĺ ń ŕ t́ d́ ś ź).
+// Sources: Jan van Steenbergen, "Interslavic", steen.free.fr/interslavic: orthography, phonology, numerals; Wikipedia "Interslavic".
+// Where the source leaves a choice: č š ž = [t͡ʃ ʃ ʒ], y = [ɪ], g = [ɡ], v = [v], e o = [ɛ ɔ], lj nj = [ʎ ɲ]. ě is [jɛ], after a consonant [ʲɛ].
+// r between consonants or after one at the end is [ər]. -nadset (11 to 19) is said [nat͡sɛt]. cz sz ż cx sx zx are typed for č š ž;
+// zs for ž is not read (izslědovati). No voicing assimilation: no source states it.
+// No stress: Wikipedia says that there are "no hard and fast rules regarding stress". lj nj over a prefix border (injekcija) is not seen.
+name = Interslavic
+alias = medzuslovjansky interslavic isv-latn isv-cyrl
+script = Latn
+status = unmeasured
+
+[classes]
+S = b c č d f g h k l m n p r s š t v z ž ć đ ś ź
+CS = c č š ž ć đ
+V = a å e ę ė ě i o ȯ u ų y
+K = b c č d f g h j k l m n p s š t v z ž ć đ ś ź ń ĺ
+
+[pre]
+// Cyrillic to Latin
+а > a
+б > b
+в > v
+г > g
+д > d
+е > e
+є > ě
+ѣ > ě
+ж > ž
+з > z
+и > i
+ы > y
+ј > j
+й > j
+к > k
+ль > lj
+л > l
+љ > lj
+м > m
+нь > nj
+н > n
+њ > nj
+о > o
+п > p
+р > r
+с > s
+т > t
+у > u
+ф > f
+х > h
+ц > c
+ч > č
+ш > š
+я > ja
+ю > ju
+ё > jo
+ъ > ȯ
+ӑ > å
+ѫ > ų
+ѧ > ę
+ћ > ć
+ђ > đ
+lь > lj
+nь > nj
+tь > ť
+dь > ď
+sь > ś
+zь > ź
+rь > ŕ
+ь > j / _{V}
+ь > 0
+// other ways to type a letter
+cz > č
+sz > š
+ż > ž
+cx > č
+sx > š
+zx > ž
+t́ > ť
+d́ > ď
+ľ > ĺ
+ň > ń
+ř > ŕ
+è > ė
+ò > ȯ
+ljj > lj
+njj > nj
+
+[map]
+a > a
+å > ɒ
+b > b
+c > t͡s
+č > t͡ʃ
+ć > t͡ɕ
+d > d
+ď > dʲ
+dž > d͡ʒ
+đ > d͡ʑ
+e > ɛ
+ė > ə
+ę > jæ
+ę > ʲæ / {S}_
+ę > æ / {CS}_ | [lnj]j_ | j_
+ě > jɛ
+ě > ʲɛ / {S}_
+ě > ɛ / {CS}_ | j_
+f > f
+g > ɡ
+h > x
+i > i
+j > j
+k > k
+l > l
+lj > ʎ
+ĺ > ʎ
+m > m
+n > n
+nj > ɲ
+ń > ɲ
+o > ɔ
+ȯ > ə
+p > p
+r > r
+r > ər / {K}_{K} | {K}_#
+ŕ > rʲ
+ŕ > ʲər / {K}_{K} | {K}_#
+s > s
+ś > sʲ
+š > ʃ
+t > t
+ť > tʲ
+nadset > n a t͡s ɛ t
+nadsęt > n a t͡s ʲæ t
+u > u
+ų > ʊ
+v > v
+y > ɪ
+z > z
+ź > zʲ
+ž > ʒ
+- > 0
+
+[stress]
+none
+
+[num]
+0: nula
+1: jedin
+2: dva
+3: tri
+4: četyri
+5: pet
+6: šest
+7: sedm
+8: osm
+9: devet
+10: deset
+11: >>nadset
+20: <<deset[ >>]
+100: sto[ >>]
+200: <<sto[ >>]
+1000: tyseč[ >>]
+2000: <<-tyseč[ >>]
+1000000: milion[ >>]
+2000000: << milion[ >>]
+1000000000: miliard[ >>]
+2000000000: << miliard[ >>]
+
+[symbols]
+& = i
++ = i

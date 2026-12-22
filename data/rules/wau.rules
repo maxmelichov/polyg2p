@@ -1,0 +1,90 @@
+// Wauja (Waurá, Upper Xingu, Brazil) in the spelling of the village school: x (or tx) = [t͡ʃ], j = [ʐ], o = [ɨ], g = [ɢ], ai ei au
+// diphthongs, a doubled vowel long, tilde or n before a consonant or at the end = nasal vowel, y before a nasal vowel = [ɲ].
+// Stress: a written accent, else a diphthong in the last syllable, else the last syllable but one (many words of two syllables
+// have it on the last, which the spelling shows only when the accent is written).
+// Sources: A. V. Postigo, "Língua Wauja (Arawak): uma descrição fonológica e morfossintática", UNESP 2014 (4.6 spelling, 4.1 sounds,
+// 4.3 stress); Wikipedia "Wauja language". The variants [b pʰ tʰ kʰ z ʂ β] are free and not written.
+// No [num]: the number words are known up to twenty, but rarely used.
+name = Wauja
+alias = waura waurá wauja
+script = Latn
+gold = wau_latn_broad
+status = indicative
+
+[classes]
+V = a ɛ i ɨ u e aː ɛː iː ɨː uː ã ɛ̃ ĩ ɨ̃ ũ ẽ
+O = a ɛ i ɨ u
+N = ã ɛ̃ ĩ ɨ̃ ũ
+C = p t k ɢ t͡s t͡ʃ m n ɲ s ʐ h ɾ w l j
+L = a e i o u
+
+[pre]
+o̱ > o
+o̲ > o
+ọ > o
+ü > o
+tx > x
+
+[map]
+a > a
+e > ɛ
+i > i
+o > ɨ
+u > u
+á > ˈa
+[éê] > ˈɛ
+í > ˈi
+[óô] > ˈɨ
+ú > ˈu
+ã > ã
+ẽ > ɛ̃
+ĩ > ĩ
+õ > ɨ̃
+ũ > ũ
+aa > aː
+ee > ɛː
+ii > iː
+oo > ɨː
+uu > uː
+// diphthongs
+ai > a ɪ̯
+ei > e ɪ̯
+ui > u ɪ̯
+ui > u w i / #_#
+oi > ɨ ɪ̯
+au > a ʊ̯
+eu > ɛ ʊ̯
+iu > i ʊ̯
+ain > a ĩ̯ / _# | _[bcghjklmnprstvwxy]
+ein > e ĩ̯ / _# | _[bcghjklmnprstvwxy]
+uin > u ĩ̯ / _# | _[bcghjklmnprstvwxy]
+aun > ɐ̃ ʊ̯ / _# | _[bcghjklmnprstvwxy]
+p > p
+b > p
+t > t
+k > k
+g > ɢ
+ts > t͡s
+x > t͡ʃ
+ch > t͡ʃ
+m > m
+n > n
+s > s
+j > ʐ
+h > h
+r > ɾ
+w > w
+v > w
+l > l
+y > j
+- > 0
+
+[post]
+{O} > {N} / _n{C} | _n#
+n > 0 / {N}_{C} | {N}_#
+0 > j / i_(a|ɛ|ɨ|u|ã|ɛ̃|ɐ̃|ũ)
+j > ɲ / _[ãɛ̃ũ]
+
+[stress]
+final / _[ɪ̯ʊ̯ĩ̯]#
+penult

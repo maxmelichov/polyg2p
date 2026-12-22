@@ -1,0 +1,74 @@
+// Guarayu (Gwarayu, Bolivia), official alphabet of 2003: a ä ch e ë gw i ï ɨ ɨ̈ k kw m mb n nd ng ñ o ö p r s t u ü v y ʼ. A diaeresis is
+// nasality. The older spelling with c qu gu cu is read too. Letter values: S. Danielsen, "Las ortografías del guarayu: historia y
+// actualidad" (2019, table 2; in Gwarayu Ñeʼësa 2, zenodo.org/records/3977669), Wikipedia "Guarayu language" and the South American
+// Phonological Inventory Database (Berkeley), "Guarayu".
+// s is [s], for some speakers [ts]. gw is ɡʷ. p t k beside a nasal vowel may be prenasalised: not shown.
+// + typed for ɨ (Danielsen, digital spelling) is read inside a word. Many texts type plain i for ɨ: read as i.
+// No stress mark and no numbers: none of these sources gives them.
+name = Guarayu
+alias = gwarayu guarayo
+script = Latn
+status = unmeasured
+apostrophe = ʼ always
+typed = +:ɨ
+
+[pre]
+[ꞌʔ] > ʼ
+̃ > ̈
+í > i
+é > e
+á > a
+ó > o
+ú > u
+ẅ > w
+
+[map]
+a > a
+ä > ã
+b > β
+c > k
+c > s / _[ei]
+ch > t͡ʃ
+cu > kʷ / _[aäeëiïɨ]
+d > d
+e > e
+ë > ẽ
+f > f
+g > ɡ
+gu > ɡʷ / _[aäeëiïɨ]
+gw > ɡʷ
+h > h
+i > i
+ï > ĩ
+ɨ > ɨ
+ɨ̈ > ɨ̃
+j > h
+k > k
+kw > kʷ
+l > l
+m > m
+mb > mb
+n > n
+nd > nd
+ng > ŋɡ
+ngw > ŋɡʷ
+ngu > ŋɡʷ / _[aäeëiïɨ]
+ñ > ɲ
+o > o
+ö > õ
+p > p
+qu > k
+r > ɾ
+s > s
+t > t
+u > u
+ü > ũ
+v > β
+w > w
+x > ʃ
+y > j
+z > s
+ʼ > ʔ
+
+[stress]
+none

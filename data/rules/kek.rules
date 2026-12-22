@@ -1,0 +1,162 @@
+// Q'eqchi' (Kekchi, Guatemala, Belize), the spelling of the Academia de Lenguas Mayas de Guatemala (official since 1990).
+// Sources: Wikipedia "Qʼeqchiʼ language" (table letter = IPA after Tzoc Choc et al. 2004; sounds after Stewart 1980 and Caz Cho 2007; final stress);
+// numbers: the table 1 to 1,000 with examples to 12,532 in "Li ajlank saʼ lix Hu laj Mormon" (churchofjesuschrist.org).
+// b' = [ɓ]; b d g f are the letters of Spanish words. j = [χ], h = [h]. Doubled vowels are long. Stress on the last syllable; the
+// unstressed final clitics that a grammar names are not in the spelling and get the stress here.
+// The older SIL spelling (c' for k', k for q) uses the same letters for other sounds and is not read.
+// Numbers: 21 to 39 count towards forty (jun xka'k'aal), from 100 with the Spanish cient and mil. Zero is the Spanish cero. Older words for
+// 400 and more exist but the source says they are no longer understood.
+name = Q'eqchi'
+alias = kekchi qeqchi kekchí
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+typed = 7:ʔ
+decimal = punto
+thousands = ,
+minus = menos
+
+[pre]
+[ʔꞌ] > ʼ
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+ä > a
+ü > u
+b > b
+bʼ > ɓ
+c > k
+c > s / _[ei]
+ch > t͡ʃ
+chʼ > t͡ʃʼ
+d > d
+f > f
+g > ɡ
+h > h
+j > χ
+k > k
+kʼ > kʼ
+l > l
+ll > j / _[aeiou]
+m > m
+n > n
+ñ > ɲ
+p > p
+pʼ > ɓ
+q > q
+qʼ > qʼ
+r > ɾ
+s > s
+t > t
+tʼ > tʼ
+tz > t͡s
+tzʼ > t͡sʼ
+v > b
+w > w
+x > ʃ
+y > j
+z > s
+ʼ > ʔ
+- > 0
+
+[stress]
+final
+
+[words]
+// a Spanish word written the Spanish way
+cient sjˈent
+
+[num]
+%card
+0: cero
+1: jun
+2: wiibʼ
+3: oxibʼ
+4: kaahibʼ
+5: oobʼ
+6: waqibʼ
+7: wuqubʼ
+8: waqxaqibʼ
+9: bʼelebʼ
+10: lajeebʼ
+11: junlaju
+12: kabʼlaju
+13: oxlaju
+14: kaalaju
+15: oʼlaju
+16: waqlaju
+17: wuqlaju
+18: waqxaqlaju
+19: bʼelelaju
+20/20: junmay
+21/20: >> xkaʼkʼaal
+40/20: kaʼkʼaal
+41/20: >> roxkʼaal
+60/20: oxkʼaal
+61/20: >> xkaakʼaal
+80/20: kaakʼaal
+81/20: >> roʼkʼaal
+100: << cient[ rikʼin >>]
+1000: << mil[ rikʼin >%rest>]
+1000000: =%none=
+%rest
+0: =%card=
+100: << cient[ ut >%card>]
+
+[symbols]
+% = por ciento
+& = ut
++ = ut
+€ = euro
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = e
+f = efe
+g = xe
+h = at͡ʃe
+i = i
+j = xota
+k = ka
+l = ele
+m = eme
+n = ene
+o = o
+p = pe
+q = ku
+r = ere
+s = ese
+t = te
+u = u
+v = be
+w = doble u
+x = ekis
+y = je
+z = seta
+
+[units]
+// words: no source found for this language, borrowed: the Spanish words
+km = kilómetro
+m = metro
+cm = centímetro
+mm = milímetro
+kg = kilo
+g = gramo
+l = litro

@@ -1,0 +1,214 @@
+// Dagaare (Ghana), Central / Southern, standard orthography, with ng or ŋ.
+// Source: M. Ali, S. Grimm, A. Bodomo, "A dictionary and grammatical sketch of Dagaare" (Language Science Press 2021), sections 2.1 to 2.5 (alphabet
+// table, consonants, vowels, harmony) and 3.1.4 (numerals); Wikipedia "Dagaare language"; Hartell (ed.), "Alphabets of Africa" (UNESCO 1993) (letters).
+// e and o each stand for two vowels. Words with ɛ or ɔ have only the open set, so e = ɪ and o = ʊ there; words with i or u have e = e, o = o; with
+// neither the more frequent value ɪ, ʊ is taken. This, and the silent e, i after a final ŋ, was checked on the pronunciations the dictionary gives.
+// g between vowels is ɣ; r is the d between vowels. Tone is not in the spelling; a written mark is read, nothing is guessed.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Dagaare-Southern", for 20 (twenties are counted) to 1000; the dictionary for 21, 31, 40, 50 and 70;
+// the million as in articles of the Dagaare Wikipedia (miliyɔŋ lezare ne anii = 28,000,000).
+name = Dagaare
+alias = dagaari dagarti dga-gh
+script = Latn
+status = unmeasured
+thousands = ,
+
+[classes]
+V = a ã e ẽ ɛ i ĩ o õ ɔ u ũ
+T = 1 2 3 4 5
+C = b c d f g h j k l m n ŋ p q r s t v x z
+
+[pre]
+[ͻᴐ] > ɔ
+[εԑ] > ɛ
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+ń > n1
+ḿ > m1
+́ > 1
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+ǹ > n3
+̀ > 3
+ā > a2
+ē > e2
+ī > i2
+ō > o2
+ū > u2
+̄ > 2
+ǎ > a4
+ě > e4
+ǐ > i4
+ǒ > o4
+ǔ > u4
+̌ > 4
+â > a5
+ê > e5
+î > i5
+ô > o5
+û > u5
+̂ > 5
+['’ʼ‘] > 0
+ngm > ŋm
+ng > ŋ
+nŋ > ŋ
+nk > ŋk / _~y
+// the vowel after a final ŋ is not said (tuŋi, kɔŋe)
+[ei] > 0 / ŋ_#
+// closed e and o in words with i or u and no ɛ, ɔ
+e > E / [iuĩũ]{*}*_ | _{*}*[iuĩũ]
+o > O / [iuĩũ]{*}*_ | _{*}*[iuĩũ]
+E > e / [ɛɔ]{*}*_ | _{*}*[ɛɔ]
+O > o / [ɛɔ]{*}*_ | _{*}*[ɛɔ]
+e > E / i_
+o > O / u_
+
+[map]
+1 > ˥
+2 > ˧
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+// a nasal before a consonant at the beginning of the word, or alone, is a syllable
+m > m̩ / #_{C} | #_# | _{T}
+n > n̩ / #_{C} | #_# | _{T}
+// letters
+a > a
+aa > aː
+ɛ > ɛ
+ɛɛ > ɛː
+i > i
+ii > iː
+ɔ > ɔ
+ɔɔ > ɔː
+u > u
+uu > uː
+ã > ã
+ãa > ãː
+aã > ãː
+ãã > ãː
+ɛ̃ > ɛ̃
+ɛ̃ɛ > ɛ̃ː
+ɛɛ̃ > ɛ̃ː
+ɛ̃ɛ̃ > ɛ̃ː
+ĩ > ĩ
+ĩi > ĩː
+iĩ > ĩː
+ĩĩ > ĩː
+ɔ̃ > ɔ̃
+ɔ̃ɔ > ɔ̃ː
+ɔɔ̃ > ɔ̃ː
+ɔ̃ɔ̃ > ɔ̃ː
+ũ > ũ
+ũu > ũː
+uũ > ũː
+ũũ > ũː
+e > ɪ
+ee > ɪː
+ẽ > ɪ̃
+ẽe > ɪ̃ː
+ẽẽ > ɪ̃ː
+o > ʊ
+oo > ʊː
+õ > ʊ̃
+õo > ʊ̃ː
+õõ > ʊ̃ː
+E > e
+EE > eː
+O > o
+OO > oː
+b > b
+c > k
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+g > ɣ / {V}_{V}
+gb > ɡ͡b
+gy > d͡ʒ
+h > h
+j > d͡ʒ
+k > k
+kp > k͡p
+ky > t͡ʃ
+l > l
+ll > lː
+m > m
+mm > mː
+n > n
+nn > nː
+ny > ɲ
+ŋ > ŋ
+ŋŋ > ŋː
+ŋm > ŋ͡m
+p > p
+q > k
+r > r
+s > s
+t > t
+v > v
+w > w
+x > ks
+y > j
+z > z
+
+[stress]
+none
+
+[num]
+%card
+1: yeni
+2: ayi
+3: ata
+4: anaare
+5: anuu
+6: ayoɔ
+7: ayɔpoi
+8: anii
+9: awae
+10: pie[ ne >>]
+20/20: lezare[ ne >>]
+40/20: lezaɛ <<[ ne >>]
+100: kɔɔ[ ne >>]
+200: kɔɔr<<[ ne >>]
+1000: turi[ ne >>]
+2000: tura <<[ ne >>]
+10000/1000: turi <<[ ne >>]
+1000000: miliyɔŋ yeni[ ne >>]
+2000000: miliyɔŋ <<[ ne >>]
+
+[symbols]
+& = ane
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

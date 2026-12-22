@@ -1,0 +1,90 @@
+// Toba (Qom, Qom l'aqtac; Argentina, Paraguay, Bolivia) in the alphabet of Buckwalter's vocabulary and the Bible, as used in the Chaco.
+// Sources: A. S. and L. L. Buckwalter, "Vocabulario Toba" (2001), section "Notas para leer el idioma toba" and the leaflet of the
+// same name (every letter with a Spanish example; accent; double letters; syllabic n and l), and the sound table of
+// https://en.wikipedia.org/wiki/Toba_Qom_language (y is d͡ʒ, ỹ j, x the uvular ɢ, heard as ʁ, g as ɣ).
+// Notation: x is written ʁ, g ɡ; v is the w next to i, which the table describes as v. u between vowels is w (shiỹaxaua).
+// A word-initial n, l, m before a consonant is a syllable of its own.
+// The y with a mark above is ỹ in the vocabulary and ÿ in the newer leaflet. Words of one syllable are left unmarked.
+// Stress on the last syllable; a written accent moves it. g and r change places in many words (as spoken): read as written.
+// Numbers: left out. Speakers use the Spanish words with Toba endings (onolec), no source lists more than four of them.
+name = Toba
+alias = qom toba-qom toba-sur
+script = Latn
+status = unmeasured
+apostrophe = ʼ always
+
+[classes]
+V = a e i o u á é í ó ú
+C = b c d f g h j k l m n ñ p q r s t v w x y z ỹ ÿ
+N = n l m
+
+[pre]
+0 > S / #{N}_~{N}{C}
+nh > nSh / #_
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+ʼ > ʔ
+u > w / {V}_{V}
+u > w / #_{V}
+i > j / #_u{V}
+S > ̩
+b > b
+c > k
+cc > kː
+ch > t͡ʃ
+cch > t͡ʃː
+d > d
+dd > dː
+f > f
+g > ɡ
+gu > ɡ / _[eiéí]
+h > 0
+hu > w / _{V}
+j > h
+k > k
+l > l
+ll > ʎ
+l-l > lː
+m > m
+mm > mː
+n > n
+nn > nː
+ñ > ɲ
+p > p
+pp > pː
+q > q
+qq > qː
+qu > k / _[eiéí]
+r > ɾ
+s > s
+ss > sː
+sh > ʃ
+t > t
+tt > tː
+v > v
+w > w
+x > ʁ
+xx > ʁː
+y > d͡ʒ
+(ỹ|ÿ) > j
+(ỹỹ|ÿÿ) > jː
+z > s
+
+[stress]
+mono = no
+final

@@ -1,0 +1,192 @@
+// Bulu (South Cameroon): the spelling of the Presbyterian Church (e ə, é e, è ɛ, o ɔ, ô o, ñ ŋ) and the general alphabet of the Cameroonian
+// languages (ə ɔ ŋ, e and o close, accents for tone), told apart by the letters ə ɔ ŋ ɛ in the word.
+// Sources: Wikipedia "Bulu language" (phonology, both alphabets); French Wikipedia "Boulou (langue)" (value of each letter).
+// Tone is written by some authors only; a written mark is read (˥ acute, ˧ macron, ˩ grave), nothing is guessed.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Bulu" (E. Zé Amvela),
+// in the general alphabet, without tones and lengths; mintət mi- 300 to 900 (his j in 1000 is the glide, written y here) and
+// tɔyini é- 3000 and up on the model of 200 and 2000.
+// No source at hand gives the million: 1,000,000 is read as a thousand thousands.
+name = Bulu
+alias = bum-cm
+script = Latn
+status = unmeasured
+thousands = .
+
+[classes]
+V = a e E ə ɛ i o O ɔ u
+C = b c d f g h j k l m n ŋ p q r s t v w x y z
+
+[pre]
+[’ʼ‘`] > '
+[ε] > ɛ
+[ͻᴐ] > ɔ
+[ǝ] > ə
+// a word with ə ɔ ŋ ɛ is in the general alphabet: e and o are close there, accents are tones
+é > E1 / [əɔŋɛ]{*}*_ | _{*}*[əɔŋɛ]
+è > E3 / [əɔŋɛ]{*}*_ | _{*}*[əɔŋɛ]
+ê > E5 / [əɔŋɛ]{*}*_ | _{*}*[əɔŋɛ]
+ó > O1 / [əɔŋɛ]{*}*_ | _{*}*[əɔŋɛ]
+ò > O3 / [əɔŋɛ]{*}*_ | _{*}*[əɔŋɛ]
+ô > O5 / [əɔŋɛ]{*}*_ | _{*}*[əɔŋɛ]
+e > E / [əɔŋɛ]{*}*_ | _{*}*[əɔŋɛ]
+o > O / [əɔŋɛ]{*}*_ | _{*}*[əɔŋɛ]
+// Presbyterian spelling: a vowel + é at the end of the word is a diphthong; é è ô are vowel letters
+aé > ay / _#
+oé > oy / _#
+ôé > Oy / _#
+é > E
+è > ɛ
+ô > O
+á > a1
+í > i1
+ó > o1
+ú > u1
+́ > 1
+à > a3
+ì > i3
+ò > o3
+ù > u3
+̀ > 3
+ǎ > a4
+ě > e4
+ǐ > i4
+ǒ > o4
+ǔ > u4
+̌ > 4
+â > a5
+ê > e5
+î > i5
+û > u5
+̂ > 5
+ń > n1
+ñ > ŋ
+ā > a2
+ē > e2
+ī > i2
+ō > o2
+ū > u2
+̄ > 2
+
+[map]
+1 > ˥
+2 > ˧
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+a > a
+e > ə
+E > e
+ə > ə
+ɛ > ɛ
+i > i
+o > ɔ
+O > o
+ɔ > ɔ
+u > u
+b > b
+c > t͡ʃ
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+ng > ŋɡ
+ny > ɲ
+p > p
+q > k
+r > ɾ
+s > s
+t > t
+v > v
+w > w
+x > ks
+y > j
+z > z
+kp > k͡p
+gb > ɡ͡b
+nd > nd
+ngb > ŋɡ͡b
+ts > t͡s
+dz > d͡z
+ŋ > ŋ
+m > ɱ / _[fv]
+n > ŋ / _[kq]
+n > ŋ / _kp
+ŋg > ŋɡ
+// between two vowels the glottal stop, after a consonant the mark of elision (m'enyiñ)
+' > ʔ / {V}_{V}
+' > 0
+
+[stress]
+none
+
+[num]
+%spellout
+1: fɔk
+2: baé
+3: la
+4: nyin
+5: tan
+6: saman
+7: zamgba
+8: muɔm
+9: ébu
+10: awôm
+11: awôm a >%a>
+20: məwom məbay
+21: məwom bay a >%a>
+30/10: məwom <<[ a >%a>]
+100: ntət[ a >%a>]
+200: mintət mi<%b<[ a >%a>]
+1000: tɔyini[ a >%a>]
+2000: tɔyini é<<[ a >%a>]
+10000/1000: tɔyini <<[ a >%a>]
+%a
+1: wua
+2: bəbay
+3: bəla
+4: bənyin
+5: bətan
+6: bəsaman
+7: =%spellout=
+%b
+1: fɔk
+2: bay
+3: la
+4: =%spellout=
+
+[symbols]
+& = a
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

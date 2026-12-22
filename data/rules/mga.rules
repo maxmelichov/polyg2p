@@ -1,0 +1,54 @@
+// Middle Irish (about 900 to 1200). It starts from the Old Irish file: the spelling is the same in most respects, and the
+// new spellings bh dh gh mh and the dotted letters are read as the fricatives they stand for.
+// Sources: Wikipedia "Middle Irish" (phonology, orthography), Wiktionary "Appendix:Old Irish pronunciation" (notation).
+// Differences from Old Irish: every short unstressed vowel is ə, also at the end of the word; the diphthongs ae oe ai oi
+// (and the new spelling ao) are one long central vowel əː; éo éu ío íu are said with a long second part; cl- nd is nn.
+// What the spelling does not show: as in Old Irish (c p t after l n r, unstressed verb prefixes without a dot).
+// The number words are left out: the sources opened give no list.
+name = Middle Irish
+alias = middle-irish
+script = Latn
+thousands = ,
+gold = mga_latn_broad
+include = sga
+
+[text]
+// dotted letters: lenition
+ḃ > bh
+Ḃ > Bh
+ḋ > dh
+Ḋ > Dh
+ġ > gh
+Ġ > Gh
+ṁ > mh
+Ṁ > Mh
+ċ > ch
+Ċ > Ch
+ṗ > ph
+Ṫ > Th
+ṫ > th
+
+[map]
+// the old diphthongs in one long central vowel
+áe > əː
+aé > əː
+aí > əː
+aí > əː / _{C}
+ae > əː
+ae > ə / _#
+ao > əː
+aoi > əː
+áei > əː
+óe > əː
+oé > əː
+oí > əː
+oí > əː / _#
+óei > əː
+// final vowels
+ai > ə / _#
+ea > ə / _#
+eo > ə / _#
+iu > ə / _#
+
+[final]
+%{SV} > ə / {VV}{K}*_

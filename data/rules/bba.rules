@@ -1,0 +1,208 @@
+// Baatonum / Bariba (Benin, Nigeria), Beninese orthography.
+// Sources: Wikipedia "Bariba language" (alphabet, phonemes, numbers 1 to 200); French Wikipedia "Bariba (langue)" (letter values, tilde = nasal
+// vowel); C. Chanard, "Systèmes alphabétiques des langues africaines", bariba table (letters with their sounds).
+// Texts are often written without the tilde: n after a vowel is then read as n, nothing is guessed. Only some words carry tone marks; they are read.
+// Numbers: the table of Wikipedia up to 299; higher ones are read digit by digit, no source with the words was found.
+name = Baatonum
+alias = bariba baatonu batonu baruba bba-bj
+script = Latn
+status = unmeasured
+
+[classes]
+V = a e ɛ i o ɔ u
+T = 1 2 3 4 5
+C = b c d f g h j k l m n p r s t v z
+
+[pre]
+[ͻᴐ] > ɔ
+[εԑ] > ɛ
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+ń > n1
+ḿ > m1
+́ > 1
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+ǹ > n3
+̀ > 3
+ā > a2
+ē > e2
+ī > i2
+ō > o2
+ū > u2
+̄ > 2
+ǎ > a4
+ě > e4
+ǐ > i4
+ǒ > o4
+ǔ > u4
+̌ > 4
+â > a5
+ê > e5
+î > i5
+ô > o5
+û > u5
+̂ > 5
+['’ʼ‘] > 0
+
+[map]
+1 > ˥
+2 > ˧
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+// a nasal before a consonant at the beginning of the word, or alone, is a syllable
+m > m̩ / #_{C} | #_# | _{T}
+n > n̩ / #_{C} | #_# | _{T}
+// letters
+a > a
+aa > aː
+e > e
+ee > eː
+ɛ > ɛ
+ɛɛ > ɛː
+i > i
+ii > iː
+o > o
+oo > oː
+ɔ > ɔ
+ɔɔ > ɔː
+u > u
+uu > uː
+ã > ã
+ãa > ãː
+aã > ãː
+ãã > ãː
+ẽ > ẽ
+ẽe > ẽː
+eẽ > ẽː
+ẽẽ > ẽː
+ɛ̃ > ɛ̃
+ɛ̃ɛ > ɛ̃ː
+ɛɛ̃ > ɛ̃ː
+ɛ̃ɛ̃ > ɛ̃ː
+ĩ > ĩ
+ĩi > ĩː
+iĩ > ĩː
+ĩĩ > ĩː
+õ > õ
+õo > õː
+oõ > õː
+õõ > õː
+ɔ̃ > ɔ̃
+ɔ̃ɔ > ɔ̃ː
+ɔɔ̃ > ɔ̃ː
+ɔ̃ɔ̃ > ɔ̃ː
+ũ > ũ
+ũu > ũː
+uũ > ũː
+ũũ > ũː
+b > b
+c > k
+d > d
+f > f
+g > ɡ
+gb > ɡ͡b
+h > h
+j > d͡ʒ
+k > k
+kp > k͡p
+l > l
+m > m
+n > n
+n > ŋ / _[kg]
+p > p
+q > k
+r > ɾ
+s > s
+t > t
+v > v
+w > w
+x > ks
+y > j
+z > z
+
+[stress]
+none
+
+[num]
+%card
+0: kam
+1: tia
+2: yiru
+3: yita
+4: nnɛ
+5: nɔɔbu
+6: nɔbaa tia
+7: nɔba yiru
+8: nɔba ita
+9: nɔba nnɛ
+10: wɔkuru
+11: wɔkura >%w>
+20: yɛndu
+21: yɛnda >%u>
+30: tɛna[ ka >%u>]
+40: weeru[ ka >%u>]
+50: werakuru[ ka >%u>]
+60/20: wata[ ka >%u>]
+80/20: wɛnɛ[ ka >%u>]
+100: wunɔbu[ ka >%u>]
+120/20: wuna teeru[ ka >%u>]
+140/20: wuna weeru[ ka >%u>]
+160/20: wuna wata[ ka >%u>]
+180/20: wuna wɛnɛ[ ka >%u>]
+200: goobu[ ka >%u>]
+300: =%none=
+%u
+1: tia
+2: yiru
+3: ita
+4: nnɛ
+5: =%card=
+%w
+1: tia
+2: yiru
+3: ita
+4: nnɛ
+5: nɔɔbu
+6: nɔɔbu ka tia
+7: nɔɔbu ka yiru
+8: nɔɔbu ka ita
+9: nɔɔbu ka nnɛ
+
+[symbols]
+& = ka
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

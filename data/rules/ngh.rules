@@ -1,0 +1,116 @@
+// Nǀuu (Nǁng), eastern dialect, in the community spelling of the Nǀuu reader of 2016 and the dictionary.
+// Sources: Wikipedia "Nǁng language" (sounds, vowel sequences); K. Jones and B. Sands, slides on the Nǀuu, Nama and Afrikaans dictionary (2022; examples
+// with IPA: coe [cʊe], choe [cʰʊe], ǁʼa [ᵑ̊ǁˀɑ]). The rest of the letter values was worked out on the development part of the word list.
+// Clicks: plain ǀ; g + click voiced; n + click nasal; click + h aspirated, + q uvular release (qh qʰ), + x χ, + xʼ χʼ, + ʼ glottalised
+// with voiceless nasal, + ʼh the same with aspiration. ŋǀ ɡǀ write the nasal and the voiced click, as in the other click languages here.
+// A q after a vowel makes it epiglottalised (written ˤ). x is χ, kxʼ k͡χʼ, c ky ty are c, dy ɟ, ny ɲ. A circumflex is nasality, also of the
+// next vowel. b between vowels is β; r ɾ. a is one phoneme, written ɑ here; its [ə] is not shown, nor the [kʲ] heard before i e.
+// Tones (high and low on each mora) are not in the spelling, so none is written.
+name = Nǀuu
+alias = khomani
+script = Latn
+status = indicative
+gold = ngh_latn_broad
+apostrophe = ʼ always
+
+[classes]
+K = ʘ ǀ ǃ ǁ ǂ
+V = a e i o u â ê î ô û
+O = ɑ e i o u
+N = ɑ̃ ẽ ĩ õ ũ
+
+[pre]
+[ꞌʔʻ] > ʼ
+ã > â
+ẽ > ê
+ĩ > î
+õ > ô
+ũ > û
+
+[map]
+{K} > {K}
+{K}h > {K}ʰ
+{K}q > {K}q
+{K}qh > {K}qʰ
+{K}qʼ > {K}qʼ
+{K}x > {K}χ
+{K}xʼ > {K}χʼ
+{K}ʼ > ŋ̥{K}ˀ
+{K}ʼh > ŋ̥{K}ʰ
+g{K} > ɡ{K}
+g{K}h > ɡ{K}ʰ
+n{K} > ŋ{K}
+mʘ > ŋʘ
+n{K}ʼ > ŋ{K}ˀ
+n{K}h > ŋ̥{K}ʰ
+a > ɑ
+â > ɑ̃
+e > e
+ê > ẽ
+i > i
+î > ĩ
+o > o
+ô > õ
+u > u
+û > ũ
+aq > ɑˤ
+âq > ɑ̃ˤ
+eq > eˤ
+oq > oˤ
+ôq > õˤ
+uq > uˤ
+ûq > ũˤ
+b > b
+b > β / {V}_{V} | {V}q_{V}
+c > c
+ch > cʰ
+d > d
+dy > ɟ
+f > f
+g > ɡ
+h > h
+j > ɟ
+jh > ɟ
+k > k
+kh > kʰ
+kʼ > kʼ
+kx > k͡χ
+kxʼ > k͡χʼ
+kq > q
+kqh > qʰ
+ky > c
+kyh > cʰ
+l > l
+m > m
+n > n
+ng > ŋ̩ / {K}_ | #_#
+ng > ŋ / _k | _g | _#
+ny > ɲ
+p > p
+ph > pʰ
+r > ɾ
+s > s
+t > t
+ts > t͡s
+tsʼ > t͡sʼ
+ty > c
+tyh > cʰ
+v > v
+w > w
+x > χ
+y > j
+z > z
+ʼ > ʔ
+
+[post]
+// a word cannot begin with a vowel
+0 > ʔ / #_{O} | #_{N}
+// nasality goes over both moras of a root
+ɑ > ɑ̃ / {N}_
+e > ẽ / {N}_
+i > ĩ / {N}_
+o > õ / {N}_
+u > ũ / {N}_
+
+[stress]
+none

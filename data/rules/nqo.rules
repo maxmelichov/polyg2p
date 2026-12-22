@@ -1,0 +1,140 @@
+// N'Ko (Kangbe, the written standard of the Manding languages) in the N'Ko script.
+// Sources: The Unicode Standard 16.0, section 19.4 (letters, vowel omission, marks, foreign letters, digits); Wikipedia "N'Ko script" (IPA);
+// r12a.github.io, N'Ko orthography notes.
+// Two syllables in a row with the same vowel write it once, after the second consonant (ߛߓߊ = saba); the vowel is put back here, without
+// a tone mark. ߑ says that there is no vowel. ߠ ߧ are l and y changed by a nasal before them: n, ɲ.
+// Tone marks are read as tone letters (˥ high, ˩ low, ˩˥ rising, ˥˩ falling); the long ones also mean length. A vowel without a mark gets no
+// tone letter: Wikipedia calls it short and falling, the Unicode table does not list it. ߐ߮ and the like are read as written, not as in a dialect.
+// Number words: Wikipedia in N'Ko (nqo.wikipedia.org, its articles write 1 to 10, 20, 24, 100, 60,000 in words); zero and the tens from the
+// N'Ko Institute's page of numerals (fakoli.net).
+name = N'Ko
+alias = nkoo kangbe
+script = Nkoo
+thousands = ,
+status = unmeasured
+
+[classes]
+V = ߊ ߋ ߌ ߍ ߎ ߏ ߐ
+K = ߓ ߔ ߕ ߖ ߗ ߘ ߙ ߚ ߛ ߜ ߝ ߞ ߟ ߠ ߡ ߢ ߣ ߤ ߥ ߦ ߧ ߓ߭ ߕ߭ ߖ߭ ߗ߭ ߘ߭ ߙ߭ ߛ߭ ߜ߭ ߝ߭ ߞ߭ ߟ߭ ߡ߭ ߢ߭ ߤ߭ ߦ߭ ߛ߫ ߜ߫ ߞ߫ ߖ߳ ߘ߳ ߛ߳ ߜ߳ ߙ߳
+
+[text]
+// N'Ko comma and exclamation mark
+߸ > ,
+߹ > !
+
+[pre]
+// archaic letters, letter stretcher, the sign of remote future
+ߨ > ߖ
+ߩ > ߗ
+ߪ > ߙ
+ߺ > 0
+߶ > 0
+// the omitted vowel
+0 << ߊ / {K}_{K}ߊ
+0 << ߋ / {K}_{K}ߋ
+0 << ߌ / {K}_{K}ߌ
+0 << ߍ / {K}_{K}ߍ
+0 << ߎ / {K}_{K}ߎ
+0 << ߏ / {K}_{K}ߏ
+0 << ߐ / {K}_{K}ߐ
+
+[map]
+ߊ > a
+ߋ > e
+ߌ > i
+ߍ > ɛ
+ߎ > u
+ߏ > o
+ߐ > ɔ
+ߊ߲ > ã
+ߋ߲ > ẽ
+ߌ߲ > ĩ
+ߍ߲ > ɛ̃
+ߎ߲ > ũ
+ߏ߲ > õ
+ߐ߲ > ɔ̃
+// foreign vowels
+ߊ߳ > ʕa
+ߋ߳ > ə
+ߎ߳ > y
+߲ > 0
+߳ > 0
+߫ > ˥
+߬ > ˩
+߭ > ˩˥
+߯ > ː˥
+߰ > ː˩
+߱ > ː˩˥
+߮ > ː˥˩
+ߑ > 0
+ߴ > 0
+ߵ > 0
+ߒ > n̩
+ߒ > ŋ̩ / _[ߞߜ]
+ߓ > b
+ߔ > p
+ߕ > t
+ߖ > d͡ʒ
+ߗ > t͡ʃ
+ߘ > d
+ߙ > r
+ߚ > rː
+ߛ > s
+ߜ > ɡ͡b
+ߝ > f
+ߞ > k
+ߟ > l
+ߠ > n
+ߡ > m
+ߢ > ɲ
+ߣ > n
+ߤ > h
+ߥ > w
+ߦ > j
+ߧ > ɲ
+// letters for foreign sounds
+ߓ߭ > ɓ
+ߕ߭ > tˤ
+ߖ߭ > z
+ߗ߭ > ʒ
+ߘ߭ > dˤ
+ߙ߭ > ʁ
+ߙ߳ > ʁ
+ߛ߭ > ʃ
+ߜ߭ > ɡ
+ߝ߭ > v
+ߞ߭ > x
+ߟ߭ > lˤ
+ߡ߭ > ɱ
+ߢ߭ > ŋ
+ߤ߭ > ħ
+ߦ߭ > j
+ߛ߫ > sˤ
+ߜ߫ > ɣ
+ߞ߫ > q
+ߖ߳ > zˤ
+ߘ߳ > d
+ߛ߳ > θ
+ߜ߳ > k͡p
+- > 0
+
+[stress]
+none
+
+[num]
+0: ߘߐߞߏߟߐ߲
+1: ߞߋߟߋ߲߫
+2: ߝߌ߬ߟߊ߬
+3: ߛߓߊ߬
+4: ߣߊ߯ߣߌ߲߫
+5: ߟߏ߯ߟߎ߫
+6: ߥߐ߯ߙߐ߫
+7: ߥߐߙߐ߲ߥߌ߬ߟߊ
+8: ߛߋߦߌ߲߫
+9: ߞߐ߬ߣߐ߲߬ߘߐ߫
+10: ߕߊ߲߬[ ߣߌ߫ >>]
+20: ߡߎ߬ߥߊ߲߫[ ߣߌ߫ >>]
+30: ߓߌ <<[ ߣߌ߫ >>]
+100: ߞߡߍ߬[ ߣߌ߫ >>]
+200: ߞߡߍ߬ <<[ ߣߌ߫ >>]
+1000: ߥߊ߯ <<[ ߣߌ߫ >>]

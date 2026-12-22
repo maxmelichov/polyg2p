@@ -1,0 +1,19 @@
+// Hindko, northern (Hazara: Abbottabad, Mansehra), in the Perso-Arabic script.
+// Sources: Wikipedia "Hindko" (alphabet, consonants and vowels of Hazara Hindko, tone after E. Bashir and T. Conners), "Shahmukhi" (vowel
+// signs). The common part is in hnd.rules. No voiced aspirates: at the start of a word they are voiceless with the low rising tone ˩˧ on the
+// vowel, elsewhere plain with the high falling tone ˥˩ before them, as in hnd.rules. ɛː stands for the open vowel æː.
+name = Northern Hindko
+alias = hazara-hindko
+script = Arab
+status = unmeasured  // no public word list with transcriptions
+decimal = اِعشَارِیَہ  // the Urdu word, no source for Hindko
+include = hnd
+thousands = ,
+
+[classes]
+H0 = bʱ dʱ ɖʱ d͡ʒʱ ɡʱ
+P0 = p t ʈ t͡ʃ k
+
+[post]
+{H0}{V} > {P0}{V}˩˧ / #_
+ʋ > v

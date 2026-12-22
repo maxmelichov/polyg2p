@@ -1,0 +1,109 @@
+// Betawi (Jakarta), the spelling of the Betawi Wikipedia: è é e for the three e sounds, ' for the glottal stop.
+// Sources: Kay Ikranagara, "Melayu Betawi grammar" (NUSA 9, 1980, chapter 9: vowels, h, glottal stop; no standard spelling); Wikipedia
+// "Betawi language" (Latin letters as in Malay, è is ɛ, ĕ is ə, last a is ɛ in the city and a around it: written -è or -a); Betawi Wikipedia
+// "Basa Betawi" (the letters é è e ' in use); ABVD (CC BY), "Betawi Malay (Tengahan dialect)": transcribed words, numerals.
+// è is ɛ, é e, plain e ə. h is read where it is written. No page at hand gives the place of the stress: none is written.
+name = Betawi
+alias = batavian jakartanese bew-id
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+decimal = koma // the Indonesian word
+
+[map]
+a > a
+e > ə
+ĕ > ə
+ê > ə
+é > e
+è > ɛ
+i > i
+o > o
+u > u
+b > b
+c > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+kh > h
+l > l
+m > m
+n > n
+n > ŋ / _k
+n > ɲ / _[cj]
+ng > ŋ
+ngg > ŋ ɡ
+ny > ɲ
+p > p
+q > k
+r > r
+s > s
+sy > s
+t > t
+v > f
+w > w
+x > k s
+y > j
+z > z
+ʼ > ʔ
+- > 0
+i > j / [aou]_(#|-)
+u > w / a_(#|-)
+
+[stress]
+none
+
+[num]
+1: atu
+2: dua
+3: tiga
+4: empat
+5: lima
+6: enem
+7: tujuh
+8: lapan
+9: sembilan
+10: sepuluh
+11: sebelas
+12: >> belas
+20: << puluh[ >>]
+100: seratus[ >>]
+200: << ratus[ >>]
+1000: serebu[ >>]
+2000: << rebu[ >>]
+1000000: sejuta[ >>]
+2000000: << juta[ >>]
+
+[symbols]
+& = ama
+
+[letters]
+a = a
+b = be
+c = t͡ʃe
+d = de
+e = e
+f = ef
+g = ɡe
+h = ha
+i = i
+j = d͡ʒe
+k = ka
+l = el
+m = em
+n = en
+o = o
+p = pe
+q = ki
+r = er
+s = es
+t = te
+u = u
+v = fe
+w = we
+x = eks
+y = je
+z = zet

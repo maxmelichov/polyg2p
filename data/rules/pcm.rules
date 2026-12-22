@@ -1,0 +1,176 @@
+// Nigerian Pidgin (Naijá), the Standard Naijá Orthography of the Naijá Langwej Akedemi; its phonological form with ẹ ọ is read too.
+// Texts in English spelling (most newspapers) are another system: they are read letter by letter and come out wrong where the letters are English.
+// Sources: Ofulue and Esizimetor, "Guide to Standard Naijá Orthography" (ifra-nigeria.org: table of letters and IPA, tone mark, ẹ ọ);
+// APiCS Online, survey chapter "Nigerian Pidgin" by Faraclas (seven vowels, consonants, ny ng, words with ɛ ɔ in [words]; tone language with a
+// stress of the phrase only, so none is written); Wikivoyage "Nigerian Pidgin phrasebook" (diphthongs, number words).
+// The spelling writes e for e and ɛ, o for o and ɔ: read e o, with ɛ ɔ in the words where Faraclas marks them.
+// High tone has a mark only where it tells two words apart (fó four, fo for): written ˥ after the vowel when the text has the mark.
+name = Nigerian Pidgin
+alias = naija nigerian-pidgin
+script = Latn
+status = unmeasured  // no public word list with transcriptions
+thousands = ,
+
+[classes]
+V = a e i o u ẹ ọ
+A = á é í ó ú ẹ́ ọ́
+G = à è ì ò ù ẹ̀ ọ̀
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[pre]
+['’ʼ] > 0
+// a digit after the vowel holds the tone mark: 1 high, 3 low
+{A} > {V}1
+{G} > {V}3
+{V}́ > {V}1
+{V}̀ > {V}3
+ɛ > ẹ
+ɔ > ọ
+
+[map]
+1 > ˥
+3 > ˩
+a > a
+e > e
+ẹ > ɛ
+i > i
+o > o
+ọ > ɔ
+u > u
+ai > a i̯
+ay > a i̯ / _~{V}
+au > a u̯
+aw > a u̯ / _~{V}
+oi > o i̯
+oy > o i̯ / _~{V}
+ei > e i̯
+ey > e i̯ / _~{V}
+// a doubled vowel is the drawn-out one of soteé
+aa > aː
+ee > eː
+oo > oː
+b > b
+bb > b
+c > k
+c > s / _[ei]
+ch > t͡ʃ
+ck > k
+d > d
+dd > d
+f > f
+ff > f
+g > ɡ
+gg > ɡ
+gb > ɡ͡b
+h > h
+j > d͡ʒ
+k > k
+kk > k
+kp > k͡p
+l > l
+ll > l
+m > m
+mm > m
+m > ŋ m / #_(kp|gb)
+n > n
+nn > n
+n > ŋ / _[kg]
+ng > ŋ / _# | _{C}
+ny > ɲ
+p > p
+pp > p
+ph > f
+q > k
+r > r
+rr > r
+s > s
+ss > s
+sh > ʃ
+t > t
+tt > t
+th > t
+v > v
+w > w
+x > k s
+y > j
+z > z
+zh > ʒ
+- > 0
+
+[stress]
+none
+
+[words]
+sef sɛf
+don dɔn
+dem dɛm
+nomba nɔmba
+fest fɛst
+we wɛ
+kom kɔm
+yo jɔ
+chop t͡ʃɔp
+kot kɔt
+wetin wɛtin
+fo fɔ
+for fɔr
+som sɔm
+bot bɔt
+seven sɛvɛn
+eni ɛni
+wod wɔd
+mos mɔs
+komot kɔmɔt
+tel tɛl
+neva nɛva
+plenti plɛnti
+sekond sɛkɔnd
+ted tɛd
+yelo jɛlo
+oda ɔda
+anoda anɔda
+sombodi sɔmbɔdi
+enibodi ɛnibɔdi
+wota wɔta
+ol ɔl
+from frɔm
+hed hɛd
+pesin pɛsin
+eg ɛɡ
+
+[num]
+// the connector between hundreds and tens is not in the source: the parts are put side by side
+0: ziro
+1: wan
+2: tu
+3: tri
+4: fó
+5: faiv
+6: siks
+7: seven
+8: eit
+9: nain
+10: ten
+11: eleven
+12: twef
+13: tatin
+14: fotin
+15: fiftin
+16: sikstin
+17: seventin
+18: eitin
+19: naintin
+20: twenti[ >>]
+30: tati[ >>]
+40: foti[ >>]
+50: fifti[ >>]
+60: siksti[ >>]
+70: seventi[ >>]
+80: eiti[ >>]
+90: nainti[ >>]
+100: << hondred[ >>]
+1000: << tausand[ >>]
+1000000: << mili[ >>]
+
+[symbols]
+& = an

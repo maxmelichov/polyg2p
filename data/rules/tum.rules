@@ -1,0 +1,150 @@
+// Tumbuka (Chitumbuka; Malawi, Zambia), the traditional spelling (ch b) and the official one (c ŵ).
+// Sources: Wikipedia "Tumbuka language" (table of consonants with letters, vowels, stress on the penult), "Tumbuka orthography";
+// Wikivoyage "Tumbuka phrasebook".
+// l and r are one sound, a retroflex tap. ŵ is β; b for ŵ in the traditional spelling (banthu) cannot be told from b. sk sy are sʲ and zg zʲ
+// (the pronunciation varies by dialect). ch is t͡ʃ as in the traditional spelling; the rare aspirate of the official one is not told apart.
+// Not in the spelling: the falling tone of the last word of a phrase. e and o are ɛ ɔ.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Tumbuka" (J. Chavula, A. Mtenje), up to 99, 1000 and
+// 2000. That list says "ten tens" for 100; handiredi, mahandiredi gha-, mamiliyoni and peresenti as in the Tumbuka Wikipedia.
+name = Tumbuka
+alias = tum-mw tum-zm chitumbuka citumbuka
+script = Latn
+status = unmeasured
+thousands = ,
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w ŵ x y z
+NL = c d g h j k l n q r s t x z
+
+[pre]
+[’ʼ‘`] > '
+ŵ > ŵ
+
+[map]
+a > a
+e > ɛ
+i > i
+o > ɔ
+u > u
+b > ɓ
+b > b / m_
+bh > b
+c > t͡ʃ
+ch > t͡ʃ
+nch > nt͡ʃʰ
+d > ɗ
+d > d / n_
+f > f
+g > ɡ
+gh > ɣ
+h > h
+j > d͡ʒ
+k > k
+kh > kʰ
+l > ɽ
+m > m
+m' > m̩
+n > n
+n > ŋ / _[kg]
+ng' > ŋ
+ny > ɲ
+p > p
+ph > pʰ
+q > k
+r > ɽ
+s > s
+sh > ʃ
+sk > sʲ / _{V} | _w
+sy > sʲ
+t > t
+th > tʰ
+v > v
+w > w
+ŵ > β
+x > ks
+y > j
+// the final y of names
+y > i / {C}_# | {C}_{C}
+z > z
+zg > zʲ / _{V} | _w
+// m from mu- before a consonant that is not labial is a syllable: mkuyu, mtima
+m > m̩ / _{NL}
+
+[stress]
+mono = no
+penult
+
+[num]
+%spellout
+1: kamoza
+2: tuŵiri
+3: tutatu
+4: tunayi
+5: tunkhonde
+6: tunkhonde na kamoza
+7: tunkhonde na tuŵiri
+8: tunkhonde na tutatu
+9: tunkhonde na tunayi
+10: khumi[ na >>]
+20: makumi <%gha<[ na >>]
+100: handiredi[ na >>]
+200: mahandiredi <%gha<[ na >>]
+1000: chikwi[ na >>]
+2000/1000: vikwi <%vi<[ na >>]
+1000000: miliyoni yimoza[ na >>]
+2000000/1000000: mamiliyoni <%gha<[ na >>]
+%gha
+1: limoza
+2: ghaŵiri
+3: ghatatu
+4: ghanayi
+5: ghankhonde
+6: ghankhonde na limoza
+7: ghankhonde na ghaŵiri
+8: ghankhonde na ghatatu
+9: ghankhonde na ghanayi
+10: =%spellout=
+%vi
+1: chimoza
+2: viŵiri
+3: vitatu
+4: vinayi
+5: vinkhonde
+6: vinkhonde na chimoza
+7: vinkhonde na viŵiri
+8: vinkhonde na vitatu
+9: vinkhonde na vinayi
+10: =%spellout=
+
+[symbols]
+% = peresenti
+& = na
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

@@ -1,0 +1,194 @@
+// South Azerbaijani in the Arabic script (spelling of Varlıq magazine and the 2001 orthography seminars). [pre] writes the word in
+// the Latin spelling of North Azerbaijani, and az reads it, with its numbers and its stress; so q is [ɡ] (southern dialects [ɢ])
+// and ç c are [t͡ʃ d͡ʒ] (Tabriz [t͡s d͡z]).
+// Letters: en.wikipedia.org/wiki/Azerbaijani_alphabet, "Arabic script" (after Heyat 2001). ۇ ۆ ؤ ئ وْ are u ü ö e o. Three things are
+// left open by the spelling and are worked out here:
+// - ə is written ه in an open syllable, not in a closed one or in the first: گله‌جک gələcək. It is put where a consonant would
+//   otherwise belong to no syllable; words such as طرف, whose consonants could stand without it, may come out wrong.
+// - ی is i or ı, by the harmony with the other vowels; at the start of a word ı only beside غ ق خ.
+// - plain و (for وْ, but also for ۇ ۆ) is o in the first syllable, ü in a word with front letters; u, ü by harmony after that.
+name = South Azerbaijani
+alias = az-arab aze-arab az-ir
+script = Arab
+status = unmeasured
+spelling_of = az
+
+[text]
+، > ,
+؛ > ;
+؟ > \?
+‏ > 0
+‎ > 0
+ـ > 0
+// Persian and Arabic digits, decimal sign ٫, thousands sign ٬
+[۰٠] > \0
+[۱١] > 1
+[۲٢] > 2
+[۳٣] > 3
+[۴٤] > 4
+[۵٥] > 5
+[۶٦] > 6
+[۷٧] > 7
+[۸٨] > 8
+[۹٩] > 9
+٫ > , / {digit}_{digit}
+٬ > . / {digit}_{digit}
+// other codes of the same letters
+ي > ی
+ى > ی
+ك > ک
+ہ > ه
+ھ > ه
+ۀ > ە
+// he before the zero-width non-joiner is the vowel
+ه‌ > ە
+‌ > 0
+
+[classes]
+V = a e ə i ı o ö u ü I W
+C = b p t c ç h x d r z j s ş ğ f v q k g l m n y
+L = a e ə i ı o ö u ü I W b p t c ç h x d r z j s ş ğ f v q k g l m n y
+AC = ب پ ت ث ج چ ح خ د ذ ر ز ژ س ش ص ض ط ظ ع غ ف ق ک گ ڭ ل م ن ه
+
+[pre]
+// I and W: a written vowel whose quality is worked out at the end
+ه‌ > ە
+‌ > 0
+// frequent words the rules cannot know
+و > və / #_#
+بو > bu / #_#
+تورک > tüRk / #_
+تۆرک > tüRk / #_
+پارک > paRk / #_
+برک > bəRk / #_(#|[لد])
+درک > dəRk / #_(#|[لد])
+ترک > təRk / #_(#|[لد])
+اییرمی > iyirmi / #_
+آذربا > azərba / #_
+د(و|ۆ|ۇ)نیا > dünya / #_
+حیات > həyat / #_
+کیلو > kilo / #_
+متر > metR / _# | _[یل]
+// vowels with their own sign
+یٛ > ı
+ؽ > ı
+وٚ > ü
+وْ > o
+وُ > u
+ۆ > ü
+ۇ > u
+ؤ > ö
+َ > ə
+ِ > i
+ُ > u
+ە > ə
+// he as a vowel
+یه > iyə / {AC}_#
+ه > ə / {AC}_# | [یو]_#
+// alef carries the first vowel
+آ > a
+أ > ə
+ائ > e
+ا > 0 / _[uüoöəeıi]
+ای > əy / #_[اa]
+ای > I / #_
+او > v / #_[اaIe]
+اوّ > əvv / #_
+او > W / #_
+ا > ə / #_
+ئ > e
+ا > a
+// the noun ending -iyyət, with and without its sign of doubling
+[عی]یت > iyyət / {AC}_
+یت > iyyət / ({AC}|a|{AC}و){AC}_#
+یّ > Iyy / {AC}_
+یّ > yy
+وّ > vv
+یی > iyy / {AC}_ə | و_ə
+// a consonant stands doubled between vowels: məhəbbət
+0 > ə / {AC}_{AC}ّ
+// ayn: a vowel of its own beside consonants, silent beside a vowel
+عی > I / {AC}_ | a_
+ع > 0 / #_[aəueıiöüoیو]
+ع > ə / #_
+ع > ə / #{AC}_a
+ع > a / a_{AC}
+ع > ə / {AC}_{AC} | ّ_# | {AC}_#
+ع > 0
+// ye and vav: consonants beside a vowel, vowels between consonants
+ی > y / #_
+یی > əyI / {AC}_
+یa > Iya / {AC}_
+یə > Iyə / {AC}_
+ی > y / [aeəiıoöuüIW]_ | _[aeəiıoöuü]
+و > v / #_ | _[aeəiıoöuüI] | [aeəiıoöuüIW]_ | _ی[əa]
+و > W
+ی > y / {V}_
+ی > I
+// consonants
+ه > h
+[ثسص] > s
+ب > b
+پ > p
+[تط] > t
+ج > c
+چ > ç
+ح > h
+خ > x
+د > d
+[ذزضظ] > z
+ر > r
+ژ > j
+ش > ş
+غ > ğ
+ف > f
+ق > q
+ک > k
+گ > g
+ڭ > n
+ل > l
+م > m
+ن > n
+{C}ّ > {C}{C}
+[ًٌٍّْٰٕٔٓ] > 0
+ء > 0
+// the unwritten ə. Capitals: consonants that need none (qrup; clusters that close a syllable, also before an ending:
+// kənd, rəngli, dostlar, artmaq). Final rk is not one of them: gərək, ürək, edərək
+r > R / #{C}_W
+0 > ə / #{C}_{C}
+n > N / {V}_[dgc](#|[ldçcs])
+r > R / {V}_[dtsqx](#|[ldçcs]) | {V}_[tqx]m
+l > L / {V}_[kdtqx](#|[ldçcs]) | {V}_[tqx]m
+s > S / {V}_t# | [üöouW]_t[ldçcs] | {C}{V}_t[ldçcs]
+ş > Ş / {V}_t(#|[ldçcs])
+f > F / {V}_t(#|[ldçcs])
+0 > ə / l_r
+0 > ə / {C}_rk#
+0 > ə / {C}_{C}#
+// the endings -lər, -dən, -də, -dir, -li, -çi after a word that ends in two consonants
+0 > ə / {V}{C}_{C}[ldç][əaI]
+0 << ə / {V}{C}{C}_{C}
+N > n
+R > r
+L > l
+S > s
+Ş > ş
+F > f
+// k between vowels is written g and said y before i: gələcəyim, iyirmi
+g > y / [əiI]_[Ii]
+// harmony
+I << i / _{C}*[əeöüi]
+W > ü / #{C}*_{L}*[kgəeöüi] | #{C}*[kg]{C}*_
+W > o / #{C}*_
+W << u / _{C}*[aıou]
+I > ı / #{C}*_{L}*[qğx] | #{C}*[qğx]_
+I > i / #{C}*_
+I >> ı / [aıou]{C}*_
+I > i
+W >> ü / [öü]{C}*_
+W > u
+
+[units]
+// words: as the Azerbaijani Wikipedia in this script writes them
+km = کیلومتر
+m = متر

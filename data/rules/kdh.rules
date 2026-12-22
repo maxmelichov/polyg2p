@@ -1,0 +1,156 @@
+// Tem (Kotokoli; Togo, Benin, Ghana), Latin alphabet.
+// Sources: Wikipedia "Tem language" (alphabet, long vowels, tone marks: acute = high, no mark = low, áa falling, aá rising; the values of
+// the consonants are those of its table Ajami - Latin - IPA) and French Wikipedia "Tem (langue)" (the same).
+// Tones are written on every vowel: ˥ high, ˩ low, ˥˩ falling, ˩˥ rising. A nasal with an accent carries a high tone.
+// Numbers are left out: the lists at hand (Chan) are in twenties and have gaps between 100 and 400.
+name = Tem
+alias = kotokoli cotocoli kdh-tg
+script = Latn
+status = unmeasured
+
+[classes]
+V = a e ɛ i ɩ o ɔ u ʊ
+C = b c d ɖ f g h j k l m n ŋ p r s t v w y z
+
+[pre]
+[ͻᴐ] > ɔ
+ε > ɛ
+ι > ɩ
+[υ] > ʊ
+ǝ > ə
+ʋ > ʊ
+đ > ɖ
+ÿ > Y
+ń > n1
+ḿ > m1
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+́ > 1
+['’ʼ‘ʻ] > ʼ
+
+[map]
+a > a˩
+a1 > a˥
+aa > aː˩
+a1a1 > aː˥
+a1a > aː˥˩
+aa1 > aː˩˥
+e > e˩
+e1 > e˥
+ee > eː˩
+e1e1 > eː˥
+e1e > eː˥˩
+ee1 > eː˩˥
+ɛ > ɛ˩
+ɛ1 > ɛ˥
+ɛɛ > ɛː˩
+ɛ1ɛ1 > ɛː˥
+ɛ1ɛ > ɛː˥˩
+ɛɛ1 > ɛː˩˥
+i > i˩
+i1 > i˥
+ii > iː˩
+i1i1 > iː˥
+i1i > iː˥˩
+ii1 > iː˩˥
+ɩ > ɪ˩
+ɩ1 > ɪ˥
+ɩɩ > ɪː˩
+ɩ1ɩ1 > ɪː˥
+ɩ1ɩ > ɪː˥˩
+ɩɩ1 > ɪː˩˥
+o > o˩
+o1 > o˥
+oo > oː˩
+o1o1 > oː˥
+o1o > oː˥˩
+oo1 > oː˩˥
+ɔ > ɔ˩
+ɔ1 > ɔ˥
+ɔɔ > ɔː˩
+ɔ1ɔ1 > ɔː˥
+ɔ1ɔ > ɔː˥˩
+ɔɔ1 > ɔː˩˥
+u > u˩
+u1 > u˥
+uu > uː˩
+u1u1 > uː˥
+u1u > uː˥˩
+uu1 > uː˩˥
+ʊ > ʊ˩
+ʊ1 > ʊ˥
+ʊʊ > ʊː˩
+ʊ1ʊ1 > ʊː˥
+ʊ1ʊ > ʊː˥˩
+ʊʊ1 > ʊː˩˥
+1 > ˥
+b > b
+c > t͡ʃ
+d > d
+ɖ > ɖ
+f > f
+g > ɡ
+gb > ɡ͡b
+h > h
+j > d͡ʒ
+k > k
+kh > x
+kp > k͡p
+l > l
+m > m
+m1 > m̩˥ / #_{C}
+n > n
+n1 > n̩˥ / #_{C}
+ny > ɲ
+ŋ > ŋ
+ŋ1 > ŋ̩˥ / #_{C}
+ŋm > ŋ͡m
+p > p
+r > r
+s > s
+sh > ʃ
+t > t
+v > v
+w > w
+y > j
+// ÿ after n: not the letter ny
+Y > j
+z > z
+ʼ > ʔ
+// letters of French names
+q > k
+x > ks
+
+[stress]
+none
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = d͡ʒe
+h = aʃ
+i = i
+j = d͡ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

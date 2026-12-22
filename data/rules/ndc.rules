@@ -1,0 +1,118 @@
+// Ndau (Cindau; Mozambique, Zimbabwe), the harmonised spelling of Mozambique.
+// Sources: A. Ngunga and O. Faquir, Padronização da Ortografia de Línguas Moçambicanas (2012), chapter 2.11 (letters, digraphs,
+// lengthened penult "which is as a rule the stressed syllable"); Wikipedia "Ndau language" (consonants, clicks q x, lateral hl).
+// b d are the implosives, bh dh the plain stops, v the approximant, vh the fricative; sv zv are the whistled sibilants, written sɸ zβ as
+// for Shona. mbh ndh ngh are murmured nasals (mundhu). c is t͡ʃ and ch t͡ʃʰ; in the older spelling of Zimbabwe ch is plain t͡ʃ.
+// Not in the spelling: tone. No number words: no source for them was found.
+name = Ndau
+alias = ndc-mz ndc-zw cindau chindau
+script = Latn
+status = unmeasured
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[pre]
+[’ʼ‘`] > '
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+b > ɓ
+b > b / m_
+bh > b
+mbh > mʱ
+bv > b͡v
+c > t͡ʃ
+ch > t͡ʃʰ
+d > ɗ
+d > d / n_
+dh > d
+ndh > nʱ
+dl > ɮ
+dz > d͡z
+dzv > d͡zβ
+f > f
+g > ɡ
+gq > ɡǃ
+gx > ɡǁ
+h > ɦ
+hl > ɬ
+j > d͡ʒ
+k > k
+kh > kʰ
+l > l
+m > m
+mh > mʱ
+n > n
+n > ŋ / _[kg]
+n' > ŋ
+ng' > ŋ
+ngh > ŋʱ
+nh > nʱ
+nq > ŋǃ
+nx > ŋǁ
+ny > ɲ
+p > p
+ph > pʰ
+pf > p͡f
+q > ǃ
+qh > ǃʰ
+r > r
+s > s
+sh > ʃ
+sv > sɸ
+t > t
+th > tʰ
+ts > t͡s
+tsh > t͡sʰ
+tsv > t͡sɸ
+v > ʋ
+vh > v
+w > w
+x > ǁ
+xh > ǁʰ
+y > j
+z > z
+zh > ʒ
+zv > zβ
+
+[stress]
+mono = no
+penult
+
+[symbols]
+& = na
+
+[letters]
+// the names of the letters are the consonant + e
+a = a
+b = ɓe
+c = t͡ʃe
+d = ɗe
+e = e
+f = fe
+g = ɡe
+h = ɦe
+i = i
+j = d͡ʒe
+k = ke
+l = le
+m = me
+n = ne
+o = o
+p = pe
+q = ǃe
+r = re
+s = se
+t = te
+u = u
+v = ʋe
+w = we
+x = ǁe
+y = je
+z = ze

@@ -1,0 +1,140 @@
+// Hakka Chinese in the Latin orthography Pha̍k-fa-sṳ (PFS), Taiwanese form, with the tones of the (Northern) Sixian dialect. The spellings
+// ts tsh ny sh kw of the older Chinese form are read too, but its tone marks have other values and are not modelled. Chinese characters are
+// not read by this file.
+// Sources: Wikipedia "Pha̍k-fa-sṳ" (letters, IPA, tone marks and their Sixian values), "Sixian dialect" (rimes, tones, tone sandhi);
+// Wiktionary for number words.
+// oa oe (koet, khoai) are the ua ue of the Sixian rimes: there is no rime with o before a or e.
+// Sandhi: inside a hyphenated word the dark level tone ˨˦ is low before ˨˦, ˥ and the high stopped tone.
+name = Hakka
+alias = hak-latn kejia hakka-chinese pfs
+script = Latn
+thousands = ,
+status = unmeasured
+decimal = tiám
+
+[classes]
+V0 = a e i o u m n
+VC = â ê î ô û m̂ n̂
+VA = á é í ó ú ḿ ń
+VG = à è ì ò ù m̀ ǹ
+VR = å e̊ i̊ o̊ ů m̊ n̊
+VL = a̍ e̍ i̍ o̍ u̍ m̍ n̍
+D = 1 2 5 7 8
+L = a e i o u ṳ b c d f g h k l m n p r s t v w y
+V = a e i o u ṳ
+T = 1 2 3 4 5 7 8
+
+[pre]
+// tone marks become numbers: 1 ˆ, 2 ´, 3 none, 4 none on a stopped syllable, 5 `, 7 ring, 8 stroke
+{VC} > {V0}1
+{VA} > {V0}2
+{VG} > {V0}5
+{VR} > {V0}7
+{VL} > {V0}8
+ṳ̂ > ṳ1
+ṳ́ > ṳ2
+ṳ̀ > ṳ5
+ṳ̊ > ṳ7
+ṳ̍ > ṳ8
+// the number goes to the end of the syllable
+0 > 1 / 1{L}+_(-|#)
+0 > 2 / 2{L}+_(-|#)
+0 > 5 / 5{L}+_(-|#)
+0 > 7 / 7{L}+_(-|#)
+0 > 8 / 8{L}+_(-|#)
+{D} > 0 / _{L}
+0 > 4 / [ptk]_(-|#)
+0 > 3 / {L}_(-|#)
+// sandhi
+1 > 5 / _-{L}+[138](-|#)
+
+[map]
+- > 0
+1 > ˨˦
+2 > ˧˩
+3 > ˥
+4 > ˨
+5 > ˩
+7 > ˧
+8 > ˥
+// initials
+p > p
+ph > pʰ
+m > m
+f > f
+v > ʋ
+t > t
+th > tʰ
+n > n
+l > l
+k > k
+kh > kʰ
+kw > ku
+khw > kʰu
+ng > ŋ
+ng > ɲ / _i
+ny > ɲ
+h > h
+ch > t͡s
+ch > t͡ɕ / _i
+chh > t͡sʰ
+chh > t͡ɕʰ / _i
+ts > t͡s
+ts > t͡ɕ / _i
+tsh > t͡sʰ
+tsh > t͡ɕʰ / _i
+s > s
+s > ɕ / _i
+sh > s
+sh > ɕ / _i
+y > j
+// finals
+p > p̚ / _{T}
+t > t̚ / _{T}
+k > k̚ / _{T}
+a > a
+e > e
+i > i
+o > o
+oa > ua
+oe > ue
+u > u
+ṳ > ɨ
+er > ə
+m > m̩ / (#|-|h)_{T}
+n > n̩ / (#|-)_{T}
+ng > ŋ̍ / (#|-)_{T}
+
+[stress]
+none
+
+[num]
+%cardinal
+0: làng;
+1: yit;
+2: ngi;
+3: sâm;
+4: si;
+5: ńg;
+6: liuk;
+7: chhit;
+8: pat;
+9: kiú;
+10: sṳ̍p[->>];
+20: <<-sṳ̍p[->>];
+100: <<-pak[ >%%rest>];
+1000: <<-chhiên[ >%%restth>];
+10000: <<-van[ >%%restth>];
+100000000: << >>;
+%%rest
+1: làng =%cardinal=;
+10: yit-=%cardinal=;
+20: =%cardinal=;
+%%restth
+1: làng =%cardinal=;
+10: làng yit-=%cardinal=;
+20: làng =%cardinal=;
+100: =%cardinal=;
+
+[symbols]
+% = phà-sén-tó

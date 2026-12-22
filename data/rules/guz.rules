@@ -1,0 +1,139 @@
+// Gusii (Ekegusii, Kenya).
+// Sources: W. H. Whiteley, A Practical Introduction to Gusii (1956), "The sounds", "Orthography" and section 8 (numerals); "Ekegusii", Minority-Minoritized
+// Languages and Cultures Project, Texas State University (2022), 3.1 to 3.2.7 (letters with IPA and examples); Wikipedia "Gusii language" (sounds, alphabet).
+// b g are the fricatives β ɣ and stops after a nasal; r is a tap; ng' is ŋ.
+// The language has seven vowels, the common spelling five: e and o stand for e or ɛ, o or ɔ, and only the word decides. They are read e o. ë ö of the
+// alphabet with extra letters are read ɛ ɔ, the two vowels that the five letters lack; no page says so in words.
+// A double vowel is long. Tone is not in the spelling and is not written.
+// Numbers: Whiteley, and D. O. Ongarora in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Gusii", whose IPA gives the vowels;
+// they are written here with ɛ ɔ. The million is the English loan.
+name = Gusii
+alias = ekegusii kisii guz-ke
+script = Latn
+status = unmeasured
+thousands = ,
+
+[pre]
+[’ʼ‘`] > '
+ng' > ŋ
+' > 0
+
+[map]
+a > a
+e > e
+[ëɛ] > ɛ
+i > i
+o > o
+[öɔ] > ɔ
+u > u
+aa > aː
+ee > eː
+ëë > ɛː
+ɛɛ > ɛː
+ii > iː
+oo > oː
+öö > ɔː
+ɔɔ > ɔː
+uu > uː
+b > β
+b > b / m_
+c > t͡ʃ
+ch > t͡ʃ
+d > d
+g > ɣ
+g > ɡ / n_
+k > k
+m > m
+mm > mː
+n > n
+n > ŋ / _[kg]
+ny > ɲ
+ŋ > ŋ
+p > p
+r > ɾ
+s > s
+t > t
+w > w
+y > j
+// foreign words
+f > f
+h > h
+j > d͡ʒ
+l > l
+q > k
+sh > ʃ
+v > v
+x > ks
+z > z
+
+[post]
+n > ɲ / _(t͡ʃ|d͡ʒ)
+mː > m̩m / #_
+
+[stress]
+none
+
+[num]
+%spellout
+0: ziro
+1: ɛyɛmɔ
+2: ibere
+3: isatɔ
+4: inyɛ
+5: isaanɔ
+6: isaanɔ nɛmɔ
+7: isaanɔ na ibere
+8: isaanɔ na isatɔ
+9: kianda
+10: ikomi[ >%na>]
+20: ɛmɛrɔngɔ <%e<[ >%na>]
+100: ɛmia ɛyɛmɔ[ >%na>]
+200: chimia <<[ >%na>]
+1000: eribu ɛyɛmɔ[ >%na>]
+2000: chiribu <<[ >%na>]
+1000000: milioni ɛyɛmɔ[ >%na>]
+2000000: milioni <<[ >%na>]
+%na
+1: nɛmɔ
+2: na =%spellout=
+%e
+2: ebere
+3: etato
+4: ɛnɛ
+5: etaanɔ
+6: etaanɔ nɔmɔ
+7: etaanɔ na ebere
+8: etaanɔ na etatɔ
+9: kianda
+
+[symbols]
+& = na
++ = na
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

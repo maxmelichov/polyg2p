@@ -1,0 +1,122 @@
+// Awajún (Aguaruna, Peru), the official alphabet, with the marks of the CAAAP / SIL spelling when
+// they are written (line under a nasal vowel, h or - for ʔ, acute for the accent).
+// Source: Wikipedia "Awajún language", section Orthography (letter table with its notes) and Phonology.
+// e is ɨ; g is ɰ between vowels, else ŋ; j is h; b d are plain (prenasalised in part). At the end of a syllable and after a consonant ch is ʃ and ts is s.
+// Before j: p ɸ, t ɾ, k x. w before i is β. n takes the place of the next stop. ñ is a nasal j.
+// Doubled vowels are long. Nasal vowels are not written in the official alphabet and stay oral here.
+// The pitch accent is not predictable from the spelling: a mark is set only where an accent is written.
+// Letter names: Spanish.
+// No [num]: the sources have the traditional count to 20 (hands and feet, several variants) and new words from 4 to 10; no
+// system for larger numbers.
+name = Awajún
+alias = aguaruna awajun agr-pe
+status = unmeasured
+script = Latn
+thousands = ,
+apostrophe = ʼ
+
+[classes]
+V = a e i o u á é í ó ú
+P = p t k t͡s t͡ʃ b d ɡ s ʃ h m n ŋ ɾ l w j β ɰ f r ʔ
+
+[pre]
+̠ > ̱
+qu > k / _[ei]
+
+[map]
+a > a
+á > ˈa
+a̱ > ã
+á̱ > ˈã
+aa > aː
+áa > ˈaː
+aá > aˈa
+b > b
+c > k
+c > s / _[ei]
+ch > t͡ʃ
+ch > ʃ / _# | _[ptkmnjbdgwy] | [ptkmnjbdgsr]_
+d > d
+e > ɨ
+é > ˈɨ
+e̱ > ɨ̃
+é̱ > ˈɨ̃
+ee > ɨː
+ée > ˈɨː
+f > f
+g > ŋ
+g > ɰ / {V}_{V}
+h > ʔ
+i > i
+í > ˈi
+i̱ > ĩ
+í̱ > ˈĩ
+ii > iː
+íi > ˈiː
+j > h
+k > k
+k > x / _j
+l > l
+m > m
+n > n
+n > ŋ / _[kg]
+n > ɲ / _ch
+ng > ŋ
+ñ > j̃
+o > o
+ó > ˈo
+p > p
+p > ɸ / _j
+r > ɾ
+rr > r
+s > s
+sh > ʃ
+t > t
+t > ɾ / _j
+ts > t͡s
+ts > s / _# | _[ptkmnjbdgwy] | [ptkmnjbdgsr]_
+u > u
+ú > ˈu
+u̱ > ũ
+ú̱ > ˈũ
+uu > uː
+úu > ˈuː
+v > b
+w > w
+w > β / _[ií]
+x > ks
+y > j
+z > s
+ʼ > ʔ
+- > ʔ
+
+[stress]
+none
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = e
+f = ˈefe
+g = xe
+h = ˈat͡ʃe
+i = i
+j = xˈota
+k = ka
+l = ˈele
+m = ˈeme
+n = ˈene
+o = o
+p = pe
+q = ku
+r = ˈere
+s = ˈese
+t = te
+u = u
+v = be
+w = dˈoble u
+x = ˈekis
+y = je
+z = sˈeta

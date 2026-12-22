@@ -1,0 +1,150 @@
+// Eastern Maninkakan (Maninka of Guinea, Kankan), the national alphabet of Guinea of 1989; the older letters è ö ty dy ny are read too.
+// Sources: French Wikipedia "Alphabet national guinéen" (letters, long and nasal vowels); Wikipedia "Guinean languages alphabet" (old letters with
+// IPA) and "Eastern Maninka language" (sounds of the Wudala dialect); layout after bm.rules.
+// A vowel + n before a consonant or at the end of a word is a nasal vowel. c = [t͡ʃ], j = [d͡ʒ] as in the table of the old letters; the sound page gives
+// [c ɟ] and calls its values uncertain. d is said to be a flap between vowels; writers use r for it, so d stays [d]. gb and g vary by region.
+// The tones are not in the spelling and not guessed.
+// Number words: those of the N'Ko written standard (nqo.rules), which is based on this language, in Latin letters; kelen, fila, naani, waa are also in the
+// Universal Declaration. A million is read as a thousand thousands; no word for zero was found. Letter names are the French ones, as in bm.rules.
+name = Eastern Maninkakan
+alias = maninka maninkakan malinke
+script = Latn
+status = unmeasured
+
+[classes]
+C = b c d f g h j k l m n ɲ ŋ p q r s t v w x y z
+
+[pre]
+ε > ɛ
+è > ɛ
+[öò] > ɔ
+[áà] > a
+[éê] > e
+[íì] > i
+ó > o
+[úù] > u
+ny > ɲ / _[aeɛioɔu]
+ty > c / _[aeɛioɔu]
+dy > j / _[aeɛioɔu]
+
+[map]
+a > a
+e > e
+ɛ > ɛ
+i > i
+o > o
+ɔ > ɔ
+u > u
+aa > aː
+ee > eː
+ɛɛ > ɛː
+ii > iː
+oo > oː
+ɔɔ > ɔː
+uu > uː
+an > ã / _# | _{C}
+aan > ãː / _# | _{C}
+en > ẽ / _# | _{C}
+een > ẽː / _# | _{C}
+ɛn > ɛ̃ / _# | _{C}
+ɛɛn > ɛ̃ː / _# | _{C}
+in > ĩ / _# | _{C}
+iin > ĩː / _# | _{C}
+on > õ / _# | _{C}
+oon > õː / _# | _{C}
+ɔn > ɔ̃ / _# | _{C}
+ɔɔn > ɔ̃ː / _# | _{C}
+un > ũ / _# | _{C}
+uun > ũː / _# | _{C}
+b > b
+c > t͡ʃ
+d > d
+f > f
+g > ɡ
+gb > ɡ͡b
+h > h
+j > d͡ʒ
+k > k
+kp > k͡p
+l > l
+m > m
+n > n
+n > ŋ / #_[kg]
+n > ɲ / #_[cj]
+ɲ > ɲ
+ŋ > ŋ
+p > p
+q > k
+r > r
+s > s
+t > t
+v > v
+w > w
+x > x
+y > j
+z > z
+- > 0
+' > 0
+
+[post]
+// a nasal at the start of the word before a consonant, or alone (I, me), is a syllable of its own
+m > m̩ / #_[bpfv]
+n > n̩ / #_[tds] | #_#
+ŋ > ŋ̩ / #_[kɡ]
+ɲ > ɲ̩ / #_(t͡ʃ|d͡ʒ)
+
+[stress]
+none
+
+[words]
+// the pronoun of the first person, also as a capital at the start of a sentence
+n n̩
+
+[num]
+1: kelen
+2: fila
+3: saba
+4: naani
+5: loolu
+6: wɔɔrɔ
+7: wɔrɔnwila
+8: seyin
+9: kɔnɔndɔ
+10: tan[ ni >>]
+20: muwan[ ni >>]
+30: bi <<[ ni >>]
+100: kɛmɛ[ ni >>]
+200: kɛmɛ <<[ ni >>]
+1000: waa <<[ ni >>]
+
+[symbols]
+& = ni
++ = ni
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = d͡ʒe
+h = aʃ
+i = i
+j = d͡ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

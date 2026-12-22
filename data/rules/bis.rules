@@ -1,0 +1,106 @@
+// Bislama (Vanuatu), the spelling of Crowley's dictionary (since 1995); é, m̃, p̃ of older texts are read too.
+// Sources: APiCS Online, survey chapter "Bislama" by Meyerhoff (sounds; ae oe ei ao are ai oi ei au, ia ea oa ua are two syllables, j is tʃ);
+// Wikipedia "Bislama" (alphabet, older spelling, verb suffixes); Wikivoyage "Bislama phrasebook" (stress on the last but one syllable,
+// numbers from 30); Ministry for Pacific Peoples (New Zealand), Vanuatu Bislama language guide 2026 (numbers 0 to 20).
+name = Bislama
+alias = bi bichelamar bislama
+script = Latn
+status = unmeasured  // no public word list with transcriptions
+thousands = ,
+decimal = poen  // the English word in this spelling, no source found
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[pre]
+[’ʼ'] > 0
+é > e
+m[̃̄] > mw
+p[̃̄] > pw
+
+[map]
+a > a
+ae > a i̯
+ao > a u̯
+e > e
+ei > e i̯
+i > i
+i > j / {C}_u
+o > o
+oe > o i̯
+u > u
+// "show": so + -em
+oem > o e m / #s_#
+b > b
+c > k
+c > s / _[ei]
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+j > t͡ʃ
+k > k
+l > l
+m > m
+mw > mʷ
+n > n
+ng > ŋ
+ngg > ŋ ɡ
+nk > ŋ k
+p > p
+pw > pʷ
+q > k
+r > ɾ
+s > s
+sh > s
+t > t
+v > v
+w > w
+x > k s
+y > j
+z > s
+- > 0
+
+[stress]
+penult
+
+[clitics]
+i blong long we se mo ol
+
+[num]
+0: siro
+1: wan
+2: tu
+3: tri
+4: fo
+5: faev
+6: siks
+7: seven
+8: eit
+9: naen
+10: ten
+11: leven
+12: twelv
+13: tetin
+14: fotin
+15: fiftin
+16: sikstin
+17: seventin
+18: eitin
+19: naentin
+20: twenti[ >>]
+30: teti[ >>]
+40: foti[ >>]
+50: fifti[ >>]
+60: siksti[ >>]
+70: seventi[ >>]
+80: eiti[ >>]
+90: naenti[ >>]
+100: << handred[ >>]
+1000: << taosen[ >>]
+1000000: << milion[ >>]
+
+[symbols]
+& = mo

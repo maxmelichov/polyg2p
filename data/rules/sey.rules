@@ -1,0 +1,131 @@
+// Secoya (Ecuador, Peru), the spelling of the Aguarico (Ecuador): both the older letters c qu hu cu and the newer k w ku.
+// Sources: Wikipedia "Secoya language" (sounds, allophones, stress, after Johnson 1990); R. Vallejos, "Fonología y propuesta de alfabeto para la lengua
+// secoya" (Ministry of Education of Peru): the table of phonemes and letters of Johnson and Levinsohn for the Aguarico, and her own for the Putumayo.
+// ë = ɨ, j = h, ts = z (slightly laryngealised; in Peru s and ts are both t͡s), y = ʝ, ñ n = its and d's nasal variants, r = the flap of d. p t k ku are
+// aspirated. Nasal vowels are underlined (a̱), in Peru written with a tilde, in other texts with a hook. n and ñ occur only before nasal vowels, so the
+// vowel after them is nasal without a mark (Vallejos); a nasal vowel nasalises the next ones over w y h ʔ.
+// Stress: the second syllable (Johnson, for words of two and three); longer words alternate from the root and are only approximated.
+// Numbers: R. Vallejos in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy): 1 to 20, where counting ends (there are several
+// expressions for 6 to 9); numbers above 20 are left out.
+name = Secoya
+alias = paicoca siekopai airo-pai
+script = Latn
+status = unmeasured
+
+[classes]
+V = a e i o u ë
+VO = a ɛ i ɔ u ɨ
+VN = ã ɛ̃ ĩ ɔ̃ ũ ɨ̃
+
+[pre]
+[’‘ʼʻ´`ꞌ] > '
+{V}̨ > {V}̱
+ą > a̱
+ę > e̱
+į > i̱
+ǫ > o̱
+ų > u̱
+ã > a̱
+ẽ > e̱
+ĩ > i̱
+õ > o̱
+ũ > u̱
+á > a
+é > e
+í > i
+ó > o
+ú > u
+à > a
+
+[map]
+a > a
+e > ɛ
+i > i
+o > ɔ
+u > u
+ë > ɨ
+a̱ > ã
+e̱ > ɛ̃
+i̱ > ĩ
+o̱ > ɔ̃
+u̱ > ũ
+ë̱ > ɨ̃
+ë̃ > ɨ̃
+p > pʰ
+t > tʰ
+k > kʰ
+c > kʰ
+qu > kʰ
+ku > kʷʰ / _[aeië]
+cu > kʷʰ / _[aeië]
+m > m
+n > n
+ñ > ɲ
+d > d
+r > ɾ
+s > s
+ts > z
+z > z
+j > h
+h > h
+hu > w / _[aeië]
+w > w
+y > ʝ
+' > ʔ
+// letters of Spanish names
+b > b
+f > f
+g > ɡ
+l > l
+v > b
+x > ks
+
+[post]
+{VO} > {VN} / [nɲ]_
+{VO} >> {VN} / {VN}[wʝhʔ]?_
+ʝ > ɲ / _{VN}
+
+[stress]
+2
+
+[num]
+1: te'e
+2: kaya
+3: toaso
+4: kajese'e
+5: te'ejëtë
+6: ëjatupë
+7: ëjatupë señamakayo
+8: jopoayo
+9: jopoayo kënomakeyo
+10: siajëña[ >>]
+20: siajëña siajëña
+21: ;
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = e
+f = efe
+g = xe
+h = at͡ʃe
+i = i
+j = xota
+k = ka
+l = ele
+m = eme
+n = ene
+o = o
+p = pe
+q = ku
+r = ere
+s = ese
+t = te
+u = u
+v = ube
+w = doble be
+x = ekis
+y = je
+z = seta

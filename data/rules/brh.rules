@@ -1,0 +1,173 @@
+// Brahui (Bráhuí, Brahvi) in the Latin alphabet Brolikva of the University of Balochistan (the newspaper Talár).
+// Sources: Wikipedia "Brahvi language" (letter table with values, sounds, stress); E. Chan, "Numeral Systems of the World's Languages"
+// (Numeralbank copy; M. S. Andronov: numbers to 2000, 1 to 3 Brahui, the others Iranian), put into Brolikva here.
+// a i u are ə ɪ ʊ, á í ú e o are long. v and w are one sound, ʋ. ń is ɳ as in the letter table; Arabic ں, which it stands for, is also
+// the sign of a nasal vowel. Stress on the first long vowel or diphthong, else on the first syllable.
+// Texts in the Arabic script leave the short vowels out and are not read by this file.
+name = Brahui
+alias = brahui brahvi brh-latn
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+thousands = ,
+
+[classes]
+// a is found in diphthongs only
+L = aː iː uː eː oː a
+
+[map]
+a > ə
+á > aː
+[âāà] > aː
+i > ɪ
+í > iː
+[îī] > iː
+u > ʊ
+ú > uː
+[ûū] > uː
+e > eː
+[éēê] > eː
+o > oː
+[óōô] > oː
+ai > a ɪ̯
+au > a ʊ̯
+b > b
+c > t͡ʃ
+ç > t͡ʃ
+d > d
+đ > ɖ
+f > f
+g > ɡ
+ģ > ɣ
+ğ > ɣ
+h > h
+j > d͡ʒ
+k > k
+l > l
+ļ > ɬ
+m > m
+n > n
+n > ŋ / _[kg]
+ń > ɳ
+p > p
+q > k
+r > ɾ
+ŕ > ɽ
+s > s
+ş > ʃ
+š > ʃ
+t > t
+ŧ > ʈ
+v > ʋ
+w > ʋ
+x > x
+y > j
+z > z
+ź > ʒ
+ž > ʒ
+ʼ > ʔ
+- > 0
+
+[post]
+pp > pː
+bb > bː
+tt > tː
+dd > dː
+ʈʈ > ʈː
+ɖɖ > ɖː
+kk > kː
+ɡɡ > ɡː
+mm > mː
+nn > nː
+ɳɳ > ɳː
+ss > sː
+zz > zː
+ʃʃ > ʃː
+xx > xː
+ff > fː
+ll > lː
+ɾɾ > ɾː
+jj > jː
+ʋʋ > ʋː
+t͡ʃt͡ʃ > t͡ʃː
+d͡ʒd͡ʒ > d͡ʒː
+
+[stress]
+first {L}
+initial
+
+[clitics]
+o u
+
+[num]
+// zero is the Persian and Balochi word. The joining word u is given for 21 to 29; it is used here for all tens and larger numbers
+%main
+0: sifar
+1: asiŧ
+2: iraŧ
+3: musiŧ
+4: =%c=
+%c
+0: =%main=
+1: yak
+2: do
+3: say
+4: cár
+5: panc
+6: şaş
+7: haft
+8: haşt
+9: noh
+10: dah
+11: yázda
+12: dvázda
+13: sezda
+14: cárda
+15: pánzda
+16: şánzda
+17: havda
+18: haźda
+19: nozda
+20: bíst[ u >>]
+30: sí[ u >>]
+40: cil[ u >>]
+50: panjá[ u >>]
+60: şast[ u >>]
+70: haftád[ u >>]
+80: haştád[ u >>]
+90: navad[ u >>]
+100: sad[ u >>]
+200: << sad[ u >>]
+1000: hazár[ u >>]
+2000: << hazár[ u >>]
+
+[symbols]
+& = o
+
+[letters]
+a = eɪ
+b = biː
+c = siː
+d = diː
+e = iː
+f = ɛf
+g = d͡ʒiː
+h = eɪt͡ʃ
+i = aɪ
+j = d͡ʒeɪ
+k = keɪ
+l = ɛl
+m = ɛm
+n = ɛn
+o = oʊ
+p = piː
+q = kjuː
+r = ɑɹ
+s = ɛs
+t = tiː
+u = juː
+v = viː
+w = dˈʌbəljuː
+x = ɛks
+y = waɪ
+z = ziː

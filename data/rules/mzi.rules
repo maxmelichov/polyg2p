@@ -1,0 +1,376 @@
+// Ixcatlán Mazatec (San Pedro Ixcatlán, Oaxaca) in the letters of the Mazatec writing standard: x = [ʃ], ch = [t͡ʃ], ts = [t͡s], b = [β], f = [ɸ],
+// r = the tap, j = [h]; a consonant + j is aspirated (tj kj tsj chj), j before a nasal or a stop is breath before it, ' after a consonant is a
+// glottalized one (written Cʔ here), n before nd ng nds ndy nch is a nasal onset, ndy nch = [nd͡ʒ]; an en in on un are nasal vowels.
+// i and u before a vowel are [j] and [w] (kui, tsiee). Tones: á ˥, a̱ or à ˩, no mark: no tone letter. ń ṉ before a consonant are syllabic.
+// Sources: INALI, "Norma de escritura de la lengua mazateca" (2022: letters of the Ixcatlán variety, sounds, tones); Wikipedia "Ixcatlán
+// Mazatec" (sounds after Wagner Oviedo 2018); B. Fernandez (SIL), number words (Numeralbank copy of E. Chan, "Numeral Systems of the World's
+// Languages").
+// The four vowels of the phonology are i e a o; the letter u is kept as [u]. n between a vowel and a plain k or t is read as the nasal vowel.
+name = Ixcatlán Mazatec
+alias = mazateco-ixcatlan mzi-mx
+script = Latn
+status = unmeasured
+thousands = ,
+apostrophe = ʼ always
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n ñ p q r s t v w x y z
+
+[pre]
+[ꞌʔ'] > ʼ
+á > a4
+é > e4
+í > i4
+ó > o4
+ú > u4
+à > a1
+è > e1
+ì > i1
+ò > o1
+ù > u1
+́ > 4
+̀ > 1
+[̱̲̠̳͇] > 1
+ń > Q4 / _[dtckgmnñsjb]
+ṉ > Q1 / _[dtckgmnñsjb]
+ń > n4
+ṉ > n1
+// the n of a nasal vowel, written before its tone sign
+n > N / {V}_# | {V}[14]_# | {V}_- | {V}[14]_-
+n > N / {V}_[bflmñrsxy] | {V}[14]_[bflmñrsxy]
+n > N / {V}_[kt]{V} | {V}[14]_[kt]{V}
+4N > N4
+1N > N1
+
+[map]
+a > a
+a1 > a˩
+a4 > a˥
+aN > ã
+aN1 > ã˩
+aN4 > ã˥
+aa > aː
+aa1 > aː˩
+aa4 > aː˥
+a1a > aː˩
+a1a1 > aː˩
+a1a4 > aː˩˥
+a4a > aː˥
+a4a1 > aː˥˩
+a4a4 > aː˥
+aaN > ãː
+aaN1 > ãː˩
+aaN4 > ãː˥
+a1aN > ãː˩
+a1aN1 > ãː˩
+a1aN4 > ãː˩˥
+a4aN > ãː˥
+a4aN1 > ãː˥˩
+a4aN4 > ãː˥
+aNa > ãː
+aNa1 > ãː˩
+aNa4 > ãː˥
+aN1a > ãː˩
+aN1a1 > ãː˩
+aN1a4 > ãː˩˥
+aN4a > ãː˥
+aN4a1 > ãː˥˩
+aN4a4 > ãː˥
+aNaN > ãː
+aNaN1 > ãː˩
+aNaN4 > ãː˥
+aN1aN > ãː˩
+aN1aN1 > ãː˩
+aN1aN4 > ãː˩˥
+aN4aN > ãː˥
+aN4aN1 > ãː˥˩
+aN4aN4 > ãː˥
+e > e
+e1 > e˩
+e4 > e˥
+eN > ẽ
+eN1 > ẽ˩
+eN4 > ẽ˥
+ee > eː
+ee1 > eː˩
+ee4 > eː˥
+e1e > eː˩
+e1e1 > eː˩
+e1e4 > eː˩˥
+e4e > eː˥
+e4e1 > eː˥˩
+e4e4 > eː˥
+eeN > ẽː
+eeN1 > ẽː˩
+eeN4 > ẽː˥
+e1eN > ẽː˩
+e1eN1 > ẽː˩
+e1eN4 > ẽː˩˥
+e4eN > ẽː˥
+e4eN1 > ẽː˥˩
+e4eN4 > ẽː˥
+eNe > ẽː
+eNe1 > ẽː˩
+eNe4 > ẽː˥
+eN1e > ẽː˩
+eN1e1 > ẽː˩
+eN1e4 > ẽː˩˥
+eN4e > ẽː˥
+eN4e1 > ẽː˥˩
+eN4e4 > ẽː˥
+eNeN > ẽː
+eNeN1 > ẽː˩
+eNeN4 > ẽː˥
+eN1eN > ẽː˩
+eN1eN1 > ẽː˩
+eN1eN4 > ẽː˩˥
+eN4eN > ẽː˥
+eN4eN1 > ẽː˥˩
+eN4eN4 > ẽː˥
+i > i
+i1 > i˩
+i4 > i˥
+iN > ĩ
+iN1 > ĩ˩
+iN4 > ĩ˥
+ii > iː
+ii1 > iː˩
+ii4 > iː˥
+i1i > iː˩
+i1i1 > iː˩
+i1i4 > iː˩˥
+i4i > iː˥
+i4i1 > iː˥˩
+i4i4 > iː˥
+iiN > ĩː
+iiN1 > ĩː˩
+iiN4 > ĩː˥
+i1iN > ĩː˩
+i1iN1 > ĩː˩
+i1iN4 > ĩː˩˥
+i4iN > ĩː˥
+i4iN1 > ĩː˥˩
+i4iN4 > ĩː˥
+iNi > ĩː
+iNi1 > ĩː˩
+iNi4 > ĩː˥
+iN1i > ĩː˩
+iN1i1 > ĩː˩
+iN1i4 > ĩː˩˥
+iN4i > ĩː˥
+iN4i1 > ĩː˥˩
+iN4i4 > ĩː˥
+iNiN > ĩː
+iNiN1 > ĩː˩
+iNiN4 > ĩː˥
+iN1iN > ĩː˩
+iN1iN1 > ĩː˩
+iN1iN4 > ĩː˩˥
+iN4iN > ĩː˥
+iN4iN1 > ĩː˥˩
+iN4iN4 > ĩː˥
+o > o
+o1 > o˩
+o4 > o˥
+oN > õ
+oN1 > õ˩
+oN4 > õ˥
+oo > oː
+oo1 > oː˩
+oo4 > oː˥
+o1o > oː˩
+o1o1 > oː˩
+o1o4 > oː˩˥
+o4o > oː˥
+o4o1 > oː˥˩
+o4o4 > oː˥
+ooN > õː
+ooN1 > õː˩
+ooN4 > õː˥
+o1oN > õː˩
+o1oN1 > õː˩
+o1oN4 > õː˩˥
+o4oN > õː˥
+o4oN1 > õː˥˩
+o4oN4 > õː˥
+oNo > õː
+oNo1 > õː˩
+oNo4 > õː˥
+oN1o > õː˩
+oN1o1 > õː˩
+oN1o4 > õː˩˥
+oN4o > õː˥
+oN4o1 > õː˥˩
+oN4o4 > õː˥
+oNoN > õː
+oNoN1 > õː˩
+oNoN4 > õː˥
+oN1oN > õː˩
+oN1oN1 > õː˩
+oN1oN4 > õː˩˥
+oN4oN > õː˥
+oN4oN1 > õː˥˩
+oN4oN4 > õː˥
+u > u
+u1 > u˩
+u4 > u˥
+uN > ũ
+uN1 > ũ˩
+uN4 > ũ˥
+uu > uː
+uu1 > uː˩
+uu4 > uː˥
+u1u > uː˩
+u1u1 > uː˩
+u1u4 > uː˩˥
+u4u > uː˥
+u4u1 > uː˥˩
+u4u4 > uː˥
+uuN > ũː
+uuN1 > ũː˩
+uuN4 > ũː˥
+u1uN > ũː˩
+u1uN1 > ũː˩
+u1uN4 > ũː˩˥
+u4uN > ũː˥
+u4uN1 > ũː˥˩
+u4uN4 > ũː˥
+uNu > ũː
+uNu1 > ũː˩
+uNu4 > ũː˥
+uN1u > ũː˩
+uN1u1 > ũː˩
+uN1u4 > ũː˩˥
+uN4u > ũː˥
+uN4u1 > ũː˥˩
+uN4u4 > ũː˥
+uNuN > ũː
+uNuN1 > ũː˩
+uNuN4 > ũː˥
+uN1uN > ũː˩
+uN1uN1 > ũː˩
+uN1uN4 > ũː˩˥
+uN4uN > ũː˥
+uN4uN1 > ũː˥˩
+uN4uN4 > ũː˥
+i > j / {C}_{V} | ʼ_{V}
+u > w / {C}_{V} | ʼ_{V}
+b > β
+mb > mb
+c > k
+c > s / _[ei]
+ch > t͡ʃ
+chj > t͡ʃʰ
+chʼ > t͡ʃʔ
+d > d
+ds > d͡z
+dy > dʲ
+f > ɸ
+g > ɡ
+h > h
+j > h
+k > k
+kj > kʰ
+kʼ > kʔ
+ky > kʲ
+l > l
+m > m
+n > n
+nch > nd͡ʒ
+nchj > nt͡ʃʰ
+nchʼ > nt͡ʃʔ
+nd > nd
+nds > nd͡z
+ndy > nd͡ʒ
+ng > ŋɡ
+nk > ŋk
+nkj > ŋkʰ
+nkʼ > ŋkʔ
+nt > nt
+ntj > ntʰ
+ntʼ > ntʔ
+nts > nt͡s
+ntsj > nt͡sʰ
+ntsʼ > nt͡sʔ
+ñ > ɲ
+p > p
+pj > pʰ
+q > k
+qu > k / _[ei]
+r > ɾ
+rr > r
+s > s
+t > t
+tj > tʰ
+tʼ > tʔ
+ts > t͡s
+tsj > t͡sʰ
+tsʼ > t͡sʔ
+v > β
+w > w
+x > ʃ
+y > j
+z > s
+Q4 > n̩˥
+Q1 > n̩˩
+ʼ > ʔ
+4 > ˥
+1 > ˩
+- > 0
+
+[stress]
+none
+
+[num]
+%card
+1: ngo
+2: jó
+3: ján
+4: nijún
+5: ún
+6: jún
+7: yito
+8: jin
+9: nijan
+10: tie[ >>]
+15/15: tjiʼún[ >>]
+20/20: kan[ >>]
+40/40: yichán[ ko̱jo >>]
+50/50: ichítié[ ko̱jo >>]
+100: úchán[ ko̱jo >>]
+200: << úchán[ ko̱jo >>]
+1000: << mi̱[ ko̱jo >>]
+1000000: << millón[ ko̱jo >>]
+
+[symbols]
+& = ko̱jo
+
+[letters]
+// the Spanish names of the letters
+a = a
+b = be
+c = se
+d = de
+e = e
+f = efe
+g = xe
+h = at͡ʃe
+i = i
+j = xota
+k = ka
+l = ele
+m = eme
+n = ene
+o = o
+p = pe
+q = ku
+r = ere
+s = ese
+t = te
+u = u
+v = ube
+w = doβle u
+x = ekis
+y = je
+z = seta

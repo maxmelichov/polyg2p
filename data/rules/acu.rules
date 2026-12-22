@@ -1,0 +1,119 @@
+// Achuar-Shiwiar (Ecuador, Peru), the alphabet of the SIL texts: a aa ch e ee i ii j k m n p r s sh t ts u uu w y.
+// Sources: Wikipedia "Achuar–Shiwiar language" (sounds and allophones after Kohlberger 2020), Wikipedia (es) "Idioma achuar" (alphabet);
+// native-languages.org, "Achuar Pronunciation and Spelling Guide" (letter values: e is ɨ, j is h).
+// Stops and affricates are voiced between a nasal and a vowel or r, n before k and ng are ŋ, j after i is ç, w before i is ʋ. Doubled vowels are long.
+// Written as phonemes: the shades of a (ɐ ɛ ʌ) next to i and w. A line under a vowel is a nasal vowel; most texts do not write it.
+// The accent is not predictable from the spelling: a mark is set only where an accent is written.
+// Letter names: Spanish.
+// No [num]: R. H. Gleason (Chan's "Numeral Systems of the World's Languages") has a traditional count to ten and says that
+// Spanish numbers are used.
+name = Achuar-Shiwiar
+alias = achuar shiwiar acu-ec acu-pe
+status = unmeasured
+script = Latn
+
+[classes]
+V = a e i o u á é í ó ú
+S = a ɨ i u o ã ɨ̃ ĩ ũ aː ɨː iː uː ˈa ˈɨ ˈi ˈu ˈo ɾ
+
+[pre]
+̠ > ̱
+qu > k / _[ei]
+
+[map]
+a > a
+á > ˈa
+a̱ > ã
+á̱ > ˈã
+aa > aː
+áa > ˈaː
+à > a
+b > b
+c > k
+c > s / _[ei]
+ch > t͡ʃ
+d > d
+e > ɨ
+é > ˈɨ
+e̱ > ɨ̃
+é̱ > ˈɨ̃
+ee > ɨː
+ée > ˈɨː
+f > f
+g > ɡ
+h > h
+i > i
+í > ˈi
+i̱ > ĩ
+í̱ > ˈĩ
+ii > iː
+íi > ˈiː
+j > h
+j > ç / [ií]_
+k > k
+l > l
+m > m
+n > n
+n > ŋ / _k
+ng > ŋ
+ñ > ɲ
+o > o
+ó > ˈo
+p > p
+r > ɾ
+rr > r
+s > s
+sh > ʃ
+t > t
+ts > t͡s
+u > u
+ú > ˈu
+u̱ > ũ
+ú̱ > ˈũ
+uu > uː
+úu > ˈuː
+v > b
+w > w
+w > ʋ / _[ií]
+x > ks
+y > j
+z > s
+' > 0
+
+[post]
+p > b / m_{S}
+t > d / n_{S}
+k > ɡ / ŋ_{S}
+t͡s > d͡z / n_{S}
+t͡ʃ > d͡ʒ / n_{S}
+
+[stress]
+none
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = e
+f = ˈefe
+g = xe
+h = ˈat͡ʃe
+i = i
+j = xˈota
+k = ka
+l = ˈele
+m = ˈeme
+n = ˈene
+o = o
+p = pe
+q = ku
+r = ˈere
+s = ˈese
+t = te
+u = u
+v = be
+w = dˈoble u
+x = ˈekis
+y = je
+z = sˈeta

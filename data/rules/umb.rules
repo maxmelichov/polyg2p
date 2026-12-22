@@ -1,0 +1,178 @@
+// Umbundu (Angola): the alphabet of the Angolan Institute of National Languages (1987) and the older spelling with u i for w y.
+// Sources: the institute's "Quadro geral dos alfabetos em línguas nacionais" (letter, phonetic value, nasal vowels, ŋ); Wikipedia "Umbundu"
+// (phonology, c = t͡ʃ, nj = nd͡ʒ; acute = high tone, grave = low tone).
+// ñ is ŋ. Written acute and grave are read (˥ ˩), nothing is guessed; the circumflex (vatêla) is left out. The tilde is nasal; the nasal
+// variants of h l v w y are not written.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Umbundu" (R. Halme);
+// akwĩ as plural of ekwĩ and l'e- as in the preamble of the Universal Declaration; 300 to 500 with the prefix vi- of 200.
+// No source at hand gives the million: 1,000,000 is read as a thousand thousands.
+name = Umbundu
+alias = umb-ao
+script = Latn
+status = unmeasured
+thousands = .
+
+[classes]
+V = a e i o u ã ẽ ĩ õ ũ
+C = b c d f g h j k l m n ñ p q r s t v w x y z
+
+[pre]
+[’ʼ‘`] > '
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+́ > 1
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+̀ > 3
+ǎ > a4
+ě > e4
+ǐ > i4
+ǒ > o4
+ǔ > u4
+̌ > 4
+â > a
+ê > e
+î > i
+ô > o
+û > u
+̂ > 0
+̃ > 0
+// spelling with u and i for w and y before a vowel: ua, kia, kuenda
+u > w / _[aeoãẽõ] | _i~[aeou]
+i > y / _[aeouãẽõũ]
+' > 0
+
+[map]
+1 > ˥
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+a > a
+e > e
+i > i
+o > o
+u > u
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+ã > ã
+ẽ > ẽ
+ĩ > ĩ
+õ > õ
+ũ > ũ
+b > b
+c > t͡ʃ
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+j > ʒ
+k > k
+l > l
+m > m
+n > n
+ng > ŋɡ
+ny > ɲ
+p > p
+q > k
+r > ɾ
+s > s
+sh > ʃ
+t > t
+v > v
+w > w
+x > ʃ
+y > j
+z > z
+nj > nd͡ʒ
+ñ > ŋ
+ñg > ŋɡ
+ç > s
+ŋ > ŋ
+m > ɱ / _[fv]
+n > ŋ / _[kq]
+
+[stress]
+none
+
+[num]
+%spellout
+1: mosi
+2: vali
+3: tatu
+4: kwalã
+5: talõ
+6: epandu
+7: epanduvali
+8: ecelãlã
+9: eceya
+10: ekwĩ[ >%la>]
+20: akwĩ <%a<[ >%la>]
+100: ocita[ >%la>]
+200: ovita <%vi<[ >%la>]
+1000: ohũlũkayi[ >%la>]
+2000: ohũlũkayi <%vi<[ >%la>]
+%la
+1: la =%spellout=
+6: lepandu
+7: lepanduvali
+8: lecelãlã
+9: leceya
+10: lekwĩ[ >%la>]
+20: lakwĩ <%a<[ >%la>]
+100: locita[ >%la>]
+200: lovita <%vi<[ >%la>]
+%a
+1: mosi
+2: avali
+3: atatu
+4: akwalã
+5: atalõ
+6: =%spellout=
+%vi
+1: mosi
+2: vivali
+3: vitatu
+4: vikwalã
+5: vitalõ
+6: =%spellout=
+
+[symbols]
+& = la
+
+[letters]
+a = a
+b = be
+c = t͡ʃe
+d = de
+e = e
+f = fe
+g = ɡe
+h = ha
+i = i
+j = ʒe
+k = ke
+l = le
+m = me
+n = ne
+o = o
+p = pe
+q = ke
+r = ɾe
+s = se
+t = te
+u = u
+v = ve
+w = we
+x = ʃe
+y = je
+z = ze

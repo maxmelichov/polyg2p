@@ -1,0 +1,136 @@
+// Bemba (Icibemba, Zambia), standard orthography (c or ch).
+// Sources: S. Hamann, N. Kula, "Bemba", Journal of the IPA 45 (2015): phonemes, β, vowels before a nasal + consonant (long in their broad transcription, in
+// duration nearer to short ones), a passage in spelling and IPA; Wikipedia "Bemba language" (letter table: c ch t͡ʃ, sh ʃ, ng' ŋ, ny ɲ; b is b or β; n is ŋ before k g).
+// b is b after m, else β. Other long vowels, vowel fusion between words and tone (two levels) are not in the spelling and are not written.
+// Numbers: A. Kasonde and N. Kula in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Bemba": to 100, 200, 1000 and 2000.
+// Zero and million are the English loans; the source does not give them.
+name = Bemba
+alias = icibemba chibemba ichibemba bem-zm
+script = Latn
+status = unmeasured
+thousands = ,
+
+[classes]
+V = a e i o u
+L = á é í ó ú
+C = b c d f g h j k l m n ɲ ŋ p r s t v w y z
+
+[pre]
+[’ʼ‘`] > '
+ng' > ŋ
+' > 0
+ny > ɲ
+(aa) > á
+(ee) > é
+(ii) > í
+(oo) > ó
+(uu) > ú
+{V} > {L} / {C}_[mnŋ]~[mnwy]{C}
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+á > aː
+é > eː
+í > iː
+ó > oː
+ú > uː
+b > β
+b > b / m_
+c > t͡ʃ
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+n > ŋ / _[kgq]
+ɲ > ɲ
+ŋ > ŋ
+p > p
+q > k
+r > r
+s > s
+sh > ʃ
+t > t
+v > v
+w > w
+x > ks
+y > j
+z > z
+
+[stress]
+none
+
+[num]
+%spellout
+0: ziro
+1: cimo
+2: fibili
+3: fitatu
+4: fine
+5: fisaano
+6: mutanda
+7: cine lubali
+8: cine konse
+9: paabula
+10: ikumi limo
+11: ikumi na >>
+20: amakumi <%ya<[ na >>]
+100: umwanda umo[ na >>]
+200: imyanda <%i<[ na >>]
+1000: ikana limo[ na >>]
+2000: amakana <%ya<[ na >>]
+1000000: milioni[ na >>]
+2000000: milioni <<[ na >>]
+%ya
+2: yabili
+3: yatatu
+4: yane
+5: yasaano
+6: =%spellout=
+%i
+2: ibili
+3: itatu
+4: ine
+5: isaano
+6: =%spellout=
+
+[symbols]
+& = na
++ = na
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

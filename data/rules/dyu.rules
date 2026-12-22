@@ -1,0 +1,144 @@
+// Dyula (Jula; Côte d'Ivoire, Burkina Faso), the alphabet of the Burkina Faso language commission (28 letters).
+// Sources: Wikipedia "Dyula language" (letter values, long and nasal vowels, after Hien 2000).
+// c and j are palatal stops in the table; written t͡ʃ d͡ʒ, as in Bambara and as N. Severance hears c (t͡ʃɛmɛ, hundred).
+// Doubled vowels are long. A vowel + n before a consonant or at the end is nasal and the n is silent, also before the
+// suffix -ya and the plural -w (hɔrɔnya, minw). ny and sh of older texts are read as ɲ and ʃ.
+// Tone is written only in dictionaries and in a few word pairs; the marks and the apostrophe of the article are dropped.
+// Letter names: French.
+// Numbers: M. Diakité and N. Severance in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy); miliyɔn as in
+// Bambara is not in that list.
+name = Dyula
+alias = jula dioula dyu-ci dyu-bf
+status = unmeasured
+script = Latn
+
+[classes]
+V = a e ɛ i o ɔ u
+C = b c d f g h j k l m n ɲ ŋ p r s t v w y z
+
+[pre]
+ε > ɛ
+[àáâǎā] > a
+[èéêěē] > e
+[ìíîǐī] > i
+[òóôǒō] > o
+[ùúûǔū] > u
+[ǹń] > n
+[̀́̂̌̄] > 0
+ny > ɲ / #_
+
+[map]
+a > a
+e > e
+ɛ > ɛ
+i > i
+o > o
+ɔ > ɔ
+u > u
+aa > aː
+ee > eː
+ɛɛ > ɛː
+ii > iː
+oo > oː
+ɔɔ > ɔː
+uu > uː
+an > ã / _# | _{C} | _['-]
+aan > ãː / _# | _{C} | _['-]
+en > ẽ / _# | _{C} | _['-]
+een > ẽː / _# | _{C} | _['-]
+ɛn > ɛ̃ / _# | _{C} | _['-]
+ɛɛn > ɛ̃ː / _# | _{C} | _['-]
+in > ĩ / _# | _{C} | _['-]
+iin > ĩː / _# | _{C} | _['-]
+on > õ / _# | _{C} | _['-]
+oon > õː / _# | _{C} | _['-]
+ɔn > ɔ̃ / _# | _{C} | _['-]
+ɔɔn > ɔ̃ː / _# | _{C} | _['-]
+un > ũ / _# | _{C} | _['-]
+uun > ũː / _# | _{C} | _['-]
+b > b
+c > t͡ʃ
+d > d
+f > f
+g > ɡ
+gb > ɡ͡b
+h > h
+j > d͡ʒ
+k > k
+kp > k͡p
+l > l
+m > m
+n > n
+n > ŋ / #_[kg]
+ɲ > ɲ
+ŋ > ŋ
+p > p
+r > r
+s > s
+sh > ʃ
+t > t
+v > v
+w > w
+x > ks
+y > j
+z > z
+' > 0
+- > 0
+
+[post]
+m > m̩ / #_[bpfv]
+n > n̩ / #_[tdsz]
+ŋ > ŋ̩ / #_[kɡ]
+
+[stress]
+none
+
+[num]
+1: kelen
+2: fila
+3: saba
+4: naani
+5: looru
+6: wɔɔrɔ
+7: wolonfila
+8: seegi
+9: kɔnɔntɔn
+10: tan[ ni >>]
+20: mugan[ ni >>]
+30: bi<<[ ni >>]
+100: kɛmɛ[ ni >>]
+200: kɛmɛ <<[ ni >>]
+1000: waga <<[ ni >>]
+1000000: miliyɔn <<[ ni >>]
+
+[symbols]
+& = ni
++ = ni
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

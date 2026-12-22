@@ -1,0 +1,214 @@
+// Gawri (Kalami, Bashkarik), Swat and Dir Kohistan, in its alphabet: the Urdu letters with ڄ څ ݭ ݪ, vowel signs and tone marks.
+// Sources: Wikipedia "Gawri language" (alphabet with values, digraphs, vowels, tones; after J. L. G. Baart). Numbers: numeralbank/
+// channumerals "Kalami (Bashkarik)" (J. L. G. Baart; CC BY 4.0), written with the letters of the alphabet.
+// Tones where the text marks them: ٝ high ˥, ٛ high falling ˥˩, ٔ low falling ˧˩, ۧ low ˩, ٚ rising ˩˥; unmarked words are read without.
+// 0 is the Urdu word; how a rest is joined to 100 and 1000 is not in the source, the parts stand side by side.
+// The source gives palatal k ɡ ŋ next to front vowels, once before and once after them: not written.
+// The signs are obligatory in the standard but often left out: then the missing short vowel is a, ی is iː and و is oː.
+name = Gawri
+alias = kalami bashkarik kalam-kohistani
+script = Arab
+status = indicative
+gold = gwc_arab_broad
+thousands = ,
+
+[classes]
+A = َ ِ ُ ٞ
+T = ٝ ٛ ٔ ۧ ٚ
+L = ا ی و ے
+K = ب پ ت ٹ ث ج چ ڄ څ ح خ د ڈ ذ ر ڑ ز ژ س ش ݭ ص ض ط ظ غ ف ق ک گ ل ݪ م ن ہ
+V = aː æː iː uː eː oː a æ i u e o ɨ
+C = b p t ʈ s d͡ʒ t͡ʃ ʈ͡ʂ t͡s h x d ɖ z ɾ ɽ ʒ ʃ ʂ ɣ f q k ɡ l ɬ m n ɳ ŋ w j pʰ tʰ ʈʰ t͡ʃʰ ʈ͡ʂʰ t͡sʰ kʰ
+
+[pre]
+(ي|ى) > ی
+ك > ک
+ه > ہ
+ـ > 0
+‌ > 0
+{A}ّ > {A}
+ّ > 0
+// the tone mark stands behind the vowel letter
+ٝ{A} > {A}ٝ
+ٝ{L} > {L}ٝ
+ٛ{A} > {A}ٛ
+ٛ{L} > {L}ٛ
+ٔ{A} > {A}ٔ
+ٔ{L} > {L}ٔ
+ۧ{A} > {A}ۧ
+ۧ{L} > {L}ۧ
+ٚ{A} > {A}ٚ
+ٚ{L} > {L}ٚ
+
+[map]
+ا > aː
+ا > 0 / #_[َُِٞ]
+// only the seat of a long vowel at the start
+ا > 0 / #_[وی]~[اآَُِٞ]
+// the low falling tone mark on the letter is one character with it
+أ > aː ˧˩
+ا > a / #_{K}
+آ > aː
+آٞ > æː
+ٞا > æː
+ٞ > æ
+َ > a
+َا > aː
+ِ > i
+ُ > u
+ْ > X
+ۡ > 0
+ب > b
+پ > p
+ت > t
+ٹ > ʈ
+ث > s
+ج > d͡ʒ
+چ > t͡ʃ
+ڄ > ʈ͡ʂ
+څ > t͡s
+ح > h
+خ > x
+د > d
+ڈ > ɖ
+ذ > z
+ر > ɾ
+ڑ > ɽ
+ز > z
+ژ > ʒ
+س > s
+ش > ʃ
+ݭ > ʂ
+ص > s
+ض > z
+ط > t
+ظ > z
+ع > 0
+ع > a / #_{K}
+غ > ɣ
+ف > f
+ق > q
+ک > k
+گ > ɡ
+ل > l
+ݪ > ɬ
+م > m
+ن > n
+ن > ɳ / _[ٹڈ]
+نڑ > ɽ
+نگ > ŋ
+// the verb ending -ant
+نت > a n t / {K}_# | ھ_#
+ں > N
+و > oː
+و > w / #_ | _[اآَُِٞ] | ا_[اآَُِیر]
+و > oː / #ا_
+وۡ > o
+ؤ > oː ˧˩
+ُؤ > uː ˧˩
+// but behind alif it is the consonant (the names گاؤری Gāwrī and وَاؤ wāʼō in the source)
+ؤ > ʔ oː / ا_#
+ؤ > w / ا_
+َو > a w
+ُو > uː
+ہ > h
+ہ > a / {K}_# | ھ_#
+َہ > a / _#
+ی > iː
+ی > iː / {K}_{K} | ھ_{K}
+ی > eː / #ا_
+ی > j / #_ | _[اآَُِٞ] | ا_
+یۡ > e
+ِی > iː
+ے > eː
+ۓ > eː ˧˩
+ےۡ > e
+ئ > j / ا_
+ئ > 0
+ئ > a j / {K}_#
+ئیں > N j
+ئی > a j / {K}_#
+ئی > j / ا_
+ئی > iː
+ء > 0 / _#
+ء > ʔ
+پھ > pʰ
+تھ > tʰ
+ٹھ > ʈʰ
+چھ > t͡ʃʰ
+ڄھ > ʈ͡ʂʰ
+څھ > t͡sʰ
+کھ > kʰ
+// no breathy consonants: the letter pairs of other languages
+بھ > b
+دھ > d
+گھ > ɡ
+ھ > h
+ٝ > ˥
+ٛ > ˥˩
+ٔ > ˧˩
+ۧ > ˩
+ٚ > ˩˥
+
+[post]
+// the short vowels that are not written
+0 >> ɨ / #{C}_{C} | {V}{C}_{C}{C} | {V}N?{C}_[ɾlmnʂʃs]#
+X > 0
+ɨ > a
+aːN > ãː
+aN > ã
+æːN > æ̃ː
+æN > æ̃
+iːN > ĩː
+iN > ĩ
+uːN > ũː
+uN > ũ
+eːN > ẽː
+eN > ẽ
+oːN > õː
+oN > õ
+N > 0
+
+[stress]
+none
+
+[num]
+%cardinal
+0: صِفَر
+1: آک
+2: دُو
+3: ݪا
+4: چور
+5: پَںچ
+6: ݭوۡ
+7: سَت
+8: اَڄ
+9: نوۡم
+10: دَش
+11: اِکا
+12: با
+13: ݪو
+14: چُون
+15: پَنجا
+16: ݭور
+17: سَتتا
+18: اَڄا
+19: اَنبِش
+20: بِش
+21/20: >%unit> تے بِش
+40: دُبِش
+41/20: >%unit> تے دُبِش
+60: ݪابِش
+61/20: >%unit> تے ݪابِش
+80: چوربِش
+81/20: >%unit> تے چوربِش
+100: پَںچبِش[ >>]
+200: <%unit< سو[ >>]
+1000: اَ زِر[ >>]
+2000: << زِر[ >>]
+%unit
+0: =%cardinal=
+2: دُ
+3: =%cardinal=
+10: داش
+11: =%cardinal=

@@ -1,0 +1,143 @@
+// Punjabi in Shahmukhi, the Perso-Arabic script of Pakistan (Gurmukhi is `pa`, src/pa.rs; the notation of the tones is the same).
+// Sources: Wikipedia "Shahmukhi" (letter values, vowel signs, aspirates), "Punjabi language" (tones and where they come from, doubling);
+// number words: English Wiktionary, number list for Western Punjabi. The common part (letters, vowels that are not written) is in hnd.rules.
+// Tone: گھ جھ ڈھ دھ بھ at the start of a word are k t͡ʃ ʈ t p with the low tone ˩ on the vowel, elsewhere they are plain and the vowel before
+// has the high tone ˥, as before a lost ہ. The stress is on the first syllable, as in `pa`.
+name = Western Punjabi
+alias = pa-arab pa-pk punjabi-shahmukhi lah
+script = Arab
+status = unmeasured  // no public word list with transcriptions in this script
+decimal = اِعشَارِیَہ  // the Urdu word, no source for Punjabi
+include = hnd
+thousands = ,
+
+[classes]
+H0 = bʱ dʱ ɖʱ d͡ʒʱ ɡʱ
+P0 = p t ʈ t͡ʃ k
+
+[post]
+˥˩ > ˥
+{H0}{V} > {P0}{V}˩ / #_
+əhə > ɛː˥ / {C}_{C}#
+əhʊ > ɔː˥ / _{C}
+əh > ɛː˥ / {C}_{C} | #_{C}
+h > ˥ / {V}_# | {V}_{C}
+h > ɦ
+
+[stress]
+first
+
+[words]
+وچ ʋˈɪt͡ʃ
+نوں nˈũː
+توں tˈũː
+میں mˈɛ̃ː
+ہے ɦˈɛː
+کہ kˈɪ
+بہت bˈɔː˥t
+
+[num]
+0: صِفَر
+1: اِکّ
+2: دو
+3: تِنّ
+4: چار
+5: پَن٘ج
+6: چھے
+7: سَتّ
+8: اَٹّھ
+9: نَوں
+10: دَس
+11: گْیارَہ
+12: بارَہ
+13: تیرَہ
+14: چَودَہ
+15: پَن٘درَہ
+16: سولَہ
+17: سَتارَہ
+18: اَٹھارَہ
+19: اُنِّیہہ
+20: وِیہہ
+21: اِکِّیہہ
+22: بائِیہہ
+23: تیئِیہہ
+24: چَووِیہہ
+25: پَن٘جِیہہ
+26: چَھبِّیہہ
+27: سَتائِیہہ
+28: اَٹھائِیہہ
+29: اُݨَتِّیہہ
+30: تِیہہ
+31: اِکَتِّیہہ
+32: بَتِّیہہ
+33: تیتِیہہ
+34: چَوتِیہہ
+35: پَین٘تِیہہ
+36: چَھتِّیہہ
+37: سَین٘تِیہہ
+38: اَٹَھتِّیہہ
+39: اُݨتالِیہہ
+40: چالِیہہ
+41: اِکتالِیہہ
+42: باتالِیہہ
+43: تْرَیتالِیہہ
+44: چَوتالِیہہ
+45: پَین٘تالِیہہ
+46: چَھتالِیہہ
+47: سَین٘تالِیہہ
+48: اَٹھتالِیہہ
+49: اُݨَن٘جاہ
+50: پَن٘جاہ
+51: اِکوَن٘جاہ
+52: باوَن٘جاہ
+53: تْرِوَن٘جاہ
+54: چَووَن٘جاہ
+55: پَچوَن٘جاہ
+56: چَھپَن٘جاہ
+57: سَتوَن٘جاہ
+58: اَٹھوَن٘جاہ
+59: اُݨاہَٹھ
+60: سَٹّھ
+61: اِکاہَٹھ
+62: باہَٹھ
+63: تِہَٹھ
+64: چَوہَٹھ
+65: پَین٘ہَٹھ
+66: چھیاہَٹھ
+67: سَتاہَٹھ
+68: اَٹھاہَٹھ
+69: اُݨہَتَّر
+70: سَتَّر
+71: اِکہَتَّر
+72: باہَتَّر
+73: تِہَتَّر
+74: چَوہَتَّر
+75: پَجہَتَّر
+76: چِھہَتَّر
+77: سَتہَتَّر
+78: اَٹھہَتَّر
+79: اُݨاسِی
+80: اَسِّی
+81: اِکْیاسِی
+82: بْیاسِی
+83: تْرْیاسِی
+84: چَوراسِی
+85: پَچاسِی
+86: چھیاسِی
+87: سَتاسِی
+88: اَٹھاسِی
+89: اُݨانوے
+90: نَوّے
+91: اِکانوے
+92: بانوے
+93: تْرْیانوے
+94: چَورانوے
+95: پَچانوے
+96: چھیانوے
+97: سَتانوے
+98: اَٹھانوے
+99: نَڑنَوے
+100: << سَو[ >>]
+1000: << ہَزار[ >>]
+100000: << لَکّھ[ >>]
+10000000: << کَروڑ[ >>]

@@ -1,0 +1,159 @@
+// Kulango of Bouna (Côte d'Ivoire), spelling of the Institut de linguistique appliquée, Abidjan.
+// Sources: French Wikipedia "Koulango (langue)" (alphabet of the institute; double letters for long vowels, n after a vowel for a nasal vowel;
+// the alphabet of the diocese of Bondoukou with tilde, gy, ky) and "Orthographe pratique des langues ivoiriennes" (value of every letter).
+// n is part of the vowel before a consonant and at the end of a word, a consonant before a vowel and after an apostrophe. Tone is not written.
+// Numbers are left out: the list at hand (Chan, in twenties) does not say how the parts between its examples are joined.
+name = Bouna Kulango
+alias = kulango koulango nkuraeng nku-ci
+script = Latn
+status = unmeasured
+
+[classes]
+V = a e ɛ i ɩ o ɔ u ʋ
+
+[pre]
+[ͻᴐ] > ɔ
+ε > ɛ
+ι > ɩ
+[υ] > ʊ
+ǝ > ə
+[ʊꞷ] > ʋ
+ɪ > ɩ
+ã > a9
+ẽ > e9
+ĩ > i9
+õ > o9
+ũ > u9
+̃ > 9
+['’ʼ‘ʻ] > ʼ
+n > N / {V}_~({V}|y)
+
+[map]
+a > a
+aa > aː
+a9 > ã
+a9a9 > ãː
+a9a > ãː
+aaN > ãː
+e > e
+ee > eː
+e9 > ẽ
+e9e9 > ẽː
+e9e > ẽː
+eeN > ẽː
+ɛ > ɛ
+ɛɛ > ɛː
+ɛ9 > ɛ̃
+ɛ9ɛ9 > ɛ̃ː
+ɛ9ɛ > ɛ̃ː
+ɛɛN > ɛ̃ː
+i > i
+ii > iː
+i9 > ĩ
+i9i9 > ĩː
+i9i > ĩː
+iiN > ĩː
+ɩ > ɪ
+ɩɩ > ɪː
+ɩ9 > ɪ̃
+ɩ9ɩ9 > ɪ̃ː
+ɩ9ɩ > ɪ̃ː
+ɩɩN > ɪ̃ː
+o > o
+oo > oː
+o9 > õ
+o9o9 > õː
+o9o > õː
+ooN > õː
+ɔ > ɔ
+ɔɔ > ɔː
+ɔ9 > ɔ̃
+ɔ9ɔ9 > ɔ̃ː
+ɔ9ɔ > ɔ̃ː
+ɔɔN > ɔ̃ː
+u > u
+uu > uː
+u9 > ũ
+u9u9 > ũː
+u9u > ũː
+uuN > ũː
+ʋ > ʊ
+ʋʋ > ʊː
+ʋ9 > ʊ̃
+ʋ9ʋ9 > ʊ̃ː
+ʋ9ʋ > ʊ̃ː
+ʋʋN > ʊ̃ː
+aN > ã
+eN > ẽ
+ɛN > ɛ̃
+iN > ĩ
+ɩN > ɪ̃
+oN > õ
+ɔN > ɔ̃
+uN > ũ
+ʋN > ʊ̃
+N > n
+9 > 0
+ʼ > 0
+b > b
+c > c
+d > d
+f > f
+g > ɡ
+gb > ɡ͡b
+gy > ɟ
+ɣ > ɣ
+h > h
+j > ɟ
+k > k
+kp > k͡p
+ky > c
+l > l
+m > m
+n > n
+ny > ɲ
+ɲ > ɲ
+ŋ > ŋ
+ŋm > ŋ͡m
+p > p
+r > r
+s > s
+t > t
+v > v
+w > w
+x > x
+y > j
+z > z
+// letter of names
+q > k
+
+[stress]
+none
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = d͡ʒe
+h = aʃ
+i = i
+j = d͡ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

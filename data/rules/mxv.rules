@@ -1,0 +1,297 @@
+// Metlatónoc Mixtec (Guerrero, Mexico) in the letters of the Mixtec writing standard. x = [ʃ] (also sh); j, the standard's letter for the
+// varieties with a back fricative in the same words (xito, jito), is [h] as in the number list; ch ty = [t͡ʃ], y = [j], ñ = [ɲ], v = [β], ' = the glottal stop, an at the end of a word = [ã].
+// Tones: high á ˥, low à (or a line below) ˩; a vowel without a mark (mid, or a text without tone marks) gets no tone letter.
+// Sources: INALI, "Norma de escritura del Tu'un Savi" (2022: letters with sounds, tones); G. Hillman (SIL) and M. and V. Eberle-Cruz (SIL), number
+// words of Metlatónoc and Santa Lucía Monteverde (Numeralbank copy of E. Chan, "Numeral Systems of the World's Languages": [h], β, nasal
+// vowels, tones, numbers); Wikipedia "Silacayoapan Mixtec" (sounds of the group).
+// The number words have [h] in the list and are spelled with j here (ùjì ten). Numbers count by twenties; hundred and thousand are Spanish loans. Vowels next to m n ñ are not marked nasal.
+name = Metlatónoc Mixtec
+alias = metlatonoc-mixtec mxv-mx
+script = Latn
+status = unmeasured
+thousands = ,
+apostrophe = ʼ always
+
+[classes]
+V = a e i ɨ o u
+C = p t k b d ɡ β m n ɲ ŋ s ʃ h x l ɾ r j w ʔ t͡ʃ d͡ʒ t͡s
+
+[pre]
+[ꞌʔ] > ʼ
+ʉ > ɨ
+á > a₄
+é > e₄
+í > i₄
+ɨ́ > ɨ₄
+ó > o₄
+ú > u₄
+à > a₁
+è > e₁
+ì > i₁
+ɨ̀ > ɨ₁
+ò > o₁
+ù > u₁
+́ > ₄
+̀ > ₁
+[̱̲̠̳͇] > ₁
+// the n of a nasal vowel
+n > N / {V}_# | {V}[₁₄]_# | {V}_- | {V}[₁₄]_-
+
+[map]
+a > a
+aa > aː
+aN > ã
+aaN > ãː
+a₁ > a˩
+a₁N > ã˩
+aa₁ > aː˩
+aa₁N > ãː˩
+a₁a > aː˩
+a₁aN > ãː˩
+a₁a₁ > aː˩
+a₁a₁N > ãː˩
+a₁a₄ > aː˩˥
+a₁a₄N > ãː˩˥
+a₄ > a˥
+a₄N > ã˥
+aa₄ > aː˥
+aa₄N > ãː˥
+a₄a > aː˥
+a₄aN > ãː˥
+a₄a₁ > aː˥˩
+a₄a₁N > ãː˥˩
+a₄a₄ > aː˥
+a₄a₄N > ãː˥
+e > e
+ee > eː
+eN > ẽ
+eeN > ẽː
+e₁ > e˩
+e₁N > ẽ˩
+ee₁ > eː˩
+ee₁N > ẽː˩
+e₁e > eː˩
+e₁eN > ẽː˩
+e₁e₁ > eː˩
+e₁e₁N > ẽː˩
+e₁e₄ > eː˩˥
+e₁e₄N > ẽː˩˥
+e₄ > e˥
+e₄N > ẽ˥
+ee₄ > eː˥
+ee₄N > ẽː˥
+e₄e > eː˥
+e₄eN > ẽː˥
+e₄e₁ > eː˥˩
+e₄e₁N > ẽː˥˩
+e₄e₄ > eː˥
+e₄e₄N > ẽː˥
+i > i
+ii > iː
+iN > ĩ
+iiN > ĩː
+i₁ > i˩
+i₁N > ĩ˩
+ii₁ > iː˩
+ii₁N > ĩː˩
+i₁i > iː˩
+i₁iN > ĩː˩
+i₁i₁ > iː˩
+i₁i₁N > ĩː˩
+i₁i₄ > iː˩˥
+i₁i₄N > ĩː˩˥
+i₄ > i˥
+i₄N > ĩ˥
+ii₄ > iː˥
+ii₄N > ĩː˥
+i₄i > iː˥
+i₄iN > ĩː˥
+i₄i₁ > iː˥˩
+i₄i₁N > ĩː˥˩
+i₄i₄ > iː˥
+i₄i₄N > ĩː˥
+ɨ > ɨ
+ɨɨ > ɨː
+ɨN > ɨ̃
+ɨɨN > ɨ̃ː
+ɨ₁ > ɨ˩
+ɨ₁N > ɨ̃˩
+ɨɨ₁ > ɨː˩
+ɨɨ₁N > ɨ̃ː˩
+ɨ₁ɨ > ɨː˩
+ɨ₁ɨN > ɨ̃ː˩
+ɨ₁ɨ₁ > ɨː˩
+ɨ₁ɨ₁N > ɨ̃ː˩
+ɨ₁ɨ₄ > ɨː˩˥
+ɨ₁ɨ₄N > ɨ̃ː˩˥
+ɨ₄ > ɨ˥
+ɨ₄N > ɨ̃˥
+ɨɨ₄ > ɨː˥
+ɨɨ₄N > ɨ̃ː˥
+ɨ₄ɨ > ɨː˥
+ɨ₄ɨN > ɨ̃ː˥
+ɨ₄ɨ₁ > ɨː˥˩
+ɨ₄ɨ₁N > ɨ̃ː˥˩
+ɨ₄ɨ₄ > ɨː˥
+ɨ₄ɨ₄N > ɨ̃ː˥
+o > o
+oo > oː
+oN > õ
+ooN > õː
+o₁ > o˩
+o₁N > õ˩
+oo₁ > oː˩
+oo₁N > õː˩
+o₁o > oː˩
+o₁oN > õː˩
+o₁o₁ > oː˩
+o₁o₁N > õː˩
+o₁o₄ > oː˩˥
+o₁o₄N > õː˩˥
+o₄ > o˥
+o₄N > õ˥
+oo₄ > oː˥
+oo₄N > õː˥
+o₄o > oː˥
+o₄oN > õː˥
+o₄o₁ > oː˥˩
+o₄o₁N > õː˥˩
+o₄o₄ > oː˥
+o₄o₄N > õː˥
+u > u
+uu > uː
+uN > ũ
+uuN > ũː
+u₁ > u˩
+u₁N > ũ˩
+uu₁ > uː˩
+uu₁N > ũː˩
+u₁u > uː˩
+u₁uN > ũː˩
+u₁u₁ > uː˩
+u₁u₁N > ũː˩
+u₁u₄ > uː˩˥
+u₁u₄N > ũː˩˥
+u₄ > u˥
+u₄N > ũ˥
+uu₄ > uː˥
+uu₄N > ũː˥
+u₄u > uː˥
+u₄uN > ũː˥
+u₄u₁ > uː˥˩
+u₄u₁N > ũː˥˩
+u₄u₄ > uː˥
+u₄u₄N > ũː˥
+b > β
+v > β
+j > h
+x > ʃ
+ch > t͡ʃ
+ty > t͡ʃ
+c > k
+c > s / _[ei]
+d > d
+f > f
+g > ɡ
+gu > ɡw / _{V}
+h > h
+k > k
+ku > kw / _{V}
+l > l
+m > m
+mb > mb
+mp > mp
+n > n
+nd > nd
+nch > nt͡ʃ
+ndy > nd͡ʒ
+nty > nt͡ʃ
+ng > ŋɡ
+ngu > ŋɡw / _{V}
+nk > ŋk
+nku > ŋkw / _{V}
+ñ > ɲ
+p > p
+q > k
+qu > k / _[ei]
+r > ɾ
+rr > r
+s > s
+sh > ʃ
+t > t
+tn > tn
+ts > t͡s
+w > w
+y > j
+z > s
+ʼ > ʔ
+- > 0
+₁ > ˩
+₄ > ˥
+
+[post]
+// both halves of a nasal vowel with a glottal stop in it: tuʼun
+a > ã / _ʔã | _[˩˥]ʔã
+e > ẽ / _ʔẽ | _[˩˥]ʔẽ
+i > ĩ / _ʔĩ | _[˩˥]ʔĩ
+ɨ > ɨ̃ / _ʔɨ̃ | _[˩˥]ʔɨ̃
+o > õ / _ʔõ | _[˩˥]ʔõ
+u > ũ / _ʔũ | _[˩˥]ʔũ
+
+[stress]
+none
+
+[num]
+%card
+1: iin
+2: ùvì
+3: ùnì
+4: kùmí
+5: ùʼùn
+6: ìñù
+7: ùjà
+8: ùnà
+9: iìn
+10: ùjì[ >>]
+15/15: jàʼùn[ >>]
+20/20: òkò[ >>]
+40/20: << jìko[ >>]
+50/50: ùvì jìko jì[ >>]
+60/20: << jìko[ >>]
+70/70: ùnì jìko jì[ >>]
+80/20: << jìko[ >>]
+90/90: kùmí jìko jì[ >>]
+100: síendo[ >>]
+200: << síendo[ >>]
+1000: mílin[ >>]
+2000: << mílin[ >>]
+1000000: << millón[ >>]
+
+[letters]
+// the Spanish names of the letters
+a = a
+b = be
+c = se
+d = de
+e = e
+f = efe
+g = xe
+h = at͡ʃe
+i = i
+j = xota
+k = ka
+l = ele
+m = eme
+n = ene
+o = o
+p = pe
+q = ku
+r = ere
+s = ese
+t = te
+u = u
+v = ube
+w = doβle u
+x = ekis
+y = je
+z = seta

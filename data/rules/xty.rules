@@ -1,0 +1,529 @@
+// Yoloxóchitl Mixtec (Guerrero, Mexico) in the letters of the Mixtec writing standard and of its documentation: x = [ʃ], ch ty = [t͡ʃ], y = [j],
+// ñ = [ɲ], v (b) = [β], nd ng mb with a nasal onset, ku before a vowel = [kw], ' = the glottal stop, an at the end of a word = [ã].
+// Tones: the standard writes high á, low à (or a line below), mid without a mark; the documentation writes 1 (low) to 4 (high) after the vowel.
+// High is ˥, low ˩, 2 ˨, 3 ˧; a vowel without a mark gets no tone letter, as most text has no marks at all.
+// Sources: INALI, "Norma de escritura del Tu'un Savi" (2022: letters with sounds, tones, numbers); Oto-Manguean Inflectional Class Database,
+// "Yoloxóchitl Mixtec" (letters, tones); DiCanio, Zhang, Whalen and Castillo García, "Phonetic structure in Yoloxóchitl Mixtec consonants",
+// JIPA 2020 (sounds; stress on the last syllable of the root, which is length and is not marked here).
+// Numbers: the unified words of the standard, which count by 20, 400 and 8000; the variety's own forms are not in the sources.
+name = Yoloxóchitl Mixtec
+alias = yoloxochitl-mixtec xty-mx
+script = Latn
+status = unmeasured
+thousands = ,
+apostrophe = ʼ always
+
+[classes]
+V = a e i ɨ o u
+C = p t k b d ɡ β m n ɲ ŋ s ʃ h x l ɾ r j w ʔ t͡ʃ d͡ʒ t͡s
+
+[text]
+// tone numbers after a vowel or a glottal stop belong to the word
+¹ > ₁ / {letter}_ | {letter}[ʔꞌʼ'’]_ | {letter}[1234¹²³⁴₁₂₃₄]_ | {letter}[ʔꞌʼ'’][1234¹²³⁴₁₂₃₄]_
+² > ₂ / {letter}_ | {letter}[ʔꞌʼ'’]_ | {letter}[1234¹²³⁴₁₂₃₄]_ | {letter}[ʔꞌʼ'’][1234¹²³⁴₁₂₃₄]_
+³ > ₃ / {letter}_ | {letter}[ʔꞌʼ'’]_ | {letter}[1234¹²³⁴₁₂₃₄]_ | {letter}[ʔꞌʼ'’][1234¹²³⁴₁₂₃₄]_
+⁴ > ₄ / {letter}_ | {letter}[ʔꞌʼ'’]_ | {letter}[1234¹²³⁴₁₂₃₄]_ | {letter}[ʔꞌʼ'’][1234¹²³⁴₁₂₃₄]_
+1 > ₁ / {letter}_ | {letter}[ʔꞌʼ'’]_ | {letter}[1234¹²³⁴₁₂₃₄]_ | {letter}[ʔꞌʼ'’][1234¹²³⁴₁₂₃₄]_
+2 > ₂ / {letter}_ | {letter}[ʔꞌʼ'’]_ | {letter}[1234¹²³⁴₁₂₃₄]_ | {letter}[ʔꞌʼ'’][1234¹²³⁴₁₂₃₄]_
+3 > ₃ / {letter}_ | {letter}[ʔꞌʼ'’]_ | {letter}[1234¹²³⁴₁₂₃₄]_ | {letter}[ʔꞌʼ'’][1234¹²³⁴₁₂₃₄]_
+4 > ₄ / {letter}_ | {letter}[ʔꞌʼ'’]_ | {letter}[1234¹²³⁴₁₂₃₄]_ | {letter}[ʔꞌʼ'’][1234¹²³⁴₁₂₃₄]_
+
+[pre]
+[ꞌʔ] > ʼ
+ʉ > ɨ
+á > a₄
+é > e₄
+í > i₄
+ɨ́ > ɨ₄
+ó > o₄
+ú > u₄
+à > a₁
+è > e₁
+ì > i₁
+ɨ̀ > ɨ₁
+ò > o₁
+ù > u₁
+́ > ₄
+̀ > ₁
+[̱̲̠̳͇] > ₁
+// the tone number is written after the glottal stop: iʔ⁴in³
+ʼ₁ > ₁ʼ
+ʼ₂ > ₂ʼ
+ʼ₃ > ₃ʼ
+ʼ₄ > ₄ʼ
+// the n of a nasal vowel; its tone number stands after it or before it
+n > N / {V}_# | {V}_[₁₂₃₄]+# | {V}[₁₂₃₄]_# | {V}[₁₂₃₄][₁₂₃₄]_# | {V}_- | {V}[₁₂₃₄]_-
+// one tone number after it goes before it, so that two equal halves have one tone: ku¹un¹
+N₁ > ₁N / _#
+N₂ > ₂N / _#
+N₃ > ₃N / _#
+N₄ > ₄N / _#
+
+[map]
+a > a
+aa > aː
+aN > ã
+aaN > ãː
+a₁ > a˩
+a₁N > ã˩
+aa₁ > aː˩
+aa₁N > ãː˩
+a₁a > aː˩
+a₁aN > ãː˩
+a₁a₁ > aː˩
+a₁a₁N > ãː˩
+a₁a₂ > aː˩˨
+a₁a₂N > ãː˩˨
+a₁a₃ > aː˩˧
+a₁a₃N > ãː˩˧
+a₁a₄ > aː˩˥
+a₁a₄N > ãː˩˥
+a₂ > a˨
+a₂N > ã˨
+aa₂ > aː˨
+aa₂N > ãː˨
+a₂a > aː˨
+a₂aN > ãː˨
+a₂a₁ > aː˨˩
+a₂a₁N > ãː˨˩
+a₂a₂ > aː˨
+a₂a₂N > ãː˨
+a₂a₃ > aː˨˧
+a₂a₃N > ãː˨˧
+a₂a₄ > aː˨˥
+a₂a₄N > ãː˨˥
+a₃ > a˧
+a₃N > ã˧
+aa₃ > aː˧
+aa₃N > ãː˧
+a₃a > aː˧
+a₃aN > ãː˧
+a₃a₁ > aː˧˩
+a₃a₁N > ãː˧˩
+a₃a₂ > aː˧˨
+a₃a₂N > ãː˧˨
+a₃a₃ > aː˧
+a₃a₃N > ãː˧
+a₃a₄ > aː˧˥
+a₃a₄N > ãː˧˥
+a₄ > a˥
+a₄N > ã˥
+aa₄ > aː˥
+aa₄N > ãː˥
+a₄a > aː˥
+a₄aN > ãː˥
+a₄a₁ > aː˥˩
+a₄a₁N > ãː˥˩
+a₄a₂ > aː˥˨
+a₄a₂N > ãː˥˨
+a₄a₃ > aː˥˧
+a₄a₃N > ãː˥˧
+a₄a₄ > aː˥
+a₄a₄N > ãː˥
+e > e
+ee > eː
+eN > ẽ
+eeN > ẽː
+e₁ > e˩
+e₁N > ẽ˩
+ee₁ > eː˩
+ee₁N > ẽː˩
+e₁e > eː˩
+e₁eN > ẽː˩
+e₁e₁ > eː˩
+e₁e₁N > ẽː˩
+e₁e₂ > eː˩˨
+e₁e₂N > ẽː˩˨
+e₁e₃ > eː˩˧
+e₁e₃N > ẽː˩˧
+e₁e₄ > eː˩˥
+e₁e₄N > ẽː˩˥
+e₂ > e˨
+e₂N > ẽ˨
+ee₂ > eː˨
+ee₂N > ẽː˨
+e₂e > eː˨
+e₂eN > ẽː˨
+e₂e₁ > eː˨˩
+e₂e₁N > ẽː˨˩
+e₂e₂ > eː˨
+e₂e₂N > ẽː˨
+e₂e₃ > eː˨˧
+e₂e₃N > ẽː˨˧
+e₂e₄ > eː˨˥
+e₂e₄N > ẽː˨˥
+e₃ > e˧
+e₃N > ẽ˧
+ee₃ > eː˧
+ee₃N > ẽː˧
+e₃e > eː˧
+e₃eN > ẽː˧
+e₃e₁ > eː˧˩
+e₃e₁N > ẽː˧˩
+e₃e₂ > eː˧˨
+e₃e₂N > ẽː˧˨
+e₃e₃ > eː˧
+e₃e₃N > ẽː˧
+e₃e₄ > eː˧˥
+e₃e₄N > ẽː˧˥
+e₄ > e˥
+e₄N > ẽ˥
+ee₄ > eː˥
+ee₄N > ẽː˥
+e₄e > eː˥
+e₄eN > ẽː˥
+e₄e₁ > eː˥˩
+e₄e₁N > ẽː˥˩
+e₄e₂ > eː˥˨
+e₄e₂N > ẽː˥˨
+e₄e₃ > eː˥˧
+e₄e₃N > ẽː˥˧
+e₄e₄ > eː˥
+e₄e₄N > ẽː˥
+i > i
+ii > iː
+iN > ĩ
+iiN > ĩː
+i₁ > i˩
+i₁N > ĩ˩
+ii₁ > iː˩
+ii₁N > ĩː˩
+i₁i > iː˩
+i₁iN > ĩː˩
+i₁i₁ > iː˩
+i₁i₁N > ĩː˩
+i₁i₂ > iː˩˨
+i₁i₂N > ĩː˩˨
+i₁i₃ > iː˩˧
+i₁i₃N > ĩː˩˧
+i₁i₄ > iː˩˥
+i₁i₄N > ĩː˩˥
+i₂ > i˨
+i₂N > ĩ˨
+ii₂ > iː˨
+ii₂N > ĩː˨
+i₂i > iː˨
+i₂iN > ĩː˨
+i₂i₁ > iː˨˩
+i₂i₁N > ĩː˨˩
+i₂i₂ > iː˨
+i₂i₂N > ĩː˨
+i₂i₃ > iː˨˧
+i₂i₃N > ĩː˨˧
+i₂i₄ > iː˨˥
+i₂i₄N > ĩː˨˥
+i₃ > i˧
+i₃N > ĩ˧
+ii₃ > iː˧
+ii₃N > ĩː˧
+i₃i > iː˧
+i₃iN > ĩː˧
+i₃i₁ > iː˧˩
+i₃i₁N > ĩː˧˩
+i₃i₂ > iː˧˨
+i₃i₂N > ĩː˧˨
+i₃i₃ > iː˧
+i₃i₃N > ĩː˧
+i₃i₄ > iː˧˥
+i₃i₄N > ĩː˧˥
+i₄ > i˥
+i₄N > ĩ˥
+ii₄ > iː˥
+ii₄N > ĩː˥
+i₄i > iː˥
+i₄iN > ĩː˥
+i₄i₁ > iː˥˩
+i₄i₁N > ĩː˥˩
+i₄i₂ > iː˥˨
+i₄i₂N > ĩː˥˨
+i₄i₃ > iː˥˧
+i₄i₃N > ĩː˥˧
+i₄i₄ > iː˥
+i₄i₄N > ĩː˥
+ɨ > ɨ
+ɨɨ > ɨː
+ɨN > ɨ̃
+ɨɨN > ɨ̃ː
+ɨ₁ > ɨ˩
+ɨ₁N > ɨ̃˩
+ɨɨ₁ > ɨː˩
+ɨɨ₁N > ɨ̃ː˩
+ɨ₁ɨ > ɨː˩
+ɨ₁ɨN > ɨ̃ː˩
+ɨ₁ɨ₁ > ɨː˩
+ɨ₁ɨ₁N > ɨ̃ː˩
+ɨ₁ɨ₂ > ɨː˩˨
+ɨ₁ɨ₂N > ɨ̃ː˩˨
+ɨ₁ɨ₃ > ɨː˩˧
+ɨ₁ɨ₃N > ɨ̃ː˩˧
+ɨ₁ɨ₄ > ɨː˩˥
+ɨ₁ɨ₄N > ɨ̃ː˩˥
+ɨ₂ > ɨ˨
+ɨ₂N > ɨ̃˨
+ɨɨ₂ > ɨː˨
+ɨɨ₂N > ɨ̃ː˨
+ɨ₂ɨ > ɨː˨
+ɨ₂ɨN > ɨ̃ː˨
+ɨ₂ɨ₁ > ɨː˨˩
+ɨ₂ɨ₁N > ɨ̃ː˨˩
+ɨ₂ɨ₂ > ɨː˨
+ɨ₂ɨ₂N > ɨ̃ː˨
+ɨ₂ɨ₃ > ɨː˨˧
+ɨ₂ɨ₃N > ɨ̃ː˨˧
+ɨ₂ɨ₄ > ɨː˨˥
+ɨ₂ɨ₄N > ɨ̃ː˨˥
+ɨ₃ > ɨ˧
+ɨ₃N > ɨ̃˧
+ɨɨ₃ > ɨː˧
+ɨɨ₃N > ɨ̃ː˧
+ɨ₃ɨ > ɨː˧
+ɨ₃ɨN > ɨ̃ː˧
+ɨ₃ɨ₁ > ɨː˧˩
+ɨ₃ɨ₁N > ɨ̃ː˧˩
+ɨ₃ɨ₂ > ɨː˧˨
+ɨ₃ɨ₂N > ɨ̃ː˧˨
+ɨ₃ɨ₃ > ɨː˧
+ɨ₃ɨ₃N > ɨ̃ː˧
+ɨ₃ɨ₄ > ɨː˧˥
+ɨ₃ɨ₄N > ɨ̃ː˧˥
+ɨ₄ > ɨ˥
+ɨ₄N > ɨ̃˥
+ɨɨ₄ > ɨː˥
+ɨɨ₄N > ɨ̃ː˥
+ɨ₄ɨ > ɨː˥
+ɨ₄ɨN > ɨ̃ː˥
+ɨ₄ɨ₁ > ɨː˥˩
+ɨ₄ɨ₁N > ɨ̃ː˥˩
+ɨ₄ɨ₂ > ɨː˥˨
+ɨ₄ɨ₂N > ɨ̃ː˥˨
+ɨ₄ɨ₃ > ɨː˥˧
+ɨ₄ɨ₃N > ɨ̃ː˥˧
+ɨ₄ɨ₄ > ɨː˥
+ɨ₄ɨ₄N > ɨ̃ː˥
+o > o
+oo > oː
+oN > õ
+ooN > õː
+o₁ > o˩
+o₁N > õ˩
+oo₁ > oː˩
+oo₁N > õː˩
+o₁o > oː˩
+o₁oN > õː˩
+o₁o₁ > oː˩
+o₁o₁N > õː˩
+o₁o₂ > oː˩˨
+o₁o₂N > õː˩˨
+o₁o₃ > oː˩˧
+o₁o₃N > õː˩˧
+o₁o₄ > oː˩˥
+o₁o₄N > õː˩˥
+o₂ > o˨
+o₂N > õ˨
+oo₂ > oː˨
+oo₂N > õː˨
+o₂o > oː˨
+o₂oN > õː˨
+o₂o₁ > oː˨˩
+o₂o₁N > õː˨˩
+o₂o₂ > oː˨
+o₂o₂N > õː˨
+o₂o₃ > oː˨˧
+o₂o₃N > õː˨˧
+o₂o₄ > oː˨˥
+o₂o₄N > õː˨˥
+o₃ > o˧
+o₃N > õ˧
+oo₃ > oː˧
+oo₃N > õː˧
+o₃o > oː˧
+o₃oN > õː˧
+o₃o₁ > oː˧˩
+o₃o₁N > õː˧˩
+o₃o₂ > oː˧˨
+o₃o₂N > õː˧˨
+o₃o₃ > oː˧
+o₃o₃N > õː˧
+o₃o₄ > oː˧˥
+o₃o₄N > õː˧˥
+o₄ > o˥
+o₄N > õ˥
+oo₄ > oː˥
+oo₄N > õː˥
+o₄o > oː˥
+o₄oN > õː˥
+o₄o₁ > oː˥˩
+o₄o₁N > õː˥˩
+o₄o₂ > oː˥˨
+o₄o₂N > õː˥˨
+o₄o₃ > oː˥˧
+o₄o₃N > õː˥˧
+o₄o₄ > oː˥
+o₄o₄N > õː˥
+u > u
+uu > uː
+uN > ũ
+uuN > ũː
+u₁ > u˩
+u₁N > ũ˩
+uu₁ > uː˩
+uu₁N > ũː˩
+u₁u > uː˩
+u₁uN > ũː˩
+u₁u₁ > uː˩
+u₁u₁N > ũː˩
+u₁u₂ > uː˩˨
+u₁u₂N > ũː˩˨
+u₁u₃ > uː˩˧
+u₁u₃N > ũː˩˧
+u₁u₄ > uː˩˥
+u₁u₄N > ũː˩˥
+u₂ > u˨
+u₂N > ũ˨
+uu₂ > uː˨
+uu₂N > ũː˨
+u₂u > uː˨
+u₂uN > ũː˨
+u₂u₁ > uː˨˩
+u₂u₁N > ũː˨˩
+u₂u₂ > uː˨
+u₂u₂N > ũː˨
+u₂u₃ > uː˨˧
+u₂u₃N > ũː˨˧
+u₂u₄ > uː˨˥
+u₂u₄N > ũː˨˥
+u₃ > u˧
+u₃N > ũ˧
+uu₃ > uː˧
+uu₃N > ũː˧
+u₃u > uː˧
+u₃uN > ũː˧
+u₃u₁ > uː˧˩
+u₃u₁N > ũː˧˩
+u₃u₂ > uː˧˨
+u₃u₂N > ũː˧˨
+u₃u₃ > uː˧
+u₃u₃N > ũː˧
+u₃u₄ > uː˧˥
+u₃u₄N > ũː˧˥
+u₄ > u˥
+u₄N > ũ˥
+uu₄ > uː˥
+uu₄N > ũː˥
+u₄u > uː˥
+u₄uN > ũː˥
+u₄u₁ > uː˥˩
+u₄u₁N > ũː˥˩
+u₄u₂ > uː˥˨
+u₄u₂N > ũː˥˨
+u₄u₃ > uː˥˧
+u₄u₃N > ũː˥˧
+u₄u₄ > uː˥
+u₄u₄N > ũː˥
+b > β
+v > β
+j > x
+x > ʃ
+ch > t͡ʃ
+ty > t͡ʃ
+c > k
+c > s / _[ei]
+d > d
+f > f
+g > ɡ
+gu > ɡw / _{V}
+h > h
+k > k
+ku > kw / _{V}
+l > l
+m > m
+mb > mb
+mp > mp
+n > n
+nd > nd
+nch > nt͡ʃ
+ndy > nd͡ʒ
+nty > nt͡ʃ
+ng > ŋɡ
+ngu > ŋɡw / _{V}
+nk > ŋk
+nku > ŋkw / _{V}
+ñ > ɲ
+p > p
+q > k
+qu > k / _[ei]
+r > ɾ
+rr > r
+s > s
+sh > ʃ
+t > t
+tn > tn
+ts > t͡s
+w > w
+y > j
+z > s
+ʼ > ʔ
+- > 0
+₁ > ˩
+₂ > ˨
+₃ > ˧
+₄ > ˥
+
+[post]
+// both halves of a nasal vowel with a glottal stop in it: tuʼun
+a > ã / _ʔã | _[˩˨˧˥]ʔã
+e > ẽ / _ʔẽ | _[˩˨˧˥]ʔẽ
+i > ĩ / _ʔĩ | _[˩˨˧˥]ʔĩ
+ɨ > ɨ̃ / _ʔɨ̃ | _[˩˨˧˥]ʔɨ̃
+o > õ / _ʔõ | _[˩˨˧˥]ʔõ
+u > ũ / _ʔũ | _[˩˨˧˥]ʔũ
+
+[stress]
+none
+
+[num]
+%card
+1: iin
+2: uvi
+3: uni
+4: kumi
+5: uʼun
+6: iñu
+7: uxa
+8: una
+9: ììn
+10: uxi[ >>]
+15/15: xaʼun[ >>]
+20/20: oko[ >>]
+40/20: << xiko[ >>]
+400/400: << tuvi[ >>]
+8000/8000: << titni[ >>]
+
+[letters]
+// the Spanish names of the letters
+a = a
+b = be
+c = se
+d = de
+e = e
+f = efe
+g = xe
+h = at͡ʃe
+i = i
+j = xota
+k = ka
+l = ele
+m = eme
+n = ene
+o = o
+p = pe
+q = ku
+r = ere
+s = ese
+t = te
+u = u
+v = ube
+w = doβle u
+x = ekis
+y = je
+z = seta

@@ -1,0 +1,73 @@
+// Pintupi-Luritja (Western Desert language; Papunya, Kintore, Haasts Bluff) in the practical spelling of K. and L. Hansen, used in the schools.
+// Sources: Wikipedia "Pintupi dialect" (letter table, stress, the particle ka) and "Luritja dialect"; K. Hansen in E. Chan, "Numeral Systems of the
+// World's Languages" (rt rn rl are the retroflex sounds, which other books write with a line below: ṯ ṉ ḻ).
+// tj ny ly are laminal, between [t̻] and [c]: written c ɲ ʎ here, as Hansen does. r is ɻ, rr is r. Doubled vowels are long.
+// Stress on the first syllable. Left out: the secondary stress of careful speech, r-coloured vowels before a retroflex, the
+// voiceless short vowel at the end of a clause.
+// e o and the letters below "loans" occur in English names only.
+// No [num]: the language has the words kutju 1 and kutjarra 2; above that English is used.
+name = Pintupi-Luritja
+alias = pintupi luritja
+script = Latn
+thousands = ,
+status = unmeasured
+
+[classes]
+V = a i u aː iː uː ɛ ɔ
+C = p t ʈ c k m n ɳ ɲ ŋ l ɭ ʎ r ɻ w j b d f ɡ h s v z
+
+[pre]
+// the line below: one letter for every way to type it
+ṯ > rt
+ṉ > rn
+ḻ > rl
+t[̱̲] > rt
+n[̱̲] > rn
+l[̱̲] > rl
+
+[map]
+a > a
+i > i
+u > u
+aa > aː
+ii > iː
+uu > uː
+p > p
+t > t
+rt > ʈ
+tj > c
+k > k
+m > m
+n > n
+rn > ɳ
+ny > ɲ
+ng > ŋ
+l > l
+rl > ɭ
+ly > ʎ
+r > ɻ
+rr > r
+w > w
+y > j
+- > 0
+// loans
+b > b
+c > k
+d > d
+e > ɛ
+f > f
+g > ɡ
+h > h
+j > c
+o > ɔ
+q > k
+s > s
+v > v
+x > ks
+z > z
+
+[stress]
+initial
+
+[clitics]
+ka

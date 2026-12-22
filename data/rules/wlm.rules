@@ -1,0 +1,223 @@
+// Middle Welsh (12th to 14th centuries) in the spelling of the manuscripts, as the editions print it.
+// Sources: Wikipedia "Middle Welsh" (phonology, letters, numerals), Wiktionary "Appendix:Middle Welsh pronunciation".
+// Differences from modern Welsh in the letters: u is ʉ or the consonant v, w is u or w, d is ð inside and at the end, t c p
+// are d ɡ b after a vowel, f is v inside and at the end, r at the beginning is voiceless.
+// What the spelling does not show: d after r l (ð here), lenition at the beginning of a word, wy as uɨ̯ or wɨ (gw + y is wɨ),
+// u before a vowel as v or ʉ (v here, but bu- keeps ʉ).
+// Vowels are long in words of one syllable, except before a double consonant or group and before p t k m ŋ.
+name = Middle Welsh
+alias = middle-welsh
+script = Latn
+gold = wlm_latn_broad
+thousands = ,
+
+[classes]
+V = a e i o u w y â ê î ô û ŵ ŷ
+A = a e i o y â ê î ô û ŷ
+C = b c d f g h j k l m n p q r s t v x z
+SV = a e i ɨ ʉ u o
+LV = aː eː iː ɨː ʉː uː oː
+K = b d ɡ p t k v f θ ð s z χ h l r ɬ r̥ m n ŋ m̥ n̥ ŋ̥ j w
+LK = b d ɡ v ð θ s χ l n r
+
+[pre]
+’ > '
+' > 0
+ỻ > ll
+ỽ > w
+ſ > s
+// v and u are one letter: the consonant stands beside a vowel, the vowel between consonants
+v > u / {C}_{C} | {C}_# | #_[nm]
+v > u / {A}_{C} | {A}_#
+uu > vu / #_
+u > v / #_{V} | #_[lru] | {V}_{V} | [lrndsgm]_{A} | m_u
+u > v / [aeo]_{A}
+// w is a consonant before a vowel, after g also before y, and before r l n with a vowel (gwreic, gwlat, gwnaeth); elsewhere the vowel u, or the second half of a diphthong
+w > ẇ / #_[aeio] | #g_{A} | #g?_[rln]{V} | {C}_[aeio] | n_yb | ch_{A} | {A}_[aeio] | e_y | {V}[lrn]_#
+
+[map]
+a > a
+e > e
+i > i
+i > j / _[aeouw] | {C}_{A}
+o > o
+u > ʉ
+w > u
+ẇ > w
+// y: ə, and ɨ in the last syllable; before a vowel the consonant
+y > ə
+y > ɨ / _{C}*#
+y > j / _{V}
+yw > ɨ u̯
+yẇ > ə w
+ae > a ɨ̯
+ay > a ɨ̯
+ai > a i̯
+au > a ʉ̯
+aw > a u̯
+aẇ > a w
+ei > e i̯
+ey > e i̯ / _{C}
+eu > e ʉ̯
+ew > e u̯
+iw > i u̯
+oe > o ɨ̯
+oy > o ɨ̯
+wy > u ɨ̯
+uw > ʉ u̯
+â > aː
+ê > eː
+î > iː
+ô > oː
+û > ʉː
+ŵ > uː
+ŷ > ɨː
+b > b
+bb > b
+c > k
+c > ɡ / {V}_# | {V}_{V}
+cc > k
+ch > χ
+d > ð
+d > d / #_ | [nsm]_ | _[rlw]{V}
+dd > ð
+f > v
+f > f / #_
+ff > f
+g > ɡ
+ng > ŋ
+gh > ŋ̥
+ngh > ŋ̥
+h > h
+j > d͡ʒ
+k > k
+kk > k
+l > l
+ll > ɬ
+m > m
+mm > mː
+mh > m̥
+n > n
+n > ŋ / _[ck]
+nn > nː
+nh > n̥
+p > p
+p > b / {V}_# | {V}_{V} | {V}_l
+pp > p
+ph > f
+q > k
+r > r
+r > r̥ / #_
+rh > r̥
+rr > rː
+s > s
+ss > s
+t > t
+t > d / {V}_# | {V}_{V} | {V}_[lnrh]
+tt > t
+th > θ
+v > v
+x > k s
+z > z
+
+[stress]
+// verbs in -hau
+-1 / h_ʉ̯#
+penult
+
+[final]
+ˈ{SV} > ˈ{LV} / #{K}*_# | #{K}*_{LK}#
+mː > m
+nː > n
+rː > r
+
+[clitics]
+y yr yn yg ym a ac ar o am vy uy dy na ny neu nac or ir
+
+[words]
+y ə
+yr ər
+yn ən
+ym əm
+yg əŋ
+ny ni
+yd əd
+
+[num]
+%m
+0: dim
+1: un
+2: deu
+3: tri
+4: pedwar
+5: pymp
+6: chwech
+7: seith
+8: wyth
+9: naw
+10: dec
+11: un ar dec
+12: deudec
+13: tri ar dec
+14: pedwar ar dec
+15: pymthec
+16: >%e> ar bymthec
+20: ugeint
+21/20: >> ar hugeint
+40: deugeint
+41/20: >> a deugeint
+60: trugeint
+61/20: >> a thrugeint
+80: pedwar ugeint
+81/20: >> a phedwar ugeint
+100: cant[ >%a>]
+200: deucant[ >%a>]
+300: trychant[ >%a>]
+400: <%c<cant[ >%a>]
+600: <%c<chant[ >%a>]
+700: <%c<cant[ >%a>]
+1000: mil[ >%a>]
+2000: dwy vil[ >%a>]
+3000: teir mil[ >%a>]
+4000: pedeir mil[ >%a>]
+5000: <%c< mil[ >%a>]
+// no source at hand gives the million: the digits are read
+1000000: =%none=
+// 16 to 19: one to four on fifteen
+%e
+6: un
+7: deu
+8: tri
+9: pedwar
+// before a noun
+%c
+0: =%m=
+5: pym
+6: chwe
+7: =%m=
+// after "and": ac before a vowel, a with the spirant of p t c before a consonant
+%a
+1: ac un
+2: a deu
+3: a thri
+4: a phedwar
+5: a phymp
+6: a =%m=
+8: ac wyth
+9: a =%m=
+11: ac un ar dec
+12: a deudec
+13: a thri ar dec
+14: a phedwar ar dec
+15: a phymthec
+16: ac un ar bymthec
+17: a deu ar bymthec
+18: a thri ar bymthec
+19: a phedwar ar bymthec
+20: ac ugeint
+21: a =%m=
+100: a chant[ >%a>]
+200: a =%m=
+
+[symbols]
+& = a

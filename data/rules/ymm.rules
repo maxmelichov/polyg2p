@@ -1,0 +1,102 @@
+// Maay (Af-Maay, southern Somalia), Latin script: Elif Maay of 1993 with its later variants. y after a consonant is the sixth
+// vowel, [ɨ]; doubled vowels are long. b d g between vowels are [β ð ɣ], at the end of a word [p t k]; a nasal at the end is [ŋ].
+// Sources: National Academy of Maay Culture and Sciences, "Elif Maay Standardization efforts" (alphabet; y, ng, yc);
+// biyoonool.com, "Official Maay Alphabet" and its two charts (ny, gn, é); afmaymay.blogspot.com, "The May-May Alphabet"
+// (dh gh jh are implosives, sounds of b d g m n by position, letters of loans); M. Paster, "Aspects of Maay phonology and
+// morphology", Studies in African Linguistics 35 (2006) (sound inventory, lenition, final nasals, stress); Wikipedia "Maay Maay".
+// The sources differ in two letters. gh is an implosive in the May-May alphabet, which has no q; here, where q is also a letter,
+// it is the fricative. q is the uvular stop of central Maay; in Lower Jubba it is [ɠ].
+// Stress: on the last syllable of the root, but weak and often not to be heard (Paster), and the root cannot be seen in the
+// spelling, so no stress is written. No [num]: no source with the number words was opened.
+name = Maay
+alias = maay af-maay mai-mai
+script = Latn
+thousands = ,
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+V = a e i o u ɨ aː eː iː oː uː
+K = b c d f g h j k l m n p q r s t v w x z ʼ
+
+[pre]
+é > e
+gn > ny / _[aeiou]
+ny > ɲ / _[aeiou]
+yc > ɲ
+y > ɨ / {K}_~[aeiou]
+yy > ɨ / {K}_~[aeiou]
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+ɨ > ɨ
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+b > b
+t > t
+j > d͡ʒ
+jh > ʄ
+d > d
+th > ð
+r > r
+s > s
+sh > ʃ
+dh > ɗ
+g > ɡ
+gh > ɣ
+f > f
+q > q
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+ɲ > ɲ
+w > w
+h > h
+y > j
+ʼ > ʔ
+p > p
+v > v
+z > z
+ch > t͡ʃ
+x > h
+kh > k
+c > 0
+bb > bː
+dd > dː
+gg > ɡː
+ll > lː
+mm > mː
+nn > nː
+rr > rː
+ss > sː
+tt > tː
+kk > kː
+qq > qː
+ff > fː
+ww > wː
+yy > jː
+jj > d͡ʒː
+- > 0
+
+[post]
+n > m / _[bp]
+n > ŋ / _[ɡkq]
+b > β / {V}_{V}
+d > ð / {V}_{V}
+ɡ > ɣ / {V}_{V}
+b > p / _#
+d > t / _#
+ɡ > k / _#
+[mn] > ŋ / _#
+
+[stress]
+none

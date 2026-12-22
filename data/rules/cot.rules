@@ -1,0 +1,69 @@
+// Caquinte (Kakinte, Peru), the Spanish-like spelling of the school and Bible texts (c qu v gu j); k w h of newer spellings are read too.
+// Sources: SAPhon, the South American phonological inventory database, Berkeley, "Caquinte" (sounds after O'Hagan 2020 and Swift 1988);
+// word pairs of spelling and transcription in Chan's "Numeral Systems of the World's Languages", "Caquinte" (oshequi, mavite [maβite]).
+// The spelling itself is described nowhere we could open; the letters are those of the related Asháninka and Nomatsiguenga (cni, not).
+// v = [β], j = [h], g = [ɡ], ty = [tʲ], ry = [ɾʲ], sh ch ts; n takes the place of the next consonant. Stress is not described: none is written.
+// No [num]: native number words are 1 and 2 only.
+name = Caquinte
+alias = kakinte poyenisati
+script = Latn
+thousands = ,
+status = unmeasured
+
+[classes]
+V = a e i o u
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > o
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+á > a
+é > e
+í > i
+ó > o
+ú > o
+b > β
+v > β
+c > k
+c > s / _[eiéí]
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+gu > ɡ / _[eiéí]
+h > h
+hu > w / _[aeiáéí]
+j > h
+k > k
+l > ɾ
+m > m
+n > n
+n > m / _[pbvm]
+n > n / _ch | _c[ei]
+n > ŋ / _[cqkg]
+ñ > ɲ
+ny > ɲ
+p > p
+q > k
+qu > k
+r > ɾ
+ry > ɾʲ
+s > s
+sh > ʃ
+t > t
+ts > t͡s
+ty > tʲ
+w > w
+x > ʃ
+y > j
+z > s
+- > 0
+
+[stress]
+none

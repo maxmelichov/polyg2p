@@ -1,0 +1,108 @@
+// Cashinahua (Hãtxa Kuĩ, Huni Kuin; Peru and Brazil): the SIL spelling of Peru (ch j v x), the official Peruvian alphabet of 2012 (tx h w x sh) and the
+// tilde of Brazilian texts.
+// Sources: Wikipedia "Hãtxa Kuĩ" (sounds after Kensinger 1963, d between vowels) and es.wikipedia "Idioma cashinahua" (alphabet, nasal an in un);
+// native-languages.org, "Cashinahua Pronunciation and Spelling Guide" (letter by letter); C. González, "Laryngeals and prosody in Panoan" (stress and
+// final sounds, after Camargo 1992).
+// e is ɨ (Kensinger wrote ʌ), j is h, x is ʂ, v is w; d between vowels is ɾ, which is what is heard more often. u is between u and o.
+// n after a vowel and not before one makes the vowel nasal.
+// Stress always on the last syllable. The glottal stop that closes a final stressed oral vowel is not written here.
+// No [num]: no source found.
+name = Cashinahua
+alias = kaxinawa huni-kuin hantxa-kuin
+script = Latn
+thousands = ,
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+O = a i ɨ u o
+N = ã ĩ ɨ̃ ũ õ
+V = {O} {N}
+C = p t k b d ɾ t͡s t͡ʃ s ʂ ʃ h m n w j ʔ f ɡ l r ɲ
+
+[pre]
+[ꞌʔ] > ʼ
+
+[map]
+a > a
+e > ɨ
+i > i
+u > u
+o > o
+á > ˈa
+é > ˈɨ
+í > ˈi
+ó > ˈo
+ú > ˈu
+ã > ã
+ẽ > ɨ̃
+ĩ > ĩ
+õ > õ
+ũ > ũ
+b > b
+ch > t͡ʃ
+tx > t͡ʃ
+d > d
+h > h
+j > h
+k > k
+m > m
+n > n
+p > p
+s > s
+sh > ʃ
+t > t
+ts > t͡s
+v > w
+w > w
+x > ʂ
+y > j
+ʼ > ʔ
+- > 0
+// loans
+c > k
+c > s / _[ei]
+f > f
+g > ɡ
+hu > w / _[aei]
+l > l
+ñ > ɲ
+qu > k / _[ei]
+q > k
+r > ɾ
+z > s
+
+[post]
+{O}n > {N} / _(#|{C})
+d > ɾ / {V}_{V}
+
+[stress]
+final
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = e
+f = ˈefe
+g = xe
+h = ˈat͡ʃe
+i = i
+j = xˈota
+k = ka
+l = ˈele
+m = ˈeme
+n = ˈene
+o = o
+p = pe
+q = ku
+r = ˈere
+s = ˈese
+t = te
+u = u
+v = be
+w = dˈoble u
+x = ˈekis
+y = je
+z = sˈeta

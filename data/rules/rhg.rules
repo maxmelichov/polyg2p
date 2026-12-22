@@ -1,0 +1,151 @@
+// Rohingya, in the Latin alphabet Rohingyalish and in the Hanifi Rohingya script.
+// Sources: Wikipedia "Rohingya language" (sounds, letters and digraphs of the Latin alphabet, long vowels, accents), "Hanifi Rohingya script"
+// (letter table with Latin and IPA values, tone signs). The palatal stops of the letter tables are the affricates of the table of sounds.
+// The accent is a tone: á short high ˥, áa long falling ˥˩, aá long rising ˨˦. ñ makes the vowel before it nasal. o is ɔ, ou is o.
+// No stress mark is written: the sources call the accented vowel both high and stressed.
+name = Rohingya
+alias = ruaingga rohingya-latn rhg-rohg rhg-latn
+script = Latn
+thousands = ,
+status = unmeasured  // no public word list with transcriptions
+
+[classes]
+V = a e i o u
+A = á é í ó ú
+P = a e i ɔ u
+N = ã ẽ ĩ ɔ̃ ũ
+G = b c d f g h j k l m n p r s t v w y z
+
+[pre]
+// Hanifi letters into the Latin alphabet; 𐴀 carries a vowel, before a consonant it is a, 𐴢 marks a missing vowel
+('|’|ʼ) > '
+𐴀 > 0 / _[𐴝𐴞𐴟𐴠𐴡𐴤𐴥𐴦]
+𐴀 > a
+𐴁 > b
+𐴂 > p
+𐴃 > t
+𐴄 > th
+𐴅 > j
+𐴆 > ch
+𐴇 > h
+𐴈 > kh
+𐴉 > f
+𐴊 > d
+𐴋 > dh
+𐴌 > r
+𐴍 > ç
+𐴎 > z
+𐴏 > s
+𐴐 > c
+𐴑 > k
+𐴒 > g
+𐴓 > l
+𐴔 > m
+𐴕 > n
+𐴖 > v
+// the second half of a diphthong
+𐴗 > W
+𐴘 > y
+𐴙 > Y
+𐴚 > ng
+𐴛 > ny
+𐴢 > 0
+𐴣 > ñ
+𐴝 > a
+𐴞 > i
+𐴟 > u
+𐴠 > e
+𐴡 > o
+// the vowel of a consonant that is written behind a tone sign, as in 𐴇𐴤𐴞
+𐴤{V} > {A}
+𐴥{V} > {A}{V}
+𐴦{V} > {V}{A}
+{V}𐴤 > {A}
+{V}𐴥 > {A}{V}
+{V}𐴦 > {V}{A}
+(𐴤|𐴥|𐴦) > 0
+{G}𐴧 > {G}{G}
+𐴧 > 0
+
+[map]
+{V} > {P}
+{A} > {P}˥
+{V}ñ > {N}
+{A}ñ > {N}˥
+aa > aː
+áa > aː˥˩
+aá > aː˨˦
+aañ > ãː
+áañ > ãː˥˩
+aáñ > ãː˨˦
+ee > eː
+ée > eː˥˩
+eé > eː˨˦
+eeñ > ẽː
+éeñ > ẽː˥˩
+eéñ > ẽː˨˦
+ii > iː
+íi > iː˥˩
+ií > iː˨˦
+iiñ > ĩː
+íiñ > ĩː˥˩
+iíñ > ĩː˨˦
+oo > ɔː
+óo > ɔː˥˩
+oó > ɔː˨˦
+ooñ > ɔ̃ː
+óoñ > ɔ̃ː˥˩
+oóñ > ɔ̃ː˨˦
+uu > uː
+úu > uː˥˩
+uú > uː˨˦
+uuñ > ũː
+úuñ > ũː˥˩
+uúñ > ũː˨˦
+ou > o
+óu > o˥
+oou > oː
+óou > oː˥˩
+oóu > oː˨˦
+ouñ > õ
+óuñ > õ˥
+b > b
+c > ʃ
+ç > ɽ
+ch > t͡ʃ
+d > d
+dh > ɖ
+dz > d
+f > f
+g > ɡ
+h > h
+h' > h
+j > d͡ʒ
+k > k
+kh > x
+l > l
+m > m
+n > n
+n > ɳ / _dh | _th
+ng > ŋ
+ny > ɲ
+p > p
+q > q
+r > ɾ
+s > s
+t > t
+th > ʈ
+ts > t
+v > v
+w > w
+W > u̯
+Y > i̯
+x > k s
+y > j
+z > z
+ñ > n / #_
+' > 0
+- > 0
+
+[stress]
+none

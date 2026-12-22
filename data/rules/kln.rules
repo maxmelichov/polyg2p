@@ -1,0 +1,130 @@
+// Kalenjin (Nandi, Kipsigis, Keiyo, Tugen; Kenya), the common spelling of the Bible and schools and the one of Creider's Nandi grammar.
+// Sources: Wikipedia "Nandi–Markweta languages" (sounds, voicing of k and p between vowels, nasals) and "Naandi language" (letters after Creider 1989);
+// A. C. Hollis, "The Nandi" (1909): ng in two values, stops after nasals, accent, numbers.
+// ng' is ŋ, ng is ŋɡ. k and p are voiced between vowels, all stops after a nasal; b d g j are read as written. Doubled vowels are long.
+// The spelling does not show the tongue root (two sets of five vowels) or tone. No stress mark (Hollis: all syllables alike).
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Nandi", and Hollis. Thousands take the number after them, as
+// hundreds do. Zero is the English word.
+name = Kalenjin
+alias = nandi kipsigis niq sgc eyo tuy kln-ke
+script = Latn
+status = unmeasured
+thousands = ,
+
+[classes]
+V = a e i o u aː eː iː oː uː
+N = m n ɲ ŋ
+P = p t k t͡ʃ
+B = b d ɡ d͡ʒ
+
+[pre]
+[’ʼ‘`ʔ] > '
+ng' > ŋ
+ny' > ny
+// the apostrophe at the end of a word is lost as a quote mark
+ng > ŋ / _#
+
+[map]
+a > a
+aa > aː
+e > e
+ee > eː
+i > i
+ii > iː
+o > o
+oo > oː
+u > u
+uu > uː
+b > b
+c > t͡ʃ
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+n > ŋ / _[kg]
+ny > ɲ
+ŋ > ŋ
+p > p
+q > k
+r > r
+s > s
+sh > ʃ
+t > t
+v > v
+w > w
+x > ks
+y > j
+z > z
+' > 0
+- > 0
+
+[post]
+k > ɡ / {V}_{V}
+p > b / {V}_{V}
+{P} > {B} / {N}_
+
+[stress]
+none
+
+[symbols]
+& = ak
++ = ak
+
+[num]
+%card
+0: zero
+1: akeenge
+2: aeng'
+3: somok
+4: ang'wan
+5: muut
+6: lo
+7: tisap
+8: sisiit
+9: sokool
+10: taman[ ak >>]
+20: tiptem[ ak >>]
+30: sosom[ ak >>]
+40: artam[ ak >>]
+50: konom[ ak >>]
+60: tamanwakik <<[ ak >>]
+100: pokol[ ak >>]
+200: pokol <<[ ak >>]
+1000: elepu[ ak >>]
+2000: elepu <<[ ak >>]
+1000000: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

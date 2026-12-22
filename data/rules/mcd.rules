@@ -1,0 +1,100 @@
+// Sharanahua (with Marinahua, Mastanahua; Peru) in its official alphabet, that of the SIL books.
+// Sources: "Vamos a leer en sharanahua" (Ministerio de Educación and ILV, 1999: a reader's guide to every letter, m n and the nasal vowels);
+// Wikipedia "Sharanawa language" (sounds after Pike and Scott 1962) and es.wikipedia "Idioma sharanahua" (alphabet); native-languages.org,
+// "Sharanahua Pronunciation and Spelling Guide".
+// u is ɨ; o is between o and u, written u here as in the sound table; f is ɸ, j is h, hu is w.
+// m and n are mb nd before an oral vowel and m n before a nasal one; n after a vowel and not before one is the nasal vowel.
+// sh is ʃ; before a some words have ʂ, which the spelling does not show.
+// Tone: high and low, not written and not marked; a written acute is ˥. No stress is given.
+// No [num]: fusti 1 and rafu 2; above that Spanish is used (M. Scott in E. Chan, "Numeral Systems of the World's Languages").
+name = Sharanahua
+alias = sharanawa marinahua
+script = Latn
+thousands = ,
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+O = a i ɨ u e
+N = ã ĩ ɨ̃ ũ ẽ
+V = {O} {N}
+C = p t k ɸ s ʃ ʂ h m n w ɾ j t͡s t͡ʃ b d ɡ l ɲ r
+
+[map]
+a > a
+i > i
+o > u
+u > ɨ
+á > a˥
+í > i˥
+ó > u˥
+ú > ɨ˥
+c > k
+ch > t͡ʃ
+f > ɸ
+hu > w / _[aiueáíúé]
+h > h
+j > h
+k > k
+m > m
+n > n
+p > p
+qu > k / _[eiéí]
+q > k
+r > ɾ
+s > s
+sh > ʃ
+t > t
+ts > t͡s
+w > w
+x > ʂ
+y > j
+- > 0
+// loans
+b > b
+d > d
+e > e
+é > e˥
+g > ɡ
+l > l
+ñ > ɲ
+rr > r
+v > b
+z > s
+
+[post]
+{O}n > {N} / _(#|{C})
+{O}˥n > {N}˥ / _(#|{C})
+m > mb / _{O}
+n > nd / _{O}
+
+[stress]
+none
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = e
+f = ˈefe
+g = xe
+h = ˈat͡ʃe
+i = i
+j = xˈota
+k = ka
+l = ˈele
+m = ˈeme
+n = ˈene
+o = o
+p = pe
+q = ku
+r = ˈere
+s = ˈese
+t = te
+u = u
+v = be
+w = dˈoble u
+x = ˈekis
+y = je
+z = sˈeta

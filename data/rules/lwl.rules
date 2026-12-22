@@ -1,0 +1,186 @@
+// Eastern Lawa (Bo Luang, Thailand), Thai letters.
+// Sources: Thai Wikipedia "ภาษาเลอเวือะ", which gives the letter and vowel tables of the Royal Society of Thailand (manual of 2015, made for
+// Western Lawa) and the additions for Eastern Lawa (ฌ is ʄ, อฺ and เาฺะ are ɒ, vowel sequences with a hyphen), and the Eastern sounds (บ ด are
+// ɓ ɗ, ฮ + sonorant is voiceless); E. Munn, "A Phonological Reanalysis of Eastern Lawa" (JSEALS 10, 2017), as cited there;
+// Wikipedia "Lawa language" (stress on the last syllable, presyllables with ə).
+// บ ด are p t at the end of a syllable; a line under บ ด ฆ writes mb nd ŋɡ; a short vowel without a final consonant ends in ʔ.
+// Vowel length does not contrast. ซ ล อ before the first consonant of a word are presyllables sə lə ʔə.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Eastern Lawa" (G. Blok), written by the same tables,
+// without the creaky voice.
+name = Eastern Lawa
+alias = lawa bo-luang lwl-th
+script = Thai
+thousands = ,
+gold = lwl_thai_broad
+
+[classes]
+// ฃ is no letter of Lawa: it stands here for the hyphen of vowel sequences; ʼ and ̱ belong to the consonant
+C = ก ค ฆ ง จ ช ซ ฌ ญ ด ต ท น บ ป พ ฟ ม ย ร ล ว ฮ อ ฃ B D G M N Ŋ Ñ L R Ḿ Ń Ǵ Ĺ Ý
+F = เ แ โ ไ
+K = ก ค ต ท ป พ B G
+Q = ร ล
+S = ะ ั า ิ ี ึ ื ุ ู ็ ำ
+// finals
+X = ก ง จ ญ ด น บ ม ย ว ฮ
+// vowels, and the same as second part of a sequence
+V = i e ɛ a ɨ ə u o ɔ ɒ
+W = i̯ e̯ ɛ̯ a̯ ɨ̯ ə̯ u̯ o̯ ɔ̯ ɒ̯
+
+[text]
+-อ > ฃ / {letter}_
+-แอ > แฃ / {letter}_
+-เอ > เฃ / {letter}_
+-โอ > โฃ / {letter}_
+
+[pre]
+[’'‘`] > ʼ
+์ > 0
+บ̱ > B
+ด̱ > D
+ฆ̱ > G
+ฆ > G
+ʼม > Ḿ
+ʼน > Ń
+ʼง > Ǵ
+ʼล > Ĺ
+ʼย > Ý
+ʼ > 0
+// voiceless sonorants at the beginning of a syllable
+ฮม > M / (#|ะ){F}?_~#
+ฮน > N / (#|ะ){F}?_~#
+ฮง > Ŋ / (#|ะ){F}?_~#
+ฮญ > Ñ / (#|ะ){F}?_~#
+ฮล > L / (#|ะ){F}?_~#
+ฮร > R / (#|ะ){F}?_~#
+// a vowel sign written first goes behind its consonant, and behind a cluster
+{F}{C} > {C:2}{F:1}
+{K}{F}{Q} > {K:1}{Q:3}{F:2} / _({S}|อ|{X}(#|{C}|{F}))
+
+[map]
+ก > k
+ค > kʰ
+G > ŋɡ
+ง > ŋ
+จ > c
+ช > cʰ
+ซ > s
+ซ > sə / _{C}
+ฌ > ʄ
+ญ > ɲ
+ด > ɗ
+ด > t / {S}_~({S}|{F}|อ|ว{X}#) | [อเแโวฺ]_~({S}|{F}|อ) | เีย_
+D > nd
+ต > t
+ท > tʰ
+น > n
+บ > ɓ
+บ > p / {S}_~({S}|{F}|อ|ว{X}#) | [อเแโวฺ]_~({S}|{F}|อ) | เีย_
+B > mb
+ป > p
+พ > pʰ
+ฟ > f
+ม > m
+ย > j
+ร > r
+ล > l
+ล > lə / #_[ฮงนมญย] | #_อ({S}|{F}|อ)
+ว > w
+// between consonants ว is the vowel ua
+ว > ua̯ / {C}_{X}~({S}|{F}|อ)
+ฮ > h
+M > m̥
+N > n̥
+Ŋ > ŋ̥
+Ñ > ɲ̥
+L > l̥
+R > r̥
+Ḿ > ˀm
+Ń > ˀn
+Ǵ > ˀŋ
+Ĺ > ˀl
+Ý > ˀj
+ฃ > ˥
+// อ is a glottal stop before a vowel, a presyllable before a consonant at the beginning of a word, else a vowel
+อ > ɔ
+อ > ʔ / _{S} | _{F} | _อ | _ว{C}
+อ > ʔə / #_{C}{S} | #_{C}{F} | #_{C}อ | #_{C}{Q} | {S}_{C}({S}|{F}|อ)
+อฺ > ɒ
+ะ > aʔ
+ะ > a / _{C}
+ั > a
+า > a
+ำ > am
+ิ > i
+ี > i
+ึ > ɨ
+ื > ɨ
+ือ > ɨ
+ุ > u
+ู > u
+ิ > iʔ / _#
+ึ > ɨʔ / _#
+ุ > uʔ / _#
+เ > e
+เะ > eʔ
+แ > ɛ
+แะ > ɛʔ
+โ > o
+โะ > oʔ
+เาะ > ɔʔ
+เาฺะ > ɒʔ
+เฺาะ > ɒʔ
+เอ > ə
+เอะ > əʔ
+เิ > ə
+เีย > ia̯
+เียะ > ia̯ʔ
+เือ > ɨa̯
+เือะ > ɨa̯ʔ
+ัว > ua̯
+ัวะ > ua̯ʔ
+ไ > aj
+เา > aw
+ๆ > 0
+
+[post]
+// the second vowel of a sequence is not a syllable of its own
+˥{V} > {W}
+˥ > 0
+
+[stress]
+final
+
+[num]
+1: เตะ
+2: ละอา
+3: ละออฃี
+4: ปาฃืง
+5: พวน
+6: เลฮ
+7: อา เลฮ
+8: ซา เตะ
+9: ซา ตาฃืญ
+10: กัว[ >%u>]
+20: งา[ >%u>]
+30: งูฃเ[ >%u>]
+40: ระ ปาฃืง[ >%u>]
+50: ระ พวน[ >%u>]
+60: ลัง กเล[ >%u>]
+70: อัง กเล[ >%u>]
+80: ระ ตาฃิ[ >%u>]
+90: ระ ตาฃืญ[ >%u>]
+100: ติ อาเยือ[ >>]
+200: ละ อาเยือ[ >>]
+300: << อาเยือ[ >>]
+1000: ติ เพือน[ >>]
+2000: << เพือน[ >>]
+%u
+1: ละ เตะ
+2: ละอา
+3: ละออฃี
+4: ระ ปาฃืง
+5: ระ พวน
+6: ละ เลฮ
+7: ละ อา เลฮ
+8: ซา ตาฃิ
+9: ซา ตาฃืญ

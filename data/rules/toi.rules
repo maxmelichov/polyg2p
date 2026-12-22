@@ -1,0 +1,170 @@
+// Tonga (Chitonga, Zambia and Zimbabwe), the orthography approved by the Zambian Ministry of Education (1977).
+// Sources: French Wikipedia "Orthographe des langues de Zambie" (letter table after S. Chimuka 1977: b β, bb b, c or cc t͡ʃ, k ɣ, kk k, hh ɦ, ŋ);
+// Wikipedia "Tonga language (Zambia and Zimbabwe)" (consonants with prenasal stops, sʲ zʲ, vowel length).
+// After a nasal b and k are stops. sy zy are sʲ zʲ. ng' is a common way to type ŋ. Other double consonants are read as one.
+// Tone is not in the spelling and is not written. Spellings vary between writers.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "ChiTonga" (M. Wakumelo), in this spelling: 1 to 100, 200, 1000 and
+// 2000; the units after ten carry a-. The source gives bare stems for 1 to 5 (-mwe, -bile, -tatu);
+// said alone they are built here: the forms after ten without a- (komwe, tobile, tutatu). Hundreds and thousands from 6 on follow the pattern of the tens
+// (makumi ali ...); the million is the English loan.
+name = Tonga (Zambia)
+alias = chitonga citonga toi-zm
+script = Latn
+status = unmeasured
+thousands = ,
+
+[classes]
+V = a e i o u
+
+[pre]
+[’ʼ‘`] > '
+ng' > ŋ
+' > 0
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+b > β
+bb > b
+b > b / m_
+c > t͡ʃ
+cc > t͡ʃ
+ch > t͡ʃ
+d > d
+dd > d
+f > f
+g > ɡ
+gg > ɡ
+h > h
+hh > ɦ
+j > d͡ʒ
+jj > d͡ʒ
+k > ɣ
+kk > k
+k > k / [nŋ]_
+l > l
+ll > l
+m > m
+mm > m
+n > n
+nn > n
+n > ŋ / _[kg]
+ny > ɲ
+ŋ > ŋ
+p > p
+pp > p
+s > s
+ss > s
+sh > ʃ
+sy > sʲ
+t > t
+tt > t
+v > v
+w > w
+ww > w
+y > j
+yy > j
+z > z
+zh > ʒ
+zy > zʲ
+// foreign words
+q > k
+r > r
+x > ks
+
+[post]
+n > ɲ / _(t͡ʃ|d͡ʒ)
+
+[stress]
+none
+
+[num]
+%spellout
+0: zero
+1: komwe
+2: tobile
+3: tutatu
+4: tune
+5: tusanu
+6: cisambomwe
+7: ciloba
+8: lusele
+9: fuka
+10: kkumi[ >%a>]
+20: makumi <%o<[ >%a>]
+60: makumi ali <<[ >%a>]
+100: mwaanda[ >%a>]
+200: myaanda <%yo<[ >%a>]
+600: myaanda ili <<[ >%a>]
+1000: cuulu[ >%a>]
+2000: zyuulu <%zyo<[ >%a>]
+6000/1000: zyuulu zyili <<[ >%a>]
+1000000: miliyoni yomwe[ >%a>]
+2000000: miliyoni <%zyo<[ >%a>]
+%a
+1: akomwe
+2: atobile
+3: atutatu
+4: atune
+5: atusanu
+6: acisambomwe
+7: aciloba
+8: alusele
+9: afuka
+10: a=%spellout=
+%o
+2: obile
+3: otatwe
+4: one
+5: osanwe
+%yo
+2: yobile
+3: yotatwe
+4: yone
+5: yosanwe
+%zyo
+2: zyobile
+3: zyotatwe
+4: zyone
+5: zyosanwe
+6: =%spellout=
+
+[symbols]
+& = a
++ = a
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

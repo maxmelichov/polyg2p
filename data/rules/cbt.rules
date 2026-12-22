@@ -1,0 +1,125 @@
+// Shawi (Kanpunan, Chayahuita), Peru: the older spelling of the Bible and the Declaration of Human Rights (ca qui hua ë o) and the official
+// one of the schools (ka ki wa e u).
+// Sources: L. M. Rojas-Berscia, A. Napurí and L. Wang, "Shawi (Chayahuita)", Journal of the IPA 2018 (sounds, both glottal and h codas);
+// Wikipedia "Shawi language" (official letters); XPF Corpus, "Chayahuita" (Cohen Priva et al.; the older letters, after Hart 1988);
+// E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy; G. and H. Hart).
+// ɘ is written ë or e, o is written o or u (one phoneme). n takes the place of a following stop. An h at the end of a syllable is said
+// where it is written.
+// Stress moves with the morphology and no source gives a rule: none is written. Not shown: voicing of stops (dialects differ), nasal
+// vowels for a last n (varies), s as ʃ before i.
+name = Shawi
+alias = shawi chayahuita kanpunan cbt-pe
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+decimal = koma
+thousands = ,
+
+[classes]
+V = a e i o u ë á é í ó ú
+
+[pre]
+ë́ > ë
+
+[map]
+a > a
+á > a
+e > ɘ
+é > ɘ
+ë > ɘ
+i > i
+í > i
+o > o
+ó > o
+u > o
+ú > o
+b > b
+c > k
+c > s / _[eiéí]
+ch > t͡ʃ
+d > d
+f > ɸ
+g > ɡ
+h > h
+h > 0 / #_
+hu > w / _[aeiëáéí]
+j > h
+k > k
+l > l
+ll > j
+m > m
+n > n
+n > m / _[pb]
+n > ŋ / _[ckqg]~h
+n > n / _ch
+ñ > ɲ
+p > p
+qu > k / _[eiëéí]
+q > k
+r > ɾ
+rr > r
+s > s
+sh > ʃ
+t > t
+v > w
+w > w
+x > k s
+y > j
+z > s
+ʼ > ʔ
+- > 0
+
+[stress]
+none
+
+[num]
+// 0 is the Spanish word. The list of the source ends at 2000; 3000 to 999,999 follow its pattern. No source at hand gives the million: from
+// 1,000,000 on the digits are read.
+0: sero
+1: aʼnaʼ
+2: catoʼ
+3: cara
+4: catapini
+5: aʼnatërapoʼ
+6: saota
+7: canchisë
+8: posa
+9: iscon
+10: shonca[ >>]
+20: cato shonca[ >>]
+30: << shonca[ >>]
+100: pasa[ >>]
+200: cato pasa[ >>]
+300: << pasa[ >>]
+1000: huaranka[ >>]
+2000: cato huaranka[ >>]
+3000: << huaranka[ >>]
+1000000: =%none=
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = e
+f = ˈefe
+g = xe
+h = ˈat͡ʃe
+i = i
+j = ˈxota
+k = ka
+l = ˈele
+m = ˈeme
+n = ˈene
+o = o
+p = pe
+q = ku
+r = ˈere
+s = ˈese
+t = te
+u = u
+v = ˈuβe
+w = ˈdoβleβe
+x = ˈekis
+y = je
+z = ˈseta

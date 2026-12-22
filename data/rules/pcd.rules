@@ -1,0 +1,221 @@
+// Picard in the Feller-Carton spelling (F. Carton, 1963), the one in common use since; Picard has no official norm.
+// Sources: French Wikipedia "Système Feller", section "Adaptation Feller-Carton" (tables of letters with IPA, silent finals, s between
+// vowels), and "Picard" (nn nm mm after a vowel mark a nasal vowel); Chan's "Numeral Systems of the World's Languages" (Numeralbank copy),
+// "Picard" (J.-M. Eloy), for the numbers, written here so that the letters give his transcription.
+// Final c d g p r s t x z are silent, -er -ez are e; a final e only makes the consonant before it heard. an am ã, in im ɛ̃, on om ɔ̃, én ém un œ̃.
+// eu is ø at the end of a word and œ elsewhere (the table gives both), o is ɔ (also o in the table), r is ʁ. The spellings oé oai are wɛ.
+// Stress on the last syllable, as in French; no description of it was found.
+name = Picard
+alias = pcd-fr pcd-be chti
+script = Latn
+status = unmeasured
+
+[classes]
+V = a e i o u y à â é è ê î ô û ŷ ï å æ œ
+C = b c ç d f g h j k l m n p q r s t v w x z
+F = e i y é è ê î ŷ
+
+[pre]
+' > 0
+n·n > nn
+n.n > nn
+
+[map]
+a > a
+à > a
+â > aː
+å > ɑ
+æ > e
+ai > ɛ
+ay > aj
+aw > aw
+au > o
+an > ã / _{C} | _#
+ann > ãn
+anm > ãm
+anmm > ãm
+amm > ãm
+am > ã / _[bp]
+ainn > ɛ̃n
+ain > ɛ̃ / _{C} | _#
+b > b
+bb > b
+c > k
+c > s / _{F}
+cc > k
+ç > s
+ch > ʃ
+tch > t͡ʃ
+d > d
+dd > d
+dj > d͡ʒ
+e > ə
+e > 0 / {V}{C}+_# | {V}{C}+_s# | {V}_# | {V}_s#
+e > ɛ / _{C}{C} | _{C}#
+es > e / #{C}_#
+es > e / #{C}h_#
+ez > e / _#
+er > e / {C}_# | {V}_#
+é > e
+è > ɛ
+ê > ɛː
+eau > o
+ew > ɛw
+eu > œ
+eu > ø / _# | _s# | _x# | _t#
+eû > øː
+euy > œj
+ey > ɛj
+én > œ̃ / _{C} | _#
+énn > œ̃n
+ém > œ̃ / _[bp]
+en > ã / _{C}
+f > f
+ff > f
+g > ɡ
+g > ʒ / _{F}
+gn > ɲ
+gu > ɡ / _{F}
+h > h
+i > i
+i > j / {C}_{V}
+// the final e is silent, the vowel before it stays
+ie > i / _# | _s#
+ï > j
+î > iː
+in > ɛ̃ / _{C} | _#
+inn > ɛ̃n
+inm > ɛ̃m
+im > ɛ̃ / _[bp]
+imm > ɛ̃m
+ien > jɛ̃ / _{C} | _#
+ienn > jɛ̃n
+j > ʒ
+k > k
+l > l
+ll > l
+m > m
+mm > m
+n > n
+nn > n
+o > ɔ
+ô > oː
+œ > e
+œu > œ
+oi > wa
+oé > wɛ
+oè > wɛ
+oai > wɛ
+oin > wɛ̃ / _{C} | _#
+oinn > wɛ̃n
+on > ɔ̃ / _{C} | _#
+onn > ɔ̃n
+onm > ɔ̃m
+omm > ɔ̃m
+om > ɔ̃ / _[bp]
+ou > u
+ou > w / _{V}
+oue > u / _# | _s#
+oû > uː
+p > p
+pp > p
+ph > f
+q > k
+qu > k
+r > ʁ
+rh > ʁ
+rr > ʁ
+s > s
+s > z / {V}_{V}
+ss > s
+t > t
+tt > t
+th > t
+u > y
+u > ɥ / _[iîéè]
+û > yː
+un > œ̃ / _{C} | _#
+unn > ɛ̃n
+v > v
+w > w
+x > ks
+y > i
+y > j / _{V} | {V}_
+ŷ > iː
+z > z
+c > 0 / _s?#
+d > 0 / _s?#
+g > 0 / _s?#
+p > 0 / _s?#
+r > 0 / _s?#
+s > 0 / _#
+t > 0 / _s?#
+x > 0 / _#
+z > 0 / _#
+
+[post]
+n > ŋ / _[ɡk]
+
+[stress]
+final
+
+[words]
+pour puʁ
+par paʁ
+pèr pɛʁ
+et e
+ch' ʃ
+
+[clitics]
+el ech ej ed eq em et t' d' l' j' qu' in un eune ches chés des dés les lés pou pa par à a i al ale o os is ne n' ni dins sus aveuc que qui mi ti
+
+[num]
+0: zérô
+1: in
+2: deu
+3: troé
+4: cate
+5: chonk
+6: sisse
+7: sète
+8: uite
+9: neufe
+10: disse
+11: onze
+12: douze
+13: trèze
+14: catorze
+15: tchinze
+16: sèze
+17: dissète
+18: dizuite
+19: dizneufe
+20: vinte
+21: vinte et in
+22: vinn>>
+28: vintuite
+29: vintneufe
+30: trinte
+31: trinte et in
+32: trinte >>
+40: carante
+41: carante et in
+42: carante >>
+50: chincante
+51: chincante et in
+52: chincante >>
+60: swèchante
+61: swèchante et in
+62: swèchante >>
+70/60: swèchinn>>
+80: catrevin
+81/80: catrevin >>
+100: chin[ >>]
+200: << chin[ >>]
+1000: mile[ >>]
+2000: << mile[ >>]
+1000000: in milion[ >>]
+2000000: << milions[ >>]
+
+[symbols]
+& = et

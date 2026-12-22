@@ -1,0 +1,70 @@
+// North Bolivian Quechua (La Paz: Apolo, Charazani) in the five-vowel Bolivian spelling: aspirates ph th chh kh qh and ejectives
+// pʼ tʼ chʼ kʼ qʼ; j is [h] before a vowel; at the end of a syllable j stands for the fricatives of q [χ] and k [x], and the letter
+// does not say which: it is read [χ], but [x] in uj "one" and before a k. sh is [ʃ].
+// Sources: Wikipedia "South Bolivian Quechua" (sounds, fricatives at the end of a syllable, nasals, open vowels, stress on the
+// penult) and "North Bolivian Quechua"; Numeralbank copy of Chan's "Numeral Systems of the World's Languages", "Bolivian Quechua"
+// (M. Hurst, New Tribes Missions; Glottolog: North Bolivian): numbers to 2,000, [ux], [pʰiʃqa], -yoj after ten.
+// Larger numbers are built the same way to 999,999, then read digit by digit. Zero is the Spanish word.
+name = North Bolivian Quechua
+alias = qul-bo
+script = Latn
+thousands = .
+status = unmeasured
+include = quy
+
+[classes]
+Q = χ q qʰ qʼ
+
+[map]
+q > q
+j > h
+j > x / _k | #u_
+j > χ / _{C} | _#
+rr > r
+
+[post]
+q > χ / _{C} | _#
+k > x / _{C} | _#
+
+
+[num]
+%card
+0: sero
+1: uj
+2: iskay
+3: kinsa
+4: tawa
+5: phishqa
+6: sojta
+7: qanchis
+8: pusaj
+9: jisqʼon
+10: chunka[ >%with>]
+20: << chunka[ >%with>]
+100: pachaj[ >%with>]
+200: << pachaj[ >%with>]
+1000: waranqa[ >%with>]
+2000: << waranqa[ >%with>]
+1000000: =%none=
+%with
+1: ujniyoj
+2: iskayniyoj
+3: kinsayoj
+4: tawayoj
+5: phishqayoj
+6: sojtayoj
+7: qanchisniyoj
+8: pusajniyoj
+9: jisqʼonniyoj
+10: chunkayoj
+11: chunka >%with>
+20: <%card< chunkayoj
+21: <%card< chunka >%with>
+100: pachajniyoj
+101: pachaj >%with>
+200: <%card< pachajniyoj
+201/100: <%card< pachaj >%with>
+1000: waranqayoj
+1001: waranqa >%with>
+2000: <%card< waranqayoj
+2001/1000: <%card< waranqa >%with>

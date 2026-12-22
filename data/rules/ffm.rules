@@ -1,0 +1,32 @@
+// Maasina Fulfulde (Fula of Mali, also Burkina Faso, Ghana, Ivory Coast), the Malian Latin alphabet. Based on ff.rules.
+// Sources: Wikipedia "Maasina Fulfulde" (letters with their IPA values: c [t͡ʃ], j [d͡ʒ], ƴ [ʄ], ʼ [ʔ]); numbers: Chan's "Numeral Systems of
+// the World's Languages", "Fulfulde Maasina".
+// Numbers: 30 to 90 are the tens in cappanɗe of the other Fula varieties, which Wikipedia says all speakers understand; the regional
+// words (debe 40, hemre 80) are not used. ujenaaje (thousands) is ud͡ʒenaːd͡ʒ in the source.
+name = Maasina Fulfulde
+alias = maasina masina maasinankoore
+include = ff
+script = Latn
+status = unmeasured
+
+[map]
+ƴ > ʄ
+
+[num]
+%spellout
+1: go'o
+2: ɗiɗi
+3: tati
+4: nay
+5: joy
+6: jeegom
+7: jeɗɗi
+8: jetti
+9: jeenay
+10: sappo[ e >>]
+20: noogay[ e >>]
+30: cappanɗe <<[ e >>]
+100: teemedere[ e >>]
+200: teemedere <<[ e >>]
+1000: ujenere[ e >>]
+2000: ujenaaje <<[ e >>]

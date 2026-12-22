@@ -1,0 +1,116 @@
+// Kannauji (Kanauji), the speech of Kannauj and Kanpur, Devanagari (the letters of Hindi).
+// Source: P. Dwivedi and S. Kar, "Kanauji of Kanpur: A Brief Overview", Acta Linguistica Asiatica 6(1), 2016,
+// doi.org/10.4312/ala.6.1.101-119 (open access): vowels, consonants, the differences from Hindi with examples; also
+// en.wikipedia.org Kannauji_language (read 2026-12-22).
+// From the source: no length marks on vowels; श ष are s (शादी sadi), ज़ is d͡ʒ (ज़हर d͡ʒəhər), फ़ is pʰ (साफ़ sapʰ), ऐ औ are əɪ əʊ
+// (कैसे kəɪse), व is w, ण is n. The change of l to r, of y to d͡ʒ and w to b, and the lost h are irregular there and not made
+// here; writers spell them. The inherent vowel is dropped as in the examples (बादल badəl) and as in Hindi. No list of the
+// number words found: numbers are not read. No stress stated.
+name = Kannauji
+alias = kanauji kannoji bjj-in
+script = Deva
+status = unmeasured
+thousands = ,
+
+[classes]
+C = क ख ग घ ङ च छ ज झ ञ ट ठ ड ढ ण त थ द ध न ऩ प फ ब भ म य र ऱ ल ळ व श ष स ह क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़
+P = k kʰ ɡ ɡʱ ŋ t͡ʃ t͡ʃʰ d͡ʒ d͡ʒʱ n ʈ ʈʰ ɖ ɖʱ n t tʰ d dʱ n n p pʰ b bʱ m j r r l l w s s s h k kʰ ɡ d͡ʒ ɽ ɽʱ pʰ j
+// signs that take the place of the inherent vowel
+M = ा ि ी ु ू े ै ो ौ
+S = ा ि ी ु ू ृ ॄ े ै ो ौ ॅ ॉ ॆ ॊ ॏ ॖ ॗ ऺ ऻ ् ़
+O = ə a ɪ i ʊ u e əɪ̯ o əʊ̯ ɔː ɛː æː ɔ ɛ ɪ̯ ʊ̯
+N = ə̃ ã ɪ̃ ĩ ʊ̃ ũ ẽ əɪ̯̃ õ əʊ̯̃ ɔ̃ː ɛ̃ː æ̃ː ɔ̃ ɛ̃ ɪ̯̃ ʊ̯̃
+V = {O} {N}
+K = k kʰ ɡ ɡʱ ŋ t͡ʃ t͡ʃʰ d͡ʒ d͡ʒʱ n ʈ ʈʰ ɖ ɖʱ t tʰ d dʱ p pʰ b bʱ m j r l w s h ɽ ɽʱ mʱ nʱ ɳʱ lʱ ɭʱ ʋʱ ɾʱ ɳ ɭ
+// second consonants of the clusters that end a word
+E = k kʰ ɡ ɡʱ t͡ʃ t͡ʃʰ d͡ʒ d͡ʒʱ ʈ ʈʰ ɖ ɖʱ t tʰ d dʱ p pʰ b bʱ s
+H = kʰ ɡʱ t͡ʃʰ d͡ʒʱ ʈʰ ɖʱ tʰ dʱ pʰ bʱ
+U = k ɡ t͡ʃ d͡ʒ ʈ ɖ t d p b
+
+[text]
+// joiners; a colon typed for visarga
+[‌‍] > 0
+: > ः / {letter}_{letter}
+
+[pre]
+// a nukta typed after the vowel sign
+{M}़ > ़{M}
+ॐ > ओम
+
+[map]
+अ > ə
+आ > a
+इ > ɪ
+ई > i
+उ > ʊ
+ऊ > u
+ए > e
+ऐ > əɪ̯
+ओ > o
+औ > əʊ̯
+ऋ > rɪ
+ऍ > æ
+ऑ > ɔ
+ऎ > e
+ऒ > o
+ॲ > æ
+इ > ɪ̯ / {C}_ | [अआाोे]_
+उ > ʊ̯ / {C}_ | [अआाोे]_
+इ > ɪ / {C}_[ँं]
+उ > ʊ / {C}_[ँं]
+ा > a
+ि > ɪ
+ी > i
+ु > ʊ
+ू > u
+े > e
+ै > əɪ̯
+ो > o
+ौ > əʊ̯
+ृ > rɪ
+ॄ > rɪ
+ॅ > æ
+ॉ > ɔ
+ॆ > e
+ॊ > o
+् > 0
+ः > h
+ँ > X
+// anusvara: the nasal of the next stop, else a nasal vowel
+ं > X
+ं > ŋ / _[कखगघङ]
+ं > n / _[चछजझतथदधन]
+ं > ɳ / _[टठडढण]
+ं > m / _[पफबभम]
+ञ > n / _्[चछजझ]
+क्ष > k s
+क्ष > k sə / _~{S}
+ज्ञ > ɡj
+ज्ञ > ɡjə / _~{S}
+{C} > {P}
+{C} > {P}ə / _~{S}
+
+[post]
+{O}X > {N}
+X > 0
+{H}{H} > {U}{H}
+t͡ʃt͡ʃʰ > tt͡ʃʰ
+t͡ʃt͡ʃ > tt͡ʃ
+d͡ʒd͡ʒ > dd͡ʒ
+d͡ʒd͡ʒʱ > dd͡ʒʱ
+// no long vowels: ऽ changes nothing
+ː > 0
+// the inherent vowel: dropped at the end after one consonant, and after a cluster a syllable can end with (not
+// before y, r, v and nasals: सत्य, मित्र, जन्म keep it) ...
+ə > 0 / {V}{K}_#
+ə > 0 / {V}[nmŋɳrlsʃkptʈdbɡ]{E}_# | {V}(nn|mm|ll|rm|lm|rn)_#
+// ... and inside the word between VC and CV, from the right
+ə << 0 / {V}{K}_{K}{V}
+// चुल्ह: t͡ʃʊlh in the source
+ə > 0 / {V}lh_#
+
+[stress]
+none
+
+[symbols]
+% = प्रतिशत

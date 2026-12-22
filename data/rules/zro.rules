@@ -1,0 +1,60 @@
+// Sápara (Záparo, Ecuador), the alphabet of the Ministry of Education: a i u, ch j k m n p r s sh t ts, w y; j is [x], r a tap or short trill.
+// i and u next to another vowel belong to the same syllable (pi-niau-ka, i-tia, tau-ku). Stress on the last syllable but one, else the accent is written.
+// The language has more vowels and a glottal stop in linguists' descriptions ([ɨ], [ʔ]); the official spelling does not write them.
+// Numbers: only the word for one was found, no [num].
+// Sources: Gramática de la lengua Sapara para nivel básico (Ministerio de Educación, Ecuador, 2012: letters, sounds, syllables, accent);
+// Wikipedia "Záparo language"; SAPhon "Sápara".
+name = Sápara
+alias = zaparo sapara
+script = Latn
+status = unmeasured
+
+[classes]
+v = a e i o u á é í ó ú
+c = b c d f g h j k l m n ñ p q r s t v w x y z
+
+[map]
+a > a
+á > ˈa
+i > i
+í > ˈi
+u > u
+ú > ˈu
+e > e
+é > ˈe
+o > o
+ó > ˈo
+i > i̯ / [aeouáéóú]_
+u > u̯ / [aeoáéó]_
+i > j / #_[aeouáéóú] | {c}_[aeouáéóú] | {v}_{v}
+u > w / #_[aeioáéíó] | {c}_[aeioáéíó] | {v}_{v}
+b > b
+c > k
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+j > x
+k > k
+l > l
+m > m
+n > n
+ñ > ɲ
+p > p
+q > k
+qu > k
+r > ɾ
+s > s
+sh > ʃ
+t > t
+ts > t͡s
+v > b
+w > w
+x > ks
+y > j
+z > s
+
+[stress]
+penult
+initial

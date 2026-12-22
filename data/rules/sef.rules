@@ -1,0 +1,211 @@
+// Cebaara Senoufo (Senari of Korhogo, Côte d'Ivoire).
+// Sources: French Wikipedia "Cebaara" (alphabet and tone marks after E. Mills, "Senoufo phonology, discourse to syllable", 1984, and Mills et al.,
+// "Senoufo-senanri (cebaara)", 1984), English Wikipedia "Cebaara language" (consonants, vowels, nasal vowels, s before i; after Soro 1986 and
+// Roulon-Doko 1968), French Wikipedia "Orthographe pratique des langues ivoiriennes" (letter values, n after a vowel = nasal vowel).
+// Tone is written on the first syllable only: a written mark is read (˥ acute, ˧ macron, ˩ grave, ˩˥ caron), nothing is guessed.
+// by gw gm and the like are read letter by letter; how close these clusters are is not described in the sources.
+// Numbers are left out: the list at hand (Chan, in twenties and two hundreds) has gaps between 200 and 1000.
+name = Cebaara Senoufo
+alias = cebaara senari senoufo senufo tyebara sef-ci
+script = Latn
+status = unmeasured
+
+[classes]
+V = a e ɛ i o ɔ u ə
+T = 1 2 3 4
+TL = ˥ ˧ ˩
+O = a ɛ i ɔ u e o ə aː ɛː iː ɔː uː eː oː
+N = ã ɛ̃ ĩ ɔ̃ ũ ẽ õ ə̃ ãː ɛ̃ː ĩː ɔ̃ː ũː ẽː õː
+
+[pre]
+[ͻᴐ] > ɔ
+ε > ɛ
+ι > ɩ
+[υ] > ʊ
+ǝ > ə
+ã > aN
+̃ > N
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+́ > 1
+ā > a2
+ē > e2
+ī > i2
+ō > o2
+ū > u2
+̄ > 2
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+̀ > 3
+ǎ > a4
+ě > e4
+ǐ > i4
+ǒ > o4
+ǔ > u4
+̌ > 4
+['’ʼ‘ʻ] > ʔ
+n > N / {V}{T}?_~({V}|y)
+
+[map]
+a > a
+aa > aː
+a1a > aː˥
+a1a1 > aː˥
+a2a2 > aː˧
+a2a > aː˧
+a4a > aː˩˥
+a3a1 > aː˩˥
+a3a2 > aː˩˧
+aa3 > aː˧˩
+a3a > aː˩
+a3a3 > aː˩
+e > e
+ee > eː
+e1e > eː˥
+e1e1 > eː˥
+e2e2 > eː˧
+e2e > eː˧
+e4e > eː˩˥
+e3e1 > eː˩˥
+e3e2 > eː˩˧
+ee3 > eː˧˩
+e3e > eː˩
+e3e3 > eː˩
+ɛ > ɛ
+ɛɛ > ɛː
+ɛ1ɛ > ɛː˥
+ɛ1ɛ1 > ɛː˥
+ɛ2ɛ2 > ɛː˧
+ɛ2ɛ > ɛː˧
+ɛ4ɛ > ɛː˩˥
+ɛ3ɛ1 > ɛː˩˥
+ɛ3ɛ2 > ɛː˩˧
+ɛɛ3 > ɛː˧˩
+ɛ3ɛ > ɛː˩
+ɛ3ɛ3 > ɛː˩
+i > i
+ii > iː
+i1i > iː˥
+i1i1 > iː˥
+i2i2 > iː˧
+i2i > iː˧
+i4i > iː˩˥
+i3i1 > iː˩˥
+i3i2 > iː˩˧
+ii3 > iː˧˩
+i3i > iː˩
+i3i3 > iː˩
+o > o
+oo > oː
+o1o > oː˥
+o1o1 > oː˥
+o2o2 > oː˧
+o2o > oː˧
+o4o > oː˩˥
+o3o1 > oː˩˥
+o3o2 > oː˩˧
+oo3 > oː˧˩
+o3o > oː˩
+o3o3 > oː˩
+ɔ > ɔ
+ɔɔ > ɔː
+ɔ1ɔ > ɔː˥
+ɔ1ɔ1 > ɔː˥
+ɔ2ɔ2 > ɔː˧
+ɔ2ɔ > ɔː˧
+ɔ4ɔ > ɔː˩˥
+ɔ3ɔ1 > ɔː˩˥
+ɔ3ɔ2 > ɔː˩˧
+ɔɔ3 > ɔː˧˩
+ɔ3ɔ > ɔː˩
+ɔ3ɔ3 > ɔː˩
+u > u
+uu > uː
+u1u > uː˥
+u1u1 > uː˥
+u2u2 > uː˧
+u2u > uː˧
+u4u > uː˩˥
+u3u1 > uː˩˥
+u3u2 > uː˩˧
+uu3 > uː˧˩
+u3u > uː˩
+u3u3 > uː˩
+ə > ə
+1 > ˥
+2 > ˧
+3 > ˩
+4 > ˩˥
+N > ⁿ
+b > b
+c > c
+d > d
+f > f
+g > ɡ
+gb > ɡ͡b
+h > h
+j > ɟ
+k > k
+kp > k͡p
+l > l
+m > m
+n > n
+ny > ɲ
+ɲ > ɲ
+ŋ > ŋ
+p > p
+r > r
+s > s
+// si before another vowel
+si > ʃ / _[aeɛoɔu]
+sy > ʃ
+t > t
+v > v
+w > w
+y > j
+z > z
+ʔ > ʔ
+// letters of names
+q > k
+x > ks
+
+[post]
+{O} > {N} / _{TL}*ⁿ
+ⁿ > 0
+
+[stress]
+none
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = d͡ʒe
+h = aʃ
+i = i
+j = d͡ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

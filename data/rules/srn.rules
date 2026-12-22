@@ -1,0 +1,158 @@
+// Sranan Tongo (Suriname), the official spelling of 1986; the letters of the Dutch-based spelling that are not in it are read too.
+// Sources: Wikipedia "Sranan Tongo phonology and orthography" (letter table, both spellings, geminates of m'ma, w'wiri);
+// APiCS Online, survey chapter "Sranan" by Winford and Plag (sounds, stress: a final syllable that ends in a nasal, else the penult);
+// Wikivoyage "Sranan phrasebook" (numbers).
+// ng is ŋ everywhere (tongo toŋo). k g before e i are written k ɡ; many speakers have c ɟ or tʃ dʒ there. n at the end of a
+// word is often ŋ before a pause; it is written n, as in the spelling.
+name = Sranan Tongo
+alias = sranan srn-sr
+script = Latn
+gold = srn_latn_broad
+decimal = koma  // the Dutch word in this spelling, no source found
+
+[classes]
+V = a e i o u è ò é ê â ô ó á í ú
+C = b c d f g h j k l m n p q r s t v w x y z
+N = m n ŋ ɲ
+VP = a e ɛ i o ɔ u aː eː oː iː uː
+K = b d f ɡ h j k l m n ŋ ɲ p ɾ s ʃ t t͡ʃ d͡ʒ v w z x bː dː fː ɡː kː lː mː nː pː ɾː sː tː wː
+
+[pre]
+[’ʼ] > '
+// the Dutch-based letters
+sj > sy / _{V}
+tsj > ty / _{V}
+tj > ty / _{V}
+dj > dy / _{V}
+nj > ny / _{V}
+oe > u
+// a vowel left out between two equal consonants leaves a long one
+m'm > mː
+n'n > nː
+p'p > pː
+b'b > bː
+t't > tː
+d'd > dː
+k'k > kː
+g'g > gː
+f'f > fː
+s's > sː
+w'w > wː
+l'l > lː
+r'r > rː
+
+[map]
+a > a
+â > aː
+á > a
+aw > a u̯ / _~{V}
+aa > aː
+ee > eː
+oo > oː
+uu > uː
+auw > a u̯
+ai > a i̯
+ay > a i̯ / _~{V}
+aj > a i̯ / _~{V}
+e > e
+é > e
+ê > eː
+è > ɛ
+ei > e i̯
+ey > e i̯ / _~{V}
+èi > ɛ i̯
+i > i
+í > i
+ie > i / _#
+o > o
+ó > o
+ô > oː
+ò > ɔ
+oi > o i̯
+oy > o i̯ / _~{V}
+oj > o i̯ / _~{V}
+ow > o u̯ / _~{V}
+u > u
+ú > u
+b > b
+bb > b
+c > k
+c > s / _[eiy]
+ch > ʃ
+d > d
+dd > d
+dy > d͡ʒ
+f > f
+ff > f
+g > ɡ
+gg > ɡ
+h > h
+j > j
+k > k
+kk > k
+ks > k s
+l > l
+ll > l
+m > m
+mm > m
+n > n
+nn > n
+n > m / _[bpm]
+n > ŋ / _k
+ng > ŋ
+ngg > ŋ ɡ
+ny > ɲ
+p > p
+pp > p
+q > k
+r > ɾ
+rr > ɾ
+s > s
+ss > s
+sy > ʃ
+sh > ʃ
+t > t
+tt > t
+ty > t͡ʃ
+v > f
+w > w
+x > k s
+y > j
+y > i / {C}_#
+z > z
+ː > ː
+' > 0
+- > 0
+
+[stress]
+final / _{N}#
+penult
+
+[clitics]
+a e o na den fu nanga mi yu wi un en di ma te ben sa
+
+[num]
+0: noti
+1: wan
+2: tu
+3: dri
+4: fo
+5: feifi
+6: siksi
+7: seibi
+8: aiti
+9: neigi
+10: tin
+11: erfu
+12: twarfu
+13: tin na >>
+20: twenti[ na >>]
+30: <<tenti[ na >>]
+100: hondro[ nanga >>]
+200: <<hondro[ nanga >>]
+1000: dusun[ nanga >>]
+2000: << dusun[ nanga >>]
+1000000: << milyun[ nanga >>]
+
+[symbols]
+& = nanga

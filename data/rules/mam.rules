@@ -1,0 +1,159 @@
+// Mam (Guatemala, Mexico), the spelling of the Academia de Lenguas Mayas de Guatemala; sounds of San Ildefonso Ixtahuacán.
+// Source: Wikipedia "Mam language" (letters, sounds, stress and number words after England, A Grammar of Mam, 1983).
+// x = [ʂ], xh and ẍ = [ʃ], tx = [ʈʂ], ky = [kʲ]; b' and q' are implosive. Short vowels are [ɪ ɛ a ɔ ʊ]. Stops and affricates are aspirated at the end of a word.
+// Stress: the long vowel (of two, the last: a choice of this file); else the vowel before the last glottal stop; else the vowel before the last
+// consonant. The source counts the last consonant of the root, which the spelling does not show, so a short suffix can attract the stress here.
+// Todos Santos has more sibilants than the letters x, xh and ch tell; they are not separated.
+// Numbers: 1 to 10, 20, 40, 60 and 80; the source has no other words, all other numbers are read digit by digit. Zero is the Spanish cero. Letter names are the Spanish ones.
+name = Mam
+alias = mam-gt
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+typed = 7:ʔ
+decimal = punto
+thousands = ,
+minus = menos
+
+[classes]
+L = aː eː iː oː uː
+V = a ɛ ɪ ɔ ʊ aː eː iː oː uː
+P = p t k kʲ q t͡s t͡ʃ ʈ͡ʂ
+PH = pʰ tʰ kʰ kʲʰ qʰ t͡sʰ t͡ʃʰ ʈ͡ʂʰ
+C = p t k kʲ q t͡s t͡ʃ ʈ͡ʂ pʰ tʰ kʰ kʲʰ qʰ t͡sʰ t͡ʃʰ ʈ͡ʂʰ tʼ kʼ kʲʼ ʛ ɓ t͡sʼ t͡ʃʼ ʈ͡ʂʼ b d f ɡ h s ʃ ʂ χ m n ɲ l r ɾ w j ʔ
+
+[pre]
+[ʔꞌ] > ʼ
+
+[map]
+a > a
+e > ɛ
+i > ɪ
+o > ɔ
+u > ʊ
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+á > ˈa
+é > ˈɛ
+í > ˈɪ
+ó > ˈɔ
+ú > ˈʊ
+b > b
+bʼ > ɓ
+c > k
+c > s / _[ei]
+ch > t͡ʃ
+chʼ > t͡ʃʼ
+d > d
+f > f
+g > ɡ
+h > h
+j > χ
+k > k
+kʼ > kʼ
+ky > kʲ
+kyʼ > kʲʼ
+l > l
+ll > j / _[aeiou]
+m > m
+n > n
+ñ > ɲ
+p > p
+pʼ > ɓ
+q > q
+qʼ > ʛ
+r > ɾ
+s > s
+t > t
+tʼ > tʼ
+tx > ʈ͡ʂ
+txʼ > ʈ͡ʂʼ
+tz > t͡s
+tzʼ > t͡sʼ
+v > b
+w > w
+x > ʂ
+xh > ʃ
+ẍ > ʃ
+y > j
+z > s
+ʼ > ʔ
+- > 0
+
+[post]
+{P} > {PH} / _#
+
+[stress]
+last {L}
+last {V} / _ʔ
+last {V} / _{C}
+final
+
+[num]
+0: cero
+1: juun
+2: kabʼ
+3: oox
+4: kyaaj
+5: jweʼ
+6: qaq
+7: wuuq
+8: wajxaq
+9: bʼelaj
+10: laaj
+11: =%none=
+20: wiinqan
+21: =%none=
+40: kyaʼwnaq
+41: =%none=
+60: oxkʼaal
+61: =%none=
+80: junmutxʼ
+81: =%none=
+
+[symbols]
+% = por ciento
+& = bʼix
++ = bʼix
+€ = euro
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = e
+f = efe
+g = xe
+h = at͡ʃe
+i = i
+j = xota
+k = ka
+l = ele
+m = eme
+n = ene
+o = o
+p = pe
+q = ku
+r = ere
+s = ese
+t = te
+u = u
+v = be
+w = doble u
+x = ekis
+y = je
+z = seta
+
+[units]
+// words: no source found for this language, borrowed: the Spanish words
+km = kilómetro
+m = metro
+cm = centímetro
+mm = milímetro
+kg = kilo
+g = gramo
+l = litro

@@ -1,0 +1,213 @@
+// Pa'O (Taungthu; Shan, Mon, Karen and Kayah States, Myanmar), Myanmar script, the northern spelling (Kham Kaung) and the southern
+// one (Kham Dom, revised 1977) as far as Unicode has its letters.
+// Sources: B. Mitchell, "Proposal to encode Myanmar letters for Southern Pa'O" (Unicode document, 2026: every letter with IPA, the
+// northern counterparts of the southern vowels, the table of tones after Nishida 1967);
+// https://en.wikipedia.org/wiki/Pa%27O_language (sounds, final consonants p t k m n ŋ, tones); the LDTC orthography page (vowels).
+// Tones, behind the syllable: a short vowel sign (none, ိ, ု, or any with ့) is checked, high ʔ˧˥, with ႋ or ꩻ low ʔ˨˩; a long
+// one is low falling ˨˩, with ႋ or ꩻ high falling ˦˩, with း high ˦, with ႏ mid ˧. ꩻ is taken for the northern form of ႋ after the
+// name of the language in both spellings (ပအိုဝ်ႏ လိုꩻ). A syllable with a final nasal has the signs of a long one; one with
+// a final stop is high ˧˥, low ˨˩ with ႋ ꩻ: the sources have no table for this, it follows the unmarked short vowel.
+// The southern -တ်ႋ is another matter: in the numerals of the proposal it is ʔ, with e o ɤ for the signs of i u ɯ (လိတ်ႋ léʔ, ငတ်ႋ ŋáʔ,
+// ကုတ်ႋ kòʔ). They have the high tone in 4 5 7 and the low one in 8 9, which the spelling does not show: high is the rule here, 8 and 9 are in [words].
+// Notation: အွု ɯ, အွို ɤ, အွော် ə, အဲုင် ai, ဲ ɛ, ာ် au; ဝ် behind ို is not read. A bare consonant before another syllable is the
+// weak syllable ə without a tone (ပအိုဝ် pəʔo). စ ဆ are c cʰ. i and u before a final stay i and u (northern lít, kút 4, 9).
+// Numbers: D. Solnit in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), for the system to 2000; 1 to 9 in the
+// southern spelling of the proposal, with ွ and nothing for its sign that is not in Unicode yet (7, 8), the others spelled by the letter values.
+name = Pa'O
+alias = pa-o taungthu paoh
+script = Mymr
+thousands = ,
+status = unmeasured
+
+[classes]
+C = က ခ ဂ ဃ င စ ဆ ဇ ဈ ဉ ည ဋ ဌ ဍ ဎ ဏ တ ထ ဒ ဓ န ပ ဖ ဗ ဘ မ ယ ရ လ ဝ သ ဟ ဠ အ
+M = ျ ြ ွ ှ
+CM = {C} {M}
+V = ာ ိ ီ ု ူ ေ ဲ ံ
+VO = a i u ɯ o ɤ ɛ e ɔ ə
+
+[pre]
+ါ > ာ
+း် > ်း
+င်္ > င်
+// the stacked l of kl- pl-
+္လ > Y
+္ > ်
+ဥ် > ဉ်
+ဣ > အိ
+ဤ > အီ
+ဥ > အု
+ဦ > အူ
+ဧ > အေ
+ဩ > အော
+ဪ > အော်
+// tone signs: K ႋ after a final t, F other ႋ and ꩻ, H း, M ႏ, D ့
+ႋ > K / တ်_
+(ႋ|ꩻ) > F
+း > H
+ႏ > N
+့ > D
+// normalised text has the dot before the sign ်
+D် > ်D
+FD > DF
+// letters typed in another order
+ုိ > ို
+ုဲ > ဲု
+0 > A / ({C}|{M}|Y)_~({V}|{M}|Y|်)
+
+[map]
+က > k
+ခ > kʰ
+ဂ > ɡ
+ဃ > ɡ
+င > ŋ
+စ > c
+ဆ > cʰ
+ဇ > c
+ဈ > cʰ
+ဉ > ɲ
+ည > ɲ
+ဋ > t
+ဌ > tʰ
+ဍ > d
+ဎ > tʰ
+ဏ > n
+တ > t
+ထ > tʰ
+ဒ > d
+ဓ > tʰ
+န > n
+ပ > p
+ဖ > pʰ
+ဗ > b
+ဘ > b
+မ > m
+ယ > j
+ရ > r
+လ > l
+ဝ > w
+သ > s
+ဟ > h
+ဠ > l
+// ʔ as a consonant, kept apart from the ʔ of the tones
+အ > Q
+// a final stop has Z, any other final G in the place of its tone
+က် > kZ
+ဂ် > kZ
+တ် > tZ
+ဒ် > tZ
+ပ် > pZ
+ဗ် > pZ
+င် > ŋG
+န် > nG
+ဏ် > nG
+မ် > mG
+ဉ် > ɲG
+ည် > ɲG
+ဝ် > wG
+ယ် > jG
+ျ > j
+ြ > r
+ွ > w
+ှ > 0
+// any other killed letter (loans) is silent
+{C}် > 0
+Y > l
+A > aS
+A > a / _{C}်
+A > ə / _{C}
+AF > aSF
+AH > aGH
+AN > aGN
+ာ > aG
+ာ် > auG
+ိ > iS
+ိ > i / _{C}်
+ီ > iG
+ု > uS
+ု > u / _{C}်
+ူ > uG
+ွု > ɯS
+ွု > ɯ / _{C}်
+ွူ > ɯG
+ို > oG
+ို > o / _{C}်
+ိုဝ် > oG
+ွို > ɤG
+ွို > ɤ / _{C}်
+ွိုဝ် > ɤG
+ဲ > ɛG
+ဲ > ɛ / _{C}်
+ဲုင် > aiG
+ဲု > aiG
+ေ > eG
+ေ > e / _{C}်
+ော > ɔG
+ော > ɔ / _{C}်
+ော် > ɔG
+ွော > əG
+ွော် > əG
+ွော > ə / _{C}်
+ံ > amG
+Aံ > amG
+F > F
+K > K
+H > H
+N > N
+D > D
+
+[post]
+// S short (checked), G long; D makes a long sign short
+GD > S
+SD > S
+S > ʔ
+ʔF > ʔ˨˩
+ʔH > ˦
+ʔN > ˧
+ʔ > ʔ˧˥ / {VO}_~˨
+ʔ > ʔ˧˥ / [mnŋɲjw]_~˨
+GF > ˦˩
+GH > ˦
+GN > ˧
+G > ˨˩
+// southern -တ်ႋ
+i > e / _tZK
+u > o / _tZK
+ɯ > ɤ / _tZK
+tZK > ʔ˧˥
+ZD > ˧˥
+ZF > ˨˩
+ZH > ˦
+ZN > ˧
+Z > ˧˥
+F > ˦˩
+H > ˦
+N > ˧
+D > ʔ˧˥
+Q > ʔ
+
+[stress]
+none
+
+[words]
+// 8 and 9 of the proposal, low tone
+သောတ်ႋ sɔʔ˨˩
+ကုတ်ႋ koʔ˨˩
+
+[num]
+%main
+1: တႋ
+2: နီ
+3: သိုမ်
+4: လိတ်ႋ
+5: ငတ်ႋ
+6: သူ
+7: နွုတ်ႋ
+8: သောတ်ႋ
+9: ကုတ်ႋ
+10: ဆီ[ >>]
+20: << ဆီ[ >>]
+100: တရျာႏ[ >>]
+200: << ရျာႏ[ >>]
+1000: တရေင်[ >>]
+2000: << ရေင်[ >>]

@@ -1,0 +1,246 @@
+// Maasai (Maa, Kenya and Tanzania): common spelling (Bible, press, UDHR) and the linguistic one with ɛ ɔ ɨ ʉ ŋ and tone marks.
+// Sources: Wikipedia "Maasai language" (sounds, letters, tone marks, after D. Payne); R. Vossen, "The Eastern Nilotes" (1982, Rosetta Project copy),
+// Maasai phonology; A. C. Hollis, "The Masai" (1905): ng in two values, numbers.
+// b d j g are implosive, r a tap, rr a trill; sh is t͡ʃ after a consonant. The strong glides are written wu yi (Wikipedia) or ww yy. ng' (ŋ) is ŋ, ng is ŋɠ (Hollis: as in finger).
+// Marks: acute high ˥, grave low ˩, circumflex falling ˥˩; an unmarked vowel has mid tone and gets no sign. Common spelling writes no tone and does not
+// tell ɛ ɔ ɪ ʊ from e o i u: read e o i u. No stress mark (Hollis: all syllables alike).
+// Numbers: the UDHR article numbers in Maasai (tomon obo, tikitam oare) and Hollis; tens above 50, iip 100 and the thousands from Chan's "Numeral Systems
+// of the World's Languages" (Numeralbank copy), "Maasai". Zero is the Swahili sifuri.
+name = Maasai
+alias = masai mas-ke mas-tz
+script = Latn
+status = unmeasured
+thousands = ,
+
+[classes]
+V = a e i o u ɛ ɔ ɨ ʉ
+K = b c d g h j k l m n ŋ p r s t
+
+[pre]
+[’ʼ‘`ʔ] > '
+ng' > ŋ
+n'g > ŋ
+// the apostrophe at the end of a word is lost as a quote mark
+ng > ŋ / _#
+
+[map]
+a > a
+aa > aː
+á > a˥
+áá > aː˥
+áa > aː˥˩
+à > a˩
+àà > aː˩
+àa > aː˩
+â > a˥˩
+ââ > aː˥˩
+âa > aː˥˩
+aá > aː˩˥
+aâ > aː˥˩
+e > e
+ee > eː
+é > e˥
+éé > eː˥
+ée > eː˥˩
+è > e˩
+èè > eː˩
+èe > eː˩
+ê > e˥˩
+êê > eː˥˩
+êe > eː˥˩
+eé > eː˩˥
+eê > eː˥˩
+i > i
+ii > iː
+í > i˥
+íí > iː˥
+íi > iː˥˩
+ì > i˩
+ìì > iː˩
+ìi > iː˩
+î > i˥˩
+îî > iː˥˩
+îi > iː˥˩
+ií > iː˩˥
+iî > iː˥˩
+o > o
+oo > oː
+ó > o˥
+óó > oː˥
+óo > oː˥˩
+ò > o˩
+òò > oː˩
+òo > oː˩
+ô > o˥˩
+ôô > oː˥˩
+ôo > oː˥˩
+oó > oː˩˥
+oô > oː˥˩
+u > u
+uu > uː
+ú > u˥
+úú > uː˥
+úu > uː˥˩
+ù > u˩
+ùù > uː˩
+ùu > uː˩
+û > u˥˩
+ûû > uː˥˩
+ûu > uː˥˩
+uú > uː˩˥
+uû > uː˥˩
+ɛ > ɛ
+ɛɛ > ɛː
+ɛ́ > ɛ˥
+ɛ́ɛ́ > ɛː˥
+ɛ́ɛ > ɛː˥˩
+ɛ̀ > ɛ˩
+ɛ̀ɛ̀ > ɛː˩
+ɛ̀ɛ > ɛː˩
+ɛ̂ > ɛ˥˩
+ɛ̂ɛ̂ > ɛː˥˩
+ɛ̂ɛ > ɛː˥˩
+ɛɛ́ > ɛː˩˥
+ɛɛ̂ > ɛː˥˩
+ɔ > ɔ
+ɔɔ > ɔː
+ɔ́ > ɔ˥
+ɔ́ɔ́ > ɔː˥
+ɔ́ɔ > ɔː˥˩
+ɔ̀ > ɔ˩
+ɔ̀ɔ̀ > ɔː˩
+ɔ̀ɔ > ɔː˩
+ɔ̂ > ɔ˥˩
+ɔ̂ɔ̂ > ɔː˥˩
+ɔ̂ɔ > ɔː˥˩
+ɔɔ́ > ɔː˩˥
+ɔɔ̂ > ɔː˥˩
+ɨ > ɪ
+ɨɨ > ɪː
+ɨ́ > ɪ˥
+ɨ́ɨ́ > ɪː˥
+ɨ́ɨ > ɪː˥˩
+ɨ̀ > ɪ˩
+ɨ̀ɨ̀ > ɪː˩
+ɨ̀ɨ > ɪː˩
+ɨ̂ > ɪ˥˩
+ɨ̂ɨ̂ > ɪː˥˩
+ɨ̂ɨ > ɪː˥˩
+ɨɨ́ > ɪː˩˥
+ɨɨ̂ > ɪː˥˩
+ʉ > ʊ
+ʉʉ > ʊː
+ʉ́ > ʊ˥
+ʉ́ʉ́ > ʊː˥
+ʉ́ʉ > ʊː˥˩
+ʉ̀ > ʊ˩
+ʉ̀ʉ̀ > ʊː˩
+ʉ̀ʉ > ʊː˩
+ʉ̂ > ʊ˥˩
+ʉ̂ʉ̂ > ʊː˥˩
+ʉ̂ʉ > ʊː˥˩
+ʉʉ́ > ʊː˩˥
+ʉʉ̂ > ʊː˥˩
+b > ɓ
+c > t͡ʃ
+ch > t͡ʃ
+d > ɗ
+f > f
+g > ɠ
+h > h
+j > ʄ
+k > k
+l > l
+m > m
+n > n
+n > ŋ / _k
+ng > ŋɠ
+ny > ɲ
+ŋ > ŋ
+p > p
+q > k
+r > ɾ
+rr > r
+s > s
+sh > ʃ
+sh > t͡ʃ / {K}_
+t > t
+v > v
+w > w
+ww > wː
+wu > wː / _{V}
+x > ks
+y > j
+yy > jː
+yi > jː / _{V}
+z > z
+' > ʔ
+' > 0 / _# | #_
+- > 0
+
+[stress]
+none
+
+[symbols]
+& = o
++ = o
+
+[num]
+%card
+0: sifuri
+1: nabo
+2: are
+3: uni
+4: ong'uan
+5: imiet
+6: ile
+7: naapishana
+8: isiet
+9: naudo
+10: tomon[ >%o>]
+20: tikitam[ >%o>]
+30: osom[ >%o>]
+40: artam[ >%o>]
+50: onom[ >%o>]
+60: intomoni <<[ >%o>]
+100: iip[ >%o>]
+200: iip <<[ >%o>]
+1000: ipkat tomon[ >%o>]
+2000: iip tomon kat <<[ >%o>]
+1000000: =%none=
+%o
+1: obo
+2: oare
+3: okuni
+4: oong'uan
+5: o=%card=
+10: o =%card=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

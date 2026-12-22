@@ -1,0 +1,146 @@
+// West Coast Bajau (Bajau Sama, Sabah), the Malay-like spelling with ' for the glottal stop.
+// Sources: Wikipedia "Sama-Bajaw languages" (after M. Miller, A Grammar of West Coast Bajau: the sounds, unreleased final stops, i u e as ɪ ʊ ɛ in
+// closed syllables; stress on the penult in all Sama languages, after Pallesen); M. Miller, "Spelling Issues in West Coast Bajau", Borneo
+// Research Journal 13 (2019), read only in extracts: ə is written e, as in Malay. Number words: E. Chan, "Numeral Systems of the World's
+// Languages" (Numeralbank copy), "West Coast Bajau".
+// e stands for ə and for e and the spelling does not tell which. The file takes ə, and e at the end of a word and before ' at its end, where ə is not
+// found (Malay lima is limo). A doubled vowel is long. h is only in loans.
+name = West Coast Bajau
+alias = bajau-sama bajau bdr-my
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+decimal = perpuluhan
+thousands = ,
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+K = p b t d k ɡ m n ŋ ɲ l r ɾ s h f x ʃ w j ʔ z ɟ t͡ʃ d͡ʒ t͡ɕ ħ ɣ q
+
+[map]
+a > a
+e > ə
+e > e / _# | _ʼ#
+é > e
+i > i
+o > o
+u > u
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+ā > aː
+ē > eː
+ī > iː
+ō > oː
+ū > uː
+ai > a j / _#
+au > a w / _#
+oi > o j / _#
+ui > u j / _#
+b > b
+c > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+kh > k
+l > l
+m > m
+n > n
+n > ŋ / _k
+n > ɲ / _c | _j
+ng > ŋ
+ngg > ŋ ɡ
+ny > ɲ
+p > p
+q > k
+r > r
+s > s
+sy > ʃ
+t > t
+v > v
+w > w
+x > k s
+y > j
+z > z
+ʼ > ʔ
+- > 0
+
+[post]
+// high vowels are open in a closed syllable
+i > ɪ / _{K}# | _{K}{K}
+u > ʊ / _{K}# | _{K}{K}
+
+[stress]
+penult
+
+[clitics]
+ta tu ni no jo pan yang e
+
+[num]
+0: kosong
+1: isaʼ
+2: duo
+3: telu
+4: empat
+5: limo
+6: enam
+7: pituʼ
+8: wauʼ
+9: siam
+10: sepu[ >%u>]
+20: duompuʼ[ >%u>]
+30: telumpuʼ[ >%u>]
+40: empat mpuʼ[ >%u>]
+50: limompuʼ[ >%u>]
+60: enam empuʼ[ >%u>]
+70: pitumpuʼ[ >%u>]
+80: waumpuʼ[ >%u>]
+90: siampuʼ[ >%u>]
+100: datus[ >>]
+200: << atus[ >>]
+1000: seribu[ >>]
+2000: << ribu[ >>]
+1000000: sejuta[ >>]
+2000000: << juta[ >>]
+%u
+0: kosong
+1: dikauʼ
+2: =%main=
+
+[symbols]
+% = peratus
+& = kok
+
+[letters]
+a = ej
+b = bi
+c = si
+d = di
+e = i
+f = ef
+g = d͡ʒi
+h = ejt͡ʃ
+i = aj
+j = d͡ʒej
+k = kej
+l = el
+m = em
+n = en
+o = ow
+p = pi
+q = kju
+r = ar
+s = es
+t = ti
+u = ju
+v = vi
+w = dabolju
+x = eks
+y = waj
+z = zi

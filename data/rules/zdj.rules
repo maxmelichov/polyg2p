@@ -1,0 +1,173 @@
+// Ngazidja Comorian (Shingazidja, Grande Comore), the official Latin spelling of 2009 (ɓ ɗ, c, pv, â ê, ¨).
+// Sources: English Wiktionary, "Ngazidja Comorian entry guidelines" (value of each letter: c t͡ʃ, j ʒ, pv β but b after m, gh ɣ, kh x, tr ʈ, dr ɖ;
+// ê is a nasal vowel, â nasal; ¨ a glottal stop before the vowel; at the start of a word e i are said je ji, o u wo wu; n is ŋ before g k);
+// Wikipedia "Comorian languages" (dj d͡ʒ, dz, stress on the penult, number agreement).
+// b d without the hook are read as written; many texts write them for ɓ ɗ.
+// Numbers: M.-F. Rombi in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Ngazidja Comorian"; the numerals 1 to 5 and 8 agree
+// with the class of the noun (mi- after mengo, ma- after madjana, zi- after ziwi).
+// Zero and million are the Swahili words, as other high numbers in the region; the source does not give them.
+name = Ngazidja Comorian
+alias = shingazidja ngazidja grand-comorien zdj-km
+script = Latn
+status = unmeasured
+
+[pre]
+[’ʼ‘`] > '
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+e > je / #_
+i > ji / #_
+o > wo / #_
+u > wu / #_
+â > ã
+ê > ẽ
+î > ĩ
+ô > õ
+û > ũ
+ȃ > ã
+ã > ã
+ẽ > ẽ
+ĩ > ĩ
+õ > õ
+ũ > ũ
+ä > ʔa
+ë > ʔe
+ï > ʔi
+ö > ʔo
+ü > ʔu
+b > b
+ɓ > ɓ
+c > t͡ʃ
+ch > ʃ
+d > d
+dh > ð
+dj > d͡ʒ
+dr > ɖ
+dy > dʲ
+dz > d͡z
+ɗ > ɗ
+f > f
+g > ɡ
+gh > ɣ
+h > h
+j > ʒ
+k > k
+kh > x
+l > l
+m > m
+n > n
+n > ŋ / _[kg]
+n > ɲ / _dj | _c
+ny > ɲ
+p > p
+pv > β
+pv > b / m_
+q > k
+r > r
+s > s
+sh > ʃ
+t > t
+th > θ
+tr > ʈ
+ts > t͡s
+tsh > t͡ʃ
+v > v
+w > w
+x > ks
+y > j
+z > z
+
+[stress]
+mono = no
+penult
+
+[num]
+%spellout
+0: sifuri
+1: montsi
+2: mɓili
+3: ndraru
+4: nne
+5: ntsanu
+6: ndradyaru
+7: mfukare
+8: nane
+9: shenɗa
+10: kume[ na >%u>]
+20: mengo <%mi<[ na >%mu>]
+100: djana[ na >%u>]
+200: madjana <%ma<[ na >%u>]
+1000: shiwi[ na >%u>]
+2000: ziwi <%zi<[ na >%u>]
+1000000: milioni[ na >%u>]
+2000000: milioni <<[ na >%u>]
+%u
+1: modja
+2: =%spellout=
+%mu
+1: mwedja
+2: mili
+3: ndraru
+4: =%mi=
+%mi
+2: mili
+3: miraru
+4: mine
+5: mitsanu
+6: mirandyaru
+7: mfukare
+8: minane
+9: shenɗa
+%ma
+2: maili
+3: mararu
+4: mane
+5: matsanu
+6: =%spellout=
+8: manane
+9: =%spellout=
+%zi
+2: ziili
+3: ziraru
+4: zine
+5: zitsanu
+6: =%spellout=
+8: zinane
+9: =%spellout=
+
+[symbols]
+& = na
++ = na
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

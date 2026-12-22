@@ -1,0 +1,67 @@
+// Chiga (Rukiga, Uganda), the Runyankore-Rukiga orthography.
+// Sources: S. Kaji, A Rukiga Vocabulary (2023), section 2 (letters and pronunciation) and entries 400 to 430 (numerals); S. Kaji in WoPAL 2 (2024),
+// 1.2 to 2.8; Wikipedia "Kiga language" (letter table). The file starts from Nyankole, which shares the spelling.
+// What Rukiga does otherwise: k g before i are c ɟ (orukiga is oruciga), and c is the same sound as ky. ke ge keep k ɡ (the palatal is written kye gye).
+// b is β, but b after a nasal; bb is b; j is ʒ; r is ɾ. Vowels are long before a nasal + consonant and after a consonant + glide.
+// Kaji hears more in the south: tw as tkw, sw skw, bw bɡ, mw mŋ, rw ɡw, by bdj, ry dj, my ɲ. The spelling hides it, the north and Runyankore do not say
+// it, and it is not written here. Tone is not in the spelling either.
+// Numbers: Kaji, and R. Nzogi in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Chiga". The hundreds
+// are the written forms (magana abiri); speech also has bibiri, rukaaga. The million is the English loan.
+name = Chiga
+alias = rukiga kiga orukiga cgg-ug
+script = Latn
+status = unmeasured
+thousands = ,
+include = nyn
+
+[map]
+c > c
+ch > c
+k > c / _i | _í
+g > ɟ / _i | _í
+
+[num]
+%spellout
+0: zeero
+1: emwe
+2: ibiri
+3: ishatu
+4: ina
+5: itaano
+6: mukaaga
+7: mushanju
+8: munaana
+9: mwenda
+10: ikumi[ >%na>]
+20: makumi abiri[ >%na>]
+30: makumi ashatu[ >%na>]
+40: makumi ana[ >%na>]
+50: makumi ataano[ >%na>]
+60: nkaaga[ >%na>]
+70: nshanju[ >%na>]
+80: kinaana[ >%na>]
+90: kyenda[ >%na>]
+100: igana[ >%na>]
+200: magana abiri[ >%na>]
+300: magana ashatu[ >%na>]
+400: magana ana[ >%na>]
+500: magana ataano[ >%na>]
+600: magana <<[ >%na>]
+1000: rukumi[ >%na>]
+2000: enkumi <<[ >%na>]
+1000000: miriyoni emwe[ >%na>]
+2000000: miriyoni <<[ >%na>]
+%na
+0: na =%spellout=
+1: n'emwe
+2: n'ibiri
+3: n'ishatu
+4: n'ina
+5: n'itaano
+6: na =%spellout=
+10: n'=%spellout=
+20: na =%spellout=
+100: n'=%spellout=
+200: na =%spellout=
+2000: n'=%spellout=
+1000000: na =%spellout=

@@ -1,0 +1,40 @@
+// Yongbei Zhuang (Guangxi, China): the variety of Wuming, on which Standard Zhuang and its spelling of 1982 are based, so letters, tones and syllables
+// are those of za.rules (sources there). Source for the relation: Wikipedia "Standard Zhuang".
+// The sample text writes final consonants without tone letters now and then (loans from Chinese); they are read as za.rules does.
+// Numbers: Sun Hongkai, "Yongbei Zhuang", in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), to 2000, in the standard spelling;
+// fanh 10⁴ from the English Wiktionary.
+include = za
+name = Yongbei Zhuang
+alias = wuming-zhuang
+script = Latn
+status = unmeasured
+thousands = ,
+
+[num]
+%cardinal
+0: lingz;
+1: it;
+2: ngeih;
+3: sam;
+4: seiq;
+5: haj;
+6: roek;
+7: caet;
+8: bet;
+9: gouj;
+10: cib[>%%unit>];
+20: ngeihcib[>%%unit>];
+30: <<cib[>%%unit>];
+100: bak ndeu[ >>];
+200: <%%two< bak[ >>];
+1000: cien ndeu[ >>];
+2000: <%%two< cien[ >>];
+10000: fanh ndeu[ >>];
+20000: <%%two< fanh[ >>];
+%%unit
+1: ''it;
+2: =%cardinal=;
+%%two
+1: =%cardinal=;
+2: song;
+3: =%cardinal=;

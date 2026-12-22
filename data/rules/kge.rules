@@ -1,0 +1,122 @@
+// Komering (southern Sumatra), Latin letters after the Indonesian model.
+// Sources: Abdurrahman and Yallop, "A brief outline of Komering phonology and morphology" (NUSA 7, 1979: sounds, final b d said p t, diphthongs
+// aw ay uy, all other vowels side by side in two syllables); Wikipedia "Komering language" (transcribed text) and Indonesian Wikipedia "Bahasa
+// Komering" (letter table with values and names: r is ɣ for most speakers, k at the end is mostly ʔ, f and v are said p; numerals); Wikipedia
+// "Lampung language" (stress on the last syllable in the whole group); ABVD (CC BY), "Komering (Ulu), Adumanis": final ʔ, numerals.
+// e only stands in loans: ə.
+name = Komering
+alias = kge-id
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+
+[map]
+a > a
+e > ə
+é > e
+è > ɛ
+i > i
+o > o
+u > u
+b > b
+b > p / _#
+c > t͡ʃ
+d > d
+d > t / _#
+f > p
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+k > ʔ / _# | _-
+kh > x
+l > l
+m > m
+n > n
+n > ŋ / _k
+n > ɲ / _[cj]
+ng > ŋ
+ngg > ŋ ɡ
+ny > ɲ
+p > p
+q > k
+q > ʔ / _#
+r > ɣ
+s > s
+sy > ʃ
+t > t
+v > p
+w > w
+x > k s
+y > j
+z > z
+ʼ > ʔ
+- > 0
+// the diphthongs aw ay uy, also written au ai ui, at the end of a word
+i > j / [auo]_(#|-)
+u > w / a_(#|-)
+
+[stress]
+final
+
+[clitics]
+di rik say sai ja na ko
+
+[num]
+1: osai
+2: rua
+3: tolu
+4: opak
+5: lima
+6: onom
+7: pitu
+8: walu
+9: suwai
+10: puluh[ >>]
+11: sabolas
+12: >> bolas
+20: ruampuluh[ >>]
+30: tolumpuluh[ >>]
+40: pak ngapuluh[ >>]
+50: limapuluh[ >>]
+60: nompuluh[ >>]
+70: pitumpuluh[ >>]
+80: walumpuluh[ >>]
+90: suwaimpuluh[ >>]
+100: saratus[ >>]
+200: << ratus[ >>]
+1000: saribu[ >>]
+2000: << ribu[ >>]
+1000000: sajuta[ >>]
+2000000: << juta[ >>]
+
+[symbols]
+& = rik
+
+[letters]
+a = ˈa
+b = bˈi
+c = t͡ʃˈi
+d = dˈi
+e = ˈe
+f = ˈep
+g = ɡˈi
+h = hˈa
+i = ˈi
+j = d͡ʒˈi
+k = kˈa
+l = ˈel
+m = ˈem
+n = ˈen
+o = ˈo
+p = pˈi
+q = kijˈu
+r = ˈeɣ
+s = ˈes
+t = tˈi
+u = ˈu
+v = pˈi
+w = wˈi
+x = ˈeks
+y = jˈi
+z = zˈet

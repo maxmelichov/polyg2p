@@ -1,0 +1,140 @@
+// Teso (Ateso, Uganda and Kenya): common spelling and the 2014 standard one with ɛ ɔ ɨ ʉ and raised silent vowels.
+// Sources: Wikipedia "Teso language" (letters one by one, after Hilders and Lawrance, "An Introduction to the Ateso Language"; sounds);
+// Hilders and Lawrance's page on the alphabet (Rosetta Project copy); A. L. Kitching, "A Handbook of the Ateso Language" (1915), alphabet and numbers.
+// c is t͡ʃ, j d͡ʒ; ng and ŋ are the same sound (never ŋɡ), except in ngg. e i o u have a close and an open value which common spelling does not tell apart:
+// read e i o u. The shadow vowel after a final consonant is not spoken in a single word and is not produced; raised vowel letters are silent.
+// No stress mark: all syllables get equal weight. Tone is not written.
+// Numbers: Kitching, with the unit forms of Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Teso"; the joining word is ka. Counting
+// forms (idiopet, iare); gender forms are not chosen. Zero is the English word.
+name = Teso
+alias = ateso iteso teo-ug teo-ke
+script = Latn
+status = unmeasured
+thousands = ,
+
+[pre]
+[’ʼ‘`ʔ] > '
+ng' > ŋ
+n' > ŋ
+[ᵃᵉᵋⁱᶤᵒᵓᵘᶶ] > 0
+
+[map]
+a > a
+aa > aː
+e > e
+ee > eː
+i > i
+ii > iː
+o > o
+oo > oː
+u > u
+uu > uː
+ɛ > ɛ
+ɛɛ > ɛː
+ɨ > ɪ
+ɨɨ > ɪː
+ɔ > ɔ
+ɔɔ > ɔː
+ʉ > ʊ
+ʉʉ > ʊː
+b > b
+c > t͡ʃ
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+ny > ɲ
+ng > ŋ
+ngg > ŋɡ
+ŋ > ŋ
+p > p
+q > k
+r > r
+s > s
+sh > ʃ
+t > t
+v > v
+w > w
+x > ks
+y > j
+z > z
+' > 0
+- > 0
+
+[stress]
+none
+
+[symbols]
+& = ka
++ = ka
+
+[num]
+%card
+0: zero
+1: idiopet
+2: iare
+3: iuni
+4: iwongon
+5: ikany
+6: ikanykape
+7: ikanykaare
+8: ikanykauni
+9: ikanykaungon
+10: itomon
+11: itomon >%ka>
+20: akais<%f<[ ka >>]
+100: akwatat[ ka >>]
+200: akwata <%f<[ ka >>]
+1000: elukumi[ ka >>]
+2000: ilukumin <<[ ka >>]
+1000000: =%none=
+%ka
+1: kape
+2: kaare
+3: kauni
+4: kaungon
+5: ka =%card=
+%f
+2: aare
+3: auni
+4: aungon
+5: akany
+6: akanykape
+7: akanykaare
+8: akanykauni
+9: akanykaungon
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

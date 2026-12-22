@@ -1,0 +1,149 @@
+// Aja (Ajagbe; Benin, Togo), alphabet of the national languages of Benin.
+// Sources: Wikipedia "Adja language" (phonology, allophones, h x sh y in the writing system); French Wikipedia "Alphabet des langues nationales
+// (Bénin)" (c j ɖ ʒ and the tone marks); Wikipedia "Gbe languages" (nasal vowels after nasal consonants).
+// Ordinary text marks tone on a few words only; a written mark is read (˥ acute, ˩ grave, ˩˥ caron, ˥˩ circumflex, ˧ macron), nothing is guessed.
+// Numbers are left out: the source has gaps between 31 and 200.
+name = Aja
+alias = ajagbe adja ajg-bj
+script = Latn
+status = unmeasured
+
+[classes]
+V = a e ɛ i o ɔ u
+T = 1 2 3 4 5
+NV = a ɛ i ɔ u e o
+NP = ã ɛ̃ ĩ ɔ̃ ũ ɛ̃ ɔ̃
+AV = a ɛ i ɔ u
+AP = ã ɛ̃ ĩ ɔ̃ ũ
+// consonants that may follow a syllable-final n; not y, which makes ny
+K = b c d ɖ f g ɣ h j k l m n ŋ p r s t v ʋ w x z ʒ
+
+[pre]
+[ͻᴐ] > ɔ
+ε > ɛ
+[đð] > ɖ
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+ń > n1
+ḿ > m1
+́ > 1
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+ǹ > n3
+̀ > 3
+ā > a2
+ē > e2
+ī > i2
+ō > o2
+ū > u2
+̄ > 2
+ǎ > a4
+ě > e4
+ǐ > i4
+ǒ > o4
+ǔ > u4
+ň > n4
+̌ > 4
+â > a5
+ê > e5
+î > i5
+ô > o5
+û > u5
+̂ > 5
+['’ʼ] > 0
+
+[map]
+1 > ˥
+2 > ˧
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+a > a
+e > e
+ɛ > ɛ
+i > i
+o > o
+ɔ > ɔ
+u > u
+// Vn is a nasal vowel; so is a vowel after m n ny (Capo: a nasal consonant is always followed by a nasal vowel)
+{NV} > {NP} / _{T}*n# | _{T}*n{K}
+{AV} > {AP} / [mn]_ | ny_
+n > 0 / {V}{T}*_# | {V}{T}*_{K}
+n > n̩ / _{T} | #_# | #_{K}
+m > m̩ / _{T}
+m > m
+n > n
+ny > ɲ
+ŋ > ŋ
+ŋ > ŋ̩ / #_{K} | _{T}
+b > b
+c > t͡ʃ
+d > d
+ɖ > ɖ
+f > f
+g > ɡ
+gb > ɡ͡b
+ɣ > ɣ
+h > ʁ
+hw > ʁʷ
+j > d͡ʒ
+k > k
+kp > k͡p
+l > l
+p > p
+q > k
+// r is l after a consonant made with the tongue tip
+r > r
+s > s
+// s z before i are ʃ ʒ
+s > ʃ / _i
+sh > ʃ
+t > t
+v > v
+w > w
+x > χ
+xw > χʷ
+y > j
+z > z
+z > ʒ / _i
+ʒ > ʒ
+
+[stress]
+none
+
+[symbols]
+& = kodo
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = d͡ʒe
+h = aʃ
+i = i
+j = d͡ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

@@ -1,0 +1,391 @@
+// Vai (Liberia, Sierra Leone) in the Vai syllabary.
+// Sources: Wikipedia "Vai syllabary" (table of consonant row and vowel column for every sign), checked against the names in the Unicode Standard; Wikipedia "Vai
+// language" (sounds, sample text with IPA); r12a.github.io, Vai orthography notes (final nasal, long vowels, digits).
+// A sign is consonant + vowel, or a vowel alone. The same vowel written again after a syllable makes it long. ꘋ is the nasal at the end of a syllable; it takes the place of the
+// consonant after it, and alone (I, me) it is a syllable. u after m and n is nasal, as the sample text writes it every time (nũ, mũ, but ma). Tone is not written in the script and not guessed. Only two of the old word signs are still in use, ꘓ and ꘘ.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Vai", put into the script by sound; ꗏꗒ (one) is so spelled in the sample text. akɔ
+// joins units to twenties; after hundreds and thousands it is not attested. No word for zero was found.
+name = Vai
+alias = vai-vaii vei
+script = Vaii
+thousands = ,
+status = unmeasured
+
+[text]
+꘍ > ,
+꘎ > .
+꘏ > \?
+
+[pre]
+ꘓ > ꔌꘋ
+ꘘ > ꕘꕌ
+
+[map]
+ꔀ > e
+ꔤ > i
+ꕉ > a
+ꕱ > o
+ꖕ > u
+ꖺ > ɔ
+ꗡ > ɛ
+
+ꔁ > ẽ
+ꔥ > ĩ
+ꕊ > ã
+ꕲ > õ
+ꖖ > ũ
+ꖻ > ɔ̃
+ꗢ > ɛ̃
+
+ꕋ > ŋã
+ꖼ > ŋɔ̃
+ꗣ > ŋɛ̃
+
+ꔂ > he
+ꔦ > hi
+ꕌ > ha
+ꕳ > ho
+ꖗ > hu
+ꖽ > hɔ
+ꗤ > hɛ
+
+ꔧ > hĩ
+ꕍ > hã
+ꖘ > hũ
+ꖾ > hɔ̃
+ꗥ > hɛ̃
+
+ꔃ > we
+ꔨ > wi
+ꕎ > wa
+ꕴ > wo
+ꖙ > wu
+ꖿ > wɔ
+ꗦ > wɛ
+
+ꔄ > wẽ
+ꔩ > wĩ
+ꕏ > wã
+ꕵ > wõ
+ꖚ > wũ
+ꗀ > wɔ̃
+ꗧ > wɛ̃
+
+ꔅ > pe
+ꔪ > pi
+ꕐ > pa
+ꕶ > po
+ꖛ > pu
+ꗁ > pɔ
+ꗨ > pɛ
+
+ꔆ > be
+ꔫ > bi
+ꕑ > ba
+ꕷ > bo
+ꖜ > bu
+ꗂ > bɔ
+ꗩ > bɛ
+
+ꔇ > ɓe
+ꔬ > ɓi
+ꕒ > ɓa
+ꕸ > ɓo
+ꖝ > ɓu
+ꗃ > ɓɔ
+ꗪ > ɓɛ
+
+ꔈ > m ɓe
+ꔭ > m ɓi
+ꕓ > m ɓa
+ꕹ > m ɓo
+ꖞ > m ɓu
+ꗄ > m ɓɔ
+ꗫ > m ɓɛ
+
+ꔉ > k͡pe
+ꔮ > k͡pi
+ꕔ > k͡pa
+ꕺ > k͡po
+ꖟ > k͡pu
+ꗅ > k͡pɔ
+ꗬ > k͡pɛ
+
+ꕕ > k͡pã
+ꗭ > k͡pɛ̃
+
+ꔊ > ŋ ɡ͡be
+ꔯ > ŋ ɡ͡bi
+ꕖ > ŋ ɡ͡ba
+ꕻ > ŋ ɡ͡bo
+ꖠ > ŋ ɡ͡bu
+ꗆ > ŋ ɡ͡bɔ
+ꗮ > ŋ ɡ͡bɛ
+
+ꔋ > ɡ͡be
+ꔰ > ɡ͡bi
+ꕗ > ɡ͡ba
+ꕼ > ɡ͡bo
+ꖡ > ɡ͡bu
+ꗇ > ɡ͡bɔ
+ꗯ > ɡ͡bɛ
+
+ꗈ > ɡ͡bɔ̃
+ꗰ > ɡ͡bɛ̃
+
+ꔌ > fe
+ꔱ > fi
+ꕘ > fa
+ꕽ > fo
+ꖢ > fu
+ꗉ > fɔ
+ꗱ > fɛ
+
+ꔍ > ve
+ꔲ > vi
+ꕙ > va
+ꕾ > vo
+ꖣ > vu
+ꗊ > vɔ
+ꗲ > vɛ
+
+ꔎ > te
+ꔳ > ti
+ꕚ > ta
+ꕿ > to
+ꖤ > tu
+ꗋ > tɔ
+ꗳ > tɛ
+
+ꔏ > θe
+ꔴ > θi
+ꕛ > θa
+ꖀ > θo
+ꖥ > θu
+ꗌ > θɔ
+ꗴ > θɛ
+
+ꔐ > de
+ꔵ > di
+ꕜ > da
+ꖁ > do
+ꖦ > du
+ꗍ > dɔ
+ꗵ > dɛ
+
+ꔑ > ðe
+ꔶ > ði
+ꕝ > ða
+ꖂ > ðo
+ꖧ > ðu
+ꗎ > ðɔ
+ꗶ > ðɛ
+
+ꔒ > le
+ꔷ > li
+ꕞ > la
+ꖃ > lo
+ꖨ > lu
+ꗏ > lɔ
+ꗷ > lɛ
+
+ꔓ > re
+ꔸ > ri
+ꕟ > ra
+ꖄ > ro
+ꖩ > ru
+ꗐ > rɔ
+ꗸ > rɛ
+
+ꔔ > ɗe
+ꔹ > ɗi
+ꕠ > ɗa
+ꖅ > ɗo
+ꖪ > ɗu
+ꗑ > ɗɔ
+ꗹ > ɗɛ
+
+ꔕ > n ɗe
+ꔺ > n ɗi
+ꕡ > n ɗa
+ꖆ > n ɗo
+ꖫ > n ɗu
+ꗒ > n ɗɔ
+ꗺ > n ɗɛ
+
+ꔖ > se
+ꔻ > si
+ꕢ > sa
+ꖇ > so
+ꖬ > su
+ꗓ > sɔ
+ꗻ > sɛ
+
+ꔗ > ʃe
+ꔼ > ʃi
+ꕣ > ʃa
+ꖈ > ʃo
+ꖭ > ʃu
+ꗔ > ʃɔ
+ꗼ > ʃɛ
+
+ꔘ > ze
+ꔽ > zi
+ꕤ > za
+ꖉ > zo
+ꖮ > zu
+ꗕ > zɔ
+ꗽ > zɛ
+
+ꔙ > ʒe
+ꔾ > ʒi
+ꕥ > ʒa
+ꖊ > ʒo
+ꖯ > ʒu
+ꗖ > ʒɔ
+ꗾ > ʒɛ
+
+ꔚ > t͡ʃe
+ꔿ > t͡ʃi
+ꕦ > t͡ʃa
+ꖋ > t͡ʃo
+ꖰ > t͡ʃu
+ꗗ > t͡ʃɔ
+ꗿ > t͡ʃɛ
+
+ꔛ > d͡ʒe
+ꕀ > d͡ʒi
+ꕧ > d͡ʒa
+ꖌ > d͡ʒo
+ꖱ > d͡ʒu
+ꗘ > d͡ʒɔ
+ꘀ > d͡ʒɛ
+
+ꔜ > ɲ d͡ʒe
+ꕁ > ɲ d͡ʒi
+ꕨ > ɲ d͡ʒa
+ꖍ > ɲ d͡ʒo
+ꖲ > ɲ d͡ʒu
+ꗙ > ɲ d͡ʒɔ
+ꘁ > ɲ d͡ʒɛ
+
+ꔝ > je
+ꕂ > ji
+ꕩ > ja
+ꖎ > jo
+ꖳ > ju
+ꗚ > jɔ
+ꘂ > jɛ
+
+ꔞ > ke
+ꕃ > ki
+ꕪ > ka
+ꖏ > ko
+ꖴ > ku
+ꗛ > kɔ
+ꘃ > kɛ
+
+ꕫ > kã
+
+ꔟ > ŋ ɡe
+ꕄ > ŋ ɡi
+ꕬ > ŋ ɡa
+ꖐ > ŋ ɡo
+ꖵ > ŋ ɡu
+ꗜ > ŋ ɡɔ
+ꘄ > ŋ ɡɛ
+
+ꘅ > ŋ ɡɛ̃
+
+ꔠ > ɡe
+ꕅ > ɡi
+ꕭ > ɡa
+ꖑ > ɡo
+ꖶ > ɡu
+ꗝ > ɡɔ
+ꘆ > ɡɛ
+
+ꘇ > ɡɛ̃
+
+ꔡ > me
+ꕆ > mi
+ꕮ > ma
+ꖒ > mo
+ꖷ > mũ
+ꗞ > mɔ
+ꘈ > mɛ
+
+ꔢ > ne
+ꕇ > ni
+ꕯ > na
+ꖓ > no
+ꖸ > nũ
+ꗟ > nɔ
+ꘉ > nɛ
+
+ꔣ > ɲe
+ꕈ > ɲi
+ꕰ > ɲa
+ꖔ > ɲo
+ꖹ > ɲu
+ꗠ > ɲɔ
+ꘊ > ɲɛ
+ꘋ > ŋ
+ꘌ > ː
+- > 0
+
+[post]
+a a > aː
+ã a > ãː
+a ã > ãː
+ã ã > ãː
+e e > eː
+ẽ e > ẽː
+e ẽ > ẽː
+ẽ ẽ > ẽː
+ɛ ɛ > ɛː
+ɛ̃ ɛ > ɛ̃ː
+ɛ ɛ̃ > ɛ̃ː
+ɛ̃ ɛ̃ > ɛ̃ː
+i i > iː
+ĩ i > ĩː
+i ĩ > ĩː
+ĩ ĩ > ĩː
+o o > oː
+õ o > õː
+o õ > õː
+õ õ > õː
+ɔ ɔ > ɔː
+ɔ̃ ɔ > ɔ̃ː
+ɔ ɔ̃ > ɔ̃ː
+ɔ̃ ɔ̃ > ɔ̃ː
+u u > uː
+ũ u > ũː
+u ũ > ũː
+ũ ũ > ũː
+ŋ > ŋ̩ / #_#
+ŋ > m / _[bɓpmfv]
+ŋ > n / _(t|d|ɗ|s|z|n|l|r|t͡ʃ|d͡ʒ)
+
+[stress]
+none
+
+[num]
+1: ꗏꗒ
+2: ꗱꕉ
+3: ꕢꕔ
+4: ꕯꕉꕇ
+5: ꖇꕱꖕ
+6: ꗓꘋ ꗏꗒ
+7: ꗓꘋ ꗱꕉ
+8: ꗓꘋ ꕢꕔ
+9: ꗓꘋ ꕯꕉꕇ
+10: ꕚꘋ[ >>]
+20/20: ꗞ ꕑꔕ[ ꕉꗛ >>]
+40/20: ꗞ ꗱꕉ ꕑꔕ[ ꕉꗛ >>]
+60/20: ꗞ ꕢꕔ ꕑꔕ[ ꕉꗛ >>]
+80/20: ꗞ ꕯꕉꕇ ꕑꔕ[ ꕉꗛ >>]
+100: ꖽꗒ[ ꕉꗛ >>]
+200: ꖽꗒ <<[ ꕉꗛ >>]
+1000: ꕚꖕꖬꘋ[ ꕉꗛ >>]
+2000: ꕚꖕꖬꘋ <<[ ꕉꗛ >>]

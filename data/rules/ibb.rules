@@ -1,0 +1,188 @@
+// Ibibio (Nigeria), alphabet with ị ụ ọ ʌ ǝ n̄; text typed without the dots and the bar is read as plain i u o n.
+// Source: Wikipedia "Ibibio language" (alphabet with letter values, phonology, numerals).
+// Written tone marks are read (˥ high, ˧ mid, ˩ low, ˩˥ rising, ˥˩ falling); ordinary text has none, and nothing is guessed.
+// The weakening of b t d k between vowels depends on the word structure and is not written, except where the spelling has r, gh.
+// Numbers: Wikipedia "Ibibio language" (0 to 10, 15, the twenties, 1000, 2000) and Chan's "Numeral Systems of the World's Languages"
+// (Numeralbank copy), "Ibibio" (11 to 19), without the tones.
+name = Ibibio
+alias = ibb-ng
+script = Latn
+status = unmeasured
+thousands = ,
+
+[classes]
+V = a e ə i ị o ọ ʌ u ụ
+T = 1 2 3 4 5
+C = b c d f g h j k l m n ŋ p q r s t v z
+
+[pre]
+o̩ > ọ
+u̩ > ụ
+i̩ > ị
+[ɔͻᴐ] > ọ
+ǝ > ə
+// ŋ is typed n̄ ñ
+n̄ > ŋ
+ñ > ŋ
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+ń > n1
+ḿ > m1
+́ > 1
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+ǹ > n3
+̀ > 3
+ā > a2
+ē > e2
+ī > i2
+ō > o2
+ū > u2
+̄ > 2
+ǎ > a4
+ě > e4
+ǐ > i4
+ǒ > o4
+ǔ > u4
+ň > n4
+̌ > 4
+â > a5
+ê > e5
+î > i5
+ô > o5
+ộ > ọ5
+û > u5
+̂ > 5
+['’ʼ] > 0
+
+[map]
+1 > ˥
+2 > ˧
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+a > a
+e > e
+ə > ə
+i > i
+ị > ɨ
+o > o
+ọ > ɔ
+ʌ > ʌ
+u > u
+ụ > ʉ
+// doubled vowels are long
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+ọọ > ɔː
+ʌʌ > ʌː
+uu > uː
+b > b
+b > p / _#
+c > k
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+gh > ɣ
+h > x
+j > d͡ʒ
+k > k
+kp > k͡p
+l > l
+m > m
+n > n
+ŋ > ŋ
+ng > ŋ / _#
+ŋw > ŋʷ
+nw > ŋʷ
+ny > ɲ
+// a nasal at the beginning before a consonant is a syllable
+m > m̩ / #_{C} | _{T}
+n > ŋ̩ / #_[kg]
+n > n̩ / #_{C} | _{T}
+ŋ > ŋ̩ / #_{C} | _{T}
+p > p
+q > k
+r > ɾ
+s > s
+t > t
+v > v
+w > w
+x > ks
+y > j
+y > i / {C}_#
+z > z
+
+[stress]
+none
+
+[num]
+%spellout
+0: ikpoikpo
+1: keed
+2: iba
+3: ita
+4: inaaŋ
+5: ition
+6: itiokeed
+7: itiaba
+8: itiaita
+9: usukkeed
+10: duop
+11: duopkeed
+12: duopeba
+13: duopeta
+14: duopenaŋ
+15: efịd
+16: efịdekeed
+17: efịdeba
+18: efịdeta
+19: efịdenaŋ
+20/20: edip[ ye >>]
+40/20: aba[ ye >>]
+60/20: ata[ ye >>]
+80/20: anaŋ[ ye >>]
+100/100: ikie[ ye >>]
+200/100: ikie <<[ ye >>]
+1000: tọsin keed[ ye >>]
+2000/1000: tọsin <<[ ye >>]
+
+[symbols]
+& = ye
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

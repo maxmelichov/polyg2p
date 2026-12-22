@@ -1,0 +1,171 @@
+// Idoma (Nigeria), spelling with ɛ ɔ ŋ (IPA based) or ẹ ọ, c or ch.
+// Sources: A. E. Odumuh, "Profile of the language situation: Idoma" (ERIC ED375664), table of letters and phonetic signs after
+// R. G. Armstrong, "Idoma Orthography"; French Wikipedia "Idoma (langue)" (alphabet, tones, long vowels); the transcribed word lists of
+// the UCLA Phonetics Lab Archive, "Idoma", for ŋʷ ŋ͡m kʷ ɡʷ.
+// Ordinary text has no tone marks; a written mark is read (˥ acute, ˧ macron, ˩ grave), nothing is guessed.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Idoma", vigesimal, up to ula 400 (1000 = 400 x 2 + 200).
+name = Idoma
+alias = idu-ng
+script = Latn
+status = unmeasured
+thousands = ,
+
+[classes]
+V = a e ɛ i o ɔ u
+T = 1 2 3 4 5
+C = b c d f g h j k l m n ŋ p q r s t v w x y z
+
+[pre]
+e̩ > ɛ
+o̩ > ɔ
+[ẹε] > ɛ
+[ọͻᴐ] > ɔ
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+ń > n1
+ḿ > m1
+́ > 1
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+ǹ > n3
+̀ > 3
+ā > a2
+ē > e2
+ī > i2
+ō > o2
+ū > u2
+̄ > 2
+ǎ > a4
+ě > e4
+ǐ > i4
+ǒ > o4
+ǔ > u4
+ň > n4
+̌ > 4
+â > a5
+ê > e5
+î > i5
+ô > o5
+û > u5
+̂ > 5
+// the apostrophe marks a dropped vowel: k'ɔcɛ
+['’ʼ‘] > 0
+
+[map]
+1 > ˥
+2 > ˧
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+a > a
+e > e
+ɛ > ɛ
+i > i
+o > o
+ɔ > ɔ
+u > u
+// doubled vowels are long
+aa > aː
+ee > eː
+ɛɛ > ɛː
+ii > iː
+oo > oː
+ɔɔ > ɔː
+uu > uː
+b > b
+c > t͡ʃ
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+gb > ɡ͡b
+gw > ɡʷ
+h > h
+j > d͡ʒ
+k > k
+kp > k͡p
+kw > kʷ
+l > l
+m > m
+n > n
+ŋ > ŋ
+ng > ŋ
+ngg > ŋɡ
+ŋm > ŋ͡m
+nm > ŋ͡m
+ŋw > ŋʷ
+nw > ŋʷ
+ny > ɲ
+// a nasal with a tone mark, and the particle n, is a syllable
+m > m̩ / _{T}
+n > n̩ / _{T} | #_#
+ŋ > ŋ̩ / _{T} | #_#
+p > p
+q > k
+r > r
+s > s
+sh > ʃ
+t > t
+ts > t͡s
+v > v
+w > w
+x > ks
+y > j
+y > i / {C}_#
+z > z
+
+[stress]
+none
+
+[num]
+%spellout
+1: eye
+2: ɛpa
+3: ɛta
+4: ɛhɛ
+5: ɛhɔ
+6: ɛhili
+7: ahapa
+8: ahata
+9: ahanɛ
+10: igwo
+11: igwo lee
+12: igwo >>
+20/20: ofu[ che >>]
+40/20: ofu <<[ che >>]
+400/400: ula[ che >>]
+800/400: ula <<[ che >>]
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

@@ -1,0 +1,115 @@
+// Northern Tujia (Bifzixsar; Hunan, Hubei, China), the experimental Latin orthographies after Hanyu Pinyin. None has legal
+// standing; the school texts of 1986-95 and the declaration of human rights are written in them.
+// Sources: https://en.wikipedia.org/wiki/Tujia_language (sounds; letter tables after Brassett, Brassett & Lu 2006; the name
+// Bifzixsar pi˧˥ tsi˥ sa˨˩), https://zh.wikipedia.org/wiki/土家语.
+// Tones: the letter behind the syllable. All spellings agree in f ˧˥ and r ˨˩. The high tone ˥ is x in the school spelling
+// (Bifzixsar) and t in the declaration, whose numbers niet sot ongt wor nier have the tones of Sun Hongkai's list (2 3 5 6 7);
+// v is then the fourth tone, ˥˧. Brassett's proposal swaps two of them (v ˥, x ˥˧): it is not what the file reads.
+// Notation: i after s z c ss is ɨ; ss and r are z; h is x, ɕ before i and ɸ before u are not written.
+// Numbers: the system is that of Sun Hongkai's list in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), to
+// 2000; 1 to 30 are spelled as in the declaration, where 4 is ssev and 9 ger (the list has zie˥, kɯe˥). ber 100 (pɯe˨˩ in the list) has the
+// e of ger, and qiant 1000 is spelled after the list; the declaration has neither.
+name = Northern Tujia
+alias = tujia bifzixsar
+script = Latn
+thousands = ,
+status = unmeasured
+
+[classes]
+V = a e i o u
+O = b p m f d t n l g k h j q x z c s w y r v
+
+[pre]
+(’|'|ʼ) > 0
+// a tone letter closes the syllable: behind a vowel, n or ng, and not before a vowel
+t > T / {V}(n|ng)?_(#|{O})
+x > X / {V}(n|ng)?_(#|{O})
+v > B / {V}(n|ng)?_(#|{O})
+f > F / {V}(n|ng)?_(#|{O})
+r > R / {V}(n|ng)?_(#|{O})
+
+[map]
+a > a
+ai > ai
+an > ɛn / _~g
+ang > aŋ
+ao > au
+e > ɤ
+ei > ei
+en > ɛn / _~g
+eng > ɜŋ
+er > ɤɹ
+i > i
+i > ɨ / (s|z|c)_
+ia > ia
+ian > iɛn / _~g
+iang > iaŋ
+iao > iau
+ie > iɛ
+in > in / _~g
+ing > iŋ
+iong > iɔŋ
+iu > iu
+o > ɔ
+ong > ɔŋ
+ou > ou
+u > u
+ua > ua
+uai > uai
+uan > uɛn / _~g
+uang > uaŋ
+ui > uei
+un > un / _~g
+uo > uɔ
+b > p
+c > t͡sʰ
+d > t
+f > f
+g > k
+h > x
+hh > ɣ
+j > t͡ɕ
+k > kʰ
+l > l
+m > m
+n > n
+n > ɲ / _i
+ng > ŋ
+p > pʰ
+q > t͡ɕʰ
+r > z
+s > s
+ss > z
+t > tʰ
+v > w
+w > w
+x > ɕ
+y > j
+// yer 8 is jie˨˩ in the number list, as ye is read in pinyin
+ye > jɛ
+z > t͡s
+T > ˥
+X > ˥
+B > ˥˧
+F > ˧˥
+R > ˨˩
+
+[stress]
+none
+
+[num]
+%main
+1: laf
+2: niet
+3: sot
+4: ssev
+5: ongt
+6: wor
+7: nier
+8: yer
+9: ger
+10: hef
+11: laf hef >>
+20: << hef[ >>]
+100: << ber[ >>]
+1000: << qiant[ >>]

@@ -1,0 +1,213 @@
+// Karekare (Karai-karai), Yobe and Bauchi States, Nigeria.
+// Sources: the spelling pages of the Karekare-English-Hausa Dictionary (Gambo and others, ed. Schuh, Yobe Languages Research Project, 2009);
+// Wikipedia "Karai-karai" (alphabet, digraphs).
+// Spelled like Hausa: ɓ ɗ implosive, ƙ ejective, ʼy ʼw glottalised, c t͡ʃ, j d͡ʒ, sh ʃ. tl (also lh) is ɬ, dl (also lz) ɮ. hn stands for t, d or ɗ with
+// nasal release, which the spelling does not tell apart: tn̩ is written. nn- at the start of a word is a syllabic n + n. Short i and u between
+// consonants are one vowel, ə. r is read r: it also covers the flap ɽ, which the dictionary does not mark.
+// Ordinary text marks neither length nor tone and nothing is guessed. Marks are read when written: a macron or a double vowel is long;
+// ˩ grave, ˥ acute, ˥˩ circumflex, ˩˥ hachek (in the dictionary a vowel without a mark is high).
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Karekare" (U. Seibert, M. Barde), 1 to 200, 1000 and 2000,
+// written with the long vowels, without tone. 300 to 900 are built from the hundred like dubu beelu 2000, which no source confirms.
+name = Karekare
+alias = karai-karai karekare kerrikerri
+script = Latn
+thousands = ,
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+T = 1 3 4 5
+C = b ɓ c d ɗ f g h j k ƙ l m n p r s t z
+
+[pre]
+ƴ > ʼy
+// typed for ƴ
+ý > ʼy
+// Bauçi = Bauchi
+ç > c
+r̄ > r̃
+// tone digits after the vowel: 1 high, 3 low, 5 falling, 4 rising
+áa > aa1
+áá > aa1
+ā́ > aa1
+àa > aa3
+àà > aa3
+ā̀ > aa3
+âa > aa5
+ā̂ > aa5
+ǎa > aa4
+ā̌ > aa4
+ā > aa
+ée > ee1
+éé > ee1
+ḗ > ee1
+èe > ee3
+èè > ee3
+ḕ > ee3
+êe > ee5
+ē̂ > ee5
+ěe > ee4
+ē̌ > ee4
+ē > ee
+íi > ii1
+íí > ii1
+ī́ > ii1
+ìi > ii3
+ìì > ii3
+ī̀ > ii3
+îi > ii5
+ī̂ > ii5
+ǐi > ii4
+ī̌ > ii4
+ī > ii
+óo > oo1
+óó > oo1
+ṓ > oo1
+òo > oo3
+òò > oo3
+ṑ > oo3
+ôo > oo5
+ō̂ > oo5
+ǒo > oo4
+ō̌ > oo4
+ō > oo
+úu > uu1
+úú > uu1
+ū́ > uu1
+ùu > uu3
+ùù > uu3
+ū̀ > uu3
+ûu > uu5
+ū̂ > uu5
+ǔu > uu4
+ū̌ > uu4
+ū > uu
+á > a1
+à > a3
+â > a5
+ǎ > a4
+é > e1
+è > e3
+ê > e5
+ě > e4
+í > i1
+ì > i3
+î > i5
+ǐ > i4
+ó > o1
+ò > o3
+ô > o5
+ǒ > o4
+ú > u1
+ù > u3
+û > u5
+ǔ > u4
+ḿ > m1
+m̀ > m3
+ń > n1
+ǹ > n3
+
+[map]
+1 > ˥
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+a > a
+aa > aː
+e > e
+ee > eː
+i > i
+ii > iː
+o > o
+oo > oː
+u > u
+uu > uː
+i > ə / {C}_{T}?{C}
+u > ə / {C}_{T}?{C}
+ai > ai̯
+au > au̯
+b > b
+bb > bː
+ɓ > ɓ
+ɓɓ > ɓː
+c > t͡ʃ
+cc > t͡ʃː
+d > d
+dd > dː
+ɗ > ɗ
+ɗɗ > ɗː
+f > f
+ff > fː
+g > ɡ
+gg > ɡː
+h > h
+hh > hː
+j > d͡ʒ
+jj > d͡ʒː
+k > k
+kk > kː
+l > l
+ll > lː
+m > m
+mm > mː
+n > n
+nn > nː
+ny > ɲ
+p > p
+pp > pː
+r > r
+rr > rː
+s > s
+ss > sː
+sh > ʃ
+shsh > ʃː
+ssh > ʃː
+t > t
+tt > tː
+w > w
+ww > wː
+y > j
+yy > jː
+ʼy > ʔj
+ʼyʼy > ʔː j
+z > z
+zz > zː
+ʼ > ʔ
+- > 0
+ƙ > kʼ
+ƙƙ > kʼː
+tl > ɬ
+lh > ɬ
+dl > ɮ
+lz > ɮ
+zh > ʒ
+ʼw > ʔw
+r̃ > r
+hn > t n̩
+nn > n̩ n / #_
+n > ŋ / _[kgƙ]
+q > k
+v > v
+x > k s
+
+[stress]
+none
+
+[num]
+%main
+1: waɗi
+2: beelu
+3: kuunuu
+4: feeɗu
+5: baaɗu
+6: bacooɗi
+7: bacibeelu
+8: fifeeɗu
+9: ɓannu
+10: mbaɗ[ ka >>]
+20: hauya[ ka >>]
+30: dicca <<[ ka >>]
+100: dicca mbaɗ[ ka >>]
+200: dicca hauya[ ka >>]
+300: dicca mbaɗ <<[ ka >>]
+1000: dubu <<[ ka >>]

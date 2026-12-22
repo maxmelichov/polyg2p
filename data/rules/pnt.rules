@@ -1,0 +1,142 @@
+// Pontic Greek, in the Greek alphabet: the historical spelling with σ̌ ζ̌ ξ̌ ψ̌ χ̌ α̈ ο̈, and the spelling of the Pontic Wikipedia (ζζ, εα εο; σσ in part).
+// Sources: Wikipedia (English) "Pontic Greek" (letters and values, the two ways of writing ʃ ʒ kʃ pʃ æ ø), Wikipedia (Greek) "Ποντιακή
+// διάλεκτος" (σ before κε κι and χ before ε ι are ʃ, εα is the one vowel æ, no glide in παιδία λαλία).
+// The digraphs αι ει οι ου αυ ευ and μπ ντ γκ γγ, and the breathings, are read as in Modern Greek, whose spelling is used.
+// ια ιο are left as two vowels: the Pontic Wikipedia writes εα εο for æ ø to keep them apart. The stress is the written accent. υ is i as in Modern Greek (it is u only in the Soviet spelling, which is not read here).
+name = Pontic
+alias = pontic-greek romeika pnt-grek
+script = Grek
+status = unmeasured  // no public word list with transcriptions
+decimal = κόμμα  // the Modern Greek word
+
+[classes]
+V = α ε η ι ο υ ω ά έ ή ί ό ύ ώ ϊ ϋ ΐ ΰ
+// front vowels in the spelling
+F = ε η ι υ έ ή ί ύ αι αί ει εί οι οί
+D = β γ δ ζ λ μ ν ρ
+C = β γ δ ζ θ κ λ μ ν ξ π ρ σ ς τ φ χ ψ
+
+[pre]
+// breathings, grave and circumflex, iota subscript of the older spelling
+[ἀἁὰἂἃ] > α
+[ἄἅᾶἆἇ] > ά
+[ἐἑὲ] > ε
+[ἔἕ] > έ
+[ἠἡὴ] > η
+[ἤἥῆἦἧῃῇ] > ή
+[ἰἱὶ] > ι
+[ἴἵῖἶἷ] > ί
+[ὀὁὸ] > ο
+[ὄὅ] > ό
+[ὐὑὺ] > υ
+[ὔὕῦὖὗ] > ύ
+[ὠὡὼ] > ω
+[ὤὥῶὦὧῳῷ] > ώ
+[’ʼ'᾿´] > 0
+ς > σ
+// the wedge
+σ̌ > S
+χ̌ > S
+ζ̌ > Z
+ξ̌ > κS
+ψ̌ > πS
+τς > τσ
+// σσ is also the double s of the historical spelling (θάλασσα, γλώσσα): between vowels it is s, ʃ only where Greek has no double s
+σσ > S / #_ | _# | {C}_ | _{C}
+σσ > σ
+ζζ > Z
+(β)β > β
+κκ > κ
+λλ > λ
+μμ > μ
+νν > ν
+ππ > π
+ρρ > ρ
+ττ > τ
+
+[map]
+α > a
+ά > ˈa
+α̈ > æ
+ά̈ > ˈæ
+ε > e
+έ > ˈe
+η > i
+ή > ˈi
+ι > i
+ί > ˈi
+ϊ > i
+ΐ > ˈi
+ο > o
+ό > ˈo
+ο̈ > ø
+ό̈ > ˈø
+υ > i
+ύ > ˈi
+ϋ > i
+ΰ > ˈi
+ω > o
+ώ > ˈo
+αι > e
+αί > ˈe
+ει > i
+εί > ˈi
+οι > i
+οί > ˈi
+υι > i
+υί > ˈi
+ου > u
+ού > ˈu
+αυ > a f
+αύ > ˈa f
+ευ > e f
+εύ > ˈe f
+αυ > a v / _{V} | _{D}
+αύ > ˈa v / _{V} | _{D}
+ευ > e v / _{V} | _{D}
+εύ > ˈe v / _{V} | _{D}
+// the two vowels of Pontic behind a consonant
+εα > æ / {C}_
+εά > ˈæ / {C}_
+εο > ø / {C}_
+εό > ˈø / {C}_
+S > ʃ
+Z > ʒ
+β > v
+γ > ɣ
+γ > ʝ / _{F}
+γγ > ŋ ɡ
+γκ > ŋ ɡ
+γκ > ɡ / #_
+γχ > ŋ x
+γξ > ŋ k s
+δ > ð
+ζ > z
+θ > θ
+κ > k
+λ > l
+μ > m
+μπ > m b
+μπ > b / #_
+ν > n
+ντ > n d
+ντ > d / #_
+ξ > k s
+π > p
+ρ > ɾ
+σ > s
+σ > z / _{D} | _μπ | _ντ | _γκ
+σ > ʃ / _κ{F}
+τ > t
+τζ > d͡ʒ
+τσ > t͡ʃ
+τS > t͡ʃ
+τZ > d͡ʒ
+φ > f
+χ > x
+χ > ʃ / _{F}
+ψ > p s
+- > 0
+
+[symbols]
+& = και

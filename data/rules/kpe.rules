@@ -1,0 +1,309 @@
+// Liberia Kpelle (Kpɛlɛɛ), the spelling of the Kpelle Literacy Center (Totota) and the Bible Society in Liberia. kpe is the code of the whole group; Guinea Kpelle,
+// with another alphabet, is gkp.rules.
+// Sources: S. Thach and D. Dwyer, Kpelle: A Reference Handbook (Peace Corps / Michigan State University 1981, ERIC ED217690), pp. 46-52 (alphabet with example words,
+// long and nasal vowels, tone marks, tone patterns, ɣi) and 67-68 (numbers); Wikipedia "Kpelle language" (sounds after Winkler 1997: ɾ, ɓ, ɣ; text of the Lord's Prayer).
+// Tone: acute high, grave low, circumflex high-low, no mark mid. A word has one tone pattern and one mark: pɛ́lɛ is high throughout, pɛ̀lɛ low throughout, pɛ̂rɛ high
+// then low, pɔmûŋ mid then high-low. So a vowel without a mark after a marked one takes the tone the mark ends with, up to the end of the word or a hyphen. Endings with a tone
+// of their own that the writer leaves unmarked are read with the tone of the stem. Text typed without marks is read mid: nothing is guessed. ˥ high, ˧ mid, ˩ low.
+// i is not pronounced after ɣ (handbook p. 51); it is kept at the end of a word, where the source gives no example.
+// s is [s] as near the coast (ʃ in the middle, h in the north). The change of a first consonant after a nasal or a low tone (pɛrɛ, bɛrɛ) is written, so no rule is needed.
+// The word stress follows from the tones (handbook p. 51) and is not marked.
+// Numbers: Thach and Dwyer; the same system by D. Sannah in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Liberia Kpelle". pôlu before units and after
+// thousands is by analogy; a million is read as a thousand thousands. No word for zero was found. Letter names are the English ones, as in kri.rules.
+name = Liberia Kpelle
+alias = xpe kpe-lr kpɛlɛɛ kpelle-liberia
+script = Latn
+status = unmeasured
+thousands = ,
+
+[classes]
+V = a e ɛ i o ɔ u
+NV = ã ẽ ɛ̃ ĩ õ ɔ̃ ũ
+VP = a aː e eː ɛ ɛː i iː o oː ɔ ɔː u uː ã ãː ẽ ẽː ɛ̃ ɛ̃ː ĩ ĩː õ õː ɔ̃ ɔ̃ː ũ ũː
+TL = ˥ ˧ ˩
+C = b ɓ d f ɡ ɡ͡b ɣ h k k͡p l m n ɲ ŋ p ɾ s ʃ t v w j z t͡ʃ d͡ʒ ks
+
+[pre]
+ε > ɛ
+γ > ɣ
+ƃ > ɓ
+// a tone mark becomes a digit after its letter: 1 high, 3 low, 4 high-low
+á > a1
+à > a3
+â > a4
+é > e1
+è > e3
+ê > e4
+í > i1
+ì > i3
+î > i4
+ó > o1
+ò > o3
+ô > o4
+ú > u1
+ù > u3
+û > u4
+́ > 1
+̀ > 3
+̂ > 4
+// the nasal sign after the tone mark
+// the nasal sign typed after the tone mark
+a1̃ > ã1
+a3̃ > ã3
+a4̃ > ã4
+e1̃ > ẽ1
+e3̃ > ẽ3
+e4̃ > ẽ4
+ɛ1̃ > ɛ̃1
+ɛ3̃ > ɛ̃3
+ɛ4̃ > ɛ̃4
+i1̃ > ĩ1
+i3̃ > ĩ3
+i4̃ > ĩ4
+o1̃ > õ1
+o3̃ > õ3
+o4̃ > õ4
+ɔ1̃ > ɔ̃1
+ɔ3̃ > ɔ̃3
+ɔ4̃ > ɔ̃4
+u1̃ > ũ1
+u3̃ > ũ3
+u4̃ > ũ4
+
+[map]
+1 > ˥
+3 > ˩
+4 > ˥˩
+a > a
+e > e
+ɛ > ɛ
+i > i
+o > o
+ɔ > ɔ
+u > u
+ã > ã
+ẽ > ẽ
+ɛ̃ > ɛ̃
+ĩ > ĩ
+õ > õ
+ɔ̃ > ɔ̃
+ũ > ũ
+// a double vowel is long; the marks stand on the first letter: fãa, sâa
+aa > aː
+ãa > ãː
+ãã > ãː
+a1a > aː˥
+ã1a > ãː˥
+ã1ã > ãː˥
+a1a1 > aː˥
+a3a > aː˩
+ã3a > ãː˩
+ã3ã > ãː˩
+a3a3 > aː˩
+a4a > aː˥˩
+ã4a > ãː˥˩
+ã4ã > ãː˥˩
+a4a4 > aː˥˩
+ee > eː
+ẽe > ẽː
+ẽẽ > ẽː
+e1e > eː˥
+ẽ1e > ẽː˥
+ẽ1ẽ > ẽː˥
+e1e1 > eː˥
+e3e > eː˩
+ẽ3e > ẽː˩
+ẽ3ẽ > ẽː˩
+e3e3 > eː˩
+e4e > eː˥˩
+ẽ4e > ẽː˥˩
+ẽ4ẽ > ẽː˥˩
+e4e4 > eː˥˩
+ɛɛ > ɛː
+ɛ̃ɛ > ɛ̃ː
+ɛ̃ɛ̃ > ɛ̃ː
+ɛ1ɛ > ɛː˥
+ɛ̃1ɛ > ɛ̃ː˥
+ɛ̃1ɛ̃ > ɛ̃ː˥
+ɛ1ɛ1 > ɛː˥
+ɛ3ɛ > ɛː˩
+ɛ̃3ɛ > ɛ̃ː˩
+ɛ̃3ɛ̃ > ɛ̃ː˩
+ɛ3ɛ3 > ɛː˩
+ɛ4ɛ > ɛː˥˩
+ɛ̃4ɛ > ɛ̃ː˥˩
+ɛ̃4ɛ̃ > ɛ̃ː˥˩
+ɛ4ɛ4 > ɛː˥˩
+ii > iː
+ĩi > ĩː
+ĩĩ > ĩː
+i1i > iː˥
+ĩ1i > ĩː˥
+ĩ1ĩ > ĩː˥
+i1i1 > iː˥
+i3i > iː˩
+ĩ3i > ĩː˩
+ĩ3ĩ > ĩː˩
+i3i3 > iː˩
+i4i > iː˥˩
+ĩ4i > ĩː˥˩
+ĩ4ĩ > ĩː˥˩
+i4i4 > iː˥˩
+oo > oː
+õo > õː
+õõ > õː
+o1o > oː˥
+õ1o > õː˥
+õ1õ > õː˥
+o1o1 > oː˥
+o3o > oː˩
+õ3o > õː˩
+õ3õ > õː˩
+o3o3 > oː˩
+o4o > oː˥˩
+õ4o > õː˥˩
+õ4õ > õː˥˩
+o4o4 > oː˥˩
+ɔɔ > ɔː
+ɔ̃ɔ > ɔ̃ː
+ɔ̃ɔ̃ > ɔ̃ː
+ɔ1ɔ > ɔː˥
+ɔ̃1ɔ > ɔ̃ː˥
+ɔ̃1ɔ̃ > ɔ̃ː˥
+ɔ1ɔ1 > ɔː˥
+ɔ3ɔ > ɔː˩
+ɔ̃3ɔ > ɔ̃ː˩
+ɔ̃3ɔ̃ > ɔ̃ː˩
+ɔ3ɔ3 > ɔː˩
+ɔ4ɔ > ɔː˥˩
+ɔ̃4ɔ > ɔ̃ː˥˩
+ɔ̃4ɔ̃ > ɔ̃ː˥˩
+ɔ4ɔ4 > ɔː˥˩
+uu > uː
+ũu > ũː
+ũũ > ũː
+u1u > uː˥
+ũ1u > ũː˥
+ũ1ũ > ũː˥
+u1u1 > uː˥
+u3u > uː˩
+ũ3u > ũː˩
+ũ3ũ > ũː˩
+u3u3 > uː˩
+u4u > uː˥˩
+ũ4u > ũː˥˩
+ũ4ũ > ũː˥˩
+u4u4 > uː˥˩
+// a mark on both letters: high-low when the second is low or falling
+a1a4 > aː˥˩
+a1a3 > aː˥˩
+e1e4 > eː˥˩
+e1e3 > eː˥˩
+ɛ1ɛ4 > ɛː˥˩
+ɛ1ɛ3 > ɛː˥˩
+i1i4 > iː˥˩
+i1i3 > iː˥˩
+o1o4 > oː˥˩
+o1o3 > oː˥˩
+ɔ1ɔ4 > ɔː˥˩
+ɔ1ɔ3 > ɔː˥˩
+u1u4 > uː˥˩
+u1u3 > uː˥˩
+b > b
+ɓ > ɓ
+d > d
+f > f
+g > ɡ
+gb > ɡ͡b
+ɣ > ɣ
+k > k
+kp > k͡p
+l > l
+m > m
+n > n
+ny > ɲ
+ɲ > ɲ
+ŋ > ŋ
+p > p
+r > ɾ
+s > s
+t > t
+v > v
+w > w
+y > j
+z > z
+- > -
+' > 0
+// foreign words and names
+c > k
+ch > t͡ʃ
+h > h
+j > d͡ʒ
+q > k
+sh > ʃ
+x > ks
+
+[post]
+// the tone of a mark goes on to the end of the word or the hyphen
+0 >> ˥ / ˥{C}*{VP}_~{TL}
+0 >> ˩ / ˩{C}*{VP}_~{TL}
+// pɛ̂rɛ: high, then low
+˩ > 0 / ˥_{C}*{VP}˩
+0 > ˧ / {VP}_~{TL}
+i > 0 / ɣ_{TL}({C}|{VP})
+{TL} > 0 / ɣ_
+- > 0
+
+[stress]
+none
+
+[num]
+%card
+1: tɔnɔ
+2: feerɛ
+3: saaɓa
+4: náaŋ
+5: lɔ́ɔlu
+6: lɔ́ɔlu mɛi da
+7: lɔ́ɔlu mɛi feerɛ
+8: lɔ́ɔlu mɛi saaɓa
+9: lɔ́ɔlu mɛi náaŋ
+10: puu[ káu >>]
+20: puu <<[ káu >>]
+100: ŋuŋ <<[ pôlu >>]
+1000: wála <<[ >%rest>]
+%rest
+1: pôlu =%card=
+100: =%card=
+
+[symbols]
+& = da
++ = da
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

@@ -1,0 +1,223 @@
+// Igala (Nigeria), alphabet of 32 letters with tone marks; ng nm nw of the 1984 spelling are read as ñ ñm ñw.
+// Sources: Wikipedia "Igala language" (consonants, vowels, alphabet, tones), French Wikipedia "Igala (langue)" (1931 and 1984 alphabets).
+// Tone letters follow the vowel: ˥ high (also the extra high dot above), ˧ no mark or macron, ˩ low. Text typed without marks is read
+// with mid tones: nothing is guessed. Aspiration of p t k and palatalisation before i (Omachonu 2001) are not written.
+// Numbers: the vigesimal system described in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Igala", with the
+// spelling of the Wiktionary number module: 20 ógwú, 50 óje, 200 ọ̀gwọ́kọ́, 400 úlú, 800 íchámû, 1000 = 800 + 200; 30 ọ́gwẹ́gwá; nyú adds, mọ́ multiplies.
+// An added 1 to 19 is a unit and takes òké mọ́ (nyú òké mọ́ ...), a higher one follows nyú alone (Chan: 1001, 1002, 1010, 1019; twenty and fifty are not such units).
+name = Igala
+alias = igl-ng
+script = Latn
+status = unmeasured
+thousands = ,
+
+[classes]
+V = a e ẹ i o ọ u
+NV = a e ẹ i o ọ u
+NP = ã ɛ̃ ɛ̃ ĩ ɔ̃ ɔ̃ ũ
+T = 1 2 3 4 5
+K = b c d f h j k l n p r s t v z
+TL = ˥ ˧ ˩
+VP = a e ɛ i o ɔ u ã ɛ̃ ĩ ɔ̃ ũ n̩ m̩
+
+[pre]
+e̩ > ẹ
+o̩ > ọ
+ɛ > ẹ
+ɔ > ọ
+// the extra high tone, a dot above
+ȧ > a1
+ė > e1
+ȯ > o1
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+ń > n1
+ḿ > m1
+́ > 1
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+ǹ > n3
+̀ > 3
+ā > a2
+ē > e2
+ī > i2
+ō > o2
+ū > u2
+̄ > 2
+ǎ > a4
+ě > e4
+ǐ > i4
+ǒ > o4
+ǔ > u4
+ň > n4
+̌ > 4
+â > a5
+ê > e5
+ệ > ẹ5
+î > i5
+ô > o5
+ộ > ọ5
+û > u5
+̂ > 5
+// the bare dot above (on ẹ ọ i u); ṅ is one letter
+̇ > 1
+['’ʼ] > 0
+
+[map]
+1 > ˥
+2 > ˧
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+a > a
+e > e
+ẹ > ɛ
+i > i
+o > o
+ọ > ɔ
+u > u
+// a vowel is nasal before ṅ, and before n that ends the syllable (n typed for ṅ)
+{NV} > {NP} / _{T}*ṅ | _{T}*n# | _{T}*n{K}
+ṅ > 0 / {NV}{T}*_
+ṅ > ŋ
+n > 0 / {NV}{T}*_# | {NV}{T}*_{K}
+n > n̩ / _{T} | #_{K}
+m > m̩ / _{T} | #_[bp]
+m > m
+n > n
+b > b
+c > k
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+gb > ɡ͡b
+gw > ɡʷ
+h > h
+j > d͡ʒ
+k > k
+kp > k͡p
+kw > kʷ
+l > l
+ny > ɲ
+ñ > ŋ
+ñm > ŋ͡m
+ñw > ŋʷ
+ng > ŋ
+nm > ŋ͡m
+nw > ŋʷ
+p > p
+q > k
+r > r
+// s sh v z in loans
+s > s
+sh > ʃ
+t > t
+v > v
+w > w
+x > ks
+y > j
+z > z
+
+[post]
+0 > ˧ / {VP}_~{TL}
+
+[stress]
+none
+
+[num]
+%spellout
+0: òfo
+1: òókáà
+2: =%unit=
+20: ógwú
+21: ógwú nyú òké >%m>
+30: ọ́gwẹ́gwá
+31/20: ógwú nyú òké >%m>
+40/20: ọ̀gbọ̀ <%m<[ nyú òké >%m>]
+50: óje
+51/50: óje nyú òké >%m>
+60/20: ọ̀gbọ̀ <%m<[ nyú òké >%m>]
+200/200: ọ̀gwọ́kọ́[ nyú >%add>]
+400/400: úlú[ nyú >%add>]
+800/800: íchámû[ nyú >%add>]
+1000/1000: íchámû nyú ọ̀gwọ́kọ́[ nyú >%add>]
+2000/1000: íchámû nyú ọ̀gwọ́kọ́ mọ́ <<[ nyú >%add>]
+%unit
+1: kâ
+2: èjì
+3: ẹ̀ta
+4: ẹ̀lẹ̀
+5: ẹ̀lú
+6: ẹ̀fà
+7: èbie
+8: ẹ̀jọ
+9: ẹ̀lá
+10: ẹ̀gwá
+11: ẹ̀gwákâ
+12: ẹ̀gwéjì
+13: ẹ̀gwẹ́ta
+14: ẹ̀gwẹ́lẹ̀
+15: ẹ̀gwẹ́lú
+16: ẹ̀gwẹ́fà
+17: ẹ̀gwébie
+18: ẹ̀gwẹ́jọ
+19: ẹ̀gwẹ́lá
+// after mọ́ the first vowel of the number is lost: mọ́ + èjì = méjì
+%m
+1: mọ́kâ
+2: méjì
+3: mẹ́ta
+4: mẹ́lẹ̀
+5: mẹ́lú
+6: mẹ́fà
+7: mébie
+8: mẹ́jọ
+9: mẹ́lá
+10: mẹ́gwá
+11: mẹ́gwákâ
+12: mẹ́gwéjì
+13: mẹ́gwẹ́ta
+14: mẹ́gwẹ́lẹ̀
+15: mẹ́gwẹ́lú
+16: mẹ́gwẹ́fà
+17: mẹ́gwébie
+18: mẹ́gwẹ́jọ
+19: mẹ́gwẹ́lá
+%add
+1: òké =%m=
+20: =%spellout=
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

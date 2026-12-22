@@ -1,0 +1,116 @@
+// Hakha Chin (Lai, Laiholh; Myanmar, Mizoram), the Latin orthography. It writes neither the tones nor the length of the
+// vowels, so the output has neither.
+// Sources: https://en.wikipedia.org/wiki/Hakha_Chin (sounds; h is ʔ at the end of a syllable and the sign of a voiceless
+// m n ng l r before them); J. Lind, "Pronunciation" (hobugt.dk, linked there: aw, c, ch, ph th kh, ṭ also written tt).
+// Notation: c t͡s, ch t͡sʰ, tl t͡ɬ, thl t͡ɬʰ; aw and o are both ɔ, the one back mid vowel of the table (the second source says
+// that many words are spelled with either). h behind a final m n ng l r is a glottalized consonant, written mʔ nʔ.
+// The dot of ṭ is often left out in texts; such a t cannot be told from t.
+// Numbers: Hre Kio and D. King in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), to 2000; "le" (and)
+// is written there after the tens, and read here after hundreds and thousands too.
+name = Hakha Chin
+alias = hakha laiholh pawi
+script = Latn
+thousands = ,
+status = unmeasured
+
+[classes]
+V = a e i o u
+C = b c d f g k l m n p r s t v w y z ṭ
+R = m n l r
+
+[pre]
+// in the common second members hmanh (even), hmai (face, front) and hnawh the h belongs to the m n
+h > H / {V}_(manh#|mai|nawh)
+// h that closes a syllable: at the end, before a consonant that is no m n l r, behind a final sonorant (zulh, zawmh|taih)
+h > ʔ / {V}w?_#
+h > ʔ / {V}w?_({C}|h)
+h > ʔ / {V}[iuw]?(m|n|l|r|ng)_(#|{C}|h)
+tt > ṭ / #_
+
+[map]
+a > a
+aw > ɔ
+e > e
+i > i
+o > ɔ
+u > u
+b > b
+c > t͡s
+ch > t͡sʰ
+d > d
+f > f
+g > ɡ
+h > h
+hl > l̥
+hm > m̥
+hn > n̥
+hng > ŋ̥
+Hm > m̥
+Hn > n̥
+hr > r̥
+j > d͡ʒ
+k > k
+kh > kʰ
+// k + voiceless nasal (nak|hnga)
+khm > km̥
+khn > kn̥
+khng > kŋ̥
+l > l
+m > m
+n > n
+ng > ŋ
+p > p
+ph > pʰ
+q > k
+r > r
+s > s
+t > t
+th > tʰ
+thl > t͡ɬʰ
+tl > t͡ɬ
+ṭ > ʈ
+ṭh > ʈʰ
+v > v
+w > w
+x > ks
+y > j
+z > z
+ʔ > ʔ
+(’|') > 0
+
+[stress]
+none
+
+[words]
+// the prefix pa- of the numbers before voiceless hn hr
+pahnih pan̥iʔ
+pahra par̥a
+
+[num]
+%main
+1: pakhat
+2: pahnih
+3: pathum
+4: pali
+5: panga
+6: paruk
+7: pasarih
+8: pariat
+9: pakua
+10: pahra
+11: hlei >%u>
+20: kul[ le >%u>]
+30: sawm <%u<[ le >%u>]
+100: za <%u<[ le >>]
+1000: thawng <%u<[ le >>]
+%u
+1: khat
+2: hnih
+3: thum
+4: li
+5: nga
+6: ruk
+7: sarih
+8: riat
+9: kua
+10: =%main=

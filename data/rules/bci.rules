@@ -1,0 +1,173 @@
+// Baoulé (Côte d'Ivoire), orthography of the Institut de linguistique appliquée (1979).
+// Sources: Wikipedia "Baoulé language" (letters and phonemes); French Wikipedia "Baoulé (langue)" (alphabet, nasal vowels, numbers) and
+// "Orthographe pratique des langues ivoiriennes" (letter values, tone marks, Vn = nasal vowel).
+// Ordinary text has no tone marks; a written mark is read (˥ acute, ˩ grave), nothing is guessed. That n and m at the beginning before a
+// consonant are syllables is taken from the tones they carry in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Baule".
+name = Baoulé
+alias = baule bci-ci
+script = Latn
+status = unmeasured
+
+[classes]
+V = a e ɛ i o ɔ u
+T = 1 2 3 4 5
+NV = a ɛ i ɔ u e o
+NP = ã ɛ̃ ĩ ɔ̃ ũ ɛ̃ ɔ̃
+// consonants that may follow a syllable-final n; not y, which makes ny
+K = b c d f g h j k l m n p r s t v w z
+
+[pre]
+[ͻᴐ] > ɔ
+ε > ɛ
+ɑ > a
+// rising is the circumflex, falling the caron in the Ivorian spelling rules
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+ń > n1
+ḿ > m1
+́ > 1
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+ǹ > n3
+̀ > 3
+ā > a2
+ē > e2
+ī > i2
+ō > o2
+ū > u2
+̄ > 2
+ǎ > a5
+ě > e5
+ǐ > i5
+ǒ > o5
+ǔ > u5
+ň > n5
+̌ > 5
+â > a4
+ê > e4
+î > i4
+ô > o4
+û > u4
+̂ > 4
+// the article 'n after a word is a consonant, not a nasal vowel: sɔ'n
+['’ʼ]n > N
+['’ʼ] > 0
+
+[map]
+1 > ˥
+2 > ˧
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+a > a
+e > e
+ɛ > ɛ
+i > i
+o > o
+ɔ > ɔ
+u > u
+aa > aː
+ee > eː
+ɛɛ > ɛː
+ii > iː
+oo > oː
+ɔɔ > ɔː
+uu > uː
+{NV} > {NP} / _{T}*n# | _{T}*n{K} | _{T}*nN
+aa > ãː / _n# | _n{K} | _nN
+n > 0 / {V}{T}*_# | {V}{T}*_{K} | {V}{T}*_N
+N > n
+n > ŋ̩ / #_[kg]
+n > n̩ / #_{K} | _{T} | #_#
+m > m̩ / #_{K} | _{T}
+m > m
+n > n
+ny > ɲ
+b > b
+c > c
+d > d
+f > f
+g > ɡ
+gb > ɡ͡b
+h > h
+j > ɟ
+k > k
+kp > k͡p
+l > l
+p > p
+q > k
+r > r
+s > s
+t > t
+v > v
+w > w
+x > ks
+y > j
+z > z
+
+[stress]
+none
+
+[num]
+%spellout
+1: kun
+2: nnyɔn
+3: nsan
+4: nnan
+5: nnun
+6: nsiɛn
+7: nso
+8: mɔcuɛ
+9: ngwlan
+10: blu[ nin >>]
+20: ablaɔn[ nin >>]
+30: ablasan[ nin >>]
+40: ablanan[ nin >>]
+50: ablenun[ nin >>]
+60: ablesiɛn[ nin >>]
+70: ableso[ nin >>]
+80: ablaɔcuɛ[ nin >>]
+90: ablangwlan[ nin >>]
+100: ya kun[ nin >>]
+200: ya <<[ nin >>]
+1000: akpi[ nin >>]
+2000: akpi <<[ nin >>]
+1000000: akpingbin[ nin >>]
+2000000: akpingbin <<[ nin >>]
+
+[symbols]
+& = nin
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = d͡ʒe
+h = aʃ
+i = i
+j = d͡ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

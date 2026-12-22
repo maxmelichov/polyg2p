@@ -1,0 +1,98 @@
+// Nahuatl of Zacatlán, Ahuacatlán and Tepetzintla (western Sierra Norte of Puebla; Tenango, Ixquihuacan), in the spelling with k and w of the
+// schools and of recent texts, and in the older one with c, qu, hu, tz. A macron is a long vowel, an acute an irregular stress, a circumflex both.
+// h is the native [h]; the older spelling writes it j, so j is [h] too. Stress on the last syllable but one unless written.
+// Not written: the voiceless [l̥ w̥] at the end of a syllable and the glottal stop heard before and after vowels at the edges of a word.
+// Sources: J. Santiago Méndez and M. Sasaki, "Ixquihuacan y el origen de Ahuacatlán y Coaltepec", Tlalocan 25 (table of letters with IPA,
+// stress); Wikipedia "Sierra Puebla Nahuatl"; Spanish Wikipedia "Náhuatl de la Sierra Norte de Puebla" (the two spellings).
+name = Zacatlán-Ahuacatlán-Tepetzintla Nahuatl
+alias = nhi-tenango
+script = Latn
+thousands = ,
+status = unmeasured
+apostrophe = ʼ
+minus = menos
+
+[classes]
+v = a e i o u á é í ó ú ā ē ī ō ū â ê î ô û
+V = a e i o u aː eː iː oː uː
+C = p b t k kʷ m n ŋ ɲ s ʃ h l ɾ r j w f d ɡ t͡ɬ t͡s t͡ʃ ʔ
+E = e i é í ē ī ê î
+
+[pre]
+[ʻꞌʔ] > ʼ
+à > a
+ā́ > â
+ḗ > ê
+ī́ > î
+ṓ > ô
+ū́ > û
+hu > w / _{v}
+uh > w / {v}_~{v}
+
+[map]
+a > a
+á > ˈa
+ā > aː
+â > ˈaː
+e > e
+é > ˈe
+ē > eː
+ê > ˈeː
+i > i
+í > ˈi
+ī > iː
+î > ˈiː
+o > o
+ó > ˈo
+ō > oː
+ô > ˈoː
+u > u
+ú > ˈu
+ū > uː
+û > ˈuː
+ü > w
+b > b
+c > k
+c > s / _{E}
+ch > t͡ʃ
+cu > kʷ / _[aeiáéíāēīâêî]
+uc > kʷ / {v}_~{v}
+d > d
+f > f
+g > ɡ
+gu > ɡ / _{E}
+h > h
+j > h
+k > k
+kw > kʷ
+ku > kʷ / _[aeiáéíāēīâêî]
+l > l
+ll > l
+m > m
+n > n
+ñ > ɲ
+p > p
+qu > k / _{E}
+qu > kʷ / _[aáāâ]
+q > k
+r > ɾ
+rr > r
+r > r / #_
+s > s
+t > t
+tl > t͡ɬ
+ts > t͡s
+tz > t͡s
+v > b
+w > w
+x > ʃ
+y > j
+z > s
+ʼ > ʔ
+
+[post]
+n > ŋ / _(k|kʷ|ɡ)
+
+[stress]
+penult
+initial

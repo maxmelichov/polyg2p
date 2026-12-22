@@ -1,0 +1,198 @@
+// Masaba (Lumasaaba, Lugisu, Uganda), the Lugisu orthography of the National Curriculum Development Centre (2024).
+// Source: NCDC, Lugisu Orthography 2024: 1.3 (letters with IPA; bb is the hard b), rules 4, 5, 11, 12 (f v with w; ni for n + glide; ki gi said with the
+// sounds of c j), 1.3.12 and 1.3.13 (vowels long in speech before a nasal + consonant and after a consonant + w y), 10 (numbers), appendix.
+// Also Wikipedia "Masaba language". The Bible spelling of the south writes kh x and ts, which are read too.
+// Lugisu has no stress; its three tones are not written in ordinary text.
+// Numbers follow the tables and the worked examples of chapter 10 (kikumi aabili na zidatu 123, lukumi ni kikumi ... 1123, mitwalo likumi na munaana, ...
+// 18 ten thousands). The hundreds from 600 on, bikumi and the unit, follow zikumi musanvu 7000; zero is the English word.
+name = Masaba
+alias = lumasaaba masaaba gisu lugisu lumasaba myx-ug
+script = Latn
+status = unmeasured
+thousands = ,
+
+[classes]
+V = a e i o u
+L = á é í ó ú
+C = b c d f g h j k l m n ɲ ŋ p r s t v w y z X S
+P = p b t d k ɡ f v s z t͡s t͡ʃ d͡ʒ
+
+[pre]
+[’ʼ‘`] > '
+ng' > ŋ
+' > 0
+[αɑ] > a
+ny > ɲ
+sh > S
+kh > X
+ni > nY / _[aeou]
+// tone marks of dictionaries
+[àá] > a
+[èé] > e
+[ìí] > i
+[òó] > o
+[ùú] > u
+(aa) > á
+(ee) > é
+(ii) > í
+(oo) > ó
+(uu) > ú
+{V} > {L} / _[mnŋ]~[mnŋɲwyY]{C} | {C}[wyY]_{C}
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+á > aː
+é > eː
+í > iː
+ó > oː
+ú > uː
+b > β
+bb > b
+b > b / m_
+bb > b / m_
+c > t͡ʃ
+ch > t͡ʃ
+d > d
+dd > dː
+f > fw
+ff > fːw
+f > f / _[uúwy]
+ff > fː / _[uúwy]
+g > ɡ
+g > d͡ʒ / _[ií]
+gy > d͡ʒ
+h > h
+j > d͡ʒ
+k > k
+k > t͡ʃ / _[ií]
+ky > t͡ʃ
+X > x
+l > l
+m > m
+mm > mː
+n > n
+nn > nː
+ɲ > ɲ
+nɲ > ɲː
+ŋ > ŋ
+ŋŋ > ŋː
+p > p
+pp > pː
+r > ɾ
+s > s
+S > ʃ
+t > t
+tt > tː
+ts > t͡s
+v > vw
+v > v / _[uúwy]
+w > w
+y > j
+Y > j
+z > z
+ss > sː
+kk > kː
+ll > lː
+zz > zː
+// foreign words
+q > k
+x > ks
+
+[post]
+n > ŋ / _[kɡx]
+n > ɲ / _(t͡ʃ|d͡ʒ|ʃ)
+n > ɱ / _[fv]
+m > ɱ / _[fv]
+mː > m̩m / #_
+nː > n̩n / #_
+ŋː > ŋ̩ŋ / #_
+m > m̩ / #_[pb]
+n > n̩ / #_{P}
+ŋ > ŋ̩ / #_[kɡ]
+ɲ > ɲ̩ / #_(t͡ʃ|d͡ʒ)
+ɱ > ɱ̩ / #_[fv]
+
+[stress]
+none
+
+[num]
+%spellout
+0: ziiro
+1: yonyene
+2: zibili
+3: zidatu
+4: zine
+5: zitaano
+6: mukaaga
+7: musanvu
+8: munaana
+9: mwenda
+10: likumi[ na >>]
+20: aabili[ na >>]
+30: aasatu[ na >>]
+40: aana[ na >>]
+50: aatano[ na >>]
+60: inkaaga[ na >>]
+70: isanvu[ na >>]
+80: kinaana[ na >>]
+90: kyenda[ na >>]
+100: kikumi[ >%h>]
+200: bikumi <%bi<[ >%h>]
+1000: lukumi[ ni >>]
+2000: zikumi <<[ ni >>]
+10000: mutwalo[ na >>]
+20000/10000: mitwalo <<[ na >>]
+1000000: kakade konyene[, >>]
+2000000: bukade <%bu<[, >>]
+%h
+1: na =%spellout=
+10: ni =%spellout=
+20: =%spellout=
+%bi
+2: bibili
+3: bisatu
+4: bine
+5: bitaano
+6: =%spellout=
+%bu
+2: bubili
+3: budaatu
+4: bune
+5: butaano
+6: =%spellout=
+
+[symbols]
+& = ni
++ = ni
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

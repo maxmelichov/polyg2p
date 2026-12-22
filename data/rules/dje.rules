@@ -1,0 +1,153 @@
+// Zarma (Djerma; Niger), Latin alphabet of Niger (decree 215-99).
+// Source: https://en.wikipedia.org/wiki/Zarma_language (letters with IPA, long vowels and consonants, r and rr, m n before f, tone marks).
+// Numbers: Peace Corps Zarma Language Lessons, lessons 10 and 11. nd'ihinka is written there for nda ihinka.
+// Tone is written only where a word would be ambiguous: ´ ˥, ` ˩, ˆ ˥˩, ˇ ˩˥; nothing is guessed. The page calls stress unimportant: none.
+// Notation: c t͡ʃ and j ɟ, as in the page's table of letters. The older spelling ny is ɲ. n and ŋ after a vowel stay consonants.
+name = Zarma
+alias = zarma djerma dyerma zabarma
+script = Latn
+thousands = .
+status = unmeasured
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n ɲ ŋ p s t w y z
+
+[pre]
+// tone marks after the vowel (and its tilde)
+{V}̃́ > {V}̃1
+{V}̃̀ > {V}̃3
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+â > a5
+ê > e5
+î > i5
+ô > o5
+û > u5
+ǎ > a4
+ě > e4
+ǐ > i4
+ǒ > o4
+ǔ > u4
+ḭ > ĩ
+ṵ > ũ
+a̰ > ã
+ḛ > ẽ
+o̰ > õ
+ny > ɲ / #_ | {V}_{V}
+
+[map]
+1 > ˥
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+a > a
+e > e
+i > i
+o > o
+u > u
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+ã > ã
+ẽ > ẽ
+ĩ > ĩ
+õ > õ
+ũ > ũ
+b > b
+c > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+j > ɟ
+k > k
+l > l
+m > m
+m > ɱ / _f
+n > n
+n > ɱ / _f
+ɲ > ɲ
+ŋ > ŋ
+p > p
+q > k
+r > ɾ
+rr > r
+s > s
+t > t
+v > v
+w > w
+x > ks
+y > j
+z > z
+// double consonants are long
+bb > bː
+dd > dː
+gg > ɡː
+jj > ɟː
+kk > kː
+ll > lː
+mm > mː
+nn > nː
+ɲɲ > ɲː
+ŋŋ > ŋː
+pp > pː
+ss > sː
+tt > tː
+ww > wː
+yy > jː
+ff > fː
+(’|'|-) > 0
+
+[stress]
+none
+
+[num]
+%cardinal
+1: afo;
+2: ihinka;
+3: ihinza;
+4: itaaci;
+5: igu;
+6: iddu;
+7: iyye;
+8: ahakku;
+9: iyegga;
+10: iway[ cindi >%%u>];
+20: waranka[ cindi >%%u>];
+30: waranza[ cindi >%%u>];
+40: waytaaci[ cindi >%%u>];
+50: waygu[ cindi >%%u>];
+60: wayiddu[ cindi >%%u>];
+70: wayiyye[ cindi >%%u>];
+80: wayhakku[ cindi >%%u>];
+90: wayyegga[ cindi >%%u>];
+100: zangu[ nda >>];
+200: zangu <%%u<[ nda >>];
+1000: zambar <%%u<[ nda >>];
+1000000: miliyo[ nda >>];
+2000000: miliyo <%%u<[ nda >>];
+%%u
+1: fo;
+2: hinka;
+3: hinza;
+4: taaci;
+5: gu;
+6: iddu;
+7: iyye;
+8: hakku;
+9: yegga;
+10: =%cardinal=;
+
+[symbols]
+& = nda

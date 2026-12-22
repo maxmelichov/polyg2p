@@ -1,0 +1,139 @@
+// Tiv (Nigeria, Cameroon), standard orthography.
+// Sources: Wikipedia "Tiv language" (consonants, vowels, orthography with ô); Tiv Heritage Archive, "The Tiv Alphabet" (values of letters
+// and digraphs, doubled letters are long vowels); M. T. Angitso and R. Kießling, "Two concurrent systems of nominal classification in Tiv" (slides, 2025;
+// transcriptions such as mɔm for môm, kyɔn, -ɣ for final gh).
+// ô is ɔ; o is o, also where a text leaves the accent of ô out. ng is ŋ everywhere. Not in the spelling: tone, the nasal colour of vowels
+// before m n, and the split of a (a ɜ ɒ).
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Tiv" (T. T. Tsee, U. Seibert), written with the letters of
+// the orthography (its nj is taken as ny, unyii); deri 100 and dubu 1000 are the everyday words. The link kaa of 11 to 29 is used between all parts.
+name = Tiv
+alias = tiv-ng dzwa-tiv
+script = Latn
+status = unmeasured
+thousands = ,
+
+[classes]
+V = a e i o ɔ u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[pre]
+ô > ɔ
+[́̀̄] > 0
+á > a
+à > a
+é > e
+è > e
+í > i
+ì > i
+ó > o
+ò > o
+ú > u
+ù > u
+['’ʼ] > 0
+
+[map]
+a > a
+e > e
+i > i
+o > o
+ɔ > ɔ
+u > u
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+ɔɔ > ɔː
+uu > uː
+b > b
+c > t͡ʃ
+ch > t͡ʃ
+d > d
+dz > d͡z
+f > f
+g > ɡ
+gb > ɡ͡b
+gh > ɣ
+gw > ɡʷ
+gy > ɡʲ
+h > h
+j > d͡ʒ
+k > k
+kp > k͡p
+kw > kʷ
+ky > kʲ
+l > l
+m > m
+n > n
+ng > ŋ
+ny > ɲ
+p > p
+q > k
+r > r
+s > s
+sh > ʃ
+t > t
+ts > t͡s
+v > v
+w > w
+x > ks
+y > j
+z > z
+
+[stress]
+none
+
+[num]
+%spellout
+1: môm
+2: uhar
+3: utar
+4: unyii
+5: utaan
+6: ateratar
+7: utaan kaa uhar
+8: anieni
+9: utaan kaa unyii
+10: pue[ kaa >>]
+20: ikyundu[ kaa >>]
+30: ikyundu gber[ kaa >>]
+40: akundu ahar[ kaa >>]
+50: akundu ahar gber[ kaa >>]
+60: akundu atar[ kaa >>]
+70: akundu atar gber[ kaa >>]
+80: akundu anyii[ kaa >>]
+90: akundu anyii gber[ kaa >>]
+100: deri môm[ kaa >>]
+200: deri <<[ kaa >>]
+1000: dubu môm[ kaa >>]
+2000/1000: dubu <<[ kaa >>]
+
+[symbols]
+& = man
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

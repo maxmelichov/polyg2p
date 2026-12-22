@@ -1,0 +1,312 @@
+// Swiss German (Alemannic) in the spelling of Dieth (Schwyzertütschi Dialäktschrift, 1938, second edition 1986), with the
+// sounds of Zurich German. The looser spellings nearer to Standard German (h and ie for long vowels, single letters) are common;
+// h after a vowel is read as length, the rest as written.
+// Sources: German Wikipedia "Dieth-Schreibung" (letters, doubling, y, grave accent, tilde), Wikipedia "Zürich German" and
+// "Swiss German" (phonemes, e before r and ch, stress), "Help:IPA/Alemannic German" (examples). Numbers: Wikivoyage "Swiss German
+// phrasebook".
+// b d g are strong before another strong consonant (gseit k), elsewhere the weak voiceless stops (written b d ɡ here); pp tt gg the strong ones; k ck are kx, ch is x everywhere.
+// What the spelling does not show: other dialects (Bern l as u, Basel kh and no ü), whether ei is Standard German ei (æi) or
+// Zurich ei; long vowels written with one letter.
+name = Swiss German
+alias = alemannic swiss-german gsw-ch
+script = Latn
+gold = gsw_latn_broad
+decimal = komma
+thousands = ,
+
+[classes]
+V = a e i o u y ä ö ü à è ì ò ù é á í ó ú â ê î ô û å ǜ ã ẽ ĩ õ ũ ë
+C = b c d f g h j k l m n p q r s t v w x z ç χ ʃ ß
+KO = {C} bl br dr fl fr gl gr kl kn kr pl pr tr ʃl ʃm ʃn ʃp ʃt ʃr ʃw sp st spr str spl zw χl χn χr
+FV = a ɑ ɑː æ æː ɛ ɛː e eː i iː ɪ ɪː o oː ɔ ɔː ø øː œ œː u uː ʊ ʊː y yː ʏ ʏː ɑ̃ æ̃ ẽ ĩ õ ũ
+
+[pre]
+[’'] > 0
+ü\̀ > ǜ
+ö\̀ > œ
+ä\̃ > ã
+ĉh > χ
+sch > ʃ
+tsch > tʃ
+ch > χ
+ck > kk
+tz > zz
+ß > ss
+qu > kw
+// unstressed prefixes
+ver > fər / #_~(#|s#){C}?{V}
+ver > fər / #_{KO}{V}
+ge > gə / #_{KO}{V}{C}
+be > bə / #_{KO}{V}{C}
+er > ər / #_[lwzf]{V}{C}
+// e after the first syllable is weak
+e > ə / {V}{C}+_~[ei]
+e > ə / [iuü]_~e
+e > ə / {V}{V}_#
+
+[map]
+// vowels: one letter short, two long
+a > ɑ
+aa > ɑː
+ah > ɑː
+ä > æ
+ää > æː
+äh > æː
+e > e
+e > ɛ / _r | _χ
+ee > eː
+eh > eː
+ə > ə
+i > i
+ii > iː
+ih > iː
+ie > i ə̯
+iə > i ə̯
+ieh > iː
+// y is the closed i, long in the first edition of the rules and in names
+y > iː
+y > i / {V}{C}+_
+yy > iː
+yi > iː
+o > o
+oo > oː
+oh > oː
+ö > ø
+ö > œ / _r | _χ
+öö > øː
+öh > øː
+u > u
+uu > uː
+uh > uː
+ue > u ə̯
+uə > u ə̯
+ü > y
+üü > yː
+üh > yː
+üe > y ə̯
+üə > y ə̯
+ei > e i̯
+ey > e i̯
+äi > æ i̯
+ai > ɑ i̯
+ay > ɑ i̯
+au > æ u̯
+äu > æ u̯
+ou > o u̯
+öi > ø i̯
+oi > ø i̯
+eu > ø i̯
+öu > ø i̯
+ui > u i̯
+// the grave accent, ë in the first edition: the open vowel
+è > ɛ
+ë > ɛ
+ëë > ɛː
+èè > ɛː
+èi > ɛ i̯
+ì > ɪ
+ìì > ɪː
+ìe > ɪ ə̯
+ìə > ɪ ə̯
+ò > ɔ
+òò > ɔː
+òu > ɔ u̯
+œ > œ
+œœ > œː
+œi > œ i̯
+ù > ʊ
+ùù > ʊː
+ùe > ʊ ə̯
+ùə > ʊ ə̯
+ǜ > ʏ
+ǜǜ > ʏː
+ǜe > ʏ ə̯
+ǜə > ʏ ə̯
+à > ɑ
+àà > ɑː
+àu > ɑ u̯
+ài > ɑ i̯
+// foreign and Alsatian letters
+é > e
+éé > eː
+éi > e i̯
+á > ɑ
+í > i
+ó > o
+ú > u
+å > ɔ
+åå > ɔː
+â > ɑː
+ê > ɛː
+î > iː
+ô > oː
+û > uː
+ã > æ̃
+ẽ > ẽ
+ẽẽ > ẽː
+ĩ > ĩ
+õ > õ
+ũ > ũ
+// consonants
+b > b
+b > p / _[sʃftχ]
+bb > p
+c > k
+c > t͡s / _[eiäöü]
+ç > s
+d > d
+d > t / _[sʃfχ]
+dd > t
+dt > t
+f > f
+ff > f
+g > ɡ
+// strong before a strong consonant; the rules leave such assimilations unwritten (läbt, Hèrbscht, gseit)
+g > k / _[sʃftχp]
+gh > kʰ / _{V}
+gg > k
+h > h
+h > 0 / {V}_{C} | {V}_#
+j > j
+k > k͡x
+kk > k͡x
+gχ > k͡x
+kh > kʰ
+l > l
+ll > l
+əl > ə l
+m > m
+mm > m
+n > n
+nn > n
+n > ŋ / _k
+ng > ŋ
+nng > ŋ ɡ
+ngg > ŋ k
+p > p
+pp > p
+ph > pʰ / #_{V}
+ph > f
+pf > p͡f
+pff > p͡f
+q > k
+r > r
+rr > r
+rh > r
+s > s
+ss > s
+sp > ʃ p / _{V} | _[rl]
+st > ʃ t / #_ | #g_ | #b_ | #gə_ | #bə_ | #fər_ | #ər_ | #vor_ | #zue_ | #ab_ | #uf_ | #aa_ | #zrugg_
+ʃ > ʃ
+ʃʃ > ʃ
+t > t
+tt > t
+th > tʰ / #_{V}
+th > t
+ts > t͡s
+tʃ > t͡ʃ
+v > f
+v > ʋ / {V}_{V}
+w > ʋ
+ww > ʋ
+x > k s
+z > t͡s
+zz > t͡s
+χ > x
+χs > k s
+
+[stress]
+first {FV}
+
+[clitics]
+de d dr der di em en e es s i ich mer mir dir und un vo z zum zur im am uf het isch
+
+[words]
+d d
+s s
+z t͡s
+e ə
+
+[num]
+%m
+0: null
+1: eis
+2: zwei
+3: drü
+4: vier
+5: foif
+6: sächs
+7: sibe
+8: acht
+9: nün
+10: zäh
+11: elf
+12: zwölf
+13: drizäh
+14: vierzäh
+15: füfzäh
+16: sächzäh
+17: sibzäh
+18: achzäh
+19: nünzäh
+20: [>%u>]zwänzg
+30: [>%u>]drissg
+40: [>%u>]vierzg
+50: [>%u>]füfzg
+60: [>%u>]sächzg
+70: [>%u>]sibezg
+80: [>%u>]achtzg
+90: [>%u>]nünzg
+100: hundert[ >%h>]
+200: << hundert[ >%h>]
+1000: tuusig[ >>]
+2000: << tuusig[ >>]
+1000000: e milioon[ >>]
+2000000: << milioone[ >>]
+// before "and": 21 einezwänzg
+%u
+1: eine
+2: zweie
+3: drüe
+4: viere
+5: foife
+6: sächse
+7: sibene
+8: achte
+9: nüne
+%h
+1: undeis
+2: =%m=
+
+[symbols]
+% = prozänt
+& = und
+
+// the letter names of German in the sounds of the dialect
+[letters]
+a = ɑː
+b = beː
+c = t͡seː
+d = deː
+e = eː
+f = ɛf
+g = ɡeː
+h = hɑː
+i = iː
+j = jɔt
+k = kɑː
+l = ɛl
+m = ɛm
+n = ɛn
+o = oː
+p = peː
+q = kuː
+r = ɛr
+s = ɛs
+t = teː
+u = uː
+v = fɑu̯
+w = ʋeː
+x = ɪks
+y = ypsilɔn
+z = t͡sɛt

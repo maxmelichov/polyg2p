@@ -1,0 +1,182 @@
+// Güilá Zapotec (San Pablo Güilá and San Dionisio Ocotepec, Oaxaca) in the Laa'z xtizanu alphabet: x = [ʃ], ẍ = [ʒ], tx = [t͡ʃ], ts = [t͡s];
+// a› (also a>) is the creaky vowel [a̰], a' the checked one [aʔ]; n̈ l̈ r̈ (or a line below) are the weak sonorants [n l ɾ], r alone is the trill;
+// y after a consonant = [j]. Tones: á ˥, à ˩, ǎ ˩˥, â ˥˩.
+// Sources: A. L. Arrieta Zamudio, "Juan Flojo (Jwân̈y Plôg)", Tlalocan 24, 2019, and F. Arellanes and others, "La siembra", Tlalocan 27/2, 2022
+// (both: table of letters and sounds); French Wikipedia "Zapotèque de Güilá" (alphabet); G. A. Broadwell, "It ain't necessarily S(V)O", LFG05,
+// 2005 (San Dionisio spelling: xh = [ʃ], dx = [d͡ʒ], ch = [t͡ʃ], c qu = [k], rr = the trill, doubled vowels long).
+// The older spelling with colons (bu:unny), used in the Declaration of Human Rights, has no key in these sources: its colons are dropped, a
+// vowel + h is read plain, and its x is [ʃ] as well. Not written here: the devoicing of low final vowels. No [num]: no source at hand.
+name = Güilá Zapotec
+alias = zapoteco-guila san-dionisio-zapotec ztu-mx
+script = Latn
+status = unmeasured
+thousands = ,
+apostrophe = ʼ
+
+[classes]
+V = a e i ɨ o u
+C = p t k b d g ɡ s z x ẍ m n l r f j w y t͡ʃ d͡ʒ t͡s ʃ ʒ ɾ
+
+[text]
+[:ː] > 0 / {letter}_{letter}
+› > ʕ / {letter}_
+\> > ʕ / {letter}_
+
+[pre]
+[ꞌʔ'] > ʼ
+ë > ɨ
+r̈ > ŗ
+ṟ > ŗ
+ṟ > ŗ
+ṉ > n
+ḻ > l
+[̱̲̈] > 0 / [nl]_
+ẍ > ẍ
+x̱ > ẍ
+
+[map]
+a > a
+aa > aː
+aʕ > a̰
+aʼa > aʔa
+á > a˥
+áʕ > a̰˥
+à > a˩
+àʕ > a̰˩
+ǎ > a˩˥
+ǎʕ > a̰˩˥
+â > a˥˩
+âʕ > a̰˥˩
+e > e
+ee > eː
+eʕ > ḛ
+eʼe > eʔe
+é > e˥
+éʕ > ḛ˥
+è > e˩
+èʕ > ḛ˩
+ě > e˩˥
+ěʕ > ḛ˩˥
+ê > e˥˩
+êʕ > ḛ˥˩
+i > i
+ii > iː
+iʕ > ḭ
+iʼi > iʔi
+í > i˥
+íʕ > ḭ˥
+ì > i˩
+ìʕ > ḭ˩
+ǐ > i˩˥
+ǐʕ > ḭ˩˥
+î > i˥˩
+îʕ > ḭ˥˩
+ɨ > ɨ
+ɨɨ > ɨː
+ɨʕ > ɨ̰
+ɨʼɨ > ɨʔɨ
+ɨ́ > ɨ˥
+ɨ́ʕ > ɨ̰˥
+ɨ̀ > ɨ˩
+ɨ̀ʕ > ɨ̰˩
+ɨ̌ > ɨ˩˥
+ɨ̌ʕ > ɨ̰˩˥
+ɨ̂ > ɨ˥˩
+ɨ̂ʕ > ɨ̰˥˩
+o > o
+oo > oː
+oʕ > o̰
+oʼo > oʔo
+ó > o˥
+óʕ > o̰˥
+ò > o˩
+òʕ > o̰˩
+ǒ > o˩˥
+ǒʕ > o̰˩˥
+ô > o˥˩
+ôʕ > o̰˥˩
+u > u
+uu > uː
+uʕ > ṵ
+uʼu > uʔu
+ú > u˥
+úʕ > ṵ˥
+ù > u˩
+ùʕ > ṵ˩
+ǔ > u˩˥
+ǔʕ > ṵ˩˥
+û > u˥˩
+ûʕ > ṵ˥˩
+b > b
+c > k
+c > s / _[ei]
+ch > t͡ʃ
+d > d
+dx > d͡ʒ
+f > f
+g > ɡ
+gu > ɡ / _[ei]
+h > h
+h > 0 / {V}_#
+h > 0 / {V}_~{V}
+hu > w / _{V}
+j > x
+k > k
+l > l
+ll > l
+m > m
+n > n
+nn > n
+ñ > ɲ
+p > p
+qu > k / _[ei]
+q > k
+r > r
+rr > r
+ŗ > ɾ
+s > s
+t > t
+ts > t͡s
+tx > t͡ʃ
+v > b
+w > w
+x > ʃ
+xh > ʃ
+ẍ > ʒ
+y > j
+z > z
+zh > ʒ
+ʼ > ʔ
+- > 0
+
+[stress]
+none
+
+[letters]
+// the Spanish names of the letters
+a = a
+b = be
+c = se
+d = de
+e = e
+f = efe
+g = xe
+h = at͡ʃe
+i = i
+j = xota
+k = ka
+l = ele
+m = eme
+n = ene
+o = o
+p = pe
+q = ku
+r = ere
+s = ese
+t = te
+u = u
+v = ube
+w = doβle u
+x = ekis
+y = je
+z = seta

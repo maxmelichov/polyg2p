@@ -1,0 +1,135 @@
+// Even (Russia), Cyrillic, literary language (Ola dialect). Sources: ru.wikipedia.org/wiki/Эвенская_письменность (table of the letters
+// with IPA and their positions) and ru.wikipedia.org/wiki/Эвенский_язык (vowel harmony, allophones, after Novikova 1997), Wikipedia
+// "Even language"; numbers: Chan, Numeral Systems (A. Malchukov, A. Burykin), respelled with the letter values of the table.
+// д н before и е ё ю я ӫ ь are d͡ʒ ɲ. г is ɣ between vowels, before consonants and at the end. The narrow vowels и у are ɪ ʊ in words
+// with а о я, i u beside э ө; к is q in the first kind of word. е is ie, я ɪa after other consonants.
+// Not shown: the reduction of short а э after the first syllable to ə (dialects). Length only where a macron or two letters write it.
+// ы, written after д т and in loans to keep them hard, has the two values of и but does not soften (I: its back form, ɪ).
+// Also read: ҥ (Sakha Republic) for ӈ, һ for х. No stress mark: no source gives a rule.
+name = Even
+alias = evn-lamut lamut
+script = Cyrl
+status = unmeasured
+
+[classes]
+v = а о у ы и э е ё ю я ө ӫ
+v1 = а о я
+S = и е ё ю я ӫ ь
+c = б в г д ж з й к л м н ӈ п р с т ф х ц ч ш щ ь ъ
+L = а о у ы и э е ё ю я ө ӫ б в г д ж з й к л м н ӈ п р с т ф х ц ч ш щ ь ъ ̄ q ɪ I ʊ
+
+[pre]
+ң > ӈ
+ҥ > ӈ
+һ > х
+ӣ > ӣ
+ӯ > ӯ
+// words with back vowels
+к > q / _{L}*[аоя] | [аоя]{L}*_
+и > ɪ / _{L}*[аоя] | [аоя]{L}*_
+ы > I / _{L}*[аоя] | [аоя]{L}*_
+у > ʊ / _{L}*[аоя] | [аоя]{L}*_
+
+[map]
+а > a
+аа > aː
+а̄ > aː
+б > b
+в > w
+г > ɡ
+г > ɣ / ({v}|ɪ|I|ʊ|̄)_
+д > d
+д > d͡ʒ / _({S}|ɪ)
+е > ie
+е > e / [днь]_
+е > je / ({v}|ɪ|I|ʊ|̄|ъ)_
+е̄ > ieː
+е̄ > eː / [днь]_
+ё > o
+ё > jo / #_ | ({v}|ɪ|I|ʊ|̄|ъ)_
+ё̄ > oː
+ж > ʒ
+з > z
+и > i
+ии > iː
+ӣ > iː
+ɪ > ɪ
+ɪɪ > ɪː
+ɪ̄ > ɪː
+й > j
+к > k
+q > q
+л > l
+м > m
+н > n
+н > ɲ / _({S}|ɪ|ө)
+ӈ > ŋ
+о > o
+оо > oː
+о̄ > oː
+ө > ɵ
+өө > ɵː
+ө̄ > ɵː
+ӫ > ɵ
+ӫ̄ > ɵː
+п > p
+р > r
+с > s
+т > t
+у > u
+уу > uː
+ӯ > uː
+ʊ > ʊ
+ʊʊ > ʊː
+ʊ̄ > ʊː
+ф > f
+х > h
+ц > t͡s
+ч > t͡ʃ
+ш > ʃ
+щ > ɕː
+ъ > 0
+ы > i
+I > ɪ
+ь > 0
+э > e
+ээ > eː
+э̄ > eː
+ю > u
+ю > ju / #_ | ({v}|ɪ|I|ʊ|̄|ъ)_
+ю̄ > uː
+я > ɪa
+я > a / [дн]_
+я > ja / #_ | ({v}|ɪ|I|ʊ|̄|ъ)_
+я̄ > ɪaː
+я̄ > aː / [дн]_
+я̄ > jaː / #_ | ({v}|ɪ|I|ʊ|̄|ъ)_
+
+[stress]
+none
+
+[num]
+0: ноль
+1: өмэн
+2: дьө̄р
+3: илан
+4: дыгэн
+5: тунӈан
+6: нюӈэн
+7: надан
+8: дяпкан
+9: уюн
+10: мян[ >>]
+20: дьө̄рмяр[ >>]
+30: иланмяр[ >>]
+40: дыгэнмяр[ >>]
+50: тунӈанмяр[ >>]
+60: нюӈэнмяр[ >>]
+70: наданмяр[ >>]
+80: дяпканмяр[ >>]
+90: уюнмяр[ >>]
+100: << няма[ >>]
+1000: миӈган[ >>]
+2000: << миӈган[ >>]
+1000000: миллион[ >>]
+2000000: << миллион[ >>]

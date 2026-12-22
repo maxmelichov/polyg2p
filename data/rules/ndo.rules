@@ -1,0 +1,138 @@
+// Ndonga, Oshindonga (Namibia, Angola), standard orthography.
+// Sources: Wikipedia "Ndonga dialect" (phonology; th θ, dh ð are its dental fricatives); PHOIBLE inventories "Ndonga" (Kwaluudhi, Kolonkadhi,
+// Eunda: ɣ, and ɡ only in ŋɡ, so g alone is ɣ); J. Uushona and P. Mbenzi 2018, JULACE 3 (2) (b and d only in mb, nd; r a variant of l).
+// mh nh are the voiceless nasals. tsh is written t͡ʃ (value from the PHOIBLE inventories). Not in the spelling: tone.
+// Numbers: T. Crane, K. Lindgren-Streicher, A. Wingo, "Te ti! A Beginner's Guide to Oshindonga" (2004): 1 to 12, tens, omathele gatatu, ethele,
+// eyovi, the prefixes of the noun classes; na + o, e gives no, ne; omayovi is the regular plural of eyovi.
+// No source at hand gives the million: 1,000,000 is read as a thousand thousands.
+name = Ndonga
+alias = ng ng-na ndo-na oshindonga
+script = Latn
+status = unmeasured
+thousands = ,
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[pre]
+[’ʼ‘`] > '
+ng' > ŋ
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+b > b
+c > t͡ʃ
+ch > t͡ʃ
+d > d
+f > f
+g > ɣ
+h > h
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+ng > ŋɡ
+ny > ɲ
+p > p
+q > k
+r > ɾ
+s > s
+sh > ʃ
+t > t
+v > v
+w > w
+x > x
+y > j
+z > z
+th > θ
+dh > ð
+ts > t͡s
+tsh > t͡ʃ
+nj > nd͡ʒ
+ndj > nd͡ʒ
+nh > n̥
+mh > m̥
+ŋ > ŋ
+m > ɱ / _[fv]
+n > ŋ / _[kq]
+' > 0
+
+[stress]
+none
+
+[num]
+%spellout
+1: yimwe
+2: mbali
+3: ndatu
+4: ne
+5: ntano
+6: hamano
+7: heyali
+8: hetatu
+9: omugoyi
+10: omulongo[ >%na>]
+20: omilongo <<[ >%na>]
+100: ethele[ >%na>]
+200: omathele <%ga<[ >%na>]
+1000: eyovi[ >%na>]
+2000: omayovi <%ga<[ >%na>]
+%na
+1: na =%spellout=
+9: nomugoyi
+10: nomulongo[ >%na>]
+20: nomilongo <%spellout<[ >%na>]
+100: nethele[ >%na>]
+200: nomathele <%ga<[ >%na>]
+%ga
+1: limwe
+2: gaali
+3: gatatu
+4: gane
+5: gatano
+6: gahamano
+7: gaheyali
+8: gahetatu
+9: =%spellout=
+
+[symbols]
+& = na
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

@@ -1,0 +1,190 @@
+// Soga (Lusoga, Uganda), the spelling with th dh nh gh for the dental sounds and ɣ.
+// Sources: M. Nabirye, G.-M. de Schryver, J. Verhoeven, "Lusoga (Lutenga)", Journal of the IPA 46 (2016): every sound with a word in spelling and IPA,
+// and a passage in both; Wikipedia "Soga language" (alphabets of 2012 and 2016, numbers).
+// th dh nh are dental; t d n alveolar; b is β, bb and mb b; gh ɣ; l is the lateral flap ɺ; ky c, gy and j ɟ; k is c in the prefix ki- (ekikepya).
+// Vowels are long before a nasal + consonant and after a consonant + w y, not at the end of a word. i u before another vowel are glides.
+// The four tones are not in the spelling and are not written.
+// Numbers: Wikipedia, and R. Nzogi in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Soga", up to 10,000; mitwalo for the higher
+// ten thousands is the plural of mutwalo, the million is the English loan.
+name = Soga
+alias = lusoga olusoga xog-ug
+script = Latn
+status = unmeasured
+thousands = ,
+
+[classes]
+V = a e i o u
+L = á é í ó ú
+C = b c d f g h j k l m n ŋ p r s t v w y z ɲ T D N G
+P = p b t d t̪ d̪ c ɟ k ɡ f v s z β m n n̪ ɣ
+
+[pre]
+[’ʼ‘`] > '
+ng' > ŋ
+// elisions: dh'omu, n'omusana
+' > 0
+nny > ɲɲ
+ny > ɲ
+sh > S
+shy > S
+nhi > Ny / _[aeou]
+dhi > Dy / _[aeou]
+thi > Ty / _[aeou]
+ni > nY / {V}_[aeou]
+nh > N
+dh > D
+th > T
+gh > G
+(aa) > á
+(ee) > é
+(ii) > í
+(oo) > ó
+(uu) > ú
+{V} > {L} / _[mnŋN]~[mnŋNwyY]{C} | {C}[wy]_{C}
+
+[map]
+a > a
+e > ɛ
+i > i
+o > ɔ
+u > u
+á > aː
+é > ɛː
+í > iː
+ó > ɔː
+ú > uː
+b > β
+bb > b
+b > b / m_
+c > c
+ch > c
+d > d
+D > d̪
+f > f
+g > ɡ
+gy > ɟ
+G > ɣ
+h > h
+j > ɟ
+k > k
+ky > c
+k > c / #_i | #_í | #e_i | #e_í
+l > ɺ
+m > m
+n > n
+N > n̪
+ɲ > ɲ
+ŋ > ŋ
+p > p
+r > ɺ
+s > s
+S > ʃ
+t > t
+T > t̪
+v > v
+w > w
+y > j
+Y > j
+z > z
+dd > d
+ff > f
+gg > ɡ
+jj > ɟ
+kk > k
+ll > ɺ
+ss > s
+tt > t
+vv > v
+zz > z
+// foreign words
+q > k
+x > ks
+
+[post]
+n > n̪ / _(t̪|d̪)
+n > ɲ / _[cɟ]
+n > ŋ / _[kɡ]
+n > ɱ / _[fv]
+m > ɱ / _[fv]
+m > m̩ / #_[pbm]
+n > n̩ / #_[tdszn]
+n̪ > n̪̩ / #_(t̪|d̪|n̪)
+ɲ > ɲ̩ / #_[cɟ]
+ŋ > ŋ̩ / #_[kɡŋ]
+ɱ > ɱ̩ / #_[fv]
+
+[stress]
+none
+
+[num]
+%spellout
+0: zeero
+1: ndala
+2: ibiri
+3: isatu
+4: inha
+5: itaanu
+6: mukaaga
+7: musanvu
+8: munaana
+9: mwenda
+10: ikumi[ na >>]
+20: makumi abiri[ na >>]
+30: makumi asatu[ na >>]
+40: makumi anha[ na >>]
+50: makumi ataanu[ na >>]
+60: nkaaga[ na >>]
+70: nsanvu[ na >>]
+80: kinaana[ na >>]
+90: kyenda[ na >>]
+100: kikumi[ na >>]
+200: bikumi bibiri[ na >>]
+300: bikumi bisatu[ na >>]
+400: bikumi bina[ na >>]
+500: bikumi bitaanu[ na >>]
+600: lukaaga[ na >>]
+700: lusanvu[ na >>]
+800: lunaana[ na >>]
+900: lwenda[ na >>]
+1000: lukumi[ na >>]
+2000: nkumi <<[ na >>]
+6000/1000: kakaaga[ na >>]
+7000/1000: kasanvu[ na >>]
+8000/1000: kanaana[ na >>]
+9000/1000: kenda[ na >>]
+10000: mutwalo[ na >>]
+20000/10000: mitwalo <<[ na >>]
+1000000: miriyoni ndala[ na >>]
+2000000: miriyoni <<[ na >>]
+
+[symbols]
+& = na
++ = na
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

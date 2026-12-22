@@ -1,0 +1,122 @@
+// Papuan Malay (Indonesian Papua), Latin letters after the Indonesian model.
+// Sources: Wikipedia "Papuan Malay" (sounds after Kluge 2017, e is ɛ, o is ɔ, i and u in closed syllables are ɪ and ʊ); the summary of A. Kluge,
+// "A grammar of Papuan Malay" (2014/2017; the book was not opened): stress usually on the penult, in some words on the last syllable; Chan's "Numeral Systems of the
+// World's Languages" (Numeralbank copy), "Papuan Malay" (A. Kluge): c is t͡ʃ, j is d͡ʒ, transcribed numerals.
+name = Papuan Malay
+alias = irian-malay papua-malay pmy-id
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+decimal = koma // the Indonesian word
+
+[classes]
+C = b c d f g h j k l m n p q r s t v w x y z
+P = p b t d k ɡ m n ŋ ɲ l s h f x ʃ z t͡ʃ d͡ʒ ʔ
+PC = p b t d k ɡ m n ŋ ɲ l r s h f x ʃ z t͡ʃ d͡ʒ ʔ w j
+
+[map]
+a > a
+e > ɛ
+é > ɛ
+è > ɛ
+i > i
+o > ɔ
+u > u
+b > b
+b > p / _#
+c > t͡ʃ
+d > d
+d > t / _#
+f > f
+g > ɡ
+g > k / _#
+h > h
+j > d͡ʒ
+k > k
+kh > x
+l > l
+m > m
+n > n
+n > ŋ / _k
+n > ɲ / _[cj]
+ng > ŋ
+ngg > ŋ ɡ
+ny > ɲ
+p > p
+q > k
+r > r
+s > s
+sy > ʃ
+t > t
+v > f
+w > w
+x > k s
+y > j
+z > z
+ʼ > ʔ
+- > 0
+i > j / [aou]_(#|-)
+u > w / a_(#|-)
+
+[post]
+i > ɪ / _{PC}(#|{P})
+u > ʊ / _{PC}(#|{P})
+
+[stress]
+penult
+
+[clitics]
+di deng yang pu ke
+
+[num]
+1: satu
+2: dua
+3: tiga
+4: empat
+5: lima
+6: enam
+7: tuju
+8: dlapang
+9: sembilang
+10: spulu
+11: seblas
+12: >> blas
+20: << pulu[ >>]
+100: sratus[ >>]
+200: << ratus[ >>]
+1000: sribu[ >>]
+2000: << ribu[ >>]
+// the Indonesian word
+1000000: satu juta[ >>]
+2000000: << juta[ >>]
+
+[symbols]
+& = deng
+
+[letters]
+a = a
+b = be
+c = t͡ʃe
+d = de
+e = e
+f = ef
+g = ɡe
+h = ha
+i = i
+j = d͡ʒe
+k = ka
+l = el
+m = em
+n = en
+o = o
+p = pe
+q = ki
+r = er
+s = es
+t = te
+u = u
+v = fe
+w = we
+x = eks
+y = je
+z = zet

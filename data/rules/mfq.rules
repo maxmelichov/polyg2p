@@ -1,0 +1,226 @@
+// Moba (Togo, Burkina Faso), Ben variety.
+// Sources: Wikipedia "Moba language" (two alphabets, letters with their sounds); Peace Corps Togo, "Moba" course (2010), letter table with sounds;
+// Hartell (ed.), "Alphabets of Africa" (UNESCO 1993), page Bimoba (long vowels doubled, n after a vowel = nasal vowel).
+// That n marks a nasal vowel before a consonant and at the end of a word is taken over from Bimoba; the course spells yen "and" as yẽ, which agrees; nn at
+// the end is n. The tilde spelling is read too. Tone is not in the spelling; a written mark is read, nothing is guessed.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Moba", and the Peace Corps course; 0 from the word list of the course (yán, its n is a full n: nn in this spelling).
+name = Moba
+alias = moab moba-ben mfq-tg
+script = Latn
+status = unmeasured
+
+[classes]
+V = a e ɛ i ɩ o ɔ u
+NP = ã ẽ ɛ̃ ĩ ɪ̃ õ ɔ̃ ũ
+T = 1 2 3 4 5
+K = b c d f g h j k l m ŋ p r s t v w z
+
+[pre]
+[ͻᴐ] > ɔ
+[εԑ] > ɛ
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+ń > n1
+ḿ > m1
+́ > 1
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+ǹ > n3
+̀ > 3
+ā > a2
+ē > e2
+ī > i2
+ō > o2
+ū > u2
+̄ > 2
+ǎ > a4
+ě > e4
+ǐ > i4
+ǒ > o4
+ǔ > u4
+̌ > 4
+â > a5
+ê > e5
+î > i5
+ô > o5
+û > u5
+̂ > 5
+ι > ɩ
+η > ŋ
+n['’ʼ‘] > N
+['’ʼ‘] > 0
+
+[map]
+1 > ˥
+2 > ˧
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+// a nasal before a consonant at the beginning of the word, or alone, is a syllable
+ŋ > ŋ̩ / #_[kg]
+m > m̩ / #_{K} | #_# | _{T}
+n > n̩ / #_{K} | #_# | _{T}
+// letters
+a > a
+aa > aː
+e > e
+ee > eː
+ɛ > ɛ
+ɛɛ > ɛː
+i > i
+ii > iː
+ɩ > ɪ
+ɩɩ > ɪː
+o > o
+oo > oː
+ɔ > ɔ
+ɔɔ > ɔː
+u > u
+uu > uː
+ã > ã
+ãa > ãː
+aã > ãː
+ãã > ãː
+ẽ > ẽ
+ẽe > ẽː
+eẽ > ẽː
+ẽẽ > ẽː
+ɛ̃ > ɛ̃
+ɛ̃ɛ > ɛ̃ː
+ɛɛ̃ > ɛ̃ː
+ɛ̃ɛ̃ > ɛ̃ː
+ĩ > ĩ
+ĩi > ĩː
+iĩ > ĩː
+ĩĩ > ĩː
+ɩ̃ > ɪ̃
+ɩ̃ɩ > ɪ̃ː
+ɩɩ̃ > ɪ̃ː
+ɩ̃ɩ̃ > ɪ̃ː
+õ > õ
+õo > õː
+oõ > õː
+õõ > õː
+ɔ̃ > ɔ̃
+ɔ̃ɔ > ɔ̃ː
+ɔɔ̃ > ɔ̃ː
+ɔ̃ɔ̃ > ɔ̃ː
+ũ > ũ
+ũu > ũː
+uũ > ũː
+ũũ > ũː
+{V} > {NP} / _{T}*n{K} | _{T}*n# | _{T}*N
+aa > ãː / _n{K} | _n# | _N
+ee > ẽː / _n{K} | _n# | _N
+ɛɛ > ɛ̃ː / _n{K} | _n# | _N
+ii > ĩː / _n{K} | _n# | _N
+oo > õː / _n{K} | _n# | _N
+ɔɔ > ɔ̃ː / _n{K} | _n# | _N
+uu > ũː / _n{K} | _n# | _N
+n > 0 / {V}{T}*_{K} | {V}{T}*_#
+N > 0
+nn > n
+b > b
+c > t͡ʃ
+d > d
+f > f
+g > ɡ
+gb > ɡ͡b
+h > h
+j > d͡ʒ
+k > k
+kp > k͡p
+l > l
+m > m
+n > n
+ny > ɲ
+ŋ > ŋ
+ŋm > ŋ͡m
+p > p
+q > k
+r > r
+s > s
+t > t
+v > v
+w > w
+x > ks
+y > j
+z > z
+
+[stress]
+none
+
+[words]
+// one-letter particles and pronouns, not letter names
+b b
+g ɡ
+k k
+l l
+t t
+
+[num]
+%card
+0: yann
+1: yenn
+2: ŋãnle
+3: ŋãntaa
+4: ŋãnna
+5: ŋãnmu
+6: ŋãnlɔɔb
+7: ŋãnlile
+8: ŋãnniinn
+9: ŋãnwai
+10: piig[ yen >>]
+20: piin<%b<[ yen >>]
+100: kobg[ yen >>]
+200: kobiin<%b<[ yen >>]
+1000: tudl[ yen >>]
+2000: tudaa <<[ yen >>]
+// no word for the million was found: the digits are read
+1000000: =%none=
+%b
+2: nle
+3: ntaa
+4: nna
+5: nmu
+6: nlɔɔb
+7: nlile
+8: nniinn
+9: nwai
+
+[symbols]
+& = yen
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

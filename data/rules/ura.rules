@@ -1,0 +1,131 @@
+// Urarina (Kachá, Shimaco; Loreto, Peru) in the official alphabet: a b ch d e f i j k l m n r s sh t u ü.
+// Sources: G. Silva Villegas, "Estrategias de nominación y estructura de los nombres de plantas en la lengua urarina" (Forma y Función, letter
+// values in note 2, after Elías-Ulloa and Muñoz 2016); J. Elias-Ulloa and R. Muñoz Aramburú, "Upper-Chambira Urarina" (JIPA 51, 2021: allophones);
+// Wikipedia "Urarina language" (sounds, after Olawsky 2006).
+// j is h, ü ɨ, f fʷ, r ɽ (a voiced stop or approximant in the north). ch is d͡ʒ, and t͡ʃ after i. Double vowels are long. A vowel after a nasal
+// consonant is nasal, and so are the vowels next to it. The older spelling with c, qu, h is read as well; its o has no value in the sources
+// and is read as in Spanish. High pitch is lexical (last or last but one syllable) and not written: no accent is given.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Urarina" (K. Olawsky), native to 5, Quechua words above.
+name = Urarina
+alias = shimaco itucale kacha
+script = Latn
+thousands = ,
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+O = a e i o u ɨ aː eː iː oː uː ɨː
+N = ã ẽ ĩ õ ũ ɨ̃ ãː ẽː ĩː õː ũː ɨ̃ː
+
+[map]
+a > a
+aa > aː
+e > e
+ee > eː
+i > i
+ii > iː
+u > u
+uu > uː
+ü > ɨ
+üü > ɨː
+ɨ > ɨ
+ʉ > ɨ
+ã > ã
+ẽ > ẽ
+ĩ > ĩ
+õ > õ
+ũ > ũ
+á > a
+é > e
+í > i
+ó > o
+ú > u
+b > b
+ch > d͡ʒ
+ch > t͡ʃ / i_
+d > d
+f > fʷ
+j > h
+k > k
+l > l
+m > m
+n > n
+n > ŋ / _k
+r > ɽ
+s > s
+sh > ʃ
+t > t
+ʼ > 0
+- > 0
+// the older spelling and loans
+o > o
+oo > oː
+c > k
+qu > k / _[eiéí]
+q > k
+h > h
+g > ɡ
+p > p
+v > b
+w > w
+y > j
+z > s
+ñ > ɲ
+x > h
+
+[post]
+{O} > {N} / (m|n|ɲ)_
+// from vowel to vowel
+{O} >> {N} / {N}_
+
+[stress]
+none
+
+[num]
+1: leijia
+2: kuruataja
+3: nichataja
+4: jeena
+5: saukia
+6: sauta
+7: kãsi
+8: foosa
+9: iskõo
+10: chunka[ >>]
+20: kurua chunka[ >>]
+30: << chunka[ >>]
+100: faasha[ >>]
+200: kuruata faasha[ >>]
+300: << faasha[ >>]
+1000: waranka[ >>]
+2000: kuruata waranka[ >>]
+3000: << waranka[ >>]
+
+[letters]
+// the Spanish names of the letters
+a = a
+b = be
+c = se
+d = de
+e = e
+f = efe
+g = xe
+h = atʃe
+i = i
+j = xota
+k = ka
+l = ele
+m = eme
+n = ene
+o = o
+p = pe
+q = ku
+r = ere
+s = ese
+t = te
+u = u
+v = be
+w = doblebe
+x = ekis
+y = je
+z = seta

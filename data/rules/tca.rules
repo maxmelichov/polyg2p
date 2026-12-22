@@ -1,0 +1,154 @@
+// Ticuna (Brazil, Colombia, Peru), the spelling of the SIL dictionary, used in Peru and Colombia; books in Brazil write k for c and qu, read here too.
+// Sources: D. and L. Anderson, "Diccionario ticuna - castellano" (ILV, 2016), notes on the spelling: letters, nasal and laryngealised vowels, accents;
+// Wikipedia "Ticuna language" (sounds of the letters, y, x, ü).
+// The language has five levels of tone. The spelling does not write them (an acute only marks the higher word of a pair, or the stressed vowel of a Spanish
+// loan), so no tone and no stress is given. x = ʔ, ü = ɨ, y = d͡ʒ (also ɟ, before a also j), ng = ŋ; a tilde is nasal, a line below creaky voice.
+// Numbers: the native words of the dictionary for 1 to 5 and 10 and its adapted Spanish ones (seis siete ochu nuebe bẽte cien mil). L. Anderson, in Chan's
+// "Numeral Systems of the World's Languages" (Numeralbank copy), says that Spanish is used above five, so the other numbers are the Spanish words.
+name = Ticuna
+alias = tikuna tukuna
+script = Latn
+status = unmeasured
+
+[classes]
+E = e i ẽ ĩ é í
+
+[pre]
+ṯ > t
+ḏ > d
+ṉ > n
+á > a
+é > e
+í > i
+ó > o
+ú > u
+ǘ > ü
+́ > 0
+[’‘'ʼ] > x
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+ü > ɨ
+ã > ã
+ẽ > ẽ
+ĩ > ĩ
+õ > õ
+ũ > ũ
+̃ > ̃
+̱ > ̰
+x > ʔ
+p > p
+b > b
+m > m
+t > t
+d > d
+n > n
+c > k
+c > s / _{E}
+qu > k / _{E}
+k > k
+g > ɡ
+ng > ŋ
+ñ > ɲ
+ch > t͡ʃ
+y > d͡ʒ
+r > ɾ
+w > w
+// letters of Spanish loans
+f > f
+h > 0
+j > x
+l > l
+ll > d͡ʒ
+rr > r
+s > s
+v > b
+z > s
+
+[stress]
+none
+
+[num]
+%main
+1: wüxi
+2: taxre
+3: tomaepü̱x
+4: ãgümücü
+5: wüxime̱xpü̱x
+6: =%%es=
+10: guxme̱xpü̱x
+11: =%%es=
+100: cien
+101: =%%es=
+1000: =%%es=
+%%es
+0: cero
+1: uno
+2: dos
+3: tres
+4: cuatro
+5: cinco
+6: seis
+7: siete
+8: ochu
+9: nuebe
+10: dies
+11: once
+12: doce
+13: trece
+14: catorce
+15: quince
+16: dieci>>
+20: bẽte
+21: benti>>
+30: treinta[ i >>]
+40: cuarenta[ i >>]
+50: cincuenta[ i >>]
+60: sesenta[ i >>]
+70: setenta[ i >>]
+80: ochenta[ i >>]
+90: nobenta[ i >>]
+100: cien
+101: ciento >>
+200: <<cientos[ >>]
+500: quinientos[ >>]
+600: <<cientos[ >>]
+700: setecientos[ >>]
+800: <<cientos[ >>]
+900: nobecientos[ >>]
+1000: mil[ >>]
+2000: << mil[ >>]
+1000000: un millón[ >>]
+2000000: << millones[ >>]
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = e
+f = efe
+g = xe
+h = at͡ʃe
+i = i
+j = xota
+k = ka
+l = ele
+m = eme
+n = ene
+o = o
+p = pe
+q = ku
+r = ere
+s = ese
+t = te
+u = u
+v = ube
+w = doble be
+x = ekis
+y = je
+z = seta

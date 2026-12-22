@@ -1,0 +1,136 @@
+// West Makian (Moi, Jitine; Makian and Kayoa, North Moluccas) in the spelling of Voorhoeve: t d n l s are dental, f is the bilabial [ɸ], c = [t͡ʃ],
+// j = [d͡ʒ], ny = [ɲ], ng = [ŋ], y = [j], r = the trill [r]; two like vowels are one long one.
+// Sources: C. L. Voorhoeve, "The West Makian language" (Pacific Linguistics D-46, 1982: sounds, letters, stress, numbers); Wikipedia "West Makian
+// language" (sounds); D. A. Lukmana and M. Taha, IJTMER 5/3, 2022 (hundreds and thousands).
+// Stress: the last syllable but one; words with it elsewhere carry an accent in the source, not in daily spelling. The schwa of Indonesian loans is
+// written e like the vowel e and is not told apart. The weak glottal stop before a first vowel is not phonemic: left out.
+// Above 9999 the pattern of the thousands is carried on (calan au ainyé): the sources end at 9000, but give juta for a million.
+name = West Makian
+alias = jitine mqs-id makian-barat
+script = Latn
+gold = mqs_latn_broad
+thousands = .
+decimal = koma
+
+[classes]
+V = a e i o u
+
+[map]
+a > a
+e > e
+è > e
+i > i
+o > o
+u > u
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+b > b
+c > t͡ʃ
+d > d̪
+f > ɸ
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+l > l̪
+m > m
+n > n̪
+n > ŋ / _k
+ng > ŋ
+ngg > ŋɡ
+ny > ɲ
+p > p
+r > r
+s > s̪
+t > t̪
+w > w
+y > j
+// letters of loans and foreign names
+kh > h
+sy > s̪
+q > k
+v > ɸ
+x > ks̪
+z > z
+' > 0
+- > 0
+
+[stress]
+penult
+
+[clitics]
+lo
+
+[num]
+%card
+1: minyé
+2: medéng
+3: iunge
+4: ifati
+5: mafoy
+6: idam
+7: tepedingi
+8: tukbange
+9: isiwe
+10: ainyé[ lo >>]
+20: awedéng[ lo >>]
+30: awe <<[ lo >>]
+100: atus <%a<[ lo >>]
+1000: calan nye[ lo >>]
+2000: calan audeng[ lo >>]
+3000: calan anyunge[ lo >>]
+4000: calan au <%a<[ lo >>]
+6000: calan au <<[ lo >>]
+7000: calan au <%a<[ lo >>]
+1000000: juta <%a<[ lo >>]
+%a
+1: minyé
+2: medéng
+3: unge
+4: fati
+5: mafoy
+6: idam
+7: tepedingi
+8: tukbange
+9: siwe
+10: =%card=
+
+[symbols]
+& = lo
+
+[letters]
+// the Indonesian names of the letters
+a = a
+b = be
+c = t͡ʃe
+d = de
+e = e
+f = ef
+g = ɡe
+h = ha
+i = i
+j = d͡ʒe
+k = ka
+l = el
+m = em
+n = en
+o = o
+p = pe
+q = ki
+r = er
+s = es
+t = te
+u = u
+v = fe
+w = we
+x = eks
+y = je
+z = zet

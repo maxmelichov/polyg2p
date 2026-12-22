@@ -1,0 +1,36 @@
+// Ambo-Pasco Quechua (Yaru group, Peru): ch' is the retroflex affricate [ʈ͡ʂ] (the -ch'u of place, yach'ay), plain ch is [t͡ʃ];
+// ll became l; long vowels carry a diaeresis, j is h, e and o are written next to q.
+// Sources: V. Domínguez Condezo 2006, "Particularidades fonéticas del quechua Yaru-Huánuco" (the retroflex written tr there, in the
+// same endings and roots, l for ll, long vowels, no ejectives); es.wikipedia "Quechua yaru" ([t͡ʃ] kept). The apostrophe for the
+// retroflex as in Cajamarca (de.wikipedia "Cajamarca-Quechua"). Around Cerro de Pasco q may be a voiced fricative: not shown.
+// Numbers: this language's translation of the Universal Declaration of Human Rights (articles numbered in words up to 30); 1000
+// as in Huallaga Quechua (Numeralbank); 100 is the pachak of Huallaga and Ancash with the old retroflex, kept here as in ch'unka. This file builds on qvm.rules.
+name = Ambo-Pasco Quechua
+alias = qva-pe
+script = Latn
+thousands = ,
+status = unmeasured
+include = qvm
+
+[map]
+chʼ > ʈ͡ʂ
+
+[num]
+%card
+0: siru
+1: juk
+2: ishkay
+3: kimsa
+4: chʼusku
+5: pichqa
+6: soqta
+7: qanchʼis
+8: pusaq
+9: isqon
+10: chʼunka[ >>]
+20: << chʼunka[ >>]
+100: pachʼak[ >>]
+200: << pachʼak[ >>]
+1000: waranqa[ >>]
+2000: << waranqa[ >>]
+1000000: =%none=

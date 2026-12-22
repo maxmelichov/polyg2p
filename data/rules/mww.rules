@@ -1,0 +1,140 @@
+// White Hmong (Hmong Daw, Hmoob Dawb; Laos, Thailand, USA) in the Romanized Popular Alphabet: consonants, a vowel, and a
+// last letter that is the tone and no sound: b ˥, j ˥˧, v ˧˦, none ˧, s ˩, g ˧˩ breathy, m ˩ creaky, d the long low
+// rising variant of m at the end of a phrase.
+// Sources: https://en.wikipedia.org/wiki/Hmong_language (sound tables with the RPA letters, tones, syllable, numbers) and
+// https://en.wikipedia.org/wiki/Romanized_Popular_Alphabet; hundreds, caug/caum and vam, lab: studyhmong.com "Hmong Numbers".
+// Notation: prenasalized stops as nasal + voiced stop (np mb, nr ɳɖ), as nasal + aspirate before h; the lateral release as l;
+// breath and creak are written on the tone. A vowel at the start of a word has ʔ, unless an apostrophe says there is none.
+// x and tx before i are ɕ and t͡ɕ: from the transcriptions of the Wiktionary list (xim, xiav, txiv).
+// Not in the spelling: tone sandhi between words.
+name = White Hmong
+alias = hmong hmong-daw hmn white-hmong
+script = Latn
+thousands = ,
+apostrophe = ʼ
+gold = mww_latn_broad
+
+[classes]
+V = a e i o u w
+
+[pre]
+// a letter after a vowel that no vowel follows is the tone; marked with a capital
+b > B / {V}_~{V}
+j > J / {V}_~{V}
+v > W / {V}_~{V}
+s > S / {V}_~{V}
+g > G / {V}_~{V}
+m > M / {V}_~{V}
+d > D / {V}_~{V}
+0 > N / {V}_~({V}|B|J|W|S|G|M|D)
+0 > ʔ / (#|B|J|W|S|G|M|D|N)_{V}
+
+[map]
+B > ˥
+J > ˥˧
+W > ˧˦
+N > ˧
+S > ˩
+G > ˧˩̤
+M > ˩̰
+D > ˨˩˧
+ʔ > ʔ
+ʼ > 0
+i > i
+e > e
+a > a
+o > ɔ
+u > u
+w > ɨ
+ee > ẽ
+oo > ɔ̃
+ai > ai̯
+aw > aɨ̯
+au > au̯
+ia > iə̯
+ua > uə̯
+m > m
+hm > m̥
+ml > ml
+hml > m̥l
+n > n
+hn > n̥
+ny > ɲ
+hny > ɲ̥
+g > ŋ
+p > p
+ph > pʰ
+pl > pl
+plh > pʰl
+np > mb
+nph > mpʰ
+npl > mbl
+nplh > mpʰl
+t > t
+th > tʰ
+nt > nd
+nth > ntʰ
+d > d
+dh > dʱ
+r > ʈ
+rh > ʈʰ
+nr > ɳɖ
+nrh > ɳʈʰ
+c > c
+ch > cʰ
+nc > ɲɟ
+nch > ɲcʰ
+k > k
+kh > kʰ
+nk > ŋɡ
+nkh > ŋkʰ
+q > q
+qh > qʰ
+nq > ɴɢ
+nqh > ɴqʰ
+tx > t͡s
+txh > t͡sʰ
+ntx > nd͡z
+ntxh > nt͡sʰ
+tx > t͡ɕ / _i
+txh > t͡ɕʰ / _i
+ntx > nd͡ʑ / _i
+ntxh > nt͡ɕʰ / _i
+ts > t͡ʂ
+tsh > t͡ʂʰ
+nts > ɳd͡ʐ
+ntsh > ɳt͡ʂʰ
+f > f
+v > v
+x > s
+x > ɕ / _i
+s > ʂ
+z > ʐ
+xy > ç
+y > ʝ
+h > h
+l > l
+hl > l̥
+
+[stress]
+none
+
+[num]
+0: xoom
+1: ib
+2: ob
+3: peb
+4: plaub
+5: tsib
+6: rau
+7: xya
+8: yim
+9: cuaj
+10: kaum[ >>]
+20: nees nkaum[ >>]
+30: << caug[ >>]
+60: << caum[ >>]
+100: << puas[ >>]
+600: << pua[ >>]
+1000: << txhiab[ >>]
+1000000: << lab[ >>]
