@@ -1,8 +1,10 @@
 // Balinese (basa Bali) in Latin letters, with é written.
-// Sources: Wikipedia "Balinese language" (sounds, spelling, stress); omniglot.com, numbers in Balinese.
+// Sources: Wikipedia "Balinese language" (sounds, spelling, stress).
 // A last a is ə, e is ə, é is e; the ending -a of verbs (written a as well) is the same sound. b d g are voiceless at the end of a
 // syllable. aa, ii ... are two syllables with a glottal stop. The prefixes ma-, pa-, da- are said with ə too, which the spelling does
 // not show and the file does not guess. Stress on the last syllable.
+// Numbers: Wikipedia "Balinese numerals" (selikur 21, selae 25, seket 50, satak 200, samas 400, domas 800) and the
+// Wiktionary number module (nem 6, amilyar 10⁹). Not checked by a native speaker.
 name = Balinese
 alias = basa-bali ban-id
 script = Latn
@@ -87,7 +89,7 @@ ané anˈe
 3: telu
 4: papat
 5: lima
-6: nenem
+6: nem
 7: pitu
 8: kutus
 9: sia
@@ -132,6 +134,8 @@ ané anˈe
 3000: <%c< tali[ >>]
 1000000: ayuta[ >>]
 2000000: <%c< yuta[ >>]
+1000000000: amilyar[ >>]
+2000000000: <%c< milyar[ >>]
 %c
 0: nol
 1: a

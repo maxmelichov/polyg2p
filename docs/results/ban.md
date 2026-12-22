@@ -3,7 +3,10 @@
 Rules in `data/rules/ban.rules`, Latin spelling with `é`. A last `a` is ə, `e` ə, `é` e; b d g are voiceless at the end of a syllable; stress on
 the last syllable. Numbers are the traditional ones (`selikur`, `selaé`, `seket`, `satak`, `samas`, `domas`).
 
-Sources: Wikipedia "Balinese language"; Omniglot, numbers in Balinese.
+Sources: Wikipedia "Balinese language".
+
+Numbers: Wikipedia "Balinese numerals" (selikur 21, selae 25, seket 50, satak 200, samas 400, domas 800) and the Wiktionary number module
+(nem 6, amilyar 10⁹). Not checked by a native speaker.
 
 ## Scores
 
