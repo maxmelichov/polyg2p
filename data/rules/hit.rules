@@ -1,11 +1,12 @@
 // Hittite, in sign-by-sign transliteration (ḫa-aš-šu-uš, ne-e-pí-iš) and in bound transcription (ḫaššuš, nēpiš).
-// Sounds after H. C. Melchert, Anatolian Historical Phonology (1994), and A. Kloekhorst, Etymological Dictionary of the Hittite
-// Inherited Lexicon (2008): š is s, z ts, ḫ χ; a stop written double is a long voiceless one, a single one between
-// voiced sounds is lenis, read b d ɡ whatever letter is used (Sturtevant's law); ku before a vowel is kʷ; a vowel sign
-// written an extra time is length (plene spelling), the vowel after final -nz is not spoken. Determinatives and indices are silent; Sumerian and
-// Akkadian word signs (LUGAL-uš) are read by their letters, as Hittitologists do, since the Hittite word behind them is often
-// unknown. Stress is not known in general: it is put on the first long vowel, else on the first syllable.
-// Numbers are not read: most Hittite numerals are only known as figures.
+// Sounds: https://en.wikipedia.org/wiki/Hittite_phonology and https://en.wikipedia.org/wiki/Hittite_language : š is s, z ts, ḫ χ; a stop
+// written double is a long voiceless one, a single one is lenis, written b d ɡ here between voiced sounds whatever letter is used
+// (nēpiš nˈɛːbis); ku before a vowel is kʷ; a vowel sign written an extra time is length (plene spelling), and the extra sign u is
+// ɔ where ú is u (šu-u-wa sˈɔːwa, šu-ú-wa sˈuːwa); e is ɛ.
+// General knowledge, no source opened: the vowel after final -nz is not spoken. Determinatives and indices are silent; Sumerian
+// and Akkadian word signs (LUGAL-uš) are read by their letters, since the Hittite word behind them is often unknown.
+// Stress is not known: it is put on the first long vowel, else on the first syllable (an assumption; the article says plene
+// spelling has been taken for stress, but not always marked it). Numbers are not read.
 name = Hittite
 script = Latn
 status = unmeasured
@@ -36,10 +37,10 @@ status = unmeasured
 [classes]
 D = 0 1 2 3 4 5 6 7 8 9
 SUB = ₀ ₁ ₂ ₃ ₄ ₅ ₆ ₇ ₈ ₉
-V = a e i u ā ē ī ū
+V = a e i u o ā ē ī ū ō
 K = p b t d k g š s z ḫ l r m n w y
-VL = aː eː iː uː
-PV = a e i u aː eː iː uː
+VL = aː ɛː iː uː ɔː
+PV = a ɛ i u ɔ aː ɛː iː uː ɔː
 
 [pre]
 [ᵃᵇᵈᵉᶠᵍʰⁱʲᵏˡᵐⁿᵒᵖʳˢᵗᵘᵛʷˣʸᶻᶴ] > 0
@@ -48,6 +49,8 @@ sz > š
 [áàâ] > a
 [éè] > e
 [íì] > i
+// the extra sign u is o, ú is u
+u-u > ō / _- | _#
 [úùû] > u
 // CV-VC signs share their vowel
 i-e > e
@@ -74,12 +77,13 @@ iya > ya / #_
 
 [map]
 a > a
-e > e
+e > ɛ
 i > i
 u > u
-o > o
+o > ɔ
+ō > ɔː
 ā > aː
-ē > eː
+ē > ɛː
 ī > iː
 ū > uː
 p > p

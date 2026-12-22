@@ -1,9 +1,9 @@
 // Lydian, in its alphabet (𐤡𐤠𐤨𐤦𐤮𐤷𐤫) and in transliteration, the current one (p w š s ñ) and the older one (b v s ś ν).
-// Sounds as in the table of the Wikipedia article "Lydian language", after R. Gusmani, Lydisches Wörterbuch (1964), and later work:
-// 𐤡 p, 𐤣 ð, 𐤲 kʷ, 𐤴 tʃ, 𐤷 ʎ, 𐤸 ɲ, 𐤹 ts, 𐤳 ʃ, 𐤮 s, 𐤤 𐤬 long eː oː, 𐤵 𐤶 nasal. In a text with ν or ś, plain s is ʃ in the older system;
-// that cannot be seen in one word, so transliterated s is read s and ś š ʃ: the current system.
-// Stress after H. Eichner (1986): vowels e o ã ẽ and doubled aa ii are always stressed; else the first syllable is marked (assumption).
-// Numbers are not read: no number words are attested with certainty.
+// Sounds: the table of https://en.wikipedia.org/wiki/Lydian_language : 𐤡 p, 𐤣 ð, 𐤲 kʷ, 𐤴 tʃ, 𐤷 ʎ, 𐤸 ɲ, 𐤹 ts, 𐤳 ʃ, 𐤮 s, 𐤤 𐤬 long
+// eː oː, 𐤵 𐤶 nasal; p t k are voiced before a nasal and r. In the older transliteration ś is s and s is ʃ: ś is read s, but a plain s is read s
+// too, since one word does not show which system it is in.
+// Stress: the rules of H. Eichner as the page gives them: the vowels e o ã ẽ and doubled aa ii are stressed; else the first syllable is
+// marked (an assumption). Not covered: his rule that enclitics and prefixes have no stress. Numbers are not read.
 name = Lydian
 script = Latn
 status = unmeasured
@@ -15,6 +15,7 @@ status = unmeasured
 𐤠 > a
 𐤠𐤠 > aː
 𐤡 > p
+𐤡 > b / _[𐤪𐤫𐤸𐤭]
 𐤢 > ɡ
 𐤣 > ð
 𐤤 > eː
@@ -23,6 +24,7 @@ status = unmeasured
 𐤦𐤦 > iː
 𐤧 > j
 𐤨 > k
+𐤨 > ɡ / _[𐤪𐤫𐤸𐤭]
 𐤩 > l
 𐤪 > m
 𐤫 > n
@@ -30,6 +32,7 @@ status = unmeasured
 𐤭 > r
 𐤮 > s
 𐤯 > t
+𐤯 > d / _[𐤪𐤫𐤸𐤭]
 𐤰 > u
 𐤱 > f
 𐤲 > kʷ
@@ -51,17 +54,21 @@ g > ɡ
 i > i
 ii > iː
 k > k
+k > ɡ / _[mnñνr]
 l > l
 m > m
 n > n
 o > oː
 p > p
+p > b / _[mnñνr]
+b > b / _[mnñνr]
 q > kʷ
 r > r
 s > s
 š > ʃ
-ś > ʃ
+ś > s
 t > t
+t > d / _[mnñνr]
 u > u
 v > w
 w > w

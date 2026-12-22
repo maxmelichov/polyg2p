@@ -1,8 +1,8 @@
 // Lycian (Lycian A), in its alphabet (𐊁𐊂𐊑𐊏𐊀 𐊜𐊒𐊓𐊀) and in transliteration (ebẽñnẽ xupã prñnawatẽ).
-// Sounds as in the table of the Wikipedia article "Lycian alphabet", after H. C. Melchert, A Dictionary of the Lycian Language (2004): b d g are
-// fricatives β ð ɣ, z is ts, k is kʲ, q is k, x (χ) is q; p t k q x are voiced after a nasal (ñt is d in Greek names: read nd); ñ m̃ are
-// syllabic nasals before a consonant or n m at the end of a syllable; ã ẽ are nasal vowels. β κ τ have no certain value: kʷ, k, tʃ here.
-// The place of the stress is not known: none is written. Numbers are not read.
+// Sounds: the table of https://en.wikipedia.org/wiki/Lycian_alphabet and https://en.wikipedia.org/wiki/Lycian_language : b d g are fricatives
+// β ð ɣ, z is ts, k is kʲ, q is k, x (χ) is q; p t k q x and β κ τ are voiced after a nasal; ñ m̃ are syllabic nasals before a consonant or
+// n m at the end of a syllable; ã ẽ are nasal vowels. β κ τ have no certain value: kʷ, k, tʃ here.
+// Neither page says where the stress is: none is written. Numbers are not read.
 name = Lycian
 script = Latn
 status = unmeasured
@@ -54,6 +54,7 @@ u > u
 ẽ > ẽ
 b > β
 β > kʷ
+β > ɡʷ / (m|n|ñ|m̃)_
 g > ɣ
 d > ð
 w > w
@@ -75,6 +76,7 @@ m̃ > m̩ / #_ | {CC}_
 p > p
 p > b / (m|n|ñ|m̃)_
 κ > k
+κ > ɡ / (m|n|ñ|m̃)_
 c > k
 r > r
 r > r̩ / {CC}_{CC}
@@ -82,6 +84,7 @@ s > s
 t > t
 t > d / (m|n|ñ|m̃)_
 τ > t͡ʃ
+τ > d͡ʒ / (m|n|ñ|m̃)_
 h > h
 x > q
 x > ɢ / (m|n|ñ|m̃)_
