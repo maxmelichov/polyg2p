@@ -13,17 +13,31 @@ script = Arab
 gold = fas_arab_broad fas_arab_narrow
 decimal = مُمَيِّز
 minus = مَنفې
+thousands = ,
+
+[text]
+٬ > 0 / {digit}_{digit}
+٫ > . / {digit}_{digit}
 
 [classes]
 A = َ ِ ُ
 K = ب پ ت ث ج چ ح خ د ذ ر ز ژ س ش ص ض ط ظ ع غ ف ق ک گ ل م ن ه ڤ ي ء
 N = ٲ ې ۇ ۆ
 P = a e o ɑ i u
-C = b p t s dʒ tʃ h x d z r ʒ ʃ ʔ ɢ f k ɡ l m n v j ŋ
+C = b p t s d͡ʒ t͡ʃ h x d z r ʒ ʃ ʔ ɢ f k ɡ l m n v j ŋ
+// past stems, whose personal endings have no stress
+PS = کَرد رَفت شُد بۇد گُفت دٲشت دٲد زَد دېد خُرد خۇرد ٲمَد آمَد نِشَست گِرِفت تَڤٲنِست خٲست خٮٲست دٲنِست پُرسېد رِسېد کِشېد خَرېد فَهمېد شِنېد گُذَشت گُزَشت بُرد نِڤِشت سٲخت ٲڤَرد آڤَرد اُفتٲد فِرِستٲد
+// nouns that end in am, not "my"
+AM = مُنَزز مُهتَر قَد آد ٲد قَل مَري مَرْي ءٲل عٲل هَر حَر مُسلِ مُجَسس مُسَمم مُقَدد مُءَزز شِک دِره خُرر رُست سِت مُهَرر مُهک مُستَهک سَن مٲت خٲت هٲت پَرچ اَءز ءَءز عَز بَلق
+// nouns that end in eman
+MAN = سٲخت پٲرت پٲرل پٲنس مُبل چېد زٲي پُرس
 // present and past stems that take the negative and the subjunctive prefix
 VS = kon kard raft rav bud bɑʃ dɑʃt dɑr ʃod ʃav did bin ɡoft ɡu ɡujad dɑn dɑd deh dah ɑmad ɑj xɑst xɑh tavɑn xord xor ɡereft ɡir zad zan ɡozɑʃt ɡozɑr res fahm neveʃt nevis xun xɑn ferest baxʃ kɑr ʃen mɑn mir juft oft parid par porsid pors ʃo ro de ɡi koʃ bar bord xar xarid
 
 [pre]
+// the word و: the reading o or va
+ۆ{A} > ۆ / #_#
+ڤ > ڤَ / #_#
 ي > ی / #_#
 (ي|ى) > ی / _##
 ك > ک
@@ -31,27 +45,28 @@ VS = kon kard raft rav bud bɑʃ dɑʃt dɑr ʃod ʃav did bin ɡoft ɡu ɡujad 
 // the doubling mark stands after the vowel mark in canonical order
 {A}ّ > ّ{A}
 {K}ّ > {K}{K}
-‌ > ·
-// enclitics without stress: my, his, our ..., verb endings
-0 > · / ({K}|{N}){A}?{K}*{K}_َم# | ({K}|{N}){A}?{K}*{K}_َش#
-0 > · / {*}{*}*{K}_ِ(مٲن|تٲن|شٲن)#
-0 > · / {*}{*}*[تد]_(َند|ېد|ېم)#
-0 > · / {*}{*}*ٲ_ي(َم|َت|َش|ِمٲن|ِتٲن|ِشٲن)#
-// the ezafe
-0 > · / {*}{*}*({K}|ٮ|ٲ|ۇ|ۆ|ې)_ي?ِ#
-· > 0 / _{*}+·
 // the prefixes of the verb
-0 > · / #مې_·
+0 > · / #(ن?ِ?)?مې_‌
 0 > · / #مې_{K}{*}*(َم|َد|ېم|ېد|َند)#
-0 > · / #نِ_مې
+// enclitics without stress: my, his, our ..., am, are; the endings of the past tense after its stem
+0 > · / {*}{*}*({K}|{N}|ٮ|ٮِ)_‌(ء|ٮ)?(َم|َت|َش|ېم|ېد|َند|َست)#
+0 > · / {*}{*}*{K}_َش# | {K}~{AM}_َم# | {*}{*}*ٮِ_‌?(ء|ٮ)?َم#
+0 > · / {*}{*}*{K}~{MAN}_ِمٲن# | {*}{*}*{K}_ِ(تٲن|شٲن)#
+0 > · / {PS}_(َم|َند|ېم|ېد)#
+// adverbs in -an (لطفاً)
+0 > · / _ٱ#
+0 > · / {*}{*}*ٲ_ي(َم|َش|ِمٲن|ِتٲن|ِشٲن)#
+‌ > 0
+// the ezafe
+0 > · / {*}{*}*({K}|ٲ|ۇ|ۆ|ې)_ي?ِ# | {*}{*}*(ٮ|ِٮ|ٮِ)_يِ#
 
 [map]
 ب > b
 پ > p
 ت > t
 ث > s
-ج > dʒ
-چ > tʃ
+ج > d͡ʒ
+چ > t͡ʃ
 ح > h
 خ > x
 د > d
@@ -110,14 +125,20 @@ VS = kon kard raft rav bud bɑʃ dɑʃt dɑr ʃod ʃav did bin ɡoft ɡu ɡujad 
 ه > e / {K}_#
 
 [post]
+// no word begins with two consonants
+0 > e / #{C}_{C}
 n > ŋ / _[kɡ]
 n > m / _b
 
 [stress]
 mono = yes
-first / _{C}*·
-first e / #b_{VS}
-first (a|ɑ) / #n_{VS}
+// yes, perhaps, must, even, but, if, why: stressed at the start
+first / #ʃ_jad# | #b_jad# | #h_ttɑ# | #v_li# | #ʔ?_mm?ɑ# | #b_le# | #t͡ʃ_rɑ# | #j_ʔni# | #x_jli# | #b_rxi# | #h_mt͡ʃenin# | #h_mt͡ʃonin# | #h_rt͡ʃe# | #_ɡart͡ʃe# | #_ɡar# | #_ɡe# | #b_ʔzi# | #m_ɡar# | #z_rɑ#
+first / #{C}?_{C}*·
+first e / #b_{VS}(am|i|ad|im|id|and)?#
+first i / #b_jɑr?(am|i|ad|im|id|and|an|e|in)?#
+first a / #n_{VS}(am|i|ad|im|id|and)?#
+last / _{C}*·
 final
 
 [final]
