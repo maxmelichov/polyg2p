@@ -65,6 +65,12 @@ fn unstressed_prefix(s: &[char]) -> Option<(&'static str, usize)> {
     None
 }
 
+/// deng, meng, seng and their inflected forms (dengem, menger, sengen).
+fn possessive_eng(s: &[char]) -> bool {
+    let w: String = s.iter().collect();
+    matches!(s.first(), Some('d' | 'm' | 's')) && matches!(&w[1..], "eng" | "engem" | "engen" | "enger" | "enges")
+}
+
 pub fn word(lw: &str) -> String {
     // sechs is zæks (gold z æ k s: chs is ks, as in German); merci is the French loan with a sibilant c
     match lw {
@@ -258,6 +264,9 @@ pub fn word(lw: &str) -> String {
             let long = end_or_open;
             let p = match c {
                 'a' => if long { "aː" } else { "ɑ" },
+                // the stressed e before ng / nk is the open æ (eng, Geschenk, Steng, denken); the possessives
+                // deng / meng / seng are unstressed (dəŋ)
+                'e' if at(i + 1) == 'n' && matches!(at(i + 2), 'g' | 'k') && !ph.iter().any(|x| x.1) && !possessive_eng(&s) => "æ",
                 'e' => if i == 0 || ph.iter().any(|x| x.1) { "ə" } else if long { "eː" } else { "ɛ" },
                 'é' | 'è' | 'ê' => if long { "eː" } else { "e" },
                 'i' => if long { "iː" } else { "ɪ" },

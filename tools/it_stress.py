@@ -41,7 +41,10 @@ def align(word, ipa):
                 continue
             if i < L:  # skip letter (silent i / glide i,u)
                 b = ACC.get(letters[i][1], letters[i][1])
-                c = 1 if b in "iu" else 5
+                # the letter left without a nucleus is the glide / silent one, directly before a vowel: famigli-a, servizi-o,
+                # dunqu-e, not the i / u before it (famiglia has two i and one /i/, an exact tie without this)
+                nxt = i + 1 < L and letters[i + 1][0] == letters[i][0] + 1
+                c = (1 if nxt else 1.25) if b in "iu" else 5
                 if dp[i][j] + c < dp[i + 1][j]:
                     dp[i + 1][j] = dp[i][j] + c
                     bp[i + 1][j] = "skip"

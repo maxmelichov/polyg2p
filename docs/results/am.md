@@ -59,7 +59,11 @@ which the spelling does not show.
    (`V C1 C2 C3V`) are split where the sonority falls more from coda to onset,
    or after `C1` when all three are obstruents: `አፍንጫ` → `afɨnʧʼa`, `እግርጌ` →
    `ɨɡɨrɡe`, `ንግሥቶች` → `nɨɡɨstoʧ`, but `እንግሊዝ` → `ɨnɡɨliz`, `እርምጃ` →
-   `ɨrmɨʤa`. A word-final pair that can stand as a
+   `ɨrmɨʤa`. Behind a one-letter preposition or `ባለ ስለ ወደ በየ` that contact alone decides
+   (`የምርጫ` → `jəmɨrʧʼa`, `በቅርቡ` → `bəkʼɨrbu`). Inside a stem `C1ɨ` is taken only
+   where `C2` is a nasal or `w`, a sibilant before `t`, or a liquid after `h`, `w`, `ɨ` or `i`;
+   elsewhere the verb pattern `C1C2ɨC3` stands (`አድርጎ` → `adrɨɡo`, `መፍትሄ` →
+   `məftɨhe`, `ተሰብስቦ` → `təsəbsɨbo`). A word-final pair that can stand as a
    cluster is kept, and the consonant before it takes the vowel (`ስምንት` →
    `sɨmɨnt`). A bare consonant before `ɲ` + vowel takes `ɨ` (`አማርኛ` →
    `amarɨɲa`). `h` does not open a cluster (`እኅት` → `ɨhɨt`).

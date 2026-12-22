@@ -326,6 +326,21 @@ impl Njd {
 
     // ---------------------------------------------------------------- njd_set_pronunciation
 
+    /// Not in Open JTalk: the verb 言う is spoken ユー where its dictionary pronunciation is the spelling
+    /// イウ (言う, という, そういうこと: to ju:, not to i u); its other forms (言った, 言います) keep イ.
+    pub fn set_iu_pronunciation(&mut self) {
+        let mut n = self.head;
+        while let Some(i) = n {
+            let node = &mut self.nodes[i];
+            if node.pos() == "動詞" && matches!(node.orig(), "言う" | "いう" | "云う") {
+                if let Some(rest) = node.pron().strip_prefix("イウ") {
+                    node.pron = Some(format!("ユー{rest}"));
+                }
+            }
+            n = self.nodes[i].next;
+        }
+    }
+
     pub fn set_pronunciation(&mut self) {
         let list = NJD_SET_PRONUNCIATION_LIST;
         let mut n = self.head;

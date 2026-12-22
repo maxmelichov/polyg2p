@@ -1,0 +1,202 @@
+# author-written selection sentences for the round-4 words (never trained on)
+What address did she give the driver?	address	noun
+These rules do not address the real issue.	address	verb
+Your e-mail address looks wrong.	address	noun
+Address your complaints to the manager.	address	verb
+We lost all the addresses in the fire.	addresses	noun
+The new law addresses this gap.	addresses	verb
+Both addresses are in Boston.	addresses	noun
+She always addresses him as sir.	addresses	verb
+The survey shows that people sleep less.	survey	noun
+Engineers survey each bridge once a year.	survey	verb
+A recent survey found the opposite.	survey	noun
+He stopped to survey the damage.	survey	verb
+Online surveys are often useless.	surveys	noun
+He surveys the room before he sits.	surveys	verb
+The weekly digest arrives by mail.	digest	noun
+Give me a moment to digest that.	digest	verb
+She edits a digest of court cases.	digest	noun
+Cows digest grass slowly.	digest	verb
+Old digests filled the shelf.	digests	noun
+A snake digests its prey for days.	digests	verb
+All proceeds will be donated.	proceeds	noun
+The work proceeds slowly.	proceeds	verb
+She split the proceeds with her brother.	proceeds	noun
+He then proceeds to insult everyone.	proceeds	verb
+The recall affects two million toasters.	recall	noun
+Do you recall where you parked?	recall	verb
+His total recall amazed the teacher.	recall	noun
+As I recall, it was raining.	recall	verb
+Safety recalls cost the firm a fortune.	recalls	noun
+She recalls every detail of that night.	recalls	verb
+Nobody asked for another remake.	remake	noun
+We had to remake the bed.	remake	verb
+Hollywood loves remakes.	remakes	noun
+He remakes the dish every week.	remakes	verb
+The bank transfer failed again.	transfer	noun
+Can I transfer to the red line here?	transfer	verb
+She asked for a transfer to Denver.	transfer	noun
+Heat will transfer from the pan to your hand.	transfer	verb
+Wire transfers are safe.	transfers	noun
+The data transfers in seconds.	transfers	verb
+The latest update broke my printer.	update	noun
+We update the list every morning.	update	verb
+Any update on the missing dog?	update	noun
+I need to update my address book.	update	verb
+She posts updates from the road.	updates	noun
+He updates his blog on Sundays.	updates	verb
+Install all security updates.	updates	noun
+The page updates by itself.	updates	verb
+The kitchen needs an upgrade.	upgrade	noun
+They upgrade the servers at night.	upgrade	verb
+This upgrade costs forty dollars.	upgrade	noun
+We decided to upgrade our seats.	upgrade	verb
+The upgrades were free.	upgrades	noun
+She upgrades her phone every spring.	upgrades	verb
+His face was full of torment.	torment	noun
+The flies torment the horses.	torment	verb
+He never spoke of his torments.	torments	noun
+The memory still torments her.	torments	verb
+Read the abstracts first.	abstracts	noun
+The law abstracts away from single cases.	abstracts	verb
+The clinic helps addicts.	addicts	noun
+She has many fine attributes.	attributes	noun
+He attributes his health to yoga.	attributes	verb
+The combines cut the wheat.	combines	noun
+This dish combines sweet and sour.	combines	verb
+These compounds are toxic.	compounds	noun
+Every delay compounds the trouble.	compounds	verb
+Old conflicts flared up again.	conflicts	noun
+This conflicts with my schedule.	conflicts	verb
+These are social constructs.	constructs	noun
+She constructs tiny houses.	constructs	verb
+She enters cooking contests.	contests	noun
+He contests every parking ticket.	contests	verb
+The lawyers read the contracts.	contracts	noun
+Metal contracts in the cold.	contracts	verb
+The film is full of contrasts.	contrasts	noun
+The dark wood contrasts with the white wall.	contrasts	verb
+The church welcomed the converts.	converts	noun
+The sofa converts into a bed.	converts	verb
+Two convicts dug a tunnel.	convicts	noun
+If the court convicts her, she will appeal.	convicts	verb
+We saw small decreases in crime.	decreases	noun
+The pressure decreases with height.	decreases	verb
+The report lists nine defects.	defects	noun
+If he defects, his family will suffer.	defects	verb
+Camels live in deserts.	deserts	noun
+A soldier who deserts is punished.	deserts	verb
+Students get big discounts.	discounts	noun
+The author discounts this theory.	discounts	verb
+He bragged about his exploits.	exploits	noun
+The company exploits its workers.	exploits	verb
+Exports fell last month.	exports	noun
+Chile exports copper.	exports	verb
+He read extracts from her diary.	extracts	noun
+The machine extracts oil from seeds.	extracts	verb
+The impacts were felt for years.	impacts	noun
+Stress impacts your sleep.	impacts	verb
+Cheap imports hurt local farms.	imports	noun
+Japan imports most of its oil.	imports	verb
+Pay increases were frozen.	increases	noun
+The risk increases with age.	increases	verb
+The shoes need new inserts.	inserts	noun
+She inserts the key and turns it.	inserts	verb
+They shouted insults at the referee.	insults	noun
+He insults everyone he meets.	insults	verb
+Sharp objects are not allowed.	objects	noun
+Nobody objects to the plan.	objects	verb
+The city sells parking permits.	permits	noun
+If time permits, we will visit the museum.	permits	verb
+The kids opened their presents.	presents	noun
+This presents a new problem.	presents	verb
+The disease progresses quickly.	progresses	verb
+I have three projects this term.	projects	noun
+The firm projects higher sales.	projects	verb
+The protests turned violent.	protests	noun
+The lady protests too much.	protests	verb
+The rebels took the town.	rebels	noun
+She rebels against every rule.	rebels	verb
+He collects old records.	records	noun
+The camera records everything.	records	verb
+We do not give refunds.	refunds	noun
+The store refunds unhappy buyers.	refunds	verb
+The bin is full of rejects.	rejects	noun
+The body sometimes rejects a new kidney.	rejects	verb
+We received ninety resumes for one job.	resumes	noun
+School resumes in September.	resumes	verb
+Math and art are my favorite subjects.	subjects	noun
+He subjects his staff to long meetings.	subjects	verb
+The police questioned three suspects.	suspects	noun
+My mother suspects nothing.	suspects	verb
+Heart transplants are common now.	transplants	noun
+He transplants the seedlings in May.	transplants	verb
+The transports landed at dawn.	transports	noun
+This pipe transports water to the farm.	transports	verb
+The cup had a lot of upsets this year.	upsets	noun
+It upsets me when you shout.	upsets	verb
+Britain was a close ally.	ally	noun
+They refused to ally with the king.	ally	verb
+Our allies sent food.	allies	noun
+He allies himself with the strong.	allies	verb
+The library has an annex.	annex	noun
+They planned to annex the island.	annex	verb
+He was wounded in combat.	combat	noun
+New drugs combat the disease.	combat	verb
+She grew up in a commune.	commune	noun
+He likes to commune with nature.	commune	verb
+The contents of the box were ruined.	contents	noun
+She contents herself with a small part.	contents	verb
+He ignored every dictate of fashion.	dictate	noun
+You cannot dictate how I live.	dictate	verb
+Public discourse has become rude.	discourse	noun
+He would discourse for hours on wine.	discourse	verb
+My essay is due on Friday.	essay	noun
+Her essays won a prize.	essays	noun
+The excise on tobacco went up.	excise	noun
+The surgeon had to excise the lump.	excise	verb
+Europe was in ferment.	ferment	noun
+Let the cabbage ferment for a week.	ferment	verb
+The boot left an imprint in the mud.	imprint	noun
+They imprint the logo on each cup.	imprint	verb
+There is a mismatch between the two files.	mismatch	noun
+The printer uses offset plates.	offset	noun
+Lower rent will offset the longer drive.	offset	verb
+Carbon offsets are controversial.	offsets	noun
+The gain offsets the loss.	offsets	verb
+The overflow runs into a drain.	overflow	noun
+If you leave the tap on, the sink will overflow.	overflow	verb
+There is some overlap between the courses.	overlap	noun
+Our shifts overlap by an hour.	overlap	verb
+We removed the overlaps.	overlaps	noun
+My shift overlaps with hers.	overlaps	verb
+The purport of his letter was clear.	purport	noun
+The papers purport to be genuine.	purport	verb
+He caught the rebound and scored.	rebound	noun
+Prices will rebound soon.	rebound	verb
+The children play outside at recess.	recess	noun
+The judge decided to recess until Monday.	recess	verb
+Do you want a refill?	refill	noun
+Please refill the printer tray.	refill	verb
+The replay showed he was out.	replay	noun
+Can you replay that last part?	replay	verb
+The book is a cheap reprint.	reprint	noun
+We will reprint the poster.	reprint	verb
+I saw a rerun of that show.	rerun	noun
+We had to rerun the test.	rerun	verb
+The router needs a reset.	reset	noun
+I had to reset my password.	reset	verb
+The director wanted a retake.	retake	noun
+You can retake the exam in June.	retake	verb
+The script needs a rewrite.	rewrite	noun
+You should rewrite this paragraph.	rewrite	verb
+There is a surcharge for large bags.	surcharge	noun
+It took them a week to traverse the glacier.	traverse	verb
+The region needs economic uplift.	uplift	noun
+Her songs uplift the crowd.	uplift	verb
+Three students were absent today.	absent	adj
+He would often absent himself from meetings.	absent	verb
+She was good at arithmetic.	arithmetic	noun
+First compute the arithmetic mean.	arithmetic	adj
+All refunds take five days.	refunds	noun
+He refunds the full price.	refunds	verb

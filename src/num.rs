@@ -10,7 +10,7 @@ use crate::{fr, pt, pl, uk, tr, nl, cs, el, ro, hu, fi, sv, id, ca, ar, am, bg, 
 fn comma_thousands(lang: Lang) -> bool {
     matches!(
         lang,
-        Lang::En | Lang::Ar | Lang::Am | Lang::Sw | Lang::Ha | Lang::Zu | Lang::Xh | Lang::Sn | Lang::Om
+        Lang::En | Lang::Ar | Lang::ArLev | Lang::ArLb | Lang::ArSy | Lang::ArJo | Lang::ArPs | Lang::ArPsRural | Lang::ArEg | Lang::ArSaid | Lang::ArGulf | Lang::ArNajd | Lang::ArHijz | Lang::ArBh | Lang::ArOm | Lang::ArBdw | Lang::ArIq | Lang::ArYe | Lang::ArSd | Lang::ArMa | Lang::ArDz | Lang::ArTn | Lang::ArLy | Lang::Am | Lang::Ti | Lang::Sw | Lang::Ha | Lang::Zu | Lang::Xh | Lang::Sn | Lang::Om
             | Lang::Hi | Lang::Mr | Lang::Ne | Lang::Bn | Lang::Pa | Lang::Gu | Lang::Ta | Lang::Te | Lang::Kn | Lang::Ml
             | Lang::Si | Lang::Ko | Lang::Tl | Lang::Ms | Lang::Mn
     )
@@ -31,7 +31,7 @@ fn digitwise_fraction(lang: Lang) -> bool {
         Lang::Sw | Lang::Ha | Lang::Zu | Lang::Xh | Lang::Af | Lang::Rw | Lang::Sn | Lang::Om | Lang::Hi | Lang::Mr | Lang::Ne
             | Lang::Bn | Lang::Pa | Lang::Gu | Lang::Ta | Lang::Te | Lang::Kn | Lang::Ml | Lang::Si | Lang::Lb | Lang::Be
             | Lang::Mn | Lang::La | Lang::Eo | Lang::Ms | Lang::Tl | Lang::Sq | Lang::Az | Lang::Uz | Lang::Kk | Lang::Hy
-            | Lang::Ka | Lang::Vi | Lang::Ko
+            | Lang::Ka | Lang::Vi | Lang::Ko | Lang::Ti
     )
 }
 
@@ -135,6 +135,12 @@ pub fn expand(tok: &str, lang: Lang, prev: &str, next: &str, out: &mut Vec<Strin
         match lang.base() {
             Lang::Hu => crate::hu::before_noun(&mut out[start..], next),
             Lang::Mn => crate::mn::before_noun(&mut out[start..], next),
+            // miljon and miljard are common-gender nouns: `1 miljon` is en miljon, not ett
+            Lang::Sv if matches!(next.to_lowercase().as_str(), "miljon" | "miljard") => {
+                if let Some(last) = out[start..].last_mut().filter(|w| *w == "ett") {
+                    *last = "en".into();
+                }
+            }
             _ => {}
         }
     }
@@ -260,7 +266,7 @@ fn expand_plain(tok: &str, lang: Lang, _prev: &str, next: &str, out: &mut Vec<St
             Lang::Sv => sv::DECIMAL,
             Lang::Id => id::DECIMAL,
             Lang::Ca => ca::DECIMAL,
-            Lang::Ar => ar::DECIMAL,
+            Lang::Ar | Lang::ArLev | Lang::ArLb | Lang::ArSy | Lang::ArJo | Lang::ArPs | Lang::ArPsRural | Lang::ArEg | Lang::ArSaid | Lang::ArGulf | Lang::ArNajd | Lang::ArHijz | Lang::ArBh | Lang::ArOm | Lang::ArBdw | Lang::ArIq | Lang::ArYe | Lang::ArSd | Lang::ArMa | Lang::ArDz | Lang::ArTn | Lang::ArLy => ar::DECIMAL,
             Lang::Am => am::DECIMAL,
             Lang::Bg => bg::DECIMAL,
             Lang::Da => da::DECIMAL,
@@ -374,7 +380,7 @@ pub fn symbol(c: char, lang: Lang) -> Option<&'static str> {
         (Lang::Sv, _) => return sv::symbol(c),
         (Lang::Id, _) => return id::symbol(c),
         (Lang::Ca, _) => return ca::symbol(c),
-        (Lang::Ar, _) => return ar::symbol(c),
+        (Lang::Ar | Lang::ArLev | Lang::ArLb | Lang::ArSy | Lang::ArJo | Lang::ArPs | Lang::ArPsRural | Lang::ArEg | Lang::ArSaid | Lang::ArGulf | Lang::ArNajd | Lang::ArHijz | Lang::ArBh | Lang::ArOm | Lang::ArBdw | Lang::ArIq | Lang::ArYe | Lang::ArSd | Lang::ArMa | Lang::ArDz | Lang::ArTn | Lang::ArLy, _) => return ar::symbol_in(c, lang.ar_dialect().unwrap_or(ar::Dialect::Msa)),
         (Lang::Am, _) => return am::symbol(c),
         (Lang::Bg, _) => return bg::symbol(c),
         (Lang::Da, _) => return da::symbol(c),
@@ -455,15 +461,19 @@ fn year(n: u128, lang: Lang) -> Option<Vec<String>> {
             Some(vec![s])
         }
         // Danish, Swedish and Dutch count the hundreds of 1100-1999: nitten hundrede og nioghalvtreds,
-        // nittonhundra femtionio, negentienhonderd negenenvijftig
-        Lang::Da | Lang::Sv | Lang::Nl if (1100..=1999).contains(&n) => {
+        // nittonhundra femtionio, negentienhonderd negenenvijftig; Afrikaans too (negentienhonderd vyf en negentig),
+        // and Luxembourgish (nonzéng honnert fënnefannonzeg)
+        Lang::Da | Lang::Sv | Lang::Nl | Lang::Af | Lang::Lb if (1100..=1999).contains(&n) => {
             let hi = n / 100;
             let lo = n % 100;
             let mut v = cardinal(hi, lang);
-            v.push(match lang { Lang::Da => "hundrede", Lang::Sv => "hundra", _ => "honderd" }.into());
+            v.push(match lang { Lang::Da => "hundrede", Lang::Sv => "hundra", Lang::Af => "honderd", Lang::Lb => "honnert", _ => "honderd" }.into());
             if lo > 0 {
-                if lang == Lang::Da {
-                    v.push("og".into());
+                // nitten hundrede og ni, negentien honderd en vyf (as the cardinals write honderd en vyf)
+                match lang {
+                    Lang::Da => v.push("og".into()),
+                    Lang::Af => v.push("en".into()),
+                    _ => {}
                 }
                 v.extend(cardinal(lo, lang));
             }
@@ -510,7 +520,7 @@ pub fn cardinal(n: u128, lang: Lang) -> Vec<String> {
         Lang::Sv => sv::cardinal(n),
         Lang::Id => id::cardinal(n),
         Lang::Ca => ca::cardinal(n),
-        Lang::Ar => ar::cardinal(n),
+        Lang::Ar | Lang::ArLev | Lang::ArLb | Lang::ArSy | Lang::ArJo | Lang::ArPs | Lang::ArPsRural | Lang::ArEg | Lang::ArSaid | Lang::ArGulf | Lang::ArNajd | Lang::ArHijz | Lang::ArBh | Lang::ArOm | Lang::ArBdw | Lang::ArIq | Lang::ArYe | Lang::ArSd | Lang::ArMa | Lang::ArDz | Lang::ArTn | Lang::ArLy => ar::cardinal_in(n, lang.ar_dialect().unwrap_or(ar::Dialect::Msa)),
         Lang::Am => am::cardinal(n),
         Lang::Bg => bg::cardinal(n),
         Lang::Da => da::cardinal(n),

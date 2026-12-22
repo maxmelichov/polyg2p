@@ -44,6 +44,7 @@ const FIXED: &[(&str, &str)] = &[
     ("agosto", "aɡˈosto"),
     ("allora", "allˈora"),
     ("altrove", "altrˈove"),
+    ("amatori", "amatˈorɪ"),
     ("ambiente", "ambjˈɛnte"),
     ("ancora", "aŋkˈora"),
     ("anni", "ˈannɪ"),
@@ -55,7 +56,9 @@ const FIXED: &[(&str, &str)] = &[
     ("aspetta", "aspˈɛtːa"),
     ("aspetti", "aspˈɛtːɪ"),
     ("aspetto", "aspˈɛtːo"),
+    ("averla", "avˈerla"),
     ("avessi", "avˈessɪ"),
+    ("avevate", "avevˈate"),
     ("azienda", "aʣjˈɛnda"),
     ("aziende", "aʣjˈɛnde"),
     ("be", "bˈe"),
@@ -136,6 +139,7 @@ const FIXED: &[(&str, &str)] = &[
     ("decenni", "deʧˈɛnnɪ"),
     ("decennio", "deʧˈɛnnio"),
     ("democrazia", "demokratsˈia"),
+    ("desidero", "dezˈidero"),
     ("detta", "dˈetːa"),
     ("dettagli", "detːˈaʎɪ"),
     ("dettaglio", "detːˈaʎo"),
@@ -189,6 +193,7 @@ const FIXED: &[(&str, &str)] = &[
     ("evidente", "evidˈɛnte"),
     ("evita", "ˈɛvita"),
     ("farei", "farˈɛi"),
+    ("fatiche", "fatˈike"),
     ("fatto", "fˈatːo"),
     ("fece", "fˈeʧe"),
     ("felice", "felˈiʧe"),
@@ -213,6 +218,8 @@ const FIXED: &[(&str, &str)] = &[
     ("giovane", "ʤˈovane"),
     ("giovani", "ʤˈovanɪ"),
     ("giovedì", "ʤovedˈi"),
+    ("gregge", "ɡrˈeʤːe"),
+    ("greggi", "ɡrˈeʤːɪ"),
     ("guerra", "ɡwˈɛrɾa"),
     ("imita", "ˈimita"),
     ("incidente", "inʧidˈɛnte"),
@@ -255,6 +262,7 @@ const FIXED: &[(&str, &str)] = &[
     ("mese", "mˈese"),
     ("mesi", "mˈesɪ"),
     ("messa", "mˈessa"),
+    ("messe", "mˈesse"),
     ("messo", "mˈesso"),
     ("metodi", "mˈɛtodɪ"),
     ("metodo", "mˈɛtodo"),
@@ -282,7 +290,7 @@ const FIXED: &[(&str, &str)] = &[
     ("nemmeno", "nemmˈeno"),
     ("nera", "nˈera"),
     ("nero", "nˈero"),
-    ("nessun", "nˈessʊn"),
+    ("nessun", "nessˈun"),
     ("nessuno", "nessˈuno"),
     ("niente", "njˈɛnte"),
     ("noi", "nˈoi"),
@@ -301,6 +309,10 @@ const FIXED: &[(&str, &str)] = &[
     ("obbligo", "ˈɔbːliɡo"),
     ("occhi", "ˈɔkːɪ"),
     ("occhio", "ˈɔkːio"),
+    ("occupa", "ˈɔkːʊpa"),
+    ("occupano", "ˈɔkːʊpano"),
+    ("occupi", "ˈɔkːʊpɪ"),
+    ("occupo", "ˈɔkːʊpo"),
     ("oddio", "odːˈio"),
     ("oggetti", "oʤːˈɛtːɪ"),
     ("oggetto", "oʤːˈɛtːo"),
@@ -313,6 +325,7 @@ const FIXED: &[(&str, &str)] = &[
     ("organi", "ˈɔrɡanɪ"),
     ("organo", "ˈɔrɡano"),
     ("oriente", "oriˈɛnte"),
+    ("ortiche", "ortˈike"),
     ("oscar", "ˈɔskar"),
     ("ossia", "ossˈia"),
     ("ottima", "ˈɔtːima"),
@@ -344,6 +357,8 @@ const FIXED: &[(&str, &str)] = &[
     ("poesia", "poezˈia"),
     ("poi", "pˈɔi"),
     ("polizia", "politsˈia"),
+    ("ponga", "pˈoŋɡa"),
+    ("pongo", "pˈoŋɡo"),
     ("porta", "pˈɔrta"),
     ("porte", "pˈɔrte"),
     ("posso", "pˈɔsso"),
@@ -394,6 +409,7 @@ const FIXED: &[(&str, &str)] = &[
     ("rete", "rˈete"),
     ("reti", "rˈetɪ"),
     ("ricerca", "riʧˈerka"),
+    ("ricerche", "riʧˈerke"),
     ("ricetta", "riʧˈɛtːa"),
     ("ricevere", "riʧˈevere"),
     ("ricorda", "rikˈɔrda"),
@@ -402,7 +418,9 @@ const FIXED: &[(&str, &str)] = &[
     ("riesce", "riˈɛʃe"),
     ("riesco", "riˈɛsko"),
     ("riescono", "riˈɛskono"),
+    ("rimane", "rimˈane"),
     ("rimangono", "rimˈaŋɡono"),
+    ("rimani", "rimˈanɪ"),
     ("rio", "rˈio"),
     ("rispetto", "rispˈɛtːo"),
     ("romani", "romˈanɪ"),
@@ -411,6 +429,8 @@ const FIXED: &[(&str, &str)] = &[
     ("rossi", "rˈossɪ"),
     ("rosso", "rˈosso"),
     ("rotto", "rˈotːo"),
+    ("rubrica", "rʊbrˈika"),
+    ("rubriche", "rʊbrˈike"),
     ("sabato", "sˈabato"),
     ("saremo", "sarˈemo"),
     ("scelta", "ʃˈelta"),
@@ -506,6 +526,7 @@ const FIXED: &[(&str, &str)] = &[
     ("veri", "vˈerɪ"),
     ("vero", "vˈero"),
     ("verso", "vˈɛrso"),
+    ("vesciche", "veʃˈike"),
     ("vescovo", "vˈeskovo"),
     ("vetro", "vˈetro"),
     ("via", "vˈia"),
@@ -1046,6 +1067,20 @@ impl Italian {
         if sp > 0 && IMPERFECT.iter().any(|e| tail == *e) {
             return false;
         }
+        // the adjective suffix -évole is closed (piacevole, favorevole, ragionevole); the plurals of benèvolo and
+        // malèvolo (benevole, benevoli, malevole, malevoli) are not that suffix and keep the open ɛ
+        if sp >= 2 && matches!(tail.as_str(), "evole" | "evoli") && !matches!(lw.as_str(), "benevole" | "benevoli" | "malevole" | "malevoli") {
+            return false;
+        }
+        // the derivational -éggio/-éggia (-eggiare verbs and their nouns: parcheggio, festeggia, noleggio) is closed;
+        // a bare stem before it keeps the open root vowel (sèggio, pèggio, règgia)
+        if c[..sp].iter().any(|&x| is_v(x)) && matches!(tail.as_str(), "eggio" | "eggia" | "eggiano" | "eggino") {
+            return false;
+        }
+        // stressed -iòlo/-iòla (fagiolo, figliola, boscaiolo, carriola, viola) is open, like -uòlo
+        if sp >= 2 && c[sp - 1] == 'i' && matches!(tail.as_str(), "olo" | "ola" | "oli" | "ole") {
+            return true;
+        }
         let full = format!("{tail}#");
         if let Some(&p) = self.open.get(&full) {
             return p >= 0.5;
@@ -1292,6 +1327,16 @@ pub fn join(_w: &mut [Out]) {}
 mod tests {
     use super::Italian;
     #[test]
+    fn evole_suffix_closed_benevolo_open() {
+        let it = Italian::load(None);
+        for w in ["piacevole", "favorevoli", "ragionevole"] {
+            assert!(it.word(w).contains("ˈevol"), "{w}: {}", it.word(w));
+        }
+        for w in ["benevole", "benevoli", "malevole", "malevoli"] {
+            assert!(it.word(w).contains("ˈɛvol"), "{w}: {}", it.word(w));
+        }
+    }
+    #[test]
     fn stressed_ia_suffixes() {
         let it = Italian::load(None);
         for (w, p) in [
@@ -1310,6 +1355,12 @@ mod tests {
             assert_eq!(it.word(w), p, "{w}");
         }
     }
+    /// FIXED is read by binary search: an entry out of order is silently never found
+    #[test]
+    fn fixed_table_is_sorted() {
+        assert!(super::FIXED.windows(2).all(|w| w[0].0 < w[1].0));
+    }
+
     #[test]
     fn basics() {
         let it = Italian::load(None);
@@ -1327,6 +1378,7 @@ mod tests {
             ("perché", "perkˈe"),
             ("sbaglio", "zbˈaʎo"),
             ("bello", "bˈɛllo"),
+            ("nessun", "nessˈun"), ("rimane", "rimˈane"), ("rimani", "rimˈanɪ"), ("averla", "avˈerla"), ("messe", "mˈesse"), ("fatiche", "fatˈike"), ("ricerche", "riʧˈerke"), ("occupa", "ˈɔkːʊpa"),
         ] {
             assert_eq!(it.word(w), p, "{w}");
         }

@@ -1,4 +1,6 @@
 //! CLI: `g2p <lang> [--data DIR] [--words] [--text]` reads lines on stdin, writes phonemes.
+//! An Arabic code with `-Latn` (`ar-eg-Latn`, `ar-Latn-LB`) reads Arabizi; an Arabic dialect code with a
+//! register (`ar-hijz-x-casual`, `ar-eg-x-formal`) reads the dialect's consonants in that register.
 //! With --text each line comes back as text, after the part of the written-text pass that runs
 //! before words are split (units, abbreviations and dates of the languages that have rules for
 //! them; numbers still in digits).
@@ -67,15 +69,29 @@ fn main() {
         eprintln!("g2p: {why}");
         std::process::exit(2)
     }
-    let lang = args.get(1).and_then(|l| polyg2p::Lang::parse(l)).unwrap_or_else(|| {
-        eprintln!("usage: g2p <en|es|it|de|ru|...> [--data DIR] [--words] [--text]");
+    // an Arabic code may carry a script subtag: `ar-eg-Latn` is Arabizi (`polyg2p::Lang::parse_script`)
+    // and a register subtag: `ar-hijz-x-casual` (`polyg2p::Lang::split_register`)
+    // and may name a local variety: `ar-iq-mosul`, `ar-kw` (`polyg2p::ar::Accent`), read as its parent with its own consonants
+    let local = args.get(1).and_then(|l| polyg2p::ar::Accent::parse(polyg2p::Lang::split_register(l).0));
+    let register = local.is_some() || args.get(1).is_some_and(|l| polyg2p::Lang::split_register(l).1.is_some());
+    let (lang, latn) = args.get(1).and_then(|l| polyg2p::Lang::parse_script(local.map_or(polyg2p::Lang::split_register(l).0, |a| a.parent.code()))).filter(|(l, _)| !register || l.ar_dialect().is_some_and(|d| d != polyg2p::ar::Dialect::Msa)).unwrap_or_else(|| {
+        eprintln!("usage: g2p <en|es|it|de|ru|ar-eg-Latn|...> [--data DIR] [--words] [--text]");
         std::process::exit(2)
     });
     if !lang.implemented() {
         eprintln!("g2p: language '{}' is not implemented", args[1]);
         std::process::exit(2)
     }
-    let data = args.iter().position(|a| a == "--data").and_then(|i| args.get(i + 1)).map(std::path::PathBuf::from);
+    // --data, else POLYG2P_DATA (the variable the Python package reads)
+    let data = args
+        .iter()
+        .position(|a| a == "--data")
+        .and_then(|i| args.get(i + 1))
+        .map(std::path::PathBuf::from)
+        .or_else(|| std::env::var_os("POLYG2P_DATA").filter(|v| !v.is_empty()).map(std::path::PathBuf::from));
+    if lang == polyg2p::Lang::Ru && !args.iter().any(|a| a == "--text") && !data.as_ref().is_some_and(|d| d.join("ru_accents.lex").is_file()) {
+        eprintln!("g2p: no ru_accents.lex in the data folder (--data DIR or POLYG2P_DATA): Russian stress is guessed by suffix rules and is often wrong");
+    }
     let g = polyg2p::G2p::new(data.as_deref());
     if lang == polyg2p::Lang::Ja && !args.iter().any(|a| a == "--text") {
         japanese_or_exit(&g);
@@ -108,6 +124,10 @@ fn main() {
         if text_only {
             for l in &chunk {
                 writeln!(out, "{}", polyg2p::text_pass(l, lang)).unwrap();
+            }
+        } else if latn || register {
+            for l in &chunk {
+                writeln!(out, "{}", g.phonemize_code(l, &args[1]).unwrap_or_default()).unwrap();
             }
         } else {
             for ph in g.phonemize_batch(&chunk, lang) {

@@ -214,6 +214,9 @@ fn phrases_numbers_and_counters() {
         ("本を読んだ。", "hoɴ↓o jon↓da."),
         ("シューズを買った。", "ɕɯː↓zɯo katta."),
         ("学校に行った。", "ɡakkoːni itta."),
+        // 言う is spoken ユー (its dictionary pronunciation is the spelling イウ); 言った keeps i
+        ("彼は何も言う気がなかった。", "ka↓ɾewa na↓nimo jɯː kiɡa na↓katta."),
+        ("それは猫という動物だ。", "soɾewa ne↓koto jɯː doːbɯtsɯda."),
     ];
     for (text, want) in cases {
         assert_eq!(g.phonemize(text, Lang::Ja), want, "{text}");

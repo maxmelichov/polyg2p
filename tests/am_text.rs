@@ -44,7 +44,7 @@ fn abbreviations() {
 
 #[test]
 fn tigrinya_unchanged() {
-    // Tigrinya shares the punctuation pass but must not read Amharic numerals or abbreviations.
+    // Tigrinya shares the punctuation pass but not the Amharic abbreviations; its numerals are read as Tigrinya numbers
     let g = G2p::new(None);
-    assert_eq!(g.phonemize("ዶ/ር ፭", Lang::Ti), g.phonemize("ዶ ር", Lang::Ti));
+    assert_eq!(g.phonemize("ዶ/ር ፭", Lang::Ti), g.phonemize("ዶ ር ሓሙሽተ", Lang::Ti));
 }

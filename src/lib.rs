@@ -172,6 +172,29 @@ pub enum Lang {
     Ko,
     /// Latin American Spanish (espeak's es-419): seseo, yeísmo
     EsLa,
+    /// Levantine Arabic: generic, Lebanese, Syrian, Jordanian, Palestinian urban and rural
+    ArLev,
+    ArLb,
+    ArSy,
+    ArJo,
+    ArPs,
+    ArPsRural,
+    /// Other Arabic varieties (Egyptian, Gulf, Iraqi, Yemeni, Sudanese, Maghrebi; see `ar::Dialect`)
+    ArEg,
+    ArSaid,
+    ArGulf,
+    ArNajd,
+    ArHijz,
+    ArBh,
+    ArOm,
+    ArBdw,
+    ArIq,
+    ArYe,
+    ArSd,
+    ArMa,
+    ArDz,
+    ArTn,
+    ArLy,
     /// English accents: the American engine plus `en_accent` (Southern British,
     /// Australian, New Zealand, Indian, Scottish, Irish, Canadian)
     EnGb,
@@ -222,7 +245,28 @@ impl Lang {
             "sv" | "swe" => Some(Lang::Sv),
             "id" | "ind" => Some(Lang::Id),
             "ca" | "cat" => Some(Lang::Ca),
-            "ar" | "ara" => Some(Lang::Ar),
+            "ar" | "ara" | "arb" => Some(Lang::Ar),
+            "apc" | "ar-lev" => Some(Lang::ArLev),
+            "ar-lb" | "apc-lb" => Some(Lang::ArLb),
+            "ar-sy" | "apc-sy" => Some(Lang::ArSy),
+            "ar-jo" | "ajp" | "ajp-jo" => Some(Lang::ArJo),
+            "ar-ps" | "ajp-ps" => Some(Lang::ArPs),
+            "ar-ps-rural" | "ajp-ps-rural" => Some(Lang::ArPsRural),
+            "ar-eg" | "arz" | "ar-egy" => Some(Lang::ArEg),
+            "ar-said" | "aec" => Some(Lang::ArSaid),
+            "ar-gulf" | "afb" => Some(Lang::ArGulf),
+            "ar-najd" | "ars" => Some(Lang::ArNajd),
+            "ar-hijz" | "acw" => Some(Lang::ArHijz),
+            "ar-bh" | "abv" => Some(Lang::ArBh),
+            "ar-om" | "acx" => Some(Lang::ArOm),
+            "ar-bdw" | "avl" => Some(Lang::ArBdw),
+            "ar-iq" | "acm" => Some(Lang::ArIq),
+            "ar-ye" | "ayy" | "ayn" | "acq" => Some(Lang::ArYe),
+            "ar-sd" | "apd" => Some(Lang::ArSd),
+            "ar-ma" | "ary" => Some(Lang::ArMa),
+            "ar-dz" | "arq" => Some(Lang::ArDz),
+            "ar-tn" | "aeb" => Some(Lang::ArTn),
+            "ar-ly" | "ayl" => Some(Lang::ArLy),
             "am" | "amh" | "am-et" | "am_et" => Some(Lang::Am),
             "bg" | "bul" => Some(Lang::Bg),
             "da" | "dan" => Some(Lang::Da),
@@ -274,7 +318,35 @@ impl Lang {
 }
 
 impl Lang {
-    /// Every language code the crate knows, in a stable order.
+    /// The Arabic variety a code selects (`None` for other languages).
+    pub fn ar_dialect(self) -> Option<ar::Dialect> {
+        Some(match self {
+            Lang::Ar => ar::Dialect::Msa,
+            Lang::ArLev => ar::Dialect::Lev,
+            Lang::ArLb => ar::Dialect::Lebanese,
+            Lang::ArSy => ar::Dialect::Syrian,
+            Lang::ArJo => ar::Dialect::Jordanian,
+            Lang::ArPs => ar::Dialect::PalUrban,
+            Lang::ArPsRural => ar::Dialect::PalRural,
+            Lang::ArEg => ar::Dialect::Egyptian,
+            Lang::ArSaid => ar::Dialect::Saidi,
+            Lang::ArGulf => ar::Dialect::Gulf,
+            Lang::ArNajd => ar::Dialect::Najdi,
+            Lang::ArHijz => ar::Dialect::Hijazi,
+            Lang::ArBh => ar::Dialect::Bahraini,
+            Lang::ArOm => ar::Dialect::Omani,
+            Lang::ArBdw => ar::Dialect::Bedouin,
+            Lang::ArIq => ar::Dialect::Iraqi,
+            Lang::ArYe => ar::Dialect::Yemeni,
+            Lang::ArSd => ar::Dialect::Sudanese,
+            Lang::ArMa => ar::Dialect::Moroccan,
+            Lang::ArDz => ar::Dialect::Algerian,
+            Lang::ArTn => ar::Dialect::Tunisian,
+            Lang::ArLy => ar::Dialect::Libyan,
+            _ => return None,
+        })
+    }
+
     /// The engine a dialect code runs on (es-419 uses the Spanish rules).
     pub fn base(self) -> Lang {
         match self {
@@ -299,7 +371,8 @@ impl Lang {
         })
     }
 
-    pub const ALL: &[Lang] = &[Lang::En, Lang::EnGb, Lang::EnAu, Lang::EnNz, Lang::EnIn, Lang::EnSc, Lang::EnIe, Lang::EnCa, Lang::Es, Lang::EsLa, Lang::It, Lang::De, Lang::Ru, Lang::Fr, Lang::Pt, Lang::Pl, Lang::Uk, Lang::Tr, Lang::Nl, Lang::Cs, Lang::El, Lang::Ro, Lang::Hu, Lang::Fi, Lang::Sv, Lang::Id, Lang::Ca, Lang::Ar, Lang::Am, Lang::Bg, Lang::Da, Lang::Et, Lang::Hr, Lang::Lt, Lang::Lv, Lang::Sk, Lang::Sl, Lang::Ti, Lang::Sw, Lang::Ha, Lang::Zu, Lang::Xh, Lang::Af, Lang::Rw, Lang::Sn, Lang::Om, Lang::Hi, Lang::Mr, Lang::Ne, Lang::Bn, Lang::Pa, Lang::Gu, Lang::Ta, Lang::Te, Lang::Kn, Lang::Ml, Lang::Si, Lang::Ko, Lang::Lb, Lang::Be, Lang::Mn, Lang::La, Lang::Eo, Lang::Ms, Lang::Tl, Lang::Sq, Lang::Az, Lang::Uz, Lang::Kk, Lang::Hy, Lang::Ka, Lang::Vi, Lang::Ja];
+    /// Every language code the crate knows, in a stable order.
+    pub const ALL: &[Lang] = &[Lang::En, Lang::EnGb, Lang::EnAu, Lang::EnNz, Lang::EnIn, Lang::EnSc, Lang::EnIe, Lang::EnCa, Lang::Es, Lang::EsLa, Lang::It, Lang::De, Lang::Ru, Lang::Fr, Lang::Pt, Lang::Pl, Lang::Uk, Lang::Tr, Lang::Nl, Lang::Cs, Lang::El, Lang::Ro, Lang::Hu, Lang::Fi, Lang::Sv, Lang::Id, Lang::Ca, Lang::Ar, Lang::ArLev, Lang::ArLb, Lang::ArSy, Lang::ArJo, Lang::ArPs, Lang::ArPsRural, Lang::ArEg, Lang::ArSaid, Lang::ArGulf, Lang::ArNajd, Lang::ArHijz, Lang::ArBh, Lang::ArOm, Lang::ArBdw, Lang::ArIq, Lang::ArYe, Lang::ArSd, Lang::ArMa, Lang::ArDz, Lang::ArTn, Lang::ArLy, Lang::Am, Lang::Bg, Lang::Da, Lang::Et, Lang::Hr, Lang::Lt, Lang::Lv, Lang::Sk, Lang::Sl, Lang::Ti, Lang::Sw, Lang::Ha, Lang::Zu, Lang::Xh, Lang::Af, Lang::Rw, Lang::Sn, Lang::Om, Lang::Hi, Lang::Mr, Lang::Ne, Lang::Bn, Lang::Pa, Lang::Gu, Lang::Ta, Lang::Te, Lang::Kn, Lang::Ml, Lang::Si, Lang::Ko, Lang::Lb, Lang::Be, Lang::Mn, Lang::La, Lang::Eo, Lang::Ms, Lang::Tl, Lang::Sq, Lang::Az, Lang::Uz, Lang::Kk, Lang::Hy, Lang::Ka, Lang::Vi, Lang::Ja];
 
     pub fn code(self) -> &'static str {
         match self {
@@ -331,6 +404,27 @@ impl Lang {
             Lang::Id => "id",
             Lang::Ca => "ca",
             Lang::Ar => "ar",
+            Lang::ArLev => "ar-lev",
+            Lang::ArLb => "ar-lb",
+            Lang::ArSy => "ar-sy",
+            Lang::ArJo => "ar-jo",
+            Lang::ArPs => "ar-ps",
+            Lang::ArPsRural => "ar-ps-rural",
+            Lang::ArEg => ar::Dialect::Egyptian.code(),
+            Lang::ArSaid => ar::Dialect::Saidi.code(),
+            Lang::ArGulf => ar::Dialect::Gulf.code(),
+            Lang::ArNajd => ar::Dialect::Najdi.code(),
+            Lang::ArHijz => ar::Dialect::Hijazi.code(),
+            Lang::ArBh => ar::Dialect::Bahraini.code(),
+            Lang::ArOm => ar::Dialect::Omani.code(),
+            Lang::ArBdw => ar::Dialect::Bedouin.code(),
+            Lang::ArIq => ar::Dialect::Iraqi.code(),
+            Lang::ArYe => ar::Dialect::Yemeni.code(),
+            Lang::ArSd => ar::Dialect::Sudanese.code(),
+            Lang::ArMa => ar::Dialect::Moroccan.code(),
+            Lang::ArDz => ar::Dialect::Algerian.code(),
+            Lang::ArTn => ar::Dialect::Tunisian.code(),
+            Lang::ArLy => ar::Dialect::Libyan.code(),
             Lang::Am => "am",
             Lang::Bg => "bg",
             Lang::Da => "da",
@@ -386,7 +480,32 @@ impl Lang {
 
     /// Languages whose own script is not Latin and that new text mixes with Latin words (see `push_word`).
     pub fn is_non_latin(self) -> bool {
-        self.is_indic() || matches!(self, Lang::Ko | Lang::Ka | Lang::Hy | Lang::Be | Lang::Kk | Lang::Mn | Lang::Am | Lang::Ti)
+        self.is_indic() || matches!(self, Lang::Ko | Lang::Ka | Lang::Hy | Lang::Be | Lang::Kk | Lang::Mn | Lang::Am | Lang::Ti | Lang::Uk | Lang::El) || self.ar_dialect().is_some()
+    }
+
+    /// A code with an optional private-use register subtag, Arabic dialects only: `ar-eg-x-casual`,
+    /// `ar-hijz-x-formal`, `ar-sy-x-observed` (the default; `ar::Register`). Returns the code without the subtag
+    /// and the register; a code without one comes back whole (`en-gb-x-rp` is such a code).
+    pub fn split_register(code: &str) -> (&str, Option<ar::Register>) {
+        let low = code.to_ascii_lowercase();
+        match low.rfind("-x-").and_then(|k| ar::Register::parse(&low[k + 3..]).map(|r| (k, r))) {
+            Some((k, r)) => (&code[..k], Some(r)),
+            None => (code, None),
+        }
+    }
+
+    /// A code with an optional BCP-47 script subtag: the language and whether its text is written in Latin
+    /// letters. Only the Arabic codes take one: `ar-eg-Latn` (or `ar-Latn-EG`) is Egyptian Arabic in Arabizi
+    /// (read by `ar::arabizi`), `-Arab` is the default script. Codes without a subtag parse as `Lang::parse`.
+    pub fn parse_script(s: &str) -> Option<(Lang, bool)> {
+        let low = s.to_ascii_lowercase().replace('_', "-");
+        let parts: Vec<&str> = low.split('-').collect();
+        let Some(k) = parts.iter().skip(1).position(|p| matches!(*p, "latn" | "arab")).map(|k| k + 1) else {
+            return Lang::parse(s).map(|l| (l, false));
+        };
+        let rest: Vec<&str> = parts.iter().enumerate().filter(|&(j, _)| j != k).map(|(_, p)| *p).collect();
+        let l = Lang::parse(&rest.join("-"))?;
+        l.ar_dialect().is_some().then_some((l, parts[k] == "latn"))
     }
 
     /// Does this build have a working engine for the language (stubs return false)?
@@ -408,7 +527,7 @@ impl Lang {
             Lang::Sv => sv::IMPLEMENTED,
             Lang::Id => id::IMPLEMENTED,
             Lang::Ca => ca::IMPLEMENTED,
-            Lang::Ar => ar::IMPLEMENTED,
+            Lang::Ar | Lang::ArLev | Lang::ArLb | Lang::ArSy | Lang::ArJo | Lang::ArPs | Lang::ArPsRural | Lang::ArEg | Lang::ArSaid | Lang::ArGulf | Lang::ArNajd | Lang::ArHijz | Lang::ArBh | Lang::ArOm | Lang::ArBdw | Lang::ArIq | Lang::ArYe | Lang::ArSd | Lang::ArMa | Lang::ArDz | Lang::ArTn | Lang::ArLy => ar::IMPLEMENTED,
             Lang::Am => am::IMPLEMENTED,
             Lang::Bg => bg::IMPLEMENTED,
             Lang::Da => da::IMPLEMENTED,
@@ -486,6 +605,12 @@ pub struct G2p {
     poly: [OnceLock<Option<polyphone::Polyphone>>; 3],
     am: OnceLock<am::Gem>,
     ja: OnceLock<Result<ja::Japanese, String>>,
+    dropped: std::sync::Mutex<std::collections::HashMap<Lang, std::sync::Arc<Vec<char>>>>,
+    /// optional Arabic diacritization taggers: MSA (`ar-msa.g2p`), Levantine (`ar-lev.g2p`) and the
+    /// variety-conditioned one (`ar-dialect.g2p`, FiLM over the variety tree)
+    ar: [OnceLock<Option<tagger::Tagger>>; 3],
+    /// optional per-word dialect reflexes (`ar-lex.tsv`), installed into `ar` on first use
+    ar_lex: OnceLock<()>,
 }
 
 /// `‘` between two letters becomes `'` (it would otherwise split the word).
@@ -525,7 +650,7 @@ impl G2p {
     /// Without it, each language falls back to its built-in resources and rules.
     pub fn new(data_dir: Option<&Path>) -> Self {
         let _ = DATA_DIR.set(data_dir.map(|p| p.to_path_buf()));
-        G2p { data_dir: data_dir.map(|p| p.to_path_buf()), en: OnceLock::new(), de: OnceLock::new(), it: OnceLock::new(), ru: OnceLock::new(), poly: [OnceLock::new(), OnceLock::new(), OnceLock::new()], am: OnceLock::new(), ja: OnceLock::new() }
+        G2p { data_dir: data_dir.map(|p| p.to_path_buf()), en: OnceLock::new(), de: OnceLock::new(), it: OnceLock::new(), ru: OnceLock::new(), poly: [OnceLock::new(), OnceLock::new(), OnceLock::new()], am: OnceLock::new(), ja: OnceLock::new(), ar: [OnceLock::new(), OnceLock::new(), OnceLock::new()], ar_lex: OnceLock::new(), dropped: Default::default() }
     }
 
     fn file(&self, name: &str) -> Option<PathBuf> {
@@ -553,6 +678,29 @@ impl G2p {
     }
     pub fn italian(&self) -> &it::Italian {
         self.it.get_or_init(|| it::Italian::load(self.file("it.lex").as_deref()))
+    }
+
+    /// The Arabic diacritization tagger for a variety: `ar-dialect.g2p` (one model for every variety,
+    /// conditioned on it) when present; otherwise `ar-msa.g2p` for MSA and `ar-lev.g2p` for the dialects,
+    /// each falling back to the other when its file is missing.
+    pub fn arabic_tagger(&self, d: ar::Dialect) -> Option<&tagger::Tagger> {
+        self.arabic_lexicon();
+        let load = |k: usize| {
+            self.ar[k]
+                .get_or_init(|| self.file(["ar-msa.g2p", "ar-lev.g2p", "ar-dialect.g2p"][k]).and_then(|p| tagger::Tagger::open(&p).ok()))
+                .as_ref()
+        };
+        let k = usize::from(d != ar::Dialect::Msa);
+        load(2).or_else(|| load(k)).or_else(|| load(1 - k))
+    }
+
+    /// Install the per-word Arabic dialect lexicon of the data pack (`ar-lex.tsv`), once.
+    pub fn arabic_lexicon(&self) {
+        self.ar_lex.get_or_init(|| {
+            if let Some(t) = self.file("ar-lex.tsv").and_then(|p| std::fs::read_to_string(p).ok()) {
+                ar::set_lexicon(&t);
+            }
+        });
     }
 
     pub fn russian(&self) -> &ru::Russian {
@@ -613,6 +761,12 @@ impl G2p {
 
     /// Phonemize running text. Bracketed tags (`[laughs]`, `[sighs]`) pass through unchanged.
     pub fn phonemize(&self, text: &str, lang: Lang) -> String {
+        // canonically equivalent spellings read the same: decomposed input (a + U+0308, й as и + U+0306,
+        // kana with a separate voicing mark) is composed first, since the letter rules match composed letters
+        if !unicode_normalization::is_nfc(text) {
+            use unicode_normalization::UnicodeNormalization;
+            return self.phonemize(&text.nfc().collect::<String>(), lang);
+        }
         if text.contains('[') {
             if let Some(out) = self.phonemize_with_tags(text, lang) {
                 return out;
@@ -621,7 +775,71 @@ impl G2p {
         if lang == Lang::Ja {
             // whole sentences: morphological analysis, then accent phrases (ja.rs). Empty without the dictionary:
             // callers that must not get that silently check `japanese_status()` first (the CLI exits 2, Python raises)
-            return self.japanese().map(|j| j.phonemize(text)).unwrap_or_default();
+            let Some(j) = self.japanese() else { return String::new() };
+            // a run of Latin-script words that the dictionary does not know would be spelled letter by letter
+            // (Maps: emɯeːpiːesɯ): the English engine reads such a run. Words the dictionary reads (iPhone, Google
+            // in their Japanese form) and capital-letter acronyms (CD, NHK), which are spelled in Japanese too, stay
+            // compared without accent marks, spaces and length, and with ei as e (A alone is ei, in a word eː)
+            let flat = |s: String| s.chars().filter(|c| !matches!(c, ' ' | '↓')).collect::<String>().replace("ei", "e").replace('ː', "");
+            // a word is spelled when the reading of its whole run holds its letter names (Google Maps: emɯeːpiːesɯ);
+            // New York, read whole by the dictionary, is not
+            let spelled = |w: &str, run: &str| {
+                // short words, acronyms (as many capitals as small letters: NHK, iOS, mRNA) and vowelless abbreviations
+                // (km, GmbH) are spelled in Japanese too
+                let upper = w.chars().filter(|c| c.is_uppercase()).count();
+                if w.chars().count() < 3 || upper >= w.chars().count() - upper || !w.chars().any(|c| "aeiouyAEIOUY".contains(c)) {
+                    return false;
+                }
+                if !w.is_ascii() {
+                    return true;
+                }
+                let names: String = w.chars().map(|c| flat(j.phonemize(&c.to_ascii_uppercase().to_string()))).collect();
+                run.contains(&names)
+            };
+            // sentence marks after a run the English engine reads stay with it (hello。 hello、world), also past a
+            // closing bracket or quote (「hello」。); an ellipsis is a comma, and a run of marks gives one (hello...)
+            let mark = |c: char| match c {
+                '。' | '.' => Some('.'),
+                '、' | ',' | '…' => Some(','),
+                '！' | '!' => Some('!'),
+                '？' | '?' => Some('?'),
+                _ => None,
+            };
+            let closing = |c: char| matches!(c, '」' | '』' | '）' | ')' | '”' | '’');
+            let mut parts: Vec<String> = Vec::new();
+            let mut pending = String::new();
+            let runs = latin_runs(text);
+            let mut strip = 0usize;
+            for (k, &(latin, seg)) in runs.iter().enumerate() {
+                let seg = &seg[std::mem::take(&mut strip)..];
+                // letters written against digits (2nd, 4th, 5G) are read with them
+                let digit_next = |r: Option<&(bool, &str)>, last: bool| {
+                    r.and_then(|(_, t)| if last { t.chars().last() } else { t.chars().next() }).is_some_and(|c| c.is_ascii_digit())
+                };
+                let by_digit = digit_next(k.checked_sub(1).and_then(|i| runs.get(i)), true) || digit_next(runs.get(k + 1), false);
+                let run = if latin { flat(j.phonemize(seg)) } else { String::new() };
+                if latin && !by_digit && seg.split(|c: char| !c.is_alphabetic()).any(|w| spelled(w, &run)) {
+                    let p = j.phonemize(&pending);
+                    let mut en = self.phonemize(seg, Lang::En).trim().to_string();
+                    if let Some((_, next)) = runs.get(k + 1) {
+                        let close: usize = next.chars().take_while(|&c| closing(c)).map(char::len_utf8).sum();
+                        let lead: String = next[close..].chars().take_while(|&c| mark(c).is_some()).collect();
+                        if let Some(m) = lead.chars().find_map(mark) {
+                            en.push(m);
+                            strip = close + lead.len();
+                        }
+                    }
+                    parts.extend([p.trim().to_string(), en]);
+                    pending.clear();
+                } else {
+                    pending.push_str(seg);
+                }
+            }
+            if !pending.is_empty() {
+                parts.push(j.phonemize(&pending).trim().to_string());
+            }
+            parts.retain(|p| !p.is_empty());
+            return parts.join(" ");
         }
         let out = self.phonemize_plain(text, lang.base(), lang.accent());
         match lang {
@@ -674,7 +892,40 @@ impl G2p {
         Some(parts.join(" "))
     }
 
+    /// `phonemize` for a language code that may carry a script subtag (`Lang::parse_script`): Arabic tagged
+    /// `-Latn` is Arabizi, transliterated by `ar::arabizi` and read by the rules (without the tagger, the
+    /// transliteration writes every vowel). `None` for an unknown code.
+    pub fn phonemize_code(&self, text: &str, code: &str) -> Option<String> {
+        let (code, register) = Lang::split_register(code);
+        // a local Arabic variety (`ar-iq-mosul`, `ar-kw`): its parent's engine with its own consonants
+        let local = ar::Accent::parse(code);
+        let (lang, latn) = Lang::parse_script(local.map_or(code, |a| a.parent.code()))?;
+        let run = || match lang.ar_dialect() {
+            Some(d) if latn => ar::without_tagger(|| self.phonemize(&ar::arabizi(text, d), lang)),
+            _ => self.phonemize(text, lang),
+        };
+        let run = || match local {
+            Some(a) => ar::with_accent(a, run),
+            None => run(),
+        };
+        Some(match register {
+            Some(r) if lang.ar_dialect().is_some() => ar::with_register(r, run),
+            Some(_) => return None,
+            None => run(),
+        })
+    }
+
     fn phonemize_plain(&self, text: &str, lang: Lang, accent: Option<en_accent::Accent>) -> String {
+        // Arabic: letter variants, presentation forms and both digit sets first (ar::normalize), so the minus
+        // sign and the symbols below see ASCII digits
+        let arn;
+        let text = if lang.ar_dialect().is_some() {
+            self.arabic_lexicon();
+            arn = ar::normalize(text);
+            arn.as_str()
+        } else {
+            text
+        };
         // written abbreviations, units, numeric dates, ordinals and clock times of some languages are read out (norm.rs)
         let pre = norm::prenormalize(text, lang);
         let text = pre.as_deref().unwrap_or(text);
@@ -716,6 +967,10 @@ impl G2p {
         if matches!(lang.base(), Lang::Ru) {
             return Vec::new();
         }
+        if !unicode_normalization::is_nfc(text) {
+            use unicode_normalization::UnicodeNormalization;
+            return self.phonemize_words(&text.nfc().collect::<String>(), lang);
+        }
         self.plain_outs(text, lang.base(), lang.accent())
             .into_iter()
             .filter(|o| !o.src.is_empty())
@@ -734,6 +989,34 @@ impl G2p {
 
     /// The sentence pass of `lang` over the words of `text` (`token_outs`).
     fn plain_outs(&self, text: &str, lang: Lang, accent: Option<en_accent::Accent>) -> Vec<Out> {
+        // Arabic: letter variants, presentation forms, Arabic-Indic digits (٢٥, ۱۲) and separators (ar::normalize)
+        let digits;
+        let text = if lang.ar_dialect().is_some() {
+            // the per-word lexicon is read by the rules, so it is installed here too: an Arabizi (`-Latn`) or
+            // tagger-off session never asks for the tagger, which installs it otherwise
+            self.arabic_lexicon();
+            digits = ar::normalize(text);
+            digits.as_str()
+        } else {
+            text
+        };
+        // Arabic: the tagger restores the vowel marks the text leaves out, then the rules read them
+        let marked;
+        let text = match lang.ar_dialect().filter(|_| !ar::tagger_off()).and_then(|d| self.arabic_tagger(d).map(|tg| (tg, d))) {
+            Some((tg, d)) => {
+                marked = ar::diacritize(tg, text, d);
+                marked.as_str()
+            }
+            None => text,
+        };
+        // Arabic punctuation (، ؛ ؟) after the tagger, which reads it as written
+        let punct;
+        let text = if lang.ar_dialect().is_some() {
+            punct = ar::punct(text);
+            &*punct
+        } else {
+            text
+        };
         let mut outs = self.token_outs(text, lang);
         hetero::apply(self, lang, &mut outs);
         match lang {
@@ -763,7 +1046,7 @@ impl G2p {
             Lang::Sv => sv::join(&mut outs),
             Lang::Id => id::join(&mut outs),
             Lang::Ca => ca::join(&mut outs),
-            Lang::Ar => ar::join(&mut outs),
+            Lang::Ar | Lang::ArLev | Lang::ArLb | Lang::ArSy | Lang::ArJo | Lang::ArPs | Lang::ArPsRural | Lang::ArEg | Lang::ArSaid | Lang::ArGulf | Lang::ArNajd | Lang::ArHijz | Lang::ArBh | Lang::ArOm | Lang::ArBdw | Lang::ArIq | Lang::ArYe | Lang::ArSd | Lang::ArMa | Lang::ArDz | Lang::ArTn | Lang::ArLy => ar::join(&mut outs, lang.ar_dialect().unwrap_or(ar::Dialect::Msa)),
             Lang::Am => {
                 am::join(&mut outs);
                 self.amharic().apply(&mut outs);
@@ -917,6 +1200,20 @@ impl G2p {
                     // ALL-CAPS tokens (nl `BV.`) are never the lower-case one-part abbreviation
                     if w.chars().count() >= 2 && w.chars().all(|c| c.is_uppercase()) && !(lang.base() == Lang::Fr && lw == "mm") {
                         found = None;
+                    }
+                    // fr vol, art, ex are words too (son dernier vol. / l'histoire de l'art. / mon ex.): abbreviations before
+                    // a number, ex. also before a lower-case word
+                    if lang.base() == Lang::Fr && matches!(lw.as_str(), "vol" | "art" | "ex") {
+                        let word = match toks[ti + 2..].iter().find(|t| !matches!(t, Tok::Sep)) {
+                            Some(Tok::Num(_)) => false,
+                            Some(Tok::Word(x)) if lw == "ex" => x.chars().next().is_some_and(char::is_uppercase),
+                            Some(Tok::Word(x)) => !x.chars().all(|c| matches!(c, 'I' | 'V' | 'X' | 'L' | 'R')),
+                            Some(_) => lw != "ex",
+                            None => true,
+                        };
+                        if word {
+                            found = None;
+                        }
                     }
                     let single_found = found.clone();
                     // initials: every part one letter and the first a capital (`D. H. Lawrence`)
@@ -1112,6 +1409,16 @@ impl G2p {
                         };
                         am::glue(before.as_deref(), &mut words, after);
                     }
+                    if lang == Lang::Ti && !words.is_empty() {
+                        // a proclitic written against the digits keeps its vowel: ብ13 → bɨ (ti.rs)
+                        if let Some(Tok::Word(w)) = ti.checked_sub(1).map(|k| &toks[k]) {
+                            if let (Some(p), Some(o)) = (ti::proclitic(w), outs.last_mut()) {
+                                if o.src == *w {
+                                    o.ph = p.to_string();
+                                }
+                            }
+                        }
+                    }
                     if lang == Lang::De && words.iter().any(|w| w == "Uhr") {
                         // 14:30 Uhr: the expansion already says Uhr
                         if let Some(k) = toks[ti + 1..].iter().position(|t| !matches!(t, Tok::Sep)) {
@@ -1185,6 +1492,129 @@ impl G2p {
         out.into_iter().flatten().collect()
     }
 
+    /// The word reader of `lang` alone (no acronym, foreign-script or letter-folding step).
+    fn read_word(&self, w: &str, lw: &str, lang: Lang, outs: &mut Vec<Out>) -> String {
+            match lang {
+                Lang::Es | Lang::EsLa => es::word(&lw),
+                Lang::En | Lang::EnGb | Lang::EnAu | Lang::EnNz | Lang::EnIn | Lang::EnSc | Lang::EnIe | Lang::EnCa => self.english().word(w, outs),
+                Lang::It => self.italian().word(&lw),
+                Lang::De => self.german().word(w),
+                Lang::Ru => self.russian().phonemize(w),
+                Lang::Fr => fr::word(&lw),
+                Lang::Pt => pt::word(&lw),
+                Lang::Pl => pl::word(&lw),
+                Lang::Uk => uk::word(&lw),
+                Lang::Tr => tr::word(&lw),
+                Lang::Nl => nl::word(&lw),
+                Lang::Cs => cs::word(&lw),
+                Lang::El => el::word(&lw),
+                Lang::Ro => ro::word(&lw),
+                Lang::Hu => hu::word(&lw),
+                Lang::Fi => fi::word(&lw),
+                // capitalised Tom is the name (tˈɔm); the adjective tom is lower case (sv.wiktionary tom: tʊm / toːm)
+                Lang::Sv if w == "Tom" => "tˈɔm".to_string(),
+                Lang::Sv => sv::word(&lw),
+                Lang::Id => id::word(&lw),
+                Lang::Ca => ca::word(&lw),
+            Lang::Ar | Lang::ArLev | Lang::ArLb | Lang::ArSy | Lang::ArJo | Lang::ArPs | Lang::ArPsRural | Lang::ArEg | Lang::ArSaid | Lang::ArGulf | Lang::ArNajd | Lang::ArHijz | Lang::ArBh | Lang::ArOm | Lang::ArBdw | Lang::ArIq | Lang::ArYe | Lang::ArSd | Lang::ArMa | Lang::ArDz | Lang::ArTn | Lang::ArLy => ar::word_in(&lw, lang.ar_dialect().unwrap_or(ar::Dialect::Msa)),
+                Lang::Am => am::word(&lw),
+                Lang::Bg => bg::word(&lw),
+                Lang::Da => da::word(&lw),
+                Lang::Et => et::word(&lw),
+                Lang::Hr => hr::word(&lw),
+                Lang::Lt => lt::word(&lw),
+                Lang::Lv => lv::word(&lw),
+                Lang::Sk => sk::word(&lw),
+                Lang::Sl => sl::word(&lw),
+                Lang::Ti => ti::word(&lw),
+                Lang::Sw => sw::word(&lw),
+                Lang::Ha => ha::word(&lw),
+                Lang::Zu => zu::word(&lw),
+                Lang::Xh => xh::word(&lw),
+                Lang::Af => af::word(&lw),
+                Lang::Rw => rw::word(&lw),
+                Lang::Sn => sn::word(&lw),
+                Lang::Om => om::word(&lw),
+                Lang::Hi => hi::word(&lw),
+                Lang::Mr => mr::word(&lw),
+                Lang::Ne => ne::word(&lw),
+                Lang::Bn => bn::word(&lw),
+                Lang::Pa => pa::word(&lw),
+                Lang::Gu => gu::word(&lw),
+                Lang::Ta => ta::word(&lw),
+                Lang::Te => te::word(&lw),
+                Lang::Kn => kn::word(&lw),
+                Lang::Ml => ml::word(&lw),
+                Lang::Si => si::word(&lw),
+                Lang::Lb => lb::word(&lw),
+                Lang::Be => be::word(&lw),
+                Lang::Mn => mn::word(&lw),
+                Lang::La => la::word(&lw),
+                Lang::Eo => eo::word(&lw),
+                Lang::Ms => ms::word(&lw),
+                Lang::Tl => tl::word(&lw),
+                Lang::Sq => sq::word(&lw),
+                Lang::Az => az::word(&lw),
+                Lang::Uz => uz::word(&lw),
+                Lang::Kk => kk::word(&lw),
+                Lang::Hy => hy::word(&lw),
+                Lang::Ka => ka::word(&lw),
+                Lang::Vi => vi::word(&lw),
+                Lang::Ko => ko::word(&lw),
+                Lang::Ja => String::new(),
+            }
+    }
+
+    /// Non-ASCII Latin letters that `lang`'s reader drops without a sound (ø, ł, ř, ñ in a language whose
+    /// rules have no reading for them), found once per language by reading each letter alone and between
+    /// vowels. Names and loans keep their base letter instead of losing it: Dvořák, Łódź, Ærø.
+    fn dropped_letters(&self, lang: Lang) -> std::sync::Arc<Vec<char>> {
+        if let Some(v) = self.dropped.lock().unwrap().get(&lang) {
+            return v.clone();
+        }
+        let sounds = |s: String| s.chars().filter(|c| c.is_alphabetic() && !matches!(c, 'ˈ' | 'ˌ' | 'ː' | 'ˑ')).collect::<String>();
+        let mut scratch = Vec::new();
+        let mut rd = |t: &str| sounds(self.read_word(t, t, lang, &mut scratch));
+        // a dropped letter adds no sound; it may still shift a neighbour (a German vowel before it reads short)
+        let n = |s: String| s.chars().count();
+        let (pata, ka) = (n(rd("pata")), n(rd("ka")));
+        let mut v = Vec::new();
+        for c in (0x00C0u32..=0x024F).chain(0x1E00..=0x1EFF).filter_map(char::from_u32) {
+            if !c.is_lowercase() || fold_letter(c).is_none() {
+                continue;
+            }
+            if rd(&c.to_string()).is_empty() && n(rd(&format!("pa{c}ta"))) == pata && n(rd(&format!("ka{c}"))) == ka {
+                v.push(c);
+            }
+        }
+        let v = std::sync::Arc::new(v);
+        self.dropped.lock().unwrap().insert(lang, v.clone());
+        v
+    }
+
+    /// `w` with each letter that `lang` drops replaced by its base letter(s), or `None` when nothing changes.
+    fn fold_dropped(&self, w: &str, lang: Lang) -> Option<String> {
+        let cand = |c: char| !c.is_ascii() && c.is_alphabetic() && fold_letter(c).is_some();
+        if !w.chars().any(cand) {
+            return None;
+        }
+        let drop = self.dropped_letters(lang);
+        let mut out = String::with_capacity(w.len());
+        let mut changed = false;
+        for c in w.chars() {
+            let mut lc = c.to_lowercase();
+            let l = lc.next().filter(|_| lc.next().is_none()).unwrap_or(c);
+            match (cand(c) && drop.contains(&l)).then(|| fold_letter(c)).flatten() {
+                Some(f) => {
+                    out.push_str(&f);
+                    changed = true;
+                }
+                None => out.push(c),
+            }
+        }
+        changed.then_some(out)
+    }
+
     fn push_word(&self, outs: &mut Vec<Out>, w: &str, lang: Lang) {
         if lang == Lang::Fi && (w.eq_ignore_ascii_case("www") || spell::is_acronym(w)) {
             // W inside an abbreviation is read vee in Finnish (fi.rs)
@@ -1200,12 +1630,41 @@ impl G2p {
         }
         // a Latin-script word inside text of a non-Latin-script language (iPhone, KBS): the English engine reads it,
         // and the language's letter names (else English's) spell it when English has nothing
-        if lang.is_non_latin() && is_latin_word(w) {
+        if lang.is_non_latin() && is_latin_word(w) && !(matches!(lang, Lang::Uk | Lang::El) && w.chars().count() == 1) {
             let ph = self.english().word(w, outs);
             let ph = if ph.trim().is_empty() { spell::spell(w, lang).or_else(|| spell::spell(w, Lang::Es)).unwrap_or_default() } else { ph };
             outs.push(Out { ph, punct: String::new(), pause_after: false, src: w.to_lowercase(), cap: w.chars().next().is_some_and(char::is_uppercase) });
             return;
         }
+        // a word written wholly in another script that a served language reads (a Cyrillic or Greek name in
+        // Latin-script text, Hangul in Hindi text) is read by that language instead of being dropped
+        // (a lone letter is a symbol or a label there: 2π, α β γ, γ rays)
+        if let Some(other) = script_lang(w).filter(|&o| o.implemented() && script_of(o) != script_of(lang.base()) && w.chars().filter(|c| c.is_alphabetic()).count() > 1) {
+            {
+                let mut sub = Vec::new();
+                self.push_word(&mut sub, w, other);
+                let ph: String = sub.into_iter().map(|o| o.ph.trim_end_matches(['.', ',', '!', '?', ';', ':']).to_string()).filter(|p| !p.is_empty()).collect::<Vec<_>>().join(" ");
+                outs.push(Out { ph, punct: String::new(), pause_after: false, src: w.to_lowercase(), cap: w.chars().next().is_some_and(char::is_uppercase) });
+                return;
+            }
+        }
+        // letters of other Latin alphabets that this language's rules do not read keep their base letter
+        let folded;
+        let w = match lang.base() {
+            Lang::En | Lang::Ja | Lang::Ru | Lang::Uk | Lang::El | Lang::Ar | Lang::Bg => w,
+            l if l.is_non_latin() || !l.implemented() => w,
+            // a lone letter the language has a name for (de ç, it ß, es ß) is spelled below, not folded
+            _ if w.chars().count() == 1 && matches!(lang, Lang::Es | Lang::It | Lang::De | Lang::Pt | Lang::Fr) && spell::spell(w, lang).is_some_and(|s| !s.is_empty()) => w,
+            // a German loan word the lexicon has with its accent (Varieté, Crêpe, Maurerdekolleté) is looked up as written
+            Lang::De if self.german().in_lexicon(w) => w,
+            _ => match self.fold_dropped(w, lang) {
+                Some(f) => {
+                    folded = f;
+                    folded.as_str()
+                }
+                None => w,
+            },
+        };
         // Turkish has dotted and dotless i: I -> ı, İ -> i
         let lw = if matches!(lang, Lang::Tr | Lang::Az) {
             w.chars().map(|c| match c { 'I' => 'ı', 'İ' => 'i', c => c }).collect::<String>().to_lowercase()
@@ -1247,75 +1706,9 @@ impl G2p {
                 return;
             }
         }
-        let ph = match lang {
-            Lang::Es | Lang::EsLa => es::word(&lw),
-            Lang::En | Lang::EnGb | Lang::EnAu | Lang::EnNz | Lang::EnIn | Lang::EnSc | Lang::EnIe | Lang::EnCa => self.english().word(w, outs),
-            Lang::It => self.italian().word(&lw),
-            Lang::De => self.german().word(w),
-            Lang::Ru => self.russian().phonemize(w),
-            Lang::Fr => fr::word(&lw),
-            Lang::Pt => pt::word(&lw),
-            Lang::Pl => pl::word(&lw),
-            Lang::Uk => uk::word(&lw),
-            Lang::Tr => tr::word(&lw),
-            Lang::Nl => nl::word(&lw),
-            Lang::Cs => cs::word(&lw),
-            Lang::El => el::word(&lw),
-            Lang::Ro => ro::word(&lw),
-            Lang::Hu => hu::word(&lw),
-            Lang::Fi => fi::word(&lw),
-            // capitalised Tom is the name (tˈɔm); the adjective tom is lower case (sv.wiktionary tom: tʊm / toːm)
-            Lang::Sv if w == "Tom" => "tˈɔm".to_string(),
-            Lang::Sv => sv::word(&lw),
-            Lang::Id => id::word(&lw),
-            Lang::Ca => ca::word(&lw),
-            Lang::Ar => ar::word(&lw),
-            Lang::Am => am::word(&lw),
-            Lang::Bg => bg::word(&lw),
-            Lang::Da => da::word(&lw),
-            Lang::Et => et::word(&lw),
-            Lang::Hr => hr::word(&lw),
-            Lang::Lt => lt::word(&lw),
-            Lang::Lv => lv::word(&lw),
-            Lang::Sk => sk::word(&lw),
-            Lang::Sl => sl::word(&lw),
-            Lang::Ti => ti::word(&lw),
-            Lang::Sw => sw::word(&lw),
-            Lang::Ha => ha::word(&lw),
-            Lang::Zu => zu::word(&lw),
-            Lang::Xh => xh::word(&lw),
-            Lang::Af => af::word(&lw),
-            Lang::Rw => rw::word(&lw),
-            Lang::Sn => sn::word(&lw),
-            Lang::Om => om::word(&lw),
-            Lang::Hi => hi::word(&lw),
-            Lang::Mr => mr::word(&lw),
-            Lang::Ne => ne::word(&lw),
-            Lang::Bn => bn::word(&lw),
-            Lang::Pa => pa::word(&lw),
-            Lang::Gu => gu::word(&lw),
-            Lang::Ta => ta::word(&lw),
-            Lang::Te => te::word(&lw),
-            Lang::Kn => kn::word(&lw),
-            Lang::Ml => ml::word(&lw),
-            Lang::Si => si::word(&lw),
-            Lang::Lb => lb::word(&lw),
-            Lang::Be => be::word(&lw),
-            Lang::Mn => mn::word(&lw),
-            Lang::La => la::word(&lw),
-            Lang::Eo => eo::word(&lw),
-            Lang::Ms => ms::word(&lw),
-            Lang::Tl => tl::word(&lw),
-            Lang::Sq => sq::word(&lw),
-            Lang::Az => az::word(&lw),
-            Lang::Uz => uz::word(&lw),
-            Lang::Kk => kk::word(&lw),
-            Lang::Hy => hy::word(&lw),
-            Lang::Ka => ka::word(&lw),
-            Lang::Vi => vi::word(&lw),
-            Lang::Ko => ko::word(&lw),
-            Lang::Ja => String::new(),
-        };
+        let ph = self.read_word(w, &lw, lang, outs);
+        // a word with no reading (a script the language's rules do not know) gives nothing, not a bare stress mark
+        let ph = if ph.chars().any(|c| c.is_alphabetic() && !matches!(c, 'ˈ' | 'ˌ' | 'ː' | 'ˑ')) { ph } else { String::new() };
         outs.push(Out { ph, punct: String::new(), pause_after: false, src: lw, cap: w.chars().next().is_some_and(char::is_uppercase) });
     }
 }
@@ -1329,6 +1722,123 @@ fn native_digit(c: char) -> Option<char> {
         }
     }
     None
+}
+
+/// The base letter(s) of a Latin letter with a diacritic or of a special letter (ł l, ø o, æ ae, ß ss, þ th, ç s), with its case.
+fn fold_letter(c: char) -> Option<String> {
+    use unicode_normalization::UnicodeNormalization;
+    let special = match c {
+        'ł' => "l", 'Ł' => "L", 'ø' => "o", 'Ø' => "O", 'æ' => "ae", 'Æ' => "Ae", 'œ' => "oe", 'Œ' => "Oe", 'ß' => "ss",
+        'đ' | 'ð' => "d", 'Đ' | 'Ð' => "D", 'þ' => "th", 'Þ' => "Th", 'ı' => "i", 'ħ' => "h", 'Ħ' => "H", 'ŋ' => "ng",
+        'Ŋ' => "Ng", 'ŧ' => "t", 'Ŧ' => "T", 'ƒ' => "f", 'ſ' => "s", 'ĸ' => "k", 'ç' => "s", 'Ç' => "S",
+        _ => "",
+    };
+    if !special.is_empty() {
+        return Some(special.to_string());
+    }
+    let b = c.nfd().next()?;
+    (b != c && b.is_ascii_alphabetic()).then(|| b.to_string())
+}
+
+/// The served language that reads a word written wholly in one non-Latin script (Cyrillic: Ukrainian, Kazakh,
+/// Mongolian or Belarusian when the word has a letter only that alphabet has, else Russian; Greek, Hangul, Georgian, Armenian, Ethiopic and the Indic scripts:
+/// their language). `None` for Latin, mixed scripts and scripts no served language reads (Han, kana, Arabic).
+fn script_lang(w: &str) -> Option<Lang> {
+    let mut found: Option<Lang> = None;
+    for c in w.chars().filter(|c| c.is_alphabetic()) {
+        let l = match c as u32 {
+            // Serbian/Macedonian and Tajik letters: no served reader
+            0x0400..=0x04FF if "ђћџљњјѓќѕӯҷҳӣЂЋЏЉЊЈЃЌЅӮҶҲӢ".contains(c) => return None,
+            0x0400..=0x04FF if "әғқңұһӘҒҚҢҰҺ".contains(c) => Lang::Kk,
+            0x0400..=0x04FF if "үөҮӨ".contains(c) => Lang::Mn,
+            0x0400..=0x04FF if "ўЎ".contains(c) => Lang::Be,
+            0x0400..=0x04FF => if "іїєґІЇЄҐ".contains(c) { Lang::Uk } else { Lang::Ru },
+            0x0370..=0x03FF | 0x1F00..=0x1FFF => Lang::El,
+            0xAC00..=0xD7A3 | 0x1100..=0x11FF | 0x3130..=0x318F => Lang::Ko,
+            0x10A0..=0x10FF => Lang::Ka,
+            0x0530..=0x058F => Lang::Hy,
+            0x1200..=0x139F | 0x2D80..=0x2DDF => Lang::Am,
+            0x0900..=0x097F => Lang::Hi,
+            0x0980..=0x09FF => Lang::Bn,
+            0x0A00..=0x0A7F => Lang::Pa,
+            0x0A80..=0x0AFF => Lang::Gu,
+            0x0B80..=0x0BFF => Lang::Ta,
+            0x0C00..=0x0C7F => Lang::Te,
+            0x0C80..=0x0CFF => Lang::Kn,
+            0x0D00..=0x0D7F => Lang::Ml,
+            0x0D80..=0x0DFF => Lang::Si,
+            _ => return None,
+        };
+        match found {
+            None => found = Some(l),
+            // a letter of one Cyrillic alphabet anywhere (ї, ә, ө, ў) makes the whole word that language's;
+            // і alone is Ukrainian unless the word has a Kazakh or Belarusian letter
+            Some(Lang::Ru) if script_of(l) == 1 => found = Some(l),
+            Some(Lang::Uk) if matches!(l, Lang::Kk | Lang::Be) => found = Some(l),
+            Some(f) if script_of(f) == 1 && script_of(l) == 1 => {}
+            Some(f) if f != l => return None,
+            _ => {}
+        }
+    }
+    found
+}
+
+/// The writing system a language is read from (languages sharing one never hand words to each other).
+fn script_of(l: Lang) -> u8 {
+    match l {
+        Lang::Ru | Lang::Uk | Lang::Be | Lang::Kk | Lang::Mn | Lang::Bg => 1,
+        Lang::El => 2,
+        Lang::Ko => 3,
+        Lang::Ka => 4,
+        Lang::Hy => 5,
+        Lang::Am | Lang::Ti => 6,
+        Lang::Hi | Lang::Mr | Lang::Ne => 7,
+        Lang::Bn => 8,
+        Lang::Pa => 9,
+        Lang::Gu => 10,
+        Lang::Ta => 11,
+        Lang::Te => 12,
+        Lang::Kn => 13,
+        Lang::Ml => 14,
+        Lang::Si => 15,
+        Lang::Ja => 16,
+        Lang::Ar => 17,
+        _ => 0,
+    }
+}
+
+/// `text` cut into runs of Latin-script words (ASCII or Latin-1/Extended letters, with the spaces, apostrophes,
+/// hyphens and periods between them) and the text around them, in order, as (is Latin, run).
+fn latin_runs(text: &str) -> Vec<(bool, &str)> {
+    let is_l = |c: char| c.is_alphabetic() && (c.is_ascii_alphabetic() || matches!(c as u32, 0x00C0..=0x024F));
+    let mut out = Vec::new();
+    let (mut start, mut in_l) = (0usize, false);
+    let mut last_l_end = 0usize;
+    for (i, c) in text.char_indices() {
+        let e = i + c.len_utf8();
+        if is_l(c) {
+            if !in_l {
+                if i > start {
+                    out.push((false, &text[start..i]));
+                }
+                start = i;
+                in_l = true;
+            }
+            last_l_end = e;
+        } else if in_l && !matches!(c, ' ' | '\'' | '’' | '-' | '.' | '&') {
+            out.push((true, &text[start..last_l_end]));
+            start = last_l_end;
+            in_l = false;
+        }
+    }
+    if in_l {
+        out.push((true, &text[start..last_l_end]));
+        start = last_l_end;
+    }
+    if start < text.len() {
+        out.push((false, &text[start..]));
+    }
+    out
 }
 
 /// A word written only in Latin letters.
