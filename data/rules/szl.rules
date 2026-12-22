@@ -10,6 +10,8 @@ script = Latn
 gold = szl_latn_broad
 decimal = kōma
 minus = minus
+range = do
+times = razy
 
 [classes]
 V = a ã e i o ō ô õ ŏ u y ó ů ą ę
@@ -180,6 +182,18 @@ $ = dolar
 £ = fōnt
 ° = stopni
 @ = afa
+
+[units]
+km = kilōmeter, kilōmetrōw
+m = meter, metrōw
+cm = cyntymeter, cyntymetrōw
+mm = milimeter, milimetrōw
+kg = kilogram, kilogramōw
+g = gram, gramōw
+l = liter, litrōw
+h = godzina, godzin
+min = minuta, minut
+°C = stopiyń Celsjusza, stopni Celsjusza
 
 [abbrev]
 dr = doktōr

@@ -12,6 +12,8 @@ script = Latn
 gold = csb_latn_broad
 decimal = kòma
 minus = minus
+range = do
+times = razë
 
 [classes]
 V = a ã ą e é ë i o ò ó ô u ù y ö ü
@@ -172,6 +174,15 @@ $ = dolar
 £ = fùnt
 ° = stopni
 @ = małpa
+
+[units]
+km = kilométer, kilométrów
+m = méter, métrów
+cm = centiméter, centimétrów
+mm = miliméter, milimétrów
+kg = kilogram, kilogramów
+g = gram, gramów
+l = liter, litrów
 
 [abbrev]
 dr = doktór
