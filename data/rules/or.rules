@@ -1,0 +1,236 @@
+// Odia (Oriya), the standard of the Cuttack-Puri coast. Six vowels i u e o ɔ a without length; the inherent vowel ɔ is
+// always read, at the end of the word too (ଭାରତ bʱaɾɔtɔ), unlike in the neighbouring languages; ɳ and ɭ are phonemes.
+// Sources: B. P. Mahapatra, "Oriya" and T. Neukom and M. Patnaik, "A Grammar of Oriya" (2003); D. Ray, "Oriya" (The
+// Indo-Aryan Languages, 2003); en.wikipedia.org Odia_language, Odia_script. Number words: Unicode CLDR rbnf/or.xml.
+// The spelling shows the rest: ଶ ଷ ସ are s, ଯ is d͡ʒ and ୟ j, ଋ is ɾu, long vowel signs are read short.
+name = Odia
+alias = ori ory or-in oriya
+script = Orya
+decimal = ଦଶମିକ
+minus = ଋଣାତ୍ମକ
+
+[classes]
+C = କ ଖ ଗ ଘ ଙ ଚ ଛ ଜ ଝ ଞ ଟ ଠ ଡ ଢ ଣ ତ ଥ ଦ ଧ ନ ପ ଫ ବ ଭ ମ ଯ ୟ ର ଲ ଳ ଵ ୱ ଶ ଷ ସ ହ ଡ଼ ଢ଼
+P = k kʰ ɡ ɡʱ ŋ t͡ʃ t͡ʃʰ d͡ʒ d͡ʒʱ ɲ ʈ ʈʰ ɖ ɖʱ ɳ t tʰ d dʱ n p pʰ b bʱ m d͡ʒ j ɾ l ɭ w w s s s h ɽ ɽʱ
+S = ା ି ୀ ୁ ୂ ୃ ୄ େ ୈ ୋ ୌ ୍ ଼
+O = i u e o ɔ a i̯ u̯
+N = ĩ ũ ẽ õ ɔ̃ ã ĩ̯ ũ̯
+H = kʰ ɡʱ t͡ʃʰ d͡ʒʱ ʈʰ ɖʱ tʰ dʱ pʰ bʱ
+M = n ɳ m
+U = k ɡ t͡ʃ d͡ʒ ʈ ɖ t d p b
+
+[pre]
+// a dot on other letters marks a foreign sound that is read like the plain letter
+଼ > 0 / [କଖଗଜଫଯ]_
+
+[map]
+ଅ > ɔ
+ଆ > a
+ଇ > i
+ଈ > i
+ଉ > u
+ଊ > u
+ଋ > ɾu
+ୠ > ɾu
+ଌ > lu
+ଏ > e
+ଐ > ɔi̯
+ଓ > o
+ଔ > ɔu̯
+ା > a
+ି > i
+ୀ > i
+ୁ > u
+ୂ > u
+ୃ > ɾu
+ୄ > ɾu
+େ > e
+ୈ > ɔi̯
+ୋ > o
+ୌ > ɔu̯
+ଇ > i̯ / [ାୋୁଆଓଉ]_ | {C}_ | ଅ_ | ଁ_
+ଉ > u̯ / [ାେିଆଏଇ]_ | {C}_ | ଅ_ | ଁ_
+୍ > 0
+ଁ > X
+ଃ > h
+// କ୍ଷ ଜ୍ଞ are kʰj ɡj in speech; anusvara is the nasal of the next stop, else ŋ
+ଂ > ŋ
+ଂ > n / _[ତଥଦଧନ]
+ଂ > ɳ / _[ଟଠଡଢ]
+ଂ > m / _[ପଫବଭମ]
+ଂ > ɲ / _[ଚଛଜଝ]
+ଞ > ɲ
+କ୍ଷ > kʰj
+କ୍ଷ > kʰjɔ / _~{S}
+ଜ୍ଞ > ɡj
+ଜ୍ଞ > ɡjɔ / _~{S}
+ଯ > jɔ / ୍_~{S}
+ଯ > j / ୍_
+ବ > w / ଦ୍_{S}
+// the letter by itself carries ɔ
+{C} > {P}
+{C} > {P}ɔ / _~{S}
+
+[post]
+{O}X > {N}
+X > 0
+// ହ୍ନ ହ୍ମ are read n, m before h
+h{M} > {M}h
+{H}{H} > {U}{H}
+
+[stress]
+initial
+
+[num]
+0: ଶୂନ୍ୟ
+1: ଏକ
+2: ଦୁଇ
+3: ତିନି
+4: ଚାରି
+5: ପାଞ୍ଚ
+6: ଛଅ
+7: ସାତ
+8: ଆଠ
+9: ନଅ
+10: ଦଶ
+11: ଏଗାର
+12: ବାର
+13: ତେର
+14: ଚଉଦ
+15: ପନ୍ଦର
+16: ଷୋଳ
+17: ସତର
+18: ଅଠର
+19: ଊଣେଇଶ
+20: କୋଡ଼ିଏ
+21: ଏକୋଇଶ
+22: ବାଇଶ
+23: ତେଇଶ
+24: ଚଉବିଶ
+25: ପଚିଶ
+26: ଛବିଶ
+27: ସତାଇଶ
+28: ଅଠାଇଶ
+29: ଊଣାତିରିଶ
+30: ତିରିଶ
+31: ଏକତିରିଶ
+32: ବତିଶ
+33: ତେତିଶ
+34: ଚଉତିରିଶ
+35: ପଞ୍ଚତିରିଶ
+36: ଛତିଶ
+37: ସତତିରିଶ
+38: ଅଠତିରିଶ
+39: ଊଣଚାଳିଶ
+40: ଚାଳିଶ
+41: ଏକଚାଳିଶ
+42: ବୟାଳିଶ
+43: ତେତାଳିଶ
+44: ଚଉରାଳିଶ
+45: ପଞ୍ଚଚାଳିଶ
+46: ଛେଚାଳିଶ
+47: ସତଚାଳିଶ
+48: ଅଠଚାଳିଶ
+49: ଊଣପଚାଶ
+50: ପଚାଶ
+51: ଏକାବନ
+52: ବାବନ
+53: ତେପନ
+54: ଚଉବନ
+55: ପଞ୍ଚାବନ
+56: ଛପନ
+57: ସତାବନ
+58: ଅଠାବନ
+59: ଊଣଷାଠିଏ
+60: ଷାଠିଏ
+61: ଏକଷଠି
+62: ବାଷଠି
+63: ତେଷଠି
+64: ଚଉଷଠି
+65: ପଞ୍ଚଷଠି
+66: ଛଅଷଠି
+67: ସତଷଠି
+68: ଅଠଷଠି
+69: ଊଣସତୁରୀ
+70: ସତୁରୀ
+71: ଏକସତୁରୀ
+72: ବାସତୁରୀ
+73: ତେସତୁରୀ
+74: ଚଉସତୁରୀ
+75: ପଞ୍ଚସତୁରୀ
+76: ଛଅସତୁରୀ
+77: ସତସତୁରୀ
+78: ଅଠସତୁରୀ
+79: ଊଣାଶୀ
+80: ଅଶୀ
+81: ଏକାଶୀ
+82: ବୟାଶୀ
+83: ତେରାଶୀ
+84: ଚଉରାଶୀ
+85: ପଞ୍ଚାଶୀ
+86: ଛିଆଶୀ
+87: ସତାଶୀ
+88: ଅଠାଶୀ
+89: ଊଣାନବେ
+90: ନବେ
+91: ଏକାନବେ
+92: ବୟାନବେ
+93: ତେରାନବେ
+94: ଚଉରାନବେ
+95: ପଞ୍ଚାନବେ
+96: ଛିଆନବେ
+97: ସତାନବେ
+98: ଅଠାନବେ
+99: ନିଆଁନବେ
+100: ଶହେ[ >>]
+200: << ଶହ[ >>]
+1000: << ହଜାର[ >>]
+100000: << ଲକ୍ଷ[ >>]
+10000000: << କୋଟି[ >>]
+1000000000: << ଅରବ[ >>]
+100000000000: << ଖରବ[ >>]
+
+[symbols]
+% = ପ୍ରତିଶତ
+& = ଏବଂ
++ = ଯୋଗ
+= = ସମାନ
+@ = ଆଟ୍
+° = ଡିଗ୍ରୀ
+₹ = ଟଙ୍କା
+$ = ଡଲାର
+€ = ୟୁରୋ
+£ = ପାଉଣ୍ଡ
+¥ = ୟେନ୍
+
+[abbrev]
+ଡ଼ = ଡାକ୍ତର
+ଡଃ = ଡକ୍ଟର
+
+[letters]
+a = ˈe
+b = bˈi
+c = sˈi
+d = ɖˈi
+e = ˈi
+f = ˈepʰ
+g = d͡ʒˈi
+h = ˈet͡ʃ
+i = ˈai
+j = d͡ʒˈe
+k = kˈe
+l = ˈel
+m = ˈem
+n = ˈen
+o = ˈo
+p = pˈi
+q = kjˈu
+r = ˈaɾ
+s = ˈes
+t = ʈˈi
+u = jˈu
+v = bʱˈi
+w = ɖˈɔblju
+x = ˈeks
+y = wˈai
+z = d͡ʒˈeɖ

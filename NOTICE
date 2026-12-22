@@ -253,4 +253,4 @@ sv-nst.lex - Swedish pronunciation lexicon, in the wheel: converted by tools/sv_
     changed to the one of src/sv.rs.
 
 data/rules/{as,brx,doi,kok,mai,mni,or,sa,sat}.rules - number words checked against or taken from AI4Bharat
-    indic-numtowords (https://github.com/AI4Bharat/indic-numtowords), MIT License, Copyright (c) AI4Bharat.
+    indic-numtowords (https://github.com/AI4Bharat/indic-numtowords), MIT License, Copyright (c) 2022 AI4Bhārat.
