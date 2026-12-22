@@ -138,7 +138,7 @@ pub(crate) fn nasal_of(p: u8) -> &'static str {
 /// three (खुशखबरी, एकतरफ़ा, हथकरघा, हमसफ़रों) the element boundary is not known and plain right to left
 /// reads them (kʰʊʃkʰəbɾiː, eːktəɾfaː). Measured on held-out dictionary words: the exclusions below are
 /// where right to left reads them better.
-fn final_element(u: &[U], keep: &[bool], i: usize) -> bool {
+pub(crate) fn final_element(u: &[U], keep: &[bool], i: usize) -> bool {
     let (Some(U::C { off: c3, .. }), Some(U::V(v))) = (u.get(i + 1), u.get(i + 2)) else { return false };
     let rest = &u[i + 3..];
     let closes = rest.iter().all(|x| matches!(x, U::Anu | U::Cand))
@@ -169,29 +169,91 @@ fn final_element(u: &[U], keep: &[bool], i: usize) -> bool {
         && (0..j).any(|k| matches!(u[k], U::V(_)) || (u[k] == U::Inh && keep[k]))
 }
 
-pub fn word(lw: &str) -> String {
-    let mut u = indic::decode(lw, indic::DEVA);
-    if !u.iter().any(|x| matches!(x, U::C { .. } | U::V(_))) {
-        return String::new();
+/// Elements that open a new word inside a compound or derivative: the schwa rules read what stands before them and
+/// the element itself as two words (एकीकरण eːkiːkəɾəɳ, गाँधीनगर ɡaːndʰiːnəɡəɾ, मूर्खपन muːɾkʰpən).
+const ELEMENTS: &[&str] = &[
+    "करण", "करणों", "जनक", "नगर", "पन", "हीन", "भूमि", "पात", "वचन", "क्रम", "पहिया",
+];
+
+/// Unit index where the last element of a compound starts, if the word ends in one of [`ELEMENTS`] and enough stands before it.
+fn boundary(lw: &str, u: &[U]) -> Option<usize> {
+    let e = ELEMENTS.iter().find(|e| lw.ends_with(**e) && lw.len() > e.len() + 3)?;
+    let at = u.len() - indic::decode(e, indic::DEVA).len();
+    // a virama before the element joins it to the word (संस्करण)
+    let vowels = u[..at].iter().filter(|x| matches!(x, U::V(_) | U::Inh)).count();
+    (u[at - 1] != U::Vir && u[..at].iter().any(|x| matches!(x, U::C { .. })) && vowels >= 2).then_some(at)
+}
+
+/// A rhyming stem `C1 C2 C3 C2` before `ा` + ending, and any `C1 C2 C1 C2` stem, is two beats: कड़कड़ाना kəɽkəɽaːnaː,
+/// गड़बड़ाना, अचकचाहट, दरदरा dəɾdəɾaː (right to left would give kəɽəkɽaːnaː). Without the rhyme it is a stem + suffix
+/// (पकड़वाना pəkəɽʋaːnaː, समझदार səməɟʰdaːɾ). Returns the index of the schwa to drop.
+fn two_beats(u: &[U]) -> Option<usize> {
+    let c = |i: usize| match u.get(i) { Some(U::C { off, nukta }) => Some((*off, *nukta)), _ => None };
+    // position of the first consonant after the first nucleus: C1 ə C2 or अ C2
+    let p = match u {
+        [U::C { .. }, U::Inh, U::C { .. }, ..] => 2,
+        [U::V(0x05), U::C { .. }, ..] => 1,
+        _ => return None,
+    };
+    if u.get(p + 1) != Some(&U::Inh) || c(p + 2).is_none() || u.get(p + 3) != Some(&U::Inh) || c(p + 4).is_none() || !matches!(u.get(p + 5), Some(U::V(_))) {
+        return None;
     }
-    // the sign-less letter ऑ ॉ etc. are handled in `vowel`; drop danda-like leftovers
-    u.retain(|x| !matches!(x, U::Other(_)));
-    // --- schwa deletion on the Inh units. Pass 1: the word-final schwa. Pass 2: medial, right to left, so a
-    // verb stem or the first part of a compound keeps its own vowel (निकलना nɪkəlnaː, पकड़ने pəkəɽneː, मोहनदास).
+    let twice = p == 2 && c(0) == c(4) && c(2) == c(6);
+    let ending = c(p) == c(p + 4) && u.get(p + 5) == Some(&U::V(0x13E)) && u.len() > p + 6 && !matches!(u[p + 6], U::Anu | U::Cand);
+    (twice || ending).then_some(p + 1)
+}
+
+/// Place of the nasal consonant a nasal sign at `u[i]` is read as, 0 for a nasalised vowel.
+/// * `ँ`: nasal + stop before a voiced stop (आँगन aːŋɡən, अँधेरा əndʰeːɾaː, ढूँढना), a nasalised vowel elsewhere (आँख, पाँच).
+/// * `ं`: the homorganic nasal, but a nasalised vowel before `h j`, before the flaps, before `व` after a long vowel (गांव),
+///   and after `ई ए ऐ ओ औ` before a voiceless consonant, where `ं` only stands in for `ँ` (खींचना, होंठ, पैंतीस); the English
+///   loans in `-ent -ens -ank -ant -amp` keep the consonant (एजेंट, लाइसेंस, बैंक).
+fn nasal_place(lw: &str, u: &[U], i: usize) -> u8 {
+    let Some(U::C { off, nukta }) = u[i + 1..].iter().find(|x| !matches!(x, U::Inh)) else { return 0 };
+    let voiced = matches!(off, 0x17 | 0x18 | 0x1C | 0x1D | 0x21 | 0x22 | 0x26 | 0x27 | 0x2C | 0x2D);
+    if *nukta && matches!(off, 0x21 | 0x22) {
+        return 0;
+    }
+    if u[i] == U::Cand {
+        return if voiced { place(*off) } else { 0 };
+    }
+    let vowel = match i.checked_sub(1).map(|j| &u[j]) { Some(U::V(v)) => indic::vowel_letter(*v), _ => 0 };
+    if *off == 0x35 && matches!(vowel, 0x06 | 0x08 | 0x0A | 0x0F | 0x10 | 0x13 | 0x14) {
+        return 0;
+    }
+    let voiceless = matches!(off, 0x15 | 0x16 | 0x1A | 0x1B | 0x1F | 0x20 | 0x24 | 0x25 | 0x2A | 0x2B | 0x36..=0x38);
+    if voiceless && matches!(vowel, 0x08 | 0x0F | 0x10 | 0x13 | 0x14) {
+        let loan = match vowel {
+            0x0F => matches!(off, 0x36..=0x38) || (*off == 0x1F && !lw.starts_with("फें") && !lw.starts_with("घें")),
+            0x10 => matches!(off, 0x15 | 0x1F | 0x2A),
+            _ => false,
+        };
+        return if loan { place(*off) } else { 0 };
+    }
+    place(*off)
+}
+
+/// Which inherent vowels are pronounced. Pass 1: the word-final schwa. Pass 2: medial, right to left, so a verb stem or
+/// the first part of a compound keeps its own vowel (निकलना nɪkəlnaː, पकड़ने pəkəɽneː, मोहनदास).
+fn schwas(u: &[U]) -> Vec<bool> {
     let n = u.len();
     let mut keep = vec![true; n];
-    let has_nucleus_before = |u: &Vec<U>, keep: &Vec<bool>, i: usize| (0..i).any(|j| matches!(u[j], U::V(_)) || (u[j] == U::Inh && keep[j]));
-    if n >= 2 && u[n - 1] == U::Inh && has_nucleus_before(&u, &keep, n - 1) {
+    let has_nucleus_before = |u: &[U], keep: &[bool], i: usize| (0..i).any(|j| matches!(u[j], U::V(_)) || (u[j] == U::Inh && keep[j]));
+    if n >= 2 && u[n - 1] == U::Inh && has_nucleus_before(u, &keep, n - 1) {
         let i = n - 1;
-        // final cluster C1 C2: the schwa stays after y, after r (unless C1 is r), ñ, n, m, and in -tva / -śva
-        // (measured on Wiktionary: हृदयशास्त्र, सैन्य, सर्वज्ञ, विश्व, जन्म keep it; सूर्यास्त, हर्ष, स्वच्छ lose it)
+        // final cluster C1 C2 that rises in sonority: the schwa stays (हृदयशास्त्र, सैन्य, सर्वज्ञ, विश्व, राजस्व, जन्म, विघ्न, चिह्न,
+        // अम्ल), but not after a doubled न (अन्न, प्रसन्न) or after र ल (पर्व, धर्म) (measured on Wiktionary)
         let mut keep_it = false;
         if i >= 3 && u[i - 2] == U::Vir {
             if let (U::C { off: c1, .. }, U::C { off: c2, .. }) = (&u[i - 3], &u[i - 1]) {
                 keep_it = matches!(c2, 0x2F | 0x1E)
                     || (*c2 == 0x30 && *c1 != 0x30)
-                    || (*c2 == 0x35 && matches!(c1, 0x24 | 0x36))
-                    || (matches!(c2, 0x23 | 0x28 | 0x2E) && matches!(c1, 0x28 | 0x36 | 0x37));
+                    || (*c2 == 0x35 && !matches!(c1, 0x30 | 0x32))
+                    || (*c2 == 0x28 && !matches!(c1, 0x28 | 0x30 | 0x32))
+                    || (*c2 == 0x23 && matches!(c1, 0x17 | 0x36 | 0x37))
+                    || (*c2 == 0x2E && matches!(c1, 0x17 | 0x26 | 0x28 | 0x36 | 0x37 | 0x39))
+                    || (*c2 == 0x32 && matches!(c1, 0x17 | 0x2E | 0x39))
+                    || (*c2 == 0x39 && *c1 == 0x28);
             }
         }
         // -iya (भारतीय, राष्ट्रीय): the glide after a vowel keeps its schwa
@@ -202,11 +264,18 @@ pub fn word(lw: &str) -> String {
             keep[i] = false;
         }
     }
+    let beat = two_beats(u);
+    if let Some(i) = beat {
+        keep[i] = false;
+    }
     for i in (1..n).rev() {
+        if beat.is_some_and(|b| b + 2 == i) {
+            continue;
+        }
         if u[i] != U::Inh || !keep[i] || i == n - 1 {
             continue;
         }
-        if !has_nucleus_before(&u, &keep, i) || !matches!(u[i - 1], U::C { .. }) {
+        if !has_nucleus_before(u, &keep, i) || !matches!(u[i - 1], U::C { .. }) {
             continue;
         }
         // a schwa straight after a written conjunct stays: deleting it would leave a three-consonant coda
@@ -220,12 +289,27 @@ pub fn word(lw: &str) -> String {
             if u[i + 2] == U::Inh && !keep[i + 2] {
                 continue;
             }
-            if final_element(&u, &keep, i) {
+            if final_element(u, &keep, i) {
                 continue;
             }
             keep[i] = false;
         }
     }
+    keep
+}
+
+pub fn word(lw: &str) -> String {
+    let mut u = indic::decode(lw, indic::DEVA);
+    if !u.iter().any(|x| matches!(x, U::C { .. } | U::V(_))) {
+        return String::new();
+    }
+    // the sign-less letter ऑ ॉ etc. are handled in `vowel`; drop danda-like leftovers
+    u.retain(|x| !matches!(x, U::Other(_)));
+    let n = u.len();
+    let keep = match boundary(lw, &u) {
+        Some(at) => [schwas(&u[..at]), schwas(&u[at..])].concat(),
+        None => schwas(&u),
+    };
     // --- build segments
     let mut segs: Vec<Seg> = Vec::new();
     let mut i = 0;
@@ -266,13 +350,7 @@ pub fn word(lw: &str) -> String {
                 segs.push(Seg { ph: ph.to_string(), k: K::V, schwa: ph == "ə", long, off: 0 });
             }
             U::Anu | U::Cand => {
-                let stop = matches!(u[i], U::Anu);
-                // next consonant's place
-                let nx = u[i + 1..].iter().find(|x| !matches!(x, U::Inh));
-                let pl = match nx {
-                    Some(U::C { off, .. }) if stop => place(*off),
-                    _ => 0,
-                };
+                let pl = nasal_place(lw, &u, i);
                 if pl > 0 {
                     segs.push(Seg { ph: nasal_of(pl).into(), k: K::C, schwa: false, long: false, off: 0 });
                 } else if i + 1 == n && matches!(segs.last(), Some(s) if s.ph == "ə") {
@@ -381,6 +459,15 @@ mod tests {
             ("ज्ञान", "ɡjˈaːn"),
             ("क्षेत्र", "kʃˈeːtɾə"),
             ("राष्ट्रीय", "ɾaːʂʈɾˈiːjə"),
+            ("गड़बड़ाना", "ɡəɽbəɽˈaːnaː"),     // rhyming stem: two beats
+            ("समझदार", "səməɟʰdˈaːɾ"),        // stem + suffix: right to left
+            ("पकड़वाना", "pəkəɽʋˈaːnaː"),
+            ("आधुनिकीकरण", "aːdʰʊnɪkikˈʌɾəɳ"), // -करण starts afresh
+            ("आँगन", "ˈaːŋɡən"),            // ँ + voiced stop is a nasal consonant
+            ("पाँच", "pˈa\u{303}c"),
+            ("राजस्व", "ɾˈaːɟəsʋə"),
+            ("विघ्न", "ʋˈɪɡʰnə"),
+            ("प्रसन्न", "pɾəsˈʌnn"),
         ] {
             assert_eq!(p(w), e, "{w}");
         }
