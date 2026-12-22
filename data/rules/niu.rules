@@ -1,0 +1,154 @@
+// Niuean (ko e vagahau Niuē).
+// Sources: Wikipedia "Niuean language" (phonology, stress); omniglot.com, numbers in Niuean.
+// The spelling is phonemic; g is ŋ and t is s before e and i (not in later loans, which are listed when frequent). There is no
+// glottal stop. Stress on the penult, on a long last vowel.
+name = Niuean
+alias = niu-nu niue
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+decimal = poini
+minus = toʼo
+
+[classes]
+V = a e i o u ā ē ī ō ū á é í ó ú
+L = aː eː iː oː uː
+S = i̯ u̯ e̯ o̯
+N = a e i o u aː eː iː oː uː
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+ā > aː
+ē > eː
+ī > iː
+ō > oː
+ū > uː
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+// falling diphthongs, one syllable; three vowels are read from the left (ai-a, au-i)
+ai > a i̯
+āi > aː i̯
+ae > a e̯
+āe > aː e̯
+ao > a o̯
+āo > aː o̯
+au > a u̯
+āu > aː u̯
+ei > e i̯
+ēi > eː i̯
+eu > e u̯
+ēu > eː u̯
+oi > o i̯
+ōi > oː i̯
+ou > o u̯
+ōu > oː u̯
+f > f
+g > ŋ
+h > h
+k > k
+l > l
+m > m
+n > n
+p > p
+t > t
+t > s / _[eiēī]
+v > v
+r > r
+s > s
+b > p
+c > k
+d > t
+j > s
+q > k
+w > v
+x > k
+y > i
+z > s
+ʼ > 0
+- > 0
+
+[stress]
+// the last syllable when it is long or a diphthong, else the one before it (the mora next to the last)
+final {L}
+final / _{S}#
+penult
+
+[clitics]
+e he a i ke ko mo
+
+[words]
+telefoni telefˈoni
+tikulī tikulˈiː
+km kilomˈeta
+kg kˈilo
+
+[num]
+0: nakai
+1: taha
+2: ua
+3: tolu
+4: fā
+5: lima
+6: ono
+7: fitu
+8: valu
+9: hiva
+10: hogofulu[ mā >>]
+20: uahogofulu[ mā >>]
+30: tolugofulu[ mā >>]
+40: fāgofulu[ mā >>]
+50: limagofulu[ mā >>]
+60: onogofulu[ mā >>]
+70: fitugofulu[ mā >>]
+80: valugofulu[ mā >>]
+90: hivagofulu[ mā >>]
+100: taha e teau[ >%r>]
+200: << e teau[ >%r>]
+1000: taha e afe[ >%r>]
+2000: << e afe[ >%r>]
+1000000: taha e miliona[ >%r>]
+2000000: << e miliona[ >%r>]
+%r
+0: mā =%main=
+10: =%main=
+
+[symbols]
+% = pasene
+& = mo e
+$ = tolā
+€ = euro
+
+[letters]
+a = ej
+b = bi
+c = si
+d = di
+e = i
+f = ef
+g = d͡ʒi
+h = ejt͡ʃ
+i = aj
+j = d͡ʒej
+k = kej
+l = el
+m = em
+n = en
+o = ow
+p = pi
+q = kju
+r = ar
+s = es
+t = ti
+u = ju
+v = vi
+w = dabolju
+x = eks
+y = waj
+z = zi

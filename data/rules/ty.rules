@@ -1,0 +1,151 @@
+// Tahitian (reo Tahiti), in the spelling of the Tahitian Academy (tārava and ʼeta).
+// Sources: Wikipedia "Tahitian language" (sounds and their variants, stress); omniglot.com, numbers in Tahitian.
+// f and v are bilabial after o and u, h is ʃ between i and o, u. Stress: a long last syllable, else a long third-last before
+// a light one, else the penult; a last vowel that repeats the one before a glottal stop does not count (ariʼi, tiaʼa).
+name = Tahitian
+alias = tah ty-pf tahitian
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+decimal = toma
+minus = tātara
+
+[classes]
+V = a e i o u ā ē ī ō ū á é í ó ú
+L = aː eː iː oː uː
+S = i̯ u̯ e̯ o̯
+N = a e i o u aː eː iː oː uː
+K = h k m n p r t v f ɸ β ʃ ʔ i̯ u̯ e̯ o̯
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+ā > aː
+ē > eː
+ī > iː
+ō > oː
+ū > uː
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+// falling diphthongs, one syllable; three vowels are read from the left (ai-a, au-i)
+ai > a i̯
+āi > aː i̯
+ae > a e̯
+āe > aː e̯
+ao > a o̯
+āo > aː o̯
+au > a u̯
+āu > aː u̯
+ei > e i̯
+ēi > eː i̯
+oi > o i̯
+ōi > oː i̯
+ou > o u̯
+ōu > oː u̯
+f > f
+f > ɸ / [ouōū]_
+h > h
+h > ʃ / [iī]_[ouōū]
+m > m
+n > n
+p > p
+r > r
+t > t
+v > v
+v > β / [ouōū]_
+ʼ > ʔ
+b > p
+c > t
+d > t
+g > t
+j > t
+k > k
+l > r
+q > t
+s > t
+w > v
+x > t
+y > i
+z > t
+ï > iː
+- > 0
+
+[stress]
+final {L}
+final / _{S}#
+antepenult / _{K}*aʔa# | _{K}*eʔe# | _{K}*iʔi# | _{K}*oʔo# | _{K}*uʔu#
+antepenult {L} / _{K}?{N}{K}?{N}#
+penult
+
+[clitics]
+te i e o a ʼo ʼe nō ia
+
+[words]
+km kiɾometˈeɾa
+kg kˈiɾo
+
+[num]
+0: ʼaore
+1: hōʼē
+2: piti
+3: toru
+4: maha
+5: pae
+6: ono
+7: hitu
+8: vaʼu
+9: iva
+10: ʼahuru[ mā >>]
+20: << ʼahuru[ mā >>]
+100: hānere[ >%r>]
+200: << hānere[ >%r>]
+1000: tauatini[ >%r>]
+2000: << tauatini[ >%r>]
+1000000: hōʼē mirioni[ >%r>]
+2000000: << mirioni[ >%r>]
+%r
+0: mā =%main=
+10: =%main=
+
+[symbols]
+% = i nia i te hānere
+& = e
++ = ʼāpiti
+€ = euro
+$ = tārā
+£ = pauni
+= = ʼaifāito
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = e
+f = ef
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = el
+m = em
+n = en
+o = o
+p = pe
+q = ky
+r = er
+s = es
+t = te
+u = u
+v = ve
+w = dubleve
+x = iks
+y = iɡrek
+z = zed
