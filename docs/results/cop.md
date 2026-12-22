@@ -2,7 +2,8 @@
 
 Rule file `data/rules/cop.rules`: Bohairic in the Greco-Bohairic pronunciation of the Coptic Orthodox church, the one spoken today
 (`ⲣⲱⲙⲓ` rˈomi, `ⲫⲛⲟⲩϯ` with f, `ϫ` d͡ʒ or ɡ, `ⲏ` i). Sahidic and the reconstructed classical or Old Bohairic sounds are different
-readings of the same letters and are not covered. Numbers to 999,999 in the Bohairic forms.
+readings of the same letters and are not covered. Numbers to 999,999 in the Bohairic forms. Letter values and number words written from
+general knowledge, no source opened; checked against the dev part of the gold.
 
 **Status: indicative.** WikiPron `cop_copt_broad` mixes seven varieties of the same words, so the gold is the 110 words of the
 kaikki.org extract tagged Greco-Bohairic (`tools/kaikki_gold.py --only Greco-Bohairic`).

@@ -1,9 +1,10 @@
 // Akkadian (Old Babylonian to Neo-Assyrian) in the scholars' normalised transcription (šarrum, bītum) and in
-// transliteration of the cuneiform (šar-ru-um, {d}utu, e₂). Sources: Huehnergard, A Grammar of Akkadian (phonology as
-// summarised on Wikipedia, Akkadian language); Wikipedia, Old Babylonian grammar. The values are the conventional ones of
+// transliteration of the cuneiform (šar-ru-um, {d}utu, e₂). Letter values written from general knowledge, no source
+// opened; checked against the dev part of akk_latn_broad. The values are the conventional ones of
 // Assyriology: š ʃ, ṣ sˤ, ṭ tˤ, q q, ḫ χ. Logograms (LUGAL, KI) are read by their Sumerian letters.
 // No [num]: the numerals are known, their order in long numbers is not.
-// Stress, by the syllable weights of the grammars: the last syllable when it has a contracted vowel (â ê î û) or is long and
+// Stress, by syllable weight (general knowledge): the last syllable when it has a contracted vowel (â ê î û) or is long
+// and
 // closed; else the last heavy syllable before the end; else the first one.
 name = Akkadian
 alias = akk

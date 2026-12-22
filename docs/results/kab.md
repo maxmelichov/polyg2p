@@ -1,7 +1,8 @@
 # Kabyle (`kab`)
 
 Rule file `data/rules/kab.rules`: the Latin orthography of Mammeri, with the letters that people type for it (`ε σ γ ţ`). Single
-`b d g k t` are the spirants `β ð ʝ ç θ` except next to the consonants of the published table (`tamdint` θamdˈint); double ones are stops.
+`b d g k t` are the spirants `β ð ʝ ç θ` except next to the consonants of the table in Wikipedia, Kabyle language (`tamdint` θamdˈint);
+double ones are stops.
 Numbers are the everyday Arabic-derived ones (`tlata u ɛecrin`, `tseɛ meyya`), the words and `ticert`, `ɣef meyya` checked in Tatoeba sentences.
 
 Gold: Wiktionary, written by one template, phonemic (stops, no spirants). `tools/collapse_kab.py` folds spirants and unwritten emphasis.

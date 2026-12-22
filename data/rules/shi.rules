@@ -1,6 +1,7 @@
-// Tashelhit (Tashlhiyt, Shilha) in the Latin orthography of the linguists and of IRCAM's transcription. Source: Wikipedia, Shilha
-// language (phoneme tables, numerals), after Galand 1988 and Ridouane 2008: words may have no vowel at all, no schwa is written
-// or said as a vowel of its own, and there is no word stress (Roettger 2017).
+// Tashelhit (Tashlhiyt, Shilha) in the Latin orthography of the linguists and of IRCAM's transcription. Source:
+// Wikipedia, Shilha language (phoneme tables, numerals; Ridouane 2008 and Roettger 2017 are cited there): words may have
+// no vowel at all, no schwa is written
+// or said as a vowel of its own, and there is no word stress.
 // The spelling hides emphasis that spreads to unmarked letters (aram arˤam).
 name = Tashelhit
 alias = shi tashelhiyt tachelhit shilha

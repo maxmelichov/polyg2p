@@ -1,5 +1,6 @@
-// Kabyle (Taqbaylit) in the Latin orthography of Mammeri. Sources: Wikipedia, Kabyle language (phoneme table, table of spirants and
-// stops, assimilation); Naït-Zerrad, Grammaire moderne du kabyle (2001), for the conventions of the spelling.
+// Kabyle (Taqbaylit) in the Latin orthography of Mammeri. Sources: Wikipedia, Kabyle language (phoneme table, table of
+// spirants and stops, assimilation); the Epitran map kab-Latn (MIT). Number words from general knowledge, checked in
+// Tatoeba sentences.
 // The spelling hides that single b d g k t are spirants (β ð ʝ ç θ) except next to certain consonants, and that double ones are stops.
 // Not predicted: emphasis that the spelling leaves unmarked (acar aʃarˤ), the affricate reading of tt in the west (ts),
 // n + w read as bbʷ between words. Stress on the last syllable is an assumption, not measured.

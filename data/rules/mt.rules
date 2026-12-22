@@ -1,5 +1,5 @@
-// Maltese (standard). Sources: Borg & Azzopardi-Alexander, Maltese (1997) as summarised on Wikipedia (Maltese phonology,
-// Maltese alphabet), Wiktionary Appendix:Maltese pronunciation; number words CLDR rbnf (Unicode licence).
+// Maltese (standard). Letter values written from general knowledge, no source opened; checked against the dev part of
+// mlt_latn_broad. Number words: CLDR rbnf (Unicode licence).
 // għ and h are silent: they lengthen the vowel next to them, make a glide between vowels, and are ħ at the end of a word;
 // the pharyngeal colour of the vowels (older speech) is not written. Obstruents agree in voice and are voiceless at the end.
 // Not in the spelling: vowel length and stress (from the word shape: final iC uC are long, open penults of a i o u are long),

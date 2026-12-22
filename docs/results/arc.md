@@ -2,8 +2,9 @@
 
 Rule file `data/rules/arc.rules`: Aramaic of the Targums, the Talmud and the liturgy in Hebrew letters **with vowel points**, in the
 values of the Tiberian signs (begadkepat `v ɣ ð x f θ`, long consonants for the dagesh, vocal sheva `ə`), stress on the last
-syllable. Not the Ashkenazi or Sephardi school readings. Unpointed words come out as consonants. Numbers to 999,999 in
-the forms of Onkelos.
+syllable. Not the Ashkenazi or Sephardi school readings. Unpointed words come out as consonants. Numbers to 999,999. Letter values and
+number words written from general knowledge, no source opened; checked against the dev part of the gold (kaikki.org extract). Further
+reading (not consulted): Dalman, *Grammatik des jüdisch-palästinischen Aramäisch* (1905).
 
 **Status: indicative.** The gold (pointed headwords of the kaikki.org extract, `tools/kaikki_gold.py`) mixes academic,
 Sephardi (`d t ɡ` for `ð θ ɣ`) and Ashkenazi transcriptions and writes the points of the headword inconsistently.

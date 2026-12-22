@@ -1,6 +1,6 @@
-// Ge'ez (Classical Ethiopic) in fidel, read with the consonants of the grammars that the Tigrinya-speaking churches keep (ħ ʕ x) and
-// the merged sibilants of the church reading (ሠ s, ፀ sʼ). Sources: Wikipedia, Geʽez (phonology, numerals); Dillmann, Ethiopic
-// Grammar (1907, public domain). First order ɐ, fourth a.
+// Ge'ez (Classical Ethiopic) in fidel, read with the old consonants that the Tigrinya-speaking churches keep (ħ ʕ x) and
+// the merged sibilants of the church reading (ሠ s, ፀ sʼ). Letter values and number words written from general knowledge,
+// no source opened; checked against the dev part of the gold (kaikki.org extract). First order ɐ, fourth a.
 // The sixth order is a bare consonant or has ɨ, which the script does not show: ɨ opens a cluster at the start of a word and
 // between the second and third of three consonants; two consonants may end a word (ልብ lɨbb is not known to be long).
 // Consonant length is not written and not predicted. Stress on the last syllable but one.

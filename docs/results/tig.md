@@ -1,7 +1,9 @@
 # Tigre (`tig`)
 
 Rule file `data/rules/tig.rules`: fidel as Tigre is written in Eritrea, first order `ɐ`, fourth `a`, `ħ ʕ` kept, `ɨ` placed by syllable and
-sonority (`እግር` ʔɨɡɨr, `ከልብ` kɐlb). Consonant length is not written and not predicted. Numbers: the units, tens and the linking `ወ` were
+sonority (`እግር` ʔɨɡɨr, `ከልብ` kɐlb). Consonant length is not written and not predicted. Letter values written from general knowledge, no
+source opened. Further reading (not consulted): Raz, *Tigre Grammar and Texts* (1983). Numbers: the units, tens and the linking `ወ`
+were
 checked in Tatoeba sentences; 70 and 90 follow the pattern of the others.
 
 **Status: indicative.** The only public transcriptions found are 38 Wiktionary words by several editors, too few to measure anything well.

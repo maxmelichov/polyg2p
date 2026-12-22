@@ -1,9 +1,10 @@
 # Classical Syriac (`syc`)
 
 Rule file `data/rules/syc.rules`: pointed text in East or West Syriac vowels, the traditional eastern values (ā `ɑ` apart from
-ō `o`), after Nöldeke's grammar (1904). Unpointed words come out as consonants. When the dots of `b g d k p t` are missing they are
+ō `o`), written from general knowledge, no source opened. Unpointed words come out as consonants. When the dots of `b g d k p t` are missing they are
 read as soft after a vowel and hard when long. Added: long consonants after short vowels, schwa in clusters, stress on a closed
-last syllable, else on the one before. Numbers to 999,999 (Nöldeke § 148).
+last syllable, else on the one before. Numbers to 999,999, also from general knowledge. Further reading (not consulted): Nöldeke,
+*Compendious Syriac Grammar* (1904).
 
 **Status: indicative.** WikiPron keys its 8,000 Syriac rows by unpointed page titles; only 50 entries of the kaikki.org extract
 have a pointed headword (`tools/kaikki_gold.py`), too few to measure anything well.

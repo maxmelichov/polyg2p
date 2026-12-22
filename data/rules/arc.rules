@@ -1,6 +1,6 @@
 // Jewish Aramaic (Targum, Talmud, liturgy) in Hebrew letters WITH vowel points: the reading of the Tiberian signs, not the
-// Ashkenazi or Sephardi school pronunciations. Sources: Wikipedia (Tiberian vocalization, Jewish Babylonian Aramaic), Dalman,
-// Grammatik des jüdisch-palästinischen Aramäisch (1905, public domain). An unpointed word comes out as consonants.
+// Ashkenazi or Sephardi school pronunciations. Letter values and number words written from general knowledge, no source
+// opened; checked against the dev part of the gold (kaikki.org extract). An unpointed word comes out as consonants.
 // b g d k p t without a dagesh are v ɣ ð x f θ, a dagesh after a vowel is a long consonant, the sheva is ə at the start of
 // a word, after another sheva and under a long consonant. Stress on the last syllable. Vowel length is not written.
 name = Aramaic (Jewish, pointed)

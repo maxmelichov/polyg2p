@@ -1,6 +1,6 @@
-// Assyrian Neo-Aramaic (Sureth), the literary standard in vocalised East Syriac script. Sources: Wikipedia (Suret language,
-// Syriac alphabet), Maclean, Grammar of the Dialects of Vernacular Syriac (1895, public domain), Wiktionary's description of the
-// standard pronunciation. Reads the vowel points: a word written without them comes out as consonants.
+// Assyrian Neo-Aramaic (Sureth), the literary standard in vocalised East Syriac script. Letter values: the Epitran map
+// aii-Syrc (MIT) and the Wiktionary transcriptions tagged Standard; the rest is general knowledge, no description opened.
+// Reads the vowel points: a word written without them comes out as consonants.
 // Read as in the literary standard: heth is x, ayin ʕ, the soft letters w ɣ ð x θ (Urmi and Iraqi koine speech has t d for θ ð).
 // Not written: a consonant between a short vowel and a vowel is long, and a schwa opens clusters that rise in sonority.
 name = Assyrian Neo-Aramaic

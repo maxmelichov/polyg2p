@@ -1,8 +1,10 @@
 # Turoyo (`tru`, `tru-latn`)
 
 `data/rules/tru.rules` reads the pointed West Syriac script, `data/rules/tru-latn.rules` the Latin alphabet of the Surayt textbooks
-(`š č ž j ġ ḏ ṯ ḥ ṭ ṣ ḍ`, `c` or `ʿ` for ayin, `ë` ə). Tur Abdin Turoyo in its common features, after Jastrow's description and
-Wikipedia. Stress on the last syllable but one; endings that move it are not marked in either script. Numbers to 999,999;
+(`š č ž j ġ ḏ ṯ ḥ ṭ ṣ ḍ`, `c` or `ʿ` for ayin, `ë` ə). Tur Abdin Turoyo in its common features. Letter values and number words written
+from general knowledge, no source opened; the pointed script was checked against the dev part of the gold. Further reading (not
+consulted): Jastrow, *Laut- und Formenlehre des neuaramäischen Dialekts von Mīdin*. Stress on the last syllable but one; endings that
+move it are not marked in either script. Numbers to 999,999;
 the hundreds 400 to 900 are formed like the attested `tləθmo` 300 and need a speaker's check.
 
 **Status: indicative** (the Latin file: unmeasured; it shares the sounds and the stress). Gold: headwords with vowel points and

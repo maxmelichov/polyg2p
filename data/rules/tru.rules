@@ -1,5 +1,6 @@
-// Turoyo (Surayt) in pointed West Syriac script; tru-latn is the Latin alphabet of the textbooks. Sources: Wikipedia, Turoyo language; Jastrow,
-// Laut- und Formenlehre des neuaramäischen Dialekts von Mīdin (description of the sounds). Variety: Tur Abdin, common features.
+// Turoyo (Surayt) in pointed West Syriac script; tru-latn is the Latin alphabet of the textbooks. Letter values and
+// number words written from general knowledge, no source opened; checked against the dev part of the gold (Wiktionary,
+// category Turoyo lemmas). Variety: Tur Abdin, common features.
 // ā has become o. Stress on the last syllable but one; the article and verb endings that move it are not written apart.
 name = Turoyo
 alias = tru

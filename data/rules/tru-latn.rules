@@ -1,5 +1,6 @@
 // Turoyo in the Latin alphabet of the Surayt textbooks (Aramaic-Online, Šlomo Surayt): š č ž j ġ ḏ ṯ ḥ ṭ ṣ ḍ, c or ʿ for ayin, ë for
-// the short central vowel. Sounds and stress as in tru.rules.
+// the short central vowel. Sounds and stress as in tru.rules. Letter values and number words written from general
+// knowledge, no source opened.
 name = Turoyo (Latin)
 alias = surayt
 script = Latn
