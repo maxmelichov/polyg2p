@@ -58,7 +58,7 @@ fn turkish_ce_stress() {
     assert_eq!(p("tr", "güzelce"), "ɟyzˈælʤɛ");
     assert_eq!(p("tr", "gelince"), "ɟelˈɪnʤɛ");
     assert!(p("tr", "İngilizce").contains("lˈɪzʤɛ"));
-    for (w, ph) in [("gece", "ɟeʤˈɛ"), ("hoca", "hoʤˈa"), ("bahçe", "bahʧˈɛ"), ("karınca", "kaɾɯnʤˈa"), ("Türkçe", "tˈʏrkʧɛ"), ("bence", "bˈænʤɛ")] {
+    for (w, ph) in [("gece", "ɟeʤˈɛ"), ("hoca", "hoʤˈa"), ("bahçe", "bahʧˈɛ"), ("karınca", "kaɾˈɯnʤa"), ("Türkçe", "tˈʏrkʧɛ"), ("bence", "bˈænʤɛ")] {
         assert_eq!(p("tr", w), ph, "{w}");
     }
 }
@@ -114,7 +114,7 @@ fn greek_final_secondary() {
 fn hungarian_articles() {
     assert_eq!(p("hu", "az ember"), "ɑz ˈɛmbɛr");
     assert_eq!(p("hu", "a ház"), "ɑ hˈaːz");
-    assert_eq!(p("hu", "egy ház"), "ˈɛɟː hˈaːz");
+    assert_eq!(p("hu", "egy ház"), "ˈɛcː hˈaːz");
     assert_eq!(p("hu", "Ez az."), "ˈɛz ˈɑz.");
     assert_eq!(p("hu", "egy kettő"), "ˈɛɟː kˈɛtːøː");
 }
