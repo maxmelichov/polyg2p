@@ -71,7 +71,7 @@ fn everyday_sentences() {
     }
 }
 
-/// The noun / verb stress pairs the loaded model decides (the table holds a few pairs the model in the wheel does not have).
+/// The noun / verb stress pairs the loaded model decides.
 #[test]
 fn stress_pairs() {
     let g = engine();
@@ -92,7 +92,7 @@ fn stress_pairs() {
         }
     }
     eprintln!("stress pairs: {right}/{n}, {skipped} not covered");
-    // 146 of 168 with the model in the wheel (2026-12-22); most misses are a bare verb after a noun ("Chile exports copper")
+    // 179 of 201 with the model in the wheel (2026-12-22); most misses are a bare verb after a noun ("Chile exports copper")
     assert!(right * 100 >= n * 85, "{right}/{n}");
 }
 

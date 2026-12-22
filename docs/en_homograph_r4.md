@@ -1,15 +1,16 @@
 # English heteronym model, round 4: noun / verb stress pairs
 
 This is about an optional model file with share-alike training text, which is not in the Python wheel. The model in the wheel
-([sources](en_homograph_licence_notes.txt), [results](results/en.md)) is trained without that text and decides 96 of the 120 words below.
-Compared on 2026-12-22 (`tests/en_homograph_dev3.tsv`, which was the selection set of round 4):
+([sources](en_homograph_licence_notes.txt), [results](results/en.md)) is trained without that text and decides all 120 words below: 96 in its
+first network, 24 in an add-on made with the same `tools/homograph_addon.py`. Compared on 2026-12-22:
 
-- The model in the wheel reads 146 of the 168 sentences with a word it covers.
-- 24 words of round 4 stay open, with their dictionary reading in every sentence: absent, addresses, affix, combats, commune, contents,
-  dictate(s), essay(s), excise, mismatch, overflow(s), overlap(s), purport, rebound(s), recess, retakes, surcharge, traverse, uplift.
-  Their readings are in `data/en_homograph.tsv`; a model file with these rows, or an add-on network, decides them.
+- `tests/en_homograph_dev3.tsv`, the selection set of round 4: the model in the wheel reads 179 of 201 sentences, round 4 read 95.5%. Most of
+  its misses are a bare verb after a noun ("Chile exports copper", "The page updates by itself").
 - Four fixed readings by the word before (`to wound`, `went live`, `had better read`, `takes supplements`) are not in the code: the model
   decides every word. It gets seven of nine such sentences right, and "I would not wound him", "He is better read than most" wrong.
+
+Add-on: `train_homograph_clean.py POOL POS SENSE --pool-words --frames FRAMES --d 16 --hidden 64 --buckets 8192 --steps 3000 --seed-share 0.4`,
+then `homograph_addon.py BASE bag3.pt OUT --d 16 --hidden 64 --buckets 8192`.
 
 The rest of this page is the report of round 4.
 

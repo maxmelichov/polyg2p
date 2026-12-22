@@ -115,7 +115,7 @@ source, cut by sha256 before scoring and scored once. None of these sets is in t
 Words outside the dictionary, 6,000 WikiPron words, mostly names (a development set): polyg2p 47.6% with 14.1% phone errors, espeak-ng
 45.5% with 13.8%. So the two are about level on unknown names.
 
-The heteronym model (`en_homograph.g2p`, 2.1 MB, 313 words) is in the wheel. Without the file a heteronym keeps its dictionary
+The heteronym model (`en_homograph.g2p`, 2.2 MB, 337 words) is in the wheel. Without the file a heteronym keeps its dictionary
 reading.
 
 ## Speed

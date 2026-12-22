@@ -1,7 +1,9 @@
 English heteronym model in the wheel (en_homograph.g2p, 2026-12-22): training sources and licences
 
 Trainer: tools/train_homograph_clean.py (bag3 classifier of tools/train_homograph3.py). Pipeline: homograph_clean_pool.py (sentences),
-homograph_clean_pos.py and homograph_clean_sense.py (labels), homograph_clean_labels.py (one reading per sentence).
+homograph_clean_pos.py and homograph_clean_sense.py (labels), homograph_clean_labels.py (one reading per sentence). The file holds two networks:
+one for 313 words and an add-on for 24 more (tools/homograph_addon.py), trained on sentences of the same pool and Tatoeba that hold one of the 24
+words, part-of-speech labels only, and the author-written frames of tools/homograph_seed_r4.py.
 
 Training text (none of it share-alike or non-commercial; no Wikipedia text; no sentence of a published heteronym set)
 - Tatoeba English sentences: CC BY 2.0 FR.
@@ -10,7 +12,7 @@ Training text (none of it share-alike or non-commercial; no Wikipedia text; no s
 - Common Pile Project Gutenberg books and US Government Publishing Office documents: public domain in the US.
 - Common Voice English sentence-collector text: CC0 1.0.
 - tools/homograph_seed_en.tsv, homograph_seed_en_r3.tsv, homograph_seed_en_r4.tsv, data/en_homograph.tsv, data/en_classes.tsv: author-written.
-Sentences equal to, or sharing an 8-word window with, a sentence of the evaluation sets below or of tests/en_homograph_cases*.tsv were removed
+Sentences equal to, or sharing an 8-word window with, a sentence of the evaluation sets below or of tests/en_homograph_cases*.tsv, en_homograph_dev3.tsv were removed
 (train_homograph_clean.py --held).
 
 Labelling models (training time only, never shipped)
