@@ -18,7 +18,7 @@ pass are `am.rs`'s.
    The sixth-order `እ` is a bare `ʔ` like any bare consonant (`ምእሳር mɨʔsar`), and a carrier with a vowel keeps its stop after a
    consonant (`መልኣኽ mɐlʔax`).
 5. Proclitics for the three stems kept from Amharic's `STEMS` list: `ን ብ ዝ ከ ዘ` (`ክልተ`, `ሽድሽተ`, `ኤርትራ`).
-6. Digits and symbols are not read (Tigrinya number words are not tabulated here): they are word boundaries.
+6. ASCII digits are read as Tigrinya number words: the parts of a compound number each take the coordinating `-ን` (`ሱሳን ክልተን` 62, `ሽሕን ትሽዓተ ሚእትን ሰማንያን ሓደን` 1981), a one-part number none (`ዓሰርተ ሓሙሽተ` 15, `ክልተ ሽሕ` 2000); a decimal point is `ነጥቢ` and the digits after it are read one by one (`3.14` `ሰለስተ ነጥቢ ሓደ ኣርባዕተ`); the thousands separator is the comma (`25,000`), and a dot separates thousands only when there are two or more of them (`1.250.000`) or one before `000` (`5.000`), so `3.141` is a decimal; `%` `$` `€` `£` `°` are `ሚእታዊ ዶላር ዩሮ ፓውንድ ዲግሪ`. A proclitic written against the digits (`ብ13`) keeps its vowel (`bɨ`); the same letter after them (`5ን`) is the suffix and does not. Ethiopic numerals (`፭`, `፳፻፱`) are read as the numbers they stand for; other symbols are not read.
 
 Gemination is not written in fidel and is not predicted: no sourced Tigrinya table exists and none is guessed.
 Spirantisation of `k`/`q` after a vowel is not written either and not predicted.
