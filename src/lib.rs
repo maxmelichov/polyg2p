@@ -169,6 +169,10 @@ pub enum Lang {
     Hy,
     Ka,
     Vi,
+    /// Vietnamese, Saigon standard (espeak's vi-vn-x-south)
+    ViSouth,
+    /// Vietnamese, Hue (espeak's vi-vn-x-central)
+    ViCentral,
     Ko,
     /// Latin American Spanish (espeak's es-419): seseo, yeísmo
     EsLa,
@@ -299,6 +303,8 @@ impl Lang {
             "ko" | "kor" => Some(Lang::Ko),
             "ja" | "jpn" | "ja-jp" | "ja_jp" => Some(Lang::Ja),
             "vi" | "vie" => Some(Lang::Vi),
+            "vi-vn-x-south" | "vi-sgn" | "vi-south" => Some(Lang::ViSouth),
+            "vi-vn-x-central" | "vi-hue" | "vi-central" => Some(Lang::ViCentral),
             "ka" | "kat" => Some(Lang::Ka),
             "hy" | "hye" => Some(Lang::Hy),
             "kk" | "kaz" => Some(Lang::Kk),
@@ -347,10 +353,20 @@ impl Lang {
         })
     }
 
+    /// The Vietnamese standard a regional code selects (`None` for plain `vi`, Hanoi, and other languages).
+    pub fn vi_region(self) -> Option<vi::Region> {
+        match self {
+            Lang::ViSouth => Some(vi::Region::South),
+            Lang::ViCentral => Some(vi::Region::Central),
+            _ => None,
+        }
+    }
+
     /// The engine a dialect code runs on (es-419 uses the Spanish rules).
     pub fn base(self) -> Lang {
         match self {
             Lang::EsLa => Lang::Es,
+            Lang::ViSouth | Lang::ViCentral => Lang::Vi,
             l if l.accent().is_some() => Lang::En,
             l => l,
         }
@@ -372,7 +388,7 @@ impl Lang {
     }
 
     /// Every language code the crate knows, in a stable order.
-    pub const ALL: &[Lang] = &[Lang::En, Lang::EnGb, Lang::EnAu, Lang::EnNz, Lang::EnIn, Lang::EnSc, Lang::EnIe, Lang::EnCa, Lang::Es, Lang::EsLa, Lang::It, Lang::De, Lang::Ru, Lang::Fr, Lang::Pt, Lang::Pl, Lang::Uk, Lang::Tr, Lang::Nl, Lang::Cs, Lang::El, Lang::Ro, Lang::Hu, Lang::Fi, Lang::Sv, Lang::Id, Lang::Ca, Lang::Ar, Lang::ArLev, Lang::ArLb, Lang::ArSy, Lang::ArJo, Lang::ArPs, Lang::ArPsRural, Lang::ArEg, Lang::ArSaid, Lang::ArGulf, Lang::ArNajd, Lang::ArHijz, Lang::ArBh, Lang::ArOm, Lang::ArBdw, Lang::ArIq, Lang::ArYe, Lang::ArSd, Lang::ArMa, Lang::ArDz, Lang::ArTn, Lang::ArLy, Lang::Am, Lang::Bg, Lang::Da, Lang::Et, Lang::Hr, Lang::Lt, Lang::Lv, Lang::Sk, Lang::Sl, Lang::Ti, Lang::Sw, Lang::Ha, Lang::Zu, Lang::Xh, Lang::Af, Lang::Rw, Lang::Sn, Lang::Om, Lang::Hi, Lang::Mr, Lang::Ne, Lang::Bn, Lang::Pa, Lang::Gu, Lang::Ta, Lang::Te, Lang::Kn, Lang::Ml, Lang::Si, Lang::Ko, Lang::Lb, Lang::Be, Lang::Mn, Lang::La, Lang::Eo, Lang::Ms, Lang::Tl, Lang::Sq, Lang::Az, Lang::Uz, Lang::Kk, Lang::Hy, Lang::Ka, Lang::Vi, Lang::Ja];
+    pub const ALL: &[Lang] = &[Lang::En, Lang::EnGb, Lang::EnAu, Lang::EnNz, Lang::EnIn, Lang::EnSc, Lang::EnIe, Lang::EnCa, Lang::Es, Lang::EsLa, Lang::It, Lang::De, Lang::Ru, Lang::Fr, Lang::Pt, Lang::Pl, Lang::Uk, Lang::Tr, Lang::Nl, Lang::Cs, Lang::El, Lang::Ro, Lang::Hu, Lang::Fi, Lang::Sv, Lang::Id, Lang::Ca, Lang::Ar, Lang::ArLev, Lang::ArLb, Lang::ArSy, Lang::ArJo, Lang::ArPs, Lang::ArPsRural, Lang::ArEg, Lang::ArSaid, Lang::ArGulf, Lang::ArNajd, Lang::ArHijz, Lang::ArBh, Lang::ArOm, Lang::ArBdw, Lang::ArIq, Lang::ArYe, Lang::ArSd, Lang::ArMa, Lang::ArDz, Lang::ArTn, Lang::ArLy, Lang::Am, Lang::Bg, Lang::Da, Lang::Et, Lang::Hr, Lang::Lt, Lang::Lv, Lang::Sk, Lang::Sl, Lang::Ti, Lang::Sw, Lang::Ha, Lang::Zu, Lang::Xh, Lang::Af, Lang::Rw, Lang::Sn, Lang::Om, Lang::Hi, Lang::Mr, Lang::Ne, Lang::Bn, Lang::Pa, Lang::Gu, Lang::Ta, Lang::Te, Lang::Kn, Lang::Ml, Lang::Si, Lang::Ko, Lang::Lb, Lang::Be, Lang::Mn, Lang::La, Lang::Eo, Lang::Ms, Lang::Tl, Lang::Sq, Lang::Az, Lang::Uz, Lang::Kk, Lang::Hy, Lang::Ka, Lang::Vi, Lang::ViSouth, Lang::ViCentral, Lang::Ja];
 
     pub fn code(self) -> &'static str {
         match self {
@@ -468,6 +484,8 @@ impl Lang {
             Lang::Hy => "hy",
             Lang::Ka => "ka",
             Lang::Vi => "vi",
+            Lang::ViSouth => "vi-vn-x-south",
+            Lang::ViCentral => "vi-vn-x-central",
             Lang::Ko => "ko",
             Lang::Ja => "ja",
         }
@@ -570,7 +588,7 @@ impl Lang {
             Lang::Kk => kk::IMPLEMENTED,
             Lang::Hy => hy::IMPLEMENTED,
             Lang::Ka => ka::IMPLEMENTED,
-            Lang::Vi => vi::IMPLEMENTED,
+            Lang::Vi | Lang::ViSouth | Lang::ViCentral => vi::IMPLEMENTED,
             Lang::Ko => ko::IMPLEMENTED,
             Lang::Ja => true,
         }
@@ -841,6 +859,9 @@ impl G2p {
             parts.retain(|p| !p.is_empty());
             return parts.join(" ");
         }
+        if let Some(r) = lang.vi_region() {
+            return vi::with_region(r, || self.phonemize_plain(text, Lang::Vi, None));
+        }
         let out = self.phonemize_plain(text, lang.base(), lang.accent());
         match lang {
             Lang::EsLa => es::latin_american(&out),
@@ -971,7 +992,8 @@ impl G2p {
             use unicode_normalization::UnicodeNormalization;
             return self.phonemize_words(&text.nfc().collect::<String>(), lang);
         }
-        self.plain_outs(text, lang.base(), lang.accent())
+        let outs = || self.plain_outs(text, lang.base(), lang.accent());
+        lang.vi_region().map_or_else(outs, |r| vi::with_region(r, outs))
             .into_iter()
             .filter(|o| !o.src.is_empty())
             .map(|o| (o.src, fold::fold(o.ph.trim_start_matches('\u{0}'))))
@@ -1092,7 +1114,7 @@ impl G2p {
             Lang::Kk => kk::join(&mut outs),
             Lang::Hy => hy::join(&mut outs),
             Lang::Ka => ka::join(&mut outs),
-            Lang::Vi => vi::join(&mut outs),
+            Lang::Vi | Lang::ViSouth | Lang::ViCentral => vi::join(&mut outs),
             Lang::Ko => ko::join(&mut outs),
             // Japanese does not use the word pipeline (see `phonemize`)
             Lang::Ja => {}
@@ -1545,7 +1567,7 @@ impl G2p {
                 Lang::Kk => kk::word(&lw),
                 Lang::Hy => hy::word(&lw),
                 Lang::Ka => ka::word(&lw),
-                Lang::Vi => vi::word(&lw),
+                Lang::Vi | Lang::ViSouth | Lang::ViCentral => vi::word(&lw),
                 Lang::Ko => ko::word(&lw),
                 Lang::Ja => String::new(),
             }

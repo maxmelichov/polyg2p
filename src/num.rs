@@ -309,7 +309,7 @@ fn expand_plain(tok: &str, lang: Lang, _prev: &str, next: &str, out: &mut Vec<St
             Lang::Kk => kk::DECIMAL,
             Lang::Hy => hy::DECIMAL,
             Lang::Ka => ka::DECIMAL,
-            Lang::Vi => vi::DECIMAL,
+            Lang::Vi | Lang::ViSouth | Lang::ViCentral => vi::DECIMAL,
             Lang::Ko => ko::DECIMAL,
             // Japanese numbers are read sentence by sentence in ja.rs
             Lang::Ja => "",
@@ -563,7 +563,7 @@ pub fn cardinal(n: u128, lang: Lang) -> Vec<String> {
         Lang::Kk => kk::cardinal(n),
         Lang::Hy => hy::cardinal(n),
         Lang::Ka => ka::cardinal(n),
-        Lang::Vi => vi::cardinal(n),
+        Lang::Vi | Lang::ViSouth | Lang::ViCentral => vi::cardinal(n),
         Lang::Ko => ko::cardinal(n),
         Lang::Ja => Vec::new(),
     }
