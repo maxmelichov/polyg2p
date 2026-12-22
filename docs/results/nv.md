@@ -4,7 +4,8 @@ Diné bizaad in the standard alphabet. Tones are Chao letters at the end of the 
 
 Notation (`tools/collapse_nv.py`): the gold writes tones as accents on the vowels, ours stand after the syllable; the function converts one to the other (nothing is dropped, tones are scored). hw is written hw / hʷ / xʷ, dl as tl / tɬ. The raw column counts every tone mark as an error and says nothing.
 
-Numbers to 999,999,999 after languagesandnumbers.com. No word for the decimal mark or for % was found.
+Numbers to 999,999,999 after languagesandnumbers.com, checked against the Wiktionary number module and Wikipedia "Navajo
+grammar", section Numerals. No word for the decimal mark or for % was found.
 
 Letter values written from general knowledge, no source opened; checked against the dev part of nav_latn_broad.
 No espeak voice.

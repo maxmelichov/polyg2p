@@ -13,3 +13,7 @@ syllabic consonants (`l̩` = `əl`), the vowel colours, and final length that on
 | **test** (one look) | 126 | 72.2% / 13.7% | **98.4% / 0.4%** |
 
 Against the phonemic gold (`tzm_tfng_broad`) use `zgh`. No espeak voice. Latin spelling is not read by this file.
+
+Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Central Atlas Tamazight" (M. Ennaji), and Wikipedia "Central
+Atlas Tamazight grammar", section Numerals: Berber 1 and 2, Arabic words above.
+

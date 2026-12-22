@@ -14,3 +14,7 @@ It writes `ɣ x` for `ʁ χ` and a double letter for a long consonant (`tools/co
 | **test** (one look) | 126 | 63.5% / 18.1% | **99.2% / 0.2%** |
 
 The spelling is phonemic, so this measures the letter table, not the accent of a speaker. No espeak voice.
+
+Numbers: ⵙⵉⵎⵔⴰⵡ ⴷ ⵙⵉⵏ 22, ⴽⵕⴰⵎⵔⴰⵡ 30, ⵙⵎⵎⵓⵎⵔⴰⵡ 50, ⵙⵎⵎⵓⵙⵜ ⵜⵎⴰⴹ 500, ⴽⴽⵓⵥ ⵉⴷ ⵎⵍⵢⵓⵏ as in Tatoeba and the FLORES-200 sentences; ⵜⴰⵎⵔⴰⵡ 80
+follows the pattern.
+

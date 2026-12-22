@@ -6,6 +6,8 @@ Notation: part of the gold leaves the open vowels next to q out (`tools/collapse
 
 Sources: Wikipedia (Ayacucho Quechua, Help:IPA/Quechua). The test set is small (11 words): indicative only.
 
+Numbers: Unicode CLDR (common/rbnf/qu.xml), Wikipedia "Southern Quechua", section Numbers, and the Wiktionary number module for Quechua.
+
 ## Scores
 
 Gold: quy_wikt. Word accuracy / phone error rate, split by sha256(word) % 5 (2026-12-22).

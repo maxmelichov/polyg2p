@@ -12,3 +12,7 @@ source opened.
 | test (one look) | 7 | 71.4% / 14.3% | 71.4% / 10.0% |
 
 The gap is notation (`æː aː a`, `ɾ r`; `tools/collapse_tig.py`). No espeak voice.
+
+Numbers: Wikipedia "Tigre language", section Numerals, and Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Tigre" (R.
+Hetzron); the spellings ዕስረ ወሐምስ, ምእት, አልፍ, ሚልዮን as in the Tatoeba sentences.
+

@@ -15,3 +15,12 @@ ways; `tools/collapse_shi.py` folds both.
 | **test** (one look) | 100 | 83.0% / 4.7% | **95.0% / 1.2%** |
 
 What is left is emphasis spreading to a letter without a dot (`anẓar` anzˤarˤ), which the gold marks in some words only. No espeak voice.
+
+Numbers: Wikipedia "Shilha language", section Numerals: Berber 1 to 19 (sin d mraw 12), Arabic tens with the Arabic unit first (xmsa w ɛcrin
+25), miya, snat id miya 200, alf, sin walfiwn 2000. An older count by twenties (sin idaw ɛcrin 40) is in the Wiktionary number module and
+Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Tachelhit".
+
+
+## Known gaps
+
+* The count by twenties (`sin idaw ɛcrin` 40, `kraḍ idaw ɛcrin` 60) is also in use and is not read out.

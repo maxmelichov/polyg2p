@@ -2,7 +2,8 @@
 // a long vowel. Tones are Chao letters at the end of the syllable: high ˥, low ˩, falling ˥˩ (áa), rising ˩˥ (aá).
 // b d g j dz dl are voiceless unaspirated, t k ch ts tł aspirated. s, z, sh, zh before h and gh stay two sounds.
 // Letter values written from general knowledge, no source opened; checked against the dev part of nav_latn_broad.
-// Numbers: languagesandnumbers.com (naadįįłaʼ 21, tádiin dóó baʼąą łaʼ 31, neeznádiin, mííl).
+// Numbers: languagesandnumbers.com (naadįįłaʼ 21, tádiin dóó baʼąą łaʼ 31, neeznádiin, mííl), checked against the
+// Wiktionary number module and Wikipedia "Navajo grammar", section Numerals.
 name = Navajo
 alias = nav
 script = Latn
