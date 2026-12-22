@@ -1,0 +1,197 @@
+// Abkhaz, literary standard (Abzhywa), Cyrillic orthography (letters ԥ ӷ of 1996 and older ҧ ҕ).
+// Sources: Wikipedia "Abkhaz phonology", "Abkhaz alphabet" (after Hewitt 1979, Chirikba 2003); numbers: V. Chirikba in
+// E. Chan, Numeral systems of the world, and Omniglot. The spelling writes every consonant: ь is palatal (after ж ш џ ч
+// it makes the plain postalveolar), ә the labialisation. и у are j w next to a vowel.
+// Not shown by the spelling: stress, which is contrastive and moves inside the paradigm.
+name = Abkhaz
+alias = abk ab-ge abkhazian
+script = Cyrl
+gold = abk_cyrl_narrow abk_cyrl_broad
+decimal = акәаԥ
+minus = минус
+
+[classes]
+V = а е о ы и у э
+P = a e o ə i u aː
+
+// Latin lookalikes met inside Cyrillic words
+HL = a e o p c x y k m t
+HC = а е о р с х у к м т
+
+[pre]
+{HL} > {HC}
+ҧ > ԥ
+ҕ > ӷ
+я > иа
+ю > иу
+ё > ио
+щ > шь
+́ > 0
+[’ʼ′] > '
+
+[map]
+а > a
+аа > aː
+б > b
+в > v
+г > ɡ
+гь > ɡʲ
+гә > ɡʷ
+ӷ > ʁ
+ӷь > ʁʲ
+ӷә > ʁʷ
+д > d
+дә > dʷ
+е > e
+ж > ʐ
+жь > ʒ
+жә > ʒʷ
+з > z
+ӡ > d͡z
+ӡә > d͡ʑʷ
+и > i
+и > j / #_{V} | {V}_
+и > ij / _{V}
+к > kʼ
+кь > kʲʼ
+кә > kʷʼ
+қ > kʰ
+қь > kʲʰ
+қә > kʷʰ
+ҟ > qʼ
+ҟь > qʲʼ
+ҟә > qʷʼ
+л > l
+ль > lʲ
+м > m
+н > n
+о > o
+п > pʼ
+ԥ > pʰ
+р > r
+с > s
+т > tʼ
+тә > tʷʼ
+ҭ > tʰ
+ҭә > tʷʰ
+у > u
+у > w / #_{V} | {V}_
+у > əw / _{V}
+ф > f
+х > χ
+хь > χʲ
+хә > χʷ
+ҳ > ħ
+ҳә > ħʷ
+ц > t͡sʰ
+цә > t͡ɕʷʰ
+ҵ > t͡sʼ
+ҵә > t͡ɕʷʼ
+ч > t͡ʃʰ
+ҷ > t͡ʃʼ
+ҽ > t͡ʂʰ
+ҿ > t͡ʂʼ
+ш > ʂ
+шь > ʃ
+шә > ʃʷ
+// letters for the sounds of the Bzyp dialect
+ҫ > ɕ
+ҫә > ɕʷ
+ҙ > ʑ
+ҙә > ʑʷ
+ць > t͡ɕʰ
+ҵь > t͡ɕʼ
+ӡь > d͡ʑ
+х' > χˤ
+х'ә > χˤʷ
+ы > ə
+ҩ > ɥ
+џ > d͡ʐ
+џь > d͡ʒ
+э > e
+й > j
+ь > 0
+ъ > 0
+ә > 0
+
+[stress]
+// last syllable when it is closed or the masdar ending -ра, else the one before it
+-1 / _~# | r_#
+// у after a consonant is ə + w, whose ə is not stressed: аԥсуа ˈapʰsəwa
+-3 / _{*}*əwa#
+-2
+
+[words]
+ш-зы ʂəkʷʰsazˈə
+// the numerals ending in -ба and жәа have final stress (Chirikba)
+ҩба ɥbˈa
+ааба aːbˈa
+жәаба ʒʷabˈa
+ҩажәа ɥaʒʷˈa
+ҩажәи ɥaʒʷˈi
+ҩынҩажәа ɥənɥaʒʷˈa
+хынҩажәа χənɥaʒʷˈa
+ԥшьынҩажәа pʰʃənɥaʒʷˈa
+
+[num]
+%main
+0: ноль
+1: акы
+2: ҩба
+3: хԥа
+4: ԥшьба
+5: хәба
+6: фба
+7: быжьба
+8: ааба
+9: жәба
+10: жәаба
+11: жәеиза
+12: жәаҩа
+13: жәаха
+14: жәиԥшь
+15: жәохә
+16: жәаф
+17: жәибжь
+18: жәаа
+19: зеижә
+20: ҩажәа
+21/20: ҩажәи >>
+40/20: ҩынҩажәа
+41/20: ҩынҩажәи >>
+60/20: хынҩажәа
+61/20: хынҩажәи >>
+80/20: ԥшьынҩажәа
+81/20: ԥшьынҩажәи >>
+100: шәкы
+101/100: шәи >>
+200: ҩышә[и >>]
+300: хышә[и >>]
+400: ԥшьышә[и >>]
+500: хәышә[и >>]
+600: фышә[и >>]
+700: быжьшә[и >>]
+800: аашә[и >>]
+900: жәшә[и >>]
+1000: зқьы
+1001/1000: зқьи >>
+2000: ҩнызқь[и >>]
+3000: хнызқь[и >>]
+4000: ԥшьнызқь[и >>]
+5000: хәнызқь[и >>]
+6000: фнызқь[и >>]
+7000: быжьнызқь[и >>]
+8000: аанызқь[и >>]
+9000: жәнызқь[и >>]
+10000/1000: жәанызқь[и >>]
+11000/1000: << нызқь[и >>]
+100000/1000: шәнызқь[и >>]
+101000/1000: << нызқь[и >>]
+1000000: миллионк[и >>]
+2000000: << миллион[и >>]
+
+[symbols]
+% = процент
++ = плиус
+€ = евро
+$ = доллар
