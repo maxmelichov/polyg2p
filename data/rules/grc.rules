@@ -1,12 +1,13 @@
 // Ancient Greek, Attic of the 5th century BC (polytonic spelling).
-// Reconstruction: W. S. Allen, Vox Graeca (3rd ed., 1987), as in Wiktionary's "5th BCE Attic" line and the
-// Wikipedia article "Ancient Greek phonology": θ φ χ are aspirated stops, ζ is zd, η ω are ɛː ɔː, ει ου are eː uː,
+// Sounds: https://en.wikipedia.org/wiki/Ancient_Greek_phonology and the "5th BCE Attic" line that Wiktionary writes
+// ( https://en.wiktionary.org/wiki/Module:grc-pronunciation ): θ φ χ are aspirated stops, ζ is zd, η ω are ɛː ɔː, ει ου are eː uː,
 // υ is y, the diphthongs αι οι αυ ευ ᾳ ῃ ῳ keep their glide, and the accent is a pitch: acute on a short vowel á,
 // rising on a long one ǎː, circumflex âː. The accented vowel also gets the stress mark ˈ; a grave accent is the
 // lowered acute: ˈ without a pitch mark, and nothing on a word of one syllable (καὶ, τὸν).
 // What the spelling does not show is the length of α ι υ. A macron or breve is read when written; without one the
 // vowel is long under a circumflex or with an iota subscript, in the last syllable after an acute on a long penult
 // (χώρα, the accent rule excludes a short one there), and in the frequent endings listed below. Elsewhere it is short.
+// Numbers: https://en.wiktionary.org/wiki/Appendix:Ancient_Greek_numerals (Attic forms, neuter), μῡριάδες from https://en.wiktionary.org/wiki/μυριάς .
 name = Ancient Greek (Attic)
 alias = grc-att grc-x-attic
 script = Grek
@@ -115,7 +116,8 @@ M = p t k pʰ tʰ kʰ
 4 > 0
 // a grave on a word of one syllable is no accent
 3 > 0 / #{K}*{VV}_5?{K}*#
-// Length of α ι υ (6 = long), from the lexica (LSJ). Endings, by the place of the accent:
+// Length of α ι υ (6 = long), found on the development words of the gold and general knowledge; no dictionary was opened.
+// Endings, by the place of the accent:
 α > α6 / [ιρ]1_ν?# | 1{K}*ρ_ν?# | [ιε]1_σ# | 1{K}*[ρσλμξψ]_σ# | ι1τ_σ# | τα1τ_σ# | [αιεη]1ν_σ#
 α > α6 / [ιρ]_1ν?# | {K}_1σ#
 // participles in -σας -σασα
@@ -232,7 +234,6 @@ keep = first
 none
 
 [num]
-0: οὐδέν
 1: ἕν
 2: δύο
 3: τρία
@@ -246,7 +247,7 @@ none
 11: ἕνδεκα
 12: δώδεκα
 13: τρεισκαίδεκα
-14: τέτταρα καὶ δέκα
+14: τεσσαρεσκαίδεκα
 15: πεντεκαίδεκα
 16: ἑκκαίδεκα
 17: ἑπτακαίδεκα
