@@ -1,9 +1,9 @@
 # Sinhala (`si`)
 
-Rules only (`src/si.rs`; Sinhala's block layout differs from the other abugidas, so it has its own decoder).
+A letter tagger, with rules as the fallback (`src/si.rs`; Sinhala's block layout differs from the other abugidas, so it has its own decoder).
 Notation is espeak-ng's.
 
-## Rules
+## Rules (fallback)
 
 * The al-lakuna is written, so the inherent vowel is read wherever it shows: `ɐ` in the first syllable and `ə`
   after it (espeak's pattern). The `a` / `ə` choice is lexical in Sinhala and the gold mixes them, so the
@@ -11,6 +11,29 @@ Notation is espeak-ng's.
 * Prenasalised letters `ඟ ඦ ඬ ඳ ඹ` are `ŋɡ ɲdʒ ɳɖ nd mb`; aspirates (`ඛ ඝ ඡ ඣ ඨ ඪ ථ ධ ඵ භ`) are the plain stops;
   `ෂ ශ` are `ʃ`; `ණ ළ` are read `n l` (the gold writes `n l`); a doubled consonant is long (`ස්ස sː`).
 * Stress on the first syllable (espeak writes secondary stress too; not written here).
+
+## 2026-12-22: letter tagger, number stems
+
+Words are read by a letter tagger (`src/lettag.rs`): every letter picks a phone string out of the ones a dictionary shows for
+it, by an averaged perceptron over the letters around it and the readings already chosen, with beam search. The model
+(`data/si.ltag`, about 0.6 MB, compiled in) was trained by `src/bin/lettag_train.rs` on four fifths of the Sinhala pronunciation dictionary of
+Google's language-resources (CC BY 4.0, see NOTICE; `tools/google_lex.py` converts it). The words are split by sha256(word) % 5:
+bucket 0 is `test` and was neither trained on nor looked at. The rules below read only what holds a letter the model does not know.
+
+Two habits of the source were taken out before training and scoring: a consonant doubled before another one, and word-final long vowels
+written long or short at random (length follows the spelling).
+
+| set | before | after | espeak-ng |
+|---|---|---|---|
+| Google dictionary, test (8 366 words, scored once) | 71.3% | 94.4% | 45.9% |
+| Wiktionary broad, 378 | 88.1% | 88.1% | 82.0% |
+| Wiktionary narrow, 621 | 85.8% | 85.7% | 83.4% |
+
+The gain is mostly the choice of `ɐ` / `ə` (`අංකයක් ɐŋkəjɐk`, was `ɐŋkəjək`), which the Wiktionary score merges.
+Numbers: what multiplies දහස, ලක්ෂ, කෝටි takes its stem form (`තුන් දහස්`, `එක් ලක්ෂ`, `හතළිස් පන් දහස්`), and a minus sign is read (`ඍණ`).
+Google verbaliser cardinals, test: 50.0% -> 98.3% of 58. That data adds `-යි` to the digits of a decimal (`බින්දුවයි දශම පහ`); ours do not.
+
+Weak: loans and names outside the dictionary.
 
 ## Accuracy vs Wiktionary (WikiPron `sin_sinh_broad.tsv`)
 

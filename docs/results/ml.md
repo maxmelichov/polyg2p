@@ -12,6 +12,15 @@ vowel, `ɨ` for the closing chandrakkala, `c ɟ`, `ɾ r`, `ɻ ɭ ɳ`, `ʈ ɖ`).
 * `ം` is homorganic before a stop and `m` finally; `ന` is dental `n̪` before a dental stop; `ഴ ɻ`, `ള ɭ`,
   `റ r`, `ര ɾ`, `ഫ f`; stress on the first syllable.
 
+## 2026-12-22: palatal kk
+
+The `ക്ക` of the verb endings `-ിക്കുക -ിക്കും -ിക്കുന്നു -യ്ക്കുക` is palatal, `kːj` (`ചിരിക്കുക ciɾikːjuɡɐ`): Wiktionary has it in 380 of 416 infinitives in `-ിക്കുക` and in all 49 in
+`-യ്ക്കുക`. The noun-initial `ക്ക` of `അടിക്കുറിപ്പ്` is not.
+
+| set | before | after | espeak-ng |
+|---|---|---|---|
+| Wiktionary, all 9 455 (tuned on) | 91.0% | 94.6% | 60.1% |
+
 ## Accuracy vs Wiktionary (WikiPron `mal_mlym_broad.tsv`, 9 455 words after the letters-only filter)
 
 `tools/collapse_ml.py` is the Telugu collapse (vowel-quality pairs including `ɨ/u`, glide marks, `ɾ/r`, palatal

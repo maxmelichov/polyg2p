@@ -20,6 +20,19 @@ Rules only (`src/pa.rs` on `src/indic.rs`). Notation is espeak-ng's.
 * Schwa: final dropped, medial dropped left to right in VC_CV (never in the first syllable, never straight
   after a dropped one). Nukta letters `ਸ਼ ਖ਼ ਗ਼ ਜ਼ ਫ਼ ਲ਼ ੜ` = `ʃ x ɣ z f ɭ ɽ`. Stress on the first syllable.
 
+## 2026-12-22: vowels next to a lost ਹ
+
+`-ਹਿ` is `ɛː` (`ਸ਼ਹਿਰ ʃɛː˥ɾ`), `-ਹੁ` `ɔː` (`ਬਹੁਤ bɔː˥t`), `ਿਹ` `eː` (`ਇਹ eː˥`), `ੁਹ` `oː` (`ਉਹ oː˥`), all with the high tone; `ਹ` is read before a long vowel (`ਬਿਹਾਰ bɪɦaːɾ`), but not after `ੁ`.
+
+| set | before | after | espeak-ng |
+|---|---|---|---|
+| Wiktionary, all 1 360 (tuned on), tone dropped | 83.2% | 85.6% | 32.1% |
+| the same, tone class of the word (high / low / none) | 93.2% | 94.4% | not measured |
+| schwa slots of a dictionary list, test (4 384 words, scored once), all / medial | 91.1% / 91.5% | 91.1% / 91.5% | not measured |
+
+The dictionary list comes from the data of Arora et al. 2020 (evaluation only). Words with `ਹਿ ਹੁ ਿਹ ੁਹ` are left out of it, because the output has one
+vowel where the list has two slots; so it shows only that nothing else moved. No open tone lexicon was found.
+
 ## Accuracy vs Wiktionary (WikiPron `pan_guru_broad.tsv`, 1 360 words after the letters-only filter)
 
 `tools/collapse_pa.py` (tone dropped unless `PA_TONE` is set) drops the gold's reduced schwa (`ə̆`, `ᵊ`), length and centring

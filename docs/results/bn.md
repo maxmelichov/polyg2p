@@ -1,8 +1,8 @@
 # Bengali (`bn`)
 
-Rules only (`src/bn.rs` on `src/indic.rs`). Notation is espeak-ng's (`ɔ`, `ɟ`, `tʃ`, `ɾ`, `kʰ`, `æ`).
+A letter tagger, with rules (`src/bn.rs` on `src/indic.rs`) as the fallback. Notation is espeak-ng's (`ɔ`, `ɟ`, `tʃ`, `ɾ`, `kʰ`, `æ`).
 
-## Rules
+## Rules (fallback)
 
 * Inherent vowel `ɔ`, raised to `o` when the next vowel is `i` / `u`.
 * Final inherent vowel dropped after a single consonant; kept after a conjunct, in `-ীয় -িত`, and in a
@@ -13,6 +13,37 @@ Rules only (`src/bn.rs` on `src/indic.rs`). Notation is espeak-ng's (`ɔ`, `ɟ`,
   (`এই ej`); `ওয়` is `w`; `ক্ষ` `kkʰ`; `জ্ঞ` `ɡɡ`; `র্য` `ɾɟ`; other `C্য` doubles the consonant, and
   word-initially `C্য` + `া` / inherent vowel is `æ`; `স` is `s` before a dental/labial in a conjunct, `ʃ` elsewhere.
 * `ং` `ŋ`; `ঁ` nasalises the vowel. Stress: first syllable only (espeak also writes secondary stress).
+
+## 2026-12-22: letter tagger, Bangladeshi standard
+
+Words are read by a letter tagger (`src/lettag.rs`): every letter picks a phone string out of the ones a dictionary shows for
+it, by an averaged perceptron over the letters around it and the readings already chosen, with beam search. The model
+(`data/bn.ltag`, about 0.6 MB, compiled in) was trained by `src/bin/lettag_train.rs` on four fifths of the Bengali pronunciation dictionary of
+Google's language-resources (CC BY 4.0, see NOTICE; `tools/google_lex.py` converts it). The words are split by sha256(word) % 5:
+bucket 0 is `test` and was neither trained on nor looked at. The rules below read only what holds a letter the model does not know.
+
+The default is the **Bangladeshi standard**, which is what that dictionary transcribes. On top of it `src/bn.rs` keeps the nasal
+vowels of the spelling (`ঁ`; the source leaves them out) and `ɽ` for `ড় ঢ়`, reads `স` as `ʃ` in native stems (`সময়`, `সে`, `সদস্য`: the source
+has `s` in a few very frequent words and `ʃ` in nearly all their relatives), fixes nine frequent words, and tells the finite verb
+from the participle that is spelled the same: `সে কাজ করে।` `kɔɾe`, `কাজ করে বাড়ি যায়` `koɾe` (13 verbs; end of clause or before `না কি তো` = finite).
+Hundreds are two words (`এক শো`), and any number of crores is read before `কোটি`.
+
+| set | before | after | espeak-ng |
+|---|---|---|---|
+| Google dictionary, test (11 904 words, scored once) | 55.1% | 85.4% | 41.3% |
+| Bangla text-to-IPA challenge word list, test (9 917) | 59.0% | 75.4% | 41.8% |
+| the same, words not in the Google dictionary (5 413) | 58.2% | 71.7% | not measured |
+| the same challenge, words in 3 912 running sentences, test (41 136 tokens) | 66.2% | 86.9% | 52.8% |
+| Wiktionary, Dhaka, all 6 502 | 66.9% | 71.4% | 47.1% |
+| Wiktionary, Rarh, all 6 520 | 69.3% | 73.7% | 48.7% |
+
+The challenge data (DataVerse / ITVerse 2023) states no licence: evaluation only, nothing from it is shipped. Its `ʈ/t` and `ɖ/d` are not kept
+apart and are not scored. Its annotators read `করে` as `koɾe` everywhere, so the finite rule costs points there. The dev half of
+these sets was read while tuning: dictionary 98.1% (trained on it), challenge words 59.3% -> 75.8%, challenge sentences 66.1% -> 86.7%. `tools/collapse_bn.py` now also merges `tɕ dʑ` with `tʃ dʒ` and the glide spellings
+(`i/j` and `o/u/w` before a vowel); all numbers above, old and new, use it. Google verbaliser test sentences for cardinals (Apache-2.0),
+test: 95.6% -> 100.0% of 45.
+
+Weak: `ɔ / o` in learned words, `s / ʃ` in loans and names, `এ` as `e` or `æ` in words outside the dictionary.
 
 ## Accuracy vs Wiktionary (WikiPron `ben_beng_rarh_broad.tsv`, the Rarh standard)
 
@@ -42,7 +73,7 @@ Word-final `য়` is the glide `j` after any vowel (`হয় hɔj`, `সম�
 
 ## Numbers and symbols
 
-`cardinal()` returns real number words (Indian system with Bengali's 0-99 list, `-শো` hundreds, `কোটি`, `শত কোটি` for 10^9; digits from 10^11); each is read back through `word`, so digits, years, percentages
+`cardinal()` returns real number words (Indian system with Bengali's 0-99 list, `শো` hundreds, `কোটি` as the largest scale; digits from 10^14); each is read back through `word`, so digits, years, percentages
 and amounts are spoken (they used to be dropped). `DECIMAL` is the word read for the decimal point and `symbol()` has
 `% $ € £ & + @ ° = ¥`. Numbers the scale words do not reach are read digit by digit. The tables were written from
 standard references for the language and are covered by `numbers` unit tests; a native-speaker pass is still open.
