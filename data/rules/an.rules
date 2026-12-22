@@ -4,6 +4,8 @@
 // The written accents follow the Spanish rules, except that learned words are paroxytone and carry none (pachina, musica).
 // ix after a vowel is ʃ; final t after n is silent (chent); the final r of infinitives is kept, as written, although most
 // valleys drop it before a pause. Written as phonemes: b d ɡ also where they are spirants.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Aragonese", and the Wiktionary
+// entries; the forms vary by valley (quatre / quatro, ueito / ueit).
 name = Aragonese
 alias = arg an-es
 script = Latn

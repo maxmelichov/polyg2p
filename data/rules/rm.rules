@@ -5,6 +5,8 @@
 // consonants lose their voice. sch between vowels is ʒ (it is ʃ in some words). Weak a is ɐ, weak e ə; e o are open under stress.
 // Stress: penult after a vowel, last after a consonant, but the weak endings -el -en -er -esch are not stressed.
 // Vowel length, automatic before r and voiced consonants, is not written. The five regional written languages are not modelled.
+// Numbers: the Wiktionary translations of the English number words for Rumantsch Grischun (tschintg, otg, diesch,
+// ventg); Chan's list is of another variety. Hundreds above 200, milliun and milliarda by the same pattern.
 name = Romansh
 alias = roh rm-ch rumantsch
 status = indicative

@@ -3,8 +3,10 @@
 Rule file `data/rules/egl.rules`: Bolognese in the spelling of Lepri and Vitali, where the accents show the quality and length of the stressed vowel
 (*à* `a`, *â* `aː`, *ä* `æ`, *å* `ʌ`, *é* `e`, *è* `ɛː`, *ê* `eː`), z is `θ`, *ż* `ð`, *ṡ* `z`, final n `ŋ`, final *nn* `n`.
 
-Letter values written from general knowledge, no description opened; checked against the dev part of wikt_egl. Number words: Omniglot
-"Emilian" and "Romagnol" (its forms are Bolognese), put into this spelling from general knowledge.
+Letter values written from general knowledge, no description opened; checked against the dev part of wikt_egl.
+
+Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Emiliano-Romagnolo" (D. Vitali, Bolognese), to 2000;
+thousands above by the pattern of dåu mélla; migliån as in the Emilian Wikipedia.
 
 ## Score (Wiktionary `egl`, without the rows tagged for other cities; espeak-ng has no Emilian voice)
 

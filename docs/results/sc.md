@@ -5,7 +5,10 @@ too. `ʣ` z, `ʦ` tz, `ʒ` x, `ɖː` dd, long consonants `Cː`, s between vowels
 speech); spirants and the echo vowel after a final consonant are not written.
 
 Letter values written from general knowledge, no description opened; checked against the dev part of srd_latn_broad and
-srd_latn_narrow. Number words: Omniglot "Sardinian".
+srd_latn_narrow.
+
+Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Sardinian, Logudorese"; UniNum, Google's table of number
+names (Ritchie et al. 2019, Numeralbank copy) has the same words in another spelling; miliones as in the FLORES-200 sentences.
 
 ## Score (WikiPron `srd_latn_broad` + `narrow`; espeak-ng has no Sardinian voice)
 

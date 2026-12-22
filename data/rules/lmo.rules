@@ -1,10 +1,11 @@
 // Lombard: Milanese in the classical Milanese spelling (Cherubini, Porta; Circolo Filologico Milanese).
-// Letter values written from general knowledge, no description opened; checked against the dev part of wikt_lmo. Number
-// words: Omniglot "Lombard", which lists another variety; the Milanese forms are from general knowledge.
+// Letter values written from general knowledge, no description opened; checked against the dev part of wikt_lmo.
 // o is u, ò ɔ, oeu œu eu ø, u y; a stressed vowel before one written final consonant is long, before a doubled one short; final voiced
 // consonants lose their voice (gh k, gg t͡ʃ, v f); a vowel + final n is a long nasal vowel, nn is a sounded n. s between vowels z.
 // Stress: last syllable of a word in a consonant, penult of a word in a vowel, else the accent.
 // Lombard has no standard; eastern (Bergamo, Brescia) and Ticinese readings and the unified New Lombard spelling are not modelled.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Lombard" (A. Tettamanzi, Milanese);
+// milion, miliard by the pattern of the smaller numbers.
 name = Lombard
 alias = lmo-it milanese
 status = indicative

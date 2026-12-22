@@ -3,8 +3,11 @@
 Rule file `data/rules/ast.rules`: the central standard of the Academia de la Llingua Asturiana. Phonemes: `b d ɡ` also where they are
 spirants, `ŋ` for n at the end of a word and before a velar, `ʝ` for y, `ʎ` for ll, `ʦ` for the western *ḷḷ*, `h` for the eastern *ḥ*.
 
-Letter values and number words written from general knowledge, no source opened; checked against the dev part of ast_latn_broad and
+Letter values written from general knowledge, no source opened; checked against the dev part of ast_latn_broad and
 ast_latn_narrow.
+
+Numbers: the Wiktionary number module and Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Asturian"; miles de
+millones as in the FLORES-200 sentences.
 
 ## Score (WikiPron `ast_latn_broad` + `narrow`; espeak-ng has no Asturian voice)
 

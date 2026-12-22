@@ -1,9 +1,11 @@
 // Ligurian: Genoese (the urban koine) in the "grafia ofiçiâ"; the spelling with sc-c, n-n and nh is read too.
-// Sources: Wikipedia "Ligurian language" (orthography and phonology tables, after Toso 1997). Number words from general
-// knowledge.
+// Sources: Wikipedia "Ligurian language" (orthography and phonology tables, after Toso 1997).
 // o is /u/, ò /ɔ/, u /y/, eu /ø/, æ /ɛː/, ç /s/, x /ʒ/; the circumflex and ö mark long vowels; n before a consonant or at
 // the end and ñ are ŋ (also before p and b). The accents show the stress; without one it is the penult, or the last
 // syllable of a word in a consonant or eu. Doubled consonants only show a short stressed vowel but are kept long.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Ligurian" (Sivero), and the
+// Wiktionary entries (ùnze, trézze, chìnze, dîsètte), in the grafia ofiçiâ; 2000 is doî mîa (Chan: doemila), milioìn,
+// miliardi as in the FLORES-200 sentences.
 name = Ligurian
 alias = lij-it genoese
 script = Latn

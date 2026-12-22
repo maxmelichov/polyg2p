@@ -1,8 +1,9 @@
 // Piedmontese, the Turin-based koine in the Pacòt-Viglongo spelling (1930).
-// Sources: Wikipedia "Piedmontese language" (phonology, alphabet). Number words from general knowledge, compounds by
-// regular formation.
+// Sources: Wikipedia "Piedmontese language" (phonology, alphabet).
 // o is /u/, ò /ɔ/, u /y/, eu /ø/, ë /ə/; n is ŋ at the end of a syllable (n- marks it between vowels: lun-a); final v is w;
 // s between vowels and before voiced consonants is z. e is ɛ before r, n, m + consonant and in final -er -et, else e.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Piedmontese" (three lists), and the
+// Wiktionary entries (tërdes, quatòrdes, dissèt, stanta, eutsent); milion as in the Tatoeba sentences.
 name = Piedmontese
 alias = eml-pms
 script = Latn

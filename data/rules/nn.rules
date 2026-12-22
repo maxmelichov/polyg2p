@@ -6,6 +6,7 @@
 // - vowel length: long before at most one consonant in the stressed syllable, short before two
 // - silent d in -ld -nd -rd and after a long vowel in some nouns, silent t in the definite -et, silent g in -ig
 // - the two tone accents are not written (the voice needs a dictionary for them)
+// Numbers: Unicode CLDR (common/rbnf/nn.xml); milliardar as in the FLORES-200 sentences.
 name = Norwegian Nynorsk
 alias = nno nn-no
 script = Latn

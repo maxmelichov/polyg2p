@@ -2,6 +2,8 @@
 // Sources: Wikipedia "Venetian language" (phonology); CLDR rbnf vec (Unicode licence) and Omniglot for the number words.
 // x z are z, ç s ss s, c+e,i t͡ʃ, g+e,i d͡ʒ, j j, gn ɲ, no long consonants; n in the coda is ŋ. ł is silent next to e, i, else a short e̯.
 // Stress: penult after a vowel, last after a consonant, else the accent. è ò are open; unmarked stressed e o are closed except as in [final].
+// Numbers: Unicode CLDR (common/rbnf/vec.xml) and UniNum, Google's table of number names (Ritchie et al. 2019,
+// Numeralbank copy); mijoni as in the FLORES-200 sentences.
 name = Venetian
 alias = vec-it
 script = Latn

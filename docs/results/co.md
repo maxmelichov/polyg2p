@@ -5,8 +5,8 @@ between vowels (*capu* `kˈapu`, not `kˈabu`). `c ɟ ʎ ɲ ʒ` for chj ghj gli 
 
 Sources: Wikipedia "Corsican language" and "Help:IPA/Corsican".
 
-Numbers: 0 to 100, 1000 and the powers of ten to 10¹¹ from UniNum, Google's table of number names (Ritchie et al. 2019, Numeralbank copy);
-200 and 2000 as in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Corsican" (duiecentu, duiemila).
+Numbers: UniNum, Google's table of number names (Ritchie et al. 2019, Numeralbank copy) and Chan's "Numeral Systems of the World's
+Languages" (Numeralbank copy), "Corsican".
 
 ## Score (WikiPron `cos_latn_broad`; espeak-ng has no Corsican voice)
 

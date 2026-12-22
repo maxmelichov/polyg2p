@@ -3,7 +3,10 @@
 Rule file `data/rules/pms.rules`: the Turin-based koine in the Pacòt-Viglongo spelling. `u` o, `ɔ` ò, `y` u, `ø` eu, `ə` ë, `ŋ` for n at the end
 of a syllable and for *n-*, final v `w`.
 
-Sources: Wikipedia "Piedmontese language" (phonology, alphabet). Number words from general knowledge, compounds by regular formation.
+Sources: Wikipedia "Piedmontese language" (phonology, alphabet).
+
+Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Piedmontese" (three lists), and the Wiktionary entries
+(tërdes, quatòrdes, dissèt, stanta, eutsent); milion as in the Tatoeba sentences.
 
 ## Score (WikiPron `pms_latn_broad`; espeak-ng has no Piedmontese voice)
 

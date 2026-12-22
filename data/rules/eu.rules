@@ -1,11 +1,13 @@
 // Basque (standard, batua), southern pronunciation.
-// Letter values and number words written from general knowledge, no source opened; checked against the dev part of
+// Letter values written from general knowledge, no source opened; checked against the dev part of
 // eus_latn_broad and eus_latn_narrow.
 // h is silent in the south (the north aspirates it) and equal vowels around it contract: zahar /s̻ar/. The one written h
 // with a sound is that of joan "go": dihoa, zihoazen /x/ (older spelling dijoa).
 // Rhotics contrast only between vowels: trill at the start, in the coda and after l n s, tap after a stop or f.
 // il and in palatalise between vowels (mutila, baina), also after a diphthong (langile, oilar).
 // Stress: second syllable, the western-central standard pattern; the spelling does not show the lexical exceptions.
+// Numbers: UniNum, Google's table of number names (Ritchie et al. 2019, Numeralbank copy), the Wiktionary number
+// module and Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Basque".
 name = Basque
 alias = eus baq eu-es
 script = Latn

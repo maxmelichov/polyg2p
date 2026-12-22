@@ -3,9 +3,8 @@
 // chj is c, ghj ɟ, gli ʎ, gn ɲ, sgi ʒ, double letters are long. Not shown by the spelling: the quality of e o (stressed o is
 // open but before -re -ne nt mb ss tt, stressed e closed but before rr and rC, the rest closed) and the antepenult stress, taken from the ending (-ulu, -icu, -ici, -imu).
 // Between vowels northern speakers voice p t c to b d ɡ (capu kˈabu); this is regional and not written.
-// Numbers: 0 to 100, 1000 and the powers of ten to 10¹¹ from UniNum, Google's table of number names (Ritchie et al.
-// 2019, Numeralbank copy); 200 and 2000 as in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy),
-// "Corsican" (duiecentu, duiemila).
+// Numbers: UniNum, Google's table of number names (Ritchie et al. 2019, Numeralbank copy) and Chan's "Numeral Systems
+// of the World's Languages" (Numeralbank copy), "Corsican".
 name = Corsican
 alias = cos co-fr
 script = Latn
