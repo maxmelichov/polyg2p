@@ -473,8 +473,16 @@ impl Scan<'_> {
         a > 0 && (self.is_digit(a - 1) || self.lone_letter(a - 1)) && (self.is_digit(b) || self.ch(b).is_ascii_alphabetic() && self.stop(b + 1))
     }
 
+    /// A letter standing alone (x², a² + b²); the m of `5 m²` and `kg/m³` belongs to a unit.
     fn lone_letter(&self, i: usize) -> bool {
-        self.ch(i).is_ascii_alphabetic() && (self.free(i) || self.is_digit(i - 1)) && !matches!(self.ch(i), 'm' if i > 0 && (self.is_digit(i - 1) || self.c[i - 1] == ' ' && i > 1 && self.is_digit(i - 2)))
+        let unit = matches!(self.ch(i), 'm' | 's') && i > 0 && {
+            let mut k = i;
+            while k > 0 && matches!(self.c[k - 1], ' ' | '\u{a0}' | '\u{202f}') {
+                k -= 1;
+            }
+            k > 0 && (self.is_digit(k - 1) || self.c[k - 1] == '/')
+        };
+        self.ch(i).is_ascii_alphabetic() && (self.free(i) || self.is_digit(i - 1)) && !unit
     }
 
     /// Joins `A-B`, `A - B`, `A–B` when the same kind of form stands on both sides: `A to B`.
@@ -1859,7 +1867,7 @@ impl Scan<'_> {
             _ => false,
         };
         if lw == "min" && dot && p.chars().all(|c| c.is_ascii_digit()) && !p.is_empty() {
-            return Some(("minutes".into(), end));
+            return Some((if p == "1" { "minute" } else { "minutes" }.into(), end));
         }
         ok.then(|| (full.to_string(), if matches!(need, 'n' | 'C') { after } else { end }))
     }

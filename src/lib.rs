@@ -629,8 +629,8 @@ fn mid_word_quote(text: &str) -> String {
 /// and some symbols as words (`%` and `§` stay). Plain numbers stay digits and every other word
 /// is returned as written.
 ///
-/// Readings made later, word by word, inside [`G2p::phonemize`] are not part of it (English and
-/// German abbreviations, ordinals and clock times, Finnish units), so this is not the full
+/// Readings made later, word by word, inside [`G2p::phonemize`] are not part of it (English titles
+/// and ordinals, German abbreviations, ordinals and clock times, Finnish units), so this is not the full
 /// wording `phonemize` reads. Text the pass changes may come back with single spaces where the
 /// input had runs of them; text it does not change is returned as given.
 pub fn text_pass(text: &str, lang: Lang) -> String {

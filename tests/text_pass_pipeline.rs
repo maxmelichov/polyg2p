@@ -41,9 +41,10 @@ fn p2_abbreviation_period_before_number() {
 fn p3_spaced_multi_part_abbreviations() {
     assert_eq!(p("de", "z. B. heute, d. h. jetzt"), p("de", "zum Beispiel heute, das heißt jetzt"));
     assert_eq!(p("de", "z. B. heute"), p("de", "z.B. heute"));
+    // the letters of one abbreviation are one group, as in US and PM
     assert_eq!(p("en", "a.m."), "ˈeɪ ˈɛm.");
-    assert_eq!(p("en", "U.S."), "jˈuː ˈɛs.");
-    assert!(p("en", "2:30 p.m.").ends_with("pˈiː ˈɛm."));
+    assert_eq!(p("en", "U.S."), "jˌuːˈɛs.");
+    assert!(p("en", "2:30 p.m.").ends_with("pˌiːˈɛm."));
     // fr: the hyphen of J.-C. / c.-à-d. is a separator token; av. J.-C. wins over avenue
     assert_eq!(p("fr", "av. J.-C."), p("fr", "avant Jésus-Christ."));
     assert_eq!(p("fr", "c.-à-d."), p("fr", "c'est-à-dire."));
