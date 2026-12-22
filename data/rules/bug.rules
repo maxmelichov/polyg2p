@@ -1,0 +1,161 @@
+// Buginese (basa Ugi) in Latin letters.
+// Sources: Wikipedia "Buginese language" (sounds, spelling, numbers).
+// é is e and e is ə when a text writes é; ʼ or q is the glottal stop, double consonants are long; c, j are the palatal stops c, ɟ.
+// Stress on the penult; aruá, aserá have it on the last syllable. The Lontara script does not write final consonants, long
+// consonants or the difference of many syllables, so it cannot be read by rules and is not covered.
+name = Buginese
+alias = bugis bug-id
+script = Latn
+gold = wikt_bug
+status = indicative
+apostrophe = ʼ
+decimal = koma
+minus = kurang
+
+[classes]
+V = a e i o u ā ē ī ō ū á é í ó ú
+C = b c d f g h j k l m n ñ p q r s t v w x y z
+L = aː eː iː oː uː
+S = i̯ u̯ e̯ o̯
+N = a e i o u aː eː iː oː uː
+K = p b t d k ɡ m n ŋ ɲ l r s h f x ʃ w j ʔ z c ɟ t͡ʃ d͡ʒ mː nː ŋː ɲː pː tː cː kː sː lː rː
+
+[map]
+
+a > a
+e > ə
+é > e
+è > e
+i > i
+o > o
+u > u
+ə > ə
+ê > ə
+á > ˈa
+í > ˈi
+ó > ˈo
+ú > ˈu
+ck > k
+b > b
+c > c
+d > d
+f > f
+g > ɡ
+h > h
+j > ɟ
+k > k
+l > l
+m > m
+n > n
+n > ŋ / _k
+n > ɲ / _c | _j
+ng > ŋ
+ngg > ŋ ɡ
+ny > ɲ
+p > p
+q > ʔ
+r > r
+s > s
+sy > ʃ
+t > t
+v > f
+w > w
+x > k s
+y > j
+z > z
+kh > x
+- > 0
+k > ʔ / _#
+ʼ > ʔ
+bb > b b
+dd > d d
+cc > cː
+gg > ɡ ɡ
+jj > ɟ ɟ
+kk > kː
+ll > lː
+mm > mː
+nn > nː
+nny > ɲː
+nng > ŋː
+ngng > ŋː
+nyny > ɲː
+pp > pː
+rr > rː
+ss > sː
+tt > tː
+ww > w w
+
+[stress]
+penult
+
+[clitics]
+ri na i ku ta sibawa
+
+[words]
+arua aruˈa
+asera aserˈa
+aséra aserˈa
+km kilomˈetərəʔ
+kg kˈilo
+
+[num]
+0: nolo
+1: seddi
+2: dua
+3: tellu
+4: eppaʼ
+5: lima
+6: enneng
+7: pitu
+8: aruá
+9: aserá
+10: seppulo[ >>]
+20: duappulo[ >>]
+30: telluppulo[ >>]
+40: patappulo[ >>]
+50: limappulo[ >>]
+60: enneppulo[ >>]
+70: pituppulo[ >>]
+80: aruá pulo[ >>]
+90: aserá pulo[ >>]
+100: siratuʼ[ >>]
+200: << ratuʼ[ >>]
+1000: sisebbu[ >>]
+2000: << sebbu[ >>]
+1000000: sijuta[ >>]
+2000000: << juta[ >>]
+
+[symbols]
+% = perséng
+& = sibawa
+€ = éuro
+$ = dolara
+
+[letters]
+a = a
+b = be
+c = t͡ʃe
+d = de
+e = e
+f = ef
+g = ɡe
+h = ha
+i = i
+j = d͡ʒe
+k = ka
+l = el
+m = em
+n = en
+o = o
+p = pe
+q = ki
+r = er
+s = es
+t = te
+u = u
+v = fe
+w = we
+x = eks
+y = je
+z = zet

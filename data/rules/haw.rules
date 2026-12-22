@@ -1,0 +1,175 @@
+// Hawaiian (ʻŌlelo Hawaiʻi), the standard of the revitalised language.
+// Sources: Wikipedia "Hawaiian language", "Hawaiian phonology" (diphthongs, stress units); omniglot.com, numbers in Hawaiian.
+// The spelling with ʻokina and kahakō is phonemic. Texts without them lose the glottal stops and long vowels.
+// w is written w (it varies freely with v). Letters of names that are not in the alphabet are read with the Hawaiian sound
+// they are borrowed with (Gaberiela kapeliela); t stays in native words such as tūtū, and is k in such names.
+name = Hawaiian
+alias = hawaiian haw-us
+script = Latn
+gold = haw_latn_broad
+apostrophe = ʻ
+decimal = kiko
+minus = hoʻemi
+
+[classes]
+V = a e i o u ā ē ī ō ū á é í ó ú
+L = aː eː iː oː uː
+S = i̯ u̯ e̯ o̯
+N = a e i o u aː eː iː oː uː
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+ā > aː
+ē > eː
+ī > iː
+ō > oː
+ū > uː
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+// falling diphthongs, one syllable; three vowels are read from the left (ai-a, au-i)
+ai > a i̯
+āi > aː i̯
+ae > a e̯
+āe > aː e̯
+ao > a o̯
+āo > aː o̯
+au > a u̯
+āu > aː u̯
+ei > e i̯
+ēi > eː i̯
+eu > e u̯
+ēu > eː u̯
+oi > o i̯
+ōi > oː i̯
+ou > o u̯
+ōu > oː u̯
+h > h
+k > k
+l > l
+m > m
+n > n
+p > p
+w > w
+ʻ > ʔ
+b > p
+c > k
+d > k
+f > p
+g > k
+j > k
+q > k
+r > l
+s > k
+t > k
+v > w
+x > k
+y > i
+z > k
+ch > k
+sh > k
+ph > p
+th > k
+ll > l
+ss > k
+tt > k
+- > 0
+
+[stress]
+// the last syllable when it is long or a diphthong, else the one before it (the mora next to the last)
+final {L}
+final / _{S}#
+penult
+
+[clitics]
+ka ke nā ma i o ē he a me
+
+[words]
+tūtū tuːtˈuː
+tita tˈita
+km kilomˈika
+kg kilokalˈamu
+
+[num]
+0: ʻole
+1: ʻekahi
+2: ʻelua
+3: ʻekolu
+4: ʻehā
+5: ʻelima
+6: ʻeono
+7: ʻehiku
+8: ʻewalu
+9: ʻeiwa
+10: ʻumi[kūmā>%u>]
+20: iwakālua[kūmā>%u>]
+30: kanakolu[kūmā>%u>]
+40: kanahā[kūmā>%u>]
+50: kanalima[kūmā>%u>]
+60: kanaono[kūmā>%u>]
+70: kanahiku[kūmā>%u>]
+80: kanawalu[kūmā>%u>]
+90: kanaiwa[kūmā>%u>]
+100: hoʻokahi haneli[ >>]
+200: << haneli[ >>]
+1000: hoʻokahi kaukani[ >>]
+2000: << kaukani[ >>]
+1000000: hoʻokahi miliona[ >>]
+2000000: << miliona[ >>]
+1000000000: hoʻokahi piliona[ >>]
+2000000000: << piliona[ >>]
+%u
+0: ʻole
+1: kahi
+2: lua
+3: kolu
+4: hā
+5: lima
+6: ono
+7: hiku
+8: walu
+9: iwa
+
+[symbols]
+% = pākēneka
+& = a me
++ = hui
+€ = ʻeulo
+$ = kālā
+£ = paona
+° = kekele
+= = like me
+
+[letters]
+a = ʔaː
+b = bi
+c = si
+d = di
+e = ʔeː
+f = ef
+g = d͡ʒi
+h = heː
+i = ʔiː
+j = d͡ʒej
+k = keː
+l = laː
+m = muː
+n = nuː
+o = ʔoː
+p = piː
+q = kju
+r = ar
+s = es
+t = ti
+u = ʔuː
+v = vi
+w = weː
+x = eks
+y = waj
+z = zi

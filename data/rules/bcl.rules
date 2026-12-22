@@ -1,0 +1,259 @@
+// Central Bikol (Bikol Naga, the standard).
+// Sources: Wikipedia "Central Bikol" (phonology, numerals); omniglot.com, numbers in Bikol (after Mintz 2004).
+// What the spelling does not show: the stress and the glottal stop at the end of a word (written only with the accents of
+// careful texts), before a first vowel and between vowels. ty and ts of loans are t͡ʃ, dy is d͡ʒ, ly is ʎ, ny is n j.
+// h is kept (Naga); the Legazpi variety drops it.
+name = Central Bikol
+alias = bikol bik bcl-ph
+script = Latn
+gold = bcl_latn_broad
+apostrophe = ʼ
+decimal = punto
+minus = minus
+
+[classes]
+V = a e i o u á é í ó ú à è ì ò ù â ê î ô û
+C = b c d f g h j k l m n ñ p q r s t v w x y z
+P = b d ɡ k l m n ŋ ɲ p ɾ r s t h j w ʔ t͡s t͡ʃ d͡ʒ
+VP = a e ɛ i o u ə ɨ ɪ ʊ
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+à > a ʔ
+è > e ʔ
+ì > i ʔ
+ò > o ʔ
+ù > u ʔ
+â > ˈa ʔ
+ê > ˈe ʔ
+î > ˈi ʔ
+ô > ˈo ʔ
+û > ˈu ʔ
+b > b
+bb > b
+c > k
+c > s / _[eiéí]
+cc > k
+ch > t͡ʃ
+ck > k
+d > d
+dd > d
+dy > d͡ʒ / #_ | n_{V} | u_{V}
+f > p
+ff > p
+g > ɡ
+gg > ɡ
+gg > ɡ ɡ / #pa_ | #ma_
+gu > ɡ / _[eiéí]
+ngu > ŋ ɡ / _[eiéí]~{V}
+h > h
+j > h
+j > d͡ʒ / #_ | n_
+k > k
+kk > k
+l > l
+m > m
+mm > m
+n > n
+n > ŋ / _[kgqx] | _c~[eihéí]
+nn > n
+ñ > ɲ
+ng > ŋ
+ng > ŋ ɡ / _r | #i_l
+ngg > ŋ ɡ
+o > w / a_#
+p > p
+ph > p / #_
+pp > p
+q > k
+qu > k / _[eiéí]
+qu > k w / _[aoáó]
+r > ɾ
+rr > ɾ
+s > s
+ss > s
+sh > s
+t > t
+tt > t
+th > t / #_ | _#
+v > b
+w > w
+x > k s
+x > s / #_
+y > j
+y > i / {C}_# | {C}_{C} | #_{C}
+z > s
+zz > s
+- > 0
+- > ʔ / {C}_{V}
+ʼ > ʔ
+ʼ > 0 / #_ | {V}_[yg]# | {V}_ng#
+i > i / y_
+i > j / {V}{C}+{V}{C}+_[ao]# | {C}_(o|on|or|ong)# | {C}_e
+i > i j / #{C}*{V}{C}+_a#
+u > w / {C}_[eé]
+ts > t͡ʃ
+ll > ʎ / {V}_{V}
+ll > l
+ly > ʎ / {V}_{V}
+
+[post]
+0 > ʔ / #_{VP} | {VP}_{VP}
+
+[stress]
+final [o] / (j|ʎ)_n#
+penult / _{P}{P}
+final / _[lɾ]#
+penult
+
+[clitics]
+an sa si ni nin kan asin na
+
+[words]
+barangay baɾaŋɡˈaj
+mga maŋˈa
+saro saɾˈoʔ
+duwa duwˈa
+tulo tulˈo
+apat ʔapˈat
+lima limˈa
+anom ʔanˈom
+pito pitˈo
+walo walˈo
+siyam sijˈam
+sarong saɾˈoŋ
+duwang duwˈaŋ
+tulong tulˈoŋ
+limang limˈaŋ
+pitong pitˈoŋ
+walong walˈoŋ
+sampulo sampˈuloʔ
+sampulong sampˈuloŋ
+pulo pˈuloʔ
+pulong pˈuloŋ
+gatos ɡatˈos
+sanggatos saŋɡatˈos
+ako ʔakˈo
+ika ʔikˈa
+siya sijˈa
+kita kitˈa
+kami kamˈi
+kamo kamˈo
+sinda sindˈa
+dakula dakˈulaʔ
+km kilomˈetɾo
+kg kˈilo
+
+[num]
+0: sero
+1: saro
+2: duwa
+3: tulo
+4: apat
+5: lima
+6: anom
+7: pito
+8: walo
+9: siyam
+10: sampulo
+11: kagsaro
+12: kagduwa
+13: kagtulo
+14: kag-apat
+15: kaglima
+16: kag-anom
+17: kagpito
+18: kagwalo
+19: kagsiyam
+20: <%link< pulo[ may >>]
+100: sanggatos[ >%r>]
+200: <%link< gatos[ >%r>]
+1000: sangribo[ >%r>]
+2000: <%link< ribo[ >%r>]
+1000000: sarong milyon[ >%r>]
+2000000: <%link< milyon[ >%r>]
+1000000000: sarong bilyon[ >%r>]
+2000000000: <%link< bilyon[ >%r>]
+%r
+0: may =%main=
+10: =%main=
+%link
+0: sero
+1: sarong
+2: duwang
+3: tulong
+4: apat na
+5: limang
+6: anom na
+7: pitong
+8: walong
+9: siyam na
+10: sampulong
+11: kagsarong
+12: kagduwang
+13: kagtulong
+14: kag-apat na
+15: kaglimang
+16: kag-anom na
+17: kagpitong
+18: kagwalong
+19: kagsiyam na
+20: <%link< pulong
+21: <%link< pulo may >>
+100: sanggatos na
+101: sanggatos >>
+200: <%link< gatos na
+201: <%link< gatos >>
+
+[symbols]
+% = porsyento
+& = asin
++ = dagdagan nin
+€ = euro
+$ = dolyar
+£ = libra
+₱ = piso
+° = grado
+= = katumbas nin
+
+[abbrev]
+dr = doktor
+sto = santo
+sta = santa
+
+[letters]
+a = ej
+b = bi
+c = si
+d = di
+e = i
+f = ef
+g = d͡ʒi
+h = ejt͡ʃ
+i = aj
+j = d͡ʒej
+k = kej
+l = el
+m = em
+n = en
+o = o
+p = pi
+q = kju
+r = aɾ
+s = es
+t = ti
+u = ju
+v = vi
+w = dobolju
+x = eks
+y = waj
+z = zi

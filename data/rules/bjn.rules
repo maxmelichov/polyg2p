@@ -1,0 +1,148 @@
+// Banjarese (bahasa Banjar), Kuala variety, Indonesian-like spelling.
+// Sources: Wikipedia "Banjarese language" (sounds, alphabet); number words 1 to 10 from a Tatoeba sentence, 11 to 19, tens and
+// hundreds from running text of the Banjar Wikipedia (sawalas, talu walas, talungpuluh, ampat ratus).
+// A last k is ʔ, e and é are ɛ, o is o. Stress on the penult as in Indonesian; the descriptions at hand do not give it.
+name = Banjarese
+alias = banjar bjn-id
+script = Latn
+gold = wikt_bjn
+status = indicative
+apostrophe = ʼ
+decimal = koma
+minus = kurang
+
+[classes]
+V = a e i o u ā ē ī ō ū á é í ó ú
+C = b c d f g h j k l m n ñ p q r s t v w x y z
+L = aː eː iː oː uː
+S = i̯ u̯ e̯ o̯
+N = a e i o u aː eː iː oː uː
+K = p b t d k ɡ m n ŋ ɲ l r s h f x ʃ w j ʔ z c ɟ t͡ʃ d͡ʒ mː nː ŋː ɲː pː tː cː kː sː lː rː
+
+[map]
+
+a > a
+e > ɛ
+é > ɛ
+è > ɛ
+i > i
+o > o
+u > u
+ck > k
+b > b
+c > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+n > ŋ / _k
+n > ɲ / _c | _j
+ng > ŋ
+ngg > ŋ ɡ
+ny > ɲ
+p > p
+q > k
+r > r
+s > s
+sy > ʃ
+t > t
+v > f
+w > w
+x > k s
+y > j
+z > z
+kh > x
+- > 0
+k > ʔ / _#
+ʼ > ʔ
+aa > a ʔ a
+uu > u ʔ u
+ii > i ʔ i
+i > j / [aou]_#
+u > w / a_#
+
+[stress]
+penult
+
+[clitics]
+di nang wan matan ka ulih
+
+[words]
+km kilomˈɛtɛr
+kg kˈilo
+
+[num]
+0: nul
+1: asa
+2: dua
+3: talu
+4: ampat
+5: lima
+6: anam
+7: pitu
+8: walu
+9: sanga
+10: sapuluh
+11: sawalas
+12: >> walas
+19: sambilan walas
+20: <%c< puluh[ >>]
+100: saratus[ >>]
+200: << ratus[ >>]
+1000: saribu[ >>]
+2000: << ribu[ >>]
+1000000: sajuta[ >>]
+2000000: << juta[ >>]
+1000000000: samiliar[ >>]
+2000000000: << miliar[ >>]
+%c
+0: nul
+1: sa
+2: dua
+3: talung
+4: ampat
+5: lima
+6: anam
+7: pitung
+8: walung
+9: sambilan
+
+[symbols]
+% = parsin
+& = wan
++ = tambah
+€ = iuro
+$ = dolar
+
+[letters]
+a = a
+b = be
+c = t͡ʃe
+d = de
+e = e
+f = ef
+g = ɡe
+h = ha
+i = i
+j = d͡ʒe
+k = ka
+l = el
+m = em
+n = en
+o = o
+p = pe
+q = ki
+r = er
+s = es
+t = te
+u = u
+v = fe
+w = we
+x = eks
+y = je
+z = zet

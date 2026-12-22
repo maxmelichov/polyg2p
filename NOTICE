@@ -258,3 +258,16 @@ sv-nst.lex - Swedish pronunciation lexicon, in the wheel: converted by tools/sv_
     licence "CC Zero (public domain)", https://creativecommons.org/publicdomain/zero/1.0/). Proper names,
     acronyms and abbreviations are left out, some source errors are repaired or left out, and the notation is
     changed to the one of src/sv.rs.
+
+data/rules/jv.rules holds readings of about 540 frequent words taken from the Javanese pronunciation lexicon,
+    data/rules/su.rules of about 150 taken from the Sundanese one, of
+    Google language-resources (https://github.com/google/language-resources, jv/data/lexicon.tsv, su/data/lexicon.tsv),
+    Copyright Google Inc., Apache License 2.0; the notation was changed and the stress added.
+
+data/rules/pam.rules, data/rules/cbk.rules hold the stress of about 530 Kapampangan and 100 Chavacano words, taken from
+    the accent marks in sentences of Tatoeba (https://tatoeba.org), CC BY 2.0 FR: the accent of each word form was
+    counted over the sentences; the sentences themselves are not included.
+
+data/rules/ceb.rules holds the stress and glottal stops of about 1,760 words from John U. Wolff, A Dictionary of
+    Cebuano Visayan (1972, Cornell University; "all portions of this work covered by this copyright will be in the
+    public domain" after 1982), Project Gutenberg eBook 40074.
