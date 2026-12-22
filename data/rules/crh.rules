@@ -1,0 +1,184 @@
+// Crimean Tatar (standard, central dialect base), Latin alphabet of 1997. Written from published descriptions:
+// en.wikipedia.org/wiki/Crimean_Tatar_language (Izidinova 1997, Kavitskaya 2010 cited there),
+// en.wikipedia.org/wiki/Crimean_Tatar_alphabet. Phonemic spelling: q ğ ñ have their own letters, h is x, â is a after a
+// palatal consonant. Not shown: the near-close quality of i ı, the stress (final, before negation and question).
+name = Crimean Tatar
+alias = crimean-tatar crh-latn crh-ua crh-latn-ua
+script = Latn
+status = unmeasured
+dotless_i = yes
+decimal = bütün
+minus = minus
+
+[text]
+// 5-nci: the number is read as an ordinal, its ending is not read twice
+0 > - / {digit}_nc(i|ı)~{letter}
+
+[classes]
+LV = a â e ı i o ö u ü
+C = b v d d͡ʒ t͡ʃ f ɡ ɣ x ʒ k q l lʲ m n ŋ p r s ʃ t j z t͡s
+
+[pre]
+nci > 0 / #_#
+ncı > 0 / #_#
+
+[map]
+a > ɑ
+â > ʲɑ
+b > b
+c > d͡ʒ
+ç > t͡ʃ
+d > d
+e > e
+f > f
+g > ɡ
+ğ > ɣ
+h > x
+i > i
+ı > ɯ
+j > ʒ
+k > k
+l > l
+lâ > lʲɑ
+kâ > kʲɑ
+gâ > ɡʲɑ
+nâ > nʲɑ
+râ > rʲɑ
+sâ > sʲɑ
+tâ > tʲɑ
+dâ > dʲɑ
+zâ > zʲɑ
+mâ > mʲɑ
+bâ > bʲɑ
+pâ > pʲɑ
+vâ > vʲɑ
+m > m
+n > n
+ñ > ŋ
+o > o
+ö > ø
+p > p
+q > q
+r > r
+s > s
+ş > ʃ
+t > t
+u > u
+ü > y
+v > v
+w > v
+x > x
+y > j
+z > z
+
+[stress]
+mono = yes
+-2 / _~m{C}m(ɯ|i)#
+-2 / _{C}+(mɑz|mez|mɑj|mej)#
+-3 / _{C}*(mɑ|me)(dɯ|di|dɯm|dim|dɯŋ|diŋ|dɯq|dik|ɣɑn|ɡen)#
+final
+
+[words]
+qayda qˈɑjdɑ
+qaçan qˈɑt͡ʃɑn
+nasıl nˈɑsɯl
+sanki sˈɑnki
+niçün nˈit͡ʃyn
+
+[clitics]
+ve da de ta te ile em
+
+[symbols]
+% = faiz
+& = ve
++ = plüs
+= = teñ
+€ = yevro
+$ = dollar
+£ = funt
+₴ = grivna
+₽ = rublâ
+° = derece
+№ = nomer
+
+[units]
+km = kilometr
+m = metr
+sm = santimetr
+cm = santimetr
+mm = millimetr
+kg = kilogramm
+g = gramm
+l = litr
+ga = gektar
+t = tonna
+
+[num]
+%cardinal
+0: sıfır
+1: bir
+2: eki
+3: üç
+4: dört
+5: beş
+6: altı
+7: yedi
+8: sekiz
+9: doquz
+10: on[ >>]
+20: yigirmi[ >>]
+30: otuz[ >>]
+40: qırq[ >>]
+50: elli[ >>]
+60: altmış[ >>]
+70: yetmiş[ >>]
+80: seksen[ >>]
+90: doqsan[ >>]
+100: yüz[ >>]
+200: << yüz[ >>]
+1000: biñ[ >>]
+2000: << biñ[ >>]
+1000000: << million[ >>]
+1000000000: << milliard[ >>]
+1000000000000: << trillion[ >>]
+%ordinal
+0: sıfırıncı
+1: birinci
+2: ekinci
+3: üçünci
+4: dörtünci
+5: beşinci
+6: altıncı
+7: yedinci
+8: sekizinci
+9: doquzıncı
+10: onuncı
+11: on >>
+20: yigirminci
+21: yigirmi >>
+30: otuzıncı
+31: otuz >>
+40: qırqıncı
+41: qırq >>
+50: ellinci
+51: elli >>
+60: altmışıncı
+61: altmış >>
+70: yetmişinci
+71: yetmiş >>
+80: sekseninci
+81: seksen >>
+90: doqsanıncı
+91: doqsan >>
+100: yüzünci
+101: yüz >>
+200: <%cardinal< yüzünci
+201: <%cardinal< yüz >>
+1000: biñinci
+1001: biñ >>
+2000: <%cardinal< biñinci
+2001: <%cardinal< biñ >>
+1000000: <%cardinal< millionıncı
+1000001: <%cardinal< million >>
+1000000000: <%cardinal< milliardıncı
+1000000001: <%cardinal< milliard >>
