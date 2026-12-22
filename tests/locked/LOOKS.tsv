@@ -30,3 +30,4 @@
 2026-12-22	kaikki.org Odia (Wiktionary IPA) words sha256%5==0	aea76a87a943e078de2e2fcb50444d75c65453d8688faa1b2538dec012be3d13	-	-	rule file or: polyg2p broad acc 94.5% PER 1.5%; polyg2p lang acc 98.6% PER 0.5%; espeak broad acc 50.0% PER 26.8%; espeak lang acc 50.2% PER 26.6% (n 418)
 2026-12-22	san_deva_broad words sha256%5==0	d454c2c6430e32bf92ea0949ca58dff3ab039e81945054ef125b8f6c8ade3e7f	-	-	rule file sa: polyg2p broad acc 99.7% PER 0.1%; polyg2p lang acc 99.7% PER 0.1% (n 1977)
 2026-12-22	mai_deva_narrow words sha256%5==0	8cdefed2c7d75c3cfdd40a64f8d686b59dfa4879ec4cea3fdc7f0b801af7c3b5	-	-	rule file mai: polyg2p broad acc 60.6% PER 9.4%; polyg2p lang acc 75.8% PER 6.0% (n 33)
+2026-12-22	kok_deva_narrow words sha256%5==0	d9977af49e38edad0c6bd5bef03b00375ca4fff01cf35c4ebd7db23ed5d9efb3	-	-	rule file kok: polyg2p broad acc 67.7% PER 8.2%; polyg2p lang acc 82.3% PER 4.3%; espeak broad acc 0.0% PER 206.1%; espeak lang acc 0.0% PER 189.7% (n 164)
