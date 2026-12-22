@@ -1,0 +1,109 @@
+// Tundra Nenets, standard Cyrillic spelling, Central/Eastern reading (initial ŋ kept). Every consonant is soft before
+// е ё и ю я ь. а stands for the full [ʌ] and the reduced [ə], и у for short and long: the spelling does not separate them,
+// the short full vowel is written. The final voiceless schwa of consonant-final words (пад°) is left out.
+// Sources: Wikipedia "Tundra Nenets language" (after Salminen 1997, Nikolaeva 2014), Chan, Numeral Systems.
+name = Tundra Nenets
+script = Cyrl
+gold = yrk_cyrl_narrow
+decimal = запятой
+minus = минус
+
+[classes]
+v = а е ё и о у ы э ю я
+s = е ё и ю я ь
+c = б в г д ж з й к л м н ӈ п р с т ф х ц ч ш щ
+q = ʼ ’ ' ˮ ″ ”
+N = ʌ ɐ ə e i ɨ o ɵ u ʉ ɤ æ
+C = p b t d k ɡ m n ŋ w j s z h ɣ ɫ r f t͡s pʲ bʲ tʲ dʲ kʲ ɡʲ mʲ nʲ wʲ sʲ zʲ hʲ ɣʲ lʲ rʲ fʲ t͡sʲ t͡ɕ ʃ ʒ x ʔ ˀ
+
+[pre]
+{q} > ʼ
+
+[map]
+а > ʌ
+б > b
+б > bʲ / _{s}
+в > w
+в > wʲ / _{s}
+г > ɡ
+г > ɡʲ / _{s}
+д > d
+д > dʲ / _{s}
+е > e
+е > j e / #_ | {v}_ | [ъьʼ]_
+ё > ɵ
+ё > j ɵ / #_ | {v}_ | [ъьʼ]_
+ж > ʒ
+з > z
+з > zʲ / _{s}
+и > i
+и > j i / #_ | {v}_ | [ъь]_
+й > j
+к > k
+к > kʲ / _{s}
+л > ɫ
+л > lʲ / _{s}
+м > m
+м > mʲ / _{s}
+н > n
+н > nʲ / _{s}
+н > ŋ / _[кг]
+ӈ > ŋ
+о > o
+п > p
+п > pʲ / _{s}
+р > r
+р > rʲ / _{s}
+с > s
+с > sʲ / _{s}
+т > t
+т > tʲ / _{s}
+у > u
+ф > f
+ф > fʲ / _{s}
+х > h
+х > ɣ / {v}_
+х > ɣʲ / {v}_{s}
+ц > t͡s
+ц > t͡sʲ / _{s}
+ч > t͡ɕ
+ш > ʃ
+щ > ɕː
+ъ > 0
+ы > ɨ
+ь > 0
+э > ɤ
+э > æ / _[вй] | {c}_# | _ʼ | ӈ_[бн] | {v}{c}+_
+ю > ʉ
+ю > j ʉ / #_ | {v}_ | [ъьʼ]_
+я > ɐ
+я > j ɐ / #_ | {v}_ | [ъьʼ]_
+ʼ > ʔ / {v}_
+ʼ > ʔ
+
+[stress]
+initial
+
+[final]
+{N} > ˌ{N} / ˈ{N}{C}*{N}{C}*_{C}*{N}
+
+[num]
+0: ноль
+1: ӈопой
+2: сидя
+3: няхарʼ
+4: тет
+5: самляӈг
+6: матʼ
+7: сиʼив
+8: сидндет
+9: хасуюʼ
+10: юʼ
+11: >> яӈганя
+20: << юʼ[ >>]
+100: юрʼ[ >>]
+200: << юрʼ[ >>]
+1000: ёнар[ >>]
+2000: << ёнар[ >>]
+1000000: миллион[ >>]
+2000000: << миллион[ >>]
