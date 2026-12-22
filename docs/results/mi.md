@@ -4,7 +4,7 @@ Rules in `data/rules/mi.rules`, the general standard with macrons. `wh` is f, `r
 else on the first diphthong that is not final, else on the first syllable, at most four moras from the end; `whaka-` is not stressed.
 Numbers are native up to `mano` (1000), then `miriona`.
 
-Sources: Wikipedia "Māori phonology", "Māori language"; Omniglot, numbers in Māori.
+Sources: Wikipedia "Māori phonology"; Omniglot, numbers in Māori.
 
 The gold writes `ɸ` for `wh` (older speech); the narrow gold and most speakers today have f. This is the only difference left after the
 collapse file.

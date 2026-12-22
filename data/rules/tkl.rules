@@ -1,6 +1,7 @@
 // Tokelauan (gagana Tokelau).
-// Sources: Wikipedia "Tokelauan language" (phonology, stress); omniglot.com, numbers in Tokelauan; the sounds of f and h after
-// the narrow descriptions (f: ɸ before e, i, a rounded hʷ before o, u, h before a; h: hʲ before a, o, u).
+// Sources: Wikipedia "Tokelauan language" (phonology, stress); omniglot.com, numbers in Tokelauan; the sounds of f and h
+// after the narrow transcriptions of the gold (f: ɸ before e, i, a rounded hʷ before o, u, h before a; h: hʲ before a, o,
+// u).
 // The spelling with macrons is phonemic; g is ŋ.
 name = Tokelauan
 alias = tkl-tk tokelau
