@@ -8,6 +8,9 @@ use crate::{fr, pt, pl, uk, tr, nl, cs, el, ro, hu, fi, sv, id, ca, ar, am, bg, 
 
 /// Languages that write `,` for thousands and `.` for decimals (the rest of the table is `.` / `,`).
 fn comma_thousands(lang: Lang) -> bool {
+    if let Some(e) = lang.rule_file() {
+        return e.rules().comma_thousands;
+    }
     matches!(
         lang,
         Lang::En | Lang::Ar | Lang::ArLev | Lang::ArLb | Lang::ArSy | Lang::ArJo | Lang::ArPs | Lang::ArPsRural | Lang::ArEg | Lang::ArSaid | Lang::ArGulf | Lang::ArNajd | Lang::ArHijz | Lang::ArBh | Lang::ArOm | Lang::ArBdw | Lang::ArIq | Lang::ArYe | Lang::ArSd | Lang::ArMa | Lang::ArDz | Lang::ArTn | Lang::ArLy | Lang::Am | Lang::Ti | Lang::Sw | Lang::Ha | Lang::Zu | Lang::Xh | Lang::Sn | Lang::Om
@@ -31,7 +34,7 @@ fn digitwise_fraction(lang: Lang) -> bool {
         Lang::Sw | Lang::Ha | Lang::Zu | Lang::Xh | Lang::Af | Lang::Rw | Lang::Sn | Lang::Om | Lang::Hi | Lang::Mr | Lang::Ne
             | Lang::Bn | Lang::Pa | Lang::Gu | Lang::Ta | Lang::Te | Lang::Kn | Lang::Ml | Lang::Si | Lang::Lb | Lang::Be
             | Lang::Mn | Lang::La | Lang::Eo | Lang::Ms | Lang::Tl | Lang::Sq | Lang::Az | Lang::Uz | Lang::Kk | Lang::Hy | Lang::Hyw
-            | Lang::Ka | Lang::Vi | Lang::Ko | Lang::Ti
+            | Lang::Ka | Lang::Vi | Lang::Ko | Lang::Ti | Lang::Rules(_)
     )
 }
 
@@ -307,6 +310,7 @@ fn expand_plain(tok: &str, lang: Lang, _prev: &str, next: &str, out: &mut Vec<St
             Lang::Az => az::DECIMAL,
             Lang::Uz => uz::DECIMAL,
             Lang::Kk => kk::DECIMAL,
+            Lang::Rules(i) => crate::ruleset::entry(i).rules().decimal,
             Lang::Hy | Lang::Hyw => hy::DECIMAL,
             Lang::Ka => ka::DECIMAL,
             Lang::Vi => vi::DECIMAL,
@@ -421,6 +425,7 @@ pub fn symbol(c: char, lang: Lang) -> Option<&'static str> {
         (Lang::Az, _) => return az::symbol(c),
         (Lang::Uz, _) => return uz::symbol(c),
         (Lang::Kk, _) => return kk::symbol(c),
+        (Lang::Rules(i), _) => return crate::ruleset::entry(i).rules().symbol(c),
         (Lang::Hy | Lang::Hyw, _) => return hy::symbol(c),
         (Lang::Ka, _) => return ka::symbol(c),
         (Lang::Vi, _) => return vi::symbol(c),
@@ -566,6 +571,7 @@ pub fn cardinal(n: u128, lang: Lang) -> Vec<String> {
         Lang::Vi => vi::cardinal(n),
         Lang::Ko => ko::cardinal(n),
         Lang::Ja => Vec::new(),
+        Lang::Rules(i) => crate::ruleset::entry(i).rules().cardinal(n),
     }
 }
 
