@@ -94,8 +94,9 @@ WikiPron phones read unrelated files in the same folder and was thrown away; the
   marks and tone apart).
 * PHOIBLE writes `n̪|n` when its source does not say whether a sound is dental or alveolar; both readings must parse.
 * The parse itself was checked against the sources' own labels on dev: consonant, vowel or tone agrees with PHOIBLE's
-  class for all 2,446 strings without `|`; nasal, lateral, trill and tap agree for all 1,489 simple segments, length for
-  98.6% (the rest is half-long, which PHOIBLE does not count as long). Against the names of CLTS, manner agrees for
+  class for all 2,446 strings without `|`; nasal, lateral, trill and tap agree for all 1,480 simple segments, length for
+  98.6% (the other 34 are half-long, which PHOIBLE counts as long), ejective for 2,385 of 2,397 (`ʼ` on a sonorant, `mʼ`, is
+  described as glottalized here). Against the names of CLTS, manner agrees for
   97%, place for 94%, vowel height for 97%. The differences looked at are conventions: PHOIBLE calls `h` "spread glottis", CLTS
   puts `ǃ` with the alveolars.
 
@@ -175,5 +176,7 @@ write ASCII `g` where the other languages write `ɡ`.
 * A raised letter between two letters is attached by rule (nasals and stops go to the following obstruent after a vowel,
   `ʰ` goes to a consonant after a vowel). A tie bar or a syllable dot removes the doubt.
 * The order of raised letters is kept (`kʼʷ` and `kʷʼ` stay different strings).
+* Two descriptions are wrong, the parse is not: a voiceless lateral release with `ʼ` (`kʟ̝̥ʼ`) should say ejective, not
+  glottalized, and `ʼ` in front of a sonorant (`ʼm`) should say preglottalized, not ejective.
 * Descriptions name the letters as the chart does. What a source means by a letter (`a` as a central vowel, `r` as any
   rhotic) is not in the string.
