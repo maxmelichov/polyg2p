@@ -54,7 +54,8 @@ WikiPron (development): frequent words 93.9% -> 94.1% (espeak 93.2%), all 42 559
 The Wiktionary list is the kaikki.org extract, entries labelled Central (CC BY-SA, evaluation only). 4catac
 (huggingface.co/datasets/projecte-aina/4catac, CC BY 4.0) has 160 sentences transcribed by hand in four accents;
 the Central ones are scored as phone error rate over the sentence. Both are split by sha256 % 5 of the word or
-sentence; bucket 0 is the test part, scored once.
+sentence; bucket 0 is the test part, scored once. The older table `data/ca_open.tsv` was counted on Wiktionary words of
+both parts, so the Wiktionary test is held out only for the rules of this date; 4catac is fully independent.
 
 New: full vowels in the first member of compounds (autobús, antibiòtic, neoclàssic), -ior and -enor keep the r,
 -isme/-ista after a vowel is a syllable (egoista), sub- + vowel, arbre and prendre lose the first r, open/closed

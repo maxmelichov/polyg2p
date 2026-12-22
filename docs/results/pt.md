@@ -87,7 +87,7 @@ quality is right (tecnicamente `tˌɛknikæmˈeɪŋtʃy`); plurals in -ores are 
 | Wiktionary Brazil, test (12 211) | segments, by frequency | 98.7% | **98.7%** | 79.8% |
 
 The Wiktionary list is the kaikki.org extract (CC BY-SA, evaluation only), split by sha256(word) % 5; bucket 0 is the
-test part, scored once. WikiPron (development): frequent words 99.6% as before, all words 94.3% -> 94.7% (espeak 93.2%).
+test part, scored once. The older `data/pt_open.tsv` was counted on words of both parts. WikiPron (development): frequent words 99.6% as before, all words 94.3% -> 94.7% (espeak 93.2%).
 
 ## Where we differ from espeak on purpose
 
