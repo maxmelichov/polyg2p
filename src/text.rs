@@ -39,8 +39,11 @@ fn is_word_at(chars: &[char], i: usize, indic: bool, index: bool) -> bool {
         return true;
     }
     if indic && i > 0 && is_script_mark(c) && is_word_char_or_mark(chars[i - 1]) {
-        // a ZWNJ inside a word (Persian and Kurdish spelling), not at its end
-        return c != '\u{200C}' || matches!(chars[i - 1] as u32, 0x0600..=0x06FF | 0x0750..=0x077F) && chars.get(i + 1).is_some_and(|&n| is_word_char(n));
+        return true;
+    }
+    // a ZWNJ inside an Arabic-script word (Persian and Kurdish spelling), not at its end
+    if indic && c == '\u{200C}' && i > 0 && matches!(chars[i - 1] as u32, 0x0600..=0x06FF | 0x0750..=0x077F) {
+        return chars.get(i + 1).is_some_and(|&n| is_word_char(n));
     }
     if !indic || !is_indic_mark(c) {
         return false;
@@ -76,15 +79,10 @@ fn is_word_char_or_mark(c: char) -> bool {
     is_word_char(c) || is_script_mark(c)
 }
 
-/// Vowel killers, tone marks and points of the other scripts the rule files read (Thai, Lao, Tibetan, Myanmar, Khmer,
-/// Arabic, Syriac, Thaana, N'Ko, Javanese, Balinese, ...) that the `Alphabetic` property misses.
-fn is_script_mark(c: char) -> bool {
-    matches!(c as u32, 0x0610..=0x061A | 0x064B..=0x065F | 0x0670 | 0x06D6..=0x06DC | 0x06DF..=0x06E8 | 0x06EA..=0x06ED | 0x0711 | 0x0730..=0x074A
-        | 0x07A6..=0x07B0 | 0x07EB..=0x07F3 | 0x0B3C | 0x0B4D | 0x0E31 | 0x0E34..=0x0E3A | 0x0E47..=0x0E4E | 0x0EB1 | 0x0EB4..=0x0EBC | 0x0EC8..=0x0ECE
-        | 0x0F18 | 0x0F19 | 0x0F35 | 0x0F37 | 0x0F39 | 0x0F71..=0x0F84 | 0x0F8D..=0x0FBC | 0x102B..=0x103E | 0x1056..=0x1059 | 0x105E..=0x1064
-        | 0x1067..=0x106D | 0x1071..=0x1074 | 0x1082..=0x108D | 0x108F | 0x109A..=0x109D | 0x17B4..=0x17D3 | 0x17DD | 0x180B..=0x180E | 0x18A9
-        | 0x1A17..=0x1A1B | 0x1A55..=0x1A7F | 0x1B00..=0x1B04 | 0x1B34..=0x1B44 | 0x1C24..=0x1C37 | 0x200C | 0xA802 | 0xA806 | 0xA80B | 0xA823..=0xA82C
-        | 0xA947..=0xA953 | 0xA980..=0xA983 | 0xA9B3..=0xA9C0 | 0xA9E5 | 0xAA29..=0xAA36 | 0xAA7B..=0xAA7D | 0xAAB0..=0xAABF | 0xABE3..=0xABED)
+/// Any combining mark (general category M): vowel killers, tone marks and points of every script, which the
+/// `Alphabetic` property misses in part.
+pub fn is_script_mark(c: char) -> bool {
+    unicode_normalization::char::is_combining_mark(c)
 }
 
 /// Split text into tokens. Apostrophes and hyphens stay inside words when they
@@ -492,4 +490,21 @@ pub fn spell_symbols(text: &str, lang: crate::Lang) -> std::borrow::Cow<'_, str>
         i += 1;
     }
     if changed { out.into() } else { text.into() }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn marks_and_joiners_stay_in_the_word() {
+        let words = |t: &str, native: bool| tokenize_marks(t, native, true, false).into_iter().filter_map(|t| if let Tok::Word(w) = t { Some(w) } else { None }).collect::<Vec<_>>();
+        // virama, ZWNJ and ZWJ in Devanagari and Malayalam; ZWNJ in Persian; Khmer, Thai, Myanmar, Kayah Li, Limbu marks
+        for w in ["क्षण", "क्\u{200C}ष", "രാജ്\u{200D}", "می\u{200C}خواهم", "ខ្មែរ", "น้ำ", "မြန်မာ", "ꤊꤢꤛꤢ꤭", "ᤕᤠ᤹"] {
+            assert_eq!(words(w, true), [w], "{w}");
+        }
+        // a ZWNJ at the end of an Arabic-script word is no letter
+        assert_eq!(words("می\u{200C} رود", true), ["می", "رود"]);
+        assert_eq!(words("don't stop", false), ["don't", "stop"]);
+    }
 }

@@ -55,10 +55,10 @@ impl Entry {
     }
 }
 
-/// Every rule-file language, ordered by code.
-pub fn all() -> &'static [Entry] {
-    static ALL: OnceLock<Vec<Entry>> = OnceLock::new();
-    ALL.get_or_init(|| {
+/// Code and text of every rule file: the built-in ones, replaced or joined by those of `POLYG2P_RULES`.
+fn all_sources() -> &'static [(&'static str, &'static str)] {
+    static SRC: OnceLock<Vec<(&'static str, &'static str)>> = OnceLock::new();
+    SRC.get_or_init(|| {
         let mut v: Vec<(&'static str, &'static str)> = FILES.to_vec();
         if let Some(dir) = std::env::var_os("POLYG2P_RULES").filter(|d| !d.is_empty()) {
             for f in std::fs::read_dir(&dir).into_iter().flatten().flatten().map(|e| e.path()) {
@@ -73,8 +73,14 @@ pub fn all() -> &'static [Entry] {
             }
         }
         v.sort_by_key(|(c, _)| *c);
-        v.into_iter().map(|(c, s)| Entry::new(c, s)).collect()
+        v
     })
+}
+
+/// Every rule-file language, ordered by code.
+pub fn all() -> &'static [Entry] {
+    static ALL: OnceLock<Vec<Entry>> = OnceLock::new();
+    ALL.get_or_init(|| all_sources().iter().map(|&(c, s)| Entry::new(c, s)).collect())
 }
 
 /// The index in [`all`] of a code or alias (lower case).
@@ -177,6 +183,8 @@ pub struct Rules {
     apostrophe: Option<(char, bool)>,
     text: Vec<Rule>,
     jamo: bool,
+    /// `spelling_of = az`: `[pre]` writes the word in the spelling of this language, which reads the text
+    pub spelling_of: Option<&'static str>,
     words: HashMap<String, Vec<Seg>>,
     clitics: HashSet<String>,
     num: HashMap<&'static str, Vec<NumRule>>,
@@ -190,6 +198,8 @@ pub struct Rules {
     pub minus: Option<&'static str>,
     pub comma_thousands: bool,
     pub letters: Option<&'static [&'static str; 26]>,
+    /// the letters `[pre]` and `[map]` read
+    known: HashSet<U>,
 }
 
 struct NumRule {
@@ -384,6 +394,9 @@ impl Parser {
                         let p = p.trim();
                         match p.strip_prefix('{').and_then(|p| p.strip_suffix('}')) {
                             Some(n) if !n.contains('{') => m.extend(self.members(n)?),
+                            _ if p.contains(['{', '[', '(', '#', '~', '*', '+', '?']) => {
+                                return Err(format!("({p}): only plain sequences and single {{CLASSES}} may stand in ( | )"));
+                            }
                             _ => m.push(p.to_string()),
                         }
                     }
@@ -600,23 +613,25 @@ impl Rules {
         let mut errs = Vec::new();
         let mut p = Parser { r: Rules { decimal: "", num_main: "", ..Default::default() }, raw: false, classes: HashMap::new() };
         let own: Vec<(usize, &'static str)> = src.lines().map(strip_comment).enumerate().map(|(i, l)| (i + 1, l)).filter(|(_, l)| !l.is_empty()).collect();
-        // `include = xx`: the lines of another file first; its [map] rules come after this file's (first match wins)
-        let inc = own.iter().take_while(|(_, l)| !l.starts_with('[')).find_map(|(_, l)| l.strip_prefix("include")?.trim().strip_prefix('=').map(str::trim));
-        let base: Vec<(usize, &'static str)> = match inc {
-            Some(code) => match FILES.iter().find(|(c, _)| *c == code).map(|(_, s)| *s).or_else(|| {
-                let f = std::path::Path::new(&std::env::var_os("POLYG2P_RULES")?).join(format!("{code}.rules"));
-                std::fs::read_to_string(f).ok().map(|s| &*Box::leak(s.into_boxed_str()))
-            }) {
-                Some(s) => s.lines().map(strip_comment).enumerate().map(|(i, l)| (i + 1, l)).filter(|(_, l)| !l.is_empty()).collect(),
+        // `include = xx`: the lines of another file, which may include one itself. Its rewrites run before this file's, its
+        // [map] rules come after them (first match wins)
+        let mut files = vec![own];
+        while let Some(code) = files.last().unwrap().iter().take_while(|(_, l)| !l.starts_with('[')).find_map(|(_, l)| l.strip_prefix("include")?.trim().strip_prefix('=').map(str::trim)) {
+            if files.len() > 5 {
+                errs.push(format!("include: more than 5 files, or a circle at {code}"));
+                break;
+            }
+            let text = all_sources().iter().find(|(c, _)| *c == code).map(|(_, s)| *s);
+            match text {
+                Some(s) => files.push(s.lines().map(strip_comment).enumerate().map(|(i, l)| (i + 1, l)).filter(|(_, l)| !l.is_empty()).collect()),
                 None => {
                     errs.push(format!("include: no rule file {code}"));
-                    vec![]
+                    break;
                 }
-            },
-            None => vec![],
-        };
+            }
+        }
         // class definitions may stand anywhere, so they are read first; this file's replace the included ones
-        for lines in [&base, &own] {
+        for lines in files.iter().rev() {
             let mut sec = "";
             for &(n, l) in lines.iter() {
                 if let Some(s) = section(l) {
@@ -645,8 +660,9 @@ impl Rules {
         let mut letters: Vec<(char, &'static str)> = Vec::new();
         let (mut range, mut times) = ("", "");
         let mut units: Vec<&'static str> = Vec::new();
-        for (k, lines) in [&own, &base].into_iter().enumerate() {
-            let included = k == 1;
+        let mut num_from = None;
+        for (k, lines) in files.iter().enumerate() {
+            let included = k > 0;
             let mut sec = "";
             let mut set: &'static str = "";
             let (mut text, mut pre, mut post, mut fin, mut stress) = (vec![], vec![], vec![], vec![], vec![]);
@@ -687,6 +703,7 @@ impl Rules {
                                 "unit_first" => p.r.unit_first = v == "yes",
                                 "range" => range = if included && !range.is_empty() { range } else { v },
                                 "times" => times = if included && !times.is_empty() { times } else { v },
+                                "spelling_of" => p.r.spelling_of = Some(v),
                                 "jamo" => p.r.jamo = v == "yes",
                                 "dotless_i" => p.r.dotless_i = v == "yes",
                                 _ => return Err(format!("unknown key {k}")),
@@ -744,7 +761,8 @@ impl Rules {
                         }
                         "clitics" => p.r.clitics.extend(l.split_whitespace().map(key)),
                         "num" => {
-                            if included && !p.r.num.is_empty() && !p.r.num_main.is_empty() && own.iter().any(|(_, l)| *l == "[num]") {
+                            // the nearest file with a [num] section has the numbers
+                            if *num_from.get_or_insert(k) != k {
                                 return Ok(());
                             }
                             if l.starts_with('%') && !l.contains(' ') {
@@ -838,6 +856,15 @@ impl Rules {
             v.sort_by_key(|r| r.base);
         }
         let mut r = p.r;
+        for rule in r.pre.iter().chain(&r.map) {
+            for e in &rule.lhs {
+                match e {
+                    El::Unit(u, _) => drop(r.known.insert(*u)),
+                    El::Class(m, _) => r.known.extend(m.iter().flat_map(|(v, _)| v)),
+                    _ => {}
+                }
+            }
+        }
         for (i, rule) in r.map.iter().enumerate() {
             let firsts: Vec<U> = match &rule.lhs[0] {
                 El::Unit(u, _) => vec![*u],
@@ -898,6 +925,9 @@ impl Rules {
             if apply(r, &mut w, self) {
                 note(&format!("pre:{}", r.line), self.show(&w));
             }
+        }
+        if self.spelling_of.is_some() {
+            return self.show(&w);
         }
         let mut w = self.map_word(&w, &mut |c| note("unmapped", c.to_string()));
         note("map", self.show(&w));
@@ -1071,6 +1101,43 @@ impl Rules {
         if ordinals { self.ordinals(&s).into() } else { s.into() }
     }
 
+    /// The language of `spelling_of`, unless that is itself a second script.
+    pub fn spelling_target(&self) -> Option<crate::Lang> {
+        self.spelling_of.and_then(crate::Lang::parse).filter(|l| l.rule_file().is_none_or(|e| e.rules().spelling_of.is_none()))
+    }
+
+    /// The text in the spelling of `spelling_of`: every word through `[pre]`, its capitals kept.
+    pub fn respell(&self, text: &str) -> String {
+        let turkic = matches!(self.spelling_of, Some("az" | "tr"));
+        let up = |c: char| if turkic && c == 'i' { "İ".to_string() } else { c.to_uppercase().collect() };
+        let mut out = String::with_capacity(text.len() * 2);
+        let mut run = String::new();
+        // (the space at the end closes the last word)
+        for c in text.chars().chain([' ']) {
+            if c.is_alphabetic() || crate::text::is_mark(c) || crate::text::is_script_mark(c) {
+                run.push(c);
+                continue;
+            }
+            if !run.is_empty() {
+                let new = self.word(&self.lower(&run));
+                let caps = run.chars().filter(|c| c.is_uppercase()).count();
+                if caps > 1 && caps == run.chars().filter(|c| c.is_alphabetic()).count() {
+                    out.extend(new.chars().map(up));
+                } else if caps > 0 && run.chars().next().is_some_and(char::is_uppercase) {
+                    let mut cs = new.chars();
+                    out.extend(cs.next().map(up));
+                    out.push_str(cs.as_str());
+                } else {
+                    out.push_str(&new);
+                }
+                run.clear();
+            }
+            out.push(c);
+        }
+        out.pop();
+        out
+    }
+
     /// `19-кылым`: a whole number joined by a hyphen to a word of three letters or more is an ordinal (`%ordinal` of
     /// `[num]`); shorter tails are case endings (`5-ке`).
     fn ordinals(&self, text: &str) -> String {
@@ -1104,6 +1171,12 @@ impl Rules {
 
     pub fn symbol(&self, c: char) -> Option<&'static str> {
         self.symbols.get(&c).copied()
+    }
+
+    /// Do the rules cover every letter of `w`? Then a word in another script than the file's (Oscan in Greek letters,
+    /// Gothic in transliteration) is not handed to the language of that script.
+    pub fn reads(&self, w: &str) -> bool {
+        self.lower(w).nfc().filter(|c| c.is_alphabetic()).all(|c| self.known.contains(&(c as u32)))
     }
 
     /// Is `lw` a word of the file's own lists (a one-letter preposition is not a letter name)?
@@ -1442,6 +1515,9 @@ mod tests {
     fn shipped_files_are_clean() {
         for e in all() {
             assert!(e.check().is_empty(), "{}: {:?}", e.code, e.check());
+            if let Some(l) = e.rules().spelling_of {
+                assert!(crate::Lang::parse(l).is_some_and(|l| l.implemented() && l.rule_file().is_none_or(|e| e.rules().spelling_of.is_none())), "{}: spelling_of {l}", e.code);
+            }
             assert!(crate::Lang::parse(e.code).is_some_and(|l| l.code() == e.code), "{}: the code belongs to another language", e.code);
             for n in [0, 1, 7, 10, 11, 19, 20, 21, 42, 99, 100, 101, 110, 200, 999, 1000, 1001, 2024, 10_000, 123_456, 1_000_000] {
                 assert!(!e.rules().has_numbers() || !e.rules().cardinal(n).is_empty(), "{} {n}", e.code);
@@ -1489,6 +1565,18 @@ mod tests {
     }
 
     #[test]
+    fn spelling_of_another_language() {
+        let r = rules("spelling_of = az\nscript = Cyrl\n[pre]\nа > a\nб > b\nи > i\nш > ş\n");
+        assert_eq!(r.respell("Баш, ИШ 12 иб!"), "Baş, İŞ 12 ib!");
+    }
+
+    #[test]
+    fn letters_of_another_script() {
+        let r = rules("[map]\na > a\nᾱ > aː\nα > a\nν > n\n");
+        assert!(r.reads("Ανα") && r.reads("aa") && !r.reads("Αμα"));
+    }
+
+    #[test]
     fn typed_letters() {
         let r = rules("typed = 1:ӏ |:ӏ ':ʼ\n[map]\nк > k\n");
         for (a, b) in [("к1э к|э 1эгу шъо1", "кӏэ кӏэ ӏэгу шъоӏ"), ("1 кэ к 1", "1 кэ к 1"), ("21-рэ 1-рэ 2011гъ 11гъ", "21-рэ 1-рэ 2011гъ 11гъ"), ("к1эк1э", "кӏэкӏэ"), ("ta' 'a' '", "taʼ ʼaʼ '")] {
@@ -1528,7 +1616,7 @@ mod tests {
         for n in [0, 1, 7, u128::MAX] {
             r.cardinal(n);
         }
-        for bad in ["[map]\n{ > a\n", "[map]\na > {X}\n", "[map]\n( > a\n", "[post]\n0 > a\n", "[num]\n5/0: x\n", "[stress]\n0\n", "[map]\na\\ > \\\n", "[foo]\nx\n", "x\n"] {
+        for bad in ["[map]\n{ > a\n", "[map]\na > {X}\n", "[map]\n( > a\n", "[post]\n0 > a\n", "[num]\n5/0: x\n", "[stress]\n0\n", "[map]\na\\ > \\\n", "[map]\n(a|[bc]) > a\n", "[map]\n(a|{X}b) > a\n", "[foo]\nx\n", "x\n"] {
             let (r, e) = parse(bad);
             assert!(!e.is_empty() || bad.contains('\\'), "{bad}");
             r.word("abc");
