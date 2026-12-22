@@ -74,7 +74,7 @@ fn lexicon_default_variant() {
 fn suffix_plain_stem_when_both_are_words() {
     let g = engine();
     for (w, want) in [
-        ("butted", "bˈʌtᵻd"),
+        ("butted", "bˈʌɾᵻd"),
         ("ballers", "bˈɔːlɚz"),
         ("psyching", "sˈaɪkɪŋ"),
         ("hoped", "hˈoʊpt"),
@@ -105,4 +105,70 @@ fn overrides_cover_inflected_forms() {
     // British accents keep the network router as "rooter"
     assert_eq!(g.phonemize("router", Lang::parse("en-gb").unwrap()).trim(), "ɹˈuːtə");
     assert_eq!(g.phonemize("routers", Lang::parse("en-gb").unwrap()).trim(), "ɹˈuːtəz");
+}
+
+fn check(g: &G2p, cases: &[(&str, &str)]) {
+    for (w, want) in cases {
+        assert_eq!(en(g, w), *want, "{w}");
+    }
+}
+
+/// Suffix joins: no schwa between a consonant and -le + vowel, the flap before a vowel suffix, the linking ɹ, -ically.
+#[test]
+fn suffix_joins() {
+    check(
+        &engine(),
+        &[
+            ("wriggling", "ɹˈɪɡlɪŋ"),
+            ("carpentering", "kˈɑːɹpəntɚɹɪŋ"),
+            ("hypocritically", "hˌɪpəkɹˈɪɾɪkli"),
+            ("moodily", "mˈuːdɪli"),
+            ("repainted", "ɹᵻpˈeɪntᵻd"),
+        ],
+    );
+}
+
+/// A prefix directly before the primary stress is not stressed itself.
+#[test]
+fn prefix_joins() {
+    check(&engine(), &[("overspread", "ˌoʊvɚspɹˈɛd"), ("unacquainted", "ˌʌnəkwˈeɪntᵻd"), ("retold", "ɹᵻtˈoʊld")]);
+}
+
+/// Compounds of a known word and a known second element are first-stressed; names, -ness words and Latin -ion words are not
+/// split.
+#[test]
+fn compounds() {
+    let g = engine();
+    check(
+        &g,
+        &[
+            ("washstand", "wˈɑːʃstˌænd"),
+            ("touchscreen", "tˈʌʧskɹˌiːn"),
+            ("churchwarden", "ʧˈɜːʧwˌɔːɹdən"),
+            ("greatcoat", "ɡɹˈeɪtkˌoʊt"),
+            ("postcode", "pˈoʊstkˌoʊd"),
+            ("windbreaker", "wˈɪndbɹˌeɪkɚ"),
+            ("bowstring", "bˈoʊstɹˌɪŋ"),
+        ],
+    );
+    assert_ne!(en(&g, "maceration"), "mˈeɪsɹˌæʃən");
+    assert_ne!(en(&g, "fearlessness"), "fˈɪɹlˌɛsnəs");
+}
+
+/// Words added to the lexicon and defaults that CMUdict gets wrong.
+#[test]
+fn lexicon_additions() {
+    check(
+        &engine(),
+        &[
+            ("sometimes", "sˈʌmtˌaɪmz"),
+            ("infrastructure", "ˈɪnfɹəstɹˌʌkʧɚ"),
+            ("everyday", "ˈɛvɹidˌeɪ"),
+            ("leicestershire", "lˈɛstɚʃɚ"),
+            ("coronavirus", "kɚɹˈoʊnəvˌaɪɹəs"),
+            ("kubernetes", "kˌuːbɚnˈɛɾiz"),
+            ("duchesses", "dˈʌʧəsᵻz"),
+            ("englishwomen", "ˈɪŋɡlɪʃwˌɪmən"),
+        ],
+    );
 }

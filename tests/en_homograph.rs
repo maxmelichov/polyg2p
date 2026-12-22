@@ -8,6 +8,8 @@
 use polyg2p::{G2p, Lang};
 
 const CASES: &str = include_str!("en_homograph_cases.tsv");
+/// noun / verb stress pairs added in round 4 (selection sentences; a model file from before that round covers none of them)
+const CASES4: &str = include_str!("en_homograph_dev3.tsv");
 const TABLE: &str = include_str!("../data/en_homograph.tsv");
 
 fn ipa_of(word: &str, reading: &str) -> String {
@@ -49,4 +51,46 @@ fn adversarial_sentences() {
     assert!(must_wrong.is_empty(), "must-pass sentences wrong: {must_wrong:?}");
     let min = std::env::var("HOMOGRAPH_MIN_ACC").ok().and_then(|v| v.parse().ok()).unwrap_or(0.85);
     assert!(acc >= min, "accuracy {acc:.3} < {min}");
+}
+
+#[test]
+fn stress_pairs() {
+    let Some(dir) = std::env::var_os("POLYG2P_DATA").map(std::path::PathBuf::from) else {
+        eprintln!("skipped: POLYG2P_DATA is not set");
+        return;
+    };
+    let g = G2p::new(Some(&dir));
+    if !g.english().heteronym_covers("survey") {
+        eprintln!("skipped: {} has no en_homograph.g2p with the round-4 words", dir.display());
+        return;
+    }
+    let (mut right, mut n) = (0, 0);
+    for l in CASES4.lines().filter(|l| !l.starts_with('#') && !l.trim().is_empty()) {
+        let f: Vec<&str> = l.split('\t').collect();
+        let want = polyg2p::fold_for_test(&ipa_of(f[1], f[2]));
+        let got = g.phonemize_words(f[0], Lang::En).into_iter().find(|(src, _)| src == f[1]).map(|(_, p)| p);
+        n += 1;
+        right += (got.as_deref() == Some(want.as_str())) as usize;
+    }
+    eprintln!("stress pairs: {right}/{n}");
+    assert!(right * 100 >= n * 90, "{right}/{n}");
+}
+
+/// Readings the word before settles, with the heteronym model loaded.
+#[test]
+fn fixed_by_the_word_before() {
+    let Some(dir) = std::env::var_os("POLYG2P_DATA").map(std::path::PathBuf::from) else {
+        eprintln!("skipped: POLYG2P_DATA is not set");
+        return;
+    };
+    let g = G2p::new(Some(&dir));
+    for (s, want) in [
+        ("Long live the king and all his friends!", "lˈɪv"),
+        ("They went live in March with the new system.", "lˈaɪv"),
+        ("I did not mean to wound you with my words.", "wˈuːnd"),
+        ("You had better read it aloud to all of us.", "ɹˈiːd"),
+    ] {
+        let p = g.phonemize(s, Lang::En);
+        assert!(p.contains(want), "{s} -> {p}");
+    }
 }
