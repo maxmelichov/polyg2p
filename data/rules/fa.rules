@@ -1,0 +1,193 @@
+// Persian (fa), the standard of Iran (Tehran). Sources: J. R. Perry & S. Kaye, "Persian Phonology" (1997); G. Windfuhr & J. R.
+// Perry, "Persian and Tajik" in The Iranian Languages (2009); B. Mahootian, Persian (1997), ch. 3 (stress); Wikipedia
+// "Persian phonology".
+// The script leaves a e o and the ezafe out, and و ی ا stand for several sounds. The file reads the *sounded spelling* that the
+// reading model (fa.g2p, src/reader.rs) writes: one letter for one sound
+//   ٲ ɑ  ې i  ۇ u  ۆ o  ڤ v  ي j  ء ʔ  ٱ an  ٮ silent, the short vowels as marks َ a ِ e ُ o, ّ doubled.
+// A text with the marks written by its author is read too. Bare text without the model is guessed (a between consonants).
+// ow (دولت) is written o, as Tehran says it and espeak writes it. Stress: last syllable of the word without its enclitics;
+// verbs have it on می- نمی- نـ بـ.
+name = Persian
+alias = fas pes per fa-ir
+script = Arab
+gold = fas_arab_broad fas_arab_narrow
+decimal = مُمَيِّز
+minus = مَنفې
+
+[classes]
+A = َ ِ ُ
+K = ب پ ت ث ج چ ح خ د ذ ر ز ژ س ش ص ض ط ظ ع غ ف ق ک گ ل م ن ه ڤ ي ء
+N = ٲ ې ۇ ۆ
+P = a e o ɑ i u
+C = b p t s dʒ tʃ h x d z r ʒ ʃ ʔ ɢ f k ɡ l m n v j ŋ
+// present and past stems that take the negative and the subjunctive prefix
+VS = kon kard raft rav bud bɑʃ dɑʃt dɑr ʃod ʃav did bin ɡoft ɡu ɡujad dɑn dɑd deh dah ɑmad ɑj xɑst xɑh tavɑn xord xor ɡereft ɡir zad zan ɡozɑʃt ɡozɑr res fahm neveʃt nevis xun xɑn ferest baxʃ kɑr ʃen mɑn mir juft oft parid par porsid pors ʃo ro de ɡi koʃ bar bord xar xarid
+
+[pre]
+ي > ی / #_#
+(ي|ى) > ی / _##
+ك > ک
+ة > ت
+// the doubling mark stands after the vowel mark in canonical order
+{A}ّ > ّ{A}
+{K}ّ > {K}{K}
+‌ > ·
+// enclitics without stress: my, his, our ..., verb endings
+0 > · / ({K}|{N}){A}?{K}*{K}_َم# | ({K}|{N}){A}?{K}*{K}_َش#
+0 > · / {*}{*}*{K}_ِ(مٲن|تٲن|شٲن)#
+0 > · / {*}{*}*[تد]_(َند|ېد|ېم)#
+0 > · / {*}{*}*ٲ_ي(َم|َت|َش|ِمٲن|ِتٲن|ِشٲن)#
+// the ezafe
+0 > · / {*}{*}*({K}|ٮ|ٲ|ۇ|ۆ|ې)_ي?ِ#
+· > 0 / _{*}+·
+// the prefixes of the verb
+0 > · / #مې_·
+0 > · / #مې_{K}{*}*(َم|َد|ېم|ېد|َند)#
+0 > · / #نِ_مې
+
+[map]
+ب > b
+پ > p
+ت > t
+ث > s
+ج > dʒ
+چ > tʃ
+ح > h
+خ > x
+د > d
+ذ > z
+ر > r
+ز > z
+ژ > ʒ
+س > s
+ش > ʃ
+ص > s
+ض > z
+ط > t
+ظ > z
+ع > ʔ
+ع > 0 / #_
+غ > ɢ
+ف > f
+ق > ɢ
+ک > k
+گ > ɡ
+ل > l
+م > m
+ن > n
+ه > h
+ڤ > v
+ي > j
+ء > ʔ
+ء > 0 / #_
+ئ > ʔ
+أ > ʔ
+أ > 0 / #_
+ؤ > ʔ
+ٲ > ɑ
+آ > ʔɑ
+آ > ɑ / #_
+ې > i
+ۇ > u
+ۆ > o
+ٱ > an
+ٮ > 0
+َ > a
+ِ > e
+ُ > o
+ْ > 0
+ً > an
+· > ·
+// bare spelling
+ا > ɑ
+ا > 0 / #_[َُِ] | #_[ویې]
+ا > a / #_{K}
+اً > an
+و > v / #_ | _{A} | [ای]_ | _[ای]
+و > u
+ی > i
+ی > j / #_ | _{A} | [اوی]_ | _[او]
+ه > e / {K}_#
+
+[post]
+n > ŋ / _[kɡ]
+n > m / _b
+
+[stress]
+mono = yes
+first / _{C}*·
+first e / #b_{VS}
+first (a|ɑ) / #n_{VS}
+final
+
+[final]
+· > 0
+
+[clitics]
+ڤَ
+ۆ
+بِٮ
+اَز
+ءَز
+دَر
+رٲ
+کِٮ
+ءَست
+بٲ
+تٲ
+رۆ
+
+[num]
+0: صِفر
+1: يِک
+2: دۆ
+3: سِٮ
+4: چَهٲر
+5: پَنج
+6: شِش
+7: هَفت
+8: هَشت
+9: نُه
+10: دَه
+11: يٲزدَه
+12: دَڤٲزدَه
+13: سېزدَه
+14: چَهٲردَه
+15: پٲنزدَه
+16: شٲنزدَه
+17: هِفدَه
+18: هِجدَه
+19: نۇزدَه
+20: بېست[ ۆ >>]
+30: سې[ ۆ >>]
+40: چِهِل[ ۆ >>]
+50: پَنجٲه[ ۆ >>]
+60: شَصت[ ۆ >>]
+70: هَفتٲد[ ۆ >>]
+80: هَشتٲد[ ۆ >>]
+90: نَڤَد[ ۆ >>]
+100: صَد[ ۆ >>]
+200: دِڤېست[ ۆ >>]
+300: سېصَد[ ۆ >>]
+400: چَهٲرصَد[ ۆ >>]
+500: پٲنصَد[ ۆ >>]
+600: شِشصَد[ ۆ >>]
+700: هَفتصَد[ ۆ >>]
+800: هَشتصَد[ ۆ >>]
+900: نُهصَد[ ۆ >>]
+1000: هِزٲر[ ۆ >>]
+2000: << هِزٲر[ ۆ >>]
+1000000: << مېليۇن[ ۆ >>]
+1000000000: << مېليٲرد[ ۆ >>]
+1000000000000: << تِرېليۇن[ ۆ >>]
+
+[symbols]
+% = دَرصَد
+& = ڤَ
++ = بِٮ عَلٲڤِيِ
+= = مُسٲڤې
+° = دَرَجِٮ
+$ = دُلٲر
+€ = يۇرۆ
+£ = پۆند
+@ = اَت

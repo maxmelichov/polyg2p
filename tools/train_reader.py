@@ -2,14 +2,14 @@
 # requires-python = ">=3.10"
 # dependencies = ["torch", "numpy"]
 # ///
-"""Reading tagger for a script that leaves vowels out (Persian: src/fa.rs): a character-level transformer encoder with
+"""Reading tagger for a script that leaves vowels out (Persian, Urdu: src/reader.rs): a character-level transformer encoder with
 three heads per letter. Same block and weight file as the other context taggers (tools/g2pt_common.py, src/tagger.rs).
 
   cons    what the letter itself is read as, out of the readings its letter has in the data (`letter_cons`)
   vow     the unwritten vowel after it
   stress  1 = the consonant is doubled
 
-Rows (tools/fa_align.py): jsonl {"t", "c": [..], "v": [..], "g": "0100", "k": bucket, "src"}; bucket 0 is the test split and
+Rows (tools/fa_align.py): jsonl {"t", "c": [..], "v": [..], "g": "0100", "k": bucket, "src"} (null = not known, not trained); bucket 0 is the test split and
 is never read here. --words FILE adds isolated words in the same format.
 
 usage: uv run tools/train_reader.py ROWS.jsonl OUTDIR --name fa [--words W.jsonl] [--d 192 --layers 6 --ff 576 ...]
@@ -32,6 +32,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from g2pt_common import Block, write_g2pt  # noqa: E402
 
 PAD, UNK = 0, 1
+NONE = 255  # a letter whose reading the data does not know
 ZWNJ = "‌"
 
 
@@ -73,7 +74,29 @@ def augment(r, rng):
             continue
         keep.append(i)
         out.append(ch)
+    if not any(ch.isalpha() for ch in out):
+        return r
     return ("".join(out), *(bytes(x[i] for i in keep) for x in r[1:]))
+
+
+def joined(rows, rng, share, max_len):
+    """The rows of one epoch: a share of them as runs of sentences up to `max_len`, so that every position is trained."""
+    if not share:
+        return rows
+    idx = list(range(len(rows)))
+    rng.shuffle(idx)
+    n = int(len(idx) * share)
+    out, run = [rows[i] for i in idx[n:]], []
+    size, limit = 0, rng.randint(80, max_len)
+    for i in idx[:n]:
+        if run and size + len(rows[i][0]) + 1 > limit:
+            out.append(tuple((" " if k == 0 else b"\0").join(r[k] for r in run) for k in range(4)))
+            run, size, limit = [], 0, rng.randint(80, max_len)
+        run.append(rows[i])
+        size += len(rows[i][0]) + 1
+    if run:
+        out.append(tuple((" " if k == 0 else b"\0").join(r[k] for r in run) for k in range(4)))
+    return out
 
 
 def batches(rows, enc, max_len, tokens, rng, shuffle):
@@ -111,6 +134,8 @@ def main():
     ap.add_argument("--lr", type=float, default=1.5e-3)
     ap.add_argument("--dev-n", type=int, default=4000)
     ap.add_argument("--minutes", type=float, default=55)
+    ap.add_argument("--join", type=float, default=0.35, help="share of the sentences that are trained in runs of several")
+    ap.add_argument("--init", help="continue from this .pt (same data, same sizes)")
     ap.add_argument("--min-label", type=float, default=0.0004, help="readings of a letter rarer than this are dropped with their rows")
     a = ap.parse_args()
     rng = random.Random(0)
@@ -122,8 +147,9 @@ def main():
         r = json.loads(l)
         if r["k"] != 0:
             for ch, c in zip(r["t"], r["c"]):
-                cnt[ch][c] += 1
-            seen_v.update(r["v"])
+                if c is not None:
+                    cnt[ch][c] += 1
+            seen_v.update(v for v in r["v"] if v is not None)
     legal = {ch: {c for c, n in cs.items() if n >= max(3, a.min_label * sum(cs.values()))} for ch, cs in cnt.items()}
     cons = [""] + sorted({c for s in legal.values() for c in s} - {""})
     vow = [""] + sorted(seen_v - {""})
@@ -134,8 +160,9 @@ def main():
         out = []
         for l in open(path, encoding="utf8"):
             r = json.loads(l)
-            if r["k"] != 0 and all(c in legal.get(ch, ()) for ch, c in zip(r["t"], r["c"])):
-                out.append((r["t"], bytes(ci[c] for c in r["c"]), bytes(vi[v] for v in r["v"]), bytes(map(int, r["g"]))))
+            if r["k"] != 0 and any(ch.isalpha() for ch in r["t"]) and all(c is None or c in legal.get(ch, ()) for ch, c in zip(r["t"], r["c"])):
+                out.append((r["t"], bytes(NONE if c is None else ci[c] for c in r["c"]), bytes(NONE if v is None else vi[v] for v in r["v"]),
+                            bytes(NONE if c is None else int(g) for c, g in zip(r["c"], r["g"]))))
         return out
 
     rows = load(a.rows)
@@ -164,11 +191,13 @@ def main():
             ids.append([vocab.get(x, UNK) for x in t] + [PAD] * len(p))
             ok = [x in isl for x in t]
             for y, lab in ((yc, c), (yv, v), (yg, g)):
-                y.append([k if o else -100 for k, o in zip(lab, ok)] + p)
+                y.append([k if o and k != NONE else -100 for k, o in zip(lab, ok)] + p)
         return [torch.tensor(x) for x in (ids, yc, yv, yg)]
 
     cfg = dict(d=a.d, heads=a.heads, layers=a.layers, ff=a.ff, max_len=a.max_len, n_vocab=len(vocab) + 2, n_cons=len(cons), n_vow=len(vow))
     model = Reader(cfg["n_vocab"], len(cons), len(vow), a.d, a.heads, a.layers, a.ff, a.max_len).to(device)
+    if a.init:
+        model.load_state_dict(torch.load(a.init, map_location=device))
     print(f"train {len(train)} dev {len(dev)} vocab {len(vocab)} cons {cons} vow {vow} params {sum(p.numel() for p in model.parameters())/1e6:.2f}M {device}", flush=True)
     opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=0.01, betas=(0.9, 0.98))
     per = sum(min(len(r[0]), a.max_len) for r in train) / a.tokens * 1.03
@@ -208,7 +237,7 @@ def main():
     done = False
     for ep in range(a.epochs):
         tot = k = 0
-        for ids, yc, yv, yg in batches(train, enc, a.max_len, a.tokens, rng, True):
+        for ids, yc, yv, yg in batches(joined(train, rng, a.join, a.max_len), enc, a.max_len, a.tokens, rng, True):
             # one cosine over the epochs or the minutes, whichever ends first
             x = max(step / total, (time.time() - t0) / 60 / a.minutes)
             if x >= 1:
