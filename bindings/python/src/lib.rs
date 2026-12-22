@@ -112,9 +112,9 @@ fn _polyg2p(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(ipa_parse, m)?)?;
     m.add_function(wrap_pyfunction!(ipa_encode, m)?)?;
     m.add_function(wrap_pyfunction!(ipa_decode, m)?)?;
-    let core: Vec<&str> = polyg2p::Lang::ALL.iter().filter(|l| l.implemented()).map(|l| l.code()).collect();
+    let core: Vec<&str> = polyg2p::Lang::every().into_iter().filter(|l| l.implemented()).map(|l| l.code()).collect();
     m.add("CORE_LANGS", core)?;
-    let all: Vec<&str> = polyg2p::Lang::ALL.iter().map(|l| l.code()).collect();
+    let all: Vec<&str> = polyg2p::Lang::every().into_iter().map(|l| l.code()).collect();
     m.add("ALL_LANGS", all)?;
     Ok(())
 }

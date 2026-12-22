@@ -84,7 +84,7 @@ WikiPron phones read unrelated files in the same folder and was thrown away; the
 | PanPhon segments | 4,617 | 4,617 (100.00%) | 75.9% | 1,120 | 1,120 (100.00%) | 75.3% |
 | BDPROTO + Ancient Near East | 539 | 530 (98.33%) | 87.8% | 127 | 125 (98.43%) | 90.5% |
 | WikiPron phones | 2,873 | 2,842 (98.92%) | 65.4% | 731 | 723 (98.91%) | 62.6% |
-| WikiPron pronunciations | 3,454,919 | 3,454,898 (100.00%) | - | 861,881 | 861,877 (100.00%) | - |
+| WikiPron pronunciations | 3,454,919 | 3,454,898 (99.999%) | - | 861,881 | 861,877 (99.9995%) | - |
 | Wiktionary transcriptions | 812,747 | 812,487 (99.97%) | - | 203,144 | 203,090 (99.97%) | - |
 | Index Diachronica | 1,588 | 1,573 (99.06%) | - | 446 | 440 (98.65%) | - |
 | espeak-ng phoneme strings | 242 | 242 (100.00%) | - | 55 | 55 (100.00%) | - |
@@ -162,7 +162,8 @@ It keeps contrasts where the vocabulary has a sign for them: affricates become `
 level marks, `ᶑ` is `ɗ̠`. It loses extIPA detail (weak articulation, denasalisation, lip offset), and raised letters
 become full letters: `ⁿd` and `nd` are the same afterwards. The output of this crate survives
 `normalize` followed by `to_espeak_vocab` unchanged, checked in `tests/ipa.rs` on a few sentences per language. Japanese needs its
-dictionary pack and is checked on five written-out strings only. One inconsistency showed up there: the Arabic varieties
+dictionary pack and is checked on five written-out strings only. For the languages of `data/rules` the test runs the spellings of the
+file and asks only that every symbol is in the inventory. One inconsistency showed up there: the Arabic varieties
 write ASCII `g` where the other languages write `ɡ`.
 
 ## Limits

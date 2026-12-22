@@ -257,6 +257,14 @@ const SAMPLES: &[(&str, &str)] = &[
     ("ko", "안녕하세요, 잘 지내세요? 깍두기와 떡볶이, 쌀, 짜장면."),
 ];
 
+/// The left-hand sides of the `[map]` section of a rule file, as a text.
+fn spellings(code: &str) -> String {
+    let file = format!("{}/data/rules/{code}.rules", env!("CARGO_MANIFEST_DIR"));
+    let rules = std::fs::read_to_string(&file).unwrap_or_else(|e| panic!("{file}: {e}"));
+    let map = rules.lines().skip_while(|l| l.trim() != "[map]").skip(1).take_while(|l| !l.starts_with('['));
+    map.filter_map(|l| l.split_once(" > ")).map(|l| l.0.trim()).collect::<Vec<_>>().join(" ")
+}
+
 /// Every symbol the crate writes, for every language and variety, is in the inventory; its strings are valid, and
 /// going through strict IPA and back to the espeak vocabulary gives the same string.
 #[test]
@@ -264,12 +272,17 @@ fn crate_output_is_covered() {
     let g = G2p::new(None);
     let mut seen = HashSet::new();
     let mut look = std::collections::BTreeSet::new();
-    for &l in Lang::ALL {
+    for l in Lang::every() {
         if l == Lang::Ja {
             continue; // needs the dictionary pack; its phones are in tests/ja.rs notation: see below
         }
         let code = l.code().split('-').next().unwrap();
-        let text = SAMPLES.iter().find(|s| s.0 == code).unwrap_or_else(|| panic!("no sample for {code}")).1;
+        // a rule-file language is tried on the spellings its own file maps
+        let rules = l.rule_file().map(|_| spellings(l.code()));
+        let text = match &rules {
+            Some(t) => t,
+            None => SAMPLES.iter().find(|s| s.0 == code).unwrap_or_else(|| panic!("no sample for {code}")).1,
+        };
         for text in [text, "3,5 kg + 27% = 1984!", "NATO www.example.com 12:30 \u{201C}ok\u{201D}"] {
             let out = g.phonemize(text, l);
             seen.extend(out.chars());
@@ -279,7 +292,9 @@ fn crate_output_is_covered() {
             // the Arabic varieties write ASCII g (U+0067) for ɡ (U+0261)
             let out = if code == "ar" { out.replace('g', "ɡ") } else { out };
             assert!(ipa::is_valid(&out), "{}: {out}", l.code());
-            assert_eq!(ipa::to_espeak_vocab(&ipa::normalize(&out)), out, "{}", l.code());
+            if rules.is_none() {
+                assert_eq!(ipa::to_espeak_vocab(&ipa::normalize(&out)), out, "{}", l.code());
+            }
             let ids = ipa::encode(&out);
             assert!(!ids.contains(&ipa::UNKNOWN));
             assert_eq!(ipa::decode(&ids), ipa::normalize(&out));
