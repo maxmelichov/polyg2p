@@ -19,7 +19,7 @@ Words are read by a letter tagger (`src/lettag.rs`): every letter picks a phone 
 it, by an averaged perceptron over the letters around it and the readings already chosen, with beam search. The model
 (`data/ne.ltag`, about 0.6 MB, compiled in) was trained by `src/bin/lettag_train.rs` on four fifths of the Nepali pronunciation dictionary of
 Google's language-resources (CC BY 4.0, see NOTICE; `tools/google_lex.py` converts it). The words are split by sha256(word) % 5:
-bucket 0 is `test` and was neither trained on nor looked at. The rules below read only what holds a letter the model does not know.
+bucket 0 is `test`: not trained on, scored once, never used for a rule or an error list (a few rows of the raw file were seen before the split was made). The rules below read only what holds a letter the model does not know.
 
 A nasal sign takes the place of the stop after it by rule (`झन्डा ɳɖ`). The source doubles every consonant before another one
 (`put.trə`); that is automatic in the language, is not written by Wiktionary or espeak-ng, and was taken out before training and scoring.
@@ -31,7 +31,7 @@ A nasal sign takes the place of the stop after it by rule (`झन्डा ɳɖ
 
 Google verbaliser cardinals, test: 91.4% -> 94.8% of 58; the rest are other accepted spellings of the number words.
 
-Weak: loans and names outside the dictionary; the Wiktionary list agrees with the dictionary on only 74% of the words they share.
+Weak: loans and names outside the dictionary; the Wiktionary list agrees with the dictionary on only about 74% of the words they share.
 
 ## Accuracy vs Wiktionary (WikiPron `nep_deva_narrow.tsv`, 2 081 words after the letters-only filter)
 
@@ -41,7 +41,7 @@ voice on the vowel in some entries and as `ʱ` in others).
 
 | set | word acc | PER |
 |---|---|---|
-| all gold words, uniform | 71.6% | 7.3% |
+| all gold words, uniform | 76.7% | 5.8% |
 | espeak-ng | 44.0% | 21.0% |
 
 Weakest of the set: the list holds several spellings / dialect variants per word and lexical choices

@@ -160,8 +160,8 @@ pub fn word(lw: &str) -> String {
     // the au length mark ൗ (U+0D57) alone is the modern spelling of the au sign ൌ (U+0D4C = െ + ൗ); it was dropped
     // (പൗരൻ read as pɐɾɐn)
     let lw = lw.replace("\u{0D46}\u{0D57}", "\u{0D4C}").replace('\u{0D57}', "\u{0D4C}");
-    // the kk of the verb endings -ിക്കുക -ിക്കും -ിക്കുന്നു, -യ്ക്കുക is palatal, kːj (Wiktionary writes it in 380 of 416 and
-    // 49 of 49 such infinitives; ചിരിക്കുക cirikːjuɡɐ, അടയ്ക്കുക ɐɖɐkːjuɡɐ); the noun-initial kk of അടിക്കുറിപ്പ് is not
+    // the kk of the verb endings -ിക്കുക -ിക്കും -ിക്കുന്നു, -യ്ക്കുക is palatal, kːj (Wiktionary writes it in 380 of its 416
+    // words with ിക്കു and all 49 with യ്ക്കു; ചിരിക്കുക cirikːjuɡɐ, അടയ്ക്കുക ɐɖɐkːjuɡɐ); the noun-initial kk of അടിക്കുറിപ്പ് is not
     let mut lw = lw;
     for tail in ["ക", "ം", "ന്ന", "മ്പ", "വാ", "മോ"] {
         for before in ["ി", "യ്"] {

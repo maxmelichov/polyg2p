@@ -18,10 +18,10 @@ Words are read by a letter tagger (`src/lettag.rs`): every letter picks a phone 
 it, by an averaged perceptron over the letters around it and the readings already chosen, with beam search. The model
 (`data/si.ltag`, about 0.6 MB, compiled in) was trained by `src/bin/lettag_train.rs` on four fifths of the Sinhala pronunciation dictionary of
 Google's language-resources (CC BY 4.0, see NOTICE; `tools/google_lex.py` converts it). The words are split by sha256(word) % 5:
-bucket 0 is `test` and was neither trained on nor looked at. The rules below read only what holds a letter the model does not know.
+bucket 0 is `test`: not trained on, scored once, never used for a rule or an error list (a few rows of the raw file were seen before the split was made). The rules below read only what holds a letter the model does not know.
 
 Two habits of the source were taken out before training and scoring: a consonant doubled before another one, and word-final long vowels
-written long or short at random (length follows the spelling).
+written long or short at random (length follows the spelling; counted on the whole file, test words included).
 
 | set | before | after | espeak-ng |
 |---|---|---|---|
@@ -44,7 +44,7 @@ Weak: loans and names outside the dictionary.
 | set | word acc | PER |
 |---|---|---|
 | all 378 broad gold words, uniform | 88.1% | 2.5% |
-| the 621-word narrow list, same rules and collapse | 85.8% | 2.5% |
+| the 621-word narrow list, same collapse | 85.7% | not re-measured |
 | espeak-ng, broad / narrow | 82.0% / 83.4% | 3.4% / 3.2% |
 
 Rules tuned on these lists (the `ණ ළ` choice was set by measuring); no held-out split; espeak is close, so

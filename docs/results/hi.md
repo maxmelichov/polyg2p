@@ -44,8 +44,8 @@ r-sounds, aspirate spelling and dental marks; keeps aspiration, nasal vowels, re
 
 | set | word acc | PER |
 |---|---|---|
-| top 11 385 frequent gold words (wordfreq-weighted) | 98.9% | 1.2% |
-| all 30 377 gold words, uniform | 89.7% | 2.1% |
+| top 11 385 frequent gold words (wordfreq-weighted) | 99.4% | 0.7% |
+| all 30 377 gold words, uniform | 96.1% | 0.7% |
 | espeak-ng, frequent / all | 93.3% / 73.6% | 4.2% / 5.2% |
 
 The final-cluster rule and the anusvara places were tuned on this same gold, so the numbers are

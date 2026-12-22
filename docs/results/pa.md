@@ -40,7 +40,7 @@ marks, and merges `ɑ/a/ä`, `ɪ/i`, `ʊ/u`, `ɦ/h`, gemination spelled `ː` or 
 
 | set | word acc | PER |
 |---|---|---|
-| all gold words, uniform | 83.2% | 4.7% |
+| all gold words, uniform | 85.6% | 4.0% |
 | espeak-ng (no Punjabi tone or devoicing rules) | 32.1% | 26.8% |
 
 Tone-aware scores (`PA_TONE=class`: tone class L/H counted at the vowel before it; `PA_TONE=strict`: exact

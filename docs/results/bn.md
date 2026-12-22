@@ -20,11 +20,11 @@ Words are read by a letter tagger (`src/lettag.rs`): every letter picks a phone 
 it, by an averaged perceptron over the letters around it and the readings already chosen, with beam search. The model
 (`data/bn.ltag`, about 0.6 MB, compiled in) was trained by `src/bin/lettag_train.rs` on four fifths of the Bengali pronunciation dictionary of
 Google's language-resources (CC BY 4.0, see NOTICE; `tools/google_lex.py` converts it). The words are split by sha256(word) % 5:
-bucket 0 is `test` and was neither trained on nor looked at. The rules below read only what holds a letter the model does not know.
+bucket 0 is `test`: not trained on, scored once, never used for a rule or an error list (a few rows of the raw file were seen before the split was made). The rules below read only what holds a letter the model does not know.
 
 The default is the **Bangladeshi standard**, which is what that dictionary transcribes. On top of it `src/bn.rs` keeps the nasal
 vowels of the spelling (`ঁ`; the source leaves them out) and `ɽ` for `ড় ঢ়`, reads `স` as `ʃ` in native stems (`সময়`, `সে`, `সদস্য`: the source
-has `s` in a few very frequent words and `ʃ` in nearly all their relatives), fixes nine frequent words, and tells the finite verb
+has `s` in a few very frequent words and `ʃ` in nearly all their relatives), fixes eight frequent words (`এমন`, `কেন`, `হলে`, ...), and tells the finite verb
 from the participle that is spelled the same: `সে কাজ করে।` `kɔɾe`, `কাজ করে বাড়ি যায়` `koɾe` (13 verbs; end of clause or before `না কি তো` = finite).
 Hundreds are two words (`এক শো`), and any number of crores is read before `কোটি`.
 
@@ -52,12 +52,11 @@ dental (`ɖ ʈ ɳ`), `æ/e`; it does NOT merge `ɔ` and `o`, so the vowel-harmon
 
 | set | word acc | PER |
 |---|---|---|
-| top 4 557 frequent gold words (wordfreq-weighted) | 82.9% | 7.3% |
-| all 6 520 gold words, uniform | 65.3% | 7.5% |
-| espeak-ng, frequent / all | 68.9% / 48.7% | 12.4% / 12.9% |
+| top 4 557 frequent gold words (wordfreq-weighted) | 86.8% | 4.7% |
+| all 6 520 gold words, uniform | 73.7% | 5.7% |
+| espeak-ng, frequent / all | 69.1% / 48.7% | 12.4% / 12.9% |
 
-(With `ɔ` and `o` merged the same output scores 89.2% / 75.4%.) Rules were tuned on this gold; no
-held-out split.
+The tagger does not train on this gold; the fallback rules and a few fixes were tuned on it.
 
 Weak: Bengali `ɔ`/`o` is lexical beyond the harmony rule (final-syllable `ɔ` stays `ɔ` 60% of the time
 even after a high vowel); the deletion of a second-syllable vowel is right for `র ম ন` and wrong for others
