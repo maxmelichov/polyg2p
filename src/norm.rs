@@ -1083,13 +1083,13 @@ fn fr_ordinal(n: u32, fem: bool) -> Option<String> {
     let o = match last.as_str() {
         "un" => "unième".to_string(),
         "cinq" => "cinquième".into(),
-        "neuf" => "neuvième".into(),
+        l if l.ends_with("neuf") => format!("{}neuvième", &l[..l.len() - 4]), // dix-neuvième
         l if l.ends_with('e') => format!("{}ième", &l[..l.len() - 1]),
         l if l.ends_with("ts") => format!("{}ième", &l[..l.len() - 1]),
         l => format!("{l}ième"),
     };
     w.push(o);
-    Some(w.join(" "))
+    Some(w.join(" ").replace('+', "-"))
 }
 
 fn de_ord_word(n: u32, dative: bool) -> String {
@@ -1245,6 +1245,62 @@ fn roman_pass(text: &str, lang: Lang) -> Option<String> {
     changed.then_some(out)
 }
 
+/// French text in lower case (`louis xiv`, `chapitre vi`, `au xviiième siècle`): the numeral, and the king's name before
+/// it, get their capitals back, so [`roman_pass`] reads them. `la vie`, `le ver`, `tome vivant` stay as they are.
+fn fr_roman_capitals(text: &str) -> Option<String> {
+    let chars: Vec<char> = text.chars().collect();
+    let is_num = |c: char| matches!(c, 'i' | 'v' | 'x');
+    let word_start = |i: usize| i == 0 || !(chars[i - 1].is_alphanumeric() || matches!(chars[i - 1], '.' | '-' | '\'' | '’'));
+    let mut out = chars.clone();
+    let mut changed = false;
+    let mut i = 0;
+    while i < chars.len() {
+        if !(is_num(chars[i]) && word_start(i)) {
+            i += 1;
+            continue;
+        }
+        let mut e = i;
+        while e < chars.len() && is_num(chars[e]) {
+            e += 1;
+        }
+        let mut w = e;
+        while w < chars.len() && chars[w].is_alphanumeric() {
+            w += 1;
+        }
+        let upper: Vec<char> = chars[i..e].iter().map(|c| c.to_ascii_uppercase()).collect();
+        let suffix: String = chars[e..w].iter().collect();
+        let glued = chars.get(w).is_some_and(|c| matches!(c, '-' | '\'' | '’'));
+        if roman_value(&upper).is_some() && !glued {
+            let mut k = i;
+            while k > 0 && chars[k - 1] == ' ' {
+                k -= 1;
+            }
+            let mut p = k;
+            while p > 0 && chars[p - 1].is_alphabetic() {
+                p -= 1;
+            }
+            let prev: String = chars[p..k].iter().collect::<String>().to_lowercase();
+            let century = word_after(&chars, w).0.to_lowercase().starts_with("siècle");
+            let bare_century = century && suffix.is_empty() && matches!(prev.as_str(), "le" | "du" | "au" | "et" | "ou");
+            let king = suffix.is_empty() && upper != ['I'] && regnal(&prev, REGNAL);
+            let heading = suffix.is_empty() && ROMAN_AFTER.iter().any(|(l, w, _)| *l == Lang::Fr && *w == prev);
+            let ordinal = matches!(suffix.as_str(), "e" | "ème") && (century || upper.len() > 1 && upper != ['V', 'I'])
+                || suffix == "er" && upper == ['I'] && (matches!(prev.as_str(), "le" | "du" | "au") || regnal(&prev, REGNAL));
+            if king || heading || ordinal || bare_century {
+                for (o, u) in out[i..e].iter_mut().zip(&upper) {
+                    *o = *u;
+                }
+                if king {
+                    out[p] = chars[p].to_uppercase().next().unwrap_or(chars[p]);
+                }
+                changed = true;
+            }
+        }
+        i = w.max(e);
+    }
+    changed.then(|| out.into_iter().collect())
+}
+
 /// The reading of the Roman numeral `chars[i..e]` (value `v`) and where the rewritten span ends; `None`: left as written.
 fn roman_reading(chars: &[char], i: usize, e: usize, v: u32, base: Lang) -> Option<(String, usize)> {
     let len = e - i;
@@ -1374,6 +1430,9 @@ fn roman_reading(chars: &[char], i: usize, e: usize, v: u32, base: Lang) -> Opti
             }
             if single && matches!(next_lc.as_str(), "fois") {
                 return None;
+            }
+            if next_lc.starts_with("siècle") && next_adjacent {
+                return Some((format!("{v}e"), e)); // `le XIX siècle`, the ending left out
             }
             if kw.is_some() || name || generic {
                 Some((if v == 1 && (name || kw.is_some()) { if fem_name || kw.is_some_and(|k| k.2) { "première".into() } else { "premier".into() } } else { v.to_string() }, e))
@@ -2110,6 +2169,11 @@ pub fn prenormalize(text: &str, lang: Lang) -> Option<String> {
     }
     if let Some(t) = bare_pass(cur.as_deref().unwrap_or(text), lang) {
         cur = Some(t);
+    }
+    if lang.base() == Lang::Fr {
+        if let Some(t) = fr_roman_capitals(cur.as_deref().unwrap_or(text)) {
+            cur = Some(t);
+        }
     }
     if let Some(t) = roman_pass(cur.as_deref().unwrap_or(text), lang) {
         cur = Some(t);

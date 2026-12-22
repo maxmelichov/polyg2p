@@ -153,14 +153,38 @@ fn cs_se_not_joined() {
     assert_eq!(p("cs", "Smál se se sestrou."), "smˈaːl se se sˈestroʊ.");
 }
 
-/// No keyword sense lists in French: `l'est` is the compass point, `tous` before a consonant the determiner /tu/,
-/// before a vowel /tuz/ (next-sound sandhi), `neuf` /nœv/ before ans/heures/autres/hommes is fixed sandhi.
+/// French `l'est` after a subject pronoun or `ne` is the verb, else the compass point; `tous` before its noun phrase is
+/// the determiner /tu/, else the pronoun /tus/; `neuf` /nœv/ before ans/heures/autres/hommes is fixed sandhi.
 #[test]
-fn fr_no_sense_keywords() {
-    assert_eq!(p("fr", "Il l'est aussi."), "il lˈɛst osˈi.");
-    assert_eq!(p("fr", "Ils sont tous partis."), "il sˈɔ̃ tu paʁtˈi.");
-    assert!(p("fr", "Ils sont tous ensemble.").contains("tuz"));
+fn fr_est_tous_neuf() {
+    assert_eq!(p("fr", "Il l'est aussi."), "il lɛt osˈi.");
+    assert!(p("fr", "Je crois qu'il l'est.").ends_with("kil lɛ."), "{}", p("fr", "Je crois qu'il l'est."));
+    assert!(p("fr", "Le vent vient de l'est.").ends_with("lˈɛst."));
+    assert_eq!(p("fr", "Ils sont tous partis."), "il sˈɔ̃ tus paʁtˈi.");
+    assert!(p("fr", "Ils ont tous voulu.").contains(" tus "));
+    assert!(p("fr", "Ils sont tous ensemble.").contains("tus "));
+    assert!(p("fr", "tous les jours").starts_with("tu "));
+    assert!(p("fr", "de tous côtés").contains(" tu "));
     // neuf is fixed lexical sandhi (/v/ before ans, heures, autres, hommes), not a sense decision
     assert!(p("fr", "neuf heures").starts_with("nˈœv "), "{}", p("fr", "neuf heures"));
     assert!(p("fr", "neuf euros").starts_with("nˈœf "), "{}", p("fr", "neuf euros"));
+}
+
+/// Liaison and the forms adjectives take before a vowel, inverted verbs, negative `plus`, silent -ent.
+#[test]
+fn fr_liaison_forms() {
+    for (t, x) in [
+        ("dit-il", "dit"), ("les États-Unis", "etazyn"), ("un bon ami", "bɔn"), ("son ancien élève", "ɑ̃sjɛn"),
+        ("le premier homme", "pʁəmjɛʁ"), ("quant à lui", "kɑ̃t"), ("il ne veut plus rien", "ply "),
+        ("Louis XIV", "katˈɔʁz"), ("au XIXe siècle", "diznœvjɛm"), ("louis xviii", "dizyˈit"), ("chapitre vi", "sˈis"),
+    ] {
+        let got = p("fr", t);
+        assert!(got.contains(x) || got.replace(['ˈ', 'ˌ'], "").contains(&x.replace(['ˈ', 'ˌ'], "")), "{t} -> {got}");
+    }
+    assert!(p("fr", "Ce sera son dernier vol.").ends_with("vˈɔl."), "{}", p("fr", "Ce sera son dernier vol."));
+    assert!(p("fr", "Il aime son art. Nous aussi.").contains("aʁ. "), "{}", p("fr", "Il aime son art. Nous aussi."));
+    assert!(p("fr", "vol. 3").starts_with("vɔlˈym"));
+    // plain words that look like numerals stay words
+    assert!(p("fr", "la vie est belle").contains("vˈi"));
+    assert_eq!(p("fr", "le ver"), "lə vˈɛʁ");
 }

@@ -1201,6 +1201,20 @@ impl G2p {
                     if w.chars().count() >= 2 && w.chars().all(|c| c.is_uppercase()) && !(lang.base() == Lang::Fr && lw == "mm") {
                         found = None;
                     }
+                    // fr vol, art, ex are words too (son dernier vol. / l'histoire de l'art. / mon ex.): abbreviations before
+                    // a number, ex. also before a lower-case word
+                    if lang.base() == Lang::Fr && matches!(lw.as_str(), "vol" | "art" | "ex") {
+                        let word = match toks[ti + 2..].iter().find(|t| !matches!(t, Tok::Sep)) {
+                            Some(Tok::Num(_)) => false,
+                            Some(Tok::Word(x)) if lw == "ex" => x.chars().next().is_some_and(char::is_uppercase),
+                            Some(Tok::Word(x)) => !x.chars().all(|c| matches!(c, 'I' | 'V' | 'X' | 'L' | 'R')),
+                            Some(_) => lw != "ex",
+                            None => true,
+                        };
+                        if word {
+                            found = None;
+                        }
+                    }
                     let single_found = found.clone();
                     // initials: every part one letter and the first a capital (`D. H. Lawrence`)
                     let mut cur_init = w.chars().count() == 1 && w.chars().all(|c| c.is_uppercase());
