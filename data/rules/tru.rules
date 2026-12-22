@@ -1,0 +1,133 @@
+// Turoyo (Surayt) in pointed West Syriac script; tru-latn is the Latin alphabet of the textbooks. Sources: Wikipedia, Turoyo language; Jastrow,
+// Laut- und Formenlehre des neuaramäischen Dialekts von Mīdin (description of the sounds). Variety: Tur Abdin, common features.
+// ā has become o. Stress on the last syllable but one; the article and verb endings that move it are not written apart.
+name = Turoyo
+alias = tru
+script = Syrc
+status = indicative
+decimal = ܢܘܩܙܐ
+thousands = ,
+
+[classes]
+L = ܐ ܒ ܓ ܕ ܗ ܘ ܙ ܚ ܛ ܝ ܟ ܠ ܡ ܢ ܣ ܤ ܥ ܦ ܨ ܩ ܪ ܫ ܬ ܔ
+LN = ܒ ܓ ܕ ܗ ܘ ܙ ܚ ܛ ܝ ܟ ܠ ܡ ܢ ܣ ܤ ܥ ܦ ܨ ܩ ܪ ܫ ܬ ܔ
+VM = ܰ ܳ ܶ ܷ ܺ ܽ ܱ ܼ ܿ
+DM = ݂ ݁ ̰ ̣
+C = b d ɡ p t k q ʔ tˤ dˤ sˤ zˤ s z ʃ ʒ f v w j l m n r x ɣ θ ð h ʕ ħ t͡ʃ d͡ʒ
+V = a o e ə i u
+
+[pre]
+݈ > ݇
+ܱ > ܰ
+̈ > 0
+̃ > ̰
+ـ > 0
+{L}݇ > 0
+{VM}{DM} > {DM:2}{VM:1}
+- > 0
+
+[map]
+ܐ > 0
+ܐ > o / {L}_# | ݂_#
+ܐ > a / {L}_ܢ#
+ܐ > 0 / ܰ_# | ܳ_# | ܶ_# | ܺ_# | ܽ_# | ܘ_# | ܝ_#
+ܐ > ʔ / {VM}_{VM}
+ܒ > b
+ܒ݂ > v
+ܓ > ɡ
+ܓ݂ > ɣ
+ܓ̰ > d͡ʒ
+ܔ > d͡ʒ
+ܔ̰ > d͡ʒ
+ܕ > d
+ܕ݂ > ð
+ܕ̣ > dˤ
+ܗ > h
+ܘ > w
+ܘ > u / {L}_{LN} | {DM}_{LN} | {L}_# | {DM}_# | #ܐ_ | {L}ܽ_ | {DM}ܽ_
+ܘ > w / _{VM} | {VM}_ | #_ | ܘ_
+ܙ > z
+ܙ̰ > ʒ
+ܚ > ħ
+ܛ > tˤ
+ܝ > j
+ܝ > 0 / ܺ_~{VM}
+ܝ > i / {L}_{LN} | {DM}_{LN} | {L}_# | {DM}_# | #ܐ_
+ܝ > j / _{VM} | {VM}_ | #_
+ܟ > k
+ܟ݂ > x
+ܟ̰ > t͡ʃ
+ܠ > l
+ܡ > m
+ܢ > n
+ܣ > s
+ܤ > s
+ܥ > ʕ
+ܦ > f
+ܦ݂ > f
+ܦ݁ > p
+ܨ > sˤ
+ܨ̰ > t͡ʃ
+ܩ > q
+ܪ > r
+ܫ > ʃ
+ܫ̰ > t͡ʃ
+ܬ > t
+ܬ݂ > θ
+ܰ > a
+ܳ > o
+ܶ > e
+ܷ > ə
+ܺ > i
+ܽ > u
+ܘܽ > u
+ܽܘ > u
+
+[stress]
+penult
+
+[num]
+1: ܚܰܐ
+2: ܬܪܶܐ
+3: ܬܠܳܬ݂ܐ
+4: ܐܰܪܒܥܐ
+5: ܚܰܡܫܐ
+6: ܐܷܫܬܐ
+7: ܫܰܘܥܐ
+8: ܬܡܰܢܝܐ
+9: ܬܷܫܥܐ
+10: ܥܰܨܪܐ
+11: ܚܕ݂ܰܥܣܰܪ
+12: ܬܪܰܥܣܰܪ
+13: ܬܠܳܬ݂ܰܥܣܰܪ
+14: ܐܰܪܒܰܥܣܰܪ
+15: ܚܰܡܫܰܥܣܰܪ
+16: ܐܷܫܬܰܥܣܰܪ
+17: ܫܘܰܥܣܰܪ
+18: ܬܡܳܢܰܥܣܰܪ
+19: ܬܫܰܥܣܰܪ
+20: ܥܷܣܪܝ[ ܘ >>]
+30: ܬܠܶܬ݂ܝ[ ܘ >>]
+40: ܐܰܪܒܥܝ[ ܘ >>]
+50: ܚܰܡܫܝ[ ܘ >>]
+60: ܐܷܫܬܝ[ ܘ >>]
+70: ܫܰܘܥܝ[ ܘ >>]
+80: ܬܡܳܢܝ[ ܘ >>]
+90: ܬܷܫܥܝ[ ܘ >>]
+100: ܡܳܐ[ ܘ >>]
+200: ܡܰܬ݂ܶܐ[ ܘ >>]
+300: ܬܠܷܬ݂ܡܐ[ ܘ >>]
+400: ܐܰܪܒܰܥܡܐ[ ܘ >>]
+500: ܚܰܡܡܷܫܡܐ[ ܘ >>]
+600: ܫܶܬ݂ܡܐ[ ܘ >>]
+700: ܫܘܰܥܡܐ[ ܘ >>]
+800: ܬܡܳܢܶܡܐ[ ܘ >>]
+900: ܬܫܰܥܡܐ[ ܘ >>]
+1000: ܐܰܠܦܐ[ ܘ >>]
+2000: << ܐܰܠܦܶܐ[ ܘ >>]
+
+[words]
+ܥܷܣܪܝ ʕˈəʃri
+
+[clitics]
+ܘ ܕ ܒ ܠ
