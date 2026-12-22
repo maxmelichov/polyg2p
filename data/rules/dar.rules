@@ -1,0 +1,166 @@
+// Dargwa (Dargin), the literary language (based on the northern dialect of Akusha), Cyrillic orthography.
+// Sources: Wikipedia "Dargwa language" (inventory, letter values), checked with the letter chart of Omniglot (къ ɢ, я ю after a
+// consonant aˤ uˤ). Stress: the northern dialects have it fixed on the second syllable (G. Moroz, Stress in Mehweb, after
+// Abdullaev 1954). Numbers: Omniglot (after the Dargwa phrasebook) and E. Chan, Numeral systems of the world; 1600 азирлим урегдарш
+// is attested in Tatoeba. The forms with a remainder above 40 follow 31 хӏябцӏанну цара.
+// The spelling shows all the phonemes; only the pharyngealised iˤ is not marked.
+// The palochka is accepted as Ӏ ӏ, Latin I i l, Ukrainian і, | and 1.
+name = Dargwa
+alias = dargin dargi dar-ru
+script = Cyrl
+status = unmeasured
+decimal = запятая
+minus = минус
+typed = 1:ӏ |:ӏ
+
+[classes]
+VL = а е ё и о у ы э ю я
+CL = б в г д ж з к л м н п р с т ф х ц ч ш щ ӏ ь ъ
+// Latin lookalikes met inside Cyrillic words
+HL = a e o p c x y k m t h á é ó ý
+HC = а е о р с х у к м т н а е о у
+
+[pre]
+[iіlı|1ǀӀ] > ӏ
+{HL} > {HC}
+́ > 0
+
+[map]
+а > a
+б > b
+в > w
+г > ɡ
+д > d
+е > e
+ё > jo
+ж > ʒ
+з > z
+и > i
+й > j
+к > k
+л > l
+м > m
+н > n
+о > o
+п > p
+р > r
+с > s
+т > t
+у > u
+ф > f
+х > χ
+ц > t͡s
+ч > t͡ʃ
+ш > ʃ
+щ > ʃː
+ы > i
+э > e
+ю > ju
+я > ja
+гъ > ʁ
+гь > h
+гӏ > ʕ
+дж > d͡ʒ
+дз > d͡z
+къ > ɢ
+кь > qʼ
+кӏ > kʼ
+кк > kː
+пӏ > pʼ
+сс > sː
+тт > tː
+тӏ > tʼ
+хх > χː
+хъ > q
+хь > x
+хьхь > xː
+хӏ > ħ
+цӏ > t͡sʼ
+чч > t͡ʃː
+чӏ > t͡ʃʼ
+ъ > ʔ
+ь > 0
+ӏ > ʔ
+е > je / #_ | {VL}_
+// after a consonant я ю (also уӏ) are the pharyngealised a u
+я > aˤ / {CL}_
+ю > uˤ / {CL}_
+уӏ > uˤ
+
+[stress]
+2
+
+[clitics]
+ва
+
+[num]
+%main
+0: нул
+1: ца
+2: кӏел
+3: хӏябал
+4: авал
+5: шел
+6: урегал
+7: верхӏел
+8: гехӏел
+9: урчӏемал
+10: вецӏал
+11: вецӏну >%ra>
+20: гъал
+21/20: гъану >%ra>
+30: хӏябцӏали
+31/30: хӏябцӏанну >%ra>
+40: авцӏали
+41/40: авцӏанну >%ra>
+50: шуцӏали
+51/50: шуцӏанну >%ra>
+60: урегцӏали
+61/60: урегцӏанну >%ra>
+70: верхӏцӏали
+71/70: верхӏцӏанну >%ra>
+80: гехӏцӏали
+81/80: гехӏцӏанну >%ra>
+90: урчӏемцӏали
+91/90: урчӏемцӏанну >%ra>
+100: даршал
+101/100: даршлим >>
+200: <%stem<дарш
+201/100: <%stem<даршлим >>
+1000: азир
+1001/1000: азирлим >>
+2000: << азир
+2001/1000: << азирлим >>
+1000000: миллион[ >>]
+2000000: << миллион[ >>]
+// units after the tens
+%ra
+1: цара
+2: кӏира
+3: хӏябра
+4: авра
+5: шура
+6: урегра
+7: верхӏра
+8: гехӏра
+9: урчӏемра
+10: =%main=
+// first part of the hundreds
+%stem
+1: ца
+2: кӏи
+3: хӏяб
+4: ав
+5: шу
+6: урег
+7: верхӏ
+8: гехӏ
+9: урчӏем
+10: =%main=
+
+[symbols]
+% = процент
++ = плюс
+€ = евро
+$ = доллар
+& = ва
