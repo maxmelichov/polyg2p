@@ -251,3 +251,18 @@ sv-nst.lex - Swedish pronunciation lexicon, in the wheel: converted by tools/sv_
     licence "CC Zero (public domain)", https://creativecommons.org/publicdomain/zero/1.0/). Proper names,
     acronyms and abbreviations are left out, some source errors are repaired or left out, and the notation is
     changed to the one of src/sv.rs.
+
+lb.lex, lb.l2s - Luxembourgish word list and letter-to-sound trees, in the wheel: made by tools/lb_build_lex.py from
+    the data of the Lëtzebuerger Online Dictionnaire (new_lod-art.xml, new_lod-tab.xml; Zenter fir d'Lëtzebuerger
+    Sprooch, https://data.public.lu/en/datasets/letzebuerger-online-dictionnaire-lod-linguistesch-daten/, licence
+    CC0 1.0). The readings of inflected forms are derived from those of their headwords.
+
+af.lex, af.l2s - Afrikaans word list and letter-to-sound trees, in the wheel: made by tools/af_build_lex.py from
+    * the NCHLT-inlang Pronunciation Dictionaries v1.2, https://hdl.handle.net/20.500.12185/365, Creative Commons
+      Attribution 3.0 Unported (https://creativecommons.org/licenses/by/3.0/). Attribution: Department of Arts and
+      Culture of the government of the Republic of South Africa (DAC), Council for Scientific and Industrial Research
+      (CSIR) and North-West University (NWU);
+    * the Lwazi Afrikaans Pronunciation Dictionary v1.2, https://hdl.handle.net/20.500.12185/435, Creative Commons
+      Attribution 2.5 South Africa (https://creativecommons.org/licenses/by/2.5/za/). Attribution: The Department of
+      Arts and Culture of the Government of the Republic of South Africa; and the Meraka Institute, CSIR, South Africa.
+    Changes: the phone notation, the length of ê ô û, a stress mark placed by rule, misspelled entries left out.
