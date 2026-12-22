@@ -10,7 +10,10 @@ writes on every consonant of a word, and one of two notations of the lost r.
 | 2026-12-22 | n | broad acc / PER | lang acc / PER |
 |---|---|---|---|
 | dev | 1,436 | 58.4% / 17.1% | 85.5% / 5.4% |
-| **test** (one look) | 351 | 49.3% / 20.0% | **80.1% / 6.8%** |
+| **test** (first look) | 351 | 49.3% / 20.0% | **80.1% / 6.8%** |
+
+The test words have a second row in `tests/locked/LOOKS.tsv` from the same day, broad 9.7% / 46.5%, lang 82.1% / 4.1%, by other rules than
+the present file, whose dev score belongs to the first row. The words count as dev from now on.
 
 Most of what is left is emphasis that the spelling does not show (`tamɣart` θɑmʁɑθ) and loans that keep `t d b`. No espeak voice.
 

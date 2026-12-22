@@ -118,6 +118,7 @@ def main():
     ap.add_argument("--find", help="show dev errors whose word matches this regular expression")
     ap.add_argument("--espeak", help="espeak-ng voice to compare with")
     ap.add_argument("--stress", action="store_true")
+    ap.add_argument("--again", action="store_true", help="score test words that already have a row in tests/locked/LOOKS.tsv")
     a = ap.parse_args()
     rf = os.path.join(RULES, a.code + ".rules")
     head = open(rf, encoding="utf8").read() if os.path.exists(rf) else ""
@@ -141,6 +142,12 @@ def main():
     words = sorted(w for w in gold if test(w) == (a.split == "test"))
     if not words:
         sys.exit("no gold words")
+    # a look is counted by the words, not by how the path of the list was typed
+    looks, sha = os.path.join(ROOT, "tests", "locked", "LOOKS.tsv"), hashlib.sha256("\n".join(words).encode()).hexdigest()
+    if a.split == "test" and not a.again:
+        seen = [r[:2] for r in (l.split("\t") for l in open(looks, encoding="utf8")) if len(r) > 2 and r[2] == sha]
+        if seen:
+            sys.exit(f"these test words were scored before ({'; '.join(' '.join(r) for r in seen)}): they are dev now (docs/test-hygiene.md)")
     sys.path.insert(0, HERE)
     fold = lambda s: s
     try:
@@ -200,9 +207,12 @@ def main():
             for w, p, g in bad[:: max(1, len(bad) // max(n, 1))][:n]:
                 print(f"    {w}\t{p}\t{g}")
     if a.split == "test":
-        sha = hashlib.sha256("\n".join(words).encode()).hexdigest()
-        with open(os.path.join(ROOT, "tests", "locked", "LOOKS.tsv"), "a", encoding="utf8") as f:
-            f.write(f"{datetime.date.today()}\t{'+'.join(files)} words sha256%5==0\t{sha}\t-\t-\trule file {a.code}: {'; '.join(report)} (n {len(words)})\n")
+        # paths relative to the folder that holds the gold folder
+        base = os.path.dirname(os.path.abspath(SRC)) + os.sep
+        named = [os.path.abspath(f).removeprefix(base) if os.path.exists(f) else f for f in files]
+        named = [os.path.basename(f) if os.path.isabs(f) else f for f in named]
+        with open(looks, "a", encoding="utf8") as f:
+            f.write(f"{datetime.date.today()}\t{'+'.join(named)} words sha256%5==0\t{sha}\t-\t-\trule file {a.code}: {'; '.join(report)} (n {len(words)})\n")
 
 
 if __name__ == "__main__":

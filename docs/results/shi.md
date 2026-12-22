@@ -12,7 +12,10 @@ ways; `tools/collapse_shi.py` folds both.
 | 2026-12-22 | n | broad acc / PER | lang acc / PER |
 |---|---|---|---|
 | dev | 400 | 83.5% / 4.7% | 97.5% / 0.6% |
-| **test** (one look) | 100 | 83.0% / 4.7% | **95.0% / 1.2%** |
+| **test** (first look) | 100 | 83.0% / 4.7% | **95.0% / 1.2%** |
+
+The test words have a second row in `tests/locked/LOOKS.tsv` from the same day, broad 93.0% / 2.2%, lang 96.0% / 0.9%, by other rules than
+the present file, whose dev score belongs to the first row. The words count as dev from now on.
 
 What is left is emphasis spreading to a letter without a dot (`anẓar` anzˤarˤ), which the gold marks in some words only. No espeak voice.
 

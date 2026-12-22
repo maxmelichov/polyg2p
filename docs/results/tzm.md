@@ -10,7 +10,10 @@ syllabic consonants (`l̩` = `əl`), the vowel colours, and final length that on
 | 2026-12-22 | n | broad acc / PER | lang acc / PER |
 |---|---|---|---|
 | dev | 532 | 71.8% / 12.4% | 94.7% / 1.4% |
-| **test** (one look) | 126 | 72.2% / 13.7% | **98.4% / 0.4%** |
+| **test** (first look) | 126 | 72.2% / 13.7% | **98.4% / 0.4%** |
+
+The test words have a second row in `tests/locked/LOOKS.tsv` from the same day, broad 65.1% / 17.2%, lang 99.2% / 0.4%, by other rules than
+the present file, whose dev score belongs to the first row. The words count as dev from now on.
 
 Against the phonemic gold (`tzm_tfng_broad`) use `zgh`. No espeak voice. Latin spelling is not read by this file.
 
