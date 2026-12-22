@@ -14,10 +14,11 @@ data/en_func.tsv, data/en_merge.tsv, data/de_func.tsv, data/hetero_<lang>.tsv
 data/de_stems.txt
     A list of common German word stems used to split compounds, written by the polyg2p authors.
 
-da.lex (Danish lexicon)
+da.lex, da.l2s (Danish lexicon and the letter-to-sound trees trained on it)
     Converted from the NST Pronunciation Lexicon for Danish (dan030224NST.pron), published by Språkbanken at
     the National Library of Norway (https://www.nb.no/sprakbanken/en/resource-catalogue/oai-nb-no-sbr-26/),
-    licence "CC Zero (public domain)". SAMPA converted to IPA by tools/da_build_lex.py.
+    licence "CC Zero (public domain)". SAMPA converted to IPA by tools/da_build_lex.py;
+    da.lex lists the words the trees misread.
 
 data/bn.ltag, data/ne.ltag, data/si.ltag (Bengali, Nepali and Sinhala letter taggers, compiled into the library)
     Trained by src/bin/lettag_train.rs on, and carrying the readings of some words from, the pronunciation
@@ -306,3 +307,27 @@ yue.lex - Cantonese lexicon (src/yue.rs), 3.4 MB, in the wheel: built by tools/b
     IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN
     ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
     DEALINGS IN THE SOFTWARE.
+lb.lex, lb.l2s - Luxembourgish word list and letter-to-sound trees, in the wheel: made by tools/lb_build_lex.py from
+    the data of the Lëtzebuerger Online Dictionnaire (new_lod-art.xml, new_lod-tab.xml; Zenter fir d'Lëtzebuerger
+    Sprooch, https://data.public.lu/fr/datasets/letzebuerger-online-dictionnaire-lod-linguistesch-daten/ and
+    https://data.public.lu/fr/datasets/letzebuerger-online-dictionnaire-lod-flexiounstabellen/, licence CC0 1.0). The readings of inflected forms are derived from those of their headwords.
+
+af.lex, af.l2s - Afrikaans word list and letter-to-sound trees, in the wheel: made by tools/af_build_lex.py from
+    * the NCHLT-inlang Pronunciation Dictionaries v1.2, https://hdl.handle.net/20.500.12185/365, Creative Commons
+      Attribution 3.0 Unported (https://creativecommons.org/licenses/by/3.0/). Attribution: Department of Arts and
+      Culture of the government of the Republic of South Africa (DAC), Council for Scientific and Industrial Research
+      (CSIR) and North-West University (NWU);
+    * the Lwazi Afrikaans Pronunciation Dictionary v1.2, https://hdl.handle.net/20.500.12185/435, Creative Commons
+      Attribution 2.5 South Africa (https://creativecommons.org/licenses/by/2.5/za/). Attribution: The Department of
+      Arts and Culture of the Government of the Republic of South Africa; and the Meraka Institute, CSIR, South Africa.
+    Changes: the phone notation, the length of ê ô û, a stress mark placed by rule, misspelled entries left out.
+
+nb.lex, nb.l2s - Norwegian Bokmål word list and letter-to-sound trees, in the wheel: made by tools/nb_build_lex.py from
+    NB Uttale (https://www.nb.no/sprakbanken/en/resource-catalogue/oai-nb-no-sbr-79/) and the NST Pronunciation Lexicon
+    for Norwegian Bokmål (https://www.nb.no/sprakbanken/en/resource-catalogue/oai-nb-no-sbr-23/), both published by
+    Språkbanken at the National Library of Norway with the licence "CC Zero (public domain)".
+
+de-vietor.lex, de.l2s - German word list and letter-to-sound trees, in the wheel: made by tools/de_build_lex.py from
+    "Viëtor 1921 - German pronunciation dictionary as open data" (https://github.com/CasparDavi/vietor-1921, CC0 1.0),
+    a transcription of Wilhelm Viëtor, Deutsches Aussprachewörterbuch, 3rd edition revised by Ernst A. Meyer, Leipzig
+    1921 (public domain). Changes: spelling of 1996, notation, implausible rows left out, regular inflected forms added.

@@ -4,7 +4,7 @@
 //! (`ein+und+zwanzig`) so the German module can stress them as one compound.
 
 use crate::Lang;
-use crate::{fr, pt, pl, uk, tr, nl, cs, el, ro, hu, fi, sv, id, ca, ar, am, bg, da, et, hr, lt, lv, sk, sl, ti, sw, ha, zu, xh, af, rw, sn, om, hi, mr, ne, bn, pa, gu, ta, te, kn, ml, si, ko, vi, ka, hy, kk, uz, az, sq, tl, ms, eo, la, mn, be, lb, th, lo, my, km, mk};
+use crate::{fr, pt, pl, uk, tr, nl, cs, el, ro, hu, fi, sv, id, ca, ar, am, bg, da, et, hr, lt, lv, sk, sl, ti, sw, ha, zu, xh, af, rw, sn, om, hi, mr, ne, bn, pa, gu, ta, te, kn, ml, si, ko, vi, ka, hy, kk, uz, az, sq, tl, ms, eo, la, mn, be, lb, th, lo, my, km, mk, nb};
 
 /// Languages that write `,` for thousands and `.` for decimals (the rest of the table is `.` / `,`).
 fn comma_thousands(lang: Lang) -> bool {
@@ -146,6 +146,12 @@ pub fn expand(tok: &str, lang: Lang, prev: &str, next: &str, out: &mut Vec<Strin
                     *last = "en".into();
                 }
             }
+            // neuter nouns: `1 år` is ett år
+            Lang::Nb if matches!(next.to_lowercase().as_str(), "år" | "barn" | "hus" | "kilo" | "minutt" | "sekund" | "døgn" | "poeng" | "mål" | "eksemplar" | "stykk" | "tonn" | "tilfelle" | "land" | "sted") => {
+                if let Some(last) = out[start..].last_mut().filter(|w| *w == "en") {
+                    *last = "ett".into();
+                }
+            }
             _ => {}
         }
     }
@@ -275,6 +281,7 @@ fn expand_plain(tok: &str, lang: Lang, _prev: &str, next: &str, out: &mut Vec<St
             Lang::Am => am::DECIMAL,
             Lang::Bg => bg::DECIMAL,
             Lang::Da => da::DECIMAL,
+            Lang::Nb => nb::DECIMAL,
             Lang::Et => et::DECIMAL,
             Lang::Hr | Lang::Sr | Lang::Bs => hr::DECIMAL,
             Lang::Lt => lt::DECIMAL,
@@ -395,6 +402,7 @@ pub fn symbol(c: char, lang: Lang) -> Option<&'static str> {
         (Lang::Am, _) => return am::symbol(c),
         (Lang::Bg, _) => return bg::symbol(c),
         (Lang::Da, _) => return da::symbol(c),
+        (Lang::Nb, _) => return nb::symbol(c),
         (Lang::Et, _) => return et::symbol(c),
         (Lang::Hr, _) => return hr::symbol(c),
         (Lang::Sr | Lang::Bs, _) => return hr::symbol_sr(c),
@@ -481,6 +489,20 @@ fn year(n: u128, lang: Lang) -> Option<Vec<String>> {
         // Danish, Swedish and Dutch count the hundreds of 1100-1999: nitten hundrede og nioghalvtreds,
         // nittonhundra femtionio, negentienhonderd negenenvijftig; Afrikaans too (negentienhonderd vyf en negentig),
         // and Luxembourgish (nonzéng honnert fënnefannonzeg)
+        // Norwegian: nitten åttifire, nitten null fem, nitten hundre
+        Lang::Nb if (1100..=1999).contains(&n) => {
+            let mut v = cardinal(n / 100, lang);
+            match n % 100 {
+                0 => v.push("hundre".into()),
+                lo => {
+                    if lo < 10 {
+                        v.push("null".into());
+                    }
+                    v.extend(cardinal(lo, lang));
+                }
+            }
+            Some(v)
+        }
         Lang::Da | Lang::Sv | Lang::Nl | Lang::Af | Lang::Lb if (1100..=1999).contains(&n) => {
             let hi = n / 100;
             let lo = n % 100;
@@ -542,6 +564,7 @@ pub fn cardinal(n: u128, lang: Lang) -> Vec<String> {
         Lang::Am => am::cardinal(n),
         Lang::Bg => bg::cardinal(n),
         Lang::Da => da::cardinal(n),
+        Lang::Nb => nb::cardinal(n),
         Lang::Et => et::cardinal(n),
         Lang::Hr => hr::cardinal(n),
         Lang::Sr => hr::cardinal_sr(n),
@@ -922,7 +945,7 @@ mod tests {
     fn long_numbers_do_not_panic() {
         let langs = [
             Lang::En, Lang::EnGb, Lang::Es, Lang::EsLa, Lang::It, Lang::De, Lang::Fr, Lang::Pt, Lang::Pl, Lang::Uk,
-            Lang::Tr, Lang::Nl, Lang::Cs, Lang::El, Lang::Ro, Lang::Hu, Lang::Fi, Lang::Sv, Lang::Id, Lang::Ca, Lang::Ar, Lang::Sk, Lang::Et, Lang::Lv, Lang::Da, Lang::Sl,
+            Lang::Tr, Lang::Nl, Lang::Cs, Lang::El, Lang::Ro, Lang::Hu, Lang::Fi, Lang::Sv, Lang::Id, Lang::Ca, Lang::Ar, Lang::Sk, Lang::Et, Lang::Lv, Lang::Da, Lang::Nb, Lang::Sl,
             Lang::Bg, Lang::Hr, Lang::Sr, Lang::Bs, Lang::Mk, Lang::Lt,
         ];
         for lang in langs {

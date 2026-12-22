@@ -123,6 +123,18 @@ pub fn abbrev(lang: Lang, key: &str) -> Option<&'static str> {
             ("t.v", "til venstre"), ("t.h", "til højre"), ("kr", "kroner"), ("mio", "millioner"), ("mia", "milliarder"),
             ("m.v", "med videre"), ("sek", "sekunder"), ("pt", "for tiden"), ("p.t", "for tiden"),
         ],
+        Lang::Nb => &[
+            ("f.eks", "for eksempel"), ("bl.a", "blant annet"), ("osv", "og så videre"), ("dvs", "det vil si"), ("ca", "cirka"),
+            ("nr", "nummer"), ("kl", "klokka"), ("evt", "eventuelt"), ("pga", "på grunn av"), ("p.g.a", "på grunn av"),
+            ("mht", "med hensyn til"), ("m.m", "med mer"), ("mm", "med mer"), ("m.fl", "med flere"), ("mfl", "med flere"),
+            ("o.l", "og lignende"), ("jf", "jamfør"), ("jfr", "jamfør"), ("dr", "doktor"), ("prof", "professor"),
+            ("e.kr", "etter Kristus"), ("f.kr", "før Kristus"), ("hhv", "henholdsvis"), ("pst", "prosent"), ("pr", "per"),
+            ("vha", "ved hjelp av"), ("t.o.m", "til og med"), ("f.o.m", "fra og med"), ("inkl", "inklusive"), ("ekskl", "eksklusive"),
+            ("ang", "angående"), ("vedr", "vedrørende"), ("iht", "i henhold til"), ("ifm", "i forbindelse med"),
+            ("ift", "i forhold til"), ("mtp", "med tanke på"), ("m.t.p", "med tanke på"), ("s.k", "såkalt"), ("tlf", "telefon"), ("adr", "adresse"),
+            ("mnd", "måneder"), ("kr", "kroner"), ("mill", "millioner"), ("mrd", "milliarder"), ("sek", "sekunder"), ("st", "sankt"),
+            ("sml", "sammenlign"), ("div", "diverse"), ("resp", "respektive"), ("gj.sn", "gjennomsnittlig"), ("d.å", "dette år"), ("art", "artikkel"),
+        ],
         Lang::Ru => &[
             ("т.д", "так далее"), ("т.е", "то есть"), ("т.п", "тому подобное"), ("т.к", "так как"), ("др", "другие"),
             ("стр", "страница"), ("ул", "улица"), ("тыс", "тысяч"), ("млн", "миллионов"), ("млрд", "миллиардов"),
@@ -528,6 +540,7 @@ fn title_like(lang: Lang, key: &str) -> bool {
         Lang::Hu => matches!(key, "dr" | "szt" | "id" | "ifj"),
         Lang::Ro => matches!(key, "dl" | "dna" | "dnei" | "str" | "dr" | "prof" | "acad"),
         Lang::Da => matches!(key, "dr" | "prof" | "skt"),
+        Lang::Nb => matches!(key, "dr" | "prof" | "st"),
         Lang::Id => matches!(key, "jl" | "jln" | "bpk" | "sdr" | "ir" | "drs" | "prof"),
         Lang::Nl => matches!(key, "dhr" | "mevr" | "dr" | "prof" | "mw"),
         Lang::Tr => matches!(key, "dr" | "prof" | "doç" | "cad" | "yrd" | "uzm" | "av"),
@@ -581,6 +594,9 @@ fn abbrev_ctx(lang: Lang, key: &str, prev: &PrevKind, next: Option<char>, chars:
         (Lang::Da, "stk") if matches!(prev, PrevKind::Num(_)) => Some("styk".into()),
         (Lang::Da, "stk") if next.is_some_and(|c| c.is_ascii_digit()) => Some("stykke".into()),
         // da `d. 24.12.1985`, `d. 3. maj`: lower-case d. before a date is the article den
+        (Lang::Nb, "d") if chars[i] == 'd' && next.is_some_and(|c| c.is_ascii_digit()) => Some("den".into()),
+        (Lang::Nb, "stk") if matches!(prev, PrevKind::Num(_)) => Some("stykk".into()),
+        (Lang::Nb, "mill" | "mrd") if matches!(prev, PrevKind::Num(n) if n == "1") => Some(if key == "mill" { "million" } else { "milliard" }.into()),
         (Lang::Da, "d") if chars[i] == 'd' && next.is_some_and(|c| c.is_ascii_digit()) => Some("den".into()),
         // pl `film pt. „Rejs”`: before a title; elsewhere `pt.` is Friday
         (Lang::Pl, "pt") if next.is_some_and(|c| c.is_uppercase() || matches!(c, '„' | '"' | '«' | '”' | '“')) => Some("pod tytułem".into()),
@@ -607,7 +623,7 @@ fn abbrev_ctx(lang: Lang, key: &str, prev: &PrevKind, next: Option<char>, chars:
 
 /// Languages whose written abbreviations the text pass expands (period dropped).
 fn abbrev_pass_lang(lang: Lang) -> bool {
-    matches!(lang, Lang::Pl | Lang::Hu | Lang::Ro | Lang::Uk | Lang::Id | Lang::Nl | Lang::Tr | Lang::Da | Lang::Ru)
+    matches!(lang, Lang::Pl | Lang::Hu | Lang::Ro | Lang::Uk | Lang::Id | Lang::Nl | Lang::Tr | Lang::Da | Lang::Nb | Lang::Ru)
 }
 
 fn expand_abbrevs(text: &str, lang: Lang) -> Option<String> {
@@ -736,6 +752,7 @@ const MON_NOM: &[(Lang, [&str; 12])] = &[
     (Lang::Nl, ["januari", "februari", "maart", "april", "mei", "juni", "juli", "augustus", "september", "oktober", "november", "december"]),
     (Lang::Sv, ["januari", "februari", "mars", "april", "maj", "juni", "juli", "augusti", "september", "oktober", "november", "december"]),
     (Lang::Da, ["januar", "februar", "marts", "april", "maj", "juni", "juli", "august", "september", "oktober", "november", "december"]),
+    (Lang::Nb, ["januar", "februar", "mars", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "desember"]),
     (Lang::Tr, ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]),
     (Lang::Id, ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"]),
     (Lang::Ro, ["ianuarie", "februarie", "martie", "aprilie", "mai", "iunie", "iulie", "august", "septembrie", "octombrie", "noiembrie", "decembrie"]),
@@ -789,6 +806,7 @@ fn date_text(lang: Lang, d: u32, m: u32, y: &str) -> Option<String> {
         Lang::Cs => format!("{d}. {mon} {y}"),
         // da: the day is an ordinal (12.3.2021: tolvte marts)
         Lang::Da => format!("{} {mon} {y}", da_ordinal(d)?),
+        Lang::Nb => format!("{} {mon} {y}", crate::nb::ordinal(d)?),
         _ => format!("{d} {mon} {y}"),
     })
 }
@@ -1694,7 +1712,7 @@ fn numeric_pass(text: &str, lang: Lang) -> Option<String> {
         // (languages whose plain "to" word is what a reader says between two years; the others inflect or rephrase)
         let year_span = matches!(
             base,
-            Lang::En | Lang::De | Lang::Da | Lang::Sv | Lang::Nl | Lang::Fr | Lang::Es | Lang::Pt | Lang::Pl | Lang::Cs | Lang::Sk | Lang::Sl | Lang::Et | Lang::Id | Lang::Vi
+            Lang::En | Lang::De | Lang::Da | Lang::Nb | Lang::Sv | Lang::Nl | Lang::Fr | Lang::Es | Lang::Pt | Lang::Pl | Lang::Cs | Lang::Sk | Lang::Sl | Lang::Et | Lang::Id | Lang::Vi
                 | Lang::Hr | Lang::Sr | Lang::Bs | Lang::Bg | Lang::Mk
         );
         if year_span && e1 - i == 4 && !(i > 0 && matches!(chars[i - 1], '-' | '–' | '—')) && range_before_unit(&chars, e1, base).is_none() {
@@ -1800,9 +1818,9 @@ fn numeric_pass(text: &str, lang: Lang) -> Option<String> {
             }
         }
         // clock time H.MM / H:MM
-        if matches!(base, Lang::Nl | Lang::Sv | Lang::Da | Lang::Cs | Lang::Id | Lang::Pl | Lang::Hu | Lang::Ru) && e1 - i <= 2 {
+        if matches!(base, Lang::Nl | Lang::Sv | Lang::Da | Lang::Nb | Lang::Cs | Lang::Id | Lang::Pl | Lang::Hu | Lang::Ru) && e1 - i <= 2 {
             let sep = chars.get(e1).copied();
-            let dot_lang = matches!(base, Lang::Nl | Lang::Sv | Lang::Da | Lang::Cs | Lang::Id | Lang::Pl);
+            let dot_lang = matches!(base, Lang::Nl | Lang::Sv | Lang::Da | Lang::Nb | Lang::Cs | Lang::Id | Lang::Pl);
             if (sep == Some(':') && matches!(base, Lang::Hu | Lang::Ru)) || (sep == Some('.') && dot_lang) {
                 let e2 = digits_at(&chars, e1 + 1);
                 if e2 == e1 + 3 && !chars.get(e2).is_some_and(|c| c.is_alphanumeric() || matches!(c, ':' | '/' | '%') || (*c == ',' && chars.get(e2 + 1).is_some_and(|d| is_digit(*d))) || (*c == '.' && chars.get(e2 + 1).is_some_and(|d| is_digit(*d)))) {
@@ -1815,6 +1833,7 @@ fn numeric_pass(text: &str, lang: Lang) -> Option<String> {
                             && !matches!(aw.as_str(), "euro" | "euros" | "dollar" | "procent" | "cent" | "gulden" | "pond" | "km" | "kilometer" | "kg" | "kilo" | "liter" | "meter" | "gram" | "miljoen" | "miljard"),
                         Lang::Sv => matches!(pw.as_str(), "kl" | "klockan"),
                         Lang::Da => matches!(pw.as_str(), "kl" | "klokken"),
+                        Lang::Nb => matches!(pw.as_str(), "kl" | "klokka" | "klokken"),
                         Lang::Cs => matches!(pw.as_str(), "v" | "ve" | "od" | "do" | "kolem") || matches!(aw.as_str(), "hod" | "hodin"),
                         Lang::Id => matches!(pw.as_str(), "pukul" | "jam"),
                         Lang::Pl => matches!(pw.as_str(), "godz" | "godzina" | "godzinie" | "godziny") || (matches!(pw.as_str(), "o" | "od" | "do") && h >= 6),
@@ -1956,7 +1975,7 @@ fn numeric_pass(text: &str, lang: Lang) -> Option<String> {
                         }
                     }
                 }
-                Lang::De | Lang::Tr | Lang::Da | Lang::Hu if rest.first() == Some(&'.') && rest.get(1) == Some(&' ') => {
+                Lang::De | Lang::Tr | Lang::Da | Lang::Nb | Lang::Hu if rest.first() == Some(&'.') && rest.get(1) == Some(&' ') => {
                     let (w, _) = word_after(&chars, e1 + 1);
                     let pw = word_before(&chars, i);
                     if !w.is_empty() {
@@ -1976,6 +1995,8 @@ fn numeric_pass(text: &str, lang: Lang) -> Option<String> {
                             Lang::Da if v <= 100 && w.chars().next().is_some_and(char::is_lowercase) && !is_month(Lang::Da, &w) => {
                                 rep = da_ordinal(v).map(|w| (w, e1 + 1))
                             }
+                            // 17. mai, 1. januar, 3. plass
+                            Lang::Nb if v <= 100 && w.chars().next().is_some_and(char::is_lowercase) => rep = crate::nb::ordinal(v).map(|w| (w, e1 + 1)),
                             Lang::Hu if e1 - i == 4 || v > 31 => {
                                 // `2020. május`: the year's period is not a stop
                                 if MON_NOM.iter().any(|(l, t)| *l == Lang::Hu && t.contains(&w.as_str())) {

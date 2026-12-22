@@ -59,7 +59,7 @@ fn vietnamese_level_tone_and_acronyms() {
 #[test]
 fn luxembourgish_sechs_merci() {
     assert_eq!(p("lb", "sechs"), "zˈæks");
-    assert_eq!(p("lb", "merci"), "mˈɛʁsiː");
+    assert_eq!(p("lb", "merci"), "mˈæʀsi");
 }
 
 #[test]

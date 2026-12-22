@@ -19,6 +19,7 @@ mod ja_mecab;
 mod ja_njd;
 mod ja_tables;
 pub mod lettag;
+pub mod l2s;
 pub mod lexicon;
 pub mod nn;
 pub mod num;
@@ -78,6 +79,7 @@ pub mod sn;
 pub mod om;
 pub mod bg;
 pub mod da;
+pub mod nb;
 pub mod et;
 pub mod hr;
 pub mod lt;
@@ -147,6 +149,8 @@ pub enum Lang {
     Am,
     Bg,
     Da,
+    /// Norwegian Bokmål
+    Nb,
     Et,
     Hr,
     /// Serbian (Cyrillic or Latin) and Bosnian / Montenegrin: the `hr.rs` engine with their own number words
@@ -305,6 +309,7 @@ impl Lang {
             "am" | "amh" | "am-et" | "am_et" => Some(Lang::Am),
             "bg" | "bul" => Some(Lang::Bg),
             "da" | "dan" => Some(Lang::Da),
+            "nb" | "no" | "nob" | "nor" | "nb-no" | "nb_no" | "no-no" => Some(Lang::Nb),
             "et" | "est" => Some(Lang::Et),
             "hr" | "hrv" => Some(Lang::Hr),
             "sr" | "srp" | "sr-latn" | "sr-cyrl" | "sr-rs" => Some(Lang::Sr),
@@ -419,7 +424,7 @@ impl Lang {
     }
 
     /// Every language code the crate knows, in a stable order.
-    pub const ALL: &[Lang] = &[Lang::En, Lang::EnGb, Lang::EnAu, Lang::EnNz, Lang::EnIn, Lang::EnSc, Lang::EnIe, Lang::EnCa, Lang::Es, Lang::EsLa, Lang::It, Lang::De, Lang::Ru, Lang::Fr, Lang::Pt, Lang::Pl, Lang::Uk, Lang::Tr, Lang::Nl, Lang::Cs, Lang::El, Lang::Ro, Lang::Hu, Lang::Fi, Lang::Sv, Lang::Id, Lang::Ca, Lang::Ar, Lang::ArLev, Lang::ArLb, Lang::ArSy, Lang::ArJo, Lang::ArPs, Lang::ArPsRural, Lang::ArEg, Lang::ArSaid, Lang::ArGulf, Lang::ArNajd, Lang::ArHijz, Lang::ArBh, Lang::ArOm, Lang::ArBdw, Lang::ArIq, Lang::ArYe, Lang::ArSd, Lang::ArMa, Lang::ArDz, Lang::ArTn, Lang::ArLy, Lang::Am, Lang::Bg, Lang::Da, Lang::Et, Lang::Hr, Lang::Sr, Lang::Bs, Lang::Lt, Lang::Mk, Lang::Lv, Lang::Sk, Lang::Sl, Lang::Ti, Lang::Sw, Lang::Ha, Lang::Zu, Lang::Xh, Lang::Af, Lang::Rw, Lang::Sn, Lang::Om, Lang::Hi, Lang::Mr, Lang::Ne, Lang::Bn, Lang::Pa, Lang::Gu, Lang::Ta, Lang::Te, Lang::Kn, Lang::Ml, Lang::Si, Lang::Ko, Lang::Lb, Lang::Be, Lang::Mn, Lang::La, Lang::Eo, Lang::Ms, Lang::Tl, Lang::Sq, Lang::Az, Lang::Uz, Lang::Kk, Lang::Hy, Lang::Hyw, Lang::Ka, Lang::Vi, Lang::My, Lang::Km, Lang::Ja, Lang::Zh, Lang::ZhTw, Lang::Yue, Lang::Th, Lang::Lo];
+    pub const ALL: &[Lang] = &[Lang::En, Lang::EnGb, Lang::EnAu, Lang::EnNz, Lang::EnIn, Lang::EnSc, Lang::EnIe, Lang::EnCa, Lang::Es, Lang::EsLa, Lang::It, Lang::De, Lang::Ru, Lang::Fr, Lang::Pt, Lang::Pl, Lang::Uk, Lang::Tr, Lang::Nl, Lang::Cs, Lang::El, Lang::Ro, Lang::Hu, Lang::Fi, Lang::Sv, Lang::Id, Lang::Ca, Lang::Ar, Lang::ArLev, Lang::ArLb, Lang::ArSy, Lang::ArJo, Lang::ArPs, Lang::ArPsRural, Lang::ArEg, Lang::ArSaid, Lang::ArGulf, Lang::ArNajd, Lang::ArHijz, Lang::ArBh, Lang::ArOm, Lang::ArBdw, Lang::ArIq, Lang::ArYe, Lang::ArSd, Lang::ArMa, Lang::ArDz, Lang::ArTn, Lang::ArLy, Lang::Am, Lang::Bg, Lang::Da, Lang::Nb, Lang::Et, Lang::Hr, Lang::Sr, Lang::Bs, Lang::Lt, Lang::Mk, Lang::Lv, Lang::Sk, Lang::Sl, Lang::Ti, Lang::Sw, Lang::Ha, Lang::Zu, Lang::Xh, Lang::Af, Lang::Rw, Lang::Sn, Lang::Om, Lang::Hi, Lang::Mr, Lang::Ne, Lang::Bn, Lang::Pa, Lang::Gu, Lang::Ta, Lang::Te, Lang::Kn, Lang::Ml, Lang::Si, Lang::Ko, Lang::Lb, Lang::Be, Lang::Mn, Lang::La, Lang::Eo, Lang::Ms, Lang::Tl, Lang::Sq, Lang::Az, Lang::Uz, Lang::Kk, Lang::Hy, Lang::Hyw, Lang::Ka, Lang::Vi, Lang::My, Lang::Km, Lang::Ja, Lang::Zh, Lang::ZhTw, Lang::Yue, Lang::Th, Lang::Lo];
 
     pub fn code(self) -> &'static str {
         match self {
@@ -475,6 +480,7 @@ impl Lang {
             Lang::Am => "am",
             Lang::Bg => "bg",
             Lang::Da => "da",
+            Lang::Nb => "nb",
             Lang::Et => "et",
             Lang::Hr => "hr",
             Lang::Sr => "sr",
@@ -609,6 +615,7 @@ impl Lang {
             Lang::Am => am::IMPLEMENTED,
             Lang::Bg => bg::IMPLEMENTED,
             Lang::Da => da::IMPLEMENTED,
+            Lang::Nb => nb::IMPLEMENTED,
             Lang::Et => et::IMPLEMENTED,
             Lang::Hr | Lang::Sr | Lang::Bs => hr::IMPLEMENTED,
             Lang::Lt => lt::IMPLEMENTED,
@@ -1196,6 +1203,7 @@ impl G2p {
             }
             Lang::Bg => bg::join(&mut outs),
             Lang::Da => da::join(&mut outs),
+            Lang::Nb => nb::join(&mut outs),
             Lang::Et => et::join(&mut outs),
             Lang::Hr | Lang::Sr | Lang::Bs => hr::join(&mut outs),
             Lang::Lt => lt::join(&mut outs),
@@ -1662,6 +1670,7 @@ impl G2p {
                 Lang::Am => am::word(&lw),
                 Lang::Bg => bg::word(&lw),
                 Lang::Da => da::word(&lw),
+                Lang::Nb => nb::word(&lw),
                 Lang::Et => et::word(&lw),
                 Lang::Hr | Lang::Sr | Lang::Bs => hr::word(&lw),
                 Lang::Lt => lt::word(&lw),
