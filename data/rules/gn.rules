@@ -1,0 +1,155 @@
+// Guaraní, Paraguayan (the official achegety spelling). Syllables are (C)V; the last vowel is stressed unless an acute
+// accent says otherwise; without an acute, a tilde on one of the last two vowels carries the stress (porãve).
+// The spelling marks nasality once per word; the rules spread it: every vowel before a nasal vowel, a nasal consonant
+// or a prenasalised stop is nasal, and so are the unstressed vowels after a nasal one, up to a prenasalised stop
+// (mitãme [mĩˈtãmẽ], panambi [pãnãmˈbi]). mb nd ng are written m b, n d, ŋ ɡ in the output.
+// Sources: Wikipedia "Guarani language", "Guarani alphabet"; Estigarribia, A Grammar of Paraguayan Guarani (UCL Press
+// 2020, open access); Walker 1999, Guaraní voiceless stops in oral versus nasal contexts. Numbers: official Paraguayan
+// school numerals (peteĩ ... pa, sa, su, sua).
+name = Guarani
+alias = grn gug gn-py gui gun
+script = Latn
+gold = gug_latn_broad gug_latn_narrow
+decimal = kóma
+minus = menos
+
+[classes]
+V = a e i o u ɨ
+N = ã ẽ ĩ õ ũ ɨ̃
+M = m n ɲ ŋ ŋʷ
+P = p t k kʷ ʔ s ʃ h ʋ l ɰ w ɾ ʝ m n ɲ ŋ ŋʷ f r j
+C = b d ɡ ɡʷ p t k kʷ ʔ s ʃ h ʋ l ɰ w ɾ ʝ m n ɲ ŋ ŋʷ f r j
+
+[pre]
+(’|ʼ|‘|ʻ|ꞌ|´|ʹ|`) > '
+g̃ > ŋ
+ỹ > ỹ
+
+[map]
+a > a
+á > ˈa
+ã > ã
+â > ã
+b > b
+c > k
+c > s / _[ei]
+ch > ʃ
+d > d
+e > e
+é > ˈe
+ẽ > ẽ
+ê > ẽ
+f > f
+g > ɰ
+gu > w / _[aeiyáéíýãẽĩỹ]
+ŋ > ŋ
+ŋu > ŋʷ / _[aeiyáéíýãẽĩỹ]
+h > h
+i > i
+í > ˈi
+ĩ > ĩ
+î > ĩ
+j > ʝ
+k > k
+ku > kʷ / _[aeiyáéíýãẽĩỹ]
+l > l
+ll > ʎ
+m > m
+mb > mb
+n > n
+nd > nd
+ng > ŋɡ
+ng > ŋ / _#
+ngu > ŋɡʷ / _[aeiyáéíýãẽĩỹ]
+nt > nt
+ñ > ɲ
+o > o
+ó > ˈo
+õ > õ
+ô > õ
+p > p
+qu > k / _[ei]
+q > k
+r > ɾ
+rr > r
+s > s
+t > t
+u > u
+ú > ˈu
+ũ > ũ
+û > ũ
+v > ʋ
+w > w
+x > ʃ
+y > ɨ
+ý > ˈɨ
+ỹ > ɨ̃
+z > s
+' > ʔ
+
+[stress]
+// the diminutive -'i is stressed; then a written tilde near the end; then the last vowel
+-1 [i] / ʔ_#
+-1 {N}
+-2 {N}
+final
+
+[final]
+// nasal harmony. The vowel after m n ñ g̃ is nasal (not after mb nd ng, whose release is oral)
+{V} > {N} / {M}_
+// leftwards over every consonant, up to a stressed oral vowel, which is nasal only right before a nasal
+%{V} << {N} / _{C}*{N} | _{M}
+ˈ{V} > ˈ{N} / _{M}
+// rightwards, unstressed vowels only
+%{V} >> {N} / {N}{P}*_
+
+[num]
+%card
+0: mbave
+1: peteĩ
+2: mokõi
+3: mbohapy
+4: irundy
+5: po
+6: poteĩ
+7: pokõi
+8: poapy
+9: porundy
+10: pa
+11: pateĩ
+12: pakõi
+13: paapy
+14: parundy
+15: papo
+16: papoteĩ
+17: papokõi
+18: papoapy
+19: paporundy
+20: mokõipa[ >>]
+30: mbohapypa[ >>]
+40: irundypa[ >>]
+50: popa[ >>]
+60: poteĩpa[ >>]
+70: pokõipa[ >>]
+80: poapypa[ >>]
+90: porundypa[ >>]
+100: sa[ >>]
+200: mokõisa[ >>]
+300: mbohapysa[ >>]
+400: irundysa[ >>]
+500: posa[ >>]
+600: poteĩsa[ >>]
+700: pokõisa[ >>]
+800: poapysa[ >>]
+900: porundysa[ >>]
+1000: su[ >>]
+2000: << su[ >>]
+1000000: sua[ >>]
+2000000: << sua[ >>]
+
+[symbols]
+% = por siénto
+& = ha
++ = ha
+€ = éuro
+$ = dólar
