@@ -37,3 +37,5 @@
 2026-12-22	wiktextract/gag.tsv words sha256%5==0	79eb3a9065af25d007dfce2e5069307ee4ef37d3718dab9da0c69025d4e3ba23	-	-	rule file gag: polyg2p broad acc 60.8% PER 9.6%; polyg2p lang acc 93.8% PER 1.2% (n 97)
 2026-12-22	xal_cyrl_broad words sha256%5==0	de741dbcfdbe22dc5a7f75557352bbc4365ba45ea6867c92c60df263f8e95723	-	-	rule file xal: polyg2p broad acc 78.6% PER 6.5%; polyg2p lang acc 85.7% PER 3.6% (n 56)
 2026-12-22	bua_cyrl_broad+bua_cyrl_narrow words sha256%5==0	1a9f056f84e4e329cb8fc01fcc9f1449e07c9d4e3c2297235a0470200e44ea26	-	-	rule file bua: polyg2p broad acc 29.5% PER 25.2%; polyg2p lang acc 70.5% PER 8.0% (n 44)
+2026-12-22	wiktextract/alt.tsv words sha256%5==0	093369682e0c404d09159541e192389fc3080d358e55e041d9c924e89dfae7ac	-	-	rule file alt: polyg2p broad acc 30.8% PER 22.7%; polyg2p lang acc 92.3% PER 3.0% (n 13)
+2026-12-22	wiktextract/kjh.tsv words sha256%5==0	46392f99d73ed14b60169d0369108879926d0129e287ede4b5f19bf0a244abcb	-	-	rule file kjh: polyg2p broad acc 50.0% PER 10.8%; polyg2p lang acc 100.0% PER 0.0% (n 6)

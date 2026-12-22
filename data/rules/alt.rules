@@ -1,0 +1,188 @@
+// Southern Altai (literary, Altai-kizhi), Cyrillic. Written from published descriptions:
+// en.wikipedia.org/wiki/Southern_Altai_language (phoneme tables, letters).
+// The spelling does not show: к г are uvular q and the fricative ɣ in back-vowel words; doubled vowels are long.
+// ј is the palatal stop, written dʲ here as in the Wiktionary transcriptions (ɟ in the table). Stress: last syllable.
+name = Southern Altai
+alias = altai altay gorno-altai alt-ru
+script = Cyrl
+status = indicative
+minus = минус
+
+[classes]
+BV = а о у ы ё ю я
+FV = е и э ӧ ӱ
+L = а о у ы ё ю я е и э ӧ ӱ
+CC = б в г д ж з й к л м н ҥ п р с т ф х ц ч ш щ ј
+
+[text]
+// 3-чи: the short spelling of the ordinal ending
+0 > н / {digit}-_ч(и|ы)~{letter}
+
+[pre]
+// other spellings of ҥ ј ӧ ӱ
+ҥ > ҥ
+ң > ҥ
+j > ј
+ö > ӧ
+ÿ > ӱ
+// 3-чи, 21-инчи: the number is read as an ordinal, its ending is not read twice
+инчи > 0 / #_#
+ынчы > 0 / #_#
+нчи > 0 / #_#
+нчы > 0 / #_#
+
+[map]
+а > a
+аа > aː
+б > b
+в > v
+г > ɡ / _{CC}*{FV}
+г > ɣ / _{CC}*{BV} | {BV}{CC}*_
+г > ɡ
+д > d
+е > e
+ее > eː
+е > je / #_ | {BV}_
+ё > jo
+ж > ʒ
+з > z
+и > i
+ии > iː
+й > j
+к > k / _{CC}*{FV}
+к > q / _{CC}*{BV} | {BV}{CC}*_
+к > k
+л > l
+м > m
+н > n
+ҥ > ŋ
+о > o
+оо > oː
+ӧ > ø
+ӧӧ > øː
+п > p
+р > r
+с > s
+т > t
+у > u
+уу > uː
+ӱ > y
+ӱӱ > yː
+ф > f
+х > x
+ц > t͡s
+ч > t͡ʃ
+ш > ʃ
+щ > ʃː
+ъ > 0
+ы > ɯ
+ыы > ɯː
+ь > 0
+э > e
+ээ > eː
+ю > ju
+я > ja
+ј > dʲ
+
+[words]
+килограмм kiloɡrˈam
+грамм ɡrˈam
+плюс plʲˈus
+евро jevrˈo
+
+[stress]
+mono = yes
+final
+
+[clitics]
+ла ле да де та те ба бе па пе ол бу
+
+[symbols]
+% = процент
+& = ла
++ = плюс
+€ = евро
+$ = доллар
+₽ = салковой
+° = градус
+№ = номер
+
+[units]
+км = километр
+м = метр
+см = сантиметр
+мм = миллиметр
+кг = килограмм
+г = грамм
+л = литр
+га = гектар
+
+[num]
+%cardinal
+0: ноль
+1: бир
+2: эки
+3: ӱч
+4: тӧрт
+5: беш
+6: алты
+7: јети
+8: сегис
+9: тогус
+10: он[ >>]
+20: јирме[ >>]
+30: одус[ >>]
+40: тӧртӧн[ >>]
+50: бежен[ >>]
+60: алтан[ >>]
+70: јетен[ >>]
+80: сегизен[ >>]
+90: тогузон[ >>]
+100: јӱс[ >>]
+200: << јӱс[ >>]
+1000: муҥ[ >>]
+2000: << муҥ[ >>]
+1000000: << миллион[ >>]
+1000000000: << миллиард[ >>]
+1000000000000: << триллион[ >>]
+%ordinal
+0: нолинчи
+1: биринчи
+2: экинчи
+3: ӱчинчи
+4: тӧртинчи
+5: бежинчи
+6: алтынчы
+7: јетинчи
+8: сегизинчи
+9: тогузынчы
+10: онынчы
+11: он >>
+20: јирменчи
+21: јирме >>
+30: одузынчы
+31: одус >>
+40: тӧртӧнинчи
+41: тӧртӧн >>
+50: беженинчи
+51: бежен >>
+60: алтанынчы
+61: алтан >>
+70: јетенинчи
+71: јетен >>
+80: сегизенинчи
+81: сегизен >>
+90: тогузонынчы
+91: тогузон >>
+100: јӱзинчи
+101: јӱс >>
+200: <%cardinal< јӱзинчи
+201: <%cardinal< јӱс >>
+1000: муҥынчы
+1001: муҥ >>
+2000: <%cardinal< муҥынчы
+2001: <%cardinal< муҥ >>
+1000000: <%cardinal< миллионынчы
+1000001: <%cardinal< миллион >>
+1000000000: <%cardinal< миллиардынчы
+1000000001: <%cardinal< миллиард >>
