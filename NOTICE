@@ -14,6 +14,29 @@ data/en_func.tsv, data/en_merge.tsv, data/de_func.tsv, data/hetero_<lang>.tsv
 data/de_stems.txt
     A list of common German word stems used to split compounds, written by the polyg2p authors.
 
+data/th_words.txt (Thai word list with word costs, for the segmenter)
+    Built by tools/th_build_words.py from words_th.txt and tnc_freq.txt of PyThaiNLP
+    (https://github.com/PyThaiNLP/pythainlp, pythainlp/corpus; both CC0 1.0 by its corpus_license.md).
+
+data/th_lex.tsv (Thai words whose spelling does not give the reading, respelled)
+    Written by the polyg2p authors.
+
+data/lo_words.txt (Lao word list, for the segmenter)
+    Built by tools/lo_build_words.py from ICU's laodict.txt (https://github.com/unicode-org/icu), which is
+    Copyright (C) 2013 Brian Eugene Wilson, Robert Martin Campbell. All rights reserved.
+    Redistribution and use in source and binary forms, with or without modification, are permitted provided that
+    the following conditions are met: Redistributions of source code must retain the above copyright notice, this
+    list of conditions and the following disclaimer. Redistributions in binary form must reproduce the above
+    copyright notice, this list of conditions and the following disclaimer in the documentation and/or other
+    materials provided with the distribution.
+    THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED
+    WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A
+    PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY
+    DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+    PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+    CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR
+    OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
 da.lex (Danish lexicon)
     Converted from the NST Pronunciation Lexicon for Danish (dan030224NST.pron), published by Språkbanken at
     the National Library of Norway (https://www.nb.no/sprakbanken/en/resource-catalogue/oai-nb-no-sbr-26/),

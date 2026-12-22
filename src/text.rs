@@ -272,6 +272,8 @@ pub fn minus_word(lang: crate::Lang) -> Option<&'static str> {
         Kn => "ಮೈನಸ್",
         Ml => "മൈനസ്",
         Vi => "âm",
+        Th => "ลบ",
+        Lo => "ລົບ",
         Ko => "마이너스",
         Sw => "hasi",
         _ if lang.ar_dialect().is_some() => crate::ar::minus_word(lang.ar_dialect().unwrap_or(crate::ar::Dialect::Msa)),
