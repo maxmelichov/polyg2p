@@ -40,3 +40,5 @@
 2026-12-22	chr_cher_broad words sha256%5==0	a792725ba73b1e30978160e9a180c29b455d57504e9dd8ad6e3185f1b704ed60	-	-	rule file chr: polyg2p broad acc 36.4% PER 49.0%; polyg2p lang acc 78.8% PER 7.5%; espeak broad acc 0.0% PER 100.0%; espeak lang acc 0.0% PER 100.0% (n 33)
 2026-12-22	oji_latn_broad words sha256%5==0	df6af481a9d985b006907a45a1964c6bfd6b8536ffc3446391c139e4f4f4ab16	-	-	rule file oj: polyg2p broad acc 28.1% PER 19.6%; polyg2p lang acc 75.0% PER 6.2% (n 32)
 2026-12-22	crk_latn_narrow words sha256%5==0	54bdd45aae7d6326ce2c7e14d69a5de07779a75ae38c1497c995884afefe20af	-	-	rule file crk: polyg2p broad acc 83.9% PER 3.8%; polyg2p lang acc 100.0% PER 0.0% (n 31)
+2026-12-22	mic_latn_broad+mic_latn_narrow words sha256%5==0	06bff1d745e37790dbdc39e2f0f9f42d87710c31ee882e7ce38cdf035d4f6767	-	-	rule file mic: polyg2p broad acc 80.0% PER 2.8%; polyg2p lang acc 85.7% PER 2.1% (n 35)
+2026-12-22	pqm_latn_broad+pqm_latn_narrow words sha256%5==0	2b3f1d3c4fbf95fa1be1a41ab138f1266dbaa0ea4980030742c20cc8284f3d9b	-	-	rule file pqm: polyg2p broad acc 37.5% PER 13.9%; polyg2p lang acc 100.0% PER 0.0% (n 24)

@@ -1,0 +1,101 @@
+// Passamaquoddy-Maliseet (Peskotomuhkati-Wolastoqey) in the Leavitt-Francis spelling: o is schwa, eh [æ], c [t͡ʃ], q [kʷ].
+// The obstruents have one row: voiced when the only neighbours are vowels (also at the start of a word before a vowel and
+// at the end after one), voiceless next to another consonant and after the initial apostrophe, which stands for a lost
+// consonant. Pitch accent is not written and not marked.
+// Sources: Wikipedia "Malecite-Passamaquoddy language"; Leavitt, Passamaquoddy-Maliseet (1996); LeSourd, Accent and
+// Syllable Structure in Passamaquoddy (1993); the pronunciation key of the Passamaquoddy-Maliseet Language Portal.
+name = Maliseet-Passamaquoddy
+alias = passamaquoddy maliseet
+script = Latn
+gold = pqm_latn_broad pqm_latn_narrow
+apostrophe = ʼ
+
+[classes]
+V = a e i u ə æ
+O = p t k kʷ t͡ʃ s
+D = b d ɡ ɡʷ d͡ʒ z
+C = p t k kʷ t͡ʃ s h m n l j w b d ɡ ɡʷ d͡ʒ z ʔ
+
+[pre]
+[ꞌʔ] > ʼ
+
+[map]
+a > a
+e > e
+eh > æh
+i > i
+o > ə
+u > u
+p > p
+b > b
+t > t
+d > d
+c > t͡ʃ
+k > k
+g > ɡ
+q > kʷ
+s > s
+z > z
+h > h
+m > m
+n > n
+l > l
+r > l
+w > w
+y > j
+// the lost consonant: the next one stays voiceless
+ʼ > ʔ
+- > 0
+
+[post]
+{O} > {D} / (#|{V})_({V}|#)
+{O} > {D} / (#|{V})_[wj]{V}
+ʔ > 0
+// h is heard before a vowel only
+h > 0 / _{C} | _#
+
+[stress]
+none
+
+[num]
+%card
+1: pesq
+2: nis
+3: nihi
+4: new
+5: nan
+6: kamahcin
+7: oluwikonok
+8: oqomolcin
+9: esqonatek
+10: ʼqotinsk
+11: ʼqotanku
+12: nisanku
+13: ʼsanku
+14: newanku
+15: nananku
+16: >> kehsanku
+20: nisinsk[ cel >>]
+30: ʼsinsk[ cel >>]
+40: newinsk[ cel >>]
+50: naninsk[ cel >>]
+60: << kehsinsk[ cel >>]
+100: ʼqotatq[ cel >>]
+200: nisatq[ cel >>]
+300: ʼsatq[ cel >>]
+400: newatq[ cel >>]
+500: nanatq[ cel >>]
+600: << kehsatq[ cel >>]
+1000: ʼqotamqahk[ cel >>]
+2000: nisamqahk[ cel >>]
+3000: ʼsamqahk[ cel >>]
+4000: newamqahk[ cel >>]
+5000: nanamqahk[ cel >>]
+6000: << kehsamqahk[ cel >>]
+1000000: ʼqotalokamqahk[ cel >>]
+2000000: << kehsalokamqahk[ cel >>]
+0: ma keq
+
+[symbols]
+& = naka
++ = cel
