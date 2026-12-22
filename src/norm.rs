@@ -129,6 +129,11 @@ pub fn abbrev(lang: Lang, key: &str) -> Option<&'static str> {
             ("руб", "рублей"), ("коп", "копеек"), ("т.н", "так называемый"), ("напр", "например"), ("проф", "профессор"),
             ("акад", "академик"), ("т.ч", "том числе"), ("рис", "рисунок"), ("табл", "таблица"), ("обл", "область"),
         ],
+        Lang::Sw => crate::sw::ABBREV,
+        Lang::Ha => crate::ha::ABBREV,
+        Lang::Zu => crate::zu::ABBREV,
+        Lang::Xh => crate::xh::ABBREV,
+        Lang::Om => crate::om::ABBREV,
         _ => return None,
     };
     table.iter().find(|(k, _)| *k == key).map(|(_, v)| *v)

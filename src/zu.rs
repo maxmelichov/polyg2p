@@ -7,7 +7,7 @@
 //!
 //! * clicks: `c q x` -> `ǀ ǃ ǁ`; aspirated `ch qh xh` -> `ǀʰ ǃʰ ǁʰ`; voiced `gc gq gx` -> `ɡǀʱ ɡǃʱ ɡǁʱ`;
 //!   nasal `nc nq nx` -> `ŋǀ ŋǃ ŋǁ`; prenasalised voiced `ngc ngq ngx` -> `ŋɡǀʱ …`;
-//! * laterals `hl dl` -> `ɬ ɮ`; `kl` -> `kx`, `hh` -> `h`; `b` is the implosive `ɓ` (plain `b` for `bh` and after `m` (`imbila`) except in the prefix `um-` (`umbala` `umɓala`));
+//! * laterals `hl dl` -> `ɬ ɮ`; `kl` -> `kx`, `hh` -> `ɦ`; `b` is the implosive `ɓ` (plain `b` for `bh` and after `m` (`imbila`) except in the prefix `um-` (`umbala` `umɓala`));
 //!   `ph th kh` are aspirated `pʰ tʰ kʰ`; `k` between vowels and word-initially is `ɠ` as in the Wiktionary
 //!   transcriptions, `k` after `n`; `ts tsh` -> `ts tʃ`; `j` -> `dʒ`; `sh ny` -> `ʃ ɲ`; `ng` -> `ŋɡ`, `nk` -> `ŋk`;
 //!   `n` before `j tsh` is `ɲ`; `h` -> `h`; `y` -> `j`;
@@ -77,7 +77,7 @@ fn units(w: &[u8]) -> Vec<(String, bool)> {
         match c {
             b'a' | b'e' | b'i' | b'o' | b'u' => push(&(c as char).to_string(), true),
             b'h' if a == b'h' => {
-                push("h", false);
+                push("ɦ", false);
                 i += 1;
             }
             b'h' if a == b'l' => {
@@ -159,6 +159,12 @@ fn units(w: &[u8]) -> Vec<(String, bool)> {
     }
     u
 }
+
+/// Titles and the like with a period, bare and with the noun prefix `u-`.
+pub const ABBREV: &[(&str, &str)] = &[
+    ("mnu", "mnumzane"), ("umnu", "umnumzane"), ("nks", "nkosazana"), ("unks", "unkosazana"), ("nkk", "nkosikazi"), ("unkk", "unkosikazi"),
+    ("dkt", "dokotela"), ("udkt", "udokotela"), ("njl", "njalonjalo"), ("njll", "njalonjalo"), ("isb", "isibonelo"),
+];
 
 pub fn word(w: &str) -> String {
     if w.contains('-') && w.chars().any(char::is_alphabetic) {
@@ -351,7 +357,7 @@ mod tests {
             ("inkotha", "iŋkˈotʰa"),
             ("amadlozi", "amaɮˈozi"),
             ("ubuthuntu", "uɓutʰˈuntu"),
-            ("ihhashi", "ihˈaʃi"),
+            ("ihhashi", "iɦˈaʃi"),
             ("iklabishi", "ikxaɓˈiʃi"),
         ] {
             assert_eq!(word(w), p, "{w}");
