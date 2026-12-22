@@ -1,0 +1,24 @@
+# Somali (`so`)
+
+Rule file `data/rules/so.rules`: standard Somali in the Latin script. Long vowels and doubled consonants are written `ː`, a
+word-initial vowel gets its glottal stop, `c x q dh kh` are `ʕ ħ q ɖ χ`. The spelling shows neither the pitch accent nor the
+front/back set of the vowels (`a` [æ] or [ɑ]); neither is guessed.
+
+## Accuracy
+
+Gold: the English Wiktionary's Somali entries (kaikki.org extract, CC BY-SA, evaluation only), 315 rows, split by
+`sha256(word) % 5`. Two thirds are narrow transcriptions with tones, so the broad score compares detail that is not in the
+spelling; `lang` (tools/collapse_so.py) folds the two vowel sets, tone, devoicing, spirantisation and unreleased stops.
+
+| set | word accuracy (broad / lang) | PER (broad / lang) |
+|---|---|---|
+| dev, 191 words | 5.2% / 97.9% | 53.9% / 0.5% |
+| test, 36 words, scored once 2026-12-22 | 2.8% / 94.4% | 52.6% / 1.7% |
+
+espeak-ng has no Somali voice.
+
+## Known gaps
+
+* Pitch accent (`ínan` boy, `inán` girl) and vowel harmony are not written.
+* A final apostrophe (`lo'`) is dropped with the punctuation.
+* Compound numbers follow Saeed's order, units before tens (21 `kow iyo labaatan`); not checked by a native speaker.
