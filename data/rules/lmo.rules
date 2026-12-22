@@ -1,0 +1,274 @@
+// Lombard: Milanese in the classical Milanese spelling (Cherubini, Porta; Circolo Filologico Milanese).
+// Sources: Nicoli, Grammatica milanese (1983); Sanga, "Lombardy" (Maiden & Parry, The Dialects of Italy, 1997); Wikipedia "Lombard
+// language", "Classical Milanese orthography"; Omniglot (number words).
+// o is u, ò ɔ, oeu œu eu ø, u y; a stressed vowel before one written final consonant is long, before a doubled one short; final voiced
+// consonants lose their voice (gh k, gg t͡ʃ, v f); a vowel + final n is a long nasal vowel, nn is a sounded n. s between vowels z.
+// Stress: last syllable of a word in a consonant, penult of a word in a vowel, else the accent.
+// Lombard has no standard; eastern (Bergamo, Brescia) and Ticinese readings and the unified New Lombard spelling are not modelled.
+name = Lombard
+alias = lmo-it milanese
+status = indicative
+script = Latn
+gold = wikt_lmo
+decimal = virgola
+minus = men
+
+[classes]
+V = a e i o u à è é ì ò ó ù ô ö ü â ê œ y î û
+C = b c ç d f g h j k l m n p q r s t v x z
+F = e i è é ì î ê
+B = a e i o u y ø ɔ ɛ
+N = b ç d f j l m p r s t v x z
+M = p̪ t̪ k̪ f̪ s̪ l̪ r̪
+K = p b t d k ɡ f v s z ʃ ʒ t͡s d͡z t͡ʃ d͡ʒ m n ŋ ɲ l r j w p̪ t̪ k̪ f̪ s̪ l̪ r̪
+L = b d ɡ v z ʒ d͡ʒ d͡z
+T = p t k f s ʃ t͡ʃ t͡s
+
+[map]
+an > ã / _{N} | _#
+en > ẽ / _{N} | _#
+in > ĩ / _{N} | _#
+on > ũ / _{N} | _#
+un > ỹ / _{N} | _#
+oeun > ø̃ / _{N} | _#
+àn > ˈã / _{N} | _#
+èn > ˈẽ / _{N} | _#
+én > ˈẽ / _{N} | _#
+ìn > ˈĩ / _{N} | _#
+òn > ˈɔ̃ / _{N} | _#
+ón > ˈũ / _{N} | _#
+ùn > ˈỹ / _{N} | _#
+a > a
+à > ˈa
+â > ˈaː
+b > b
+b > p̪ / {V}_#
+bb > b
+c > k
+c > t͡ʃ / _{F}
+cc > k
+cu > kw / _[aeièé]
+cc > t͡ʃ / _{F} | _#
+ci > t͡ʃ / _[aouàòóùœö]
+cci > t͡ʃ / _[aouàòóùœö]
+ch > k
+cch > k
+ç > s
+d > d
+d > t̪ / {V}_#
+dd > d
+e > e
+e > ɛ / _[lrs]{C} | _tt | _cc | _gg | _pp | _ff | _zz
+è > ˈɛ
+é > ˈe
+ê > ˈeː
+ee > ˈeː / _#
+aa > ˈaː / _#
+ii > ˈiː / _#
+uu > ˈyː / _#
+eu > ø
+f > f
+ff > f
+g > ɡ
+gg > ɡ
+g > d͡ʒ / _{F}
+gg > d͡ʒ / _{F} | _#
+gi > d͡ʒ / _[aouàòóùœö]
+ggi > d͡ʒ / _[aouàòóùœö]
+gh > ɡ
+gh > k̪ / _#
+g > k̪ / {V}_#
+ggh > ɡ
+gn > ɲ
+gni > ɲ / _[aouàòóùœö]
+h > 0
+i > i
+i > j / {C}_[aeouàèéòóœö] | [aeou]_
+ì > ˈi
+î > ˈi
+j > j
+k > k
+l > l
+l > l̪ / {V}_#
+ll > l
+m > m
+mm > m
+n > n
+nn > n
+o > u
+ò > ˈɔ
+ó > ˈu
+ô > ˈu
+oo > ˈuː / _#
+ö > ø
+oeu > ø
+œu > ø
+œ > ø
+p > p
+pp > p
+qu > kw
+q > k
+r > r
+r > r̪ / {V}_#
+rr > r
+s > s
+s > s̪ / {V}_#
+s > z / {V}_{V} | {V}_[bdglmnrv]
+ss > s
+sc > ʃ / _{F}
+sci > ʃ / _[aouàòóùœö]
+s'c > st͡ʃ
+sg > ʒ / _{F}
+sg > ʃ / _#
+t > t
+tt > t
+u > y
+ü > y
+û > ˈy
+ù > ˈy
+au > aw
+qu > kw
+gu > ɡw / _[aeiàèéì]
+v > v
+v > f̪ / {V}_#
+vv > v
+x > z
+x > s̪ / _#
+y > i
+z > t͡s
+zz > t͡s
+z > z / #_
+' > 0
+
+[post]
+n > ŋ / _[kɡ]
+n > m / _[pb]
+
+[stress]
+penult / _{K}+[aeiouyø]#
+penult / _{K}+er̪#                         // vesser, magioster
+penult / _{K}+[ei]k̪?k?#                   // persegh, politich
+penult / _{K}+e[l̪]#                       // stabel
+last
+
+[final]
+%ɛ > %e
+ˈa > ˈaː / _{M}#
+ˈe > ˈeː / _{M}#
+ˈi > ˈiː / _{M}#
+ˈu > ˈuː / _{M}#
+ˈy > ˈyː / _{M}#
+ˈø > ˈøː / _{M}#
+ˈã > ˈãː
+ˈẽ > ˈẽː
+ˈĩ > ˈĩː
+ˈũ > ˈũː
+ˈỹ > ˈỹː
+p̪ > p
+t̪ > t
+k̪ > k
+f̪ > f
+s̪ > s
+l̪ > l
+r̪ > r
+{L} > {T} / _#
+
+[words]
+e e
+el el
+i i
+la la
+on un
+ona ˈuna
+di di
+de de
+se se
+che ke
+l l
+mi mˈi
+ti tˈi
+lù lˈy
+lee lˈeː
+nun nˈyn
+per per
+no nˈɔ
+orfen ˈɔrfẽ
+gioven d͡ʒˈuẽ
+vun vˈyn
+dodes dˈudes
+tredes trˈedes
+quindes kwˈĩːdes
+sedes sˈedes
+òmm ˈɔm
+omm ˈɔm
+pomm pˈɔm
+ann ˈan
+
+[clitics]
+el la i on ona un una del de di a al ai in cont con per che se me te ghe ne l' d' e o su sul
+
+[num]
+0: zero
+1: vun
+2: duu
+3: trii
+4: quatter
+5: cinqu
+6: ses
+7: sètt
+8: vòtt
+9: noeuv
+10: dex
+11: vundes
+12: dodes
+13: tredes
+14: quattordes
+15: quindes
+16: sedes
+17: dersètt
+18: desdòtt
+19: desnoeuv
+20: vint
+21: vintun
+22: vinti>>
+30: trenta
+31: trentun
+32: trenta>>
+40: quaranta
+41: quarantun
+42: quaranta>>
+50: cinquanta
+51: cinquantun
+52: cinquanta>>
+60: sessanta
+61: sessantun
+62: sessanta>>
+70: settanta
+71: settantun
+72: settanta>>
+80: vottanta
+81: vottantun
+82: vottanta>>
+90: novanta
+91: novantun
+92: novanta>>
+100: cent[ >>]
+200: dusent[ >>]
+300: tresent[ >>]
+400: quattercent[ >>]
+500: cinchcent[ >>]
+600: sescent[ >>]
+700: settcent[ >>]
+800: vottcent[ >>]
+900: noeuvcent[ >>]
+1000: mila[ >>]
+2000: << mila[ >>]
+1000000: on milion[ >>]
+2000000: << milion[ >>]
+
+[symbols]
+% = per cent
+& = e
++ = pù
+€ = euro
+$ = dollar
