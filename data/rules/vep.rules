@@ -87,11 +87,11 @@ z > zʲ / _{s}
 
 // a final ’ or ' is taken for a closing quote by the tokenizer; frequent words that end in a soft consonant
 [words]
-üks = yksʲ
-kaks = kɑksʲ
-nell = nʲelʲː
-kuz = kuzʲ
-kel = kʲelʲ
+üks ˈyksʲ
+kaks kˈɑksʲ
+nell nʲˈelʲː
+kuz kˈuzʲ
+kel kʲˈelʲ
 
 [stress]
 initial
