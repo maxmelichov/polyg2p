@@ -1,0 +1,168 @@
+// Ingush, literary standard, Cyrillic orthography.
+// Sources: Wikipedia "Ingush language" (after Nichols 2011) for the inventory, the letter table of the Chechen article for the
+// common letters; numbers: the article on numerals of the Ingush Wikipedia (146 цхьа бӏаьи шовзткъе ялх), checked with Omniglot.
+// Not shown by the spelling: vowel length, the diphthongs ie uo (written е о), the palatal kʲ ɡʲ, the ultra-short vowels.
+// The file writes short vowels, and ie uo at the end of words. The palochka is accepted as Ӏ ӏ, Latin I i l, Ukrainian і, | and 1.
+// Stress is on the first syllable.
+name = Ingush
+alias = inh-ru
+script = Cyrl
+status = indicative // vowel length and diphthongs are not written
+gold = inh_cyrl_broad
+decimal = запятой
+minus = минус
+typed = 1:ӏ |:ӏ
+
+[classes]
+VL = а е ё и о у ы э ю я
+CL = б в г д ж з й к л м н п р с т ф х ц ч ш щ ъ ӏ ь
+// Latin lookalikes met inside Cyrillic words
+HL = a e o p c x y k m t h á é ó ý
+HC = а е о р с х у к м т н а е о у
+
+[pre]
+[iіlı|1ǀӀ] > ӏ
+{HL} > {HC}
+́ > 0
+я > йа
+ю > йу
+ё > йо
+
+[map]
+а > a
+аь > æ
+б > b
+бб > bː
+в > v
+в > w / {VL}_# | {VL}_{CL}
+г > ɡ
+гӏ > ʁ
+д > d
+дд > dː
+е > e
+е > je / #_ | {VL}_
+е > ie / {CL}_#
+ж > ʒ
+дж > d͡ʒ
+з > z
+дз > d͡z
+и > i
+иэ > ie
+ий > iː
+й > j
+к > k
+кк > kː
+кх > q
+ккх > qː
+къ > qʼ
+ккъ > qʼ
+кӏ > kʼ
+л > l
+лл > lː
+м > m
+мм > mː
+н > n
+нн > nː
+о > o
+о > uo / {CL}_#
+оа > oa
+п > p
+пп > pː
+пӏ > pʼ
+р > r
+рр > rː
+рхӏ > r̥
+с > s
+сс > sː
+т > t
+тт > tː
+тӏ > tʼ
+у > u
+ув > uː
+уй > iː / {CL}_{CL}
+ф > f
+х > x
+хь > ħ
+хӏ > h
+ц > t͡s
+цц > t͡sː
+цӏ > t͡sʼ
+ч > t͡ʃ
+чч > t͡ʃː
+чӏ > t͡ʃʼ
+ш > ʃ
+щ > ʃ
+ъ > ʔ
+ы > i
+ь > 0
+э > e
+ӏ > ʕ
+
+[stress]
+initial
+
+[clitics]
+а
+
+[num]
+%main
+0: ноль
+1: цаӏ
+2: шиъ
+3: кхоъ
+4: диъ
+5: пхиъ
+6: ялх
+7: ворхӏ
+8: бархӏ
+9: ийс
+10: итт
+11: цхьайтта
+12: шийтта
+13: кхойтта
+14: дийтта
+15: пхийтта
+16: ялхайтта
+17: вурийтта
+18: барайтта
+19: ткъеста
+20: ткъо
+21/20: ткъаь >>
+40/20: шовзткъа
+41/20: шовзткъе >>
+60/20: кховзткъа
+61/20: кховзткъе >>
+80/20: дезткъа
+81/20: дезткъе >>
+100: бӏаь
+101/100: цхьа бӏаьи >>
+200: <%attr< бӏаь[и >>]
+1000: эзар[и >>]
+2000: <%attr< эзар[и >>]
+1000000: миллион[ >>]
+2000000: <%attr< миллион[ >>]
+// before a noun: ши эзар, кхо бӏаь
+%attr
+1: цхьа
+2: ши
+3: кхо
+4: ди
+5: пхи
+6: =%main=
+21/20: ткъаь >>
+40: =%main=
+41/20: шовзткъе >>
+60: =%main=
+61/20: кховзткъе >>
+80: =%main=
+81/20: дезткъе >>
+100: бӏаь
+101/100: цхьа бӏаьи >>
+200: <%attr< бӏаь[и >>]
+
+[symbols]
+% = процент
+& = а
++ = плюс
+€ = евро
+$ = доллар

@@ -1,0 +1,302 @@
+// Kabardian / East Circassian, literary standard (Baksan, Kabardino-Balkaria), Cyrillic orthography of 1938.
+// Sources: Wikipedia "Kabardian language" (inventory, vertical vowel system); Applebaum & Gordon 2013 (BLS 37); numbers:
+// Omniglot (W. Kuhl) and E. Chan, Numeral systems of the world (Kabardian).
+// Spelling: digraphs with ъ ь у ӏ as in Adyghe, but щ щӏ are ɕ ɕʼ, ху is xʷ, фӏ fʼ, and a labialised consonant before э
+// is written уэ: о is always a + w (къокӏуэ qawkʷʼa). ы is not written after у, й and labialised consonants.
+// The palochka is accepted as Ӏ ӏ, Latin I i l, Ukrainian і, | and 1. Not shown by the spelling: stress.
+name = Kabardian
+alias = kbd-ru
+script = Cyrl
+gold = kbd_cyrl_narrow
+decimal = запятэ
+minus = минус
+typed = 1:ӏ |:ӏ
+
+[text]
+// a number of two or more digits already carries the suffix -рэ in its words: 1990-рэ
+\-рэ > 0 / {digit}[123456789]_ | {digit}{digit}{digit}_
+
+[classes]
+CG = б в г гу гь гъ гъу д дж дз ж жь з к ку къ къу кхъ кхъу кӏ кӏу л лъ лӏ м н п пӏ р с т тӏ тӏу ф фӏ х ху хъ хъу хь ц цӏ ч чӏ ш шӏ щ щӏ ӏ ӏу
+VL = а э ы о у е и
+// vowels before which у is the glide or the labialisation alone
+VA = а э ы и е
+// (е after у is a + j, as after any consonant: хуей xʷaj)
+CW = ʁʷ ɡʷ qʷ kʷʼ kʷ tʷʼ χʷ ʔʷ xʷ q͡χʷ
+V = a ə aː i e u o
+
+// letters and sequences of Russian loans only
+LO = ю ё ль рь нь ть сь дь ия ие ио иа ео йо кэ ка ки ке кы кт кс кл кр кк км ск ств стр кол ком
+LO2 = бо ло мо но ро фо
+
+// Latin lookalikes met inside Cyrillic words
+HL = a e o p c x y r k m t h
+HC = а е о р с х у г к м т н
+
+[pre]
+[iіlı|1ǀӀ] > ӏ
+{HL} > {HC}
+// ¤ at the start of the word: a Russian loan, whose е о у и are plain vowels
+0 > ¤ / #_{*}*{LO} | #_{*}+{LO2}~(къ|гъ|жь) | #_{*}+(ент|ист|тет|дент|зор|логи) | #_газ
+ё > йо
+ю > йу
+я > йа
+
+[map]
+¤ > 0
+а > aː
+э > a
+ы > ə
+б > b
+в > v
+г > ɣ
+гъ > ʁ
+гь > ɡʲ
+д > d
+дж > d͡ʒ
+дз > d͡z
+ж > ʒ
+жь > ʑ
+з > z
+й > j
+к > k
+кь > kʲ
+къ > q
+кхъ > q͡χ
+кӏ > t͡ʃʼ
+кӏь > kʲʼ
+л > l
+лъ > ɬ
+лӏ > ɬʼ
+м > m
+н > n
+п > p
+пӏ > pʼ
+р > r
+с > s
+т > t
+тӏ > tʼ
+ф > f
+фӏ > fʼ
+х > x
+хъ > χ
+хь > ħ
+ц > t͡s
+цӏ > t͡sʼ
+ч > t͡ʃ
+чӏ > t͡ʃʼ
+ш > ʃ
+шӏ > ʃʼ
+щ > ɕ
+щӏ > ɕʼ
+ӏ > ʔ
+ъ > 0
+ь > 0
+// labialised consonants: у before a vowel letter is the mark only, elsewhere it includes ы
+гу > ɡʷə
+гу > ɡʷ / _{VA}
+гъу > ʁʷə
+гъу > ʁʷ / _{VA}
+ку > kʷə
+ку > kʷ / _{VA}
+къу > qʷə
+къу > qʷ / _{VA}
+кхъу > q͡χʷə
+кхъу > q͡χʷ / _{VA}
+кӏу > kʷʼə
+кӏу > kʷʼ / _{VA}
+тӏу > tʷʼə
+тӏу > tʷʼ / _{VA}
+ху > xʷə
+ху > xʷ / _{VA}
+хъу > χʷə
+хъу > χʷ / _{VA}
+ӏу > ʔʷə
+ӏу > ʔʷ / _{VA}
+// о at the end of a word after a back consonant is э with the labialisation (псыхъо psəχʷa)
+гъо > ʁʷa / _#
+хъо > χʷa / _#
+къо > qʷa / _#
+ӏо > ʔʷa / _#
+// loans
+е > je / ¤_ | ¤{*}*{VL}_
+е > e / ¤{*}+_
+о > o / ¤{*}*_
+у > u / ¤{*}*_
+и > i / ¤{*}*_
+г > ɡ / ¤{*}*_
+ку > ku / ¤{*}*_
+гу > ɡu / ¤{*}*_
+ху > xu / ¤{*}*_~[аэ]
+// у о е и: glide + vowel at the start of a word or after a vowel, vowel + glide after a consonant
+// (of two rules that fit, the first one counts)
+у > wə / #_{CG} | #_# | #_[оуй] | {VL}_[оу] | [уи]_{CG} | у_# | {VL}_{CG}#
+у > w / {VL}_ | _{VA}
+у > əw
+о > wa / #_ | {VL}_
+о > aw
+е > a / у_й
+е > aj / у_
+е > ja / #_ | {VL}_
+е > a / _й
+е > aj
+и > əjə / у_н#
+и > əj / у_
+и > jə / #_ | {VL}_
+и > ə / {CG}_й
+и > əj
+
+[post]
+// ы after a labialised consonant is not heard at the end of a longer word (гъуэгу ʁʷaɡʷ)
+ə > 0 / {V}{*}*{CW}_#
+
+[stress]
+// last syllable when it is closed, else the one before it
+-1 / _~#
+-2
+
+[clitics]
+и а е я икӏи
+
+[words]
+км kilomˈetr
+кг kiloɡrˈaːmm
+см saːntimˈetr
+
+[num]
+%main
+0: ноль
+1: зы
+2: тӏу
+3: щы
+4: плӏы
+5: тху
+6: хы
+7: блы
+8: и
+9: бгъу
+10: пщӏы
+11: пщӏыкӏуз
+12: пщӏыкӏутӏу
+13: пщӏыкӏущ
+14: пщӏыкӏуплӏ
+15: пщӏыкӏутху
+16: пщӏыкӏух
+17: пщӏыкӏубл
+18: пщӏыкӏуй
+19: пщӏыкӏубгъу
+20: тӏощӏ[рэ >%re>]
+30: щэщӏ[рэ >%re>]
+40: плӏыщӏ[рэ >%re>]
+50: тхущӏ[рэ >%re>]
+60: хыщӏ[рэ >%re>]
+70: блыщӏ[рэ >%re>]
+80: ищӏ[рэ >%re>]
+90: бгъущӏ[рэ >%re>]
+100: щэ[рэ >%re>]
+200: щ<%mul<[рэ >%re>]
+1000: мин[рэ >%re>]
+2000/1000: мин<%mul<[<%link< >%re>]
+1000000: мелуан[рэ >%re>]
+2000000/1000000: мелуан<%mul<[<%link< >%re>]
+// every part of a compound number takes -рэ: тӏощӏрэ зырэ 21
+%re
+1: зырэ
+2: тӏурэ
+3: щырэ
+4: плӏырэ
+5: тхурэ
+6: хырэ
+7: блырэ
+8: ирэ
+9: бгъурэ
+10: пщӏырэ
+11: пщӏыкӏузрэ
+12: пщӏыкӏутӏурэ
+13: пщӏыкӏущрэ
+14: пщӏыкӏуплӏрэ
+15: пщӏыкӏутхурэ
+16: пщӏыкӏухрэ
+17: пщӏыкӏублрэ
+18: пщӏыкӏуйрэ
+19: пщӏыкӏубгъурэ
+20: тӏощӏрэ[ >>]
+30: щэщӏрэ[ >>]
+40: плӏыщӏрэ[ >>]
+50: тхущӏрэ[ >>]
+60: хыщӏрэ[ >>]
+70: блыщӏрэ[ >>]
+80: ищӏрэ[ >>]
+90: бгъущӏрэ[ >>]
+100: щэрэ[ >>]
+200: щ<%mul<рэ[ >>]
+1000: минрэ[ >>]
+2000/1000: мин<%mul<<%link<[ >>]
+// the counted word and its number are one word up to 20 and at round tens and hundreds (минитӏу), else two (мин тӏощӏрэ зырэ)
+%mul
+2: итӏу
+3: ищ
+4: иплӏ
+5: итху
+6: их
+7: ибл
+8: ий
+9: ибгъу
+10: ипщӏ
+11: ипщӏыкӏуз
+12: ипщӏыкӏутӏу
+13: ипщӏыкӏущ
+14: ипщӏыкӏуплӏ
+15: ипщӏыкӏутху
+16: ипщӏыкӏух
+17: ипщӏыкӏубл
+18: ипщӏыкӏуй
+19: ипщӏыкӏубгъу
+20: итӏощӏ
+21: ' =%re=
+30: ищэщӏ
+31: ' =%re=
+40: иплӏыщӏ
+41: ' =%re=
+50: итхущӏ
+51: ' =%re=
+60: ихыщӏ
+61: ' =%re=
+70: иблыщӏ
+71: ' =%re=
+80: иищӏ
+81: ' =%re=
+90: ибгъущӏ
+91: ' =%re=
+100: ищэ
+101: ' =%re=
+200/100: ' =%re=
+%link
+2: рэ
+21: '
+30: рэ
+31: '
+40: рэ
+41: '
+50: рэ
+51: '
+60: рэ
+61: '
+70: рэ
+71: '
+80: рэ
+81: '
+90: рэ
+91: '
+100: рэ
+101: '
+
+[symbols]
+% = процент
+& = икӏи
++ = плюс
+€ = евро
+$ = доллар
+£ = фунт
+° = градус
+№ = номер

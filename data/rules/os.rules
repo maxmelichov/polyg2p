@@ -1,0 +1,155 @@
+// Ossetian, Iron (literary standard as spoken in North Ossetia), Cyrillic orthography.
+// Sources: Wikipedia "Ossetian language" (after Abaev, Akhvlediani); numbers: Omniglot and E. Chan, Numeral systems of the world.
+// с з are the postalveolar ʃ ʒ of the north (s z in the south), ц дз the affricates of the norm (often s z in the north).
+// ъ marks the ejectives (къ kʼ), but хъ гъ are q ʁ; у is w next to a vowel and the labialisation after a back consonant.
+// ӕ is accepted as the Cyrillic (U+04D5) and the Latin letter (U+00E6).
+// Not shown by the spelling: stress. By rule it falls on the first syllable with a strong vowel (а е и о у) among the first two,
+// else on the second; loans and names (stressed on the second syllable) are not recognised.
+name = Ossetian
+alias = oss os-ru ossetic iron
+script = Cyrl
+gold = oss_cyrl_broad
+decimal = къӕдзыг
+minus = минус
+
+[classes]
+VL = а ӕ е ё и о у ы э ю я
+VO = а ӕ е и о ы э я
+// Latin lookalikes met inside Cyrillic words
+HL = æ a e o p c x y k m t h á é ó ý
+HC = ӕ а е о р с х у к м т н а е о у
+
+[pre]
+{HL} > {HC}
+́ > 0
+
+[map]
+а > a
+ӕ > ɐ
+б > b
+в > v
+г > ɡ
+гъ > ʁ
+гъу > ʁʷ / _{VO}
+гу > ɡʷ / _{VO}
+д > d
+дж > d͡ʒ
+ддж > d͡ʒː
+дз > d͡z
+ддз > d͡zː
+е > e
+ё > jo
+ж > ʒ
+з > ʒ
+и > i
+й > j
+к > k
+ку > kʷ / _{VO}
+къ > kʼ
+ккъ > kʼː
+къу > kʷʼ / _{VO}
+л > l
+м > m
+н > n
+о > o
+п > p
+пъ > pʼ
+ппъ > pʼː
+р > r
+с > ʃ
+т > t
+тъ > tʼ
+ттъ > tʼː
+у > u
+у > w / {VL}_ | _{VO}
+ф > f
+х > χ
+ху > χʷ / _{VO}
+хъ > q
+хъу > qʷ / _{VO}
+ц > t͡s
+цъ > t͡sʼ
+ццъ > t͡sʼː
+ч > t͡ʃ
+чъ > t͡ʃʼ
+ччъ > t͡ʃʼː
+ш > ʃ
+щ > ʃː
+ъ > 0
+ы > ɘ
+ь > 0
+э > e
+ю > ju
+я > ja
+// letters of the alphabet of 1844
+ԫ > d͡ʒ
+ꚉ > d͡z
+бб > bː
+вв > vː
+гг > ɡː
+дд > dː
+зз > ʒː
+кк > kː
+лл > lː
+мм > mː
+нн > nː
+пп > pː
+рр > rː
+сс > ʃː
+тт > tː
+фф > fː
+хх > χː
+цц > t͡sː
+чч > t͡ʃː
+
+[stress]
+// a syllable with ӕ or ы passes the stress on to the second one (судзаг ʃˈudzaɡ, сӕнӕфсир ʃɐnˈɐfʃir)
+1 [aeiou]
+2
+
+[clitics]
+ӕмӕ мӕ дӕ йӕ нӕ уӕ сӕ
+
+[num]
+%main
+0: нуль
+1: иу
+2: дыууӕ
+3: ӕртӕ
+4: цыппар
+5: фондз
+6: ӕхсӕз
+7: авд
+8: аст
+9: фараст
+10: дӕс
+11: иуӕндӕс
+12: дыууадӕс
+13: ӕртындӕс
+14: цыппӕрдӕс
+15: фынддӕс
+16: ӕхсӕрдӕс
+17: ӕвддӕс
+18: ӕстдӕс
+19: нудӕс
+20: дыууын[ >>]
+30: ӕртын[ >>]
+40: цыппор[ >>]
+50: фӕндзай[ >>]
+60: ӕхсай[ >>]
+70: ӕвдай[ >>]
+80: ӕстай[ >>]
+90: нӕуӕдз[ >>]
+100: сӕдӕ[ >>]
+200: << сӕдӕ[ >>]
+1000: мин[ >>]
+2000: << мин[ >>]
+1000000: милуан[ >>]
+2000000: << милуаны[ >>]
+
+[symbols]
+% = процент
+& = ӕмӕ
++ = плюс
+€ = евро
+$ = доллар

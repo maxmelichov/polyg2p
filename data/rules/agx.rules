@@ -1,0 +1,169 @@
+// Aghul, Cyrillic orthography of 1990 (Tpig dialect).
+// Sources: Wikipedia "Aghul language" (inventory), letter chart of Omniglot (letter values), Russian "Агульский язык" (stress: usually the
+// second syllable, sometimes the first); numbers: Omniglot (after Mazanaev 2012; 1957 агъзурна ярчӏувершна гӏуьфцӏурна ерид is its example).
+// Doubled letters are the strong (long) consonants, къ is qː. The palochka alone and гӏ are ʕ, after a vowel it is pharyngealised.
+// Aspiration of the plain stops is not written.
+// The palochka is accepted as Ӏ ӏ, Latin I i l, Ukrainian і, | and 1.
+name = Aghul
+alias = agul agx-ru
+script = Cyrl
+status = unmeasured
+decimal = запятая
+minus = минус
+typed = 1:ӏ |:ӏ
+
+[classes]
+VL = а е ё и о у ы э ю я
+CL = б в г д ж з к л м н п р с т ф х ц ч ш щ ӏ ь ъ
+CW = ɡ ɢ ʁ k kː kʼ q qː qʼ χ x s t͡s t͡sʼ ʒ d͡ʒ t͡ʃ t͡ʃː t͡ʃʼ ʃ ʃː
+CU = ɡʷ ɢʷ ʁʷ kʷ kʷː kʷʼ qʷ qʷː qʷʼ χʷ xʷ sʷ t͡sʷ t͡sʷʼ ʒʷ d͡ʒʷ t͡ʃʷ t͡ʃʷː t͡ʃʷʼ ʃʷ ʃʷː
+VO = a e i o u y æ ø ɨ aˤ uˤ
+// Latin lookalikes met inside Cyrillic words
+HL = a e o p c x y k m t h á é ó ý
+HC = а е о р с х у к м т н а е о у
+
+[pre]
+[iіlı|1ǀӀ] > ӏ
+{HL} > {HC}
+́ > 0
+
+[map]
+а > a
+б > b
+в > v
+в > w / {CL}_{VL} | {CL}ь_{VL} | {CL}ъ_{VL}
+г > ɡ
+д > d
+е > e
+ё > jo
+ж > ʒ
+з > z
+и > i
+й > j
+к > k
+л > l
+м > m
+н > n
+о > o
+п > p
+р > r
+с > s
+т > t
+у > u
+ф > f
+х > χ
+ц > t͡s
+ч > t͡ʃ
+ш > ʃ
+щ > ʃː
+ы > ɨ
+э > e
+ю > ju
+я > ja
+гъ > ʁ
+гь > h
+дж > d͡ʒ
+дз > d͡z
+къ > qː
+кь > qʼ
+кӏ > kʼ
+кк > kː
+пп > pː
+пӏ > pʼ
+сс > sː
+тт > tː
+тӏ > tʼ
+аь > æ
+уь > y
+хх > χː
+хъ > q
+хь > x
+хьхь > xː
+цц > t͡sː
+цӏ > t͡sʼ
+чч > t͡ʃː
+чӏ > t͡ʃʼ
+шш > ʃː
+ъ > ʔ
+ь > 0
+ӏ > ʕ
+хъхъ > qː
+гӏ > ʕ
+гьӏ > ʢ
+хӏ > ħ
+фф > fː
+оь > ø
+е > je / #_ | {VL}_
+// after a consonant я ю are the front vowels
+я > æ / {CL}_
+ю > y / {CL}_
+// vowel with palochka: pharyngealised
+аӏ > aˤ
+уӏ > uˤ
+иӏ > iˤ
+еӏ > eˤ
+оӏ > oˤ
+
+[post]
+// labialised consonants
+{CW}w > {CU} / _{VO}
+
+[stress]
+2
+
+[num]
+%main
+0: нул
+1: сад
+2: ӏуд
+3: хьибуд
+4: якьуд
+5: гӏуьфуд
+6: ерхьид
+7: ерид
+8: муяд
+9: ерчӏуд
+10: йицӏуд
+11: цӏесад
+12: цӏеӏуд
+13: цӏехьибуд
+14: цӏеякьуд
+15: цӏегӏуьфуд
+16: цӏеерхьид
+17: цӏеерид
+18: цӏемуяд
+19: цӏеерчӏуд
+20: къад
+21/20: къанна >>
+30: хьибцӏур[на >>]
+40: ягъцӏур[на >>]
+50: гӏуьфцӏур[на >>]
+60: ерхьцӏур[на >>]
+70: ярцӏур[на >>]
+80/20: якьукъад
+81/20: якьукъанна >>
+90/20: якьукъанна >>
+100: верш[на >>]
+200: <%attr<верш[на >>]
+1000: агъзур[на >>]
+2000: <%attr< агъзур[на >>]
+1000000: миллион[на >>]
+2000000: <%attr< миллион[на >>]
+// before a noun and in the hundreds: ӏуверш, хьибу агъзур
+%attr
+1: са
+2: ӏу
+3: хьибу
+4: якьу
+5: гӏуьфу
+6: ерхьи
+7: ери
+8: му
+9: ярчӏу
+10: =%main=
+
+[symbols]
+% = процент
++ = плюс
+€ = евро
+$ = доллар

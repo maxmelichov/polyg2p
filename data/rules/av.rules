@@ -1,0 +1,153 @@
+// Avar, literary standard (bolmatsʼ, Khunzakh), Cyrillic orthography of 1938.
+// Sources: Wikipedia "Avar language" (inventory, letter values), checked with the transcriptions in E. Chan, Numeral systems of the
+// world; numbers: Omniglot (after avar.me).
+// къ кь хъ лӏ are always strong (qʼ tɬʼ qχ tɬ, long in the grammars): their length is not written here. Doubled letters are the
+// strong consonants (ː in the output). в after a consonant is the labialisation.
+// Not shown by the spelling: stress, which is distinctive and mobile and falls on the first or the second syllable
+// (ра́гӏи word, рагӏи́ fodder). The file stresses the second syllable, the commoner place in the stress-marked words of
+// the Avar Wikipedia (75 of 116, first 24), and the first one in short numerals in -го.
+// The palochka is accepted as Ӏ ӏ, Latin I i l, Ukrainian і, | and 1.
+name = Avar
+alias = ava av-ru avaric
+script = Cyrl
+status = indicative
+gold = wikt_av
+decimal = запятая
+minus = минус
+typed = 1:ӏ |:ӏ
+
+[classes]
+VL = а е ё и о у ы э ю я
+CW = b ɡ ʁ h ʕ d ʒ z k kː kʼ kʼː qʼ t͡ɬʼ t͡ɬ l ɬ ɬː m n p r s sː t tʼ χ χː q͡χ x xː ħ t͡s t͡sː t͡sʼ t͡sʼː t͡ʃ t͡ʃː t͡ʃʼ t͡ʃʼː ʃ ʃː
+CU = bʷ ɡʷ ʁʷ hʷ ʕʷ dʷ ʒʷ zʷ kʷ kʷː kʷʼ kʷʼː qʷʼ t͡ɬʷʼ t͡ɬʷ lʷ ɬʷ ɬʷː mʷ nʷ pʷ rʷ sʷ sʷː tʷ tʷʼ χʷ χʷː q͡χʷ xʷ xʷː ħʷ t͡sʷ t͡sʷː t͡sʷʼ t͡sʷʼː t͡ʃʷ t͡ʃʷː t͡ʃʷʼ t͡ʃʷʼː ʃʷ ʃʷː
+VO = a e i o u
+SON = l m n r
+// Latin lookalikes met inside Cyrillic words
+HL = a e o p c x y k m t h á é ó ý
+HC = а е о р с х у к м т н а е о у
+
+[pre]
+[iіlı|1ǀӀ] > ӏ
+{HL} > {HC}
+́ > 0
+
+[map]
+а > a
+б > b
+в > w
+г > ɡ
+д > d
+е > e
+ё > jo
+ж > ʒ
+з > z
+и > i
+й > j
+к > k
+л > l
+м > m
+н > n
+о > o
+п > p
+р > r
+с > s
+т > t
+у > u
+ф > f
+х > χ
+ц > t͡s
+ч > t͡ʃ
+ш > ʃ
+щ > ʃː
+ы > i
+э > e
+ю > ju
+я > ja
+гъ > ʁ
+гь > h
+гӏ > ʕ
+къ > qʼ
+кь > t͡ɬʼ
+кӏ > kʼ
+кӏкӏ > kʼː
+кк > kː
+лъ > ɬ
+лълъ > ɬː
+лӏ > t͡ɬ
+пӏ > pʼ
+сс > sː
+тӏ > tʼ
+хх > χː
+хъ > q͡χ
+хь > x
+хьхь > xː
+хӏ > ħ
+цц > t͡sː
+цӏ > t͡sʼ
+цӏцӏ > t͡sʼː
+чч > t͡ʃː
+чӏ > t͡ʃʼ
+чӏчӏ > t͡ʃʼː
+ъ > ʔ
+ь > 0
+ӏ > ʔ
+// е is je at the start of a word and after a vowel
+е > je / #_ | {VL}_
+
+[post]
+// labialised consonants
+{CW}w > {CU} / _{VO}
+
+[stress]
+1 / _ɡo# | _{*}ɡo# | _{*}{*}ɡo#
+2
+
+[num]
+%main
+0: ноль
+1: цо
+2: кӏиго
+3: лъабго
+4: ункъо
+5: щуго
+6: анлъго
+7: анкьго
+8: микьго
+9: ичӏго
+10: анцӏго
+11: анцӏила >>
+20: къого
+21/20: къоло >>
+30: лъеберго
+31: лъебералда >>
+40/20: кӏикъого
+41/20: кӏикъоялда >>
+60/20: лъабкъого
+61/20: лъабкъоялда >>
+80/20: ункъого
+81/20: ункъоялда >>
+100: нусго
+101/100: нусиялда >>
+200: <%stem<нусго
+201/100: <%stem<нусиялда >>
+1000: азарго[ >>]
+2000: <%stem<азарго[ >>]
+11000/1000: << азарго[ >>]
+1000000: миллион[ >>]
+2000000: << миллион[ >>]
+%stem
+2: кӏи
+3: лъаб
+4: ункъ
+5: щу
+6: анлъ
+7: анкь
+8: микь
+9: ичӏ
+10: анцӏ
+
+[symbols]
+% = процент
++ = плюс
+€ = евро
+$ = доллар

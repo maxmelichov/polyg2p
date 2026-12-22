@@ -1,0 +1,157 @@
+// Lezgian, literary standard (Güne dialect), Cyrillic orthography.
+// Sources: Wikipedia "Lezgian language" (after Haspelmath 1993, A Grammar of Lezgian; Chitoran & Babaliyeva 2007), checked with the
+// transcriptions in E. Chan, Numeral systems of the world; numbers: Omniglot (with 592 and 1465 as examples).
+// Not shown by the spelling: aspiration (п т к ц ч are pʰ or p ...): written plain. къ and хъ do differ: q and qʰ.
+// Stress is on the second syllable (native words); suffixes do not move it. Not written here: the loss of unstressed high vowels
+// in fast speech and the nasal vowels (зун zũ).
+// The palochka is accepted as Ӏ ӏ, Latin I i l, Ukrainian і, | and 1.
+name = Lezgian
+alias = lezgi lez-ru lezgin
+script = Cyrl
+status = indicative
+gold = wikt_lez
+decimal = запятая
+minus = минус
+typed = 1:ӏ |:ӏ
+
+[classes]
+VL = а е ё и о у ы э ю я
+CL = б в г д ж з к л м н п р с т ф х ц ч ш щ ӏ ь ъ
+CW = b ɡ ʁ h d ʒ d͡ʒ z d͡z k kʼ q qʼ qʰ l m n p pʼ r s t tʼ f χ x t͡s t͡sʼ t͡ʃ t͡ʃʼ ʃ
+CU = bʷ ɡʷ ʁʷ hʷ dʷ ʒʷ d͡ʒʷ zʷ d͡zʷ kʷ kʷʼ qʷ qʷʼ qʷʰ lʷ mʷ nʷ pʷ pʷʼ rʷ sʷ tʷ tʷʼ fʷ χʷ xʷ t͡sʷ t͡sʷʼ t͡ʃʷ t͡ʃʷʼ ʃʷ
+VO = a e i o u y æ
+// Latin lookalikes met inside Cyrillic words
+HL = a e o p c x y k m t h á é ó ý
+HC = а е о р с х у к м т н а е о у
+
+[pre]
+[iіlı|1ǀӀ] > ӏ
+{HL} > {HC}
+́ > 0
+
+[map]
+а > a
+б > b
+в > w
+г > ɡ
+д > d
+е > e
+ё > jo
+ж > ʒ
+з > z
+и > i
+й > j
+к > k
+л > l
+м > m
+н > n
+о > o
+п > p
+р > r
+с > s
+т > t
+у > u
+ф > f
+х > χ
+ц > t͡s
+ч > t͡ʃ
+ш > ʃ
+щ > ʃ
+ы > i
+э > e
+ю > ju
+я > ja
+гъ > ʁ
+гь > h
+дж > d͡ʒ
+дз > d͡z
+къ > q
+кь > qʼ
+кӏ > kʼ
+пӏ > pʼ
+тӏ > tʼ
+уь > y
+хъ > qʰ
+хь > x
+цӏ > t͡sʼ
+чӏ > t͡ʃʼ
+ъ > ʔ
+ь > 0
+ӏ > 0
+е > je / #_ | {VL}_
+// я after a consonant is the vowel æ, ю is y
+я > æ / {CL}_
+ю > y / {CL}_
+
+[post]
+// labialised consonants
+{CW}w > {CU} / _{VO}
+
+[stress]
+2
+
+[clitics]
+ва
+
+[num]
+%main
+0: нул
+1: сад
+2: кьвед
+3: =%attr=
+11: цӏусад
+12: цӏикьвед
+13: цӏипуд
+14: цӏикьуд
+15: цӏивад
+16: цӏиругуд
+17: цӏерид
+18: цӏимуьжуьд
+19: цӏекӏуьд
+20: къад
+21/20: къанни >>
+40/20: яхцӏур
+41/20: яхцӏурни >>
+60/20: пудкъад
+61/20: пудкъанни >>
+80/20: кьудкъад
+81/20: кьудкъанни >>
+100: виш
+101/100: вишни >>
+200: <%attr< виш[ни >>]
+1000: агъзур[ни >>]
+2000: <%attr< агъзур[ни >>]
+1000000: миллион[ни >>]
+2000000: <%attr< миллион[ни >>]
+// before a noun: са, кьве
+%attr
+1: са
+2: кьве
+3: пуд
+4: кьуд
+5: вад
+6: ругуд
+7: ирид
+8: муьжуьд
+9: кӏуьд
+10: цӏуд
+11: цӏуса
+12: цӏикьве
+13: =%main=
+21/20: къанни >>
+40: =%main=
+41/20: яхцӏурни >>
+60: =%main=
+61/20: пудкъанни >>
+80: =%main=
+81/20: кьудкъанни >>
+100: виш
+101/100: вишни >>
+200: <%attr< виш[ни >>]
+
+[symbols]
+% = процент
++ = плюс
+€ = евро
+$ = доллар
+& = ва
