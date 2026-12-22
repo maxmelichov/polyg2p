@@ -77,6 +77,10 @@ def build_en(work, out):
             if re.fullmatch(r"[a-z][a-z'\-\.]*", w) and len(w) <= 30:
                 for e in vs:
                     t.write(f"{w}\t{e}\n")
+        # words CMUdict does not have (lexicon only: the letter-to-sound model's training list stays CMUdict)
+        for w in fix:
+            if w not in lex:
+                f.write(f"{w}\t{fix[w]}\n")
     build_lex(tsv, os.path.join(out, "en.lex"))
 
 

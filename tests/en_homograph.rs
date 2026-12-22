@@ -75,3 +75,22 @@ fn stress_pairs() {
     eprintln!("stress pairs: {right}/{n}");
     assert!(right * 100 >= n * 90, "{right}/{n}");
 }
+
+/// Readings the word before settles, with the heteronym model loaded.
+#[test]
+fn fixed_by_the_word_before() {
+    let Some(dir) = std::env::var_os("POLYG2P_DATA").map(std::path::PathBuf::from) else {
+        eprintln!("skipped: POLYG2P_DATA is not set");
+        return;
+    };
+    let g = G2p::new(Some(&dir));
+    for (s, want) in [
+        ("Long live the king and all his friends!", "lˈɪv"),
+        ("They went live in March with the new system.", "lˈaɪv"),
+        ("I did not mean to wound you with my words.", "wˈuːnd"),
+        ("You had better read it aloud to all of us.", "ɹˈiːd"),
+    ] {
+        let p = g.phonemize(s, Lang::En);
+        assert!(p.contains(want), "{s} -> {p}");
+    }
+}

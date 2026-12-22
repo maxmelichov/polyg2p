@@ -16,6 +16,8 @@ use crate::Out;
 
 const FUNC_TSV: &str = include_str!("../data/en_func.tsv");
 const MERGE_TSV: &str = include_str!("../data/en_merge.tsv");
+/// second element of a compound -> its reading there (tools/en_compound_tails.py, from CMUdict)
+const TAILS_TSV: &str = include_str!("../data/en_compound_tails.tsv");
 const HOMOGRAPH_TSV: &str = include_str!("../data/en_homograph.tsv");
 /// A sentence needs this many words before the heteronym model reads it; shorter inputs (word lists, `--words`) keep the dictionary reading.
 const HG_MIN_WORDS: usize = 3;
@@ -36,6 +38,7 @@ pub struct English {
     cache: std::sync::Mutex<HashMap<String, String>>,
     func: HashMap<&'static str, &'static str>,
     merge: HashMap<&'static str, &'static str>,
+    tails: HashMap<&'static str, &'static str>,
     /// optional sentence-level model for the words of data/en_homograph.tsv (`en_homograph.g2p`)
     hg: Option<homograph::Model>,
 }
@@ -137,6 +140,69 @@ fn s_ending(p: &str) -> &'static str {
     }
 }
 
+/// Stem + suffix, with the changes the lexicon's own derived words have at the boundary: t between a vowel (or r) and an
+/// unstressed vowel is flapped (quitted, waiter), a final r-coloured vowel links with ɹ (labouring, favourable), l + ly has
+/// one l (fearfully), consonant + le loses its ə (peddler, hurtling), -ical + ly is -ɪkli, and the final i of a -y stem is ɪ before -ly, -ful and -less (happily).
+fn join_suffix(stem: &str, p: &str, suf: &str, tail: &str) -> String {
+    let vowel = |c: char| VOWEL_START.contains(c) || c == 'ː';
+    if tail.starts_with(|c| VOWEL_START.contains(c)) {
+        if let Some(head) = p.strip_suffix("əl").filter(|h| stem.ends_with("le") && !h.ends_with(|c| vowel(c) || c == 'ɹ')) {
+            return match head.strip_suffix('ɾ') {
+                Some(h) => format!("{h}tl{tail}"),
+                None => format!("{head}l{tail}"),
+            };
+        }
+        if let Some(head) = p.strip_suffix('t').filter(|h| h.ends_with(|c| vowel(c) || c == 'ɹ')) {
+            return format!("{head}ɾ{tail}");
+        }
+        if p.ends_with('ɚ') || p.ends_with("ɜː") {
+            return format!("{p}ɹ{tail}");
+        }
+    }
+    if suf == "ly" {
+        if let Some(head) = p.strip_suffix("ɪkəl") {
+            return format!("{head}ɪkli");
+        }
+        if let Some(head) = p.strip_suffix('l') {
+            return format!("{head}{tail}");
+        }
+    }
+    if matches!(suf, "ly" | "ful" | "less") {
+        if let Some(head) = p.strip_suffix('i') {
+            return format!("{head}ɪ{tail}");
+        }
+    }
+    format!("{p}{tail}")
+}
+
+/// Prefix + word, with the lexicon's stress pattern: a one-syllable prefix right before the primary stress is unstressed
+/// (dispute, miscount, rejoice with ᵻ), before a later stress it takes a secondary one (unconvinced, reorganization). An
+/// initial ɐ is ə inside the word (unaffected), ɚ links with ɹ (superintend) and s + s is one s (dissent).
+fn join_prefix(pre: &str, ph: &str, p: &str) -> String {
+    let mut rest = p.strip_prefix('ɐ').map_or_else(|| p.to_string(), |r| format!("ə{r}"));
+    let vowels = |s: &str| s.chars().filter(|&c| VOWEL_START.contains(c)).count();
+    let next_primary = p.find('ˈ').is_some_and(|i| vowels(&p[..i]) == 0);
+    let mut head = ph.to_string();
+    if matches!(pre, "un" | "re" | "non" | "pre" | "mis" | "dis" | "sub") {
+        head = head.replace('ˌ', "");
+        if next_primary {
+            if pre == "re" {
+                head = "ɹᵻ".into();
+            }
+        } else {
+            let i = head.find(|c| VOWEL_START.contains(c)).unwrap_or(0);
+            head.insert(i, 'ˌ');
+        }
+    }
+    if head.ends_with('ɚ') && starts_with_vowel(p) {
+        head.push('ɹ');
+    }
+    if head.ends_with('s') && rest.starts_with('s') {
+        rest.remove(0);
+    }
+    head + &rest
+}
+
 /// Edit distance between two pronunciations, stress marks ignored.
 fn edit(a: &str, b: &str) -> usize {
     let a: Vec<char> = a.chars().filter(|c| !matches!(c, 'ˈ' | 'ˌ')).collect();
@@ -158,6 +224,22 @@ fn table(s: &'static str) -> HashMap<&'static str, &'static str> {
 
 const VOWEL_START: &str = "aeiouæɑɔəɛɜɪʊʌɚᵻɐ";
 
+/// A heteronym whose reading the word before it settles, whatever the heteronym model says: "long live the king",
+/// "they went live", "to wound" (the past of "wind" never follows "to" or a modal), "had better read".
+fn fixed_reading(prev: &str, w: &str) -> Option<&'static str> {
+    const BASE: &[&str] = &[
+        "to", "will", "would", "shall", "should", "can", "could", "may", "might", "must", "did", "do", "does", "not", "cannot", "can't", "won't", "wouldn't",
+        "couldn't", "didn't", "don't", "doesn't",
+    ];
+    match w {
+        "live" if prev == "long" => Some("lˈɪv"),
+        "live" if matches!(prev, "goes" | "went" | "going") => Some("lˈaɪv"),
+        "wound" if BASE.contains(&prev) => Some("wˈuːnd"),
+        "read" if prev == "better" => Some("ɹˈiːd"),
+        _ => None,
+    }
+}
+
 fn starts_with_vowel(ph: &str) -> bool {
     ph.chars().find(|&c| c != 'ˈ' && c != 'ˌ').map_or(false, |c| VOWEL_START.contains(c))
 }
@@ -170,6 +252,7 @@ impl English {
             cache: Default::default(),
             func: table(FUNC_TSV),
             merge: table(MERGE_TSV),
+            tails: table(TAILS_TSV),
             hg: None,
         }
     }
@@ -278,10 +361,45 @@ impl English {
         p
     }
 
-    /// Known word + productive suffix / prefix (cheap, and more reliable than the
-    /// model when it applies). There is no split into two known words: on words
-    /// held out of the lexicon it was right for under a third (hatred = hat+red,
-    /// theories = theo+ries), well below the model.
+    /// A compound read as its two words, first-stressed: a known word + a second element that compounds of the lexicon
+    /// have (`data/en_compound_tails.tsv`: wash-stand, touch-screen), else a 4+ letter word + a 6+ letter word
+    /// (country-women, church-warden). The longest second element wins. Any two known words would be wrong more often than
+    /// the model (hatred = hat+red, theories = theo+ries).
+    fn compound(&self, lw: &str) -> Option<String> {
+        let lex = self.lex.as_ref()?;
+        let n = lw.len();
+        if lw.ends_with("ness") || lw.ends_with("ability") {
+            return None;
+        }
+        let head = |a: &str| {
+            let p = match a {
+                "wind" => "wˈɪnd",
+                "bow" => "bˈoʊ",
+                "every" => "ˈɛvɹi",
+                "tele" => return None,
+                _ => lex.get(a).filter(|p| p.contains('ˈ'))?,
+            };
+            Some(p.strip_suffix('ʦ').map_or_else(|| p.to_string(), |h| format!("{h}ts")))
+        };
+        for i in 3..n.saturating_sub(2) {
+            if let (Some(t), Some(h)) = (self.tails.get(&lw[i..]), head(&lw[..i])) {
+                return Some(h + t);
+            }
+        }
+        for i in 4..n.saturating_sub(5) {
+            // ortho-, retro-, omni- are no words here, and maceration is not mace + ration
+            if lw[..i].ends_with(['a', 'i', 'o']) || lw.ends_with("ion") {
+                continue;
+            }
+            if let (Some(t), Some(h)) = (lex.get(&lw[i..]), head(&lw[..i])) {
+                return Some(h + &t.replace('ˌ', "").replace('ˈ', "ˌ"));
+            }
+        }
+        None
+    }
+
+    /// Known word + productive suffix / prefix, else a compound of two known words when the word is not a name (cheap,
+    /// and more reliable than the model when it applies).
     fn decompose(&self, lw: &str, name: bool) -> Option<String> {
         let lex = self.lex.as_ref()?;
         let n = lw.len();
@@ -295,6 +413,10 @@ impl English {
             ("ings", "ɪŋz"), ("ing", "ɪŋ"), ("ed", "d"), ("es", "z"), ("s", "z"),
         ];
         for (suf, sp) in SUF {
+            // a word in -ss is not a plural (cross, amiss), a name in -er not a verb + er (Bracher, Greiner)
+            if *suf == "s" && lw.ends_with("ss") || *suf == "er" && name {
+                continue;
+            }
             if let Some(stem) = lw.strip_suffix(suf) {
                 // a 3-letter stem is too often a different word (belly = bel+ly); -less, -ness and -ful
                 // take one that is a word of its own (carless, hatless, wetness, joyful), but not in a word
@@ -328,7 +450,7 @@ impl English {
                         _ => sp,
                     }
                 };
-                let found: Vec<String> = cands.iter().filter_map(|c| lex.get(c)).map(|p| format!("{p}{}", tail(p))).collect();
+                let found: Vec<String> = cands.iter().filter_map(|c| lex.get(c).map(|p| join_suffix(c, p, suf, tail(p)))).collect();
                 let Some(first) = found.first() else { continue };
                 // the silent-e stem is certain when the plain stem cannot end an English word the
                 // same way: breathed, bathed (th + e is ð), served, traced
@@ -357,12 +479,12 @@ impl English {
                 let rest = rest.trim_start_matches('-');
                 if rest.len() >= 4 {
                     if let Some(p) = lex.get(rest) {
-                        return Some(format!("{pp}{p}"));
+                        return Some(join_prefix(pre, pp, p));
                     }
                 }
             }
         }
-        None
+        if name { None } else { self.compound(lw) }
     }
 
     /// Context-free pronunciation of one word (a heteronym gets its dictionary default here;
@@ -533,6 +655,11 @@ impl English {
             let src = outs[k].src.clone();
             if let Some((m, u, at)) = &hg {
                 if m.covers(&src) {
+                    let prev = if k > 0 && !outs[k - 1].pause_after { outs[k - 1].src.as_str() } else { "" };
+                    if let Some(p) = fixed_reading(prev, &src) {
+                        outs[k].ph = p.to_string();
+                        continue;
+                    }
                     if let Some(p) = m.pick(u, at[k]) {
                         outs[k].ph = p.to_string();
                         continue;
@@ -602,7 +729,7 @@ mod tests {
     use super::*;
     #[test]
     fn spelling() {
-        let e = English { lex: None, model: None, cache: Default::default(), func: table(FUNC_TSV), merge: table(MERGE_TSV), hg: None };
+        let e = English { lex: None, model: None, cache: Default::default(), func: table(FUNC_TSV), merge: table(MERGE_TSV), tails: table(TAILS_TSV), hg: None };
         assert_eq!(e.spell("FBI"), "ˌɛfbˌiːˈaɪ");
         assert_eq!(e.spell("UK"), "jˌuːkˈeɪ");
     }
