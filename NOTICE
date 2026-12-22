@@ -251,3 +251,39 @@ sv-nst.lex - Swedish pronunciation lexicon, in the wheel: converted by tools/sv_
     licence "CC Zero (public domain)", https://creativecommons.org/publicdomain/zero/1.0/). Proper names,
     acronyms and abbreviations are left out, some source errors are repaired or left out, and the notation is
     changed to the one of src/sv.rs.
+
+data/ko_sino.txt (Korean: Sino-Korean syllable pairs whose second syllable is tensed after ㄹ), compiled in
+    Extracted by tools/build_ko_sino.py from hanja.txt of libhangul (https://github.com/libhangul/libhangul), which
+    is distributed under the following licence (reproduced as written in the file):
+
+    Copyright (c) 2005,2006 Choe Hwanjin
+    All rights reserved.
+
+    Redistribution and use in source and binary forms, with or without
+    modification, are permitted provided that the following conditions are met:
+
+    1. Redistributions of source code must retain the above copyright notice,
+       this list of conditions and the following disclaimer.
+    2. Redistributions in binary form must reproduce the above copyright notice,
+       this list of conditions and the following disclaimer in the documentation
+       and/or other materials provided with the distribution.
+    3. Neither the name of the author nor the names of its contributors
+       may be used to endorse or promote products derived from this software
+       without specific prior written permission.
+
+    THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+    AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+    IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+    ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE
+    LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+    CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+    SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+    INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+    CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+    ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+    POSSIBILITY OF SUCH DAMAGE.
+
+data/ko_compounds.txt (Korean compounds with a tensed onset or an inserted ㄴ), compiled in
+    A word list written by the polyg2p authors, checked and extended while reading the development errors of the
+    evaluation against the NIKL dictionaries (CC BY-SA 2.0 KR, evaluation only; no entry text or pronunciation field
+    is copied).

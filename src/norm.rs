@@ -2104,6 +2104,9 @@ fn bare_pass(text: &str, lang: Lang) -> Option<String> {
 
 /// The text pass: `None` when nothing changed.
 pub fn prenormalize(text: &str, lang: Lang) -> Option<String> {
+    if lang == Lang::Ko {
+        return Some(crate::ko::prenormalize(text));
+    }
     let mut cur: Option<String> = None;
     if abbrev_pass_lang(lang) {
         cur = expand_abbrevs(text, lang);
