@@ -36,6 +36,14 @@ const WEAK: &[&str] = &[
     "έχει", "έχουμε", "έχετε", "έχουν", "είχα", "είχες", "είχε", "είχαμε", "είχατε", "είχαν", "από", "αλλά", "μέσα", "μαζί", "επί", "παρά", "εάν", "διά",
 ];
 
+/// The endings (letters without accents) of the passive of the -ώ/-άω verbs after the ι (αγαπ-ιέμαι): the ι is always a
+/// glide there.
+const PASSIVE_IE: &[&str] = &[
+    "εμαι", "εσαι", "εται", "ομαστε", "εστε", "ουνται", "ομουν", "ομουνα", "οσουν", "οσουνα", "οταν", "ομασταν", "οσασταν",
+    "οντουσαν", "ουνταν", "ομενος", "ομενη", "ομενο", "ομενοι", "ομενες", "ομενα", "ομενου", "ομενων", "ομενης",
+];
+/// πιέζω and its compounds: the stem ends in the ι, which keeps its own syllable (πιέστε, συμπιέστε, καταπιέστε).
+const PIEZO: &[&str] = &["πι", "συμπι", "καταπι", "αποσυμπι"];
 /// Common words whose initial δια- keeps the glide (learned δια- words have a hiatus).
 const GLIDE_DIA: &[&str] = &["διαβα", "διαβο", "διαφορ", "διαμαντ", "διαλεγ", "διανομ"];
 
@@ -531,6 +539,10 @@ fn resolve(segs: &mut Vec<Seg>, ls: &[L]) {
         } else if next_ph == "i" {
             // -ιοι plural: όποιοι, ντόπιοι glide; αρμόδιοι, κύριοι hiatus
             last == 'p' && oi
+        } else if stressed_next && PASSIVE_IE.iter().any(|e| after_iota == *e) && !PIEZO.contains(&lw.chars().take(lw.chars().count() - after_iota.chars().count()).collect::<String>().as_str()) {
+            true // the passive of the -ώ/-άω verbs: αγαπιέμαι, απαντιέμαι, βοσκιέμαι, μετριέται, κρατιόμαστε
+        } else if stressed_next && ending_e && fin && !rcluster {
+            true // the plural -ιές of the nouns in stressed -ιά (φωλιές, ανεβασιές, μηλιές); not after a cluster + ρ (as μακριά)
         } else if stressed_next {
             if rcluster {
                 false // τριάντα, χρειάζομαι, μακριά
@@ -559,6 +571,7 @@ fn resolve(segs: &mut Vec<Seg>, ls: &[L]) {
         } else if !fin {
             match last {
                 'ç' | 'x' => k == 1,              // χιόνι, χιούμορ
+                'ɡ' => !ei && s.ltr == 'ι',       // γκι + vowel is a palatal stop: γκιουβέτσι, καραγκιοζιλίκι (not αγγειο-, εγγυο-)
                 'l' => k == 1,                    // λιοντάρι
                 'm' => s.ltr == 'υ' && next_ph == "a" && !cluster, // μυαλό (not μυωπία, βαθμιαία)
                 'ð' => (k > 1 && next_ph == "a" && !(k == 2 && segs[0].ph == "i")) || (k == 1 && GLIDE_DIA.iter().any(|p| lw.starts_with(p))), // ενδιαφέρον, διαβάζω; not διαθέτω, ιδιαίτερα
@@ -971,6 +984,15 @@ mod tests {
             ("καὶ", "ce"),
             ("δισεκατομμύρια", "ðˌisekˌatomˈiriˌa"),
             ("ψάρια", "psˈarja"),
+            ("απαντιέμαι", "ˌapandjˈeme"),
+            ("βοσκιέμαι", "voscˈeme"),
+            ("φωλιές", "foʎˈes"),
+            ("πιέστε", "piˈeste"),
+            ("τσιμπιέμαι", "tsimbjˈeme"),
+            ("συμπιέστε", "sˌimbiˈeste"),
+            ("καταπιέστε", "kˌatapiˈeste"),
+            ("αποσυμπιέστε", "ˌaposˌimbiˈeste"),
+            ("εγγυοδοσία", "ˌeŋɡiˌoðosˈia"),
         ] {
             assert_eq!(word(w), p, "{w}");
         }
