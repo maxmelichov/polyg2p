@@ -6,8 +6,8 @@ Notation (`tools/collapse_cic.py`): pitch accents of the gold that the headword 
 
 Numbers: Munro & Willmond (pokkó'li toklo awa chaffa).
 
-Sources: Wikipedia (Chickasaw language, vowels after Gordon, Munro & Ladefoged 2001), languagesandnumbers.com. Further reading (not
-consulted): Munro & Willmond, Chickasaw: An Analytical Dictionary (1994). The automatic half-long vowels (pisali) are not written out.
+Sources: Wikipedia (Chickasaw language, vowels after Gordon, Munro & Ladefoged 2001), languagesandnumbers.com.
+The automatic half-long vowels (pisali) are not written out.
 
 ## Scores
 

@@ -4,8 +4,7 @@ Status: indicative (25 words of gold). Rule file `data/rules/rm.rules`: Rumantsc
 *g* before e, i `dʑ`, *tsch* `ʧ`, *gl gn* `ʎ ɲ`, s before a consonant `ʃ ʒ`, final devoicing, weak a `ɐ`, weak e `ə`.
 
 Sources: Wikipedia "Romansh language" (it describes mainly Sursilvan); Omniglot (number words, the RG column). What is special to
-Rumantsch Grischun is from general knowledge. Further reading (not consulted): Liver, *Rätoromanisch* (1999); Haiman and Benincà, *The
-Rhaeto-Romance Languages* (1992). No word list is shipped.
+Rumantsch Grischun is from general knowledge.
 
 ## Score (Wiktionary `rm`, 25 words from five varieties; espeak-ng has no Romansh voice)
 

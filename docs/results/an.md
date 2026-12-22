@@ -4,7 +4,7 @@ Rule file `data/rules/an.rules`: general pronunciation; the spellings of 1987 (U
 `b d ɡ` also where they are spirants (espeak-ng writes `β ð ɣ`), `ix` after a vowel is `ʃ`, the final *r* of infinitives is kept, *-nt* is `n`.
 
 Sources: Wikipedia "Aragonese language" (orthography table), Omniglot (number words; forms vary by valley, quatre, dotze, ueitanta are
-used here). Further reading (not consulted): Nagore, *Gramática de la lengua aragonesa*. No word list is shipped.
+used here).
 
 ## Score (WikiPron `arg_latn_broad`)
 

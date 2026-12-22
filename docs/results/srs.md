@@ -6,7 +6,7 @@ Notation (`tools/collapse_srs.py`): the gold leaves aspiration of affricates out
 
 No numbers: no checked list.
 
-Sources: Wikipedia (Tsuutʼina language). Further reading (not consulted): Cook, A Sarcee Grammar (1984).
+Sources: Wikipedia (Tsuutʼina language).
 
 ## Scores
 

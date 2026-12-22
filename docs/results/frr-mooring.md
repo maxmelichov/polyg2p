@@ -2,8 +2,7 @@
 
 Rule file `data/rules/frr-mooring.rules`, on top of `frr.rules`: the dialect of the Bökingharde on the mainland. `å åå` ɔ ɔː, `ou` ɔʊ̯, `ai` aɪ̯, r before t k p [ɐ̯],
 s between vowels [z]. Letter values and number words written from general knowledge, no source opened; checked against the dev part of
-wikt_frr (rows of this dialect). Further reading (not consulted): Walker and Wilts, "Die nordfriesischen Mundarten" (in *Handbuch des
-Friesischen*).
+wikt_frr (rows of this dialect).
 
 ## Accuracy
 

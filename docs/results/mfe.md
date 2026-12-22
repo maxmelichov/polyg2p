@@ -4,8 +4,7 @@ Status: indicative. Rule file `data/rules/mfe.rules`: the *Lortograf Kreol Moris
 end, `ʁ` before a vowel (many speakers: ɰ), elsewhere r lengthens the vowel (*zordi* `zoːdˈi`), final stress.
 
 Letter values written from general knowledge, no description opened; checked against the dev part of mfe_latn_broad and
-mfe_latn_narrow. Number words: Omniglot "Mauritian Creole". Further reading (not consulted): Baker and Kriegel, "Mauritian Creole"
-(APiCS, 2013). No word list is shipped.
+mfe_latn_narrow. Number words: Omniglot "Mauritian Creole".
 
 ## Score (WikiPron `mfe_latn_broad` + `narrow`; espeak-ng has no voice for it)
 

@@ -4,7 +4,7 @@ Rule file `data/rules/oc.rules`: classical (Alibert) spelling read in the Lengad
 silent final *n* and infinitive *r*, `ct pt` as a long t, `x` and `cc` as ts. Phonemes: `b d ɡ` also where they are spirants.
 
 Letter values and number words written from general knowledge, no source opened; checked against the dev part of oci_latn_broad and
-oci_latn_narrow. Further reading (not consulted): Alibert, *Gramatica occitana* (1935). No word list is shipped.
+oci_latn_narrow.
 
 ## Score (WikiPron `oci_latn_broad` + `narrow`; espeak-ng has no Occitan voice)
 

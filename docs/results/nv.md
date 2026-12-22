@@ -6,8 +6,8 @@ Notation (`tools/collapse_nv.py`): the gold writes tones as accents on the vowel
 
 Numbers to 999,999,999 after languagesandnumbers.com. No word for the decimal mark or for % was found.
 
-Letter values written from general knowledge, no source opened; checked against the dev part of nav_latn_broad. Further reading (not
-consulted): McDonough, The Navajo Sound System (2003); Young & Morgan, The Navajo Language (1987). No espeak voice.
+Letter values written from general knowledge, no source opened; checked against the dev part of nav_latn_broad.
+No espeak voice.
 
 ## Scores
 

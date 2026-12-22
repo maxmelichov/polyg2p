@@ -4,7 +4,6 @@ Rule file `data/rules/ht.rules`: the official spelling, one letter or digraph fo
 or at the end, `r` is `ɣ`, `ui` is `ɥi`; stress is final.
 
 Letter values and number words written from general knowledge, no source opened; checked against the dev part of hat_latn_broad.
-Further reading (not consulted): Valdman, *Haitian Creole: Structure, Variation, Status, Origin* (2015). No word list is shipped.
 
 ## Score (WikiPron `hat_latn_broad`)
 

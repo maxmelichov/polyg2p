@@ -4,8 +4,7 @@ Rule file `data/rules/lad.rules`: Judaeo-Spanish in the Latin spelling of *Aki Y
 the penult after a vowel, n, s. The Hebrew alphabet is not read.
 
 Letter values written from general knowledge, no description opened; checked against the dev part of lad_latn_broad and wikt_lad.
-Number words: Omniglot "Ladino". Further reading (not consulted): Hualde and Saul, "Istanbul Judeo-Spanish" (JIPA 41, 2011); Harris,
-*Death of a Language* (1994). No word list is shipped.
+Number words: Omniglot "Ladino".
 
 ## Score (WikiPron `lad_latn_broad` + Wiktionary `lad`, words in Latin letters only; espeak-ng has no voice for it)
 

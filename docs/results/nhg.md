@@ -2,8 +2,7 @@
 
 SIL spelling: i̱ = ɪ, ie = je, ö = ɔa, b = β, f = ɸ, j = h; l is voiceless at the end of a syllable. Penultimate stress. No numbers (Spanish ones are used).
 
-Letter values written from general knowledge, no source opened; checked against the dev part of nhg_latn_narrow. Further reading (not
-consulted): Pittman, A Grammar of Tetelcingo (Morelos) Nahuatl (1954).
+Letter values written from general knowledge, no source opened; checked against the dev part of nhg_latn_narrow.
 
 ## Scores
 

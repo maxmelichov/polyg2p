@@ -4,8 +4,7 @@ Stuart Lake, in Déné syllabics and in the CLC Roman spelling (u = ə, oo = u, 
 
 Numbers to 999 (lanezyi ʼoʼun lhukʼi 11); from 1000 digit by digit. 200 to 900 are built from the multipliers of the tens (nat, tat, dit) and need a speaker's check.
 
-Sources: Wikipedia (Dakelh language, Carrier syllabics), languagesandnumbers.com. Further reading (not consulted): Antoine et al.,
-Central Carrier Bilingual Dictionary (1974).
+Sources: Wikipedia (Dakelh language, Carrier syllabics), languagesandnumbers.com.
 
 ## Scores
 

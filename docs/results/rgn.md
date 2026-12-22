@@ -3,8 +3,8 @@
 Status: indicative. Rule file `data/rules/rgn.rules`: the central type (Ravenna, Forlì), whose spelling writes the stressed vowel (*é* `eː`, *ê* `eə`,
 *ë* `ɛː`, *è* `ɛ`, *à* `aɐ`, *ân* `ɤɤ̃`), unstressed a `ɐ`, z `θ`, *ẓ* `ð`; n is lost after a stressed vowel before a consonant (*cuntént* `kuntˈeːt`).
 
-Letter values written from general knowledge, no source opened; checked against the dev part of wikt_rgn. Further reading (not
-consulted): Ercolani, *Vocabolario romagnolo-italiano*; Pelliciardi, *Grammatica del dialetto romagnolo*. No word list is shipped.
+Letter values written from general knowledge, no source opened; checked against the dev part of wikt_rgn.
+No word list is shipped.
 
 ## Score (Wiktionary `rgn`, rows tagged Central, Ravenna, Forlì or Faenza; espeak-ng has no Romagnol voice)
 

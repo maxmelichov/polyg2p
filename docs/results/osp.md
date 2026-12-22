@@ -4,8 +4,6 @@ Rule file `data/rules/osp.rules`: Castilian of the 13th to 15th centuries in the
 Six sibilants `t͡s d͡z s z ʃ ʒ`, v and consonant u `β`, `ʎ ɲ`, f- before a vowel `h` in popular words (*fijo* `hˈiʒo`), kept before *ue, r, l*.
 
 Letter values and number words written from general knowledge, no source opened; checked against the dev part of osp_latn_broad.
-Further reading (not consulted): Menéndez Pidal, *Manual de gramática histórica española*; Penny, *A History of the Spanish Language*
-(2002). No word list is shipped.
 
 ## Score (WikiPron `osp_latn_broad`; espeak-ng has no Old Spanish voice)
 

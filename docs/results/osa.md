@@ -8,8 +8,7 @@ Notation (`tools/collapse_osa.py`): pitch accents, ʉ/u, preaspirated or long st
 
 Numbers: 1 to 10, round tens, 100, 1,000 are attested; the others are read digit by digit, zero as ðĩke "there is none" (ours).
 
-Sources: Wikipedia (Osage language, Osage script), Omniglot number list. Further reading (not consulted): Quintero, Osage Grammar
-(2004) and Osage Dictionary (2009).
+Sources: Wikipedia (Osage language, Osage script), Omniglot number list.
 
 ## Scores
 

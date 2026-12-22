@@ -4,8 +4,7 @@ Status: indicative. Rule file `data/rules/lmo.rules`: Milanese in the classical 
 written final consonant, short before two, final devoicing (*noeuv* `nˈøːf`), nasal vowels for vowel + n in the coda (*pan* `pˈãː`).
 
 Letter values written from general knowledge, no description opened; checked against the dev part of wikt_lmo. Number words: Omniglot
-"Lombard", which lists another variety; the Milanese forms are from general knowledge. Further reading (not consulted): Nicoli,
-*Grammatica milanese* (1983). No word list is shipped.
+"Lombard", which lists another variety; the Milanese forms are from general knowledge.
 
 ## Score (Wiktionary `lmo`, rows tagged Milanese, Western or Ticinese only; espeak-ng has no Lombard voice)
 

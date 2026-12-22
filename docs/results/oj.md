@@ -6,8 +6,7 @@ Notation (`tools/collapse_oj.py`): fortis stops as aspirated or long, quality of
 
 Numbers: Southwestern forms (midaaswi ashi-bezhig, ningodwaak). Forms above 2,000 with "daching" should be checked by a speaker. Syllabics are not read: the letters do not separate the fortis and lenis rows.
 
-Sources: Wikipedia (Ojibwe phonology); number words from general knowledge. Further reading (not consulted): Nichols & Nyholm, A
-Concise Dictionary of Minnesota Ojibwe (1995); Valentine, Nishnaabemwin Reference Grammar (2001).
+Sources: Wikipedia (Ojibwe phonology); number words from general knowledge.
 
 ## Scores
 

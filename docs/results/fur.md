@@ -4,8 +4,7 @@ Rule file `data/rules/fur.rules`: the official spelling (*Grafie uficial*), cent
 start and `t͡s` elsewhere, long stressed vowels where the circumflex is written, final n `ŋ`.
 
 Letter values written from general knowledge, no description opened; checked against the dev part of wikt_fur. Number words: Omniglot
-"Friulian". Further reading (not consulted): Miotti, "Friulian" (JIPA 32, 2002); Vicario, *Lezioni di linguistica friulana*. No word
-list is shipped.
+"Friulian".
 
 ## Score (Wiktionary `fur`; espeak-ng has no Friulian voice)
 

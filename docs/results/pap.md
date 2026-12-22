@@ -4,8 +4,7 @@ Status: unmeasured. No public word list with pronunciations was found, so there 
 Curaçao and Bonaire; the Aruban letters *c, qu, -cion, -sion* are read too. `è ɛ`, `ò ɔ`, `ù ʏ`, `ü y`, `ei ɛj`, `ou ɔw`, g is `x` before e and i,
 final n is `ŋ`.
 
-Sources: Wikipedia "Papiamento orthography" and "Papiamento"; Omniglot (number words). Further reading (not consulted): Kouwenberg and
-Murray, *Papiamentu* (1994). No word list is shipped.
+Sources: Wikipedia "Papiamento orthography" and "Papiamento"; Omniglot (number words).
 
 ## Check against espeak-ng (agreement, not accuracy)
 

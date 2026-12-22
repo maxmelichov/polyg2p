@@ -1,7 +1,7 @@
 # Maltese (`mt`)
 
 Rule file `data/rules/mt.rules`, standard Maltese. Letter values written from general knowledge, no source opened; checked against the
-dev part of mlt_latn_broad. Further reading (not consulted): Borg and Azzopardi-Alexander, *Maltese* (1997). Number words from CLDR
+dev part of mlt_latn_broad. Number words from CLDR
 (Unicode licence), with the units
 of 21 to 99 in their independent form (`sitta u ħamsin`) and `u` only before the last part (`elf disa' mija u erbgħa u tmenin`).
 

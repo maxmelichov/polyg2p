@@ -4,8 +4,7 @@ Rule file `data/rules/gl.rules`: the standard of the Real Academia Galega (θ an
 Phonemes: `b d ɡ` also where they are spirants, final *e o a* as `e o a` (phonetically ɪ ʊ ɐ); `ŋ` at the end of a word and in *unha*.
 
 Letter values and number words written from general knowledge, no source opened; checked against the dev part of glg_latn_broad and
-glg_latn_narrow. Further reading (not consulted): RAG/ILG, *Normas ortográficas e morfolóxicas do idioma galego*; Regueira, "Galician"
-(JIPA 26, 1996); Freixeiro Mato, *Gramática da lingua galega*. No word list is shipped.
+glg_latn_narrow.
 
 **Open and closed e/o** are not written. The `[final]` section opens the stressed vowel by the ending (*-el -elo -erra -eca -ega
 -ol -ote -oca -orta -oria*, learned words stressed on the antepenult) and leaves the rest closed (*-eiro -ello -eza -edo -mento

@@ -11,9 +11,7 @@ Between *l n r* and *b f g m ch* the vowel is repeated (*dearg* `tʲɛɾɛk`). *
 consonants by their place. The stress is on the first syllable; in words with a hyphen on the part after it (*an-diugh*).
 Nasal vowels are not written.
 
-Sources: Wikipedia "Scottish Gaelic orthography"; for the numbers Omniglot and Wikipedia "Scottish Gaelic grammar". Further reading
-(not consulted): M. Bauer, *Blas na Gàidhlig* (2011); W. Lamb, *Scottish Gaelic* (2003). Numbers: the decimal system taught in schools
-(*trithead 's a h-aon*).
+Sources: Wikipedia "Scottish Gaelic orthography"; for the numbers Omniglot and Wikipedia "Scottish Gaelic grammar".
 
 ## Accuracy (2026-12-22), WikiPron `gla_latn_broad`
 

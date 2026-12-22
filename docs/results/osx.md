@@ -3,8 +3,7 @@
 Rule file `data/rules/osx.rules`. The language of the Heliand, in normalised spelling (â or ā, ƀ đ) or plain spelling. Marked length is read;
 without marks the long vowels come from a list of stems. `ƀ` between vowels [v], `g` [ɣ] ([ɡ] after n), `th` θ, `đ` ð,
 `h` before a consonant [x], `io` iɔ̯. Letter values and number words written from general knowledge, no source opened; checked against
-the dev part of osx_latn_broad and wikt_osx. Further reading (not consulted): Gallée, *Altsächsische Grammatik*; Holthausen,
-*Altsächsisches Elementarbuch*.
+the dev part of osx_latn_broad and wikt_osx.
 
 ## Accuracy
 

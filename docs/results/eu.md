@@ -5,8 +5,7 @@ contracted: *zahar* `s̻ar`; the h of *dihoa, zihoazen* is `x`). `s̺` apical (s
 (tt dd), `ɲ ʎ` also for in/il between vowels, trill `r` against tap `ɾ`.
 
 Letter values and number words written from general knowledge, no source opened; checked against the dev part of eus_latn_broad and
-eus_latn_narrow. Further reading (not consulted): Euskaltzaindia, Araua 87; Hualde and Ortiz de Urbina (eds.), *A Grammar of Basque*.
-No word list is shipped.
+eus_latn_narrow.
 
 ## Score (WikiPron `eus_latn_broad` + `narrow`, `tools/eval_rules.py`)
 

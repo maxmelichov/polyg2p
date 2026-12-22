@@ -8,8 +8,7 @@ Known gap: the traditional spelling leaves most long and nasal vowels out (ahli 
 
 Numbers: Choctaw Nation forms (pokoli tuklo akucha achʋffa).
 
-Sources: Wikipedia (Choctaw language); number words from general knowledge. Further reading (not consulted): Broadwell, A Choctaw
-Reference Grammar (2006).
+Sources: Wikipedia (Choctaw language); number words from general knowledge.
 
 ## Scores
 

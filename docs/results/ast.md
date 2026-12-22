@@ -4,8 +4,7 @@ Rule file `data/rules/ast.rules`: the central standard of the Academia de la Lli
 spirants, `ŋ` for n at the end of a word and before a velar, `ʝ` for y, `ʎ` for ll, `ʦ` for the western *ḷḷ*, `h` for the eastern *ḥ*.
 
 Letter values and number words written from general knowledge, no source opened; checked against the dev part of ast_latn_broad and
-ast_latn_narrow. Further reading (not consulted): ALLA, *Normes ortográfiques*; Muñiz-Cachón, "Asturian" (JIPA 48, 2018). No word list
-is shipped.
+ast_latn_narrow.
 
 ## Score (WikiPron `ast_latn_broad` + `narrow`; espeak-ng has no Asturian voice)
 

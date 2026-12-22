@@ -6,8 +6,7 @@ Notation (`tools/collapse_apw.py`): the gold mixes several narrow transcriptions
 
 Numbers: 0 to 10; larger ones digit by digit.
 
-Sources: Wikipedia (Western Apache language). Further reading (not consulted): Bray, Western Apache-English Dictionary (1998); de
-Reuse, A Practical Grammar of the San Carlos Apache Language (2006).
+Sources: Wikipedia (Western Apache language).
 
 ## Scores
 

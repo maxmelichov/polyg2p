@@ -6,8 +6,7 @@ Indicative only: 17 public words. Notation (`tools/collapse_arn.py`): exact vowe
 
 Numbers to 999,999,999 (decimal; mijon is a loan).
 
-Sources: Wikipedia (Mapudungun, vowels after Sadowsky et al. 2013), Omniglot number list. Further reading (not consulted): Zúñiga,
-Mapudungun: El habla mapuche (2006).
+Sources: Wikipedia (Mapudungun, vowels after Sadowsky et al. 2013), Omniglot number list.
 
 ## Scores
 

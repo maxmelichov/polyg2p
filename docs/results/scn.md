@@ -5,8 +5,7 @@ Vowels `a ɛ i ɔ u`, long consonants `Cː`, `ɖː` for ḍḍ/dd, `ʈɽ ʂɽ` f
 vowels, *g* `ɣ` between vowels.
 
 Letter values written from general knowledge, no description opened; checked against the dev part of scn_latn_broad and
-scn_latn_narrow. Number words: Omniglot "Sicilian". Further reading (not consulted): Cademia Siciliana, *Orthography proposal* (2017);
-*The Oxford Guide to the Romance Languages*. No word list is shipped.
+scn_latn_narrow. Number words: Omniglot "Sicilian".
 
 ## Score (WikiPron `scn_latn_broad` + `narrow`; espeak-ng has no Sicilian voice)
 

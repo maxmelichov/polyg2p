@@ -4,7 +4,7 @@ Rule file `data/rules/gmh.rules`. The poets' language of about 1200 in the norma
 plain spelling without marks also works, the long vowels then come from the known stems (`zit`, `wip`, `uf`, the verbs of the `rîten` and `gâben`
 types). `ie uo üe` are diphthongs, `z zz` [s] after a vowel and [t͡s] elsewhere, `ch` and `h` before t [x], `v` [f], unstressed e [ə].
 Letter values and number words written from general knowledge, no source opened; checked against the dev part of gmh_latn_broad and
-wikt_gmh. Further reading (not consulted): Paul, *Mittelhochdeutsche Grammatik*; Wright, *A Middle High German Primer*.
+wikt_gmh.
 
 ## Accuracy
 

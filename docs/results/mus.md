@@ -8,8 +8,7 @@ Notation (`tools/collapse_mus.py`): pitch accents are dropped; the gold writes l
 
 Numbers to 999,999 (Loughridge & Hodge); zero is sēko "there is none" and is ours.
 
-Sources: Wikipedia (Muscogee language), Omniglot number list. Further reading (not consulted): Martin, A Grammar of Creek (2011);
-Martin & Mauldin, A Dictionary of Creek / Muskogee (2000).
+Sources: Wikipedia (Muscogee language), Omniglot number list.
 
 ## Scores
 

@@ -6,8 +6,7 @@ The gold is letters and two or three words: the score checks the letter table on
 
 Numbers: published forms up to 900 and 1,000 to 4,000; 700 and 800 are corrected to the regular pattern (one source has a gap there), the rest follows the pattern. No word for zero.
 
-Sources: Wikipedia (Haida language), Omniglot and languagesandnumbers.com. Further reading (not consulted): Lachler, Dictionary of
-Alaskan Haida (2010); Enrico, Haida Syntax (2003).
+Sources: Wikipedia (Haida language), Omniglot and languagesandnumbers.com.
 
 ## Scores
 

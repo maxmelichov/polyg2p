@@ -4,7 +4,6 @@ Central Aymara (La Paz, Puno) in the unified alphabet: three stop series (p ph p
 
 Numbers: maya ... tunka, pataka, waranqa, compound units with -ni.
 
-Sources: Wikipedia (Aymara language), languagesandnumbers.com; number words in part from general knowledge. Further reading (not
-consulted): Coler, A Grammar of Muylaq' Aymara (2014).
+Sources: Wikipedia (Aymara language), languagesandnumbers.com; number words in part from general knowledge.
 
 Not measured: the public transcriptions are 27 words, most of them letter names. Read on Tatoeba (13 sentences) without unread letters.

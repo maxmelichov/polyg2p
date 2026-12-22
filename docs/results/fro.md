@@ -4,8 +4,6 @@ Status: indicative. Rule file `data/rules/fro.rules`: the literary language of t
 final consonants, diphthongs *oi* `oj`, *ei* `ej`, *ie* `jɛ`, *ue* `wɛ`, *au* `aw`, weak e `ə`, *en* as *an*, stress on the last full vowel.
 
 Letter values and number words written from general knowledge, no source opened; checked against the dev part of fro_latn_broad.
-Further reading (not consulted): Kibler, *An Introduction to Old French*; Einhorn, *Old French: A Concise Handbook*; Pope, *From Latin
-to Modern French*. No word list is shipped.
 
 ## Score (WikiPron `fro_latn_broad`; espeak-ng has no Old French voice)
 

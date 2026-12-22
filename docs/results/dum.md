@@ -3,8 +3,7 @@
 Rule file `data/rules/dum.rules`. Literary Middle Dutch of Flanders and Brabant, 13th to 15th century. Vowels in open syllables are long
 (`beter` bˈɛːtər, `maken` mˈaːkən), `ij` and `i` in open syllables [iː], `ae ee oo` aː eː oː, `oe` uə̯, `ie` iə̯, `uu ue u` yː, `sch` [sx], `g gh` [ɣ],
 final -ch -c [x k], unstressed e [ə]. Letter values and number words written from general knowledge, no source opened; checked against
-the dev part of dum_latn_broad and wikt_dum. Further reading (not consulted): van Loey, *Middelnederlandse Spraakkunst*; van
-Kerckvoorde, *An Introduction to Middle Dutch*.
+the dev part of dum_latn_broad and wikt_dum.
 
 ## Accuracy
 

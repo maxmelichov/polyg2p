@@ -6,8 +6,7 @@ Notation (`tools/collapse_lkt.py`): friction written ˣ, open e o, ə̃ for ã, 
 
 Numbers: languagesandnumbers.com (wikčémna núŋpa aké waŋží, opáwiŋǧe sáŋm ...).
 
-Sources: Wikipedia (Lakota language), languagesandnumbers.com. Further reading (not consulted): Ullrich, New Lakota Dictionary (2011);
-Rood & Taylor, Sketch of Lakhota (1996). The test set is small (17 words).
+Sources: Wikipedia (Lakota language), languagesandnumbers.com. The test set is small (17 words).
 
 ## Scores
 

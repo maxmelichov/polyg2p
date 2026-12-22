@@ -4,8 +4,7 @@ Rule file `data/rules/goh.rules`. Old High German of the 9th century, normalised
 Marked length is read; without marks the long vowels come from contexts and from a list of stems and endings that are always long
 (`min` mˈiːn, `zit` t͡sˈiːt, `hus` hˈuːs, verbs in -ōn). `z` is [t͡s] at the start and after a consonant and [s] after a vowel, `e` is [e]
 before i or j (umlaut), [ɛ] elsewhere, `uu` is w, `dh th` ð θ. Letter values and number words written from general knowledge, no source
-opened; checked against the dev part of goh_latn_broad and wikt_goh. Further reading (not consulted): Braune and Heidermanns,
-*Althochdeutsche Grammatik*; Wright, *An Old High German Primer*.
+opened; checked against the dev part of goh_latn_broad and wikt_goh.
 
 ## Accuracy
 

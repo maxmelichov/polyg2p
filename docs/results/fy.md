@@ -2,8 +2,7 @@
 
 Rule file `data/rules/fy.rules`. Variety: standard West Frisian on Clay Frisian basis, spelling of the Fryske Akademy.
 `hawwe` `hˈavə`, `moanne` `mwˈanə` (breaking), `bern` `bˈɛn` (silent r). Letter values and number words written from general knowledge,
-no source opened; checked against the dev part of fry_latn_broad. Further reading (not consulted): Tiersma, *Frisian Reference
-Grammar*.
+no source opened; checked against the dev part of fry_latn_broad.
 
 ## Accuracy
 

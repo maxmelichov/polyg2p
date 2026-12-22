@@ -4,8 +4,7 @@ Status: indicative (17 words of gold). Rule file `data/rules/kea.rules`: Santiag
 nasal vowels for vowel + n in the coda, *é ó* open, a without stress `ɐ`.
 
 Sources: Wikipedia "Cape Verdean Creole" (the passages on ALUPEC, stress and nasals). The rest and the number words are from general
-knowledge, checked against the dev part of wikt_kea. Further reading (not consulted): Quint, *Grammaire de la langue cap-verdienne*
-(2000); Baptista, *The Syntax of Cape Verdean Creole* (2002). No word list is shipped.
+knowledge, checked against the dev part of wikt_kea.
 
 ## Score (Wiktionary `kea`; espeak-ng has no voice for it)
 

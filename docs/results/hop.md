@@ -8,8 +8,7 @@ Notation (`tools/collapse_hop.py`): q/k̠, ø/œ, tone.
 
 Numbers: 1 to 100 are the published forms; larger ones digit by digit, zero as "qa hìita" (nothing).
 
-Sources: Wikipedia (Hopi language), Omniglot and languagesandnumbers.com. Further reading (not consulted): Hopi Dictionary (University
-of Arizona 1998); Jeanne, Aspects of Hopi Grammar (1978).
+Sources: Wikipedia (Hopi language), Omniglot and languagesandnumbers.com.
 
 ## Scores
 

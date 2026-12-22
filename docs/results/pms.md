@@ -4,8 +4,6 @@ Rule file `data/rules/pms.rules`: the Turin-based koine in the Pacòt-Viglongo s
 of a syllable and for *n-*, final v `w`.
 
 Sources: Wikipedia "Piedmontese language" (phonology, alphabet). Number words from general knowledge, compounds by regular formation.
-Further reading (not consulted): Brero and Bertodatti, *Grammatica della lingua piemontese*; Parry, "Piedmont" (*The Dialects of
-Italy*). No word list is shipped.
 
 ## Score (WikiPron `pms_latn_broad`; espeak-ng has no Piedmontese voice)
 

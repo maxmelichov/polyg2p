@@ -5,7 +5,7 @@ Santee-Sisseton and Yankton; built on `lkt.rules`, also reads Riggs' spelling (Ä
 Notation: as for Lakota. Numbers: Lakota pattern with the Dakota 8 and 9; the word for a million is doubtful.
 
 Letter values written from general knowledge on top of the Lakota file, no source on Dakota opened; checked against the dev part of
-dak_wikt. Further reading (not consulted): Riggs, Dakota Grammar. The test set is small (14 words).
+dak_wikt. The test set is small (14 words).
 
 ## Scores
 

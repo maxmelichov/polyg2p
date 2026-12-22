@@ -4,7 +4,7 @@ Rule file `data/rules/gez.rules`, generated letter table plus syllable rules; no
 consonants that the Tigrinya-speaking churches keep (`ħ ʕ x`), the merged sibilants of the church (`ሠ` s, `ፀ` sʼ), first order
 `ɐ`, fourth `a`. Whether a sixth-order letter has `ɨ` follows from the syllables. Ethiopic numerals (`፳፭`, `፲፱፻፹፬`) are read sign by sign,
 which is how they are said; other numbers go up to the myriads. Letter values and number words written from general knowledge, no
-source opened. Further reading (not consulted): Dillmann, *Ethiopic Grammar* (1907).
+source opened.
 
 Gold: the romanized headwords of the kaikki.org extract (504 words, scholars' transcription with `ə` written), turned into IPA letter by
 letter, so it measures the placement of `ɨ`, not the sound values.
