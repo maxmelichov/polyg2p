@@ -280,7 +280,7 @@ fn crate_output_is_covered() {
         // a rule-file language is tried on the spellings its own file maps
         let rules = l.rule_file().map(|_| spellings(l.code()));
         let text = match &rules {
-            Some(t) => t,
+            Some(t) => t.as_str(),
             None => SAMPLES.iter().find(|s| s.0 == code).unwrap_or_else(|| panic!("no sample for {code}")).1,
         };
         for text in [text, "3,5 kg + 27% = 1984!", "NATO www.example.com 12:30 \u{201C}ok\u{201D}"] {
