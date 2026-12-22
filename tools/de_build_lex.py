@@ -114,10 +114,29 @@ def plausible(w, p):
     v = p.replace("ɔø", "").replace("aʊ", "")
     if re.search("[oɔ]", v) and not re.search("o|au|a|å", w) or re.search("[uʊ]", v) and not re.search("u|o|w", w):
         return False
+    # ɔø is spelled with two vowel letters (trat `trɔø` is the row of treu)
+    if "ɔø" in p and not re.search("eu|äu|oi|oy|ui|uy|oe", w):
+        return False
     # the letters a o u have a vowel of their kind
     if any(x in w and not any(y in p for y in ys) for x, ys in (("a", "aɑæɛeɔoʌ"), ("o", "oɔøœuʊwaʌəɑ"), ("u", "uʊʏywvɔøœəaɪɡkʌɑ"))):
         return False
     return nuc < 3 and all(any(y in p for y in NEEDS[x]) for x in set(w) if x in NEEDS)
+
+
+def runs(w, p):
+    """Vowel groups in the spelling and in the transcription."""
+    return len(re.findall("[aeiouyäöüéèêàâ]+", re.sub("(?<=[aou])y(?=[aeiou])", "j", w.lower()))), len(re.findall("[" + V + "]+", re.sub("[ˈˌː\u0303]", "", p)))
+
+
+SOUNDS = {"r": "rɾɜɐ", "n": "nŋɲm\u0303", "t": "tsʃʧʦd", "s": "szʃʒʦʧʤ", "l": "lj", "m": "m\u0303", "k": "kɡ", "f": "fv", "b": "bp", "d": "dtʤʧ",
+          "g": "ɡkçxʒʤŋ", "p": "pbf", "h": "hçxʃʧftɡk", "w": "vwfuʊ", "z": "tszʦʧ", "o": "oɔøœuʊwə", "i": "iɪjaeɛ", "e": "eɛəɜøœɔaiɪ"}
+
+
+def misfit(w, p):
+    """How badly a transcription fits its headword: letters without any sound of theirs, vowel groups too many or too few."""
+    a, b = runs(w, p)
+    w = w.lower()
+    return sum(x in w and not any(y in p for y in ys) for x, ys in SOUNDS.items()) + 2 * max(b - a, 0) + max(a - b - 1, 0)
 
 
 def devoice(st, ph):
@@ -234,7 +253,7 @@ def main():
     ap.add_argument("--held", type=int, default=0)
     a = ap.parse_args()
     held = lambda w: a.held and int(hashlib.sha256(("de-held|" + w.lower()).encode()).hexdigest(), 16) % a.held == 0
-    head, drop = {}, 0
+    head, cand, drop = {}, {}, 0
     for l in open(a.src, encoding="utf8").read().splitlines()[1:]:
         f = l.split("\t")
         w, tr, reading, flags = f[0], f[1], f[9], f[10] if len(f) > 10 else ""
@@ -265,7 +284,14 @@ def main():
         if not plausible(w, p):
             drop += 1
             continue
-        head.setdefault(w, p)
+        cand.setdefault(w, []).append(p)
+    for w, ps in cand.items():
+        p = min(ps, key=lambda p: misfit(w, p))  # the first of the best: a headword can have a row that belongs to its neighbour
+        a1, b1 = runs(w, p)
+        if b1 > a1 or a1 - b1 > 1 and len(w) < 9 or misfit(w, p) > 2:
+            drop += 1
+            continue
+        head[w] = p
     for x in SEP:
         for w in (x, x.capitalize()):
             if w in head and x not in SEPP:
