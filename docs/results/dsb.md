@@ -16,3 +16,5 @@ writes. The gold lists `ɨ ɛ ʊ` as readings of ó. espeak-ng has no Sorbian vo
 
 Gaps: loans that keep a foreign stress (`internat`, `september`); `v` in loans (`absolwent`); the stress is not marked in
 the gold.
+
+Scored once at commit 4f8d30d. Changed since (dev 97.4% -> 97.4%): an unsourced word for `@` removed.

@@ -16,5 +16,5 @@ does not (`mjɛxki`, `nanja`). `tools/collapse_hsb.py` folds that difference, `h
 
 Gaps: loans that keep a foreign stress (`student`, `matematika`) get the initial one; the stress is not marked in the gold.
 
-Scored once at commit 4f8d30d. Changed since (dev 98.7% -> 98.7%): the abbreviation `wzgl.` removed (its expansion is not attested in the
-Upper Sorbian Wikipedia).
+Scored once at commit 4f8d30d. Changed since (dev 98.7% -> 98.7%): the abbreviation `wzgl.` (its expansion is not attested in the
+Upper Sorbian Wikipedia) and an unsourced word for `@` removed.
