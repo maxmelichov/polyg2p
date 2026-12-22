@@ -1,7 +1,7 @@
 # English heteronym model, round 4: noun / verb stress pairs
 
 Round 3 decides 162 words. Words such as survey, update, transfer or address were not among them and kept one dictionary stress in
-every sentence. Round 4 appends 120 words (240 readings) to `data/en_homograph.tsv`: ten base words the held-out check named, the -s forms
+every sentence. Round 4 appends 120 words (240 readings) to `data/en_homograph.tsv`: ten base words a check on 120 author-written sentences named, the -s forms
 of the pairs that were already there, and further pairs. A pair was taken when CMUdict lists more than one stress or Webster 1913 (public
 domain) gives the noun and the verb a different one, for the word or its base form, and both readings are in normal US use (proceeds,
 discourse, rebound and replay rest on usage alone); words where the choice is only a matter of accent
@@ -26,7 +26,7 @@ File: sha256 `f706435d777d41854630937346c237f0a09362a08fc5316bd812925066491664`,
 
 | | round 3 | round 4 |
 |---|---|---|
-| 120 author-written stress-pair sentences (held out) | 106 | 115 |
+| 120 author-written stress-pair sentences (dev: their misses named ten of the added words) | 106 | 115 |
 | `tests/en_homograph_dev3.tsv` (201, selection set, new words) | 48.5% | 95.5% |
 | UD English-EWT, new words (211, selection set) | 53.1% | 97.2% |
 | Wikipedia Homograph eval, micro / macro | 96.1 / 96.2 | 96.1 / 96.2 |

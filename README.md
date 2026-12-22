@@ -293,7 +293,7 @@ Raw text can go straight in:
 
 | File | Source | License | In the wheel | Without it |
 |---|---|---|---|---|
-| `en.lex` | CMUdict | BSD-style | yes | English needs it |
+| `en.lex` | CMUdict, plus 1,153 hand-written entries of our own (`tools/en_fix.tsv`) | BSD-style, Apache-2.0 | yes | English needs it |
 | `en.g2p` | trained on CMUdict | BSD-style | yes | unknown words are spelled out |
 | `en-large.g2p` | trained on CMUdict | BSD-style | no | `POLYG2P_EN_MODEL=large` uses it |
 | `ru_*.lex` | RUAccent dictionaries | Apache-2.0 | yes | stress falls back to suffix rules |

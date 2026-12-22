@@ -14,13 +14,19 @@ data/en_func.tsv, data/en_merge.tsv, data/de_func.tsv, data/hetero_<lang>.tsv
 data/de_stems.txt
     A list of common German word stems used to split compounds, written by the polyg2p authors.
 
+data/es_accents.txt, data/fr_words.tsv
+    Spanish words whose written accent is often left out, and readings of French names, loans and irregular words. Both
+    written by the polyg2p authors.
+
 da.lex (Danish lexicon)
     Converted from the NST Pronunciation Lexicon for Danish (dan030224NST.pron), published by Språkbanken at
     the National Library of Norway (https://www.nb.no/sprakbanken/en/resource-catalogue/oai-nb-no-sbr-26/),
     licence "CC Zero (public domain)". SAMPA converted to IPA by tools/da_build_lex.py.
 
-en.lex (English lexicon) and en.g2p (English out-of-vocabulary model)
-    Derived from the CMU Pronouncing Dictionary:
+en.lex (English lexicon), en.g2p (English out-of-vocabulary model) and data/en_compound_tails.tsv (second elements of
+English compounds, built by tools/en_compound_tails.py)
+    Derived from the CMU Pronouncing Dictionary. en.lex also holds the 1,153 entries of tools/en_fix.tsv (corrections and
+    words CMUdict lacks; 1,067 of them new in this version), written by hand by the polyg2p authors (Apache-2.0).
     Copyright (C) 1993-2015 Carnegie Mellon University. All rights reserved.
     Redistribution and use in source and binary forms, with or without
     modification, are permitted provided that the following conditions are met:
