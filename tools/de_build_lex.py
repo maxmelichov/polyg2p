@@ -24,6 +24,8 @@ SHORT = {"a": "a", "e": "ɛ", "ä": "ɛ", "i": "ɪ", "o": "ɔ", "u": "ʊ", "ö":
 VOICE = {"b": ("p", "b"), "d": ("t", "d"), "g": ("k", "ɡ"), "s": ("s", "z"), "v": ("f", "v")}
 # loan spellings of 1921 that are written otherwise now
 MODERN = [("telephon", "telefon"), ("photo", "foto"), ("graphik", "grafik"), ("delphin", "delfin"), ("bureau", "büro")]
+# rare nouns spelled like everyday inflected forms (kommende, chemischen), a row with letters missing, a noun form that hides the verb
+DROP = {"Kommende", "Chemischen", "dementsprechend", "übertragen"}
 SEP = ["zurück", "zusammen", "herunter", "hinunter", "heraus", "hinaus", "herein", "hinein", "herum", "vorbei", "weiter", "nieder", "wieder",
        "nach", "auf", "aus", "bei", "ein", "fest", "fort", "frei", "her", "hin", "los", "mit", "vor", "weg", "ab", "an", "um", "zu", "da"]
 
@@ -266,8 +268,8 @@ def main():
         if reading == "disputed" or "onset" in flags and not (w.lower().startswith("eu") and tr.replace("ˈ", "").startswith("ɔy")) or "without" in flags:
             drop += 1
             continue
-        if tr.startswith("-"):
-            drop += 1  # only the end of the word is transcribed
+        if tr.startswith("-") or tr.endswith("-") or w in DROP:
+            drop += 1  # only a part of the word is transcribed
             continue
         if tr.endswith("[ə]") and w.endswith("e"):
             tr = tr[:-3] + "ə"
@@ -301,9 +303,10 @@ def main():
     for w, p in head.items():
         (test if held(w) else words)[w] = p
     forms = {}
-    for w, p in list(words.items()):
+    # the longer headword first: Jacken is Jacke + n, not Jack + en
+    for w, p in sorted(words.items(), key=lambda x: -len(x[0])):
         for f, q in inflect(w, p):
-            if f not in head and f.lower() not in head and f.capitalize() not in head and not held(f):
+            if f.lower() not in DROP and f not in head and f.lower() not in head and f.capitalize() not in head and not held(f):
                 forms.setdefault(f, q)
     os.makedirs(a.out, exist_ok=True)
     f = lambda x: os.path.join(a.out, x)
