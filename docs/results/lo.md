@@ -18,7 +18,13 @@ WikiPron `lao_laoo_narrow` (`tools/eval_rules.py`, exact word with tones). The g
 by side; the closest one counts. Its readings are made by rule from the spelling, so the score says that the spelling is read
 the way Wiktionary reads it, not that a speaker was heard.
 
-@TABLE@
+| split | words | word acc | PER |
+|---|---|---|---|
+| dev | 1 858 | 99.1% | 0.2% |
+| **test** (one run, 2026-12-22, commit 2b8b006) | 430 | **98.1%** | 0.7% |
+
+`tools/collapse_lo.py` folds only `kʷʰ kʷ ʔʷ` to `kʰw kw ʔw`; without it 98.9% and 97.9%. The code that reads words has not changed
+since that commit; numbers, unit names and abbreviations have.
 
 espeak-ng has no Lao voice.
 

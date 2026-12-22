@@ -28,20 +28,31 @@ nothing is taken from it as data.
 WikiPron `tha_thai_broad`, exact word with tones, split by `sha256(word) % 5` (`tools/eval_rules.py`). Errors were read on
 dev only.
 
-@TABLE@
+| split | words | polyg2p word acc | PER | espeak-ng 1.52 `th` word acc | PER |
+|---|---|---|---|---|---|
+| dev | 13 821 | 88.3% | 3.2% | 0.0% | 99.9% |
+| **test** (one run, 2026-12-22, commit 2b8b006) | 3 400 | **88.5%** | 3.2% | 0.0% | 99.0% |
 
-Segmentation, dev part (sentences split by the same hash; the test part was not scored):
+The code that reads words has not changed since that commit; numbers and unit names have. espeak's `th` voice does not read the
+script (`คน` khˈa2n, `รัก` rmk): without tones, length, stress and glottal stops it has 0.8% of the dev words, polyg2p 94.2%.
 
-| set | boundary F1 | word F1 | our words that cross a gold word |
-|---|---|---|---|
-| Wisesight 1000 (CC0) | 92.4% | 84.7% | 0.24% |
-| UD Thai-PUD (CC BY-SA, evaluation only) | 90.4% | 77.6% | 0.30% |
+4.9% of the dev words and 4.2% of the test words are whole entries of the lexicon; dev words that are not score 88.3%, the
+same as all. The lexicon was written while reading the 22 000 most frequent words against Thai_W2P, without looking up whether a
+word is in the test split, so a few test words were seen there in another source's reading.
+
+Segmentation (sentences split by the same hash, test scored once):
+
+| set | split | gold words | boundary F1 | word F1 | our words that cross a gold word |
+|---|---|---|---|---|---|
+| Wisesight 1000 (CC0) | dev | 13 003 | 92.8% | 85.0% | 0.27% |
+| | test | 3 254 | 92.9% | 85.6% | 0.15% |
+| UD Thai-PUD (CC BY-SA, evaluation only) | dev | 17 211 | 90.4% | 77.7% | 0.30% |
+| | test | 4 307 | 90.4% | 77.6% | 0.25% |
 
 The references split compounds that the word list keeps whole, which does not change the reading; words that cross a gold word do.
 
 ## Known gaps
 
-* The dev number includes words the lexicon was written for. The test number is the one to quote.
 * English loans: the high tone in stopped syllables, short vowels and the falling last syllable are right only for listed words.
 * Words spelled alike with two readings (`เพลา`, `ตากลม`) get one reading.
 * The full forms of titles, ranks, laws and addresses in the abbreviation table were written by the authors. The
