@@ -7,7 +7,7 @@ fn foreign_letters_keep_their_base_letter() {
     let g = G2p::new(std::env::var_os("POLYG2P_DATA").as_deref().map(std::path::Path::new));
     let mut bad = Vec::new();
     for &l in Lang::ALL {
-        if !l.implemented() || l.is_non_latin() || matches!(l.base(), Lang::En | Lang::Ja | Lang::Ru | Lang::Uk | Lang::El) {
+        if !l.implemented() || l.is_non_latin() || matches!(l.base(), Lang::En | Lang::Ja | Lang::Zh | Lang::Yue | Lang::Ru | Lang::Uk | Lang::El) {
             continue;
         }
         // with the letter dropped the name would read like the shorter spelling

@@ -152,7 +152,8 @@ def main():
     for k, r in trie:
         if len(k) > 1:
             for n, x in enumerate(r):
-                words[simp(k)][tuple(x)] += 2.5 - 0.1 * n
+                # 會 "can" is wui5 in every other source
+                words[simp(k)][tuple("wui5" if (c, y) == ("會", "wui3") or (c, y) == ("会", "wui3") else y for c, y in zip(k, x))] += 2.5 - 0.1 * n
 
     files = sorted(glob.glob(f"{src}/hkcancor/*.cha"))
     dev = [f for f in files if bucket(os.path.basename(f)) != 0]
@@ -204,6 +205,10 @@ def main():
             j = c.most_common(1)[0][0][0]
             if j != default[w] and j in byform[w]:
                 single[w] = j
+
+    # written by hand: the plural suffix, the particle, and the localizers 上 下 (the verbs are in the word lists)
+    default["哋"], default["囖"] = "dei6", "lo1"
+    single.update({"哋": "dei6", "囖": "lo1", "上": "soeng6", "下": "haa6"})
 
     read = {w: c.most_common(1)[0][0] for w, c in words.items() if c and len(w) > 1}
 

@@ -32,6 +32,8 @@ ALLOW = {
     "ru_yo_homographs.lex": "RUAccent dictionaries (Apache-2.0)",
     "da.lex": "NST Danish pronunciation lexicon (CC0), tools/da_build_lex.py",
     "sv-nst.lex": "NST Swedish pronunciation lexicon, Språkbanken (CC0 1.0; tools/sv_nst_lex.py)",
+    "zh.lex": "Unihan, jieba, McBopomofo, AISHELL, THCHS-30, OpenCC (Unicode, MIT, Apache-2.0; tools/build_zh.py)",
+    "yue.lex": "rime-cantonese, HKCanCor (CC BY 4.0), ToJyutping (BSD-2), Unihan, OpenCC; tools/build_yue.py",
 }
 
 # hand-written tables kept in packs/ (no third-party data) -> licence

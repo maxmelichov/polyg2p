@@ -50,7 +50,8 @@ def collapse(s):
     for a, b in PAIRS:
         s = s.replace(a, b)
     # the gold writes the initial of a neutral syllable lenis (`d̥ə` for 的)
-    for a, b in [("dz", "ts"), ("ɖʐ", "ʈʂ"), ("ɖ", "ʈʂ"), ("dʑ", "tɕ"), ("b", "p"), ("d", "t"), ("ɡ", "k"), ("ə0", "ɤ0")]:
+    for a, b in [("dz", "ts"), ("ɖʐ", "ʈʂ"), ("ɖ", "ʈʂ"), ("dʑ", "tɕ"), ("b", "p"), ("d", "t"), ("ɡ", "k")]:
         s = s.replace(a, b)
+    s = re.sub("ə(?![nŋɻ])", "ɤ", s)
     s = re.sub(r"(?<=[pfm])uɔ|(?<=pH)uɔ", "ɔ", s).replace("uo", "uɔ")
     return re.sub(r"(?<![iuy])o(?!u)", "ɔ", s)

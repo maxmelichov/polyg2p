@@ -31,10 +31,10 @@ def syllable(j):
 
 
 def espeak(s):
-    s = re.sub(r"\([a-z-]+\)", "", s).replace("ɡ", "g").replace("ɜ", "3")
+    s = re.sub(r"\([a-z-]+\)", "", s).replace("ɡ", "g").replace("ɜ", "3").replace("ˈ", "").replace("ˌ", "")
     out = []
-    # a syllable starts at a stress mark, a space, or where a coda cannot take the next consonant
-    for w in re.split(r"[ ˈˌ]+", s):
+    # a consonant after the digit is a coda unless a vowel follows it
+    for w in s.split():
         for m in re.finditer(r"([^0-9]+)([1-6])((?:ng|[mnptkiu])?(?![aeiouy]))", w):
             out.append(syllable(m.group(1) + m.group(3)) + m.group(2))
     return "".join(out)

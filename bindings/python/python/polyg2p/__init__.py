@@ -43,6 +43,9 @@ _ALIASES = {
     "amh": "am", "am-et": "am",
     # Tigrinya: the codes Lang::parse accepts
     "tir": "ti", "ti-er": "ti", "ti-et": "ti",
+    # Mandarin and Cantonese: the codes Lang::parse accepts
+    "cmn": "zh", "zho": "zh", "chi": "zh", "zh-cn": "zh", "zh-hans": "zh", "zh-hant": "zh", "zh-sg": "zh", "cmn-tw": "zh-tw",
+    "zh-hk": "yue", "zh-mo": "yue", "zh-yue": "yue", "yue-hk": "yue", "yue-hant": "yue", "yue-hans": "yue",
 }
 # language codes may carry a region: <en-gb>…</en-gb>, <es-419>…</es-419>
 _INLINE = re.compile(r"<(\w+(?:[-_]\w+)*)>(.*?)</\1>", re.DOTALL)
