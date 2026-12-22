@@ -1,0 +1,172 @@
+// Chamorro (Fino' CHamoru), Guam and Northern Marianas spellings.
+// Sources: Wikipedia "Chamorro language" (phonology, orthography, numbers); omniglot.com, numbers in Chamorro.
+// a is æ, å is ɑ; ch is t͡s and y d͡z; gu, ku before a vowel are ɡʷ, kʷ; the apostrophe is ʔ. Stress on the penult unless an accent
+// is written. Many texts write a for å, and then the difference is lost. A last e, o without stress is i, u (Guam lalåhi,
+// che'lo and chélu are one word).
+name = Chamorro
+alias = cha chamoru ch-gu ch-mp
+script = Latn
+gold = wikt_ch
+status = indicative
+apostrophe = ʼ
+decimal = puntu
+thousands = ,
+minus = menus
+
+[classes]
+V = a e i o u ā ē ī ō ū á é í ó ú
+C = b c d f g h j k l m n ñ p q r s t v w x y z
+L = aː eː iː oː uː
+S = i̯ u̯ e̯ o̯
+N = a e i o u aː eː iː oː uː
+
+[map]
+a > æ
+e > e
+i > i
+o > o
+u > u
+å > ɑ
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+b > b
+bb > b b
+ch > t͡s
+c > k
+c > s / _[eiéí]
+d > d
+dd > d d
+f > f
+g > ɡ
+gg > ɡ ɡ
+gu > ɡʷ / _[aåeiáéíǻ]
+h > h
+j > h
+k > k
+kk > k k
+ku > kʷ / _[aåeiáéíǻ]
+l > l
+ll > l l
+m > m
+mm > m m
+n > n
+nn > n n
+ñ > ɲ
+ññ > ɲ
+ng > ŋ
+ngng > ŋ ŋ
+p > p
+pp > p p
+q > k
+qu > k
+r > ɾ
+rr > ɾ
+s > s
+ss > s s
+sh > ʃ
+t > t
+tt > t t
+v > b
+w > w
+x > k s
+y > d͡z
+z > s
+ʼ > ʔ
+- > 0
+i > j / {C}_[eoéó]
+ai > a j
+ao > a w
+åi > ɑ j
+åo > ɑ w
+au > a w
+oi > o j
+ui > u j
+sia > ʃ a
+tia > ʃ a / _#
+cio > ʃ o
+
+[stress]
+penult
+
+[clitics]
+i si gi na ha un hu ni yan as para
+
+[words]
+km kilˈometɾu
+kg kˈilu
+
+[num]
+0: tåyaʼ
+1: unu
+2: dos
+3: tres
+4: kuåttro
+5: singko
+6: sais
+7: siette
+8: ocho
+9: nuebe
+10: dies
+11: onse
+12: dosse
+13: tresse
+14: katotse
+15: kinse
+16: disisais
+17: disisiette
+18: disiocho
+19: disinuebe
+20: bente[ >>]
+30: trenta[ >>]
+40: kuårenta[ >>]
+50: sinkuenta[ >>]
+60: sisenta[ >>]
+70: sitenta[ >>]
+80: ochenta[ >>]
+90: nubenta[ >>]
+100: siento[ >>]
+200: << sientos[ >>]
+500: kinientos[ >>]
+600: << sientos[ >>]
+1000: mit[ >>]
+2000: << mit[ >>]
+1000000: un miyón[ >>]
+2000000: << miyones[ >>]
+
+[symbols]
+% = put siento
+& = yan
++ = mås
+€ = euro
+$ = pesos
+
+[letters]
+a = ej
+b = bi
+c = si
+d = di
+e = i
+f = ef
+g = d͡ʒi
+h = ejt͡ʃ
+i = aj
+j = d͡ʒej
+k = kej
+l = el
+m = em
+n = en
+o = ow
+p = pi
+q = kju
+r = ar
+s = es
+t = ti
+u = ju
+v = vi
+w = dabolju
+x = eks
+y = waj
+z = zi

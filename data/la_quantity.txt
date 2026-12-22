@@ -1,0 +1,139 @@
+# Latin: quantity of the vowel of an open penult, by the letters up to and including the consonants after it (amic|us).
+# "+" long, "-" short. The longest key that ends the word's cut wins, "^" anchors a key to the word start, "/us,a,um"
+# restricts it to those endings (and then beats the unrestricted entry of the same key). j is written i.
+# Own work, from the grammar: inflection, derivational suffixes, compounds of short-vowel verbs, loanword stems.
+
+# default per vowel and consonant
++ab +ac +ad +ag +al +am +an +ar +as +at +av
++eb +ec +ed +eg +el +em +en -er +es +et +ev
+-ib -ic -id -ig -il -im -in -ip +ir +is -it +iv
+-ob -oc -od -og -ol -om +on -op +or +os +ot -ov
++ub +uc +ud -ug -ul -um +un -up +ur +us +ut -uv
++aqu -equ +plerequ/e -iqu +oqu
+-abr -acr +atr -ebr -etr -ibr -itr -obr -otr -ubr -utr -agr -egr -igr -ogr -adr -edr -idr -udr -ocr -ucr -apr -opr -upr
+-abl -ebl -ibl -obl -ubl -acl -ecl -icl -ocl -ucl -agl -egl -igl -apl -epl -ipl -opl -upl -afr -efr -ifr -ofr -ufr
+-ach -ech -ich -och +uch -ath +eth -ith -oth +uth -aph -eph -iph -oph -uph
+-af -ef -if -of -uf
+-yb -yc -yd -yg -yl -ym -yn -yp -yr +ys -yt -yv -ych -yph -yth
+
+# b
+-syllab -^arab -trab -cannab -carab -cantab
+-^ereb -celeb
++ib/am,as,at,ant,amus,atis,ar,atur -hib/am,as,at,ant +^ib +exib +abib +adib +redib +transib +^perib +prodib +subib +^inib +scrib +audib +servib
++iacob +uob/us +lob
+-cub -rub +nub +uberub -dub -tub +pub -lub
++delabr +labr/um,a,i,o +candelabr +volutabr +ventilabr +dolabr +flabr +cinnabr -glabr
++salubr +lugubr +delubr -colubr +insubr
+
+# c, qu
+-fac/it,is,io,iunt,iam,iat,ere,e -iac/et,ent,eo,es -plac/et,ent,eo,es -tac/et,ent,eo,es,uit -mac +fornac -limac +tenac -vac/o,at -abac -tabac
+-pharmac -aphac -syriac -maniac
++lavacr +simulacr +ambulacr
+-sec/o,at,as,ant,et,ent,uit,us -nec/o,at,as,ant,et,ent -prec -decem -decim -dec/im,em -cec -senec -decen -dedec -pec -intrinsec -extrinsec
++amic +inimic +apric +pudic +mendic +umbilic +lumbric +formic +lectic +vesic +loric +urtic +postic +ludovic +henric +rubric +eric/a,ae,am +myric
++felic +radic +cervic +cornic +coturnic +tric/is,i,em,e,es,um +phoenic +nutric +pernic +cicatric -fabric
++dic/it,is,et,ent,am,ant,as,at,unt,o,or,itur,imus,ite,ens -iudic -indic -vindic +praedic/it,unt,et,is -praedic +indic/it,unt,et,ere -dedic -abdic -medic -syndic
++vic/i,it,erunt,erat,erim -vic/em,e,es
+-voc +voc/is,i,em,e,es,um -praecoc +feroc +veloc +atroc +ffoc -cappadoc +cloc
++duc -duc/em,is,es,um,e -educ/o,at,as,ant,are -cruc -truc +caduc -nuc -hordiuc +halluc
++antiqu +iniqu +obliqu +ubiqu +utiqu +iqu/i -aliqu -reliqu/us,a,um,ae,i,o,os,as,am +uqu -aequ
+
+# d
+-cad/o,it,is,unt,ere -vad/is,em,es,um,e -grad -monad -decad -lampad -hebdomad -naiad -triad -myriad -iliad -olympiad -pleiad -arcad -nomad
+-ped/is,em,es,um,e,i,a,ae,am,as,o,it,iunt,us -impuded -tened -ded/it,i -edit -hed -comed
++cupid/o +libid/o +formid/o +crepid/o +cid/o,it,is,unt,ere,a,ae,am,as,or,itur -accid -incid -decid -concid/o,it,is,unt,ere -excid -recid -placid -lucid -acid -occid -succid -flaccid -rancid -viscid -coccid
++fid -perfid +rid/et,ent,eo,es,i,ens +strid/et,ent -hybrid -vid/o,it,is,unt +tydid +atrid +aristid +sid/o,it,is,unt,ere -obsid -praesid -desid/es,em
++custod +herod +rod/o,it,unt,ere,i +plod/o,it,unt,ere,i
+-pud/et,ent,or -rud/is,em,es,i,e,us,um -pecud -trud/es +trud/o,it,is,unt,ere -stud/et,ent,eo -tutud
+
+# g
+-pelag -phag -sarcophag -asparag -areopag -frag -plag +plag/a,ae,am,as -pag/us,i,um,o -agag
+-greg -intelleg -sacrileg -integ -neglig -leg/o,is,it,unt,am,at,ant,as,or,e,itur,ere,ens +leg/i,erunt,erat,em,es +colleg/a,ae,am,as,i,arum +strateg -teg/o,it,is,unt,ere,e
++eg/it,i,erunt,erat -intelleg/it -egeg
++fatig +castig +vestig +instig +fig/o,it,is,unt,am,at,ant,as,ere -effig +aurig +quadrig +strig/a,ae,am
++orig/o +calig/o +vertig/o +rubig/o +robig/o +fulig/o +ulig/o +prurig/o +tilig/o +petig/o +turig/o +scaturrig/o +tentig/o +stribilig/o +lentig/o +vorig/o +melig/o +silig/o +claudig/o +porrig/o
++agog
++ug/o -fug -iug +exsug +sug/o,it,is,unt,ere +lug/et,ent,eo,es +corrug +sanguisug
+-frug
+
+# l
+-val/et,ent,eo,eat,eant,ens -cal/et,ent,eo -sal/it,io,iunt -mal/um,a,us,i,o,e -alal
+-^ital -thessal -petal -scandal -sandal -crotal -cephal -hannibal -hasdrubal -cymbal -buphal -bubal -maenal -attal -astragal -acal -tantal -thal -ptal +hal/o,at,ant,as -tubal
+-angel -archangel -gel/o,at,ant,u,us,um -gel -scel -aristotel -praxitel -empedocl -vel/im,is,it,int -pimel -cel/er +fidel
++civil +servil +viril +hostil +pueril +gentil +subtil +iuvenil +senil +april +quintil +sextil +heril +exil/is,e,em,es,i +sedil +cubil +monil +ovil +bovil +anil +muliebril +virginil +infantil +hastil +febril +equil +aedil +scurril +asil +pil/o,at,ant,as +pil/um,a,i +fil/um,a,i,o,is,us +crocodil +caecil +ancil/e +milvil +foenil +faenil +fenil -vigil +campanil +puellil
++consol +desol +solus +pactol +aetol +bibliopol +propol +mausol +mol/es,em,e +insol +pistol -diabol -epistol +praestol
++curul +edul/is,e,em,es,ia +tribul/is,em,es +adul +iul/us,um,i,o,e,a,ae +thul/e
++asyl +phyl/um,a,i,o,is -styl
+
+# m
+-adam/o,at,as,ant -redam -calam -thalam -balsam -priam -pergam -potam -cardam -cinnam -polygam -bigam -monogam -islam -dynam +am/en -attam/en -verumtam/en -tamet -amstelodam +abraham -bagam
+-trem/o,it,is,unt,ere,ens -gem/o,it,is,unt,ere,ens -hiem -prem -vehem -memor
++sublim +opim +matrim +patrim +tomim +^rim/a,ae,am +lim/a,ae,am,at +discrim +im/en -specim -regim -tegim -nim/en +crim
++nolim/us +malim/us +velim/us +possim/us +adsim/us +absim/us +prosim/us +^sim/us +^bim/us,a
++om/en,a,ate +prom/o,it,is,unt,ere -vom -dom/o,at,us,um,i,ui +glaucom +com/o,it,is,ere +idiom
++um/en,o,it,is,unt,ere,itur,am,at,ant,ite +sum/o,it,is,unt,am,at,ant,ere,itur -autum -aestum -existum -incolum -inhum +fum +volum/en -volum -hum +plum +brum/a,ae,am +spum -posthum -postum -cucum -numer +rum/en
+-colum/en
+
+
+# n
+-stephan -platan -galban -organ -tympan -balan -raphan -orphan -satan -uran -man/et,ent,eo,es,eat,ens +eman/o,at,ant -^can/it,is,unt,ere,o,ens,am,at -occan -sequan -dardan -ocean -epiphan -diaphan -botan -mechan -tetan -rhodan -eridan -lagan -cyan
+-iuven -gen +progen -helen -ten/us,ens,et -perben -phaenomen -prolegomen -epiphaenomen -hymen -porsen -philomen -ven/a,ae,am,as,arum +aven/a,ae,am +ven/i,it,is -eben/us
+-min -gin -din +in/us,a,um,ae,am,as,os,o,i,arum,orum -min/us,a,um,ae,am,as,os,o,i,arum,orum,ibus -din/us,a,um,i,o,ae,am,as,os,e -gin/us,a,um,i,o,ae,am,as,os,e
++regin +vagin +sagin +camin +gradin +divin +sardin +ruin +iasmin +salamin +bin -domin -femin
+-asin -cophin -fraxin -machin -patin -sarcin -buccin -bucin -trutin -acin -pristin -crastin -diutin -coccin -cedrin -sanguin -inguin -glutin -pectin -turbin -carpin -cardin -tin/et,ent,eo,es,ens,eat,uit -hyacinthin -crystallin -oleagin -succin -apollin -sin/it,is,unt,ere,e -lin/it,is,unt -tegmin -columin -proserpin -circin -amaranthin -adamantin -elephantin -chermin -gelasin -ricin -serotin -annotin -gossypin -smaragdin -cyparissin -nundin
++fin/is,em,e,es,ium +affin +confin +crin/is,em,e,es,ium +delphin +latin/e +festin/e +omnin -protin -actutin
+-macedon -canon -daemon -lacedaemon -son -mon/et,ent,eo,es,eat,ens,uit -antigon -gorgon -amazon -lingon -senon -sindon -oxyton -bon -ton/at,ant,uit -teuton -vascon -burgundion -alcyon +nason +iason +mason -axon -aquilon +person
++polygon +trigon +hexagon +pentagon
+
+# p
+-rap -cap/it,is,unt,e -satrap -lap/is -dap +cap/o,onis
++ep/i,it,erunt -crep -strep +nepot
++stip/o,at,ant,as +obstip +constip +olisip +eurip -sip/o
++europ +canop +aesop +cyclop +scop/a,ae,as +pyrop -episcop -metop -inop -aethiop -antilop
+-cup/it,io,iunt,is
+
+# r
+-par/o,at,as,ant,a,et,ent,es,em,ens,it,io,iunt,e -barbar -cantar -canthar -tartar -hilar -caesar -^icar -lazar -pindar -bulgar -cithar -camar -nectar -balthasar -megar -hamilcar -iubar -cinnabar -marmar -calcar -exar +ar/e,i,em,es,et,ent -circumdar -venumdar -pessumdar -ismar -cappar -imbar -nazar
++sever +auster +homer +procer/us,a,um,i,o,ae,is,os +sincer +crater +panther +stater +galer +desper +sper -vesper -prosper -asper
++dier/um +cier/um +ier/unt +er/unt -^er/unt -poter/unt -ader/unt -aber/unt -proder/unt -deer/unt -super/unt -superer/unt -iner/unt -ober/unt -praeer/unt -interer/unt -ger/unt +eger/unt +tiger/unt +piger/unt -fer/unt -deser/unt -inser/unt -disser/unt -asser/unt -conser/unt -^ier/unt -conter/unt -proter/unt
++ver/us,a,um,i,o,ae,is,os,as,e +fuer/unt +uer/unt -aver/am,as,at,ant,int,it,is,o,im -iver/am,as,at,ant,int,it,is,o,im,sus -cadaver -papaver -vulner -pulver -veter -vener/is,em,e,i +vener/unt
++perseuer +persever +assever -gener -acer/is,em,e,i,a,um -aether +chimer -iter -liber -tener +^cer/a,ae,am,as,arum
++cler/us,um,i,o,os -lucifer +xer/unt
+-corpor -tempor -pector -litor -littor -arbor -marmor -aequor -decor -frigor -nemor -pignor -stercor -facinor -pecor -robor -femor -phor -vor/o,at,as,ant,us,a,um,i,ae,os,is,ans -remor -for/o,at,ant,as,is,es,ibus -mandragor -anaxagor -pythagor -hector -castor -nestor -rhetor -bosphor -bospor -mor/or,atur,ari,itur,i,a,ae,am -ebor -iecinor -iocinor -ador/is -diaspor -spor/a,ae,am +odor -chor/us,um,i,o,os,ea -ephor +decor/us,a,um,i,o,ae,e,os -dedecor +mor/es,em,e,ibus,um
+
+-purpur -guttur -murmur -sulfur -sulphur -turtur -fulgur -augur -ligur -satur -fur/it,unt -furfur -vultur -cicur
+-satir -vir/i,um,o,os,is,a,ae,am -vir/ens,ent,et,eo -duumvir -triumvir -decemvir -levir -vladimir +vampir -zephir
++papyr +butyr +ancyr +nisyr -martyr -satyr -zephyr +collyr
+
+# s (an intervocalic s follows a long vowel; the Greek -esis -asis -osis nouns of verbs in short vowel do not)
+-genes -prothes -synthes -hypothes -thes -nemes -mimes -exeges -haeres -aeres -ges/is,im,in,i,es -bas/is,im,in,i,es,e,eos -phas/is,im,in,i,es,e -stas/is,im,in,i,es,e -dos/is,im,in,i,es,e -lys/is,im,in,i,es,e -chys/is,im,in,i,es,e -phys/is,im,in,i,es,e
+-posu -quas/i -nis/i
+
+# t
+-mat/a,um,is,i,e,ibus +amat +animat +clamat +format +firmat +fumat +consummat +primat +armat +nominat -automat +ultimat +aestimat +sublimat +legitimat +desquamat +infamat +inflammat +lacrimat +intimat +approximat +opimat
+-circumdat -venumdat -pessumdat -sarmat -dalmat -galat -socrat -isocrat -sabbat -pisistrat -philostrat -hecat -steat -hepat -quat/it,is,io,iunt,ere -sat/is -pat/et,ent,er,re,ris
+-pet/o,it,is,unt,am,at,ant,as,ere,ens,or,itur -impet -veget -societ -pariet -variet -ebriet -satiet -propriet -piet -iet/as,atis,atem,ate,atum,ati +quiet +inquiet -abiet -ariet -interpret -heber -hebet -seget -teget -indiget -praepet -perpet -met/uo,uit,us,um -cornupet -hexamet +met/a,ae,am -decet -vet/o,at,ant,us,er -ete
++audit +finit +vestit +erudit +marit +perit/us,a,um,i,o,ae,os,as,e,am +oblit +cupit/us,a,um,i,o,ae +petit/us,a,um,i,o,ae +quaesit +quisit +polit/us,a,um,i,o,ae +munit +avit/us,a,um,i,o,ae +crinit +aurit +pellit +mellit +patrit +invit +irrit/o,at,ant,as +dormit/o,at,ant +^vit/o,at,ant,as,a,ae,am,is +evit/o,at,ant,as +devit +eremit +israelit +levit/a,ae,am,arum +aphrodit +margarit +punit +nutrit +sopit +sortit +partit +mentit +largit +potit +molit/us,a,um +blandit +impedit +expedit +custodit +lenit/us,a,um +mollit/us,a,um +stabilit +insignit +cocyt +beryt +sepelit +^scit +nescit +turrit +trit +abderit +favorit +appetit +sitit +pituit -crepit -merit -inclit -praeterit
+-put/o,at,ant,as,are,a,et,ent,es,or -put -arbut -clut -cut/it,is,io,iunt,ere,e -frut -inclut -velut
+-denot -annot -adnot +ignot -herodot -antidot -pot/ens,ens,est,es,is,ent,ente,ens -rot/o,at,ant,a,ae,am -quot -aliquot -litot +denot/us -robot
++coryt
+-idolatr -cleopatr -antipatr -patr -alacr -volucr
+
+# v
+-grav -lav/o,at,ant,it -cav/o,at,ant,us,um,a,ae,i,os,et -fav/et,ent,eo,us -atav/us,um,i,o,os -proav/us,um,i,o,os -abav/us,um,i,o,os -tritav/us,um,i,o,os +conclav -pav/et,ent,or -genav +octav +gnav
+-lev/o,at,ant,as,et,is,ior -brev +ev/it,i,erunt
+-niv/is,em,e,es,um
++ov/i,it,erunt -nov/us,a,um,i,o +cognov -mov/et,ent,eo,es,eat +mov/i,it,erunt
++iuv/i,it,erunt -iuv
++opin
+# whole words and stems outside the groups above
+-^utin/am -itiner -petas/us,um,i,o +reliqu/it,erunt -beniam +aegrot +ioseph +octobr
++amor -hierusal -ierusal +viperin
++arer/is,e,ur +erer/is,e,ur +irer/is,e,ur
+-thin -ssin -ychin -ichin -gdalin -pampin -fascin -cofin -destin -desin/o,it,is,unt,e -inquin -oblin -concin -accin -incin -praecin -runcin -unguin -galbin -oscin
++arthrit +pleurit +nephrit +hepatit +bronchit +quirit +pyrit +sorit +stylit +haematit +plebiscit +heraclit +polyclit +paraclit +vagit +mugit +prurit
+-iac +cloac -loqu -aliqu/i -iman/us,a,um,i,o,ae,os,as,is +oid/es -vag/us,a,um,i,o,ae,os,as,is -ad/es -clibatan
++agen/a,ae,i,um,os,as,is +ingen/a,ae,i,um,os,as,is +ogen/a,ae,i,um,os,as,is +vigen -rogen
+-munit/as -stabilit/as -infinit/as -largit/as -brevit/as -levit/as -lenit/as -mollit/as -finit/as -impunit/as +petit/or +servit/or +cupit/or
+-amet/er,ri,rum,ro -met/ri -phan/es,em -sthen -cumen -men/es -crat/es,em,is,e -caucas -cerasus -pegas -thias -cinar -sepal -gabal -amygdal -vandal -opal +veronic +ambed
+-pyram -hyosciam -baryton -bariton -agor/a,ae,am

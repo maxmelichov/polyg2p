@@ -1,0 +1,81 @@
+// Klingon (Marc Okrand, 1984), in Okrand's Latin transcription, where capitals are letters of their own.
+// Sources: Wikipedia "Klingon language" (letters with their sounds, syllables, stress), "Klingon grammar" (suffixes, numbers).
+// p t q [pʰ tʰ qʰ], Q [q͡χ], tlh [t͡ɬ], D [ɖ], S [ʂ], H [x], gh [ɣ], I [ɪ], ' [ʔ].
+// Stress: a syllable that ends in ' ; otherwise the last syllable of the stem. The file finds the stem by taking off the common
+// suffixes; prefixes and suffixes that look like a part of the stem can mislead it.
+name = Klingon
+alias = klingon
+script = Latn
+thousands = ,
+status = unmeasured
+apostrophe = ʼ always
+
+[classes]
+VP = ɑ ɛ ɪ o u
+CP = b t͡ʃ ɖ ɣ x d͡ʒ l m n ŋ pʰ qʰ q͡χ r ʂ tʰ t͡ɬ v w j
+// noun and verb suffixes without a final glottal stop
+SX = mɛj xom wɪd͡ʒ lɪd͡ʒ mɑd͡ʒ rɑd͡ʒ t͡ʃɑd͡ʒ ɖɑd͡ʒ vɑm vɛt͡ɬ ɖɑqʰ vɑɖ tʰɑx t͡ʃuɣ mɛx lɑx mox qʰɑŋ nɪʂ vɪʂ boɣ ɣɑt͡ʃ t͡ʃuqʰ ɛɣ
+
+[text]
+Q > ƣ
+q > q
+H > ħ
+D > d
+S > s
+I > i
+
+[map]
+a > ɑ
+b > b
+ch > t͡ʃ
+d > ɖ
+e > ɛ
+gh > ɣ
+ħ > x
+i > ɪ
+j > d͡ʒ
+l > l
+m > m
+n > n
+ng > ŋ
+ngh > nɣ
+o > o
+p > pʰ
+q > qʰ
+ƣ > q͡χ
+r > r
+s > ʂ
+t > tʰ
+tlh > t͡ɬ
+u > u
+v > v
+w > w
+y > j
+ʼ > ʔ
+
+[stress]
+last / _ʔ# | _ʔ{CP} | _[wj]ʔ# | _[wj]ʔ{CP}
+last / _{CP}*{SX}{SX}{SX}#
+last / _{CP}*{SX}{SX}#
+last / _{CP}*{SX}#
+final
+
+[num]
+// in the letters that [text] writes: ħ for H, s for S, d for D, i for I
+%main
+0: pagh
+1: waʼ
+2: chaʼ
+3: wej
+4: los
+5: vagh
+6: jav
+7: soch
+8: chorgh
+9: ħut
+10: <<maħ[ >>]
+100: <<vatlh[ >>]
+1000: <<sad[ >>]
+10000: <<netlh[ >>]
+100000: <<bip[ >>]
+1000000: <<ʼuyʼ[ >>]

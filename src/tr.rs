@@ -11,17 +11,22 @@
 //!   `g` is palatal `ɟ` next to front vowels (espeak writes `k` plain).
 //! * `ğ` lengthens a preceding back vowel (`dağ` → `dˈaː`, `ağa` → `aː`),
 //!   is `j` after `e`/`i`, and `ɯɯ` after `ı` (espeak prints a long `ɯ` that way).
-//! * Stress is final by default, marked right before the vowel
-//!   (`kitˈap`). Pre-stressing suffixes (`-(i)yor`, negative `-me/-ma`, `-ken`,
-//!   `-(y)le`, copular `-dir`, `-ce`), unstressed clitics (`de`, `mi`, `ve`, …)
-//!   and a short list of non-finally stressed words (place names, adverbs,
-//!   loans) are handled.
+//! * Stress is marked right before the vowel (`kitˈap`). Every candidate is collected and the leftmost wins (the
+//!   method of the MIT package turkce-vurgu, whose README credits it to Oflazer & Inkelas); without one the last syllable is stressed:
+//!   a root with a stress of its own (`tr_roots.rs`: `loˈkanta`, `ˈankaɾa`), which it keeps before every suffix;
+//!   the syllable before an unstressable suffix (negative `-ma`, copular `-dır -(y)dı -(y)sa -(y)mış`, person
+//!   endings, `-ken`, `-(y)la`, `-ca`); the first syllable of `-ıyor -arak -ınca`. The aorist negative keeps the
+//!   stress on `-maz`. Clitics (`de`, `mi`, `ve`, …) carry no mark.
+//! * Long vowels of Arabic and Persian loans (`tr_roots.rs`) and circumflex vowels are long in an open syllable
+//!   only: zaman `zamˈan`, zamanı `zamaːnˈɯ`. A circumflex after k or g marks the palatal consonant: kâr `cˈar`.
 //!
 //! Limitation: the token arrives lower-cased by Rust's `to_lowercase`, which
 //! maps `I` → `i` instead of Turkish `ı`. All-caps input (`ISPARTA`) is therefore
 //! read with dotted `i`; mixed-case text is unaffected.
 
 use crate::Out;
+use std::collections::HashMap;
+use std::sync::OnceLock;
 
 pub const IMPLEMENTED: bool = true;
 pub const DECIMAL: &str = "virgül";
@@ -36,48 +41,94 @@ const UNSTRESSED: &[&str] = &["ve", "ki", "mı", "mi", "mu", "mü", "da", "de", 
 /// Words with a secondary stress only (espeak: `ˌilɛ`).
 const SECONDARY: &[&str] = &["ile", "veya", "yoksa"];
 
-/// Words stressed on a non-final syllable: (word, 0-based index of the stressed vowel).
-/// Place names (Sezer stress), adverbs, question words, kinship terms, loans.
-const STRESS: &[(&str, u8)] = &[
-    ("değil", 0), ("ama", 0), ("fakat", 0), ("ancak", 0), ("yalnız", 0), ("evet", 0), ("hayır", 0), ("şimdi", 0), ("sonra", 0),
-    ("belki", 0), ("yani", 0), ("hani", 0), ("sanki", 0), ("keşke", 0), ("acaba", 0), ("asla", 0), ("böyle", 0),
-    ("şöyle", 0), ("öyle", 0), ("nerede", 0), ("nereye", 0), ("nereden", 0), ("nasıl", 0), ("niçin", 0),
-    ("neden", 0), ("nerde", 0), ("burada", 0), ("burda", 0), ("orada", 0), ("orda", 0), ("şurada", 0),
-    ("buraya", 0), ("oraya", 0), ("buradan", 0), ("oradan", 0), ("hemen", 0), ("henüz", 0), ("zaten", 0),
-    ("hatta", 0), ("çünkü", 0), ("yine", 0), ("gene", 0), ("daha", 0), ("artık", 0), ("ayrıca", 1), ("ise", 0), ("bile", 0), ("önce", 0), ("erken", 0), ("yoksa", 0),
-    ("firma", 1), ("hurma", 1), ("forma", 1), ("lokma", 1), ("dolma", 1), ("sarma", 1), ("karma", 1), ("damla", 1),
-    ("tabii", 0), ("bazen", 0), ("bazı", 0), ("hiç", 0), ("hangi", 0), ("kimi", 0), ("işte", 0), ("belli", 0),
-    ("anne", 0), ("abla", 0), ("abi", 0), ("ağabey", 0), ("teyze", 0), ("amca", 0), ("dayı", 0), ("hala", 0),
-    ("ankara", 0), ("izmir", 0), ("bursa", 0), ("konya", 0), ("samsun", 0), ("adana", 0), ("mersin", 0),
-    ("antalya", 1), ("istanbul", 1), ("türkiye", 0), ("avrupa", 1), ("amerika", 1), ("almanya", 1),
-    ("fransa", 0), ("italya", 1), ("ingiltere", 2), ("rusya", 0), ("suriye", 1), ("irak", 1), ("iran", 1),
-    ("londra", 0), ("paris", 0), ("berlin", 0), ("moskova", 0), ("afrika", 1), ("asya", 0), ("kıbrıs", 0),
-    ("trabzon", 0), ("erzurum", 0), ("diyarbakır", 2), ("eskişehir", 2), ("kayseri", 0), ("gaziantep", 2),
-    ("sivas", 0), ("edirne", 0), ("van", 0), ("bodrum", 0), ("alanya", 1), ("marmara", 0), ("anadolu", 1),
-    ("masa", 0), ("radyo", 0), ("banka", 0), ("posta", 0), ("gazete", 1), ("sinema", 1), ("fabrika", 1),
-    ("lokanta", 1), ("tiyatro", 1), ("politika", 2), ("kamera", 0), ("opera", 0), ("limon", 0),
-    ("portakal", 1), ("domates", 1), ("salata", 1), ("makarna", 1), ("pasta", 0), ("otobüs", 1),
-    ("taksi", 0), ("metro", 0), ("bira", 0), ("kahve", 0), ("çay", 0), ("televizyon", 2), ("telefon", 1),
-    ("program", 0), ("problem", 0), ("sistem", 0), ("müzik", 0), ("doktor", 0), ("profesör", 1),
-    ("kilo", 0), ("litre", 0), ("saniye", 0), ("dakika", 1), ("hafta", 0), ("cumartesi", 2), ("pazartesi", 2),
-    ("fasulye", 1), ("tarihçe", 1), ("tabanca", 1), ("sadece", 0), ("hep", 0), ("hepsi", 0), ("yahu", 0),
-    ("hadi", 0), ("haydi", 0), ("lütfen", 0), ("peki", 0), ("tamam", 0), ("merhaba", 1), ("hoşça", 0),
-    ("birlikte", 1), ("beraber", 1), ("mutlaka", 1), ("galiba", 1), ("herhalde", 1), ("maalesef", 2),
-    ("nihayet", 1), ("elbette", 1), ("mesela", 1), ("örneğin", 0), ("aslında", 0), ("özellikle", 1),
-    ("üstelik", 0), ("birden", 0), ("yeniden", 0), ("ayrı", 0), ("tekrar", 0), ("hâlâ", 0), ("hala", 0),
-    ("dün", 0), ("bugün", 0), ("yarın", 0), ("demin", 0), ("şöyle", 0), ("nasılsın", 0), ("bence", 0),
-    ("sence", 0), ("türkçe", 0), ("ingilizce", 2), ("almanca", 1), ("fransızca", 1), ("arapça", 0),
-    ("rusça", 0), ("açıkça", 1), ("iyice", 1), ("gerçekten", 1), ("kesinlikle", 1), ("tamamen", 1),
+#[path = "tr_roots.rs"]
+mod tr_roots;
+
+/// A root of `tr_roots.rs`: the stressed vowel (0-based), if it has one of its own, and which vowels are long.
+struct Root {
+    stress: Option<usize>,
+    long: Vec<bool>,
+}
+
+fn roots() -> &'static HashMap<String, Root> {
+    static R: OnceLock<HashMap<String, Root>> = OnceLock::new();
+    R.get_or_init(|| {
+        tr_roots::ROOTS
+            .iter()
+            .map(|e| {
+                let (mut key, mut stress, mut long) = (String::new(), None, vec![]);
+                for c in e.chars() {
+                    match c {
+                        '\'' => stress = Some(long.len()),
+                        ':' => {
+                            if let Some(l) = long.last_mut() {
+                                *l = true;
+                            }
+                        }
+                        // `=` and `^` stay in the key
+                        c => {
+                            key.push(c);
+                            if is_vowel(c) {
+                                long.push(false);
+                            }
+                        }
+                    }
+                }
+                (key, Root { stress, long })
+            })
+            .collect()
+    })
+}
+
+/// Suffixes a root may carry; a rest is accepted when it splits into these.
+#[rustfmt::skip]
+const SUFFIXES: &[&str] = &[
+    "lar", "ler", "ı", "i", "u", "ü", "yı", "yi", "yu", "yü", "sı", "si", "su", "sü", "nı", "ni", "nu", "nü", "ın", "in", "un", "ün", "nın", "nin", "nun", "nün", "a", "e", "ya", "ye", "na", "ne", "da", "de", "ta", "te", "nda", "nde",
+    "dan", "den", "tan", "ten", "ndan", "nden", "ım", "im", "um", "üm", "m", "n", "mız", "miz", "muz", "müz", "ımız", "imiz", "umuz", "ümüz", "nız", "niz", "nuz", "nüz", "ınız", "iniz", "unuz", "ünüz", "lı", "li", "lu", "lü", "sız", "siz", "suz", "süz",
+    "lık", "lik", "luk", "lük", "lığ", "liğ", "luğ", "lüğ", "cı", "ci", "cu", "cü", "çı", "çi", "çu", "çü", "ca", "ce", "ça", "çe", "ki", "la", "le", "yla", "yle", "dır", "dir", "dur", "dür", "tır", "tir", "tur", "tür", "dı", "di", "du", "dü", "tı", "ti", "tu", "tü",
+    "ydı", "ydi", "ydu", "ydü", "k", "mış", "miş", "muş", "müş", "ymış", "ymiş", "ymuş", "ymüş", "sa", "se", "ysa", "yse", "yken", "ken", "yım", "yim", "yum", "yüm", "sın", "sin", "sun", "sün", "yız", "yiz", "yuz", "yüz", "lan", "len", "laş", "leş", "laştır", "leştir",
+    "landır", "lendir", "sal", "sel", "cık", "cik", "cuk", "cük", "cığ", "ciğ", "mak", "mek", "ma", "me", "yan", "yen", "an", "en", "r", "ır", "ir", "ar", "er", "ıyor", "iyor", "uyor", "üyor", "acak", "ecek", "yacak", "yecek", "malı", "meli", "arak", "erek", "yarak", "yerek", "ınca", "ince",
+    "ıp", "ip", "yıp", "yip", "vari", "daş", "dığ", "diğ", "tığ", "tiğ",
 ];
 
-/// Suffixes a lexicon stem may carry without losing its own stress (`ˈankaɾada`).
-const CASE_SUFFIXES: &[&str] = &[
-    "da", "de", "ta", "te", "dan", "den", "tan", "ten", "ya", "ye", "yı", "yi", "yu", "yü", "nın", "nin", "nun", "nün",
-    "ın", "in", "un", "ün", "nda", "nde", "ndan", "nden", "na", "ne", "nı", "ni", "nu", "nü", "lar", "ler", "ları",
-    "leri", "larda", "lerde", "lardan", "lerden", "lara", "lere", "ların", "lerin", "lı", "li", "lu", "lü", "lılar",
-    "liler", "m", "n", "sı", "si", "su", "sü", "ım", "im", "um", "üm", "mız", "miz", "muz", "müz", "yla", "yle",
-    "dır", "dir", "dur", "dür", "tır", "tir", "tur", "tür", "ca", "ce", "ki", "daki", "deki", "mı", "mi",
-];
+fn suffix_chain(rest: &str) -> bool {
+    rest.is_empty() || SUFFIXES.iter().any(|s| rest.strip_prefix(s).is_some_and(suffix_chain))
+}
+
+/// The root a word is made of, longest first, with its length in bytes. Roots of three letters or less take only the
+/// place endings (orada, burası); a final p ç t k may stand voiced before a vowel (kitabı).
+fn find_root(w: &str, capital: bool) -> Option<(&'static Root, usize)> {
+    let map = roots();
+    if let Some(r) = map.get(&format!("{w}=")) {
+        return Some((r, w.len()));
+    }
+    let cuts: Vec<usize> = w.char_indices().map(|(i, _)| i).skip(1).chain([w.len()]).collect();
+    for &cut in cuts.iter().rev() {
+        let (head, rest) = w.split_at(cut);
+        // ora, bura, şura: the place endings only (orada, orası), not the words oran, buram
+        let place = matches!(head, "ora" | "bura" | "şura");
+        let ok = |r: &str| {
+            r.is_empty()
+                || if place { ["da", "dan", "ya", "yı", "sı", "nın", "lar", "lı"].iter().any(|s| r.starts_with(s)) } else { head.chars().count() >= 4 && suffix_chain(r) }
+        };
+        let named = if capital { map.get(&format!("^{head}")) } else { None };
+        if let Some(r) = named.or_else(|| map.get(head)) {
+            if ok(rest) {
+                return Some((r, cut));
+            }
+        }
+        let voiced = [('b', 'p'), ('c', 'ç'), ('d', 't'), ('ğ', 'k')].iter().find(|(v, _)| head.ends_with(*v));
+        if let (Some((v, u)), true) = (voiced, rest.starts_with(is_vowel)) {
+            let base = format!("{}{u}", &head[..head.len() - v.len_utf8()]);
+            if let Some(r) = map.get(base.as_str()) {
+                if ok(rest) {
+                    return Some((r, cut));
+                }
+            }
+        }
+    }
+    None
+}
 
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Kind {
@@ -101,6 +152,9 @@ struct Ph {
 const fn v(s: &'static str, back: bool) -> Ph {
     Ph { s, kind: Kind::Vowel, back, merged: false, tense: false }
 }
+/// The length mark of a long vowel.
+const LONG: Ph = Ph { s: "ː", kind: Kind::Length, back: true, merged: false, tense: false };
+
 const fn c(s: &'static str) -> Ph {
     Ph { s, kind: Kind::Cons, back: false, merged: false, tense: false }
 }
@@ -117,9 +171,14 @@ fn is_front(ch: char) -> bool {
 
 /// Phonemize one lower-case word (no context).
 pub fn word(w: &str) -> String {
+    word_cased(w, false)
+}
+
+/// [`word`] of a token written with a capital: place names in -ya and compound place names take their name stress.
+pub fn word_cased(w: &str, capital: bool) -> String {
     // hyphenated compounds: each part on its own
     if w.contains('-') && w.chars().any(|c| c.is_alphabetic()) {
-        let parts: Vec<String> = w.split('-').map(word).filter(|p| !p.is_empty()).collect();
+        let parts: Vec<String> = w.split('-').map(|p| word_cased(p, capital)).filter(|p| !p.is_empty()).collect();
         return parts.join(" ");
     }
     // apostrophe: proper noun + suffix (Ankara'da) — the stem keeps its stress
@@ -139,18 +198,15 @@ pub fn word(w: &str) -> String {
         // consonant-only token: read as letter names
         return spell_consonants(&chars);
     }
+    let root = find_root(if suffix.is_empty() { &lw } else { &stem }, capital);
     let stress = if UNSTRESSED.contains(&lw.as_str()) {
         Stress::None
     } else if SECONDARY.contains(&lw.as_str()) {
         Stress::Secondary(0)
     } else {
-        let idx = match lexical_stress(&stem, nv) {
-            Some(i) if !suffix.is_empty() => i,
-            _ => stress_index(&lw, nv),
-        };
-        Stress::Primary(idx)
+        Stress::Primary(stress_index(&lw, &stem, nv, root, capital).min(nv - 1))
     };
-    realize(&chars, stress)
+    realize(&chars, stress, root.map_or(&[], |(r, _)| &r.long))
 }
 
 #[derive(Clone, Copy)]
@@ -160,149 +216,244 @@ enum Stress {
     None,
 }
 
-/// Stress of a lexicon word (also used as the stem before an apostrophe).
-fn lexical_stress(stem: &str, nv: usize) -> Option<usize> {
-    STRESS.iter().find(|&&(w, i)| w == stem && (i as usize) < nv).map(|&(_, i)| i as usize)
+fn vowels(s: &str) -> usize {
+    s.chars().filter(|&c| is_vowel(c)).count()
 }
+
+/// Sezer's rule for place names and foreign names (as stated in the turkce-vurgu README): the penult, or the antepenult when it is heavy and the
+/// penult is light (kaliˈforniya, avustˈralya, suˈriye). Vowel index from the first.
+fn sezer(w: &str) -> usize {
+    let c: Vec<char> = w.chars().collect();
+    let v: Vec<usize> = (0..c.len()).filter(|&i| is_vowel(c[i])).collect();
+    let n = v.len();
+    if n < 3 {
+        return n.saturating_sub(2);
+    }
+    let heavy = |k: usize| v[k + 1] - v[k] > 2;
+    if heavy(n - 3) && !heavy(n - 2) { n - 3 } else { n - 2 }
+}
+
+/// Nouns written together with et- "do" and ol- "be".
+#[rustfmt::skip]
+const BOUND_NOUNS: &[&str] = &[
+    "mahv", "seyr", "keşf", "hiss", "sabr", "emr", "redd", "aff", "zann", "hall", "kayb", "katl", "nakl", "şükr", "hazm", "hükm", "bahs", "defn", "fesh", "feth", "gasp", "haps", "kasd", "kayd", "küfr", "sarf", "sevk", "terk", "zikr", "nefy", "azl", "vaad", "add",
+];
 
 /// 0-based index (among vowels) of the stressed syllable.
-fn stress_index(lw: &str, nv: usize) -> usize {
-    if let Some(i) = lexical_stress(lw, nv) {
+fn stress_index(lw: &str, stem: &str, nv: usize, root: Option<(&Root, usize)>, capital: bool) -> usize {
+    // a root with its own stress is always leftmost
+    if let Some(i) = root.and_then(|(r, _)| r.stress) {
         return i;
     }
-    // lexicon stem + case/possessive suffix (ankarada, annem)
-    for &(w, i) in STRESS {
-        if lw.len() > w.len() && lw.starts_with(w) && w.chars().count() >= 4 {
-            let rest = &lw[w.len()..];
-            if CASE_SUFFIXES.contains(&rest) || split_suffixes(rest) {
-                return i as usize;
+    // compound verbs of a bound noun and et- or ol- are stressed on the noun: ˈkaybetmek, ˈmahvoldu, ˈhissediyor
+    if let Some(i) = BOUND_NOUNS.iter().find_map(|b| lw.strip_prefix(b).filter(|r| ["et", "ed", "ol"].iter().any(|v| r.starts_with(v)) && r.len() > 2).map(|_| vowels(b) - 1)) {
+        return i;
+    }
+    // Süleymaniye, Osmaniye
+    if capital && vowels(stem) >= 4 && stem.ends_with("iye") && !matches!(stem, "belediye") {
+        return vowels(stem) - 3;
+    }
+    // inside a listed root nothing is a suffix
+    let from = root.map_or(0, |(_, cut)| vowels(&lw[..cut]).saturating_sub(1));
+    if root.is_none() {
+        if capital {
+            let name = stem;
+            let n = vowels(name);
+            if n >= 3 && name.ends_with("ya") {
+                return sezer(name);
             }
-        }
-    }
-    // pre-stressing suffixes: the stress falls on the syllable before them
-    if let Some(cut) = prestress_cut(lw) {
-        // number of vowels before byte position `cut`
-        let before = lw[..cut].chars().filter(|&c| is_vowel(c)).count();
-        if before >= 1 {
-            return before - 1;
-        }
-    }
-    nv - 1
-}
-
-/// Can `rest` be read as a chain of two common suffixes (`larda`, `sında`)?
-fn split_suffixes(rest: &str) -> bool {
-    for s in CASE_SUFFIXES {
-        if let Some(r) = rest.strip_prefix(s) {
-            if CASE_SUFFIXES.contains(&r) {
-                return true;
-            }
-        }
-    }
-    false
-}
-
-/// Byte offset where a pre-stressing suffix chain begins, if any.
-fn prestress_cut(lw: &str) -> Option<usize> {
-    // -(i)yor: stress on the vowel before "yor"
-    if let Some(p) = lw.find("yor") {
-        if p > 0 && lw[..p].ends_with(|c: char| matches!(c, 'ı' | 'i' | 'u' | 'ü')) {
-            // negative -mıyor: stress before the negation
-            let pre = &lw[..p];
-            let neg = ["mı", "mi", "mu", "mü"].iter().find_map(|m| pre.strip_suffix(m).map(|s| s.len()));
-            if let Some(q) = neg {
-                if lw[..q].chars().any(is_vowel) {
-                    return Some(q);
+            for second in ["şehir", "köy", "dağ", "dağı", "tepe", "kale", "deniz", "pınar", "hisar", "ova", "burnu", "kapı", "çay", "ırmak", "oğlu", "yayla", "paşa", "çam", "saray", "bahçe"] {
+                if let Some(first) = name.strip_suffix(second) {
+                    if vowels(first) >= 1 && first.chars().count() >= 2 {
+                        return vowels(first) - 1;
+                    }
                 }
             }
-            // the vowel before yor is the stressed one: cut after it
-            return Some(p);
+        }
+        // native words have o only in the first syllable: a stem in -o is a loan stressed on the penult (radyo, stüdyoda)
+        for tail in ["", "yu", "ya", "yla", "da", "dan", "daki", "su", "suna", "sunda", "lar", "ları", "larda", "lardan", "lara", "ların", "cu", "luk"] {
+            if let Some(s) = lw.strip_suffix(tail) {
+                if s.ends_with('o') && vowels(s) >= 2 {
+                    return vowels(s) - 2;
+                }
+            }
         }
     }
-    // negation -ma/-me followed by verbal suffixes, or bare at the end
+    prestress(lw).into_iter().filter(|&i| i >= from).min().unwrap_or(nv - 1)
+}
+
+/// Nouns in -ır, which take the possessive -ım and not the person ending.
+#[rustfmt::skip]
+const NOUNS_IR: &[&str] = &[
+    "onur", "gurur", "huzur", "kusur", "çamur", "hamur", "yağmur", "memur", "sınır", "satır", "mühür", "kömür", "demir", "esir", "vezir", "zincir", "nasır", "katır", "hatır", "çadır", "bakır", "müdür", "tamir", "tabur", "hazır", "şair", "misafir", "tesir", "hayır", "sığır", "ağır",
+    "kafir", "nadir", "özür", "kültür", "hatır", "sabır", "mısır", "bavur", "fakir", "omur", "nur", "uğur", "cevahir", "indir", "yatır", "bildir", "kaldır", "yıldır", "çevir", "bitir",
+];
+
+/// Verb stems with the aorist -ar.
+#[rustfmt::skip]
+const AORIST_AR: &[&str] = &[
+    "yap", "sev", "gid", "iç", "ist", "bak", "ed", "tut", "aç", "kaç", "sat", "seç", "düş", "koş", "yat", "çek", "geç", "kork", "bin", "biç", "dön", "öp", "sık", "as", "bas", "kes", "giy", "say", "çık", "çiz", "yen", "yık", "sor", "söv", "kur", "kır", "at", "tak", "yak", "yırt",
+    "it", "sil", "kız", "gez", "ez", "çöz", "döv", "sür", "süz", "yüz", "uç", "um", "duy", "uy", "soy", "yut", "kat", "sap", "tap", "kop", "çal", "sıç", "bit", "güv", "büz", "böl", "ek", "dik", "sök", "dök", "bık", "sark",
+];
+
+/// Every syllable (vowel index) a suffix of the word puts the stress on.
+fn prestress(lw: &str) -> Vec<usize> {
+    let mut out: Vec<usize> = vec![];
+    // the syllable before byte `cut`
+    let before = |cut: usize| vowels(&lw[..cut]).checked_sub(1);
+    let strip = |sufs: &[&str]| sufs.iter().filter_map(|s| lw.strip_suffix(s)).min_by_key(|s| s.len());
+    // -(ı)yor: the vowel before it; negative -mıyor: the syllable before the negation
+    if let Some(p) = lw.find("yor") {
+        let pre = &lw[..p];
+        if pre.ends_with(['ı', 'i', 'u', 'ü']) {
+            let neg = ["mı", "mi", "mu", "mü"].iter().find_map(|m| pre.strip_suffix(m)).filter(|s| vowels(s) >= 1);
+            out.extend(before(neg.map_or(p, str::len)));
+        }
+    }
+    // negative -ma/-me before a verbal ending
+    #[rustfmt::skip]
     const NEG_TAILS: &[&str] = &[
-        "", "dı", "di", "du", "dü", "dık", "dik", "duk", "dük", "dım", "dim", "dum", "düm", "dın", "din", "dun", "dün",
-        "dılar", "diler", "dular", "düler", "dınız", "diniz", "dunuz", "dünüz", "dan", "den", "mak", "mek",
-        "mış", "miş", "muş", "müş", "mışlar", "mişler", "muşlar", "müşler", "yan",
-        "yen", "yacak", "yecek", "yacağım", "yeceğim", "yacağız", "yeceğiz", "yacaksın", "yeceksin", "yacaklar",
-        "yecekler", "z", "zsın", "zsin", "zsınız", "zsiniz", "zlar", "zler", "yız", "yiz", "yınız",
-        "yiniz", "sın", "sin", "sınlar", "sinler", "m", "yınca", "yince", "yıp", "yip", "dıkça",
-        "dikçe", "sa", "se", "sam", "sem", "san", "sen", "sak", "sek", "ksızın", "ksizin",
-        "dığı", "diği", "dığını", "diğini", "dığında", "diğinde", "yarak", "yerek", "yasın", "yesin",
-        "yayım", "yeyim", "yalım", "yelim", "yın", "yin",
+        "dı", "di", "du", "dü", "dık", "dik", "duk", "dük", "dım", "dim", "dum", "düm", "dın", "din", "dun", "dün", "dılar", "diler", "dular", "düler", "dınız", "diniz", "dunuz", "dünüz", "dan", "den", "mak", "mek", "mış", "miş", "muş", "müş",
+        "mışlar", "mişler", "muşlar", "müşler", "mıştı", "mişti", "mıştır", "miştir", "yan", "yen", "yanlar", "yenler", "yacak", "yecek", "yacağım", "yeceğim", "yacağız", "yeceğiz", "yacaksın", "yeceksin", "yacaklar", "yecekler", "yacaktı", "yecekti", "yacağını", "yeceğini",
+        "sın", "sin", "sınlar", "sinler", "yınca", "yince", "yıp", "yip", "dıkça", "dikçe", "sa", "se", "sam", "sem", "san", "sen", "sak", "sek", "saydı", "seydi", "dığı", "diği", "dığını", "diğini", "dığında", "diğinde", "dığım", "diğim", "dığımız", "diğimiz",
+        "yarak", "yerek", "yasın", "yesin", "yayım", "yeyim", "yalım", "yelim", "yın", "yin", "yınız", "yiniz", "malı", "meli", "malısın", "melisin", "malıyız", "meliyiz", "malıyım", "meliyim",
     ];
     for m in ["ma", "me"] {
         for (p, _) in lw.rmatch_indices(m) {
-            let stem = &lw[..p];
-            let tail = &lw[p + 2..];
-            // a verb stem: at least one vowel, ends in a consonant
-            if !stem.chars().any(is_vowel) || stem.chars().count() < 2 || stem.ends_with(is_vowel) {
-                continue;
-            }
-            if tail.is_empty() {
-                if stem.chars().count() >= 3 {
-                    return Some(p);
-                }
-            } else if NEG_TAILS.contains(&tail) {
-                return Some(p);
+            let (stem, tail) = (&lw[..p], &lw[p + 2..]);
+            let verb = if stem.ends_with(is_vowel) { vowels(stem) >= 2 || matches!(stem, "ye" | "de") } else { vowels(stem) >= 1 && stem.chars().count() >= 2 };
+            if verb && NEG_TAILS.contains(&tail) {
+                out.extend(before(p));
             }
         }
     }
-    // copular / aorist personal endings after a vowel: iyiyim, hastayız, gelirsiniz, güzelsin
-    for (suf, min) in [
-        ("yim", 2), ("yım", 2), ("yum", 2), ("yüm", 2), ("yiz", 2), ("yız", 2), ("yuz", 2), ("yüz", 2),
-        ("siniz", 2), ("sınız", 2), ("sunuz", 2), ("sünüz", 2), ("sin", 2), ("sın", 2), ("sun", 2), ("sün", 2),
-    ] {
-        if let Some(s) = lw.strip_suffix(suf) {
-            if s.chars().filter(|&c| is_vowel(c)).count() >= min {
-                return Some(s.len());
+    // the bare negative imperative of the commonest verbs; other words in -ma are the verbal noun (konuşma, buluşma)
+    if ["yapma", "gitme", "gelme", "korkma", "bakma", "durma", "etme", "olma", "deme", "söyleme", "unutma", "üzülme", "ağlama", "dokunma", "kızma", "sanma", "gülme", "bekleme", "karışma", "alma", "verme", "bırakma"].contains(&lw) {
+        out.extend(before(lw.len() - 2));
+    }
+    // the aorist negative -maz keeps the stress before the endings that follow it (gelˈmezsin, bakˈmazdı)
+    for m in ["maz", "mez"] {
+        if let Some(p) = lw.rfind(m) {
+            let tail = &lw[p + 3..];
+            if vowels(&lw[..p]) >= 1 && (["sın", "sin", "sa", "se", "dı", "di", "mış", "miş", "ken"].iter().any(|t| tail.starts_with(t))) {
+                out.extend(before(p + 3));
             }
         }
     }
-    // -ken (while): gelirken, yaparken, çocukken
-    if let Some(s) = lw.strip_suffix("ken") {
-        if s.chars().filter(|&c| is_vowel(c)).count() >= 2 {
-            return Some(s.len());
+    // person endings of the predicate: iyiyim, evdeyiz, gelirsiniz, güzelsin; not the optative (geleyim) nor the imperative (yaşasın)
+    if let Some(s) = strip(&["yim", "yım", "yum", "yüm"]) {
+        let optative = s.ends_with(['a', 'e']) && !["da", "de", "ta", "te", "ma", "me"].iter().any(|l| s.ends_with(l)) || matches!(s, "gide" | "ede" | "tada");
+        if vowels(s) >= 2 && !optative {
+            out.extend(before(s.len()));
         }
     }
-    // -(y)le / -(y)la instrumental (arabayla, onunla, seninle, benimle)
-    for (suf, min) in [("yla", 1), ("yle", 1), ("nla", 2), ("nle", 2), ("mla", 2), ("mle", 2)] {
-        if let Some(s) = lw.strip_suffix(suf) {
-            if s.chars().filter(|&c| is_vowel(c)).count() >= min {
-                return Some(s.len() + 1);
-            }
+    if let Some(s) = strip(&["yiz", "yız", "yuz", "yüz", "siniz", "sınız", "sunuz", "sünüz"]) {
+        if vowels(s) >= 2 {
+            out.extend(before(s.len()));
         }
     }
-    // -ca/-ce/-ça/-çe (-ly, "in the manner of", language names) takes no stress: güzelce, İngilizce, Almanca stress the
-    // syllable before it. -ınca/-ince/-unca/-ünce (when) stresses its own first vowel: gelince, sevince.
-    // Real stems that merely end in these letters are listed (Göksel & Kerslake §4.3.2 on unstressable suffixes;
-    // en.wiktionary lists the forms -ca/-ce/-ça/-çe without a stress note, so the stress rule itself is unverified there).
-    const CE_STEMS: &[&str] = &["gece", "hoca", "bahçe", "gonca", "kanca", "pençe", "pence", "ince", "yüce", "karınca", "salıncak", "bilince", "birince"];
-    if !CE_STEMS.contains(&lw) {
-        for suf in ["ınca", "ince", "unca", "ünce"] {
-            if let Some(st) = lw.strip_suffix(suf) {
-                if st.chars().filter(|&c| is_vowel(c)).count() >= 1 && !st.ends_with(is_vowel) && !st.is_empty() {
-                    return Some(st.len() + suf.chars().next().map_or(0, char::len_utf8));
+    if let Some(s) = strip(&["sin", "sın", "sun", "sün"]) {
+        if vowels(s) >= 2 && (!s.ends_with(is_vowel) || ["malı", "meli"].iter().any(|t| s.ends_with(t))) {
+            out.extend(before(s.len()));
+        }
+    }
+    // past, evidential and conditional copula after a vowel (evdeydi, hastaymış) or a tense (gelecekti, gelmişti, gelirse)
+    const PERSON: [&str; 10] = ["", "m", "n", "k", "nız", "niz", "nuz", "nüz", "lar", "ler"];
+    for per in PERSON {
+        let Some(core) = lw.strip_suffix(per) else { continue };
+        for c in ["ydı", "ydi", "ydu", "ydü", "ymış", "ymiş", "ymuş", "ymüş", "ysa", "yse"] {
+            if let Some(s) = core.strip_suffix(c) {
+                if s.ends_with(is_vowel) {
+                    out.extend(before(s.len()));
                 }
             }
         }
-        for suf in ["ca", "ce", "ça", "çe"] {
-            if let Some(st) = lw.strip_suffix(suf) {
-                if st.chars().filter(|&c| is_vowel(c)).count() >= 2 && !st.ends_with(is_vowel) {
-                    return Some(st.len());
+        for c in ["dı", "di", "du", "dü", "tı", "ti", "tu", "tü", "sa", "se"] {
+            if let Some(s) = core.strip_suffix(c) {
+                let tense = ["acak", "ecek", "mış", "miş", "muş", "müş", "lar", "ler", "malı", "meli"].iter().any(|t| s.ends_with(t) && s.len() > t.len());
+                let aorist = c.starts_with('s') && s.ends_with('r') && vowels(s) >= 2 || matches!(s, "var" | "yok") && c != "sa" || s == "var";
+                if tense || aorist {
+                    out.extend(before(s.len()));
                 }
             }
         }
     }
-    // copula -dir/-tir after a stem of two or more syllables (güzeldir, yoktur)
-    for suf in ["dır", "dir", "dur", "dür", "tır", "tir", "tur", "tür"] {
-        if let Some(s) = lw.strip_suffix(suf) {
-            if s.chars().filter(|&c| is_vowel(c)).count() >= 2 || s == "var" || s == "yok" {
-                return Some(s.len());
+    // -ken (while) after a tense or -y-: gelirken, yapmışken, evdeyken
+    if let Some(s) = strip(&["ken"]) {
+        if vowels(s) >= 2 && s.ends_with(['r', 'z', 'y', 'k']) || vowels(s) >= 1 && (["mış", "miş", "muş", "müş"].iter().any(|t| s.ends_with(t)) || s.ends_with('y')) {
+            out.extend(before(s.len()));
+        }
+    }
+    // instrumental -(y)la: arabayla, trenle, onunla; not the verbs in -la (başla, söyle)
+    if let Some(s) = strip(&["yla", "yle"]) {
+        if s.ends_with(is_vowel) {
+            out.extend(before(s.len()));
+        }
+    }
+    if let Some(s) = strip(&["la", "le"]) {
+        if vowels(s) >= 1 && !s.ends_with(is_vowel) && !tr_roots::LA_VERBS.contains(&lw) {
+            out.extend(before(s.len()));
+        }
+    }
+    if let Some(s) = strip(&["casına", "cesine", "çasına", "çesine", "sızın", "sizin"]) {
+        if !s.ends_with(is_vowel) {
+            out.extend(before(s.len()));
+        }
+    }
+    if let Some(s) = strip(&["leyin"]) {
+        if matches!(s, "sabah" | "akşam" | "gece" | "öğle") {
+            out.extend(before(s.len()));
+        }
+    }
+    // first person of a finite tense: gelirim, yaparım, geliriz, yapacağım, gelmişim (not the nouns kararım, huzurum)
+    if let Some(s) = strip(&["ım", "im", "um", "üm", "ız", "iz", "uz", "üz"]) {
+        let plural = lw.ends_with('z');
+        let future = s.ends_with("acağ") || s.ends_with("eceğ");
+        let evidential = ["mış", "miş", "muş", "müş"].iter().any(|t| s.strip_suffix(t).is_some_and(|v| vowels(v) >= 1));
+        let high = ["ır", "ir", "ur", "ür"].iter().any(|t| s.ends_with(t)) && !NOUNS_IR.contains(&s);
+        let low = ["ar", "er"].iter().any(|t| s.strip_suffix(t).is_some_and(|v| AORIST_AR.contains(&v)));
+        if vowels(s) >= 2 && (future || evidential || high || low || plural && s.ends_with('r')) {
+            out.extend(before(s.len()));
+        }
+    }
+    // -ınca (when) has the stress on its first vowel (gelince); -ca (in the manner of) none (güzelce, Almanca)
+    if let Some(s) = strip(&["ınca", "ince", "unca", "ünce"]) {
+        if vowels(s) >= 1 && !s.ends_with(is_vowel) {
+            out.push(vowels(s));
+        }
+    } else if let Some(s) = strip(&["ca", "ce", "ça", "çe"]) {
+        // after one syllable only a consonant can precede: dostça, Türkçe (gece, hoca are roots)
+        if vowels(s) >= 2 || vowels(s) == 1 && !s.ends_with(is_vowel) {
+            out.extend(before(s.len()));
+        }
+    }
+    // -casına, -cası: açıkçası, kısacası
+    if let Some(s) = strip(&["cası", "cesi", "çası", "çesi"]) {
+        if vowels(s) >= 2 {
+            out.extend(before(s.len()));
+        }
+    }
+    // -arak (by ...ing) and -ıver- on their first vowel: yaparak, tutuver
+    if let Some(s) = strip(&["arak", "erek"]) {
+        if vowels(s) >= 1 && !s.ends_with(is_vowel) && s.chars().count() >= 2 {
+            out.push(vowels(s));
+        }
+    }
+    for t in ["ıver", "iver", "uver", "üver"] {
+        if let Some(p) = lw.find(t) {
+            let tail = &lw[p + t.len()..];
+            if vowels(&lw[..p]) >= 1 && ["", "di", "dı", "du", "dü", "ir", "ır", "ur", "ür", "iy", "ıy", "uy", "üy", "ece", "aca", "me", "ma", "in", "ın", "un", "ün", "sin", "sın", "se", "sa", "mi", "mı", "mu", "mü", "elim", "alım"].iter().any(|e| if e.is_empty() { tail.is_empty() } else { tail.starts_with(e) }) {
+                out.push(vowels(&lw[..p]));
             }
         }
     }
-    None
+    // copula -dır (güzeldir, gelmiştir)
+    if let Some(s) = strip(&["dır", "dir", "dur", "dür", "tır", "tir", "tur", "tür", "dırlar", "dirler", "durlar", "dürler", "tırlar", "tirler", "turlar", "türler"]) {
+        if vowels(s) >= 2 || matches!(s, "var" | "yok" | "ne" | "kim" | "bu" | "şu" | "o" | "çok" | "az") {
+            out.extend(before(s.len()));
+        }
+    }
+    out
 }
 
 /// Letter names for a vowel-less token (consonant abbreviations).
@@ -326,11 +477,14 @@ fn spell_consonants(chars: &[char]) -> String {
 }
 
 /// Letters -> phones with espeak's allophones and stress marks.
-fn realize(chars: &[char], stress: Stress) -> String {
+fn realize(chars: &[char], stress: Stress, long: &[bool]) -> String {
     let n = chars.len();
     let at = |i: isize| -> char { if i < 0 || i as usize >= n { '#' } else { chars[i as usize] } };
     let mut ph: Vec<Ph> = Vec::with_capacity(n + 2);
     let mut i = 0usize;
+    // an open syllable: at the end of the word, before a vowel, or before one consonant and a vowel
+    let open = |i: usize| i + 1 >= n || is_vowel(chars[i + 1]) || i + 2 < n && is_vowel(chars[i + 2]) && chars[i + 1] != 'ğ';
+    let mut nv = 0usize; // vowels read so far
     while i < n {
         let ch = chars[i];
         let nx = at(i as isize + 1);
@@ -339,25 +493,43 @@ fn realize(chars: &[char], stress: Stress) -> String {
         let gem = nx == ch && matches!(ch, 'b' | 'c' | 'ç' | 'd' | 'g' | 'k' | 'p' | 't');
         let before = ph.len();
         match ch {
+            'a' | 'e' | 'ı' | 'i' | 'o' | 'u' | 'ü' if long.get(nv) == Some(&true) && open(i) => {
+                let s = match ch {
+                    'a' => "a",
+                    'e' => "e",
+                    'ı' => "ɯ",
+                    'i' => "i",
+                    'o' => "o",
+                    'u' => "u",
+                    _ => "y",
+                };
+                ph.push(Ph { tense: true, ..v(s, is_back(ch)) });
+                ph.push(LONG);
+            }
             'a' => ph.push(v("a", true)),
             'â' => {
-                // circumflex: long after k/g (kâğıt, rüzgâr) and in Arabic/Persian loans
                 ph.push(Ph { tense: true, ..v("a", true) });
-                ph.push(Ph { s: "ː", kind: Kind::Length, back: true, merged: false, tense: false });
+                if open(i) {
+                    ph.push(LONG);
+                }
             }
             'e' => ph.push(v("e", false)),
             'ı' => ph.push(v("ɯ", true)),
             'i' => ph.push(v("i", false)),
             'î' => {
                 ph.push(Ph { tense: true, ..v("i", false) });
-                ph.push(Ph { s: "ː", kind: Kind::Length, back: false, merged: false, tense: false });
+                if open(i) {
+                    ph.push(LONG);
+                }
             }
             'o' | 'ô' => ph.push(v("o", true)),
             'ö' => ph.push(v("œ", false)),
             'u' => ph.push(v("u", true)),
             'û' => {
                 ph.push(Ph { tense: true, ..v("u", true) });
-                ph.push(Ph { s: "ː", kind: Kind::Length, back: true, merged: false, tense: false });
+                if open(i) {
+                    ph.push(LONG);
+                }
             }
             'ü' => ph.push(v("y", false)),
             'ğ' => {
@@ -394,8 +566,13 @@ fn realize(chars: &[char], stress: Stress) -> String {
             }
             'h' => ph.push(c("h")),
             'j' => ph.push(c("ʒ")),
+            // palatal before a circumflex: kâr cˈar, mahkûm mahcˈum
+            'k' if matches!(nx, 'â' | 'û') => ph.push(c("c")),
             'k' => ph.push(c("k")),
             'q' => ph.push(c("k")),
+            // clear in loans: at the start of a word before a (lale, lazım) and after a front vowel before a back one
+            // (selam, ilaç, reklam); native words have neither
+            'l' if nx != 'ı' && i == 0 && matches!(nx, 'a' | 'â') || is_front(pv) && pv != 'â' && matches!(nx, 'a' | 'â' | 'o' | 'u') => ph.push(c("lʲ")),
             'l' => ph.push(c("l")), // dark/clear decided below
             'm' => ph.push(c("m")),
             'n' => ph.push(c("n")),
@@ -414,6 +591,7 @@ fn realize(chars: &[char], stress: Stress) -> String {
             'z' => ph.push(c("z")),
             _ => {}
         }
+        nv += is_vowel(ch) as usize;
         if gem && ph.len() > before {
             ph.push(Ph { s: "ː", kind: Kind::Length, back: false, merged: false, tense: false });
             i += 1;
@@ -466,6 +644,7 @@ fn realize(chars: &[char], stress: Stress) -> String {
                     let prev_back = k > 0 && vowelish(k - 1) && ph[k - 1].back && !is_v(k + 1);
                     if next_back || prev_back { "ɫ" } else { "l" }
                 }
+                "lʲ" => "l",
                 "r" => {
                     if k > 0 && vowelish(k - 1) && is_v(k + 1) { "ɾ" } else { "r" }
                 }
@@ -603,11 +782,11 @@ mod tests {
             ("üniversite", "ynivɛrsitˈɛ"),
             ("kalp", "kˈaɫp"),
             ("ilk", "ˈɪlk"),
-            ("lale", "ɫalˈɛ"),
+            ("lale", "laːlˈɛ"),
             ("sonra", "sˈɔnra"),
             ("yıl", "jˈɯɫ"),
             ("şey", "ʃˈɛj"),
-            ("cumhuriyet", "ʤʊmhuɾijˈɛt"),
+            ("cumhuriyet", "ʤʊmhuːɾijˈɛt"),
             ("öğretmen", "œːɾɛtmˈæn"),
             ("saat", "saˈat"),
         ] {
@@ -622,8 +801,8 @@ mod tests {
             ("dağlar", "daːɫˈar"),
             ("ağaç", "ˈaːʧ"),
             ("soğuk", "soːˈʊk"),
-            ("değil", "dˈejɪl"),
-            ("eğer", "ejˈɛr"),
+            ("değil", "dejˈɪl"),
+            ("eğer", "ˈejɛr"),
             ("çığ", "ʧˈɯɯ"),
             ("doğru", "doːɾˈʊ"),
             ("yağı", "jaːˈɯ"),
@@ -650,7 +829,7 @@ mod tests {
             ("ve", "vɛ"),
             ("mi", "mɪ"),
             ("ile", "ˌilɛ"),
-            ("kâğıt", "kaːˈɯt"),
+            ("kâğıt", "caːˈɯt"),
             ("iyiyim", "ijˈijɪm"),
             ("gelirsiniz", "ɟelˈɪrsinɪz"),
             ("olmadan", "ˈɔɫmadan"),
@@ -661,14 +840,50 @@ mod tests {
         }
     }
 
+    /// Stress examples from the literature list of turkce-vurgu (tests/literatur.tsv, MIT).
+    #[test]
+    fn stress_of_the_literature() {
+        for (w, p) in [
+            ("kitaplarımdaki", "kitapɫaɾɯmdakˈɪ"),
+            ("tarhanada", "tarhˈanada"),
+            ("bırakmıyor", "bɯɾˈakmɯjɔr"),
+            ("okumayacak", "okˈumajaʤak"),
+            ("bakmaksızın", "bakmˈaksɯzɯn"),
+            ("giderek", "ɟidˈeɾɛk"),
+            ("gelince", "ɟelˈɪnʤɛ"),
+            ("gelmezsin", "ɟælmˈɛzsɪn"),
+            ("uyurum", "ujˈuɾʊm"),
+            ("kararım", "kaɾaːɾˈɯm"),
+            ("yapacağım", "japaʤˈaːɯm"),
+            ("kaybetmek", "kˈajbɛtmɛk"),
+            ("stüdyoda", "stˈʏdjoda"),
+            ("fabrika", "fabrˈika"),
+            ("yunanistan", "junanɪstˈan"),
+            ("güzelce", "ɟyzˈælʤɛ"),
+        ] {
+            assert_eq!(word(w), p, "{w}");
+        }
+        assert_eq!(super::word_cased("mısır", true), "mˈɯsɯr");
+        assert_eq!(word("mısır"), "mɯsˈɯr");
+        assert_eq!(super::word_cased("süleymaniye", true), "sylɛjmˈaːnijɛ");
+    }
+
+    /// A long vowel of a loan shortens in a closed syllable; a circumflex also marks palatal k g.
+    #[test]
+    fn long_vowels() {
+        for (w, p) in [("zaman", "zamˈan"), ("zamanı", "zamaːnˈɯ"), ("kitabı", "kitaːbˈɯ"), ("kâr", "cˈar"), ("rüzgâr", "rʏzɟˈar"), ("selam", "selˈam"), ("lazım", "laːzˈɯm")] {
+            assert_eq!(word(w), p, "{w}");
+        }
+    }
+
     #[test]
     fn length_and_geminates() {
         for (w, p) in [
             ("etti", "etːˈɪ"),
             ("hakkında", "hakːɯndˈa"),
-            ("milli", "mɪllˈɪ"),
+            ("milli", "mɪllˈiː"),
             ("millî", "mɪllˈiː"),
-            ("hikâye", "hikaːjˈɛ"),
+            ("hikâye", "hicaːjˈɛ"),
             ("tv", "tˌɛvˈɛ"),
             ("türk-islam", "tˈʏrk ɪsɫˈam"),
         ] {

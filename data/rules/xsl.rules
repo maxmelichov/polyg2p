@@ -1,0 +1,113 @@
+// Slavey (Dene Dháh / South Slavey) in the standard alphabet: ɂ the glottal stop, th dh and the dental affricates ddh tth
+// tthʼ, acute = high tone, ogonek = nasal, e [ɛ], ə [e]. Low tone is not written and marked ˩. l between vowels is [ɮ].
+// k g x gh are fronted before e and i in speech; that is left out.
+// Sources: Wikipedia "Slavey language". No [num]: no checked list of number words above ten.
+name = Slavey
+alias = slavey den scs
+script = Latn
+thousands = ,
+gold = xsl_latn_narrow
+status = indicative
+apostrophe = ʼ
+typed = 7:ʔ
+
+[classes]
+V = a ɛ e i o u ã ɛ̃ ẽ ĩ õ ũ aː ɛː iː oː uː
+C = p t k ʔ tʰ kʰ tʼ kʼ kʷ t͡s t͡sʰ t͡sʼ t͡ʃ t͡ʃʰ t͡ʃʼ t͡ɬ t͡ɬʰ t͡ɬʼ t͡θ t͡θʰ t͡θʼ s z ʃ ʒ ɬ l ɮ ɣ x h θ ð j w m n ɾ b d
+T = ˥˩ ˩˥ ˥ ˩
+
+[pre]
+[ɂꞌʼ] > ʼ
+ʔ > ʼ
+ɂ > ʼ
+
+[map]
+a > a˩
+á > a˥
+ą > ã˩
+ą́ > ã˥
+aa > aː˩
+áá > aː˥
+áa > aː˥˩
+aá > aː˩˥
+e > ɛ˩
+é > ɛ˥
+ę > ɛ̃˩
+ę́ > ɛ̃˥
+ee > ɛː˩
+éé > ɛː˥
+ée > ɛː˥˩
+eé > ɛː˩˥
+ə > e˩
+ə́ > e˥
+i > i˩
+í > i˥
+į > ĩ˩
+į́ > ĩ˥
+ii > iː˩
+íí > iː˥
+íi > iː˥˩
+ií > iː˩˥
+o > o˩
+ó > o˥
+ǫ > õ˩
+ǫ́ > õ˥
+oo > oː˩
+óó > oː˥
+óo > oː˥˩
+oó > oː˩˥
+u > u˩
+ú > u˥
+ų > ũ˩
+ų́ > ũ˥
+uu > uː˩
+úú > uː˥
+úu > uː˥˩
+uú > uː˩˥
+b > p
+mb > mb
+nd > nd
+ch > t͡ʃʰ
+chʼ > t͡ʃʼ
+d > t
+ddh > t͡θ
+dh > ð
+dl > t͡ɬ
+dz > t͡s
+g > k
+gh > ɣ
+h > h
+j > t͡ʃ
+k > kʰ
+kʼ > kʼ
+l > ɮ
+ł > ɬ
+m > m
+n > n
+r > ɾ
+s > s
+sh > ʃ
+t > tʰ
+tʼ > tʼ
+th > θ
+tł > t͡ɬʰ
+tl > t͡ɬʰ
+tlʼ > t͡ɬʼ
+tłʼ > t͡ɬʼ
+ts > t͡sʰ
+tsʼ > t͡sʼ
+tth > t͡θʰ
+tthʼ > t͡θʼ
+w > w
+x > x
+y > j
+z > z
+zh > ʒ
+ʼ > ʔ
+- > 0
+
+[stress]
+none
+
+[final]
+{T}{C} > {C:2}{T:1} / _# | _{C}

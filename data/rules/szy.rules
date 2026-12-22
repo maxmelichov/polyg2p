@@ -1,0 +1,115 @@
+// Sakizaya (Sakizaya language of Hualien, Taiwan), the official spelling of 2005.
+// Sources: Wikipedia "Sakizaya language" (sounds and variants); the number words from running text of the Sakizaya Wikipedia (tusa a
+// bataan idaw ku tulu 23, cacay a malebut waluay a lasubu 1800, mang 10,000).
+// ʼ is the epiglottal stop ʡ, ^ the glottal stop, e ə, c t͡s; c s z are t͡ɕ ɕ ʑ before i. Stress on the last syllable.
+name = Sakizaya
+alias = szy-tw
+script = Latn
+gold = wikt_szy
+apostrophe = ʼ always
+decimal = tin
+thousands = ,
+minus = tagi
+
+[classes]
+V = a e i o u ā ē ī ō ū á é í ó ú
+C = b c d f g h j k l m n ñ p q r s t v w x y z
+L = aː eː iː oː uː
+S = i̯ u̯ e̯ o̯
+N = a e i o u aː eː iː oː uː
+K = p b t d k ɡ m n ŋ q ʔ ʡ s z f v h ħ x χ ʜ β ɣ l ɭ ɺ ɾ r w j ʎ ð c ɟ ɖ t͡s t͡ɕ ɕ ʑ t͡ʃ
+
+[map]
+
+a > a
+e > ə
+i > i
+o > o
+u > u
+b > b
+c > t͡s
+d > d
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+p > p
+q > k
+r > r
+s > s
+t > t
+v > f
+w > w
+x > h
+y > j
+z > z
+ʼ > ʡ
+^ > ʔ
+- > 0
+c > t͡ɕ / _i
+s > ɕ / _i
+z > ʑ / _i
+
+[stress]
+final
+
+[clitics]
+a i ku nu tu u sa atu ya
+
+[words]
+km kilumitˈə
+
+[num]
+0: nayay
+1: cacay
+2: tusa
+3: tulu
+4: sepat
+5: lima
+6: enem
+7: pitu
+8: walu
+9: siwa
+10: cacay a bataan
+11: sabaw >>
+20: << a bataan[ idaw ku >>]
+100: << a lasubu[ >>]
+1000/1000: << a malebut[ >>]
+10000/10000: << a mang[ >>]
+
+[symbols]
+& = atu
+$ = payci
+
+[letters]
+a = ej
+b = bi
+c = si
+d = di
+e = i
+f = ef
+g = d͡ʒi
+h = ejt͡ʃ
+i = aj
+j = d͡ʒej
+k = kej
+l = el
+m = em
+n = en
+o = ow
+p = pi
+q = kju
+r = ar
+s = es
+t = ti
+u = ju
+v = vi
+w = dabolju
+x = eks
+y = waj
+z = zi

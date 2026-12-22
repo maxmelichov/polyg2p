@@ -1,0 +1,102 @@
+// Pwo Karen, Western (Myanmar script). The script was made for the language and is regular: consonant with a medial, vowel
+// sign, tone sign, and ့ behind the tone sign for a nasal rhyme (before it, ့ is the vowel e).
+// Source: https://en.wikipedia.org/wiki/Western_Pwo_language (sounds and tones after Kato 2022).
+// Notation: ၫ ၪ low ˩, ၩ high ˥, no sign falling ˥˩, ၬ ၭ checked ʔ; း is the falling nasal rhyme; a consonant with
+// neither vowel nor tone sign is an unaccented syllable in ə.
+name = Pwo Karen
+alias = pwo-western
+script = Mymr
+thousands = ,
+gold = pwo_mymr_broad
+status = indicative
+
+[classes]
+C = က ခ ဂ င စ ဆ ဇ ည ဎ တ ထ ဒ န ပ ဖ ဘ မ ယ ရ လ ဝ ဟ အ ၡ ၥ ၦ သ
+M = ြ ျ ွ ၠ ှ
+CM = {C} {M}
+V = ါ ံ ု ူ ဲ ိ ီ ၧ ၨ Y
+T = ၪ ၫ ၩ ၬ ၭ း
+
+[pre]
+// ့ as a vowel
+့ > Y / {CM}_
+// ့ behind the tone sign: nasal
+(ၪ|ၫ)့ > J
+ၩ့ > G
+း > F
+(ၪ|ၫ) > L
+ၩ > H
+(ၬ|ၭ) > Q
+0 > ါ / {CM}_[JGFLHQ]
+// a letter by itself has its name
+0 > Z / #{C}_#
+0 > E / {CM}_~({V}|{M}|Z)
+0 > X / {V}_~[JGFLHQ]
+
+[map]
+က > k
+ခ > kʰ
+ဂ > ɣ
+င > ŋ
+စ > s
+ဆ > sʰ
+ဇ > z
+ည > ɲ
+ဎ > x
+တ > t
+ထ > tʰ
+ဒ > ɗ
+န > n
+ပ > p
+ဖ > pʰ
+ဘ > ɓ
+မ > m
+ယ > j
+ရ > r
+လ > l
+ဝ > w
+ဟ > h
+အ > ʔ
+ၡ > ɕ
+ၥ > θ
+သ > θ
+ၦ > pw
+ကၠ > t͡ɕ
+ခၠ > t͡ɕʰ
+ြ > r
+ျ > l
+ွ > w
+ၠ > j
+ှ > ɣ
+E > ə
+Z > aʔ
+// open rhymes
+ါ > a
+ံ > i
+ု > ɯ
+ူ > u
+ဲ > ai
+ိ > o
+ီ > ɔ
+ီ > au / _[LH]
+ၧ > ə
+ၨ > ɨ
+Y > e
+// nasal and checked rhymes
+ံ > ei / _[JGFQ]
+ိ > ou / _[JGF]
+ု > əɯ / _[JGF]
+ီ > au / _[JGF]
+J > ɴ˩
+G > ɴ˥
+F > ɴ˥˩
+L > ˩
+H > ˥
+X > ˥˩
+Q > ʔ
+// the nasal of ə is lost
+ၧJ > ə˩
+ၧG > ə˥
+
+[stress]
+none

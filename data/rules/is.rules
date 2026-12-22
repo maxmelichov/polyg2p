@@ -1,0 +1,452 @@
+// Icelandic, standard (southern) pronunciation: unaspirated stops inside a word, preaspiration, hv = kv.
+// Sources: Eiríkur Rögnvaldsson, "A Short Overview of the Icelandic Sound System" (SÍM 2020, CC BY 4.0, with the
+// Icelandic Pronunciation Dictionary, https://github.com/grammatek/iceprondict). Number words: Unicode CLDR.
+// Notation: p t c k are voiceless unaspirated, ʰ is aspiration, h before a stop preaspiration; l̥ m̥ n̥ ŋ̥ r̥ voiceless;
+// au = øy (also written œi, œy). Double sonorants and fricatives are written long.
+// The spelling does not show the boundary inside a compound (vowel length, aspiration and the clusters stop there):
+// the first section puts `·` before the second members H1, H2 and after the first members P1, P2, and wherever h or þ
+// stands inside a word.
+name = Icelandic
+alias = isl ice is-is
+script = Latn
+gold = isl_latn_broad
+decimal = komma
+minus = mínus
+
+[classes]
+V = a á e é i í o ó u ú y ý æ ö
+L = a á b c d ð e é f g h i í j k l m n o ó p q r s t u ú v w x y ý z þ æ ö
+C = b c d ð f g h j k l m n p q r s t v w x z þ
+// front vowels before which k and g are palatal
+J = i í e é y ý æ
+// short phones
+SV = a ɛ ɪ i ɔ ʏ œ u a͡u o͡u e͡i a͡i ø͡y ʏ͡i ɔ͡i
+LV = aː ɛː ɪː iː ɔː ʏː œː uː a͡uː o͡uː e͡iː a͡iː ø͡yː ʏ͡iː ɔ͡iː
+FV = i u a͡u o͡u e͡i a͡i ø͡y
+K = j̯ p t c k pʰ tʰ cʰ kʰ b d ð f v θ s j ɣ x h ç m n ŋ ɲ l r m̥ n̥ ŋ̥ ɲ̥ l̥ r̥
+
+// ll is [l] after these (loans, pet names)
+LL = rú ba tri se pi bi gri spre ni bö ne dú me li gö pú nú snú ra tro bri go bú skro tjú trö tú jú hú gú sma skra ga ma stu
+F = fall föll fíf fíl fjörð firð fræð fjöl fjall fjöll foss fugl fund flokk flug félag félög feng fang föng fest fót fóst förð fylg flæð flaut flat flöt form forr fær fóð fald flótt flyt fulltrú fisk fyrir fólk fjár frí fróð frá fram fura frú fé
+// stems in p, t, k that begin a member; TS also after a linking s
+T = tak tæki tækj tækn tök tölu tölv tíð tíma tímab komand kominn komin kost kenn kvarð kunn krab krem kaup kort kubb klúbb kross krón kraft krak kirkj kerr kjör kjól konu kynn kyn peys papp plant plönt prent príl press pest pund parti pil
+TS = tæki tíð tíma kominn kenn kvarð krab kaup kort klúbb kross krón kirkj kjör konu kynn pil papp prent press
+// COMPOUNDS
+END = a i u ar ir ur um inn ið in ann an ina una inu unni inum nar nir na nn nni ins sins s anna unum unnar innar arinnar arnir irnir urnar irnar anum ana annar inni t st ast ist ust aði uðu að aður uð aðar aðir andi legur leg lega legt legra legar legan legum legri legu legir legs ð ði ður ðar
+H1 = atri atrið auðlind aðgerð aðil aðsto bagg bandalag bank bankan bann barátt bein best bikar bil bind björg björn bla blað blá bolt bor borg borgar borð botn box boð brag bragð brau braut breyt breyting bró bróð brún bund bundn bux bygging byr byrð bát bæj bæn bíl bíll bók böll bönd bör búa búin búll bún búst bústað dag dagur dal dansar deg deild dreg drykkj dyr dóm dómar dótt dýr efni eftirlit eigend einke einku eitrun embætt fang felld fer feril ferð ferðalag fes fest festing fim fisk fjall fjárfest fjármál fjórðung fjöld fjöll flat flest flokk flokkur flug flugvell flugvöll flutning flóð foreldr foring foringj form forri forrit forstjór fos fram framlag framlög frels frest freyj frumvarp fræ fræði fræðsl frétt fugl full fylgj fyll fyrirtæk fær færsl færð félag fígúr fógetan fólk föng för föt föð gall gallan gang garð gefn gei geir gest gild gjöf gjöld glugg gló gos gramm gre grei grein greind greining greiðsl grind grím grömm gáf gög gögn göll göng göt haf hag hags hald hei heimil heimild heimili heit helg herberg herr hit hljóm hlut hlutverk hlé hlí hlíð hol holt horf horn hraun hrepp hreyfing hring hrun hrí hugsun hvarf hyggj háskól hátt hátí hátíð hæf hætt hæð hól hólm hóp hópur höfund högg höll hús járn jökul kaff kafl kald kapp karl kass kaup kaupst kennar keppn kerf kerfi kirkj kjördæm kjöt klef klukk klædd klósett klúbb kon kosning kosningar kost kraf kraft krem kringl kröf kvadd kveðj kvöld kynn kynning kynnt kílómetr kór kök köll körl köss lamp laus lausn leikar leikhús leikur leið lent leys lif liggj lyfj lyk lykt lán læk lækn lækni læt lít lítil lítr lömb lönd löng lýs lýsing lýst magn mark mat mað maður meistar meistur menn mennt merkj mess metr mik mikil mikill mikl milljó milljón minjasafn miðil mjólk moll morgn mynd mál málaflokk mánu mánuð mæling mót mön mönn mörk mýr nafn naut nefnd nefndr notkun nót nöfn nýt nýting olí ork orlof pakk pakkan pappí parket pass plant plöt pok poll prest prestur próf pyls póst pökk púð rall rannsók rannsókn regl reikning reyk reynd ritar riðil riðl ráð ráðgjaf ráðherr ráðuneyt ráðuneyti ræk réttind ríkj róleg róm rödd rúll rúm safn saksóknar samb samband samfélag samgöng samning samstarf sekt sekúnd sel sending setj setning sjó sjóð sjóður sjúkdóm sjúkling sjúkrahús skap skat skatt skaut sker skil skild skiln skilyr skipt skipting skipulag skjal skort skoðun skrifstof skrá skurð skáld skáp skó skól skólan slys snei spo sprengj spur spurn spyrn spítal stadd staf ste stef stefnd stein stelp steypt stig stjór stjórn stjórnun stjörn stof stofn stofna stofnu stofnun strönd studd stund stuðning stykk stykkj styrk stærst stétt stíl stól stöng störf stöð stöðv svei sveit svif svik svip svæ svæð svæði syn syst sár sáttmál sæi sækj sæl sígarett sím sóf sók sól sós sót sög söng söngvar sýking sýni sýsl takmark tald talning tap tegund tekj tengsl tillög titil titl tjón tjöld tonn torg tré trén tungl tækj tækn tím tímabil tóm tónl tónlist töld tölv tún umræð upphæ upplýsing vagn vak vakt vald varðhald vatn vef vefur veg vegg veik veisl veiting veið verk verkef verkefn verktak verslun verðlaun verðmæt vesk vigt vinnumál vir virk virkjun viðr viðræð vog von vopn vottor vænting vél vík víking vín vísital yfirvald yfirvöld ábyrg áhrif ákvæð álit ári árá ástæð íbúð úrslit útvarp þeg þing þjálfar þjálfun þjó þjónust þol þrot þróun þág þátt
+H2 = afl akstur alt auk bak bakk ball band barn ber berg boll borgun bro brot bréf brögð brú bur burð bygg byggð byss bær bæt bætt bíó bókasafn bót börn búi búning búð drátt dæm dís dög efn efna eign eyj eyr fald fall fell feng ferl ferði fir fit fjá fjör fjörð flutt fló forset forð framkvæmd frí fulltrú fund fyrirtækj fædd félög fóget föll gef geng gengi ger gerð gjaf gjald glas got grill grip gru grá gull gæsl gæð gólf har heim heimt herj heyr hild hjálp hlaup hlið hug hver hverf hverfi hækka hækkun hæst höf höfn jakk ken kenn kennd kenni kennsl kjör kom kostn kver kvill kvæ kví kvör könn könnun lagð land laug laun legg leggj leidd lend lending lengd lest leyf lim lind list lið ljós loft lok læg lækkun líf lín lítill lög lögð mann marg markað mein menntun merk met meðfer minni mið miðj miðl mun mátt mæl móð múl nefn nes net neysl nám næm nótt nýj orð part plönt punkt pör raun rauð reit reið rekst rit rán rás rædd ræn ræt ræð rét rétt rík röð rún rúð rým sag sal sam samtök sand sem set sett sjá sjón skag ske skin skip sko skrif skrift skuld skyld skýr skýrsl slag slóð smí son speking spil stak stand starf starfsem stað stefn stell stoð stæ stæð stíg stór stö stök stökk stúlk sund svar sve sver svið sæt síð sód sókn sótt söl söm sýn sýning talsver talsverð teig tek tekn tengd tenging tog togar traust trygg trygging trú tíu tíð tók töl umferð umhverf val vall vand vang varp varð vei veit veld vell velt vernd veru verð vext vik vill vin vinn vinnsl viss vit við vor væg vær vís völl vör vörn vöxt yrð áætlun öflun ösk þjóð þætt þór
+HS = kak kall kjö kor korn krepp kyn kynj kút lang lau lei leik leikj leit litl lík pill prin troll
+P1 = afgreiðslu afmælis aftur akureyrar aldurs almanna almennings altaris alþingis alþjóða alþýðu angóra arnar atvinnuleysis auga auglýsinga augna auka austan austur axels baldurs bandaríkja banka bað beina bekkjar benedikts bifreiða birgis birki birtingar bjarna björgunar björgvins björns blaðamanna blóð botn braga breiðholts bretlands breytingar brjóst brott bruna brynjólfs byggingar byrjunar bólu bóta búnaðar doktors drullu dráttar dul dvalar eftirlits egils egypta eigin eignar eignarhalds eiríks eist eitur embættis epla erfða erlends evru evrópu fagnaðar fagott fagra fanga fata faxaflóa faðm feit felli fells ferðamanna fimleika finnboga fitu fiðlu fjalls fjarskipta fjárfestingar fjármagns fjólu fjórðungs fjósa fjölbrauta fjölbreyti fjölbýlis fjölnis fjölskyldu flatar flokks flokkunar flugelda flugmála flugslysa flugvalla flutninga flutnings flís flótta forsætis framhaldsskóla frammi friðar friðjóns friðleifs friðriks frjáls frétta fréttamanna fugla fulltrúa funda fylgdar fylgi fylkis fyrirkomu fyrirsvars fyrirtækja fyrningar fyrra fæðingar félagsmála fín fógeta fólks fóstur föstu föður gaman gengis gerðar gesta getnaðarvarnar geð gigtar gildis gisti gjald gler gos greiðslu grind grundvallar grunn gríms grímu gróður gunnars gunnlaugs guðjóns guðmunds guðna gær gæslu gígavatt gísla göngu hafnarfjarðar halldórs hallgríms handa handfæra hannes hauks hefð heilbrigðis himin hita hjalta hjarta hjálpar hjálpræðis hjóna hjúkrunar hlaupa hliðar hljóm hlífðar hlíðar hnífa horn hrafns hraun hring hrossa hryðjuverka hrá hvala hveiti hverfis hvít hælis hæstaréttar höfuð hörku hún jafnréttis jakobs jogging jóhanns jóla jónas jóns jöfnunar kafla kammer kannabis kansellí karla karlmanns karls keflavíkur kennara kennslu keppi keppnis kerfis kerta kirkju kistu kjalarnes kjallara kjara kjarna kjarnorku kjartans kjarvals kjör kjöt kjúklinga klukku klám knattspyrnu knúts kommúnista kontra kosninga kristjáns kristni krists krydd kröfu kvenmanns kvenna kvikmynda kvóta kvöld kynlífs kárahnjúka kíló kímni kókos kópavogs köngulóar körfu landlæknis landsliðs lang laugar launa leifs leigu lengju leyfis leyni leður lilla lista liðs ljósa logn lungna lyfja lykil lága lágmarks lárus lækjar læknis lögfræði lögreglu lúxus lýðræðis magnús malla megin meiri menntamála milli milljóna mjólkur morgun mosfells mynt móður naut neytenda njarð norðan norður næst odds olíu opnunar orku palestínu pappa pappírs patreksf peninga perlu plast polla popp pálma páls páska péturs pínu póst pönnu rafmagns rafns raforku ramma rauð regn reiknings reið rekstrar reykjanes reykjavíkur ris riðla rjóma ráðstöfunar ræðu ríkis rök rúllu salt sama sambýlis samgöngu samkeppnis samkomu samloku samninga samnings samskipta samstarfs samveru samvinnu sauðfjár sellerí september seðla sjálfstæðis sjávarútvegs sjónar sjúkra skaga skarphéðins skatta skipulags skipuleggj skjóls skoðana skrið skáld skíða skúla slit slor slysa smjör snjall snjó snorra sovét sprelli staf starfs starfsmanna stefnu stefáns stokk stuðnings stéttar stíg stúdenta stýri sumar sund suðurlands suðurnesja suðvestur svavars svefn sveins sveitarstjórnar sverris svo sykur sér sígarettu síldar síma síðar síðast sóda sófa sóknar sólar sölu sönnunar sýslu tann tekju tengda texta thors til timbur tinda tjarnar tjáningar topp torf trygginga tryggva tré trúverðug tungu tvöf tæki tækja tíma tómas tónleika umhverfis undan undir ungmenna upplýsinga uppsagnar upptöku uppá utan vafa varnarmála vatnsdeigs vatnsleysu vaxta veiga veitinga veiði verndar vestur vetrar vilhjálms vinstri virðisauka vitleysis við vá víðtæ ábyrgða áfanga áfrýjunar ágreinings ágústs áherslu áhorf áhrifa áhuga áhyggju ákvörðunar ákæru ál ánægju ásgeirs áður æfinga ísafjarðar íslands íþrótta öku örorku úrslita úrvalsdeildar út útgerðar þing þjónustu þrota þróunar þung þver þyngdar þórhalls þóris þórðar
+P2 = afla agúrku alda allsherjar anda andar arð at atlantshafs augn auðlinda aðal aðgangs aðildar bak ball ballar ballett banda barna barns baráttu ber berg beygingar bif bikar bið bjart blað blaða blá bol bollu borg borgar borgarstjórnar borð boð braut bret brota bráð bréf bréfa brúð byggða byggðar bæja bæjar bæn bíl bíó bók bóka bókmennta bú dag dal dans dansi dauð deilda deildar dreif drykkju dá dóm dóms dóttur dökk dýra efna efnahags efnis eftir egg ein einkennis eld eldhús elli enda endi engi erfið ey eyjólfs fag farþega fasta fasteigna fax fer fersk ferða fimm fimmtu fimmtudags finn fis fiski fiskveiði fiskvinnslu fjall fjalla fjarða fjár fjárhags fjárlaga fjölda fjölmiðla fjör fljót fljóts fljótsdals flot flug flugu flóa for foreldra foringja forn forstöðu forustu forystu foss fram framan framhalds framkvæmda framkvæmdar framleiðslu frið frysti frá fræði fræðslu frí full fullorðin fylli fyrir fyrr fá fátækra fé félaga félags fífl fíkni fíkniefna fórn fórnar fót föl gagn gagna galla gang garð gas gatna gegn geim geir geisla ger gervi getnaðarvarna gjaldeyris gjá gjör gleði glugga glæpa golf grafar grafík greinar grill grund grunnskóla grá græn gríðar gul gull guð guðs gíga gítar gúmmí haf hafnar hafsteins hag hagfræði hamingju hand harð harðar hegningar heil heila heildar heilsu heim heimilis heims heimsmeistara heiðar heiðurs helga hest hey hjálm hjóla hljóð hlut hlutabréfa hnefa hrað hraða hrein hrepps hryðju hug hugar hund hval há hádegis hálf hár háskóla hæfi hæsta héraðs hól höfuðborgar högg hús húsa ill ingólfs innan innanlands inter iðn iðnaðar jafn jarð já júlíus kaf kaffi kalk kant kapp kast katta kaup kefl kenni kerlinga kinn kjól kjöl klauf klaufa klór klósett kol kola korn kort kostnaðar krabba krabbameins kraft krafta kringlu kristins kross krónu kulda kven kveðju kyn kynferðis kyns kyrr kyrra kæru kærumáls kór laga land landa lands langa laugardags lax leik leikmanna leiks leikskóla leið lestar liða ljós loft loftslags loka lág lán lána láns lát lækna létt líf lífeyris lífs lík lófa lög mangó mann mannkyns mannréttinda markaðs mat matar mats matvæla mega megrunar meistara menningar mennta met með meðal mikil minni minnis mið moll munn myllu mynd mynda mál máls mánu mátt mót mögu mý nafn nefndar nei net neyðar niður ná nágranna náms náttúru nær nú ný odd of ofan ofur opin orð orða persónu pillu prent pressu presta próf páfa píanó radar raf ragn ragnars rall rang rannsókna rannsóknar raun refsi reglu reykja rit ráð ráða ráðherra rétt réttar ró róberts rúm safn sagn sak saka sakar salmonellu samfélags sand sann selló sendi sigur sið sjálf sjálfs sjávar sjávarút sjó sjónvarps skap skatt skaða skaðabóta skemmti skil skila skipti skipu skjal skjá skor skot skrif skrifstofu skuld skóla slökkvi slökkviliðs smá snæ snæfells spari spurninga spá stað stein steingríms stjórn stjórnar stjórnmála stjórnsýslu stofn strand strák styrk stór sunnu sunnudags suður svart svein sveita sveitar sviðs sví svína sál sól sögu söng sýni sýr tak tal tals tangó tap tauga tjald togara traust trillu trú tungl tví tá tækni tékk tón tónlistar tölu tölvu umboðs umferðar ung upp val vals van vanda vanillu vara varð vatns vef veg veik vel velferðar verk verka verslunar veð veður vin vinnu vist von vopna vor vél vísinda víta vöru yfir áfrýj ágúst ár ára árangurs árs ást ástar át ævi íbúða íbúðar íhalds ísa íslandsmeistara ól ólafs óskars öldu öryggis úr úrvals útvarps þak þjóð þjóðar þol þor þriðju þrá þrí þátt þátta þórs
+// END COMPOUNDS
+
+[pre]
+einhv > einkv
+0 > · / #_
+// last member, then the first, then the middle ones of three
+0 > · / {V}{C}*_{H1}{END}?# | {V}{C}*~s_{HS}{END}?# | ·{P2}_{H1}{END}?# | ·{P2}_{H2}{END}?#
+0 > · / ·{P1}_{L}{L}{L} | ·upp_{C}
+0 > · / {V}{C}*_{H1}{END}?s?· | ·{P2}_{H2}{END}?s?·
+0 > · / {V}{L}*_(þ|h)
+0 > · / {V}{C}*_(leg|laus|sem|skap|dóm|rík|ferð|semd)({END})# | _tíu#
+// stems in f and kv- stand at the beginning of a member
+0 > · / {V}{C}*_{F} | [nmlðgkst]_(far|för|for)
+hö·fund > höfund
+0 > · / [áóúíbdðfglmnprtv]_kv[æaeéiíö]
+0 > · / {V}{C}*~s_{T} | {V}{C}*s_{TS}
+// prefixes: af- before a consonant (not afl "power", aftur), sam-, fram-, um-, á-, ó-
+0 > · / ·af_(lé|le|lo|lá|læ|ná|ne|no|r|k|b|g|d|m|v|p|s|f|tak|tök|þ|h) | ·að_[bdfghkmpstv] | ·fram_[bdðfghjklnprstvþ]
+0 > · / ·sam_[bdfgkrvsþ] | ·sam_t[aeéiíoöuúýæjr] | ·um_[ðfghjklrstvþ]
+0 > · / ·aðal_{C} | ·meðal_{C} | ·fjöl_[bfghkmnrstvþ] | ·al_k[ouv] | ·(all|full|gull|fjall|hall|tröll|hroll)_[bdfghkmrtvþ]{L} | ·(mó|ró|ú)t_t[aæö][kl]
+0 > · / ·á_(kv|kæ|kaf|kær|klag|tek|tak|tæk|stand|stæð|skor|skil|sak) | ·ó_(kv|kr|kunn|ta|tr|tæ|per|stö|sta|stæ|ski|skap|ský|sp|sn|sa|f)
+··· > ·
+·· > ·
+fis·k > fisk
+hug·s > hugs
+ver·k > verk
+·fræn > f·ræn / (lí|ra|sta)_
+karöfl > karöffl
+unum > onum / {V}{L}*_#
+g > gv / ·_uð
+// loans and pet names in ll [l]: rúlla, balli, trilla, milljón
+ll > λ / {LL}_{V} | {LL}_j | ·{C}*(ba|gri|tri|nú|pú|ra|kna)_# | bo_[au] | mi_(j|ib|is|il|im) | ho_[ae] | do_a | ko_eg | to_er
+
+// clusters lose their middle consonant
+z > s
+w > v
+b > 0 / m_[dst]
+ð > 0 / r_[ln]
+f > 0 / _l[dt] | l_[dtn] | r_[ðlnt] | r_st
+fn > m / _[dt]
+g > 0 / _l[dt] | _gl[dt] | l_[dtn] | r_[ðntl]
+gg > 0 / _l[dt]
+kn > n / _t
+k > 0 / [rls]_(t|st) | n_t
+s > 0 / t_nt
+rnt > nt
+rns > rs
+tns > ss
+gagn > gaγ / ·_·?[frkg]
+jafn > jaπ / ·_·?[mv]
+t > 0 / s_k | _ns#
+// vowels before ng, nk
+a > á / _n[gk]
+e > ei / ~[aáeoóuú]_n[gk]
+i > í / ~[eaá]_n[gk]
+o > ó / _n[gk]
+u > ú / ~a_n[gk]
+y > ý / ~e_n[gk]
+ö > au / _n[gk]
+n > ŋ / _g[dtsln] | _g·k
+ŋg > ŋ
+gn > ŋ / _(d|t|st)
+ggn > ŋ / _(d|t|st)
+// vowels before gi
+a > æ / _g[iíj]
+e > ei / ~[aáeoóuú]_g[iíj]
+i > í / ~[eaá]_g[iíj]
+y > ý / ~e_g[iíj]
+ö > au / _g[iíj]
+// g is silent after á ó ú before a, u
+g > 0 / [áóú]_[aur]
+g > 0 / ú_i
+// the article after á, ú: ánni, kúnni
+nn > N / ·{C}*[áú]_(i|a|ar|anna|um)#
+
+[map]
+// of two rules that fit, the longer wins, then the first: the special cases stand before the general ones
+· > ·
+a > a
+á > a͡u
+au > ø͡y
+b > p
+bb > pː
+c > k
+c > s / _[eiy]
+ch > k
+ck > h k
+d > t
+dd > tː
+ð > ð
+ð > θ / _k | _·h
+e > ɛ
+ei > e͡i
+ey > e͡i
+é > j ɛ
+é > ɛ / (·h|·g|·k|j|sk|gg|kk)_
+f > v
+f > f / ·_ | _[stkfþ] | ·[sp]_ | _·[sf] | [sptkx]_ | ·a_rík
+ff > fː
+f > p / _[ln]
+f > f / ó_i | [mnl]_l
+g > k
+g > c / ·_{J} | {C}_{J} | ŋ_{J}
+gj > c
+gj > j / {V}_
+g > j / {V}_[ij]
+g > c / {V}_e | ó_í
+g > k / {V}_[úó]
+gi > j ɪ / {V}_
+gí > j i / {V}_
+g > x / {V}_[ts]
+gg > kː
+gg > cː / _{J}
+ggj > cː
+gg > x / _t
+gg > ɣ / _ð
+g > x / {V}_·[sfh]
+g > ɣ / {V}_{V} | {V}_[ðrvm] | {V}_# | {V}_· | {V}_d
+h > h
+hj > ç
+h > ç / _é
+hv > kʰ v
+hl > l̥
+hn > n̥
+hr > r̥
+i > ɪ
+í > i
+í > i j̯ / _[aeuoáóú]
+j > j
+k > k
+l·l > l̯ ·
+γ > k̯
+π > p̯
+t·t > · tʰ
+k·g > · k
+k·k > · kʰ
+k·k > · cʰ / _{J}
+k > cʰ / ·_{J}
+k > kʰ / ·_
+k > c / _{J}
+kj > c
+kj > cʰ / ·_
+kk > h k
+kk > h c / _{J}
+kkj > h c
+k > h k / {V}_[ln]
+k > x / {V}_t
+kk > x / _t
+l > l
+ll > t l
+λ > lː
+ll > l / _[dgsn]
+l > l̥ / _[ptk]
+ll > l̥ / _t
+l > l̥ / [pbtdkgfs]_# | [pbtdkgfs]_·[ptkfsbdgþh]
+ll > t l̥ / _# | _·[ptkfsbdgþh]
+m > m
+mm > mː
+m > m̥ / _[ptk]
+mm > m̥ / _t
+n > n
+nn > nː
+N > nː
+n > n̥ / _t
+nn > n̥ / _t
+nn > t n̥ / [áíóúýæ]_# | au_# | e[iy]_#
+nn > t n / [áíóúýæ]_ | au_ | e[iy]_
+n > n̥ / [bdgkptfs]_# | [bdgkptfs]_s# | [bdgkptfs]_·[ptkfsbdgþh]
+rn > r t n
+rn > r n / _d
+rn > r t n̥ / _# | _·[ptkfsbdgþh]
+rl > r t l
+rl > r t l̥ / _# | _·[ptkfsbdgþh]
+ng > ŋ k
+ng > ɲ c / _{J}
+ngj > ɲ c
+nk > ŋ̥ k
+nk > ɲ̥ c / _{J}
+nkj > ɲ̥ c
+ŋ > ŋ
+ŋ > ŋ̥ / _t
+o > ɔ
+ó > o͡u
+p > p
+p > pʰ / ·_
+pp > h p
+p > h p / {V}_[ln]
+p > f / {V}_t
+pp > f / _t
+ph > f
+q > k
+qu > k v
+r > r
+rr > rː
+r > r̥ / _[ptks] | _·[ptkshf]
+s > s
+ss > sː
+sl > s t l
+sn > s t n
+s·l > s · t l
+s·s > s ·
+r·r > r̯ ·
+f·v > · v
+t > t
+t > tʰ / ·_
+tt > h t
+t > h t / {V}_[ln]
+u > ʏ
+u > ʏ͡i / _gi
+ú > u
+v > v
+x > k s
+y > ɪ
+ý > i
+þ > θ
+æ > a͡i
+o > ɔ͡i / _gi
+ö > œ
+ø > œ
+ä > ɛ
+ü > ʏ
+å > ɔ
+
+[stress]
+initial
+
+[final]
+// the second member of a compound has the secondary stress
+%{SV} > ˌ{SV} / {SV}{K}*·{K}*_
+// a stressed vowel is long before one consonant or none, and before p t k s + v j r; before gi it is a short diphthong
+ˈ{SV} > ˈ{SV}ː / _# | _·{K} | _(p|t|k|s)· | _·{SV} | _{K}# | _{K}·{SV} | _{SV} | _{K}{SV} | _(p|t|k|s)(v|j|r)
+ˌ{SV} > ˌ{SV}ː / _# | _{K}# | _{SV} | _{K}{SV} | _(p|t|k|s)(v|j|r)
+{LV} > {SV} / _j
+// á é í ó ú ý æ au ei stand in full syllables: suffixes and second members the lists above do not know
+%{FV} > ˌ{FV}ː / ({SV}|{LV}){K}+_# | ({SV}|{LV}){K}+_{SV} | ({SV}|{LV}){K}+_{K}{SV} | ({SV}|{LV}){K}+_{K}# | ({SV}|{LV}){K}+_(p|t|k|s)(v|j|r)
+{LV} > {SV} / _j
+· > 0
+
+[words]
+// function words: not stressed in a sentence
+og ɔːɣ
+að aːð
+í iː
+á auː
+af aːv
+er ɛːr
+en ɛn
+ef ɛːv
+sem sɛːm
+um ʏm
+við vɪːð
+til tʰɪːl
+frá frauː
+með mɛːð
+því θviː
+
+[num]
+%m
+0: núll
+1: einn
+2: tveir
+3: þrír
+4: fjórir
+5: fimm
+6: sex
+7: sjö
+8: átta
+9: níu
+10: tíu
+11: ellefu
+12: tólf
+13: þrettán
+14: fjórtán
+15: fimmtán
+16: sextán
+17: sautján
+18: átján
+19: nítján
+20: tuttugu[ og >>]
+30: þrjátíu[ og >>]
+40: fjörutíu[ og >>]
+50: fimmtíu[ og >>]
+60: sextíu[ og >>]
+70: sjötíu[ og >>]
+80: áttatíu[ og >>]
+90: níutíu[ og >>]
+100: hundrað[ >%and>]
+200: <%n< hundruð[ >%and>]
+1000: þúsund[ >%and>]
+2000: <%n< þúsund[ >%and>]
+1000000: ein milljón[ >%and>]
+2000000: <%f< milljónir[ >%and>]
+1000000000: einn milljarður[ >%and>]
+2000000000: << milljarðar[ >%and>]
+// og before the last group: hundrað og fimm, hundrað tuttugu og fimm, hundrað og tuttugu
+%and
+1: og =%m=
+20: og tuttugu
+21: =%m=
+30: og þrjátíu
+31: =%m=
+40: og fjörutíu
+41: =%m=
+50: og fimmtíu
+51: =%m=
+60: og sextíu
+61: =%m=
+70: og sjötíu
+71: =%m=
+80: og áttatíu
+81: =%m=
+90: og níutíu
+91: =%m=
+%n
+1: eitt
+2: tvö
+3: þrjú
+4: fjögur
+5: =%m=
+20: tuttugu[ og >>]
+30: þrjátíu[ og >>]
+40: fjörutíu[ og >>]
+50: fimmtíu[ og >>]
+60: sextíu[ og >>]
+70: sjötíu[ og >>]
+80: áttatíu[ og >>]
+90: níutíu[ og >>]
+100: eitt hundrað[ >%and>]
+200: << hundruð[ >%and>]
+%f
+1: ein
+2: tvær
+3: þrjár
+4: fjórar
+5: =%m=
+20: tuttugu[ og >>]
+30: þrjátíu[ og >>]
+40: fjörutíu[ og >>]
+50: fimmtíu[ og >>]
+60: sextíu[ og >>]
+70: sjötíu[ og >>]
+80: áttatíu[ og >>]
+90: níutíu[ og >>]
+100: hundrað[ >%and>]
+200: <%n< hundruð[ >%and>]
+
+[symbols]
+% = prósent
+& = og
++ = plús
+€ = evra
+$ = dalur
+£ = pund
+° = gráða
+= = jafnt og
+@ = hjá
+
+[abbrev]
+t.d = til dæmis
+þ.e = það er
+o.s.frv = og svo framvegis
+m.a = meðal annars
+kr = krónur
+nr = númer
+bls = blaðsíða
+u.þ.b = um það bil
+f.kr = fyrir krist
+e.kr = eftir krist
+
+[letters]
+a = auː
+b = pjɛː
+c = sjɛː
+d = tjɛː
+e = ɛː
+f = ɛfː
+g = cɛː
+h = hauː
+i = ɪː
+j = jɔːð
+k = kʰauː
+l = ɛtl
+m = ɛmː
+n = ɛnː
+o = ɔː
+p = pʰjɛː
+q = kʰuː
+r = ɛrː
+s = ɛsː
+t = tʰjɛː
+u = ʏː
+v = vafː
+w = tʰvœːfalt vafː
+x = ɛks
+y = ʏfsɪlɔn ɪː
+z = sɛːta
+
+[units]
+// words: Unicode CLDR, common/main (Unicode-3.0)
+km = kílómetri, kílómetrar
+m = metri, metrar
+cm = sentimetri, sentimetrar
+mm = millimetri, millimetrar
+kg = kílógramm, kílógrömm
+g = gramm, grömm
+mg = milligramm, milligrömm
+l = lítri, lítrar
+ml = millilítri, millilítrar
+m² = fermetri, fermetrar
+km² = ferkílómetri, ferkílómetrar
+km/h = kílómetri á klukkustund, kílómetrar á klukkustund
+°C = gráða á Celsíus, gráður á Celsíus

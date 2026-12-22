@@ -1,0 +1,772 @@
+// Javanese in Latin letters (spelling of 1973 and later), the Surakarta/Yogyakarta standard.
+// Sources: Wikipedia "Javanese language" (phonology, stress) and "Javanese orthography" (letters and their names);
+// Google language-resources jv/data/lexicon.tsv (Apache 2.0) as the development list and for the exceptions below.
+// What the spelling does not show: plain e is ə (é and è are written in careful text only); a at the end of a word, and
+// in the open syllable before such an a, is ɔ; o is ɔ in closed syllables and before i, u; a final k is a glottal stop.
+// b d dh g j are written as plain voiced stops (their slack voice is not marked), t and d are dental.
+name = Javanese
+alias = jav jw jv-id
+script = Latn
+decimal = koma
+minus = min
+
+[classes]
+V = a e i o u é è ê ĕ å
+C = b c d f g h j k l m n p q r s t v w x y z ś
+// what may stand between two open syllables: one sound, or a stop with its nasal, and a glide or liquid after it
+ON = b c d dh g h j k l m n ny ng p r s t th w y mb mp nd ndh nt nth nc nj ngg ngk ngs nk ś ngś
+G = r l y w
+
+[map]
+a > a
+// loans: -ia (Indonesia), Indonesian -nya
+a > a / [iu]_# | [aeiouéè]ny_# | #_#
+a > ɔ / _# | _{ON}a# | _{ON}{G}a#
+å > ɔ
+â > a
+b > b
+b > p / _#
+c > t͡ʃ
+ch > t͡ʃ
+d > d
+d > t / _#
+dh > ɖ
+e > ə
+e > e / _#
+e > ɛ / _h#
+// at the start of a word e is e, but for these native beginnings
+e > ə / #_(ndh|ndi|nem|nom|mp|mb|ngg|mas|njing|nten|ncer|ling)
+e > e / #_
+é > e
+é > ɛ / _{C}# | _ng# | _{ON}è{C}#
+è > ɛ
+ê > ə
+ĕ > ə
+f > f
+g > ɡ
+g > k / _#
+h > h
+i > i
+i > ɪ / _{C}# | _ng#
+j > d͡ʒ
+k > k
+k > ʔ / {V}_# | {V}_(ake|aké|aken|akên)# | [eiouéè]_[eé]# | {V}_(ne|né|ku|mu|na|nya|ipun)# | {V}{C}+{V}_(an|i)#
+kh > x
+l > l
+m > m
+n > n
+n > ɲ / _[cj]
+n > ŋ / _k
+ng > ŋ
+ngg > ŋ ɡ
+ny > ɲ
+o > o
+// loans in -ologi, -onomi, -ografi
+o > o / _(log|nom|graf) | l_gi | n_mi
+o > ɔ / _{C}# | _(ng|th|dh)# | _{ON}[iu] | _{ON}o{C}# | _{ON}o(ng|th|dh)# | _{C}{C}
+o > ɔ / _{ON}an# | _{ON}[eé]#
+ò > ɔ
+ó > ɔ
+ô > o
+p > p
+q > k
+r > r
+s > s
+sy > ʃ
+// ꦱ of the aksara file, so that ꦱꦾ is not read as the digraph sy
+ś > s
+t > t
+th > ʈ
+u > u
+u > ʊ / _{C}# | _ng#
+v > f
+w > w
+x > k s
+x > s / #_
+y > j
+z > z
+ii > i
+nn > n
+mm > m
+ss > s
+tt > t
+ll > l
+pp > p
+' > ʔ
+
+[stress]
+penult [aeiouɔɛɪʊ]
+final
+
+[clitics]
+ing lan sing kang ingkang ka
+
+[words]
+km kilomˈɛtər
+kg kilˈoɡram
+cm sɛntimˈɛtər
+rp rupˈiah
+// Frequent words whose e, o or a the rules misread, or that keep a final k: from the Javanese pronunciation lexicon of
+// Google language-resources (https://github.com/google/language-resources, Apache 2.0; see NOTICE)
+Gorontalo ɡorontˈalo
+Jenewa d͡ʒənˈewa
+Karbala karbˈala
+Kiev kˈiɛf
+Kolkata kɔlkˈata
+Manchester meɲt͡ʃˈestər
+Massa mˈasa
+Melaka məlˈaka
+Nairobi nairˈobi
+Panama panˈama
+Parma pˈarma
+Perugia peruɡˈia
+Pisa pˈisa
+Potenza potˈenza
+Praha prˈaha
+Sevilla sefˈila
+Sibolga sibˈolɡa
+Singapura siŋapˈura
+Torino torˈino
+Toronto torˈonto
+Venesia fenesˈia
+Verona ferˈona
+Wina wˈina
+adegan aɖˈeɡan
+adikodrati adikodrˈati
+akademik akaɖəmˈɪk
+akan ˈakan
+akasa akˈasa
+alga ˈalɡa
+algoritma alɡorˈitma
+all ˈɔl
+anaké anˈaʔe
+andadosaken andadɔsˈakən
+angel ˈaŋɛl
+anggota aŋɡˈota
+aorta aˈorta
+area arˈea
+arkéolog arkeˈolok
+armada armˈaɖa
+arsitèk arsˈitɛk
+arsitèktur arsitˈeʔtʊr
+arteri artˈeri
+asosiasi asosiˈasi
+aspèk ˈaspɛk
+asteroid asterˈoɪt
+astronom astrˈɔnɔm
+atmosfer atmˈosfɛr
+atmosfèr atmˈosfɛr
+atom ˈatom
+awake awˈaʔe
+awaké awˈaʔe
+bagean baɡˈean
+baja bˈad͡ʒa
+bapaké bapˈaʔe
+bapanipun bɔpɔnˈipʊn
+beberapa bəbərˈapa
+beda bˈedɔ
+bedane bedˈane
+beksan bəʔsˈan
+bersenjata bərsəɲd͡ʒˈata
+biara biˈara
+bila bˈila
+bioinformatika bioinformatˈika
+biokimia biokimˈia
+biyasa bijˈasa
+biyen bˈijɛn
+boboté bɔbˈɔte
+bojone bod͡ʒˈone
+bojoné bod͡ʒˈone
+bola bˈola
+bottom bˈatəm
+brigade briɡˈaɖə
+cahya t͡ʃˈahjɔ
+cedhaké t͡ʃəɖˈaʔe
+cemeng t͡ʃˈemeŋ
+cendhèk t͡ʃənɖˈəʔ
+coklat t͡ʃˈoklat
+conto t͡ʃˈonto
+contoné t͡ʃontˈone
+dasanama dɔsɔnˈɔmɔ
+data dˈata
+dekade ɖekˈaɖə
+delta ɖˈelta
+dene dˈene
+dening dˈenɪŋ
+departemen ɖəpartəmˈɛn
+dependensi depəndˈensi
+der ɖˈɛr
+desa dˈesɔ
+dewa dˈewɔ
+dhaerah ɖaˈerah
+dhata dˈata
+dhewe ɖˈewe
+dheweke ɖewˈeʔe
+dhialèk ɖiˈalɛk
+dhiameter ɖiamˈetər
+dhistrik dˈistrɪk
+dhoktrin ɖˈoʔtrɪn
+dhémokrasi ɖemokrˈasi
+diabetes diabˈetəs
+dialek diˈalɛk
+diameter ɖiamˈetər
+didadekake didadeʔˈake
+didominasi didominˈasi
+digolongaké diɡɔlɔŋˈake
+dikelola dikəlˈola
+diklasifikasikaké diklasifikasikˈake
+diklompokaké diklɔmpɔʔˈake
+dikon dˈikon
+diktator diʔtˈatɔr
+dilakokaké dilakɔʔˈake
+dilebokake diləbɔʔˈake
+dilebokaké diləbɔʔˈake
+dioksida diɔʔsˈida
+dipandhegani dipanɖeɡˈani
+dipanggoni dipaŋɡˈoni
+diperang dipˈeraŋ
+diplomatik diplomˈatɪk
+diprodhuksi diproɖˈuksi
+diproklamasèkaké diproklamaseʔˈake
+dipuncariyosaken dipuɲt͡ʃarijɔsˈakən
+dipunwastani dipunwastˈɔni
+ditemokaké ditəmɔʔˈake
+ditujokaké ditud͡ʒɔʔˈake
+diwenehi diwenˈehi
+diwetokaké diwətɔʔˈake
+dodolan dɔdˈɔlan
+dolanan dɔlˈanan
+domestik ɖomˈestɪk
+dominan domˈinan
+dominasi dominˈasi
+dongèng dˈoŋeŋ
+donya dˈoɲɔ
+débat ɖəbˈat
+efek ˈefɛk
+elektron elˈektrɔn
+elektronik eleʔtrˈɔnɪʔ
+elevasi elefˈasi
+entèk əntˈɛʔ
+era ˈera
+etnik ˈetnɪk
+fasa fˈasa
+fase fˈasə
+fiksi fˈiʔsi
+filosofis filɔsˈɔfɪs
+fisika fisˈika
+fonem fˈonɛm
+formal fˈormal
+format fˈormat
+forum fˈorʊm
+fosfat fˈosfat
+fosil fˈosɪl
+fotosfèr fotˈosfɛr
+frazioni fraziˈoni
+fénoména fenomˈena
+gandha ɡˈanɖa
+garwa ɡˈarwɔ
+gaya ɡˈaja
+gen ɡˈɛn
+genetik ɡenˈetɪʔ
+genetika ɡenetˈika
+geografis ɡeoɡrˈafɪs
+gisiking ɡisˈiʔɪŋ
+glukosa ɡlukˈɔsa
+gobolka ɡɔbˈɔlka
+golongan ɡɔlˈɔŋan
+goreng ɡˈoreŋ
+hamlet hˈamlɛt
+has hˈɛs
+helium helˈiʊm
+hepatosit hepatˈosɪt
+het hˈɛt
+hidrogen hidrˈoɡɛn
+historis histˈorɪs
+ik ˈɪk
+ikan ˈikan
+jeroné d͡ʒərˈone
+juara d͡ʒuˈara
+juga d͡ʒˈuɡa
+jumrah d͡ʒˈumrɔh
+juta d͡ʒˈuta
+kacilakan kat͡ʃilˈakan
+kafein kafˈeɪn
+kaki kˈaki
+kalawarta kɔlɔwˈartɔ
+kaloroné kalorˈone
+kamakmuran kamaʔmˈuran
+kamardikan kamardˈikan
+kanggoné kaŋɡˈone
+kanti kˈanʈi
+kantong kˈanʈɔŋ
+kantor kˈantor
+kapten kˈaptɛn
+karakteristik karaktərˈistɪk
+karaton karˈaton
+karbohidrat karbohˈidrat
+karusakan karusˈakan
+karya kˈarjɔ
+kasehatan kasehˈatan
+katemoaken katəmɔˈakən
+kawentar kawˈentar
+kawicaksanan kawit͡ʃaʔsˈanan
+ke kˈə
+kekaroné kəkarˈone
+kelangan kelˈaŋan
+kerjasama kərd͡ʒasˈama
+kewan kˈewan
+kinarya kinˈarjɔ
+klasik klˈasɪk
+kodhe kˈɔɖə
+koleksi kolˈeksi
+kolesterol kɔlestərˈɔl
+koloni kolˈoni
+kolonialisme kolonialˈismə
+kolésterol kolestˈerol
+komentar kɔməntˈar
+komersial komersˈial
+komoditas komodˈitas
+komparatif komparˈatɪf
+kompetisi kompətˈisi
+kompleks kˈompleks
+komplit kˈomplɪt
+komplèks kˈompleks
+komponèn kɔmpˈɔnɛn
+komposer kɔmpˈɔsər
+komunikasi komunikˈasi
+komunitas komunˈitas
+kondhang kˈonɖaŋ
+kondhisi konɖˈisi
+kondisi konɖˈisi
+kondur kˈondʊr
+konsep kˈonsɛp
+konser kˈonsɛr
+konservasi konsərfˈasi
+konsonan konsˈonan
+konsèp kˈonsɛp
+kontroversi kontrofˈersi
+kontrovèrsi kontrofˈersi
+konvèktif konfˈektɪf
+koordinasi kɔɔrdinˈasi
+koperasi kɔpərˈasi
+koran kˈoran
+kosakata kosakˈata
+kosmologi kosmolˈoɡi
+kotamadya kotamˈadjɔ
+kowé kˈowe
+kreatif kreˈatɪf
+kulawarga kulɔwˈarɡɔ
+kurva kˈurfa
+kuthamadya kuʈɔmˈadjɔ
+kémawon kemˈawon
+label lˈabɛl
+laki lˈaki
+lakonet lakˈonɛt
+laporan lapˈoran
+lava lˈafa
+legal lˈeɡal
+legenda ləɡˈenɖa
+les lˈɛs
+limalas limˈɔlas
+listrik lˈistrɪk
+logika loɡˈika
+loroné lorˈone
+macapat mɔt͡ʃˈɔpat
+madya mˈadjɔ
+makmur mˈaʔmʊr
+man mˈɛn
+manajemen manad͡ʒəmˈɛn
+mandraguna mɔndrɔɡˈunɔ
+maneka manˈekɔ
+mangerteni maŋərtˈeni
+manggen mˈaŋɡɛn
+marcapada mart͡ʃɔpˈɔdɔ
+margalayu marɡɔlˈaju
+matematika matəmatˈika
+matématika matematˈika
+mbela mbˈelɔ
+mbiyen mbˈijɛn
+mboten mbˈɔtən
+medhia meɖˈia
+medium meɖˈiʊm
+mekanika mekanˈika
+melu mˈelu
+memper mˈempər
+menehi menˈehi
+mer mˈɛr
+mereka mərˈeka
+merlokaké mərlɔʔˈake
+merupakan mərupˈakan
+metal mˈetal
+meter mˈetər
+metode metˈoɖə
+metropolitan metropolˈitan
+model mˈoɖɛl
+modhal mˈoɖal
+modhèl mˈoɖɛl
+molekular molekˈular
+monde mˈonde
+monetèr mɔnətˈɛr
+monumen monˈumɛn
+morfem mˈorfɛm
+mrentah mrˈentah
+mriki mrˈiki
+mriksa mrˈiʔsɔ
+mroklamasèkaké mroklamaseʔˈake
+musik mˈusɪk
+nadha nˈaɖa
+nama nˈama
+narendra narˈendrɔ
+ndadekake ndadeʔˈake
+ndadosaken ndadɔsˈakən
+nduweni nduwˈeni
+nemtokaké nəmtɔʔˈake
+ngajokaké ŋad͡ʒɔʔˈake
+ngetokaké ŋətɔʔˈake
+nggedhekake ŋɡəɖeʔˈake
+nggoleki ŋɡolˈeʔi
+nglakokaké ŋlakɔʔˈake
+nglebokaké ŋləbɔʔˈake
+ngombé ŋˈombe
+ngritik ŋrˈitɪk
+ngrungokaké ŋruŋɔʔˈake
+nitrogen nitrˈoɡɛn
+njeblug ɲd͡ʒəblˈʊʔ
+njeroné ɲd͡ʒərˈone
+nol nˈol
+noman nˈɔmən
+normal nˈormal
+nukleat nuklˈeat
+nyariosaken ɲariɔsˈakən
+nyariyosaken ɲarijɔsˈakən
+nélakaken nəlaʔˈakən
+nélakaké nəlaʔˈake
+obyek ˈobjɛʔ
+oksida ɔksˈiɖa
+ombèn ˈombɛn
+ombènan ombˈenan
+ontran ˈontran
+oposisi oposˈisi
+ora ˈora
+ordo ˈordo
+organik ɔrɡˈanɪk
+organisme orɡanˈismə
+otonom otˈonom
+otoritas otorˈitas
+pados pˈados
+palakrama pɔlɔkrˈɔmɔ
+pambrontakan pambrontˈaʔan
+pamrentah pamrˈentah
+pancen pˈaɲt͡ʃɛn
+pandelengan pandəlˈeŋan
+pandhidhikan panɖiɖˈikan
+parlemen parləmˈɛn
+parlementer parləmˈentɛr
+pasca pˈast͡ʃa
+patriotik patriˈotɪʔ
+pekerja pəkərd͡ʒˈa
+penalti penˈalti
+pendhidhikan pənɖiɖˈikan
+penganten pəŋˈantɛn
+penonton pənˈonton
+pentas pˈentas
+per pˈɛr
+perangan perˈaŋan
+periode periˈoɖə
+persen pərsˈɛn
+personil pərsˈonɪl
+pertama pərtˈama
+peserta pəsərtˈa
+peta pˈeta
+pindho pˈinɖɔ
+planet plˈanɛt
+plasma plˈasma
+pola pˈola
+pop pˈop
+populasiné populasˈine
+populer popˈulɛr
+populèr popˈulɛr
+posisi posˈisi
+posisiné posisˈine
+positif posˈitɪf
+potensi potˈensi
+praktèk prˈaktɛk
+prodhuksi proɖˈuksi
+produk prˈoɖʊʔ
+produksi prɔɖˈuʔsi
+produsen prɔɖˈusɛn
+profésor prɔfˈesɔr
+promosi promˈosi
+proses prˈosɛs
+proyek prˈɔjɛʔ
+pucuking put͡ʃˈuʔɪŋ
+pulitik pulˈitɪk
+puncaké puɲt͡ʃˈaʔe
+période periˈode
+périodik periˈodɪʔ
+péta pˈeta
+ra rˈa
+racaké rat͡ʃˈaʔe
+radha rˈaɖa
+ramanipun rɔmɔnˈipʊn
+rasul rˈɔsʊl
+reaksi reˈaksi
+rekor rˈekɔr
+relatif relˈatɪf
+reptil rˈeptɪl
+resolusi resolˈusi
+respon rˈespɔn
+rezim rˈezɪm
+rohani rɔhˈani
+roman rˈoman
+rontok rˈɔntɔk
+rujukan rud͡ʒˈukan
+réformasi reformˈasi
+révolusi refolˈusi
+sacedhaké sat͡ʃəɖˈaʔe
+sadonya sadˈoɲɔ
+saiki saˈiki
+sajeroning sad͡ʒərˈonɪŋ
+sajeroné sad͡ʒərˈone
+sajrone sad͡ʒrˈone
+sajroning sad͡ʒrˈonɪŋ
+sakbeneré saʔbənərˈe
+sama sˈama
+sanepa sanˈepɔ
+sanesipun sanesˈipʊn
+saora saˈora
+sapriki saprˈiki
+saprotelon saprotəlˈon
+sarwa sˈarwɔ
+sawenèh sawˈenɛh
+se sˈə
+seda sˈedɔ
+seks sˈeks
+sektor sˈektɔr
+sel sˈɛl
+selama səlˈama
+semesta səməstˈa
+senator senˈator
+sengkéta səŋkˈeta
+senior senˈiɔr
+senopati senɔpˈati
+sensus sˈensʊs
+sentral sˈentral
+senyawa səɲˈawa
+seorang səˈɔraŋ
+sepakbola sepaʔbˈola
+serif sˈerɪf
+sesi sˈesi
+setara sətˈara
+singgasana siŋɡasˈana
+sinonim sinˈonɪm
+sintesis sintˈesɪs
+sintren sˈintrɛn
+sinétron sinˈetron
+sistém sˈistəm
+skenario skenarˈio
+sokan sˈokan
+soklat sˈoklat
+sopan sˈopan
+soré sˈore
+sosial sosˈial
+sosialisme sosialˈismə
+sowan sˈowan
+spektrum spˈektrʊm
+spesies spesˈiɛs
+spesifik spesˈifɪk
+statistika statistˈika
+strategi stratˈeɡi
+strategis stratˈeɡɪs
+stupa stˈupa
+sutradara sutraɖˈara
+suwene suwˈene
+swasta swˈasta
+sèktor sˈeʔtɔr
+tahta tˈahta
+taksih tˈaʔsɪh
+tanda tˈanda
+target tˈarɡɛt
+tatacara tɔtɔt͡ʃˈɔrɔ
+teater teˈatər
+teknis tˈeknɪs
+teknologi teknolˈoɡi
+teko tˈeko
+tekstil tˈekstɪl
+tektonik tektˈɔnɪk
+telepon teləpˈon
+televisi telefˈisi
+teori teˈori
+testis tˈestɪs
+tindakan tinɖˈakan
+tipe tˈipə
+topeng tˈopeŋ
+tosan tˈosan
+trek trˈɛk
+tresna trˈesnɔ
+tropis trˈopɪs
+tumindaké tumindˈaʔe
+turnamen turnˈamɛn
+tèknik tˈeknɪk
+téma tˈema
+téoréma teorˈema
+udakara udɔkˈɔrɔ
+ujug ˈud͡ʒʊʔ
+ulama ulˈama
+umrah ˈumrɔh
+unik ˈunɪk
+upacara upɔt͡ʃˈɔrɔ
+utek ˈutək
+valuta falˈuta
+van fˈɛn
+vena fˈena
+vertebrata fertəbrˈata
+veteran fetərˈan
+video fidˈeo
+volume folˈumə
+von fˈon
+vulkanik fulkˈanɪk
+wadya wˈadjɔ
+wadyabala wadjɔbˈɔlɔ
+warata warˈata
+warna wˈarna
+wataké watˈaʔe
+wateké watəkˈe
+wekdal wəʔdˈal
+wetan wˈetan
+widodari widɔdˈari
+wiracarita wirɔt͡ʃarˈitɔ
+with wˈɪt
+wohan wˈohan
+wohé wˈohe
+wolu wˈolu
+wolung wˈolʊŋ
+wonten wˈontən
+yaiku jɔˈiku
+yakuwi jɔkˈuwi
+yen jˈɛn
+yuswanipun juswɔnˈipʊn
+zona zˈona
+èfèk ˈefɛk
+èlèktron elˈeʔtrɔn
+èlèktronik elektrˈɔnɪk
+ètnik ˈetnɪk
+
+[num]
+0: nol
+1: siji
+2: loro
+3: telu
+4: papat
+5: lima
+6: enem
+7: pitu
+8: wolu
+9: sanga
+10: sepuluh
+11: sewelas
+12: rolas
+13: telulas
+14: patbelas
+15: limalas
+16: nembelas
+17: pitulas
+18: wolulas
+19: sangalas
+20: rong puluh
+21: selikur
+22: rolikur
+23: telulikur
+24: patlikur
+25: selawé
+26: nemlikur
+27: pitulikur
+28: wolulikur
+29: sangalikur
+30: <%link< puluh[ >>]
+50: sèket[ >>]
+60: sewidak[ >>]
+70: <%link< puluh[ >>]
+100: satus[ >>]
+200: <%link< atus[ >>]
+1000: sèwu[ >>]
+2000: <%link< èwu[ >>]
+10000/1000: << èwu[ >>]
+1000000: sayuta[ >>]
+2000000: <%link< yuta[ >>]
+10000000/1000000: << yuta[ >>]
+1000000000: samilyar[ >>]
+2000000000: <%link< milyar[ >>]
+10000000000/1000000000: << milyar[ >>]
+%link
+0: nol
+1: siji
+2: rong
+3: telung
+4: patang
+5: limang
+6: nem
+7: pitung
+8: wolung
+9: sangang
+
+[symbols]
+% = persèn
+& = lan
++ = tambah
+€ = euro
+$ = dolar
+£ = pon
+° = derajat
+= = padha karo
+
+[abbrev]
+lsp = lan sapanunggalané
+dr = dokter
+prof = profésor
+no = nomer
+km = kilomèter
+
+[letters]
+a = a
+b = be
+c = t͡ʃe
+d = de
+e = e
+f = ɛf
+g = ɡe
+h = ha
+i = i
+j = d͡ʒe
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ki
+r = ɛr
+s = ɛs
+t = te
+u = u
+v = fe
+w = we
+x = ɛks
+y = je
+z = zɛt
+
+[units]
+// words: Unicode CLDR, common/main (Unicode-3.0)
+km = kilometer
+m = meter
+cm = sentimeter
+mm = milimeter
+kg = kilogram
+g = gram
+mg = miligram
+l = liter
+ml = mililiter
+m² = meter pesagi
+km² = kilometer pesagi
+km/h = kilometer saben jam
+°C = derajat celsius

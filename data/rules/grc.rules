@@ -1,0 +1,284 @@
+// Ancient Greek, Attic of the 5th century BC (polytonic spelling).
+// Sounds: https://en.wikipedia.org/wiki/Ancient_Greek_phonology and the "5th BCE Attic" line that Wiktionary writes
+// ( https://en.wiktionary.org/wiki/Module:grc-pronunciation ): θ φ χ are aspirated stops, ζ is zd, η ω are ɛː ɔː, ει ου are eː uː,
+// υ is y, the diphthongs αι οι αυ ευ ᾳ ῃ ῳ keep their glide, and the accent is a pitch: acute on a short vowel á,
+// rising on a long one ǎː, circumflex âː. The accented vowel also gets the stress mark ˈ; a grave accent is the
+// lowered acute: ˈ without a pitch mark, and nothing on a word of one syllable (καὶ, τὸν).
+// What the spelling does not show is the length of α ι υ. A macron or breve is read when written; without one the
+// vowel is long under a circumflex or with an iota subscript, in the last syllable after an acute on a long penult
+// (χώρα, the accent rule excludes a short one there), and in the frequent endings listed below. Elsewhere it is short.
+// Numbers: https://en.wiktionary.org/wiki/Appendix:Ancient_Greek_numerals (Attic forms, neuter), μῡριάδες from https://en.wiktionary.org/wiki/μυριάς .
+name = Ancient Greek (Attic)
+alias = grc-att grc-x-attic
+script = Grek
+thousands = ,
+gold = grc_grek_broad
+
+[classes]
+V = α ε η ι ο υ ω ϊ ϋ
+VAC = ά έ ή ί ό ύ ώ ΐ ΰ
+VGR = ὰ ὲ ὴ ὶ ὸ ὺ ὼ ῒ ῢ
+// ʘ fills the places of ε and ο, which take no circumflex
+VCI = ᾶ ʘ ῆ ῖ ʘ ῦ ῶ ῗ ῧ
+// breathings: smooth is silent, rough is h
+A0 = ἀ ἐ ἠ ἰ ὀ ὐ ὠ
+A01 = ἄ ἔ ἤ ἴ ὄ ὔ ὤ
+A03 = ἂ ἒ ἢ ἲ ὂ ὒ ὢ
+A02 = ἆ ʘ ἦ ἶ ʘ ὖ ὦ
+A4 = ἁ ἑ ἡ ἱ ὁ ὑ ὡ
+A41 = ἅ ἕ ἥ ἵ ὅ ὕ ὥ
+A43 = ἃ ἓ ἣ ἳ ὃ ὓ ὣ
+A42 = ἇ ʘ ἧ ἷ ʘ ὗ ὧ
+A7 = α ε η ι ο υ ω
+// iota subscript
+S = α η ω
+S5 = ᾳ ῃ ῳ
+S51 = ᾴ ῄ ῴ
+S52 = ᾷ ῇ ῷ
+S53 = ᾲ ῂ ῲ
+S05 = ᾀ ᾐ ᾠ
+S051 = ᾄ ᾔ ᾤ
+S052 = ᾆ ᾖ ᾦ
+S053 = ᾂ ᾒ ᾢ
+S45 = ᾁ ᾑ ᾡ
+S451 = ᾅ ᾕ ᾥ
+S452 = ᾇ ᾗ ᾧ
+S453 = ᾃ ᾓ ᾣ
+Q = α ι υ
+K = β γ δ ζ θ κ λ μ ν ξ π ρ σ τ φ χ ψ ͱ ϝ
+QL = ᾱ ῑ ῡ
+QS = ᾰ ῐ ῠ
+// a vowel or diphthong at the start of a word, for the rough breathing
+VV = αι ει οι υι αυ ευ ηυ ου ωυ α ε η ι ο υ ω
+// phones
+VS = a e o i y
+VSac = á é ó í ý
+VSci = âː e o îː ŷː
+VSl = aː e o iː yː
+PV = a á aː ǎː âː ǎ â e é ě ê o ó ǒ ô i í iː ǐː îː y ý yː y̌ː ŷː ɛː ɛ̌ː ɛ̂ː ɔː ɔ̌ː ɔ̂ː eː ěː êː uː ǔː ûː i̯ u̯
+LAC = ɛ̌ː ɔ̌ː ěː ǔː
+PC = p t k pʰ tʰ kʰ b d ɡ m n ŋ r r̥ l s z h
+STOPV = b d ɡ
+M = p t k pʰ tʰ kʰ
+
+[text]
+// ὅ,τι is one word; the Greek question mark and the raised dot (a colon or semicolon)
+ὅ,τι > ὅτι
+; > \?
+; > \?
+· > ;
+
+[pre]
+// the accents and breathings of the composed letters are written after the letter: 1 acute, 2 circumflex, 3 grave,
+// 4 rough breathing, 5 iota subscript, 6 macron, 7 breve
+{VAC} > {V}1
+{VGR} > {V}3
+{VCI} > {V}2
+{A0} > {A7}
+{A01} > {A7}1
+{A02} > {A7}2
+{A03} > {A7}3
+{A4} > {A7}4
+{A41} > {A7}41
+{A42} > {A7}42
+{A43} > {A7}43
+{S5} > {S}5
+{S51} > {S}15
+{S52} > {S}25
+{S53} > {S}35
+{S05} > {S}5
+{S051} > {S}15
+{S052} > {S}25
+{S053} > {S}35
+{S45} > {S}45
+{S451} > {S}415
+{S452} > {S}425
+{S453} > {S}435
+{QL} > {Q}6
+{QS} > {Q}
+́ > 1
+͂ > 2
+̀ > 3
+̔ > 4
+̓ > 0
+ͅ > 5
+̄ > 6
+̆ > 0
+ῤ > ρ
+ῥ > ρ
+ς > σ
+ϲ > σ
+ϐ > β
+ϑ > θ
+ϕ > φ
+ϰ > κ
+ϱ > ρ
+{VV}4 > ͱ{VV}
+4 > 0
+// a grave on a word of one syllable is no accent
+3 > 0 / #{K}*{VV}_5?{K}*#
+// Length of α ι υ (6 = long), found on the development words of the gold and general knowledge; no dictionary was opened.
+// Endings, by the place of the accent:
+α > α6 / [ιρ]1_ν?# | 1{K}*ρ_ν?# | [ιε]1_σ# | 1{K}*[ρσλμξψ]_σ# | ι1τ_σ# | τα1τ_σ# | [αιεη]1ν_σ#
+α > α6 / [ιρ]_1ν?# | {K}_1σ#
+// participles in -σας -σασα
+α > α6 / σ_1?σ[αηι]
+// the old genitive plural in -άων
+α > α6 / _1ων#
+// -ίτης, verbs in -ύω -ύνω -ίνω -υμι
+ι > ι6 / ~[αεου]_1τη[σν]?# | ~[αεου]_1του# | ~[αεου]_1τισ# | ~[αεου]_1ν(ω|ομαι|εται|ειν|ει)#
+υ > υ6 / ~[αεηο]_1(ω|ομαι|εται|ειν|ει)# | ~[αεηο]_1ν(ω|ομαι|εται|ειν|ει)# | ν_1?μι#
+// stems
+υ > υ6 / χρ_[123]?σ | ψ_[123]?χ | λ_[123]?π | μ_[123]?θ | θ_[123]?μ | #κ_[123]?ρι | κ_[123]?μα | ισχ_[123]?ρ | δ_[123]?ν(ευ|ο) | #λ_[123]?[εο] | #λ_[123]?σ[αωοε] | ενυ_αλ | #ͱ_[123]?λ[ηα] | γρ_[123]?π | #μ_[123]?ρι | στ_[123]?λ | σκ_[123]?λ[οα] | ασ_[123]?λ | σ_[123]?κ[οω] | οδ_[123]?ρ[οε] | #ͱ_[123]?μ[εωα] | #π_[123]?(γ|θωθ|θαγ|θι) | #τρ_[123]?π | #μ_[123]?ων
+υ > υ6 / #εν_αλ
+ι > ι6 / #ν_[123]?κ | τ_[123]?μ | κ_[123]?νη | μ_[123]?μ | πολ_[123]?τ | χ_[123]?λιοι | #ψ_[123]?λ | κρ_[123]?ν[ωε] | κρ_[123]?β | #_[123]?ατρ | π_[123]?πτ | κρ_[123]?θ | ορν_[123]?θ | #σ_[123]?[τγ] | τρ_[123]?β | #σ?μ_[123]?κρ | #δ_[123]?ν[ηε] | #ͱ_[123]?μα | #π_[123]?ν | χρ_[123]?(στ|ω) | αστ_[123]?γ | ομ_[123]?λ[εοιη] | κυμ_[123]?ν
+α > α6 / πρ_[123]?(γ|ξ|σσ|ττ) | #ι6?_[123]?τρ | νε_[123]?ν | #λ_[123]?ο | #ν_[123]?ο | τρ_[123]?χυ | #_[123]?(ηρ|ερ|ετ) | #π_[123]?σ[ιηεω] | #πρ_[123]?[οεϋυ]
+62 > 2
+66 > 6
+
+[map]
+{V} > {MV}
+{V}1 > ˈ{MVac}
+{V}2 > ˈ{MVci}
+{V}3 > ˈ{MV}
+{V}6 > {MVl}
+{V}61 > ˈ{MVla}
+{V}63 > ˈ{MVl}
+{S}5 > {MS}i̯
+{S}15 > ˈ{MSa}i̯
+{S}25 > ˈ{MSc}i̯
+{S}35 > ˈ{MS}i̯
+αι > ai̯
+αι1 > ˈǎi̯
+αι2 > ˈâi̯
+αι3 > ˈai̯
+οι > oi̯
+οι1 > ˈǒi̯
+οι2 > ˈôi̯
+οι3 > ˈoi̯
+ει > eː
+ει1 > ˈěː
+ει2 > ˈêː
+ει3 > ˈeː
+υι > yː
+υι1 > ˈy̌ː
+υι2 > ˈŷː
+υι3 > ˈyː
+ου > uː
+ου1 > ˈǔː
+ου2 > ˈûː
+ου3 > ˈuː
+αυ > au̯
+αυ1 > ˈǎu̯
+αυ2 > ˈâu̯
+αυ3 > ˈau̯
+ευ > eu̯
+ευ1 > ˈěu̯
+ευ2 > ˈêu̯
+ευ3 > ˈeu̯
+ηυ > ɛːu̯
+ηυ1 > ˈɛ̌ːu̯
+ηυ2 > ˈɛ̂ːu̯
+ηυ3 > ˈɛːu̯
+ωυ > ɔːu̯
+ωυ1 > ˈɔ̌ːu̯
+ωυ2 > ˈɔ̂ːu̯
+ωυ3 > ˈɔːu̯
+β > b
+γ > ɡ
+γ > ŋ / _[κγχξμ]
+δ > d
+ζ > zd
+θ > tʰ
+κ > k
+// the preposition ἐκ takes the voice and breath of the next consonant
+κ > ɡ / #ε_[βδγ]
+κ > kʰ / #ε_[θφ]
+λ > l
+μ > m
+ν > n
+ξ > ks
+π > p
+ρ > r
+ρ > r̥ / #_
+ρρ > r̥r̥
+σ > s
+τ > t
+φ > pʰ
+χ > kʰ
+ψ > ps
+ͱ > h
+ϝ > w
+ϙ > k
+ϟ > k
+ϻ > s
+ϳ > j
+
+[classes]
+MV = a e ɛː i o y ɔː i y
+MVac = á é ɛ̌ː í ó ý ɔ̌ː í ý
+MVci = âː ê ɛ̂ː îː ô ŷː ɔ̂ː îː ŷː
+MVl = aː e ɛː iː o yː ɔː iː yː
+MVla = ǎː é ɛ̌ː ǐː ó y̌ː ɔ̌ː ǐː y̌ː
+MS = aː ɛː ɔː
+MSa = ǎː ɛ̌ː ɔ̌ː
+MSc = âː ɛ̂ː ɔ̂ː
+
+[post]
+s > z / _(b|d|ɡ|m)
+// the last syllable is long after an acute on a long penult
+{VS} > {VSl} / ({LAC}|ǎi̯|ǒi̯|ǎu̯|ěu̯|ɛ̌ːu̯){PC}*_{PC}*#
+
+[stress]
+// a second accent comes from an enclitic after the word (ὄνομά σου)
+keep = first
+none
+
+[num]
+1: ἕν
+2: δύο
+3: τρία
+4: τέτταρα
+5: πέντε
+6: ἕξ
+7: ἑπτά
+8: ὀκτώ
+9: ἐννέα
+10: δέκα
+11: ἕνδεκα
+12: δώδεκα
+13: τρεισκαίδεκα
+14: τεσσαρεσκαίδεκα
+15: πεντεκαίδεκα
+16: ἑκκαίδεκα
+17: ἑπτακαίδεκα
+18: ὀκτωκαίδεκα
+19: ἐννεακαίδεκα
+20: εἴκοσι[ καὶ >>]
+30: τριᾱ́κοντα[ καὶ >>]
+40: τετταράκοντα[ καὶ >>]
+50: πεντήκοντα[ καὶ >>]
+60: ἑξήκοντα[ καὶ >>]
+70: ἑβδομήκοντα[ καὶ >>]
+80: ὀγδοήκοντα[ καὶ >>]
+90: ἐνενήκοντα[ καὶ >>]
+100: ἑκατόν[ καὶ >>]
+200: διᾱκόσια[ καὶ >>]
+300: τριᾱκόσια[ καὶ >>]
+400: τετρακόσια[ καὶ >>]
+500: πεντακόσια[ καὶ >>]
+600: ἑξακόσια[ καὶ >>]
+700: ἑπτακόσια[ καὶ >>]
+800: ὀκτακόσια[ καὶ >>]
+900: ἐνακόσια[ καὶ >>]
+1000: χῑ́λια[ καὶ >>]
+2000: δισχῑ́λια[ καὶ >>]
+3000: τρισχῑ́λια[ καὶ >>]
+4000: τετρακισχῑ́λια[ καὶ >>]
+5000: πεντακισχῑ́λια[ καὶ >>]
+6000: ἑξακισχῑ́λια[ καὶ >>]
+7000: ἑπτακισχῑ́λια[ καὶ >>]
+8000: ὀκτακισχῑ́λια[ καὶ >>]
+9000: ἐνακισχῑ́λια[ καὶ >>]
+10000: μῡ́ρια[ καὶ >>]
+20000/10000: << μῡριάδες[ καὶ >>]

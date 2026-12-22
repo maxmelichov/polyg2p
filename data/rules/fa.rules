@@ -1,0 +1,228 @@
+// Persian (fa), the standard of Iran (Tehran). Sources: J. R. Perry & S. Kaye, "Persian Phonology" (1997); G. Windfuhr & J. R.
+// Perry, "Persian and Tajik" in The Iranian Languages (2009); B. Mahootian, Persian (1997), ch. 3 (stress); Wikipedia
+// "Persian phonology".
+// The script leaves a e o and the ezafe out, and و ی ا stand for several sounds. The file reads the *sounded spelling* that the
+// reading model (fa.g2p, src/reader.rs) writes: one letter for one sound
+//   ٲ ɑ  ې i  ۇ u  ۆ o  ڤ v  ي j  ء ʔ  ٱ an  ٮ silent, the short vowels as marks َ a ِ e ُ o, ّ doubled.
+// A text with the marks written by its author is read too. Bare text without the model is guessed (a between consonants).
+// ow (دولت) is written o, as Tehran says it and espeak writes it. Stress: last syllable of the word without its enclitics;
+// verbs have it on می- نمی- نـ بـ.
+name = Persian
+alias = fas pes per fa-ir
+script = Arab
+gold = fas_arab_broad fas_arab_narrow
+decimal = مُمَيِّز
+minus = مَنفې
+thousands = ,
+
+[classes]
+A = َ ِ ُ
+K = ب پ ت ث ج چ ح خ د ذ ر ز ژ س ش ص ض ط ظ ع غ ف ق ک گ ل م ن ه ڤ ي ء
+N = ٲ ې ۇ ۆ
+P = a e o ɑ i u
+C = b p t s d͡ʒ t͡ʃ h x d z r ʒ ʃ ʔ ɢ f k ɡ l m n v j ŋ
+// past stems, whose personal endings have no stress
+PS = کَرد رَفت شُد بۇد گُفت دٲشت دٲد زَد دېد خُرد خۇرد ٲمَد آمَد نِشَست گِرِفت تَڤٲنِست خٲست خٮٲست دٲنِست پُرسېد رِسېد کِشېد خَرېد فَهمېد شِنېد گُذَشت گُزَشت بُرد نِڤِشت سٲخت ٲڤَرد آڤَرد اُفتٲد فِرِستٲد
+// nouns that end in am, not "my"
+AM = مُنَزز مُهتَر قَد آد ٲد قَل مَري مَرْي ءٲل عٲل هَر حَر مُسلِ مُجَسس مُسَمم مُقَدد مُءَزز شِک دِره خُرر رُست سِت مُهَرر مُهک مُستَهک سَن مٲت خٲت هٲت پَرچ اَءز ءَءز عَز بَلق
+// nouns that end in eman
+MAN = سٲخت پٲرت پٲرل پٲنس مُبل چېد زٲي پُرس
+// present and past stems that take the negative and the subjunctive prefix
+VS = kon kard raft rav bud bɑʃ dɑʃt dɑr ʃod ʃav did bin ɡoft ɡu ɡujad dɑn dɑd deh dah ɑmad ɑj xɑst xɑh tavɑn xord xor ɡereft ɡir zad zan ɡozɑʃt ɡozɑr res fahm neveʃt nevis xun xɑn ferest baxʃ kɑr ʃen mɑn mir juft oft parid par porsid pors ʃo ro de ɡi koʃ bar bord xar xarid
+
+[pre]
+// the word و: the reading o or va
+ۆ{A} > ۆ / #_#
+ڤ > ڤَ / #_#
+ي > ی / #_#
+(ي|ى) > ی / _##
+ك > ک
+ة > ت
+// the doubling mark stands after the vowel mark in canonical order
+{A}ّ > ّ{A}
+{K}ّ > {K}{K}
+// the prefixes of the verb
+0 > · / #مې_‌ | #نِمې_‌
+0 > · / #مې_{K}{*}*(َم|َد|ېم|ېد|َند)#
+// enclitics without stress: my, his, our ..., am, are; the endings of the past tense after its stem
+0 > · / {*}{*}*({K}|{N}|ٮ|ٮِ)_‌(ء|ٮ)?(َم|َت|َش|ېم|ېد|َند|َست)#
+0 > · / {*}{*}*{K}_َش# | {K}~{AM}_َم# | {*}{*}*ٮِ_‌?(ء|ٮ)?َم#
+0 > · / {*}{*}*{K}~{MAN}_ِمٲن# | {*}{*}*{K}_ِ(تٲن|شٲن)#
+0 > · / {PS}_(َم|َند|ېم|ېد)#
+// adverbs in -an (لطفاً)
+0 > · / _ٱ#
+0 > · / {*}{*}*ٲ_ي(َم|َش|ِمٲن|ِتٲن|ِشٲن)#
+‌ > 0
+// the ezafe
+0 > · / {*}{*}*({K}|ٲ|ۇ|ۆ|ې)_ي?ِ# | {*}{*}*(ٮ|ِٮ|ٮِ)_يِ#
+
+[map]
+ب > b
+پ > p
+ت > t
+ث > s
+ج > d͡ʒ
+چ > t͡ʃ
+ح > h
+خ > x
+د > d
+ذ > z
+ر > r
+ز > z
+ژ > ʒ
+س > s
+ش > ʃ
+ص > s
+ض > z
+ط > t
+ظ > z
+ع > ʔ
+ع > 0 / #_
+غ > ɢ
+ف > f
+ق > ɢ
+ک > k
+گ > ɡ
+ل > l
+م > m
+ن > n
+ه > h
+ڤ > v
+ي > j
+ء > ʔ
+ء > 0 / #_
+ئ > ʔ
+أ > ʔ
+أ > 0 / #_
+ؤ > ʔ
+ٲ > ɑ
+آ > ʔɑ
+آ > ɑ / #_
+ې > i
+ۇ > u
+ۆ > o
+ٱ > an
+ٮ > 0
+َ > a
+ِ > e
+ُ > o
+ْ > 0
+ً > an
+· > ·
+// bare spelling
+ا > ɑ
+ا > 0 / #_[َُِ] | #_[ویې]
+ا > a / #_{K}
+اً > an
+و > v / #_ | _{A} | [ای]_ | _[ای]
+و > u
+ی > i
+ی > j / #_ | _{A} | [اوی]_ | _[او]
+ه > e / {K}_#
+
+[post]
+// no word begins with two consonants
+0 > e / #{C}_{C}
+n > ŋ / _[kɡ]
+n > m / _b
+
+[stress]
+mono = yes
+// yes, perhaps, must, even, but, if, why: stressed at the start
+first / #ʃ_jad# | #b_jad# | #h_ttɑ# | #v_li# | #ʔ?_mm?ɑ# | #b_le# | #t͡ʃ_rɑ# | #j_ʔni# | #x_jli# | #b_rxi# | #h_mt͡ʃenin# | #h_mt͡ʃonin# | #h_rt͡ʃe# | #_ɡart͡ʃe# | #_ɡar# | #_ɡe# | #b_ʔzi# | #m_ɡar# | #z_rɑ#
+first / #{C}?_{C}*·
+first e / #b_{VS}(am|i|ad|im|id|and)?#
+first i / #b_jɑr?(am|i|ad|im|id|and|an|e|in)?#
+first a / #n_{VS}(am|i|ad|im|id|and)?#
+last / _{C}*·
+final
+
+[final]
+· > 0
+
+[clitics]
+ڤَ
+ۆ
+بِٮ
+بٮِ
+اَز
+ءَز
+دَر
+رٲ
+کِٮ
+کٮِ
+ءَست
+بٲ
+تٲ
+رۆ
+
+[num]
+0: صِفر
+1: يِک
+2: دۆ
+3: سِٮ
+4: چَهٲر
+5: پَنج
+6: شِش
+7: هَفت
+8: هَشت
+9: نُه
+10: دَه
+11: يٲزدَه
+12: دَڤٲزدَه
+13: سېزدَه
+14: چَهٲردَه
+15: پٲنزدَه
+16: شٲنزدَه
+17: هِفدَه
+18: هِجدَه
+19: نۇزدَه
+20: بېست[ ۆ >>]
+30: سې[ ۆ >>]
+40: چِهِل[ ۆ >>]
+50: پَنجٲه[ ۆ >>]
+60: شَصت[ ۆ >>]
+70: هَفتٲد[ ۆ >>]
+80: هَشتٲد[ ۆ >>]
+90: نَڤَد[ ۆ >>]
+100: صَد[ ۆ >>]
+200: دِڤېست[ ۆ >>]
+300: سېصَد[ ۆ >>]
+400: چَهٲرصَد[ ۆ >>]
+500: پٲنصَد[ ۆ >>]
+600: شِشصَد[ ۆ >>]
+700: هَفتصَد[ ۆ >>]
+800: هَشتصَد[ ۆ >>]
+900: نُهصَد[ ۆ >>]
+1000: هِزٲر[ ۆ >>]
+2000: << هِزٲر[ ۆ >>]
+1000000: << مېليۇن[ ۆ >>]
+1000000000: << مېليٲرد[ ۆ >>]
+1000000000000: << تِرېليۇن[ ۆ >>]
+
+[symbols]
+% = دَرصَد
+& = ڤَ
++ = بِٮ عَلٲڤِيِ
+= = مُسٲڤې
+° = دَرَجِٮ
+$ = دُلٲر
+€ = يۇرۆ
+£ = پۆند
+@ = اَت
+
+[units]
+// words: Unicode CLDR, common/main (Unicode-3.0)
+km = کیلومتر
+m = متر
+cm = سانتی‌متر
+mm = میلی‌متر
+kg = کیلوگرم
+g = گرم
+mg = میلی‌گرم
+l = لیتر
+ml = میلی‌لیتر
+m² = متر مربع
+km² = کیلومتر مربع
+km/h = کیلومتر در ساعت
+°C = درجهٔ سلسیوس

@@ -1,0 +1,114 @@
+// Amis (ʼAmis, Pangcah), Central dialect, the official spelling of 2005.
+// Sources: Wikipedia "Amis language" (sounds, spelling, stress); omniglot.com, numbers in Amis; hundreds, thousands and ten thousands
+// from running text of the Amis Wikipedia (cecay soʼot ato falo poloʼ a mang).
+// ʼ is the epiglottal stop ʡ, ^ the glottal stop, c t͡s, h ʜ, l ɺ; d is ð in the centre (ɮ or d elsewhere); f is v between vowels and f at the
+// edges of a word. e is ə. Vowels are split by a short voiceless release in clusters, which is not written. Stress on the last syllable.
+name = Amis
+alias = pangcah ami-tw
+script = Latn
+gold = wikt_ami
+status = indicative
+apostrophe = ʼ always
+decimal = tin
+thousands = ,
+minus = caay
+
+[classes]
+V = a e i o u ā ē ī ō ū á é í ó ú
+C = b c d f g h j k l m n ñ p q r s t v w x y z
+L = aː eː iː oː uː
+S = i̯ u̯ e̯ o̯
+N = a e i o u aː eː iː oː uː
+K = p b t d k ɡ m n ŋ q ʔ ʡ s z f v h ħ x χ ʜ β ɣ l ɭ ɺ ɾ r w j ʎ ð c ɟ ɖ t͡s t͡ɕ ɕ ʑ t͡ʃ
+
+[map]
+
+a > a
+e > ə
+i > i
+o > o
+u > u
+b > b
+c > t͡s
+d > ð
+f > v
+f > f / #_ | _#
+g > ɣ
+h > ʜ
+j > j
+k > k
+l > ɺ
+m > m
+n > n
+ng > ŋ
+p > p
+q > k
+r > r
+s > s
+t > t
+v > v
+w > w
+x > ʜ
+y > j
+z > s
+ʼ > ʡ
+^ > ʔ
+- > 0
+
+[stress]
+final
+
+[clitics]
+a i ko no to o ci ato
+
+[words]
+km kilomitˈi
+
+[num]
+0: awaay
+1: cecay
+2: tosa
+3: tolo
+4: sepat
+5: lima
+6: enem
+7: pito
+8: falo
+9: siwa
+10: poloʼ[ ira ko >>]
+20: << poloʼ[ ira ko >>]
+100: << soʼot[ ato >>]
+1000/1000: << patek[ ato >>]
+10000/10000: << a mang[ ato >>]
+
+[symbols]
+& = ato
+$ = payci
+
+[letters]
+a = ej
+b = bi
+c = si
+d = di
+e = i
+f = ef
+g = d͡ʒi
+h = ejt͡ʃ
+i = aj
+j = d͡ʒej
+k = kej
+l = el
+m = em
+n = en
+o = ow
+p = pi
+q = kju
+r = ar
+s = es
+t = ti
+u = ju
+v = vi
+w = dabolju
+x = eks
+y = waj
+z = zi

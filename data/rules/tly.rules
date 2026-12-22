@@ -1,0 +1,113 @@
+// Talysh (tly), northern dialect, in the Latin alphabet used in Azerbaijan (letter values as in Azerbaijani, plus ı for the short
+// central vowel). Sources: W. Schulze, Northern Talysh (2000); Wikipedia "Talysh language" (phonology table);
+// numerals: Omniglot "Numbers in Talysh". No pronunciation dictionary exists: unmeasured.
+// Stress: last syllable of the word (Schulze); the enclitic -ış "his", -ım "my", -e "is" are not marked off by the spelling.
+name = Talysh
+alias = tly-latn
+script = Latn
+status = unmeasured
+decimal = verqul
+minus = minus
+dotless_i = yes
+
+[classes]
+V = a e ə i ı o ö u ü
+
+[map]
+a > ɑ
+b > b
+c > d͡ʒ
+ç > t͡ʃ
+d > d
+e > e
+ə > a
+f > f
+g > ɡ
+ğ > ɣ
+h > h
+x > x
+i > i
+ı > ə
+j > ʒ
+k > k
+q > ɡ
+l > l
+m > m
+n > n
+n > ŋ / _[kgq]
+o > o
+ö > œ
+p > p
+r > r
+s > s
+ş > ʃ
+t > t
+u > u
+ü > ʏ
+v > v
+w > v
+y > j
+z > z
+ā > ɑ
+š > ʃ
+č > t͡ʃ
+ž > ʒ
+' > 0
+’ > 0
+
+[stress]
+mono = yes
+final
+
+[clitics]
+vı
+bə
+çı
+
+[num]
+0: sıfır
+1: i
+2: dı
+3: se
+4: ço
+5: penc
+6: şeş
+7: haft
+8: həşt
+9: nəv
+10: da
+11: yonzə
+12: donzə
+13: senzə
+14: çordə
+15: ponzə
+16: şonzə
+17: hafdə
+18: həjdə
+19: nonzə
+20: vist
+21: vistı >>
+30: si[ vı >>]
+40: çıl[ vı >>]
+50: penco[ vı >>]
+60: şest[ı >>]
+70: hafto[ vı >>]
+80: həşto[ vı >>]
+90: nəvə[ vı >>]
+100: sa[ vı >>]
+200: dısa[ vı >>]
+300: sesa[ vı >>]
+400: çosa[ vı >>]
+500: pencsa[ vı >>]
+600: şeşsa[ vı >>]
+700: haftsa[ vı >>]
+800: həştsa[ vı >>]
+900: nəvsa[ vı >>]
+1000: həzo[ >>]
+2000: << həzo[ >>]
+1000000: << milyon[ >>]
+
+[symbols]
+% = faiz
+$ = dollar
+€ = avro

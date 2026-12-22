@@ -1,0 +1,141 @@
+// Tuvaluan (te ggana Tuuvalu), the Funafuti-based standard.
+// Sources: Wikipedia "Tuvaluan language" (phonology, stress); omniglot.com, numbers in Tuvaluan.
+// Doubled consonants and vowels are long; g is ŋ; every vowel is a syllable. Vowel length is often not written.
+name = Tuvaluan
+alias = tvl-tv tuvalu
+script = Latn
+gold = wikt_tvl
+status = indicative
+apostrophe = ʼ
+decimal = poini
+thousands = ,
+minus = toese
+
+[classes]
+V = a e i o u ā ē ī ō ū á é í ó ú
+L = aː eː iː oː uː
+S = i̯ u̯ e̯ o̯
+N = a e i o u aː eː iː oː uː
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+ā > aː
+ē > eː
+ī > iː
+ō > oː
+ū > uː
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+f > f
+ff > fː
+g > ŋ
+gg > ŋː
+h > h
+k > k
+kk > kː
+l > l
+ll > lː
+m > m
+mm > mː
+n > n
+nn > nː
+p > p
+pp > pː
+s > s
+ss > sː
+t > t
+tt > tː
+v > v
+vv > vː
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+b > p
+c > k
+d > t
+j > s
+q > k
+r > l
+w > v
+x > s
+y > i
+z > s
+ʼ > ʔ
+- > 0
+
+[stress]
+final {L}
+penult
+
+[clitics]
+te a e i o mo ko
+
+[words]
+km kilomˈita
+kg kˈilo
+
+[num]
+0: leai
+1: tasi
+2: lua
+3: tolu
+4: faa
+5: lima
+6: ono
+7: fitu
+8: valu
+9: iva
+10: sefulu[ >>]
+20: << sefulu[ >>]
+100: selau[ >%r>]
+200: << selau[ >%r>]
+1000: afe[ >%r>]
+2000: << afe[ >%r>]
+1000000: miliona[ >%r>]
+2000000: << miliona[ >%r>]
+%r
+0: ma le =%main=
+10: =%main=
+
+[symbols]
+% = pasene
+& = mo
+$ = tala
+€ = euro
+
+[letters]
+a = ej
+b = bi
+c = si
+d = di
+e = i
+f = ef
+g = d͡ʒi
+h = ejt͡ʃ
+i = aj
+j = d͡ʒej
+k = kej
+l = el
+m = em
+n = en
+o = ow
+p = pi
+q = kju
+r = ar
+s = es
+t = ti
+u = ju
+v = vi
+w = dabolju
+x = eks
+y = waj
+z = zi

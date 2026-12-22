@@ -31,7 +31,40 @@ it keeps unstressed vowels as written (`exemplare`), `niciun` (`nˈitʃun`), `ii
 in hiatus (`fiind` → `fiˈind` fine, but `viitor` → `viɪtˈor`), and a large
 number of stress placements (see below).
 
-## Stress (not measured by the gold; compared with espeak)
+## Stress, 2026-12-22
+
+| set (n) | measure | before | now | espeak |
+|---|---|---|---|---|
+| RoLEX, dev (216 746) | segments | 98.6% | **98.6%** | 93.0% |
+| RoLEX, dev (216 746) | stress | 77.6% | **91.6%** | 65.7% |
+| RoLEX, dev (216 746) | both | 76.7% | **90.5%** | 64.7% |
+| RoLEX, dev (216 746) | both, by frequency | 93.5% | **95.7%** | 91.8% |
+| RoLEX, test (54 469) | segments | 98.5% | **98.5%** | 92.9% |
+| RoLEX, test (54 469) | stress | 77.6% | **91.6%** | 65.5% |
+| RoLEX, test (54 469) | both | 76.7% | **90.5%** | 64.6% |
+| RoLEX, test (54 469) | both, by frequency | 95.2% | **95.9%** | 93.3% |
+| Wiktionary, dev (12 166) | segments | 98.7% | **98.7%** | 97.1% |
+| Wiktionary, dev (12 166) | stress | 80.6% | **88.5%** | 79.0% |
+| Wiktionary, dev (12 166) | both | 81.0% | **88.3%** | 78.9% |
+| Wiktionary, dev (12 166) | both, by frequency | 96.0% | **97.1%** | 96.9% |
+| Wiktionary, test (2 976) | segments | 98.6% | **98.6%** | 96.7% |
+| Wiktionary, test (2 976) | stress | 80.4% | **88.0%** | 79.3% |
+| Wiktionary, test (2 976) | both | 81.3% | **88.2%** | 79.5% |
+| Wiktionary, test (2 976) | both, by frequency | 98.3% | **98.2%** | 96.6% |
+
+RoLEX is a manually validated lexicon with stress (github.com/adrianastan/rolex); it states no licence, so it is
+used for scoring only and nothing of it is in the repository. The second list is the Romanian part of the
+kaikki.org Wiktionary extract (CC BY-SA, evaluation only). Both are split by sha256(word) % 5; bucket 0 is the test
+part, scored once. "Stress" = the stressed vowel and the consonants after it.
+
+New rules: verb classes (1st-conjugation infinitives and their forms, -aseți/-iseși, 3rd-conjugation -ere/-erea),
+-ie stems with stress on the i or before it, genitives and plurals in -ii, -ouri/-iuri, articulated plurals,
+nouns in -ulă (celulă, formulă), adjectives in -ile (civile), -ordine/-ginii (imaginii).
+
+Still wrong: -eți plurals of nouns (săgeți) and of 3rd-conjugation verbs, proper names, -or/-er nouns outside the
+list. Gerunds in -ându are scored as errors (RoLEX puts the stress on the final u).
+
+## Stress before 2026-12-22 (compared with espeak)
 
 `tools/ro_cmp_espeak.py` on the 8 000 most frequent words (`tools/ro_espeak_top.py`):
 70% exact agreement, 80% same segments, 74% same segments and primary stress.

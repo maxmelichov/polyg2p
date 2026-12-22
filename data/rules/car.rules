@@ -1,0 +1,132 @@
+// Kali'na (Carib, Kari'nja), Suriname spelling of Courtz: y = [ɨ], j = [j], w = [ʋ], r the retroflex flap [ɽ], a vowel with a
+// grave accent is followed by [h] (before p t k s) or a glottal stop (before m n r j w and at the end). p t k after a nasal
+// are voiced. After i a consonant is palatal: t [tʲ], k [c], n [ɲ], p m [pʲ mʲ]; s before i is [ʃ]. n at the end of a word
+// makes the vowel nasal. A few words have a glottal stop or a long consonant in place of the long vowel; the spelling does not tell.
+// Long vowels: every second open syllable from the left, not the last; the first of two in a word of two syllables.
+// The stress mark is on the first strong (long or closed) syllable.
+// Sources: Wikipedia "Kalina language". Numbers: languagesandnumbers.com
+// (count by twenties); 400 is attested, its multiples to 160,000 are built
+// the same way (ours). No word for zero.
+name = Kali'na
+alias = kalina carib karinja galibi
+script = Latn
+gold = car_latn_narrow
+status = indicative
+apostrophe = ʼ
+
+[classes]
+S = a e i o u ɨ
+W = ḁ e̥ i̥ o̥ u̥ ɨ̥
+H = a e i o u ɨ aː eː iː oː uː ɨː ã ẽ ĩ õ ũ ɨ̃
+N = ã ẽ ĩ õ ũ ɨ̃
+V = a e i o u ɨ ḁ e̥ i̥ o̥ u̥ ɨ̥ aː eː iː oː uː ɨː ã ẽ ĩ õ ũ ɨ̃
+// D: without the glottal stop, which closes the syllable before it
+D = ɟ d͡ʒ p t k h b d ɡ s ʃ m n ɲ ŋ ɽ j ʋ w tʲ pʲ mʲ c f l
+C = ɟ d͡ʒ p t k ʔ h b d ɡ s ʃ m n ɲ ŋ ɽ j ʋ w tʲ pʲ mʲ c f l
+G = a e i o u y à è ì ò ù ỳ
+
+[pre]
+[ꞌʔ] > ʼ
+ï > y
+â > à
+ê > è
+î > ì
+ô > ò
+û > ù
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+y > ɨ
+à > aʔ
+è > eʔ
+ì > iʔ
+ò > oʔ
+ù > uʔ
+ỳ > ɨʔ
+à > ah / _[ptks]
+è > eh / _[ptks]
+ì > ih / _[ptks]
+ò > oh / _[ptks]
+ù > uh / _[ptks]
+ỳ > ɨh / _[ptks]
+i > j / [aeouy]_
+u > ʋ / [aeoy]_
+b > b
+c > s
+d > d
+f > f
+g > ɡ
+h > h
+j > j
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+nj > ɲ
+p > p
+r > ɽ
+s > s
+sj > ʃ
+t > t
+v > ʋ
+w > ʋ
+w > w / u_
+w > 0 / _u
+z > s
+ʼ > ʔ
+- > 0
+
+[post]
+p > b / [mnŋ]_
+t > d / n_
+k > ɡ / [nŋ]_
+n > ŋ / _ɡ
+ŋɡ > ɲɟ / [ij]_
+s > ʃ / _i
+t > tʲ / [ij]_ | [ij][hʔ]_
+k > c / [ij]_ | [ij][hʔ]_
+n > ɲ / [ij]_ | [ij]ʔ_
+p > pʲ / [ij]_ | [ij][hʔ]_
+m > mʲ / [ij]_{V} | [ij]ʔ_{V}
+{S}n > {N} / _#
+// strong and weak syllables
+{S} > {S}ː / #{C}*_{D}{V}#
+{S} >> {W} / #{C}*_{D}{V} | {H}{C}*_{D}{V} | {H}{C}*_{C}?#
+{S} > {S}ː / {W}{C}*_{D}{V}
+// a weak i at the start of a word is only heard in the palatal consonant after it, r is [idʒ]; y before h drops
+ɽ > d͡ʒ / #i̥_
+i̥ > 0 / #_(tʲ|c|ɲ|j)
+ɨ > 0 / #_h
+
+[stress]
+first {H}
+
+[final]
+{W} > {S}
+
+[num]
+%card
+1: òwin
+2: oko
+3: oruwa
+4: okupàen
+5: ainatone
+6: òwin tòima
+7: oko tòima
+8: oruwa tòima
+9: okupàen tòima
+10: ainapatoro[ itùponaka >>]
+15: atonèpu
+16: ainapatoro itùponaka òwin tòima
+17: ainapatoro itùponaka oko tòima
+18: ainapatoro itùponaka oruwa tòima
+19: ainapatoro itùponaka okupàen tòima
+20/20: << karìna[ itùponaka >>]
+400: karìna karìna[ itùponaka >>]
+800/400: << karìna karìna[ itùponaka >>]
+160000: =%none=

@@ -1,0 +1,185 @@
+// Middle High German (the poets' language of about 1200), in the normalised spelling of the editions and in plain spelling.
+// Letter values written from general knowledge, no source opened; checked against the dev part of
+// gmh_latn_broad and wikt_gmh.
+// What the spelling does not show, and what this file does:
+// - length: editions write â ê î ô û, æ œ and iu are always long. Without marks a vowel is short, except in the stems
+//   that are always long (zit, lip, wip, min, uf, hus, was/waren, gan, stan) which are given as contexts
+// - z zz is [s] after a vowel, [ts] at the start, after a consonant and in tz
+// - e is [ɛ] in the stressed syllable, [e] before the old umlaut is not told apart, [ə] elsewhere
+// - v is [f]; h is [x] before t and s; final devoicing is written (tac, lip)
+// Numbers: Wiktionary "Appendix:Middle High German numerals" (einlif, zweinzic, hundert, tūsent; also hunt, zëhenzic
+// 100); the unit stands first, joined by und.
+name = Middle High German
+alias = middle-high-german
+script = Latn
+thousands = ,
+gold = gmh_latn_broad wikt_gmh
+minus = minner
+
+[classes]
+V = a e i o u y ā ē ī ō ū æ œ ä ö ü ë
+C = b c d f g h j k l m n p q r s t v w x z
+PV = a aː ɛ e eː i iː o oː u uː y yː ø øː æ æː ə
+PC = b k t͡s x d ɡ f h j l m n p p͡f r s ʃ t w z
+// inflectional endings and prefixes, to find the stem
+EN = e en est et ent ende es er em iu enne
+B = be ge er en ent ver zer uz
+
+[pre]
+[âá] > ā
+[êé] > ē
+[îí] > ī
+[ôó] > ō
+[ûú] > ū
+ǣ > æ
+[ȥʒ] > z
+ſ > s
+ck > kk
+sh > sch
+cz > tz
+
+[map]
+a > a
+// â: gan stan han, da, ja, na-, jar har war, -raten braten, slafen, lazen straze maze, the plural preterites
+a > aː / #(ge)?(g|st|h|l|t)_n# | #(d|j|s|w|n)_# | #n_ch# | #(j|h|kl)_r(e|es|en)?# | #(ge|ver|be)?(r|br|t|b)_t(en|e|est|et)?# | #(ge)?(sl|str|w)_f(en|e|es|et)?# | #(ge|ver)?(l|str|m|s|gr|vr)_z(en|e|t|est|et)?#
+a > aː / #(ge|ver|be|uz|ver)?(g|w|n|k|b|spr|br|st|tr|qu|j|l|pfl|f|v)_(b|r|m|ch|h|g)(en|et|e|est|ent)# | #_ne# | #_bent | #vr_g | ver?g_ht
+a > a / #(s|l|v|b)_z# | #(l|b|m|w|d)_ch | #(tr|s|kl|j|m|v|l|b|n)_g | #(h|l)_ben | #m_ch | #n_men?# | #(sp|v)_r | #(w|sl)_h | #s_men?#
+ā > aː
+ä > æ
+æ > æː
+a > aː / #{B}?(sl|str|w|tr|l)_(f|z){EN}?# | #{B}?(h|v)_he?n?# | #g_ch | #br_t{EN}
+aw > a w
+b > b
+c > k
+ch > x
+ch > x / [āēīōūæœ]_ | [iuüo][eoua]_ | iu_ | ei_ | ou_ | öu_ | #(sl|str|st|w|r)i_en | #br[au]_ | #spr[aæ]_
+ch > x x / {V}_{V}
+ch > k / #_[rl]
+cn > k n / #_
+d > d
+e > ɛ
+// ē before h r w and at the end
+e > eː / #(s|w|st|m|kl)_# | #(g|st|s)_nt?# | #(l|k|m|s)_r{EN}# | #(l|k)_rt | #_re | #(s|sn|l)?_w | #(z|v|l)_h | #(al)_r
+// the vowel of the stem in words with e in the first syllable, and after a prefix
+e > e / #(st|h|g|br|w|z|kl|kn|bl|d|r)?_(n[ntdgkz]|mm|md) | #(w|n|s|h|sch|sm|l|str|st|r|d)_(tz|ck) | #l_g | #_rbe | #_lb | #(h|s)_ld | #(k|n)_zz | #(st|z|w|h|g)_ll | #r_d | #h_med
+e > ɛ / #(g|b)_(b|lt|ld|rn|rw|rg|rc|t|ss|z|zz|s|ll){EN}?# | #b_tt{EN}# | #b_rn | #b_r# | #b_rt | #v_(l|r[tsk]|ht)
+e > e / #{B}(st|h|br|w|z|kl|kn|bl|n|r)_(n[ntdgkz]|mm) | #{B}(w|s|sch|str|st|d)_(tz|ck) | #{B}l_g | #{B}(st|z|w)_ll
+e > ə / #(geb|gelt|geld|gern|gerw|geil|bell|best|bett|berg|zerr)_
+e > ɛ / #(ge|be|ver|zer){C}+_{C}+{EN}# | #(ge|be|ver|zer){C}+_{C}+# | #(ge|be|ver|zer){C}+_{C}+(te|test|tet|ten)# | qu_{C}
+e > ə / {V}{C}*_
+e > ə / #(b|g)_{C}+{V} | #(v|z)_r{C}+{V}
+e > eː / #(s|w|g|st|m|kl)_# | #(g|st|s)_n# | #_re | #(l|k|m|s)_r(en|e|t|et)?#
+ē > eː
+ë > ɛ
+ei > e i̯
+eu > ø y̯
+eu > ə u / #(b|g)_
+f > f
+g > ɡ
+h > h
+h > x / _t | _s | {V}_#
+i > i
+ī > iː
+// î: zit wip lip rich, min din sin, the verbs of the riten class in the present, -lich
+i > iː / #(m|d|s|w|p|sch)_n(e|en|er|es|em|iu)?# | #(ge|be|ver|en|er|zer)?(r|str|sn|schr|m|l|n|sw|gr|tr|bl|sch|w|z|l|b|spr|sl|gl|kr|h)_(t|d|b|p|g|f|n|z|s|h)(en|e|est|et|ent|ende|er|es)?# | #r_ch | l_(ch|che|chen|cher|chez)# | #(dr|b|s|vr)_# | #_sen | #w_l{EN}# | #_sern
+i > i / #m_t(e)?# | #ge{C}+_{C}en# | #(b|h)_n#
+i > i / #(l|n|b|m)_s | #sch_f | #(l|n|w)_h{EN}
+i > i / #(sn|r|schr|gr|tr|bl|str)_(t|f)(en|et|e)# | #(l|b|z|g|s|w|sw|n|v)_(g|b|d|t|h)(en|e|est|et|ent)# | #(h|b|d|s|v|l)_n(e|en)?#  | #(w|v|s|n|r)_(d|s|z)(er|est|e|z)?# | #m_t(e)?# | #b_s(t)?# | #s_nt | #_n#
+ie > i ə̯
+iu > yː
+iuw > yː w
+iw > i w
+j > j
+k > k
+l > l
+m > m
+n > n
+ng > n ɡ
+nk > n k
+o > o
+o > oː / #(gr|r|t|br|n|bl|st|bôs|d|l|h|kl|tr|str|pl)_(z|t|d|s|n)(e|en|er|es|em|iu|est)?# | #(s|d|vr|z|h)_# | #h_(h|r|rt|ch) | #sch_n | #_r(e|en)?# | #(k|vl|z|b|v)_(ch|s|h|r)# | #l_n
+o > o / #(g|sp|sch|r)_t | #(v|w)_n | #(b|g)_te
+ō > oː
+ö > ø
+œ > øː
+oe > øː
+ou > o u̯
+öu > ø y̯
+p > p
+pf > p͡f
+ph > p͡f
+q > k
+qu > k w
+r > r
+s > s
+sch > ʃ
+sc > ʃ
+t > t
+th > t
+th > t h / _eit
+tsch > t͡ʃ
+tz > t t͡s
+tz > t͡s / _# | {C}_ | _{C}
+u > u
+u > uː / #_(f|z) | #(h|m|t)_s(e|es|en|ent)?# | #(br|tr|l|kr)_t(e|en|er)?# | #m_r | #tr_[rwg] | #(b|tr)_w | #b_# | #(d|n|s)_# | #s_f | #sch_[mr] | #(t)_(b|ch) | #r_m
+ū > uː
+ü > y
+üe > y ə̯
+ue > y ə̯
+ue > u ə / #z_
+uo > u o̯
+v > f
+vv > f f
+w > w
+x > k s
+y > i
+z > t͡s
+z > s / {V}_{V} | {V}_# | {V}_[tsldnm] | #[ui]_
+zz > s s
+zz > s / _# | _t
+
+
+[stress]
+2 / #(bə|ɡə|ər|ɛr|ɛn|ɛnt|fər|t͡sər|t͡sə){PC}+_
+initial
+
+[clitics]
+unde und und der diu daz den dem des ein in ze zuo ist von mit ich er si ez
+
+[num]
+0: niht
+1: ein
+2: zwei
+3: driu
+4: vier
+5: vünf
+6: sehs
+7: siben
+8: aht
+9: niun
+10: zehen
+11: einlif
+12: zwelf
+13: drīzehen
+14: vierzehen
+15: vünfzehen
+16: sehzehen
+17: sibenzehen
+18: ahtzehen
+19: niunzehen
+20: [>> und ]zweinzic
+30: [>> und ]drīzic
+40: [>> und ]vierzic
+50: [>> und ]vünfzic
+60: [>> und ]sehzic
+70: [>> und ]sibenzic
+80: [>> und ]ahtzic
+90: [>> und ]niunzic
+100: hundert[ und >>]
+200: << hundert[ und >>]
+1000: tūsent[ und >>]
+2000: << tūsent[ und >>]
+
+[symbols]
+& = und
++ = und

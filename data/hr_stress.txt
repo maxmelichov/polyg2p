@@ -1,0 +1,81 @@
+# Croatian / Serbian / Bosnian stress: hand-written suffix classes and frequent stems (neo-Shtokavian accentuation).
+# Format: see src/stress.rs. A word no line covers is stressed on its first syllable.
+@F a e i u o om ama
+@O a u e i om em ima ama
+@M - a u e i om em ima ama ovi ove ova ovima
+@N e a u em ima o om
+@A - i a o e u og oga om ome omu oj im ima ih em emu eg ega iji ija ije
+@S - i ju u ima
+@0 -
+@I ti o la lo li le vši
+@V - m š mo te
+@U e em eš emo ete u
+@G i a e u eg ega em emu oj om im ih ima
+# nouns: the vowel before -ij- -ik- -ovin- (demokratija, politika, trgovina); -nik -nica and -liko stay on the first
+F ij1 ik1 ovin1 ank1 ačic1 aonic1 jedinic1
+M nik9 nic9 lik9 ^gradonAčelnik ^gradonAčelnic ^poljoprIvrednik ^poljoprIvrednic ^potprEdsjednik ^potprEdsednik ^umirovljEnik
+F ^Istorij ^hIstorij ^pOrodic ^kolEginic ^kolEgic ^kolEg ^republik1
+# learned and agent suffixes: the nominative one syllable back, the longer forms on the suffix
+M ist1 olj1
+0 ant1 ent1 anata3 enata3 on1 it1 njak1 luk1 ac1 vac9 ilac2 valac2 itelj2 atelj2
+O Ant Ent iOn fOn njAk
+M ^stUdent ^mOment ^strUčnjak ^gIgant ^sportAš
+F gnOz kinj1 tkinj2 ologinj1 teljic1
+M čanin9
+0 ače9
+A ničk9
+I ova9 isa2 pisa1 stavlja2 lazi2 eka9
+G stavljajuć3 injuć2 lazeć2 iruć2
+N ovanj9 stavljanj2 tajanj2 njanj9 arenj1 ačenj1
+S enost9 anost9 enošć9 anošć9
+# the suffix itself: hladnoca, kultura, kontrola; alpinista one back
+F Oć tUr dUr nUr zUr kUr kontrOl eOl atIv ektIv ist1 Iz
+F većIn sredIn suštIn planIn količIn dubIn visIn širIn dužIn brzIn težIn toplIn praznIn tišIn blizIn daljIn manjIn cjelIn celIn vrućIn starIn jačIn doktrIn kabIn mašIn disciplIn okolIn gustIn debljIn vrlIn oštrIn cEtin
+F ^pOmoć ^nEmoć ^pOnoć
+F ^idEj ^trgOvin ^republic1 ^politic1 ^cijEn ^nekretnIn ^rečEnic ^kampAnj ^korOn ^medicIn ^pravobranitEljic ^otprIlik ^slobOd ^sramOt ^milijArd ^eurOp ^evrOp ^poljoprIvred ^samoUprav ^infrastruktUr ^sAstank
+F gradnj0 izvodnj0 radnj0
+# long final vowel of loans: nominative one syllable back (rezUltat), oblique on it (rezultAta)
+0 izam1 itet1 ultet1 ilion1 ilijun1 efon1 idat1 ultat1 apital1 amandman1 Anac Enac
+O Izm itEt ultEt iliOn ilijUn efOn idAt ultAt apitAl amandmAn Anc Enc
+M umEnt amEnt imEnt inEnt idEnt anin2 ović2 ević2
+0 ač1
+O Ač
+O ^sistEm ^mandAt ^oblIk ^stanovnIk ^hrvAt ^lekAr ^papIr ^pojedInc ^problEm ^budžEt ^kredIt ^orgAn ^minUt ^račUn ^živOt ^terEn ^kanAl ^režIm ^princIp ^aparAt ^modEl ^hotEl ^regiOn ^telefOn
+M ^premijEr ^kriminAl ^referEndum ^investItor ^konsEnzus ^instItut ^aleksAndar ^aleksAndr ^beOgrad ^poslodAv ^međuvrEmen ^komItet
+M olog1 oloz1 graf1 ekonom1 agronom1 astronom1 ičar2 ator2 atelj2
+M atak1 utak1 etak1 itak1 atk0 utk0 etk0 ^dobitk0 ^gubitk0 ^užitk0
+M ^dijAlog ^svedOc ^svjedOc ^pojedInac ^podAc ^zadAc ^dodAc ^ostAc ^gospOdin
+0 ^mesEci ^mjesEci ^sredstAva ^zemAlja ^ministArstava ^argumEnata ^dokumEnata
+# neuters: -stvo, -nje
+N stv0 anj1
+N rješEnj rešEnj ložEnj smanjEnj povjerEnj poverEnj odobrEnj ovlaštEnj ovlašćEnj ničEnj lobođEnj snEnj oboljšAnj ljšEnj apređEnj dužEnj bezbeđEnj lučEnj irenj1 unjEnj stavljenj1 zarEnj
+N ^poslovAnj ^okružEnj ^udružEnj ^uređEnj ^objašnjEnj ^priopćEnj ^upozorEnj ^siromAštv ^funkcionIsanj ^obrazovAnj ^putovAnj ^poštovAnj ^stanovAnj ^osigurAnj ^povećAnj ^obećAnj ^priznAnj ^saznAnj ^zanImanj ^ubrzAnj ^preduzEć ^poduzEć ^vijEć ^krAljevstv ^čovječAnstv ^sudjelovanj9 ^djelovanj9 ^glasovanj9 ^dostignUć ^postignUć ^načEl ^stanovnIštv ^sveučilišt1
+S nost1 ivost2 avost2 itost2 ovost2 ičnost2 jenost2
+S ^Umjetnost ^Umetnost ^zAposlenost ^nezAposlenost ^dElatnost ^Ovisnost ^pOtpunost ^nAdležnost ^dOstupnost ^obItelj
+# adjectives
+A jiv1 iv1 ičk1 ičan2 ičn1 ijsk1 ansk1 ološk1 ovit1 Entan Entn Antan Antn atsk1 onsk1 entsk1 ajsk1
+A ^zAjedničk ^Ekološk ^tEhnološk ^Ostal ^međunArodn ^poljoprIvredn ^konkrEtn ^korEktn ^dirEktn ^ovAkv ^onAkv ^ovAkav ^onAkav ^pOstojeć ^rAzličit ^jedInstven ^pojedInačn ^pOslaničk ^nEmoguć ^mOguć
+# verbs: infinitive, past and passive stem; the present is one syllable earlier (govOriti, gOvorim)
+I i1 a1 e1 u1 nije2 mrije2
+I ^Otiša ^pOstoja ^nApravi ^pOstavi ^nAstavi ^Ostavi ^dOstavi ^prEdstavi ^sAstavi ^rAstavi ^Ispravi ^pOpravi ^prIhvati ^zAhvati ^Uhvati ^dOhvati ^pOgleda ^prEgleda ^pOsluša ^pOkuša ^zabOravi ^pOmisli ^Izmisli ^Obavi
+V ^razUmije ^mijEnja ^funkcionIra ava2 iva2 ira2 ovara2 ^izvOli ^dozvoli9 ^dozvOlite
+U uj1 iš1 ^razUm ^nedOstaj ^donEs ^konstatuj9 ^učestvuj9 ^interesuj9 ^imenuj9 ^sudjeluj9 ^dEluj
+0 avaju2 ivaju2 iraju2
+G ajuć2 ujuć2 eć1 uć1
+# adverbs, pronouns, function words
+0 ^međUtim ^takOđe ^takOđer ^ovAko ^onAko ^itekAko ^pogOtovo ^ustvAri ^uOpšte ^uglAvnom ^prvEnstveno ^očiglEdno ^dalEko ^općEnito ^jedAnput ^zaista9 ^doista9 ^inače9 ^uistinu9 ^istovrEmeno ^dijEte ^uOstalom ^polAko ^unApred ^rečEno ^pojedini9 ^pojedine9
+# more frequent stems
+S nošć1 ivošć2 avošć2 ičnošć2 jenošć2 ^nezAvisnost ^neOvisnost ^zAvisnost ^pOvezanost
+M ^poslodAvac ^poslodAvc ^poslodAvac ^zakonodAvac ^zakonodAvc ^potencijAl ^materijAl ^komEntar ^kritErij ^resOr ^ambijEnt ^pacijEnt ^demOkrat
+O ^okvIr ^sindikAt ^vojnIk ^pomoćnIk ^karAkter ^pakEt ^detAlj ^domEn ^elemEnt ^penzionEr ^zaposlenIk ^umirovljenIk ^pogrEb
+0 ^elemEnata ^centAra ^vremEnima ^pacijEnata ^segmEnata ^ukolIko ^nekoliko9 ^onolIko ^ionAko ^oprOstite ^izvInite ^odAkle ^odjEdnom ^svejEdno ^dodUše ^nAprotiv ^mAloprije ^napretk9 ^antidOping ^kontinuIrano ^nezAkonito ^diplomA9 ^odgovAraju ^ponAšaju ^dobIjaju ^razUmeju ^omogućImo
+F ^svojIn ^afEr ^dilEm ^diplOm ^katastrOf ^potrOšnj ^diskusij9 ^pOzicij ^stratEgij ^slavonij9 ^razIn ^novIna ^nOvinam ^mElodij ^hercegovin9 ^bosn9 ^vOjvodin ^živOtinj
+N ^očuvAnj ^izvršEnj ^tumAčenj ^opravdAnj ^imenovAnj ^opterećEnj ^gospodArenj ^natjecanj9 ^sveUčilišt ^ograničEnj ^pitanj9 ^mišljenj9 ^stvAranj ^glAsanj ^kretanj9 ^rukovOdstv ^ropstv9 ^domaćInstv ^društv9
+A ^nezApOslen ^adekvAtn ^djElomičn ^dElimičn ^konkrEtan ^defInisan ^navEden ^donEsen ^relevAntn ^svAkodnevn ^koliki9 ^istovEtn
+V ^obEzbedi ^odgOvori ^Ostvari ^omOguća ^onemOguća
+U ^Apeluj ^garantuj9 ^rAzlikuj ^nApreduj ^raspOlaž ^uvEd ^dovEd ^prevEd ^navEd ^provEd ^sprovEd ^izvEd ^poduz9
+I ^Učestvova ^predvide9 ^utjeca9 ^pOlaž ^prEkinu ^Ukinu ^dOstignu
+0 ^zakon9 ^kolIko ^tolIko ^večEras
+U ^predlaž9 ^pretpOstavlj ^podrazUmijev ^podrazUmev
+A ^verovAtn ^apsolUtn ^najvAžnij
+F ^komponEnt ^razlik9 ^tradicij1

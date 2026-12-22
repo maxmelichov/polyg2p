@@ -1,11 +1,33 @@
 # Afrikaans (`af`)
 
-Rules only (`src/af.rs`), no lexicon or model. Notation follows espeak-ng's `af` voice (`ɐ` short a, `ɑː`, `ə`, `œ`, `iə`,
+`af.l2s` + `af.lex` (in the wheel, 0.35 MB): letter-to-sound decision trees (`src/l2s.rs`) trained on 15,455 words of the
+NCHLT-inlang (CC BY 3.0) and Lwazi (CC BY 2.5 ZA) pronunciation dictionaries, and the 613 words of them the trees misread or that
+hold c q x z (`tools/af_build_lex.py`). The dictionaries have no stress: the tool places it by its own rules (first
+syllable, not after be- ge- ver- her- ont-, loan endings), so stress is the weak part. The letter rules of `src/af.rs`
+read words with c q x z that are not listed, and everything when the files are missing. Notation follows espeak-ng's `af` voice (`ɐ` short a, `ɑː`, `ə`, `œ`, `iə`,
 `ʊə`, `œy`, `x` for g, stress `ˈ` before the vowel). Afrikaans is the hardest of this batch for a rule engine: vowel
 quality depends on the syllable (open or closed) and on stress, and compound words carry a second stress the spelling
 does not show.
 
-## Accuracy vs Wiktionary (WikiPron `afr_latn_broad.tsv`)
+## Trees against rules (2026-12-22)
+
+"za_lex" is the Afrikaans dictionary of https://github.com/NWU-MuST/za_lex (27,380 words with stress; its licence
+note says share-alike, so it is used for scoring only), without the words of the two training dictionaries, split by
+sha256(word) % 5: bucket 0 is the test, scored once. Collapsed with `tools/collapse_af.py`; "exact" keeps length and the
+primary stress.
+
+| set | n | before (rules) | after | espeak-ng |
+|---|---|---|---|---|
+| za_lex dev | 13,019 | 62.9% (PER 6.7%) | 82.5% (PER 2.9%) | 79.3% (PER 3.8%) |
+| za_lex test | 3,225 | 62.9% (PER 6.7%) | **83.1%** (PER 2.9%) | 79.1% (PER 3.8%) |
+| za_lex test, exact | 3,225 | 43.0% | **64.5%** | 55.3% |
+| WikiPron, all (development) | 2,076 | 84.6% (PER 3.8%) | 86.0% (PER 3.7%) | 83.4% (PER 4.8%) |
+| WikiPron, frequency-weighted (development) | 987 | 98.8% (PER 3.0%) | 99.0% (PER 2.6%) | 98.2% (PER 3.5%) |
+
+Still wrong: stress of loans the ending rules do not cover (Amerikaner, biblioteek, augustus) and of -kundig(e) -end(e)
+derivations; names in English or French spelling.
+
+## Rules only, accuracy vs Wiktionary (WikiPron `afr_latn_broad.tsv`)
 
 `tools/eval_acc.py af --words <lower-case gold words>` with `tools/collapse_af.py` (folds the gold's glide marks `ʊə̯ ɪə̯ œʏ̯ ɛi̯`,
 `χ`/`x`, `ɦ`/`h`, `ɑ ɐ a`, `ɛ æ`, `ɔ`, `ɪ`, `œy`/`œi`, length and stress). Proper names are excluded (the gold respells

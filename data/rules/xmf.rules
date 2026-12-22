@@ -1,0 +1,121 @@
+// Mingrelian, Mkhedruli script with the extra letters ჸ ʔ, ჷ ə, ჲ j.
+// Sources: Wikipedia "Mingrelian language" (inventory, orthography) and Russian "Мегрельский язык"; numbers: Omniglot and E. Chan,
+// Numeral systems of the world (1000 ვითოში is the usual word of the Mingrelian Wikipedia).
+// One letter is one phoneme; the vowels are written ɑ ɛ ɔ as in the descriptions. The aspiration of ts tʃ (against the
+// ejectives) is not written. ყ before a vowel is ʔ for most speakers and then usually written ჸ; it is read as written.
+// Stress is weak and not written: the third syllable from the end, in shorter words the first, as in Georgian.
+name = Mingrelian
+alias = megrelian xmf-ge
+script = Geor
+status = indicative
+gold = wikt_xmf
+decimal = მთელი
+minus = მინუს
+
+[map]
+ა > ɑ
+ბ > b
+გ > ɡ
+დ > d
+ე > ɛ
+ვ > v
+ზ > z
+თ > tʰ
+ი > i
+კ > kʼ
+ლ > l
+მ > m
+ნ > n
+ო > ɔ
+პ > pʼ
+ჟ > ʒ
+რ > r
+ს > s
+ტ > tʼ
+უ > u
+ფ > pʰ
+ქ > kʰ
+ღ > ɣ
+ყ > qʼ
+შ > ʃ
+ჩ > t͡ʃ
+ც > t͡s
+ძ > d͡z
+წ > t͡sʼ
+ჭ > t͡ʃʼ
+ხ > x
+ჯ > d͡ʒ
+ჰ > h
+ჲ > j
+ჸ > ʔ
+ჷ > ə
+ჶ > f
+ჳ > w
+ჴ > qʰ
+ჱ > ɛj
+
+[post]
+n > ŋ / _(ɡ|kʰ|kʼ)
+
+[stress]
+-3
+initial
+
+[clitics]
+დო
+
+[num]
+%main
+0: ნული
+1: ართი
+2: ჟირი
+3: სუმი
+4: ოთხი
+5: ხუთი
+6: ამშვი
+7: შქვითი
+8: ბრუო
+9: ჩხორო
+10: ვითი
+11: ვითაართი
+12: ვითოჟირი
+13: ვითოსუმი
+14: ვითაანთხი
+15: ვითოხუთი
+16: ვითაამშვი
+17: ვითოშქვითი
+18: ვითობრუო
+19: ვითოჩხორო
+20: ეჩი
+21/20: ეჩდო>>
+40/20: ჟარნეჩი
+41/20: ჟარნეჩდო>>
+60/20: სუმონეჩი
+61/20: სუმონეჩდო>>
+80/20: ოთხონეჩი
+81/20: ოთხონეჩდო>>
+100: ოში
+101/100: ოშ>>
+200: <%stem<ოში
+201/100: <%stem<ოშ>>
+1000: ვითოში[ >>]
+2000: << ვითოში[ >>]
+1000000: მილიონი[ >>]
+2000000: << მილიონი[ >>]
+// first part of the hundreds
+%stem
+2: ჟირ
+3: სუმ
+4: ოთხ
+5: ხუთ
+6: ამშვ
+7: შქვით
+8: ბრუ
+9: ჩხორ
+
+[symbols]
+% = პროცენტი
+& = დო
++ = პლიუს
+€ = ევრო
+$ = დოლარი

@@ -1,6 +1,13 @@
-//! Afrikaans grapheme-to-phoneme, espeak-style notation. Rules only.
+//! Afrikaans grapheme-to-phoneme, espeak-style notation.
 //!
-//! The vowel letters are read from the syllable they stand in: a single vowel letter is long in an open
+//! Reading order for a word:
+//! 1. `af.lex` + `af.l2s` (`crate::l2s`): letter-to-sound trees trained on the 16,000 words of the NCHLT-inlang and Lwazi
+//!    Afrikaans pronunciation dictionaries (CC BY; Department of Arts and Culture, CSIR Meraka Institute, North-West
+//!    University), and the words of them the trees misread, listed (`tools/af_build_lex.py`; the dictionaries have no
+//!    stress, which that tool places by rule);
+//! 2. without those files, the letter rules below (`rules`).
+//!
+//! The rules read the vowel letters from the syllable they stand in: a single vowel letter is long in an open
 //! syllable (one consonant, then a vowel) and short in a closed one, `i` is `ə` when short, `u` is `œ`, and
 //! every vowel letter in an unstressed syllable reduces (`e i` -> `ə`, `ei` -> `əi`).
 //!
@@ -16,6 +23,9 @@
 //! Gaps: no morphology beyond the five prefixes (a prefix-like start such as `beter` is a wrong read of
 //! the exception list below), no loan-word spelling tables, numbers are read by the rules below.
 
+use std::sync::OnceLock;
+
+use crate::l2s::Reader;
 use crate::Out;
 
 pub const IMPLEMENTED: bool = true;
@@ -256,7 +266,35 @@ fn tokens(w: &[char]) -> Vec<Tok> {
     v
 }
 
+fn reader() -> &'static Reader {
+    static R: OnceLock<Reader> = OnceLock::new();
+    R.get_or_init(|| Reader::load("af"))
+}
+
 pub fn word(w: &str) -> String {
+    if w.contains('-') && w.chars().any(char::is_alphabetic) {
+        return w.split('-').map(word).filter(|p| !p.is_empty()).collect::<Vec<_>>().join(" ");
+    }
+    if w == "'n" || w == "’n" {
+        return "ə".into();
+    }
+    let c: String = w.to_lowercase().chars().filter(|c| c.is_alphabetic()).collect();
+    // the dictionaries hold too few words with the foreign letters for the trees to learn them
+    let r = reader();
+    if c.chars().count() < 2 || c.contains(['c', 'q', 'x', 'z']) && !r.lists(&c) {
+        return rules(w);
+    }
+    match c.as_str() {
+        "mnr" => return "mənˈiər".into(),
+        "mev" => return "məfrˈœu".into(),
+        _ => {}
+    }
+    // sj is one sound (Sjina, sjokolade)
+    r.read(&c).map(|p| if c.contains("sj") { p.replace("sʃ", "ʃ") } else { p }).unwrap_or_else(|| rules(w))
+}
+
+/// The letter rules, for an installation without the data files.
+fn rules(w: &str) -> String {
     if w.contains('-') && w.chars().any(char::is_alphabetic) {
         return w.split('-').map(word).filter(|p| !p.is_empty()).collect::<Vec<_>>().join(" ");
     }
@@ -508,14 +546,14 @@ mod tests {
             ("verander", "fərˈɐndər"),
             ("verby", "fərbˈəi"),
         ] {
-            assert_eq!(word(w), p, "{w}");
+            assert_eq!(rules(w), p, "{w}");
         }
     }
 
     #[test]
     fn devoicing() {
-        assert!(word("brand").ends_with("nt"));
-        assert!(word("hond").ends_with("nt"));
+        assert!(rules("brand").ends_with("nt"));
+        assert!(rules("hond").ends_with("nt"));
     }
 
     #[test]

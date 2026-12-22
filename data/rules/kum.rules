@@ -1,0 +1,186 @@
+// Kumyk (literary), Cyrillic. Written from published descriptions:
+// en.wikipedia.org/wiki/Kumyk_language (vowel and consonant tables with the letters).
+// The spelling does not show: ё ю я after a consonant are the front vowels ø y æ, elsewhere jo ju ja (гюн ɡyn, юрт jurt),
+// or jø jy before a front vowel (юрек jyrek);
+// къ is ɢ at the start of a word and q elsewhere; нг is ŋ (and ŋɡ over a suffix boundary, which cannot be seen).
+// Stress: last syllable. Russian loans keep the Kumyk rules.
+name = Kumyk
+alias = qumuq kum-ru
+script = Cyrl
+status = unmeasured
+minus = минус
+
+[classes]
+L = а е ё и о у ы э ю я ә
+// front-vowel letters; ё ю after a consonant
+F = е и э ё ю ә
+CC = б в г д ж з й к л м н п р с т ф х ц ч ш щ
+V = ɑ æ e i o ø u y ɯ
+
+[text]
+// 3-чю, 21-чи: the short spelling of the ordinal ending
+0 > н / {digit}-_ч(и|ы|у|ю)~{letter}
+
+[pre]
+// the palochka and hard signs of other keyboards
+’ > ъ
+// 3-нчю: the number is read as an ordinal, its ending is not read twice
+нчи > 0 / #_#
+нчы > 0 / #_#
+нчу > 0 / #_#
+нчю > 0 / #_#
+
+[map]
+а > ɑ
+ә > æ
+аь > æ
+б > b
+в > β
+г > ɡ
+гъ > ʁ
+гь > h
+д > d
+дж > d͡ʒ
+е > e
+е > je / #_ | {L}_ | ъ_ | ь_
+ё > ø
+ё > jø / #_{CC}+{F}
+ё > jo / #_ | {L}_ | ъ_ | ь_
+ж > ʒ
+з > z
+и > i
+й > j
+к > k
+къ > ɢ / #_
+къ > q
+л > l
+м > m
+н > n
+нг > ŋ
+о > o
+оь > ø
+п > p
+р > r
+с > s
+т > t
+у > u
+уь > y
+ф > f
+х > χ
+ц > t͡s
+ч > t͡ʃ
+ш > ʃ
+щ > ʃ
+ъ > 0
+ы > ɯ
+ь > 0
+э > e
+ю > y
+ю > jy / #_{CC}+{F} | #_к# | {F}_ | уь_ | оь_
+ю > ju / #_ | {L}_ | ъ_ | ь_
+я > æ
+я > jɑ / #_ | {L}_ | ъ_ | ь_
+
+[words]
+килограмм kiloɡrˈɑm
+грамм ɡrˈɑm
+плюс plʲˈus
+евро jevrˈo
+юз jˈyz
+
+[stress]
+mono = yes
+final
+
+[clitics]
+да де ва буса булан бу о ол не
+
+[symbols]
+% = процент
+& = ва
++ = плюс
+€ = евро
+$ = доллар
+₽ = манат
+° = градус
+№ = номер
+
+[units]
+км = километр
+м = метр
+см = сантиметр
+мм = миллиметр
+кг = килограмм
+г = грамм
+л = литр
+га = гектар
+
+[num]
+%cardinal
+0: ноль
+1: бир
+2: эки
+3: уьч
+4: дёрт
+5: беш
+6: алты
+7: етти
+8: сегиз
+9: тогъуз
+10: он[ >>]
+20: йигирма[ >>]
+30: отуз[ >>]
+40: къыркъ[ >>]
+50: элли[ >>]
+60: алтмыш[ >>]
+70: етмиш[ >>]
+80: сексен[ >>]
+90: токъсан[ >>]
+100: юз[ >>]
+200: << юз[ >>]
+1000: минг[ >>]
+2000: << минг[ >>]
+1000000: << миллион[ >>]
+1000000000: << миллиард[ >>]
+1000000000000: << триллион[ >>]
+%ordinal
+0: нолинчи
+1: биринчи
+2: экинчи
+3: уьчюнчю
+4: дёртюнчю
+5: бешинчи
+6: алтынчы
+7: еттинчи
+8: сегизинчи
+9: тогъузунчу
+10: онунчу
+11: он >>
+20: йигирманчы
+21: йигирма >>
+30: отузунчу
+31: отуз >>
+40: къыркъынчы
+41: къыркъ >>
+50: эллинчи
+51: элли >>
+60: алтмышынчы
+61: алтмыш >>
+70: етмишинчи
+71: етмиш >>
+80: сексенинчи
+81: сексен >>
+90: токъсанынчы
+91: токъсан >>
+100: юзюнчю
+101: юз >>
+200: <%cardinal< юзюнчю
+201: <%cardinal< юз >>
+1000: мингинчи
+1001: минг >>
+2000: <%cardinal< мингинчи
+2001: <%cardinal< минг >>
+1000000: <%cardinal< миллионунчу
+1000001: <%cardinal< миллион >>
+1000000000: <%cardinal< миллиардынчы
+1000000001: <%cardinal< миллиард >>

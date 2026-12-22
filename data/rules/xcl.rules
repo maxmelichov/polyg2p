@@ -1,0 +1,133 @@
+// Classical Armenian (Grabar) of the 5th century, in the Armenian script.
+// Sounds: https://en.wikipedia.org/wiki/Classical_Armenian (table): three rows of stops b p pʰ (բ պ փ), ղ is the velar ɫ (not yet ʁ), ռ a
+// trill r, ր an approximant ɹ, յ j everywhere, ե an open ɛ, է a close e, ու u. https://lrc.la.utexas.edu/eieol/armol/10 : no vowel is
+// long or short, խ is the velar x (χ in the table), ւ after a vowel is w, օ is a later spelling of աւ and read like it, and the stress
+// is on the last full vowel. The same lesson shows the unwritten ə (սրտի səɹtˈi, քնոյ kʰənˈoj, հրոյ həɹˈoj, մտի mətˈi): put in here where
+// a word starts with two consonants (before a sibilant and stop in front of them) or ends in a consonant and r l m n, and between
+// three consonants inside a word; these places are generalised from such examples. For the modern language see hy.
+// Numbers: https://en.wiktionary.org/wiki/Category:Old_Armenian_cardinal_numbers ; եւ "and" joins tens and units (an assumption).
+name = Classical Armenian
+alias = hy-classical grabar
+script = Armn
+thousands = ,
+status = unmeasured
+
+[classes]
+V = ա ե է ը ի ո օ
+PC = b p pʰ d t tʰ ɡ k kʰ d͡z t͡s t͡sʰ d͡ʒ t͡ʃ t͡ʃʰ z ʒ s ʃ x h m n l ɫ r ɹ j v f
+ST = b p pʰ d t tʰ ɡ k kʰ t͡sʰ t͡ʃʰ
+SON = m n l ɫ r ɹ
+PV = a ɛ e ə i o u
+
+[pre]
+և > եւ
+- > 0
+
+[map]
+ա > a
+բ > b
+գ > ɡ
+դ > d
+ե > ɛ
+զ > z
+է > e
+ը > ə
+թ > tʰ
+ժ > ʒ
+ի > i
+լ > l
+խ > x
+ծ > t͡s
+կ > k
+հ > h
+ձ > d͡z
+ղ > ɫ
+ճ > t͡ʃ
+մ > m
+յ > j
+ն > n
+շ > ʃ
+ո > o
+չ > t͡ʃʰ
+պ > p
+ջ > d͡ʒ
+ռ > r
+ս > s
+վ > v
+տ > t
+ր > ɹ
+ց > t͡sʰ
+ւ > w
+փ > pʰ
+ք > kʰ
+օ > au̯
+օ > aw / _{V}
+ֆ > f
+ու > u
+ու > w / _{V}
+աւ > au̯
+եւ > ɛu̯
+իւ > iu̯
+այ > ai̯
+ոյ > oi̯
+աւ > aw / _{V}
+եւ > ɛw / _{V}
+իւ > iw / _{V}
+այ > aj / _{V}
+ոյ > oj / _{V}
+եա > ɛa̯
+
+[post]
+0 > ə / #_(s|z|ʃ){ST}
+0 > ə / #{PC}_{PC}
+0 > ə / {PC}_{SON}{PC}
+0 > ə / {PV}{PC}{PC}_{PC}{PC}{PV}
+0 > ə / {PC}{PC}_{PC}{PV}
+0 > ə / {PC}_{SON}#
+
+[stress]
+last (a|ɛ|e|i|o|u)
+final
+
+[clitics]
+եւ և ի առ զի
+
+[num]
+1: մի
+2: երկու
+3: երեք
+4: չորք
+5: հինգ
+6: վեց
+7: եւթն
+8: ութ
+9: ինն
+10: տասն
+11: մետասան
+12: երկոտասան
+13: երեքտասան
+14: չորեքտասան
+15: հնգետասան
+16: վեշտասան
+17: եւթնեւտասն
+18: ութեւտասն
+19: իննեւտասն
+20: քսան[ եւ >>]
+30: երեսուն[ եւ >>]
+40: քառասուն[ եւ >>]
+50: յիսուն[ եւ >>]
+60: վաթսուն[ եւ >>]
+70: եւթանասուն[ եւ >>]
+80: ութսուն[ եւ >>]
+90: իննսուն[ եւ >>]
+100: հարիւր[ եւ >>]
+200: երկերիւր[ եւ >>]
+300: երեքհարիւր[ եւ >>]
+400: չորեքհարիւր[ եւ >>]
+500: հինգհարիւր[ եւ >>]
+600: վեցհարիւր[ եւ >>]
+700: եւթնհարիւր[ եւ >>]
+800: ութհարիւր[ եւ >>]
+900: իննհարիւր[ եւ >>]
+1000: հազար[ եւ >>]
+2000: << հազար[ եւ >>]

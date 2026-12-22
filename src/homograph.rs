@@ -32,7 +32,7 @@
 //! n,"config":{d,h,n_buckets}}`, tensors with the prefix `addon.`. It decides the rows from `first_row` on, so the first
 //! network (and every word it decides) stays exactly what it was.
 //!
-//! The file is optional and never shipped with the crate: without it every language
+//! The file is optional and not in the crate (the Python wheel carries the English one): without it every language
 //! is exactly what it was.
 
 use std::collections::HashMap;
@@ -506,8 +506,8 @@ impl BagNet {
             cnt += 1;
             let sc = f32::from_le_bytes(m[self.scale + id * 4..self.scale + id * 4 + 4].try_into().unwrap());
             let row = &m[self.emb + id * d..self.emb + (id + 1) * d];
-            for j in 0..d {
-                x[j] += (row[j] as i8) as f32 * sc;
+            for (v, &q) in x.iter_mut().zip(row) {
+                *v += (q as i8) as f32 * sc;
             }
         };
         if self.v3 {

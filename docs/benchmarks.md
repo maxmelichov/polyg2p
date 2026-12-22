@@ -3,7 +3,7 @@
 Everything here compares polyg2p with espeak-ng 1.52, called through
 `phonemizer`, against Wiktionary pronunciations from
 [WikiPron](https://github.com/CUNY-CL/wikipron). The scripts are in `tools/`.
-Numbers were measured on 2026-11-03 on an Apple M5 laptop with 10 cores.
+Each section says when it was measured; the machine is an Apple M5 laptop with 10 cores.
 
 ## How words are scored
 
@@ -18,37 +18,21 @@ uv run tools/eval_acc.py de --data data-out --all      # every gold word, unifor
 uv run tools/eval_acc.py de --data data-out --show 40  # list the misses
 ```
 
-## Frequent words
+## Word scores
 
-The 20,000 most frequent words in WikiPron, weighted by corpus frequency.
-"Rules only" means without the optional CC BY-SA lexicon, which is what the
-Python wheel ships.
+The table is in the [README](../README.md#word-accuracy): the 20,000 most frequent words in WikiPron, weighted by corpus
+frequency, and every word with the same weight, for all built-in languages with a comparable reference. It was measured on 2026-12-22 with the data in the
+wheel. The languages read by rule files are in [languages.md](languages.md).
 
-| Language | polyg2p | rules only | espeak-ng |
-|---|---|---|---|
-| English | **97.9%** | | 96.7% |
-| English, unstressed ɪ = ə ² | **98.6%** | | 97.6% |
-| Spanish | **99.5%** | | 99.3% |
-| Italian | **99.7%** | **98.6%** | 87.1% |
-| German | **98.7%** | **96.5%** | 96.5% |
-| French | **99.0%** | | 97.7% |
-| Portuguese (Brazil) | **99.7%** | **99.6%** | 96.9% |
-| Dutch | **99.9%** ¹ | **99.1%** | 96.8% |
-| Swedish (3.4k gold words) | **99.3%** ¹ | **98.7%** | 95.6% |
-| Ukrainian | **99.3%** | **99.3%** | 79.5% |
-| Polish | **99.8%** | | 91.5% |
-| Czech | **99.9%** | | 96.4% |
-| Hungarian | **99.8%** | | 95.2% |
-| Greek | **99.3%** | | 81.0% |
-| Romanian | **98.0%** | | 97.8% |
-| Catalan (Central) | **93.9%** | | 93.2% |
-| Turkish | 99.7% | | 99.7% |
-| Finnish | 99.5% | | 99.5% |
-| Indonesian | **99.6%** | | 88.4% |
-| Russian ³ | **98.9%** | | 62.4% |
+The unknown-word model does the work for most of the English list: it is mostly rare words, names and acronyms. CMUdict and
+Wiktionary disagree mostly on how reduced vowels are written; with unstressed ɪ = ə (`--lenient`) the frequent words score higher
+for both systems.
 
-¹ These lexicons come from Wiktionary too, so scoring them on Wiktionary is
-optimistic. Built from 90% of WikiPron and scored on the other 10%:
+Russian stress is scored through vowel reduction. It uses the `ru_*.lex` dictionaries and the context model; see
+[russian.md](russian.md).
+
+The optional lexicons come from Wiktionary too, so scoring them on Wiktionary is optimistic. Built from 90% of WikiPron and
+scored on the other 10% (2026-11-03, before the Swedish NST lexicon):
 
 | | rules only | with lexicon |
 |---|---|---|
@@ -56,43 +40,7 @@ optimistic. Built from 90% of WikiPron and scored on the other 10%:
 | Swedish | 68.7% | 71.7% |
 | Portuguese | 94.2% | 94.2% |
 
-The Portuguese lexicon stores only the open or closed e and o of words the
-rules misjudge.
-
-² CMUdict and Wiktionary disagree mostly on how reduced vowels are written.
-
-³ Stress is scored through vowel reduction. Uses the `ru_*.lex` dictionaries
-and the context model; see [russian.md](russian.md).
-
-## Every gold word
-
-All words in WikiPron with uniform weights, so rare words, names and
-abbreviations count as much as "the".
-
-| Language | words | polyg2p | rules only | espeak-ng |
-|---|---|---|---|---|
-| English ⁴ | 80,992 | 62.3% | | 61.8% |
-| Spanish | 132,191 | **97.2%** | | 97.1% |
-| Italian | 82,280 | **96.8%** | **89.4%** | 89.2% |
-| German | 53,011 | **97.6%** ¹ | 65.4% | 72.3% |
-| French | 85,516 | **94.0%** | | 89.9% |
-| Portuguese (Brazil) | 57,900 | **96.9%** ¹ | **94.3%** | 93.2% |
-| Dutch | 45,872 | **99.9%** ¹ | **82.0%** | 67.9% |
-| Swedish | 5,082 | **98.3%** ¹ | **70.1%** | 58.5% |
-| Ukrainian | 51,646 | **98.9%** | **98.9%** | 61.3% |
-| Polish | 148,992 | **99.0%** | | 97.5% |
-| Czech | 64,350 | **97.9%** | | 94.2% |
-| Hungarian | 64,286 | **98.8%** | | 91.3% |
-| Greek | 19,108 | **98.3%** | | 93.1% |
-| Romanian | 8,978 | **98.6%** | | 97.3% |
-| Catalan | 42,559 | **94.5%** | | 92.5% |
-| Turkish | 11,582 | 98.8% | | 98.7% |
-| Finnish | 168,814 | 99.3% | | 99.2% |
-| Indonesian | 17,967 | **90.6%** | | 78.8% |
-| Russian ³ | 403,834 | **94.4%** | | 31.2% |
-
-⁴ Mostly rare words, names and acronyms, where the unknown-word model does the
-work.
+The Portuguese lexicon stores only the open or closed e and o of words the rules misjudge.
 
 ## Whole sentences
 
@@ -101,7 +49,7 @@ language, 8.8 million sentences in all, so context rules, elision and sandhi
 count. Words are aligned one to one and compared after the same collapse.
 Where the two disagree, WikiPron decides who is right. Most differences are
 words WikiPron cannot settle, such as names, loanwords and notation; the last
-two columns count only the words it can. Measured on commit 4269d83; later
+two columns count only the words it can. Measured on 2026-11-03, commit 4269d83; later
 fixes reduced the right-hand column further on 200k-sentence samples.
 
 ```console
@@ -151,74 +99,63 @@ table above (word-by-word against espeak) was measured before the change.
 
 ## English specifics
 
-Words not in the dictionary, on 3,000 CMUdict words held out of model
-training, mostly names:
+Measured on 2026-12-22, details and development scores in [results/en.md](results/en.md). Each test set is a fifth of its
+source, cut by sha256 before scoring and scored once. None of these sets is in the repository or in any training data.
 
-| | exact | phoneme error rate |
-|---|---|---|
-| polyg2p, default model (`en.g2p`, 0.6M params) | **70.4%** | **7.3%** |
-| polyg2p, `POLYG2P_EN_MODEL=large` (1.2M params) | **74.6%** | **6.2%** |
-| espeak-ng | 64.2% | 8.7% |
+| test set | items | polyg2p | espeak-ng |
+|---|---|---|---|
+| heteronyms, Wikipedia Homograph Data | 3,173 | **95.2%** | 72.8% |
+| heteronyms, LlamaHD | 656 | **92.5%** | 67.7% |
+| heteronyms, heteronym-bench | 61 | **86.9%** | 49.2% |
+| heteronyms, UD English-EWT, 162 words | 218 | **95.4%** | 81.7% |
+| heteronyms, UD English-EWT, 151 more words | 55 | **96.4%** | 72.7% |
+| written forms (dates, money, times, ...), PolyNorm en-US | 106 | **85.8%** | 40.6% |
+| written forms, NeMo text normalization tests | 97 | **81.4%** | 30.9% |
 
-Homographs in context are scored on Google's Wikipedia Homograph Data
-(Gorman, Mazovetskiy and Nikolaev 2018): 162 homographs, 1,615 held-out
-sentences, one labelled word each. Each system phonemizes the whole sentence, the
-phonemes of the labelled word are matched to the nearest labelled pronunciation,
-and a tie counts as wrong (`tools/en_homograph_bench.py`; the corpus is not in
-this repository). Three of its 326 labels are corrected in the script (one
-typo, two verbs whose primary stress sits on the last syllable).
+Words outside the dictionary, 6,000 WikiPron words, mostly names (a development set): polyg2p 47.6% with 14.1% phone errors, espeak-ng
+45.5% with 13.8%. So the two are about level on unknown names.
 
-| held-out eval split | context rules | with `en_homograph.g2p` | same, silver-only | espeak-ng 1.51 | most frequent label |
-|---|---|---|---|---|---|
-| all, micro (n=1,615) | 71.3% | 91.7% | 81.8% | 72.9% | 84.0% |
-| all, macro | 71.3% | 91.8% | 81.8% | 73.0% | 84.1% |
-| 81 homographs the rules cover (n=813) | 89.3% | 93.2% | 86.8% | 79.6% | 82.7% |
-| 81 homographs the rules do not cover (n=802) | 53.1% | 90.1% | 76.7% | 66.2% | 85.4% |
-
-The model is optional (`en_homograph.g2p`, 3.9M parameters, 12 MB); without it the rules
-column is what polyg2p does. Only sentences with a covered word and at least three words
-pay for it, about 3 ms per occurrence single-threaded on a busy machine. NeMo evaluates on this same corpus and publishes no
-other heteronym set, so there is no separate NeMo number.
-
-The same systems on 181 author-written sentences over 51 homographs, built to
-defeat keyword rules (bare subjects, imperatives, misleading neighbours;
-`tests/en_homograph_cases.tsv`, written before any model output): rules 72.4%,
-model 86.2%, silver-only model 84.0%, espeak-ng 65.7%. The four sentences
-"Lead is a metal.", "He lead the sheep to the meadow.", "Lead can cause effects on
-your brain." and "I lead every group project at school." are all right with the
-model (rules: 1 of 4).
+The heteronym model (`en_homograph.g2p`, 2.2 MB, 337 words) is in the wheel. Without the file a heteronym keeps its dictionary
+reading.
 
 ## Speed
 
-20,000 random Tatoeba sentences per language, piped through the CLI. The time
-includes process start; piped input is phonemized in 2,048-line chunks on all
-cores, in order. espeak-ng runs in `phonemizer` batch mode with one job.
+Sentences per second on up to 20,000 Tatoeba sentences per language, Apple M5 laptop with 10 cores, 2026-12-22. One core: `examples/speed.rs`,
+first pass over the text, without start-up. All cores: the CLI, start-up included. espeak-ng 1.52 runs in one process through `phonemizer` in
+batch mode.
 
-| Language | polyg2p | espeak-ng |
-|---|---|---|
-| English | **402k sent/s** | 11.3k sent/s |
-| Spanish | **495k sent/s** | 11.8k sent/s |
-| Italian | **466k sent/s** | 12.9k sent/s |
-| German | **549k sent/s** | 8.2k sent/s |
-| French | **394k sent/s** | 11.7k sent/s |
-| Portuguese | **477k sent/s** | 10.6k sent/s |
-| Russian, with the context model | **12.0k sent/s** | 9.6k sent/s |
+| Language | polyg2p, one core | espeak-ng, one core | one core against one | polyg2p, all 10 cores |
+|---|---|---|---|---|
+| French | 168k/s | 30k/s | **5.6×** | 322k/s |
+| Spanish | 260k/s | 62k/s | **4.2×** | 469k/s |
+| Italian | 182k/s | 45k/s | **4.0×** | 481k/s |
+| Portuguese | 135k/s | 34k/s | **4.0×** | 328k/s |
+| English | 122k/s | 31k/s | **3.9×** | 317k/s |
+| Indonesian | 289k/s | 79k/s | **3.7×** | 351k/s |
+| Polish | 166k/s | 57k/s | **2.9×** | 330k/s |
+| Vietnamese | 91k/s | 34k/s | **2.7×** | 188k/s |
+| Greek | 83k/s | 37k/s | **2.2×** | 236k/s |
+| Turkish | 122k/s | 63k/s | **1.9×** | 290k/s |
+| Hindi | 126k/s | 68k/s | **1.9×** | 301k/s |
+| Czech | 139k/s | 81k/s | **1.7×** | 240k/s |
+| Korean | 112k/s | 85k/s | **1.3×** | 249k/s |
+| Finnish | 90k/s | 77k/s | **1.2×** | 176k/s |
+| Bengali | 48k/s | 59k/s | 0.8× | 115k/s |
+| Belarusian | 52k/s | 65k/s | 0.8× | 118k/s |
+| Persian | 1k/s | 9k/s | 1/9 | 5k/s |
+| Russian | 1k/s | 44k/s | 1/44 | 3k/s |
 
-Single-threaded, a Russian sentence with a homograph costs about 0.35 ms in
-the context model. An unknown English word
-costs about 0.5 ms in the default model and 1.6 ms in the large one; results
-are cached, and affix and compound splitting resolves many words before the
-model is needed.
+Russian, Persian, Urdu and Arabic run a neural model over the sentence and are much slower than espeak-ng: about 400 to 1,300 sentences
+per second on one core. That is roughly 1 to 2.5 ms per sentence, far below the cost of speech synthesis. Bengali and Belarusian read every
+new word with a small model.
 
-Peak memory of the CLI on 5,000 sentences:
+Earlier versions of this page gave espeak-ng about 10k sentences per second and polyg2p 35 to 65 times that. Those numbers compared all
+cores with one, and espeak-ng measured faster when it was run again; they are replaced by the table above.
 
-| Language | peak memory |
-|---|---|
-| English | 12 MB |
-| German, with `de.lex` | 21 MB |
-| Russian, with dictionaries and context model | 45 MB |
+An unknown English word costs about 0.5 ms in the default model and 1.6 ms in the large one. Finished words are remembered per thread.
 
-The lexicons are memory-mapped, so several processes share them.
+Peak memory of the CLI on 5,000 sentences: English 18 MB, German 14 MB, Persian 33 MB, Arabic 38 MB, Russian with its dictionaries and
+context model 82 MB. The lexicons are memory-mapped, so several processes share them.
 
 ## Notation agreement with espeak
 

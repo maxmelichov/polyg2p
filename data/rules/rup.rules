@@ -1,0 +1,163 @@
+// Aromanian in the standard Latin alphabet of Bitola (1997), northern/central pronunciation.
+// Sources: Wikipedia "Aromanian alphabet"; Omniglot (number words).
+// ã is ɨ under stress and ə elsewhere (one letter, dialects differ); lj ʎ, nj ɲ, ts dz, dh ð, th θ, y j before e i and ɣ elsewhere;
+// ea oa are falling-on diphthongs; a final u after one consonant is only a rounding ʷ. Stress: penult after a vowel, else last.
+name = Aromanian
+alias = rup-mk aroumanian
+script = Latn
+gold = rup_latn_narrow wikt_rup
+status = indicative
+decimal = vírgulã
+minus = minus
+
+[classes]
+V = a ã e i o u á é í ó ú â ă î ù
+C = b c d f g h j k l m n p q r s t v w x z y ș ț ḑ
+F = e i é í
+K = p b t d k ɡ c ɟ f v s z ʃ ʒ θ ð x ɣ t͡s d͡z t͡ʃ d͡ʒ m n ŋ ɲ ʎ l r h j w
+
+[map]
+a > a
+á > ˈa
+ã > ə
+ă > ə
+â > ɨ
+î > ɨ
+b > b
+c > k
+c > t͡ʃ / _{F}
+ch > k
+d > d
+dh > ð
+dz > d͡z
+ḑ > d͡z
+e > e
+é > ˈe
+ea > e̯a / {C}_
+f > f
+g > ɡ
+g > d͡ʒ / _{F}
+gh > ɡ
+gh > ɣ / _[aãou]
+h > h
+i > i
+i > j / [aeouã]_ | {C}_[aeoã] | #_[aãeou]
+í > ˈi
+j > ʒ
+k > k
+l > l
+ll > l
+lj > ʎ
+ľ > ʎ
+m > m
+n > n
+nj > ɲ
+ń > ɲ
+o > o
+ó > ˈo
+oa > o̯a
+p > p
+q > k
+r > r
+rr > r
+s > s
+sh > ʃ
+ș > ʃ
+t > t
+th > θ
+ts > t͡s
+ț > t͡s
+u > u
+u > w / {V}_[aeoiãâ] | [aeoã]_
+ù > ʷ
+ú > ˈu
+v > v
+w > w
+x > ks
+x > ɡz / #_
+y > ɣ
+y > j / _{F} | {V}_
+z > z
+' > 0
+
+[post]
+ji > i / {K}_
+n > ŋ / _[kɡ]
+
+[stress]
+antepenult / _{K}+[ieə](le|li|ʎej|lor)#                // the article keeps the stress of the noun
+penult / _{K}*(e̯|o̯)?[aeiouəɨ]#
+last
+
+[final]
+ˈə > ˈɨ
+%u > ʷ / [aeiouəɨ](p|b|t|d|k|ɡ|f|v|s|z|ʃ|t͡s|d͡z|l|m|n|r|ɲ|ʎ|t͡ʃ|d͡ʒ|ʒ)_#
+
+[words]
+shi ʃi
+easti ˈjasti
+nu nˈu
+inimã ˈinimə
+oaminji ˈo̯amiɲi
+popul pˈopul
+yinghits jˈiŋɡit͡s
+unã ˈunə
+meturã mˈeturə
+ghini ɡˈini
+sh ʃ
+
+[clitics]
+a al ali la lu li di ti tu pi cu cã sã s' shi sh nã un unã u ãl ãlj
+
+[num]
+0: zero
+1: unu
+2: doi
+3: trei
+4: patru
+5: tsintsi
+6: shasi
+7: shapti
+8: optu
+9: nauã
+10: dzatsi
+11: unsprãdzatsi
+12: dosprãdzatsi
+13: tresprãdzatsi
+14: pasprãdzatsi
+15: tsisprãdzatsi
+16: shasprãdzatsi
+17: shaptisprãdzatsi
+18: optusprãdzatsi
+19: noauãsprãdzatsi
+20: yinghits
+21: unsprãyinghits
+22: dosprãyinghits
+23: tresprãyinghits
+24: pasprãyinghits
+25: tsisprãyinghits
+26: shasprãyinghits
+27: shaptisprãyinghits
+28: optusprãyinghits
+29: noauãsprãyinghits
+30: treidzãts[ shi >>]
+40: patrudzãts[ shi >>]
+50: tsindzãts[ shi >>]
+60: shaidzãts[ shi >>]
+70: shaptidzãts[ shi >>]
+80: opdzãts[ shi >>]
+90: noauãdzãts[ shi >>]
+100: unã sutã[ >>]
+200: dauã suti[ >>]
+300: << suti[ >>]
+1000: unã njilji[ >>]
+2000: dauã njilji[ >>]
+3000: << njilji[ >>]
+1000000: un milion[ >>]
+2000000: dauã milioani[ >>]
+3000000: << milioani[ >>]
+
+[symbols]
+% = la sutã
+& = shi
++ = plus

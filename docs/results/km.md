@@ -1,0 +1,34 @@
+# Khmer (`km`)
+
+Rust module `src/km.rs`: standard Khmer. The lexicon `data/km_lex.tsv` gives the reading and splits the text into words; other
+words are read by rule (two consonant series, shifters, subscripts, short vowels, silent letters, Indic stacks). ៗ repeats
+the word before it; both digit sets, numbers.
+
+Notation: final ʔ for ក after a, ɑ, ɔ and the falling diphthongs, short diphthongs ĕə ŏə ŭə; no stress and no register mark.
+
+## Accuracy
+
+| set | n | broad acc / PER | lang acc / PER |
+|---|---|---|---|
+| WikiPron `khm_khmr_broad`, dev | 5 307 | 71.9% / 9.5% | 82.2% / 5.5% |
+| WikiPron `khm_khmr_broad`, test | 1 321 | 70.5% / 10.3% | 80.8% / 5.9% |
+
+espeak-ng has no Khmer voice. `lang` adds `tools/collapse_km.py`: the weak ʔ of a short open syllable inside a word, and ei =
+eː. The test split was scored once. About 87% of the dev words are in the lexicon, which was made independently of the gold.
+
+The rules alone, against the lexicon (62 101 words): 66.8% of the words exactly, PER 11.0%, measured before
+the last changes of notation.
+
+Word segmentation against the segmented sentences that come with the lexicon (2 906 sentences, the same source as the
+lexicon, so not independent): boundary precision 0.997, recall 0.903, F1 0.948; compounds are kept whole more often.
+
+## Data and licence
+
+`data/km_lex.tsv`: 62 089 words, 2.24 MB (0.54 MB gzipped), from Google's language resources, Copyright 2018 Google Inc.,
+CC BY 4.0 (NOTICE); notation changed by `tools/km_lex.py`.
+
+## Known gaps
+
+* Words outside the lexicon: the unwritten vowels of Indic loans, and the series of a syllable that begins with a sonorant.
+* A name that is not in the lexicon can be cut into pieces.
+* A Khmer word inside a text of another language loses its subscripts.

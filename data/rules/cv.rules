@@ -1,0 +1,175 @@
+// Chuvash (literary, Anatri base), Cyrillic. Written from published descriptions:
+// en.wikipedia.org/wiki/Chuvash_language (Krueger 1961, Róna-Tas 1997 and Dobrovolsky 1999 cited there).
+// Gold: about 180 words of Wiktionary (no WikiPron list), narrow, from several hands.
+// The spelling writes the voiceless letters only; single п т к с ш ҫ ч х are lenis, close to voiced, between vowels and
+// after a sonorant (аннепе anneˈbe). Words with б г д ж з ф ц щ о ё are Russian loans, read as written.
+// Stress: the last full vowel, else the first syllable (ӑ ӗ are reduced). Palatal consonants are written only where the
+// spelling has ь. Numbers: Unicode CLDR rbnf and the article above.
+name = Chuvash
+alias = chv cv-ru
+script = Cyrl
+gold = wikt_cv
+status = indicative
+decimal = пӗтӗм
+minus = минус
+
+[classes]
+L = а ӑ е ё ӗ и о у ӳ ы э ю я
+CC = б в г д ж з й к л м н п р с ҫ т ф х ц ч ш щ ъ ь
+// the letters of native words
+N = а ӑ е ӗ и у ӳ ы э ю я в й к л м н п р с ҫ т х ч ш ь -
+VS = а ӑ е ӗ и у ӳ ы э ю я в й л м н р ь
+
+[pre]
+// Latin letters typed for the Chuvash ones
+ă > ӑ
+ĕ > ӗ
+ç > ҫ
+ÿ > ӳ
+ү > ӳ
+// 21-мӗш: the number is read as an ordinal, its ending is not read twice
+мӗш > 0 / #_#
+
+[map]
+// lenis between a vowel or sonorant and a vowel, in words with native letters only
+п > b / #{N}*{VS}_{L}{N}*#
+т > d / #{N}*{VS}_{L}{N}*#
+к > ɡ / #{N}*{VS}_{L}{N}*#
+с > z / #{N}*{VS}_{L}{N}*#
+ш > ʒ / #{N}*{VS}_{L}{N}*#
+ҫ > ʑ / #{N}*{VS}_{L}{N}*#
+ч > d͡ʑ / #{N}*{VS}_{L}{N}*#
+х > ɣ / #{N}*{VS}_{L}{N}*#
+а > ɑ
+ӑ > ə
+б > b
+в > ʋ
+г > ɡ
+д > d
+е > e
+е > je / #_ | {L}_ | [ъь]_
+ё > jo
+ё > o / {CC}_
+ж > ʒ
+з > z
+и > i
+й > j
+к > k
+л > l
+ль > lʲ
+м > m
+н > n
+нь > nʲ
+о > o
+п > p
+р > r
+с > s
+т > t
+ть > tʲ
+у > u
+ф > f
+х > x
+ц > t͡s
+ч > t͡ɕ
+ш > ʃ
+щ > ɕː
+ъ > 0
+ы > ɯ
+ь > 0
+э > e
+ю > ju
+я > jɑ
+ҫ > ɕ
+ӗ > ɘ
+ӳ > y
+
+[post]
+n > ŋ / _(k|ɡ)
+
+[stress]
+mono = yes
+last [ɑeiɯuyo]
+initial
+
+[clitics]
+та те тата мар
+
+[symbols]
+% = процент
+& = тата
++ = плюс
+= = танлашать
+€ = евро
+$ = доллар
+£ = фунт
+₽ = тенкӗ
+° = градус
+№ = номер
+
+[units]
+км = километр
+м = метр
+см = сантиметр
+мм = миллиметр
+кг = килограмм
+г = грамм
+л = литр
+га = гектар
+т = тонна
+
+[num]
+%main
+0: нуль
+1: пӗрре
+2: иккӗ
+3: виҫҫӗ
+4: тӑваттӑ
+5: пиллӗк
+6: улттӑ
+7: ҫиччӗ
+8: саккӑр
+9: тӑххӑр
+10: вуннӑ
+11: вун >>
+20: ҫирӗм[ >>]
+30: вӑтӑр[ >>]
+40: хӗрӗх[ >>]
+50: аллӑ[ >>]
+60: утмӑл[ >>]
+70: ҫитмӗл[ >>]
+80: сакӑрвуннӑ[ >>]
+90: тӑхӑрвуннӑ[ >>]
+100: ҫӗр[ >%%and>]
+200: <%short< ҫӗр[ >%%and>]
+1000: пин[ >%%and>]
+2000: <%short< пин[ >%%and>]
+1000000: <%short< миллион[ >%%and>]
+1000000000: <%short< миллиард[ >%%and>]
+1000000000000: <%short< триллион[ >%%and>]
+%%and
+0: те =%main=
+20: =%main=
+%short
+0: нуль
+1: пӗр
+2: ик
+3: виҫ
+4: тӑват
+5: пилӗк
+6: улт
+7: ҫич
+8: сакӑр
+9: тӑхӑр
+10: вун[ >>]
+20: ҫирӗм[ >>]
+30: вӑтӑр[ >>]
+40: хӗрӗх[ >>]
+50: аллӑ[ >>]
+60: утмӑл[ >>]
+70: ҫитмӗл[ >>]
+80: сакӑрвун[ >>]
+90: тӑхӑрвун[ >>]
+100: ҫӗр[ >>]
+200: << ҫӗр[ >>]
+%ordinal
+0: =%main=мӗш

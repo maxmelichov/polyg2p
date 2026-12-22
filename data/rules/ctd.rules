@@ -1,0 +1,71 @@
+// Tedim Chin (Zopau; Myanmar and India), Latin orthography. One value for each letter and digraph; the orthography writes
+// neither the tones nor the length of the vowels, so the output has neither.
+// Source: https://en.wikipedia.org/wiki/Tedim_language (sounds, diphthongs, numbers).
+// Notation: kh is x (kʰ in free variation), c tɕ, aw ɔ, e ɛ, final h ʔ.
+name = Tedim Chin
+alias = tedim zomi-ctd
+script = Latn
+thousands = ,
+status = unmeasured
+
+[map]
+a > a
+aw > ɔ
+e > ɛ
+ei > ei
+eu > eu
+i > i
+o > ɔ
+ou > ou
+oi > oi
+u > u
+b > b
+c > t͡ɕ
+ch > t͡ɕʰ
+d > d
+f > f
+g > ɡ
+h > h
+h > ʔ / _#
+h > ʔ / _{C}
+j > d͡z
+k > k
+kh > x
+l > l
+m > m
+n > n
+ng > ŋ
+p > p
+ph > pʰ
+r > r
+s > s
+t > t
+th > tʰ
+v > v
+w > w
+y > j
+z > z
+(’|') > 0
+
+[classes]
+C = b c d f g k l m n p s t v z
+
+[stress]
+none
+
+[num]
+0: beem
+1: khat
+2: nih
+3: thum
+4: li
+5: nga
+6: guk
+7: sagi
+8: giat
+9: kua
+10: sawm[ leh >>]
+20: sawm <<[ leh >>]
+100: za <<[ leh >>]
+1000: tuul <<[ leh >>]
+1000000: awn <<[ leh >>]

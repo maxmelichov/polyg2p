@@ -1,0 +1,98 @@
+// Dalmatian, the Vegliote (Krk) variety of the last speaker, Tuone Udaina.
+// Sounds: https://en.wikipedia.org/wiki/Dalmatian_language (consonant table, k > tʃ before j i y, a sample text with final ŋ); the page writes
+// v where Wiktionary's transcriptions of single words, the list this file was fitted to, mostly have β: β here.
+// The spelling (c is k before e but tʃ before i, č and final ch tʃ, final -o a weak ə, lj nj gn ʎ ɲ, z ž ts or dz) was worked out
+// from the development part of that list, not from a description.
+// Not in the spelling: the stress of longer words (final before a consonant, penult before a vowel here), the voicing
+// of z (ts at the end and after n, dz elsewhere here). Numbers are not read: no page with the whole series was opened.
+name = Dalmatian (Vegliote)
+script = Latn
+thousands = ,
+gold = dlm_latn_broad wikt_dlm
+status = indicative
+
+[classes]
+V = a e i o u á é í ó ú à è ì ò ù
+C = b c č d f g h j k l m n p q r s š t v z ž
+PV = a ˈa e i o u ə ɔ ɛ
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+à > ˈa
+è > ˈe
+ì > ˈi
+ò > ˈo
+ù > ˈu
+o > ə / {V}{C}+_#
+i > j / #_{V} | {V}_{V}
+i > j / {C}_{V}
+u > w / {C}_{V} | #_{V}
+u > u̯ / [aeo]_
+i > i̯ / [aeou]_
+ci > t͡ʃ / _{V}
+ci > t͡ʃi
+cí > t͡ʃˈi
+c > k
+cc > k
+ch > k
+ch > t͡ʃ / _#
+č > t͡ʃ
+b > b
+d > d
+f > f
+g > ɡ
+g > k / _#
+gg > ɡ
+gh > ɡ
+gi > d͡ʒ / _{V}
+gi > d͡ʒi
+gn > ɲ
+h > 0
+j > j
+k > k
+l > l
+lj > ʎ
+li > ʎ / {V}_{V}
+m > m
+n > n
+n > ŋ / [aeouáéóúàèòù]_#
+nj > ɲ
+p > p
+qu > kw
+q > k
+r > r
+rr > r
+s > s
+ss > s
+š > ʃ
+t > t
+tt > t
+v > β
+w > β
+x > ks
+y > j
+z > d͡z
+z > t͡s / _# | n_ | r_# | _{C}
+zz > t͡s
+ž > d͡z
+ll > l
+mm > m
+nn > n
+pp > p
+bb > b
+dd > d
+ff > f
+
+[stress]
+-1 / _{*}*(b|d|f|ɡ|k|l|m|n|ɲ|ŋ|p|r|s|ʃ|t|β|z|ʎ|t͡s|t͡ʃ|d͡z)#
+penult
+

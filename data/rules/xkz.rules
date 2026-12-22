@@ -1,0 +1,100 @@
+// Kurtöp (Bhutan, East Bodish), in the Tibetan-script orthography of the Bhutanese government. The letters stand for the
+// sounds of the modern language; the only thing left out is the vowel a. Tone: a voiceless initial is high, a voiced one
+// low; after a sonorant the tone is free, low when nothing is written and high with ◌́ (ཉེ́་ཝ 'hell', ཉེ་ཝ 'relatives');
+// ཤ is high, ཞ low.
+// Source: https://en.wikipedia.org/wiki/Kurtöp_language#Phonology (after Hyslop's grammar).
+// Notation: ˥ high, ˩ low after the syllable; the palatal stops are the affricates tɕ tɕʰ dʑ, the retroflex stops have no
+// r behind them, ç is ɕ and the open vowel (ɐ) a. Only the first syllable of a word has a tone of its own; the script
+// does not show where a word begins, so every syllable is written with the one that its letters give.
+name = Kurtöp
+alias = kurtop
+script = Tibt
+thousands = ,
+gold = xkz_tibt_narrow
+status = indicative
+
+[classes]
+B = ཀ ཁ ག ང ཅ ཆ ཇ ཉ ཏ ཐ ད ན པ ཕ བ མ ཙ ཚ ཛ ཝ ཞ ཟ འ ཡ ར ལ ཤ ས ཧ ཨ
+S = ྱ ྲ ྼ ླ ྭ ྷ ཱ ́
+U = ི ུ ེ ོ
+LO = ག ང ཇ ཉ ད ན བ མ ཛ ཝ ཞ ཟ འ ཡ ར ལ
+E = a i u e o aː iː uː eː oː k t p m n ŋ r l s j w
+
+[pre]
+(་|༌) > 0
+// the mark of the high tone goes to the front
+0 > H / #_{*}*́
+́ > 0
+0 > L / #_{LO}
+0 > H / #_~[HL]
+L > H / #_ལྷ
+// the vowel that is not written
+0 > A / {S}_~({S}|{U})
+0 > A / #[HL]{B}_~({S}|{U}|A)
+
+[map]
+H > 1
+L > 2
+ཀ > k
+ཁ > kʰ
+ག > ɡ
+ང > ŋ
+ཅ > t͡ɕ
+ཆ > t͡ɕʰ
+ཇ > d͡ʑ
+ཉ > ɲ
+ཏ > t
+ཐ > tʰ
+ད > d
+ན > n
+པ > p
+ཕ > pʰ
+བ > b
+མ > m
+ཙ > t͡s
+ཚ > t͡sʰ
+ཛ > d͡z
+ཝ > w
+ཞ > ɕ
+ཟ > z
+འ > ʔ
+ཡ > j
+ར > r
+ལ > l
+ལྷ > ɬ
+ཤ > ɕ
+ས > s
+ཧ > h
+ཨ > ʔ
+ྱ > j
+ྲ > r
+ླ > l
+ྭ > w
+ྼ > 0
+(ཀ|ཏ)(ྲ|ྼ) > ʈ
+(ཁ|ཐ)(ྲ|ྼ) > ʈʰ
+(ག|ད)(ྲ|ྼ) > ɖ
+A > a
+ི > i
+ུ > u
+ེ > e
+ོ > o
+ཱA > aː
+ཱི > iː
+ཱུ > uː
+ཱེ > eː
+ཱོ > oː
+// at the end of a syllable
+ག > k / _#
+ད > t / _#
+བ > p / _#
+འི > j / {*}{*}_#
+འུ > w / {*}{*}_#
+
+[post]
+0 > ˥ / #1{*}*{E}_#
+0 > ˩ / #2{*}*{E}_#
+[12] > 0
+
+[stress]
+none

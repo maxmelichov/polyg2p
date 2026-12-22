@@ -15,6 +15,9 @@
 
 use crate::Out;
 
+#[path = "ar_text.rs"]
+mod text;
+
 pub const IMPLEMENTED: bool = true;
 pub const DECIMAL: &str = "فاصِلة";
 pub const LETTERS: Option<&[&str; 26]> = None;
@@ -1162,6 +1165,72 @@ fn root_lam_marked(w: &str, skeleton: &str) -> Option<String> {
     Some(groups.into_iter().flat_map(|(c, m)| std::iter::once(c).chain(m.chars().collect::<Vec<_>>())).collect())
 }
 
+/// MSA words whose vowels the spelling hides (haːðaː, ðaːlika, laːkin, ʔulaːʔika, allaːh) or whose final vowel is part of
+/// the word (huwa, allaðiːna), alone and behind wa- fa- bi- li- ka-.
+fn msa_closed(w: &str, skeleton: &str) -> Option<String> {
+    let doubled_n = w.trim_end_matches(|c| is_mark(c) && c != SHADDA).ends_with(SHADDA);
+    let of = |s: &str, pre: &str| -> Option<&'static str> {
+        let joined = pre.is_empty() || matches!(pre, "و" | "ف");
+        Some(match s {
+            "هذا" => "h aː ð aː",
+            "هذه" => "h aː ð i h i",
+            "هذان" => "h aː ð aː n",
+            "هذين" => "h aː ð a j n",
+            "هؤلاء" => "h aː ʔ u l aː ʔ i",
+            "ذلك" => "ð aː l i k a",
+            "ذلكم" => "ð aː l i k u m",
+            "اولئك" => "ʔ u l aː ʔ i k a",
+            "هكذا" => "h aː k a ð aː",
+            "هو" if joined => "h u w a",
+            "هي" if joined => "h i j a",
+            "لكن" if joined && doubled_n => "l aː k i n n a",
+            "لكن" if joined => "l aː k i n",
+            "لكنه" if joined => "l aː k i n n a h u",
+            "لكنها" if joined => "l aː k i n n a h aː",
+            "لكنهم" if joined => "l aː k i n n a h u m",
+            "لكنهما" if joined => "l aː k i n n a h u m aː",
+            "لكننا" if joined => "l aː k i n n a n aː",
+            "لكنني" if joined => "l aː k i n n a n iː",
+            "لكني" if joined => "l aː k i n n iː",
+            "لكنك" if joined => "l aː k i n n a k a",
+            "الله" => "ʔ a l l aː h",
+            "لله" if joined => "l i l l aː h",
+            "للذي" if joined => "l i l l a ð iː",
+            "للتي" if joined => "l i l l a t iː",
+            "للذين" if joined => "l i l l a ð iː n a",
+            "اللهم" => "a l l aː h u m m a",
+            "التي" => "a l l a t iː",
+            "الذي" => "a l l a ð iː",
+            "الذين" => "a l l a ð iː n a",
+            "الرحمن" => "a r r a ħ m aː n",
+            "السموات" => "a s s a m aː w aː t",
+            "سموات" => "s a m aː w aː t",
+            "داود" => "d aː w uː d",
+            "طه" if pre.is_empty() => "tˤ aː h aː",
+            _ => return None,
+        })
+    };
+    for (pre, v) in [("", ""), ("و", "w a"), ("ف", "f a"), ("ب", "b i"), ("ل", "l i"), ("ك", "k a"), ("ت", "t a"), ("وب", "w a b i"), ("ول", "w a l i"), ("وك", "w a k a")] {
+        let Some(rest) = skeleton.strip_prefix(pre).filter(|r| pre != "ت" || *r == "الله") else { continue };
+        // إله 'god', not آله, أله
+        let god = w.contains('إ');
+        let p = match rest {
+            "اله" if god => Some("ʔ i l aː h"),
+            "الاله" if god => Some("a l ʔ i l aː h"),
+            r => of(r, pre),
+        };
+        if let Some(p) = p {
+            // the article's vowel is the linking alif: wa-llaðiː
+            return Some(match pre {
+                "" => p.into(),
+                _ if rest == "الله" => format!("{v} l l aː h"),
+                _ => format!("{v} {}", p.strip_prefix("a ").unwrap_or(p)),
+            });
+        }
+    }
+    None
+}
+
 /// Phonemes of one Arabic word (any diacritics it carries are used), as a list of IPA segments.
 pub fn segments(w: &str, d: Dialect) -> Vec<String> {
     let skeleton: String = w.chars().filter(|&c| !is_mark(c) && c != TATWEEL).map(|c| match c {
@@ -1172,25 +1241,8 @@ pub fn segments(w: &str, d: Dialect) -> Vec<String> {
         return segments(&m, d);
     }
     if !d.colloquial() {
-        // pronouns and demonstratives whose final vowel is part of the word, not a case ending
-        let msa = match skeleton.as_str() {
-            "الله" => Some("ʔ a l l aː h"),
-            "لله" => Some("l i l l aː h"),
-            "والله" => Some("w a l l aː h"),
-            "بالله" => Some("b i l l aː h"),
-            "التي" => Some("a l l a t iː"),
-            "الذي" => Some("a l l a ð iː"),
-            "الذين" => Some("a l l a ð iː n a"),
-            "هو" => Some("h u w a"),
-            "هي" => Some("h i j a"),
-            "هذا" => Some("h aː ð aː"),
-            "هذه" => Some("h aː ð i h i"),
-            "ذلك" => Some("ð aː l i k a"),
-            "لكن" => Some("l aː k i n"),
-            _ => None,
-        };
-        if let Some(m) = msa {
-            return m.split(' ').map(String::from).collect();
+        if let Some(p) = msa_closed(w, &skeleton) {
+            return p.split(' ').map(String::from).collect();
         }
     }
     if d.colloquial() && !opt("nodagger") {
@@ -1234,6 +1286,7 @@ pub fn segments(w: &str, d: Dialect) -> Vec<String> {
             "والله" => Some("w a l l aː h"),
             "بالله" => Some("b i l l aː h"),
             "لله" => Some("l i l l aː h"),
+            "ولله" => Some("w l i l l aː h"),
             "يالله" => Some("j a l l a"),
             _ => None,
         };
@@ -1503,14 +1556,19 @@ fn lex_colloquial(w: &str, d: Dialect) -> Option<&'static str> {
 fn article(l: &[Letter]) -> Option<(&'static str, usize)> {
     let n = l.len();
     let base: String = l.iter().map(|x| x.c).collect();
-    let free = |k: usize| l.get(k).is_some_and(|x| x.vowel().is_none() && !x.has(TAN_F) && !x.has(TAN_K) && !x.has(TAN_D));
+    // (before a linking alif the lam bears its kasra: الِاقْتِصَاد al-iqtiṣād)
+    let free = |k: usize| l.get(k).is_some_and(|x| {
+        (x.vowel().is_none() || x.vowel() == Some("i") && !x.has(SHADDA) && n > k + 3 && l[k + 1].c == 'ا' && l[k + 1].bare() && l[k + 2].has(SUKUN))
+            && !x.has(TAN_F) && !x.has(TAN_K) && !x.has(TAN_D)
+    });
     for p in ["", "و", "ب", "ف", "ك", "وب", "فب"] {
         let lp = p.chars().count();
         if base.starts_with(&format!("{p}ال")) && n > lp + 2 && free(lp + 1) {
             // il-taqā, il-tizām, il-tafat: the l of a root before the infix t, not the article. The marks tell:
-            // a sukun on the lam before a sun letter, or a vowelled ت without the article's shadda
+            // a sukun on the lam or a vowel on the ت, without the article's shadda. Before the other sun letters
+            // (الْشَمس) a writer only left the shadda out, unless the word is the short imperative of an l-root (الْزَم)
             let (lam, next) = (&l[lp + 1], &l[lp + 2]);
-            let root_lam = sun(next.c) && !next.has(SHADDA) && (lam.has(SUKUN) || next.c == 'ت' && (next.vowel().is_some() || next.has(SUKUN)));
+            let root_lam = sun(next.c) && !next.has(SHADDA) && if next.c == 'ت' { lam.has(SUKUN) || next.vowel().is_some() || next.has(SUKUN) } else { lam.has(SUKUN) && n <= lp + 4 };
             let listed = ROOT_LAM.iter().any(|v| base[p.len()..].starts_with(v));
             if (root_lam || listed) && !opt("noroot_lam") {
                 return None;
@@ -1528,6 +1586,10 @@ fn article(l: &[Letter]) -> Option<(&'static str, usize)> {
 
 fn segments_raw(w: &str, d: Dialect) -> Vec<String> {
     let mut l = letters(w);
+    // the article written with its hamza at the start of a phrase (أَلشَّمس): the lam is as silent as in الشّمس
+    if l.len() > 3 && l[0].c == 'أ' && l[1].c == 'ل' && l[1].bare() && l[2].has(SHADDA) && !matches!(l[2].c, 'ا' | 'و' | 'ي' | 'ى') {
+        l.remove(1);
+    }
     let n = l.len();
     let base: String = l.iter().map(|x| x.c).collect();
     let r = Reflex::new(d, &base);
@@ -1750,7 +1812,9 @@ fn segments_raw(w: &str, d: Dialect) -> Vec<String> {
                         continue;
                     }
                     let prev_letter_vowelish = i > 0 && matches!(l[i - 1].c, 'ا' | 'و' | 'ي' | 'ى');
-                    if !is_vowel(prev_v) && !prev_v.is_empty() && !prev_letter_vowelish {
+                    // MSA: after a sukun the last letter is a glide (naħw, saʕj)
+                    let glide = !d.colloquial() && last && i > 0 && l[i - 1].has(SUKUN);
+                    if !glide && !is_vowel(prev_v) && !prev_v.is_empty() && !prev_letter_vowelish {
                         out.push((if u { "uː" } else { "iː" }).into());
                         i += 1;
                         continue;
@@ -1766,6 +1830,10 @@ fn segments_raw(w: &str, d: Dialect) -> Vec<String> {
                 continue;
             }
         };
+        // MSA: a doubled ي or و after a letter whose vowel the writer or the tagger left out: the nisba ending -ijj, -uww (غَرْبيَّة)
+        if !d.colloquial() && matches!(c, 'ي' | 'و') && l[i].has(SHADDA) && i > start && !is_vowel(prev_v) && !prev_v.is_empty() && !matches!(prev_v, "an" | "in" | "un") {
+            out.push((if c == 'ي' { "i" } else { "u" }).into());
+        }
         // the dialects drop a word-initial glottal stop, also behind a one-letter proclitic (w-inta, b-ūrūbba)
         // (a proclitic with a vowel of its own keeps the stop: wi-ʔana, li-ʔann, not the hiatus of wi-ana)
         let proclitic = art.is_none() && i == 1 && matches!(l[0].c, 'و' | 'ب' | 'ل' | 'ف') && (l[0].vowel().is_none() || opt("nohamza") && l[0].vowel() != Some("u"));
@@ -1930,6 +1998,17 @@ pub fn word(lw: &str) -> String {
     word_in(lw, Dialect::Msa)
 }
 
+/// Does the word begin with the linking alif of a derived verb or its noun (istaqbala, iħtifāl, inkasara), or of ibn,
+/// ism, imraʔa, iθnān? The alif bears no hamza and the next letter a sukun.
+fn linking_alif(l: &[Letter]) -> bool {
+    if l.len() < 3 || l[0].c != 'ا' || l[0].vowel() == Some("a") || !l[1].has(SUKUN) || l[1].has(SHADDA) {
+        return false;
+    }
+    let base: String = l.iter().map(|x| x.c).collect();
+    l.len() > 4 && (matches!(l[2].c, 'ت' | 'ط') || matches!(l[1].c, 'ن' | 'ز' | 'ض' | 'ص' | 'د') || base.starts_with("است"))
+        || ["ابن", "ابنة", "اسم", "اثنان", "اثنين", "اثنتان", "اثنتين", "امرأ", "امرؤ"].iter().any(|w| base.starts_with(w) && l.len() <= w.chars().count() + 3)
+}
+
 /// The dialects drop the article vowel after a word that ends in a vowel: fi l-bēt, ʿala n-nās. So does MSA
 /// (the linking alif: fi l-bajt, ʔila l-madrasa), where the long vowel before it is also read short.
 pub fn join(outs: &mut [Out], d: Dialect) {
@@ -1938,23 +2017,29 @@ pub fn join(outs: &mut [Out], d: Dialect) {
             return;
         }
         for k in 1..outs.len() {
-            let prev = &outs[k - 1];
+            let (before, after) = outs.split_at_mut(k);
+            let (prev, out) = (&mut before[k - 1], &mut after[0]);
             let ends_vowel = prev.ph.trim_end_matches('ː').ends_with(['a', 'i', 'u']);
             if !ends_vowel || prev.pause_after || !prev.src.chars().any(|c| ('\u{0621}'..='\u{064A}').contains(&c)) {
                 continue;
             }
-            if article(&letters(&outs[k].src)).is_none_or(|(pre, _)| !pre.is_empty()) || !outs[k].ph.trim_start_matches('ˈ').starts_with('a') {
+            let l = letters(&out.src);
+            let sk: String = l.iter().map(|x| x.c).collect();
+            if sk == "الله" {
+                out.ph = out.ph.replacen('ʔ', "", 1);
+            }
+            let first = out.ph.trim_start_matches('ˈ').chars().next();
+            let relative = matches!(sk.as_str(), "الله" | "التي" | "الذي" | "الذين" | "اللذان" | "اللتان" | "اللذين" | "اللتين" | "اللواتي" | "اللاتي");
+            let art = (relative || article(&l).is_some_and(|(pre, _)| pre.is_empty())) && first == Some('a');
+            // (after a bare tāʾ marbūṭa there is no case vowel to link to: madrasa ibtidāʔijja)
+            if !art && !(linking_alif(&l) && matches!(first, Some('i' | 'u')) && !prev.src.trim_end_matches(is_mark).ends_with('ة')) {
                 continue;
             }
-            let sk: String = outs[k].src.chars().filter(|&c| !is_mark(c)).collect();
-            if matches!(sk.as_str(), "الله" | "التي" | "الذي" | "الذين" | "اللذان" | "اللتان" | "اللذين" | "اللتين" | "اللواتي" | "اللاتي") {
-                continue;
+            if let Some(pos) = out.ph.find(['a', 'i', 'u']) {
+                out.ph.remove(pos);
             }
-            if let Some(pos) = outs[k].ph.find('a') {
-                outs[k].ph.remove(pos);
-            }
-            if outs[k - 1].ph.ends_with('ː') {
-                outs[k - 1].ph.pop();
+            if prev.ph.ends_with('ː') {
+                prev.ph.pop();
             }
         }
         return;
@@ -2019,6 +2104,10 @@ pub fn diacritize(tg: &crate::tagger::Tagger, text: &str, d: Dialect) -> String 
         }
     }
     let human = tg.trained_node("gold") && gold_path(d);
+    // a file with the node `endings` (tools/train_ar_msa.py): MSA with the final vowels of perfect verbs, particles
+    // and pronouns, which are said inside a phrase (qāla l-wazīru) and dropped before a pause (qāl). One word on its
+    // own is a citation form and keeps them (kataba). The dialects have none.
+    let endings = tg.trained_node("endings");
     let film = tg.has_dialects();
     let nc = tg.cfg.n_cons;
     // a model without this variety's tag (the MSA model read for a dialect) gets the MSA tag if it knows it
@@ -2047,6 +2136,8 @@ pub fn diacritize(tg: &crate::tagger::Tagger, text: &str, d: Dialect) -> String 
     // tagger adds no marks to its bare letters, which are long-vowel letters or vowelless consonants there.
     let is_ar = |c: char| ('\u{0621}'..='\u{064A}').contains(&c) || "پڤچگ".contains(c);
     let mut written = vec![false; plain.len()];
+    // words the tagger has nothing to add to: digits read one by one, and runs of letters no word has
+    let mut settled = vec![false; plain.len()];
     let mut a = 0;
     while a < plain.len() {
         if !is_ar(plain[a]) {
@@ -2082,7 +2173,22 @@ pub fn diacritize(tg: &crate::tagger::Tagger, text: &str, d: Dialect) -> String 
         if marked > 0 && marked * 2 >= cons && !opt("nowritten") {
             written[a..b].fill(true);
         }
+        if b - a > 60 {
+            written[a..b].fill(true);
+            settled[a..b].fill(true);
+        } else if written[a] && b - a <= 7 {
+            let w: String = (a..b).flat_map(|k| std::iter::once(plain[k]).chain(given[k].chars())).collect();
+            settled[a..b].fill(text::is_digit_word(&w));
+        }
         a = b;
+    }
+    let citation = !plain.contains(&' ');
+    if citation && endings && d == Dialect::Msa && given.iter().all(String::is_empty) {
+        // a particle on its own gives the tagger nothing to choose by (من is min, man or mann)
+        let w: String = plain.iter().copied().filter(|&c| is_ar(c)).collect();
+        if let Some(v) = PARTICLES.iter().find(|v| v.chars().filter(|&c| !is_mark(c)).eq(w.chars())) {
+            return text.replacen(&w, v, 1);
+        }
     }
     const WINDOW: usize = 180;
     let max = tg.cfg.max_len.max(8).min(WINDOW) - usize::from(tag.is_some());
@@ -2098,8 +2204,12 @@ pub fn diacritize(tg: &crate::tagger::Tagger, text: &str, d: Dialect) -> String 
             }
         }
         let window: String = tag.into_iter().chain(plain[start..end].iter().copied()).collect();
-        let ids = tg.encode(&window);
-        let lg = tg.forward_dialect(&ids, &path);
+        // (a window of nothing else is not run: 50,000 digits are 50,000 words)
+        let lg = if end - start > max / 2 && (start..end).all(|k| settled[k] || !is_ar(plain[k])) {
+            crate::tagger::Logits::default()
+        } else {
+            tg.forward_dialect(&tg.encode(&window), &path)
+        };
         let off = usize::from(tag.is_some());
         let nv = tg.cfg.n_vow;
         for (k, &c) in plain[start..end].iter().enumerate() {
@@ -2148,7 +2258,11 @@ pub fn diacritize(tg: &crate::tagger::Tagger, text: &str, d: Dialect) -> String 
             // on tāʾ marbūṭa (naẓīfa, not naẓīfatan)
             let p = start + k - off;
             let pausal = plain.get(p + 1).is_none_or(|&n| !is_ar(n)) && plain[p + 1..].iter().find(|&&n| n != ' ').is_none_or(|&n| !n.is_alphanumeric());
+            let word_end = plain.get(p + 1).is_none_or(|&n| !is_ar(n));
             match tg.vow_vocab.get(best).map(String::as_str) {
+                Some("a" | "i" | "u") if endings && word_end && (d.colloquial() || pausal && !citation) => {}
+                Some("K" | "D") if endings && word_end && d.colloquial() => {}
+                Some("K") if endings && citation => out.push(TAN_K),
                 Some("K" | "D") if pausal && !opt("nopausal") => {}
                 Some("F") if pausal && c == 'ة' && !opt("nopausal") => {}
                 Some("a") => out.push(FATHA),
@@ -2165,6 +2279,15 @@ pub fn diacritize(tg: &crate::tagger::Tagger, text: &str, d: Dialect) -> String 
     }
     if opt("norepair") { out } else { repair_marks(&out, d, &given) }
 }
+
+/// MSA particles, pronouns and adverbs with their commonest vowels, for input of one bare word.
+const PARTICLES: &[&str] = &[
+    "مِنْ", "عَنْ", "أَوْ", "أَمْ", "قَدْ", "لَقَدْ", "فَقَدْ", "وَقَدْ", "لَمْ", "لَنْ", "هَلْ", "بَلْ", "لَوْ",
+    "كَيْ", "إِنَّ", "أَنَّ", "لِأَنَّ", "كَأَنَّ", "كُلّ", "بَعْض", "أَيّ", "بَيْنَ", "عِنْدَ", "بَعْدَ", "قَبْلَ",
+    "تَحْتَ", "فَوْقَ", "خِلَالَ", "حَوْلَ", "دُونَ", "مُنْذُ", "حَيْثُ", "نَحْنُ", "هُمْ", "هُنَا", "هُنَاكَ", "ثُمَّ",
+    "مَعَ", "مِثْل", "كَانَ", "لَيْسَ", "كَيْفَ", "أَيْنَ", "مَتَى", "أَنْتَ", "غَيْر", "نَفْس", "الآنَ", "جِدًّا",
+    "مَعًا", "أَيْضًا", "ضِدّ", "سَوْفَ", "أَمَّا", "إِمَّا", "إِلَّا", "عَمَّا", "مِمَّا", "كَمَا",
+];
 
 /// Numerals and question words written with ة that are not the head of a construct in the dialects (talāta,
 /// not talātit), and the words after which nothing is: prepositions, the possessive particles and the
@@ -2272,120 +2395,14 @@ pub fn cardinal(n: u128) -> Vec<String> {
     cardinal_in(n, Dialect::Msa)
 }
 
-// number words, vowelled so the rules read them; Levantine first, MSA second
-const ONES: [[&str; 2]; 20] = [
-    ["صِفْر", "صِفْر"], ["وَاحَد", "وَاحِد"], ["تْنِين", "اِثْنَان"], ["تْلَاتِة", "ثَلَاثَة"], ["أَرْبَعَة", "أَرْبَعَة"],
-    ["خَمْسِة", "خَمْسَة"], ["سِتِّة", "سِتَّة"], ["سَبْعَة", "سَبْعَة"], ["تْمَانْيِة", "ثَمَانِيَة"], ["تِسْعَة", "تِسْعَة"],
-    ["عَشَرَة", "عَشَرَة"], ["حْدَعْش", "أَحَدَ عَشَر"], ["طْنَعْش", "اِثْنَا عَشَر"], ["تْلَطَّعْش", "ثَلَاثَةَ عَشَر"],
-    ["أَرْبَعْطَعْش", "أَرْبَعَةَ عَشَر"], ["خَمِسْطَعْش", "خَمْسَةَ عَشَر"], ["سِتَّعْش", "سِتَّةَ عَشَر"],
-    ["سَبَعْطَعْش", "سَبْعَةَ عَشَر"], ["تْمَنْطَعْش", "ثَمَانِيَةَ عَشَر"], ["تِسِعْطَعْش", "تِسْعَةَ عَشَر"],
-];
-const TENS: [[&str; 2]; 10] = [
-    ["", ""], ["", ""], ["عِشْرِين", "عِشْرُون"], ["تْلَاتِين", "ثَلَاثُون"], ["أَرْبْعِين", "أَرْبَعُون"],
-    ["خَمْسِين", "خَمْسُون"], ["سِتِّين", "سِتُّون"], ["سَبْعِين", "سَبْعُون"], ["تْمَانِين", "ثَمَانُون"], ["تِسْعِين", "تِسْعُون"],
-];
-const HUNDREDS: [[&str; 2]; 10] = [
-    ["", ""], ["مِيِّة", "مِائَة"], ["مِيتِين", "مِائَتَان"], ["تْلَاتْمِيِّة", "ثَلَاثُمِائَة"], ["أَرْبَعْمِيِّة", "أَرْبَعُمِائَة"],
-    ["خَمِسْمِيِّة", "خَمْسُمِائَة"], ["سِتّْمِيِّة", "سِتُّمِائَة"], ["سَبَعْمِيِّة", "سَبْعُمِائَة"], ["تْمَنْمِيِّة", "ثَمَانِمِائَة"],
-    ["تِسِعْمِيِّة", "تِسْعُمِائَة"],
-];
-
 /// Cardinal number words (vowelled Arabic script, one entry per word); `و` 'and' is attached to the next word.
 pub fn cardinal_in(n: u128, d: Dialect) -> Vec<String> {
-    let k = if d.colloquial() { 0 } else { 1 };
-    let mut out: Vec<String> = Vec::new();
-    below_million(n, k, &mut out);
-    out
+    text::cardinal(n, d)
 }
 
-/// 'and' before the next number word: w- in the dialects, wa- in MSA.
-fn wa(k: usize) -> &'static str {
-    if k == 0 { "و" } else { "وَ" }
-}
-
-fn and(out: &mut Vec<String>, k: usize, w: &str) {
-    if out.is_empty() {
-        out.extend(w.split(' ').map(String::from));
-    } else {
-        let mut parts = w.split(' ');
-        if let Some(first) = parts.next() {
-            out.push(format!("{}{first}", wa(k)));
-        }
-        out.extend(parts.map(String::from));
-    }
-}
-
-fn below_thousand(n: u128, k: usize, out: &mut Vec<String>) {
-    let (h, r) = ((n / 100) as usize, (n % 100) as usize);
-    if h > 0 {
-        and(out, k, HUNDREDS[h][k]);
-    }
-    if r == 0 {
-        if h == 0 && out.is_empty() {
-            out.push(ONES[0][k].into());
-        }
-        return;
-    }
-    if r < 20 {
-        and(out, k, ONES[r][k]);
-    } else {
-        if r % 10 > 0 {
-            and(out, k, ONES[r % 10][k]);
-        }
-        and(out, k, TENS[r / 10][k]);
-    }
-}
-
-fn below_million(n: u128, k: usize, out: &mut Vec<String>) {
-    if n >= 1_000_000_000 {
-        out.push(n.to_string());
-        return;
-    }
-    if n >= 1_000_000 {
-        // a million, two million (dual), 3-10 million (plural ملايين), 11+ million (singular)
-        let m = n / 1_000_000;
-        if m == 1 {
-            out.push((if k == 0 { "مَلْيُون" } else { "مِلْيُون" }).into());
-        } else if m == 2 {
-            out.push((if k == 0 { "مَلْيُونِين" } else { "مِلْيُونَان" }).into());
-        } else {
-            below_thousand(m, k, out);
-            out.push((if m <= 10 { "مَلَايِين" } else if k == 0 { "مَلْيُون" } else { "مِلْيُون" }).into());
-        }
-        if n % 1_000_000 > 0 {
-            let mut rest = Vec::new();
-            below_million(n % 1_000_000, k, &mut rest);
-            for w in rest.iter().take(1) {
-                out.push(format!("{}{w}", wa(k)));
-            }
-            out.extend(rest.into_iter().skip(1));
-        }
-        return;
-    }
-    let (t, r) = (n / 1000, n % 1000);
-    if t == 1 {
-        and(out, k, "أَلْف");
-    } else if t == 2 {
-        and(out, k, if k == 0 { "أَلْفِين" } else { "أَلْفَان" });
-    } else if (3..=10).contains(&t) {
-        below_thousand(t, k, out);
-        out.push("آلَاف".into());
-    } else if t > 10 {
-        below_thousand(t, k, out);
-        out.push("أَلْف".into());
-    }
-    if r > 0 || t == 0 {
-        if t == 0 {
-            below_thousand(r, k, out);
-        } else {
-            let mut rest = Vec::new();
-            below_thousand(r, k, &mut rest);
-            if let Some(first) = rest.first_mut() {
-                *first = format!("{}{first}", wa(k));
-            }
-            out.extend(rest);
-        }
-    }
+/// `normalize`, then numbers, dates, times, money, units and written abbreviations as vowelled words.
+pub fn prepare(text: &str, d: Dialect) -> String {
+    text::expand(&normalize(text), d).into_owned()
 }
 
 pub fn symbol(c: char) -> Option<&'static str> {
@@ -2762,6 +2779,30 @@ mod tests {
     use super::*;
 
     #[test]
+    fn msa_closed_class_behind_proclitics() {
+        let w = |t: &str| word_in(t, Dialect::Msa).replace('ˈ', "");
+        for (t, ph) in [("وهذا", "wahaːðaː"), ("لذلك", "liðaːlika"), ("فهو", "fahuwa"), ("والذي", "wallaðiː"), ("للذين", "lillaðiːna"), ("ولكن", "walaːkin"),
+            ("لكنه", "laːkinnahu"), ("أولئك", "ʔulaːʔika"), ("لهؤلاء", "lihaːʔulaːʔi"), ("والله", "wallaːh"), ("ولله", "walillaːh"), ("إله", "ʔilaːh"), ("لَكِنَّ", "laːkinna")] {
+            assert_eq!(w(t), ph, "{t}");
+        }
+        assert_eq!(word_in("ولله", Dialect::Syrian).replace('ˈ', ""), "wlillaːh");
+    }
+
+    #[test]
+    fn msa_partly_marked_words() {
+        let w = |t: &str| word_in(t, Dialect::Msa).replace('ˈ', "");
+        assert_eq!(w("الْشَمْسُ"), "aʃʃamsu");
+        assert_eq!(w("أَلشَّمْسُ"), "ʔaʃʃamsu");
+        assert_eq!(w("الْتِمَاسُ"), "iltimaːsu");
+        assert_eq!(w("الْغَرْبيَّةِ"), "alɣarbijjati");
+        assert_eq!(w("الِاقْتِصَاد"), "aliqtisˤaːd");
+        assert_eq!(w("وَالِاجْتِمَاع"), "waliʤtimaːʕ".replace('ʤ', "dʒ"));
+        assert_eq!(w("قَضْيَّة"), "qadˤijja");
+        assert_eq!(w("مَحْو"), "maħw");
+        assert_eq!(w("سَعْي"), "saʕj");
+    }
+
+    #[test]
     fn final_ha_after_long_vowel() {
         assert_eq!(lev("عَلَيه", Dialect::Syrian), "ʕaleː");
         assert_eq!(lev("فِيه", Dialect::Lebanese), "fi");
@@ -2771,7 +2812,7 @@ mod tests {
     #[test]
     fn millions() {
         assert_eq!(cardinal_in(1_000_000, Dialect::Msa), ["مِلْيُون"]);
-        assert_eq!(cardinal_in(2_000_000, Dialect::Syrian), ["مَلْيُونِين"]);
+        assert_eq!(cardinal_in(2_000_000, Dialect::Syrian), ["مَلْيُونِيْن"]);
         assert_eq!(cardinal_in(3_000_000, Dialect::Msa).last().unwrap(), "مَلَايِين");
         assert!(!cardinal_in(3_000_000, Dialect::Msa).iter().any(|w| w.starts_with('و')));
         assert_eq!(cardinal_in(25, Dialect::Msa)[1], "وَعِشْرُون");

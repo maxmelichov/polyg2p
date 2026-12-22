@@ -1,0 +1,196 @@
+// Somali (Northern / Benadir standard), Latin script.
+// Source: Wikipedia "Somali phonology" and "Somali Latin alphabet".
+// Not in the spelling: the pitch accent (last or last but one mora) and the front/back set of the vowels (a [æ], e [e], i [i],
+// o [ɞ], u [ʉ] against [ɑ ɛ ɪ ɔ u]). Neither is guessed: no accent is written and the vowels are a e i o u.
+// Numbers: the words and the order unit, iyo, ten from Chan's "Numeral Systems of the World's Languages" (Numeralbank
+// copy), "Somali" (M. Tosco); the same words, but the ten first (labaatan iyo kow), in UniNum, Google's table of
+// number names (Ritchie et al. 2019, Numeralbank copy), which gives 100 before a noun as boqol oo. milyan and bilyan
+// as in the FLORES-200 sentences; iyo above 100 by the same pattern.
+name = Somali
+alias = som so-so
+script = Latn
+gold = wikt_so
+status = indicative
+decimal = dhibic
+minus = kalagoo
+thousands = ,
+unit_first = no
+range = ilaa
+
+[classes]
+V = a e i o u
+D = b d g l m n r j y w f s k t q
+
+[pre]
+[’ʼ‘`] > '
+
+[map]
+' > ʔ
+// quotes and the apostrophe of loans at the edge are not letters
+' > 0 / #_
+a > a
+e > e
+i > i
+o > o
+u > u
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+b > b
+c > ʕ
+d > d
+dh > ɖ
+dhdh > ɖː
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+kh > χ
+l > l
+m > m
+n > n
+q > q
+r > r
+s > s
+sh > ʃ
+t > t
+v > f
+w > w
+x > ħ
+y > j
+z > z
+p > b
+bb > bː
+dd > dː
+gg > ɡː
+ll > lː
+mm > mː
+nn > nː
+rr > rː
+jj > d͡ʒː
+yy > jː
+ww > wː
+qq > qː
+
+[post]
+// a word-initial vowel starts with a glottal stop
+0 > ʔ / #_{V}
+0 > ʔ / #_{V}ː
+
+[stress]
+none
+
+[num]
+%so
+0: eber
+1: kow
+2: laba
+3: saddex
+4: afar
+5: shan
+6: lix
+7: toddoba
+8: siddeed
+9: sagaal
+10: toban
+11: >> iyo toban
+20: labaatan
+21: >> iyo labaatan
+30: soddon
+31: >> iyo soddon
+40: afartan
+41: >> iyo afartan
+50: konton
+51: >> iyo konton
+60: lixdan
+61: >> iyo lixdan
+70: toddobaatan
+71: >> iyo toddobaatan
+80: siddeetan
+81: >> iyo siddeetan
+90: sagaashan
+91: >> iyo sagaashan
+100: boqol[ iyo >>]
+200: << boqol[ iyo >>]
+1000: kun[ iyo >>]
+2000: <%oo< kun[ iyo >>]
+1000000: hal milyan[ iyo >>]
+2000000: <%oo< milyan[ iyo >>]
+1000000000: hal bilyan[ iyo >>]
+2000000000: <%oo< bilyan[ iyo >>]
+%oo
+0: =%so=
+100: =%so= oo
+101: =%so=
+200: =%so= oo
+201: =%so=
+300: =%so= oo
+301: =%so=
+400: =%so= oo
+401: =%so=
+500: =%so= oo
+501: =%so=
+600: =%so= oo
+601: =%so=
+700: =%so= oo
+701: =%so=
+800: =%so= oo
+801: =%so=
+900: =%so= oo
+901: =%so=
+1000: =%so=
+
+[symbols]
+% = boqolkiiba
+$ = doolar
+€ = yuuro
+£ = gini
+& = iyo
++ = lagu daray
+° = digrii
+= = waa
+
+[abbrev]
+dr = doktoor
+prof = brofesoor
+iwm = iyo wixii la mid ah
+tus = tusaale
+
+[letters]
+a = ʔa
+b = ba
+c = ʕa
+d = da
+e = ʔe
+f = fa
+g = ɡa
+h = ha
+i = ʔi
+j = d͡ʒa
+k = ka
+l = la
+m = ma
+n = na
+o = ʔo
+p = bi
+q = qa
+r = ra
+s = sa
+t = ta
+u = ʔu
+v = fi
+w = wa
+x = ħa
+y = ja
+z = zet
+
+[units]
+km = kiiloomitir
+m = mitir
+cm = sentimitir
+mm = milimitir
+kg = kiiloogaraam
+km/h = kiiloomitir saacaddii

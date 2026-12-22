@@ -123,6 +123,8 @@ fn suffix_joins() {
             ("carpentering", "kˈɑːɹpəntɚɹɪŋ"),
             ("hypocritically", "hˌɪpəkɹˈɪɾɪkli"),
             ("moodily", "mˈuːdɪli"),
+            ("readabilities", "ɹˌiːdəbˈɪlɪɾiz"),
+            ("stigmatising", "stˈɪɡməɾaɪzɪŋ"),
             ("repainted", "ɹᵻpˈeɪntᵻd"),
         ],
     );
@@ -183,7 +185,7 @@ fn no_wrong_splits() {
         &[
             ("doorstops", "dˈɔːɹstˌɑːps"),
             ("imposters", "ɪmpˈɔːstɚz"),
-            ("grammarian", "ɡɹæmˈɛɹiən"),
+            ("grammarian", "ɡɹɐmˈɛɹiən"),
             ("stentorian", "stɛntˈɔːɹiən"),
             ("merchantman", "mˈɜːʧəntmən"),
             ("semiskilled", "sˌɛmiskˈɪld"),
@@ -192,7 +194,8 @@ fn no_wrong_splits() {
             ("hyperventilate", "hˌaɪpɚvˈɛntɪlˌeɪt"),
             ("hypermarket", "hˈaɪpɚmˌɑːɹkɪt"),
             ("reupload", "ɹiˈʌplˌoʊd"),
-            ("reorganise", "ɹiˈɔːɹɡənˌaɪz"),
+            // in the lexicon now, read like reorganize
+            ("reorganise", "ɹiˈɔːɹɡənaɪz"),
         ],
     );
     for (w, first) in [
@@ -211,5 +214,6 @@ fn compounds_with_a_capital() {
         assert_eq!(en(&g, w), en(&g, &w.to_lowercase()), "{w}");
     }
     check(&g, &[("Merkel", "mˈɜːkəl"), ("Townsend", "tˈaʊnzənd"), ("Salisbury", "sˈælzbɚɹi")]);
-    assert!(!en(&g, "Gateshead").contains("hˌɛd"), "{}", en(&g, "Gateshead"));
+    // Moby and Wiktionary have the h (ˈɡeɪtshɛd)
+    assert_eq!(en(&g, "Gateshead"), "ɡˈeɪtshˌɛd");
 }

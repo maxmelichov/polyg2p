@@ -1,0 +1,146 @@
+// Romagnol, the central type (Ravenna, Forlì), in the spelling of Ercolani and Masotti as used by the Schürr institute.
+// Letter values written from general knowledge, no source opened; checked against the dev part of wikt_rgn.
+// The accents write the stressed vowel: é ó ì ù long, ë ö long open, è ò short open, à aɐ, ê ô eə oə; before n: ê ô õː, â ɤ̃, and the
+// n of -én, -ént is lost (cuntént kutˈeːt). Unstressed a is ɐ. z θ, ẓ ð, ṣ ṡ z. Stress is on the accent, else penult or last.
+name = Romagnol
+alias = rgn-it
+status = indicative
+script = Latn
+gold = wikt_rgn
+decimal = vìrgula
+minus = manc
+
+[classes]
+V = a e i o u à è é ì ò ó ù â ê ô ë ö ẽ ũ ĩ õ ã î û
+C = b c d f g h j k l m n p q r s t v x z ẓ ṣ ṡ ș ṟ ż
+F = e i é è ê ì ë î
+A = a o u à ò ó ù â ô ö
+K = p b t d k ɡ f v s z θ ð ʃ ʒ t͡ʃ d͡ʒ m n ŋ ɲ ʎ l ɾ j w
+
+[map]
+a > a
+à > ˈaɐ̯
+ã > ˈɐ̃
+â > ˈɤɤ̃
+ân > ˈɤɤ̃ / _{C} | _#
+b > b
+bb > b
+c > k
+cc > k
+ch > k
+cch > k
+c > t͡ʃ / _{F}
+cc > t͡ʃ / _{F} | _#
+c' > t͡ʃ
+c’ > t͡ʃ
+ci > t͡ʃ / _{A}
+cci > t͡ʃ / _{A}
+d > d
+dd > d
+e > e
+é > ˈeː
+én > ˈeː / _# | _[tdszcgẓ]
+ìn > ˈiː / _#
+énn > ˈen
+è > ˈɛ
+ê > ˈeə̯
+ë > ˈɛː
+ẽ > ˈẽ
+f > f
+ff > f
+g > ɡ
+gg > ɡ
+gh > ɡ
+ggh > ɡ
+g > d͡ʒ / _{F}
+gg > d͡ʒ / _{F} | _#
+g' > d͡ʒ
+g’ > d͡ʒ
+gi > d͡ʒ / _{A}
+ggi > d͡ʒ / _{A}
+gn > ɲ
+gli > ʎ / _{V}
+h > 0
+i > i
+i > j / {C}_[aeoàèéòóâêôëö] | [aeou]_
+ì > ˈiː
+î > ˈiː
+ĩ > ˈĩ
+j > j
+k > k
+l > l
+ll > l
+m > m
+mm > m
+n > n
+nn > n
+o > o
+ó > ˈoː
+ò > ˈɔ
+ô > ˈoə̯
+ôn > ˈõː / _# | _{C}
+ôn > ˈõːn / _{V}
+ôm > ˈõːm
+ö > ˈɔː
+õ > ˈõ
+p > p
+pp > p
+qu > kw
+q > k
+r > ɾ
+rr > ɾ
+ṟ > ɾ
+s > s
+ss > s
+sc > ʃ / _{F}
+sci > ʃ / _{A}
+s-c > st͡ʃ
+ṣ > z
+ș > z
+ṡ > z
+t > t
+tt > t
+u > u
+u > w / {C}_[aeoàèéòóâêôëö]
+ù > ˈuː
+û > ˈuː
+ũ > ˈũ
+v > v
+vv > v
+w > w
+x > z
+y > i
+z > θ
+zz > θ
+ẓ > ð
+ż > ð
+' > 0
+’ > 0
+
+[post]
+n > ŋ / _[kɡ]
+
+[stress]
+penult / _{K}*[aeiou]#
+last
+
+[final]
+ˈa > ˈaɐ̯ / _{K}
+ˈi > ˈiː / _{K}
+ˈu > ˈuː / _{K}
+%a > %ɐ
+
+[words]
+e e
+i i
+la la
+l l
+un un
+ẽ ˈẽ
+si sˈiː
+mo mˈɔ
+auto ˈaɐ̯uto
+
+[clitics]
+e' e i la al un una ad d' de dla dla di dal a in cun par ch' che me te u s' es se
+

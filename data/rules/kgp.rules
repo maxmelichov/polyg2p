@@ -1,0 +1,83 @@
+// Kaingang in Wiesemann's spelling: á = [ʌ], é ó open [ɛ ɔ], e o close, y = [ɨ ~ ɤ], ỹ = [ʌ̃], g = [ŋ], nh = [ɲ], s =
+// [ʃ], f = [ɸ],
+// v = [w], r = [ɾ]. The nasals are read as nasals everywhere; beside oral vowels they are also said [mb nd ŋɡ, bm dn].
+// ã is written [ã] ([ɔ̃] in part of the dialects). Stress on the last syllable.
+// Sources: Wikipedia "Kaingang language" (vowels after Jolkesky 2009). No [num]: no list with a clear source was found.
+name = Kaingang
+script = Latn
+gold = kgp_latn_broad
+status = indicative
+apostrophe = ʼ
+
+[classes]
+V = a ʌ e ɛ i ɨ o ɔ u ã ẽ ĩ ũ ʌ̃ õ
+C = p t k ʔ m n ɲ ŋ ɸ ɾ ʃ w h j
+
+[pre]
+[ꞌʔꞋ] > ʼ
+
+[map]
+a > a
+á > ʌ
+ã > ã
+â > ʌ
+e > e
+é > ɛ
+ẽ > ẽ
+ê > e
+i > i
+í > i
+ĩ > ĩ
+o > o
+ó > ɔ
+ô > o
+õ > ã
+u > u
+ú > u
+ũ > ũ
+y > ɨ
+ỹ > ʌ̃
+ý > ɨ
+f > ɸ
+g > ŋ
+h > h
+j > j
+k > k
+m > m
+n > n
+nh > ɲ
+p > p
+r > ɾ
+s > ʃ
+t > t
+v > w
+ʼ > ʔ
+- > 0
+// loans
+b > b
+c > k
+d > d
+l > l
+q > k
+w > w
+x > ʃ
+z > ʃ
+
+[stress]
+final
+
+[units]
+// words: Unicode CLDR, common/main (Unicode-3.0)
+km = kiromẽturo, kiromẽturo ag
+m = mẽturo, mẽturo ag
+cm = sẽntimẽturo, sẽntimẽturo ag
+mm = mĩrimẽturo, mĩrimẽturo ag
+kg = kirogrỹmỹ, kirogrỹmỹ ag
+g = grỹmỹ, grỹmỹ ag
+mg = mĩrigrỹmỹ, mĩrigrỹmỹ ag
+l = ritru, ritru ag
+ml = mĩriritru, mĩriritru ag
+m² = mẽturo pénogno, mẽturo pénogno ag
+km² = kiromẽturo pénogno
+km/h = kiromẽturo óra ki, kiromẽturo ag óra ki
+°C = grav Celsius

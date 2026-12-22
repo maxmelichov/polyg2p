@@ -1,0 +1,26 @@
+# Maltese (`mt`)
+
+Rule file `data/rules/mt.rules`, standard Maltese. Letter values written from general knowledge, no source opened; checked against the
+dev part of mlt_latn_broad. Number words from CLDR
+(Unicode licence), with the units
+of 21 to 99 in their independent form (`sitta u ħamsin`) and `u` only before the last part (`elf disa' mija u erbgħa u tmenin`).
+
+`għ` and `h` are silent: they lengthen a neighbouring vowel, make a glide between vowels and are `ħ` at the end of a word;
+`għi` is `ɛj`, `għu` is `ɔw`. The gold also lists pharyngealised (`aˤː`) and old (`ɣ`) variants of the same words; we write the
+plain ones. Obstruents agree in voice with the last one of the cluster and are voiceless at the end of a word, across the
+hyphen of the article too (`it-tbatija`).
+
+Vowel length and stress are not written. They are predicted from the shape of the word (final `-iC -uC` long and stressed,
+closed final syllables stressed, open penults of `a i o u` long, the Italian endings `-iku -iċi -logu -grafu` stressed on the third
+syllable from the end). The gold has length but no stress marks, so the stress itself is not measured.
+
+| WikiPron `mlt_latn_broad`, 2026-12-22 | n | word acc | PER |
+|---|---|---|---|
+| dev | 12,658 | 91.7% | 1.4% |
+| **test** (one look) | 3,179 | **91.3%** | **1.6%** |
+| espeak-ng `mt` on test | 3,179 | 3.1% | 48.2% |
+
+There is no fold for transcriber differences, both scores of `eval_rules.py` are the same.
+
+Known gaps: length in Italian loans and in `-aC` finals (about two thirds of the errors), `z` as `d͡z` outside `-izza-`, English and
+Italian names.

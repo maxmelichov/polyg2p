@@ -1,0 +1,81 @@
+// Egyptian in transliteration (nfr, ḥtp, jmn), in the EGYPTOLOGICAL pronunciation: the vowels of the language are not known
+// from the hieroglyphs, so scholars read ꜣ and ꜥ as a, j and y as i, w as u and put e between the other consonants.
+// This is a convention, not a reconstruction. Letter values written from general knowledge, no source opened; checked
+// against the dev part of egy_latn_broad. Both the European (j z) and the older (ỉ s ḳ) transliterations are accepted.
+// The convention has no stress, so none is written.
+name = Egyptian
+alias = egy
+script = Latn
+gold = egy_latn_broad
+thousands = ,
+
+[classes]
+C = b p f m n r h x ç z s ʃ k ɡ t t͡ʃ d d͡ʒ w l
+K = b p f m n r l h ḥ ḫ ẖ z s š q k g t ṯ d ḏ ꜣ ꜥ
+V = ɑ ɑː i iː uː ɛ
+
+[text]
+// nfr.t: the dot before an ending
+. > 0 / {letter}_{letter}
+
+[pre]
+ʿ > ꜥ
+ʾ > ꜣ
+ʼ > ꜣ
+ȝ > ꜣ
+ỉ > j
+i҆ > j
+ı > j
+i > j
+u > w
+ḳ > q
+č > ṯ
+ś > s
+
+[map]
+ꜣ > ɑ
+ꜥ > ɑː
+j > i
+y > iː
+w > uː
+w > w / #_
+// the causative prefix s
+sꜥ > s ɛ ɑː / #_{K}
+sw > s ɛ w / #_[ꜥꜣḏbḫ]
+b > b
+p > p
+f > f
+m > m
+n > n
+r > r
+l > l
+h > h
+ḥ > h
+ḫ > x
+ẖ > ç
+z > z
+s > s
+š > ʃ
+q > k
+k > k
+g > ɡ
+t > t
+ṯ > t͡ʃ
+d > d
+ḏ > d͡ʒ
+e > ɛ
+a > ɑ
+
+[post]
+w > uː / #_#
+// two like vowels are kept apart
+0 > ʔ / (ɑ|ɑː)_(ɑ|ɑː) | (i|iː)_(i|iː) | uː_uː
+// e closes a syllable from the right: nḫnt nɛxnɛt
+// a stem of three consonants before the endings w and j has two (mḏdw mɛd͡ʒɛduː), not before tj (ẖntj)
+0 > ɛ / {C}_[bpfmnrhxçzsʃkɡdl]i# | {C}_(d͡ʒ|t͡ʃ)i# | {C}_{C}uː#
+0 << ɛ / {C}_{C}# | {C}_{C}{C}
+0 > ɛ / #{C}_{C}{V}
+0 > ɛ / #_{C}#
+
+[stress]
+none

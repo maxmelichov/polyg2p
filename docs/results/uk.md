@@ -59,6 +59,46 @@ Segments are unchanged: on 7,543 words the old and new output differ only in the
 йо́го; that is a convention between sources, not an error we can settle from either. Two-reading forms need a context model
 (the `uk-ctx.g2p` encoder), not a table.
 
+## Stress in running text (2026-12-22)
+
+Benchmark: the [Ukrainian lexical stress benchmark](https://github.com/lang-uk/ukrainian-tts-preprocessing) (Apache-2.0, 1,026
+hand-marked sentences; evaluation only), cut by sha256 of the sentence into dev (four fifths) and test before it was read; stressed
+vowel right on words of two or more vowels (`tools/stress_eval.py`), n = 5,980 in dev:
+
+| dev, 2026-12-22 | stress right |
+|---|---|
+| espeak-ng | 57.3 % |
+| before this pass | 86.9 % |
+| with the lexicon of ukrainian-word-stress, **withdrawn** | 93.6 % |
+| without it | 87.3 % |
+| **now**: plus `data/uk_hrinchenko.tsv` and `data/uk_stress_hand.tsv` | **89.4 %** |
+
+An earlier state of this work used a stress lexicon made from the dictionary of
+[ukrainian-word-stress](https://github.com/lang-uk/ukrainian-word-stress) (2.78 M forms) and a context model trained with it. The
+dictionary behind it states no licence, so neither is part of the package or of the repository. The test part was scored
+once, with that lexicon: 94.3 % (n = 1,307; 88.6 % before, espeak-ng 59.5 %). **That test number belongs to the withdrawn
+version**; the present one has dev numbers only, and they are slightly flattering, because errors on dev were looked at while the
+hand-written rows were chosen.
+
+What stands in its place:
+- `data/uk_hrinchenko.tsv`, 6,459 forms: the accents printed in Borys Hrinchenko's Словарь української мови (Kyiv 1907-1909),
+  which is in the public domain, from the proofread pages of
+  [Ukrainian Wikisource](https://uk.wikisource.org/wiki/Словарь_української_мови_(1924)). `tools/uk_hrinchenko.py` inflects the
+  headwords with the printed endings and keeps the forms that occur in Tatoeba and Common Voice sentences and that the
+  statistics stress otherwise. Words whose stress has changed since (держа́ва, океа́н, отри́мати ...) are left out by a hand-written list.
+- `data/uk_stress_hand.tsv`: corrections of frequent forms, written by hand after reading the most frequent words of the same
+  sentences with the stress the tables gave them (жінки́, руці́, сім'я́, бе́резі).
+- мене, тебе, себе, того, цього ... move their stress to the stem after a preposition (до ме́не).
+
+Looked at and not used, because their marks come from the same dictionary or their origin is not stated: the Voice of America
+text of lang-uk/ukrainian-tts-preprocessing (marked by a recogniser that was trained on text stressed with that dictionary),
+accentuk, Yehor/uk-stresses, the Ukrainian accentor of silero-stress. The stress marks of Wikidata's Ukrainian lexemes (CC0) name no
+source.
+
+To use the dictionary anyway, build `uk_accents.lex` with `tools/uk_build_lex.py` (and `uk_ctx.bin` with
+`tools/uk_ctx_train.py`) and put it in the data directory; check its licence for your use first. Dev is then 93.9 % (93.4 % without
+the context model).
+
 ## What is implemented (`src/uk.rs`)
 
 Segments
@@ -88,10 +128,10 @@ Segments
   млн, млрд, тис, вул, обл are expanded.
 
 Stress (vowel index from the end), first hit wins:
-0. `data/uk_homograph_fix.tsv`, then `data/uk_stress_exceptions.tsv` (sourced, see above);
-1. built-in table of ~900 function words, pronoun paradigms, numerals and
-   frequent words with irregular/mobile stress (hand-written; checked against Wiktionary);
-2. `uk.lex` if present (word → stress index, built from WikiPron);
+1. built-in table of function words, pronoun paradigms and numerals (hand-written);
+2. `uk_accents.lex` or `uk.lex` if the data directory has one (neither is shipped);
+   then `data/uk_stress_hand.tsv`, `data/uk_homograph_fix.tsv`, `data/uk_stress_exceptions.tsv`, `data/uk_hrinchenko.tsv` and the
+   table of common words;
 3. `data/uk_stem.tsv`: longest word start (4–8 letters) all of whose gold words
    stress the same syllable counted from the start (fixed stem stress);
 4. `data/uk_suffix.tsv`: longest ending (1–9 letters) with ≥2 words and ≥60 %
@@ -135,12 +175,11 @@ and reads numbers wrongly (1000000 → "один тисяча").
 - Stress of out-of-table words with mobile stress (oblique cases, perfective
   verb forms, proper names): the ending/stem statistics reach ~80 %; use the
   lexicon pack for the rest.
-- Homographs (за́мок/замо́к, ма́ла/мала́) take the more frequent reading; `join`
-  does no context disambiguation.
+- Homographs (сестри́ of the sister / се́стри sisters, за́мок/замо́к) take one reading, the more frequent one; only pronouns after a
+  preposition follow the context.
 - Secondary stress in compounds is not marked (espeak marks some, e.g. її
   `jˌiːjˈiː`).
-- Numbers are read in the nominative only (years, dates, ordinals and case
-  agreement after prepositions are not inflected).
+- Numbers: case and gender follow the sentence since 2026-12-22 (`src/slavic_num.rs`, last section).
 - Semi-palatalization of labials/velars before і is not written (espeak does
   not write it either).
 
@@ -149,6 +188,7 @@ and reads numbers wrongly (1000000 → "один тисяча").
 - `src/uk.rs` — the engine, unit tests (56 words).
 - `data/uk_suffix.tsv`, `data/uk_stem.tsv` — aggregate stress statistics
   (`tools/uk_stress.py`, Apache-safe).
+- `data/uk_hrinchenko.tsv` (`tools/uk_hrinchenko.py`), `data/uk_stress_hand.tsv` — accents of single forms.
 - `tools/uk_stress.py` — derives `uk_lex.tsv` (for the CC BY-SA pack:
   `build_lex uk_lex.tsv uk.lex`) and the two tables; `--eval WORDS` holds words
   out and reports the statistics' accuracy.
@@ -158,3 +198,21 @@ and reads numbers wrongly (1000000 → "один тисяча").
 The lexicon is read from `$POLYG2P_DATA/uk.lex` inside the module (a `OnceLock`
 in `uk.rs`); `G2p::new(data_dir)` / `g2p --data` do not reach it until `lib.rs`
 gains a `uk` resource slot like `it.lex`.
+
+## Numbers in running text (2026-12-22)
+
+`src/slavic_num.rs` gives a number the case and gender of its sentence: `2 книжки` дві книжки, `5 травня` п'ятого травня, `у 2020 році` ... двадцятому році, `о 5 годині` о п'ятій годині. Preposition, noun ending, month, year
+and century words decide; units, thousands and millions are written out before the number is read. The gender comes from an ending table (`data/num_gender.tsv`).
+
+Benchmark: Tatoeba sentences with spelled-out numerals, the numerals rewritten as digits; right = the digits are read exactly as
+the writer spelled them (for espeak-ng: as espeak-ng reads the spelled-out sentence). Cut by sha256 of the sentence before
+scoring; test was scored once. The ending table was learned without the test sentences.
+
+The Ukrainian rows of that table were first learned with the word list of ukrainian-word-stress and are now learned from Tatoeba (CC BY
+2.0 FR) and Common Voice (CC0) sentences alone: dev 95.9 % (2026-12-22). The 96.0 % and the test number 94.8 % in the table belong to the
+first version; test was not scored again.
+
+| set | part | n | before | after | espeak-ng |
+|---|---|---|---|---|---|
+| spelled-out numerals | dev | 2 398 | 73.3 % | **96.0 %** | 22.3 % |
+| spelled-out numerals | test | 619 | 74.5 % | **94.8 %** | 21.8 % |

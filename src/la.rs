@@ -14,9 +14,10 @@
 //! Stress is the classical rule, which needs the quantity of the penultimate syllable: a word of two
 //! syllables is stressed on the first; of three or more on the penult if it is heavy (a diphthong, or a
 //! vowel before two consonants other than stop + liquid, `x` and `z` counting as two), else on the
-//! antepenult. A long vowel in an open penult (`amīcus`) cannot be known without macrons and is read
-//! light, as espeak does; with macrons written (`amīcus` amˈiːkʊs, `Rōma` rˈoːma) the vowel is long (`Vː`, as
-//! espeak) and the syllable heavy.
+//! antepenult. In plain text the quantity of an open penult is taken from the grammar (`penult_quantity`:
+//! long in the endings `-ārum -āre -ātus -ēmus -īvit`, the suffixes `-ālis -ānus -ōsus`, `amīcus`; short in
+//! `-icus -idus -ulus -ibus`, `-erat -imus`), where espeak reads every open penult light; a long one is written
+//! `Vː` as espeak writes a macron (`amicus` = `amīcus` amˈiːkʊs, `Rōma` rˈoːma). Written macrons are always obeyed.
 //!
 //! The gold is scored without vowel length and quality of the short/long pairs (see the results page).
 //! Ecclesiastical Latin (`c` as `tʃ` before e i, `ae` as `e`, `v` as `v`) is not provided.
@@ -45,6 +46,89 @@ fn plain(c: char) -> char {
     }
 }
 
+/// Quantity of the vowel of an open penult, by the letters up to and including the consonant(s) after it (`amic|us`);
+/// the format is described in the file. Written from the grammar, no word list is behind it.
+const QUANTITY: &str = include_str!("../data/la_quantity.txt");
+
+/// 2nd-conjugation stems: the infinitive and imperfect subjunctive in `-ēre -ērī -ērem` (3rd: `-ere`, short).
+const CONJ2: &str = "hab vid mon doc tim ten man mov iac plac tac pat lat ^lic sed ard aug cav cens deb del dol ^eg ^indig exerc coerc ^arc fav fl flor gaud haer \
+ horr iub langu luc lug maer mer misc mord nit noc oport pall pav pend suad pud rid spond splend stud stup sorb tep terr tond torqu torr tum \
+ turg ^urg val ver vig vir vov cal car pl fat fit pollic miser med tin hib displic retic ^ol ^redol sil sol cand frig ^rig alg fulg indulg \
+ mulg terg squal sord tab torp poll prand conniv ferv mad liv niv strid hort vieg aeg alb clar flacc possid obsid praesid";
+
+/// 4th-conjugation stems (and compounds of `eo`): `-īmus -ītis -ītur`, where the 3rd conjugation has a short i.
+const CONJ4: &str = "aud ven sent ^sc nesc dorm fin mun mol nutr pun sepel vest serv reper comper aper oper sal haur vinc sanc fulc farc sarc part sort ment \
+ pot bland larg ord exper exped imped moll len sit esur saev garr mug rug tinn hinn vag obed oboed custod erud sop pol \
+ ^ab ^ad ^ex ^red trans ^per ^prod ^sub ^in ^co ^ob praeter ^inter";
+
+#[derive(Clone, Copy, PartialEq)]
+enum Q {
+    Long,
+    Short,
+    /// stressed, quantity unknown (the syllable before an enclitic)
+    Stressed,
+}
+
+type Entry = (Vec<&'static str>, bool);
+
+fn quantities() -> &'static std::collections::HashMap<String, Vec<Entry>> {
+    static M: std::sync::OnceLock<std::collections::HashMap<String, Vec<Entry>>> = std::sync::OnceLock::new();
+    M.get_or_init(|| {
+        let mut m: std::collections::HashMap<String, Vec<Entry>> = Default::default();
+        for e in QUANTITY.lines().filter(|l| !l.starts_with('#')).flat_map(str::split_whitespace) {
+            let (key, tails) = e[1..].split_once('/').unwrap_or((&e[1..], ""));
+            let tails = tails.split(',').filter(|t| !t.is_empty()).collect();
+            m.entry(key.to_string()).or_default().push((tails, e.starts_with('+')));
+        }
+        for st in CONJ2.split_whitespace() {
+            m.entry(format!("{st}er")).or_default().push((vec!["e", "i", "em", "es", "et", "ent", "emus", "etur"], true));
+        }
+        // dividere is not a compound of videre
+        m.entry("divider".into()).or_default().push((vec![], false));
+        for st in CONJ4.split_whitespace() {
+            m.entry(format!("{st}im")).or_default().push((vec!["us", "ur"], true));
+            m.entry(format!("{st}it")).or_default().push((vec!["is", "ur", "e"], true));
+        }
+        m
+    })
+}
+
+/// The quantity of an open penult followed by the consonants that end `cut`, before the last syllable's `tail`.
+fn penult_quantity(cut: &str, tail: &str) -> Q {
+    if tail == "e" && cut.ends_with("qu") {
+        // before the enclitic -que the last syllable of the host is stressed (omniˈaque); undique, denique are one word
+        return match cut {
+            "itaqu" | "undiqu" | "deniqu" | "reliqu" => Q::Short,
+            _ if cut.ends_with("iqu") => Q::Long,
+            _ => Q::Stressed,
+        };
+    }
+    let m = quantities();
+    let anchored = format!("^{cut}");
+    for (k, _) in anchored.char_indices() {
+        if let Some(es) = m.get(&anchored[k..]) {
+            // an entry for this ending beats one for every ending
+            let hit = es.iter().find(|(t, _)| t.contains(&tail)).or_else(|| es.iter().find(|(t, _)| t.is_empty()));
+            if let Some(&(_, long)) = hit {
+                return if long { Q::Long } else { Q::Short };
+            }
+        }
+    }
+    Q::Short
+}
+
+/// A penult vowel right before another vowel is short, except in `illīus`-type genitives, `diēī` and Greek `-ēum -ēa`.
+fn hiatus_quantity(cut: &str, tail: &str) -> Q {
+    let long = match tail {
+        "us" => ["illi", "isti", "ipsi", "uni", "toti", "soli", "nulli", "ulli", "alteri", "utri", "dari"].iter().any(|s| cut == *s),
+        "i" => cut.ends_with("ie"),
+        "um" | "o" => ["muse", "mausole", "colosse", "gynaece", "lyce", "elyse"].contains(&cut),
+        "as" | "am" | "a" | "ae" => ["aene", "mede", "academi", "galile"].contains(&cut),
+        _ => false,
+    };
+    if long { Q::Long } else { Q::Short }
+}
+
 #[derive(Clone)]
 struct P {
     s: String,
@@ -52,21 +136,75 @@ struct P {
     diph: bool,
     /// a vowel written with a macron (long by nature: makes its syllable heavy)
     long: bool,
+    /// the last syllable before an enclitic `-que`: stressed whatever its quantity
+    enclitic: bool,
+    /// index of the letter it was read from
+    at: usize,
     /// a consonant unit with its letter (for muta cum liquida, x z)
     cons: Option<char>,
 }
 
 fn v(s: &str, diph: bool) -> P {
-    P { s: s.into(), nucleus: true, diph, long: false, cons: None }
+    P { s: s.into(), nucleus: true, diph, long: false, enclitic: false, at: 0, cons: None }
 }
 
 /// A long vowel: espeak writes it with ː (`amīcus` amˈiːkʊs, `Rōma` rˈoːma).
 fn vl(s: &str) -> P {
-    P { s: format!("{s}ː"), nucleus: true, diph: false, long: true, cons: None }
+    P { s: format!("{s}ː"), nucleus: true, diph: false, long: true, enclitic: false, at: 0, cons: None }
 }
 
 fn c(s: &str, l: char) -> P {
-    P { s: s.into(), nucleus: false, diph: false, long: false, cons: Some(l) }
+    P { s: s.into(), nucleus: false, diph: false, long: false, enclitic: false, at: 0, cons: Some(l) }
+}
+
+/// Words that lost a final -e keep the stress on what is now the last syllable (adhūc, illīc < illīce).
+const FINAL_STRESS: &[&str] = &["adhuc", "illic", "illuc", "illac", "illinc", "istic", "istuc", "istac", "istinc", "posthac", "antehac"];
+
+/// Perfect forms of `ire`: ierat, ierunt (three syllables, against Ieremias).
+fn ire_perfect(s: &[char]) -> bool {
+    s.starts_with(&['i', 'e', 'r']) && matches!(s[3..].iter().collect::<String>().as_str(), "am" | "as" | "at" | "ant" | "amus" | "atis" | "it" | "is" | "int" | "im" | "imus" | "itis" | "unt" | "o")
+}
+
+/// Is the i after a consonant prefix consonantal: iniuria, adiuvare, coniunx, subiectus, adiacet (not iniit, abierunt)?
+fn consonantal_i(s: &[char], i: usize) -> bool {
+    let pre: String = s[..i].iter().collect();
+    if !matches!(pre.as_str(), "ab" | "ad" | "con" | "dis" | "ex" | "in" | "inter" | "ob" | "per" | "sub" | "trans" | "circum" | "super") {
+        return false;
+    }
+    let rest: String = s[i + 1..].iter().collect();
+    rest.starts_with("ect") || rest.starts_with("ac") || rest.starts_with("ec") || rest.starts_with('u') && !matches!(rest.as_str(), "um" | "us")
+}
+
+/// `oe` in two syllables: poeta, coegit, coercere, coeunt; final in Greek names (Chloe).
+fn oe_hiatus(s: &[char], i: usize) -> bool {
+    let at = |k: usize| s.get(k).copied().unwrap_or(' ');
+    match (i, at(0)) {
+        (1, 'p') => matches!(at(3), 't' | 's' | 'm'),
+        (3, 'h') => s.starts_with(&['h', 'e', 'r']),
+        (1, 'c') => matches!(at(3), 'g' | 'r' | 'o' | 'u' | 'a') || (at(3) == 'm' && at(4) != 'e') || (at(3) == 'q'),
+        _ => i > 0 && i + 2 == s.len(),
+    }
+}
+
+/// Plain text (no macrons): write the vowel of an open penult long where the grammar says it is.
+fn infer_penult(s: &[char], ph: &mut [P]) {
+    let nuc: Vec<usize> = (0..ph.len()).filter(|&k| ph[k].nucleus).collect();
+    if nuc.len() < 3 {
+        return;
+    }
+    let (pen, last) = (nuc[nuc.len() - 2], nuc[nuc.len() - 1]);
+    if ph[pen].diph {
+        return;
+    }
+    let (i, j) = (ph[pen].at, ph[last].at);
+    let norm = |x: &[char]| -> String { x.iter().map(|&c| if c == 'j' { 'i' } else { c }).collect() };
+    let (cut, tail) = (norm(&s[..j]), norm(&s[j..]));
+    let q = if j == i + 1 { hiatus_quantity(&cut, &tail) } else { penult_quantity(&cut, &tail) };
+    match q {
+        Q::Long => ph[pen] = P { at: i, ..vl(&s[i].to_string()) },
+        Q::Stressed => ph[pen].enclitic = true,
+        Q::Short => {}
+    }
 }
 
 pub fn word(lw: &str) -> String {
@@ -91,8 +229,9 @@ pub fn word(lw: &str) -> String {
         // macron / breve letters decide diphthong-ness: ae oe au eu ui are diphthongs only unmarked
         let long = matches!(raw[i], 'ā' | 'ē' | 'ī' | 'ō' | 'ū' | 'ȳ');
         let marked_long_next = raw.get(i + 1).is_some_and(|x| *x != at(i + 1));
+        let (start, done) = (i, ph.len());
         match ch {
-            'a' if at(i + 1) == 'e' && !marked_long_next => {
+            'a' if at(i + 1) == 'e' && !marked_long_next && !(i > 0 && i + 3 == n && at(i + 2) == 'l') && !(i == 0 && matches!(at(2), 'r') && (n == 3 || matches!(at(3), 'o'))) => {
                 ph.push(v("aɪ", true));
                 i += 2;
             }
@@ -100,16 +239,21 @@ pub fn word(lw: &str) -> String {
                 ph.push(v("aʊ", true));
                 i += 2;
             }
-            'o' if at(i + 1) == 'e' && !marked_long_next => {
+            'o' if at(i + 1) == 'e' && !marked_long_next && !oe_hiatus(&s, i) => {
                 ph.push(v("ɔɪ", true));
                 i += 2;
             }
-            'e' if at(i + 1) == 'u' && !marked_long_next => {
+            'e' if at(i + 1) == 'u' && !marked_long_next && !(i > 0 && i + 3 == n && matches!(at(i + 2), 's' | 'm')) && !(at(i + 2) == 'n') => {
                 ph.push(v("ɛʊ", true));
                 i += 2;
             }
             'u' if at(i + 1) == 'i' && i > 0 && matches!(at(i - 1), 'c') && !vowel_next(i + 2) && !marked_long_next => {
                 ph.push(v("ʊɪ", true));
+                i += 2;
+            }
+            'e' if at(i + 1) == 'i' && i == 1 && s[0] == 'd' && at(3) == 'n' && raw[1] == 'e' => {
+                // deinde, dein, deinceps: one syllable
+                ph.push(v("ɛɪ", true));
                 i += 2;
             }
             'æ' => {
@@ -158,9 +302,9 @@ pub fn word(lw: &str) -> String {
             }
             'i' => {
                 // consonantal i: word-initially before a vowel (Iulius) and between vowels (maior, jj)
-                if i == 0 && vowel_next(i + 1) {
+                if i == 0 && vowel_next(i + 1) && at(1) != 'i' && n > 2 && !ire_perfect(&s) || i > 0 && consonantal_i(&s, i) {
                     ph.push(c("j", 'j'));
-                } else if i > 0 && is_vowel(s[i - 1]) && vowel_next(i + 1) {
+                } else if i > 0 && is_vowel(s[i - 1]) && !(i > 1 && s[i - 2] == 'q') && vowel_next(i + 1) {
                     ph.push(c("jj", 'j'));
                 } else {
                     ph.push(v("ɪ", false));
@@ -189,7 +333,9 @@ pub fn word(lw: &str) -> String {
                 i += 1;
             }
             'q' => {
-                ph.push(c("kw", 'q'));
+                // -quu- is -cu- (equus, sequuntur, quum)
+                let double = at(i + 1) == 'u' && at(i + 2) == 'u';
+                ph.push(c(if double { "k" } else { "kw" }, 'q'));
                 i += if at(i + 1) == 'u' { 2 } else { 1 };
             }
             'c' if at(i + 1) == 'h' => {
@@ -238,6 +384,21 @@ pub fn word(lw: &str) -> String {
                 ph.push(c(if velar { "ŋ" } else { "n" }, 'n'));
                 i += 1;
             }
+            // numquam, quicumque, tamquam: m assimilates to the velar
+            'm' if at(i + 1) == 'q' => {
+                ph.push(c("ŋ", 'm'));
+                i += 1;
+            }
+            // quamdiu, iamdudum: m before d is n
+            'm' if at(i + 1) == 'd' => {
+                ph.push(c("n", 'n'));
+                i += 1;
+            }
+            // quidquid, quidquam
+            'd' if at(i + 1) == 'q' => {
+                ph.push(c("k", 'c'));
+                i += 1;
+            }
             'x' => {
                 ph.push(c("ks", 'x'));
                 i += 1;
@@ -274,21 +435,30 @@ pub fn word(lw: &str) -> String {
             }
             _ => i += 1,
         }
+        for p in &mut ph[done..] {
+            p.at = start;
+        }
+    }
+    if raw.iter().all(|c| c.is_ascii()) {
+        infer_penult(&s, &mut ph);
     }
     // stress: syllables are the nuclei
     let nuc: Vec<usize> = ph.iter().enumerate().filter(|(_, p)| p.nucleus).map(|(k, _)| k).collect();
     let ns = nuc.len();
     let prim = if ns <= 1 {
         0
+    } else if FINAL_STRESS.contains(&s.iter().collect::<String>().as_str()) {
+        ns - 1
     } else if ns == 2 {
         0
     } else {
         let pen = nuc[ns - 2];
         let heavy = ph[pen].diph || ph[pen].long || {
             let cons: Vec<char> = ph[pen + 1..nuc[ns - 1]].iter().filter_map(|p| p.cons).collect();
-            let two = cons.len() >= 2;
+            // a double stop is one unit (kː); a long vowel right after the penult (ōrātiō) is not one
+            let two = cons.len() >= 2 || !ph[pen + 1].nucleus && ph[pen + 1].s.ends_with('ː') || ph[pen + 1].s == "jj";
             let mcl = cons.len() == 2 && matches!(cons[0], 'b' | 'c' | 'd' | 'g' | 'p' | 't' | 'f') && matches!(cons[1], 'l' | 'r') && ph[pen + 1].s.chars().count() <= 2;
-            (two && !mcl) || cons.iter().any(|&c| c == 'x' || c == 'z')
+            (two && !mcl) || ph[pen].enclitic || cons.iter().any(|&c| c == 'x' || c == 'z')
         };
         if heavy { ns - 2 } else { ns - 3 }
     };
@@ -398,7 +568,7 @@ mod tests {
             ("sanctus", "sˈaŋktʊs"),
             ("philosophia", "pʰɪlɔsˈɔpʰɪa"),
             ("puella", "pʊˈɛlla"),
-            ("amicus", "ˈamɪkʊs"),
+            ("amicus", "amˈiːkʊs"),
             ("civitas", "kˈɪwɪtas"),
             ("veni", "wˈɛnɪ"),
             ("pax", "pˈaks"),
@@ -408,7 +578,30 @@ mod tests {
             ("māter", "mˈaːtɛr"),
             ("rēgīna", "reːɡˈiːna"),
             ("ōrātiō", "oːrˈaːtɪoː"),
+            ("audiō", "ˈaʊdɪoː"),
+            ("natiō", "nˈatɪoː"),
             ("cōnsul", "kˈoːnsʊl"),
+        ] {
+            assert_eq!(word(w), p, "{w}");
+        }
+    }
+
+    #[test]
+    fn penult_from_morphology() {
+        for (w, p) in [
+            ("regina", "rɛɡˈiːna"),
+            ("fortuna", "fɔrtˈuːna"),
+            ("habere", "habˈeːrɛ"),
+            ("capere", "kˈapɛrɛ"),
+            ("legere", "lˈɛɡɛrɛ"),
+            ("colere", "kˈɔlɛrɛ"),
+            ("dividere", "dɪwˈɪdɛrɛ"),
+            ("romanus", "rɔmˈaːnʊs"),
+            ("oculus", "ˈɔkʊlʊs"),
+            ("cogito", "kˈɔɡɪtɔ"),
+            ("virtutem", "wɪrtˈuːtɛm"),
+            ("iniuria", "ɪnjˈʊrɪa"),
+            ("adhuc", "adhˈʊk"),
         ] {
             assert_eq!(word(w), p, "{w}");
         }

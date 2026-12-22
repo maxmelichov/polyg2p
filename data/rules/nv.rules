@@ -1,0 +1,185 @@
+// Navajo (Diné bizaad) in the standard alphabet. An acute accent is high tone, an ogonek a nasal vowel, a doubled letter
+// a long vowel. Tones are Chao letters at the end of the syllable: high ˥, low ˩, falling ˥˩ (áa), rising ˩˥ (aá).
+// b d g j dz dl are voiceless unaspirated, t k ch ts tł aspirated. s, z, sh, zh before h and gh stay two sounds.
+// Letter values written from general knowledge, no source opened; checked against the dev part of nav_latn_broad.
+// Numbers: languagesandnumbers.com (naadįįłaʼ 21, tádiin dóó baʼąą łaʼ 31, neeznádiin, mííl), checked against the
+// Wiktionary number module and Wikipedia "Navajo grammar", section Numerals.
+name = Navajo
+alias = nav
+script = Latn
+thousands = ,
+gold = nav_latn_broad
+apostrophe = ʼ
+typed = 7:ʔ
+
+[classes]
+V = ɑ ɛ ɪ o ɑː ɛː iː oː eː ɑ̃ ɛ̃ ĩ õ ɑ̃ː ẽː ĩː õː n̩ u uː
+C = p t k ʔ tʰ kʰ kʷʰ tʼ kʼ t͡s t͡sʰ t͡sʼ t͡ʃ t͡ʃʰ t͡ʃʼ t͡ɬ t͡ɬʰ t͡ɬʼ s z ʃ ʒ ɬ l ɣ x xʷ h j w m n f ɾ
+T = ˥˩ ˩˥ ˥ ˩
+A = a á ą ą́ e é ę ę́ i í į į́ o ó ǫ ǫ́
+S = p t k ʔ tʰ kʰ kʷʰ tʼ kʼ t͡s t͡sʰ t͡sʼ t͡ʃ t͡ʃʰ t͡ʃʼ t͡ɬ t͡ɬʰ t͡ɬʼ s z ʃ ʒ ɬ l ɣ x xʷ h j w
+
+[pre]
+[ʔꞌ] > ʼ
+ʻ > ʼ
+[ƚł] > ł
+ɫ > ł
+
+[map]
+a > ɑ˩
+á > ɑ˥
+ą > ɑ̃˩
+ą́ > ɑ̃˥
+aa > ɑː˩
+áá > ɑː˥
+áa > ɑː˥˩
+aá > ɑː˩˥
+ąą > ɑ̃ː˩
+ą́ą́ > ɑ̃ː˥
+ą́ą > ɑ̃ː˥˩
+ąą́ > ɑ̃ː˩˥
+e > ɛ˩
+é > ɛ˥
+ę > ɛ̃˩
+ę́ > ɛ̃˥
+ee > eː˩
+éé > eː˥
+ée > eː˥˩
+eé > eː˩˥
+ęę > ẽː˩
+ę́ę́ > ẽː˥
+ę́ę > ẽː˥˩
+ęę́ > ẽː˩˥
+i > ɪ˩
+í > ɪ˥
+į > ĩ˩
+į́ > ĩ˥
+ii > iː˩
+íí > iː˥
+íi > iː˥˩
+ií > iː˩˥
+įį > ĩː˩
+į́į́ > ĩː˥
+į́į > ĩː˥˩
+įį́ > ĩː˩˥
+o > o˩
+ó > o˥
+ǫ > õ˩
+ǫ́ > õ˥
+oo > oː˩
+óó > oː˥
+óo > oː˥˩
+oó > oː˩˥
+ǫǫ > õː˩
+ǫ́ǫ́ > õː˥
+ǫ́ǫ > õː˥˩
+ǫǫ́ > õː˩˥
+u > u˩
+ú > u˥
+b > p
+c > k
+ch > t͡ʃʰ
+chʼ > t͡ʃʼ
+d > t
+dl > t͡ɬ
+dz > t͡s
+f > f
+g > k
+gh > ɣ
+h > h
+hw > xʷ
+x > x
+j > t͡ʃ
+k > kʰ
+kʼ > kʼ
+kw > kʷʰ
+l > l
+ł > ɬ
+m > m
+n > n
+ń > n̩˥
+p > p
+q > k
+r > ɾ
+s > s
+sh > ʃ
+t > tʰ
+tʼ > tʼ
+tł > t͡ɬʰ
+tłʼ > t͡ɬʼ
+ts > t͡sʰ
+tsʼ > t͡sʼ
+v > v
+w > w
+y > j
+z > z
+zh > ʒ
+ʼ > ʔ
+
+[post]
+// a vowel at the start of a word has a glottal stop before it
+0 > ʔ / #_{V}
+// n before a consonant at the start of a word is a syllable of its own
+n > n̩˩ / #_{S} | {S}_{S}
+
+[stress]
+none
+
+[final]
+{T}{C} > {C:2}{T:1} / _# | _{C}
+
+[num]
+%card
+0: ádin
+1: tʼááłáʼí
+2: naaki
+3: tááʼ
+4: dį́į́ʼ
+5: ashdlaʼ
+6: hastą́ą́
+7: tsostsʼid
+8: tseebíí
+9: náhástʼéí
+10: neeznáá
+11: łáʼtsʼáadah
+12: naakitsʼáadah
+13: tááʼtsʼáadah
+14: dį́į́ʼtsʼáadah
+15: ashdlaʼáadah
+16: hastą́ʼáadah
+17: tsostsʼidtsʼáadah
+18: tseebíítsʼáadah
+19: náhástʼéítsʼáadah
+20: naadiin
+21: naadįį>%unit>
+30: tádiin[ dóó baʼąą >%unit>]
+40: dízdiin
+41: dízdįį>%unit>
+50: ashdladiin[ dóó baʼąą >%unit>]
+60: hastą́diin[ dóó baʼąą >%unit>]
+70: tsostsʼidiin[ dóó baʼąą >%unit>]
+80: tseebídiin[ dóó baʼąą >%unit>]
+90: náhástʼédiin[ dóó baʼąą >%unit>]
+100: <%di< neeznádiin[ dóó baʼąą >>]
+1000: <%di< mííl[ dóó baʼąą >>]
+1000000: <%di< mííltsoh[ dóó baʼąą >>]
+%unit
+1: łaʼ
+2: =%card=
+%di
+1: tʼááłáhádí
+2: naakidi
+3: táadi
+4: dį́įʼdi
+5: ashdladi
+6: hastą́ądi
+7: tsostsʼidi
+8: tseebíidi
+9: náhástʼéidi
+10: neeznáádi
+11: =%card=di
+
+[symbols]
+& = dóó
++ = dóó
+$ = béeso

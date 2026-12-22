@@ -1,0 +1,83 @@
+// Lahu (Lahu Na, Black Lahu; Myanmar, Thailand), the Protestant orthography. Every syllable is a consonant, a vowel and a
+// tone sign behind it: no sign ˧, ˉ ˧˥, ˇ ˥˧, ˬ ˨˩, ˍ ˩, ˆ ʔ˥˧ (high checked), ꞈ ʔ˨˩ (low checked).
+// Source: https://en.wikipedia.org/wiki/Lahu_language (sounds, the chart of the three orthographies, tones).
+// Notation: the phonemes of the table there, with the palatals as tɕ tɕʰ dʑ ɕ ʑ and h as in the letter; eu and uh are ə.
+// The signs are the ones Unicode has for Lahu (ˇ ˬ ꞈ); the look-alikes ˅ ˯ ˄ ˰ are symbols, which the engine takes for
+// punctuation.
+name = Lahu
+alias = lhu-latn
+script = Latn
+thousands = ,
+status = unmeasured
+
+[classes]
+V = i ɨ u e ə o ɛ a ɔ
+T = ˥ ˧ ˨ ˩ ʔ
+W = a e i o u
+
+[map]
+i > i
+e > e
+eh > ɛ
+a > a
+u > u
+aw > ɔ
+o > o
+ui > ɨ
+uh > ə
+eu > ə
+ai > ai
+ao > ao
+ya > ja
+yu > ju
+yao > jao
+wi > wi
+aweh > uɛ
+p > p
+hp > pʰ
+b > b
+m > m
+f > f
+v > v
+pf > p
+hpf > pʰ
+bv > b
+mv > m
+w > w
+t > t
+ht > tʰ
+d > d
+n > n
+n > ɲ / _i
+ny > ɲ
+l > l
+ts > t͡s
+tc > t͡sʰ
+tz > d͡z
+s > s
+z > z
+c > t͡ɕ
+ch > t͡ɕʰ
+j > d͡ʑ
+sh > ɕ
+y > ʑ
+k > k
+hk > kʰ
+g > ɡ
+ng > ŋ
+h > h
+g(’|'|ʼ) > ɣ
+k(’|'|ʼ) > q
+hk(’|'|ʼ) > qʰ
+ˉ > ˧˥
+(ˇ|˅) > ˥˧
+(ˬ|˯) > ˨˩
+(ˍ|_) > ˩
+(ˆ|˄) > ʔ˥˧
+(ꞈ|˰) > ʔ˨˩
+
+[post]
+0 > ˧ / {V}_~({T}|{V})
+
+[stress]
+none

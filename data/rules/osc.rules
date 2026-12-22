@@ -1,0 +1,102 @@
+// Oscan, in the native alphabet (𐌅𐌝𐌕𐌄𐌋𐌉𐌞), the usual transliteration (víteliú, púd) and the Latin alphabet of the Tabula Bantina.
+// Sounds: https://en.wikipedia.org/wiki/Oscan_language and C. D. Buck, A Grammar of Oscan and Umbrian (1904), §§22-29, read at
+// https://archive.org/details/grammarofoscanum00buckuoft : í is a close e, ú is o, u is u, a doubled vowel is long, v is w, z is ts in the native
+// alphabet ([z] in the Latin one, not told apart here), the diphthongs ai ei oi (úi) au eu ou (úv) are kept, s between vowels is z.
+// n is read ŋ before k g (an assumption). Stress on the first syllable: https://en.wikipedia.org/wiki/Umbrian_language says so of all Italic
+// languages. The letters θ φ χ x of the table below are not native, they are read in case an edition has them. Numbers are not read.
+name = Oscan
+script = Latn
+thousands = ,
+status = unmeasured
+
+[classes]
+V = a e i o u í ú
+
+[pre]
+- > 0
+𐌀 > a
+𐌁 > b
+𐌂 > g
+𐌃 > d
+𐌄 > e
+𐌅 > v
+𐌆 > z
+𐌇 > h
+𐌉 > i
+𐌊 > k
+𐌋 > l
+𐌌 > m
+𐌍 > n
+𐌏 > o
+𐌐 > p
+𐌒 > q
+𐌓 > r
+𐌔 > s
+𐌕 > t
+𐌖 > u
+𐌗 > x
+𐌘 > φ
+𐌙 > χ
+𐌚 > f
+𐌝 > í
+𐌞 > ú
+𐌈 > θ
+
+[map]
+a > a
+e > ɛ
+i > i
+o > o
+u > u
+í > e
+ú > o
+aa > aː
+ee > ɛː
+ii > iː
+iií > iːe
+ií > iː
+íí > eː
+úú > oː
+uu > uː
+oo > oː
+ai > ai̯
+aí > ai̯
+ei > ɛi̯
+eí > ɛi̯
+oi > oi̯
+úi > oi̯
+úí > oi̯
+au > au̯
+av > au̯ / _~{V}
+ev > ɛu̯ / _~{V}
+úv > ou̯ / _~{V}
+ou > ou̯
+i > j / #_{V} | {V}_{V}
+b > b
+c > k
+d > d
+f > f
+g > ɡ
+h > h
+k > k
+l > l
+m > m
+n > n
+n > ŋ / _[kgcq]
+p > p
+q > k
+r > r
+s > s
+s > z / {V}_{V}
+t > t
+v > w
+x > ks
+z > t͡s
+φ > pʰ
+χ > kʰ
+θ > tʰ
+th > tʰ
+ph > pʰ
+
+[stress]
+initial

@@ -1,0 +1,189 @@
+// Ubykh (extinct since 1992), in the Cyrillic alphabet used by Wiktionary, which is built on the Abkhaz one.
+// Sources: Wikipedia "Ubykh phonology" (84 consonants, after Vogt, Fenwick); the letter chart of Omniglot; numbers: E. Chan, Numeral
+// systems of the world.
+// One letter with its marks is one consonant: ь palatal or laminal, ә labialised, ' pharyngealised (б' bˤ, ҟ'ә qˤʷʼ); plain letters
+// к п т ... are ejective, қ ԥ ҭ ... aspirated, as in Abkhaz. The spelling shows everything except stress, which the sources do not
+// describe; it is put on the last syllable but one (last syllable when closed), as in the Circassian files. The Latin practical
+// orthography of Fenwick is not read.
+name = Ubykh
+alias = ubyx uby-tr
+script = Cyrl
+thousands = ,
+gold = uby_cyrl_narrow
+apostrophe = ʼ
+
+[classes]
+CL = б в г ӷ д ж з ҙ ӡ к қ ҟ ӄ л ԯ м н п ԥ р с ҫ т ҭ ф х ҳ ц ҵ ч ҷ ҽ ҿ ш џ ь ә ʼ
+
+[pre]
+[’'′‘`] > ʼ
+ҕ > ӷ
+ҧ > ԥ
+ӆ > ԯ
+[іi1|ǀӀ] > ӏ
+́ > 0
+
+[map]
+а > a
+аа > aː
+б > b
+бʼ > bˤ
+в > v
+вʼ > vˤ
+г > ɡ
+гь > ɡʲ
+гә > ɡʷ
+ӷ > ʁ
+ӷь > ʁʲ
+ӷә > ʁʷ
+ӷʼ > ʁˤ
+ӷʼә > ʁˤʷ
+д > d
+дә > dʷ
+е > e
+ж > ʐ
+жь > ʒ
+жә > ʒʷ
+з > z
+ҙ > ʑ
+ҙә > ʑʷ
+ӡ > d͡z
+ӡь > d͡ʑ
+ӡә > d͡ʑʷ
+к > kʼ
+кь > kʲʼ
+кә > kʷʼ
+қ > kʰ
+қь > kʲʰ
+қә > kʷʰ
+ҟ > qʼ
+ҟь > qʲʼ
+ҟә > qʷʼ
+ҟʼ > qˤʼ
+ҟʼә > qˤʷʼ
+ӄ > q
+ӄь > qʲ
+ӄә > qʷ
+ӄʼ > qˤ
+ӄʼә > qˤʷ
+л > l
+ԯ > ɬ
+ԯь > ɬʼ
+м > m
+мʼ > mˤ
+н > n
+о > o
+оу > ow
+оо > oː
+п > pʼ
+пʼ > pˤʼ
+ԥ > pʰ
+ԥʼ > pˤʰ
+р > r
+с > s
+ҫ > ɕ
+ҫә > ɕʷ
+т > tʼ
+тә > tʷʼ
+ҭ > tʰ
+ҭә > tʷʰ
+ф > f
+х > χ
+хь > χʲ
+хә > χʷ
+хʼ > χˤ
+хʼә > χˤʷ
+ҳ > h
+ц > t͡sʰ
+ць > t͡ɕʰ
+цә > t͡ɕʷʰ
+ҵ > t͡sʼ
+ҵь > t͡ɕʼ
+ҵә > t͡ɕʷʼ
+ч > t͡ʃʰ
+ҷ > t͡ʃʼ
+ҽ > ʈ͡ʂʰ
+ҿ > ʈ͡ʂʼ
+ш > ʂ
+шь > ʃ
+шә > ʃʷ
+ы > ə
+џ > ɖ͡ʐ
+џь > d͡ʒ
+ӏ > ʔ
+ь > 0
+ʼ > 0
+// у и are the glides w j with their ə: дуа dəwa, сани sanəj; before a consonant at the start of a word wə jə
+у > w
+и > j
+у > əw / {CL}_
+и > əj / {CL}_
+у > wə / #_{CL} | [аы]_# | [аы]_{CL}
+и > jə / #_{CL}
+уʼ > wˤ
+
+[stress]
+-1 / _~#
+-2
+
+[num]
+%main
+0: ноль
+1: за
+2: тҟәа
+3: ҫа
+4: пԯьы
+5: шьхы
+6: фы
+7: блы
+8: ӷәа
+9: бӷьы
+10: жәы
+11: жәыза
+12: жәытҟәа
+13: жәыҫа
+14: жәыпԯь
+15: жәышьх
+16: жәыф
+17: жәыбл
+18: жәыӷәа
+19: жәыбӷь
+20/20: тҟәатәы
+21/20: тҟәатәала >%al>
+40/20: тҟәамҵьатҟәатәы
+41/20: тҟәамҵьатҟәатәала >%al>
+60/20: ҫамҵьатҟәатәы
+61/20: ҫамҵьатҟәатәала >%al>
+80/20: пԯьымҵьатҟәатәы
+81/20: пԯьымҵьатҟәатәала >%al>
+100: шәа
+101/100: шәала >%al>
+200: <%main<шәа
+201/100: <%main<шәала >%al>
+1000: мин[ >>]
+2000: << мин[ >>]
+// counted things joined to a larger number take -ала
+%al
+1: зала
+2: тҟәала
+3: ҫала
+4: пԯьала
+5: шьхала
+6: фала
+7: блала
+8: ӷәала
+9: бӷьала
+10: жәала
+11: жәызала
+12: жәытҟәала
+13: жәыҫала
+14: жәыпԯьала
+15: жәышьхала
+16: жәыфала
+17: жәыблала
+18: жәыӷәала
+19: жәыбӷьала
+20/20: тҟәатәала[ >>]
+40/20: тҟәамҵьатҟәатәала[ >>]
+60/20: ҫамҵьатҟәатәала[ >>]
+80/20: пԯьымҵьатҟәатәала[ >>]

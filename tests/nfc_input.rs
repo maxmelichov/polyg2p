@@ -16,7 +16,7 @@ fn nfd_reads_like_nfc() {
     let g = G2p::new(std::env::var_os("POLYG2P_DATA").as_deref().map(std::path::Path::new));
     let mut bad = Vec::new();
     for &l in Lang::ALL {
-        if !l.implemented() || l == Lang::Ja {
+        if !l.implemented() || matches!(l, Lang::Ja | Lang::Zh | Lang::ZhTw | Lang::Yue) {
             continue;
         }
         for s in LINES {

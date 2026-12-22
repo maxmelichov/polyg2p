@@ -25,7 +25,7 @@ memory-mapped instead of taking about 1.5 GB of RAM.
 Homograph stress (замо́к / за́мок, цепи́, стены́) and е/ё (все / всё, чем / чём)
 need the sentence. Russian-G2P uses RUAccent's two ONNX models for this, a
 351 MB BERT and a 14 MB tagger. polyg2p replaces both with one
-1.5M-parameter character-level student, `ru-ctx.g2p`, distilled from them.
+14M-parameter character-level student, `ru-ctx.g2p`, distilled from them.
 
 Training data is 454k sentences that contain a homograph: Tatoeba, plus
 Leipzig news, web and Wikipedia sentences chosen for the rarer homographs.
@@ -62,11 +62,10 @@ real use. The `g2p` command says so on stderr when it finds no `ru_accents.lex`.
 
 ## Cost and switches
 
-The student runs only on sentences that contain a homograph, at about
-0.35 ms each with the int8 kernel. `ru-ctx-small.g2p` (0.55M parameters,
-92.0% of homograph decisions, 0.3 ms) is the faster option.
+The student runs only on sentences that contain a homograph. Over ordinary text (Tatoeba) Russian costs about 1 ms per sentence on
+one core with the int8 kernel. `POLYG2P_RU_CTX=0` is the fast option, at the price of the homographs.
 
-- An int8 copy of `ru-ctx.g2p` (1.7 MB, same accuracy) is compiled into the
+- An int8 copy of `ru-ctx.g2p` (15 MB) is compiled into the
   crate, so Russian works with no data folder.
 - A `ru-ctx.g2p` in the data folder overrides the built-in copy.
 - `POLYG2P_RU_CTX=0` turns the student off. Homographs then take the
@@ -84,7 +83,7 @@ and the NEON f32 tiles, so arm64 output matches x86_64 bit for bit (see
 ## Data
 
 The stress dictionaries (`ru_*.lex`) are built from RUAccent's dictionaries,
-Apache-2.0:
+MIT since July 2026:
 
 ```console
 uv run tools/ru_build_lex.py /path/to/Russian-G2P/ru_lexicon data-out
@@ -106,3 +105,17 @@ are not listed: they vary in modern speech.
 Consequence for `tools/ru_parity.py`: the sentence-level comparison with the Python original now differs on exactly these
 words (checked on the first 12 mismatches and 2,500 sentences: every difference is a preposition or `-то`); the
 word-level parity is unchanged (845/845 gold words, 555,229/555,229 Wiktionary words exact).
+
+## Numbers in running text (2026-12-22)
+
+`src/slavic_num.rs` gives a number the case and gender of its sentence: `с 5 до 10` с пяти до десяти, `2 книги` две книги, `в XXI веке`, `5-летний`, `до 50 км/ч` до пятидесяти километров в час, `1,5 млн` миллиона. Preposition, noun ending, month, year
+and century words decide; units, thousands and millions are written out before the number is read.
+
+Benchmark: Tatoeba sentences with spelled-out numerals, the numerals rewritten as digits; right = the digits are read exactly as
+the writer spelled them (for espeak-ng: as espeak-ng reads the spelled-out sentence). Cut by sha256 of the sentence before
+scoring; test was scored once.
+
+| set | part | n | before | after | espeak-ng |
+|---|---|---|---|---|---|
+| spelled-out numerals | dev | 3 824 | 73.1 % | **97.4 %** | 25.8 % |
+| spelled-out numerals | test | 959 | 72.6 % | **96.9 %** | 28.5 % |

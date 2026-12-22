@@ -1,0 +1,151 @@
+// Muscogee (Creek, Seminole) in the traditional spelling of 1853: v = short a, a = long, e = short i, ē = long, u = short o,
+// r = [ɬ], c = [t͡ʃ], i = [ej], ue = [ʊj], vo = [əw]. o writes the long and the short vowel: long here in an open syllable
+// that is not the first or the last sound of the word.
+// p t c k f s are voiced between vowels and after l m n w y before a vowel: efēke [ivˈiːɡi].
+// Short vowels are lax [ɪ ə ʊ] in closed syllables and next to t c s r l n. k is [q ɢ] after o.
+// Stress (the last high pitch): feet from the left, light-light or light-heavy or heavy; the head of the last foot:
+// Mvskoke, hvcetekv with the stress on the last syllable, nake on the first.
+// Sources: Wikipedia "Muscogee language". Number words: Omniglot, checked against Chan's "Numeral Systems of the
+// World's Languages" (Numeralbank copy), "Muskogee (Creek)" (J. Martin), to 2000. The rule for the stress is written
+// from general knowledge and checked against the dev part of mus_wikt.
+name = Muscogee
+alias = creek muskogee seminole
+script = Latn
+thousands = ,
+gold = mus_wikt
+status = indicative
+apostrophe = ʼ
+
+[classes]
+// weak vowels (not the head of a foot) are written ḁ i̥ o̥ ʊ̥ until the stress is placed
+S = a i o ʊ
+W = ḁ i̥ o̥ ʊ̥
+X = b c d f g h k l m n p r s t w y
+L = ɑː iː oː ej ʊj əw ẽː ɑ̃ː ĩː õː
+H = a i o ʊ ɑː iː oː ej ʊj əw ɑ̃ː ĩː õː
+V = a i o ʊ ḁ i̥ o̥ ʊ̥ ɑː iː oː ej ʊj əw ɑ̃ː ĩː õː
+C = p t t͡ʃ k f s ɬ h m n ŋ l j w b d d͡ʒ ɡ v q ɢ
+P = p t t͡ʃ k f
+B = b d d͡ʒ ɡ v
+R = m n l j w ŋ
+O = o oː ʊ
+K = z t t͡ʃ s ɬ n l d d͡ʒ
+
+[pre]
+[ŏǒ] > o
+[ǎă] > a
+[ĕě] > e
+[ŭ] > u
+ĭ > i
+
+[map]
+v > a
+a > ɑː
+ą > ɑ̃ː
+á > ɑː
+e > i
+ē > iː
+ę̄ > ĩː
+ę > ĩː
+o > oː
+o > o / #_ | _# | _{X}{X}
+ǫ > õː
+// the circumflex of Loughridge's dictionary: long and stressed
+â > ˈɑː
+ê > ˈiː
+ô > ˈoː
+v́ > ˈa
+u > ʊ
+ue > ʊj
+i > ej
+vo > əw
+au > əw
+uo > oː
+eu > iw
+p > p
+t > t
+c > t͡ʃ
+k > k
+f > f
+s > s
+r > ɬ
+h > h
+m > m
+n > n
+l > l
+w > w
+y > j
+ʼ > 0
+- > 0
+// letters of loans
+b > b
+d > d
+g > ɡ
+j > t͡ʃ
+x > ks
+z > z
+q > k
+
+[post]
+// feet: a short open syllable before another one is weak at the start of the word and after a strong one
+{S} >> {W} / #{C}*_{C}{V} | {H}{C}*_{C}{V} | {H}{C}*_#
+
+[stress]
+last {H}
+
+[final]
+{W} > {S}
+n > ŋ / _k
+k > ɢ / {O}_o | {O}_oː
+s > z / {V}_{V}
+{P} > {B} / {V}_{V} | {R}_{V}
+k > q / {O}_~k{C} | {O}_#
+// lax vowels next to t c s r l n, and a in other closed syllables; not a before h, k that close the syllable
+a > ɑ / _[hkq]{C}
+i > ɪ / {K}_ | _{K} | _ŋ
+a > ə / {K}_ | _{K} | _[ptfmwɡbŋ]{C}
+a > ɑ
+pp > pː
+tt > tː
+kk > kː
+ff > fː
+ss > sː
+ɬɬ > ɬː
+hh > hː
+mm > mː
+nn > nː
+ll > lː
+ww > wː
+jj > jː
+t͡ʃt͡ʃ > t͡ʃː
+
+[num]
+%card
+0: sēko
+1: hv́mken
+2: hokkôlen
+3: tuccênen
+4: ôsten
+5: cahkêpen
+6: ēpâken
+7: kolvpâken
+8: cenvpâken
+9: ostvpâken
+10: palen[ >%teen>]
+20: pale-<<[ >%teen>]
+100: cokpe-<<[ >>]
+1000: cokpe-rakko <<[ >>]
+1000000: =%none=
+%teen
+1: hvmkontvlâken
+2: hokkolohkâken
+3: tuccēnohkâken
+4: ostohkâken
+5: cahkēpohkâken
+6: ēpohkâken
+7: kolvpohkâken
+8: cenvpohkâken
+9: ostvpohkâken
+
+[symbols]
+& = momen

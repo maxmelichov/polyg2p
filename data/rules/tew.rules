@@ -1,0 +1,129 @@
+// Tewa (Rio Grande) in the spelling of the San Juan Pueblo Tewa Dictionary (Martinez): ay = [eː], ee = [iː], oe = [oː],
+// ä = [æ], doubled vowels long, ph th kh = [f θ x], wh = [xʷ]. n at the end of a syllable is [ŋ] and carries the nasality of
+// the vowel, an underlined vowel is nasal. Acute = high, circumflex = falling, no mark = low tone.
+// Sources: Wikipedia "Tewa language". No [num]: no checked list of number words.
+name = Tewa
+alias = tewa
+script = Latn
+thousands = ,
+gold = tew_latn_broad tew_latn_narrow
+status = indicative
+apostrophe = ʼ
+
+[classes]
+V = ɑ æ e i o u ɑː æː eː iː oː uː
+C = p t k kʷ ʔ pʼ tʼ kʼ kʷʼ t͡s t͡sʼ t͡ʃ t͡ʃʼ b d d͡ʒ ɡ f θ s ʃ x xʷ h v m n ɲ ŋ ɾ l w j
+T = ˥˩ ˥ ˩
+P = a ä e i o u
+A = á ä́ é í ó ú
+K = â ä̂ ê î ô û
+
+[pre]
+[ꞌʔ] > ʼ
+̱ > n / _~[aeiouäáéíóúâêîôû]
+{P}{A} > {A}{P}
+à > a
+è > e
+ì > i
+ò > o
+ù > u
+
+[map]
+a > ɑ˩
+á > ɑ˥
+â > ɑ˥˩
+aa > ɑː˩
+áa > ɑː˥
+áá > ɑː˥
+âa > ɑː˥˩
+ay > eː˩ / _#
+áy > eː˥ / _#
+ây > eː˥˩ / _#
+ay > eː˩ / _~[aeiouäáéíóúâêîôû]
+áy > eː˥ / _~[aeiouäáéíóúâêîôû]
+ây > eː˥˩ / _~[aeiouäáéíóúâêîôû]
+ä > æ˩
+ä́ > æ˥
+ä̂ > æ˥˩
+ää > æː˩
+ä́ä > æː˥
+e > e˩
+é > e˥
+ê > e˥˩
+ee > iː˩
+ée > iː˥
+éé > iː˥
+êe > iː˥˩
+i > i˩
+í > i˥
+î > i˥˩
+ii > iː˩
+íi > iː˥
+îi > iː˥˩
+o > o˩
+ó > o˥
+ô > o˥˩
+oe > oː˩
+óe > oː˥
+ôe > oː˥˩
+oo > oː˩
+óo > oː˥
+ôo > oː˥˩
+u > u˩
+ú > u˥
+û > u˥˩
+uu > uː˩
+úu > uː˥
+ûu > uː˥˩
+b > b
+ch > t͡ʃ
+chʼ > t͡ʃʼ
+d > d
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+kʼ > kʼ
+kh > x
+kw > kʷ
+kwʼ > kʷʼ
+kʼw > kʷʼ
+khw > xʷ
+l > l
+m > m
+n > n
+ng > ŋɡ
+nk > ŋk
+ñ > ɲ
+p > p
+pʼ > pʼ
+ph > f
+r > ɾ
+s > s
+sh > ʃ
+t > t
+tʼ > tʼ
+th > θ
+ts > t͡s
+tsʼ > t͡sʼ
+v > v
+w > w
+wh > xʷ
+hw > xʷ
+x > x
+y > j
+z > z
+ʼ > ʔ
+
+[post]
+0 > ʔ / #_{V}
+n > ŋ / {T}_{C} | {T}_#
+// h at the end of a word only shows that the vowel is short
+h > 0 / {T}_#
+
+[stress]
+none
+
+[final]
+{T}{C} > {C:2}{T:1} / _# | _{C}

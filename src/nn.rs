@@ -210,8 +210,30 @@ impl Model {
         })
     }
 
-    /// Greedy-decode the phoneme string for `word`.
+    /// The phoneme string for `word`. The network takes `max_in` letters: a longer word is read in pieces of about two
+    /// thirds of that, cut before a consonant and a vowel, with the primary stress of the first one.
     pub fn predict(&self, word: &str) -> String {
+        let cs: Vec<char> = word.chars().collect();
+        if cs.len() <= self.cfg.max_in {
+            return self.decode(word);
+        }
+        let vowel = |c: char| "aeiouyäöüåæøœàâéèêëîïôùûáíóúý".contains(c);
+        let (size, mut a) = ((self.cfg.max_in * 2 / 3).max(2), 0);
+        let mut out = String::new();
+        while a < cs.len() {
+            let mut e = (a + size).min(cs.len());
+            if e < cs.len() {
+                e = (e - size / 3..=e).rev().find(|&k| !vowel(cs[k]) && cs.get(k + 1).is_some_and(|&c| vowel(c))).unwrap_or(e);
+            }
+            let p = self.decode(&cs[a..e].iter().collect::<String>());
+            out.push_str(&if a == 0 { p } else { p.replace('ˈ', "ˌ") });
+            a = e;
+        }
+        out
+    }
+
+    /// Greedy-decode at most `max_in` letters.
+    fn decode(&self, word: &str) -> String {
         let d = self.cfg.d;
         let ids: Vec<usize> = word.chars().take(self.cfg.max_in).map(|c| *self.src_vocab.get(&c).unwrap_or(&3)).collect();
         if ids.is_empty() {

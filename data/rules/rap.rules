@@ -1,0 +1,142 @@
+// Rapa Nui (vānaŋa rapa nui), Easter Island.
+// Sources: P. Kieviet, A grammar of Rapa Nui (Language Science Press 2017, CC BY 4.0): sounds, stress (2.4.1), numerals (4.3.1);
+// Wikipedia "Rapa Nui language" (orthography).
+// ŋ is written g, ng or ŋ; the glottal stop ꞌ or '. Every vowel is a syllable; the stress is on a long last vowel, else on the
+// one before the last. From ten on the numerals are the Tahitian ones, as speakers use them (hoꞌe ꞌahuru mā pae 15).
+name = Rapa Nui
+alias = rapanui rap-cl
+script = Latn
+gold = wikt_rap
+status = indicative
+apostrophe = ʼ
+decimal = koma
+minus = menos
+
+[classes]
+V = a e i o u ā ē ī ō ū á é í ó ú
+L = aː eː iː oː uː
+S = i̯ u̯ e̯ o̯
+N = a e i o u aː eː iː oː uː
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+ā > aː
+ē > eː
+ī > iː
+ō > oː
+ū > uː
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+h > h
+k > k
+m > m
+n > n
+ng > ŋ
+g > ŋ
+ŋ > ŋ
+g̈ > ŋ
+ġ > ɡ
+p > p
+r > ɾ
+t > t
+v > v
+ʼ > ʔ
+ꞌ > ʔ
+b > b
+c > k
+d > d
+f > f
+j > h
+l > l
+q > k
+s > s
+w > w
+x > k s
+y > j
+z > s
+- > 0
+
+[stress]
+final {L}
+penult
+
+[clitics]
+te i e o a ko he ki ka
+
+[words]
+km kilˈometɾo
+kg kˈilo
+
+[num]
+0: kore
+1: tahi
+2: rua
+3: toru
+4: hā
+5: rima
+6: ono
+7: hitu
+8: vaʼu
+9: iva
+10: =%b=
+100: <%b< hānere[ >%r>]
+1000: <%b< taʼutini[ >%r>]
+1000000: <%b< mirione[ >%r>]
+%b
+0: kore
+1: hoʼe
+2: piti
+3: toru
+4: maha
+5: pae
+6: ono
+7: hitu
+8: vaʼu
+9: iva
+10: << ʼahuru[ mā >>]
+100: =%main=
+%r
+0: mā =%b=
+10: e =%main=
+
+[symbols]
+% = porotiento
+& = ʼe
+€ = euro
+$ = tara
+= = pē
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = e
+f = efe
+g = xe
+h = at͡ʃe
+i = i
+j = xota
+k = ka
+l = ele
+m = eme
+n = ene
+o = o
+p = pe
+q = ku
+r = ere
+s = ese
+t = te
+u = u
+v = be
+w = dobleβe
+x = ekis
+y = iɡrjeɡa
+z = seta

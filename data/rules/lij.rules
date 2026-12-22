@@ -1,0 +1,238 @@
+// Ligurian: Genoese (the urban koine) in the "grafia ofiçiâ"; the spelling with sc-c, n-n and nh is read too.
+// Sources: Wikipedia "Ligurian language" (orthography and phonology tables, after Toso 1997).
+// o is /u/, ò /ɔ/, u /y/, eu /ø/, æ /ɛː/, ç /s/, x /ʒ/; the circumflex and ö mark long vowels; n before a consonant or at
+// the end and ñ are ŋ (also before p and b). The accents show the stress; without one it is the penult, or the last
+// syllable of a word in a consonant or eu. Doubled consonants only show a short stressed vowel but are kept long.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Ligurian" (Sivero), and the
+// Wiktionary entries (ùnze, trézze, chìnze, dîsètte), in the grafia ofiçiâ; 2000 is doemîa (Chan doemila, doemia in
+// the Ligurian Wikipedia), milioìn, miliardi as in the FLORES-200 sentences.
+name = Ligurian
+alias = lij-it genoese
+script = Latn
+gold = lij_latn_broad
+decimal = vìrgola
+minus = meno
+
+[classes]
+V = a e i o u æ à è é ì ò ó ù ä ë ï ö ü â ê î ô û
+C = b c ç d f g h j k l m n ñ p q r s t v x z
+F = i e ì è é ê î ë ï
+A = a e o u æ à è é ò ó ù â ê ô û ä ö ü
+K = p b t d k ɡ f v s z ʃ ʒ t͡ʃ d͡ʒ m n ŋ ɲ l r j w
+
+[pre]
+sc-c > scc
+nn- > ñ
+n-n > ñ
+nh > ñ
+' > 0 / #_nsc
+
+[map]
+a > a
+à > ˈa
+ä > aː
+â > ˈaː
+æ > ɛː
+æ > ɛ / _n{C} | _n# | _nn
+ae > ɛː / _#
+b > b
+bb > b
+c > k
+cc > kː
+c > t͡ʃ / _{F}
+cc > t͡ʃː / _{F}
+ci > t͡ʃ / _{A}
+cci > t͡ʃː / _{A}
+ch > k
+cch > kː
+ç > s
+çç > sː
+çi > sj / _{A}
+d > d
+dd > d
+e > e
+è > ˈɛ
+é > ˈe
+ê > ˈeː
+ë > eː
+eu > ø
+éu > ˈø
+êu > ˈøː
+eu > øː / _#
+f > f
+ff > fː
+g > ɡ
+gg > ɡ
+g > d͡ʒ / _{F}
+gi > d͡ʒ / _{A}
+gg > d͡ʒ / _{F}
+ggi > d͡ʒ / _{A}
+gh > ɡ
+ggh > ɡ
+gn > ɲ
+gn > ɲː / {V}_{V}
+gu > ɡw / _{A}
+h > 0
+i > i
+i > j / _{A} | {V}_ | {V}_{V}
+ì > ˈi
+î > ˈiː
+ï > iː
+j > j
+k > k
+l > l
+ll > lː
+m > m
+m > ŋ / _[bp]
+mm > mː
+n > n
+n > ŋ / _{C} | _#
+nn > nː
+ñ > ŋ
+o > u
+o > w / {C}_[aâàeêéæ]
+ò > ˈɔ
+ó > ˈu
+ô > ˈuː
+ö > ɔː
+ou > ɔw
+òu > ˈɔw
+óu > ˈuw
+p > p
+pp > pː
+qu > kw
+cu > kw / _{A}
+r > r
+rr > rː
+s > s
+s > z / _[bdgmnvlrz]
+ss > sː
+sc > ʃ / _{F}
+sci > ʃ / _{A}
+sc > ʃː / {V}_{F}
+sci > ʃː / {V}_{A}
+scc > ʃt͡ʃ / _{F}
+scci > ʃt͡ʃ / _{A}
+t > t
+tt > tː
+u > y
+u > w / [aàeèéâ]_
+ù > ˈy
+û > ˈyː
+ü > y
+v > v
+vv > v
+x > ʒ
+xx > ʒ
+y > i
+z > z
+zz > zː
+' > 0
+
+[post]
+j > 0 / _i
+
+[stress]
+last (ɛː|ɔː|aː|eː|iː|uː|yː)
+-1 / _{K}+#
+-1 øː / _#
+penult
+
+[words]
+un yŋ
+unn-a ˈyŋa
+uña ˈyŋa
+o u
+tempo tˈɛŋpu
+ténpo tˈɛŋpu
+tenpo tˈɛŋpu
+zena zˈeːna
+voxe vˈuːʒe
+luxe lˈyːʒe
+
+[clitics]
+o a i e l' d' n' de da do a-o in into con pe che se me te ghe ne ò un uña
+
+[num]
+0: zero
+1: un
+2: doî
+3: tréi
+4: quàttro
+5: çìnque
+6: sêi
+7: sètte
+8: éutto
+9: nêuve
+10: dêxe
+11: ùnze
+12: dózze
+13: trézze
+14: quatòrze
+15: chìnze
+16: sézze
+17: dîsètte
+18: dixéutto
+19: dixinêuve
+20: vinti
+21: vintiùn
+22: vinti>>
+28: vintéutto
+29: vinti>>
+30: trénta
+31: trentùn
+32: trenta>>
+38: trentéutto
+39: trenta>>
+40: quarànta
+41: quarantùn
+42: quaranta>>
+48: quarantéutto
+49: quaranta>>
+50: çinquànta
+51: çinquantùn
+52: çinquanta>>
+58: çinquantéutto
+59: çinquanta>>
+60: sciusciànta
+61: sciusciantùn
+62: sciuscianta>>
+68: sciusciantéutto
+69: sciuscianta>>
+70: settànta
+71: settantùn
+72: settanta>>
+78: settantéutto
+79: settanta>>
+80: ottànta
+81: ottantùn
+82: ottanta>>
+88: ottantéutto
+89: ottanta>>
+90: novànta
+91: novantùn
+92: novanta>>
+98: novantéutto
+99: novanta>>
+100: çénto[ >>]
+200: duxénto[ >>]
+300: trexénto[ >>]
+400: << çénto[ >>]
+1000: mìlle[ >>]
+2000: doemîa[ >>]
+3000: << mîa[ >>]
+1000000: un milión[ >>]
+2000000: << milioìn[ >>]
+1000000000: un miliàrdo[ >>]
+2000000000: << miliàrdi[ >>]
+
+[symbols]
+% = pe çénto
+& = e
++ = ciù
+€ = éuro
+$ = dòlari
+£ = lìe
+@ = ciòcciola
+° = gràddi
+= = pægio a

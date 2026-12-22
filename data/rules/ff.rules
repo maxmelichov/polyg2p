@@ -1,0 +1,158 @@
+// Fula (Pulaar, Pular, Fulfulde), Latin orthography.
+// Source: Wikipedia "Fula language" (sounds, Latin alphabet).
+// The spelling is phonemic: length and doubling are written. There is no word
+// list to measure against. Numbers: omniglot.com; zero, minus and the decimal word from the Unicode CLDR (common/rbnf/ff.xml,
+// Unicode licence); the plurals teemedde, ujunaaji are not checked.
+name = Fula
+alias = ful fuv fuf fuc ff-sn ff-gn
+script = Latn
+status = unmeasured
+decimal = poofirgel
+minus = minus
+
+[classes]
+V = a e i o u
+C = b ɓ c d ɗ f g h j k l m n ŋ ɲ p q r s t v w x y ƴ z
+
+[pre]
+[’ʼ‘`] > '
+// Nigerian spelling of ƴ
+'y > ƴ
+ñ > ɲ
+ny > ɲ
+
+[map]
+' > ʔ
+a > a
+e > e
+i > i
+o > o
+u > u
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+b > b
+ɓ > ɓ
+c > t͡ʃ
+ch > t͡ʃ
+d > d
+ɗ > ɗ
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+kh > x
+l > l
+m > m
+n > n
+n > ɲ / _[cj]
+n > ŋ / _[kg]
+ŋ > ŋ
+ɲ > ɲ
+p > p
+q > k
+r > r
+s > s
+sh > ʃ
+t > t
+ts > t͡s
+v > v
+w > w
+x > ks
+y > j
+ƴ > ʔʲ
+z > z
+bb > bː
+ɓɓ > ɓː
+cc > t͡ʃː
+dd > dː
+ɗɗ > ɗː
+ff > fː
+gg > ɡː
+jj > d͡ʒː
+kk > kː
+ll > lː
+mm > mː
+nn > nː
+ŋŋ > ŋː
+ɲɲ > ɲː
+pp > pː
+rr > rː
+ss > sː
+tt > tː
+ww > wː
+yy > jː
+
+[stress]
+none
+
+[num]
+%spellout
+0: ɓolum
+1: go'o
+2: ɗiɗi
+3: tati
+4: nayi
+5: jowi
+6: jeego'o
+7: jeeɗiɗi
+8: jeetati
+9: jeenayi
+10: sappo[ e >>]
+20: noogas[ e >>]
+30: cappanɗe <<[ e >>]
+100: teemedere[ e >>]
+200: teemedde <<[ e >>]
+1000: ujunere[ e >>]
+2000: ujunaaji <<[ e >>]
+1000000: miliyo go'o[ e >>]
+2000000: miliyo <<[ e >>]
+
+[symbols]
+% = e nder teemedere
+$ = dolaar
+€ = eroo
+£ = liibaar
+& = e
++ = e
+° = degere
+= = woni
+
+[abbrev]
+dr = doktoor
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = d͡ʒe
+h = aʃ
+i = i
+j = d͡ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd
+
+[units]
+km = kiloomeeteer
+m = meeteer
+kg = kilo

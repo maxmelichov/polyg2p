@@ -1,0 +1,131 @@
+// Hittite, in sign-by-sign transliteration (ḫa-aš-šu-uš, ne-e-pí-iš) and in bound transcription (ḫaššuš, nēpiš).
+// Sounds: https://en.wikipedia.org/wiki/Hittite_phonology and https://en.wikipedia.org/wiki/Hittite_language : š is s, z ts, ḫ χ; a stop
+// written double is a long voiceless one, a single one is lenis, written b d ɡ here between voiced sounds whatever letter is used
+// (nēpiš nˈɛːbis); ku before a vowel is kʷ; a vowel sign written an extra time is length (plene spelling), and the extra sign u is
+// ɔ where ú is u (šu-u-wa sˈɔːwa, šu-ú-wa sˈuːwa); e is ɛ.
+// General knowledge, no source opened: the vowel after final -nz is not spoken. Determinatives and indices are silent; Sumerian
+// and Akkadian word signs (LUGAL-uš) are read by their letters, since the Hittite word behind them is often unknown.
+// Stress is not known: it is put on the first long vowel, else on the first syllable (an assumption; the article says plene
+// spelling has been taken for stress, but not always marked it). Numbers are not read.
+name = Hittite
+script = Latn
+thousands = ,
+status = unmeasured
+
+[text]
+// determinatives {d} {ki}, sign names in brackets after a reading, editorial marks
+\{ {letter}+ \} > 0
+\{ {letter}+ {digit}+ \} > 0
+⸢ > 0
+⸣ > 0
+⌈ > 0
+⌉ > 0
+\[ > 0
+\] > 0
+\< > 0
+\> > 0
+\? > 0
+\! > 0
+\# > 0
+\* > 0
+\( > 0
+\) > 0
+// sign indices typed as digits, a full stop between signs
+{D} > {SUB} / {letter}_~{digit}
+\. > \- / {letter}_{letter}
+\. > \- / [₀₁₂₃₄₅₆₇₈₉ₓ]_{letter}
+
+[classes]
+D = 0 1 2 3 4 5 6 7 8 9
+SUB = ₀ ₁ ₂ ₃ ₄ ₅ ₆ ₇ ₈ ₉
+V = a e i u o ā ē ī ū ō
+K = p b t d k g š s z ḫ l r m n w y
+VL = aː ɛː iː uː ɔː
+PV = a ɛ i u ɔ aː ɛː iː uː ɔː
+
+[pre]
+[ᵃᵇᵈᵉᶠᵍʰⁱʲᵏˡᵐⁿᵒᵖʳˢᵗᵘᵛʷˣʸᶻᶴ] > 0
+[₀₁₂₃₄₅₆₇₈₉ₓ] > 0
+sz > š
+[áàâ] > a
+[éè] > e
+[íì] > i
+// the extra sign u is o, ú is u
+u-u > ō / _- | _#
+[úùû] > u
+// CV-VC signs share their vowel
+i-e > e
+e-i > e
+a-a-a > ā
+a-a > ā / _- | _#
+a-a > a
+e-e-e > ē
+e-e > ē / _- | _#
+e-e > e
+i-i-i > ī
+i-i > ī / _- | _#
+i-i > i
+u-u-u > ū
+u-u > ū / _- | _#
+u-u > u
+ku\- > kʷ\- / _[ieēī]
+ku-wa > kʷa
+kuwa > kʷa
+ku > kʷ / _[ieēī]
+a > 0 / n-?z_#
+- > 0
+iya > ya / #_
+
+[map]
+a > a
+e > ɛ
+i > i
+u > u
+o > ɔ
+ō > ɔː
+ā > aː
+ē > ɛː
+ī > iː
+ū > uː
+p > p
+b > p
+t > t
+d > t
+k > k
+g > k
+q > k
+[pb] > b / {V}_({V}|r|l|m|n|w|y)
+[td] > d / {V}_({V}|r|l|m|n|w|y)
+[kg] > ɡ / {V}_({V}|r|l|m|n|w|y)
+[pb][pb] > pː
+[td][td] > tː
+[kg][kg] > kː
+kʷ > kʷ
+gʷ > kʷ
+kkʷ > kʷː
+š > s
+šš > sː
+s > s
+ṣ > s
+z > t͡s
+zz > t͡sː
+ḫ > χ
+ḫḫ > χː
+h > χ
+l > l
+ll > lː
+r > r
+rr > rː
+m > m
+mm > mː
+n > n
+nn > nː
+w > w
+y > j
+i̯ > j
+u̯ > w
+ʔ > ʔ
+
+[stress]
+first {VL}
+initial

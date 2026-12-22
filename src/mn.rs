@@ -1,21 +1,25 @@
 //! Mongolian grapheme-to-phoneme: Khalkha, Cyrillic script, to IPA. Rules only.
 //!
-//! espeak-ng has no Mongolian voice, so there is no notation to copy: standard IPA as in the broad
-//! Wiktionary transcription. The obstruent contrast is aspiration, not voicing: `б д г` are
-//! `p t ɡ` (`ɡ` before and after front vowels, `ɢ`-like after back ones is not written), `п т к`
-//! are `pʰ tʰ kʰ`, `ч` `tɕʰ`, `ж` `tɕ`, `ц` `tsʰ`, `з` `ts`, `ш` `ɕ`, `л` `ɮ` (the voiced lateral
-//! fricative the gold writes), `р` `r`, `х` `x`, `в` `w`, a final or pre-velar `н` is `ŋ`. Vowels: `а ɐ`
-//! (back) `æ` before `й`, `о ɔ`, `у ʊ`, `ү u`, `ө ɵ`, `э e`, `и i`, `ы i`, `е je`, `ё jɔ`, `ю ju`,
-//! `я ja`; a doubled vowel and `ий` are long (`аа aː`, `ий iː`); `ь` palatalises the consonant before it.
+//! espeak-ng has no Mongolian voice, so there is no notation to copy: standard IPA, with the symbols and
+//! the vowel reduction of Wiktionary's hand-written Ulaanbaatar entries. The obstruent contrast is aspiration, not voicing: `б д` are `p t`, `п т к` `pʰ tʰ kʰ`,
+//! `ч` `tɕʰ`, `ж` `tɕ`, `ц` `tsʰ`, `з` `ts`, `ш` `ɕ`, `л` `ɮ`, `р` `r`, `х` `x`, `в` `w`; `г` is uvular `ɢ` before a
+//! back vowel and `ɡ` elsewhere; `н` is `ŋ` at the end of a word and before a velar, `m` before a labial.
 //!
-//! Stress (espeak has no voice; Mongolian stress is on the first syllable unless a later syllable
-//! has a long vowel and the first has a short one): `ˈ` before the vowel of the first long-vowel syllable if the first
-//! syllable is short and a later one is long, else of the first syllable.
+//! Vowels. The first syllable has the full short vowels `а ɐ о ɔ у ʊ ү u ө ɵ э e и i`; a doubled vowel, `ий ый ы` and
+//! `ай эй` (`æː eː`) are long in any syllable. A short vowel after the first syllable is the reduced `ə`:
 //!
-//! Not modelled: the reduction and deletion of short non-initial vowels (the gold writes `ə` or drops
-//! them, `ажил` as `aʧl`; reducing them to `ə` lowered the score 70% -> 47% against the gold, which keeps many
-//! full vowels), the epenthesis in clusters, vowel harmony allophones, the aspiration of word-final stops,
-//! Russian loan phonology.
+//! * a short vowel at the end of the word is not said (хага `xɐɢ`, үнэ `un`); the consonants it leaves take a `ə` where
+//!   they cannot end a syllable (утга `ʊtʰəɢ`, хулгана `xʊɮɢən`, but мөнгө `mɵŋɡ`);
+//! * of two reduced syllables in a row the first is dropped (шинэлэг `ɕinɮəɡ`, оготор `ɔɢtʰər`);
+//! * `и` palatalises the consonant before it in a back-vowel word (зарим `tsɐrʲəm`), as `ь` does.
+//!
+//! Loans (к ф щ, or front and back vowels in one word) keep full vowels, and the stress of the Russian word when a
+//! Russian dictionary has it.
+//!
+//! Stress (general knowledge, checked against the marks of those entries): the last long vowel that is not in the final syllable, else a long final one, else the first
+//! syllable.
+//!
+//! Not modelled: the raising of э to i in the speech of Ulaanbaatar, umlaut before a palatalised consonant, devoicing.
 
 use crate::Out;
 
@@ -27,159 +31,182 @@ fn is_vowel(c: char) -> bool {
     matches!(c, 'а' | 'о' | 'у' | 'ү' | 'ө' | 'э' | 'и' | 'ы' | 'е' | 'ё' | 'ю' | 'я')
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 struct U {
     s: String,
     nucleus: bool,
     long: bool,
+    /// index of the letter it comes from
+    at: usize,
+}
+
+/// A word with the shape of a Russian loan: к ф щ, or front and back vowels together.
+pub fn loan_shape(w: &str) -> bool {
+    let has = |set: &str| w.chars().any(|c| set.contains(c));
+    let geminate = ["цц", "пп", "тт", "кк", "логи", "авто"].iter().any(|g| w.contains(g));
+    geminate || has("кфщъ") && !w.contains("ъя") && !w.contains("ъё") || has("аоуё") && has("э") || has("аоу") && w.contains('е') && !has("өү") && !w.starts_with('е') && !w.contains("аев")
+}
+
+/// Can `a` + `b` close a syllable? A sonorant or a fricative before an obstruent, a stop before an affricate, s or x; `ŋɡ` too.
+fn coda(a: &str, b: &str) -> bool {
+    let a = a.trim_end_matches('ʲ');
+    let b = b.trim_end_matches('ʲ');
+    if matches!(b, "m" | "n" | "ŋ" | "ɮ" | "r" | "w" | "j") {
+        return false;
+    }
+    match a {
+        "ŋ" => true,
+        "m" | "n" | "ɮ" | "r" | "w" | "s" | "ɕ" | "x" => !matches!(b, "ɡ" | "ɢ" | "p"),
+        _ => matches!(b, "s" | "x" | "tɕ" | "tɕʰ" | "ts" | "tsʰ" | "ɕ" | "tʰ") && matches!(a, "ɡ" | "ɢ" | "p"),
+    }
 }
 
 pub fn word(lw: &str) -> String {
-    let s: Vec<char> = lw.chars().flat_map(|c| c.to_lowercase()).collect();
+    word_with(lw, None)
+}
+
+/// [`word`] with the stressed vowel letter (counted from the first) of a Russian loan.
+pub fn word_with(lw: &str, loan_stress: Option<usize>) -> String {
+    let s: Vec<char> = lw.chars().flat_map(|c| c.to_lowercase()).filter(|c| c.is_alphabetic()).collect();
+    let loan = loan_stress.is_some() || loan_shape(&s.iter().collect::<String>());
+    let back = s.iter().any(|c| matches!(c, 'а' | 'о' | 'у' | 'я' | 'ё' | 'ы'));
     let mut u: Vec<U> = vec![];
+    let push = |u: &mut Vec<U>, p: &str, nucleus: bool, long: bool, at: usize| u.push(U { s: p.into(), nucleus, long, at });
     let mut i = 0;
-    let push = |u: &mut Vec<U>, p: &str, nucleus: bool, long: bool| u.push(U { s: p.into(), nucleus, long });
     while i < s.len() {
         let c = s[i];
         let n = s.get(i + 1).copied();
-        let prev = if i > 0 { Some(s[i - 1]) } else { None };
-        let front = |k: usize| s.get(k).is_some_and(|&x| matches!(x, 'э' | 'ү' | 'ө' | 'и' | 'е' | 'ю'));
-        match c {
-            'а' => {
-                if n == Some('а') {
-                    push(&mut u, "aː", true, true);
-                    i += 2;
-                    continue;
-                }
-                if n == Some('й') && !s.get(i + 2).is_some_and(|&x| is_vowel(x)) {
-                    push(&mut u, "æː", true, true);
-                    i += 2;
-                    continue;
-                }
-                push(&mut u, "ɐ", true, false)
-            }
-            'о' => {
-                if n == Some('о') {
-                    push(&mut u, "ɔː", true, true);
-                    i += 2;
-                    continue;
-                }
-                push(&mut u, "ɔ", true, false)
-            }
-            'у' => {
-                if n == Some('у') {
-                    push(&mut u, "ʊː", true, true);
-                    i += 2;
-                    continue;
-                }
-                push(&mut u, "ʊ", true, false)
-            }
-            'ү' => {
-                if n == Some('ү') {
-                    push(&mut u, "uː", true, true);
-                    i += 2;
-                    continue;
-                }
-                push(&mut u, "u", true, false)
-            }
-            'ө' => {
-                if n == Some('ө') {
-                    push(&mut u, "ɵː", true, true);
-                    i += 2;
-                    continue;
-                }
-                push(&mut u, "ɵ", true, false)
-            }
-            'э' => {
-                if n == Some('э') {
-                    push(&mut u, "eː", true, true);
-                    i += 2;
-                    continue;
-                }
-                push(&mut u, "e", true, false)
-            }
-            'и' => {
-                if n == Some('й') && !s.get(i + 2).is_some_and(|&x| is_vowel(x)) {
-                    push(&mut u, "iː", true, true);
-                    i += 2;
-                    continue;
-                }
-                push(&mut u, "i", true, false)
-            }
-            'ы' => {
-                if n == Some('й') && !s.get(i + 2).is_some_and(|&x| is_vowel(x)) {
-                    push(&mut u, "iː", true, true);
-                    i += 2;
-                    continue;
-                }
-                push(&mut u, "i", true, false)
-            }
-            'е' => {
-                push(&mut u, "j", false, false);
-                push(&mut u, "e", true, false)
-            }
-            'ё' => {
-                push(&mut u, "j", false, false);
-                push(&mut u, "ɔ", true, false)
-            }
-            'ю' => {
-                push(&mut u, "j", false, false);
-                push(&mut u, "u", true, false)
-            }
-            'я' => {
-                push(&mut u, "j", false, false);
-                push(&mut u, "ɐ", true, false)
-            }
-            'б' => push(&mut u, "p", false, false),
-            'в' => push(&mut u, "w", false, false),
-            'г' => push(&mut u, "ɡ", false, false),
-            'д' => push(&mut u, "t", false, false),
-            'ж' => push(&mut u, "tɕ", false, false),
-            'з' => push(&mut u, "ts", false, false),
-            'й' => push(&mut u, "j", false, false),
-            'к' => push(&mut u, "kʰ", false, false),
-            'л' => push(&mut u, "ɮ", false, false),
-            'м' => push(&mut u, "m", false, false),
-            'н' => {
-                // ŋ word-finally and before a velar (хүн, монгол)
-                let velar = n.is_none() || matches!(n, Some('г') | Some('к') | Some('х'));
-                push(&mut u, if velar && !front(i + 1) || n.is_none() { "ŋ" } else { "n" }, false, false)
-            }
-            'п' => push(&mut u, "pʰ", false, false),
-            'р' => push(&mut u, "r", false, false),
-            'с' => push(&mut u, "s", false, false),
-            'т' => push(&mut u, "tʰ", false, false),
-            'ф' => push(&mut u, "f", false, false),
-            'х' => push(&mut u, "x", false, false),
-            'ц' => push(&mut u, "tsʰ", false, false),
-            'ч' => push(&mut u, "tɕʰ", false, false),
-            'ш' => push(&mut u, "ɕ", false, false),
-            'щ' => {
-                push(&mut u, "ɕ", false, false);
-                push(&mut u, "ɕ", false, false)
-            }
-            'ь' => {
-                if let Some(l) = u.last_mut() {
-                    if !l.nucleus {
+        let after = s.get(i + 2).copied();
+        let prev = i.checked_sub(1).map(|k| s[k]);
+        let prev_cons = prev.is_some_and(|p| !is_vowel(p) && !matches!(p, 'ь' | 'ъ' | 'й'));
+        if is_vowel(c) {
+            // the glide of е ё ю я, or the palatalisation it leaves on a consonant (хязгаар xʲɐtsɢaːr)
+            let iotated = matches!(c, 'е' | 'ё' | 'ю' | 'я');
+            if iotated {
+                if !prev_cons {
+                    push(&mut u, "j", false, false, i);
+                } else if c != 'е' {
+                    if let Some(l) = u.last_mut() {
                         l.s.push('ʲ');
                     }
                 }
             }
-            _ => {}
+            // и before another vowel is the palatalisation of the consonant; the vowel is long (шуугиан ɕʊːɡʲaːŋ)
+            if c == 'и' && !loan && prev_cons && n.is_some_and(|x| matches!(x, 'а' | 'о' | 'у' | 'ү' | 'ө' | 'э')) {
+                let l = u.last_mut().unwrap();
+                if !l.s.ends_with('ʲ') && !l.s.contains('ɕ') {
+                    l.s.push('ʲ');
+                }
+                let (_, long) = quality(n.unwrap(), back);
+                push(&mut u, long, true, true, i);
+                i += 2;
+                continue;
+            }
+            // е at the start of a native front word is jɵ (ес, ертөнц, ерөнхий)
+            let q = if c == 'е' && i == 0 && !loan && !back && n != Some('э') { 'ө' } else { c };
+            let (short, long) = quality(q, back);
+            let doubled = n == Some(c)
+                || matches!((c, n), ('я', Some('а')) | ('ё', Some('о')) | ('е', Some('э')) | ('е', Some('ө')) | ('ю', Some('у')) | ('ю', Some('ү')))
+                || matches!(c, 'и' | 'ы') && n == Some('й') && !after.is_some_and(is_vowel);
+            if doubled {
+                let p = if n == Some('ү') { "uː" } else if n == Some('ө') { "ɵː" } else { long };
+                push(&mut u, p, true, true, i);
+                i += 2;
+                continue;
+            }
+            // diphthongs: ай æː, эй eː, ой уй үй + glide
+            if n == Some('й') && !after.is_some_and(is_vowel) {
+                match c {
+                    'а' | 'я' => push(&mut u, "æː", true, true, i),
+                    'э' | 'е' => push(&mut u, "eː", true, true, i),
+                    _ => {
+                        push(&mut u, short, true, true, i);
+                        push(&mut u, "j", false, false, i);
+                    }
+                }
+                i += 2;
+                continue;
+            }
+            if c == 'ы' {
+                push(&mut u, "iː", true, true, i);
+                i += 1;
+                continue;
+            }
+            if c == 'и' && back && prev_cons && !loan && u.iter().any(|x| x.nucleus) {
+                let l = u.last_mut().unwrap();
+                if !l.s.ends_with('ʲ') && !l.s.contains('ɕ') {
+                    l.s.push('ʲ');
+                }
+            }
+            push(&mut u, short, true, false, i);
+            i += 1;
+            continue;
         }
-        let _ = prev;
+        // a doubled consonant of a loan is single (пицца, доллар), and so is гг (үггүй)
+        if prev == Some(c) && (loan || matches!(c, 'ц' | 'п' | 'т' | 'к' | 'г')) {
+            i += 1;
+            continue;
+        }
+        // лх at the start of a word is the voiceless lateral (Лхагва, Лхаса)
+        if i == 0 && c == 'л' && n == Some('х') {
+            push(&mut u, "ɬ", false, false, i);
+            i += 2;
+            continue;
+        }
+        let back_next = matches!(n, Some('а' | 'о' | 'у' | 'я' | 'ё' | 'ы'));
+        let p: &str = match c {
+            'б' => "p",
+            'в' => "w",
+            'г' if back_next && !loan => "ɢ",
+            'г' => "ɡ",
+            'д' => "t",
+            'ж' => "tɕ",
+            'з' => "ts",
+            'й' => "j",
+            'к' => "kʰ",
+            'л' => "ɮ",
+            'м' => "m",
+            // ŋ word-finally and before a velar (хүн, монгол)
+            'н' if n.is_none() || matches!(n, Some('г' | 'к' | 'х')) => "ŋ",
+            // Улаанбаатар ʊɮaːmpaːtʰər
+            'н' if matches!(n, Some('б' | 'п' | 'м')) => "m",
+            'н' => "n",
+            'п' => "pʰ",
+            'р' => "r",
+            'с' => "s",
+            'т' => "tʰ",
+            'ф' => "f",
+            'х' => "x",
+            'ц' => "tsʰ",
+            'ч' => "tɕʰ",
+            'ш' => "ɕ",
+            'щ' => "ɕ",
+            'ь' => {
+                if let Some(l) = u.last_mut() {
+                    if !l.nucleus && !l.s.ends_with('ʲ') {
+                        l.s.push('ʲ');
+                    }
+                }
+                ""
+            }
+            _ => "",
+        };
+        if !p.is_empty() {
+            push(&mut u, p, false, false, i);
+        }
         i += 1;
     }
+    if !loan {
+        reduce(&mut u);
+    }
     let nuc: Vec<usize> = u.iter().enumerate().filter(|(_, x)| x.nucleus).map(|(k, _)| k).collect();
-    let mark = match nuc.first() {
+    let stressed_letter = loan_stress.and_then(|k| s.iter().enumerate().filter(|(_, c)| is_vowel(**c)).nth(k)).map(|(i, _)| i);
+    let mark = match nuc.split_last() {
         None => None,
-        Some(&first) => {
-            if !u[first].long {
-                nuc.iter().find(|&&k| u[k].long).copied().or(Some(first))
-            } else {
-                Some(first)
-            }
-        }
+        Some((&last, rest)) => stressed_letter
+            .and_then(|l| nuc.iter().copied().find(|&k| u[k].at == l))
+            .or_else(|| rest.iter().rev().find(|&&k| u[k].long).copied())
+            .or(if u[last].long { Some(last) } else { nuc.first().copied() }),
     };
     let mut out = String::new();
     for (k, x) in u.iter().enumerate() {
@@ -189,6 +216,52 @@ pub fn word(lw: &str) -> String {
         out.push_str(&x.s);
     }
     out
+}
+
+/// Short and long reading of a vowel letter.
+fn quality(c: char, back: bool) -> (&'static str, &'static str) {
+    match c {
+        'а' | 'я' => ("ɐ", "aː"),
+        'о' | 'ё' => ("ɔ", "ɔː"),
+        'у' => ("ʊ", "ʊː"),
+        'ю' if back => ("ʊ", "ʊː"),
+        'ү' | 'ю' => ("u", "uː"),
+        'ө' => ("ɵ", "ɵː"),
+        'э' | 'е' => ("e", "eː"),
+        _ => ("i", "iː"),
+    }
+}
+
+/// The reduced vowels of a native word: see the module docs.
+fn reduce(u: &mut Vec<U>) {
+    let first = match u.iter().position(|x| x.nucleus) {
+        Some(f) => f,
+        None => return,
+    };
+    for x in u.iter_mut().skip(first + 1) {
+        if x.nucleus && !x.long {
+            x.s = "ə".into();
+        }
+    }
+    // V C ə C ə C -> V C C ə C
+    let mut k = first + 2;
+    while k + 2 < u.len() {
+        let reduced = |x: &U| x.nucleus && x.s == "ə";
+        if u[k - 2].nucleus && u[k - 2].s != "ə" && reduced(&u[k]) && !u[k - 1].nucleus && !u[k + 1].nucleus && reduced(&u[k + 2]) && u[k + 1].s != u[k - 1].s && u.get(k + 3).is_some_and(|x| !x.nucleus) {
+            u.remove(k);
+        }
+        k += 1;
+    }
+    // a final short vowel is not said; a consonant cluster that cannot close the syllable takes ə before its last member
+    let n = u.len();
+    if n >= 2 && n - 1 > first && u[n - 1].s == "ə" {
+        u.pop();
+        let n = u.len();
+        if n >= 2 && !u[n - 1].nucleus && !u[n - 2].nucleus && u[n - 2].s != "j" && !coda(&u[n - 2].s, &u[n - 1].s) {
+            let at = u[n - 1].at;
+            u.insert(n - 1, U { s: "ə".into(), nucleus: true, long: false, at });
+        }
+    }
 }
 
 pub fn join(_outs: &mut [Out]) {}
@@ -305,16 +378,39 @@ mod tests {
     #[test]
     fn letters_and_stress() {
         for (w, p) in [
-            ("монгол", "mˈɔŋɡɔɮ"),
+            ("монгол", "mˈɔŋɢəɮ"),
             ("хүн", "xˈuŋ"),
             ("ном", "nˈɔm"),
             ("гэр", "ɡˈer"),
             ("сайн", "sˈæːŋ"),
-            ("баярлалаа", "pɐjɐrɮɐɮˈaː"),
-            ("ямар", "jˈɐmɐr"),
-            ("юу", "jˈuʊ"),
+            ("баярлалаа", "pɐjərɮəɮˈaː"),
+            ("ямар", "jˈɐmər"),
+            ("юу", "jˈʊː"),
+            ("улаанаар", "ʊɮˈaːnaːr"),
         ] {
             assert_eq!(word(w), p, "{w}");
+        }
+    }
+
+    #[test]
+    fn reduced_vowels() {
+        for (w, p) in [
+            ("хага", "xˈɐɢ"),
+            ("үнэ", "ˈun"),
+            ("утга", "ˈʊtʰəɢ"),
+            ("мөнгө", "mˈɵŋɡ"),
+            ("хулгана", "xˈʊɮɢən"),
+            ("шинэлэг", "ɕˈinɮəɡ"),
+            ("оготор", "ˈɔɢtʰər"),
+            ("зарим", "tsˈɐrʲəm"),
+            ("шуугиан", "ɕˈʊːɡʲaːŋ"),
+            ("Улаанбаатар", "ʊɮaːmpˈaːtʰər"),
+            ("ес", "jˈɵs"),
+            ("пицца", "pʰˈitsʰɐ"),
+            ("автобус", "ɐwtʰˈɔpʊs"),
+        ] {
+            let k = if w == "автобус" { Some(1) } else { None };
+            assert_eq!(super::word_with(w, k), p, "{w}");
         }
     }
 

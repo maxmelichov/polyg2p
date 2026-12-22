@@ -1,0 +1,368 @@
+// Faroese, the speech of Tórshavn and the central islands, in the reading of the dictionaries (-ur, -ir with full vowels).
+// Sources: Wikipedia "Faroese orthography", "Faroese phonology"; numbers: Omniglot.
+// Every stressed vowel has a long and a short sound of its own (a: ɛaː / a, ó: ɔuː / œ), chosen by the consonants after
+// it. ð and g between vowels are glides j w v or nothing. p t k are aspirated at the beginning and after a breath in
+// pp tt kk; b d g are p t k without voice.
+// The spelling does not show the boundary inside a compound: the first section puts · before frequent second members
+// (H) and after prefixes and frequent first members (P), ¦ after prefixes with a short vowel. ь marks a long vowel.
+// Only a i u stand in unstressed syllables, so every other vowel is stressed at least a little and can be long.
+name = Faroese
+alias = fao fo-fo
+script = Latn
+gold = fao_latn_broad
+status = indicative
+decimal = komma
+minus = minus
+
+[classes]
+V = a á e i í o ó u ú y ý æ ø ö
+VV = a á e i í o ó u ú y ý æ ø ö ei ey oy
+C = b c d ð f g h j k l m n p q r s t v w z
+L = a á b c d ð e f g h i í j k l m n o ó p q r s t u ú v w x y ý z æ ø ö ь
+// before these letters g k sk are t͡ʃ t͡ʃʰ ʃ
+// compounds: second members, their endings, first members
+FV = á é í ó ú ý æ ø e o ei ey oy
+H = dag maður mann menn kon barn børn land lond hús bók skúl mál verk ferð fólk veg vág stað støð stov skip borg tíð kvøld nátt veður blað sjógv garð fjørð firð oyggj vík bygd dal fund ráð lag stjór mynd høvd song borð orð vin stól dýr fugl fisk hest kúgv bát mat kjøt breyð vatn mjólk røð rætt tal kenn før rit tøk sett set lønd frøð deild búð bank kort hátíð skap dóm leys sam laus rík tænast vitjan heim stein steyr leik reið kirkj dyr myr
+END = a i u ar ir ur um in ið an ina una ini num nar nir na n ni ins s ans anna inum inar unum urin arin arnir arnar irnar unnar inum t ligur lig liga ligt ligir
+P = upp út inn fram frá eftir undir yvir móti saman sjálv stór smá høvuðs heim norð suður eystur vestur landa fólka barna kvinnu manna fiski skúla kirkju bóka eygna sunnu mána týs mikju hós fríggja leygar jóla summar vetrar heyst vár sjúkra trygdar mentunar tjóð
+
+[pre]
+' > 0
+’ > 0
+ö > ø
+aður > avur / {V}{L}*[bdfghjklnprstv]_#
+0 > · / {V}{L}*{C}_{H}{END}?# | {V}{L}*{V}_{H}{END}?#
+0 > · / #{P}_{L}{L}{L}{L} | #{P}_{L}*{FV}
+0 > · / #(for|fyri|við|til|van)_[bdfghjklmprstv]{L}*{V}{L}*{V}
+0 > ¦ / #(av|um|sam)_[bdfghjklmprstv]{L}*{V}{L}*{V} | #mis_[bdfghjklmnprtv]{L}*{V}{L}*{V} | #al_[fhms]{L}*{V}{L}*{V}
+// -ligur has a long vowel: vanligur
+0 > · / {V}{L}*_lig(ur|ir|a|an|ar|um|u|t)#
+·· > ·
+
+// ft is tt in eftir, aftur, aftan; Føroyar is føːɹjaɹ
+ft > tt / #e_i | #a_ur | #a_an#
+roy > rj / fø_a
+roy > ri / fø_sk
+// -oy "island" is [ɪ] and falls out before -ingur
+oying > ing / {V}{L}*_
+oy > i / {V}{L}*{C}_#
+// dative -um is [ʊn]
+um > un / {V}{L}*_# | {V}{L}*_·
+// skerping: ógv ɛkv, úgv ɪkv, ýggj íggj ʊt͡ʃː, oyggj ɔt͡ʃː, eyggj ɛt͡ʃː, eiggj at͡ʃː
+ógv > egv
+úgv > igv
+(í|ý)ggj > uggj
+(í|ý)gg > ugg / _i
+oygg > ogg / _[ji]
+eygg > egg / _[ji]
+eigg > agg / _[ji]
+ggj > ĵ
+gg > ĵ / _i
+kkj > ķ
+kk > ķ / _i
+// glides
+[ðg] > j / [iíyý]_{V} | (ei|ey|oy)_{V} | [aáæeoø]_i
+[ðg] > w / [uúó]_{V}
+[ðg] > v / [aáæeoø]_u
+[ðg] > 0 / [aáæeoø]_a
+ð > v / [aáæeoø]·_u
+0 > j / [íý]_{V} | (ei|ey|oy)_{V}
+0 > w / [úó]_{V}
+0 > v / [áæ]_u
+0 > j / [áæø]_i
+g > 0 / {V}_# | {V}_·
+ð > t / _t
+ð > 0 / {V}_# | {V}_· | {C}_
+// vowel + v before n
+av > au / #_¦ | _[bdglmprs]
+avn > aun
+evn > ɛun
+øvn > øun
+ovn > oun
+
+// long: before one consonant and a vowel or the end, before p k b + l r, t r, k j, t j, s j
+0 > ь / #{C}*{VV}_{C}{V} | #{C}*{VV}_{C}# | #{C}*{VV}_# | #{C}*{VV}_a | #{C}*{VV}_{C}· | #{C}*{VV}_· | #{C}*{VV}_[pkb][lr] | #{C}*{VV}_tr | #{C}*{VV}_[kts]j | #{C}*{VV}_ðr | #{C}*{VV}_ð{C}
+0 > ь / ·{C}*{VV}_{C}{V} | ·{C}*{VV}_{C}# | ·{C}*{VV}_# | ·{C}*{VV}_a | ·{C}*{VV}_{C}· | ·{C}*{VV}_· | ·{C}*{VV}_[pkb][lr] | ·{C}*{VV}_tr | ·{C}*{VV}_[kts]j | ·{C}*{VV}_ð{C}
+0 > ь / {V}{L}*{FV}_{C}{V} | {V}{L}*{FV}_{C}# | {V}{L}*{FV}_{C}·
+ьь > ь
+ð > 0
+
+[map]
+· > ·
+¦ > ·
+a > a
+aь > ɛ͡aː
+aь > ɛː / _a
+á > ɔ
+áь > ɔ͡aː
+áь > ɔː / _a
+e > ɛ
+eь > eː
+i > ɪ
+iь > iː
+í > ʊ͡i
+íь > ʊ͡iː
+o > ɔ
+oь > oː
+ó > œ
+óь > ɔ͡uː
+u > ʊ
+uь > uː
+ú > ʏ
+úь > ʉ͡uː
+y > ɪ
+yь > iː
+ý > ʊ͡i
+ýь > ʊ͡iː
+æ > a
+æь > ɛ͡aː
+æь > ɛː / _a
+ø > œ
+øь > øː
+ei > a͡i
+eiь > a͡iː
+ey > ɛ
+eyь > ɛ͡iː
+oy > ɔ͡i
+oyь > ɔ͡iː
+au > a͡u
+ɛu > ɛ͡u
+øu > œ͡u
+ou > ɔ͡u
+a > ɛ / _n[gk]
+// consonants
+b > p
+bb > pː
+c > s / _[eiy]
+c > kʰ
+ck > ʰ kː
+d > t
+dd > tː
+dj > t͡ʃ
+ĵ > t͡ʃː
+ķ > ʰ t͡ʃː
+f > f
+ff > fː
+g > k
+g > t͡ʃ / _[iíy] | _e~i
+gj > t͡ʃ
+gg > kː
+h > h
+h > 0 / _j
+hj > j / _{V}{C}{C}
+hj > t͡ʃʰ
+hv > kʰ v
+j > j
+k > k
+k > t͡ʃʰ / #_e~i | #_[iíy] | ·_e~i | ·_[iíy]
+k > ʰ t͡ʃ / [aáæeoø]ь_i
+k > t͡ʃ / _[iíy] | _e~i
+k > kʰ / #_ | ·_
+kj > t͡ʃʰ / #_ | ·_
+kj > ʰ t͡ʃ / [aáæeoø]ь_
+kj > t͡ʃ
+kk > ʰ kː
+k > ʰ k / [aáæeoø]ь_{V} | {V}_[tn]
+kn > kʰ n / #_ | ·_
+l > l
+ll > t l
+ll > l / _[tdsk]
+l > l̥ / _[ptk]
+m > m
+mm > mː
+m > m̥ / _[ptk]
+n > n
+nn > nː
+nn > t n / (ei|oy|í|ý)_
+n > n̥ / _t
+ng > ŋ k
+nk > ŋ̥ k
+ng > ɲ t͡ʃ / _[ij]
+nk > ɲ̥ t͡ʃ / _[ij]
+ngj > ɲ t͡ʃ
+nkj > ɲ̥ t͡ʃ
+p > p
+p > pʰ / #_ | ·_
+pp > ʰ pː
+p > ʰ p / [aáæeoø]ь_{V} | {V}_[tn]
+qu > kʰ v
+r > ɹ
+r > ɹ̥ / _[pk]
+r > ɻ̥ / _t
+rr > ɹː
+rn > t n
+rn > n / {V}{L}*[aiu]_(ir|ar|a|um|unum)#
+rn > ɹ n / _ing | _d
+rs > ʂ
+rst > s t
+s > s
+ss > sː
+sj > ʃ
+skj > ʃ
+stj > ʃ
+sk > ʃ / #_e~i | #_[iy] | ·_e~i | ·_[iy]
+sk > s t͡ʃ / _i | _e~i
+sk > s k
+sp > s p
+st > s t
+t > t
+t > tʰ / #_ | ·_
+tj > t͡ʃʰ / #_ | ·_
+tj > ʰ t͡ʃ / [aáæeoø]ь_
+tj > t͡ʃ
+tt > ʰ tː
+t > ʰ t / [aáæeoø]ь_{V} | {V}_[nl]
+v > v
+v > f / _[ptks]
+w > w
+x > k s
+z > s
+
+[stress]
+initial
+
+[final]
+· > 0
+
+[clitics]
+og at í á av um ein eitt tann tað hann hon eg tú vit tit teir tær tey er var sum ið til við fyri ikki sær seg sín men
+
+[words]
+føroyar føːɹjaɹ
+føroya føːɹja
+og ɔ
+í ʊ͡i
+á ɔ͡aː
+av ɛ͡aː
+um ʊm
+eg eː
+at ɛ͡aː
+tað tʰɛ͡aː
+við viː
+ið iː
+ikki ɪʰt͡ʃːɪ
+honum hoːnʊn
+hevur heːvʊɹ
+hevði heːjɪ
+segði sɛːjɪ
+nógv nɛkv
+nógvur nɛkvʊɹ
+góðan kɔ͡uːwan
+mær mɛ͡aːɹ
+
+[num]
+%m
+0: null
+1: ein
+2: tveir
+3: tríggir
+4: fýra
+5: fimm
+6: seks
+7: sjey
+8: átta
+9: níggju
+10: tíggju
+11: ellivu
+12: tólv
+13: trettan
+14: fjúrtan
+15: fímtan
+16: sekstan
+17: seytjan
+18: átjan
+19: nítjan
+20: tjúgu
+21: >> og tjúgu
+30: tríati
+31: >> og tríati
+40: fýrati
+41: >> og fýrati
+50: fimmti
+51: >> og fimmti
+60: seksti
+61: >> og seksti
+70: sjeyti
+71: >> og sjeyti
+80: áttati
+81: >> og áttati
+90: níti
+91: >> og níti
+100: <%n< hundrað[ og >>]
+1000: <%n< túsund[ og >>]
+1000000: ein millión[ og >>]
+2000000: <%f< milliónir[ og >>]
+1000000000: ein milliard[ og >>]
+2000000000: <%f< milliardir[ og >>]
+%n
+1: eitt
+2: tvey
+3: trý
+4: =%m=
+%f
+2: tvær
+3: tríggjar
+4: =%m=
+
+[symbols]
+% = prosent
+& = og
++ = plus
+= = er líka við
+€ = evra
+$ = dollarar
+£ = pund
+° = stig
+@ = snabel a
+
+[abbrev]
+kl = klokkan
+t.d = til dømis
+o.s.fr = og so framvegis
+osfr = og so framvegis
+nr = nummar
+dr = doktari
+
+[letters]
+a = ɛ͡aː
+b = peː
+c = seː
+d = teː
+e = eː
+f = ɛfː
+g = keː
+h = hɔ͡aː
+i = iː
+j = jɔtː
+k = kʰɔ͡aː
+l = ɛlː
+m = ɛmː
+n = ɛnː
+o = oː
+p = pʰeː
+q = kʰuː
+r = ɛɹː
+s = ɛsː
+t = tʰeː
+u = uː
+v = veː
+w = tɔpʊltveː
+x = ɛks
+y = iː
+z = sɛta
+
+[units]
+// words: Unicode CLDR, common/main (Unicode-3.0)
+km = kilometur, kilometrar
+m = metur, metrar
+cm = sentimetur, sentimetrar
+mm = millimetur, millimetrar
+kg = kilogramm
+g = gramm
+mg = milligramm
+l = litur, litrar
+ml = millilitur, millilitrar
+m² = fermetur, fermetrar
+km² = ferkilometur, ferkilometrar
+km/h = kilometur um tíman, kilometrar um tíman
+°C = celsiusstig

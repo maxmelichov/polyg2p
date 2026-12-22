@@ -1,0 +1,234 @@
+// Occitan in the classical (Alibert) spelling, read in the Lengadocian way, the base of the standard ("occitan larg").
+// Letter values written from general knowledge, no source opened; checked against the dev part of
+// oci_latn_broad and oci_latn_narrow.
+// o is /u/, ò /ɔ/, u /y/, v /b/, unstressed final a /ɔ/. Final n and the r of infinitives are silent, final groups are
+// reduced (nt > n, lh > l, nh > n), final stops are voiceless. Written as phonemes: b d ɡ also where they are spirants.
+// Numbers: the Wiktionary translations of the English number words (0 to 20, the tens, cent, mila, milion, miliard)
+// and Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Languedocien"; vint e cinc, trenta-sèt,
+// miliards as in the FLORES-200 sentences and in Tatoeba.
+name = Occitan
+alias = oci oc-fr oc-lnc lnc prv auv gsc
+script = Latn
+gold = oci_latn_broad oci_latn_narrow
+decimal = virgula
+minus = mens
+
+[classes]
+V = a e i o u y ɔ ɛ
+W = a e i o u à á è é í ì ò ó ú ù ï ü
+K = d͡ʒ ɹ n̪ j w t͡ʃ t͡s b d f ɡ k l ʎ m n ŋ ɲ p ɾ r t z ʃ
+F = e i è é í ì ï
+
+[pre]
+h > 0 / #_
+qü > kw
+gü > ɡw
+qu > k / _{F}
+qu > kw / _{W}
+gu > ɡ / _{F}
+gu > ɡw / _{W}
+tg > g / _{F}
+tj > j
+ph > f
+th > t
+
+[map]
+a > a
+a > ɔ / {W}{*}*_#
+a > ɔ / {W}{*}*_s#
+à > ˈa
+á > ˈɔ
+áu > ˈaw
+â > a
+b > b
+c > k
+c > s / _{F}
+cc > ts / _{F}
+cc > k
+ç > s
+ch > t͡ʃ
+ct > tt / _{*}
+ct > t / _#
+cs > ts / _#
+sc > s / _{F}
+d > d
+e > e
+é > ˈe
+è > ˈɛ
+ë > e
+ê > e
+f > f
+g > ɡ
+ɡ > ɡ
+g > d͡ʒ / _{F}
+g > t͡ʃ / [aeiouèòéàu]_#
+gn > nn
+h > 0
+i > i
+i > j / {W}_
+i > j / _[eèòoaàáéó]
+i > j / _u[èò]
+i > i / _a# | _as# | _an#
+í > ˈi
+ì > ˈi
+ï > i
+j > d͡ʒ
+k > k
+l > l
+l·l > ll
+lh > ʎ
+lh > l / _# | _s#
+m > m
+m > n̪ / {W}_s?#
+mm > m
+n > n
+nt > n̪t / _s?#
+nd > n̪t / _s?#
+nc > ŋk / _s?#
+nn > nn
+nm > mm
+nh > ɲ
+nh > n̪ / _# | _s#
+n·h > n
+o > u
+ò > ˈɔ
+ó > ˈu
+ô > u
+p > p
+pt > tt / _{*}
+q > k
+r > ɾ
+r > ɹ / [aeiéèo]_s?#
+r > r / #_ | [nls]_
+rr > r
+s > s
+s > z / {W}_{W}
+s·h > s
+sh > ʃ
+ss > s
+t > t
+tl > ll
+tm > mm
+tn > nn
+tz > ts
+tz > dz / _{W}
+u > y
+u > w / {W}_
+u > ɥ / _[èéò]
+ú > ˈy
+ù > ˈy
+ü > y
+v > b
+w > w
+x > ts
+x > ks / #_ | _#
+x > dz / #e_{W}
+x > s / _[tcp]
+y > i
+z > z
+
+[post]
+s > z / _[bdɡmnlɾr]
+n > ŋ / _[kɡ]
+n > m / _[bp]
+m > n / _(d͡ʒ|t͡ʃ|t|d|s)
+b > p / _s?#
+d > t / _s?#
+ɡ > k / _s?#
+d͡ʒ > t͡ʃ / _s?#
+z > s / _#
+t > 0 / n̪_s?#
+t > 0 / s_s#
+s > 0 / ts_#
+p > 0 / m_s?#
+k > t / _s#
+
+[words]
+las las
+far fˈa
+flor flˈu
+flors flˈus
+mas mas
+ai aj
+es es
+amb am
+ambe ˈambe
+per peɾ
+en en
+un yn
+an an
+son sun
+qualqu'un kalkˈyn
+qualqu'una kalkˈynɔ
+òc ˈɔ
+
+[clitics]
+lo la los las un una de del dels al als en e o que se me te li lor nos vos i ne per amb a dins sus mon ma mos mas ton ta son sa ses ni
+
+[stress]
+-1 / _s?{K}+s?#
+-1 / {V}_#
+penult
+
+[final]
+ɹ > 0 / {V}{K}*s?{K}*{V}_# | {V}{K}*s?{K}*ˈ[eu]_s# | {V}{K}*s?{K}*ˈ{V}_#            // infinitives, -or, -ier
+ɹ > 0 / jˈɛ_s?#
+ɹ > ɾ
+n > 0 / ˈ{V}_s?#
+n̪ > n
+
+[num]
+0: zèro
+1: un
+2: dos
+3: tres
+4: quatre
+5: cinc
+6: sièis
+7: sèt
+8: uèch
+9: nòu
+10: dètz
+11: onze
+12: dotze
+13: tretze
+14: catòrze
+15: quinze
+16: setze
+17: dètz e sèt
+18: dètz e uèch
+19: dètz e nòu
+20: vint
+21: vint e >>
+30: trenta[ >>]
+40: quaranta[ >>]
+50: cinquanta[ >>]
+60: seissanta[ >>]
+70: setanta[ >>]
+80: ochanta[ >>]
+90: nonanta[ >>]
+100: cent[ >>]
+200: << cents[ >>]
+1000: mila[ >>]
+2000: << mila[ >>]
+1000000: un milion[ >>]
+2000000: << milions[ >>]
+1000000000: un miliard[ >>]
+2000000000: << miliards[ >>]
+
+[symbols]
+% = per cent
+& = e
++ = mai
+€ = èuros
+$ = dolars
+£ = liuras
+@ = arròba
+° = grases
+= = egala
+
+[abbrev]
+sr = sénher
+sra = sénhera
+dr = doctor
+etc = etcetèra

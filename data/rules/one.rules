@@ -1,0 +1,128 @@
+// Oneida in the Wisconsin / Ontario spelling: ʌ and u are the nasal vowels, · (or a colon) length, ˀ or an apostrophe the
+// glottal stop, an underlined ending is whispered (read normally here). Mohawk (moh.rules) builds on this file.
+// t k kw ts are voiced before a vowel, j, w, n, l and voiceless elsewhere; s is voiced between vowels; th and sh are two
+// sounds, t / s + h.
+// Sources: Wikipedia "Oneida language". The accent is written; without it the last syllable but one is stressed.
+// Numbers: languagesandnumbers.com and Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Oneida"
+// (C. Abbott), to 2000; thousands by the counting of nouns (tekanutó·tslake "two boxes"); from 1,000,000 on the
+// digits are read.
+name = Oneida
+script = Latn
+thousands = ,
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+V = a e i o u ʌ̃ ũ aː eː iː oː uː ʌ̃ː ũː
+S = a e i o u ʌ̃ ũ
+L = aː eː iː oː uː ʌ̃ː ũː
+C = t k kʷ t͡s t͡ʃ d ɡ ɡʷ d͡z d͡ʒ s z h n l ɾ j w ʔ m p b f tʰ kʰ t͡sʰ
+O = t k kʷ t͡s
+D = d ɡ ɡʷ d͡z
+R = j w n l ɾ
+
+[text]
+(꞉|:|·|•|ː) > ː / {letter}_{letter} | {letter}_['’ʼˀ]
+(꞉|·|•|ː) > ː / {letter}_
+̲ > 0
+
+[pre]
+[ˀꞌʔ] > ʼ
+· > ː
+꞉ > ː
+
+[map]
+a > a
+á > ˈa
+à > ˈa˥˩
+àː > ˈaː˥˩
+e > e
+é > ˈe
+è > ˈe˥˩
+èː > ˈeː˥˩
+i > i
+í > ˈi
+ì > ˈi˥˩
+ìː > ˈiː˥˩
+o > o
+ó > ˈo
+ò > ˈo˥˩
+òː > ˈoː˥˩
+u > ũ
+ú > ˈũ
+ù > ˈũ˥˩
+ùː > ˈũː˥˩
+ʌ > ʌ̃
+ʌ́ > ˈʌ̃
+ʌ̀ > ˈʌ̃˥˩
+ʌ̀ː > ˈʌ̃ː˥˩
+ː > ː
+t > t
+k > k
+kw > kʷ
+ts > t͡s
+tsy > t͡ʃ
+tsh > t͡sʰ
+tshy > t͡ʃ
+s > s
+h > h
+n > n
+l > l
+y > j
+w > w
+r > ɾ
+m > m
+p > p
+b > b
+d > d
+f > f
+g > ɡ
+ʼ > ʔ
+- > 0
+
+[post]
+{S}ː > {L}
+t͡s > t͡ʃ / _i
+// voiced before a voiced sound
+{O} > {D} / _({V}|{R})
+t͡ʃ > d͡ʒ / _{V}
+s > z / {V}_{V} | ˩_{V} | #_{V}
+
+[stress]
+penult
+initial
+
+[final]
+// the tone at the end of the syllable
+˥˩{C} > {C}˥˩ / _# | _{C}
+
+[num]
+%card
+0: yah náhte
+1: úskah
+2: téken
+3: áhsʌ
+4: kayé
+5: wisk
+6: yá·yahk
+7: tsya·ták
+8: tékluʼ
+9: wá·tlu
+10: oye·lí
+11: >%teen> yawʌ·lé
+20: tewáshʌ[ >>]
+30: << niwáshʌ[ >>]
+100: tewʌʼnyáwelu[ ok >>]
+200: << tewʌʼnyáwelu[ ok >>]
+1000: skanutó·tslat[ ok >>]
+2000: tekanutó·tslake[ ok >>]
+3000: << nikanutó·tslake[ ok >>]
+1000000: =%none=
+%teen
+1: úskah
+2: tékni
+3: =%card=
+
+[symbols]
+& = khale
++ = khale

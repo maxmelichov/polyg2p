@@ -1,0 +1,81 @@
+// Old Latin, before about 250 BC, in the spelling of the inscriptions (DVENOS MED FECED, HONC OINO PLOIRVME COSENTIONT).
+// Sounds: https://en.wikipedia.org/wiki/Old_Latin : the vowels a e i o u, the old diphthongs ai ei oi ou au eu, the final -d and -os are spoken,
+// f is ɸ (or already f), s between vowels is z (r after about 350 BC), c is k and in the names Caius Cnaeus also ɡ, qu kʷ, v or u
+// before a vowel w, double vowels are long; strong stress on the first syllable until about 250 BC.
+// Letters of loans (ch ph th y z x): general knowledge, no source opened. n is read ŋ before k g (an assumption). Vowel length is read
+// when written (ā, aa). Numbers are not read. Classical Latin is the language la.
+name = Old Latin
+alias = la-old
+script = Latn
+thousands = ,
+status = unmeasured
+
+[classes]
+V = a e i o u v
+VY = a e i o u ā ē ī ō ū
+
+[pre]
+- > 0
+u > v / #_[aeio] | [aeiou]_[aeiou] | #d_[eo]
+v > u / _~[aeiou]
+i > j / #_[aeou] | [aeou]_[aeiou]
+c > g / #_naiv | #_naev | #_nae | #_aius | #_aios | #_aiv | #_ai#
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+ā > aː
+ē > eː
+ī > iː
+ō > oː
+ū > uː
+aa > aː
+ee > eː
+oo > oː
+uu > uː
+ai > ai̯
+ae > ae̯
+ei > ei̯
+oi > oi̯
+oe > oe̯
+au > au̯
+ou > ou̯
+eu > eu̯
+b > b
+c > k
+ch > kʰ
+d > d
+f > ɸ
+fh > ɸ
+g > ɡ
+h > h
+j > j
+k > k
+l > l
+m > m
+n > n
+n > ŋ / _[ckgqx]
+gn > ŋn
+gn > ɡn / #_
+p > p
+ph > pʰ
+q > k
+qu > kʷ / _[aeiou]
+qv > kʷ / _[aeiou]
+r > r
+s > s
+// cosentiont, cosol: cos- is cons-
+s > s / #co_
+s > z / {VY}_{VY}
+t > t
+th > tʰ
+v > w
+x > ks
+y > y
+z > z
+
+[stress]
+initial

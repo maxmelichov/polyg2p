@@ -1,0 +1,135 @@
+// Zazaki (zza; Southern diq, Northern kiu). The sounds of the standard forms (c ç = d͡ʒ t͡ʃ, not the d͡z t͡s of some dialects).
+// Sources: T. L. Todd, A Grammar of Dimili also known as Zaza (1985), ch. 1; L. Paul, "Zazaki" in The Iranian Languages (2009);
+// Wikipedia "Zaza language"; numerals: Omniglot, Wikivoyage Zazaki phrasebook.
+// Two spellings are in use: ı (short) / i (long), and the Kurdish style i (short) / î (long). A word with î or û is read in
+// the second one, every other word in the first. The final feminine -e and -ı are unstressed, other words have final stress.
+name = Zazaki
+alias = diq kiu zaz
+script = Latn
+gold = zza_latn_narrow
+status = indicative
+decimal = vergule
+minus = kêmî
+dotless_i = no
+
+[classes]
+V = a e ê é i ı î o u û ü
+C = b c ç d f g ğ h j k l m n p q r s ş t v w x y z
+P = ɑ ɛ e ɪ i o u y ə
+Q = b d͡ʒ t͡ʃ d f ɡ ɣ h ħ ʒ k l ɫ m n ŋ p q ɾ r s ʃ t v w x xʷ j z
+
+[pre]
+i > ı / {*}*(î|û){*}*_ | _{*}*(î|û)
+î > i
+
+[map]
+a > ɑ
+b > b
+c > d͡ʒ
+ç > t͡ʃ
+d > d
+e > ɛ
+e > ə / {V}{*}*{C}_#
+ê > e
+é > e
+f > f
+g > ɡ
+ğ > ɣ
+h > h
+ḥ > ħ
+i > i
+ı > ɪ
+j > ʒ
+k > k
+l > l
+m > m
+n > n
+n > ŋ / _[gk]
+o > o
+p > p
+q > q
+r > ɾ
+r > r / #_
+rr > r
+s > s
+ş > ʃ
+t > t
+u > u
+û > u
+ü > y
+v > v
+w > w
+x > x
+xw > xʷ
+y > j
+z > z
+' > 0
+’ > 0
+
+[stress]
+mono = yes
+penult / _{Q}*ə#
+final
+
+[clitics]
+û
+u
+zi
+ki
+ke
+ra
+ro
+de
+da
+di
+o
+a
+ê
+yê
+
+[words]
+mi mˈɪ
+ti tˈɪ
+ma mˈɑ
+
+[num]
+0: sıfır
+1: yew
+2: dı
+3: hirê
+4: çar
+5: panc
+6: şeş
+7: hewt
+8: heşt
+9: new
+10: des
+11: yewendes
+12: dıwês
+13: hirês
+14: çarês
+15: pancês
+16: şiyês
+17: hewtês
+18: heştês
+19: newês
+20: vist[ û >>]
+30: hiris[ û >>]
+40: çewres[ û >>]
+50: pancas[ û >>]
+60: şeşti[ û >>]
+70: hewtay[ û >>]
+80: heştay[ û >>]
+90: neway[ û >>]
+100: se[ û >>]
+200: << sey[ û >>]
+1000: hezar[ û >>]
+2000: << hezar[ û >>]
+1000000: << milyon[ û >>]
+1000000000: << milyar[ û >>]
+
+[symbols]
+% = sera
+& = û
+€ = ewro
+$ = dolar

@@ -1,0 +1,185 @@
+// Friulian in the official spelling (Grafie uficial dal furlan, 1996/2002), the central common language.
+// Letter values written from general knowledge, no description opened; checked against the dev part of wikt_fur.
+// cj gj are the palatal stops c ɟ, ç c+e,i t͡ʃ, z d͡z at the start and t͡s after it, 's and s between vowels z, ss s, gn ɲ; the
+// circumflex is a long stressed vowel, the grave a short one. n is ŋ at the end. Stress: penult after a vowel (or vowel + s), else last.
+// The quality of stressed e and o is not written (è ò are open, long ê ô closed): open before a consonant group and in final syllables.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Friulian" (P. Benincà), and the
+// Wiktionary entries; cutuardis, miliarts as in the FLORES-200 sentences. dusinte 200, tresinte 300 are not in these
+// lists (Chan: doicent).
+name = Friulian
+alias = fur-it furlan
+script = Latn
+gold = wikt_fur
+status = indicative
+decimal = virgule
+minus = mancul
+
+[classes]
+V = a e i o u à è ì ò ù â ê î ô û é ó
+C = b c ç d f g h j k l m n p q r s t v w x y z
+F = e i è é ê ì î
+K = p b t d k ɡ c ɟ f v s z ʃ ʒ t͡s d͡z t͡ʃ d͡ʒ m n ŋ ɲ l r j w
+
+[map]
+a > a
+à > ˈa
+â > ˈaː
+b > b
+bb > b
+c > k
+c > t͡ʃ / _{F}
+ç > t͡ʃ
+ch > k
+cj > c
+cu > kw / _[aeoàèòâêôiîì]
+d > d
+e > e
+è > ˈɛ
+é > ˈe
+ê > ˈeː
+f > f
+g > ɡ
+g > d͡ʒ / _{F}
+gh > ɡ
+gj > ɟ
+gn > ɲ
+gu > ɡw / _[aeoàèòâêô]
+h > 0
+i > i
+i > i / #{C}_e# | #{C}{C}_e# | #{C}{C}{C}_e#          // strie, vie
+i > j / {C}_[aeoàèòâêô] | [aeou]_
+ì > ˈi
+î > ˈiː
+j > j
+k > k
+l > l
+ll > l
+m > m
+n > n
+nn > n
+o > o
+ò > ˈɔ
+ó > ˈo
+ô > ˈoː
+p > p
+pp > p
+q > k
+qu > kw
+r > r
+rr > r
+s > s
+s > z / {V}_{V} | {V}_[bdglmnrv]
+ss > s
+'s > z
+t > t
+tt > t
+u > u
+u > w / {C}_[aeoàèòâêô] | [aeo]_
+ù > ˈu
+û > ˈuː
+v > v
+w > v
+x > ks
+y > i
+z > t͡s
+z > d͡z / #_ | n_
+z > d͡ʒ / #_[ou]
+' > 0
+
+[post]
+n > ŋ / _# | _[kɡ]
+n > m / _[pb]
+
+[stress]
+penult / _{K}+j?[aeiou]s?#
+penult / _[aeiou]s?#
+last
+
+[final]
+ˈe > ˈɛ / _{K}# | _{K}{K} | _{K}je# | _le# | _ne# | _#
+ˈo > ˈɔ / _{K}# | _{K}{K} | _{K}je# | _#
+
+[words]
+al al
+e e
+il il
+di di
+la la
+une ˈune
+un un
+no nˈo
+jo jˈɔ
+libar lˈibar
+arbul ˈarbul
+femine fˈɛmine
+mascul mˈaskul
+agnul ˈaɲul
+popul pˈɔpul
+zovin d͡ʒˈɔviŋ
+ultin ˈultiŋ
+stomi stˈɔmi
+
+[clitics]
+il la i lis un une di dal de des dai a al ae ai e o in tal te inte par cun che si mi ti se me ma
+
+[num]
+0: zero
+1: un
+2: doi
+3: trê
+4: cuatri
+5: cinc
+6: sîs
+7: siet
+8: vot
+9: nûf
+10: dîs
+11: undis
+12: dodis
+13: tredis
+14: cutuardis
+15: cuindis
+16: sedis
+17: disesiet
+18: disevot
+19: disenûf
+20: vincj
+21: vincje>>
+30: trente
+31: trente>>
+40: cuarante
+41: cuarante>>
+50: cincuante
+51: cincuante>>
+60: sessante
+61: sessante>>
+70: setante
+71: setante>>
+80: otante
+81: otante>>
+90: novante
+91: novante>>
+100: cent
+101: cent e >>
+110: cent >>
+200: dusinte[ >>]
+300: tresinte[ >>]
+400: cuatricent[ >>]
+500: cinccent[ >>]
+600: sîscent[ >>]
+700: sietcent[ >>]
+800: votcent[ >>]
+900: nûfcent[ >>]
+1000: mil[ >>]
+2000: << mil[ >>]
+1000000: un milion[ >>]
+2000000: << milions[ >>]
+1000000000: un miliart[ >>]
+2000000000: << miliarts[ >>]
+
+[symbols]
+% = par cent
+& = e
++ = plui
+€ = euros
+$ = dolars

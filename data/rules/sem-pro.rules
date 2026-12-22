@@ -1,0 +1,96 @@
+// Proto-Semitic, in the notation of the handbooks (*kalbum, *ʾarbaʿum, *ṯalāṯum; also s¹ s² s³).
+// Sounds: the table of https://en.wikipedia.org/wiki/Proto-Semitic_language : the emphatics are ejectives (ṭ tʼ, ḳ q kʼ, ṯ̣ θʼ, ṣ́ ɬʼ), ś is the
+// lateral ɬ, ḫ x, ġ ɣ; the sibilants are in their traditional values š ʃ, s s, z z, only ṣ is an affricate tsʼ, the view the page
+// calls the most accepted one (others: š [s], s [ts], z [dz]).
+// Stress after the same page: the third mora from the end, that is the penult when it is heavy, else the antepenult.
+// Numbers are not read.
+name = Proto-Semitic
+alias = sem
+script = Latn
+thousands = ,
+status = unmeasured
+
+[text]
+s¹ > š
+s² > ś
+s³ > s
+
+[classes]
+PC = p b t d k ɡ θ ð s z ʃ ɬ x ɣ ħ ʕ h ʔ m n r l w j tʼ kʼ θʼ t͡sʼ ɬʼ
+VL = aː iː uː eː oː
+
+[pre]
+// a hyphen between morphemes is not a word boundary
+- > 0
+
+[map]
+a > a
+i > i
+u > u
+e > e
+o > o
+ā > aː
+ī > iː
+ū > uː
+â > aː
+î > iː
+û > uː
+ay > aj
+aw > aw
+ʾ > ʔ
+ʼ > ʔ
+ˀ > ʔ
+ʔ > ʔ
+' > ʔ
+ʿ > ʕ
+ˤ > ʕ
+ʕ > ʕ
+ʻ > ʕ
+b > b
+g > ɡ
+d > d
+ḏ > ð
+ð > ð
+h > h
+ḥ > ħ
+ħ > ħ
+ḫ > x
+x > x
+ġ > ɣ
+ɣ > ɣ
+w > w
+z > z
+y > j
+j > j
+k > k
+ḳ > kʼ
+q > kʼ
+l > l
+m > m
+n > n
+p > p
+f > p
+r > r
+s > s
+s₁ > ʃ
+s₂ > ɬ
+s₃ > s
+š > ʃ
+ś > ɬ
+ɬ > ɬ
+ṣ > t͡sʼ
+ṣ́ > ɬʼ
+ṣ́ > ɬʼ
+ḍ > ɬʼ
+ṯ > θ
+θ > θ
+ṯ̣ > θʼ
+θ̣ > θʼ
+ẓ > θʼ
+t > t
+ṭ > tʼ
+
+[stress]
+-2 {VL}
+-2 / _{PC}{PC}
+antepenult

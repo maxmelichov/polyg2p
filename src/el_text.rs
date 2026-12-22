@@ -266,6 +266,11 @@ fn headline(cs: &[char]) -> bool {
 /// Does `pat` stand at `cs[i..]`? A single space may follow an inner period; the first letter may be a capital.
 /// Returns the end position.
 fn match_at(cs: &[char], i: usize, pat: &str) -> Option<usize> {
+    // most patterns fail at the first letter
+    let (c, first) = (*cs.get(i)?, pat.chars().next()?);
+    if c != first && c.to_lowercase().next() != Some(first) {
+        return None;
+    }
     let p: Vec<char> = pat.chars().collect();
     // Δηλ., Σελ., Λεωφ. may be capitalized anywhere; Π.χ., Βλ. only where a sentence starts; a capital Κ. or Μ. Χ. is
     // an initial, not κύριος / μετά Χριστόν

@@ -1,0 +1,167 @@
+// Khalaj (central Iran), in the Latin spelling Wiktionary uses for it (Azerbaijani letters, a circumflex for a long vowel);
+// speakers have no standard script. Written from published descriptions: en.wikipedia.org/wiki/Khalaj_language (Shcherbak
+// 1997 and Doerfer cited there; phoneme tables, vowel length, falling diphthongs).
+// â is the long back vowel of the region, ɒː; îe ûo yâa are long vowels with a glide; q is uvular, ğ is ʁ (ɣ in the table),
+// Stress: last syllable of nouns and infinitives, first in the words for here, there, where, what.
+name = Khalaj
+alias = xalaj khalaj klj-latn
+script = Latn
+thousands = ,
+gold = wikt_klj
+dotless_i = yes
+
+[classes]
+CC = b c ç d f g ğ h x j k l m n p q r s ş t v w y z
+V = a aː ɒː æ æː e eː ɯ ɯː i iː o oː ø øː u uː y yː
+C = b d͡ʒ t͡ʃ d f ɡ ʁ h χ ʒ k l m n ŋ p q ɾ s ʃ t v w j z
+
+[pre]
+// circumflex letters written with other marks
+ā > â
+ī > î
+ū > û
+ō > ô
+ē > ê
+ä > ə
+
+[map]
+a > a
+â > ɒː
+âa > ɒː
+b > b
+c > d͡ʒ
+ç > t͡ʃ
+d > d
+e > e
+ê > eː
+ə > æ
+ə̂ > æː
+f > f
+g > ɡ
+ğ > ʁ
+h > h
+x > χ
+ı > ɯ
+ı̂ > ɯː
+i > i
+î > iː
+îi > iː
+îe > iːe̯
+j > ʒ
+k > k
+l > l
+m > m
+n > n
+ng > ŋɡ
+ng > ŋ / _q
+ñ > ŋ
+o > o
+ô > oː
+ö > ø
+ö̂ > øː
+p > p
+q > q
+r > ɾ
+s > s
+ş > ʃ
+t > t
+u > u
+û > uː
+ûu > uː
+ûo > uːo̯
+uo > uo̯
+ie > ie̯
+ü > y
+ü̂ > yː
+v > v
+w > w
+y > j
+z > z
+
+[words]
+// words for here, there, where, what carry the stress on their first syllable, as in Turkish
+ôra ˈoːɾa
+bôra bˈoːɾa
+ôda ˈoːda
+bôda bˈoːda
+nêrə nˈeːɾæ
+nêdə nˈeːdæ
+nə̂rsə nˈæːɾsæ
+nətəy nˈætæj
+
+[stress]
+mono = yes
+final
+
+[symbols]
+% = dərsəd
+
+[num]
+%cardinal
+0: sıfır
+1: bî
+2: əkki
+3: ü̂ç
+4: tö̂rt
+5: bêş
+6: alta
+7: yêtti
+8: səkkiz
+9: toqquz
+10: ôn[ >>]
+20: yigirmi[ >>]
+30: hottuz[ >>]
+40: qırq[ >>]
+50: əllig[ >>]
+60: altmış[ >>]
+70: yêtmiş[ >>]
+80: səksən[ >>]
+90: toqsan[ >>]
+100: yü̂z[ >>]
+200: << yü̂z[ >>]
+1000: ming[ >>]
+2000: << ming[ >>]
+1000000: << milyon[ >>]
+1000000000: << milyârd[ >>]
+1000000000000: << tirilyon[ >>]
+%ordinal
+0: sıfırmıncı
+1: bîminci
+2: əkkiminci
+3: ü̂çminci
+4: tö̂rtminci
+5: bêşminci
+6: altamıncı
+7: yêttiminci
+8: səkkizminci
+9: toqquzmıncı
+10: ônmıncı
+11: ôn >>
+20: yigirmiminci
+21: yigirmi >>
+30: hottuzmıncı
+31: hottuz >>
+40: qırqmıncı
+41: qırq >>
+50: əlligminci
+51: əllig >>
+60: altmışmıncı
+61: altmış >>
+70: yêtmişminci
+71: yêtmiş >>
+80: səksənminci
+81: səksən >>
+90: toqsanmıncı
+91: toqsan >>
+100: yü̂zminci
+101: yü̂z >>
+200: <%cardinal< yü̂zminci
+201: <%cardinal< yü̂z >>
+1000: mingminci
+1001: ming >>
+2000: <%cardinal< mingminci
+2001: <%cardinal< ming >>
+1000000: <%cardinal< milyonmıncı
+1000001: <%cardinal< milyon >>
+1000000000: <%cardinal< milyârdmıncı
+1000000001: <%cardinal< milyârd >>

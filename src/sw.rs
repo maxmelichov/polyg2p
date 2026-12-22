@@ -129,7 +129,17 @@ fn units(w: &[u8]) -> Vec<Unit> {
     u
 }
 
+/// Abbreviations with a period; `Bw` and `Dkt` are met without it too.
+pub const ABBREV: &[(&str, &str)] = &[
+    ("bw", "bwana"), ("bi", "bibi"), ("dkt", "daktari"), ("prof", "profesa"), ("mh", "mheshimiwa"), ("mhe", "mheshimiwa"), ("mt", "mtakatifu"),
+    ("n.k", "na kadhalika"), ("nk", "na kadhalika"), ("k.m", "kwa mfano"), ("k.v", "kama vile"), ("taz", "tazama"), ("uk", "ukurasa"),
+    ("s.l.p", "sanduku la posta"), ("k.k", "kabla ya kristo"), ("b.k", "baada ya kristo"), ("sh", "shilingi"),
+];
+
 pub fn word(w: &str) -> String {
+    if matches!(w, "bw" | "dkt") {
+        return word(if w == "bw" { "bwana" } else { "daktari" });
+    }
     if w.contains('-') && w.chars().any(char::is_alphabetic) {
         return w.split('-').map(word).filter(|p| !p.is_empty()).collect::<Vec<_>>().join(" ");
     }
@@ -276,6 +286,7 @@ mod tests {
             ("ghali", "ɣˈali"),
             ("dhahabu", "ðahˈabu"),
             ("yeye", "jˈeje"),
+            ("dkt", "daktˈari"),
         ] {
             assert_eq!(word(w), p, "{w}");
         }

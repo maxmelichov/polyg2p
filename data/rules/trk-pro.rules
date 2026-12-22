@@ -1,0 +1,81 @@
+// Proto-Turkic, in the notation of the etymological literature (*yagmur, *kïŕ, *tāĺ, *ẹb).
+// Sounds: https://en.wikipedia.org/wiki/Proto-Turkic_language (tables): ï ɯ, ö ø, ü y, a macron is length, č tʃ, y (j) j, ń nʲ, ŋ ŋ; ŕ and
+// ĺ (also r₂ l₂, rᶻ lᶴ), the sounds that give z and š in Common Turkic, are read rʲ lʲ, which the page has in brackets. The open front
+// vowel is written e there and ä in https://en.wiktionary.org/wiki/Wiktionary:Proto-Turkic_entry_guidelines , with ẹ or e for the closed
+// one: read here ä ɛ, e ẹ e. k g beside back vowels were probably q ɢ (page): not written.
+// The pages do not say where the stress was: none is written. Numbers are not read.
+name = Proto-Turkic
+alias = trk
+script = Latn
+thousands = ,
+status = unmeasured
+
+[text]
+\( > 0
+\) > 0
+
+[pre]
+- > 0
+
+[map]
+a > a
+ä > ɛ
+e > e
+ẹ > e
+ė > e
+ï > ɯ
+ı > ɯ
+i > i
+o > o
+ö > ø
+u > u
+ü > y
+ā > aː
+ǟ > ɛː
+ē > eː
+ẹ̄ > eː
+ī > iː
+ï̄ > ɯː
+ō > oː
+ȫ > øː
+ū > uː
+ǖ > yː
+b > b
+č > t͡ʃ
+c > t͡ʃ
+d > d
+δ > ð
+g > ɡ
+γ > ɣ
+h > h
+j > j
+k > k
+q > k
+l > l
+ĺ > lʲ
+lᶴ > lʲ
+l² > lʲ
+l₁ > l
+l₂ > lʲ
+m > m
+n > n
+ń > nʲ
+nʸ > nʲ
+ñ > nʲ
+ŋ > ŋ
+p > p
+r > r
+ŕ > rʲ
+rᶻ > rʲ
+r₁ > r
+r₂ > rʲ
+s > s
+š > ʃ
+t > t
+w > w
+x > x
+y > j
+z > z
+
+[stress]
+none

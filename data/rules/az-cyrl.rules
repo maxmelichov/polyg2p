@@ -1,0 +1,51 @@
+// Azerbaijani in Cyrillic (alphabet of 1958-1991, and э ю я й of 1939-1958). The letters stand one to one for those of the
+// Latin alphabet of 1992 (en.wikipedia.org/wiki/Azerbaijani_alphabet, table); az reads the result, with its numbers.
+name = Azerbaijani (Cyrillic)
+alias = aze-cyrl
+script = Cyrl
+status = unmeasured
+spelling_of = az
+
+[pre]
+ю > yü / _[бвгғджзјйкҝлмнпрстфхһчҹш](е|ә|и|ө|ү)
+ю > yu
+я > ya
+ё > yo
+а > a
+б > b
+в > v
+г > q
+ғ > ğ
+д > d
+е > e
+э > e
+ә > ə
+ж > j
+з > z
+и > i
+ы > ı
+ј > y
+й > y
+к > k
+ҝ > g
+л > l
+м > m
+н > n
+о > o
+ө > ö
+п > p
+р > r
+с > s
+т > t
+у > u
+ү > ü
+ф > f
+х > x
+һ > h
+ч > ç
+ҹ > c
+ш > ş
+ц > s
+щ > ş
+ъ > 0
+ь > 0

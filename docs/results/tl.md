@@ -1,11 +1,14 @@
 # Tagalog (`tl`, also `fil`, `tgl`)
 
-Rules only (`src/tl.rs`), no lexicon. The spelling is phonemic apart from the glottal stop and the
-stress, which it does not write. The module writes a glottal stop word-initially before a vowel, after
-a hyphen or apostrophe and between two vowels (`paalam` paʔˈalam, `tao` tˈaʔo, `mag-aral`), not after `i`
-(`abogasia`) or between `ae`; the word-final glottal stop of the words that have one is unmarked and not
-predicted. `ng` `ŋ`, `ñ` `ɲ`, `r` `ɾ`, `y` `j`, `n` before `k g` `ŋ`, `mga` read `maŋˈa`, loan letters
-`c ch ll sh ts f j q v x z` by their Spanish/English values.
+Rules (`src/tl.rs`) and a compiled-in stress list (`data/tl_stress.tsv`). The spelling is phonemic apart from the stress and
+the word-final glottal stop, which it does not write. Letters: a glottal stop word-initially before a vowel, after a hyphen
+or apostrophe and between two vowels (`paalam` paʔˈalam, `tao` tˈaʔo, `mag-aral`); `ng` `ŋ`, `ñ` `ɲ`, `r` `ɾ`, `y` `j`, `n` before
+`k g` `ŋ`, `mga` maŋˈa, loan letters `c ch ll sh ts f j q v x z` by their Spanish/English values.
+
+Stress and final glottal stop come from (1) about 8,650 words and roots of two public-domain dictionaries (Bloomfield 1917,
+Calderon 1915) and the authors' own list; (2) the affixes: prefixes, infixes and reduplication keep the root's stress,
+a suffix moves it on (`basa` -> `basahin`), the linker `-ng` keeps it; (3) the shape of the word (Spanish endings, a
+closed penult in native words), else the penult. Particles (`ang ng sa na at ay`) carry no stress mark.
 
 espeak-ng has no Tagalog or Filipino voice, so there is no baseline and no notation to copy: the symbols
 are standard IPA, `ˈ` before the stressed vowel.
@@ -17,16 +20,32 @@ the gold's `iya`/`uwa` -> `ia`/`ua` glide dropping is folded, stress is not in t
 
 | set | polyg2p word acc | PER |
 |---|---|---|
-| top 20k frequent words found in the gold (8 353, frequency-weighted; `wordfreq` maps `tl` to `fil`) | 98.8% | 1.7% |
-| all lower-case gold headwords (21 492, uniform) | 96.7% | 0.5% |
+| top 20k frequent words found in the gold (8 353, frequency-weighted; `wordfreq` maps `tl` to `fil`) | **99.3%** | 1.5% |
+| every gold word (`--all`, 25 861, uniform) | **93.6%** | 1.4% |
 
-Phones only: **stress is unmeasured here.** Tagalog stress is lexical and not in the spelling; the module
-puts it on the penultimate syllable (the default; in the narrow file, where the stressed vowel is
-lengthened, 85% of the words that show one are penultimate). The final-stressed words (`mahal`, `bukas`)
-are therefore wrong, and the stress-contrastive pairs (`BASa` / `baSA`) are not told apart. That is the
-main weakness of this module: a stress lexicon (or the accent marks of some dictionaries) is the missing part.
+2026-12-22; before that date 98.8% and 92.3%.
+
+## Stress and the final glottal stop (2026-12-22)
+
+`tools/tl_stress_eval.py GOLD` on the transcriptions of English Wiktionary's Tagalog entries (kaikki.org extract, CC BY-SA,
+evaluation only), split by sha256(word) % 5 before reading any error; bucket 0 is the test part, scored once. A word is
+right when it matches any listed pronunciation. "all" = phones, stress and final glottal stop together. No espeak voice.
+
+| set | weights | phones | stress | final glottal | all | all before |
+|---|---|---|---|---|---|---|
+| dev (19 969 lower-case words) | uniform | 97.8% | 81.2% | 96.0% | **76.7%** | 52.5% |
+| dev | word frequency | 99.5% | 98.1% | 99.5% | **97.7%** | 67.0% |
+| **test** (4 872 lower-case words) | uniform | 97.6% | 80.8% | 95.9% | **75.9%** | 51.3% |
+| **test** | word frequency | 99.7% | 98.8% | 98.8% | **97.9%** | 88.3% |
+Before, stress was always penultimate (59.0% uniform, 72.8% by frequency).
+
+## Text pass
+
+`₱150.00` isang daan at limampung piso, the linker between a numeral and its noun (`15 taon` labinlimang taon, `4` apat na),
+clock times and ages with Spanish numerals (`3:30` alas tres i medya), units, phone numbers, titles (`Gng.`). Unit tests only.
 
 ## Known gaps
 
-* Stress for final-stressed words; word-final `ʔ`; `ai`/`au`/`iw` as diphthongs vs hiatus (`aising` ajsiŋ vs `kain`).
-* e/i and o/u free variation (`pagkain` e or i) is read as written; Spanish loan phonology is by letter.
+* Stress of rare words outside the list, mostly affixed verbs whose root has two readings; about one in five uniform.
+* Stress homographs (`kita` you-and-I / income, `basa`, `baka`, `puno`) take one reading; the context is not used.
+* e/i and o/u free variation (`pagkain` e or i) is read as written; English loans are read by letter apart from a short list.

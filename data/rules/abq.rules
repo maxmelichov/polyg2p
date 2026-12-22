@@ -1,0 +1,187 @@
+// Abaza, literary standard (Tapanta), Cyrillic orthography of 1938.
+// Sources: Wikipedia "Abaza language" (inventory and letter values) checked against the inventory of the Russian article (after
+// Lomtatidze, Shagirov); numbers: Omniglot (after the Russian-Abaza dictionary, 1956) and V. Chirikba in E. Chan's survey.
+// Spelling: ъ marks uvulars, ь palatals, в after a consonant is the labialisation, ӏ ejectives and pharyngeals. The palochka is
+// accepted as Ӏ ӏ, Latin I i l, Ukrainian і, | and 1. Not shown by the spelling: stress.
+// The linking -и of compound hundreds and thousands (шви закӏы 101) follows the pattern of the twenties and of Abkhaz.
+name = Abaza
+alias = abaza
+script = Cyrl
+status = indicative
+gold = wikt_abq
+decimal = запятая
+minus = минус
+typed = 1:ӏ |:ӏ
+
+[classes]
+V = а е о ы и у э я ю ё
+// Latin lookalikes met inside Cyrillic words
+HL = a e o p c x y k m t h á é ó ý
+HC = а е о р с х у к м т н а е о у
+
+[pre]
+[iіlı|1ǀӀ] > ӏ
+{HL} > {HC}
+́ > 0
+
+[map]
+а > a
+б > b
+в > v
+г > ɡ
+гв > ɡʷ
+гь > ɡʲ
+гъ > ʁ
+гъв > ʁʷ
+гъь > ʁʲ
+гӏ > ʕ
+гӏв > ʕʷ
+д > d
+дж > d͡ʒ
+джв > d͡ʒʷ
+джь > d͡ʑ
+дз > d͡z
+е > e
+ё > jo
+ж > ʒ
+жв > ʒʷ
+жь > ʑ
+з > z
+и > i
+и > j / {V}_{V}
+й > j
+к > k
+кв > kʷ
+кь > kʲ
+къ > qʼ
+къв > qʷʼ
+къь > qʲʼ
+кӏ > kʼ
+кӏв > kʷʼ
+кӏь > kʲʼ
+л > l
+ль > ɮ
+лӏ > ɬʼ
+м > m
+н > n
+о > o
+п > p
+пӏ > pʼ
+р > r
+с > s
+т > t
+тл > ɬ
+тш > t͡ʃ
+тӏ > tʼ
+у > u
+у > w / {V}_ | _{V}
+ф > f
+фӏ > fʼ
+х > χ
+хв > χʷ
+хь > χʲ
+хъ > q͡χ
+хъв > q͡χʷ
+хӏ > ħ
+хӏв > ħʷ
+ц > t͡s
+цӏ > t͡sʼ
+ч > t͡ɕ
+чв > t͡ʃʷ
+чӏ > t͡ɕʼ
+чӏв > t͡ʃʷʼ
+ш > ʃ
+шв > ʃʷ
+шӏ > t͡ʃʼ
+щ > ɕ
+ъ > ʔ
+ӏ > ʔ
+ы > ə
+э > e
+ю > ju
+я > ja
+// Russian loans: soft consonants (сентябрь sʲentʲabrʲ)
+я > ʲa / (б|в|д|з|л|м|н|п|р|с|т|ф)_
+ю > ʲu / (б|в|д|з|л|м|н|п|р|с|т|ф)_
+ь > ʲ / (б|в|д|з|м|н|п|р|с|т|ф)_
+ь > 0
+
+[stress]
+// as in Abkhaz: last syllable when it is closed or the masdar ending -ра, else the one before it
+-1 / _~# | r_#
+-2
+
+[clitics]
+и
+
+[words]
+// the numerals ending in -ба and жва have final stress (Chirikba)
+гӏвба ʕʷbˈa
+агӏба aʕbˈa
+жваба ʒʷabˈa
+гӏважва ʕʷaʒʷˈa
+гӏважви ʕʷaʒʷˈi
+
+[num]
+%main
+0: ноль
+1: закӏы
+2: гӏвба
+3: хпа
+4: пщба
+5: хвба
+6: цба
+7: быжьба
+8: агӏба
+9: жвба
+10: жваба
+11: жвиз
+12: жвыгӏв
+13: жвах
+14: жвипщ
+15: жвыхв
+16: жвиц
+17: жвибыжь
+18: жвагӏ
+19: жвежв
+20: гӏважва
+21/20: гӏважви >>
+40/20: гӏвынгӏважва
+41/20: гӏвынгӏважви >>
+60/20: хынгӏважва
+61/20: хынгӏважви >>
+80/20: пщынгӏважва
+81/20: пщынгӏважви >>
+100: швкӏы
+101/100: шви >>
+200: гӏвышв[и >>]
+300: хышв[и >>]
+400: пщышв[и >>]
+500: хвышв[и >>]
+600: цышв[и >>]
+700: бжьшвы
+701/100: бжьшви >>
+800: агӏшвы
+801/100: агӏшви >>
+900: жвшвы
+901/100: жвшви >>
+1000: зкьы
+1001/1000: зкьи >>
+2000: гӏвынзыкь[и >>]
+3000: хынзыкь[и >>]
+4000: пщынзыкь[и >>]
+5000: хвынзыкь[и >>]
+6000: цынзыкь[и >>]
+7000: бжьнызыкь[и >>]
+8000: агӏнызыкь[и >>]
+9000: жвнызыкь[и >>]
+10000/1000: жванызыкь[и >>]
+11000/1000: << нызыкь[и >>]
+1000000: миллион[и >>]
+2000000: << миллион[и >>]
+
+[symbols]
+% = процент
++ = плюс
+€ = евро
+$ = доллар

@@ -1,0 +1,213 @@
+// Ewe (Eʋegbe; Ghana, Togo), standard orthography.
+// Source: Wikipedia "Ewe language" (phonology, orthography).
+// Ordinary text marks tone on a few words only; a written mark is read (˥ high, ˩ low, ˩˥ rising, ˥˩ falling), nothing is guessed.
+// Numbers: the Ewe rules of the Unicode CLDR (common/rbnf/ee.xml, Unicode licence).
+name = Ewe
+alias = ewe ee-gh ee-tg
+script = Latn
+gold = wikt_ee
+status = indicative
+decimal = kple kakɛ
+minus = ɖe eme
+range = vaseɖe
+thousands = ,
+unit_first = yes
+
+[classes]
+V = a e ɛ i o ɔ u
+C = b c d ɖ f ƒ g ɣ h j k l m n ŋ p q r s t v ʋ w x y z
+
+[pre]
+// letters of other alphabets typed for ɔ ɛ ɖ
+[ͻᴐ] > ɔ
+ε > ɛ
+[đð] > ɖ
+// tone marks after the vowel and its tilde
+{V}́ > {V}1
+{V}̀ > {V}3
+{V}̌ > {V}4
+{V}̂ > {V}5
+{V}̃́ > {V}̃1
+{V}̃̀ > {V}̃3
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+ǎ > a4
+ě > e4
+ǐ > i4
+ǒ > o4
+ǔ > u4
+â > a5
+ê > e5
+î > i5
+ô > o5
+û > u5
+ń > n1
+ǹ > n3
+
+[map]
+1 > ˥
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+a > a
+e > e
+ɛ > ɛ
+i > i
+o > o
+ɔ > ɔ
+u > u
+ã > ã
+ẽ > ẽ
+ɛ̃ > ɛ̃
+ĩ > ĩ
+õ > õ
+ɔ̃ > ɔ̃
+ũ > ũ
+b > b
+c > k
+ch > t͡ʃ
+d > d
+dz > d͡z
+ɖ > ɖ
+f > f
+ƒ > ɸ
+g > ɡ
+gb > ɡ͡b
+ɣ > ɣ
+h > h
+j > d͡ʒ
+k > k
+kp > k͡p
+l > l
+m > m
+n > n
+n > ŋ / _[kg]
+ny > ɲ
+ny > ni / _#
+ŋ > ŋ
+p > p
+q > k
+r > ɾ
+s > s
+sh > ʃ
+t > t
+ts > t͡s
+v > v
+ʋ > β
+w > w
+x > x
+y > j
+y > i / {C}_#
+z > z
+
+[stress]
+none
+
+[num]
+%spellout
+0: ɖekeo
+1: ɖeka
+2: =%base=
+%base
+0: ɖekeo
+1: ɖekɛ
+2: eve
+3: etɔ̃
+4: ene
+5: atɔ̃
+6: ade
+7: adre
+8: enyi
+9: asieke
+10: ewo
+11: wui>>
+20: bla<<[ vɔ >>]
+100: alafa <%spellout<[ >%h>]
+1000: akpe <%spellout<[ >%t>]
+100000/1000: akpe <%spellout<[ >%ht>]
+1000000: miliɔn <%spellout<[ >%m>]
+1000000000: biliɔn <%spellout<[ >%m>]
+%h
+0: kple =%spellout=
+21: =%spellout=
+30: kple =%spellout=
+31: =%spellout=
+40: kple =%spellout=
+41: =%spellout=
+50: kple =%spellout=
+51: =%spellout=
+60: kple =%spellout=
+61: =%spellout=
+70: kple =%spellout=
+71: =%spellout=
+80: kple =%spellout=
+81: =%spellout=
+90: kple =%spellout=
+91: =%spellout=
+%t
+0: kple =%spellout=
+100: =%spellout=
+%ht
+0: kpakple =%spellout=
+100: =%spellout=
+%m
+0: kpakple =%spellout=
+1000: kple =%spellout=
+100000: =%spellout=
+
+[symbols]
+% = le alafa me
+$ = dɔlar
+€ = euro
+£ = pɔn
+& = kple
++ = kpe ɖe eŋu
+° = digri
+= = nye
+
+[abbrev]
+dr = ɖɔkta
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt
+
+[units]
+km = kilomita
+m = mita
+cm = sentimita
+mm = milimita
+kg = kilogram
+km/h = kilomita le gaƒoƒo ɖeka me

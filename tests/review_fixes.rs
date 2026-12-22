@@ -11,6 +11,9 @@ fn armenian_marks_and_copula() {
     for (w, ph) in [("եմ", "ˈem"), ("եք", "ˈekʰ"), ("ով", "ˈov"), ("ես", "jˈes")] {
         assert_eq!(p("hy", w), ph, "{w}");
     }
+    // Western Armenian is its own reading, not the Eastern one
+    assert_eq!((p("hy", "տուն"), p("hyw", "տուն")), ("tˈun".into(), "dˈun".into()));
+    assert_eq!(p("hyw", "2"), p("hyw", "երկու"));
 }
 
 #[test]
@@ -35,7 +38,7 @@ fn hausa_initial_apostrophe_y() {
 
 #[test]
 fn tagalog_ng_particle() {
-    assert_eq!(p("tl", "ng"), "nˈaŋ");
+    assert_eq!(p("tl", "ng"), "naŋ"); // a clitic particle: no stress
 }
 
 #[test]
@@ -56,7 +59,7 @@ fn vietnamese_level_tone_and_acronyms() {
 #[test]
 fn luxembourgish_sechs_merci() {
     assert_eq!(p("lb", "sechs"), "zˈæks");
-    assert_eq!(p("lb", "merci"), "mˈɛʁsiː");
+    assert_eq!(p("lb", "merci"), "mˈæʀsi");
 }
 
 #[test]
@@ -285,4 +288,154 @@ fn speaker_and_pause_tags_pass_through() {
     }
     let o = g.phonemize("Hola [mundo árbol] y [2020].", polyg2p::Lang::parse("es").unwrap());
     assert!(!o.contains('['), "{o}");
+}
+
+/// Number words written for digits have one stress and do not grow together with a letter before them.
+#[test]
+fn russian_digits_after_a_letter() {
+    assert_eq!(p("ru", "формат А4"), p("ru", "формат А 4"));
+    assert!(p("ru", "3:1").contains("ɐdʲˈin"), "{}", p("ru", "3:1"));
+    assert!(p("ru", "21").starts_with("dvˈaʦːɨtʲ ɐdʲˈin"));
+}
+
+/// Two or more separators of a kind between groups of three are thousands in every language; one follows the file.
+#[test]
+fn grouped_numbers_in_every_language() {
+    let g = G2p::new(None);
+    let mut langs: Vec<Lang> = Lang::ALL.iter().copied().filter(|l| l.implemented()).collect();
+    langs.extend(polyg2p::ruleset::all().iter().filter_map(|e| Lang::parse(e.code)));
+    for l in langs {
+        let want = g.phonemize("1250000", l);
+        for t in ["1,250,000", "1.250.000"] {
+            assert_eq!(g.phonemize(t, l), want, "{} {t}", l.code());
+        }
+    }
+    assert_eq!(p("cy", "£1,250,000"), p("cy", "£1250000"));
+}
+
+/// The scale word stands before the currency, with the preposition of the language.
+#[test]
+fn amounts_with_a_scale_word() {
+    for (l, t, said) in [
+        ("pt", "US$ 2,5 milhões", "dois vírgula cinco milhões de dólares"),
+        ("pt", "R$ 2,5 bilhões", "dois vírgula cinco bilhões de reais"),
+        ("pt", "R$ 3 mi", "três milhões de reais"),
+        ("pt", "€ 3 milhões", "três milhões de euros"),
+        ("pt", "£ 2", "duas libras"),
+        ("pt", "US$ 1", "um dólar"),
+        ("es", "US$ 2,5 millones", "dos coma cinco millones de dólares"),
+        ("es", "R$ 1,5 millones", "uno coma cinco millones de reales"),
+        ("pt-pt", "R$ 5", "cinco reais"),
+        ("es", "$20 mil", "veinte mil dólares"),
+        ("es", "2,5 millones €", "dos coma cinco millones de euros"),
+        ("es", "21 €", "veintiún euros"),
+        ("it", "€ 2,5 milioni", "due virgola cinque milioni di euro"),
+        ("it", "1 €", "un euro"),
+        ("fr", "$ 2,5 millions", "deux virgule cinq millions de dollars"),
+        ("fr", "€ 3 milliards", "trois milliards d'euros"),
+        ("ro", "€ 2,5 milioane", "doi virgulă cinci milioane de euro"),
+        ("ro", "$ 20", "douăzeci de dolari"),
+        ("ca", "€ 3 milions", "tres milions d'euros"),
+        ("de", "$ 3 Mio. im Jahr", "drei Millionen Dollar im Jahr"),
+        ("sv", "$ 3 miljoner", "tre miljoner dollar"),
+        ("cy", "£3 miliwn", "tri miliwn punt"),
+        ("hi", "₹500", "पाँच सौ रुपये"),
+        ("hi", "₹ 5 लाख", "पाँच लाख रुपये"),
+        ("mr", "₹500", "पाचशे रुपये"),
+        ("ne", "₹500", "पाँच सय रुपैयाँ"),
+        ("bn", "₹500", "পাঁচ শো রুপি"),
+        ("gu", "₹500", "પાંચસો રૂપિયા"),
+        ("ta", "₹500", "ஐந்நூறு ரூபாய்"),
+        // the unit first, as the currency pattern of the CLDR has it
+        ("si", "₹500", "රුපියල් පන්සීය"),
+        ("si", "5 $", "ඩොලර් පහ"),
+    ] {
+        assert_eq!(p(l, t), p(l, said), "{l} {t}");
+    }
+}
+
+#[test]
+fn titles_and_contractions() {
+    for (l, t, said) in [
+        ("hi", "डॉ. शर्मा आए।", "डॉक्टर शर्मा आए।"),
+        ("hi", "डॉ शर्मा", "डॉक्टर शर्मा"),
+        ("mr", "डॉ. शर्मा", "डॉक्टर शर्मा"),
+        ("ne", "डा. शर्मा", "डाक्टर शर्मा"),
+        ("bn", "ডা. রহমান", "ডাক্তার রহমান"),
+        ("bn", "ডঃ রহমান", "ডক্টর রহমান"),
+        ("gu", "ડૉ. પટેલ", "ડૉક્ટર પટેલ"),
+        ("pa", "ਡਾ. ਸਿੰਘ", "ਡਾਕਟਰ ਸਿੰਘ"),
+        ("te", "డా. రావు", "డాక్టర్ రావు"),
+        ("kn", "ಡಾ. ರಾವ್", "ಡಾಕ್ಟರ್ ರಾವ್"),
+        ("ml", "ഡോ. നായർ", "ഡോക്ടർ നായർ"),
+        ("ru", "Д-р Иванов и г-жа Петрова", "Доктор Иванов и госпожа Петрова"),
+        ("ru", "кто-то из-за угла", "кто-то из-за угла"),
+        ("uk", "д-р Іванов", "доктор Іванов"),
+        ("cy", "Dr Jones a Dr. Evans", "doctor Jones a doctor Evans"),
+        ("ga", "Dr Mac Gabhann", "dochtúir Mac Gabhann"),
+        ("gl", "Dr. Castro", "doutor Castro"),
+        ("ca", "Dr. Puig", "doctor Puig"),
+        ("cs", "Dr. Novák", "doktor Novák"),
+        ("sv", "Dr. Berg", "doktor Berg"),
+        ("en", "on Main St., near the park", "on Main St, near the park"),
+        ("it", "libri, penne, ecc.?", "libri, penne, eccetera?"),
+        ("de", "Hans usw., und Eva", "Hans und so weiter, und Eva"),
+        ("pl", "o 17:30", "o siedemnastej trzydzieści"),
+        ("pl", "od 8:00 do 16:00", "od ósmej do szesnastej"),
+    ] {
+        assert_eq!(p(l, t), p(l, said), "{l} {t}");
+    }
+}
+
+/// Every line of every `[units]` section: `1 km` and `5 km` are read as the words of the file.
+#[test]
+fn units_of_the_rule_files() {
+    let g = G2p::new(None);
+    let mut bad = Vec::new();
+    for f in std::fs::read_dir(concat!(env!("CARGO_MANIFEST_DIR"), "/data/rules")).unwrap() {
+        let f = f.unwrap().path();
+        let text = std::fs::read_to_string(&f).unwrap();
+        let (code, Some((head, units))) = (f.file_stem().unwrap().to_str().unwrap(), text.split_once("\n[units]\n")) else { continue };
+        let l = Lang::parse(code).unwrap();
+        for line in units.lines().take_while(|l| !l.starts_with('[')) {
+            let Some((sym, words)) = line.split_once(" = ") else { continue };
+            let forms: Vec<&str> = words.split(',').map(str::trim).collect();
+            for (n, w) in [("1", forms[0]), ("5", forms[forms.len() - 1])] {
+                let said = if head.contains("unit_first = yes") { format!("{w} {n}") } else { format!("{n} {w}") };
+                let (got, want) = (g.phonemize(&format!("{n} {sym}"), l), g.phonemize(&said, l));
+                if got != want || want.len() < 5 {
+                    bad.push(format!("{code} {n} {sym}: {got:?}, expected {want:?}"));
+                }
+            }
+        }
+    }
+    assert!(bad.is_empty(), "{} readings differ:\n{}", bad.len(), bad.join("\n"));
+}
+
+#[test]
+fn chinese_and_japanese_words_in_other_text() {
+    let data = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("bindings/python/python/polyg2p/data");
+    let g = G2p::new(Some(&data));
+    let zh = g.phonemize("北京", Lang::Zh);
+    assert!(!zh.is_empty());
+    for l in [Lang::En, Lang::De, Lang::Hi] {
+        assert!(g.phonemize("a 北京 b", l).contains(&zh), "{l:?}");
+    }
+    // with no dictionary loaded there is nothing to read it with
+    assert_eq!(p("en", "one 北京 two"), p("en", "one two"));
+}
+
+#[test]
+fn georgian_and_armenian_unit_symbols() {
+    for (l, t, said) in [
+        ("ka", "5 კმ და 3 კგ", "5 კილომეტრი და 3 კილოგრამი"),
+        ("ka", "5 კმ-ის", "5 კილომეტრის"),
+        ("ka", "5 მ.", "5 მეტრი."),
+        ("hy", "5 կմ, 3 կգ", "5 կիլոմետր, 3 կիլոգրամ"),
+        ("hy", "5 կմ-ից", "5 կիլոմետրից"),
+        ("te", "3 కిగ్రా", "3 కిలోగ్రాములు"),
+        ("gu", "3 કિગ્રા", "3 કિલોગ્રામ"),
+    ] {
+        assert_eq!(p(l, t), p(l, said), "{l} {t}");
+    }
 }

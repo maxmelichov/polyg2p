@@ -1,0 +1,157 @@
+// Old Saxon (the language of the Heliand, 9th century), in normalised spelling (ā or â, ƀ, đ) and in plain spelling.
+// Letter values written from general knowledge, no source opened; checked against the dev part of
+// osx_latn_broad and wikt_osx.
+// What the spelling does not show, and what this file does:
+// - length: marked vowels are long; without marks a vowel is short, except in the stems that are always long
+//   (hus, up, wif, lik, thin, god, nod) which are given as contexts
+// - ƀ (also written v, b, f) between vowels is [v]; th is [θ], đ [ð]; g is [ɣ], a stop after n and doubled
+// - h is [x] before consonants and at the end; hw hl hr hn keep the [x] or [h]
+// Numbers: the Wiktionary entries (ēn … ahtotein, niguntein, twēntig … sehstig, antsivuntig, antahtotig, antniguntig,
+// hunderod, thūsund) and the descendants listed on the Wiktionary pages of the Proto-Germanic and Proto-West Germanic
+// numerals.
+name = Old Saxon
+alias = old-saxon
+script = Latn
+thousands = ,
+gold = osx_latn_broad wikt_osx
+minus = min
+
+[classes]
+V = a e i o u y ā ē ī ō ū ë
+C = b ƀ c d đ f g h j k l m n p q r s t þ v w x z
+PV = ɑ ɑː ɛ ɛː e eː i iː ɔ ɔː oː u uː ə
+PC = b k d ð θ ɣ ɡ x f h j l m n ŋ p r s t v w
+
+[pre]
+[âáæ] > ā
+[êé] > ē
+[îí] > ī
+[ôó] > ō
+[ûú] > ū
+ð > đ
+ck > kk
+uu > w
+vu > wu
+c > k / _[aouāōūklrn] | _# | s_
+
+[map]
+a > ɑ
+a > ɑː / #_v | #(b|l|sp|st|r|d|th|g|j|w|m|h|f|sl|br)_(r|d|t|p|g)(on|un|un|i)# | #(g|st)_n# | #m_no | #(sk|sl|w)_p | #j_r
+a > ɑ / #(f|b|d)_[gr]# | #_l
+ā > ɑː
+b > b
+c > k
+c > k s / _[eiī]
+ch > x
+d > d
+đ > ð
+e > ɛ
+e > ɛː / #(m|l|h|d|k)_(n|st|l|r|d)ian | #tw_n
+e > e / _{C}+i | s_x | s_hs
+e > ɛː / #_[rwk](a|o|u|on|an)?# | #(s|w|sn|hl|hr)_# | #(d|st|h|b|l|br|w|sw|sk)_(l|n|t|d|th|m)(an|on|os|as|e)?# | #m_n | #(l)_st | #_n
+e > ɛ / #h_l | #b_dd | #w_l | #g_bb
+ē > eː
+ei > ɛ i̯
+eo > e o
+euw > j u w / #_
+e > ɛː / #(m|l|h|d|k)_(n|st|l|r|d)ian
+f > f
+f > v / {V}_{V}
+ƀ > v
+bb > b b
+v > v
+v > f / #_
+g > ɣ
+gg > ɡ ɡ
+ng > ŋ ɡ
+gi > j / #_[uo]
+h > h
+h > x / {V}_{C} | {V}_# | {C}_#
+hw > x w
+i > i
+i > iː / #(bi|gi|far)?(m|th|s|d|w|p|sw|sk)_n(a|an|as|on|es|emu|un|u|er)?# | #(bi|gi|far)?(w|l|f|thr|dr|bl|sk|b|s|w|k)_[vfƀ](an|es|a|e|on|u|un)?# | #(bi|gi|far)?(l|r|w|str|sw|d|st)_(k|ki|h)(an|es|a|e|on|o|un|iu|i)?# | #(b|thr|w|s|gi)_# | #(bi|gi|far)?(t|w|hw|st|sn|r|hr|l|b|gr|m|str|wl|skr|n)_(d|t|th|đ)(an|i|es|a|e|on|os|as)?# | #f_an | #_s(arn)?# | #r_s(an)?#
+i > i / #(w|m)_(d|t|th|đ)(i|an)?# | #(f|n|b)_d(an|e|a|on)?#
+ī > iː
+ie > i ə̯
+ia > i ɑ̯
+ia > j ɑ / (gg|tt)_ | #f[ae]r_
+ia > i ɑ / {V}{C}+_ | #(f|g)_n
+io > i ɔ̯
+iu > i u̯
+iuu > i u̯ w
+i > j / {V}{C}+_[aou]
+iu > j u / #_(w|ng)
+j > j
+k > k
+l > l
+m > m
+n > n
+nk > ŋ k
+o > ɔ
+o > ɔ / #g_d(es|e|a|o|os)?# | #g_t
+o > oː / #s_th | #(g|bl|fl|h|m|st|bl|w|br)_(d|t|th|đ|k|m|p)(os|as|es|e|a|u|un|i|o|on|an|ar|er)?# | #(t|d|k|hw)_#
+o > ɔː / #_(g|k|r) | #(d|n|r|br|l|hl|hr|h|sk|thr|st)_(d|t|n|h|s|g|đ|p|ni|vi)(os|as|es|e|a|an|u|i|o|un|on)?# | #h_v[iu]d | #(s|thr|fr)_#
+o > ɔ / #g_d# | #g_t
+ō > oː
+p > p
+q > k
+qu > k w
+r > r
+s > s
+sk > s k
+t > t
+th > θ
+þ > θ
+u > u
+u > uː / #_(t|p|s)# | #(h|m|l|hl|br|k|th|d|s)_(s|t|th|d|n|đ|v)(os|as|es|e|a|u|on|i|un|an)?# | #(b|l|s|br)_(g|k)an# | #s_th | #(h|th|n|k|s)_# | #th_send | #br_d
+u > u / #m_nan | #(s|m|n|h)_n(u|a|o|on|un|e)?# | #(th|n)_s
+ū > uː
+w > w
+x > k s
+y > i
+z > t s
+
+[stress]
+2 / #(ɣi|ɣɛ|ɣe|bi|fɑr|fɔr|ɑnt|te|ti|ɑ){PC}+_{*}*{PC}
+initial
+
+[clitics]
+endi an te for fan mid the thiu that is ni so
+
+[num]
+0: niowiht
+1: ēn
+2: twē
+3: thriu
+4: fiuwar
+5: fīf
+6: sehs
+7: sivun
+8: ahto
+9: nigun
+10: tehan
+11: ellevan
+12: twelif
+13: thriutein
+14: fiuwartein
+15: fīftein
+16: sehstein
+17: sivuntein
+18: ahtotein
+19: niguntein
+20: [>> endi ]twēntig
+30: [>> endi ]thrītig
+40: [>> endi ]fiuwartig
+50: [>> endi ]fīftig
+60: [>> endi ]sehstig
+70: [>> endi ]antsivuntig
+80: [>> endi ]antahtotig
+90: [>> endi ]antniguntig
+100: hunderod[ endi >>]
+200: << hunderod[ endi >>]
+1000: thūsund[ endi >>]
+2000: << thūsund[ endi >>]
+
+[symbols]
+& = endi
++ = endi

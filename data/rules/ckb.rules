@@ -1,0 +1,181 @@
+// Central Kurdish, Sorani (ckb) in the Kurdish Arabic alphabet (Sulaymaniyah / Erbil standard).
+// Sources: W. Thackston, Sorani Kurdish: A Reference Grammar, "Phonology" and "Stress"; E. McCarus, "Kurdish" in The Iranian
+// Languages (2009); Wikipedia "Sorani", "Central Kurdish phonology"; for the syllable rule A. Mahmudi & H. Veisi, Automated
+// Grapheme-to-Phoneme Conversion for Central Kurdish based on Optimality Theory (2020).
+// Every vowel is written but one, the short i (bizroke, ə): it breaks up consonants that cannot stand in one syllable, and
+// [post] puts it there (کردن k ɾ d n > kəɾdən). و is u or w and ی iː or j by their neighbours.
+name = Kurdish (Sorani)
+alias = sorani ku-arab ku-iq ku-ir
+script = Arab
+gold = ckb_arab_broad
+decimal = پۆینت
+thousands = ,
+minus = سالب
+
+[classes]
+// the vowel letters
+A = ا ە ێ ۆ ۊ
+K = ب پ ت ج چ ح خ د ر ڕ ز ژ س ش ع غ ف ڤ ق ک گ ل ڵ م ن ه ئ
+P = aː a eː oː iː uː ʊ ə
+C = b p t d͡ʒ t͡ʃ ħ x d ɾ r z ʒ s ʃ ʕ ɣ f v q k ɡ l ɫ m n h ʔ w j ŋ
+// obstruents, the sonorants that need a vowel after them
+O = b p t d͡ʒ t͡ʃ ħ x d z ʒ s ʃ ʕ ɣ f v q k ɡ h ʔ
+R = ɾ r l ɫ n m
+
+[pre]
+// Arabic code points and the older ways to write ە
+ك > ک
+(ي|ى) > ی
+ھ > ه
+ه‌ > ە
+ة > ە
+‌ > 0
+ـ > 0
+أ > ئە
+إ > ئی
+آ > ئا
+(ض|ظ|ذ) > ز
+(ص|ث) > س
+ط > ت
+رر > ڕ
+لل > ڵ
+ؤ > ئۆ
+وو > ۊ
+ر > ڕ / #_
+
+[map]
+// the subjunctive prefix بـ bə inside a compound verb (وەربگرە waɾbəɡəɾa)
+ب > bə / #(وەر|دا|هەڵ|پێ|لێ|تێ|ڕا|دەر|ڕێک|بەکار)(ی|یان)?_{K}
+ا > aː
+ا > ʔaː / #_
+ە > a
+ە > ʔa / #_
+ێ > eː
+ێ > ʔeː / #_
+ۆ > oː
+ۊ > uː
+ۊ > ʊw / _{A}
+ب > b
+پ > p
+ت > t
+ج > d͡ʒ
+چ > t͡ʃ
+ح > ħ
+خ > x
+د > d
+ر > ɾ
+ڕ > r
+ز > z
+ژ > ʒ
+س > s
+ش > ʃ
+ع > ʕ
+غ > ɣ
+ف > f
+ڤ > v
+ق > q
+ک > k
+گ > ɡ
+ل > l
+ڵ > ɫ
+م > m
+ن > n
+ه > h
+ئ > ʔ
+و > ʊ
+و > w / _{A} | {A}_ | #_ | _ی | ی_
+ی > iː
+ی > j / _{A} | {A}_ | #_
+یی > iː
+یی > iːj / _{A}
+یی > jiː / {A}_
+
+[post]
+// 1. an obstruent and a sonorant that no vowel follows: the vowel comes between them (ئاگر > aːɡəɾ), from the end
+0 << ə / {O}_{R}{C} | {O}_{R}#
+0 << ə / (ɾ|r|l|ɫ|m|w)_n{C} | (ɾ|r|l|ɫ|m|w|n)_n# | (n|l|ɫ|w|ɾ|r|m)_m# | (n|m)_(ɾ|r|l|ɫ)#
+// 2. two obstruents at the end that do not make a coda; a fricative and a stop do (دەست dast)
+0 << ə / {O}~(s|ʃ|x|f|z|ʒ)_{O}# | (s|ʃ|x|f|z|ʒ)_(s|z|ʃ|ʒ|f|v|h|ħ)# | (ɾ|n|m)_ʃ# | m_(t|d|s|z|k|ɡ|q|d͡ʒ|t͡ʃ)# | n_(s|z|f|q|k)#
+0 > ə / n_(s|z)(t|d|k)
+// 3. no syllable begins with two consonants, unless the second is w or j before a vowel (دوێ dweː)
+0 > ə / #{C}_~(w|j){C} | #{C}_(w|j){C}
+// 4. inside a word an obstruent and ɾ after a consonant, and k g d t before ɾ (دەکرێ dakəɾeː); tn, dn after a consonant
+0 > ə / {C}{O}_ɾ{P} | (k|ɡ|d|t)_(ɾ|r){P} | t_n{P} | {C}d_n{P} | {C}{O}_{O}{O}#
+
+[stress]
+mono = yes
+// endings without stress: the article -eːk, -daː "in", the personal endings after the definite -aka, -akaːn
+-2 / _{C}*eːk#
+-3 / _{C}*eːkiː#
+last a / ak_(j|m|t|maːn|taːn|jaːn|ʃ|jʃ)#
+last aː / ak_n(iː|əm|ət|maːn|taːn|jaːn|iːʃ)#
+-2 / _{C}*daː#
+// the negative prefix of the verb
+first aː / #n_{C}{*}*(eːt|aːt|eːn)#
+final
+
+[num]
+0: سفر
+1: یەک
+2: دوو
+3: سێ
+4: چوار
+5: پێنج
+6: شەش
+7: حەوت
+8: هەشت
+9: نۆ
+10: دە
+11: یازدە
+12: دوازدە
+13: سێزدە
+14: چواردە
+15: پازدە
+16: شازدە
+17: حەڤدە
+18: هەژدە
+19: نۆزدە
+20: بیست[ و >>]
+30: سی[ و >>]
+40: چل[ و >>]
+50: پەنجا[ و >>]
+60: شەست[ و >>]
+70: حەفتا[ و >>]
+80: هەشتا[ و >>]
+90: نەوەد[ و >>]
+100: سەد[ و >>]
+200: دوو سەد[ و >>]
+300: سێ سەد[ و >>]
+400: چوار سەد[ و >>]
+500: پێنج سەد[ و >>]
+600: شەش سەد[ و >>]
+700: حەوت سەد[ و >>]
+800: هەشت سەد[ و >>]
+900: نۆ سەد[ و >>]
+1000: هەزار[ و >>]
+2000: << هەزار[ و >>]
+1000000: << ملیۆن[ و >>]
+1000000000: << ملیار[ و >>]
+
+[symbols]
+% = لە سەدا
+& = و
++ = کۆ
+= = یەکسانە
+° = پلە
+$ = دۆلار
+€ = یۆرۆ
+£ = پاوەند
+@ = ئات
+
+[words]
+و uː
+خودا xʊdˈaː
+سەودا sawdˈaː
+
+[clitics]
+و
+لە
+بە
+بۆ
+کە

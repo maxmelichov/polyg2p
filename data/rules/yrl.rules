@@ -1,0 +1,181 @@
+// Nheengatu (Língua Geral Amazônica) in the modern spelling of Navarro, Ávila and the schools of the Rio Negro: y = [j], x =
+// [ʃ], nh = [ɲ], w = [w], mb nd ng prenasalised, a vowel before n or m and a consonant nasal. Older spellings with c, ç, i
+// for y are read only in part. t d before i are [tʃ dʒ] for many speakers under Portuguese influence; [t d] here.
+// Stress: written accent or tilde; else the last syllable but one; words that end in a diphthong on the last.
+// Letter values written from general knowledge, no source opened (of Wikipedia "Nheengatu" only sample sentences were
+// read); checked against the dev part of yrl_latn_broad and yrl_latn_narrow. Numbers: 1 to 10 after Omniglot, the
+// hand-based words to 24 formed from them; above that speakers use the
+// Portuguese numbers, which are written here in Nheengatu letters.
+name = Nheengatu
+alias = nheengatu lga
+script = Latn
+gold = yrl_latn_broad yrl_latn_narrow
+status = indicative
+apostrophe = ʼ
+
+[classes]
+V = a e i o u ɨ ã ẽ ĩ õ ũ
+O = a e i o u
+N = ã ẽ ĩ õ ũ
+C = p t k kʷ ʔ b d ɡ s z ʃ ʒ m n ɲ ŋ ɾ j w l ʎ f v
+P = p b t d k ɡ s z ʃ ʒ
+
+[pre]
+[ꞌʔ] > ʼ
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+â > ˈa
+ê > ˈe
+ô > ˈo
+ã > ã
+ẽ > ẽ
+ĩ > ĩ
+õ > õ
+ũ > ũ
+au > aw / _#
+áu > ˈaw
+ãu > ãw
+ãi > ãj / _#
+b > b
+c > k
+ç > s
+d > d
+f > f
+g > ɡ
+h > 0
+j > ʒ
+k > k
+kw > kʷ
+qu > kʷ
+l > l
+m > m
+n > n
+nh > ɲ
+lh > ʎ
+ñ > ɲ
+p > p
+r > ɾ
+rr > ɾ
+s > s
+ss > s
+t > t
+v > v
+w > w
+x > ʃ
+y > j
+z > z
+ʼ > ʔ
+- > 0
+
+[post]
+{O} > {N} / _[mn]{P}
+ˈ{O} > ˈ{N} / _[mn]{P}
+n > ŋ / _[kɡ]
+n > 0 / {N}_[szʃʒ]
+
+[stress]
+-1 {N}
+final / _[wj]#
+final / _[wj]s#
+penult
+
+[num]
+%card
+0: zéru
+1: yepé
+2: mukũi
+3: musapíri
+4: irundí
+5: pú
+6: pú yepé
+7: pú mukũi
+8: pú musapíri
+9: pú irundí
+10: mukũi pú
+11: mukũi pú yepé
+12: mukũi pú mukũi
+13: mukũi pú musapíri
+14: mukũi pú irundí
+15: musapíri pú
+16: musapíri pú yepé
+17: musapíri pú mukũi
+18: musapíri pú musapíri
+19: musapíri pú irundí
+20: irundí pú
+21: irundí pú yepé
+22: irundí pú mukũi
+23: irundí pú musapíri
+24: irundí pú irundí
+25: =%pt=
+%pt
+1: ũ
+2: dóys
+3: três
+4: kuátru
+5: sĩku
+6: séys
+7: séti
+8: óytu
+9: nóvi
+10: déys
+11: õzi
+12: dózi
+13: trézi
+14: kuatórzi
+15: kĩzi
+16: dizeséys
+17: dizeséti
+18: dizóytu
+19: dizenóvi
+20: víti[ i >>]
+30: trĩta[ i >>]
+40: kuarẽta[ i >>]
+50: sĩkuẽta[ i >>]
+60: sesẽta[ i >>]
+70: setẽta[ i >>]
+80: oytẽta[ i >>]
+90: novẽta[ i >>]
+100: sẽi
+101: sẽtu i >>
+200: duzẽtus[ i >>]
+300: trezẽtus[ i >>]
+400: kuatrusẽtus[ i >>]
+500: kiñẽtus[ i >>]
+600: seysẽtus[ i >>]
+700: setesẽtus[ i >>]
+800: oytusẽtus[ i >>]
+900: novesẽtus[ i >>]
+1000: míu[ >>]
+2000/1000: << míu[ >>]
+1000000: ũ milhãu[ >>]
+2000000/1000000: << milhõys[ >>]
+
+[symbols]
+% = pur sẽtu
+& = asuí
+
+[units]
+// words: Unicode CLDR, common/main (Unicode-3.0)
+km = apekatusawa, apekatusawa-ita
+m = meturu, meturu-ita
+cm = sẽtimeturu, sẽtimeturu-ita
+mm = mirimeturu, mirimeturu-ita
+kg = pusesawa, pusesawa-ita
+g = grama, grama-ita
+mg = mirigrama, mirigrama-ita
+l = irerú-pukú, irerú-pukú-ita
+ml = miriritru, miriritru-ita
+m² = meturu kuadaradu, meturu kuadaradu-ita
+km² = apekatusawa kuadaradu, apekatusawa kuadaradu-ita
+km/h = apekatusawa hura rupi, apekatusawa-ita hura rupi
+°C = garau Celsius, garau Celsius-ita

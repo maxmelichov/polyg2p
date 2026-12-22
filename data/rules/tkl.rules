@@ -1,0 +1,131 @@
+// Tokelauan (gagana Tokelau).
+// Sources: Wikipedia "Tokelauan language" (phonology, stress); omniglot.com, numbers in Tokelauan; the sounds of f and h
+// after the narrow transcriptions of the gold (f: ɸ before e, i, a rounded hʷ before o, u, h before a; h: hʲ before a, o,
+// u).
+// The spelling with macrons is phonemic; g is ŋ.
+name = Tokelauan
+alias = tkl-tk tokelau
+script = Latn
+gold = tkl_latn_narrow
+status = indicative
+apostrophe = ʼ
+decimal = poini
+thousands = ,
+minus = tōʼehe
+
+[classes]
+V = a e i o u ā ē ī ō ū á é í ó ú
+L = aː eː iː oː uː
+S = i̯ u̯ e̯ o̯
+N = a e i o u aː eː iː oː uː
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+ā > aː
+ē > eː
+ī > iː
+ō > oː
+ū > uː
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+f > ɸ
+f > hʷ / _[ouōū]
+f > h / _[aā]
+g > ŋ
+h > h
+h > hʲ / _[aouāōū]
+k > k
+l > l
+m > m
+n > n
+p > p
+t > t
+v > v
+s > h
+b > p
+c > k
+d > t
+j > h
+q > k
+r > l
+w > v
+x > h
+y > i
+z > h
+ʼ > 0
+- > 0
+
+[stress]
+final {L}
+penult
+
+[clitics]
+te he o i a e ma ki ko
+
+[words]
+km kilomˈita
+kg kˈilo
+
+[num]
+0: hēai
+1: tahi
+2: lua
+3: tolu
+4: fā
+5: lima
+6: ono
+7: fitu
+8: valu
+9: iva
+10: hefulu[ mā >>]
+20: << hefulu[ mā >>]
+100: helau[ >%r>]
+200: << helau[ >%r>]
+1000: afe[ >%r>]
+2000: << afe[ >%r>]
+1000000: miliona[ >%r>]
+2000000: << miliona[ >%r>]
+%r
+0: mā =%main=
+10: =%main=
+
+[symbols]
+% = pahene
+& = ma
+$ = tālā
+€ = euro
+
+[letters]
+a = ej
+b = bi
+c = si
+d = di
+e = i
+f = ef
+g = d͡ʒi
+h = ejt͡ʃ
+i = aj
+j = d͡ʒej
+k = kej
+l = el
+m = em
+n = en
+o = ow
+p = pi
+q = kju
+r = ar
+s = es
+t = ti
+u = ju
+v = vi
+w = dabolju
+x = eks
+y = waj
+z = zi

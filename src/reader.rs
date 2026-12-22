@@ -1,0 +1,204 @@
+//! Reading model for the rule-file languages whose script leaves vowels out (Persian, Urdu, ...).
+//!
+//! `<code>.g2p` in the data directory is a character-level tagger (`tagger.rs`, trained by `tools/train_reader.py`).
+//! It rewrites the text in a spelling that shows every sound, letter for letter: what each letter is read as in this
+//! sentence (`و` as v, u or o), the vowel after it as a mark (`َ ِ ُ`) and the doubling (`ّ`). The rule file of the
+//! language then reads that spelling, as it reads a text whose author wrote the marks. Without the model the rule
+//! file reads the bare text.
+//!
+//! The model's class names are the strings to write: a consonant class replaces the letter (`=` keeps it), a vowel
+//! class follows it.
+//!
+//! `<code>-read.tsv` (word, tab, sounded spelling) has the words that are read the same in every sentence; they win over
+//! the model.
+
+use crate::tagger::Tagger;
+use std::{collections::HashMap, path::Path};
+
+pub struct Reader {
+    tg: Tagger,
+    words: HashMap<Box<str>, Box<str>>,
+}
+
+impl Reader {
+    pub fn open(model: &Path, words: Option<&Path>) -> Option<Reader> {
+        let list = words.and_then(|p| std::fs::read_to_string(p).ok()).unwrap_or_default();
+        Some(Reader { tg: Tagger::open(model).ok()?, words: list.lines().filter_map(|l| l.split_once('\t')).map(|(w, s)| (w.into(), s.into())).collect() })
+    }
+}
+
+const SHADDA: char = '\u{0651}';
+const ZWNJ: char = '\u{200C}';
+
+/// A vowel or doubling mark an author may have written.
+fn is_mark(c: char) -> bool {
+    matches!(c as u32, 0x064B..=0x0652 | 0x0656..=0x0658 | 0x0670)
+}
+
+/// Letter variants of the Arabic keyboard, in the form the model knows.
+fn letter(tg: &Tagger, c: char) -> char {
+    if tg.knows(c) {
+        return c;
+    }
+    let alt = match c {
+        '\u{064A}' | '\u{0649}' | '\u{06CC}' => "\u{06CC}\u{064A}",
+        '\u{0643}' | '\u{06A9}' | '\u{06AA}' => "\u{06A9}\u{0643}",
+        '\u{0647}' | '\u{06C1}' | '\u{06BE}' | '\u{06D5}' | '\u{06C2}' => "\u{0647}\u{06C1}",
+        '\u{0629}' | '\u{06C3}' => "\u{062A}",
+        '\u{0625}' | '\u{0671}' | '\u{0623}' => "\u{0627}",
+        '?' => "\u{061F}",
+        ',' => "\u{060C}",
+        ';' => "\u{061B}",
+        _ => "",
+    };
+    alt.chars().find(|&a| tg.knows(a)).unwrap_or(c)
+}
+
+/// `text` with every Arabic-script word in the sounded spelling. Marks the author wrote stay and win over the model's;
+/// everything else is passed through.
+pub fn write_out(rd: &Reader, text: &str) -> String {
+    let tg = &rd.tg;
+    let mut plain: Vec<char> = Vec::with_capacity(text.len());
+    let mut orig: Vec<char> = Vec::with_capacity(text.len());
+    let mut given: Vec<String> = Vec::with_capacity(text.len());
+    for c in text.chars() {
+        match c {
+            '\u{0640}' => {}
+            _ if is_mark(c) && !plain.is_empty() => given.last_mut().unwrap().push(c),
+            // ۀ is ه and the ezafe: ه‌ی
+            '\u{06C0}' if !tg.knows(c) && tg.knows('\u{0647}') => {
+                for x in ['\u{0647}', ZWNJ, '\u{06CC}'] {
+                    plain.push(x);
+                    orig.push(x);
+                    given.push(String::new());
+                }
+            }
+            _ => {
+                plain.push(letter(tg, c));
+                orig.push(c);
+                given.push(String::new());
+            }
+        }
+    }
+    let mut out = String::with_capacity(text.len() * 2);
+    let max = tg.cfg.max_len.clamp(16, 180);
+    let (nc, nv) = (tg.cfg.n_cons, tg.cfg.n_vow);
+    let argmax = |row: &[f32], it: &mut dyn Iterator<Item = usize>| it.filter(|&j| j < row.len()).max_by(|&a, &b| row[a].total_cmp(&row[b]));
+    // the word being written: its letters, where it starts in `out`, and whether the author marked it
+    let (mut word, mut from, mut marked) = (String::new(), 0, false);
+    let close = |word: &mut String, from: usize, marked: bool, out: &mut String| {
+        if let Some(s) = rd.words.get(word.as_str()).filter(|_| !marked) {
+            out.truncate(from);
+            out.push_str(s);
+        }
+        word.clear();
+    };
+    // a run of more letters than any word has is not run through the model: its letters stay as they are
+    let mut run_len = vec![0usize; plain.len()];
+    let mut k = 0;
+    for run in plain.chunk_by(|a, b| tg.letter_cons.contains_key(a) == tg.letter_cons.contains_key(b)) {
+        run_len[k..k + run.len()].fill(run.len());
+        k += run.len();
+    }
+    let mut start = 0;
+    while start < plain.len() {
+        // a window is a sentence, as in training; a longer one ends at a comma, else at a space
+        let mut end = (start + max).min(plain.len());
+        if let Some(k) = (start + 1..end).find(|&k| plain[k].is_whitespace() && ".!?؟۔".contains(plain[k - 1])) {
+            end = k + 1;
+        } else if end < plain.len() {
+            let half = start + (end - start) / 2;
+            let stop = (half..end).rev().find(|&k| plain[k] == ' ' && k > 0 && "،,؛;:".contains(plain[k - 1]));
+            if let Some(sp) = stop.or_else(|| (start + 1..end).rev().find(|&k| plain[k] == ' ')) {
+                end = sp + 1;
+            }
+        }
+        if !(start..end).any(|k| tg.letter_cons.contains_key(&plain[k]) && run_len[k] <= 60) {
+            for k in start..end {
+                out.push(orig[k]);
+                out.push_str(&given[k]);
+            }
+            start = end;
+            continue;
+        }
+        let lg = tg.forward(&tg.encode(&plain[start..end].iter().collect::<String>()));
+        for (k, &c) in plain[start..end].iter().enumerate() {
+            let g = &given[start + k];
+            let Some(legal) = tg.letter_cons.get(&c).filter(|_| k < lg.len) else {
+                close(&mut word, from, marked, &mut out);
+                out.push(orig[start + k]);
+                out.push_str(g);
+                continue;
+            };
+            if word.is_empty() {
+                (from, marked) = (out.len(), false);
+            }
+            word.push(c);
+            marked |= !g.is_empty();
+            let cons = argmax(&lg.cons[k * nc..(k + 1) * nc], &mut legal.iter().copied()).and_then(|j| tg.cons_vocab.get(j)).map_or("=", String::as_str);
+            if cons == "=" {
+                out.push(c);
+            } else {
+                out.push_str(cons);
+            }
+            if !g.is_empty() {
+                out.push_str(g);
+                if g.chars().any(|m| m != SHADDA) {
+                    continue;
+                }
+            }
+            let vow = argmax(&lg.vow[k * nv..(k + 1) * nv], &mut (0..nv)).and_then(|j| tg.vow_vocab.get(j)).map_or("", String::as_str);
+            // canonical order: the vowel mark, then the doubling
+            out.push_str(vow);
+            if g.is_empty() && lg.stress[k * 2 + 1] > lg.stress[k * 2] {
+                out.push(SHADDA);
+            }
+        }
+        close(&mut word, from, marked, &mut out);
+        start = end;
+    }
+    out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// A model whose classes are fixed by the bias: ب is read as itself with a, و as ۇ.
+    fn tiny() -> Reader {
+        let head = serde_json::json!({
+            "config": {"d": 4, "heads": 1, "layers": 0, "ff": 4, "max_len": 32, "n_cons": 2, "n_vow": 2},
+            "vocab": {"ب": 2, "و": 3, " ": 4, "ی": 5}, "cons_vocab": ["=", "ۇ"], "vow_vocab": ["", "\u{064E}"],
+            "letter_cons": {"ب": [0], "و": [1], "ی": [0]},
+            "tensors": [
+                {"name": "emb.weight", "shape": [6, 4], "offset": 0}, {"name": "pos.weight", "shape": [32, 4], "offset": 96},
+                {"name": "norm.weight", "shape": [4], "offset": 608}, {"name": "norm.bias", "shape": [4], "offset": 624},
+                {"name": "cons.weight", "shape": [2, 4], "offset": 640}, {"name": "cons.bias", "shape": [2], "offset": 672},
+                {"name": "vow.weight", "shape": [2, 4], "offset": 680}, {"name": "vow.bias", "shape": [2], "offset": 712},
+                {"name": "stress.weight", "shape": [2, 4], "offset": 720}, {"name": "stress.bias", "shape": [2], "offset": 752}]
+        })
+        .to_string();
+        let mut w = vec![0f32; 190];
+        w[179] = 1.0; // vow.bias[1]
+        w[188] = 1.0; // stress.bias[0]
+        let mut b = b"G2PT".to_vec();
+        b.extend((head.len() as u32).to_le_bytes());
+        b.extend(head.as_bytes());
+        b.extend(w.iter().flat_map(|x| x.to_le_bytes()));
+        Reader { tg: Tagger::from_bytes(&b).unwrap(), words: [("بوب".into(), "X".into())].into() }
+    }
+
+    #[test]
+    fn writes_letters_and_marks() {
+        let t = tiny();
+        assert_eq!(write_out(&t, "بو"), "ب\u{064E}ۇ\u{064E}");
+        // the author's mark wins, other text is left alone, an Arabic yeh is the Persian one
+        assert_eq!(write_out(&t, "ب\u{0650}و, abc 12"), "ب\u{0650}ۇ\u{064E}, abc 12");
+        assert_eq!(write_out(&t, "ي"), "ی\u{064E}");
+        assert_eq!(write_out(&t, ""), "");
+        // a listed word, unless the author marked it
+        assert_eq!(write_out(&t, "بوب، بو"), "X، ب\u{064E}ۇ\u{064E}");
+        assert_eq!(write_out(&t, "ب\u{0650}وب"), "ب\u{0650}ۇ\u{064E}ب\u{064E}");
+        assert_eq!(write_out(&t, &"بو ".repeat(50)).matches('ۇ').count(), 50);
+    }
+}

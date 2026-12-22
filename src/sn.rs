@@ -3,7 +3,8 @@
 //! Spelling to IPA follows the orthography table (Wikipedia, "Shona language"): five vowels, each read
 //! separately in hiatus; `ch sh zh` `tʃ ʃ ʒ`; breathy `bh dh vh nh mh zh` as the consonant + `ʱ`; `bv dz` `bv dz`;
 //! the whistled sibilants `sv zv tsv dzv` as `sɸ zβ tsɸ dzβ`; `pf ts` `pf ts`; prenasalised `mb nd nj nz ng` kept as
-//! nasal + stop (`ng` before a vowel is `ŋɡ`, `n'`, `ng'` `ŋ`); `ny` `ɲ`; `y` `j`.
+//! nasal + stop (`ng` before a vowel is `ŋɡ`, `n'`, `ng'` `ŋ`); `ny` `ɲ`; `y` `j`. Plain `b d` are the implosives `ɓ ɗ`
+//! (stops after a nasal), plain `v` the approximant `ʋ` (against breathy `vh`), `h` is `ɦ` (the consonant table of Wikipedia "Shona language").
 //! Stress `ˈ` on the vowel of the penultimate syllable (Shona's usual word prominence; the page does not give the
 //! rule, so this is the one assumption here). Unmeasured: WikiPron has no Shona list.
 
@@ -68,7 +69,11 @@ pub fn word(w: &str) -> String {
                     i += 1;
                     continue;
                 }
-                ('b' | 'd' | 'f' | 'h' | 'j' | 'k' | 'l' | 'm' | 'n' | 'p' | 'r' | 's' | 't' | 'v' | 'w' | 'z', _) => {
+                ('b', _) if i == 0 || cs[i - 1] != 'm' => ("ɓ", 1),
+                ('d', _) if i == 0 || cs[i - 1] != 'n' => ("ɗ", 1),
+                ('v', _) => ("ʋ", 1),
+                ('h', _) => ("ɦ", 1),
+                ('b' | 'd' | 'f' | 'j' | 'k' | 'l' | 'm' | 'n' | 'p' | 'r' | 's' | 't' | 'w' | 'z', _) => {
                     u.push((if c == 'j' { "dʒ".to_string() } else { c.to_string() }, false));
                     i += 1;
                     continue;
@@ -209,6 +214,11 @@ mod tests {
         assert_eq!(word("tsvaga"), "tsɸˈaɡa");
         assert_eq!(word("bhazi"), "bʱˈazi");
         assert_eq!(word("chimbo"), "tʃˈimbo");
+        assert_eq!(word("baba"), "ɓˈaɓa");
+        assert_eq!(word("vadada"), "ʋaɗˈaɗa");
+        assert_eq!(word("mvura"), "mʋˈura");
+        assert_eq!(word("vhura"), "vʱˈura");
+        assert_eq!(word("ndege"), "ndˈeɡe");
         assert_eq!(word("ngoma"), "ŋɡˈoma");
         assert_eq!(word("nyika"), "ɲˈika");
         assert_eq!(word("n'anga"), "ŋˈaŋɡa");

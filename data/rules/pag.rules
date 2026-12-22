@@ -1,0 +1,205 @@
+// Pangasinan (Salitan Pangasinan).
+// Sources: Wikipedia "Pangasinan language" (phonology, numbers); omniglot.com, numbers in Pangasinan.
+// What the spelling does not show: e is ɨ in native words and e in Spanish ones (told apart by the letters around it); the
+// stress. i and u before a vowel are glides. The glottal stop between two equal vowels is written, the automatic one before a
+// first vowel too.
+name = Pangasinan
+alias = pangasinense pag-ph
+script = Latn
+gold = pag_latn_broad
+status = indicative
+apostrophe = ʼ
+decimal = punto
+thousands = ,
+minus = minus
+
+[classes]
+V = a e i o u á é í ó ú à è ì ò ù â ê î ô û
+C = b c d f g h j k l m n ñ p q r s t v w x y z
+P = b d ɡ k l m n ŋ ɲ p ɾ r s t h j w ʔ t͡s t͡ʃ d͡ʒ
+VP = a e ɛ i o u ə ɨ ɪ ʊ
+
+[map]
+a > a
+i > i
+o > o
+u > u
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+à > a ʔ
+è > e ʔ
+ì > i ʔ
+ò > o ʔ
+ù > u ʔ
+â > ˈa ʔ
+ê > ˈe ʔ
+î > ˈi ʔ
+ô > ˈo ʔ
+û > ˈu ʔ
+b > b
+bb > b
+c > k
+c > s / _[eiéí]
+cc > k
+ch > t͡ʃ
+ck > k
+d > d
+dd > d
+dy > d͡ʒ / #_ | n_{V} | u_{V}
+f > p
+ff > p
+g > ɡ
+gg > ɡ
+gg > ɡ ɡ / #pa_ | #ma_
+gu > ɡ / _[eiéí]
+ngu > ŋ ɡ / _[eiéí]~{V}
+h > h
+j > h
+j > d͡ʒ / #_ | n_
+k > k
+kk > k
+l > l
+ll > l j / {V}_{V}
+ll > l
+m > m
+mm > m
+n > n
+n > ŋ / _[kgqx] | _c~[eihéí]
+nn > n
+ñ > ɲ
+ng > ŋ
+ng > ŋ ɡ / _r | #i_l
+ngg > ŋ ɡ
+o > w / a_#
+p > p
+ph > p / #_
+pp > p
+q > k
+qu > k / _[eiéí]
+qu > k w / _[aoáó]
+r > ɾ
+rr > ɾ
+s > s
+ss > s
+sh > s
+t > t
+tt > t
+th > t / #_ | _#
+v > b
+w > w
+x > k s
+x > s / #_
+y > j
+y > i / {C}_# | {C}_{C} | #_{C}
+z > s
+zz > s
+- > 0
+- > ʔ / {C}_{V}
+ʼ > ʔ
+ʼ > 0 / #_ | {V}_[yg]# | {V}_ng#
+i > j / {C}_[aeouáéóú] | #_[aeouáéóú]
+u > w / {C}_[aeioáéíó] | #_[aeioáéíó]
+// Spanish loans: beside r, in ie, hue, in the endings -es, -ez, -el, -ento
+e > ɨ
+e > e / _n[tsd]~{V}{V} | _nas# | _la | r_ | _r | i_ | hu_ | _[sz]# | _[sz]_ | _l# | _nt[oi] | #_[sl] | _{V}
+e > ɨ / #_ra | _l{V}{C} | l_g# | ri_[gk] | [aeiou]g_ | i_[wgbkt] | _nl
+o > w / {V}_{V} | {C}_a
+o > w / a_[eiu]
+ts > t͡ʃ
+
+[post]
+0 > ʔ / #_{VP} | a_a | i_i | a_ɨ | e_e | o_o | a_i | a_u
+
+[stress]
+final [o] / j_n#
+penult
+
+[clitics]
+so say ed na tan ya a ta et
+
+[words]
+km kilomˈetɾo
+kg kˈilo
+
+[num]
+0: sero
+1: sakey
+2: dua
+3: talo
+4: apat
+5: lima
+6: anem
+7: pito
+8: walo
+9: siam
+10: samplo
+11: labin>>
+20: duamplo[ tan >>]
+30: talomplo[ tan >>]
+40: apataplo[ tan >>]
+50: limamplo[ tan >>]
+60: anemaplo[ tan >>]
+70: pitomplo[ tan >>]
+80: walomplo[ tan >>]
+90: siamaplo[ tan >>]
+100: sanlasus[ tan >>]
+200: duanlasus[ tan >>]
+300: talonlasus[ tan >>]
+400: apat a lasus[ tan >>]
+500: limanlasus[ tan >>]
+600: anem a lasus[ tan >>]
+700: pitonlasus[ tan >>]
+800: walonlasus[ tan >>]
+900: siam a lasus[ tan >>]
+1000: sanlibo[ tan >>]
+2000: duanlibo[ tan >>]
+3000: talonlibo[ tan >>]
+4000: << a libo[ tan >>]
+1000000: << a milyon[ tan >>]
+
+[symbols]
+% = porsiento
+& = tan
++ = tan
+€ = euro
+$ = dolar
+£ = libra
+₱ = pisos
+° = grado
+= = kaparay
+
+[abbrev]
+dr = doktor
+sto = santo
+sta = santa
+
+[letters]
+a = ej
+b = bi
+c = si
+d = di
+e = i
+f = ef
+g = d͡ʒi
+h = ejt͡ʃ
+i = aj
+j = d͡ʒej
+k = kej
+l = el
+m = em
+n = en
+o = o
+p = pi
+q = kju
+r = aɾ
+s = es
+t = ti
+u = ju
+v = vi
+w = dobolju
+x = eks
+y = waj
+z = zi

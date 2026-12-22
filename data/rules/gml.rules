@@ -1,0 +1,169 @@
+// Middle Low German (the written language of the Hanse, 13th to 16th century, Lübeck standard).
+// Letter values and number words written from general knowledge, no source opened; checked against the dev part of
+// gml_latn_broad and wikt_gml.
+// What the spelling does not show, and what this file does:
+// - vowels in open syllables are long: old short e o lengthened are [ɛː ɔː], a [aː]
+// - umlaut of o and u is not written: [øː yː] only in a few stems (schone, vogen, over, luttik)
+// - g is [ɣ], [j] before e and i at the start in gi, ge-; -ch and final g are [x]; sch is [sk]
+// - v is [f] at the start and [v] between vowels, w is [w]; s before a vowel stays [s] at the start, [z] between vowels
+name = Middle Low German
+alias = middle-low-german
+script = Latn
+thousands = ,
+gold = gml_latn_broad wikt_gml
+status = indicative
+minus = min
+
+[classes]
+V = a e i o u y ā ē ī ō ū ä ö ü
+C = b c d f g h j k l m n p q r s t v w x z
+PV = a aː ɛ ɛː e eː ə i iː ɪ ɔ ɔː o oː œ œː u uː ʊ y yː ʏ øː
+PC = b d ð ɣ x f h j k l m n ŋ p r s t v w z
+
+[pre]
+[âáà] > ā
+[êéè] > ē
+[îíï] > ī
+[ôóò] > ō
+[ûúù] > ū
+ck > k / {C}_ | _{C} | _#
+ck > kk
+gh > g
+th > t
+dh > d
+y > i / {V}_ | {C}_ | #_
+aa > ae
+ē > e / _#
+vv > w
+
+[map]
+a > a
+a > aː / _{C}{V} | _# | #_l# | #(j|h|kl|sw|w)_r(e|en)?# | #(r|st|qu)_t# | #(g|st|d)_n# | (vor|for|be)st_n# | #r_t
+a > a / _x
+ā > aː
+ae > aː
+ai > a i̯
+au > a u̯
+b > b
+b > p / _#
+c > k
+c > t s / _[eiī]
+ch > x
+d > d
+d > t / _#
+d > ð / {V}_{V}
+dd > d d
+e > ɛ
+e > ɛː / #n_n# | #vorg_t
+e > eː / #schr_f# | #(br|l)_f#
+e > ə / {V}{C}+_{C}{V} | #g_{C}{V}{C}+ | {V}{C}+_{C}+# | #(b|g)_{C}{V}{C}+{V}
+e > ɛː / _{C}{V}
+e > e / _n{C} | _l{C} | _r{C} | _ng | _ck
+e > ə / {V}{C}+_ | #(b|g)_{C}+{V}{C}+ | #(b|g)_{C}{C}{V}
+e > ɛː / #(b|g)_{C}(e|en|er|et)#
+e > eː / #{C}{C}?_#
+e > eː / #(v|l|dr|g|t)_(d|g|v|p)(e|en|er|et)#
+ē > eː
+ee > eː
+ei > ɛ i̯
+f > f
+g > ɣ
+g > j / #_i
+g > x / _#
+gg > ɡ ɡ
+ng > ŋ ɡ
+ng > ŋ k / _#
+nk > ŋ k
+h > h
+i > ɪ
+i > iː / _{C}{V} | _# | #(w|s|m|d|l|t)_[fvk]# | #(m|d|s|w)_n# | #(t|w)_t# | #vr_(e|g)
+i > ɪ / #m_t
+ī > iː
+ie > i ə̯
+j > j
+k > k
+l > l
+m > m
+n > n
+o > ɔ
+o > ɔː / _{C}{V}
+// umlaut: schone, over, kokene, vogen, grone
+o > œː / #sch_ne? | _ver | #k_ken
+o > øː / #(v|gr|s|kr|bl|sp)_(g|n|d|k)(e|en|er|et)#
+o > ɔ / #[vf]_r | #g_d# | #(b|l)_t#
+o > oː / #(b|g|m|r|bl|br|fl|h|d|kr|gr|n|sch|st|br)_(k|t|d|f|s|n|sen|m)(e|en|er)?# | b_k# | _#
+ō > oː
+oe > oː
+oi > oː i̯
+oo > oː
+ou > ɔ u̯
+ow > oː w
+p > p
+q > k
+qu > k w
+r > r
+s > s
+s > s / #(ge|be)_
+s > z / {V}_{V}
+sch > s k
+t > t
+u > ʊ
+u > uː / _{C}{V} | _# | #(h|t|m|r|l|br|kr|b|s)_(s|t|n|k|p|d)# | #_[tp]#
+u > ʏ / _kk | #(l|br|st|m|dr|d|n|k|h|r)_(tt|gg|dd|ck|nn) | #j_k | dr_k
+u > yː / #(l|d)_d(e|en)# | nt_re | #s_# | #h_s(er|e)# | #d_(r|v)
+ū > uː
+ü > ʏ
+ü > yː / _{C}{V}
+uw > uː w
+uw > uː / _#
+v > f
+v > v / {V}_{V}
+v > f / _#
+w > w
+x > k s
+z > s
+
+[stress]
+2 / #(ɣə|bə|fər|fɔr|ɛnt|tə|ər){PC}+_{*}*{PC}
+initial
+
+[clitics]
+de dat den der des en ene unde vnde in van to mit he se is dar
+
+[num]
+0: nicht
+1: ēn
+2: twē
+3: drē
+4: vēr
+5: vīf
+6: ses
+7: seven
+8: achte
+9: negen
+10: tein
+11: elven
+12: twelf
+13: druttein
+14: vērtein
+15: vefftein
+16: sestein
+17: seventein
+18: achtein
+19: negentein
+20: [>> unde ]twintich
+30: [>> unde ]dertich
+40: [>> unde ]vērtich
+50: [>> unde ]vefftich
+60: [>> unde ]sestich
+70: [>> unde ]seventich
+80: [>> unde ]achtentich
+90: [>> unde ]negentich
+100: hundert[ unde >>]
+200: << hundert[ unde >>]
+1000: dūsent[ unde >>]
+2000: << dūsent[ unde >>]
+
+[symbols]
+& = unde
++ = unde

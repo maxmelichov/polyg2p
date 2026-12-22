@@ -1,0 +1,94 @@
+// Classic Maya (the language of the inscriptions, 3rd to 9th centuries), in transcription (k'uhul ajaw, yaxuun bahlam) and in
+// sign transliteration (pa-ka-la, AJAW-wa).
+// Sounds: https://en.wikipedia.org/wiki/Classic_Maya_language (table): j is the velar x and h the glottal h, x is ʃ, ch tʃ, tz ts, an
+// apostrophe after a consonant an ejective, b the implosive ɓ, an apostrophe after a vowel ʔ, doubled vowels long; no word starts with
+// a vowel, a ʔ stands in front (ajaw ʔaxˈaw). Spelling and stress (last syllable): H. Kettunen and C. Helmke, Introduction to Maya
+// Hieroglyphs (2020), https://www.mesoweb.com/resources/handbook/IMH2020.pdf , notes on orthography, appendices G and I.
+// In sign transliteration the vowel of the last sign is silent (pa-ka-la pakˈal), and a consonant sign that repeats the end of a word
+// sign is not read twice (AJAW-wa ʔaxˈaw); vowel length from unlike vowels (ba-ki) is not worked out. Numbers are not read.
+name = Classic Maya
+script = Latn
+thousands = ,
+status = unmeasured
+apostrophe = ʼ always
+
+[text]
+ʔ > ʼ
+\[ > 0
+\] > 0
+
+[classes]
+V = a e i o u
+K = b c h j k l m n p s t w x y z
+
+[pre]
+[aeiou] > 0 / {*}\-({K}|{K}ʼ|{K}{K}|{K}{K}ʼ)_#
+b-b > b
+ch-ch > ch
+h-h > h
+j-j > j
+k-k > k
+kʼ-kʼ > kʼ
+l-l > l
+m-m > m
+n-n > n
+p-p > p
+s-s > s
+t-t > t
+tz-tz > tz
+w-w > w
+x-x > x
+y-y > y
+chʼ-chʼ > chʼ
+tzʼ-tzʼ > tzʼ
+tʼ-tʼ > tʼ
+bʼ-bʼ > bʼ
+- > 0
+
+[map]
+a > a
+aa > aː
+e > e
+ee > eː
+i > i
+ii > iː
+o > o
+oo > oː
+u > u
+uu > uː
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+ʼ > ʔ
+b > ɓ
+bʼ > ɓ
+ch > t͡ʃ
+chʼ > t͡ʃʼ
+h > h
+j > x
+k > k
+kʼ > kʼ
+l > l
+m > m
+n > n
+p > p
+pʼ > pʼ
+s > s
+t > t
+tʼ > tʼ
+tz > t͡s
+tzʼ > t͡sʼ
+ts > t͡s
+tsʼ > t͡sʼ
+w > w
+x > ʃ
+y > j
+
+[post]
+// no word starts with a bare vowel
+0 > ʔ / #_(a|e|i|o|u|aː|eː|iː|oː|uː)
+
+[stress]
+final

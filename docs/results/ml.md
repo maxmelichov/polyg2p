@@ -12,6 +12,14 @@ vowel, `ɨ` for the closing chandrakkala, `c ɟ`, `ɾ r`, `ɻ ɭ ɳ`, `ʈ ɖ`).
 * `ം` is homorganic before a stop and `m` finally; `ന` is dental `n̪` before a dental stop; `ഴ ɻ`, `ള ɭ`,
   `റ r`, `ര ɾ`, `ഫ f`; stress on the first syllable.
 
+## 2026-12-22: palatal kk
+
+The `ക്ക` of the verb endings `-ിക്കുക -ിക്കും -ിക്കുന്നു -യ്ക്കുക` is palatal, `kːj` (`ചിരിക്കുക ciɾikːjuɡɐ`): Wiktionary has it in 380 of its 416 words with `ിക്കു` and in all 49 with `യ്ക്കു`. The noun-initial `ക്ക` of `അടിക്കുറിപ്പ്` is not.
+
+| set | before | after | espeak-ng |
+|---|---|---|---|
+| Wiktionary, all 9 455 (tuned on) | 91.0% | 94.6% | 60.1% |
+
 ## Accuracy vs Wiktionary (WikiPron `mal_mlym_broad.tsv`, 9 455 words after the letters-only filter)
 
 `tools/collapse_ml.py` is the Telugu collapse (vowel-quality pairs including `ɨ/u`, glide marks, `ɾ/r`, palatal
@@ -19,13 +27,13 @@ affricates, gemination spelled `ː` or doubled); voicing and vowel length are no
 
 | set | word acc | PER |
 |---|---|---|
-| all gold words, uniform | 90.3% | 1.5% |
+| all gold words, uniform | 94.6% | 0.9% |
 | espeak-ng | 60.1% | 6.9% |
 
 No Malayalam frequency list in wordfreq (`--top` is empty), so no frequency-weighted number. Rules tuned on
 this list; no held-out split.
 
-Weak: the gold writes a palatalised long `kʲː` before `u` in some verbs (`അടിക്കുക`), not modelled; the
+Weak: the
 voicing of a final `ത്/ട്` (`അത് adu` but `അതത് adatu`) is lexical; `ദ്ധ` / `ന്ത` details; the ZWNJ vowel
 (`ഇദ്‌രീസ്`) is dropped by the decoder.
 

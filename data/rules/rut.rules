@@ -1,0 +1,157 @@
+// Rutul, Cyrillic orthography of 1990 (Mukhad dialect).
+// Sources: Wikipedia "Rutul language" (inventory), letter chart of Omniglot, the table of the Russian "Рутульская письменность" (гӏ ɣ);
+// numbers: Omniglot (after Ismailova 2011, Alisultanov & Suleymanova 2019; 35 хьибцӏыр на хьуд is its example, the larger ones follow it).
+// The palochka after a vowel is the pharyngealised vowel. Long vowels are not shown by the spelling.
+// Stress is not written; in the numerals transcribed by E. Chan's informants it is on the first syllable when that is closed, else on
+// the second, which is the rule used here.
+// The palochka is accepted as Ӏ ӏ, Latin I i l, Ukrainian і, | and 1.
+name = Rutul
+alias = rut-ru
+script = Cyrl
+status = unmeasured
+decimal = запятая
+minus = минус
+typed = 1:ӏ |:ӏ
+
+[classes]
+VL = а е ё и о у ы э ю я
+CL = б в г д ж з к л м н п р с т ф х ц ч ш щ ӏ ь ъ
+CW = ɡ ɢ ʁ k kː kʼ q qː qʼ χ x s t͡s t͡sʼ ʒ d͡ʒ t͡ʃ t͡ʃː t͡ʃʼ ʃ ʃː
+CU = ɡʷ ɢʷ ʁʷ kʷ kʷː kʷʼ qʷ qʷː qʷʼ χʷ xʷ sʷ t͡sʷ t͡sʷʼ ʒʷ d͡ʒʷ t͡ʃʷ t͡ʃʷː t͡ʃʷʼ ʃʷ ʃʷː
+VO = a e i o u y æ ɨ aˤ uˤ iˤ ɨˤ
+CI = b w ɡ ɣ ʁ h d ʒ z j k q ɢ l m n p r s t χ x ħ ʃ ʔ ʕ f kː kʼ qː qʼ pː pʼ sː tː tʼ χː xː t͡s t͡sː t͡sʼ t͡ʃ t͡ʃː t͡ʃʼ ʃː d͡ʒ d͡z
+// Latin lookalikes met inside Cyrillic words
+HL = a e o p c x y k m t h á é ó ý
+HC = а е о р с х у к м т н а е о у
+
+[pre]
+[iіlı|1ǀӀ] > ӏ
+{HL} > {HC}
+́ > 0
+
+[map]
+а > a
+б > b
+в > w
+г > ɡ
+д > d
+е > e
+ё > jo
+ж > ʒ
+з > z
+и > i
+й > j
+к > k
+л > l
+м > m
+н > n
+о > o
+п > p
+р > r
+с > s
+т > t
+у > u
+ф > f
+х > χ
+ц > t͡s
+ч > t͡ʃ
+ш > ʃ
+щ > ʃː
+ы > ɨ
+э > e
+ю > ju
+я > ja
+гъ > ʁ
+гь > h
+дж > d͡ʒ
+дз > d͡z
+къ > ɢ
+кь > qʼ
+кӏ > kʼ
+кк > kː
+пп > pː
+пӏ > pʼ
+сс > sː
+тт > tː
+тӏ > tʼ
+аь > æ
+уь > y
+хх > χː
+хъ > q
+хь > x
+хьхь > xː
+цц > t͡sː
+цӏ > t͡sʼ
+чч > t͡ʃː
+чӏ > t͡ʃʼ
+шш > ʃː
+ъ > ʔ
+ь > 0
+ӏ > 0
+гӏ > ɣ
+хӏ > ħ
+е > je / #_ | {VL}_
+// after a consonant я ю are the front vowels
+я > æ / {CL}_
+ю > y / {CL}_
+// vowel with palochka: pharyngealised
+аӏ > aˤ
+уӏ > uˤ
+иӏ > iˤ
+ыӏ > ɨˤ
+
+[post]
+// labialised consonants
+{CW}w > {CU} / _{VO}
+
+[stress]
+// a closed first syllable keeps the stress
+1 / _{CI}{CI}
+2
+
+[clitics]
+на
+
+[num]
+%main
+0: нул
+1: са
+2: кьваӏд
+3: хьибыд
+4: йукьуд
+5: хьуд
+6: рыхьыӏд
+7: йивыд
+8: мыед
+9: гьучӏуд
+10: йицӏыд
+11: цӏыса
+12: цӏыкьваӏд
+13: цӏихьибыд
+14: цӏуйукьуд
+15: цӏухьуд
+16: цӏырыхьыӏд
+17: цӏийивыд
+18: цӏымыед
+19: цӏугьучӏуд
+20: къад
+21/20: къанна >>
+30: хьибцӏыр[ на >>]
+40: йогъцӏур[ на >>]
+50: хьуцӏур[ на >>]
+60: рыхьцӏыр[ на >>]
+70: йийцӏыр[ на >>]
+80: мыйцӏыр[ на >>]
+90: гьуджур[ на >>]
+100: веш[ на >>]
+200: << веш[ на >>]
+1000: гьагъзыр[ на >>]
+2000: << гьагъзыр[ на >>]
+1000000: миллион[ на >>]
+2000000: << миллион[ на >>]
+
+[symbols]
+% = процент
++ = плюс
+€ = евро
+$ = доллар

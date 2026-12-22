@@ -1,0 +1,228 @@
+// Luganda (Ganda), standard orthography of 1947.
+// Source: Wikipedia "Luganda" (phonology, orthography).
+// Vowel length that the spelling leaves out follows from the rules: long after consonant + w/y and before a nasal + consonant,
+// short at the end of the word and before a double consonant. Not in the spelling: tone.
+// Numbers: 1 to 200, 1000 and 2000 from Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Ganda"
+// (F. Katamba); enkumi ssatu 3000, emitwalo ebiri 20,000, akakadde kamu, obukadde kumi (10 million) and obuwumbi as
+// in the FLORES-200 sentences; the agreeing forms of the units (gumu, kamu, bubiri) by the noun classes of these
+// words.
+name = Luganda
+alias = lug lg-ug ganda
+script = Latn
+gold = wikt_lg
+status = indicative
+decimal = akatonnyeze
+minus = ggyako
+range = okutuuka ku
+thousands = ,
+unit_first = yes
+
+[classes]
+V = a e i o u
+L = á é í ó ú
+C = b c d f g h j k l m n ɲ ŋ p r s t v w y z
+// double consonants
+GG = bb cc dd ff gg jj kk ll mm nn ɲɲ ŋŋ nɲ pp ss tt vv zz ĝ ŷ
+
+[pre]
+[’ʼ‘`] > '
+ng' > ŋ
+ny > ɲ
+nÿ > ny
+// ggw, ggy count as a double w, y: the vowel after them is not lengthened
+ggw > ĝ
+ggy > ŷ
+(aa) > á
+(ee) > é
+(ii) > í
+(oo) > ó
+(uu) > ú
+{V} > {L} / {C}[wy]_~{GG}{C} | {C}_[mnɲŋ]~[mnɲŋwy]{C} | ĝ_[mnɲŋ]~[mnɲŋwy]{C}
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+á > aː
+é > eː
+í > iː
+ó > oː
+ú > uː
+b > b
+bb > bː
+c > t͡ʃ
+cc > t͡ʃː
+d > d
+dd > dː
+f > f
+ff > fː
+g > ɡ
+gg > ɡː
+ĝ > ɡːw
+ŷ > d͡ʒː
+g > d͡ʒ / _i | _í
+gy > d͡ʒ
+gg > d͡ʒː / _i | _í
+j > d͡ʒ
+jj > d͡ʒː
+h > h
+k > k
+kk > kː
+k > t͡ʃ / _i | _í
+ky > t͡ʃ
+kk > t͡ʃː / _i | _í
+kky > t͡ʃː
+l > l
+ll > lː
+m > m
+mm > mː
+n > n
+nn > nː
+ɲ > ɲ
+ɲ > ni / _#
+nɲ > ɲː
+ɲɲ > ɲː
+ŋ > ŋ
+ŋŋ > ŋː
+p > p
+pp > pː
+q > k
+r > ɾ
+s > s
+ss > sː
+sh > ʃ
+t > t
+tt > tː
+v > v
+vv > vː
+w > w
+x > ks
+y > j
+// the final y of names
+y > i / {C}_# | {C}_{C}
+ch > t͡ʃ
+z > z
+zz > zː
+
+[post]
+n > ɲ / _t͡ʃ | _d͡ʒ
+n > ŋ / _k | _ɡ
+// a nasal at the start of the word before another consonant is a syllable
+m > m̩ / #_(b|p|f|v)
+n > n̩ / #_(t|d|s|z|t͡s|f|v)
+ŋ > ŋ̩ / #_(k|ɡ)
+ɲ > ɲ̩ / #_(t͡ʃ|d͡ʒ)
+
+[stress]
+none
+
+[words]
+uganda juɡaːnda
+
+[num]
+%spellout
+0: ziro
+1: emu
+2: bbiri
+3: ssatu
+4: nnya
+5: ttaano
+6: mukaaga
+7: musanvu
+8: munaana
+9: mwenda
+10: kkumi
+11: kkumi n'emu
+12: kkumi na >>
+20: amakumi abiri[ mu >>]
+30: amakumi asatu[ mu >>]
+40: amakumi ana[ mu >>]
+50: amakumi ataano[ mu >>]
+60: nkaaga[ mu >>]
+70: nsanvu[ mu >>]
+80: kinaana[ mu >>]
+90: kyenda[ mu >>]
+100: kikumi[ mu >>]
+200: ebikumi bibiri[ mu >>]
+300: ebikumi bisatu[ mu >>]
+400: ebikumi bina[ mu >>]
+500: ebikumi bitaano[ mu >>]
+600: lukaaga[ mu >>]
+700: lusanvu[ mu >>]
+800: lunaana[ mu >>]
+900: lwenda[ mu >>]
+1000: lukumi[ mu >>]
+2000: enkumi <<[ mu >>]
+10000: omutwalo gumu[ mu >>]
+20000/10000: emitwalo <%mi<[ mu >>]
+1000000: akakadde kamu[ mu >>]
+2000000: obukadde <%bu<[ mu >>]
+1000000000: akawumbi kamu[ mu >>]
+2000000000: obuwumbi <%bu<[ mu >>]
+%mi
+1: gumu
+2: ebiri
+3: esatu
+4: ena
+5: etaano
+6: =%spellout=
+%bu
+1: kamu
+2: bubiri
+3: busatu
+4: buna
+5: butaano
+6: =%spellout=
+
+[symbols]
+% = ku buli kikumi
+$ = ddoola
+€ = yuro
+£ = pawundi
+& = ne
++ = gattako
+° = diguli
+= = kyenkana
+
+[abbrev]
+dr = dokita
+omw = omwami
+omuk = omukyala
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt
+
+[units]
+km = kilomita
+m = mita
+cm = sentimita
+mm = milimita
+kg = kilo
+km/h = kilomita buli ssaawa

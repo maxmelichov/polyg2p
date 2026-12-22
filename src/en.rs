@@ -19,8 +19,9 @@ const MERGE_TSV: &str = include_str!("../data/en_merge.tsv");
 /// second element of a compound -> its reading there (tools/en_compound_tails.py, from CMUdict)
 const TAILS_TSV: &str = include_str!("../data/en_compound_tails.tsv");
 const HOMOGRAPH_TSV: &str = include_str!("../data/en_homograph.tsv");
-/// A sentence needs this many words before the heteronym model reads it; shorter inputs (word lists, `--words`) keep the dictionary reading.
-const HG_MIN_WORDS: usize = 3;
+/// An input needs this many words before the heteronym model reads it (`to record`, `a record`); a single word (word lists, `--words`)
+/// keeps the dictionary reading.
+const HG_MIN_WORDS: usize = 2;
 
 const LETTERS: [&str; 26] = [
     "eɪ", "biː", "siː", "diː", "iː", "ɛf", "dʒiː", "eɪtʃ", "aɪ", "dʒeɪ", "keɪ", "ɛl", "ɛm", "ɛn", "oʊ", "piː",
@@ -31,6 +32,28 @@ const AUX_RESTRESS: &[&str] = &[
     "could", "would", "should", "can", "will", "do", "does", "did", "have", "has", "had", "is", "are", "was",
     "were", "am", "be", "been",
 ];
+
+/// Common words of three letters and fewer: written in capitals (YES, BIG, NEW) they are the word, not an acronym.
+const SHORT_WORDS: &[&str] = &[
+    "act", "add", "age", "ago", "aid", "air", "all", "and", "any", "arm", "ask", "bad", "bag", "bar", "bed", "big", "bit", "box", "boy", "bus", "but", "buy", "bye", "can", "car", "cup", "cut",
+    "day", "did", "die", "dog", "dry", "eat", "egg", "end", "eye", "far", "fat", "few", "fix", "fly", "for", "fun", "gas", "get", "god", "got", "gun", "guy", "had", "has", "hat", "her",
+    "hey", "him", "his", "hit", "hot", "how", "ice", "ill", "its", "job", "joy", "key", "kid", "law", "lay", "let", "lie", "log", "lot", "low", "mad", "man", "map", "may", "men", "mix", "mom",
+    "mum", "new", "non", "nor", "not", "now", "odd", "off", "oil", "old", "one", "our", "out", "own", "pay", "pen", "per", "pop", "put", "raw", "red", "rid", "rob", "run", "sad", "sea",
+    "see", "set", "sex", "she", "sir", "sit", "six", "sky", "son", "sue", "sum", "sun", "tax", "tea", "ten", "the", "tie", "tip", "too", "top", "toy", "try", "two", "use", "van", "war", "was",
+    "way", "web", "wet", "why", "win", "yes", "yet", "you", "zoo", "ah", "am", "an", "as", "at", "be", "by", "do", "go", "he", "hi", "if", "in", "is", "it", "me", "my", "no", "of", "oh", "ok",
+    "on", "or", "so", "to", "up", "us", "we",
+];
+
+pub(crate) fn caps_word(lw: &str) -> bool {
+    SHORT_WORDS.contains(&lw)
+}
+
+/// Full-width capitals are letters to be named one by one (`en_text.rs` writes them): their ASCII form.
+fn named_letters(w: &str) -> Option<String> {
+    w.starts_with(|c| ('\u{FF21}'..='\u{FF3A}').contains(&c) || ('\u{FF41}'..='\u{FF5A}').contains(&c)).then(|| {
+        w.chars().map(|c| if ('\u{FF21}'..='\u{FF5A}').contains(&c) { char::from_u32(c as u32 - 0xFEE0).unwrap_or(c) } else { c }).collect()
+    })
+}
 
 pub struct English {
     lex: Option<Lexicon>,
@@ -142,7 +165,7 @@ fn s_ending(p: &str) -> &'static str {
 
 /// Stem + suffix, with the changes the lexicon's own derived words have at the boundary: t between a vowel (or r) and an
 /// unstressed vowel is flapped (quitted, waiter), a final r-coloured vowel links with ɹ (labouring, favourable), l + ly has
-/// one l (fearfully), consonant + le loses its ə (peddler, hurtling), -ical + ly is -ɪkli, and the final i of a -y stem is ɪ before -ly, -ful and -less (happily).
+/// one l (fearfully), consonant + le loses its ə (peddler, hurtling), -ical + ly is -ɪkli, and the final i of a -y stem is ɪ before -ly and -ful (happily; penniless keeps it).
 fn join_suffix(stem: &str, p: &str, suf: &str, tail: &str) -> String {
     let vowel = |c: char| VOWEL_START.contains(c) || c == 'ː';
     if tail.starts_with(|c| VOWEL_START.contains(c)) {
@@ -167,7 +190,7 @@ fn join_suffix(stem: &str, p: &str, suf: &str, tail: &str) -> String {
             return format!("{head}{tail}");
         }
     }
-    if matches!(suf, "ly" | "ful" | "less") {
+    if matches!(suf, "ly" | "ful") {
         if let Some(head) = p.strip_suffix('i') {
             return format!("{head}ɪ{tail}");
         }
@@ -177,7 +200,7 @@ fn join_suffix(stem: &str, p: &str, suf: &str, tail: &str) -> String {
 
 /// Prefix + word, with the lexicon's stress pattern: a one-syllable prefix right before the primary stress is unstressed
 /// (dispute, miscount, rejoice with ᵻ, reopen with i), before a later stress it takes a secondary one (unconvinced, reorganization). An
-/// initial ɐ is ə inside the word (unaffected), ɚ links with ɹ (superintend) and s + s is one s (dissent).
+/// initial ɐ is ə inside the word (unaffected), ɚ links with ɹ (superintend) and s + s is one s (dissent; not in misspell).
 fn join_prefix(pre: &str, ph: &str, p: &str) -> String {
     let mut rest = p.strip_prefix('ɐ').map_or_else(|| p.to_string(), |r| format!("ə{r}"));
     let vowels = |s: &str| s.chars().filter(|&c| VOWEL_START.contains(c)).count();
@@ -201,7 +224,7 @@ fn join_prefix(pre: &str, ph: &str, p: &str) -> String {
     if pre == "trans" && rest.starts_with(|c| !matches!(c, 'p' | 't' | 'k' | 'f' | 'θ' | 's' | 'ʃ' | 'ʧ' | 'h')) {
         head = head.replace('s', "z");
     }
-    if head.ends_with('s') && rest.starts_with('s') {
+    if pre != "mis" && head.ends_with('s') && rest.starts_with('s') {
         rest.remove(0);
     }
     head + &rest
@@ -252,7 +275,7 @@ const VOWEL_START: &str = "aeiouæɑɔəɛɜɪʊʌɚᵻɐ";
 
 /// A heteronym whose reading the words before it settle, whatever the heteronym model says: "long live the king",
 /// "they went live", "to wound" (the past of "wind" never follows "to" or a modal, but "was not wound" is one), "had better
-/// read" (not "is better read than"), "takes supplements". `prev` is the word before, `prev2` the one before that.
+/// read" but "is better read than", "takes supplements". `prev` is the word before, `prev2` the one before that.
 fn fixed_reading(prev2: &str, prev: &str, w: &str) -> Option<&'static str> {
     let base = |x: &str| {
         matches!(
@@ -266,6 +289,9 @@ fn fixed_reading(prev2: &str, prev: &str, w: &str) -> Option<&'static str> {
         "live" if matches!(prev, "goes" | "went" | "going") => Some("lˈaɪv"),
         "wound" if base(prev) || prev == "not" && base(prev2) => Some("wˈuːnd"),
         "read" if prev == "better" && (prev2 == "had" || prev2.ends_with("'d")) => Some("ɹˈiːd"),
+        "read" if prev == "better" && matches!(prev2, "is" | "are" | "was" | "were" | "be" | "been" | "i'm" | "he's" | "she's" | "you're" | "we're" | "they're") => {
+            Some("ɹˈɛd")
+        }
         // the verb follows its subject, never another verb
         "supplements"
             if matches!(
@@ -350,6 +376,11 @@ impl English {
         !self.func.contains_key(lw) && self.word(lw, &[]) == ph
     }
 
+    /// Does the lexicon hold this lower-case word?
+    pub(crate) fn has_word(&self, lw: &str) -> bool {
+        self.lookup(lw).is_some()
+    }
+
     fn lookup(&self, w: &str) -> Option<&str> {
         self.lex.as_ref()?.get(w)
     }
@@ -380,6 +411,10 @@ impl English {
 
     /// `name`: the word is written with a capital (Bowness, Furness), so a 3-letter stem is not split off
     fn oov(&self, lw: &str, name: bool) -> String {
+        // no word has this many letters (a hash, an encoded file): letter names, not hundreds of runs of the model
+        if lw.len() > 100 && lw.chars().filter(char::is_ascii_alphabetic).count() > 100 {
+            return self.spell(lw);
+        }
         // the cache key keeps the two readings of a word apart when only the capital differs
         let key = if name { format!("^{lw}") } else { lw.to_string() };
         if let Some(p) = self.cache.lock().unwrap().get(&key) {
@@ -417,6 +452,7 @@ impl English {
                 "wind" => "wˈɪnd",
                 "bow" => "bˈoʊ",
                 "every" => "ˈɛvɹi",
+                "meta" => "mˈɛɾə",
                 "tele" => return None,
                 _ if NOT_HEAD.contains(&a) => return None,
                 _ => lex.get(a).filter(|p| p.contains('ˈ'))?,
@@ -457,6 +493,14 @@ impl English {
         if n < 5 || !lw.is_ascii() {
             return None;
         }
+        // British -ise, -yse of a verb the lexicon has with z (stigmatising, prioritisation, catalysed)
+        for end in ["e", "ed", "es", "ing", "er", "ers", "able", "ation", "ations"] {
+            let Some(stem) = lw.strip_suffix(end).and_then(|s| s.strip_suffix('s')).filter(|s| s.ends_with(['i', 'y'])) else { continue };
+            if lex.contains(&format!("{stem}ze")) {
+                let z = format!("{stem}z{end}");
+                return lex.get(&z).map(str::to_string).or_else(|| self.decompose(&z, name));
+            }
+        }
         // suffixes with their pronunciation; `voice` picks s/z/ᵻz style allomorphs
         const SUF: &[(&str, &str)] = &[
             ("ness", "nəs"), ("less", "ləs"), ("ful", "fəl"), ("ment", "mənt"), ("able", "əbəl"), ("ly", "li"),
@@ -489,9 +533,9 @@ impl English {
                         cands.push(stem[..stem.len() - 1].to_string()); // stopped -> stop
                     }
                 }
-                if *suf == "ly" || *suf == "ness" || *suf == "less" || *suf == "ful" {
+                if matches!(*suf, "ly" | "ness" | "less" | "ful" | "es" | "ed") {
                     if let Some(s2) = stem.strip_suffix('i') {
-                        cands.push(format!("{s2}y")); // happily -> happy
+                        cands.push(format!("{s2}y")); // happily -> happy, readabilities -> readability
                     }
                 }
                 let tail = |p: &str| -> &str {
@@ -547,6 +591,9 @@ impl English {
     /// Context-free pronunciation of one word (a heteronym gets its dictionary default here;
     /// the heteronym model, when loaded, revisits it in `join`).
     pub fn word(&self, w: &str, _prev: &[Out]) -> String {
+        if let Some(l) = named_letters(w) {
+            return self.spell(&l);
+        }
         if let Some(base) = fold_accents(w) {
             // a lexicon that carries the accented spelling wins
             let lw: String = w.to_lowercase().nfc().collect();
@@ -621,7 +668,7 @@ impl English {
             let n = w.chars().filter(|c| c.is_alphabetic()).count();
             let known = self.lookup(&lw).is_some();
             let has_vowel = lw.chars().any(|c| "aeiouy".contains(c));
-            if n <= 3 || !has_vowel || (!known && n <= 5) {
+            if n <= 3 && !caps_word(&lw) || !has_vowel || (!known && n <= 5) {
                 return self.spell(w);
             }
         }
@@ -654,6 +701,12 @@ impl English {
     /// Title / unit abbreviations ("Dr. Smith" reads "doctor smith" without a pause): the first step of `join`.
     pub(crate) fn expand_titles(&self, outs: &mut [Out]) {
         let n = outs.len();
+        for o in outs.iter_mut() {
+            // (in capitals, so that the letters A M are not taken for the word am)
+            if let Some(l) = named_letters(&o.src) {
+                o.src = l.to_uppercase();
+            }
+        }
         // title / unit abbreviations: "Dr. Smith" reads "doctor smith" without a pause
         for k in 0..n {
             let src = outs[k].src.as_str();
@@ -708,26 +761,20 @@ impl English {
             let (u, at) = homograph::units(outs);
             (u.iter().filter(|x| x.word).count() >= HG_MIN_WORDS).then_some((m, u, at))
         });
-        for k in 0..n {
-            let src = outs[k].src.clone();
-            if let Some((m, u, at)) = &hg {
-                if m.covers(&src) {
+        if let Some((m, u, at)) = &hg {
+            for k in 0..n {
+                if m.covers(&outs[k].src) {
                     let prev = if k > 0 && !outs[k - 1].pause_after { outs[k - 1].src.as_str() } else { "" };
                     let prev2 = if k > 1 && !prev.is_empty() && !outs[k - 2].pause_after { outs[k - 2].src.as_str() } else { "" };
-                    if let Some(p) = fixed_reading(prev2, prev, &src) {
+                    if let Some(p) = fixed_reading(prev2, prev, &outs[k].src).or_else(|| m.pick(u, at[k])) {
                         outs[k].ph = p.to_string();
+                    }
+                } else if outs[k].src.contains('-') {
+                    // a table word inside a hyphenated compound ("drug-addict"): the compound is phonemized part by part
+                    let parts: Vec<&str> = homograph::hyphen_parts(&outs[k].src).collect();
+                    if !parts.iter().any(|p| m.covers(p)) {
                         continue;
                     }
-                    if let Some(p) = m.pick(u, at[k]) {
-                        outs[k].ph = p.to_string();
-                        continue;
-                    }
-                }
-            }
-            // a table word inside a hyphenated compound ("drug-addict"): the compound is phonemized part by part
-            if let (Some((m, u, at)), true) = (&hg, src.contains('-')) {
-                let parts: Vec<&str> = homograph::hyphen_parts(&src).collect();
-                if parts.iter().any(|p| m.covers(p)) {
                     let mut pieces: Vec<String> = outs[k].ph.split(' ').map(|x| x.to_string()).collect();
                     if pieces.len() == parts.len() {
                         for (i, p) in parts.iter().enumerate() {
@@ -738,7 +785,6 @@ impl English {
                             }
                         }
                         outs[k].ph = pieces.join(" ");
-                        continue;
                     }
                 }
             }
@@ -750,6 +796,12 @@ impl English {
                 if let Some(p) = self.lookup(&outs[k].src) {
                     outs[k].ph = p.to_string();
                 }
+            }
+        }
+        // a capital A inside a sentence is the letter (vitamin A, Plan A), not the article
+        for k in 1..n {
+            if outs[k].src == "a" && outs[k].cap && !outs[k - 1].pause_after && (outs[k].pause_after || k + 1 == n || !outs[k + 1].cap) {
+                outs[k].ph = letter_name("a").to_string();
             }
         }
         for k in 0..n.saturating_sub(1) {

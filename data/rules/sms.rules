@@ -1,0 +1,196 @@
+// Skolt Sámi, standard spelling of 1973 (Suõʹnnʼjel dialect). The prime ʹ after a vowel says that the consonants after it are
+// softened: the first of them is written with ʲ. e stands for [e] and [ɛ], and the length of diphthongs and overlong
+// consonants is not in the spelling. Sources: Wikipedia "Skolt Sámi" (after Feist 2010), Wiktionary number list and Chan,
+// Numeral Systems, data by M. Rießler (number words from 11 on, spelled here after his transcription).
+name = Skolt Sámi
+script = Latn
+gold = sms_latn_broad
+status = indicative
+
+[classes]
+v = a â å ä e i o õ u y ö ü
+c = b c č d đ f g ǥ ǧ h j k ǩ l m n ŋ p r s š t v z ž ʒ ǯ
+N = a aː ɑ ɑː ɐ ɐː e eː i iː o oː ɔ ɔː ɘ ɘː u uː y yː ø øː
+C = b bʲ bʲː bː c͡ç c͡çʲ c͡çʲː c͡çː d dʲ dʲː dː d͡z d͡zʲ d͡zʲː d͡zː d͡ʒ d͡ʒʲ d͡ʒʲː d͡ʒː f fʲ fʲː fː h k kʲ kʲː kː l lʲ lʲː lː m mʲ mʲː mː n nʲ nʲː nː p pʲ pʲː pː r rʲ rʲː rː s sʲ sʲː sː t tʲ tʲː tː t͡s t͡sʲ t͡sʲː t͡sː t͡ʃ t͡ʃʲ t͡ʃʲː t͡ʃː v vʲ vʲː vː x xː z zʲ zʲː zː ð ðʲ ðʲː ðː ŋ ŋʲ ŋʲː ŋː ɟ͡ʝ ɟ͡ʝʲ ɟ͡ʝʲː ɟ͡ʝː ɡ ɡʲ ɡʲː ɡː ɣ ɣʲ ɣʲː ɣː ɲ ɲʲ ɲʲː ɲː ʃ ʃʲ ʃʲː ʃː ʎ ʎʲ ʎʲː ʎː ʒ ʒʲ ʒʲː ʒː ʝ ʝʲ ʝʲː ʝː
+
+[pre]
+[´ˊ’'ˈʼ] > ʹ / {v}_{c}
+[ˈʼ’'] > 0
+ẹ > e
+ü > y
+q > k
+w > v
+x > ks
+
+[map]
+a > ɑ
+aa > ɑː
+â > ɐ
+ââ > ɐː
+å > ɔ
+åå > ɔː
+ä > a
+ää > aː
+e > e
+ee > eː
+i > i
+ii > iː
+o > o
+oo > oː
+õ > ɘ
+õõ > ɘː
+u > u
+u > u̯ / _(õ|â|å|ä|e){c} | _(õ|â|å|ä|e)ʹ
+uu > uː
+i > i̯ / _(õ|â|e){c} | _(õ|â|e)ʹ
+y > y
+yy > yː
+ö > ø
+öö > øː
+b > b
+bb > bː
+b > bʲ / ʹ_
+bb > bʲː / ʹ_
+c > t͡s
+cc > t͡sː
+c > t͡sʲ / ʹ_
+cc > t͡sʲː / ʹ_
+č > t͡ʃ
+čč > t͡ʃː
+č > t͡ʃʲ / ʹ_
+čč > t͡ʃʲː / ʹ_
+d > d
+dd > dː
+d > dʲ / ʹ_
+dd > dʲː / ʹ_
+đ > ð
+đđ > ðː
+đ > ðʲ / ʹ_
+đđ > ðʲː / ʹ_
+f > f
+ff > fː
+f > fʲ / ʹ_
+ff > fʲː / ʹ_
+g > ɡ
+gg > ɡː
+g > ɡʲ / ʹ_
+gg > ɡʲː / ʹ_
+ǥ > ɣ
+ǥǥ > ɣː
+ǥ > ɣʲ / ʹ_
+ǥǥ > ɣʲː / ʹ_
+ǧ > ɟ͡ʝ
+ǧǧ > ɟ͡ʝː
+j > ʝ
+jj > ʝː
+k > k
+kk > kː
+k > kʲ / ʹ_
+kk > kʲː / ʹ_
+ǩ > c͡ç
+ǩǩ > c͡çː
+l > l
+ll > lː
+l > lʲ / ʹ_
+ll > lʲː / ʹ_
+lj > ʎ
+llj > ʎː
+m > m
+mm > mː
+m > mʲ / ʹ_
+mm > mʲː / ʹ_
+n > n
+nn > nː
+n > nʲ / ʹ_
+nn > nʲː / ʹ_
+nj > ɲ
+nnj > ɲː
+ŋ > ŋ
+ŋŋ > ŋː
+ŋ > ŋʲ / ʹ_
+ŋŋ > ŋʲː / ʹ_
+p > p
+pp > pː
+p > pʲ / ʹ_
+pp > pʲː / ʹ_
+r > r
+rr > rː
+r > rʲ / ʹ_
+rr > rʲː / ʹ_
+s > s
+ss > sː
+s > sʲ / ʹ_
+ss > sʲː / ʹ_
+š > ʃ
+šš > ʃː
+š > ʃʲ / ʹ_
+šš > ʃʲː / ʹ_
+t > t
+tt > tː
+t > tʲ / ʹ_
+tt > tʲː / ʹ_
+v > v
+vv > vː
+v > vʲ / ʹ_
+vv > vʲː / ʹ_
+z > z
+zz > zː
+z > zʲ / ʹ_
+zz > zʲː / ʹ_
+ž > ʒ
+žž > ʒː
+ž > ʒʲ / ʹ_
+žž > ʒʲː / ʹ_
+ʒ > d͡z
+ʒʒ > d͡zː
+ʒ > d͡zʲ / ʹ_
+ʒʒ > d͡zʲː / ʹ_
+ǯ > d͡ʒ
+ǯǯ > d͡ʒː
+ǯ > d͡ʒʲ / ʹ_
+ǯǯ > d͡ʒʲː / ʹ_
+h > h
+h > h / {v}_č | {v}ʹ_č
+h > x / {v}_{c} | {v}ʹ_{c} | {v}_# | {v}ʹ_#
+hh > xː
+ʹ > 0
+
+[stress]
+initial
+
+[final]
+{N} > ˌ{N} / ˈ{N}{C}*{N}{C}*_{C}*{N}
+
+[num]
+0: nolla
+1: õhtt
+2: kuõʹhtt
+3: koumm
+4: nellj
+5: vitt
+6: kutt
+7: čiččâm
+8: kääuʹc
+9: ååʹhcc
+10: lååi
+11: õhttâmlååi
+12: kuâhttâmlååi
+13: koummâmlååi
+14: nelljâmlååi
+15: vittâmlååi
+16: kuttâmlååi
+17: čiččâmlååi
+18: kääuʹcâmlååi
+19: ååʹhcâmlååi
+20: kuâttlõk[ >>]
+30: <<-lååi[ >>]
+100: čueʹtt[ >>]
+200: <<-čueʹtt[ >>]
+1000: tohhât[ >>]
+2000: <<-tohhât[ >>]
+1000000: milljån[ >>]
+2000000: << milljån[ >>]
+
+[symbols]
++ = plus
+€ = euro

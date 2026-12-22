@@ -1,0 +1,226 @@
+// Asturian, the central standard of the Academia de la Llingua Asturiana.
+// Letter values written from general knowledge, no source opened; checked against the dev part of
+// ast_latn_broad and ast_latn_narrow.
+// Spelling and stress follow the sound closely. Written as phonemes: b d ɡ also where they are spirants; final n is ŋ.
+// ḷḷ is the "che vaqueira" of the west (t͡s), ḥ the aspirate of the east.
+// Numbers: the Wiktionary number module and Chan's "Numeral Systems of the World's Languages" (Numeralbank copy),
+// "Asturian"; miles de millones as in the FLORES-200 sentences.
+name = Asturian
+alias = ast-es
+script = Latn
+gold = ast_latn_broad ast_latn_narrow
+decimal = coma
+minus = menos
+
+[classes]
+V = a e i o u á é í ó ú ü ï
+A = a e o á é ó
+C = b c d f g h j k l m n ñ p q r s t v w x z ʎ ḷ ḥ
+K = p t k b d ɡ f θ ʃ x h ʎ ʝ ɲ t͡ʃ t͡s m l ɾ r w j
+
+[pre]
+gu > ɡ / _[eiéí]
+qu > k / _[eiéí]
+hue > güe / #_
+hui > güi / #_
+l.l > ḷḷ
+ll·l > ll
+
+[map]
+a > a
+á > ˈa
+b > b
+c > k
+c > θ / _[eiéí]
+ch > t͡ʃ
+ç > θ
+d > d
+e > e
+é > ˈe
+f > f
+g > ɡ
+ɡ > ɡ
+g > x / _[eiéí]
+gu > ɡw / _[aoáó]
+gü > ɡw / _{V}
+gü > w / #_{V}
+h > 0
+ḥ > h
+i > i
+i > j / _{A} | _ú | [aeoáéóú]_
+i > i̯ / u_
+iu > iw / _#
+iu > ju / {C}_{C}
+í > ˈi
+ï > i
+j > x
+k > k
+l > l
+ḷ > l
+ll > ʎ
+ḷḷ > t͡s
+m > m
+n > n
+ñ > ɲ
+o > o
+ó > ˈo
+p > p
+ph > f
+q > k
+r > ɾ
+r > r / #_ | [lns]_
+rr > r
+s > s
+t > t
+ts > t͡s
+u > u
+u > w / _[aeoáéó] | [aeoáéóíi]_
+ú > ˈu
+ü > u
+v > b
+w > w
+x > ʃ
+x > ks / _[ctp]
+y > ʝ
+y > j / {V}_# | {V}_s#
+y > i / {C}_
+z > θ
+' > 0
+
+[post]
+n > m / _[bp]
+n > ŋ / _[kɡx] | _#
+
+[stress]
+-1 / _~s{K}+s?#
+penult
+
+[words]
+y i
+pa pa
+taxi tˈaksi
+sexu sˈeksu
+
+[clitics]
+el la los les lo de del en al a y o u que se me te mos vos lu y-os pa por con un ma so to mio si ye nun ente
+
+[letters]
+a = a
+b = be
+c = θe
+d = de
+e = e
+f = ˈefe
+g = ɡe
+h = ˈat͡ʃe
+i = i
+j = jˈota
+k = ka
+l = ˈele
+m = ˈeme
+n = ˈene
+o = o
+p = pe
+q = ku
+r = ˈere
+s = ˈese
+t = te
+u = u
+v = ˈube
+w = ˈube dˈoble
+x = ʃe
+y = je
+z = θˈeta
+
+[abbrev]
+sr = señor
+sra = señora
+d = don
+dr = doctor
+dra = doctora
+etc = etcétera
+páx = páxina
+núm = númberu
+tel = teléfonu
+
+[num]
+0: cero
+1: un
+2: dos
+3: tres
+4: cuatro
+5: cinco
+6: seis
+7: siete
+8: ocho
+9: nueve
+10: diez
+11: once
+12: doce
+13: trece
+14: catorce
+15: quince
+16: dieciséis
+17: diecisiete
+18: dieciocho
+19: diecinueve
+20: venti
+21: ventiún
+22: ventidós
+23: ventitrés
+24: venticuatro
+25: venticinco
+26: ventiséis
+27: ventisiete
+28: ventiocho
+29: ventinueve
+30: trenta[ y >>]
+40: cuarenta[ y >>]
+50: cincuenta[ y >>]
+60: sesenta[ y >>]
+70: setenta[ y >>]
+80: ochenta[ y >>]
+90: noventa[ y >>]
+100: cien
+101: ciento >>
+200: doscientos[ >>]
+300: trescientos[ >>]
+400: cuatrocientos[ >>]
+500: quinientos[ >>]
+600: seiscientos[ >>]
+700: setecientos[ >>]
+800: ochocientos[ >>]
+900: novecientos[ >>]
+1000: mil[ >>]
+2000: << mil[ >>]
+1000000: un millón[ >>]
+2000000: << millones[ >>]
+1000000000: mil millones[ >>]
+2000000000: << mil millones[ >>]
+
+[symbols]
+% = per cientu
+& = y
++ = más
+€ = euros
+$ = dólares
+£ = llibres
+@ = arroba
+° = graos
+= = igual a
+
+[units]
+// words: Unicode CLDR, common/main (Unicode-3.0)
+km = quilómetru, quilómetros
+m = metru, metros
+cm = centímetru, centímetros
+mm = milímetru, milímetros
+kg = quilogramu, quilogramos
+g = gramu, gramos
+mg = miligramu, miligramos
+l = llitru, llitros
+ml = milillitru, milillitros
+m² = metru cuadráu, metros cuadraos
+km² = kilómetru cuadráu, kilómetros cuadraos
+km/h = quilómetru per hora, quilómetros per hora
+°C = grau Celsius, graos Celsius

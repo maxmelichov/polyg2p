@@ -1,5 +1,9 @@
 # English heteronym model, round 3
 
+Replaced on 2026-12-22 by the model in the wheel (`tools/train_homograph_clean.py`, 337 words; numbers in [results/en.md](results/en.md), sources in
+[en_homograph_licence_notes.txt](en_homograph_licence_notes.txt)). A round-3 file put in the data
+directory still loads and covers its own 162 words.
+
 `en_homograph.g2p` (optional, never shipped with the crate) decides the reading of the 162 table words in `data/en_homograph.tsv` from the
 whole sentence. Round 3 replaces the hashed-bag students of the earlier rounds by `bag3`: integer-hashed features (no strings), word-class
 features from the closed-class table `data/en_classes.tsv`, one hidden layer, int8 embedding rows. The file format is `features: "v3"`

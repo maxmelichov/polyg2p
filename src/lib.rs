@@ -1,12 +1,14 @@
 //! polyg2p: fast multilingual grapheme-to-phoneme conversion for TTS.
 //!
-//! Output follows espeak-ng's IPA conventions (as normalized by BlueTTS) so it is
+//! Output follows espeak-ng's IPA conventions (with the foldings of `fold.rs`) so it is
 //! a drop-in replacement for models trained on espeak phonemes, while fixing the
 //! pronunciations espeak gets wrong. Apache-2.0; contains no espeak code or data.
 
 pub mod de;
+mod de_text;
 pub mod en;
 pub mod en_accent;
+pub mod en_text;
 pub mod es;
 pub mod fold;
 pub mod hetero;
@@ -18,16 +20,23 @@ pub mod ja;
 mod ja_mecab;
 mod ja_njd;
 mod ja_tables;
+pub mod lettag;
+mod memo;
+pub mod l2s;
 pub mod lexicon;
 pub mod nn;
 pub mod num;
 pub mod norm;
+mod slavic_num;
+pub mod ruleset;
+pub mod reader;
 pub mod units;
 pub mod ru;
 pub mod spell;
 pub mod text;
 pub mod fr;
 pub mod pt;
+pub mod pt_pt;
 pub mod pl;
 pub mod uk;
 pub mod tr;
@@ -42,9 +51,13 @@ pub mod sq;
 pub mod az;
 pub mod uz;
 pub mod kk;
+pub mod th;
+pub mod lo;
 pub mod hy;
 pub mod ka;
 pub mod vi;
+pub mod my;
+pub mod km;
 pub mod ko;
 pub mod nl;
 pub mod cs;
@@ -57,6 +70,7 @@ mod fi_ctx;
 mod fi_verbs;
 pub mod sv;
 pub mod id;
+pub mod ipa;
 pub mod ca;
 pub mod ar;
 pub mod am;
@@ -71,12 +85,17 @@ pub mod sn;
 pub mod om;
 pub mod bg;
 pub mod da;
+pub mod nb;
 pub mod et;
 pub mod hr;
 pub mod lt;
+pub mod mk;
+pub mod stress;
+mod dates;
 pub mod lv;
 pub mod sk;
 pub mod sl;
+pub mod stress_ngram;
 pub mod indic;
 pub mod dravid;
 pub mod hi;
@@ -90,6 +109,9 @@ pub mod te;
 pub mod kn;
 pub mod ml;
 pub mod si;
+pub mod yue;
+pub mod zh;
+mod zh_text;
 
 
 use std::path::{Path, PathBuf};
@@ -105,6 +127,12 @@ pub enum Lang {
     En,
     /// Japanese (needs the `ja-dic/` dictionary of the data pack; see `ja.rs`)
     Ja,
+    /// Mandarin (needs `zh.lex` of the data directory; see `zh.rs`); simplified and traditional characters
+    Zh,
+    /// Mandarin with the readings of Taiwan
+    ZhTw,
+    /// Cantonese (needs `yue.lex`; see `yue.rs`)
+    Yue,
     Es,
     It,
     De,
@@ -128,9 +156,15 @@ pub enum Lang {
     Am,
     Bg,
     Da,
+    /// Norwegian Bokmål
+    Nb,
     Et,
     Hr,
+    /// Serbian (Cyrillic or Latin) and Bosnian / Montenegrin: the `hr.rs` engine with their own number words
+    Sr,
+    Bs,
     Lt,
+    Mk,
     Lv,
     Sk,
     Sl,
@@ -167,11 +201,27 @@ pub enum Lang {
     Uz,
     Kk,
     Hy,
+    /// Western Armenian
+    Hyw,
     Ka,
     Vi,
+    /// Thai (Bangkok).
+    Th,
+    /// Lao (Vientiane).
+    Lo,
+    /// Burmese (Myanmar script, `my.rs`)
+    My,
+    /// Khmer (`km.rs`)
+    Km,
+    /// Vietnamese, Saigon standard (espeak's vi-vn-x-south)
+    ViSouth,
+    /// Vietnamese, Hue (espeak's vi-vn-x-central)
+    ViCentral,
     Ko,
     /// Latin American Spanish (espeak's es-419): seseo, yeísmo
     EsLa,
+    /// European Portuguese
+    PtPt,
     /// Levantine Arabic: generic, Lebanese, Syrian, Jordanian, Palestinian urban and rural
     ArLev,
     ArLb,
@@ -204,6 +254,8 @@ pub enum Lang {
     EnSc,
     EnIe,
     EnCa,
+    /// a rule-file language, by its place in `ruleset::all()`
+    Rules(u16),
 }
 
 impl Lang {
@@ -233,6 +285,7 @@ impl Lang {
             "ru" | "ru-ru" | "rus" => Some(Lang::Ru),
             "fr" | "fr-fr" | "fra" | "fre" => Some(Lang::Fr),
             "pt" | "pt-br" | "por" => Some(Lang::Pt),
+            "pt-pt" | "pt_pt" => Some(Lang::PtPt),
             "pl" | "pol" => Some(Lang::Pl),
             "uk" | "ukr" => Some(Lang::Uk),
             "tr" | "tur" => Some(Lang::Tr),
@@ -270,9 +323,13 @@ impl Lang {
             "am" | "amh" | "am-et" | "am_et" => Some(Lang::Am),
             "bg" | "bul" => Some(Lang::Bg),
             "da" | "dan" => Some(Lang::Da),
+            "nb" | "no" | "nob" | "nor" | "nb-no" | "nb_no" | "no-no" => Some(Lang::Nb),
             "et" | "est" => Some(Lang::Et),
             "hr" | "hrv" => Some(Lang::Hr),
+            "sr" | "srp" | "sr-latn" | "sr-cyrl" | "sr-rs" => Some(Lang::Sr),
+            "bs" | "bos" | "cnr" | "sr-me" | "sh" | "hbs" => Some(Lang::Bs),
             "lt" | "lit" => Some(Lang::Lt),
+            "mk" | "mkd" => Some(Lang::Mk),
             "lv" | "lav" => Some(Lang::Lv),
             "sk" | "slk" => Some(Lang::Sk),
             "sl" | "slv" => Some(Lang::Sl),
@@ -298,9 +355,19 @@ impl Lang {
             "si" | "sin" => Some(Lang::Si),
             "ko" | "kor" => Some(Lang::Ko),
             "ja" | "jpn" | "ja-jp" | "ja_jp" => Some(Lang::Ja),
+            "zh" | "cmn" | "zho" | "chi" | "zh-cn" | "zh_cn" | "zh-hans" | "zh-hant" | "zh-sg" | "cmn-hans" | "cmn-hant" => Some(Lang::Zh),
+            "zh-tw" | "zh_tw" | "cmn-tw" => Some(Lang::ZhTw),
+            "yue" | "zh-hk" | "zh_hk" | "zh-yue" | "zh-mo" | "yue-hk" | "yue-hant" | "yue-hans" => Some(Lang::Yue),
             "vi" | "vie" => Some(Lang::Vi),
+            "th" | "tha" | "th-th" => Some(Lang::Th),
+            "lo" | "lao" | "lo-la" => Some(Lang::Lo),
+            "my" | "mya" | "bur" => Some(Lang::My),
+            "km" | "khm" => Some(Lang::Km),
+            "vi-vn-x-south" | "vi-sgn" | "vi-south" => Some(Lang::ViSouth),
+            "vi-vn-x-central" | "vi-hue" | "vi-central" => Some(Lang::ViCentral),
             "ka" | "kat" => Some(Lang::Ka),
             "hy" | "hye" => Some(Lang::Hy),
+            "hyw" | "hy-arevmda" => Some(Lang::Hyw),
             "kk" | "kaz" => Some(Lang::Kk),
             "uz" | "uzb" => Some(Lang::Uz),
             "az" | "aze" => Some(Lang::Az),
@@ -312,7 +379,7 @@ impl Lang {
             "mn" | "mon" | "khk" => Some(Lang::Mn),
             "be" | "bel" => Some(Lang::Be),
             "lb" | "ltz" => Some(Lang::Lb),
-            _ => None,
+            c => ruleset::find(c).map(Lang::Rules),
         }
     }
 }
@@ -347,10 +414,22 @@ impl Lang {
         })
     }
 
+    /// The Vietnamese standard a regional code selects (`None` for plain `vi`, Hanoi, and other languages).
+    pub fn vi_region(self) -> Option<vi::Region> {
+        match self {
+            Lang::ViSouth => Some(vi::Region::South),
+            Lang::ViCentral => Some(vi::Region::Central),
+            _ => None,
+        }
+    }
+
     /// The engine a dialect code runs on (es-419 uses the Spanish rules).
     pub fn base(self) -> Lang {
         match self {
             Lang::EsLa => Lang::Es,
+            Lang::PtPt => Lang::Pt,
+            Lang::ZhTw => Lang::Zh,
+            Lang::ViSouth | Lang::ViCentral => Lang::Vi,
             l if l.accent().is_some() => Lang::En,
             l => l,
         }
@@ -372,7 +451,7 @@ impl Lang {
     }
 
     /// Every language code the crate knows, in a stable order.
-    pub const ALL: &[Lang] = &[Lang::En, Lang::EnGb, Lang::EnAu, Lang::EnNz, Lang::EnIn, Lang::EnSc, Lang::EnIe, Lang::EnCa, Lang::Es, Lang::EsLa, Lang::It, Lang::De, Lang::Ru, Lang::Fr, Lang::Pt, Lang::Pl, Lang::Uk, Lang::Tr, Lang::Nl, Lang::Cs, Lang::El, Lang::Ro, Lang::Hu, Lang::Fi, Lang::Sv, Lang::Id, Lang::Ca, Lang::Ar, Lang::ArLev, Lang::ArLb, Lang::ArSy, Lang::ArJo, Lang::ArPs, Lang::ArPsRural, Lang::ArEg, Lang::ArSaid, Lang::ArGulf, Lang::ArNajd, Lang::ArHijz, Lang::ArBh, Lang::ArOm, Lang::ArBdw, Lang::ArIq, Lang::ArYe, Lang::ArSd, Lang::ArMa, Lang::ArDz, Lang::ArTn, Lang::ArLy, Lang::Am, Lang::Bg, Lang::Da, Lang::Et, Lang::Hr, Lang::Lt, Lang::Lv, Lang::Sk, Lang::Sl, Lang::Ti, Lang::Sw, Lang::Ha, Lang::Zu, Lang::Xh, Lang::Af, Lang::Rw, Lang::Sn, Lang::Om, Lang::Hi, Lang::Mr, Lang::Ne, Lang::Bn, Lang::Pa, Lang::Gu, Lang::Ta, Lang::Te, Lang::Kn, Lang::Ml, Lang::Si, Lang::Ko, Lang::Lb, Lang::Be, Lang::Mn, Lang::La, Lang::Eo, Lang::Ms, Lang::Tl, Lang::Sq, Lang::Az, Lang::Uz, Lang::Kk, Lang::Hy, Lang::Ka, Lang::Vi, Lang::Ja];
+    pub const ALL: &[Lang] = &[Lang::En, Lang::EnGb, Lang::EnAu, Lang::EnNz, Lang::EnIn, Lang::EnSc, Lang::EnIe, Lang::EnCa, Lang::Es, Lang::EsLa, Lang::It, Lang::De, Lang::Ru, Lang::Fr, Lang::Pt, Lang::PtPt, Lang::Pl, Lang::Uk, Lang::Tr, Lang::Nl, Lang::Cs, Lang::El, Lang::Ro, Lang::Hu, Lang::Fi, Lang::Sv, Lang::Id, Lang::Ca, Lang::Ar, Lang::ArLev, Lang::ArLb, Lang::ArSy, Lang::ArJo, Lang::ArPs, Lang::ArPsRural, Lang::ArEg, Lang::ArSaid, Lang::ArGulf, Lang::ArNajd, Lang::ArHijz, Lang::ArBh, Lang::ArOm, Lang::ArBdw, Lang::ArIq, Lang::ArYe, Lang::ArSd, Lang::ArMa, Lang::ArDz, Lang::ArTn, Lang::ArLy, Lang::Am, Lang::Bg, Lang::Da, Lang::Nb, Lang::Et, Lang::Hr, Lang::Sr, Lang::Bs, Lang::Lt, Lang::Mk, Lang::Lv, Lang::Sk, Lang::Sl, Lang::Ti, Lang::Sw, Lang::Ha, Lang::Zu, Lang::Xh, Lang::Af, Lang::Rw, Lang::Sn, Lang::Om, Lang::Hi, Lang::Mr, Lang::Ne, Lang::Bn, Lang::Pa, Lang::Gu, Lang::Ta, Lang::Te, Lang::Kn, Lang::Ml, Lang::Si, Lang::Ko, Lang::Lb, Lang::Be, Lang::Mn, Lang::La, Lang::Eo, Lang::Ms, Lang::Tl, Lang::Sq, Lang::Az, Lang::Uz, Lang::Kk, Lang::Hy, Lang::Hyw, Lang::Ka, Lang::Vi, Lang::ViSouth, Lang::ViCentral, Lang::My, Lang::Km, Lang::Ja, Lang::Zh, Lang::ZhTw, Lang::Yue, Lang::Th, Lang::Lo];
 
     pub fn code(self) -> &'static str {
         match self {
@@ -391,6 +470,7 @@ impl Lang {
             Lang::Ru => "ru",
             Lang::Fr => "fr",
             Lang::Pt => "pt",
+            Lang::PtPt => "pt-pt",
             Lang::Pl => "pl",
             Lang::Uk => "uk",
             Lang::Tr => "tr",
@@ -428,9 +508,13 @@ impl Lang {
             Lang::Am => "am",
             Lang::Bg => "bg",
             Lang::Da => "da",
+            Lang::Nb => "nb",
             Lang::Et => "et",
             Lang::Hr => "hr",
+            Lang::Sr => "sr",
+            Lang::Bs => "bs",
             Lang::Lt => "lt",
+            Lang::Mk => "mk",
             Lang::Lv => "lv",
             Lang::Sk => "sk",
             Lang::Sl => "sl",
@@ -466,10 +550,21 @@ impl Lang {
             Lang::Uz => "uz",
             Lang::Kk => "kk",
             Lang::Hy => "hy",
+            Lang::Hyw => "hyw",
             Lang::Ka => "ka",
             Lang::Vi => "vi",
+            Lang::Th => "th",
+            Lang::Lo => "lo",
+            Lang::My => "my",
+            Lang::Km => "km",
+            Lang::ViSouth => "vi-vn-x-south",
+            Lang::ViCentral => "vi-vn-x-central",
             Lang::Ko => "ko",
             Lang::Ja => "ja",
+            Lang::Zh => "zh",
+            Lang::ZhTw => "zh-tw",
+            Lang::Yue => "yue",
+            Lang::Rules(i) => ruleset::entry(i).code,
         }
     }
 
@@ -480,7 +575,7 @@ impl Lang {
 
     /// Languages whose own script is not Latin and that new text mixes with Latin words (see `push_word`).
     pub fn is_non_latin(self) -> bool {
-        self.is_indic() || matches!(self, Lang::Ko | Lang::Ka | Lang::Hy | Lang::Be | Lang::Kk | Lang::Mn | Lang::Am | Lang::Ti | Lang::Uk | Lang::El) || self.ar_dialect().is_some()
+        self.is_indic() || matches!(self, Lang::Ko | Lang::My | Lang::Km | Lang::Ka | Lang::Hy | Lang::Hyw | Lang::Be | Lang::Kk | Lang::Mn | Lang::Am | Lang::Ti | Lang::Uk | Lang::El | Lang::Bg | Lang::Mk | Lang::Th | Lang::Lo) || self.ar_dialect().is_some() || self.rule_file().is_some_and(|e| e.script != "Latn")
     }
 
     /// A code with an optional private-use register subtag, Arabic dialects only: `ar-eg-x-casual`,
@@ -499,6 +594,10 @@ impl Lang {
     /// (read by `ar::arabizi`), `-Arab` is the default script. Codes without a subtag parse as `Lang::parse`.
     pub fn parse_script(s: &str) -> Option<(Lang, bool)> {
         let low = s.to_ascii_lowercase().replace('_', "-");
+        // a rule file may be the reading of one script (`tt-latn`)
+        if let Some(l @ Lang::Rules(_)) = Lang::parse(&low) {
+            return Some((l, false));
+        }
         let parts: Vec<&str> = low.split('-').collect();
         let Some(k) = parts.iter().skip(1).position(|p| matches!(*p, "latn" | "arab")).map(|k| k + 1) else {
             return Lang::parse(s).map(|l| (l, false));
@@ -508,13 +607,28 @@ impl Lang {
         l.ar_dialect().is_some().then_some((l, parts[k] == "latn"))
     }
 
+    /// The rule file of a language that has one (`ruleset.rs`).
+    pub fn rule_file(self) -> Option<&'static ruleset::Entry> {
+        match self {
+            Lang::Rules(i) => Some(ruleset::entry(i)),
+            _ => None,
+        }
+    }
+
+    /// Every language: `ALL`, then the rule-file languages.
+    pub fn every() -> Vec<Lang> {
+        let mut v = Lang::ALL.to_vec();
+        v.extend((0..ruleset::all().len()).map(|i| Lang::Rules(i as u16)));
+        v
+    }
+
     /// Does this build have a working engine for the language (stubs return false)?
     pub fn implemented(self) -> bool {
         match self {
             Lang::En | Lang::Es | Lang::EsLa | Lang::It | Lang::De | Lang::Ru => true,
             Lang::EnGb | Lang::EnAu | Lang::EnNz | Lang::EnIn | Lang::EnSc | Lang::EnIe | Lang::EnCa => true,
             Lang::Fr => fr::IMPLEMENTED,
-            Lang::Pt => pt::IMPLEMENTED,
+            Lang::Pt | Lang::PtPt => pt::IMPLEMENTED,
             Lang::Pl => pl::IMPLEMENTED,
             Lang::Uk => uk::IMPLEMENTED,
             Lang::Tr => tr::IMPLEMENTED,
@@ -531,9 +645,11 @@ impl Lang {
             Lang::Am => am::IMPLEMENTED,
             Lang::Bg => bg::IMPLEMENTED,
             Lang::Da => da::IMPLEMENTED,
+            Lang::Nb => nb::IMPLEMENTED,
             Lang::Et => et::IMPLEMENTED,
-            Lang::Hr => hr::IMPLEMENTED,
+            Lang::Hr | Lang::Sr | Lang::Bs => hr::IMPLEMENTED,
             Lang::Lt => lt::IMPLEMENTED,
+            Lang::Mk => mk::IMPLEMENTED,
             Lang::Lv => lv::IMPLEMENTED,
             Lang::Sk => sk::IMPLEMENTED,
             Lang::Sl => sl::IMPLEMENTED,
@@ -568,11 +684,16 @@ impl Lang {
             Lang::Az => az::IMPLEMENTED,
             Lang::Uz => uz::IMPLEMENTED,
             Lang::Kk => kk::IMPLEMENTED,
-            Lang::Hy => hy::IMPLEMENTED,
+            Lang::Hy | Lang::Hyw => hy::IMPLEMENTED,
             Lang::Ka => ka::IMPLEMENTED,
-            Lang::Vi => vi::IMPLEMENTED,
+            Lang::Vi | Lang::ViSouth | Lang::ViCentral => vi::IMPLEMENTED,
+            Lang::Th => th::IMPLEMENTED,
+            Lang::Lo => lo::IMPLEMENTED,
+            Lang::My => my::IMPLEMENTED,
+            Lang::Km => km::IMPLEMENTED,
             Lang::Ko => ko::IMPLEMENTED,
-            Lang::Ja => true,
+            Lang::Ja | Lang::Zh | Lang::ZhTw | Lang::Yue => true,
+            Lang::Rules(_) => true,
         }
     }
 }
@@ -605,12 +726,16 @@ pub struct G2p {
     poly: [OnceLock<Option<polyphone::Polyphone>>; 3],
     am: OnceLock<am::Gem>,
     ja: OnceLock<Result<ja::Japanese, String>>,
-    dropped: std::sync::Mutex<std::collections::HashMap<Lang, std::sync::Arc<Vec<char>>>>,
+    zh: OnceLock<Result<zh::Chinese, String>>,
+    yue: OnceLock<Result<yue::Cantonese, String>>,
     /// optional Arabic diacritization taggers: MSA (`ar-msa.g2p`), Levantine (`ar-lev.g2p`) and the
     /// variety-conditioned one (`ar-dialect.g2p`, FiLM over the variety tree)
     ar: [OnceLock<Option<tagger::Tagger>>; 3],
     /// optional per-word dialect reflexes (`ar-lex.tsv`), installed into `ar` on first use
     ar_lex: OnceLock<()>,
+    /// optional reading models of rule-file languages (`<code>.g2p`, `<code>-read.tsv`; reader.rs)
+    readers: std::sync::Mutex<std::collections::HashMap<Lang, Option<std::sync::Arc<reader::Reader>>>>,
+    dropped: std::sync::Mutex<std::collections::HashMap<Lang, std::sync::Arc<Vec<char>>>>,
 }
 
 /// `‘` between two letters becomes `'` (it would otherwise split the word).
@@ -628,13 +753,23 @@ fn mid_word_quote(text: &str) -> String {
 /// and some symbols as words (`%` and `§` stay). Plain numbers stay digits and every other word
 /// is returned as written.
 ///
-/// Readings made later, word by word, inside [`G2p::phonemize`] are not part of it (English and
-/// German abbreviations, ordinals and clock times, Finnish units), so this is not the full
+/// Readings made later, word by word, inside [`G2p::phonemize`] are not part of it (English titles
+/// and ordinals, German abbreviations, ordinals and clock times, Finnish units), so this is not the full
 /// wording `phonemize` reads. Text the pass changes may come back with single spaces where the
 /// input had runs of them; text it does not change is returned as given.
 pub fn text_pass(text: &str, lang: Lang) -> String {
-    let pre = norm::prenormalize(text, lang);
-    let t = pre.as_deref().unwrap_or(text);
+    if let Some(v) = match lang {
+        Lang::Zh => Some(zh_text::Variety::Zh),
+        Lang::ZhTw => Some(zh_text::Variety::Tw),
+        Lang::Yue => Some(zh_text::Variety::Yue),
+        _ => None,
+    } {
+        return zh_text::normalize(text, v);
+    }
+    let en = if lang.base() == Lang::En { en_text::rewrite(text, en_text::day_first(lang.accent()), &|_| false).map(|t| en_text::plain_letters(&t)) } else { None };
+    let src = en.as_deref().unwrap_or(text);
+    let pre = norm::prenormalize(src, lang);
+    let t = pre.as_deref().unwrap_or(src);
     let t = text::spell_minus(t, lang);
     let t = text::spell_symbols(&t, lang);
     let out = if lang == Lang::El { el_text::prenormalize(&t) } else { t.into_owned() };
@@ -650,7 +785,7 @@ impl G2p {
     /// Without it, each language falls back to its built-in resources and rules.
     pub fn new(data_dir: Option<&Path>) -> Self {
         let _ = DATA_DIR.set(data_dir.map(|p| p.to_path_buf()));
-        G2p { data_dir: data_dir.map(|p| p.to_path_buf()), en: OnceLock::new(), de: OnceLock::new(), it: OnceLock::new(), ru: OnceLock::new(), poly: [OnceLock::new(), OnceLock::new(), OnceLock::new()], am: OnceLock::new(), ja: OnceLock::new(), ar: [OnceLock::new(), OnceLock::new(), OnceLock::new()], ar_lex: OnceLock::new(), dropped: Default::default() }
+        G2p { data_dir: data_dir.map(|p| p.to_path_buf()), en: OnceLock::new(), de: OnceLock::new(), it: OnceLock::new(), ru: OnceLock::new(), poly: [OnceLock::new(), OnceLock::new(), OnceLock::new()], am: OnceLock::new(), ja: OnceLock::new(), zh: OnceLock::new(), yue: OnceLock::new(), ar: [OnceLock::new(), OnceLock::new(), OnceLock::new()], ar_lex: OnceLock::new(), dropped: Default::default(), readers: Default::default() }
     }
 
     fn file(&self, name: &str) -> Option<PathBuf> {
@@ -692,6 +827,12 @@ impl G2p {
         };
         let k = usize::from(d != ar::Dialect::Msa);
         load(2).or_else(|| load(k)).or_else(|| load(1 - k))
+    }
+
+    /// The reading model of a rule-file language, if its file is in the data directory.
+    fn reader(&self, lang: Lang) -> Option<std::sync::Arc<reader::Reader>> {
+        let code = lang.rule_file()?.code;
+        self.readers.lock().unwrap().entry(lang).or_insert_with(|| self.file(&format!("{code}.g2p")).and_then(|p| reader::Reader::open(&p, self.file(&format!("{code}-read.tsv")).as_deref())).map(std::sync::Arc::new)).clone()
     }
 
     /// Install the per-word Arabic dialect lexicon of the data pack (`ar-lex.tsv`), once.
@@ -754,6 +895,29 @@ impl G2p {
             .map_err(String::as_str)
     }
 
+    /// The Mandarin engine, or why it could not be loaded (`zh.lex` of the data directory).
+    pub fn mandarin_status(&self) -> Result<&zh::Chinese, &str> {
+        let load = || self.data_dir.as_deref().map_or(Err("no data directory: Mandarin reads <data>/zh.lex".to_string()), zh::Chinese::load);
+        self.zh.get_or_init(load).as_ref().map_err(String::as_str)
+    }
+
+    /// The Cantonese engine, or why it could not be loaded (`yue.lex` of the data directory).
+    pub fn cantonese_status(&self) -> Result<&yue::Cantonese, &str> {
+        let load = || self.data_dir.as_deref().map_or(Err("no data directory: Cantonese reads <data>/yue.lex".to_string()), yue::Cantonese::load);
+        self.yue.get_or_init(load).as_ref().map_err(String::as_str)
+    }
+
+    /// Why `lang` cannot be read with this data directory: the dictionary of a language that has no rules without
+    /// one (Japanese, Chinese). `phonemize` returns an empty string then, so callers check this first.
+    pub fn missing_data(&self, lang: Lang) -> Option<String> {
+        match lang {
+            Lang::Ja => self.japanese_status().err().map(|why| format!("Japanese needs the Open JTalk dictionary as ja-dic/ in the data directory: {why}")),
+            Lang::Zh | Lang::ZhTw => self.mandarin_status().err().map(|why| format!("Mandarin needs zh.lex in the data directory: {why}")),
+            Lang::Yue => self.cantonese_status().err().map(|why| format!("Cantonese needs yue.lex in the data directory: {why}")),
+            _ => None,
+        }
+    }
+
     /// Optional Amharic gemination layer (empty without its table).
     pub fn amharic(&self) -> &am::Gem {
         self.am.get_or_init(|| am::Gem::load(self.data_dir.as_deref()))
@@ -761,16 +925,43 @@ impl G2p {
 
     /// Phonemize running text. Bracketed tags (`[laughs]`, `[sighs]`) pass through unchanged.
     pub fn phonemize(&self, text: &str, lang: Lang) -> String {
+        // a token of thousands of letters or digits is read in pieces
+        let text = &*text::cap_tokens(text);
+        let text = &*num::own_groups(text, lang);
         // canonically equivalent spellings read the same: decomposed input (a + U+0308, й as и + U+0306,
         // kana with a separate voicing mark) is composed first, since the letter rules match composed letters
         if !unicode_normalization::is_nfc(text) {
             use unicode_normalization::UnicodeNormalization;
             return self.phonemize(&text.nfc().collect::<String>(), lang);
         }
+        // a rule file may rewrite the raw text: characters typed for a letter (Adyghe к1э for кӏэ), `[text]` rules
+        if let Some(e) = lang.rule_file() {
+            let r = e.rules();
+            let text = r.retype(text);
+            // a second script of a language: its spelling is converted and that language reads the text
+            return match r.spelling_target() {
+                Some(l) => self.phonemize(&r.respell(&text), l),
+                None => self.phonemize_text(&text, lang),
+            };
+        }
+        self.phonemize_text(text, lang)
+    }
+
+    /// `phonemize` after the raw-text rules, which run once per text.
+    fn phonemize_text(&self, text: &str, lang: Lang) -> String {
         if text.contains('[') {
             if let Some(out) = self.phonemize_with_tags(text, lang) {
                 return out;
             }
+        }
+        if matches!(lang, Lang::Zh | Lang::ZhTw | Lang::Yue) {
+            // whole sentences: words, readings, tone sandhi (zh.rs, yue.rs). Empty without the lexicon (`missing_data`)
+            let en = |s: &str| self.phonemize(s, Lang::En);
+            let text = text_pass(text, lang);
+            return match lang {
+                Lang::Yue => self.cantonese_status().map_or(String::new(), |y| y.phonemize(&text, &en)),
+                _ => self.mandarin_status().map_or(String::new(), |z| z.phonemize(&text, lang == Lang::ZhTw, &en)),
+            };
         }
         if lang == Lang::Ja {
             // whole sentences: morphological analysis, then accent phrases (ja.rs). Empty without the dictionary:
@@ -841,7 +1032,12 @@ impl G2p {
             parts.retain(|p| !p.is_empty());
             return parts.join(" ");
         }
-        let out = self.phonemize_plain(text, lang.base(), lang.accent());
+        let plain = || self.phonemize_plain(text, lang.base(), lang.accent());
+        let out = match lang.vi_region() {
+            Some(r) => return vi::with_region(r, plain),
+            None if lang == Lang::PtPt => pt::european(plain),
+            None => plain(),
+        };
         match lang {
             Lang::EsLa => es::latin_american(&out),
             _ => out,
@@ -870,7 +1066,7 @@ impl G2p {
             }
             search = 0;
             found = true;
-            let before = self.phonemize(rest[..a].trim(), lang);
+            let before = self.phonemize_text(rest[..a].trim(), lang);
             if !before.is_empty() {
                 parts.push(before);
             }
@@ -885,7 +1081,7 @@ impl G2p {
         if !found {
             return None;
         }
-        let after = self.phonemize(rest.trim(), lang);
+        let after = self.phonemize_text(rest.trim(), lang);
         if !after.is_empty() {
             parts.push(after);
         }
@@ -919,13 +1115,16 @@ impl G2p {
         // Arabic: letter variants, presentation forms and both digit sets first (ar::normalize), so the minus
         // sign and the symbols below see ASCII digits
         let arn;
-        let text = if lang.ar_dialect().is_some() {
+        let text = if let Some(d) = lang.ar_dialect() {
             self.arabic_lexicon();
-            arn = ar::normalize(text);
+            arn = ar::prepare(text, d);
             arn.as_str()
         } else {
             text
         };
+        // English: dates, times, amounts, telephone numbers, addresses, acronyms (en_text.rs)
+        let en = if lang == Lang::En { en_text::rewrite(text, en_text::day_first(accent), &|w| self.english().has_word(w)) } else { None };
+        let text = en.as_deref().unwrap_or(text);
         // written abbreviations, units, numeric dates, ordinals and clock times of some languages are read out (norm.rs)
         let pre = norm::prenormalize(text, lang);
         let text = pre.as_deref().unwrap_or(text);
@@ -935,7 +1134,7 @@ impl G2p {
             return self.russian().phonemize(&spell::spell_cyrillic_acronyms(text, lang));
         }
         let spelled;
-        let text = if lang == Lang::Uk {
+        let text = if matches!(lang, Lang::Uk | Lang::Bg | Lang::Mk | Lang::Sr | Lang::Bs) {
             spelled = spell::spell_cyrillic_acronyms(text, lang);
             spelled.as_str()
         } else {
@@ -967,11 +1166,20 @@ impl G2p {
         if matches!(lang.base(), Lang::Ru) {
             return Vec::new();
         }
+        let text = &*text::cap_tokens(text);
+        let text = &*num::own_groups(text, lang);
         if !unicode_normalization::is_nfc(text) {
             use unicode_normalization::UnicodeNormalization;
             return self.phonemize_words(&text.nfc().collect::<String>(), lang);
         }
-        self.plain_outs(text, lang.base(), lang.accent())
+        let typed = lang.rule_file().map(|e| e.rules().retype(text));
+        let text = typed.as_deref().unwrap_or(text);
+        let outs = || self.plain_outs(text, lang.base(), lang.accent());
+        (match lang.vi_region() {
+            Some(r) => vi::with_region(r, outs),
+            None if lang == Lang::PtPt => pt::european(outs),
+            None => outs(),
+        })
             .into_iter()
             .filter(|o| !o.src.is_empty())
             .map(|o| (o.src, fold::fold(o.ph.trim_start_matches('\u{0}'))))
@@ -991,11 +1199,11 @@ impl G2p {
     fn plain_outs(&self, text: &str, lang: Lang, accent: Option<en_accent::Accent>) -> Vec<Out> {
         // Arabic: letter variants, presentation forms, Arabic-Indic digits (٢٥, ۱۲) and separators (ar::normalize)
         let digits;
-        let text = if lang.ar_dialect().is_some() {
+        let text = if let Some(d) = lang.ar_dialect() {
             // the per-word lexicon is read by the rules, so it is installed here too: an Arabizi (`-Latn`) or
             // tagger-off session never asks for the tagger, which installs it otherwise
             self.arabic_lexicon();
-            digits = ar::normalize(text);
+            digits = ar::prepare(text, d);
             digits.as_str()
         } else {
             text
@@ -1017,6 +1225,15 @@ impl G2p {
         } else {
             text
         };
+        // a rule-file language that leaves vowels out: the reading model writes them (reader.rs)
+        let read;
+        let text = match self.reader(lang) {
+            Some(tg) => {
+                read = reader::write_out(&tg, text);
+                read.as_str()
+            }
+            None => text,
+        };
         let mut outs = self.token_outs(text, lang);
         hetero::apply(self, lang, &mut outs);
         match lang {
@@ -1030,7 +1247,7 @@ impl G2p {
             Lang::It => it::join(&mut outs),
             Lang::De | Lang::Ru => {}
             Lang::Fr => fr::join(&mut outs),
-            Lang::Pt => pt::join(&mut outs),
+            Lang::Pt | Lang::PtPt => pt::join(&mut outs),
             Lang::Pl => pl::join(&mut outs),
             Lang::Uk => uk::join(&mut outs),
             Lang::Tr => tr::join(&mut outs),
@@ -1053,9 +1270,11 @@ impl G2p {
             }
             Lang::Bg => bg::join(&mut outs),
             Lang::Da => da::join(&mut outs),
+            Lang::Nb => nb::join(&mut outs),
             Lang::Et => et::join(&mut outs),
-            Lang::Hr => hr::join(&mut outs),
+            Lang::Hr | Lang::Sr | Lang::Bs => hr::join(&mut outs),
             Lang::Lt => lt::join(&mut outs),
+            Lang::Mk => mk::join(&mut outs),
             Lang::Lv => lv::join(&mut outs),
             Lang::Sk => sk::join(&mut outs),
             Lang::Sl => sl::join(&mut outs),
@@ -1090,12 +1309,21 @@ impl G2p {
             Lang::Az => az::join(&mut outs),
             Lang::Uz => uz::join(&mut outs),
             Lang::Kk => kk::join(&mut outs),
-            Lang::Hy => hy::join(&mut outs),
+            Lang::Hy | Lang::Hyw => hy::join(&mut outs),
             Lang::Ka => ka::join(&mut outs),
-            Lang::Vi => vi::join(&mut outs),
+            Lang::Vi | Lang::ViSouth | Lang::ViCentral => vi::join(&mut outs),
+            Lang::Th => th::join(&mut outs),
+            Lang::Lo => lo::join(&mut outs),
+            Lang::My => my::join(&mut outs),
+            Lang::Km => km::join(&mut outs),
             Lang::Ko => ko::join(&mut outs),
-            // Japanese does not use the word pipeline (see `phonemize`)
-            Lang::Ja => {}
+            // Japanese and Chinese do not use the word pipeline (see `phonemize`)
+            Lang::Ja | Lang::Zh | Lang::ZhTw | Lang::Yue => {}
+            Lang::Rules(_) => {}
+        }
+        // ar.rs works with ASCII g; the output has the IPA letter, like every other language
+        if lang.ar_dialect().is_some() {
+            outs.iter_mut().filter(|o| o.ph.contains('g')).for_each(|o| o.ph = o.ph.replace('g', "ɡ"));
         }
         outs
     }
@@ -1132,11 +1360,17 @@ impl G2p {
                 Some({ use unicode_normalization::UnicodeNormalization; text.nfc().collect() })
             }
             Lang::Uz => Some(uz::prenormalize(text)),
-            Lang::Hy => Some(hy::prenormalize(text)),
+            Lang::Hy | Lang::Hyw => Some(hy::prenormalize(text)),
             Lang::Vi => Some(vi::prenormalize(text)),
+            Lang::Th => Some(th::prenormalize(text)),
+            Lang::Lo => Some(lo::prenormalize(text)),
+            // words are not separated: these also segment
+            Lang::My => Some(my::prenormalize(text)),
+            Lang::Km => Some(km::prenormalize(text)),
             Lang::Ha => Some(ha::prenormalize(text)),
             // abbreviations, Greek-capital acronyms, ranges, fractions, degrees (el_text.rs)
             Lang::El => Some(el_text::prenormalize(text)),
+            Lang::Rules(i) if lang.is_non_latin() => Some(ruleset::punct(text, ruleset::entry(i).rules().comma_thousands).into_owned()),
             _ => None,
         };
         let text = pre.as_deref().unwrap_or(text);
@@ -1153,7 +1387,8 @@ impl G2p {
         let text = pre2.as_deref().unwrap_or(text);
         // native digits of the Brahmic scripts are read as the ASCII digits
         let digits;
-        let text = if lang.is_indic() && text.chars().any(|c| native_digit(c).is_some()) {
+        let native = lang.is_indic() || matches!(lang, Lang::My | Lang::Km | Lang::Th | Lang::Lo) || lang.rule_file().is_some_and(|e| e.script != "Latn");
+        let text = if native && text.chars().any(|c| native_digit(c).is_some()) {
             digits = text.chars().map(|c| native_digit(c).unwrap_or(c)).collect::<String>();
             digits.as_str()
         } else {
@@ -1161,7 +1396,7 @@ impl G2p {
         };
         // Finnish: thousands written with a space, minus signs, km/h (fi.rs)
         let fi_text = if lang == Lang::Fi { Some(fi::prenormalize(text)) } else { None };
-        let toks = text::tokenize_full(fi_text.as_deref().unwrap_or(text), lang.is_indic(), lang != Lang::Fi);
+        let toks = text::tokenize_marks(fi_text.as_deref().unwrap_or(text), native, lang != Lang::Fi, lang.rule_file().is_some());
         let mut outs: Vec<Out> = Vec::with_capacity(toks.len());
         let mut words: Vec<String> = Vec::new();
         let mut skip = 0usize;
@@ -1325,6 +1560,13 @@ impl G2p {
                     }
                     skip = k + 1;
                 }
+                // Dr Jones, without the period
+                Tok::Word(w) if w == "Dr" && toks.get(ti + 1) == Some(&Tok::Sep) && matches!(toks.get(ti + 2), Some(Tok::Word(x)) if x.starts_with(char::is_uppercase))
+                    && abbrev_key(lang, "dr").is_some() => {
+                    for part in abbrev_key(lang, "dr").unwrap_or(w).split(' ') {
+                        self.push_word(&mut outs, part, lang);
+                    }
+                }
                 Tok::Word(w) => self.push_word(&mut outs, w, lang),
                 // pt R$ 12,50 / R$12,50: reais, then centavos (the R is the sign's, not a letter)
                 Tok::Sym('$') if lang == Lang::Pt && ti > 0 && matches!(&toks[ti - 1], Tok::Word(w) if w == "R")
@@ -1333,6 +1575,17 @@ impl G2p {
                     let Tok::Num(n) = &toks[k] else { unreachable!() };
                     if outs.last().is_some_and(|o| o.src == "r") {
                         outs.pop();
+                    }
+                    // R$ 2,5 bilhões: dois vírgula cinco bilhões de reais
+                    let (scale, end) = scale_after(&toks, k + 1, lang);
+                    if !scale.is_empty() {
+                        words.clear();
+                        num::currency('R', n, &scale, lang, &mut words);
+                        for w in words.drain(..) {
+                            self.push_word(&mut outs, &w, lang);
+                        }
+                        skip = end;
+                        continue;
                     }
                     let (int, cents) = match n.rsplit_once(',') {
                         Some((a, b)) if (1..=2).contains(&b.len()) && b.chars().all(|c| c.is_ascii_digit()) => (a, Some(if b.len() == 1 { format!("{b}0") } else { b.to_string() })),
@@ -1359,8 +1612,32 @@ impl G2p {
                 } => {
                     let k = ti + 1 + toks[ti + 1..].iter().position(|t| !matches!(t, Tok::Sep)).unwrap_or(0);
                     let Tok::Num(n) = &toks[k] else { unreachable!() };
+                    // US$ 5, R$ 5: the letters belong to the sign
+                    let mut sign = *c;
+                    if let (true, Some(Tok::Word(w))) = (sign == '$' && lang != Lang::En, ti.checked_sub(1).map(|j| &toks[j])) {
+                        let real = w == "R" && num::joint_amount('R', lang);
+                        if (real || w == "US") && outs.last().is_some_and(|o| o.src.eq_ignore_ascii_case(w)) {
+                            outs.pop();
+                            sign = if real { 'R' } else { sign };
+                        }
+                    }
+                    let (scale, end) = scale_after(&toks, k + 1, lang);
                     words.clear();
-                    num::currency(*c, n, lang, &mut words);
+                    num::currency(sign, n, &scale, lang, &mut words);
+                    for w in words.drain(..) {
+                        self.push_word(&mut outs, &w, lang);
+                    }
+                    skip = end;
+                }
+                // 1 €, 5 $: as €1, $5
+                Tok::Num(n) if {
+                    let k = ti + 1 + usize::from(toks.get(ti + 1) == Some(&Tok::Sep));
+                    matches!(toks.get(k), Some(Tok::Sym(c)) if num::is_currency(*c) && num::joint_amount(*c, lang)) && !matches!(toks.get(k + 1), Some(Tok::Num(_)))
+                } => {
+                    let k = ti + 1 + usize::from(toks.get(ti + 1) == Some(&Tok::Sep));
+                    let Tok::Sym(c) = toks[k] else { unreachable!() };
+                    words.clear();
+                    num::currency(c, n, &[], lang, &mut words);
                     for w in words.drain(..) {
                         self.push_word(&mut outs, &w, lang);
                     }
@@ -1375,7 +1652,8 @@ impl G2p {
                 }
                 Tok::Num(n) => {
                     // look at the next word for context (years, units, currency suffixes)
-                    let next = toks[ti + 1..].iter().find_map(|t| match t {
+                    // (within a few tokens: a list of thousands of numbers has no next word)
+                    let next = toks[ti + 1..].iter().take(40).find_map(|t| match t {
                         Tok::Word(w) => Some(w.as_str()),
                         Tok::Sym(_) | Tok::Punct(_) => Some(""),
                         _ => None,
@@ -1431,6 +1709,20 @@ impl G2p {
                         self.push_word(&mut outs, &w, lang);
                     }
                 }
+                // 2,5 millions €, 1 $: after the number, with its scale word
+                Tok::Sym(c) if num::is_currency(*c) && lang != Lang::En && {
+                    let mut back = toks[..ti].iter().rev().filter(|t| !matches!(t, Tok::Sep));
+                    matches!(back.next(), Some(Tok::Num(_))) || matches!(toks[..ti].iter().rev().find(|t| !matches!(t, Tok::Sep)), Some(Tok::Word(w)) if num::scale_word(lang, w).is_some()) && matches!(back.next(), Some(Tok::Num(_) | Tok::Word(_)))
+                } => {
+                    let (num, scale) = match toks[..ti].iter().rev().find(|t| !matches!(t, Tok::Sep)) {
+                        Some(Tok::Num(n)) => (n.as_str(), None),
+                        Some(Tok::Word(w)) => ("", num::scale_word(lang, w)),
+                        _ => ("", None),
+                    };
+                    for w in num::currency_after(*c, lang, num, scale) {
+                        self.push_word(&mut outs, &w, lang);
+                    }
+                }
                 Tok::Sym(c) => {
                     if let Some(ws) = num::symbol(*c, lang) {
                         for w in ws.split(' ') {
@@ -1457,6 +1749,8 @@ impl G2p {
                     };
                     self.push_word(&mut outs, dot, lang);
                 }
+                // etc., St.; ecc.?: the period belongs to the abbreviation, the next mark is the pause
+                Tok::Punct('.') if ti > 0 && matches!(toks[ti - 1], Tok::Word(_)) && matches!(toks.get(ti + 1), Some(Tok::Punct(',' | ';' | ':' | '?' | '!'))) => {}
                 Tok::Punct(p) => {
                     if let Some(o) = outs.last_mut() {
                         if !o.punct.is_empty() && *p == '.' && o.punct.ends_with('.') {
@@ -1492,8 +1786,19 @@ impl G2p {
         out.into_iter().flatten().collect()
     }
 
-    /// The word reader of `lang` alone (no acronym, foreign-script or letter-folding step).
+    /// The word reader of `lang` alone (no acronym, foreign-script or letter-folding step). Repeated words are remembered, except
+    /// where the reading depends on more than the lower-case word: capitals, the data of this `G2p`, a variety kept in a thread-local.
     fn read_word(&self, w: &str, lw: &str, lang: Lang, outs: &mut Vec<Out>) -> String {
+        let more = match lang.base() {
+            Lang::En | Lang::It | Lang::De | Lang::Ru | Lang::Mn | Lang::Kk | Lang::Tr | Lang::Pt | Lang::Vi => true,
+            Lang::Sv => w == "Tom",
+            Lang::Rules(i) => ruleset::entry(i).rules().spelling_target().is_some(),
+            l => l.ar_dialect().is_some(),
+        };
+        if more { self.read_word_new(w, lw, lang, outs) } else { memo::word(lang.code(), lw, || self.read_word_new(w, lw, lang, outs)) }
+    }
+
+    fn read_word_new(&self, w: &str, lw: &str, lang: Lang, outs: &mut Vec<Out>) -> String {
             match lang {
                 Lang::Es | Lang::EsLa => es::word(&lw),
                 Lang::En | Lang::EnGb | Lang::EnAu | Lang::EnNz | Lang::EnIn | Lang::EnSc | Lang::EnIe | Lang::EnCa => self.english().word(w, outs),
@@ -1501,10 +1806,10 @@ impl G2p {
                 Lang::De => self.german().word(w),
                 Lang::Ru => self.russian().phonemize(w),
                 Lang::Fr => fr::word(&lw),
-                Lang::Pt => pt::word(&lw),
+                Lang::Pt | Lang::PtPt => pt::word(&lw),
                 Lang::Pl => pl::word(&lw),
                 Lang::Uk => uk::word(&lw),
-                Lang::Tr => tr::word(&lw),
+                Lang::Tr => tr::word_cased(&lw, w.starts_with(char::is_uppercase)),
                 Lang::Nl => nl::word(&lw),
                 Lang::Cs => cs::word(&lw),
                 Lang::El => el::word(&lw),
@@ -1516,13 +1821,15 @@ impl G2p {
                 Lang::Sv => sv::word(&lw),
                 Lang::Id => id::word(&lw),
                 Lang::Ca => ca::word(&lw),
-            Lang::Ar | Lang::ArLev | Lang::ArLb | Lang::ArSy | Lang::ArJo | Lang::ArPs | Lang::ArPsRural | Lang::ArEg | Lang::ArSaid | Lang::ArGulf | Lang::ArNajd | Lang::ArHijz | Lang::ArBh | Lang::ArOm | Lang::ArBdw | Lang::ArIq | Lang::ArYe | Lang::ArSd | Lang::ArMa | Lang::ArDz | Lang::ArTn | Lang::ArLy => ar::word_in(&lw, lang.ar_dialect().unwrap_or(ar::Dialect::Msa)),
+                Lang::Ar | Lang::ArLev | Lang::ArLb | Lang::ArSy | Lang::ArJo | Lang::ArPs | Lang::ArPsRural | Lang::ArEg | Lang::ArSaid | Lang::ArGulf | Lang::ArNajd | Lang::ArHijz | Lang::ArBh | Lang::ArOm | Lang::ArBdw | Lang::ArIq | Lang::ArYe | Lang::ArSd | Lang::ArMa | Lang::ArDz | Lang::ArTn | Lang::ArLy => ar::word_in(lw, lang.ar_dialect().unwrap_or(ar::Dialect::Msa)),
                 Lang::Am => am::word(&lw),
                 Lang::Bg => bg::word(&lw),
                 Lang::Da => da::word(&lw),
+                Lang::Nb => nb::word(&lw),
                 Lang::Et => et::word(&lw),
-                Lang::Hr => hr::word(&lw),
+                Lang::Hr | Lang::Sr | Lang::Bs => hr::word(&lw),
                 Lang::Lt => lt::word(&lw),
+                Lang::Mk => mk::word(&lw),
                 Lang::Lv => lv::word(&lw),
                 Lang::Sk => sk::word(&lw),
                 Lang::Sl => sl::word(&lw),
@@ -1548,7 +1855,7 @@ impl G2p {
                 Lang::Si => si::word(&lw),
                 Lang::Lb => lb::word(&lw),
                 Lang::Be => be::word(&lw),
-                Lang::Mn => mn::word(&lw),
+                Lang::Mn => mn::word_with(&lw, if mn::loan_shape(&lw) { self.russian().dictionary_stress(&lw) } else { None }),
                 Lang::La => la::word(&lw),
                 Lang::Eo => eo::word(&lw),
                 Lang::Ms => ms::word(&lw),
@@ -1556,12 +1863,27 @@ impl G2p {
                 Lang::Sq => sq::word(&lw),
                 Lang::Az => az::word(&lw),
                 Lang::Uz => uz::word(&lw),
-                Lang::Kk => kk::word(&lw),
+                Lang::Kk => kk::word_with(&lw, if kk::loan_shape(&lw) { self.russian().dictionary_stress(&lw) } else { None }),
                 Lang::Hy => hy::word(&lw),
+                Lang::Hyw => hy::word_western(&lw),
                 Lang::Ka => ka::word(&lw),
-                Lang::Vi => vi::word(&lw),
+                Lang::Vi | Lang::ViSouth | Lang::ViCentral => vi::word(&lw),
+                Lang::Th => th::word(&lw),
+                Lang::Lo => lo::word(&lw),
+                Lang::My => my::word(&lw),
+                Lang::Km => km::word(&lw),
                 Lang::Ko => ko::word(&lw),
-                Lang::Ja => String::new(),
+                Lang::Ja | Lang::Zh | Lang::ZhTw | Lang::Yue => String::new(),
+                Lang::Rules(i) => {
+                    let r = ruleset::entry(i).rules();
+                    match r.spelling_target() {
+                        Some(l) => {
+                            let w = r.word(lw);
+                            self.read_word(&w, &w, l, outs)
+                        }
+                        None => r.word(&lw),
+                    }
+                }
             }
     }
 
@@ -1572,7 +1894,8 @@ impl G2p {
         if let Some(v) = self.dropped.lock().unwrap().get(&lang) {
             return v.clone();
         }
-        let sounds = |s: String| s.chars().filter(|c| c.is_alphabetic() && !matches!(c, 'ˈ' | 'ˌ' | 'ː' | 'ˑ')).collect::<String>();
+        // ʔ does not count: a Tagalog word list gives the probe word itself a final one
+        let sounds = |s: String| s.chars().filter(|c| c.is_alphabetic() && !matches!(c, 'ˈ' | 'ˌ' | 'ː' | 'ˑ' | 'ʔ')).collect::<String>();
         let mut scratch = Vec::new();
         let mut rd = |t: &str| sounds(self.read_word(t, t, lang, &mut scratch));
         // a dropped letter adds no sound; it may still shift a neighbour (a German vowel before it reads short)
@@ -1630,7 +1953,8 @@ impl G2p {
         }
         // a Latin-script word inside text of a non-Latin-script language (iPhone, KBS): the English engine reads it,
         // and the language's letter names (else English's) spell it when English has nothing
-        if lang.is_non_latin() && is_latin_word(w) && !(matches!(lang, Lang::Uk | Lang::El) && w.chars().count() == 1) {
+        let own = lang.rule_file().is_some_and(|e| e.rules().reads(w));
+        if !own && lang.is_non_latin() && is_latin_word(w) && !(matches!(lang, Lang::Uk | Lang::El) && w.chars().count() == 1) {
             let ph = self.english().word(w, outs);
             let ph = if ph.trim().is_empty() { spell::spell(w, lang).or_else(|| spell::spell(w, Lang::Es)).unwrap_or_default() } else { ph };
             outs.push(Out { ph, punct: String::new(), pause_after: false, src: w.to_lowercase(), cap: w.chars().next().is_some_and(char::is_uppercase) });
@@ -1639,7 +1963,7 @@ impl G2p {
         // a word written wholly in another script that a served language reads (a Cyrillic or Greek name in
         // Latin-script text, Hangul in Hindi text) is read by that language instead of being dropped
         // (a lone letter is a symbol or a label there: 2π, α β γ, γ rays)
-        if let Some(other) = script_lang(w).filter(|&o| o.implemented() && script_of(o) != script_of(lang.base()) && w.chars().filter(|c| c.is_alphabetic()).count() > 1) {
+        if let Some(other) = script_lang(w).filter(|&o| !own && o.implemented() && script_of(o) != script_of(lang.base()) && w.chars().filter(|c| c.is_alphabetic()).count() > 1) {
             {
                 let mut sub = Vec::new();
                 self.push_word(&mut sub, w, other);
@@ -1648,10 +1972,18 @@ impl G2p {
                 return;
             }
         }
+        // Chinese characters and kana, read by the Mandarin or Japanese engine when its dictionary is loaded
+        if let Some(other) = cjk_lang(w).filter(|&o| !own && !matches!(lang.base(), Lang::Ko | Lang::Ja | Lang::Zh | Lang::Yue) && self.missing_data(o).is_none()) {
+            let ph = handed_over(|| self.phonemize(w, other)).unwrap_or_default().trim_end_matches(['.', ',', '!', '?', ';', ':']).to_string();
+            if !ph.is_empty() {
+                outs.push(Out { ph, punct: String::new(), pause_after: false, src: w.to_string(), cap: false });
+                return;
+            }
+        }
         // letters of other Latin alphabets that this language's rules do not read keep their base letter
         let folded;
         let w = match lang.base() {
-            Lang::En | Lang::Ja | Lang::Ru | Lang::Uk | Lang::El | Lang::Ar | Lang::Bg => w,
+            Lang::En | Lang::Ja | Lang::Zh | Lang::Yue | Lang::Ru | Lang::Uk | Lang::El | Lang::Ar | Lang::Bg | Lang::Mk => w,
             l if l.is_non_latin() || !l.implemented() => w,
             // a lone letter the language has a name for (de ç, it ß, es ß) is spelled below, not folded
             _ if w.chars().count() == 1 && matches!(lang, Lang::Es | Lang::It | Lang::De | Lang::Pt | Lang::Fr) && spell::spell(w, lang).is_some_and(|s| !s.is_empty()) => w,
@@ -1672,6 +2004,8 @@ impl G2p {
             // composed form, so a + combining diaeresis is ä in the context rules too
             use unicode_normalization::UnicodeNormalization;
             w.to_lowercase().nfc().collect()
+        } else if let Some(e) = lang.rule_file() {
+            e.rules().lower(w)
         } else {
             w.to_lowercase()
         };
@@ -1681,6 +2015,7 @@ impl G2p {
                     // la h, la ñ: lower-case single consonants are letter names in languages with no one-letter words
                     || c.is_lowercase() && !"aeiouyàèìòùáéíóúâêôäöüãõ".contains(c) && matches!(lang, Lang::Es | Lang::It | Lang::De | Lang::Pt | Lang::Fr)
             });
+        let single_letter = single_letter && !lang.rule_file().is_some_and(|e| e.rules().listed(&lw));
         // fr l'ADN, d'EDF, qu'EDF: the elided article, then the acronym's letter names
         if lang == Lang::Fr {
             if let Some((pre, rest)) = w.split_once('\'') {
@@ -1713,10 +2048,10 @@ impl G2p {
     }
 }
 
-/// The ASCII digit for a Devanagari, Bengali, Gurmukhi, Gujarati, Odia, Tamil, Telugu, Kannada, Malayalam or Sinhala digit.
+/// The ASCII digit for an Arabic, Thai, Lao, Tibetan, Myanmar, Khmer, Mongolian, ... Devanagari, Bengali, Gurmukhi, Gujarati, Odia, Tamil, Telugu, Kannada, Malayalam or Sinhala digit.
 fn native_digit(c: char) -> Option<char> {
     let u = c as u32;
-    for base in [0x0966u32, 0x09E6, 0x0A66, 0x0AE6, 0x0B66, 0x0BE6, 0x0C66, 0x0CE6, 0x0D66, 0x0DE6] {
+    for base in [0x0660u32, 0x06F0, 0x07C0, 0x0E50, 0x0ED0, 0x0F20, 0x1040, 0x1090, 0x17E0, 0x1810, 0x1946, 0x19D0, 0x1B50, 0x1C50, 0xA8D0, 0xA9D0, 0xAA50, 0xABF0, 0x0966, 0x09E6, 0x0A66, 0x0AE6, 0x0B66, 0x0BE6, 0x0C66, 0x0CE6, 0x0D66, 0x0DE6] {
         if (base..base + 10).contains(&u) {
             return char::from_digit(u - base, 10);
         }
@@ -1740,6 +2075,36 @@ fn fold_letter(c: char) -> Option<String> {
     (b != c && b.is_ascii_alphabetic()).then(|| b.to_string())
 }
 
+thread_local! {
+    static HANDED_OVER: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+
+/// Runs `f`, the reading of a word by another engine; `None` inside such a reading. The Mandarin and Japanese engines give what they
+/// cannot read (々 alone, a rare character) back to the English reader, which must not hand it over again.
+fn handed_over<T>(f: impl FnOnce() -> T) -> Option<T> {
+    struct Reset;
+    impl Drop for Reset {
+        fn drop(&mut self) {
+            HANDED_OVER.with(|h| h.set(false));
+        }
+    }
+    if HANDED_OVER.with(|h| h.replace(true)) {
+        return None;
+    }
+    let _reset = Reset;
+    Some(f())
+}
+
+/// The engine for a word of Chinese characters and kana: Japanese when it has kana, else Mandarin.
+fn cjk_lang(w: &str) -> Option<Lang> {
+    let kana = |c: char| matches!(c, '\u{3041}'..='\u{30ff}' | '\u{31f0}'..='\u{31ff}' | '\u{ff66}'..='\u{ff9f}');
+    let han = |c: char| matches!(c, '々' | '〇' | '\u{3400}'..='\u{4dbf}' | '\u{4e00}'..='\u{9fff}' | '\u{f900}'..='\u{faff}' | '\u{20000}'..='\u{323af}');
+    if w.is_ascii() || !w.chars().all(|c| kana(c) || han(c)) {
+        return None;
+    }
+    Some(if w.chars().any(kana) { Lang::Ja } else { Lang::Zh })
+}
+
 /// The served language that reads a word written wholly in one non-Latin script (Cyrillic: Ukrainian, Kazakh,
 /// Mongolian or Belarusian when the word has a letter only that alphabet has, else Russian; Greek, Hangul, Georgian, Armenian, Ethiopic and the Indic scripts:
 /// their language). `None` for Latin, mixed scripts and scripts no served language reads (Han, kana, Arabic).
@@ -1747,8 +2112,11 @@ fn script_lang(w: &str) -> Option<Lang> {
     let mut found: Option<Lang> = None;
     for c in w.chars().filter(|c| c.is_alphabetic()) {
         let l = match c as u32 {
-            // Serbian/Macedonian and Tajik letters: no served reader
-            0x0400..=0x04FF if "ђћџљњјѓќѕӯҷҳӣЂЋЏЉЊЈЃЌЅӮҶҲӢ".contains(c) => return None,
+            // Tajik letters: no served reader
+            0x0400..=0x04FF if "ӯҷҳӣӮҶҲӢ".contains(c) => return None,
+            0x0400..=0x04FF if "ђћЂЋ".contains(c) => Lang::Sr,
+            0x0400..=0x04FF if "ѓќѕЃЌЅ".contains(c) => Lang::Mk,
+            0x0400..=0x04FF if "џљњјЏЉЊЈ".contains(c) => if matches!(found, Some(Lang::Mk)) { Lang::Mk } else { Lang::Sr },
             0x0400..=0x04FF if "әғқңұһӘҒҚҢҰҺ".contains(c) => Lang::Kk,
             0x0400..=0x04FF if "үөҮӨ".contains(c) => Lang::Mn,
             0x0400..=0x04FF if "ўЎ".contains(c) => Lang::Be,
@@ -1767,6 +2135,10 @@ fn script_lang(w: &str) -> Option<Lang> {
             0x0C80..=0x0CFF => Lang::Kn,
             0x0D00..=0x0D7F => Lang::Ml,
             0x0D80..=0x0DFF => Lang::Si,
+            0x0E00..=0x0E7F => Lang::Th,
+            0x0E80..=0x0EFF => Lang::Lo,
+            0x1000..=0x109F => Lang::My,
+            0x1780..=0x17FF => Lang::Km,
             _ => return None,
         };
         match found {
@@ -1775,6 +2147,7 @@ fn script_lang(w: &str) -> Option<Lang> {
             // і alone is Ukrainian unless the word has a Kazakh or Belarusian letter
             Some(Lang::Ru) if script_of(l) == 1 => found = Some(l),
             Some(Lang::Uk) if matches!(l, Lang::Kk | Lang::Be) => found = Some(l),
+            Some(Lang::Sr) if l == Lang::Mk => found = Some(l),
             Some(f) if script_of(f) == 1 && script_of(l) == 1 => {}
             Some(f) if f != l => return None,
             _ => {}
@@ -1783,14 +2156,32 @@ fn script_lang(w: &str) -> Option<Lang> {
     found
 }
 
+/// The scale words right after an amount (`$ 2,5 millones`, `$ 3 mil millones`, `R$ 2 mi`, `$ 5 Mio.`) and the token
+/// after them.
+fn scale_after(toks: &[Tok], from: usize, lang: Lang) -> (Vec<&'static str>, usize) {
+    let (mut words, mut end) = (Vec::new(), from);
+    while words.len() < 2 {
+        let k = end + usize::from(toks.get(end) == Some(&Tok::Sep));
+        let Some(Tok::Word(w)) = toks.get(k).filter(|_| k > end) else { break };
+        let Some(full) = num::scale_word(lang, w) else { break };
+        words.push(full);
+        end = k + 1;
+        // the period of an abbreviation inside a sentence
+        if !full.eq_ignore_ascii_case(w) && toks.get(end) == Some(&Tok::Punct('.')) && matches!(toks[end + 1..].iter().find(|t| !matches!(t, Tok::Sep)), Some(Tok::Word(w)) if w.starts_with(char::is_lowercase)) {
+            end += 1;
+        }
+    }
+    (words, end)
+}
+
 /// The writing system a language is read from (languages sharing one never hand words to each other).
 fn script_of(l: Lang) -> u8 {
     match l {
-        Lang::Ru | Lang::Uk | Lang::Be | Lang::Kk | Lang::Mn | Lang::Bg => 1,
+        Lang::Ru | Lang::Uk | Lang::Be | Lang::Kk | Lang::Mn | Lang::Bg | Lang::Mk | Lang::Sr | Lang::Hr | Lang::Bs => 1,
         Lang::El => 2,
         Lang::Ko => 3,
         Lang::Ka => 4,
-        Lang::Hy => 5,
+        Lang::Hy | Lang::Hyw => 5,
         Lang::Am | Lang::Ti => 6,
         Lang::Hi | Lang::Mr | Lang::Ne => 7,
         Lang::Bn => 8,
@@ -1801,8 +2192,37 @@ fn script_of(l: Lang) -> u8 {
         Lang::Kn => 13,
         Lang::Ml => 14,
         Lang::Si => 15,
-        Lang::Ja => 16,
+        Lang::Ja | Lang::Zh | Lang::ZhTw | Lang::Yue => 16,
+        Lang::Th => 19,
+        Lang::Lo => 20,
         Lang::Ar => 17,
+        Lang::My => 21,
+        Lang::Km => 22,
+        Lang::Rules(_) => match l.rule_file().map_or("Latn", |e| e.script) {
+            "Latn" => 0,
+            "Cyrl" => 1,
+            "Grek" => 2,
+            "Geor" => 4,
+            "Armn" => 5,
+            "Ethi" => 6,
+            "Deva" => 7,
+            "Beng" => 8,
+            "Guru" => 9,
+            "Gujr" => 10,
+            "Taml" => 11,
+            "Telu" => 12,
+            "Knda" => 13,
+            "Mlym" => 14,
+            "Sinh" => 15,
+            "Arab" => 17,
+            "Thai" => 19,
+            "Laoo" => 20,
+            "Mymr" => 21,
+            "Khmr" => 22,
+            "Hang" => 3,
+            "Jpan" | "Kana" | "Hira" => 16,
+            _ => 18,
+        },
         _ => 0,
     }
 }
@@ -1914,6 +2334,7 @@ fn prep_capital(lang: Lang, w: &str) -> bool {
         Lang::Hu => w == "S",
         // sl `v`, `s`, `z`, `k`, `h`
         Lang::Sl => matches!(w, "V" | "S" | "Z" | "K" | "H"),
+        Lang::Hr | Lang::Sr | Lang::Bs => matches!(w, "S" | "K"),
         _ => false,
     }
 }
@@ -1936,6 +2357,9 @@ pub fn default_engine() -> &'static G2p {
 /// `norm::abbrev` plus the dotted forms the pipeline needs that norm.rs does not carry: fr "av. J.-C." (wins over
 /// avenue), en dotted letter acronyms (`#` prefix: spelled as letter names, no stops).
 fn abbrev_key(lang: Lang, key: &str) -> Option<&'static str> {
+    if let Some(e) = lang.rule_file() {
+        return e.rules().abbrev(key);
+    }
     let extra = match (lang.base(), key) {
         (Lang::Fr, "av.j.-c" | "av.j.c") => Some("avant Jésus-Christ"),
         (Lang::Fr, "apr.j.-c" | "apr.j.c") => Some("après Jésus-Christ"),

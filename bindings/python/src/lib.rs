@@ -13,14 +13,9 @@ fn lang(l: &str) -> PyResult<polyg2p::Lang> {
     polyg2p::Lang::parse(l).ok_or_else(|| PyValueError::new_err(format!("unsupported language for the Rust core: {l}")))
 }
 
-/// Japanese without its dictionary would come back empty: raise instead, naming the missing or bad file.
+/// Japanese and Chinese without their dictionaries would come back empty: raise instead, naming the missing or bad file.
 fn ready(g: &polyg2p::G2p, l: polyg2p::Lang) -> PyResult<()> {
-    if l == polyg2p::Lang::Ja {
-        if let Err(why) = g.japanese_status() {
-            return Err(PyRuntimeError::new_err(format!("Japanese needs the Open JTalk dictionary as ja-dic/ in data_dir: {why}")));
-        }
-    }
-    Ok(())
+    g.missing_data(l).map_or(Ok(()), |why| Err(PyRuntimeError::new_err(why)))
 }
 
 #[pymethods]
@@ -59,12 +54,62 @@ impl Engine {
     }
 }
 
+/// Rows of the IPA inventory: (id, symbol, kind, description, status, canonical, in_espeak_vocab, espeak, unicode name).
+#[pyfunction]
+fn ipa_symbols() -> Vec<(u16, char, &'static str, &'static str, &'static str, &'static str, bool, &'static str, &'static str)> {
+    polyg2p::ipa::symbols().iter().map(|s| (s.id, s.symbol, s.kind.name(), s.description, s.status, s.canonical, s.in_espeak_vocab, s.espeak, s.name)).collect()
+}
+
+#[pyfunction]
+fn ipa_tokenize(text: &str) -> Vec<(String, &'static str)> {
+    polyg2p::ipa::tokenize(text).into_iter().map(|t| (t.text.to_string(), t.kind.name())).collect()
+}
+
+#[pyfunction]
+fn ipa_normalize(text: &str) -> String {
+    polyg2p::ipa::normalize(text)
+}
+
+#[pyfunction]
+fn ipa_to_espeak_vocab(text: &str) -> String {
+    polyg2p::ipa::to_espeak_vocab(text)
+}
+
+#[pyfunction]
+fn ipa_unknown(text: &str) -> Vec<(char, Option<String>)> {
+    polyg2p::ipa::unknown_symbols(text)
+}
+
+/// (class, description) of one phone, or ValueError saying why it is none.
+#[pyfunction]
+fn ipa_parse(phone: &str) -> PyResult<(&'static str, String)> {
+    polyg2p::ipa::parse(phone).map(|p| (p.class.name(), p.describe())).map_err(|e| PyValueError::new_err(format!("{phone}: {e}")))
+}
+
+#[pyfunction]
+fn ipa_encode(text: &str) -> Vec<u16> {
+    polyg2p::ipa::encode(text)
+}
+
+#[pyfunction]
+fn ipa_decode(ids: Vec<u16>) -> String {
+    polyg2p::ipa::decode(&ids)
+}
+
 #[pymodule]
 fn _polyg2p(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<Engine>()?;
-    let core: Vec<&str> = polyg2p::Lang::ALL.iter().filter(|l| l.implemented()).map(|l| l.code()).collect();
+    m.add_function(wrap_pyfunction!(ipa_symbols, m)?)?;
+    m.add_function(wrap_pyfunction!(ipa_tokenize, m)?)?;
+    m.add_function(wrap_pyfunction!(ipa_normalize, m)?)?;
+    m.add_function(wrap_pyfunction!(ipa_to_espeak_vocab, m)?)?;
+    m.add_function(wrap_pyfunction!(ipa_unknown, m)?)?;
+    m.add_function(wrap_pyfunction!(ipa_parse, m)?)?;
+    m.add_function(wrap_pyfunction!(ipa_encode, m)?)?;
+    m.add_function(wrap_pyfunction!(ipa_decode, m)?)?;
+    let core: Vec<&str> = polyg2p::Lang::every().into_iter().filter(|l| l.implemented()).map(|l| l.code()).collect();
     m.add("CORE_LANGS", core)?;
-    let all: Vec<&str> = polyg2p::Lang::ALL.iter().map(|l| l.code()).collect();
+    let all: Vec<&str> = polyg2p::Lang::every().into_iter().map(|l| l.code()).collect();
     m.add("ALL_LANGS", all)?;
     Ok(())
 }

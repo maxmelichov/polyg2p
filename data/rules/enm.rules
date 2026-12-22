@@ -1,0 +1,312 @@
+// Middle English of London about 1400 (the reading pronunciation used for Chaucer), before the Great Vowel Shift.
+// Letter values written from general knowledge, no source opened; checked against the dev part of
+// enm_latn_broad.
+// What the spelling does not show, and what this file does:
+// - length: long before one consonant and a vowel, short before two; ee oo are long
+// - e o long close or open ([eː ɛː], [oː ɔː]): open, close for ee, oo and before n m p
+// - final -e is read [ə] (poets drop it before a vowel)
+// - g before e i is [dʒ] in French words and [ɡ] in native ones: by word beginnings and endings
+// Numbers: the Wiktionary number module for Middle English (thrittene … nyntene, thritty, eightety, nynty, thousend,
+// milioun); the unit stands first in 21 to 99.
+name = Middle English
+alias = me-en
+script = Latn
+gold = enm_latn_broad
+decimal = poynt
+thousands = ,
+minus = lasse
+
+[classes]
+V = a e i o u y æ
+C = b c d f g h j k l m n p q r s t þ v w x z ȝ ð
+LC = b d f g h j k l m n p r s t v w x z θ ð ʃ t͡ʃ d͡ʒ
+PV = a aː ɛ ɛː eː i iː ɔ ɔː oː u uː ə i̯ u̯ y
+PC = b d f ɡ h j k l m n ŋ p r s t v w x z θ ð ʃ t͡ʃ d͡ʒ
+
+[pre]
+' > 0
+ð > þ
+th > þ
+ȝt > ght
+ȝ > y / #_
+ȝ > gh
+æ > e
+uu > w
+// i written y, v written u and u written v
+vv > w
+v > u / #_{C}
+v > u / {C}_{C}
+u > v / {V}_e
+y > i / {C}_{C} | #_{C}
+j > i / {C}_{C}
+qu > kw
+q > k
+// spellings of [ʃ]
+ssh > sch
+ssch > sch
+sh > sch
+
+[map]
+a > a
+a > aː / _{C}e?(nes|nesse|les|ly|ful|schipe|hed|hede|yng|ing|ynge|inge)#
+a > aː / _{C}{V}{C}*# | _ble | _{C}e({C}|ss|st)+(e|y)?# | _(c|t)io | _{C}e(l|n|f|m)
+a > au̯ / _u
+aa > aː
+ai > æi̯
+ay > æi̯
+au > au̯
+aw > au̯
+aun > au̯ n
+awe > au̯ ə / _#
+b > b
+bb > b
+c > k
+c > s / _[eiy]
+cc > k
+cch > t͡ʃ
+ch > t͡ʃ
+tch > t͡ʃ
+ck > k
+cioun > s i uː n
+sioun > s i uː n
+tioun > s i uː n
+cion > s i uː n
+sion > s i uː n
+sioun > z i uː n / {V}_
+ccioun > k s i uː n
+ccion > k s i uː n
+cious > s i uː s
+cien > s i ɛ n
+d > d
+dd > d
+dg > d͡ʒ
+e > ɛ
+e > eː / {V}{C}+[iye]t_# | {V}{C}*{V}{C}+[nl]t_#
+e > eː / _[mnp]e?(nes|nesse|les|ly|ful|schipe|hed|hede|yng|ing|ynge|inge)#
+e > ɛː / _{C}e?(nes|nesse|les|ly|ful|schipe|hed|hede|yng|ing|ynge|inge)#
+e > ɛː / l_s#
+e > ə / {V}{C}+_#  | {V}{C}+_r{C}{V} | {V}{C}+_(n|l|r|s|þ|st|ns|rs|m)# | {V}{C}+_({C}|s[pt]|r{C}|sch){V}
+e > ɛː / h_(d|de)# | n_[td]e#
+e > eː / _ch(e|en|es)#
+e > eː / _[mnp]{V}{C}*# | #{C}*_#
+e > ɛː / _{C}{V}{C}*# | _{C}e({C}|ss|st)+(e|y)?# | _(c|t)io
+e > ɛ / {V}{C}+_(d|s|t|nt|nce|ment|l|sse|ste)#
+e > ə / [aou][iyuw]_(n|r|l|s)?#
+ea > ɛː
+ee > eː
+ei > æi̯
+ey > æi̯
+ey > æi̯ / _#
+eu > iu̯
+ew > iu̯
+ewe > iu̯ ə / _#
+eo > eː
+es > ɛ s / {C}_# | {V}_#
+f > f
+ff > f
+g > ɡ
+g > d͡ʒ / {V}_[ei]# | [nr]_[ei] | #_e[aeomrs] | #_[iy][aou] | #_ent
+g > ɡ / #_[iy] | in_[eiy] | on_e
+ge > d͡ʒ / _[ao]
+gg > ɡ
+gg > d͡ʒ / [ei]_e
+gh > x
+gh > ɡ / #_
+gn > ɡ n
+h > h
+h > 0 / _(our|on[eou]|er[be]|ospit|eir|eritage|umo) | {C}_#
+i > i
+i > i / _{C}(er|el|y) | {V}{C}+_te# | (sch|sh)_pe# | {V}{C}+_{C}ie#
+i > iː / _{C}e?(nes|nesse|les|ly|ful|schipe|hed|hede|yng|ing|ynge|inge)#
+i > iː / _{C}{V}{C}*# | _# | _(ld|nd|mb)
+i > i / {V}{C}+_{C}+[ei] | _{C}+ing
+ie > eː
+ie > iː ə / _#
+ie > iː ə / {C}_(n|s|þ|r)#
+iu > iu̯
+j > d͡ʒ
+k > k
+kk > k
+l > l
+ll > l
+m > m
+mm > m
+n > n
+nn > n
+ng > ŋ ɡ
+nge > n d͡ʒ ə / [aue]_#
+nk > ŋ k
+o > ɔ
+o > ɔː / _{C}e?(nes|nesse|les|ly|ful|schipe|hed|hede|yng|ing|ynge|inge)#
+o > ɔː / _{C}{V}{C}*# | _(ld|rd|rn) | #{C}*_# | _{C}e({C}|ss|st)+(e|y)?# | _(c|t)io
+o > u / s_m
+o > u / _(m[be]|n[gnk]|v[e]) | (w|s)_[nl]
+oa > ɔː
+oe > ɔː
+oi > ɔi̯
+oy > ɔi̯
+oo > oː
+oo > ɔː / _(n|st|k)
+ou > uː
+ow > uː
+ou > ɔu̯ / _(gh|x)
+ow > ɔu̯ / (kn|bl|gr|thr|þr|sn|cr|l|m|s)_ | _[le]
+our > uː r
+ous > uː s
+p > p
+pp > p
+ph > f
+r > r
+rr > r
+rh > r
+s > s
+s > z / {V}_{V}
+ss > s
+sc > s / _[eiy]
+sch > ʃ
+t > t
+tt > t
+þ > θ
+þ > ð / {V}_{V} | {V}_[mr] | r_{V}
+þþ > θ
+u > u
+u > iu̯ / _{C}[eiyaou]{C}* | _#
+u > u / _(m|n|s)e
+ue > iu̯ ə / _#
+ui > ui̯
+uy > ui̯
+v > v
+v > f / _#
+w > w
+w > u̯ / {V}_{C}
+wh > h w
+x > k s
+x > ɡ z / #e_[aeiou]
+y > j / #_{V} | {V}_{V}
+y > iː
+y > i / _{C}{C} | _{C}(er|el|y) | {V}{C}+_te#
+y > iː / _{C}e?(nes|nesse|les|ly|ful|schipe|hed|hede|yng|ing|ynge|inge)#
+y > i / _ng
+z > z
+zz > z
+
+[stress]
+-1 uː / {PV}{*}*_(n|r|s)#
+-1 eː / {PV}{*}*_#
+-1 / {PV}{*}*_u̯?[nt]sə#
+-2 aː / _d͡ʒə#
+-2 aː / _b(ə)?l(ə)?#
+-2 i / {PV}{*}*_u̯rə#
+2 / #(bi|bɛ|jɛ|fɔr|ɛn|ɛm|dɛ|rɛ|a){PC}+_{*}*{PC}
+initial
+
+[words]
+the ðə
+þe ðə
+that ðˈat
+þat ðˈat
+this ðˈis
+i ˈiː
+y ˈiː
+ich ˈit͡ʃ
+and and
+of ɔf
+to tɔ
+in in
+ne nə
+a a
+an an
+is ˈis
+his hˈis
+he hˈeː
+she ʃˈeː
+sche ʃˈeː
+me mˈeː
+we wˈeː
+ye jˈeː
+be bˈeː
+my mˈiː
+thy ðˈiː
+thou ðˈuː
+thee ðˈeː
+they ðˈæi̯
+hem hˈɛm
+hir hˈir
+hire hˈirə
+so sˈɔː
+no nˈɔː
+wo wˈɔː
+two twˈɔː
+oon ˈɔːn
+on ɔn
+for fɔr
+min mˈiːn
+thin ðˈiːn
+wif wˈiːf
+lif lˈiːf
+whan hwˈan
+thanne ðˈanə
+ther ðˈɛːr
+wher hwˈɛːr
+shal ʃˈal
+schal ʃˈal
+god ɡˈɔd
+good ɡˈoːd
+love lˈuvə
+come kˈumə
+some sˈumə
+sone sˈunə
+wolde wˈɔldə
+sholde ʃˈɔldə
+yen ˈiːən
+seye sˈæi̯ə
+theologie tɛɔlɔd͡ʒˈiːə
+herte hˈɛrtə
+erthe ˈɛrðə
+fader fˈadər
+moder mˈoːdər
+hath hˈaθ
+hadde hˈadə
+have hˈavə
+
+[clitics]
+the þe and of to in ne a an on for with by
+
+[num]
+0: nought
+1: oon
+2: two
+3: three
+4: foure
+5: fyve
+6: sixe
+7: sevene
+8: eighte
+9: nyne
+10: ten
+11: elleven
+12: twelf
+13: thrittene
+14: fourtene
+15: fiftene
+16: sixtene
+17: seventene
+18: eightetene
+19: nyntene
+20: [>> and ]twenty
+30: [>> and ]thritty
+40: [>> and ]fourty
+50: [>> and ]fifty
+60: [>> and ]sixty
+70: [>> and ]seventy
+80: [>> and ]eightety
+90: [>> and ]nynty
+100: << hundred[ and >>]
+1000: << thousend[ and >>]
+1000000: << milioun[ and >>]
+
+[symbols]
+& = and
+⁊ = and
+% = in the hundred
+£ = pound

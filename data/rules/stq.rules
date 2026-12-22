@@ -1,0 +1,240 @@
+// Saterland Frisian (Seeltersk), the East Frisian of the Saterland, in the spelling of Marron C. Fort.
+// Letter values written from general knowledge, no source opened; checked against the dev part of
+// stq_latn_broad and wikt_stq.
+// The spelling is close to phonemic: long and short ie uu are told apart by the accent (íe úu long, ie uu short), oa ää öä are
+// long open vowels, ou au äi are the diphthongs. What it does not show: vowels in open syllables are long; final b d g v z keep
+// their voice only partly (written forms are read, final g is [x] after a short vowel); s and z are [s].
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Saterland Frisian" (M. C. Fort), to
+// 2000; Million, Milliarde as in the Saterland Frisian Wikipedia.
+name = Saterland Frisian
+alias = saterfrisian
+script = Latn
+gold = stq_latn_broad wikt_stq
+minus = minus
+
+[classes]
+V = a e i o u y ä ö ü é í ú ó á
+C = b c d f g h j k l m n p q r s t v w x z ß
+PV = a aː ɛ ɛː eː ə ɪ i iː ɔ ɔː oː ʊ u uː œ œː øː ʏ y yː
+PC = b d ɣ x f h j k l m n ŋ p r s t v z ʃ
+
+[pre]
+[âàāá] > á
+[êèē] > é
+[îìī] > í
+[ôòō] > ó
+[ûùū] > ú
+' > 0
+’ > 0
+ß > ss
+eeë > eejë
+ë > e / e_
+
+[map]
+a > a
+a > aː / _{C}{V} | _sj{V}
+á > aː
+aa > aː
+aai > aː i̯
+ai > aː i̯
+aj > aː i̯
+au > aː u̯
+auw > aː u̯
+ä > ɛ
+ä > ɛː / _{C}{V}
+ää > ɛː
+äi > ɛ ɪ̯
+äiv > ɛ ɪ̯ v
+äu > ɔ y̯
+ääu > ɛː u̯
+b > b
+bb > b
+c > k
+c > ts / _[eiäy]
+ch > x
+ch > ʃ / #_
+ck > k
+chs > k s
+d > d
+dd > d
+e > ɛ
+e > ə / {V}{C}+_{C}*# | {V}{C}+_{C}+{V} | {V}{C}+_{C}+(je|ge|st|sk) | (äi|oai|au|uu|ee|oo)_{C}*# | #(d|j|z|n|h|m)_# | #_r#
+e > ə / #(b|f)_r?{C}+{V}{C}+{V} | #g_{C}{V}{C}+{V} | #f_r{C}+ | #kn?_nt
+e > eː / _{C}{V}
+e > ə / #(b|f)_r?{C}+{V}{C}+{V} | #g_{C}{V}{C}+{V} | #f_r{C}+
+e > ə / [aeou][iu]_ | {V}w_
+é > eː
+ee > eː
+eeu > eː u̯
+eeuw > eː u̯
+eeuwe > eː u̯ ə
+eei > eː i̯
+ei > ɛ ɪ̯
+eu > ɔ y̯
+f > f
+ff > f
+g > ɣ
+gg > ɣ
+gs > x s
+ng > ŋ
+ng > n ɣ / #uu_ | #ie_
+nk > ŋ k
+nk > n k / #kann?ie_
+h > h
+i > ɪ
+i > iː / _{C}{V}
+i > ɪ / _(sj|ng|g) | {V}{C}+_
+i > i / _{V}
+í > iː
+íe > iː
+ie > i
+ie > i ə / {V}{C}+_#
+ieu > i u̯
+íeu > iː u̯
+ieuw > i u̯
+íeuw > iː u̯
+j > j
+k > k
+kk > k
+l > l
+ll > l
+m > m
+mm > m
+n > n
+nn > n
+o > ɔ
+o > oː / _{C}{V} | #{C}+_# | #(l|m|s|tr|k|n|d|dw|skj|hw|w|sk)j?_#
+ó > oː
+oa > ɔː
+oai > ɔː ɪ̯
+oe > øː
+oi > ɔ y̯
+ooi > oː i̯
+oo > oː
+ou > oː u̯
+ouw > oː u̯
+ö > œ
+ö > øː / _{C}{V}
+öi > œː i̯
+öä > œː
+öö > øː
+ööi > øː i̯
+öäu > œː u̯
+p > p
+pp > p
+ph > f
+q > k
+qu > k v
+r > r
+rr > r
+s > s
+ss > s
+sch > ʃ
+sk > s k
+t > t
+tt > t
+th > t
+tz > t s
+tsch > t ʃ
+u > ʊ
+u > u / _{C}{V} | _#
+u > ʊ / _{C}{C}
+ú > uː
+uu > u
+úu > uː
+uui > uː i̯
+uu > uː / _r#
+ü > ʏ
+ü > y / _{C}{V}
+üü > yː
+üüi > yː i̯
+v > v
+v > f / _#
+w > v
+wr > v r
+x > k s
+y > y
+z > s
+
+[stress]
+2 / #(bə|fər|ɣə|ʊnd|oːu̯){PC}+_{*}*{PC}
+initial
+
+[clitics]
+die ju dät do un in tou fon mäd as is en n
+
+[letters]
+a = aː
+b = beː
+c = tseː
+d = deː
+e = eː
+f = ɛf
+g = ɣeː
+h = haː
+i = iː
+j = jɔt
+k = kaː
+l = ɛl
+m = ɛm
+n = ɛn
+o = oː
+p = peː
+q = kuː
+r = ɛr
+s = ɛs
+t = teː
+u = uː
+v = fau̯
+w = veː
+x = ɪks
+y = ypsilɔn
+z = tsɛt
+
+[num]
+0: nul
+1: een
+2: two
+3: trjo
+4: fjauer
+5: fieuw
+6: säks
+7: sogen
+8: oachte
+9: njugen
+10: tjoon
+11: alven
+12: tweelich
+13: trättien
+14: fjautien
+15: füüftien
+16: säkstien
+17: soogentien
+18: achtien
+19: njuugentien
+20: [>>-un-]twintich
+30: [>>-un-]trüütich
+40: [>>-un-]fjautich
+50: [>>-un-]füüftich
+60: [>>-un-]säkstich
+70: [>>-un-]soogentich
+80: [>>-un-]tachentich
+90: [>>-un-]njuugentich
+100: hunnert[ >>]
+200: << hunnert[ >>]
+1000: duusend[ >>]
+2000: << duusend[ >>]
+1000000: << millione[ >>]
+1000000000: << milliarde[ >>]
+
+[symbols]
+% = prozänt
+& = un
++ = plus
+€ = euro
+$ = dollar
+° = groad
+
+[abbrev]
+z.b. = tou'n biespil
+usw. = un so wieder

@@ -1,0 +1,19 @@
+// Central Nahuatl (Tlaxcala, Puebla, Morelos) in both spellings that are in use: the traditional one (c / qu, cu, hu,
+// z, tz) and the modern one of the schools (k, kw / ku, w / u, s, ts). Built on nci.rules. h is the glottal stop, j the
+// fricative [h] that part of the dialects have instead.
+// Letter values written from general knowledge, no source opened; checked against the dev part of nhn_latn_broad.
+name = Central Nahuatl
+alias = ngu ncx nhm nhe nhw nch
+script = Latn
+thousands = ,
+include = nci
+gold = nhn_latn_broad
+status = indicative
+apostrophe = ʼ
+minus = menos
+
+[map]
+ku > kʷ / _[aei]
+kw > kʷ
+u > w / _[aeio]
+· > 0

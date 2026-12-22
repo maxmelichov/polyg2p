@@ -386,6 +386,7 @@ struct Block {
 }
 
 /// Logits for one window: `[len, n]` row-major per head.
+#[derive(Default)]
 pub struct Logits {
     pub cons: Vec<f32>,
     pub vow: Vec<f32>,

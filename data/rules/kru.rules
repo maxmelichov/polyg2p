@@ -1,0 +1,114 @@
+// Kurukh (Kurux, Oraon), Devanagari, the North Dravidian language of Jharkhand, Chhattisgarh and Odisha.
+// Sources: en.wikipedia.org Kurukh_language (read 2026-12-22): sounds; ख़ is x, five vowels short and long. Number words:
+// M. S. Andronov in E. Chan, "Numeral Systems of the World's Languages" (1 to 30, tens, 100, 1000). The loss of the inherent
+// vowel follows Hindi; that, the length of e and o and the glottal stop between vowels are checked only on the dev part of
+// the gold; the stress (first syllable) is not from a source.
+// Not written: the lost inherent vowels; ए ओ are long, but short before two consonants, except in infinitives in -ना.
+name = Kurukh
+alias = kurukh kurux oraon kru-deva
+script = Deva
+thousands = ,
+gold = kru_deva_narrow
+status = indicative
+
+[classes]
+C = क ख ग घ ङ च छ ज झ ञ ट ठ ड ढ ण त थ द ध न प फ ब भ म य र ल व श ष स ह ख़ ड़ ढ़ ज़ फ़ क़ ग़
+P = k kʰ ɡ ɡʱ ŋ t͡ʃ t͡ʃʰ d͡ʒ d͡ʒʱ ɲ ʈ ʈʰ ɖ ɖʱ n t tʰ d dʱ n p pʰ b bʱ m j ɾ l w ʃ ʃ s h x ɽ ɽʱ d͡ʒ pʰ k ɡ
+M = ा ि ी ु ू े ै ो ौ
+S = {M} ृ ॉ ्
+K = k kʰ ɡ ɡʱ ŋ t͡ʃ t͡ʃʰ d͡ʒ d͡ʒʱ ɲ ʈ ʈʰ ɖ ɖʱ ɳ t tʰ d dʱ n p pʰ b bʱ m j ɾ l w ʃ s h x ɽ ɽʱ
+O = a aː i iː u uː e eː o oː ə
+N = ã ãː ĩ ĩː ũ ũː ẽ ẽː õ õː ã
+V = {O} {N}
+
+[text]
+[‌‍] > 0
+
+[map]
+अ > a
+आ > aː
+इ > i
+ई > iː
+उ > u
+ऊ > uː
+ऋ > ɾi
+ए > eː
+ऐ > ai
+ओ > oː
+औ > au
+// two vowels are kept apart by a glottal stop
+अ > ʔa / ({M}|{C}|[अआएओ])_
+आ > ʔaː / ({M}|{C}|[अआएओ])_
+ए > ʔeː / ({M}|{C}|[अआएओ])_
+ओ > ʔoː / ({M}|{C}|[अआएओ])_
+ा > aː
+ि > i
+ी > iː
+ु > u
+ू > uː
+ृ > ɾi
+े > eː
+ै > ai
+ो > oː
+ौ > au
+ॉ > oː
+् > 0
+ँ > X
+ः > h
+ं > ŋ
+ं > n / _[चछजझतथदध]
+ं > ɳ / _[टठडढ]
+ं > m / _[पफबभम]
+ं > X / _[सशहयरलव]
+ञ > ɲ
+न > ɲ / _्[चछजझ]
+न > ɳ / _्[टठडढ]
+// व after u is not heard; it ends a diphthong after a
+व > 0 / [ुू]_
+{C} > {P}
+{C} > {P}ə / _~{S}
+
+[post]
+{O}X > {N}
+X > 0
+n > ɲ / _(t͡ʃ|t͡ʃʰ|d͡ʒ|d͡ʒʱ)
+// the inherent vowel: dropped at the end, and between VC and CV from the right
+ə > 0 / {V}{K}_# | {V}{K}{K}_#
+// the stem of an infinitive ends in its consonants (ओक्कना okknaː, अलखना alkʰnaː)
+ə > 0 / {K}_naː#
+ə << 0 / {V}{K}_{K}{V} | {V}{K}_{K}naː# | {V}{K}_{K}ɾnaː#
+ə > 0 / {V}[nmɳɲŋ][pbtdʈɖkɡt͡ʃd͡ʒ]_{K}{V}
+ə > a
+w > u / a_~{V}
+// e and o before two consonants
+eː > e / _{K}{K}
+oː > o / _{K}{K}
+e > eː / _~n{K}naː#
+o > oː / _~n{K}naː#
+eː > e / _j
+oː > o / _j
+
+[stress]
+initial
+
+[num]
+1: ओंड
+2: एंड
+3: मूंद
+4: नाख़
+5: पंचे
+6: सोय
+7: साय
+8: आख़
+9: नाय
+10: दोय[ >>]
+20: एंडोय[ >>]
+30: मूंदोय[ >>]
+40: नाख़दोय[ >>]
+50: पनदोय[ >>]
+60: सोयदोय[ >>]
+70: सायदोय[ >>]
+80: आख़दोय[ >>]
+90: नायदोय[ >>]
+100: << दयदोय[ >>]
+1000: << हजार[ >>]

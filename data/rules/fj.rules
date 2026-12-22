@@ -1,0 +1,150 @@
+// Fijian (Na vosa Vakaviti), the standard based on Bau.
+// Sources: Wikipedia "Fijian language" (phonology, stress, orthography); omniglot.com, numbers in Fijian.
+// b d q dr are prenasalised stops and written mb nd ŋɡ ɳɖ here; c is ð, g is ŋ, v is β, j is t͡ʃ; ti, di are t͡ʃi, nd͡ʒi.
+// Vowel length is phonemic but not written in ordinary texts (macrons only in dictionaries and grammars).
+name = Fijian
+alias = fij fj-fj
+script = Latn
+gold = wikt_fj
+status = indicative
+apostrophe = ʼ
+decimal = pointe
+thousands = ,
+minus = kautani
+
+[classes]
+V = a e i o u ā ē ī ō ū á é í ó ú
+L = aː eː iː oː uː
+S = i̯ u̯ e̯ o̯
+N = a e i o u aː eː iː oː uː
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+ā > aː
+ē > eː
+ī > iː
+ō > oː
+ū > uː
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+// falling diphthongs, one syllable; three vowels are read from the left (ai-a, au-i)
+ai > a i̯
+āi > aː i̯
+au > a u̯
+āu > aː u̯
+ei > e i̯
+ēi > eː i̯
+eu > e u̯
+ēu > eː u̯
+oi > o i̯
+ōi > oː i̯
+ou > o u̯
+ōu > oː u̯
+b > m b
+mb > m b
+c > ð
+d > n d
+d > n d͡ʒ / _[iī]
+nd > n d
+dr > ɳ ɖ
+nr > ɳ ɖ
+f > f
+g > ŋ
+h > h
+j > t͡ʃ
+k > k
+l > l
+m > m
+n > n
+p > p
+q > ŋ ɡ
+ng > ŋ
+r > r
+s > s
+t > t
+t > t͡ʃ / _[iī]
+v > β
+w > w
+y > j
+x > k s
+z > s
+ʼ > ʔ
+- > 0
+
+[stress]
+// the last syllable when it is long or a diphthong, else the one before it (the mora next to the last)
+final {L}
+final / _{S}#
+penult
+
+[clitics]
+na a e ko i o ni kei sa me ka
+
+[words]
+km kilomˈita
+kg kˈilo
+
+[num]
+0: saiva
+1: dua
+2: rua
+3: tolu
+4: vā
+5: lima
+6: ono
+7: vitu
+8: walu
+9: ciwa
+10: tini[ ka >>]
+20: <<sagavulu[ ka >>]
+100: dua na drau[ >%r>]
+200: << na drau[ >%r>]
+1000: dua na udolu[ >%r>]
+2000: << na udolu[ >%r>]
+1000000: dua na milioni[ >%r>]
+2000000: << na milioni[ >%r>]
+%r
+0: ka =%main=
+10: =%main=
+
+[symbols]
+% = na pasede
+& = kei
+$ = dola
+€ = euro
+£ = paudi
+
+[letters]
+a = ej
+b = bi
+c = si
+d = di
+e = i
+f = ef
+g = d͡ʒi
+h = ejt͡ʃ
+i = aj
+j = d͡ʒej
+k = kej
+l = el
+m = em
+n = en
+o = ow
+p = pi
+q = kju
+r = ar
+s = es
+t = ti
+u = ju
+v = vi
+w = dabolju
+x = eks
+y = waj
+z = zi

@@ -1,0 +1,279 @@
+// Assamese, the standard of eastern (upper) Assam. Eight vowels i u ʊ e o ɛ ɔ a, no length; dentals and retroflexes
+// are one alveolar series, চ ছ are s, জ ঝ য z, শ ষ স x.
+// Sources: en.wikipedia.org Assamese_language (read 2026-12-22): letter values, vowel harmony, the loss of the final
+// ɔ. What it does not give (conjuncts with ব and য, the values of য়, the stress) is general knowledge, checked only
+// on the dev part of the gold. Number words: AI4Bharat indic-numtowords (MIT). Symbols: Unicode CLDR; টকা and
+// ঋণাত্মক as in Tatoeba sentences, দশমিক as in CLDR Bengali.
+// Not written: the inherent vowel (dropped at the end after one consonant, kept elsewhere) and the harmony that raises
+// ɔ ɛ ʊ to o e u before i or u of the next syllable; the apostrophe (ল'ৰা) marks o.
+name = Assamese
+alias = asm as-in
+script = Beng
+gold = asm_beng_broad
+decimal = দশমিক
+thousands = ,
+minus = ঋণাত্মক
+
+[classes]
+C = ক খ গ ঘ ঙ চ ছ জ ঝ ঞ ট ঠ ড ঢ ণ ত থ দ ধ ন প ফ ব ভ ম য ৰ র ল ৱ শ ষ স হ ড় ঢ় য়
+P = k kʰ ɡ ɡʱ ŋ s s z zʱ n t tʰ d dʱ n t tʰ d dʱ n p pʰ b bʱ m z ɹ ɹ l w x x x ɦ ɹ ɹʱ j
+// signs that take the place of the inherent vowel
+S = া ি ী ু ূ ৃ ে ৈ ো ৌ ্ ়
+K = k kʰ ɡ ɡʱ ŋ s z zʱ n t tʰ d dʱ p pʰ b bʱ m ɹ l w x ɦ ɹʱ j
+V = i u ʊ e o ɛ ɔ a ĩ ũ ʊ̃ ẽ õ ɔ̃ ã
+O = i u ʊ e o ɛ ɔ a
+N = ĩ ũ ʊ̃ ẽ õ ẽ ɔ̃ ã
+// aspirates and their first half when long
+H = kʰ ɡʱ tʰ dʱ pʰ bʱ zʱ
+U = k ɡ t d p b z
+G1 = ক খ গ ট ঠ ণ ত থ দ ধ ন ল
+G2 = ক্ক ক্খ গ্গ ট্ট ট্ঠ ণ্ণ ত্ত ত্থ দ্দ দ্ধ ন্ন ল্ল
+D = ক খ গ ঘ চ ছ জ ঝ ট ঠ ড ঢ ণ ত থ দ ধ ন প ফ ব ভ ম ৰ ল শ ষ স
+
+[pre]
+// ব্যৱহাৰ is read with ɛ
+ব্য > বে / #_~{S}
+’ > '
+‘ > '
+ʼ > '
+ৰ্য্য > ৰ্জ
+ৰ্য > ৰ্জ
+// a consonant with ব is that consonant, long after a vowel (বিশ্ব bissɔ, স্বৰ sɔɹ); ব is read after ম ব ৰ
+্ৱ > ্ব
+{D}্ব > {D} / #_ | ্_
+শ্ব > শ্শ
+ষ্ব > শ্শ
+স্ব > শ্শ
+{G1}্ব > {G2}
+
+[map]
+অ > ɔ
+অ' > o
+আ > a
+ই > i
+ঈ > i
+উ > u
+ঊ > u
+ই > ɪ̯ / [ােোআএওঅ]_ | {C}_ | ঁ_
+উ > ʊ̯ / [ােোআএওঅ]_ | {C}_ | ঁ_
+ঋ > ɹi
+ঌ > li
+এ > ɛ
+ঐ > oɪ̯
+ও > ʊ
+ঔ > oʊ̯
+া > a
+ি > i
+ী > i
+ু > u
+ূ > u
+ৃ > ɹi
+ে > ɛ
+ৈ > oɪ̯
+ো > ʊ
+ো' > o
+ে' > e
+ৌ > oʊ̯
+ং > ŋ
+ঃ > 0
+ঃ > ɦ / _#
+ঁ > X
+ৎ > t
+্ > 0
+য > jɔ / ্_~{S}
+য > j / ্_
+// য় is a glide after a ɔ u, nothing after i and ɛ
+য় > ɔ / [িী]_~{S}
+য় > 0 / [ইঈএিীে]_
+ঞা > a / ি_
+// conjuncts
+ক্ষ > kʰ
+ক্ষ > kʰɔ / _~{S}
+জ্ঞ > ɡj
+জ্ঞ > ɡjɔ / _~{S}
+শ > s / _্
+ষ > s / _্
+স > s / _্
+শ > s / ্_{S}
+ষ > s / ্_{S}
+স > s / ্_{S}
+স > sɔ / [কপটতনশ]্_~{S}
+শ > sɔ / [শচ]্_~{S}
+শ > x / ৰ্_{S}
+ষ > x / ৰ্_{S}
+// loanwords end in these clusters without a vowel
+ট > t / [ৰলণন]্_#
+চ > s / ঞ্_#
+ক > k / ং_#
+ড > d / ল্_# | [েউ]ণ্_#
+// the letter by itself carries ɔ
+{C} > {P}
+{C} > {P}ɔ / _~{S}
+{C}' > {P}o
+
+[post]
+{O}X > {N}
+X > 0
+// a consonant with য after a vowel is long and leaves an i glide before it (অন্য ɔɪnnɔ, মৃত্যু mɹittu)
+ɡj > ɡɡ / {V}_
+0 > ɪ̯ / {V}_{K}j{V}
+i ɪ̯ > i
+{K}j > {K}{K:1} / (i|ɪ̯)_{V}
+{H}{H} > {U}{H}
+// ৱ and য় between vowels
+w > 0 / [uʊũʊ̃]_ | [aã]_ɔ{*}
+// the future ending -িব keeps its vowel (কৰিব koɹibɔ), other words lose it after a single consonant
+ibɔ > ibɔ̆ / {K}_#
+ɔ > 0 / {V}{K}_# | [ɪ̯ʊ̯]{K}_# | {V}j_#
+ɔ̆ > ɔ
+// before the second part of numerals, days, place names, classifiers and adverbs in -কৈ
+ɔ > 0 / {V}{K}_(tʊ|bʊɹ|bilak|sɔllis|xɔttɔɹ|xɔstʰi|tɹis|baɹ|puɹ|koɪ̯)#
+// harmony
+ɔ << o / _{K}[iu] | _{K}[eo]{K}[iueo]
+ɛ << e / _{K}[iu] | _{K}[eo]{K}[iueo]
+
+[stress]
+initial
+
+[words]
+শিব xˈib
+
+[num]
+0: শূন্য
+1: এক
+2: দুই
+3: তিনি
+4: চাৰি
+5: পাঁচ
+6: ছয়
+7: সাত
+8: আঠ
+9: ন
+10: দহ
+11: এঘাৰ
+12: বাৰ
+13: তেৰ
+14: চৈধ্য
+15: পোন্ধৰ
+16: ষোল্ল
+17: সোতৰ
+18: ওঠৰ
+19: ঊনৈশ
+20: বিশ
+21: একৈশ
+22: বাইশ
+23: তেইশ
+24: চৌবিশ
+25: পঁচিশ
+26: ছাব্বিশ
+27: সাতাইশ
+28: আঠাইশ
+29: ঊনত্ৰিশ
+30: ত্ৰিশ
+31: একত্ৰিশ
+32: বত্ৰিশ
+33: তেত্ৰিশ
+34: চৌত্ৰিশ
+35: পঁয়ত্ৰিশ
+36: ছয়ত্ৰিশ
+37: সাতত্ৰিশ
+38: আঠত্ৰিশ
+39: ঊনচল্লিশ
+40: চল্লিশ
+41: একচল্লিছ
+42: বিয়াল্লিশ
+43: তিয়াল্লিশ
+44: চৌচল্লিশ
+45: পঞ্চল্লিছ
+46: ছয়চল্লিশ
+47: সাতচল্লিশ
+48: আঠচল্লিশ
+49: ঊনপঞ্চাশ
+50: পঞ্চাশ
+51: একাৱন
+52: বাৱন
+53: তেপন
+54: চৌৱন
+55: পঁচপন
+56: ছাপন
+57: সাতাৱন
+58: আঠাৱন
+59: ঊনষাঠি
+60: ষাঠি
+61: একষষ্ঠি
+62: বাষষ্ঠি
+63: তেষষ্ঠি
+64: চৌষষ্ঠি
+65: পঁয়ষষ্ঠি
+66: ছয়ষষ্ঠি
+67: সাতষষ্ঠি
+68: আঠষষ্ঠি
+69: ঊনসত্তৰ
+70: সত্তৰ
+71: একসত্তৰ
+72: বাসত্তৰ
+73: তেসত্তৰ
+74: চৌসত্তৰ
+75: পঁয়সত্তৰ
+76: ছয়সত্তৰ
+77: সাতসত্তৰ
+78: আঠসত্তৰ
+79: ঊনাশী
+80: আশী
+81: একাশী
+82: বিৰাশী
+83: তিৰাশী
+84: চৌৰাশী
+85: পঁচাশী
+86: ছিয়াশী
+87: সাতাশী
+88: আঠাশী
+89: ঊননব্বৈ
+90: নব্বৈ
+91: একানব্বৈ
+92: বিৰানব্বৈ
+93: তিৰানব্বৈ
+94: চৌৰানব্বৈ
+95: পঁচানব্বৈ
+96: ছিয়ানব্বৈ
+97: সাতানব্বৈ
+98: আঠানব্বৈ
+99: নিৰানব্বৈ
+100: এশ[ >>]
+200: দুশ[ >>]
+300: তিনিশ[ >>]
+400: চাৰিশ[ >>]
+500: পাঁচশ[ >>]
+600: ছশ[ >>]
+700: সাতশ[ >>]
+800: আঠশ[ >>]
+900: নশ[ >>]
+1000: << হাজাৰ[ >>]
+100000: << লাখ[ >>]
+10000000: << কোটি[ >>]
+
+[symbols]
+% = শতাংশ
+& = আৰু
+° = ডিগ্ৰী
+₹ = টকা
+$ = ডলাৰ
+€ = ইউৰো
+£ = পাউণ্ড
+¥ = য়েন
+
+[units]
+// words: Unicode CLDR, common/main (Unicode-3.0)
+km = কিলোমিটাৰ
+m = মিটাৰ
+cm = ছেণ্টিমিটাৰ
+mm = মিলিমিটাৰ
+kg = কিলোগ্ৰাম
+g = গ্ৰাম
+mg = মিলিগ্ৰাম
+l = লিটাৰ
+ml = মিলিলিটাৰ
+m² = বৰ্গ মিটাৰ
+km² = বৰ্গ কিলোমিটাৰ
+km/h = ঘণ্টা প্ৰতি কিলোমিটাৰ
+°C = ডিগ্ৰী চেলচিয়াছ

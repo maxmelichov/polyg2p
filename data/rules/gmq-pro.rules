@@ -1,0 +1,99 @@
+// Proto-Norse, the language of the Elder Futhark inscriptions (about 200 to 700), in runes and in transliteration
+// (ᛖᚲ ᚺᛚᛖᚹᚨᚷᚨᛊᛏᛁᛉ, ek hlewagastiz holtijaz horna tawido).
+// Sounds: https://en.wikipedia.org/wiki/Proto-Norse_language : f ɸ, þ θ, h h, hw ʍ, g ɣ (a stop after ŋ and doubled), b d are β ð inside a
+// word and stops at its start, doubled, after a nasal, d also after l; final b d g are p t k; ᛉ (z, ʀ) is given there as ʒ or ʐ,
+// read ʐ; a is ɑ, ō ɔː; a final -o is short o; stress on the first syllable.
+// https://en.wikipedia.org/wiki/Elder_Futhark : ᛜ is ŋ, ᛇ (ï) a front vowel of disputed quality, read i.
+// Runes do not show vowel length: vowels are short unless written ā ē ī ō ū. Numbers are not read. For the later runes see non-runr.
+name = Proto-Norse
+script = Latn
+thousands = ,
+status = unmeasured
+
+[classes]
+V = a e i o u ï ā ē ī ō ū
+
+[pre]
+- > 0
+ᚠ > f
+ᚢ > u
+ᚦ > þ
+ᚨ > a
+ᚱ > r
+ᚲ > k
+ᚷ > g
+ᚹ > w
+ᚺ > h
+ᚻ > h
+ᚾ > n
+ᛁ > i
+ᛃ > j
+ᛇ > ï
+ᛈ > p
+ᛉ > z
+ᛊ > s
+ᛋ > s
+ᛏ > t
+ᛒ > b
+ᛖ > e
+ᛗ > m
+ᛚ > l
+ᛜ > ŋ
+ᛝ > ŋ
+ᛞ > d
+ᛟ > o
+ᛡ > a
+
+[map]
+a > ɑ
+e > e
+i > i
+o > o
+u > u
+ï > i
+ā > ɑː
+ē > eː
+ī > iː
+ō > ɔː
+ū > uː
+ą > ɑ̃
+ai > ɑi̯
+au > ɑu̯
+eu > eu̯
+iu > iu̯
+b > b
+b > p / _#
+b > β / {V}_ | [rlz]_
+bb > bː
+d > d
+d > t / _#
+d > ð / {V}_ | [rz]_
+dd > dː
+g > ɣ
+g > k / _#
+g > ɡ / [nŋ]_
+gg > ɡː
+f > ɸ
+h > h
+hw > ʍ
+kw > kʷ
+gw > ɡʷ / n_
+j > j
+k > k
+l > l
+m > m
+n > n
+n > ŋ / _[kg]
+ŋ > ŋ
+p > p
+r > r
+ʀ > ʐ
+s > s
+t > t
+þ > θ
+θ > θ
+w > w
+z > ʐ
+
+[stress]
+initial

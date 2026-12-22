@@ -106,7 +106,7 @@ const STRESS: &[&str] = &[
     "Oameni", "Oamenii", "copIi", "copIii", "nUmai", "sÂmbătă", "dumInică", "vIneri", "lIniște", "lAcrimă",
     "pAgină", "pAgini", "mArgine", "mArgini", "drAgoste", "Oaspete", "Oaspeți", "Iepure", "Iepuri", "pEpene",
     "rEpede", "cAmeră", "cAmera", "cAmere", "Operă", "Opera", "Opere", "lImită", "lImita", "lImite", "Ancoră",
-    "fOrmulă", "fOrmula", "fOrmule", "vevEriță", "vevErița", "sEcol", "sEcole", "nimIc", "amIc", "voinIc",
+    "fOrmulă", "fOrmula", "fOrmule", "sEcol", "sEcole", "nimIc", "amIc", "voinIc",
     "pitIc", "inamIc", "pisIcă", "pisIca", "pisIci", "furnIcă", "furnIca", "furnIci", "bunIcă", "bunIca",
     "bunIci", "bunIc", "ridIcă", "aplIcă", "explIcă", "indIcă", "implIcă", "complIcă", "dedIcă", "predIcă",
     "mânEcă", "adevĂr", "arĂt", "Iunie", "Iulie", "August", "polItică", "polItica", "polItici", "polItice",
@@ -179,7 +179,7 @@ const INFINITIVES_I: &[&str] = &[
     "constitui", "atribui", "bănui", "chinui", "alcătui", "prăbuși", "obosi", "osteni",
     "nimeri", "împărtăși", "înfăptui", "zugrăvi", "ucenici", "roși", "albi", "învechi", "îmbogăți",
     "îmbătrâni", "întineri", "înnoi", "înflori", "înveli", "închipui", "înghiți", "înlesni",
-    "înnebuni", "însoți", "însuși", "întări", "întâlni", "întocmi", "întregi", "înțelepți",
+    "înnebuni", "însoți", "întări", "întâlni", "întocmi", "întregi", "înțelepți",
     "învălui", "învârti", "lămuri", "liniști", "mărturisi", "mântui", "mistui", "năpusti",
     "necăji", "nenoroci", "obișnui", "ocroti", "odihni", "oglindi", "orândui", "osândi", "pârî", "plictisi",
     "potoli", "prăpădi", "prelungi", "pricinui", "prigoni", "răsplăti", "răzbuni", "rătăci", "regăsi", "risipi",
@@ -194,6 +194,77 @@ const INFINITIVES_I: &[&str] = &[
     "strivi", "suci", "șovăi", "tămădui", "tânji", "trebui", "trudi", "zgâlțâi", "zori",
     "zvârli",
 ];
+
+/// First-conjugation infinitives (= 3sg imperfect) that no ending rule of `infinitive_a` covers and that have no
+/// commoner articulated-noun reading: stressed on the final -a (`aʒutˈa`), like every -a verb.
+const INFINITIVES_A: &str = "abandona aborda abrevia accelera accentua accepta achita acorda acosta acumula acuza acționa adapta adera admira adora \
+    aduna adăuga afecta afirma afișa afla agita ajusta ajuta alerga alimenta alinta aluneca alunga alătura ameliora amenda \
+    amenința amesteca amplasa amuza angaja angrena anticipa anula anunța apela aplica aprecia aproba apropia apăsa arbora \
+    aresta argumenta articula arunca arăta asculta asigura asista asocia aspira ataca atasa atașa atenua atesta atârna \
+    autoriza avansa așeza aștepta beneficia blestema bloca bombarda brusca bucura calcula camufla captiva cauta celebra \
+    cerceta cerșeta chema circula cita cizela clătina colabora colecta colinda colora comenta compara compensa complica \
+    comporta comunica concedia concentra concura condamna conecta confirma confisca confrunta confunda conjura consemna \
+    conserva consolida consta constata consulta consuma conta contacta contempla contesta continua controla contura \
+    conversa coopera coordona coresponda costa crea crăpa cultiva cumpăra curta curăța călca căpăta căra căsca căuta dansa \
+    datora debarca debuta decapita declama declanșa declara decola decora dedica degaja degrada delega demara demasca \
+    denatura depana depista deplasa deplora deporta depozita deranja deriva descifra descuia descuraja descurca descărca \
+    desemna desena desfășura deshidrata despica detecta determina devasta devia devora dezactiva dezbrăca dezgusta dezlega \
+    dezola dezvolta deșerta dialoga diferenția difuza dilata diminua discuta disimula dispensa disputa distra domina dona \
+    dormita dubla dăuna educa elabora elibera elimina emana emigra enerva enumera enunța epuiza escalada estima etala \
+    evacua evada evalua evapora evidenția evita evoca exagera exalta examina excita executa exercita exersa exila exista \
+    expedia experimenta expira exploata exploda explora exporta exprima expulza ezita eșua fabrica facilita fascina \
+    felicita filma finanța fixa freca frecventa fredona frustra fuma fura genera ghida grupa gusta gâdila hesita ierta \
+    ignora imagina imita implica importa impresiona improviza inaugura incita inculpa indica influenția informa ingera \
+    inhala initia iniția inova insinua insista inspira instala instaura insulta integra intensifica intercala interpreta \
+    intona intra invada inventa inversa investiga invita invoca iradia iriga irita izola juca judeca jura lega legăna leza \
+    leșina livra lucra lustra lăsa lătra lăuda macina manifesta manipula merita micșora mima minimaliza mișca modela \
+    mustra muta mânca măcina măsura mătura necesita nega neglija negocia număra observa ocupa omora onora opera opta \
+    ordona organiza ospăta parodia participa pedala perfora persevera picta plasa pleca ploua popula poseda preda predica \
+    prefera pregeta prelucra preocupa prepara presa presta presăra pretexta prezenta priva proceda procesa proclama \
+    procura profila proiecta prolifera promova pronunța propaga propulsa proteja protesta provoca publica pulsa purta \
+    păstra radia ratifica reanima recapitula recita reclama recolta recomanda recruta recupera recăpăta reda reedita \
+    reflecta refula refuza regla regreta relata relaxa relua remarca remedia remorca renova renunța repara repatria repeta \
+    replica reproșa reputa respecta respira restaura returna revendica rezerva rezista rezulta rezuma ridica rima risca \
+    rota ruga rula rumega răsturna răsufla răzbuna sabota saluta sancționa satura schimba sconta scufunda scuipa scula \
+    scutura scăpa seca secera seda selecta semnala semăna separa sesiza seta sforța sfărâma simula situa solda solicita \
+    spala specula spera speria spinteca spiona spăla stimula stopa strangula strecura strica strânsura strămuta studia \
+    sublinia sufla sufoca sugera suna suporta supraveghea suprima supăra suspenda săgeta sălta săpa săruta sătura tachina \
+    tapeta tatua tempera tenta termina testa tolera tonifia transfera transforma transpira transplanta trata traversa \
+    tremura trăda tulbura tuna turba tăia uita umbla urca urla usca uza ușura vaccina valora varia verifica versa vindeca \
+    viola vocaliza voma vota vâna vântura văita vărsa zbiera zbura zgâria zvânta îmbrăca îmbrățișa împacheta împiedeca \
+    împiedica împrospăta împrumuta împrăștia împușca împăca înainta încasa încerca înceta încheia închiria încolona \
+    înconjura încorona încuia încuraja încurca încânta încălca încărca îndepărta îndesa îndrepta îndruma îndura înfrunta \
+    înfuria înfășura înfățișa îngheța îngrijora îngropa îngrășa înhăța înjura înlătura înota înregistra însera însura \
+    întemeia întreba întuneca întâmpina întârzia înviora învăța înălța înșela înțepa șchiopăta șifona știa țesăla țipa";
+
+/// More stressed vowels (upper case): pronouns and determiners, nouns and names off the default syllable, and
+/// 3sg present forms with a stressed stem.
+const STRESS2: &str = "unUl Unui Unei Unor Unele Unii Unora Unuia Uneia Altui Altei Altor Altora Altuia Alteia cĂrui cĂruia cĂreia cĂror \
+    cĂrora fiecĂrui fiecĂrei fiecĂruia fiecĂreia mUltor mUltora acElași acElorași acEluiași acEleiași acEiași acEi acEa \
+    acEl Însuși Însăși Înșiși Înseși Însele Însumi Însămi Însuți Însăți Înșine Înșivă cElelalte cElorlalte ceIlalți \
+    cElălalt ceAlaltă cElorlalți cEluilalt cEleilalte Altceva Altcineva Altundeva Altcuiva Altcumva cuivA oricE oricIne \
+    oricUi oricÂnd oricUm oriUnde așA deoarecE tOcmai întOcmai acEeași acEleași acEea pretutIndeni asEmeni Alea haIdeți \
+    haIdem imAgine orIgine sEctor crEdit cUget sUnet clOpot zÂmbet dEget Umblet răsUnet trEmur cutrEmur vUltur cApăt \
+    vEstic Estic depOzit dEbit mArket gEamăt scÂncet țIpăt strIgăt gEmăt sUspin cAmpus vIrus mInus bOnus stAtus hAos cAos \
+    lOtus cEnsus cIrcus tEtanus sInus cOnsul prOconsul mAster compUter mAnager lAser pOker bUnker hAcker sIncer sInceri \
+    sInceră sIncere sUfer tAbără tAbere tAbăra tEmniță tEmnița vEveriță vEverița grAniță grAnița grAnițe mItocan lAcrimi \
+    lAcrimile mArtor mArtori pAstor pAstori fActor fActori victOrii memOrii teritOrii rOmii Epoci impOzit crEștet chIvot \
+    stAndard fOtbal vOlei hOchei nOtebook lIteră lItera lItere cApete vIctimă vIctima vIctime sArcină sArcina sArcini \
+    iEftin iEftină iEftini iEftine vItreg vItregă vItrege Ager Ageră Ageri rOșie privElište privEliște priveliștEa \
+    gOspodar necAz arhiepIscop Ulcer pUrpură clEștar tArabă tAraba pAcoste zEstre vEșted vEștedă rEpezi lImpede lImpezi \
+    Umed Umedă Umezi Umede lEneș lEneși lEneșă lEneșe fUlger fUlgere nEgură nEguri pIeptăn pIepteni sEmăn cEarcăn cEarcăne \
+    lEagăn lEagăne clEapănă stUdii banAl interviU drAgobete mAnagement mArketing sÂnge sÂngele cinemA belEa halvA mucavA \
+    gÂscă dușmAn andrEi matEi sergEi elisEi ulEi temEi bordEi condEi ardEi crâmpEi obicEi mărunțEi pAvel mArtin cArol \
+    cArmen Argeș maramUreș dÂmbovița bIstrița iAlomița Olteț prAhova vrAncea slAtina tImiș bUdapesta dobrOgea nIstru sImon \
+    emIl pUtin hItler wAlter kEvin rObin mArius mArcus kIev lOndra hAmburg mExic adAm jAcob pEter wIlliam rIchard Edward \
+    mArtha mIller rOger cArlos jAson hEnry stEven jErry tOmmy jImmy bIlly hArry lArry dOnald rOnald nElson wIlson jOhnson \
+    jAckson wAshington mănÂncă mănÂnc mănÂnci lucrEază vIndecă vIndec împiEdică împiEdic împiEdici contInuă contInui \
+    contInue constItuie necEsită exErcită exErcite solIcită solIcit solIcite partIcipă partIcip partIcipe partIcipi \
+    cIrculă cIrcule cIrculi aprOpie aprOpii stImulă bUcură bUcure alĂtură alĂture alĂturi scUtură scUture dOmină dOmine \
+    elImină elImine tErmine tErmină tErmini tErmin detErmine exAmină exAmine sprIjine predOmină Animă Anime mAcină fUlgeră \
+    nUmără nUmere cUtremură cUtremure jUdecă jUdece jUdeci mEstecă amEstecă amEstece aplIcă fErmecă Umflă rĂstoarnă \
+    rezOlvă scApără trEmură trEmure trEieră pIaptănă dEapănă lEagănă sEamănă răsUnă însEamnă fUmegă rUmegă sÂngeră \
+    întUnecă întUnece";
 
 /// A fused clitic group (`s-a`, `într-o`) when one side is this short.
 fn clitic_part(p: &str) -> bool {
@@ -229,7 +300,7 @@ fn lexicon() -> &'static HashMap<String, usize> {
     static M: OnceLock<HashMap<String, usize>> = OnceLock::new();
     M.get_or_init(|| {
         let mut m = HashMap::with_capacity(STRESS.len());
-        for e in STRESS {
+        for e in STRESS2.split_whitespace().chain(STRESS.iter().copied()) {
             let mut idx = 0;
             let mut lw = String::with_capacity(e.len());
             for (k, c) in e.chars().enumerate() {
@@ -583,6 +654,48 @@ fn vowel_run(v_: &[char], start: usize, final_: bool, prev: char, cluster: bool,
     }
 }
 
+/// Present stems in -r whose 1pl -ăm / 2pl -ați are the present (`komparˈəm`), not the simple perfect (`lukrˈarəm`).
+const R_STEMS: &str = "compar separ prepar declar repar apăr cumpăr număr sper oper consider toler prefer măsur asigur îndur jur \
+    fur procur configur bucur tortur scutur admir respir inspir transpir expir conspir ador onor decor ignor explor colabor elabor evapor \
+    încorpor implor devor șubrezor zbor cobor dor omor desfășur înfășur împrumut recuper elibera eliber gener sugera suger acapar compar ampar demar";
+
+fn r_stem(st: &str) -> bool {
+    R_STEMS.split_whitespace().any(|v| st.ends_with(v))
+}
+
+/// Does the infinitive (3sg imperfect) in -a carry the stress on the ending? Verb suffixes, then the list.
+fn infinitive_a(s: &str) -> bool {
+    static M: OnceLock<std::collections::HashSet<&'static str>> = OnceLock::new();
+    if M.get_or_init(|| INFINITIVES_A.split_whitespace().collect()).contains(s) {
+        return true;
+    }
+    const SUF: &[&str] = &["iza", "ționa", "siona", "ziona", "ifica", "plica", "menta", "venta", "prezenta", "orienta", "frecventa", "tenta", "accidenta", "ecta", "unța", "emna", "ampla", "âmpla", "istra", "onstra", "ustra",
+        "entra", "ăstra", "iga", "olva", "porta", "serva", "stitua", "actua", "ectua", "centua", "lua"];
+    const NOUNS: &[&str] = &["criza", "analiza", "expertiza", "franciza", "repriza", "marchiza", "remiza", "baliza", "deviza", "valiza", "surpriza", "luiza", "incinta", "planta",
+        "menta", "polenta", "magenta", "agenta", "studenta", "componenta", "existenta", "rezistenta", "clienta", "parenta", "rezidenta", "asistenta", "absolventa", "recenta", "violenta", "permanenta", "prezenta", "evidenta",
+        "excelenta", "inteligenta", "eficienta", "frecventa", "curenta", "sfânta", "patenta", "insecta", "secta", "corecta", "directa", "indirecta", "perfecta", "suspecta", "liga", "intriga",
+        "albastra", "registra", "sinistra", "bistra", "minerva", "amiga", "piua"];
+    !NOUNS.contains(&s) && SUF.iter().any(|x| s.ends_with(x))
+}
+
+/// Is a verb stem 3rd conjugation (stressed: `ʃtˈerdʒetsʲ`, `konvˈindʒere`), judging by its last consonant?
+fn third_conjugation(st: &str) -> bool {
+    const SECOND: &[&str] = &["plac", "plăc", "tac", "tăc", "zac", "zăc", "ved", "văd", "șed", "șăd", "căd", "scăd", "put", "av", "vr", "dur", "păr", "par", "încăp", "răc", "brâncov", "tineret"];
+    if SECOND.iter().any(|v| st.ends_with(v)) {
+        return false;
+    }
+    const OTHER: &[&str] = &["mit", "bat", "scot", "scoat", "oașt", "nașt", "crești", "crește", "creșt", "rup", "ncep", "ricep", "cep", "scri", "coas", "ierb", "umpl", "cern", "pun", "mân", "țin", "cer", "solv"];
+    st.ends_with('g') || st.ends_with('c') || st.ends_with('d') && st.len() > 3 || OTHER.iter().any(|v| st.ends_with(v))
+}
+
+/// Feminine nouns in stressed -tură and a few others in -ură: plural `leɡətˈurʲ`, against neuter `ɡˈusturʲ`.
+/// `st` is the word before `-uri`, without the `ur`.
+fn ura_noun(st: &str, nuclei: usize) -> bool {
+    ["ăt", "ct", "mpăt"].iter().any(|x| st.ends_with(x)) && nuclei >= 1 && !["efect", "aspect", "contact", "impact", "act", "omăt"].contains(&st)
+        || (st.ends_with("it") || st.ends_with("at")) && nuclei >= 2 && !["venit", "profit", "sfârșit", "certificat", "mandat", "tratat", "rezultat", "sat"].iter().any(|x| st.ends_with(x))
+        || ["cult", "nat", "măs", "căld", "păd", "fig", "avent", "ars", "răspânt", "tort", "font", "arm", "spânzur", "garnit", "text", "clăt", "băut", "vopsit", "cent", "cunoștint"].contains(&st)
+}
+
 /// Letter index of the stressed vowel.
 fn stress_letter(w: &[char], segs: &[Seg]) -> usize {
     let nuc: Vec<usize> = segs.iter().filter(|s| s.nucleus).map(|s| s.letter).collect();
@@ -594,6 +707,10 @@ fn stress_letter(w: &[char], segs: &[Seg]) -> usize {
     if let Some(&p) = lexicon().get(&s) {
         return p;
     }
+    let last = nuc[nuc.len() - 1];
+    let pen = nuc[nuc.len() - 2];
+    // antepenult, or the first syllable of a shorter word
+    let ante = nuc[nuc.len().saturating_sub(3)];
     let ends = |suf: &str| s.ends_with(suf);
     let stem = |cut: usize| -> Option<usize> {
         if cut >= n {
@@ -606,7 +723,26 @@ fn stress_letter(w: &[char], segs: &[Seg]) -> usize {
         let ss = segment(st);
         Some(stress_letter(st, &ss))
     };
+    // the stress of the same word with its last `cut` letters replaced
+    let as_word = |cut: usize, tail: &str| -> usize {
+        let mut st: Vec<char> = w[..n - cut].to_vec();
+        st.extend(tail.chars());
+        let ss = segment(&st);
+        stress_letter(&st, &ss)
+    };
+    let before = |cut: usize| -> String { w[..n - cut].iter().collect() };
     let count_v = |cut: usize| w[..n.saturating_sub(cut)].iter().filter(|&&c| is_v(c)).count();
+    // simple perfect and pluperfect: the vowel before -răm -răți, -seră -sem -seși (lukrˈarəm, fusˈeserə, vəzˈusem)
+    if nuc.len() >= 3 && (ends("serăm") || ends("serăți") || ends("seră")) {
+        return ante;
+    }
+    if ends("sem") && is_v(w[n - 4]) && nuc.len() >= 3 || (ends("seși") || ends("seți") && is_v(w[n - 5])) && nuc.len() >= 3 {
+        return pen;
+    }
+    if (ends("răm") || ends("răți")) && nuc.len() >= 3 {
+        let cut = if ends("răm") { 3 } else { 4 };
+        return if is_v(w[n - cut - 1]) && !r_stem(&before(cut - 1)) { pen } else { last };
+    }
     // definite article / plural suffixes keep the stem's stress
     if ends("ului") && n > 4 && !is_v(w[n - 5]) {
         if let Some(p) = stem(4) {
@@ -618,37 +754,81 @@ fn stress_letter(w: &[char], segs: &[Seg]) -> usize {
             return p;
         }
     }
-    if ends("ul") && n > 2 {
+    if ends("ul") && n > 2 && !ends("cul") {
         // muzeul, fiul, noul: the u belongs to the stem
         if let Some(p) = stem(if is_v(w[n - 3]) { 1 } else { 2 }) {
             return p;
         }
     }
-    if ends("ilor") || ends("elor") || (ends("lor") && n > 3 && is_v(w[n - 4])) {
-        if let Some(p) = stem(3) {
+    if ends("cul") && n > 3 && nuc.len() >= 2 {
+        // trafˈikul, but vehˈikul particles: -ic + article
+        if let Some(p) = stem(2) {
             return p;
         }
     }
-    if ends("urile") || ends("urilor") {
-        let cut = if ends("urile") { 5 } else { 6 };
+    if ends("iilor") || ends("iile") {
+        return as_word(if ends("iile") { 2 } else { 3 }, "");
+    }
+    if ends("ilor") || ends("elor") || (ends("lor") && n > 3 && is_v(w[n - 4])) {
+        // prˈimilor, sfˈinților: plurals that look like 4th-conjugation infinitives
+        let cut = if ends("ilor") && INFINITIVES_I.contains(&before(3).as_str()) { 4 } else { 3 };
         if let Some(p) = stem(cut) {
             return p;
         }
     }
-    if ends("uri") && n > 3 && !is_v(w[n - 4]) {
-        if let Some(p) = stem(3) {
-            return p;
+    if ends("uri") || ends("urile") || ends("urilor") {
+        let cut = if ends("uri") { 3 } else if ends("urile") { 5 } else { 6 };
+        let soft_i = n > cut + 1 && w[n - cut - 1] == 'i' && matches!(w[n - cut - 2], 'c' | 'g' | 'h');
+        if n > cut && is_v(w[n - cut - 1]) && !soft_i {
+            return n - cut - 1; // birˈouri, intervˈiuri, rˈâuri
         }
+        if n > cut {
+            let st = before(cut);
+            if ura_noun(&st, count_v(cut)) {
+                return n - cut;
+            }
+            if let Some(p) = stem(cut) {
+                return p;
+            }
+        }
+    }
+    // civˈile, difitʃˈile: feminine plural of -il adjectives, not an article
+    if ["ficile", "utile", "ragile", "ostile", "extile", "fantile", "enile", "atile", "reptile", "codile", "ertile", "imobile"].iter().any(|x| ends(x))
+        || matches!(s.as_str(), "civile" | "facile" | "virile" | "stabile" | "instabile" | "sterile" | "umile")
+    {
+        return pen;
     }
     if (ends("ele") || ends("ile")) && count_v(2) >= 2 {
         if let Some(p) = stem(2) {
             return p;
         }
     }
+    // femˈeii, evrˈeii, idˈeii
+    if ends("eii") {
+        return n - 3;
+    }
+    if ends("ginii") || ends("dinii") || ends("ordinea") {
+        return as_word(if ends("nii") { 2 } else { 1 }, if ends("nii") { "e" } else { "" });
+    }
+    if (ends("gini") || ends("tudini") || ends("ordini")) && nuc.len() >= 3 {
+        return pen;
+    }
+    if ends("ordine") && nuc.len() >= 3 {
+        return ante;
+    }
     if ends("ii") && n > 2 && (!is_v(w[n - 3]) || w[n - 3] == 'o') {
-        // apărării, dezvoltării: genitive of an -are noun; fotografii: plural of an -ie noun
-        if ends("ării") || ie_suffix_stressed(&s[..s.len() - 2]) {
-            return nuc[nuc.len() - 2];
+        let base = before(2);
+        // apărării, dezvoltării: genitive of an -are noun; primării: of an -ărie one
+        if ends("ării") {
+            return if ["prim", "gospod", "juc", "pușc", "copil", "bucăt", "măcel", "libr", "școl", "cofet", "fier", "spit", "vis"].contains(&before(4).as_str()) { last } else { pen };
+        }
+        // conducerii, nașterii: genitive of an -ere noun
+        if ends("erii") && nuc.len() >= 3 && !ii_stressed(&base) {
+            return as_word(2, "e");
+        }
+        // fotografii, categorii: plural of an -ie noun stressed on the i
+        if ii_stressed(&base) && nuc.len() >= 2 {
+            return last;
         }
         if let Some(p) = stem(2) {
             return p;
@@ -656,97 +836,117 @@ fn stress_letter(w: &[char], segs: &[Seg]) -> usize {
     }
     if ends("iei") && n > 3 && !is_v(w[n - 4]) {
         // genitive of an -ie noun: as the noun
-        let mut st: Vec<char> = w[..n - 2].to_vec();
-        st.push('e');
-        let ss = segment(&st);
-        return stress_letter(&st, &ss);
+        return as_word(2, "e");
     }
     if ends("sprezece") {
         return nuc[0];
     }
-    if INFINITIVES_I.contains(&s.as_str()) {
-        return nuc[nuc.len() - 1];
+    if INFINITIVES_I.contains(&s.as_str()) || ends("î") {
+        return last;
     }
-    if ends("î") {
-        return nuc[nuc.len() - 1];
+    // locuˈia, bənuˈia: imperfects of -ui verbs, against the pronoun genitives acestuia, căruia
+    if ends("uia") && nuc.len() >= 3 && !["estuia", "eluia", "ăruia", "unuia", "ltuia", "tatuia"].iter().any(|x| ends(x)) {
+        return last;
+    }
+    if w[n - 1] == 'a' && infinitive_a(&s) {
+        return last;
     }
     // -ic adjectives: penultimate; -ică/-ice/-ici: antepenultimate
     if ends("ic") || ends("bil") || ends("ctor") || (ends("col") && !ends("tocol")) {
-        return nuc[nuc.len() - 2];
+        return pen;
     }
-    if ends("gine") && nuc.len() >= 3 {
-        return nuc[nuc.len() - 3];
-    }
-    if ends("ifica") {
-        return nuc[nuc.len() - 1];
-    }
-    if ends("ica") && nuc.len() >= 3 {
-        return nuc[nuc.len() - 3];
-    }
-    // -ere nouns of 3rd-conjugation verbs: kondˈutʃere, krˈeʃterea, trˈetʃeri
-    if ends("ere") || ends("erea") || ends("eri") {
-        let cut = if ends("erea") { 4 } else { 3 };
-        let st: String = w[..n - cut].iter().collect();
-        if STEM_STRESS_EM.iter().any(|v| st.ends_with(v)) {
-            if let Some(p) = stem(cut) {
-                return p;
+    // celˈulă, formˈula, molecˈulele: the stress of the stem
+    for stem in ["celul", "capsul", "formul", "molecul", "modul", "pilul", "patrul", "nicul", "necul", "dracul"] {
+        if let Some(p) = s.rfind(stem) {
+            let after = &s[p + stem.len()..];
+            if after == "a" || !after.is_empty() && !after.starts_with('a') {
+                return s[..p + stem.len() - 2].chars().count();
             }
         }
     }
-    // feminine genitive -ei (ekˈipei, eurˈopei); two-syllable words are plurals (femˈei, idˈei)
-    if ends("ei") && !ends("iei") && nuc.len() >= 2 && !is_v(w[n - 3]) {
-        return nuc[nuc.len() - 2];
+    if nuc.len() >= 3 && (ends("gine") || ends("bilă") && !ends("stabilă") || ends("bile") || ends("bila") || ends("ulă") || ends("ule") || ends("ula") || ends("ulei") || ends("ulelor") || ends("tudine") || ends("ică") || ends("ice") || ends("ica") || ends("cole") || ends("colă") || ends("cola")) {
+        return ante;
     }
-    if (ends("ică") || ends("ice") || ends("cole")) && nuc.len() >= 3 {
-        return nuc[nuc.len() - 3];
+    if ends("bili") {
+        return pen;
     }
-    if ends("ici") && nuc.len() >= 2 {
-        return nuc[nuc.len() - 2];
+    if ends("ginea") || ends("dinea") {
+        return as_word(1, "");
+    }
+    // 3rd-conjugation nouns and verb forms: kondˈutʃere, krˈeʃterea, trˈetʃeri, fˈatʃem, ʃtˈerdʒetsʲ
+    for (suf, cut) in [("ere", 3), ("erea", 4), ("eri", 3), ("erile", 5), ("erilor", 6), ("em", 2), ("eți", 3)] {
+        if ends(suf) && n > cut && nuc.len() >= 2 {
+            let st = before(cut);
+            if third_conjugation(&st) {
+                // the last vowel of the stem: extˈindere, interzˈicerea
+                if let Some(p) = nuc.iter().copied().filter(|&p| p < n - cut).next_back() {
+                    return p;
+                }
+            }
+            if STEM_STRESS_EM.iter().any(|v| st.ends_with(v)) && !["plăc", "tăc", "zăc"].iter().any(|v| st.ends_with(v)) {
+                if let Some(p) = stem(cut) {
+                    return p;
+                }
+            }
+        }
+    }
+    // litˈeră-type loans in -eră: litˈ- (tˈabərə, deskˈoperə, sˈintʃerə); preferă, carieră keep the penult
+    if ends("eră") && nuc.len() >= 3 && !["ier", "fer", "ver", "ster", "aler", "imer", "nter", "sfer", "gger", "iger", "rter", "ener", "ader", "ajer"].iter().any(|x| before(1).ends_with(x)) {
+        return ante;
+    }
+    // feminine genitive -ei (ekˈipei, eurˈopei)
+    if ends("ei") && !ends("iei") && !is_v(w[n - 3]) {
+        // insulei, camerei, bisericii: as the -ă/-a noun
+        if nuc.len() >= 3 && (ends("erei") || ends("icei") || ends("inei") || ends("iței")) {
+            return as_word(2, "ă");
+        }
+        return pen;
+    }
+    if ends("ici") {
+        return pen;
     }
     // hiatus -ie -ia -io -iu after a consonant
     if n >= 3 && w[n - 2] == 'i' && matches!(w[n - 1], 'e' | 'a' | 'o' | 'u') && !is_v(w[n - 3]) && nuc.len() >= 3 {
         let i_stressed = if w[n - 1] == 'u' { iu_stressed(&s) } else { ie_stressed(&s) };
-        return if i_stressed { nuc[nuc.len() - 2] } else { nuc[nuc.len() - 3] };
+        return if i_stressed { pen } else { ante };
+    }
+    // plətʃˈerea, vedˈerea: articulated long infinitives; tʃerˈea, suferˈea are imperfects
+    if ends("erea") && !["cer", "ofer", "sufer", "coper"].contains(&before(2).as_str()) && !before(2).ends_with("coper") && nuc.len() >= 3 {
+        return pen;
     }
     // -ea: verbs and a few nouns on the ending, articulated nouns before it
-    if ends("ea") && nuc.len() >= 2 {
+    if ends("ea") {
         // articulated noun whose base is in the lexicon (drˈaɡostea, mˈardʒinea)
         if let Some(&p) = lexicon().get(&s[..s.len() - 1]) {
             return p;
         }
         let st = &s[..s.len() - 2];
         if STEM_STRESS_EM.iter().any(|v| st.ends_with(v) && v.len() >= 3) {
-            return nuc[nuc.len() - 1];
+            return last;
+        }
+        if nuc.len() >= 2 && w[pen] == 'ă' && w[n - 3] != 'r' {
+            // stətˈea, pregətˈea, trədʒˈea: imperfects of verbs with unstressed ă
+            return last;
         }
         // dˈunəɾea, pˈasəɾea: ă before the ending is not stressed
-        if nuc.len() >= 3 && w[nuc[nuc.len() - 2]] == 'ă' {
-            return nuc[nuc.len() - 3];
+        if nuc.len() >= 3 && w[pen] == 'ă' {
+            return ante;
         }
-        return nuc[nuc.len() - 2];
+        return pen;
     }
     // final syllable with ă is unstressed (nˈumər, ˈumər)
     if n >= 3 && w[n - 2] == 'ă' && matches!(w[n - 1], 'r' | 'n' | 't' | 'l') && !is_v(w[n - 3]) {
-        return nuc[nuc.len() - 2];
-    }
-    // 2nd/3rd conjugation -em/-eți keep the stem stress
-    if ends("em") || ends("eți") {
-        let cut = if ends("em") { 2 } else { 3 };
-        let st: String = w[..n - cut].iter().collect();
-        if STEM_STRESS_EM.iter().any(|v| st.ends_with(v)) {
-            if let Some(p) = stem(cut) {
-                return p;
-            }
-        }
+        return pen;
     }
     // default: penultimate if the last letter is a syllabic vowel, else final
-    let last_syllabic = *nuc.last().unwrap() == n - 1;
+    let last_syllabic = last == n - 1;
     if last_syllabic {
         let mut k = nuc.len() - 2;
         // ă is not stressed in the penult of a longer word (pˈasəɾe, sˈɨmbətə) except -ăște
         if w[nuc[k]] == 'ă' && nuc.len() >= 3 && !ends("ăște") && !ends("ăsc") && !ends("ăsem") && !ends("ăseși") {
             // ɨnvətsˈa, kumpəɾˈa: ă before a final -a marks an infinitive
             if w[n - 1] == 'a' {
-                return nuc[nuc.len() - 1];
+                return last;
             }
             k -= 1;
         }
@@ -756,27 +956,36 @@ fn stress_letter(w: &[char], segs: &[Seg]) -> usize {
         }
         nuc[k]
     } else {
-        nuc[nuc.len() - 1]
+        last
     }
 }
 
-/// Greek/Romance suffixes whose -ie noun is stressed on the i (biolodʒˈie, bukətəɾˈie).
-fn ie_suffix_stressed(st: &str) -> bool {
-    ["ăr", "log", "graf", "craț", "nom", "sof", "metr", "ped", "pat", "fon", "tom", "terap", "arh", "urg", "erg",
-     "dem", "nol", "scop", "fob", "fil"]
+/// Nouns in -ie stressed on the i (biolodʒˈie, bukətəɾˈie, kateɡorˈie), by the stem before -ie: Greek and
+/// Romance suffixes, agent and quality nouns (-ătorie, -ărie, -erie, -icie, -ăție), and the exceptions to them.
+fn ie_stem_stressed(st: &str) -> bool {
+    const UNSTRESSED_IE: &[&str] = &["mater", "ser", "arter", "bacter", "inser", "mizer", "imper", "infanter", "relig", "spong", "med", "maf", "cop", "prop", "colon", "anton", "babilon", "patron", "polon", "pron",
+        "japon", "industr", "patr", "biș", "lv", "ev", "sab", "vrab", "alb", "rab", "amfib", "insom", "per", "sper", "alger", "siber", "iber", "liber", "niger", "valer", "oliv", "goslav", "indonez", "malaez", "polinez", "felic", "ov"];
+    const STRESSED_IE: &[&str] = &["ăr", "er", "ător", "itor", "categor", "dator", "teor", "dinast", "sloven", "japon", "colon", "etn", "ind", "malad", "tehn", "ceh", "cetățen", "mân", "actor", "alegor", "fantasmagor", "căsător", "bucur", "farfur", "mărtur", "aur", "coptur", "iatr", "metr", "măiestr", "cr", "chir", "știr", "trandafir",
+        "prieten", "omen", "fren", "igien", "man", "șarlatan", "hatman", "on", "vișin", "măslin", "vecin", "român", "stăpân", "bun", "un", "mn", "g", "temel", "fel", "portocal", "vesel", "mișel", "melancol", "mitropol", "vijel", "bătăl",
+        "anomal", "fil", "ic", "vec", "farmac", "mijloc", "ăc", "ez", "târz", "gelos", "geloz", "sloboz", "magaz", "curtoaz", "ipocriz", "paraliz", "cărămiz", "ps", "ăț", "craț", "plomaț", "garanț", "ședinț", "studenț", "sfinț", "părinț", "beț", "ofeț",
+        "umeț", "hoț", "soț", "avuț", "acrobaț", "cut", "prost", "pat", "polit", "hârt", "pust", "șt", "m", "aged", "omed", "oped", "loped", "melod", "custod", "parod", "rapsod", "f", "p", "v", "arh", "oh", "turgh", "rb", "ob", "x",
+        "moș", "fâș", "răș", "loș", "nuș", "ioș", "nom", "log", "graf", "sof", "terap", "urg", "erg", "scop", "fob", "nol"];
+    let longest = |l: &[&str]| l.iter().filter(|x| st.ends_with(**x)).map(|x| x.len()).max().unwrap_or(0);
+    longest(STRESSED_IE) > longest(UNSTRESSED_IE)
+}
+
+/// Is `st` + `ii` the plural of an -ie noun stressed on the i (fotografˈii), not a masculine plural (medicii)?
+fn ii_stressed(st: &str) -> bool {
+    ["olog", "graf", "craț", "onom", "ofil", "sof", "etr", "pat", "fon", "tom", "terap", "urg", "nerg", "lerg", "dem", "nol", "scop", "fob", "categor", "teor", "bucur", "bucăt", "ceremon", "armon", "iron", "simfon", "dator", "poez", "fantez", "galax",
+     "felon", "farmac", "mijloc", "târz", "cut", "hârt", "prost", "soț", "fel", "bătăl", "temel", "energ", "strateg", "anal", "farfur", "mărtur", "galer", "bater", "loter", "meser", "bijuter", "lenjer", "căsător", "călător", "arh", "melod", "traged", "comed", "parod"]
         .iter()
-        .any(|suf| st.ends_with(suf))
+        .any(|x| st.ends_with(x)) && !st.ends_with("human") && !st.ends_with("roman") && !st.ends_with("german")
 }
 
 /// Is the `i` of a final -ie/-ia/-io stressed? (prostˈie vs famˈilie)
 fn ie_stressed(s: &str) -> bool {
     let st = &s[..s.len() - 2]; // before the i + vowel
-    let last = st.chars().last().unwrap_or('#');
-    if ie_suffix_stressed(st) {
-        return true;
-    }
-    // ț s z l r (and st): before the i; m f g d t n h p b: on the i
-    !matches!(last, 'ț' | 's' | 'z' | 'l' | 'r' | 'x' | 'v' | 'c')
+    ie_stem_stressed(st)
 }
 
 /// Is the `i` of a final -iu stressed (tɨrzˈiʊ) or a glide (mˈedju)?
@@ -960,6 +1169,24 @@ mod tests {
             ("era", "jeɾˈa"),
             ("exemplu", "eɡzˈemplu"),
             ("ţară", "tsˈaɾə"),
+        ] {
+            assert_eq!(word(w), p, "{w}");
+        }
+    }
+
+    #[test]
+    fn stress_by_class() {
+        for (w, p) in [
+            ("bisericii", "bisˈeɾitʃˌiɪ"),
+            ("polițiștii", "pˌolitsˈiʃtiɪ"),
+            ("celulă", "tʃelˈulə"),
+            ("sfinților", "sfˈintsilˌor"),
+            ("imaginile", "imˈadʒinˌile"),
+            ("extindere", "ekstˈindeɾˌe"),
+            ("interzicerea", "ˌinterzˈitʃeɾˌea"),
+            ("cântaseți", "kɨntˈasetsʲ"),
+            ("râuri", "rˈɨuɾʲ"),
+            ("civile", "tʃivˈile"),
         ] {
             assert_eq!(word(w), p, "{w}");
         }

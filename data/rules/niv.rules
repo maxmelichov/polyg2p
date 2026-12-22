@@ -1,0 +1,82 @@
+// Nivkh (Gilyak), Cyrillic spelling of 1979: ʼ is aspiration, a haček on р (р̌, also р̆, рш) the voiceless trill, ч is always
+// aspirated [cʰ], т д н are palatal [c ɟ ɲ] before и е ё ю я ь. Voicing of stops after nasals is read only where it is written.
+// No [num]: counting uses 26 sets of numerals by the class of the thing counted (Gruzdeva 2007, in Chan).
+// Sources: Wikipedia "Nivkh languages", "Nivkh alphabets".
+name = Nivkh
+script = Cyrl
+gold = niv_cyrl_broad
+apostrophe = ʼ
+
+[classes]
+v = а е ё и о у ы э ю я
+s = е ё и ю я ь
+
+[pre]
+қ > ӄ
+ң > ӈ
+ҳ > ӽ
+р̆ > р̌
+рш > р̌
+гʼ > ғ
+һ > ӿ
+хʼ > ӿ
+кк > ӄ
+
+[map]
+а > a
+б > b
+в > v
+г > ɡ
+ғ > ɣ
+ӷ > ɢ
+ӻ > ʁ
+д > d
+д > ɟ / _{s}
+е > e
+е > j e / #_ | {v}_ | [ъь]_
+ё > o
+ё > j o / #_ | {v}_ | [ъь]_
+ж > ʒ
+з > z
+и > i
+й > j
+к > k
+кʼ > kʰ
+ӄ > q
+ӄʼ > qʰ
+л > l
+м > m
+н > n
+н > ɲ / _{s}
+ӈ > ŋ
+о > o
+п > p
+пʼ > pʰ
+р > r
+р̌ > r̥
+с > s
+т > t
+т > c / _{s}
+тʼ > tʰ
+у > u
+ў > w
+ф > f
+х > x
+ӽ > χ
+ӿ > h
+ц > t͡s
+ч > cʰ
+чʼ > cʰ
+ш > ʃ
+щ > ʃ
+ъ > 0
+ы > ɤ
+ь > 0
+э > e
+ю > u
+ю > j u / #_ | {v}_ | [ъь]_
+я > a
+я > j a / #_ | {v}_ | [ъь]_
+
+[stress]
+initial

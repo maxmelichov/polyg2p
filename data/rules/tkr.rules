@@ -1,0 +1,168 @@
+// Tsakhur, Cyrillic orthography of 1989 (Dagestan).
+// Sources: Wikipedia "Tsakhur language" (inventory after Schulze 1997), letter chart of Omniglot, the table of the Russian "Цахурская
+// письменность" (гӏ ɣ, къ ɢ); numbers: Omniglot (after Isaev 2004, Ibragimov 1990) and E. Chan, Numeral systems of the world.
+// The palochka after a vowel is the pharyngealised vowel, a doubled vowel is long. The soft consonants (xʲeb, molʲ) are not shown by the
+// spelling and are written hard.
+// Stress is not written; it is put on the last syllable, its place in nouns (H. van der Hulst, Word accent systems in the languages of
+// Europe, after Kodzasov); verbs have it on the first, which is not recognised.
+// The palochka is accepted as Ӏ ӏ, Latin I i l, Ukrainian і, | and 1.
+name = Tsakhur
+alias = tkr-ru caxur
+script = Cyrl
+status = unmeasured
+decimal = запятая
+minus = минус
+typed = 1:ӏ |:ӏ
+
+[classes]
+VL = а е ё и о у ы э ю я
+CL = б в г д ж з к л м н п р с т ф х ц ч ш щ ӏ ь ъ
+CW = ɡ ɢ ʁ k kː kʼ q qː qʼ χ x s t͡s t͡sʼ ʒ d͡ʒ t͡ʃ t͡ʃː t͡ʃʼ ʃ ʃː
+CU = ɡʷ ɢʷ ʁʷ kʷ kʷː kʷʼ qʷ qʷː qʷʼ χʷ xʷ sʷ t͡sʷ t͡sʷʼ ʒʷ d͡ʒʷ t͡ʃʷ t͡ʃʷː t͡ʃʷʼ ʃʷ ʃʷː
+VO = a e i o u y æ ø ɨ aˤ uˤ iˤ ɨˤ oˤ eˤ
+// Latin lookalikes met inside Cyrillic words
+HL = a e o p c x y k m t h á é ó ý
+HC = а е о р с х у к м т н а е о у
+
+[pre]
+[iіlı|1ǀӀ] > ӏ
+{HL} > {HC}
+́ > 0
+
+[map]
+а > a
+б > b
+в > w
+г > ɡ
+д > d
+е > e
+ё > jo
+ж > ʒ
+з > z
+и > i
+й > j
+к > k
+л > l
+м > m
+н > n
+о > o
+п > p
+р > r
+с > s
+т > t
+у > u
+ф > f
+х > χ
+ц > t͡s
+ч > t͡ʃ
+ш > ʃ
+щ > ʃː
+ы > ɨ
+э > e
+ю > ju
+я > ja
+гъ > ʁ
+гь > h
+дж > d͡ʒ
+дз > d͡z
+къ > ɢ
+кь > qʼ
+кӏ > kʼ
+кк > kː
+пп > pː
+пӏ > pʼ
+сс > sː
+тт > tː
+тӏ > tʼ
+аь > æ
+уь > y
+хх > χː
+хъ > q
+хь > x
+хьхь > xː
+цц > t͡sː
+цӏ > t͡sʼ
+чч > t͡ʃː
+чӏ > t͡ʃʼ
+шш > ʃː
+ъ > ʔ
+ь > 0
+ӏ > 0
+гӏ > ɣ
+хӏ > ħ
+аа > aː
+ее > eː
+ии > iː
+оо > oː
+уу > uː
+ыы > ɨː
+е > je / #_ | {VL}_
+// after a consonant я ю are the front vowels
+я > æ / {CL}_
+ю > y / {CL}_
+ё > ø / {CL}_
+// vowel with palochka: pharyngealised
+аӏ > aˤ
+уӏ > uˤ
+иӏ > iˤ
+ыӏ > ɨˤ
+оӏ > oˤ
+еӏ > eˤ
+
+[post]
+// labialised consonants
+{CW}w > {CU} / _{VO}
+
+[stress]
+final
+
+[num]
+%main
+0: нул
+1: са
+2: кьоӏд
+3: хьебыд
+4: ёкьуд
+5: хьод
+6: йихьыд
+7: йигӏыд
+8: молед
+9: ючӏуӏд
+10: йицӏыд
+11: йицӏысад
+12: йицӏыкьваӏд
+13: йицӏыхьебад
+14: йицӏыёкьад
+15: йицӏыхьод
+16: йицӏыйихьад
+17: йицӏыйигӏад
+18: йицӏымолед
+19: йицӏыючӏаӏд
+20: къаад
+21/20: къайи >>
+30: хьебцӏал
+31/30: хьебцӏале >>
+40: ёкьцӏал
+41/40: ёкьцӏале >>
+50: хьоцӏал
+51/50: хьоцӏале >>
+60: йихьцӏал
+61/60: йихьцӏале >>
+70: йигӏцӏал
+71/70: йигӏцӏале >>
+80: молцӏал
+81/80: молцӏале >>
+90: ючӏаӏл
+91/90: ючӏаӏле >>
+100: ваӏш[ >>]
+200: << ваӏш[ >>]
+1000: аазыр[ >>]
+2000: << аазыр[ >>]
+1000000: миллион[ >>]
+2000000: << миллион[ >>]
+
+[symbols]
+% = процент
++ = плюс
+€ = евро
+$ = доллар

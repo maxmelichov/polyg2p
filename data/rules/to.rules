@@ -1,0 +1,159 @@
+// Tongan (lea faka-Tonga).
+// Sources: Wikipedia "Tongan language" (alphabet, phonology, phonotactics, stress); omniglot.com, numbers in Tongan.
+// The spelling with fakauʻa and toloi is phonemic. Every vowel is a syllable (no diphthongs); the stress is on the last vowel
+// when it is long, else on the one before it. An acute on the last vowel (the definitive accent, falé) moves the stress there.
+name = Tongan
+unit_first = yes
+alias = ton to-to tonga
+script = Latn
+gold = ton_latn_broad
+status = indicative
+apostrophe = ʻ
+decimal = poini
+thousands = ,
+minus = toʻo
+
+[classes]
+V = a e i o u ā ē ī ō ū á é í ó ú
+L = aː eː iː oː uː
+S = i̯ u̯ e̯ o̯
+N = a e i o u aː eː iː oː uː
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+ā > aː
+ē > eː
+ī > iː
+ō > oː
+ū > uː
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+f > f
+h > h
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+p > p
+s > s
+t > t
+v > v
+ʻ > ʔ
+g > k
+b > p
+c > k
+d > t
+j > s
+q > k
+r > l
+w > v
+x > k
+y > i
+z > s
+- > 0
+
+[stress]
+final {L}
+penult
+
+[clitics]
+e he ʻa ʻe ʻo ʻi ki mo ko
+
+[words]
+km kilomˈita
+kg kilokalˈami
+
+[num]
+0: noa
+1: taha
+2: ua
+3: tolu
+4: fā
+5: nima
+6: ono
+7: fitu
+8: valu
+9: hiva
+10: hongofulu[ mā >>]
+20: uofulu[ mā >>]
+30: tolungofulu[ mā >>]
+40: fāngofulu[ mā >>]
+50: nimangofulu[ mā >>]
+60: onongofulu[ mā >>]
+70: fitungofulu[ mā >>]
+80: valungofulu[ mā >>]
+90: hivangofulu[ mā >>]
+100: teau[ >%r>]
+200: uongeau[ >%r>]
+300: << ngeau[ >%r>]
+1000: taha afe[ >%r>]
+2000: << afe[ >%r>]
+1000000: taha miliona[ >%r>]
+2000000: << miliona[ >%r>]
+1000000000: taha piliona[ >%r>]
+2000000000: << piliona[ >%r>]
+%r
+0: mā =%main=
+10: =%main=
+
+[symbols]
+% = peseti
+& = mo e
++ = tānaki
+€ = ʻeulo
+$ = paʻanga
+£ = pāuni
+° = tikilī
+= = tatau mo e
+
+[letters]
+a = ej
+b = bi
+c = si
+d = di
+e = i
+f = ef
+g = d͡ʒi
+h = ejt͡ʃ
+i = aj
+j = d͡ʒej
+k = kej
+l = el
+m = em
+n = en
+o = ow
+p = pi
+q = kju
+r = ar
+s = es
+t = ti
+u = ju
+v = vi
+w = dabolju
+x = eks
+y = waj
+z = zi
+
+[units]
+// words: Unicode CLDR, common/main (Unicode-3.0)
+km = kilomita ʻe
+m = mita ʻe
+cm = senitimita ʻe
+mm = milimita ʻe
+kg = kilokalami ʻe
+g = kalami ʻe
+mg = milikalami ʻe
+l = lita ʻe
+ml = mililita ʻe
+m² = mita sikuea ʻe
+km² = kilomita sikuea ʻe
+km/h = kilomita he houa ʻe
+°C = tikili selisiasi ʻe

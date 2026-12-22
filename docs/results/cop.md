@@ -1,0 +1,20 @@
+# Coptic, church Bohairic (`cop`)
+
+Rule file `data/rules/cop.rules`: Bohairic in the Greco-Bohairic pronunciation of the Coptic Orthodox church, the one spoken today
+(`ⲣⲱⲙⲓ` rˈomi, `ⲫⲛⲟⲩϯ` with f, `ϫ` d͡ʒ or ɡ, `ⲏ` i). Sahidic and the reconstructed classical or Old Bohairic sounds are different
+readings of the same letters and are not covered. Numbers to 999,999 in the Bohairic forms. Letter values written from general knowledge, no source opened; checked against the dev part of the gold.
+
+**Status: indicative.** WikiPron `cop_copt_broad` mixes seven varieties of the same words, so the gold is the 110 words of the
+kaikki.org extract tagged Greco-Bohairic (`tools/kaikki_gold.py --only Greco-Bohairic`).
+
+| 2026-12-22 | n | broad acc / PER | lang acc / PER |
+|---|---|---|---|
+| dev | 92 | 75.0% / 7.7% | 84.8% / 4.9% |
+| test (one look) | 18 | 72.2% / 8.3% | 83.3% / 6.0% |
+
+Folded (`tools/collapse_cop.py`): optional sounds in brackets, glides written as vowels. Known gaps: Greek loans (`ⲭ` is always k,
+though the church reads x or ʃ in Greek words), stress in names, abbreviated sacred names. No espeak voice.
+
+Numbers: the Wiktionary entries for Bohairic (ⲟⲩⲁⲓ … ⲙⲏⲧ, ϫⲱⲧ 20, ⲙⲁⲡ 30, ϣⲉ, ϣⲟ) and the Wiktionary translations (ϩⲙⲉ 40). No page with the
+words from 50 to 90 was found: these numbers are read digit by digit.
+

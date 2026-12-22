@@ -2,13 +2,38 @@
 //! `tests/locked/MANIFEST.tsv`: `sha256 path role frozen note`, append-only, the last row of a path wins.
 //! Fails when: a listed file's sha256 differs (an edited test); a tests/*.tsv is not listed; a manifest line that
 //! `origin/main` has is missing or changed; a `test` file has two or more rows in `LOOKS.tsv` (a second score
-//! makes it dev: append a new row with role dev). A path that starts with `/` is external data: hashed only when present.
+//! makes it dev: append a new row with role dev). Looks are counted by sha256, so the same file under two spellings of
+//! its path is one file; word lists outside the manifest are counted too (`SCORED_TWICE`). A path that starts with `/` is external data: hashed only when present.
 //! An in-repo path whose file was moved out is accepted only if a later row with the same sha256 lists an external path.
 use std::collections::HashMap;
 use std::path::Path;
 use std::process::Command;
 
 const ROOT: &str = env!("CARGO_MANIFEST_DIR");
+
+/// Sets outside the manifest with more than one look, all dev since (their pages say so). A new one is not added here:
+/// it gets a new test set, or its page says that the number comes from a second look.
+const SCORED_TWICE: &[(&str, &str)] = &[
+    ("1bdbf00afb31", "SHAMS test split"),
+    ("6d060ec21e", "kaikki.org Arabic dialects and the DialG2P eval split"),
+    ("02b521fc12", "arc"),
+    ("24a734ec84", "tru"),
+    ("cc40e95c35", "shi"),
+    ("29d31b0430", "tzm and zgh (one word list)"),
+    ("03e6541ef8", "rif"),
+    ("2503380851", "aa"),
+    ("2f65df8ff1", "sid"),
+];
+
+/// Rows of LOOKS.tsv per file or word list: the sha256 names it, or the path where a row has no hash.
+fn looks_by_content(looks: &str) -> HashMap<String, Vec<String>> {
+    let mut n: HashMap<String, Vec<String>> = HashMap::new();
+    for r in rows(looks) {
+        let key = if r[2].len() == 64 { &r[2] } else { &r[1] };
+        n.entry(key.clone()).or_default().push(r[1].clone());
+    }
+    n
+}
 
 fn sha256(data: &[u8]) -> String {
     const K: [u32; 64] = [
@@ -93,15 +118,18 @@ fn locked_files_unchanged() {
     }
     // a test file scored twice is dev
     let looks = std::fs::read_to_string(format!("{ROOT}/tests/locked/LOOKS.tsv")).unwrap();
-    let mut n: HashMap<String, usize> = HashMap::new();
-    for r in rows(&looks) {
-        *n.entry(r[1].clone()).or_default() += 1;
+    for (sha, paths) in looks_by_content(&looks).into_iter().filter(|(_, p)| p.len() >= 2) {
+        let listed: Vec<_> = last.iter().filter(|(p, (s, _))| *s == sha || **p == sha).collect();
+        assert!(listed.iter().all(|(_, (_, role))| role != "test"), "{paths:?} is one file with {} looks: re-list it as dev", paths.len());
+        assert!(!listed.is_empty() || SCORED_TWICE.iter().any(|(s, _)| sha.starts_with(s)), "{paths:?} (sha256 {sha}) was scored {} times", paths.len());
     }
-    for (p, c) in n {
-        if c >= 2 {
-            assert_ne!(last.get(&p).map(|x| x.1.as_str()), Some("test"), "{p} has {c} looks: re-list it as dev");
-        }
-    }
+}
+
+#[test]
+fn looks_are_counted_by_content() {
+    let (a, b) = ("a".repeat(64), "b".repeat(64));
+    let n = looks_by_content(&format!("# head\nd\tsources/x.tsv\t{a}\t-\t-\t1\nd\t/home/me/sources/x.tsv\t{a}\t-\t-\t2\nd\tsources/x.tsv\t{b}\t-\t-\t3\nd\tno hash\t-\t-\t-\t4\n"));
+    assert_eq!((n[&a].len(), n[&b].len(), n["no hash"].len()), (2, 1, 1));
 }
 
 #[test]

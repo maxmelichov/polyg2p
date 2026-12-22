@@ -1,0 +1,127 @@
+// Garifuna: ü = [ɨ], ñ = [ɲ], ch, r = [ɾ], y = [j], e o mostly
+// open but written [e o]. A vowel before n or m and a consonant, or before n at the end, is nasal. y between i and a is weak.
+// Stress: where written, else the first syllable in words of two syllables and the second in longer ones (many longer words
+// have the first: fáluma, uguchili; the spelling often leaves the accent out).
+// Letter values written from general knowledge, no source opened; checked against the dev part of cab_wikt. Sources
+// of the number words: languagesandnumbers.com and Omniglot (count by twenties, French words), checked against
+// Wikipedia "Garifuna language", section Numerals (milu 1000, míñonu 10⁶), and Chan's "Numeral Systems of the World's
+// Languages" (Numeralbank copy), "Garifuna" (R. Reeck).
+name = Garifuna
+alias = garifuna
+script = Latn
+thousands = ,
+gold = cab_wikt
+status = indicative
+apostrophe = ʼ
+
+[classes]
+V = a e i o u ɨ ã ẽ ĩ õ ũ ɨ̃
+O = a e i o u ɨ
+N = ã ẽ ĩ õ ũ ɨ̃
+C = p t t͡ʃ k b d ɡ f s ʃ h m n ɲ ŋ l ɾ j w
+
+[pre]
+[ꞌʔ] > ʼ
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+ü > ɨ
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+ǘ > ˈɨ
+â > ˈa
+ê > ˈe
+î > ˈi
+ô > ˈo
+û > ˈu
+ã > ã
+ẽ > ẽ
+ĩ > ĩ
+õ > õ
+ũ > ũ
+i > j / [aeou]_
+í > ˈi / [aeou]_
+u > w / a_
+u > w / g_[aeiü]
+ü > w / g_[ei]
+b > b
+ch > t͡ʃ
+c > k
+c > s / _[ei]
+d > d
+f > f
+g > ɡ
+h > h
+j > h
+k > k
+l > l
+m > m
+n > n
+nh > ɲ
+ñ > ɲ
+p > p
+q > k
+qu > k / _[ei]
+r > ɾ
+s > s
+sh > ʃ
+t > t
+v > b
+w > w
+x > ʃ
+y > j
+z > s
+ʼ > 0
+- > 0
+
+[post]
+{O}n > {N} / _{C} | _#
+{O}m > {N} / _[pbf] | _#
+
+[stress]
+1 / #{C}*_{C}*{V}{C}*#
+2
+
+[num]
+0: gararaguati
+1: aban
+2: biama
+3: ürüwa
+4: gádürü
+5: seingü
+6: sisi
+7: sedü
+8: widü
+9: nefu
+10: dîsi
+11: ûnsu
+12: dûsu
+13: tareisi
+14: katorsu
+15: keinsi
+16: dîsisi
+17: dîsedü
+18: dísiwidü
+19: dísinefu
+20: wein[ >>]
+30: darandi[ >>]
+40: biama wein[ >>]
+50: dimí san[ >>]
+60: ürüwa wein[ >>]
+80: gádürü wein[ >>]
+100: san[ >>]
+200: << san[ >>]
+1000: milu[ >>]
+2000: << milu[ >>]
+1000000: aban míñonu[ >>]
+2000000: << míñonu[ >>]
+
+[symbols]
+& = luma

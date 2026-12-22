@@ -1,0 +1,183 @@
+// Zuni in the modern spelling (a colon after a long vowel, doubled consonants long, kk kkw cch tts too, ł = [ɬ], ' = glottal
+// stop) and in the older ones (lh = ł, q = kw, j = h, z = ts, / = ', doubled vowels). A stop or affricate before ' is an
+// ejective. ts ch k kw are aspirated, p t (also written b d) are not. k (ky) is palatal [cʰ] before i e a (Newman), also
+// in the few loans with [kʰa] (melika), which the spelling does not tell apart. A word that starts with a vowel has a glottal
+// stop. Stress on the first syllable.
+// Sources: Wikipedia "Zuni language", "Zuni phonology" (after Newman 1965, Walker 1972). Number words: Omniglot, with the
+// b d g of that list; 21 to 99 with units, and everything between 100 and
+// 999,999 but 100 and 1000 themselves, extend the pattern of 11 to 19 and 20 to 90 and are not attested. No word for zero.
+name = Zuni
+script = Latn
+thousands = ,
+status = unmeasured
+apostrophe = ʼ
+typed = 7:ʔ
+
+[classes]
+V = a e i o u aː eː iː oː uː
+C = p t cʰ kʰ kʷʰ ʔ t͡sʰ t͡ʃʰ pʼ tʼ cʼ kʼ kʷʼ t͡sʼ t͡ʃʼ s ɬ ʃ h l j w m n ŋ
+
+[text]
+[:꞉] > ː / {letter}_{letter}
+[:꞉] > ː / {letter}_#
+
+[pre]
+[ꞌʔ] > ʼ
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+aː > aː
+eː > eː
+iː > iː
+oː > oː
+uː > uː
+b > p
+p > p
+pp > pː
+d > t
+t > t
+tt > tː
+ch > t͡ʃʰ
+cch > t͡ʃː
+chch > t͡ʃː
+ts > t͡sʰ
+tts > t͡sː
+tsts > t͡sː
+z > t͡sʰ
+zz > t͡sː
+g > kʰ
+k > kʰ
+k > cʰ / _[iea]
+kk > kː
+kk > cː / _[iea]
+ky > cʰ
+kky > cː
+kw > kʷʰ
+kkw > kʷː
+q > kʷʰ
+qq > kʷː
+pʼ > pʼ
+tʼ > tʼ
+tsʼ > t͡sʼ
+chʼ > t͡ʃʼ
+kʼ > kʼ
+kʼ > cʼ / _[iea]
+kʼy > cʼ
+kkʼy > cʼ
+kyʼ > cʼ
+kʼw > kʷʼ
+kwʼ > kʷʼ
+h > h
+hh > hː
+j > h
+l > l
+ll > lː
+ł > ɬ
+łł > ɬː
+lh > ɬ
+llh > ɬː
+m > m
+mm > mː
+n > n
+n > ŋ / _[kgq]
+nn > nː
+s > s
+ss > sː
+sh > ʃ
+ssh > ʃː
+w > w
+ww > wː
+y > j
+yy > jː
+ʼ > ʔ
+ʼʼ > ʔː
+- > 0
+// loans
+c > k
+f > f
+r > ɾ
+v > v
+x > ks
+
+[post]
+0 > ʔ / #_{V}
+// a stop or affricate at the end of a syllable is not aspirated
+kʰ > k / _{C} | _#
+cʰ > k / _{C} | _#
+kʷʰ > kʷ / _{C} | _#
+t͡sʰ > t͡s / _{C} | _#
+t͡ʃʰ > t͡ʃ / _{C} | _#
+
+[stress]
+initial
+
+[num]
+%card
+1: dobinde
+2: kwili
+3: haʼi
+4: aːwide
+5: apde
+6: dobalekkʼya
+7: kwilelekkʼya
+8: haʼelekkʼya
+9: denalekkʼya
+10: asdemła
+11: asdemłan >%add> yałdoʼ
+20: kwilikʼyan asdemła
+21: kwilikʼyan asdemłan >%add> yałdoʼ
+30: haʼikʼyan asdemła
+31: haʼikʼyan asdemłan >%add> yałdoʼ
+40: aːwidenakʼyan asdemła
+41: aːwidenakʼyan asdemłan >%add> yałdoʼ
+50: apdenakʼyan asdemła
+51: apdenakʼyan asdemłan >%add> yałdoʼ
+60: dobalekkʼyaʼm asdemła
+61: dobalekkʼyaʼm asdemłan >%add> yałdoʼ
+70: kwilelekkʼyaʼm asdemła
+71: kwilelekkʼyaʼm asdemłan >%add> yałdoʼ
+80: haʼelekkʼyaʼm asdemła
+81: haʼelekkʼyaʼm asdemłan >%add> yałdoʼ
+90: denalekkʼyaʼm asdemła
+91: denalekkʼyaʼm asdemłan >%add> yałdoʼ
+100: dapnimde asi asdemła
+101: dapnimde asi asdemłan >%add> yałdoʼ
+200: kwilikʼyan asi asdemła
+201: kwilikʼyan asi asdemłan >%add> yałdoʼ
+300: haʼikʼyan asi asdemła
+301: haʼikʼyan asi asdemłan >%add> yałdoʼ
+400: aːwidenakʼyan asi asdemła
+401: aːwidenakʼyan asi asdemłan >%add> yałdoʼ
+500: apdenakʼyan asi asdemła
+501: apdenakʼyan asi asdemłan >%add> yałdoʼ
+600: dobalekkʼyaʼm asi asdemła
+601: dobalekkʼyaʼm asi asdemłan >%add> yałdoʼ
+700: kwilelekkʼyaʼm asi asdemła
+701: kwilelekkʼyaʼm asi asdemłan >%add> yałdoʼ
+800: haʼelekkʼyaʼm asi asdemła
+801: haʼelekkʼyaʼm asi asdemłan >%add> yałdoʼ
+900: denalekkʼyaʼm asi asdemła
+901: denalekkʼyaʼm asi asdemłan >%add> yałdoʼ
+1000: dapnimde miːł[ >>]
+2000: <%add< miːł[ >>]
+1000000: =%none=
+%add
+1: doba
+2: kwili
+3: haʼi
+4: aːwide
+5: apde
+6: dobalekkʼya
+7: kwilelekkʼya
+8: haʼelekkʼya
+9: denalekkʼya
+10: =%card=

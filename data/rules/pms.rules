@@ -1,0 +1,180 @@
+// Piedmontese, the Turin-based koine in the Pacòt-Viglongo spelling (1930).
+// Sources: Wikipedia "Piedmontese language" (phonology, alphabet).
+// o is /u/, ò /ɔ/, u /y/, eu /ø/, ë /ə/; n is ŋ at the end of a syllable (n- marks it between vowels: lun-a); final v is w;
+// s between vowels and before voiced consonants is z. e is ɛ before r, n, m + consonant and in final -er -et, else e.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Piedmontese" (three lists), and the
+// Wiktionary entries (tërdes, quatòrdes, dissèt, stanta, eutsent); milion as in the Tatoeba sentences.
+name = Piedmontese
+alias = eml-pms
+script = Latn
+gold = pms_latn_broad
+decimal = vìrgola
+minus = men
+
+[classes]
+V = a e ë i o u à è é ì ò ó ù
+C = b c d f g h j k l m n p q r s t v x z
+F = i e ë ì è é
+A = a e o u à è é ò ó ù ë
+K = p b t d k ɡ f v s z ʃ t͡ʃ d͡ʒ m n ŋ ɲ l ʎ r ɾ j w ɥ
+
+[pre]
+n- > ŋ
+s-c > sʧ
+s-cc > sʧ
+ij > i / #_#
+
+[map]
+a > a
+à > ˈa
+b > b
+c > k
+c > t͡ʃ / _{F}
+ci > t͡ʃ / _{A}
+cc > t͡ʃ
+ch > k
+ʧ > t͡ʃ
+ʧi > t͡ʃ / _{A}
+d > d
+e > e
+e > ɛ / _[rnm]{C}
+è > ˈɛ
+é > ˈe
+ë > ə
+eu > ø
+eu > ɛw / #n_tr | #_f | #r_m                    // learned: neutral, reumatism
+èu > ˈɛw
+f > f
+g > ɡ
+g > d͡ʒ / _{F}
+gi > d͡ʒ / _{A}
+gg > d͡ʒ
+ggi > d͡ʒ / _{A}
+gh > ɡ
+gli > ʎ / _{A}
+gn > ɲ
+gu > ɡw / _{A}
+h > 0
+i > i
+i > j / _{A} | {V}_
+ì > ˈi
+j > j
+k > k
+l > l
+m > m
+n > n
+n > ŋ / _{C} | _#
+ŋ > ŋ
+o > u
+ò > ˈɔ
+ó > ˈu
+p > p
+qu > kw
+r > r
+s > s
+s > z / {V}_{V} | _[bdgmnvlrz] | tran_{V}
+ss > s
+sc > stʃ / _{F}
+sg > zd͡ʒ / _{F}
+t > t
+u > y
+u > ɥ / {C}_{A}
+u > w / [aàeèò]_
+ù > ˈy
+v > v
+v > w / {V}_#
+w > w
+x > ks
+y > i
+z > z
+' > 0
+
+[post]
+ŋ > m / _[pb]
+ŋ > n / _j
+j > 0 / _i
+
+[stress]
+-1 / _{K}+#
+penult
+
+[final]
+ˈe > ˈɛ / _t# | _ŋ#
+e > ɛ / _r#
+
+[clitics]
+ël lë la ij i jë le l' j' un na 'd ëd d' dël dla dij dle ant an con për a e o che ch' as së s' më m' të t' ch' se
+
+[num]
+0: zero
+1: un
+2: doi
+3: tre
+4: quatr
+5: sinch
+6: ses
+7: set
+8: eut
+9: neuv
+10: des
+11: ondes
+12: dódes
+13: tërdes
+14: quatòrdes
+15: quìndes
+16: sëddes
+17: disset
+18: disdeut
+19: disneuv
+20: vint
+21: vintun
+22: vinte>>
+28: vinteut
+29: vinte>>
+30: tranta
+31: trantun
+32: tranta>>
+40: quaranta
+41: quarantun
+42: quaranta>>
+50: sinquanta
+51: sinquantun
+52: sinquanta>>
+60: sessanta
+61: sessantun
+62: sessanta>>
+70: stanta
+71: stantun
+72: stanta>>
+80: otanta
+81: otantun
+82: otanta>>
+90: novanta
+91: novantun
+92: novanta>>
+100: sent[ >>]
+200: dosent[ >>]
+300: tërsent[ >>]
+400: quatsent[ >>]
+500: sinchsent[ >>]
+600: sessent[ >>]
+700: setsent[ >>]
+800: eutsent[ >>]
+900: neuvsent[ >>]
+1000: mila[ >>]
+2000: << mila[ >>]
+1000000: un milion[ >>]
+2000000: << milion[ >>]
+1000000000: un miliard[ >>]
+2000000000: << miliard[ >>]
+
+[symbols]
+% = për sent
+& = e
++ = pì
+€ = euro
+$ = dòlar
+£ = lire
+@ = ciòcciola
+° = grad
+= = ugual a

@@ -1,27 +1,28 @@
-//! Luxembourgish grapheme-to-phoneme: the official orthography (LOD) to IPA. Rules only.
+//! Luxembourgish grapheme-to-phoneme.
 //!
-//! First-pass rules for the regular part of the spelling: digraphs and trigraphs (`sch tsch ch ng nk qu tz
-//! ie ue ei ai au ou äi éi eu`), long vowels (a doubled vowel, or a single vowel in an open or word-final
-//! syllable: `Fra` frˈaː, `Stad` ʃtˈaːt) against short ones (before a doubled consonant or a cluster:
-//! `Land` lˈɑnt, `Mamm`), `ch`/`g` as `ç` after a front vowel and `χ` after a back one, `z tz` `ts`,
-//! `w` `v`, initial `s` before a vowel `z`, `sp st` initial `ʃp ʃt`, final devoicing (`Land`, `Dag` daːχ),
-//! `r` as `ʁ`. Stress is on the first syllable (`ˈ` before its vowel); the unstressed prefixes
-//! `be- ge-` (`bə ɡə`) and `ver- zer-` (`fɐ tsɐ`) pass it to the stem. `g` between vowels before an unstressed
-//! syllable is `ʑ`/`ʁ` (`Spigel`, `Dugend`), `st sp` after a prefix are `ʃt ʃp`, and a few French loan endings
-//! (`-tioun -age -ette -esse -eur`, initial `ch`) are read the French way.
+//! Reading order for a word:
+//! 1. `lb.lex` + `lb.l2s` (`crate::l2s`): letter-to-sound trees trained on the 27,000 headwords with IPA of the
+//!    Lëtzebuerger Online Dictionnaire (LOD, Zenter fir d'Lëtzebuerger Sprooch, CC0) and their 61,000 inflected forms, and
+//!    the words of it the trees misread, listed (`tools/lb_build_lex.py`). The trees also read words the LOD does not have;
+//! 2. without those files, the letter rules below (`rules`).
 //!
-//! No espeak-ng notation was followed: its `lb` voice is not usable (it writes `ɕ` for `ch`, `ʀ`,
-//! `vˈɑseːʀ` for `Wasser`). **This is the weakest module of the set**: the Wiktionary data it is
-//! compared with is a mix of contributors' conventions (`ë` as `ə` or `e`, `r` as `r ʀ ʁ`, `ch` as `ç χ ɕ`),
-//! the eifeler Regel (n-deletion) and the many French/German loans are not modelled, and vowel
-//! quality is only approximated by the length rule.
+//! Notation: LOD's IPA, which is also the symbol set of espeak-ng's `lb` voice: `ʀ` for r, `ɕ` / `ʑ` for ch / g after a
+//! front vowel and `χ` / `ʁ` after a back one, `ɐ` for -er, `ɐ̯` for r after a long vowel; `ˈ` right before the vowel.
+//!
+//! The rules: digraphs and trigraphs (`sch tsch ch ng nk qu tz ie ue ei ai au ou äi éi eu`), long vowels (a doubled vowel,
+//! or a single vowel in an open or word-final syllable: `Fra` frˈaː, `Stad` ʃtˈaːt) against short ones (before a doubled
+//! consonant or a cluster), `z tz` `ts`, `w` `v`, initial `s` before a vowel `z`, `sp st` initial `ʃp ʃt`, final devoicing,
+//! first-syllable stress except after `be- ge- ver- zer-`, and a few French loan endings.
 
+use std::sync::OnceLock;
+
+use crate::l2s::Reader;
 use crate::Out;
 
 pub const IMPLEMENTED: bool = true;
 pub const DECIMAL: &str = "Komma";
 pub const LETTERS: Option<&[&str; 26]> = Some(&[
-    "aː", "beː", "tseː", "deː", "eː", "ɛf", "ɡeː", "haː", "iː", "jɔt", "kaː", "ɛl", "ɛm", "ɛn", "oː", "peː", "kuː", "ɛʁ", "ɛs", "teː", "uː", "fau", "veː", "iks", "ipsilɔn", "tsɛt",
+    "aː", "beː", "tseː", "deː", "eː", "æf", "ɡeː", "haː", "iː", "jot", "kaː", "æl", "æm", "æn", "oː", "peː", "kuː", "æʀ", "æs", "teː", "uː", "fɑʊ", "veː", "iks", "ipsilon", "tsæt",
 ]);
 
 fn is_vowel(c: char) -> bool {
@@ -71,11 +72,44 @@ fn possessive_eng(s: &[char]) -> bool {
     matches!(s.first(), Some('d' | 'm' | 's')) && matches!(&w[1..], "eng" | "engem" | "engen" | "enger" | "enges")
 }
 
+fn reader() -> &'static Reader {
+    static R: OnceLock<Reader> = OnceLock::new();
+    R.get_or_init(|| Reader::load("lb"))
+}
+
 pub fn word(lw: &str) -> String {
+    let w: String = lw.to_lowercase().replace('’', "'");
+    let r = reader();
+    if let Some(p) = r.lex.as_ref().and_then(|l| l.get(&w)) {
+        return p.to_string();
+    }
+    if let Some((a, b)) = w.split_once('-') {
+        let (a, b) = (word(a), word(b));
+        return if !a.contains('ˈ') { a + &b } else { a + &b.replace('ˈ', "ˌ") };
+    }
+    if let Some((a, b)) = w.split_once('\'') {
+        // the clitic d' (d'Kand), z' s' t' written on their word; an apostrophe elsewhere is not a sound
+        return if b.chars().any(char::is_alphabetic) && a.chars().count() == 1 {
+            format!("{}{}", if a == "z" { "ts" } else { a }, word(b))
+        } else {
+            word(&format!("{a}{b}"))
+        };
+    }
+    let c: String = w.chars().filter(|c| c.is_alphabetic()).collect();
+    if c.chars().count() == 1 {
+        if let Some(p) = crate::spell::spell(&c, crate::Lang::Lb) {
+            return p;
+        }
+    }
+    r.read(&c).unwrap_or_else(|| rules(&c))
+}
+
+/// The letter rules, for an installation without the data files.
+fn rules(lw: &str) -> String {
     // sechs is zæks (gold z æ k s: chs is ks, as in German); merci is the French loan with a sibilant c
     match lw {
         "sechs" => return "zˈæks".into(),
-        "merci" => return "mˈɛʁsiː".into(),
+        "merci" => return "mˈæʀsi".into(),
         _ => {}
     }
     let s: Vec<char> = lw.chars().flat_map(|c| c.to_lowercase()).collect();
@@ -170,7 +204,7 @@ pub fn word(lw: &str) -> String {
             continue;
         }
         if starts("ch") {
-            eat!(if last_vowel.is_some_and(front_vowel) || last_vowel.is_none() { "ç" } else { "χ" }, 2)
+            eat!(if last_vowel.is_some_and(front_vowel) || last_vowel.is_none() { "ɕ" } else { "χ" }, 2)
         }
         if starts("ng") {
             eat!("ŋ", 2)
@@ -296,7 +330,7 @@ pub fn word(lw: &str) -> String {
                     let front = ph.iter().rev().find(|x| x.1).is_some_and(|x| matches!(x.0.as_str(), "ɪ" | "iː" | "ɛ" | "eː" | "e" | "æ" | "æː" | "ə" | "iə" | "æɪ" | "ɑɪ" | "ɜɪ" | "ø" | "øː" | "y"));
                     // after a centring diphthong the r is vocalised into its ə (Bierger biəʑəʁ), and before ʁ it
                     // merges with it (Burgen buʁən): drop it
-                    if after_vr && ph.last().is_some_and(|x| x.0 == "ʁ") && (!front || ph.iter().rev().find(|x| x.1).is_some_and(|x| x.0.ends_with('ə'))) {
+                    if after_vr && ph.last().is_some_and(|x| x.0 == "ʀ") && (!front || ph.iter().rev().find(|x| x.1).is_some_and(|x| x.0.ends_with('ə'))) {
                         ph.pop();
                     }
                     if front { "ʑ" } else { "ʁ" }
@@ -312,7 +346,7 @@ pub fn word(lw: &str) -> String {
             'n' => "n",
             'p' => "p",
             'q' => "k",
-            'r' => "ʁ",
+            'r' => "ʀ",
             's' => {
                 if (i == 0 || is_prefix(&s[..i])) && matches!(at(i + 1), 'p' | 't') {
                     "ʃ"
@@ -337,14 +371,14 @@ pub fn word(lw: &str) -> String {
         }
         i += 1;
     }
-    // final devoicing, and g before a voiceless consonant / word-finally is ç or χ
+    // final devoicing, and g before a voiceless consonant / word-finally is ɕ or χ
     let last = ph.len();
     for k in 0..last {
-        let nx_voiceless = ph.get(k + 1).is_none_or(|nx| matches!(nx.0.as_str(), "t" | "s" | "k" | "f" | "p" | "ʃ" | "ç" | "χ" | "ts"));
+        let nx_voiceless = ph.get(k + 1).is_none_or(|nx| matches!(nx.0.as_str(), "t" | "s" | "k" | "f" | "p" | "ʃ" | "ɕ" | "χ" | "ts"));
         let prev_front = ph[..k].iter().rev().find(|x| x.1).is_some_and(|x| matches!(x.0.as_str(), "ɪ" | "iː" | "ɛ" | "eː" | "e" | "æ" | "æː" | "ə" | "iə" | "æɪ" | "ɑɪ" | "ɜɪ" | "ø" | "y"));
         match ph[k].0.as_str() {
             "ɡ" if ph.get(k + 1).is_none() || (nx_voiceless && ph.get(k + 1).is_some_and(|nx| !nx.1)) => {
-                ph[k].0 = if prev_front { "ç".into() } else { "χ".into() }
+                ph[k].0 = if prev_front { "ɕ".into() } else { "χ".into() }
             }
             "b" if nx_voiceless => ph[k].0 = "p".into(),
             "d" if nx_voiceless => ph[k].0 = "t".into(),
@@ -447,12 +481,12 @@ pub fn symbol(c: char) -> Option<&'static str> {
 
 #[cfg(test)]
 mod tests {
-    use super::{cardinal, word};
+    use super::{cardinal, rules};
 
     #[test]
-    fn rules() {
+    fn letter_rules() {
         for (w, p) in [
-            ("fra", "fʁˈaː"),
+            ("fra", "fʀˈaː"),
             ("stad", "ʃtˈaːt"),
             ("land", "lˈɑnt"),
             ("mamm", "mˈɑm"),
@@ -464,7 +498,7 @@ mod tests {
             ("sonn", "zˈɔn"),
             // ei ɑɪ, äi æɪ; ck one k; w after z/sch; -tioun
             ("zeit", "tsˈɑɪt"),
-            ("bäcker", "bˈækəʁ"),
+            ("bäcker", "bˈækəʀ"),
             ("zwee", "tswˈeː"),
             ("natioun", "nˈaːsjəʊn"),
             // intervocalic g before an unstressed vowel; s after n; prefixes; French endings
@@ -473,13 +507,13 @@ mod tests {
             ("bensin", "bˈɛnziːn"),
             ("opstand", "ˈɔpʃtɑnt"),
             ("bezuelen", "bətsˈuələn"),
-            ("verkéier", "fɐkˈɜɪəʁ"),
+            ("verkéier", "fɐkˈɜɪəʀ"),
             ("vergiessen", "fɐɡˈiəsən"),
-            ("garage", "ɡˈaːʁaːʃ"),
-            ("chauffeur", "ʃˈoːføːʁ"),
+            ("garage", "ɡˈaːʀaːʃ"),
+            ("chauffeur", "ʃˈoːføːʀ"),
             ("biologie", "bˈiːoːloːɡiː"),
         ] {
-            assert_eq!(word(w), p, "{w}");
+            assert_eq!(rules(w), p, "{w}");
         }
     }
 

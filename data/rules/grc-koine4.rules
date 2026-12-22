@@ -1,0 +1,117 @@
+// Koine Greek of the 4th century AD (polytonic spelling).
+// Sounds: the "4th CE Koine" line that Wiktionary writes ( https://en.wiktionary.org/wiki/Module:grc-pronunciation ), compared with
+// https://en.wikipedia.org/wiki/Koine_Greek_phonology . Against the 1st century: β δ γ and φ θ χ are fricatives (β ɸ still bilabial), h is
+// gone, η is i, the second part of αυ ευ is β (ɸ before a voiceless consonant), velars are palatal before e and i
+// sounds; αι is still ɛ, υ and οι still y.
+name = Koine Greek (4th century)
+alias = grc-koi4 grc-x-koine4
+script = Grek
+thousands = ,
+include = grc
+
+[pre]
+6 > 0
+5 > 0
+
+[map]
+{V} > {KV}
+{V}1 > ˈ{KV}
+{V}2 > ˈ{KV}
+{V}3 > ˈ{KV}
+{DI} > {KD}
+{DI}1 > ˈ{KD}
+{DI}2 > ˈ{KD}
+{DI}3 > ˈ{KD}
+{DU} > {KU}w
+{DU}1 > ˈ{KU}w
+{DU}2 > ˈ{KU}w
+{DU}3 > ˈ{KU}w
+ζ > z
+ρ > r / #_
+ρρ > rr
+γ > ɣ / _μ
+κ > k / #ε_[θφ]
+ϝ > 0
+ͱ > 0
+β > β
+δ > ð
+γ > ɣ
+θ > θ
+φ > ɸ
+χ > x
+
+[classes]
+KV = a e i i o y o i y
+DI = αι ει οι υι ου
+KD = ɛ i y y u
+DU = αυ ευ ηυ ωυ
+KU = a e i o
+FR = e ɛ i y
+VLESS = p t k ɸ θ x s
+
+[post]
+w > ɸ / _{VLESS}
+w > β
+β > b / m_
+ð > d / n_
+ɣ > ɡ / ŋ_
+k > c / _{FR}
+x > ç / _{FR}
+ɣ > ʝ / _{FR}
+ɡ > ɟ / _{FR}
+ŋ > ɲ / _[cçɟ]
+s > z / _[βðɣʝ]
+
+[stress]
+keep = first
+none
+
+[num]
+// as in grc, with the forms outside Attic for 4 and 40; an own [num] section replaces the included one
+1: ἕν
+2: δύο
+3: τρία
+4: τέσσαρα
+5: πέντε
+6: ἕξ
+7: ἑπτά
+8: ὀκτώ
+9: ἐννέα
+10: δέκα
+11: ἕνδεκα
+12: δώδεκα
+13: τρεισκαίδεκα
+14: τεσσαρεσκαίδεκα
+15: πεντεκαίδεκα
+16: ἑκκαίδεκα
+17: ἑπτακαίδεκα
+18: ὀκτωκαίδεκα
+19: ἐννεακαίδεκα
+20: εἴκοσι[ καὶ >>]
+30: τριᾱ́κοντα[ καὶ >>]
+40: τεσσαράκοντα[ καὶ >>]
+50: πεντήκοντα[ καὶ >>]
+60: ἑξήκοντα[ καὶ >>]
+70: ἑβδομήκοντα[ καὶ >>]
+80: ὀγδοήκοντα[ καὶ >>]
+90: ἐνενήκοντα[ καὶ >>]
+100: ἑκατόν[ καὶ >>]
+200: διᾱκόσια[ καὶ >>]
+300: τριᾱκόσια[ καὶ >>]
+400: τετρακόσια[ καὶ >>]
+500: πεντακόσια[ καὶ >>]
+600: ἑξακόσια[ καὶ >>]
+700: ἑπτακόσια[ καὶ >>]
+800: ὀκτακόσια[ καὶ >>]
+900: ἐνακόσια[ καὶ >>]
+1000: χῑ́λια[ καὶ >>]
+2000: δισχῑ́λια[ καὶ >>]
+3000: τρισχῑ́λια[ καὶ >>]
+4000: τετρακισχῑ́λια[ καὶ >>]
+5000: πεντακισχῑ́λια[ καὶ >>]
+6000: ἑξακισχῑ́λια[ καὶ >>]
+7000: ἑπτακισχῑ́λια[ καὶ >>]
+8000: ὀκτακισχῑ́λια[ καὶ >>]
+9000: ἐνακισχῑ́λια[ καὶ >>]
+10000: μῡ́ρια[ καὶ >>]
+20000/10000: << μῡριάδες[ καὶ >>]

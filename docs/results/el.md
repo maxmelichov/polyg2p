@@ -99,3 +99,22 @@ variable words:
 - Final-ν sandhi is applied only after the listed clitics, not after every word
   ending in ν; cross-word s-voicing is applied before every voiced consonant.
 - Unaccented polysyllables (all-caps text) fall back to penultimate stress.
+
+## 2026-12-22: Wiktionary IPA with stress marks
+
+The WikiPron files drop the stress marks, so stress was unmeasured until now. This set is the IPA of the Greek entries of en.wiktionary
+(kaikki.org dump, CC BY-SA, evaluation only, not in the repository), split by sha256(word) % 5: bucket 0 is test, scored once on this date,
+the rest is dev, which the rules were tuned on. Words: through `tools/collapse_el.py`. Stress: position of the stressed vowel, words of two
+or more syllables whose entry marks it. Where this section and the text above disagree, this section is the current state.
+
+| set | system | words right | stress right |
+|---|---|---|---|
+| dev (15,634 words, stress on 15,492) | before | 98.2% | 98.0% |
+| dev (15,634 words, stress on 15,492) | after | 98.2% | 98.1% |
+| dev (15,634 words, stress on 15,492) | espeak-ng | 93.0% | 97.5% |
+| test (3,942 words, stress on 3,910) | before | 98.0% | 97.8% |
+| test (3,942 words, stress on 3,910) | after | 98.0% | 97.9% |
+| test (3,942 words, stress on 3,910) | espeak-ng | 92.1% | 97.1% |
+
+New: synizesis in the adjectives in -ένιος, in καινούριος, in -ούρια and in the aorists in -ιαξα -λιασα -νιασα; hiatus in ζημιώνω and μυώδης.
+A written second accent before a clitic was already read; an unwritten one is marked ˌ.

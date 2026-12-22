@@ -1,0 +1,58 @@
+// Mohawk (Kanien'kéha) in the 1993 standard spelling: en and on are the nasal vowels [ʌ̃ ũ], a colon is length, ' the
+// glottal stop, i or y before a vowel the glide. An acute accent is the high (long: rising) stressed vowel, a grave with a
+// colon the falling one, written ˥˩ after the syllable. ts before i or y is [d͡ʒ], else [d͡z]. Built on one.rules.
+// Sources: Wikipedia "Mohawk language". Numbers: languagesandnumbers.com and Chan's "Numeral Systems of the World's
+// Languages" (Numeralbank copy), "Mohawk" (N. Bonvillain), whose 1000 is énska thówsen; from 10,000 on the digits are
+// read.
+name = Mohawk
+alias = kanienkeha
+script = Latn
+thousands = ,
+include = one
+status = indicative
+apostrophe = ʼ
+
+[map]
+en > ʌ̃ / _~[aeioáéíóàèìò]
+én > ˈʌ̃ / _~[aeioáéíóàèìò]
+èn > ˈʌ̃˥˩ / _~[aeioáéíóàèìò]
+ènː > ˈʌ̃ː˥˩
+on > ũ / _~[aeioáéíóàèìò]
+ón > ˈũ / _~[aeioáéíóàèìò]
+òn > ˈũ˥˩ / _~[aeioáéíóàèìò]
+ònː > ˈũː˥˩
+eṉ > en
+éṉ > ˈen
+oṉ > on
+óṉ > ˈon
+i > j / _[aeoáéóàèò]
+u > u
+ú > ˈu
+tsi > t͡ʃ / _[aeoáéóàèò]
+r > ɾ
+
+[num]
+%card
+0: iah nothènon
+1: énska
+2: tékeni
+3: áhsen
+4: kaié꞉ri
+5: wisk
+6: ià꞉iaʼk
+7: tsiá꞉ta
+8: shaʼté꞉kon
+9: tióhton
+10: oié꞉ri
+11: >> iawén꞉re
+20: tewáhsen[ >>]
+30: << niwáhsen[ >>]
+100: << tewenʼniáwe[ tánon >>]
+1000: oié꞉ri tewenʼniáwe[ tánon >>]
+2000: tewáhsen tewenʼniáwe[ tánon >>]
+3000: << niwáhsen tewenʼniáwe[ tánon >>]
+10000: =%none=
+
+[symbols]
+& = tánon
++ = tánon

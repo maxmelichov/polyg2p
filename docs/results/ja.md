@@ -13,7 +13,11 @@ gives the reason).
    place values, decimal points, rendaku of counters, days of the month, people), accent phrase
    boundaries (18 part-of-speech rules) and accent combination inside a phrase (the dictionary's
    `F1-F5`, `C1-C5`, `P1/P2/P6/P14` rules, number accents).
-4. Accent phrases as Open JTalk's label stage builds them, written as IPA.
+4. Two passes that are not in Open JTalk (2026-12-22). `fix_readings`: 何 before の だ です とか でも なら is ナン, 他の is ホカノ.
+   `join_accent_phrases`: する after a noun (終了した), an auxiliary verb after て (探していた), の こと ため まま とき after a
+   verb or adjective, という, による, なくなる continue the phrase before them; the joined phrase keeps its accent, and an
+   unaccented one takes the accent of the added word.
+5. Accent phrases as Open JTalk's label stage builds them, written as IPA.
 
 Not ported: vowel devoicing marks (`njd_set_unvoiced_vowel`). A word that Open JTalk would chain
 to the previous phrase across a pause starts a new phrase here (8 of the 5,000 JSUT sentences,
@@ -37,6 +41,7 @@ consonant, geminates doubled (`ʔ` before a vowel or a pause). Pauses keep `,` `
 
 ## Agreement with Open JTalk
 
+Measured before the two passes of step 4 were added; with them the accent and chain fields differ on purpose.
 Word chain (surface, reading, accent, mora count, chain flag) against pyopenjtalk 0.4.1
 `run_frontend`, devoicing marks removed: identical on 6,171 unique sentences (JSUT basic5000,
 4,995 distinct; the JVS kana benchmark, 2,999 distinct, 1,838 of them also in JSUT; 15
@@ -58,4 +63,22 @@ mora sequence matches the label:
 | gold phrases matched in span | 76.2% | 76.2% |
 | whole sentence exact | 6.5% | 6.5% |
 
-Boundary precision is the weak point: the phrase rules split more than speakers do.
+Boundary precision was the weak point: the phrase rules split more than speakers do.
+
+### After joining phrases (2026-12-22)
+
+`tools/ja_accent_eval.py`, even-numbered JSUT sentences only (the odd ones are a locked test set), split by
+sha256(id) % 5: 2 019 development sentences, on which the joining rules were chosen, and 481 test sentences scored once.
+Only sentences whose morae equal the label's are scored for accent.
+
+| | dev before | dev after | test before | test after |
+|---|---|---|---|---|
+| sentences with the label's morae | 1 484 | 1 498 | 371 | 373 |
+| accent phrase boundary P / R / F1 | 80.4 / 95.7 / 87.4 | 92.1 / 92.3 / 92.2 | 78.8 / 95.1 / 86.2 | **91.6 / 91.8 / 91.7** |
+| gold phrases matched in span | 76.1% | 81.5% | 74.0% | **80.6%** |
+| nucleus correct, on phrases whose span matches | 80.1% | 79.6% | 79.4% | 78.6% |
+| mora H/L accuracy | 86.8% | 88.1% | 86.4% | **87.8%** |
+| whole sentence exact | 5.5% | 11.4% | 6.2% | **11.5%** |
+
+The nucleus share is taken over more phrases after the change (the joined ones now match), so the two columns do not
+compare the same phrases. The JVS kana benchmark was not run again after the two reading rules.

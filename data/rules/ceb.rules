@@ -1,0 +1,1989 @@
+// Cebuano (Bisaya, Sugbuanon), the Cebu City standard.
+// Sources: Wikipedia "Cebuano language" (phonology, stress, numbers); J. U. Wolff, A Dictionary of Cebuano Visayan (1972,
+// in the public domain since 1982, Project Gutenberg 40074): its stress rules, and the stress and glottal stops of [words].
+// What the spelling does not show: the stress (acute accent in careful texts), the glottal stop at the end of a word
+// (circumflex or grave accent in careful texts), before a first vowel and between two vowels.
+// o/u and e/i are read as written; they vary freely between speakers.
+name = Cebuano
+alias = cebuano ceb-ph bisaya
+script = Latn
+gold = ceb_latn_broad
+apostrophe = ʼ
+decimal = punto
+thousands = ,
+minus = minus
+
+[classes]
+V = a e i o u á é í ó ú à è ì ò ù â ê î ô û
+C = b c d f g h j k l m n ñ p q r s t v w x y z
+P = b d ɡ k l m n ŋ p ɾ s t h j w ʔ t͡s t͡ʃ d͡ʒ
+VP = a e i o u
+
+[map]
+a > a
+ae > a i / m_s
+au > a w / _[rtd]o
+e > e
+i > i
+o > o
+u > u
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+à > a ʔ
+è > e ʔ
+ì > i ʔ
+ò > o ʔ
+ù > u ʔ
+â > ˈa ʔ
+ê > ˈe ʔ
+î > ˈi ʔ
+ô > ˈo ʔ
+û > ˈu ʔ
+b > b
+bb > b
+c > k
+c > s / _[eiéí]
+cc > k
+ch > t͡ʃ
+ck > k
+d > d
+dd > d
+dy > d͡ʒ / #_ | n_{V} | u_{V}
+f > p
+ff > p
+g > ɡ
+gg > ɡ
+gu > ɡ / _[eiéí]
+ngu > ŋ ɡ / _[eiéí]~{V}
+h > h
+j > h
+j > d͡ʒ / #_ | n_ | {V}_[ou]{C}#
+k > k
+kk > k
+l > l
+ll > l j / {V}_{V}
+ll > l
+m > m
+mm > m
+n > n
+n > ŋ / _[kgqx] | _c~[eihéí]
+nn > n
+ñ > ɲ
+ng > ŋ
+ng > ŋ ɡ / _[rl]
+ngg > ŋ ɡ
+o > w / a_#
+p > p
+ph > p
+pp > p
+q > k
+qu > k / _[eiéí]
+qu > k w / _[aoáó]
+r > ɾ
+rr > ɾ
+s > s
+ss > s
+sh > s
+t > t
+tt > t
+th > t
+ts > t͡s
+v > b
+w > w
+x > k s
+x > s / #_
+y > j
+y > i / {C}_# | {C}_{C} | #_{C}
+z > s
+zz > s
+// Spanish names and words in -ia, -io and with ue, ua after a consonant; native ia, ua have a glottal stop
+i > j / {V}{C}+{V}{C}+_[ao]# | {C}_(o|on|or|ong)# | {C}_e
+i > i j / #{C}*{V}{C}+_a#
+u > w / {C}_[eé]
+- > 0
+- > ʔ / {C}_{V}
+ʼ > ʔ
+// ko'y, siya'g, ako'ng: the vowel of ay, ug, ang is left out
+ʼ > 0 / {V}_[yg]# | {V}_ng#
+
+[post]
+0 > ʔ / #_{VP} | {VP}_{VP}
+
+[stress]
+// a closed penult has the stress; loans in -l, -r and -yon have it on the last syllable
+final [o] / j_n#
+final [a] / d_d#
+penult / _{P}{P}
+final / _[lɾ]#
+penult
+
+[clitics]
+ang sa si ni kang ug og nga ka
+
+[words]
+mga maŋˈa
+domingo domˈiŋɡo
+pangasinan paŋɡasinˈan
+ania ʔanˈiʔa
+adia ʔadˈiʔa
+diria diɾˈiʔa
+km kilomˈetɾo
+kg kilˈo
+// stress and glottal stops from J. U. Wolff, A Dictionary of Cebuano Visayan (public domain)
+abilidad ʔabilidˈad
+abog ʔabˈoɡ
+abot ʔabˈot
+adam ʔadˈam
+adtoan ʔadtoʔˈan
+again ʔaɡaʔˈin
+against ʔaɡaʔˈinst
+agaw ʔaɡˈaw
+agile ʔaɡilˈe
+aging ʔaɡˈiŋ
+ahensiya ʔahensijˈa
+akoy ʔakˈoj
+alas ʔalˈas
+alimpatakan ʔalimpatakˈan
+alimyon ʔalˈimjon
+ama ʔamˈa
+amahan ʔamahˈan
+amang ʔamˈaŋ
+amaw ʔamˈaw
+amihanang ʔamihanˈaŋ
+ampo ʔˈampoʔ
+ana ʔˈanaʔ
+anak ʔanˈak
+anan ʔanˈan
+anapog ʔanapˈoɡ
+anay ʔanˈaj
+angayan ʔaŋajˈan
+angga ʔˈaŋɡaʔ
+anha ʔˈanhaʔ
+antiamerikan ʔantiʔameɾikˈan
+anus ʔanˈus
+apan ʔapˈan
+apat ʔapˈat
+apilon ʔapilˈon
+apo ʔapˈo
+apohan ʔapohˈan
+apostol ʔapostˈol
+apostoles ʔapostolˈes
+aprobahan ʔapɾobahˈan
+aristokrata ʔaɾistokɾatˈa
+aron ʔaɾˈon
+artikulo ʔaɾtikulˈo
+arun ʔaɾˈun
+asido ʔasidˈo
+asin ʔasˈin
+aso ʔasˈo
+astronomo ʔastɾonomˈo
+asukal ʔasˈukal
+atay ʔatˈaj
+atimanon ʔatimanˈon
+ato ʔˈatoʔ
+atomika ʔatomikˈa
+atop ʔatˈop
+atu ʔˈatuʔ
+au ʔaʔˈu
+australis ʔaʔustɾalˈis
+award ʔawˈaɾd
+away ʔawˈaj
+awtoridad ʔawtoɾidˈad
+ayaw ʔajˈaw
+ayawg ʔajˈawɡ
+ayha ʔˈajhaʔ
+ba-o baʔˈo
+baba bˈaʔbaʔ
+babaw babˈaw
+baha bahˈaʔ
+bahala bahˈalaʔ
+bahandi bahˈandiʔ
+bahay bahˈaj
+bakak bakˈak
+bakilid bakilˈid
+baking bakˈiŋ
+bakla bˈaklaʔ
+balaodon balaʔodˈon
+balaoron balaʔoɾˈon
+balas balˈas
+balat balˈat
+balay balˈaj
+balayan balajˈan
+balayng balˈajŋ
+baligya balˈiɡjaʔ
+baliko balikˈoʔ
+balita balitˈaʔ
+balod balˈod
+balud balˈud
+bandila bandˈilaʔ
+bangga bˈaŋɡaʔ
+bangis baŋˈis
+banig banˈiɡ
+bantawan bantawˈan
+bantayan bantajˈan
+basakan basakˈan
+basilika basilikˈa
+basurahan basuɾahˈan
+bata bˈataʔ
+batakan batakˈan
+batakang batakˈaŋ
+batalyon batˈaljon
+bathala batˈalaʔ
+batid batˈid
+bato batˈo
+baya bajˈaʔ
+bayaw bajˈaw
+baybayon bajbˈajon
+baye bajˈe
+bayranan bajɾanˈan
+behikulo behikulˈo
+bentaha bentˈahaʔ
+bidyo bˈidjoʔ
+biktima biktimˈa
+bilanggo bilˈaŋɡoʔ
+bilanggoan bilaŋɡoʔˈan
+bilat bilˈat
+bili bilˈi
+bilyon bˈiljon
+binaba binˈaʔbaʔ
+binhi bˈinhiʔ
+binilanggo binilˈaŋɡoʔ
+binisaya binisajˈaʔ
+bintaha bintˈahaʔ
+bintana bintˈanaʔ
+binuhi binuhˈiʔ
+binulan binulˈan
+binulang binulˈaŋ
+bisaya bisajˈaʔ
+bisong bisˈoŋ
+bisperas bispeɾˈas
+bitin bitˈin
+bolunter boluntˈeɾ
+botanika botanikˈa
+botaniko botanikˈo
+bubong bubˈoŋ
+bugas buɡˈas
+bugoy buɡˈoj
+bugsikan buɡsikˈan
+bugti bˈuɡtiʔ
+buhi bˈuhiʔ
+buhis buhˈis
+buho buhˈoʔ
+buhok buhˈok
+built buʔˈilt
+bukag bukˈaɡ
+bukas bukˈas
+bukobuko bukobukˈo
+bukog bukˈoɡ
+bul-og bulʔˈoɡ
+bulag bulˈaɡ
+bulohaton bulohatˈon
+bulok bulˈok
+buluhaton buluhatˈon
+bungat buŋˈat
+buok buʔˈok
+buot buʔˈot
+buri buɾˈi
+busa bˈusaʔ
+busay busˈaj
+busog busˈoɡ
+butang butˈaŋ
+buwad buwˈad
+daghanan daɡhanˈan
+dagko dˈaɡkoʔ
+dakbayan dakbajˈan
+dako dakˈoʔ
+dakog dakˈoɡ
+dakong dakˈoŋ
+daku dakˈuʔ
+dakung dakˈuŋ
+dala dalˈa
+dalag dalˈaɡ
+dali dalˈiʔ
+daling dalˈiŋ
+daotan daʔotˈan
+daotang daʔotˈaŋ
+dasok dasˈok
+dato dˈatoʔ
+datu dˈatuʔ
+dayag dajˈaɡ
+dayon dˈajon
+de dˈeʔ
+dela dˈelaʔ
+demokratiko demokɾatikˈo
+deposito depositˈo
+depresyon depɾˈesjon
+di dˈiʔ
+di-in diʔˈin
+diay diʔˈaj
+diborsiyo diboɾsijˈo
+digit diɡˈit
+dignidad diɡnidˈad
+diha dihˈaʔ
+diha-diha dihaʔdihˈaʔ
+dihang dihˈaŋ
+dihay dihˈaj
+diin diʔˈin
+dila dˈilaʔ
+dili dˈiliʔ
+dinagku dinˈaɡkuʔ
+dinala dinalˈa
+dinalian dinaliʔˈan
+dinha dˈinhaʔ
+diplomatiko diplomatikˈo
+dire diɾˈe
+direktor diɾektˈoɾ
+diri diɾˈi
+diskusyon diskˈusjon
+distansiya distansijˈa
+diwa dˈiwaʔ
+diyos dijˈos
+doha dohˈa
+duga duɡˈaʔ
+dugo duɡˈoʔ
+dugoon duɡoʔˈon
+dugos duɡˈos
+duha duhˈa
+duhang duhˈaŋ
+duhay duhˈaj
+dukot dukˈot
+dula dˈulaʔ
+dulot dulˈot
+dungawan duŋawˈan
+dungog duŋˈoɡ
+during duɾˈiŋ
+duslaka duslakˈa
+duwa dˈuwaʔ
+ebidensiya ʔebidensijˈa
+edad ʔedˈad
+edisyon ʔedˈisjon
+editing ʔeditˈiŋ
+elektrika ʔelektɾikˈa
+elektrisidad ʔelektɾisidˈad
+emerhensiya ʔemeɾhensijˈa
+eskolar ʔeskˈolaɾ
+espiritu ʔespiɾitˈu
+estasyonan ʔestasjonˈan
+estrok ʔestɾˈok
+gaan ɡaʔˈan
+gabayan ɡabajˈan
+gahi ɡˈahiʔ
+gahiron ɡahiɾˈon
+gahom ɡahˈom
+gahum ɡahˈum
+galamiton ɡalamitˈon
+gam-anan ɡamʔanˈan
+gama ɡamˈaʔ
+gamay ɡamˈaj
+gamayng ɡamˈajŋ
+gaming ɡamˈiŋ
+gamot ɡamˈot
+gamut ɡamˈut
+ganghaan ɡaŋhaʔˈan
+gani ɡˈaniʔ
+gasolinahan ɡasolinahˈan
+gatos ɡatˈos
+gatosan ɡatosˈan
+gatus ɡatˈus
+gatusan ɡatusˈan
+gaulan ɡaʔulˈan
+gawas ɡawˈas
+gawi ɡˈawiʔ
+gayod ɡajˈod
+gayud ɡajˈud
+gi-ila ɡiʔilˈa
+gi-ingon ɡiʔiŋˈon
+giapod-apod ɡiʔapodʔapˈod
+giatiman ɡiʔatimˈan
+gibaligya ɡibalˈiɡjaʔ
+gibasol ɡibˈasol
+gibati ɡibˈatiʔ
+gibatonan ɡibatonˈan
+gibug-aton ɡibuɡʔatˈon
+gibuhi ɡibuhˈiʔ
+gibutang ɡibutˈaŋ
+gibutangan ɡibutaŋˈan
+gidaghanon ɡidaɡhanˈon
+gidakop ɡidakˈop
+gidala ɡidalˈa
+gidayon ɡidˈajon
+gidili ɡidilˈiʔ
+gidukiduki ɡidukiʔdˈukiʔ
+giduol ɡidˈuʔol
+gigama ɡiɡamˈaʔ
+gigamutan ɡiɡamutˈan
+gihangyo ɡihˈaŋjoʔ
+gihapithapitan ɡihapitapitˈan
+gihasi ɡihˈasiʔ
+gihay ɡihˈaj
+gihiloan ɡihiloʔˈan
+gihimo ɡihˈimoʔ
+gihimugso ɡihimˈuɡsoʔ
+gihisgotan ɡihisɡotˈan
+gihisgutan ɡihisɡutˈan
+gihulaman ɡihulamˈan
+gihunahuna ɡihunaʔhˈunaʔ
+gihurot ɡihuɾˈot
+giila ɡiʔilˈa
+giilang ɡiʔilˈaŋ
+giingon ɡiʔiŋˈon
+giingong ɡiʔiŋˈoŋ
+gikaon ɡikaʔˈon
+gikuha ɡikˈuhaʔ
+gikuniskunis ɡikuniskunˈis
+gikutlo ɡikˈutloʔ
+gilamoy ɡilamˈoj
+gilimitahan ɡilimitahˈan
+gilubong ɡilubˈoŋ
+giluto ɡilˈutoʔ
+gimantala ɡimantˈalaʔ
+gimugna ɡimˈuɡnaʔ
+gina ɡinˈa
+gina-ingon ɡinaʔiŋˈon
+ginama ɡinamˈaʔ
+ginawi ɡinˈawiʔ
+gipagawas ɡipaɡawˈas
+gipahawa ɡipahˈawaʔ
+gipakapinan ɡipakapinˈan
+gipakita ɡipakˈitaʔ
+gipalit ɡipalˈit
+gipaluyohan ɡipalujohˈan
+gipangayo ɡipaŋˈajoʔ
+gipangita ɡipaŋˈitaʔ
+gipapahawa ɡipapahˈawaʔ
+gipasabot ɡipasabˈot
+gipatay ɡipatˈaj
+gipiit ɡipiʔˈit
+gipili ɡipˈiliʔ
+gipugos ɡipuɡˈos
+giputos ɡiputˈos
+gisabak ɡisabˈak
+gisagol ɡisˈaɡol
+gisagop ɡisaɡˈop
+gisiong ɡisiʔˈoŋ
+gisugo ɡisˈuɡoʔ
+gisulat ɡisulˈat
+gisulatan ɡisulatˈan
+gisulayan ɡisulajˈan
+gisulod ɡisulˈod
+gisunod ɡisunˈod
+gitaho ɡitahˈoʔ
+gitanom ɡitanˈom
+gitapot ɡitapˈot
+gitawag ɡitawˈaɡ
+gitinguha ɡitiŋˈuhaʔ
+gitudlo ɡitˈudloʔ
+gituki ɡitukˈiʔ
+gitumong ɡitumˈoŋ
+giuli ɡiʔˈuliʔ
+giyud ɡijˈud
+gramatika ɡɾamatikˈa
+guba ɡubˈaʔ
+gubaon ɡubaʔˈon
+gubot ɡubˈot
+gula ɡulˈaʔ
+gutlo ɡˈutloʔ
+gwardiya ɡwaɾdijˈa
+habagatan habaɡatˈan
+habig habˈiɡ
+habol hˈabol
+hagdanan haɡdanˈan
+hala halˈa
+halapad halapˈad
+halawom halawˈom
+halayo halajˈoʔ
+halayong halajˈoŋ
+halimbawa halimbawˈaʔ
+han-ay hanʔˈaj
+hanas hanˈas
+hanay hanˈaj
+hanging haŋˈiŋ
+hangyo hˈaŋjoʔ
+haom haʔˈom
+hapa hapˈa
+hapin hapˈin
+hari hˈaɾiʔ
+hataas hataʔˈas
+haum haʔˈum
+hawa hawˈaʔ
+hawanan hawanˈan
+hawod hawˈod
+henero heneɾˈo
+hesus hesˈus
+hilabihan hilabihˈan
+hilabihang hilabihˈaŋ
+hilagasi hilaɡasˈi
+hilaw hilˈaw
+hilit hilˈit
+himaya himˈajaʔ
+himo hˈimoʔ
+hinagiban hinaɡibˈan
+hinalay hinalˈaj
+hindi hˈindiʔ
+hinimo hinˈimoʔ
+hinulaman hinulamˈan
+hispida hispidˈa
+hitabo hitabˈoʔ
+hitabu hitabˈuʔ
+hubog hubˈoɡ
+hugna hˈuɡnaʔ
+hugot huɡˈot
+hukom hukˈom
+hulat hulˈat
+hulga hˈulɡaʔ
+huling hulˈiŋ
+human humˈan
+humana humanˈa
+humay humˈaj
+humot humˈot
+huna-hunaon hunaʔhunˈaʔon
+hunahuna hunaʔhˈunaʔ
+hunahunaon hunaʔhunˈaʔon
+hunas hunˈas
+huot huʔˈot
+huwes huwˈes
+iba ʔˈibaʔ
+ibabaw ʔibabˈaw
+ibabawng ʔibabˈawŋ
+ibaligya ʔibalˈiɡjaʔ
+ibang ʔibˈaŋ
+ibutang ʔibutˈaŋ
+idad ʔidˈad
+igkita ʔiɡkˈitaʔ
+igo ʔˈiɡoʔ
+ihap ʔihˈap
+ihatod ʔihatˈod
+ika ʔikˈa
+ika-duha ʔikaduhˈa
+ika-duhang ʔikaduhˈaŋ
+ika-limang ʔikalimˈaŋ
+ika-pito ʔikapitˈo
+ika-tulo ʔikatulˈo
+ika-tulong ʔikatulˈoŋ
+ika-unom ʔikaʔunˈom
+ika-upat ʔikaʔupˈat
+ikaduha ʔikaduhˈa
+ikaduhang ʔikaduhˈaŋ
+ikalimang ʔikalimˈaŋ
+ikamatay ʔikamatˈaj
+ikapito ʔikapitˈo
+ikapitong ʔikapitˈoŋ
+ikatolo ʔikatolˈo
+ikatulo ʔikatulˈo
+ikatulong ʔikatulˈoŋ
+ikaunom ʔikaʔunˈom
+ikaupat ʔikaʔupˈat
+ikaw ʔikˈaw
+ilabi ʔilabˈi
+ilaga ʔilaɡˈaʔ
+ilakip ʔilakˈip
+ilong ʔilˈoŋ
+ilubong ʔilubˈoŋ
+imbasyon ʔimbˈasjon
+imnanan ʔimnanˈan
+impluwensiya ʔimpluwensijˈa
+ina ʔinˈa
+inahan ʔinahˈan
+inahang ʔinahˈaŋ
+independensiya ʔindependensijˈa
+indigay ʔindiɡˈaj
+industriya ʔindustɾijˈa
+ingon ʔiŋˈon
+ingong ʔiŋˈoŋ
+inhabitants ʔinhabitˈant͡s
+inig ʔinˈiɡ
+inigkamatay ʔiniɡkamatˈaj
+inigtabok ʔiniɡtabˈok
+inila ʔinilˈa
+institusyon ʔinstitˈusjon
+interes ʔinteɾˈes
+inubanan ʔinubanˈan
+ipadala ʔipadalˈa
+ipadayon ʔipadˈajon
+ipaingon ʔipaʔiŋˈon
+ipakita ʔipakˈitaʔ
+ipasabot ʔipasabˈot
+ipugong ʔipuɡˈoŋ
+iring ʔiɾˈiŋ
+iro ʔiɾˈoʔ
+isagol ʔisˈaɡol
+isang ʔisˈaŋ
+isda ʔˈisdaʔ
+isig ʔisˈiɡ
+iskolar ʔiskˈolaɾ
+isulat ʔisulˈat
+isulod ʔisulˈod
+isuwa ʔisuwˈaʔ
+itabok ʔitabˈok
+itandi ʔitˈandiʔ
+itom ʔitˈom
+itoy ʔitˈoj
+itudlo ʔitˈudloʔ
+iuban ʔiʔubˈan
+iuli ʔiʔˈuliʔ
+kaang kaʔˈaŋ
+kabalayan kabalajˈan
+kabangis kabaŋˈis
+kabayo kabˈajoʔ
+kabos kabˈos
+kabuok kabuʔˈok
+kabus kabˈus
+kabusog kabusˈoɡ
+kabutangan kabutaŋˈan
+kadako kadakˈoʔ
+kadali kadalˈiʔ
+kadangag kadaŋˈaɡ
+kadato kadˈatoʔ
+kadiyot kadijˈot
+kadugo kadˈuɡoʔ
+kaduha kaduhˈa
+kadungog kaduŋˈoɡ
+kagabhion kaɡabhˈiʔon
+kaha kahˈaʔ
+kahago kahˈaɡoʔ
+kahibalo kahibalˈo
+kahikugang kahikuɡˈaŋ
+kahimuot kahimuʔˈot
+kahingatag kahiŋatˈaɡ
+kahon kahˈon
+kahubog kahubˈoɡ
+kahulogang kahuloɡˈaŋ
+kakaw kakˈaw
+kakita kakitˈaʔ
+kakulba kakˈulbaʔ
+kakusog kakusˈoɡ
+kakuyaw kakujˈaw
+kalag kalˈaɡ
+kalamidad kalamidˈad
+kalapad kalapˈad
+kalasangan kalasaŋˈan
+kalidad kalidˈad
+kalisod kalisˈod
+kalisud kalisˈud
+kalit kalˈit
+kalo kˈaloʔ
+kaluhaan kaluhaʔˈan
+kamao kamaʔˈo
+kamatayon kamatˈajon
+kamera kameɾˈa
+kami kamˈi
+kaming kamˈiŋ
+kamo kamˈo
+kamot kamˈot
+kamubo kamubˈoʔ
+kan-anan kanʔanˈan
+kana kanˈaʔ
+kanako kanˈakoʔ
+kanamo kanˈamoʔ
+kanang kanˈaŋ
+kanato kanˈatoʔ
+kaning kanˈiŋ
+kantidad kantidˈad
+kap-atan kapʔatˈan
+kapait kapaʔˈit
+kapasidad kapasidˈad
+kape kapˈe
+kapi kapˈi
+kapila kapilˈa
+kapilian kapiliʔˈan
+kapin kapˈin
+kapitan kapitˈan
+kapitoan kapitoʔˈan
+kapitulo kapitulˈo
+kapolisan kapolisˈan
+kapulisan kapulisˈan
+kapungot kapuŋˈot
+kaputli kapˈutliʔ
+karabaw kaɾabˈaw
+karon kaɾˈon
+karong kaɾˈoŋ
+karun kaɾˈun
+kasaba kasˈabaʔ
+kasabot kasabˈot
+kasadya kasˈadjaʔ
+kasoy kasˈoj
+kasubo kasubˈoʔ
+kasuko kasukˈoʔ
+kataas kataʔˈas
+katagi kataɡˈi
+katahom katahˈom
+katakos katakˈos
+katakus katakˈus
+katapolan katapolˈan
+kataw-anan katawʔanˈan
+katigulangon katiɡulaŋˈon
+katloan katloʔˈan
+katoliko katolikˈo
+katsila kat͡sˈilaʔ
+katunga katuŋˈaʔ
+katungod katuŋˈod
+kaugatan kaʔuɡatˈan
+kaumahan kaʔumahˈan
+kausa kaʔusˈa
+kawatan kawatˈan
+kawhaan kawhaʔˈan
+kayugot kajuɡˈot
+kemika kemikˈa
+kempi kˈempiʔ
+kiliran kiliɾˈan
+kimika kimikˈa
+kimiko kimikˈo
+kina kinˈa
+kinabag-ohang kinabaɡʔohˈaŋ
+kinabuhi kinabˈuhiʔ
+kinapungkayan kinapuŋkajˈan
+kinaraan kinaɾaʔˈan
+kinhason kinhasˈon
+kini kinˈi
+kinig kinˈiɡ
+kining kinˈiŋ
+kiniy kinˈij
+kisami kisamˈi
+kitag kitˈaɡ
+kitang kitˈaŋ
+kitay kitˈaj
+kiwawan kiwawˈan
+klinika klinikˈa
+kodigo kodiɡˈo
+kolehiyo kolehijˈo
+kolera koleɾˈa
+komersiyo komeɾsijˈo
+komon komˈon
+kompara kompaɾˈa
+komposer kompˈoseɾ
+komposisyon komposˈisjon
+komun komˈun
+koneksyon konˈeksjon
+konklusyon koŋklˈusjon
+kono konˈo
+konstitusyon konstitˈusjon
+kritiko kɾitikˈo
+kudeta kudetˈa
+kugihan kuɡihˈan
+kumagko kumˈaɡkoʔ
+kumon kumˈon
+kumpara kumpaɾˈa
+kumperensiya kumpeɾensijˈa
+kuno kunˈo
+kusog kusˈoɡ
+kutay kutˈaj
+kuyaw kujˈaw
+lab-a labʔˈa
+labang labˈaŋ
+labaw labˈaw
+labi labˈi
+labihan labihˈan
+labihang labihˈaŋ
+labon labˈon
+labutlabot labutlabˈot
+lagala laɡˈaʔlaʔ
+lagarat laɡaɾˈat
+lagas laɡˈas
+lagay laɡˈaj
+lagda lˈaɡdaʔ
+lagi laɡˈi
+lago laɡˈoʔ
+lahi lahˈiʔ
+lahi-lahing lahiʔlˈahiŋ
+lakat lakˈat
+lakaw lakˈaw
+lakip lakˈip
+lalang lalˈaŋ
+lama lamˈaʔ
+lamas lamˈas
+lami lamˈiʔ
+lamok lamˈok
+lamulamoag lamuʔlamˈoʔaɡ
+langis laŋˈis
+lapad lapˈad
+lapyahan lapjahˈan
+lapyo lˈapjoʔ
+lasang lasˈaŋ
+latas latˈas
+latigu latiɡˈu
+latin latˈin
+latuson latusˈon
+laugh laʔˈuɡh
+lawa lˈawaʔ
+lawak lawˈak
+lawis lawˈis
+lawom lawˈom
+layo lajˈoʔ
+layong lajˈoŋ
+lead leʔˈad
+lema lemˈa
+liban libˈan
+lider lˈideɾ
+lig-ong liɡʔˈoŋ
+ligid liɡˈid
+likay likˈaj
+like likˈeʔ
+likido likidˈo
+likod likˈod
+lilo lˈiloʔ
+lima limˈa
+limit limˈit
+linawas linawˈas
+lingaw liŋˈaw
+lingilingi liŋiʔlˈiŋiʔ
+linibo linibˈo
+lisensiya lisensijˈa
+lisod lisˈod
+listahan listahˈan
+lisud lisˈud
+liwat liwˈat
+luag luʔˈaɡ
+lubi lubˈi
+lubong lubˈoŋ
+lubot lubˈot
+lugas luɡˈas
+lugay luɡˈaj
+luha lˈuhaʔ
+lukob lukˈob
+lumolupyo lumolˈupjoʔ
+lumulopyo lumulˈopjoʔ
+lumulupyo lumulˈupjoʔ
+lungag luŋˈaɡ
+lupad lupˈad
+lusot lusˈot
+luto lˈutoʔ
+luwas luwˈas
+luwasa luwasˈa
+luyo lujˈo
+luyu lujˈu
+maabot maʔabˈot
+mabalik mabalˈik
+mabangis mabaŋˈis
+mabati mabˈatiʔ
+mabaw mabˈaw
+mabuhi mabˈuhiʔ
+mabutang mabutˈaŋ
+mada madˈa
+madaling madalˈiŋ
+madungog maduŋˈoɡ
+maestra maʔˈestɾa
+maestro maʔˈestɾo
+mag-aawit maɡʔaʔawˈit
+mag-agad maɡʔaɡˈad
+mag-ampo maɡʔˈampoʔ
+mag-atubang maɡʔatubˈaŋ
+mag-tuon maɡtuʔˈon
+maga maɡˈa
+magasin maɡasˈin
+magbabalak maɡbabalˈak
+magbabaligya maɡbabalˈiɡjaʔ
+magbangga maɡbˈaŋɡaʔ
+magbutang maɡbutˈaŋ
+magdahom maɡdahˈom
+magdala maɡdalˈa
+magdudula maɡdudulˈaʔ
+magduwa maɡdˈuwaʔ
+maghuna-huna maɡhunaʔhˈunaʔ
+maghunahuna maɡhunaʔhˈunaʔ
+magkahanap maɡkahanˈap
+magkatigulang maɡkatiɡulˈaŋ
+magkaun maɡkaʔˈun
+magkita maɡkˈitaʔ
+maglisod maɡlisˈod
+magminyo maɡmˈinjoʔ
+magpadayon maɡpadˈajon
+magpaila maɡpaʔilˈa
+magpakita maɡpakˈitaʔ
+magpalit maɡpalˈit
+magpuyo maɡpujˈoʔ
+magsulat maɡsulˈat
+magsusugilanon maɡsusuɡilanˈon
+magtalikod maɡtalikˈod
+magtiayon maɡtiʔˈajon
+magtuon maɡtuʔˈon
+magtutudlo maɡtutˈudloʔ
+maguba maɡubˈaʔ
+maharlika mahaɾlikˈa
+mahika mahikˈa
+mahimo mahˈimoʔ
+mahimuot mahimuʔˈot
+mahimutang mahimutˈaŋ
+mahitabo mahitabˈoʔ
+mahitongod mahitoŋˈod
+mahitungod mahituŋˈod
+mahubog mahubˈoɡ
+mahuman mahumˈan
+mahunahunaan mahunaʔhunaʔˈan
+mahurot mahuɾˈot
+maigo maʔiɡˈoʔ
+maihap maʔihˈap
+maila maʔilˈa
+main maʔˈin
+maingon maʔiŋˈon
+mais maʔˈis
+maka makˈa
+makaabot makaʔabˈot
+makabalik makabalˈik
+makabarog makabaɾˈoɡ
+makabaton makabatˈon
+makabuyag makabujˈaɡ
+makadani makadanˈi
+makadaog makadaʔˈoɡ
+makadiyot makadijˈot
+makaduha makaduhˈa
+makagahit makaɡahˈit
+makagawas makaɡawˈas
+makahibalo makahibalˈo
+makahimo makahˈimoʔ
+makahubog makahubˈoɡ
+makahupot makahupˈot
+makaingon makaʔiŋˈon
+makakaun makakaʔˈun
+makakita makakitˈaʔ
+makalabaw makalabˈaw
+makalikay makalikˈaj
+makalimot makalimˈot
+makalingaw makaliŋˈaw
+makalingkawas makaliŋkawˈas
+makalupad makalupˈad
+makaluwas makaluwˈas
+makamatay makamatˈaj
+makapadayon makapadˈajon
+makapalit makapalˈit
+makapangayo makapaŋˈajoʔ
+makapili makapˈiliʔ
+makapugong makapuɡˈoŋ
+makasabot makasabˈot
+makasasala makasasˈalaʔ
+makasulat makasulˈat
+makasulod makasulˈod
+makat-og makatʔˈoɡ
+makatrabaho makatɾabahˈo
+makatubag makatubˈaɡ
+makatulo makatulˈo
+makatulog makatulˈoɡ
+makatuon makatuʔˈon
+makes makˈes
+makigminyo makiɡmˈinjoʔ
+makina makinˈa
+makinang makinˈaŋ
+makita makˈitaʔ
+makomun makomˈun
+makuha makˈuhaʔ
+malahi malahˈiʔ
+malakip malakˈip
+malami malamˈiʔ
+maligo malˈiɡoʔ
+malingaw maliŋˈaw
+malipayon malipˈajon
+malutong malutˈoŋ
+maluwas maluwˈas
+mamahimo mamahˈimoʔ
+mamala mamalˈa
+mamatay mamatˈaj
+mamumulong mamumulˈoŋ
+mamumuno mamumˈunoʔ
+mananagat mananaɡˈat
+mananap mananˈap
+mananayaw mananajˈaw
+mando mˈandoʔ
+manga maŋˈa
+manganak maŋanˈak
+mangayo maŋˈajoʔ
+manggugubat maŋɡuɡubˈat
+manghulam maŋhulˈam
+mangingisda maŋiŋˈisdaʔ
+mangita maŋˈitaʔ
+manguyab maŋujˈab
+manimuyo manimujˈoʔ
+manok manˈok
+mantika mantˈikaʔ
+manubag manubˈaɡ
+mao maʔˈo
+mao-mao maʔomˈaʔo
+maong maʔˈoŋ
+maoy maʔˈoj
+mapait mapaʔˈit
+mapalit mapalˈit
+mapatay mapatˈaj
+mapugos mapuɡˈos
+masakit masakˈit
+masakiton masakitˈon
+masinati masinˈatiʔ
+masuko masukˈoʔ
+masukod masukˈod
+masulod masulˈod
+masunod masunˈod
+mata matˈa
+mataas mataʔˈas
+matabang matabˈaŋ
+matag matˈaɡ
+matahom matahˈom
+matahum matahˈum
+matawag matawˈaɡ
+matibuok matibuʔˈok
+mau maʔˈu
+mauli maʔulˈiʔ
+maung maʔˈuŋ
+mausab maʔusˈab
+mauwaw maʔuwˈaw
+mawala mawˈalaʔ
+medal mˈedal
+mekaniko mekanikˈo
+menu mˈenuʔ
+merito meɾitˈo
+metal mˈetal
+meter mˈeteɾ
+metodo metodˈo
+mi-abot miʔabˈot
+miabot miʔabˈot
+mibanos mibanˈos
+mibiya mibˈijaʔ
+mibulag mibulˈaɡ
+midako midakˈoʔ
+midangop midaŋˈop
+midaog midaʔˈoɡ
+midiyas midijˈas
+midumili midumˈiliʔ
+miduol midˈuʔol
+migahom miɡahˈom
+migawas miɡawˈas
+miguba miɡubˈaʔ
+migula miɡulˈaʔ
+mihangyo mihˈaŋjoʔ
+mihilo mihilˈo
+mihukom mihukˈom
+mihulga mihˈulɡaʔ
+mihupot mihupˈot
+miigo miʔiɡˈoʔ
+miingon miʔiŋˈon
+mikalit mikalˈit
+mikuha mikˈuhaʔ
+mikupot mikupˈot
+milabang milabˈaŋ
+milabaw milabˈaw
+milabay milabˈaj
+milambo milˈamboʔ
+milikay milikˈaj
+miluwat miluwˈat
+minahan minahˈan
+minatay minatˈaj
+minilyon minˈiljon
+minubo minubˈoʔ
+minugna minˈuɡnaʔ
+minuta minutˈa
+minyo mˈinjoʔ
+mipadayag mipadajˈaɡ
+mipakita mipakˈitaʔ
+mipalit mipalˈit
+mipaubos mipaʔubˈos
+mipauli mipaʔˈuliʔ
+mipili mipˈiliʔ
+mirabilis miɾabilˈis
+mirepresentar miɾepɾesentˈaɾ
+misamot misamˈot
+misibat misibˈat
+misugot misuɡˈot
+misukot misukˈot
+misulay misulˈaj
+misulod misulˈod
+mitabok mitabˈok
+mitalikod mitalikˈod
+mitawag mitawˈaɡ
+mitna mˈitnaʔ
+mitubag mitubˈaɡ
+mitubo mitˈuboʔ
+mitungha mitˈuŋhaʔ
+miubos miʔubˈos
+miulan miʔulˈan
+miuli miʔulˈiʔ
+miuyon miʔˈujon
+mo-sugot mosuɡˈot
+moabot moʔabˈot
+moari moʔaɾˈi
+mobasa mobasˈaʔ
+mobato mobatˈo
+mobiya mobˈijaʔ
+mobulag mobulˈaɡ
+modako modakˈoʔ
+modaog modaʔˈoɡ
+moduwa modˈuwaʔ
+mogawas moɡawˈas
+mohangyo mohˈaŋjoʔ
+mohimo mohˈimoʔ
+mohulam mohulˈam
+moila moʔilˈa
+moingon moʔiŋˈon
+moinom moʔinˈom
+mokubos mokubˈos
+mokuha mokˈuhaʔ
+molabaw molabˈaw
+molagas molaɡˈas
+molakaw molakˈaw
+molupyo molˈupjoʔ
+moluto molˈutoʔ
+mopahigayon mopahiɡˈajon
+mopakita mopakˈitaʔ
+mopasabot mopasabˈot
+mopili mopˈiliʔ
+mopuyo mopujˈoʔ
+moralidad moɾalidˈad
+mosakay mosakˈaj
+mosangko mosˈaŋkoʔ
+mosugot mosuɡˈot
+mosukol mosˈukol
+mosulat mosulˈat
+mosulay mosulˈaj
+mosulod mosulˈod
+mosunod mosunˈod
+motaas motaʔˈas
+motabi motabˈiʔ
+motabok motabˈok
+motakdo motˈakdoʔ
+moto motˈo
+motubag motubˈaɡ
+motubo motˈuboʔ
+motungha motˈuŋhaʔ
+mouban moʔubˈan
+moubos moʔubˈos
+moulan moʔulˈan
+mouyon moʔˈujon
+muabut muʔabˈut
+mubo mubˈoʔ
+mubong mubˈoŋ
+mudaog mudaʔˈoɡ
+mudili mudˈiliʔ
+mugbo mˈuɡboʔ
+mugna mˈuɡnaʔ
+muinom muʔinˈom
+mulangoy mulaŋˈoj
+mulupyo mulˈupjoʔ
+museyo musˈejoʔ
+musika musikˈa
+mutubo mutˈuboʔ
+mutya mˈutjaʔ
+myerkoles mjeɾkolˈes
+naabot naʔabˈot
+naalihan naʔalihˈan
+nabali nabˈaliʔ
+nabati nabˈatiʔ
+nabuak nabuʔˈak
+nabuhi nabˈuhiʔ
+nadagma nadˈaɡmaʔ
+nadala nadalˈa
+nadani nadanˈi
+nadaog nadaʔˈoɡ
+nadiskobrehan nadiskobɾehˈan
+nadiskubrehan nadiskubɾehˈan
+nadungog naduŋˈoɡ
+nag-agad naɡʔaɡˈad
+nag-agos naɡʔaɡˈos
+nag-anam naɡʔanˈam
+nag-areglar naɡʔaɾeɡlˈaɾ
+nag-edad naɡʔedˈad
+nag-ila naɡʔilˈa
+nag-ingon naɡʔiŋˈon
+nag-ingong naɡʔiŋˈoŋ
+nag-ulohan naɡʔulohˈan
+naga-gikan naɡaɡikˈan
+nagagikan naɡaɡikˈan
+nagbaligya naɡbalˈiɡjaʔ
+nagbarog naɡbaɾˈoɡ
+nagbarug naɡbaɾˈuɡ
+nagbasol naɡbˈasol
+nagbitay naɡbitˈaj
+nagbukas naɡbukˈas
+nagbuntaog naɡbuntaʔˈoɡ
+nagdagan naɡdaɡˈan
+nagdako naɡdakˈoʔ
+nagdala naɡdalˈa
+nagdalag naɡdalˈaɡ
+nagdawat naɡdawˈat
+nagdugang naɡduɡˈaŋ
+nagdula naɡdˈulaʔ
+naggikan naɡikˈan
+naggukod naɡukˈod
+naghangyo naɡhˈaŋjoʔ
+naghari naɡhˈaɾiʔ
+naghilak naɡhilˈak
+naghinapos naɡhinapˈos
+naghulat naɡhulˈat
+naghunahuna naɡhunaʔhˈunaʔ
+naghupot naɡhupˈot
+nagkadako naɡkadakˈoʔ
+nagkagamay naɡkaɡamˈaj
+nagkahinay naɡkahinˈaj
+nagkalahi-lahi naɡkalahiʔlˈahiʔ
+nagkaun naɡkaʔˈun
+nagkita naɡkˈitaʔ
+nagkuha naɡkˈuhaʔ
+nagkusog naɡkusˈoɡ
+naglahi naɡlˈahiʔ
+naglakaw naɡlakˈaw
+naglayag naɡlajˈaɡ
+naglikay naɡlikˈaj
+nagmantala naɡmantˈalaʔ
+nagminyo naɡmˈinjoʔ
+nagmugna naɡmˈuɡnaʔ
+nagpadako naɡpadakˈoʔ
+nagpadala naɡpadalˈa
+nagpagawas naɡpaɡawˈas
+nagpaila naɡpaʔilˈa
+nagpakamatay naɡpakamatˈaj
+nagpakita naɡpakˈitaʔ
+nagpalit naɡpalˈit
+nagpangita naɡpaŋitˈaʔ
+nagpanuigon naɡpanuʔiɡˈon
+nagpatay naɡpatˈaj
+nagpatong-patong naɡpatoŋpatˈoŋ
+nagpili naɡpˈiliʔ
+nagpugos naɡpuɡˈos
+nagpundar naɡpundˈaɾ
+nagpuyo naɡpujˈoʔ
+nagsakit naɡsakˈit
+nagsalig naɡsalˈiɡ
+nagsimbolo naɡsimbolˈo
+nagsubay naɡsubˈaj
+nagsulat naɡsulˈat
+nagsumikad naɡsumikˈad
+nagsunod naɡsunˈod
+nagtabi naɡtˈabiʔ
+nagtago naɡtˈaɡoʔ
+nagtangag naɡtaŋˈaɡ
+nagtawag naɡtawˈaɡ
+nagtinguha naɡtiŋˈuhaʔ
+nagtubo naɡtubˈoʔ
+nagtudlo naɡtˈudloʔ
+nagtungha naɡtˈuŋhaʔ
+nagtuon naɡtuʔˈon
+nagtuyok naɡtujˈok
+naguba naɡubˈaʔ
+nagubang naɡubˈaŋ
+nahabilin nahabilˈin
+nahagsa nahˈaɡsaʔ
+nahauna nahaʔunˈa
+nahiabot nahiʔabˈot
+nahibalik nahibalˈik
+nahibilin nahibilˈin
+nahigmata nahiɡmatˈa
+nahimoot nahimoʔˈot
+nahimugso nahimˈuɡsoʔ
+nahimuot nahimuʔˈot
+nahimutangan nahimutaŋˈan
+nahinabo nahinabˈoʔ
+nahitabo nahitabˈoʔ
+nahiubos nahiʔubˈos
+nahugno nahˈuɡnoʔ
+nahuman nahumˈan
+nahurot nahuɾˈot
+naingon naʔiŋˈon
+naka nakˈa
+naka-abot nakaʔabˈot
+naka-ingon nakaʔiŋˈon
+nakaabot nakaʔabˈot
+nakaagi nakaʔaɡˈi
+nakabaton nakabatˈon
+nakabawi nakabawˈiʔ
+nakadani nakadanˈi
+nakadaog nakadaʔˈoɡ
+nakadawat nakadawˈat
+nakahimo nakahˈimoʔ
+nakahuman nakahumˈan
+nakaila nakaʔilˈa
+nakailok nakaʔilˈok
+nakaingon nakaʔiŋˈon
+nakakita nakakitˈaʔ
+nakakuha nakakuhˈaʔ
+nakakuhag nakakuhˈaɡ
+nakalabay nakalabˈaj
+nakalas nakalˈas
+nakalimot nakalimˈot
+nakalingkawas nakaliŋkawˈas
+nakaluwas nakaluwˈas
+nakapahimo nakapahˈimoʔ
+nakapatay nakapatˈaj
+nakaplagan nakaplaɡˈan
+nakapuyo nakapujˈoʔ
+nakasabot nakasabˈot
+nakasala nakasalˈaʔ
+nakasinati nakasinˈatiʔ
+nakasulod nakasulˈod
+nakat-onan nakatʔonˈan
+nakatilaw nakatilˈaw
+nakita nakˈitaʔ
+nako nˈakoʔ
+nakuha nakˈuhaʔ
+nalakip nalakˈip
+nalingaw naliŋˈaw
+nalubong nalubˈoŋ
+nalukop nalukˈop
+nalumos nalumˈos
+naluwas naluwˈas
+namaligya namalˈiɡjaʔ
+namalit namalˈit
+namatay namatˈaj
+namati namˈatiʔ
+naming namˈiŋ
+naminyo namˈinjoʔ
+namo nˈamoʔ
+namugos namuɡˈos
+nangabot naŋabˈot
+nanganak naŋanˈak
+nangayo naŋˈajoʔ
+nanghitabo naŋhitabˈoʔ
+nanginabuhi naŋinabˈuhiʔ
+nangita naŋˈitaʔ
+nanimuyo nanimujˈoʔ
+naninguha naniŋˈuhaʔ
+nanukiduki nanukiʔdukˈiʔ
+napaakan napaʔakˈan
+napalit napalˈit
+napatikan napatikˈan
+napili napˈiliʔ
+napugos napuɡˈos
+napulo napˈuloʔ
+napuno napunˈoʔ
+naputos naputˈos
+nasakit nasakˈit
+nasaksihan nasaksihˈan
+nasuko nasukˈoʔ
+nasulod nasulˈod
+nasus nasˈus
+natala natalˈa
+nataran nataɾˈan
+nato nˈatoʔ
+naulahi naʔulahˈi
+nausab naʔusˈab
+nawala nawˈalaʔ
+nawasak nawasˈak
+nawong nawˈoŋ
+nayon nˈajon
+nganha ŋˈanhaʔ
+ngari ŋaɾˈi
+ngatanan ŋatanˈan
+ni-abot niʔabˈot
+ni-ingon niʔiŋˈon
+niabot niʔabˈot
+niabut niʔabˈut
+niana niʔˈanaʔ
+nidaog nidaʔˈoɡ
+nihit nihˈit
+niingon niʔiŋˈon
+nilakaw nilakˈaw
+nito nˈitoʔ
+nominasyon nominˈasjon
+numero numeɾˈo
+nunot nunˈot
+nutans nutˈans
+opera ʔopeɾˈa
+operasyon ʔopeɾˈasjon
+orasan ʔoɾasˈan
+organo ʔoɾɡanˈo
+osab ʔosˈab
+otoridad ʔotoɾidˈad
+pabrika pabɾikˈa
+padayon padˈajon
+pag-abot paɡʔabˈot
+pag-abut paɡʔabˈut
+pag-ampo paɡʔˈampoʔ
+pag-atiman paɡʔatimˈan
+pag-ihap paɡʔihˈap
+pag-ila paɡʔilˈa
+pag-ingon paɡʔiŋˈon
+pag-ulan paɡʔulˈan
+pag-usab paɡʔusˈab
+pag-uwan paɡʔuwˈan
+pagabot paɡabˈot
+pagbaha paɡbahˈaʔ
+pagbaligya paɡbalˈiɡjaʔ
+pagbangga paɡbˈaŋɡaʔ
+pagbati paɡbˈatiʔ
+pagbaton paɡbatˈon
+pagbiya paɡbˈijaʔ
+pagbudhi paɡbˈudhiʔ
+pagbuhi paɡbuhˈiʔ
+pagbuot paɡbuʔˈot
+pagbutang paɡbutˈaŋ
+pagbuto paɡbutˈo
+pagdala paɡdalˈa
+pagdali paɡdalˈiʔ
+pagdaog paɡdaʔˈoɡ
+pagdili paɡdilˈiʔ
+pagdula paɡdˈulaʔ
+pagdumot paɡdumˈot
+pagdumut paɡdumˈut
+pagduol paɡdˈuʔol
+pagduwa paɡdˈuwaʔ
+paggama paɡamˈaʔ
+paggamag paɡamˈaɡ
+paggawas paɡawˈas
+paghago paɡhˈaɡoʔ
+paghawa paɡhˈawaʔ
+paghimo paɡhˈimoʔ
+paghukom paɡhukˈom
+paghulam paɡhulˈam
+paghuman paɡhumˈan
+pagka-butang paɡkabutˈaŋ
+pagkabata paɡkabˈataʔ
+pagkabilanggo paɡkabilˈaŋɡoʔ
+pagkabuak paɡkabuʔˈak
+pagkabuhi paɡkabuhˈiʔ
+pagkabutang paɡkabutˈaŋ
+pagkadala paɡkadalˈa
+pagkadungog paɡkaduŋˈoɡ
+pagkaguba paɡkaɡubˈaʔ
+pagkahimo paɡkahˈimoʔ
+pagkahuman paɡkahumˈan
+pagkakaron paɡkakaɾˈon
+pagkakita paɡkakitˈaʔ
+pagkaluto paɡkalˈutoʔ
+pagkamatay paɡkamatˈaj
+pagkapari paɡkapˈaɾiʔ
+pagkasakit paɡkasakˈit
+pagkasalug paɡkasalˈuɡ
+pagkasira paɡkasiɾˈa
+pagkasulat paɡkasulˈat
+pagkatahi paɡkatahˈiʔ
+pagkausab paɡkaʔusˈab
+pagkawala paɡkawˈalaʔ
+pagkawalay paɡkawalˈaj
+pagkuha paɡkˈuhaʔ
+pagkusog paɡkusˈoɡ
+paglabang paɡlabˈaŋ
+paglabay paɡlabˈaj
+paglakaw paɡlakˈaw
+paglangoy paɡlaŋˈoj
+paglikay paɡlikˈaj
+paglupad paɡlupˈad
+pagluto paɡlˈutoʔ
+pagmando paɡmˈandoʔ
+pagpadala paɡpadalˈa
+pagpahawa paɡpahˈawaʔ
+pagpakamatay paɡpakamatˈaj
+pagpakita paɡpakˈitaʔ
+pagpalit paɡpalˈit
+pagpalusot paɡpalusˈot
+pagpamaligya paɡpamalˈiɡjaʔ
+pagpamalit paɡpamalˈit
+pagpanganak paɡpaŋanˈak
+pagpangayo paɡpaŋˈajoʔ
+pagpangisda paɡpaŋˈisdaʔ
+pagpangita paɡpaŋˈitaʔ
+pagpaninguha paɡpaniŋˈuhaʔ
+pagpanulat paɡpanulˈat
+pagpatay paɡpatˈaj
+pagpili paɡpˈiliʔ
+pagpugong paɡpuɡˈoŋ
+pagpuyo paɡpujˈoʔ
+pagsabot paɡsabˈot
+pagsagop paɡsaɡˈop
+pagsaka paɡsakˈa
+pagsakay paɡsakˈaj
+pagsaway paɡsawˈaj
+pagsinabtanay paɡsinabtanˈaj
+pagsira paɡsiɾˈa
+pagsokod paɡsokˈod
+pagsubang paɡsubˈaŋ
+pagsugot paɡsuɡˈot
+pagsukod paɡsukˈod
+pagsukol paɡsˈukol
+pagsulat paɡsulˈat
+pagsulay paɡsulˈaj
+pagsulod paɡsulˈod
+pagsunod paɡsunˈod
+pagsuwat paɡsuwˈat
+pagtaas paɡtaʔˈas
+pagtabok paɡtabˈok
+pagtagad paɡtaɡˈad
+pagtago paɡtˈaɡoʔ
+pagtalikod paɡtalikˈod
+pagtawag paɡtawˈaɡ
+pagtoon paɡtoʔˈon
+pagtu-on paɡtuʔˈon
+pagtubag paɡtubˈaɡ
+pagtuki paɡtukˈiʔ
+pagtungha paɡtˈuŋhaʔ
+pagtuon paɡtuʔˈon
+pagusab paɡusˈab
+pahibalo pahibalˈo
+pahibaloa pahibaloʔˈa
+pahimangno pahimˈaŋnoʔ
+pahumot pahumˈot
+pain paʔˈin
+paingon paʔiŋˈon
+pakang pakˈaŋ
+pakit-a pakˈitʔaʔ
+pakita pakˈitaʔ
+palayo palajˈoʔ
+paliton palitˈon
+pamation pamatˈiʔon
+pampaman pampamˈan
+pamuno pamˈunoʔ
+pana panˈaʔ
+panagbangi panaɡbˈaŋiʔ
+panagkita panaɡkˈitaʔ
+panahon panahˈon
+panahong panahˈoŋ
+panakop panakˈop
+panalapi panalapˈiʔ
+pananom pananˈom
+panapot panapˈot
+pandayan pandajˈan
+pang-uma paŋʔumˈa
+pangadye paŋˈadjeʔ
+pangayo paŋˈajoʔ
+pangedaron paŋedaɾˈon
+pangidaron paŋidaɾˈon
+panginabuhi paŋinabˈuhiʔ
+pangisda paŋˈisdaʔ
+pangita paŋˈitaʔ
+panguma paŋumˈa
+panimalay panimalˈaj
+panimalos panimalˈos
+panimalus panimalˈus
+panimuyo panimujˈoʔ
+paninguha paniŋˈuhaʔ
+pansayan pansajˈan
+pantalan pantalˈan
+pantalon pantalˈon
+panulat panulˈat
+panulay panulˈaj
+paon paʔˈon
+paprika papɾikˈa
+parapo paɾapˈo
+parat paɾˈat
+pare pˈaɾeʔ
+pari pˈaɾiʔ
+parish paɾˈis
+pasakiti pasakitˈi
+pasidungog pasiduŋˈoɡ
+pasipiko pasipikˈo
+pasiuna pasiʔunˈa
+pastilan pastilˈan
+pataas pataʔˈas
+patani patˈaniʔ
+patay patˈaj
+pati patˈi
+patigayon patiɡˈajon
+patyon pˈatjon
+paulani paʔulanˈi
+pauli paʔˈuliʔ
+pelikula pelikulˈa
+pelikulang pelikulˈaŋ
+personalidad peɾsonalidˈad
+peru peɾˈu
+peryodiko peɾjodikˈo
+pila pilˈa
+pilang pilˈaŋ
+piliay piliʔˈaj
+piling pilˈiŋ
+pilion pilˈiʔon
+pilosopo pilosopˈo
+pinaakan pinaʔakˈan
+pinaka pinakˈa
+pinangga pinˈaŋɡaʔ
+piniliay piniliʔˈaj
+pinitik pinitˈik
+pinugos pinuɡˈos
+pinugsanay pinuɡsanˈaj
+pinulongan pinuloŋˈan
+pinulungan pinuluŋˈan
+pipila pipilˈa
+pisi pˈisiʔ
+pitik pitˈik
+pito pitˈo
+plantsahan plant͡sahˈan
+player plˈajeɾ
+playing plajˈiŋ
+polis polˈis
+politika politikˈa
+politiko politikˈo
+politikong politikˈoŋ
+pormula poɾmulˈa
+posibilidad posibilidˈad
+posporo pospoɾˈo
+president pɾesidˈent
+pribilehiyo pɾibilehijˈo
+prinsipe pɾinsipˈe
+prisohan pɾisohˈan
+probinsiya pɾobinsijˈa
+probisyon pɾobˈisjon
+prodyuser pɾodjˈuseɾ
+promosyon pɾomˈosjon
+publiko publikˈo
+pugon puɡˈon
+puhon puhˈon
+pula pulˈa
+pulis pulˈis
+pulitika pulitikˈa
+pulitiko pulitikˈo
+pultahan pultahˈan
+purohan puɾohˈan
+puti putˈiʔ
+puting putˈiŋ
+puwa puwˈa
+puy-anan pujʔanˈan
+radiyong ɾadijˈoŋ
+raid ɾaʔˈid
+rapid ɾapˈid
+rason ɾasˈon
+rebelyon ɾebˈeljon
+relo ɾelˈo
+report ɾepˈoɾt
+republika ɾepublikˈa
+residensiya ɾesidensijˈa
+responsibilidad ɾesponsibilidˈad
+romantikong ɾomantikˈoŋ
+royal ɾˈojal
+ruins ɾuʔˈins
+saba sˈabaʔ
+sabaw sabˈaw
+sabon sabˈon
+sagol sˈaɡol
+sagol-sagol saɡolsˈaɡol
+sagolsagol saɡolsˈaɡol
+sagul sˈaɡul
+sahi sˈahiʔ
+said saʔˈid
+saint saʔˈint
+sakay sakˈaj
+sakayan sakajˈan
+saker sˈakeɾ
+sakit sakˈit
+sakyanan sakjanˈan
+sakyanang sakjanˈaŋ
+salakyanan salakjanˈan
+salamin salamˈin
+salapi salapˈiʔ
+salog salˈoɡ
+samad samˈad
+sanga saŋˈa
+sangang saŋˈaŋ
+sangka sˈaŋkaʔ
+sanina sanˈinaʔ
+sapa sapˈaʔ
+sapayan sapajˈan
+sapi sˈapiʔ
+sarang saɾˈaŋ
+saring saɾˈiŋ
+sarok saɾˈok
+sayo sajˈo
+sayong sajˈoŋ
+sayop sajˈop
+sayup sajˈup
+segun seɡˈun
+seguridad seɡuɾidˈad
+sharing saɾˈiŋ
+shining sinˈiŋ
+siak siʔˈak
+sidlakan sidlakˈan
+sila silˈa
+silaba silabˈa
+silag silˈaɡ
+silang silˈaŋ
+silangan silaŋˈan
+silay silˈaj
+simbahan simbahˈan
+simbolo simbolˈo
+sinagol sinˈaɡol
+sinagop sinaɡˈop
+sine sinˈe
+sinehan sinehˈan
+singer sˈiŋeɾ
+sinihan sinihˈan
+sinina sinˈinaʔ
+sinulat sinulˈat
+sinulatan sinulatˈan
+sinulog sinulˈoɡ
+sinulti-an sinultiʔˈan
+sinultian sinultiʔˈan
+sinultihan sinultihˈan
+sinultihang sinultihˈaŋ
+sinuwat sinuwˈat
+sirkumperensiya siɾkumpeɾensijˈa
+siya sijˈa
+siyag sijˈaɡ
+siyam sijˈam
+siyang sijˈaŋ
+siyay sijˈaj
+siyensya sijensjˈa
+sosyedad sosjedˈad
+status statˈus
+striata stɾiʔatˈa
+suba subˈaʔ
+subdibisyon subdibˈisjon
+sudlanan sudlanˈan
+suga suɡˈaʔ
+sugal sˈuɡal
+sugo sˈuɡoʔ
+suka sˈukaʔ
+sukad sukˈad
+sukdanan sukdanˈan
+suki sˈukiʔ
+sukod sukˈod
+sukwahi sukwahˈiʔ
+sulat sulˈat
+suliran suliɾˈan
+sulod sulˈod
+sulog sulˈoɡ
+sulogoon suloɡoʔˈon
+sulud sulˈud
+sulugoon suluɡoʔˈon
+suluguon suluɡuʔˈon
+sumala sumˈalaʔ
+sumbanan sumbanˈan
+sumbanon sumbanˈon
+sunod sunˈod
+suod suʔˈod
+sustansiya sustansijˈa
+syudad sjudˈad
+taas taʔˈas
+taas-taas taʔastaʔˈas
+tabako tabˈakoʔ
+tabok tabˈok
+tabon tabˈon
+tabunok tabunˈok
+tagna tˈaɡnaʔ
+tagtukod taɡtukˈod
+taho tahˈoʔ
+tahom tahˈom
+takna tˈaknaʔ
+takos takˈos
+taktika taktikˈa
+talagsaon talaɡsaʔˈon
+talagsaong talaɡsaʔˈoŋ
+talawan talawˈan
+taliwa taliwˈaʔ
+taliwala taliwˈalaʔ
+talon talˈon
+tamdanan tamdanˈan
+taming tamˈiŋ
+tanan tanˈan
+tanang tanˈaŋ
+tandi tˈandiʔ
+tango taŋˈo
+tanom tanˈom
+tanum tanˈum
+tape tapˈe
+tapulan tapulˈan
+taslakan taslakˈan
+tatak tatˈak
+taudtaod taʔudtaʔˈod
+taudtaoran taʔudtaʔoɾˈan
+tawag tawˈaɡ
+teknika teknikˈa
+telebisyon telebˈisjon
+telepono teleponˈo
+teleponong teleponˈoŋ
+temang temˈaŋ
+termino teɾminˈo
+tibook tiboʔˈok
+tibuok tibuʔˈok
+tibuuk tibuʔˈuk
+tigmantala tiɡmantˈalaʔ
+tigmo tˈiɡmoʔ
+tigpamaba tiɡpamˈaʔbaʔ
+tiilan tiʔilˈan
+tika tikˈa
+tikang tikˈaŋ
+tikasan tikasˈan
+tikaw tikˈaw
+time timˈeʔ
+tinamod tinamˈod
+tinanom tinanˈom
+ting-init tiŋʔinˈit
+ting-ulan tiŋʔulˈan
+tinguha tiŋˈuhaʔ
+tinta tˈintaʔ
+tinud-anay tinudʔanˈaj
+tinuig tinuʔˈiɡ
+tinuoray tinuʔoɾˈaj
+tipak tipˈak
+tipik tipˈik
+titulo titulˈo
+tiyan tijˈan
+tiyo tijˈoʔ
+toyo tˈojoʔ
+trading tɾadˈiŋ
+train tɾaʔˈin
+transmisyon tɾansmˈisjon
+transmiter tɾansmˈiteɾ
+trapiko tɾapikˈo
+trayal tɾˈajal
+tropeyo tɾopejˈo
+tropiko tɾopikˈo
+tuba tubˈaʔ
+tubag tubˈaɡ
+tubagon tubaɡˈon
+tubod tubˈod
+tubong tubˈoŋ
+tuburan tubuɾˈan
+tudlo tˈudloʔ
+tugahala tuɡahˈalaʔ
+tugkaran tuɡkaɾˈan
+tugob tuɡˈob
+tukma tˈukmaʔ
+tulay tulˈaj
+tulisan tulisˈan
+tulo tulˈo
+tulonghaan tuloŋhaʔˈan
+tulumanon tulumanˈon
+tulumanong tulumanˈoŋ
+tulunghaan tuluŋhaʔˈan
+tumong tumˈoŋ
+tumoy tumˈoj
+tunga tuŋˈaʔ
+tunga-tunga tuŋaʔtˈuŋaʔ
+tungang tuŋˈaŋ
+tungatunga tuŋaʔtˈuŋaʔ
+tungha-an tuŋhaʔˈan
+tunghaan tuŋhaʔˈan
+tungod tuŋˈod
+tunokon tunokˈon
+tuon tuʔˈon
+tupad tupˈad
+tuyo tˈujoʔ
+tuyom tujˈom
+uban ʔubˈan
+ubang ʔubˈaŋ
+ubay ʔubˈaj
+ubay-ubay ʔubajʔubˈaj
+ubay-ubayng ʔubajʔubˈajŋ
+ubo ʔubˈo
+ubos ʔubˈos
+uga ʔuɡˈa
+ugat ʔuɡˈat
+ugis ʔuɡˈis
+ugma ʔˈuɡmaʔ
+uhaw ʔuhˈaw
+ulahi ʔulahˈi
+ulahing ʔulahˈiŋ
+ulan ʔulˈan
+ulanon ʔulanˈon
+ulohan ʔulohˈan
+uma ʔumˈa
+umahan ʔumahˈan
+una ʔˈunaʔ
+unay ʔunˈaj
+unibersidad ʔunibeɾsidˈad
+unit ʔunˈit
+unod ʔunˈod
+unom ʔunˈom
+unos ʔunˈos
+unta ʔˈuntaʔ
+unya ʔˈunjaʔ
+unyon ʔˈunjon
+upat ʔupˈat
+upod ʔupˈod
+urog ʔuɾˈoɡ
+usa ʔusˈa
+usab ʔusˈab
+usag-usa ʔusaɡʔusˈa
+usang ʔusˈaŋ
+using ʔusˈiŋ
+uyab ʔujˈab
+uyoan ʔujoʔˈan
+uyon ʔˈujon
+wa wˈaʔ
+wala walˈaʔ
+walang walˈaŋ
+walay walˈaj
+walo walˈo
+walog walˈoɡ
+wires wiɾˈes
+writing wɾitˈiŋ
+yamo jamˈo
+yugto jˈuɡtoʔ
+yuta jˈutaʔ
+// end of table
+
+[num]
+0: sero
+1: usa
+2: duha
+3: tulo
+4: upat
+5: lima
+6: unom
+7: pito
+8: walo
+9: siyam
+10: napulo[ ug >>]
+20: kaluhaan[ ug >>]
+30: katloan[ ug >>]
+40: kap-atan[ ug >>]
+50: kalim-an[ ug >>]
+60: kan-uman[ ug >>]
+70: kapitoan[ ug >>]
+80: kawaloan[ ug >>]
+90: kasiyaman[ ug >>]
+100: << ka gatos[ >%rest>]
+1000: << ka libo[ >%rest>]
+1000000: << ka milyon[ >%rest>]
+1000000000: << ka bilyon[ >%rest>]
+%rest
+0: ug =%main=
+10: =%main=
+
+[symbols]
+% = porsiyento
+& = ug
++ = dugangan og
+€ = euro
+$ = dolyar
+£ = libra
+₱ = piso
+° = grado
+= = katumbas sa
+
+[abbrev]
+dr = doktor
+dra = doktora
+gng = ginang
+g = ginoo
+bb = binibini
+atb = ug uban pa
+sto = santo
+sta = santa
+
+[letters]
+a = ej
+b = bi
+c = si
+d = di
+e = i
+f = ef
+g = d͡ʒi
+h = ejt͡ʃ
+i = aj
+j = d͡ʒej
+k = kej
+l = el
+m = em
+n = en
+o = o
+p = pi
+q = kju
+r = aɾ
+s = es
+t = ti
+u = ju
+v = vi
+w = dobolju
+x = eks
+y = waj
+z = zi
+
+[units]
+// words: Unicode CLDR, common/main (Unicode-3.0)
+km = ka kilometro, ka mga kilometro
+m = ka metro, ka mga metro
+cm = ka sentimetro, ka mga sentimetro
+mm = ka millimetro
+kg = ka kilogramo, ka mga kilogramo
+g = ka gramo, ka mga gramo
+mg = ka milligram, ka mga milligram
+l = ka litro, ka mga litro
+ml = ka milliliter, ka mga milliliter
+m² = ka metro kwadrado, ka mga metro kwadrado
+km² = ka kilometro kwadrado, ka mga kilometro kwadrado
+km/h = ka kilometro kada oras, ka mga kilometro kada oras
+°C = ka degree Celsius, degree Celsius

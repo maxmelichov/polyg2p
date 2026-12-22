@@ -1,0 +1,161 @@
+// Gilbertese (te taetae ni Kiribati), the present spelling with doubled letters for length.
+// Sources: Wikipedia "Gilbertese language" (phonology, alphabet); omniglot.com, numbers in Kiribati.
+// b is p, bw pʷ, mw mʷ, ng ŋ, w βʷ (written β); t is s before i. i, u before a more open vowel are written j, w at the start of a word
+// or after a vowel. No description of the stress rule was at hand: the file puts it on the mora before the last.
+name = Gilbertese
+alias = kiribati gil-ki
+script = Latn
+gold = wikt_gil
+status = indicative
+apostrophe = ʼ
+decimal = boini
+thousands = ,
+minus = keke
+
+[classes]
+V = a e i o u ā ē ī ō ū á é í ó ú
+C = b c d f g h j k l m n ñ p q r s t v w x y z
+L = aː eː iː oː uː
+S = i̯ u̯ e̯ o̯
+N = a e i o u aː eː iː oː uː
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+ā > aː
+ē > eː
+ī > iː
+ō > oː
+ū > uː
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+b > p
+bw > pʷ
+bʼ > pʷ
+m > m
+mm > mː
+mw > mʷ
+mmw > mʷ
+mʼ > mʷ
+n > n
+nn > nː
+ng > ŋ
+ngg > ŋː
+t > t
+t > s / _i
+k > k
+kk > k
+w > β
+r > ɾ
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+i > j / #_[aeo] | [aeou]_[aeou]
+u > w / #_[aei] | [aeio]_[aeio]
+c > k
+d > t
+f > p
+g > k
+h > 0
+j > t
+l > ɾ
+p > p
+q > k
+s > s
+v > β
+x > k t
+y > i
+z > t
+ʼ > 0
+- > 0
+
+[stress]
+final {L}
+penult
+
+[clitics]
+te a e i n ni ma ao ko
+
+[words]
+km kiromˈita
+kg kiroɡˈuɾam
+
+[num]
+0: akea
+1: teuana
+2: uoua
+3: tenua
+4: aua
+5: nimaua
+6: onoua
+7: itua
+8: wanua
+9: ruaiwa
+10: tebwina
+11: tebwi ma >>
+20: uabwi[ ma >>]
+30: tenibwi[ ma >>]
+40: abwi[ ma >>]
+50: nimabwi[ ma >>]
+60: onobwi[ ma >>]
+70: itibwi[ ma >>]
+80: wanibwi[ ma >>]
+90: ruabwi[ ma >>]
+100: tebubua[ >%r>]
+200: uabubua[ >%r>]
+300: tenibubua[ >%r>]
+400: abubua[ >%r>]
+500: nimabubua[ >%r>]
+600: onobubua[ >%r>]
+700: itibubua[ >%r>]
+800: wanibubua[ >%r>]
+900: ruabubua[ >%r>]
+1000: tengaa[ >%r>]
+2000: << tengaa[ >%r>]
+1000000: teuana te mirion[ >%r>]
+2000000: << te mirion[ >%r>]
+%r
+0: ao =%main=
+10: =%main=
+
+[symbols]
+% = te bwatiente
+& = ao
+$ = tara
+€ = euro
+
+[letters]
+a = ej
+b = bi
+c = si
+d = di
+e = i
+f = ef
+g = d͡ʒi
+h = ejt͡ʃ
+i = aj
+j = d͡ʒej
+k = kej
+l = el
+m = em
+n = en
+o = ow
+p = pi
+q = kju
+r = ar
+s = es
+t = ti
+u = ju
+v = vi
+w = dabolju
+x = eks
+y = waj
+z = zi

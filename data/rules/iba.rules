@@ -1,0 +1,135 @@
+// Iban (jaku Iban), Sarawak spelling.
+// Sources: Wikipedia "Iban language" (sounds, spelling); omniglot.com, numbers in Iban.
+// ch is t͡ʃ, e is ə. The spelling does not write the glottal stop after a last vowel (mata, padi / akaʔ, anuʔ) and does not
+// separate e and ə. i and u before a last ng, k are said iə, uə. Stress on the penult.
+name = Iban
+alias = iba-my sea-dayak
+script = Latn
+gold = iba_latn_broad
+apostrophe = ʼ
+decimal = titik
+thousands = ,
+minus = tulak
+
+[classes]
+V = a e i o u ā ē ī ō ū á é í ó ú
+C = b c d f g h j k l m n ñ p q r s t v w x y z
+L = aː eː iː oː uː
+S = i̯ u̯ e̯ o̯
+N = a e i o u aː eː iː oː uː
+K = p b t d k ɡ m n ŋ ɲ l r s h f x ʃ w j ʔ z c ɟ t͡ʃ d͡ʒ mː nː ŋː ɲː pː tː cː kː sː lː rː
+
+[map]
+
+a > a
+e > ə
+é > e
+i > i
+o > o
+u > u
+ck > k
+b > b
+c > t͡ʃ
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+n > ŋ / _k
+n > ɲ / _c | _j
+ng > ŋ
+ngg > ŋ ɡ
+ny > ɲ
+p > p
+q > k
+r > r
+s > s
+sy > ʃ
+t > t
+v > v
+w > w
+x > k s
+y > j
+z > z
+kh > x
+- > 0
+n > ɲ / _c | _j
+ʼ > ʔ
+i > i ə̯ / _ng# | _k#
+u > u ə̯ / _ng# | _k#
+i > j / [auo]_#
+u > w / a_#
+
+[stress]
+penult
+
+[clitics]
+ke di enggau ti
+
+[words]
+km kilomˈetər
+kg kˈilo
+
+[num]
+0: kosong
+1: satu
+2: dua
+3: tiga
+4: empat
+5: lima
+6: enam
+7: tujuh
+8: lapan
+9: semilan
+10: sepuluh
+11: sebelas
+12: >> belas
+20: << puluh[ >>]
+100: seratus[ >>]
+200: << ratus[ >>]
+1000: seribu[ >>]
+2000: << ribu[ >>]
+1000000: sejuta[ >>]
+2000000: << juta[ >>]
+1000000000: sebilion[ >>]
+2000000000: << bilion[ >>]
+
+[symbols]
+% = peratus
+& = enggau
++ = tambah
+€ = euro
+$ = ringgit
+
+[letters]
+a = a
+b = be
+c = t͡ʃe
+d = de
+e = e
+f = ef
+g = ɡe
+h = ha
+i = i
+j = d͡ʒe
+k = ka
+l = el
+m = em
+n = en
+o = o
+p = pe
+q = ki
+r = er
+s = es
+t = te
+u = u
+v = fe
+w = we
+x = eks
+y = je
+z = zet

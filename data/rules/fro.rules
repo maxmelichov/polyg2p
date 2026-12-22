@@ -1,0 +1,233 @@
+// Old French, the central literary language of the later 12th century, in the usual edition spelling.
+// Letter values written from general knowledge, no source opened; checked against the dev part of
+// fro_latn_broad.
+// ch t͡ʃ, c ç before a front vowel t͡s, z t͡s, j g+e,i d͡ʒ; every written consonant is sounded; diphthongs are falling (oi, ei, ai, au,
+// eu, ou) or rising (ie jɛ, ue wɛ); closed o is u, e in a weak syllable ə. en is an as in the centre; nasal vowels are not marked.
+// The language is a bundle of dialects and of three centuries: the reading is a convention.
+// Numbers: the Wiktionary entries (deus, treis / trois, onze, doze, quatorze, quinse, disnoef, vint, trente …
+// seisante, setante, uitante, nonante, cent, mil / mile), French Wiktionary for dis et set. From 1,000,000 on the
+// digits are read.
+name = Old French
+alias = fro-fr
+status = indicative
+script = Latn
+thousands = ,
+gold = fro_latn_broad
+minus = meins
+
+[classes]
+V = a e i o u y é è ë ï ü â ê î ô û
+C = b c ç d f g h j k l m n p q r s t v w x z
+F = e i y é è ê ë ï
+K = p b t d k ɡ f v s z ʃ ʒ t͡s d͡z t͡ʃ d͡ʒ m n ɲ l ʎ ɾ r h j w θ
+B = a e i o u y ɛ ɔ ə
+
+[map]
+a > a
+â > a
+ai > aj / _~l
+ai > a / _gn
+aign > aɲ
+au > aw
+an > an
+an > am / _[pb]
+b > b
+bb > b
+c > k
+c > t͡s / _{F}
+cc > k
+cc > kt͡s / _{F}
+ce > t͡s / _[aou]
+ch > t͡ʃ
+cch > t͡ʃ
+chi > t͡ʃj / _e
+chien > t͡ʃjɛn
+ç > t͡s
+d > d
+dd > d
+e > e
+e > ə / _# | _s#
+e > e / #_s | _z
+e > ɛ / _{C}{C} | _l# | _f# | _c# | _ls#
+e > ə / _[pcfbtdg][rl]
+ent > ant / m_#
+ent > ənt / {V}{C}_# | {C}{C}_#               // third plural: chantent
+é > ˈe
+è > ɛ
+ê > ɛ
+ë > e
+ée > ˈeə / _#
+ei > ej / _~l
+eu > ew
+eü > əy
+eur > əyɾ / m_
+eau > eaw
+en > an / _{C} | _~{V}
+em > am / _[bp]
+en > ɛn / i_#
+er > ˈeɾ / _#
+f > f
+ff > f
+g > ɡ
+g > d͡ʒ / _{F}
+ge > d͡ʒ / _[aou]
+gi > d͡ʒj / _e
+gn > ɲ
+ign > ɲ / {V}_
+ign > iɲ
+gu > ɡ / _{F}
+gu > ɡw / _a
+h > 0
+h > h / #_a | #_ont | #_aut               // Germanic words
+i > i
+î > i
+ï > i
+ie > jɛ
+ie > iə / _# | _s#
+ien > jɛn
+iue > iwə / _#
+oe > uə / _#
+ier > jˈeɾ / _# | _s#
+ié > jˈe
+j > d͡ʒ
+k > k
+l > l
+ll > l
+il > ʎ / {V}_# | {V}_s
+ill > ʎ / {V}_
+ill > iʎ
+m > m
+mm > m
+n > n
+nn > n
+o > ɔ
+ô > ɔ
+oi > oj / _~l
+oign > uɲ
+oill > uʎ
+oil > uʎ / _#
+or > uɾ / f_# | fl_# | d_#
+ou > u
+ouu > u
+oe > wɛ
+p > p
+pp > p
+ph > f
+qu > k
+q > k
+r > ɾ
+rr > r
+s > s
+s > z / {V}_{V} | {V}_[bdglmnv]
+ss > s
+sc > s / _{F}
+t > t
+tt > t
+th > t
+u > y
+û > y
+ü > y
+ue > wɛ
+ui > yj
+ui > yi / g_
+gui > ɡi
+v > v
+u > v / {V}_{V}
+u > w / i_
+u > u / _iv
+w > w
+x > ws
+x > s / u_
+y > i
+z > t͡s
+z > d͡z / {V}_{V} | [nr]_{V}
+' > 0
+
+[post]
+ɔ > u / _[nmɲ]
+ɔ > u / {B}{K}+_ɾ# | {B}{K}+_ɾs# | {B}{K}+_s#                   // flor, seignor, jalos: closed o
+ɔ > o / _zə#
+ɾ > r / #_
+
+[stress]
+last (a|e|i|o|u|y|ɛ|ɔ)
+
+[final]
+%ɔ > %u / _{K}+{*}*ˈ
+%e > %ə / {K}_{K}{B} | {K}_{B}
+
+[words]
+et e
+li li
+ki ki
+qui ki
+or ˈɔɾ
+home ˈumə
+vos vus
+nos nus
+non nˈun
+hom ˈum
+feste fˈɛstə
+boche bˈut͡ʃə
+tot tˈut
+toz tˈut͡s
+jor d͡ʒˈuɾ
+amor amˈuɾ
+argent aɾd͡ʒˈant
+parent paɾˈant
+talent talˈant
+sergent sɛɾd͡ʒˈant
+present pɾezˈant
+ouil uˈil
+oïl oˈil
+
+[clitics]
+li le la les l' un une et de d' del du des a al au en el es ne n' que qu' se s' si me m' te t' mon ton son ma ta sa mes tes ses por par
+
+[num]
+0: nient
+1: un
+2: deus
+3: trois
+4: quatre
+5: cinc
+6: sis
+7: set
+8: uit
+9: nuef
+10: dis
+11: onze
+12: doze
+13: treze
+14: quatorze
+15: quinze
+16: seze
+17: dis et set
+18: dis et uit
+19: disnoef
+20: vint
+21: vint et >>
+30: trente
+31: trente et >>
+40: quarante
+41: quarante et >>
+50: cinquante
+51: cinquante et >>
+60: seisante
+61: seisante et >>
+70: setante
+71: setante et >>
+80: uitante
+81: uitante et >>
+90: nonante
+91: nonante et >>
+100: cent[ et >>]
+200: << cenz[ et >>]
+1000: mil[ et >>]
+2000: << mile[ et >>]
+1000000: =%none=
+
+[symbols]
+& = et
+% = por cent
++ = et

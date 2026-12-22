@@ -1,0 +1,97 @@
+// Lycian (Lycian A), in its alphabet (𐊁𐊂𐊑𐊏𐊀 𐊜𐊒𐊓𐊀) and in transliteration (ebẽñnẽ xupã prñnawatẽ).
+// Sounds: the table of https://en.wikipedia.org/wiki/Lycian_alphabet and https://en.wikipedia.org/wiki/Lycian_language : b d g are fricatives
+// β ð ɣ, z is ts, k is kʲ, q is k, x (χ) is q; p t k q x and β κ τ are voiced after a nasal; ñ m̃ are syllabic nasals before a consonant or
+// n m at the end of a syllable; ã ẽ are nasal vowels. β κ τ have no certain value: kʷ, k, tʃ here.
+// Neither page says where the stress is: none is written. Numbers are not read.
+name = Lycian
+script = Latn
+thousands = ,
+status = unmeasured
+
+[classes]
+V = a e i u ã ẽ
+NAS = m n ñ m̃ ã ẽ
+
+[pre]
+- > 0
+𐊀 > a
+𐊁 > e
+𐊂 > b
+𐊃 > β
+𐊄 > g
+𐊅 > d
+𐊆 > i
+𐊇 > w
+𐊈 > z
+𐊉 > θ
+𐊊 > j
+𐊋 > k
+𐊌 > q
+𐊍 > l
+𐊎 > m
+𐊏 > n
+𐊐 > m̃
+𐊑 > ñ
+𐊒 > u
+𐊓 > p
+𐊔 > κ
+𐊕 > r
+𐊖 > s
+𐊗 > t
+𐊘 > τ
+𐊙 > ã
+𐊚 > ẽ
+𐊛 > h
+𐊜 > x
+χ > x
+y > j
+
+[map]
+a > a
+e > e
+i > i
+u > u
+ã > ã
+ẽ > ẽ
+b > β
+β > kʷ
+β > ɡʷ / (m|n|ñ|m̃)_
+g > ɣ
+d > ð
+w > w
+z > t͡s
+θ > θ
+j > j
+k > kʲ
+k > ɡʲ / (m|n|ñ|m̃)_
+q > k
+q > ɡ / (m|n|ñ|m̃)_
+l > l
+l > l̩ / {CC}_{CC}
+m > m
+n > n
+m̃ > m
+ñ > n
+m̃ > m̩ / #_ | {CC}_
+ñ > n̩ / #_ | {CC}_
+p > p
+p > b / (m|n|ñ|m̃)_
+κ > k
+κ > ɡ / (m|n|ñ|m̃)_
+c > k
+r > r
+r > r̩ / {CC}_{CC}
+s > s
+t > t
+t > d / (m|n|ñ|m̃)_
+τ > t͡ʃ
+τ > d͡ʒ / (m|n|ñ|m̃)_
+h > h
+x > q
+x > ɢ / (m|n|ñ|m̃)_
+
+[classes]
+CC = b β g d w z θ j k q l m n p κ r s t τ h x
+
+[stress]
+none

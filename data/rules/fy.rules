@@ -1,0 +1,335 @@
+// West Frisian (Westerlauwersk Frysk), standard language on Klaaifrysk (Clay Frisian) basis.
+// Letter values written from general knowledge, no source opened; checked against the dev part of
+// fry_latn_broad.
+// What the spelling does not show, and what this file does:
+// - breaking (ea [ɪə] or [jɛ], oa [oə] or [wa], ie [iə] or [jɪ]): broken before a double consonant, before r + labial or
+//   velar and before the diminutives -ke, -tsje after n/r; unbroken elsewhere
+// - oe is [uə] or [u]: [uə], with [u] in a short list
+// - o is [o] or [ɔ]: [o], with [ɔ] in a few contexts
+// - r before d t s n l z is silent (bern [bɛːn], hert [hɛt])
+// Numbers: UniNum, Google's table of number names (Ritchie et al. 2019, Numeralbank copy) and the Wiktionary
+// translations of the English number words: sechstich 60, tachtich 80, tûzen, miljoen, miljard.
+name = West Frisian
+alias = fry fy-nl
+script = Latn
+gold = fry_latn_broad
+decimal = komma
+minus = min
+
+[classes]
+V = a e i o u y á é í ó ú â ê î ô û ä ë ï ö ü ə
+FV = a e i o u y á é í ó ú â ê î ô û ä ë ï ö ü
+C = b c d f g h j k l m n p q r s t v w x z
+// what may follow a prefix with schwa: one consonant, or a cluster that starts a syllable
+ON = {C} bl br dr dw fj fl fr gj gl gn gr kj kl kn kr kw pj pl pr sj sk sl sm sn sp st sw tr ts tsj tw wr skr skj spr str stj skw rj lj mj nj bj hj
+D = d t s n l z
+CC = bb dd ff gg kk ll mm nn pp ss tt zz rr
+PV = a aː e eː ɔ ɔː ɛ ɛː ə ɪ i iː o oː u uː y yː ø øː
+B = b d v z ɣ ɡ
+P = p t f s x k
+
+[pre]
+' > 0
+hj > j / #_
+hw > w / #_
+ti > sj / _(o|a)n
+// loan suffixes keep a full vowel
+// prefixes with schwa
+e > ə / #(b|t|g)_{ON}{V} | #f_r({ON}){V} | #f_r{V}
+// schwa in unstressed syllables
+e > ə / {V}{C}+_# | {V}{C}+_(n|r|l|m|s|t|ns|rs|ls|ms|nt|nd|rt)# | (y|ij|oe|i|ou|ui)_(n|r|rs)# | ui_#
+e > ə / {FV}{C}+_({ON}|st|stj){V} | {FV}{C}+_[lrnm]{C}+{V}
+e > ə / (y|ij|oe|ei|ui|ie)_#
+i > ə / tj_n# | {V}{C}+_kjes?#
+u > ə / {V}{C}+_[sm]#
+stj > sj / _ə#
+i > ə / {V}{C}+_(ch|ge|gə|k|kə|kən|ks)# | {V}(l|{C}+l)_k
+i > ə / {V}{C}+_ch(s|t|er|ər)
+// -dei in the names of the days
+ei > y / {V}{C}+d_#
+// r is silent before d t s n l z (bern, hert, moarn) but not after a schwa prefix
+r > R / {V}_{D}
+l > 0 / â_[dt]
+[map]
+a > a
+a > aː / _{C}[aeouiyə] | #{C}*_#
+a > a / _{C}j | _{C}y
+a > a / _(ch|sj|tsj)
+a > a / _l[if] | _n[gk] | #_n~[dt]
+a > ɔ / _{D}{C} | _{D}#
+aa > aː
+aai > aːj
+aau > aːu̯
+au > ɔu̯
+â > ɔː
+ai > ai̯
+á > ˈaː
+ä > ɛ
+b > b
+bb > b
+c > k
+c > s / _[eiyə]
+ch > x
+cht > xt
+d > d
+dd > d
+dt > t
+ds > ts
+dts > ts
+e > ɛ
+e > eː / _{C}{V} | #{C}*_#
+e > ɛ / _(ch|sj|tsj)
+ə > ə
+ee > eː
+ea > ɪə̯
+ea > jɛ / _({CC}|ntsj|Rtsj) | _r[mpkfgbv] | _m[kt]
+eau > joː
+ei > ɛi̯
+eo > øə̯
+eu > øː
+ê > ɛː
+é > ˈeː
+è > ɛː
+ë > ə
+ï > i
+oï > oːi
+êu > ɛːu̯
+f > f
+ff > f
+g > ɣ
+g > ɡ / #_ | [əe]_{V} | [əe]_[rlj] | #(b|t)ə_ | #{C}*(oe|ei|foar|of|ût|op|yn|oan)_
+g > ɣ / {V}{C}+ə_
+gg > ɡ
+gg > ɣ / _ə
+h > h
+i > ɪ
+i > i / _{C}[aeouiyə] | _#
+i > i / _[aeoə]
+ie > iə̯
+ie > jɪ / _({CC}|ntsj)
+ieu > iːu̯
+ii > iː
+ij > ɛi̯
+í > ˈi
+iuw > joːw
+j > j
+k > k
+kk > k
+l > l
+ll > l
+m > m
+mm > m
+n > n
+nn > n
+ng > ŋ
+nk > ŋk
+o > o
+o > o / [jr]_ch
+o > ɔ / _(ch|kj|rt|r#|p#)
+o > oː / _{C}[aeouiyə] | #{C}*_# | _#
+oa > oə̯
+oa > wa / _({CC}|Rtsj|rch) | _r[mpkfgbv]
+oa > wa / #f_r~#
+oai > oːj
+oe > uə̯
+oe > u / #(h|d)_# | #(sk|b|kr)_[ksch] | #_f | #m_d
+oei > uj
+ô > ɔː
+ö > ø
+oo > oː
+ooi > oːj
+ou > ɔu̯
+ouw > ɔu̯
+ó > ˈoː
+p > p
+pp > p
+ph > f
+q > k
+qu > kw
+r > r
+rr > r
+R > 0
+s > s
+ss > s
+sch > sx
+t > t
+tt > t
+th > t
+u > ø
+u > y / _{C}[aeouiyə] | _# | _e
+ue > y / _{C}#
+u > w / k_{V}
+ú > y
+û > u
+ü > y
+uo > wo
+ui > œy̯
+uu > y
+v > v
+w > v
+ww > w
+x > ks
+y > i
+z > z
+zz > z
+
+[post]
+{B} > {P} / _#
+{B} > {P} / _(p|t|k|f|s|x)
+n > ŋ / _(k|ɡ)
+n > m / _(p|b|m)
+s > z / _(b|d)
+// long before voiced fricatives (tige, dize, suvel)
+i > iː / _(z|v|ɣ)
+y > yː / _(z|v|ɣ)
+
+[stress]
+// loans: -aasje, -erij, -aal, -aan, -eel, -ist, -int, -eus
+-2 aː / _sjə#
+-1 aː / {PV}{*}*_[ln]#
+-1 eː / {PV}{*}*_[l]#
+-1 ɛ / {PV}{*}*r_i̯#
+-1 øː / {PV}{*}*_s#
+-1 / {PV}{*}*[slrtmn]_nt#
+2 / #(b|f|ɡ|t)ə(r|l)?{*}*_
+initial
+
+[words]
+ik ˈɪk
+it ət
+in ən
+de də
+te tə
+do dˈoː
+wy vˈi
+hy hˈɛi̯
+sy sˈɛi̯
+my mˈɛi̯
+dy dˈi
+by bˈɛi̯
+en ən
+ien ˈiə̯n
+moandei mˈɔndi
+woansdei vˈɔːnzdi
+tsjin tsjˈɪn
+sân sˈɔːn
+trije trˈɛi̯ə
+wurde vˈødə
+hawwe hˈavə
+fan fˈɔn
+as ˈɔs
+jo jˈoː
+sa sˈaː
+famylje famˈiljə
+persint pərsˈɪnt
+hotel hotˈɛl
+nederlân nˈeːdərlɔːn
+frysk frˈisk
+
+ja jˈa
+hja jˈa
+twa tvˈa
+hoe hˈu
+
+[clitics]
+it de te en 't 'k in fan is as op yn mei foar mar ek kin
+
+[num]
+0: nul
+1: ien
+2: twa
+3: trije
+4: fjouwer
+5: fiif
+6: seis
+7: sân
+8: acht
+9: njoggen
+10: tsien
+11: alve
+12: tolve
+13: trettjin
+14: fjirtjin
+15: fyftjin
+16: sechstjin
+17: santjin
+18: achttjin
+19: njoggentjin
+20: [>> en ]tweintich
+30: [>> en ]tritich
+40: [>> en ]fjirtich
+50: [>> en ]fyftich
+60: [>> en ]sechstich
+70: [>> en ]santich
+80: [>> en ]tachtich
+90: [>> en ]njoggentich
+100: hûndert[ >>]
+200: << hûndert[ >>]
+1000: tûzen[ >>]
+2000: << tûzen[ >>]
+1000000: << miljoen[ >>]
+1000000000: << miljard[ >>]
+
+[symbols]
+% = persint
+& = en
++ = plus
+= = is
+€ = euro
+$ = dollar
+£ = pûn
+° = graden
+@ = at
+
+[abbrev]
+dr = dokter
+hr = hear
+mfr = mefrou
+nr = nûmer
+bgl = bygelyks
+bygl = bygelyks
+ensfh = ensafuorthinne
+ens = ensafuorthinne
+ûs = ûs
+
+[letters]
+a = aː
+b = beː
+c = seː
+d = deː
+e = eː
+f = ɛf
+g = ɡeː
+h = haː
+i = i
+j = jeː
+k = kaː
+l = ɛl
+m = ɛm
+n = ɛn
+o = oː
+p = peː
+q = ky
+r = ɛr
+s = ɛs
+t = teː
+u = y
+v = feː
+w = veː
+x = ɪks
+y = ɛi̯
+z = sɛt
+
+[units]
+// words: Unicode CLDR, common/main (Unicode-3.0)
+km = kilometer
+m = meter
+cm = sentimeter
+mm = millimeter
+kg = kilogram
+g = gram
+l = liter
+m² = fjouwerkante meter
+km² = fjouwerkante kilometer
+km/h = kilometer de oere
+°C = graad Celsius, graden Celsius

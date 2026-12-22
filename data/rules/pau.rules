@@ -1,0 +1,162 @@
+// Palauan (a tekoi er a Belau), the spelling of the Palau Orthography Committee.
+// Sources: Wikipedia "Palauan language" (sounds and variants, spelling); omniglot.com, numbers in Palauan; tekinged.com, entries dart
+// (100), telael (1000), mang (10,000).
+// ch is ʔ, ng ŋ, ll lː, rr r, a double vowel long. b is p before a consonant and at the end, d is ð (θ before a consonant).
+// e is ɛ when stressed or next to another vowel, else ə. The spelling does not show the stress: it is put on a last syllable with a long vowel or
+// diphthong or that is closed and has another vowel than e, on a last e after a penult with e, else on the penult.
+name = Palauan
+alias = pau-pw belau
+script = Latn
+gold = wikt_pau
+status = indicative
+apostrophe = ʼ
+decimal = boint
+thousands = ,
+minus = moins
+
+[classes]
+V = a e i o u ā ē ī ō ū á é í ó ú
+C = b c d f g h j k l m n ñ p q r s t v w x y z
+L = aː eː iː oː uː
+S = i̯ u̯ e̯ o̯
+N = a e i o u aː eː iː oː uː
+K = lː r p b t d k ɡ m n ŋ ɲ l ɾ r s h f v ð θ β w j ʔ t͡s d͡z t͡ʃ d͡ʒ ʃ
+SV = a æ ɑ e ɛ ə i o ɔ u ɐ aː eː ɛː iː oː ɔː uː ɐː əː
+FV = a i o u
+LV = aː ɛː iː oː uː
+
+[map]
+a > a
+e > ɛ
+i > i
+o > o
+u > u
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+b > b
+b > p / _{C} | _#
+ch > ʔ
+d > ð
+d > θ / _{C} | _ch
+k > k
+l > l
+ll > lː
+m > m
+ng > ŋ
+r > ɾ
+r > ɾ
+rr > r
+s > s
+t > t
+f > f
+h > h
+n > n
+p > p
+ts > t͡s
+z > z
+c > k
+g > ɡ
+j > d͡ʒ
+q > k
+v > v
+w > w
+x > k s
+y > j
+ʼ > ʔ
+- > 0
+aa > aː
+ee > ɛː
+ii > iː
+oo > oː
+uu > uː
+ai > a j
+au > a w
+ei > ɛ j
+eu > ɛ w
+iu > i w
+oi > o j
+ou > o w
+ui > u j
+i > j / [aeou]_[aeou]
+ę > ə
+
+[stress]
+final {LV}
+final / _[jw]#
+final {FV} / _{K}+#
+final / ɛ{K}+_{K}*#
+penult
+
+[final]
+// an unstressed e is ə, but not next to another vowel
+%ɛ > ə / {K}_{K} | {K}_# | #_{K}
+
+[clitics]
+a el er ma me e ng ak ke
+
+[words]
+km kˈiɾo
+kg kˈiɾo
+
+[num]
+0: diak
+1: ta
+2: eru
+3: ede
+4: eua
+5: eim
+6: elolem
+7: euid
+8: eai
+9: etiu
+10: teruich[ me a >>]
+20: lluich[ me a >>]
+30: okede[ me a >>]
+40: okoua[ me a >>]
+50: okeim[ me a >>]
+60: okolem[ me a >>]
+70: okeuid[ me a >>]
+80: okai[ me a >>]
+90: oketiu[ me a >>]
+100: dart[ me a >>]
+200: << el dart[ me a >>]
+1000: << el telael[ me a >>]
+10000/10000: << el mang[ me a >>]
+1000000: << el milion[ me a >>]
+
+[symbols]
+% = bostent
+& = ma
+$ = kluk
+€ = euro
+
+[letters]
+a = ej
+b = bi
+c = si
+d = di
+e = i
+f = ef
+g = d͡ʒi
+h = ejt͡ʃ
+i = aj
+j = d͡ʒej
+k = kej
+l = el
+m = em
+n = en
+o = ow
+p = pi
+q = kju
+r = ar
+s = es
+t = ti
+u = ju
+v = vi
+w = dabolju
+x = eks
+y = waj
+z = zi

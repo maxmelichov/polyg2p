@@ -37,12 +37,18 @@ pub struct UnitLang {
 
 /// The unit table of a language, by its base language (`en-gb` -> `en`).
 pub fn lang(l: Lang) -> Option<&'static UnitLang> {
+    if let Some(e) = l.rule_file() {
+        return e.rules().measures.as_ref();
+    }
     germanic::lang(l).or_else(|| romance::lang(l)).or_else(|| slavic::lang(l)).or_else(|| other::lang(l)).or_else(|| asia_africa::lang(l))
 }
 
 /// Languages that say the unit before the number (`5 km` -> sw `kilomita tano`).
 pub fn unit_first(l: Lang) -> bool {
-    matches!(l.base(), Lang::Sw | Lang::Ha | Lang::Om)
+    if let Some(e) = l.rule_file() {
+        return e.rules().unit_first;
+    }
+    matches!(l.base(), Lang::Sw | Lang::Ha | Lang::Om | Lang::Zu | Lang::Xh | Lang::Rw | Lang::Sn)
 }
 
 /// Form 0 after `1`, form 1 after every other number (decimals included).

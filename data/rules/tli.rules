@@ -1,0 +1,157 @@
+// Tlingit in the coastal spelling of Naish and Story (Alaska): d dl dz j g g̱ plain, t tl ts ch k ḵ aspirated, an
+// apostrophe the ejective stops and fricatives (sʼ xʼ x̱ʼ lʼ), a period the glottal stop. a i u e are the short [ʌ ɪ ʊ ɛ],
+// aa ee oo ei the long [aː iː uː eː]. Acute = high tone, no mark = low. The Canadian letters are read too (khʼ xh gh, and
+// á â à = short high, long high, long low), but there a single plain letter e i u stays short.
+// Stops at the end of a word are written with t k ḵ and said without aspiration; y̱ (ÿ) is [ɰ].
+// Sources: Wikipedia "Tlingit language" (final stops after Maddieson, Smith & Bessell 2001). Numbers: Omniglot and
+// languagesandnumbers.com, published to 999; thousands are counted in hundreds here.
+name = Tlingit
+script = Latn
+thousands = ,
+gold = tli_wikt
+status = indicative
+apostrophe = ʼ
+
+[classes]
+V = ʌ ɪ ʊ ɛ aː iː uː eː o
+C = t tʰ tʼ t͡s t͡sʰ t͡sʼ t͡ɬ t͡ɬʰ t͡ɬʼ t͡ʃ t͡ʃʰ t͡ʃʼ k kʰ kʼ kʷ kʷʰ kʷʼ q qʰ qʼ qʷ qʷʰ qʷʼ ʔ s sʼ ɬ ɬʼ ʃ x xʼ xʷ xʷʼ χ χʼ χʷ χʷʼ h m n l j w ɰ p b
+T = ˥ ˩
+CH = tʰ t͡sʰ t͡ɬʰ t͡ʃʰ kʰ kʷʰ qʰ qʷʰ
+CP = t t͡s t͡ɬ t͡ʃ k kʷ q qʷ
+
+[text]
+. > ʔ / {letter}_{letter}
+
+[pre]
+ꞌ > ʼ
+gh > g̱
+kh > ḵ
+xh > x̱
+ł > l
+łʼ > lʼ
+ÿ > y̱
+
+[map]
+a > ʌ˩
+á > ʌ˥
+i > ɪ˩
+í > ɪ˥
+u > ʊ˩
+ú > ʊ˥
+e > ɛ˩
+é > ɛ˥
+aa > aː˩
+áa > aː˥
+áá > aː˥
+ee > iː˩
+ée > iː˥
+éé > iː˥
+oo > uː˩
+óo > uː˥
+óó > uː˥
+ei > eː˩
+éi > eː˥
+éí > eː˥
+â > aː˥
+à > aː˩
+î > iː˥
+ì > iː˩
+û > uː˥
+ù > uː˩
+ê > eː˥
+è > eː˩
+o > uː˩
+ó > uː˥
+d > t
+t > tʰ
+tʼ > tʼ
+dz > t͡s
+ts > t͡sʰ
+tsʼ > t͡sʼ
+dl > t͡ɬ
+dł > t͡ɬ
+tl > t͡ɬʰ
+tlʼ > t͡ɬʼ
+j > t͡ʃ
+ch > t͡ʃʰ
+chʼ > t͡ʃʼ
+g > k
+k > kʰ
+kʼ > kʼ
+gw > kʷ
+kw > kʷʰ
+kʼw > kʷʼ
+kwʼ > kʷʼ
+g̱ > q
+ḵ > qʰ
+ḵʼ > qʼ
+g̱w > qʷ
+ḵw > qʷʰ
+ḵʼw > qʷʼ
+ḵwʼ > qʷʼ
+s > s
+sʼ > sʼ
+l > ɬ
+lʼ > ɬʼ
+ll > l
+sh > ʃ
+x > x
+xʼ > xʼ
+xw > xʷ
+xʼw > xʷʼ
+xwʼ > xʷʼ
+x̱ > χ
+x̱ʼ > χʼ
+x̱w > χʷ
+x̱ʼw > χʷʼ
+x̱wʼ > χʷʼ
+h > h
+hw > hʷ
+m > m
+n > n
+y > j
+y̱ > ɰ
+w > w
+ʔ > ʔ
+ʔw > ʔʷ
+ʼ > ʔ
+b > p
+p > pʰ
+f > f
+v > v
+r > ɹ
+z > s
+- > 0
+
+[post]
+0 > ʔ / #_{V}
+{CH} > {CP} / _#
+
+[stress]
+none
+
+[final]
+{T}{C} > {C:2}{T:1} / _# | _{C}
+// the two consonants of a cluster at the end of a word
+{T}{C} > {C:2}{T:1} / _#
+
+[num]
+%card
+0: tléil
+1: tléixʼ
+2: déix̱
+3: násʼk
+4: daaxʼoon
+5: keijín
+6: tleidooshú
+7: dax̱adooshú
+8: nasʼgadooshú
+9: gooshúḵ
+10: jinkaat[ ḵa >>]
+20: tleiḵáa[ ḵa >>]
+30: << jinkaat[ ḵa >>]
+100/100: << hándit[ ḵa >>]
+
+[symbols]
+& = ḵa
++ = ḵa

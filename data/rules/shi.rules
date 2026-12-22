@@ -1,0 +1,180 @@
+// Tashelhit (Tashlhiyt, Shilha) in the Latin orthography of the linguists and of IRCAM's transcription. Source:
+// Wikipedia, Shilha language (phoneme tables, numerals; Ridouane 2008 and Roettger 2017 are cited there): words may have
+// no vowel at all, no schwa is written
+// or said as a vowel of its own, and there is no word stress.
+// The spelling hides emphasis that spreads to unmarked letters (aram arˤam).
+// Numbers: Wikipedia "Shilha language", section Numerals: Berber 1 to 19 (sin d mraw 12), Arabic tens with the Arabic
+// unit first (xmsa w ɛcrin 25), miya, snat id miya 200, alf, sin walfiwn 2000. An older count by twenties (sin idaw
+// ɛcrin 40) is in the Wiktionary number module and Chan's "Numeral Systems of the World's Languages" (Numeralbank
+// copy), "Tachelhit".
+name = Tashelhit
+alias = shi tashelhiyt tachelhit shilha
+script = Latn
+gold = shi_latn_broad
+thousands = .
+
+[pre]
+š > c
+ε > ɛ
+ԑ > ɛ
+ʿ > ɛ
+° > ʷ
+ġ > ɣ
+γ > ɣ
+o > u
+ḫ > x
+
+[map]
+a > a
+b > b
+c > ʃ
+d > d
+ḍ > dˤ
+e > ə
+f > f
+g > ɡ
+h > h
+ḥ > ħ
+i > i
+j > ʒ
+k > k
+l > l
+ḷ > lˤ
+m > m
+n > n
+p > p
+q > q
+r > r
+ṛ > rˤ
+s > s
+ṣ > sˤ
+t > t
+ṭ > tˤ
+u > u
+v > v
+w > w
+x > χ
+y > j
+z > z
+ẓ > zˤ
+ɣ > ʁ
+ɛ > ʕ
+bb > bː
+cc > ʃː
+dd > dː
+ḍḍ > dˤː
+ff > fː
+gg > ɡː
+hh > hː
+ḥḥ > ħː
+jj > ʒː
+kk > kː
+ll > lː
+ḷḷ > lˤː
+mm > mː
+nn > nː
+pp > pː
+qq > qː
+rr > rː
+ṛṛ > rˤː
+ss > sː
+ṣṣ > sˤː
+tt > tː
+ṭṭ > tˤː
+vv > vː
+ww > wː
+xx > χː
+yy > jː
+zz > zː
+ẓẓ > zˤː
+ɣɣ > ʁː
+ɛɛ > ʕː
+kʷ > kʷ
+kkʷ > kʷː
+kʷkʷ > kʷː
+gʷ > ɡʷ
+ggʷ > ɡʷː
+gʷgʷ > ɡʷː
+qʷ > qʷ
+qqʷ > qʷː
+qʷqʷ > qʷː
+xʷ > χʷ
+xxʷ > χʷː
+xʷxʷ > χʷː
+ɣʷ > ʁʷ
+ɣɣʷ > ʁʷː
+ɣʷɣʷ > ʁʷː
+ʷ > ʷ
+- > 0
+
+[stress]
+none
+
+[num]
+0: amya
+1: yan
+2: sin
+3: kraḍ
+4: kkuẓ
+5: smmus
+6: sḍis
+7: sa
+8: tam
+9: tẓa
+10: mraw
+11: yan d mraw
+12: sin d mraw
+13: kraḍ d mraw
+14: kkuẓ d mraw
+15: smmus d mraw
+16: sḍis d mraw
+17: sa d mraw
+18: tam d mraw
+19: tẓa d mraw
+20: [>%a> w ]ɛcrin
+30: [>%a> w ]tlatin
+40: [>%a> w ]rbɛin
+50: [>%a> w ]xmsin
+60: [>%a> w ]sttin
+70: [>%a> w ]sbɛin
+80: [>%a> w ]tmanin
+90: [>%a> w ]tsɛin
+100: miya[ w >>]
+200: snat id miya[ w >>]
+300: <%f< id miya[ w >>]
+1000: alf[ w >>]
+2000: << walfiwn[ w >>]
+11000/1000: << n walf[ w >>]
+1000000: mlyun[ w >>]
+2000000: << id mlyun[ w >>]
+%a
+1: waḥd
+2: tnin
+3: tlata
+4: rbɛa
+5: xmsa
+6: stta
+7: sbɛa
+8: tmnya
+9: tsɛa
+%f
+1: yat
+2: snat
+3: kraṭt
+4: kkuẓt
+5: smmust
+6: sḍist
+7: sat
+8: tamt
+9: tẓat
+10: mrawt
+
+[symbols]
+% = ɣ miya
+& = d
++ = d
+€ = uṛu
+$ = dulaṛ
+
+[clitics]
+n d s ɣ i ad ur is f

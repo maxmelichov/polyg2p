@@ -14,6 +14,7 @@
 
 use std::sync::OnceLock;
 
+use crate::l2s::L2s;
 use crate::lexicon::Lexicon;
 use crate::nn::Model;
 use crate::Out;
@@ -28,6 +29,7 @@ pub const LETTERS: Option<&[&str; 26]> = Some(&[
 
 struct Res {
     lex: Option<Lexicon>,
+    l2s: Option<L2s>,
     model: Option<Model>,
 }
 static RES: OnceLock<Res> = OnceLock::new();
@@ -36,8 +38,9 @@ fn res() -> &'static Res {
     RES.get_or_init(|| {
         let dir = crate::data_dir();
         let lex = dir.as_ref().map(|d| d.join("da.lex")).filter(|p| p.exists()).and_then(|p| Lexicon::open(&p).ok());
-        let model = dir.map(|d| d.join("da.g2p")).filter(|p| p.exists()).and_then(|p| Model::open(&p).ok());
-        Res { lex, model }
+        let model = dir.as_ref().map(|d| d.join("da.g2p")).filter(|p| p.exists()).and_then(|p| Model::open(&p).ok());
+        let l2s = dir.and_then(|d| L2s::open(&d.join("da.l2s")).ok());
+        Res { lex, l2s, model }
     })
 }
 
@@ -666,6 +669,13 @@ pub fn word(w: &str) -> String {
             if let Some(p) = crate::spell::spell(&plain, crate::Lang::Da) {
                 return p;
             }
+        }
+    }
+    // the trees read every word da.lex leaves out, NST's and unknown ones (tools/da_build_lex.py)
+    if let (Some(t), None, true) = (&res().l2s, &res().model, plain.contains(['a', 'e', 'i', 'o', 'u', 'y', 'æ', 'ø', 'å', 'é', 'ü', 'ö', 'ä'])) {
+        let p = t.read(&plain);
+        if !p.is_empty() {
+            return p;
         }
     }
     // genitive / plural -s on a listed word (Danmarks, bilens)

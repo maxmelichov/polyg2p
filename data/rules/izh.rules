@@ -1,0 +1,156 @@
+// Ingrian (Izhorian), the Soikkola dialect in the post-2005 spelling, phonemic (no quick-speech reduction, no
+// half-voiced stops). Sources: Wikipedia "Ingrian phonology" and "Ingrian language"; numbers from Chan, Numeral Systems
+// of the World's Languages (data by A. Künnap).
+name = Ingrian
+script = Latn
+gold = izh_latn_broad
+decimal = pilkku
+minus = miinus
+
+[classes]
+c = b c d f g h j k l m n p r s š t v z ž x q w
+v = a e i o u y ä ö å ü
+N = ɑ e i o u y æ ø ɑː eː iː oː uː yː æː øː
+S = ɑ e i o u y æ ø
+L = lː rː nː mː sː ʃː ʒː hː ʋː jː
+H = lˑ rˑ nˑ mˑ sˑ ʃˑ ʒˑ hˑ ʋˑ jˑ
+C = p b t d k ɡ m n ŋ f ʋ s z ʃ ʒ x h l r j t͡s t͡ʃ d͡z i̯ u̯ y̯ pː bː tː dː kː ɡː mː nː ŋː fː ʋː sː zː ʃː ʒː hː lː rː jː t͡sː t͡ʃː lˑ rˑ nˑ mˑ sˑ ʃˑ ʒˑ hˑ ʋˑ jˑ tʲ dʲ lʲ nʲ sʲ rʲ zʲ tʲː lʲː nʲː sʲː
+
+[map]
+a > ɑ
+aa > ɑː
+ai > ɑ i̯
+au > ɑ u̯
+b > b
+bb > bː
+c > t͡ʃ
+cc > t͡ʃː
+tc > t͡ʃː
+d > d
+dd > dː
+dj > dʲ / #_ | {c}_ | i_ | u_
+tj > tʲ
+// Cj is a soft consonant of Russian loans at the start of a word and before a consonant (Oljga), else C + j (neljä)
+lj > lʲ / #_ | {c}_ | _{c}
+nj > nʲ / #_ | {c}_ | _{c}
+rj > rʲ / _{c}
+d' > dʲ
+e > e
+ee > eː
+ei > e i̯
+eu > e u̯
+f > f
+ff > fː
+g > ɡ
+gg > ɡː
+h > h
+hh > hː
+i > i
+ii > iː
+iu > i u̯
+j > j
+jj > jː
+k > k
+kk > kː
+l > l
+ll > lː
+l' > lʲ
+m > m
+mm > mː
+n > n
+nn > nː
+n > ŋ / _[kg]
+n' > nʲ
+o > o
+oo > oː
+oi > o i̯
+ou > o u̯
+p > p
+pp > pː
+r > r
+rr > rː
+r' > rʲ
+s > s
+ss > sː
+s' > sʲ
+š > ʃ
+šš > ʃː
+t > t
+tt > tː
+ts > t͡s
+tts > t͡sː
+t' > tʲ
+u > u
+uu > uː
+ui > u i̯
+v > ʋ
+vv > ʋː
+w > ʋ
+x > k s
+y > y
+yy > yː
+yi > y i̯
+z > z
+zz > zː
+ž > ʒ
+žž > ʒː
+ä > æ
+ää > æː
+äi > æ i̯
+äy > æ y̯
+ö > ø
+öö > øː
+öi > ø i̯
+öy > ø y̯
+å > oː
+ü > y
+q > k
+ь > ʲ
+
+[post]
+n > m / _[pbm]
+// secondary gemination (short geminate, 1.5 lengths) of a sonorant or fricative between a short first syllable and
+// a long vowel or two vowels: männöö, torrua, assia
+{L} > {H} / #{C}*{S}_{S}{S} | #{C}*{S}_[ɑːeːiːoːuːyːæːøː]
+
+[stress]
+initial
+
+[final]
+{N} > ˌ{N} / ˈ{N}{C}*{N}{C}*_{C}*{N}
+
+[words]
+// stress on the second syllable (Wikipedia, "Ingrian phonology": Stress)
+paraikaa pɑrˈɑi̯kɑː
+
+[clitics]
+ja i a no ni ku jot on ono oon
+
+[num]
+0: nolla
+1: yks
+2: kaks
+3: kolt
+4: neljä
+5: viis
+6: kuus
+7: seitsen
+8: kaheksan
+9: yheksän
+10: kymmen
+11: >>toist
+20: <<kymment[ >>]
+100: sata[ >>]
+200: <<-sattaa[ >>]
+1000: tuhat[ >>]
+2000: << tuhatta[ >>]
+1000000: miljona[ >>]
+2000000: << miljonaa[ >>]
+
+[symbols]
+% = protsenttia
+& = ja
++ = plus
+€ = euroa
+$ = dollaria
+° = gradusta

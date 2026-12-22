@@ -1,0 +1,107 @@
+// Mapudungun (Mapuche) in the Alfabeto Mapuche Unificado (1986): ü = [ɨ], ng = [ŋ], g = [ɣ], d = [θ], tr = [ʈʂ], ll = [ʎ], r =
+// [ɻ], l̲ n̲ t̲ interdental (read as l n t). The letters of the Raguileo and Azümchefe alphabets are read too: c = ch, v = f,
+// z = d, x = tr, q = [ɣ], j = ll; in a word with one of them g is [ŋ].
+// Stress: the last syllable when it is closed and the one before is open, and in words of two syllables of one kind; else the
+// last but one (Wikipedia).
+// Sources: Wikipedia "Mapudungun" (vowels after Sadowsky et al. 2013). Number words: Omniglot; standard decimal system.
+name = Mapudungun
+alias = mapuche mapudungun
+script = Latn
+gold = arn_wikt
+status = indicative
+apostrophe = ʼ
+
+[classes]
+V = a e i o u ɨ
+C = p t t͡ʃ ʈ͡ʂ k f θ s ʃ ɣ m n ɲ ŋ l ʎ ɻ j w b d ɡ x
+R = [vzxqcj]
+
+[pre]
+̲ > 0
+̱ > 0
+tx > tr
+ch > č
+sh > š
+ng > ŋ
+// Raguileo / Azümchefe: g is ŋ
+g > ŋ / _k
+// v is ü in some older texts (tvfeyci)
+v > ü / [pčtkmnñlrswy]_[pčtkmnñlrfsčgdŋ]
+g > ŋ / _{*}*[vzxqc] | [vzxqc]{*}*_
+c > č
+q > g
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+ü > ɨ
+ï > ɨ
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+i > j / [aeouü]_
+u > w / [aeiü]_
+č > t͡ʃ
+š > ʃ
+d > θ
+f > f
+g > ɣ
+h > 0
+j > ʎ
+k > k
+l > l
+ll > ʎ
+m > m
+n > n
+n > ŋ / _k
+ŋ > ŋ
+ñ > ɲ
+p > p
+r > ɻ
+s > s
+t > t
+tr > ʈ͡ʂ
+v > f
+w > w
+x > ʈ͡ʂ
+y > j
+z > θ
+ʼ > 0
+- > 0
+// loans
+b > b
+
+[stress]
+-2 / _{C}{C}{C}*{V}#
+-1 / #{C}*{V}{C}*_
+-1 / {V}{C}_{C}{C}*#
+penult
+
+[num]
+0: sero
+1: kiñe
+2: epu
+3: küla
+4: meli
+5: kechu
+6: kayu
+7: regle
+8: pura
+9: aylla
+10: mari[ >>]
+20: << mari[ >>]
+100: pataka[ >>]
+200: << pataka[ >>]
+1000: warangka[ >>]
+2000: << warangka[ >>]
+1000000: kiñe mijon[ >>]
+2000000: << mijon[ >>]
+
+[symbols]
+& = ka
++ = ka

@@ -1,4 +1,4 @@
-"""CMUdict ARPAbet -> espeak en-us notation (as seen after BlueTTS normalize_text).
+"""CMUdict ARPAbet -> espeak en-us notation (ligatures folded).
 
 The pronunciation comes from CMUdict (BSD); only the symbol conventions follow espeak.
 """
@@ -124,7 +124,7 @@ def arpa_to_espeak(phones, word=""):
     n = len(ps)
     lw = word.lower()
     # CMUdict's post-tonic "2" marks full-vowel quality, not a stress espeak would
-    # write: thirty TH ER1 D IY2 -> θˈɜːɾi, president ... EH2 N T -> ...ənt,
+    # write: thirty TH ER1 D IY2 -> θˈɜːɾi (but touchscreen, masterpiece keep ˌiː), president ... EH2 N T -> ...ənt,
     # realize ... AY2 Z -> ɹˈiːəlaɪz
     prim = next((k for k, q in enumerate(ps) if q.endswith("1")), None)
     if prim is not None:
@@ -134,7 +134,11 @@ def arpa_to_espeak(phones, word=""):
                 continue
             rest = ps[k + 1:]
             if q[:-1] == "IY":
-                ps[k] = "IY0"
+                y = lw.startswith("movie") or align_vowels(word, ps).get(k, " ")[0].endswith("y")  # moviegoer, polymorph
+                if not rest or y or is_vowel(rest[0]) or rest == ["Z"] and re.search(r"(ies|ie's|i's|is)'?$", lw) or lw.endswith("iness"):
+                    ps[k] = "IY0"
+                elif rest[0] == "R":
+                    ps[k] = "IH2"  # photosphere, like atmosphere
             elif q[:-1] == "EH" and rest in (["N", "T"], ["N", "T", "S"]) and re.search(r"ents?$", lw):
                 ps[k] = "AH0"
             elif q[:-1] == "AY" and rest[:1] == ["Z"] and re.search(r"i[sz](e|ed|es|ing)$", lw):
@@ -230,7 +234,7 @@ _FOLD = [(re.compile(r"ts(?=[^\w]|$)"), "ʦ"), (re.compile(r"dz"), "ʣ")]
 
 
 def fold(s):
-    """Same ligature folding BlueTTS's normalize_text applies to espeak output."""
+    """The ligature folding that src/fold.rs applies."""
     for pat, rep in _FOLD:
         s = pat.sub(rep, s)
     return s

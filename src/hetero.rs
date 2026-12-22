@@ -206,7 +206,7 @@ fn reading_ph(g: &G2p, lang: Lang, row: &Row, rule_ph: &str) -> String {
     if let Some(s) = row.reading.strip_prefix("respell:") {
         word_ph(g, lang, s)
     } else if let Some(p) = row.reading.strip_prefix("ph:") {
-        p.to_string()
+        if lang == Lang::Pt && crate::pt::is_european() { crate::pt_pt::reading(rule_ph, p) } else { p.to_string() }
     } else if let Some(sub) = row.reading.strip_prefix("sub:") {
         match sub.split_once('>') {
             Some((a, b)) => match rule_ph.rfind(a) {

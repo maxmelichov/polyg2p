@@ -1,0 +1,202 @@
+// North Frisian of the islands Föhr and Amrum (Fering-Öömrang), the dialect group most texts are written in today.
+// The mainland dialect is in frr-mooring.rules, the dialect of Sylt in frr-sylt.rules.
+// Letter values written from general knowledge, no source opened; checked against the dev part of
+// frr_latn_narrow and wikt_frr.
+// The spelling shows vowel length (double letters are long, single letters always short, also in open syllables), ia ua are
+// [iɐ̯ uɐ̯], tj dj nj lj are palatal. What it does not show and this file does: g is [x] or [ç] at the end of a syllable, r is
+// [ɐ̯] after a vowel and [x] before t k p; s between vowels is [z].
+// Numbers: the Wiktionary number module for Föhr-Amrum (1 to 99, the unit first with -an-), hunert and düüsen from
+// the Wiktionary entries.
+name = North Frisian
+alias = fering oomrang
+script = Latn
+gold = frr_latn_narrow wikt_frr  // three dialects mixed; the published scores use the rows tagged with the dialect
+status = indicative
+minus = minus
+
+[classes]
+V = a e i o u ä ö ü å ē ā
+C = b c d đ f g h j k l m n p q r s t v w x z ß
+PV = a aː ɛ ɛː eː ə ɐ ɪ iː ɔ oː ɔː ʊ uː œ øː ʏ yː ɐ̯ ɪ̯ ʊ̯
+PC = b d ɡ x ç f h j k l m n ŋ p r s t v z ʃ ʝ
+FV = eː ɛ ɛː ɪ iː œ øː ʏ yː ɪ̯
+
+[pre]
+[âàá] > a
+[êèé] > e
+[îìí] > i
+[ôòó] > o
+[ûùú] > u
+' > 0
+’ > 0
+ß > ss
+
+[map]
+a > a
+aa > aː
+ā > aː
+ai > aː ɪ̯
+aai > aː ɪ̯
+aie > aː ɪ̯ ə
+eie > a ɪ̯ ə
+au > a ʊ̯
+å > ɔ
+åå > ɔː
+ä > ɛ
+ää > ɛː
+äi > ɛ ɪ̯
+b > b
+bb > b
+c > k
+c > ts / _[eiäy]
+ch > x
+ck > k
+d > d
+dd > d
+dj > d ʲ / _# | _{C}
+dj > d j
+e > ɛ
+e > ɐ / {V}[lr]_[mpwvf]#
+e > ə / {V}{C}+_{C}*# | {V}{C}+_{C}+{V} | {V}{C}+_{C}+ | [aeou]u_{C}*#
+e > ə / #(b|g)_[bdfghjklmnpstvwz]{C}*{V}{C}
+er > ɐ / (au|ou|ai|aa|uu|ii)_{C} | (au|ou|ai|aa|uu|ii)_# | {V}{C}+_# | {V}{C}+_{C} | [aeou]u_# | #f_{C}
+e > ɐ / {V}[lr]_[mpwvf]#
+ē > ɛː
+ee > eː
+ei > a ɪ̯
+eu > ɔ ɪ̯
+f > f
+ff > f
+g > ɡ
+g > x / {V}_# | {V}_[tskflmnrdb]
+gg > ɡ
+gg > x / _#
+ng > ŋ
+ng > ŋ ɡ / _{C}
+nk > ŋ k
+h > h
+i > ɪ
+ia > ɪ ɐ̯
+ii > iː
+i > ɪ ɐ / _er
+ig > ɪ ç / _#
+ie > iː
+j > j
+k > k
+kk > k
+l > l
+ll > l
+lj > l ʲ / _# | _{C}
+lj > l j
+m > m
+mm > m
+n > n
+nn > n
+nj > n ʲ / {V}_# | {V}_{C} | {V}_e
+nj > n ʲ / #_
+o > ɔ
+oo > oː
+oi > ɔ ɪ̯
+ooi > oː ɪ̯
+ou > ɔ ʊ̯
+ö > œ
+öö > øː
+öi > ɔ ɪ̯
+p > p
+pp > p
+ph > f
+q > k
+qu > k v
+r > r
+r > χ / {V}_[tkp]
+r > ɐ̯ / {V}_# | {V}_{C}
+rr > r
+s > s
+s > z / {V}_{V} | #ferlee_
+ss > s
+sch > ʃ
+sj > ʃ
+t > t
+tt > t
+th > t
+tj > t ʲ / {V}_# | {V}_{C} | {V}_e
+tj > t ç
+tsch > t ʃ
+tz > ts
+u > ʊ
+ua > ʊ ɐ̯
+uu > uː
+ü > ʏ
+üü > yː
+v > v
+v > f / #_
+vv > v
+w > v
+ww > v
+x > k s
+y > ʏ
+z > ts
+
+[post]
+x > ç / {FV}_
+χ > x
+f j > f ç
+k j > k ç
+b j > b ʝ
+ɪ ɐ̯ ɐ̯ > ɪ ɐ̯
+ʊ ɐ̯ ɐ̯ > ʊ ɐ̯
+ɪ ɐ̯ > i ɐ̯
+ʊ ɐ̯ > u ɐ̯
+
+[stress]
+2 / #(bə|fɐ|ɡə|ɐ){PC}+_{*}*{PC}
+initial
+
+[clitics]
+at an a en det faan uun üüb mä me as an di
+
+[num]
+0: nul
+1: ian
+2: tau
+3: trii
+4: fjauer
+5: fiiw
+6: seeks
+7: sööwen
+8: aacht
+9: njüügen
+10: tjiin
+11: elwen
+12: twaalew
+13: tretanj
+14: fjauertanj
+15: füftanj
+16: seekstanj
+17: sööwentanj
+18: aagetanj
+19: njüügentanj
+20: [>>-an-]twuntig
+30: [>>-an-]dörtig
+40: [>>-an-]fiartig
+50: [>>-an-]föftig
+60: [>>-an-]söstig
+70: [>>-an-]sööwentig
+80: [>>-an-]tachentig
+90: [>>-an-]neegentig
+100: hunert[ >>]
+200: << hunert[ >>]
+1000: düüsen[ >>]
+2000: << düüsen[ >>]
+1000000: << miljoon[ >>]
+
+[symbols]
+% = prozent
+& = an
++ = plus
+€ = euro
+$ = dollar
+° = graad
+
+[abbrev]
+usw. = an so widjer

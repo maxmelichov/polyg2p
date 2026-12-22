@@ -1,0 +1,289 @@
+// Dzongkha (Bhutan). The spelling is that of classical Tibetan, with contractions of its own (བོདཔ, སེརཔོ, ཉིམ, ཐོཝ: the
+// ending is one consonant of the syllable). [pre] finds the root and writes the vowel that the script leaves out (A),
+// drops the silent letters (leaving X, which tells the voiced letters and the sonorants apart), and puts the register
+// (H high, L low) at the start; [map] reads the rest.
+// Sources: https://en.wikipedia.org/wiki/Dzongkha#Phonology, https://en.wikipedia.org/wiki/Tibetan_script,
+// numbers https://en.wikipedia.org/wiki/Dzongkha_numerals (the decimal system; the order from 10 000 on needs a
+// native check).
+// Notation: register after the syllable, ˥ high and ˩ low; the open vowel is a (the sources write ɑ).
+// Not shown by the spelling: where a word ends, and a final ŋ or k that is lost in speech; each syllable is read by itself.
+// Numbers: Wikipedia "Dzongkha numerals" and the Wiktionary number module (བཅུ་ཐམ 10, གཅིག་བརྒྱ 100, གཅིག་ཁྲི 10⁴,
+// གཅིག་འབུམ 10⁵); the linking words of 21 to 99 are those of bo.rules.
+name = Dzongkha
+alias = dzo dz-bt
+script = Tibt
+thousands = ,
+gold = dzo_tibt_broad
+status = indicative
+
+[classes]
+B = ཀ ཁ ག ང ཅ ཆ ཇ ཉ ཏ ཐ ད ན པ ཕ བ མ ཙ ཚ ཛ ཝ ཞ ཟ འ ཡ ར ལ ཤ ས ཧ ཨ ཊ ཋ ཌ ཎ ཥ
+// subscripts; those that carry the root under a superscript, and the same as full letters
+S = ྐ ྑ ྒ ྔ ྕ ྖ ྗ ྙ ྟ ྠ ྡ ྣ ྤ ྥ ྦ ྨ ྩ ྪ ྫ ྭ ྮ ྯ ྰ ྱ ྲ ླ ྴ ྵ ྶ ྷ ྚ ྜ ྞ
+R = ྐ ྒ ྔ ྕ ྗ ྙ ྟ ྡ ྣ ྤ ྦ ྨ ྩ ྫ
+RB = ཀ ག ང ཅ ཇ ཉ ཏ ད ན པ བ མ ཙ ཛ
+U = ི ུ ེ ོ ཱ ྀ
+SU = {S} {U}
+// prefix and root that go together
+P = གཅ གཉ གཏ གད གན གཙ གཞ གཟ གཡ གཤ གས དཀ དག དང དཔ དབ དམ བཀ བག བཅ བཏ བད བཙ བཞ བཟ བཤ བས མཁ མག མང མཆ མཇ མཉ མཐ མད མན མཚ མཛ འཁ འག འཆ འཇ འཐ འད འཕ འབ འཚ འཛ
+// low register by itself, and low also after a silent letter
+LO = ག ང ཇ ཉ ད ན བ མ ཛ ཝ ཞ ཟ འ ཡ ར ལ
+VL = ག ཇ ད བ ཛ ཞ ཟ
+V = A ི ུ ེ ོ
+// how a syllable can end
+E = a i u e o aː iː uː yː eː øː oː ɛː ŋ n m p k w j
+
+[pre]
+(་|༌|ཿ|༔) > 0
+ཾ > མ
+// contracted endings
+(པོ|པ) > P / {*}{*}_#
+(བ|བོ) > P / {U}[གངདནརལས]_#
+(མོ|མ) > M / {SU}[གངདནརལས]_#
+མོ > M / {*}{*}_#
+བོ > Q / {*}{*}_#
+ཝ > Q / {*}_#
+[གང] > 0 / _[PMQ]
+// ལྦ is w
+ལྦ > ཝ / #_
+ྃ > མ
+// old codings and Sanskrit letters
+ཱི > ཱི
+ཊ > ཏྲ
+ཋ > ཐྲ
+ཌ > དྲ
+ཎ > ན
+ཥ > ཤ
+ྀ > ི
+ྀ > ི
+ྷ > 0 / (ག|ད|བ|ཛ|ཇ|ྒ|ྡ|ྦ|ྗ)_
+// the endings འི འུ འོ
+འི > Y / {*}_
+འུ > W / {*}_
+འོ > O / {*}_
+འ > 0 / {*}_(ང|མ)#
+// the vowel that is not written
+0 > A / {S}_~{SU}
+0 > A / #{B}_#
+0 > A / #{B}_[YWO]
+0 > A / #{B}{B}_[YWO]
+0 > A / #{P}_{B}?[PMQ]
+0 > A / #{B}_{B}?[PMQ]
+0 > A / #{B}_{B}#
+0 > A / #(བ|མ)_(ག|ང)ས#
+0 > A / #{P}_{B}{B}?#
+0 > A / #{B}_{B}{B}#
+0 > A / {B}_ཱ
+ཱ > 0
+// superscripts, then prefixes
+(ར|ལ|ས) > X / #{B}?_{R}
+{R} > {RB} / X_
+(ཀ|ག|བ|ར|ས) > X / #{B}?_ླ
+དབྱ > Xཡ / #_
+དབ > XཨA / #_[ིེོུ]
+དབ > Xཝ / #_
+[གདབམའ] > X / #_(X|{B})
+X > 0 / _X
+X > 0 / X_
+ླ > ལ / X_
+A > 0 / _[ིེོུ]
+// silent suffixes
+ད > 0 / [ནརལ]_#
+འ > 0 / {V}_#
+ས > 0 / [གབ]_#
+ས > 0 / [ངམ]_#
+ྭ > 0
+// register
+0 > H / #_ལྷ
+0 > L / #_{LO}
+0 > L / #_X{VL}
+0 > H / #_~[HL]
+
+[map]
+H > 1
+L > 2
+P > p
+M > m
+Q > w
+X > 0
+ཀ > k
+ཁ > kʰ
+ག > kʰ
+ང > ŋ
+ཅ > t͡ɕ
+ཆ > t͡ɕʰ
+ཇ > t͡ɕʰ
+ཉ > ɲ
+ཏ > t
+ཐ > tʰ
+ད > tʰ
+ན > n
+པ > p
+ཕ > pʰ
+བ > pʰ
+མ > m
+ཙ > t͡s
+ཚ > t͡sʰ
+ཛ > t͡s
+ཝ > w
+ཞ > ɕ
+ཟ > s
+འ > 0
+ཡ > j
+ར > r
+ལ > l
+ཤ > ɕ
+ས > s
+ཧ > h
+ཨ > 0
+Xག > k
+Xཇ > t͡ɕ
+Xད > t
+Xབ > p
+Xཞ > ʑ
+Xཟ > z
+// subscripts
+ཀྱ > t͡ɕ
+ཁྱ > t͡ɕʰ
+གྱ > t͡ɕʰ
+Xགྱ > t͡ɕ
+// before a front vowel of the older stock
+Xཀྱ > k / _ི
+Xགྱ > k / _(ི|Aད|Aལ|Aས)
+པྱ > pt͡ɕ
+ཕྱ > pt͡ɕʰ
+བྱ > pt͡ɕʰ
+Xབྱ > pt͡ɕ
+མྱ > ɲ
+(ཀ|ཏ|པ)ྲ > ʈ
+(ཁ|ཐ|ཕ)ྲ > ʈʰ
+(ག|ད|བ)ྲ > ʈʰ
+X(ག|ད|བ)ྲ > ʈ
+ནྲ > n
+མྲ > m
+སྲ > s
+ཤྲ > ɕ
+ཧྲ > r
+ཟླ > t
+ལྷ > ɬ
+ཧྥ > f
+ཕ༹ > f
+ཀྵ > kʰ
+// rhymes
+A > a
+ི > i
+ུ > u
+ེ > e
+ོ > o
+Aག > aːk
+ིག > ik
+ུག > uk
+ེག > ek
+ོག > ok
+Aང > aŋ
+ིང > iŋ
+ུང > uŋ
+ེང > eŋ
+ོང > oŋ
+A(ས|ལ) > ɛː
+Aད > eː
+XགྱAད > kɛː
+ི(ད|ས|ལ|ར) > iː
+ུ(ད|ས|ལ) > yː
+ེ(ད|ས|ལ|ར) > eː
+ོ(ད|ས|ལ) > øː
+Aར > aː
+ུར > uː
+ོར > oː
+Aན > en
+ིན > in
+ུན > yːn
+ེན > en
+ོན > øːn
+Aབ > ap
+ིབ > ip
+ུབ > up
+ེབ > ep
+ོབ > op
+Aམ > am
+ིམ > im
+ུམ > um
+ེམ > em
+ོམ > om
+AནM > ɛːm
+ིནM > iːm
+ུནM > yːm
+ེནM > eːm
+ོནM > øːm
+AY > aj
+ིY > iː
+ུY > uj
+ེY > ej
+ོY > oj
+AW > au
+ིW > iu
+ུW > uː
+ེW > iu
+ོW > uː
+AO > ao
+ིO > io
+ུO > uo
+ེO > eo
+ོO > oː
+
+
+[post]
+// the tone goes behind the syllable
+0 > ˥ / #1{*}*{E}_#
+0 > ˩ / #2{*}*{E}_#
+[12] > 0
+
+[words]
+// ང is lost in the commonest words, and the pronoun has a vowel of its own
+དང tʰa˩
+ཡང ja˩
+ནང na˩
+ངའི ŋi˩
+
+[stress]
+none
+
+[num]
+%main
+0: ཀླད་ཀོར
+1: གཅིག
+2: གཉིས
+3: གསུམ
+4: བཞི
+5: ལྔ
+6: དྲུག
+7: བདུན
+8: བརྒྱད
+9: དགུ
+10: བཅུ ཐམ
+11: བཅུ >>
+15: བཅོ >>
+16: བཅུ >>
+18: བཅོ >>
+19: བཅུ >>
+20: ཉི ཤུ[ རྩ >>]
+30: སུམ ཅུ[ སོ >>]
+40: བཞི བཅུ[ ཞེ >>]
+50: ལྔ བཅུ[ ང >>]
+60: དྲུག ཅུ[ རེ >>]
+70: བདུན ཅུ[ དོན >>]
+80: བརྒྱད ཅུ[ གྱ >>]
+90: དགུ བཅུ[ གོ >>]
+100: <%times< བརྒྱ[ དང >>]
+1000: <%times< སྟོང[ >>]
+10000: <%times< ཁྲི[ >>]
+100000: <%times< འབུམ[ >>]
+1000000: ས ཡ <<[ >>]
+10000000: བྱེ བ <<[ >>]
+100000000: དུང ཕྱུར <<[ >>]
+1000000000: ཐེར འབུམ <<[ >>]
+%times
+1: གཅིག
+2: ཉིས
+3: སུམ
+4: =%main=

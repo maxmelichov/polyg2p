@@ -1,0 +1,190 @@
+// Khakas (literary), Cyrillic. Written from published descriptions:
+// en.wikipedia.org/wiki/Khakas_language (vowel and consonant tables with the letters).
+// The spelling shows voicing and the uvulars (х ғ beside к г), so the letters are read one by one; і is the central ɘ,
+// doubled vowels are long. х ғ are written χ ʁ, as in the Wiktionary transcriptions (x ɣ in the table).
+// Stress: last syllable.
+name = Khakas
+alias = khakass xakas kjh-ru
+script = Cyrl
+gold = wikt_kjh
+status = indicative
+minus = минус
+
+[text]
+// 3-ӌі: the short spelling of the ordinal ending
+0 > н / {digit}-_[ӌҷ](і|ы)~{letter}
+
+[classes]
+BV = а о у ы ё ю я
+L = а о у ы ё ю я е и і э ӧ ӱ ĭ
+
+[pre]
+// other spellings of the same letters: ӌ ҷ ч̧, і (Latin i, ĭ), ң ӧ ӱ
+ҷ > ӌ
+ҹ > ӌ
+i > і
+ӏ > і
+нъ > ң
+ö > ӧ
+ÿ > ӱ
+ғ > ғ
+// 21-інӌі: the number is read as an ordinal, its ending is not read twice
+інӌі > 0 / #_#
+ынӌы > 0 / #_#
+нӌі > 0 / #_#
+нӌы > 0 / #_#
+
+[map]
+а > a
+аа > aː
+б > b
+в > v
+г > ɡ
+ғ > ʁ
+д > d
+е > e
+ее > eː
+е > je / #_ | {BV}_
+ё > jo
+ж > ʒ
+з > z
+и > i
+ии > iː
+і > ɘ
+іі > ɘː
+й > j
+к > k
+л > l
+м > m
+н > n
+ң > ŋ
+о > o
+оо > oː
+ӧ > ø
+ӧӧ > øː
+п > p
+р > r
+с > s
+т > t
+у > u
+уу > uː
+ӱ > y
+ӱӱ > yː
+ф > f
+х > χ
+ц > t͡s
+ч > t͡ʃ
+ӌ > d͡ʒ
+ш > ʃ
+щ > ʃː
+ъ > 0
+ы > ɯ
+ыы > ɯː
+ь > 0
+э > e
+ээ > eː
+ю > ju
+я > ja
+
+[words]
+килограмм kiloɡrˈam
+грамм ɡrˈam
+плюс plʲˈus
+евро jevrˈo
+
+[stress]
+mono = yes
+final
+
+[clitics]
+паза даа таа тее дее ба бе па пе ол пу
+
+[symbols]
+% = процент
+& = паза
++ = плюс
+€ = евро
+$ = доллар
+₽ = салковай
+° = градус
+№ = номер
+
+[units]
+км = километр
+м = метр
+см = сантиметр
+мм = миллиметр
+кг = килограмм
+г = грамм
+л = литр
+га = гектар
+
+[num]
+%cardinal
+0: ноль
+1: пір
+2: ікі
+3: ӱс
+4: тӧрт
+5: пис
+6: алты
+7: читі
+8: сигіс
+9: тоғыс
+10: он[ >>]
+20: чибіргі[ >>]
+30: отыс[ >>]
+40: хырых[ >>]
+50: илліг[ >>]
+60: алтон[ >>]
+70: читон[ >>]
+80: сигізон[ >>]
+90: тоғызон[ >>]
+100: чӱс[ >>]
+200: << чӱс[ >>]
+1000: муң[ >>]
+2000: << муң[ >>]
+1000000: << миллион[ >>]
+1000000000: << миллиард[ >>]
+1000000000000: << триллион[ >>]
+%ordinal
+0: нолінӌі
+1: пірінӌі
+2: ікінӌі
+3: ӱзінӌі
+4: тӧртінӌі
+5: пизінӌі
+6: алтынӌы
+7: читінӌі
+8: сигізінӌі
+9: тоғызынӌы
+10: онынӌы
+11: он >>
+20: чибіргінӌі
+21: чибіргі >>
+30: отызынӌы
+31: отыс >>
+40: хырығынӌы
+41: хырых >>
+50: иллігінӌі
+51: илліг >>
+60: алтонынӌы
+61: алтон >>
+70: читонынӌы
+71: читон >>
+80: сигізонынӌы
+81: сигізон >>
+90: тоғызонынӌы
+91: тоғызон >>
+100: чӱзінӌі
+101: чӱс >>
+200: <%cardinal< чӱзінӌі
+201: <%cardinal< чӱс >>
+1000: муңынӌы
+1001: муң >>
+2000: <%cardinal< муңынӌы
+2001: <%cardinal< муң >>
+1000000: <%cardinal< миллионынӌы
+1000001: <%cardinal< миллион >>
+1000000000: <%cardinal< миллиардынӌы
+1000000001: <%cardinal< миллиард >>

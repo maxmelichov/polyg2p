@@ -1,0 +1,172 @@
+// Acehnese (bahsa Acèh), the EBAYD spelling with é è ô ö; the older one with ë (uë, èë, oë) is read too.
+// Sources: Wikipedia "Acehnese language" (sounds, spelling); omniglot.com, numbers in Acehnese.
+// eu is ɯ, ô o, o ɔ, ö ʌ, é e, è ɛ, e ə; ië uë euë èë oë are iə uə ɯə ɛə ɔə; k at the end is ʔ, c ɟ are palatal stops. An apostrophe before a
+// vowel makes the vowel nasal (hʼiëm). Many texts leave the marks out (peuet, nyoe); ue, ie, oe before the end are read as the
+// diphthongs then. Stress on the last syllable.
+name = Acehnese
+alias = aceh achinese ace-id
+script = Latn
+gold = ace_latn_broad
+status = indicative
+apostrophe = ʼ
+decimal = koma
+minus = kureueng
+
+[classes]
+V = a e i o u ā ē ī ō ū á é í ó ú
+C = b c d f g h j k l m n ñ p q r s t v w x y z
+L = aː eː iː oː uː
+S = i̯ u̯ e̯ o̯
+N = a e i o u aː eː iː oː uː
+K = p b t d k ɡ m n ŋ ɲ l r s h f x ʃ w j ʔ z c ɟ t͡ʃ d͡ʒ mː nː ŋː ɲː pː tː cː kː sː lː rː
+
+[map]
+
+a > a
+e > ə
+é > e
+è > ɛ
+ê > ə
+i > i
+o > ɔ
+ô > o
+ö > ʌ
+u > u
+eu > ɯ
+ë > ə̯
+ck > k
+b > b
+c > c
+d > d
+f > f
+g > ɡ
+h > h
+j > ɟ
+k > k
+l > l
+m > m
+n > n
+n > ŋ / _k
+n > ɲ / _c | _j
+ng > ŋ
+ngg > ŋ ɡ
+ny > ɲ
+p > p
+q > k
+r > r
+s > s
+sy > ʃ
+t > t
+v > f
+w > w
+x > k s
+y > j
+z > z
+- > 0
+k > ʔ / _# | _[bcdgjmnpstwy]
+nj > ɲ ɟ
+nc > ɲ c
+ie > i ə̯
+ië > i ə̯
+ue > u ə̯
+uë > u ə̯
+eue > ɯ ə̯
+euë > ɯ ə̯
+eu > ɯ / _ë
+èe > ɛ ə̯
+èë > ɛ ə̯
+ee > ɛ ə̯
+oe > ɔ ə̯
+oë > ɔ ə̯
+öë > ʌ ə̯
+öe > ʌ ə̯
+eu > ɯ ʔ / _[aoéèôö]
+i > j / [aoôöu]_#
+aa > a ʔ a
+ae > a ʔ ə
+ô > ʔ o / #_k
+ʼa > ã
+ʼi > ĩ
+ʼu > ũ
+ʼe > ɛ̃
+ʼè > ɛ̃
+ʼo > ɔ̃
+ʼeu > ɯ̃
+ʼië > ĩ ə̯
+ʼie > ĩ ə̯
+ʼuë > ũ ə̯
+ʼue > ũ ə̯
+ʼèe > ɛ̃ ə̯
+ʼa > ʔ a / [aeiouéèôö]_
+ʼi > ʔ i / [aeiouéèôö]_
+ʼu > ʔ u / [aeiouéèôö]_
+ʼ > ʔ
+
+[stress]
+final
+
+[clitics]
+di nyang ngon keu bak lam teuma
+
+[words]
+km kilomˈetər
+kg kˈilo
+
+[num]
+0: nol
+1: sa
+2: duwa
+3: lhèe
+4: peuet
+5: limöng
+6: nam
+7: tujôh
+8: lapan
+9: sikureueng
+10: siplôh
+11: siblah
+12: >> blah
+20: << plôh[ >>]
+100: sireutôh[ >>]
+200: << reutôh[ >>]
+1000: siribèe[ >>]
+2000: << ribèe[ >>]
+1000000: sijuta[ >>]
+2000000: << juta[ >>]
+1000000000: similyar[ >>]
+2000000000: << milyar[ >>]
+
+[symbols]
+% = persèn
+& = ngon
++ = tamah
+€ = èuro
+$ = dola
+
+[letters]
+a = a
+b = be
+c = t͡ʃe
+d = de
+e = e
+f = ef
+g = ɡe
+h = ha
+i = i
+j = d͡ʒe
+k = ka
+l = el
+m = em
+n = en
+o = o
+p = pe
+q = ki
+r = er
+s = es
+t = te
+u = u
+v = fe
+w = we
+x = eks
+y = je
+z = zet

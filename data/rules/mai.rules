@@ -1,0 +1,245 @@
+// Maithili, the standard of Madhubani and Darbhanga, Devanagari.
+// Sources: en.wikipedia.org Maithili_language (read 2026-12-22): sounds, the diphthongs, final i and u moved before
+// their consonant. The shortening rules and the stress are general knowledge, checked only on the dev part of the
+// gold. Number words: AI4Bharat indic-numtowords (MIT). Symbols: Unicode CLDR; आ as in the UDHR; decimal, minus, %
+// and ° are the Hindi words of Unicode CLDR.
+// Not written: the dropped inherent vowels; a short final i or u moves before its consonant (पानि paːɪn, साधु
+// saːʊdʱ); ए ओ ई ऊ are short before a consonant whose vowel is dropped (एकरा ekɾaː). श ष are s, ण is n.
+name = Maithili
+alias = mai-in maithili
+script = Deva
+gold = mai_deva_narrow
+status = indicative
+decimal = दशमलव
+thousands = ,
+minus = ऋण
+
+[classes]
+C = क ख ग घ ङ च छ ज झ ञ ट ठ ड ढ ण त थ द ध न ऩ प फ ब भ म य र ऱ ल ळ व श ष स ह क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़ ॻ ॼ ॾ ॿ
+P = k kʰ ɡ ɡʱ ŋ t͡ɕ t͡ɕʰ d͡ʑ d͡ʑʱ ɲ ʈ ʈʰ ɖ ɖʱ n t tʰ d dʱ n n p pʰ b bʱ m j ɾ ɾ l ɭ ʋ s s s ɦ k kʰ ɡ d͡ʑ ɽ ɽʱ f j ɡ d͡ʑ ɖ b
+// signs that take the place of the inherent vowel
+S = ा ि ी ु ू ृ ॄ े ै ो ौ ॅ ॉ ॆ ॊ ॏ ॖ ॗ ऺ ऻ ् ़
+O = ə ʌ ɪ ʊ iː uː aː eː oː ɛː ɔː e o ɛ ɔ æ ɪ̯ ʊ̯
+N = ə̃ ʌ̃ ɪ̃ ʊ̃ ĩː ũː ãː ẽː õː ɛ̃ː ɔ̃ː ẽ õ ɛ̃ ɔ̃ æ̃ ɪ̯̃ ʊ̯̃
+V = {O} {N}
+L = iː uː aː eː oː ɛː ɔː ĩː ũː ãː ẽː õː ɛ̃ː ɔ̃ː
+K = k kʰ ɡ ɡʱ ŋ t͡ɕ t͡ɕʰ d͡ʑ d͡ʑʱ ɲ ʈ ʈʰ ɖ ɖʱ n t tʰ d dʱ p pʰ b bʱ m j ɾ l ɭ ʋ s ɦ ɽ ɽʱ f
+// second consonants of the clusters that end a word
+E = k kʰ ɡ ɡʱ t͡ɕ t͡ɕʰ d͡ʑ d͡ʑʱ ʈ ʈʰ ɖ ɖʱ t tʰ d dʱ p pʰ b bʱ s ʃ ʂ f z
+H = kʰ ɡʱ t͡ɕʰ d͡ʑʱ ʈʰ ɖʱ tʰ dʱ pʰ bʱ
+U = k ɡ t͡ɕ d͡ʑ ʈ ɖ t d p b
+L1 = iː uː eː oː
+L2 = i u e o
+W = ə ʊ uː aː eː oː ə̃ ʊ̃ ũː ãː ẽː õː
+
+[pre]
+[‌‍] > 0
+ॐ > ओम
+
+[map]
+अ > ə
+आ > aː
+इ > ɪ
+ई > iː
+उ > ʊ
+ऊ > uː
+ऋ > ɾɪ
+ए > eː
+ऐ > əɪ̯
+ओ > oː
+औ > əʊ̯
+ऍ > ɛː
+ऑ > ɔː
+ऎ > e
+ऒ > o
+ॲ > ɛː
+ऽ > ː
+ꣾ > ɛ
+ꣿ > ɛ
+ऺ > ɪ
+ॳ > ə
+ॴ > a
+ा > aː
+ि > ɪ
+ी > iː
+ु > ʊ
+ू > uː
+ृ > ɾɪ
+ॄ > ɾɪ
+े > eː
+ै > əɪ̯
+ो > oː
+ौ > əʊ̯
+ॅ > ɛː
+ॉ > ɔː
+ॆ > e
+ॊ > o
+् > 0
+ः > ɦ
+ँ > X
+// anusvara: the nasal of the next stop, else a nasal vowel
+ं > X
+ं > ŋ / _[कखगघङ]
+ं > n / _[चछजझतथदधन]
+ं > ɳ / _[टठडढण]
+ं > m / _[पफबभम]
+ञ > n / _्[चछजझ]
+क्ष > t͡ɕʰ
+क्ष > t͡ɕʰə / _~{S}
+ज्ञ > ɡj
+ज्ञ > ɡjə / _~{S}
+{C} > {P}
+{C} > {P}ə / _~{S}
+
+[post]
+{O}X > {N}
+X > 0
+{H}{H} > {U}{H}
+t͡ɕt͡ɕʰ > tt͡ɕʰ
+t͡ɕt͡ɕ > tt͡ɕ
+d͡ʑd͡ʑ > dd͡ʑ
+d͡ʑd͡ʑʱ > dd͡ʑʱ
+// a written ऽ keeps the vowel before it and makes it long
+ə ː > əː
+ː > 0
+// the inherent vowel: dropped at the end after one consonant, and after a cluster a syllable can end with (not
+// before j ɾ ʋ and nasals: सत्य, मित्र, जन्म keep it) ...
+ə > 0 / {V}{K}_#
+ə > 0 / {V}[nmŋɳɾlsʃʂkptʈdbɡ]{E}_# | {V}(nn|mm|ll)_#
+// ... and inside the word between VC and CV, from the right (करना kəɾnaː, निकलना nɪkəlnaː)
+ə << 0 / {V}{K}_{K}{V}
+// a long mid or high vowel is short before two consonants
+{L1} > {L2} / _{K}{K}{V}
+// a final short i or u moves before its consonant
+0 > ɪ̯ / {W}_{K}ɪ#
+ɪ > 0 / ɪ̯{K}_#
+0 > ʊ̯ / {W}_{K}ʊ#
+ʊ > 0 / ʊ̯{K}_#
+
+[stress]
+// by weight, as in Hindi: a long final syllable, else the last heavy one before it, else the first
+-1 {L} / _{K}+#
+-1 / _{K}{K}+#
+-2 {L}
+-2 / _{K}{K}
+-3 {L}
+-3 / _{K}{K}
+initial
+
+[num]
+0: शून्य
+1: एक
+2: दू
+3: तीन
+4: चारि
+5: पाँच
+6: छओ
+7: सात
+8: आठ
+9: नओ
+10: दश
+11: एगारह
+12: बारह
+13: तेरह
+14: चौदह
+15: पन्द्रह
+16: सोलह
+17: सत्रह
+18: अठारह
+19: उन्नैस
+20: बीस
+21: एकैस
+22: बाइस
+23: तेइस
+24: चौबीस
+25: पच्चीस
+26: छब्बीस
+27: सत्ताइस
+28: अठ्ठाइस
+29: उनतीस
+30: तीस
+31: एकतीस
+32: बत्तीस
+33: तैंतीस
+34: चौंतीस
+35: पैतीस
+36: छत्तीस
+37: सैंतीस
+38: अठतीस
+39: उनचालिस
+40: चालिस
+41: एकतालिस
+42: बियालिस
+43: तैंतालिस
+44: चौआलिस
+45: पैंतालिस
+46: छियालिस
+47: सैंतालिस
+48: अठतालिस
+49: उनचास
+50: पचास
+51: एकाबन
+52: बावन
+53: तिरपन
+54: चौबन
+55: पचपन
+56: छप्पन
+57: सताबन
+58: अठाबन
+59: उनसठि
+60: साठि
+61: एकसठि
+62: बासठि
+63: तिरसठि
+64: चौंसठि
+65: पैंसठि
+66: छिआसठि
+67: सतसठि
+68: अठसठि
+69: उनहत्तरि
+70: सत्तरि
+71: एकहत्तरि
+72: बहत्तरि
+73: तेहत्तरि
+74: चौहत्तरि
+75: पचहत्तरि
+76: छिहत्तरि
+77: सतहत्तरि
+78: अठहत्तरि
+79: उनासी
+80: अस्सी
+81: एकासी
+82: बेरासी
+83: तेरासी
+84: चौरासी
+85: पचासी
+86: छिआसी
+87: सतासी
+88: अठासी
+89: नबासी
+90: नबे
+91: एकानबे
+92: बेरानबे
+93: तेरानबे
+94: चौरानबे
+95: पंचानबे
+96: छिआनबे
+97: सन्तानबे
+98: अण्ठानबे
+99: निनानबे
+100: << सए[ >>]
+1000: << हजार[ >>]
+100000: << लाख[ >>]
+10000000: << करोड़[ >>]
+1000000000: << अरब[ >>]
+100000000000: << खरब[ >>]
+
+[symbols]
+% = प्रतिशत
+& = आ
+₹ = रुपया
+$ = डॉलर
+€ = यूरो
+£ = पाउंड
+¥ = येन
+° = डिग्री

@@ -1,0 +1,156 @@
+// Old Norse in the normalised spelling of the editions (Old West Norse, about 1200).
+// Letter values written from general knowledge, no source opened; checked against the dev part of
+// non_latn_broad.
+// The normalised spelling writes length and nearly every phoneme. This file adds the allophones: f is [v] and g is [ɣ]
+// inside words, hl hr hn hv are voiceless, n is [ŋ] before g k; v is [w]; nasal vowels are not written.
+// Numbers: the Wiktionary number module (1 to 99, þrír tigir 30); hundrað is read as 100, in the sources also 120.
+name = Old Norse
+alias = old-norse
+script = Latn
+thousands = ,
+gold = non_latn_broad
+minus = minna
+
+[classes]
+V = a á e é i í o ó u ú y ý æ œ ø ǿ ǫ ö ǭ
+C = b c d ð f g h j k l m n p q r s t v x z þ
+PV = ɑ ɑː e eː ɛ ɛː i iː o oː u uː y yː ø øː ɔ ɔː u̯ i̯ y̯
+D = b d f ɡ k l m n p r s t w
+
+[pre]
+' > 0
+’ > 0
+ǫ\́ > ǭ
+ã > á
+ā > á
+ē > é
+ī > í
+ō > ó
+ū > ú
+ȳ > ý
+ǣ > æ
+ǽ > æ
+ä > æ
+ö > ǫ
+ck > kk
+w > v
+qu > kv
+
+[map]
+a > ɑ
+á > ɑː
+au > ɑ u̯
+b > b
+c > k
+d > d
+ð > ð
+e > e
+é > eː
+ei > ɛ i̯
+ey > ø y̯
+f > f
+f > v / {V}_{V} | {V}_[rlnvgð] | {V}_# | [lr]_{V} | [lr]_# | [lr]_[rlnð]
+ff > f f
+g > ɡ
+g > ɣ / {V}_{V} | {V}_[rlnmðdv] | {V}_# | [lr]_
+g > ɣ / {V}_j
+g > k / _[ts]
+gg > ɡ ɡ
+h > h
+hj > h j
+hl > l̥
+hn > n̥
+hr > r̥
+hv > ʍ
+i > i
+í > iː
+j > j
+k > k
+l > l
+m > m
+n > n
+ng > ŋ ɡ
+nk > ŋ k
+o > o
+ó > oː
+p > p
+q > k
+r > r
+s > s
+t > t
+u > u
+ú > uː
+v > w
+x > k s
+y > y
+ý > yː
+z > t s
+æ > ɛː
+œ > øː
+ø > ø
+ǿ > øː
+ǫ > ɔ
+ǭ > ɔː
+þ > θ
+
+[post]
+bb > bː
+dd > dː
+ðð > ðː
+ff > fː
+ɡɡ > ɡː
+kk > kː
+ll > lː
+mm > mː
+nn > nː
+pp > pː
+rr > rː
+ss > sː
+tt > tː
+
+[stress]
+initial
+
+[words]
+ok ok
+at ɑt
+í iː
+á ɑː
+
+[clitics]
+ok at í á en er til af um með við fyr fyrir ór of
+
+[num]
+0: ekki
+1: einn
+2: tveir
+3: þrír
+4: fjórir
+5: fimm
+6: sex
+7: sjau
+8: átta
+9: níu
+10: tíu
+11: ellifu
+12: tólf
+13: þrettán
+14: fjórtán
+15: fimmtán
+16: sextán
+17: sjautján
+18: átján
+19: nítján
+20: tuttugu[ ok >>]
+30: << tigir[ ok >>]
+100: hundrað[ ok >>]
+200: tvau hundruð[ ok >>]
+300: þrjú hundruð[ ok >>]
+400: fjǫgur hundruð[ ok >>]
+500: << hundruð[ ok >>]
+1000: þúsund[ ok >>]
+2000: << þúsundir[ ok >>]
+
+[symbols]
+& = ok
++ = ok

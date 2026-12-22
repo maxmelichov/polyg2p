@@ -9,8 +9,11 @@
 //!   after a vowel sign 354 dropped / 66 kept, after cons+schwa 173 / 13, after a cluster 38 / 96);
 //! * `न्` and `ं` assimilate to the place of a following stop (`झन्डा dzʰʌɳɖa`).
 
+use std::sync::OnceLock;
+
 use crate::hi::{nasal_of, place, stress, Seg, K};
 use crate::indic::{self, U};
+use crate::lettag::{self, LetTag};
 use crate::Out;
 
 pub const IMPLEMENTED: bool = true;
@@ -25,9 +28,9 @@ const NUM: indic::Indian = indic::Indian {
            दश एघार बाह्र तेह्र चौध पन्ध्र सोह्र सत्र अठार उन्नाइस \
            बीस एक्काइस बाइस तेइस चौबीस पच्चीस छब्बीस सत्ताइस अठ्ठाइस उनन्तीस \
            तीस एकतीस बत्तीस तेत्तीस चौँतीस पैँतीस छत्तीस सैँतीस अठतीस उनन्चालीस \
-           चालीस एकचालीस बयालीस त्रिचालीस चौवालीस पैँतालीस छयालीस सट्चालीस अठचालीस उनन्चास \
+           चालीस एकचालीस बयालीस त्रिचालीस चौवालीस पैँतालीस छयालीस सतचालीस अठचालीस उनन्चास \
            पचास एकाउन्न बाउन्न त्रिपन्न चौवन्न पचपन्न छपन्न सन्ताउन्न अन्ठाउन्न उनन्साठी \
-           साठी एकसट्ठी बासट्ठी त्रिसट्ठी चौसट्ठी पैँसट्ठी छयसट्ठी सतसट्ठी अठसट्ठी उनन्सत्तरी \
+           साठी एकसट्ठी बासट्ठी त्रिसट्ठी चौँसट्ठी पैँसट्ठी छयसट्ठी सतसट्ठी अठसट्ठी उनन्सत्तरी \
            सत्तरी एकहत्तर बहत्तर त्रिहत्तर चौहत्तर पचहत्तर छयहत्तर सतहत्तर अठहत्तर उनासी \
            असी एकासी बयासी त्रियासी चौरासी पचासी छयासी सतासी अठासी उनान्नब्बे \
            नब्बे एकानब्बे बयानब्बे त्रियानब्बे चौरानब्बे पन्चानब्बे छयानब्बे सन्तानब्बे अन्ठानब्बे उनान्सय",
@@ -94,7 +97,54 @@ fn vowel(v: u32) -> &'static str {
     }
 }
 
+/// Letter tagger trained on Google's Nepali pronunciation dictionary (CC BY 4.0, see NOTICE; tools/google_lex.py).
+fn tagger() -> &'static LetTag {
+    static T: OnceLock<LetTag> = OnceLock::new();
+    T.get_or_init(|| LetTag::from_static(include_bytes!("../data/ne.ltag")))
+}
+
+/// One word: the tagger's reading, or the rules for a word with a letter the tagger does not know.
 pub fn word(lw: &str) -> String {
+    let w: String = lw.chars().filter(|c| !matches!(c, '\u{200C}' | '\u{200D}' | '-' | '‐' | '\'' | '·')).collect();
+    let ph = if w.chars().count() < 2 { None } else { tagger().read(&w) };
+    let Some(ph) = ph else { return rules(lw) };
+    // a nasal sign or a nasal with virama takes the place of a following stop, as in `rules` (घंटा ɡʰʌɳʈa, रण्डी)
+    let cs: Vec<char> = w.chars().collect();
+    let mut s = String::new();
+    for (i, p) in ph.iter().enumerate() {
+        let rest = &cs[i + 1..];
+        let next = match cs[i] {
+            '\u{0902}' => rest.first(),
+            'ङ' | 'ञ' | 'ण' | 'न' if rest.first() == Some(&'\u{094D}') => rest.get(1).filter(|c| matches!(c, 'क'..='घ' | 'ट'..='ढ')),
+            _ => None,
+        };
+        match next {
+            Some(&c @ ('क'..='घ' | 'च'..='झ' | 'ट'..='ढ' | 'त'..='ध' | 'प'..='भ')) if matches!(*p, "n" | "m" | "ŋ" | "ɳ" | "ɲ") => {
+                s.push_str(nasal_of(place(c as u32 - indic::DEVA)))
+            }
+            _ => s.push_str(p),
+        }
+    }
+    let mut segs: Vec<Seg> = Vec::new();
+    for c in lettag::doubled_aspirates(&s).chars() {
+        if "aeiouə".contains(c) {
+            segs.push(Seg { ph: c.to_string(), k: K::V, schwa: c == 'ə', long: false, off: 0 });
+        } else if let (true, Some(l)) = (matches!(c, 'ʰ' | '\u{0303}'), segs.last_mut()) {
+            l.ph.push(c);
+        } else if let (true, Some(l)) = (matches!(c, 's' | 'z'), segs.last_mut().filter(|l| l.ph == if c == 's' { "t" } else { "d" })) {
+            // the affricates are one segment
+            l.ph.push('\u{0361}');
+            l.ph.push(c);
+        } else {
+            segs.push(Seg { ph: c.to_string(), k: K::C, schwa: false, long: false, off: 0 });
+        }
+    }
+    stress(&mut segs);
+    segs.iter().map(|s| s.ph.as_str()).collect()
+}
+
+/// The rules alone.
+fn rules(lw: &str) -> String {
     let mut u = indic::decode(lw, indic::DEVA);
     u.retain(|x| !matches!(x, U::Other(_)));
     if !u.iter().any(|x| matches!(x, U::C { .. } | U::V(_))) {
@@ -189,7 +239,7 @@ mod tests {
     #[test]
     fn rules() {
         for (w, e) in [
-            ("संयम", "sˈʌ̃jəm"),
+            ("संयम", "sˈʌmjəm"),
             ("हँसिलो", "hˈʌ̃silo"),
             ("रचना", "ɾˈʌʦəna"),
             ("घर", "ɡʰˈʌɾ"),
@@ -198,8 +248,9 @@ mod tests {
             ("झन्डा", "ʣʰˈʌɳɖa"),
             ("शिकारी", "sˈikaɾi"),
             ("अच्छा", "ˈʌtʦʰa"),
-            ("अगस्त", "əɡˈʌstə"),
+            ("अगस्त", "əɡˈʌst"),
             ("नेपाल", "nˈepal"),
+            ("अठ्ठाइस", "ˈʌʈʈʰais"),
         ] {
             assert_eq!(p(w), e, "{w}");
         }

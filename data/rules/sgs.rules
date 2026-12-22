@@ -1,0 +1,144 @@
+// Samogitian (Žemaitija, Lithuania), North Samogitian of Telšiai in the spelling of the Samogitian Cultural Society.
+// Sources: Wikipedia "Samogitian language" (vowels with their letters, consonants, alphabet); Omniglot (numerals).
+// The spelling marks vowel length and quality; consonants are palatalized before front vowels and before i + back vowel.
+// What it does not show: the pitch accent with its broken tone, and the stress. The dialect draws the stress back from the
+// ending; the file writes it on the first syllable, which is an approximation.
+name = Samogitian
+alias = bat-smg sgs-lt
+script = Latn
+status = unmeasured
+decimal = kablelis
+minus = minus
+range = lėgė
+
+[classes]
+BV = a ā o ō u ū
+H = b d ɡ v z d͡z p t k f s t͡s m n l r x ʃ ʒ t͡ʃ d͡ʒ
+S = bʲ dʲ ɡʲ vʲ zʲ d͡zʲ pʲ tʲ kʲ fʲ sʲ t͡sʲ mʲ nʲ lʲ rʲ xʲ ʃʲ ʒʲ t͡ʃʲ d͡ʒʲ
+D = b d ɡ z ʒ d͡z d͡ʒ
+T = p t k s ʃ t͡s t͡ʃ
+FV = i iː e eː ɛ ɛː
+
+[pre]
+ė̄ > õ
+ėė > õ
+ẽ > e
+y > ī
+ą > a
+ę > e
+į > ī
+ų > ū
+
+[map]
+a > a
+ā > aː
+aa > aː
+ai > ai̯
+au > au̯
+b > b
+c > t͡s
+č > t͡ʃ
+ch > x
+d > d
+dz > d͡z
+dž > d͡ʒ
+e > ɛ
+ē > ɛː
+ee > ɛː
+ei > ɛi̯
+ė > e
+õ > eː
+ėi > ei̯
+f > f
+g > ɡ
+h > ɣ
+i > i
+ī > iː
+ie > iɛ̯
+i > ʲ / {*}_{BV}
+i > i / #_
+io > ʲo
+iuo > ʲuɔ̯
+j > j
+k > k
+l > l
+m > m
+n > n
+o > o
+ō > oː
+oo > oː
+oi > oi̯
+ou > ou̯
+p > p
+q > k
+r > r
+s > s
+š > ʃ
+t > t
+u > u
+ū > uː
+uo > uɔ̯
+ui > ui̯
+v > v
+w > v
+x > ks
+z > z
+ž > ʒ
+
+[post]
+{H}ʲ > {S}
+ʲ > 0
+{H} > {S} / _{FV}
+{H} << {S} / _{S}
+l > ɫ
+{D} > {T} / {*}_#
+{D} << {T} / _(p|t|k|s|ʃ|t͡s|t͡ʃ)
+{T} << {D} / _(b|d|ɡ|z|ʒ|d͡z|d͡ʒ)
+n > ŋ / _(k|ɡ|kʲ|ɡʲ)
+
+[stress]
+initial
+
+[clitics]
+ė ėr a ba so par nu ož pri ont ėš kap ka
+
+[num]
+%main
+0: nulis
+1: vėins
+2: do
+3: trīs
+4: ketorė
+5: pėnkė
+6: šešė
+7: septīnė
+8: aštounė
+9: devīnė
+10: dešim
+11: vėinioulėka
+12: dvīlėka
+13: trīlėka
+14: ketorioulėka
+15: pėnkiuolėka
+16: šešiuolėka
+17: septīnioulėka
+18: aštouniuolėka
+19: devīniuolėka
+20: dvėdešim[ >>]
+30: trėsdešim[ >>]
+40: ketoresdešim[ >>]
+50: pėnkesdešim[ >>]
+60: šešdešim[ >>]
+70: septīndešim[ >>]
+80: aštoundešim[ >>]
+90: devīndešim[ >>]
+100: šėmts[ >>]
+200: do šėmto[ >>]
+300: << šėmtā[ >>]
+1000: tūkstontis[ >>]
+2000: do tūkstontio[ >>]
+3000: << tūkstontē[ >>]
+1000000: milijuons[ >>]
+2000000: << milijuonā[ >>]
+1000000000: milijards[ >>]
+2000000000: << milijardā[ >>]

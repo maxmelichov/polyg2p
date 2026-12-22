@@ -1,0 +1,201 @@
+// Kashmiri (ks) in the Perso-Arabic script with the vowel signs of the standard orthography (Valley dialect, Srinagar).
+// Sources: K. Wali & O. N. Koul, Kashmiri: A Cognitive-Descriptive Grammar (1997), ch. 5; Wikipedia "Kashmiri language"
+// (phonology, Perso-Arabic script); Omniglot. All vowels are written when the text has its signs; text without them
+// is read with what is there. ق خ غ are k kʰ ɡ as in the spoken language. Palatalization (ؠ) is ʲ, before a consonant ʲa.
+// Stress: the first long vowel that is not in the last syllable, else the first syllable (Wali & Koul 5.1.4).
+name = Kashmiri
+alias = kas ks-arab
+script = Arab
+gold = kas_arab_broad
+decimal = اعشاریہ
+thousands = ,
+minus = منفی
+
+[classes]
+// consonant letters, vowel signs, long-vowel phones
+K = ب پ ت ٹ ث ج چ ح خ د ڈ ذ ر ڑ ز ژ س ش ص ض ط ظ غ ف ق ک گ ل م ن ہ ھ ع
+S = َ ِ ُ ٔ ٕ ٟ
+L = aː eː iː oː uː əː ɨː
+P = a e i o u ɔ ə ɨ aː eː iː oː uː əː ɨː ã ẽ ĩ õ ũ ɔ̃ ə̃ ɨ̃ ãː ẽː ĩː õː ũː ə̃ː ɨ̃ː
+T = ã ẽ ĩ õ ũ ɔ̃ ə̃ ɨ̃ ãː ẽː ĩː õː ũː ə̃ː ɨ̃ː
+
+[pre]
+ك > ک
+(ي|ى) > ی
+ه > ہ
+ھٔ > ھٔ
+ـ > 0
+‌ > 0
+// decomposed letters
+أ > أ
+إ > إ
+آ > آ
+// the vowel sign goes after the mark of a consonant without a vowel
+َٛ > َ
+ُٛ > ُ
+ِٛ > ِ
+ٕٛ > ٕ
+ٔٛ > ٔ
+
+[map]
+ب > b
+پ > p
+ت > t
+ٹ > ʈ
+ث > s
+ج > d͡ʒ
+چ > t͡ʃ
+ح > h
+خ > kʰ
+د > d
+ڈ > ɖ
+ذ > z
+ر > r
+ڑ > ɽ
+ز > z
+ژ > t͡s
+س > s
+ش > ʃ
+ص > s
+ض > z
+ط > t
+ظ > z
+غ > ɡ
+ف > f
+ق > k
+ک > k
+گ > ɡ
+ل > l
+م > m
+ن > n
+بھ > bʱ
+پھ > pʰ
+تھ > tʰ
+ٹھ > ʈʰ
+جھ > d͡ʒʱ
+چھ > t͡ʃʰ
+دھ > dʱ
+ڈھ > ɖʱ
+کھ > kʰ
+گھ > ɡʱ
+ژھ > t͡sʰ
+ڑھ > ɽʱ
+ھ > h
+ّ > 0
+{K}ّ > {K}{K}
+ٛ > 0
+ہ > h
+// final ہ only carries the vowel sign
+ہٕ > ɨ / {*}{*}*_#
+ہِ > i / {*}{*}*_#
+ۂ > ə / {*}{*}*_#
+ہ > 0 / {K}_#
+ع > 0
+عَ > a
+عِ > i
+عُ > u
+// vowels
+ا > aː
+ا > a / #_
+آ > aː
+أ > ə
+ٲ > əː
+إ > ɨ
+اَ > a
+اِ > i
+اُ > u
+اٟ > ɨː
+َ > a
+ِ > i
+ُ > u
+ٔ > ə
+ٕ > ɨ
+ٟ > ɨː
+َا > aː
+ؤ > ʋə
+ۆ > o
+اۆ > o
+ۄ > ɔ
+اۄ > ɔ
+ۍ > ʲ
+و > oː
+و > ʋ / #_ | _{S} | {S}_ | _[اٲیۍو] | [اٲیٗ]_
+و > ʋ / _ے{*}
+وٗ > uː
+وٗ > ʋuː / #_
+او > oː / #_
+اوٗ > uː / #_
+او > aːʋ
+وٚ > o
+اوٚ > o / #_
+ی > eː
+ی > j / #_ | _{S} | _[اٲوۆۄ] | {S}_
+ی > iː / _#
+یٖ > iː
+یٖ > jiː / #_
+ییٖ > jiː
+ایٖ > iː / #_
+ای > eː / #_
+ای > iː / #_#
+یٚ > e
+ایٚ > e / #_
+یٛ > ʲ / {K}_
+ی > ʲ / {K}_[ۆۄ]
+یُ > ju
+ے > eː
+ے > j / {S}_ | [اآٲۄو]_
+ےٚ > e
+اےٚ > e
+وے > oːj / _#
+اے > eː / #_
+یٚے > ej
+ۍے > ʲeː
+ؠ > ʲ
+ؠ > ʲa / _{K} | _و
+ؠو > ʲaʋ / _#
+ؠیہِ > ʲji
+ئ > 0
+ں > ̃
+// n with the mark of no vowel: a nasal vowel, with a nasal consonant after a short one
+نٛ > ɴ
+
+[post]
+// ɴ is n with the mark of no vowel: nasalization of a long vowel and before s ʃ z, else the nasal of its place
+aːɴ > ãː
+aː̃ > ãː
+eːɴ > ẽː
+eː̃ > ẽː
+iːɴ > ĩː
+iː̃ > ĩː
+oːɴ > õː
+oː̃ > õː
+uːɴ > ũː
+uː̃ > ũː
+əːɴ > ə̃ː
+əː̃ > ə̃ː
+ɨːɴ > ɨ̃ː
+ɨː̃ > ɨ̃ː
+aɴ > ã / _(s|ʃ|z|t͡s|t͡sʰ)
+eɴ > ẽ / _(s|ʃ|z|t͡s|t͡sʰ)
+iɴ > ĩ / _(s|ʃ|z|t͡s|t͡sʰ)
+oɴ > õ / _(s|ʃ|z|t͡s|t͡sʰ)
+uɴ > ũ / _(s|ʃ|z|t͡s|t͡sʰ)
+ɔɴ > ɔ̃ / _(s|ʃ|z|t͡s|t͡sʰ)
+əɴ > ə̃ / _(s|ʃ|z|t͡s|t͡sʰ)
+ɨɴ > ɨ̃ / _(s|ʃ|z|t͡s|t͡sʰ)
+ɴ > ŋ / _(k|ɡ|kʰ)
+ɴ > ɳ / _(ʈ|ɖ|ʈʰ)
+ɴ > m / _(p|b|pʰ)
+ɴ > n
+
+[stress]
+mono = yes
+first {L} / _{*}*{P}
+initial
+
+[clitics]
+تہٕ
+چھُ
+چھِ
+چھے
+مَنٛز

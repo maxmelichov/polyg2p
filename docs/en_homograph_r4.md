@@ -1,5 +1,20 @@
 # English heteronym model, round 4: noun / verb stress pairs
 
+This is about an optional model file with share-alike training text, which is not in the Python wheel. The model in the wheel
+([sources](en_homograph_licence_notes.txt), [results](results/en.md)) is trained without that text and decides all 120 words below: 96 in its
+first network, 24 in an add-on made with the same `tools/homograph_addon.py`. Compared on 2026-12-22:
+
+- `tests/en_homograph_dev3.tsv`, the selection set of round 4: the model in the wheel reads 179 of 201 sentences, round 4 read 95.5%. Most of
+  its misses are a bare verb after a noun ("Chile exports copper", "The page updates by itself").
+- Four words take a fixed reading from the words before them, ahead of the model (`fixed_reading` in `src/en.rs`): *live* (long live, went
+  live), *wound* (to wound, would not wound), *read* (had better read, is better read) and *supplements* (takes supplements). Every other
+  decision is the model's.
+
+Add-on: `train_homograph_clean.py POOL POS SENSE --pool-words --frames FRAMES --d 16 --hidden 64 --buckets 8192 --steps 3000 --seed-share 0.4`,
+then `homograph_addon.py BASE bag3.pt OUT --d 16 --hidden 64 --buckets 8192`.
+
+The rest of this page is the report of round 4.
+
 Round 3 decides 162 words. Words such as survey, update, transfer or address were not among them and kept one dictionary stress in
 every sentence. Round 4 appends 120 words (240 readings) to `data/en_homograph.tsv`: ten base words a check on 120 author-written sentences named, the -s forms
 of the pairs that were already there, and further pairs. A pair was taken when CMUdict lists more than one stress or Webster 1913 (public

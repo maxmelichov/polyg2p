@@ -1,0 +1,742 @@
+// Kapampangan, the standard (five vowels).
+// Sources: Wikipedia "Kapampangan language" (phonology, orthography); omniglot.com, numbers in Kapampangan; the accented
+// sentences of tatoeba.org (CC BY 2.0 FR) for the stress of [words].
+// What the spelling does not show: the stress, and with it the vowel a, which is ə without stress; unstressed i and u are
+// ɪ and ʊ before the last syllable. There is no glottal stop inside a word; the one at the end of a word before a pause is
+// written only when the text has the accents for it (à, â). Both spellings (c/qu and k) are read.
+name = Kapampangan
+alias = pampango pam-ph
+script = Latn
+gold = pam_latn_broad
+apostrophe = ʼ
+decimal = puntu
+thousands = ,
+minus = minus
+
+[classes]
+V = a e i o u á é í ó ú à è ì ò ù â ê î ô û
+C = b c d f g h j k l m n ñ p q r s t v w x y z
+P = b d ɡ k l m n ŋ ɲ p ɾ r s t h j w ʔ t͡s t͡ʃ d͡ʒ
+VP = a e ɛ i o u ə ɨ ɪ ʊ
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+à > a ʔ
+è > e ʔ
+ì > i ʔ
+ò > o ʔ
+ù > u ʔ
+â > ˈa ʔ
+ê > ˈe ʔ
+î > ˈi ʔ
+ô > ˈo ʔ
+û > ˈu ʔ
+b > b
+bb > b
+c > k
+c > s / _[eiéí]
+cc > k
+ch > t͡ʃ
+ck > k
+d > d
+dd > d
+dy > d͡ʒ / #_ | n_{V} | u_{V}
+f > p
+ff > p
+g > ɡ
+gg > ɡ
+gg > ɡ ɡ / #pa_ | #ma_
+gu > ɡ / _[eiéí]
+ngu > ŋ ɡ / _[eiéí]~{V}
+h > h
+j > h
+j > d͡ʒ / #_ | n_
+k > k
+kk > k
+l > l
+ll > l j / {V}_{V}
+ll > l
+m > m
+mm > m
+n > n
+n > ŋ / _[kgqx] | _c~[eihéí]
+nn > n
+ñ > ɲ
+ng > ŋ
+ng > ŋ ɡ / _r | #i_l
+ngg > ŋ ɡ
+o > w / a_#
+p > p
+ph > p / #_
+pp > p
+q > k
+qu > k / _[eiéí]
+qu > k w / _[aoáó]
+r > ɾ
+rr > ɾ
+s > s
+ss > s
+sh > s
+t > t
+tt > t
+th > t / #_ | _#
+v > b
+w > w
+x > k s
+x > s / #_
+y > j
+y > i / {C}_# | {C}_{C} | #_{C}
+z > s
+zz > s
+ʼ > ʔ
+ʼ > 0 / #_ | {V}_[yg]# | {V}_ng#
+i > j / {C}_[aeouáéóú] | #_[aeouáéóú]
+u > w / {C}_[aeioáéíó] | #_[aeioáéíó]
+// between vowels too: kauayan, gaua
+u > w / {V}_{V}
+i > j / {V}_{V}
+ts > t͡ʃ
+- > 0
+qng > k i ŋ
+ʼt > t / {V}_#
+
+[stress]
+// a closed penult leaves the stress to the last syllable (a ng is one sound), but not in loans with ie, ue
+penult [e] / [jw]_{P}{P}
+final / {P}{P}_ | {P}{P}_{P}#
+penult
+
+[final]
+%a > ə
+%i > ɪ / _{P}*{VP}
+%u > ʊ / _{P}*{VP}
+
+[clitics]
+ing king qng ning ring ding ngan ampo ya da na ku ka mu a at
+
+[words]
+// stress from the accented sentences of tatoeba.org (CC BY 2.0 FR; see NOTICE)
+abala əbəlˈa
+abalitan əbəlɪtˈan
+abata əbətˈa
+actibu əktˈiʔbu
+agostu əɡˈostu
+aguman ˈaɡʊmən
+akarapat əkəɾəpˈat
+aksidenti əksɪdˈenti
+ala əlˈa
+alang əlˈaŋ
+alas əlˈas
+aleman əlemˈan
+alilan əlɪlˈan
+aluk əlˈuk
+alutas əlʊtˈas
+ampo əmpˈo
+andaman əndəmˈan
+animal ənɪmˈal
+anyus ˈanjus
+apakan əpəkˈan
+apibata əpɪbətˈa
+apon əpˈon
+apulu əpʊlˈuʔ
+arakap əɾəkˈap
+arap əɾˈap
+asnaneng əsnənˈeŋ
+asul əsˈul
+atin ətˈin
+ating ətˈiŋ
+ausan əʊsˈan
+bala bəlˈa
+balat bəlˈat
+bale bəlˈe
+baleng bəlˈeŋ
+balita bəlɪtˈaʔ
+banyu bˈanju
+bapor bəpˈoɾ
+barilan bəɾɪlˈan
+bayang bəjˈaŋ
+belita belɪtˈaʔ
+berdi bˈeɾdi
+berding bˈeɾdiŋ
+beterinaryu beteɾɪnˈaɾju
+beynti bˈejnti
+biga bɪɡˈaʔ
+biktima bˈiktɪmə
+bitasang bɪtəsˈaŋ
+bitis bɪtˈis
+bulag bʊlˈaɡ
+bulung bʊlˈuŋ
+buren bʊɾˈen
+buri bʊɾˈi
+buring bʊɾˈiŋ
+busun bʊsˈun
+cualta kwˈaltə
+dadalang dədəlˈaŋ
+dagis dəɡˈis
+daka dəkˈa
+dakal dəkˈal
+dakami dəkəmˈi
+dakang dəkˈaŋ
+dakayu dəkəjˈu
+danakang dənəkˈaŋ
+dane dənˈe
+danom dənˈom
+danum dənˈum
+darakal dəɾəkˈal
+daramdaman dəɾəmdəmˈan
+dareng dəɾˈeŋ
+diksyunaryo dɪksjʊnˈaɾjo
+diksyunaryu dɪksjʊnˈaɾju
+dinatang dɪnətˈaŋ
+dinusug dɪnʊsˈuɡ
+diperensya dɪpeɾˈensjə
+doctor dˈoktoɾ
+doktor dˈoktoɾ
+drayber dɾˈajbeɾ
+dudurut dʊdʊɾˈut
+eganagana eɡənəɡənˈa
+eganaganang eɡənəɡənˈaŋ
+eksperimentung ekspeɾɪmˈentuŋ
+ekupa ekʊpˈa
+emuke emʊkˈe
+eraku ˈeɾəku
+gabun ɡəbˈun
+gagalang ɡˈaɡələŋ
+gagamit ɡˈaɡəmit
+galal ɡəlˈal
+gawa ɡəwˈa
+ginawa ɡɪnəwˈa
+grecia ɡɾˈesjə
+hapon həpˈon
+hotel hotˈel
+ibat ɪbˈat
+ibusni ɪbʊsnˈiʔ
+ideya ɪdejˈa
+ikami ɪkəmˈi
+iket ɪkˈet
+ikit ɪkˈit
+ikutang ɪkʊtˈaŋ
+ima ɪmˈa
+imbentuan ɪmbˈentwən
+imposibli ɪmposˈibli
+impusibli ɪmpʊsˈibli
+inarestu ɪnəɾˈestu
+ine ɪnˈe
+ini ɪnˈi
+ining ɪnˈiŋ
+inisplika ɪnɪsplɪkˈa
+inorder ɪnˈoɾdeɾ
+inos ɪnˈos
+inuman ɪnʊmˈan
+ipamingwa ɪpəmɪŋwˈaʔ
+ipokritu ɪpˈokɾɪtu
+iro ɪɾˈo
+isake ɪsəkˈe
+isalikut ɪsəlɪkˈut
+isara ɪsəɾˈa
+isla ˈislə
+isplika ɪsplɪkˈa
+istudyanti ɪstʊdjˈanti
+istudyanting ɪstʊd͡ʒˈantiŋ
+ita ɪtˈa
+itabi ɪtəbˈiʔ
+itang ɪtˈaŋ
+kabait kəbəˈit
+kabalu-bala kəbəlʊbəlˈaʔ
+kabiasnan kəbjˈasnən
+kabira-bira kəbɪɾəbɪɾˈa
+kabud kəbˈud
+kahun kəhˈun
+kakalkalan kəkəlkəlˈan
+kakanan kəkənˈan
+kako kəkˈo
+kalaraman kələɾəmˈan
+kaleldo kəlˈeldo
+kamal kəmˈal
+kamera kˈameɾə
+kami kəmˈi
+kaming kəmˈiŋ
+kamumulan kəmʊmʊlˈan
+kanan kənˈan
+kanu kənˈu
+kanung kənˈuŋ
+kapagnasan kəpəɡnəsˈan
+kapakibatan kəpəkɪbətˈan
+kapamahalan kəpəməhəlˈan
+kapatad kəpətˈad
+kape kəpˈe
+kapilan kəpɪlˈan
+kapitan kəpɪtˈan
+karakal kəɾəkˈal
+karatang kəɾətˈaŋ
+kareng kəɾˈeŋ
+karin kəɾˈin
+karing kəɾˈiŋ
+karne kˈaɾne
+karni kˈaɾni
+karulun kəɾʊlˈun
+kasal kəsˈal
+kasaya kəsəjˈaʔ
+kasindagul kəsɪndəɡˈul
+kasing-idad kəsɪŋɪdˈad
+kasing-ulaga kəsɪŋʊləɡˈa
+katamad kətəmˈad
+katas kətˈas
+katimawan kətɪməwˈan
+kaya kəjˈa
+kayang kəjˈaŋ
+kayapan kˈajəpən
+kayli kəjlˈiʔ
+kayu kəjˈu
+kayung kəjˈuŋ
+kegisanan keɡɪsənˈan
+kekayo kekəjˈo
+kekayu kekəjˈu
+kendi kˈendi
+kikyak kˈikjək
+kilub kɪlˈub
+kinangwa kˈinəŋwə
+kinopya kɪnˈopjə
+kinyak kˈinjək
+kontra kˈontɾə
+kukutang kʊkʊtˈaŋ
+kukwa kˈukwə
+kula kʊlˈa
+kulungan kʊlʊŋˈan
+kuma kʊmˈa
+kumang kʊmˈaŋ
+kune kʊnˈe
+kuntentu kʊntˈentu
+kupitri kʊpˈitɾi
+kutang kʊtˈaŋ
+kutnanan kʊtnənˈan
+kwalta kwˈaltə
+kwanan kwənˈan
+kwarenta kwəɾˈentə
+kwarto kwˈaɾto
+kwartu kwˈaɾtu
+kwartung kwˈaɾtuŋ
+labanan ləbənˈan
+laboratoryu ləboɾətˈoɾju
+lakanbalen ləkənbəlˈen
+lalbe lˈalbe
+laman ləmˈan
+lareng ləɾˈeŋ
+legwan lˈeɡwən
+lelangan leləŋˈan
+lima lɪmˈa
+limang lɪmˈaŋ
+lubus lʊbˈus
+lugal lʊɡˈal
+lugud lʊɡˈud
+lukas lʊkˈas
+lulwal lˈulwəl
+lungub lʊŋˈub
+mababa məbəbˈa
+mabilis məbɪlˈis
+mabuluk məbʊlˈuk
+maburi məbʊɾˈi
+mag-exercise mˈaɡekseɾsɪse
+mag-isplika məɡɪsplɪkˈa
+mag-taxi məɡtˈaksi
+magaling məɡəlˈiŋ
+maganaka məɡənəkˈa
+magdalang məɡdəlˈaŋ
+magdoktor məɡdˈoktoɾ
+maging məɡˈiŋ
+maginu məɡɪnˈuʔ
+magkamali məɡkˈaməli
+magkamaling məɡkəməlˈiŋ
+magkanwaring məɡkənwəɾˈiŋ
+maglage məɡləɡˈe
+maglakad-lakad məɡləkədləkˈad
+maglalage məɡlələɡˈe
+maglaram məɡləɾˈam
+maglutu məɡlʊtˈuʔ
+magobrang mˈaɡobɾəŋ
+magsalita məɡsəlɪtˈaʔ
+magtaka məɡtəkˈa
+maka-login məkˈaloɡin
+makabukud məkəbʊkˈud
+makagising məkˈaɡɪsiŋ
+makasake məkəsəkˈe
+makasalikut məkəsəlɪkˈut
+makatula məkətʊlˈaʔ
+maki məkˈi
+mako məkˈo
+makong məkˈoŋ
+malagu mələɡˈu
+malating mələtˈiŋ
+mamasa məməsˈaʔ
+mamulang məmʊlˈaŋ
+manaliwa mənəlɪwˈa
+manarkilang mənəɾkɪlˈaŋ
+manasan mənəsˈan
+mandatun məndətˈun
+manerbyus mənˈeɾbjus
+manga məŋˈa
+mangan məŋˈan
+mangaragul məŋəɾəɡˈul
+mangibili məŋɪbɪlˈi
+mangutang məŋʊtˈaŋ
+manibala mənɪbəlˈaʔ
+manibat mənɪbˈat
+manyali mənjəlˈi
+manyara mənjəɾˈa
+mapagal məpəɡˈal
+mapakyalam məpəkjəlˈam
+mapamangan məpəməŋˈan
+mapamasa məpəməsˈa
+maputi məpʊtˈi
+maragul məɾəɡˈul
+maralas məɾəlˈas
+marapat məɾəpˈat
+marinat məɾɪnˈat
+marok məɾˈok
+masabal məsəbˈal
+masala məsəlˈa
+masaleng məsəlˈeŋ
+masaya məsəjˈa
+masikan məsɪkˈan
+mata mətˈa
+matamad mətəmˈad
+matsin mət͡ʃˈin
+matudud mətʊdˈud
+matuling mətʊlˈiŋ
+maulaga məʊləɡˈa
+maulagang məʊləɡˈaŋ
+mawala məwəlˈa
+mebaril mebəɾˈil
+mebigu mebɪɡˈu
+mebilis mebɪlˈis
+medya mˈedjə
+medyas mˈedjəs
+mekalutas mekəlʊtˈas
+mekamura mekˈamʊɾə
+mekatapilan mekətəpɪlˈan
+memalen meməlˈen
+mematda mˈemətdə
+menabu menəbˈuʔ
+menakit menəkˈit
+menasakit menəsəkˈit
+menaya mˈenəjə
+menguku meŋʊkˈuʔ
+menyad mˈenjəd
+merakap mˈeɾəkəp
+mesakit mesəkˈit
+mesaya mesəjˈa
+mesilab mesɪlˈab
+mestra mˈestɾə
+mestru mˈestɾu
+mestrung mˈestɾuŋ
+meyaregla mejəɾˈeɡlə
+meyna mˈejnə
+miabe-abe mɪəbeˈabe
+migaganaka mɪɡəɡənəkˈaʔ
+migdala mɪɡdəlˈa
+migkamali mɪɡkəməlˈi
+migkulung mɪɡkʊlˈuŋ
+migumpisang mɪɡʊmpɪsˈaŋ
+mika mɪkˈa
+mikasal mɪkəsˈal
+mila mɪlˈa
+milako mɪləkˈo
+milayi mɪləjˈiʔ
+milya mˈiljə
+miminum mɪmɪnˈum
+minaliwa mɪnəlɪwˈa
+minom mɪnˈom
+minuran mɪnʊɾˈan
+minyarang mɪnjəɾˈaŋ
+mipag-tennis mɪpˈaɡtenis
+mipakibatan mɪpəkɪbətˈan
+mipanuma mɪpənʊmˈaʔ
+miparakal mɪpəɾəkˈal
+mipayndatun mɪpəjndətˈun
+miraras mɪɾəɾˈas
+misabi mˈisəbi
+miya mɪjˈa
+miyang mɪjˈaŋ
+miyayaliwang mɪjəjəlɪwˈaŋ
+muko mʊkˈo
+muku mʊkˈu
+mukung mʊkˈuŋ
+mula mʊlˈa
+muli mʊlˈiʔ
+mumuran mʊmʊɾˈan
+mune mʊnˈe
+muran mʊɾˈan
+museo mʊseˈo
+musika mˈusɪkə
+mwa mwˈaʔ
+naka nəkˈa
+nakami nəkəmˈi
+nakaming nəkəmˈiŋ
+nakang nəkˈaŋ
+nakeng nəkˈeŋ
+naman nəmˈan
+nukarin nʊkəɾˈin
+nune nʊnˈe
+obra ˈobɾə
+obrang ˈobɾəŋ
+ospital ˈospɪtəl
+oyni ˈojni
+pader pədˈeɾ
+pagawa pəɡəwˈa
+pagmananwan pəɡmənˈanwən
+pagmaragul pəɡməɾəɡˈul
+pagtiwalan pəɡtɪwəlˈan
+pakaban pəkəbˈan
+paki-isplika pəkɪɪsplɪkˈa
+pakibatan pəkɪbətˈan
+pakilako pəkɪləkˈo
+pakisabi pˈakɪsəbi
+pakisara pəkɪsəɾˈa
+pakyalam pəkjəlˈam
+palage pələɡˈe
+palako pələkˈo
+palamuting pələmʊtˈiʔŋ
+paldakan pəldəkˈan
+pamag-isplika pəməɡɪsplɪkˈa
+pamagkamali pəməɡkəməlˈiʔ
+pamaglabag pəməɡləbˈaɡ
+pamaglalang pəməɡləlˈaŋ
+pamagobra pəməɡˈobɾə
+pamamangan pəməməŋˈan
+pamangan pəməŋˈan
+pamikakatan pəmɪkəkətˈan
+pamisapungan pəmɪsəpʊŋˈan
+panakitan pənəkɪtˈan
+panaun pənəˈun
+pane pənˈe
+pang-istudyante pəŋɪstʊdjˈante
+panga-hudyu pəŋəhˈudju
+pangadi pəŋədˈi
+pangamestra pəŋəmˈestɾə
+pangamestru pəŋəmˈestɾu
+pangatalaturu pəŋətələtʊɾˈuʔ
+pangawala pəŋəwəlˈaʔ
+pangunakan pəŋʊnəkˈan
+panibalan pənɪbəlˈan
+panintunan pənɪntʊnˈan
+pansamantala pənsəməntəlˈa
+pantalon pəntəlˈon
+pantasya pəntˈasjə
+papil pəpˈil
+para pəɾˈa
+paraman pəɾəmˈan
+pasake pəsəkˈe
+pasamantala pəsəməntəlˈa
+pasaporti pəsəpˈoɾti
+pasayan pəsəjˈan
+pasensya pəsˈensjə
+pasu pəsˈu
+patakaran pətəkəɾˈan
+patuknangan pətʊknəŋˈan
+pauli pəʊlˈiʔ
+pekaburi pekəbʊɾˈi
+pekamalagung pekəmələɡˈuŋ
+pekamaragul pekəməɾəɡˈul
+pekamarok pekəməɾˈok
+pelikula pelɪkʊlˈa
+penako pˈenəko
+penaus pˈenəus
+penaya pˈenəjə
+peniwalan penɪwəlˈan
+penyaling penjəlˈiŋ
+pepabalu pepəbəlˈuʔ
+pepagawa pepəɡəwˈa
+peparagul pepəɾəɡˈul
+pepaula pepəʊlˈa
+pepawaga pepəwəɡˈa
+pilan pɪlˈan
+pilang pɪlˈaŋ
+pinandit pɪnˈandit
+pipiling pɪpɪlˈiŋ
+pitu pɪtˈu
+posibli posˈibli
+pransya pɾˈansjə
+premyu pɾˈemju
+presidenti pɾesɪdˈenti
+protektan pɾotˈektən
+pulis pʊlˈis
+punta pˈuntə
+puntalan pʊntəlˈan
+pusa pʊsˈaʔ
+radyo ɾˈadjo
+radyu ɾˈadju
+raka ɾəkˈa
+rakang ɾəkˈaŋ
+rakayu ɾəkəjˈu
+residenti ɾesɪdˈenti
+rilo ɾɪlˈo
+sabadung sˈabəduŋ
+sabatan səbətˈan
+sabik səbˈik
+saganan səɡənˈan
+sagipan səɡɪpˈan
+saguli səɡʊlˈiʔ
+salita səlɪtˈaʔ
+sapak səpˈak
+sasabi sˈasəbi
+sasara səsəɾˈa
+sekretaryang sekɾˈetəɾjəŋ
+selda sˈeldə
+selikut selɪkˈut
+sentimetrung sentɪmˈetɾuŋ
+sentru sˈentɾu
+sibil sɪbˈil
+sigi sɪɡˈi
+siglu sˈiɡlu
+sikanan sɪkənˈan
+sikat sɪkˈat
+silid sɪlˈid
+sinali sɪnəlˈi
+sinawa sɪnəwˈa
+sinunga sɪnʊŋˈa
+siryosuan sɪɾjˈoswən
+sisilaban sɪsɪləbˈan
+sisiran sɪsɪɾˈan
+sobri sˈobɾi
+sulu sʊlˈuʔ
+sulu-sulu sʊlʊsʊlˈu
+suporta sʊpˈoɾtə
+syudad sjʊdˈad
+taga təɡˈa
+taganang təɡənˈaŋ
+takla təklˈaʔ
+taksi tˈaksi
+talakad tələkˈad
+talasuyu tələsʊjˈuʔ
+tanen tənˈen
+tara təɾˈa
+tataba tətəbˈaʔ
+tatabili tətəbɪlˈiʔ
+tatayan tətəjˈan
+teleponu teleponˈu
+tikyan tˈikjən
+timbre tˈimbɾe
+tinikul tɪnɪkˈul
+tinuki tˈinʊki
+torta tˈoɾtə
+trenta tɾˈentə
+tsa t͡ʃˈaʔ
+tuki-tuki tʊkɪtʊkˈi
+tuparan tʊpəɾˈan
+tuto tʊtˈoʔ
+tutu tʊtˈu
+tutuking tʊtʊkˈiŋ
+tutuknang tˈutʊknəŋ
+tuturung tʊtʊɾˈuŋ
+ulan ʊlˈan
+umpisan ʊmpɪsˈan
+ururan ˈuɾʊɾən
+walu wəlˈu
+yaguating jəɡwətˈiŋ
+yari jəɾˈi
+yatad jətˈad
+yuku jʊkˈu
+yukung jʊkˈuŋ
+// end of table
+ing ɪŋ
+king kɪŋ
+qng kɪŋ
+ning nɪŋ
+ring ɾɪŋ
+ding dɪŋ
+km kɪlomˈetɾu
+kg kˈilu
+
+[num]
+0: ala
+1: isa
+2: adwa
+3: atlu
+4: apat
+5: lima
+6: anam
+7: pitu
+8: walu
+9: siyam
+10: apulu
+11: labing >>
+20: adwang pulu[ ampong >>]
+30: atlung pulu[ ampong >>]
+40: apat a pulu[ ampong >>]
+50: limang pulu[ ampong >>]
+60: anam a pulu[ ampong >>]
+70: pitung pulu[ ampong >>]
+80: walung pulu[ ampong >>]
+90: siyam a pulu[ ampong >>]
+100: dinalan[ ampong >>]
+200: <%l< dinalan[ ampong >>]
+1000: metung a libu[ ampong >>]
+2000: <%l< libu[ ampong >>]
+10000: apulung libu[ ampong >>]
+11000/1000: << a libu[ ampong >>]
+1000000: metung a milyun[ ampong >>]
+2000000: <%l< milyun[ ampong >>]
+10000000/1000000: << a milyun[ ampong >>]
+%l
+0: ala
+2: adwang
+3: atlung
+4: apat a
+5: limang
+6: anam a
+7: pitung
+8: walung
+9: siyam a
+
+[symbols]
+% = porsientu
+& = ampong
++ = dagdagan ning
+€ = euro
+$ = dolar
+£ = libra
+₱ = pesus
+° = gradu
+= = kapareu ning
+
+[abbrev]
+dr = doktor
+sto = santo
+sta = santa
+
+[letters]
+a = ej
+b = bi
+c = si
+d = di
+e = i
+f = ef
+g = d͡ʒi
+h = ejt͡ʃ
+i = aj
+j = d͡ʒej
+k = kej
+l = el
+m = em
+n = en
+o = o
+p = pi
+q = kju
+r = aɾ
+s = es
+t = ti
+u = ju
+v = vi
+w = dobolju
+x = eks
+y = waj
+z = zi

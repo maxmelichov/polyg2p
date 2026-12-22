@@ -1,0 +1,108 @@
+// S'gaw Karen (Myanmar script). The script was made for the language and is regular: a syllable is a consonant with at
+// most two medials, a vowel sign and a tone sign, and never has a final consonant. Without a sign the vowel is a when a
+// tone sign follows, else the unaccented ə of prefixes and first syllables.
+// Sources: https://en.wikipedia.org/wiki/S%27gaw_Karen_language, https://en.wikipedia.org/wiki/S%27gaw_Karen_alphabet.
+// Notation: the tones as described there and in the transcriptions of its grammar section: no sign high ˥, ၤ mid and
+// even ˧, ၣ် low ˩, ၢ် falling ˥˩, း short with ʔ at the middle pitch ʔ˧, ာ် short with ʔ and low ʔ˩. The pitch differs
+// by dialect.
+// Numbers: the Wiktionary entries (တၢ, ခံ … တဆံတၢ 11, ခံဆံ 20, တကယၤ 100, ကထိ 10³, ကလး 10⁴, ကလီၢ် 10⁵); the order as
+// in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Sgaw Karen" (M. Wannemacher), to 2000.
+name = S'gaw Karen
+alias = sgaw kar
+script = Mymr
+thousands = ,
+gold = ksw_mymr_broad
+status = indicative
+
+[classes]
+C = က ခ ဂ ဃ င စ ဆ ၡ ည တ ထ ဒ န ပ ဖ ဘ မ ယ ရ လ ဝ သ ဟ အ ဧ ၦ ဇ ဗ
+M = ှ ၠ ြ ျ ွ
+CM = {C} {M}
+V = ါ ံ ၢ ု ူ ့ ဲ ိ ီ
+// tone signs as one letter each: falling, low checked, checked, low, mid
+T = F Q K D N
+
+[pre]
+ၢ် > F
+ာ် > Q
+း > K
+ၣ် > D
+ၤ > N
+0 > ါ / {CM}_{T}
+0 > E / {CM}_~({V}|{M})
+0 > H / {V}_~{T}
+
+[map]
+က > k
+ခ > kʰ
+ဂ > ɣ
+ဃ > x
+င > ŋ
+စ > s
+ဆ > sʰ
+ၡ > ʃ
+ည > ɲ
+တ > t
+ထ > tʰ
+ဒ > d
+န > n
+ပ > p
+ဖ > pʰ
+ဘ > b
+ဗ > b
+မ > m
+ယ > j
+ရ > ɹ
+လ > l
+ဝ > w
+သ > θ
+ဟ > h
+အ > ʔ
+ဧ > ɦ
+ၦ > pɣ
+ဇ > z
+ှ > ɣ
+ၠ > j
+ြ > ɹ
+ျ > l
+ွ > w
+ါ > a
+ံ > i
+ၢ > ə
+ု > ɨ
+ူ > u
+့ > e
+ဲ > ɛ
+ိ > o
+ီ > ɔ
+E > ə
+H > ˥
+N > ˧
+D > ˩
+F > ˥˩
+K > ʔ˧
+Q > ʔ˩
+
+[stress]
+none
+
+[num]
+%main
+0: ဝ
+1: တၢ
+2: ခံ
+3: သၢ
+4: လွံၢ်
+5: ယဲၢ်
+6: ဃု
+7: နွံ
+8: ဃိး
+9: ခွံ
+10: <%unit<ဆံ[ >>]
+100: <%unit<ကယၤ[ >>]
+1000: <%unit<ကထိ[ >>]
+10000: <%unit<ကလး[ >>]
+100000: <%unit<ကလီၢ်[ >>]
+%unit
+1: တ
+2: =%main=

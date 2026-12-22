@@ -1,0 +1,247 @@
+// Tarifit (Riffian) in the Latin orthography, read as in Central Tarifit (Iqeřɛiyen, Nador). Source: Wikipedia, Tarifit
+// (phoneme table, vocalised r, geminates, spreading of emphasis), after Mourigh and Kossmann.
+// Single b d t are β ð θ, double ones stops; ř (old l) is ɾ; r at the end of a syllable is lost and colours the vowel
+// (adrar ɛðɾa, uyur ʊjɔa, ssird sːɛað). a is ɛ, but a next to uvulars and pharyngeals and ɑ in emphatic words.
+// Not said here: the assimilations between words. No word stress is marked.
+// Numbers: the Wiktionary number module for Tarifit (ḥiḍɛac 11, tenɛac 12, ɛicrin 20) and Chan's "Numeral Systems of
+// the World's Languages" (Numeralbank copy), "Tarifit" (M. Mourigh); large numbers by the pattern of the Arabic
+// words.
+name = Tarifit
+alias = rif riffian tmazight-rif
+script = Latn
+gold = wikt_rif
+thousands = .
+
+[classes]
+V = a i u ə
+C = b β t d ð θ f ɡ ʒ ɦ ħ k ç l m n q ɾ s ʃ w χ j z ʁ ʕ p v tˤ ðˤ dˤ sˤ zˤ rˤ lˤ t͡ʃ d͡ʒ ɡʷ kʷ qʷ ɾˤ r
+CC = bː tː dː fː ɡː ʒː ɦː ħː kː lː mː nː qː ɾː sː ʃː wː χː jː zː ʁː ʕː pː vː tˤː dˤː sˤː zˤː lˤː t͡ʃː d͡ʒː ɡʷː kʷː ɾˤː
+PL = s z l ɾ t d
+EM = sˤ zˤ lˤ ɾˤ tˤ dˤ
+E = tˤ ðˤ dˤ sˤ zˤ lˤ ɾˤ tˤː dˤː sˤː zˤː lˤː ɾˤː
+G = χ ʁ q ħ ʕ χː qː ħː ʕː qʷ
+
+[pre]
+ε > ɛ
+ԑ > ɛ
+γ > ɣ
+ḇ > b
+ḵ > c
+ḡ > y
+g̱ > y
+ž > j
+š > c
+° > ʷ
+o > u
+é > i
+
+[map]
+a > a
+i > i
+u > u
+e > ə
+b > β
+bb > bː
+c > ʃ
+cc > ʃː
+d > ð
+dd > dː
+f > f
+ff > fː
+g > ɡ
+gg > ɡː
+h > ɦ
+hh > ɦː
+ḥ > ħ
+ḥḥ > ħː
+j > ʒ
+jj > ʒː
+k > k
+kk > kː
+l > l
+ll > lː
+m > m
+mm > mː
+n > n
+nn > nː
+p > p
+pp > pː
+q > q
+qq > qː
+r > r
+rr > rː
+ṛ > ɾˤ
+ṛṛ > ɾˤː
+ř > ɾ
+řř > ɾː
+s > s
+ss > sː
+t > θ
+tt > tː
+v > v
+vv > vː
+w > w
+ww > wː
+x > χ
+xx > χː
+y > j
+yy > jː
+z > z
+zz > zː
+ẓ > zˤ
+ẓẓ > zˤː
+ṭ > tˤ
+ṭṭ > tˤː
+ṣ > sˤ
+ṣṣ > sˤː
+ḍ > ðˤ
+ḍḍ > dˤː
+ḷ > lˤ
+ḷḷ > lˤː
+č > t͡ʃ
+čč > t͡ʃː
+ǧ > d͡ʒ
+ǧǧ > d͡ʒː
+ɣ > ʁ
+ɣɣ > qː
+ɛ > ʕ
+ɛɛ > ʕː
+ṯ > θ
+ṯṯ > θː
+ḏ > ð
+ḏḏ > ðː
+t > t / n_ | (f|c|s|x|m|ṣ|q|ɣ|ḥ)_#
+d > d / n_ | _d
+ḍ > dˤ / (n|m)_
+b > b / m_
+gʷ > ɡʷ
+kʷ > kʷ
+ggʷ > ɡʷː
+kkʷ > kʷː
+kkw > kʷː
+ʷ > ʷ
+- > 0
+
+[post]
+k > ç / _s
+ʁ > χ / _t#
+d͡ʒ > d͡ʒː / {V}_{V}
+a > ʌ / _rː | _r{V}
+rː > ɾː
+r > ɾ / _{V}
+// vocalised r
+ir > ɛʌ
+ur > ɔʌ
+(a|ə)r > ʌ
+r > ɾ
+n > ŋ / _(k|ɡ|w)
+// colours
+{PL} > {EM} / {E}{*}*_ | _{*}*{E}
+a > ɑ / {E}{*}*_ | _{*}*{E}
+ʌ > ɑ / {E}{*}*_ | _{*}*{E}
+ə > ɐ / {E}{*}*_~(w|j) | _~(w|j){*}*{E} | {G}_~(w|j) | _{G}
+a > ʌ / {G}_ | _{G}
+a > ɛ
+i > ɪ
+u > ʊ
+ʌ > a
+
+[stress]
+none
+
+[num]
+%n
+0: amya
+1: ijjen
+2: tnayen
+3: třata
+4: arbɛa
+5: xemsa
+6: setta
+7: sebɛa
+8: tmenya
+9: tesɛa
+10: ɛecra
+11: ḥiḍɛac
+12: tenɛac
+13: třeṭṭac
+14: arbɛṭac
+15: xemsṭac
+16: seṭṭac
+17: sbeɛṭac
+18: tmenṭac
+19: tseɛṭac
+20: [>%a> u ]ɛicrin
+30: [>%a> u ]třatin
+40: [>%a> u ]arbɛin
+50: [>%a> u ]xemsin
+60: [>%a> u ]settin
+70: [>%a> u ]sebɛin
+80: [>%a> u ]tmanyin
+90: [>%a> u ]tesɛin
+100: mya[ u >%a>]
+200: mitayen[ u >%a>]
+300: <%c< mya[ u >%a>]
+1000: ařef[ u >%a>]
+2000: ařfayen[ u >%a>]
+3000: <%c< ařaf[ u >%a>]
+11000/1000: <%a< ařef[ u >%a>]
+1000000: melyun[ u >%a>]
+2000000: <%a< melyun[ u >%a>]
+%a
+0: amya
+1: waḥed
+2: tnayen
+3: třata
+4: arbɛa
+5: xemsa
+6: setta
+7: sebɛa
+8: tmenya
+9: tesɛa
+10: ɛecra
+11: ḥiḍɛac
+12: tenɛac
+13: třeṭṭac
+14: arbɛṭac
+15: xemsṭac
+16: seṭṭac
+17: sbeɛṭac
+18: tmenṭac
+19: tseɛṭac
+20: [>%a> u ]ɛicrin
+30: [>%a> u ]třatin
+40: [>%a> u ]arbɛin
+50: [>%a> u ]xemsin
+60: [>%a> u ]settin
+70: [>%a> u ]sebɛin
+80: [>%a> u ]tmanyin
+90: [>%a> u ]tesɛin
+100: mya[ u >%a>]
+200: mitayen[ u >%a>]
+300: <%c< mya[ u >%a>]
+1000: ařef[ u >%a>]
+2000: ařfayen[ u >%a>]
+3000: <%c< ařaf[ u >%a>]
+11000/1000: <%a< ařef[ u >%a>]
+1000000: melyun[ u >%a>]
+2000000: <%a< melyun[ u >%a>]
+%c
+3: třet
+4: arbeɛ
+5: xems
+6: sett
+7: sebɛ
+8: tmen
+9: tseɛ
+10: ɛecr
+
+[symbols]
+% = g mya
+& = d
++ = d
+€ = uṛu
+$ = duřar
+
+[clitics]
+n d s i g x di zi ar wer ad u ɣa

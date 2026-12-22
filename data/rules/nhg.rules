@@ -1,0 +1,73 @@
+// Tetelcingo Nahuatl (Morelos) in the spelling of the Summer Institute of Linguistics. The old long vowels became other
+// vowels, which the spelling writes: i / i̱ = [i ɪ], ie = [je], ö = [ɔa], u = [u], a, e, o; b and hu before a back
+// vowel are [β w], j the fricative [h]. l is voiceless [ɬ] at the end of a syllable.
+// Letter values written from general knowledge, no source opened; checked against the dev part of nhg_latn_narrow.
+// Numbers above the first few are Spanish; no [num] section.
+name = Tetelcingo Nahuatl
+script = Latn
+thousands = ,
+gold = nhg_latn_narrow
+apostrophe = ʼ
+minus = menos
+
+[classes]
+V = a e i o u ɪ ɔ aː eː
+C = b β d f ɸ ɡ h k kʷ l m n ŋ ɲ p ɾ r s ʃ t t͡ɬ t͡s t͡ʃ w j ʔ
+E = e i é í
+
+[map]
+a > a
+á > ˈa
+e > e
+é > ˈe
+i > i
+í > ˈi
+i̱ > ɪ
+ie > je
+ié > jˈe
+o > o
+ó > ˈo
+ö > ɔa̯
+ö́ > ˈɔa̯
+u > u
+ú > ˈu
+b > β
+c > k
+c > s / _{E}
+ch > t͡ʃ
+cu > kʷ / _[aáeéiíö]
+d > d
+f > ɸ
+g > ɡ
+gu > ɡ / _{E}
+h > 0
+hu > w / _[aáeéiíoóö]
+j > h
+k > k
+l > l
+ll > l
+m > m
+n > n
+ñ > ɲ
+p > p
+qu > k / _{E}
+r > ɾ
+rr > r
+s > s
+t > t
+tl > t͡ɬ
+tz > t͡s
+v > β
+w > w
+x > ʃ
+y > j
+z > s
+
+[post]
+// l is voiceless at the end of a syllable
+l > ɬ / _{C} | _#
+n > ŋ / _(k|kʷ|ɡ)
+
+[stress]
+penult
+initial

@@ -91,3 +91,8 @@ The mini-test is Wiktionary headword-table forms (`forms[].roman`, not headwords
 a guttural or a sixth-order consonant next to one. It was cut before the rule was written and not tuned on, but its diff against
 the old engine was looked at while exploring (the gold is romanization, so it measures agreement). It contains no `x`+guttural
 word, so it checks that the rule does not damage the other guttural contexts; it cannot measure the rule itself.
+
+## 2026-12-22
+
+No letter rule changed. Tigrinya has its own abbreviation list (`src/ti_abbr.tsv`: `ዶ/ር`, `ቤ/ት`, `እ.ኤ.አ.`, `ኪ.ሜ.`); it read them letter by
+letter before. `10፡30` is read as a clock time, `5 km` with the unit after the number.

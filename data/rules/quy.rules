@@ -1,0 +1,173 @@
+// Ayacucho Quechua (Chanka): Southern Quechua without ejectives and aspirates; q is the fricative [χ] everywhere and the
+// other stops stay stops at the end of a syllable. The spelling is the unified one of Rodolfo Cerrón-Palomino (three
+// vowels); e and o written next to q read the same. The spelling does not show the open vowels next to q (sunqu
+// [ˈsoɴχo]) and the place of n; the rules add them. qu.rules (Cusco) builds on this file.
+// Sources: Wikipedia "Ayacucho Quechua", "Help:IPA/Quechua". The lowering across n, r, l, ll is from general knowledge.
+// Numbers: Unicode CLDR (common/rbnf/qu.xml), Wikipedia "Southern Quechua", section Numbers, and the Wiktionary
+// number module for Quechua.
+name = Ayacucho Quechua
+alias = quy-pe qxu
+script = Latn
+apostrophe = ʼ
+status = indicative
+decimal = koma
+thousands = ,
+minus = minusu
+
+[classes]
+V = a e i o u
+Q = χ q qʰ qʼ
+N = n r l ʎ ɾ
+C = b d f ɡ h j k kʰ kʼ l ʎ m n ɲ ŋ ɴ p pʰ pʼ q qʰ qʼ ɾ r s ʃ t tʰ tʼ t͡ʃ t͡ʃʰ t͡ʃʼ w x
+
+[pre]
+(ꞌ|´|ʹ) > ʼ
+ü > u
+ä > a
+ï > i
+
+[map]
+a > a
+á > ˈa
+b > b
+c > k
+c > s / _[ei]
+ch > t͡ʃ
+chh > t͡ʃʰ
+chʼ > t͡ʃʼ
+d > d
+e > e
+é > ˈe
+f > f
+g > ɡ
+h > h
+i > i
+í > ˈi
+j > h
+k > k
+kh > kʰ
+kʼ > kʼ
+l > l
+ll > ʎ
+m > m
+n > n
+ñ > ɲ
+o > o
+ó > ˈo
+p > p
+ph > pʰ
+pʼ > pʼ
+q > χ
+qu > k / _[eiéí]
+qh > qʰ
+qʼ > qʼ
+r > ɾ
+rr > r
+s > s
+sh > ʃ
+t > t
+th > tʰ
+tʼ > tʼ
+u > u
+ú > ˈu
+v > b
+w > w
+x > ks
+y > j
+z > s
+ʼ > 0
+
+[post]
+// open vowels next to a uvular, also with one consonant between
+i > e / _{Q} | _{N}{Q} | {Q}_
+u > o / _{Q} | _{N}{Q} | {Q}_
+// nasals
+n > m / _(p|pʰ|pʼ|b|m)
+n > ŋ / _(k|kʰ|kʼ|ɡ|w)
+n > ɴ / _{Q}
+n > ŋ / _#
+m > ŋ / _(m|t͡ʃ|w)
+
+[stress]
+penult
+initial
+
+[num]
+%card
+0: chusaq
+1: huk
+2: iskay
+3: kimsa
+4: tawa
+5: pichqa
+6: suqta
+7: qanchis
+8: pusaq
+9: isqun
+10: chunka[ >%with>]
+20: << chunka[ >%with>]
+100: pachak[ >%with>]
+200: << pachak[ >%with>]
+1000: waranqa[ >%with>]
+2000: << waranqa[ >%with>]
+1000000: huk hunu[ >%with>]
+2000000: << hunu[ >%with>]
+%with
+1: hukniyuq
+2: iskayniyuq
+3: kimsayuq
+4: tawayuq
+5: pichqayuq
+6: suqtayuq
+7: qanchisniyuq
+8: pusaqniyuq
+9: isqunniyuq
+10: chunkayuq
+11: chunka >%with>
+20: <%card< chunkayuq
+21: <%card< chunka >%with>
+100: pachakniyuq
+101: pachak >%with>
+200: <%card< pachakniyuq
+201/100: <%card< pachak >%with>
+1000: waranqayuq
+1001: waranqa >%with>
+2000: <%card< waranqayuq
+2001/1000: <%card< waranqa >%with>
+
+[symbols]
+% = pachakmanta
+& = hinallataq
++ = yapay
+€ = euro
+$ = dólar
+£ = libra
+° = grado
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = e
+f = ˈefe
+g = xe
+h = ˈat͡ʃe
+i = i
+j = ˈxota
+k = ka
+l = ˈele
+m = ˈeme
+n = ˈene
+o = o
+p = pe
+q = ku
+r = ˈere
+s = ˈese
+t = te
+u = u
+v = ˈuβe
+w = ˈdoβleβe
+x = ˈekis
+y = je
+z = ˈseta

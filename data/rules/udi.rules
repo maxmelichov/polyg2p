@@ -1,0 +1,145 @@
+// Udi (dialect of Nizh), in the Cyrillic alphabet of the primer "Nanay muz" (2013); the alphabet of V. Gukasyan (1974), with the palochka, is
+// read too. The Latin alphabet used in Azerbaijan is not: its ı is both a vowel and the mark of the ejectives.
+// Sources: Wikipedia "Udi language" (inventory after Hewitt 2004, alphabets), letter chart of Omniglot; numbers: Omniglot (after
+// W. Schulze) and E. Chan, Numeral systems of the world.
+// ъ after a vowel is the pharyngealised vowel, after ш ж дж ч the strong consonant; ' marks the ejectives, but къ is qʼ and хъ q.
+// Stress is not written nor described in these sources; it is put on the last syllable (Wiktionary haˈzar).
+name = Udi
+alias = udi-ru
+script = Cyrl
+status = indicative
+gold = wikt_udi
+decimal = запятая
+minus = минус
+apostrophe = ʼ
+typed = 1:ӏ |:ӏ
+
+[classes]
+VL = а е ё и о у ы э ю я
+// Latin lookalikes met inside Cyrillic words
+HL = a e o p c x y k m t h á é ó ý
+HC = а е о р с х у к м т н а е о у
+
+[pre]
+[iіlı|1ǀӀ] > ӏ
+{HL} > {HC}
+́ > 0
+
+[map]
+а > ɑ
+б > b
+в > v
+г > ɡ
+д > d
+е > ɛ
+ё > jɔ
+ж > ʒ
+з > z
+и > i
+й > j
+к > k
+л > l
+м > m
+н > n
+о > ɔ
+п > p
+р > r
+с > s
+т > t
+у > u
+ф > f
+х > x
+ц > t͡s
+ч > t͡ʃ
+ш > ʃ
+щ > ʃː
+ы > ə
+э > ɛ
+ю > ju
+я > jɑ
+гъ > ɣ
+гь > h
+дж > d͡ʒ
+дз > d͡z
+хъ > q
+къ > qʼ
+ҝ > ɟ
+ъ > 0
+ь > 0
+ʼ > 0
+ӏ > 0
+аь > æ
+оь > œ
+уь > y
+кʼ > kʼ
+кӏ > kʼ
+пʼ > pʼ
+пӏ > pʼ
+тʼ > tʼ
+тӏ > tʼ
+цʼ > t͡sʼ
+цӏ > t͡sʼ
+чʼ > t͡ʃʼ
+чӏ > t͡ʃʼ
+хъʼ > qʼ
+джъ > d͡ʒː
+джӏ > d͡ʒː
+жъ > ʒː
+жӏ > ʒː
+шъ > ʃː
+шӏ > ʃː
+чъ > t͡ʃː
+чʼъ > t͡ʃʼː
+чӏъ > t͡ʃʼː
+цʼцʼ > t͡sʼː
+цӏцӏ > t͡sʼː
+аъ > ɑˤ
+еъ > ɛˤ
+эъ > ɛˤ
+иъ > iˤ
+оъ > ɔˤ
+уъ > uˤ
+е > jɛ / #_ | {VL}_
+
+[stress]
+final
+
+[num]
+%main
+0: нул
+1: са
+2: пʼаъ
+3: хиб
+4: бипʼ
+5: хъо
+6: уъхъ
+7: вуъгъ
+8: муъгъ
+9: вуй
+10: вицʼ
+11: сацʼцʼе
+12: пʼаъцʼцʼе
+13: хибецʼцʼе
+14: бипʼецʼцʼе
+15: хъоецʼцʼе
+16: уъхъецʼцʼе
+17: вуъгъецʼцʼе
+18: муъгъецʼцʼе
+19: вуйецʼцʼе
+20: къа
+21/20: сакъо>>
+40/20: пʼаъкъо[>>]
+60/20: хибкъо[>>]
+80/20: бипʼкъо[>>]
+100: бач[ >>]
+200: <<бач[ >>]
+1000: гьазар[ >>]
+2000: << гьазар[ >>]
+1000000: миллион[ >>]
+2000000: << миллион[ >>]
+
+[symbols]
+% = процент
++ = плюс
+€ = евро
+$ = доллар

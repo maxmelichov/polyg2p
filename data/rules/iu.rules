@@ -1,0 +1,254 @@
+// Inuktitut, Eastern Canadian (Nunavut and Nunavik), in syllabics (qaniujaaqpait) and in the Roman spelling of the Inuit
+// Cultural Institute. Both spellings give every phoneme; the vowels i u a are kept phonemic (they are lower before uvulars).
+// Doubled consonants are written twice. Primary stress is on the last syllable (Gordon 2002).
+// No [num]: the old count is by twenties and everyday counting above ten is in English (Dorais 2008, 2019, in Chan).
+// Sources: Wikipedia "Inuit phonology", "Inuktitut syllabics" (sound values), Unicode character names.
+name = Inuktitut
+alias = ike iu-cans iu-latn
+script = Latn
+thousands = ,
+status = indicative
+gold = wikt_iu
+
+[classes]
+v = a i u e o
+N = a aː i iː u uː
+C = p t k q b d ɡ ɣ m n ŋ s ʃ h l j ɟ v ʁ ɬ ɴ t͡ʃ i̯
+
+[pre]
+ĸ > q
+ř > ᖮ
+& > ł
+ŋ > ng
+ngng > nng
+â > aa
+î > ii
+û > uu
+á > aa
+í > ii
+ú > uu
+e > i
+o > u
+// ᐃ as the second part of ai in the common spelling stays a vowel of its own
+
+[map]
+ᐁ > a i̯
+ᐃ > i
+ᐄ > iː
+ᐅ > u
+ᐆ > uː
+ᐊ > a
+ᐋ > aː
+ᐯ > p a i̯
+ᐱ > p i
+ᐲ > p iː
+ᐳ > p u
+ᐴ > p uː
+ᐸ > p a
+ᐹ > p aː
+ᑉ > p
+ᑌ > t a i̯
+ᑎ > t i
+ᑏ > t iː
+ᑐ > t u
+ᑑ > t uː
+ᑕ > t a
+ᑖ > t aː
+ᑦ > t
+ᑫ > k a i̯
+ᑭ > k i
+ᑮ > k iː
+ᑯ > k u
+ᑰ > k uː
+ᑲ > k a
+ᑳ > k aː
+ᒃ > k
+ᕴ > h a i̯
+ᕵ > h i
+ᕶ > h iː
+ᕷ > h u
+ᕸ > h uː
+ᕹ > h a
+ᕺ > h aː
+ᕻ > h
+ᒉ > ɣ a i̯
+ᒋ > ɣ i
+ᒌ > ɣ iː
+ᒍ > ɣ u
+ᒎ > ɣ uː
+ᒐ > ɣ a
+ᒑ > ɣ aː
+ᒡ > ɣ
+ᒣ > m a i̯
+ᒥ > m i
+ᒦ > m iː
+ᒧ > m u
+ᒨ > m uː
+ᒪ > m a
+ᒫ > m aː
+ᒻ > m
+ᓀ > n a i̯
+ᓂ > n i
+ᓃ > n iː
+ᓄ > n u
+ᓅ > n uː
+ᓇ > n a
+ᓈ > n aː
+ᓐ > n
+ᓭ > s a i̯
+ᓯ > s i
+ᓰ > s iː
+ᓱ > s u
+ᓲ > s uː
+ᓴ > s a
+ᓵ > s aː
+ᔅ > s
+ᓓ > l a i̯
+ᓕ > l i
+ᓖ > l iː
+ᓗ > l u
+ᓘ > l uː
+ᓚ > l a
+ᓛ > l aː
+ᓪ > l
+ᔦ > j a i̯
+ᔨ > j i
+ᔩ > j iː
+ᔪ > j u
+ᔫ > j uː
+ᔭ > j a
+ᔮ > j aː
+ᔾ > j
+ᖨ > ɟ i
+ᖩ > ɟ iː
+ᖪ > ɟ u
+ᖫ > ɟ uː
+ᖬ > ɟ a
+ᖭ > ɟ aː
+ᖮ > ɟ
+ᕓ > v a i̯
+ᕕ > v i
+ᕖ > v iː
+ᕗ > v u
+ᕘ > v uː
+ᕙ > v a
+ᕚ > v aː
+ᕝ > v
+ᕂ > ʁ a i̯
+ᕆ > ʁ i
+ᕇ > ʁ iː
+ᕈ > ʁ u
+ᕉ > ʁ uː
+ᕋ > ʁ a
+ᕌ > ʁ aː
+ᕐ > ʁ
+ᙯ > q a i̯
+ᕿ > q i
+ᖀ > q iː
+ᖁ > q u
+ᖂ > q uː
+ᖃ > q a
+ᖄ > q aː
+ᖅ > q
+ᙰ > ŋ a i̯
+ᖏ > ŋ i
+ᖐ > ŋ iː
+ᖑ > ŋ u
+ᖒ > ŋ uː
+ᖓ > ŋ a
+ᖔ > ŋ aː
+ᖕ > ŋ
+ᙱ > ŋ ŋ i
+ᙲ > ŋ ŋ iː
+ᙳ > ŋ ŋ u
+ᙴ > ŋ ŋ uː
+ᙵ > ŋ ŋ a
+ᙶ > ŋ ŋ aː
+ᖖ > ŋ ŋ
+ᖠ > ɬ i
+ᖡ > ɬ iː
+ᖢ > ɬ u
+ᖣ > ɬ uː
+ᖤ > ɬ a
+ᖥ > ɬ aː
+ᖦ > ɬ
+ᖯ > b
+ᕼ > h
+ᐦᐃ > h i
+ᐦᐊ > h a
+ᐦᐅ > h u
+ᐦ > h
+ᑊ > ʔ
+ᕠ > t͡ʃ i
+ᕢ > t͡ʃ iː
+ᕤ > t͡ʃ u
+ᕥ > t͡ʃ uː
+ᕦ > t͡ʃ a
+ᕧ > t͡ʃ aː
+ᑦᔨ > j j i
+ᑦᔩ > j j iː
+ᑦᔪ > j j u
+ᑦᔫ > j j uː
+ᑦᔭ > j j a
+ᑦᔮ > j j aː
+ᑦᔾ > j j
+ᖅᑲ > q q a
+ᖅᑳ > q q aː
+ᖅᑭ > q q i
+ᖅᑮ > q q iː
+ᖅᑯ > q q u
+ᖅᑰ > q q uː
+ᖅᑫ > q q a i̯
+ᖅᒃ > q q
+ᖕᖏ > ŋ ŋ i
+ᓐᖏ > ŋ ŋ i
+ᓐᖐ > ŋ ŋ iː
+ᓐᖑ > ŋ ŋ u
+ᓐᖒ > ŋ ŋ uː
+ᓐᖓ > ŋ ŋ a
+ᓐᖔ > ŋ ŋ aː
+a > a
+aa > aː
+i > i
+ii > iː
+u > u
+uu > uː
+b > b
+c > k
+ch > t͡ʃ
+d > d
+f > f
+g > ɣ
+h > h
+j > j
+k > k
+l > l
+ł > ɬ
+m > m
+n > n
+ng > ŋ
+nng > ŋ ŋ
+p > p
+q > q
+r > ʁ
+s > s
+š > ʃ
+sh > ʃ
+t > t
+v > v
+w > v
+x > k s
+y > j
+z > s
+ʼ > ʔ
+' > ʔ
+
+[post]
+// ʁ is a nasal before nasals
+ʁ > ɴ / _[mnŋ]
+
+[stress]
+final
+
+[symbols]
++ = plus

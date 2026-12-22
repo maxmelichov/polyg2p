@@ -1,0 +1,185 @@
+// Classical Syriac, vocalised (East Syriac points; the West Syriac vowels are accepted too), in the traditional eastern
+// pronunciation that keeps ā apart from ō. Letter values written from general knowledge, no source
+// opened; checked against the dev part of the gold (kaikki.org extract). Reads the vowel points: a word written without
+// them comes out as consonants.
+// Added: soft b g d k p t after a vowel when the dots are missing, long consonants after short vowels, vocal schwa.
+// Numbers: the Wiktionary entries and the Wiktionary translations, Classical Syriac and Aramaic in Syriac script
+// (ܚܕܥܣܪ 11, ܐܪܒܥܣܪ 14, ܥܣܪܝܢ 20, ܡܐܐ 100, ܡܐܬܝܢ 200); the vowel signs are ours.
+name = Classical Syriac
+alias = syc
+script = Syrc
+status = indicative
+decimal = ܢܘܼܩܙܵܐ
+thousands = ,
+
+[classes]
+GL = ܒ ܓ ܕ ܗ ܘ ܙ ܚ ܛ ܝ ܟ ܠ ܡ ܢ ܣ ܤ ܦ ܨ ܩ ܪ ܫ ܬ
+BG = ܒ ܓ ܕ ܟ ܦ ܬ
+BS = ḇ ḡ ḏ ḵ ɸ ṯ
+BGL = ܒ ܓ ܕ ܟ ܦ ܬ
+BGH = ƀ ǥ đ ƙ ƥ ƭ
+L = ܐ {GL} ܥ ḇ ḡ ḏ ḵ ṯ ɸ {BGH} ǧ č ž ĉ f
+VB = ܸ ܹ ܼ
+VM = ܲ ܵ ܸ ܹ ܰ ܳ ܶ ܺ ܽ
+VS = ܲ ܸ ܰ ܶ
+DM = ݂ ݁ ̰ ̮
+C = b d ɡ p t k q ʔ tˤ sˤ s z ʃ f v w j l m n r x ɣ θ ð h ʕ ħ
+FV = a ɛ e i o u ɑ
+
+[pre]
+// syame (plural dots), stray dots and tatweel
+̈ > 0
+̇ > 0
+̣ > 0
+ـ > 0
+̃ > ̰
+ܱ > ܲ
+ܴ > ܳ
+ܷ > ܶ
+ܻ > ܺ
+ܾ > ܽ
+݈ > ݇
+{BGL}ܼ > {BS}
+{VB}{DM} > {DM:2}{VB:1}
+{BGL}݁ > {BGH}
+݁ > 0
+// a letter under the line of occultation is silent
+{L}{DM}݇ > 0
+{L}݇ > 0
+݇ > 0
+// letters with a mark
+ܓ̰ > ǧ
+ܟ̰ > č
+ܨ̰ > ĉ
+ܙ̰ > ž
+ܫ̰ > ž
+ܦ̮ > f
+ܒ݂ > ḇ
+ܓ݂ > ḡ
+ܕ݂ > ḏ
+ܟ݂ > ḵ
+ܦ݂ > ɸ
+ܬ݂ > ṯ
+݂ > 0
+// silent endings: -aw(hy) "his", -(y) "your (f.)"
+ܘܗܝ > ܘ / _#
+ܘܝ > ܘ / ܲ_# | ܵ_# | ܰ_# | ܳ_#
+ܝ > 0 / [ḵܟƙ]_#
+// b g d k p t without a dot are soft after a long vowel; between a short vowel and a vowel they are long, so hard
+{BG} > {BS} / [ܹܼܵܿܳܺܽ]_ | ܹܝ_ | ܽܘ_ | ܺܝ_
+{BG} > {BS} / {VS}_# | {VS}_~({VM}|ܘܼ|ܘܿ|ܝܼ|ܽ)~#{L}
+{BGH} > {BG}
+{GL} > {GL}{GL} / {VS}_{VM} | {VS}_ܘ[ܼܿ] | {VS}_ܝܼ
+
+[map]
+ܐ > ʔ
+ܐ > 0 / [ܹܼܵܿܳܺܽ]_~{VM} | {L}_#
+ܒ > b
+ܓ > ɡ
+ܕ > d
+ܗ > h
+ܘ > w
+ܙ > z
+ܚ > ħ
+ܛ > tˤ
+ܝ > j
+ܟ > k
+ܠ > l
+ܡ > m
+ܢ > n
+ܣ > s
+ܤ > s
+ܥ > ʕ
+ܦ > p
+ܨ > sˤ
+ܩ > q
+ܪ > r
+ܫ > ʃ
+ܬ > t
+ḇ > v
+ḡ > ɣ
+ḏ > ð
+ḵ > x
+ṯ > θ
+ɸ > f
+f > f
+ܲ > a
+ܰ > a
+ܵ > ɑ
+ܳ > ɑ
+ܸ > ɛ
+ܶ > ɛ
+ܹ > e
+ܼ > i
+ܺ > i
+ܽ > u
+ܘܽ > u
+ܝܺ > i
+ܘܼ > u
+ܘܿ > o
+ܽܘ > u
+ܳܘ > ɑ w
+ܝܼ > i
+ܺܝ > i
+ܝܼ > ʔ i / #_
+ܝܼ > i j / _{VM}
+ܝ > 0 / ܹ_~{VM}
+
+[post]
+// a word does not start with two consonants, nor does a cluster of three stand inside it
+0 > a / #[wbdl]_{C}{C}
+0 > ə / #{C}_{C}
+0 > ə / {FV}{C}{C}_{C}
+
+[stress]
+-1 {FV} / _{C}#
+-2 {FV}
+last {FV}
+none
+
+[num]
+1: ܚܲܕ
+2: ܬܪܹܝܢ
+3: ܬܠܵܬ݂ܵܐ
+4: ܐܲܪܒܥܵܐ
+5: ܚܲܡܫܵܐ
+6: ܐܸܫܬܵܐ
+7: ܫܲܒ݂ܥܵܐ
+8: ܬܡܵܢܝܵܐ
+9: ܬܸܫܥܵܐ
+10: ܥܸܣܪܵܐ
+11: ܚܕ݂ܲܥܣܲܪ
+12: ܬܪܸܥܣܲܪ
+13: ܬܠܵܬܲܥܣܲܪ
+14: ܐܲܪܒܲܥܣܲܪ
+15: ܚܲܡܫܲܥܣܲܪ
+16: ܫܬܲܥܣܲܪ
+17: ܫܒܲܥܣܲܪ
+18: ܬܡܵܢܲܥܣܲܪ
+19: ܬܫܲܥܣܲܪ
+20: ܥܸܣܪܝܼܢ[ ܘ>>]
+30: ܬܠܵܬ݂ܝܼܢ[ ܘ>>]
+40: ܐܲܪܒܥܝܼܢ[ ܘ>>]
+50: ܚܲܡܫܝܼܢ[ ܘ>>]
+60: ܫܬܝܼܢ[ ܘ>>]
+70: ܫܲܒ݂ܥܝܼܢ[ ܘ>>]
+80: ܬܡܵܢܝܼܢ[ ܘ>>]
+90: ܬܸܫܥܝܼܢ[ ܘ>>]
+100: ܡܵܐܐ[ ܘ>>]
+200: ܡܵܐܬ݂ܹܝܢ[ ܘ>>]
+300: ܬܠܵܬ݂ܡܵܐܐ[ ܘ>>]
+400: ܐܲܪܒܲܥܡܵܐܐ[ ܘ>>]
+500: ܚܲܡܸܫܡܵܐܐ[ ܘ>>]
+600: ܫܸܬ݂ܡܵܐܐ[ ܘ>>]
+700: ܫܒ݂ܲܥܡܵܐܐ[ ܘ>>]
+800: ܬܡܵܢܹܡܵܐܐ[ ܘ>>]
+900: ܬܫܲܥܡܵܐܐ[ ܘ>>]
+1000: ܐܲܠܦܵܐ[ ܘ>>]
+2000: << ܐܲܠܦܝܼܢ[ ܘ>>]
+
+[words]
+ܐܲܠܵܗܵܐ ʔalˈɑhɑ
+ܐܰܠܳܗܳܐ ʔalˈɑhɑ
+
+[clitics]
+ܕ ܒ ܠ ܘ

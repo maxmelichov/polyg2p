@@ -1,0 +1,150 @@
+// Old Polish, the late stage (15th century), in the normalized spelling of dictionaries and Wiktionary (modern Polish letters,
+// not the spellings of the manuscripts).
+// Sources: Wikipedia "Old Polish" (consonants, vowels, loss of length, accent); Wiktionary (notation, numerals).
+// Soft t͡ɕ d͡ʑ ɕ ʑ and rz [r̝] are in place, c dz cz sz ż l are still soft [t͡sʲ d͡zʲ t͡ʃʲ ʃʲ ʒʲ lʲ], ł is [ɫ], nasal ę ą [æ̃ ɑ̃], ó [o].
+// What the spelling does not show: the old long a and e, by then [ɒ e]. The file writes them where the source gives a rule:
+// before a final voiced consonant (pan, naród), in contracted -anie -enie, -nia, -ija and in -arz.
+// Stress on the first syllable (fixed initial stress of the 14th and 15th centuries).
+name = Old Polish
+alias = opl pl-old
+script = Latn
+thousands = ,
+gold = wikt_zlw-opl
+
+[classes]
+V = a e i o u y ą ę ó
+D = b d ɡ v z ʒʲ ʑ d͡zʲ d͡ʑʲ bʲ vʲ zʲ dʲ ɡʲ
+T = p t k f s ʃʲ ɕ t͡sʲ t͡ɕʲ pʲ fʲ sʲ tʲ kʲ
+OD = b d ɡ z ʒʲ ʑ d͡zʲ d͡ʑʲ bʲ zʲ dʲ ɡʲ
+OT = p t k f s x ʃʲ ɕ t͡sʲ t͡ɕʲ t͡ʃʲ pʲ fʲ sʲ xʲ
+
+[pre]
+ø > ą
+ꟁ > ą
+v > w
+é > e
+á > a
+x > ks
+
+[map]
+a > a
+a > ɒ / _(b|d|g|z|ż|w|r|rz|n|l|ł|dz|j)# | ni_# | (i|y)j_#
+ą > ɑ̃
+b > b
+bi > bʲ / _{V}
+b > bʲ / _i
+c > t͡sʲ
+ch > x
+ci > t͡ɕʲ / _{V}
+c > t͡ɕʲ / _i
+cz > t͡ʃʲ
+ć > t͡ɕʲ
+d > d
+dz > d͡zʲ
+dzi > d͡ʑʲ / _{V}
+dz > d͡ʑʲ / _i
+dź > d͡ʑʲ
+dż > d͡ʒʲ
+e > ɛ
+e > e / _j#
+ew > ɛfʲ / {V}{*}*_# | (r|k|b)r_#
+ę > æ̃
+f > f
+fi > fʲ / _{V}
+f > fʲ / _i
+g > ɡ
+gi > ɡ / _{V}
+h > x
+i > i
+j > j
+k > k
+ki > k / _{V}
+l > lʲ
+li > lʲ / _{V}
+ł > ɫ
+m > m
+mi > mʲ / _{V}
+m > mʲ / _i
+n > n
+ni > ɲ / _{V}
+n > ɲ / _i
+ń > ɲ
+o > ɔ
+ó > o
+p > p
+pi > pʲ / _{V}
+p > pʲ / _i
+q > k
+r > r
+rz > r̝
+rz > rz / #ba_o#         // barzo
+s > s
+si > ɕ / _{V}
+s > ɕ / _i
+sz > ʃʲ
+ś > ɕ
+t > t
+u > u
+w > v
+wi > vʲ / _{V}
+w > vʲ / _i
+y > i
+z > z
+zi > ʑ / _{V}
+z > ʑ / _i
+ź > ʑ
+ż > ʒʲ
+
+[post]
+// the endings -anie -enie are contracted: closed e
+aɲɛ > aɲe / _#
+ɛɲɛ > ɛɲe / _#
+s > ɕ / _(t͡ɕʲ|ɲ|vʲ)
+z > ʑ / _(d͡ʑʲ|ɲ)
+v > f / {OT}_
+vʲ > fʲ / {OT}_
+{D} > {T} / _#
+{D} << {T} / _{OT}
+{T} << {D} / _{OD}
+t͡ʃʲ > d͡ʒʲ / _{OD}
+
+[stress]
+initial
+
+[clitics]
+i a w z ku na do od po przez przed za o u nad pod bez się nie że iż
+
+// 11, 13, 14, 16-19 follow the attested dwanaście, piętnaście; the plural of tysiąc is not attested in the sources: left uninflected
+[num]
+%main
+0: nic
+1: jeden
+2: dwa
+3: trzy
+4: cztery
+5: pięć
+6: sześć
+7: siedm
+8: ośm
+9: dziewięć
+10: dziesięć
+11: jedennaście
+12: dwanaście
+13: trzynaście
+14: czternaście
+15: piętnaście
+16: szesnaście
+17: siedmnaście
+18: ośmnaście
+19: dziewiętnaście
+20: dwadzieścia[ >>]
+30: trzydzieści[ >>]
+40: czterdzieści[ >>]
+50: <<dziesiąt[ >>]
+100: sto[ >>]
+200: dwieście[ >>]
+300: trzysta[ >>]
+400: czterysta[ >>]
+500: <<set[ >>]
+1000: tysiąc[ >>]
+2000: << tysiąc[ >>]

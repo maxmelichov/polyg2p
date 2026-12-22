@@ -1,0 +1,151 @@
+// Southern (Kolyma, Forest) Yukaghir, Cyrillic spelling of U. Ado: ҕ [ʁ], ҥ [ŋ], х [q], дь [d͡ʑ], ль нь palatal, long vowels
+// doubled. After the first syllable a short open э or о is reduced to [ə], unless the word is two short open syllables.
+// Stress: the last heavy syllable (long vowel, diphthong, closed), else the second one.
+// Sources: Wikipedia "Southern Yukaghir language" (after Maslova 2003); Chan, Numeral Systems (I. Nagasaki, 2019; number words).
+name = Southern Yukaghir
+alias = yux-kolyma
+script = Cyrl
+gold = yux_cyrl_narrow
+decimal = запятай
+minus = минус
+
+[classes]
+v = а и о ө у э ы е ё ю я
+c = б в г ҕ д ж з й к л м н ҥ п р с т ф х ц ч ш щ ь
+N = a aː e eː i iː ɪ o oː ø øː u uː ə ɨ ɨː ie̯ uø̯
+S = a e i ɪ o ø u ə ɨ
+L = aː eː iː oː øː uː ɨː ie̯ uø̯
+C = p b t d t͡ɕ d͡ʑ k ɡ q ʁ m n ɲ ŋ w f s z ʃ ʒ x l ʎ r j t͡s fʲ i̯ u̯
+
+[pre]
+ӈ > ҥ
+ң > ҥ
+ғ > ҕ
+
+[map]
+а > a
+аа > aː
+б > b
+б > w / {v}_{v} | {v}_#
+в > w
+г > ɡ
+ҕ > ʁ
+д > d
+дь > d͡ʑ
+дьдь > d͡ʑ d͡ʑ
+е > e
+е > j e / #_ | {v}_ | [ъь]_
+ё > o
+ё > j o / #_ | {v}_ | [ъь]_
+ж > ʒ
+з > z
+и > ɪ
+и > i / (дь|ч)_
+ии > iː
+иэ > ie̯
+й > j
+й > i̯ / {v}_{c} | {v}_#
+к > k
+л > l
+ль > ʎ
+лль > ʎ ʎ
+льль > ʎ ʎ
+м > m
+н > n
+нь > ɲ
+ннь > ɲ ɲ
+ҥ > ŋ
+о > o
+оо > oː
+оу > o u̯
+ө > ø
+өө > øː
+өу > ø u̯
+п > p
+р > r
+с > s
+т > t
+у > u
+уу > uː
+уө > uø̯
+ф > f
+ф > fʲ / _[еиюяё]
+х > q
+ц > t͡s
+ч > t͡ɕ
+ш > ʃ
+щ > ʃ
+ъ > 0
+ы > ɨ
+ыы > ɨː
+ь > 0
+э > e
+ээ > eː
+ю > u
+ю > j u / #_ | {v}_ | [ъь]_
+я > a
+я > j a / #_ | {v}_ | [ъь]_
+
+[post]
+// the last open short e, o is reduced except in words of two short open syllables; a middle one after a heavy syllable
+e > ə / {N}{C}*{N}{C}+_# | {L}{C}+_# | {S}{C}{C}+_#
+o > ə / {N}{C}*{N}{C}+_# | {L}{C}+_# | {S}{C}{C}+_#
+e > ə / #{C}*{L}{C}+_{C}{N} | #{C}*{S}{C}{C}+_{C}{N}
+o > ə / #{C}*{L}{C}+_{C}{N} | #{C}*{S}{C}{C}+_{C}{N}
+
+[stress]
+last {L}
+last / _i̯ | _u̯
+last / _{C}#
+last / _{C}{C}
+2
+
+[num]
+%main
+0: ноль
+1: иркээй
+2: атахлоой
+3: йаалоой
+4: илэклоой
+5: ньэҕанбоой
+6: маалоой
+7: пуркийоой
+8: малҕилэклоой
+9: куниркильдьоой
+10: кунэльоой
+11: кунэ >%teen> будээ
+20: <%attr< кунэль[ >>]
+100: сто[ >>]
+200: <%attr< сто[ >>]
+1000: тысяча[ >>]
+2000: <%attr< тысяча[ >>]
+1000000: миллион[ >>]
+2000000: <%attr< миллион[ >>]
+%teen
+1: ирки
+2: атахул
+3: йаал
+4: илукул
+5: ньэҕанбоодьэ
+6: маалоол
+7: пурки
+8: малҕилэкул
+9: куниркильдьоол
+%attr
+1: иркин
+2: атахун
+3: йаан
+4: илэкун
+5: ньэҕанбоодьэ
+6: маалун
+7: пуркин
+8: малҕилэкун
+9: куниркильбоодьэ
+10: кунэль
+11: кунэ >%teen> будээ
+20: <%attr< кунэль[ >%attr>]
+100: сто[ >%attr>]
+200: <%attr< сто[ >%attr>]
+
+[symbols]
++ = плюс

@@ -1,0 +1,110 @@
+// Na'vi (Paul Frommer, 2009). It has no ISO 639 code; the private-use tag art-x-navi is used.
+// Sources: Wikipedia "Na'vi grammar" (letters with their sounds, both spellings, diphthongs); numbers from Wikibooks "Na'vi/Numbers".
+// px tx kx ejectives, ts [ts], ng [ŋ], ' [ʔ], ä [æ], ì [ɪ], e [ɛ], rr ll syllabic, r [ɾ], y [j]. The spelling with c g x for ts ng is not read.
+// The stress is distinctive (túte, tuté) and normally not written: only a written acute gives a stress mark.
+// The numbers are octal: 8 vol, 64 zam, 512 vozam, 4096 zazam.
+name = Na'vi
+alias = navi
+script = Latn
+thousands = ,
+status = unmeasured
+apostrophe = ʼ always
+
+[classes]
+V = a ä e i ì o u á é í ó ú
+
+[map]
+a > a
+á > ˈa
+ä > æ
+e > ɛ
+é > ˈɛ
+f > f
+h > h
+i > i
+í > ˈi
+ì > ɪ
+î > ˈɪ
+k > k
+kx > kʼ
+l > l
+ll > l̩
+m > m
+n > n
+ng > ŋ
+o > o
+ó > ˈo
+p > p
+px > pʼ
+r > ɾ
+rr > r̩
+ŕr > ˈr̩
+s > s
+t > t
+ts > t͡s
+tx > tʼ
+u > u
+ú > ˈu
+v > v
+w > w
+y > j
+z > z
+ʼ > ʔ
+
+[stress]
+none
+
+[num]
+// stress as marked in Wikibooks "Na'vi/Numbers" (î: stressed ì); no word for zero was found
+%main
+0: 0
+1: ʼaw
+2: múne
+3: pxey
+4: tsìng
+5: mrr
+6: púkap
+7: kínä
+8/8: vo>%one>
+16: mévol
+17/16: mevo>%one>
+24: pxévol
+25/24: pxevo>%one>
+32: tsîvol
+33/32: tsìvo>%one>
+40: mŕrvol
+41/40: mrrvo>%one>
+48: púvol
+49/48: puvo>%one>
+56: kívol
+57/56: kivo>%one>
+64: zam[ >>]
+128/64: <%mul<zam[ >>]
+512: vózam[ >>]
+1024/512: <%pre<vozam[ >>]
+4096: zazam[ >>]
+8192/4096: <%pre<zazam[ >>]
+%mul
+2: mé
+3: pxé
+4: tsî
+5: mŕr
+6: pú
+7: kí
+%pre
+1: ʼaw
+2: me
+3: pxe
+4: tsì
+5: mrr
+6: pu
+7: ki
+%one
+0: l
+1: láw
+2: mún
+3: péy
+4: sîng
+5: mŕr
+6: fú
+7: hín

@@ -1,4 +1,4 @@
-"""Throughput: polyg2p CLI vs espeak (phonemizer, as BlueTTS calls it), single core."""
+"""Throughput: polyg2p CLI vs espeak (through phonemizer), single core."""
 import os
 SRC = os.environ.get("POLYG2P_SRC", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "sources"))
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")

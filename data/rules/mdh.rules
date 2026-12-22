@@ -1,0 +1,180 @@
+// Maguindanaon (Maguindanao), the variety of the published word lists (l kept, not r).
+// Sources: Wikipedia "Maguindanao language" (phonology, numerals); omniglot.com, numbers in Maguindanao.
+// What the spelling does not show: e is ə (e and o of loans are written i and u). Stress is on the penult, on the last
+// syllable when the penult is ə.
+name = Maguindanaon
+alias = maguindanao mdh-ph
+script = Latn
+gold = mdh_latn_broad
+status = indicative
+apostrophe = ʼ
+decimal = puntu
+thousands = ,
+minus = minus
+
+[classes]
+V = a e i o u á é í ó ú à è ì ò ù â ê î ô û
+C = b c d f g h j k l m n ñ p q r s t v w x y z
+P = b d ɡ k l m n ŋ ɲ p ɾ r s t h j w ʔ t͡s t͡ʃ d͡ʒ
+VP = a e ɛ i o u ə ɨ ɪ ʊ
+
+[map]
+a > a
+i > i
+u > u
+á > ˈa
+í > ˈi
+ó > ˈo
+ú > ˈu
+à > a ʔ
+è > e ʔ
+ì > i ʔ
+ò > o ʔ
+ù > u ʔ
+â > ˈa ʔ
+ê > ˈe ʔ
+î > ˈi ʔ
+ô > ˈo ʔ
+û > ˈu ʔ
+b > b
+bb > b
+c > k
+c > s / _[eiéí]
+cc > k
+ck > k
+d > d
+dd > d
+dy > d͡ʒ / #_ | n_{V} | u_{V}
+f > p
+ff > p
+g > ɡ
+gg > ɡ
+gg > ɡ ɡ / #pa_ | #ma_
+gu > ɡ / _[eiéí]
+ngu > ŋ ɡ / _[eiéí]~{V}
+h > h
+k > k
+kk > k
+l > l
+ll > l j / {V}_{V}
+ll > l
+m > m
+mm > m
+n > n
+n > ŋ / _[kgqx] | _c~[eihéí]
+nn > n
+ñ > ɲ
+ng > ŋ
+ng > ŋ ɡ / _r | #i_l
+ngg > ŋ ɡ
+p > p
+ph > p / #_
+pp > p
+q > k
+qu > k / _[eiéí]
+qu > k w / _[aoáó]
+r > ɾ
+rr > ɾ
+s > s
+ss > s
+sh > s
+t > t
+tt > t
+th > t / #_ | _#
+v > b
+w > w
+x > k s
+x > s / #_
+y > j
+y > i / {C}_# | {C}_{C} | #_{C}
+zz > s
+- > 0
+- > ʔ / {C}_{V}
+ʼ > ʔ
+ʼ > 0 / #_ | {V}_[yg]# | {V}_ng#
+e > ə
+é > ˈe
+j > d͡ʒ
+o > o
+z > z
+ts > t͡s
+ch > t͡ʃ
+i > j / #g_a
+ww > w
+
+[post]
+0 > ʔ / #_{VP} | a_a
+
+[stress]
+penult [aiueo]
+final
+
+[clitics]
+su sa na a u i nu
+
+[words]
+km kilumˈitɾu
+kg kˈilu
+
+[num]
+0: siru
+1: isa
+2: dua
+3: telu
+4: pat
+5: lima
+6: nem
+7: pitu
+8: walu
+9: siaw
+10: sapulu[ enggu >>]
+20: << pulu[ enggu >>]
+100: magatus[ enggu >>]
+200: << gatus[ enggu >>]
+1000: sangibu[ enggu >>]
+2000: << ngibu[ enggu >>]
+1000000: << milyun[ enggu >>]
+
+[symbols]
+% = pursintu
+& = enggu
++ = enggu
+€ = yuru
+$ = dular
+£ = pawnd
+₱ = pisu
+° = digri
+= = magidsan sa
+
+[abbrev]
+dr = doktor
+sto = santo
+sta = santa
+
+[letters]
+a = ej
+b = bi
+c = si
+d = di
+e = i
+f = ef
+g = d͡ʒi
+h = ejt͡ʃ
+i = aj
+j = d͡ʒej
+k = kej
+l = el
+m = em
+n = en
+o = o
+p = pi
+q = kju
+r = aɾ
+s = es
+t = ti
+u = ju
+v = vi
+w = dobolju
+x = eks
+y = waj
+z = zi

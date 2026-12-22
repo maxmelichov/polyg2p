@@ -1,0 +1,162 @@
+// Haitian Creole in the official spelling of 1979 (IPN, now of the Akademi Kreyòl Ayisyen): one letter or digraph, one sound.
+// Letter values written from general knowledge, no source opened; checked against the dev part of
+// hat_latn_broad.
+// an en on are nasal vowels before a consonant or at the end; àn èn òn, oun, in and a doubled n keep the consonant.
+// r is the voiced velar ɣ; where it became w the spelling writes w (gwo, wouj). Stress is weak and final.
+// Numbers: 0 to 100, 1000 and the powers of ten (di mil 10,000) from UniNum, Google's table of number names (Ritchie
+// et al. 2019, Numeralbank copy); 1 is youn as in the Wiktionary translations of the English number words (en in
+// counting); milya 10⁹ as in the FLORES-200 sentences. 200 to 999,999 by multiplication from the same words.
+name = Haitian Creole
+alias = hat ht-ht
+script = Latn
+gold = hat_latn_broad
+decimal = vigil
+minus = mwens
+
+[classes]
+V = a e è i o ò u à y w é ê î ô
+W = a e è i o ò u à é ê
+C = b d f g j k l m n p r s t v w z h
+
+[map]
+a > a
+à > a
+an > ã / _~{W}
+b > b
+c > k
+c > s / _[ei]
+ch > ʃ
+d > d
+dj > d͡ʒ
+e > e
+é > e
+è > ɛ
+ê > ɛ
+en > ɛ̃ / _~{W}
+f > f
+g > ɡ
+gh > ɡ
+h > h
+i > i
+î > i
+j > ʒ
+k > k
+l > l
+m > m
+n > n
+ng > ŋ / [iu]_#
+n > ŋ / [iu]_[gk]
+o > o
+ô > o
+ò > ɔ
+on > ɔ̃ / _~{W}
+ou > u
+p > p
+q > k
+r > ɣ
+s > s
+t > t
+tch > t͡ʃ
+u > u
+u > y / #m_# | #d_#
+ui > ɥi
+ui > wi / w_
+v > v
+w > w
+x > ks
+y > j
+y > i / {C}_{C}
+z > z
+
+[post]
+' > 0
+
+[stress]
+-1
+
+[words]
+oungan ũɡˈã
+oun ˈũ
+
+[clitics]
+yon yo li nou ou mwen m w l n y k t s ki ke nan a la an lan de pou ak e ap te pa si men sou
+
+[num]
+0: zewo
+1: youn
+2: de
+3: twa
+4: kat
+5: senk
+6: sis
+7: sèt
+8: uit
+9: nèf
+10: dis
+11: onz
+12: douz
+13: trèz
+14: katòz
+15: kenz
+16: sèz
+17: disèt
+18: dizuit
+19: diznèf
+20: ven
+21: venteyen
+22: venn>>
+28: ventuit
+29: ventnèf
+30: trant
+31: tranteyen
+32: trann>>
+38: trantuit
+39: trantnèf
+40: karant
+41: karanteyen
+42: karann>>
+48: karantuit
+49: karantnèf
+50: senkant
+51: senkanteyen
+52: senkann>>
+58: senkantuit
+59: senkantnèf
+60: swasant
+61: swasanteyen
+62: swasann>>
+68: swasantuit
+69: swasantnèf
+70: swasanndis
+71/60: swasann>>
+80/60: katreven
+81/80: katrevenen
+82/80: katreven>>
+90/80: katreven>>
+100: san[ >>]
+200: << san[ >>]
+1000: mil[ >>]
+2000: <%m< mil[ >>]
+1000000: yon milyon[ >>]
+2000000: <%m< milyon[ >>]
+1000000000: yon milya[ >>]
+2000000000: <%m< milya[ >>]
+%m
+0: =%main=
+10: di
+11: =%main=
+
+[symbols]
+% = pou san
+& = ak
++ = plis
+€ = ewo
+$ = dola
+£ = liv
+@ = awobaz
+° = degre
+= = egal
+
+[abbrev]
+dr = doktè
+elatriye = elatriye

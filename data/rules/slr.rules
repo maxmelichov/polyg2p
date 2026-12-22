@@ -1,0 +1,127 @@
+// Salar (Qinghai, Xunhua), in the Turkic-based Latin spelling that Wiktionary and Salar speakers use online (there is no
+// official script). Written from published descriptions: en.wikipedia.org/wiki/Salar_language (phoneme tables, romanizations).
+// The spelling does not show: b d g are voiceless [p t k] and p t k ç aspirated at the start of a word; final q k are the
+// fricatives χ x; ğ is uvular ʁ in back words and ɣ in front ones; a voiceless stop after a vowel at the end of a syllable
+// is preaspirated (otta oʰtɑ). The dialects differ much in the vowels. ı is written ɨ, as in the Wiktionary transcriptions
+// (ɯ in the table). Stress: last syllable.
+name = Salar
+alias = salar slr-latn
+script = Latn
+thousands = ,
+gold = slr_latn_broad slr_latn_narrow
+
+[classes]
+BV = a ı o u
+FV = e i ö ü ä
+CC = b c ç d f g ğ h j k l m n ñ p q r s ş ʂ t v w x y z
+V = ɑ æ e i ɨ o ø u y
+
+[pre]
+ň > ñ
+ŋ > ñ
+š > ş
+
+[map]
+a > ɑ
+ä > æ
+b > b
+b > p / #_ | _#
+c > d͡ʑ
+cc > d͡ʑ
+ç > t͡ɕ
+çç > ʰt͡ɕ
+d > d
+d > t / #_ | _#
+dd > t
+d > t / [şsxğ]_
+e > e
+f > f
+g > ɣ / [nm]_üsi# | {FV}_# | {FV}_[mln]
+g > ɡ / [nñ]_
+g > k
+gg > k
+ğ > ʁ / _{CC}*{BV} | {BV}{CC}*_
+ğ > ɣ
+h > h
+ı > ɨ
+i > i
+j > ʒ
+k > kʰ / #_
+k > x / _#
+k > k
+l > l
+m > m
+n > n
+n > n / _güsi# | _qusı#
+n > ŋ / _[gkq]
+ñ > ŋ
+o > o
+ö > ø
+p > pʰ / #_
+p > p
+pp > ʰp
+q > q
+q > χ / {BV}_# | {FV}_#
+q > ʁ / [nm]_usı#
+r > r
+s > s
+ss > ʰs
+ş > ʃ
+ʂ > ʂ
+t > tʰ
+t > ʰt / _#
+t > h / _l
+t > ʰt / _q | _k | _g
+tt > ʰt
+u > u
+ü > y
+v > v
+w > w
+x > χ / _{CC}*{BV} | {BV}{CC}*_
+x > x
+y > j
+z > z
+
+[stress]
+mono = yes
+final
+
+[words]
+protsent prot͡sˈent
+million miljˈon
+milliard miljˈɑrd
+
+[clitics]
+ma
+
+[symbols]
+% = protsent
+& = ma
+
+[num]
+0: ling
+1: bir
+2: işgi
+3: üş
+4: döt
+5: beş
+6: altı
+7: yide
+8: sekis
+9: doqus
+10: on[ >>]
+20: yigirme[ >>]
+30: ottus[ >>]
+40: qırıq[ >>]
+50: elli[ >>]
+60: atmış[ >>]
+70: yetmiş[ >>]
+80: seksen[ >>]
+90: doxsan[ >>]
+100: yüz[ >>]
+200: << yüz[ >>]
+1000: miñ[ >>]
+2000: << miñ[ >>]
+1000000: << million[ >>]
+1000000000: << milliard[ >>]
+1000000000000: << trillion[ >>]

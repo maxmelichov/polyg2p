@@ -1,0 +1,142 @@
+// Cook Islands Māori (te reo Māori Kūki ʻĀirani), Rarotongan.
+// Sources: Wikipedia "Cook Islands Māori" (phonology, writing); omniglot.com, numbers in Rarotongan.
+// The spelling with macrons and the glottal stop (ʻ amata) is phonemic; everyday texts often leave both out.
+name = Cook Islands Māori
+alias = rarotongan rar-ck
+script = Latn
+status = unmeasured
+apostrophe = ʻ
+decimal = poini
+thousands = ,
+minus = tango
+
+[classes]
+V = a e i o u ā ē ī ō ū á é í ó ú
+L = aː eː iː oː uː
+S = i̯ u̯ e̯ o̯
+N = a e i o u aː eː iː oː uː
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+ā > aː
+ē > eː
+ī > iː
+ō > oː
+ū > uː
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+// falling diphthongs, one syllable; three vowels are read from the left (ai-a, au-i)
+ai > a i̯
+āi > aː i̯
+ae > a e̯
+āe > aː e̯
+ao > a o̯
+āo > aː o̯
+au > a u̯
+āu > aː u̯
+ei > e i̯
+ēi > eː i̯
+eu > e u̯
+ēu > eː u̯
+oi > o i̯
+ōi > oː i̯
+ou > o u̯
+ōu > oː u̯
+f > f
+h > h
+k > k
+m > m
+n > n
+ng > ŋ
+p > p
+r > ɾ
+t > t
+v > v
+s > s
+ʻ > ʔ
+b > p
+c > k
+d > t
+g > k
+j > t
+l > ɾ
+q > k
+w > v
+x > k
+y > i
+z > t
+- > 0
+
+[stress]
+// the last syllable when it is long or a diphthong, else the one before it (the mora next to the last)
+final {L}
+final / _{S}#
+penult
+
+[clitics]
+te i e o a ko ki ē ma
+
+[words]
+km kilomˈita
+kg kˈiro
+
+[num]
+0: kore
+1: taʻi
+2: rua
+3: toru
+4: ʻā
+5: rima
+6: ono
+7: ʻitu
+8: varu
+9: iva
+10: taʻi ngaʻuru[ mā >>]
+20: << ngaʻuru[ mā >>]
+100: << ʻānere[ >%r>]
+1000: << tauatini[ >%r>]
+1000000: << mirioni[ >%r>]
+%r
+0: mā =%main=
+10: e =%main=
+
+[symbols]
+% = pasene
+& = ē
+$ = tāra
+€ = euro
+
+[letters]
+a = ej
+b = bi
+c = si
+d = di
+e = i
+f = ef
+g = d͡ʒi
+h = ejt͡ʃ
+i = aj
+j = d͡ʒej
+k = kej
+l = el
+m = em
+n = en
+o = ow
+p = pi
+q = kju
+r = ar
+s = es
+t = ti
+u = ju
+v = vi
+w = dabolju
+x = eks
+y = waj
+z = zi

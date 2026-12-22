@@ -8,6 +8,7 @@ pub(super) fn lang(l: Lang) -> Option<&'static UnitLang> {
         Lang::Hu => &HU,
         Lang::El => &EL,
         Lang::Et => &ET,
+        Lang::Lt => &LT,
         Lang::Lv => &LV,
         Lang::Sq => &SQ,
         Lang::Az => &AZ,
@@ -664,30 +665,40 @@ const MN: UnitLang = UnitLang {
     form: invariant,
 };
 
-/// Armenian (Latin symbols only: the Armenian abbreviations take hyphenated case endings): the noun stays in the singular
+/// Armenian (the Armenian symbols are those of the CLDR; `norm::unit_after` joins hyphenated case endings): the noun stays in the singular
 /// after a number. `km/h` is left out (the denominator comes first: `ժամում`).
 const HY: UnitLang = UnitLang {
     units: &[
         "km²=քառակուսի կիլոմետր",
+        "կմ²=քառակուսի կիլոմետր",
         "m²=քառակուսի մետր",
+        "մ²=քառակուսի մետր",
         "cm²=քառակուսի սանտիմետր",
         "m³=խորանարդ մետր",
         "cm³=խորանարդ սանտիմետր",
         "km=կիլոմետր",
+        "կմ=կիլոմետր",
         "cm=սանտիմետր",
+        "սմ=սանտիմետր",
         "mm=միլիմետր",
+        "մմ=միլիմետր",
         "µm=միկրոմետր",
         "nm=նանոմետր",
         "m=մետր",
+        "մ=մետր",
         "kg=կիլոգրամ",
+        "կգ=կիլոգրամ",
         "mg=միլիգրամ",
+        "մգ=միլիգրամ",
         "µg=միկրոգրամ",
         "g=գրամ",
+        "գ=գրամ",
         "ml=միլիլիտր",
         "cl=սանտիլիտր",
         "dl=դեցիլիտր",
         "hl=հեկտոլիտր",
         "l=լիտր",
+        "լ=լիտր",
         "ha=հեկտար",
         "min=րոպե",
         "h=ժամ",
@@ -723,30 +734,40 @@ const HY: UnitLang = UnitLang {
     form: invariant,
 };
 
-/// Georgian (Latin symbols only: the Georgian abbreviations take hyphenated case endings): the noun is the nominative
+/// Georgian (the Georgian symbols are those of the CLDR; `norm::unit_after` joins hyphenated case endings): the noun is the nominative
 /// singular after a number. `km/h` is left out (`საათში` follows the number).
 const KA: UnitLang = UnitLang {
     units: &[
         "km²=კვადრატული კილომეტრი",
+        "კმ²=კვადრატული კილომეტრი",
         "m²=კვადრატული მეტრი",
+        "მ²=კვადრატული მეტრი",
         "cm²=კვადრატული სანტიმეტრი",
         "m³=კუბური მეტრი",
         "cm³=კუბური სანტიმეტრი",
         "km=კილომეტრი",
+        "კმ=კილომეტრი",
         "cm=სანტიმეტრი",
+        "სმ=სანტიმეტრი",
         "mm=მილიმეტრი",
+        "მმ=მილიმეტრი",
         "µm=მიკრომეტრი",
         "nm=ნანომეტრი",
         "m=მეტრი",
+        "მ=მეტრი",
         "kg=კილოგრამი",
+        "კგ=კილოგრამი",
         "mg=მილიგრამი",
+        "მგ=მილიგრამი",
         "µg=მიკროგრამი",
         "g=გრამი",
+        "გ=გრამი",
         "ml=მილილიტრი",
         "cl=სანტილიტრი",
         "dl=დეცილიტრი",
         "hl=ჰექტოლიტრი",
         "l=ლიტრი",
+        "ლ=ლიტრი",
         "ha=ჰექტარი",
         "min=წუთი",
         "h=საათი",
@@ -780,4 +801,63 @@ const KA: UnitLang = UnitLang {
     range: "",
     times: "",
     form: invariant,
+};
+
+/// Lithuanian: 1, 21 the nominative singular; 2-9, 22 the nominative plural; 10-20, 30 the genitive plural; a decimal
+/// the genitive singular.
+fn lt_form(num: &str, forms: usize) -> usize {
+    let whole: String = num.chars().filter(|c| *c != '.' && *c != ' ').collect();
+    let f = match whole.parse::<u128>() {
+        Err(_) => 3,
+        Ok(n) if n % 10 == 0 || (11..=19).contains(&(n % 100)) => 2,
+        Ok(n) if n % 10 == 1 => 0,
+        Ok(_) => 1,
+    };
+    f.min(forms.saturating_sub(1))
+}
+
+/// Lithuanian. Masculine units only: the engine reads the numerals 1 and 2 in the masculine.
+const LT: UnitLang = UnitLang {
+    units: &[
+        "km/h=kilometras per valandą,kilometrai per valandą,kilometrų per valandą,kilometro per valandą",
+        "km/val=kilometras per valandą,kilometrai per valandą,kilometrų per valandą,kilometro per valandą",
+        "m/s=metras per sekundę,metrai per sekundę,metrų per sekundę,metro per sekundę",
+        "km²=kvadratinis kilometras,kvadratiniai kilometrai,kvadratinių kilometrų,kvadratinio kilometro",
+        "m²=kvadratinis metras,kvadratiniai metrai,kvadratinių metrų,kvadratinio metro",
+        "m³=kubinis metras,kubiniai metrai,kubinių metrų,kubinio metro",
+        "cm²=kvadratinis centimetras,kvadratiniai centimetrai,kvadratinių centimetrų,kvadratinio centimetro",
+        "cm³=kubinis centimetras,kubiniai centimetrai,kubinių centimetrų,kubinio centimetro",
+        "km=kilometras,kilometrai,kilometrų,kilometro",
+        "cm=centimetras,centimetrai,centimetrų,centimetro",
+        "mm=milimetras,milimetrai,milimetrų,milimetro",
+        "µm=mikrometras,mikrometrai,mikrometrų,mikrometro",
+        "nm=nanometras,nanometrai,nanometrų,nanometro",
+        "m=metras,metrai,metrų,metro",
+        "kg=kilogramas,kilogramai,kilogramų,kilogramo",
+        "mg=miligramas,miligramai,miligramų,miligramo",
+        "µg=mikrogramas,mikrogramai,mikrogramų,mikrogramo",
+        "g=gramas,gramai,gramų,gramo",
+        "ml=mililitras,mililitrai,mililitrų,mililitro",
+        "dl=decilitras,decilitrai,decilitrų,decilitro",
+        "l=litras,litrai,litrų,litro",
+        "ha=hektaras,hektarai,hektarų,hektaro",
+        "kB=kilobaitas,kilobaitai,kilobaitų,kilobaito",
+        "MB=megabaitas,megabaitai,megabaitų,megabaito",
+        "GB=gigabaitas,gigabaitai,gigabaitų,gigabaito",
+        "TB=terabaitas,terabaitai,terabaitų,terabaito",
+        "kW=kilovatas,kilovatai,kilovatų,kilovato",
+        "MW=megavatas,megavatai,megavatų,megavato",
+        "GW=gigavatas,gigavatai,gigavatų,gigavato",
+        "W=vatas,vatai,vatų,vato",
+        "V=voltas,voltai,voltų,volto",
+        "Hz=hercas,hercai,hercų,herco",
+        "kHz=kilohercas,kilohercai,kilohercų,kiloherco",
+        "MHz=megahercas,megahercai,megahercų,megaherco",
+        "GHz=gigahercas,gigahercai,gigahercų,gigaherco",
+        "dB=decibelas,decibelai,decibelų,decibelo",
+        "°C=laipsnis Celsijaus,laipsniai Celsijaus,laipsnių Celsijaus,laipsnio Celsijaus",
+    ],
+    range: "iki",
+    times: "kartus",
+    form: lt_form,
 };

@@ -1,0 +1,80 @@
+// Sogdian, in the normalised transcription of the grammars (βaγa, əspənē, xšēwan, čan). The letter-by-letter transliteration of
+// the Sogdian, Manichaean and Syriac scripts (ʾsp, βγʾ) is not read: it does not write the vowels.
+// Sounds: https://en.wikipedia.org/wiki/Sogdian_language (tables): β γ δ θ are fricatives, z ž, č tʃ, ə and ɨ, the vowels a e i o u long and short,
+// rhotacised əʳ iʳ uʳ; c, q k, ᵊ ə and the nasal vowels ã ā̃ are read from other transcriptions (general knowledge, no source opened).
+// Stress after the same page: a stem with a long vowel or diphthong ("heavy") is stressed on the stem, any other word on the ending.
+// Which vowel of a heavy stem it is, is an assumption: the first long one; words without one have it on the last syllable.
+// Numbers are not read.
+name = Sogdian
+script = Latn
+thousands = ,
+status = unmeasured
+
+[classes]
+VL = aː eː iː oː uː ai̯ au̯ eːʳ
+
+[pre]
+- > 0
+
+[map]
+a > a
+ā > aː
+e > e
+ē > eː
+i > i
+ī > iː
+o > o
+ō > oː
+u > u
+ū > uː
+ə > ə
+ᵊ > ə
+ɨ > ɨ
+ā̃ > ãː
+ã > ã
+ə̃ > ə̃
+ē̃ > ẽː
+ō̃ > õː
+ī̃ > ĩː
+ū̃ > ũː
+b > b
+β > β
+v > β
+c > t͡ʃ
+č > t͡ʃ
+d > d
+δ > ð
+ð > ð
+f > f
+g > ɡ
+γ > ɣ
+ɣ > ɣ
+h > h
+j > d͡ʒ
+ǰ > d͡ʒ
+k > k
+q > k
+l > l
+m > m
+n > n
+n > ŋ / _[kgq]
+p > p
+r > r
+ṛ > r̩
+r̥ > r̩
+s > s
+š > ʃ
+t > t
+θ > θ
+w > w
+x > x
+xʷ > xʷ
+xw > xʷ
+y > j
+z > z
+ž > ʒ
+ʾ > 0
+
+[stress]
+first {VL}
+final

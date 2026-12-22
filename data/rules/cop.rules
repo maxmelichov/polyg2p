@@ -1,0 +1,106 @@
+// Coptic, Bohairic dialect, in the Greco-Bohairic pronunciation of the Coptic Orthodox church (reform of the 19th century), the one
+// that is spoken today. Letter values written from general knowledge, no source opened; checked against
+// the dev part of the gold (kaikki.org extract, tag Greco-Bohairic). ⲃ is v before a vowel, ϫ is ɡ before a back vowel, a
+// jinkim over a consonant reads e before it.
+// Sahidic and the reconstructed classical sounds are a different reading of the same letters.
+// Numbers: the Wiktionary entries for Bohairic (ⲟⲩⲁⲓ … ⲙⲏⲧ, ϫⲱⲧ 20, ⲙⲁⲡ 30, ϣⲉ, ϣⲟ) and the Wiktionary translations
+// (ϩⲙⲉ 40). No page with the words from 50 to 90 was found: these numbers are read digit by digit.
+name = Coptic (Bohairic, church)
+alias = cop
+script = Copt
+status = indicative
+decimal = ⲫⲁϣⲓ
+thousands = ,
+
+[classes]
+VL = ⲁ ⲉ ⲏ ⲓ ⲟ ⲩ ⲱ
+FR = ⲉ ⲏ ⲓ
+CL = ⲃ ⲅ ⲇ ⲍ ⲑ ⲕ ⲗ ⲙ ⲛ ⲝ ⲡ ⲣ ⲥ ⲧ ⲫ ⲭ ⲯ ϣ ϥ ϧ ϩ ϫ ϭ
+C = b v ɡ ɣ ð z θ k l m n p r s t f x ʃ h d͡ʒ t͡ʃ w j ŋ
+SN = v ɡ ð z θ l m n r s f x ʃ h
+V = a e i o u
+
+[pre]
+0 > ' / ⲟⲩ_{VL}[̀̇̂]
+// jinkim: a syllable of its own
+{CL}[̀̇̂] > ⲉ{CL} / ~ⲉ_ | #_
+[̀̇̂̅̄̈] > 0
+ϯ > ⲧⲓ
+Ⳣ > ⲟⲩ
+ⳣ > ⲟⲩ
+
+[map]
+ⲁ > a
+ⲃ > b
+ⲃ > v / _{VL}
+ⲅ > ɣ
+ⲅ > ɡ / _{FR}
+ⲅ > ŋ / _[ⲅⲕⲭⲝ]
+ⲅⲅ > ŋ ɡ
+ⲇ > ð
+ⲉ > e
+ⲋ > s o
+ⲍ > z
+ⲏ > i
+ⲏ > ˈi / _#
+ⲑ > θ
+ⲑ > t / [ⲥⲧϣ]_
+ⲓ > i
+ⲓ > j / #_{VL} | {VL}_{VL} | [ⲁⲉⲟ]_
+ⲕ > k
+ⲗ > l
+ⲙ > m
+ⲛ > n
+ⲝ > k s
+ⲟ > o
+ⲟⲩ > u
+ⲟⲩ > w / _[ⲁⲉⲏⲟⲱⲓ]
+ⲡ > p
+ⲣ > r
+ⲥ > s
+ⲧ > t
+ⲩ > i
+ⲩ > v / [ⲁⲉ]_
+ⲫ > f
+ⲭ > k
+ⲯ > p s
+ⲱ > o
+' > 0
+ϣ > ʃ
+ϥ > f
+ϧ > x
+ϩ > h
+ϫ > ɡ
+ϫ > d͡ʒ / _{FR}
+ϭ > t͡ʃ
+
+[post]
+// a word does not start with a continuant and another consonant
+0 > e / #_{SN}{C}
+s > z / _(m|d͡ʒ)
+
+[stress]
+-2 / _{C}*(i|e)#
+-2 (o|i|a) / _{C}+e{C}#
+final
+
+[num]
+1: ⲟⲩⲁⲓ
+2: ⲥⲛⲁⲩ
+3: ϣⲟⲙⲧ
+4: ϥⲧⲟⲩ
+5: ϯⲟⲩ
+6: ⲥⲟⲟⲩ
+7: ϣⲁϣϥ
+8: ϣⲙⲏⲛ
+9: ⲯⲓⲧ
+10: ⲙⲏⲧ[ >>]
+20: ϫⲱⲧ[ >>]
+30: ⲙⲁⲡ[ >>]
+40: ϩⲙⲉ[ >>]
+50: =%none=
+100: ϣⲉ[ >>]
+200: << ⲛ̀ϣⲉ[ >>]
+1000: ϣⲟ[ >>]
+2000: << ⲛ̀ϣⲟ[ >>]
+

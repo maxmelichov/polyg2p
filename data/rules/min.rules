@@ -1,0 +1,144 @@
+// Minangkabau (baso Minang), Padang variety, usual Latin spelling.
+// Sources: Wikipedia "Minangkabau language" (sounds, spelling); omniglot.com, numbers in Minangkabau.
+// k at the end of a syllable is ʔ; ia, ua, ea, oa in the last syllable are the diphthongs iə uə eə oə; ui, ai, au are uj aj aw. e is e.
+// Stress on the penult as in Indonesian (descriptions and entries differ; some have it on the last syllable).
+name = Minangkabau
+alias = minang min-id
+script = Latn
+gold = wikt_min
+status = indicative
+apostrophe = ʼ
+decimal = koma
+minus = kurang
+
+[classes]
+V = a e i o u ā ē ī ō ū á é í ó ú
+C = b c d f g h j k l m n ñ p q r s t v w x y z
+L = aː eː iː oː uː
+S = i̯ u̯ e̯ o̯
+N = a e i o u aː eː iː oː uː
+K = p b t d k ɡ m n ŋ ɲ l r s h f x ʃ w j ʔ z c ɟ t͡ʃ d͡ʒ mː nː ŋː ɲː pː tː cː kː sː lː rː
+
+[map]
+
+a > a
+e > e
+é > e
+è > ɛ
+i > i
+o > o
+u > u
+ê > ə
+ck > k
+b > b
+c > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+n > ŋ / _k
+n > ɲ / _c | _j
+ng > ŋ
+ngg > ŋ ɡ
+ny > ɲ
+p > p
+q > k
+r > r
+s > s
+sy > ʃ
+t > t
+v > f
+w > w
+x > k s
+y > j
+z > z
+kh > x
+- > 0
+k > ʔ / _# | _[bcdgjlmnprstwy]
+gh > ɣ
+ʼ > ʔ
+ia > i ə̯ / {C}_# | {C}_[hkn]# | {C}_ng#
+ua > u ə̯ / {C}_# | {C}_[hkn]# | {C}_ng#
+ea > e ə̯ / {C}_# | {C}_[hkn]# | {C}_ng#
+oa > o ə̯ / {C}_# | {C}_[hkn]# | {C}_ng#
+i > j / [aou]_# | [aou]_[hktn]#
+u > w / a_# | a_[hktn]#
+aa > a ʔ a
+
+[stress]
+penult
+
+[clitics]
+di ka nan jo dari ko
+
+[words]
+km kilomˈetɛr
+kg kˈilo
+
+[num]
+0: nol
+1: ciek
+2: duo
+3: tigo
+4: ampek
+5: limo
+6: anam
+7: tujuah
+8: salapan
+9: sambilan
+10: sapuluah
+11: sabaleh
+12: >> baleh
+20: << puluah[ >%s>]
+100: saratuih[ >%s>]
+200: << ratuih[ >%s>]
+1000: saribu[ >%s>]
+2000: << ribu[ >%s>]
+1000000: sajuta[ >%s>]
+2000000: << juta[ >%s>]
+1000000000: samilyar[ >%s>]
+2000000000: << milyar[ >%s>]
+%s
+0: nol
+1: satu
+2: =%main=
+
+[symbols]
+% = parsen
+& = jo
++ = tambah
+€ = euro
+$ = dolar
+
+[letters]
+a = a
+b = be
+c = t͡ʃe
+d = de
+e = e
+f = ef
+g = ɡe
+h = ha
+i = i
+j = d͡ʒe
+k = ka
+l = el
+m = em
+n = en
+o = o
+p = pe
+q = ki
+r = er
+s = es
+t = te
+u = u
+v = fe
+w = we
+x = eks
+y = je
+z = zet
