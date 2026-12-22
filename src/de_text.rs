@@ -94,6 +94,8 @@ impl Text<'_> {
             2 => total >= 3,
             1 => total >= 6 || first.starts_with('0') && total >= 4,
             _ if plus => (8..=15).contains(&total) && first.len() <= 3 || groups.len() == 1 && total >= 10,
+            // (not the tail of a number written with spaces: 2 432 902 008 176)
+            _ if i > 1 && matches!(self.c[i - 1], ' ' | '\u{a0}') && self.c[i - 2].is_ascii_digit() => false,
             _ => groups.len() >= 2 && first.starts_with('0') && first.len() >= 3 && total >= 7,
         };
         ok.then(|| (format!("{}{}", if plus { "plus " } else { "" }, groups.iter().map(|g| say(g)).collect::<Vec<_>>().join(" ")), end))
@@ -178,7 +180,7 @@ mod tests {
         }
         for t in [
             "10000 Menschen in München", "12500 Euro", "15234 Einwohner", "am 3.10.2021 um 14:30 Uhr", "0,5 bis 10 Meter", "2023 kamen 5 Leute", "ein Handy mit 5000 Bildern",
-            "Handy 300 Euro", "1939-1945", "von 100 000 Euro", "12000 Hamburger",
+            "Handy 300 Euro", "1939-1945", "von 100 000 Euro", "12000 Hamburger", "2 432 902 008 176 640 000",
         ] {
             assert_eq!(digit_strings(t), None, "{t}");
         }

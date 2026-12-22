@@ -215,8 +215,128 @@ pub fn expand(tok: &str, lang: Lang, prev: &str, next: &str, out: &mut Vec<Strin
     }
 }
 
-/// `$5.50`, `€1`, `£20`: the amount, then the unit (singular for one), then cents.
-pub fn currency(sym: char, tok: &str, lang: Lang, out: &mut Vec<String>) {
+/// The word that `w` stands for between an amount and its currency (`$ 2,5 millones`, `₹ 5 लाख`, `R$ 3 bi`): a scale
+/// noun, or its abbreviation written out. English and the languages that read whole sentences do this in their own files.
+pub fn scale_word(lang: Lang, w: &str) -> Option<&'static str> {
+    if let Some(e) = lang.rule_file() {
+        return e.rules().scale_word(w);
+    }
+    let t: &[&str] = match lang.base() {
+        Lang::Es | Lang::EsLa => &["mil", "millón", "millones", "billón", "billones", "trillón", "trillones"],
+        Lang::Pt | Lang::PtPt => &["mil", "milhão", "milhões", "mi=milhões", "bilhão", "bilhões", "bi=bilhões", "trilhão", "trilhões", "tri=trilhões", "bilião", "biliões"],
+        Lang::It => &["mila", "mille", "milione", "milioni", "mln=milioni", "miliardo", "miliardi", "mld=miliardi", "bilione", "bilioni"],
+        Lang::Fr => &["mille", "million", "millions", "milliard", "milliards", "billion", "billions"],
+        Lang::Ca => &["mil", "milió", "milions", "bilió", "bilions"],
+        Lang::Ro => &["mii", "mie", "milion", "milioane", "mil=milioane", "miliard", "miliarde", "mld=miliarde"],
+        Lang::De | Lang::Lb => &["Tausend", "Million", "Millionen", "Mio=Millionen", "Milliarde", "Milliarden", "Mrd=Milliarden", "Billion", "Billionen", "Milliounen", "Milliarden"],
+        Lang::Nl | Lang::Af => &["duizend", "miljoen", "mln=miljoen", "miljard", "mld=miljard", "biljoen", "duisend"],
+        Lang::Sv => &["tusen", "miljon", "miljoner", "miljard", "miljarder", "mdr=miljarder"],
+        Lang::Da | Lang::Nb => &["tusind", "tusen", "million", "millioner", "mio=millioner", "milliard", "milliarder", "mia=milliarder", "billion", "billioner"],
+        Lang::Pl => &["tysiąc", "tysiące", "tysięcy", "milion", "miliony", "milionów", "miliona", "miliard", "miliardy", "miliardów", "miliarda"],
+        Lang::Cs => &["tisíc", "tisíce", "milion", "miliony", "milionů", "milionu", "miliarda", "miliardy", "miliard"],
+        Lang::Sk => &["tisíc", "milión", "milióny", "miliónov", "milióna", "miliarda", "miliardy", "miliárd"],
+        Lang::Sl => &["tisoč", "milijon", "milijona", "milijone", "milijonov", "milijarda", "milijardi", "milijarde", "milijard"],
+        Lang::Hr | Lang::Sr | Lang::Bs => &["tisuća", "hiljada", "milijun", "milijuna", "milijarda", "milijarde", "milijardi", "milion", "miliona", "милион", "милиона", "милијарда", "милијарде", "милијарди"],
+        Lang::Uk => &["тисяч", "тисячі", "мільйон", "мільйони", "мільйонів", "мільйона", "мільярд", "мільярди", "мільярдів", "мільярда"],
+        Lang::Be => &["тысяч", "тысячы", "мільён", "мільёны", "мільёнаў", "мільёна", "мільярд", "мільярды", "мільярдаў", "мільярда"],
+        Lang::Bg => &["хиляди", "милион", "милиона", "млн=милиона", "милиард", "милиарда", "млрд=милиарда"],
+        Lang::Mk => &["илјади", "милион", "милиони", "милијарда", "милијарди"],
+        Lang::Tr => &["bin", "milyon", "milyar", "trilyon"],
+        Lang::Az => &["min", "milyon", "milyard"],
+        Lang::Id | Lang::Ms => &["ribu", "juta", "miliar", "triliun", "bilion", "trilion"],
+        Lang::Hu => &["ezer", "millió", "milliárd"],
+        Lang::Fi => &["tuhatta", "miljoona", "miljoonaa", "miljardi", "miljardia"],
+        Lang::Et => &["tuhat", "miljon", "miljonit", "miljard", "miljardit"],
+        Lang::Lv => &["tūkstoši", "miljons", "miljoni", "miljonu", "miljards", "miljardi", "miljardu"],
+        Lang::Lt => &["tūkstančių", "milijonas", "milijonai", "milijonų", "milijono", "milijardas", "milijardai", "milijardų", "milijardo"],
+        Lang::El => &["χιλιάδες", "εκατομμύριο", "εκατομμύρια", "δισεκατομμύριο", "δισεκατομμύρια"],
+        Lang::Sq => &["mijë", "milion", "milionë", "miliard", "miliardë"],
+        Lang::Vi => &["nghìn", "ngàn", "triệu", "tỷ", "tỉ"],
+        Lang::Eo => &["mil", "miliono", "milionoj", "miliardo", "miliardoj"],
+        Lang::Hi => &["हज़ार", "हजार", "लाख", "करोड़", "अरब", "मिलियन", "बिलियन"],
+        Lang::Mr => &["हजार", "लाख", "कोटी", "अब्ज", "दशलक्ष"],
+        Lang::Ne => &["हजार", "लाख", "करोड", "अर्ब"],
+        Lang::Bn => &["হাজার", "লাখ", "লক্ষ", "কোটি", "মিলিয়ন", "বিলিয়ন"],
+        Lang::Pa => &["ਹਜ਼ਾਰ", "ਲੱਖ", "ਕਰੋੜ", "ਅਰਬ", "ਮਿਲੀਅਨ"],
+        Lang::Gu => &["હજાર", "લાખ", "કરોડ", "અબજ", "મિલિયન"],
+        Lang::Ta => &["ஆயிரம்", "லட்சம்", "இலட்சம்", "கோடி", "மில்லியன்", "பில்லியன்"],
+        Lang::Te => &["వేలు", "వేల", "లక్ష", "లక్షలు", "లక్షల", "కోటి", "కోట్లు", "కోట్ల", "మిలియన్"],
+        Lang::Kn => &["ಸಾವಿರ", "ಲಕ್ಷ", "ಕೋಟಿ", "ಮಿಲಿಯನ್"],
+        Lang::Ml => &["ആയിരം", "ലക്ഷം", "കോടി", "മില്യൺ", "ബില്യൺ"],
+        _ => return None,
+    };
+    // (German writes its nouns with a capital; everywhere else a heading may)
+    let lw = w.to_lowercase();
+    t.iter().find_map(|x| {
+        let (k, full) = x.split_once('=').unwrap_or((x, x));
+        (k == w || k.to_lowercase() == lw).then_some(full)
+    })
+}
+
+/// The currency of `sym` after an amount in a Romance language: the singular after 1, `de` after a million.
+fn romance_currency(sym: char, lang: Lang, one: bool, of: bool) -> Option<String> {
+    let (de, t): (&str, [(char, &str, &str); 5]) = match lang.base() {
+        Lang::Es | Lang::EsLa => ("de ", [('$', "dólar", "dólares"), ('€', "euro", "euros"), ('£', "libra", "libras"), ('¥', "yen", "yenes"), ('R', "real", "reales")]),
+        Lang::Pt | Lang::PtPt => ("de ", [('$', "dólar", "dólares"), ('€', "euro", "euros"), ('£', "libra", "libras"), ('¥', "iene", "ienes"), ('R', "real", "reais")]),
+        Lang::It => ("di ", [('$', "dollaro", "dollari"), ('€', "euro", "euro"), ('£', "sterlina", "sterline"), ('¥', "yen", "yen"), ('R', "real", "real")]),
+        Lang::Fr => ("de ", [('$', "dollar", "dollars"), ('€', "euro", "euros"), ('£', "livre", "livres"), ('¥', "yen", "yens"), ('R', "réal", "réaux")]),
+        Lang::Ca => ("de ", [('$', "dòlar", "dòlars"), ('€', "euro", "euros"), ('£', "lliura", "lliures"), ('¥', "ien", "iens"), ('R', "real", "reals")]),
+        Lang::Ro => ("de ", [('$', "dolar", "dolari"), ('€', "euro", "euro"), ('£', "liră", "lire"), ('¥', "yen", "yeni"), ('R', "real", "reali")]),
+        _ => return None,
+    };
+    let (_, s, p) = t.into_iter().find(|x| x.0 == sym)?;
+    let w = if one { s } else { p };
+    if !of {
+        return Some(w.into());
+    }
+    let elided = matches!(lang.base(), Lang::Fr | Lang::Ca) && w.starts_with(['e', 'i']);
+    Some(if elided { format!("d'{w}") } else { format!("{de}{w}") })
+}
+
+/// Does the reading of an amount depend on its currency (un euro, una libra; the unit first)? Then a sign after the number
+/// is read with it: `1 €` as `€1`.
+pub fn joint_amount(sym: char, lang: Lang) -> bool {
+    lang != Lang::En && (matches!(lang, Lang::Si | Lang::My) || romance_currency(sym, lang, false, false).is_some())
+}
+
+/// The words for a currency sign (`R` for the Brazilian R$) after the number `num` and the scale word `scale`.
+pub fn currency_after(sym: char, lang: Lang, num: &str, scale: Option<&str>) -> Vec<String> {
+    // a thousand is a numeral in these languages, a million a noun; Romanian joins every numeral from 20 on with `de`
+    let of = match (lang.base(), scale) {
+        (Lang::Ro, None) => num.bytes().all(|b| b.is_ascii_digit()) && num.parse::<u128>().is_ok_and(|n| n >= 20 && (n % 100 == 0 || n % 100 >= 20)),
+        (_, None) => false,
+        (_, Some(s)) => !matches!(s, "mil" | "mila" | "mille"),
+    };
+    let words = romance_currency(sym, lang, num == "1" && scale.is_none(), of).or_else(|| symbol(if sym == 'R' { '$' } else { sym }, lang).map(String::from));
+    words.iter().flat_map(|w| w.split(' ')).map(String::from).collect()
+}
+
+/// `$5.50`, `€1`, `£20`: the amount, then the unit (singular for one), then cents. Sinhala and Burmese say the
+/// unit first (the currency pattern of the CLDR). `scale`: the scale words written after the amount.
+pub fn currency(sym: char, tok: &str, scale: &[&'static str], lang: Lang, out: &mut Vec<String>) {
+    if lang != Lang::En && !scale.is_empty() || joint_amount(sym, lang) {
+        let words = currency_after(sym, lang, tok, scale.last().copied());
+        let first = matches!(lang, Lang::Si | Lang::My);
+        if first {
+            out.extend(words.iter().cloned());
+        }
+        // the number stands before a noun; una libra, duas libras
+        match (tok, words.first().map(String::as_str)) {
+            ("1", Some("libra" | "lliura" | "sterlina")) if scale.is_empty() => out.push(if lang.base() == Lang::Pt { "uma" } else { "una" }.into()),
+            ("1", Some("livre")) if scale.is_empty() => out.push("une".into()),
+            ("1", Some("liră")) if scale.is_empty() => out.push("o".into()),
+            ("2", Some("libras")) if scale.is_empty() && lang.base() == Lang::Pt => out.push("duas".into()),
+            ("2", Some("lliures")) if scale.is_empty() => out.push("dues".into()),
+            ("2", Some("lire")) if scale.is_empty() => out.push("două".into()),
+            ("1", Some(_)) if matches!(lang.base(), Lang::It | Lang::Ro | Lang::Ca) => out.push("un".into()),
+            (_, next) => expand(tok, lang, "", scale.first().copied().or(next).filter(|_| !first).unwrap_or(""), out),
+        }
+        out.extend(scale.iter().map(|s| s.to_string()));
+        if !first {
+            out.extend(words);
+        }
+        return;
+    }
     let Some((n, frac)) = parse(tok, lang) else {
         if let Some(w) = symbol(sym, lang) {
             out.extend(w.split(' ').map(String::from));
@@ -514,7 +634,7 @@ pub fn symbol(c: char, lang: Lang) -> Option<&'static str> {
 }
 
 pub fn is_currency(c: char) -> bool {
-    matches!(c, '$' | '€' | '£' | '₪' | '¥' | '₽')
+    matches!(c, '$' | '€' | '£' | '₪' | '¥' | '₽' | '₹')
 }
 
 fn year(n: u128, lang: Lang) -> Option<Vec<String>> {

@@ -1569,6 +1569,17 @@ impl G2p {
                     if outs.last().is_some_and(|o| o.src == "r") {
                         outs.pop();
                     }
+                    // R$ 2,5 bilhões: dois vírgula cinco bilhões de reais
+                    let (scale, end) = scale_after(&toks, k + 1, lang);
+                    if !scale.is_empty() {
+                        words.clear();
+                        num::currency('R', n, &scale, lang, &mut words);
+                        for w in words.drain(..) {
+                            self.push_word(&mut outs, &w, lang);
+                        }
+                        skip = end;
+                        continue;
+                    }
                     let (int, cents) = match n.rsplit_once(',') {
                         Some((a, b)) if (1..=2).contains(&b.len()) && b.chars().all(|c| c.is_ascii_digit()) => (a, Some(if b.len() == 1 { format!("{b}0") } else { b.to_string() })),
                         _ => (n.as_str(), None),
@@ -1594,8 +1605,32 @@ impl G2p {
                 } => {
                     let k = ti + 1 + toks[ti + 1..].iter().position(|t| !matches!(t, Tok::Sep)).unwrap_or(0);
                     let Tok::Num(n) = &toks[k] else { unreachable!() };
+                    // US$ 5, R$ 5: the letters belong to the sign
+                    let mut sign = *c;
+                    if let (true, Some(Tok::Word(w))) = (sign == '$' && lang != Lang::En, ti.checked_sub(1).map(|j| &toks[j])) {
+                        let real = w == "R" && num::joint_amount('R', lang);
+                        if (real || w == "US") && outs.last().is_some_and(|o| o.src.eq_ignore_ascii_case(w)) {
+                            outs.pop();
+                            sign = if real { 'R' } else { sign };
+                        }
+                    }
+                    let (scale, end) = scale_after(&toks, k + 1, lang);
                     words.clear();
-                    num::currency(*c, n, lang, &mut words);
+                    num::currency(sign, n, &scale, lang, &mut words);
+                    for w in words.drain(..) {
+                        self.push_word(&mut outs, &w, lang);
+                    }
+                    skip = end;
+                }
+                // 1 €, 5 $: as €1, $5
+                Tok::Num(n) if {
+                    let k = ti + 1 + usize::from(toks.get(ti + 1) == Some(&Tok::Sep));
+                    matches!(toks.get(k), Some(Tok::Sym(c)) if num::is_currency(*c) && num::joint_amount(*c, lang)) && !matches!(toks.get(k + 1), Some(Tok::Num(_)))
+                } => {
+                    let k = ti + 1 + usize::from(toks.get(ti + 1) == Some(&Tok::Sep));
+                    let Tok::Sym(c) = toks[k] else { unreachable!() };
+                    words.clear();
+                    num::currency(c, n, &[], lang, &mut words);
                     for w in words.drain(..) {
                         self.push_word(&mut outs, &w, lang);
                     }
@@ -1664,6 +1699,20 @@ impl G2p {
                         }
                     }
                     for w in words.drain(..) {
+                        self.push_word(&mut outs, &w, lang);
+                    }
+                }
+                // 2,5 millions €, 1 $: after the number, with its scale word
+                Tok::Sym(c) if num::is_currency(*c) && lang != Lang::En && {
+                    let mut back = toks[..ti].iter().rev().filter(|t| !matches!(t, Tok::Sep));
+                    matches!(back.next(), Some(Tok::Num(_))) || matches!(toks[..ti].iter().rev().find(|t| !matches!(t, Tok::Sep)), Some(Tok::Word(w)) if num::scale_word(lang, w).is_some()) && matches!(back.next(), Some(Tok::Num(_) | Tok::Word(_)))
+                } => {
+                    let (num, scale) = match toks[..ti].iter().rev().find(|t| !matches!(t, Tok::Sep)) {
+                        Some(Tok::Num(n)) => (n.as_str(), None),
+                        Some(Tok::Word(w)) => ("", num::scale_word(lang, w)),
+                        _ => ("", None),
+                    };
+                    for w in num::currency_after(*c, lang, num, scale) {
                         self.push_word(&mut outs, &w, lang);
                     }
                 }
@@ -2058,6 +2107,24 @@ fn script_lang(w: &str) -> Option<Lang> {
         }
     }
     found
+}
+
+/// The scale words right after an amount (`$ 2,5 millones`, `$ 3 mil millones`, `R$ 2 mi`, `$ 5 Mio.`) and the token
+/// after them.
+fn scale_after(toks: &[Tok], from: usize, lang: Lang) -> (Vec<&'static str>, usize) {
+    let (mut words, mut end) = (Vec::new(), from);
+    while words.len() < 2 {
+        let k = end + usize::from(toks.get(end) == Some(&Tok::Sep));
+        let Some(Tok::Word(w)) = toks.get(k).filter(|_| k > end) else { break };
+        let Some(full) = num::scale_word(lang, w) else { break };
+        words.push(full);
+        end = k + 1;
+        // the period of an abbreviation inside a sentence
+        if !full.eq_ignore_ascii_case(w) && toks.get(end) == Some(&Tok::Punct('.')) && matches!(toks[end + 1..].iter().find(|t| !matches!(t, Tok::Sep)), Some(Tok::Word(w)) if w.starts_with(char::is_lowercase)) {
+            end += 1;
+        }
+    }
+    (words, end)
 }
 
 /// The writing system a language is read from (languages sharing one never hand words to each other).

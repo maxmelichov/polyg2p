@@ -312,3 +312,44 @@ fn grouped_numbers_in_every_language() {
     }
     assert_eq!(p("cy", "£1,250,000"), p("cy", "£1250000"));
 }
+
+/// The scale word stands before the currency, with the preposition of the language.
+#[test]
+fn amounts_with_a_scale_word() {
+    for (l, t, said) in [
+        ("pt", "US$ 2,5 milhões", "dois vírgula cinco milhões de dólares"),
+        ("pt", "R$ 2,5 bilhões", "dois vírgula cinco bilhões de reais"),
+        ("pt", "R$ 3 mi", "três milhões de reais"),
+        ("pt", "€ 3 milhões", "três milhões de euros"),
+        ("pt", "£ 2", "duas libras"),
+        ("pt", "US$ 1", "um dólar"),
+        ("es", "US$ 2,5 millones", "dos coma cinco millones de dólares"),
+        ("es", "R$ 1,5 millones", "uno coma cinco millones de reales"),
+        ("pt-pt", "R$ 5", "cinco reais"),
+        ("es", "$20 mil", "veinte mil dólares"),
+        ("es", "2,5 millones €", "dos coma cinco millones de euros"),
+        ("es", "21 €", "veintiún euros"),
+        ("it", "€ 2,5 milioni", "due virgola cinque milioni di euro"),
+        ("it", "1 €", "un euro"),
+        ("fr", "$ 2,5 millions", "deux virgule cinq millions de dollars"),
+        ("fr", "€ 3 milliards", "trois milliards d'euros"),
+        ("ro", "€ 2,5 milioane", "doi virgulă cinci milioane de euro"),
+        ("ro", "$ 20", "douăzeci de dolari"),
+        ("ca", "€ 3 milions", "tres milions d'euros"),
+        ("de", "$ 3 Mio. im Jahr", "drei Millionen Dollar im Jahr"),
+        ("sv", "$ 3 miljoner", "tre miljoner dollar"),
+        ("cy", "£3 miliwn", "tri miliwn punt"),
+        ("hi", "₹500", "पाँच सौ रुपये"),
+        ("hi", "₹ 5 लाख", "पाँच लाख रुपये"),
+        ("mr", "₹500", "पाचशे रुपये"),
+        ("ne", "₹500", "पाँच सय रुपैयाँ"),
+        ("bn", "₹500", "পাঁচ শো রুপি"),
+        ("gu", "₹500", "પાંચસો રૂપિયા"),
+        ("ta", "₹500", "ஐந்நூறு ரூபாய்"),
+        // the unit first, as the currency pattern of the CLDR has it
+        ("si", "₹500", "රුපියල් පන්සීය"),
+        ("si", "5 $", "ඩොලර් පහ"),
+    ] {
+        assert_eq!(p(l, t), p(l, said), "{l} {t}");
+    }
+}

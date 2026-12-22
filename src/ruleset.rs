@@ -1242,6 +1242,13 @@ impl Rules {
         }
     }
 
+    /// `w` as a word that `[num]` has for a thousand and more.
+    pub fn scale_word(&self, w: &str) -> Option<&'static str> {
+        let lw = self.lower(w);
+        let rules = self.num.get(self.num_main).filter(|_| lw.chars().count() > 2)?;
+        rules.iter().filter(|r| r.base >= 1000).flat_map(|r| r.text.split(|c: char| !(c.is_alphabetic() || is_combining(c) || matches!(c, '\'' | '’' | 'ʻ')))).find(|t| *t == lw)
+    }
+
     /// The words of a cardinal number; digit by digit above the largest rule, none without a `[num]` section.
     pub fn cardinal(&self, n: u128) -> Vec<String> {
         self.number(self.num_main, n)

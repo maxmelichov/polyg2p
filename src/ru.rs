@@ -1967,8 +1967,8 @@ impl Russian {
             // Python builds the <w> sentence only for tokens that are (ё-)homographs themselves
             let marked_opt: Option<&dyn Fn() -> String> = if !from_digits[i] && (self.hom.has(tok) || self.yo_hom.has(tok)) { Some(&marked) } else { None };
             let (mut acc, mut tier) = self.stress_word(tok, i, nxt, prv, yo.get(&i).copied(), models, marked_opt);
-            // the numeral 1, not the god Odin that the lexicon lists beside it
-            if from_digits[i] && tok == "один" {
+            // the numeral 1, not the god Odin that the lexicon lists beside it; without a lexicon the guess is wrong too
+            if tok == "один" && (from_digits[i] || tier == "ood") {
                 (acc, tier) = (insert_plus(tok, vowel_offsets(tok)[1]), "dict");
             }
             if tier == "ood" {
