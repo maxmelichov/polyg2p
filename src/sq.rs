@@ -5,16 +5,12 @@
 //! `q` `tɕ`, `gj` `dʑ` (the Wiktionary data has `c ɟ`), `ɛ` for e, `ɔ` for o, dark `ɫ` for `ll`,
 //! `ɾ` for r and `r` for `rr` (espeak writes `r` for both; the flap is kept apart here), `ʌ` for a stressed ë and `ə` otherwise.
 //!
-//! Stress is espeak's placement: a word ending in a vowel (or in `ë`) is stressed on the penultimate
-//! syllable (2 028 of 2 121 such words); a word ending in a consonant on the penultimate syllable or, for
-//! the 32 endings in `FINAL_ENDINGS` (`-ll -em -an -ak -or -sh -is ...`, majority per ending in
-//! espeak's output on 12 000 headwords), on the last. `ˌ` on every odd syllable at least two before the
-//! stressed one. Stress in Albanian is lexical, so this is a statistical placement, not a rule of the
-//! language.
+//! Stress stays on the last syllable of the stem (Newmark, Hubbard & Prifti 1982; Trommer & Grimm 2004): a final
+//! closed syllable is stressed, a final vowel and the inflectional endings are not, a syllable in ë never is unless the
+//! word has no other vowel. Three short lists hold the words that depart from this. `ˌ` stands on every odd syllable at
+//! least two before the stressed one.
 //!
-//! Not modelled: lexical exceptions to the penultimate rule (many words, especially in the -ë/-a
-//! classes and suffixed forms, are stressed on the final syllable), the allophones of `e` (ɛ/e), `a`
-//! (a/ɑ), vowel length.
+//! Not modelled: other lexical exceptions, the allophones of `e` (ɛ/e), `a` (a/ɑ), vowel length.
 
 use crate::Out;
 
@@ -28,12 +24,100 @@ fn is_vowel_letter(c: char) -> bool {
     matches!(c, 'a' | 'e' | 'ë' | 'i' | 'o' | 'u' | 'y')
 }
 
-/// Consonant-final endings whose words espeak stresses on the last syllable, the rest on the penultimate
-/// (counted over 12 000 headwords; the majority for each 2-letter ending seen at least 6 times).
-const FINAL_ENDINGS: [&str; 32] = [
-    "ll", "em", "an", "ak", "or", "sh", "is", "on", "ht", "as", "ik", "os", "er", "ok", "il", "ij", "el", "nj", "ec", "ek", "jt", "uk", "uj", "th", "eq", "dh",
-    "uq", "am", "nt", "aq", "ap", "nd",
+/// Short adverbs, pronouns and Turkish or Romance nouns whose last vowel is stressed against the rules below.
+const FINAL_WORDS: &[&str] = &[
+    "ashtu", "kështu", "gjithashtu", "këtu", "aty", "atje", "tani", "diku", "asgjë", "gjithçka", "diçka", "dica", "ai", "ajo", "ata", "ato", "atë", "këta", "këto", "këtë", "asnjë", "ndonjë", "sepse", "përse", "apo", "sapo", "pasi", "derisa", "ndërsa",
+    "madje", "tashmë", "kudo", "gjithsesi", "njeri", "asnjeri", "shtëpi", "vërtet", "kujdes", "qytet", "kafe", "vëlla", "budalla", "kala", "para", "sevda",
+    "hata", "hava", "mëdha", "atdhe", "allme", "hale", "kacadre", "thikare", "dhëndër", "shëndet", "tërmet", "vullnet", "muhabet", "planet", "poet", "portret", "buxhet", "sekret", "njëzet", "dyzet",
+    "internet", "skelet", "kabinet", "komitet", "ryshfet", "shtet", "rabat", "sahat", "kanat", "zanat", "shahin", "qefin", "jasemin", "kufi", "histori", "teori", "industri", "gjeometri",
+    "akademi", "ekonomi", "filozofi", "geografi", "fotografi", "biografi", "demokraci", "polici", "energji", "bashki", "liri", "rini", "fuqi", "veti", "bari", "raki",
+    "shqipëri", "gjermani", "poloni", "rumani", "maqedoni", "greqi", "turqi", "rusi", "angli", "itali", "serbi", "kroaci", "hungari", "bullgari", "austri", "suedi",
+    "skoci", "britani", "japoni", "indi", "siri", "algjeri", "australi", "bosni", "magazinier", "inxhinier", "kredit", "vizit", "profit", "minut", "institut", "absolut", "tavut", "statut", "flamur",
+    "bilur", "vesves", "çudi", "tashti", "imi", "arti", "llahtari", "kunat", "bollgur", "ahur", "qivur",
 ];
+
+/// Words stressed on the first syllable (three or more syllables; the rules would give a later one).
+const INITIAL_WORDS: &[&str] = &["djathtas", "majtas", "ejani", "radio", "video", "studio"];
+
+/// Nouns in an unstressed -o; the imperatives and every other word in -o are stressed on it (dëgjo, harro, shiko).
+const PENULT_O: &[&str] = &["foto", "piano", "banjo", "zero", "kilo", "euro", "metro", "disko", "kazino", "auto", "tango", "gjeto", "gorro", "moto", "embargo", "dhrongo", "fjongo", "cingo", "bakalaro", "xhiro"];
+
+/// Index of the stressed vowel letter among the vowel letters of the word.
+///
+/// Albanian stress falls on the last syllable of the stem: a closed final syllable with a full vowel is stressed,
+/// an open one (the case, number and person endings `-a -e -i -u -ë`) and every syllable in `ë` is not, and the
+/// inflectional endings `-et -at -it -in -ut -un -es -esh -ur` keep the stress of the stem (Newmark, Hubbard & Prifti
+/// 1982; Trommer & Grimm 2004). The groups `ua ue ye ie` before the end of the word are stressed on their first vowel.
+fn stress_index(lw: &str, v: &[(usize, char)], s: &[char]) -> usize {
+    let n = v.len();
+    if n <= 1 {
+        return 0;
+    }
+    // a listed word, alone or as the last part of a compound (kryeqytet)
+    if FINAL_WORDS.iter().any(|w| lw == *w || w.len() >= 6 && lw.ends_with(w)) {
+        return n - 1;
+    }
+    if INITIAL_WORDS.contains(&lw) {
+        return 0;
+    }
+    if matches!(lw, "megjithatë" | "megjithëse") {
+        return 1;
+    }
+    let ends = |e: &[&str]| e.iter().any(|x| lw.ends_with(x));
+    let open = v[n - 1].0 + 1 == s.len();
+    let last = v[n - 1].1;
+    // ua ue ye ie: two vowel letters side by side, the first stressed (shkruaj, mësues, kryej, miell, punësuar)
+    let group = |k: usize| k + 1 < n && v[k].0 + 1 == v[k + 1].0 && matches!((v[k].1, v[k + 1].1), ('u', 'a') | ('u', 'e') | ('y', 'e'));
+    if group(n - 2) {
+        return n - 2;
+    }
+    if lw.ends_with("iell") || lw.ends_with("iej") || matches!(lw, "fier" | "dielli" | "qielli" | "miell" | "miellit" | "qiellit" | "diellit") {
+        return v.iter().position(|x| x.1 == 'i').unwrap_or(n - 2);
+    }
+    // the same group with one more ending after it: mësuesi, mësuese, punësuara, kuptueshëm, lyerës
+    let ending = open && (last != 'o' || PENULT_O.contains(&lw))
+        || last == 'ë'
+        || lw.ends_with("em") && !ends(&["stem", "blem", "trem", "krem"])
+        || lw.ends_with("ull") && lw != "grehull"
+        || ends(&["it", "et", "in", "at", "ut", "un", "es", "esh", "ur", "ës", "ën", "ët"]) && !ends(&["itet"])
+        || matches!(lw, "ikim" | "shohim" | "ishim" | "kishim" | "flasim" | "marrim" | "vijim" | "donim" | "shkonim" | "mundim" | "vinim" | "bënim");
+    if !ending {
+        return n - 1;
+    }
+    // stems whose own last syllable is closed and stressed although it looks like an ending
+    let full_stem = ends(&[
+        "itet", "gres", "teres", "roces", "adres", "spres", "teresit", "idat", "omat", "okat", "arat", "ultat", "ikat", "ndat", "rmat", "ivat", "irat", "ldat", "krat", "strat", "buzëqesh",
+    ]);
+    if full_stem {
+        return n - 1;
+    }
+    if open && last == 'i' {
+        // abstract nouns and the Turkish and Greek suffixes: -(ë)ri -(ë)si -xhi -çi -gji -logji -grafi -zofi -kraci -uri -eri
+        let agent = lw.ends_with("uesi") || lw.ends_with("nxënësi") || lw.ends_with("dhënësi");
+        if !agent && n >= 3 && ends(&["ëri", "ësi", "xhi", "çi", "ogji", "rgji", "grafi", "zofi", "kraci", "uri", "eri", "gori", "nomi", "atri", "isi", "tësi"]) && !lw.ends_with("imeri") {
+            return n - 1;
+        }
+    }
+    let mut k = n - 2;
+    if n >= 3 {
+        if group(n - 3) {
+            return n - 3;
+        }
+        // an unstressable syllable before the ending: the stress is one further left (vajzëza, copëra, cilëve, zemrave, popullit)
+        let case_ve = ends(&["ave", "eve", "ëve", "avet", "evet", "ëvet"]);
+        let weak = v[k].1 == 'ë'
+            || case_ve
+            || ends(&["ulli", "ullit", "ullin", "azi", "ie", "ies", "ien"])
+            || lw.ends_with("ura") && !ends(&["tura", "gura", "sura", "dura"]);
+        if weak && (v[k - 1].1 != 'ë' || ends(&["ëse", "ëses", "ësen"])) {
+            k -= 1;
+            if n >= 4 && group(k - 1) {
+                k -= 1;
+            }
+        }
+    }
+    k
+}
 
 pub fn word(lw: &str) -> String {
     let s: Vec<char> = lw.chars().collect();
@@ -96,18 +180,8 @@ pub fn word(lw: &str) -> String {
         }
         i += 1;
     }
-    let nuclei: Vec<usize> = ph.iter().enumerate().filter(|(_, p)| p.1).map(|(i, _)| i).collect();
-    let n = nuclei.len();
-    // primary stress syllable (0-based)
-    let ends_vowel = ph.last().is_some_and(|p| p.1);
-    let ends_final = FINAL_ENDINGS.iter().any(|e| lw.ends_with(e)) && !lw.ends_with("uar");
-    let prim = if n <= 1 {
-        0
-    } else if ends_vowel || ph[nuclei[n - 1]].2 || !ends_final {
-        n - 2
-    } else {
-        n - 1
-    };
+    let letters: Vec<(usize, char)> = s.iter().enumerate().filter(|(_, c)| is_vowel_letter(**c)).map(|(i, c)| (i, *c)).collect();
+    let prim = stress_index(lw, &letters, &s);
     // `ˌ` on odd syllables (1st, 3rd, ...) at least two before the stressed one
     let mut out = String::new();
     let mut syl = 0;
@@ -240,9 +314,29 @@ mod tests {
             ("çfarë", "tʃfˈaɾə"),
             ("zemër", "zˈɛməɾ"),
             ("dhe", "ðˈɛ"),
-            ("shtëpi", "ʃtˈʌpi"),
+            ("shtëpi", "ʃtəpˈi"),
             ("xhami", "dʒˈami"),
             ("rrugë", "rˈuɡə"),
+        ] {
+            assert_eq!(word(w), p, "{w}");
+        }
+    }
+
+    /// Stress on the last stem syllable: closed full final syllables, never the inflectional endings or ë.
+    #[test]
+    fn stress_of_the_stem() {
+        for (w, p) in [
+            ("kungoj", "kunɡˈɔj"),
+            ("absolut", "ˌabsɔlˈut"),
+            ("studentit", "studˈɛntit"),
+            ("gazetave", "ɡazˈɛtavɛ"),
+            ("mësuesi", "məsˈuɛsi"),
+            ("punësuar", "pˌunəsˈuaɾ"),
+            ("bukuri", "bˌukuɾˈi"),
+            ("kategori", "kˌatɛɡɔɾˈi"),
+            ("popull", "pˈɔpuɫ"),
+            ("dëgjo", "dədʑˈɔ"),
+            ("radio", "ɾˈadiɔ"),
         ] {
             assert_eq!(word(w), p, "{w}");
         }
