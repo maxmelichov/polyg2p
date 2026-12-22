@@ -1,0 +1,161 @@
+// Classical Mongolian, in N. Poppe's transliteration (qaγan, ǰirγuγan, mongγol) and in the Mongolian script.
+// Reading pronunciation after N. Poppe, Grammar of Written Mongolian, §§15-54, 71 and 194 (read in the scan
+// https://archive.org/details/poppegrammarofwrittenmongolian1974 ): stress on the first syllable; t č p k are strong and aspirated,
+// b d g ǰ weak; q is a deep-velar spirant, read χ, γ a deep-velar stop, read ɢ; k g stand with front vowels and before i;
+// ö ü are ø y; s before an i of the stem is ʃ; iya iye have a long second vowel; two like vowels are one long vowel;
+// ai ei oi ui üi have a long first part, au eü a long second part, ua a long a. Not in the spelling: the other long vowels
+// (aγula, küмün) Poppe lists. He describes how Mongols read the written language, not the sounds of the 17th century.
+// Letters of the script: also https://en.wikipedia.org/wiki/Mongolian_script . Numbers: §194.
+name = Classical Mongolian
+script = Latn
+status = unmeasured
+
+[text]
+// variation selectors and the vowel separator
+᠋ > 0
+᠌ > 0
+᠍ > 0
+᠎ > 0
+᠂ > \,
+᠃ > \.
+
+[classes]
+V = a e i o u ö ü
+
+[pre]
+- > 0
+ᠠ > a
+ᠡ > e
+ᠢ > i
+ᠣ > o
+ᠤ > u
+ᠥ > ö
+ᠦ > ü
+ᠧ > ē
+ᠨ > n
+ᠩ > ŋ
+ᠪ > b
+ᠫ > p
+ᠬ > k / _[eiöü]
+ᠬ > q
+ᠰ > š / _i
+ᠰ > š / _ᠢ
+ᠭ > g / _[eiöü] | [eiöü]_
+ᠭ > γ
+ᠮ > m
+ᠯ > l
+ᠰ > s
+ᠱ > š
+ᠲ > t
+ᠳ > d
+ᠴ > č
+ᠵ > ǰ
+ᠶ > y
+ᠷ > r
+ᠸ > w
+ᠹ > f
+ᠺ > k
+ᠻ > k
+ᠼ > c
+ᠽ > z
+ᠾ > h
+ᡀ > ɬ
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+ö > ø
+ü > y
+ē > eː
+ā > aː
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+öö > øː
+uu > uː
+üü > yː
+iya > ijaː
+iye > ijeː
+ai > aːi̯
+ei > eːi̯
+oi > oːi̯
+ui > uːi̯
+üi > yːi̯
+au > a̯uː
+eü > e̯yː
+ua > u̯aː
+ō > oː
+ū > uː
+b > b
+c > t͡s
+č > t͡ʃʰ
+ch > t͡ʃʰ
+d > d
+f > f
+g > ɡ
+γ > ɢ
+ɣ > ɢ
+gh > ɢ
+ġ > ɢ
+h > h
+j > d͡ʒ
+ǰ > d͡ʒ
+ǰ > d͡ʒ
+k > kʰ
+kh > kʰ
+l > l
+ɬ > ɬ
+m > m
+n > n
+ng > ŋ
+ŋ > ŋ
+p > pʰ
+q > χ
+r > r
+s > s
+š > ʃ
+sh > ʃ
+t > tʰ
+v > w
+w > w
+x > x
+y > j
+z > d͡z
+
+[stress]
+initial
+
+[words]
+// tngri = tengri, Poppe's grammar (list of abbreviated spellings)
+tngri tʰˈeŋri
+ᠲᠩᠷᠢ tʰˈeŋri
+
+[num]
+1: nigen
+2: qoyar
+3: γurban
+4: dörben
+5: tabun
+6: ǰirγuγan
+7: doloγan
+8: naiman
+9: yisün
+10: arban[ >>]
+20: qorin[ >>]
+30: γučin[ >>]
+40: döčin[ >>]
+50: tabin[ >>]
+60: ǰiran[ >>]
+70: dalan[ >>]
+80: nayan[ >>]
+90: yeren[ >>]
+100: ǰaγun[ >>]
+200: << ǰaγun[ >>]
+1000: mingγan[ >>]
+2000: << mingγan[ >>]
+10000: tümen[ >>]
+20000/10000: << tümen[ >>]

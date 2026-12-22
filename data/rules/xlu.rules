@@ -1,0 +1,18 @@
+// Luwian (cuneiform and, in bound transcription, hieroglyphic), in the transliteration used for Hittite (ti-wa-az, a-an-ni-iš,
+// zi-i-la).
+// Sounds: https://en.wikipedia.org/wiki/Luwian_language (table). As in Hittite a consonant written double is fortis, a single one lenis, and
+// the contrast only existed between vowels: there p t k are b d ɡ, š z, z d͡z and ḫ ʁ, elsewhere they are voiceless; š is s, z ts,
+// ḫ χ (the page gives x or χ, ɣ or ʁ). Only three vowels a i u: there is no o as in Hittite.
+// Stress: as in hit, on the first long vowel, else the first syllable (an assumption). Numbers are not read.
+name = Luwian
+script = Latn
+include = hit
+status = unmeasured
+
+[map]
+ō > uː
+š > z / {V}_{V}
+s > z / {V}_{V}
+z > d͡z / {V}_{V}
+ḫ > ʁ / {V}_{V}
+h > ʁ / {V}_{V}

@@ -1,0 +1,175 @@
+// Old Persian, in the usual transcription (xšāyaθiya, dārayavahuš, aʰ r̥, also ạr ạ) and in cuneiform.
+// Sounds: https://en.wikipedia.org/wiki/Old_Persian (table: c j are tʃ dʒ, v is w, ç ts, r̥ a syllabic r) and P. O. Skjærvø, An Introduction
+// to Old Persian (2016), lesson 1, read at https://web.archive.org/web/2016id_/http://www.fas.harvard.edu/~iranian/OldPersian/opcomplete.pdf
+// (ạ is ə; he reads ç as s and calls its sound unknown). The final -y -v of the spellings -iy -uv are only spelling, ʰ is h.
+// Stress: Skjærvø's probable rule, the heavy syllable nearest the end without counting the last one, else the first syllable
+// (kā́ra, Vištā́spa, mártiya); he calls the rules unknown.
+// Signs: https://en.wikipedia.org/wiki/Old_Persian_cuneiform . The syllabary leaves out n and h before consonants and does not tell Ca from C or
+// ai from i, so a cuneiform word is only exact when it stands in [words] (names and formulas of the royal inscriptions, spelt
+// after the same two sources and general knowledge); others are read sign by sign. Numbers are not read.
+name = Old Persian
+script = Latn
+status = unmeasured
+
+[text]
+\( > 0
+\) > 0
+
+[classes]
+PC = b p t d k ɡ f θ x s z ʃ m n r l w j h t͡ʃ d͡ʒ t͡s
+VL = aː iː uː eː oː ai̯ au̯ aːi̯ aːu̯ r̩
+VC = a i u
+
+[pre]
+// a hyphen between morphemes is not a word boundary
+- > 0
+𐎠 > á
+𐎡 > í
+𐎢 > ú
+𐎣 > ka
+𐎤 > ku
+𐎥 > ga
+𐎦 > gu
+𐎧 > xa
+𐎨 > ca
+𐎩 > ja
+𐎪 > ji
+𐎫 > ta
+𐎬 > tu
+𐎭 > da
+𐎮 > di
+𐎯 > du
+𐎰 > θa
+𐎱 > pa
+𐎲 > ba
+𐎳 > fa
+𐎴 > na
+𐎵 > nu
+𐎶 > ma
+𐎷 > mi
+𐎸 > mu
+𐎹 > ya
+𐎺 > va
+𐎻 > vi
+𐎼 > ra
+𐎽 > ru
+𐎾 > la
+𐎿 > sa
+𐏀 > za
+𐏁 > ša
+𐏂 > ça
+𐏃 > ha
+// a vowel sign after a Ca sign: a + a is ā, a + i and a + u are read i and u (they can also be ai au)
+íya > i / _#
+úva > u / _#
+aá > ā
+aí > i
+aú > u
+ií > i
+uú > u
+á > a
+í > i
+ú > u
+// the last sign is read with its a; -iy -uv of the transcription are i u
+iy > i / _#
+uv > u / _#
+
+[map]
+a > a
+ā > aː
+â > aː
+i > i
+ī > iː
+u > u
+ū > uː
+e > eː
+ạ > ə
+ai > ai̯
+au > au̯
+āi > aːi̯
+āu > aːu̯
+ay > aj
+av > aw
+b > b
+c > t͡ʃ
+č > t͡ʃ
+ç > t͡s
+d > d
+f > f
+g > ɡ
+h > h
+ʰ > h
+j > d͡ʒ
+ǰ > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+p > p
+r > r
+r̥ > r̩
+r̩ > r̩
+s > s
+š > ʃ
+t > t
+θ > θ
+ϑ > θ
+v > w
+w > w
+x > x
+y > j
+z > z
+ᵃ > 0
+ᵢ > 0
+ⁱ > 0
+ᵘ > 0
+
+[stress]
+-2 {VL}
+-2 / _{PC}{PC}
+-3 {VL}
+-3 / _{PC}{PC}
+-4 {VL}
+-4 / _{PC}{PC}
+-5 {VL}
+-5 / _{PC}{PC}
+initial
+
+[words]
+𐎠𐎭𐎶 ˈadam
+𐎭𐎠𐎼𐎹𐎺𐎢𐏁 dˈaːrajawauʃ
+𐎧𐏁𐎹𐎠𐎼𐏁𐎠 xʃajˈaːrʃaː
+𐎠𐎼𐎫𐎧𐏁𐏂𐎠 r̩tˈaxʃat͡saː
+𐎧𐏁𐎠𐎹𐎰𐎡𐎹 xʃˈaːjaθija
+𐎧𐏁𐎠𐎹𐎰𐎡𐎹𐎠𐎴𐎠𐎶 xʃaːjaθijˈaːnaːm
+𐏋 xʃˈaːjaθija
+𐎺𐏀𐎼𐎣 wazˈr̩ka
+𐎱𐎠𐎼𐎿 pˈaːrsa
+𐎱𐎠𐎼𐎿𐎹 pˈaːrsaj
+𐎠𐎢𐎼𐎶𐏀𐎭𐎠 ahuramˈazdaː
+𐎠𐎢𐎼𐎶𐏀𐎭𐎠𐏃 ahuramazdˈaːha
+𐎻𐏁𐎫𐎠𐎿𐎱𐏃𐎹𐎠 wiʃtaːspˈahjaː
+𐎻𐏁𐎫𐎠𐎿𐎱 wiʃtˈaːspa
+𐏃𐎧𐎠𐎶𐎴𐎡𐏁𐎡𐎹 haxˈaːmaniʃija
+𐎰𐎠𐎫𐎡𐎹 θˈaːti
+𐎤𐎢𐎽𐎢𐏁 kˈuruʃ
+𐎣𐎲𐎢𐎪𐎡𐎹 kambˈuːd͡ʒija
+𐎢𐎫𐎠 ˈutaː
+𐎲𐎢𐎶𐎡𐎶 bˈuːmim
+𐎠𐎿𐎶𐎠𐎴𐎶 asmˈaːnam
+𐎶𐎼𐎫𐎡𐎹𐎶 mˈartijam
+𐎭𐏃𐎹𐎠𐎢𐏁 dˈahjaːuʃ
+𐎭𐏃𐎹𐎢𐎴𐎠𐎶 dahjˈuːnaːm
+𐎲𐎥 bˈaɡa
+𐏃𐎹 hja
+𐎱𐎢𐏂 pˈut͡sa
+𐎶𐎠𐎭 mˈaːda
+𐎲𐎠𐎲𐎡𐎽𐎢𐏁 bˈaːbiruʃ
+𐏃𐎧𐎠𐎶𐎴𐎡𐏁 haxˈaːmaniʃ
+𐏈 ahuramˈazdaː
+𐏉 ahuramˈazdaː
+𐏊 ahuramazdˈaːha
+𐏌 dˈahjaːuʃ
+𐏍 dˈahjaːuʃ
+𐏎 bˈaɡa
+𐏏 bˈuːmiʃ

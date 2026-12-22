@@ -1,0 +1,103 @@
+// Middle Persian (Pahlavi), in the usual transcription (pad nām ī yazdān).
+// Sounds, transcription, stress and numbers: https://en.wikipedia.org/wiki/Middle_Persian : č tʃ, ǰ (or j) dʒ, š ʃ, ž ʒ, x x, xw xʷ, γ (ɣ) ɣ, w w,
+// y j, long ē ō apart from ī ū; stress on the last syllable. n is read ŋ before k g (an assumption). The letter-by-letter
+// transliteration of the script (MLKA, ʾwhrmzd) is not read: the script does not write the vowels and uses Aramaic heterograms.
+// The words i ud u o ō pad az are read without stress (general knowledge, no source opened). Numbers: ud "and" joins the parts,
+// which the page calls optional.
+name = Middle Persian
+alias = pahlavi
+script = Latn
+status = unmeasured
+
+[classes]
+C = b č d f g ɣ γ h j ǰ k l m n p r s š t w x y z ž
+
+[pre]
+- > 0
+
+[map]
+a > a
+ā > aː
+â > aː
+e > e
+ē > eː
+i > i
+ī > iː
+o > o
+ō > oː
+u > u
+ū > uː
+ə > ə
+b > b
+c > t͡ʃ
+č > t͡ʃ
+d > d
+δ > ð
+f > f
+g > ɡ
+ɣ > ɣ
+γ > ɣ
+h > h
+j > d͡ʒ
+ǰ > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+n > ŋ / _[kg]
+p > p
+r > r
+s > s
+š > ʃ
+sh > ʃ
+t > t
+θ > θ
+w > w
+v > w
+x > x
+xw > xʷ
+xʷ > xʷ
+y > j
+z > z
+ž > ʒ
+
+[stress]
+mono = yes
+final
+
+[clitics]
+ī i ud u o ō pad az
+
+[num]
+1: yak
+2: dō
+3: sē
+4: čahār
+5: panǰ
+6: šaš
+7: haft
+8: hašt
+9: nō
+10: dah
+11: yāzdah
+12: dwāzdah
+13: sēzdah
+14: čahārdah
+15: pānzdah
+16: šāzdah
+17: hafdah
+18: hašdah
+19: nōzdah
+20: wīst[ ud >>]
+30: sīh[ ud >>]
+40: čihil[ ud >>]
+50: panǰah[ ud >>]
+60: šast[ ud >>]
+70: haftād[ ud >>]
+80: haštād[ ud >>]
+90: nawad[ ud >>]
+100: sad[ ud >>]
+200: duwēst[ ud >>]
+300: << sad[ ud >>]
+1000: hazār[ ud >>]
+2000: << hazār[ ud >>]

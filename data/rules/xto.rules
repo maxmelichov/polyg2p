@@ -1,0 +1,86 @@
+// Tocharian A (Agnean), in the standard transliteration of the Brahmi script (käṣṣi, śtwar, wäl, kᵤleñc).
+// Sounds: https://en.wikipedia.org/wiki/Tocharian_languages and https://lrc.la.utexas.edu/eieol/tokol/10 : as for Tocharian B, ā a, a ə, ä ɨ,
+// c tɕ, ś ɕ, ṣ ʃ, ñ ɲ, ly ʎ, ṃ n; the signs for voiced and aspirated stops are read as plain ones. The lesson says that the accent
+// rule of Tocharian B may not hold for A: no stress is written. Numbers are not read.
+name = Tocharian A
+script = Latn
+status = unmeasured
+
+[text]
+\( > 0
+\) > 0
+\[ > 0
+\] > 0
+
+[pre]
+- > 0
+
+[map]
+a > ə
+ā > a
+ä > ɨ
+i > i
+ī > i
+u > u
+ū > u
+e > e
+o > o
+ai > əi̯
+āi > ai̯
+au > əu̯
+āu > au̯
+oy > oi̯ / _{C} | _#
+eu > eu̯
+ᵤ > u
+kᵤ > kʷ
+k > k
+kh > k
+g > k
+gh > k
+t > t
+th > t
+d > t
+dh > t
+ṭ > t
+ḍ > t
+p > p
+ph > p
+b > p
+bh > p
+c > t͡ɕ
+ch > t͡ɕ
+j > t͡ɕ
+jh > t͡ɕ
+ts > t͡s
+tts > tt͡s
+s > s
+ś > ɕ
+ṣ > ʃ
+h > h
+ḥ > h
+m > m
+ṃ > n
+ṃ > m / _[pbm]
+ṃ > ŋ / _[kg]
+n > n
+ṇ > n
+ñ > ɲ
+ṅ > ŋ
+r > r
+ṛ > ri
+r̥ > ri
+l > l
+ly > ʎ
+lly > ʎʎ
+ḻ > l
+y > j
+w > w
+v > w
+
+[classes]
+C = b c d g h j k l m n p r s t v w y ñ ś ṣ ṃ ṅ ṇ ṭ ḍ
+PV = ə a ɨ i u e o
+PC = p t k kʷ t͡ɕ t͡s s ɕ ʃ h m n ɲ ŋ r l ʎ j w i̯ u̯
+
+[stress]
+none

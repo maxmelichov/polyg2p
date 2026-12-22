@@ -1,0 +1,76 @@
+// Gandhari, the Middle Indo-Aryan language of the north-west, in the usual transliteration of the Kharoshthi script.
+// Sounds: the letter tables of https://en.wikipedia.org/wiki/Kharosthi : c j are the palatal stops c ɟ, three sibilants ś ɕ, ṣ ʂ, s s, r̥ a
+// syllabic r̩, ṭ ḍ ṇ retroflex; a letter with the cauda (g̱ ḏ s̱ v̱, also ǵ j̄ b̄) has a modified sound, mostly a fricative: read
+// ɣ ð z β, ʑ. https://en.wikipedia.org/wiki/Gandhari_language on the language. General knowledge, no source opened: kṣ and ḵ as the
+// retroflex affricate ʈʂʰ, v as ʋ. The script does not write vowel length (nor double consonants), so vowels are short unless
+// marked. Neither page says where the stress is: none is written. Numbers are not read.
+name = Gandhari
+script = Latn
+status = unmeasured
+
+[pre]
+- > 0
+
+[map]
+a > a
+i > i
+u > u
+e > e
+o > o
+ā > aː
+ī > iː
+ū > uː
+r̥ > r̩
+ṛ > r̩
+k > k
+kh > kʰ
+g > ɡ
+gh > ɡʱ
+g̱ > ɣ
+ḡ > ɣ
+ǵ > ɣ
+c > c
+ch > cʰ
+j > ɟ
+jh > ɟʱ
+j̄ > ʑ
+ñ > ɲ
+ṭ > ʈ
+ṭh > ʈʰ
+ḍ > ɖ
+ḍh > ɖʱ
+ṇ > ɳ
+t > t
+th > tʰ
+d > d
+dh > dʱ
+ḏ > ð
+n > n
+ṅ > ŋ
+p > p
+ph > pʰ
+b > b
+bh > bʱ
+b̄ > β
+m > m
+y > j
+r > r
+l > l
+v > ʋ
+v̱ > β
+ś > ɕ
+ṣ > ʂ
+s > s
+s̱ > z
+z > z
+h > h
+kṣ > ʈ͡ʂʰ
+ḵ > ʈ͡ʂʰ
+ṃ > n
+ṃ > m / _[pbm]
+ṃ > ŋ / _[kg]
+ṃ > m / _#
+ḥ > h
+
+[stress]
+none

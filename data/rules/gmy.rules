@@ -1,0 +1,227 @@
+// Mycenaean Greek, in Linear B (𐀷𐀙𐀏) and in transliteration (wa-na-ka, a₂ or a2).
+// Signs and sounds: https://en.wikipedia.org/wiki/Linear_B and https://en.wikipedia.org/wiki/Mycenaean_Greek . The syllabary does not
+// tell p b ph, k g kh, t th, r l, or vowel length apart and leaves out l m n r s at the end of a syllable. The words of [words] have the
+// Greek form that Wiktionary's entry for the Linear B spelling gives ( https://en.wiktionary.org/wiki/𐀷𐀙𐀏 and so on) or one of the two
+// articles; the mark ˈ is on the syllable the entry or the later Greek word accents, a word without one has no known accent.
+// Every other word is read as it is written: p t k, q as kʷ, z as ts (its value is not certain), r as r, j w glides, a₂ ha, a₃ ai,
+// pu₂ pʰu, ra₂ rja. Numbers are written with signs for units, tens, hundreds and are not read. Below the usual bar: indicative only.
+name = Mycenaean Greek
+script = Latn
+gold = wikt_gmy
+status = indicative
+
+[text]
+\[ > 0
+\] > 0
+{D} > {SUB} / {letter}_~{digit}
+
+[classes]
+D = 0 1 2 3 4 5 6 7 8 9
+SUB = ₀ ₁ ₂ ₃ ₄ ₅ ₆ ₇ ₈ ₉
+
+[pre]
+𐀀 > a-
+𐀁 > e-
+𐀂 > i-
+𐀃 > o-
+𐀄 > u-
+𐀅 > da-
+𐀆 > de-
+𐀇 > di-
+𐀈 > do-
+𐀉 > du-
+𐀊 > ja-
+𐀋 > je-
+𐀍 > jo-
+𐀎 > ju-
+𐀏 > ka-
+𐀐 > ke-
+𐀑 > ki-
+𐀒 > ko-
+𐀓 > ku-
+𐀔 > ma-
+𐀕 > me-
+𐀖 > mi-
+𐀗 > mo-
+𐀘 > mu-
+𐀙 > na-
+𐀚 > ne-
+𐀛 > ni-
+𐀜 > no-
+𐀝 > nu-
+𐀞 > pa-
+𐀟 > pe-
+𐀠 > pi-
+𐀡 > po-
+𐀢 > pu-
+𐀣 > qa-
+𐀤 > qe-
+𐀥 > qi-
+𐀦 > qo-
+𐀨 > ra-
+𐀩 > re-
+𐀪 > ri-
+𐀫 > ro-
+𐀬 > ru-
+𐀭 > sa-
+𐀮 > se-
+𐀯 > si-
+𐀰 > so-
+𐀱 > su-
+𐀲 > ta-
+𐀳 > te-
+𐀴 > ti-
+𐀵 > to-
+𐀶 > tu-
+𐀷 > wa-
+𐀸 > we-
+𐀹 > wi-
+𐀺 > wo-
+𐀼 > za-
+𐀽 > ze-
+𐀿 > zo-
+𐁀 > a₂-
+𐁁 > a₃-
+𐁂 > au-
+𐁃 > dwe-
+𐁄 > dwo-
+𐁅 > nwa-
+𐁆 > pu₂-
+𐁇 > pte-
+𐁈 > ra₂-
+𐁉 > ra₃-
+𐁊 > ro₂-
+𐁋 > ta₂-
+𐁌 > twe-
+𐁍 > two-
+pu₂ > φu
+ra₂ > rja
+ra₃ > rai
+ro₂ > rjo
+ta₂ > tja
+a₂ > ha
+a₃ > ai
+[₀₁₂₃₄₅₆₇₈₉ₓ] > 0
+- > 0
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+ai > ai̯
+au > au̯
+d > d
+h > h
+j > j
+k > k
+m > m
+n > n
+p > p
+φ > pʰ
+q > kʷ
+r > r
+s > s
+t > t
+w > w
+z > t͡s
+
+[stress]
+none
+
+[words]
+wa-na-ka wˈanaks
+𐀷𐀙𐀏 wˈanaks
+qa-si-re-u ɡʷasilˈeus
+𐀣𐀯𐀩𐀄 ɡʷasilˈeus
+ko-no-so knoːsˈos
+𐀒𐀜𐀰 knoːsˈos
+pu-ro pˈulos
+𐀢𐀫 pˈulos
+ko-wo kˈorwos
+𐀒𐀺 kˈorwos
+ko-wa kˈorwaː
+𐀒𐀷 kˈorwaː
+do-e-ro dˈohelos
+𐀈𐀁𐀫 dˈohelos
+do-e-ra dohˈelaː
+𐀈𐀁𐀨 dohˈelaː
+te-o tʰehˈos
+𐀳𐀃 tʰehˈos
+i-je-re-ja hiˈereja
+𐀂𐀋𐀩𐀊 hiˈereja
+i-je-re-u hijerˈeus
+𐀂𐀋𐀩𐀄 hijerˈeus
+ka-ko kʰalkˈos
+𐀏𐀒 kʰalkˈos
+ku-ru-so kʰrusˈos
+𐀓𐀬𐀰 kʰrusˈos
+ti-ri-po trˈipoːs
+𐀴𐀪𐀡 trˈipoːs
+di-pa dˈipas
+𐀇𐀞 dˈipas
+i-qo ˈikʷːos
+𐀂𐀦 ˈikʷːos
+wo-no wˈoinos
+𐀺𐀜 wˈoinos
+e-ra-wo ˈelaiwon
+𐀁𐀨𐀺 ˈelaiwon
+me-ri mˈeli
+𐀕𐀪 mˈeli
+si-to sˈiːtos
+𐀯𐀵 sˈiːtos
+ma-te mˈaːteːr
+𐀔𐀳 mˈaːteːr
+pa-te patˈeːr
+𐀞𐀳 patˈeːr
+tu-ka-te tʰuɡˈateːr
+𐀶𐀏𐀳 tʰuɡˈateːr
+pa-i-to pʰaistˈos
+𐀞𐀂𐀵 pʰaistˈos
+a-to-ro-qo ˈantʰroːkʷos
+𐀀𐀵𐀫𐀦 ˈantʰroːkʷos
+di-wo diwˈos
+𐀇𐀺 diwˈos
+di-we diwˈei
+𐀇𐀸 diwˈei
+po-se-da-o poseidˈaːhoːn
+𐀡𐀮𐀅𐀃 poseidˈaːhoːn
+po-ti-ni-ja pˈotnija
+𐀡𐀴𐀛𐀊 pˈotnija
+e-ke hˈekʰei
+𐀁𐀐 hˈekʰei
+e-ko-si hˈekʰonsi
+𐀁𐀒𐀯 hˈekʰonsi
+pa-ro parˈo
+𐀞𐀫 parˈo
+to-so tˈosos
+𐀵𐀰 tˈosos
+wo-ka worɡaː
+𐀺𐀏 worɡaː
+wo-zo wordzoːn
+𐀺𐀿 wordzoːn
+ka-ke-u kʰalkˈeus
+𐀏𐀐𐀄 kʰalkˈeus
+ke-ra-me-u keramˈeus
+𐀐𐀨𐀕𐀄 keramˈeus
+po-me poimˈeːn
+𐀡𐀕 poimˈeːn
+ra-wa-ke-ta laːwaːɡˈetaːs
+𐀨𐀷𐀐𐀲 laːwaːɡˈetaːs
+wa-tu wˈastu
+𐀷𐀶 wˈastu
+te-me-no tˈemenos
+𐀳𐀕𐀜 tˈemenos
+pe-ma spˈerma
+𐀟𐀔 spˈerma
+ko-to-na ktˈoinaː
+𐀒𐀵𐀙 ktˈoinaː
+a-pi-qo-ro ampʰˈikʷoloi
+𐀀𐀠𐀦𐀫 ampʰˈikʷoloi
+qe-to-ro-po-pi kʷetrˈopoppʰi
+𐀤𐀵𐀫𐀡𐀠 kʷetrˈopoppʰi
+e-ne-ka hˈeneka
+𐀁𐀚𐀏 hˈeneka
+o-u ˈou
+𐀃𐀄 ˈou

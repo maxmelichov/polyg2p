@@ -1,0 +1,75 @@
+// Proto-Austronesian, in R. Blust's notation (*Calina, *duSa, *Sepat, *puluq, *qaNiCu): capital letters are letters of their own.
+// Sounds: Blust's table in https://en.wikipedia.org/wiki/Proto-Austronesian_language : C ts, c tʃ, z dʒ, j ɡʲ, q q, S s,
+// s ʃ, N ʎ (a lateral), R the trill r, r the tap ɾ, D ɖ, and e (or ə) is always ə.
+// Stress: the page calls its reconstruction questionable; the penult is stressed here, the last syllable when the penult has ə (an
+// assumption). Numbers are not read.
+name = Proto-Austronesian
+alias = map
+script = Latn
+gold = wikt_map-pro
+
+[text]
+// capitals are letters of their own (*R is not *r)
+R > ʀ
+\( > 0
+\) > 0
+C > ʦ
+S > σ
+N > λ
+D > ɖ
+Z > ʒ
+T > ʈ
+L > ɬ
+H > h
+ñ > ɲ
+
+[pre]
+// a hyphen between morphemes is not a word boundary
+- > 0
+
+[map]
+a > a
+e > ə
+ə > ə
+i > i
+o > o
+u > u
+á > ˈa
+é > ˈə
+í > ˈi
+ú > ˈu
+b > b
+c > t͡ʃ
+ʦ > t͡s
+d > d
+ɖ > ɖ
+g > ɡ
+h > h
+j > ɡʲ
+k > k
+l > l
+λ > ʎ
+ɬ > ɬ
+m > m
+n > n
+ŋ > ŋ
+ng > ŋ
+ɲ > ɲ
+p > p
+q > q
+r > ɾ
+ʀ > r
+s > ʃ
+σ > s
+t > t
+ʈ > ʈ
+w > w
+y > j
+z > d͡ʒ
+ʒ > d͡ʒ
+ʔ > ʔ
+x > x
+
+[stress]
+penult ~ə
+final

@@ -1,0 +1,73 @@
+// Gaulish, in the Latin letters of the inscriptions and in the usual transliteration of the Greek ones (toutious, ueramos,
+// uxsellimos, đ); words in Greek letters themselves go to the Greek engine.
+// Sounds: https://en.wikipedia.org/wiki/Gaulish : c is k, u or v before a vowel w, i before a vowel j, the vowels a e i o u long and short,
+// the diphthongs ai ei oi au ou eu, x before t the velar x (there also from labials and velars before s), the tau gallicum đ (ð, ꟈ)
+// the affricate ts, n ŋ before a velar. The page adds that b d g may have been voiceless lenis stops: read b d ɡ here.
+// Vowel length is not written. The page does not say where the stress is: none is written. Numbers are not read.
+name = Gaulish
+alias = cel-gaulish
+script = Latn
+status = unmeasured
+
+[classes]
+V = a e i o u
+
+[pre]
+- > 0
+ou > v / #_[aeio]
+u > v / #_[aeio] | [aeio]_[aeio]
+i > j / #_[aou] | [aeou]_[aeou]
+
+[map]
+a > a
+ā > aː
+e > e
+ē > eː
+i > i
+ī > iː
+o > o
+ō > oː
+u > u
+ū > uː
+ai > ai̯
+oi > oi̯
+ei > ei̯
+au > au̯
+ou > ou̯
+eu > eu̯
+b > b
+c > k
+cc > kk
+ch > x
+d > d
+đ > t͡s
+đđ > tt͡s
+ð > t͡s
+ðð > tt͡s
+ꟈ > t͡s
+ꟈꟈ > tt͡s
+χ > x
+f > f
+g > ɡ
+h > h
+j > j
+k > k
+l > l
+m > m
+n > n
+n > ŋ / _[cgkx]
+p > p
+qu > kʷ
+q > k
+r > r
+s > s
+t > t
+v > w
+w > w
+x > ks
+x > x / _[ts] | [aeiou]_t
+y > j
+z > z
+
+[stress]
+none

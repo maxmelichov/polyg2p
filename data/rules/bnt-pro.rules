@@ -1,0 +1,123 @@
+// Proto-Bantu, in the notation with seven vowels i ɪ e a o ʊ u and tone marks (*mʊ̀ntʊ̀, *bààbá, *kɪ̀jɪ̀kò).
+// Sounds: https://en.wikipedia.org/wiki/Proto-Bantu_language : *d is l before all vowels but i u (nd stays), n is ɲ before c j and ŋ before k g;
+// *c *j are read as the palatal stops c ɟ (the page also allows tʃ dʒ or s z), *b *g as stops (β ɣ in some environments, unknown which).
+// Notation: https://en.wiktionary.org/wiki/Wiktionary:Proto-Bantu_entry_guidelines ; the spelling with i̧ u̧ for the closest vowels and
+// i u for ɪ ʊ is not told apart: write ɪ ʊ. Tone: acute high ˥, grave low ˩, no mark no tone; a double vowel is long.
+// Word stress is not reconstructed there: none is written. Numbers are not read.
+name = Proto-Bantu
+alias = bnt
+script = Latn
+status = unmeasured
+
+[classes]
+// the vowels *d is l before, and all vowels
+VO = ɪ ɪ́ ɪ̀ ɪ̂ ɪ̌ e é è ê ě a á à â ǎ o ó ò ô ǒ ʊ ʊ́ ʊ̀ ʊ̂ ʊ̌
+VX = i í ì î ǐ u ú ù û ǔ {VO}
+
+[text]
+\( > 0
+\) > 0
+
+[pre]
+// a hyphen between morphemes is not a word boundary
+- > 0
+
+[map]
+i > i
+í > i˥
+ì > i˩
+î > i˥˩
+ǐ > i˩˥
+ii > iː
+íí > iː˥
+íì > iː˥˩
+ìí > iː˩˥
+ìì > iː˩
+ɪ > ɪ
+ɪ́ > ɪ˥
+ɪ̀ > ɪ˩
+ɪ̂ > ɪ˥˩
+ɪ̌ > ɪ˩˥
+ɪɪ > ɪː
+ɪ́ɪ́ > ɪː˥
+ɪ́ɪ̀ > ɪː˥˩
+ɪ̀ɪ́ > ɪː˩˥
+ɪ̀ɪ̀ > ɪː˩
+e > e
+é > e˥
+è > e˩
+ê > e˥˩
+ě > e˩˥
+ee > eː
+éé > eː˥
+éè > eː˥˩
+èé > eː˩˥
+èè > eː˩
+a > a
+á > a˥
+à > a˩
+â > a˥˩
+ǎ > a˩˥
+aa > aː
+áá > aː˥
+áà > aː˥˩
+àá > aː˩˥
+àà > aː˩
+o > o
+ó > o˥
+ò > o˩
+ô > o˥˩
+ǒ > o˩˥
+oo > oː
+óó > oː˥
+óò > oː˥˩
+òó > oː˩˥
+òò > oː˩
+ʊ > ʊ
+ʊ́ > ʊ˥
+ʊ̀ > ʊ˩
+ʊ̂ > ʊ˥˩
+ʊ̌ > ʊ˩˥
+ʊʊ > ʊː
+ʊ́ʊ́ > ʊː˥
+ʊ́ʊ̀ > ʊː˥˩
+ʊ̀ʊ́ > ʊː˩˥
+ʊ̀ʊ̀ > ʊː˩
+u > u
+ú > u˥
+ù > u˩
+û > u˥˩
+ǔ > u˩˥
+uu > uː
+úú > uː˥
+úù > uː˥˩
+ùú > uː˩˥
+ùù > uː˩
+ɛ > ɛ
+ɔ > ɔ
+b > b
+c > c
+d > d
+d > l / #_{VO} | {VX}_{VO}
+g > ɡ
+j > ɟ
+k > k
+l > l
+m > m
+ḿ > m̩˥
+m̀ > m̩˩
+n > n
+ń > n̩˥
+ǹ > n̩˩
+n > ŋ / _[gk]
+n > ɲ / _[cj]
+ny > ɲ
+ɲ > ɲ
+ŋ > ŋ
+p > p
+t > t
+y > j
+w > w
+
+[stress]
+none

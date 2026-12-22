@@ -1,0 +1,85 @@
+// Proto-Slavic (Late Common Slavic), in Wiktionary's notation (*golva, *dъždь, *zemľa, *ęzykъ).
+// Sounds: the two IPA tables of https://en.wiktionary.org/wiki/Wiktionary:Proto-Slavic_entry_guidelines : ě æ, a ɑ, ъ ʊ, ь ɪ, y ɯ, ę ǫ
+// nasal vowels, ť ď ľ ň ř and ś palatalised consonants, v ʋ. https://en.wikipedia.org/wiki/Proto-Slavic_language has the same system for
+// the time before with other shades (e ɛ, o ɒ, ě æː or eː, ť cː). Any accent mark (á à ȁ ȃ ã a̋) is read as the place of the
+// stress, and a macron as length; the tones themselves are not written, and a word without a mark has no stress. Numbers are not read.
+name = Proto-Slavic
+alias = sla
+script = Latn
+status = unmeasured
+
+[text]
+\( > 0
+\) > 0
+
+[classes]
+V = a e ě i o u y ъ ь ę ǫ
+MV = ɑ e æ i o u ɯ ʊ ɪ ẽ õ
+VA = á é ě́ í ó ú ý ъ́ ь́ ę́ ǫ́
+VG = à è ě̀ ì ò ù ỳ ъ̀ ь̀ ę̀ ǫ̀
+VD = ȁ ȅ ě̏ ȉ ȍ ȕ y̏ ъ̏ ь̏ ę̏ ǫ̏
+VB = ȃ ȇ ě̑ ȋ ȏ ȗ y̑ ъ̑ ь̑ ę̑ ǫ̑
+VC = â ê ě̂ î ô û ŷ ъ̂ ь̂ ę̂ ǫ̂
+VT = ã ẽ ě̃ ĩ õ ũ ỹ ъ̃ ь̃ ę̃ ǫ̃
+VH = a̋ e̋ ě̋ i̋ ő ű y̋ ъ̋ ь̋ ę̋ ǫ̋
+
+[pre]
+// a hyphen between morphemes is not a word boundary
+- > 0
+
+[map]
+{V} > {MV}
+{VA} > ˈ{MV}
+{VG} > ˈ{MV}
+{VD} > ˈ{MV}
+{VB} > ˈ{MV}
+{VC} > ˈ{MV}
+{VT} > ˈ{MV}
+{VH} > ˈ{MV}
+ā > ɑː
+ē > eː
+ī > iː
+ō > oː
+ū > uː
+b > b
+c > t͡s
+č > t͡ʃ
+d > d
+dz > d͡z
+dž > d͡ʒ
+ď > dʲ
+f > f
+g > ɡ
+x > x
+h > x
+j > j
+k > k
+kv > kv
+l > l
+ľ > lʲ
+lj > lʲ
+m > m
+n > n
+ň > nʲ
+ń > nʲ
+nj > nʲ
+p > p
+r > r
+ř > rʲ
+rj > rʲ
+tj > tʲ
+dj > dʲ
+s > s
+ś > sʲ
+š > ʃ
+t > t
+ť > tʲ
+v > ʋ
+w > ʋ
+z > z
+ž > ʒ
+ʒ > d͡z
+ǯ > d͡ʒ
+
+[stress]
+none

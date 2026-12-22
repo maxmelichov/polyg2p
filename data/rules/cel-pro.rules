@@ -1,0 +1,65 @@
+// Proto-Celtic, in the usual notation (*wiros, *ɸatīr, *gʷenā, *oxtū).
+// Sounds: https://en.wikipedia.org/wiki/Proto-Celtic_language : the consonants b d g gʷ t k kʷ ɸ s x m n l r j w, the vowels a e i o u, ā ē ī ū and
+// the diphthongs ai oi au ou; ō ei eu ui occur in other reconstructions and are read as written. n before a velar is read ŋ (assumption).
+// The page lists an initial stress among the changes shared with Italic, but as a possible areal feature: none is written.
+// Numbers are not read.
+name = Proto-Celtic
+alias = cel
+script = Latn
+status = unmeasured
+
+[text]
+\( > 0
+\) > 0
+
+[pre]
+- > 0
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+ā > aː
+ē > eː
+ī > iː
+ō > oː
+ū > uː
+ai > ai̯
+oi > oi̯
+ei > ei̯
+ui > ui̯
+au > au̯
+ou > ou̯
+eu > eu̯
+b > b
+d > d
+g > ɡ
+gʷ > ɡʷ
+h > h
+j > j
+y > j
+i̯ > j
+k > k
+kʷ > kʷ
+c > k
+l > l
+m > m
+n > n
+n > ŋ / _[kgx]
+ɸ > ɸ
+φ > ɸ
+p > p
+r > r
+s > s
+z > z
+t > t
+w > w
+v > w
+u̯ > w
+x > x
+xʷ > xʷ
+
+[stress]
+none
