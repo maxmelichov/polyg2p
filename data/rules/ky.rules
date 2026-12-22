@@ -9,6 +9,10 @@ gold = kir_cyrl_broad
 decimal = бүтүн
 minus = минус
 
+[text]
+// 5-чи, 19-чу: the number is an ordinal, its ending is not read twice
+0 > н / {digit}-_ч(и|ы|у|ү)~{letter}
+
 [classes]
 BV = а о у ы я ё ю
 FV = э е и ө ү
@@ -16,6 +20,12 @@ L = а о у ы я ё ю э е и ө ү
 CC = б в г д ж з й к л м н ң п р с т ф х ц ч ш щ ъ ь
 // letters that only Russian loans have
 R = в ф ц щ ъ ь ё
+
+[pre]
+нчи > 0 / #_#
+нчы > 0 / #_#
+нчу > 0 / #_#
+нчү > 0 / #_#
 
 [map]
 а > ɑ
@@ -84,6 +94,8 @@ final
 
 [words]
 кофе kˈofe
+килограмм kiloɡrˈɑm
+грамм ɡrˈɑm
 
 [clitics]
 да де до дө та те то тө бы би бу бү пы пи пу пү го гой эле

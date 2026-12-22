@@ -9,12 +9,20 @@ dotless_i = yes
 decimal = böten
 minus = minus
 
+[text]
+0 > - / {digit}_nç(e|ı)~{letter}
+{space} > - / {digit}_nç(e|ı)~{letter}
+
 [classes]
 LV = a ä ə e i ı o ö u ü é
 BC = a ı o u
 
 [pre]
 ə > ä
+
+[pre]
+nçe > 0 / #_#
+nçı > 0 / #_#
 
 [map]
 a > ɑ
@@ -84,3 +92,83 @@ $ = dollar
 £ = funt
 ₽ = sum
 ° = gradus
+
+[units]
+km = kilometr
+m = metr
+sm = santimetr
+mm = millimetr
+kg = kilogram
+g = gram
+l = litr
+ga = gektar
+
+[num]
+%cardinal
+0: nul
+1: ber
+2: ike
+3: öç
+4: dürt
+5: biş
+6: altı
+7: cide
+8: sigez
+9: tuğız
+10: un[>>]
+20: yegerme[ >>]
+30: utız[ >>]
+40: qırıq[ >>]
+50: ille[ >>]
+60: altmış[ >>]
+70: citmeş[ >>]
+80: siksän[ >>]
+90: tuqsan[ >>]
+100: yöz[ >>]
+200: << yöz[ >>]
+1000: meñ[ >>]
+2000: << meñ[ >>]
+1000000: << million[ >>]
+1000000000: << milliard[ >>]
+1000000000000: << trillion[ >>]
+%ordinal
+0: nulençe
+1: berençe
+2: ikençe
+3: öçençe
+4: dürtençe
+5: bişençe
+6: altınçı
+7: cidençe
+8: sigezençe
+9: tuğızınçı
+10: unınçı
+11: un>>
+20: yegermençe
+21: yegerme >>
+30: utızınçı
+31: utız >>
+40: qırığınçı
+41: qırıq >>
+50: illençe
+51: ille >>
+60: altmışınçı
+61: altmış >>
+70: citmeşençe
+71: citmeş >>
+80: siksänençe
+81: siksän >>
+90: tuqsanınçı
+91: tuqsan >>
+100: yözençe
+101: yöz >>
+200: <%cardinal< yözençe
+201: <%cardinal< yöz >>
+1000: meñençe
+1001: meñ >>
+2000: <%cardinal< meñençe
+2001: <%cardinal< meñ >>
+1000000: <%cardinal< millionınçı
+1000001: <%cardinal< million >>
+1000000000: <%cardinal< milliardınçı
+1000000001: <%cardinal< milliard >>

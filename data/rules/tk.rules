@@ -27,6 +27,9 @@ ST = ad dag daş dar gan gaz san ýaz ýan ýag aç ak az aý ary agyr sary baý
 SL = ād dāg dāş dār gān gāz sān ýāz ýān ýāg āç āk āz āý āry āgyr sāry bāý bār bāg ýōl ýōk ýōg bōş dȫrt dȫrd ȫz kȫl gȫk gȫg dūz būz gȳz ȳz bīr dīş īş īl gīje
 
 [pre]
+// 2025-nji: the number is read as an ordinal, its ending is not read twice
+nji > 0 / #_#
+njy > 0 / #_#
 // ñ is a common typing of ň
 ñ > ň
 {ST} > {SL} / #_{SF}*#

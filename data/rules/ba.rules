@@ -11,6 +11,10 @@ gold = bak_cyrl_broad bak_cyrl_narrow
 decimal = бөтөн
 minus = минус
 
+[text]
+// 21-се, 10-сы: the number is an ordinal, its ending is not read twice
+0 > н / {digit}-_с(е|ы|ө)~{letter}
+
 [classes]
 BV = а о у ы ё
 FV = ә е и ө ү э
@@ -23,6 +27,9 @@ FP = æ ɪ i ʏ y e
 V = ɑ ʊ u ɯ o æ ɪ i ʏ y e
 
 [pre]
+нсе > 0 / #_#
+нсы > 0 / #_#
+нсө > 0 / #_#
 // the Latin h typed for һ
 h > һ
 // the glide, also in дәғүә [dæʁwæ]; е after it has no j: кеүек [kɪwɪk]

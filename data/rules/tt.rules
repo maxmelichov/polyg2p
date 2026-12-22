@@ -12,6 +12,11 @@ status = indicative
 decimal = бөтен
 minus = минус
 
+[text]
+// 15нче, 2012 нче: the number is an ordinal, its ending is not read twice
+0 > - / {digit}_нч(е|ы)~{letter}
+{space} > - / {digit}_нч(е|ы)~{letter}
+
 [classes]
 BV = а о у ы ё
 FV = ә е и ө ү э
@@ -23,6 +28,8 @@ S = ә ө ү җ һ
 R = ц щ ё ф
 
 [pre]
+нче > 0 / #_#
+нчы > 0 / #_#
 // шигъри, икътисад: the hard sign marks the uvular; кый гый before a soft syllable are [qi ʁi]
 гъ > ғ
 къ > қ
@@ -129,6 +136,8 @@ mono = yes
 final
 
 [words]
+килограмм kiloɡrˈɑm
+грамм ɡrˈɑm
 ел jˈɤl
 ярдәм jɑrdˈæm
 яки jˈɑki
