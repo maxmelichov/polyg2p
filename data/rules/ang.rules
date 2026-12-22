@@ -1,0 +1,6260 @@
+// Old English, West Saxon (classroom pronunciation with the allophones written out).
+// Written from: Hogg, A Grammar of Old English; Mitchell and Robinson, A Guide to Old English; Wikipedia "Old English
+// phonology"; vowel length from the headwords of Bosworth and Toller, An Anglo-Saxon Dictionary Online (CC BY 4.0).
+// What the spelling does not show, and what this file does:
+// - vowel length (god "god", gód "good"): macrons and acutes are read; without them the learned rules at the end of
+//   the map section (tools/ang_length_rules.py) decide by the letters around the vowel
+// - palatal c g (dotted ċ ġ in modern editions, read here) by context: cild, ic, -lic, þencan; ge-, dæg, mengan
+// - f þ s are [v ð z] between voiced sounds, not after a prefix
+name = Old English
+alias = oe anglo-saxon
+script = Latn
+gold = ang_latn_narrow
+decimal = prica
+minus = læs
+
+[classes]
+V = a e i o u y æ œ
+AV = a e i o u y æ œ ā ē ī ō ū ȳ ǣ
+C = b c d f g h k l m n p q r s t þ w x z
+PRE = ge be for a on to un of ofer under æt up ymb þurh wiþ
+CV = b d f h k l m n p r s t v w x ç j ɡ ɣ θ ð z ŋ ʃ t͡ʃ d͡ʒ ʍ l̥ r̥ n̥
+VX = ɑ ɑː æ æː e eː i iː o oː u uː y yː ø øː ɑ̯ ɑ̯ː o̯ o̯ː y̯ y̯ː u̯ u̯ː l r m n ŋ w j
+VY = ɑ ɑː æ æː e eː i iː o oː u uː y yː ø øː l r m n ŋ w j b d ɡ ɣ v ð
+CC2 = bb dd ff ɡɡ kk ll mm nn pp rr ss tt θθ ðð xx ʃʃ
+C1 = b d f ɡ k l m n p r s t θ ð x ʃ
+
+[pre]
+’ > 0
+' > 0
+ð > þ
+ƿ > w
+v > f
+ȝ > g
+ᵹ > g
+č > ċ
+j > ġ
+á > ā
+é > ē
+í > ī
+ó > ō
+ú > ū
+ý > ȳ
+ǽ > ǣ
+uu > w
+
+[map]
+ā > ɑː
+ǣ > æː
+ē > eː
+ī > iː
+ō > oː
+ū > uː
+ȳ > yː
+ēa > æ ɑ̯ː
+eā > æ ɑ̯ː
+ēo > e o̯ː
+eō > e o̯ː
+īe > i y̯ː
+īo > i u̯ː
+œ > øː
+// the endings -iende -ienne -ien are not the diphthong
+ie > i e / {V}{C}+_n(d|n) | {V}{C}+_#
+// prefixes and endings have short vowels
+e > e / #(g|b)_{C}+{V} | {V}{C}+_(þ|st|n|s|d|de|þa|m)?#
+a > ɑ / {V}{C}+_(þ|n|s|st)?#
+u > u / {V}{C}+_(m|n)?#
+o > o / {V}{C}+_(n|d|de|dest|don|den)?# | #_(n|f){C}
+i > i / #w_þ
+i > j / {V}r_[ae]
+b > b
+bb > b b
+// c
+ċ > t͡ʃ
+ciric > t͡ʃ i r i t͡ʃ
+cyric > t͡ʃ y r i t͡ʃ
+c > t͡ʃ / _(yrc|yrr|yrd)
+c > k / _y | #(ge|be|for)?_ini | #(ge|be|for|a)?_(en|em|ep|ēp|ēn|el) | [aou]_# | (cw|st|sw)i_ | li_[rn]
+c > t͡ʃ / _(ea|ēa|eo|ēo|ie|īe|ild) | #_[eēiī] | #{PRE}_[eēiī]
+c > t͡ʃ / [iī]_# | l[iī]_ | r[iī]_[eau] | (ǣ|ē|æ|e)_# | m[iy]_
+c > t͡ʃ / (læ|tæ|spræ|ræ|bræ|se|re)_{V} | ({C}|#|ge)e_e
+c > t͡ʃ / (y|æ|e|i|hwi|hwe|swe|swi)l_~{C} | yr_{V} | wær_{V}
+c > k
+cc > t t͡ʃ / [eæiy]_{V}
+cc > k k / (st|sn|hn|bl|sm|thr)[eiæ]_{V}
+cc > t͡ʃ / [eæiy]_
+cc > k k
+cg > d d͡ʒ / {V}_{V}
+cg > d͡ʒ
+ncg > n d͡ʒ
+ch > t͡ʃ h / l[iī]_
+ch > k h
+cw > k w
+cs > k s
+d > d
+dd > d d
+f > f
+ff > f f
+ġ > j
+g > ɡ / #_y[dl]d | #_y[ld]en
+g > j / #_[eiīēy] | #{PRE}_[eiīēy]
+g > ɡ / #{PRE}_[aou]
+g > ɣ / (st|hn|w|s|n)[iī]_[aou] | (st|hn|sw)[iī]_{V} | e_i
+g > j / {C}_(ie|ea|eo|īe|ēa|ēo|eref|emot|eriht|etæl|ereord|eþanc|ebyrd|ewrit|esceaft|yrd) | ht_{V}
+g > j / [iyæ]_{V} | [iī]_ | [eyæǣ]_[eiyæ] | [eyæǣ]_{C} | [eyæǣ]_# | [eiyæ][lr]_ | f_a
+g > ɣ / {AV}_ | {V}[lr]_
+g > ɡ
+gg > ɡ ɡ
+ng > n j / #(u|o)_e{C}
+nc > n t͡ʃ / #(u|o)_(e|ea|eo|ie|il){C}
+ng > ŋ ɡ / #(ge|a|on|under|ofer|be|for|æt|ymb)?[fgh]e_[eoa]
+ng > n d͡ʒ / [eæ]_[eia] | (t|m|þ|sp|gl)y_[eiau]
+ng > ŋ ɡ
+h > h / #_ | _{AV}
+h > x
+hh > x x
+hl > l̥ / #_ | #{PRE}_ | [nmdtpsbfl]_
+hn > n̥ / #_ | #{PRE}_ | [nmdtpsbfl]_
+hr > r̥ / #_ | #{PRE}_ | [nmdtpsbfl]_
+hw > ʍ
+k > k
+l > l
+ll > l l
+m > m
+mm > m m
+n > n
+nn > n n
+nc > n t͡ʃ / (þ|s|w|st|dr|cw|wr|sw|sc|bl)e_{V} | #(b|st|cw|w)e_# | [td]en_#
+nc > ŋ k
+p > p
+pp > p p
+qu > k w
+r > r
+rr > r r
+s > s
+ss > s s
+sc > ʃ
+sc > ʃ / #{PRE}_{V}
+sc > ʃ ʃ / {V}_{V}
+t > t
+tt > t t
+þ > θ
+þþ > θ θ
+w > w
+x > k s
+z > z
+// length: begin (tools/ang_length_rules.py)
+a > ɑ / erhw_mli
+a > ɑː / forg_n#
+a > ɑ / nges_wen
+a > ɑː / oreg_n#
+a > ɑː / orst_n#
+a > ɑ / wert_cen
+a > ɑ / ylst_n#
+a > ɑː / ærst_n#
+a > ɑ / #_bal
+a > ɑ / #_cas
+a > ɑ / #_cce
+a > ɑ / #_ccu
+a > ɑ / #_col
+a > ɑ / #_cul
+a > ɑ / #_cus
+a > ɑ / #_del
+a > ɑ / #_des
+a > ɑ / #_dul
+a > ɑ / #_fen
+a > ɑ / #_fol
+a > ɑ / #_fri
+a > ɑː / #_gli
+a > ɑ / #_gny
+a > ɑ / #_gof
+a > ɑː / #_gun
+a > ɑ / #_ler
+a > ɑ / #_lex
+a > ɑː / #_lfæ
+a > ɑː / #_loc
+a > ɑː / #_log
+a > ɑː / #_lot
+a > ɑ / #_luw
+a > ɑ / #_meo
+a > ɑ / #_mig
+a > ɑː / #_mol
+a > ɑː / #_nad
+a > ɑː / #_nbo
+a > ɑː / #_nce
+a > ɑː / #_ncy
+a > ɑː / #_ncæ
+a > ɑː / #_nda
+a > ɑː / #_nfl
+a > ɑː / #_ngu
+a > ɑː / #_nhi
+a > ɑː / #_nho
+a > ɑː / #_nhu
+a > ɑː / #_nhy
+a > ɑ / #_niw
+a > ɑ / #_nlu
+a > ɑ / #_nri
+a > ɑ / #_nro
+a > ɑː / #_nst
+a > ɑː / #_nsu
+a > ɑː / #_nwi
+a > ɑː / #_nwu
+a > ɑː / #_nwy
+a > ɑ / #_nyw
+a > ɑː / #_næg
+a > ɑː / #_pri
+a > ɑː / #_pun
+a > ɑ / #_rab
+a > ɑː / #_rcr
+a > ɑ / #_rdl
+a > ɑ / #_rfa
+a > ɑ / #_rga
+a > ɑ / #_rhl
+a > ɑ / #_ria
+a > ɑ / #_riu
+a > ɑ / #_riw
+a > ɑ / #_rsg
+a > ɑ / #_rud
+a > ɑ / #_sal
+a > ɑ / #_scb
+a > ɑ / #_taw
+a > ɑ / #_teg
+a > ɑ / #_tiw
+a > ɑ / #_tol
+a > ɑ / #_tru
+a > ɑː / #_tug
+a > ɑ / #_tyw
+a > ɑ / #am_nst
+a > ɑː / #b_nco
+a > ɑː / #b_nfæ
+a > ɑ / #b_nga
+a > ɑː / #b_nse
+a > ɑ / #b_nwe
+a > ɑː / #bl_stb
+a > ɑː / #bl_ten
+a > ɑ / #c_seb
+a > ɑː / #c_sus
+a > ɑ / #d_lma
+a > ɑ / #f_gen
+a > ɑː / #f_hne
+a > ɑ / #g_din
+a > ɑː / #g_lwr
+a > ɑ / #g_sth
+a > ɑ / #h_der
+a > ɑ / #h_lst
+a > ɑː / #h_met
+a > ɑː / #h_mle
+a > ɑː / #h_ssw
+a > ɑː / #l_dsc
+a > ɑː / #l_mpy
+a > ɑː / #m_gaþ
+a > ɑː / #m_gee
+a > ɑː / #m_lsw
+a > ɑ / #m_nas
+a > ɑː / #m_ncy
+a > ɑ / #m_nfr
+a > ɑː / #m_nge
+a > ɑː / #m_nid
+a > ɑ / #m_nsl
+a > ɑː / #s_mha
+a > ɑ / #s_mli
+a > ɑ / #s_mmæ
+a > ɑː / #s_mwe
+a > ɑː / #s_mwo
+a > ɑː / #s_mwy
+a > ɑ / #s_rci
+a > ɑː / #sp_nea
+a > ɑ / #ut_cun
+a > ɑː / #w_csc
+a > ɑː / asw_rcn
+a > ɑː / hth_mso
+a > ɑː / #ar_sa
+a > ɑ / #cl_de
+a > ɑ / #fl_ce
+a > ɑː / #fl_ng
+a > ɑː / #st_ns
+a > ɑː / #st_nw
+a > ɑː / #sw_rc
+a > ɑː / #sw_re
+a > ɑ / #un_ro
+a > ɑ / ant_ce
+a > ɑː / cst_n#
+a > ɑː / dst_n#
+a > ɑː / ens_ce
+a > ɑ / fel_fe
+a > ɑ / fel_fr
+a > ɑː / geg_n#
+a > ɑː / geh_me
+a > ɑː / gst_n#
+a > ɑː / isp_ni
+a > ɑː / ldg_ln
+a > ɑː / lst_n#
+a > ɑː / lst_nn
+a > ɑː / lsw_#
+a > ɑː / mst_n#
+a > ɑː / nes_ce
+a > ɑː / new_de
+a > ɑː / nst_n#
+a > ɑː / nst_nn
+a > ɑ / rhw_ra
+a > ɑ / rpr_fo
+a > ɑ / tef_go
+a > ɑː / tst_n#
+a > ɑ / ydm_ga
+a > ɑː / _ne
+a > ɑ / #_bb
+a > ɑ / #_cs
+a > ɑ / #_cx
+a > ɑ / #_ds
+a > ɑ / #_er
+a > ɑ / #_ff
+a > ɑ / #_fg
+a > ɑ / #_gl
+a > ɑ / #_gu
+a > ɑ / #_in
+a > ɑː / #_la
+a > ɑː / #_le
+a > ɑː / #_li
+a > ɑː / #_lu
+a > ɑː / #_ly
+a > ɑː / #_læ
+a > ɑː / #_ma
+a > ɑː / #_me
+a > ɑː / #_mi
+a > ɑː / #_mu
+a > ɑː / #_my
+a > ɑː / #_mæ
+a > ɑː / #_ne
+a > ɑː / #_ni
+a > ɑː / #_nl
+a > ɑː / #_nn
+a > ɑː / #_np
+a > ɑː / #_nr
+a > ɑː / #_nu
+a > ɑː / #_ny
+a > ɑː / #_pa
+a > ɑː / #_pi
+a > ɑː / #_pl
+a > ɑː / #_py
+a > ɑː / #_pæ
+a > ɑ / #_rc
+a > ɑ / #_ro
+a > ɑ / #_rr
+a > ɑ / #_rt
+a > ɑ / #_ss
+a > ɑ / #_tb
+a > ɑ / #_th
+a > ɑ / #_tu
+a > ɑː / #_uh
+a > ɑː / #_ur
+a > ɑː / #_uþ
+a > ɑː / #b_de
+a > ɑː / #b_nb
+a > ɑː / #b_ne
+a > ɑː / #b_ng
+a > ɑː / #b_nh
+a > ɑː / #b_nl
+a > ɑː / #b_nr
+a > ɑː / #b_nw
+a > ɑː / #b_rs
+a > ɑː / #b_sn
+a > ɑ / #b_tt
+a > ɑː / #c_se
+a > ɑ / #d_hu
+a > ɑ / #d_la
+a > ɑ / #d_lc
+a > ɑ / #d_lf
+a > ɑ / #f_ca
+a > ɑ / #f_cg
+a > ɑ / #f_gc
+a > ɑ / #f_ha
+a > ɑ / #f_hn
+a > ɑ / #f_ht
+a > ɑː / #f_læ
+a > ɑː / #g_di
+a > ɑː / #g_lf
+a > ɑː / #g_lm
+a > ɑː / #g_ln
+a > ɑː / #g_ls
+a > ɑː / #g_nu
+a > ɑ / #g_ru
+a > ɑː / #g_sr
+a > ɑː / #g_st
+a > ɑ / #h_ld
+a > ɑ / #h_lm
+a > ɑː / #h_mb
+a > ɑː / #h_mc
+a > ɑː / #h_mf
+a > ɑː / #h_mh
+a > ɑː / #h_ms
+a > ɑː / #h_mt
+a > ɑː / #h_mw
+a > ɑ / #h_ra
+a > ɑ / #h_ro
+a > ɑ / #h_rþ
+a > ɑː / #h_sh
+a > ɑː / #h_sn
+a > ɑː / #h_sr
+a > ɑː / #h_sæ
+a > ɑ / #h_ti
+a > ɑ / #h_to
+a > ɑ / #h_tt
+a > ɑ / #i_ci
+a > ɑ / #l_ci
+a > ɑ / #l_cr
+a > ɑ / #l_ct
+a > ɑ / #l_ds
+a > ɑ / #l_fo
+a > ɑː / #l_mf
+a > ɑː / #l_ms
+a > ɑː / #l_mw
+a > ɑ / #l_pp
+a > ɑː / #l_st
+a > ɑː / #l_te
+a > ɑː / #l_tt
+a > ɑː / #l_tw
+a > ɑ / #l_we
+a > ɑː / #l_þb
+a > ɑː / #l_þe
+a > ɑː / #l_þg
+a > ɑː / #l_þl
+a > ɑː / #l_þs
+a > ɑː / #l_þt
+a > ɑː / #l_þw
+a > ɑː / #m_cr
+a > ɑː / #m_dm
+a > ɑː / #m_ld
+a > ɑː / #m_le
+a > ɑː / #m_na
+a > ɑː / #m_nb
+a > ɑː / #m_nd
+a > ɑː / #m_nf
+a > ɑː / #m_nh
+a > ɑː / #m_nl
+a > ɑː / #m_ns
+a > ɑː / #m_nw
+a > ɑː / #m_ra
+a > ɑː / #m_þm
+a > ɑː / #m_þu
+a > ɑ / #n_bb
+a > ɑ / #n_bo
+a > ɑ / #n_la
+a > ɑː / #n_mr
+a > ɑː / #n_nw
+a > ɑ / #n_rd
+a > ɑː / #n_st
+a > ɑː / #n_þi
+a > ɑː / #n_þo
+a > ɑ / #p_pe
+a > ɑ / #p_pi
+a > ɑ / #p_po
+a > ɑ / #r_de
+a > ɑ / #r_do
+a > ɑ / #r_dr
+a > ɑː / #r_hd
+a > ɑː / #r_hh
+a > ɑː / #r_se
+a > ɑː / #s_mb
+a > ɑː / #s_mc
+a > ɑː / #s_mg
+a > ɑː / #s_ml
+a > ɑː / #s_mm
+a > ɑː / #s_ms
+a > ɑ / #s_ra
+a > ɑ / #s_rd
+a > ɑ / #s_rm
+a > ɑ / #s_ro
+a > ɑ / #t_cc
+a > ɑː / #t_di
+a > ɑː / #t_gu
+a > ɑː / #t_lf
+a > ɑː / #t_ll
+a > ɑː / #t_na
+a > ɑː / #t_ne
+a > ɑː / #t_nh
+a > ɑː / #w_cl
+a > ɑː / #w_cm
+a > ɑː / #w_cn
+a > ɑː / #w_ds
+a > ɑː / #w_gh
+a > ɑː / #w_gr
+a > ɑː / #w_gþ
+a > ɑː / #w_li
+a > ɑ / #w_po
+a > ɑː / #w_ri
+a > ɑː / #w_se
+a > ɑ / #w_te
+a > ɑː / #w_þo
+a > ɑ / #þ_dd
+a > ɑː / #þ_ri
+a > ɑː / ad_ru
+a > ɑː / ag_ne
+a > ɑ / ag_ts
+a > ɑ / ah_lt
+a > ɑː / ah_m#
+a > ɑː / ah_ms
+a > ɑ / al_fo
+a > ɑ / am_hy
+a > ɑː / am_ns
+a > ɑ / an_be
+a > ɑː / an_ce
+a > ɑ / an_ge
+a > ɑ / an_wy
+a > ɑ / ar_di
+a > ɑː / at_ns
+a > ɑː / at_ru
+a > ɑː / aw_rn
+a > ɑ / ax_mu
+a > ɑ / bl_de
+a > ɑː / bl_ta
+a > ɑ / br_dw
+a > ɑ / c_fs
+a > ɑ / ch_tt
+a > ɑ / cl_cu
+a > ɑː / cl_ns
+a > ɑ / cl_pp
+a > ɑː / cl_st
+a > ɑː / cl_te
+a > ɑ / cl_wu
+a > ɑː / cl_þ#
+a > ɑː / cl_þa
+a > ɑː / cl_þe
+a > ɑː / cl_þf
+a > ɑː / cl_þi
+a > ɑː / cl_þn
+a > ɑː / cl_þr
+a > ɑː / cl_þs
+a > ɑː / cl_þu
+a > ɑː / cl_þw
+a > ɑː / cm_se
+a > ɑː / cm_þu
+a > ɑ / cr_de
+a > ɑ / cr_do
+a > ɑː / cw_ni
+a > ɑː / cw_nu
+a > ɑ / cw_tb
+a > ɑ / cw_te
+a > ɑː / db_de
+a > ɑː / db_n#
+a > ɑː / dg_st
+a > ɑ / dh_ta
+a > ɑː / dl_st
+a > ɑː / dm_dm
+a > ɑː / dm_ga
+a > ɑː / dm_þu
+a > ɑː / dr_f#
+a > ɑː / dr_fe
+a > ɑː / dw_sl
+a > ɑː / eb_n#
+a > ɑː / eb_ne
+a > ɑː / eb_sn
+a > ɑ / ec_fs
+a > ɑ / ef_ge
+a > ɑ / ef_gn
+a > ɑː / eg_ci
+a > ɑː / eg_dr
+a > ɑː / eg_læ
+a > ɑː / eg_na
+a > ɑː / eg_ne
+a > ɑː / eg_nr
+a > ɑː / eg_st
+a > ɑː / eg_wo
+a > ɑ / eh_ld
+a > ɑ / el_fæ
+a > ɑː / el_st
+a > ɑ / el_wl
+a > ɑ / el_wy
+a > ɑː / em_ga
+a > ɑː / em_gl
+a > ɑː / em_gn
+a > ɑː / em_le
+a > ɑː / em_li
+a > ɑː / em_na
+a > ɑː / em_ne
+a > ɑː / em_nu
+a > ɑː / en_me
+a > ɑ / en_rn
+a > ɑ / en_tu
+a > ɑ / en_wi
+a > ɑ / ep_ct
+a > ɑ / er_do
+a > ɑː / er_ge
+a > ɑː / er_st
+a > ɑː / es_go
+a > ɑ / et_cc
+a > ɑː / ew_c#
+a > ɑː / ew_ci
+a > ɑː / ew_þe
+a > ɑː / fb_n#
+a > ɑː / fb_ne
+a > ɑ / fl_cg
+a > ɑ / fl_co
+a > ɑː / fl_nb
+a > ɑː / fl_ne
+a > ɑː / fl_nh
+a > ɑː / fl_ni
+a > ɑː / fl_nþ
+a > ɑː / fl_st
+a > ɑː / fl_te
+a > ɑː / fr_si
+a > ɑː / fr_su
+a > ɑː / ft_dl
+a > ɑː / gb_n#
+a > ɑ / gd_la
+a > ɑː / gg_st
+a > ɑː / gh_ms
+a > ɑ / gl_d#
+a > ɑ / gl_da
+a > ɑ / gl_de
+a > ɑ / gl_di
+a > ɑ / gl_du
+a > ɑ / gl_pp
+a > ɑː / gl_st
+a > ɑ / gn_ga
+a > ɑ / gn_ge
+a > ɑː / gn_st
+a > ɑː / gr_f#
+a > ɑː / gr_fu
+a > ɑː / gr_nu
+a > ɑ / gr_ph
+a > ɑː / gr_sc
+a > ɑː / hc_se
+a > ɑː / hg_st
+a > ɑ / hl_ce
+a > ɑ / hl_da
+a > ɑ / hl_dd
+a > ɑ / hl_de
+a > ɑ / hl_do
+a > ɑ / hl_du
+a > ɑː / hl_mm
+a > ɑː / hl_st
+a > ɑː / hn_st
+a > ɑː / hr_ce
+a > ɑ / hr_di
+a > ɑ / hr_do
+a > ɑ / hr_du
+a > ɑː / hr_fy
+a > ɑː / hr_gi
+a > ɑː / hr_gr
+a > ɑː / hr_li
+a > ɑː / hr_n#
+a > ɑː / hr_ne
+a > ɑː / hs_ce
+a > ɑː / ht_dl
+a > ɑː / ht_fo
+a > ɑ / ht_hy
+a > ɑː / ht_nd
+a > ɑː / hw_#
+a > ɑː / hw_m#
+a > ɑː / hw_me
+a > ɑː / hw_ml
+a > ɑː / hw_r#
+a > ɑː / hw_ra
+a > ɑː / hw_st
+a > ɑ / hw_ta
+a > ɑ / hw_te
+a > ɑ / hw_tu
+a > ɑ / ic_du
+a > ɑː / id_dl
+a > ɑ / il_ft
+a > ɑː / in_mb
+a > ɑː / in_se
+a > ɑ / l_ft
+a > ɑː / l_st
+a > ɑː / lc_ge
+a > ɑː / ld_ge
+a > ɑː / lf_dl
+a > ɑ / lg_ri
+a > ɑː / lh_ma
+a > ɑ / ll_rn
+a > ɑː / ll_st
+a > ɑː / m_ns
+a > ɑː / mb_dl
+a > ɑː / mg_ll
+a > ɑː / ml_st
+a > ɑː / nb_n#
+a > ɑː / nb_ne
+a > ɑː / nb_sn
+a > ɑː / nd_dl
+a > ɑː / nd_ge
+a > ɑ / nd_le
+a > ɑ / nf_go
+a > ɑː / nl_st
+a > ɑː / nm_þu
+a > ɑː / nt_ll
+a > ɑː / nw_cl
+a > ɑː / nw_þu
+a > ɑː / ob_n#
+a > ɑː / ob_ne
+a > ɑ / od_le
+a > ɑ / oh_wc
+a > ɑː / oi_ni
+a > ɑː / om_ni
+a > ɑː / on_sc
+a > ɑː / on_se
+a > ɑː / on_sl
+a > ɑː / or_gr
+a > ɑ / or_po
+a > ɑ / or_rn
+a > ɑː / ot_dl
+a > ɑː / pr_fo
+a > ɑː / rb_n#
+a > ɑː / rb_ne
+a > ɑː / rg_ge
+a > ɑː / rg_ls
+a > ɑː / rg_ne
+a > ɑː / rg_st
+a > ɑː / rh_ge
+a > ɑː / rh_m#
+a > ɑ / ri_ca
+a > ɑː / ri_s#
+a > ɑː / rl_þe
+a > ɑː / rm_þu
+a > ɑː / rm_þþ
+a > ɑː / rt_ne
+a > ɑː / rþ_go
+a > ɑ / sc_fa
+a > ɑ / sc_fe
+a > ɑ / sh_lh
+a > ɑː / sh_ms
+a > ɑ / sl_ci
+a > ɑ / sl_co
+a > ɑː / sl_gþ
+a > ɑː / sl_hh
+a > ɑː / sl_hþ
+a > ɑ / sl_ri
+a > ɑ / sm_he
+a > ɑː / sp_dl
+a > ɑː / sp_tl
+a > ɑ / st_cg
+a > ɑ / st_cu
+a > ɑː / st_læ
+a > ɑː / st_na
+a > ɑː / st_nb
+a > ɑː / st_nc
+a > ɑː / st_ne
+a > ɑː / st_nf
+a > ɑː / st_ng
+a > ɑː / st_nh
+a > ɑː / st_ni
+a > ɑː / st_nl
+a > ɑː / st_nm
+a > ɑː / st_nr
+a > ɑː / st_nt
+a > ɑː / st_nu
+a > ɑː / st_næ
+a > ɑː / sw_c#
+a > ɑː / sw_ce
+a > ɑː / sw_li
+a > ɑː / sw_mi
+a > ɑː / sw_nr
+a > ɑː / sw_ns
+a > ɑː / sw_rl
+a > ɑː / sw_rn
+a > ɑ / sw_tþ
+a > ɑː / tg_nd
+a > ɑː / tl_st
+a > ɑː / tm_þm
+a > ɑː / tr_cu
+a > ɑː / tr_ge
+a > ɑː / tr_gl
+a > ɑ / tr_pu
+a > ɑː / tw_#
+a > ɑː / tw_dæ
+a > ɑː / tw_ni
+a > ɑː / ug_l#
+a > ɑː / ug_ln
+a > ɑː / um_ce
+a > ɑː / un_ce
+a > ɑː / un_cn
+a > ɑː / un_cu
+a > ɑː / un_cw
+a > ɑː / un_fa
+a > ɑː / un_fe
+a > ɑː / un_fu
+a > ɑː / un_fy
+a > ɑː / un_ma
+a > ɑː / un_me
+a > ɑː / un_mi
+a > ɑː / un_nr
+a > ɑː / un_pi
+a > ɑː / un_sa
+a > ɑː / un_sc
+a > ɑː / un_se
+a > ɑː / un_sm
+a > ɑː / un_so
+a > ɑː / un_sp
+a > ɑː / un_st
+a > ɑː / un_su
+a > ɑː / un_sw
+a > ɑː / un_þr
+a > ɑː / up_sp
+a > ɑː / up_st
+a > ɑː / ut_sl
+a > ɑː / ut_wu
+a > ɑː / uw_c#
+a > ɑː / uw_cn
+a > ɑː / uw_cu
+a > ɑː / w_de
+a > ɑː / wc_þl
+a > ɑ / wl_ci
+a > ɑ / wl_co
+a > ɑ / wl_ff
+a > ɑː / wl_t#
+a > ɑː / wl_ta
+a > ɑː / wl_te
+a > ɑː / wl_tf
+a > ɑː / wl_ti
+a > ɑː / wl_tu
+a > ɑː / wr_se
+a > ɑː / wr_st
+a > ɑː / wr_þ#
+a > ɑː / wr_þa
+a > ɑː / wr_þe
+a > ɑː / wr_þi
+a > ɑː / wr_þl
+a > ɑː / wr_þm
+a > ɑː / wr_þs
+a > ɑ / xn_ly
+a > ɑ / xn_wa
+a > ɑː / æd_ge
+a > ɑː / ær_bu
+a > ɑ / ær_pe
+a > ɑ / þc_fe
+a > ɑː / þg_n#
+a > ɑː / þg_ne
+a > ɑː / þh_mt
+a > ɑ / þr_do
+a > ɑː / þr_fo
+a > ɑː / þr_g#
+a > ɑː / þr_gb
+a > ɑː / þr_ge
+a > ɑː / þr_gl
+a > ɑː / þr_gm
+a > ɑː / þw_st
+a > ɑː / #_b
+a > ɑː / #_c
+a > ɑː / #_d
+a > ɑː / #_e
+a > ɑː / #_f
+a > ɑː / #_g
+a > ɑː / #_h
+a > ɑː / #_i
+a > ɑː / #_r
+a > ɑː / #_s
+a > ɑː / #_t
+a > ɑː / #_w
+a > ɑː / #_y
+a > ɑː / #_æ
+a > ɑː / #_þ
+a > ɑː / b_m
+a > ɑː / b_t
+a > ɑː / c_d
+a > ɑː / c_f
+a > ɑː / d_e
+a > ɑː / d_h
+a > ɑː / d_l
+a > ɑː / f_c
+a > ɑː / f_g
+a > ɑː / f_h
+a > ɑː / f_m
+a > ɑː / f_x
+a > ɑː / g_r
+a > ɑː / g_t
+a > ɑː / h_d
+a > ɑː / h_l
+a > ɑː / h_r
+a > ɑː / h_t
+a > ɑː / h_w
+a > ɑː / i_c
+a > ɑː / i_g
+a > ɑː / l_c
+a > ɑː / l_d
+a > ɑː / l_f
+a > ɑː / l_p
+a > ɑː / l_r
+a > ɑː / l_w
+a > ɑː / m_h
+a > ɑː / n_b
+a > ɑː / n_d
+a > ɑː / n_g
+a > ɑː / n_h
+a > ɑː / n_l
+a > ɑː / n_r
+a > ɑː / n_t
+a > ɑː / n_u
+a > ɑː / n_w
+a > ɑː / o_d
+a > ɑː / p_c
+a > ɑː / p_h
+a > ɑː / p_p
+a > ɑː / p_w
+a > ɑː / r_d
+a > ɑː / r_p
+a > ɑː / r_r
+a > ɑː / r_w
+a > ɑː / s_p
+a > ɑː / s_r
+a > ɑː / s_w
+a > ɑː / t_c
+a > ɑː / t_h
+a > ɑː / t_x
+a > ɑː / u_e
+a > ɑː / w_p
+a > ɑː / w_t
+a > ɑː / w_w
+a > ɑː / x_m
+a > ɑː / þ_d
+a > ɑː / þ_h
+a > ɑ
+e > eː / #geb_dda
+e > eː / #gem_ten
+e > eː / #tog_nes
+e > eː / nhir_d#
+e > eː / #_cel
+e > eː / #_cen
+e > eː / #_dmo
+e > eː / #_feo
+e > eː / #_fod
+e > eː / #_gst
+e > eː / #_gyl
+e > eː / #_gþe
+e > eː / #_gþy
+e > eː / #_hte
+e > eː / #_hti
+e > eː / #_htn
+e > eː / #_htr
+e > eː / #_net
+e > e / #_nid
+e > eː / #_ren
+e > eː / #_res
+e > eː / #_rnd
+e > e / #_sta
+e > e / #_wer
+e > e / #_þer
+e > eː / #ag_nlæ
+e > eː / #ag_nse
+e > eː / #ag_nst
+e > eː / #ar_cel
+e > eː / #b_cen
+e > e / #b_cna
+e > eː / #b_cræ
+e > eː / #b_gaþ
+e > eː / #b_mer
+e > eː / #b_ndæ
+e > eː / #b_nor
+e > eː / #b_nyr
+e > eː / #b_ron
+e > eː / #b_ten
+e > eː / #b_tin
+e > eː / #b_tun
+e > eː / #bl_tst
+e > e / #bo_tin
+e > eː / #br_din
+e > eː / #br_dip
+e > e / #c_sen
+e > eː / #cr_cas
+e > eː / #d_fel
+e > eː / #d_hte
+e > e / #dr_fel
+e > eː / #f_del
+e > e / #f_ger
+e > eː / #f_lel
+e > e / #f_nce
+e > eː / #f_rbl
+e > eː / #f_rcl
+e > e / #f_rle
+e > eː / #f_rræ
+e > eː / #f_str
+e > eː / #f_tla
+e > eː / #f_þec
+e > eː / #f_þeg
+e > eː / #f_þeh
+e > eː / #f_þel
+e > eː / #f_þem
+e > eː / #f_þes
+e > eː / #f_þew
+e > e / #fr_fel
+e > eː / #g_nde
+e > eː / #gr_nne
+e > eː / #h_gsi
+e > eː / #h_lad
+e > eː / #h_med
+e > e / #h_rbi
+e > eː / #h_rin
+e > e / #h_rnu
+e > eː / #h_rri
+e > eː / #h_rsu
+e > eː / #hr_þem
+e > e / #l_hte
+e > e / #m_ddr
+e > eː / #m_dli
+e > e / #m_dri
+e > eː / #m_dsc
+e > eː / #m_dwa
+e > eː / #m_dwy
+e > eː / #n_ten
+e > eː / #r_cel
+e > e / #r_mig
+e > e / #r_þeh
+e > e / #s_red
+e > eː / #s_ter
+e > e / #sp_die
+e > eː / #sw_gli
+e > eː / #t_men
+e > eː / #w_deb
+e > eː / #w_deh
+e > eː / #w_den
+e > eː / #w_nin
+e > eː / #w_nne
+e > eː / #w_rlo
+e > eː / #w_sti
+e > e / #w_þer
+e > eː / #æf_stf
+e > eː / #æf_sti
+e > eː / esc_re#
+e > eː / geb_ten
+e > e / ged_fen
+e > eː / gef_str
+e > eː / geh_rin
+e > eː / gem_de#
+e > eː / gem_der
+e > eː / gew_ded
+e > eː / iþm_ted
+e > eː / m_ted
+e > eː / org_mel
+e > e / orw_ned
+e > eː / orw_nne
+e > eː / ung_mæn
+e > e / wif_rli
+e > e / ægr_dle
+e > eː / #af_ti
+e > eː / #ag_na
+e > eː / #ah_ng
+e > eː / #al_we
+e > eː / #ar_de
+e > eː / #bl_ge
+e > eː / #br_de
+e > eː / #gr_na
+e > eː / #hr_de
+e > eː / #hr_st
+e > eː / #ow_rn
+e > eː / #st_ri
+e > eː / #tw_ge
+e > eː / #æc_le
+e > eː / #æt_wu
+e > eː / abl_re
+e > eː / adr_d#
+e > e / awr_ge
+e > eː / bef_ng
+e > eː / beh_fe
+e > eː / beh_fl
+e > eː / beh_ng
+e > eː / bel_we
+e > e / ber_fl
+e > eː / beþ_ne
+e > e / ces_li
+e > eː / dsw_ge
+e > e / dtw_nt
+e > eː / ebl_ge
+e > eː / enh_re
+e > eː / erf_ra
+e > eː / erf_re
+e > eː / erm_de
+e > eː / erm_du
+e > eː / esw_ge
+e > eː / eæf_st
+e > eː / eþr_st
+e > e / fef_ra
+e > e / fel_fe
+e > eː / geb_ld
+e > eː / gec_ln
+e > eː / gef_la
+e > eː / gef_le
+e > eː / gef_rn
+e > eː / gef_rs
+e > eː / gef_ru
+e > eː / gel_ne
+e > eː / gem_dn
+e > eː / gem_ne
+e > eː / gem_ti
+e > eː / gen_de
+e > eː / gen_st
+e > eː / ger_de
+e > eː / ger_ne
+e > eː / ger_þr
+e > eː / get_se
+e > eː / get_þe
+e > eː / gew_na
+e > eː / gew_ri
+e > eː / gew_st
+e > e / her_fe
+e > e / her_fl
+e > e / her_fu
+e > e / hæl_te
+e > eː / iff_te
+e > eː / inr_ce
+e > eː / ldw_la
+e > eː / lsw_ge
+e > e / med_ma
+e > e / mer_fa
+e > e / mer_fl
+e > eː / naw_rn
+e > eː / nsw_ge
+e > eː / ocl_de
+e > eː / onm_dl
+e > eː / onw_st
+e > eː / ord_ma
+e > eː / orw_na
+e > eː / orw_ne
+e > e / pbr_me
+e > e / rem_dr
+e > eː / rew_ri
+e > e / sef_rl
+e > e / sew_ne
+e > e / tbr_mb
+e > e / tbr_me
+e > eː / wif_re
+e > eː / wif_rl
+e > eː / ærr_de
+e > e / þel_st
+e > eː / þem_de
+e > eː / #_be
+e > eː / #_cc
+e > eː / #_cn
+e > eː / #_cr
+e > eː / #_cs
+e > eː / #_du
+e > eː / #_fr
+e > eː / #_gb
+e > eː / #_gc
+e > eː / #_gh
+e > eː / #_go
+e > eː / #_gu
+e > eː / #_hs
+e > eː / #_hþ
+e > eː / #_la
+e > eː / #_li
+e > eː / #_ly
+e > eː / #_ni
+e > eː / #_nl
+e > eː / #_nw
+e > eː / #_sc
+e > eː / #_st
+e > eː / #_sw
+e > e / #_þa
+e > e / #_þc
+e > e / #_þþ
+e > eː / #a_ht
+e > eː / #b_cn
+e > eː / #b_ct
+e > eː / #b_dh
+e > eː / #b_hþ
+e > eː / #b_nf
+e > eː / #b_nl
+e > eː / #b_nr
+e > eː / #b_nt
+e > eː / #c_ce
+e > eː / #c_li
+e > eː / #c_ln
+e > eː / #c_lo
+e > eː / #c_no
+e > eː / #c_nr
+e > eː / #c_pa
+e > eː / #c_pe
+e > eː / #c_pi
+e > eː / #c_pm
+e > eː / #c_ps
+e > eː / #c_se
+e > eː / #d_fr
+e > eː / #d_ge
+e > eː / #d_gl
+e > eː / #d_go
+e > eː / #d_gu
+e > eː / #d_ma
+e > eː / #d_me
+e > eː / #d_mi
+e > eː / #d_mo
+e > eː / #d_pe
+e > eː / #d_pr
+e > eː / #d_rl
+e > eː / #d_st
+e > eː / #d_þi
+e > eː / #f_di
+e > eː / #f_dn
+e > e / #f_ht
+e > eː / #f_mn
+e > eː / #f_nc
+e > eː / #f_ni
+e > eː / #f_rl
+e > eː / #f_þa
+e > eː / #f_þu
+e > eː / #g_mn
+e > eː / #g_nb
+e > eː / #g_nc
+e > eː / #g_nl
+e > eː / #g_rh
+e > eː / #g_rl
+e > eː / #h_ce
+e > e / #h_dc
+e > eː / #h_ff
+e > eː / #h_ls
+e > eː / #h_ni
+e > eː / #h_nþ
+e > eː / #h_ra
+e > eː / #h_rb
+e > eː / #h_rc
+e > eː / #h_rl
+e > eː / #h_rn
+e > eː / #h_ro
+e > eː / #h_ræ
+e > eː / #h_þi
+e > eː / #l_ce
+e > eː / #l_de
+e > e / #l_fe
+e > eː / #l_ht
+e > e / #l_pe
+e > eː / #l_ws
+e > eː / #l_þr
+e > eː / #m_ce
+e > eː / #m_da
+e > eː / #m_dd
+e > eː / #m_dg
+e > eː / #m_dr
+e > eː / #m_se
+e > eː / #m_sh
+e > eː / #m_ti
+e > eː / #m_þa
+e > eː / #m_þi
+e > eː / #m_þn
+e > eː / #n_ch
+e > eː / #n_fu
+e > eː / #n_pf
+e > eː / #n_we
+e > eː / #n_þi
+e > e / #p_dr
+e > eː / #r_de
+e > eː / #r_dl
+e > e / #r_fs
+e > eː / #r_mi
+e > eː / #r_ni
+e > eː / #r_nl
+e > eː / #r_se
+e > eː / #r_su
+e > eː / #r_te
+e > eː / #r_we
+e > eː / #r_þe
+e > eː / #r_þi
+e > eː / #r_þl
+e > eː / #r_þn
+e > eː / #r_þs
+e > eː / #s_cn
+e > eː / #s_de
+e > eː / #s_fe
+e > eː / #s_fr
+e > eː / #s_ft
+e > eː / #s_lo
+e > eː / #s_ma
+e > eː / #s_me
+e > eː / #s_re
+e > eː / #s_tu
+e > eː / #s_þe
+e > eː / #s_þu
+e > eː / #t_de
+e > eː / #t_dr
+e > eː / #t_fr
+e > eː / #t_ge
+e > eː / #t_le
+e > eː / #t_ln
+e > eː / #t_þe
+e > eː / #w_di
+e > eː / #w_ge
+e > eː / #w_la
+e > eː / #w_me
+e > eː / #w_na
+e > eː / #w_ne
+e > eː / #w_nl
+e > eː / #w_nu
+e > eː / #w_nþ
+e > eː / #w_sa
+e > eː / #w_si
+e > eː / #w_þe
+e > eː / #w_þn
+e > eː / #æ_sc
+e > eː / #þ_gh
+e > eː / #þ_ni
+e > eː / #þ_ns
+e > eː / #þ_nu
+e > eː / ab_ge
+e > e / af_ge
+e > eː / af_ng
+e > eː / ag_nb
+e > eː / ag_nc
+e > eː / ag_ng
+e > eː / ag_nh
+e > eː / ag_ny
+e > eː / ag_to
+e > eː / ah_li
+e > eː / ah_nc
+e > eː / al_do
+e > e / al_fo
+e > eː / al_se
+e > eː / al_tl
+e > eː / an_ge
+e > eː / an_hs
+e > eː / ar_da
+e > eː / ar_dn
+e > eː / ar_do
+e > e / ar_fi
+e > eː / as_ce
+e > eː / as_ng
+e > eː / as_þe
+e > eː / aw_ri
+e > eː / aw_st
+e > eː / aþ_st
+e > eː / bl_ci
+e > eː / bl_cþ
+e > eː / bl_d#
+e > eː / bl_da
+e > eː / bl_de
+e > eː / bl_dh
+e > eː / bl_wþ
+e > eː / bo_ti
+e > eː / br_ch
+e > eː / br_db
+e > eː / br_dg
+e > eː / br_ga
+e > eː / br_ge
+e > eː / br_gh
+e > eː / br_gn
+e > eː / br_gy
+e > eː / br_hg
+e > eː / br_is
+e > eː / br_ma
+e > eː / br_mb
+e > eː / br_me
+e > eː / br_ml
+e > eː / br_mr
+e > eː / br_r#
+e > eː / br_re
+e > eː / br_rh
+e > eː / br_rþ
+e > eː / br_þe
+e > eː / bs_tn
+e > eː / cl_ns
+e > e / cl_pu
+e > eː / cr_ce
+e > eː / cr_ci
+e > eː / cr_d#
+e > eː / cr_da
+e > eː / cr_de
+e > eː / cr_dt
+e > eː / cr_pe
+e > eː / cr_pn
+e > eː / cr_pu
+e > eː / cw_li
+e > eː / cw_ma
+e > eː / cw_md
+e > eː / cw_me
+e > eː / cw_mi
+e > eː / cw_ml
+e > eː / cw_mn
+e > eː / cw_ms
+e > eː / cw_n#
+e > eː / cw_na
+e > eː / cw_ne
+e > eː / cw_nf
+e > eː / cw_nh
+e > eː / cw_nl
+e > eː / cw_nn
+e > eː / cw_nr
+e > eː / cw_nu
+e > eː / cw_ri
+e > eː / cþ_n#
+e > eː / cþ_ne
+e > eː / cþ_nu
+e > eː / d_fe
+e > eː / d_fn
+e > eː / d_me
+e > eː / db_ta
+e > eː / db_te
+e > eː / df_de
+e > eː / df_re
+e > eː / df_rn
+e > eː / dh_fe
+e > e / dl_fe
+e > e / dl_fo
+e > e / dl_ft
+e > eː / dm_d#
+e > eː / dm_da
+e > eː / dm_de
+e > eː / dm_dl
+e > eː / dr_ma
+e > eː / dr_me
+e > eː / dw_ri
+e > eː / dw_st
+e > eː / eb_cn
+e > eː / eb_gd
+e > eː / eb_ge
+e > eː / eb_nl
+e > eː / eb_ns
+e > eː / eb_sm
+e > eː / eb_ta
+e > eː / eb_tt
+e > eː / eb_tu
+e > eː / ec_gu
+e > eː / ec_pa
+e > eː / ec_pe
+e > eː / ed_fe
+e > eː / ed_fl
+e > eː / ed_fn
+e > eː / ed_gl
+e > eː / ed_ma
+e > e / ef_go
+e > eː / ef_ln
+e > eː / ef_ra
+e > eː / ef_re
+e > eː / ef_rl
+e > eː / ef_rr
+e > eː / ef_þr
+e > eː / eg_me
+e > eː / eg_to
+e > eː / eh_fn
+e > eː / eh_ma
+e > eː / eh_rn
+e > eː / eh_t#
+e > eː / el_cn
+e > eː / el_dd
+e > e / el_fu
+e > e / el_fæ
+e > eː / el_gu
+e > eː / el_sn
+e > eː / el_st
+e > eː / el_wa
+e > eː / em_ce
+e > eː / em_dr
+e > eː / em_rs
+e > eː / em_þg
+e > eː / em_þr
+e > eː / en_hs
+e > eː / en_hw
+e > eː / en_hþ
+e > e / ep_d#
+e > e / ep_de
+e > e / ep_dn
+e > e / er_fi
+e > e / er_fo
+e > eː / er_no
+e > eː / er_þe
+e > eː / es_ce
+e > eː / es_cl
+e > eː / es_ft
+e > eː / es_li
+e > eː / es_lþ
+e > eː / es_ne
+e > eː / es_ul
+e > eː / es_un
+e > eː / es_þe
+e > eː / es_þu
+e > eː / et_ma
+e > e / et_ut
+e > eː / ew_la
+e > eː / ew_le
+e > eː / ew_ne
+e > eː / ew_þn
+e > eː / eþ_ns
+e > eː / f_rn
+e > eː / f_te
+e > eː / fd_me
+e > eː / ff_st
+e > eː / fl_da
+e > eː / fl_de
+e > eː / fl_di
+e > eː / fl_ge
+e > eː / fl_ma
+e > eː / fl_me
+e > eː / fl_ra
+e > eː / fl_re
+e > eː / fl_ri
+e > eː / fl_ru
+e > eː / fl_sc
+e > eː / fl_te
+e > eː / fl_we
+e > eː / fl_ws
+e > eː / fr_ce
+e > eː / fr_cn
+e > eː / fr_de
+e > eː / fr_dm
+e > eː / fr_dn
+e > eː / fs_nu
+e > eː / ge_cn
+e > eː / ge_ct
+e > eː / ge_fs
+e > eː / ge_re
+e > eː / ge_þr
+e > eː / gf_re
+e > eː / gl_ca
+e > eː / gl_de
+e > eː / gl_df
+e > eː / gl_ds
+e > eː / gl_sa
+e > eː / gl_se
+e > eː / gl_si
+e > eː / gm_ls
+e > eː / gn_þe
+e > eː / gr_ca
+e > eː / gr_ci
+e > eː / gr_cl
+e > eː / gr_di
+e > eː / gr_dl
+e > eː / gr_ds
+e > eː / gr_dw
+e > eː / gr_ne
+e > eː / gr_nu
+e > eː / gr_pe
+e > eː / gr_ta
+e > eː / gr_te
+e > eː / gr_ti
+e > eː / gr_tl
+e > eː / gr_wþ
+e > eː / gs_un
+e > eː / hf_re
+e > eː / hl_ta
+e > eː / hl_te
+e > eː / hl_þa
+e > eː / hr_dm
+e > e / hr_fl
+e > e / hr_fn
+e > eː / hr_ma
+e > eː / hr_me
+e > eː / hr_mi
+e > eː / hr_ra
+e > eː / hr_rd
+e > eː / hr_re
+e > eː / hr_rn
+e > eː / hr_þ#
+e > eː / hr_þa
+e > eː / hr_þi
+e > eː / hr_þl
+e > eː / hr_þn
+e > eː / hr_þs
+e > eː / ht_þe
+e > eː / hw_ne
+e > eː / ic_ni
+e > eː / id_gl
+e > eː / if_ng
+e > eː / il_is
+e > eː / in_dd
+e > e / ip_dn
+e > e / ip_dæ
+e > eː / ir_dw
+e > eː / ir_þr
+e > eː / lb_ta
+e > eː / lb_te
+e > eː / lh_ge
+e > e / ll_fl
+e > e / ll_fn
+e > e / ll_fy
+e > eː / lr_c#
+e > eː / ls_ft
+e > eː / lw_li
+e > eː / lw_ri
+e > eː / m_tt
+e > eː / me_gg
+e > eː / me_rs
+e > eː / mw_ri
+e > eː / n_hw
+e > eː / n_hþ
+e > eː / nb_gn
+e > eː / nb_te
+e > eː / nf_le
+e > eː / nf_ra
+e > eː / nf_re
+e > eː / ng_nb
+e > eː / nh_rs
+e > eː / nm_da
+e > eː / nm_de
+e > eː / nm_tt
+e > eː / nn_di
+e > eː / nr_d#
+e > eː / nr_de
+e > eː / nr_dl
+e > eː / nr_dn
+e > eː / nr_ta
+e > eː / nr_te
+e > eː / nr_þe
+e > eː / nw_ne
+e > eː / nw_nl
+e > eː / nw_nu
+e > eː / nw_ri
+e > eː / nþ_nu
+e > eː / of_ni
+e > eː / om_ta
+e > eː / on_ht
+e > eː / on_þu
+e > e / or_fe
+e > e / or_fl
+e > e / or_fo
+e > e / or_fr
+e > e / or_fæ
+e > eː / oþ_ht
+e > eː / pf_re
+e > e / pp_d#
+e > e / pp_da
+e > e / pp_de
+e > e / pp_dn
+e > e / pp_dr
+e > e / pp_du
+e > eː / pr_li
+e > eː / pr_þr
+e > eː / pw_ri
+e > eː / pþ_nu
+e > eː / r_þr
+e > eː / rb_na
+e > eː / rb_ta
+e > eː / rd_me
+e > eː / rd_mi
+e > eː / rd_þe
+e > e / rf_ge
+e > e / rf_ha
+e > eː / rf_rn
+e > eː / rf_ta
+e > eː / rf_te
+e > eː / rf_tu
+e > eː / rf_þr
+e > eː / rg_to
+e > e / rh_ht
+e > eː / rl_st
+e > eː / rl_t#
+e > eː / rl_te
+e > eː / rm_dl
+e > eː / rm_dn
+e > eː / rn_hs
+e > e / rp_d#
+e > e / rp_dl
+e > eː / rr_ce
+e > eː / rr_þr
+e > eː / rs_ca
+e > eː / rs_ce
+e > eː / rs_go
+e > eː / rþ_nu
+e > eː / s_ce
+e > eː / s_þn
+e > eː / sc_fi
+e > eː / sc_nf
+e > eː / sc_ta
+e > eː / sc_te
+e > eː / sl_be
+e > eː / sl_æc
+e > eː / sm_ga
+e > eː / sm_hw
+e > eː / sm_þa
+e > eː / sm_þe
+e > eː / sm_þi
+e > eː / sm_þn
+e > eː / sm_þo
+e > e / sp_dd
+e > eː / sp_ne
+e > e / sr_fe
+e > eː / st_dh
+e > eː / st_ma
+e > eː / st_pe
+e > eː / st_pn
+e > eː / st_pt
+e > eː / sw_g#
+e > eː / sw_ga
+e > eː / sw_gc
+e > eː / sw_gd
+e > eː / sw_gh
+e > eː / sw_gi
+e > eː / sw_gs
+e > eː / sw_gu
+e > eː / sw_se
+e > eː / sw_ta
+e > eː / sw_te
+e > eː / sw_tl
+e > eː / sw_tm
+e > eː / sw_tn
+e > eː / sw_ts
+e > eː / sw_tw
+e > eː / tb_tu
+e > eː / td_ma
+e > eː / th_ni
+e > eː / tl_si
+e > eː / tm_dr
+e > eː / tn_dn
+e > eː / tn_hs
+e > eː / to_cn
+e > e / tr_fe
+e > eː / tr_wa
+e > eː / tr_we
+e > eː / tr_wn
+e > eː / tw_me
+e > eː / tw_nt
+e > eː / uc_is
+e > e / uf_ht
+e > eː / un_wi
+e > eː / uw_ri
+e > eː / uw_st
+e > eː / w_st
+e > eː / wm_de
+e > eː / wr_ga
+e > eː / wr_ge
+e > eː / wr_gi
+e > eː / wr_st
+e > eː / yl_ge
+e > e / yr_fa
+e > e / yr_fæ
+e > e / æl_pu
+e > eː / æl_te
+e > e / ær_fl
+e > eː / æw_ri
+e > eː / þb_rn
+e > eː / þm_d#
+e > eː / þm_da
+e > eː / þm_de
+e > eː / þm_dl
+e > eː / þm_du
+e > eː / þm_tt
+e > eː / þr_pe
+e > eː / þr_we
+e > eː / þr_wu
+e > eː / þw_ri
+e > eː / þw_rn
+e > eː / þþ_nu
+e > eː / _þ
+e > eː / #_w
+e > eː / #_þ
+e > eː / a_l
+e > eː / d_i
+e > eː / f_g
+e > eː / f_h
+e > eː / h_d
+e > eː / h_e
+e > eː / h_h
+e > eː / h_w
+e > eː / l_f
+e > eː / l_p
+e > eː / l_u
+e > eː / m_e
+e > eː / n_i
+e > eː / p_d
+e > eː / r_f
+e > eː / r_u
+e > eː / t_u
+e > eː / w_p
+e > e
+ea > æ ɑ̯ː / ersc_t#
+ea > æ ɑ̯ / #_des
+ea > æ ɑ̯ː / #_dlu
+ea > æ ɑ̯ː / #_doc
+ea > æ ɑ̯ / #_gos
+ea > æ ɑ̯ː / #_htn
+ea > æ ɑ̯ː / #_lad
+ea > æ ɑ̯ː / #_lan
+ea > æ ɑ̯ː / #_lif
+ea > æ ɑ̯ː / #_liþ
+ea > æ ɑ̯ː / #_lon
+ea > æ ɑ̯ː / #_rcl
+ea > æ ɑ̯ / #_ren
+ea > æ ɑ̯ː / #_rfi
+ea > æ ɑ̯ː / #_rsc
+ea > æ ɑ̯ː / #_rsp
+ea > æ ɑ̯ / #_rwu
+ea > æ ɑ̯ː / #_rþy
+ea > æ ɑ̯ː / #c_stf
+ea > æ ɑ̯ː / #f_log
+ea > æ ɑ̯ː / #g_gni
+ea > æ ɑ̯ː / #g_gnu
+ea > æ ɑ̯ː / #g_nbo
+ea > æ ɑ̯ / #g_ncs
+ea > æ ɑ̯ː / #g_nda
+ea > æ ɑ̯ː / #g_ndy
+ea > æ ɑ̯ː / #g_nfæ
+ea > æ ɑ̯ / #g_ngs
+ea > æ ɑ̯ː / #g_nwy
+ea > æ ɑ̯ː / #g_nþi
+ea > æ ɑ̯ː / #g_rcy
+ea > æ ɑ̯ː / #g_rda
+ea > æ ɑ̯ː / #g_rfæ
+ea > æ ɑ̯ː / #g_rwe
+ea > æ ɑ̯ː / #g_rwi
+ea > æ ɑ̯ː / #g_rwæ
+ea > æ ɑ̯ / #h_foc
+ea > æ ɑ̯ / #h_fol
+ea > æ ɑ̯ / #h_hru
+ea > æ ɑ̯ː / #l_htu
+ea > æ ɑ̯ / #n_hhi
+ea > æ ɑ̯ː / #sc_cer
+ea > æ ɑ̯ / #sc_dwu
+ea > æ ɑ̯ː / #sc_twe
+ea > æ ɑ̯ː / #w_laf
+ea > æ ɑ̯ː / #w_lic
+ea > æ ɑ̯ / esc_dwu
+ea > æ ɑ̯ː / osc_cer
+ea > æ ɑ̯ː / dsc_t#
+ea > æ ɑ̯ / enl_sl
+ea > æ ɑ̯ː / esc_du
+ea > æ ɑ̯ / esc_ph
+ea > æ ɑ̯ / esc_pl
+ea > æ ɑ̯ː / esc_t#
+ea > æ ɑ̯ː / ncc_st
+ea > æ ɑ̯ / rsc_dw
+ea > æ ɑ̯ / sc_pl
+ea > æ ɑ̯ / #_dl
+ea > æ ɑ̯ / #_do
+ea > æ ɑ̯ː / #_fi
+ea > æ ɑ̯ː / #_hm
+ea > æ ɑ̯ː / #_hs
+ea > æ ɑ̯ː / #_hu
+ea > æ ɑ̯ː / #_rb
+ea > æ ɑ̯ː / #_re
+ea > æ ɑ̯ː / #_ri
+ea > æ ɑ̯ː / #_rl
+ea > æ ɑ̯ː / #_rp
+ea > æ ɑ̯ː / #_rr
+ea > æ ɑ̯ː / #_rw
+ea > æ ɑ̯ː / #_ry
+ea > æ ɑ̯ː / #c_ca
+ea > æ ɑ̯ː / #c_cb
+ea > æ ɑ̯ː / #c_cf
+ea > æ ɑ̯ː / #c_se
+ea > æ ɑ̯ː / #c_sl
+ea > æ ɑ̯ː / #c_sn
+ea > æ ɑ̯ / #c_wl
+ea > æ ɑ̯ː / #d_hl
+ea > æ ɑ̯ː / #f_rl
+ea > æ ɑ̯ː / #f_sc
+ea > æ ɑ̯ː / #g_cn
+ea > æ ɑ̯ː / #g_co
+ea > æ ɑ̯ː / #g_dl
+ea > æ ɑ̯ː / #g_ge
+ea > æ ɑ̯ː / #g_hn
+ea > æ ɑ̯ː / #g_nc
+ea > æ ɑ̯ː / #g_ne
+ea > æ ɑ̯ː / #g_ng
+ea > æ ɑ̯ː / #g_nh
+ea > æ ɑ̯ː / #g_nl
+ea > æ ɑ̯ː / #g_nn
+ea > æ ɑ̯ː / #g_no
+ea > æ ɑ̯ː / #g_np
+ea > æ ɑ̯ː / #g_nr
+ea > æ ɑ̯ː / #g_ns
+ea > æ ɑ̯ː / #g_nu
+ea > æ ɑ̯ / #g_pl
+ea > æ ɑ̯ː / #g_rb
+ea > æ ɑ̯ː / #g_rg
+ea > æ ɑ̯ː / #g_rh
+ea > æ ɑ̯ː / #g_rl
+ea > æ ɑ̯ː / #g_rm
+ea > æ ɑ̯ː / #g_rr
+ea > æ ɑ̯ː / #g_rt
+ea > æ ɑ̯ː / #g_rþ
+ea > æ ɑ̯ː / #g_sn
+ea > æ ɑ̯ː / #g_sw
+ea > æ ɑ̯ː / #g_ta
+ea > æ ɑ̯ː / #h_ge
+ea > æ ɑ̯ː / #h_le
+ea > æ ɑ̯ː / #h_li
+ea > æ ɑ̯ː / #l_hh
+ea > æ ɑ̯ː / #l_hm
+ea > æ ɑ̯ / #m_go
+ea > æ ɑ̯ː / #s_rm
+ea > æ ɑ̯ / #t_go
+ea > æ ɑ̯ː / #t_ll
+ea > æ ɑ̯ː / #t_n#
+ea > æ ɑ̯ / #t_pe
+ea > æ ɑ̯ / #t_pp
+ea > æ ɑ̯ː / #t_rg
+ea > æ ɑ̯ː / #t_ri
+ea > æ ɑ̯ː / #t_rl
+ea > æ ɑ̯ː / #w_cw
+ea > æ ɑ̯ː / #w_dæ
+ea > æ ɑ̯ / #w_sc
+ea > æ ɑ̯ː / #þ_hh
+ea > æ ɑ̯ː / ag_nf
+ea > æ ɑ̯ː / ag_nh
+ea > æ ɑ̯ː / ah_la
+ea > æ ɑ̯ / bl_dd
+ea > æ ɑ̯ / br_rd
+ea > æ ɑ̯ / ch_hc
+ea > æ ɑ̯ / cl_du
+ea > æ ɑ̯ / cl_we
+ea > æ ɑ̯ / cr_cc
+ea > æ ɑ̯ː / dh_ls
+ea > æ ɑ̯ː / eb_d#
+ea > æ ɑ̯ː / eb_rs
+ea > æ ɑ̯ː / ec_s#
+ea > æ ɑ̯ː / ec_sa
+ea > æ ɑ̯ː / ec_se
+ea > æ ɑ̯ː / ef_li
+ea > æ ɑ̯ː / eg_te
+ea > æ ɑ̯ː / eh_lg
+ea > æ ɑ̯ / em_ge
+ea > æ ɑ̯ / en_h#
+ea > æ ɑ̯ / en_hh
+ea > æ ɑ̯ / en_hl
+ea > æ ɑ̯ː / en_læ
+ea > æ ɑ̯ː / fl_h#
+ea > æ ɑ̯ː / fr_hr
+ea > æ ɑ̯ / fr_te
+ea > æ ɑ̯ / g_pl
+ea > æ ɑ̯ː / ge_rp
+ea > æ ɑ̯ː / gg_re
+ea > æ ɑ̯ / gh_fo
+ea > æ ɑ̯ː / gt_re
+ea > æ ɑ̯ː / gt_rl
+ea > æ ɑ̯ː / gt_wn
+ea > æ ɑ̯ː / hn_pa
+ea > æ ɑ̯ː / hn_pe
+ea > æ ɑ̯ / hr_fi
+ea > æ ɑ̯ː / lc_si
+ea > æ ɑ̯ː / lh_ge
+ea > æ ɑ̯ː / lh_li
+ea > æ ɑ̯ː / ll_h#
+ea > æ ɑ̯ / mb_ht
+ea > æ ɑ̯ / n_hh
+ea > æ ɑ̯ / n_hl
+ea > æ ɑ̯ː / ng_n#
+ea > æ ɑ̯ː / ng_nc
+ea > æ ɑ̯ː / ng_nf
+ea > æ ɑ̯ː / ng_nh
+ea > æ ɑ̯ː / ng_ns
+ea > æ ɑ̯ː / ng_nw
+ea > æ ɑ̯ː / ng_r#
+ea > æ ɑ̯ː / ng_ra
+ea > æ ɑ̯ː / ng_re
+ea > æ ɑ̯ː / ng_rw
+ea > æ ɑ̯ː / ng_xo
+ea > æ ɑ̯ː / nl_h#
+ea > æ ɑ̯ / nm_go
+ea > æ ɑ̯ː / og_ne
+ea > æ ɑ̯ / or_nd
+ea > æ ɑ̯ / or_st
+ea > æ ɑ̯ː / rc_sn
+ea > æ ɑ̯ː / rg_ra
+ea > æ ɑ̯ː / rg_re
+ea > æ ɑ̯ː / rg_ta
+ea > æ ɑ̯ / sc_dd
+ea > æ ɑ̯ / sc_di
+ea > æ ɑ̯ / sc_du
+ea > æ ɑ̯ː / sc_f#
+ea > æ ɑ̯ː / sc_ff
+ea > æ ɑ̯ː / sc_fm
+ea > æ ɑ̯ː / sc_nf
+ea > æ ɑ̯ː / sc_no
+ea > æ ɑ̯ / sc_p#
+ea > æ ɑ̯ / sc_pa
+ea > æ ɑ̯ / sc_pe
+ea > æ ɑ̯ / sc_pn
+ea > æ ɑ̯ / sc_pr
+ea > æ ɑ̯ / sc_pu
+ea > æ ɑ̯ː / sc_ta
+ea > æ ɑ̯ː / sc_tc
+ea > æ ɑ̯ː / sc_te
+ea > æ ɑ̯ː / sc_tl
+ea > æ ɑ̯ː / sc_tu
+ea > æ ɑ̯ / sl_c#
+ea > æ ɑ̯ː / sm_h#
+ea > æ ɑ̯ː / sm_li
+ea > æ ɑ̯ː / t_re
+ea > æ ɑ̯ː / tl_h#
+ea > æ ɑ̯ː / tl_he
+ea > æ ɑ̯ / tr_fl
+ea > æ ɑ̯ː / wr_h#
+ea > æ ɑ̯ː / æg_ta
+ea > æ ɑ̯ / ær_nf
+ea > æ ɑ̯ː / þg_ta
+ea > æ ɑ̯ / þr_fu
+ea > æ ɑ̯ː / þr_li
+ea > æ ɑ̯ː / þw_l#
+ea > æ ɑ̯ː / þw_le
+ea > æ ɑ̯ː / _c
+ea > æ ɑ̯ː / _g
+ea > æ ɑ̯ː / _s
+ea > æ ɑ̯ː / #_c
+ea > æ ɑ̯ː / #_d
+ea > æ ɑ̯ː / #_g
+ea > æ ɑ̯ː / #_n
+ea > æ ɑ̯ː / #_o
+ea > æ ɑ̯ː / #_s
+ea > æ ɑ̯ː / #_u
+ea > æ ɑ̯ː / #_w
+ea > æ ɑ̯ː / #_þ
+ea > æ ɑ̯ː / b_c
+ea > æ ɑ̯ː / b_g
+ea > æ ɑ̯ː / b_h
+ea > æ ɑ̯ː / b_m
+ea > æ ɑ̯ː / b_n
+ea > æ ɑ̯ː / b_s
+ea > æ ɑ̯ː / b_t
+ea > æ ɑ̯ː / b_w
+ea > æ ɑ̯ː / c_d
+ea > æ ɑ̯ː / c_p
+ea > æ ɑ̯ː / c_w
+ea > æ ɑ̯ː / d_c
+ea > æ ɑ̯ː / d_d
+ea > æ ɑ̯ː / d_f
+ea > æ ɑ̯ː / d_g
+ea > æ ɑ̯ː / d_s
+ea > æ ɑ̯ː / d_w
+ea > æ ɑ̯ː / d_þ
+ea > æ ɑ̯ː / e_c
+ea > æ ɑ̯ː / e_d
+ea > æ ɑ̯ː / e_n
+ea > æ ɑ̯ː / e_s
+ea > æ ɑ̯ː / e_w
+ea > æ ɑ̯ː / e_þ
+ea > æ ɑ̯ː / f_#
+ea > æ ɑ̯ː / f_g
+ea > æ ɑ̯ː / f_n
+ea > æ ɑ̯ː / f_w
+ea > æ ɑ̯ː / g_b
+ea > æ ɑ̯ː / g_p
+ea > æ ɑ̯ː / h_#
+ea > æ ɑ̯ː / h_c
+ea > æ ɑ̯ː / h_f
+ea > æ ɑ̯ː / h_h
+ea > æ ɑ̯ː / h_n
+ea > æ ɑ̯ː / h_p
+ea > æ ɑ̯ː / h_w
+ea > æ ɑ̯ː / l_#
+ea > æ ɑ̯ː / l_c
+ea > æ ɑ̯ː / l_d
+ea > æ ɑ̯ː / l_f
+ea > æ ɑ̯ː / l_g
+ea > æ ɑ̯ː / l_m
+ea > æ ɑ̯ː / l_n
+ea > æ ɑ̯ː / l_p
+ea > æ ɑ̯ː / l_s
+ea > æ ɑ̯ː / l_t
+ea > æ ɑ̯ː / l_w
+ea > æ ɑ̯ː / l_þ
+ea > æ ɑ̯ː / m_d
+ea > æ ɑ̯ː / m_g
+ea > æ ɑ̯ː / m_m
+ea > æ ɑ̯ː / m_n
+ea > æ ɑ̯ː / m_u
+ea > æ ɑ̯ː / m_w
+ea > æ ɑ̯ː / m_þ
+ea > æ ɑ̯ː / n_c
+ea > æ ɑ̯ː / n_d
+ea > æ ɑ̯ː / n_g
+ea > æ ɑ̯ː / n_h
+ea > æ ɑ̯ː / n_n
+ea > æ ɑ̯ː / n_s
+ea > æ ɑ̯ː / n_t
+ea > æ ɑ̯ː / n_w
+ea > æ ɑ̯ː / n_þ
+ea > æ ɑ̯ː / o_c
+ea > æ ɑ̯ː / p_c
+ea > æ ɑ̯ː / p_d
+ea > æ ɑ̯ː / r_#
+ea > æ ɑ̯ː / r_b
+ea > æ ɑ̯ː / r_c
+ea > æ ɑ̯ː / r_d
+ea > æ ɑ̯ː / r_f
+ea > æ ɑ̯ː / r_g
+ea > æ ɑ̯ː / r_m
+ea > æ ɑ̯ː / r_n
+ea > æ ɑ̯ː / r_o
+ea > æ ɑ̯ː / r_p
+ea > æ ɑ̯ː / r_r
+ea > æ ɑ̯ː / r_s
+ea > æ ɑ̯ː / r_t
+ea > æ ɑ̯ː / r_u
+ea > æ ɑ̯ː / r_w
+ea > æ ɑ̯ː / r_þ
+ea > æ ɑ̯ː / s_d
+ea > æ ɑ̯ː / s_f
+ea > æ ɑ̯ː / s_m
+ea > æ ɑ̯ː / s_w
+ea > æ ɑ̯ː / s_þ
+ea > æ ɑ̯ː / t_c
+ea > æ ɑ̯ː / t_d
+ea > æ ɑ̯ː / t_f
+ea > æ ɑ̯ː / t_g
+ea > æ ɑ̯ː / t_h
+ea > æ ɑ̯ː / t_m
+ea > æ ɑ̯ː / t_p
+ea > æ ɑ̯ː / t_s
+ea > æ ɑ̯ː / u_g
+ea > æ ɑ̯ː / w_g
+ea > æ ɑ̯ː / w_m
+ea > æ ɑ̯ː / w_n
+ea > æ ɑ̯ː / w_s
+ea > æ ɑ̯ː / w_t
+ea > æ ɑ̯ː / w_þ
+ea > æ ɑ̯ː / þ_d
+ea > æ ɑ̯ː / þ_f
+ea > æ ɑ̯ː / þ_n
+ea > æ ɑ̯ː / þ_s
+ea > æ ɑ̯ː / þ_t
+ea > æ ɑ̯ː / þ_w
+ea > æ ɑ̯
+eo > e o̯ / nget_rod
+eo > e o̯ / #_ren
+eo > e o̯ː / #_rsc
+eo > e o̯ː / #_ton
+eo > e o̯ / #_wen
+eo > e o̯ː / #b_rhy
+eo > e o̯ / #b_rsw
+eo > e o̯ / #cr_pel
+eo > e o̯ː / #d_rcy
+eo > e o̯ / #d_reþ
+eo > e o̯ / #d_rnu
+eo > e o̯ / #d_rwe
+eo > e o̯ / #g_lew
+eo > e o̯ / #h_ful
+eo > e o̯ / #w_dub
+eo > e o̯ / #w_duw
+eo > e o̯ / gel_ren
+eo > e o̯ / get_rie
+eo > e o̯ / orl_rni
+eo > e o̯ / #fl_ht
+eo > e o̯ː / #st_rr
+eo > e o̯ː / ehh_lo
+eo > e o̯ / eml_ht
+eo > e o̯ / etw_nu
+eo > e o̯ / gel_ra
+eo > e o̯ː / hcl_fa
+eo > e o̯ / rnl_ht
+eo > e o̯ː / rsc_pp
+eo > e o̯ / scr_pa
+eo > e o̯ / scr_pe
+eo > e o̯ / str_wo
+eo > e o̯ː / sw_re
+eo > e o̯ / ten_rþ
+eo > e o̯ / ærl_rn
+eo > e o̯ː / #_re
+eo > e o̯ː / #_ri
+eo > e o̯ː / #_ro
+eo > e o̯ː / #_ry
+eo > e o̯ː / #_st
+eo > e o̯ː / #_te
+eo > e o̯ / #_wl
+eo > e o̯ː / #b_ft
+eo > e o̯ / #b_lo
+eo > e o̯ / #b_no
+eo > e o̯ː / #b_rb
+eo > e o̯ː / #b_rd
+eo > e o̯ː / #b_rs
+eo > e o̯ː / #b_rt
+eo > e o̯ː / #c_su
+eo > e o̯ / #c_wl
+eo > e o̯ / #d_rc
+eo > e o̯ / #d_ri
+eo > e o̯ː / #f_la
+eo > e o̯ː / #f_ld
+eo > e o̯ː / #f_lh
+eo > e o̯ː / #f_li
+eo > e o̯ː / #f_ll
+eo > e o̯ː / #f_rþ
+eo > e o̯ / #f_wþ
+eo > e o̯ː / #g_ce
+eo > e o̯ː / #g_co
+eo > e o̯ː / #g_cr
+eo > e o̯ː / #g_he
+eo > e o̯ː / #g_ho
+eo > e o̯ː / #g_hw
+eo > e o̯ː / #g_le
+eo > e o̯ː / #g_læ
+eo > e o̯ / #g_mæ
+eo > e o̯ː / #g_sc
+eo > e o̯ / #g_we
+eo > e o̯ː / #g_þe
+eo > e o̯ː / #h_fa
+eo > e o̯ː / #h_fe
+eo > e o̯ː / #h_fi
+eo > e o̯ː / #h_fl
+eo > e o̯ː / #h_fs
+eo > e o̯ː / #h_fu
+eo > e o̯ː / #h_ws
+eo > e o̯ː / #h_wu
+eo > e o̯ː / #l_fa
+eo > e o̯ː / #l_fl
+eo > e o̯ː / #l_fs
+eo > e o̯ː / #l_ft
+eo > e o̯ː / #l_fw
+eo > e o̯ː / #l_pa
+eo > e o̯ / #l_rn
+eo > e o̯ / #l_þu
+eo > e o̯ / #n_wo
+eo > e o̯ / #r_gy
+eo > e o̯ / #r_hh
+eo > e o̯ / #r_pa
+eo > e o̯ː / #s_fu
+eo > e o̯ː / #s_mi
+eo > e o̯ / #s_nd
+eo > e o̯ / #s_no
+eo > e o̯ / #s_nu
+eo > e o̯ / #s_rþ
+eo > e o̯ / #s_þþ
+eo > e o̯ː / #w_ce
+eo > e o̯ / #w_de
+eo > e o̯ː / #w_fo
+eo > e o̯ / #w_no
+eo > e o̯ː / #þ_ra
+eo > e o̯ː / #þ_rd
+eo > e o̯ː / #þ_rg
+eo > e o̯ː / #þ_rw
+eo > e o̯ː / ac_su
+eo > e o̯ / ad_rc
+eo > e o̯ː / af_ll
+eo > e o̯ː / ah_lo
+eo > e o̯ / as_no
+eo > e o̯ː / bl_fa
+eo > e o̯ː / bl_fæ
+eo > e o̯ / bl_h#
+eo > e o̯ / bl_he
+eo > e o̯ / bl_wu
+eo > e o̯ / br_dw
+eo > e o̯ / br_go
+eo > e o̯ / br_te
+eo > e o̯ / br_to
+eo > e o̯ː / br_þa
+eo > e o̯ː / br_þe
+eo > e o̯ː / cl_fe
+eo > e o̯ / cl_we
+eo > e o̯ / cn_ht
+eo > e o̯ː / cn_mæ
+eo > e o̯ː / cn_re
+eo > e o̯ː / cn_ri
+eo > e o̯ː / cn_rn
+eo > e o̯ː / cn_ry
+eo > e o̯ / cr_cc
+eo > e o̯ / dg_go
+eo > e o̯ː / dl_f#
+eo > e o̯ː / dr_r#
+eo > e o̯ː / dr_rd
+eo > e o̯ː / dr_re
+eo > e o̯ː / dr_rf
+eo > e o̯ː / dr_rg
+eo > e o̯ː / dr_ri
+eo > e o̯ː / dr_rl
+eo > e o̯ː / dr_rs
+eo > e o̯ː / dr_ru
+eo > e o̯ː / eb_rs
+eo > e o̯ː / ec_sa
+eo > e o̯ː / ec_se
+eo > e o̯ / ed_rf
+eo > e o̯ː / ef_ld
+eo > e o̯ː / eh_ld
+eo > e o̯ː / el_fs
+eo > e o̯ / el_rn
+eo > e o̯ / el_þe
+eo > e o̯ː / en_rþ
+eo > e o̯ / er_hn
+eo > e o̯ / es_cc
+eo > e o̯ː / et_h#
+eo > e o̯ː / et_ri
+eo > e o̯ː / et_ro
+eo > e o̯ː / ew_po
+eo > e o̯ / fl_rn
+eo > e o̯ / fl_þo
+eo > e o̯ː / fr_mæ
+eo > e o̯ː / fr_ri
+eo > e o̯ː / ft_gþ
+eo > e o̯ / gl_ws
+eo > e o̯ / hl_mo
+eo > e o̯ / hl_na
+eo > e o̯ / hl_nu
+eo > e o̯ / hl_rn
+eo > e o̯ / hl_st
+eo > e o̯ / hl_þ#
+eo > e o̯ / hr_he
+eo > e o̯ / hr_pa
+eo > e o̯ː / hr_ri
+eo > e o̯ː / hr_þa
+eo > e o̯ː / hr_þe
+eo > e o̯ː / hw_la
+eo > e o̯ː / hw_le
+eo > e o̯ː / hw_lf
+eo > e o̯ː / hw_lg
+eo > e o̯ː / hw_ll
+eo > e o̯ː / hw_lr
+eo > e o̯ː / hw_lw
+eo > e o̯ː / n_rþ
+eo > e o̯ / nd_rf
+eo > e o̯ / nd_rn
+eo > e o̯ː / nh_rl
+eo > e o̯ː / nl_f#
+eo > e o̯ / nl_þu
+eo > e o̯ / od_rþ
+eo > e o̯ / or_nf
+eo > e o̯ / ps_no
+eo > e o̯ / rg_to
+eo > e o̯ː / rl_f#
+eo > e o̯ː / rs_fu
+eo > e o̯ / s_no
+eo > e o̯ / sc_cc
+eo > e o̯ː / sc_fa
+eo > e o̯ː / sc_le
+eo > e o̯ / sc_nc
+eo > e o̯ / sc_nd
+eo > e o̯ / sc_tt
+eo > e o̯ / sc_tu
+eo > e o̯ː / sc_un
+eo > e o̯ / sp_wþ
+eo > e o̯ː / st_r#
+eo > e o̯ː / st_ra
+eo > e o̯ː / st_rb
+eo > e o̯ː / st_re
+eo > e o̯ː / st_rl
+eo > e o̯ː / st_rm
+eo > e o̯ː / st_rn
+eo > e o̯ː / st_ro
+eo > e o̯ː / st_rs
+eo > e o̯ː / st_ru
+eo > e o̯ː / sw_gi
+eo > e o̯ː / sw_gn
+eo > e o̯ː / sw_la
+eo > e o̯ː / sw_p#
+eo > e o̯ː / sw_pe
+eo > e o̯ː / sw_r#
+eo > e o̯ː / sw_ri
+eo > e o̯ː / sw_t#
+eo > e o̯ː / sw_ta
+eo > e o̯ː / sw_þe
+eo > e o̯ː / t_ro
+eo > e o̯ / tg_go
+eo > e o̯ː / tw_ga
+eo > e o̯ː / tw_ge
+eo > e o̯ː / tw_gu
+eo > e o̯ː / tw_li
+eo > e o̯ / wr_ce
+eo > e o̯ / þr_di
+eo > e o̯ / þr_do
+eo > e o̯ / þr_du
+eo > e o̯ / þr_ht
+eo > e o̯ / þr_se
+eo > e o̯ː / _w
+eo > e o̯ː / #_c
+eo > e o̯ː / #_g
+eo > e o̯ː / #_w
+eo > e o̯ː / a_d
+eo > e o̯ː / b_#
+eo > e o̯ː / b_b
+eo > e o̯ː / b_c
+eo > e o̯ː / b_d
+eo > e o̯ː / b_g
+eo > e o̯ː / b_l
+eo > e o̯ː / b_m
+eo > e o̯ː / b_n
+eo > e o̯ː / b_t
+eo > e o̯ː / b_w
+eo > e o̯ː / b_þ
+eo > e o̯ː / c_#
+eo > e o̯ː / c_c
+eo > e o̯ː / c_d
+eo > e o̯ː / c_g
+eo > e o̯ː / c_h
+eo > e o̯ː / c_n
+eo > e o̯ː / c_t
+eo > e o̯ː / c_w
+eo > e o̯ː / c_þ
+eo > e o̯ː / d_f
+eo > e o̯ː / d_g
+eo > e o̯ː / d_n
+eo > e o̯ː / d_p
+eo > e o̯ː / d_r
+eo > e o̯ː / d_þ
+eo > e o̯ː / e_d
+eo > e o̯ː / e_w
+eo > e o̯ː / f_#
+eo > e o̯ː / f_g
+eo > e o̯ː / f_n
+eo > e o̯ː / f_u
+eo > e o̯ː / f_w
+eo > e o̯ː / g_d
+eo > e o̯ː / g_g
+eo > e o̯ː / g_m
+eo > e o̯ː / g_t
+eo > e o̯ː / g_w
+eo > e o̯ː / h_d
+eo > e o̯ː / h_p
+eo > e o̯ː / h_þ
+eo > e o̯ː / l_#
+eo > e o̯ː / l_b
+eo > e o̯ː / l_c
+eo > e o̯ː / l_d
+eo > e o̯ː / l_g
+eo > e o̯ː / l_h
+eo > e o̯ː / l_l
+eo > e o̯ː / l_m
+eo > e o̯ː / l_n
+eo > e o̯ː / l_r
+eo > e o̯ː / l_s
+eo > e o̯ː / l_t
+eo > e o̯ː / l_u
+eo > e o̯ː / l_w
+eo > e o̯ː / l_þ
+eo > e o̯ː / m_c
+eo > e o̯ː / m_n
+eo > e o̯ː / m_s
+eo > e o̯ː / m_w
+eo > e o̯ː / n_#
+eo > e o̯ː / n_b
+eo > e o̯ː / n_d
+eo > e o̯ː / n_e
+eo > e o̯ː / n_f
+eo > e o̯ː / n_h
+eo > e o̯ː / n_l
+eo > e o̯ː / n_s
+eo > e o̯ː / n_t
+eo > e o̯ː / n_w
+eo > e o̯ː / p_n
+eo > e o̯ː / p_w
+eo > e o̯ː / r_#
+eo > e o̯ː / r_b
+eo > e o̯ː / r_c
+eo > e o̯ː / r_d
+eo > e o̯ː / r_f
+eo > e o̯ː / r_g
+eo > e o̯ː / r_h
+eo > e o̯ː / r_l
+eo > e o̯ː / r_n
+eo > e o̯ː / r_o
+eo > e o̯ː / r_p
+eo > e o̯ː / r_s
+eo > e o̯ː / r_t
+eo > e o̯ː / r_u
+eo > e o̯ː / r_w
+eo > e o̯ː / s_b
+eo > e o̯ː / s_c
+eo > e o̯ː / s_d
+eo > e o̯ː / s_n
+eo > e o̯ː / s_r
+eo > e o̯ː / s_s
+eo > e o̯ː / s_u
+eo > e o̯ː / s_þ
+eo > e o̯ː / t_d
+eo > e o̯ː / t_n
+eo > e o̯ː / t_p
+eo > e o̯ː / t_u
+eo > e o̯ː / t_w
+eo > e o̯ː / t_þ
+eo > e o̯ː / w_#
+eo > e o̯ː / w_b
+eo > e o̯ː / w_d
+eo > e o̯ː / w_m
+eo > e o̯ː / w_n
+eo > e o̯ː / w_u
+eo > e o̯ː / þ_d
+eo > e o̯ː / þ_f
+eo > e o̯ː / þ_g
+eo > e o̯ː / þ_h
+eo > e o̯ː / þ_n
+eo > e o̯ː / þ_s
+eo > e o̯ː / þ_t
+eo > e o̯ː / þ_w
+eo > e o̯
+i > iː / #gel_cge
+i > iː / #gel_gen
+i > iː / #gew_sne
+i > i / amel_c#
+i > i / angl_c#
+i > iː / angr_sli
+i > i / arfl_c#
+i > i / cuþl_c#
+i > i / cytl_c#
+i > i / dall_c#
+i > i / digl_c#
+i > i / digl_cas
+i > i / digl_ces
+i > i / digl_cra
+i > i / dodl_c#
+i > i / dodl_cas
+i > i / dodl_ces
+i > i / dodl_cne
+i > i / dodl_cra
+i > i / dysl_c#
+i > i / eadl_c#
+i > iː / encr_ste
+i > i / eodl_c#
+i > i / eotl_c#
+i > i / erdl_c#
+i > i / ernl_c#
+i > iː / erst_gen
+i > i / estl_c#
+i > i / fedl_c#
+i > i / fedl_cas
+i > i / fedl_ces
+i > i / fedl_cra
+i > iː / fewr_ten
+i > i / fodl_c#
+i > i / foll_c#
+i > i / gedl_c#
+i > i / gegr_pen
+i > i / genl_c#
+i > i / genl_cas
+i > i / genl_ces
+i > i / genl_cne
+i > i / genl_cra
+i > i / genl_cum
+i > i / gerl_c#
+i > i / godl_c#
+i > i / haml_c#
+i > i / heal_c#
+i > i / herl_cne
+i > i / hofl_c#
+i > i / idhr_þer
+i > i / irel_c#
+i > i / itel_c#
+i > i / iþel_c#
+i > i / iþel_cne
+i > i / ldel_c#
+i > i / ledl_c#
+i > i / ledl_cas
+i > i / ledl_ces
+i > i / ledl_cra
+i > i / lenl_c#
+i > i / ligl_c#
+i > i / loml_c#
+i > i / mæcl_c#
+i > i / nenl_c#
+i > iː / ngew_ten
+i > i / nodl_c#
+i > i / ondl_c#
+i > i / ondl_cas
+i > i / ondl_ces
+i > i / ondl_cne
+i > i / ondl_cra
+i > i / ordl_c#
+i > i / orll_c#
+i > i / raml_c#
+i > iː / rast_gen
+i > i / rdel_c#
+i > i / recl_c#
+i > i / redl_c#
+i > i / redl_cas
+i > i / redl_ces
+i > i / redl_cra
+i > i / retl_c#
+i > i / sæll_c#
+i > i / tall_c#
+i > i / tedl_c#
+i > i / tenl_c#
+i > i / tenl_cas
+i > i / tenl_ces
+i > i / tenl_cne
+i > i / tenl_cra
+i > i / torl_cne
+i > iː / tscr_fen
+i > i / waml_c#
+i > i / wedl_c#
+i > i / winl_c#
+i > i / wodl_c#
+i > i / wæsl_c#
+i > i / ydel_c#
+i > i / yndl_cne
+i > iː / ynel_cne
+i > i / yngl_c#
+i > i / yrdl_c#
+i > i / yþel_cne
+i > i / ænel_c#
+i > i / þedl_c#
+i > i / #_des
+i > i / #_dig
+i > iː / #_rla
+i > iː / #_sme
+i > i / #_sto
+i > iː / #b_cwi
+i > iː / #b_gen
+i > iː / #b_ger
+i > iː / #b_gin
+i > iː / #b_gyr
+i > iː / #b_lib
+i > iː / #b_lif
+i > iː / #b_rih
+i > i / #b_sne
+i > iː / #b_spe
+i > iː / #b_sti
+i > iː / #b_swi
+i > iː / #b_swæ
+i > iː / #b_ten
+i > iː / #b_wis
+i > i / #c_der
+i > i / #c_pel
+i > i / #c_per
+i > i / #c_ser
+i > iː / #c_sst
+i > i / #cr_sta
+i > i / #cr_stl
+i > iː / #f_rsc
+i > iː / #fl_gun
+i > iː / #fr_ged
+i > iː / #fr_geæ
+i > iː / #g_fer
+i > iː / #g_tav
+i > iː / #gl_wby
+i > i / #gn_dil
+i > iː / #h_ged
+i > iː / #h_rdc
+i > iː / #h_rdp
+i > iː / #h_rsu
+i > i / #h_win
+i > i / #h_wle
+i > iː / #hr_seh
+i > iː / #hw_lfæ
+i > i / #l_ffe
+i > i / #l_ger
+i > iː / #l_sne
+i > i / #l_þad
+i > i / #l_þeb
+i > i / #l_þer
+i > i / #l_þew
+i > i / #l_þin
+i > i / #l_þul
+i > i / #l_þwæ
+i > iː / #m_dre
+i > i / #n_wel
+i > i / #n_wih
+i > iː / #p_ler
+i > iː / #p_ner
+i > iː / #p_nne
+i > i / #p_nte
+i > iː / #p_pli
+i > i / #r_des
+i > i / #r_pte
+i > iː / #s_dec
+i > iː / #s_den
+i > iː / #s_fer
+i > iː / #s_nlæ
+i > iː / #sc_rig
+i > i / #sc_tel
+i > iː / #sl_ter
+i > iː / #sp_der
+i > iː / #sp_wer
+i > iː / #st_gen
+i > i / #t_dde
+i > iː / #t_nni
+i > iː / #tw_nen
+i > iː / #w_cea
+i > iː / #w_cge
+i > i / #w_der
+i > iː / #w_dla
+i > i / #w_fel
+i > iː / #w_gen
+i > i / #w_gte
+i > i / #w_hge
+i > i / #w_lbo
+i > i / #w_nbr
+i > iː / #w_ncl
+i > iː / #w_nco
+i > iː / #w_ndr
+i > iː / #w_nea
+i > iː / #w_nse
+i > iː / #w_nsæ
+i > iː / #w_nti
+i > iː / #w_ntr
+i > iː / #w_ntu
+i > iː / #w_ntw
+i > iː / #w_ntæ
+i > iː / #w_rgr
+i > iː / #w_rha
+i > iː / #w_rri
+i > iː / #w_sne
+i > iː / #w_tie
+i > iː / #w_tin
+i > i / #w_tne
+i > iː / #w_tro
+i > i / #wr_tir
+i > iː / #þ_str
+i > i / #þr_str
+i > iː / arw_gen
+i > i / efl_ten
+i > i / est_gas
+i > iː / est_gen
+i > i / etl_cun
+i > i / ewr_tas
+i > iː / ewr_ter
+i > i / ftl_cas
+i > i / ftl_ces
+i > i / geb_geþ
+i > i / geb_ter
+i > i / geh_rst
+i > i / gel_þew
+i > iː / gew_tan
+i > iː / gew_tni
+i > iː / gew_tno
+i > iː / gew_tnu
+i > iː / gew_tny
+i > iː / igl_cny
+i > i / ldl_cas
+i > i / ldl_ces
+i > iː / lew_teb
+i > i / msl_tni
+i > i / nel_cne
+i > i / ngl_cne
+i > i / ngr_pe#
+i > iː / nsw_cen
+i > iː / nwr_ter
+i > i / orl_þen
+i > iː / osl_ter
+i > iː / rwr_gel
+i > iː / rwr_ter
+i > i / scl_cas
+i > i / scl_ces
+i > iː / scr_þon
+i > iː / str_ce#
+i > iː / str_cen
+i > iː / w_ten
+i > i / ædl_cas
+i > i / ædl_ces
+i > iː / #ar_se
+i > iː / #ar_us
+i > iː / #aw_dl
+i > i / #br_te
+i > i / #cn_de
+i > iː / #cr_st
+i > i / #dr_pe
+i > i / #fl_ce
+i > iː / #fl_tg
+i > iː / #fl_tm
+i > i / #gl_de
+i > i / #gr_po
+i > iː / #hr_fn
+i > iː / #hr_si
+i > i / #pl_ce
+i > iː / #sc_ng
+i > i / #sc_ru
+i > iː / #sl_tu
+i > iː / #st_ga
+i > iː / #st_gn
+i > iː / #sw_ce
+i > iː / #sw_gu
+i > i / #tr_nd
+i > iː / #tw_nu
+i > i / #tw_sn
+i > i / #tw_te
+i > iː / #wr_te
+i > iː / afl_gu
+i > i / ahw_ta
+i > i / asl_c#
+i > iː / asl_ht
+i > iː / ast_gn
+i > i / asw_cu
+i > iː / bed_gl
+i > i / cal_c#
+i > iː / cst_g#
+i > iː / cwr_te
+i > i / del_cn
+i > i / dgr_pe
+i > iː / dwl_ta
+i > iː / dwr_te
+i > i / eal_fe
+i > i / ebr_te
+i > i / edl_cn
+i > iː / edw_gl
+i > iː / edw_ta
+i > i / efl_c#
+i > iː / egn_de
+i > iː / egr_ma
+i > iː / ehr_dr
+i > iː / ehr_st
+i > i / enl_fe
+i > iː / enw_fe
+i > i / epl_cn
+i > iː / erh_rn
+i > i / esc_ra
+i > i / esc_re
+i > iː / esc_tt
+i > iː / esl_te
+i > iː / esp_le
+i > iː / est_ga
+i > iː / est_gn
+i > iː / esw_c#
+i > iː / esw_ca
+i > iː / esw_ce
+i > iː / esw_gu
+i > iː / etw_fe
+i > iː / etw_fy
+i > i / ftl_c#
+i > i / ftl_cn
+i > i / ftl_cr
+i > iː / fwr_te
+i > i / gdl_c#
+i > iː / geb_ri
+i > iː / gec_aþ
+i > iː / gec_st
+i > iː / ged_gl
+i > iː / gel_ht
+i > iː / gel_sn
+i > i / gew_fe
+i > iː / gew_sc
+i > i / hr_þe
+i > i / hsc_re
+i > iː / htw_s#
+i > iː / htw_se
+i > iː / htw_sl
+i > i / igl_cn
+i > i / inw_tn
+i > i / ipl_c#
+i > i / irl_c#
+i > iː / isw_co
+i > i / ldl_c#
+i > i / ldl_cr
+i > i / lhw_te
+i > i / lll_c#
+i > i / lsl_c#
+i > iː / lsl_te
+i > i / mbl_cg
+i > iː / mel_st
+i > i / mpl_c#
+i > iː / nar_se
+i > i / ncl_c#
+i > iː / nfl_ge
+i > iː / nst_g#
+i > iː / nst_ge
+i > iː / ntw_li
+i > iː / ocw_c#
+i > iː / odg_rd
+i > i / ogl_c#
+i > i / oml_cn
+i > iː / onb_du
+i > iː / opr_ce
+i > iː / pst_ge
+i > iː / rdw_ta
+i > i / red_pa
+i > iː / ret_ge
+i > iː / rew_te
+i > i / rgl_c#
+i > iː / rgn_se
+i > iː / rhw_ge
+i > i / rrl_c#
+i > iː / rwr_þe
+i > i / scl_c#
+i > i / scl_cr
+i > i / snl_c#
+i > iː / str_me
+i > iː / tsc_rr
+i > iː / twr_te
+i > i / ulr_ce
+i > iː / uþr_ge
+i > i / yrl_c#
+i > i / ædl_c#
+i > i / ædl_cr
+i > i / æpl_cn
+i > iː / ærn_se
+i > iː / æsl_te
+i > iː / æsw_ca
+i > iː / æsw_co
+i > iː / ætw_nd
+i > iː / æwr_te
+i > i / _cg
+i > iː / #_ce
+i > i / #_gd
+i > i / #_gi
+i > iː / #_ra
+i > iː / #_re
+i > i / #_sm
+i > i / #_sp
+i > i / #_sr
+i > iː / #b_br
+i > iː / #b_bu
+i > iː / #b_cn
+i > iː / #b_df
+i > iː / #b_di
+i > iː / #b_ds
+i > iː / #b_fy
+i > iː / #b_gn
+i > iː / #b_la
+i > iː / #b_ly
+i > iː / #b_me
+i > iː / #b_na
+i > iː / #b_sn
+i > iː / #b_sæ
+i > iː / #b_tl
+i > iː / #c_ge
+i > iː / #c_gn
+i > iː / #c_gu
+i > iː / #c_nl
+i > iː / #c_pa
+i > iː / #c_pe
+i > iː / #c_pi
+i > iː / #c_pl
+i > iː / #c_ps
+i > iː / #c_pt
+i > iː / #c_se
+i > iː / #c_sn
+i > i / #d_fe
+i > iː / #d_ge
+i > iː / #d_gl
+i > iː / #d_go
+i > iː / #d_gu
+i > iː / #d_hg
+i > iː / #d_hl
+i > iː / #d_li
+i > iː / #d_ne
+i > iː / #d_no
+i > i / #d_pp
+i > iː / #d_rl
+i > iː / #d_rs
+i > iː / #e_gl
+i > iː / #f_ca
+i > iː / #f_cb
+i > iː / #f_cl
+i > iː / #f_ct
+i > iː / #f_cw
+i > iː / #f_cæ
+i > iː / #g_ds
+i > iː / #g_ht
+i > i / #g_mb
+i > i / #g_mc
+i > i / #g_mm
+i > i / #g_mr
+i > i / #g_ms
+i > i / #g_mw
+i > iː / #g_nu
+i > iː / #g_se
+i > iː / #g_sl
+i > iː / #g_ts
+i > iː / #h_dg
+i > iː / #h_dm
+i > iː / #h_gh
+i > iː / #h_gi
+i > iː / #h_gs
+i > iː / #h_gu
+i > iː / #h_gþ
+i > iː / #h_hþ
+i > iː / #h_na
+i > iː / #h_nn
+i > iː / #h_nþ
+i > iː / #h_ra
+i > iː / #h_re
+i > iː / #h_rl
+i > iː / #h_rn
+i > iː / #h_ru
+i > i / #h_wb
+i > i / #l_cc
+i > i / #l_cg
+i > iː / #l_de
+i > i / #l_fa
+i > i / #l_fe
+i > i / #l_fn
+i > i / #l_fr
+i > iː / #l_gb
+i > iː / #l_gd
+i > iː / #l_ge
+i > iː / #l_gf
+i > iː / #l_gh
+i > iː / #l_gl
+i > iː / #l_gn
+i > iː / #l_gr
+i > iː / #l_gs
+i > iː / #l_gy
+i > iː / #l_ht
+i > iː / #l_ma
+i > iː / #l_mf
+i > iː / #l_mi
+i > iː / #l_ne
+i > iː / #l_nh
+i > iː / #l_nl
+i > iː / #l_ns
+i > iː / #l_nw
+i > iː / #l_næ
+i > iː / #l_pe
+i > iː / #l_si
+i > i / #l_þg
+i > i / #l_þl
+i > i / #l_þm
+i > i / #l_þs
+i > iː / #m_gi
+i > iː / #m_lg
+i > iː / #m_lp
+i > iː / #m_nl
+i > iː / #n_te
+i > i / #n_wo
+i > i / #n_þe
+i > i / #n_þo
+i > i / #n_þr
+i > i / #n_þþ
+i > iː / #p_cu
+i > iː / #p_ls
+i > iː / #p_nb
+i > iː / #p_nt
+i > iː / #p_nu
+i > iː / #p_pd
+i > iː / #p_pe
+i > iː / #p_pf
+i > iː / #p_sl
+i > iː / #r_ca
+i > iː / #r_cc
+i > iː / #r_ce
+i > iː / #r_cl
+i > iː / #r_cs
+i > iː / #r_de
+i > iː / #r_du
+i > iː / #r_dw
+i > iː / #r_ma
+i > iː / #r_mc
+i > iː / #r_me
+i > iː / #r_mg
+i > i / #r_pp
+i > iː / #s_cl
+i > iː / #s_da
+i > iː / #s_df
+i > iː / #s_dl
+i > iː / #s_dr
+i > iː / #s_dw
+i > iː / #s_fr
+i > iː / #s_lh
+i > iː / #s_ma
+i > iː / #s_ra
+i > i / #s_þþ
+i > i / #t_fe
+i > iː / #t_gi
+i > iː / #t_ma
+i > iː / #t_me
+i > iː / #t_ml
+i > iː / #t_mn
+i > iː / #t_na
+i > iː / #t_nb
+i > iː / #t_ne
+i > iː / #t_nf
+i > iː / #t_ns
+i > iː / #t_nw
+i > iː / #t_re
+i > iː / #t_rf
+i > iː / #t_rl
+i > iː / #t_rm
+i > iː / #w_be
+i > iː / #w_ca
+i > iː / #w_cb
+i > iː / #w_ch
+i > iː / #w_ci
+i > iː / #w_cn
+i > iː / #w_cs
+i > iː / #w_ct
+i > iː / #w_da
+i > iː / #w_db
+i > iː / #w_dc
+i > iː / #w_de
+i > iː / #w_df
+i > iː / #w_dg
+i > iː / #w_dh
+i > iː / #w_dm
+i > iː / #w_dn
+i > iː / #w_ds
+i > iː / #w_dw
+i > i / #w_ft
+i > iː / #w_ga
+i > iː / #w_gb
+i > iː / #w_gc
+i > iː / #w_gf
+i > iː / #w_gg
+i > iː / #w_gh
+i > iː / #w_gl
+i > iː / #w_gm
+i > iː / #w_gp
+i > iː / #w_gr
+i > iː / #w_gs
+i > iː / #w_gt
+i > iː / #w_gw
+i > iː / #w_gþ
+i > iː / #w_hg
+i > iː / #w_lb
+i > iː / #w_mm
+i > iː / #w_nb
+i > iː / #w_nf
+i > iː / #w_ng
+i > iː / #w_nh
+i > iː / #w_nl
+i > iː / #w_nm
+i > iː / #w_nr
+i > iː / #w_nw
+i > iː / #w_næ
+i > iː / #w_rb
+i > iː / #w_re
+i > iː / #w_rt
+i > iː / #w_sa
+i > iː / #w_sb
+i > iː / #w_sd
+i > iː / #w_se
+i > iː / #w_sf
+i > iː / #w_sh
+i > iː / #w_sl
+i > iː / #w_su
+i > iː / #w_sw
+i > iː / #w_te
+i > iː / #w_tg
+i > iː / #w_tn
+i > iː / #w_þi
+i > i / #þ_ff
+i > iː / #þ_ne
+i > iː / ab_ni
+i > iː / ab_se
+i > iː / ac_ga
+i > iː / ad_lg
+i > iː / ad_re
+i > iː / ad_se
+i > iː / af_nd
+i > iː / ag_fr
+i > i / ag_mm
+i > iː / ag_ta
+i > i / al_cg
+i > i / al_cn
+i > iː / al_ht
+i > iː / al_re
+i > iː / al_se
+i > iː / al_si
+i > iː / al_sn
+i > iː / am_dl
+i > iː / an_hs
+i > i / an_þe
+i > iː / ap_ne
+i > iː / ar_me
+i > iː / at_hþ
+i > iː / at_ne
+i > iː / aw_c#
+i > iː / aw_ce
+i > iː / aþ_st
+i > iː / b_ge
+i > iː / bb_gn
+i > i / bl_co
+i > iː / bl_ds
+i > iː / bl_pe
+i > iː / br_cs
+i > iː / br_db
+i > iː / br_ta
+i > iː / br_te
+i > iː / br_ti
+i > iː / br_þe
+i > iː / cc_pi
+i > iː / ce_re
+i > i / cg_mm
+i > iː / cg_se
+i > i / cl_f#
+i > i / cl_fe
+i > i / cl_fh
+i > i / cl_fi
+i > i / cl_fn
+i > i / cl_fo
+i > i / cl_fr
+i > i / cl_fs
+i > i / cl_fu
+i > i / cl_fw
+i > i / cl_fæ
+i > iː / cl_m#
+i > iː / cl_ni
+i > iː / cl_nu
+i > iː / cl_si
+i > i / cl_we
+i > i / cl_þw
+i > iː / cn_te
+i > iː / cr_ce
+i > iː / cr_fa
+i > i / cr_pe
+i > i / cr_pp
+i > i / cr_pt
+i > iː / cr_þa
+i > iː / cr_þd
+i > iː / cr_þe
+i > iː / cr_þi
+i > iː / cw_d#
+i > i / cw_fe
+i > iː / cw_ga
+i > iː / cw_na
+i > iː / cw_no
+i > iː / cw_sa
+i > iː / cw_se
+i > iː / cw_st
+i > iː / cw_su
+i > iː / cw_þe
+i > iː / cw_þn
+i > iː / cw_þu
+i > iː / db_cn
+i > iː / db_du
+i > i / dg_m#
+i > iː / dg_ts
+i > iː / dh_rn
+i > i / dh_wo
+i > i / dl_fi
+i > iː / dl_ht
+i > iː / dl_n#
+i > iː / dl_ne
+i > iː / dl_st
+i > i / dn_wa
+i > i / dn_we
+i > iː / dp_pe
+i > iː / dr_ca
+i > iː / dr_ce
+i > iː / dr_cr
+i > iː / dr_cu
+i > iː / dr_fa
+i > iː / dr_fd
+i > iː / dr_fo
+i > iː / dr_hþ
+i > iː / dr_m#
+i > iː / dr_ma
+i > iː / dr_me
+i > iː / dr_ta
+i > iː / dr_te
+i > iː / dr_ti
+i > iː / dr_þi
+i > iː / dt_ma
+i > iː / dw_c#
+i > iː / dw_ce
+i > i / dw_fe
+i > iː / dw_g#
+i > iː / dw_ga
+i > iː / dw_ge
+i > iː / dw_gu
+i > iː / dw_n#
+i > iː / dw_na
+i > iː / dw_ne
+i > iː / dw_s#
+i > iː / dw_sa
+i > iː / dw_sd
+i > iː / dw_se
+i > iː / dw_sl
+i > iː / dw_sn
+i > iː / dw_sr
+i > iː / dw_su
+i > iː / dw_t#
+i > iː / dw_te
+i > iː / dw_tf
+i > iː / dw_tl
+i > iː / dw_ts
+i > iː / dw_tu
+i > iː / eb_cn
+i > iː / eb_ge
+i > iː / eb_ra
+i > iː / eb_ta
+i > iː / eb_te
+i > iː / eb_wa
+i > iː / eb_we
+i > iː / ec_ga
+i > iː / ec_ge
+i > iː / ec_gn
+i > iː / ec_gu
+i > iː / ec_pa
+i > iː / ec_pe
+i > i / ed_ce
+i > i / ed_cu
+i > iː / ed_hl
+i > i / ed_pp
+i > iː / ed_rs
+i > iː / ed_se
+i > i / eg_mm
+i > iː / eg_se
+i > iː / eg_ts
+i > iː / eh_da
+i > iː / eh_de
+i > iː / eh_na
+i > iː / eh_ne
+i > iː / eh_re
+i > iː / eh_ri
+i > iː / eh_rn
+i > iː / eh_rs
+i > iː / eh_ru
+i > i / el_cc
+i > i / el_cg
+i > i / el_fd
+i > iː / el_gb
+i > iː / el_gm
+i > iː / el_ma
+i > iː / el_me
+i > i / en_d#
+i > i / en_wu
+i > i / en_þe
+i > iː / ep_l#
+i > iː / ep_le
+i > iː / ep_ne
+i > iː / er_ca
+i > iː / er_ce
+i > iː / er_cs
+i > iː / er_da
+i > iː / er_dm
+i > iː / er_m#
+i > iː / er_ma
+i > iː / er_mb
+i > iː / er_mc
+i > iː / er_me
+i > iː / er_ml
+i > iː / er_mn
+i > iː / er_mr
+i > iː / er_mt
+i > iː / er_mu
+i > iː / er_þr
+i > iː / es_cl
+i > iː / es_da
+i > iː / es_de
+i > iː / es_ga
+i > iː / es_ne
+i > iː / et_ht
+i > iː / et_ma
+i > iː / et_me
+i > iː / et_mu
+i > iː / et_se
+i > iː / et_un
+i > iː / ew_c#
+i > iː / ew_ca
+i > iː / ew_ce
+i > iː / ew_ci
+i > iː / ew_cn
+i > iː / ew_dm
+i > i / ew_fr
+i > i / ew_fs
+i > iː / ew_re
+i > iː / ew_s#
+i > iː / ew_sa
+i > iː / ew_se
+i > iː / ew_su
+i > iː / eþ_ne
+i > iː / fh_re
+i > i / fl_cc
+i > i / fl_cg
+i > iː / fl_hs
+i > iː / fl_ma
+i > iː / fl_me
+i > iː / fl_mi
+i > iː / fl_ta
+i > iː / fl_tc
+i > iː / fl_td
+i > iː / fl_te
+i > iː / fl_tf
+i > iː / fl_tl
+i > iː / fl_to
+i > i / fl_þe
+i > iː / fr_bo
+i > iː / fr_dh
+i > iː / fr_li
+i > iː / fr_nd
+i > iː / ft_ml
+i > iː / ft_ne
+i > iː / fw_s#
+i > iː / fþ_st
+i > iː / ge_sn
+i > iː / gg_fr
+i > iː / gl_da
+i > iː / gl_de
+i > iː / gl_do
+i > iː / gl_ne
+i > i / gl_wb
+i > i / gn_de
+i > iː / gn_st
+i > iː / gr_gh
+i > iː / gr_mh
+i > iː / gr_mi
+i > i / gr_p#
+i > i / gr_pp
+i > i / gr_pu
+i > iː / gr_sa
+i > iː / gs_ne
+i > iː / gt_ma
+i > iː / gt_me
+i > iː / gt_mn
+i > iː / gt_mu
+i > iː / gw_c#
+i > iː / gw_cs
+i > iː / gw_ge
+i > iː / gw_se
+i > iː / h_re
+i > iː / h_ru
+i > iː / hb_ge
+i > iː / hg_fr
+i > iː / hg_ts
+i > i / hl_cg
+i > i / hl_ch
+i > i / hl_fi
+i > i / hl_fu
+i > iː / hl_ga
+i > iː / hl_nb
+i > iː / hl_nr
+i > iː / hl_ns
+i > iː / hl_pc
+i > iː / hl_pe
+i > iː / hl_pg
+i > iː / hl_pl
+i > iː / hl_s#
+i > iː / hl_sa
+i > iː / hl_sb
+i > iː / hl_se
+i > iː / hl_sf
+i > iː / hl_si
+i > iː / hl_su
+i > iː / hl_t#
+i > iː / hl_ta
+i > iː / hl_te
+i > i / hl_þ#
+i > i / hl_þa
+i > i / hl_þe
+i > i / hl_þn
+i > i / hl_þr
+i > i / hl_þu
+i > iː / hn_ga
+i > iː / hn_ta
+i > iː / hn_te
+i > iː / hr_fi
+i > iː / hr_ma
+i > iː / hr_mc
+i > iː / hr_me
+i > iː / hr_mf
+i > iː / hr_mg
+i > iː / hr_mi
+i > iː / hr_mo
+i > iː / hr_na
+i > iː / hr_ni
+i > iː / hr_no
+i > iː / hr_nu
+i > iː / hr_ra
+i > iː / hr_re
+i > iː / hr_sw
+i > iː / hr_un
+i > iː / hr_þe
+i > iː / hr_þf
+i > iː / hr_þh
+i > iː / ht_se
+i > iː / hw_cu
+i > i / hw_fe
+i > iː / hw_l#
+i > iː / hw_la
+i > iː / hw_le
+i > iː / hw_ln
+i > iː / hw_lo
+i > iː / hw_lr
+i > iː / hw_ls
+i > iː / hw_lt
+i > iː / hw_lu
+i > iː / hw_lw
+i > iː / hw_lþ
+i > iː / hw_rl
+i > iː / hw_t#
+i > iː / hw_ta
+i > iː / hw_tc
+i > iː / hw_te
+i > iː / hw_tf
+i > iː / hw_ti
+i > iː / hw_tl
+i > iː / hw_tn
+i > iː / hw_tr
+i > iː / hw_ts
+i > iː / hw_tu
+i > iː / id_se
+i > i / il_fe
+i > iː / in_ga
+i > iː / in_gs
+i > iː / ip_se
+i > iː / it_re
+i > i / l_cg
+i > i / l_fi
+i > i / l_fn
+i > iː / l_gn
+i > iː / l_ht
+i > iː / l_pi
+i > iː / l_pu
+i > iː / l_re
+i > iː / l_se
+i > iː / lf_se
+i > iː / lg_fr
+i > i / lg_mm
+i > iː / lg_ts
+i > iː / ll_m#
+i > iː / ll_re
+i > iː / ll_si
+i > i / ln_we
+i > iː / lr_ca
+i > iː / lr_ce
+i > iː / lr_þi
+i > i / lt_fe
+i > iː / lt_ni
+i > iː / lw_s#
+i > iː / lw_sl
+i > iː / lw_sn
+i > iː / lw_te
+i > iː / lw_tg
+i > iː / mb_re
+i > iː / mc_gi
+i > iː / mr_ce
+i > iː / mt_ht
+i > iː / mw_su
+i > iː / n_hþ
+i > iː / nb_d#
+i > iː / nb_da
+i > iː / nb_de
+i > iː / nb_ds
+i > iː / nb_ga
+i > iː / nb_ge
+i > iː / nb_gn
+i > iː / nc_ga
+i > iː / nc_gn
+i > iː / nc_gu
+i > iː / nd_go
+i > iː / nd_se
+i > i / nf_fe
+i > iː / ng_re
+i > iː / ng_se
+i > iː / nh_gs
+i > iː / nh_re
+i > iː / nh_rl
+i > iː / nh_rn
+i > iː / nh_rs
+i > i / nl_cg
+i > i / nl_fi
+i > iː / nl_gi
+i > iː / nl_gn
+i > iː / nl_ht
+i > iː / nl_m#
+i > iː / nl_pe
+i > iː / nl_pi
+i > iː / nl_pu
+i > iː / nl_sa
+i > iː / nl_se
+i > iː / nl_sn
+i > i / nl_þe
+i > iː / nr_c#
+i > iː / nr_ca
+i > iː / nr_ce
+i > iː / nr_cu
+i > iː / nr_m#
+i > iː / nr_mf
+i > iː / ns_d#
+i > iː / ns_n#
+i > iː / ns_ne
+i > iː / nt_ma
+i > iː / nt_me
+i > iː / nt_mn
+i > iː / nt_mu
+i > iː / nt_ne
+i > iː / nt_nl
+i > i / nw_fe
+i > iː / nw_ga
+i > iː / nw_ge
+i > iː / nw_gg
+i > iː / nw_gl
+i > iː / nw_s#
+i > iː / nw_sa
+i > iː / nw_sd
+i > iː / nw_se
+i > iː / nw_sl
+i > iː / nw_sn
+i > iː / nw_tn
+i > iː / nþ_ne
+i > iː / ob_ge
+i > iː / oc_se
+i > i / ol_cc
+i > i / ol_cg
+i > iː / ol_se
+i > iː / ol_si
+i > iː / ol_sn
+i > iː / or_ce
+i > iː / ot_ne
+i > iː / ph_re
+i > i / pl_cg
+i > iː / pr_ms
+i > iː / pr_st
+i > iː / pr_t#
+i > iː / ps_ne
+i > iː / pw_g#
+i > iː / pw_sa
+i > iː / pw_se
+i > iː / pw_te
+i > iː / r_þr
+i > iː / rb_ga
+i > iː / rb_ge
+i > iː / rb_ta
+i > iː / rc_se
+i > i / rd_cg
+i > i / re_hu
+i > iː / rg_fr
+i > i / rg_mm
+i > iː / rh_di
+i > iː / rh_re
+i > i / rl_cg
+i > iː / rl_ht
+i > iː / rl_pe
+i > i / rn_þe
+i > iː / rr_ca
+i > iː / rr_ce
+i > iː / rr_cs
+i > iː / rr_da
+i > iː / rr_de
+i > iː / rr_m#
+i > iː / rr_me
+i > iː / rs_n#
+i > iː / rs_ne
+i > iː / rt_me
+i > iː / rt_n#
+i > iː / rt_ne
+i > iː / rw_c#
+i > iː / rw_ca
+i > iː / rw_cc
+i > iː / rw_ce
+i > iː / rw_ci
+i > iː / rw_cn
+i > iː / rw_cr
+i > iː / rw_cs
+i > iː / rw_cu
+i > iː / rw_ga
+i > iː / rw_s#
+i > iː / rw_sa
+i > iː / rw_se
+i > i / rþ_fi
+i > iː / rþ_ne
+i > iː / s_ne
+i > iː / sc_ma
+i > iː / sc_mo
+i > iː / sc_n#
+i > iː / sc_na
+i > iː / sc_nc
+i > iː / sc_ne
+i > iː / sc_nf
+i > iː / sc_nh
+i > iː / sc_nl
+i > iː / sc_no
+i > iː / sc_ns
+i > iː / sc_nu
+i > iː / sc_nþ
+i > iː / sc_r#
+i > iː / sc_ra
+i > iː / sc_rb
+i > iː / sc_re
+i > iː / sc_rg
+i > iː / sc_rh
+i > iː / sc_rl
+i > iː / sc_rm
+i > iː / sc_rn
+i > iː / sc_ru
+i > iː / sc_rw
+i > iː / sc_rþ
+i > iː / sc_t#
+i > iː / sc_ta
+i > iː / sc_te
+i > iː / sc_tu
+i > i / sc_þþ
+i > iː / sh_rn
+i > i / sl_cc
+i > iː / sl_da
+i > iː / sl_di
+i > i / sl_fo
+i > iː / sl_pe
+i > iː / sl_ta
+i > iː / sl_td
+i > iː / sl_tn
+i > iː / sm_ta
+i > i / sn_d#
+i > i / sn_de
+i > i / sn_di
+i > iː / sn_te
+i > iː / sp_ci
+i > iː / sp_wa
+i > iː / sp_wi
+i > iː / sp_þr
+i > iː / st_gd
+i > iː / st_hs
+i > iː / st_le
+i > iː / st_ma
+i > iː / st_me
+i > iː / st_mi
+i > iː / st_nu
+i > iː / st_ra
+i > iː / st_re
+i > iː / sw_cu
+i > i / sw_ft
+i > iː / sw_ga
+i > iː / sw_gd
+i > iː / sw_ge
+i > iː / sw_gn
+i > iː / sw_gt
+i > iː / sw_ma
+i > iː / sw_n#
+i > iː / sw_na
+i > iː / sw_ne
+i > iː / sw_nh
+i > iː / sw_nl
+i > iː / sw_nn
+i > iː / sw_nr
+i > iː / sw_nu
+i > iː / sw_ti
+i > iː / sw_þ#
+i > iː / sw_þa
+i > iː / sw_þd
+i > iː / sw_þe
+i > iː / sw_þf
+i > iː / sw_þh
+i > iː / sw_þl
+i > iː / sw_þm
+i > iː / sw_þn
+i > iː / sw_þo
+i > iː / sw_þr
+i > iː / sw_þs
+i > iː / sw_þu
+i > iː / t_ne
+i > iː / tg_ts
+i > iː / th_re
+i > i / tl_cg
+i > iː / tl_ht
+i > iː / tl_n#
+i > iː / tl_ne
+i > i / tl_þl
+i > iː / tr_ca
+i > iː / tr_da
+i > iː / tr_ma
+i > iː / tr_na
+i > iː / tr_nd
+i > iː / tr_ne
+i > iː / tr_þl
+i > iː / tr_þn
+i > iː / tt_ma
+i > iː / tw_ci
+i > i / tw_fe
+i > i / tw_fi
+i > i / tw_fy
+i > iː / tw_go
+i > iː / tw_ma
+i > iː / tw_nw
+i > iː / tw_si
+i > iː / tw_sn
+i > iː / tw_su
+i > iː / tw_ta
+i > iː / tw_te
+i > iː / ub_gn
+i > iː / ug_fr
+i > iː / uþ_ne
+i > i / w_fr
+i > iː / w_næ
+i > iː / w_re
+i > iː / wb_gi
+i > iː / wr_da
+i > iː / wr_di
+i > iː / wr_ha
+i > iː / wr_he
+i > iː / wr_hþ
+i > iː / wr_ta
+i > iː / wr_td
+i > iː / wr_ti
+i > iː / wr_to
+i > iː / wr_þa
+i > iː / wr_þd
+i > iː / wr_þo
+i > iː / wr_þu
+i > i / xl_c#
+i > iː / xt_ne
+i > i / yr_we
+i > iː / æd_se
+i > iː / æf_st
+i > i / æg_mi
+i > i / æh_wn
+i > i / æl_fn
+i > iː / ær_ri
+i > iː / æt_ca
+i > iː / æt_ce
+i > iː / æt_cn
+i > iː / æw_ci
+i > i / æþ_ht
+i > iː / þg_se
+i > iː / þh_fi
+i > i / þl_cg
+i > i / þl_ci
+i > iː / þr_ce
+i > iː / þr_de
+i > iː / þr_st
+i > iː / þr_ti
+i > i / þr_wi
+i > iː / þw_c#
+i > iː / þw_na
+i > iː / þw_se
+i > iː / þw_ta
+i > iː / þw_te
+i > iː / _c
+i > iː / _d
+i > iː / _w
+i > iː / _þ
+i > iː / #_d
+i > iː / #_g
+i > iː / #_s
+i > iː / #_w
+i > iː / #_þ
+i > iː / a_d
+i > iː / a_þ
+i > iː / c_d
+i > iː / c_w
+i > iː / c_þ
+i > iː / d_c
+i > iː / d_f
+i > iː / d_p
+i > iː / d_þ
+i > iː / e_c
+i > iː / e_d
+i > iː / e_h
+i > iː / e_w
+i > iː / e_þ
+i > iː / f_f
+i > iː / f_w
+i > iː / g_m
+i > iː / h_p
+i > iː / h_w
+i > iː / h_þ
+i > iː / l_c
+i > iː / l_f
+i > iː / l_w
+i > iː / l_x
+i > iː / l_þ
+i > iː / n_d
+i > iː / n_w
+i > iː / n_þ
+i > iː / o_c
+i > iː / o_þ
+i > iː / p_u
+i > iː / r_p
+i > iː / r_w
+i > iː / s_þ
+i > iː / t_d
+i > iː / t_f
+i > iː / t_p
+i > iː / t_w
+i > iː / t_þ
+i > iː / u_t
+i > iː / v_p
+i > iː / w_#
+i > iː / w_f
+i > iː / w_u
+i > iː / z_m
+i > iː / þ_#
+i > iː / þ_f
+i > iː / þ_h
+i > iː / þ_w
+i > iː / þ_x
+i > i
+ie > i y̯ / #st_rnl
+ie > i y̯ / geh_rst
+ie > i y̯ː / #fr_nd
+ie > i y̯ː / #c_pe
+ie > i y̯ː / #d_nd
+ie > i y̯ː / #f_nd
+ie > i y̯ː / #f_rf
+ie > i y̯ː / #g_ng
+ie > i y̯ / ed_gl
+ie > i y̯ː / eh_rs
+ie > i y̯ː / ns_n#
+ie > i y̯ː / sc_ne
+ie > i y̯ː / t_fr
+ie > i y̯ː / tr_na
+ie > i y̯ː / tr_ne
+ie > i y̯ː / tw_nd
+ie > i y̯ː / b_c
+ie > i y̯ː / b_n
+ie > i y̯ː / c_g
+ie > i y̯ː / d_g
+ie > i y̯ː / e_w
+ie > i y̯ː / g_m
+ie > i y̯ː / h_n
+ie > i y̯ː / h_w
+ie > i y̯ː / h_þ
+ie > i y̯ː / l_f
+ie > i y̯ː / l_m
+ie > i y̯ː / l_p
+ie > i y̯ː / l_s
+ie > i y̯ː / l_t
+ie > i y̯ː / n_d
+ie > i y̯ː / r_c
+ie > i y̯ː / r_g
+ie > i y̯ː / r_t
+ie > i y̯ː / r_w
+ie > i y̯ː / t_d
+ie > i y̯ː / t_m
+ie > i y̯ː / t_p
+ie > i y̯ː / t_r
+ie > i y̯ː / þ_d
+ie > i y̯ː / þ_f
+ie > i y̯ː / þ_s
+ie > i y̯
+io > i u̯ː / #b_rs
+io > i u̯ː / #f_rþ
+io > i u̯ː / dr_ri
+io > i u̯ / nc_#
+io > i u̯ / nt_ri
+io > i u̯ / st_rc
+io > i u̯ / #_b
+io > i u̯ / #_c
+io > i u̯ / #_f
+io > i u̯ / #_t
+io > i u̯ / b_r
+io > i u̯ / c_p
+io > i u̯ / c_r
+io > i u̯ / e_n
+io > i u̯ / f_h
+io > i u̯ / f_l
+io > i u̯ / f_r
+io > i u̯ / g_f
+io > i u̯ / g_l
+io > i u̯ / g_n
+io > i u̯ / g_r
+io > i u̯ / g_w
+io > i u̯ / h_c
+io > i u̯ / h_f
+io > i u̯ / h_n
+io > i u̯ / h_r
+io > i u̯ / h_w
+io > i u̯ / l_f
+io > i u̯ / l_p
+io > i u̯ / l_r
+io > i u̯ / l_w
+io > i u̯ / l_þ
+io > i u̯ / n_m
+io > i u̯ / n_w
+io > i u̯ / r_m
+io > i u̯ / r_r
+io > i u̯ / r_t
+io > i u̯ / r_þ
+io > i u̯ / s_#
+io > i u̯ / s_f
+io > i u̯ / s_l
+io > i u̯ / s_t
+io > i u̯ / s_w
+io > i u̯ / t_#
+io > i u̯ / t_g
+io > i u̯ / t_h
+io > i u̯ / w_#
+io > i u̯ / w_f
+io > i u̯ / w_n
+io > i u̯ / w_r
+io > i u̯ / w_t
+io > i u̯ː
+o > oː / #gec_pli
+o > o / #geþ_hte
+o > oː / ford_n#
+o > oː / gost_l#
+o > o / helm_d#
+o > oː / oref_n#
+o > o / #_htr
+o > oː / #_lfæ
+o > o / #_ste
+o > o / #_str
+o > o / #_wis
+o > o / #_þhr
+o > o / #_þþo
+o > o / #b_gih
+o > oː / #b_tle
+o > oː / #br_der
+o > oː / #br_tet
+o > oː / #c_cun
+o > oː / #d_hta
+o > oː / #d_htu
+o > oː / #f_rag
+o > oː / #f_rar
+o > oː / #f_ras
+o > oː / #f_raþ
+o > oː / #f_ree
+o > oː / #f_reæ
+o > oː / #f_rmæ
+o > oː / #f_ron
+o > oː / #f_rra
+o > oː / #f_rri
+o > oː / #f_rry
+o > oː / #f_rwl
+o > oː / #g_ddæ
+o > oː / #g_del
+o > oː / #h_hfo
+o > oː / #h_lti
+o > oː / #h_rin
+o > oː / #m_ndæ
+o > oː / #s_lme
+o > o / #t_get
+o > oː / #t_rci
+o > oː / #t_ren
+o > o / #t_tri
+o > o / #t_weh
+o > o / #t_wet
+o > oː / #w_run
+o > o / elm_de#
+o > oː / eom_der
+o > oː / est_le#
+o > oː / est_les
+o > oː / ger_des
+o > oː / #br_þe
+o > oː / #fr_de
+o > o / #hr_fe
+o > oː / #st_rc
+o > oː / #st_rf
+o > oː / #st_rs
+o > o / arm_d#
+o > o / arm_de
+o > oː / asc_p#
+o > oː / bef_n#
+o > oː / bef_ra
+o > oː / beh_fe
+o > o / ber_fe
+o > oː / dbr_þe
+o > oː / edr_sn
+o > o / emm_dl
+o > oː / est_lr
+o > oː / ged_n#
+o > oː / geg_de
+o > oː / geg_du
+o > oː / gel_ge
+o > o / gem_na
+o > oː / htr_do
+o > o / ist_l#
+o > o / llm_d#
+o > oː / nbr_ce
+o > oː / nbr_þe
+o > oː / nfr_d#
+o > oː / nsc_d#
+o > o / odb_tl
+o > o / ost_l#
+o > oː / pst_le
+o > oː / rbr_c#
+o > oː / rst_d#
+o > oː / scr_p#
+o > oː / umm_d#
+o > oː / wst_le
+o > oː / ært_ge
+o > oː / #_fo
+o > o / #_lf
+o > o / #_ll
+o > o / #_me
+o > oː / #_sl
+o > oː / #_st
+o > oː / #_xt
+o > oː / #b_gi
+o > o / #b_sa
+o > o / #b_tl
+o > o / #b_tm
+o > oː / #c_cn
+o > oː / #c_fg
+o > oː / #c_fi
+o > oː / #c_fl
+o > oː / #c_fs
+o > o / #c_hh
+o > oː / #c_le
+o > oː / #c_lm
+o > oː / #c_lo
+o > oː / #c_lp
+o > oː / #c_lþ
+o > oː / #c_þl
+o > oː / #d_ch
+o > oː / #d_ci
+o > oː / #d_en
+o > oː / #d_er
+o > o / #d_mm
+o > o / #d_mn
+o > o / #d_mu
+o > oː / #d_nd
+o > oː / #d_nl
+o > oː / #f_dd
+o > oː / #f_dn
+o > oː / #f_dr
+o > o / #f_ht
+o > o / #f_ss
+o > oː / #f_þe
+o > oː / #f_þo
+o > oː / #g_dl
+o > oː / #g_dn
+o > oː / #g_sf
+o > oː / #g_sh
+o > oː / #g_tw
+o > o / #h_cg
+o > o / #h_cl
+o > oː / #h_fr
+o > oː / #h_hh
+o > oː / #h_hs
+o > oː / #h_hy
+o > oː / #h_mi
+o > oː / #h_ne
+o > oː / #h_pg
+o > oː / #h_pi
+o > oː / #h_rc
+o > oː / #l_cu
+o > o / #l_mb
+o > oː / #m_na
+o > oː / #m_ne
+o > oː / #m_ns
+o > oː / #m_ra
+o > oː / #m_rb
+o > oː / #m_rf
+o > oː / #m_rh
+o > oː / #m_ri
+o > oː / #m_rl
+o > oː / #m_rm
+o > oː / #m_rp
+o > oː / #m_rs
+o > oː / #m_rw
+o > oː / #n_nb
+o > oː / #n_ng
+o > oː / #n_nh
+o > oː / #n_nm
+o > oː / #n_ns
+o > oː / #n_nt
+o > oː / #n_þe
+o > oː / #p_lb
+o > oː / #r_db
+o > oː / #r_de
+o > oː / #r_df
+o > oː / #r_ds
+o > oː / #r_dw
+o > oː / #r_ma
+o > oː / #r_me
+o > oː / #r_mf
+o > oː / #r_mg
+o > oː / #r_mi
+o > oː / #r_mp
+o > oː / #r_mw
+o > oː / #r_pn
+o > oː / #r_re
+o > oː / #r_sc
+o > oː / #r_st
+o > oː / #r_th
+o > oː / #r_tl
+o > oː / #r_tm
+o > oː / #r_tn
+o > oː / #r_ts
+o > oː / #r_we
+o > oː / #r_wn
+o > oː / #r_wu
+o > oː / #r_þe
+o > oː / #r_þr
+o > o / #s_cc
+o > oː / #s_hþ
+o > oː / #s_ls
+o > oː / #s_nc
+o > oː / #s_tc
+o > oː / #t_da
+o > oː / #t_de
+o > oː / #t_do
+o > oː / #t_dr
+o > oː / #t_dw
+o > oː / #t_dæ
+o > o / #t_ft
+o > oː / #t_ga
+o > oː / #t_ge
+o > oː / #t_gi
+o > oː / #t_gl
+o > oː / #t_go
+o > oː / #t_gæ
+o > o / #t_ht
+o > oː / #t_le
+o > oː / #t_li
+o > oː / #t_lu
+o > oː / #t_ly
+o > oː / #t_læ
+o > oː / #t_me
+o > oː / #t_mi
+o > oː / #t_na
+o > oː / #t_ne
+o > oː / #t_ni
+o > oː / #t_rb
+o > oː / #t_ri
+o > oː / #t_ry
+o > o / #t_wc
+o > o / #t_wh
+o > o / #t_wl
+o > o / #t_wm
+o > o / #t_wt
+o > oː / #w_co
+o > oː / #w_dd
+o > oː / #w_de
+o > oː / #w_df
+o > oː / #w_dh
+o > oː / #w_dl
+o > oː / #w_dn
+o > oː / #w_ds
+o > oː / #w_dþ
+o > oː / #w_lb
+o > oː / #w_ld
+o > oː / #w_lg
+o > oː / #w_li
+o > oː / #w_ln
+o > oː / #w_ne
+o > oː / #w_rh
+o > oː / #w_ri
+o > oː / #w_þb
+o > oː / #w_þc
+o > oː / #w_þd
+o > oː / #w_þs
+o > oː / #þ_hi
+o > oː / #þ_ht
+o > oː / #þ_þe
+o > o / ad_gr
+o > o / ad_me
+o > oː / af_nd
+o > o / af_st
+o > o / al_hi
+o > o / al_hy
+o > o / al_ma
+o > o / al_wa
+o > o / al_wi
+o > o / al_wo
+o > o / al_wæ
+o > o / am_d#
+o > o / am_dc
+o > o / am_de
+o > o / am_df
+o > o / am_dg
+o > o / am_dh
+o > o / am_dl
+o > o / am_dr
+o > o / am_ds
+o > o / am_dt
+o > o / am_dw
+o > o / am_dþ
+o > o / ar_fo
+o > oː / as_ht
+o > oː / as_le
+o > oː / b_ne
+o > oː / bl_d#
+o > oː / bl_dd
+o > oː / bl_de
+o > oː / bl_df
+o > oː / bl_dg
+o > oː / bl_dh
+o > oː / bl_di
+o > oː / bl_dl
+o > oː / bl_dm
+o > oː / bl_do
+o > oː / bl_dr
+o > oː / bl_ds
+o > oː / bl_dw
+o > oː / bl_dy
+o > oː / bl_dæ
+o > oː / bl_dþ
+o > oː / bl_st
+o > oː / bl_t#
+o > oː / bl_ta
+o > oː / bl_te
+o > oː / bl_tm
+o > oː / bl_to
+o > oː / bl_ts
+o > oː / bl_tu
+o > oː / br_cl
+o > oː / br_cm
+o > oː / br_cu
+o > oː / br_di
+o > oː / br_ga
+o > oː / br_ge
+o > oː / br_gu
+o > o / br_id
+o > oː / br_md
+o > oː / br_mf
+o > oː / br_mi
+o > oː / br_si
+o > oː / br_þa
+o > oː / br_þo
+o > oː / br_þu
+o > oː / c_cs
+o > oː / cd_r#
+o > oː / cf_de
+o > o / cl_m#
+o > o / cl_me
+o > o / cl_mm
+o > oː / cn_sl
+o > o / cr_fe
+o > o / cr_ft
+o > oː / cr_gc
+o > oː / cr_h#
+o > oː / d_nd
+o > oː / d_nn
+o > oː / dd_nd
+o > oː / df_nd
+o > o / df_st
+o > o / dh_cg
+o > oː / dm_na
+o > oː / dr_g#
+o > oː / dr_go
+o > oː / dt_dæ
+o > o / dw_sl
+o > o / dw_st
+o > o / eb_tl
+o > o / eb_tm
+o > oː / ec_cn
+o > oː / ec_cs
+o > oː / ed_na
+o > oː / ed_ne
+o > oː / ed_nn
+o > oː / ed_nr
+o > oː / ed_nu
+o > oː / ef_dd
+o > o / ef_ht
+o > oː / ef_nd
+o > oː / ef_ne
+o > oː / eh_f#
+o > oː / eh_fi
+o > oː / eh_fl
+o > oː / eh_fo
+o > oː / eh_n#
+o > oː / el_ci
+o > oː / el_gu
+o > o / el_mp
+o > oː / em_na
+o > oː / ep_l#
+o > oː / er_df
+o > oː / er_so
+o > oː / er_ts
+o > oː / er_wa
+o > oː / er_we
+o > oː / es_m#
+o > o / et_ht
+o > oː / et_na
+o > o / et_st
+o > oː / eþ_ht
+o > oː / f_nd
+o > o / f_ta
+o > oː / fl_d#
+o > oː / fl_da
+o > oː / fl_db
+o > oː / fl_de
+o > oː / fl_dh
+o > oː / fl_dl
+o > oː / fl_dn
+o > oː / fl_dr
+o > oː / fl_du
+o > oː / fl_dw
+o > oː / fl_dy
+o > o / fl_ht
+o > oː / fl_r#
+o > oː / fl_ra
+o > oː / fl_re
+o > oː / fl_rn
+o > oː / fl_rr
+o > oː / fl_rs
+o > oː / fl_ru
+o > oː / fp_l#
+o > oː / fr_da
+o > oː / fr_dn
+o > oː / fr_du
+o > oː / fr_mm
+o > oː / gl_fe
+o > oː / gl_fu
+o > oː / gl_fw
+o > o / gl_mm
+o > oː / gm_na
+o > oː / gr_wa
+o > oː / gr_wd
+o > oː / gr_we
+o > oː / gr_wn
+o > oː / gr_wo
+o > oː / gr_wu
+o > oː / h_fl
+o > oː / h_fo
+o > oː / hl_cu
+o > oː / hl_p#
+o > oː / hl_ss
+o > oː / hl_þ#
+o > oː / hl_þb
+o > oː / hl_þg
+o > oː / hl_þs
+o > oː / hr_c#
+o > oː / hr_p#
+o > oː / hr_pa
+o > oː / hr_r#
+o > oː / hr_st
+o > oː / hr_þg
+o > oː / hr_þo
+o > o / ht_st
+o > o / ht_þa
+o > oː / hw_n#
+o > oː / hw_nl
+o > oː / il_ni
+o > o / im_d#
+o > o / im_de
+o > o / in_wa
+o > o / it_ca
+o > oː / l_ci
+o > oː / l_gu
+o > oː / ld_en
+o > oː / ld_nd
+o > oː / ld_ne
+o > oː / ld_nn
+o > oː / lm_na
+o > o / lr_id
+o > oː / m_ri
+o > o / mm_d#
+o > o / mm_de
+o > o / nb_tm
+o > oː / nc_þa
+o > oː / nf_n#
+o > oː / nf_nd
+o > oː / ng_dn
+o > oː / nh_n#
+o > oː / nl_ci
+o > oː / nr_t#
+o > oː / nr_ta
+o > oː / nr_te
+o > oː / nr_ti
+o > oː / nr_tl
+o > oː / nr_tm
+o > oː / nr_tn
+o > oː / nr_ts
+o > oː / nt_da
+o > oː / nt_dæ
+o > oː / nt_li
+o > oː / nt_læ
+o > o / nt_wi
+o > oː / nw_d#
+o > oː / nw_dn
+o > o / od_ma
+o > o / od_mi
+o > o / od_mw
+o > o / of_st
+o > o / of_t#
+o > o / of_te
+o > o / of_to
+o > o / ol_hw
+o > o / ol_mo
+o > o / om_d#
+o > o / om_de
+o > o / om_dl
+o > o / or_ft
+o > oː / or_na
+o > oː / or_ni
+o > o / ow_hu
+o > oː / pr_we
+o > oː / pr_þe
+o > o / rb_tl
+o > oː / rc_þu
+o > oː / rd_ne
+o > oː / rf_nd
+o > oː / rf_r#
+o > oː / rh_rw
+o > oː / rm_na
+o > oː / rr_þo
+o > o / rs_ct
+o > oː / rs_na
+o > oː / rt_#
+o > oː / rt_da
+o > oː / rt_dæ
+o > o / rw_st
+o > oː / sc_er
+o > oː / sc_l#
+o > oː / sc_mh
+o > oː / sc_ne
+o > oː / sd_nd
+o > oː / sl_go
+o > oː / sm_þe
+o > o / st_c#
+o > o / st_cc
+o > o / st_ce
+o > oː / st_df
+o > oː / st_dh
+o > oː / st_dm
+o > oː / st_dþ
+o > o / st_fn
+o > oː / st_l#
+o > oː / st_la
+o > oː / st_ln
+o > oː / st_lu
+o > oː / st_p#
+o > oː / st_pe
+o > o / st_te
+o > o / st_tt
+o > oː / sw_li
+o > o / sw_to
+o > oː / tc_fa
+o > oː / tc_þu
+o > oː / td_nd
+o > oː / th_ma
+o > oː / tl_cu
+o > oː / tm_na
+o > oː / tm_ri
+o > oː / tr_gi
+o > o / um_d#
+o > o / um_de
+o > oː / wl_#
+o > oː / wr_ht
+o > o / ym_d#
+o > o / ym_de
+o > o / yr_fe
+o > o / yt_ft
+o > o / ær_fe
+o > oː / þ_ht
+o > oː / þd_n#
+o > oː / þf_r#
+o > oː / þm_na
+o > o / þr_fe
+o > oː / þw_ri
+o > oː / #_g
+o > oː / #_h
+o > oː / #_l
+o > oː / #_m
+o > oː / #_w
+o > oː / #_þ
+o > oː / a_f
+o > oː / b_c
+o > oː / b_s
+o > oː / b_t
+o > oː / b_u
+o > oː / c_g
+o > oː / c_h
+o > oː / c_u
+o > oː / d_g
+o > oː / d_m
+o > oː / d_u
+o > oː / e_d
+o > oː / f_e
+o > oː / f_g
+o > oː / f_h
+o > oː / f_s
+o > oː / f_t
+o > oː / f_w
+o > oː / g_a
+o > oː / h_#
+o > oː / h_b
+o > oː / h_c
+o > oː / l_h
+o > oː / l_m
+o > oː / l_w
+o > oː / m_d
+o > oː / m_t
+o > oː / n_g
+o > oː / n_w
+o > oː / p_w
+o > oː / r_f
+o > oː / r_i
+o > oː / r_u
+o > oː / s_c
+o > oː / s_f
+o > oː / s_þ
+o > oː / t_b
+o > oː / t_c
+o > oː / t_e
+o > oː / t_f
+o > oː / t_h
+o > oː / t_i
+o > oː / t_s
+o > oː / t_t
+o > oː / t_w
+o > oː / t_æ
+o > oː / t_þ
+o > oː / w_g
+o > oː / w_h
+o > oː / w_p
+o > oː / w_s
+o > oː / w_t
+o > oː / w_x
+o > oː / y_þ
+o > o
+u > uː / ansc_nie
+u > u / #b_rcg
+u > u / #b_rþr
+u > uː / #b_tun
+u > uː / #c_cea
+u > uː / #c_meo
+u > uː / #c_mic
+u > uː / #c_mig
+u > u / #c_sce
+u > u / #cl_ste
+u > u / #d_ruh
+u > uː / #d_sti
+u > u / #f_hto
+u > uː / #h_met
+u > uː / #h_sca
+u > uː / #p_nic
+u > uː / #sc_rfa
+u > u / #t_nec
+u > u / #t_nsi
+u > uː / #þ_rsd
+u > uː / elt_ngr
+u > uː / rst_ndi
+u > u / #pr_te
+u > uː / ans_nd
+u > uː / asc_ni
+u > u / etr_de
+u > uː / ger_me
+u > uː / naf_li
+u > uː / rcr_ce
+u > uː / #b_cf
+u > u / #b_go
+u > uː / #b_ne
+u > uː / #b_rb
+u > uː / #b_rc
+u > uː / #b_rr
+u > uː / #b_rþ
+u > uː / #b_ta
+u > uː / #b_to
+u > u / #c_al
+u > uː / #c_bu
+u > uː / #c_by
+u > uː / #c_ea
+u > u / #c_fe
+u > u / #c_ff
+u > u / #c_fl
+u > uː / #c_tæ
+u > u / #c_wo
+u > uː / #d_fe
+u > uː / #d_ne
+u > uː / #d_ni
+u > uː / #d_nl
+u > uː / #d_ns
+u > uː / #d_næ
+u > uː / #d_re
+u > uː / #d_rs
+u > uː / #d_ru
+u > uː / #f_ht
+u > uː / #f_li
+u > uː / #g_dæ
+u > uː / #g_ma
+u > uː / #h_la
+u > uː / #h_li
+u > uː / #h_na
+u > uː / #h_ns
+u > uː / #h_nþ
+u > u / #h_sc
+u > uː / #i_dæ
+u > uː / #i_ge
+u > uː / #i_go
+u > uː / #i_ma
+u > uː / #i_me
+u > uː / #l_cu
+u > u / #l_dg
+u > uː / #l_sþ
+u > uː / #m_lh
+u > uː / #m_rb
+u > u / #m_sc
+u > u / #m_st
+u > uː / #r_ma
+u > uː / #r_me
+u > uː / #r_mg
+u > uː / #r_mh
+u > uː / #r_ml
+u > uː / #r_mm
+u > uː / #r_mn
+u > uː / #r_mw
+u > uː / #r_nc
+u > uː / #r_ne
+u > uː / #r_nl
+u > uː / #r_ns
+u > uː / #r_nu
+u > uː / #r_nw
+u > uː / #s_ce
+u > uː / #s_ge
+u > uː / #s_mn
+u > u / #s_rf
+u > u / #s_st
+u > uː / #s_te
+u > uː / #t_do
+u > uː / #t_nc
+u > uː / #t_ne
+u > uː / #t_nh
+u > uː / #t_nl
+u > uː / #t_nm
+u > uː / #t_nr
+u > uː / #t_ns
+u > uː / #t_nw
+u > uː / #w_sc
+u > uː / #þ_se
+u > uː / ab_ro
+u > uː / ab_ta
+u > uː / ab_te
+u > u / ac_þe
+u > u / ac_þl
+u > uː / ad_n#
+u > uː / ad_nw
+u > u / ag_þe
+u > u / ag_þo
+u > uː / al_ca
+u > uː / al_ce
+u > u / al_dæ
+u > u / al_pa
+u > u / as_pa
+u > u / as_re
+u > u / aþ_fr
+u > u / aþ_fy
+u > u / aþ_to
+u > uː / b_ro
+u > uː / br_ca
+u > uː / br_ce
+u > uː / br_ci
+u > uː / br_n#
+u > uː / br_na
+u > uː / br_ne
+u > uː / br_nf
+u > uː / br_nw
+u > uː / cl_se
+u > uː / cl_st
+u > uː / cl_to
+u > uː / cr_d#
+u > uː / cr_da
+u > uː / cr_de
+u > uː / cr_df
+u > uː / cr_dl
+u > uː / cr_dr
+u > uː / cr_du
+u > uː / cr_la
+u > u / cr_tn
+u > uː / cr_wl
+u > uː / cs_ce
+u > uː / ct_n#
+u > uː / ct_na
+u > uː / ct_ne
+u > uː / ct_nn
+u > uː / ct_nr
+u > uː / ct_nu
+u > uː / ct_nw
+u > uː / db_ne
+u > uː / db_r#
+u > uː / db_re
+u > uː / dh_la
+u > u / eb_go
+u > uː / eb_ne
+u > uː / eb_r#
+u > uː / eb_re
+u > uː / eb_rg
+u > uː / eb_rl
+u > uː / eb_rs
+u > uː / ed_fa
+u > uː / ed_fe
+u > uː / el_ca
+u > uː / el_ce
+u > u / el_do
+u > uː / em_nt
+u > uː / er_ma
+u > uː / er_ml
+u > uː / er_n#
+u > uː / er_na
+u > uː / er_ne
+u > u / er_tb
+u > uː / er_xl
+u > u / es_pp
+u > uː / et_n#
+u > uː / fd_ne
+u > uː / gr_ne
+u > u / gr_t#
+u > u / gr_tt
+u > uː / gt_n#
+u > uː / gt_na
+u > uː / gt_ne
+u > uː / gt_nn
+u > uː / gt_nr
+u > uː / gt_nu
+u > uː / hl_to
+u > uː / hr_m#
+u > uː / hr_me
+u > uː / hr_mi
+u > uː / ht_n#
+u > uː / ht_ne
+u > u / ir_tu
+u > u / ll_d#
+u > uː / lm_nu
+u > uː / lr_ml
+u > uː / lr_mm
+u > uː / lr_n#
+u > uː / lr_na
+u > uː / lt_n#
+u > uː / lt_ne
+u > uː / lt_ni
+u > uː / lt_ns
+u > uː / mb_ta
+u > uː / mb_te
+u > uː / md_n#
+u > uː / ms_ts
+u > uː / mt_n#
+u > uː / mt_ne
+u > uː / mt_ni
+u > uː / mt_ns
+u > uː / nb_ta
+u > uː / nb_te
+u > uː / nd_n#
+u > uː / nd_na
+u > uː / nd_ne
+u > uː / nd_ns
+u > uː / nd_nu
+u > uː / nf_li
+u > u / nh_ur
+u > uː / nl_ca
+u > uː / nl_ce
+u > uː / nl_ta
+u > uː / nl_te
+u > uː / nl_tu
+u > uː / nt_n#
+u > uː / nt_ne
+u > u / og_þ#
+u > u / og_þc
+u > u / og_þf
+u > u / og_þh
+u > u / og_þl
+u > u / og_þm
+u > u / os_sp
+u > u / oþ_fæ
+u > uː / pl_mb
+u > uː / pl_mf
+u > uː / pl_ms
+u > uː / pl_mt
+u > uː / r_na
+u > uː / r_ne
+u > uː / rd_ne
+u > uː / rt_n#
+u > uː / rt_na
+u > uː / rt_ne
+u > uː / rt_nn
+u > uː / rt_nr
+u > uː / rt_nu
+u > uː / sc_en
+u > uː / sc_r#
+u > uː / sc_ra
+u > uː / sc_rb
+u > uː / sc_re
+u > uː / sc_rh
+u > uː / sc_rn
+u > uː / sc_rr
+u > uː / sc_ru
+u > uː / sl_me
+u > uː / sn_de
+u > uː / sr_ni
+u > uː / st_n#
+u > uː / sw_gi
+u > uː / t_ni
+u > uː / tr_da
+u > uː / tr_de
+u > uː / tr_di
+u > uː / tr_do
+u > uː / tr_du
+u > uː / tr_ga
+u > uː / tr_gu
+u > uː / tr_wa
+u > uː / tr_wi
+u > uː / tr_wo
+u > uː / tr_wu
+u > uː / tr_þh
+u > uː / tt_nh
+u > u / ug_þ#
+u > u / ug_þa
+u > u / ug_þe
+u > u / ug_þl
+u > u / ug_þm
+u > u / ug_þn
+u > u / ug_þr
+u > u / ug_þu
+u > uː / ur_n#
+u > uː / ur_ne
+u > u / ym_st
+u > uː / þr_h#
+u > uː / þr_he
+u > uː / #_d
+u > uː / #_h
+u > uː / #_r
+u > uː / #_s
+u > uː / #_t
+u > uː / #_þ
+u > uː / b_a
+u > uː / b_e
+u > uː / b_g
+u > uː / b_h
+u > uː / b_w
+u > uː / c_a
+u > uː / c_f
+u > uː / c_h
+u > uː / c_s
+u > uː / c_u
+u > uː / c_w
+u > uː / c_þ
+u > uː / e_h
+u > uː / e_t
+u > uː / e_þ
+u > uː / f_s
+u > uː / g_p
+u > uː / g_þ
+u > uː / h_#
+u > uː / h_d
+u > uː / h_f
+u > uː / h_h
+u > uː / h_i
+u > uː / h_r
+u > uː / h_s
+u > uː / h_t
+u > uː / h_u
+u > uː / h_þ
+u > uː / i_#
+u > uː / i_l
+u > uː / i_t
+u > uː / i_w
+u > uː / l_d
+u > uː / l_p
+u > uː / m_g
+u > uː / m_s
+u > uː / m_t
+u > uː / m_w
+u > uː / m_þ
+u > uː / n_h
+u > uː / p_c
+u > uː / r_t
+u > uː / s_p
+u > uː / s_r
+u > uː / s_s
+u > uː / s_þ
+u > uː / t_p
+u > uː / t_t
+u > uː / þ_f
+u > uː / þ_t
+u > uː / þ_þ
+u > u
+y > y / #asc_wun
+y > y / #str_nde
+y > yː / ersc_te#
+y > y / #_ter
+y > y / #_þhe
+y > yː / #al_fan
+y > yː / #b_lih
+y > y / #br_del
+y > y / #br_ted
+y > yː / #br_tof
+y > yː / #c_leg
+y > yː / #c_pec
+y > yː / #c_pem
+y > yː / #c_peþ
+y > yː / #c_pst
+y > yː / #c_sef
+y > yː / #c_seh
+y > yː / #cr_pes
+y > yː / #f_rgn
+y > yː / #f_rha
+y > yː / #f_rhe
+y > yː / #f_rho
+y > yː / #f_rhu
+y > yː / #f_rmæ
+y > yː / #f_rræ
+y > yː / #f_rsc
+y > yː / #f_rsm
+y > yː / #f_rsw
+y > yː / #f_rþl
+y > yː / #f_rþo
+y > yː / #h_ged
+y > yː / #h_nne
+y > yː / #h_pel
+y > yː / #h_rdl
+y > y / #h_rel
+y > yː / #h_rsu
+y > y / #h_þel
+y > yː / #hl_tto
+y > yː / #hr_scl
+y > yː / #hr_scu
+y > y / #pr_dec
+y > yː / #r_nem
+y > y / #s_feþ
+y > yː / #s_lhe
+y > yː / #s_rin
+y > yː / #sn_tel
+y > y / beh_del
+y > y / geb_geþ
+y > yː / geb_ren
+y > yː / geb_ril
+y > y / geh_rst
+y > y / spr_tel
+y > yː / #br_te
+y > yː / #dr_st
+y > yː / #hr_re
+y > yː / #sl_pe
+y > yː / #þr_þi
+y > yː / agr_nd
+y > y / beh_þe
+y > yː / ebr_cs
+y > yː / fsc_fe
+y > yː / ged_re
+y > y / rer_ne
+y > yː / rhl_tt
+y > y / sth_di
+y > yː / str_na
+y > yː / str_nd
+y > yː / str_ne
+y > yː / unh_rs
+y > yː / unt_dr
+y > yː / æþr_tn
+y > yː / #_st
+y > yː / #b_cn
+y > yː / #b_dl
+y > yː / #b_gn
+y > yː / #b_gþ
+y > y / #b_nd
+y > yː / #b_se
+y > yː / #b_sg
+y > yː / #b_si
+y > yː / #b_sn
+y > yː / #b_st
+y > yː / #b_tl
+y > yː / #b_ts
+y > yː / #c_dd
+y > yː / #c_du
+y > yː / #c_mn
+y > yː / #c_pa
+y > yː / #c_pi
+y > yː / #c_pm
+y > yː / #c_sg
+y > yː / #c_sl
+y > yː / #c_sw
+y > y / #d_fe
+y > y / #d_fl
+y > yː / #d_hs
+y > yː / #d_ne
+y > yː / #d_pa
+y > yː / #d_pe
+y > yː / #d_ra
+y > yː / #d_re
+y > yː / #d_rl
+y > yː / #d_rw
+y > y / #d_þh
+y > yː / #f_rb
+y > yː / #f_rc
+y > yː / #f_rf
+y > yː / #f_rl
+y > yː / #f_rp
+y > yː / #f_rt
+y > yː / #f_ry
+y > y / #g_mm
+y > yː / #g_se
+y > yː / #g_ts
+y > y / #g_þr
+y > yː / #h_nþ
+y > yː / #h_ra
+y > yː / #h_re
+y > yː / #h_rg
+y > yː / #h_ri
+y > yː / #h_rl
+y > yː / #h_rm
+y > yː / #h_ro
+y > yː / #h_wy
+y > yː / #l_cþ
+y > yː / #l_fn
+y > yː / #l_ht
+y > y / #m_dd
+y > yː / #m_gþ
+y > yː / #r_ce
+y > y / #r_dd
+y > y / #r_de
+y > y / #r_ft
+y > yː / #r_me
+y > yː / #r_mþ
+y > yː / #r_na
+y > yː / #r_pe
+y > yː / #r_si
+y > yː / #s_fe
+y > yː / #s_fr
+y > yː / #s_lb
+y > yː / #s_ma
+y > y / #t_dd
+y > yː / #t_ma
+y > yː / #t_me
+y > yː / #t_ni
+y > yː / #t_nn
+y > yː / #þ_dæ
+y > y / #þ_ft
+y > yː / #þ_nd
+y > yː / #þ_st
+y > yː / ab_ge
+y > yː / ab_sg
+y > yː / af_le
+y > yː / af_rd
+y > yː / af_ri
+y > yː / af_ry
+y > y / ag_mm
+y > yː / al_fe
+y > yː / al_fþ
+y > yː / al_ht
+y > yː / al_se
+y > yː / al_si
+y > yː / al_sn
+y > yː / al_þr
+y > y / ar_dd
+y > y / ar_de
+y > yː / ar_þ#
+y > y / at_dr
+y > yː / at_hs
+y > yː / at_hþ
+y > y / aw_st
+y > yː / aþ_du
+y > y / aþ_ft
+y > yː / aþ_st
+y > yː / bl_sg
+y > yː / br_cþ
+y > y / br_d#
+y > y / br_dd
+y > y / br_dy
+y > yː / br_mu
+y > yː / br_sa
+y > yː / br_se
+y > yː / cc_pi
+y > yː / cl_fa
+y > yː / cl_fs
+y > yː / cl_sa
+y > yː / cl_se
+y > yː / cl_si
+y > yː / cl_su
+y > y / cn_dl
+y > y / cw_sa
+y > y / cw_se
+y > yː / df_r#
+y > yː / dl_ht
+y > yː / dr_cr
+y > y / dr_da
+y > yː / dr_gs
+y > yː / dr_hþ
+y > yː / dr_ic
+y > yː / dr_la
+y > yː / dr_li
+y > yː / dr_ma
+y > yː / dr_me
+y > yː / dr_mi
+y > yː / dr_ps
+y > yː / ds_n#
+y > y / dw_sl
+y > yː / eb_cn
+y > yː / eb_ge
+y > yː / eb_ra
+y > yː / eb_se
+y > yː / eb_sg
+y > yː / eb_si
+y > yː / eb_sn
+y > y / ec_gd
+y > yː / ec_pa
+y > yː / ec_pe
+y > yː / ef_la
+y > yː / ef_le
+y > y / ef_st
+y > y / eg_mm
+y > y / eh_di
+y > yː / eh_pa
+y > yː / eh_pe
+y > yː / eh_ra
+y > yː / eh_re
+y > yː / eh_ri
+y > yː / eh_rn
+y > yː / eh_rs
+y > yː / eh_ru
+y > yː / eh_rþ
+y > y / eh_þl
+y > yː / el_co
+y > yː / el_cþ
+y > yː / el_fe
+y > yː / el_ht
+y > yː / el_se
+y > yː / em_st
+y > yː / er_ne
+y > yː / er_nu
+y > yː / er_þ#
+y > yː / er_þr
+y > yː / es_lþ
+y > yː / es_ne
+y > y / et_dd
+y > yː / et_ht
+y > yː / et_hþ
+y > yː / et_na
+y > yː / et_nd
+y > yː / et_ne
+y > yː / et_ni
+y > y / et_te
+y > yː / eþ_dd
+y > yː / eþ_de
+y > yː / eþ_do
+y > yː / eþ_st
+y > yː / f_re
+y > yː / fl_cþ
+y > yː / fl_hþ
+y > yː / fl_ma
+y > yː / fl_me
+y > yː / fl_mi
+y > yː / fl_s#
+y > yː / fl_ta
+y > yː / fl_te
+y > yː / fl_tm
+y > yː / fl_ts
+y > yː / fr_gy
+y > yː / fr_nd
+y > yː / fr_st
+y > y / gh_di
+y > y / gl_de
+y > y / gr_ft
+y > yː / hg_ts
+y > yː / hl_p#
+y > yː / hl_pa
+y > yː / hl_pe
+y > yː / hl_pg
+y > yː / hl_pu
+y > yː / hl_tr
+y > yː / hl_wa
+y > yː / hl_we
+y > yː / hl_wi
+y > yː / hl_wþ
+y > y / hn_de
+y > yː / hn_lu
+y > y / hr_di
+y > y / hr_dr
+y > yː / hr_ma
+y > yː / hr_me
+y > yː / hr_ne
+y > yː / hr_þe
+y > y / ih_di
+y > yː / lf_r#
+y > y / mh_di
+y > yː / ml_si
+y > yː / nf_r#
+y > yː / nf_re
+y > y / nh_di
+y > yː / nh_we
+y > yː / nl_ht
+y > yː / nl_pi
+y > yː / ns_fe
+y > yː / ns_fr
+y > y / nt_dr
+y > yː / nt_na
+y > yː / nt_ne
+y > yː / nt_nn
+y > yː / og_ts
+y > y / ph_di
+y > yː / pr_t#
+y > yː / pr_ta
+y > yː / pr_te
+y > yː / rb_sc
+y > yː / rh_ri
+y > yː / rl_st
+y > yː / rs_ne
+y > y / rt_dr
+y > yː / rt_ni
+y > y / rþ_fi
+y > yː / rþ_st
+y > yː / sc_he
+y > yː / sc_ne
+y > yː / sc_rm
+y > yː / sc_t#
+y > yː / sc_ta
+y > yː / sl_co
+y > yː / sn_ti
+y > y / st_df
+y > yː / st_fe
+y > yː / st_le
+y > yː / st_ma
+y > yː / st_me
+y > yː / sw_n#
+y > y / sw_st
+y > yː / sw_þe
+y > yː / tn_hs
+y > y / tr_dd
+y > y / tr_ds
+y > yː / tr_pa
+y > yː / tr_pe
+y > yː / tw_ni
+y > yː / tw_no
+y > yː / tw_nu
+y > yː / æt_cc
+y > y / þr_dl
+y > y / þr_du
+y > yː / þr_n#
+y > yː / þr_pe
+y > yː / þr_t#
+y > yː / þr_þ#
+y > yː / þr_þb
+y > yː / þr_þc
+y > yː / þr_þe
+y > yː / þr_þf
+y > yː / þr_þg
+y > yː / þr_þl
+y > yː / þr_þs
+y > yː / þr_þw
+y > yː / þr_þæ
+y > y / þt_de
+y > yː / _w
+y > yː / #_t
+y > yː / #_w
+y > yː / #_þ
+y > yː / a_d
+y > yː / a_t
+y > yː / b_#
+y > yː / b_a
+y > yː / b_e
+y > yː / b_i
+y > yː / b_m
+y > yː / b_n
+y > yː / b_w
+y > yː / c_#
+y > yː / c_a
+y > yː / c_e
+y > yː / c_g
+y > yː / c_w
+y > yː / c_þ
+y > yː / d_f
+y > yː / d_g
+y > yː / d_þ
+y > yː / e_c
+y > yː / e_w
+y > yː / f_f
+y > yː / f_s
+y > yː / f_t
+y > yː / g_m
+y > yː / g_þ
+y > yː / h_a
+y > yː / h_d
+y > yː / h_f
+y > yː / h_t
+y > yː / h_u
+y > yː / h_þ
+y > yː / l_d
+y > yː / m_d
+y > yː / m_þ
+y > yː / n_d
+y > yː / r_#
+y > yː / r_a
+y > yː / r_d
+y > yː / r_e
+y > yː / r_f
+y > yː / r_u
+y > yː / r_w
+y > yː / r_x
+y > yː / s_c
+y > yː / t_d
+y > yː / t_p
+y > yː / t_t
+y > yː / t_w
+y > yː / t_þ
+y > yː / w_s
+y > yː / æ_þ
+y > yː / þ_#
+y > yː / þ_a
+y > yː / þ_e
+y > yː / þ_f
+y > yː / þ_g
+y > yː / þ_m
+y > yː / þ_t
+y > yː / þ_w
+y > yː / þ_þ
+y > y
+æ > æː / #adw_sce
+æ > æː / #and_ges
+æ > æ / espr_cen
+æ > æ / irdr_den
+æ > æ / samb_rne
+æ > æ / wiþl_dne
+æ > æ / #_bes
+æ > æ / #_ble
+æ > æː / #_cen
+æ > æː / #_cil
+æ > æ / #_dri
+æ > æ / #_fel
+æ > æ / #_fer
+æ > æ / #_fes
+æ > æː / #_fir
+æ > æː / #_fnu
+æ > æ / #_fyr
+æ > æ / #_ger
+æ > æː / #_gif
+æ > æː / #_gle
+æ > æ / #_gwy
+æ > æː / #_gyl
+æ > æ / #_hte
+æ > æ / #_htu
+æ > æ / #_hwy
+æ > æ / #_laþ
+æ > æː / #_lch
+æ > æː / #_len
+æ > æː / #_lfi
+æ > æː / #_men
+æ > æː / #_mer
+æ > æː / #_myn
+æ > æː / #_myr
+æ > æ / #_ned
+æ > æ / #_nge
+æ > æ / #_ngl
+æ > æː / #_rcw
+æ > æ / #_rdo
+æ > æ / #_rdu
+æ > æ / #_ref
+æ > æ / #_rna
+æ > æ / #_rni
+æ > æ / #_rnu
+æ > æ / #_rnþ
+æ > æ / #_rþe
+æ > æ / #_rþl
+æ > æː / #_sca
+æ > æː / #_spr
+æ > æ / #_swa
+æ > æː / #_ter
+æ > æː / #_tne
+æ > æ / #_tol
+æ > æː / #_tre
+æ > æ / #_wul
+æ > æ / #_wyr
+æ > æ / #ag_len
+æ > æː / #ar_fni
+æ > æː / #b_nen
+æ > æ / #bl_stm
+æ > æ / #br_dis
+æ > æ / #f_cel
+æ > æː / #f_gny
+æ > æ / #f_rco
+æ > æː / #f_red
+æ > æː / #f_rha
+æ > æː / #f_rni
+æ > æː / #f_rræ
+æ > æ / #f_rwe
+æ > æ / #g_lst
+æ > æ / #g_sth
+æ > æ / #g_stm
+æ > æ / #g_sts
+æ > æ / #g_stæ
+æ > æ / #gl_dsc
+æ > æ / #h_leþ
+æ > æː / #h_rih
+æ > æː / #h_rnæ
+æ > æː / #h_rsi
+æ > æː / #h_ser
+æ > æ / #h_ter
+æ > æ / #hr_ctu
+æ > æ / #hw_tea
+æ > æ / #hw_teh
+æ > æː / #l_fen
+æ > æ / #l_ndi
+æ > æ / #l_sti
+æ > æː / #l_ter
+æ > æː / #l_tte
+æ > æ / #l_wes
+æ > æː / #m_cef
+æ > æː / #m_den
+æ > æː / #m_gþl
+æ > æː / #m_gþs
+æ > æ / #m_ldu
+æ > æ / #m_scr
+æ > æː / #m_þer
+æ > æː / #n_gen
+æ > æ / #s_dne
+æ > æ / #s_ged
+æ > æ / #s_len
+æ > æ / #s_leþ
+æ > æ / #s_ter
+æ > æ / #s_þer
+æ > æ / #sl_per
+æ > æː / #st_lgn
+æ > æː / #st_rle
+æ > æ / #sw_rnu
+æ > æ / #t_slu
+æ > æː / #w_fel
+æ > æː / #w_get
+æ > æː / #w_lbe
+æ > æː / #w_lra
+æ > æ / #w_rih
+æ > æː / #w_rle
+æ > æ / efr_gen
+æ > æː / geb_rne
+æ > æː / gef_ge#
+æ > æ / ges_tny
+æ > æ / gew_mne
+æ > æː / phl_der
+æ > æː / w_ced
+æ > æː / #af_de
+æ > æː / #af_tt
+æ > æː / #br_ce
+æ > æ / #cl_me
+æ > æ / #hr_de
+æ > æ / #hw_de
+æ > æː / #hw_te
+æ > æː / #wr_tl
+æ > æ / den_dr
+æ > æː / ecl_fr
+æ > æ / ecl_me
+æ > æː / edw_sc
+æ > æː / enm_ge
+æ > æ / esw_le
+æ > æː / esw_te
+æ > æː / gen_ge
+æ > æː / gew_gn
+æ > æː / htf_te
+æ > æ / ibr_de
+æ > æː / ige_fe
+æ > æː / ldf_te
+æ > æː / nhr_dl
+æ > æ / rbl_d#
+æ > æ / rhr_ce
+æ > æː / shr_ci
+æ > æː / unm_ge
+æ > æ / unm_gþ
+æ > æ / ymb_rn
+æ > æ / #_bb
+æ > æ / #_bi
+æ > æ / #_bs
+æ > æː / #_ca
+æ > æː / #_cn
+æ > æː / #_cr
+æ > æː / #_cu
+æ > æː / #_dd
+æ > æː / #_de
+æ > æː / #_dr
+æ > æː / #_fe
+æ > æː / #_fr
+æ > æː / #_fy
+æ > æː / #_fæ
+æ > æ / #_gi
+æ > æ / #_gl
+æ > æ / #_gn
+æ > æ / #_gy
+æ > æ / #_hh
+æ > æ / #_hr
+æ > æː / #_la
+æ > æː / #_lh
+æ > æː / #_li
+æ > æː / #_ln
+æ > æː / #_lp
+æ > æː / #_læ
+æ > æː / #_ma
+æ > æː / #_mi
+æ > æ / #_nc
+æ > æ / #_nd
+æ > æ / #_no
+æ > æ / #_rc
+æ > æː / #_se
+æ > æː / #_sl
+æ > æː / #_sm
+æ > æː / #_sw
+æ > æː / #_sy
+æ > æː / #_to
+æ > æː / #_tt
+æ > æː / #_þm
+æ > æː / #_þr
+æ > æː / #_þu
+æ > æː / #b_de
+æ > æː / #b_lb
+æ > æː / #b_le
+æ > æː / #b_lf
+æ > æː / #b_ls
+æ > æː / #b_lw
+æ > æː / #b_lþ
+æ > æː / #b_ra
+æ > æː / #b_rd
+æ > æː / #c_gb
+æ > æː / #c_ge
+æ > æː / #c_gg
+æ > æː / #c_gh
+æ > æː / #c_pe
+æ > æ / #d_lf
+æ > æ / #e_þm
+æ > æː / #f_ce
+æ > æː / #f_cn
+æ > æː / #f_dd
+æ > æː / #f_gl
+æ > æː / #f_go
+æ > æː / #f_gþ
+æ > æː / #f_læ
+æ > æː / #f_rb
+æ > æː / #f_rc
+æ > æː / #f_rd
+æ > æː / #f_rf
+æ > æː / #f_rg
+æ > æː / #f_ri
+æ > æː / #f_rl
+æ > æː / #f_rs
+æ > æː / #f_ru
+æ > æː / #f_rw
+æ > æː / #f_ræ
+æ > æː / #f_sc
+æ > æ / #g_gl
+æ > æ / #g_gn
+æ > æː / #g_li
+æ > æː / #g_ln
+æ > æː / #g_ls
+æ > æː / #g_nh
+æ > æː / #g_nr
+æ > æː / #g_re
+æ > æː / #g_rg
+æ > æː / #g_sn
+æ > æː / #g_st
+æ > æ / #h_lf
+æ > æ / #h_lh
+æ > æː / #h_rl
+æ > æː / #h_st
+æ > æː / #h_sw
+æ > æ / #h_ts
+æ > æ / #h_tt
+æ > æ / #l_cc
+æ > æ / #l_ci
+æ > æː / #l_gh
+æ > æ / #l_sa
+æ > æ / #l_sb
+æ > æ / #l_tb
+æ > æ / #l_te
+æ > æ / #l_th
+æ > æ / #l_tl
+æ > æ / #l_tm
+æ > æ / #l_tn
+æ > æ / #l_tr
+æ > æ / #l_ts
+æ > æ / #l_tt
+æ > æ / #m_de
+æ > æː / #m_gb
+æ > æː / #m_gc
+æ > æː / #m_gg
+æ > æː / #m_gh
+æ > æː / #m_gl
+æ > æː / #m_gm
+æ > æː / #m_gr
+æ > æː / #m_gs
+æ > æː / #m_gt
+æ > æː / #m_gw
+æ > æ / #m_ng
+æ > æ / #m_nt
+æ > æ / #m_ri
+æ > æː / #m_sc
+æ > æ / #m_þe
+æ > æ / #m_þh
+æ > æ / #m_þt
+æ > æ / #n_dr
+æ > æː / #n_fr
+æ > æː / #n_ps
+æ > æ / #p_ti
+æ > æː / #r_ci
+æ > æː / #r_gh
+æ > æ / #r_nc
+æ > æː / #r_pi
+æ > æː / #r_pl
+æ > æ / #r_sc
+æ > æ / #r_sn
+æ > æ / #r_st
+æ > æː / #s_ce
+æ > æː / #s_ci
+æ > æː / #s_cl
+æ > æː / #s_co
+æ > æː / #s_cy
+æ > æ / #s_ds
+æ > æ / #s_el
+æ > æ / #s_fe
+æ > æː / #s_ge
+æ > æː / #s_gr
+æ > æ / #s_ht
+æ > æ / #s_ld
+æ > æ / #s_lm
+æ > æ / #s_lt
+æ > æ / #s_mn
+æ > æ / #s_mt
+æ > æː / #s_na
+æ > æː / #s_ne
+æ > æː / #s_ni
+æ > æː / #s_næ
+æ > æ / #s_ti
+æ > æː / #s_þe
+æ > æː / #t_le
+æ > æː / #t_lh
+æ > æː / #t_li
+æ > æː / #t_ll
+æ > æː / #t_ln
+æ > æː / #t_lw
+æ > æ / #t_me
+æ > æː / #w_ga
+æ > æː / #w_gb
+æ > æː / #w_gd
+æ > æː / #w_gf
+æ > æː / #w_gh
+æ > æː / #w_gl
+æ > æː / #w_gp
+æ > æː / #w_gs
+æ > æː / #w_gþ
+æ > æː / #w_ll
+æ > æ / #w_mb
+æ > æː / #w_na
+æ > æː / #w_ne
+æ > æ / #w_pm
+æ > æ / #w_ps
+æ > æː / #w_rf
+æ > æː / #w_ri
+æ > æː / #w_sm
+æ > æː / #w_ta
+æ > æː / #w_ti
+æ > æː / #w_tn
+æ > æː / #w_þe
+æ > æ / #þ_rf
+æ > æ / #þ_rh
+æ > æ / #þ_rs
+æ > æː / #þ_sm
+æ > æː / af_cn
+æ > æː / ag_le
+æ > æ / al_cc
+æ > æ / al_rn
+æ > æ / am_ll
+æ > æː / an_fe
+æ > æː / aw_ht
+æ > æː / aw_st
+æ > æː / b_rn
+æ > æː / be_re
+æ > æ / bl_c#
+æ > æ / bl_cb
+æ > æ / bl_cc
+æ > æ / bl_cf
+æ > æ / bl_cg
+æ > æ / bl_ch
+æ > æː / bl_hæ
+æ > æ / bl_nd
+æ > æ / bl_se
+æ > æ / br_d#
+æ > æ / br_se
+æ > æ / br_sn
+æ > æ / cl_cl
+æ > æ / cl_du
+æ > æː / cl_gw
+æ > æ / cl_mm
+æ > æ / cl_mn
+æ > æ / cl_we
+æ > æː / cm_gþ
+æ > æ / cr_st
+æ > æː / cw_lo
+æ > æː / db_ne
+æ > æː / db_ra
+æ > æː / db_re
+æ > æː / db_rl
+æ > æː / db_rn
+æ > æː / db_ru
+æ > æ / dh_le
+æ > æː / dl_ht
+æ > æ / dl_si
+æ > æ / dm_de
+æ > æː / dm_g#
+æ > æ / dn_dd
+æ > æː / dr_f#
+æ > æː / dr_fa
+æ > æː / dr_fe
+æ > æː / dr_fn
+æ > æ / dr_nc
+æ > æ / dr_si
+æ > æ / dr_st
+æ > æː / dr_te
+æ > æ / dw_dl
+æ > æː / dw_n#
+æ > æː / dw_s#
+æ > æː / dw_sl
+æ > æː / dw_sm
+æ > æː / dw_sn
+æ > æː / eb_re
+æ > æː / eb_rs
+æ > æː / ef_gl
+æ > æː / ef_go
+æ > æː / ef_re
+æ > æː / ef_rr
+æ > æː / ef_rs
+æ > æː / ef_ru
+æ > æː / eg_ls
+æ > æ / eh_ld
+æ > æ / eh_tt
+æ > æ / el_cc
+æ > æ / el_ce
+æ > æː / el_fa
+æ > æː / el_fe
+æ > æ / el_me
+æ > æ / el_nd
+æ > æ / el_ng
+æ > æ / el_rn
+æ > æ / el_sw
+æ > æː / em_g#
+æ > æː / em_hþ
+æ > æ / em_n#
+æ > æ / em_nc
+æ > æ / em_ni
+æ > æ / em_tf
+æ > æ / en_dd
+æ > æ / en_mn
+æ > æː / en_st
+æ > æː / er_ca
+æ > æː / er_ce
+æ > æː / er_fe
+æ > æ / er_lf
+æ > æ / er_sc
+æ > æ / er_st
+æ > æː / er_te
+æ > æː / es_ga
+æ > æ / es_ht
+æ > æ / es_lt
+æ > æ / es_t#
+æ > æː / et_ht
+æ > æ / et_ng
+æ > æː / ew_ca
+æ > æː / ew_ce
+æ > æː / ew_ga
+æ > æː / ew_ge
+æ > æː / ew_la
+æ > æː / ew_le
+æ > æː / ew_re
+æ > æ / eþ_rf
+æ > æː / f_tn
+æ > æː / fb_re
+æ > æ / fd_l#
+æ > æ / fd_le
+æ > æ / fl_þe
+æ > æ / fn_d#
+æ > æː / fn_re
+æ > æː / fr_ce
+æ > æː / fr_cn
+æ > æː / fr_fæ
+æ > æː / fr_ge
+æ > æː / fr_gl
+æ > æː / fr_hr
+æ > æ / fr_md
+æ > æ / fr_ms
+æ > æ / fr_ng
+æ > æː / fr_to
+æ > æː / ft_ri
+æ > æː / g_re
+æ > æː / gb_re
+æ > æ / ge_nd
+æ > æ / ge_ng
+æ > æː / ge_re
+æ > æː / ge_tr
+æ > æː / gf_rn
+æ > æː / gf_rr
+æ > æ / gl_d#
+æ > æ / gl_de
+æ > æ / gl_dl
+æ > æ / gl_dm
+æ > æ / gl_dn
+æ > æ / gl_re
+æ > æ / gl_se
+æ > æ / gl_sf
+æ > æ / gl_sg
+æ > æ / gl_sh
+æ > æ / gl_ss
+æ > æ / gl_st
+æ > æ / gl_te
+æ > æː / gr_g#
+æ > æː / gr_ga
+æ > æː / gr_ge
+æ > æː / gr_gg
+æ > æː / gr_gh
+æ > æː / gr_gm
+æ > æː / gr_gn
+æ > æː / gr_gr
+æ > æː / gr_gu
+æ > æ / gr_s#
+æ > æ / gr_sc
+æ > æ / gr_sh
+æ > æ / gr_sm
+æ > æ / gr_sw
+æ > æː / gw_g#
+æ > æː / gw_gn
+æ > æ / hl_dd
+æ > æ / hl_de
+æ > æ / hl_dh
+æ > æ / hl_dt
+æ > æː / hl_fd
+æ > æː / hl_fþ
+æ > æ / hl_st
+æ > æː / hm_gþ
+æ > æː / hn_ca
+æ > æː / hn_ce
+æ > æː / hn_ga
+æ > æː / hn_gu
+æ > æː / hn_st
+æ > æː / hr_ca
+æ > æː / hr_ce
+æ > æː / hr_cg
+æ > æː / hr_ct
+æ > æː / hr_cu
+æ > æ / hr_d#
+æ > æ / hr_db
+æ > æ / hr_dd
+æ > æ / hr_df
+æ > æ / hr_dh
+æ > æ / hr_di
+æ > æ / hr_dl
+æ > æ / hr_dn
+æ > æ / hr_dr
+æ > æ / hr_ds
+æ > æ / hr_dw
+æ > æ / hr_sc
+æ > æː / hs_þe
+æ > æː / hw_na
+æ > æː / hw_ne
+æ > æː / hw_r#
+æ > æː / hw_ra
+æ > æː / hw_re
+æ > æː / hw_rh
+æ > æː / hw_rl
+æ > æː / hw_rn
+æ > æː / hw_rr
+æ > æː / hw_ru
+æ > æː / hw_st
+æ > æ / if_ht
+æ > æː / if_re
+æ > æː / ig_re
+æ > æ / il_cu
+æ > æ / l_nd
+æ > æː / lb_ra
+æ > æː / lb_re
+æ > æː / lb_rn
+æ > æː / lb_ru
+æ > æ / ld_lf
+æ > æ / lh_lm
+æ > æ / ll_rn
+æ > æ / ll_þe
+æ > æ / lm_rn
+æ > æː / lm_st
+æ > æː / mb_ra
+æ > æː / mb_re
+æ > æː / mb_ri
+æ > æː / mb_rn
+æ > æː / mb_ro
+æ > æː / mb_ru
+æ > æː / nb_ne
+æ > æː / nb_re
+æ > æː / nb_ru
+æ > æ / nd_lf
+æ > æ / nd_tt
+æ > æː / nf_cn
+æ > æː / nf_gl
+æ > æ / ng_gu
+æ > æː / ng_st
+æ > æ / nh_ld
+æ > æː / nl_gn
+æ > æ / nl_nd
+æ > æ / nl_t#
+æ > æː / nm_g#
+æ > æː / nm_ga
+æ > æː / nm_gr
+æ > æː / nm_gu
+æ > æː / nm_gþ
+æ > æ / ns_l#
+æ > æː / nt_le
+æ > æː / nt_ll
+æ > æː / nt_lw
+æ > æ / nw_mm
+æ > æ / og_gn
+æ > æː / ol_ht
+æ > æː / om_ga
+æ > æː / or_fe
+æ > æː / ow_r#
+æ > æː / ow_re
+æ > æ / pl_ts
+æ > æ / pl_tt
+æ > æː / pr_c#
+æ > æː / pr_ca
+æ > æː / pr_cc
+æ > æː / pr_ce
+æ > æː / pr_cf
+æ > æː / pr_ch
+æ > æː / pr_cl
+æ > æː / pr_cn
+æ > æː / pr_co
+æ > æː / pr_cr
+æ > æː / pr_cu
+æ > æː / pr_cæ
+æ > æ / pr_ng
+æ > æ / pr_sn
+æ > æː / rb_ra
+æ > æː / rb_re
+æ > æː / rb_ru
+æ > æː / rf_tt
+æ > æː / rg_st
+æ > æː / rm_gþ
+æ > æ / rn_dr
+æ > æ / rs_rn
+æ > æ / rs_tn
+æ > æ / rþ_rn
+æ > æː / sb_re
+æ > æː / sc_ga
+æ > æː / sc_ge
+æ > æː / sc_na
+æ > æː / sc_ne
+æ > æː / sc_ni
+æ > æː / se_fe
+æ > æ / sl_c#
+æ > æ / sl_cc
+æ > æ / sl_cf
+æ > æ / sl_ci
+æ > æ / sl_cl
+æ > æ / sl_cm
+æ > æ / sl_cn
+æ > æ / sl_co
+æ > æ / sl_d#
+æ > æː / sl_p#
+æ > æː / sl_pa
+æ > æː / sl_pb
+æ > æː / sl_pd
+æ > æː / sl_pe
+æ > æː / sl_pi
+æ > æː / sl_pl
+æ > æː / sl_pn
+æ > æː / sl_po
+æ > æː / sl_pw
+æ > æ / sm_l#
+æ > æ / sm_le
+æ > æ / sm_ll
+æ > æ / sm_lþ
+æ > æ / sm_rw
+æ > æː / sn_sa
+æ > æː / sn_se
+æ > æː / sn_þf
+æ > æ / sp_c#
+æ > æ / sp_ca
+æ > æ / sp_ce
+æ > æ / sp_cn
+æ > æ / sp_cr
+æ > æ / sp_cu
+æ > æː / st_ga
+æ > æː / st_ge
+æ > æ / st_nc
+æ > æ / st_ng
+æ > æː / st_rt
+æ > æː / st_rw
+æ > æː / sw_fa
+æ > æː / sw_le
+æ > æː / sw_ra
+æ > æː / sw_re
+æ > æː / sw_rl
+æ > æː / sw_rm
+æ > æː / sw_rn
+æ > æː / sw_s#
+æ > æː / sw_sa
+æ > æː / sw_se
+æ > æː / sw_sl
+æ > æː / sw_sn
+æ > æː / sw_ss
+æ > æː / sw_su
+æ > æː / sw_sw
+æ > æː / sw_ta
+æ > æː / t_fr
+æ > æː / t_le
+æ > æː / tb_re
+æ > æː / tb_rl
+æ > æː / tb_rn
+æ > æː / tr_ge
+æ > æː / tr_gl
+æ > æ / tr_sc
+æ > æː / tr_t#
+æ > æː / tr_ta
+æ > æː / tr_te
+æ > æː / tr_tn
+æ > æː / tr_tr
+æ > æː / tr_tu
+æ > æː / tr_tw
+æ > æ / ts_le
+æ > æ / tw_dd
+æ > æː / tw_fa
+æ > æː / tw_fe
+æ > æː / ub_re
+æ > æ / ul_þe
+æ > æː / um_ht
+æ > æ / um_r#
+æ > æː / un_fæ
+æ > æ / un_lf
+æ > æ / un_ts
+æ > æ / us_rn
+æ > æː / w_re
+æ > æ / wl_cc
+æ > æ / wl_cl
+æ > æ / wl_cn
+æ > æː / wm_ga
+æ > æː / wr_co
+æ > æː / wr_tt
+æ > æː / yd_ge
+æ > æ / yþ_rn
+æ > æ / ær_rn
+æ > æ / æþ_rn
+æ > æː / þb_re
+æ > æː / þb_rl
+æ > æː / þb_rn
+æ > æː / þm_gþ
+æ > æː / þr_cw
+æ > æː / þr_ge
+æ > æ / þr_sc
+æ > æː / þw_na
+æ > æː / þw_ne
+æ > æː / þw_ra
+æ > æː / þw_re
+æ > æː / þw_ri
+æ > æː / þw_rl
+æ > æː / þw_rn
+æ > æː / þw_ro
+æ > æː / þw_ru
+æ > æː / _w
+æ > æː / #_b
+æ > æː / #_e
+æ > æː / #_g
+æ > æː / #_h
+æ > æː / #_n
+æ > æː / #_r
+æ > æː / #_w
+æ > æː / a_l
+æ > æː / a_t
+æ > æː / a_þ
+æ > æː / b_h
+æ > æː / b_m
+æ > æː / b_t
+æ > æː / c_h
+æ > æː / c_w
+æ > æː / d_#
+æ > æː / d_d
+æ > æː / d_h
+æ > æː / d_l
+æ > æː / d_t
+æ > æː / e_c
+æ > æː / e_n
+æ > æː / e_p
+æ > æː / e_s
+æ > æː / e_w
+æ > æː / e_þ
+æ > æː / f_h
+æ > æː / f_m
+æ > æː / g_c
+æ > æː / g_g
+æ > æː / g_t
+æ > æː / g_þ
+æ > æː / h_l
+æ > æː / h_m
+æ > æː / h_t
+æ > æː / h_w
+æ > æː / h_þ
+æ > æː / l_c
+æ > æː / l_d
+æ > æː / l_i
+æ > æː / l_l
+æ > æː / l_m
+æ > æː / l_n
+æ > æː / l_r
+æ > æː / l_s
+æ > æː / l_t
+æ > æː / l_w
+æ > æː / l_þ
+æ > æː / m_d
+æ > æː / m_l
+æ > æː / m_n
+æ > æː / m_r
+æ > æː / m_t
+æ > æː / m_w
+æ > æː / m_þ
+æ > æː / n_d
+æ > æː / n_h
+æ > æː / n_l
+æ > æː / n_m
+æ > æː / n_n
+æ > æː / n_t
+æ > æː / n_w
+æ > æː / p_c
+æ > æː / p_h
+æ > æː / p_t
+æ > æː / r_#
+æ > æː / r_b
+æ > æː / r_d
+æ > æː / r_l
+æ > æː / r_m
+æ > æː / r_n
+æ > æː / r_o
+æ > æː / r_r
+æ > æː / r_s
+æ > æː / r_w
+æ > æː / r_þ
+æ > æː / s_#
+æ > æː / s_b
+æ > æː / s_d
+æ > æː / s_e
+æ > æː / s_f
+æ > æː / s_h
+æ > æː / s_l
+æ > æː / s_m
+æ > æː / s_o
+æ > æː / s_r
+æ > æː / s_s
+æ > æː / s_t
+æ > æː / s_u
+æ > æː / s_w
+æ > æː / s_y
+æ > æː / s_æ
+æ > æː / t_c
+æ > æː / t_m
+æ > æː / t_n
+æ > æː / t_s
+æ > æː / w_#
+æ > æː / w_d
+æ > æː / w_m
+æ > æː / w_p
+æ > æː / þ_r
+æ > æ
+// length: end
+
+[post]
+// f þ s between voiced sounds, not at the start of the stem after a prefix
+f > v / {VX}_{VY}
+θ > ð / {VX}_{VY}
+s > z / {VX}_{VY}
+v > f / #(je|be|for|ɑː|on|un|toː|under|over|yt|in|uːp|uːt)_
+ð > θ / #(je|be|ɑː|on|un|toː|under|over|in|uːp|uːt)_ | _nes
+z > s / #(je|be|for|ɑː|on|un|toː|under|over|in|uːp|uːt)_
+v > f / _(æst|ull|inɡr|iŋɡr)
+// h
+x > ç / [iyæe]_ | (iː|yː)_
+// double consonants only between vowels
+{CC2} > {C1} / _# | _{CV}
+
+[stress]
+2 / #(je|be|ɑː){CV}+_{*}
+2 / #for[bdɡkslrwmnh]{CV}*_
+initial
+
+[words]
+and ɑnd
+ond ond
+þæt θˈæt
+þā θˈɑː
+þa θˈɑː
+hē hˈeː
+he hˈeː
+hēo hˈeo̯ː
+heo hˈeo̯ː
+hi hˈiː
+ne ne
+nu nˈuː
+swa swˈɑː
+na nˈɑː
+to toː
+tō toː
+se se
+sēo sˈeo̯ː
+seo sˈeo̯ː
+þu θˈuː
+we wˈeː
+ge jˈeː
+me mˈeː
+þe θe
+is ˈis
+ic ˈit͡ʃ
+iċ ˈit͡ʃ
+biþ bˈiθ
+his hˈis
+hit hˈit
+him hˈim
+ac ˈɑk
+man mˈɑn
+wæs wˈæs
+on on
+in in
+mid mid
+for for
+of of
+god ɡˈod
+ofer ˈover
+
+[clitics]
+and ond ne to tō se on in mid for of þe þæs þǣm þām þone
+
+[num]
+0: nān þing
+1: ān
+2: twā
+3: þrēo
+4: fēower
+5: fīf
+6: siex
+7: seofon
+8: eahta
+9: nigon
+10: tīen
+11: endlefan
+12: twelf
+13: þrēotīene
+14: fēowertīene
+15: fīftīene
+16: siextīene
+17: seofontīene
+18: eahtatīene
+19: nigontīene
+20: [>> and ]twēntig
+30: [>> and ]þrītig
+40: [>> and ]fēowertig
+50: [>> and ]fīftig
+60: [>> and ]siextig
+70: [>> and ]hundseofontig
+80: [>> and ]hundeahtatig
+90: [>> and ]hundnigontig
+100: hund[ and >>]
+200: << hund[ and >>]
+1000: þūsend[ and >>]
+2000: << þūsendu[ and >>]
+1000000: þūsend þūsenda[ and >>]
+
+[symbols]
+& = and
+⁊ = and
++ = and
+% = of hunde
+
+[abbrev]
+kl = kalendas

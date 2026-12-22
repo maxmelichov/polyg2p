@@ -251,3 +251,8 @@ sv-nst.lex - Swedish pronunciation lexicon, in the wheel: converted by tools/sv_
     licence "CC Zero (public domain)", https://creativecommons.org/publicdomain/zero/1.0/). Proper names,
     acronyms and abbreviations are left out, some source errors are repaired or left out, and the notation is
     changed to the one of src/sv.rs.
+
+ang.rules - Old English rule file, in the wheel: the vowel length rules are learned (tools/ang_length_rules.py) from the
+    headwords of "Bosworth-Toller's Anglo-Saxon Dictionary online" (Ondrej Tichy, Martin Rocek and others, Charles
+    University, https://hdl.handle.net/11234/1-3532, licence CC BY 4.0, https://creativecommons.org/licenses/by/4.0/).
+    Changed: only the vowels, their length marks and the letters around them are used.
