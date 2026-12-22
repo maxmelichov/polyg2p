@@ -1289,7 +1289,7 @@ impl Pass<'_> {
             Lang::Lv => (ord_lv(y, "ais")?, "gads"),
             _ => (y.to_string(), ""),
         };
-        let has = matches!(next, "г" | "года" | "р" | "року" | "r" | "roku" | "год" | "gads" | "gada");
+        let has = matches!(next, "года" | "року" | "roku" | "год" | "gads" | "gada" | "г" | "р" | "r");
         Some((format!("{day} {month} {y}{}", if has || word.is_empty() { String::new() } else { format!(" {word}") }), e))
     }
 
@@ -1340,9 +1340,7 @@ impl Pass<'_> {
     /// `XX века`, `21. století` in Roman numerals: the century.
     fn roman(&self, i: usize) -> Option<(String, usize)> {
         let t = &self.t[i];
-        if !t.raw.chars().all(|c| matches!(c, 'I' | 'V' | 'X')) {
-            return None;
-        }
+        value(&t.raw)?;
         let mut k = i + 1;
         let dot = |k: usize| self.punct(k) == '.' && self.t[k].a == self.t[k - 1].e;
         let own_dot = dot(k);
@@ -1401,12 +1399,13 @@ impl Pass<'_> {
     }
 }
 
+/// Roman numeral; Cyrillic І and Х are typed for I and X (`ХХ ст.`).
 fn value(raw: &str) -> Option<u32> {
-    if raw.is_empty() || !raw.chars().all(|c| matches!(c, 'I' | 'V' | 'X')) {
+    if raw.is_empty() || !raw.chars().all(|c| matches!(c, 'I' | 'V' | 'X' | 'І' | 'Х')) {
         return None;
     }
     let v = |c| match c {
-        'I' => 1,
+        'I' | 'І' => 1,
         'V' => 5,
         _ => 10,
     };
@@ -1623,15 +1622,87 @@ fn lv_head(n: u64) -> String {
     v.join(" ")
 }
 
-/// The numbers of `text` that the sentence inflects, written out; `None` when there are none.
-pub fn pass(text: &str, lang: Lang) -> Option<String> {
-    if !matches!(lang, Lang::Ru | Lang::Uk | Lang::Be | Lang::Pl | Lang::Cs | Lang::Sk | Lang::Sl | Lang::Lv) || !text.contains(|c: char| c.is_ascii_digit() || matches!(c, 'I' | 'V' | 'X')) {
+/// Abbreviations that lean on a number (uk be: `2020 р.`, `XX ст.`, `5 тыс.`; cs sk: `v r. 1945`) and a few that end a list, written
+/// out in the case of the sentence. The other languages expand theirs in `norm.rs`.
+fn abbreviations(text: &str, lang: Lang) -> Option<String> {
+    if !matches!(lang, Lang::Uk | Lang::Be | Lang::Cs | Lang::Sk) || !text.contains(['.', '№']) {
         return None;
     }
     let c: Vec<char> = text.chars().collect();
     let p = Pass { lang, c: &c, t: tokenize(&c) };
+    let mut out = String::with_capacity(text.len() + 32);
+    let mut at = 0;
+    for i in 0..p.t.len() {
+        let t = &p.t[i];
+        if t.a < at {
+            continue;
+        }
+        if t.k == K::Punct('№') && matches!(lang, Lang::Uk | Lang::Be) && p.t.get(i + 1).is_some_and(|x| matches!(x.k, K::Num(_))) {
+            out.extend(&c[at..t.a]);
+            out.push_str(if lang == Lang::Uk { "номер " } else { "нумар " });
+            at = t.e;
+            continue;
+        }
+        if t.k != K::Word || p.punct(i + 1) != '.' || p.t[i + 1].a != t.e {
+            continue;
+        }
+        let num = i.checked_sub(1).and_then(|k| if let K::Num(n) = p.t[k].k { Some(n) } else { None });
+        let year = num.is_some_and(|n| (1000..2200).contains(&n));
+        let century = num.is_some_and(|n| n <= 21) || i > 0 && value(&p.t[i - 1].raw).is_some();
+        let gov = if i > 0 { p.governor(i - 1) } else { "" };
+        let inside = matches!(gov, "у" | "в" | "ў" | "ва" | "на");
+        let gen_prep = preposition(lang, gov) == Some(G);
+        // last token of the abbreviation (its closing dot)
+        let mut last = i + 1;
+        let w: &str = match (lang, t.s.as_str()) {
+            (Lang::Uk, "р") if year => if inside { "році" } else { "року" },
+            (Lang::Uk, "рр") if num.is_some() => if inside { "роках" } else if gen_prep { "років" } else { "роки" },
+            (Lang::Uk, "ст") if century => if inside { "столітті" } else { "століття" },
+            (Lang::Be, "г") if year => if inside { "годзе" } else { "года" },
+            (Lang::Be, "гг") if num.is_some() => if inside { "гадах" } else if gen_prep { "гадоў" } else { "гады" },
+            (Lang::Be, "ст") if century => if inside { "стагоддзі" } else { "стагоддзя" },
+            (Lang::Be, "стст") if century => if inside { "стагоддзях" } else { "стагоддзяў" },
+            (Lang::Be, "тыс") => num.map_or("тысяч", |n| count(lang, n, "тысяча", "тысячы", "тысяч")),
+            (Lang::Be, "руб") if num.is_some() => num.map_or("", |n| count(lang, n, "рубель", "рублі", "рублёў")),
+            (Lang::Be, "вул") => "вуліца",
+            (Lang::Be, "напр") => "напрыклад",
+            (Lang::Be, "інш") => "іншыя",
+            // і г. д., і т. п.
+            (Lang::Be, a @ ("г" | "т")) if p.prev(i, 1) == "і" && p.word(i + 2) == (if a == "г" { "д" } else { "п" }) && p.punct(i + 3) == '.' => {
+                last = i + 3;
+                if a == "г" { "гэтак далей" } else { "таму падобнае" }
+            }
+            (Lang::Cs | Lang::Sk, "r") if p.t.get(i + 2).is_some_and(|x| matches!(x.k, K::Num(1000..2200))) => {
+                if lang == Lang::Cs && matches!(p.prev(i, 1), "v" | "ve" | "po") { "roce" } else { "roku" }
+            }
+            _ => continue,
+        };
+        out.extend(&c[at..t.a]);
+        if i > 0 && p.t[i - 1].e == t.a {
+            out.push(' ');
+        }
+        out.push_str(w);
+        // the dot also ends the sentence
+        let ends = p.t.get(last + 1).is_none_or(|x| x.raw.starts_with(char::is_uppercase));
+        at = if ends { p.t[last].a } else { p.t[last].e };
+    }
+    (at > 0).then(|| {
+        out.extend(&c[at..]);
+        out
+    })
+}
+
+/// The numbers of `text` that the sentence inflects, written out; `None` when there are none.
+pub fn pass(text: &str, lang: Lang) -> Option<String> {
+    if !matches!(lang, Lang::Ru | Lang::Uk | Lang::Be | Lang::Pl | Lang::Cs | Lang::Sk | Lang::Sl | Lang::Lv) || !text.contains(|c: char| c.is_ascii_digit() || matches!(c, 'I' | 'V' | 'X' | 'І' | 'Х' | '.')) {
+        return None;
+    }
+    let expanded = abbreviations(text, lang);
+    let text = expanded.as_deref().unwrap_or(text);
+    let c: Vec<char> = text.chars().collect();
+    let p = Pass { lang, c: &c, t: tokenize(&c) };
     let mut out = String::with_capacity(text.len() * 2);
-    let (mut at, mut changed) = (0, false);
+    let (mut at, mut changed) = (0, expanded.is_some());
     for i in 0..p.t.len() {
         if p.t[i].a < at {
             continue;
@@ -1693,6 +1764,9 @@ mod tests {
             ("у XX столітті", "у двадцятому столітті"),
             ("о 5 годині", "о п'ятій годині"),
             ("більше 30 років", "більше тридцяти років"),
+            ("у 2020 р. він", "у дві тисячі двадцятому році він"),
+            ("ХХ ст.", "двадцяте століття."),
+            ("№ 5", "номер 5"),
         ]);
         check(Lang::Be, &[
             ("2 хвіліны", "дзве хвіліны"),
@@ -1700,6 +1774,8 @@ mod tests {
             ("з 2 частак", "з двух частак"),
             ("5 мая", "пятага мая"),
             ("3-га", "трэцяга"),
+            ("у 2020 г. ён", "у дзве тысячы дваццатым годзе ён"),
+            ("і г.д.", "і гэтак далей."),
         ]);
     }
 
