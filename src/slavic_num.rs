@@ -1219,6 +1219,10 @@ impl Pass<'_> {
                 return None;
             }
         } else {
+            // pl: od 18. roku życia
+            if lang == Lang::Pl && dotted && let Some((_, o)) = self.year_or_century(i, self.word(i + 2)) {
+                return Some((ordinal(lang, n, o)?, tok.e + 1));
+            }
             let (w1, p1) = (self.word(i + 1), self.prev(i, 1));
             let adjacent = self.t.get(i + 1).is_some_and(|t| self.c[tok.e..t.a].iter().all(|c| c.is_whitespace()));
             // 5 мая, 5 и 6 мая
@@ -1956,6 +1960,7 @@ mod tests {
             ("5 mln zł", "5 milionów złotych"),
             ("2 rzeczy", "dwie rzeczy"),
             ("5 m", "5 metrów"),
+            ("od 18. roku życia", "od osiemnastego roku życia"),
             ("2 kHz", "2 kiloherce"),
         ]);
         check(Lang::Cs, &[
