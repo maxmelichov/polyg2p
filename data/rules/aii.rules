@@ -1,0 +1,178 @@
+// Assyrian Neo-Aramaic (Sureth), the literary standard in vocalised East Syriac script. Sources: Wikipedia (Suret language,
+// Syriac alphabet), Maclean, Grammar of the Dialects of Vernacular Syriac (1895, public domain), Wiktionary's description of the
+// standard pronunciation. Reads the vowel points: a word written without them comes out as consonants.
+// Read as in the literary standard: heth is x, ayin ʕ, the soft letters w ɣ ð x θ (Urmi and Iraqi koine speech has t d for θ ð).
+// Not written: a consonant between a short vowel and a vowel is long, and a schwa opens clusters that rise in sonority.
+name = Assyrian Neo-Aramaic
+alias = aii syr suret
+script = Syrc
+decimal = ܢܘܼܩܙܵܐ
+minus = ܒܨܝܼܪ
+thousands = ,
+
+[classes]
+// hard letters that can be long
+GL = ܒ ܓ ܕ ܗ ܘ ܙ ܚ ܛ ܝ ܟ ܠ ܡ ܢ ܣ ܤ ܦ ܨ ܩ ܪ ܫ ܬ ǧ č ž ĉ f
+L = ܐ {GL} ܥ ḇ ḡ ḏ ḵ ṯ ɸ
+// vowel points on a consonant: below the letter, all, short
+VB = ܸ ܹ ܼ
+VM = ܲ ܵ ܸ ܹ ܰ ܳ ܶ ܺ ܽ
+VS = ܲ ܸ ܰ ܶ
+DM = ݂ ݁ ̰ ̮
+C = b d ɡ p t k q ʔ tˤ sˤ s z ʃ ʒ f v w j l m n r x ɣ θ ð h ʕ t͡ʃ d͡ʒ t͡ʃˤ
+V = a ɪ u e o ɑː eː iː oː uː ə
+SV = a ɪ u
+FV = a ɪ u e o ɑː eː iː oː uː
+OB = b d ɡ p t k q tˤ f t͡ʃ d͡ʒ
+
+[pre]
+// syame (plural dots), stray dots and tatweel
+̈ > 0
+̇ > 0
+̣ > 0
+ـ > 0
+̃ > ̰
+{VB}{DM} > {DM:2}{VB:1}
+݁ > 0
+// a letter under the line of occultation is silent
+{L}{DM}݇ > 0
+{L}݇ > 0
+݇ > 0
+// letters with a mark
+ܓ̰ > ǧ
+ܟ̰ > č
+ܨ̰ > ĉ
+ܙ̰ > ž
+ܫ̰ > ž
+ܦ̮ > f
+ܒ݂ > ḇ
+ܓ݂ > ḡ
+ܕ݂ > ḏ
+ܟ݂ > ḵ
+ܦ݂ > ɸ
+ܬ݂ > ṯ
+݂ > 0
+{GL} > {GL}{GL} / {VS}_{VM} | {VS}_ܘ[ܼܿ] | {VS}_ܝܼ | #{L}ܘܼ_ܵ~ܝ{L}ܵܐ#
+
+[map]
+ܐ > ʔ
+ܐ > 0 / [ܹܼܵܿܳܺܽ]_# | {L}_#
+ܒ > b
+ܓ > ɡ
+ܕ > d
+ܗ > h
+ܘ > w
+ܙ > z
+ܚ > x
+ܛ > tˤ
+ܝ > j
+ܟ > k
+ܠ > l
+ܡ > m
+ܢ > n
+ܣ > s
+ܤ > s
+ܥ > ʕ
+ܦ > p
+ܨ > sˤ
+ܩ > q
+ܪ > r
+ܫ > ʃ
+ܬ > t
+ḇ > w
+ḡ > ɣ
+ḏ > ð
+ḵ > x
+ṯ > θ
+ɸ > f
+f > f
+ǧ > d͡ʒ
+č > t͡ʃ
+ĉ > t͡ʃˤ
+ž > ʒ
+ܲ > a
+ܰ > a
+ܵ > ɑː
+ܳ > ɑː
+ܸ > ɪ
+ܶ > ɪ
+ܹ > eː
+ܼ > iː
+ܺ > iː
+ܽ > uː
+ܿ > oː
+ܘܼ > uː
+ܘܿ > oː
+ܽܘ > uː
+ܝܼ > iː
+ܺܝ > iː
+ܝܼ > ʔ iː / #_
+ܝܼ > iː j / _{VM}
+ܝ > 0 / ܹ_~{VM}
+- > 0
+
+[post]
+uː > u / _{C}{C}
+oː > o / _{C}{C}
+eː > e / _{C}#
+// schwa
+0 > ə / #[mnlrwjxɣðʕhb]_{C}
+0 > ə / #(d|ɡ|k|p|θ|ʒ)_({OB}|s|ʃ|z|ʒ|x|ɣ|ð|h|ʕ|m|n)
+0 > ə / (a|ɪ|u){C}{C}_{C}{V}
+
+[stress]
+// never on a schwa
+-2 {FV}
+-3 {FV}
+last {FV}
+none
+
+[num]
+0: ܨܝܼܦܲܪ
+1: ܚܲܕ݇
+2: ܬܪܹܝܢ
+3: ܬܠܵܬ݂ܵܐ
+4: ܐܲܪܒܥܵܐ
+5: ܚܲܡܫܵܐ
+6: ܐܸܫܬܵܐ
+7: ܫܲܒ݂ܥܵܐ
+8: ܬܡܵܢܝܵܐ
+9: ܬܸܫܥܵܐ
+10: ܥܸܣܪܵܐ
+11: ܚܕ݂ܲܥܣܲܪ
+12: ܬܪܸܥܣܲܪ
+13: ܬܸܠܬܲܥܣܲܪ
+14: ܐܲܪܒܲܥܣܲܪ
+15: ܚܲܡܫܲܥܣܲܪ
+16: ܐܸܫܬܲܥܣܲܪ
+17: ܫܒ݂ܲܥܣܲܪ
+18: ܬܡܵܢܸܥܣܲܪ
+19: ܬܫܲܥܣܲܪ
+20: ܥܸܣܪܝܼܢ[ ܘ>>]
+30: ܬܠܵܬ݂ܝܼܢ[ ܘ>>]
+40: ܐܲܪܒܥܝܼܢ[ ܘ>>]
+50: ܚܲܡܫܝܼܢ[ ܘ>>]
+60: ܐܸܫܬܝܼܢ[ ܘ>>]
+70: ܫܲܒ݂ܥܝܼܢ[ ܘ>>]
+80: ܬܡܵܢܝܼܢ[ ܘ>>]
+90: ܬܸܫܥܝܼܢ[ ܘ>>]
+100: ܐܸܡܐܵܐ[ ܘ>>]
+200: ܬܪܲܝܡܐܵܐ[ ܘ>>]
+300: ܬܠܵܬ݂ܡܐܵܐ[ ܘ>>]
+400: ܐܲܪܒܲܥܡܐܵܐ[ ܘ>>]
+500: ܚܲܡܸܫܡܐܵܐ[ ܘ>>]
+600: ܐܸܫܸܬ݂ܡܐܵܐ[ ܘ>>]
+700: ܫܒ݂ܲܥܡܐܵܐ[ ܘ>>]
+800: ܬܡܵܢܸܡܐܵܐ[ ܘ>>]
+900: ܬܫܲܥܡܐܵܐ[ ܘ>>]
+1000: ܐܲܠܦܵܐ[ ܘ>>]
+2000: << ܐܲܠܦܹܐ[ ܘ>>]
+1000000: ܡܸܠܝܘܿܢ[ ܘ>>]
+2000000: << ܡܸܠܝܘܿܢܹܐ[ ܘ>>]
+
+[symbols]
+% = ܒܐܸܡܐܵܐ
+& = ܘ
+
+[clitics]
+ܕ ܒ ܠ ܘ

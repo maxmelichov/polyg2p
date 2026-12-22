@@ -1,0 +1,329 @@
+// Maltese (standard). Sources: Borg & Azzopardi-Alexander, Maltese (1997) as summarised on Wikipedia (Maltese phonology,
+// Maltese alphabet), Wiktionary Appendix:Maltese pronunciation; number words CLDR rbnf (Unicode licence).
+// għ and h are silent: they lengthen the vowel next to them, make a glide between vowels, and are ħ at the end of a word;
+// the pharyngeal colour of the vowels (older speech) is not written. Obstruents agree in voice and are voiceless at the end.
+// Not in the spelling: vowel length and stress (from the word shape: final iC uC are long, open penults of a i o u are long),
+// z = t͡s or d͡z (d͡z in -izza-).
+name = Maltese
+alias = mlt mt-mt
+script = Latn
+gold = mlt_latn_broad
+decimal = punt
+minus = minus
+thousands = ,
+apostrophe = ʼ
+range = sa
+
+[classes]
+V = a ɛ ɪ ɔ u aː ɛː iː ɪː ɔː uː
+A = a ɛ ɔ
+AL = aː ɛː ɔː
+S = a ɛ ɪ ɔ u
+LO = aː ɔː uː
+SL = aː ɛː iː ɔː uː
+CN = p b t d k ɡ ʔ f v s z ʃ ʒ t͡s d͡z t͡ʃ d͡ʒ m r
+CS = p b t d k ɡ ʔ f v s z ʃ ʒ ħ t͡s d͡z t͡ʃ d͡ʒ m n r
+C = p b t d k ɡ ʔ f v s z ʃ ʒ ħ t͡s d͡z t͡ʃ d͡ʒ m n r l j w
+GG = pp bb tt dd kk ɡɡ ʔʔ ff vv ss zz ʃʃ ħħ tt͡s dd͡z tt͡ʃ dd͡ʒ mm nn rr ll
+G = p b t d k ɡ ʔ f v s z ʃ ħ t͡s d͡z t͡ʃ d͡ʒ m n r l
+OB = p b t d k ɡ ʔ f v s z ʃ ħ t͡s d͡z t͡ʃ d͡ʒ
+OO = pp bb tt dd kk ɡɡ ʔʔ ff vv ss zz ʃʃ ħħ tt͡s dd͡z tt͡ʃ dd͡ʒ
+EO = ɛː ɔː
+ST = p b t d k ɡ f v
+LG = aː ɛː iː ɪː ɔː uː
+VD = b d ɡ v z ʒ d͡z d͡ʒ
+VL = p t k f s ʃ t͡s t͡ʃ
+
+[pre]
+' > ʼ
+għh > ħħ
+għ > ħ / _#
+h > ħ / _#
+għ > ʕ
+
+[map]
+- > -
+a > a
+e > ɛ
+i > ɪ
+o > ɔ
+u > u
+ie > ˈɪː
+à > ˈaː
+è > ˈɛː
+ì > ˈiː
+ò > ˈɔː
+ù > ˈuː
+b > b
+ċ > t͡ʃ
+c > k
+ch > k
+d > d
+f > f
+ġ > d͡ʒ
+g > ɡ
+h > h
+ħ > ħ
+j > j
+k > k
+l > l
+m > m
+n > n
+p > p
+q > ʔ
+r > r
+s > s
+t > t
+v > v
+w > w
+x > ʃ
+y > ɪ
+ż > z
+z > t͡s
+zz > t t͡s
+izz > ɪ d d͡z / _[aio]
+ġġ > d d͡ʒ
+ċċ > t t͡ʃ
+ʕ > ʕ
+ʼ > 0
+aʼ > a ʕ
+eʼ > ɛ ʕ
+oʼ > ɔ ʕ
+iʼ > ɪ
+uʼ > u
+
+[post]
+// għi, għu
+ɛʕɪ > ɛː
+ʕɪj > ɛjj
+ʕɪ > ɛj
+ʕu > ɔw
+// vowel, għ or h, vowel: one long vowel, or a glide
+a > aː / _[ʕh][aɛ]
+ɛ > ɛː / _[ʕh]ɛ
+ɔ > ɔː / _[ʕh]ɔ
+[aɛ] > 0 / aː[ʕh]_
+ɛ > 0 / ɛː[ʕh]_
+ɔ > 0 / ɔː[ʕh]_
+[ʕh] > 0 / {AL}_
+[ʕh] > j / (ɪː|ɪ|ɛ)_{V}
+[ʕh] > w / u_{V}
+0 > j / (ɪː|ɪ)_(ɛ|ɔ|a)
+0 > w / (u|uː)_(ɛ|a)
+// għ before a consonant; after a consonant
+ɪː > ɛː / _[ʕh]{C}
+{A} > {AL} / _[ʕh]{C}
+[ʕh] > 0 / {AL}_ | ɛː_
+{A} > {AL} / ʕ_~[wj#]
+ɛː > ɛ / {V}{C}+ʕ_{C}#
+aː > a / #[jtnm]?(ɪ|a){C}ʕ_{C}#
+// length of the last syllable, which then has the stress
+{AL} > ˈ{AL} / _{C}#
+a > ˈaː / #{C}*_{C}# | -{C}*_{C}#
+ɔ > ˈɔː / #{C}*_{C}# | -{C}*_{C}#
+{A} > ˈ{AL} / #{C}*[ʕh]?_# | -{C}*[ʕh]?_#
+u > ˈuː / #{C}*_# | -{C}*_#
+ɪ > ˈiː / _{C}#
+u > ˈuː / _{C}#
+a > ˈaː / {V}{C}+(u|ɪ|ɔ|ɛ){C}+_[rt]# | ɔ{C}_[rt]# | u{C}+_[bdfɡlmnprst]# | t_ʃ# | (l|{CS})j_[nrt]# | (u|ɛ|ɪ){C}{C}_n#
+0 > j / {AL}_ɛj
+
+[stress]
+-1 / _{C}{C}#
+-1 / -{C}*_{C}*#
+-1 {V} / _w#
+-3 / _{C}+ɪ(k|t͡ʃ){V}#
+-3 / _lɔɡ{V}# | _sɔf{V}# | _skɔp{V}# | _ɡraf{V}# | _mɛtr{V}# | _fɔn{V}# | _nɔm{V}# | _vɔlɪ#
+penult
+
+[final]
+// a long vowel is stressed or short
+%{SL} > {S}
+%ɪː > ɪ
+// open stressed syllable; s + stop, stop + r l and consonant + j start the next one (Romance words)
+ˈ[aɔu] > ˈ{LO} / _{C}{V}# | _{CN}j{V}# | _{C}{V}{C}*{V}#
+ˈa > ˈaː / _{ST}[rl]{V}# | _[sz][ptkm]{V}#
+ˈu > ˈuː / _{ST}[rl]{V}#
+ˈɪ > ˈiː / _{C}{V}# | _{CN}j{V}# | _{ST}[rl]{V}# | _st[au]?# | _zm{V}# | _{C}{V}{C}*{V}#
+ˈɛ > ˈɛː / {V}{C}+_{CS}{V}# | _{CS}j{V}# | _{ST}[rl]{V}# | _zm{V}# | _{C}{V}{C}*{V}#
+ˈ[ɛɔ] > ˈ{EO} / _{V}#
+// broken plurals (bramel, kmamar)
+ˈa > ˈaː / #[bdfkmsʔħɡʃ][blmnrsfʃʔdwħzk]_{C}[aɛ]{C}# | -[bdfkmsʔħɡʃ][blmnrsfʃʔdwħzk]_{C}[aɛ]{C}#
+iː > ɪː / _(ʔ|ħ)
+ʕ > 0
+h > 0
+- > 0
+d͡ʒ > d / _d͡ʒ
+t͡ʃ > t / _t͡ʃ
+t͡s > t / _t͡s
+// voice: the last obstruent of a cluster decides, and the end of the word is voiceless
+{VD} << {VL} / _#
+{VD} << {VL} / _({VL}|ħ|ʔ)
+{VL} << {VD} / _{VD}
+n > m / _[pb]
+tʃ > t͡ʃ
+// a double consonant is single at the end and before a consonant
+{OO} > {OB} / _#
+{GG} > {G} / _[ptkbdɡfvszʃħʔmnt͡ʃd͡ʒt͡s] | {LG}_{C}
+
+[clitics]
+il l iċ id in ir is it ix iż iz lil bil fil mill sal mal tal għal għall bħall bħal u w taʼ maʼ saʼ ta ma fi bi ġo xʼ tʼ bʼ fʼ mʼ sʼ ċʼ dʼ nʼ l-
+
+[num]
+%n
+0: żero
+1: wieħed
+2: tnejn
+3: tlieta
+4: erbgħa
+5: ħamsa
+6: sitta
+7: sebgħa
+8: tmienja
+9: disgħa
+10: għaxra
+11: ħdax
+12: tnax
+13: tlettax
+14: erbatax
+15: ħmistax
+16: sittax
+17: sbatax
+18: tmintax
+19: dsatax
+20: [>> u ]għoxrin
+30: [>> u ]tletin
+40: [>> u ]erbgħin
+50: [>> u ]ħamsin
+60: [>> u ]sittin
+70: [>> u ]sebgħin
+80: [>> u ]tmenin
+90: [>> u ]disgħin
+100: mija[ u >>]
+200: mitejn[ u >>]
+300: <%m< mija[ u >>]
+1000: elf[ >%u>]
+2000: elfejn[ >%u>]
+3000: <%t< elef[ >%u>]
+11000/1000: <%m< elf[ >%u>]
+1000000: miljun[ >%u>]
+2000000: <%m< miljuni[ >%u>]
+11000000/1000: <%m< miljun[ >%u>]
+1000000000: biljun[ >%u>]
+2000000000: <%m< biljuni[ >%u>]
+11000000000/1000: <%m< biljun[ >%u>]
+%m
+0: żero
+1: wieħed
+2: żewġ
+3: tliet
+4: erbaʼ
+5: ħames
+6: sitt
+7: sebaʼ
+8: tmien
+9: disaʼ
+10: għaxar
+11: ħdax-il
+12: tnax-il
+13: tlettax-il
+14: erbatax-il
+15: ħmistax-il
+16: sittax-il
+17: sbatax-il
+18: tmintax-il
+19: dsatax-il
+20: [>%n> u ]għoxrin
+30: [>%n> u ]tletin
+40: [>%n> u ]erbgħin
+50: [>%n> u ]ħamsin
+60: [>%n> u ]sittin
+70: [>%n> u ]sebgħin
+80: [>%n> u ]tmenin
+90: [>%n> u ]disgħin
+100: mitt
+101: mija u >>
+200: mitejn[ u >>]
+300: <%m< mija[ u >>]
+1000: elf[ >%u>]
+2000: elfejn[ >%u>]
+3000: <%t< elef[ >%u>]
+11000/1000: <%m< elf[ >%u>]
+1000000: miljun[ >%u>]
+2000000: <%m< miljuni[ >%u>]
+11000000/1000: <%m< miljun[ >%u>]
+1000000000: biljun[ >%u>]
+2000000000: <%m< biljuni[ >%u>]
+11000000000/1000: <%m< biljun[ >%u>]
+%t
+0: =%m=
+2: żewġt
+3: tlitt
+4: erbat
+5: ħamest
+6: sitt
+7: sebat
+8: tmint
+9: disat
+10: għaxart
+11: =%m=
+
+%u
+1: u =%n=
+100: =%n=
+
+[symbols]
+% = fil-mija
+& = u
++ = plus
+€ = ewro
+$ = dollaru
+£ = lira
+° = gradi
+= = daqs
+
+[units]
+km = kilometru, kilometri
+m = metru, metri
+cm = ċentimetru, ċentimetri
+mm = millimetru, millimetri
+kg = kilogramma, kilogrammi
+g = gramma, grammi
+l = litru, litri
+°C = grad Celsius, gradi Celsius
+
+[abbrev]
+dr = dottor
+prof = professur
+eċċ = eċċetera
+nru = numru
+eż = eżempju
+paġ = paġna
+
+[letters]
+a = ˈaː
+b = bˈɛː
+c = t͡ʃˈɛː
+d = dˈɛː
+e = ˈɛː
+f = ˈɛffɛ
+g = d͡ʒˈɛː
+h = ˈakka
+i = ˈiː
+j = jˈɛː
+k = kˈɛː
+l = ˈɛllɛ
+m = ˈɛmmɛ
+n = ˈɛnnɛ
+o = ˈɔː
+p = pˈɛː
+q = ʔˈɛː
+r = ˈɛrrɛ
+s = ˈɛssɛ
+t = tˈɛː
+u = ˈuː
+v = vˈɛː
+w = wˈɛː
+x = ʃˈɛː
+y = ˈɪpsɪlɔn
+z = t͡sˈɛː
