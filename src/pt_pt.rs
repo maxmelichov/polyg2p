@@ -36,14 +36,14 @@ const FIXED: &[(&str, &str)] = &[
     ("super", "sˈupɛɾ"), ("senhora", "sɨɲˈoɾɐ"), ("senhoras", "sɨɲˈoɾɐʃ"), ("foste", "fˈoʃtɨ"), ("dona", "dˈonɐ"), ("ma", "mɐ"), ("ta", "tɐ"), ("to", "tʊ"), ("mo", "mʊ"),
     ("maior", "mɐɪˈɔɾ"), ("maiores", "mɐɪˈɔɾɨʃ"), ("ele", "ˈelɨ"), ("eles", "ˈelɨʃ"), ("esse", "ˈesɨ"), ("esses", "ˈesɨʃ"), ("este", "ˈeʃtɨ"), ("estes", "ˈeʃtɨʃ"),
     ("ideia", "idˈɐɪɐ"), ("ideias", "idˈɐɪɐʃ"), ("hoje", "ˈoʒɨ"), ("dez", "dˈɛʃ"), ("vez", "vˈeʃ"), ("ok", "okˈeɪ"),
-    ("internet", "ˌiŋtɛɾnˈɛt"), ("hotel", "ɔtˈɛl"), ("hotéis", "ɔtˈɛɪʃ"), ("site", "sˈaɪtɨ"), ("sites", "sˈaɪtɨʃ"), ("online", "ˌɔnlˈaɪnɨ"), ("software", "sˈɔftwɛɾ"),
+    ("internet", "ˌiŋtɛɾnˈɛt"), ("hotel", "ɔtˈɛl"), ("hotéis", "ɔtˈɛɪʃ"), ("sob", "sˈob"), ("sub", "sˈubɨ"), ("kit", "kˈitɨ"), ("site", "sˈaɪtɨ"), ("sites", "sˈaɪtɨʃ"), ("online", "ˌɔnlˈaɪnɨ"), ("software", "sˈɔftwɛɾ"),
     ("email", "imˈeɪlɨ"), ("facebook", "fˈeɪsbuk"), ("google", "ɡˈuɡɛl"), ("youtube", "jutˈubɨ"), ("ex", "ˈɐɪʃ"),
 ];
 
 /// Unstressed vowels that keep their quality because two vowels or a lost
 /// consonant once stood there: (start of the word, letter index, phone).
 const FULL: &[(&str, usize, &str)] = &[
-    ("padei", 1, "a"), ("padar", 1, "a"), ("sadi", 1, "a"), ("vadi", 1, "a"), ("caveir", 1, "a"), ("aquec", 3, "ɛ"), ("esquece", 4, "ɛ"),
+    ("padei", 1, "a"), ("padar", 1, "a"), ("sadi", 1, "a"), ("vadi", 1, "a"), ("caveir", 1, "a"), ("aquec", 3, "ɛ"), ("esquece", 4, "ɛ"), ("esquecid", 4, "ɛ"),
     ("prega", 2, "ɛ"), ("prego", 2, "ɛ"), ("credor", 2, "ɛ"), ("corad", 1, "ɔ"), ("corar", 1, "ɔ"), ("invasor", 3, "a"),
     ("adota", 2, "ɔ"), ("adoç", 2, "ɔ"), ("adopt", 2, "ɔ"), ("setor", 1, "ɛ"), ("espetác", 3, "ɛ"), ("especta", 3, "ɛ"), ("espetador", 3, "ɛ"),
     ("lecion", 1, "ɛ"), ("direcion", 3, "ɛ"), ("selecion", 3, "ɛ"), ("colecion", 3, "ɛ"), ("ação", 0, "a"), ("ações", 0, "a"),
@@ -299,12 +299,6 @@ fn full(lw: &str) -> String {
             }
         }
     }
-    // kit, app, blog: a final stop is released with a weak vowel
-    if let Some(l) = segs.last_mut() {
-        if !l.nucleus && matches!(l.ph.as_str(), "b" | "p" | "t" | "k" | "ɡ") {
-            l.ph.push('ɨ');
-        }
-    }
     // ---- stress marks ----
     let mut out = String::with_capacity(lw.len() * 2);
     for (ix, s) in segs.iter().enumerate() {
@@ -402,5 +396,49 @@ pub fn reading(rule: &str, listed: &str) -> String {
             format!("{a}ˈ{q}{}", b.chars().skip(1).collect::<String>())
         }
         _ => rule.to_string(),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use crate::{G2p, Lang};
+
+    #[test]
+    fn words() {
+        let g = G2p::new();
+        for (w, p) in [
+            ("estado", "ʃtˈadʊ"),
+            ("cidade", "sidˈadɨ"),
+            ("pessoa", "pɨsˈoɐ"),
+            ("nascer", "nɐʃsˈeɾ"),
+            ("Brasil", "bɾɐzˈil"),
+            ("telemóvel", "tˌɛlɛmˈɔvɛl"),
+            ("tecnologia", "tˌɛknuluʒˈiɐ"),
+            ("advogado", "ˌɐdvuɡˈadʊ"),
+            ("António", "ɐ̃ŋtˈɔnjʊ"),
+            ("série", "sˈɛɾi"),
+            ("diretor", "dˌiɾɛtˈoɾ"),
+            ("rapidamente", "ʁˌapidɐmˈeɪŋtɨ"),
+            ("felizmente", "fɨliʒmˈeɪŋtɨ"),
+        ] {
+            assert_eq!(g.phonemize(w, Lang::PtPt), p, "{w}");
+        }
+    }
+
+    #[test]
+    fn sentence_and_scope() {
+        let g = G2p::new();
+        assert_eq!(g.phonemize("os amigos", Lang::PtPt), "ʊz ɐmˈiɡʊʃ");
+        assert_eq!(g.phonemize("os dias", Lang::PtPt), "ʊʒ dˈiɐʃ");
+        // the European reading ends with the call
+        assert_eq!(g.phonemize("cidade", Lang::Pt), "sidˈaʤy");
+    }
+
+    #[test]
+    fn numbers() {
+        assert_eq!(super::cardinal(16).join(" "), "dezasseis");
+        assert_eq!(super::cardinal(1_000_000_000).join(" "), "mil milhões");
+        assert_eq!(super::cardinal(2_000_000_019).join(" "), "dois mil milhões e dezanove");
+        assert_eq!(super::cardinal(10u128.pow(12)).join(" "), "um bilião");
     }
 }
