@@ -28,7 +28,9 @@ evaluation), `decimal` (word for the decimal separator), `minus`, `thousands = ,
 `.`), `dotless_i = yes` (I → ı, İ → i), `typed = 1:ӏ |:ӏ` (characters people
 type for a letter: replaced next to a letter when no digit is beside them, before numbers are read. к1э is кӏэ, `21-рэ`
 keeps its number), `apostrophe = ʻ` (every kind of quote mark next to a letter is this letter, except a pair around a
-word or phrase; `ʼ always`: also in such a pair), `jamo = yes` (Hangul syllables are split into letters), `ties = yes` (keep tie bars in the output), `include = xx` (start from another
+word or phrase; `ʼ always`: also in such a pair), `spelling_of = az` (a second script of a
+language the package reads, in Rust or by a rule file: only `[pre]` is needed, it writes the word in the other
+language's spelling, and that language reads the whole text with its numbers, stress and symbols), `jamo = yes` (Hangul syllables are split into letters), `ties = yes` (keep tie bars in the output), `include = xx` (start from another
 file: its rewrites run first, its `[map]` rules lose against this file's, single entries here replace its entries).
 
 **`[classes]`** `V = a e i o u`. Members are separated by spaces and may be longer than one letter; `{FV}` inside a

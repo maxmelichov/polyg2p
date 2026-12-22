@@ -177,6 +177,8 @@ pub struct Rules {
     apostrophe: Option<(char, bool)>,
     text: Vec<Rule>,
     jamo: bool,
+    /// `spelling_of = az`: `[pre]` writes the word in the spelling of this language, which reads the text
+    pub spelling_of: Option<&'static str>,
     words: HashMap<String, Vec<Seg>>,
     clitics: HashSet<String>,
     num: HashMap<&'static str, Vec<NumRule>>,
@@ -687,6 +689,7 @@ impl Rules {
                                 "unit_first" => p.r.unit_first = v == "yes",
                                 "range" => range = if included && !range.is_empty() { range } else { v },
                                 "times" => times = if included && !times.is_empty() { times } else { v },
+                                "spelling_of" => p.r.spelling_of = Some(v),
                                 "jamo" => p.r.jamo = v == "yes",
                                 "dotless_i" => p.r.dotless_i = v == "yes",
                                 _ => return Err(format!("unknown key {k}")),
@@ -899,6 +902,9 @@ impl Rules {
                 note(&format!("pre:{}", r.line), self.show(&w));
             }
         }
+        if self.spelling_of.is_some() {
+            return self.show(&w);
+        }
         let mut w = self.map_word(&w, &mut |c| note("unmapped", c.to_string()));
         note("map", self.show(&w));
         for r in &self.post {
@@ -1069,6 +1075,43 @@ impl Rules {
         }
         let s: String = cs.into_iter().collect();
         if ordinals { self.ordinals(&s).into() } else { s.into() }
+    }
+
+    /// The language of `spelling_of`, unless that is itself a second script.
+    pub fn spelling_target(&self) -> Option<crate::Lang> {
+        self.spelling_of.and_then(crate::Lang::parse).filter(|l| l.rule_file().is_none_or(|e| e.rules().spelling_of.is_none()))
+    }
+
+    /// The text in the spelling of `spelling_of`: every word through `[pre]`, its capitals kept.
+    pub fn respell(&self, text: &str) -> String {
+        let turkic = matches!(self.spelling_of, Some("az" | "tr"));
+        let up = |c: char| if turkic && c == 'i' { "İ".to_string() } else { c.to_uppercase().collect() };
+        let mut out = String::with_capacity(text.len() * 2);
+        let mut run = String::new();
+        // (the space at the end closes the last word)
+        for c in text.chars().chain([' ']) {
+            if c.is_alphabetic() || crate::text::is_mark(c) || crate::text::is_script_mark(c) {
+                run.push(c);
+                continue;
+            }
+            if !run.is_empty() {
+                let new = self.word(&self.lower(&run));
+                let caps = run.chars().filter(|c| c.is_uppercase()).count();
+                if caps > 1 && caps == run.chars().filter(|c| c.is_alphabetic()).count() {
+                    out.extend(new.chars().map(up));
+                } else if caps > 0 && run.chars().next().is_some_and(char::is_uppercase) {
+                    let mut cs = new.chars();
+                    out.extend(cs.next().map(up));
+                    out.push_str(cs.as_str());
+                } else {
+                    out.push_str(&new);
+                }
+                run.clear();
+            }
+            out.push(c);
+        }
+        out.pop();
+        out
     }
 
     /// `19-кылым`: a whole number joined by a hyphen to a word of three letters or more is an ordinal (`%ordinal` of
@@ -1442,6 +1485,9 @@ mod tests {
     fn shipped_files_are_clean() {
         for e in all() {
             assert!(e.check().is_empty(), "{}: {:?}", e.code, e.check());
+            if let Some(l) = e.rules().spelling_of {
+                assert!(crate::Lang::parse(l).is_some_and(|l| l.implemented() && l.rule_file().is_none_or(|e| e.rules().spelling_of.is_none())), "{}: spelling_of {l}", e.code);
+            }
             assert!(crate::Lang::parse(e.code).is_some_and(|l| l.code() == e.code), "{}: the code belongs to another language", e.code);
             for n in [0, 1, 7, 10, 11, 19, 20, 21, 42, 99, 100, 101, 110, 200, 999, 1000, 1001, 2024, 10_000, 123_456, 1_000_000] {
                 assert!(!e.rules().has_numbers() || !e.rules().cardinal(n).is_empty(), "{} {n}", e.code);
@@ -1486,6 +1532,12 @@ mod tests {
         for (a, b) in [("5-year", "fifth year"), ("5-ke 5-5 1.5-year x5-year", "5-ke 5-5 1.5-year x5-year"), ("5 km", "5 km")] {
             assert_eq!(r.retype(a), b);
         }
+    }
+
+    #[test]
+    fn spelling_of_another_language() {
+        let r = rules("spelling_of = az\nscript = Cyrl\n[pre]\nа > a\nб > b\nи > i\nш > ş\n");
+        assert_eq!(r.respell("Баш, ИШ 12 иб!"), "Baş, İŞ 12 ib!");
     }
 
     #[test]

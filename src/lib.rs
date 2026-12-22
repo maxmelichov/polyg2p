@@ -793,7 +793,13 @@ impl G2p {
         }
         // a rule file may rewrite the raw text: characters typed for a letter (Adyghe к1э for кӏэ), `[text]` rules
         if let Some(e) = lang.rule_file() {
-            return self.phonemize_text(&e.rules().retype(text), lang);
+            let r = e.rules();
+            let text = r.retype(text);
+            // a second script of a language: its spelling is converted and that language reads the text
+            return match r.spelling_target() {
+                Some(l) => self.phonemize(&r.respell(&text), l),
+                None => self.phonemize_text(&text, lang),
+            };
         }
         self.phonemize_text(text, lang)
     }
@@ -1586,7 +1592,16 @@ impl G2p {
                 Lang::Vi => vi::word(&lw),
                 Lang::Ko => ko::word(&lw),
                 Lang::Ja => String::new(),
-                Lang::Rules(i) => ruleset::entry(i).rules().word(&lw),
+                Lang::Rules(i) => {
+                    let r = ruleset::entry(i).rules();
+                    match r.spelling_target() {
+                        Some(l) => {
+                            let w = r.word(lw);
+                            self.read_word(&w, &w, l, outs)
+                        }
+                        None => r.word(&lw),
+                    }
+                }
             }
     }
 
