@@ -8,6 +8,7 @@ name = Palauan
 alias = pau-pw belau
 script = Latn
 gold = wikt_pau
+status = indicative
 apostrophe = ʼ
 decimal = boint
 minus = moins

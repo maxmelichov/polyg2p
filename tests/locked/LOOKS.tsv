@@ -52,3 +52,8 @@
 2026-12-22	wikt_gil words sha256%5==0	07f8926e7f0572c9497e5e5a959db29b4a9bd607497c693af8855b576d25994d	-	-	rule file gil: polyg2p broad acc 50.0% PER 20.0%; polyg2p lang acc 50.0% PER 20.0% (n 4)
 2026-12-22	wikt_pau words sha256%5==0	e39aaa795b57d3c2cfa292f15dabfd09ff6b12ce4197da6d1a57ad96781b4fe8	-	-	rule file pau: polyg2p broad acc 26.7% PER 22.4%; polyg2p lang acc 46.7% PER 12.9% (n 15)
 2026-12-22	wikt_pon words sha256%5==0	f0d77bddd47116708517e7ac8855d33caf7e354283b15a0507ba305a803a984d	-	-	rule file pon: polyg2p broad acc 79.5% PER 6.4%; polyg2p lang acc 84.1% PER 4.5% (n 44)
+2026-12-22	ban_latn_broad words sha256%5==0	d491e3729174f801cb502493482b02f09dccb7707650b09fbe9bf0bd2a04aaba	-	-	rule file ban: polyg2p broad acc 88.5% PER 2.7%; polyg2p lang acc 93.4% PER 1.7% (n 61)
+2026-12-22	wikt_min words sha256%5==0	05675d7aadd858878f0f85245a11ed341ba6093151f2a33484912a3d5c8e02ad	-	-	rule file min: polyg2p broad acc 40.0% PER 12.3%; polyg2p lang acc 70.0% PER 5.3% (n 10)
+2026-12-22	ace_latn_broad words sha256%5==0	5fa2c591f29179ed70174cae29b67762ecc6a4251d6784792698628c2a80f36c	-	-	rule file ace: polyg2p broad acc 90.9% PER 2.9%; polyg2p lang acc 93.2% PER 2.4% (n 44)
+2026-12-22	iba_latn_broad words sha256%5==0	edabb8c1d8758f306c9c853df5834b627a3d1a3abc79a9965a5df02cffd7f2d9	-	-	rule file iba: polyg2p broad acc 45.9% PER 12.8%; polyg2p lang acc 84.4% PER 3.8% (n 122)
+2026-12-22	mak_latn_broad words sha256%5==0	b11679cfa5e1159a45440a5a072bf82a0ca40a391d06bae79541ef9f84ee91eb	-	-	rule file mak: polyg2p broad acc 96.1% PER 1.2%; polyg2p lang acc 99.3% PER 0.1% (n 152)

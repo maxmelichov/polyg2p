@@ -1,0 +1,178 @@
+// Makassarese (basa Mangkasaraʼ), Latin spelling with ʼ for the glottal stop; k at the end (the Indonesian-like spelling) is ʔ too.
+// Sources: Wikipedia "Makasar language" (after Jukes: sounds, syllables, stress); omniglot.com, numbers in Makassarese.
+// Double consonants are long; c, j are the palatal stops c, ɟ; nc, nj are ɲc, ɲɟ. A grave or acute accent is a stress mark. Stress on the
+// penult; on the third-last syllable in words whose last syllable is the echo of a last s, l, r (ótereʼ, bótoloʼ, rántasaʼ).
+name = Makassarese
+alias = makasar makassar mak-id
+script = Latn
+gold = mak_latn_broad
+apostrophe = ʼ
+decimal = koma
+minus = kurang
+
+[classes]
+V = a e i o u ā ē ī ō ū á é í ó ú
+C = b c d f g h j k l m n ñ p q r s t v w x y z
+L = aː eː iː oː uː
+S = i̯ u̯ e̯ o̯
+N = a e i o u aː eː iː oː uː
+K = p b t d k ɡ m n ŋ ɲ l r s h f x ʃ w j ʔ z c ɟ t͡ʃ d͡ʒ mː nː ŋː ɲː pː tː cː kː sː lː rː
+
+[map]
+
+a > a
+e > e
+i > i
+o > o
+u > u
+à > ˈa
+è > ˈe
+ì > ˈi
+ò > ˈo
+ù > ˈu
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+ck > k
+b > b
+c > c
+d > d
+f > f
+g > ɡ
+h > h
+j > ɟ
+k > k
+l > l
+m > m
+n > n
+n > ŋ / _k
+n > ɲ / _c | _j
+ng > ŋ
+ngg > ŋ ɡ
+ny > ɲ
+p > p
+q > k
+r > r
+s > s
+sy > ʃ
+t > t
+v > f
+w > w
+x > k s
+y > j
+z > z
+kh > x
+- > 0
+k > ʔ / _# | _[bdgjmnlrwyh]
+ʼ > ʔ
+bb > b b
+dd > d d
+cc > cː
+gg > ɡ ɡ
+jj > ɟ ɟ
+kk > kː
+ll > lː
+mm > mː
+nn > nː
+nng > ŋː
+nny > ɲː
+ngng > ŋː
+nyny > ɲː
+pp > pː
+rr > rː
+ss > sː
+tt > tː
+iy > i / _[aeo]
+
+[stress]
+antepenult / _{K}+a[slr]aʔ# | _{K}+e[slr]eʔ# | _{K}+i[slr]iʔ# | _{K}+o[slr]oʔ# | _{K}+u[slr]uʔ#
+penult
+
+[clitics]
+ri na i ku nu ka
+
+[words]
+km kilomˈeterek
+kg kˈilo
+
+[num]
+0: nolo
+1: seʼre
+2: rua
+3: tallu
+4: appaʼ
+5: lima
+6: annang
+7: tuju
+8: sagantuju
+9: salapang
+10: sampulo[ >%n>]
+20: <%c< pulo[ >%n>]
+100: sibilanngang[ >%m>]
+200: <%c< bilanngang[ >%m>]
+1000: sisaʼbu[ >%m>]
+2000: <%c< saʼbu[ >%m>]
+1000000: sijuta[ >%m>]
+2000000: <%c< juta[ >%m>]
+%n
+0: nolo
+1: asseʼre
+2: anrua
+3: antallu
+4: anngappaʼ
+5: allima
+6: anngannang
+7: antuju
+8: assagantuju
+9: assalapang
+%m
+0: =%main=
+%c
+0: nolo
+1: si
+2: ruang
+3: tallung
+4: patang
+5: limang
+6: annang
+7: tujung
+8: sagantujung
+9: salapang
+10: =%main=
+
+[symbols]
+% = parasèng
+& = siagáng
++ = tamba
+€ = euro
+$ = dolaraʼ
+
+[letters]
+a = a
+b = be
+c = t͡ʃe
+d = de
+e = e
+f = ef
+g = ɡe
+h = ha
+i = i
+j = d͡ʒe
+k = ka
+l = el
+m = em
+n = en
+o = o
+p = pe
+q = ki
+r = er
+s = es
+t = te
+u = u
+v = fe
+w = we
+x = eks
+y = je
+z = zet
