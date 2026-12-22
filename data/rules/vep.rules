@@ -1,0 +1,125 @@
+// Veps, the literary language (Latin, 1989). Consonants are soft before front vowels and before ʹ. Before i and e of an ending
+// the consonant can be hard (norid 'ropes' / 'young' pl.); the spelling does not say so and only the allative -le is read hard.
+// Sources: Wikipedia "Veps language", Wiktionary number list; Chan, Numeral Systems (A. Künnap).
+name = Veps
+script = Latn
+status = unmeasured
+minus = minus
+
+[classes]
+v = a e i o u y ü ä ö
+s = e i ä ö ü y ʹ
+N = ɑ e i o u y æ ø
+C = b bʲ d dʲ f fʲ ɡ ɡʲ h hʲ j k kʲ l lʲ m mʲ n nʲ p pʲ r rʲ s sʲ ʃ z zʲ ʒ t tʲ v vʲ t͡s t͡sʲ t͡ʃ d͡ʒ bː dː ɡː kː lː lʲː mː nː nʲː pː rː sː sʲː ʃː tː tʲː
+
+[pre]
+['’ʼ´ˈ′] > ʹ
+w > v
+q > k
+x > ks
+å > o
+
+[map]
+a > ɑ
+e > e
+i > i
+i > j / {v}_
+o > o
+u > u
+ü > y
+y > y
+ä > æ
+ö > ø
+b > b
+b > bʲ / _{s}
+c > t͡s
+c > t͡sʲ / _{s}
+č > t͡ʃ
+dž > d͡ʒ
+d > d
+d > dʲ / _{s}
+f > f
+f > fʲ / _{s}
+g > ɡ
+g > ɡʲ / _{s}
+h > h
+h > hʲ / _{s}
+j > j
+k > k
+k > kʲ / _{s}
+kk > kː
+l > l
+l > lʲ / _{s}
+l > l / {v}_e#
+ll > lː
+ll > lʲː / _{s}
+lʹlʹ > lʲː
+lʹl > lʲː
+m > m
+m > mʲ / _{s}
+mm > mː
+n > n
+n > nʲ / _{s}
+nn > nː
+nn > nʲː / _{s}
+p > p
+p > pʲ / _{s}
+pp > pː
+r > r
+r > rʲ / _{s}
+rr > rː
+s > s
+s > sʲ / _{s}
+ss > sː
+ss > sʲː / _{s}
+š > ʃ
+šš > ʃː
+t > t
+t > tʲ / _{s}
+tt > tː
+tt > tʲː / _{s}
+v > v
+v > vʲ / _{s}
+z > z
+z > zʲ / _{s}
+ž > ʒ
+ʹ > 0
+
+// a final ’ or ' is taken for a closing quote by the tokenizer; frequent words that end in a soft consonant
+[words]
+üks = yksʲ
+kaks = kɑksʲ
+nell = nʲelʲː
+kuz = kuzʲ
+kel = kʲelʲ
+
+[stress]
+initial
+
+[final]
+{N} > ˌ{N} / ˈ{N}{C}*{N}{C}*_{C}*{N}
+
+[num]
+0: nolʹ
+1: üksʹ
+2: kaksʹ
+3: koume
+4: nelʹlʹ
+5: viž
+6: kuzʹ
+7: seičeme
+8: kahesa
+9: ühesa
+10: kümne
+11: >>-toštkümne
+20: <<-kümne[ >>]
+100: sada[ >>]
+200: <<-sadad[ >>]
+1000: tuha[ >>]
+2000: << tuhad[ >>]
+1000000: million[ >>]
+2000000: << millionad[ >>]
+
+[symbols]
++ = plus
+€ = euro
