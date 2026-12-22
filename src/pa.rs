@@ -9,6 +9,7 @@
 //!   stop and a nasalised vowel elsewhere; `ਁ` nasalises;
 //! * schwa: word-final dropped (kept after a conjunct, which Gurmukhi hardly writes), medial dropped left
 //!   to right in VC_CV (`ਖੁਸਰਾ`, `ਸਵਰਨ`), never in the first syllable and never straight after a dropped one;
+//! * a lost medial `ਹ` colours its vowel: `-ਹਿ` ɛː, `-ਹੁ` ɔː, `ਿਹ` eː, `ੁਹ` oː (`lower_before_h`); it is read before a long vowel;
 //! * nukta letters `ਸ਼ ਕ਼ ਖ਼ ਗ਼ ਜ਼ ਫ਼ ਲ਼ ੜ` are `ʃ q x ɣ z f ɭ ɽ`. Stress on the first syllable.
 
 use crate::hi::{nasal_of, place};
@@ -125,10 +126,40 @@ fn prep(w: &str) -> String {
     out
 }
 
+/// The vowel before or after a medial `ਹ` that has no long vowel of its own changes with it: `-ਹਿ` after the inherent vowel
+/// is ɛː (ਸ਼ਹਿਰ ʃɛːɾ, ਕਹਿਣਾ), `-ਹੁ` ɔː (ਬਹੁਤ bɔːt), `ਿਹ` eː (ਇਹ eː, ਕਿਹੜਾ keːɽaː), `ੁਹ` oː (ਉਹ oː), each with the HIGH tone
+/// (`U::Other('˥')`) that the lost ਹ leaves. A ਹ before a doubled consonant or tippi is read (ਮੁਹੰਮਦ).
+fn lower_before_h(u: Vec<U>) -> Vec<U> {
+    let mut out: Vec<U> = Vec::with_capacity(u.len());
+    let mut i = 0;
+    while i < u.len() {
+        let h = out.iter().any(|x| matches!(x, U::C { .. } | U::V(_))) && matches!(u[i], U::C { off: 0x39, nukta: false });
+        let new = match (out.last(), u.get(i + 1)) {
+            (Some(U::Inh), Some(U::V(0x13F))) if h => Some(0x10),
+            (Some(U::Inh), Some(U::V(0x141))) if h => Some(0x14),
+            (Some(U::V(v @ (0x07 | 0x13F | 0x09 | 0x141))), Some(U::Inh)) if h && !matches!(u.get(i + 2), Some(U::Anu | U::Cand)) && u.get(i + 3) != Some(&U::Vir) => {
+                Some(if matches!(v, 0x07 | 0x13F) { 0x0F } else { 0x13 })
+            }
+            _ => None,
+        };
+        if let Some(v) = new {
+            out.pop();
+            out.push(U::V(v));
+            out.push(U::Other('˥'));
+            i += 2;
+        } else {
+            out.push(u[i].clone());
+            i += 1;
+        }
+    }
+    out
+}
+
 pub fn word(lw: &str) -> String {
     let w = prep(lw);
     let mut u = indic::decode(&w, indic::GURU);
     u.retain(|x| !matches!(x, U::Other(_)));
+    let u = lower_before_h(u);
     if !u.iter().any(|x| matches!(x, U::C { .. } | U::V(_))) {
         return String::new();
     }
@@ -173,7 +204,14 @@ pub fn word(lw: &str) -> String {
             U::C { off, nukta } => {
                 // medial ਹ after a vowel is silent (it leaves a tone, which is not written)
                 // ਹ after a virama (ਨ੍ਹ) is silent too
-                if *off == 0x39 && !*nukta && ((has_seg && last_vowel) || (i >= 1 && u[i - 1] == U::Vir)) {
+                // it is read before a long vowel, but not after ੁ (ਬਿਹਾਰ bɪɦaːɾ, ਚਾਹੀਦਾ, ਮਸ਼ਹੂਰ; ਤੁਹਾਡਾ tʊaːɖaː), and before a
+                // vowel that a long consonant or tippi closes (ਮੁਹੰਮਦ)
+                let read = match u.get(i + 1) {
+                    Some(U::V(v)) => !matches!(v, 0x13F | 0x141) && !matches!(u[i - 1.min(i)], U::V(0x141 | 0x09) | U::Vir),
+                    Some(U::Inh) => keep[i + 1] && (matches!(u.get(i + 2), Some(U::Anu)) || u.get(i + 3) == Some(&U::Vir)),
+                    _ => false,
+                };
+                if *off == 0x39 && !*nukta && !read && ((has_seg && last_vowel) || (i >= 1 && u[i - 1] == U::Vir)) {
                     if has_seg {
                         out.insert_str(vend, HIGH);
                     }
@@ -240,6 +278,7 @@ pub fn word(lw: &str) -> String {
                 }
             }
             U::Vis => out.push('h'),
+            U::Other('˥') => out.insert_str(vend, HIGH),
             U::Vir | U::Other(_) => {}
         }
         has_seg = true;
@@ -268,14 +307,21 @@ mod tests {
             ("ਸੋਧਣਾ", "sˈoː˥dɳaː"),
             ("ਖੁਸਰਾ", "kʰˈʊsɾaː"),
             ("ਬੰਦ", "bˈənd"),
-            ("ਇਹ", "ˈɪ˥"),
+            ("ਇਹ", "ˈeː˥"),
+            ("ਉਹ", "ˈoː˥"),
+            ("ਸ਼ਹਿਰ", "ʃˈɛː˥ɾ"),
+            ("ਬਹੁਤ", "bˈɔː˥t"),
+            ("ਕਿਹੜਾ", "kˈeː˥ɽaː"),
+            ("ਬਿਹਾਰ", "bˈɪɦaːɾ"),
+            ("ਮੁਹੰਮਦ", "mˈʊɦəmːəd"),
             ("ਉੱਡਣਾ", "ˈʊɖːɳaː"),
             ("ਹੈ", "ɦˈɛː"),
             ("ਘਾਤ", "kˈaː˩t"),
-            ("ਕਹਿਣਾ", "kˈə˥ɪɳaː"),
+            ("ਕਹਿਣਾ", "kˈɛː˥ɳaː"),
             ("ਅੰਨ੍ਹਾ", "ˈə̃˥naː"),
             ("ਅੱਧ", "ˈə˥dː"),
             ("ਕਾਹਵਾ", "kˈaː˥ʋaː"),
+            ("ਪਹੁੰਚਣਾ", "pˈɔː˥nʧɳaː"),
         ] {
             assert_eq!(p(w), e, "{w}");
         }
@@ -288,7 +334,7 @@ mod tests {
         assert_eq!(p("ਘਾਤ"), "kˈaː˩t");
         assert_eq!(p("ਭਾਦੋਂ"), "pˈaː˩do\u{303}ː");
         assert_eq!(p("ਸੋਧਣਾ"), "sˈoː˥dɳaː");
-        assert_eq!(p("ਇਹ"), "ˈɪ˥");
+        assert_eq!(p("ਇਹ"), "ˈeː˥");
         assert_eq!(p("ਕਾਹਵਾ"), "kˈaː˥ʋaː");
         assert_eq!(p("ਹੈ"), "ɦˈɛː");
         assert!(p("ਅੰਨ੍ਹਾ").contains('˥'));
