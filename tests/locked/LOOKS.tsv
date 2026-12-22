@@ -42,3 +42,4 @@
 2026-12-22	ofs_latn_broad+wikt_ofs words sha256%5==0	e1ef14feb0ff60c637160256accaa4e013ce380434c6a17fc512bc197bfd52c6	-	-	rule file ofs: polyg2p broad acc 44.2% PER 17.8%; polyg2p lang acc 51.2% PER 14.7% (n 43)
 2026-12-22	stq_latn_broad+wikt_stq words sha256%5==0	67a29124121c82bdcc0977abd2b5a0e15f27a79bec7afa46d790a19b4089bccd	-	-	rule file stq: polyg2p broad acc 88.9% PER 2.4%; polyg2p lang acc 88.9% PER 2.4% (n 153)
 2026-12-22	/Users/maxm/.cache/polyg2p-wt/bench/germanic2/frr_foehr.tsv words sha256%5==0	2b008dd89f938f45e507a526e574b65986fdb40ffdb8885f74e98d0dc39debea	-	-	rule file frr: polyg2p broad acc 88.9% PER 8.2%; polyg2p lang acc 94.4% PER 2.7% (n 18)
+2026-12-22	/Users/maxm/.cache/polyg2p-wt/bench/germanic2/frr_mooring.tsv words sha256%5==0	0b9436973b4a7d30356554d7f28fdbb6bfff0164cb72b5a62c5c81f2aa987c11	-	-	rule file frr-mooring: polyg2p broad acc 47.4% PER 16.0%; polyg2p lang acc 100.0% PER 0.0% (n 19)

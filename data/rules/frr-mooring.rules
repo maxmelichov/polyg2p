@@ -1,0 +1,60 @@
+// North Frisian of the mainland, Bökingharde dialect (Mooring, Frasch), the dialect most taught on the mainland.
+// Built on frr.rules (Föhr and Amrum); this file holds what differs. Written from: Sjölin, Jörgensen, Walker,
+// Frasch Uurdebök (introduction); Walker and Wilts, "Die nordfriesischen Mundarten"; Wikipedia "Bökingharde Frisian".
+// å åå are [ɔ ɔː], ou is [ɔʊ̯], single vowels are short also in open syllables (gripe, wine), r before t k is [ɐ̯], -i is [ɪ].
+name = North Frisian (Mooring)
+alias = mooring frasch
+script = Latn
+include = frr
+status = indicative
+
+[map]
+r > ɐ̯ / {V}_# | {V}_{C}
+r > ɐ̯ / {V}_[tkp]
+ai > a ɪ̯
+aie > a ɪ̯ ə
+ar > a ɐ̯ / j_
+ert > ɐ t / _#
+s > z / {V}_{V} | [lrn]_{V}
+s > s / #ferlee_
+
+[num]
+0: nul
+1: iinj
+2: tou
+3: trii
+4: fjouer
+5: fiiw
+6: seeks
+7: soowen
+8: oocht
+9: nüügen
+10: tiin
+11: alwen
+12: tweelwen
+13: tratäin
+14: fjouertäin
+15: füftäin
+16: seekstäin
+17: soowentäin
+18: oochtäin
+19: nüügentäin
+20: [>>-än-]twunti
+30: [>>-än-]dorti
+40: [>>-än-]fäärti
+50: [>>-än-]füfti
+60: [>>-än-]süsti
+70: [>>-än-]soowenti
+80: [>>-än-]tachenti
+90: [>>-än-]näägenti
+100: hunert[ >>]
+200: << hunert[ >>]
+1000: duusend[ >>]
+2000: << duusend[ >>]
+1000000: << miljoon[ >>]
+
+[clitics]
+et e en än da di foon önj aw as än ma
+
+[symbols]
+& = än
