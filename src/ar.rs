@@ -15,6 +15,9 @@
 
 use crate::Out;
 
+#[path = "ar_text.rs"]
+mod text;
+
 pub const IMPLEMENTED: bool = true;
 pub const DECIMAL: &str = "فاصِلة";
 pub const LETTERS: Option<&[&str; 26]> = None;
@@ -2272,120 +2275,14 @@ pub fn cardinal(n: u128) -> Vec<String> {
     cardinal_in(n, Dialect::Msa)
 }
 
-// number words, vowelled so the rules read them; Levantine first, MSA second
-const ONES: [[&str; 2]; 20] = [
-    ["صِفْر", "صِفْر"], ["وَاحَد", "وَاحِد"], ["تْنِين", "اِثْنَان"], ["تْلَاتِة", "ثَلَاثَة"], ["أَرْبَعَة", "أَرْبَعَة"],
-    ["خَمْسِة", "خَمْسَة"], ["سِتِّة", "سِتَّة"], ["سَبْعَة", "سَبْعَة"], ["تْمَانْيِة", "ثَمَانِيَة"], ["تِسْعَة", "تِسْعَة"],
-    ["عَشَرَة", "عَشَرَة"], ["حْدَعْش", "أَحَدَ عَشَر"], ["طْنَعْش", "اِثْنَا عَشَر"], ["تْلَطَّعْش", "ثَلَاثَةَ عَشَر"],
-    ["أَرْبَعْطَعْش", "أَرْبَعَةَ عَشَر"], ["خَمِسْطَعْش", "خَمْسَةَ عَشَر"], ["سِتَّعْش", "سِتَّةَ عَشَر"],
-    ["سَبَعْطَعْش", "سَبْعَةَ عَشَر"], ["تْمَنْطَعْش", "ثَمَانِيَةَ عَشَر"], ["تِسِعْطَعْش", "تِسْعَةَ عَشَر"],
-];
-const TENS: [[&str; 2]; 10] = [
-    ["", ""], ["", ""], ["عِشْرِين", "عِشْرُون"], ["تْلَاتِين", "ثَلَاثُون"], ["أَرْبْعِين", "أَرْبَعُون"],
-    ["خَمْسِين", "خَمْسُون"], ["سِتِّين", "سِتُّون"], ["سَبْعِين", "سَبْعُون"], ["تْمَانِين", "ثَمَانُون"], ["تِسْعِين", "تِسْعُون"],
-];
-const HUNDREDS: [[&str; 2]; 10] = [
-    ["", ""], ["مِيِّة", "مِائَة"], ["مِيتِين", "مِائَتَان"], ["تْلَاتْمِيِّة", "ثَلَاثُمِائَة"], ["أَرْبَعْمِيِّة", "أَرْبَعُمِائَة"],
-    ["خَمِسْمِيِّة", "خَمْسُمِائَة"], ["سِتّْمِيِّة", "سِتُّمِائَة"], ["سَبَعْمِيِّة", "سَبْعُمِائَة"], ["تْمَنْمِيِّة", "ثَمَانِمِائَة"],
-    ["تِسِعْمِيِّة", "تِسْعُمِائَة"],
-];
-
 /// Cardinal number words (vowelled Arabic script, one entry per word); `و` 'and' is attached to the next word.
 pub fn cardinal_in(n: u128, d: Dialect) -> Vec<String> {
-    let k = if d.colloquial() { 0 } else { 1 };
-    let mut out: Vec<String> = Vec::new();
-    below_million(n, k, &mut out);
-    out
+    text::cardinal(n, d)
 }
 
-/// 'and' before the next number word: w- in the dialects, wa- in MSA.
-fn wa(k: usize) -> &'static str {
-    if k == 0 { "و" } else { "وَ" }
-}
-
-fn and(out: &mut Vec<String>, k: usize, w: &str) {
-    if out.is_empty() {
-        out.extend(w.split(' ').map(String::from));
-    } else {
-        let mut parts = w.split(' ');
-        if let Some(first) = parts.next() {
-            out.push(format!("{}{first}", wa(k)));
-        }
-        out.extend(parts.map(String::from));
-    }
-}
-
-fn below_thousand(n: u128, k: usize, out: &mut Vec<String>) {
-    let (h, r) = ((n / 100) as usize, (n % 100) as usize);
-    if h > 0 {
-        and(out, k, HUNDREDS[h][k]);
-    }
-    if r == 0 {
-        if h == 0 && out.is_empty() {
-            out.push(ONES[0][k].into());
-        }
-        return;
-    }
-    if r < 20 {
-        and(out, k, ONES[r][k]);
-    } else {
-        if r % 10 > 0 {
-            and(out, k, ONES[r % 10][k]);
-        }
-        and(out, k, TENS[r / 10][k]);
-    }
-}
-
-fn below_million(n: u128, k: usize, out: &mut Vec<String>) {
-    if n >= 1_000_000_000 {
-        out.push(n.to_string());
-        return;
-    }
-    if n >= 1_000_000 {
-        // a million, two million (dual), 3-10 million (plural ملايين), 11+ million (singular)
-        let m = n / 1_000_000;
-        if m == 1 {
-            out.push((if k == 0 { "مَلْيُون" } else { "مِلْيُون" }).into());
-        } else if m == 2 {
-            out.push((if k == 0 { "مَلْيُونِين" } else { "مِلْيُونَان" }).into());
-        } else {
-            below_thousand(m, k, out);
-            out.push((if m <= 10 { "مَلَايِين" } else if k == 0 { "مَلْيُون" } else { "مِلْيُون" }).into());
-        }
-        if n % 1_000_000 > 0 {
-            let mut rest = Vec::new();
-            below_million(n % 1_000_000, k, &mut rest);
-            for w in rest.iter().take(1) {
-                out.push(format!("{}{w}", wa(k)));
-            }
-            out.extend(rest.into_iter().skip(1));
-        }
-        return;
-    }
-    let (t, r) = (n / 1000, n % 1000);
-    if t == 1 {
-        and(out, k, "أَلْف");
-    } else if t == 2 {
-        and(out, k, if k == 0 { "أَلْفِين" } else { "أَلْفَان" });
-    } else if (3..=10).contains(&t) {
-        below_thousand(t, k, out);
-        out.push("آلَاف".into());
-    } else if t > 10 {
-        below_thousand(t, k, out);
-        out.push("أَلْف".into());
-    }
-    if r > 0 || t == 0 {
-        if t == 0 {
-            below_thousand(r, k, out);
-        } else {
-            let mut rest = Vec::new();
-            below_thousand(r, k, &mut rest);
-            if let Some(first) = rest.first_mut() {
-                *first = format!("{}{first}", wa(k));
-            }
-            out.extend(rest);
-        }
-    }
+/// `normalize`, then numbers, dates, times, money, units and written abbreviations as vowelled words.
+pub fn prepare(text: &str, d: Dialect) -> String {
+    text::expand(&normalize(text), d).into_owned()
 }
 
 pub fn symbol(c: char) -> Option<&'static str> {
@@ -2771,7 +2668,7 @@ mod tests {
     #[test]
     fn millions() {
         assert_eq!(cardinal_in(1_000_000, Dialect::Msa), ["مِلْيُون"]);
-        assert_eq!(cardinal_in(2_000_000, Dialect::Syrian), ["مَلْيُونِين"]);
+        assert_eq!(cardinal_in(2_000_000, Dialect::Syrian), ["مَلْيُونِيْن"]);
         assert_eq!(cardinal_in(3_000_000, Dialect::Msa).last().unwrap(), "مَلَايِين");
         assert!(!cardinal_in(3_000_000, Dialect::Msa).iter().any(|w| w.starts_with('و')));
         assert_eq!(cardinal_in(25, Dialect::Msa)[1], "وَعِشْرُون");
