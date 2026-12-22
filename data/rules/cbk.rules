@@ -1,0 +1,355 @@
+// Chavacano of Zamboanga (Chabacano), in the Spanish-based spelling; the phonemic Filipino-based one is read too.
+// Sources: Wikipedia "Chavacano" (writing system, sounds). No pronunciation list was found: the file is checked on running
+// text only.
+// Consonants are the Philippine ones: v is b, z and soft c are s, j and soft g are h, f is kept, ll is l j, rr and a first r
+// are trilled, b d g are stops. The h of Spanish words is silent at the start of a word. Stress as in Spanish: by the accent
+// mark, else on the penult of words in a vowel, n, s and on the last syllable of others. The accent of verbs (comé, llamá) is
+// often left out in texts; such words get the stress of the rule.
+name = Chavacano
+alias = chabacano zamboangueno cbk-zam
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+decimal = punto
+minus = menos
+
+[classes]
+V = a e i o u á é í ó ú à è ì ò ù â ê î ô û
+C = b c d f g h j k l m n ñ p q r s t v w x y z
+P = b d ɡ k l m n ŋ ɲ p ɾ r s t h j w ʔ t͡s t͡ʃ d͡ʒ
+VP = a e ɛ i o u ə ɨ ɪ ʊ
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+à > a ʔ
+è > e ʔ
+ì > i ʔ
+ò > o ʔ
+ù > u ʔ
+â > ˈa ʔ
+ê > ˈe ʔ
+î > ˈi ʔ
+ô > ˈo ʔ
+û > ˈu ʔ
+b > b
+bb > b
+c > k
+c > s / _[eiéí]
+cc > k
+ch > t͡ʃ
+ck > k
+d > d
+dd > d
+g > ɡ
+gg > ɡ
+gg > ɡ ɡ / #pa_ | #ma_
+gu > ɡ / _[eiéí]
+ngu > ŋ ɡ / _[eiéí]~{V}
+k > k
+kk > k
+l > l
+m > m
+mm > m
+n > n
+n > ŋ / _[kgqx] | _c~[eihéí]
+nn > n
+ñ > ɲ
+ngg > ŋ ɡ
+o > w / a_#
+p > p
+pp > p
+q > k
+qu > k / _[eiéí]
+qu > k w / _[aoáó]
+s > s
+ss > s
+sh > s
+t > t
+tt > t
+th > t / #_ | _#
+v > b
+w > w
+x > k s
+x > s / #_
+y > j
+y > i / {C}_# | {C}_{C} | #_{C}
+z > s
+zz > s
+- > 0
+- > ʔ / {C}_{V}
+ʼ > ʔ
+ʼ > 0 / #_ | {V}_[yg]# | {V}_ng#
+ʼ > 0 / {V}_{C}#
+f > f
+ff > f
+ph > f
+g > h / _[eiéí]
+h > h
+h > 0 / #_
+j > h
+r > ɾ
+r > r / #_ | [nls]_
+rr > r
+ll > l j
+ts > t͡ʃ
+dy > d͡ʒ
+ng > ŋ
+ng > ŋ ɡ / _[rla] | [aeiou]_[ou] | i_o
+ng > n h / _[eiéí]
+ñg > ŋ
+gü > ɡ w
+ü > u
+i > j / {C}_[aeouáéóú]
+u > w / {C}_[aeioáéíó]
+i > j / [aeo]_{C}
+u > w / [ae]_{C}
+y > i / #_#
+y > i / {V}_# | {V}_{C}
+
+[stress]
+penult / _{P}*{VP}[ns]?#
+final
+
+[clitics]
+el un con na de del y si que kon para por ta ya ay lo la
+
+[words]
+// stress from the accented sentences of tatoeba.org (CC BY 2.0 FR; see NOTICE)
+abandona abandonˈa
+abla ablˈa
+abraza abɾasˈa
+acaba akabˈa
+acusta akustˈa
+admira admiɾˈa
+alcanza alkansˈa
+aleman alemˈan
+ali alˈi
+almuersa almweɾsˈa
+alza alsˈa
+amula amulˈa
+apaga apaɡˈa
+aparece apaɾesˈe
+apura apuɾˈa
+apurao apuɾˈao
+arregla areɡlˈa
+ase asˈe
+atencion atensjˈon
+atende atendˈe
+atras atɾˈas
+aumenta awmentˈa
+bangga baŋɡˈa
+baña baɲˈa
+bitay bˈitai
+borra borˈa
+boton botˈon
+brilla bɾiljˈa
+bunggu buŋɡˈuʔ
+bungo buŋˈoʔ
+calcetin kalsetˈin
+cancion kansjˈon
+cindi sindˈi
+cogi kohˈi
+competi kompetˈi
+conta kontˈa
+conversa konbeɾsˈa
+cuida kwidˈa
+cuji kuhˈi
+cumpra kumpɾˈa
+cusi kusˈi
+deja dehˈa
+depende dependˈe
+descansa deskansˈa
+desperta despeɾtˈa
+despierta despjeɾtˈa
+destrui destɾwˈi
+devolve debolbˈe
+direccion diɾekjˈon
+dispensa dispensˈa
+dormi doɾmˈi
+dubla dublˈa
+dueña dweɲˈa
+empuja empuhˈa
+energia eneɾhˈia
+engranda eŋɡɾandˈa
+entra entɾˈa
+esconde eskondˈe
+escuji eskuhˈi
+gole ɡolˈe
+haragan aɾaɡˈan
+ingles iŋɡlˈes
+instala instalˈa
+inventa inbentˈa
+invitao inbitˈao
+japon hapˈon
+jendeh hendˈeʔh
+jesus hesˈus
+kari kaɾˈi
+ladron ladɾˈon
+lambe lambˈe
+larga laɾɡˈa
+lleva ljebˈa
+maiz maˈis
+makalawang makalˈawaŋ
+mantene mantenˈe
+maria maɾˈia
+masquen maskˈen
+masquin maskˈin
+medicacion medikasjˈon
+mediodia medjodˈia
+nervia neɾbjˈa
+oracion oɾasjˈon
+orientacion oɾjentasjˈon
+pantalon pantalˈon
+pasao pasˈao
+pasea paseˈa
+pega peɡˈa
+peina pejnˈa
+perdona peɾdonˈa
+periodico peɾjˈodiko
+pipina pipinˈa
+plancha plant͡ʃˈa
+politica polˈitika
+pono ponˈoʔ
+preferi pɾefeɾˈi
+preparao pɾepaɾˈao
+presta pɾestˈa
+prigunta pɾiɡuntˈa
+principia pɾinsipjˈa
+proba pɾobˈa
+pruba pɾubˈa
+pugaran puɡaɾˈan
+pukla puklˈa
+quisame kˈisame
+raspa raspˈa
+recepcion resepsjˈon
+rega reɡˈa
+resolla resoljˈa
+rindi rindˈi
+roba robˈa
+ruba rubˈa
+sabado sˈabado
+saguing sˈaɡiŋ
+seca sekˈa
+sigui siɡˈi
+sinti sintˈi
+solva solbˈa
+subi subˈi
+sumi sumˈi
+sunsaca sunsakˈa
+suspecha suspet͡ʃˈa
+tamen tamˈen
+tancugu taŋkuɡˈuʔ
+tapa tapˈa
+tatu tatˈu
+tembla temblˈa
+templa templˈa
+tiburon tibuɾˈon
+tiku tikˈuʔ
+tose tosˈe
+traduci tɾadusˈi
+tranca tɾaŋkˈa
+travesa tɾabesˈa
+tumba tumbˈa
+uli ulˈi
+vicia bisjˈa
+volve bolbˈe
+// end of table
+jendeʼ hendˈeʔ
+hinde hindˈeʔ
+hendeʼ hendˈeʔ
+jende hendˈeʔ
+kilometro kilˈometɾo
+km kilˈometɾo
+kg kˈilo
+
+[num]
+0: cero
+1: uno
+2: dos
+3: tres
+4: cuatro
+5: cinco
+6: seis
+7: siete
+8: ocho
+9: nueve
+10: diez
+11: once
+12: doce
+13: trece
+14: catorce
+15: quince
+16: diez y >>
+20: veinte[ y >>]
+30: treinta[ y >>]
+40: cuarenta[ y >>]
+50: cincuenta[ y >>]
+60: sesenta[ y >>]
+70: setenta[ y >>]
+80: ochenta[ y >>]
+90: noventa[ y >>]
+100: cien
+101: ciento >>
+200: << cientos[ >>]
+500: quinientos[ >>]
+600: << cientos[ >>]
+1000: mil[ >>]
+2000: << mil[ >>]
+1000000: un millón[ >>]
+2000000: << millones[ >>]
+
+[symbols]
+% = por ciento
+& = y
++ = más
+€ = euros
+$ = dólares
+£ = libras
+₱ = pesos
+° = grados
+= = igual a
+
+[abbrev]
+dr = doctor
+dra = doctora
+sr = señor
+sra = señora
+sto = santo
+sta = santa
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = e
+f = efe
+g = he
+h = at͡ʃe
+i = i
+j = hota
+k = ka
+l = ele
+m = eme
+n = ene
+o = o
+p = pe
+q = ku
+r = ere
+s = ese
+t = te
+u = u
+v = ube
+w = doble u
+x = ekis
+y = je
+z = seta
