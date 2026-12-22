@@ -73,7 +73,7 @@ fn base(c: char) -> Option<&'static str> {
 }
 
 fn is_vowel(p: &str) -> bool {
-    matches!(p, "a" | "e" | "i" | "o" | "u" | "ə" | "ɪ")
+    matches!(p, "a" | "e" | "i" | "o" | "u" | "ʏ" | "ə" | "ɪ")
 }
 
 /// Roots written with a voiced letter and read with a voiceless aspirate, each with its spelling by sound. `^` binds the
@@ -181,15 +181,16 @@ fn class(p: &str) -> char {
 }
 
 /// Where schwas go in a cluster: `true` at k puts one before consonant k. `start` and `end` say whether the cluster
-/// touches the edge of the word, `article` that a final n is the article.
-fn schwas(c: &[&str], start: bool, end: bool, loan: bool, article: bool) -> Vec<bool> {
+/// touches the edge of the word, `article` that a final n is the article,
+/// `west` that the word is Western.
+fn schwas(c: &[&str], start: bool, end: bool, loan: bool, article: bool, west: bool) -> Vec<bool> {
     let n = c.len();
     let k: Vec<char> = c.iter().map(|p| class(p)).collect();
     let mut at = vec![false; n];
     let obstruent = |x: char| matches!(x, 'T' | 'S' | 'K' | 'G');
     let sibilant_stop = |i: usize| match c[i] {
-        "s" => c.get(i + 1).is_some_and(|p| matches!(*p, "t" | "p" | "k" | "tʰ" | "pʰ" | "kʰ" | "tsʰ")),
-        "ʃ" => c.get(i + 1).is_some_and(|p| matches!(*p, "t" | "p" | "k")),
+        "s" => c.get(i + 1).is_some_and(|p| matches!(*p, "t" | "p" | "k" | "tʰ" | "pʰ" | "kʰ" | "tsʰ" | "b" | "d" | "ɡ")),
+        "ʃ" => c.get(i + 1).is_some_and(|p| matches!(*p, "t" | "p" | "k" | "b" | "d" | "ɡ")),
         "z" => c.get(i + 1).is_some_and(|p| matches!(*p, "b" | "ɡ")),
         _ => false,
     };
@@ -200,7 +201,7 @@ fn schwas(c: &[&str], start: bool, end: bool, loan: bool, article: bool) -> Vec<
         // where the first syllable of the word begins: a sibilant and a stop are one onset
         let o = if sibilant_stop(0) && n == 2 {
             return at;
-        } else if sibilant_stop(0) && (loan || matches!(k[2], 'V' | 'S') || n == 3 && k[2] == 'R' && matches!(c[1], "t" | "p" | "k") || n > 3 && k[2] == 'R' && c[1] == "t") {
+        } else if sibilant_stop(0) && (loan || matches!(k[2], 'V' | 'S') || n == 3 && k[2] == 'R' && matches!(c[1], "t" | "p" | "k" | "b" | "d" | "ɡ") || n > 3 && k[2] == 'R' && c[1] == "t") {
             if n == 3 && !matches!(k[2], 'V' | 'S') {
                 return at;
             }
@@ -255,9 +256,9 @@ fn schwas(c: &[&str], start: bool, end: bool, loan: bool, article: bool) -> Vec<
             let (p, q) = (c[i - 1], c[i]);
             let ins = match b {
                 'R' | 'L' | 'G' => !matches!(a, 'R') && !(a == 'L' && b == 'L') && !(p == q),
-                'N' if q == "n" => !article && obstruent(a) || p == "m" || p == "r" && !article || a == 'V',
+                'N' if q == "n" => !article && obstruent(a) || p == "m" || (p == "r" || p == "ɹ") && !article || a == 'V',
                 'N' => p == "ʒ",
-                _ if q == "d" => p == "tsʰ" || p == "s" || p == "kʰ",
+                _ if q == "d" => p == "tsʰ" || p == "s" && !west || p == "kʰ",
                 _ if q == "s" => p == "tsʰ" || p == "v",
                 _ => false,
             };
@@ -268,7 +269,68 @@ fn schwas(c: &[&str], start: bool, end: bool, loan: bool, article: bool) -> Vec<
 }
 
 pub fn word(lw: &str) -> String {
+    read(lw, false)
+}
+
+/// Western Armenian (Beirut standard; Seyfarth, Dolatian et al. 2023): the two-way stop contrast.
+pub fn word_western(lw: &str) -> String {
+    read(lw, true)
+}
+
+/// The Western value of a stop or affricate letter: the voiced letters are voiceless aspirates and the plain ones voiced.
+fn western(c: char) -> Option<&'static str> {
+    Some(match c {
+        'բ' => "pʰ",
+        'գ' => "kʰ",
+        'դ' => "tʰ",
+        'ձ' => "tsʰ",
+        'ջ' => "tʃʰ",
+        'պ' => "b",
+        'կ' => "ɡ",
+        'տ' => "d",
+        'ծ' => "dz",
+        'ճ' => "dʒ",
+        'ռ' => "ɹ",
+        _ => return None,
+    })
+}
+
+/// The classical spellings Western Armenian is written in, turned into the reformed ones: իւ (ʏ, or iv before a vowel and
+/// at the end), եա, ոյ, յ- (h), final silent յ, օ, ւ for v.
+fn classical(src: &mut Vec<char>) {
+    let s = std::mem::take(src);
+    let n = s.len();
+    let vowel = |c: Option<&char>| c.is_some_and(|&c| is_vowel_letter(c));
+    let mut i = 0;
+    while i < n {
+        match (s[i], s.get(i + 1)) {
+            ('յ', _) if i == 0 && n > 1 && !matches!(s[1], 'ո') => src.push('հ'),
+            // ծառայ, երեկոյ; a monosyllable and its compounds keep it (հայ, իրանահայ, գոյ)
+            ('յ', None) if n > 3 && matches!(s[i - 1], 'ա' | 'ո') && s[..i - 1].iter().any(|c| is_vowel_letter(*c)) && !matches!(s[i - 2], 'հ' | 'բ' | 'վ') => {}
+            ('ի', Some('ւ')) if s.get(i + 2).is_some() && !vowel(s.get(i + 2)) => {
+                src.extend(['յ', 'ո', 'ւ']);
+                i += 1;
+            }
+            ('ի', Some('ւ')) => {
+                src.extend(['ի', 'վ']);
+                i += 1;
+            }
+            ('ե', Some('ա')) if i > 0 && !vowel(s.get(i - 1)) => src.push('յ'),
+            ('ո', Some('յ')) if s.get(i + 2).is_some() && !vowel(s.get(i + 2)) => {
+                src.extend(['ո', 'ւ']);
+            }
+            ('ւ', _) if i > 0 && s[i - 1] != 'ո' => src.push('վ'),
+            (c, _) => src.push(c),
+        }
+        i += 1;
+    }
+}
+
+fn read(lw: &str, west: bool) -> String {
     let mut src: Vec<char> = lw.chars().flat_map(|c| c.to_lowercase()).filter(|&c| base(c).is_some() || c == 'և').collect();
+    if west {
+        classical(&mut src);
+    }
     let w: String = src.iter().collect();
     // the ջ of the surname suffix -ջյան stay voiced
     let surname = w.ends_with("ջյան");
@@ -276,7 +338,7 @@ pub fn word(lw: &str) -> String {
     // դ ձ after ր
     let keep: Vec<bool> = (0..n).map(|i| VOICED_AFTER_R.iter().any(|r| covers(&src, r, i))).collect();
     for i in 1..n {
-        if src[i - 1] == 'ր' && !keep[i] {
+        if !west && src[i - 1] == 'ր' && !keep[i] {
             src[i] = match src[i] {
                 'դ' => 'թ',
                 'ձ' => 'ց',
@@ -284,7 +346,7 @@ pub fn word(lw: &str) -> String {
             };
         }
     }
-    for (root, by) in ASPIRATED {
+    for (root, by) in ASPIRATED.iter().filter(|_| !west) {
         let was = src.clone();
         respell(&mut src, root, by);
         if surname {
@@ -297,6 +359,8 @@ pub fn word(lw: &str) -> String {
     let silent: Vec<bool> = (0..n).map(|i| src[i] == 'հ' && i > 0 && src[i - 1] == 'ր' && ["խորհր", "խորհու", "աշխարհ", "շնորհ", "խոնարհ", "ճանապարհ"].iter().any(|r| covers(&src, r, i))).collect();
     // phones, with the letter each comes from
     let mut ph: Vec<(&'static str, usize)> = vec![];
+    // a letter with a voiceless value
+    let voiceless = |c: char| if west { "բգդձջթքփցչսշխֆ".contains(c) } else { "պտկփթքծճցչսշխֆ".contains(c) };
     let mut i = 0;
     while i < n {
         let c = src[i];
@@ -307,7 +371,13 @@ pub fn word(lw: &str) -> String {
         let prev_vowel = ph.last().is_some_and(|p| is_vowel(p.0));
         let next = src.get(i + 1).copied();
         if c == 'ո' && next == Some('ւ') {
-            ph.push(("u", i));
+            // Western յու after a consonant is one front vowel (-ություն utʰʏn)
+            if west && ph.len() >= 2 && ph[ph.len() - 1].0 == "j" && !is_vowel(ph[ph.len() - 2].0) {
+                ph.pop();
+                ph.push(("ʏ", i));
+            } else {
+                ph.push(("u", i));
+            }
             i += 2;
             continue;
         }
@@ -321,7 +391,7 @@ pub fn word(lw: &str) -> String {
             i += 1;
             continue;
         }
-        let b = base(c).unwrap_or("");
+        let b = if west { western(c).or(base(c)) } else { base(c) }.unwrap_or("");
         let p = match c {
             // the copula forms and the pronoun ով begin with a plain vowel in espeak (ˈem, ˈekʰ, ˈov); ես stays jˈes there
             'ե' if ph.is_empty() && COPULA_NO_GLIDE.contains(&w.as_str()) => "e",
@@ -357,15 +427,31 @@ pub fn word(lw: &str) -> String {
         i += 1;
     }
     // ղբ is χp in the roots աղբ, ողբ, եղբայր, աղբյուր
+    // (Western keeps the old plain stop there, written b: jeχbˈaɪr)
     for root in ["աղբ", "ողբ", "եղբ"] {
         if let Some(at) = w.find(root) {
             let i = w[..at].chars().count();
             for p in ph.iter_mut() {
                 if p.1 == i + 1 && p.0 == "ʀ" {
                     p.0 = "χ";
-                } else if p.1 == i + 2 && p.0 == "b" {
-                    p.0 = "p";
+                } else if p.1 == i + 2 && p.0.starts_with(['b', 'p']) {
+                    p.0 = if west { "b" } else { "p" };
                 }
+            }
+        }
+    }
+    // Western: a voiced obstruent before a voiceless one is voiceless (պահակցութիւն, զգաստ)
+    if west {
+        for k in 0..ph.len().saturating_sub(1) {
+            if !is_vowel(ph[k + 1].0) && ph[k + 1].0 != "j" && matches!(class(ph[k + 1].0), 'T' | 'S' | 'K') && !matches!(ph[k + 1].0, "b" | "d" | "ɡ" | "dz" | "dʒ" | "z" | "ʒ") {
+                ph[k].0 = match ph[k].0 {
+                    "b" => "p",
+                    "d" => "t",
+                    "ɡ" => "k",
+                    "z" => "s",
+                    "ʒ" => "ʃ",
+                    p => p,
+                };
             }
         }
     }
@@ -387,7 +473,7 @@ pub fn word(lw: &str) -> String {
         let glide = e < ph.len() && e - k > 1 && ph[e - 1].0 == "j";
         let end = e - glide as usize;
         let cl: Vec<&str> = ph[k..end].iter().map(|p| p.0).collect();
-        let mut at = schwas(&cl, k == 0, e == ph.len(), loan, article);
+        let mut at = schwas(&cl, k == 0, e == ph.len(), loan, article, west);
         if k > 0 && e < ph.len() {
             for j in 0..cl.len() {
                 let i = ph[k + j].1;
@@ -397,6 +483,11 @@ pub fn word(lw: &str) -> String {
                     at[1] = true;
                 }
             }
+        }
+        // the Western causative -ցնել has its own schwa: hakʰtsʰənˈel
+        if west && k > 0 && e < ph.len() && cl.len() >= 2 && cl.ends_with(&["tsʰ", "n"]) {
+            at.fill(false);
+            at[cl.len() - 1] = true;
         }
         for (j, p) in cl.iter().enumerate() {
             if at[j] {
@@ -445,11 +536,6 @@ pub fn word(lw: &str) -> String {
         s.push_str(p);
     }
     s
-}
-
-/// A letter with a voiceless value.
-fn voiceless(c: char) -> bool {
-    "պտկփթքծճցչսշխֆ".contains(c)
 }
 
 pub fn join(_outs: &mut [Out]) {}
