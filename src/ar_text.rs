@@ -808,6 +808,11 @@ impl Reader<'_> {
             }
             let ctx = fem || matches!(prev.trim_start_matches(['و', 'ل', 'ب']), "عام" | "العام" | "عامي" | "في" | "منذ" | "حتى" | "بين" | "إلى" | "الى" | "من" | "قبل" | "بعد" | "سنوات" | "أعوام")
                 || MONTH_WORDS.contains(&prev.as_str()) || self.after_month();
+            // عام before its year is ʕaːm, not the adjective ʕaːmm
+            if prev.ends_with("عام") && !attached && self.out.trim_end().ends_with("عام") {
+                let k = self.out.trim_end().len() - "ام".len();
+                self.out.insert(k, super::FATHA);
+            }
             if ctx && !COUNT_M.contains(&next.as_str()) && !COUNT_F.contains(&next.as_str()) {
                 let y = self.year(n.int, fem);
                 emit(self, &y);

@@ -1556,7 +1556,11 @@ fn lex_colloquial(w: &str, d: Dialect) -> Option<&'static str> {
 fn article(l: &[Letter]) -> Option<(&'static str, usize)> {
     let n = l.len();
     let base: String = l.iter().map(|x| x.c).collect();
-    let free = |k: usize| l.get(k).is_some_and(|x| x.vowel().is_none() && !x.has(TAN_F) && !x.has(TAN_K) && !x.has(TAN_D));
+    // (before a linking alif the lam bears its kasra: الِاقْتِصَاد al-iqtiṣād)
+    let free = |k: usize| l.get(k).is_some_and(|x| {
+        (x.vowel().is_none() || x.vowel() == Some("i") && !x.has(SHADDA) && n > k + 3 && l[k + 1].c == 'ا' && l[k + 1].bare() && l[k + 2].has(SUKUN))
+            && !x.has(TAN_F) && !x.has(TAN_K) && !x.has(TAN_D)
+    });
     for p in ["", "و", "ب", "ف", "ك", "وب", "فب"] {
         let lp = p.chars().count();
         if base.starts_with(&format!("{p}ال")) && n > lp + 2 && free(lp + 1) {
@@ -1826,8 +1830,8 @@ fn segments_raw(w: &str, d: Dialect) -> Vec<String> {
                 continue;
             }
         };
-        // MSA: a doubled ي or و after a letter whose vowel the writer left out: the nisba ending -ijj, -uww (غَرْبيَّة)
-        if !d.colloquial() && matches!(c, 'ي' | 'و') && l[i].has(SHADDA) && i > start && !l[i - 1].has(SUKUN) && !is_vowel(prev_v) && !prev_v.is_empty() && !matches!(prev_v, "an" | "in" | "un") {
+        // MSA: a doubled ي or و after a letter whose vowel the writer or the tagger left out: the nisba ending -ijj, -uww (غَرْبيَّة)
+        if !d.colloquial() && matches!(c, 'ي' | 'و') && l[i].has(SHADDA) && i > start && !is_vowel(prev_v) && !prev_v.is_empty() && !matches!(prev_v, "an" | "in" | "un") {
             out.push((if c == 'ي' { "i" } else { "u" }).into());
         }
         // the dialects drop a word-initial glottal stop, also behind a one-letter proclitic (w-inta, b-ūrūbba)
@@ -2170,6 +2174,13 @@ pub fn diacritize(tg: &crate::tagger::Tagger, text: &str, d: Dialect) -> String 
         a = b;
     }
     let citation = !plain.contains(&' ');
+    if citation && endings && d == Dialect::Msa && given.iter().all(String::is_empty) {
+        // a particle on its own gives the tagger nothing to choose by (من is min, man or mann)
+        let w: String = plain.iter().copied().filter(|&c| is_ar(c)).collect();
+        if let Some(v) = PARTICLES.iter().find(|v| v.chars().filter(|&c| !is_mark(c)).eq(w.chars())) {
+            return text.replacen(&w, v, 1);
+        }
+    }
     const WINDOW: usize = 180;
     let max = tg.cfg.max_len.max(8).min(WINDOW) - usize::from(tag.is_some());
     let mut out = String::with_capacity(text.len() * 2);
@@ -2255,6 +2266,15 @@ pub fn diacritize(tg: &crate::tagger::Tagger, text: &str, d: Dialect) -> String 
     }
     if opt("norepair") { out } else { repair_marks(&out, d, &given) }
 }
+
+/// MSA particles, pronouns and adverbs with their commonest vowels, for input of one bare word.
+const PARTICLES: &[&str] = &[
+    "مِنْ", "عَنْ", "أَوْ", "أَمْ", "قَدْ", "لَقَدْ", "فَقَدْ", "وَقَدْ", "لَمْ", "لَنْ", "هَلْ", "بَلْ", "لَوْ",
+    "كَيْ", "إِنَّ", "أَنَّ", "لِأَنَّ", "كَأَنَّ", "كُلّ", "بَعْض", "أَيّ", "بَيْنَ", "عِنْدَ", "بَعْدَ", "قَبْلَ",
+    "تَحْتَ", "فَوْقَ", "خِلَالَ", "حَوْلَ", "دُونَ", "مُنْذُ", "حَيْثُ", "نَحْنُ", "هُمْ", "هُنَا", "هُنَاكَ", "ثُمَّ",
+    "مَعَ", "مِثْل", "كَانَ", "لَيْسَ", "كَيْفَ", "أَيْنَ", "مَتَى", "أَنْتَ", "غَيْر", "نَفْس", "الآنَ", "جِدًّا",
+    "مَعًا", "أَيْضًا", "ضِدّ", "سَوْفَ", "أَمَّا", "إِمَّا", "إِلَّا", "عَمَّا", "مِمَّا", "كَمَا",
+];
 
 /// Numerals and question words written with ة that are not the head of a construct in the dialects (talāta,
 /// not talātit), and the words after which nothing is: prepositions, the possessive particles and the
@@ -2762,6 +2782,9 @@ mod tests {
         assert_eq!(w("أَلشَّمْسُ"), "ʔaʃʃamsu");
         assert_eq!(w("الْتِمَاسُ"), "iltimaːsu");
         assert_eq!(w("الْغَرْبيَّةِ"), "alɣarbijjati");
+        assert_eq!(w("الِاقْتِصَاد"), "aliqtisˤaːd");
+        assert_eq!(w("وَالِاجْتِمَاع"), "waliʤtimaːʕ".replace('ʤ', "dʒ"));
+        assert_eq!(w("قَضْيَّة"), "qadˤijja");
         assert_eq!(w("مَحْو"), "maħw");
         assert_eq!(w("سَعْي"), "saʕj");
     }
