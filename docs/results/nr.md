@@ -4,7 +4,8 @@ Rule file `data/rules/nr.rules`: isiNdebele of South Africa, standard orthograph
 spelling and is not written.
 
 Numbers: 1 to 200, 1000 and 2000 from Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Southern Ndebele" (P. B.
-Skhosana).
+Skhosana); the forms after a noun (asithandathu 6, alikhomba 7, alithoba 9, amatjhumi amabili nasithandathu 26, iinkulungwana ezimatjhumi
+amabili 20,000) as in the Southern Ndebele Wikipedia, page "Ukubala ngesiNdebele" and others, where Chan has athandathu, akhomba, athoba.
 
 ## Accuracy
 

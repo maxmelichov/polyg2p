@@ -1,6 +1,10 @@
 // Venda (Tshivenḓa), standard orthography.
 // Source: Wikipedia "Venda language" (letters, phonology).
 // Not in the spelling: tone. e and o are written ɛ ɔ.
+// Numbers: 1 to 10 as on the page "Dzinomboro" of the Venda Wikipedia (rathi, sumbe, malo, ṱahe; Chan's "Numeral
+// Systems of the World's Languages" (Numeralbank copy), "Venda" (M. J. Mafela), has ṱhanu na nthihi … for 6 to 9),
+// the tens and hundreds as in Chan; maḓana mavhili, mavunḓu a ṱahe, milioni in the Venda Wikipedia. From 10⁹ on the
+// digits are read.
 name = Venda
 alias = ven ve-za tshivenda
 script = Latn
@@ -98,8 +102,7 @@ penult
 2000: zwigidi <%zwi<[ na >>]
 1000000: milioni[ na >>]
 2000000: milioni <<[ na >>]
-1000000000: bilioni[ na >>]
-2000000000: bilioni <<[ na >>]
+1000000000: =%none=
 %ma
 1: nthihi
 2: mavhili
