@@ -7,8 +7,9 @@
 //! unevenly, `o` `ɑ`, `i` `y` and leaves an `S` for sh in some words (`chiroyli` tSyɾˈɑjɫy).
 //! Text in the Cyrillic alphabet (still in wide use) is first transliterated to the Latin one by the official
 //! letter correspondence ([`cyrillic_to_latin`]).
-//! Stress is the last syllable (espeak places it there for most words; Uzbek stress is final, with
-//! the exceptions of some particles and loan words, which are not listed).
+//! Stress is the last syllable, as in espeak, but the negative -ma puts it on the syllable before (Bokhari 2014, ConCALL
+//! proceedings: bormadi bˈɒrmadi), the question particle -mi stays outside it, and a short list of adverbs, pronouns and
+//! loans has its own (bugun bˈuɡun, ertaga ertˈaɡa). The gold has too few such words to score this.
 
 use crate::Out;
 
@@ -24,6 +25,41 @@ fn is_apostrophe(c: char) -> bool {
 
 fn is_vowel_ph(p: &str) -> bool {
     matches!(p, "a" | "ɒ" | "o" | "u" | "i" | "e")
+}
+
+/// Words stressed before their last syllable, with the number of syllables after the stressed one.
+#[rustfmt::skip]
+const EARLY: &[(&str, usize)] = &[
+    ("bugun", 1), ("ertaga", 1), ("avtobus", 1), ("ayniqsa", 1), ("hozir", 1), ("lekin", 1), ("ammo", 1), ("balki", 1), ("hamma", 1), ("hali", 1), ("nega", 1), ("qaysi", 1), ("asosan", 1), ("umuman", 1), ("qisman", 1), ("masalan", 2), ("albatta", 1), ("faqat", 1),
+    ("doim", 1), ("doimo", 1),
+];
+
+/// Number of syllables at the end of the word that stand after the stressed one.
+fn unstressed_tail(s: &[char]) -> usize {
+    let w: String = s.iter().map(|&c| if is_apostrophe(c) { 'ʻ' } else { c }).collect();
+    if let Some(&(_, k)) = EARLY.iter().find(|(e, _)| *e == w) {
+        return k;
+    }
+    let v = |x: &str| x.chars().filter(|c| matches!(c, 'a' | 'e' | 'i' | 'o' | 'u')).count();
+    // the question particle after a verb form (keldimi, borasizmi, boʻladimi)
+    let (w, question) = match w.strip_suffix("mi") {
+        Some(b) if matches!(b, "bor" | "yoʻq" | "kerak" | "mumkin" | "emas") || v(b) >= 2 && ["di", "siz", "san", "man", "gan", "dir", "moqchi", "miz", "lar"].iter().any(|e| b.ends_with(e)) => (b, 1),
+        _ => (w.as_str(), 0),
+    };
+    // the negation: bormadi, kelmayman, ishlamagan, qilmang
+    #[rustfmt::skip]
+    const TAILS: &[&str] = &[
+        "di", "dim", "ding", "dik", "dingiz", "dilar", "gan", "ganman", "gansan", "ganmiz", "gansiz", "ganlar", "ydi", "yman", "ysan", "ymiz", "ysiz", "ydilar", "yapti", "yapman", "yapsan", "yapmiz", "yapsiz", "yaptilar", "ng", "ngiz", "sin", "sinlar", "sam", "sang", "sa", "sak", "sangiz", "slik", "sdan", "gani", "ganini",
+        "slikka", "ganda", "gandan", "ganligi", "gancha", "ydigan", "gin", "ylik", "moqda",
+    ];
+    for t in TAILS {
+        if let Some(st) = w.strip_suffix(t).and_then(|b| b.strip_suffix("ma")) {
+            if v(st) >= 1 && st.chars().count() >= 2 {
+                return v(t) + 1 + question;
+            }
+        }
+    }
+    question
 }
 
 pub fn word(lw: &str) -> String {
@@ -75,7 +111,8 @@ pub fn word(lw: &str) -> String {
         }
         i += len;
     }
-    let last = ph.iter().rposition(|p| is_vowel_ph(p));
+    let nuclei: Vec<usize> = ph.iter().enumerate().filter(|(_, p)| is_vowel_ph(p)).map(|(i, _)| i).collect();
+    let last = nuclei.get(nuclei.len().saturating_sub(1 + unstressed_tail(&s))).copied();
     let mut out = String::new();
     for (i, p) in ph.iter().enumerate() {
         if Some(i) == last {
@@ -163,6 +200,15 @@ mod tests {
             ("Fargʻona", "farʁɒnˈa"),
         ] {
             assert_eq!(word(&w.to_lowercase()), p, "{w}");
+        }
+    }
+
+    #[test]
+    fn stress_exceptions() {
+        for (w, p) in [
+            ("bormadi", "bˈɒrmadi"), ("ishlamayman", "iʃlˈamajman"), ("keldimi", "keldˈimi"), ("bormadimi", "bˈɒrmadimi"), ("bugun", "bˈuɡun"), ("ertaga", "ertˈaɡa"), ("olma", "ɒlmˈa"), ("xurmadan", "χurmadˈan"),
+        ] {
+            assert_eq!(word(w), p, "{w}");
         }
     }
 
