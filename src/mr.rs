@@ -116,7 +116,9 @@ pub fn word(lw: &str) -> String {
             keep[i] = false;
         }
     }
-    let pana = n > 6 && ["पणा", "पती"].iter().any(|e| lw.ends_with(e));
+    // the adverbs in -पणे (पूर्णपणे, मोठेपणे) do the same, but not the infinitives of short stems in प (करपणे, संतापणे)
+    let adverb = lw.strip_suffix("पणे").is_some_and(|stem| stem.ends_with('े') || stem.chars().filter(|c| matches!(c, 'क'..='ह')).count() >= 3);
+    let pana = n > 6 && (adverb || ["पणा", "पती"].iter().any(|e| lw.ends_with(e)));
     for i in (1..n).rev() {
         if u[i] != U::Inh || !keep[i] || i == n - 1 {
             continue;
@@ -239,6 +241,7 @@ mod tests {
             ("सिंह", "sˈĩuhə"),
             ("दमटपणा", "dəmˈʌʈpəɳa"),
             ("करपणे", "kəɾˈʌpɳe"),
+            ("पूर्णपणे", "pˈuɾɳəpəɳe"),
             ("पुठ्ठा", "pˈuʈʈʰa"),
             ("अख्खा", "ˈʌkkʰa"),
         ] {

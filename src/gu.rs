@@ -98,7 +98,7 @@ fn vowel(v: u32) -> &'static str {
 }
 
 /// Elements that open a new word inside a compound: their first schwa is not touched.
-const ELEMENTS: &[&str] = &["નગર", "ખબર", "પતિ", "ગણિત", "વતી", "કથા", "સભા", "કડી", "પણું", "પણી", "મરો", "જગત"];
+const ELEMENTS: &[&str] = &["નગર", "ખબર", "પતિ", "ગણિત", "વતી", "કથા", "સભા", "પણું", "પણી", "મરો", "જગત"];
 
 pub fn word(lw: &str) -> String {
     let mut u = indic::decode(lw, indic::GUJR);
@@ -258,6 +258,7 @@ mod tests {
             ("અઠ્ઠાવન", "ˈʌʈʈʰaʋən"),
             ("જ્ઞાન", "ɡnˈan"),
             ("ગાંધીનગર", "ɡˈandʰinəɡəɾ"),
+            ("લાકડી", "lˈakɽi"),
             ("પાંચ", "pˈãc"),
             ("શાંતિ", "ʃˈanti"),
         ] {
