@@ -18,6 +18,7 @@ fn accented_loans_use_the_lexicon() {
         ("André", "ˈandɾeː"),
         ("Crêpe", "kɾˈɛp"),
         ("Garçon", "ɡaɾsˈɔ̃ː"),
+        ("Déjà-vu", "deːʒavˈyː"),
     ] {
         assert_eq!(g.phonemize(w, Lang::De), p, "{w}");
     }

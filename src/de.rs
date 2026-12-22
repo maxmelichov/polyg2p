@@ -58,9 +58,10 @@ impl German {
         Some(p.to_string())
     }
 
-    /// Whether the lexicon reads `w` as it is written: the word, or a compound of its words; every part of a hyphenated word.
+    /// Whether the lexicon reads `w` as it is written: the word, a compound of its words, or every part of a hyphenated word.
     pub fn in_lexicon(&self, w: &str) -> bool {
-        self.lex.is_some() && w.split('-').all(|p| p.is_ascii() || self.lookup(p).is_some() || self.compound(&p.to_lowercase()).is_some())
+        let part = |p: &str| p.is_ascii() || self.lookup(p).is_some() || self.compound(&p.to_lowercase()).is_some();
+        self.lex.is_some() && (self.lookup(w).is_some() || w.split('-').all(part))
     }
 
     /// Pronunciation ignoring the unstressed function-word forms.
