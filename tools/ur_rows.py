@@ -88,7 +88,15 @@ print("hindi words",len(inv),{h:inv[h][1:] for h in ("में","मैं","�
 def k(t): return int(hashlib.sha256(t.encode()).hexdigest(),16)%5
 rng=random.Random(1); st=collections.Counter()
 P={"।":"۔",",":"،","?":"؟",";":"؛","|":"۔"}
-def hindi(path,cap):
+# letters for a Hindi word without a known Urdu spelling: enough to write the sentence, its labels stay null
+DEV=dict(zip("कखगघङचछजझञटठडढणतथदधनपफबभमयरलवशषसह", "ک کھ گ گھ ن چ چھ ج جھ ن ٹ ٹھ ڈ ڈھ ن ت تھ د دھ ن پ پھ ب بھ م ی ر ل و ش ش س ہ".split()))
+DEV.update({"ा":"ا","ी":"ی","े":"ے","ै":"ے","ो":"و","ौ":"و","ू":"و","आ":"آ","अ":"ا","इ":"ا","उ":"ا","ई":"ای","ऊ":"او","ए":"اے","ऐ":"اے","ओ":"او","औ":"او","ं":"ن","ँ":"ں"})
+def letters(h):
+    w="".join(DEV.get(c,"") for c in unicodedata.normalize("NFD",h).replace("क\u093c","ق").replace("ज\u093c","ज").replace("ड\u093c","ड"))
+    return re.sub("ے(?=.)","ی",w)
+RARE=("मैं","उस","उन","उसे","उन्हें","क्या","उसी")
+def hindi(path,cap,loose=False):
+    """loose: up to a third of the words may be unknown (null labels), only sentences with one of RARE."""
     seen=set(); n=0
     for l in open(path,encoding="utf8",errors="ignore"):
         l=unicodedata.normalize("NFC",l.strip())
@@ -100,7 +108,12 @@ def hindi(path,cap):
             for m in re.finditer(r"[ऀ-ॣ॰-ॿ]+|[^ऀ-ॣ॰-ॿ]",s):
                 x=m.group()
                 if re.match(r"[ऀ-ॣ॰-ॿ]",x):
-                    if x not in inv: break
+                    tot+=1
+                    if x not in inv:
+                        w=letters(x)
+                        if not loose or not w or any(c not in LETTERS for c in w): break
+                        t.append(w); lab+=[(None,None,0)]*len(w); continue
+                    ok+=1
                     _,w,la=inv[x]
                     if w in lex and w not in AMB: la=lex[w][1]
                     if len(la)!=len(w): break
@@ -109,7 +122,7 @@ def hindi(path,cap):
                     x=P.get(x,x); t.append(x); lab+=[("",)*2+(0,)]*len(x)
             else:
                 T="".join(t)
-                if " " in T:
+                if " " in T and (not loose or 1.5*ok>tot>ok):
                     yield T,lab,"hi"; n+=1
                     if n>=cap: return
 def urdu(path,cap):
@@ -134,6 +147,15 @@ with open(B+"/ur/rows.jsonl","w",encoding="utf8") as f:
         for T,lab,src in g:
             assert len(T)==len(lab)
             f.write(json.dumps({"t":T,"c":[x[0] for x in lab],"v":[x[1] for x in lab],"g":"".join(str(x[2]) for x in lab),"k":k(T),"src":src},ensure_ascii=False)+"\n"); st[src]+=1
+print(st)
+# more of the words that the sentence decides, for a second short training (--init)
+with open(B+"/ur/rows2.jsonl","w",encoding="utf8") as f:
+    old=[l for l in open(B+"/ur/rows.jsonl",encoding="utf8")]
+    f.writelines(l for l in old if '"src": "hi"' in l)
+    f.writelines(rng.sample([l for l in old if '"src": "ur"' in l],30000))
+    for g in (hindi(B+"/cv/hi.txt",20000,True),hindi(B+"/icorp/hi.txt",60000,True)):
+        for T,lab,src in g:
+            f.write(json.dumps({"t":T,"c":[x[0] for x in lab],"v":[x[1] for x in lab],"g":"".join(str(x[2]) for x in lab),"k":k(T),"src":src},ensure_ascii=False)+"\n"); st["loose"]+=1
 print(st)
 with open(B+"/ur/words.jsonl","w",encoding="utf8") as f:
     n=0

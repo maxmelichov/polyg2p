@@ -29,9 +29,14 @@ def bucket(t):
 
 def gold(p):
     p = re.sub(r"(?<=\w)-(e|ye)\b", r"\1", p).replace("-o ", " o ").replace("-", "")
-    for a, b in (("sh", "S"), ("ch", "C"), ("gh", "q"), ("zh", "Z"), ("w", "v"), ("?", ""), ("ow", "o"), ("ov ", "o ")):
+    return digraphs(re.sub(r"[^A-Za-z ]", "", p.replace("ow", "o").replace("w", "v").replace("ov ", "o ")))
+
+
+def digraphs(p):
+    """Some rows write sh ch gh zh for S C q Z; s + h of a plural is folded the same way on both sides."""
+    for a, b in (("sh", "S"), ("ch", "C"), ("gh", "q"), ("zh", "Z")):
         p = p.replace(a, b)
-    return re.sub(r"[^A-Za-z ]", "", p)
+    return p
 
 
 def ours(s):
@@ -39,7 +44,7 @@ def ours(s):
     for a, b in (("ʤ", "\1"), ("dʒ", "\1"), ("ʧ", "C"), ("tʃ", "C"), ("j", "y"), ("\1", "j"), ("ɑ", "A"), ("ʃ", "S"), ("ʒ", "Z"), ("ɢ", "q"), ("q1", "q"),
                  ("ʔ", ""), ("ŋ", "n"), ("ɡ", "g"), ("æ", "a"), ("mb", "nb")):
         s = s.replace(a, b)
-    return s
+    return digraphs(s)
 
 
 def lev(a, b):

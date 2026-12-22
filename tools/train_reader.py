@@ -135,7 +135,7 @@ def main():
     ap.add_argument("--dev-n", type=int, default=4000)
     ap.add_argument("--minutes", type=float, default=55)
     ap.add_argument("--join", type=float, default=0.35, help="share of the sentences that are trained in runs of several")
-    ap.add_argument("--init", help="continue from this .pt (same data, same sizes)")
+    ap.add_argument("--init", help="continue from this .pt (its .g2p beside it has the tables; same sizes)")
     ap.add_argument("--min-label", type=float, default=0.0004, help="readings of a letter rarer than this are dropped with their rows")
     a = ap.parse_args()
     rng = random.Random(0)
@@ -155,6 +155,14 @@ def main():
     vow = [""] + sorted(seen_v - {""})
     ci, vi = {c: i for i, c in enumerate(cons)}, {v: i for i, v in enumerate(vow)}
 
+    if a.init:  # the tables of the first training
+        b = open(a.init[:-3] + ".g2p", "rb").read()
+        head = json.loads(b[8 : 8 + int.from_bytes(b[4:8], "little")])
+        cons, vow = head["cons_vocab"], head["vow_vocab"]
+        legal = {ch: {cons[i] for i in ids} for ch, ids in head["letter_cons"].items()}
+        legal.update({ch: {""} for ch in cnt if ch not in legal})
+        ci, vi = {c: i for i, c in enumerate(cons)}, {v: i for i, v in enumerate(vow)}
+
     def load(path):
         # compact rows (text, consonant ids, vowel ids, doubling), the corpus is large
         out = []
@@ -172,7 +180,10 @@ def main():
         train += load(a.words)
     chars = sorted(ch for ch, cs in cnt.items() if sum(cs.values()) >= 20)
     vocab = {ch: i + 2 for i, ch in enumerate(chars)}
-    letters = [ch for ch in chars if ch.isalpha()]
+    if a.init:
+        vocab = head["vocab"]
+        chars = list(vocab)
+    letters = [ch for ch in chars if ch.isalpha() and (not a.init or ch in head["letter_cons"])]
     lc = {ch: sorted(ci[c] for c in legal[ch]) for ch in letters}
     mask = torch.full((len(vocab) + 2, len(cons)), True)
     for ch in letters:
@@ -243,7 +254,7 @@ def main():
             if x >= 1:
                 done = True
                 break
-            lr = a.lr * min(1, (step + 1) / 600) * (0.02 + 0.98 * 0.5 * (1 + __import__("math").cos(3.14159265 * x)))
+            lr = a.lr * min(1, (step + 1) / (100 if a.init else 600)) * (0.02 + 0.98 * 0.5 * (1 + __import__("math").cos(3.14159265 * x)))
             for g in opt.param_groups:
                 g["lr"] = lr
             ids, yc, yv, yg = (t.to(device) for t in (ids, yc, yv, yg))
