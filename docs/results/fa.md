@@ -9,14 +9,16 @@ Model: character transformer, 2.3 M parameters, trained 50 minutes by `tools/tra
 HomoRich-G2P-Persian (CC0) aligned letter by letter with their phonemes (`tools/fa_align.py`) and 46 000 isolated words from the same
 rows. Every fifth sentence (sha256 of the text) was never trained on.
 
-Sentences (`tools/fa_eval.py`; test sets scored once, 2026-12-22):
+Sentences (`tools/fa_eval.py --clean`, 2026-12-22). HomoRich has rearranged copies of its sentences and SentenceBench took sentences
+from the same corpora, so the table has only sentences that share no run of six words with the training text (and are not in it):
 
 | set | n | PER | words | homographs | espeak-ng `fa`: PER / words / homographs |
 |---|---|---|---|---|---|
-| HomoRich dev | 1 500 | 3.4% | 87.1% | 75.1% of 913 | 7.0% / 75.1% / 48.7% |
-| **HomoRich test** | 5 000 | **3.4%** | **86.9%** | **75.3%** of 3 028 | 7.0% / 74.5% / 45.7% |
-| SentenceBench dev | 317 | 4.5% | 82.8% | 62.4% of 170 | 6.6% / 75.4% / 44.7% |
-| **SentenceBench test** | 83 | **4.5%** | **82.6%** | 22 of 42 | 5.9% / 77.3% / 17 of 42 |
+| **HomoRich test** | 4 570 | **3.5%** | **86.4%** | **74.9%** of 2 665 | 7.0% / 74.4% / 45.9% |
+| SentenceBench dev | 180 | 5.3% | 81.3% | 60.2% of 161 | 7.3% / 75.2% / 44.7% |
+| **SentenceBench test** | 67 | **4.5%** | **82.8%** | 21 of 39 | 5.8% / 78.6% / 17 of 39 |
+
+With the overlapping sentences: HomoRich test 5 000: 3.4% / 86.9% / 75.3%, SentenceBench test 83: 4.5% / 82.6% / 22 of 42.
 
 Words out of context (Tehran entries of WikiPron, `tools/collapse_fa.py`):
 

@@ -8,7 +8,7 @@ SET  hr-dev   HomoRich (CC0) sentences of bucket 0, the first 1500 after a fixed
      sb-dev, sb-test  SentenceBench (GPL, evaluation only), bucket 0 of sha256(text) is test
 DIR has homorich/all.tsv (text, phonemes, homograph, its reading, source) and sentbench/SentenceBench.csv.
 
-usage: G2P_CLI=target/release/g2p uv run tools/fa_eval.py DIR SET [--n 5000] [--data DATA_DIR] [--espeak] [--show 20]"""
+usage: G2P_CLI=target/release/g2p uv run tools/fa_eval.py DIR SET [--n 5000] [--data DATA_DIR] [--espeak] [--clean] [--show 20]"""
 import argparse
 import collections
 import csv
@@ -65,6 +65,20 @@ def common(a, b):
     return d[-1][-1]
 
 
+def unseen(rows, d):
+    """The rows whose sentence is not in the training buckets of HomoRich and shares no run of six words with one that is.
+    HomoRich has rearranged copies of its sentences, and SentenceBench took sentences from the same corpora."""
+    words = lambda t: re.findall(r"\w+", norm(t).replace("\u200c", ""))
+    runs = lambda w: {" ".join(w)} | {" ".join(w[i : i + 6]) for i in range(len(w) - 5)}
+    want, seen = [runs(words(r[0])) for r in rows], set()
+    every = set().union(*want)
+    for l in open(d + "/homorich/all.tsv", encoding="utf8"):
+        t = l.split("\t")[0]
+        if bucket(norm(t)):
+            seen |= runs(words(t)) & every
+    return [r for r, w in zip(rows, want) if not w & seen]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("dir")
@@ -72,6 +86,7 @@ def main():
     ap.add_argument("--n", type=int, default=5000)
     ap.add_argument("--data", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "../bindings/python/python/polyg2p/data"))
     ap.add_argument("--espeak", action="store_true")
+    ap.add_argument("--clean", action="store_true", help="only sentences that share nothing with the training text")
     ap.add_argument("--show", type=int, default=0)
     a = ap.parse_args()
     rows = []
@@ -86,6 +101,8 @@ def main():
         for r in csv.DictReader(open(a.dir + "/sentbench/SentenceBench.csv", encoding="utf-8-sig")):
             if (bucket(r["grapheme"]) == 0) == (a.set == "sb-test"):
                 rows.append((r["grapheme"], r["phoneme"], r["homograph word"], r["pronunciation"], r["dataset"]))
+    if a.clean:
+        rows = unseen(rows, a.dir)
     text = [re.sub(r"\s+", " ", r[0]).strip() for r in rows]
     cli = os.environ.get("G2P_CLI", "g2p")
     systems = {"polyg2p": subprocess.run([cli, "fa", "--data", a.data], input="\n".join(text) + "\n", capture_output=True, text=True).stdout.split("\n")}
