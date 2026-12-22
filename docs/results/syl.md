@@ -17,7 +17,9 @@ the tens and up; **51 to 99 are the Bengali words in Sylheti sounds**, not from 
 `lang` (`tools/collapse_syl.py`) merges the sign of the high tone (acute or tone letter), `ɸ f`, `ʊ u`, `ɪ i`, `ɦ h` and
 the length sign. espeak-ng has no Sylheti voice.
 
-Known gaps: 11 to 18 have a doubled last vowel (`ꠛꠣꠞꠅ bˈaɾɔɔ`, should be `bˈaɾɔ`), found after the test, so left as it is;
-the tone of words that lost an initial `h` and of aspirates at the end of a word (`ꠝꠥꠈ muk`) is not marked; compounds
+Scored once at commit 7e33b06; changed since: spelling of 11 to 13 and 15 to 18 in `[num]` (`bˈaɾɔɔ` is now `bˈaɾɔ`), after
+Omniglot's own romanisation (`baro`, `tero`, one final vowel); dev unchanged, test not rerun.
+
+Known gaps: the tone of words that lost an initial `h` and of aspirates at the end of a word (`ꠝꠥꠈ muk`) is not marked; compounds
 and some frequent words keep a vowel that the rule drops (`ꠢꠇꠟꠦ ɦɔxɔle`); text in Bengali letters is not covered. Not
 checked by a native speaker.
