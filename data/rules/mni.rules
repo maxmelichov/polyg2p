@@ -1,16 +1,15 @@
 // Meitei (Manipuri), the Imphal standard, in Meetei Mayek.
-// Sources: S. Chelliah, "A Grammar of Meithei" (1997); D. N. S. Bhat and M. S. Ningomba, "Manipuri Grammar" (1997);
-// en.wikipedia.org Meitei_language, Meitei_script. Number words: AI4Bharat indic-numtowords (MIT), agreeing with E. Chan,
-// "Numeral Systems of the World's Languages".
-// A consonant letter carries ə, also at the end (ꯑꯃ əmə); syllable-final consonants have letters of their own (ꯛ ꯟ ꯡ ...).
+// Sources: en.wikipedia.org Meitei_language and Meitei_script (read 2026-12-22): letter values, the vowel ɐ,
+// "transcribed as <ə> in recent linguistic work" but "never [ə]" in sound. The place of the stress is not from a
+// source. Number words: AI4Bharat indic-numtowords (MIT), agreeing with E. Chan, "Numeral Systems of the World's
+// Languages". Symbols: Unicode CLDR, from its Bengali letters.
+// A consonant letter carries ɐ, also at the end (ꯑꯃ ɐmɐ); syllable-final consonants have letters of their own (ꯛ ꯟ ꯡ ...).
 // The two tones are not written and are not added. The Bengali
 // spelling of older print is not covered: it leaves out most of the vowel killers, so its final and inner consonants need
 // a word list.
 name = Meitei
 alias = mni-mtei mni-in manipuri meithei
 script = Mtei
-decimal = ꯄꯣꯏꯟꯠ
-minus = ꯃꯥꯏꯅꯁ
 
 [classes]
 C = ꯀ ꯁ ꯂ ꯃ ꯄ ꯅ ꯆ ꯇ ꯈ ꯉ ꯊ ꯋ ꯌ ꯍ ꯐ ꯒ ꯓ ꯔ ꯕ ꯖ ꯗ ꯘ ꯙ ꯚ
@@ -25,7 +24,7 @@ S = ꯣ ꯤ ꯥ ꯦ ꯧ ꯨ ꯩ ꯪ ꯭
 ꯫ > .
 
 [map]
-ꯑ > ə
+ꯑ > ɐ
 ꯑ > 0 / _[ꯣꯤꯥꯦꯧꯨꯩ]
 ꯏ > i
 ꯢ > i̯
@@ -36,24 +35,24 @@ S = ꯣ ꯤ ꯥ ꯦ ꯧ ꯨ ꯩ ꯪ ꯭
 ꯤ > i
 ꯥ > a
 ꯦ > e
-ꯧ > ə w
+ꯧ > ɐ w
 ꯨ > u
-ꯩ > ə j
+ꯩ > ɐ j
 ꯪ > ŋ
-ꯪ > ə ŋ / ({C}|ꯑ)_
+ꯪ > ɐ ŋ / ({C}|ꯑ)_
 ꯭ > 0
 ꯬ > 0
 {F} > {FP}
-// ꯔ and ꯁ have no final letter: they close a syllable in loans (ꯕꯥꯖꯥꯔ bad͡ʒaɾ, ꯁꯥꯁꯇ꯭ꯔ sastɾə)
+// ꯔ and ꯁ have no final letter: they close a syllable in loans (ꯕꯥꯖꯥꯔ bad͡ʒaɾ, ꯁꯥꯁꯇ꯭ꯔ sastɾɐ)
 ꯔ > ɾ / ({VS}|{C}|ꯏ|ꯎ)_#
 ꯁ > s / ({VS}|ꯏ)_[ꯇꯃꯋ]
 ꯌ > j / [ꯥꯣꯨ]_{C}
 {C} > {P}
-{C} > {P}ə / _~{S}
+{C} > {P}ɐ / _~{S}
 
 [post]
-// the ə of a letter before ꯪ is written once
-ə ə ŋ > ə ŋ
+// the ɐ of a letter before ꯪ is written once
+ɐ ɐ ŋ > ɐ ŋ
 
 [stress]
 initial
@@ -173,9 +172,8 @@ initial
 10000000: ꯀ꯭ꯔꯣꯔ <<[ꯒ >>]
 
 [symbols]
-% = ꯆꯥꯗꯥ
 & = ꯑꯃꯁꯨꯡ
-₹ = ꯂꯨꯄꯥ
-$ = ꯗꯣꯂꯔ
+₹ = ꯔꯨꯄꯤ
 € = ꯌꯨꯔꯣ
 £ = ꯄꯥꯎꯟꯗ
+¥ = ꯌꯦꯟ
