@@ -1,0 +1,397 @@
+// Ge'ez (Classical Ethiopic) in fidel, read with the consonants of the grammars that the Tigrinya-speaking churches keep (ħ ʕ x) and
+// the merged sibilants of the church reading (ሠ s, ፀ sʼ). Sources: Wikipedia, Geʽez (phonology, numerals); Dillmann, Ethiopic
+// Grammar (1907, public domain). First order ɐ, fourth a.
+// The sixth order is a bare consonant or has ɨ, which the script does not show: ɨ opens a cluster at the start of a word and
+// between the second and third of three consonants; two consonants may end a word (ልብ lɨbb is not known to be long).
+// Consonant length is not written and not predicted. Stress on the last syllable but one.
+name = Ge'ez
+alias = gez geez
+script = Ethi
+decimal = ነጥብ
+thousands = ,
+
+[classes]
+C = h l ħ m s r ʃ kʼ b v t t͡ʃ x n ɲ ʔ k w ʕ z ʒ j d d͡ʒ ɡ tʼ t͡ʃʼ pʼ sʼ f p kʼʷ xʷ kʷ ɡʷ lʷ mʷ sʷ rʷ ʃʷ bʷ vʷ tʷ nʷ zʷ dʷ fʷ pʷ
+V = ɐ u i a e o ɨ
+G = h ħ x ʔ ʕ
+
+[text]
+። > .
+:: > .
+፡፡ > .
+፣ > ,
+፥ > ,
+፤ > ;
+፦ > :
+፧ > \?
+፨ > .
+// Ethiopic numerals: each sign is a word
+፩ > ፡ወአሐዱ፡ / [፲፳፴፵፶፷፸፹፺፻፼]_
+፩ > አሐዱ፡
+፪ > ፡ወክልኤቱ፡ / [፲፳፴፵፶፷፸፹፺፻፼]_
+፪ > ክልኤቱ፡
+፫ > ፡ወሠለስቱ፡ / [፲፳፴፵፶፷፸፹፺፻፼]_
+፫ > ሠለስቱ፡
+፬ > ፡ወአርባዕቱ፡ / [፲፳፴፵፶፷፸፹፺፻፼]_
+፬ > አርባዕቱ፡
+፭ > ፡ወኀምስቱ፡ / [፲፳፴፵፶፷፸፹፺፻፼]_
+፭ > ኀምስቱ፡
+፮ > ፡ወስድስቱ፡ / [፲፳፴፵፶፷፸፹፺፻፼]_
+፮ > ስድስቱ፡
+፯ > ፡ወሰብዐቱ፡ / [፲፳፴፵፶፷፸፹፺፻፼]_
+፯ > ሰብዐቱ፡
+፰ > ፡ወሰመንቱ፡ / [፲፳፴፵፶፷፸፹፺፻፼]_
+፰ > ሰመንቱ፡
+፱ > ፡ወተስዐቱ፡ / [፲፳፴፵፶፷፸፹፺፻፼]_
+፱ > ተስዐቱ፡
+፲ > ፡ወዐሠርቱ፡ / [፻፼]_
+፲ > ዐሠርቱ፡
+፳ > ፡ወዕሥራ፡ / [፻፼]_
+፳ > ዕሥራ፡
+፴ > ፡ወሠላሳ፡ / [፻፼]_
+፴ > ሠላሳ፡
+፵ > ፡ወአርብዓ፡ / [፻፼]_
+፵ > አርብዓ፡
+፶ > ፡ወኀምሳ፡ / [፻፼]_
+፶ > ኀምሳ፡
+፷ > ፡ወስድሳ፡ / [፻፼]_
+፷ > ስድሳ፡
+፸ > ፡ወሰብዓ፡ / [፻፼]_
+፸ > ሰብዓ፡
+፹ > ፡ወሰማንያ፡ / [፻፼]_
+፹ > ሰማንያ፡
+፺ > ፡ወተስዓ፡ / [፻፼]_
+፺ > ተስዓ፡
+፻ > ምእት፡
+፼ > እልፍ፡
+
+[map]
+ሀ > h ɐ
+ሁ > h u
+ሂ > h i
+ሃ > h a
+ሄ > h e
+ህ > h
+ሆ > h o
+ለ > l ɐ
+ሉ > l u
+ሊ > l i
+ላ > l a
+ሌ > l e
+ል > l
+ሎ > l o
+ሏ > lʷ a
+ሐ > ħ ɐ
+ሑ > ħ u
+ሒ > ħ i
+ሓ > ħ a
+ሔ > ħ e
+ሕ > ħ
+ሖ > ħ o
+ሗ > ħʷ a
+መ > m ɐ
+ሙ > m u
+ሚ > m i
+ማ > m a
+ሜ > m e
+ም > m
+ሞ > m o
+ሟ > mʷ a
+ሠ > s ɐ
+ሡ > s u
+ሢ > s i
+ሣ > s a
+ሤ > s e
+ሥ > s
+ሦ > s o
+ሧ > sʷ a
+ረ > r ɐ
+ሩ > r u
+ሪ > r i
+ራ > r a
+ሬ > r e
+ር > r
+ሮ > r o
+ሯ > rʷ a
+ሰ > s ɐ
+ሱ > s u
+ሲ > s i
+ሳ > s a
+ሴ > s e
+ስ > s
+ሶ > s o
+ሷ > sʷ a
+ሸ > ʃ ɐ
+ሹ > ʃ u
+ሺ > ʃ i
+ሻ > ʃ a
+ሼ > ʃ e
+ሽ > ʃ
+ሾ > ʃ o
+ሿ > ʃʷ a
+ቀ > kʼ ɐ
+ቁ > kʼ u
+ቂ > kʼ i
+ቃ > kʼ a
+ቄ > kʼ e
+ቅ > kʼ
+ቆ > kʼ o
+ቐ > kʼ ɐ
+ቑ > kʼ u
+ቒ > kʼ i
+ቓ > kʼ a
+ቔ > kʼ e
+ቕ > kʼ
+ቖ > kʼ o
+በ > b ɐ
+ቡ > b u
+ቢ > b i
+ባ > b a
+ቤ > b e
+ብ > b
+ቦ > b o
+ቧ > bʷ a
+ቨ > v ɐ
+ቩ > v u
+ቪ > v i
+ቫ > v a
+ቬ > v e
+ቭ > v
+ቮ > v o
+ቯ > vʷ a
+ተ > t ɐ
+ቱ > t u
+ቲ > t i
+ታ > t a
+ቴ > t e
+ት > t
+ቶ > t o
+ቷ > tʷ a
+ቸ > t͡ʃ ɐ
+ቹ > t͡ʃ u
+ቺ > t͡ʃ i
+ቻ > t͡ʃ a
+ቼ > t͡ʃ e
+ች > t͡ʃ
+ቾ > t͡ʃ o
+ቿ > t͡ʃʷ a
+ኀ > x ɐ
+ኁ > x u
+ኂ > x i
+ኃ > x a
+ኄ > x e
+ኅ > x
+ኆ > x o
+ነ > n ɐ
+ኑ > n u
+ኒ > n i
+ና > n a
+ኔ > n e
+ን > n
+ኖ > n o
+ኗ > nʷ a
+ኘ > ɲ ɐ
+ኙ > ɲ u
+ኚ > ɲ i
+ኛ > ɲ a
+ኜ > ɲ e
+ኝ > ɲ
+ኞ > ɲ o
+ኟ > ɲʷ a
+አ > ʔ ɐ
+ኡ > ʔ u
+ኢ > ʔ i
+ኣ > ʔ a
+ኤ > ʔ e
+እ > ʔ
+ኦ > ʔ o
+ኧ > ʔ ɐ
+ከ > k ɐ
+ኩ > k u
+ኪ > k i
+ካ > k a
+ኬ > k e
+ክ > k
+ኮ > k o
+ኸ > x ɐ
+ኹ > x u
+ኺ > x i
+ኻ > x a
+ኼ > x e
+ኽ > x
+ኾ > x o
+ወ > w ɐ
+ዉ > w u
+ዊ > w i
+ዋ > w a
+ዌ > w e
+ው > w
+ዎ > w o
+ዐ > ʕ ɐ
+ዑ > ʕ u
+ዒ > ʕ i
+ዓ > ʕ a
+ዔ > ʕ e
+ዕ > ʕ
+ዖ > ʕ o
+ዘ > z ɐ
+ዙ > z u
+ዚ > z i
+ዛ > z a
+ዜ > z e
+ዝ > z
+ዞ > z o
+ዟ > zʷ a
+ዠ > ʒ ɐ
+ዡ > ʒ u
+ዢ > ʒ i
+ዣ > ʒ a
+ዤ > ʒ e
+ዥ > ʒ
+ዦ > ʒ o
+ዧ > ʒʷ a
+የ > j ɐ
+ዩ > j u
+ዪ > j i
+ያ > j a
+ዬ > j e
+ይ > j
+ዮ > j o
+ደ > d ɐ
+ዱ > d u
+ዲ > d i
+ዳ > d a
+ዴ > d e
+ድ > d
+ዶ > d o
+ዷ > dʷ a
+ጀ > d͡ʒ ɐ
+ጁ > d͡ʒ u
+ጂ > d͡ʒ i
+ጃ > d͡ʒ a
+ጄ > d͡ʒ e
+ጅ > d͡ʒ
+ጆ > d͡ʒ o
+ጇ > d͡ʒʷ a
+ገ > ɡ ɐ
+ጉ > ɡ u
+ጊ > ɡ i
+ጋ > ɡ a
+ጌ > ɡ e
+ግ > ɡ
+ጎ > ɡ o
+ጠ > tʼ ɐ
+ጡ > tʼ u
+ጢ > tʼ i
+ጣ > tʼ a
+ጤ > tʼ e
+ጥ > tʼ
+ጦ > tʼ o
+ጧ > tʼʷ a
+ጨ > t͡ʃʼ ɐ
+ጩ > t͡ʃʼ u
+ጪ > t͡ʃʼ i
+ጫ > t͡ʃʼ a
+ጬ > t͡ʃʼ e
+ጭ > t͡ʃʼ
+ጮ > t͡ʃʼ o
+ጯ > t͡ʃʼʷ a
+ጰ > pʼ ɐ
+ጱ > pʼ u
+ጲ > pʼ i
+ጳ > pʼ a
+ጴ > pʼ e
+ጵ > pʼ
+ጶ > pʼ o
+ጷ > pʼʷ a
+ጸ > sʼ ɐ
+ጹ > sʼ u
+ጺ > sʼ i
+ጻ > sʼ a
+ጼ > sʼ e
+ጽ > sʼ
+ጾ > sʼ o
+ጿ > sʼʷ a
+ፀ > sʼ ɐ
+ፁ > sʼ u
+ፂ > sʼ i
+ፃ > sʼ a
+ፄ > sʼ e
+ፅ > sʼ
+ፆ > sʼ o
+ፈ > f ɐ
+ፉ > f u
+ፊ > f i
+ፋ > f a
+ፌ > f e
+ፍ > f
+ፎ > f o
+ፏ > fʷ a
+ፐ > p ɐ
+ፑ > p u
+ፒ > p i
+ፓ > p a
+ፔ > p e
+ፕ > p
+ፖ > p o
+ፗ > pʷ a
+ቈ > kʼʷ ɐ
+ቊ > kʼʷ i
+ቋ > kʼʷ a
+ቌ > kʼʷ e
+ቍ > kʼʷ
+ኈ > xʷ ɐ
+ኊ > xʷ i
+ኋ > xʷ a
+ኌ > xʷ e
+ኍ > xʷ
+ኰ > kʷ ɐ
+ኲ > kʷ i
+ኳ > kʷ a
+ኴ > kʷ e
+ኵ > kʷ
+ጐ > ɡʷ ɐ
+ጒ > ɡʷ i
+ጓ > ɡʷ a
+ጔ > ɡʷ e
+ጕ > ɡʷ
+
+[post]
+0 > ɨ / #{C}_{C} | #{C}_#
+// the feminine -t and -st keep together (ንግሥት nɨɡɨst, ስድስቱ sɨdɨstu), else the last consonant is alone (መምክር mɐmkɨr)
+0 > ɨ / {V}{C}_{C}t# | {V}{C}_s(t|tʼ){V} | {V}{C}_n(ɡ|ɡʷ)
+0 > ɨ / {V}{C}{C}_{C}#
+0 > ɨ / (ɨ|ɐ){G}_{C}# | {V}{C}_ʕ#
+0 >> ɨ / {C}{C}_{C}
+
+[stress]
+penult
+
+[num]
+1: አሐዱ
+2: ክልኤቱ
+3: ሠለስቱ
+4: አርባዕቱ
+5: ኀምስቱ
+6: ስድስቱ
+7: ሰብዐቱ
+8: ሰመንቱ
+9: ተስዐቱ
+10: ዐሠርቱ[ ወ>>]
+20: ዕሥራ[ ወ>>]
+30: ሠላሳ[ ወ>>]
+40: አርብዓ[ ወ>>]
+50: ኀምሳ[ ወ>>]
+60: ስድሳ[ ወ>>]
+70: ሰብዓ[ ወ>>]
+80: ሰማንያ[ ወ>>]
+90: ተስዓ[ ወ>>]
+100: ምእት[ ወ>>]
+200: << ምእት[ ወ>>]
+1000: ዐሠርቱ ምእት[ ወ>>]
+2000/100: << ምእት[ ወ>>]
+10000: እልፍ[ ወ>>]
+20000/10000: << እልፍ[ ወ>>]
+
+[clitics]
+ወ ለ በ ዘ
