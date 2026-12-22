@@ -393,7 +393,7 @@ fn run(w: &str, gem: &[bool], out: &mut String) {
             && ((i + 3 == n && fin)
                 || (seg[i + 1].0 == "ɲ" && !seg[i + 1].1 && !seg[i + 1].2.is_empty())
                 || folds(c, seg[i + 1].0)
-                || medial_split(&seg, i, &g)
+                || medial_split(&seg, i, &g, at_stem(&letters, i), ph.last().copied().unwrap_or(""))
                 // R2: a long bare consonant opens a syllable too (ምሽት → mɨʃːɨt), except before a glide (ኢትዮጵያ → itjopʼːja)
                 || (g[i] && !(!seg[i + 1].1 && !seg[i + 1].2.is_empty() && matches!(seg[i + 1].0, "j" | "w")))
                 // R1: a bare consonant before a long one takes ɨ (ሀብታምነት → habtamɨnːət)
@@ -429,6 +429,19 @@ fn run(w: &str, gem: &[bool], out: &mut String) {
     }
 }
 
+/// Is letter `i` the first one behind a preposition (`የ በ ለ ከ`), behind `ባለ ስለ ወደ በየ`, or behind both (`የባለሥልጣን`)?
+fn at_stem(letters: &[char], i: usize) -> bool {
+    let procl = |c: char| PROCLITICS.iter().any(|(p, _)| *p == c);
+    match i {
+        1 => procl(letters[0]),
+        2 | 3 => {
+            (i == 2 || procl(letters[0]))
+                && matches!((letters[i - 2], letters[i - 1]), ('ባ' | 'ስ', 'ለ') | ('ወ', 'ደ') | ('በ' | 'ከ' | 'ለ', 'የ'))
+        }
+        _ => false,
+    }
+}
+
 /// Three consonants between vowels, `V C1 C2 C3V` with `C1` and `C2` bare: where does the `ɨ` go? Either
 /// `VC1.C2ɨ.C3V` (the left-to-right default: `C1` is a coda) or `V.C1ɨC2.C3V` (`C2` is the coda). The split
 /// with the better syllable contact (the larger sonority fall from coda to onset) wins, so `C1` opens with `ɨ`
@@ -438,7 +451,10 @@ fn run(w: &str, gem: &[bool], out: &mut String) {
 /// `ərməǧǧa`: a tie that is not all obstruents stays left to right). Not when a length
 /// flag is set on any of the three (the gemination rules R1/R2 place the vowel then), when `C2` is `ʔ`/`h`
 /// (no coda), or when the pair would fold into an affricate.
-fn medial_split(seg: &[(&str, bool, &str)], i: usize, g: &[bool]) -> bool {
+///
+/// The better contact alone decides at the start of a stem, behind a one-letter preposition or `ባለ` `ስለ` `ወደ`
+/// (`at_stem`); inside a stem see the end of the function. `prev`: the vowel before `C1`.
+fn medial_split(seg: &[(&str, bool, &str)], i: usize, g: &[bool], at_stem: bool, prev: &str) -> bool {
     let long = |k: usize| g.get(k).copied().unwrap_or(false);
     if i + 2 >= seg.len() || long(i) || long(i + 1) || long(i + 2) {
         return false;
@@ -451,7 +467,25 @@ fn medial_split(seg: &[(&str, bool, &str)], i: usize, g: &[bool]) -> bool {
         return false;
     }
     let (s1, s2, s3) = (sonority(c1.0) as i8, sonority(c2.0) as i8, sonority(c3.0) as i8);
-    s2 - s3 > s1 - s2 || (s1 == 1 && s2 == 1 && s3 == 1)
+    let contact = s2 - s3 > s1 - s2 || (s1 == 1 && s2 == 1 && s3 == 1);
+    // a stem that begins with the pair, behind a preposition: የምርጫ jəmɨrtʃʼa, ባለሥልጣን baləsɨltʼan
+    if at_stem {
+        return contact;
+    }
+    // elsewhere the pair is inside a stem. Verbs keep `C1C2ɨC3` (አድርጎ adrɨɡo, ተሰብስቦ təsəbsɨbo, ተመስርቶ
+    // təməsrɨto, like አክብሮ akbɨro), so `C1ɨ` only
+    contact && match c2.0 {
+        "n" | "m" | "w" => true,                 // ሳምንታት samɨntat, አፍንጫ afɨntʃʼa, ህልውና hɨlɨwna
+        "s" | "ʃ" | "tʃʼ" | "dʒ" => c3.0 == "t" && c1.0 != "k", // ንግሥቶች nɨɡɨstotʃ, but አክስቴ aksɨte
+        // እግርጌ ɨɡɨrɡe, ባህርዳር bahɨrdar, but ግብርና ɡɨbrɨna, ትውልዱ tɨwlɨdu
+        "r" | "l" => {
+            (matches!(c1.0, "h" | "w") || matches!(prev, "ɨ" | "i") || matches!(c3.0, "w" | "j"))
+                && c3.0 != "h"
+                && (c2.0, c3.0) != ("r", "n")
+                && (c1.0, prev) != ("w", "ɨ")
+        }
+        _ => false,
+    }
 }
 
 /// Where a length mark may stand: not word-initial, not on a vowel carrier,
