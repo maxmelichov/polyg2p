@@ -5,7 +5,8 @@
 name = Karakalpak
 alias = qaraqalpaq kaa-latn kaa-uz
 script = Latn
-status = unmeasured
+gold = wikt_kaa
+status = indicative
 decimal = pútin
 minus = minus
 

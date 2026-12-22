@@ -4,7 +4,7 @@ Rule file `data/rules/gag.rules`: standard Gagauz, Latin alphabet of 1996. Doubl
 word-initial e o ö ü (`je wo jø jy`), `c ɟ` for k g next to front vowels, `ɫ` in back words, final devoicing of b d c g, final stress
 with question words on the first syllable.
 
-There is no WikiPron list; the reference is Wiktionary (Wiktextract, CC BY-SA, evaluation only). Status `indicative`. 2026-12-22,
+There is no WikiPron list; the reference is Wiktionary (Wiktextract, CC BY-SA, evaluation only). The header names the shared list `wikt_gag`. 2026-12-22,
 espeak-ng has no voice:
 
 | set | n | polyg2p broad acc / PER | polyg2p lang acc / PER | stress |

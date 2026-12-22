@@ -5,6 +5,7 @@
 name = Southern Altai
 alias = altai altay gorno-altai alt-ru
 script = Cyrl
+gold = wikt_alt
 status = indicative
 minus = минус
 

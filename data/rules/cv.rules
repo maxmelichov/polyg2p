@@ -8,7 +8,7 @@
 name = Chuvash
 alias = chv cv-ru
 script = Cyrl
-status = indicative
+gold = wikt_cv
 decimal = пӗтӗм
 minus = минус
 

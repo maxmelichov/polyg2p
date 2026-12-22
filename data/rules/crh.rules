@@ -5,7 +5,8 @@
 name = Crimean Tatar
 alias = crimean-tatar crh-latn crh-ua crh-latn-ua
 script = Latn
-status = unmeasured
+gold = wikt_crh
+status = indicative
 dotless_i = yes
 decimal = bütün
 minus = minus

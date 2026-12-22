@@ -6,6 +6,7 @@
 name = Khakas
 alias = khakass xakas kjh-ru
 script = Cyrl
+gold = wikt_kjh
 status = indicative
 minus = минус
 

@@ -3,7 +3,7 @@
 Rule file `data/rules/alt.rules`: Cyrillic, from the published phoneme table; к г are `q ɣ` in back-vowel words, ј is `dʲ`, doubled vowels
 are long, stress is final.
 
-Gold: the 53 Southern Altai words of Wiktionary with a transcription (Wiktextract dump, CC BY-SA, evaluation only), 2026-12-22:
+Gold: the 53 Southern Altai words of Wiktionary with a transcription (`wikt_alt`, CC BY-SA, evaluation only), 2026-12-22:
 **indicative** only. espeak-ng has no voice.
 
 | set | n | polyg2p broad acc / PER | polyg2p lang acc / PER |

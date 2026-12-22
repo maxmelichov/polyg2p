@@ -6,7 +6,7 @@
 name = Gagauz
 alias = gagauz gag-md
 script = Latn
-status = indicative
+gold = wikt_gag
 dotless_i = yes
 decimal = bütün
 minus = minus
