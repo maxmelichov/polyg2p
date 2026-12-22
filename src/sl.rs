@@ -372,7 +372,7 @@ fn render(c: &[char], clitic: bool) -> String {
 pub fn join(_outs: &mut [Out]) {}
 
 const ONES: [&str; 20] = [
-    "nič", "ena", "dve", "tri", "štiri", "pet", "šest", "sedem", "osem", "devet", "deset", "enajst", "dvanajst",
+    "nič", "ena", "dva", "tri", "štiri", "pet", "šest", "sedem", "osem", "devet", "deset", "enajst", "dvanajst",
     "trinajst", "štirinajst", "petnajst", "šestnajst", "sedemnajst", "osemnajst", "devetnajst",
 ];
 const TENS: [&str; 10] = ["", "", "dvajset", "trideset", "štirideset", "petdeset", "šestdeset", "sedemdeset", "osemdeset", "devetdeset"];
@@ -412,6 +412,11 @@ pub fn cardinal(n: u128) -> Vec<String> {
                 out.push(format!("ena {one}").replace("ena milijon", "en milijon"));
             } else {
                 below_1000(g, &mut out);
+                // dve milijardi, dva milijona
+                if g % 100 == 2 && one == "milijarda" {
+                    out.pop();
+                    out.push("dve".into());
+                }
                 out.push(if g % 100 == 2 { two } else if (3..=4).contains(&(g % 100)) { few } else { many }.to_string());
             }
             rest %= div;
@@ -475,7 +480,7 @@ mod tests {
 
     #[test]
     fn numbers() {
-        assert_eq!(crate::num::cardinal(2025, Lang::Sl).join(" "), "dve tisoč petindvajset");
+        assert_eq!(crate::num::cardinal(2025, Lang::Sl).join(" "), "dva tisoč petindvajset");
         assert!(!p("1000000000000000000000").is_empty());
     }
 }
