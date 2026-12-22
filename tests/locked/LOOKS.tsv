@@ -35,3 +35,5 @@
 2026-12-22	kaikki.org Santali (Wiktionary IPA) words sha256%5==0	1056ee455a2c8426d67d69f70ca847e3cdc4b25d768939ab0e4168d3c1962b6b	-	-	rule file sat: polyg2p broad acc 92.0% PER 2.6%; polyg2p lang acc 92.0% PER 2.6% (n 88)
 2026-12-22	kaikki.org Manipuri (Wiktionary IPA) words sha256%5==0	1dc3f42caaa875b4dc235f9ea0dfa71792c15e8feec55b87ac0f9eff85587ebf	-	-	rule file mni: polyg2p broad acc 43.2% PER 19.4%; polyg2p lang acc 91.9% PER 2.2% (n 74)
 2026-12-22	div_thaa_broad words sha256%5==0	2d9f228c724585f3205c04cb841d9f1ab936e11699ca8a0f9f0a1f1ba0b9335c	-	-	rule file dv: polyg2p broad acc 57.9% PER 13.7%; polyg2p lang acc 97.6% PER 1.0% (n 328)
+2026-12-22	wikt_mai words sha256%5==0	5ea7840fd1c71e6e0da6715772f4beed4a081fb6d680f63a23b50625591bd5eb	-	-	rule file mai: polyg2p broad acc 46.5% PER 17.0%; polyg2p lang acc 58.1% PER 14.2% (n 43)
+2026-12-22	syl_sylo_broad words sha256%5==0	3350d139c0c03d3b1602e4aab2ef7ad53277facac046b932d24407275117ba3e	-	-	rule file syl: polyg2p broad acc 65.3% PER 17.3%; polyg2p lang acc 84.7% PER 5.4% (n 72)
