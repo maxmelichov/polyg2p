@@ -21,9 +21,9 @@ def looks():
     out = collections.defaultdict(list)
     for line in (ROOT / "tests/locked/LOOKS.tsv").read_text(encoding="utf-8").splitlines():
         m = re.search(r"rule file ([a-z0-9-]+):? (.*)", line)
-        if not m:
+        if not m or "part of the row above" in line:  # a score on some of the words of another row
             continue
-        g = {"gold": line.split("\t")[1].split(" words ")[0]}
+        g = {"gold": line.split("\t")[1].split(" words ")[0], "sha": line.split("\t")[2]}
         for who in ("polyg2p", "espeak"):
             for kind in ("broad", "lang"):  # the notation-folded score replaces the broad one
                 k = re.search(rf"{who} {kind}(?: \S+)? acc ([\d.]+)% PER ([\d.]+)%", m[2])
@@ -42,7 +42,7 @@ def main():
         c, h = p.stem, header(p)
         st = h.get("status", "measured")
         page = f"[{c}](results/{c}.md)" if (ROOT / f"docs/results/{c}.md").exists() else ""
-        g = seen[c][-1] if seen.get(c) else {}
+        g = next(x for x in seen[c] if x["sha"] == seen[c][-1]["sha"]) if seen.get(c) else {}  # first look at the latest word list
         acc, per = g.get("polyg2p", ("", ""))
         e = g.get("espeak", ("", ""))[0]
         twice = " ²" if len(seen.get(c, [])) > 1 else ""
@@ -60,7 +60,7 @@ def main():
         "apart while the rules were written and scored once. Notation differences are folded by `tools/collapse_<code>.py` where it exists. "
         "All words count the same. An empty espeak-ng column means it has no voice for the language or was not scored.",
         "",
-        "² Scored twice: the rules changed after the first look, so this number is slightly optimistic.",
+        "² Scored more than once (the same words again after a change, or another word list): the first score on the latest list. Every score is in tests/locked/LOOKS.tsv.",
     ]
     text = {
         "measured": "At least 50 test words.",
