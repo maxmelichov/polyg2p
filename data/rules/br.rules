@@ -1,0 +1,284 @@
+// Breton in the unified spelling (peurunvan), the KLT standard (Leon, Treger, Kernev): stress on the second-last syllable,
+// a stressed vowel is long before one voiced consonant or l n r, short before p t k s ch f m and double consonants,
+// final b d g z zh j are voiceless, final v is w, zh = z.
+// Sources: Wikipedia "Breton language" (phonology, table of letters and dialects); I. Press, A Grammar of Modern Breton
+// (1986); R. Hemon, Grammaire bretonne; F. Favereau, Grammaire du breton contemporain (1997).
+// Vowels before n in the same word are slightly nasal in all dialects; this is not written, only ñ gives a nasal vowel.
+name = Breton
+alias = bre br-fr
+script = Latn
+gold = bre_latn_broad
+status = indicative
+decimal = skej
+minus = nemet
+
+[classes]
+V = a e i o u y â ê î ô û ù ü é è
+C = b c d f g h j k l m n p q r s t v w x z ħ ŝ
+SV = a ɛ i ɔ y u œ e o
+LV = aː eː iː oː yː uː øː eː oː
+K = p b t d k ɡ f v s z ʃ ʒ x ɣ h m n ɲ ŋ l r w ɥ j ʎ nː lː rː mː
+// consonants before which a stressed vowel is long
+NV = ã ẽ ĩ ɔ̃ ỹ œ̃ ũ
+LC = b d ɡ v z ʒ ɣ l r n
+
+[pre]
+’ > '
+c'h > ħ
+' > 0
+ch > ŝ
+zh > z
+h > 0 / {V}_{V}
+// one syllable: long before a written b d g z zh j ħ l n r, and in mat, brec'h
+0 > ː / #{C}*(a|e|i|o|u|eu|ou|oa|oe|ao|ae)_[bdgzjħlnr]#
+
+[map]
+a > a
+â > ˈaː
+e > ɛ
+ê > ˈɛː
+é > e
+è > ɛ
+i > i
+i > i / _ez# | _ezo | _eza | #{C}+_{V}{C}*# | #d_{V} | #{C}+_où# | #sk_
+i > j / {V}_ | _{V}
+o > ɔ
+ô > ˈoː
+u > y
+û > ˈyː
+ù > u
+ü > y
+y > j
+aː > aː
+eː > eː
+iː > iː
+oː > oː
+uː > yː
+euː > øː
+ouː > uː
+oaː > w aː
+oeː > w eː
+aoː > ɔː
+aeː > ɛː
+// vowel groups
+aa > ˈaː
+ae > ɛː
+ai > a j
+ao > ɔː
+ao > a w / _{V}
+aou > ɔ w
+ei > ɛ j
+eo > ɛ w
+eu > œ
+eeu > ɛ w
+eü > ɛ y
+oa > w a
+oe > w ɛ
+ou > u
+où > u
+ou > w / _e{C} | {V}_
+ui > ɥ i
+aoù > a u
+eoù > ɛ u
+// nasal vowels
+añ > ã
+eñ > ẽ
+iñ > ĩ
+oñ > ɔ̃
+uñ > ỹ
+euñ > œ̃
+ouñ > ũ
+aoñ > ɔ̃
+oañ > w ã
+iañ > j ã
+eiñ > ɛ̃ j
+ñ > n
+// consonants
+b > b
+bb > b
+c > k
+ŝ > ʃ
+d > d
+dd > d
+f > f
+ff > f
+g > ɡ
+gn > ɲ
+ign > ɲ / {V}_
+gn > ɡ n / #_
+h > h
+h > 0 / {C}_ | _#
+ħ > x
+ħ > ɣ / {V}_{V} | {V}_i{V} | [rl]_{V} | m_l
+j > ʒ
+k > k
+kk > k
+l > l
+ll > lː
+lh > ʎ
+ilh > ʎ / {V}_
+ilh > i ʎ
+m > m
+mm > mː
+n > n
+n > ŋ / _[kg]
+nn > nː
+p > p
+pp > p
+q > k
+r > r
+rr > rː
+s > s
+ss > s
+t > t
+tt > t
+v > v
+v > w / _# | ñ_# | {V}_[nħ]
+v > w / z_#
+w > w
+x > k s
+z > z
+z > 0 / _v#
+
+[post]
+// voiced at the end only in writing
+b > p / _# | _[ptks]
+d > t / _# | _[ptks]
+ɡ > k / _# | _[ptks]
+z > s / _# | _[ptks]
+ʒ > ʃ / _#
+
+[stress]
+penult
+
+[final]
+ˈ{SV} > ˈ{LV} / _{LC}{SV} | _{LC}{NV} | _{SV} | _{NV}
+ˈ{SV} > ˈ{LV} / #{K}*_#
+ˈaː > ˈɑː
+ˈ{NV} > ˈ{NV}ː / _v{SV}
+nː > n
+lː > l
+rː > r
+mː > m
+
+[clitics]
+an ar al un ur ul ha hag da ez e o ma va na ne pa ra a eus gant war evit hon hor he ho en er el am az zo eo se me te ni hi int d'an d'ar
+
+[words]
+// silent h
+holl ˈɔl
+hon ɔn
+hor ɔr
+ho o
+he e
+hol ɔl
+ha a
+hag aɡ
+hi i
+// u in the article is œ in Leon and Treger, a of "gant" keeps n
+un œn
+ur œr
+ul œl
+zo zo
+eus øs
+ez ɛz
+drouk drˈuːk
+kenavo kɛnavˈoː
+evit evˈit
+nemet nemˈɛt
+ivez ˈiːve
+gwelloc'h ɡwˈɛlɔx
+
+[num]
+%m
+0: mann
+1: unan
+2: daou
+3: tri
+4: pevar
+5: pemp
+6: c'hwec'h
+7: seizh
+8: eizh
+9: nav
+10: dek
+11: unnek
+12: daouzek
+13: trizek
+14: pevarzek
+15: pemzek
+16: c'hwezek
+17: seitek
+18: triwec'h
+19: naontek
+20: ugent
+21: >> warn ugent
+30: tregont
+31: >> ha tregont
+40: daou ugent
+41: >> ha daou ugent
+50: hanter kant
+51: >> hag hanter kant
+60/20: >> ha tri ugent
+80/20: >> ha pevar ugent
+100: kant[ >>]
+200: <%c< c'hant[ >>]
+500: <%c< kant[ >>]
+900: nav c'hant[ >>]
+1000: mil[ >>]
+2000: daou vil[ >>]
+3000: <%c< mil[ >>]
+1000000: ur milion[ >>]
+2000000: daou vilion[ >>]
+3000000: <%c< milion[ >>]
+1000000000: ur miliard[ >>]
+2000000000: daou viliard[ >>]
+3000000000: <%c< miliard[ >>]
+%c
+0: =%m=
+
+[symbols]
+% = dre gant
+& = ha
++ = ha
+= = a zo par da
+€ = euro
+$ = dollar
+£ = lur
+° = derez
+@ = da
+
+[abbrev]
+h.a = hag all
+sk = da skouer
+niv = niverenn
+p = pajenn
+
+// names as in the French alphabet, with the Breton ones where they differ
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = e
+f = ɛf
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = we
+x = iks
+y = je
+z = zɛd
