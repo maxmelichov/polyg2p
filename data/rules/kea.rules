@@ -1,0 +1,154 @@
+// Cape Verdean Creole (Santiago) in the official alphabet ALUPEC (1998, 2009).
+// Sources: Veiga, Diskrison Strutural di Lingua Kabuverdianu (1982) and Dicionario Caboverdiano-Portugues (2011); Quint, Grammaire de la
+// langue cap-verdienne (2000); Baptista, The Syntax of Cape Verdean Creole (2002), ch. 1; Lang, "Santiago Creole" (APiCS); Wikipedia
+// "Cape Verdean Creole", "ALUPEC". The number words follow Quint and Lang.
+// tx t͡ʃ, dj d͡ʒ, x ʃ, j ʒ, lh ʎ, nh ɲ, n̈ ŋ, rr r; a vowel + n in the coda is nasal; é ó are open, ê ô and plain e o closed;
+// a is ɐ without stress. Stress: penult after a vowel, last after a consonant, else the accent; the verbs, stressed on the last syllable
+// in dictionaries and on the root in the Santiago present, are read by the general rule. The pronoun N is a syllabic n.
+name = Cape Verdean Creole
+alias = kea-cv kabuverdianu
+status = indicative
+script = Latn
+gold = wikt_kea
+decimal = vírgula
+minus = ménus
+
+[classes]
+V = a e i o u á é ê í ó ô ú â
+C = b d f g j k l m n p r s t v x z
+K = p b t d k ɡ f v s z ʃ ʒ t͡ʃ d͡ʒ m n ŋ ɲ ʎ l r ɾ h
+
+[map]
+a > a
+á > ˈa
+â > ˈɐ
+an > ã / _{C} | _#
+án > ˈã / _{C} | _#
+b > b
+d > d
+dj > d͡ʒ
+e > e
+é > ˈɛ
+ê > ˈe
+en > ẽ / _{C} | _#
+én > ˈẽ / _{C} | _#
+f > f
+g > ɡ
+h > h
+i > i
+i > j / [aeouáéêóôú]_ | {C}_[aáoóôeéêuú]
+í > ˈi
+in > ĩ / _{C} | _#
+ín > ˈĩ / _{C} | _#
+j > ʒ
+k > k
+l > l
+lh > ʎ
+m > m
+n > n
+nh > ɲ
+n̈ > ŋ
+o > o
+ó > ˈɔ
+ô > ˈo
+on > õ / _{C} | _#
+ón > ˈõ / _{C} | _#
+p > p
+r > ɾ
+rr > r
+s > s
+t > t
+tx > t͡ʃ
+u > u
+u > w / [aeioáéêíóô]_ | [kg]_[aeioáéêíóô]
+ú > ˈu
+un > ũ / _{C} | _#
+ún > ˈũ / _{C} | _#
+v > v
+x > ʃ
+z > z
+c > k
+ç > s
+y > j
+' > 0
+
+[stress]
+-1 / _[jw]?{K}+#
+-1 / _[jw]#
+penult
+
+[final]
+%a > %ɐ
+%ã > %ɐ̃
+ã > ɐ̃
+
+[words]
+n n
+e e
+é ˈɛ
+kriolu kɾiˈolu
+ka kɐ
+nhu ɲu
+pamodi pɐmˈodi
+
+[clitics]
+n u e nu bu nhos es a di na ku ta sta ki pa pe si se nha bo un kel kes
+
+[num]
+0: zéru
+1: un
+2: dos
+3: tres
+4: kuátu
+5: sinku
+6: sax
+7: séti
+8: oitu
+9: nóvi
+10: dés
+11: ónzi
+12: dózi
+13: trézi
+14: katórzi
+15: kinzi
+16: dizasax
+17: dizaséti
+18: dizoitu
+19: dizanóvi
+20: vinti
+21: vinti i >>
+30: trinta
+31: trinta i >>
+40: korénta
+41: korénta i >>
+50: sinkuénta
+51: sinkuénta i >>
+60: sasénta
+61: sasénta i >>
+70: saténta
+71: saténta i >>
+80: oiténta
+81: oiténta i >>
+90: novénta
+91: novénta i >>
+100: sen
+101: séntu i >>
+200: duzéntus[ i >>]
+300: trezéntus[ i >>]
+400: kuatuséntus[ i >>]
+500: kinhéntus[ i >>]
+600: saiséntus[ i >>]
+700: setiséntus[ i >>]
+800: oituséntus[ i >>]
+900: noviséntus[ i >>]
+1000: mil[ i >>]
+2000: << mil[ i >>]
+1000000: un milhon[ i >>]
+2000000: << milhon[ i >>]
+
+[symbols]
+% = pursentu
+& = i
++ = más
+€ = éuru
+$ = skudu
