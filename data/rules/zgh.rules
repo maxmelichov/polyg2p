@@ -5,6 +5,7 @@
 name = Standard Moroccan Amazigh
 alias = zgh amazigh
 script = Tfng
+thousands = .
 gold = tzm_tfng_broad
 
 [map]

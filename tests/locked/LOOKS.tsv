@@ -40,3 +40,5 @@
 2026-12-22	/Users/maxm/.cache/polyg2p-wt/bench/semitic/tig_ipa.tsv words sha256%5==0	b6f3644a7e01194810c7e4a186d1b7561a2da439a620e83f065f522fc0e7f1ab	-	-	rule file tig: polyg2p broad acc 71.4% PER 14.3%; polyg2p lang acc 71.4% PER 10.0% (n 7)
 2026-12-22	wikt_kab words sha256%5==0	41ff5abcbea29be0d8d1a3ca0c3f6f57bb83e46ea00324cc5ab14e922cb1f9e2	-	-	rule file kab: polyg2p broad acc 48.3% PER 16.0%; polyg2p lang acc 98.3% PER 0.4% (n 60)
 2026-12-22	shi_latn_broad words sha256%5==0	cc40e95c35259fe99b899b8df0d26c12a0182029f70aeed25dfec119ee246d43	-	-	rule file shi: polyg2p broad acc 83.0% PER 4.7%; polyg2p lang acc 95.0% PER 1.2% (n 100)
+2026-12-22	tzm_tfng_broad words sha256%5==0	29d31b0430a190e3cd7f865ca08869a7b8cd3745eb51bd40785b94281bc053d5	-	-	rule file zgh: polyg2p broad acc 63.5% PER 18.1%; polyg2p lang acc 99.2% PER 0.2% (n 126)
+2026-12-22	tzm_tfng_narrow words sha256%5==0	29d31b0430a190e3cd7f865ca08869a7b8cd3745eb51bd40785b94281bc053d5	-	-	rule file tzm: polyg2p broad acc 72.2% PER 13.7%; polyg2p lang acc 98.4% PER 0.4% (n 126)
