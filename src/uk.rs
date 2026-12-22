@@ -5,9 +5,12 @@
 //! voicing and softness assimilation, the з-/роз- sibilant clusters) are all
 //! here. What spelling does not give is the stress, which is lexical and
 //! mobile. It comes from, in order: a built-in table of function words and
-//! numerals, the optional lexicon `uk.lex` (CC BY-SA data pack, loaded from
-//! `$POLYG2P_DATA`), ending statistics (`data/uk_suffix.tsv`, aggregate counts
-//! derived from Wiktionary), and finally the penultimate syllable.
+//! numerals, the stress lexicon `uk_accents.lex` (2.78 M forms from
+//! lang-uk/ukrainian-word-stress, MIT; `tools/uk_build_lex.py`; in the wheel), a
+//! table of common words, ending statistics (`data/uk_suffix.tsv`), and finally
+//! the penultimate syllable. A form the lexicon gives several stresses (`води́` of
+//! the water, `во́ди` waters) is settled by `join`: a small context model
+//! (`data/uk_ctx.bin`, `tools/uk_ctx_train.py`), a preposition rule for pronouns.
 //!
 //! Notation follows espeak-ng's `uk` voice: vowels `a o u ɛ ɪ iː`, `β` for в in
 //! every position, `h` for г, `t̪` for т (`d̪` when voiced by assimilation),
@@ -31,6 +34,9 @@ const HOMOGRAPH_TSV: &str = include_str!("../data/uk_homograph_fix.tsv");
 /// `tools/uk_exceptions.py`). The homograph pins above win over it.
 const EXCEPTIONS_TSV: &str = include_str!("../data/uk_stress_exceptions.tsv");
 
+/// Hashed weights of the context model (`tools/uk_ctx_train.py`): bits (u32), scale (f32), 2^bits i8.
+const CTX: &[u8] = include_bytes!("../data/uk_ctx.bin");
+
 pub const IMPLEMENTED: bool = true;
 pub const DECIMAL: &str = "кома";
 /// Names of the Latin letters a..z, for spelling acronyms (NATO, USA).
@@ -48,9 +54,9 @@ const ABBREV: &[(&str, &str)] = &[
 /// Proclitics espeak reads without a stress mark.
 const CLITICS: &[&str] = &["в", "з", "й", "ж", "б", "у"];
 
-/// Stress (vowel index from the end) of function words, numerals and other
-/// frequent words whose stress the ending statistics get wrong. Hand-written.
-const STRESS_TABLE: &[(&str, u8)] = &[
+/// Stress (vowel index from the end) of pronouns, adverbs, particles, auxiliaries and numerals. Hand-written; read before
+/// the lexicon, which lists rare readings beside some of them (`я́ка` of a yak).
+const CLOSED: &[(&str, u8)] = &[
     // pronouns
     ("мене", 0), ("мені", 0), ("тебе", 0), ("тобі", 0), ("себе", 0), ("собі", 0), ("його", 0), ("йому", 0),
     ("нього", 1), ("ньому", 1), ("вона", 0), ("вони", 0), ("воно", 0), ("вона", 0), ("нами", 1), ("вами", 1),
@@ -85,25 +91,6 @@ const STRESS_TABLE: &[(&str, u8)] = &[
     ("менш", 0), ("найбільш", 0), ("сьогодні", 1), ("вчора", 1), ("учора", 1), ("завтра", 1), ("ранок", 1),
     ("спочатку", 1), ("нарешті", 1), ("поки", 1), ("доки", 1), ("відразу", 1), ("одразу", 1), ("зараз", 1),
     ("ось", 0), ("осьде", 1), ("оце", 0), ("отак", 0), ("так", 0), ("отож", 0), ("авжеж", 0), ("ага", 0),
-    ("дякую", 2), ("будь", 0), ("ласка", 1), ("добридень", 1), ("вітаю", 1), ("привіт", 0), ("вибач", 1),
-    ("пане", 1), ("пані", 1), ("люди", 1), ("людей", 0), ("людям", 1), ("людини", 1), ("людина", 1),
-    ("дітей", 0), ("діти", 1), ("дітям", 1), ("гроші", 1), ("грошей", 1), ("років", 0), ("роки", 0),
-    ("року", 1), ("рік", 0), ("разів", 0), ("рази", 0), ("разу", 1), ("часу", 1), ("часи", 0), ("часів", 0),
-    ("країна", 1), ("країни", 1), ("країні", 1), ("країну", 1), ("країн", 0), ("держава", 1), ("місто", 1),
-    ("міста", 1), ("міст", 0), ("голова", 0), ("голови", 0), ("голову", 2), ("життя", 0), ("життю", 0),
-    ("робота", 1), ("роботи", 1), ("роботу", 1), ("робіт", 0), ("слово", 1), ("слова", 1), ("слів", 0),
-    ("сказав", 0), ("сказала", 1), ("сказали", 1), ("каже", 1), ("кажуть", 1), ("казав", 0), ("казала", 1),
-    ("знаю", 1), ("знає", 1), ("знаєш", 1), ("знають", 1), ("знав", 0), ("знала", 1), ("думаю", 2),
-    ("думає", 2), ("думають", 2), ("хотів", 0), ("хотіла", 1), ("хотіли", 1), ("пішов", 0), ("пішла", 0),
-    ("прийшов", 0), ("прийшла", 0), ("прийшли", 0), ("дати", 1), ("дала", 0), ("дали", 0), ("взяти", 1),
-    ("взяв", 0), ("взяла", 0), ("взяли", 1), ("стати", 1), ("став", 0), ("стала", 1), ("стали", 1),
-    ("нова", 0), ("нове", 0), ("нові", 0), ("новий", 0), ("нового", 1), ("нових", 0), ("новим", 0),
-    ("стара", 0), ("старе", 0), ("старі", 0), ("старий", 0), ("старого", 1), ("мала", 1), ("малі", 0),
-    ("малий", 0), ("велика", 1), ("велике", 1), ("великі", 1), ("великий", 1), ("великого", 2),
-    ("українська", 1), ("українське", 1), ("українські", 1), ("український", 1), ("українською", 2),
-    ("українців", 1), ("українці", 1), ("україна", 1), ("україни", 1), ("україні", 1), ("україну", 1),
-    ("україною", 2), ("київ", 1), ("києва", 2), ("києві", 2), ("львів", 0), ("львові", 1), ("одеса", 1),
-    ("харків", 1), ("дніпро", 0), ("донецьк", 0), ("європа", 1), ("європи", 1), ("росія", 1), ("росії", 1),
     // numerals
     ("нуль", 0), ("один", 0), ("два", 0), ("дві", 0), ("три", 0), ("чотири", 1), ("шість", 0), ("сім", 0),
     ("вісім", 1), ("десять", 1), ("одинадцять", 1), ("дванадцять", 1), ("тринадцять", 1), ("чотирнадцять", 1),
@@ -195,6 +182,29 @@ const STRESS_TABLE: &[(&str, u8)] = &[
     ("відповідає", 1), ("відповів", 0), ("відповіла", 0), ("рішення", 2), ("рішень", 1), ("вирішив", 2),
 ];
 
+/// Other frequent words whose stress the ending statistics get wrong. Hand-written; read after the lexicon.
+const COMMON: &[(&str, u8)] = &[
+    ("дякую", 2), ("будь", 0), ("ласка", 1), ("добридень", 1), ("вітаю", 1), ("привіт", 0), ("вибач", 1),
+    ("пане", 1), ("пані", 1), ("люди", 1), ("людей", 0), ("людям", 1), ("людини", 1), ("людина", 1),
+    ("дітей", 0), ("діти", 1), ("дітям", 1), ("гроші", 1), ("грошей", 1), ("років", 0), ("роки", 0),
+    ("року", 1), ("рік", 0), ("разів", 0), ("рази", 0), ("разу", 1), ("часу", 1), ("часи", 0), ("часів", 0),
+    ("країна", 1), ("країни", 1), ("країні", 1), ("країну", 1), ("країн", 0), ("держава", 1), ("місто", 1),
+    ("міста", 1), ("міст", 0), ("голова", 0), ("голови", 0), ("голову", 2), ("життя", 0), ("життю", 0),
+    ("робота", 1), ("роботи", 1), ("роботу", 1), ("робіт", 0), ("слово", 1), ("слова", 1), ("слів", 0),
+    ("сказав", 0), ("сказала", 1), ("сказали", 1), ("каже", 1), ("кажуть", 1), ("казав", 0), ("казала", 1),
+    ("знаю", 1), ("знає", 1), ("знаєш", 1), ("знають", 1), ("знав", 0), ("знала", 1), ("думаю", 2),
+    ("думає", 2), ("думають", 2), ("хотів", 0), ("хотіла", 1), ("хотіли", 1), ("пішов", 0), ("пішла", 0),
+    ("прийшов", 0), ("прийшла", 0), ("прийшли", 0), ("дати", 1), ("дала", 0), ("дали", 0), ("взяти", 1),
+    ("взяв", 0), ("взяла", 0), ("взяли", 1), ("стати", 1), ("став", 0), ("стала", 1), ("стали", 1),
+    ("нова", 0), ("нове", 0), ("нові", 0), ("новий", 0), ("нового", 1), ("нових", 0), ("новим", 0),
+    ("стара", 0), ("старе", 0), ("старі", 0), ("старий", 0), ("старого", 1), ("мала", 1), ("малі", 0),
+    ("малий", 0), ("велика", 1), ("велике", 1), ("великі", 1), ("великий", 1), ("великого", 2),
+    ("українська", 1), ("українське", 1), ("українські", 1), ("український", 1), ("українською", 2),
+    ("українців", 1), ("українці", 1), ("україна", 1), ("україни", 1), ("україні", 1), ("україну", 1),
+    ("україною", 2), ("київ", 1), ("києва", 2), ("києві", 2), ("львів", 0), ("львові", 1), ("одеса", 1),
+    ("харків", 1), ("дніпро", 0), ("донецьк", 0), ("європа", 1), ("європи", 1), ("росія", 1), ("росії", 1),
+];
+
 /// Lexicon + ending statistics, loaded once.
 struct Res {
     /// ending -> stress index from the end
@@ -227,10 +237,9 @@ fn res() -> &'static Res {
         let stem = load_table(STEM_TSV);
         let mut fix = load_table(EXCEPTIONS_TSV);
         fix.extend(load_table(HOMOGRAPH_TSV));
-        // the optional stress lexicon lives in the data pack next to it.lex etc.
+        // uk.lex: the older optional pack
         let lex = crate::data_dir()
-            .map(|d| d.join("uk.lex"))
-            .filter(|p| p.exists())
+            .and_then(|d| ["uk_accents.lex", "uk.lex"].map(|f| d.join(f)).into_iter().find(|p| p.exists()))
             .and_then(|p| Lexicon::open(&p).ok());
         Res { suffix, stem, lex, fix }
     })
@@ -249,25 +258,18 @@ fn stress_from_end(lw: &str, nv: usize) -> usize {
         return 0;
     }
     let r = res();
-    if let Some(&st) = r.fix.get(lw) {
-        if (st as usize) < nv {
-            return st as usize;
-        }
+    let listed = |t: &[(&str, u8)]| t.iter().find(|(w, _)| *w == lw).map(|&(_, st)| st as usize).filter(|&st| st < nv);
+    if let Some(st) = listed(CLOSED) {
+        return st;
     }
-    if let Some(&(_, st)) = STRESS_TABLE.iter().find(|(w, _)| *w == lw) {
-        if (st as usize) < nv {
-            return st as usize;
-        }
+    if let Some(v) = r.lex.as_ref().and_then(|l| l.get(lw))
+        && let Ok(st) = v.split(',').next().unwrap_or(v).parse::<usize>()
+        && st < nv
+    {
+        return st;
     }
-    if let Some(l) = &r.lex {
-        if let Some(v) = l.get(lw) {
-            let first = v.split(',').next().unwrap_or(v);
-            if let Ok(st) = first.parse::<usize>() {
-                if st < nv {
-                    return st;
-                }
-            }
-        }
+    if let Some(st) = r.fix.get(lw).map(|&st| st as usize).filter(|&st| st < nv).or_else(|| listed(COMMON)) {
+        return st;
     }
     // reflexive verbs: the base verb's ending decides when the -ся form is unknown
     if let Some(base) = lw.strip_suffix("ся").or_else(|| lw.strip_suffix("сь")) {
@@ -394,40 +396,40 @@ fn latin_to_cyr(c: char) -> &'static str {
     }
 }
 
-/// Phonemize one lower-case word (no context).
-pub fn word(lw: &str) -> String {
-    let norm: String = lw
-        .chars()
-        .map(|c| match c {
-            '’' | 'ʼ' | '`' => '\'',
-            'ё' => 'е',
-            'ы' => 'и',
-            'э' => 'е',
-            'ъ' => '\'',
-            _ => c,
-        })
-        .collect();
-    // hyphenated compounds: each part keeps its own stress (будь-який, по-перше)
-    if norm.contains('-') {
-        let parts: Vec<String> = norm.split('-').filter(|p| p.chars().any(char::is_alphabetic)).map(word).collect();
-        return parts.concat();
-    }
-    let mut clean = String::with_capacity(norm.len());
-    for c in norm.chars() {
-        if is_cyr(c) || c == 'ь' || c == '\'' {
-            clean.push(c);
-        } else if c.is_ascii_alphabetic() {
-            clean.push_str(latin_to_cyr(c));
+/// The letters the rules know: apostrophe variants, foreign Cyrillic and Latin letters mapped, the rest dropped.
+fn clean(lw: &str) -> String {
+    let mut out = String::with_capacity(lw.len());
+    for c in lw.chars() {
+        match c {
+            '’' | 'ʼ' | '`' | 'ъ' => out.push('\''),
+            'ё' | 'э' => out.push('е'),
+            'ы' => out.push('и'),
+            _ if is_cyr(c) || matches!(c, 'ь' | '\'' | '-') => out.push(c),
+            _ if c.is_ascii_alphabetic() => out.push_str(latin_to_cyr(c)),
+            _ => {}
         }
     }
-    let clean = clean.trim_matches('\'').to_string();
+    out.trim_matches('\'').to_string()
+}
+
+fn vowels(w: &str) -> usize {
+    w.chars().filter(|&c| is_vowel_letter(c)).count()
+}
+
+/// Phonemize one lower-case word (no context).
+pub fn word(lw: &str) -> String {
+    let clean = clean(lw);
+    // hyphenated compounds: each part keeps its own stress (будь-який, по-перше)
+    if clean.contains('-') {
+        return clean.split('-').filter(|p| !p.is_empty()).map(word).collect();
+    }
     if clean.chars().all(|c| !is_cyr(c)) {
         return String::new();
     }
     if let Some(&(_, full)) = ABBREV.iter().find(|(a, _)| *a == clean) {
         return word(full);
     }
-    let nv = clean.chars().filter(|&c| is_vowel_letter(c)).count();
+    let nv = vowels(&clean);
     let st = stress_from_end(&clean, nv);
     let level = if nv == 1 && CLITICS.contains(&clean.as_str()) { 0 } else { 2 };
     realize(&clean, nv, st, level)
@@ -698,7 +700,100 @@ fn render(segs: &[Seg]) -> String {
     out
 }
 
-pub fn join(_outs: &mut [Out]) {}
+/// Prepositions, for the stress of the pronoun after them.
+const PREPOSITIONS: &[&str] = &[
+    "без", "біля", "в", "від", "для", "до", "з", "за", "задля", "заради", "замість", "зі", "із", "коло", "край", "крім", "крізь",
+    "між", "на", "навколо", "над", "назустріч", "навпроти", "о", "об", "окрім", "перед", "під", "після", "по", "повз", "поза",
+    "понад", "поперед", "посеред", "при", "про", "проти", "протягом", "ради", "серед", "у", "через", "щодо",
+];
+/// Pronoun forms with the stress on the ending that moves to the stem after a preposition: мене́, but до ме́не.
+const RETRACTING: &[&str] =
+    &["мене", "тебе", "себе", "того", "цього", "всього", "усього", "чого", "кого", "тому", "цьому", "всьому", "чому", "кому"];
+
+/// The readings the lexicon lists for a form, when there are several: (vowel index from the end, grammar codes), the default first.
+fn readings(lw: &str) -> Option<Vec<(usize, &'static str)>> {
+    if CLOSED.iter().any(|(w, _)| *w == lw) {
+        return None;
+    }
+    let v = res().lex.as_ref()?.get_all(lw)?;
+    let r: Vec<_> = v.split('\t').skip(1).filter_map(|x| x.split_once(':')).filter_map(|(k, c)| Some((k.parse().ok()?, c))).collect();
+    // readings with the same grammar are free variants: the default stands
+    (r.len() > 1 && r.iter().any(|(_, c)| *c != r[0].1)).then_some(r)
+}
+
+fn fnv(parts: &[&str]) -> usize {
+    let mut h = 0x811C_9DC5u32;
+    for b in parts.iter().flat_map(|p| p.bytes()) {
+        h = (h ^ b as u32).wrapping_mul(0x0100_0193);
+    }
+    (h ^ (h >> 15)) as usize
+}
+
+/// Score of a reading: the weights of (context feature, grammar) pairs and of the form itself (`feats` of the trainer).
+fn score(word: &str, ctx: &[String], st: usize, codes: &str) -> i32 {
+    let w = &CTX[8..];
+    let mask = w.len() - 1;
+    let at = |parts: &[&str]| w[fnv(parts) & mask] as i8 as i32;
+    let st = st.to_string();
+    let mut s = at(&[word, "|", &st]) + at(&[tail(word, 3), "|", &st, "|", codes]);
+    for c in ctx {
+        s += at(&[c, "|", codes]);
+        if codes.len() > 1 {
+            s += codes.split("").filter(|x| !x.is_empty()).map(|x| at(&[c, "|", x])).sum::<i32>();
+        }
+    }
+    s
+}
+
+/// The last `n` characters.
+fn tail(w: &str, n: usize) -> &str {
+    w.char_indices().rev().nth(n - 1).map_or(w, |(b, _)| &w[b..])
+}
+
+/// The stress a word takes from its sentence.
+pub fn join(outs: &mut [Out]) {
+    let set = |o: &mut Out, w: &str, st: usize| {
+        // only a word the rules read as it is written (no unit, no spelled-out letters)
+        if o.ph == word(w) {
+            o.ph = realize(w, vowels(w), st, 2);
+        }
+    };
+    // the sentence as tokens, punctuation marks apart; `at`: token index of each output word
+    let (mut toks, mut at) = (Vec::with_capacity(outs.len() + 8), Vec::with_capacity(outs.len()));
+    for o in outs.iter() {
+        at.push(toks.len());
+        toks.push(clean(&o.src));
+        toks.extend(o.punct.chars().filter(|c| !c.is_whitespace()).map(String::from));
+    }
+    let tok = |i: usize, d: isize| i.checked_add_signed(d).and_then(|k| toks.get(k)).map_or("#", |s| s.as_str());
+    for i in 0..outs.len() {
+        let w = &toks[at[i]];
+        if i > 0 && RETRACTING.contains(&w.as_str()) && PREPOSITIONS.contains(&tok(at[i], -1)) {
+            set(&mut outs[i], w, 1);
+            continue;
+        }
+        let Some(r) = readings(w) else { continue };
+        let (p1, p2, n1, n2) = (tok(at[i], -1), tok(at[i], -2), tok(at[i], 1), tok(at[i], 2));
+        let mut ctx = vec![String::new()];
+        ctx.extend([("p=", p1), ("q=", p2), ("n=", n1), ("m=", n2)].map(|(t, x)| format!("{t}{x}")));
+        for (t, x) in [("p", p1), ("q", p2), ("n", n1), ("m", n2)] {
+            ctx.extend([format!("{t}2{}", tail(x, 2)), format!("{t}3{}", tail(x, 3))]);
+        }
+        ctx.push(format!("pn{}|{}", tail(p1, 2), tail(n1, 2)));
+        ctx.push(format!("pq{}|{p2}", tail(p1, 2)));
+        // the first of equals: the default
+        let mut best = (i32::MIN, 0);
+        for (st, codes) in &r {
+            let s = score(w, &ctx, *st, codes);
+            if s > best.0 {
+                best = (s, *st);
+            }
+        }
+        if best.1 < vowels(w) {
+            set(&mut outs[i], w, best.1);
+        }
+    }
+}
 
 const ONES: [&str; 20] = [
     "нуль", "один", "два", "три", "чотири", "п'ять", "шість", "сім", "вісім", "дев'ять", "десять", "одинадцять",
