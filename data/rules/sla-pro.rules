@@ -1,0 +1,84 @@
+// Proto-Slavic (Late Common Slavic, about 800 to 1000), in the notation of the etymological dictionaries (*golva, *dъždь,
+// *zemľa, *ęzykъ; R. Derksen, Etymological Dictionary of the Slavic Inherited Lexicon, 2008; O. N. Trubachev).
+// Sounds after A. M. Schenker, "Proto-Slavonic", in The Slavonic Languages (1993): ě is the open æ, ę ǫ are nasal vowels,
+// ъ ь are the short lax ʊ ɪ (pronounced in every position), y is ɨ, x the velar fricative, ť ď ľ ň ř the palatal
+// consonants. Any accent mark (á à ȁ ȃ ã a̋, the Stang and Dybo notations) is read as the place of the stress; the
+// tones themselves are not written, and a word without a mark has no stress. Numbers are not read.
+name = Proto-Slavic
+alias = sla
+script = Latn
+status = unmeasured
+
+[text]
+\( > 0
+\) > 0
+
+[classes]
+V = a e ě i o u y ъ ь ę ǫ
+MV = a ɛ æ i ɔ u ɨ ʊ ɪ ɛ̃ ɔ̃
+VA = á é ě́ í ó ú ý ъ́ ь́ ę́ ǫ́
+VG = à è ě̀ ì ò ù ỳ ъ̀ ь̀ ę̀ ǫ̀
+VD = ȁ ȅ ě̏ ȉ ȍ ȕ y̏ ъ̏ ь̏ ę̏ ǫ̏
+VB = ȃ ȇ ě̑ ȋ ȏ ȗ y̑ ъ̑ ь̑ ę̑ ǫ̑
+VC = â ê ě̂ î ô û ŷ ъ̂ ь̂ ę̂ ǫ̂
+VT = ã ẽ ě̃ ĩ õ ũ ỹ ъ̃ ь̃ ę̃ ǫ̃
+VH = a̋ e̋ ě̋ i̋ ő ű y̋ ъ̋ ь̋ ę̋ ǫ̋
+
+[pre]
+// a hyphen between morphemes is not a word boundary
+- > 0
+
+[map]
+{V} > {MV}
+{VA} > ˈ{MV}
+{VG} > ˈ{MV}
+{VD} > ˈ{MV}
+{VB} > ˈ{MV}
+{VC} > ˈ{MV}
+{VT} > ˈ{MV}
+{VH} > ˈ{MV}
+ā > aː
+ē > ɛː
+ī > iː
+ō > ɔː
+ū > uː
+b > b
+c > t͡s
+č > t͡ʃ
+ć > t͡ɕ
+d > d
+dz > d͡z
+dž > d͡ʒ
+ď > dʲ
+đ > d͡ʑ
+f > f
+g > ɡ
+x > x
+h > x
+j > j
+k > k
+kv > kv
+l > l
+ľ > ʎ
+lj > ʎ
+m > m
+n > n
+ň > ɲ
+ń > ɲ
+nj > ɲ
+p > p
+r > r
+ř > rʲ
+s > s
+ś > ɕ
+š > ʃ
+t > t
+ť > tʲ
+v > ʋ
+w > ʋ
+z > z
+ž > ʒ
+ʒ > d͡z
+
+[stress]
+none

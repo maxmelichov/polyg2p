@@ -1,0 +1,62 @@
+// Proto-Malayo-Polynesian, in R. Blust's notation (*tuquR, *danum, *qaluR): *R is a letter of its own.
+// Sounds after R. Blust, The Austronesian Languages (2nd ed. 2013): q q, R the trill r (r the tap ɾ), z dʒ, j ɡʲ, c tʃ, ñ ɲ,
+// e or ə is ə. Wiktionary's transcriptions also have ʔ for *q and ʀ for *R. Stress is not agreed on; the penult is
+// stressed here, the last syllable when the penult has ə. Numbers are not read.
+name = Proto-Malayo-Polynesian
+alias = pmp poz
+script = Latn
+
+[text]
+// capitals are letters of their own (*R is not *r)
+R > ʀ
+\( > 0
+\) > 0
+D > ɖ
+N > n
+S > h
+ñ > ɲ
+
+[pre]
+// a hyphen between morphemes is not a word boundary
+- > 0
+
+[map]
+a > a
+e > ə
+ə > ə
+i > i
+o > o
+u > u
+á > ˈa
+é > ˈə
+í > ˈi
+ú > ˈu
+b > b
+c > t͡ʃ
+d > d
+ɖ > ɖ
+g > ɡ
+h > h
+j > ɡʲ
+k > k
+l > l
+m > m
+n > n
+ŋ > ŋ
+ng > ŋ
+ɲ > ɲ
+p > p
+q > q
+r > ɾ
+ʀ > r
+s > s
+t > t
+w > w
+y > j
+z > d͡ʒ
+ʔ > ʔ
+x > x
+
+[stress]
+penult ~ə
+final

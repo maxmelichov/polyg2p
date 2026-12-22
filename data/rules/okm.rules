@@ -1,0 +1,291 @@
+// Middle Korean of the 15th century, in the Hangul of the first texts (conjoining letters, with ᆞ ㅿ ㅸ ㆁ ㆆ).
+// Reconstruction: Ki-Moon Lee and S. R. Ramsey, A History of the Korean Language (2011), ch. 5: seven vowels a ə o u ɨ ʌ i,
+// the second letter of ㅐ ㅔ ㅚ ㅟ ㅢ ᆡ is a glide j, ㅈ is ts (not tʃ), ㅿ z, ㅸ β, ㅅ in ㅺ ㅼ ㅽ and ㅂ in ㅳ ㅄ ㅶ is
+// pronounced, and an empty initial after ㄹ, ㅿ or a glide j is ɣ
+// (벌에 pəlɣəj, 계우다 kjəjɣuta). The transcription is phonemic: the voicing of
+// ㄱ ㄷ ㅂ ㅈ between voiced sounds and the tap for ㄹ are not written.
+// Tone is only read when the text has the side dots: 〮 high (á), 〯 rising (ǎ); a syllable without a dot in a text with
+// dots is low and is left unmarked. There is no word stress. Numbers are the Sino-Korean ones.
+name = Middle Korean
+script = Hang
+jamo = yes
+gold = okm_hang_broad
+
+[text]
+〮 > ˊ
+〯 > ˇ
+
+[classes]
+PV = a ə o u ɨ ʌ i
+PH = á ə́ ó ú ɨ́ ʌ́ í
+PR = ǎ ə̌ ǒ ǔ ɨ̌ ʌ̌ ǐ
+PC = p t k pʰ tʰ kʰ t͡s t͡sʰ s z h β m n ŋ l j ʔ ɣ
+
+[map]
+ᄀ > k
+ᄁ > k͈
+ᄂ > n
+ᄔ > nn
+ᄃ > t
+ᄄ > t͈
+ᄅ > l
+ᄆ > m
+ᄇ > p
+ᄈ > p͈
+ᄫ > β
+ᄉ > s
+ᄊ > s͈
+ᄋ > 0
+ᄋ > ɣ / [ᆯᇫᇗ]_ | [ᅢᅤᅦᅨᅬᅴᆡᅱ]_[ᅡᅥᅩᅮᅳᅵᆞ]
+ᅌ > ŋ
+ᅀ > z
+ᅙ > ʔ
+ᅇ > h
+ᄌ > t͡s
+ᄍ > t͡s͈
+ᄎ > t͡sʰ
+ᄏ > kʰ
+ᄐ > tʰ
+ᄑ > pʰ
+ᄒ > h
+ᅘ > h͈
+ᄭ > sk
+ᄮ > sn
+ᄯ > st
+ᄲ > sp
+ᄠ > pt
+ᄡ > ps
+ᄧ > pt͡s
+ᄩ > ptʰ
+ᄞ > pk
+ᄢ > psk
+ᄣ > pst
+ᅟ > 0
+ᅠ > 0
+ᅡ > a
+ᅢ > aj
+ᅣ > ja
+ᅤ > jaj
+ᅥ > ə
+ᅦ > əj
+ᅧ > jə
+ᅨ > jəj
+ᅩ > o
+ᅪ > wa
+ᅫ > waj
+ᅬ > oj
+ᅭ > jo
+ᆈ > joj
+ᅮ > u
+ᅯ > wə
+ᅰ > wəj
+ᅱ > uj
+ᅲ > ju
+ᆔ > juj
+ᆒ > jujəj
+ᆑ > jujə
+ᆄ > joja
+ᆅ > jojaj
+ᅳ > ɨ
+ᅴ > ɨj
+ᅵ > i
+ᆞ > ʌ
+ᆡ > ʌj
+ᆢ > jʌ
+ᆨ > k
+ᆩ > k
+ᆪ > ks
+ᆫ > n
+ᇆ > nt
+ᇇ > ns
+ᇈ > nz
+ᆬ > nt͡s
+ᆭ > nh
+ᆮ > t
+ᆯ > l
+ᆰ > lk
+ᆱ > lm
+ᆲ > lp
+ᆳ > ls
+ᆴ > ltʰ
+ᆵ > lpʰ
+ᆶ > lh
+ᇗ > lz
+ᇙ > l
+ᆷ > m
+ᇝ > ms
+ᇟ > mz
+ᇜ > mp
+ᇢ > m
+ᇡ > mh
+ᇮ > ŋŋ
+ᆸ > p
+ᆹ > ps
+ᇦ > β
+ᆺ > s
+ᆻ > s
+ᇧ > sk
+ᇨ > st
+ᇪ > sp
+ᇫ > z
+ᆼ > ŋ
+ᇰ > ŋ
+ᇹ > ʔ
+ᆽ > t͡s
+ᆾ > t͡sʰ
+ᆿ > kʰ
+ᇀ > tʰ
+ᇁ > pʰ
+ᇂ > h
+ㆍ > ʌ
+ㅿ > z
+ㅸ > β
+ㆁ > ŋ
+ㆆ > ʔ
+ㆀ > ɣ
+ㅨ > nz
+ㅭ > l
+ㅳ > pt
+ㅷ > ptʰ
+ㅄ > ps
+ㅺ > sk
+ㅼ > st
+ㅽ > sp
+ㆎ > ʌj
+// rare clusters and the same letters outside syllables, letter by letter
+ᄓ > nk
+ᄕ > nt
+ᄖ > np
+ᄗ > tk
+ᄘ > ln
+ᄙ > ll
+ᄚ > lh
+ᄜ > mp
+ᄝ > w
+ᄟ > pn
+ᄤ > psp
+ᄥ > ps
+ᄦ > pst͡s
+ᄨ > pt͡sʰ
+ᄪ > ppʰ
+ᄬ > β
+ᄰ > sl
+ᄱ > sm
+ᄳ > spk
+ᄴ > ss
+ᄶ > st͡s
+ᄷ > st͡sʰ
+ᄸ > skʰ
+ᄹ > stʰ
+ᄺ > spʰ
+ᄻ > sh
+ᅒ > t͡sʰkʰ
+ᅓ > t͡sʰh
+ᅖ > pʰp
+ᅗ > f
+ᅚ > kt
+ᅛ > ns
+ᅜ > nt͡s
+ᅝ > nh
+ᅞ > tl
+ᇃ > kl
+ᇄ > ksk
+ᇅ > nk
+ᇉ > ntʰ
+ᇊ > tk
+ᇋ > tl
+ᇌ > lks
+ᇍ > ln
+ᇎ > lt
+ᇏ > lth
+ᇐ > ll
+ᇑ > lmk
+ᇒ > lms
+ᇓ > lps
+ᇔ > lph
+ᇕ > lβ
+ᇖ > ls
+ᇘ > lkʰ
+ᇚ > mk
+ᇛ > ml
+ᇞ > ms
+ᇠ > mt͡sʰ
+ᇣ > pl
+ᇤ > ppʰ
+ᇥ > ph
+ᇩ > sl
+ᇱ > ŋs
+ᇲ > ŋz
+ᇳ > pʰp
+ᇴ > f
+ᇵ > hn
+ᇶ > hl
+ᇷ > hm
+ᇸ > hp
+ᇺ > kn
+ᇻ > kp
+ᇼ > kt͡sʰ
+ᇽ > kkʰ
+ᇾ > kh
+ᇿ > nn
+ㅥ > nn
+ㅦ > nt
+ㅧ > ns
+ㅩ > lks
+ㅪ > lt
+ㅫ > lps
+ㅬ > lz
+ㅮ > mp
+ㅯ > ms
+ㅰ > mz
+ㅱ > w
+ㅲ > pk
+ㅴ > psk
+ㅵ > pst
+ㅶ > pt͡s
+ㅹ > β
+ㅻ > sn
+ㅾ > st͡s
+ㆂ > ŋs
+ㆃ > ŋz
+ㆄ > f
+ㆅ > h͈
+ㆇ > joja
+ㆈ > jojaj
+ㆉ > joj
+ㆊ > jujə
+ㆋ > jujəj
+ㆌ > juj
+ˊ > ˊ
+ˇ > ˇ
+
+[post]
+{PV} > {PH} / _{PC}*ˊ
+{PV} > {PR} / _{PC}*ˇ
+ˊ > 0
+ˇ > 0
+
+[stress]
+none
+
+[num]
+0: 령
+1: 일
+2: ᅀᅵ
+3: 삼
+4: ᄉᆞ
+5: 오
+6: 륙
+7: 칠
+8: 팔
+9: 구
+10: 십[>>]
+20: <<십[>>]
+100: ᄇᆡᆨ[>>]
+200: <<ᄇᆡᆨ[>>]
+1000: 쳔[>>]
+2000: <<쳔[>>]
+10000: 만[ >>]
+20000/10000: <<만[ >>]
+100000000: 억[ >>]
+200000000/100000000: <<억[ >>]

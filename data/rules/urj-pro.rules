@@ -1,0 +1,83 @@
+// Proto-Uralic, in the notation of the etymological literature (*käte, *śilmä, *wete, *ńōle; δ or d, δ´ or ď).
+// Sounds after P. Sammallahti, "Historical Phonology of the Uralic Languages" (1988) and J. Janhunen (1981), with the retroflex
+// č š of M. Zhivlov: ä æ, a ɑ, ü y, ï ɯ, ë ɤ, ś ɕ, ć tɕ, ń ɲ, δ ð, δ´ ðʲ. The consonant *x has no agreed value ([x], [ɣ], [h]
+// have been proposed); it is read ɣ. ɜ and ə, a vowel of unknown quality, are ə. Double consonants are long.
+// The first syllable is stressed (majority view). Numbers are not read.
+name = Proto-Uralic
+alias = urj
+script = Latn
+status = unmeasured
+
+[text]
+δ´ > ď
+δ΄ > ď
+δ' > ď
+\( > 0
+\) > 0
+
+[pre]
+// a hyphen between morphemes is not a word boundary
+- > 0
+
+[map]
+a > ɑ
+å > ɒ
+ä > æ
+e > e
+ë > ɤ
+i > i
+ï > ɯ
+i̮ > ɯ
+e̮ > ɤ
+ɨ > ɯ
+o > o
+ö > ø
+u > u
+ü > y
+ə > ə
+ɜ > ə
+ᴈ > ə
+// ᴕ is a rounded vowel of unknown height
+ᴕ > o
+ᴕ̈ > ø
+ǯ > d͡ʒ
+ē > eː
+ō > oː
+ā > ɑː
+ī > iː
+ū > uː
+č > t͡ʂ
+čč > t͡ʂː
+ć > t͡ɕ
+ćć > t͡ɕː
+d > ð
+δ > ð
+ð > ð
+ď > ðʲ
+g > ɡ
+γ > ɣ
+ɣ > ɣ
+j > j
+k > k
+kk > kː
+l > l
+ľ > ʎ
+ĺ > ʎ
+m > m
+n > n
+ń > ɲ
+ŋ > ŋ
+p > p
+pp > pː
+r > r
+s > s
+ś > ɕ
+š > ʂ
+t > t
+tt > tː
+w > w
+v > w
+x > ɣ
+
+[stress]
+initial

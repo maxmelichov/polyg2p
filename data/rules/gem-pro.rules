@@ -9,7 +9,6 @@
 name = Proto-Germanic
 alias = gem gmc-pro
 script = Latn
-gold = ProtoGermanic
 
 [classes]
 V = a ą ā ą̄ e ę ē ê i į ī į̄ o ō ô ǭ ǫ̂ ǫ u ų ū ų̄
@@ -23,6 +22,8 @@ FR = β ð ɣ
 STOP = b d ɡ
 
 [pre]
+// a hyphen between morphemes is not a word boundary
+- > 0
 // Vnh: the nasal is lost, the vowel is long and nasal; not in the prefix un-
 {VS}n > {VNL} / {CL}_h
 {VA}n > {VAL} / #_h

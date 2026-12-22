@@ -1,0 +1,116 @@
+// Proto-Indo-European, in the usual notation (*ph₂tḗr, *ḱwṓ, *wĺ̥kʷos; i̯ u̯ or y w).
+// There is no agreed pronunciation. This file reads the handbook system of stops (plain, voiced, breathy; palatovelars as
+// kʲ ɡʲ, labiovelars kʷ ɡʷ) and gives the laryngeals the values of J. E. Rasmussen: *h₁ [h], *h₂ [x], *h₃ [ɣʷ], and
+// between consonants the vowels ə ɐ ɵ (*ph₂tḗr pɐtˈeːr). Others: *h₁ is [ʔ] for Beekes and Kloekhorst, *h₂ [χ] or [ħ] for
+// Weiss, *h₃ [ʁ] for Kümmel. An *e next to *h₂ is read a, next to *h₃ o (colouring; long *ē stays). *s is z before a
+// voiced stop. The accent is the written acute, a word without one has no stress. H, the unknown laryngeal, is h.
+// Numbers are not read: the compound numerals are not reconstructed.
+name = Proto-Indo-European
+alias = ine pie
+script = Latn
+status = unmeasured
+
+[text]
+// optional segments, (s)teg-, are read
+\( > 0
+\) > 0
+⁽ʷ⁾ > ʷ
+⁽ʰ⁾ > ʰ
+⁽ > 0
+⁾ > 0
+
+[classes]
+OB = p b t d ḱ ǵ k g s ʰ ʷ
+OBR = p b t d ḱ ǵ k g s m n r l
+RES = r l m n y w
+VW = e o a é ó á ē ō ā ḗ ṓ ā́
+
+[pre]
+// a hyphen between morphemes is not a word boundary
+- > 0
+i̯ > y
+u̯ > w
+þ > s
+// the raised letters typed as plain ones
+{ST}h > {ST}ʰ / _~[₁₂₃]
+{KS}w > {KS}ʷ / _{VW}
+e > a / h₂_ | _h₂
+é > á / h₂_ | _h₂
+e > o / h₃_ | _h₃
+é > ó / h₃_ | _h₃
+
+[classes]
+ST = b d g ǵ
+KS = k g
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+ā > aː
+ē > eː
+ī > iː
+ō > oː
+ū > uː
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+ā́ > ˈaː
+ḗ > ˈeː
+ī́ > ˈiː
+ṓ > ˈoː
+ū́ > ˈuː
+ə > ə
+b > b
+bʰ > bʱ
+d > d
+dʰ > dʱ
+g > ɡ
+gʰ > ɡʱ
+gʷ > ɡʷ
+gʷʰ > ɡʷʱ
+ǵ > ɡʲ
+ǵʰ > ɡʲʱ
+k > k
+kʷ > kʷ
+ḱ > kʲ
+p > p
+t > t
+s > s
+s > z / _(b|d|g|ǵ)
+z > z
+y > j
+w > w
+h > h
+h₁ > h
+h₂ > x
+h₃ > ɣʷ
+h₄ > h
+hₓ > h
+h₁ > ə / {OB}_{OBR} | {VW}{RES}_{OBR} | {OB}_#
+h₂ > ɐ / {OB}_{OBR} | {VW}{RES}_{OBR} | {OB}_#
+h₃ > ɵ / {OB}_{OBR} | {VW}{RES}_{OBR} | {OB}_#
+m > m
+n > n
+n > ŋ / _[kg]
+l > l
+r > r
+m̥ > m̩
+n̥ > n̩
+l̥ > l̩
+r̥ > r̩
+ḿ > ˈm̩
+ń > ˈn̩
+ĺ > ˈl̩
+ŕ > ˈr̩
+ḿ̥ > ˈm̩
+ń̥ > ˈn̩
+ĺ̥ > ˈl̩
+ŕ̥ > ˈr̩
+
+[stress]
+none
