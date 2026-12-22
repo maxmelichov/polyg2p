@@ -550,6 +550,29 @@ fn render(segs: &[Seg]) -> String {
     out
 }
 
+/// Final obstruents of `ph` take the voicing of the obstruent that begins the next word; v does not trigger it, h does
+/// not undergo it.
+fn voice_final(ph: &mut String, next: &str) {
+    const OBS: &[&str] = &["dʒ", "dz", "tʃ", "ts", "p", "t", "k", "f", "s", "ʃ", "c", "b", "d", "ɡ", "v", "z", "ʒ", "ɟ"];
+    let next = next.trim_start_matches(['ˈ', 'ˌ']);
+    let voiced = match OBS.iter().find(|o| next.starts_with(**o)) {
+        Some(&"v") => return,
+        Some(o) => voiceless_of(o) != *o,
+        None if next.starts_with('h') => false,
+        None => return,
+    };
+    let mut tail = String::new();
+    loop {
+        let long = ph.ends_with('ː');
+        let body = ph.strip_suffix('ː').unwrap_or(ph);
+        let Some(o) = OBS.iter().find(|o| body.ends_with(**o)) else { break };
+        let to = if voiced { voiced_of(o) } else { voiceless_of(o) };
+        tail = format!("{to}{}{tail}", if long { "ː" } else { "" });
+        ph.truncate(body.len() - o.len());
+    }
+    ph.push_str(&tail);
+}
+
 /// Case suffixes written with a hyphen after a number or an acronym (1848-ban,
 /// 25-től, BKV-nál); the tokenizer hands them over as separate words.
 const SUFFIXES: &[&str] = &[
@@ -561,8 +584,10 @@ const SUFFIXES: &[&str] = &[
 ];
 
 /// Sentence pass: a hyphenated suffix after a number or acronym is glued to it
-/// without its own stress (espeak: `nɛɟvɛnɲoltsbˌɑn`); otherwise every word
-/// stands alone (espeak does no cross-word voicing either).
+/// without its own stress (espeak: `nɛɟvɛnɲoltsbˌɑn`). Between two words without a
+/// pause only the voicing of obstruents carries over, as inside a word (Siptár &
+/// Törkenczy 2000, ch. 7: hat gép `hɑd ɡeːp`, víz kell `viːs kɛll`); espeak leaves
+/// every word alone.
 pub fn join(outs: &mut [Out]) {
     const NUMBER_ENDS: &[&str] = &[
         "egy", "kettő", "három", "négy", "öt", "hat", "hét", "nyolc", "kilenc", "tíz", "húsz", "harminc", "negyven",
@@ -595,6 +620,14 @@ pub fn join(outs: &mut [Out]) {
         prev.punct = std::mem::take(&mut cur.punct);
         prev.pause_after = cur.pause_after;
         cur.ph.clear();
+    }
+    // from the right, so that a change is seen by the word before (rest hat gép)
+    let filled: Vec<usize> = (0..outs.len()).filter(|&k| !outs[k].ph.is_empty()).collect();
+    for w in filled.windows(2).rev() {
+        if !outs[w[0]].pause_after && outs[w[0]].punct.is_empty() {
+            let next = outs[w[1]].ph.clone();
+            voice_final(&mut outs[w[0]].ph, &next);
+        }
     }
 }
 
@@ -729,6 +762,22 @@ pub fn symbol(c: char) -> Option<&'static str> {
 mod tests {
     use super::{cardinal, word};
 
+    /// Voicing across the word boundary (Siptár & Törkenczy 2000).
+    #[test]
+    fn voicing_between_words() {
+        let say = |t: &str| {
+            let mut o: Vec<crate::Out> = t.split(' ').map(|w| crate::Out { ph: super::word(w), punct: String::new(), pause_after: false, src: w.into(), cap: false }).collect();
+            super::join(&mut o);
+            o.iter().map(|o| o.ph.clone()).collect::<Vec<_>>().join(" ")
+        };
+        for (t, p) in [
+            ("hat gép", "hˈɑd ɡˈeːp"), ("víz kell", "vˈiːs kˈɛll"), ("húsz bab", "hˈuːz bˈɑb"), ("rossz ház", "rˈoss hˈaːz"), ("kalap van", "kˈɑlɑp vˈɑn"), ("nagy ház", "nˈɑc hˈaːz"),
+            ("ezt be", "ˈɛzd bˈɛ"), ("nyolc zebra", "ɲˈoldz zˈɛbrɑ"), ("szép ember", "sˈeːp ˈɛmbɛr"),
+        ] {
+            assert_eq!(say(t), p, "{t}");
+        }
+    }
+
     #[test]
     fn basics() {
         for (w, p) in [
@@ -835,7 +884,7 @@ mod tests {
         let mut outs = vec![mk("ezernyolcszáznegyvennyolc"), mk("ban"), mk("és"), mk("ma"), mk("tóth"), mk("és"), mk("bkv"), mk("nál")];
         super::join(&mut outs);
         let got: Vec<&str> = outs.iter().map(|o| o.ph.as_str()).collect();
-        assert_eq!(got, ["ˈɛzɛrɲoltssaːznɛɟvɛɲɲoltsbɑn", "", "ˈeːʃ", "mˈɑ", "tˈoːt", "ˈeːʃ", "bˌeːkˌaːvˈeːnaːl", ""]);
+        assert_eq!(got, ["ˈɛzɛrɲoltssaːznɛɟvɛɲɲoltsbɑn", "", "ˈeːʃ", "mˈɑ", "tˈoːt", "ˈeːʒ", "bˌeːkˌaːvˈeːnaːl", ""]);
     }
 
     #[test]
