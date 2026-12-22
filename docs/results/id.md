@@ -17,7 +17,7 @@ sy, hiatus glides ija/uwa, n before palatal affricates, stress).
 | top 20k frequent words found in the gold, frequency-weighted (8 250 words) | **99.6%** | **0.5%** | 88.4% | 2.8% |
 | every gold word (`--all`), uniform weights | **91.6%** | **1.5%** | 78.8% | |
 
-2026-12-22: `--all` 90.6% -> 91.6% (274 words gained, 83 lost) by reading `e` as taling in learned words, recognised by their
+2026-12-22: `--all` 90.6% -> 91.6% (273 words gained, 82 lost) by reading `e` as taling in learned words, recognised by their
 ending (`reduksi`, `turbulensi`, `degenerasi`, `stasioner`); `er` before a vowel stays schwa (`koperasi`). Development scores.
 
 The e-table was derived from the same gold (aggregate statistics: for each

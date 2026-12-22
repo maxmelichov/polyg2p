@@ -47,8 +47,8 @@ error was read: bucket 0 is the test part, scored once.
 | learner's dictionary conjugated forms, **test** | 6 295 | 94.3% | **99.2%** | 34.9% |
 | Standard Dictionary headwords, **test** | 43 605 | 92.0% | **96.1%** | 51.5% |
 
-The dev-test gap on the learner's headwords (99.8% / 98.7%) is the part of the compound list that was extended while
-reading development errors; the test figure is the one to quote.
+The learner's headwords score 99.8% on dev and 98.7% on test: the compound list was extended while reading development
+errors, so the test figure is the one to quote.
 Part of the remaining headword errors are typing errors of the dictionaries (`학쑬지` for 학술지 next to 학쑬찌, `놀고먹슴니다`).
 
 ## Notation
