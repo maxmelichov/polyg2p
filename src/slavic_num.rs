@@ -844,7 +844,11 @@ impl Pass<'_> {
     /// Token index of the first word after the number at i and the numbers joined to it (`2 или 3 книги`, `2-3 дня`).
     fn after(&self, mut i: usize) -> usize {
         i += 1;
-        while (conjunction(self.lang, self.word(i)) || matches!(self.punct(i), ',' | '-' | '–')) && self.is_num(i + 1) {
+        // at most eight, so that a long list is not walked to its end from every number
+        for _ in 0..8 {
+            if !((conjunction(self.lang, self.word(i)) || matches!(self.punct(i), ',' | '-' | '–')) && self.is_num(i + 1)) {
+                break;
+            }
             i += 2;
         }
         i
@@ -1209,7 +1213,7 @@ impl Pass<'_> {
             if dotted && n <= 99 {
                 // 19. a 20. století
                 let mut k = i + 2;
-                while conjunction(lang, self.word(k)) && self.is_num(k + 1) && self.punct(k + 2) == '.' {
+                while k < i + 24 && conjunction(lang, self.word(k)) && self.is_num(k + 1) && self.punct(k + 2) == '.' {
                     k += 3;
                 }
                 let o = self.dotted_form(i, self.word(k), self.word(k + 1))?;
@@ -1423,7 +1427,7 @@ impl Pass<'_> {
         if self.punct(i + 1) == '.' && self.t[i + 1].a == t.e {
             // 5. maijā, 2020. gada, 21. gadsimtā
             let mut k = i + 2;
-            while (conjunction(self.lang, self.word(k)) || matches!(self.punct(k), ',' | '-' | '–')) && self.is_num(k + 1) && self.punct(k + 2) == '.' {
+            while k < i + 24 && (conjunction(self.lang, self.word(k)) || matches!(self.punct(k), ',' | '-' | '–')) && self.is_num(k + 1) && self.punct(k + 2) == '.' {
                 k += 3;
             }
             if !self.t.get(k).is_some_and(|x| x.k == K::Word && x.raw.starts_with(char::is_lowercase)) {
