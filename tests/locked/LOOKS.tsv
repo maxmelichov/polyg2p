@@ -54,3 +54,5 @@
 2026-12-22	kwk_latn_broad words sha256%5==0	f1c96c27ebc48675c84f4eb311be00d2458a305184397c0a2473b0c13f41c2c1	-	-	rule file kwk: polyg2p broad acc 100.0% PER 0.0%; polyg2p lang acc 100.0% PER 0.0% (n 26)
 2026-12-22	lut_latn_broad words sha256%5==0	570c0260f13313360e7635c8eabbfc7081e9fb49ed319f96805829f79c659106	-	-	rule file lut: polyg2p broad acc 80.0% PER 7.6%; polyg2p lang acc 86.7% PER 4.2% (n 30)
 2026-12-22	tew_latn_broad+tew_latn_narrow words sha256%5==0	780c89f843e9a6089c99ba9065c4d13a50e8e0042210f70ec2c60eefa5678be6	-	-	rule file tew: polyg2p broad acc 0.0% PER 92.8%; polyg2p lang acc 100.0% PER 0.0% (n 22)
+2026-12-22	osa_wikt words sha256%5==0	f03eab05acedc009a64f46c493a18f293d52adf8ed3af183e055ce8fde448737	-	-	rule file osa: polyg2p broad acc 25.0% PER 45.5%; polyg2p lang acc 100.0% PER 0.0% (n 20)
+2026-12-22	mus_wikt words sha256%5==0	3d20dee19798811f4edb650f0660025789969d8a27d876ff70aba225b6f0089a	-	-	rule file mus: polyg2p broad acc 0.0% PER 21.4%; polyg2p lang acc 91.7% PER 1.4% (n 36)
