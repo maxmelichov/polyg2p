@@ -1,8 +1,10 @@
-// Avestan, in the Avestan script and in the transliteration of K. Hoffmann (ahurō mazdā̊, aṣ̌əm vohū, yaθā).
-// Sounds of the recitation the alphabet was made for (Sasanian period), after K. Hoffmann and B. Forssman, Avestische Laut- und
-// Flexionslehre (2nd ed. 2004), as in the table of the Wikipedia article "Avestan alphabet": three sibilants š ʃ, š́ ɕ, ṣ̌ ʂ,
-// t̰ an unreleased t, ŋ́ ŋᵛ xᵛ x́ single consonants, ą nasal, and the many epenthetic vowels are pronounced as written.
-// hr before k p is the voiceless r̥. ii uu between vowels are the glides j w, ii after a consonant is ij. The place of the accent is not known: no stress is written. Numbers are not read.
+// Avestan, in the Avestan script and in its scholarly transliteration (ahurō mazdā̊, aṣ̌əm vohū, yaθā).
+// Letters and sounds: https://en.wikipedia.org/wiki/Avestan_alphabet (table) and https://en.wikipedia.org/wiki/Avestan_phonology (i u as there,
+// the first table has ɪ ʊ): three sibilants š ʃ, š́ ɕ, ṣ̌ ʂ, t̰ an unreleased t, ŋ́ ŋᵛ xᵛ x́ single consonants, ą nasal.
+// https://lrc.la.utexas.edu/eieol/aveol/10 : ṇ is n, m or ŋ by the next consonant; hr before k p is the voiceless r̥; the texts show
+// the recitation of about 400 AD, the original pronunciation is not known and the accent is not written: no stress mark here.
+// ii uu between vowels are read as the glides j w, ii after a consonant as ij (our reading of the ii̯ uu̯ of the table).
+// Numbers are not read. Below the usual bar: indicative only.
 name = Avestan
 alias = ave
 script = Latn
@@ -134,6 +136,8 @@ b > b
 n > n
 ń > ɲ
 ṇ > n
+ṇ > ŋ / _[kgxγ]
+ṇ > m / _[pb]
 m > m
 m̨ > m̥
 ẏ > j

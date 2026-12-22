@@ -1,6 +1,8 @@
-// Proto-Celtic, in the notation of R. Matasović, Etymological Dictionary of Proto-Celtic (2009): *wiros, *ɸatīr, *gʷenā, *oxtū.
-// Sounds as there: ɸ is the bilabial fricative left from *p, x stands before t and s, kʷ gʷ are labiovelars, y (j) and w glides,
-// n before a velar is ŋ. The place of the stress is not agreed on: none is written. Numbers are not read.
+// Proto-Celtic, in the usual notation (*wiros, *ɸatīr, *gʷenā, *oxtū).
+// Sounds: https://en.wikipedia.org/wiki/Proto-Celtic_language : the consonants b d g gʷ t k kʷ ɸ s x m n l r j w, the vowels a e i o u, ā ē ī ū and
+// the diphthongs ai oi au ou; ō ei eu ui occur in other reconstructions and are read as written. n before a velar is read ŋ (assumption).
+// The page lists an initial stress among the changes shared with Italic, but as a possible areal feature: none is written.
+// Numbers are not read.
 name = Proto-Celtic
 alias = cel
 script = Latn
@@ -32,7 +34,6 @@ au > au̯
 ou > ou̯
 eu > eu̯
 b > b
-β > ɸ
 d > d
 g > ɡ
 gʷ > ɡʷ
