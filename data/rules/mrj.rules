@@ -1,21 +1,29 @@
-// Hill Mari (Western Mari literary language), Cyrillic. Letters as in Meadow Mari (mhr.rules) with ӓ [æ], ӹ [ɘ], ц [t͡s],
+// Hill Mari (Western Mari literary language), Cyrillic. Letters as in Meadow Mari (mhr.rules) with ӓ [æ], ӹ [ə̈], ц [t͡s],
 // ч [t͡ʃ]; the velar nasal is written нг. Stress is on the last syllable but one (Alhoniemi; Savatkova; Saarinen 2022).
 // Sources: Wikipedia "Mari language", "Hill Mari language", Chan, Numeral Systems (number words, data by A. Künnap).
 name = Hill Mari
 script = Cyrl
-status = unmeasured
 include = mhr
+gold = wikt_mrj
 decimal = запятой
 minus = минус
 
 [classes]
 v = а ӓ е ё и о ӧ у ӱ ы ӹ э ю я
+c = б в г д ж з й к л м н п р с т ф х ц ч ш щ ь
+front = ӓ ӹ ӧ ӱ
 
 [map]
 ӓ > æ
-ӹ > ɘ
+ӹ > ə̈
 ч > t͡ʃ
-н > ɲ / _ч
+н > ɲ / _[ч]
+н > ɲ / _[иеёюяь]
+л > ʎ / _[иеёюяь]
+// vowel harmony: я is front next to a syllable with a front vowel
+я > æ / {front}{c}+_ | _{c}+{front}
+иӓ > i j æ
+иа > i j ɑ
 нг > ŋ ɡ / _{v}
 нг > ŋ
 т > tʲ / _[ьюя]
