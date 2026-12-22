@@ -1,0 +1,149 @@
+// Standard Moroccan Amazigh in Tifinagh (IRCAM, 33 letters). Sources: Wikipedia, Standard Moroccan Amazigh and Shilha language (its
+// main base: words without vowels, no word stress); letter values also in the Unicode charts of the Tifinagh block.
+// One letter is one phoneme. ⴻ (ə) is written only where IRCAM wants it, between two equal consonants and more.
+// Not said here: the spirants of the Middle Atlas (see tzm) and the emphasis that spreads to unmarked letters.
+name = Standard Moroccan Amazigh
+alias = zgh amazigh
+script = Tfng
+gold = tzm_tfng_broad
+
+[map]
+ⴰ > a
+ⵉ > i
+ⵓ > u
+ⴻ > ə
+ⴱ > b
+ⴱⴱ > bː
+ⵛ > ʃ
+ⵛⵛ > ʃː
+ⴷ > d
+ⴷⴷ > dː
+ⴹ > dˤ
+ⴹⴹ > dˤː
+ⴼ > f
+ⴼⴼ > fː
+ⴳ > ɡ
+ⴳⴳ > ɡː
+ⵀ > h
+ⵀⵀ > hː
+ⵃ > ħ
+ⵃⵃ > ħː
+ⵊ > ʒ
+ⵊⵊ > ʒː
+ⴽ > k
+ⴽⴽ > kː
+ⵍ > l
+ⵍⵍ > lː
+ⵎ > m
+ⵎⵎ > mː
+ⵏ > n
+ⵏⵏ > nː
+ⵒ > p
+ⵒⵒ > pː
+ⵇ > q
+ⵇⵇ > qː
+ⵔ > r
+ⵔⵔ > rː
+ⵕ > rˤ
+ⵕⵕ > rˤː
+ⵙ > s
+ⵙⵙ > sː
+ⵚ > sˤ
+ⵚⵚ > sˤː
+ⵜ > t
+ⵜⵜ > tː
+ⵟ > tˤ
+ⵟⵟ > tˤː
+ⵡ > w
+ⵡⵡ > wː
+ⵅ > χ
+ⵅⵅ > χː
+ⵢ > j
+ⵢⵢ > jː
+ⵣ > z
+ⵣⵣ > zː
+ⵥ > zˤ
+ⵥⵥ > zˤː
+ⵖ > ʁ
+ⵖⵖ > ʁː
+ⵄ > ʕ
+ⵄⵄ > ʕː
+ⵠ > v
+ⵠⵠ > vː
+ⴽⵯ > kʷ
+ⴽⴽⵯ > kʷː
+ⴽⵯⴽⵯ > kʷː
+ⴳⵯ > ɡʷ
+ⴳⴳⵯ > ɡʷː
+ⴳⵯⴳⵯ > ɡʷː
+ⵇⵯ > qʷ
+ⵇⵇⵯ > qʷː
+ⵇⵯⵇⵯ > qʷː
+ⵅⵯ > χʷ
+ⵅⵅⵯ > χʷː
+ⵅⵯⵅⵯ > χʷː
+ⵖⵯ > ʁʷ
+ⵖⵖⵯ > ʁʷː
+ⵖⵯⵖⵯ > ʁʷː
+ⵯ > ʷ
+- > 0
+
+[stress]
+none
+
+[num]
+0: ⴰⵎⵢⴰ
+1: ⵢⴰⵏ
+2: ⵙⵉⵏ
+3: ⴽⵕⴰⴹ
+4: ⴽⴽⵓⵥ
+5: ⵙⵎⵎⵓⵙ
+6: ⵚⴹⵉⵚ
+7: ⵙⴰ
+8: ⵜⴰⵎ
+9: ⵜⵥⴰ
+10: ⵎⵔⴰⵡ
+11: ⵎⵔⴰⵡ ⴷ ⵢⴰⵏ
+12: ⵎⵔⴰⵡ ⴷ ⵙⵉⵏ
+13: ⵎⵔⴰⵡ ⴷ ⴽⵕⴰⴹ
+14: ⵎⵔⴰⵡ ⴷ ⴽⴽⵓⵥ
+15: ⵎⵔⴰⵡ ⴷ ⵙⵎⵎⵓⵙ
+16: ⵎⵔⴰⵡ ⴷ ⵚⴹⵉⵚ
+17: ⵎⵔⴰⵡ ⴷ ⵙⴰ
+18: ⵎⵔⴰⵡ ⴷ ⵜⴰⵎ
+19: ⵎⵔⴰⵡ ⴷ ⵜⵥⴰ
+20: ⵙⵉⵎⵔⴰⵡ[ ⴷ >>]
+30: ⴽⵕⴰⵎⵔⴰⵡ[ ⴷ >>]
+40: ⴽⴽⵓⵎⵔⴰⵡ[ ⴷ >>]
+50: ⵙⵎⵎⵓⵎⵔⴰⵡ[ ⴷ >>]
+60: ⵚⴹⵉⵎⵔⴰⵡ[ ⴷ >>]
+70: ⵙⴰⵎⵔⴰⵡ[ ⴷ >>]
+80: ⵜⴰⵎⵔⴰⵡ[ ⴷ >>]
+90: ⵜⵥⴰⵎⵔⴰⵡ[ ⴷ >>]
+100: ⵜⵉⵎⵉⴹⵉ[ ⴷ >>]
+200: <%f< ⵜⵎⴰⴹ[ ⴷ >>]
+1000: ⵉⴼⴹ[ ⴷ >>]
+2000: << ⵡⴰⴼⴹⴰⵏ[ ⴷ >>]
+11000/1000: << ⵏ ⵢⵉⴼⴹ[ ⴷ >>]
+1000000: ⵎⵍⵢⵓⵏ[ ⴷ >>]
+2000000: << ⵏ ⵎⵍⵢⵓⵏ[ ⴷ >>]
+%f
+1: ⵢⴰⵜ
+2: ⵙⵏⴰⵜ
+3: ⴽⵕⴰⵟⵟ
+4: ⴽⴽⵓⵥⵜ
+5: ⵙⵎⵎⵓⵙⵜ
+6: ⵚⴹⵉⵚⵜ
+7: ⵙⴰⵜ
+8: ⵜⴰⵎⵜ
+9: ⵜⵥⴰⵜ
+
+[symbols]
+% = ⴳ ⵜⵎⵉⴹⵉ
+& = ⴷ
++ = ⴷ
+€ = ⵓⵕⵓ
+$ = ⵉⴷⵓⵍⴰⵕⵏ
+
+[clitics]
+ⵏ ⴷ ⵙ ⵉ ⴳ ⵖ ⴰⴷ ⵓⵔ ⵉⵙ ⴼ ⵖⴼ ⵙⴳ ⴰⵔ
