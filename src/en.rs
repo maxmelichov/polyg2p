@@ -566,20 +566,18 @@ impl English {
             let (u, at) = homograph::units(outs);
             (u.iter().filter(|x| x.word).count() >= HG_MIN_WORDS).then_some((m, u, at))
         });
-        for k in 0..n {
-            let src = outs[k].src.clone();
-            if let Some((m, u, at)) = &hg {
-                if m.covers(&src) {
+        if let Some((m, u, at)) = &hg {
+            for k in 0..n {
+                if m.covers(&outs[k].src) {
                     if let Some(p) = m.pick(u, at[k]) {
                         outs[k].ph = p.to_string();
+                    }
+                } else if outs[k].src.contains('-') {
+                    // a table word inside a hyphenated compound ("drug-addict"): the compound is phonemized part by part
+                    let parts: Vec<&str> = homograph::hyphen_parts(&outs[k].src).collect();
+                    if !parts.iter().any(|p| m.covers(p)) {
                         continue;
                     }
-                }
-            }
-            // a table word inside a hyphenated compound ("drug-addict"): the compound is phonemized part by part
-            if let (Some((m, u, at)), true) = (&hg, src.contains('-')) {
-                let parts: Vec<&str> = homograph::hyphen_parts(&src).collect();
-                if parts.iter().any(|p| m.covers(p)) {
                     let mut pieces: Vec<String> = outs[k].ph.split(' ').map(|x| x.to_string()).collect();
                     if pieces.len() == parts.len() {
                         for (i, p) in parts.iter().enumerate() {
@@ -590,7 +588,6 @@ impl English {
                             }
                         }
                         outs[k].ph = pieces.join(" ");
-                        continue;
                     }
                 }
             }
