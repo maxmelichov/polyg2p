@@ -5,7 +5,8 @@ older ҧ ҕ; the Bzyp letters ҫ ҙ х' are read too. The spelling writes every 
 palatal `ʲ`, labialised `ʷ`. и у are `j w` next to a vowel.
 
 Not written: stress, which is contrastive and moves inside the paradigm (Dybo's rule needs the accent class of every
-morpheme). The file stresses a closed last syllable and the ending -ра, else the last but one.
+morpheme). The file stresses a closed last syllable, the ending -ра and stems of one open syllable after the article (акы́,
+агәы́), else the last but one. Of the 25 dev words whose Wiktionary entry marks stress, 21 are right (this rule was made with them).
 
 Sources: Wikipedia "Abkhaz phonology", "Abkhaz alphabet" (after Hewitt and Chirikba); numerals: V. Chirikba in E. Chan's
 survey, Omniglot, and the year numbers of Abkhaz Wikipedia.

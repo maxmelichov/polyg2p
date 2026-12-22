@@ -13,6 +13,7 @@ minus = минус
 [classes]
 V = а е о ы и у э
 P = a e o ə i u aː
+K = b v ɡ ɡʲ ɡʷ ʁ ʁʲ ʁʷ d dʷ ʐ ʒ ʒʷ z d͡z d͡ʑʷ j kʼ kʲʼ kʷʼ kʰ kʲʰ kʷʰ qʼ qʲʼ qʷʼ l lʲ m n pʼ pʰ r s tʼ tʷʼ tʰ tʷʰ w f χ χʲ χʷ ħ ħʷ t͡sʰ t͡ɕʷʰ t͡sʼ t͡ɕʷʼ t͡ʃʰ t͡ʃʼ t͡ʂʰ t͡ʂʼ ʂ ʃ ʃʷ ɕ ɕʷ ʑ ʑʷ t͡ɕʰ t͡ɕʼ d͡ʑ χˤ χˤʷ ɥ d͡ʐ d͡ʒ
 
 // Latin lookalikes met inside Cyrillic words
 HL = a e o p c x y k m t
@@ -119,6 +120,8 @@ HC = а е о р с х у к м т
 -1 / _~# | r_#
 // у after a consonant is ə + w, whose ə is not stressed: аԥсуа ˈapʰsəwa
 -3 / _{*}*əwa#
+// the article on a stem of one open syllable: акы́, агәы́, аҳа́
+-1 / #a{K}+_#
 -2
 
 [words]
