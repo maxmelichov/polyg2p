@@ -1,8 +1,9 @@
 // Old Church Slavonic (9th-11th century), reconstructed pronunciation of the canon manuscripts, eastern (Bulgarian) type:
 // ѣ is open [æ], щ [ʃt], жд [ʒd], ѧ ѫ are nasal vowels, both yers are pronounced. Not the reading traditions of modern
 // Church Slavonic.
-// Sources: Wikipedia "Old Church Slavonic" (segments, iotation, phonotactics) and "Early Cyrillic alphabet"; numerals
-// from Wiktionary's list of numerals (facts).
+// Sources: Wikipedia "Old Church Slavonic" (segments, iotation, phonotactics) and Wiktionary "Appendix:Old Church
+// Slavonic pronunciation"; the letter shapes of the manuscripts from general knowledge; numerals from Wiktionary's list
+// of numerals (facts).
 // Cyrillic, with manuscript, normalized and modern letter shapes, and Glagolitic are both read. Accents, breathings and the
 // titlo are dropped; the commonest sacred names are expanded. The accent of the period is unknown and not written.
 name = Old Church Slavonic
