@@ -4,12 +4,12 @@
 // Not in the spelling: new loans and names from Chinese (Gveilinz, denva) are said with the high rising tone ˧˥ where
 // no tone letter is written; they are read with the ˨˦ of native words here (24 and 35, the largest group of errors
 // on dev). Tone sandhi is not modelled.
+// Numbers: 0 to 10 are Wikipedia's table, 11 and 12 the month names of CLDR (za.xml). No source for larger numerals was
+// opened, so 13 and above are read digit by digit. The words for & and $ are CLDR's.
 name = Zhuang
 alias = zha zhuang ccx
 script = Latn
 gold = zha_latn_broad
-decimal = diemj
-minus = gemj
 thousands = ,
 
 [classes]
@@ -109,7 +109,6 @@ we > ɯː
 none
 
 [num]
-// as in Chinese: lingz for a missing place, itcib in 111, song before bak cien fanh
 %cardinal
 0: lingz;
 1: it;
@@ -121,34 +120,14 @@ none
 7: caet;
 8: bet;
 9: gouj;
-10: cib['>>];
-20: <<cib['>>];
-100: <%%count<bak[ >%%tens>];
-1000: <%%count<cien[ >%%hundreds>];
-10000: <%%count<fanh[ >%%thousands>];
-100000000: <%%count<'ik[ >%%thousands>];
-%%count
+10: cib;
+11: cib'it;
+12: cibngeih;
+13: =%%digits=;
+%%digits
 0: =%cardinal=;
-2: song;
-3: =%cardinal=;
-%%tens
-0: lingz =%cardinal=;
-10: itcib['>%cardinal>];
-20: =%cardinal=;
-%%hundreds
-0: lingz =%cardinal=;
-100: =%cardinal=;
-%%thousands
-0: lingz =%cardinal=;
-1000: =%cardinal=;
+10: << >>;
 
 [symbols]
-% = bak faenh cih
 & = caeuq
-+ = gya
-= = daengjyienz
-° = doh
-$ = meijyienz
-€ = ouyienz
-£ = yingbang
-¥ = yienz
+$ = meijyenz
