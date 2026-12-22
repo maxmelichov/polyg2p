@@ -12,7 +12,7 @@ g2p = Phonemizer()
 g2p("I have read the record, and I will record it again.", "en")
 # 'aɪ hæv ɹˈɛd ðə ɹˈɛkɚd, ænd aɪ wɪl ɹᵻkˈɔːɹd ɪt ɐɡˈɛn.'
 g2p("Die Bundesregierung hat am 3. Oktober entschieden.", "de")
-# 'diː bʊndɛsreːɡˈiːrʊŋ hat am dɾˈɪtən ɔktˈoːbɜ ɛnʧˈiːdən.'
+# 'diː bˈʊndəsreːɡˌiːrʊŋ hat am dɾˈɪtən ɔktˈoːbɜ ɛnʧˈiːdən.'
 g2p("Всё хорошо, дверь закрыта.", "ru")
 # 'fsʲˈɵ xərɐʂˈo, dvʲerʲ zɐkrˈɨtə.'
 ```
