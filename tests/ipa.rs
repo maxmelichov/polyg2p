@@ -148,6 +148,7 @@ fn espeak_folding() {
     for (s, want) in [
         ("t͡ʃ", "ʧ"), ("t͡s", "ʦ"), ("t͡ɕʰ", "t͡ɕʰ"), ("ɪ̈", "ᵻ"), ("ᵻ", "ᵻ"), ("ⁿd", "nd"), ("ᵐb", "mb"), ("a̋", "á́"), ("a᷄", "ā́"), ("n̩̊", "n̩̥"),
         ("ᶑ", "ɗ̠"), ("k𝼄", "kʟ̥"), ("𝼆̬", "ʎ"), ("m̥͆", "m̥̪"), ("aꜜ", "a↓"), ("a | b ‖", "a , b ."), ("h₂", "h2"), ("ж", ""), ("ma⁵¹", "ma˥˩"), ("¹ma", "1ma"),
+        ("t͡ʃʰãːⁿda˥", "ʧʰa\u{303}ːnda˥"),
     ] {
         use unicode_normalization::UnicodeNormalization;
         let want: String = want.nfd().collect();

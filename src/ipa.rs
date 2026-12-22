@@ -6,7 +6,7 @@
 //! use polyg2p::ipa;
 //! assert_eq!(ipa::normalize("t'a:"), "tʼaː");
 //! assert_eq!(ipa::segments("ˈt͡ʃʰãːⁿda"), ["t͡ʃʰ", "ãː", "ⁿd", "a"]);
-//! assert_eq!(ipa::to_espeak_vocab("t͡ʃʰãːⁿda˥"), "ʧʰãːnda˥");
+//! assert_eq!(ipa::to_espeak_vocab("t͡ʃʰãːⁿda˥"), "ʧʰa\u{303}ːnda˥");
 //! assert_eq!(ipa::parse("kʷʼ").unwrap().describe(), "labialized voiceless velar ejective plosive");
 //! ```
 //! Strings are handled in NFD, as everywhere in this crate (`ç` is `c` + U+0327).
