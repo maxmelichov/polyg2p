@@ -3,9 +3,9 @@
 // hat_latn_broad.
 // an en on are nasal vowels before a consonant or at the end; àn èn òn, oun, in and a doubled n keep the consonant.
 // r is the voiced velar ɣ; where it became w the spelling writes w (gwo, wouj). Stress is weak and final.
-// Numbers: 0 to 100, 1000 and the powers of ten to 10¹¹ (di mil, yon bilyon) from UniNum, Google's table of number
-// names (Ritchie et al. 2019, Numeralbank copy); 1 is youn, as in the Wiktionary translations of the English number
-// words (en in counting). 200 to 999,999 by multiplication from the same words.
+// Numbers: 0 to 100, 1000 and the powers of ten (di mil 10,000) from UniNum, Google's table of number names (Ritchie
+// et al. 2019, Numeralbank copy); 1 is youn as in the Wiktionary translations of the English number words (en in
+// counting); milya 10⁹ as in the FLORES-200 sentences. 200 to 999,999 by multiplication from the same words.
 name = Haitian Creole
 alias = hat ht-ht
 script = Latn
@@ -139,8 +139,8 @@ yon yo li nou ou mwen m w l n y k t s ki ke nan a la an lan de pou ak e ap te pa
 2000: <%m< mil[ >>]
 1000000: yon milyon[ >>]
 2000000: <%m< milyon[ >>]
-1000000000: yon bilyon[ >>]
-2000000000: <%m< bilyon[ >>]
+1000000000: yon milya[ >>]
+2000000000: <%m< milya[ >>]
 %m
 0: =%main=
 10: di

@@ -5,9 +5,9 @@ or at the end, `r` is `ɣ`, `ui` is `ɥi`; stress is final.
 
 Letter values written from general knowledge, no source opened; checked against the dev part of hat_latn_broad.
 
-Numbers: 0 to 100, 1000 and the powers of ten to 10¹¹ (di mil, yon bilyon) from UniNum, Google's table of number names (Ritchie et al. 2019,
-Numeralbank copy); 1 is youn, as in the Wiktionary translations of the English number words (en in counting). 200 to 999,999 by
-multiplication from the same words.
+Numbers: 0 to 100, 1000 and the powers of ten (di mil 10,000) from UniNum, Google's table of number names (Ritchie et al. 2019, Numeralbank
+copy); 1 is youn as in the Wiktionary translations of the English number words (en in counting); milya 10⁹ as in the FLORES-200 sentences.
+200 to 999,999 by multiplication from the same words.
 
 ## Score (WikiPron `hat_latn_broad`)
 
