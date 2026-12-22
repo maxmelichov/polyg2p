@@ -1,0 +1,102 @@
+// Novial (Jespersen, 1928).
+// Sources: Wikipedia "Novial" (letters with their phonemes, stress); Wiktionary number list (numerals).
+// One letter, one sound. ch [tʃ] (some speakers [ʃ]), sh [ʃ], j [ʒ] (some [dʒ]), qu [kw], x [ks], y [j]. c and z stand in names and
+// in the older spelling only: c [s] before e i y, otherwise [k]; z [z].
+// Stress on the vowel before the last consonant of the stem; the endings -d -m -n -s do not count.
+name = Novial
+alias = nov-latn
+script = Latn
+status = unmeasured
+
+[classes]
+VP = a e i o u
+CP = b d ɡ v z ʒ p t k f s ʃ t͡ʃ m n ŋ l r j w h
+
+[pre]
+á > a
+é > e
+í > i
+ó > o
+ú > u
+
+[map]
+a > a
+au > au̯
+b > b
+c > k
+c > s / _[eiy]
+sc > s / _[eiy]
+ch > t͡ʃ
+d > d
+e > e
+eu > eu̯
+f > f
+g > ɡ
+h > h
+i > i
+j > ʒ
+k > k
+l > l
+m > m
+n > n
+o > o
+p > p
+q > k
+qu > kw
+r > r
+s > s
+sh > ʃ
+t > t
+u > u
+v > v
+w > v
+x > ks
+y > j
+y > i / _#
+z > z
+
+[post]
+n > ŋ / _(k|ɡ)
+
+[stress]
+antepenult / _(i̯|u̯)?{CP}+{VP}{VP}[dmns]?#
+penult / _(i̯|u̯)?{CP}+{VP}[dmns]# | _{VP}[dmns]?#
+final / _{CP}+#
+penult
+
+[words]
+quu ku
+
+[clitics]
+li un e o ma de del a in kun por pro sur sub til fro kom me vu tu lo la le lu les nus vus on ke kel se non ob es
+
+[num]
+%main
+0: sero
+1: un
+2: du
+3: tri
+4: quar
+5: sink
+6: six
+7: set
+8: ot
+9: nin
+10: dek[ >>]
+20: duanti[ >>]
+30: trianti[ >>]
+40: quaranti[ >>]
+50: sinkanti[ >>]
+60: sixanti[ >>]
+70: setanti[ >>]
+80: otanti[ >>]
+90: ninanti[ >>]
+100: sent[ >>]
+200: <<sent[ >>]
+1000: mil[ >>]
+2000: <<mil[ >>]
+1000000: un milione[ >>]
+2000000: << miliones[ >>]
+
+[symbols]
+& = e
