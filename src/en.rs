@@ -30,6 +30,28 @@ const AUX_RESTRESS: &[&str] = &[
     "were", "am", "be", "been",
 ];
 
+/// Common words of three letters and fewer: written in capitals (YES, BIG, NEW) they are the word, not an acronym.
+const SHORT_WORDS: &[&str] = &[
+    "act", "add", "age", "ago", "aid", "air", "all", "and", "any", "arm", "ask", "bad", "bag", "bar", "bed", "big", "bit", "box", "boy", "bus", "but", "buy", "bye", "can", "car", "cup", "cut",
+    "day", "did", "die", "dog", "dry", "eat", "egg", "end", "eye", "far", "fat", "few", "fix", "fly", "for", "fun", "gas", "get", "god", "got", "gun", "guy", "had", "has", "hat", "her",
+    "hey", "him", "his", "hit", "hot", "how", "ice", "ill", "its", "job", "joy", "key", "kid", "law", "lay", "let", "lie", "log", "lot", "low", "mad", "man", "map", "may", "men", "mix", "mom",
+    "mum", "new", "non", "nor", "not", "now", "odd", "off", "oil", "old", "one", "our", "out", "own", "pay", "pen", "per", "pop", "put", "raw", "red", "rid", "rob", "run", "sad", "sea",
+    "see", "set", "sex", "she", "sir", "sit", "six", "sky", "son", "sue", "sum", "sun", "tax", "tea", "ten", "the", "tie", "tip", "too", "top", "toy", "try", "two", "use", "van", "war", "was",
+    "way", "web", "wet", "why", "win", "yes", "yet", "you", "zoo", "ah", "am", "an", "as", "at", "be", "by", "do", "go", "he", "hi", "if", "in", "is", "it", "me", "my", "no", "of", "oh", "ok",
+    "on", "or", "so", "to", "up", "us", "we",
+];
+
+pub(crate) fn caps_word(lw: &str) -> bool {
+    SHORT_WORDS.contains(&lw)
+}
+
+/// Full-width capitals are letters to be named one by one (`en_text.rs` writes them): their ASCII form.
+fn named_letters(w: &str) -> Option<String> {
+    w.starts_with(|c| ('\u{FF21}'..='\u{FF3A}').contains(&c) || ('\u{FF41}'..='\u{FF5A}').contains(&c)).then(|| {
+        w.chars().map(|c| if ('\u{FF21}'..='\u{FF5A}').contains(&c) { char::from_u32(c as u32 - 0xFEE0).unwrap_or(c) } else { c }).collect()
+    })
+}
+
 pub struct English {
     lex: Option<Lexicon>,
     model: Option<Model>,
@@ -227,6 +249,11 @@ impl English {
         !self.func.contains_key(lw) && self.word(lw, &[]) == ph
     }
 
+    /// Does the lexicon hold this lower-case word?
+    pub(crate) fn has_word(&self, lw: &str) -> bool {
+        self.lookup(lw).is_some()
+    }
+
     fn lookup(&self, w: &str) -> Option<&str> {
         self.lex.as_ref()?.get(w)
     }
@@ -368,6 +395,9 @@ impl English {
     /// Context-free pronunciation of one word (a heteronym gets its dictionary default here;
     /// the heteronym model, when loaded, revisits it in `join`).
     pub fn word(&self, w: &str, _prev: &[Out]) -> String {
+        if let Some(l) = named_letters(w) {
+            return self.spell(&l);
+        }
         if let Some(base) = fold_accents(w) {
             // a lexicon that carries the accented spelling wins
             let lw: String = w.to_lowercase().nfc().collect();
@@ -442,7 +472,7 @@ impl English {
             let n = w.chars().filter(|c| c.is_alphabetic()).count();
             let known = self.lookup(&lw).is_some();
             let has_vowel = lw.chars().any(|c| "aeiouy".contains(c));
-            if n <= 3 || !has_vowel || (!known && n <= 5) {
+            if n <= 3 && !caps_word(&lw) || !has_vowel || (!known && n <= 5) {
                 return self.spell(w);
             }
         }
@@ -475,6 +505,12 @@ impl English {
     /// Title / unit abbreviations ("Dr. Smith" reads "doctor smith" without a pause): the first step of `join`.
     pub(crate) fn expand_titles(&self, outs: &mut [Out]) {
         let n = outs.len();
+        for o in outs.iter_mut() {
+            // (in capitals, so that the letters A M are not taken for the word am)
+            if let Some(l) = named_letters(&o.src) {
+                o.src = l.to_uppercase();
+            }
+        }
         // title / unit abbreviations: "Dr. Smith" reads "doctor smith" without a pause
         for k in 0..n {
             let src = outs[k].src.as_str();
@@ -565,6 +601,12 @@ impl English {
                 if let Some(p) = self.lookup(&outs[k].src) {
                     outs[k].ph = p.to_string();
                 }
+            }
+        }
+        // a capital A inside a sentence is the letter (vitamin A, Plan A), not the article
+        for k in 1..n {
+            if outs[k].src == "a" && outs[k].cap && !outs[k - 1].pause_after && (outs[k].pause_after || k + 1 == n || !outs[k + 1].cap) {
+                outs[k].ph = letter_name("a").to_string();
             }
         }
         for k in 0..n.saturating_sub(1) {
