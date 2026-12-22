@@ -128,11 +128,11 @@ Percent of words read exactly like a Wiktionary pronunciation ([WikiPron](https:
 
 | Language | Code | Frequent words | espeak-ng | All words | espeak-ng | Words | Also |
 |---|---|---|---|---|---|---|---|
-| [English](docs/results/en.md) | `en` | **98.0%** | 96.7% | **68.4%** | 61.8% | 80,995 | `en-gb`, `en-au`, `en-nz`, `en-in`, `en-sc`, `en-ie`, `en-ca` ([accents](docs/english-accents.md)) |
-| Spanish | `es` | **99.5%** | 99.3% | **97.2%** | 97.1% | 132,191 | `es-419` |
+| [English](docs/results/en.md) | `en` | **98.0%** | 96.7% | **69.0%** | 61.8% | 80,995 | `en-gb`, `en-au`, `en-nz`, `en-in`, `en-sc`, `en-ie`, `en-ca` ([accents](docs/english-accents.md)) |
+| Spanish | `es` | **99.6%** | 99.3% | **97.2%** | 97.1% | 132,191 | `es-419` |
 | [Italian](docs/results/it.md) | `it` | **98.7%** | 87.1% | **90.4%** | 89.2% | 82,280 |  |
 | [German](docs/results/de.md) | `de` | **98.0%** | 96.5% | **86.7%** | 72.3% | 53,011 |  |
-| [French](docs/results/fr.md) | `fr` | **99.0%** | 97.7% | **94.0%** | 89.9% | 85,516 |  |
+| [French](docs/results/fr.md) | `fr` | **99.1%** | 97.7% | **94.5%** | 89.9% | 85,516 |  |
 | [Portuguese](docs/results/pt.md) | `pt` | **99.6%** | 96.9% | **94.7%** | 93.2% | 57,900 | `pt-pt` ([European](docs/results/pt-pt.md)) |
 | [Dutch](docs/results/nl.md) | `nl` | **99.1%** | 96.8% | **82.5%** | 67.9% | 45,872 |  |
 | [Swedish](docs/results/sv.md) | `sv` | **98.7%** | 95.6% | **83.7%** | 58.5% | 5,082 |  |
