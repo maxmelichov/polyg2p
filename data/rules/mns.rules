@@ -1,0 +1,152 @@
+// Northern Mansi (Sosva, the literary language), Cyrillic with macrons for long vowels. т л н are soft and с is [ɕ] before и е ё ю я ь;
+// щ is [ɕ]; кв is [kʷ]. ы is [i] in the first syllable and in a final open one, [ɪ] before г, else the reduced [ə]; у before м and п of
+// later syllables is a rounded reduced vowel [ɞ].
+// Stress on the first syllable, secondary on every later odd one (Rombandeeva 1989).
+// Sources: Wikipedia "Northern Mansi" (after Kálmán 1989, Honti 1998), Russian Wikipedia "Мансийский язык", Chan, Numeral
+// Systems (S. Pawlas; number words).
+name = Northern Mansi
+alias = mns-nor
+script = Cyrl
+gold = wikt_mns-nor
+decimal = запятай
+minus = минус
+
+[classes]
+v = а о у ы и э е ё ю я ӣ ӯ
+s = и ӣ е ё ю я ь
+c = б в г д ж з й к л м н ӈ п р с т ф х ц ч ш щ ь
+N = a aː o oː u uː i iː ɪ e eː ə ɞ
+C = p b t tʲ d k kʷ ɡ m n nʲ ŋ w f s ɕ ʃ z ʒ x ɣ l lʲ r j t͡s t͡ʃ pː tː kː sː ɕː mː nː lː rː
+
+[pre]
+ң > ӈ
+осьс > ощщ
+
+[map]
+а > a
+а̄ > aː
+б > b
+в > w
+г > ɣ
+г > ɡ / #_
+д > d
+е > e
+е > j e / #_ | {v}_ | [ъ]_
+е̄ > eː
+е̄ > j eː / #_ | [ъ]_
+ё > o
+ё > j o / #_ | {v}_ | [ъь]_
+ё̄ > oː
+ё̄ > j oː / #_ | {v}_ | [ъь]_
+ж > ʒ
+з > z
+и > i
+ӣ > iː
+й > j
+к > k
+кв > kʷ
+кк > kː
+л > l
+л > lʲ / _{s}
+лл > lː
+м > m
+мм > mː
+н > n
+н > nʲ / _{s}
+нн > nː
+ӈ > ŋ
+о > o
+о̄ > oː
+п > p
+пп > pː
+р > r
+рр > rː
+с > s
+с > ɕ / _{s}
+сс > sː
+т > t
+т > tʲ / _{s}
+тт > tː
+у > u
+ӯ > uː
+ф > f
+х > x
+ц > t͡s
+ч > t͡ʃ
+ш > ʃ
+щ > ɕ
+щщ > ɕː
+сь > ɕ
+ъ > 0
+ы > ə
+ы > i / #{c}*_г{v}
+ы > ɪ / _г
+ы > i / #{c}*_ | _#
+ы̄ > iː
+ь > 0
+э > e
+э̄ > eː
+ю > u
+ю > j u / #_ | {v}_ | [ъь]_
+ю̄ > uː
+ю̄ > j uː / #_ | {v}_ | [ъь]_
+я > a
+я > j a / #_ | {v}_ | [ъ]_
+я̄ > aː
+я̄ > j aː / #_ | {v}_ | [ъ]_
+
+[post]
+u > ɞ / {N}{C}+_[mp] | #x_m#
+
+[stress]
+initial
+
+[final]
+{N} > ˌ{N} / ˈ{N}{C}*{N}{C}*_
+{N} > ˌ{N} / ˌ{N}{C}*{N}{C}*_
+
+[num]
+%main
+0: ноль
+1: аква
+2: китыг
+3: хӯрум
+4: нила
+5: ат
+6: хо̄т
+7: са̄т
+8: нёлолов
+9: онтолов
+10: лов
+11: акв-хуйплов
+12: кит-хуйплов
+13: >>-хуйплов
+20: хус
+21: ва̄т нупыл >>
+30: ва̄т
+31: налыман нупыл >>
+40: налыман
+41: атпан нупыл >>
+50: атпан
+51: хо̄тпан нупыл >>
+60: хо̄тпан
+61: са̄тлов нупыл >>
+70: са̄тлов
+71: нёлса̄т нупыл >>
+80: нёлса̄т
+81: онтырса̄т нупыл >>
+90: онтырса̄т
+91: са̄т нупыл >>
+100: са̄т[ >>]
+200: <%attr<-са̄т[ >>]
+1000: со̄тыр[ >>]
+2000: <%attr< со̄тыр[ >>]
+1000000: миллион[ >>]
+2000000: <%attr< миллион[ >>]
+%attr
+1: акв
+2: кит
+3: =%main=
+
+[symbols]
++ = плюс
