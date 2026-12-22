@@ -273,8 +273,188 @@ pub fn symbol(c: char) -> Option<&'static str> {
     })
 }
 
+// ---- ordinals in running text ---------------------------------------------------------------------------------
+
+/// The case an ordinal takes before `w`: the year word in any of its cases, a month name in the adessive (`5. mail`).
+/// Estonian writes an ordinal as a number with a period; it agrees in case with the noun after it.
+#[derive(Clone, Copy, PartialEq, Debug)]
+enum OrdCase {
+    Nom,
+    Ade,
+    Ine,
+    Ela,
+    Ter,
+    Tra,
+}
+
+fn year_case(w: &str) -> Option<OrdCase> {
+    Some(match w {
+        "aasta" => OrdCase::Nom,
+        "aastal" => OrdCase::Ade,
+        "aastas" => OrdCase::Ine,
+        "aastast" => OrdCase::Ela,
+        "aastani" => OrdCase::Ter,
+        "aastaks" => OrdCase::Tra,
+        _ => return None,
+    })
+}
+
+const MONTH_ADE: [&str; 12] = ["jaanuaril", "veebruaril", "märtsil", "aprillil", "mail", "juunil", "juulil", "augustil", "septembril", "oktoobril", "novembril", "detsembril"];
+const ORD_GEN: [&str; 9] = ["ühe", "kahe", "kolme", "nelja", "viie", "kuue", "seitsme", "kaheksa", "üheksa"];
+
+/// Genitive of a cardinal below 10000 (kahe tuhande üheksasaja kahekümne): the words before the last one of a compound
+/// ordinal are in the genitive (`kahe tuhande viies`).
+fn gen_cardinal(n: u32) -> Option<String> {
+    let mut parts: Vec<String> = Vec::new();
+    let (th, h, r) = (n / 1000, n / 100 % 10, n % 100);
+    match th {
+        0 => {}
+        1 => parts.push("tuhande".into()),
+        2..=9 => parts.push(format!("{} tuhande", ORD_GEN[th as usize - 1])),
+        _ => return None,
+    }
+    match h {
+        0 => {}
+        1 => parts.push("saja".into()),
+        _ => parts.push(format!("{}saja", ORD_GEN[h as usize - 1])),
+    }
+    match r {
+        0 => {}
+        1..=9 => parts.push(ORD_GEN[r as usize - 1].into()),
+        10 => parts.push("kümne".into()),
+        11..=19 => parts.push(format!("{}teistkümne", ORD_GEN[(r - 10) as usize - 1])),
+        _ => {
+            parts.push(format!("{}kümne", ORD_GEN[(r / 10) as usize - 1]));
+            if r % 10 != 0 {
+                parts.push(ORD_GEN[(r % 10) as usize - 1].into());
+            }
+        }
+    }
+    Some(parts.join(" "))
+}
+
+/// The last word of an ordinal (`low` is a unit, teen, round ten, hundred or thousand) in `case`.
+fn ord_word(low: u32, case: OrdCase) -> Option<String> {
+    const U: [&str; 9] = ["esimene", "teine", "kolmas", "neljas", "viies", "kuues", "seitsmes", "kaheksas", "üheksas"];
+    let nom: String = match low {
+        1..=9 => U[low as usize - 1].into(),
+        10 => "kümnes".into(),
+        11..=19 => format!("{}teistkümnes", ORD_GEN[(low - 10) as usize - 1]),
+        20..=90 if low % 10 == 0 => format!("{}kümnes", ORD_GEN[(low / 10) as usize - 1]),
+        100 => "sajas".into(),
+        200..=900 if low % 100 == 0 => format!("{}sajas", ORD_GEN[(low / 100) as usize - 1]),
+        1000 => "tuhandes".into(),
+        2000..=9000 if low % 1000 == 0 => format!("{}tuhandes", ORD_GEN[(low / 1000) as usize - 1]),
+        _ => return None,
+    };
+    // genitive stem: esimese, teise; else -s -> -nda (viies viienda, kolmas kolmanda)
+    let gn = match nom.as_str() {
+        "esimene" => "esimese".to_string(),
+        "teine" => "teise".to_string(),
+        s => format!("{}nda", s.strip_suffix('s')?),
+    };
+    let end = match case {
+        OrdCase::Nom => return Some(nom),
+        OrdCase::Ade => "l",
+        OrdCase::Ine => "s",
+        OrdCase::Ela => "st",
+        OrdCase::Ter => "ni",
+        OrdCase::Tra => "ks",
+    };
+    Some(format!("{gn}{end}"))
+}
+
+fn ordinal(n: u32, case: OrdCase) -> Option<String> {
+    if n == 0 || n > 9999 {
+        return None;
+    }
+    // the last word is the ordinal: the teens and round tens are one word
+    let low = if n % 100 != 0 && ((11..=19).contains(&(n % 100)) || n % 10 == 0) {
+        n % 100
+    } else if n % 10 != 0 {
+        n % 10
+    } else if n % 1000 != 0 {
+        n % 1000
+    } else {
+        n
+    };
+    let last = ord_word(low, case)?;
+    if n == low {
+        return Some(last);
+    }
+    Some(format!("{} {last}", gen_cardinal(n - low)?))
+}
+
+/// Text pass: an ordinal written `N.` before a lower-case word is read as an ordinal, in the case of the year word
+/// (`2005. aastal` kahe tuhande viiendal aastal) or of a month name in the adessive (`5. mail` viiendal mail), else in
+/// the nominative (`21. sajand`). A number with a period before a capital ends a sentence and stays.
+pub fn ordinals(text: &str) -> Option<String> {
+    if !text.contains(|c: char| c.is_ascii_digit()) {
+        return None;
+    }
+    let chars: Vec<char> = text.chars().collect();
+    let n = chars.len();
+    let mut out = String::with_capacity(text.len() + 32);
+    let (mut i, mut changed) = (0usize, false);
+    while i < n {
+        let starts = chars[i].is_ascii_digit() && (i == 0 || !(chars[i - 1].is_alphanumeric() || matches!(chars[i - 1], '.' | ',' | ':' | '/' | '-' | '–')));
+        if !starts {
+            out.push(chars[i]);
+            i += 1;
+            continue;
+        }
+        let mut e = i;
+        while e < n && chars[e].is_ascii_digit() {
+            e += 1;
+        }
+        // the number stands alone with its period: `2005. ` (not 5.3, 5,5)
+        if e - i <= 4 && chars.get(e) == Some(&'.') && chars.get(e + 1) == Some(&' ') {
+            let mut s = e + 1;
+            while chars.get(s) == Some(&' ') {
+                s += 1;
+            }
+            let mut we = s;
+            while we < n && chars[we].is_alphabetic() {
+                we += 1;
+            }
+            let raw: String = chars[s..we].iter().collect();
+            let w = raw.to_lowercase();
+            let v: u32 = chars[i..e].iter().collect::<String>().parse().unwrap_or(0);
+            let case = if let Some(c) = year_case(&w) {
+                Some(c)
+            } else if e - i <= 3 && raw.starts_with(char::is_lowercase) {
+                Some(if MONTH_ADE.contains(&w.as_str()) { OrdCase::Ade } else { OrdCase::Nom })
+            } else {
+                None
+            };
+            if let Some(o) = case.and_then(|c| ordinal(v, c)) {
+                out.push_str(&o);
+                i = e + 1;
+                changed = true;
+                continue;
+            }
+        }
+        out.extend(&chars[i..e]);
+        i = e;
+    }
+    changed.then_some(out)
+}
+
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn ordinals_in_text() {
+        use super::ordinals;
+        let t = |s: &str| ordinals(s).unwrap_or_else(|| s.to_string());
+        assert_eq!(t("2005. aastal"), "kahe tuhande viiendal aastal");
+        assert_eq!(t("1990. aasta"), "tuhande üheksasaja üheksakümnes aasta");
+        assert_eq!(t("5. mail"), "viiendal mail");
+        assert_eq!(t("21. sajand"), "kahekümne esimene sajand");
+        // a number closing a sentence and decimals stay
+        assert_eq!(t("Neid oli 5. Siis"), "Neid oli 5. Siis");
+        assert_eq!(t("5.3 meetrit"), "5.3 meetrit");
+    }
+
     use crate::{G2p, Lang};
 
     fn p(t: &str) -> String {

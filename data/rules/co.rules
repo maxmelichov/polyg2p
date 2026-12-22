@@ -226,3 +226,13 @@ $ = dòllari
 @ = chjòcciula
 ° = gradi
 = = uguale à
+
+[units]
+// words: no source found for this language, borrowed: the Italian words with the Corsican ending -u
+km = chilometru, chilometri
+m = metru, metri
+cm = centimetru, centimetri
+mm = millimetru, millimetri
+kg = chilogrammu, chilogrammi
+g = grammu, grammi
+l = litru, litri

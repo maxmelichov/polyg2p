@@ -294,3 +294,13 @@ w = we
 x = eks
 y = je
 z = zet
+
+[units]
+// words: Wiktionary (en, fr, ru), the translations of kilogram, kilometre, centimetre, metre, gram, litre (méter, miliméter, léter)
+km = kilométer
+m = méter
+cm = séntiméter
+mm = miliméter
+kg = kilogram
+g = gram
+l = léter

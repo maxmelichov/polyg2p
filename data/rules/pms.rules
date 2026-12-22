@@ -178,3 +178,12 @@ $ = dòlar
 @ = ciòcciola
 ° = grad
 = = ugual a
+
+[units]
+// words: Wiktionary, the translations of kilometre and gram; the other metric words after them
+km = chilòmetro, chilòmetri
+m = méter
+cm = centìmetro, centìmetri
+kg = chilo
+g = grama, grame
+l = lìter

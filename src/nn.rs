@@ -41,6 +41,8 @@ struct Lin {
     o: usize,
 }
 
+/// `y = b + wt x`, every output the sum over the inputs in their order.
+#[cfg(any(test, not(target_arch = "aarch64")))]
 #[inline(always)]
 fn matvec_generic(wt: &[f32], b: &[f32], o: usize, x: &[f32], y: &mut [f32]) {
     y.copy_from_slice(b);
@@ -53,6 +55,63 @@ fn matvec_generic(wt: &[f32], b: &[f32], o: usize, x: &[f32], y: &mut [f32]) {
             *yj += xk * w;
         }
     }
+}
+
+/// The same sums, 16 outputs at a time in registers while the inputs go by.
+#[cfg(target_arch = "aarch64")]
+fn matvec_neon(wt: &[f32], b: &[f32], o: usize, x: &[f32], y: &mut [f32]) {
+    use std::arch::aarch64::*;
+    assert!(wt.len() >= x.len() * o && b.len() == o && y.len() == o);
+    // the inputs that are not 0 (half of them are after a ReLU), each with the start of its row
+    const PART: usize = 256;
+    let mut used = [std::mem::MaybeUninit::<(f32, u32)>::uninit(); PART];
+    y.copy_from_slice(b);
+    for (part, xs) in x.chunks(PART).enumerate() {
+        let mut n = 0;
+        for (k, &xk) in xs.iter().enumerate() {
+            used[n].write((xk, ((part * PART + k) * o) as u32));
+            n += usize::from(xk != 0.0);
+        }
+        // SAFETY: the first n entries were written
+        let used = unsafe { std::slice::from_raw_parts(used.as_ptr().cast::<(f32, u32)>(), n) };
+        let mut j = 0;
+        while j + 16 <= o {
+            // SAFETY: j + 16 <= o, and every row lies in wt (asserted above)
+            unsafe {
+                let p = y.as_mut_ptr().add(j);
+                let mut a = vld1q_f32_x4(p);
+                for &(xk, row) in used {
+                    let w = vld1q_f32_x4(wt.as_ptr().add(row as usize + j));
+                    // multiplied and added in two steps, as every other target does
+                    a.0 = vaddq_f32(a.0, vmulq_n_f32(w.0, xk));
+                    a.1 = vaddq_f32(a.1, vmulq_n_f32(w.1, xk));
+                    a.2 = vaddq_f32(a.2, vmulq_n_f32(w.2, xk));
+                    a.3 = vaddq_f32(a.3, vmulq_n_f32(w.3, xk));
+                }
+                vst1q_f32_x4(p, a);
+            }
+            j += 16;
+        }
+        for &(xk, row) in used.iter().filter(|_| j < o) {
+            for (yj, &w) in y[j..].iter_mut().zip(&wt[row as usize + j..row as usize + o]) {
+                *yj += xk * w;
+            }
+        }
+    }
+}
+
+/// `b + wt x` for weights stored input by input.
+pub(crate) fn matvec(wt: &[f32], b: &[f32], x: &[f32], y: &mut [f32]) {
+    #[cfg(target_arch = "x86_64")]
+    if has_avx2() {
+        // SAFETY: the CPU supports avx2+fma (checked at runtime).
+        unsafe { matvec_avx2(wt, b, b.len(), x, y) };
+        return;
+    }
+    #[cfg(target_arch = "aarch64")]
+    return matvec_neon(wt, b, b.len(), x, y);
+    #[cfg(not(target_arch = "aarch64"))]
+    matvec_generic(wt, b, b.len(), x, y)
 }
 
 #[cfg(target_arch = "x86_64")]
@@ -70,13 +129,7 @@ fn has_avx2() -> bool {
 
 impl Lin {
     fn apply(&self, x: &[f32], y: &mut [f32]) {
-        #[cfg(target_arch = "x86_64")]
-        if has_avx2() {
-            // SAFETY: the CPU supports avx2+fma (checked at runtime).
-            unsafe { matvec_avx2(&self.wt, &self.b, self.o, x, y) };
-            return;
-        }
-        matvec_generic(&self.wt, &self.b, self.o, x, y)
+        matvec(&self.wt, &self.b, x, y)
     }
 }
 
@@ -398,4 +451,20 @@ fn ffn(b: &Block, x: &mut [f32], s: usize, d: usize, ff: usize) {
 #[allow(dead_code)]
 fn _unused(l: &Lin) -> usize {
     l.i + l.o
+}
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn products_are_the_plain_loop() {
+        for (i, o) in [(1, 1), (7, 16), (16, 64), (300, 52), (96, 256), (256, 96)] {
+            let f = |k: usize| ((k * 7919) % 1000) as f32 / 333.0 - 1.5;
+            let (wt, b): (Vec<f32>, Vec<f32>) = ((0..i * o).map(f).collect(), (0..o).map(f).collect());
+            let x: Vec<f32> = (0..i).map(|k| if k % 3 == 0 { 0.0 } else { f(k + 5) }).collect();
+            let (mut y, mut z) = (vec![0f32; o], vec![0f32; o]);
+            super::matvec(&wt, &b, &x, &mut y);
+            super::matvec_generic(&wt, &b, o, &x, &mut z);
+            assert_eq!(y, z);
+        }
+    }
 }

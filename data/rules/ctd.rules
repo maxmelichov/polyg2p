@@ -6,7 +6,7 @@ name = Tedim Chin
 alias = tedim zomi-ctd
 script = Latn
 thousands = ,
-status = unmeasured
+status = indicative
 
 [map]
 a > a

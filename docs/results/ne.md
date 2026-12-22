@@ -3,13 +3,19 @@
 A letter tagger, with rules as the fallback (`src/ne.rs`; Brahmic decoder `src/indic.rs`, segment / stress code of `src/hi.rs`).
 Notation is espeak-ng's (`ʌ` stressed / `ə` unstressed inherent vowel).
 
+Attached case markers and postpositions (`-को -का -की -ले -मा -लाई -बाट -देखि -सम्म -सँग -हरू` ...) are split off
+before the tagger or the rules read the word: the stem is read as a free word (its final schwa goes, `कलमले kʌləmle`) and
+keeps the stress; the markers are unstressed clitics.
+
 ## Rules (fallback)
 
 * Inherent vowel `ʌ`; `ऐ औ` are `ʌi ʌu`; `ऋ` `ri`; no vowel length.
 * `च छ ज झ` = `ts tsʰ dz dzʰ`; `श ष स` = `s`; `व` = `w`, `b` after a nasal (`संवाद`).
-* No medial schwa deletion. The final schwa is dropped after a vowel or a single consonant and kept after
-  a conjunct or `ं`+C. Counts on the gold: after a vowel sign 354 dropped / 66 kept; after cons+schwa
+* Medial schwa deletion in VC_CV, right to left (`तरकारी tʌrkari`, `मतदान mʌtdan`), except before a
+  word-final open CV (`रचना rʌtsʌna`, `जनता dzʌnʌta`). The final schwa is dropped after a vowel or a single
+  consonant and kept after a conjunct or `ं`+C. Counts on the gold: after a vowel sign 354 dropped / 66 kept; after cons+schwa
   173 / 13; after a cluster 38 / 96.
+* `ज्ञ` is `ɡj` (`ज्ञान`).
 * `न्` and `ं` take the place of a following stop (`झन्डा ɳɖ`); geminate `च्छ` is `t` + `tsʰ`; `ट ठ ड`
   after `स्` are dental in loans (`इस्टोनिया`).
 

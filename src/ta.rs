@@ -4,8 +4,9 @@
 //! wherever the script shows it. The language's own rules:
 //! * the stops `க ச ட த ப` have no voiced letters; they are voiceless word-initially, when doubled
 //!   (`பாட்டு paːʈːʉ`), before a pulli + consonant (`கட்சி kʌʈtʃi`, `இத்ரீஸ்`), word-finally (`ஆட் aːʈ`) and after another stop or `ற்`, and voiced after
-//!   a vowel, a nasal or a liquid / glide (`அகம் ʌɡʌm`, `பாம்பு`, `அவர்கள் ʌʋʌɾɡʌɭ`); `ச` stays voiceless between
-//!   vowels (`இசை itʃʌi`, as in the gold) and voices only after `ஞ்` (`அஞ்சல் ʌɲdʒʌl`); `ஃப ஃஜ` are `f z`; `ற` is `r` (`ற்ற` is `rː`);
+//!   a vowel, a nasal or a liquid / glide (`அகம் ʌɡʌm`, `பாம்பு`, `அவர்கள் ʌʋʌɾɡʌɭ`); `ச` is `tʃ` only after a stop or
+//!   `ற்`, doubled or before a stop, `dʒ` after `ஞ்` (`அஞ்சல் ʌɲdʒʌl`), and `s` elsewhere, word-initially and
+//!   between vowels (`அரசு ʌɾʌsʉ`, `இசை isʌi`), as in standard spoken Tamil; `ஃப ஃஜ` are `f z`; `ற` is `r` (`ற்ற` is `rː`);
 //! * `ந` is dental `n̪`, `ன` alveolar `n`; `ழ` `ɻ`, `ள` `ɭ`, `ண` `ɳ`;
 //! * vowels `ʌ aː i iː ʉ uː e eː o oː aɪ aʊ`; `ஃ` is `h`. Stress on the first syllable (espeak writes
 //!   secondary stress too, not written here).
@@ -199,11 +200,14 @@ pub fn word(lw: &str) -> String {
                         ctx = Ctx::Stop;
                         continue;
                     }
-                    // a stop before a pulli + another stop is voiceless (கட்சி kʌʈtʃi), and ச never voices
-                    // between vowels in the gold (இசை itʃʌi), only after a nasal (அஞ்சல் ʌɲdʒʌl)
+                    // a stop before a pulli + another stop is voiceless (கட்சி kʌʈtʃi)
                     let before_stop = (i + 2 < n && u[i + 1] == U::Vir && matches!(&u[i + 2], U::C { .. })) || (i + 2 == n && u[i + 1] == U::Vir);
                     let voiced = !before_stop && if off == 0x1A { prev_nya } else { matches!(ctx, Ctx::Vowel | Ctx::Nasal | Ctx::Liquid) };
-                    out.push_str(if voiced { vd } else { vl });
+                    // ச is an affricate only after a stop or ற் (கட்சி, முயற்சி), doubled (ச்ச, above) or before a
+                    // stop; after ஞ் it is dʒ (அஞ்சல்); elsewhere, word-initially and between vowels, standard spoken
+                    // Tamil has s (அரசு ʌɾʌsu, பேசு, சொல் sol)
+                    let sibilant = off == 0x1A && !voiced && !before_stop && !matches!(ctx, Ctx::Stop);
+                    out.push_str(if sibilant { "s" } else if voiced { vd } else { vl });
                     ctx = Ctx::Stop;
                 } else if off == 0x31 {
                     // ற: r; ற்ற is rː (through the doubled branch below)
@@ -274,11 +278,14 @@ mod tests {
             ("பாம்பு", "pˈaːmbʉ"),
             ("அவர்கள்", "ˈʌʋʌɾɡʌɭ"),
             ("கட்சி", "kˈʌʈʧi"),
-            ("இசை", "ˈiʧaɪ"),
+            ("இசை", "ˈisaɪ"),
+            ("அரசு", "ˈʌɾʌsʉ"),
+            ("சொல்", "sˈol"),
+            ("முயற்சி", "mˈʉjʌrʧi"),
             ("அஞ்சல்", "ˈʌɲʤʌl"),
             ("ஃபோன்", "fˈoːn"),
             ("இயற்கை", "ˈijʌrkaɪ"),
-            ("செற்றுக்கால்", "ʧˈerːʉkːaːl"),
+            ("செற்றுக்கால்", "sˈerːʉkːaːl"),
             ("நான்", "n̪ˈaːn"),
         ] {
             assert_eq!(p(w), e, "{w}");

@@ -35,8 +35,8 @@ fn front_vowel(c: char) -> bool {
 
 // prefixes after which a stem starts: st/sp there are ʃt/ʃp (bestëmmen, Opstand, ofspriechen) as at the start
 // of a word, and a g after their r stays a stop (vergiessen)
-const PREFIXES: [&str; 26] = [
-    "be", "ge", "ver", "zer", "ent", "er", "of", "op", "zou", "aus", "ëm", "un", "no", "bäi", "vir", "an", "mat", "ënner", "iwwer",
+const PREFIXES: &[&str] = &[
+    "u", "be", "ge", "ver", "zer", "ent", "er", "of", "op", "zou", "aus", "ëm", "un", "no", "bäi", "vir", "an", "mat", "ënner", "iwwer",
     "duerch", "eran", "erof", "erop", "eraus", "fort", "weider",
 ];
 
@@ -60,7 +60,8 @@ fn unstressed_prefix(s: &[char]) -> Option<(&'static str, usize)> {
     if s.len() >= 5 && matches!(at(0), 'b' | 'g') && at(1) == 'e' && !is_vowel(at(2)) && at(2) != at(3) && onset_then_vowel(2) {
         return Some((if at(0) == 'b' { "bə" } else { "ɡə" }, 2));
     }
-    if s.len() >= 6 && (s[..3] == ['v', 'e', 'r'] || s[..3] == ['z', 'e', 'r']) && !is_vowel(at(3)) && s[3..].iter().any(|&c| is_vowel(c)) {
+    // ver- before a vowel too in longer words (Verantwortung, Veräin)
+    if s.len() >= 6 && (s[..3] == ['v', 'e', 'r'] || s[..3] == ['z', 'e', 'r']) && (!is_vowel(at(3)) || s.len() >= 6 && s[3..].iter().filter(|&&c| is_vowel(c)).count() >= 2 && at(3) != 'e') && s[3..].iter().any(|&c| is_vowel(c)) {
         return Some((if at(0) == 'v' { "fɐ" } else { "tsɐ" }, 3));
     }
     None
@@ -104,8 +105,26 @@ pub fn word(lw: &str) -> String {
     r.read(&c).unwrap_or_else(|| rules(&c))
 }
 
+/// Function words with a short vowel before one final consonant. The orthography (LOD) doubles the consonant after
+/// a short vowel in content words (Mann, Kapp) and leaves a single vowel before one consonant long there (Dag, Stad),
+/// but grammatical words keep the single consonant with a short vowel (an, dat, op, mat, net).
+const SHORT_FUNC: &[(&str, &str)] = &[
+    ("an", "ɑn"), ("am", "ɑm"), ("dat", "dɑt"), ("wat", "vɑt"), ("mat", "mɑt"), ("net", "nət"), ("op", "ɔp"), ("ob", "ɔp"),
+    ("of", "ɔf"), ("um", "um"), ("un", "un"), ("bis", "bɪs"), ("vun", "fun"), ("et", "ət"), ("en", "ən"), ("dem", "dəm"),
+    ("des", "dəs"), ("as", "ɑs"), ("ab", "ɑp"),
+];
+
+/// Loan suffixes that carry the main stress (Luxembourgish keeps the stress of its German and French sources):
+/// -éieren/-ieren, -éierung/-ierung (studéieren, Regierung), -itéit (Universitéit), -ioun (Natioun). Value: the
+/// stressed vowel counted from the end of the word.
+const STRESS_SUFFIX: &[(&str, usize)] = &[("éierung", 3), ("ierung", 2), ("éieren", 3), ("ieren", 2), ("éiert", 2), ("iert", 1), ("itéit", 1), ("ioun", 1)];
+
 /// The letter rules, for an installation without the data files.
 fn rules(lw: &str) -> String {
+    if let Some((_, p)) = SHORT_FUNC.iter().find(|(w, _)| *w == lw) {
+        let v = p.find(|c: char| !"bdfmnpstvɑ".contains(c) || c == 'ɑ').unwrap_or(0);
+        return format!("{}ˈ{}", &p[..v], &p[v..]);
+    }
     // sechs is zæks (gold z æ k s: chs is ks, as in German); merci is the French loan with a sibilant c
     match lw {
         "sechs" => return "zˈæks".into(),
@@ -301,6 +320,9 @@ fn rules(lw: &str) -> String {
                 // the stressed e before ng / nk is the open æ (eng, Geschenk, Steng, denken); the possessives
                 // deng / meng / seng are unstressed (dəŋ)
                 'e' if at(i + 1) == 'n' && matches!(at(i + 2), 'g' | 'k') && !ph.iter().any(|x| x.1) && !possessive_eng(&s) => "æ",
+                // a word-initial e before a doubled consonant or a cluster is a full ɛ (Esch, Enn, Eck)
+                // (not before ch: the pronoun ech and its kin are əɕ)
+                'e' if i == 0 && !long && run >= 2 && !(at(1) == 'c' && at(2) == 'h') => "ɛ",
                 'e' => if i == 0 || ph.iter().any(|x| x.1) { "ə" } else if long { "eː" } else { "ɛ" },
                 'é' | 'è' | 'ê' => if long { "eː" } else { "e" },
                 'i' => if long { "iː" } else { "ɪ" },
@@ -317,14 +339,15 @@ fn rules(lw: &str) -> String {
         // consonants
         let p = match c {
             'b' => "b",
-            'c' => "k",
+            // c before e/i is the s of French and Latin loans (Cent, Centre, Cité)
+            'c' => if matches!(at(i + 1), 'e' | 'i' | 'é' | 'y') { "s" } else { "k" },
             'd' => "d",
             'f' => "f",
             // g between vowels before an unstressed e/ë (or -ung), and after a vowel + r that is not a prefix's r,
             // is a fricative: ʑ after a front vowel, ʁ after a back one (Spigel, Dugend, Bedeelegung, Bierger)
             'g' => {
                 let unstressed_next = (matches!(at(i + 1), 'e' | 'ë') && !is_vowel(at(i + 2))) || (at(i + 1) == 'u' && at(i + 2) == 'n' && at(i + 3) == 'g');
-                let after_v = i > 0 && is_vowel(s[i - 1]);
+                let after_v = i > 0 && is_vowel(s[i - 1]) && !is_prefix(&s[..i]); // not u|gestallt
                 let after_vr = i > 1 && s[i - 1] == 'r' && is_vowel(s[i - 2]) && !is_prefix(&s[..i]);
                 if unstressed_next && (after_v || after_vr) {
                     let front = ph.iter().rev().find(|x| x.1).is_some_and(|x| matches!(x.0.as_str(), "ɪ" | "iː" | "ɛ" | "eː" | "e" | "æ" | "æː" | "ə" | "iə" | "æɪ" | "ɑɪ" | "ɜɪ" | "ø" | "øː" | "y"));
@@ -348,7 +371,9 @@ fn rules(lw: &str) -> String {
             'q' => "k",
             'r' => "ʀ",
             's' => {
-                if (i == 0 || is_prefix(&s[..i])) && matches!(at(i + 1), 'p' | 't') {
+                // also after a particle + ge- (virgestallt, ugestallt)
+                let after_ge = i >= 2 && s[i - 2..i] == ['g', 'e'] && (i == 2 || is_prefix(&s[..i - 2]));
+                if (i == 0 || is_prefix(&s[..i]) || after_ge) && matches!(at(i + 1), 'p' | 't') {
                     "ʃ"
                 } else if is_vowel(at(i + 1)) && (i == 0 || is_vowel(s[i - 1]) || matches!(s[i - 1], 'l' | 'n' | 'r')) {
                     // also after l n r before a vowel: Bensin, Insel, Personal
@@ -386,11 +411,19 @@ fn rules(lw: &str) -> String {
             _ => {}
         }
     }
+    let nuclei: Vec<usize> = (0..ph.len()).filter(|&k| ph[k].1).collect();
+    let target = STRESS_SUFFIX
+        .iter()
+        .find(|(x, _)| lw.ends_with(x) && lw.chars().count() > x.chars().count() + 1)
+        .and_then(|(_, k)| nuclei.len().checked_sub(*k))
+        .map(|k| nuclei[k]);
     let mut out = String::new();
     let mut first = true;
-    for (p, v) in &ph {
-        if *v && first {
+    for (k, (p, v)) in ph.iter().enumerate() {
+        if *v && (target == Some(k) || target.is_none() && first) {
             out.push('ˈ');
+        }
+        if *v {
             first = false;
         }
         out.push_str(p);
@@ -500,7 +533,7 @@ mod tests {
             ("zeit", "tsˈɑɪt"),
             ("bäcker", "bˈækəʀ"),
             ("zwee", "tswˈeː"),
-            ("natioun", "nˈaːsjəʊn"),
+            ("natioun", "naːsjˈəʊn"),
             // intervocalic g before an unstressed vowel; s after n; prefixes; French endings
             ("spigel", "ʃpˈiːʑəl"),
             ("dugend", "dˈuːʁənt"),
@@ -523,4 +556,25 @@ mod tests {
             assert_eq!(cardinal(n).join(" "), w, "{n}");
         }
     }
+
+    /// Short function words (LOD: no doubled consonant in grammatical words), initial e before a cluster, c before
+    /// e/i, loan suffix stress, st after particle + ge-.
+    #[test]
+    fn short_function_words_loans() {
+        for (w, p) in [
+            ("an", "ˈɑn"),
+            ("dat", "dˈɑt"),
+            ("op", "ˈɔp"),
+            ("esch", "ˈɛʃ"),
+            ("cent", "sˈɛnt"),
+            ("regierung", "ʀeːɡˈiəʀuŋ"),
+            ("studéieren", "ʃtuːdˈɜɪəʀən"),
+            ("virgestallt", "fˈɪʀɡəʃtɑlt"),
+            // content words keep the long vowel before one consonant
+            ("dag", "dˈaːχ"),
+        ] {
+            assert_eq!(rules(w), p, "{w}");
+        }
+    }
+
 }

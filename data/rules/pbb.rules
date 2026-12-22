@@ -8,8 +8,9 @@
 name = Nasa Yuwe
 alias = paez nasa
 script = Latn
-status = unmeasured
+status = indicative
 apostrophe = ʼ
+gold = johansson_pbb // tools/cldf_gold.py
 
 [classes]
 V = a e i u ã ẽ ĩ ũ aː eː iː uː ãː ẽː ĩː ũː

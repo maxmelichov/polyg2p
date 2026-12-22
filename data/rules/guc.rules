@@ -5,8 +5,9 @@
 name = Wayuu
 alias = wayuunaiki guajiro
 script = Latn
-status = unmeasured
+status = indicative
 apostrophe = ʼ
+gold = johansson_guc // tools/cldf_gold.py
 
 [classes]
 V = a ɛ i ɔ u ɨ aː ɛː iː ɔː uː ɨː
@@ -156,3 +157,13 @@ z > s
 
 [symbols]
 & = otta
+
+[units]
+// words: no source found for this language, borrowed: the Spanish words
+km = kilómetro
+m = metro
+cm = centímetro
+mm = milímetro
+kg = kilo
+g = gramo
+l = litro

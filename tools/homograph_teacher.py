@@ -127,7 +127,7 @@ def main():
     tok = AutoTokenizer.from_pretrained(a.model)
     enc_train = encode(tok, train)
     sets = {"gold_dev": devg, "dev_hard": cases_items(os.path.join(ROOT := os.path.join(HERE, ".."), "tests", "en_homograph_dev.tsv"), table)}
-    ewt = "/mnt/data30/g2p_eval_1128/r2/sets/dev_ewt.tsv"
+    ewt = os.environ.get("G2P_DEV_EWT", "eval/dev_ewt.tsv")
     if os.path.exists(ewt):
         sets["dev_ewt"] = cases_items(ewt, table)
     enc_sets = {k: (v, encode(tok, v), mask_of(v)) for k, v in sets.items()}

@@ -166,3 +166,20 @@ final
 + = плюс
 € = евро
 $ = доллар
+
+[units]
+// words: the Azerbaijani words (Wiktionary, the same translations) in Cyrillic letters
+km = километр
+км = километр
+m = метр
+м = метр
+cm = сантиметр
+см = сантиметр
+mm = миллиметр
+мм = миллиметр
+kg = килограм
+кг = килограм
+g = грам
+г = грам
+l = литр
+л = литр

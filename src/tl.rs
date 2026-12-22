@@ -716,9 +716,9 @@ pub fn prenormalize(text: &str) -> Option<String> {
             i = e;
             continue;
         }
-        const TITLES: [(&str, &str); 9] = [
+        const TITLES: [(&str, &str); 10] = [
             ("Gng.", "Ginang"), ("G.", "Ginoong"), ("Bb.", "Binibining"), ("Dr.", "Doktor"), ("Dra.", "Doktora"), ("Atty.", "Atorni"), ("Sen.", "Senador"), ("Gov.", "Gobernador"),
-            ("Prop.", "Propesor"),
+            ("Prop.", "Propesor"), ("Prof.", "Propesor"),
         ];
         if let Some((t, w)) = TITLES.iter().find(|(t, _)| starts(i, t) && at(i + t.len()) == ' ' && at(i + t.len() + 1).is_uppercase()) {
             out.push_str(w);

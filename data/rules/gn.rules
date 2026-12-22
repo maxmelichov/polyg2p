@@ -153,3 +153,12 @@ final
 + = ha
 € = éuro
 $ = dólar
+
+[units]
+// words: Wiktionary, the translation of gram; the Spanish words for the others
+km = kilómetro
+m = metro
+cm = centímetro
+kg = kílo
+g = garámo
+l = litro

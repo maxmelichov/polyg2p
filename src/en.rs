@@ -9,6 +9,7 @@ use std::path::Path;
 
 use unicode_normalization::UnicodeNormalization;
 
+use crate::hg_context::Context;
 use crate::homograph;
 use crate::lexicon::Lexicon;
 use crate::nn::Model;
@@ -64,6 +65,8 @@ pub struct English {
     tails: HashMap<&'static str, &'static str>,
     /// optional sentence-level model for the words of data/en_homograph.tsv (`en_homograph.g2p`)
     hg: Option<homograph::Model>,
+    /// the sentence encoder asked when `hg` is unsure (`en_context.g2p`)
+    context: Option<Context>,
 }
 
 /// A word with accented Latin letters spelled with their base letters (café -> cafe,
@@ -320,12 +323,13 @@ impl English {
             merge: table(MERGE_TSV),
             tails: table(TAILS_TSV),
             hg: None,
+            context: None,
         }
     }
 
     /// Masked logits of the heteronym model for the word at unit `target` (tools): (pronunciation, logit) in table order.
     pub fn heteronym_scores(&self, units: &[homograph::Unit], target: usize) -> Option<Vec<(&str, f32)>> {
-        self.hg.as_ref()?.scores(units, target)
+        self.hg.as_ref()?.decide(units, target, self.context.as_ref(), &mut None)
     }
 
     /// Does the loaded heteronym model decide this (lower-case) word? (tools)
@@ -336,6 +340,11 @@ impl English {
     /// Load the heteronym model (`en_homograph.g2p`); a file that does not open or does not fit the table is ignored.
     pub fn load_homograph(&mut self, path: &Path) {
         self.hg = homograph::Model::open(path, &homograph::Table::parse(HOMOGRAPH_TSV)).ok();
+    }
+
+    /// Load the sentence encoder asked when the heteronym model is unsure (`en_context.g2p`).
+    pub fn load_context(&mut self, path: &Path) {
+        self.context = Context::open(path, &homograph::Table::parse(HOMOGRAPH_TSV)).ok();
     }
 
     pub fn has_lexicon(&self) -> bool {
@@ -570,7 +579,7 @@ impl English {
         }
         const PRE: &[(&str, &str)] = &[
             ("un", "ʌn"), ("re", "ɹˌiː"), ("non", "nˌɑːn"), ("pre", "pɹˌiː"), ("over", "ˌoʊvɚ"), ("under", "ˌʌndɚ"),
-            ("out", "ˌaʊt"), ("mis", "mˌɪs"), ("dis", "dˌɪs"), ("anti", "ˌæntaɪ"), ("super", "sˌuːpɚ"),
+            ("out", "ˌaʊt"), ("mis", "mˌɪs"), ("dis", "dˌɪs"), ("anti", "ˌænti"), ("super", "sˌuːpɚ"),
             ("sub", "sˌʌb"), ("trans", "tɹˌæns"), ("hyper", "hˌaɪpɚ"), ("semi", "sˌɛmi"), ("post", "pˌoʊst"), ("inter", "ˌɪntɚ"), ("counter", "kˌaʊntɚ"), ("multi", "mˌʌlti"), ("self", "sˌɛlf"),
         ];
         for (pre, pp) in PRE {
@@ -675,6 +684,15 @@ impl English {
         if let Some(p) = self.lookup(&lw) {
             return p.to_string();
         }
+        // a compound name written with inner capitals (WeChat, GitHub, ChatGPT, OpenAI): each part on its own when
+        // every part is a word the lexicon knows or a run of capitals (read as letter names); else read whole
+        if let Some(parts) = camel_parts(w) {
+            let known = |p: &&str| p.chars().count() >= 2 && (p.chars().all(|c| c.is_ascii_uppercase()) || self.lookup(&p.to_lowercase()).is_some());
+            // (DeShawn, LaShawn: the particle is part of the name)
+            if parts.iter().all(|p| known(p)) && !matches!(parts[0], "De" | "La" | "Le" | "Da" | "Du" | "Di" | "Mc") {
+                return parts.iter().map(|p| self.word(p, &[])).collect::<Vec<_>>().join(" ");
+            }
+        }
         // hyphenated compounds: each part on its own
         if lw.contains('-') {
             let parts: Vec<String> = lw.split('-').filter(|p| !p.is_empty()).map(|p| self.word(p, &[])).collect();
@@ -762,11 +780,12 @@ impl English {
             (u.iter().filter(|x| x.word).count() >= HG_MIN_WORDS).then_some((m, u, at))
         });
         if let Some((m, u, at)) = &hg {
+            let (cx, mut seen) = (self.context.as_ref(), None);
             for k in 0..n {
                 if m.covers(&outs[k].src) {
                     let prev = if k > 0 && !outs[k - 1].pause_after { outs[k - 1].src.as_str() } else { "" };
                     let prev2 = if k > 1 && !prev.is_empty() && !outs[k - 2].pause_after { outs[k - 2].src.as_str() } else { "" };
-                    if let Some(p) = fixed_reading(prev2, prev, &outs[k].src).or_else(|| m.pick(u, at[k])) {
+                    if let Some(p) = fixed_reading(prev2, prev, &outs[k].src).or_else(|| m.pick(u, at[k], cx, &mut seen)) {
                         outs[k].ph = p.to_string();
                     }
                 } else if outs[k].src.contains('-') {
@@ -779,7 +798,7 @@ impl English {
                     if pieces.len() == parts.len() {
                         for (i, p) in parts.iter().enumerate() {
                             if m.covers(p) {
-                                if let Some(ph) = m.pick(u, at[k] + 2 * i) {
+                                if let Some(ph) = m.pick(u, at[k] + 2 * i, cx, &mut seen) {
                                     pieces[i] = ph.to_string();
                                 }
                             }
@@ -839,10 +858,44 @@ mod tests {
     use super::*;
     #[test]
     fn spelling() {
-        let e = English { lex: None, model: None, cache: Default::default(), func: table(FUNC_TSV), merge: table(MERGE_TSV), tails: table(TAILS_TSV), hg: None };
+        let e = English { lex: None, model: None, cache: Default::default(), func: table(FUNC_TSV), merge: table(MERGE_TSV), tails: table(TAILS_TSV), hg: None, context: None };
         assert_eq!(e.spell("FBI"), "ˌɛfbˌiːˈaɪ");
         assert_eq!(e.spell("UK"), "jˌuːkˈeɪ");
     }
+    /// Inner capitals cut a compound name into its parts; a run of capitals is one part.
+    #[test]
+    fn inner_capitals() {
+        assert_eq!(camel_parts("SunFlower"), Some(vec!["Sun", "Flower"]));
+        assert_eq!(camel_parts("RoadMapAI"), Some(vec!["Road", "Map", "AI"]));
+        assert_eq!(camel_parts("HTMLPage"), Some(vec!["HTML", "Page"]));
+        assert_eq!(camel_parts("eMail"), Some(vec!["e", "Mail"]));
+        assert_eq!(camel_parts("Flower"), None);
+        assert_eq!(camel_parts("HTML"), None);
+        assert_eq!(camel_parts("Sun-Flower"), None);
+    }
+}
+
+/// The parts of a word written with inner capitals, cut before each capital that follows a lower-case letter
+/// and before the last capital of a run that a lower-case letter follows (Chat|GPT, Open|AI, GPT|Chat). `None`
+/// for a word of other than ASCII letters or without such a cut.
+fn camel_parts(w: &str) -> Option<Vec<&str>> {
+    if !w.is_ascii() || !w.bytes().all(|b| b.is_ascii_alphabetic()) {
+        return None;
+    }
+    let b = w.as_bytes();
+    let mut cuts = vec![0];
+    for i in 1..b.len() {
+        let after_lower = b[i].is_ascii_uppercase() && b[i - 1].is_ascii_lowercase();
+        let run_end = b[i].is_ascii_uppercase() && b[i - 1].is_ascii_uppercase() && b.get(i + 1).is_some_and(|c| c.is_ascii_lowercase());
+        if after_lower || run_end {
+            cuts.push(i);
+        }
+    }
+    if cuts.len() < 2 {
+        return None;
+    }
+    cuts.push(b.len());
+    Some(cuts.windows(2).map(|c| &w[c[0]..c[1]]).collect())
 }
 
 /// Letter names of the dotted acronyms (p.m., U.S.) the pipeline spells without stops.

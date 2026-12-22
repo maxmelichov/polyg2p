@@ -6,6 +6,7 @@
 // start. ń is [jn] before a consonant and at the end.
 // Not written: the short [j] glide many speakers have between a vowel and a soft consonant (myš [mɨjʃ]). Loans that keep
 // the stress of the source language cannot be told from the spelling; every word gets the initial stress.
+// dot: Unicode CLDR, common/annotations (Unicode License v3)
 name = Upper Sorbian
 alias = hsb-de
 script = Latn
@@ -14,6 +15,7 @@ decimal = koma
 minus = minus
 range = do
 times = króć
+dot = dypk
 
 [classes]
 V = a e ě i o ó u y ä ö ü

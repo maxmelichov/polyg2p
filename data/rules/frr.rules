@@ -200,3 +200,13 @@ $ = dollar
 
 [abbrev]
 usw. = an so widjer
+
+[units]
+// words: Wiktionary, the translation of millimetre (North Frisian milimeeter); the other metric words after it
+km = kilomeeter
+m = meeter
+cm = sentimeeter
+mm = milimeeter
+kg = kilogram
+g = gram
+l = liiter

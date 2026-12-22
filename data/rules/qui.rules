@@ -8,9 +8,10 @@
 name = Quileute
 script = Latn
 thousands = ,
-status = unmeasured
+status = indicative
 apostrophe = ʼ
 typed = 7:ʔ
+gold = johansson_qui // tools/cldf_gold.py
 
 [classes]
 V = a ɪ o æ aː eː oː æː e u i
@@ -19,6 +20,8 @@ C = p t k kʷ q qʷ pʼ tʼ kʼ kʷʼ qʼ qʷʼ ʔ b d ɡ t͡s t͡ɬ t͡ʃ t͡s�
 [text]
 // a dot, a middle dot or a colon after a vowel is the length mark
 : > · / {letter}_{letter}
+: > ː / [áéíóúàèìòù]_#
+[•ꞏ·] > ː / {letter}_#
 
 [pre]
 (̓|̕|ꞌ) > ʼ
@@ -128,3 +131,13 @@ z > z
 
 [stress]
 penult
+
+[units]
+// words: Wiktionary, the translations of centimetre and gram (Quechua sintimitru, gramu): the Spanish words as Quechua spells them
+km = kilumitru
+m = mitru
+cm = sintimitru
+mm = milimitru
+kg = kilugramu
+g = gramu
+l = litru

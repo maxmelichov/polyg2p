@@ -1002,9 +1002,7 @@ impl Pass<'_> {
             (Lang::Uk, "сьогодні" | "завтра" | "вчора" | "це" | "було" | "по" | "на") => nom,
             (Lang::Be, "сёння" | "заўтра" | "учора" | "ўчора" | "гэта" | "па" | "на") => nom,
             (Lang::Pl, "jest" | "dziś" | "dzisiaj" | "jutro") => nom,
-            (Lang::Cs, "je" | "dnes" | "zítra" | "byl" | "bude") => nom,
-            (Lang::Sk, "je" | "dnes" | "zajtra" | "bol" | "bude") => nom,
-            (Lang::Sl, "je" | "danes" | "jutri" | "bil") => nom,
+            // (Czech, Slovak and Slovene name the date in the genitive too: dnes je prvního května)
             (Lang::Cs, "se") => G,
             (_, w) => match preposition(self.lang, w) {
                 Some(Case::D) => D,
@@ -1876,9 +1874,59 @@ fn abbreviations(text: &str, lang: Lang) -> Option<String> {
     })
 }
 
+/// Is there something for `pass` to read? A digit, a Roman numeral in a sentence that speaks of centuries, pl `zł`, or one of the
+/// Belarusian abbreviations `тыс.` `вул.` `напр.` `інш.` `г.` `т.`
+fn concerns(text: &str, lang: Lang) -> bool {
+    if text.bytes().any(|b| b.is_ascii_digit()) {
+        return true;
+    }
+    let roman = |c: char| matches!(c, 'I' | 'V' | 'X' | 'І' | 'Х');
+    // (the words of `year_or_century` and `abbreviations`)
+    let century = || {
+        let t: String = text.chars().filter(|&c| c != '\u{301}').flat_map(char::to_lowercase).collect();
+        let stems: &[&str] = match lang {
+            Lang::Ru => &["век"],
+            Lang::Uk => &["століт", "сторіч", "ст."],
+            Lang::Be => &["век", "вякоў", "стагоддз", "ст."],
+            Lang::Pl => &["wiek"],
+            Lang::Lv => &["gadsimt"],
+            _ => &["stol", "stor"],
+        };
+        stems.iter().any(|s| t.contains(s))
+    };
+    // in a word of numeral letters only; the letter before
+    let (mut numeral, mut before) = (false, ' ');
+    for (i, c) in text.char_indices() {
+        if c == '\u{301}' {
+            continue;
+        }
+        if lang == Lang::Be && c == '.' {
+            let word = text[..i].chars().rev().take_while(|&c| crate::chars::letter(c) || c == '\u{301}');
+            // backwards
+            let w: String = word.take(8).filter(|&c| c != '\u{301}').flat_map(char::to_lowercase).collect();
+            if matches!(w.as_str(), "сыт" | "лув" | "рпан" | "шні" | "г" | "т") {
+                return true;
+            }
+        }
+        if roman(c) {
+            numeral = numeral || !crate::chars::letter(before);
+        } else if numeral {
+            if !crate::chars::letter(c) {
+                return century();
+            }
+            numeral = false;
+        }
+        if lang == Lang::Pl && matches!(c, 'ł' | 'Ł') && matches!(before, 'z' | 'Z') {
+            return true;
+        }
+        before = c;
+    }
+    numeral && century()
+}
+
 /// The numbers of `text` that the sentence inflects, written out; `None` when there are none.
 pub fn pass(text: &str, lang: Lang) -> Option<String> {
-    if !matches!(lang, Lang::Ru | Lang::Uk | Lang::Be | Lang::Pl | Lang::Cs | Lang::Sk | Lang::Sl | Lang::Lv) || !text.contains(|c: char| c.is_ascii_digit() || matches!(c, 'I' | 'V' | 'X' | 'І' | 'Х' | '.')) {
+    if !matches!(lang, Lang::Ru | Lang::Uk | Lang::Be | Lang::Pl | Lang::Cs | Lang::Sk | Lang::Sl | Lang::Lv) || !concerns(text, lang) {
         return None;
     }
     let expanded = abbreviations(text, lang);

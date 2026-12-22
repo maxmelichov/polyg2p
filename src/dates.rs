@@ -218,7 +218,11 @@ fn hbs(t: &Text, i: usize, e: usize, n: u128, lang: Lang) -> Found {
     let (s, e2, w) = t.word(e + 1).filter(|(s, _, _)| *s == e + 2)?;
     let lw = latin(&w);
     if n <= 31 && is_month(&lw) {
-        let head = format!("{} {w}", ord(n, "og"));
+        // danas je prvi svibnja, but došao je prvog svibnja
+        let before = latin(&t.c[i.saturating_sub(14)..i].iter().collect::<String>());
+        let mut b = before.split(|c: char| !c.is_alphabetic()).filter(|w| !w.is_empty()).rev().skip_while(|w| matches!(*w, "je" | "bio" | "bit" | "će"));
+        let named = b.next().is_some_and(|w| matches!(w, "danas" | "sutra" | "jučer" | "juče" | "prekosutra"));
+        let head = format!("{} {w}", ord(n, if named { "i" } else { "og" }));
         if let Some((k, y)) = t.number(e2).filter(|(_, y)| *y > 99) {
             let (y, k) = year(y, k);
             return Some((format!("{head} {y}"), k));
@@ -260,6 +264,14 @@ fn lithuanian(t: &Text, i: usize, e: usize, n: u128) -> Found {
             return Some((format!("{} metų {} {} dieną", ord(n, "ųjų")?, LT_MONTHS[m as usize - 1], ord(d, "ą")?), e + 6));
         }
     }
+    // 1-ąją, 21-asis, 3-ioji
+    if t.at(e) == '-' {
+        let e2 = t.letters(e + 1);
+        let end: String = t.c[e + 1..e2].iter().collect();
+        let end = if n % 10 == 3 { end.strip_prefix('i').unwrap_or(&end) } else { &end };
+        let known = ["asis", "oji", "ojo", "osios", "ąją", "ojoje", "ajam", "ajai", "uoju", "ajame", "ieji", "uosius", "ąsias", "ųjų", "iesiems", "osioms", "aisiais", "osiomis", "uosiuose", "osiose", "ąjį"];
+        return if known.contains(&end) { Some((ord(n, end)?, e2)) } else { None };
+    }
     let (_, e2, w) = t.word(e)?;
     if e - i == 4 {
         let (end, noun, k, dot) = match w.as_str() {
@@ -282,6 +294,12 @@ fn lithuanian(t: &Text, i: usize, e: usize, n: u128) -> Found {
     if matches!(w.as_str(), "d" | "dieną" | "dienos") && (1..=31).contains(&n) && i > 1 && t.at(i - 1) == ' ' {
         let s = (0..i - 1).rev().find(|&k| !t.c[k].is_alphabetic()).map_or(0, |k| k + 1);
         if month(&t.c[s..i - 1].iter().collect::<String>()) {
+            // šiandien yra gegužės pirma diena
+            let before: String = t.c[s.saturating_sub(6)..s].iter().collect();
+            if before.ends_with("yra ") || before.ends_with("buvo ") {
+                let (k, dot) = if w == "d" { t.stop(e2) } else { (e2, "") };
+                return Some((format!("{} diena{dot}", ord(n, "a")?), k));
+            }
             return day(i - 1);
         }
     }

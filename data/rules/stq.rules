@@ -238,3 +238,13 @@ $ = dollar
 [abbrev]
 z.b. = tou'n biespil
 usw. = un so wieder
+
+[units]
+// words: no source found for this language, borrowed: the German words, the language of the country
+km = Kilometer
+m = Meter
+cm = Zentimeter
+mm = Millimeter
+kg = Kilogram
+g = Gram
+l = Liter

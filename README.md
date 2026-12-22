@@ -2,8 +2,8 @@
 
 Grapheme-to-phoneme conversion for TTS in more than 400 languages, written in Rust.
 It writes espeak-ng's IPA notation, so models trained on espeak phonemes can switch without retraining.
-On the full Wiktionary word lists it matches or beats espeak-ng in all 59 built-in languages that both can read and that
-have a comparable score. On one core it is 1.2 to 5.6 times faster in 14 of the 18 languages timed. Apache-2.0, with no espeak code or data.
+On the Wiktionary word lists used while its rules were written, it scores higher than espeak-ng in 58 of the 59 built-in languages with a
+comparable score and the same in Esperanto ([table and limits](#word-accuracy)); on single Persian words espeak-ng is ahead. On one core it is 1.2 to 5.6 times faster in 14 of the 18 languages timed. Apache-2.0, with no espeak code or data.
 
 ```python
 from polyg2p import Phonemizer
@@ -104,8 +104,8 @@ polyg2p reads more than 400 languages in three groups.
 **Built in.** 75 languages have their own Rust module. The table scores 65 of them.
 
 **Rule files.** 380 more languages and scripts are plain-text files in `data/rules/` that anyone can read and correct
-([format](docs/rule-files.md)). [docs/languages.md](docs/languages.md) lists every one with its score: 146 are measured on at
-least 50 test words, 148 have only a small or mixed reference, and 86 have none, so nobody has checked them.
+([format](docs/rule-files.md)). [docs/languages.md](docs/languages.md) lists every one with its score: 149 are measured on at
+least 50 test words, 201 have only a small or mixed reference, and 30 have none, so nobody has checked them.
 
 **Without a comparable word score.** These are scored in other ways on their own pages: [Japanese](docs/results/ja.md) `ja`,
 [Thai](docs/results/th.md) `th`, [Lao](docs/results/lo.md) `lo`, [Burmese](docs/results/my.md) `my`, [Khmer](docs/results/km.md) `km`,
@@ -119,11 +119,15 @@ Percent of words read exactly like a Wiktionary pronunciation ([WikiPron](https:
 
 - **Frequent words** are the 20,000 most frequent ones, weighted by how often they occur. The column is empty where no frequency list exists.
 - **All words** counts every word in the list once, so rare words and names weigh as much as common ones.
-- Notation differences are folded the same way for both systems ([how](docs/benchmarks.md#how-words-are-scored)). Stress and tone are mostly not part of this score.
+- Notation differences are folded the same way for both systems ([how](docs/benchmarks.md#how-words-are-scored)). The folds were made while
+  looking at polyg2p's output, so some of the gap is notation, most of all in Danish and Estonian. With
+  [one coarse fold for all languages](docs/benchmarks.md#the-same-words-with-one-coarse-fold) polyg2p is ahead in 55, level in Spanish, Finnish and
+  Esperanto, and behind in Italian (97.6% against 97.9%). Stress and tone are mostly not part of this score.
 - These lists were also used while the rules were written, so they are not held-out tests. The linked pages have the held-out
   scores and the stress and tone scores.
 - Outside this table, Persian is mixed: polyg2p is ahead on sentences (86.4% against 74.4% of words) and behind on single words (70.0% against 72.0%).
-- On the most frequent words alone espeak-ng is slightly ahead in Latin (97.0% against 96.0% of 559 words) and Belarusian (99.7% against 99.6% of 594).
+- Latin and Belarusian have no frequency list of their own. On the few hundred words found in a neighbour's list (Italian, Russian) the two systems are
+  level: Latin 97.1% against 97.0% of 559 words, Belarusian 99.9% against 99.7% of 594.
 - espeak-ng has no voice for the languages with an empty column. Its Mandarin tones are written differently and were not compared.
 
 | Language | Code | Frequent words | espeak-ng | All words | espeak-ng | Words | Also |
@@ -142,12 +146,12 @@ Percent of words read exactly like a Wiktionary pronunciation ([WikiPron](https:
 | [Luxembourgish](docs/results/lb.md) | `lb` |  |  | **92.1%** | 69.8% | 3,893 |  |
 | [Catalan](docs/results/ca.md) | `ca` | **94.1%** | 93.2% | **95.8%** | 92.5% | 42,559 |  |
 | [Romanian](docs/results/ro.md) | `ro` | **98.0%** | 97.8% | **98.6%** | 97.3% | 8,978 |  |
-| [Latin](docs/results/la.md) | `la` |  |  | **97.7%** | 95.6% | 41,851 |  |
+| [Latin](docs/results/la.md) | `la` |  |  | **97.9%** | 95.6% | 41,851 |  |
 | [Greek](docs/results/el.md) | `el` | **99.3%** | 81.0% | **98.6%** | 93.1% | 19,108 |  |
 | [Albanian](docs/results/sq.md) | `sq` |  |  | **91.1%** | 75.8% | 4,900 |  |
 | [Russian](docs/russian.md) | `ru` | **99.0%** | 62.4% | **94.5%** | 31.2% | 403,873 |  |
 | [Ukrainian](docs/results/uk.md) | `uk` | **99.3%** | 79.5% | **98.9%** | 61.3% | 51,646 |  |
-| [Belarusian](docs/results/be.md) | `be` |  |  | **93.6%** | 91.7% | 7,229 |  |
+| [Belarusian](docs/results/be.md) | `be` |  |  | **94.6%** | 91.7% | 7,229 |  |
 | [Polish](docs/results/pl.md) | `pl` | **99.8%** | 91.5% | **99.0%** | 97.5% | 148,992 |  |
 | [Czech](docs/results/cs.md) | `cs` | **99.9%** | 96.4% | **97.9%** | 94.2% | 64,350 |  |
 | [Slovak](docs/results/sk.md) | `sk` | **94.5%** | 70.4% | **94.0%** | 72.6% | 15,894 |  |

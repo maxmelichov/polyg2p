@@ -314,6 +314,7 @@ const SV: UnitLang = UnitLang {
 
 const DA: UnitLang = UnitLang {
     units: &[
+        "m/s=meter i sekundet",
         "km/h=kilometer i timen,kilometer i timen",
         "km/t=kilometer i timen,kilometer i timen",
         "km=kilometer,kilometer",
@@ -380,6 +381,7 @@ const DA: UnitLang = UnitLang {
 
 const NB: UnitLang = UnitLang {
     units: &[
+        "m/s=meter per sekund",
         "km/h=kilometer i timen,kilometer i timen",
         "km/t=kilometer i timen,kilometer i timen",
         "km=kilometer,kilometer",
@@ -446,6 +448,10 @@ const NB: UnitLang = UnitLang {
 
 const AF: UnitLang = UnitLang {
     units: &[
+        "kB=kilogreep",
+        "MB=megagreep",
+        "GB=gigagreep",
+        "TB=teragreep",
         "km/h=kilometer per uur,kilometer per uur",
         "km=kilometer,kilometer",
         "m=meter,meter",
@@ -482,6 +488,12 @@ const AF: UnitLang = UnitLang {
 
 const LB: UnitLang = UnitLang {
     units: &[
+        "m/s=Meter pro Sekonn",
+        "kB=Kilobyte,Kilobytes",
+        "MB=Megabyte,Megabytes",
+        "GB=Gigabyte,Gigabytes",
+        "TB=Terabyte,Terabytes",
+        "kWh=Kilowattstonn,Kilowattstonnen",
         "km/h=Kilometer an der Stonn,Kilometer an der Stonn",
         "km=Kilometer,Kilometer",
         "m=Meter,Meter",

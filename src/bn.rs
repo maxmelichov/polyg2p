@@ -33,8 +33,12 @@ const FINITE_OR_PARTICIPLE: [&str; 13] = ["করে", "বলে", "ধরে",
 /// question particle, else the participle (কাজ করে বাড়ি যায় koɾe; কাজ করে। kɔɾe). A word on its own is the finite form.
 pub fn join(outs: &mut [Out]) {
     for i in 0..outs.len() {
-        let w = outs[i].src.replace("ড\u{09BC}", "\u{09DC}");
-        if !FINITE_OR_PARTICIPLE.iter().any(|v| v.replace("ড\u{09BC}", "\u{09DC}") == w) {
+        // (ড় is one character or two)
+        let same = |v: &str| {
+            let one = |s: &str| if s.contains("ড\u{09BC}") { s.replace("ড\u{09BC}", "\u{09DC}") } else { s.to_string() };
+            v.chars().next() == outs[i].src.chars().next() && one(v) == one(&outs[i].src)
+        };
+        if !outs[i].src.ends_with('ে') || !FINITE_OR_PARTICIPLE.iter().any(|v| same(v)) {
             continue;
         }
         let finite = outs[i].pause_after || !outs[i].punct.is_empty() || outs.get(i + 1).is_none_or(|n| matches!(n.src.as_str(), "না" | "নাকি" | "কি" | "তো" | "কেন"));
@@ -310,18 +314,35 @@ fn rules(lw: &str) -> String {
                             }
                             segs.push(c("kʰ"));
                             i += 3;
+                            // a ya-phala after the cluster is silent (লক্ষ্য lokkʰo)
+                            if u.get(i) == Some(&U::Vir) && matches!(u.get(i + 1), Some(U::C { off: 0x2F, nukta: false })) {
+                                i += 2;
+                            }
                             continue;
                         }
+                        // জ্ঞ: one ɡ word-initially, ɡɡ inside; a following া is æ (জ্ঞান ɡæn, বিজ্ঞান biɡɡæn)
                         if *off == 0x1C && o2 == 0x1E {
-                            segs.push(c("ɡ"));
+                            if !segs.is_empty() {
+                                segs.push(c("ɡ"));
+                            }
                             segs.push(c("ɡ"));
                             i += 3;
+                            if matches!(u.get(i), Some(U::V(0x13E))) {
+                                segs.push(Seg { ph: "æ".into(), vowel: true, inh: false });
+                                i += 1;
+                            }
                             continue;
                         }
                         // ya-phala: the consonant doubles (word-initially it does not, and the vowel is æ)
                         if o2 == 0x2F && *off == 0x30 {
                             segs.push(c("ɾ"));
                             segs.push(c("ɟ"));
+                            i += 3;
+                            continue;
+                        }
+                        // after a cluster (স্থ্য, ন্ধ্যা) the ya-phala is silent: no doubling, া stays a
+                        if o2 == 0x2F && i >= 1 && u[i - 1] == U::Vir {
+                            segs.push(c(cons(*off, false)));
                             i += 3;
                             continue;
                         }
@@ -513,6 +534,15 @@ mod tests {
             ("অ্যাপ", "ˈæp"),("আগ", "ˈaɡ"), ("ছিল", "ʧʰˈilo"), ("করতে", "kˈoɾte"), ("এই", "ˈej"), ("ব্যবহার", "bˈæbohaɾ"), ("নিয়ে", "nˈie"), ("পাওয়া", "pˈawa"),
             ("আরও", "ˈaɾo"), ("হয়তো", "hˈojto"), ("বিশ্ব", "bˈiʃʃo"), ("দ্বারা", "dˈaɾa"), ("সর্ব", "ʃˈɔɾbo"), ("গরম", "ɡˈɔɾom"), ("অটল", "ˈɔʈol")] {
             assert_eq!(p(w), e, "{w}");
+        }
+    }
+
+    /// The letter rules (used for a word with a letter the tagger does not know): a ya-phala after a cluster is silent;
+    /// জ্ঞ is ɡ word-initially, ɡɡ inside, and makes a following া æ.
+    #[test]
+    fn letter_rules() {
+        for (w, e) in [("স্বাস্থ্য", "ʃˈastʰo"), ("সন্ধ্যা", "ʃˈɔndʰa"), ("দক্ষ্য", "dˈɔkkʰo"), ("জ্ঞান", "ɡˈæn"), ("বিজ্ঞান", "bˈiɡɡæn")] {
+            assert_eq!(crate::fold::fold(&super::rules(w)), e, "{w}");
         }
     }
 

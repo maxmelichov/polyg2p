@@ -7,3 +7,7 @@ Sources: Wikipedia "Na'vi grammar"; Wikibooks "Na'vi/Numbers".
 
 **Not measured**: no public gold, no espeak-ng voice. The stress is distinctive and not written in normal text, so words have no stress mark
 unless the text has an acute accent; the numerals have the stress Wikibooks marks. No word for zero was found: 0 is not read.
+
+**Searched for transcriptions, 2026-12-22.** The English Wiktionary extract of kaikki.org has no entries with IPA. Of the word lists of
+github.com/lexibank, asjp has the language, with one form for each word (a transcription or a spelling, not both). ASJP has 38 words without
+the spelling. PHOIBLE has no inventory.

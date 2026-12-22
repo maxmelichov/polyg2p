@@ -195,6 +195,14 @@ pub struct Rules {
     symbols: HashMap<char, &'static str>,
     abbrev: HashMap<String, &'static str>,
     pub decimal: &'static str,
+    /// the point between the numbers of a version or in a web address, and `:` or `÷` between numbers
+    dot: &'static str,
+    pub over: &'static str,
+    /// the month names a day is written before, and the words after which that day is named (`%day`, `%today` of `[num]`)
+    months: &'static str,
+    today: &'static str,
+    /// letters after digits are an ending of the number word
+    suffix: bool,
     /// `[units]`, in the form of `units.rs`
     pub measures: Option<crate::units::UnitLang>,
     pub unit_first: bool,
@@ -722,6 +730,11 @@ impl Rules {
                             match k {
                                 "name" | "alias" | "script" | "include" | "iso" | "status" | "gold" => {}
                                 "decimal" => p.r.decimal = if included && !p.r.decimal.is_empty() { p.r.decimal } else { v },
+                                "dot" => p.r.dot = if included && !p.r.dot.is_empty() { p.r.dot } else { v },
+                                "over" => p.r.over = if included && !p.r.over.is_empty() { p.r.over } else { v },
+                                "months" => p.r.months = v,
+                                "today" => p.r.today = v,
+                                "suffix" => p.r.suffix = v == "joined",
                                 "minus" => p.r.minus = p.r.minus.filter(|_| included).or(Some(v)),
                                 "thousands" => p.r.comma_thousands = *thousands.get_or_insert(v == ","),
                                 "ties" => p.r.keep_ties = v == "yes",
@@ -1098,7 +1111,7 @@ impl Rules {
     pub fn retype<'t>(&self, text: &'t str) -> std::borrow::Cow<'t, str> {
         let quote = |c: char| matches!(c, '\'' | '’' | '‘' | '`' | '´' | 'ʻ' | 'ʼ' | 'ʾ' | 'ʿ' | '′');
         let quotes = self.apostrophe.is_some() && text.contains(quote);
-        let ordinals = self.num.contains_key("%ordinal") && text.contains(|c: char| c.is_ascii_digit());
+        let ordinals = self.reads_ordinals() && text.contains(|c: char| c.is_ascii_digit());
         if self.text.is_empty() && !quotes && !ordinals && (self.typed.is_empty() || !text.contains(|c| self.typed.iter().any(|(a, _)| *a == c))) {
             return text.into();
         }
@@ -1143,7 +1156,7 @@ impl Rules {
             }
         }
         let s: String = cs.into_iter().collect();
-        if ordinals { self.ordinals(&s).into() } else { s.into() }
+        if ordinals { self.ordinals(&s).unwrap_or(s).into() } else { s.into() }
     }
 
     /// The language of `spelling_of`, unless that is itself a second script.
@@ -1184,8 +1197,14 @@ impl Rules {
     }
 
     /// `19-кылым`: a whole number joined by a hyphen to a word of three letters or more is an ordinal (`%ordinal` of
-    /// `[num]`); shorter tails are case endings (`5-ке`).
-    fn ordinals(&self, text: &str) -> String {
+    /// `[num]`); shorter tails are case endings (`5-ке`). `1. maí`: the day before one of the `months` is a `%day`, or a
+    /// `%today` after one of the words of `today`.
+    /// With `suffix = joined` an ending typed against the digits is part of the number word (eu `5ean` bostean).
+    pub fn ordinals(&self, text: &str) -> Option<String> {
+        if !self.reads_ordinals() {
+            return None;
+        }
+        let (joined, days) = (self.num.contains_key("%ordinal"), self.num.contains_key("%day"));
         let cs: Vec<char> = text.chars().collect();
         let mut out = String::with_capacity(text.len());
         let mut i = 0;
@@ -1198,9 +1217,32 @@ impl Rules {
             let e = i + cs[i..].iter().take_while(|c| c.is_ascii_digit()).count();
             let tail = cs.get(e + 1..).map_or(0, |r| r.iter().take_while(|c| c.is_alphabetic()).count());
             let own = i == 0 || !(cs[i - 1].is_alphanumeric() || matches!(cs[i - 1], '.' | ',' | '-' | '–' | '/' | ':'));
+            let ending = if self.suffix {
+                let s = e + usize::from(matches!(cs.get(e), Some('\'' | '’' | '-')));
+                let end = s + cs[s..].iter().take_while(|c| c.is_alphabetic()).count();
+                let w: String = cs[s..end].iter().collect();
+                let unit = self.measures.as_ref().is_some_and(|m| m.units.iter().any(|u| u.split('=').next() == Some(w.as_str()))) || matches!(w.as_str(), "x" | "h");
+                (end > s && !unit && w.chars().all(char::is_lowercase) && w.chars().count() <= 7).then_some((w, end))
+            } else {
+                None
+            };
             let digits: String = cs[i..e].iter().collect();
             match digits.parse::<u128>() {
-                Ok(n) if own && cs.get(e) == Some(&'-') && tail >= 3 => {
+                Ok(n) if days && own && (1..=31).contains(&n) && cs.get(e) == Some(&'.') && cs.get(e + 1) == Some(&' ') && {
+                    let w: String = cs[e + 2..].iter().take_while(|c| c.is_alphabetic()).flat_map(|c| c.to_lowercase()).collect();
+                    self.months.split_whitespace().any(|m| m == w)
+                } => {
+                    let named = self.today.split_whitespace().any(|w| out.trim_end().rsplit(|c: char| !c.is_alphabetic()).next() == Some(w));
+                    out.push_str(&self.number(if named && self.num.contains_key("%today") { "%today" } else { "%day" }, n).join(" "));
+                    i = e + 1;
+                }
+                Ok(n) if own && ending.is_some() => {
+                    let (w, end) = ending.unwrap_or_default();
+                    out.push_str(&self.cardinal(n).join(" "));
+                    out.push_str(&w);
+                    i = end;
+                }
+                Ok(n) if joined && own && cs.get(e) == Some(&'-') && tail >= 3 => {
                     out.push_str(&self.number("%ordinal", n).join(" "));
                     out.push(' ');
                     i = e + 1;
@@ -1211,7 +1253,16 @@ impl Rules {
                 }
             }
         }
-        out
+        Some(out)
+    }
+
+    fn reads_ordinals(&self) -> bool {
+        self.suffix || self.num.contains_key("%ordinal") || self.num.contains_key("%day")
+    }
+
+    /// The word for a point that is no decimal separator: `dot = `, else the decimal word of a language that writes a point there.
+    pub fn dot(&self) -> &'static str {
+        if self.dot.is_empty() && self.comma_thousands { self.decimal } else { self.dot }
     }
 
     pub fn symbol(&self, c: char) -> Option<&'static str> {

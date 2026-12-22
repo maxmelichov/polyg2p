@@ -509,7 +509,8 @@ pub fn prenormalize(text: &str) -> String {
             }
         }
         if boundary && c.is_alphabetic() {
-            let after_num = prev_non_space(&cs, i).is_some_and(|p| p.is_ascii_digit());
+            // (not a letter glued to a dotted name: 802.11g)
+            let after_num = prev_non_space(&cs, i).is_some_and(|p| p.is_ascii_digit()) && !crate::norm::dotted_name_before(&cs, i);
             // σελ. 45-67 -> σελίδες, σελ. 45 -> σελίδα
             if let Some(j) = match_at(&cs, i, "σελ.") {
                 let range = next_non_space(&cs, j).and_then(|(k, _)| digits(&cs, k, 4)).and_then(|(_, e)| next_non_space(&cs, e)).is_some_and(|(_, c)| "-–".contains(c));

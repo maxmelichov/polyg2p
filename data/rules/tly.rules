@@ -5,10 +5,11 @@
 name = Talysh
 alias = tly-latn
 script = Latn
-status = unmeasured
+status = indicative
 decimal = verqul
 minus = minus
 dotless_i = yes
+gold = asjp_tly
 
 [classes]
 V = a e ə i ı o ö u ü
@@ -111,3 +112,13 @@ bə
 % = faiz
 $ = dollar
 € = avro
+
+[units]
+// words: no source found for this language, borrowed: the Azerbaijani words, the language of the country (Wiktionary, the translations of kilogram, kilometre ...)
+km = kilometr
+m = metr
+cm = santimetr
+mm = millimetr
+kg = kiloqram
+g = qram
+l = litr

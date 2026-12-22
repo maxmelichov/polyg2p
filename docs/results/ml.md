@@ -46,9 +46,10 @@ Stress is not in the gold and is unscored. Re-measured on 2026-12-04 after the c
 Changes: a legacy chillu (consonant + chandrakkala + ZWJ, `അവന്‍`) at word end is a bare consonant like `ൻ` and adds no closing vowel;
 `ന്റ` is `ndr` (`എന്റെ`); `ˈ` is written before the first vowel.
 
-Stops after a nasal stay voiceless (`സന്തോഷം sɐn̪t̪oːʂɐm`, `കമ്പനി kɐmpɐni`) although espeak voices them
-(`sɐndoːʂəm`): Malayalam spells and contrasts `ന്ത` with `ന്ദ`, and all 539 gold words with `ന്ത മ്പ ങ്ക ഞ്ച` write the stop
-voiceless. Voicing them was tried and cost 5.8 points on this list (90.5% -> 84.7%); it would also make `ന്ത` and `ന്ദ` identical.
+`ന്ത` is voiced `n̪d̪` (`എന്ത് en̪dɨ`, `പന്ത്`, `സന്തോഷം sɐn̪doːʂɐm`), as spoken: the dental stop voices after the
+dental nasal, like `ന്റ` `nd`. The reference list scored on this page writes it voiceless, so those words now count as errors on that
+list. `മ്പ ങ്ക ഞ്ച` and the aspirate `ന്ഥ` stay voiceless (`കമ്പനി kɐmpɐni`).
+`റ്റ` after a vowel is the geminate alveolar stop `tː` (`കാറ്റ് kaːtːɨ`, `പറ്റി pɐtːi`), not `rː`.
 
 ## Numbers and symbols
 

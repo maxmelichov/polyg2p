@@ -6,6 +6,7 @@
 // word before a consonant and before o and u (not ó). š ž č are flat postalveolars, written ʃ ʒ tʃ.
 // Stress on the first syllable; international words in -ija have it on the syllable before (organizacija). Other loans
 // that keep a foreign stress (internat, september) are not marked in the spelling and get the initial one.
+// dot: Unicode CLDR, common/annotations (Unicode License v3)
 name = Lower Sorbian
 alias = dsb-de
 script = Latn
@@ -14,6 +15,7 @@ decimal = koma
 minus = minus
 range = do
 times = raz
+dot = dypk
 
 [classes]
 V = a e ě i o ó u y ä ö ü

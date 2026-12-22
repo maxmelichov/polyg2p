@@ -153,3 +153,12 @@ w = dabolju
 x = eks
 y = waj
 z = zi
+
+[units]
+// words: no source found for this language, borrowed: the English words in the Samoan spelling
+km = kilomita
+m = mita
+cm = senitimita
+kg = kilokalama
+g = kalama
+l = lita

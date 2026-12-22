@@ -6,9 +6,10 @@ output is plain IPA.
 ## Accuracy vs Wiktionary (WikiPron `amh_ethi_broad.tsv`, 478 entries)
 
 `tools/am_eval.py` (the gold file is CC BY-SA and is not in this repository;
-it is used for evaluation only). Fidel does not write gemination and the
-engine does not predict it, so the headline removes the length mark from the
-gold. The gold lists many vowel-initial words twice, with and without an
+it is used for evaluation only). Fidel does not write gemination and, without
+the optional packs, the engine predicts it in one form only (the second radical
+of a triradical perfective 3sg verb, three first-order letters: `ሰበረ səbːərə`),
+so the headline removes the length mark from the gold. The gold lists many vowel-initial words twice, with and without an
 initial glottal stop; the engine writes none, so the second row leaves `ʔ`
 unscored.
 

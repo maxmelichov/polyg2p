@@ -259,3 +259,11 @@ $ = dollariī
 s = sanctus
 d = dominus
 etc = et cetera
+
+[units]
+// words: Wiktionary (en, fr, ru), the translations of kilogram, kilometre, centimetre, metre, gram, litre
+km = chiliometrum, chiliometra
+m = metrum, metra
+cm = centimetrum, centimetra
+kg = chiliogramma, chiliogrammata
+l = litrum, litra

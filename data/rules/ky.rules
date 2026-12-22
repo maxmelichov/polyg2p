@@ -2,12 +2,14 @@
 // en.wikipedia.org/wiki/Kyrgyz_phonology (Kara 2003, Washington 2006-2007 cited there).
 // The spelling writes every vowel and its length. It does not show: the back/front value of к г (q ʁ next to back
 // vowels, k ɡ next to front ones; Russian loans keep k ɡ) and the stress (final). Numbers: Unicode CLDR rbnf.
+// dot: Unicode CLDR, common/annotations (Unicode License v3)
 name = Kyrgyz
 alias = kir kirghiz ky-kg
 script = Cyrl
 gold = kir_cyrl_broad
 decimal = бүтүн
 minus = минус
+dot = чекит
 
 [text]
 // 5-чи, 19-чу: the number is an ordinal, its ending is not read twice
@@ -188,6 +190,13 @@ $ = доллар
 б.а = башкача айтканда
 
 [units]
+km = километр
+m = метр
+cm = сантиметр
+mm = миллиметр
+kg = килограмм
+g = грамм
+l = литр
 км = километр
 м = метр
 см = сантиметр

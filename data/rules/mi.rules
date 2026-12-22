@@ -152,6 +152,8 @@ y = waj
 z = zi
 
 [units]
+kg = kirokaramu
+g = karamu
 // words: Unicode CLDR, common/main (Unicode-3.0)
 km = manomita
 m = mita

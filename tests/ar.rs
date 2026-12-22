@@ -127,7 +127,8 @@ fn reading_marks() {
     let w = |code: &str, t: &str| polyg2p::ar::word_in(t, Lang::parse(code).unwrap().ar_dialect().unwrap());
     for (code, t, want) in [
         // ق: q, ʔ, g (the urban Syrian default is ʔ); MSA takes no reading
-        ("ar-sy", "قَ\u{06D6}لْب", "ˈqalb"), ("ar-sy", "قَ\u{06D7}لْب", "ˈʔalb"), ("ar-sy", "قَ\u{06D8}لْب", "ˈgalb"), ("ar-sy", "قَلْب", "ˈʔalb"),
+        // (in Damascus a q from the tagger is not an everyday word's sound)
+        ("ar-lev", "قَ\u{06D6}لْب", "ˈqalb"), ("ar-sy", "قَ\u{06D6}لْب", "ˈʔalb"), ("ar-sy", "قَ\u{06D7}لْب", "ˈʔalb"), ("ar-sy", "قَ\u{06D8}لْب", "ˈgalb"), ("ar-sy", "قَلْب", "ˈʔalb"),
         ("ar", "قَ\u{06D8}لْب", "ˈqalb"),
         ("ar-gulf", "كَ\u{06D7}لْب", "ˈtʃalb"),
         // ث ذ (`diacritize` writes their marks only in Egypt)
@@ -170,7 +171,9 @@ fn registers() {
     assert_eq!(ar("ar-hijz", "اِقْتِصَاد"), "iqtiˈsˤaːd");
     assert_eq!(ar("ar-hijz-x-casual", "اِقْتِصَاد"), "iɡtiˈsˤaːd");
     assert_eq!(ar("ar-sy-x-casual", "اِقْتِصَاد"), "iqtiˈsˤaːd");
-    assert_eq!((ar("ar-ps", "قَلْب"), ar("ar-ps-x-casual", "قَلْب")), ("ˈqalb".to_string(), "ˈʔalb".to_string()));
+    assert_eq!((ar("ar-jo", "قَلْب"), ar("ar-jo-x-casual", "قَلْب")), ("ˈqalb".to_string(), "ˈʔalb".to_string()));
+    // the towns of the Levant: ʔ in everyday words in observed speech too
+    assert_eq!((ar("ar-ps", "قَلْب"), ar("ar-ps-x-formal", "قَلْب")), ("ˈʔalb".to_string(), "ˈqalb".to_string()));
     assert_eq!(ar("ar-hijz-x-casual", "القُرْآن"), ar("ar-hijz", "القُرْآن"));
     // formal: the standard consonants in every word, the dialect's vowels
     assert_eq!(ar("ar-sy-x-formal", "قَلْب"), "ˈqalb");

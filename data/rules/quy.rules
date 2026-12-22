@@ -171,3 +171,13 @@ w = ˈdoβleβe
 x = ˈekis
 y = je
 z = ˈseta
+
+[units]
+// words: Wiktionary, the translations of centimetre and gram (Quechua sintimitru, gramu): the Spanish words as Quechua spells them
+km = kilumitru
+m = mitru
+cm = sintimitru
+mm = milimitru
+kg = kilugramu
+g = gramu
+l = litru

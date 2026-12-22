@@ -53,7 +53,7 @@ fn vietnamese_level_tone_and_acronyms() {
     assert_eq!(p("vi", "xin chào các bạn"), "sˈi1n ʧˈaː2w kˌaːɜc bˈaː6n");
     assert_eq!(p("vi", "xin"), "sˈi7n");
     assert_eq!(p("vi", "quốc"), "kˈuəɜc");
-    assert_eq!(p("vi", "TP.HCM"), p("vi", "TPHCM"));
+    assert_eq!(p("vi", "TP.HCM"), p("vi", "thành phố Hồ Chí Minh"));
 }
 
 #[test]
@@ -438,4 +438,43 @@ fn georgian_and_armenian_unit_symbols() {
     ] {
         assert_eq!(p(l, t), p(l, said), "{l} {t}");
     }
+}
+
+#[test]
+fn latin_word_with_native_suffix_keeps_both() {
+    // Latin word + hyphen + native suffix (ka Google-ში)
+    let ka = p("ka", "Google-ში");
+    assert!(ka.starts_with(&p("ka", "Google")) && ka.ends_with(&p("ka", "ში")), "{ka}");
+}
+
+#[test]
+fn titles_before_a_name() {
+    assert_eq!(p("tl", "Si Prof. Santos."), p("tl", "Si Propesor Santos."));
+    assert_eq!(p("ms", "Prof. Ahmad pulang."), p("ms", "profesor Ahmad pulang."));
+    assert_eq!(p("id", "drg. Sari datang."), p("id", "dokter gigi Sari datang."));
+    assert_eq!(p("id", "Dra. Sari datang."), p("id", "doktoranda Sari datang."));
+}
+
+#[test]
+fn mixed_case_symbols_and_dotted_names() {
+    // pH is spelled, not read as a word
+    assert_eq!(p("pl", "pH"), p("pl", "PH"));
+    assert_eq!(p("uk", "pH 7"), p("uk", "PH 7"));
+    // a letter glued to 802.11 names the standard: no grams
+    for l in ["lv", "el"] {
+        assert!(!p(l, "802.11g").contains("ɡrˈami") && !p(l, "802.11g").contains("ɣramˈarja"), "{l}");
+    }
+    // a decimal written with a period keeps its unit
+    assert!(p("lv", "2.5g").contains("ɡrˈami"));
+}
+
+#[test]
+fn abbreviations_ru_lv_hr_et_lt() {
+    assert_eq!(p("ru", "до н. э. было"), p("ru", "до нашей эры было"));
+    assert_eq!(p("ru", "В 44 г. до н. э. Цезарь"), p("ru", "В 44 года до нашей эры. Цезарь"));
+    assert_eq!(p("lv", "Sākums plkst. 10."), p("lv", "Sākums pulksten 10."));
+    assert_eq!(p("hr", "Debljina 5 mm."), p("hr", "Debljina 5 milimetara."));
+    assert_eq!(p("hr", "Oko 2 mm."), p("hr", "Oko 2 milimetra."));
+    assert_eq!(p("et", "Maja nr 5 ja nr. 7."), p("et", "Maja number 5 ja number 7."));
+    assert_eq!(p("lt", "2005 m. įvyko."), p("lt", "du tūkstančiai penktaisiais metais įvyko."));
 }

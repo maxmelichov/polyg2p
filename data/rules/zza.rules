@@ -133,3 +133,13 @@ ma mˈɑ
 & = û
 € = ewro
 $ = dolar
+
+[units]
+// words: Wiktionary (en, fr, ru), the translations of kilogram, kilometre, centimetre, metre, gram, litre; the Turkish words
+km = kilometre
+m = metre
+cm = santimetre
+mm = milimetre
+kg = kilogram
+g = gram
+l = litre

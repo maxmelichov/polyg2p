@@ -6,4 +6,8 @@ consonant (`mp`, `ŋk`). Numbers: Lang's additive words (wan tu luka mute ale) b
 
 Sources: Wikipedia "Toki Pona"; sona.pona.la, read only as a search extract (numbers from 1000).
 
-**Not measured**: no public gold, no espeak-ng voice. The source describes every sound and the stress as regular.
+**Score.** Reference: English Wiktionary's transcriptions (evaluation only). Words with sha256 % 5 = 0 were kept apart and scored once
+(2026-12-22): **97.4%** of 39 words, 0.6% phone errors (without the folds of `tools/collapse_tok.py`: 89.7%). On the other 134 (development
+part): 100.0%.
+
+The source describes every sound and the stress as regular.

@@ -4,16 +4,16 @@
 //! Wiktionary Slovak pronunciation appendix, both CC BY-SA, read 2026-11-28):
 //! * stress is fixed on the first syllable ("Stress is fixed on the first syllable of a word");
 //! * `ď ť ň ľ` are palatals `ɟ c ɲ ʎ`; plain `d t n l` are palatalised before `i í e` (and so before the
-//!   `i` of `ia ie iu`) in native words; before long `é` and in loan stems they stay hard (table `HARD`,
-//!   mined from the train split of the gold list, never from the held-out words);
+//!   `i` of `ia ie iu`) in native words; before long `é`, in hard adjective endings (`každej`, `krásneho`)
+//!   and in every word that carries a loan morpheme or a non-native letter they stay hard (`loan`);
 //! * `ia ie iu` are rising diphthongs (`ɪ̯` + vowel) in native words, `ô` is `u̯o`, `ä` is `æ`;
 //!   `au eu ou` are the diphthongs `aʊ eʊ oʊ`;
 //! * `r l` between consonants (or consonant and word end) are syllabic, `ŕ ĺ` their long forms;
 //! * `ch` is `x`, `h` is written `h` as `cs.rs` writes it, `dz dž` are affricates;
 //! * voicing assimilation (`vták` -> `ftaːk`) and final devoicing; sonorants do not trigger voicing,
-//!   `v` takes the voicing of what follows but does not give it, and after a vowel it stays `v`
-//!   (`dievča` `ɟɪ̯evtʃa`) unless a preposition or a prefix ends on that vowel (`pre všetky`, `avšak` `afʃak`,
-//!   `návšteva`, `povstanie`);
+//!   `v` takes the voicing of what follows but does not give it; in a syllable coda after a vowel it is
+//!   the glide `u̯` (`rokov`, `pravda`, `dievča` `ɟɪ̯eʊtʃa`), unless a preposition or a prefix ends on that
+//!   vowel (`pre všetky`, `avšak` `afʃak`, `návšteva`, `povstanie`);
 //! * `-cia` loans (`polícia`, `generácia`) and `ten tento teda vtedy jeden` keep `d t n l` hard;
 //! * `v` is written `v` except word-initially before a voiceless obstruent, where it is `f` (`vták`).
 //! A monosyllabic preposition and the following word form one stress unit (`join`).
@@ -40,9 +40,25 @@ const UNSTRESSED: &[&str] = &[
     "ma", "ťa", "nás", "vás", "im", "ich", "že", "aj", "ani", "ale", "no", "či", "ak", "keď", "lebo", "ako", "som",
 ];
 
-/// Stems in which `d t n l` before `i e` stay hard (loans; native words are soft). Suffix and stem
-/// shapes of loan vocabulary (-izmus, -atív, -ália, ...), a stem must cover the consonant.
-const HARD: &[&str] = &["teo", "teó", "niz", "lizm", "atí", "tiz", "^oli", "lizá", "lium", "nium", "lista", "diu", "tika", "líd", "óni", "neo", "ília", "mini", "^ter", "net$", "lív", "tif", "tei", "ália", "énia", "tívu", "elek", "idit", "risti", "ticiz", "otera", "tivizá", "ualita", "nista$", "éli", "adel", "den$", "^ali", "stín", "níci", "ánia", "olik", "rtik", "dive", "teor", "tit$", "^din", "ten$", "oten", "andi", "olet", "listo", "dent$", "def"];
+/// Morphemes of international (loan) vocabulary. A word that carries one keeps every `d t n l` hard
+/// before `e i` (codified Slovak pronunciation: palatalisation holds in native words only; `politika`
+/// `politika`, `študent` `ʃtudent`, `ministerstvo` `ministerstvo`). Suffixes are given with their case
+/// forms; `^` / `$` anchor to the word start / end.
+const LOAN: &[&str] = &[
+    // (-itou -itom are left out: they are also the native adjectives in -itý, `dôležitou`)
+    // -ita -atív/-itív/-ktív -zív -sív (not native navštíviť) -ent/-enc -ista -izmus/-izácia/-izovať -ifikovať -ický -álny/-iál -átor/-itor -graf -lóg
+    "ita", "itu$", "itám", "ity$", "itov$", "it$", "atív", "itív", "ktív", "zív", "sív", "ent", "enc", "ista", "istick",
+    "izm", "izá", "izov", "ifik", "ick", "áln", "iál", "ator", "itor", "graf", "lóg",
+    // -ite of nouns, with a vowel before it (kvalite; the imperatives chcite, rite are native)
+    "alite$", "elite$", "ilite$", "zite$", "acite$", "ivite$", "arite$", "orite$", "unite$",
+    "oliv", "alibi", "triolet", "proletar", "kristián",
+    // theo- tele- inter- anti- mini- neo- elektr-, -ium -dio
+    "teo", "teó", "^telev", "^telef", "^teleg", "^telek", "inter", "^anti", "^mini", "^neo", "^neu", "elektr", "ium", "dio", "diu",
+    // -ter of loan nouns (minister, charakter, liter) and its derivatives (ministerka, ministerstvo)
+    "ter$", "teru$", "terom$", "terov$", "terk", "terstv",
+    // vowel sequences native words do not have
+    "ié", "ió",
+];
 
 #[derive(Clone, Copy, PartialEq)]
 enum K {
@@ -111,13 +127,79 @@ fn covered(c: &[char], i: usize, stems: &[&str]) -> bool {
 
 /// Native words with hard `d t n` before `e`: the demonstratives `ten tento tej tejto teda vtedy` and the
 /// numeral `jeden jedenásť` (all hard in the Wiktionary pronunciations; `tenký`, `jedenie` stay soft).
-const HARD_WORDS: &[&str] = &["^tent", "^tej", "^ted", "^vted", "^jeden$", "^jedenás", "^jedenk"];
+const HARD_WORDS: &[&str] = &["^ten$", "^tent", "^tej", "^ted", "^vted", "^jeden$", "^jedenás", "^jedenk"];
 
-/// Loan nouns in `-cia` (`-ácia -ícia -encia -kcia`, all cases): every `d t n l` of the word is hard (`polícia`,
-/// `lekcia`, `generácia`, `existencia`; 112 of 112 such words in the Wiktionary pronunciations).
+fn short_vowel(c: char) -> bool {
+    matches!(c, 'a' | 'ä' | 'e' | 'i' | 'o' | 'u' | 'y')
+}
+
+/// The letters of the word part that holds `c[i]` (a word glued to its preposition is `v|tejto`).
+fn part(c: &[char], i: usize) -> &[char] {
+    let a = c[..i].iter().rposition(|&x| x == '|').map_or(0, |p| p + 1);
+    let b = c[i..].iter().position(|&x| x == '|').map_or(c.len(), |p| i + p);
+    &c[a..b]
+}
+
+/// A loan word: a loan morpheme (`LOAN`), a letter native Slovak does not have (`f g x q w ó`: Slovak `h` is
+/// the reflex of Slavic g, and f only enters with loans), a `-ika`/`-ik` stem after a short syllable (native
+/// `-ík` shortens to `-ik` only after a long one, `kútik`), a `-Xia` loan noun, or a `di-` + consonant start
+/// (native `di-` words are the `div-` family).
+fn loan(w: &[char]) -> bool {
+    let n = w.len();
+    let s: String = w.iter().collect();
+    if s.chars().any(|c| matches!(c, 'f' | 'g' | 'x' | 'q' | 'w' | 'ó')) || cia_loan(w) {
+        return true;
+    }
+    let anchored = format!("^{s}$");
+    if LOAN.iter().any(|m| anchored.contains(m)) || (anchored.contains("ektor") && !anchored.contains("iektor")) {
+        return true;
+    }
+    if n >= 3 && w[0] == 'd' && w[1] == 'i' && !is_vowel_letter(w[2]) && w[2] != 'v' {
+        return true;
+    }
+    // -ik / -ika (and case forms) after a short-vowel syllable: Atlantik, kritika, klinika, technika
+    for k in 2..n.saturating_sub(1) {
+        if w[k] == 'i' && w[k + 1] == 'k' {
+            let rest: String = w[k + 2..].iter().collect();
+            if !["", "a", "y", "e", "u", "ou", "ám", "ách", "ami", "om", "ov", "ovi", "i"].contains(&rest.as_str()) {
+                continue;
+            }
+            if let Some(v) = w[..k - 1].iter().rposition(|&x| is_vowel_letter(x)) {
+                if short_vowel(w[v]) && !is_vowel_letter(w[k - 1]) {
+                    return true;
+                }
+            }
+        }
+    }
+    false
+}
+
+/// `d t n l` + an adjective case ending of the hard declension (`-ej -eho -emu`, `každej`, `krásneho`,
+/// `zelenej`): hard, as in `-ý -ého -ému`. Short pronouns (`nej neho nemu`) are soft; `-ádej` is the noun `nádej`.
+fn adj_ending(w: &[char], i: usize) -> bool {
+    let s: String = w.iter().collect();
+    let n = w.len();
+    (n >= 6 && i + 3 == n && s.ends_with("ej") && !s.ends_with("ádej"))
+        || (n >= 6 && i + 4 == n && (s.ends_with("eho") || s.ends_with("emu")))
+}
+
+/// Loan nouns in `-ia` (all cases): `-cia -gia -fia` (`polícia`, `lekcia`, `existencia`: 112 of 112 such words in
+/// the Wiktionary pronunciations are hard), and `-Xia` after a long vowel (`televízia`, `história`, `Itália`,
+/// `melódia`, `akadémia`): the hiatus loan ending. Native `-ia` forms (`ľudia`, `nesia`, `vidia`) follow a short
+/// syllable or another consonant.
 fn cia_loan(c: &[char]) -> bool {
-    let w: String = c.iter().collect();
-    ["cia", "cie", "cii", "ciu", "ciou", "cií", "ciám", "ciách", "ciami"].iter().any(|e| w.ends_with(e) && w.chars().count() > e.chars().count() + 1)
+    let n = c.len();
+    for e in ["ia", "ie", "ii", "iu", "iou", "ií", "iám", "iách", "iami"] {
+        let m = e.chars().count();
+        if n < m + 3 || !c.ends_with(&e.chars().collect::<Vec<_>>()) {
+            continue;
+        }
+        let x = c[n - m - 1];
+        if matches!(x, 'c' | 'g' | 'f') || (!is_vowel_letter(x) && matches!(c[n - m - 2], 'á' | 'é' | 'í' | 'ó' | 'ú' | 'ý')) {
+            return true;
+        }
+    }
+    false
 }
 
 /// Prefixes that end in a vowel, and the onsets of the v-initial stems they attach to (`a|však`, `ná|všteva`,
@@ -138,9 +220,38 @@ fn v_after_joint(c: &[char], i: usize) -> bool {
     V_PREFIXES.contains(&pre.as_str()) && V_STEMS.iter().any(|st| rest.starts_with(st))
 }
 
-/// d t n l before a front vowel: soft in native words.
+/// d t n l before a front vowel: soft in native words. The negative prefix `ne-` stays soft in a loan
+/// (`neinteligentný`).
 fn soft_here(c: &[char], i: usize) -> bool {
-    matches!(c.get(i + 1), Some('i' | 'í' | 'e' | 'ä')) && !covered(c, i, HARD) && !covered(c, i, HARD_WORDS) && !cia_loan(c)
+    if !matches!(c.get(i + 1), Some('i' | 'í' | 'e' | 'ä')) || covered(c, i, HARD_WORDS) {
+        return false;
+    }
+    let a = c[..i].iter().rposition(|&x| x == '|').map_or(0, |p| p + 1);
+    let w = part(c, i);
+    let j = i - a;
+    if j == 0 && c[i] == 'n' && c.get(i + 1) == Some(&'e') && !w.starts_with(&['n', 'e', 'o']) && !w.starts_with(&['n', 'e', 'u']) {
+        return true;
+    }
+    // the plural ending -i of persons is native and soft in loans too: študenti, turisti, partizáni (not martini, bikini)
+    if w.len() >= 6 && j + 2 == w.len() && w[j + 1] == 'i' && matches!(w[j], 'd' | 't' | 'n') && !(w[j] == 'n' && w[j - 1] == 'i') {
+        return true;
+    }
+    if native_ending(w, j) {
+        return true;
+    }
+    !loan(w) && !adj_ending(w, j)
+}
+
+/// `d t n` of an ending that is native, and soft, in loan words too: verbs in `-jete -áte -íte` (`fotografujete`), the verbal
+/// nouns in `-anie -enie` (`fungovanie`), `-ník` (`závodník`), `-čtina -ština` (`angličtina`); and the name František.
+fn native_ending(w: &[char], j: usize) -> bool {
+    let (before, rest): (String, String) = (w[..j].iter().collect(), w[j..].iter().collect());
+    let has = |b: &[&str], r: &[&str]| b.iter().any(|x| before.ends_with(x)) && r.contains(&rest.as_str());
+    has(&["je", "á", "í"], &["te"])
+        || w.len() >= 6 && has(&["a", "e"], &["nie", "nia", "niu", "ním"])
+        || rest.starts_with("ník")
+        || (before.ends_with('č') || before.ends_with('š')) && rest.starts_with("tin")
+        || rest.starts_with("tiš") && before == "fran"
 }
 
 pub fn word(w: &str) -> String {
@@ -379,6 +490,30 @@ fn assimilate(segs: &mut Vec<Seg>) {
     if n >= 2 && segs[0].ph == "v" && segs[1].k == K::Obs && !is_voiced(segs[1].ph) && segs[1].ph != "v" {
         segs[0].ph = "f";
     }
+    // v closing a syllable after a vowel is the glide u̯ (codified Slovak: `rokov` `rokou̯`, `pravda` `prau̯da`,
+    // `slávny` `slaːu̯ni`, `dievča`): at word end or before an obstruent or a nasal; before `r l j` it opens
+    // the next syllable (`ovládať`). After a short a e o it is the same diphthong as spelled `au eu ou`.
+    // A v that starts a stem after a prefix (`avšak`) is not in a coda. After a consonant a final v is f (`krv`).
+    let mut j = 1;
+    while j < segs.len() {
+        let next_ok = segs.get(j + 1).map_or(true, |x| x.k == K::Obs || matches!(x.ph, "m" | "n" | "ɲ" | "ŋ"));
+        if segs[j].ph == "v" && !segs[j].joint && next_ok {
+            let pv = segs[j - 1].ph;
+            if segs[j - 1].k == K::V && !pv.starts_with(['r', 'l']) {
+                match pv {
+                    "a" | "e" | "o" => {
+                        segs[j - 1].ph = match pv { "a" => "aʊ", "e" => "eʊ", _ => "oʊ" };
+                        segs.remove(j);
+                        continue;
+                    }
+                    _ => segs[j] = s("u̯", K::Son),
+                }
+            } else if j + 1 == segs.len() {
+                segs[j].ph = "f";
+            }
+        }
+        j += 1;
+    }
 }
 
 fn render(segs: &[Seg], stressed: bool) -> String {
@@ -580,15 +715,31 @@ mod tests {
     fn rules() {
         for (w, e) in [
             ("chlieb", "xʎˈɪ̯ep"), ("ľudia", "ʎˈuɟɪ̯a"), ("ôsmy", "ˈu̯osmi"), ("mäso", "mˈæso"), ("vták", "ftˈaːk"),
-            ("krv", "kˈr̩v"), ("vlk", "vˈl̩k"), ("auto", "ˈaʊto"), ("obchod", "ˈopxot"), ("kniha", "kɲˈiha"),
+            ("krv", "kˈr̩f"), ("vlk", "vˈl̩k"), ("auto", "ˈaʊto"), ("obchod", "ˈopxot"), ("kniha", "kɲˈiha"),
             ("slnko", "sˈl̩ŋko"), ("dedina", "ɟˈeɟina"), ("mesto", "mˈesto"), ("zvuk", "zvˈuk"), ("shoda", "zhˈoda"),
             ("teória", "tˈeoːria"), ("dcéra", "tsˈeːra"), ("ďakujem", "ɟˈakujem"), ("každý", "kˈaʒdiː"),
-            ("izmus", "ˈizmus"), ("dobrý deň", "dˈobriː ɟˈeɲ"), ("dievča", "ɟˈɪ̯evtʃa"), ("ovca", "ˈovtsa"),
+            ("izmus", "ˈizmus"), ("dobrý deň", "dˈobriː ɟˈeɲ"), ("dievča", "ɟˈɪ̯eʊtʃa"), ("ovca", "ˈoʊtsa"),
             ("polícia", "pˈoliːtsia"), ("generácia", "ɡˈeneraːtsia"), ("teda", "tˈeda"), ("tento", "tˈento"),
             ("vtedy", "ftˈedi"), ("jeden", "jˈeden"), ("tenký", "cˈeŋkiː"), ("jedenie", "jˈeɟeɲɪ̯e"), ("deti", "ɟˈeci"),
             ("avšak", "ˈafʃak"), ("návšteva", "nˈaːfʃceva"), ("povstanie", "pˈofstaɲɪ̯e"), ("predovšetkým", "prˈedofʃetkiːm"),
         ] {
             assert_eq!(p(w).replace('ʦ', "ts").replace('ʧ', "tʃ"), e.replace('ʦ', "ts"), "{w}");
+        }
+    }
+
+    #[test]
+    fn loans_and_hard_endings() {
+        // loan morphemes keep d t n l hard; native stems and the ne- prefix stay soft
+        for (w, e) in [
+            ("detektív", "dˈetektiːu̯"), ("identita", "ˈidentita"), ("študentov", "ʃtˈudentoʊ"), ("politika", "pˈolitika"),
+            ("študenti", "ʃtˈudenci"), ("františek", "frˈanciʃek"), ("fungovanie", "fˈuŋɡovaɲɪ̯e"), ("angličtina", "ˈaŋɡlitʃcina"), ("chcite", "xtsˈice"), ("olivu", "ˈolivu"), ("turisti", "tˈurisci"), ("ministerka", "mˈinisterka"), ("televízia", "tˈeleviːzia"), ("charakteru", "xˈarakteru"), ("neviditeľný", "ɲˈeviɟiceʎniː"),
+            ("neinteligentný", "ɲˈeinteliɡentniː"), ("kútik", "kˈuːcik"), ("nevidia", "ɲˈeviɟɪ̯a"), ("dôležitom", "dˈu̯oʎeʒitom"),
+            // hard adjective case endings; the pronoun nej stays soft
+            ("každej", "kˈaʒdej"), ("zelenej", "zˈeʎenej"), ("krásneho", "krˈaːsneho"), ("nej", "ɲˈej"),
+            // coda v is u̯
+            ("pravda", "prˈaʊda"), ("slávny", "slˈaːu̯ni"), ("ovládať", "ˈovlaːdac"),
+        ] {
+            assert_eq!(p(w).replace('ʦ', "ts").replace('ʧ', "tʃ"), e, "{w}");
         }
     }
 

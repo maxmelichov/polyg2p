@@ -365,12 +365,16 @@ pub fn word(lw: &str) -> String {
             }
             'g' => {
                 if at(i + 1) == 'n' {
-                    ph.push(c("ŋ", 'g'));
+                    // gnatus, gnome: silent at the start of a word
+                    if i > 0 {
+                        ph.push(c("ŋ", 'g'));
+                    }
                     i += 1;
                 } else if at(i + 1) == 'g' {
                     ph.push(c("ɡː", 'g'));
                     i += 2;
-                } else if i > 0 && s[i - 1] == 'n' && at(i + 1) == 'u' && vowel_next(i + 2) {
+                } else if (i == 0 || s[i - 1] == 'n') && at(i + 1) == 'u' && vowel_next(i + 2) {
+                    // lingua, and Germanic and other foreign names and loans: guerra, Guinea
                     ph.push(c("ɡw", 'g'));
                     i += 2;
                 } else {
@@ -476,6 +480,62 @@ pub fn word(lw: &str) -> String {
     out
 }
 
+/// Latin writes its numbers in Roman numerals: a free-standing token of two or more capitals `I V X L C D M` in the
+/// standard subtractive form (`MMXXIII`, `XIV`; not `DIXI`, `VIX`) is a number and is replaced by its digits for
+/// the number reader. A single letter is left alone: it is an abbreviated first name (`M.` Marcus, `C.` Gaius).
+pub fn roman_numerals(text: &str) -> Option<String> {
+    let chars: Vec<char> = text.chars().collect();
+    let roman = |c: char| matches!(c, 'I' | 'V' | 'X' | 'L' | 'C' | 'D' | 'M');
+    let mut out = String::with_capacity(text.len());
+    let (mut i, mut changed) = (0, false);
+    while i < chars.len() {
+        let free_before = i == 0 || !chars[i - 1].is_alphanumeric();
+        if !(free_before && roman(chars[i])) {
+            out.push(chars[i]);
+            i += 1;
+            continue;
+        }
+        let mut e = i;
+        while e < chars.len() && roman(chars[e]) {
+            e += 1;
+        }
+        let free_after = chars.get(e).is_none_or(|c| !c.is_alphanumeric());
+        match roman_value(&chars[i..e]).filter(|_| e - i >= 2 && free_after) {
+            Some(v) => {
+                out.push_str(&v.to_string());
+                changed = true;
+            }
+            None => out.extend(&chars[i..e]),
+        }
+        i = e;
+    }
+    changed.then_some(out)
+}
+
+/// Value of a Roman numeral in standard form (1 to 3999), or `None`.
+fn roman_value(t: &[char]) -> Option<u32> {
+    let val = |c: char| match c {
+        'I' => 1, 'V' => 5, 'X' => 10, 'L' => 50, 'C' => 100, 'D' => 500, _ => 1000,
+    };
+    let mut n = 0i64;
+    for (k, &c) in t.iter().enumerate() {
+        let v = val(c) as i64;
+        if t.get(k + 1).is_some_and(|&d| val(d) as i64 > v) { n -= v } else { n += v }
+    }
+    if !(1..=3999).contains(&n) {
+        return None;
+    }
+    let mut std = String::new();
+    let mut r = n as u32;
+    for (v, s) in [(1000, "M"), (900, "CM"), (500, "D"), (400, "CD"), (100, "C"), (90, "XC"), (50, "L"), (40, "XL"), (10, "X"), (9, "IX"), (5, "V"), (4, "IV"), (1, "I")] {
+        while r >= v {
+            std.push_str(s);
+            r -= v;
+        }
+    }
+    std.chars().eq(t.iter().copied()).then_some(n as u32)
+}
+
 pub fn join(_outs: &mut [Out]) {}
 
 const ONES: [&str; 20] = [
@@ -552,6 +612,13 @@ pub fn symbol(c: char) -> Option<&'static str> {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn roman_numerals() {
+        assert_eq!(super::roman_numerals("anno MMXXIII natus").as_deref(), Some("anno 2023 natus"));
+        assert_eq!(super::roman_numerals("liber XIV."), Some("liber 14.".into()));
+        assert_eq!(super::roman_numerals("DIXI M. Tullius"), None);
+    }
+
     use super::{cardinal, word};
 
     #[test]

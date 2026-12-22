@@ -5,8 +5,9 @@
 // (number words).
 name = South Sámi
 script = Latn
-status = unmeasured
+status = indicative
 minus = minus
+gold = nelex_sma // tools/cldf_gold.py
 
 [classes]
 v = a e i ï o u y å æ ä ø ö
@@ -51,7 +52,7 @@ yø > y o̯
 ææ > æ
 ea > e æ̯
 ø > ø
-øø > o e̯
+øø > øː
 b > p
 bb > pː
 d > t

@@ -148,6 +148,12 @@ data/ca_open.tsv, data/pt_open.tsv, data/nl_eren.tsv (Catalan and Portuguese ope
     Central Catalan (tools/ca_open.py), and WikiPron's Brazilian Portuguese and Dutch lists (tools/pt_open.py, weighted with
     word frequencies of wordfreq; tools/nl_eren.py). The tables hold no transcriptions, as data/it_suffix.tsv.
 
+data/dates.txt, data/ko_hanja.txt, and the month, weekday, currency and sign names of src/days.rs, src/marks.rs, src/short.rs, src/codes.rs
+    Month names and date patterns: Unicode Common Locale Data Repository, common/main (tools/cldr_dates.py). Korean readings of
+    Chinese characters: kHangul in Unihan_Readings.txt (tools/build_ko_hanja.py). Both Unicode License v3,
+    https://www.unicode.org/license.txt, copyright Unicode, Inc. Some sign names and the grouping of telephone numbers and Hindi
+    years follow NeMo-text-processing (https://github.com/NVIDIA/NeMo-text-processing, Apache-2.0).
+
 data/rules/*.rules, the [units] sections marked "Unicode CLDR", and the Armenian, Georgian and Indic unit symbols of src/units
     Unit names and symbols from the Unicode Common Locale Data Repository (https://github.com/unicode-org/cldr, common/main;
     Unicode License v3, https://www.unicode.org/license.txt, copyright Unicode, Inc.), written by tools/cldr_units.py. The

@@ -4,11 +4,12 @@
 name = Cook Islands Māori
 alias = rarotongan rar-ck
 script = Latn
-status = unmeasured
+status = indicative
 apostrophe = ʻ
 decimal = poini
 thousands = ,
 minus = tango
+gold = walworth_rar
 
 [classes]
 V = a e i o u ā ē ī ō ū á é í ó ú

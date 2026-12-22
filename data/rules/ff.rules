@@ -6,9 +6,10 @@
 name = Fula
 alias = ful fuv fuf fuc ff-sn ff-gn
 script = Latn
-status = unmeasured
+status = indicative
 decimal = poofirgel
 minus = minus
+gold = asjp_ff
 
 [classes]
 V = a e i o u

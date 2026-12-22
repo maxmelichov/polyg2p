@@ -23,7 +23,7 @@ pub(super) fn lang(l: Lang) -> Option<&'static UnitLang> {
 
 const TR: UnitLang = UnitLang {
     units: &[
-        "km/sa=kilometre bölü saat,kilometre bölü saat",
+        "km/sa=saatte {} kilometre",
         "km/saat=kilometre bölü saat,kilometre bölü saat",
         "km/h=kilometre bölü saat,kilometre bölü saat",
         "m/s=metre bölü saniye,metre bölü saniye",
@@ -91,6 +91,7 @@ const TR: UnitLang = UnitLang {
 
 const HU: UnitLang = UnitLang {
     units: &[
+        "kB=kilobájt",
         "°C=Celsius-fok,Celsius-fok",
         "km/h=kilométer per óra,kilométer per óra",
         "m/s=méter per szekundum,méter per szekundum",
@@ -153,6 +154,9 @@ const HU: UnitLang = UnitLang {
 
 const EL: UnitLang = UnitLang {
     units: &[
+        "m/s=μέτρο ανά δευτερόλεπτο,μέτρα ανά δευτερόλεπτο",
+        "°C=βαθμός Κελσίου,βαθμοί Κελσίου",
+        "kWh=κιλοβατώρα,κιλοβατώρες",
         "km/h=χιλιόμετρο την ώρα,χιλιόμετρα την ώρα",
         "km=χιλιόμετρο,χιλιόμετρα",
         "cm=εκατοστό,εκατοστά",
@@ -188,7 +192,7 @@ const EL: UnitLang = UnitLang {
         "‰=τοις χιλίοις,τοις χιλίοις",
     ],
     range: "",
-    times: "",
+    times: "επί",
     form: one_many,
 };
 
@@ -352,6 +356,10 @@ const LV: UnitLang = UnitLang {
 /// is then wrong, which is the engine's.
 const SQ: UnitLang = UnitLang {
     units: &[
+        "kB=kilobajt",
+        "MB=megabajt",
+        "GB=gigabajt",
+        "TB=terabajt",
         "km/h=kilometër në orë,kilometra në orë",
         "m/s=metër në sekondë,metra në sekondë",
         "km²=kilometër katror,kilometra katrorë",
@@ -402,6 +410,7 @@ const SQ: UnitLang = UnitLang {
 /// denominator first (`saatda yüz kilometr`).
 const AZ: UnitLang = UnitLang {
     units: &[
+        "km/h=saatda {} kilometr",
         "km²=kvadrat kilometr",
         "m²=kvadrat metr",
         "cm²=kvadrat santimetr",
@@ -464,6 +473,7 @@ const AZ: UnitLang = UnitLang {
 /// comes first); `г` and `с` are left out (`2020 г.`, `с` the Russian preposition).
 const KK: UnitLang = UnitLang {
     units: &[
+        "km/h=сағатына {} километр",
         "km²=шаршы километр",
         "м²=шаршы метр",
         "m²=шаршы метр",
@@ -547,6 +557,7 @@ const KK: UnitLang = UnitLang {
 /// Uzbek (Latin): the noun stays in the singular after a number. `km/h` is left out (the denominator comes first).
 const UZ: UnitLang = UnitLang {
     units: &[
+        "km/h=soatiga {} kilometr",
         "km²=kvadrat kilometr",
         "m²=kvadrat metr",
         "cm²=kvadrat santimetr",
@@ -606,6 +617,9 @@ const UZ: UnitLang = UnitLang {
 /// temperature (`°C` is spoken before the number) are left out; `г` is left out (`г.`).
 const MN: UnitLang = UnitLang {
     units: &[
+        "km/h=цагт {} километр",
+        "m/s=секундэд {} метр",
+        "°C=Цельсийн хэм",
         "км=километр",
         "km=километр",
         "см=сантиметр",
@@ -669,6 +683,8 @@ const MN: UnitLang = UnitLang {
 /// after a number. `km/h` is left out (the denominator comes first: `ժամում`).
 const HY: UnitLang = UnitLang {
     units: &[
+        "km/h=կիլոմետր ժամում",
+        "m/s=մետր վայրկյանում",
         "km²=քառակուսի կիլոմետր",
         "կմ²=քառակուսի կիլոմետր",
         "m²=քառակուսի մետր",
@@ -738,6 +754,8 @@ const HY: UnitLang = UnitLang {
 /// singular after a number. `km/h` is left out (`საათში` follows the number).
 const KA: UnitLang = UnitLang {
     units: &[
+        "km/h=კილომეტრი საათში",
+        "m/s=მეტრი წამში",
         "km²=კვადრატული კილომეტრი",
         "კმ²=კვადრატული კილომეტრი",
         "m²=კვადრატული მეტრი",

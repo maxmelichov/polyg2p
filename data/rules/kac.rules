@@ -3,21 +3,25 @@
 // Source: https://en.wikipedia.org/wiki/Jingpo_language (sounds, alphabet).
 // Notation: b d g are voiced, p t k plain, hp ht hk aspirated; aw is ɔ, r ʐ. The weak vowel ă of the first half-syllable
 // is mostly written as a plain a; it is read as ə in an open first syllable (masha, kaba, galaw), which is the usual case
-// but not the only one; that rule comes from no source that was opened and needs a native check.
+// but not the only one. That the first syllable must be open (not htang|mam, nam|si), and that aw before a vowel is a + w (gawa), was seen
+// in the forms of Sun 1991 (ZMYYC) and Huang et al. 1992 as given by github.com/lexibank (suntb, sagartst; CC BY 4.0).
 name = Jingpho
 alias = jingpho kachin
 script = Latn
 thousands = ,
-status = unmeasured
+status = indicative
+gold = concept_kac
 
 [classes]
 C = b c d g h j k l m n p r s t w y z
 P = m n l k g j d t s w hk ht hp sh chy
+// what can start a syllable: before anything else the first syllable is closed (htang|mam, nam|si) and keeps its a
+O = b br by ch chy d f g gr gy h hk hkr hky hp hpr hpy ht hts j k kr ky l m my n ng ny p pr py r s sh t ts w y z
 V = a ă e i o u ē è
 
 [map]
 a > a
-a > ə / #{P}_{C}{C}?{C}?{V}
+a > ə / #{P}_{O}{V}
 ă > ə
 e > e
 (ē|è) > e
@@ -25,6 +29,7 @@ i > i
 o > o
 u > u
 aw > ɔ
+aw > aw / _{V}
 ai > ai
 au > au
 oi > oi

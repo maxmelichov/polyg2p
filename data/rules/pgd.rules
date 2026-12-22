@@ -3,11 +3,74 @@
 // syllabic r̩, ṭ ḍ ṇ retroflex; a letter with the cauda (g̱ ḏ s̱ v̱, also ǵ j̄ b̄) has a modified sound, mostly a fricative: read
 // ɣ ð z β, ʑ. https://en.wikipedia.org/wiki/Gandhari_language on the language. General knowledge, no source opened: kṣ and ḵ as the
 // retroflex affricate ʈʂʰ, v as ʋ. The script does not write vowel length (nor double consonants), so vowels are short unless
-// marked. Neither page says where the stress is: none is written. Numbers are not read.
+// marked. The Kharosthi letters themselves are read too. Neither page says where the stress is: none is written. Numbers are not read.
 name = Gandhari
 script = Latn
 thousands = ,
-status = unmeasured
+status = indicative
+
+[classes]
+KC = 𐨐 𐨑 𐨒 𐨓 𐨕 𐨖 𐨗 𐨙 𐨚 𐨛 𐨜 𐨝 𐨞 𐨟 𐨠 𐨡 𐨢 𐨣 𐨤 𐨥 𐨦 𐨧 𐨨 𐨩 𐨪 𐨫 𐨬 𐨭 𐨮 𐨯 𐨰 𐨱 𐨲 𐨳
+KV = 𐨁 𐨂 𐨃 𐨅 𐨆
+KM = 𐨸 𐨹 𐨺
+KN = 𐨎 𐨏
+
+[text]
+// Kharosthi: letter for letter into the transliteration by the names of the Unicode chart (U+10A00); a consonant without a vowel sign has a
+𐨀 > 0 / _{KV}
+𐨀 > a
+0 > a / {KC}_{KC}
+0 > a / {KC}_#
+0 > a / {KC}_{KN}
+0 > a / {KC}{KM}_{KC}
+0 > a / {KC}{KM}_#
+0 > a / {KC}{KM}_{KN}
+𐨿 > 0
+𐨌 > 0
+𐨁 > i
+𐨂 > u
+𐨃 > ṛ
+𐨅 > e
+𐨆 > o
+𐨎 > ṃ
+𐨏 > ḥ
+𐨸 > ̄
+𐨹 > ̱
+𐨺 > ̣
+𐨐 > k
+𐨑 > kh
+𐨒 > g
+𐨓 > gh
+𐨕 > c
+𐨖 > ch
+𐨗 > j
+𐨙 > ñ
+𐨚 > ṭ
+𐨛 > ṭh
+𐨜 > ḍ
+𐨝 > ḍh
+𐨞 > ṇ
+𐨟 > t
+𐨠 > th
+𐨡 > d
+𐨢 > dh
+𐨣 > n
+𐨤 > p
+𐨥 > ph
+𐨦 > b
+𐨧 > bh
+𐨨 > m
+𐨩 > y
+𐨪 > r
+𐨫 > l
+𐨬 > v
+𐨭 > ś
+𐨮 > ṣ
+𐨯 > s
+𐨰 > z
+𐨱 > h
+𐨲 > ḵ
+𐨳 > ṭh
 
 [pre]
 - > 0

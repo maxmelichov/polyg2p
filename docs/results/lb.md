@@ -4,7 +4,8 @@
 the Lëtzebuerger Online Dictionnaire (LOD, Zenter fir d'Lëtzebuerger Sprooch, CC0) and their inflected forms, and the
 words the trees misread (`tools/lb_build_lex.py`). The reading of an inflected form keeps the sounds of its headword where
 the letters are the same; the forms without the n of the Eifeler Regel (spille, mäi, vu) are read as the full form
-without its n. The letter rules of `src/lb.rs` are used only without the files.
+without its n. The letter rules of `src/lb.rs` are used only without the files; they stress the loan suffixes `-éieren -ierung -itéit -ioun`, keep
+a short vowel in function words before one consonant (`an dat op net`) and read `c` before `e i` as `s` (`Cent`).
 
 Notation: that of LOD, which is also espeak-ng's `lb` symbol set: `ʀ`, `ɕ`/`ʑ` after front and `χ`/`ʁ` after back vowels, `ɐ` for -er,
 `ɐ̯` for r after a long vowel. Until this version the module wrote `ç` for `ɕ` and `ʁ` for `ʀ`.
@@ -42,5 +43,6 @@ list for lb), so the number is over a mostly rare-word, loan-heavy gold; read it
 
 * The eifeler Regel (n-deletion before most consonants) and the n/r assimilations.
 * Vowel quality beyond the length rule (`ë` `ə`/`ɜ`, `ä` `æ`/`ɑ`), `g`/`j` palatalisation, the `-ioun`
-  `-ieren` French loans (read letter by letter), prefix stress (`be- ge- ver-`), stress on loans.
+  `-ieren` French loans (read letter by letter), prefix stress (`be- ge- ver-`), stress on loans beyond the
+  suffixes above.
 * Compounds are read as one word (no secondary stress, no devoicing at the seam).

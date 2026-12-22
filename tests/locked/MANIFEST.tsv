@@ -62,3 +62,7 @@ a503bf668f375acb2b146533add2d4ed10c79168da825b5640dfa6922d8b93d9	tests/am_cases.
 07760fad8f1f83b7e1cd4deabf2571edb13c52caa4b750963fdd60686c49d0c5	tests/ti_cases.tsv	unit	2026-12-15	ti rule pins; Latin rows now use Cyrillic (Latin goes to the English engine)
 62b51d60fda78f58165e3cc66f5498fcd58974846d969fae574ae2585965b926	tests/ti_cases.tsv	unit	2026-12-18	ti rule pins; digits are read as number words, % as ሚእታዊ
 a858846a3a9682e0eb901e65da5b8b952c4223fc8fa6c9bc8572a5c62e4a5f21	tests/en_homograph_dev3.tsv	dev	2026-12-22	selection set for the round-4 noun / verb stress pairs
+4b346cdf47528a572da54692712dcf3bc43661a824a7796f07f394665060f320	tests/am_cases.tsv	dev	2026-12-22	rules tuned on this gold (fit); five rows updated: month names in dates, signs of a sum, words of another script are read
+478a6bf55fa95ef9200f52c6d486e67c8037c8167c07cab5cc8eabe2073d9b0f	tests/ti_cases.tsv	unit	2026-12-22	ti rule pins; two rows updated: words of another script are read
+c704b739988446ad853bf52940e08f040550dd5f2f351fac4e279b4455163e7e	tests/am_cases.tsv	dev	2026-12-19	rules tuned on this gold (fit); ጀመረ row: the second radical of a perfective 3sg triradical is now long
+b6938bca4cab5acf6d0fd6d57af55ed08e7641e7ed63893e07ee9075e512f270	tests/am_cases.tsv	dev	2026-12-22	rules tuned on this gold (fit); both changes of 2026-12-19 and 2026-12-22

@@ -4,8 +4,9 @@
 name = Cha'palaa
 alias = chapalaa cayapa chachi
 script = Latn
-status = unmeasured
+status = indicative
 apostrophe = ʼ
+gold = johansson_cbi // tools/cldf_gold.py
 
 [classes]
 V = a e i u aː eː iː uː

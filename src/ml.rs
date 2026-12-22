@@ -5,9 +5,9 @@
 //! (`അട്ടുക ɐʈːuɡɐ`, `ആചരിക്കുക aːɟɐɾikːuɡɐ`). Also:
 //! * the inherent vowel `ɐ` is always read; a word-final chandrakkala `്` is the closing vowel `ɨ`
 //!   (`കടുപ്പ് kɐɖupːɨ`), the chillu letters `ൺ ൻ ർ ൽ ൾ ൿ` are bare consonants;
-//! * `റ്റ` after a vowel is the geminate `rː`, after a consonant the stop `t` (`ലിസ്റ്റ് lˈistɨ`); a stop before the
+//! * `റ്റ` after a vowel is the geminate stop `tː` (`കാറ്റ് kaːtːɨ`), after a consonant the stop `t` (`ലിസ്റ്റ് lˈistɨ`); a stop before the
 //!   vowel sign `ൃ` stays voiceless (`അതൃപ്തി ˈɐtɾupti`); the au sign is written `ൗ` or `ൌ`;
-//! * `ം` is the homorganic nasal before a stop and `m` finally; `ന` is dental `n̪` before a dental stop; `ഴ` `ɻ`, `ള` `ɭ`, `റ` `r`, `ര` `ɾ`, `ഫ` `f`;
+//! * `ം` is the homorganic nasal before a stop and `m` finally; `ന` is dental `n̪` before a dental stop, `ഴ` `ɻ`, `ള` `ɭ`, `റ` `r`, `ര` `ɾ`, `ഫ` `f`;
 //! * the kk of the verb endings `-ിക്കുക -ിക്കും -ിക്കുന്നു -യ്ക്കുക` is palatal, `kːj`;
 //! * stress on the first syllable (espeak writes secondary stress too; not written here).
 
@@ -151,12 +151,11 @@ const CFG: Cfg = Cfg { base: indic::MLYM, inh: "ɐ", cons, vowel, voicing: true,
 pub fn word(lw: &str) -> String {
     // ന before a dental stop is dental (അന്താക്ഷരി ɐn̪t̪aːkʂɐɾi)
     // ന്റ is the alveolar nasal + alveolar stop nd (എന്റെ ˈende), as in the standard descriptions of Malayalam
-    // phonology and Wiktionary's ml-IPA; the ന + virama + റ cluster reads "nr" here. Stops after a nasal stay voiceless (സന്തോഷം sɐn̪t̪oːʂɐm): Malayalam contrasts ന്ത
-    // with ന്ദ, and all 539 gold words with ന്ത മ്പ ങ്ക ഞ്ച are voiceless, so voicing them (espeak does) would merge
-    // the two letters.
-    // after a consonant റ്റ is the plain alveolar stop t, not the geminate (സ്റ്റ st, ക്റ്റ kt: loans); it is read
-    // through ത, which this table also writes t. After a vowel it keeps the geminate reading.
-    let lw = lw.replace("\u{0D4D}\u{0D31}\u{0D4D}\u{0D31}", "\u{0D4D}\u{0D24}");
+    // phonology and Wiktionary's ml-IPA; the ന + virama + റ cluster reads "nr" here. Stops after a nasal stay voiceless (സന്തോഷം sɐn̪t̪oːʂɐm):
+    // Malayalam contrasts ന്ത with ന്ദ.
+    // റ്റ is the alveolar stop: geminate tː after a vowel (കാറ്റ് kaːtːɨ, പറ്റി pɐtːi), plain t after a consonant
+    // (സ്റ്റ st, ക്റ്റ kt: loans); both are read through ത, which this table also writes t.
+    let lw = lw.replace("\u{0D4D}\u{0D31}\u{0D4D}\u{0D31}", "\u{0D4D}\u{0D24}").replace("\u{0D31}\u{0D4D}\u{0D31}", "\u{0D24}\u{0D4D}\u{0D24}");
     // the au length mark ൗ (U+0D57) alone is the modern spelling of the au sign ൌ (U+0D4C = െ + ൗ); it was dropped
     // (പൗരൻ read as pɐɾɐn)
     let lw = lw.replace("\u{0D46}\u{0D57}", "\u{0D4C}").replace('\u{0D57}', "\u{0D4C}");
@@ -187,6 +186,9 @@ mod tests {
         for (w, e) in [
             ("എന്റെ", "ˈende"),
             ("സന്തോഷം", "sˈɐn̪toːʂɐm"),
+            ("കാറ്റ്", "kˈaːtːɨ"),
+            ("എന്ത്", "ˈen̪tɨ"),
+            ("ഗ്രന്ഥം", "ɡɾˈɐn̪tʰɐm"),
             ("അവന്‍", "ˈɐʋɐn"), // legacy chillu: n + virama + ZWJ, no closing vowel
             ("അട്ടുക", "ˈɐʈːuɡɐ"),
             ("ചിരിക്കുക", "cˈiɾikːjuɡɐ"),

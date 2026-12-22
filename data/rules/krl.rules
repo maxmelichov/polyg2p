@@ -159,3 +159,13 @@ ta da i on ei ka
 & = ta
 + = plus
 € = euruo
+
+[units]
+// words: no source found for this language, borrowed: the Russian words in the Karelian spelling
+km = kilometri
+m = metri
+cm = santimetri
+mm = millimetri
+kg = kilogramma
+g = gramma
+l = litra

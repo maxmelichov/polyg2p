@@ -10,13 +10,14 @@ name = Classical Armenian
 alias = hy-classical grabar
 script = Armn
 thousands = ,
-status = unmeasured
+status = indicative
+gold = iecor_xcl // tools/cldf_gold.py
 
 [classes]
 V = ա ե է ը ի ո օ
 PC = b p pʰ d t tʰ ɡ k kʰ d͡z t͡s t͡sʰ d͡ʒ t͡ʃ t͡ʃʰ z ʒ s ʃ x h m n l ɫ r ɹ j v f
 ST = b p pʰ d t tʰ ɡ k kʰ t͡sʰ t͡ʃʰ
-SON = m n l ɫ r ɹ
+OB = b p pʰ d t tʰ ɡ k kʰ d͡z t͡s t͡sʰ d͡ʒ t͡ʃ t͡ʃʰ z ʒ s ʃ x h m n j v f
 PV = a ɛ e ə i o u
 
 [pre]
@@ -80,10 +81,11 @@ PV = a ɛ e ə i o u
 [post]
 0 > ə / #_(s|z|ʃ){ST}
 0 > ə / #{PC}_{PC}
-0 > ə / {PC}_{SON}{PC}
+0 > ə / {PC}_[nlɫrɹ]{PC} | {OB}_m{PC}
 0 > ə / {PV}{PC}{PC}_{PC}{PC}{PV}
 0 > ə / {PC}{PC}_{PC}{PV}
-0 > ə / {PC}_{SON}#
+// ... but r l and m close a word together: ջերմ dʒɛɹm, հողմ hoɫm (IE-CoR, github.com/lexibank/iecor, CC BY 4.0)
+0 > ə / {PC}_[nlɫrɹ]# | {OB}_m#
 
 [stress]
 last (a|ɛ|e|i|o|u)

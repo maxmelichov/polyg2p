@@ -139,3 +139,9 @@ initial
 [symbols]
 & = އަދި
 $ = ޑޮލަރު
+
+[units]
+// words: Wiktionary, the translations of kilometre and metre
+km = ކިލޯމީޓަރު
+m = މީޓަރު
+kg = ކިލޯ

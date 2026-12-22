@@ -7,8 +7,9 @@
 name = Kazakh (Arabic)
 alias = kaz-arab kk-cn
 script = Arab
-status = unmeasured
+status = indicative
 spelling_of = kk
+gold = pairs_kk-arab // tools/pairs_gold.py
 
 [text]
 ، > ,
@@ -88,3 +89,13 @@ VV = а ا ە و ۇ ى ә ө ү і
 چ > ч
 ش > ш
 ى > ы
+
+[units]
+// words: Wiktionary (en, fr, ru), the translations of kilogram, kilometre, centimetre, metre, gram, litre, Kazakh, in Arabic letters
+km = كيلومەتر
+m = مەتر
+cm = سانتيمەتر
+mm = ميلليمەتر
+kg = كيلوگرامم
+g = گرامم
+l = ليتر

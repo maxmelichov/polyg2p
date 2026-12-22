@@ -203,3 +203,13 @@ w = dobolju
 x = eks
 y = waj
 z = zi
+
+[units]
+// words: the words of Filipino (Unicode CLDR, fil) and Waray and Ilocano (Wiktionary, the translations of kilometre, centimetre, gram, litre)
+km = kilometro
+m = metro
+cm = sentimetro
+mm = milimetro
+kg = kilo
+g = gramo
+l = litro

@@ -127,6 +127,11 @@ const HI: UnitLang = UnitLang {
 /// Indonesian: no plural after a number. `km kg cm mm` agree with the abbreviation list in `id.rs`.
 const ID: UnitLang = UnitLang {
     units: &[
+        "°C=derajat Celsius",
+        "kB=kilobait",
+        "MB=megabait",
+        "GB=gigabait",
+        "TB=terabait",
         "km/jam=kilometer per jam",
         "km/h=kilometer per jam",
         "m/s=meter per detik",
@@ -179,6 +184,10 @@ const ID: UnitLang = UnitLang {
 /// Malay: no plural after a number; `sejam` for "per hour", `padu` for cubic, `minit` for minutes.
 const MS: UnitLang = UnitLang {
     units: &[
+        "m/s=meter sesaat",
+        "°C=darjah Celsius",
+        "kB=kilobait",
+        "TB=terabait",
         "km/j=kilometer sejam",
         "km/h=kilometer sejam",
         "km=kilometer",
@@ -333,6 +342,7 @@ const KO: UnitLang = UnitLang {
 /// Bengali: the noun does not change after a number.
 const BN: UnitLang = UnitLang {
     units: &[
+        "kWh=কিলোওয়াট ঘন্টা",
         "km/h=কিলোমিটার প্রতি ঘণ্টা",
         "m/s=মিটার প্রতি সেকেন্ড",
         "km=কিলোমিটার",
@@ -384,6 +394,12 @@ const BN: UnitLang = UnitLang {
 /// Tamil: the singular is usual after a numeral with measure words.
 const TA: UnitLang = UnitLang {
     units: &[
+        "kB=கிலோபைட்கள்",
+        "MB=மெகாபைட்கள்",
+        "GB=கிகாபைட்கள்",
+        "TB=டெராபைட்கள்",
+        "kWh=கிலோவாட் மணிநேரம்",
+        "km/h=மணிக்கு {} கிலோமீட்டர்",
         "km=கிலோமீட்டர்",
         "கிமீ=கிலோமீட்டர்",
         "m=மீட்டர்",
@@ -421,6 +437,13 @@ const TA: UnitLang = UnitLang {
 /// Telugu: singular after 1, plural after every other number (`ఒక కిలోమీటరు`, `ఐదు కిలోమీటర్లు`).
 const TE: UnitLang = UnitLang {
     units: &[
+        "km/h=గంటకు {} కిలోమీటరు,గంటకు {} కిలోమీటర్లు",
+        "m/s=సెకనుకు {} మీటరు,సెకనుకు {} మీటర్లు",
+        "kB=కిలోబైట్,కిలోబైట్లు",
+        "MB=మెగాబైట్,మెగాబైట్లు",
+        "GB=గిగాబైట్,గిగాబైట్లు",
+        "TB=టెరాబైట్,టెరాబైట్లు",
+        "kWh=కిలోవాట్ గంట,కిలోవాట్ గంటలు",
         "km=కిలోమీటరు,కిలోమీటర్లు",
         "కిమీ=కిలోమీటరు,కిలోమీటర్లు",
         "m=మీటరు,మీటర్లు",
@@ -454,6 +477,13 @@ const TE: UnitLang = UnitLang {
 /// Marathi: masculine loan nouns do not change after a number; the neuter `मिनिट` does (`एक मिनिट`, `पाच मिनिटे`).
 const MR: UnitLang = UnitLang {
     units: &[
+        "km/h=किलोमीटर प्रति तास",
+        "m/s=मीटर प्रति सेकंद",
+        "kB=किलोबाइट",
+        "MB=मेगाबाइट",
+        "GB=गिगाबाइट",
+        "TB=टेराबाइट,टेराबाइट्स",
+        "kWh=किलोवॉट तास",
         "km=किलोमीटर",
         "किमी=किलोमीटर",
         "m=मीटर",
@@ -492,6 +522,13 @@ const MR: UnitLang = UnitLang {
 /// Gujarati: loan measure nouns do not change after a number.
 const GU: UnitLang = UnitLang {
     units: &[
+        "km/h=કિલોમીટર પ્રતિ કલાક",
+        "m/s=મીટર પ્રતિ સેકન્ડ",
+        "kB=કિલોબાઇટ",
+        "MB=મેગાબાઇટ",
+        "GB=ગીગાબાઇટ",
+        "TB=ટેરાબાઇટ",
+        "kWh=કિલોવૉટ કલાક",
         "km=કિલોમીટર",
         "કિમી=કિલોમીટર",
         "m=મીટર",
@@ -530,6 +567,13 @@ const GU: UnitLang = UnitLang {
 /// numeral (`ಐದರಿಂದ ಹತ್ತು`).
 const KN: UnitLang = UnitLang {
     units: &[
+        "km/h=ಕಿಲೋಮೀಟರ್‌ಗಳು ಪ್ರತಿ ಗಂಟೆಗೆ",
+        "m/s=ಮೀಟರ್‌ಗಳು ಪ್ರತಿ ಸೆಕೆಂಡ್‌ಗೆ",
+        "kB=ಕಿಲೋಬೈಟ್‌ಗಳು",
+        "MB=ಮೆಗಾಬೈಟ್‌ಗಳು",
+        "GB=ಗಿಗಾಬೈಟ್‌ಗಳು",
+        "TB=ಟೆರಾಬೈಟ್‌ಗಳು",
+        "kWh=ಕಿಲೋವ್ಯಾಟ್‌ ಗಂಟೆಗಳು",
         "km=ಕಿಲೋಮೀಟರ್",
         "ಕಿಮೀ=ಕಿಲೋಮೀಟರ್",
         "m=ಮೀಟರ್",
@@ -567,6 +611,11 @@ const KN: UnitLang = UnitLang {
 /// (`അഞ്ച് മുതൽ പത്ത് കിലോമീറ്റർ വരെ`).
 const ML: UnitLang = UnitLang {
     units: &[
+        "kB=കിലോബൈറ്റ്",
+        "MB=മെഗാബൈറ്റ്",
+        "GB=ഗിഗാബൈറ്റ്",
+        "TB=ടെറാബൈറ്റ്",
+        "km/h=മണിക്കൂറിൽ {} കിലോമീറ്റർ",
         "km=കിലോമീറ്റർ",
         "കിമീ=കിലോമീറ്റർ",
         "m=മീറ്റർ",
@@ -602,6 +651,12 @@ const ML: UnitLang = UnitLang {
 /// Punjabi (Gurmukhi): loan measure nouns do not change after a number; `ਘੰਟਾ` does (`ਇੱਕ ਘੰਟਾ`, `ਪੰਜ ਘੰਟੇ`).
 const PA: UnitLang = UnitLang {
     units: &[
+        "m/s=ਮੀਟਰ ਪ੍ਰਤਿ ਸਕਿੰਟ",
+        "kB=ਕਿਲੋਬਾਇਟ",
+        "MB=ਮੈਗਾਬਾਇਟ",
+        "GB=ਗੀਗਾਬਾਇਟ",
+        "TB=ਟੈਰਾਬਾਇਟ",
+        "kWh=ਕਿਲੋਵਾਟ ਘੰਟਾ,ਕਿਲੋਵਾਟ ਘੰਟੇ",
         "km/h=ਕਿਲੋਮੀਟਰ ਪ੍ਰਤੀ ਘੰਟਾ",
         "km=ਕਿਲੋਮੀਟਰ",
         "ਕਿਮੀ=ਕਿਲੋਮੀਟਰ",
@@ -638,6 +693,12 @@ const PA: UnitLang = UnitLang {
 /// Nepali: the noun does not change after a number.
 const NE: UnitLang = UnitLang {
     units: &[
+        "m/s=मिटर प्रति सेकेण्ड",
+        "kB=किलोबाइट",
+        "MB=मेगाबाइट",
+        "GB=गिगाबाइट",
+        "TB=टेराबाइट",
+        "kWh=किलोवाट घण्टा",
         "km/h=किलोमिटर प्रतिघण्टा",
         "km=किलोमिटर",
         "किमि=किलोमिटर",
@@ -678,6 +739,7 @@ const NE: UnitLang = UnitLang {
 /// listed here is silent after its number.
 const AM: UnitLang = UnitLang {
     units: &[
+        "m/s=ሜትር በሰከንድ",
         "km=ኪሎ ሜትር",
         "ኪሜ=ኪሎ ሜትር",
         "m=ሜትር",
@@ -734,6 +796,11 @@ const AM: UnitLang = UnitLang {
 /// no range word (`kilomita tano hadi kumi` has the unit in front of both numbers).
 const SW: UnitLang = UnitLang {
     units: &[
+        "m/s=mita {} kwa sekunde",
+        "°C=nyuzi za selsiasi",
+        "MB=megabaiti",
+        "GB=gigabaiti",
+        "kWh=kilowati {} kwa saa",
         "km/h=kilomita kwa saa",
         "km=kilomita",
         "m=mita",
@@ -769,6 +836,8 @@ const SW: UnitLang = UnitLang {
 /// (`kilomita biyar zuwa goma`).
 const HA: UnitLang = UnitLang {
     units: &[
+        "m/s=mitoci {} a daƙiƙa",
+        "°C=digiri Selsiyas",
         "km/h=kilomita a awa",
         "km=kilomita",
         "m=mita",

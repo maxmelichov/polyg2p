@@ -4,12 +4,14 @@
 // the allophones after the vowel class (ɫ ʂ ʐ in back words), β between vowels, the stress (final).
 // The near-close vowels е ы о ө are written ɪ ɯ ʊ ʏ, the close ones и у ү as i u y.
 // Numbers: Unicode CLDR rbnf.
+// dot: Unicode CLDR, common/annotations (Unicode License v3)
 name = Bashkir
 alias = bak ba-ru
 script = Cyrl
 gold = bak_cyrl_broad bak_cyrl_narrow
 decimal = бөтөн
 minus = минус
+dot = нөктә
 
 [text]
 // 21-се, 10-сы: the number is an ordinal, its ending is not read twice
@@ -214,6 +216,13 @@ $ = доллар
 һ.б = һәм башҡалар
 
 [units]
+km = километр
+m = метр
+cm = сантиметр
+mm = миллиметр
+kg = килограмм
+g = грамм
+l = литр
 км = километр
 м = метр
 см = сантиметр

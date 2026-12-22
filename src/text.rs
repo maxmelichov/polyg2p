@@ -18,7 +18,7 @@ pub enum Tok {
 pub const KEPT_PUNCT: &[char] = &['.', ',', '!', '?', ':', ';'];
 
 fn is_word_char(c: char) -> bool {
-    c.is_alphabetic() || is_mark(c)
+    crate::chars::letter(c) || is_mark(c)
 }
 
 /// Brahmic and Sinhala blocks (Devanagari .. Sinhala, Malayalam included): the scripts whose words contain viramas
@@ -92,7 +92,7 @@ const MAX_WORD: usize = 200;
 const MAX_DIGITS: usize = 30;
 
 /// Is `c` a letter of a script that writes no spaces between words? Their engines find the words themselves.
-fn unspaced(c: char) -> bool {
+pub(crate) fn unspaced(c: char) -> bool {
     matches!(c as u32, 0x0E00..=0x0EFF | 0x1000..=0x109F | 0x1780..=0x17FF | 0x1950..=0x19DF | 0x3040..=0x30FF | 0x31F0..=0x31FF | 0x3400..=0x9FFF | 0xAA60..=0xAA7F | 0xF900..=0xFAFF | 0x20000..=0x3FFFF)
 }
 
@@ -107,8 +107,9 @@ pub fn cap_tokens(text: &str) -> std::borrow::Cow<'_, str> {
     let sep = |c: char| matches!(c, '.' | ',' | '\u{202F}' | '\u{00A0}' | '\'');
     // nothing to do for nearly every text: no run without a space is that long
     let (mut n, mut longest) = (0usize, 0usize);
-    for c in text.chars() {
-        n = if c == ' ' || c == '\n' || c == '\t' { 0 } else { n + 1 };
+    for &b in text.as_bytes() {
+        // (a byte 10xxxxxx continues a character)
+        n = if matches!(b, b' ' | b'\n' | b'\t') { 0 } else { n + usize::from(b & 0xC0 != 0x80) };
         longest = longest.max(n);
     }
     if longest <= MAX_DIGITS {
@@ -203,8 +204,10 @@ pub fn tokenize_full(text: &str, indic: bool, spaced: bool) -> Vec<Tok> {
 /// `tokenize_full`; with `index` a subscript digit after a letter belongs to the word (PIE h₂, Sumerian e₂).
 pub fn tokenize_marks(text: &str, indic: bool, spaced: bool, index: bool) -> Vec<Tok> {
     let chars: Vec<char> = text.chars().collect();
-    let mut out = Vec::new();
+    let mut out = Vec::with_capacity(chars.len() / 3 + 4);
     let mut i = 0;
+    // `text[at.1..]` starts with character number `at.0`
+    let mut at = (0usize, 0usize);
     while i < chars.len() {
         let c = chars[i];
         // a clitic written with a leading apostrophe ('s morgens, 't, 'em) stays one token
@@ -229,8 +232,11 @@ pub fn tokenize_marks(text: &str, indic: bool, spaced: bool, index: bool) -> Vec
                     break;
                 }
             }
-            let w: String = chars[start..i].iter().map(|&c| if c == '’' { '\'' } else { c }).collect();
-            out.push(Tok::Word(w));
+            let bytes = |a: usize, b: usize| chars[a..b].iter().map(|c| c.len_utf8()).sum::<usize>();
+            let from = at.1 + bytes(at.0, start);
+            at = (i, from + bytes(start, i));
+            let w = &text[from..at.1];
+            out.push(Tok::Word(if w.contains('’') { w.replace('’', "'") } else { w.to_string() }));
         } else if c.is_ascii_digit() {
             let start = i;
             i += 1;
@@ -436,7 +442,7 @@ pub fn spell_minus(text: &str, lang: crate::Lang) -> std::borrow::Cow<'_, str> {
 
 /// Words for 1/2, 1/3, 1/4, 3/4 (`½ ⅓ ¼ ¾`): only languages whose fraction words are certain; elsewhere the text is
 /// left as it is.
-fn fraction_words(lang: crate::Lang, n: u8, d: u8) -> Option<&'static str> {
+pub(crate) fn fraction_words(lang: crate::Lang, n: u8, d: u8) -> Option<&'static str> {
     use crate::Lang::*;
     let k = (n, d);
     Some(match (lang.base(), k) {
@@ -446,7 +452,7 @@ fn fraction_words(lang: crate::Lang, n: u8, d: u8) -> Option<&'static str> {
         (Es | EsLa, (1, 2)) => "un medio", (Es | EsLa, (1, 3)) => "un tercio", (Es | EsLa, (1, 4)) => "un cuarto", (Es | EsLa, (3, 4)) => "tres cuartos",
         (It, (1, 2)) => "un mezzo", (It, (1, 3)) => "un terzo", (It, (1, 4)) => "un quarto", (It, (3, 4)) => "tre quarti",
         (Pt, (1, 2)) => "um meio", (Pt, (1, 3)) => "um terço", (Pt, (1, 4)) => "um quarto", (Pt, (3, 4)) => "três quartos",
-        (Nl, (1, 2)) => "een half", (Nl, (1, 3)) => "een derde", (Nl, (1, 4)) => "een kwart", (Nl, (3, 4)) => "drie kwart",
+        (Nl, (1, 2)) => "een half", (Nl, (1, 3)) => "een derde", (Nl, (1, 4)) => "een kwart", (Nl, (3, 4)) => "driekwart",
         (Pl, (1, 2)) => "jedna druga", (Pl, (1, 3)) => "jedna trzecia", (Pl, (1, 4)) => "jedna czwarta", (Pl, (3, 4)) => "trzy czwarte",
         (Cs, (1, 2)) => "jedna polovina", (Cs, (1, 3)) => "jedna třetina", (Cs, (1, 4)) => "jedna čtvrtina", (Cs, (3, 4)) => "tři čtvrtiny",
         (Ru, (1, 2)) => "одна вторая", (Ru, (1, 3)) => "одна третья", (Ru, (1, 4)) => "одна четвёртая", (Ru, (3, 4)) => "три четвёртых",
@@ -486,7 +492,7 @@ fn numero_word(lang: crate::Lang) -> Option<&'static str> {
 /// `§ 5`, `n° 5` (fr/it/es/pt), en `No. 5` and `St. John` (saint). Each only where the language has the word, and only
 /// in the shapes below; everything else is returned unchanged.
 pub fn spell_symbols(text: &str, lang: crate::Lang) -> std::borrow::Cow<'_, str> {
-    if !text.contains(['½', '¼', '¾', '⅓', '/', '§', '°', 'º', '.']) {
+    if !text.contains(['½', '¼', '¾', '⅓', '/', '§', '°', 'º']) && !(lang.base() == crate::Lang::En && (text.contains("o. ") || text.contains("St. "))) {
         return text.into();
     }
     let chars: Vec<char> = text.chars().collect();
@@ -511,6 +517,17 @@ pub fn spell_symbols(text: &str, lang: crate::Lang) -> std::borrow::Cow<'_, str>
             _ => None,
         };
         if let Some((n, d)) = uni {
+            // nl a whole number written against the sign: 29¾ = negenentwintig en driekwart
+            if lang.base() == crate::Lang::Nl && prev.is_some_and(|p| p.is_ascii_digit()) {
+                if let Some(w) = fraction_words(lang, n, d) {
+                    out.push_str(" en ");
+                    out.push_str(w);
+                    out.push(' ');
+                    changed = true;
+                    i += 1;
+                    continue;
+                }
+            }
             if let Some(w) = fraction_words(lang, n, d).filter(|_| prev_free && !mixed) {
                 out.push(' ');
                 out.push_str(w);

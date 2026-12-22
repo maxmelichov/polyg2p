@@ -28,11 +28,13 @@ fn readings_main(lang: &str, args: &[String]) {
 /// `^` start, `[` rise, `]` fall, `#` accent phrase boundary, `_` pause, `$` end).
 /// `g2p ja-words [--data DIR]`: the word chain after the accent passes, one word per tab-separated
 /// field `surface/pron/accent/morae/chain flag` (for checking against Open JTalk).
+/// `g2p ja-morphs`: the dictionary route's words before the later passes, `surface/feature`; `g2p ja-entries`: one word per
+/// line in, its dictionary entries out, `cost/feature` (both for tools/train_ja_poly.py).
 /// The Japanese engine, or exit 2 naming the missing or bad dictionary file: without it `ja` would
 /// write empty lines.
 fn japanese_or_exit(g: &polyg2p::G2p) -> &polyg2p::ja::Japanese {
     g.japanese_status().unwrap_or_else(|why| {
-        eprintln!("g2p: Japanese needs the Open JTalk dictionary as ja-dic/ in --data DIR: {why}");
+        eprintln!("g2p: Japanese needs the Open JTalk dictionary as ja-dic/ in --data DIR (`python -m polyg2p fetch-ja --data DIR` downloads it): {why}");
         std::process::exit(2)
     })
 }
@@ -44,10 +46,17 @@ fn ja_main(mode: &str, args: &[String]) {
     let mut out = BufWriter::new(io::stdout().lock());
     for line in io::stdin().lock().split(b'\n') {
         let line = String::from_utf8_lossy(&line.unwrap()).trim_end_matches('\r').to_string();
+        let text = polyg2p::text_pass(&line, polyg2p::Lang::Ja);
         let r = if mode == "ja-kana" {
-            ja.prosody_kana(&line)
+            ja.prosody_kana(&text)
+        } else if mode == "ja-morphs" {
+            ja.morphs(&line).iter().map(|(s, f)| format!("{s}/{f}")).collect::<Vec<_>>().join("\t")
+        } else if mode == "ja-entries" {
+            ja.entries(&line).iter().map(|(f, c)| format!("{c}/{f}")).collect::<Vec<_>>().join("\t")
+        } else if mode == "ja-pos" {
+            ja.words(&text).iter().map(|w| format!("{}/{}/{}", w.pos, w.kind, w.base)).collect::<Vec<_>>().join("\t")
         } else {
-            ja.words(&line).iter().map(|w| format!("{}/{}/{}/{}/{}", w.string, w.pron, w.acc, w.mora_size, w.chain_flag)).collect::<Vec<_>>().join("\t")
+            ja.words(&text).iter().map(|w| format!("{}/{}/{}/{}/{}", w.string, w.pron, w.acc, w.mora_size, w.chain_flag)).collect::<Vec<_>>().join("\t")
         };
         writeln!(out, "{r}").unwrap();
     }
@@ -136,7 +145,7 @@ fn main() {
     if let Some(m) = args.get(1).filter(|m| m.starts_with("rules-")) {
         return rules_main(m, &args[2..]);
     }
-    if let Some(m @ ("ja-kana" | "ja-words")) = args.get(1).map(String::as_str) {
+    if let Some(m @ ("ja-kana" | "ja-words" | "ja-pos" | "ja-morphs" | "ja-entries")) = args.get(1).map(String::as_str) {
         return ja_main(m, &args);
     }
     if let Some(l) = args.get(1).and_then(|a| a.strip_suffix("-readings")) {

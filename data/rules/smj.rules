@@ -4,8 +4,9 @@
 // Sources: Wikipedia "Lule Sámi", "Pite Sámi" (letter values, quantities), Wiktionary number list, Chan, Numeral Systems.
 name = Lule Sámi
 script = Latn
-status = unmeasured
+status = indicative
 minus = minus
+gold = nelex_smj // tools/cldf_gold.py
 
 [classes]
 v = a á e i o u y å ä æ ö ø

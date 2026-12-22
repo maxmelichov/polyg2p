@@ -307,6 +307,10 @@ const PT: UnitLang = UnitLang {
 
 const CA: UnitLang = UnitLang {
     units: &[
+        "kB=kilobyte,kilobytes",
+        "MB=megabyte,megabytes",
+        "GB=gigabyte,gigabytes",
+        "TB=terabyte,terabytes",
         "km/h=quilòmetre per hora,quilòmetres per hora",
         "km=quilòmetre,quilòmetres",
         "m=metre,metres",
@@ -337,6 +341,12 @@ const CA: UnitLang = UnitLang {
 
 const EO: UnitLang = UnitLang {
     units: &[
+        "km/h=kilometro en horo,kilometroj en horo",
+        "m/s=metro en sekundo,metroj en sekundo",
+        "kB=kilobitoko,kilobitokoj",
+        "MB=megabitoko,megabitokoj",
+        "GB=gigabitoko,gigabitokoj",
+        "TB=terabitoko,terabitokoj",
         "km=kilometro,kilometroj",
         "m=metro,metroj",
         "cm=centimetro,centimetroj",
@@ -393,6 +403,10 @@ fn ro_forms(num: &str, forms: usize) -> usize {
 
 const RO: UnitLang = UnitLang {
     units: &[
+        "kB=kilobait,kilobaiți,de kilobaiți",
+        "MB=megabait,megabaiți,de megabaiți",
+        "GB=gigabait,gigabaiți,de gigabaiți",
+        "TB=terabait,terabaiți,de terabaiți",
         "km/h=kilometru pe oră,kilometri pe oră,de kilometri pe oră",
         "km=kilometru,kilometri,de kilometri",
         "m=metru,metri,de metri",
@@ -442,6 +456,6 @@ const RO: UnitLang = UnitLang {
         "MWh=megavat oră,megavați oră,de megavați oră",
     ],
     range: "până la",
-    times: "",
+    times: "pe",
     form: ro_forms,
 };

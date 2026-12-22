@@ -4,9 +4,15 @@
 //! * the inherent vowel is `ʌ` (written `ə` unstressed, like espeak); no vowel length in the output;
 //!   `ऐ औ` are `ʌi ʌu`, `ऋ` is `ri`;
 //! * `च छ ज झ` are the affricates `ts tsʰ dz dzʱ`; `श ष स` are all `s`; `व` is `w` (`b` after a nasal);
-//! * no medial schwa deletion (`रचना rʌtsʌna`); the final schwa is dropped after a vowel or after a
-//!   single consonant and kept after a conjunct (measured on the 2 329-word Wiktionary list:
-//!   after a vowel sign 354 dropped / 66 kept, after cons+schwa 173 / 13, after a cluster 38 / 96);
+//! * the final schwa is dropped after a vowel or after a single consonant and kept after a conjunct
+//!   (measured on the 2 329-word Wiktionary list: after a vowel sign 354 dropped / 66 kept, after
+//!   cons+schwa 173 / 13, after a cluster 38 / 96);
+//! * case markers and postpositions are written attached (`नेपालको`, `उनले`, `घरमा`, `-हरूलाई`): they
+//!   are split off first, the stem loses its final schwa as a free word does (`nepalko`, not `nepaləko`)
+//!   and keeps the stress; the markers are unstressed clitics;
+//! * medial schwa deletion in VC_CV, right to left as in Hindi (`तरकारी tʌrkari`, `मतदान`, `सगरमाथा`),
+//!   with Nepali's difference that a schwa before a word-final open CV stays (`रचना rʌtsʌna`,
+//!   `जनता dzʌnʌta`, `कपडा`), where Hindi drops it (rəcnaː, jəntaː);
 //! * `न्` and `ं` assimilate to the place of a following stop (`झन्डा dzʰʌɳɖa`).
 
 use std::sync::OnceLock;
@@ -103,8 +109,8 @@ fn tagger() -> &'static LetTag {
     T.get_or_init(|| LetTag::from_static(include_bytes!("../data/ne.ltag")))
 }
 
-/// One word: the tagger's reading, or the rules for a word with a letter the tagger does not know.
-pub fn word(lw: &str) -> String {
+/// One stem: the tagger's reading, or the rules for a word with a letter the tagger does not know.
+fn read_stem(lw: &str) -> String {
     let w: String = lw.chars().filter(|c| !matches!(c, '\u{200C}' | '\u{200D}' | '-' | '‐' | '\'' | '·')).collect();
     let ph = if w.chars().count() < 2 { None } else { tagger().read(&w) };
     let Some(ph) = ph else { return rules(lw) };
@@ -162,6 +168,26 @@ fn rules(lw: &str) -> String {
             keep[i] = false;
         }
     }
+    // medial VC_CV deletion, right to left, never in the first syllable and never straight after a written
+    // conjunct; a schwa whose following C V ends the word stays (रचना, जनता keep it; तरकारी, मतदान lose it)
+    for i in (1..n.saturating_sub(1)).rev() {
+        if u[i] != U::Inh || !keep[i] || !matches!(u[i - 1], U::C { .. }) || !(0..i).any(|j| nuc(&u, &keep, j)) {
+            continue;
+        }
+        if i >= 2 && u[i - 2] == U::Vir {
+            continue;
+        }
+        let vc_cv = matches!(u.get(i + 1), Some(U::C { .. }))
+            && match u.get(i + 2) {
+                Some(U::V(_)) => true,
+                Some(U::Inh) => keep[i + 2],
+                _ => false,
+            };
+        let final_cv = u.get(i + 3..).unwrap_or(&[]).iter().all(|x| matches!(x, U::Anu | U::Cand | U::Vis));
+        if vc_cv && !final_cv {
+            keep[i] = false;
+        }
+    }
     let mut segs: Vec<Seg> = Vec::new();
     for i in 0..n {
         match &u[i] {
@@ -176,6 +202,13 @@ fn rules(lw: &str) -> String {
                             ph = cons(*off, *nukta).trim_end_matches('ʰ').to_string();
                         }
                     }
+                }
+                // ज्ञ is ɡj (ज्ञान ɡjan)
+                if *off == 0x1C && !*nukta && i + 2 < n && u[i + 1] == U::Vir && matches!(u[i + 2], U::C { off: 0x1E, .. }) {
+                    ph = "ɡ".into();
+                }
+                if *off == 0x1E && i >= 2 && u[i - 1] == U::Vir && matches!(u[i - 2], U::C { off: 0x1C, nukta: false }) {
+                    ph = "j".into();
                 }
                 // ट ठ ड after स् are dental in loans (इस्टोनिया istonija)
                 if matches!(*off, 0x1F | 0x20 | 0x21) && i >= 2 && u[i - 1] == U::Vir && matches!(u[i - 2], U::C { off: 0x38, .. }) {
@@ -228,6 +261,41 @@ fn rules(lw: &str) -> String {
     segs.iter().map(|s| s.ph.as_str()).collect()
 }
 
+/// Case markers and postpositions written attached to the noun, with their own unstressed reading.
+/// `बाट सँग तिर भित्र` keep their final schwa (baʈə, sə̃ɡə).
+const CLITICS: &[(&str, &str)] = &[
+    ("लाई", "lai"), ("बाट", "baʈə"), ("देखि", "dekʰi"), ("सम्म", "səmmə"), ("सँग", "sə̃ɡə"), ("संग", "səŋɡə"),
+    ("भन्दा", "bʰənda"), ("तिर", "tiɾə"), ("भित्र", "bʰitɾə"), ("माथि", "matʰi"), ("पछि", "pət͡sʰi"),
+    ("द्वारा", "dwaɾa"), ("जस्तो", "d͡zəsto"), ("जस्तै", "d͡zəstʌi"), ("हरू", "həɾu"), ("हरु", "həɾu"),
+    ("को", "ko"), ("का", "ka"), ("की", "ki"), ("ले", "le"), ("मा", "ma"),
+];
+
+pub fn word(lw: &str) -> String {
+    let mut stem = lw;
+    let mut tail: Vec<&str> = Vec::new();
+    'strip: loop {
+        for (sfx, ph) in CLITICS {
+            if let Some(st) = stem.strip_suffix(sfx) {
+                // the stem must be a word of its own: it has a consonant or vowel and does not end in a
+                // virama or a bare vowel sign of a split letter (शर्मा is not शर् + मा)
+                let ok = st.chars().last().is_some_and(|c| c != '\u{094D}' && c != '\u{093C}')
+                    && st.chars().any(|c| matches!(c as u32, 0x0905..=0x0939));
+                if ok {
+                    tail.push(ph);
+                    stem = st;
+                    continue 'strip;
+                }
+            }
+        }
+        break;
+    }
+    let mut out = read_stem(stem);
+    for ph in tail.iter().rev() {
+        out.push_str(ph);
+    }
+    out
+}
+
 #[cfg(test)]
 mod tests {
     use crate::{G2p, Lang};
@@ -253,6 +321,24 @@ mod tests {
             ("अठ्ठाइस", "ˈʌʈʈʰais"),
         ] {
             assert_eq!(p(w), e, "{w}");
+        }
+    }
+
+    /// An attached case marker or postposition is split off: the stem is read as a free word (its final schwa goes,
+    /// it keeps the stress) and the marker is an unstressed clitic.
+    #[test]
+    fn attached_markers() {
+        for (w, e) in [("कलमले", "kˈʌləmle"), ("बजारहरूमा", "bˈʌʣaɾhəɾuma"), ("घरमा", "ɡʰˈʌɾma"), ("शर्मा", "sˈʌɾma")] {
+            assert_eq!(p(w), e, "{w}");
+        }
+    }
+
+    /// The letter rules (used for a word with a letter the tagger does not know): medial VC_CV deletion, a schwa
+    /// before a word-final open CV stays, ज्ञ is ɡj.
+    #[test]
+    fn letter_rules() {
+        for (w, e) in [("सरकार", "sˈʌɾkaɾ"), ("मतदान", "mˈʌtdan"), ("जनता", "ʣˈʌnəta"), ("गर्छ", "ɡˈʌɾʦʰə"), ("ज्ञान", "ɡjˈan")] {
+            assert_eq!(crate::fold::fold(&super::rules(w)), e, "{w}");
         }
     }
 

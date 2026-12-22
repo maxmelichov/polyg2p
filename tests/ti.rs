@@ -93,10 +93,9 @@ fn numbers_are_read() {
                    ("3.141", "ሰለስተ ነጥቢ ሓደ ኣርባዕተ ሓደ"), ("1.609", "ሓደ ነጥቢ ሽድሽተ ዜሮ ትሽዓተ"), ("10.000", "ዓሰርተ ሽሕ")] {
         assert_eq!(g.phonemize(n, Lang::Ti), g.phonemize(w, Lang::Ti), "{n}");
     }
-    for s in ["абв", "ሰላም ="] {
-        let got = g.phonemize(s, Lang::Ti);
-        assert!(got.is_empty() || got == "sɐlam", "{s} -> {got}");
-    }
+    assert_eq!(g.phonemize("ሰላም =", Lang::Ti), "sɐlam");
+    // a word of another script is read by its own language
+    assert_eq!(g.phonemize("Москва", Lang::Ti), g.phonemize("Москва", Lang::Ru).trim_end_matches('.'));
 }
 
 #[test]

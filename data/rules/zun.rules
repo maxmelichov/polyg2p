@@ -9,9 +9,10 @@
 name = Zuni
 script = Latn
 thousands = ,
-status = unmeasured
+status = indicative
 apostrophe = ʼ
 typed = 7:ʔ
+gold = johansson_zun // tools/cldf_gold.py
 
 [classes]
 V = a e i o u aː eː iː oː uː
@@ -72,7 +73,14 @@ chʼ > t͡ʃʼ
 kʼ > kʼ
 kʼ > cʼ / _[iea]
 kʼy > cʼ
-kkʼy > cʼ
+// long ejectives: a doubled letter is a long consonant (Wikipedia "Zuni phonology": all consonants occur long)
+kkʼy > cːʼ
+kkʼ > kːʼ
+kkʼ > cːʼ / _[iea]
+kkʼw > kʷːʼ
+ttʼ > tːʼ
+ttsʼ > t͡sːʼ
+cchʼ > t͡ʃːʼ
 kyʼ > cʼ
 kʼw > kʷʼ
 kwʼ > kʷʼ

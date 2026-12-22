@@ -3,7 +3,8 @@
 The gold is a narrow transcription of the stressed word (akanne and jakanne applied), the headword is not
 stressed, so the score includes how well the module's stress guess matches. Folded: dental/alveolar
 marks, the tie bars, ɫ/l, ɣ/ɦ/h, ʐ ʂ vs ʒ ʃ (hushers are hard in Belarusian), ɑ a, ɐ a, ɛ e,
-the affricate series, vowel length marks and stress. Palatalisation (ʲ) is kept.
+the affricate series, vowel length marks and stress. Palatalisation (ʲ) is kept, but not on д т before a soft н: the two references
+disagree (дні is dnʲi in all 42 such WikiPron entries and dʲnʲi in all of BelG2P).
 """
 import re
 import unicodedata
@@ -27,4 +28,5 @@ def collapse(s):
         s = s.replace(a, b)
     for a, b in (("ts", "ʦ"), ("tʂ", "ʧ"), ("dz", "ʣ"), ("dʐ", "ʤ")):
         s = s.replace(a, b)
+    s = re.sub("([dt])ʲ(?=nʲ)", r"\1", s)
     return re.sub(r"(.)\1", r"\1", s)  # the gold simplifies geminates (аддаваць adavatsʲ)

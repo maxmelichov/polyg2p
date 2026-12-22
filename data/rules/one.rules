@@ -9,8 +9,9 @@
 name = Oneida
 script = Latn
 thousands = ,
-status = unmeasured
+status = indicative
 apostrophe = ʼ
+gold = johansson_one // tools/cldf_gold.py
 
 [classes]
 V = a e i o u ʌ̃ ũ aː eː iː oː uː ʌ̃ː ũː

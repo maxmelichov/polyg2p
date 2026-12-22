@@ -236,3 +236,13 @@ $ = डॉलर
 £ = पाउंड
 ¥ = येन
 ° = डिग्री
+
+[units]
+// words: no source found for this language, borrowed: the Hindi words (Unicode CLDR, hi)
+km = किलोमीटर
+m = मीटर
+cm = सेंटीमीटर
+mm = मिलीमीटर
+kg = किलोग्राम
+g = ग्राम
+l = लीटर

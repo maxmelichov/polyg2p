@@ -1,7 +1,11 @@
 # Rajasthani (`raj`)
 
-Rule file `data/rules/raj.rules`, Devanagari. Status: **unmeasured**: there is no public pronunciation list for it, and
-espeak-ng has no voice. Marwari-based written language (alias `mwr`).
+Rule file `data/rules/raj.rules`, Devanagari. Marwari-based written language (alias `mwr`).
+
+**Score.** Reference: Wiktionary's transcriptions of Marwari (evaluation only) and the ASJP list (CC BY 4.0; no length, tone or aspiration)
+with Wiktionary's spelling, joined by meaning (`tools/concept_gold.py`), so some pairs are different words or forms. Only 12 words, too few
+to keep some apart: all were seen while the rules were checked. 11 of the 12 are read as the reference has them after the folds of
+`tools/collapse_raj.py`.
 
 * The inherent vowel `ə` is dropped at the end after one consonant or a cluster a syllable can end with, and between
   VC and CV from the right, the same rule as Hindi.

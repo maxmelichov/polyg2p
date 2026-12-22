@@ -340,7 +340,7 @@ def main():
         return e
     ex_pool = cached(a.pool + str(os.path.getmtime(a.pool)), pool_fn) if a.pool else Ex()
     ex_hard, hard_items = cases(os.path.join(ROOT, "tests", "en_homograph_dev.tsv"), table, a.data)
-    ex_ewt, _ = cases("/mnt/data30/g2p_eval_1128/r2/sets/dev_ewt.tsv", table, a.data)
+    ex_ewt, _ = cases(os.environ.get("G2P_DEV_EWT", "eval/dev_ewt.tsv"), table, a.data)
     for e in (ex_hard, ex_ewt):
         e.x = featurize(a.arch, NB, list(zip(e.units, e.t))); hard_targets(e)
     ex_hard.init_arr = np.array(ex_hard.init)

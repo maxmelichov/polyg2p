@@ -96,6 +96,9 @@ const V: &str = "aeiouɛɔɪʊʏyø";
 
 /// Is `w` an acronym to spell out? (all caps, 2–5 letters, not pronounceable as a word)
 pub fn is_acronym(w: &str) -> bool {
+    if !w.chars().find(|&c| crate::chars::letter(c)).is_some_and(|c| c.is_ascii_uppercase()) {
+        return false;
+    }
     let letters: Vec<char> = w.chars().filter(|c| c.is_alphabetic()).collect();
     let n = letters.len();
     if !(2..=5).contains(&n) || !letters.iter().all(|c| c.is_ascii_uppercase()) {
@@ -126,6 +129,17 @@ pub fn is_acronym(w: &str) -> bool {
         return !CODAS.contains(&coda.as_str());
     }
     false
+}
+
+/// A short symbol written in mixed case with no vowel letter (pH, dB): it cannot be read as a word of any
+/// language, so it is spelled.
+pub fn is_mixed_case_symbol(w: &str) -> bool {
+    let n = w.chars().count();
+    (2..=4).contains(&n)
+        && w.chars().all(|c| c.is_ascii_alphabetic())
+        && w.chars().skip(1).any(|c| c.is_ascii_uppercase())
+        && w.chars().any(|c| c.is_ascii_lowercase())
+        && !w.chars().any(|c| "aeiouyAEIOUY".contains(c))
 }
 
 /// Two-consonant word endings that read as a syllable coda (FARC, USP, AIDS).
@@ -229,7 +243,13 @@ fn cyrillic_letter(c: char, uk: bool) -> Option<&'static str> {
 /// Replace the Cyrillic acronyms of a ru/uk line by their letter names (see `cyrillic_acronym`). A line with no
 /// lower-case letter is shouted text: only vowelless tokens are spelled. A token joined to a hyphen/apostrophe is
 /// left alone.
-pub fn spell_cyrillic_acronyms(text: &str, lang: Lang) -> String {
+pub fn spell_cyrillic_acronyms(text: &str, lang: Lang) -> std::borrow::Cow<'_, str> {
+    // an acronym starts with two capitals
+    let capital = |c: char| matches!(c, '\u{0400}'..='\u{042F}') || c > '\u{045F}' && c.is_uppercase();
+    let mut before = false;
+    if !text.chars().any(|c| std::mem::replace(&mut before, capital(c)) && before) {
+        return text.into();
+    }
     let shouted = !text.chars().any(|c| c.is_lowercase());
     let chars: Vec<char> = text.chars().collect();
     let mut out = String::with_capacity(text.len() * 2);
@@ -253,5 +273,5 @@ pub fn spell_cyrillic_acronyms(text: &str, lang: Lang) -> String {
         };
         out.push_str(&spelled.unwrap_or(w));
     }
-    out
+    out.into()
 }

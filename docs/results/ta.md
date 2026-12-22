@@ -7,8 +7,10 @@ Rules only (`src/ta.rs` on `src/indic.rs`). Notation is espeak-ng's (`ʌ aː i i
 * The pulli is written, so there is no schwa deletion: every inherent `ʌ` is read.
 * The stops `க ச ட த ப` have no voiced letters. Voiceless: word-initially, doubled (`பாட்டு paːʈːʉ`), before a
   pulli + consonant (`கட்சி kʌʈtʃi`), word-finally (`ஆட் aːʈ`), after another stop or `ற்`. Voiced after a
-  vowel, a nasal or a liquid / glide (`அகம் ʌɡʌm`, `பாம்பு paːmbʉ`, `அவர்கள் ʌʋʌɾɡʌɭ`). `ச` stays `tʃ`
-  between vowels (the gold) and voices only after `ஞ்` (`dʒ`).
+  vowel, a nasal or a liquid / glide (`அகம் ʌɡʌm`, `பாம்பு paːmbʉ`, `அவர்கள் ʌʋʌɾɡʌɭ`). `ச` is `tʃ` only
+  after a stop or `ற்`, doubled or before a stop; `dʒ` after `ஞ்`; `s` word-initially and between vowels
+  (`அரசு ʌɾʌsʉ`, `சொல் sol`), as in standard spoken Tamil. The Wiktionary gold writes `tʃ` there, so the
+  word scores below count these as errors.
 * `ற` is `r` (`ற்ற` `rː`), `ர` `ɾ`; `ந` is dental `n̪`, `ன` `n`; `ஃப ஃஜ` are `f z`.
 * Stress on the first syllable (espeak also writes secondary stress; not written here).
 

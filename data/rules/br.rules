@@ -3,6 +3,7 @@
 // final b d g z zh j are voiceless, final v is w, zh = z.
 // Sources: Wikipedia "Breton language" (phonology, table of letters and dialects).
 // Vowels before n in the same word are slightly nasal in all dialects; this is not written, only ñ gives a nasal vowel.
+// dot: Unicode CLDR, common/annotations (Unicode License v3)
 name = Breton
 alias = bre br-fr
 script = Latn
@@ -10,6 +11,7 @@ gold = bre_latn_broad
 status = indicative
 decimal = skej
 minus = nemet
+dot = pik
 
 [classes]
 V = a e i o u y â ê î ô û ù ü é è

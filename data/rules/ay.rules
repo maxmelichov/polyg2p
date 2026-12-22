@@ -7,10 +7,11 @@
 name = Aymara
 alias = aym ayr ayc ay-bo ay-pe
 script = Latn
-status = unmeasured
+status = indicative
 apostrophe = ʼ
 decimal = koma
 minus = minusu
+gold = johansson_ay // tools/cldf_gold.py
 
 [classes]
 V = a e i o u aː eː iː oː uː
@@ -141,3 +142,13 @@ initial
 & = ukhamaraki
 € = euro
 $ = dólar
+
+[units]
+// words: no source found for this language, borrowed: the Spanish words in the three-vowel spelling
+km = kilumitru
+m = mitru
+cm = sintimitru
+mm = milimitru
+kg = kilugramu
+g = gramu
+l = litru

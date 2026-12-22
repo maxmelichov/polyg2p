@@ -2,6 +2,7 @@
 // Sources: Wikipedia "Tongan language" (alphabet, phonology, phonotactics, stress); omniglot.com, numbers in Tongan.
 // The spelling with fakauʻa and toloi is phonemic. Every vowel is a syllable (no diphthongs); the stress is on the last vowel
 // when it is long, else on the one before it. An acute on the last vowel (the definitive accent, falé) moves the stress there.
+// dot: Unicode CLDR, common/annotations (Unicode License v3)
 name = Tongan
 unit_first = yes
 alias = ton to-to tonga
@@ -12,6 +13,7 @@ apostrophe = ʻ
 decimal = poini
 thousands = ,
 minus = toʻo
+dot = toti
 
 [classes]
 V = a e i o u ā ē ī ō ū á é í ó ú

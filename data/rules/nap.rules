@@ -266,3 +266,13 @@ $ = dollare
 @ = chiocciola
 ° = grade
 = = eguale a
+
+[units]
+// words: no source found for this language, borrowed: the Italian words
+km = chilometro, chilometri
+m = metro, metri
+cm = centimetro, centimetri
+mm = millimetro, millimetri
+kg = chilo, chili
+g = grammo, grammi
+l = litro, litri

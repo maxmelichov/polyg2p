@@ -5,6 +5,7 @@
 // after a sonorant (аннепе anneˈbe). Words with б г д ж з ф ц щ о ё are Russian loans, read as written.
 // Stress: the last full vowel, else the first syllable (ӑ ӗ are reduced). Palatal consonants are written only where the
 // spelling has ь. Numbers: Unicode CLDR rbnf and the article above.
+// dot: Unicode CLDR, common/annotations (Unicode License v3)
 name = Chuvash
 alias = chv cv-ru
 script = Cyrl
@@ -12,6 +13,7 @@ gold = wikt_cv
 status = indicative
 decimal = пӗтӗм
 minus = минус
+dot = пӑнчӑ
 
 [classes]
 L = а ӑ е ё ӗ и о у ӳ ы э ю я
@@ -107,6 +109,13 @@ $ = доллар
 № = номер
 
 [units]
+km = километр
+m = метр
+cm = сантиметр
+mm = миллиметр
+kg = килограмм
+g = грамм
+l = литр
 км = километр
 м = метр
 см = сантиметр

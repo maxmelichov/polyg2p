@@ -8,13 +8,17 @@
 name = Sogdian
 script = Latn
 thousands = ,
-status = unmeasured
+status = indicative
+gold = iecor_sog // tools/cldf_gold.py
 
 [classes]
 VL = aː eː iː oː uː ai̯ au̯ eːʳ
 
 [pre]
 - > 0
+// letters that look the same: ǝ (turned e), ϑ
+ǝ > ə
+ϑ > θ
 
 [map]
 a > a

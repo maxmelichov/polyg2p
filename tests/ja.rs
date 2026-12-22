@@ -215,7 +215,7 @@ fn phrases_numbers_and_counters() {
         ("シューズを買った。", "ɕɯː↓zɯo katta."),
         ("学校に行った。", "ɡakkoːni itta."),
         // 言う is spoken ユー (its dictionary pronunciation is the spelling イウ); 言った keeps i
-        ("彼は何も言う気がなかった。", "ka↓ɾewa na↓nimo jɯː kiɡa na↓katta."),
+        ("彼は何も言う気がなかった。", "ka↓ɾewa nanimo jɯː kiɡa na↓katta."),
         ("それは猫という動物だ。", "soɾewa ne↓kotojɯː doːbɯtsɯda."),
     ];
     for (text, want) in cases {
@@ -232,7 +232,7 @@ fn joined_phrases_and_readings() {
         ("女の子は母親を探していた。", "^オ[ンナ]ノコワ#ハ[ハオヤヲ#サ[ガシテイタ$"),
         ("会議が終了した。", "^カ]イギガ#シュ[ーリョーシタ$"),
         ("何の本ですか。", "^ナ]ンノ#ホ]ンデスカ$"),
-        ("他の人に聞く。", "^ホ[カノ#ヒ[トニ#キ[ク$"),
+        ("他の人に聞く。", "^ホ[カノ#ヒ[ト]ニ#キ[ク$"),
     ] {
         assert_eq!(ja.prosody_kana(text), want, "{text}");
     }

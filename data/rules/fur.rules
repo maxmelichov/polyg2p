@@ -183,3 +183,13 @@ il la i lis un une di dal de des dai a al ae ai e o in tal te inte par cun che s
 + = plui
 € = euros
 $ = dolars
+
+[units]
+// words: Wiktionary (en, fr, ru), the translations of kilogram, kilometre, centimetre, metre, gram, litre
+km = chilometri, chilometris
+m = metri, metris
+cm = centimetri, centimetris
+mm = milimetri, milimetris
+kg = chilo, chilos
+g = gram, grams
+l = litri, litris

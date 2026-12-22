@@ -20,7 +20,7 @@ ejective	ጸሎት	sʼəlot
 ejective	ፀሐይ	sʼəhaj
 ejective-affricate	ጨው	ʧʼəw
 affricate	ቸር	ʧər
-affricate	ጀመረ	ʤəmərə
+affricate	ጀመረ	ʤəmːərə
 palatal	ሻይ	ʃaj
 palatal	ዠ	ʒə
 palatal-nasal	ኛ	ɲa
@@ -147,10 +147,10 @@ clock	3:30	sost səlasa
 number-range	1-2	and hulət
 number-list	3፣4	sost, arat
 number-decimal	3.14	sost nətʼb and arat
-number-date-slashes	12/03/2021	asra hulət zero sost hulət ʃih haja and
+number-date-slashes	12/03/2021	asra hulət marʧ hulət ʃih haja and
 symbol	30° ነው	səlasa diɡri nəw
-symbol-skipped	2+2=4	hulət hulət arat
-other-script-skipped	ሰላም привет ዓለም	səlam aləm
+symbol-skipped	2+2=4	hulət sidəmər hulət ɨkul arat
+other-script-read	ሰላም привет ዓለም	səlam prʲˈivʲɪt aləm
 other-script-skipped	Ω-19 ነው	asra zətʼəɲ nəw
 apostrophe-deleted	የ'ሰላም' ጽሑፍ	jəsəlam sʼɨhuf
 hyphen-word-boundary	ሥነ-ሥርዓት	sɨnə sɨrat
@@ -158,8 +158,8 @@ hyphen-word-boundary	ሰላም - ዓለም	səlam aləm
 dash-comma	ሰላም — ዓለም	səlam, aləm
 no-bare-mark	። ሰላም	səlam
 no-bare-mark	- ' ። ?	
-no-bare-mark	привет. ሰላም	səlam
-no-bare-mark	ሰላም привет። ዓለም	səlam. aləm
+no-bare-mark	привет. ሰላም	prʲˈivʲɪt. səlam
+no-bare-mark	ሰላም привет። ዓለም	səlam prʲˈivʲɪt. aləm
 no-bare-mark	(ሰላም)	səlam,
 abbreviation-listed	ዓ.ም.	amətə mɨhrət
 abbreviation-listed	ዶ/ር	doktər

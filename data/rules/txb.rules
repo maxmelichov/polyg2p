@@ -1,13 +1,15 @@
 // Tocharian B (Kuchean), in the standard transliteration of the Brahmi script (ñäś, walo, śtwer, kᵤse).
 // Sounds: https://en.wikipedia.org/wiki/Tocharian_languages and https://lrc.la.utexas.edu/eieol/tokol/10 : ā is a, a is ə, ä is ɨ, c tɕ, ś ɕ,
 // ṣ ʃ, ñ ɲ, ly ʎ, ṃ n; the signs for voiced and aspirated stops only occur in Indian words and are read as plain p t k.
+// a is a at the end of a word and in ai au: IE-CoR (github.com/lexibank/iecor, CC BY 4.0).
 // Stress after the lesson: the first syllable in words of two, the second in longer ones.
 // Numbers: https://omniglot.com/language/numbers/tocharian.htm (units after śak "ten" and the tens: śak ṣe 11, ikäṃ piś 25), compared
 // with https://en.wiktionary.org/wiki/Category:Tocharian_B_numerals ; hundreds and thousands follow a unit side by side (an assumption).
 name = Tocharian B
 script = Latn
 thousands = ,
-status = unmeasured
+status = indicative
+gold = iecor_txb // tools/cldf_gold.py
 
 [text]
 \( > 0
@@ -20,6 +22,8 @@ status = unmeasured
 
 [map]
 a > ə
+// at the end the vowel is unstressed, and an unstressed ā is written a (IE-CoR: mīsa misa, mekwa mekwa)
+a > a / _#
 ā > a
 ä > ɨ
 i > i
@@ -28,9 +32,9 @@ u > u
 ū > u
 e > e
 o > o
-ai > əi̯
+ai > ai̯
 āi > ai̯
-au > əu̯
+au > au̯
 āu > au̯
 oy > oi̯ / _{C} | _#
 eu > eu̯
@@ -56,6 +60,7 @@ j > t͡ɕ
 jh > t͡ɕ
 ts > t͡s
 tts > tt͡s
+tsts > tt͡s
 s > s
 ś > ɕ
 ṣ > ʃ

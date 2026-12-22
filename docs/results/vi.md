@@ -46,6 +46,8 @@ i ê; `anh ach` an at̪ (Hue anh ɛɲ), `inh ich` yn yt̪; `ông ong` əwŋ awŋ
 * No tone sandhi and no sentence-level reduction beyond the 40 function syllables.
 * Loanwords and names follow general rules (a stop closes a syllable with sắc, l closes as n, r before a consonant is
   silent) and a list of about 80 respellings (`facebook` phây búc); other English names are read by their letters.
+* A Vietnamese word written without its diacritics (`Nguyen`, `Truong`) is read as the spelling with one vowel marked
+  that makes it a syllable (Nguyên, Trương), before the loanword rules.
 * Acronyms are spelled except for the list in `src/norm.rs`; the gold expands many of them.
 * The gold's Hanoi allophones (`w ŋ͡m`, `k͡p`, palatal glides) are not written, as in espeak.
 * Numbers in the regional variants use the Northern words (`nghìn`, `mốt`), not Southern `ngàn`.

@@ -14,6 +14,8 @@ stop + liquid, `x z` count as two): `puella` pʊˈɛlla, `civitas` kˈɪwɪtas. 
 comes from morphology (`data/la_quantity.txt`, own work): endings (-amus, -arum, -ebat, -ilis, -icus), stems
 with a long vowel (amīc-, fortūn-), and the conjugation of -ere and -imus (`habere` habˈeːrɛ, `capere`
 kˈapɛrɛ). A long stressed penult is written long: `amicus` amˈiːkʊs. Macrons in the text always win.
+Free-standing Roman numerals of two letters or more in standard form (`MMXXIII`, `XIV`) are read as numbers; a
+single letter is an abbreviated first name (`M.` Marcus).
 
 ## Accuracy vs Wiktionary (WikiPron `lat_latn_clas_narrow.tsv`)
 
@@ -61,3 +63,13 @@ This raises both systems, so the WikiPron rows above are not comparable with the
 
 Known gaps: forms whose quantity differs by meaning (`legere` read / they read, `populus`), proper names, and
 function words, which keep their stress in running text (espeak leaves monosyllables like `et`, `in` unstressed).
+
+2026-12-22, later: `gu` before a vowel is ɡw at the start of a word too (guerra, Guinea; WikiPron writes ɡʷ in all 18 such words) and the g of
+an initial gn is silent (gnatus, gnome; n in all 23). The scorer keeps a vowel pair apart where the gold marks a syllable break between
+its vowels, which raises both systems or neither. `--text` weights by a real Latin text instead of the Italian list:
+
+| set | before | now | espeak |
+|---|---|---|---|
+| 559 frequent words, Italian weights | 96.0% | **97.1%** | 97.0% |
+| 1 452 words of the Latin Tatoeba sentences, weighted by count | 100.0% | 100.0% | 99.8% |
+| all 41 851 headwords, uniform | 97.7% | **97.9%** | 95.6% |

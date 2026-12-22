@@ -118,6 +118,7 @@ def main():
     ap.add_argument("--find", help="show dev errors whose word matches this regular expression")
     ap.add_argument("--espeak", help="espeak-ng voice to compare with")
     ap.add_argument("--stress", action="store_true")
+    ap.add_argument("--blind", metavar="RE", help="one more row in which what matches RE counts on neither side, e.g. ː for a spelling without vowel length")
     ap.add_argument("--again", action="store_true", help="score test words that already have a row in tests/locked/LOOKS.tsv")
     a = ap.parse_args()
     rf = os.path.join(RULES, a.code + ".rules")
@@ -175,7 +176,8 @@ def main():
     print(f"[{a.code}] {a.split}: {len(words)} words from {' '.join(os.path.basename(f) for f in files)}")
     report = []
     for name, out in systems.items():
-        for label, f in (("broad", broad), ("lang", lambda s: broad(fold(broad(s))))):
+        lang = lambda s: broad(fold(broad(s)))
+        for label, f in [("broad", broad), ("lang", lang)] + ([("blind", lambda s: re.sub(a.blind, "", lang(s)))] if a.blind else []):
             ok = err = tot = 0
             pairs, bad = collections.Counter(), []
             for w, p in zip(words, out):
@@ -197,6 +199,8 @@ def main():
                     n += 1
                     hit += stress_at(p) in g
             print(f"  {name:8} stress {hit / n:.1%} of {n} words with a mark" if n else f"  {name:8} stress: the gold has no marks")
+            if n:
+                report.append(f"{name} stress {hit / n:.1%} (n {n})")
         if name == "polyg2p" and a.split == "dev":
             if a.pairs:
                 print("  ours -> gold (count):  " + "   ".join(f"{x}->{y} {c}" for (x, y), c in pairs.most_common(a.pairs)))

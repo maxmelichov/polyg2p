@@ -112,20 +112,14 @@ fn accent_missing(w: &str) -> Option<String> {
     t.get(w).map(|v| v.to_string())
 }
 
-/// Latin American Spanish as espeak's es-419 writes it: seseo (θ → s) and
-/// yeísmo (ʎ → ʝ at the start of a word, jj between sounds).
+/// Latin American Spanish: seseo (θ → s) and yeísmo, the merger of ll with y: ʎ is written ʝ
+/// everywhere, as y is (calle kˈaʝe like mayo mˈaʝo).
 pub fn latin_american(ph: &str) -> String {
-    let mut out = String::with_capacity(ph.len());
-    let mut word_start = true;
-    for c in ph.chars() {
-        match c {
-            'θ' => out.push('s'),
-            'ʎ' => out.push_str(if word_start { "ʝ" } else { "jj" }),
-            c => out.push(c),
-        }
-        word_start = c.is_whitespace();
-    }
-    out
+    ph.chars().map(|c| match c {
+        'θ' => 's',
+        'ʎ' => 'ʝ',
+        c => c,
+    }).collect()
 }
 
 pub fn word(w: &str) -> String {
@@ -523,6 +517,16 @@ fn replace_first_phone(s: &str, rep: char) -> String {
         }
     }
     out
+}
+
+#[cfg(test)]
+mod yeismo_tests {
+    #[test]
+    fn ll_is_y() {
+        for (w, y) in [("calle", "caye"), ("llama", "yama"), ("pollo", "poyo"), ("cazar", "casar")] {
+            assert_eq!(super::latin_american(&super::word(w)), super::latin_american(&super::word(y)), "{w}");
+        }
+    }
 }
 
 #[cfg(test)]

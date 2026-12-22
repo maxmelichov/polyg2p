@@ -4,12 +4,14 @@
 // which is always long, and in üý iý; the uvular q ʁ of back words; the stress. Length is given to the suffixes and
 // loans where the shape tells it, and to a list of frequent stems with a Common Turkic long vowel; elsewhere it is
 // missing from the output.
+// dot: Unicode CLDR, common/annotations (Unicode License v3)
 name = Turkmen
 alias = tuk tk-tm
 script = Latn
 gold = tuk_latn_broad tuk_latn_narrow
 decimal = bitin
 minus = minus
+dot = nokat
 
 [classes]
 BV = a o u y ā ō ū ȳ

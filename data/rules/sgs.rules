@@ -142,3 +142,9 @@ initial
 2000000: << milijuonā[ >>]
 1000000000: milijards[ >>]
 2000000000: << milijardā[ >>]
+
+[units]
+// words: Wiktionary, the translations of kilometre and litre
+km = kilometros, kilometrā
+m = metros, metrā
+l = lėtros, lėtrā

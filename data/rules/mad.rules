@@ -6,7 +6,7 @@
 name = Madurese
 alias = madura mad-id
 script = Latn
-status = unmeasured
+status = indicative
 apostrophe = ʼ
 decimal = koma
 minus = korang
@@ -194,3 +194,13 @@ w = we
 x = eks
 y = je
 z = zet
+
+[units]
+// words: no source found for this language, borrowed: the Indonesian (iba: Malay) words (Unicode CLDR, id and ms)
+km = kilometer
+m = meter
+cm = sentimeter
+mm = milimeter
+kg = kilogram
+g = gram
+l = liter

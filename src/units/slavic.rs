@@ -66,7 +66,7 @@ const PL: UnitLang = UnitLang {
         "‰=promil,promile,promili",
     ],
     range: "do",
-    times: "",
+    times: "na",
     form: pl_form,
 };
 
@@ -193,7 +193,7 @@ const RU: UnitLang = UnitLang {
         "dB=децибел,децибела,децибел",
     ],
     range: "",
-    times: "",
+    times: "на",
     form: slavic_dec,
 };
 
@@ -267,7 +267,7 @@ const UK: UnitLang = UnitLang {
         "ml=мілілітр,мілілітри,мілілітрів,мілілітра",
     ],
     range: "",
-    times: "",
+    times: "на",
     form: slavic_dec,
 };
 
@@ -526,7 +526,7 @@ const BE: UnitLang = UnitLang {
         "‰=прамілэ,прамілэ,прамілэ,прамілэ",
     ],
     range: "",
-    times: "",
+    times: "на",
     form: slavic_dec,
 };
 

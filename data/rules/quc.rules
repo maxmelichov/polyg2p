@@ -153,3 +153,12 @@ final
 7600/400: bʼelejlajujqʼobʼ[ >>]
 8000: =%none=
 
+[units]
+// words: no source found for this language, borrowed: the Spanish words
+km = kilómetro
+m = metro
+cm = centímetro
+mm = milímetro
+kg = kilo
+g = gramo
+l = litro

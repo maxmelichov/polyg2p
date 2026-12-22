@@ -35,8 +35,9 @@
 //!   the script does not write, keep their shape before a suffix (`አምስት` →
 //!   `amɨst`, so `አምስተኛ` → `amɨstəɲa`).
 //!
-//! Gemination: fidel does not write it. It is lexical for nouns and is added only by the optional packs
-//! (word table `am-gem.tsv`, verb rules `am-verbs.tsv`, see [`Gem`]); without them none is predicted.
+//! Gemination: fidel does not write it. It is lexical for nouns and is added by the optional packs
+//! (word table `am-gem.tsv`, verb rules `am-verbs.tsv`, see [`Gem`]). Without them the only one predicted
+//! is the second radical of a triradical perfective 3sg verb, three first-order letters (`ሰበረ` → `səbbərə`).
 //! The `ɨ` rule works on the written word, so a one-letter prefix is syllabified
 //! together with its stem.
 //!
@@ -945,7 +946,25 @@ impl Verbs {
 /// Context-free phonemes of one word: its fidel letters as one run (anything
 /// else in the token is skipped).
 pub fn word(lw: &str) -> String {
-    word_gem(lw, &[])
+    word_gem(lw, &perfective_gem(lw))
+}
+
+/// The one gemination the spelling itself predicts: a triradical verb in the perfective 3rd person masculine
+/// (or feminine, `-ች`) doubles its second radical in both the A and B classes (`ሰበረ` *säbbärä*, `ነገረ`
+/// *näggärä*, `ሰበረች`). That form is three first-order letters (the C class has `a` after the first radical);
+/// gutturals (`ሀ ሐ ኀ አ ዐ ኸ`) never geminate and carry `a`, so a word with one is left alone.
+fn perfective_gem(lw: &str) -> Vec<bool> {
+    let l: Vec<u32> = lw.chars().map(|c| c as u32).collect();
+    let first_order = |c: u32| (0x1200..0x1358).contains(&c) && (c - 0x1200) % 8 == 0 && !matches!(c, 0x1200 | 0x1210 | 0x1280 | 0x12A0 | 0x12B8 | 0x12D0);
+    let stem = match l.as_slice() {
+        [a, b, c] | [a, b, c, 0x127D] => [*a, *b, *c],
+        _ => return Vec::new(),
+    };
+    if stem.iter().all(|&c| first_order(c)) {
+        vec![false, true, false]
+    } else {
+        Vec::new()
+    }
 }
 
 /// [`word`] with the letters flagged in `gem` read as long consonants (`ː`).
@@ -1044,6 +1063,12 @@ fn marks_with(text: &str, read: bool, abbr: &'static [(Vec<char>, String)]) -> S
             }
             s.push(c);
         } else if c.is_ascii_digit() || c.is_whitespace() || KEPT.contains(&c) || SPOKEN.contains(&c) {
+            s.push(c);
+        } else if c.is_alphabetic() || crate::text::is_script_mark(c) && s.ends_with(|p: char| p.is_alphabetic() || crate::text::is_script_mark(p)) {
+            // a word of another script (Москва) is read by the language of that script (lib.rs `other_script`)
+            if s.ends_with(|p: char| is_latin(p) || in_run(p)) && c.is_alphabetic() {
+                s.push(' ');
+            }
             s.push(c);
         } else {
             s.push(' ');
@@ -1349,10 +1374,18 @@ mod tests {
             ("ፀሐይ", "sʼəhaj"),
             ("ጨው", "tʃʼəw"),
             ("ጳጳስ", "pʼapʼas"),
-            ("ጀመረ", "dʒəmərə"),
+            ("ጀመረ", "dʒəmːərə"),
             ("ዠ", "ʒə"),
             ("ኧረ", "ərə"),
         ] {
+            assert_eq!(word(w), p, "{w}");
+        }
+    }
+
+    #[test]
+    fn perfective_second_radical() {
+        // triradical perfective 3sg: the second radical is long; a guttural, or another order, blocks it
+        for (w, p) in [("ቀበረ", "kʼəbːərə"), ("ሰበረች", "səbːərətʃ"), ("ሰማ", "səma"), ("ሐመረ", "hamərə"), ("ገበሬ", "ɡəbəre")] {
             assert_eq!(word(w), p, "{w}");
         }
     }

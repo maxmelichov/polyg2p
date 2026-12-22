@@ -3,7 +3,7 @@
 Rules (`src/sl.rs`) plus an optional data pack built from Sloleks 3.0 (CLARIN.SI 11356/1745, CC BY-SA 4.0,
 manually checked part only): `sl.lex` (form -> finished IPA with stress, length and vowel quality), `sl.sfx`
 (ending -> stressed vowel from the end) and `sl.vq` (context -> vowel symbol). All three live in the data
-pack, not in `src/`. Without the pack the stress is on the penultimate vowel, every `e o` is open and nothing is
+pack, not in `src/`. Without the pack the stress is on the penultimate vowel (on the stem before `-ami -imi -ega` and `-nica`), every `e o` is open and nothing is
 long. The pitch accent is not written.
 
 ## Accuracy vs Wiktionary (WikiPron `slv_latn_broad.tsv`)

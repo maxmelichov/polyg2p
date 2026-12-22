@@ -4,11 +4,13 @@
 // What the spelling does not show: plain e is ə (é and è are written in careful text only); a at the end of a word, and
 // in the open syllable before such an a, is ɔ; o is ɔ in closed syllables and before i, u; a final k is a glottal stop.
 // b d dh g j are written as plain voiced stops (their slack voice is not marked), t and d are dental.
+// dot: Unicode CLDR, common/annotations (Unicode License v3)
 name = Javanese
 alias = jav jw jv-id
 script = Latn
 decimal = koma
 minus = min
+dot = titik
 
 [classes]
 V = a e i o u é è ê ĕ å

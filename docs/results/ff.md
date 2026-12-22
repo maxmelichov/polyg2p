@@ -4,7 +4,13 @@ Rule file `data/rules/ff.rules`: Pulaar, Pular and Fulfulde in the Latin orthogr
 
 ## Accuracy
 
-**Not measured** (`status = unmeasured`): Wiktionary has the letters only, and espeak-ng has no Fula voice. The rules follow the published letter table; the 997 FLORES-200 development sentences come out without a dropped or unknown letter.
+**Score.** Reference: the ASJP lists (Wichmann et al. 2022, CC BY 4.0; they tell only seven vowels apart and write no length, tone or
+glottalisation) with the spelling of Wiktionary (evaluation only), joined by meaning (`tools/concept_gold.py`), so some pairs are different
+words or forms. Words with sha256 % 5 = 0 were kept apart and scored once (2026-12-22): **75.0%** of 16 words, 12.3% phone errors (without
+the folds of `tools/collapse_ff.py`: 12.5%). On the other 43 (development part): 62.8%. The ASJP lists are of several dialects, from Futa
+Toro to Kano.
+
+The rules follow the published letter table; the 997 FLORES-200 development sentences come out without a dropped or unknown letter.
 
 ## Known gaps
 

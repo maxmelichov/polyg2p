@@ -23,7 +23,7 @@ Open vs closed `e/ē` (`æ` vs `ɛ`): the module uses a stand-in rule (open befo
 the next syllable, closed otherwise; the quality is lexical in Latvian). Against the gold
 words with exactly one `e`: 82% on 587 words, 77% on the 48 held-out ones. This is below the 92%
 the plan wanted reported as a target; it is not part of the G1 PER because the collapse merges the two.
-Native `o` is written `uo`, loan-shaped words keep `o`; this choice is not scored either.
+Native `o` is written `uo`, loan-shaped words keep `o` (a loan letter, a vowel hiatus, an international prefix or ending, a `-ēt` verb, `-isks` adjective or `-ika` noun outside the native prefix `no-`); this choice is not scored either.
 
 `j` between a consonant and a consonant or the end of the word is the consonant's palatalization
 (`rupjš` `rupʲʃ`, `skumjš` `skumʲʃ`), as in all six such gold words (2026-12-15: all gold words

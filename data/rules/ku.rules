@@ -8,6 +8,7 @@ alias = kmr kur ku-tr ku-sy
 script = Latn
 gold = kmr_latn_broad
 decimal = bîhnok
+suffix = joined
 minus = kêm
 
 [classes]

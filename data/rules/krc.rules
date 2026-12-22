@@ -7,8 +7,9 @@
 name = Karachay-Balkar
 alias = karachay balkar krc-ru
 script = Cyrl
-status = unmeasured
+status = indicative
 minus = минус
+gold = concept_krc
 
 [classes]
 L = а е ё и о у ы э ю я ә
@@ -107,6 +108,13 @@ $ = доллар
 № = номер
 
 [units]
+km = километр
+m = метр
+cm = сантиметр
+mm = миллиметр
+kg = килограмм
+g = грамм
+l = литр
 км = километр
 м = метр
 см = сантиметр

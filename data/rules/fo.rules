@@ -6,6 +6,7 @@
 // The spelling does not show the boundary inside a compound: the first section puts · before frequent second members
 // (H) and after prefixes and frequent first members (P), ¦ after prefixes with a short vowel. ь marks a long vowel.
 // Only a i u stand in unstressed syllables, so every other vowel is stressed at least a little and can be long.
+// dot: Unicode CLDR, common/annotations (Unicode License v3)
 name = Faroese
 alias = fao fo-fo
 script = Latn
@@ -13,6 +14,7 @@ gold = fao_latn_broad
 status = indicative
 decimal = komma
 minus = minus
+dot = punktum
 
 [classes]
 V = a á e i í o ó u ú y ý æ ø ö

@@ -5,6 +5,7 @@
 //! many), [`invariant`] (always form 0) or a function of its own. Symbols are case-sensitive and the longest one that
 //! matches wins; in the text `²` and `³` may also be written `2` and `3` (`m2`), and `µ` as the Greek `μ`.
 //! Compound symbols (`km/h`, `m/s²`, `l/100 km`) are listed as they are written; nothing is composed.
+//! A form with `{}` puts the number inside it (`km/h=గంటకు {} కిలోమీటర్లు`).
 //! A form that starts with `*` is the whole phrase, number included: `h=*eine Stunde,Stunden` reads `1 h` as
 //! `eine Stunde` (the word for "one" depends on the unit's gender) and `2 h` as `2 Stunden`; when another number
 //! picks that form (fr `1,5 h`), the first word of the phrase is dropped: `1,5 heure`.
@@ -12,6 +13,9 @@
 //! A unit is read only directly after a number, with one space, a no-break space or nothing between them, and only when
 //! the symbol ends there (no letter or digit follows). One-letter symbols are refused in the places `norm.rs` lists
 //! (`2021 l'Italia`, `20 с лишним`, `$5 m`).
+//!
+//! The words for speeds, bytes, watt-hours and degrees that the tables of the smaller languages lacked are those of the Unicode
+//! CLDR (common/main, units, long forms; Unicode-3.0).
 //!
 //! Families: `germanic.rs`, `romance.rs`, `slavic.rs`, `asia_africa.rs` (South and East Asian and African
 //! languages), `other.rs` (everything else).

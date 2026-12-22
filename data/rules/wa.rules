@@ -259,3 +259,12 @@ $ = dolårs
 @ = arobåsse
 ° = degrés
 = = egal a
+
+[units]
+// words: Wiktionary, the translation of metre; the French words in the Walloon spelling
+km = kilomete, kilometes
+m = mete, metes
+cm = cintimete, cintimetes
+kg = kilo, kilos
+g = grame, grames
+l = lite, lites

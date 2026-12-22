@@ -5,7 +5,8 @@
 name = Toki Pona
 alias = tokipona
 script = Latn
-status = unmeasured
+status = indicative
+gold = wikt_tok
 
 [map]
 a > a

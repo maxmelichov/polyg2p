@@ -236,3 +236,13 @@ $ = dòlari
 @ = ciòcciola
 ° = gràddi
 = = pægio a
+
+[units]
+// words: no source found for this language, borrowed: the Italian words in the Ligurian spelling
+km = chilòmetro, chilòmetri
+m = mêtro, mêtri
+cm = çentìmetro, çentìmetri
+mm = milìmetro, milìmetri
+kg = chillo, chilli
+g = grammo, grammi
+l = lîtro, lîtri

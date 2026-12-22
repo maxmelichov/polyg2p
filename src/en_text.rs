@@ -792,6 +792,8 @@ impl Scan<'_> {
             [3, 3, 4] => marks || said,
             [1, 3, 3, 4] => marks || plus || said,
             [3, 3, 4, 1..=5] => marks,
+            // the United Kingdom, Ireland, Australia: 020 7946 0958, 0161 496 0000, 07700 900123, 0412 345 678
+            [2..=5, ..] if groups[0].starts_with('0') && lens.len() >= 2 => (9..=11).contains(&total) && lens[1..].iter().all(|&n| n >= 3) && !seps.contains('.'),
             [3, 4] => seps == "-" && (groups[0] == "555" || said && p != "at" || p == "at" && groups[0] > groups[1]),
             [a, ..] if plus => *a <= 3 && (8..=15).contains(&total) || lens.len() == 1 && (10..=15).contains(&total),
             _ => false,

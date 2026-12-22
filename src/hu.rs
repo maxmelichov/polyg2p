@@ -743,6 +743,30 @@ pub fn cardinal(n: u128) -> Vec<String> {
     }
 }
 
+/// `n` times: kétszer, háromszor, ötször (the suffix follows the vowels of the last number word).
+pub(crate) fn times(n: u128) -> String {
+    let w = cardinal(n).join(" ");
+    let w = w.strip_suffix("kettő").map_or(w.clone(), |h| format!("{h}két"));
+    let end = if w.ends_with("öt") { "ször" } else if w.ends_with(|c| c == 'ó') || w.chars().rev().find(|c| "aáoóuúeéiíöőüű".contains(*c)).is_some_and(|c| "aáoóuú".contains(c)) || w.ends_with("harminc") { "szor" } else { "szer" };
+    format!("{w}{end}")
+}
+
+/// With `n` (-val, -vel, which take on the last consonant): hárommal, kettővel, tízzel.
+pub(crate) fn with(n: u128) -> String {
+    let w = cardinal(n).join(" ");
+    let back = !w.ends_with("egy") && w.ends_with("harminc") || w.chars().rev().find(|c| "aáoóuúeéiíöőüű".contains(*c)).is_some_and(|c| "aáoóuú".contains(c));
+    let (stem, v) = match w.chars().last() {
+        Some('a') => (format!("{}á", &w[..w.len() - 1]), "v".to_string()),
+        Some(c) if "ióőúűé".contains(c) => (w.clone(), "v".into()),
+        // egy: eggyel, négy: néggyel, húsz: hússzal
+        _ if w.ends_with("gy") => (w[..w.len() - 1].to_string(), "gy".into()),
+        _ if w.ends_with("sz") => (w[..w.len() - 1].to_string(), "sz".into()),
+        Some(c) => (w.clone(), c.to_string()),
+        None => return w,
+    };
+    format!("{stem}{v}{}", if back { "al" } else { "el" })
+}
+
 pub fn symbol(c: char) -> Option<&'static str> {
     Some(match c {
         '%' => "százalék",

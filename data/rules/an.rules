@@ -210,3 +210,13 @@ $ = dolars
 @ = arroba
 ° = graus
 = = igual a
+
+[units]
+// words: Wiktionary (en, fr, ru), the translations of kilogram, kilometre, centimetre, metre, gram, litre
+km = kilometro, kilometros
+m = metro, metros
+cm = centimetro, centimetros
+mm = milimetro, milimetros
+kg = kilogramo, kilogramos
+g = gramo, gramos
+l = litro, litros

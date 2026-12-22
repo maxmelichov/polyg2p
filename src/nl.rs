@@ -724,6 +724,15 @@ fn analyze(w: &str, depth: usize) -> String {
                 _ => stem(p),
             };
             let tail = analyze(rem, depth + 1);
+            // a stress-attracting suffix keeps the main stress after a separable prefix: uitgeverij, informeren,
+            // ingewikkeld is not (Booij, The Phonology of Dutch: -erij, -eren, -ief, -iteit, -atie carry main stress)
+            let strong = ["erij", "erijen", "ief", "ieve", "ieven", "eerd", "eerde", "eerden", "eert", "iteit", "iteiten", "atie", "aties", "isme", "ismen"]
+                .iter()
+                .any(|x| rem.ends_with(x))
+                || rem.strip_suffix("eren").is_some_and(|b| b.chars().count() >= 3 && !eren_schwa(b));
+            if strong && tail.contains('ˈ') {
+                return format!("{}{tail}", secondary(&head));
+            }
             return format!("{head}{}", secondary(&tail));
         }
     }
@@ -895,6 +904,10 @@ const STRESS_SUFFIX: &[(&str, usize)] = &[
     ("ijn", 1), ("ein", 1), ("oenen", 2), ("oen", 1), ("eau", 1), ("ese", 2), ("ees", 1), ("eten", 2), ("eet", 1),
     ("anten", 2), ("ant", 1), ("enten", 2), ("ent", 1), ("ijen", 2), ("ij", 1), ("aire", 2), ("air", 1), ("age", 2),
     ("ade", 2), ("ure", 2), ("ose", 2), ("oot", 1), ("oom", 1), ("iet", 1), ("ique", 2), ("ie", 1),
+    // adjectives in -ief (creatief, actief) and the participles of the stressed -eren verbs (gecontroleerd)
+    ("ieven", 2), ("ieve", 2), ("ief", 1), ("eerden", 2), ("eerde", 2), ("eerd", 1), ("eert", 1),
+    // Romance -es (proces, adres, succes) and the stressed feminine -es (prinses, lerares), with the plural -essen
+    ("essen", 2), ("es", 1),
 ];
 
 #[derive(Clone, Copy, PartialEq, Debug)]
@@ -1053,6 +1066,10 @@ fn stem(w: &str) -> String {
     let mut stress: Option<usize> = None;
     let wb: String = c.iter().map(|&x| if x == 'ë' { x } else { base(x) }).collect();
     for (suf, from_end) in STRESS_SUFFIX {
+        // compounds of brief, dief, lief (liefdesbrief)
+        if *suf == "ief" && ["brief", "dief", "elief"].iter().any(|x| w.ends_with(x)) && w != "relief" {
+            continue;
+        }
         if wb.len() <= suf.len() + 1 || !wb.ends_with(suf) {
             continue;
         }
@@ -1061,6 +1078,12 @@ fn stem(w: &str) -> String {
         }
         let cand = m - from_end;
         if cand == 0 {
+            break;
+        }
+        if *suf == "es" && (m < 2 || wb.ends_with("jes") || wb.ends_with("ges") || wb.ends_with("ees") || wb.ends_with("ies")) {
+            break; // diminutive plural -tjes, native dinges; ee / ie are other vowels
+        }
+        if *suf == "essen" && m < 3 {
             break;
         }
         if *suf == "ië" {
@@ -1606,4 +1629,22 @@ mod tests {
         assert_eq!(cardinal(3_000_000_000), vec!["drie", "miljard"]);
         assert_eq!(word("tweeëntwintig"), "tʋˈeːəntʋɪntəx");
     }
+
+    /// Romance suffix stress (-ief, -eerd(e), -es/-essen) also after a separable prefix with -eren/-erij; the
+    /// diminutive -tje is t + j.
+    #[test]
+    fn suffix_stress_tj() {
+        for (w, p) in [
+            ("actief", "ɑktˈif"),
+            ("gecontroleerd", "ɣəkɔntroːlˈeːrt"),
+            ("adres", "aːdrˈɛs"),
+            ("informeren", "ˌɪnfɔrmˈeːrən"),
+            ("puntje", "pˈɵntjə"),
+        ] {
+            assert_eq!(word(w), p, "{w}");
+        }
+        // native -es / diminutive plural stay initial
+        assert!(word("huisjes").starts_with("hˈ"));
+    }
+
 }

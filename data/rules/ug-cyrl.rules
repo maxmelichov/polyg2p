@@ -4,8 +4,9 @@
 name = Uyghur (Cyrillic)
 alias = uig-cyrl ug-kz
 script = Cyrl
-status = unmeasured
+status = indicative
 spelling_of = ug
+gold = pairs_ug-cyrl // tools/pairs_gold.py
 
 [pre]
 ю > йу
@@ -50,3 +51,20 @@ spelling_of = ug
 щ > ش
 ъ > 0
 ь > 0
+
+[units]
+// words: no source found for this language, borrowed: the Russian words, as is the practice in the country
+km = километр
+км = километр
+m = метр
+м = метр
+cm = сантиметр
+см = сантиметр
+mm = миллиметр
+мм = миллиметр
+kg = килограмм
+кг = килограмм
+g = грамм
+г = грамм
+l = литр
+л = литр

@@ -6,12 +6,18 @@
 // The spelling does not show the boundary inside a compound (vowel length, aspiration and the clusters stop there):
 // the first section puts `·` before the second members H1, H2 and after the first members P1, P2, and wherever h or þ
 // stands inside a word.
+// dot: Unicode CLDR, common/annotations (Unicode License v3)
 name = Icelandic
+months = janúar febrúar mars apríl maí júní júlí ágúst september október nóvember desember
+today = er var
 alias = isl ice is-is
 script = Latn
 gold = isl_latn_broad
 decimal = komma
 minus = mínus
+dot = punktur
+times = sinnum
+over = deilt með
 
 [classes]
 V = a á e é i í o ó u ú y ý æ ö
@@ -333,6 +339,53 @@ með mɛːð
 1000000000: einn milljarður[ >%and>]
 2000000000: << milljarðar[ >%and>]
 // og before the last group: hundrað og fimm, hundrað tuttugu og fimm, hundrað og tuttugu
+// the day of a date (Wiktionary, "Icelandic ordinal numbers"): hann kom sautjánda júní, í dag er sautjándi júní
+%day
+1: fyrsta
+2: annan
+3: þriðja
+4: fjórða
+5: fimmta
+6: sjötta
+7: sjöunda
+8: áttunda
+9: níunda
+10: tíunda
+11: ellefta
+12: tólfta
+13: þrettánda
+14: fjórtánda
+15: fimmtánda
+16: sextánda
+17: sautjánda
+18: átjánda
+19: nítjánda
+20: tuttugasta
+21: tuttugasta og >>
+30: þrítugasta[ og >>]
+%today
+1: fyrsti
+2: annar
+3: þriðji
+4: fjórði
+5: fimmti
+6: sjötti
+7: sjöundi
+8: áttundi
+9: níundi
+10: tíundi
+11: ellefti
+12: tólfti
+13: þrettándi
+14: fjórtándi
+15: fimmtándi
+16: sextándi
+17: sautjándi
+18: átjándi
+19: nítjándi
+20: tuttugasti
+21: tuttugasti og >>
+30: þrítugasti[ og >>]
 %and
 1: og =%m=
 20: og tuttugu

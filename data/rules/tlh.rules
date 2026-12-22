@@ -7,8 +7,8 @@ name = Klingon
 alias = klingon
 script = Latn
 thousands = ,
-status = unmeasured
 apostrophe = ʼ always
+gold = wikt_tlh
 
 [classes]
 VP = ɑ ɛ ɪ o u

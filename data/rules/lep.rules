@@ -1,26 +1,39 @@
-// Lepcha (Róng; Sikkim, India) in the Lepcha script. A letter has the vowel a in it until a vowel sign follows; the finals
+// Lepcha (Róng; Sikkim, India) in the Lepcha script. A letter has the vowel ə in it until a vowel sign follows; the finals
 // are signs of their own.
-// Source: https://en.wikipedia.org/wiki/Lepcha_script.
-// Notation: ᰆ ᰇ are tɕ tɕʰ and ᰈ dʑ (palatal stops in the table), ᰬ e, ᰶ ə, ᰪ ɯ. The dotted letters of Tibetan loans are
-// retroflex. No stress mark: the source gives none.
+// Sources: https://en.wikipedia.org/wiki/Lepcha_script; https://en.wikipedia.org/wiki/Lepcha_language#Phonology (after Plaisier 2007): the
+// vowel in the letter, transliterated a, and the one with ran (ᰶ), â, are both ə, the sign ᰦ (á) is a; ran on another vowel only says
+// that the vowel is short; ᰣ is a glottal stop; kr hr gr with the dot are the retroflex stops ʈ ʈʰ ɖ; j is ʒ, z is dz ~ z.
+// Notation: ᰆ ᰇ are tɕ tɕʰ (palatal stops c cʰ in the table), ᰬ e, ᰪ ɯ. A letter alone is its name (ka). No stress mark: the source
+// gives none.
 name = Lepcha
 alias = rong
 script = Lepc
 thousands = ,
-status = unmeasured
+status = indicative
+gold = wikt_lep
 
 [classes]
 C = ᰀ ᰁ ᰂ ᰃ ᰄ ᰅ ᰆ ᰇ ᰈ ᰉ ᰊ ᰋ ᰌ ᰍ ᰎ ᰏ ᰐ ᰑ ᰒ ᰓ ᰔ ᰕ ᰖ ᰗ ᰘ ᰙ ᰚ ᰛ ᰜ ᰝ ᰞ ᰟ ᰠ ᰡ ᰢ ᰣ ᱍ ᱎ ᱏ
 M = ᰤ ᰥ
-VS = ᰦ ᰧ ᰨ ᰩ ᰪ ᰫ ᰬ ᰶ
+VS = ᰦ ᰧ ᰨ ᰩ ᰪ ᰫ ᰬ E
 
 [pre]
 // the dot of the loan letters goes with its letter
+ᰀᰥ᰷ > ᱍ
+ᰀ᰷ᰥ > ᱍ
+ᰝᰥ᰷ > ᱎ
+ᰝ᰷ᰥ > ᱎ
+ᰃᰥ᰷ > ᱏ
+ᰃ᰷ᰥ > ᱏ
 ᰷ > 0
+ᰶ > E / ({C}|{M})_#
+ᰶ > 0
 0 > A / ({C}|{M})_~({VS}|{M})
 
 [map]
-A > a
+A > ə
+E > ə
+A > a / #{C}_#
 ᰀ > k
 ᰁ > kl
 ᰂ > kʰ
@@ -29,7 +42,7 @@ A > a
 ᰅ > ŋ
 ᰆ > t͡ɕ
 ᰇ > t͡ɕʰ
-ᰈ > d͡ʑ
+ᰈ > ʒ
 ᰉ > ɲ
 ᰊ > t
 ᰋ > tʰ
@@ -51,12 +64,12 @@ A > a
 ᰛ > r
 ᰜ > l
 ᰝ > h
-ᰞ > hl
+ᰞ > l̥
 ᰟ > v
 ᰠ > s
 ᰡ > ʃ
 ᰢ > w
-ᰣ > 0
+ᰣ > ʔ
 ᱍ > ʈ
 ᱎ > ʈʰ
 ᱏ > ɖ
@@ -64,13 +77,11 @@ A > a
 ᰥ > r
 ᰦ > a
 ᰧ > i
-ᰧᰶ > i
 ᰨ > o
 ᰩ > ɔ
 ᰪ > ɯ
 ᰫ > u
 ᰬ > e
-ᰶ > ə
 ᰭ > k
 ᰮ > m
 ᰯ > l

@@ -30,6 +30,7 @@ m > ŋ / _(k|kʰ|kʼ|t͡ʃ|w) | _#
 m > n / _(s|t|n)
 
 [units]
+kg = kilugramu
 // words: Unicode CLDR, common/main (Unicode-3.0)
 km = kilómetro
 m = metro

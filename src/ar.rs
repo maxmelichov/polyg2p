@@ -6,7 +6,7 @@
 //! text comes out as a consonant skeleton until a sentence model supplies the marks.
 //!
 //! The dialect changes the consonants and the vowel endings, never the reading of the marks:
-//!   qaf          q (MSA, Palestinian urban, Jordanian), ʔ (Lebanese, Syrian, Levantine), k (Palestinian rural)
+//!   qaf          q (MSA, Jordanian), ʔ (Lebanese, Syrian, Palestinian urban, Levantine), k (Palestinian rural)
 //!   ث ذ          θ ð, or t d (Lebanese, Syrian)
 //!   ج            dʒ, or ʒ (Lebanese, Syrian)
 //!   tāʾ marbūṭa  -a after emphatics, gutturals and r, otherwise -e (Lebanese, Syrian, Palestinian
@@ -152,7 +152,8 @@ impl Dialect {
     /// ق: q (MSA, urban Palestinian and Jordanian as written in common transcription, Muscat, the urban
     /// Maghreb), ʔ (urban Levant, Cairo), k (rural Palestinian), g (the Gulf and the peninsula, Iraq, Upper
     /// Egypt, Sudan, Yemen, Libya and the Bedouin varieties). Words of the formal vocabulary keep q
-    /// (`Q_KEEP`); in the Maghreb a short list has g (`MAG_G`).
+    /// (`Q_KEEP`); in the Maghreb a short list has g (`MAG_G`). (The urban Palestinian q is the formal
+    /// register's: `Reflex::new` reads ʔ in the everyday words of `ar-ps`, as in `ar-lb` and `ar-sy`.)
     fn qaf(self) -> &'static str {
         match self {
             Dialect::Msa | Dialect::PalUrban | Dialect::Jordanian | Dialect::Omani | Dialect::Moroccan | Dialect::Algerian | Dialect::Tunisian => "q",
@@ -327,6 +328,8 @@ struct Reflex {
     /// ق ج ك ث ذ ظ ض: the lexicon (or a forced reading) decided this letter, so the tagger's reading
     /// of it is not used
     fixed: [bool; 7],
+    /// a q from the tagger is not this word's sound (an everyday word of a town of the Levant)
+    everyday: bool,
 }
 
 /// Reflexes of one word in one variety (pack file `ar-lex.tsv`); `None` = no entry.
@@ -480,6 +483,13 @@ fn cores_of(skel: &str, fold: bool) -> Vec<String> {
             out.push(cur.into());
         }
     }
+    // (the dialects' ʕa-l- and ha-l- too, before a word of three letters or more)
+    for p in ["عال", "بهال", "لهال", "هال"] {
+        if let Some(r) = cur.strip_prefix(p).filter(|r| r.chars().count() >= 3) {
+            out.push(r.into());
+            break;
+        }
+    }
     for p in ["لل", "بال", "كال", "ال", "ب", "ل"] {
         if let Some(r) = cur.strip_prefix(p).filter(|r| r.chars().count() >= 2) {
             out.push(r.into());
@@ -497,6 +507,7 @@ const Q_KEEP: &[&str] = &[
     "ثقافة", "ثقافي", "ثقافية", "حقيقة", "حقيقي", "حقيقية", "تحقيق", "استقلال", "استقرار", "مقال", "مقالة", "قمة",
     "قيادة", "قوات", "قطاع", "نقابة", "مقاومة", "قومي", "قومية", "حقوق", "تقرير", "تقارير", "قيم", "قطر", "اقليم",
     "قياسي", "قسم", "موقع", "منطقي", "عقيدة", "فقه", "قدس", "قداسة", "مقدس", "تقدم", "استقالة", "قاضي",
+    "موسيقى", "قاموس", "قارة", "ديمقراطية", "ديمقراطي", "تقليدي", "تقليدية", "تقنية", "قنصلية",
 ];
 /// Inherited words that have t d dˤ in the varieties whose learned words keep θ ð ðˤ (Interdentals::Inherited).
 const INHERITED_STOPS: &[&str] = &[
@@ -542,8 +553,11 @@ impl Reflex {
         let cs = cores(skel);
         let has = |list: &[&str]| cs.iter().any(|c| list.contains(&c.as_str()));
         let reg = if d.colloquial() { register() } else { Register::Observed };
+        // Beirut, Damascus and the Palestinian towns say ʔ in everyday words and q only in the learned ones
+        // (`Q_KEEP`): a q that the lexicon or the tagger heard in public speech is not the word's everyday sound
+        let everyday = d.colloquial() && reg == Register::Observed && matches!(d, Dialect::Lebanese | Dialect::Syrian | Dialect::PalUrban) && !opt("levq");
         // urban Palestinian and Jordanian speakers say q in most words of public speech; their everyday reflex is ʔ
-        let mut qaf = if reg == Register::Casual && matches!(d, Dialect::PalUrban | Dialect::Jordanian) { "ʔ" } else { d.qaf() };
+        let mut qaf = if (reg == Register::Casual || everyday) && matches!(d, Dialect::PalUrban | Dialect::Jordanian) { "ʔ" } else { d.qaf() };
         // (in everyday talk the g dialects say g in learned words too: igtiṣād, tagnija)
         if qaf != "q" && (has(Q_FIXED) || has(Q_KEEP) && (reg != Register::Casual || qaf != "g")) {
             qaf = "q";
@@ -565,7 +579,8 @@ impl Reflex {
         };
         let inherited = has(INHERITED_STOPS) || axad;
         let stops = match d.interdentals() {
-            Interdentals::Kept => false,
+            // the Palestinian towns have t in aktar, mitl (and ktīr, see `segments`)
+            Interdentals::Kept => d == Dialect::PalUrban && has(LEV_STOPS) && reg != Register::Formal,
             Interdentals::Stops => true,
             Interdentals::Inherited | Interdentals::InheritedSibilant if matches!(d, Dialect::Syrian | Dialect::Lebanese) => {
                 inherited && !has(LEV_SIBILANT) || has(LEV_DEMONSTRATIVES) || has(LEV_STOPS)
@@ -581,7 +596,7 @@ impl Reflex {
         let tsh = !matches!(d, Dialect::Omani | Dialect::Hijazi);
         let listed = |t: &[(&str, &[&str])]| t.iter().any(|(r, l)| *r == region && has(l));
         let kaf = if tsh && (listed(K_TSH) || (reg == Register::Casual || opt("ktsh")) && listed(K_TSH_CASUAL)) { if d == Dialect::Najdi { "ts" } else { "tʃ" } } else { "k" };
-        let mut r = Reflex { qaf, jim, th, dh, zah, dad: d.dad(), kaf, taa: None, ra: "r", fixed: [false; 7] };
+        let mut r = Reflex { qaf, jim, th, dh, zah, dad: d.dad(), kaf, taa: None, ra: "r", fixed: [false; 7], everyday };
         // per-word reflexes of the lexicon override the defaults and the starter lists
         if d.colloquial() {
             let mut e = lex_lookup(d, skel);
@@ -596,6 +611,11 @@ impl Reflex {
                 drop(&mut e.kaf, 2);
                 // ث ذ ظ: only a stop in the lexicon is the vernacular (tlāta); θ ð and s z are the word lists' to give
                 (e.th, e.dh, e.zah) = (e.th.filter(|v| *v == "t"), e.dh.filter(|v| *v == "d"), e.zah.filter(|v| *v == "dˤ"));
+            }
+            if everyday {
+                if e.qaf == Some("q") {
+                    e.qaf = None;
+                }
             }
             r.fixed = [e.qaf.is_some(), e.jim.is_some(), e.kaf.is_some(), e.th.is_some(), e.dh.is_some(), e.zah.is_some(), e.dad.is_some()];
             // a word of the firm inherited list or of the tʃ list is read as its list says, whatever the tagger
@@ -961,16 +981,21 @@ fn ear_tau() -> f32 {
 /// varieties that read through its `gold` node; set by `diacritize`.
 static SURFACE: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 
-/// Does this variety read the tagger through its `gold` node (when the file has one)? Egypt and the generic
-/// Levantine code.
+/// The file has the node `gold` and no node for the towns of the Levant (the file of the wheel): every Levantine
+/// code reads through `gold`; set by `diacritize`.
+static GOLD_LEVANT: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+
+/// Does this variety read the tagger through its `gold` node (when the file has one)? Egypt, the generic
+/// Levantine code, and the other Levantine codes when the file has nothing of their own.
 fn gold_path(d: Dialect) -> bool {
-    !opt("nogold") && (d.region() == Region::Eg || d == Dialect::Lev || opt("goldlev") && d.region() == Region::Lev)
+    let levant = d == Dialect::Lev || d.region() == Region::Lev && (GOLD_LEVANT.load(std::sync::atomic::Ordering::Relaxed) || opt("goldlev"));
+    !opt("nogold") && (d.region() == Region::Eg || levant)
 }
 
 /// The text of this variety carries surface vowels: the rules read the marks as they are (no syncope,
 /// epenthesis or closed-class table on top).
 fn surface(d: Dialect) -> bool {
-    SURFACE.load(std::sync::atomic::Ordering::Relaxed) && gold_path(d)
+    (SURFACE.load(std::sync::atomic::Ordering::Relaxed) || opt("surface")) && gold_path(d)
 }
 
 const FATHA: char = '\u{064E}';
@@ -1075,6 +1100,7 @@ fn consonant_of(l: &Letter, r: &Reflex, d: Dialect) -> Option<&'static str> {
         // two the variety decides, and the tagger only says g or j
         Some("dʒ" | "ʒ") if kind == 1 && matches!(consonant(l.c, r), Some("dʒ" | "ʒ")) && !opt("jimreading") => consonant(l.c, r),
         // (the casual register does not take the standard reading from the tagger either)
+        Some("q") if kind == 0 && r.everyday => consonant(l.c, r),
         Some(m) if d.colloquial() && (!r.fixed[kind] || opt("modelfirst")) && !opt("nomodel") && !d.never(kind, m) && !d.unread(kind, m) && !(register() == Register::Casual && (standard(kind).contains(&m) || matches!(kind, 3..=5) && !matches!(m, "t" | "d" | "dˤ"))) => Some(d.heard(kind, m)),
         _ => consonant(l.c, r),
     }
@@ -1120,7 +1146,7 @@ fn consonant(c: char, r: &Reflex) -> Option<&'static str> {
 
 /// Common words whose first letter و belongs to the word (not the conjunction wa-), also with a suffix.
 const ROOT_W: &[&str] = &[
-    "ولد", "ولاد", "ورق", "ورا", "وسط", "وجع", "وصل", "وقف", "وطن", "وزير", "وزرا", "وسائل", "وسايل", "وسيلة", "وجود", "وجه", "وحيد", "وزن",
+    "ولد", "ولاد", "ورق", "ورا", "وسط", "وجع", "وصل", "وقف", "وقت", "وطن", "وزير", "وزرا", "وسائل", "وسايل", "وسيلة", "وجود", "وجه", "وحيد", "وزن",
     "وعد", "وفد", "ورد", "وكيل", "ولي", "وزار", "وظيف", "وصول", "وفاة", "ولاي", "وثيق", "ورش", "وكال", "وصف", "وفق", "وقع", "وهم", "وجب",
     "ولا", "ولو", "وقد", "وسخ", "وحش", "وصي", "ورث", "وفر", "وكل", "ولع", "وجد", "وزع", "وصى", "وفا", "وفي", "ونس", "وهب",
 ];
@@ -1240,6 +1266,23 @@ pub fn segments(w: &str, d: Dialect) -> Vec<String> {
     if let Some(m) = root_lam_marked(w, &skeleton).filter(|_| !opt("noroot_lam")) {
         return segments(&m, d);
     }
+    // The thousands written with a bare alif are numerals, not the article and a word: الف ʔalf, الفين ʔalfayn,
+    // الاف ʔālāf (also behind w- and b-). A doubled lam is the verb ʔallaf. MSA keeps its case vowels on the
+    // singular and the plural, so only the dual is read here.
+    if !w.contains(SHADDA) && !opt("nothousand") {
+        for pre in ["", "و", "ب"] {
+            let full = match skeleton.strip_prefix(pre) {
+                Some("الفين") => "أَلْفَين",
+                Some("الف") if d.colloquial() => "أَلْف",
+                Some("الاف") if d.colloquial() => "آلَاف",
+                _ => continue,
+            };
+            let full = format!("{pre}{full}");
+            if w != full {
+                return segments(&full, d);
+            }
+        }
+    }
     if !d.colloquial() {
         if let Some(p) = msa_closed(w, &skeleton) {
             return p.split(' ').map(String::from).collect();
@@ -1330,7 +1373,7 @@ pub fn segments(w: &str, d: Dialect) -> Vec<String> {
         let core = skeleton.trim_start_matches('و');
         // ktīr 'much' has t where ث can be a stop (a stop of the colloquial word, not the MSA ṯ); the varieties
         // that keep θ everywhere say kiθīr, and a lexicon entry for the word wins
-        if matches!(core, "كثير" | "كتير") && d.interdentals() != Interdentals::Kept && !accent_of(d).is_some_and(|a| a.inter.is_some_and(|i| i.0 != "t")) && lex_lookup(d, &skeleton).th.is_none() && register() != Register::Formal {
+        if matches!(core, "كثير" | "كتير") && (d.interdentals() != Interdentals::Kept || d == Dialect::PalUrban) && !accent_of(d).is_some_and(|a| a.inter.is_some_and(|i| i.0 != "t")) && lex_lookup(d, &skeleton).th.is_none() && register() != Register::Formal {
             for p in out.iter_mut().filter(|p| p.as_str() == "θ") {
                 *p = "t".into();
             }
@@ -1493,6 +1536,14 @@ const COLLOQ_LEX: &[(&str, &str, &str)] = &[
     // Levant
     ("هي", "LEV", "h i j j e"),
     ("هو", "LEV", "h u w w e"),
+    // ʃlōn 'how' of the Syrian east and north, as in Iraq and the Gulf
+    ("شلون", "LEV", "ʃ l oː n"),
+    ("شلونك", "LEV", "ʃ l oː n a k"),
+    ("شلونكم", "LEV", "ʃ l oː n k u m"),
+    ("شلونكن", "LEV", "ʃ l oː n k o n"),
+    ("شلونه", "LEV", "ʃ l oː n u"),
+    ("شلونها", "LEV", "ʃ l oː n h a"),
+    ("شلونهم", "LEV", "ʃ l oː n h u m"),
     ("كانت", "LEV", "k aː n e t"),
     ("كانت", "ar-jo", "k aː n i t"),
     ("كانت", "ar-ps-rural", "k aː n i t"),
@@ -1531,6 +1582,27 @@ const COLLOQ_LEX: &[(&str, &str, &str)] = &[
     ("شلونهم", "IQ", "ʃ l oː n h u m"),
     ("اكو", "IQ", "a k u"),
     ("ماكو", "IQ", "m aː k u"),
+    // Baghdad: kulliʃ 'very', ʃgadd 'how much', xōʃ 'good', hassa 'now', timman 'rice', hwāya 'a lot'
+    ("كلش", "IQ", "k u l l i ʃ"),
+    ("شگد", "IQ", "ʃ g a d d"),
+    ("شكد", "IQ", "ʃ g a d d"),
+    ("شقد", "IQ", "ʃ g a d d"),
+    ("خوش", "IQ", "x oː ʃ"),
+    ("هسه", "IQ", "h a s s a"),
+    ("هسة", "IQ", "h a s s a"),
+    ("هسا", "IQ", "h a s s a"),
+    ("تمن", "IQ", "t i m m a n"),
+    ("هواي", "IQ", "h w aː j"),
+    ("هواية", "IQ", "h w aː j a"),
+    // 'I want', 'I know' of the Gulf and Iraq: first-person a-
+    ("ابي", "GULF", "a b i"),
+    ("ابغى", "GULF", "a b ɣ a"),
+    ("ابغي", "GULF", "a b ɣ i"),
+    ("ابا", "GULF", "a b a"),
+    ("ادري", "GULF", "a d r i"),
+    ("ادري", "IQ", "a d r i"),
+    // Baghdad's "I"
+    ("اني", "IQ", "aː n i"),
     // Maghreb
     ("هي", "MAG", "h i j a"),
     ("هو", "MAG", "h u w a"),
@@ -1584,6 +1656,54 @@ fn article(l: &[Letter]) -> Option<(&'static str, usize)> {
     None
 }
 
+/// The dialects' contractions with the article: ʕa-l- (ʕala + il-: عالبيت ʕa-l-bēt) and the demonstrative ha-l-
+/// (هالبيت ha-l-bēt), the latter also behind b- l- w- f- ʕa- (بهالشكل bi-ha-ʃ-ʃakil). The a is short and the article
+/// behaves as everywhere (ʕa-s-sūʔ). As with the article, the lam has no vowel of its own (عالَم, عالِي, هالِك are
+/// words), and at least two letters follow.
+fn contraction(l: &[Letter]) -> Option<(&'static str, usize)> {
+    let base: String = l.iter().map(|x| x.c).collect();
+    // ʕāli 'high' and its forms: the lam belongs to the root though no vowel follows it (ʕālye)
+    if base.trim_start_matches('و').starts_with("عالي") {
+        return None;
+    }
+    for p in ["ع", "وع", "ه", "وه", "فه", "به", "له", "عه", "وبه", "وله"] {
+        let lp = p.chars().count();
+        let free = |k: usize| l.get(k).is_some_and(|x| x.vowel().is_none() && !x.has(SHADDA) && !x.has(TAN_F));
+        if base.starts_with(&format!("{p}ال")) && l.len() >= lp + 4 && free(lp) && free(lp + 1) {
+            return Some((p, lp + 2));
+        }
+    }
+    None
+}
+
+/// The proclitics before the article, as phonemes: w- b- f- l- k-, and ʕa- / ha- of the contractions (a b- l-
+/// before ha- keeps a vowel it was written with: bi-ha-l-).
+fn proclitics(l: &[Letter], pre: &str) -> Vec<String> {
+    let mut out: Vec<String> = Vec::new();
+    let contracted = pre.contains(['ع', 'ه']);
+    for (k, c) in pre.chars().enumerate() {
+        match c {
+            'ع' => out.extend(["ʕ".to_string(), "a".to_string()]),
+            'ه' => out.extend(["h".to_string(), "a".to_string()]),
+            _ => {
+                out.push(match c {
+                    'و' => "w",
+                    'ب' => "b",
+                    'ف' => "f",
+                    'ل' => "l",
+                    _ => "k",
+                }.into());
+                if contracted && c != 'و' {
+                    if let Some(v) = l[k].vowel() {
+                        out.push(v.into());
+                    }
+                }
+            }
+        }
+    }
+    out
+}
+
 fn segments_raw(w: &str, d: Dialect) -> Vec<String> {
     let mut l = letters(w);
     // the article written with its hamza at the start of a phrase (أَلشَّمس): the lam is as silent as in الشّمس
@@ -1597,22 +1717,16 @@ fn segments_raw(w: &str, d: Dialect) -> Vec<String> {
     let mut i = 0;
 
     // proclitics and the article
-    let art = article(&l);
+    let art = article(&l).or_else(|| contraction(&l).filter(|_| d.colloquial() && !opt("nocontraction")));
+    let contracted = art.is_some_and(|(p, _)| p.contains(['ع', 'ه']));
     if let Some((pre, after)) = art {
-        for c in pre.chars() {
-            out.push(match c {
-                'و' => "w",
-                'ب' => "b",
-                'ف' => "f",
-                'ل' => "l",
-                _ => "k",
-            }.into());
-        }
+        out = proclitics(&l, pre);
         i = after;
     }
     if art.is_some() && i < n {
         // the dialects say il- everywhere; MSA al-, but bi-l- / li-l- after the one-letter b / l
-        let v = if d.colloquial() { d.article_vowel() } else if art.is_some_and(|(p, _)| p.ends_with(['ب', 'ل'])) { "i" } else { "a" };
+        // (ʕa-l- and ha-l- bring their own vowel)
+        let v = if contracted { "" } else if d.colloquial() { d.article_vowel() } else if art.is_some_and(|(p, _)| p.ends_with(['ب', 'ل'])) { "i" } else { "a" };
         if !v.is_empty() {
             out.push(v.into());
         }
@@ -1654,6 +1768,12 @@ fn segments_raw(w: &str, d: Dialect) -> Vec<String> {
                     out.push(l[i].vowel().unwrap_or("i").into());
                 } else if l[i].has(TAN_F) {
                     out.push("an".into());
+                } else if i == 1 && art.is_none() && l[0].c == 'و' && n > 2 && d.colloquial() && l[i].vowel().is_some() && !opt("nowalif") {
+                    // w- before a hamza written as a bare alif that has its vowel: w-arūħ, w-iza (not a long ā)
+                    if is_vowel(prev_v) {
+                        out.pop();
+                    }
+                    out.push(l[i].vowel().unwrap_or("a").into());
                 } else if i == 1 && art.is_none() && matches!(l[0].c, 'و' | 'ف') && l[i].bare() && is_vowel(prev_v) && n > 4
                     && l[2].has(SUKUN) && !l[2].has(SHADDA) && (matches!(l[2].c, 'ن' | 'ل') || matches!(l[3].c, 'ت' | 'ط')) && !opt("nolink") {
                     // the linking alif of a derived verb or its noun after wa- / fa-: wa-ltaqā, wa-staqbal, fa-jtamaʕ,
@@ -1863,7 +1983,7 @@ fn segments_raw(w: &str, d: Dialect) -> Vec<String> {
         // (walad, waraq), a cluster would follow (waḥde, waʔt) or the vowels are surface vowels
         let root_w = ROOT_W.iter().any(|w| base.strip_prefix(w).is_some_and(|rest| rest.chars().count() <= 3));
         if base.starts_with('و') && art.is_none() && out.len() > 3 && out[0] == "w" && out[1] == "a" && !is_vowel(&out[2]) && is_vowel(&out[3])
-            && l.first().is_some_and(|x| x.vowel() == Some("a")) && (opt("oldwa") || !root_w && !surface(d)) {
+            && l.first().is_some_and(|x| x.vowel() == Some("a")) && l.get(1).is_none_or(|x| x.c != 'ا') && (opt("oldwa") || !root_w && !surface(d)) {
             out.remove(1);
         }
         // final long vowels are short, except in one-syllable words (mā, yā, šū)
@@ -1987,10 +2107,15 @@ fn stressed_from_in(seg: &[String], skip: usize, egyptian: bool, saidi: bool, pr
 
 pub fn word_in(lw: &str, d: Dialect) -> String {
     if !lw.chars().any(|c| ('\u{0621}'..='\u{064A}').contains(&c) || "پڤچگ".contains(c)) {
-        return lw.to_string();
+        // (letters of a script that nothing reads stay silent)
+        return if lw.chars().any(|c| c.is_alphabetic() && c as u32 > 0x3FF) { String::new() } else { lw.to_string() };
     }
-    // the article vowel is never stressed (the Maghreb article has none to skip)
-    let skip = (article(&letters(lw)).is_some() && !(d.colloquial() && d.article_vowel().is_empty())) as usize;
+    // the article vowel is never stressed (the Maghreb article has none to skip), nor are ʕa- / ha- before it
+    let l = letters(lw);
+    let skip = match contraction(&l).filter(|_| d.colloquial() && article(&l).is_none() && !opt("nocontraction")) {
+        Some((pre, _)) => proclitics(&l, pre).iter().filter(|p| is_vowel(p)).count(),
+        None => (article(&l).is_some() && !(d.colloquial() && d.article_vowel().is_empty())) as usize,
+    };
     stressed_from_in(&segments(lw, d), skip, d.region() == Region::Eg, d == Dialect::Saidi, d.region() == Region::Lev && !opt("nolevshort"))
 }
 
@@ -2099,6 +2224,7 @@ pub fn diacritize(tg: &crate::tagger::Tagger, text: &str, d: Dialect) -> String 
     // a file with the node `gold` (fully vowelled surface forms): the varieties that have it read through it
     if tg.trained_node("gold") {
         SURFACE.store(true, std::sync::atomic::Ordering::Relaxed);
+        GOLD_LEVANT.store(!["ar-ps", "ar-sy", "ar-lb"].iter().any(|n| tg.trained_node(n)), std::sync::atomic::Ordering::Relaxed);
         if gold_path(d) {
             path.push("gold");
         }
@@ -2296,9 +2422,26 @@ const NO_CONSTRUCT: &[&str] = &[
     "ثلاثة", "تلاتة", "ثلاثه", "اربعة", "أربعة", "خمسة", "ستة", "سبعة", "ثمانية", "تمانية", "تسعة", "عشرة", "شنوة", "شنية", "برشة", "هكة", "توة",
 ];
 const NOT_A_NOUN: &[&str] = &[
-    "ديال", "متاع", "تاع", "نتاع", "بتاع", "بتاعت", "في", "فى", "من", "على", "عن", "مع", "الى", "إلى", "او", "أو", "هذا", "هذه", "هذي", "هاد",
+    "ديال", "متاع", "تاع", "نتاع", "بتاع", "بتاعت", "تبع", "تبعت", "تبعي", "تبعك", "تبعه", "تبعو", "تبعها", "تبعنا", "تبعكم", "تبعهم", "تبعون",
+    "حق", "حقي", "حقك", "حقه", "حقها", "حقنا", "حقكم", "حقهم", "مالت", "مالتي", "مالتك", "مالته", "مالتها", "في", "فى", "من", "على", "عن", "مع", "الى", "إلى", "او", "أو", "هذا", "هذه", "هذي", "هاد",
     "هادي", "ده", "دي", "هو", "هي",
+    // more prepositions (also "without", "like", "because of")
+    "عند", "بين", "قبل", "بعد", "تحت", "فوق", "جنب", "قدام", "ورا", "حول", "ضد", "منذ", "حتى", "لحد", "بدون", "بلا", "غير", "زي",
+    "مثل", "متل", "عشان", "علشان", "مشان", "منشان", "له", "لها", "لي", "لك", "لكم", "لنا", "لهم", "الي", "الك", "الو", "اله", "الها", "النا",
+    "الهم", "الكم", "به", "بها", "بهم", "بيه", "بيها", "بيك", "بيهم",
+    // "or", "but", the negators before a predicate, the auxiliaries and the modals
+    "ولا", "بس", "لكن", "مش", "مو", "موب", "لا", "لم", "لن", "كان", "كانت", "كانو", "كانوا", "صار", "صارت", "لازم", "ممكن", "يمكن", "عم",
+    "رح", "راح", "قاعد", "قاعدة", "بدي", "بدك", "بده", "بدو", "بدها", "بدنا", "بدكم", "بدكن", "بدهم", "بدهن",
+    // the other pronouns and demonstratives, the question words
+    "انا", "انت", "انتي", "احنا", "نحنا", "هم", "هن", "هاي", "هدول", "هذول", "دول", "شو", "ايش", "وين", "كيف", "ليش", "ليه", "فين",
+    "ازاي", "شنو", "متى",
 ];
+/// Prepositions that take a pronoun suffix (fīha, minnu, ʕalēk, maʕi, ʕindu), and the suffixes.
+const PREP_STEMS: &[&str] = &["في", "من", "علي", "عن", "مع", "عند", "بين", "قبل", "بعد", "تحت", "فوق", "جنب", "مثل", "متل", "زي", "ورا", "قدام"];
+const PRON_SUFFIXES: &[&str] = &["ه", "ها", "هم", "هن", "ك", "كم", "كن", "كي", "كو", "ي", "نا", "و", "ني"];
+/// Nouns that begin like the imperfect with b- (bi-yrūħ, b-tiħki): bēt, bēḍ, bayān, bīʔa, Pepsi, pyjama, bīra,
+/// bitāʕ, petrol, bitingān.
+const B_NOUNS: &[&str] = &["بيت", "بيو", "بيض", "بيا", "بيئ", "بيب", "بيج", "بير", "بيك", "بتاع", "بتر", "بتن"];
 
 /// An Arabic letter (not a mark, a digit or a sign).
 fn is_letter(c: char) -> bool {
@@ -2311,7 +2454,133 @@ fn no_construct(plain: &[char], p: usize) -> bool {
     let word: String = plain[a..=p].iter().collect();
     let next: String = plain[p + 1..].iter().skip_while(|&&c| c == ' ').take_while(|&&c| is_letter(c)).collect();
     let bare = |w: &str| ["و", "ف"].iter().find_map(|x| w.strip_prefix(x).filter(|r| r.chars().count() >= 3)).map_or(w.to_string(), str::to_string);
-    NO_CONSTRUCT.contains(&bare(&word).as_str()) || NOT_A_NOUN.contains(&next.as_str()) || NOT_A_NOUN.contains(&bare(&next).as_str())
+    if NO_CONSTRUCT.contains(&bare(&word).as_str()) || NOT_A_NOUN.contains(&next.as_str()) || NOT_A_NOUN.contains(&bare(&next).as_str()) {
+        return true;
+    }
+    if opt("oldconstruct2") {
+        return false;
+    }
+    let long = |w: &str, n: usize| w.chars().count() >= n;
+    // the head of a construct never has the article (is-sayyāra xarbāne w-lāzim ...)
+    let head = bare(&word);
+    if ["ال", "بال", "لل", "كال", "عال", "هال"].iter().any(|x| head.strip_prefix(x).is_some_and(|r| long(r, 3))) {
+        return true;
+    }
+    // and its second word is a noun. Not one are: "and" with its word (xarbāne w-lāzim; not walad, waraq: `ROOT_W`),
+    let and = next.starts_with('و') && long(&next, 3) && !ROOT_W.iter().any(|w| next.starts_with(w));
+    let nb = bare(&next);
+    // a preposition with the article (ʔahwe bi-l-ħalīb) or with a pronoun (fīha, minnu, ʕalēk),
+    let prep = ["بال", "لل", "عال", "كال"].iter().any(|x| nb.strip_prefix(x).is_some_and(|r| long(r, 2)))
+        || [&next, &nb].iter().any(|w| PREP_STEMS.iter().any(|x| w.strip_prefix(x).is_some_and(|r| PRON_SUFFIXES.contains(&r))));
+    // the imperfect with b- (bi-yrūħ, b-tiħki), and the participle of the tenth form (mistanni, mistaʕjil)
+    let verb = (nb.starts_with("بي") || nb.starts_with("بت")) && long(&nb, 4) && !B_NOUNS.iter().any(|x| nb.starts_with(x));
+    let participle = nb.starts_with("مست") && long(&nb, 5);
+    and || prep || verb || participle
+}
+
+/// The varieties whose imperfect has a- in the first person singular (aktib, arūħ, adri): the Gulf and the
+/// peninsula, Iraq, Jordan and Palestine. (Damascus and Beirut have ʔə- / i-: ʔəktob.)
+fn first_person_a(d: Dialect) -> bool {
+    matches!(d.region(), Region::Gulf | Region::Iq) || matches!(d, Dialect::Jordanian | Dialect::PalUrban | Dialect::PalRural)
+}
+
+/// Words after which a verb written with a bare alif is the first person of the imperfect, not an imperative or
+/// a perfect: the negators, "I", and the words for wanting, having to, being able to, going to, so that.
+const BEFORE_FIRST_PERSON: &[&str] = &[
+    "ما", "مش", "مو", "موب", "لا", "انا", "اني", "آني", "بدي", "ودي", "اريد", "ابي", "ابغى", "ابغي", "ابا", "عايز", "عاوز", "عايزة", "عاوزة",
+    "لازم", "ممكن", "يمكن", "اقدر", "اگدر", "رح", "راح", "عم", "قاعد", "قاعدة", "كنت", "صرت", "عشان", "علشان", "حتى", "لحتى", "كي", "خليني",
+    "خلني",
+];
+/// Words that begin with i- (or u-) before a single consonant: "if", "to" and its pronoun forms, "that", iyyā-,
+/// "thing", "mother" with a pronoun, the perfect of "come", the Gulf's "she" and "he" (ʔiza, ʔila, ʔilak, ʔinnu,
+/// ʔiʃi, ʔimmi, ʔija, ihi, uhu).
+const ALIF_I: &[&str] = &[
+    "اذا", "ازا", "الى", "الا", "الي", "الك", "الو", "اله", "الها", "النا", "الكم", "الكن", "الهم", "الهن", "انه", "انو", "انها", "انك",
+    "اني", "انهم", "انكم", "اياك", "اياه", "اياها", "اياهم", "اياكم", "ايانا", "اشي", "اسا", "امي", "امك", "امه", "امها", "امنا", "امهم",
+    "امكم", "اجا", "اجت", "اجو", "اجوا", "اجى", "اجيت", "اجينا", "اهي", "اهيه", "اهو", "اهم",
+];
+/// The commonest comparatives (ʔafʕal: aktar, akbar, aħsan) have a-, like the first person of the same shape; so
+/// have "first" (awwal) and "I can", which has no imperative.
+const ALIF_A: &[&str] = &[
+    "اكثر", "اكتر", "اكبر", "اصغر", "احسن", "اقل", "اقرب", "ابعد", "احلى", "اغلى", "اسهل", "اصعب", "اطول", "اقصر", "اقوى", "اهم", "اسرع",
+    "ارخص", "اول", "اقدر", "اگدر",
+];
+
+/// The vowel of an unmarked word-initial alif, where the default i- is not the word's: (the mark, the word is a
+/// first-person verb). `kasra`: the tagger wrote i- or u- on it.
+///
+/// i- is the helping vowel of a word that begins with two consonants (iktib, ism, ibn, inkasar, istanna). Before
+/// one consonant and its vowel the alif is a hamza with a vowel of its own, which is a- in the first person of
+/// the imperfect (arūħ, aʃūf, asāfir, aħibb, aṣalliħ) and in most nouns (axu, amīr, akīd); the verbal nouns of
+/// the fourth form of hollow verbs have i- (idāra, iʃāra, ijāza). Before two consonants the first person
+/// (aktib, aʃtiri, adri) is spelled like the imperative, and is read only `after` a word that takes one.
+fn first_alif(l: &[(char, Vec<char>)], skel: &str, after: bool, kasra: bool) -> Option<(char, bool)> {
+    let n = l.len();
+    // (a word that begins with ال is read with the article: il-yōm, not a first person)
+    if n < 3 || ALIF_I.contains(&skel) || skel.starts_with("ال") {
+        return None;
+    }
+    if ALIF_A.contains(&skel) {
+        return Some((FATHA, matches!(skel, "اقدر" | "اگدر")));
+    }
+    let has = |k: usize, m: char| l[k].1.contains(&m);
+    let vowelled = |k: usize| has(k, FATHA) || has(k, KASRA) || has(k, DAMMA);
+    if matches!(l[1].0, 'ا' | 'و' | 'ي' | 'ى' | 'ء' | 'ئ' | 'ؤ' | 'آ' | 'أ' | 'إ' | 'ة') {
+        return None;
+    }
+    let long_next = matches!(l[2].0, 'ا' | 'ى' | 'و' | 'ي') && !vowelled(2) && !has(2, SHADDA);
+    // (a doubled consonant is two: ittifāg, illi)
+    if !has(1, SHADDA) && (vowelled(1) || !has(1, SUKUN) && long_next) {
+        // idāra, iʃāra, ijāzāt, idārtu (not amāna, aṣāla, anāqa)
+        let tail: String = l[4.min(n)..].iter().map(|x| x.0).collect();
+        let masdar = n >= 5 && l[2].0 == 'ا' && (matches!(tail.as_str(), "ة" | "ه" | "ات") || tail.starts_with('ت') && n <= 8) && !matches!(skel, "امانة" | "اصالة" | "اناقة");
+        // (a kasra of the tagger stands, unless the word is a hollow verb, arūħ aʃūf ajīb, or follows such a word)
+        let hollow = matches!(l[2].0, 'و' | 'ي') && long_next && !has(0, DAMMA);
+        if kasra && (masdar || !(hollow || after)) {
+            return None;
+        }
+        return Some(if masdar { (KASRA, false) } else { (FATHA, true) });
+    }
+    // two consonants: a first person only after a word that takes one, and not the nouns ism, ibn, ixt, the
+    // pronouns, a word with the article, a verbal noun (imtiħān, istiqlāl) or a word in -a
+    let noun = ["اسم", "ابن", "اثن", "امرا", "اخت", "ال"].iter().any(|x| skel.starts_with(x))
+        || matches!(skel, "انت" | "انتي" | "انتو" | "انتوا" | "انتم" | "انتن" | "احنا")
+        || n >= 5 && l[n - 2].0 == 'ا'
+        || l[n - 1].0 == 'ة';
+    // the perfect of the seventh, eighth and tenth forms is spelled like their first person (ma ʃtaɣal 'he did not
+    // work', ma aʃtaɣil 'I do not work'): the imperfect has i before its last consonant, or ends in ي (aʃtiri;
+    // the perfect is written اشترى)
+    let derived = n >= 5 && (l[1].0 == 'ن' || matches!(l[2].0, 'ت' | 'ط')) || l[1].0 == 'ت' && has(1, SHADDA);
+    let perfect = derived && !(l[n - 1].0 == 'ي' || has(n - 2, KASRA));
+    (after && !noun && !perfect).then_some((FATHA, true))
+}
+
+/// The vowel of a bare alif behind w- 'and', where the letters can only be w- and a word (wa + alif is otherwise
+/// a long ā: wāħid, wājib, wālid): "if" and "that" (w-iza, w-innu); the perfect of ʔakal and ʔaxad (w-akalna,
+/// w-axadt; not in Egypt and the Maghreb, which say kalna, kla); and, where the first person has a-, a hollow
+/// verb or "I come" (w-arūħ, w-aʃūf, w-aji). `l`: the word without the w-.
+fn w_alif(l: &[(char, Vec<char>)], d: Dialect) -> Option<(char, bool)> {
+    let skel: String = l.iter().map(|x| x.0).collect();
+    if matches!(skel.as_str(), "اذا" | "ازا" | "انه" | "انو" | "انها" | "انك" | "انهم") {
+        return Some((KASRA, false));
+    }
+    let n = l.len();
+    if matches!(d.region(), Region::Lev | Region::Gulf | Region::Iq) && !surface(d) {
+        let perfect = ["اكل", "اخذ", "اخد"].iter().any(|v| skel.strip_prefix(v).is_some_and(|e| matches!(e, "ت" | "نا" | "و" | "وا" | "تي" | "تو")));
+        if perfect {
+            return Some((FATHA, false));
+        }
+    }
+    if first_person_a(d) && n >= 3 {
+        let plain = |k: usize| !l[k].1.iter().any(|m| matches!(*m, FATHA | KASRA | DAMMA | SHADDA));
+        let consonant = !matches!(l[1].0, 'ا' | 'و' | 'ي' | 'ى' | 'ء' | 'ئ' | 'ؤ' | 'آ' | 'أ' | 'إ' | 'ة' | 'ل');
+        let hollow = (4..=6).contains(&n) && consonant && matches!(l[2].0, 'و' | 'ي') && plain(2) && !l[1].1.contains(&SHADDA) && !l[1].1.contains(&SUKUN);
+        let come = skel.starts_with("اجي") && n <= 5;
+        if hollow || come {
+            return Some((FATHA, true));
+        }
+    }
+    None
 }
 
 /// Marks of the tagger that no word has, put right before the rules read them:
@@ -2327,6 +2596,8 @@ fn repair_marks(text: &str, d: Dialect, given: &[String]) -> String {
     let mut a = 0;
     // `given`: the marks the writer put on each unmarked character of the text, in order (empty: none written)
     let mut at = 0;
+    // the word before this one in its clause, and whether it was read as a first person
+    let mut before: (String, bool) = (String::new(), false);
     while a < chars.len() {
         let b = a + chars[a..].iter().position(|&x| in_word(x) != in_word(chars[a])).unwrap_or(chars.len() - a);
         let run = &chars[a..b];
@@ -2334,6 +2605,9 @@ fn repair_marks(text: &str, d: Dialect, given: &[String]) -> String {
         let first = at;
         at += run.iter().filter(|x| !is_mark(**x)).count();
         if !is_letter(run[0]) {
+            if run.iter().any(|x| !x.is_whitespace()) {
+                before = (String::new(), false);
+            }
             out.extend(run);
             continue;
         }
@@ -2351,6 +2625,35 @@ fn repair_marks(text: &str, d: Dialect, given: &[String]) -> String {
             swap(&mut l[n - 2].1, SUKUN, KASRA);
         }
         let skel: String = l.iter().map(|x| x.0).collect();
+        // The vowel of a word-initial alif that the writer did not mark (`first_alif`): the tagger leaves it bare,
+        // or gives the first person the i- of Damascus and Beirut
+        let own = l[0].0 == 'ا' && given.get(first).is_none_or(|g| g.is_empty()) && !l[0].1.contains(&SHADDA);
+        let (unmarked, kasra) = (own && !l[0].1.iter().any(|m| matches!(*m, FATHA | KASRA | DAMMA)), own && l[0].1.iter().any(|m| matches!(*m, KASRA | DAMMA)));
+        let after = BEFORE_FIRST_PERSON.contains(&before.0.as_str()) || before.1;
+        let mut first_person = false;
+        // āxir 'last' is written without its madda more often than with it
+        if unmarked && skel == "اخر" && d.colloquial() && !l[1].1.contains(&SHADDA) && !opt("nofirstperson") {
+            l[0].0 = 'آ';
+        } else if (unmarked || kasra) && first_person_a(d) && !opt("nofirstperson") {
+            if let Some((v, verb)) = first_alif(&l, &skel, after, kasra) {
+                l[0].1.retain(|m| !matches!(*m, SUKUN | KASRA | DAMMA));
+                l[0].1.insert(0, v);
+                first_person = verb;
+            }
+        } else if own && after && first_person_a(d) && l[0].1.contains(&FATHA) && n >= 3 {
+            // (the tagger's own a- after such a word: abi arūħ)
+            first_person = true;
+        }
+        // w- before a word that begins with a bare alif: the alif is the word's hamza, not a long ā (`w_alif`)
+        if n >= 4 && l[0].0 == 'و' && l[1].0 == 'ا' && d.colloquial() && !opt("nowalif") && given.get(first + 1).is_none_or(|g| g.is_empty())
+            && !l[1].1.iter().any(|m| matches!(*m, FATHA | KASRA | DAMMA | SHADDA | TAN_F)) {
+            if let Some((v, verb)) = w_alif(&l[1..], d) {
+                l[1].1.insert(0, v);
+                first_person = verb;
+            }
+        }
+        // (the verbs of one clause share their subject: arīd arūħ li-s-sūg aʃtiri)
+        before = (skel.clone(), first_person || before.1);
         if cores(&skel).iter().any(|x| x == "سنة") {
             if let (Some(k), Some(j)) = (l.iter().rposition(|x| x.0 == 'س'), l.iter().rposition(|x| x.0 == 'ن')) {
                 if l[k].1.contains(&DAMMA) && !l[j].1.contains(&SHADDA) {
@@ -2880,6 +3183,137 @@ mod tests {
         assert_eq!(lev("بِيْت", Dialect::Msa), "biːt");
         assert_eq!(cardinal_in(25, Dialect::Syrian), ["خَمْسِة", "وعِشْرِين"]);
         assert_eq!(cardinal_in(1938, Dialect::Lebanese)[0], "أَلْف");
+    }
+
+    /// ʕa-l- (ʕala + the article) and the demonstrative ha-l-: a short a, the article assimilates as everywhere,
+    /// and the stress stays on the noun. A lam with a vowel belongs to a word (ʕālam, ʕāli).
+    #[test]
+    fn contractions_with_the_article() {
+        assert_eq!(word_in("عَالمَكتَب", Dialect::Lebanese), "ʕalˈmaktab");
+        assert_eq!(word_in("عَالشَّمس", Dialect::Syrian), "ʕaʃˈʃams");
+        assert_eq!(word_in("هَالوَلَد", Dialect::Syrian), "halˈwalad");
+        assert_eq!(word_in("بِهَالدَّفتَر", Dialect::PalUrban), "bihadˈdaftar");
+        assert_eq!(word_in("وهَالكَلب", Dialect::Jordanian), "whalˈkalb");
+        assert_eq!(word_in("عَالَم", Dialect::Syrian), "ˈʕaːlam");
+        assert_eq!(word_in("عَالِي", Dialect::Syrian), "ˈʕaːli");
+        assert_eq!(word_in("عَاليِة", Dialect::Syrian), "ˈʕaːlje");
+        assert_eq!(word_in("هَالِك", Dialect::Syrian), "ˈhaːlik");
+        // a learned word behind the contraction keeps its q
+        assert_eq!(Reflex::new(Dialect::Syrian, "عالقانون").qaf, "q");
+        // MSA has no such contraction
+        assert_eq!(word_in("عَالمَكتَب", Dialect::Msa), "ʕaːlˈmaktab");
+    }
+
+    /// الف / الفين / الاف written with a bare alif are the thousands, not the article and a word.
+    #[test]
+    fn thousands_with_a_bare_alif() {
+        assert_eq!(word_in("الف", Dialect::Gulf), "ˈalf");
+        assert_eq!(word_in("الفين", Dialect::Syrian), "alˈfeːn");
+        assert_eq!(word_in("الفين", Dialect::Moroccan), "alˈfiːn");
+        assert_eq!(word_in("الفين", Dialect::Msa), "ʔalˈfajn");
+        assert_eq!(word_in("الاف", Dialect::Iraqi), "aːˈlaːf");
+        assert_eq!(word_in("والف", Dialect::Egyptian), "ˈwalf");
+        // the article before ف is untouched, and so is the verb with a doubled lam
+        assert_eq!(word_in("الفِيل", Dialect::Syrian), "ilˈfiːl");
+        assert_eq!(word_in("الفَرق", Dialect::Syrian), "ilˈfarʔ");
+        assert_eq!(word_in("أَلَّف", Dialect::Syrian), "ˈallaf");
+    }
+
+    fn repaired(text: &str, d: Dialect) -> String {
+        let n = text.chars().filter(|&c| !is_mark(c)).count();
+        repair_marks(text, d, &vec![String::new(); n])
+    }
+
+    /// The first person singular of the imperfect has a- in the Gulf, Iraq, Jordan and Palestine. An unmarked
+    /// alif before one consonant and its vowel is a- (hollow, doubled and derived verbs); before two consonants
+    /// the spelling is also the imperative's, and a- is read after a word that takes a first person.
+    #[test]
+    fn first_person_a() {
+        for d in [Dialect::Gulf, Dialect::Iraqi, Dialect::Jordanian, Dialect::PalUrban, Dialect::Najdi] {
+            assert_eq!(repaired("انُوم", d), "اَنُوم", "{}", d.code());
+            assert_eq!(repaired("اسَاعِد", d), "اَسَاعِد");
+            assert_eq!(repaired("اشِدّ", d), "اَشِدّ");
+            // the imperative keeps i-; after "must", "not", "I want" the same letters are the first person
+            assert_eq!(repaired("ارْسِم", d), "ارْسِم");
+            assert_eq!(repaired("لازم ارْسِم", d), "لازم اَرْسِم");
+            assert_eq!(repaired("ما انْسَى", d), "ما اَنْسَى");
+            // and so are the later verbs of the clause, up to the next punctuation mark
+            assert_eq!(repaired("لازم انُوم بالبيت اطْلَع", d), "لازم اَنُوم بالبيت اَطْلَع");
+            assert_eq!(repaired("لازم انُوم، ارْجَع بعدين", d), "لازم اَنُوم، ارْجَع بعدين");
+            // the tagger's i- of the northern Levant is overridden only where the word must be a first person
+            assert_eq!(repaired("اِنُوم", d), "اَنُوم");
+            assert_eq!(repaired("لازم اِرْسِم", d), "لازم اَرْسِم");
+            assert_eq!(repaired("اِرْسِم", d), "اِرْسِم");
+            // not the nouns, the function words and the verbal nouns
+            assert_eq!(repaired("ما اسْمَك", d), "ما اسْمَك");
+            assert_eq!(repaired("لازم امْتِحَان", d), "لازم امْتِحَان");
+            // nor the perfect of a derived verb after "not" (ma ntaqal 'he did not move'; ma antiqil 'I do not move')
+            assert_eq!(repaired("ما انْتَقَل", d), "ما انْتَقَل");
+            assert_eq!(repaired("ما انْتَقِل", d), "ما اَنْتَقِل");
+            assert_eq!(repaired("لازم اُرْسُم", d), "لازم اَرْسُم");
+            assert_eq!(repaired("اتِّحَاد", d), "اتِّحَاد");
+            // a word with the article is no first person, and starts none for the clause
+            assert_eq!(repaired("اليوم ارْجَع", d), "اليوم ارْجَع");
+            assert_eq!(repaired("ما اتَّحَد", d), "ما اتَّحَد");
+            assert_eq!(repaired("اذا", d), "اذا");
+            assert_eq!(repaired("افَادَة", d), "اِفَادَة");
+            // the comparative has a- too
+            assert_eq!(repaired("اصْغَر", d), "اَصْغَر");
+        }
+        // Damascus and Beirut have ʔə- / i-: untouched
+        assert_eq!(repaired("انُوم", Dialect::Syrian), "انُوم");
+        assert_eq!(repaired("لازم ارْسِم", Dialect::Lebanese), "لازم ارْسِم");
+        assert_eq!(word_in(&repaired("انُوم", Dialect::Iraqi), Dialect::Iraqi), "aˈnuːm");
+        assert_eq!(word_in("ادري", Dialect::Gulf), "ˈadri");
+        // āxir 'last' without its madda
+        assert_eq!(repaired("اخِر", Dialect::Syrian), "آخِر");
+        // behind w- the alif of such a word is its hamza, not a long ā; wāħid and wājib are words
+        assert_eq!(word_in(&repaired("وانُوم", Dialect::Iraqi), Dialect::Iraqi), "waˈnuːm");
+        assert_eq!(word_in(&repaired("واجِي", Dialect::Gulf), Dialect::Gulf), "ˈwadʒi");
+        assert_eq!(word_in(&repaired("واخَذنا", Dialect::Syrian), Dialect::Syrian), "waˈxadna");
+        assert_eq!(word_in(&repaired("واذا", Dialect::Jordanian), Dialect::Jordanian), "ˈwiða");
+        assert_eq!(word_in(&repaired("وَاحِد", Dialect::Iraqi), Dialect::Iraqi), "ˈwaːħid");
+        assert_eq!(word_in(&repaired("وَاجِب", Dialect::Gulf), Dialect::Gulf), "ˈwaːdʒib");
+        assert_eq!(word_in(&repaired("وَالِدنا", Dialect::Syrian), Dialect::Syrian), "waːˈlidna");
+    }
+
+    /// Tāʾ marbūṭa takes its t only as the head of a construct: not with the article, and not before "and", a
+    /// preposition, "without", an auxiliary, a b-imperfect or a participle of the tenth form.
+    #[test]
+    fn construct_needs_a_noun_after_it() {
+        let veto = |t: &str| {
+            let plain: Vec<char> = t.chars().collect();
+            no_construct(&plain, plain.iter().position(|&c| c == 'ة').unwrap())
+        };
+        for t in ["الشنطة جديدة", "شنطة بدون سحاب", "شنطة وكتاب", "شوربة بالليمون", "خزانة فيها رفوف", "جارة بتطبخ", "بنتة مستعجلة تروح",
+                  "غرفة لازم تترتب", "جدة عندها بيت", "طاولة تحت الشجرة", "حبة ولا حبتين"] {
+            assert!(veto(t), "{t}");
+        }
+        for t in ["شنطة المدرسة", "شنطة ابني", "غرفة ولد", "علبة بيبسي", "محطة بنزين", "سيارة علي", "جامعة بيروت", "نهاية ما حكينا"] {
+            assert!(!veto(t), "{t}");
+        }
+    }
+
+    /// Everyday words of Baghdad and the Syrian ʃlōn; ʔ for ق in the towns of the Levant except in learned words.
+    #[test]
+    fn everyday_words() {
+        assert_eq!(lev("كلش", Dialect::Iraqi), "kulliʃ");
+        assert_eq!(lev("شگد", Dialect::Iraqi), "ʃgadd");
+        assert_eq!(lev("خوش", Dialect::Iraqi), "xoːʃ");
+        assert_eq!(lev("هسه", Dialect::Iraqi), "hassa");
+        assert_eq!(lev("تمن", Dialect::Iraqi), "timman");
+        assert_eq!(lev("شلونك", Dialect::Syrian), "ʃloːnak");
+        for d in [Dialect::Lebanese, Dialect::Syrian, Dialect::PalUrban] {
+            assert_eq!(lev("قَمَر", d), "ʔamar", "{}", d.code());
+            assert_eq!(lev("سُوق", d), "suːʔ");
+            assert_eq!(lev("قَانُون", d), "qaːnuːn");
+            // the tagger's q for an everyday word is not read (the first reading of ق is q)
+            assert_eq!(lev(&format!("ق{}َمَر", READING[0]), d), "ʔamar");
+            assert_eq!(with_register(Register::Formal, || lev("قَمَر", d)), "qamar");
+        }
+        assert_eq!(lev("قَمَر", Dialect::Jordanian), "qamar");
+        assert_eq!((lev("كثِير", Dialect::PalUrban), lev("أَكثَر", Dialect::PalUrban)), ("ktiːr".into(), "aktar".into()));
+        assert_eq!(lev("كثِير", Dialect::Jordanian), "kθiːr");
     }
 
     #[test]

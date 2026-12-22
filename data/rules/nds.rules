@@ -323,3 +323,14 @@ w = veː
 x = ɪks
 y = ʏpsilɔn
 z = t͡sɛt
+
+[units]
+// words: Wiktionary, the translations of metre and degree Celsius; the High German words for the others
+km = Kilometer
+m = Meter
+cm = Zentimeter
+mm = Millimeter
+kg = Kilogramm
+g = Gramm
+l = Liter
+°C = Grad Celsius

@@ -433,7 +433,27 @@ pub fn word(lw: &str) -> String {
             syllable(&s, t, false).unwrap_or_default()
         }));
     }
+    if let Some(m) = unmarked(lw) {
+        return word(&m);
+    }
     loan(&s, tone)
+}
+
+/// A Vietnamese word written without its diacritics (Nguyen for Nguyên, Truong for Trương): the spelling with one
+/// vowel letter (or uo) marked that makes it a syllable of the orthography. Only plain ASCII words.
+fn unmarked(lw: &str) -> Option<String> {
+    if !lw.is_ascii() {
+        return None;
+    }
+    let ok = |w: &str| {
+        let (s, tone) = letters(w);
+        !s.is_empty() && syllable(&s, tone, false).is_some()
+    };
+    [("uo", "ươ"), ("e", "ê"), ("o", "ô"), ("o", "ơ"), ("u", "ư"), ("a", "â"), ("a", "ă")]
+        .iter()
+        .filter(|(a, _)| lw.contains(a))
+        .map(|(a, b)| lw.replace(a, b))
+        .find(|w| ok(w))
 }
 
 /// Joins the syllables of one word; the level tone is `7` on the last one only.
@@ -884,6 +904,13 @@ pub fn symbol(c: char) -> Option<&'static str> {
 #[cfg(test)]
 mod tests {
     use super::{cardinal, prenormalize, with_region, word, Region};
+
+    #[test]
+    fn unmarked_words() {
+        assert_eq!(word("nguyen"), word("nguyên"));
+        assert_eq!(word("truong"), word("trương"));
+        assert_eq!(word("duong"), word("dương"));
+    }
 
     #[test]
     fn loans() {

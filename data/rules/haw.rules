@@ -174,3 +174,12 @@ w = weː
 x = eks
 y = waj
 z = zi
+
+[units]
+// words: Wiktionary, the translation of metre; the other words borrowed from English in the Hawaiian spelling
+km = kilomika
+m = mika
+cm = kenimika
+kg = kilokalame
+g = kalame
+l = lika

@@ -183,12 +183,18 @@ def main():
     ap.add_argument("--data", default=None)
     ap.add_argument("--top", type=int, default=20000)
     ap.add_argument("--words", default=None, help="file of words to evaluate (uniform weights)")
+    ap.add_argument("--text", help="frequent words and their weights from this text (for a language wordfreq has no list for)")
     ap.add_argument("--all", action="store_true", help="every word in the gold list (uniform weights)")
     ap.add_argument("--label", default="")
+    ap.add_argument("--wide", action="store_true", help="the coarse fold of tools/wide_fold.py for both systems")
     ap.add_argument("--no-espeak", action="store_true")
     ap.add_argument("--show", type=int, default=0)
     ap.add_argument("--lenient", action="store_true", help="en: treat unstressed ɪ/ə as equal")
     a = ap.parse_args()
+    if a.wide:  # one coarse fold for every language and both systems instead of the language's own
+        from wide_fold import wide
+
+        globals()["collapse"] = lambda s, lang: wide(s)
     global LENIENT
     LENIENT = a.lenient
     lang = a.lang
@@ -204,6 +210,16 @@ def main():
         words = [w.strip() for w in open(a.words, encoding="utf8") if w.strip() in gold]
         weights = {w: 1.0 for w in words}
         kind = f"{len(words)} listed words (uniform)"
+    elif a.text:
+        count = collections.Counter(re.findall(r"[^\W\d_]+(?:['’][^\W\d_]+)*", unicodedata.normalize("NFC", open(a.text, encoding="utf8").read()).lower()))
+        weights = {}
+        for w, n in count.most_common(a.top):
+            for k in ((w, w.capitalize()) if len(w) > 1 else (w,)):
+                if k in gold:
+                    weights[k] = n
+                    break
+        words = list(weights)
+        kind = f"top {len(words)} words of {os.path.basename(a.text)} (weighted by count, {sum(weights.values()) / sum(count.values()):.0%} of its words)"
     else:
         try:
             cand = top_n_list(lang, a.top * 3)

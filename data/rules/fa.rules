@@ -7,6 +7,7 @@
 // A text with the marks written by its author is read too. Bare text without the model is guessed (a between consonants).
 // ow (دولت) is written o, as Tehran says it and espeak writes it. Stress: last syllable of the word without its enclitics;
 // verbs have it on می- نمی- نـ بـ.
+// dot: Unicode CLDR, common/annotations (Unicode License v3)
 name = Persian
 alias = fas pes per fa-ir
 script = Arab
@@ -14,6 +15,9 @@ gold = fas_arab_broad fas_arab_narrow
 decimal = مُمَيِّز
 minus = مَنفې
 thousands = ,
+dot = نُقطِه
+times = ضَرب دَر
+over = تَقسیم بَر
 
 [classes]
 A = َ ِ ُ

@@ -6,8 +6,9 @@
 name = Kazakh (Latin)
 alias = kaz-latn
 script = Latn
-status = unmeasured
+status = indicative
 spelling_of = kk
+gold = pairs_kk-latn // tools/pairs_gold.py
 
 [classes]
 W = a ä e i ı o ö u ü ū y
@@ -68,3 +69,13 @@ c > ц
 ş > ш
 y > ы
 ı > і
+
+[units]
+// words: Wiktionary (en, fr, ru), the translations of kilogram, kilometre, centimetre, metre, gram, litre, Kazakh, in Latin letters
+km = kilometr
+m = metr
+cm = santimetr
+mm = millimetr
+kg = kilogramm
+g = gramm
+l = litr

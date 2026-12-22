@@ -2,7 +2,7 @@
 name = Karakalpak (Cyrillic)
 alias = kaa-cyrl-uz
 script = Cyrl
-status = unmeasured
+status = indicative
 include = kaa
 decimal = пүтин
 minus = минус

@@ -88,6 +88,64 @@ fn decompose(c: char) -> Option<Syl> {
     Some(Syl { on: L[(i / 588) as usize], v: V[((i % 588) / 28) as usize], co: T[(i % 28) as usize], ch: c, start: false, tense: false, insert: false, neutral: false, plain: false })
 }
 
+/// Chinese characters in their Sino-Korean reading: 北京에 is 북경에. `None` when there are none.
+/// data/ko_hanja.txt: Unihan kHangul, written by tools/build_ko_hanja.py (Unicode License v3).
+fn hanja(text: &str) -> Option<String> {
+    let han = |c: char| matches!(c, '\u{3400}'..='\u{4dbf}' | '\u{4e00}'..='\u{9fff}' | '\u{f900}'..='\u{faff}' | '\u{20000}'..='\u{323af}');
+    if !text.contains(han) {
+        return None;
+    }
+    static TABLE: std::sync::OnceLock<std::collections::HashMap<char, char>> = std::sync::OnceLock::new();
+    let table = TABLE.get_or_init(|| {
+        include_str!("../data/ko_hanja.txt").lines().filter_map(|l| l.chars().next().map(|s| (s, l))).flat_map(|(s, l)| l.chars().skip(1).map(move |c| (c, s))).collect()
+    });
+    let c: Vec<char> = text.chars().collect();
+    let mut out = String::with_capacity(text.len());
+    // the syllable before, in the same word
+    let mut last: Option<char> = None;
+    let mut open: Option<usize> = None;
+    for (i, &x) in c.iter().enumerate() {
+        // 북경(北京): the characters in brackets only write the word before them once more
+        if let (')', Some(from)) = (x, open.take_if(|_| !han(x))) {
+            let (word, read) = (out[..from].trim_end(), &out[from + 1..]);
+            let n = read.chars().count();
+            let same = word.chars().rev().zip(read.chars().rev()).filter(|(a, b)| a == b).count();
+            if n > 0 && 2 * same >= n {
+                out.truncate(from);
+                last = None;
+                continue;
+            }
+        }
+        if x == '(' && c.get(i + 1).is_some_and(|&d| han(d)) && out.trim_end().ends_with(|c| decompose(c).is_some()) {
+            open = Some(out.len());
+        }
+        let Some(&s) = table.get(&x) else {
+            out.push(x);
+            last = decompose(x).map(|_| x);
+            continue;
+        };
+        let n = s as u32 - 0xAC00;
+        let (l, v, t) = (n / 588, n % 588 / 28, n % 28);
+        // i and the vowels with a glide: ㅑ ㅒ ㅕ ㅖ ㅛ ㅠ ㅣ
+        let y = matches!(v, 2 | 3 | 6 | 7 | 12 | 17 | 20);
+        let next_dj = c.get(i + 1).and_then(|n| table.get(n).copied().or(Some(*n))).and_then(decompose).is_some_and(|n| matches!(n.on, 'ㄷ' | 'ㅈ'));
+        let (l, t) = match (l, last) {
+            // the initial-sound law: 女子 여자, 李 이, 來日 내일
+            (5 | 2, None) if y => (11, t),
+            (5, None) => (2, t),
+            // 比率 비율, 百分率 백분율, but 確率 확률
+            (5, Some(p)) if matches!(v, 6 | 17) && t == 8 && decompose(p).is_some_and(|p| matches!(p.co.0, '\0' | 'ㄴ')) => (11, t),
+            // 不動産 부동산
+            _ if x == '不' && next_dj => (l, 0),
+            _ => (l, t),
+        };
+        let s = char::from_u32(0xAC00 + l * 588 + v * 28 + t).unwrap_or(s);
+        out.push(s);
+        last = Some(s);
+    }
+    Some(out)
+}
+
 fn is_stop(c: char) -> bool {
     matches!(c, 'ㄱ' | 'ㄷ' | 'ㅂ')
 }
@@ -891,6 +949,8 @@ fn read_number(int: &str, dec: &str) -> String {
 /// Digits, units and capital-letter acronyms written out in Hangul, with a counter joined to its numeral (세개, 십육명), so that
 /// the sound changes inside it are made by `word`.
 pub fn prenormalize(text: &str) -> String {
+    let read = if text.is_ascii() { None } else { hanja(text) };
+    let text = read.as_deref().unwrap_or(text);
     // no-break spaces, as in `5 km`
     let c: Vec<char> = text.chars().map(|x| if matches!(x, '\u{a0}' | '\u{202f}' | '\u{2009}') { ' ' } else { x }).collect();
     if !c.iter().any(|x| x.is_ascii_alphanumeric()) {

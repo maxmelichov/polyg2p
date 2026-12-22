@@ -7,6 +7,7 @@
 // Vowel length, automatic before r and voiced consonants, is not written. The five regional written languages are not modelled.
 // Numbers: the Wiktionary translations of the English number words for Rumantsch Grischun (tschintg, otg, diesch,
 // ventg); Chan's list is of another variety. Hundreds above 200, milliun and milliarda by the same pattern.
+// dot: Unicode CLDR, common/annotations (Unicode License v3)
 name = Romansh
 alias = roh rm-ch rumantsch
 status = indicative
@@ -14,6 +15,7 @@ script = Latn
 gold = wikt_rm
 decimal = comma
 minus = minus
+dot = punct
 
 [classes]
 V = a e i o u ä ö ü é è à ê ï y ì ò ù

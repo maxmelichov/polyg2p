@@ -22,8 +22,11 @@ The one-syllable rows are part of the rows above.
 
 ## Known gaps
 
-* Words are not read as words. The script marks syllables, not words, and the engine splits at the tsheg, so the second
-  syllable keeps its low tone and its aspiration, and there is no vowel harmony. That is the distance between the two
-  groups of rows. It needs word segmentation.
+* Most words are not read as words. The script marks syllables, not words, and the engine splits at the tsheg. Since 2026-12-22 two
+  syllables that stand alone, and a syllable with a nominal ending (པ པོ བ བོ མོ), are read as one word: only the first syllable keeps a low
+  tone, the falling tones are left to the last one, and a low stop inside has no aspiration. That brought the development part from 43.6%
+  to 54.3% (lang; PER in the table is from before). The test part was not scored again, so its 35.4% is the older file.
+  Longer words in running text would need word segmentation, and there is no vowel harmony.
+* 114 of the 456 development words still wrong differ only in the tone of the last syllable, which the reference leaves out there.
 * The order of the number words from 10 000 on and the words for the decimal point, the minus sign and the symbols come
   from no source that was opened; a native speaker should check them.

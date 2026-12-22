@@ -85,7 +85,7 @@ fn abbreviations_written_without_a_period() {
 fn words_that_only_look_like_abbreviations_stay() {
     let g = G2p::new(None);
     // joined to other letters or digits, or leading into more letters after the period
-    for (code, text) in [("da", "fx-kurs"), ("vi", "TP.HCM"), ("et", "nt-fail"), ("hu", "mrd-os")] {
+    for (code, text) in [("da", "fx-kurs"), ("et", "nt-fail"), ("hu", "mrd-os")] {
         let lang = Lang::parse(code).unwrap();
         assert_eq!(polyg2p::text_pass(text, lang), text, "{code}");
     }

@@ -51,6 +51,20 @@ inconsistent reduction (many entries are written unreduced), so it does not test
 | top 20k frequent words found in the gold (594, frequency-weighted) | 99.7% | 0.3% | 99.7% | 0.5% |
 | all lower-case Cyrillic gold headwords (6 618, uniform) | **93.3%** | 1.0% | 91.9% | 1.2% |
 
+2026-12-22: softness now goes leftwards through a whole cluster (ачарсцвелы, канцлер) and лл, ддз before a soft vowel are one long soft consonant
+(вяселле, суддзя), as in BelG2P. The fold no longer counts the softness of д т before a soft н, where the two references contradict each
+other (дні: d in WikiPron, dʲ in BelG2P); this raises both systems.
+
+| set, new fold | before | now | espeak |
+|---|---|---|---|
+| 594 frequent words, Russian weights | 99.9% | **99.9%** | 99.7% |
+| 2 748 words of the Belarusian Tatoeba sentences, weighted by count | 96.1% | **96.2%** | 94.9% |
+| all 7 229 headwords, uniform | 94.4% | **94.6%** | 91.7% |
+| BelG2P transcriptions, segments, dev (8 158) | 96.6% | **97.1%** | - |
+
+Most of what is left in the frequent words is initial і, which WikiPron writes `ji` in 130 of 131 words, stressed or not; the module writes the j only
+under stress.
+
 Treat the numbers as "reading as spelled, with the consonant rules right", not as the accuracy of a
 spoken Belarusian reading.
 

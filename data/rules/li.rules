@@ -308,3 +308,12 @@ $ = dollar
 [abbrev]
 dr = dokter
 nr = nómmer
+
+[units]
+// words: Wiktionary (en, fr, ru), the translations of kilogram, kilometre, centimetre, metre, gram, litre
+km = kilomaeter
+m = maeter
+cm = centimeter
+kg = kilogram
+g = gram
+l = liter

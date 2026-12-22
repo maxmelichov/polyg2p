@@ -5,10 +5,11 @@
 name = Tetum
 alias = tetun tet-tl
 script = Latn
-status = unmeasured
+status = indicative
 apostrophe = ʼ
 decimal = vírgula
 minus = menus
+gold = concept_tet
 
 [classes]
 V = a e i o u ā ē ī ō ū á é í ó ú
@@ -158,3 +159,12 @@ w = dubleve
 x = ʃis
 y = ipsilon
 z = ze
+
+[units]
+// words: no source found for this language, borrowed: the Portuguese words in the Tetum spelling
+km = kilómetru
+m = metru
+cm = sentímetru
+kg = kilograma
+g = grama
+l = litru

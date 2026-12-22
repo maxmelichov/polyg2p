@@ -148,3 +148,11 @@ w = dabolju
 x = eks
 y = waj
 z = zi
+
+[units]
+// words: no source found for this language, borrowed: the English words in the Fijian spelling
+km = kilomita
+m = mita
+kg = kilokaramu
+g = karamu
+l = lita

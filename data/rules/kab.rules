@@ -217,3 +217,12 @@ $ = idularen
 
 [clitics]
 n d s i di deg seg ɣer ɣef ur ad u ar
+
+[units]
+// words: Wiktionary, the translations of kilogram, metre, litre; ikilumitren, santimitr, lmitrat as in the Kabyle Wikipedia
+km = akilumitr, ikilumitren
+m = lmitra, lmitrat
+cm = santimitr, isantimitren
+mm = milimitr
+kg = akilugram, ikilugramen
+l = llitra, llitrat

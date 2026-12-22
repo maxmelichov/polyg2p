@@ -160,3 +160,13 @@ $ = dolar
 @ = arobaz
 ° = degre
 = = egal
+
+[units]
+// words: no source found for this language, borrowed: the French words in the Kreol spelling
+km = kilomet
+m = met
+cm = santimet
+mm = milimet
+kg = kilo
+g = gram
+l = lit

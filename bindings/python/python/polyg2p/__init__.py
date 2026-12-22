@@ -28,10 +28,11 @@ from ._polyg2p import ALL_LANGS, CORE_LANGS, Engine
 from .ipa import (
     IpaSymbol, ipa_decode, ipa_encode, ipa_normalize, ipa_parse, ipa_symbols, ipa_to_espeak_vocab, ipa_tokenize, ipa_unknown,
 )
+from .japanese import fetch_japanese
 from .vocab import unknown_symbols, VOCAB
 
 __all__ = [
-    "Phonemizer", "Engine", "unknown_symbols", "VOCAB", "SUPPORTED_LANGS", "default_data_dir",
+    "Phonemizer", "Engine", "unknown_symbols", "VOCAB", "SUPPORTED_LANGS", "default_data_dir", "fetch_japanese",
     "IpaSymbol", "ipa_symbols", "ipa_tokenize", "ipa_normalize", "ipa_to_espeak_vocab", "ipa_unknown", "ipa_parse", "ipa_encode", "ipa_decode",
 ]
 

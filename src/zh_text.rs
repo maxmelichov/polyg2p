@@ -649,6 +649,10 @@ impl Scan<'_> {
             Some('‰') => Some("千分之"),
             _ => None,
         };
+        // (`50 %`)
+        if self.at(n) == Some(' ') && pct(self.at(n + 1)).is_some() {
+            n += 1;
+        }
         if let Some(w) = pct(self.at(n)) {
             let t = format!("{w}{}", decimal(&num, true));
             self.push(&t);

@@ -2,6 +2,8 @@
 
 Rules only (`src/et.rs`, no lexicon, no model). Stress on the first syllable but for loans; a doubled vowel
 or consonant is `ː`; `õ ä ö ü` = `ɤ æ ø y`; `ng` and `nk` = `ŋk` / `ŋ`.
+An ordinal written `N.` before a lower-case word is read as an ordinal in the case of the year word or month
+name after it (`2005. aastal` *kahe tuhande viiendal aastal*, `5. mail` *viiendal mail*), else in the nominative.
 
 ## Accuracy vs Wiktionary (WikiPron `est_latn_broad.tsv`)
 

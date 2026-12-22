@@ -31,9 +31,36 @@ fn capitalize(s: &str) -> String {
     }
 }
 
+/// An all-capital token said as letter names. Besides the shared rule, German spells three-letter acronyms
+/// ending in two consonants (ARD, ABS, ADS), which the shared rule reads as a syllable,
+pub fn spelled_acronym(w: &str) -> bool {
+    if crate::spell::is_acronym(w) {
+        return true;
+    }
+    let c: Vec<char> = w.chars().collect();
+    // ... and those with a doubled letter (FAA, ICC)
+    c.len() == 3 && c.iter().all(|ch| ch.is_ascii_uppercase()) && (c[1..].iter().all(|ch| !"AEIOUY".contains(*ch)) || c[1] == c[2] || c[0] == c[1])
+}
+
 /// Demote every primary stress to secondary.
 fn secondary(p: &str) -> String {
     p.replace('ˈ', "ˌ")
+}
+
+/// Join a morpheme after `prev`. t + sch across a compound or prefix boundary is t followed by ʃ, not the
+/// affricate (Zeit|schrift, Gut|schein, ent|schuldigen); written `tʃ` folds into ʧ downstream, so the stress
+/// mark of the next syllable moves to its onset (ˈ before ʃ) and keeps the two apart.
+fn seam(prev: &str, next: &str) -> String {
+    if prev.ends_with('t') && next.starts_with('ʃ') {
+        if let Some(k) = next.find(['ˈ', 'ˌ']) {
+            let onset = &next[..k];
+            if onset.chars().all(|ch| matches!(ch, 'ʃ' | 'p' | 't' | 'r' | 'ɾ' | 'l' | 'm' | 'n' | 'v')) {
+                let mark = next[k..].chars().next().unwrap();
+                return format!("{mark}{onset}{}", &next[k + mark.len_utf8()..]);
+            }
+        }
+    }
+    next.to_string()
 }
 
 impl German {
@@ -200,7 +227,15 @@ impl German {
             return p;
         }
         if w.contains('-') {
-            let parts: Vec<String> = w.split('-').filter(|p| !p.is_empty()).map(|p| self.word(p)).collect();
+            // an acronym before a hyphen is spelled as in running text (US-Truppen, EU-Kommission)
+            let parts: Vec<String> = w
+                .split('-')
+                .filter(|p| !p.is_empty())
+                .map(|p| match spelled_acronym(p).then(|| crate::spell::spell(p, crate::Lang::De)).flatten() {
+                    Some(sp) => sp,
+                    None => self.word(p),
+                })
+                .collect();
             return parts.join(" ");
         }
         if self.lex.is_some() {
@@ -302,13 +337,100 @@ const SUFFIX_STRESSED: &[&str] = &[
     "istin", "ist", "anten", "ant", "enten", "ent", "anz", "enz", "eur", "euse", "ös", "ell", "elle", "al",
     "ale", "alen", "är", "ie", "ien", "ei", "erei", "ur", "uren", "ik", "ikum", "abel", "ibel", "ade", "age",
     "ett", "ette", "on", "oge", "ogie", "ograf", "ograph", "ose", "iv", "ive", "ekt", "ekte", "ekten", "ept",
-    "epte", "akt", "akte", "akten", "em", "eme",
+    "epte", "akt", "akte", "akten", "em", "eme", "ierend", "ierer", "eau", "ine", "ide", "ode", "one",
 ];
-/// -ik words stressed on the suffix (Musik); the rest (Technik, Logik) are not.
-const IK_STRESSED: &[&str] = &[
-    "musik", "kritik", "physik", "politik", "fabrik", "republik", "mathematik", "statistik", "grammatik",
-    "romantik", "rhetorik", "publik", "symbolik", "akustik", "motorik", "mechanik", "elektronik", "informatik",
-];
+/// Suffixes of `SUFFIX_STRESSED` whose stress falls on their second vowel (Universit|ät, Bäcker|ei, Foto|graf).
+const SUFFIX_STRESS_SECOND: &[&str] = &["ität", "itäten", "erei", "ograf", "ograph"];
+/// Suffixes of `SUFFIX_STRESSED` not looked for under an inflectional ending: their plural or dative form is far
+/// more often a native compound head (-schaden, -laden, -lagen, -fragen, -hosen) than a loan.
+const SUFFIX_NO_INFLECTED: &[&str] = &["ade", "age", "ose", "em", "eme", "ei", "erei", "ekt", "ekte", "ekten", "akt", "akte", "akten"];
+/// Inflectional endings (and the feminine -in, -innen) a loan suffix keeps its stress under: Elemente, Studenten,
+/// nervöse, Kolonien, Journalistin (Duden: the suffix keeps the stress in every inflected form).
+const INFLECTION: &[&str] = &["innen", "in", "en", "ern", "er", "es", "em", "e", "n", "s"];
+/// -ik words stressed on the suffix (Musik, Politik); every other -ik word stresses the syllable before it
+/// (Technik, Grammatik, Statistik, Elektronik).
+const IK_STRESSED: &[&str] = &["musik", "kritik", "physik", "politik", "fabrik", "republik", "mathematik", "publik"];
+
+/// Start of each vowel nucleus of `c` (a run of vowel letters is one nucleus: ie, ei, au, eau).
+fn nuclei(c: &[char]) -> Vec<usize> {
+    (0..c.len()).filter(|&i| is_v(c[i]) && (i == 0 || !is_v(c[i - 1]))).collect()
+}
+
+/// Where a loan or Latinate word carries its main stress (index of the stressed vowel letter), from its suffix
+/// class (Duden pronunciation rules): stressed foreign suffixes (-ieren, -ität, -ion, -ent, -ismus, -eur, -ös,
+/// -ine ...), also under an inflectional ending; -tor/-sor on the syllable before (Dir|ektor), the plural -toren
+/// on the o (Direk|toren); -ik on the syllable before unless the -ik itself is stressed (Musik); -isch on the
+/// syllable before it (ägyptisch). Returns (index, the word is a loan, the stressed -ie- is followed by a plural -n).
+fn loan_stress(w: &str) -> Option<(usize, bool, bool)> {
+    let c: Vec<char> = w.chars().collect();
+    let n = c.len();
+    let mut bases: Vec<(&str, &str)> = vec![(w, "")];
+    for e in INFLECTION {
+        if let Some(b) = w.strip_suffix(e) {
+            if b.len() > 3 {
+                bases.push((b, e));
+            }
+        }
+    }
+    let ix = |byte: usize| w[..byte].chars().count();
+    for (base, ending) in &bases {
+        let bc = &c[..ix(base.len())];
+        let nb = bc.len();
+        // -tor / -sor agent nouns (Lat.): Direktor, Professor; the plural shifts the stress: Professoren
+        if (base.ends_with("tor") || base.ends_with("sor")) && nuclei(bc).len() >= 2 && !ending.starts_with('i') {
+            let nu = nuclei(bc);
+            let at = if matches!(*ending, "en" | "e" | "n") { nu[nu.len() - 1] } else { nu[nu.len() - 2] };
+            return Some((at, true, false));
+        }
+        for suf in SUFFIX_STRESSED {
+            if !(base.len() > suf.len() + 1 && base.ends_with(suf)) || (!ending.is_empty() && SUFFIX_NO_INFLECTED.contains(suf)) {
+                continue;
+            }
+            let start = nb - suf.chars().count();
+            // the loan -ie / plural -ien needs a stem syllable before it (Kolonien, Linien); schien, spien and the
+            // participle ge|schienen are native
+            let from = if base.starts_with("ge") { 2.min(start) } else { 0 };
+            if matches!(*suf, "ie" | "ien") && !bc[from..start].iter().any(|&x| is_v(x)) {
+                continue;
+            }
+            // ei / ai + -ne, -de (meine, Seide) is a diphthong, not the loan -ine, -ide
+            if matches!(*suf, "ine" | "ide" | "ode" | "one") && start > 0 && matches!(bc[start - 1], 'e' | 'a' | 'o') {
+                return None;
+            }
+            if matches!(*suf, "ik" | "ikum") {
+                if *suf == "ik" && !IK_STRESSED.contains(base) {
+                    let nu = nuclei(bc);
+                    return (nu.len() >= 2).then(|| (nu[nu.len() - 2], false, false));
+                }
+                if !IK_STRESSED.contains(base) {
+                    return None;
+                }
+            }
+            if (*suf == "em" || *suf == "eme") && !EM_LOANS.iter().any(|x| base.ends_with(x)) {
+                return None;
+            }
+            let mut at = (start..nb).find(|&i| is_v(bc[i]))?;
+            if suf.starts_with("tion") || suf.starts_with("sion") {
+                at = (start..nb).find(|&i| bc[i] == 'o')?;
+            }
+            if SUFFIX_STRESS_SECOND.contains(suf) {
+                at = nuclei(bc).into_iter().find(|&i| i > at)?;
+            }
+            let ien = *suf == "ien" || base.ends_with("ie") && *ending == "n";
+            let _ = n;
+            return Some((at, true, ien));
+        }
+        // -isch adjectives stress the syllable before -isch (ägyptisch, historisch); not the native -erisch
+        // (regnerisch, malerisch)
+        if base.ends_with("isch") && !base.ends_with("erisch") {
+            let nu = nuclei(bc);
+            if nu.len() >= 3 {
+                return Some((nu[nu.len() - 2], false, false));
+            }
+        }
+    }
+    None
+}
 
 /// Unstressed prefixes with their pronunciation.
 const PREFIX_UNSTRESSED_PH: &[(&str, &str)] = &[
@@ -334,7 +456,6 @@ const FREQUENT: &[(&str, &str)] = &[
     ("allerdings", "alɜdˈɪŋs"),
     ("also", "ˈalzoː"),
     ("alternative", "altɛɾnatˈiːvə"),
-    ("alternativen", "altɛɾnatˈiːvən"),
     ("amerika", "amˈeːriːka"),
     ("andere", "ˈandərə"),
     ("anderem", "ˈandərəm"),
@@ -360,7 +481,6 @@ const FREQUENT: &[(&str, &str)] = &[
     ("australien", "aʊstɾˈɑːljən"),
     ("auto", "ˈaʊtoː"),
     ("autor", "ˈaʊtoːɾ"),
-    ("autoren", "aʊtˈoːrən"),
     ("autos", "ˈaʊtoːs"),
     ("baby", "bˈeːbiː"),
     ("bahnhof", "bˈɑːnhoːf"),
@@ -471,7 +591,6 @@ const FREQUENT: &[(&str, &str)] = &[
     ("einzelnen", "ˈaɪntsəlnən"),
     ("element", "eːləmˈɛnt"),
     ("emphase", "ɛmfˈɑːzə"),
-    ("emphatisch", "ɛmfˈɑːtɪʃ"),
     ("energie", "eːnɛɾɡˈiː"),
     ("englisch", "ˈɛŋlɪʃ"),
     ("enthalten", "ɛnthˈaltən"),
@@ -488,10 +607,6 @@ const FREQUENT: &[(&str, &str)] = &[
     ("erklären", "ɛɾklˈɛːrən"),
     ("erklärt", "ɛɾklˈɛːɾt"),
     ("erklärte", "ɛɾklˈɛːɾtə"),
-    ("erotik", "eːrˈoːtɪk"),
-    ("erotisch", "eːrˈoːtɪʃ"),
-    ("erotische", "eːrˈoːtɪʃə"),
-    ("erotischen", "eːrˈoːtɪʃən"),
     ("erst", "ˈeːɾst"),
     ("erste", "ˈeːɾstə"),
     ("ersten", "ˈeːɾstən"),
@@ -811,7 +926,6 @@ const FREQUENT: &[(&str, &str)] = &[
     ("patienten", "patsjˈɛntən"),
     ("perfekt", "pɛɾfˈɛkt"),
     ("person", "pɛɾzˈoːn"),
-    ("personen", "pɛɾzˈoːnən"),
     ("persönlich", "pɛɾzˈøːnlɪç"),
     ("persönliche", "pɛɾzˈøːnlɪçə"),
     ("physiker", "fˈyːzɪkɜ"),
@@ -819,22 +933,17 @@ const FREQUENT: &[(&str, &str)] = &[
     ("polen", "pˈoːlən"),
     ("politik", "poːliːtˈiːk"),
     ("politiker", "poːlˈiːtɪkɜ"),
-    ("politisch", "poːlˈiːtɪʃ"),
-    ("politische", "poːlˈiːtɪʃə"),
-    ("politischen", "poːlˈiːtɪʃən"),
     ("positiv", "poːziːtˈiːf"),
     ("posten", "pˈɔstən"),
     ("praxis", "pɾˈaksɪs"),
     ("problem", "pɾoːblˈeːm"),
     ("probleme", "pɾoːblˈeːmə"),
     ("problemen", "pɾoːblˈeːmən"),
-    ("professor", "pɾoːfˈɛsoːɾ"),
     ("programm", "pɾoːɡɾˈam"),
     ("projekt", "pɾoːjˈɛkt"),
     ("projekte", "pɾoːjˈɛktə"),
     ("prozess", "pɾoːtsˈɛs"),
     ("prozesse", "pɾoːtsˈɛsə"),
-    ("qualität", "kvaliːtˈɛːt"),
     ("quelle", "kvˈɛlə"),
     ("quellen", "kvˈɛlən"),
     ("radio", "rˈɑːdioː"),
@@ -845,7 +954,6 @@ const FREQUENT: &[(&str, &str)] = &[
     ("relativ", "reːlatˈiːf"),
     ("religion", "reːliːɡjˈoːn"),
     ("respekt", "rɛspˈɛkt"),
-    ("rhein", "rˈaɪn"),
     ("risiko", "rˈiːzikoː"),
     ("robert", "rˈoːbɛɾt"),
     ("rum", "rˈʊm"),
@@ -906,7 +1014,6 @@ const FREQUENT: &[(&str, &str)] = &[
     ("telefon", "tˈeːləfoːn"),
     ("telefonieren", "teːleːfoːnˈiːrən"),
     ("termin", "tɛɾmˈiːn"),
-    ("termine", "tɛɾmˈiːnə"),
     ("theater", "teːˈɑːtɜ"),
     ("theorie", "teːoːrˈiː"),
     ("top", "tˈɔp"),
@@ -1376,7 +1483,11 @@ pub fn split_compound(w: &str) -> Option<Vec<String>> {
             } else {
                 for (link, _) in LINKS {
                     if let Some(stem) = piece.strip_suffix(link) {
-                        if stem.chars().count() >= 3 && (part_stem_x(stem, 0, !before_open).is_some()) {
+                        // a part before another one carries no verb ending -st: Schirm|ständer, not Schirmst|änder
+                        let st_ending = stem.ends_with("st")
+                            && !stems().contains(stem)
+                            && part_stem(&stem[..stem.len() - 2], 0).is_some();
+                        if stem.chars().count() >= 3 && !st_ending && (part_stem_x(stem, 0, !before_open).is_some()) {
                             ok = true;
                             break;
                         }
@@ -1505,7 +1616,8 @@ fn join_parts(parts: &[String], read: &dyn Fn(&str) -> String) -> String {
         if k == 0 {
             out.push_str(&p);
         } else {
-            out.push_str(&secondary(&p));
+            let p = seam(&out, &secondary(&p));
+            out.push_str(&p);
         }
     }
     out
@@ -1521,8 +1633,9 @@ fn rules_word(w: &str) -> String {
         || NOT_PREFIXED_STEM.iter().any(|x| w.starts_with(x));
     // a foreign stressed suffix (Generation, Erosion, Animation): the word is a loan,
     // not prefix + stem, unless the stem is short and native-looking (geplant, vereist)
-    let loan_any = SUFFIX_STRESSED.iter().any(|suf| w.len() > suf.len() + 3 && w.ends_with(suf) && !matches!(*suf, "ei" | "erei" | "en" | "ung" | "em" | "eme"));
-    let loan_suf = !w.ends_with("eisten") && !w.ends_with("eist") && SUFFIX_STRESSED.iter().any(|suf| {
+    let inflected_loan = loan_stress(w).is_some_and(|x| x.1) && n >= 7;
+    let loan_any = inflected_loan || SUFFIX_STRESSED.iter().any(|suf| w.len() > suf.len() + 3 && w.ends_with(suf) && !matches!(*suf, "ei" | "erei" | "en" | "ung" | "em" | "eme"));
+    let loan_suf = inflected_loan || !w.ends_with("eisten") && !w.ends_with("eist") && SUFFIX_STRESSED.iter().any(|suf| {
         w.len() > suf.len() + 3
             && w.ends_with(suf)
             && !(*suf == "ien" && w.ends_with("eien"))
@@ -1551,7 +1664,7 @@ fn rules_word(w: &str) -> String {
         if rest_vowels == 0 || !legal_onset(rest) {
             continue;
         }
-        return format!("{ph}{}", core(rest, true));
+        return format!("{ph}{}", seam(ph, &core(rest, true)));
     }
     for p in PREFIX_STRESSED {
         if !w.starts_with(p) || n < p.chars().count() + 4 || not_prefixed {
@@ -1561,7 +1674,15 @@ fn rules_word(w: &str) -> String {
         let doubled = rest.starts_with(p.chars().last().unwrap_or('#')) && loan_any; // annektieren, annullieren
         if !(loan_any && rest.starts_with(is_v)) && legal_onset(rest) && !doubled {
             let rest = &w[p.len()..];
-            return format!("{}{}", prefix_reading(p), secondary(&core(rest, true)));
+            // two-syllable particles keep their own stress (zur|ück, her|aus); the rest is read with its own
+            // prefixes (her|ge|stellt, zurück|ge|kommen)
+            let head = match FREQUENT.binary_search_by(|(k, _)| (*k).cmp(p)) {
+                Ok(k) if SHORT_PREFIX.contains(&p) => FREQUENT[k].1.replace("ɑː", "a").replace("uː", "ʊ").replace("iː", "ɪ"),
+                Ok(k) => FREQUENT[k].1.to_string(),
+                Err(_) => prefix_reading(p),
+            };
+            let tail = seam(&head, &secondary(&rules_word(rest)));
+            return format!("{head}{tail}");
         }
     }
     core(w, true)
@@ -1582,25 +1703,10 @@ fn core(w: &str, stem_initial: bool) -> String {
     if n == 0 {
         return String::new();
     }
-    let mut stress_at: Option<usize> = None;
-    let mut loan = false;
-    for suf in SUFFIX_STRESSED {
-        if w.len() > suf.len() + 1 && w.ends_with(suf) {
-            if matches!(*suf, "ik" | "ikum") && !IK_STRESSED.contains(&w) {
-                break;
-            }
-            if (*suf == "em" || *suf == "eme") && !EM_LOANS.iter().any(|x| w.ends_with(x)) {
-                break;
-            }
-            let start = n - suf.chars().count();
-            stress_at = (start..n).find(|&i| is_v(c[i]));
-            if suf.starts_with("tion") || suf.starts_with("sion") {
-                stress_at = (start..n).find(|&i| c[i] == 'o');
-            }
-            loan = true;
-            break;
-        }
-    }
+    let ls = loan_stress(w);
+    let stress_at = ls.map(|x| x.0);
+    let loan = ls.is_some_and(|x| x.1);
+    let ien = ls.is_some_and(|x| x.2);
     let sp = stress_at.or_else(|| (0..n).find(|&i| is_v(c[i]) && !(c[i] == 'u' && i > 0 && c[i - 1] == 'q'))).unwrap_or(0);
     // morpheme boundary before a derivational suffix
     let mut bound = n;
@@ -1626,8 +1732,17 @@ fn core(w: &str, stem_initial: bool) -> String {
             // diphthongs and digraph vowels
             let two: String = [ch, nx].iter().collect();
             let n3 = at(i as isize + 3);
+            if ch == 'e' && nx == 'a' && n2 == 'u' {
+                out.push_str("oː"); // French -eau (Niveau, Plateau)
+                i += 3;
+                continue;
+            }
             let (ph, used) = match two.as_str() {
+                // ou is a loan spelling of u (Tourist, Route, Journal); short before two consonants
+                "ou" if !is_v(n2) && !is_v(n3) && n3 != '#' => ("ʊ", 2),
+                "ou" => ("uː", 2),
                 "ie" if (n2 == 'l' && n3 == 'l') || (n2 == 'n' && matches!(n3, 't' | 'z') && at(i as isize - 1) != 'd') => ("", 0),
+                "ie" if ien && i == sp && n2 == 'n' && i + 3 == n => ("iːə", 2), // Kolonien: -ie + plural -n
                 "ie" => ("iː", 2),
                 "ei" | "ai" | "ey" | "ay" => ("aɪ", 2),
                 "eu" | "äu" => ("ɔø", 2),
@@ -1647,7 +1762,7 @@ fn core(w: &str, stem_initial: bool) -> String {
             }
             let long = if nx == 'h' && !is_v(n2) {
                 true
-            } else if stressed && loan && i == sp && !is_v(nx) && i + 2 == n && matches!(ch, 'a' | 'o' | 'u' | 'i' | 'ü' | 'ä') {
+            } else if stressed && loan && i == sp && !is_v(nx) && (i + 2 == n || nx == 'p' && n2 == 'h' && i + 3 == n) && matches!(ch, 'a' | 'o' | 'u' | 'i' | 'ü' | 'ä') {
                 true // final-stressed loan: Person, normal, Natur, aktiv
             } else if ch == 'i' && nx == 'g' && is_v(n2) && !stressed && !loan && (matches!(n2, 'e' | 'u') || n2 == 'i' && n3 == 'n' || n2 == 'a' && n3 == 'm') {
                 false // native -ig- suffix: heiligen, bestätigen, Königin (not korrigieren, digital)
@@ -1723,7 +1838,8 @@ fn core(w: &str, stem_initial: bool) -> String {
                     i += 3;
                     continue;
                 }
-                if i == 0 && matches!(nx, 'p' | 't') {
+                if i == 0 && matches!(nx, 'p' | 't') && !(nx == 'p' && n2 == 'h') {
+                    // (sph- is s + f in Greek loans: Sphäre)
                     out.push('ʃ');
                 } else if nx == 's' && n2 == 'c' && at(i as isize + 3) == 'h' && !c[i + 2..].iter().collect::<String>().starts_with("chen") {
                     out.push('s'); // s|sch at a joint: Bremsschwelle, Ausschuss
@@ -1829,7 +1945,7 @@ fn core(w: &str, stem_initial: bool) -> String {
                 out.push(if i > 0 && is_v(c[i - 1]) && is_v(nx) && !native { 'v' } else { 'f' });
             }
             'w' => out.push('v'),
-            'j' => out.push('j'),
+            'j' => out.push(if i == 0 && nx == 'o' && n2 == 'u' { 'ʒ' } else { 'j' }), // French jou- (Journal)
             'b' => out.push(if last || (!is_v(nx) && !matches!(nx, 'l' | 'r') && nx != 'b') { 'p' } else { 'b' }),
             'd' if nx == 't' && !(matches!(n2, 'ä' | 'ö' | 'ü') || matches!(n2, 'a' | 'e' | 'i') && matches!(at(i as isize + 3), 'u' | 'i' | 'e')) => {} // Stadt, Städte, städtisch: dt is one t (not mildtätig, sündteuer, abgrundtief)
             'd' => out.push(if last || (!is_v(nx) && !matches!(nx, 'l' | 'r') && nx != 'd') { 't' } else { 'd' }),
@@ -1871,6 +1987,11 @@ fn core(w: &str, stem_initial: bool) -> String {
                 }
             }
             'h' => {
+                // word-initial rh- in Greek loans: the h is silent (Rhein, Rhythmus, Rhetorik)
+                if i == 1 && c[0] == 'r' {
+                    i += 1;
+                    continue;
+                }
                 if is_v(nx) && (i == 0 || !prev_v || i == bound) {
                     out.push('h');
                 }
@@ -2148,4 +2269,54 @@ mod tests {
             assert_eq!(super::OVERRIDE[k].1, p, "{w}");
         }
     }
+
+    /// Loan suffix stress (Duden pronunciation rules), also under inflectional endings and the feminine -in;
+    /// -tor/-sor on the syllable before, -toren on the o; unlisted -ik on the syllable before; -isch likewise.
+    #[test]
+    fn loan_suffix_stress() {
+        for (w, p) in [
+            ("studierte", "ʃtuːdˈiːɾtə"),
+            ("elemente", "eːleːmˈɛntə"),
+            ("konferenzen", "kɔnfeːrˈɛntsən"),
+            ("nervöse", "nɛɾfˈøːzə"),
+            ("universitäten", "uːniːfɛɾziːtˈɛːtən"),
+            ("direktor", "diːrˈɛktoːɾ"),
+            ("direktoren", "diːrɛktˈoːrən"),
+            ("maschine", "maʃˈiːnə"),
+            ("kolonien", "koːloːnˈiːən"),
+            // -ien without a stem syllable before it is native (schien), also under a prefix
+            ("schien", "ʃˈiːn"),
+            ("geschienen", "ɡəʃˈiːnən"),
+        ] {
+            assert_eq!(rules(w), p, "{w}");
+        }
+        // stress position only for the rest
+        let stressed = |w: &str| rules(w).split('ˈ').nth(1).map(|x| x.chars().take(2).collect::<String>()).unwrap_or_default();
+        assert!(stressed("pianistin").starts_with('ɪ'), "{}", rules("pianistin"));
+        assert!(stressed("elektronik").starts_with("oː"), "{}", rules("elektronik"));
+        assert!(stressed("historische").starts_with("oː"), "{}", rules("historische"));
+        assert!(rules("regnerisch").starts_with("rˈ"), "{}", rules("regnerisch"));
+    }
+
+    /// Two-syllable particles keep their stress; the rest keeps its own prefixes; t|sch across a boundary is not
+    /// the affricate; st/sp open every compound part; rh-, sph-, -eau, jou- in loans; acronyms spelled.
+    #[test]
+    fn particles_seams_loans() {
+        assert_eq!(rules("zurückgeben"), "tsuːrˈʏkɡˌeːbən");
+        assert_eq!(rules("hergestellt"), "hˈeːɾɡəʃtˌɛlt");
+        for w in ["gutschein", "zeitschrift", "entschuldigen", "nachtschicht"] {
+            let p = rules(w);
+            assert!(!crate::fold::fold(&p).contains('ʧ'), "{w} {p}");
+        }
+        assert!(crate::fold::fold(&rules("deutsche")).contains('ʧ'));
+        assert!(rules("schirmständer").contains("ʃtˌɛ"), "{}", rules("schirmständer"));
+        assert!(rules("rhetorik").starts_with("reː"));
+        assert!(rules("sphäre").starts_with("sf"));
+        assert!(rules("niveau").ends_with("ˈoː"));
+        assert!(rules("journal").starts_with('ʒ'));
+        for (a, sp) in [("ARD", true), ("FAA", true), ("BMW", true), ("NATO", false), ("UNO", false)] {
+            assert_eq!(super::spelled_acronym(a), sp, "{a}");
+        }
+    }
+
 }

@@ -7,7 +7,7 @@ use crate::Lang;
 use crate::{fr, pt, pl, uk, tr, nl, cs, el, ro, hu, fi, sv, id, ca, ar, am, bg, da, et, hr, lt, lv, sk, sl, ti, sw, ha, zu, xh, af, rw, sn, om, hi, mr, ne, bn, pa, gu, ta, te, kn, ml, si, ko, vi, ka, hy, kk, uz, az, sq, tl, ms, eo, la, mn, be, lb, th, lo, my, km, mk, nb};
 
 /// Languages that write `,` for thousands and `.` for decimals (the rest of the table is `.` / `,`).
-fn comma_thousands(lang: Lang) -> bool {
+pub(crate) fn comma_thousands(lang: Lang) -> bool {
     if let Some(e) = lang.rule_file() {
         return e.rules().comma_thousands;
     }
@@ -32,7 +32,7 @@ fn indian_grouping(lang: Lang) -> bool {
 /// separators of `lang` (`1,250,000.50` in German text: `1.250.000,50`), which every number reader knows.
 pub fn own_groups(text: &str, lang: Lang) -> std::borrow::Cow<'_, str> {
     let digit = |c: char| c.is_ascii_digit() || !c.is_ascii() && crate::native_digit(c).is_some();
-    if !text.contains([',', '.']) || !text.contains(digit) {
+    if !text.contains(digit) || !text.contains([',', '.']) {
         return text.into();
     }
     let comma = comma_thousands(lang) || matches!(lang, Lang::Ja | Lang::Zh | Lang::ZhTw | Lang::Yue) || lang.base() == Lang::En;

@@ -39,6 +39,7 @@ fn every_table_entry_is_read() {
                 let spoken = |n: &str, word: &str| match word.strip_prefix('*') {
                     Some(phrase) if n == "1" => phrase.to_string(),
                     Some(phrase) => format!("{n} {}", phrase.split_once([' ', '\'']).map_or(phrase, |p| p.1)),
+                    None if word.contains("{}") => word.replace("{}", n),
                     None if units::unit_first(l) => format!("{word} {n}"),
                     None => format!("{n} {word}"),
                 };
@@ -59,7 +60,7 @@ fn every_table_entry_is_read() {
             }
             // before a comma and a following word, and inside brackets, the unit is still read
             let word = f[(ul.form)("5", f.len()).min(f.len() - 1)];
-            let sp = if units::unit_first(l) { format!("{word} 5") } else { format!("5 {word}") };
+            let sp = if word.contains("{}") { word.replace("{}", "5") } else if units::unit_first(l) { format!("{word} 5") } else { format!("5 {word}") };
             for (t, w) in [(format!("5 {sym}, 5 {sym}."), format!("{sp}, {sp}.")), (format!("(5 {sym})."), format!("({sp})."))] {
                 let (got, want) = (g.phonemize(&t, l), g.phonemize(&w, l));
                 if got != want {

@@ -10,6 +10,8 @@ gold = cym_latn_nw_broad
 decimal = pwynt
 thousands = ,
 minus = minws
+times = lluosi
+over = rhannu
 
 [classes]
 V = a e i o u w y â ê î ô û ŵ ŷ á é í ó ú à è ì ò ù ẁ ä ë ï ö ü ɨ ʉ

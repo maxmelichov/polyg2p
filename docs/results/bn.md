@@ -10,7 +10,7 @@ A letter tagger, with rules (`src/bn.rs` on `src/indic.rs`) as the fallback. Not
 * Medial: the second syllable's inherent vowel goes in VC_CV (`করতে`, `আমরা amra`); a word-initial `অ` does
   not open that frame (33 of 33 `অCCV` words keep it in the gold).
 * `য়` is silent after `ে ɔ o`, replaces `ি` by a glide (`নিয়ে nje`); independent `ই` after a vowel is `j`
-  (`এই ej`); `ওয়` is `w`; `ক্ষ` `kkʰ`; `জ্ঞ` `ɡɡ`; `র্য` `ɾɟ`; other `C্য` doubles the consonant, and
+  (`এই ej`); `ওয়` is `w`; `ক্ষ` `kkʰ`; `জ্ঞ` `ɡɡ` (`ɡ` word-initially, and `া` after it is `æ`: `জ্ঞান ɡæn`); a ya-phala after a cluster is silent (`লক্ষ্য lɔkkʰo`, `স্বাস্থ্য ʃastʰo`); `র্য` `ɾɟ`; other `C্য` doubles the consonant, and
   word-initially `C্য` + `া` / inherent vowel is `æ`; `স` is `s` before a dental/labial in a conjunct, `ʃ` elsewhere.
 * `ং` `ŋ`; `ঁ` nasalises the vowel. Stress: first syllable only (espeak also writes secondary stress).
 

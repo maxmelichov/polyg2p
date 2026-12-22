@@ -76,3 +76,20 @@ fn separators_follow_the_table() {
     let listed = polyg2p::ruleset::all().iter().filter(|e| e.rules().spelling_of.is_none()).count();
     assert_eq!(n, listed, "run tools/number_separators.py");
 }
+
+/// German decades written with digits and the -er ending (1920er, 70ern) are one adjective word.
+#[test]
+fn german_decades() {
+    let g = G2p::new(None);
+    let de = Lang::parse("de").unwrap();
+    let p = g.phonemize("die 1920er Jahre", de);
+    assert!(p.contains("tsvˌantsɪɡɜ jˈɑːrə"), "{p}");
+    let p = g.phonemize("in den 70ern", de);
+    assert!(p.ends_with("tsɪɡɜn"), "{p}");
+}
+
+/// Dutch mixed fractions: 3½ = drie en een half; ¾ = driekwart.
+#[test]
+fn dutch_mixed_fractions() {
+    same("nl", &[("3½ uur", "drie en een half uur"), ("¾ liter", "driekwart liter")]);
+}

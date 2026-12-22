@@ -6,7 +6,7 @@
 // No public pronunciations exist for this language: the file is unmeasured, only compared with espeak-ng.
 name = Papiamento
 alias = pap-cw pap-aw papiamentu
-status = unmeasured
+status = indicative
 script = Latn
 decimal = koma
 minus = ménos
@@ -182,3 +182,13 @@ sr = señor
 sra = señora
 dr = dòkter
 tel = telefòn
+
+[units]
+// words: Wiktionary (en, fr, ru), the translations of kilogram, kilometre, centimetre, metre, gram, litre
+km = kilometer
+m = meter
+cm = sentimeter
+mm = milimeter
+kg = kilo
+g = gram
+l = liter

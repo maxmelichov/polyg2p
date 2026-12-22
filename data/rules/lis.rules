@@ -7,7 +7,8 @@ name = Lisu
 alias = lis-lisu
 script = Lisu
 thousands = ,
-status = unmeasured
+status = indicative
+gold = wikt_lis
 
 [classes]
 C = ꓐ ꓑ ꓒ ꓓ ꓔ ꓕ ꓖ ꓗ ꓘ ꓙ ꓚ ꓛ ꓜ ꓝ ꓞ ꓟ ꓠ ꓡ ꓢ ꓣ ꓤ ꓥ ꓦ ꓧ ꓨ ꓩ ꓪ ꓫ ꓬ ꓭ

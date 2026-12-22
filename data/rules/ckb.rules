@@ -179,3 +179,13 @@ $ = دۆلار
 بە
 بۆ
 کە
+
+[units]
+// words: Wiktionary, the translations of kilometre and litre; the other metric words spelled after them
+km = کیلۆمەتر
+m = مەتر
+cm = سانتیمەتر
+mm = میلیمەتر
+kg = کیلۆگرام
+g = گرام
+l = لتر

@@ -199,3 +199,10 @@ initial
 چھِ
 چھے
 مَنٛز
+
+[units]
+// words: Wiktionary, the translation of kilometre; kilogram and gram as in Urdu (Unicode CLDR, ur)
+km = کِلومیٖٹَر
+m = میٖٹَر
+kg = کِلوگرام
+g = گرام

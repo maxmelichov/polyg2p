@@ -8,7 +8,8 @@ name = Sindarin
 alias = sindarin
 script = Latn
 thousands = ,
-status = unmeasured
+status = indicative
+gold = wikt_sjn
 
 [classes]
 V = a e i o u y á é í ó ú ý

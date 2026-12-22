@@ -26,7 +26,7 @@ italics) stands for its region. The ISO 639-3 codes in brackets are aliases.
 | | `ar-lb` | Lebanese | ʔ | s z zˤ; list: t d dˤ | dˤ | ʒ | e | il- |
 | | `ar-sy` | Syrian | ʔ | s z zˤ; list: t d dˤ | dˤ | ʒ | e | il- |
 | | `ar-jo` (`ajp`) | Jordanian | q | θ ð ðˤ | dˤ | dʒ | a | il- |
-| | `ar-ps` | Palestinian, urban | q | θ ð ðˤ | dˤ | dʒ | e | il- |
+| | `ar-ps` | Palestinian, urban | ʔ | θ ð ðˤ (ktīr, aktar, mitl: t) | dˤ | dʒ | e | il- |
 | | `ar-ps-rural` | Palestinian, rural | k | θ ð ðˤ | dˤ | dʒ | a | il- |
 | Egypt | `ar-eg` (`arz`) | Egyptian (Cairo) | ʔ | list | dˤ | g | a | il- |
 | | `ar-said` (`aec`) | Upper Egyptian (Ṣaʿīdi) | g | list | dˤ | dʒ | a | il- |
@@ -47,7 +47,9 @@ italics) stands for its region. The ISO 639-3 codes in brackets are aliases.
 Where usage is mixed, the MSA consonant is the default and short word lists in `src/ar.rs` override it:
 
 - `Q_KEEP`: formal and religious words (qānūn, iqtiṣād, qaḍiyya, ...) keep q in every variety whose ق is ʔ, g
-  or k.
+  or k. In Beirut, Damascus and the Palestinian towns (`ar-lb`, `ar-sy`, `ar-ps`) these are the only words
+  with q in the default register: an everyday word has ʔ (ʔalb, sūʔ, ʔarīb) whatever the lexicon or the tagger
+  heard for it in public speech (`ar-sy-x-formal` reads q everywhere).
 - `INHERITED_STOPS` ("list" in the ث ذ ظ column): in Egypt, the Hijaz, Sudan, Damascus and Beirut, inherited
   everyday words (tlāta, tāni, ktīr, dahab, ḍahr, ...) have t d dˤ and every other word s z zˤ (masalan, izā).
   In Damascus and Beirut the written demonstratives keep d (hāda), a few listed words have the sibilant
@@ -74,7 +76,11 @@ Where the column says e, tāʾ marbūṭa is still -a after emphatics, gutturals
 after every consonant. The colloquial codes also apply: ay → ē before a consonant (bēt), kasra + يْ /
 damma + وْ → ē / ō, no word-initial glottal stop (except ʾinnu), final long vowels shortened in words of more
 than one syllable, the article vowel dropped after a vowel (fi l-bēt), short fi- before pronouns, and -an on
-a list of adverbs (ṭabʿan, masalan). MSA reads a short table of words whose final vowel belongs to the word
+a list of adverbs (ṭabʿan, masalan). The contractions with the article are read as such: ʕa-l- (ʕala + il-:
+عالبيت ʕa-l-bēt, عالسوق ʕa-s-sūʔ) and the demonstrative ha-l- (هالبيت ha-l-bēt), also behind b- l- w- f-
+(بهالشكل bi-ha-ʃ-ʃakil), with a short a, the usual assimilation and the stress on the noun; a lam with a vowel
+of its own belongs to a word (ʕālam, ʕāli, hālik). The thousands written with a bare alif are numerals, not
+the article and a word: الف alf, الفين alfēn, الاف ālāf (MSA: الفين ʔalfayn). MSA reads a short table of words whose final vowel belongs to the word
 (huwa, hiya, hāḏā, allaḏī, allatī, ʔallāh).
 
 Vowels by region:
@@ -97,13 +103,28 @@ Vowels by region:
   and Iraq break a word-final cluster of rising sonority with a vowel (ħukm → ħukum, ʕagl → ʕagil, ʃahr →
   ʃahar; galb, bint and taħt stay). Hijazi derived verbs written with a bare alif start with a- (atkallam,
   aʃtara, astanna); their verbal nouns keep i- (intigām).
+- **First person a-** (the Gulf and the peninsula, Iraq, Jordan, Palestine): the imperfect has a- in the first
+  person singular (arūħ, aktib, adri), written with a bare alif that the tagger leaves unmarked or reads with
+  the i- of Damascus and Beirut. i- is the helping vowel of a word that begins with two consonants (iktib, ism,
+  inkasar, ittifāg), so an alif before one consonant and its vowel is read a- (arūħ, aʃūf, asāfir, aħibb; also
+  axu, akīd), except in a short list of function words (iza, ila, ilak, innu, iʃi, ija) and in the verbal nouns
+  of the shape idāra, iʃāra, ijāza. Before two consonants the first person is spelled like the imperative
+  (اكتب aktib / iktib): a- is read after a negator, "I", or a word for wanting, having to, being able to, going
+  to, so that (lāzim aktib, ma adri, biddi aʃtiri), and in the later verbs of the same clause (arīd arūħ
+  li-s-sūg aʃtiri); not in the nouns ism, ibn, uxt, a verbal noun, or the perfect of a derived verb (ma
+  ʃtaɣal). The commonest comparatives (aktar, akbar, aħsan), awwal and agdar "I can" have a-; āxir "last" is
+  read with its long ā when written اخر. Behind w- "and" a bare alif is otherwise a long ā (wāħid, wājib); it
+  is the word's own hamza in w-iza, w-innu, in the perfect of ʔakal and ʔaxad (w-akalna, w-axadt) and, where
+  the first person has a-, in a hollow verb and "I come" (w-arūħ, w-aʃūf, w-aji).
 - **Yemen**: keeps the diphthongs ay / aw (bayt, yawm), as Sanaa and Ḥaḍramawt do. Najd, Oman and the Bedouin
   read ē ō like their neighbours (bēt, yōm, baʕdēn).
 
 Closed-class words (pronouns, demonstratives, a few particles) come from a small table whose entries are
 tagged with a scope: every dialect, a region, or one code. A word is looked up most specific first:
 هو is huwwe in the Levant, huwwa in Egypt and Iraq, huwa in the Gulf and the Maghreb; كانت is kānet in the
-Levant but kānit for `ar-jo` and `ar-ps-rural`, whose own entries win over the region's.
+Levant but kānit for `ar-jo` and `ar-ps-rural`, whose own entries win over the region's. The table also has
+Baghdad's kulliʃ, ʃgadd, xōʃ, hassa, timman, hwāya and āni, the Gulf's abi, abɣa and adri, and ʃlōn with its
+pronoun forms in Iraq, the Gulf and the Levant.
 
 Outside the Levant the consonant columns, the word lists and the vowel passes follow the usual
 descriptions of each variety's urban or dominant speech. Scores for the varieties that public sets cover are
@@ -234,9 +255,15 @@ Three things are put right in the tagger's marks before the rules read them (`re
 pattern no word has: a doubled letter with sukūn before a final ي (تسوّْي read tsawwj: the ي is the vowel,
 tsawwi); سنة with u and a single n, which is neither sana nor sunna (sana); and a cluster at the start of a
 word in Khartoum (tkūn → takūn, kbīr → kabīr, ktāb → kitāb, msāfir → musāfir). One word is read by rule the
-same way: ميز in Iraq and the Gulf is the table, mēz. And the construct t is not taken in the dialects on a
-numeral or a question word written with ة (ثلاثة talāta, شنوة ʃnuwa), nor before a preposition, a possessive
-particle or a demonstrative (tlāta dyāl ən-nās).
+same way: ميز in Iraq and the Gulf is the table, mēz. The vowel of an unmarked word-initial alif is set there
+too (the first person a-, above).
+
+The construct t needs a head without the article and a noun after it. In the dialects it is not taken on a
+word with the article (is-sayyāra xarbāne), on a numeral or a question word written with ة (ثلاثة talāta, شنوة
+ʃnuwa), nor before a word that is not a noun: "and" with its word (xarbāne w-lāzim; not walad, waraq), a
+preposition alone, with the article or with a pronoun (ʔahwe bidūn sukkar, ʔahwe bi-l-ħalīb, ɣurfe fīha), a
+possessive particle (dyāl, btāʕ, tabaʕ, ħagg, mālt), a demonstrative, a pronoun, a question word, a negator, an auxiliary or modal, the imperfect with b- (bi-yrūħ, b-tiħki; not bēt, bēḍ, Pepsi) and a participle of
+the tenth form (mistanni).
 
 The lexicon comes first: a letter it decides is not read from the tagger.
 
@@ -297,23 +324,25 @@ The pack files are not in this repository. The pack rows were measured when it w
 
 | Set (all dev) | Measure | Score |
 |---|---|---|
-| WikiNews (Darwish et al. 2017), MSA | diacritic error rate without / with case endings | 3.32% / 17.70% |
-| Tashkeela benchmark file of Fadel et al. 2019, MSA | diacritic error rate without / with case endings | 4.77% / 20.03% |
-| SHAMS dev split, Levantine speech transliterated by hand | neutral CER | 11.78% (Jordanian 12.2, Lebanese 13.5, Palestinian rural 11.5, urban 10.4, Syrian 11.7) |
-| SHAMS dev split | consonant reflexes right | 89.9% |
-| QCRI DialG2P, Egyptian / Levantine (first half of its eval split) | phone error rate | 3.75% / 5.70% |
-| QCRI DialG2P, the same, from the gold vowels | phone error rate | 0.91% / 1.29% |
-| Wiktionary Egyptian / Moroccan (half of the headwords) | phone error rate | 10.74% / 15.09% |
-| Wiktionary Hijazi / Gulf | phone error rate | 11.81% / 15.21% |
-| Wiktionary South / North Levantine | phone error rate | 13.08% / 17.91% |
-| Wiktionary Tunisian | phone error rate | 21.11% |
+| WikiNews (Darwish et al. 2017), MSA | diacritic error rate without / with case endings | 3.36% / 17.74% |
+| Tashkeela benchmark file of Fadel et al. 2019, MSA | diacritic error rate without / with case endings | 4.61% / 19.94% |
+| SHAMS dev split, Levantine speech transliterated by hand | neutral CER | 11.85% (Jordanian 12.2, Lebanese 12.9, Palestinian rural 11.8, urban 11.0, Syrian 11.8) |
+| SHAMS dev split | consonant reflexes right | 89.9% (the previous pack; not measured again) |
+| QCRI DialG2P, Egyptian / Levantine (first half of its eval split) | phone error rate | 3.80% / 5.66% |
+| QCRI DialG2P, the same, from the gold vowels | phone error rate | 0.97% / 1.28% |
+| Wiktionary Egyptian / Moroccan (half of the headwords) | phone error rate | 11.03% / 15.13% |
+| Wiktionary Hijazi / Gulf | phone error rate | 12.30% / 16.01% |
+| Wiktionary South / North Levantine | phone error rate | 12.15% / 19.07% |
+| Wiktionary Tunisian | phone error rate | 21.16% |
 
 Notes on the sets:
 
 - MSA is read in pause form, so the diacritic error rate with case endings counts every ending as an error;
   the rate without them is the one that describes the output (`tools/ar_der.py`).
 - SHAMS (`tools/shams_score.py`, the leaderboard's own scorer) is split by `sha256(seg_id) % 5`; the dev split
-  has 278 utterances. Without a tagger file the rules alone score 28.0%.
+  has 278 utterances. Without a tagger file the rules alone score 28.0%. The speakers of this set say q in many
+  everyday words where the default register of `ar-ps` now reads ʔ (urban Palestinian 10.4 before that change).
+- The scores are read with the English files in the data directory (Latin-script words are read, not spelled).
 - DialG2P gives written/spoken pairs with hand-written vowels. Stress, length, e/i and o/u, the initial
   glottal stop, the article vowel and ʒ/dʒ are folded, because its notation cannot encode them. It does not
   write the t of a construct before the article (riħi litrab), which counts against a correct riħit.
@@ -405,6 +434,19 @@ katabt in a sentence). Cairo ثاني and ذهب keep the tagger's reading, sān
 the learned word.
 
 ## Limits
+
+- Latin-script words in Arabic text are read by the English engine, which needs its own files (`en.lex`,
+  `en.g2p`) in the same data directory as the Arabic pack; without them every Latin word is spelled letter by
+  letter. A compound name with inner capitals is read part by part when each part is a known word or a run
+  of capitals (ChatGPT: chat + G P T).
+- The past tense in -t is one spelling for "I did", "you did" and "she did" (عملت ʕmilt / ʕimlet): the tagger
+  chooses from the sentence, and after a feminine subject it still often reads the first person. No rule
+  corrects it: the third person has another vowel pattern in every region.
+- The first person a- is not read where nothing marks the word as a first person: a sentence-initial verb
+  that begins with two consonants (احكي is aħki or the imperative iħki), such a verb after w- (واكتب), a verb
+  whose first letters are ال (العب), and Egypt, whose tagger writes the vowel itself.
+- The construct t before an adverb (ʃanṭa ktīr ħilwe), before a verb without b-, or before a participle outside the tenth form, is the tagger's
+  to decide; so is a construct the tagger does not see (madīnit ħalab).
 
 - Lexical variation the spelling does not show (ʿala / ʿa, bass / bas, fi / fī) is a coin flip in the
   gold, and polyg2p takes the more frequent form.

@@ -43,6 +43,7 @@ use std::sync::Arc;
 use memmap2::Mmap;
 
 use crate::Out;
+use crate::hg_context::{Context, Seen};
 use crate::tagger::{Encoder, Lin, load_g2pt};
 
 /// A word of the table: its readings as (name, pronunciation), in file order.
@@ -571,7 +572,7 @@ impl Model {
         Self::from_bytes(&map, table)
     }
 
-    fn group(readings: &[String], table: &Table) -> io::Result<HashMap<String, Vec<(usize, String)>>> {
+    pub(crate) fn group(readings: &[String], table: &Table) -> io::Result<HashMap<String, Vec<(usize, String)>>> {
         let bad = |m: &str| io::Error::new(io::ErrorKind::InvalidData, m.to_string());
         // group the rows by word; a word is covered only when the table knows every one of its readings
         let mut by_word: HashMap<String, Vec<(usize, String)>> = HashMap::new();
@@ -645,9 +646,28 @@ impl Model {
         }
     }
 
-    /// The pronunciation the model picks for the word at unit `target`, when it covers the word.
-    pub fn pick(&self, units: &[Unit], target: usize) -> Option<&str> {
-        self.scores(units, target)?.into_iter().fold(None, |best: Option<(&str, f32)>, s| match best {
+    /// The scores that decide: the model's own, or with a sentence encoder behind it (`context`) and a word the model is unsure about, the
+    /// encoder's. `seen` carries the encoder's pass from one word of the sentence to the next.
+    pub fn decide(&self, units: &[Unit], target: usize, context: Option<&Context>, seen: &mut Seen) -> Option<Vec<(&str, f32)>> {
+        let mut s = self.scores(units, target)?;
+        if let Some(c) = context {
+            let (mut a, mut b) = (f32::MIN, f32::MIN);
+            for (_, x) in &s {
+                (a, b) = if *x > a { (*x, a) } else { (a, b.max(*x)) };
+            }
+            if c.asked(&units[target].text, a - b) {
+                let first: Vec<f32> = s.iter().map(|x| x.1).collect();
+                if let Some(v) = c.scores(units, target, &first, seen) {
+                    s.iter_mut().zip(v).for_each(|(x, v)| x.1 = v);
+                }
+            }
+        }
+        Some(s)
+    }
+
+    /// The pronunciation picked for the word at unit `target`, when the model covers the word.
+    pub fn pick(&self, units: &[Unit], target: usize, context: Option<&Context>, seen: &mut Seen) -> Option<&str> {
+        self.decide(units, target, context, seen)?.into_iter().fold(None, |best: Option<(&str, f32)>, s| match best {
             Some(b) if b.1 >= s.1 => Some(b),
             _ => Some(s),
         }).map(|(p, _)| p)

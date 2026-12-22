@@ -171,3 +171,12 @@ el la los las un una de del en kon por para i o ke se me te le les mos vos lo su
 + = mas
 € = euro
 $ = dolar
+
+[units]
+// words: no source found for this language, borrowed: the Spanish words, spelled with s and k
+km = kilometro, kilometros
+m = metro, metros
+cm = sentimetro, sentimetros
+kg = kilo, kilos
+g = gramo, gramos
+l = litro, litros

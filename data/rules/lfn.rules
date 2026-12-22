@@ -7,9 +7,10 @@
 name = Lingua Franca Nova
 alias = elefen lfn-latn
 script = Latn
-status = unmeasured
+status = indicative
 decimal = virgula
 minus = min
+gold = wikt_lfn
 
 [classes]
 V = a e i o u

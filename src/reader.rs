@@ -10,20 +10,31 @@
 //! class follows it.
 //!
 //! `<code>-read.tsv` (word, tab, sounded spelling) has the words that are read the same in every sentence; they win over
-//! the model.
+//! the model. With a third column the second one stops before the last letter: in a sentence that letter and what follows
+//! it (the ezafe of Persian) are the model's, a word on its own ends as the third column says. A fourth column, `1`, marks
+//! a reading that only holds for a word on its own.
 
 use crate::tagger::Tagger;
 use std::{collections::HashMap, path::Path};
 
 pub struct Reader {
     tg: Tagger,
-    words: HashMap<Box<str>, Box<str>>,
+    words: HashMap<Box<str>, Entry>,
+}
+
+/// A word of the list: its spelling up to the last letter, the last letter (`None`: the spelling is whole), and whether
+/// it only holds for a word on its own.
+type Entry = (Box<str>, Option<Box<str>>, bool);
+
+fn entry(line: &str) -> Option<(Box<str>, Entry)> {
+    let mut f = line.split('\t');
+    Some((f.next()?.into(), (f.next()?.into(), f.next().map(Into::into), f.next() == Some("1"))))
 }
 
 impl Reader {
     pub fn open(model: &Path, words: Option<&Path>) -> Option<Reader> {
         let list = words.and_then(|p| std::fs::read_to_string(p).ok()).unwrap_or_default();
-        Some(Reader { tg: Tagger::open(model).ok()?, words: list.lines().filter_map(|l| l.split_once('\t')).map(|(w, s)| (w.into(), s.into())).collect() })
+        Some(Reader { tg: Tagger::open(model).ok()?, words: list.lines().filter_map(entry).collect() })
     }
 }
 
@@ -84,12 +95,23 @@ pub fn write_out(rd: &Reader, text: &str) -> String {
     let max = tg.cfg.max_len.clamp(16, 180);
     let (nc, nv) = (tg.cfg.n_cons, tg.cfg.n_vow);
     let argmax = |row: &[f32], it: &mut dyn Iterator<Item = usize>| it.filter(|&j| j < row.len()).max_by(|&a, &b| row[a].total_cmp(&row[b]));
-    // the word being written: its letters, where it starts in `out`, and whether the author marked it
-    let (mut word, mut from, mut marked) = (String::new(), 0, false);
-    let close = |word: &mut String, from: usize, marked: bool, out: &mut String| {
-        if let Some(s) = rd.words.get(word.as_str()).filter(|_| !marked) {
-            out.truncate(from);
-            out.push_str(s);
+    // the word being written: its letters, where it and its last letter start in `out`, and whether the list may write it
+    // (not when the author marked it, nor a part after a ZWNJ: می‌رود miravad, رود rud)
+    let (mut word, mut from, mut tail, mut marked) = (String::new(), 0, 0, false);
+    let alone = plain.split(|c| !tg.letter_cons.contains_key(c)).filter(|w| !w.is_empty()).count() == 1;
+    let close = |word: &mut String, from: usize, tail: usize, marked: bool, out: &mut String| {
+        match rd.words.get(word.as_str()).filter(|e| !marked && (alone || !e.2)) {
+            Some((s, None, _)) => {
+                out.truncate(from);
+                out.push_str(s);
+            }
+            Some((s, Some(last), _)) => {
+                let end = if alone { last.to_string() } else { out[tail..].to_string() };
+                out.truncate(from);
+                out.push_str(s);
+                out.push_str(&end);
+            }
+            None => {}
         }
         word.clear();
     };
@@ -100,7 +122,7 @@ pub fn write_out(rd: &Reader, text: &str) -> String {
         run_len[k..k + run.len()].fill(run.len());
         k += run.len();
     }
-    let mut start = 0;
+    let (mut start, mut joined) = (0, false);
     while start < plain.len() {
         // a window is a sentence, as in training; a longer one ends at a comma, else at a space
         let mut end = (start + max).min(plain.len());
@@ -125,14 +147,16 @@ pub fn write_out(rd: &Reader, text: &str) -> String {
         for (k, &c) in plain[start..end].iter().enumerate() {
             let g = &given[start + k];
             let Some(legal) = tg.letter_cons.get(&c).filter(|_| k < lg.len) else {
-                close(&mut word, from, marked, &mut out);
+                close(&mut word, from, tail, marked, &mut out);
+                joined = c == ZWNJ;
                 out.push(orig[start + k]);
                 out.push_str(g);
                 continue;
             };
             if word.is_empty() {
-                (from, marked) = (out.len(), false);
+                (from, marked) = (out.len(), joined);
             }
+            tail = out.len();
             word.push(c);
             marked |= !g.is_empty();
             let cons = argmax(&lg.cons[k * nc..(k + 1) * nc], &mut legal.iter().copied()).and_then(|j| tg.cons_vocab.get(j)).map_or("=", String::as_str);
@@ -154,7 +178,7 @@ pub fn write_out(rd: &Reader, text: &str) -> String {
                 out.push(SHADDA);
             }
         }
-        close(&mut word, from, marked, &mut out);
+        close(&mut word, from, tail, marked, &mut out);
         start = end;
     }
     out
@@ -185,7 +209,7 @@ mod tests {
         b.extend((head.len() as u32).to_le_bytes());
         b.extend(head.as_bytes());
         b.extend(w.iter().flat_map(|x| x.to_le_bytes()));
-        Reader { tg: Tagger::from_bytes(&b).unwrap(), words: [("بوب".into(), "X".into())].into() }
+        Reader { tg: Tagger::from_bytes(&b).unwrap(), words: ["بوب\tX", "وبب\tY\tZ", "ببب\tY\tZ\t1"].into_iter().filter_map(entry).collect() }
     }
 
     #[test]
@@ -198,6 +222,12 @@ mod tests {
         assert_eq!(write_out(&t, ""), "");
         // a listed word, unless the author marked it
         assert_eq!(write_out(&t, "بوب، بو"), "X، ب\u{064E}ۇ\u{064E}");
+        // a listed word whose last letter is the model's in a sentence; one that only holds alone; no parts of words
+        assert_eq!(write_out(&t, "وبب"), "YZ");
+        assert_eq!(write_out(&t, "وبب بو"), "Yب\u{064E} ب\u{064E}ۇ\u{064E}");
+        assert_eq!(write_out(&t, "ببب."), "YZ.");
+        assert_eq!(write_out(&t, "ببب و"), "ب\u{064E}ب\u{064E}ب\u{064E} ۇ\u{064E}");
+        assert_eq!(write_out(&t, "ی\u{200C}وبب"), "ی\u{064E}\u{200C}ۇ\u{064E}ب\u{064E}ب\u{064E}");
         assert_eq!(write_out(&t, "ب\u{0650}وب"), "ب\u{0650}ۇ\u{064E}ب\u{064E}");
         assert_eq!(write_out(&t, &"بو ".repeat(50)).matches('ۇ').count(), 50);
     }

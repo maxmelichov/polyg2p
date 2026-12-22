@@ -53,4 +53,6 @@ real gain: **parity**, not an improvement. The remaining misses fall into groups
 Single vowel letters: open syllable (one consonant then a vowel) long (`a` `ɑː`, `e` `iə`, `o` `ʊə`, `u` `y`) when stressed, short
 otherwise (`ɐ ɛ ə ɔ œ`); `i` is `ə` when closed. Digraphs and trigraphs as listed in the module header (`eu ui ou ei ie oe`,
 `eeu ooi oei aai`, `eë ië oë oeë`). `g`/`ch` `x`, `v` `f`, `w` `v`, `sj` `ʃ`, `-tjie` `ki`, `ng` `ŋ`; `b d` become `p t` at the end of a
-word and before a consonant (not after `r`). `'n` is `ə`. `cardinal`: `een en twintig`, `honderd en een`, `duisend`.
+word and before a consonant (not after `r`). `'n` is `ə`. Stress: first syllable, after the unstressed prefixes
+(`be- ge- ver- her- ont- onge-`), and on the stressed loan suffixes `-eer -ering -iteit -ent -aal -ant -ier` after one
+consonant (not in native compounds such as `moedertaal`, `binnekant`). `cardinal`: `een en twintig`, `honderd en een`, `duisend`.

@@ -13,6 +13,9 @@ gold = urd_arab_broad
 decimal = َشٲرِيٲ
 minus = مَنفې
 thousands = ,
+dot = ڈٲٹ
+times = ضَرب
+over = تَقسېم
 
 [classes]
 A = َ ِ ُ ٰ

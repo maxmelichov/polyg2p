@@ -338,12 +338,34 @@ impl Njd {
                 if let Some(rest) = node.pron().strip_prefix("イウ") {
                     node.pron = Some(format!("ユー{rest}"));
                 }
+            } else if node.pos() == "連体詞" && node.read().ends_with("イウ") {
+                // そういう ソーユー, as the verb
+                if let Some(rest) = node.pron().strip_suffix("ユウ") {
+                    node.pron = Some(format!("{rest}ユー"));
+                }
             }
             n = self.nodes[i].next;
         }
     }
 
+    /// Not in Open JTalk: ヶ and ヵ that the dictionary has no word for are カ after a number (三ヶ国) and ガ between nouns
+    /// (東京ヶ丘); Open JTalk drops them.
+    fn set_small_ka(&mut self) {
+        for i in self.order() {
+            if self.nodes[i].mora_size == 0 && matches!(self.s(i), "ヶ" | "ヵ") {
+                let number = self.prev(i).is_some_and(|p| self.g1(p) == "数");
+                let r = if self.prev(i).is_none() || self.next(i).is_none() { if self.s(i) == "ヶ" { "ケ" } else { "カ" } } else if number { "カ" } else { "ガ" };
+                let f = format!("{},助詞,連体化,*,*,*,*,{0},{r},{r},0/1,*", self.s(i));
+                let next = self.next(i);
+                self.load(i, &f);
+                self.nodes[i].chain_flag = i32::from(self.prev(i).is_some());
+                debug_assert_eq!(self.next(i), next);
+            }
+        }
+    }
+
     pub fn set_pronunciation(&mut self) {
+        self.set_small_ka();
         let list = NJD_SET_PRONUNCIATION_LIST;
         let mut n = self.head;
         while let Some(i) = n {
@@ -1096,9 +1118,78 @@ impl Njd {
 
     // ---------------------------------------------------------------- not in Open JTalk
 
+    /// Number forms Open JTalk has no rule for: the denominator of a fraction (三分の一 サンブンノイチ, not サンプン), 二十歳
+    /// ハタチ, two neighbouring numbers before one counter (二、三日 ニサンニチ, not 二 and 三日), a geminate before h (ジュッヘーホー).
+    /// Runs after `set_digit`, which has taken 分 for minutes and 歳 for a plain counter.
+    pub fn fix_numbers(&mut self) {
+        const DIGITS: &str = "一二三四五六七八九";
+        let number = |s: &Self, i: Option<usize>| i.is_some_and(|i| s.g1(i) == "数");
+        let digit = |s: &Self, i: usize| s.s(i).chars().next().and_then(|c| DIGITS.chars().position(|d| d == c));
+        for i in self.order() {
+            if !self.nodes[i].alive {
+                continue;
+            }
+            let (p, x) = (self.prev(i), self.next(i));
+            let after = x.and_then(|x| self.next(x));
+            if let (true, false, Some(x), Some(a)) = (number(self, Some(i)) && self.s(i).chars().count() == 1, number(self, p), x, after) {
+                // 日 and 人 have gone into the number (三日 ミッカ, 二人 フタリ)
+                let counter = [("日", "日,名詞,接尾,助数詞,*,*,*,日,ニチ,ニチ,1/2,C3"), ("人", "人,名詞,接尾,助数詞,*,*,*,人,ニン,ニン,1/2,C3")].iter().find(|(c, _)| !number(self, Some(a)) && self.s(a).ends_with(c) && self.s(a).chars().count() == 2);
+                let single = number(self, Some(a)) && self.s(a).chars().count() == 1 && self.next(a).is_some_and(|n| self.g2(n) == "助数詞" || self.g1(n) == "数" && !DIGITS.contains(self.s(n)));
+                if matches!(self.s(x), "、" | "，" | "・") && digit(self, i).is_some_and(|d| digit(self, a) == Some(d + 1)) && (counter.is_some() || single) {
+                    let d = digit(self, i).unwrap();
+                    self.nodes[i].pron = opt(["イチ", "ニ", "サン", "シ", "ゴ", "ロク", "シチ", "ハチ"].get(d).copied());
+                    self.nodes[i].set_mora_size([2, 1, 2, 1, 1, 2, 2, 2][d]);
+                    self.nodes[i].set_acc(1);
+                    self.remove(x);
+                    // 三、四日 is サンヨッカ
+                    if let Some((_, f)) = counter.filter(|(c, _)| !(d == 2 && *c == "日")) {
+                        let n = ["二,ニ,1/1", "三,サン,0/2", "四,ヨ,1/1", "五,ゴ,1/1", "六,ロク,2/2", "七,シチ,2/2", "八,ハチ,2/2", "九,ク,1/1"][d];
+                        let v: Vec<&str> = n.split(',').collect();
+                        self.load(a, &format!("{0},名詞,数,*,*,*,*,{0},{1},{1},{2},C3", v[0], v[1], v[2]));
+                        let c = self.alloc(Node::fresh());
+                        self.load(c, f);
+                        self.insert_after(a, c);
+                        self.nodes[c].chain_flag = 1;
+                    }
+                    self.nodes[a].chain_flag = 1;
+                    continue;
+                }
+            }
+            if number(self, Some(i)) && self.nodes[i].pron().ends_with('ッ') && x.is_some_and(|x| self.nodes[x].pron().starts_with(['ハ', 'ヒ', 'フ', 'ヘ', 'ホ'])) {
+                if let Some(v) = plain_number(self.nodes[i].pron()) {
+                    self.nodes[i].pron = opt(Some(v));
+                }
+            }
+            if self.s(i) == "分" && number(self, p) && x.is_some_and(|x| self.s(x) == "の") && number(self, after) {
+                let p = p.unwrap();
+                // the number loses the form it takes before minutes
+                if let Some(v) = plain_number(self.nodes[p].pron()) {
+                    self.nodes[p].pron = opt(Some(v));
+                }
+                let n = &mut self.nodes[i];
+                n.read = opt(Some("ブン"));
+                n.pron = opt(Some("ブン"));
+                n.set_acc(1);
+                n.set_mora_size(2);
+            }
+            if self.s(i) == "二" && !number(self, p) && x.is_some_and(|x| self.s(x) == "十") && after.is_some_and(|a| matches!(self.s(a), "歳" | "才")) {
+                self.load(i, "二十歳,名詞,一般,*,*,*,*,二十歳,ハタチ,ハタチ,1/3,C1");
+                self.remove(x.unwrap());
+                self.remove(after.unwrap());
+            }
+        }
+    }
+
     /// Two readings the dictionary's costs get wrong in running text: 何 before の だ です とか でも なら is ナン (何の ナンノ),
     /// and 他の is ホカノ.
     pub fn fix_readings(&mut self) {
+        // は は は at the start is laughter, not the particle
+        let first: Vec<usize> = self.order().into_iter().take_while(|&i| self.s(i) == "は" && self.pos(i) == "助詞").collect();
+        if first.len() > 1 {
+            for i in first {
+                self.nodes[i].pron = Some("ハ".into());
+            }
+        }
         for i in self.order() {
             let next = self.next(i).map(|x| self.s(x).to_string()).unwrap_or_default();
             let pron = self.nodes[i].pron().to_string();
@@ -1124,8 +1215,11 @@ impl Njd {
         let Some(head) = self.head else { return };
         let mut n = self.next(head);
         while let Some(i) = n {
-            if self.nodes[i].chain_flag == 0 {
-                let p = self.prev(i).unwrap();
+            let p = self.prev(i).unwrap();
+            if self.nodes[i].chain_flag == 1 && self.s(p) == "は" && self.pos(p) == "助詞" && self.pos(i) == "助動詞" && self.nodes[i].orig() == "ない" {
+                // ではない デワ ナ↓イ
+                self.nodes[i].chain_flag = 0;
+            } else if self.nodes[i].chain_flag == 0 {
                 let (pp, pg1, ps) = (self.pos(p), self.g1(p), self.s(p));
                 let (np, ng1, ns, base) = (self.pos(i), self.g1(i), self.s(i), self.nodes[i].orig());
                 let verbal = matches!(pp, "動詞" | "形容詞" | "助動詞");
@@ -1135,16 +1229,63 @@ impl Njd {
                     || np == "名詞" && matches!(ns, "の" | "ん") && verbal
                     || np == "名詞" && matches!(ns, "こと" | "事" | "ため" | "為" | "まま" | "際" | "とき" | "時") && verbal
                     || np == "名詞" && ns == "よう" && (pp == "連体詞" || ps == "ない")
+                    || np == "名詞" && matches!(ns, "ため" | "為" | "中") && ng1 == "非自立" && (pp == "連体詞" || ps == "の" && pp == "助詞")
                     || np == "動詞" && base == "いう" && ns != "いっ" && ps == "と"
-                    || np == "動詞" && base == "よる" && ps == "に"
+                    || (np == "動詞" && base == "よる" || ns == "よって") && ps == "に"
                     || np == "動詞" && base == "なる" && matches!(ps, "なく");
-                if join && pg1 != "数" {
+                let ten_thousand = ns == "万" && matches!(ps, "十" | "百" | "千");
+                if join && pg1 != "数" || ten_thousand {
                     self.nodes[i].chain_flag = 1;
                     self.nodes[i].joined = true;
                 }
             }
             n = self.next(i);
         }
+    }
+
+    /// Accents of single words that depend on their neighbours, which Open JTalk leaves as the dictionary has them. Regular in the
+    /// Tokyo accent.
+    pub fn fix_word_accents(&mut self) {
+        for i in self.order() {
+            let (p, n) = (self.prev(i), self.next(i));
+            let node = &self.nodes[i];
+            let (acc, morae) = (node.acc, node.mora_size);
+            let chained = n.filter(|&x| self.nodes[x].chain_flag == 1);
+            let new = match node.pos() {
+                // the て and た forms, and the bare form at the end of a clause, have the accent of the dictionary form: 食べる タベ↓ル, 食べて タ↓ベテ
+                "動詞" if node.cform().starts_with("連用") && acc == morae && morae > 1 => {
+                    let clause = chained.is_none_or(|x| matches!((self.pos(x), self.s(x)), ("助動詞", "た" | "だ") | ("助詞", "て" | "で" | "たり" | "だり" | "ちゃ")));
+                    clause.then(|| self.syllable(i, acc - 1))
+                }
+                "動詞" if node.orig() == "ある" && self.s(i) == "あれ" => Some(1),
+                // nouns without an accent that get one on their last mora after a modifier: 人が ヒトガ, あの人が アノ ヒト↓ガ
+                "名詞" if acc == 0 && node.chain_flag != 1 && matches!((self.s(i), node.pron()), ("人", "ヒト") | ("ひと" | "所" | "ところ" | "うえ" | "した" | "うち", _) | ("上", "ウエ") | ("下", "シタ") | ("国", "クニ") | ("日", "ヒ") | ("内", "ウチ")) => {
+                    let modified = p.is_some_and(|p| matches!(self.pos(p), "連体詞" | "動詞" | "形容詞" | "助動詞") || self.s(p) == "の" && self.pos(p) == "助詞");
+                    modified.then_some(morae)
+                }
+                // an accent on the last mora is lost before の: 山が ヤマ↓ガ, 山の ヤマノ
+                "名詞" if acc == morae && morae > 1 && node.pos_group1() == "一般" && node.chain_flag != 1 && !matches!(self.s(i), "次" | "つぎ" | "よそ" | "相手") && !self.s(i).ends_with(['つ', '人']) => {
+                    chained.is_some_and(|x| self.s(x) == "の" && self.pos(x) == "助詞").then_some(0)
+                }
+                // 何も ナニモ, 誰も ダレモ
+                "名詞" if node.pos_group1() == "代名詞" && matches!(self.s(i), "何" | "なに" | "誰" | "だれ" | "どこ" | "どれ" | "どちら") => chained.is_some_and(|x| self.s(x) == "も").then_some(0),
+                _ => None,
+            };
+            if let Some(a) = new {
+                self.nodes[i].set_acc(a);
+            }
+        }
+    }
+
+    /// The accent on mora `acc` of a word, moved to the first mora of its syllable (never on ー, ン or ッ).
+    fn syllable(&self, i: usize, acc: i32) -> i32 {
+        let small = |c: &char| matches!(c, 'ァ' | 'ィ' | 'ゥ' | 'ェ' | 'ォ' | 'ャ' | 'ュ' | 'ョ' | 'ヮ' | '’');
+        let morae: Vec<char> = self.nodes[i].pron().chars().filter(|c| !small(c)).collect();
+        let mut a = acc;
+        while a > 1 && matches!(morae.get(a as usize - 1), Some('ー' | 'ン' | 'ッ')) {
+            a -= 1;
+        }
+        a
     }
 
     // ---------------------------------------------------------------- njd_set_accent_type
@@ -1162,7 +1303,23 @@ impl Njd {
                 let (rule, add_type) = get_rule(self.nodes[i].chain_rule(), self.pos(p));
                 let acc_i = self.nodes[i].acc;
                 let acc_t = self.nodes[t].acc;
+                let (ps, ws) = (self.s(p), self.s(i));
+                let particle = |x: usize| self.pos(x) == "助詞";
                 let set = match rule.as_str() {
+                    // not in Open JTalk: the passive and causative of a verb with an accent have it on their last mora but one (出す, 出された
+                    // ダサ↓レタ, 出される ダサレ↓ル); before ない, ます the later word decides
+                    _ if self.pos(i) == "動詞" && self.g1(i) == "接尾" && matches!(self.nodes[i].orig(), "れる" | "られる" | "せる" | "させる") && self.nodes[p].orig() != "する" => {
+                        let last = i32::from(!self.nodes[i].cform().starts_with("未然"));
+                        (acc_t != 0).then_some(mora_size + self.nodes[i].mora_size - last)
+                    }
+                    // two particles after a word without an accent: 家には イエニ↓ワ
+                    _ if acc_t == 0 && particle(i) && matches!(ws, "は" | "も") && matches!(ps, "に" | "で" | "と") => Some(mora_size),
+                    // ... and だと, だが, である: 必要だと ヒツヨーダ↓ト, 必要である ヒツヨーデア↓ル
+                    _ if acc_t == 0 && particle(i) && matches!(ws, "と" | "が" | "から" | "けど" | "けれど" | "けれども") && ps == "だ" && self.pos(p) == "助動詞" => Some(mora_size),
+                    _ if acc_t == 0 && ps == "で" && self.nodes[i].orig() == "ある" => Some(mora_size + 1),
+                    // words in 的 have no accent
+                    _ if ws == "的" && self.g1(i) == "接尾" => Some(0),
+                    _ if self.nodes[i].joined && matches!(ws, "の" | "ん") && rule == "F2" => (acc_t == 0).then_some(mora_size + add_type),
                     // a joined phrase keeps its accent; an unaccented one takes that of the word joined to it
                     // (説明する + こと セツメースルコ↓ト, 書いて + ください)
                     _ if self.nodes[i].joined => (acc_t == 0 && acc_i != 0).then_some(mora_size + acc_i),
@@ -1214,6 +1371,10 @@ impl Njd {
                         "千" | "万" => {
                             let a = self.nodes[p].mora_size + 1;
                             self.nodes[p].set_acc(a);
+                            // 三百万 サンビャクマ↓ン (joined in `join_accent_phrases`)
+                            if let Some(t) = top.filter(|&t| t != p) {
+                                self.nodes[t].set_acc(mora_size + 1);
+                            }
                         }
                         "億" => {
                             let a = if one_of(&ps, &["一", "六", "七", "八", "幾"]) { 2 } else { 1 };
@@ -1234,6 +1395,18 @@ impl Njd {
             n = self.next(i);
         }
     }
+}
+
+/// A number without the geminate it takes before some counters.
+fn plain_number(pron: &str) -> Option<&'static str> {
+    Some(match pron {
+        "イッ" => "イチ",
+        "ロッ" => "ロク",
+        "ハッ" => "ハチ",
+        "ジュッ" | "ジッ" => "ジュー",
+        "ヒャッ" => "ヒャク",
+        _ => return None,
+    })
 }
 
 fn is_period(s: &str) -> bool {

@@ -312,7 +312,8 @@ fn rules(w: &str) -> String {
     // unstressed prefix
     let mut prefix: Option<(usize, &'static str)> = None;
     if !NOT_PREFIX.contains(&ws.as_str()) {
-        for (p, ph, k) in [("ver", "fər", 3usize), ("ont", "ɔnt", 3), ("her", "hər", 3), ("be", "bə", 2), ("ge", "xə", 2)] {
+        // on- + ge- (ongelukkig, ongeveer, ongewoon): both unstressed, the stem carries the stress
+        for (p, ph, k) in [("onge", "ɔnxə", 4usize), ("ver", "fər", 3), ("ont", "ɔnt", 3), ("her", "hər", 3), ("be", "bə", 2), ("ge", "xə", 2)] {
             if ws.starts_with(p) && ws.chars().count() >= k + 2 && ws.chars().skip(k).any(|c| "aeiouyêôëï".contains(c)) {
                 let chars: Vec<char> = ws.chars().collect();
                 // what follows the prefix must start like a syllable: a vowel-initial rest is not a prefix case,
@@ -326,7 +327,9 @@ fn rules(w: &str) -> String {
                     || matches!(on.as_str(), "str" | "skr" | "spr" | "spl" | "skl" | "sch");
                 // ver- her- before a vowel other than e are prefixes too (veral, verander, herinner)
                 let v_start = nv == 0 && matches!(p, "ver" | "her") && chars.len() >= 5 && rest.first().is_some_and(|c| "aiou".contains(*c));
-                if (nv > 0 && legal && rest.len() >= 3) || (nv > 0 && legal && rest.len() == 2 && rest[1] == 'y') || v_start || p == "ont" {
+                // a one-syllable stem after ge-/be- is enough (gesê, gedoen, besê)
+                let short_stem = rest.len() == 2 && "yêôaeiou".contains(rest[1]);
+                if (nv > 0 && legal && rest.len() >= 3) || (nv > 0 && legal && short_stem) || v_start || p == "ont" {
                     prefix = Some((k, ph));
                     break;
                 }
@@ -337,7 +340,7 @@ fn rules(w: &str) -> String {
     let mut toks = tokens(&body);
     // syllable nuclei
     let nucl: Vec<usize> = toks.iter().enumerate().filter(|(_, x)| x.k != K::C).map(|(i, _)| i).collect();
-    let stress_syl = if prefix.is_some() { 0 } else { 0 };
+    let stress_syl = loan_stress(&body).unwrap_or(0);
     let stressed = |idx: usize| -> bool { nucl.get(stress_syl) == Some(&idx) };
     // resolve single vowel letters
     for &ix in nucl.iter() {
@@ -408,7 +411,7 @@ fn rules(w: &str) -> String {
     if let Some((_, ph)) = prefix {
         out.push_str(ph);
     }
-    let stress_at = if prefix.is_some() { nucl.first().copied() } else { nucl.first().copied() };
+    let stress_at = nucl.get(stress_syl).copied();
     for (j, tk) in toks.iter().enumerate() {
         if Some(j) == stress_at && mark && (nucl.len() > 1 || prefix.is_some() || true) && !UNSTRESSED.contains(&ws2) {
             out.push('ˈ');
@@ -417,6 +420,47 @@ fn rules(w: &str) -> String {
         out.push_str(ph);
     }
     out
+}
+
+/// Stressed loan suffixes (Afrikaans follows Dutch: the Romance suffix carries the main stress): -eer and its
+/// forms (regeer, regering, studeerde), -iteit (on -teit), -ent (student, parlement), and -aal, -ant, -ier
+/// (hospitaal, interessant, rivier). Except -iteit, only after one consonant (a doubled letter is one) after a vowel,
+/// which keeps native compounds out (moeder|taal, oor|kant); -aal, -ant, -ier also need a full vowel before that
+/// consonant, not the e of a compound joint (binne|kant), and -ier is not a native monosyllable dier, hier, vier,
+/// bier after a consonant (plaas|dier; ri|vier is the loan).
+/// Returns the index of the stressed syllable.
+fn loan_stress(body: &[char]) -> Option<usize> {
+    const SUF: &[(&str, bool)] = &[
+        ("iteite", false), ("iteit", false), ("eerders", false), ("eerder", false), ("eerde", false), ("ering", false),
+        ("eringe", false), ("eer", false), ("ente", false), ("ent", false),
+        ("ale", true), ("aal", true), ("ante", true), ("ant", true), ("iere", true), ("ier", true),
+    ];
+    let w: String = body.iter().collect();
+    let n = body.len();
+    let is_v = |c: char| "aeiouyêôëïû".contains(c);
+    for (suf, strict) in SUF {
+        if !w.ends_with(suf) {
+            continue;
+        }
+        let start = n - suf.chars().count();
+        if start < 2 {
+            return None;
+        }
+        let iteit = suf.starts_with("iteit");
+        // the vowel letter before the one consonant (a doubled consonant counts as one: interes|sant)
+        let vpos = if start >= 3 && body[start - 1] == body[start - 2] { start - 3 } else { start - 2 };
+        if !iteit && (is_v(body[start - 1]) || !is_v(body[vpos])) {
+            return None;
+        }
+        let native_head = ["dier", "hier", "vier", "bier"].iter().any(|x| w.strip_suffix(x).is_some_and(|h| h.chars().last().is_some_and(|c| !is_v(c))));
+        if *strict && (body[vpos] == 'e' || native_head) {
+            return None;
+        }
+        let before: Vec<char> = body[..start].to_vec();
+        let k = tokens(&before).iter().filter(|t| t.k != K::C).count() + usize::from(iteit);
+        return (k >= 1).then_some(k);
+    }
+    None
 }
 
 pub fn join(_outs: &mut [Out]) {}
@@ -535,7 +579,7 @@ mod tests {
             ("'n", "ə"),
             // o and u keep their long value in an open unstressed syllable; ŋ closes a syllable
             ("hobo", "hˈʊəbʊə"),
-            ("dokument", "dˈʊəkymənt"),
+            ("dokument", "dʊəkymˈɛnt"),
             ("honger", "hˈɔŋər"),
             // i glide after a before -tjie/-djie; -ige; e before r/l + a final consonant
             ("katjie", "kˈɐiki"),
@@ -564,4 +608,25 @@ mod tests {
         assert_eq!(cardinal(101).join(" "), "honderd en een");
         assert_eq!(cardinal(2024).join(" "), "twee duisend en vier en twintig");
     }
+
+    /// Stressed loan suffixes (-eer, -ering, -iteit, -ent, -aal, -ier) and on-ge- / one-syllable ge- stems.
+    #[test]
+    fn loan_stress_prefixes() {
+        for (w, p) in [
+            ("regering", "rəxˈiərəŋ"),
+            ("studeer", "stydˈiər"),
+            ("kwaliteit", "kvɑːlitˈɛit"),
+            ("student", "stydˈɛnt"),
+            ("hospitaal", "hɔspitˈɑːl"),
+            ("gesê", "xəsˈɛː"),
+            ("ongelukkig", "ɔnxəlˈœkəx"),
+            // native compounds keep the first syllable
+            ("moedertaal", "mˈudərtɑːl"),
+            ("binnekant", "bˈənəkɐnt"),
+            ("plaasdier", "plˈɑːsdir"),
+        ] {
+            assert_eq!(word(w), p, "{w}");
+        }
+    }
+
 }

@@ -232,3 +232,14 @@ sr = sénher
 sra = sénhera
 dr = doctor
 etc = etcetèra
+
+[units]
+// words: Wiktionary (en, fr, ru), the translations of kilogram, kilometre, centimetre, metre, gram, litre, degree Celsius
+km = quilomètre, quilomètres
+m = mètre, mètres
+cm = centimètre, centimètres
+mm = millimètre, millimètres
+kg = quilogram, quilograms
+g = grama, gramas
+l = litre, litres
+°C = gra Cèlsius, grases Cèlsius

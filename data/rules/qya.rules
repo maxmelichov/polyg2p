@@ -1,20 +1,21 @@
 // Quenya (J. R. R. Tolkien), the late Noldorin pronunciation, in Tolkien's Latin spelling.
 // Sources: Wikipedia "Quenya" (consonants, clusters, vowels, diphthongs, stress, after Appendix E and Parma Eldalamberon 19); numerals
 // from languagesandnumbers.com and Wiktionary.
-// Short e o open [ɛ ɔ], long é ó close [eː oː]; ty [c], dy [ɟ], hy [ç], hw [ʍ], hl hr [ɬ r̥], qu [kw]; h before t [ç] after e i, else [x];
+// Short e o open [ɛ ɔ], long é ó close [eː oː]; ty [c], dy [ɟ], hy [ç], hw [ʍ], hl hr [ɬ r̥], qu [kw], ny ly ry palatal [ɲ ʎ rʲ] ("clusters where the second consonant
+// was /j/ are realised as palatalised consonants"; they count as two for the stress); h before t [ç] after e i, else [x];
 // n before c g qu [ŋ]. The diaeresis only shows that a vowel is read.
 // Stress as in Latin: first of two syllables; otherwise the penult if it is heavy, else the antepenult.
 name = Quenya
 alias = quenya
 script = Latn
 thousands = ,
-status = unmeasured
+gold = wikt_qya
 
 [classes]
 V = a e i o u á é í ó ú
 VP = a ɛ i ɔ u aː eː iː oː uː
 LP = aː eː iː oː uː
-CP = p b t d k ɡ f v θ s ç x h r̥ r ʍ w l ɬ j m n ŋ c ɟ
+CP = p b t d k ɡ f v θ s ç x h r̥ r ʍ w l ɬ j m n ŋ c ɟ ɲ ʎ rʲ
 
 [pre]
 ä > a
@@ -43,8 +44,8 @@ eu > ɛu̯
 f > f
 g > ɡ
 h > h
-h > x / _t
 h > ç / (e|i|é|í)_t
+h > x / _t
 hl > ɬ / #_
 hr > r̥ / #_
 hw > ʍ
@@ -56,8 +57,10 @@ iu > ju
 j > j
 k > k
 l > l
+ly > ʎ
 m > m
 n > n
+ny > ɲ
 ñ > ŋ
 o > ɔ
 ó > oː
@@ -66,6 +69,7 @@ p > p
 q > kw
 qu > kw
 r > r
+ry > rʲ
 s > s
 t > t
 th > θ
@@ -87,7 +91,7 @@ penult / #{CP}*_
 // two syllables: the first
 initial / _(i̯|u̯)?{CP}*{VP}(i̯|u̯)?{CP}*#
 penult [aː eː iː oː uː]
-penult / _(i̯|u̯) | _{CP}{CP} | _c | _ɟ
+penult / _(i̯|u̯) | _{CP}{CP} | _c | _ɟ | _ɲ | _ʎ | _rʲ
 antepenult
 
 [clitics]

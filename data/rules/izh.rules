@@ -154,3 +154,13 @@ ja i a no ni ku jot on ono oon
 € = euroa
 $ = dollaria
 ° = gradusta
+
+[units]
+// words: Wiktionary (en, fr, ru), the translations of kilogram, kilometre, centimetre, metre, gram, litre
+km = kilometra
+m = metra
+cm = santimetra
+mm = millimetra
+kg = kilogramma
+g = gramma
+l = litra

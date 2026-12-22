@@ -273,3 +273,13 @@ el la i on ona un una del de di a al ai in cont con per che se me te ghe ne l' d
 + = pù
 € = euro
 $ = dollar
+
+[units]
+// words: Wiktionary, the translation of kilometre; the other metric words after it
+km = chilòmeter
+m = meter
+cm = centìmeter
+mm = milìmeter
+kg = chilo
+g = gram
+l = liter

@@ -7,12 +7,17 @@
 // - silent d in -ld -nd -rd and after a long vowel in some nouns, silent t in the definite -et, silent g in -ig
 // - the two tone accents are not written (the voice needs a dictionary for them)
 // Numbers: Unicode CLDR (common/rbnf/nn.xml); milliardar as in the FLORES-200 sentences.
+// dot: Unicode CLDR, common/annotations (Unicode License v3)
 name = Norwegian Nynorsk
+months = januar februar mars april mai juni juli august september oktober november desember
 alias = nno nn-no
 script = Latn
 gold = nno_latn_broad
 decimal = komma
 minus = minus
+dot = punktum
+times = gonger
+over = delt på
 
 [classes]
 V = a e i o u y æ ø å é è ê ó ò ô ə á í ú ǿ
@@ -806,6 +811,31 @@ og ein eit ei i på av til for som at å den det dei han ho eg du me vi er var h
 2000000: << millionar[ >>]
 1000000000: éin milliard[ >>]
 2000000000: << milliardar[ >>]
+// the day of a date (Unicode CLDR, common/rbnf/no.xml and nn.xml; Wiktionary, "Norwegian Nynorsk ordinal numbers")
+%day
+1: fyrste
+2: andre
+3: tredje
+4: fjerde
+5: femte
+6: sjette
+7: sjuande
+8: åttande
+9: niande
+10: tiande
+11: ellevte
+12: tolvte
+13: trettande
+14: fjortande
+15: femtande
+16: sekstande
+17: syttande
+18: attande
+19: nittande
+20: tjuande
+21: tjue>>
+30: trettiande
+31: tretti>>
 %n
 0: null
 1: eitt
