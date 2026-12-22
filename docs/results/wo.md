@@ -2,6 +2,10 @@
 
 Rule file `data/rules/wo.rules`: Wolof of Senegal, official Latin orthography. `e o` are `ɛ ɔ`, `é ó` `e o`, `ë` `ə`, doubled letters and `à` are long, `c j` `tʃ dʒ`. Stress is on the first syllable.
 
+Numbers: 1 to 100, 1000 and the powers of ten from UniNum, Google's table of number names (Ritchie et al. 2019, Numeralbank copy); fanweer
+30 as in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Wolof", and in the FLORES-200 sentences; tus 0 from the
+Wiktionary number module. ak joins every part.
+
 ## Accuracy
 
 Gold: the English Wiktionary's Wolof entries (kaikki.org extract, CC BY-SA, evaluation only), 79 rows, split by `sha256(word) % 5`. The 37 example words of the XPF corpus agree in 35
@@ -21,7 +25,6 @@ espeak-ng has no voice for the language.
 
 ## Known gaps
 
+* Compounds above 100 follow the pattern of the numbers below; not checked by a native speaker.
 * French words are read with Wolof letters unless they are respelled.
 * Final `b j g` are written voiced; speech devoices them.
-* The number words come from Wiktionary's numeral entries where it has them and from general knowledge elsewhere, the compounds
-  too; no grammar was opened. They need a native speaker's check.

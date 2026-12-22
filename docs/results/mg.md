@@ -3,6 +3,9 @@
 Rule file `data/rules/mg.rules`: standard Malagasy (Merina). `o` is `u`, `y` is `i`, `j` `dz`, `tr dr` `ʈʂ ɖʐ`. Stress falls on the penult, on the
 antepenult before the weak endings `-ka -tra -na`, on a final `e`, or where an accent is written. The weak final vowels are written in full.
 
+Numbers: 0 to 100, 1000 and the powers of ten to 10¹¹ (alina, hetsy, tapitrisa, lavitrisa) from UniNum, Google's table of number names
+(Ritchie et al. 2019, Numeralbank copy); also in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Malagasy (Merina)".
+
 ## Accuracy
 
 Gold: the English Wiktionary's Malagasy entries (kaikki.org extract, CC BY-SA, evaluation only), 296 rows, split by

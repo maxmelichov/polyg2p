@@ -1,6 +1,10 @@
 // Southern Sotho (Sesotho), South African orthography; the Lesotho spelling (li, oa, ea, ch, kh, ts') is not read.
 // Source: Wikipedia "Sotho phonology".
 // Not in the spelling: tone, and the height of e and o (e is [ɪ e ɛ], o is [ʊ o ɔ]); one value each is written, ɛ ɔ.
+// Numbers: 1 to 200 and 2000 from Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Southern
+// Sotho" (leshome le metso e mene, mashome a mabedi a metso e mene, also in the FLORES-200 sentences, which have
+// dimilione tse leshome 10 million); milione, bilione as in UniNum, Google's table of number names (Ritchie et al.
+// 2019, Numeralbank copy).
 name = Southern Sotho
 alias = sot st-za st-ls
 script = Latn

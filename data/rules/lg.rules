@@ -2,6 +2,10 @@
 // Source: Wikipedia "Luganda" (phonology, orthography).
 // Vowel length that the spelling leaves out follows from the rules: long after consonant + w/y and before a nasal + consonant,
 // short at the end of the word and before a double consonant. Not in the spelling: tone.
+// Numbers: 1 to 200, 1000 and 2000 from Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Ganda"
+// (F. Katamba); enkumi ssatu 3000, emitwalo ebiri 20,000, akakadde kamu, obukadde kumi (10 million) and obuwumbi as
+// in the FLORES-200 sentences; the agreeing forms of the units (gumu, kamu, bubiri) by the noun classes of these
+// words.
 name = Luganda
 alias = lug lg-ug ganda
 script = Latn

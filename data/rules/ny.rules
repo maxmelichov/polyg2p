@@ -1,6 +1,9 @@
 // Chichewa / Chinyanja (Malawi, Zambia), standard orthography.
 // Source: Wikipedia "Chewa language" (phonology).
 // Not in the spelling: tone. l and r are one sound, a retroflex tap; e and o are written e o.
+// Numbers: 0 to 100 and the powers of ten from UniNum, Google's table of number names (Ritchie et al. 2019,
+// Numeralbank copy); 1 is chimodzi, 200 mazana awiri, 2000 zikwi ziwiri as in the Wiktionary translations of the
+// English number words; mamiliyoni as in the FLORES-200 sentences. ndi joins every part.
 name = Chichewa
 alias = nya ny-mw chewa nyanja
 script = Latn
@@ -95,9 +98,9 @@ penult
 200: mazana <%ma<[ ndi >>]
 1000: chikwi[ ndi >>]
 2000: zikwi <<[ ndi >>]
-1000000: miliyoni[ ndi >>]
+1000000: miliyoni imodzi[ ndi >>]
 2000000: mamiliyoni <%ma<[ ndi >>]
-1000000000: biliyoni[ ndi >>]
+1000000000: biliyoni imodzi[ ndi >>]
 2000000000: mabiliyoni <%ma<[ ndi >>]
 %ma
 1: limodzi

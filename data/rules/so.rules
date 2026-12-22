@@ -2,6 +2,10 @@
 // Source: Wikipedia "Somali phonology" and "Somali Latin alphabet".
 // Not in the spelling: the pitch accent (last or last but one mora) and the front/back set of the vowels (a [æ], e [e], i [i],
 // o [ɞ], u [ʉ] against [ɑ ɛ ɪ ɔ u]). Neither is guessed: no accent is written and the vowels are a e i o u.
+// Numbers: the words and the order unit, iyo, ten from Chan's "Numeral Systems of the World's Languages" (Numeralbank
+// copy), "Somali" (M. Tosco); the same words, but the ten first (labaatan iyo kow), in UniNum, Google's table of
+// number names (Ritchie et al. 2019, Numeralbank copy), which gives 100 before a noun as boqol oo. milyan and bilyan
+// as in the FLORES-200 sentences; iyo above 100 by the same pattern.
 name = Somali
 alias = som so-so
 script = Latn
@@ -111,11 +115,32 @@ none
 100: boqol[ iyo >>]
 200: << boqol[ iyo >>]
 1000: kun[ iyo >>]
-2000: << kun[ iyo >>]
+2000: <%oo< kun[ iyo >>]
 1000000: hal milyan[ iyo >>]
-2000000: << milyan[ iyo >>]
+2000000: <%oo< milyan[ iyo >>]
 1000000000: hal bilyan[ iyo >>]
-2000000000: << bilyan[ iyo >>]
+2000000000: <%oo< bilyan[ iyo >>]
+%oo
+0: =%so=
+100: =%so= oo
+101: =%so=
+200: =%so= oo
+201: =%so=
+300: =%so= oo
+301: =%so=
+400: =%so= oo
+401: =%so=
+500: =%so= oo
+501: =%so=
+600: =%so= oo
+601: =%so=
+700: =%so= oo
+701: =%so=
+800: =%so= oo
+801: =%so=
+900: =%so= oo
+901: =%so=
+1000: =%so=
 
 [symbols]
 % = boqolkiiba

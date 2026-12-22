@@ -3,6 +3,10 @@
 Rule file `data/rules/tn.rules`: Tswana, standard orthography (`š` or `sh`). `g kg` are `x kx`, the plain stops are ejective, a nasal before a consonant and the final `ng` are syllabic. Stress is on the penult, words of one syllable carry none. Tone is not in the
 spelling and is not written.
 
+Numbers: the numerals, tens and hundreds as in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Tswana", and UniNum,
+Google's table of number names (Ritchie et al. 2019, Numeralbank copy); lesome le bongwe 11, masome a mabedi le bone 24, dikete tse tharo
+3000 as in the FLORES-200 sentences (the two lists count some nngwe).
+
 ## Accuracy
 
 Reference: the NCHLT-inlang pronunciation dictionary (CTexT / SADiLaR, https://hdl.handle.net/20.500.12185/365, CC BY 3.0), 15,000
@@ -26,5 +30,3 @@ vowel height ([ɪ ʊ] against our `ɛ ɔ`), tone, ejection, aspiration and the p
 
 * `e o` stand for three vowels each (`ɪ e ɛ`, `ʊ o ɔ`); one value is written, as in the dictionary.
 * English names inside a sentence are read with the letters of the language.
-* The number words come from Wiktionary's numeral entries where it has them and from general knowledge elsewhere, the compounds
-  too; no grammar was opened. They need a native speaker's check.

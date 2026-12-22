@@ -6,6 +6,10 @@ nasal before the vowel (`mu` `mũ`, `na` `nã`); a syllabic nasal takes the plac
 
 Text typed without tone marks or dots below is read as it stands (mid tones, plain `e o s`); nothing is restored.
 
+Numbers: 0 to 100 from the Wiktionary number module and UniNum, Google's table of number names (Ritchie et al. 2019, Numeralbank copy)
+(àrúndínlọ́gbọ̀n 25, àádọ́rùn-ún 90); above 1000 the decimal count of the FLORES-200 sentences (ẹgbẹ̀rún mẹ́ta 3000, mílíọ̀nù mẹ́wàá), not
+the traditional one (ẹgbàá 2000, ọ̀kẹ́ 20,000).
+
 ## Accuracy
 
 Gold: the English Wiktionary's Yoruba entries (kaikki.org extract, CC BY-SA, evaluation only), tone-marked headword

@@ -1,6 +1,9 @@
 // Tsonga (Xitsonga), South African orthography.
 // Source: Wikipedia "Tsonga language" (phonology, orthography).
 // Not in the spelling: tone. e and o are written ɛ ɔ (closer before i and u in speech).
+// Numbers: 1 to 200, 1000 and 2000 from Chan's "Numeral Systems of the World's Languages" (Numeralbank copy),
+// "Tsonga" (S. J. Lee; D. Langa and M. Simbine: 6 to 9 are also said 5 + n in Mozambique); timiliyoni, tibiliyoni as
+// in the FLORES-200 sentences. The parts follow each other without a link.
 name = Tsonga
 alias = tso ts-za shangaan
 script = Latn

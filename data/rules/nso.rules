@@ -1,6 +1,9 @@
 // Northern Sotho (Sepedi, Sesotho sa Leboa), standard orthography.
 // Source: Wikipedia "Northern Sotho language".
 // Not in the spelling: tone, and the height of e and o (e is [ɪ e ɛ], o is [ʊ o ɔ]); one value each is written, ɛ ɔ.
+// Numbers: 0 to 100, 1000 and 10⁶ from UniNum, Google's table of number names (Ritchie et al. 2019, Numeralbank
+// copy); dikete tše, dimilione tše as in the FLORES-200 sentences (UniNum has dikete lesome without tše); compounds
+// above 100 by the same pattern.
 name = Northern Sotho
 alias = nso-za sepedi
 script = Latn

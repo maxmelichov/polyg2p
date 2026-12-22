@@ -2,6 +2,9 @@
 // Source: Wikipedia "Lingala" (phonology, writing system).
 // A written tone mark is read (˥ high, ˥˩ falling, ˩˥ rising); an unmarked vowel gets no tone letter. e and o typed for ɛ and ɔ
 // stay e o, as in the speech of Kinshasa.
+// Numbers: 1 to 2000 from Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Lingala" (S.
+// Lukusa), in the words of the Wiktionary translations of the English number words (nsambo, ntuku, nkama, nkoto);
+// milio, miliare as in the FLORES-200 sentences. na joins every part.
 name = Lingala
 alias = lin ln-cd ln-cg
 script = Latn

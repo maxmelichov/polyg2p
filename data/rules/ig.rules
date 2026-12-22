@@ -2,6 +2,9 @@
 // Source: Wikipedia "Igbo language".
 // Tone is not marked in ordinary text. A written mark is read (á ˥ high, à ˩ low, ā ꜜ-high as ˧); an unmarked vowel gets no tone
 // letter, nothing is guessed. The dot below (ị ọ ụ) is read when it is typed.
+// Numbers: 0 to 100 and the powers of ten from UniNum, Google's table of number names (Ritchie et al. 2019,
+// Numeralbank copy) and Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Igbo" (nari, puku,
+// nde, ijeri); otu puku 1000, puku abụọ 2000, narị atọ 300 as in the FLORES-200 sentences.
 name = Igbo
 alias = ibo ig-ng
 script = Latn

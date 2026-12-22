@@ -3,6 +3,10 @@
 Rule file `data/rules/ts.rules`: Tsonga, South African orthography. `x` is `ʃ`, `c` `tʃʼ`, `sw` the whistled `ʂ`, `v` `β`, `vh` `v`, `dl tl hl` `dɮ tɬʼ ɬ`, breathy `mh nh rh gh` `mʱ nʱ rʱ ɡʱ`. Stress is on the penult, words of one syllable carry none. Tone is not in the
 spelling and is not written.
 
+Numbers: 1 to 200, 1000 and 2000 from Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Tsonga" (S. J. Lee; D. Langa
+and M. Simbine: 6 to 9 are also said 5 + n in Mozambique); timiliyoni, tibiliyoni as in the FLORES-200 sentences. The parts follow each
+other without a link.
+
 ## Accuracy
 
 Reference: the NCHLT-inlang pronunciation dictionary (CTexT / SADiLaR, https://hdl.handle.net/20.500.12185/365, CC BY 3.0), 15,000
@@ -19,7 +23,6 @@ espeak-ng has no voice.
 
 ## Known gaps
 
+* Compounds above 100 follow the pattern of the numbers below; not checked by a native speaker.
 * `b` at the start of some words is implosive in the dictionary; it stays `b`.
 * English names inside a sentence are read with the letters of the language.
-* The number words come from Wiktionary's numeral entries where it has them and from general knowledge elsewhere, the compounds
-  too; no grammar was opened. They need a native speaker's check.

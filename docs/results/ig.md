@@ -4,6 +4,10 @@ Rule file `data/rules/ig.rules`: standard Igbo, Ọnwụ orthography. `ị ọ �
 `ɡ͡b k͡p ɡʷ kʷ ŋʷ ɲ ŋ ɣ`, a nasal before a consonant is syllabic. Ordinary text has no tone marks and nothing is guessed; written marks
 are read as `˥ ˧ ˩`. Text typed without the dots below keeps `i o u`.
 
+Numbers: 0 to 100 and the powers of ten from UniNum, Google's table of number names (Ritchie et al. 2019, Numeralbank copy) and Chan's
+"Numeral Systems of the World's Languages" (Numeralbank copy), "Igbo" (nari, puku, nde, ijeri); otu puku 1000, puku abụọ 2000, narị atọ 300
+as in the FLORES-200 sentences.
+
 ## Accuracy
 
 Gold: the English Wiktionary's Igbo entries with IPA (100 pages, CC BY-SA, evaluation only), split by `sha256(word) % 5`.

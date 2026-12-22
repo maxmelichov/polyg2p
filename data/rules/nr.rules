@@ -1,5 +1,7 @@
 // Southern Ndebele (isiNdebele of South Africa), standard orthography.
 // Source: Wikipedia "Southern Ndebele language". Not in the spelling: tone and breathy voice. e and o are written ɛ ɔ.
+// Numbers: 1 to 200, 1000 and 2000 from Chan's "Numeral Systems of the World's Languages" (Numeralbank copy),
+// "Southern Ndebele" (P. B. Skhosana).
 name = Southern Ndebele
 alias = nbl nr-za
 script = Latn
@@ -121,7 +123,7 @@ penult
 3: nantathu
 4: nane
 5: nahlanu
-6: nesithandathu
+6: nathandathu
 7: nekhomba
 8: nobunane
 9: nethoba
@@ -140,20 +142,20 @@ penult
 3: amathathu
 4: amane
 5: amahlanu
-6: asithandathu
-7: alikhomba
+6: athandathu
+7: akhomba
 8: abunane
-9: alithoba
+9: athoba
 %ezi
 1: eyodwa
 2: ezimbili
 3: ezintathu
 4: ezine
 5: ezihlanu
-6: ezisithandathu
-7: ezilikhomba
+6: ezithandathu
+7: ezikhomba
 8: ezibunane
-9: ezilithoba
+9: ezithoba
 10: ezilitjhumi[ >%na>]
 20: ezimatjhumi <%ama<[ >%na>]
 100: ezilikhulu[ >%ne>]
