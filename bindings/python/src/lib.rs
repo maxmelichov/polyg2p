@@ -59,9 +59,59 @@ impl Engine {
     }
 }
 
+/// Rows of the IPA inventory: (id, symbol, kind, description, status, canonical, in_espeak_vocab, espeak, unicode name).
+#[pyfunction]
+fn ipa_symbols() -> Vec<(u16, char, &'static str, &'static str, &'static str, &'static str, bool, &'static str, &'static str)> {
+    polyg2p::ipa::symbols().iter().map(|s| (s.id, s.symbol, s.kind.name(), s.description, s.status, s.canonical, s.in_espeak_vocab, s.espeak, s.name)).collect()
+}
+
+#[pyfunction]
+fn ipa_tokenize(text: &str) -> Vec<(String, &'static str)> {
+    polyg2p::ipa::tokenize(text).into_iter().map(|t| (t.text.to_string(), t.kind.name())).collect()
+}
+
+#[pyfunction]
+fn ipa_normalize(text: &str) -> String {
+    polyg2p::ipa::normalize(text)
+}
+
+#[pyfunction]
+fn ipa_to_espeak_vocab(text: &str) -> String {
+    polyg2p::ipa::to_espeak_vocab(text)
+}
+
+#[pyfunction]
+fn ipa_unknown(text: &str) -> Vec<(char, Option<String>)> {
+    polyg2p::ipa::unknown_symbols(text)
+}
+
+/// (class, description) of one phone, or ValueError saying why it is none.
+#[pyfunction]
+fn ipa_parse(phone: &str) -> PyResult<(&'static str, String)> {
+    polyg2p::ipa::parse(phone).map(|p| (p.class.name(), p.describe())).map_err(|e| PyValueError::new_err(format!("{phone}: {e}")))
+}
+
+#[pyfunction]
+fn ipa_encode(text: &str) -> Vec<u16> {
+    polyg2p::ipa::encode(text)
+}
+
+#[pyfunction]
+fn ipa_decode(ids: Vec<u16>) -> String {
+    polyg2p::ipa::decode(&ids)
+}
+
 #[pymodule]
 fn _polyg2p(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<Engine>()?;
+    m.add_function(wrap_pyfunction!(ipa_symbols, m)?)?;
+    m.add_function(wrap_pyfunction!(ipa_tokenize, m)?)?;
+    m.add_function(wrap_pyfunction!(ipa_normalize, m)?)?;
+    m.add_function(wrap_pyfunction!(ipa_to_espeak_vocab, m)?)?;
+    m.add_function(wrap_pyfunction!(ipa_unknown, m)?)?;
+    m.add_function(wrap_pyfunction!(ipa_parse, m)?)?;
+    m.add_function(wrap_pyfunction!(ipa_encode, m)?)?;
+    m.add_function(wrap_pyfunction!(ipa_decode, m)?)?;
     let core: Vec<&str> = polyg2p::Lang::ALL.iter().filter(|l| l.implemented()).map(|l| l.code()).collect();
     m.add("CORE_LANGS", core)?;
     let all: Vec<&str> = polyg2p::Lang::ALL.iter().map(|l| l.code()).collect();
