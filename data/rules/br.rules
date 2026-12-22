@@ -29,7 +29,7 @@ ch > ŝ
 zh > z
 h > 0 / {V}_{V}
 // one syllable: long before a written b d g z zh j ħ l n r, and in mat, brec'h
-0 > ː / #{C}*(a|e|i|o|u|eu|ou|oa|oe|ao|ae)_[bdgzjħlnr]#
+0 > ː / #{C}*(a|e|i|o|u|eu|ou|oa|oe|ao|ae)_[bdgzjħlnr]# | #{C}*oue_[bdgzjħlnr]# | #y(a|e|o)_[bdgzjħlnr]#
 
 [map]
 a > a
@@ -75,7 +75,7 @@ oa > w a
 oe > w ɛ
 ou > u
 où > u
-ou > w / _e{C} | {V}_
+ou > w / _e{C} | _eː | [aeo]_
 ui > ɥ i
 aoù > a u
 eoù > ɛ u
@@ -164,6 +164,17 @@ mː > m
 an ar al un ur ul ha hag da ez e o ma va na ne pa ra a eus gant war evit hon hor he ho en er el am az zo eo se me te ni hi int d'an d'ar
 
 [words]
+an an
+ar ar
+al al
+en ɛn
+er ɛr
+el ɛl
+am am
+az as
+da da
+emañ ɛmˈãː
+emaon ɛmˈɔːn
 // silent h
 holl ˈɔl
 hon ɔn
@@ -218,8 +229,10 @@ gwelloc'h ɡwˈɛlɔx
 41: >> ha daou ugent
 50: hanter kant
 51: >> hag hanter kant
-60/20: >> ha tri ugent
-80/20: >> ha pevar ugent
+60: tri ugent
+61/20: >> ha tri ugent
+80: pevar ugent
+81/20: >> ha pevar ugent
 100: kant[ >>]
 200: <%c< c'hant[ >>]
 500: <%c< kant[ >>]
