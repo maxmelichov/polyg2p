@@ -5,6 +5,7 @@
 name = Proto-Malayo-Polynesian
 alias = pmp poz
 script = Latn
+gold = wikt_poz-pro
 
 [text]
 // capitals are letters of their own (*R is not *r)

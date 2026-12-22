@@ -9,7 +9,7 @@
 name = Middle Korean
 script = Hang
 jamo = yes
-gold = okm_hang_broad
+gold = okm_hang_broad wikt_okm
 
 [text]
 〮 > ˊ

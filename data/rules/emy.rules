@@ -1,19 +1,18 @@
 // Classic Maya (the Ch'olan-Tzeltalan language of the inscriptions, 3rd to 9th centuries), in transcription (k'uhul ajaw, yaxuun bahlam) and in
 // sign transliteration (pa-ka-la, AJAW-wa).
 // Sounds after H. Kettunen and C. Helmke, Introduction to Maya Hieroglyphs (17th ed. 2020): j is the velar x and h the glottal h, x is ʃ,
-// ch tʃ, tz ts, an apostrophe after a consonant an ejective, b (b') the implosive ɓ, an apostrophe after a vowel ʔ, doubled vowels long.
+// ch tʃ, tz ts, an apostrophe after a consonant an ejective, b (b') the implosive ɓ, an apostrophe after a vowel ʔ, doubled vowels long;
+// a word that is written with a vowel first starts with ʔ (ajaw ʔaxˈaw).
 // In sign transliteration the vowel of the last sign is an echo and silent (pa-ka-la pakˈal), and a consonant sign that repeats the
-// end of a word sign is not read twice (AJAW-wa axˈaw). Stress on the last syllable, as in the Ch'olan languages.
+// end of a word sign is not read twice (AJAW-wa ʔaxˈaw). Stress on the last syllable, as in the Ch'olan languages.
 // Numbers are not read: large numbers are only known as signs of the calendar.
 name = Classic Maya
 script = Latn
 status = unmeasured
+apostrophe = ʼ always
 
 [text]
-// all kinds of apostrophe
-ʼ > '
-’ > '
-ʔ > '
+ʔ > ʼ
 \[ > 0
 \] > 0
 
@@ -22,13 +21,13 @@ V = a e i o u
 K = b c h j k l m n p s t w x y z
 
 [pre]
-[aeiou] > 0 / {*}\-({K}|{K}'|{K}{K}|{K}{K}')_#
+[aeiou] > 0 / {*}\-({K}|{K}ʼ|{K}{K}|{K}{K}ʼ)_#
 b-b > b
 ch-ch > ch
 h-h > h
 j-j > j
 k-k > k
-k'-k' > k'
+kʼ-kʼ > kʼ
 l-l > l
 m-m > m
 n-n > n
@@ -39,10 +38,10 @@ tz-tz > tz
 w-w > w
 x-x > x
 y-y > y
-ch'-ch' > ch'
-tz'-tz' > tz'
-t'-t' > t'
-b'-b' > b'
+chʼ-chʼ > chʼ
+tzʼ-tzʼ > tzʼ
+tʼ-tʼ > tʼ
+bʼ-bʼ > bʼ
 - > 0
 
 [map]
@@ -61,30 +60,34 @@ uu > uː
 í > ˈi
 ó > ˈo
 ú > ˈu
-' > ʔ
+ʼ > ʔ
 b > ɓ
-b' > ɓ
+bʼ > ɓ
 ch > t͡ʃ
-ch' > t͡ʃʼ
+chʼ > t͡ʃʼ
 h > h
 j > x
 k > k
-k' > kʼ
+kʼ > kʼ
 l > l
 m > m
 n > n
 p > p
-p' > pʼ
+pʼ > pʼ
 s > s
 t > t
-t' > tʼ
+tʼ > tʼ
 tz > t͡s
-tz' > t͡sʼ
+tzʼ > t͡sʼ
 ts > t͡s
-ts' > t͡sʼ
+tsʼ > t͡sʼ
 w > w
 x > ʃ
 y > j
+
+[post]
+// no word starts with a bare vowel
+0 > ʔ / #_(a|e|i|o|u|aː|eː|iː|oː|uː)
 
 [stress]
 final

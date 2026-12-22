@@ -2,11 +2,12 @@
 // Sounds of the recitation the alphabet was made for (Sasanian period), after K. Hoffmann and B. Forssman, Avestische Laut- und
 // Flexionslehre (2nd ed. 2004), as in the table of the Wikipedia article "Avestan alphabet": three sibilants š ʃ, š́ ɕ, ṣ̌ ʂ,
 // t̰ an unreleased t, ŋ́ ŋᵛ xᵛ x́ single consonants, ą nasal, and the many epenthetic vowels are pronounced as written.
-// ii uu inside a word are the glides j w. The place of the accent is not known: no stress is written. Numbers are not read.
+// hr before k p is the voiceless r̥. ii uu between vowels are the glides j w, ii after a consonant is ij. The place of the accent is not known: no stress is written. Numbers are not read.
 name = Avestan
 alias = ave
 script = Latn
-status = unmeasured
+gold = wikt_ae  // without its Devanagari rows
+status = indicative
 
 [text]
 // the word separators of the manuscripts and of editions
@@ -79,7 +80,9 @@ V = a ā å ą ə e ē o ō i ī u ū
 𐬴 > ṣ̌
 𐬵 > h
 uu > w / {V}_{V} | {V}_y | [δθdtrn]_{V} | #_
-ii > y / _{V}
+hr > r̥ / _[kp]
+ii > y / {V}_{V}
+ii > iy / _{V}
 
 [map]
 a > a
@@ -138,6 +141,7 @@ y > j
 v > w
 w > w
 r > r
+r̥ > r̥
 l > l
 s > s
 z > z

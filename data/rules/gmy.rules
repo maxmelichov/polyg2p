@@ -6,7 +6,8 @@
 // Numbers are written with signs for units, tens, hundreds; no number word above ten is attested, so they are not read.
 name = Mycenaean Greek
 script = Latn
-status = unmeasured
+gold = wikt_gmy
+status = indicative
 
 [text]
 \[ > 0
@@ -92,14 +93,13 @@ SUB = ₀ ₁ ₂ ₃ ₄ ₅ ₆ ₇ ₈ ₉
 𐁋 > ta₂-
 𐁌 > twe-
 𐁍 > two-
-a₂ > ha
-a₃ > ai
-au > au
 pu₂ > φu
 ra₂ > rja
 ra₃ > rai
 ro₂ > rjo
 ta₂ > tja
+a₂ > ha
+a₃ > ai
 [₀₁₂₃₄₅₆₇₈₉ₓ] > 0
 - > 0
 

@@ -8,7 +8,7 @@
 name = Old Javanese
 alias = ojv kawi
 script = Latn
-gold = kaw_latn_broad
+gold = kaw_latn_broad wikt_kaw
 
 [classes]
 V = a ā i ī u ū ĕ ə ö ӧ e o ē ō é è ê

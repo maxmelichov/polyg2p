@@ -1,8 +1,7 @@
 # Ancient and reconstructed languages
 
 Nobody can record these languages, so the output is always a scholarly reconstruction. This page says whose, for the rule files
-that have no gold list (`status = unmeasured`): they were checked on sample texts and for
-unread letters, not scored. The measured ones have their own pages: [grc](grc.md), [gem-pro](gem-pro.md), [okm](okm.md),
+without a usable gold list (`status = unmeasured`): they were checked on sample texts and for unread letters, not scored. The measured ones have their own pages: [grc](grc.md), [gem-pro](gem-pro.md), [okm](okm.md),
 [poz-pro](poz-pro.md), [kaw](kaw.md), [dlm](dlm.md), [ett](ett.md).
 
 Where nothing is known about the place of the accent, no stress mark is written; where the mark is an assumption, the table says so.
@@ -42,6 +41,19 @@ Where nothing is known about the place of the accent, no stress mark is written;
 | `cel-pro` | Proto-Celtic | reconstruction | Matasović 2009 | not written | no |
 | `trk-pro` | Proto-Turkic | reconstruction | Clauson 1972, Róna-Tas 1998 | not written | no |
 | `urj-fin-pro` | Proto-Finnic | reconstruction | Kallio 2007 | first syllable | no |
+
+Four of them have a short list of Wiktionary transcriptions (kaikki.org, CC BY-SA, evaluation only). With fewer than 50 test words these
+are indications, not scores (`status = indicative`). Word accuracy / phone error rate, 2026-12-22; "folded" uses `tools/collapse_<code>.py`:
+
+| code | dev | dev, folded | test | test, folded | what the list is |
+|---|---|---|---|---|---|
+| `ae` | 91.8% / 4.2% (73) | same | 81.0% / 11.8% (21) | same | words in Avestan script; the Devanagari rows left out |
+| `xbc` | 38.7% / 21.4% (119) | 59.7% / 11.5% | 44.8% / 18.5% (29) | 72.4% / 6.2% | half are names on coins; ā and ɡ or ɣ are not in the script |
+| `map-pro` | 74.3% / 6.3% (140) | 92.9% / 1.7% | 75.0% / 7.6% (32) | 90.6% / 3.8% | reconstructions; palatals in another notation |
+| `gmy` | 1.8% / 50.4% (57) | 91.2% / 7.2% | 0.0% / 55.0% (18) | 83.3% / 12.5% | the sign list with vowel length left open, no words |
+
+The lists of the other languages have 1 to 14 entries. They were read, not scored: they agree with the files for Tocharian B (4 of 4 seen), and
+for Old Persian, Proto-Norse and Classic Maya up to vowel length and notation.
 
 Transliterations: determinatives (`{d}`, raised letters) and sign indices (`e₂`, `e2`) are silent, hyphens between signs join them,
 editorial brackets are ignored. Cuneiform signs themselves are not read (except Old Persian).

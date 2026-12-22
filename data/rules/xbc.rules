@@ -1,11 +1,13 @@
 // Bactrian, in the Greek script with ϸ (Sims-Williams's transliteration of the cursive documents).
 // Sounds after S. Gholami, Selected Features of Bactrian Grammar (2010) and N. Sims-Williams, Bactrian Documents from Northern
-// Afghanistan I-III: β γ δ are fricatives v ɣ ð, doubled ββ δδ stops b d; υ is h, ϸ ʃ, η eː, ω oː, ει iː, ου u or w, ο is u or w;
-// the ο at the end of every word is only spelling. σ can also be ts and ζ dz or ʒ, which the script does not show (read s z).
+// Afghanistan I-III: β γ δ are fricatives v ɣ ð, doubled ββ δδ and δ after ν λ γ
+// stops b d, γ a stop ɡ in the suffix -αγο; υ is h, ϸ ʃ, η eː, ω oː, ει iː, ου u or w, ο is u or w;
+// the ο at the end of every word is only spelling, but -ηο is eːw (χοαδηο xʷaðeːw). σ can also be ts and ζ dz or ʒ, which the script does not show (read s z).
 // The place of the accent is not known: no stress is written. Numbers are not read.
 name = Bactrian
 script = Grek
-status = unmeasured
+gold = wikt_xbc
+status = indicative
 
 [classes]
 V = α ε η ι ο ω υ
@@ -14,8 +16,13 @@ C = β γ δ ζ θ κ λ μ ν ξ π ρ σ τ υ φ χ ψ ϸ
 [pre]
 ς > σ
 ϲ > σ
+þ > ϸ
+o > ο
+a > α
+// a first member keeps its silent ο in compounds (βαγο-βανδαγο vaɣvandaɡ)
+ο > 0 / #(βαγ|μιυρ|μιρ|μιιρ|οαχϸ|ασπανδ|βαζ|φαρ|φαρν)_({C}|ο)
 {A} > {B}
-ο > 0 / ~#{*}{*}*_#
+ο > 0 / ~#{*}{*}*~η_#
 
 [classes]
 A = ά έ ή ί ό ύ ώ
@@ -30,10 +37,11 @@ B = α ε η ι ο υ ω
 ι > j / #_{V} | {V}_{V}
 ει > iː
 ο > u
-ο > w / #_{V} | {V}_{V}
+ο > w / #_{V} | {V}_{V} | _[αεηιω]
 ου > u
 ου > w / #_{V} | {V}_{V}
 ω > oː
+ηο > eːw / _{C} | _ο | _#
 αι > ai̯
 αυ > ah
 β > v
@@ -41,8 +49,10 @@ B = α ε η ι ο υ ω
 γ > ɣ
 γγ > ŋɡ
 γκ > ŋɡ
+γ > ɡ / {V}{C}+α_#
 δ > ð
 δδ > d
+δ > d / [νλγ]_
 ζ > z
 θ > θ
 κ > k

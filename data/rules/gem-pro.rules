@@ -9,6 +9,7 @@
 name = Proto-Germanic
 alias = gem gmc-pro
 script = Latn
+gold = wikt_gem-pro
 
 [classes]
 V = a ą ā ą̄ e ę ē ê i į ī į̄ o ō ô ǭ ǫ̂ ǫ u ų ū ų̄

@@ -9,7 +9,7 @@
 // dic, jonco, dotco, tretco, čonco, setco, dichisapto, dichidapto, dichinú, venč, ciant, mel).
 name = Dalmatian (Vegliote)
 script = Latn
-gold = dlm_latn_broad
+gold = dlm_latn_broad wikt_dlm
 
 [classes]
 V = a e i o u á é í ó ú à è ì ò ù

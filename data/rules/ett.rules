@@ -6,7 +6,7 @@
 // which is what the later loss of inner vowels shows. Numbers are not read: no word for zero, 100 or 1000 is known.
 name = Etruscan
 script = Latn
-gold = ett_ital_broad
+gold = ett_ital_broad wikt_ett
 
 [classes]
 V = 𐌀 𐌄 𐌉 𐌏 𐌖 a e i o u
