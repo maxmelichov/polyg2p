@@ -1,9 +1,10 @@
-// Bactrian, in the Greek script with ϸ (Sims-Williams's transliteration of the cursive documents).
-// Sounds after S. Gholami, Selected Features of Bactrian Grammar (2010) and N. Sims-Williams, Bactrian Documents from Northern
-// Afghanistan I-III: β γ δ are fricatives v ɣ ð, doubled ββ δδ and δ after ν λ γ
-// stops b d, γ a stop ɡ in the suffix -αγο; υ is h, ϸ ʃ, η eː, ω oː, ει iː, ου u or w, ο is u or w;
-// the ο at the end of every word is only spelling, but -ηο is eːw (χοαδηο xʷaðeːw). σ can also be ts and ζ dz or ʒ, which the script does not show (read s z).
-// The place of the accent is not known: no stress is written. Numbers are not read.
+// Bactrian, in the Greek script with ϸ (and in the o a of typed transliterations).
+// Sounds: https://en.wikipedia.org/wiki/Bactrian_language : β γ δ are fricatives v ɣ ð, doubled ββ δδ and δ after ν λ γ
+// stops b d, γ also a stop ɡ (from old k; so here in the suffix -αγο), γγ ŋɡ; υ is h, ϸ ʃ, η eː, ω oː, ει iː, ου u or w,
+// ο is u or w; σ can also be ts and ζ dz or ʒ, which the script does not show (read s z). Vowel length is not written either.
+// Found on the development words of the gold, not in the article: the ο at the end of every word is silent, but -ηο is eːw
+// (χοαδηο xʷaðeːw), χο before a vowel is xʷ. The article does not say where the accent is: no stress is written.
+// Numbers are not read. Below the usual bar: indicative only.
 name = Bactrian
 script = Grek
 gold = wikt_xbc

@@ -1,7 +1,7 @@
 // Proto-Malayo-Polynesian, in R. Blust's notation (*tuquR, *danum, *qaluR): *R is a letter of its own.
-// Sounds after R. Blust, The Austronesian Languages (2nd ed. 2013): q q, R the trill r (r the tap ɾ), z dʒ, j ɡʲ, c tʃ, ñ ɲ,
-// e or ə is ə. Wiktionary's transcriptions also have ʔ for *q and ʀ for *R. Stress is not agreed on; the penult is
-// stressed here, the last syllable when the penult has ə. Numbers are not read.
+// Sounds: the table of https://en.wikipedia.org/wiki/Proto-Malayo-Polynesian_language : *q q, *R ʀ, *r r, *c and *z the palatal
+// affricates c͡ç ɟ͡ʝ, *j ɡʲ, *D ɖ, *ñ ɲ, *e (or ə) ə. Stress is on no page that was opened: the penult is stressed here, the last syllable
+// when the penult has ə (an assumption). Numbers are not read.
 name = Proto-Malayo-Polynesian
 alias = pmp poz
 script = Latn
@@ -33,7 +33,7 @@ u > u
 í > ˈi
 ú > ˈu
 b > b
-c > t͡ʃ
+c > c͡ç
 d > d
 ɖ > ɖ
 g > ɡ
@@ -48,13 +48,13 @@ ng > ŋ
 ɲ > ɲ
 p > p
 q > q
-r > ɾ
-ʀ > r
+r > r
+ʀ > ʀ
 s > s
 t > t
 w > w
 y > j
-z > d͡ʒ
+z > ɟ͡ʝ
 ʔ > ʔ
 x > x
 

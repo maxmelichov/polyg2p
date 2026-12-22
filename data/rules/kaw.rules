@@ -1,12 +1,14 @@
-// Old Javanese (Kawi), in the scholarly transliteration of P. J. Zoetmulder, Old Javanese-English Dictionary (1982)
+// Old Javanese (Kawi), in the scholarly transliteration of the dictionaries
 // and in the ISO 15919 forms (ŋ for ṅ, v for w, ə for ĕ).
-// Reading as in Zoetmulder's introduction and Wiktionary: the length of ā ī ū, the aspirates of Sanskrit words (kh dh
-// bh ...) and the difference of ś ṣ s are spelling only; c j are affricates, ĕ is ə and ö its long partner, ḥ is h, ṃ is ŋ, ṛ ḷ are rə lə.
-// Zoetmulder's ḍ and ṭ are retroflex as in Modern Javanese; ṇ is n. The dictionary does not mark stress: the penult
-// is stressed, as in the modern language, the last syllable when the penult is ə (an assumption, not measured).
-// Numbers: the Old Javanese words (likur for 21 to 29, salawe 25), thousands counted with iwu.
+// Sounds: https://en.wikipedia.org/wiki/Old_Javanese : ĕ is ə, the length of ā ī ū and the aspirates of Sanskrit words (kh dh bh ...) are spelling
+// only, ś ṣ s are one s, ṇ is n; ḍ ṭ are the retroflex row, c j affricates. ḥ as h, ṃ as ŋ, ṛ ḷ as rə lə, ö as the long partner of ĕ:
+// from Wiktionary's transcriptions (the development part of the gold). Stress is on no page that was opened: the penult is
+// stressed, as in the modern language, the last syllable when the penult is ə (an assumption, not measured).
+// Numbers: 1 to 10 https://en.wikipedia.org/wiki/Javanese_numerals (section Old Javanese); the teens, likur for 21 to 29, salawé 25, rwaṅ puluh 20,
+// satus, wwaluṅ atus 800, sewu and iwu from Wiktionary's entries ( https://en.wiktionary.org/wiki/wĕlas , /likur , /atus , /iwu and others).
+// The other tens, hundreds and thousands are built on those two patterns, with the linking ṅ of the modern forms: not attested here.
 name = Old Javanese
-alias = ojv kawi
+alias = kawi
 script = Latn
 gold = kaw_latn_broad wikt_kaw
 
@@ -94,7 +96,7 @@ penult / _
 final
 
 [num]
-0: sunya
+0: śūnya
 1: sa
 2: rwa
 3: tĕlu
@@ -110,16 +112,16 @@ final
 13: tĕluwĕlas
 14: patwĕlas
 15: limawĕlas
-16: nĕmbĕlas
+16: nĕmwĕlas
 17: pituwĕlas
 18: wwaluwĕlas
 19: saṅawĕlas
 20: rwaṅ puluh
 21: salikur
 22: rwalikur
-23: tĕlulikur
-24: patlikur
-25: salawe
+23: tigalikur
+24: padlikur
+25: salawé
 26: nĕmlikur
 27: pitulikur
 28: wwalulikur

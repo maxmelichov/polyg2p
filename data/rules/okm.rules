@@ -1,11 +1,15 @@
 // Middle Korean of the 15th century, in the Hangul of the first texts (conjoining letters, with ᆞ ㅿ ㅸ ㆁ ㆆ).
-// Reconstruction: Ki-Moon Lee and S. R. Ramsey, A History of the Korean Language (2011), ch. 5: seven vowels a ə o u ɨ ʌ i,
-// the second letter of ㅐ ㅔ ㅚ ㅟ ㅢ ᆡ is a glide j, ㅈ is ts (not tʃ), ㅿ z, ㅸ β, ㅅ in ㅺ ㅼ ㅽ and ㅂ in ㅳ ㅄ ㅶ is
+// Sounds: https://en.wikipedia.org/wiki/Middle_Korean (consonant and vowel tables, clusters, tone) and
+// https://en.wiktionary.org/wiki/Wiktionary:Middle_Korean_entry_guidelines : seven vowels a ə o u ɨ ʌ i, the second letter of
+// ㅐ ㅔ ㅚ ㅟ ㅢ ᆡ is a glide j, ㅈ is ts (not tʃ), ㅿ z, ㅸ β, ㅅ in ㅺ ㅼ ㅽ and ㅂ in ㅳ ㅄ ㅶ is
 // pronounced, and an empty initial after ㄹ, ㅿ or a glide j is ɣ
 // (벌에 pəlɣəj, 계우다 kjəjɣuta). The transcription is phonemic: the voicing of
 // ㄱ ㄷ ㅂ ㅈ between voiced sounds and the tap for ㄹ are not written.
+// The rare clusters at the end of the table are read letter by letter (an assumption).
 // Tone is only read when the text has the side dots: 〮 high (á), 〯 rising (ǎ); a syllable without a dot in a text with
-// dots is low and is left unmarked. There is no word stress. Numbers are the Sino-Korean ones.
+// dots is low and is left unmarked. There is no word stress.
+// Numbers: the Sino-Korean ones, with the readings of the 1527 character book on Wiktionary's pages 一 二 三 四 五 六 七 八 九 十
+// 百 千 萬 億 ( https://en.wiktionary.org/wiki/一 and so on).
 name = Middle Korean
 script = Hang
 jamo = yes
@@ -269,7 +273,6 @@ PC = p t k pʰ tʰ kʰ t͡s t͡sʰ s z h β m n ŋ l j ʔ ɣ
 none
 
 [num]
-0: 령
 1: 일
 2: ᅀᅵ
 3: 삼

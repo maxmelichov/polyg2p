@@ -1,12 +1,12 @@
 // Proto-Austronesian, in R. Blust's notation (*Calina, *duSa, *Sepat, *puluq, *qaNiCu): capital letters are letters of their own.
-// Sounds after R. Blust, The Austronesian Languages (2nd ed. 2013), as in the Wikipedia article: C ts, c tʃ, z dʒ, j ɡʲ, q q, S s,
-// s ʃ, N ʎ (a lateral; Dahl and others have ɬ), R the trill r, r the tap ɾ, D ɖ, and e (or ə) is always ə.
-// Stress is not agreed on; the penult is stressed here, the last syllable when the penult has ə. Numbers are not read.
+// Sounds: Blust's table in https://en.wikipedia.org/wiki/Proto-Austronesian_language : C ts, c tʃ, z dʒ, j ɡʲ, q q, S s,
+// s ʃ, N ʎ (a lateral), R the trill r, r the tap ɾ, D ɖ, and e (or ə) is always ə.
+// Stress: the page calls its reconstruction questionable; the penult is stressed here, the last syllable when the penult has ə (an
+// assumption). Numbers are not read.
 name = Proto-Austronesian
-alias = map pan
+alias = map
 script = Latn
 gold = wikt_map-pro
-status = indicative
 
 [text]
 // capitals are letters of their own (*R is not *r)

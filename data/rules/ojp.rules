@@ -1,9 +1,10 @@
 // Old Japanese (Western, 8th century), in Latin transcription with the index notation of the eight vowels (pi₁to₂, ko₂ko₂ro₂, ki₂, me₁),
-// also with a circumflex or diaeresis for the second kind (ï ë ö). Man'yōgana (Chinese characters) and kana are not read.
-// Sounds after M. H. Miyake, Old Japanese: A Phonetic Reconstruction (2003): i₁ i, i₂ ɨ, e₁ je, e₂ əj, o₁ o, o₂ ə; syllables where the two
-// kinds are not told apart (no index) are read i e o; p is p (later f, h), z ts are not split: s is s, and b d z g are
-// prenasalised (written mb nd nz ŋɡ) inside a word. Others (Frellesvig, A History of the Japanese Language, 2010) have wi, e, wo for i₂ e₂ o₁.
-// The accent of the 8th century is not recorded: none is written. Numbers are not read.
+// also with the circumflex for type A (î ê ô) and the diaeresis for type B (ï ë ö), or Vovin's ɛ ə for e₂ o₂. Man'yōgana (Chinese
+// characters) and kana are not read.
+// Sounds: https://en.wikipedia.org/wiki/Old_Japanese , the reconstruction of M. H. Miyake in its tables: i₁ i, i₂ ɨ, e₁ e, e₂ əj, o₁ o, o₂ ə; syllables
+// where the two kinds are not told apart (no index) are read i e o; p is p (later f, h), and b d z g are prenasalised (written
+// mb nd nz ŋɡ) inside a word, where alone they occur. The page lists other reconstructions and says that there is no consensus.
+// The accent is mostly not recorded: none is written. Numbers are not read.
 name = Old Japanese
 script = Latn
 status = unmeasured
@@ -11,11 +12,13 @@ status = unmeasured
 [pre]
 - > 0
 ï > i₂
-î > i₂
+î > i₁
 ë > e₂
-ê > e₂
+ɛ > e₂
+ê > e₁
 ö > o₂
-ô > o₂
+ə > o₂
+ô > o₁
 
 [map]
 a > a
@@ -24,7 +27,7 @@ i₁ > i
 i₂ > ɨ
 u > u
 e > e
-e₁ > je
+e₁ > e
 e₂ > əj
 o > o
 o₁ > o

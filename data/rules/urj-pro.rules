@@ -1,8 +1,8 @@
 // Proto-Uralic, in the notation of the etymological literature (*käte, *śilmä, *wete, *ńōle; δ or d, δ´ or ď).
-// Sounds after P. Sammallahti, "Historical Phonology of the Uralic Languages" (1988) and J. Janhunen (1981), with the retroflex
-// č š of M. Zhivlov: ä æ, a ɑ, ü y, ï ɯ, ë ɤ, ś ɕ, ć tɕ, ń ɲ, δ ð, δ´ ðʲ. The consonant *x has no agreed value ([x], [ɣ], [h]
-// have been proposed); it is read ɣ. ɜ and ə, a vowel of unknown quality, are ə. Double consonants are long.
-// The first syllable is stressed (majority view). Numbers are not read.
+// Sounds: the tables of https://en.wikipedia.org/wiki/Proto-Uralic_language : ä æ, a ɑ, å ɒ, ü y, i̮ (ï) ɯ, e̮ (ë) ɤ, ś ɕ, ć tɕ, ń ɲ, č š the
+// retroflex tʂ ʂ, δ ð, δ´ ðʲ. The consonant *x has no agreed value ([x], [ɣ], [ɡ], [h] have been proposed); it is read ɣ. Stress on
+// the first syllable (the majority view there). ɜ ə ᴕ, vowels of unknown quality, long vowels and double consonants of other
+// reconstructions are read by their letters (general knowledge, no source opened). Numbers are not read.
 name = Proto-Uralic
 alias = urj
 script = Latn

@@ -1,12 +1,13 @@
 // Proto-Indo-European, in the usual notation (*ph₂tḗr, *ḱwṓ, *wĺ̥kʷos; i̯ u̯ or y w).
-// There is no agreed pronunciation. This file reads the handbook system of stops (plain, voiced, breathy; palatovelars as
-// kʲ ɡʲ, labiovelars kʷ ɡʷ) and gives the laryngeals the values of J. E. Rasmussen: *h₁ [h], *h₂ [x], *h₃ [ɣʷ], and
-// between consonants the vowels ə ɐ ɵ (*ph₂tḗr pɐtˈeːr). Others: *h₁ is [ʔ] for Beekes and Kloekhorst, *h₂ [χ] or [ħ] for
-// Weiss, *h₃ [ʁ] for Kümmel. An *e next to *h₂ is read a, next to *h₃ o (colouring; long *ē stays). *s is z before a
-// voiced stop. The accent is the written acute, a word without one has no stress. H, the unknown laryngeal, is h.
-// Numbers are not read: the compound numerals are not reconstructed.
+// https://en.wiktionary.org/wiki/Wiktionary:Proto-Indo-European_entry_guidelines says that the pronunciation is unknown and gives none. This
+// file reads the traditional system of https://en.wikipedia.org/wiki/Proto-Indo-European_phonology : plain, voiced and breathy stops,
+// palatovelars as kʲ ɡʲ, labiovelars kʷ ɡʷ; *s is z before a voiced stop, n ŋ before a velar; and the laryngeals with the values the
+// page https://en.wikipedia.org/wiki/Laryngeal_theory reports from J. E. Rasmussen: *h₁ [h], *h₂ [x], *h₃ [ɣʷ], between consonants the vowels
+// ə ɐ ɵ (*ph₂tḗr pɐtˈeːr). Others there: *h₁ [ʔ], *h₂ [χ] [ħ] or [qː], *h₃ [ɣ] [ʕʷ] or [qʷː]. An *e next to *h₂ is read a, next to
+// *h₃ o (colouring; long *ē stays). The accent is the written acute, a word without one has no stress. H, the unknown laryngeal, is h.
+// Numbers are not read.
 name = Proto-Indo-European
-alias = ine pie
+alias = ine
 script = Latn
 status = unmeasured
 

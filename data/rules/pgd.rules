@@ -1,8 +1,9 @@
-// Gandhari, the Middle Indo-Aryan language of the north-west, in the transliteration of the Kharoshthi script used by S. Baums and
-// A. Glass, A Dictionary of Gandhari (gandhari.org), and J. Brough, The Gandhari Dharmapada (1962).
-// Sounds after Brough: three sibilants ś ɕ, ṣ ʂ, s s, kept apart as in no other Prakrit; the modified letters are fricatives
-// (ḡ g̱ ɣ, ḏ ð, s̱ z, v̱ β, b̄); kṣ is the retroflex affricate tʂʰ; c j are tɕ dʑ. The script does not write vowel length or double
-// consonants, so all vowels are short here. The place of the stress is not known: none is written. Numbers are not read.
+// Gandhari, the Middle Indo-Aryan language of the north-west, in the usual transliteration of the Kharoshthi script.
+// Sounds: the letter tables of https://en.wikipedia.org/wiki/Kharosthi : c j are the palatal stops c ɟ, three sibilants ś ɕ, ṣ ʂ, s s, r̥ a
+// syllabic r̩, ṭ ḍ ṇ retroflex; a letter with the cauda (g̱ ḏ s̱ v̱, also ǵ j̄ b̄) has a modified sound, mostly a fricative: read
+// ɣ ð z β, ʑ. https://en.wikipedia.org/wiki/Gandhari_language on the language. General knowledge, no source opened: kṣ and ḵ as the
+// retroflex affricate ʈʂʰ, v as ʋ. The script does not write vowel length (nor double consonants), so vowels are short unless
+// marked. Neither page says where the stress is: none is written. Numbers are not read.
 name = Gandhari
 script = Latn
 status = unmeasured
@@ -19,8 +20,8 @@ o > o
 ā > aː
 ī > iː
 ū > uː
-r̥ > ri
-ṛ > ri
+r̥ > r̩
+ṛ > r̩
 k > k
 kh > kʰ
 g > ɡ
@@ -28,10 +29,10 @@ gh > ɡʱ
 g̱ > ɣ
 ḡ > ɣ
 ǵ > ɣ
-c > t͡ɕ
-ch > t͡ɕʰ
-j > d͡ʑ
-jh > d͡ʑʱ
+c > c
+ch > cʰ
+j > ɟ
+jh > ɟʱ
 j̄ > ʑ
 ñ > ɲ
 ṭ > ʈ
@@ -62,7 +63,7 @@ v̱ > β
 s > s
 s̱ > z
 z > z
-h > ɦ
+h > h
 kṣ > ʈ͡ʂʰ
 ḵ > ʈ͡ʂʰ
 ṃ > n

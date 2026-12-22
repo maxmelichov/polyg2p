@@ -1,9 +1,8 @@
-// Proto-Slavic (Late Common Slavic, about 800 to 1000), in the notation of the etymological dictionaries (*golva, *dъždь,
-// *zemľa, *ęzykъ; R. Derksen, Etymological Dictionary of the Slavic Inherited Lexicon, 2008; O. N. Trubachev).
-// Sounds after A. M. Schenker, "Proto-Slavonic", in The Slavonic Languages (1993): ě is the open æ, ę ǫ are nasal vowels,
-// ъ ь are the short lax ʊ ɪ (pronounced in every position), y is ɨ, x the velar fricative, ť ď ľ ň ř the palatal
-// consonants. Any accent mark (á à ȁ ȃ ã a̋, the Stang and Dybo notations) is read as the place of the stress; the
-// tones themselves are not written, and a word without a mark has no stress. Numbers are not read.
+// Proto-Slavic (Late Common Slavic), in Wiktionary's notation (*golva, *dъždь, *zemľa, *ęzykъ).
+// Sounds: the two IPA tables of https://en.wiktionary.org/wiki/Wiktionary:Proto-Slavic_entry_guidelines : ě æ, a ɑ, ъ ʊ, ь ɪ, y ɯ, ę ǫ
+// nasal vowels, ť ď ľ ň ř and ś palatalised consonants, v ʋ. https://en.wikipedia.org/wiki/Proto-Slavic_language has the same system for
+// the time before with other shades (e ɛ, o ɒ, ě æː or eː, ť cː). Any accent mark (á à ȁ ȃ ã a̋) is read as the place of the
+// stress, and a macron as length; the tones themselves are not written, and a word without a mark has no stress. Numbers are not read.
 name = Proto-Slavic
 alias = sla
 script = Latn
@@ -15,7 +14,7 @@ status = unmeasured
 
 [classes]
 V = a e ě i o u y ъ ь ę ǫ
-MV = a ɛ æ i ɔ u ɨ ʊ ɪ ɛ̃ ɔ̃
+MV = ɑ e æ i o u ɯ ʊ ɪ ẽ õ
 VA = á é ě́ í ó ú ý ъ́ ь́ ę́ ǫ́
 VG = à è ě̀ ì ò ù ỳ ъ̀ ь̀ ę̀ ǫ̀
 VD = ȁ ȅ ě̏ ȉ ȍ ȕ y̏ ъ̏ ь̏ ę̏ ǫ̏
@@ -37,20 +36,18 @@ VH = a̋ e̋ ě̋ i̋ ő ű y̋ ъ̋ ь̋ ę̋ ǫ̋
 {VC} > ˈ{MV}
 {VT} > ˈ{MV}
 {VH} > ˈ{MV}
-ā > aː
-ē > ɛː
+ā > ɑː
+ē > eː
 ī > iː
-ō > ɔː
+ō > oː
 ū > uː
 b > b
 c > t͡s
 č > t͡ʃ
-ć > t͡ɕ
 d > d
 dz > d͡z
 dž > d͡ʒ
 ď > dʲ
-đ > d͡ʑ
 f > f
 g > ɡ
 x > x
@@ -59,18 +56,21 @@ j > j
 k > k
 kv > kv
 l > l
-ľ > ʎ
-lj > ʎ
+ľ > lʲ
+lj > lʲ
 m > m
 n > n
-ň > ɲ
-ń > ɲ
-nj > ɲ
+ň > nʲ
+ń > nʲ
+nj > nʲ
 p > p
 r > r
 ř > rʲ
+rj > rʲ
+tj > tʲ
+dj > dʲ
 s > s
-ś > ɕ
+ś > sʲ
 š > ʃ
 t > t
 ť > tʲ
@@ -79,6 +79,7 @@ w > ʋ
 z > z
 ž > ʒ
 ʒ > d͡z
+ǯ > d͡ʒ
 
 [stress]
 none
