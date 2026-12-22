@@ -92,6 +92,9 @@ pub fn tokenize_full(text: &str, indic: bool, spaced: bool) -> Vec<Tok> {
                 let d = chars[i];
                 if is_word_at(&chars, i, indic) {
                     i += 1;
+                } else if indic && matches!(d, '-' | '‐') && !chars[i - 1].is_ascii() && (1..=3).all(|k| i + k < chars.len() && is_word_at(&chars, i + k, indic)) {
+                    // two words of a pair (माँ-बाप, ধন-সম্পদ); one or two characters after the hyphen are a suffix (టామ్-కు, -এর)
+                    break;
                 } else if matches!(d, '\'' | '’' | '-' | '‐' | '·') && i + 1 < chars.len() && is_word_at(&chars, i + 1, indic) {
                     i += 1;
                 } else {
