@@ -1,0 +1,158 @@
+// Uyghur (standard, Ürümqi norm), reformed Arabic script, which writes every vowel. Written from published descriptions:
+// en.wikipedia.org/wiki/Uyghur_phonology (Hahn 1991, 1998 cited there).
+// Broad transcription. Not written: the back allophone ɯ of ى, devoiced high vowels, the lenition of syllable-final
+// stops (k -> ç, q -> χ) and the r dropped in casual speech. ئ is a glottal stop at the start of a syllable.
+name = Uyghur
+alias = uig uyghur ug-cn ug-arab
+script = Arab
+gold = uig_arab_broad
+decimal = پۈتۈن
+minus = مىنۇس
+
+[classes]
+V = ɑ ɛ e i o u ø y
+C = ʔ b p t d͡ʒ t͡ʃ χ d r z ʒ s ʃ ʁ f q k ɡ ŋ l m n h w j
+
+[map]
+ا > ɑ
+ە > ɛ
+ه > ɛ
+ب > b
+پ > p
+ت > t
+ج > d͡ʒ
+چ > t͡ʃ
+خ > χ
+د > d
+ر > r
+ز > z
+ژ > ʒ
+س > s
+ش > ʃ
+غ > ʁ
+ف > f
+ق > q
+ك > k
+ک > k
+گ > ɡ
+ڭ > ŋ
+ل > l
+م > m
+ن > n
+ھ > h
+و > o
+ۇ > u
+ۆ > ø
+ۈ > y
+ۋ > w
+ې > e
+ى > i
+ی > i
+ي > j
+ئ > ʔ
+
+[post]
+// final devoicing, kept in the spelling of Arabic and Persian loans: كىتاب kitɑp
+b > p / _# | _(p|t|k|q|s|ʃ|t͡ʃ|χ|h)
+d > t / _# | _(p|t|k|q|s|ʃ|t͡ʃ|χ|h)
+ɡ > k / _# | _(p|t|k|q|s|ʃ|t͡ʃ|χ|h)
+
+[stress]
+mono = yes
+// the particle -مۇ ("also", question)
+-2 / _{C}*mu#
+final
+
+[clitics]
+ۋە بىلەن
+
+[symbols]
+% = پىرسەنت
+& = ۋە
++ = قوشۇ
+= = تەڭ
+€ = ياۋرو
+$ = دوللار
+£ = فوندستېرلىڭ
+¥ = يۈەن
+° = گرادۇس
+№ = نومۇر
+
+[units]
+km = كىلومېتىر
+m = مېتىر
+cm = سانتىمېتىر
+mm = مىللىمېتىر
+kg = كىلوگرام
+g = گرام
+t = توننا
+
+[num]
+%cardinal
+0: نۆل
+1: بىر
+2: ئىككى
+3: ئۈچ
+4: تۆت
+5: بەش
+6: ئالتە
+7: يەتتە
+8: سەككىز
+9: توققۇز
+10: ئون[ >>]
+20: يىگىرمە[ >>]
+30: ئوتتۇز[ >>]
+40: قىرىق[ >>]
+50: ئەللىك[ >>]
+60: ئاتمىش[ >>]
+70: يەتمىش[ >>]
+80: سەكسەن[ >>]
+90: توقسان[ >>]
+100: يۈز[ >>]
+200: << يۈز[ >>]
+1000: مىڭ[ >>]
+2000: << مىڭ[ >>]
+1000000: << مىليون[ >>]
+1000000000: << مىليارد[ >>]
+1000000000000: << تىرىليون[ >>]
+%ordinal
+0: نۆلىنچى
+1: بىرىنچى
+2: ئىككىنچى
+3: ئۈچىنچى
+4: تۆتىنچى
+5: بەشىنچى
+6: ئالتىنچى
+7: يەتتىنچى
+8: سەككىزىنچى
+9: توققۇزىنچى
+10: ئونىنچى
+11: ئون >>
+20: يىگىرمىنچى
+21: يىگىرمە >>
+30: ئوتتۇزىنچى
+31: ئوتتۇز >>
+40: قىرىقىنچى
+41: قىرىق >>
+50: ئەللىكىنچى
+51: ئەللىك >>
+60: ئاتمىشىنچى
+61: ئاتمىش >>
+70: يەتمىشىنچى
+71: يەتمىش >>
+80: سەكسىنىنچى
+81: سەكسەن >>
+90: توقسىنىنچى
+91: توقسان >>
+100: يۈزىنچى
+101: يۈز >>
+200: <%cardinal< يۈزىنچى
+201: <%cardinal< يۈز >>
+1000: مىڭىنچى
+1001: مىڭ >>
+2000: <%cardinal< مىڭىنچى
+2001: <%cardinal< مىڭ >>
+1000000: <%cardinal< مىليونىنچى
+1000001: <%cardinal< مىليون >>
+1000000000: <%cardinal< مىليارتىنچى
+1000000001: <%cardinal< مىليارد >>

@@ -1,0 +1,92 @@
+// Alutor, Cyrillic with вʼ [w], гʼ [ʕ], ӄ, ӈ. Phonemic; a doubled consonant is two consonants. Stress: the second syllable when it
+// has a full vowel or is closed, but never the last one of a word unless the first has a schwa and the second does not.
+// Sources: Chan, Numeral Systems (S. Kodzasov, Y. Nagayama; number words); letters as in Koryak (Wikipedia "Koryak language").
+name = Alutor
+script = Cyrl
+gold = wikt_alr
+apostrophe = ʼ
+
+[classes]
+v = а е ё и о у ы э ю я
+s = е ё и ю я ь
+N = a e i o u ə
+F = a e i o u
+C = p t k q b d ʔ m n ŋ v w f s z ʃ ʒ x ɣ ʕ l lʲ nʲ tʲ r j t͡ʃ t͡s
+
+[map]
+а > a
+б > b
+в > v
+вʼ > w
+г > ɣ
+гʼ > ʕ
+д > d
+е > e
+е > j e / #_ | {v}_ | [ъь]_
+ё > o
+ё > j o / #_ | {v}_ | [ъь]_
+ж > ʒ
+з > z
+и > i
+й > j
+к > k
+ӄ > q
+л > l
+л > lʲ / _[ьюяё]
+м > m
+н > n
+н > nʲ / _[ьюяё]
+ӈ > ŋ
+о > o
+п > p
+р > r
+с > s
+т > t
+т > tʲ / _[ьюяё]
+у > u
+ф > f
+х > x
+ц > t͡s
+ч > t͡ʃ
+ш > ʃ
+щ > ʃ
+ъ > ʔ
+ъ > 0 / _[еёюя]
+ʔ > ʔ
+ы > ə
+ь > 0
+э > e
+ю > j u
+ю > u / [лнт]_
+я > j a
+я > a / [лнт]_
+ʼ > ʔ
+
+[stress]
+2 {F} / #{C}*{N}{C}*_{C}*{N}
+2 / #{C}*{N}{C}*_{C}{C}+{N}
+2 {F} / #{C}*ə{C}*_
+initial
+
+[num]
+0: ноль
+1: ыннан
+2: ӈитаӄ
+3: ӈыруӄӄы
+4: ӈыраӄӄы
+5: мыллыӈын
+6: ыннанмыллыӈын
+7: ӈитаӄмыллыӈын
+8: ӈыруӄмыллыӈын
+9: ӈыраӄмыллыӈын
+10: мынгыкин
+11: мынгытык >>
+20: ӄыликкы
+21: ӄыликык >>
+30: ӈыруӄмынгыкин[ >>]
+40: ӈыраӄмынгыкин[ >>]
+50: << мынгыкин[ >>]
+100: ыстун[ >>]
+200: << ыстун[ >>]
+1000: тытячан[ >>]
+2000: << тытячан[ >>]

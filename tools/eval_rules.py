@@ -25,12 +25,33 @@ ROOT = os.path.dirname(HERE)
 SRC = os.environ.get("POLYG2P_SRC", os.path.join(ROOT, "sources"))
 CLI = os.environ.get("G2P_CLI", os.path.join(ROOT, "target", "release", "g2p"))
 RULES = os.environ.get("POLYG2P_RULES", os.path.join(ROOT, "data", "rules"))
-LIG = {"ʦ": "ts", "ʣ": "dz", "ʧ": "tʃ", "ʤ": "dʒ", "ʨ": "tɕ", "ʥ": "dʑ", "g": "ɡ", "ɫ": "ɫ", "ᵻ": "ɪ"}
-DROP = set("͜͡.‿ ˈˌ()[]/|ˑ̯̝̞̟̠̪̹̜̘̙̽̆̚˕˖̈̊̍")  # ties, stress, brackets, fine diacritics
+LIG = {"ʦ": "ts", "ʣ": "dz", "ʧ": "tʃ", "ʤ": "dʒ", "ʨ": "tɕ", "ʥ": "dʑ", "g": "ɡ", "ɫ": "ɫ", "ᵻ": "ɪ",
+       # prenasalised consonants: a raised nasal or a full one
+       "ᵐ": "m", "ⁿ": "n", "ᵑ": "ŋ", "ᶮ": "ɲ", "ᶯ": "ɳ", "ᶬ": "ɱ"}
+DROP = set("͜͡.‿ ˈˌ¹²()[]/|ˑ̯̝̞̟̠̪̹̜̘̙̽̆̚˕˖̈̊̍")  # ties, stress and pitch accents (¹ ²), brackets, fine diacritics
+
+
+# set when the rule file writes tone letters: the gold's tone marks (á ā à ǎ â) become the same letters, after the vowel
+TONE_LETTERS = False
+TONE = {"\u0301": "˥", "\u0304": "˧", "\u0300": "˩", "\u030c": "˩˥", "\u0302": "˥˩", "\u030b": "˥˥", "\u030f": "˩˩", "\u1dc4": "˧˥", "\u1dc5": "˩˧"}
+
+
+def tone_letters(s):
+    out, tone = "", ""
+    for c in s:
+        if c in TONE:
+            tone += TONE[c]
+            continue
+        if tone and not (unicodedata.combining(c) or c in "ːˑ"):
+            out, tone = out + tone, ""
+        out += c
+    return out + tone
 
 
 def broad(s):
     s = unicodedata.normalize("NFD", s)
+    if TONE_LETTERS:
+        s = tone_letters(s)
     return "".join(LIG.get(c, c) for c in s if c not in DROP)
 
 
@@ -64,7 +85,7 @@ def phones(s):
     """Letters with their marks, so an error is counted once per phone."""
     out = []
     for c in s:
-        if out and (unicodedata.combining(c) or c in "ʰʲʷˠˤʼːˀˁʱ"):
+        if out and (unicodedata.combining(c) or c in "ʰʲʷˠˤʼːˀˁʱ"):  # (a tone letter is a phone of its own)
             out[-1] += c
         else:
             out.append(c)
@@ -100,6 +121,8 @@ def main():
     a = ap.parse_args()
     rf = os.path.join(RULES, a.code + ".rules")
     head = open(rf, encoding="utf8").read() if os.path.exists(rf) else ""
+    global TONE_LETTERS
+    TONE_LETTERS = bool(re.search("[˥˦˧˨˩]", head))
     files = a.gold or (re.search(r"^gold\s*=\s*(.+)$", head, re.M) or [None, ""])[1].split("//")[0].split()
     if not files:
         sys.exit("no gold: add `gold = xxx_latn_broad` to the header or pass --gold FILE")

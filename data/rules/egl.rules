@@ -1,0 +1,217 @@
+// Emilian: Bolognese, in the spelling of Lepri & Vitali (Ortografia Lessicale Moderna).
+// Letter values written from general knowledge, no description opened; checked against the dev part of wikt_egl. Number
+// words: Omniglot "Emilian" and "Romagnol" (its forms are Bolognese), put into this spelling from general knowledge.
+// The accents write quality and length: à é í ó ú å ä short, â è ê î ò ô û long. z θ, ż ð, ṡ z, c' t͡ʃ and g' d͡ʒ; n in the coda is ŋ,
+// a doubled consonant is a short vowel + single consonant (vén vˈeŋ, pänn pˈæn). Stress is on the accent, else penult or last.
+name = Emilian
+alias = egl-it bolognese
+script = Latn
+gold = wikt_egl
+decimal = vîrgola
+minus = manc
+
+[classes]
+V = a e i o u à è é ì í ò ó ù ú â ê î ô û ä å
+C = b c d f g h j k l m n p q r s t v x z ż ṡ ṅ ' ’
+F = e i é è ê î ì í
+A = a o u à ò ó ù ú â ô û ä å
+K = p b t d k ɡ f v s z θ ð ʃ ʒ t͡ʃ d͡ʒ m n ŋ ɲ ʎ l r j w
+
+[map]
+a > a
+à > ˈa
+â > ˈaː
+ä > ˈæ
+å > ˈʌ
+b > b
+bb > b
+c > k
+cc > k
+ch > k
+cch > k
+c > t͡ʃ / _{F}
+cc > t͡ʃ / _{F}
+c' > t͡ʃ
+c’ > t͡ʃ
+cc' > t͡ʃ
+cc’ > t͡ʃ
+ci > t͡ʃ / _{A}
+cci > t͡ʃ / _{A}
+d > d
+dd > d
+e > e
+é > ˈe
+è > ˈɛː
+ê > ˈeː
+f > f
+ff > f
+g > ɡ
+gg > ɡ
+gh > ɡ
+ggh > ɡ
+g > d͡ʒ / _{F}
+gg > d͡ʒ / _{F}
+g' > d͡ʒ
+g’ > d͡ʒ
+gg' > d͡ʒ
+gg’ > d͡ʒ
+gi > d͡ʒ / _{A}
+ggi > d͡ʒ / _{A}
+gn > ɲ
+ggn > ɲ
+gli > ʎ / _{V}
+ggli > ʎ / _{V}
+h > 0
+i > i
+i > j / {C}_[eèéêaàâäåoòóôuùúû] | [aeouàåòäéèêóâôû]_ | #_[óòôàâäå]
+ì > ˈi
+í > ˈi
+î > ˈiː
+j > j
+jj > j
+lj > ʎ
+llj > ʎ
+k > k
+l > l
+ll > l
+m > m
+mm > m
+n > n
+n > ŋ / _{C} | _#
+nn > n
+ṅ > ŋ
+o > o
+ó > ˈo
+ò > ˈɔː
+ô > ˈoː
+p > p
+pp > p
+qu > kw
+q > k
+r > r
+rr > r
+s > s
+ss > s
+s-c > st͡ʃ
+s-s > sː
+ṡ > z
+ṡṡ > z
+sc > sk
+sc > ʃ / _{F}
+sci > ʃ / _{A}
+t > t
+tt > t
+u > u
+u > w / {C}_[aeoiàâäåèéêòóôìíî] | [aeoåà]_
+ù > ˈu
+ú > ˈu
+û > ˈuː
+v > v
+vv > v
+w > w
+x > z
+y > i
+z > θ
+zz > θ
+ż > ð
+żż > ð
+' > 0
+’ > 0
+
+[stress]
+penult / _{K}*[aeiou]#
+last
+
+[words]
+e e
+i i
+la la
+al al
+l l
+d d
+
+[num]
+0: zêro
+1: ón
+2: dû
+3: trî
+4: quâter
+5: zénc
+6: sî
+7: sèt
+8: òt
+9: nôv
+10: dîṡ
+11: óng'
+12: dågg'
+13: tragg'
+14: quatôrg'
+15: quénng'
+16: sagg'
+17: darsèt
+18: dṡdòt
+19: dṡnôv
+20: vént
+21: ventón
+22: vente>>
+28: ventiòt
+29: vente>>
+30: tränta
+31: trantón
+32: trante>>
+38: trantòt
+39: trante>>
+40: quaranta
+41: quarantón
+42: quarante>>
+48: quarantòt
+49: quarante>>
+50: zincuanta
+51: zincuantón
+52: zincuante>>
+58: zincuantòt
+59: zincuante>>
+60: s-santa
+61: s-santón
+62: s-sante>>
+68: s-santòt
+69: s-sante>>
+70: stanta
+71: stantón
+72: stante>>
+78: stantòt
+79: stante>>
+80: utanta
+81: utantón
+82: utante>>
+88: utantòt
+89: utante>>
+90: nuvanta
+91: nuvantón
+92: nuvante>>
+98: nuvantòt
+99: nuvante>>
+100: zänt[ >>]
+200: duṡänt[ >>]
+300: tarṡänt[ >>]
+400: quaterzänt[ >>]
+500: zenczänt[ >>]
+600: sizänt[ >>]
+700: setzänt[ >>]
+800: otzänt[ >>]
+900: novzänt[ >>]
+1000: méll[ >>]
+2000: << méll[ >>]
+1000000: un migliån[ >>]
+2000000: << migliån[ >>]
+
+[symbols]
+% = par zänt
+& = e
++ = pió
+€ = euro
+$ = dòlar
+
+[clitics]
+al la i äl l' un una d' dal dla di däl a in con par int es s' ch' che me te mî se ed e' ai
+

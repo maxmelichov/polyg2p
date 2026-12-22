@@ -1,4 +1,4 @@
-//! Final output conventions, mirroring what BlueTTS's `normalize_text` does to
+//! Final output conventions, the normalization TTS front ends apply to
 //! espeak output before it reaches the model, so training and inference agree:
 //! NFD decomposition (ç -> c + U+0327) and affricate ligatures.
 
@@ -6,7 +6,7 @@ use unicode_normalization::UnicodeNormalization;
 
 /// Fold one finished phoneme string.
 pub fn fold(s: &str) -> String {
-    // diacritics outside BlueTTS's vocabulary -> their in-vocabulary IPA equivalents:
+    // diacritics outside the espeak phoneme vocabulary -> their in-vocabulary IPA equivalents:
     // ring above (espeak's voiceless mark) -> ring below; vertical line above -> syllabic
     let s: String = s.nfd().map(|c| match c { '\u{030A}' => '\u{0325}', '\u{030D}' => '\u{0329}', c => c }).collect();
     let chars: Vec<char> = s.chars().collect();

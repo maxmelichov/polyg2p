@@ -15,7 +15,10 @@ which the gold lists as variants).
 | set | polyg2p word acc | PER | espeak word acc | PER |
 |---|---|---|---|---|
 | top 20k frequent words found in the gold (3 310, frequency-weighted) | **98.3%** | 1.3% | 95.5% | 3.5% |
-| all lower-case gold headwords (4 578, uniform) | **92.2%** | 1.5% | 79.7% | 3.8% |
+| every gold word (`--all`, uniform) | **91.2%** | 1.8% | 78.7% | |
+
+2026-12-22: `--all` 91.1% -> 91.2% (Indonesian's learned-word rule). The text pass reads `RM15.50` lima belas ringgit lima
+puluh sen, `31/8/1957` with the month name, `pukul 10.30`, phone numbers, `En.` / `Pn.`; unit tests only.
 
 Because of the final-`a`/`ə` fold the score does not test final `a` at all; see below. The e-table
 was built from Indonesian data, so Malay words with a different e reading (`abet` abət, `ape` apə,

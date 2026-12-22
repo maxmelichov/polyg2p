@@ -1,0 +1,251 @@
+// Galician, the standard of the Real Academia Galega: distinction of /θ/ and /s/, no gheada, /ʎ/ kept.
+// Letter values and number words written from general knowledge, no source opened; checked against the dev part of
+// glg_latn_broad and glg_latn_narrow.
+// Written as phonemes: b d ɡ also where they are spirants, final e o a not raised (phonetically ɪ ʊ ɐ).
+// Open and closed e/o contrast under stress and are not written. The [final] section opens them by the ending of the
+// word where the class is regular in the dev words, and leaves the rest closed.
+name = Galician
+alias = glg gl-es
+script = Latn
+gold = glg_latn_broad glg_latn_narrow
+decimal = coma
+minus = menos
+
+[classes]
+V = a e i o u á é í ó ú ü ï
+A = a e o á é ó
+C = b c d f g h j k l m n ñ p q r s t v w x z
+K = ɾ l θ ʃ t͡ʃ b p t d k ɡ f
+
+[pre]
+gu > ǥ / _[eiéíï]
+qu > k / _[eiéíï]
+
+[map]
+a > a
+ǥ > ɡ
+á > ˈa
+b > b
+c > k
+c > θ / _[eiéíï]
+cc > kθ / _[eiéí]
+ch > t͡ʃ
+ç > θ
+d > d
+e > e
+é > ˈe
+f > f
+g > ɡ
+g > ʃ / _[eiéí]
+gh > ɡ
+gu > ɡw / _[aoáó]
+gü > ɡw / _{V}
+h > 0
+i > i
+i > j / [aeoáéóuú]_
+i > j / _{A}
+í > ˈi
+ï > i
+j > ʃ
+k > k
+l > l
+ll > ʎ
+m > m
+m > ŋ / _#
+n > n
+n > ŋ / _# | _[gǥkqh] | _c[aouáóúlrt] | _s#
+nh > ŋ
+ñ > ɲ
+o > o
+ó > ˈo
+p > p
+ph > f
+q > k
+qu > kw / _[aoáó]
+cu > kw / _[aeioáéíó]
+r > ɾ
+r > r / #_ | [lns]_
+rr > r
+s > s
+t > t
+th > t
+u > u
+u > w / [aeioáéíó]_
+ú > ˈu
+ü > u
+v > b
+w > w
+x > ʃ
+x > ks / _{C} | _# | #e_{V} | #he_a
+y > i
+y > j / _{V} | {V}_
+z > θ
+
+[post]
+n > m / _[pbf]
+n > ŋ / _m
+s > 0 / _θ
+
+[stress]
+mono = yes
+-1 / _[jw]s?#
+-1 / _{K}+s?#
+penult
+
+[words]                       // frequent words outside the ending rules (Dicionario da RAG)
+aquel akˈel
+nós nˈɔs
+vós bˈɔs
+noso nˈɔso
+nosa nˈɔsa
+nosos nˈɔsos
+nosas nˈɔsas
+vosa bˈɔsa
+novo nˈobo
+novos nˈobos
+esa ˈɛsa
+esas ˈɛsas
+este ˈeste
+estes ˈestes
+onte ˈɔnte
+hoxe ˈɔʃe
+tempo tˈɛmpo
+tempos tˈɛmpos
+sempre sˈɛmpɾe
+dez dˈɛθ
+quen kˈeŋ
+pero pˈeɾo
+muller muʎˈɛɾ
+mulleres muʎˈɛɾes
+quere kˈɛɾe
+pode pˈɔde
+poden pˈɔdeŋ
+arroz arˈoθ
+porto pˈoɾto
+aeroporto aeɾopˈoɾto
+ao aw
+aos aws
+méxico mˈɛʃiko
+taxi tˈaksi
+próximo pɾˈɔksimo
+próxima pɾˈɔksima
+máximo mˈaksimo
+máxima mˈaksima
+tóxico tˈɔksiko
+sexual seksuˈal
+
+[clitics]
+o a os as un unha uns unhas do da dos das no na nos nas ao aos ó ós á ás dun dunha nun nunha co coa cos coas cun cunha
+polo pola polos polas de en con por a sen e ou que se me te lle lles vos mo ma cho cha llo lla
+
+[letters]
+a = a
+b = be
+c = θe
+d = de
+e = e
+f = ˈɛfe
+g = ɡe
+h = ˈat͡ʃe
+i = i
+j = jˈɔta
+k = ka
+l = ˈɛle
+m = ˈɛme
+n = ˈɛne
+o = o
+p = pe
+q = ku
+r = ˈɛre
+s = ˈɛse
+t = te
+u = u
+v = ˈube
+w = ˈube dˈobɾe
+x = ʃe
+y = i ɡɾˈeɡo
+z = θˈɛta
+
+[abbrev]
+sr = señor
+sra = señora
+sres = señores
+d = don
+dr = doutor
+dra = doutora
+etc = etcétera
+páx = páxina
+páxs = páxinas
+núm = número
+tel = teléfono
+avda = avenida
+prof = profesor
+art = artigo
+
+[num]
+0: cero
+1: un
+2: dous
+3: tres
+4: catro
+5: cinco
+6: seis
+7: sete
+8: oito
+9: nove
+10: dez
+11: once
+12: doce
+13: trece
+14: catorce
+15: quince
+16: dezaseis
+17: dezasete
+18: dezaoito
+19: dezanove
+20: vinte[ e >>]
+30: trinta[ e >>]
+40: corenta[ e >>]
+50: cincuenta[ e >>]
+60: sesenta[ e >>]
+70: setenta[ e >>]
+80: oitenta[ e >>]
+90: noventa[ e >>]
+100: cen
+101: cento >>
+200: douscentos[ >>]
+300: trescentos[ >>]
+400: catrocentos[ >>]
+500: cincocentos[ >>]
+600: seiscentos[ >>]
+700: setecentos[ >>]
+800: oitocentos[ >>]
+900: novecentos[ >>]
+1000: mil[ >>]
+2000: << mil[ >>]
+1000000: un millón[ >>]
+2000000: << millóns[ >>]
+1000000000: mil millóns[ >>]
+2000000000: << mil millóns[ >>]
+
+[symbols]
+% = por cento
+& = e
++ = máis
+€ = euros
+$ = dólares
+£ = libras
+@ = arroba
+° = graos
+= = igual a
+
+[final]                                              // open mid vowels under stress
+ˈe > ˈɛ / _l | _r | _k | _ɡ({V}|j) | _ŋ# | _dɾ | _wt      // papel, castelo, terra, moneca, galega, armacén, pedra
+ˈe > ˈɛ / _ɾ[nbtmɡlks] | _ɾa | _ɾo                        // inferno, aberto, enfermo, cera (but beber, escribir -er)
+ˈe > ˈɛ / _d?j[oa] | ~m_nte | _nθa | _st[aeɾ]               // remedio, xente, sabenza, festa
+ˈo > ˈɔ / _l | _k | _b | _p | _f | _t[aeou] | _ja | _ɡ    // sol, moca, nove, tropa, estrofa, pote, boia
+ˈo > ˈɔ / _ɾ[tθkɡdj] | _ɾa | _sta | _me                   // porta, forza, porco, corda, historia, costa, home
+ˈe > ˈɛ / _{K}+{V}{K}+j?{V}s?#                            // learned words stressed on the antepenult: técnico
+ˈo > ˈɔ / _{K}+{V}{K}+j?{V}s?#                            // código, cómico
+ˈe > ˈɛ / _#
+ˈo > ˈɔ / _θ?#                                           // só, avó, voz, feroz

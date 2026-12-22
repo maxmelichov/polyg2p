@@ -1,0 +1,194 @@
+// Chechen, literary standard (Lowland), Cyrillic orthography of 1938 and of 2020 (йа йу for я ю).
+// Sources: Wikipedia "Chechen language" (after Nichols) and its letter table; numbers: Omniglot (after the Russian-Chechen
+// dictionaries) and E. Chan, Numeral systems of the world.
+// Not shown by the spelling: vowel length (а is a or aː, и у likewise), the diphthongs (о is o or uo, е is e or ie, оь ø or yø),
+// the nasal vowel of the genitive and the infinitive (written -н). The file writes short vowels, uo and ie in the positions
+// where they are the rule (most words of one syllable, final syllables), and a nasal vowel for the final -н of longer words.
+// The palochka is accepted as Ӏ ӏ, Latin I i l, Ukrainian і, | and 1. Stress is on the first syllable.
+name = Chechen
+alias = che ce-ru
+script = Cyrl
+status = indicative // vowel length and diphthongs are not written
+gold = che_cyrl_broad
+decimal = цӏоьмалг
+minus = минус
+typed = 1:ӏ |:ӏ
+
+[classes]
+VL = а е ё и о у ы э ю я
+CL = б в г д ж з й к л м н п р с т ф х ц ч ш щ ъ ӏ ь
+// two consonants at the end of a word of one syllable: е stays short (лерг, белш); double letters
+CG2 = рг лг рц лш лх рт рд рк лц зг шт ст рш рч лт лд нт нг нц нк йр
+GEM = бб дд кк лл мм нн пп рр сс тт цц чч ккх ккъ
+C = b v ɡ ʁ d d͡ʒ d͡z ʒ z j k q qʼ kʼ l m n p pʼ r r̥ s t tʼ f x ħ h t͡s t͡sʼ t͡ʃ t͡ʃʼ ʃ ʔ ʕ w kː qː pː tː sː lː mː nː rː bː dː t͡sː t͡ʃː
+VS = a æ e i o u y ø
+VN = ã æ̃ ẽ ĩ õ ũ ỹ ø̃
+// Latin lookalikes met inside Cyrillic words
+HL = a e o p c x y k m t h
+HC = а е о р с х у к м т н
+
+[pre]
+[iіlı|1ǀӀ] > ӏ
+{HL} > {HC}
+яь > йаь
+юь > йуь
+я > йа
+ю > йу
+ё > йо
+// two vowels meet with a glottal stop (хаам xaʔam)
+0 > ъ / [ае]_а
+
+[map]
+а > a
+аь > æ
+б > b
+бб > bː
+в > v
+в > w / {VL}_# | {VL}_{CL}
+г > ɡ
+гӏ > ʁ
+д > d
+дд > dː
+е > e
+е > je / #_ | {VL}_
+е > e / _в | _{CG2}#
+е > ie / {CL}_# | #{CL}+_{CL}+#
+ж > ʒ
+дж > d͡ʒ
+з > z
+дз > d͡z
+и > i
+ий > iː
+й > j
+к > k
+кк > kː
+кх > q
+ккх > qː
+къ > qʼ
+ккъ > qʼ
+кӏ > kʼ
+л > l
+лл > lː
+м > m
+мм > mː
+н > n
+нн > nː
+о > o
+о > o / _хь# | _рхӏ# | _в | _ъ | _{GEM}#
+о > uo / {CL}_# | {CL}_{CL}+#
+оь > ø
+оь > yø / {CL}_# | #{CL}+_{CL}+#
+п > p
+пп > pː
+пӏ > pʼ
+р > r
+рр > rː
+рхӏ > r̥
+с > s
+сс > sː
+т > t
+тт > tː
+тӏ > tʼ
+у > u
+ув > uː
+уь > y
+уьй > yː
+ф > f
+х > x
+хь > ħ
+хӏ > h
+ц > t͡s
+цц > t͡sː
+цӏ > t͡sʼ
+ч > t͡ʃ
+чч > t͡ʃː
+чӏ > t͡ʃʼ
+ш > ʃ
+щ > ʃ
+ъ > ʔ
+ы > i
+ь > 0
+э > e
+ӏ > ʕ
+
+[post]
+// the final -н of a longer word is the nasal vowel of the genitive and the infinitive
+{VS}n > {VN} / {VS}{*}*{C}_#
+
+[stress]
+initial
+
+[clitics]
+а
+
+[words]
+// pronouns whose -н is a nasal vowel
+сан sã
+хьан ħã
+шен ʃiẽ
+тхан txã
+шун ʃũ
+дан dã
+хӏан hã
+кхо qo
+
+[num]
+%main
+0: ноль
+1: цхьаъ
+2: шиъ
+3: кхоъ
+4: диъ
+5: пхиъ
+6: ялх
+7: ворхӏ
+8: бархӏ
+9: исс
+10: итт
+11: цхьайтта
+12: шийтта
+13: кхойтта
+14: дейтта
+15: пхийтта
+16: ялхитта
+17: вуьрхӏитта
+18: берхӏитта
+19: ткъайесна
+20: ткъа
+21/20: ткъе >>
+40/20: шовзткъа
+41/20: шовзткъе >>
+60/20: кхузткъа
+61/20: кхузткъе >>
+80/20: дезткъа
+81/20: дезткъе >>
+100: бӏе[ >>]
+200: <%attr< бӏе[ >>]
+1000: эзар[ >>]
+2000: <%attr< эзар[ >>]
+1000000: миллион[ >>]
+2000000: <%attr< миллион[ >>]
+// before a noun: ши эзар, кхо бӏе
+%attr
+1: цхьа
+2: ши
+3: кхо
+4: диъ
+5: пхи
+6: =%main=
+21/20: ткъе >>
+40: =%main=
+41/20: шовзткъе >>
+60: =%main=
+61/20: кхузткъе >>
+80: =%main=
+81/20: дезткъе >>
+100: бӏе[ >>]
+200: <%attr< бӏе[ >>]
+
+[symbols]
+% = процент
+& = а
++ = плюс
+€ = евро
+$ = доллар

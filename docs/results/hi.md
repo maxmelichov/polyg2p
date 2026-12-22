@@ -18,6 +18,25 @@ schwa, nasalised vowels as vowel + U+0303.
 * Stress mark `ˈ` sits right before the stressed vowel, after the onset, as espeak writes it (`भारत bʰˈaːɾət`); a stressed schwa is `ʌ` and keeps its nasalisation (`हँसना hˈʌ̃snaː`). Stress follows espeak's weight pattern (final CVːC / CVCC, else last heavy non-final syllable, else first).
   Secondary stress is not written.
 
+## 2026-12-22: compounds, two-beat stems, nasal signs
+
+* The last element of a compound starts afresh when it is one of `करण जनक नगर पन हीन भूमि पात वचन क्रम पहिया` (`भावनगर`, `आधुनिकीकरण`).
+* A rhyming stem is two beats (`गड़बड़ाना ɡəɽbəɽaːnaː`, `अचकचाहट`); without the rhyme it is stem + suffix (`पकड़वाना pəkəɽʋaːnaː`, `समझदार`).
+* `ँ` before a voiced stop is a nasal consonant (`आँगन aːŋɡən`), else a nasal vowel; `ं` after `ई ए ऐ ओ औ` before a voiceless consonant is a nasal
+  vowel (`खींचना`), except in the loans in `-ेंट -ेंस -ैंक -ैंट -ैंप`; before `व` after a long vowel also (`गांव`).
+* The final schwa stays after a cluster that rises in sonority (`विघ्न`, `राजस्व`, `चिह्न`, `अम्ल`) and goes after `न्न` (`प्रसन्न`).
+
+| set | before | after | espeak-ng |
+|---|---|---|---|
+| Wiktionary, all 30 377 (tuned on) | 92.4% | 96.1% | 73.6% |
+| schwa slots of a dictionary list, test (4 970 words, scored once), all / medial | 95.8% / 96.1% | 96.6% / 97.1% | not measured |
+
+The dictionary list is the data of Arora et al. 2020 (github.com/aryamanarora/schwa-deletion), scraped from printed dictionaries: evaluation only.
+Only which inherent vowels are pronounced is scored; words whose transcription does not line up with the spelling (23% of dev) are left out.
+Dev: 95.5% / 95.9% -> 96.6% / 97.0%. `tools/collapse_hi.py` now writes the aspiration of a vowel as `h`; old and new numbers use it.
+
+Weak: `-ों -ो` plurals whose stem keeps its schwa, three-schwa runs in unknown compounds, names and loans.
+
 ## Accuracy vs Wiktionary (WikiPron `hin_deva_broad.tsv`)
 
 Through `tools/collapse_hi.py` (merges vowel length, `ɑ/a`, `ʌ/ə`, `ɪ/i`, `ʊ/u`, `h/ɦ`, `c/tʃ`, `ɟ/dʒ`,
@@ -25,8 +44,8 @@ r-sounds, aspirate spelling and dental marks; keeps aspiration, nasal vowels, re
 
 | set | word acc | PER |
 |---|---|---|
-| top 11 385 frequent gold words (wordfreq-weighted) | 98.9% | 1.2% |
-| all 30 377 gold words, uniform | 89.7% | 2.1% |
+| top 11 385 frequent gold words (wordfreq-weighted) | 99.4% | 0.7% |
+| all 30 377 gold words, uniform | 96.1% | 0.7% |
 | espeak-ng, frequent / all | 93.3% / 73.6% | 4.2% / 5.2% |
 
 The final-cluster rule and the anusvara places were tuned on this same gold, so the numbers are

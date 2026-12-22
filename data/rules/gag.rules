@@ -1,0 +1,203 @@
+// Gagauz (standard, Moldova), Latin alphabet of 1996. Written from published descriptions:
+// en.wikipedia.org/wiki/Gagauz_language, en.wikipedia.org/wiki/Gagauz_alphabet (Pokrovskaja 1964, 1997 cited there).
+// Double vowels are long. The spelling does not show: the glide before a word-initial e o ö ü, palatal c ɟ for k g next to
+// front vowels, dark ɫ in back words, final devoicing, stress (final; question words on the first syllable).
+// Gold: Wiktionary (Wiktextract), about 480 words; there is no WikiPron list.
+name = Gagauz
+alias = gagauz gag-md
+script = Latn
+gold = wikt_gag
+dotless_i = yes
+decimal = bütün
+minus = minus
+
+[classes]
+BL = a ı o u ê
+FL = ä e i ö ü
+LL = a ı o u ê ä e i ö ü
+CL = b c ç d f g h j k l m n p r s ş t ţ v y z
+BP = ɑ ɑː ɯ ɯː o oː u uː ə əː
+V = ɑ ɑː ɯ ɯː o oː u uː ə əː æ æː e eː i iː ø øː y yː
+C = b d͡ʒ t͡ʃ d f ɡ ɟ h ʒ k c l ɫ m n p ɾ s ʃ t t͡s v j z w
+
+[pre]
+// letters of other alphabets
+â > ä
+ț > ţ
+
+[map]
+a > ɑ
+aa > ɑː
+ä > æ
+ää > æː
+b > b
+c > d͡ʒ
+ç > t͡ʃ
+d > d
+e > e
+e > je / #_
+ee > eː
+ee > jeː / #_
+ê > ə
+êê > əː
+f > f
+g > ɟ / _{FL} | {FL}_~{LL}
+g > ɡ
+h > h
+i > i
+ii > iː
+ı > ɯ
+ıı > ɯː
+j > ʒ
+k > c / _{FL} | {FL}_~{LL} | {FL}{CL}_~{LL}
+k > k
+l > ɫ / _{BL} | {BL}_~{FL} | {BL}{CL}_~{LL}
+l > l
+m > m
+n > n
+o > o
+o > wo / #_
+oo > oː
+ö > ø
+ö > jø / #_
+öö > øː
+p > p
+r > ɾ
+s > s
+ş > ʃ
+t > t
+ţ > t͡s
+u > u
+uu > uː
+ü > y
+ü > jy / #_
+üü > yː
+v > v
+w > v
+x > ks
+q > k
+y > j
+z > z
+
+[post]
+b > p / _#
+d > t / _#
+d͡ʒ > t͡ʃ / _#
+ɡ > k / _#
+ɟ > c / _#
+z > s / _(p|t|k|c|s|ʃ|t͡ʃ)
+
+[stress]
+mono = yes
+-2 / _~m{C}m(ɯ|i|u|y)#
+-2 / _{C}+(mɑz|mæz|mɑs|mæs)#
+-3 / _{C}*(mɑ|mæ)(dɯ|di|dɯm|dim|dɯk|dic|dɯn|din)#
+final
+
+[words]
+ani ˈɑni
+hani hˈɑni
+nesä nˈesæ
+neçin nˈet͡ʃin
+nicä nˈid͡ʒæ
+nerdä nˈeɾdæ
+nereyä nˈeɾejæ
+angı ˈɑnɡɯ
+angısı ˈɑnɡɯsɯ
+kaçan kˈɑt͡ʃɑn
+bän bˈæn
+sän sˈæn
+
+[clitics]
+hem da dä ta tä ama ki
+
+[num]
+%cardinal
+0: nul
+1: bir
+2: iki
+3: üç
+4: dört
+5: beş
+6: altı
+7: edi
+8: sekiz
+9: dokuz
+10: on[ >>]
+20: irmi[ >>]
+30: otuz[ >>]
+40: kırk[ >>]
+50: elli[ >>]
+60: altmış[ >>]
+70: etmiş[ >>]
+80: seksän[ >>]
+90: doksan[ >>]
+100: üz[ >>]
+200: << üz[ >>]
+1000: bin[ >>]
+2000: << bin[ >>]
+1000000: << milion[ >>]
+1000000000: << miliard[ >>]
+1000000000000: << trilion[ >>]
+%ordinal
+0: nulinci
+1: birinci
+2: ikinci
+3: üçüncü
+4: dördüncü
+5: beşinci
+6: altıncı
+7: edinci
+8: sekizinci
+9: dokuzuncu
+10: onuncu
+11: on >>
+20: irminci
+21: irmi >>
+30: otuzuncu
+31: otuz >>
+40: kırkıncı
+41: kırk >>
+50: ellinci
+51: elli >>
+60: altmışıncı
+61: altmış >>
+70: etmişinci
+71: etmiş >>
+80: seksäninci
+81: seksän >>
+90: doksanıncı
+91: doksan >>
+100: üzüncü
+101: üz >>
+200: <%cardinal< üzüncü
+201: <%cardinal< üz >>
+1000: bininci
+1001: bin >>
+2000: <%cardinal< bininci
+2001: <%cardinal< bin >>
+1000000: <%cardinal< milionuncu
+1000001: <%cardinal< milion >>
+1000000000: <%cardinal< miliardıncı
+1000000001: <%cardinal< miliard >>
+
+[symbols]
+% = protţent
+& = hem
++ = plüs
+€ = yevro
+$ = dolar
+£ = funt
+° = gradus
+№ = nomer
+
+[units]
+km = kilometra
+m = metra
+cm = santimetra
+mm = milimetra
+kg = kilogram
+g = gram
+l = litra
+ha = hektar
+t = tonna

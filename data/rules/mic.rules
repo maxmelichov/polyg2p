@@ -1,0 +1,110 @@
+// Mi'kmaq in the Listuguj spelling (g, gw, q, ' for length and for schwa) and the Francis-Smith one (k, kw, ' or an acute
+// for length, ɨ or î for schwa). Obstruents have one row: voiced between sonorants, voiceless elsewhere.
+// The spelling leaves out most schwas: before a word-initial cluster (gta'n əktaːn) and between a stop and l, n (amalignoq
+// amaliɡənox); a doubled consonant before another one ends in schwa. The rules add them.
+// Sources: Wikipedia "Miꞌkmaq language". No agreed description of word stress: none is marked.
+// Numbers: Francis-Smith forms, built with jel "and" (languagesandnumbers.com).
+name = Mi'kmaq
+alias = micmac
+script = Latn
+gold = mic_latn_broad mic_latn_narrow
+apostrophe = ʼ
+
+[classes]
+V = a e i o u ə aː eː iː oː uː
+O = p t k kʷ t͡ʃ s x xʷ
+D = b d ɡ ɡʷ d͡ʒ z ɣ ɣʷ
+R = m n l j w
+C = p t k kʷ t͡ʃ s x xʷ m n l j w b d ɡ ɡʷ d͡ʒ z ɣ ɣʷ f ɾ h
+
+[pre]
+[ꞌʔ`´] > ʼ
+î > ɨ
+á > aʼ
+é > eʼ
+í > iʼ
+ó > oʼ
+ú > uʼ
+
+[map]
+a > a
+aʼ > aː
+e > e
+eʼ > eː
+i > i
+iʼ > iː
+o > o
+oʼ > oː
+u > u
+uʼ > uː
+ɨ > ə
+ʼ > ə / {C}_
+ʼ > 0
+p > p
+b > p
+t > t
+d > t
+k > k
+g > k
+gg > k
+kk > k
+j > t͡ʃ
+c > t͡ʃ
+ch > t͡ʃ
+s > s
+z > s
+q > x
+x > x
+m > m
+n > n
+l > l
+w > w
+y > j
+h > h
+f > f
+r > ɾ
+v > v
+- > 0
+
+[post]
+kw > kʷ
+xw > xʷ
+// a stop + n or l has a schwa between
+0 > ə / [ktx]_n | (t͡ʃ|kʷ|xʷ)_n | [ktx]_l | (t͡ʃ|kʷ|xʷ)_l | [pktx]_m# | [pktxs]_[nl]# | [ts]_m | [pktxs]_[nl]{O} | n_n#
+i > j / e_#
+// and so has a cluster at the start of a word
+0 > ə / #_[mnl]{O} | #_s[ptkx] | #_s(kʷ|t͡ʃ|xʷ) | #_lm | #n_m | #m_n{O} | #_[ptkx]{O}
+// voicing between sonorants
+{O} > {D} / ({V}|{R})_({V}|{R})
+
+[stress]
+none
+
+[num]
+%card
+1: neʼwt
+2: taʼpu
+3: siʼst
+4: neʼw
+5: naʼn
+6: asukom
+7: lʼuiknek
+8: ukmuljin
+9: pesqunatek
+10: newtiskaʼq[ jel >>]
+20: tapuiskaʼq[ jel >>]
+30: nesiskaʼq[ jel >>]
+40: newiskaʼq[ jel >>]
+50: naniskaʼq[ jel >>]
+60: << teʼsiskaʼq[ jel >>]
+100: kaskimtlnaqn[ teʼsiskaʼq jel >>]
+200: << kaskimtlnaqn[ teʼsiskaʼq jel >>]
+1000: pituimtlnaqn[ teʼsiskaʼq jel >>]
+2000: << pituimtlnaqn[ teʼsiskaʼq jel >>]
+1000000: kji-pituimtlnaqn[ teʼsiskaʼq jel >>]
+2000000: << kji-pituimtlnaqn[ teʼsiskaʼq jel >>]
+0: moqwe
+
+[symbols]
+& = aqq
++ = aqq

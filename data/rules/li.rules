@@ -1,0 +1,307 @@
+// Limburgish. The Veldeke spelling (2003) with the values of central and eastern Limburg; the letters of the
+// Krefeld / Rhenish spelling that much of the gold uses (sch, ï, ë, ǫ, e̩) are read too.
+// Letter values and number words written from general knowledge, no source opened; checked against the dev part of
+// lim_latn_broad.
+// What the spelling does not show, and what this file does:
+// - the two tone accents (stoottoon, sleeptoon) are not written in the spelling and not given
+// - dialects differ; one value per spelling is given (ie [iː], oe [uː], ao [ɔː], ae [æː], äö [œː])
+// - a vowel between l r and k p f m ch (berg [bæʁəç]) is written out
+name = Limburgish
+alias = lim
+script = Latn
+gold = lim_latn_broad
+decimal = komma
+minus = min
+
+[classes]
+V = a e i o u y ä ö ü á é í ó ú à è ò â ê ô ë ï ə ǫ ą å
+FV = a e i o u y ä ö ü á é í ó ú à è ò â ê ô ë ï ǫ ą å
+C = b c d f g h j k l m n p q r s t v w x z
+CC = bb dd ff gg kk ll mm nn pp ss tt zz rr
+ON = {C} bl br dr fl fr gl gr kl kn kr kw pl pr sj sl sm sn sp st tr tw vl vr zw sch schl schm schn schp scht schr schw
+PV = a aː ɑ ɑː æ æː ɛ ɛː e eː ə i iː ɪ o oː ɔ ɔː u uː y yː ʏ ø øː œ œː
+FR = ɛ ɛː æ æː e eː i iː ɪ ə y yː ʏ ø øː œ œː i̯ y̯ l n ʁ
+B = b d v z ɣ ɡ ʒ ʝ ɟ
+P = p t f s x k ʃ ç c
+
+[pre]
+[’'] > 0
+// the marks of the Rhenish spelling: e̩ is a schwa, ạ ẹ ọ ṣ are plain letters
+e\̩ > ə
+ẹ > e
+ạ > a
+ọ > o
+ṣ > s
+c\͜h > g
+ą\̈ > ä
+tion > sjoon
+tsch > tsj
+// prefixes and unstressed endings with schwa
+e > ə / #(b|g)_{ON}{V} | #v_r{C} | #v_r{V} | #t_r~{CC}{ON}{V}
+e > ə / {V}{C}+_# | {V}{C}+_(n|r|l|m|s|t|ns|rs|ls|ch|ge|k|kt|lt|rt|nt|nd|ntj|rt|st|nt|k|g|ge|ge|gte|nd)#
+e > ə / {FV}{C}+_({C}|sj|tj){V} | {FV}{C}+_[rlnm](k|t|d|sj|tj){V} | {FV}{C}+_sk{V}
+i > ə / {V}{C}+_(g|ge|gt)# | {V}{C}*l_(k|ke|kste)#
+
+[map]
+a > a
+a > aː / _{C}{V}
+a > a / _(ch|sj){V}
+aa > aː
+aai > aːi̯
+aaï > aːi̯
+ae > æː
+aai > aːi̯
+aj > ai̯
+ai > ɛ i̯
+aï > ai̯
+ao > ɔː
+ao > ɔə̯ / _ë
+aoj > ɔː i̯
+au > au̯
+ä > ɛ
+ää > ɛː
+äe > ɛː
+äi > ɛi̯
+äu > œy̯
+äü > œy̯
+äö > œː
+à > a
+â > ɑː
+á > a
+å > ɔ
+ą > æ
+b > b
+bb > b
+c > k
+c > s / _[eiy]
+ck > k
+ch > x
+cht > x t
+chs > k s
+d > d
+dd > d
+dt > t
+dj > ɟ
+e > ɛ
+e > eː / _{C}{V}
+e > e / _n[kg]
+e > ɛ / _(ch|sj){V}
+ə > ə
+ee > eː
+eei > eːi̯
+eej > eːi̯
+ei > ɛi̯
+eï > ei̯
+eu > øː
+eue > øː ə
+eë > eə̯
+é > e
+éë > eə̯
+éï > ei̯
+è > ɛ
+èè > ɛː
+ê > ɛː
+ë > ə
+f > f
+ff > f
+g > ɣ
+g > ʝ / [eiéèäëïöü]_ | [əeiéèäëïöü][lr]_
+gg > ɣ
+gg > ɡ / _[eə]
+gk > ɡ
+h > h
+h > 0 / {V}_{C} | {V}_#
+i > ɪ
+i > iː / _{C}{V}
+ie > iː
+iee > iː ə
+iej > i j
+ieë > iə̯
+ii > iː
+iië > iə̯
+ië > iə̯
+ij > ɛ i̯
+j > j
+k > k
+kk > k
+l > l
+ll > l
+lj > ʎ
+m > m
+mm > m
+n > n
+nn > n
+nj > ɲ
+ng > ŋ
+ngk > ŋ k
+nk > ŋ k
+o > ɔ
+o > oː / _{C}{V}
+o > ɔ / _(ch|sj){V}
+oa > ɔː
+oe > uː
+oei > uː i̯
+oej > uː i̯
+oeë > uə̯
+oo > oː
+ooi > oːi̯
+ooj > oːi̯
+ou > ɔu̯
+ouw > ɔu̯ w
+oë > ɔə̯
+ó > o
+óo > oː
+ò > ɔ
+ô > ɔ
+ö > œ
+öö > øː
+öë > œə̯
+öi > œy̯
+öj > œy̯
+öu > øy̯
+öü > øy̯
+ǫ > ɔ
+ǫǫ > ɔː
+p > p
+pp > p
+ph > f
+q > k
+qu > k w
+r > ʁ
+rr > ʁ
+s > s
+ss > s
+sch > ʃ
+schs > ʃ
+sj > ʃ
+sjt > ʃ t
+v > f / #sj_
+t > t
+tt > t
+tj > c
+tz > t͡s
+ts > t͡s
+tsj > t͡ʃ
+th > t
+u > ʏ
+u > yː / _{C}{V}
+ui > œy̯
+uu > yː
+uuë > uə̯
+uë > uə̯
+ü > y
+üü > yː
+üë > yə̯
+v > v
+vv > v
+w > w
+ww > w
+x > k s
+y > i
+z > z
+zz > z
+zj > ʒ
+
+[post]
+// final devoicing
+{B} > {P} / _#
+{B} > {P} / _(p|t|k|f|s|x|ʃ|t͡s)
+// ch is [ç] after front vowels and consonants
+x > ç / {FR}_
+// berg, wölf, kerk
+0 > ə / [lʁ]_(k|p|f|m|x|ç)# | [lʁ]_(k|p|f|m|ɣ|ʝ|v)ə | (æ|ɛ|e|a|ɔ|o|œ|ø|ɪ|ʏ)[lʁ]_[mv]#
+n > ŋ / _k
+
+[stress]
+-1 / ʃ_n#
+-1 / {PV}{*}*[ztnlʁ]_(ʁ|l|n|t|f)#
+2 / #(b|ɣ|ʝ|t|v)ə(ʁ|l)?{*}*_
+initial
+
+[words]
+de də
+'t ət
+t ət
+d'n dən
+'n ən
+n ən
+het ət
+en ɛn
+e ə
+ne nə
+te tə
+v'r vəʁ
+d'r dəʁ
+ze zə
+se sə
+dat dˈat
+in ɪn
+is ɪs
+ich ˈɪç
+mich mˈɪç
+dich dˈɪç
+zich zɪç
+neet nˈeːt
+van vɑn
+vaan vaːn
+ein ˈɛi̯n
+eine ˈɛi̯nə
+good ɣˈoːt
+drie drˈiː
+hallo hɑlˈoː
+persent pɛʁsˈɛnt
+euro ˈøːʁoː
+komma kˈɔma
+miljoen mɪljˈuːn
+limburg lˈɪmbøʁəç
+limburgs lˈɪmbøʁəçs
+
+[clitics]
+de d'n 't t 'n n het en in is van vaan mit mèt op zich tot bie veur nao aan oet waor
+
+[num]
+0: nöl
+1: ein
+2: twie
+3: drie
+4: veer
+5: vief
+6: zès
+7: zeve
+8: ach
+9: nege
+10: tien
+11: èlf
+12: twelf
+13: dertien
+14: veertien
+15: vieftien
+16: zèstien
+17: zeventien
+18: achtien
+19: negentien
+20: [>> en ]twintig
+30: [>> en ]dertig
+40: [>> en ]veertig
+50: [>> en ]vieftig
+60: [>> en ]zestig
+70: [>> en ]zeventig
+80: [>> en ]tachtig
+90: [>> en ]negentig
+100: hónderd[ >>]
+200: << hónderd[ >>]
+1000: doezend[ >>]
+2000: << doezend[ >>]
+1000000: << miljoen[ >>]
+
+[symbols]
+% = persent
+& = en
++ = plus
+€ = euro
+$ = dollar
+° = graad
+
+[abbrev]
+dr = dokter
+nr = nómmer

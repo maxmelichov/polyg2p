@@ -32,3 +32,9 @@ No stress exceptions (espeak leaves a few function words unmarked), no Arabic-lo
 names (acronyms use the default path).
 
 Known limitation: the thousands multiplier and the added part are both joined with the same word, so 10 001 and 11 000 are read identically. The language has no separate standard spoken form that the module could use, so none is invented.
+
+## 2026-12-22
+
+No letter rule changed: the WikiPron development score is 97.7% before and after. On 4,522 Tatoeba sentences (CC BY) the
+output equals espeak-ng's `sw` voice in 97.0% of them once notation is folded; this shows agreement, not correctness.
+Clock times, `-5`, `5–10 kg`, thousands and units (`5 km`, `120 km/h`) are read; so are the abbreviations with a period (`Bw. Dkt. n.k. k.m. s.l.p.`), and a title drops its period before a name.

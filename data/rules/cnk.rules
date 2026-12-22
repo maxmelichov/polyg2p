@@ -1,0 +1,76 @@
+// Khumi (Khumi Chin, Myanmar and Bangladesh), Latin orthography. Letters and digraphs have one value each; ä is the
+// vowel of the minor syllables. The orthography does not write the tones (three levels), so the output has none.
+// Source: the correspondences were worked out on the development half of the gold (no description of this orthography
+// was at hand); the language: https://en.wikipedia.org/wiki/Khumi_language.
+// Notation: a vowel before ng that closes the syllable is nasal (aeng ɛ̃); ʔ before a vowel at the beginning of a word and
+// for a final h; c is s, s is sʰ, q and x are the uvular q qʰ, y the central ɘ.
+name = Khumi
+alias = khumi
+script = Latn
+gold = cnk_latn_broad
+status = indicative
+
+[classes]
+VL = a e i o u ä ö ü y
+V = a ə ɛ e i o ɵ u ɨ ɘ ɔ ã ɛ̃ ẽ ĩ õ ɵ̃ ũ ɨ̃ ɘ̃ ɔ̃ ə̃
+
+[map]
+a > a
+ä > ə
+ae > ɛ
+e > e
+i > i
+o > o
+ö > ɵ
+u > u
+ü > ɨ
+y > ɘ
+aw > ɔ
+awi > ɔi
+ang > ã / _~{VL}
+äng > ə̃ / _~{VL}
+aeng > ɛ̃ / _~{VL}
+eng > ẽ / _~{VL}
+ing > ĩ / _~{VL}
+ong > õ / _~{VL}
+öng > ɵ̃ / _~{VL}
+ung > ũ / _~{VL}
+üng > ɨ̃ / _~{VL}
+yng > ɘ̃ / _~{VL}
+awng > ɔ̃ / _~{VL}
+aing > ãi / _~{VL}
+b > b
+c > s
+ch > sʰ
+d > d
+f > f
+g > ɡ
+h > h
+h > ʔ / _#
+hl > ɬ
+hm > m̥
+hn > n̥
+j > j
+k > k
+kh > kʰ
+l > l
+m > m
+n > n
+ng > ŋ
+p > p
+ph > pʰ
+q > q
+r > r
+s > sʰ
+t > t
+th > tʰ
+v > v
+w > w
+x > qʰ
+z > z
+
+[post]
+0 > ʔ / #_{V}
+
+[stress]
+none

@@ -1,0 +1,154 @@
+// Ojibwe (Anishinaabemowin), Southwestern dialect, in the Fiero double-vowel spelling. b d g j z zh are the lenis
+// (voiced) and p t k ch s sh the fortis row. A vowel before nh, and before n + s, z, sh, zh, y, is nasal.
+// Stress: feet from the left (weak + strong; long vowels and the last vowel are always strong); every strong vowel has at
+// least secondary stress, the strong vowel of the third foot from the end the primary one (irregular words exist).
+// Sources: Wikipedia "Ojibwe phonology", "Ojibwe language". Numbers: the Southwestern forms (midaaswi ashi-bezhig 11),
+// written from general knowledge.
+name = Ojibwe
+alias = oji ojg ciw ojw ojs ojb otw
+script = Latn
+gold = oji_latn_broad
+apostrophe = ʼ
+
+[classes]
+S = ʌ ɪ o
+L = aː iː oː eː
+NL = ãː ĩː õː ẽː
+NS = ʌ̃ ĩ õ
+V = ʌ ɪ o aː iː oː eː ʌ̃ ĩ õ ãː ĩː õː ẽː
+C = b d ɡ d͡ʒ z ʒ p t k t͡ʃ s ʃ m n ŋ w j h ʔ f l ɾ v
+F = s ʃ z ʒ
+
+[pre]
+â > aa
+ā > aa
+á > aa
+ê > e
+ē > e
+é > e
+î > ii
+ī > ii
+í > ii
+ô > oo
+ō > oo
+ó > oo
+š > sh
+ž > zh
+č > ch
+[ʔꞌ] > ʼ
+
+[map]
+a > ʌ
+aa > aː
+e > eː
+i > ɪ
+ii > iː
+o > o
+oo > oː
+u > ʌ
+b > b
+d > d
+g > ɡ
+j > d͡ʒ
+z > z
+zh > ʒ
+p > p
+t > t
+k > k
+c > k
+ch > t͡ʃ
+s > s
+sh > ʃ
+m > m
+n > n
+ng > ŋɡ
+nk > ŋk
+nh > 0
+w > w
+y > j
+h > h
+ʼ > ʔ
+aanh > ãː
+enh > ẽː
+iinh > ĩː
+oonh > õː
+anh > ʌ̃
+inh > ĩ
+onh > õ
+f > f
+l > l
+q > k
+r > ɾ
+v > v
+x > ks
+- > 0
+
+[post]
+// a nasal vowel instead of vowel + n before a fricative or y
+{L}n > {NL} / _{F} | _j
+{S}n > {NS} / _{F} | _j
+
+[stress]
+none
+
+[final]
+%{L} > ˌ{L}
+%{NL} > ˌ{NL}
+%{V} > ˌ{V} / _{C}*#
+%{S} >> ˌ{S} / %{S}{C}*_ | %{NS}{C}*_
+%{NS} >> ˌ{NS} / %{S}{C}*_ | %{NS}{C}*_
+ˌ{V} > ˈ{V} / _{C}*%{V}?{C}*ˌ{V}{C}*%{V}?{C}*ˌ{V}{C}*%{V}?{C}*#
+ˌ{V} > ˈ{V} / #{C}*%{V}?{C}*_{C}*%{V}?{C}*#
+ˌ{V} > ˈ{V} / #{C}*%{V}?{C}*_{C}*%{V}?{C}*ˌ{V}{C}*%{V}?{C}*#
+
+[num]
+%card
+0: gaawiin gegoo
+1: bezhig
+2: niizh
+3: niswi
+4: niiwin
+5: naanan
+6: ningodwaaswi
+7: niizhwaaswi
+8: ishwaaswi
+9: zhaangaswi
+10: midaaswi[ >%ashi>]
+20: niishtana[ >%ashi>]
+30: nisimidana[ >%ashi>]
+40: niimidana[ >%ashi>]
+50: naanimidana[ >%ashi>]
+60: ningodwaasimidana[ >%ashi>]
+70: niizhwaasimidana[ >%ashi>]
+80: ishwaasimidana[ >%ashi>]
+90: zhaangasimidana[ >%ashi>]
+100: ningodwaak[ >%ashi>]
+200: niizhwaak[ >%ashi>]
+300: niswaak[ >%ashi>]
+400: niiwaak[ >%ashi>]
+500: naanwaak[ >%ashi>]
+600: ningodwaaswaak[ >%ashi>]
+700: niizhwaaswaak[ >%ashi>]
+800: ishwaaswaak[ >%ashi>]
+900: zhaangaswaak[ >%ashi>]
+1000: midaaswaak[ >%ashi>]
+2000: <%times< midaaswaak[ >%ashi>]
+1000000: <%times< midaaswaak midaaswaak[ >%ashi>]
+%ashi
+1: ashi =%card=
+%times
+1: abiding
+2: niizhing
+3: nising
+4: niiwing
+5: naaning
+6: ningodwaaching
+7: niizhwaaching
+8: ishwaaching
+9: zhaangaching
+10: midaaching
+11: =%card= daching
+
+[symbols]
+& = miinawaa
++ = miinawaa

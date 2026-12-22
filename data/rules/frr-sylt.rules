@@ -1,0 +1,89 @@
+// North Frisian of the island Sylt (Söl'ring).
+// Built on frr.rules (Föhr and Amrum); this file holds what differs. Letter values and number words written from general
+// knowledge, no source opened; checked against the dev part of wikt_frr (rows of this dialect).
+// aa is [oː], ia ua are [ɛɐ̯ ɔɐ̯], long before r; final -i is [ə]; v d g s are voiceless at the end; p t k are lax between
+// vowels ([b d ɡ]); đ (older [ð]) is [l].
+name = North Frisian (Sylt)
+alias = solring soelring sylt
+script = Latn
+include = frr
+status = indicative
+
+[map]
+aa > oː
+ā > aː
+a > oː / #_#
+ai > a ɪ̯
+đ > l
+đ > 0 / u_ | uu_
+ia > ɛ ɐ̯
+iar > ɛː ɐ̯
+iar > ɛ ɐ̯ χ / _[ptk]
+uur > uː ɐ̯ / _tain
+or > ɐ / #f_{C}
+i > ə / #b_{C}+{V}
+ch > ç / _i
+ua > ɔ ɐ̯
+uar > ɔː ɐ̯
+ēr > ɛː χ / _[ptk]
+i > ə / {V}{C}+_#
+ie > iː
+ji > j ə / t_#
+tji > t ʲ ə / {V}_#
+aui > a ʊ̯ ə
+v > f / _# | _{C}
+w > f / {V}_{V} | {V}_# | {V}_{C}
+g > ç / [ei]_en | ii_en
+p > b / {V}_{V} | {V}_e
+pp > b
+t > d / {V}_{V} | uur_ain | n_ig#
+t > t / [skxçnf]_ain
+tt > d
+k > ɡ / {V}_{V}
+kk > ɡ
+s > s
+nd > n / _#
+tain > t a ɪ̯ n / _#
+d > t / {V}_#
+gg > ɡ
+
+[num]
+0: nul
+1: jen
+2: tau
+3: trii
+4: fjuur
+5: fif
+6: soks
+7: soowen
+8: aacht
+9: niigen
+10: tiin
+11: elev
+12: twelev
+13: trötain
+14: fjuurtain
+15: füftain
+16: sokstain
+17: soowentain
+18: achtain
+19: niigentain
+20: [>>-en-]twuntig
+30: [>>-en-]dörtig
+40: [>>-en-]fiartig
+50: [>>-en-]föftig
+60: [>>-en-]söstig
+70: [>>-en-]soowentig
+80: [>>-en-]tachentig
+90: [>>-en-]neegentig
+100: hunert[ >>]
+200: << hunert[ >>]
+1000: düüsent[ >>]
+2000: << düüsent[ >>]
+1000000: << miljoon[ >>]
+
+[clitics]
+di dit en fan ön üp me es as tö jü
+
+[symbols]
+& = en

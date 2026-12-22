@@ -1,4 +1,11 @@
-// Basque (standard, batua). Rules from the Euskaltzaindia pronunciation norm for the standard language.
+// Basque (standard, batua), southern pronunciation.
+// Letter values and number words written from general knowledge, no source opened; checked against the dev part of
+// eus_latn_broad and eus_latn_narrow.
+// h is silent in the south (the north aspirates it) and equal vowels around it contract: zahar /s̻ar/. The one written h
+// with a sound is that of joan "go": dihoa, zihoazen /x/ (older spelling dijoa).
+// Rhotics contrast only between vowels: trill at the start, in the coda and after l n s, tap after a stop or f.
+// il and in palatalise between vowels (mutila, baina), also after a diphthong (langile, oilar).
+// Stress: second syllable, the western-central standard pattern; the spelling does not show the lexical exceptions.
 name = Basque
 alias = eus baq eu-es
 script = Latn
@@ -9,6 +16,17 @@ minus = minus
 [classes]
 V = a e i o u ü
 C = b c d f g h j k l m n p q r s t v w x z ñ
+
+[pre]
+sexu > seksu                 // loans keep /ks/: sexuala
+sexi > seksi
+ck > k
+ng > n / _#                  // camping, casting
+aha > a
+ehe > e
+ihi > i
+oho > o
+uhu > u
 
 [map]
 a > a
@@ -23,6 +41,7 @@ e > e
 f > f
 g > ɡ
 h > 0
+h > x / i_oa
 i > i
 in > ɲ / {V}_{V}
 il > ʎ / {V}_{V}
@@ -37,8 +56,9 @@ o > o
 p > p
 q > k
 qu > k / _[ei]
+qu > ku̯ / _[ao]
 r > ɾ
-r > r / #_ | _# | _{C} | [lns]_
+r > r / #_ | _# | _{C} | [lnsz]_
 rr > r
 s > s̺
 t > t
@@ -63,6 +83,57 @@ n > m / _(b|p)
 mono = yes
 2
 initial
+
+[words]
+ukraina ukɾaˈina
+ukrainan ukɾaˈinan
+ukrainako ukɾaˈinako
+ainara aˈinaɾa
+web web
+online onlain
+jazz d͡ʒas̺
+
+[clitics]
+eta edo ere
+
+[letters]
+a = a
+b = be
+c = s̻e
+d = de
+e = e
+f = ˈefe
+g = ɡe
+h = ˈat͡ʃe
+i = i
+j = jˈota
+k = ka
+l = ˈele
+m = ˈeme
+n = ˈene
+o = o
+p = pe
+q = ku
+r = ˈere
+s = ˈes̺e
+t = te
+u = u
+v = ˈube
+w = ˈube bikˈoit͡s̻
+x = ˈiʃa
+y = i ɡɾˈeko
+z = s̻ˈeta
+
+[abbrev]
+etab = eta abar
+adib = adibidez
+or = orrialdea
+zk = zenbakia
+tel = telefonoa
+jn = jauna
+and = andrea
+dr = doktore
+kap = kapitulua
 
 [num]
 0: zero
@@ -98,10 +169,31 @@ initial
 700: zazpiehun[ eta >>]
 800: zortziehun[ eta >>]
 900: bederatziehun[ eta >>]
-1000: mila[ >>]
-2000: << mila[ >>]
-1000000: milioi bat[ >>]
-2000000: << milioi[ >>]
+1000: mila[>%rest>]
+2000: << mila[>%rest>]
+1000000: milioi bat[>%rest>]
+2000000: << milioi[>%rest>]
+1000000000: mila milioi[>%rest>]
+2000000000: << mila milioi[>%rest>]
+%rest                         // eta joins the last member only: mila eta bost, mila eta ehun, mila ehun eta bost
+1: ' eta =%main=
+101: ' =%main=
+200: ' eta =%main=
+201: ' =%main=
+300: ' eta =%main=
+301: ' =%main=
+400: ' eta =%main=
+401: ' =%main=
+500: ' eta =%main=
+501: ' =%main=
+600: ' eta =%main=
+601: ' =%main=
+700: ' eta =%main=
+701: ' =%main=
+800: ' eta =%main=
+801: ' =%main=
+900: ' eta =%main=
+901: ' =%main=
 
 [symbols]
 % = ehuneko

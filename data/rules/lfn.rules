@@ -1,0 +1,142 @@
+// Lingua Franca Nova (Elefen; Boeree, 1998), Latin spelling.
+// Sources: Wikipedia "Lingua Franca Nova" (letters, semivowels, stress); numerals from languagesandnumbers.com.
+// One letter, one sound: c [k], j [ʒ], x [ʃ], n [ŋ] before c g. i u are glides at the start of a word before a vowel, between
+// vowels, in li ni between vowels, and u in cu gu before a vowel. k q w y stand in foreign names.
+// Stress on the vowel or diphthong before the last consonant, a plural -s -es not counted; without one, on the first vowel;
+// a final diphthong is stressed; in final ae ao ea eo oa oe ui the first vowel.
+name = Lingua Franca Nova
+alias = elefen lfn-latn
+script = Latn
+status = unmeasured
+decimal = virgula
+minus = min
+
+[classes]
+V = a e i o u
+VP = a e i o u
+CP = b d ɡ v z ʒ p t k f s ʃ m n ŋ l r h j w
+
+[pre]
+á > a
+é > e
+í > i
+ó > o
+ú > u
+
+[map]
+a > a
+ai > ai̯
+ai > aj / _{V}
+au > au̯
+au > aw / _{V}
+b > b
+c > k
+cu > kw / _{V}
+d > d
+e > e
+eu > eu̯
+eu > ew / _{V}
+f > f
+g > ɡ
+gu > ɡw / _{V}
+h > h
+i > i
+i > j / #_{V} | {V}_{V} | {V}(l|n)_{V}
+j > ʒ
+k > k
+l > l
+m > m
+n > n
+ng > ŋ / _# | _s#
+o > o
+oi > oi̯
+oi > oj / _{V}
+p > p
+q > k
+r > r
+s > s
+t > t
+u > u
+u > w / #_{V} | {V}_{V}
+v > v
+w > w
+x > ʃ
+y > j
+z > z
+
+[post]
+n > ŋ / _(k|ɡ)
+
+[stress]
+final / _(i̯|u̯)s?#
+antepenult / _(i̯|u̯)?{CP}+[iu][aeo]s?#
+penult / _(i̯|u̯)?{CP}+{VP}s# | _{VP}s?#
+final / _{CP}+#
+penult
+
+[words]
+felis felˈis
+franses fransˈes
+engles eŋɡlˈes
+portuges portuɡˈes
+pais paˈis
+
+[clitics]
+la un de a en e o per par con sur se me tu el lo nos vos los no ia va ta ce ma si
+
+[num]
+%main
+0: zero
+1: un
+2: du
+3: tre
+4: cuatro
+5: sinco
+6: ses
+7: sete
+8: oto
+9: nove
+10: des[ >>]
+20: <<des[ >>]
+100: sento[ >>]
+200: <<sento[ >>]
+1000: mil[ >>]
+2000: << mil[ >>]
+1000000: un milion[ >>]
+2000000: << miliones[ >>]
+1000000000: mil miliones[ >>]
+2000000000: <%main< mil miliones[ >>]
+
+[symbols]
+% = prosentos
+& = e
+€ = euros
+$ = dolares
+
+[letters]
+a = a
+b = be
+c = ke
+d = de
+e = e
+f = ef
+g = ɡe
+h = haʃ
+i = i
+j = ʒe
+k = ka
+l = el
+m = em
+n = en
+o = o
+p = pe
+q = kwa
+r = er
+s = es
+t = te
+u = u
+v = ve
+w = wa
+x = eʃ
+y = ja
+z = ze

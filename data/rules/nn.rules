@@ -1,0 +1,866 @@
+// Norwegian Nynorsk, read with an East Norwegian sound system (the usual "talemål nært skrift" of the broadcasters);
+// notation as in Bokmål (nb). Letter values written from general knowledge, no description opened; checked against the
+// dev part of nno_latn_broad. Data used: NB Uttale (CC0) for [words], Unicode CLDR for the numbers.
+// What the spelling does not show, and what this file does:
+// - long o is [uː] or [oː], short o is [ɔ] or [ʊ]: [uː] and [ɔ], exceptions by context and in [words]
+// - vowel length: long before at most one consonant in the stressed syllable, short before two
+// - silent d in -ld -nd -rd and after a long vowel in some nouns, silent t in the definite -et, silent g in -ig
+// - the two tone accents are not written (the voice needs a dictionary for them)
+name = Norwegian Nynorsk
+alias = nno nn-no
+script = Latn
+gold = nno_latn_broad
+decimal = komma
+minus = minus
+
+[classes]
+V = a e i o u y æ ø å é è ê ó ò ô ə á í ú ǿ
+VO = a e i o u y æ ø å
+C = b c d f g h j k l m n p q r s t v w x z
+PC = b d f ɡ h j k l m n ŋ p r s t v ç ʃ ʈ ɖ ɳ ɭ
+PV = ʌ ɑ e i u o ʉ y æ ø ɔ ɪ ʊ ə æɪ̯ æʉ̯ œy̯ ɑɪ̯ ɔy̯
+LV = ɑ e i u ɔ ʉ y æ ø o
+LL = ɑː eː iː uː oː ʉː yː æː øː oː
+SC = b d f ɡ h j k l m n p r s t v ɳ ɖ ɭ ç
+SX = k l d t p v
+NA = e i u ʉ y æ ø o
+NL = eː iː uː ʉː yː æː øː oː
+HL = uː øː oː
+DB = bb dd ff ɡɡ jj kk ll mm nn ŋŋ pp rr ss tt vv çç ʃʃ
+SB = b d f ɡ j k l m n ŋ p r s t v ç ʃ
+SV = ɑ e i u ɔ ʉ y æ ø o
+SS = ɑ ɛ ɪ ʊ ɔ ʉ y æ œ ɔ
+
+[pre]
+' > 0
+// the prefixes for- and be- (forstå, begynne) are unstressed, unlike for- in forslag, fordel: marked with ô
+for > fôr / #_st{V} | #_sv | #_sk | #_si | #_sø | #_t[eaovr] | #_kl | #_ko | #_b[aieørlu] | #_de | #_do | #_dr | #_els | #_eld | #_v[eiar] | #_mi | #_må | #_nø | #_nu | #_l[aeiåo] | #_r[åey] | #_h[ao] | #_pl | #_gj | #_an | #_u | #_år | #_ø | #_f[øåer] | #_fatt | #_trekk
+for > forr / {V}{C}*_#
+g > k / [ae]_t
+á > a
+í > i
+ú > u
+[èêë] > e
+// loan suffixes carry the stress (written here with an accent)
+e > é / it_t(en|ar|ane|a)?# | {V}{C}+_r(a|er|ast|te|t|ande|ing|ingar|inga|bar)#
+e > é / {V}{C}*[dlmtsrkpg]_(nt|ntar|nten|ntane|ll|lle|lt|ment|mang)#
+i > í / {V}{C}*[lnrtdkmv]_(st|sten|star|stane|stisk|sme|smen|kk|kken)#
+i > í / (er|rat|log|graf|nom|fon|trop|sof|kop|met)_(en|ar)?#
+u > ú / {V}{C}*[tgdslk]_(r|ren|rar|rane|ll)#
+ø > ǿ / {V}{C}+_(r|ren|rar|rane|s)#
+a > á / {V}{C}*[iontrd]_(l|le|lt|nt|ntar|nse|nsen)# | {V}{C}*[ts]_sje(n|ar)?#
+[óò] > o
+à > a
+ä > æ
+ö > ø
+// silent letters
+t > 0 / {V}{C}+e_# | [aiuyøå]e_#
+g > 0 / {V}{C}+i_#
+d > n / {V}n_# | {V}n_(e|a|ar|er|en|et|ane|ene|s)# | {V}n_s
+d > l / {V}l_# | {V}l_(e|a|ar|er|en|et|ane|ene|s)#
+d > 0 / r_(a|e|en|et|ar|er|ane|ene|om)?#
+d > 0 / [aeiouyæøå]_# | [aeiouyæøå]_(t|s)#
+h > 0 / #_[jv]
+g > 0 / #_j
+l > 0 / #_j
+d > 0 / #_j
+dt > t
+// schwa
+e > ə / {V}{C}+_# | {V}{C}+_(n|r|l|s|t|rs|ns|ne|lse)# | [aeiouyøå]_(n|r|ne)# | {V}{C}+_{C}(a|ar|e|er|en|ane)#
+e > ə / {V}{C}+_({C}|bl|br|dr|fj|fl|fr|gj|gl|gr|hj|kj|kl|kn|kr|kv|pl|pr|sj|sk|sl|sm|sn|sp|st|sv|tr|tv|skr|spr|str|stj){V}
+e > ə / [aiouyøå]_#
+e > ə / #b_{C}{V}{*}
+
+[map]
+a > ɑ
+á > ˈɑ
+é > ˈe
+í > ˈi
+ú > ˈʉ
+ǿ > ˈø
+ai > ɑɪ̯
+au > æʉ̯
+b > b
+bb > b b
+c > k
+c > s / _[eiy]
+ch > ʃ
+ck > k k
+d > d
+dd > d d
+e > e
+e > æ / _r{C}
+ei > æɪ̯
+eg > æɪ̯ / _n[ea]
+ə > ə
+f > f
+ff > f f
+g > ɡ
+g > j / #_[iy] | #_(ei|øy)
+gg > ɡ ɡ
+gj > j
+ggj > j j
+gn > ŋ n / {V}_
+h > h
+i > i
+j > j
+k > k
+k > ç / #_[iy] | #_(ei|øy)
+kj > ç
+kk > k k
+kkj > ç ç
+l > l
+ll > l l
+m > m
+mm > m m
+n > n
+nn > n n
+ng > ŋ ŋ
+ng > ŋ / _[kgst]
+ng > ŋ ɡ / _[lr]
+ngj > ŋ j
+nk > ŋ k
+nkj > n ç
+ô > ʌ
+leg > l ˌeː ɡ / {V}{C}+_(e|t|are|ast)?#
+o > u
+o > ɔ / _{C}{C}
+o > o / _v | _gə | _r[ae]
+o > u / _(rt|rd|nd)
+oi > ɔy̯
+p > p
+pp > p p
+ph > f
+q > k
+qu > k v
+r > r
+rr > r r
+rt > ʈ
+rst > ʂ ʈ
+rd > ɖ
+rn > ɳ
+rl > ɭ
+rs > ʂ
+s > s
+ss > s s
+sj > ʃ
+sj > s j / _o~n
+sk > s k
+sk > ʃ / #_[iy] | #_(ei|øy)
+skj > ʃ
+stj > ʃ
+t > t
+tt > t t
+tj > ç
+th > t
+ti > ʃ / _on
+u > ʉ
+u > u / _(ng|nk|kk|ks|gl|gs|ft) | _m~{V}
+v > v
+w > v
+x > k s
+y > y
+z > s
+zz > t s
+æ > æ
+ø > ø
+øy > œy̯
+å > ɔ
+
+[post]
+
+[stress]
+-2 / {PV}{PC}+_{PC}*isk#
+-3 / {PV}{PC}+_{PC}*iskə#
+-1 / ʃ_n#
+-2 / ʃ_nə(n|r)?#
+2 / #(bə){PC}*_
+// for- with a schwa-like o (written ʌ until here)
+2 / #fʌ{PC}+_
+initial
+
+[final]
+ʌ > ɔ
+// ut- in compounds
+ˈʉ > ˈʉː / #_t~t{PC}{PC}*{PV}
+// vowel length in the stressed syllable
+ˈ{LV} > ˈ{LL} / _{SC}?{PV} | _{SC}?# | _[ɳɖɭ]
+ˈe > ˈeː / {PV}{PC}+_ʈ
+// a full vowel in the last syllable of a compound (Gjøvik, bukkeblad)
+%u > %ʊ / d_m
+%{LV} > ˌ{LL} / {PV}{PC}+_{SX}# | {PV}{PC}+_[kldptsv](ə|ɑ|ən|ɑn|ər|ɑr|ɑnə|ənə)# | {PV}{PC}+_{PC}(ər|ɑr)(ɑ|ɑn|ɑnə)#
+%{NA} > ˌ{NL} / {PV}{PC}+_n(ə|ɑ|ən|ɑn|ər|ɑr|ɑnə|ənə)#
+%[uøo] > ˌ{HL} / {PV}{PC}+_r#
+{SV} > {SS}
+{DB} > {SB}
+
+[words]
+er æːr
+det deː
+dei dæɪ̯
+den dɛn
+han hɑn
+om ɔm
+til tɪl
+skal skɑl
+kan kɑn
+vil vɪl
+du dʉː
+har hɑːr
+ho huː
+var vɑːr
+med meː
+vi viː
+frå froː
+så soː
+må moː
+min mɪn
+sin sɪn
+din dɪn
+oss ɔs
+enn ɛn
+når nɔr
+me meː
+av ɑːv
+i ɪ
+hos hʊs
+mot muːt
+at ɑt
+vart vɑːʈ
+si siː
+di diː
+so suː
+åt oːt
+hans hɑns
+ved veː
+eller ˈɛlər
+men mɛn
+på poː
+eg ˈeːɡ
+meg mˈeːɡ
+deg dˈeːɡ
+seg sˈeːɡ
+kva kvˈɑː
+kven kvˈɛn
+kor kvˈʊr
+som sɔm
+verda vˈæːrɑ
+verd vˈæːr
+sidan sˈiːdɑn
+vegen vˈeːɡən
+godt ɡˈɔt
+kom kˈɔm
+for fɔr
+noko nˈoːkʊ
+nokon nˈoːkʊn
+nokre nˈɔkrə
+opp ˈɔp
+sjølv ʃˈœl
+sjølve ʃˈœlvə
+halv hˈɑl
+tolv tˈɔl
+og ɔ
+òg ˈoːɡ
+ein æɪ̯n
+eit æɪ̯t
+ei æɪ̯
+éin ˈæɪ̯n
+éi ˈæɪ̯
+eitt ˈæɪ̯t
+seksten sˈæɪ̯stən
+sytten sˈytən
+elleve ˈɛlvə
+hundre hˈʉndrə
+tusen tˈʉːsən
+vera vˈæːrɑ
+vere vˈæːrə
+der dˈæːr
+her hˈæːr
+norsk nˈɔʂk
+nynorsk nˈyːnˌɔʂk
+veg vˈeːɡ
+veit vˈæɪ̯t
+ikkje ˈɪçə
+no nˈuː
+gitar ɡɪtˈɑːr
+komma kˈɔmɑ
+doktor dˈɔktʊr
+euro ˈæʉ̯ru
+prosent prʊsˈɛnt
+// frequent words of Nynorsk text that the rules misread and that Bokmål writes the same way; readings of the East
+// Norwegian lexicon NB Uttale (Språkbanken, National Library of Norway, CC0)
+absolutt ɑbsʊlˈʉt
+advokat ɑdvʊkˈɑːt
+alfabetet ɑlfɑbˈeːtə
+algerie ɑlʃərˈiː
+alibi ɑlɪbˈiː
+allereie ɑlərˈæɪə
+alltid ˈɑltˌiːd
+alvor ˈɑlvˌoːr
+alvorleg ɑlvˈoːɭˌeːɡ
+ambassaden ɑmbɑsˈɑːdən
+amerikansk ɑmərɪkˈɑːnsk
+amerikanske ɑmərɪkˈɑːnskə
+andletet ˈɑnlˌeːtə
+ansvarleg ɑnsvˈɑːɭˌeːɡ
+april ɑprˈiːl
+arbeidsledig ˈɑrbæɪdslˌeːdɪ
+argentina ɑrɡəntˈiːnɑ
+arkitekt ɑrkɪtˈɛkt
+armenia ɑrmˈeːnɪɑ
+artar ˈɑːʈɑr
+atmosfære ɑtmʊsfˈæːrə
+attende ˈɑtənə
+august æʉɡˈʉst
+australia æʉstrˈɑːlɪɑ
+avisa ɑvˈiːsɑ
+aviser ɑvˈiːsər
+avlyst ˈɑːvlˌyːst
+avlyste ˈɑːvlˌyːstə
+babyen bˈæɪbɪən
+bagdad bˈɑɡdɑd
+bakom bˈɑːkɔm
+begynn bəjˈyn
+begynner bəjˈynər
+begynt bəjˈynt
+begynte bəjˈyntə
+bestemt bəstˈɛmt
+bestemte bəstˈɛmtə
+består bəstˈoːr
+besøkte bəsˈøːktə
+betalt bətˈɑːlt
+betre bˈeːtrə
+biblioteket bɪblɪʊtˈeːkə
+bilete bˈiːlˌeːtə
+biletet bˈiːlˌeːtə
+bokhylla bˈuːkhˌylɑ
+bokstav bʊkstˈɑːv
+bomba bˈʊmbɑ
+bort bˈʊʈ
+borte bˈʊʈə
+bortkasta bˈʊʈkˌɑstɑ
+bortsett bˈʊʈsˌɛt
+boston bˈɔstɔn
+brasil brɑsˈiːl
+bratsj brˈɑtʃ
+bretonsk brətˈuːnsk
+britisk brˈɪtɪsk
+burde bˈʉrdə
+canada kˈɑnɑdɑ
+chicago ʃɪkˈɑːɡʊ
+dags dˈɑːɡs
+damaskus dɑmˈɑskʉs
+datamaskin dˈɑːtɑmɑʃˌiːn
+datamaskinen dˈɑːtɑmɑʃˌiːnən
+debatten dəbˈɑtən
+delstaten dˈeːlstˌɑːtən
+delt dˈeːlt
+deltok dˈeːltˌuːk
+demokrati dəmʊkrɑtˈiː
+departementet dəpɑʈəmˈɑŋə
+deretter dˈɛrˌɛtər
+derimot dˈærɪmˌʊt
+dersom dˈɛʂˌɔm
+desember dəsˈɛmbər
+dessverre dəsvˈærə
+detektiv dˈɛtəktˌiːv
+direkte dɪrˈɛktə
+distrikt dɪstrˈɪkt
+distriktet dɪstrˈɪktə
+diverre dɪvˈærə
+dobbelt dˈɔbəlt
+dottera dˈɔtərɑ
+drog drˈoːɡ
+dum dˈʊm
+dyrt dˈyːʈ
+dårleg dˈoːɭˌeːɡ
+ecuador ˈɛkʊɑdɔr
+eigentleg ˈæɪɡəntlˌeːɡ
+eigne ˈæɪɡnə
+eksamen ɛksˈɑːmən
+eksamenen ɛksˈɑːmənən
+eksplosjon ɛksplʊʃˈuːn
+eksplosjonen ɛksplʊʃˈuːnən
+ekstremt ɛkstrˈeːmt
+elefanten ɛləfˈɑntən
+endeleg ˈɛndəlˌeːɡ
+engelsk ˈɛŋəlsk
+engelske ˈɛŋəlskə
+england ˈɛŋlˌɑn
+enkelt ˈɛŋkəlt
+enkelte ˈɛŋkəltə
+entusiasme ɛntʉsɪˈɑsmə
+etasje ɛtˈɑːʃə
+ettermiddagen ˈɛtərmˌɪdɑɡən
+etterpå ˈɛtərpˌoː
+europa æʉrˈuːpɑ
+eventyr ˈeːvəntˌyːr
+faktum fˈɑktʉm
+familie fɑmˈiːlɪə
+familien fɑmˈiːlɪən
+farleg fˈɑːɭəɡ
+fem fˈɛm
+ferdig fˈærdɪ
+ferien fˈeːrɪən
+fienden fˈiːəndən
+fint fˈiːnt
+fiolin fɪʊlˈiːn
+fjernkontrollen fjˈæːɳkʊntrˌɔlən
+fjernsyn fjˈæːɳʂˌyːn
+fleste flˈeːstə
+flyfoto flˈyːfˌuːtʊ
+flyplassen flˈyːplˌɑsən
+fordi fɔɖˈiː
+forgifta fɔrjˈɪftɑ
+forsiktig fɔʂˈɪktɪ
+forstå fɔʂʈˈoː
+forstår fɔʂʈˈoːr
+forsvann fɔʂvˈɑn
+forsøk fˈɔʂˌøːk
+fort fˈʊʈ
+fortalt fɔʈˈɑːlt
+fortel fɔʈˈeːl
+fortener fɔʈˈeːnər
+fortset fˈɔʈsˌeːt
+fotball fˈʊtbˌɑl
+fram frˈɑm
+framføre frˈɑmfˌøːrə
+framover frˈɑmˌoːvər
+fridom frˈiːdˌɔm
+fugl fˈʉɡl
+fungerer fʉŋɡˈeːrər
+fungerte fʉŋɡˈeːʈə
+fylkesveg fˈylkəsvˌæɪ
+fyrverkeri fˈyːrvərkərˌiː
+fysikk fysˈɪk
+fôra fˈuːrɑ
+garde ɡˈɑrdə
+garden ɡˈɑrdən
+geitost jˈæɪtˌʊst
+georgia ɡəˈɔrɡɪɑ
+germanske ɡərmˈɑːnskə
+gjennom jˈɛnɔm
+gjer jˈæːr
+gjerdet jˈæːrə
+gjere jˈæːrə
+gjort jˈʊʈ
+global ɡlʊbˈɑːl
+godt ɡˈɔt
+gram ɡrˈɑm
+grønsaker ɡrˈøːnsˌɑːkər
+gøy ɡˈœy
+hallo hɑlˈuː
+halvparten hˈɑlpˌɑʈən
+heimsøkt hˈæɪmsˌøːkt
+helium hˈeːlɪʉm
+hendinga hˈɛnɪŋɑ
+herregud hærəɡˈʉːd
+historia hɪstˈuːrɪɑ
+historie hɪstˈuːrɪə
+homofile hʊmʊfˈiːlə
+horn hˈuːɳ
+hugs hˈʉːɡs
+hugsa hˈʉɡsɑ
+hugsar hˈʉɡsɑr
+hugse hˈʉɡsə
+høyrde hˈœyɖə
+idéen ɪdˈeːən
+ifrå ɪfrˈoː
+igjen ɪjˈɛn
+imot ɪmˈuːt
+improvisasjon ɪmprʊvɪsɑʃˈuːn
+improviserte ɪmprʊvɪsˈeːʈə
+ingenting ˈɪŋəntˌɪŋ
+innom ˈɪnˌɔm
+innsåg ˈɪnsˌoːɡ
+intelligent ɪntəlɪɡˈɛnt
+intelligente ɪntəlɪɡˈɛntə
+interessant ɪntərəsˈɑnt
+interessert ɪntrəsˈeːʈ
+internasjonale ˈɪntəɳɑʃʊnˌɑːlə
+irland ˈɪɭˌɑn
+iskrem ˈiːskrˌeːm
+islam ɪslˈɑːm
+islandsk ˈiːslˌɑnsk
+istanbul ɪstɑnbˈʉl
+italia ɪtˈɑːlɪɑ
+italiensk ɪtɑlɪˈeːnsk
+januar jɑnʉˈɑːr
+jorda jˈuːrɑ
+jordskjelv jˈuːʂˌɛlv
+jordskjelvet jˈuːʂˌɛlvə
+journalist ʃʊɳɑlˈɪst
+kalif kɑlˈiːf
+kamera kˈɑːmərɑ
+kaninen kɑnˈiːnən
+kapittel kɑpˈɪtəl
+kapittelet kɑpˈɪtələ
+kilometer çˈiːlʊmˌeːtər
+kinesisk çɪnˈeːsɪsk
+klart klˈɑːʈ
+klarte klˈɑːʈə
+klasserommet klˈɑsərˌʊmə
+klårt klˈoːʈ
+knust knˈʉːst
+knuste knˈʉːstə
+kol kˈoːl
+kome kˈoːmə
+komen kˈoːmən
+komiteen kʊmɪtˈeːən
+kommune kʊmˈʉːnə
+kommunen kʊmˈʉːnən
+kommunesenteret kʊmˈʉːnəsˌɛntərə
+kommunisme kʊmʉnˈɪsmə
+komposisjon kʊmpʊsɪʃˈuːn
+komposisjonen kʊmpʊsɪʃˈuːnən
+konservativ kɔnsˈærvɑtˌiːv
+kontakt kʊntˈɑkt
+kontor kʊntˈuːr
+korleis kˈʊɭæɪs
+kostar kˈʊstɑr
+kranglar krˈɑŋlɑr
+kroatia krʊˈɑːtsɪɑ
+kult kˈʉːlt
+kvarandre kvɑrˈɑndrə
+københavn çœbənhˈɑvn
+latin lɑtˈiːn
+laurdag lˈæʉɖˌɑːɡ
+levert ləvˈeːʈ
+likevel lˈiːkəvˌɛl
+likt lˈiːkt
+lokale lʊkˈɑːlə
+lommelykt lˈʊməlˌykt
+lommelykta lˈʊməlˌyktɑ
+london lˈɔndɔn
+lovlydig lˈoːvlˌyːdɪ
+lukk lˈʉk
+lunsjen lˈœnʃən
+lurt lˈʉːʈ
+lurte lˈʉːʈə
+lånt lˈoːnt
+lånte lˈoːntə
+lærte lˈæːʈə
+magi mɑɡˈiː
+mandarin mɑndɑrˈiːn
+manglar mˈɑŋlɑr
+maria mɑrˈiːɑ
+medaljar mədˈɑljɑr
+melding mˈɛlɪŋ
+mellom mˈɛlɔm
+memorer məmʊrˈeːr
+menyen mənˈyːən
+merkeleg mˈærkələɡ
+merkur mˈɛrkʉr
+metall mətˈɑl
+midt mˈɪt
+minutt mɪnˈʉt
+moderne mʊdˈæːɳə
+mogeleg mˈoːɡələɡ
+mora mˈuːrɑ
+moro mˈʊrʊ
+morsmål mˈuːʂmˌoːl
+morsmålet mˈuːʂmˌoːlə
+motorsykkelen mˈuːtʊʃˌykələn
+museet mʉsˈeːə
+musikk mʉsˈɪk
+musikken mʉsˈɪkən
+musikkteori mʉsˈɪktəʊrˌiː
+mykje mˈyçə
+myrda mˈyrdɑ
+myste mˈyːstə
+måltid mˈoːltˌiːd
+naiv nɑˈiːv
+naturleg nɑtˈʉːɭəɡ
+nederlandsk nˈeːdəɭˌɑnsk
+nok nˈɔk
+noka nˈoːkɑ
+nordaust nˌuːrˈæʉst
+nordmenn nˈʊrmˌɛn
+nordsida nˈuːrsˌiːɑ
+noreg nˈoːrˌeːɡ
+november nʊvˈɛmbər
+nyfiken nˈyːfˌiːkən
+nyttår nˈytˌoːr
+nyttårsdag nˈytoːʂdˌɑːɡ
+nært nˈæːʈ
+nøyaktig nœyˈɑktɪ
+oboen ʊbˈuːən
+også ˈɔsɔ
+oktober ɔktˈuːbər
+omkring ɔmkrˈɪŋ
+omstridt ˈɔmstrˌɪt
+onkelen ˈʊŋkələn
+onsdag ˈʊnsdˌɑːɡ
+opera ˈuːpərɑ
+opna ˈoːpnɑ
+opne ˈoːpnə
+opplevingar ˈɔplˌeːvɪŋɑr
+oppteken ˈɔptˌeːkən
+orda ˈuːrɑ
+ordbok ˈuːrbˌuːk
+orden ˈɔrdən
+ordna ˈɔrdnɑ
+oslo ˈʊʃlʊ
+ost ˈʊst
+overlevde ˈoːvəɭˌɛvdə
+overraska ˈoːvərˌɑskɑ
+papir pɑpˈiːr
+paraply pɑrɑplˈyː
+paraplyen pɑrɑplˈyːən
+partikkel pɑʈˈɪkəl
+passordet pˈɑsˌuːrə
+perfekt pərfˈɛkt
+person pəʂˈuːn
+personar pəʂˈuːnɑr
+personen pəʂˈuːnən
+pirat pɪrˈɑːt
+piraten pɪrˈɑːtən
+planet plɑnˈeːt
+planlegg plˈɑːnlˌɛɡ
+poetisk pʊˈeːtɪsk
+politi pʊlɪtˈiː
+politiet pʊlɪtˈiːə
+politikar pʊlˈiːtɪkɑr
+politisk pʊlˈɪtɪsk
+polsk pˈuːlsk
+portugal pʊʈʉɡˈɑːl
+portugisisk pʊʈʉɡˈiːsɪsk
+potetsalat pʊtˈeːtsɑlˌɑːt
+president prəsɪdˈɛnt
+presidenten prəsɪdˈɛntən
+prinsesse prɪnsˈɛsə
+problem prʊblˈeːm
+problemet prʊblˈeːmə
+profesjonell prʊfəʃʊnˈɛl
+professor prʊfˈɛsʊr
+prosjektet prʊʃˈɛktə
+protest prʊtˈɛst
+provinsen prʊvˈɪnsən
+rakett rɑkˈɛt
+raketten rɑkˈɛtən
+rart rˈɑːʈ
+regionen rəɡɪˈuːnən
+reglane rˈeːɡlɑnə
+rekorden rəkˈɔrdən
+reparerte rəpɑrˈeːʈə
+respekt rəspˈɛkt
+respekterer rəspəktˈeːrər
+restauranten rəstæʉrˈɑŋən
+resultata rəsʉltˈɑːtɑ
+robot rˈɔbɔt
+roing rˈuːɪŋ
+rom rˈʊm
+roman rʊmˈɑːn
+romanen rʊmˈɑːnən
+rommet rˈʊmə
+romskip rˈʊmʃˌiːp
+ropte rˈʊptə
+rørte rˈøːʈə
+sakna sˈɑːknɑ
+saksofon sɑksʊfˈuːn
+saksofonen sɑksʊfˈuːnən
+salat sɑlˈɑːt
+salaten sɑlˈɑːtən
+sals sˈɑːls
+seksjonen səkʃˈuːnən
+sekund səkˈʉn
+sentralnervesystemet səntrˈɑːlnərvəsystˌeːmə
+sentralstasjon səntrˈɑːlstɑʃˌuːn
+seriøst sərɪˈøːst
+setja sˈɛçɑ
+sikkert sˈɪkəʈ
+sjokkert ʃɔkˈeːʈ
+skam skˈɑm
+skjorta ʃˈʊʈɑ
+skjørt ʃˈøːʈ
+skogen skˈuːɡən
+skorne skˈuːɳə
+skrivebordet skrˈiːvəbˌuːrə
+slitne ʃlˈiːtnə
+smart smˈɑːʈ
+smilte smˈiːltə
+snart snˈɑːʈ
+solbriller sˈuːlbrˌɪlər
+soldat sʊldˈɑːt
+son sˈoːn
+sonen sˈoːnən
+spelte spˈeːltə
+spesielt spəsɪˈɛlt
+spurde spˈʉːɖə
+spør spˈœr
+spørsmål spˈœʂmˌoːl
+spørsmålet spˈœʂmˌoːlə
+stadionet stˈɑːdɪɔnə
+stavanger stɑvˈɑŋər
+stjerna stjˈæːɳɑ
+stjernene stjˈæːənə
+stjerner stjˈæːɳər
+storbritannia stˈuːrbrɪtˌɑːnɪɑ
+stort stˈuːʈ
+stundom stˈʉndɔm
+stygt stˈykt
+sveits svˈæɪts
+sverd svˈærd
+svært svˈæːʈ
+synest sˈyːnəst
+særleg sˈæːlˌeːɡ
+søknaden sˈøːknɑːdən
+søkte sˈøːktə
+sørover sˈøːrˌoːvər
+tastaturet tɑstɑtˈʉːrə
+tekne tˈeːknə
+tekstur təkstˈʉːr
+telefonen tələfˈuːnən
+temperatur təmpərɑtˈʉːr
+tidleg tˈiːdlˌeːɡ
+tilbake tɪlbˈɑːkə
+tilbod tˈɪlbˌoː
+timevis tˈiːməvˌiːs
+tjukk çˈʉk
+togstasjonen tˈoːɡstɑʃˌuːnən
+tokyo tˈoːkyʊ
+trafikken trɑfˈɪkən
+trans trˈɑːns
+tredje trˈeːdjə
+treet trˈeːə
+trombone trʊmbˈuːnə
+tromma trˈʊmɑ
+truleg trˈʉːlˌeːɡ
+tsjekkia tʃˈɛkɪɑ
+tsjekkisk tʃˈɛkɪsk
+turkmensk tʉrkmˈeːnsk
+tysdag tˈyːsdˌɑɡ
+tøm tˈœm
+ukraina ʉkrɑˈiːnɑ
+ulike ˈʉːlˌiːkə
+underviser ˈʉnərvˌiːsər
+underviste ˈʉnərvˌiːstə
+ungarsk ˈʉnɡɑʂk
+universitetet ʉnɪvəʂɪtˈeːtə
+unngå ˈʉŋɡˌoː
+unnskyld ˈʉnʃˌyl
+uroa ˈʉːrˌuːɑ
+utfordring ˈʉːtfˌɔrdrɪŋ
+utgjer ˈʉːtjˌeːr
+utruleg ʉtrˈʉːlˌeːɡ
+vakkert vˈɑkəʈ
+vanleg vˈɑːnləɡ
+vanlege vˈɑːnləɡə
+vanlegvis vˈɑnləɡvˌiːs
+vanskeleg vˈɑnskələɡ
+vel vˈɛl
+velkomne vəlkˈɔmnə
+verd vˈærd
+verdi vəɖˈiː
+verkeleg vˈærkəlˌeːɡ
+vist vˈiːst
+viste vˈiːstə
+vond vˈʊn
+vondt vˈʊnt
+vore vˈoːrə
+vorte vˈʊʈə
+vorten vˈʊʈən
+væska vˈɛskɑ
+væske vˈɛskə
+væsker vˈɛskər
+yngre ˈyŋrə
+åleine ɔlˈæɪnə
+øl ˈœl
+
+[clitics]
+og ein eit ei i på av til for som at å den det dei han ho eg du me vi er var har om med frå kan skal vil ved så men
+
+[num]
+0: null
+1: éin
+2: to
+3: tre
+4: fire
+5: fem
+6: seks
+7: sju
+8: åtte
+9: ni
+10: ti
+11: elleve
+12: tolv
+13: tretten
+14: fjorten
+15: femten
+16: seksten
+17: sytten
+18: atten
+19: nitten
+20: tjue[ >>]
+30: tretti[ >>]
+40: førti[ >>]
+50: femti[ >>]
+60: seksti[ >>]
+70: sytti[ >>]
+80: åtti[ >>]
+90: nitti[ >>]
+100: <%n< hundre[ og >>]
+1000: <%n< tusen[ >%r>]
+1000000: éin million[ >>]
+2000000: << millionar[ >>]
+1000000000: éin milliard[ >>]
+2000000000: << milliardar[ >>]
+%n
+0: null
+1: eitt
+2: =%main=
+%r
+0: null
+1: og =%main=
+100: =%main=
+
+[symbols]
+% = prosent
+& = og
++ = pluss
+= = er lik
+€ = euro
+$ = dollar
+£ = pund
+° = gradar
+@ = krøllalfa
+
+[abbrev]
+dr = doktor
+nr = nummer
+kl = klokka
+ca = sirka
+t = til
+osv = og så vidare
+bl = blant
+jf = jamfør
+fr = fru
+hr = herr
+
+[letters]
+a = ɑː
+b = beː
+c = seː
+d = deː
+e = eː
+f = ɛf
+g = ɡeː
+h = hoː
+i = iː
+j = jɔd
+k = koː
+l = ɛl
+m = ɛm
+n = ɛn
+o = uː
+p = peː
+q = kʉː
+r = ær
+s = ɛs
+t = teː
+u = ʉː
+v = veː
+w = dɔbəltveː
+x = ɛks
+y = yː
+z = sɛt

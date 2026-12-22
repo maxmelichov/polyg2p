@@ -1,0 +1,138 @@
+// Quenya (J. R. R. Tolkien), the late Noldorin pronunciation, in Tolkien's Latin spelling.
+// Sources: Wikipedia "Quenya" (consonants, clusters, vowels, diphthongs, stress, after Appendix E and Parma Eldalamberon 19); numerals
+// from languagesandnumbers.com and Wiktionary.
+// Short e o open [ɛ ɔ], long é ó close [eː oː]; ty [c], dy [ɟ], hy [ç], hw [ʍ], hl hr [ɬ r̥], qu [kw]; h before t [ç] after e i, else [x];
+// n before c g qu [ŋ]. The diaeresis only shows that a vowel is read.
+// Stress as in Latin: first of two syllables; otherwise the penult if it is heavy, else the antepenult.
+name = Quenya
+alias = quenya
+script = Latn
+status = unmeasured
+
+[classes]
+V = a e i o u á é í ó ú
+VP = a ɛ i ɔ u aː eː iː oː uː
+LP = aː eː iː oː uː
+CP = p b t d k ɡ f v θ s ç x h r̥ r ʍ w l ɬ j m n ŋ c ɟ
+
+[pre]
+ä > a
+ë > e
+ï > i
+ö > o
+ü > u
+â > á
+ê > é
+î > í
+ô > ó
+û > ú
+
+[map]
+a > a
+á > aː
+ai > ai̯
+au > au̯
+b > b
+c > k
+d > d
+dy > ɟ
+e > ɛ
+é > eː
+eu > ɛu̯
+f > f
+g > ɡ
+h > h
+h > x / _t
+h > ç / (e|i|é|í)_t
+hl > ɬ / #_
+hr > r̥ / #_
+hw > ʍ
+hy > ç
+i > i
+í > iː
+iu > ju / {*}_
+iu > ju
+j > j
+k > k
+l > l
+m > m
+n > n
+ñ > ŋ
+o > ɔ
+ó > oː
+oi > ɔi̯
+p > p
+q > kw
+qu > kw
+r > r
+s > s
+t > t
+th > θ
+ty > c
+u > u
+ú > uː
+ui > ui̯
+v > v
+w > w
+x > ks
+y > j
+z > z
+
+[post]
+n > ŋ / _(k|ɡ)
+
+[stress]
+penult / #{CP}*_
+// two syllables: the first
+initial / _(i̯|u̯)?{CP}*{VP}(i̯|u̯)?{CP}*#
+penult [aː eː iː oː uː]
+penult / _(i̯|u̯) | _{CP}{CP} | _c | _ɟ
+antepenult
+
+[clitics]
+i ar an
+
+[num]
+%main
+0: munta
+1: minë
+2: atta
+3: neldë
+4: canta
+5: lempë
+6: enquë
+7: otso
+8: tolto
+9: nertë
+10: cainen
+11: minquë
+12: yunquë
+13: nelcëa
+14: cancëa
+15: lencëa
+16: encëa
+17: occëa
+18: tolcëa
+19: nercëa
+// units before tens before hundreds: lempë yucainen 25, atta otsocainen tuxa 172
+20: [>> ]yucainen
+30: [>> ]nelcainen
+40: [>> ]cancainen
+50: [>> ]lemincainen
+60: [>> ]eneccainen
+70: [>> ]otsocainen
+80: [>> ]tolcainen
+90: [>> ]nercainen
+100: [>> ]tuxa
+200: [>> ]yutuxa
+300: [>> ]neltuxa
+400: [>> ]cantuxa
+500: [>> ]lemintuxa
+600: [>> ]enectuxa
+700: [>> ]otsotuxa
+800: [>> ]toltuxa
+900: [>> ]nertuxa
+1000: [>> ]húmë
+2000: [>> ]<< húmë
+1000000: [>> ]mindóra
+2000000: [>> ]<< mindóra

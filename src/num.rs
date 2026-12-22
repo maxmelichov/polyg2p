@@ -4,7 +4,7 @@
 //! (`ein+und+zwanzig`) so the German module can stress them as one compound.
 
 use crate::Lang;
-use crate::{fr, pt, pl, uk, tr, nl, cs, el, ro, hu, fi, sv, id, ca, ar, am, bg, da, et, hr, lt, lv, sk, sl, ti, sw, ha, zu, xh, af, rw, sn, om, hi, mr, ne, bn, pa, gu, ta, te, kn, ml, si, ko, vi, ka, hy, kk, uz, az, sq, tl, ms, eo, la, mn, be, lb};
+use crate::{fr, pt, pl, uk, tr, nl, cs, el, ro, hu, fi, sv, id, ca, ar, am, bg, da, et, hr, lt, lv, sk, sl, ti, sw, ha, zu, xh, af, rw, sn, om, hi, mr, ne, bn, pa, gu, ta, te, kn, ml, si, ko, vi, ka, hy, kk, uz, az, sq, tl, ms, eo, la, mn, be, lb, th, lo, my, km, mk, nb};
 
 /// Languages that write `,` for thousands and `.` for decimals (the rest of the table is `.` / `,`).
 fn comma_thousands(lang: Lang) -> bool {
@@ -15,13 +15,13 @@ fn comma_thousands(lang: Lang) -> bool {
         lang,
         Lang::En | Lang::Ar | Lang::ArLev | Lang::ArLb | Lang::ArSy | Lang::ArJo | Lang::ArPs | Lang::ArPsRural | Lang::ArEg | Lang::ArSaid | Lang::ArGulf | Lang::ArNajd | Lang::ArHijz | Lang::ArBh | Lang::ArOm | Lang::ArBdw | Lang::ArIq | Lang::ArYe | Lang::ArSd | Lang::ArMa | Lang::ArDz | Lang::ArTn | Lang::ArLy | Lang::Am | Lang::Ti | Lang::Sw | Lang::Ha | Lang::Zu | Lang::Xh | Lang::Sn | Lang::Om
             | Lang::Hi | Lang::Mr | Lang::Ne | Lang::Bn | Lang::Pa | Lang::Gu | Lang::Ta | Lang::Te | Lang::Kn | Lang::Ml
-            | Lang::Si | Lang::Ko | Lang::Tl | Lang::Ms | Lang::Mn
+            | Lang::Si | Lang::Ko | Lang::My | Lang::Tl | Lang::Ms | Lang::Mn | Lang::Th
     )
 }
 
-/// Indic languages also group as 12,34,567 (lakh / crore).
+/// Indic languages also group as 12,34,567 (lakh / crore); rule files with `thousands = ,` read that too.
 fn indian_grouping(lang: Lang) -> bool {
-    matches!(
+    lang.rule_file().is_some() && comma_thousands(lang) || matches!(
         lang,
         Lang::Hi | Lang::Mr | Lang::Ne | Lang::Bn | Lang::Pa | Lang::Gu | Lang::Ta | Lang::Te | Lang::Kn | Lang::Ml | Lang::Si
     )
@@ -33,8 +33,8 @@ fn digitwise_fraction(lang: Lang) -> bool {
         lang,
         Lang::Sw | Lang::Ha | Lang::Zu | Lang::Xh | Lang::Af | Lang::Rw | Lang::Sn | Lang::Om | Lang::Hi | Lang::Mr | Lang::Ne
             | Lang::Bn | Lang::Pa | Lang::Gu | Lang::Ta | Lang::Te | Lang::Kn | Lang::Ml | Lang::Si | Lang::Lb | Lang::Be
-            | Lang::Mn | Lang::La | Lang::Eo | Lang::Ms | Lang::Tl | Lang::Sq | Lang::Az | Lang::Uz | Lang::Kk | Lang::Hy
-            | Lang::Ka | Lang::Vi | Lang::Ko | Lang::Ti | Lang::Rules(_)
+            | Lang::Mn | Lang::La | Lang::Eo | Lang::Ms | Lang::Tl | Lang::Sq | Lang::Az | Lang::Uz | Lang::Kk | Lang::Hy | Lang::Hyw
+            | Lang::Ka | Lang::Vi | Lang::My | Lang::Km | Lang::Ko | Lang::Ti | Lang::Th | Lang::Lo | Lang::Rules(_)
     )
 }
 
@@ -42,7 +42,9 @@ fn digitwise_fraction(lang: Lang) -> bool {
 /// en uses `,` for thousands and `.` for decimals; es/it/de the reverse. A single
 /// separator followed by exactly three digits is read as a thousands separator.
 fn parse(s: &str, lang: Lang) -> Option<(u128, Option<String>)> {
-    let (thou, dec) = if comma_thousands(lang) { (',', '.') } else { ('.', ',') };
+    // Kinyarwanda text groups thousands with either sign: 24.000, 9,000
+    let rw_comma = lang == Lang::Rw && s.split(',').skip(1).all(|g| g.len() == 3) && s.contains(',') && !s.contains('.') && !s.starts_with('0');
+    let (thou, dec) = if comma_thousands(lang) || rw_comma { (',', '.') } else { ('.', ',') };
     let mut int_part = String::new();
     let mut frac: Option<String> = None;
     let groups: Vec<&str> = s.split(|c| c == thou || c == '\u{202F}' || c == '\u{00A0}' || c == '\'').collect();
@@ -142,6 +144,12 @@ pub fn expand(tok: &str, lang: Lang, prev: &str, next: &str, out: &mut Vec<Strin
             Lang::Sv if matches!(next.to_lowercase().as_str(), "miljon" | "miljard") => {
                 if let Some(last) = out[start..].last_mut().filter(|w| *w == "ett") {
                     *last = "en".into();
+                }
+            }
+            // neuter nouns: `1 år` is ett år
+            Lang::Nb if matches!(next.to_lowercase().as_str(), "år" | "barn" | "hus" | "kilo" | "minutt" | "sekund" | "døgn" | "poeng" | "mål" | "eksemplar" | "stykk" | "tonn" | "tilfelle" | "land" | "sted") => {
+                if let Some(last) = out[start..].last_mut().filter(|w| *w == "en") {
+                    *last = "ett".into();
                 }
             }
             _ => {}
@@ -256,7 +264,7 @@ fn expand_plain(tok: &str, lang: Lang, _prev: &str, next: &str, out: &mut Vec<St
             Lang::De => "Komma",
             Lang::Ru => "запятая",
             Lang::Fr => fr::DECIMAL,
-            Lang::Pt => pt::DECIMAL,
+            Lang::Pt | Lang::PtPt => pt::DECIMAL,
             Lang::Pl => pl::DECIMAL,
             Lang::Uk => uk::DECIMAL,
             Lang::Tr => tr::DECIMAL,
@@ -273,9 +281,11 @@ fn expand_plain(tok: &str, lang: Lang, _prev: &str, next: &str, out: &mut Vec<St
             Lang::Am => am::DECIMAL,
             Lang::Bg => bg::DECIMAL,
             Lang::Da => da::DECIMAL,
+            Lang::Nb => nb::DECIMAL,
             Lang::Et => et::DECIMAL,
-            Lang::Hr => hr::DECIMAL,
+            Lang::Hr | Lang::Sr | Lang::Bs => hr::DECIMAL,
             Lang::Lt => lt::DECIMAL,
+            Lang::Mk => mk::DECIMAL,
             Lang::Lv => lv::DECIMAL,
             Lang::Sk => sk::DECIMAL,
             Lang::Sl => sl::DECIMAL,
@@ -311,12 +321,16 @@ fn expand_plain(tok: &str, lang: Lang, _prev: &str, next: &str, out: &mut Vec<St
             Lang::Uz => uz::DECIMAL,
             Lang::Kk => kk::DECIMAL,
             Lang::Rules(i) => crate::ruleset::entry(i).rules().decimal,
-            Lang::Hy => hy::DECIMAL,
+            Lang::Hy | Lang::Hyw => hy::DECIMAL,
             Lang::Ka => ka::DECIMAL,
-            Lang::Vi => vi::DECIMAL,
+            Lang::Vi | Lang::ViSouth | Lang::ViCentral => vi::DECIMAL,
+            Lang::Th => th::DECIMAL,
+            Lang::Lo => lo::DECIMAL,
+            Lang::My => my::DECIMAL,
+            Lang::Km => km::DECIMAL,
             Lang::Ko => ko::DECIMAL,
-            // Japanese numbers are read sentence by sentence in ja.rs
-            Lang::Ja => "",
+            // Japanese and Chinese numbers are read sentence by sentence (ja.rs, zh_text.rs)
+            Lang::Ja | Lang::Zh | Lang::ZhTw | Lang::Yue => "",
         }
         .to_string());
         // English and Amharic read the fraction digit by digit
@@ -388,9 +402,12 @@ pub fn symbol(c: char, lang: Lang) -> Option<&'static str> {
         (Lang::Am, _) => return am::symbol(c),
         (Lang::Bg, _) => return bg::symbol(c),
         (Lang::Da, _) => return da::symbol(c),
+        (Lang::Nb, _) => return nb::symbol(c),
         (Lang::Et, _) => return et::symbol(c),
         (Lang::Hr, _) => return hr::symbol(c),
+        (Lang::Sr | Lang::Bs, _) => return hr::symbol_sr(c),
         (Lang::Lt, _) => return lt::symbol(c),
+        (Lang::Mk, _) => return mk::symbol(c),
         (Lang::Lv, _) => return lv::symbol(c),
         (Lang::Sk, _) => return sk::symbol(c),
         (Lang::Sl, _) => return sl::symbol(c),
@@ -426,9 +443,13 @@ pub fn symbol(c: char, lang: Lang) -> Option<&'static str> {
         (Lang::Uz, _) => return uz::symbol(c),
         (Lang::Kk, _) => return kk::symbol(c),
         (Lang::Rules(i), _) => return crate::ruleset::entry(i).rules().symbol(c),
-        (Lang::Hy, _) => return hy::symbol(c),
+        (Lang::Hy | Lang::Hyw, _) => return hy::symbol(c),
         (Lang::Ka, _) => return ka::symbol(c),
         (Lang::Vi, _) => return vi::symbol(c),
+        (Lang::Th, _) => return th::symbol(c),
+        (Lang::Lo, _) => return lo::symbol(c),
+        (Lang::My, _) => return my::symbol(c),
+        (Lang::Km, _) => return km::symbol(c),
         (Lang::Ko, _) => return ko::symbol(c),
         _ => return None,
     })
@@ -468,6 +489,20 @@ fn year(n: u128, lang: Lang) -> Option<Vec<String>> {
         // Danish, Swedish and Dutch count the hundreds of 1100-1999: nitten hundrede og nioghalvtreds,
         // nittonhundra femtionio, negentienhonderd negenenvijftig; Afrikaans too (negentienhonderd vyf en negentig),
         // and Luxembourgish (nonzéng honnert fënnefannonzeg)
+        // Norwegian: nitten åttifire, nitten null fem, nitten hundre
+        Lang::Nb if (1100..=1999).contains(&n) => {
+            let mut v = cardinal(n / 100, lang);
+            match n % 100 {
+                0 => v.push("hundre".into()),
+                lo => {
+                    if lo < 10 {
+                        v.push("null".into());
+                    }
+                    v.extend(cardinal(lo, lang));
+                }
+            }
+            Some(v)
+        }
         Lang::Da | Lang::Sv | Lang::Nl | Lang::Af | Lang::Lb if (1100..=1999).contains(&n) => {
             let hi = n / 100;
             let lo = n % 100;
@@ -497,7 +532,7 @@ pub fn cardinal(n: u128, lang: Lang) -> Vec<String> {
         Lang::Tr | Lang::Ro => 1_000_000_000_000_000_000_000,
         Lang::Id | Lang::Sw | Lang::Ha | Lang::Af => 1_000_000_000_000_000_000,
         Lang::Zu | Lang::Xh | Lang::Sn | Lang::Om => 1_000_000_000,
-        Lang::Sk | Lang::Et | Lang::Lv | Lang::Sl => 1_000_000_000_000,
+        Lang::Sk | Lang::Et | Lang::Lv | Lang::Sl | Lang::Hr | Lang::Sr | Lang::Bs | Lang::Mk | Lang::Bg | Lang::Lt => 1_000_000_000_000,
         Lang::Uk => 1_000_000_000_000_000,
         _ => u128::MAX,
     };
@@ -512,7 +547,7 @@ pub fn cardinal(n: u128, lang: Lang) -> Vec<String> {
         // Russian text never reaches this module (ru.rs normalizes its own numbers)
         Lang::Ru => en_card(n),
         Lang::Fr => fr::cardinal(n),
-        Lang::Pt => pt::cardinal(n),
+        Lang::Pt | Lang::PtPt => pt::cardinal(n),
         Lang::Pl => pl::cardinal(n),
         Lang::Uk => uk::cardinal(n),
         Lang::Tr => tr::cardinal(n),
@@ -529,9 +564,13 @@ pub fn cardinal(n: u128, lang: Lang) -> Vec<String> {
         Lang::Am => am::cardinal(n),
         Lang::Bg => bg::cardinal(n),
         Lang::Da => da::cardinal(n),
+        Lang::Nb => nb::cardinal(n),
         Lang::Et => et::cardinal(n),
         Lang::Hr => hr::cardinal(n),
+        Lang::Sr => hr::cardinal_sr(n),
+        Lang::Bs => hr::cardinal_bs(n),
         Lang::Lt => lt::cardinal(n),
+        Lang::Mk => mk::cardinal(n),
         Lang::Lv => lv::cardinal(n),
         Lang::Sk => sk::cardinal(n),
         Lang::Sl => sl::cardinal(n),
@@ -566,11 +605,15 @@ pub fn cardinal(n: u128, lang: Lang) -> Vec<String> {
         Lang::Az => az::cardinal(n),
         Lang::Uz => uz::cardinal(n),
         Lang::Kk => kk::cardinal(n),
-        Lang::Hy => hy::cardinal(n),
+        Lang::Hy | Lang::Hyw => hy::cardinal(n),
         Lang::Ka => ka::cardinal(n),
-        Lang::Vi => vi::cardinal(n),
+        Lang::Vi | Lang::ViSouth | Lang::ViCentral => vi::cardinal(n),
+        Lang::Th => th::cardinal(n),
+        Lang::Lo => lo::cardinal(n),
+        Lang::My => my::cardinal(n),
+        Lang::Km => km::cardinal(n),
         Lang::Ko => ko::cardinal(n),
-        Lang::Ja => Vec::new(),
+        Lang::Ja | Lang::Zh | Lang::ZhTw | Lang::Yue => Vec::new(),
         Lang::Rules(i) => crate::ruleset::entry(i).rules().cardinal(n),
     }
 }
@@ -902,7 +945,8 @@ mod tests {
     fn long_numbers_do_not_panic() {
         let langs = [
             Lang::En, Lang::EnGb, Lang::Es, Lang::EsLa, Lang::It, Lang::De, Lang::Fr, Lang::Pt, Lang::Pl, Lang::Uk,
-            Lang::Tr, Lang::Nl, Lang::Cs, Lang::El, Lang::Ro, Lang::Hu, Lang::Fi, Lang::Sv, Lang::Id, Lang::Ca, Lang::Ar, Lang::Sk, Lang::Et, Lang::Lv, Lang::Da, Lang::Sl,
+            Lang::Tr, Lang::Nl, Lang::Cs, Lang::El, Lang::Ro, Lang::Hu, Lang::Fi, Lang::Sv, Lang::Id, Lang::Ca, Lang::Ar, Lang::Sk, Lang::Et, Lang::Lv, Lang::Da, Lang::Nb, Lang::Sl,
+            Lang::Bg, Lang::Hr, Lang::Sr, Lang::Bs, Lang::Mk, Lang::Lt,
         ];
         for lang in langs {
             for len in 1..=40usize {

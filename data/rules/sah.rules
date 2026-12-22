@@ -1,0 +1,191 @@
+// Yakut (Sakha, standard), Cyrillic. Written from published descriptions:
+// en.wikipedia.org/wiki/Yakut_language (Krueger 1962, Stachowski & Menz 1998, Pakendorf & Stapert 2020 cited there).
+// The spelling is close to the sounds: length and the diphthongs иэ үө ыа уо are written. Not shown: the nasal glide of a few
+// words written with й, and the final stress. Letters в ж з ф ц ш щ е ё ю я belong to Russian loans.
+name = Yakut
+alias = sakha sah-ru
+script = Cyrl
+gold = sah_cyrl_broad sah_cyrl_narrow
+decimal = бүтүн
+minus = минус
+
+[text]
+// 21-с, 1-кы: the number is read as an ordinal, its ending is not read twice
+с > ссс / {digit}-_~{letter}
+кы > ссс / {digit}-_~{letter}
+
+[classes]
+L = а о у ы э и ө ү е ё ю я
+CC = б в г ҕ д ж з й к л м н ҥ п р с һ т ф х ц ч ш щ ъ ь
+
+[pre]
+ссс > 0 / #_#
+// the Latin h typed for һ
+h > һ
+
+[map]
+а > a
+аа > aː
+б > b
+в > v
+г > ɡ
+ҕ > ʁ
+д > d
+дь > d͡ʑ
+ддь > d͡ʑd͡ʑ
+е > e
+е > je / #_ | {L}_ | [ъь]_
+ё > jo
+ё > o / {CC}_
+ж > ʒ
+з > z
+и > i
+ии > iː
+иэ > ie̯
+й > j
+к > k
+л > l
+ль > lʲ
+м > m
+н > n
+нь > ɲ
+ннь > ɲɲ
+ҥ > ŋ
+о > o
+оо > oː
+ө > ø
+өө > øː
+п > p
+// a flap, a trill at the end of a word
+р > ɾ
+р > r / _#
+с > s
+һ > h
+т > t
+у > u
+уу > uː
+уо > uo̯
+ү > y
+үү > yː
+үө > yø̯
+ф > f
+х > χ
+ц > t͡s
+ч > t͡ʃ
+ш > ʃ
+щ > ɕː
+ъ > 0
+ы > ɯ
+ыы > ɯː
+ыа > ɯa̯
+ь > 0
+э > e
+ээ > eː
+ю > ju
+ю > u / {CC}_
+я > ja
+я > a / {CC}_
+
+[stress]
+mono = yes
+-3 / _{*}*t͡sija#
+final
+
+[clitics]
+уонна даҕаны да эрэ
+
+[symbols]
+% = бырыһыан
+& = уонна
++ = плюс
+= = тэҥ
+€ = евро
+$ = доллар
+£ = фунт
+₽ = солкуобай
+° = кыраадыс
+№ = нүөмэр
+
+[units]
+км = килэмиэтир
+м = миэтэрэ
+см = сантиметр
+мм = миллиметр
+кг = киилэ
+г = грамм
+л = лиитэрэ
+га = гектар
+т = туонна
+
+[num]
+%cardinal
+0: ноль
+1: биир
+2: икки
+3: үс
+4: түөрт
+5: биэс
+6: алта
+7: сэттэ
+8: аҕыс
+9: тоҕус
+10: уон[ >>]
+20: сүүрбэ[ >>]
+30: отут[ >>]
+40: түөрт уон[ >>]
+50: биэс уон[ >>]
+60: алта уон[ >>]
+70: сэттэ уон[ >>]
+80: аҕыс уон[ >>]
+90: тоҕус уон[ >>]
+100: сүүс[ >>]
+200: << сүүс[ >>]
+1000: тыһыынча[ >>]
+2000: << тыһыынча[ >>]
+1000000: << мөлүйүөн[ >>]
+1000000000: << миллиард[ >>]
+1000000000000: << триллион[ >>]
+%ordinal
+0: нолус
+1: бастакы
+2: иккис
+3: үһүс
+4: төрдүс
+5: бэһис
+6: алтыс
+7: сэттис
+8: ахсыс
+9: тохсус
+10: онус
+11: уон >%%rest>
+20: сүүрбэһис
+21: сүүрбэ >%%rest>
+30: отутус
+31: отут >%%rest>
+40: түөрт уонус
+41: түөрт уон >%%rest>
+50: биэс уонус
+51: биэс уон >%%rest>
+60: алта уонус
+61: алта уон >%%rest>
+70: сэттэ уонус
+71: сэттэ уон >%%rest>
+80: аҕыс уонус
+81: аҕыс уон >%%rest>
+90: тоҕус уонус
+91: тоҕус уон >%%rest>
+100: сүүһүс
+101: сүүс >%%rest>
+200: <%cardinal< сүүһүс
+201: <%cardinal< сүүс >%%rest>
+1000: тыһыынчыс
+1001: тыһыынча >%%rest>
+2000: <%cardinal< тыһыынчыс
+2001: <%cardinal< тыһыынча >%%rest>
+1000000: <%cardinal< мөлүйүөнүс
+1000001: <%cardinal< мөлүйүөн >%%rest>
+1000000000: <%cardinal< миллиардыс
+1000000001: <%cardinal< миллиард >%%rest>
+%%rest
+1: биирис
+2: =%ordinal=

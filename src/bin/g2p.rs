@@ -53,6 +53,35 @@ fn ja_main(mode: &str, args: &[String]) {
     }
 }
 
+/// `g2p zh-pinyin|zh-tw-pinyin|yue-jyutping [--data DIR] [--lexical]`: readings of each line, a space between
+/// syllables and ` / ` between words; Mandarin after tone sandhi unless `--lexical`.
+/// `g2p zh-segment`: words with their dictionary readings (the input of tools/train_zh_ctx.py).
+fn chinese_main(mode: &str, args: &[String]) {
+    let data = args.iter().position(|a| a == "--data").and_then(|i| args.get(i + 1)).map(std::path::PathBuf::from).or_else(|| std::env::var_os("POLYG2P_DATA").map(std::path::PathBuf::from));
+    let lexical = args.iter().any(|a| a == "--lexical");
+    let g = polyg2p::G2p::new(data.as_deref());
+    let lang = match mode {
+        "yue-jyutping" => polyg2p::Lang::Yue,
+        "zh-tw-pinyin" => polyg2p::Lang::ZhTw,
+        _ => polyg2p::Lang::Zh,
+    };
+    if let Some(why) = g.missing_data(lang) {
+        eprintln!("g2p: {why}");
+        std::process::exit(2)
+    }
+    let mut out = BufWriter::new(io::stdout().lock());
+    for line in io::stdin().lock().split(b'\n') {
+        let line = String::from_utf8_lossy(&line.unwrap()).trim_end_matches('\r').to_string();
+        let r = match (g.mandarin_status(), g.cantonese_status()) {
+            (_, Ok(y)) if lang == polyg2p::Lang::Yue => y.jyutping(&polyg2p::text_pass(&line, lang), true),
+            (Ok(z), _) if mode == "zh-segment" => z.segmented(&line),
+            (Ok(z), _) => z.pinyin(&polyg2p::text_pass(&line, lang), lang == polyg2p::Lang::ZhTw, !lexical, true),
+            _ => String::new(),
+        };
+        writeln!(out, "{r}").unwrap();
+    }
+}
+
 /// `g2p rules-check CODE...`: the errors of the rule files (all of them without a code), exit 1 when there are any.
 /// `g2p rules-trace CODE WORD...`: every step of a word through the rules. `g2p rules-phones CODE`: the phones the
 /// file can write. `g2p rules-list`: code, script and name of every rule-file language.
@@ -76,6 +105,8 @@ fn rules_main(mode: &str, args: &[String]) {
                 }
                 if !e.rules().has_numbers() {
                     println!("{}: note: no [num] section, numbers are not read", e.code);
+                } else if e.rules().cardinal(0).is_empty() {
+                    println!("{}: note: no word for 0", e.code);
                 }
             }
             std::process::exit(i32::from(bad))
@@ -99,6 +130,9 @@ fn rules_main(mode: &str, args: &[String]) {
 
 fn main() {
     let args: Vec<String> = std::env::args().collect();
+    if let Some(m @ ("zh-pinyin" | "zh-tw-pinyin" | "yue-jyutping" | "zh-segment")) = args.get(1).map(String::as_str) {
+        return chinese_main(m, &args);
+    }
     if let Some(m) = args.get(1).filter(|m| m.starts_with("rules-")) {
         return rules_main(m, &args[2..]);
     }
@@ -140,8 +174,9 @@ fn main() {
         eprintln!("g2p: no ru_accents.lex in the data folder (--data DIR or POLYG2P_DATA): Russian stress is guessed by suffix rules and is often wrong");
     }
     let g = polyg2p::G2p::new(data.as_deref());
-    if lang == polyg2p::Lang::Ja && !args.iter().any(|a| a == "--text") {
-        japanese_or_exit(&g);
+    if let Some(why) = g.missing_data(lang).filter(|_| !args.iter().any(|a| a == "--text")) {
+        eprintln!("g2p: {why} (--data DIR or POLYG2P_DATA)");
+        std::process::exit(2)
     }
     // --text: the pre-tokenizer written-text pass only, no phonemes (see `polyg2p::text_pass`)
     let text_only = args.iter().any(|a| a == "--text");

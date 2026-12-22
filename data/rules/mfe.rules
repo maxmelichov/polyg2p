@@ -1,0 +1,161 @@
+// Mauritian Creole in the Lortograf Kreol Morisien (2011), one letter or digraph for one sound.
+// Letter values written from general knowledge, no description opened; checked against the dev part of mfe_latn_broad and
+// mfe_latn_narrow. Number words: Omniglot "Mauritian Creole".
+// an on en in are nasal vowels before a consonant or at the end; a doubled n is an oral vowel + n. r is ʁ before a vowel and
+// lengthens the vowel before it elsewhere. ch j are tʃ dʒ. Stress is final.
+name = Mauritian Creole
+alias = mfe-mu morisien
+status = indicative
+script = Latn
+gold = mfe_latn_broad mfe_latn_narrow
+decimal = virgil
+minus = mwins
+
+[classes]
+V = a e i o u ou y w é
+C = b c d f g h j k l m n p q r s t v x z
+
+[map]
+a > a
+aa > aː
+an > ɑ̃ / _{C} | _#
+ann > an
+ay > aj
+ai > aj
+aw > aw
+b > b
+c > k
+ch > t͡ʃ
+d > d
+e > e
+é > e
+en > ɛ̃ / _{C} | _#
+enn > ɛn
+f > f
+g > ɡ
+h > h
+i > i
+i > j / _[aeou]
+in > ɛ̃ / _{C} | _#
+inn > in
+j > d͡ʒ
+k > k
+kh > k
+l > l
+ll > l
+m > m
+mm > m
+n > n
+gn > ɲ / _#
+gn > ɲ / _{V}
+ang > aŋ / _#
+ing > iŋ / _#
+ong > oŋ / _#
+ung > uŋ / _#
+o > o
+on > ɔ̃ / _{C} | _#
+onn > on
+ou > u
+p > p
+ph > f
+q > k
+r > ʁ
+r > ː / {V}_{C} | {V}_#
+rr > ʁ
+s > s
+sh > ʃ
+t > t
+th > t
+u > u
+v > v
+w > w
+x > ks
+y > j
+y > i / {C}_# | {C}_{C}
+z > z
+' > 0
+
+[post]
+e > ɛ / _ː
+eː > ɛː
+
+[stress]
+final
+
+[words]
+enn ɛn
+ena enˈa
+gagn ɡˈɑ̃ɲ
+gagne ɡɑ̃ɲˈe
+
+[clitics]
+mo to so nou zot li enn ek ki dan pou ar par lor la bann pa ti pe si me a
+
+[num]
+0: zero
+1: enn
+2: de
+3: trwa
+4: kat
+5: sink
+6: sis
+7: set
+8: wit
+9: nef
+10: dis
+11: onz
+12: douz
+13: trez
+14: katorz
+15: kinz
+16: sez
+17: diset
+18: dizwit
+19: diznef
+20: vin
+21: vinteenn
+22: vinn>>
+28: vintwit
+29: vintnef
+30: trant
+31: tranteenn
+32: trann>>
+38: trantwit
+39: trantnef
+40: karant
+41: karanteenn
+42: karann>>
+48: karantwit
+49: karantnef
+50: sinkant
+51: sinkanteenn
+52: sinkann>>
+58: sinkantwit
+59: sinkantnef
+60: swasant
+61: swasanteenn
+62: swasann>>
+68: swasantwit
+69: swasantnef
+70/60: swasann>>
+80: katrovin
+81/80: katrovin >>
+100: san[ >>]
+200: << san[ >>]
+1000: mil[ >>]
+2000: << mil[ >>]
+1000000: enn milion[ >>]
+2000000: << milion[ >>]
+1000000000: enn miliar[ >>]
+2000000000: << miliar[ >>]
+
+[symbols]
+% = poursan
+& = ek
++ = plis
+€ = ero
+$ = dolar
+£ = liv
+@ = arobaz
+° = degre
+= = egal

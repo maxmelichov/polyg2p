@@ -1,0 +1,140 @@
+// Dhivehi (Maldivian), the Malé standard, Thaana.
+// Sources: en.wikipedia.org Maldivian_language and Thaana (read 2026-12-22): sounds, the prenasalised stops, the
+// dotted letters. އް and the stress are checked only on the dev part of the gold (which has no stress). Number
+// words: omniglot.com, and C. Reynolds and B. Cain in E. Chan, "Numeral Systems of the World's Languages" for the
+// decimal 60 to 90; 31 and up are put together as tens and units. އަދި and ޑޮލަރު as in the UDHR and Wiktionary.
+// Every vowel is written. What needs a rule: a letter without a vowel sign or sukun is a short nasal before its stop (ކަނޑު kaɳɖu, written
+// with a full nasal, as for Sinhala); އް before
+// a consonant is its length and ʔ at the end of a word; އ is only the carrier of a vowel. The dotted letters of Arabic
+// words keep their Arabic value.
+name = Dhivehi
+alias = div dhivehi maldivian dv-mv
+script = Thaa
+gold = div_thaa_broad
+
+[classes]
+C = ހ ށ ނ ރ ބ ޅ ކ ވ މ ފ ދ ތ ލ ގ ޏ ސ ޑ ޒ ޓ ޔ ޕ ޖ ޗ ޘ ޙ ޚ ޛ ޜ ޝ ޞ ޟ ޠ ޡ ޢ ޣ ޤ ޥ
+P = h ʂ n ɾ b ɭ k ʋ m f d t l ɡ ɲ s ɖ z ʈ j p d͡ʒ t͡ʃ θ ħ x ð ʒ ʃ sˤ dˤ tˤ ðˤ ʕ ɣ q w
+V = a aː i iː u uː e eː o oː
+S = ަ ާ ި ީ ު ޫ ެ ޭ ޮ ޯ ް
+
+[map]
+އ > 0
+އް > Q
+ަ > a
+ާ > aː
+ި > i
+ީ > iː
+ު > u
+ޫ > uː
+ެ > e
+ޭ > eː
+ޮ > o
+ޯ > oː
+ް > 0
+ނ > m / _ބ
+ނ > ɳ / _ޑ
+ނ > ŋ / _ގ
+ޱ > ɳ
+ﷲ > allaːh
+{C} > {P}
+
+[post]
+// އް is the length of the next consonant
+Q{P} > {P}{P}
+Q > ʔ
+t͡ʃ > t / _t͡ʃ
+d͡ʒ > d / _d͡ʒ
+
+[stress]
+initial
+
+[abbrev]
+ޑރ = ޑޮކްޓަރ
+
+[num]
+%main
+0: ސުމެއް
+1: އެކެއް
+2: ދޭއް
+3: ތިނެއް
+4: ހަތަރެއް
+5: ފަހެއް
+6: ހައެއް
+7: ހަތެއް
+8: އަށެއް
+9: ނުވައެއް
+10: ދިހައެއް
+11: އެގާރަ
+12: ބާރަ
+13: ތޭރަ
+14: ސާދަ
+15: ފަނަރަ
+16: ސޯޅަ
+17: ސަތާރަ
+18: އަށާރަ
+19: ނަވާރަ
+20: ވިހި
+21: އެކާވީސް
+22: ބާވީސް
+23: ތޭވީސް
+24: ސައުވީސް
+25: ފަންސަވީސް
+26: ސައްބީސް
+27: ހަތާވީސް
+28: އަށާވީސް
+29: ނަވާވީސް
+30: ތިރީސް[ >>]
+40: ސާޅީސް[ >>]
+50: ފަންސާސް[ >>]
+60: ފަސްދޮޅަސް[ >>]
+70: ހައިއްދިހަ[ >>]
+80: އައްޑިހަ[ >>]
+90: ނުވަދިހަ[ >>]
+100: ސަތޭކަ[ >>]
+200: ދުއިސައްތަ[ >>]
+300: <%m<ސަތޭކަ[ >>]
+1000: <%m<ހާސް[ >>]
+100000: <%m<ލައްކަ[ >>]
+%m
+1: އެއް
+2: ދެ
+3: ތިން
+4: ހަތަރު
+5: ފަސް
+6: ހަ
+7: ހަތް
+8: އަށް
+9: ނުވަ
+10: ދިހަ
+11: އެގާރަ
+12: ބާރަ
+13: ތޭރަ
+14: ސާދަ
+15: ފަނަރަ
+16: ސޯޅަ
+17: ސަތާރަ
+18: އަށާރަ
+19: ނަވާރަ
+20: ވިހި
+21: އެކާވީސް
+22: ބާވީސް
+23: ތޭވީސް
+24: ސައުވީސް
+25: ފަންސަވީސް
+26: ސައްބީސް
+27: ހަތާވީސް
+28: އަށާވީސް
+29: ނަވާވީސް
+30: ތިރީސް[ >>]
+40: ސާޅީސް[ >>]
+50: ފަންސާސް[ >>]
+60: ފަސްދޮޅަސް[ >>]
+70: ހައިއްދިހަ[ >>]
+80: އައްޑިހަ[ >>]
+90: ނުވަދިހަ[ >>]
+100: ސަތޭކަ[ >>]
+
+[symbols]
+& = އަދި
+$ = ޑޮލަރު

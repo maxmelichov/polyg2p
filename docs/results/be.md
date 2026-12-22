@@ -1,22 +1,44 @@
 # Belarusian (`be`)
 
-Rules only (`src/be.rs`), Cyrillic script (narkamaŭka). Soft consonants before е ё ю я і ь, hard `ж ч ш ц р`,
+Rules (`src/be.rs`) and a compiled-in stress model, Cyrillic script (narkamaŭka). Soft consonants before е ё ю я і ь, hard `ж ч ш ц р`,
 `дз`/`дж` affricates, *dzekanne*/*cekanne* (`дзень` dzʲɛnʲ), `г` `ɣ` (soft before a soft vowel), `ґ` `ɡ`, `ў`
 `w`, iotation, regressive voicing assimilation (в does not trigger it) and final devoicing, з/с taking
 the place of a following ж ш ч дж, softness assimilation before a soft л н с з ц, geminates (`жыццё`).
 Notation is the broad Wiktionary one (`a ɛ i ɨ`, `ɣ x ɫ`, `ʐ ʂ`), not espeak's: espeak's `be` voice
 ships without its dictionary and writes `ɑ` and a retroflex `ɭ`.
 
-## What the module does not do: akanne and jakanne without a stress mark
+## Stress and akanne (2026-12-22)
 
-The spelling does not mark stress and no free Belarusian stress lexicon is built in. A word is
-therefore read **as spelled** (о `o`, е `ɛ`, no stress mark) unless it has one vowel or an explicit
-stress mark (U+0301 over the vowel, or `ё`): only then are *akanne* (unstressed о -> `a`) and *jakanne*
-(unstressed е -> `ʲi`) applied and the stress mark written. Reducing on a guessed (penultimate) stress was
-tried first and scored 56% against the gold; reading as spelled scored 81% before the other fixes. For a
-real Belarusian voice this is the main gap: text without marks is read with the wrong vowels in
-unstressed о/е/я syllables, and a stress source (an accented lexicon, `uk.rs`-style ending statistics
-from Wiktionary accents, or a trained stress model) is the missing part.
+Belarusian spelling writes *akanne* and *jakanne* (вада́ / во́ды, зямля́ / зе́млі), so an unstressed о е э that is still written
+keeps its vowel; earlier versions reduced it again. What the spelling leaves out is the stress. It comes from, in order: an explicit
+mark (U+0301), `ё`, a single written `о` in a word of up to three vowels, 193 hand-written frequent words (`STRESS_TABLE`), and a
+character n-gram classifier with an exception list (`data/be_stress.bin`, 2.2 MB, compiled in), converted from the Belarusian
+accentor of silero-stress (MIT, see `NOTICE`) by `tools/stress_ngram_export.py`.
+
+New reading rules: infinitive or finite form of вучыць / вучыцца and similar pairs after a governing verb, рукі / бацькі / музыкі by
+context; prepositions voice, soften and assimilate with the next word (`з татам` s tˈatam); не, без -> `nʲa`, `bʲas` before a first
+stressed syllable; і -> `ɨ` after a hard consonant; -сцк- -> `sk`; hushers before ц and in -шся; `ґ` in the listed roots.
+
+`tools/stress_eval.py` counts words of two or more vowels whose stressed vowel is right. Every set was cut by sha256 of the item
+(one fifth = test) before it was read; the sets are CC BY-SA or LGPL and used for evaluation only.
+
+| set | part | n | before | after | espeak-ng |
+|---|---|---|---|---|---|
+| running text (Malinauka, alex73/benchmarks-stress-bel) | dev | 17 167 | 2.3 % | **96.9 %** | 47.7 % |
+| running text (Malinauka, alex73/benchmarks-stress-bel) | test | 4 207 | 2.5 % | **96.3 %** | 48.1 % |
+| homograph sentences (Common Voice part of the same) | dev | 2 275 | 0.0 % | **90.9 %** | 46.8 % |
+| homograph sentences (Common Voice part of the same) | test | 589 | 0.0 % | **88.0 %** | 48.9 % |
+| BelG2P transcriptions, stress of the unmarked word | dev | 8 026 | 1.7 % | **98.1 %** | 33.0 % |
+| BelG2P transcriptions, stress of the unmarked word | test | 2 115 | 2.5 % | **98.0 %** | 33.6 % |
+| BelG2P transcriptions, segments | dev | 8 159 | 88.7 % | **91.7 %** | - |
+| BelG2P transcriptions, segments | test | 2 151 | 88.3 % | **91.2 %** | - |
+| GrammarDB forms | dev | 80 673 | - | **99.6 %** | - |
+| GrammarDB forms | test | 21 007 | - | **98.2 %** | - |
+
+Weighted by how often the forms occur in Common Voice text, GrammarDB forms are right on 99.5 % of the dev tokens but only 92.4 % of the test
+tokens: the hand-written table of frequent words was corrected while looking at dev, so the lower number is the one to trust.
+
+Before this change words outside a small table got no stress mark; "before" is the share that table covered.
 
 ## Accuracy vs Wiktionary (WikiPron `bel_cyrl_narrow.tsv`)
 
@@ -31,3 +53,17 @@ inconsistent reduction (many entries are written unreduced), so it does not test
 
 Treat the numbers as "reading as spelled, with the consonant rules right", not as the accuracy of a
 spoken Belarusian reading.
+
+## Numbers in running text (2026-12-22)
+
+`src/slavic_num.rs` gives a number the case and gender of its sentence: `2 хвіліны` дзве хвіліны, `каля 10 метраў` каля дзесяці метраў, `5 мая` пятага мая, `3-га` трэцяга. Preposition, noun ending, month, year
+and century words decide; units, thousands and millions are written out before the number is read. The gender comes from an ending table (`data/num_gender.tsv`).
+
+Benchmark: Tatoeba and Common Voice sentences with spelled-out numerals, the numerals rewritten as digits; right = the digits are read exactly as
+the writer spelled them (for espeak-ng: as espeak-ng reads the spelled-out sentence). Cut by sha256 of the sentence before
+scoring; test was scored once. The ending table was learned without the test sentences.
+
+| set | part | n | before | after | espeak-ng |
+|---|---|---|---|---|---|
+| spelled-out numerals | dev | 4 000 | 70.3 % | **91.5 %** | 60.4 % |
+| spelled-out numerals | test | 1 000 | 71.3 % | **89.7 %** | 60.3 % |

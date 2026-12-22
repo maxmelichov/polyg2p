@@ -1,0 +1,260 @@
+// Yoruba (standard, Nigeria). Tone-marked spelling to phones and tones.
+// The letter values were written first and then checked against Wikipedia "Yoruba language" (phonology); no grammar was opened.
+// The spelling writes the three tones (acute high, grave low, unmarked mid) and vowel quality (dot below). Text typed
+// without marks is read with mid tones and plain e o s: nothing is guessed.
+// Tone letters follow the vowel: ˥ high, ˧ mid, ˩ low.
+name = Yoruba
+alias = yor yo-ng
+script = Latn
+gold = yor_latn_broad
+decimal = ààmì
+minus = òdì
+range = sí
+unit_first = yes
+thousands = ,
+
+[classes]
+// plain vowel letters, then the same with acute, grave, macron; n is syllabic when it carries a tone mark
+P = a e ẹ i o ọ u n m
+P1 = á é ẹ́ í ó ọ́ ú ń ḿ
+P3 = à è ẹ̀ ì ò ọ̀ ù ǹ m̀
+P2 = ā ē ẹ̄ ī ō ọ̄ ū n̄ m̄
+V = a e ẹ i o ọ u
+// letters with a nasal counterpart
+NV = a ẹ i ọ u
+NP = ã ɛ̃ ĩ ɔ̃ ũ
+// the vowels that are nasal after m, and after n
+NM = i ọ u
+NMP = ĩ ɔ̃ ũ
+NN = a i u
+NNP = ã ĩ ũ
+T = 1 2 3
+C = b c d f g h j k l m n p q r s ṣ t v w x y z
+TL = ˥ ˧ ˩
+VP = a e ɛ i o ɔ u ã ɛ̃ ĩ ɔ̃ ũ m̩ n̩ ŋ̩
+
+[pre]
+// other ways to type the dot below
+e̩ > ẹ
+o̩ > ọ
+s̩ > ṣ
+// a tone mark becomes a digit after its letter: 1 high, 2 mid, 3 low
+{P1} > {P}1
+{P3} > {P}3
+{P2} > {P}2
+ǎ > a31
+ě > e31
+ǐ > i31
+ǒ > o31
+ǔ > u31
+â > a13
+ê > e13
+î > i13
+ô > o13
+û > u13
+́ > 1
+̀ > 3
+̄ > 2
+̌ > 31
+̂ > 13
+
+[map]
+1 > ˥
+2 > ˧
+3 > ˩
+a > a
+e > e
+ẹ > ɛ
+i > i
+o > o
+ọ > ɔ
+u > u
+// a vowel is nasal before a syllable-final n, and after m n
+{NV} > {NP} / _{T}*n# | _{T}*n{C}
+{NM} > {NMP} / m_
+{NN} > {NNP} / n_
+n > 0 / {NV}{T}*_#  | {NV}{T}*_{C}
+// syllabic nasals: with a tone mark, or before a consonant where no nasal vowel can be meant
+n > ŋ̩ / _{T}(g|k|p|w|h) | #_(g|k|p|w|h) | [eo]{T}*_(g|k|p|w|h)
+n > m̩ / _{T}(b|m|f) | #_(b|m|f) | [eo]{T}*_(b|m|f)
+n > n̩ / _{T} | #_{C} | [eo]{T}*_{C}
+m > m̩ / _{T} | _{C}
+m > m
+n > n
+b > b
+c > t͡ʃ
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+gb > ɡ͡b
+h > h
+j > d͡ʒ
+k > k
+kp > k͡p
+l > l
+p > k͡p
+q > k
+r > ɾ
+s > s
+ṣ > ʃ
+sh > ʃ
+ṣh > ʃ
+t > t
+v > v
+w > w
+x > ks
+y > j
+// names: Italy, Germany
+y > i / {C}_#
+z > z
+
+[post]
+// a nasal vowel stays nasal through a doubled letter: náà, ibòmíì
+a > ã / ã{TL}_
+i > ĩ / ĩ{TL}_
+ɔ > ɔ̃ / ɔ̃{TL}_
+u > ũ / ũ{TL}_
+// no mark: mid tone
+0 > ˧ / {VP}_~{TL}
+
+[stress]
+none
+
+[num]
+%yo
+// the traditional count: 21-24 are 20 + n, 25-29 are 30 - n, each ten its own word
+0: òdo
+1: ọ̀kan
+2: èjì
+3: ẹ̀ta
+4: ẹ̀rin
+5: àrún
+6: ẹ̀fà
+7: èje
+8: ẹ̀jọ
+9: ẹ̀sán
+10: ẹ̀wá
+11: ọ̀kànlá
+12: èjìlá
+13: ẹ̀tàlá
+14: ẹ̀rìnlá
+15: ẹ̀ẹ́dógún
+16: >%less>lógún
+20: ogún
+21: >%more>lógún
+25: >%less>lọ́gbọ̀n
+30: ọgbọ̀n
+31: >%more>lọ́gbọ̀n
+35: >%less>lógójì
+40: ogójì
+41: >%more>lógójì
+45: >%less>láàádọ́ta
+50: àádọ́ta
+51: >%more>láàádọ́ta
+55: >%less>lọ́gọ́ta
+60: ọgọ́ta
+61: >%more>lọ́gọ́ta
+65: >%less>láàádọ́rin
+70: àádọ́rin
+71: >%more>láàádọ́rin
+75: >%less>lọ́gọ́rin
+80: ọgọ́rin
+81: >%more>lọ́gọ́rin
+85: >%less>láàádọ́rùn-ún
+90: àádọ́rùn-ún
+91: >%more>láàádọ́rùn-ún
+95: >%less>lọ́gọ́rùn-ún
+100: ọgọ́rùn-ún[ ó lé >>]
+200: igba[ ó lé >>]
+300: ọ̀ọ́dúnrún[ ó lé >>]
+400: irinwó[ ó lé >>]
+500: ẹ̀ẹ́dẹ́gbẹ̀ta[ ó lé >>]
+600: ẹgbẹ̀ta[ ó lé >>]
+700: ẹ̀ẹ́dẹ́gbẹ̀rin[ ó lé >>]
+800: ẹgbẹ̀rin[ ó lé >>]
+900: ẹ̀ẹ́dẹ́gbẹ̀rún[ ó lé >>]
+1000: ẹgbẹ̀rún[ ó lé >>]
+2000: ẹgbẹ̀rún <%after<[ ó lé >>]
+1000000: mílíọ̀nù <%after<[ ó lé >>]
+1000000000: bílíọ̀nù <%after<[ ó lé >>]
+%more
+1: ọ̀kànlé
+2: èjìlé
+3: ẹ̀tàlé
+4: ẹ̀rìnlé
+%less
+5: àrúndín
+6: ẹ̀rìndín
+7: ẹ̀tàdín
+8: èjìdín
+9: ọ̀kàndín
+%after
+1: kan
+2: méjì
+3: mẹ́ta
+4: mẹ́rin
+5: márùn-ún
+6: mẹ́fà
+7: méje
+8: mẹ́jọ
+9: mẹ́sàn-án
+10: mẹ́wàá
+11: mọ́kànlá
+12: méjìlá
+13: mẹ́tàlá
+14: mẹ́rìnlá
+15: mẹ́ẹ̀ẹ́dógún
+16: =%yo=
+
+[symbols]
+% = nínú ọgọ́rùn-ún
+$ = dọ́là
+€ = yúrò
+£ = pọ́nùn
+& = àti
++ = pẹ̀lú
+° = ìwọ̀n
+= = dọ́gba
+
+[abbrev]
+abbl = àti bẹ́ẹ̀ bẹ́ẹ̀ lọ
+dr = dókítà
+dkt = dókítà
+
+[letters]
+// the English names as they are said in Yoruba
+a = e˥
+b = bi˥
+c = si˥
+d = di˥
+e = i˥
+f = ɛ˥fu˩
+g = d͡ʒi˥
+h = e˥t͡ʃi˩
+i = a˥i˩
+j = d͡ʒe˥
+k = ke˥
+l = ɛ˥li˩
+m = ɛ˥mu˩
+n = ɛ˥ni˩
+o = o˥
+p = pi˥
+q = kju˥
+r = a˥
+s = ɛ˥si˩
+t = ti˥
+u = ju˥
+v = fi˥
+w = dɔ˥biju˩
+x = ɛ˥ksi˩
+y = wa˥i˩
+z = se˥di˩
+
+[units]
+km = kìlómítà
+m = mítà
+cm = sẹ̀ntímítà
+mm = mìlímítà
+kg = kílógíráàmù
+km/h = kìlómítà ní wákàtí kan

@@ -1,0 +1,187 @@
+// Old Spanish (Castilian, 13th-15th century) in the spelling of the manuscripts and of the usual editions.
+// Letter values and number words written from general knowledge, no source opened; checked against the dev part of
+// osp_latn_broad.
+// Six sibilants: c ç t͡s, z d͡z, s ss s, -s- z, x ʃ, j g+e,i ʒ; v and the consonant u are β, b is b; ll ʎ, nn ñ ɲ, ch t͡ʃ.
+// f is kept (before rr, l and ue it was never lost). Stress as in Modern Spanish: penult after a vowel, n or s, else last.
+name = Old Spanish
+alias = spa-old
+script = Latn
+gold = osp_latn_broad
+decimal = coma
+minus = menos
+
+[classes]
+V = a e i o u y á é í ó ú ý
+C = b c ç d f g h j k l m n ñ p q r s t v x z
+F = e i é í y
+D = b d g l m n r v
+K = p b t d k ɡ f β s z ʃ ʒ t͡s d͡z t͡ʃ m n ɲ l ʎ ɾ r h j w
+
+[map]
+a > a
+á > ˈa
+b > b
+bb > b
+c > k
+c > t͡s / _{F}
+cc > k
+cc > t͡s / _{F}
+ch > t͡ʃ
+ch > k / _[lr] | _erub
+ç > t͡s
+çç > t͡s
+d > d
+dd > d
+e > e
+é > ˈe
+f > f
+f > h / #_[aeioáéíó]                       // popular words; learned words keep f
+f > h / #_u{C}
+g > ɡ
+g > ʒ / _{F}
+gg > ʒ / _{F}
+gu > ɡ / _[eéií]
+gu > ɡw / _[aáoó]
+h > 0
+hu > w / #_[eé]
+h > h / #_ed
+hi > j / #_[eé]
+i > i
+i > j / {C}_[aáeéoóuú] | #_[eé]
+i > ʒ / [aeoáéó]_{V} | #_[aou]
+i > j / [aeoáéó]_
+í > ˈi
+ia > ja / [oa]r_# | c_# | ç_# | es_# | [oa]r_s# | c_s# | es_s#   // gloria, gracia, eglesia
+ia > ˈia / _# | _s#                       // imperfects and -ia nouns: auia, sennoria, malanconia
+io > ˈio / er_# | or_# | #{C}_# | #{C}_s# // poderio, sennorio, rio, mio
+j > ʒ
+j > i / {C}_{C} | #_{C}
+k > k
+l > l
+ll > ʎ
+ll > l / _#
+m > m
+mm > m
+n > n
+ñ > ɲ
+nn > ɲ
+o > o
+ó > ˈo
+p > p
+pp > p
+ph > f
+q > k
+qu > k / _[eéií]
+qu > kw / _[aáoó]
+r > ɾ
+r > r / #_ | [nls]_
+rr > r
+s > s
+s > z / {V}_{V} | _{D}
+ss > s
+sc > st͡s / _{F}
+t > t
+tt > t
+th > t
+u > u
+u > β / {V}_{V} | {V}[lr]_[aioáíó] | #_{V} | {V}_r{V}
+uu > β / {V}_{V} | [i]_
+u > w / {C}_[aáeéoó]
+u > w / [aáeéoó]_
+ú > ˈu
+v > β
+v > u / #_{C} | {C}_{C}
+w > w
+x > ʃ
+x > ks / e_[cp]
+y > i / {C}_{C} | {C}_# | #_{C}
+y > j
+y > i / #_#
+ý > ˈi
+z > d͡z
+' > 0
+
+[post]
+n > m / _[pbβ]
+n > ŋ / _[kɡ]
+β > w / _[td]
+
+[stress]
+penult / _{K}+[aeiou][ns]?#
+penult / _[aeiou][ns]?#
+last
+
+[words]
+e e
+et e
+y i
+non nˈon
+falso fˈalso
+fin fˈin
+mugier muʒˈeɾ
+mugieres muʒˈeɾes
+fiesta fjˈesta
+dio djˈo
+vio βjˈo
+murio muɾjˈo
+salio saljˈo
+partio paɾtjˈo
+
+[clitics]
+el la lo los las un a e et o de del en con por que se me te le les su sus mi mis tu tus al ni si ca
+
+[num]
+0: nada
+1: uno
+2: dos
+3: tres
+4: quatro
+5: çinco
+6: seis
+7: siete
+8: ocho
+9: nueve
+10: diez
+11: onze
+12: doze
+13: treze
+14: catorze
+15: quinze
+16: diez e >>
+20: veínte
+21: veínte e >>
+30: treínta
+31: treínta e >>
+40: quarenta
+41: quarenta e >>
+50: çinquenta
+51: çinquenta e >>
+60: sessenta
+61: sessenta e >>
+70: setenta
+71: setenta e >>
+80: ochenta
+81: ochenta e >>
+90: noventa
+91: noventa e >>
+100: çient
+101: çiento e >>
+200: dozientos[ e >>]
+300: trezientos[ e >>]
+400: quatroçientos[ e >>]
+500: quinientos[ e >>]
+600: seisçientos[ e >>]
+700: seteçientos[ e >>]
+800: ochoçientos[ e >>]
+900: noveçientos[ e >>]
+1000: mill[ e >>]
+2000: << mill[ e >>]
+1000000: un cuento[ e >>]
+2000000: << cuentos[ e >>]
+1000000000: mill cuentos[ e >>]
+2000000000: << mill cuentos[ e >>]
+
+[symbols]
+% = por çiento
+& = e
++ = e mas

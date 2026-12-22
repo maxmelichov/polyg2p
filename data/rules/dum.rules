@@ -1,0 +1,204 @@
+// Middle Dutch (Flemish and Brabantian literary language, 13th to 15th century).
+// Letter values and number words written from general knowledge, no source opened; checked against the dev part of
+// dum_latn_broad and wikt_dum.
+// What the spelling does not show, and what this file does:
+// - vowels in open syllables are long (beter, maken, over), i u in closed syllables are [ɪ ʏ]
+// - ij and i in open syllables are [iː], not yet diphthongs; ui uy uu ue are [yː], oe is [uə], ie [iə]
+// - v z are written f s at the end of a word, s before a vowel is [z]; sc sch is [sk] ([sx] later)
+// - unstressed e is [ə]
+name = Middle Dutch
+alias = middle-dutch
+script = Latn
+gold = dum_latn_broad wikt_dum
+minus = min
+
+[classes]
+V = a e i o u y ë ā ē ī ō ū
+C = b c d f g h j k l m n p q r s t v w x z
+PV = a aː ɛ ɛː e eː ə i iː ɪ ɔ ɔː o oː u uː y yː ʏ øː
+PC = b d ɣ x f h j k l m n ŋ p r s t v w z ʃ
+VD = b d ɣ v z ɡ
+
+[pre]
+[âáàä] > ā
+[êéè] > ē
+[îíï] > ī
+[ôóò] > ō
+[ûúü] > ū
+y > ij / {C}_ | #_{C} | {C}_#
+y > i / [aeou]_
+gh > g
+ck > k / {C}_ | _{C} | _#
+ck > kk / {V}_{V}
+dt > t
+th > t
+ngh > ng
+uu > w / #_[aeio] | {V}_[aeio]
+vv > w
+aa > ae
+// the clitic forms
+' > 0
+’ > 0
+
+[map]
+a > a
+a > aː / _{C}{V} | _# | _ch{V}
+a > a / _x
+ā > aː
+ae > aː
+ai > aː i̯
+aeu > a u̯
+au > a u̯
+aeuw > a u̯ w
+auw > a u̯ w
+b > b
+b > p / _#
+c > k
+c > s / _[eiīy]
+ch > x
+cch > x x
+ck > k k
+d > d
+d > t / _#
+e > ɛ
+e > e / _n{C} | _nn | _m{C} | _mm | _ng | _l{C} | _ll
+e > ə / #(g|b|t)_{C}+(ae|oe|ie|ee|oo|ou|ei|ij|ue|eu|ui|uu) | #(g|b)_(bl|br|cl|cr|kl|kr|dr|gr|gl|pl|pr|sl|sm|sn|sp|scr|tr|vl|vr|wr|kn|cn){V} | #v_r{C}+{V}
+e > ɛː / #(ver|ont|be|ge|ont|her){C}+_{C}(e|en|et|es|er|ene|ende)#
+e > ə / #(g|b|t)_{C}{V}{C}+{V} | {V}{C}+_{C}{V}
+e > ɛː / _{C}{V}
+e > ə / {V}{C}+_ | {V}{C}+_{C}+ | #(g|b)_{C}{V}
+e > ə / {V}[eiou]_#
+e > ə / #ont{C}*_
+e > ɛː / #(g|b)_(v|n|t|d|k|r)(e|en|er|et|ec)#
+e > eː / #{C}_# | #{C}{C}_#
+e > ə / #(d|t|n)_#
+ē > eː
+ee > eː
+eeu > e u̯
+eeuw > e u̯ w
+eu > øː
+euw > e u̯ w
+ei > ɛ i̯
+eij > ɛ i̯
+f > f
+g > ɣ
+gg > ɡ ɡ
+g > x / _#
+gu > ɣ / _[ei]
+ng > ŋ ɡ
+ng > ŋ k / _#
+nk > ŋ k
+nc > ŋ k / _# | _[aoukt]
+h > h
+i > ɪ
+i > iː / _{C}{V} | _# | #cr_sch | _ch{V}
+i > ə / {V}{C}+_[cg]h?# | {V}{C}+_[cg]he?
+i > iː / l_ke | l_kh
+ī > iː
+ie > i ə̯
+ie > i ə / {V}{C}+_#
+ieu > i u̯
+iew > i u̯ w
+ij > iː
+ije > iː ə
+j > j
+i > j / #_[aou] | {V}_{V}
+k > k
+kk > k k
+l > l
+m > m
+n > n
+o > ɔ
+o > ɔː / _{C}{V} | _ch{V}
+o > o / _m | _n | _l{C}
+o > ɔː / _[mn][aeio]
+o > oː / _#
+ō > oː
+oo > oː
+oi > oː i̯
+oe > u ə̯
+oei > u i̯
+oey > u i̯
+oeu > u ə̯
+ou > ɔ u̯
+ouw > ɔ u̯ w
+p > p
+ph > f
+q > k
+qu > k w
+r > r
+s > s
+s > z / #_{V} | {V}_{V} | [nlr]_{V}
+sch > s x
+sch > s x / {V}_#
+sc > s k
+sc > s / _[ei]
+ss > s s
+t > t
+u > ʏ
+u > yː / _{C}{V} | _#
+ū > yː
+ue > yː
+ue > øː / _{C}{V}
+ui > yː
+uu > yː
+uw > y w
+v > v
+v > f / _#
+w > w
+x > k s
+z > z
+
+[stress]
+2 / #(ɣə|bə|ɛr|vər|ɔnt|tə){PC}+_{*}*{PC}
+initial
+
+[words]
+een ən
+eenen ˈeːnən
+die di
+si zi
+so zoː
+is ɪs
+es ɛs
+
+[clitics]
+die de dat den der des een ende in van te ic hi si so es is met op om
+
+[num]
+0: niet
+1: een
+2: twee
+3: drie
+4: viere
+5: vive
+6: sesse
+7: sevene
+8: achte
+9: negene
+10: tiene
+11: elleve
+12: twaleve
+13: dertiene
+14: viertiene
+15: vijftiene
+16: sestiene
+17: seventiene
+18: achtiene
+19: negentiene
+20: [>> ende ]twintich
+30: [>> ende ]dertich
+40: [>> ende ]viertich
+50: [>> ende ]vijftich
+60: [>> ende ]sestich
+70: [>> ende ]tseventich
+80: [>> ende ]tachtich
+90: [>> ende ]tnegentich
+100: hondert[ ende >>]
+200: << hondert[ ende >>]
+1000: dusent[ ende >>]
+2000: << dusent[ ende >>]
+
+[symbols]
+& = ende
++ = ende

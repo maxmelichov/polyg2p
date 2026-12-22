@@ -1,0 +1,90 @@
+// Kazakh in Arabic letters (töte jazu, the alphabet of 1924 in the form used in China). Letters and the hamza rule from
+// en.wikipedia.org/wiki/Kazakh_alphabets (table, sample text). The words are respelled in Cyrillic and read by kk.
+// ا و ۇ ى stand for а о ұ ы and also for ә ө ү і: a hamza before the word marks the front vowels, unless the word has ە گ ك,
+// which show it already; ق ع stand beside back vowels. ا for ә has
+// no sign of its own beside ە گ ك, so it is guessed from the next syllable.
+// ي is й beside a vowel and и elsewhere; يا يۋ are я ю.
+name = Kazakh (Arabic)
+alias = kaz-arab kk-cn
+script = Arab
+status = unmeasured
+spelling_of = kk
+
+[text]
+، > ,
+؛ > ;
+؟ > \?
+
+[classes]
+// letters of a word, and the same without the back consonants ق ع
+X = ц щ ә ө ү і ا ب ۆ گ ع د ە ج ز ي ك ق ل م ن ڭ و پ ر س ت ۋ ۇ ف ح خ ھ چ ش ى
+NQ = ц щ ә ө ү і ا ب ۆ گ د ە ج ز ي ك ل م ن ڭ و پ ر س ت ۋ ۇ ف ح خ ھ چ ش ى
+NV = ц щ ي ۋ ب ۆ گ د ج ز ك ل م ن ڭ پ ر س ت ف ح خ ھ چ ش
+CC = ц щ ب ۆ گ ع د ج ز ك ق ل م ن ڭ پ ر س ت ف ح خ ھ چ ش
+VV = а ا ە و ۇ ى ә ө ү і
+
+[pre]
+// other codes of the same letters
+ک > ك
+ی > ي
+ه > ە
+ۃ > ە
+ء > ٴ
+ٔ > ٴ
+ئ > ٸ
+ٵ > ә
+ٶ > ө
+ٷ > ү
+ٸ > і
+// ا in the first syllable of a word that ە گ ك show as front is ә (سالەم сәлем, دارىگەر дәрігер), not in таңертең, рахмет and
+// before the ending мен бен пен
+تاڭەر > таңер / #_
+قازىر > қазір / #_
+احمەت > ахмет
+راقمەت > рақмет
+ا > а / #{NV}*_{NQ}*[مبپ]ەن#
+ا > ә / #ٴ{NQ}*_{NQ}*# | #{NV}*_{NV}*ە | #{NV}*_{NV}*ى{NQ}*[ەگك] | #{NV}*_{NV}*[گك]ى
+و > ө / #ٴ{X}*_ | #{NV}*_{NV}*ە | #{NV}*[گك]{NV}*_{NV}*# | #{NV}*_{NV}*[گك]{NV}*#
+و > ө / #{NV}*_{NV}*ى{NQ}*[ەگك] | #{NV}*_{NV}*[گك]ى | #{NV}*[گك]_{NV}*ى
+ۇ > ү / #ٴ{NQ}*_ | #{NQ}*_{NQ}*[ەگك] | [ەگك]{NQ}*_
+ى > і / #ٴ{X}*_ | #{NV}*_{NQ}*[ەگك] | #{NV}*[گك]{NV}*_
+// a later ى follows the vowel before it
+ى >> і / [ەәөүі]{NV}*_ | [ەәөүі]ي_
+ٴ > 0
+شش > щ
+تس > ц
+يا > ия / {CC}_
+يۋ > ию / {CC}_
+يا > я
+يۋ > ю
+ي > й / {VV}_ | #_{VV}
+ي > и
+ا > а
+ب > б
+ۆ > в
+گ > г
+ع > ғ
+د > д
+ە > е
+ج > ж
+ز > з
+ك > к
+ق > қ
+ل > л
+م > м
+ن > н
+ڭ > ң
+و > о
+پ > п
+ر > р
+س > с
+ت > т
+ۋ > у
+ۇ > ұ
+ف > ф
+ح > х
+خ > х
+ھ > һ
+چ > ч
+ش > ш
+ى > ы

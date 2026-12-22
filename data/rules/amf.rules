@@ -1,0 +1,237 @@
+// Hamer (Hamer-Banna, southern Ethiopia), Latin orthography with an acute for the high tone.
+// Source: Wikipedia "Hamer language".
+// An acute marks the high tone (˥); text without it is read without tone. A word that begins with a vowel begins with ʔ.
+name = Hamer
+alias = hamar amf-et
+script = Latn
+gold = wikt_amf
+
+[classes]
+V = a e ɛ i o ɔ u
+C = b ɓ c cʼ d ɗ f g h j k l m n p q r s sh t tʼ ts w x y z
+
+[pre]
+[’'‘`] > ʼ
+[âǎ] > á
+ɛ̂ > ɛ́
+ɔ̂ > ɔ́
+[êě] > é
+[îǐ] > í
+[ôǒ] > ó
+[ûǔ] > ú
+
+[map]
+// both halves of á + i u are high; a word of one syllable is high and is written without the mark
+ái > a˥i˥
+ái > ʔa˥i˥ / #_
+áu > a˥u˥
+áu > ʔa˥u˥ / #_
+éi > e˥i˥
+éi > ʔe˥i˥ / #_
+éu > e˥u˥
+éu > ʔe˥u˥ / #_
+ói > o˥i˥
+ói > ʔo˥i˥ / #_
+óu > o˥u˥
+óu > ʔo˥u˥ / #_
+a > a˥ / #{C}_{C}*#
+a > ʔa˥ / #_{C}*#
+aa > aː˥ / #{C}_{C}*#
+aa > ʔaː˥ / #_{C}*#
+e > e˥ / #{C}_{C}*#
+e > ʔe˥ / #_{C}*#
+ee > eː˥ / #{C}_{C}*#
+ee > ʔeː˥ / #_{C}*#
+ɛ > ɛ˥ / #{C}_{C}*#
+ɛ > ʔɛ˥ / #_{C}*#
+ɛɛ > ɛː˥ / #{C}_{C}*#
+ɛɛ > ʔɛː˥ / #_{C}*#
+i > i˥ / #{C}_{C}*#
+i > ʔi˥ / #_{C}*#
+ii > iː˥ / #{C}_{C}*#
+ii > ʔiː˥ / #_{C}*#
+o > o˥ / #{C}_{C}*#
+o > ʔo˥ / #_{C}*#
+oo > oː˥ / #{C}_{C}*#
+oo > ʔoː˥ / #_{C}*#
+ɔ > ɔ˥ / #{C}_{C}*#
+ɔ > ʔɔ˥ / #_{C}*#
+ɔɔ > ɔː˥ / #{C}_{C}*#
+ɔɔ > ʔɔː˥ / #_{C}*#
+u > u˥ / #{C}_{C}*#
+u > ʔu˥ / #_{C}*#
+uu > uː˥ / #{C}_{C}*#
+uu > ʔuː˥ / #_{C}*#
+a > a
+a > ʔa / #_ | -_
+á > a˥
+á > ʔa˥ / #_ | -_
+aa > aː
+aa > ʔaː / #_ | -_
+áa > aː˥
+áa > ʔaː˥ / #_ | -_
+aá > aː˥
+aá > ʔaː˥ / #_ | -_
+áá > aː˥
+áá > ʔaː˥ / #_ | -_
+e > e
+e > ʔe / #_ | -_
+é > e˥
+é > ʔe˥ / #_ | -_
+ee > eː
+ee > ʔeː / #_ | -_
+ée > eː˥
+ée > ʔeː˥ / #_ | -_
+eé > eː˥
+eé > ʔeː˥ / #_ | -_
+éé > eː˥
+éé > ʔeː˥ / #_ | -_
+ɛ > ɛ
+ɛ > ʔɛ / #_ | -_
+ɛ́ > ɛ˥
+ɛ́ > ʔɛ˥ / #_ | -_
+ɛɛ > ɛː
+ɛɛ > ʔɛː / #_ | -_
+ɛ́ɛ > ɛː˥
+ɛ́ɛ > ʔɛː˥ / #_ | -_
+ɛɛ́ > ɛː˥
+ɛɛ́ > ʔɛː˥ / #_ | -_
+ɛ́ɛ́ > ɛː˥
+ɛ́ɛ́ > ʔɛː˥ / #_ | -_
+i > i
+i > ʔi / #_ | -_
+í > i˥
+í > ʔi˥ / #_ | -_
+ii > iː
+ii > ʔiː / #_ | -_
+íi > iː˥
+íi > ʔiː˥ / #_ | -_
+ií > iː˥
+ií > ʔiː˥ / #_ | -_
+íí > iː˥
+íí > ʔiː˥ / #_ | -_
+o > o
+o > ʔo / #_ | -_
+ó > o˥
+ó > ʔo˥ / #_ | -_
+oo > oː
+oo > ʔoː / #_ | -_
+óo > oː˥
+óo > ʔoː˥ / #_ | -_
+oó > oː˥
+oó > ʔoː˥ / #_ | -_
+óó > oː˥
+óó > ʔoː˥ / #_ | -_
+ɔ > ɔ
+ɔ > ʔɔ / #_ | -_
+ɔ́ > ɔ˥
+ɔ́ > ʔɔ˥ / #_ | -_
+ɔɔ > ɔː
+ɔɔ > ʔɔː / #_ | -_
+ɔ́ɔ > ɔː˥
+ɔ́ɔ > ʔɔː˥ / #_ | -_
+ɔɔ́ > ɔː˥
+ɔɔ́ > ʔɔː˥ / #_ | -_
+ɔ́ɔ́ > ɔː˥
+ɔ́ɔ́ > ʔɔː˥ / #_ | -_
+u > u
+u > ʔu / #_ | -_
+ú > u˥
+ú > ʔu˥ / #_ | -_
+uu > uː
+uu > ʔuː / #_ | -_
+úu > uː˥
+úu > ʔuː˥ / #_ | -_
+uú > uː˥
+uú > ʔuː˥ / #_ | -_
+úú > uː˥
+úú > ʔuː˥ / #_ | -_
+b > b
+ɓ > ɓ
+c > tʃ
+cʼ > tʃʼ
+d > d
+ɗ > ɗ
+f > f
+g > ɡ
+ɠ > ɠ
+h > h
+j > dʒ
+k > k
+l > l
+m > m
+n > n
+ɲ > ɲ
+p > p
+q > qʼ
+r > r
+s > s
+sh > ʃ
+t > t
+tʼ > tʼ
+ts > ts
+w > w
+x > x
+y > j
+z > z
+ʔ > ʔ
+ʼ > ʔ
+v > v
+n > ŋ / _[gk]
+ny > ɲ
+- > 0
+bb > bː
+ɓɓ > ɓː
+cc > tʃː
+dd > dː
+ɗɗ > ɗː
+ff > fː
+gg > ɡː
+ɠɠ > ɠː
+jj > dʒː
+kk > kː
+ll > lː
+mm > mː
+nn > nː
+ɲɲ > ɲː
+pp > pː
+qq > qʼː
+rr > rː
+ss > sː
+tt > tː
+ww > wː
+xx > xː
+yy > jː
+zz > zː
+
+[stress]
+none
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt
+

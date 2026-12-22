@@ -1,0 +1,133 @@
+// Zhuang, Standard (Wuming-based Northern Zhuang) in the Latin orthography of 1982.
+// Source: Wikipedia "Standard Zhuang" (letters, tones, checked syllables). The spelling says everything but the
+// syllable cuts: tones are the last letter of the syllable (z j x q h), or p t k / b d g in stopped syllables.
+// Not in the spelling: new loans and names from Chinese (Gveilinz, denva) are said with the high rising tone ˧˥ where
+// no tone letter is written; they are read with the ˨˦ of native words here (24 and 35, the largest group of errors
+// on dev). Tone sandhi is not modelled.
+// Numbers: 0 to 10 are Wikipedia's table, 11 and 12 the month names of CLDR (za.xml). No source for larger numerals was
+// opened, so 13 and above are read digit by digit. The words for & and $ are CLDR's.
+name = Zhuang
+alias = zha zhuang ccx
+script = Latn
+gold = zha_latn_broad
+thousands = ,
+
+[classes]
+V = a e i o u w
+ON = mb nd by gy gv ny my ngv ng b m f v d n l g c y s r h
+CODA = m n ng p t k b d g i u
+T = z j x q
+
+[pre]
+' > .
+// syllables begin with the consonant before a vowel (the longest one: mb gv ny ng); z j x q only ever end one
+// oe ie ue we need a final: doeg-yinx, dien-gan; and ng-v, not the rare onset ngv
+0 > . / (oe|ie|ue|we)(g|n)_y{V}
+0 > . / (oe|ie|ue|we|ae)n_d{V}
+0 > . / (oe|ie|ue|we)n_g{V}
+0 > . / (oe|ie|ue|we|ae)m_b{V}
+0 > . / {V}ng_(v|y){V}
+0 > . / ae(n|m)_y{V}
+{ON} > .{ON} / _{V}
+{T} > {T}. / _{V}
+.. > .
+// the syllable mark also at both ends
+0 > . / #_
+0 > . / _#
+.. > .
+.. > .
+. > .ʔ / _{V}
+// tone numbers: 1 unmarked; stopped syllables 3 (short vowel) and 5 (long) for p t k, 6 for b d g
+0 > 1 / (m|n|ng|{V})_.
+p > p3 / (ae|oe|i|u|w)_.
+t > t3 / (ae|oe|i|u|w)_.
+k > k3 / (ae|oe|i|u|w)_.
+p > p5 / _.
+t > t5 / _.
+k > k5 / _.
+b > p6 / _.
+d > t6 / _.
+g > k6 / {V}_.
+
+[map]
+. > 0
+1 > ˨˦
+z > ˧˩
+j > ˥
+3 > ˥
+x > ˦˨
+q > ˧˥
+5 > ˧˥
+h > ˧
+6 > ˧
+h > h / ._
+b > p
+by > pʲ
+mb > ɓ
+m > m
+my > mʲ
+f > f
+v > β
+d > t
+nd > ɗ
+n > n
+l > l
+g > k
+gy > kʲ
+gv > kʷ
+ng > ŋ
+ngv > ŋʷ
+ny > ɲ
+c > ɕ
+y > j
+s > θ
+r > ɣ
+ʔ > ʔ
+p > p
+t > t
+k > k
+// a e o ie ue we are long before a final, ae oe i u w short
+a > a
+a > aː / _{CODA}
+ae > ai
+ae > a / _{CODA}
+e > e
+e > eː / _(m|n|ng|p|t|k|u)
+o > o
+o > oː / _(m|n|ng|p|t|k|i)
+oe > o
+i > i
+ie > iː
+u > u
+u > uː / _i
+ue > uː
+w > ɯ
+w > ɯː / _i
+we > ɯː
+
+[stress]
+none
+
+[num]
+%cardinal
+0: lingz;
+1: it;
+2: ngeih;
+3: sam;
+4: seiq;
+5: haj;
+6: roek;
+7: caet;
+8: bet;
+9: gouj;
+10: cib;
+11: cib'it;
+12: cibngeih;
+13: =%%digits=;
+%%digits
+0: =%cardinal=;
+10: << >>;
+
+[symbols]
+& = caeuq
+$ = meijyenz

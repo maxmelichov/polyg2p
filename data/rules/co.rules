@@ -1,0 +1,224 @@
+// Corsican, northern (Cismontane) spelling and pronunciation without the regional voicing of single stops.
+// Sources: Wikipedia "Corsican language" and "Help:IPA/Corsican". Number words from general knowledge.
+// chj is c, ghj ɟ, gli ʎ, gn ɲ, sgi ʒ, double letters are long. Not shown by the spelling: the quality of e o (stressed o is
+// open but before -re -ne nt mb ss tt, stressed e closed but before rr and rC, the rest closed) and the antepenult stress, taken from the ending (-ulu, -icu, -ici, -imu).
+// Between vowels northern speakers voice p t c to b d ɡ (capu kˈabu); this is regional and not written.
+name = Corsican
+alias = cos co-fr
+script = Latn
+gold = cos_latn_broad
+decimal = vìrgula
+minus = menu
+status = indicative
+
+[classes]
+V = a e i o u à è é ì ò ù ï ü
+C = b c d f g h j k l m n p q r s t v x z
+F = i e ì è é
+K = p pː b bː t tː d dː ɖː k kː ɡ ɡː c cː ɟ ɟː f fː v vː s sː z ʃ ʒ t͡s t͡sː d͡z t͡ʃ t͡ʃː d͡ʒ d͡ʒː m mː n nː ŋ ɲ l lː ʎ r rː ɾ j w
+A = a o u e à ò ù è é
+
+[pre]
+logia > logìa / _#
+lugia > lugìa / _#
+
+[map]
+a > a
+à > ˈa
+b > b
+bb > bː
+c > k
+cc > kː
+c > t͡ʃ / _{F}
+ci > t͡ʃ / _{A}
+cc > t͡ʃː / _{F}
+cci > t͡ʃː / _{A}
+ch > k
+cch > kː
+chj > c
+cchj > cː
+d > d
+dd > dː
+ddh > ɖː
+e > e
+è > ˈɛ
+é > ˈe
+f > f
+ff > fː
+g > ɡ
+gg > ɡː
+g > d͡ʒ / _{F}
+gi > d͡ʒ / _{A}
+gg > d͡ʒː / _{F}
+ggi > d͡ʒː / _{A}
+gh > ɡ
+ggh > ɡː
+ghj > ɟ
+gghj > ɟː
+gli > ʎ / _{V}
+gn > ɲ
+gu > ɡw / _{A}
+h > 0
+i > i
+i > j / {C}_{A}{C} | {C}_[uo]# | #_{A}
+i > j / [aeouàèòù]_{V} | [aouàòù]_
+ì > ˈi
+ï > i
+j > j
+k > k
+l > l
+ll > lː
+m > m
+mm > mː
+n > n
+nn > nː
+o > o
+ò > ˈɔ
+p > p
+pp > pː
+qu > kw
+cu > kw / _[aeoàèò]
+cqu > kːw
+r > ɾ
+r > r / #_ | _{C} | [lns]_ | _#
+rr > rː
+s > s
+s > z / {V}_{V} | _[bdgmnvlr]
+ss > sː
+sc > ʃ / _{F}
+sc > ʃː / {V}_{F}
+sci > ʃ / _{A}
+sci > ʃː / {V}_{A}
+sg > ʒ / _{F}
+sgi > ʒ / _{A}
+t > t
+tt > tː
+u > u
+u > w / [aeoàèò]_
+ù > ˈu
+v > v
+vv > vː
+w > w
+x > ks
+y > i
+z > d͡z / #_ | {V}_{V}
+z > t͡s
+zz > t͡sː
+' > 0
+’ > 0
+
+[post]
+n > ŋ / _[kɡ]
+n > m / _[pb]
+
+[stress]
+antepenult / _~j{K}+u(l|ɾ)[uai]#           // anghjulu, isula (figliulu keeps the penult)
+antepenult / _{K}+ik[uaiɛ]#               // musica, publicu
+antepenult / _{K}+it͡ʃ[iɛ]#
+antepenult / _{K}+im[uaiɛ]#               // ultimu
+antepenult / _{K}+et͡ʃ[iɛ]#               // dodeci
+antepenult / _{K}+enu#                    // third person plural: nascenu, facenu
+penult
+
+[final]
+ˈe > ˈɛ / _(rː|r{K}) | #b?_lː
+ˈo > ˈɔ / _~(ɾe|ne|n[tdt͡s]|m[pb]|lp|sː|tː|n[ei])
+
+[words]
+terrenu terːˈɛnu
+terranu terːˈanu
+eranu ˈɛɾanu
+libaru lˈibaɾu
+libara lˈibaɾa
+libari lˈibaɾi
+numeru nˈumeɾu
+numeri nˈumeɾi
+amicu amˈiku
+amica amˈika
+amichi amˈiki
+anticu antˈiku
+antica antˈika
+
+[clitics]
+u a i e l' un una di da in à è cù cun per chì chi si ci mi ti ne n' o s' d' lu la li le sò mo to ma
+
+[num]
+0: zeru
+1: unu
+2: dui
+3: trè
+4: quattru
+5: cinque
+6: sei
+7: sette
+8: ottu
+9: nove
+10: dece
+11: ondeci
+12: dodeci
+13: tredeci
+14: quattordeci
+15: quindeci
+16: sedeci
+17: dicessette
+18: diciottu
+19: dicennove
+20: vinti
+21: vintunu
+22: vinti>>
+28: vintottu
+29: vinti>>
+30: trenta
+31: trentunu
+32: trenta>>
+38: trentottu
+39: trenta>>
+40: quaranta
+41: quarantunu
+42: quaranta>>
+48: quarantottu
+49: quaranta>>
+50: cinquanta
+51: cinquantunu
+52: cinquanta>>
+58: cinquantottu
+59: cinquanta>>
+60: sessanta
+61: sessantunu
+62: sessanta>>
+68: sessantottu
+69: sessanta>>
+70: settanta
+71: settantunu
+72: settanta>>
+78: settantottu
+79: settanta>>
+80: ottanta
+81: ottantunu
+82: ottanta>>
+88: ottantottu
+89: ottanta>>
+90: novanta
+91: novantunu
+92: novanta>>
+98: novantottu
+99: novanta>>
+100: centu[ >>]
+200: << centu[ >>]
+1000: mille[ >>]
+2000: << mila[ >>]
+1000000: un milione[ >>]
+2000000: << milioni[ >>]
+1000000000: un miliardu[ >>]
+2000000000: << miliardi[ >>]
+
+[symbols]
+% = per centu
+& = è
++ = più
+€ = euro
+$ = dòllari
+£ = lire
+@ = chjòcciula
+° = gradi
+= = uguale à

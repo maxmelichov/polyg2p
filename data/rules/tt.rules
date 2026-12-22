@@ -1,0 +1,259 @@
+// Tatar (literary, Central dialect), Cyrillic. Written from published descriptions:
+// en.wikipedia.org/wiki/Tatar_language (Berta 1998, Harrison & Kaun 2003 cited there),
+// en.wikipedia.org/wiki/Tatar_alphabets
+// (the reading rules for га/ка, е ю я, гъ къ, the hamza; IPA of the letters).
+// The spelling does not show: q ʁ against k ɡ (by the vowels; г к with a back vowel letter before a soft syllable are
+// uvular with a front vowel: гамәл ʁæmæl), the front or back reading of е ю я, w against v (в is w in native and
+// Arabic words, v in Russian ones: guessed from the letters around it), rounding of ы е after о ө, stress.
+// No reliable gold: Wiktionary has about 80 Cyrillic words.
+name = Tatar
+alias = tat tt-ru
+script = Cyrl
+status = indicative
+decimal = бөтен
+minus = минус
+
+[text]
+// 15нче, 2012 нче: the number is an ordinal, its ending is not read twice
+0 > - / {digit}_нч(е|ы)~{letter}
+{space} > - / {digit}_нч(е|ы)~{letter}
+
+[classes]
+BV = а о у ы ё
+FV = ә е и ө ү э
+L = а о у ы ё ә е и ө ү э ю я
+CC = б в г д ж җ з й к л м н ң п р с т ф х һ ц ч ш щ ъ ь
+C = b w v ɡ ʁ d ʒ ʑ z j k q l m n ŋ p r s t f χ h t͡s ɕ ʃ ʃɕ ʔ
+// letters of Tatar words only, and of Russian words only
+S = ә ө ү җ һ
+R = ц щ ё ф
+
+[pre]
+нче > 0 / #_#
+нчы > 0 / #_#
+// шигъри, икътисад: the hard sign marks the uvular; кый гый before a soft syllable are [qi ʁi]
+гъ > ғ
+къ > қ
+кый > қи / _{CC}+[әеөүи] | _{CC}+ь
+гый > ғи / _{CC}+[әеөүи] | _{CC}+ь
+гы > ғи / _ят
+// hard letters with a front vowel: гадәт, сәгать, кадәр, шигырь; not after a syllable with ә (мәкалә mæqɑlæ)
+га > ғә / _{CC}+[әеөүи] | _{CC}+ь | _[еи]
+га > ғә / _тьт | _ть#
+ка > қә / #_~й{CC}+[әеөүи] | _~й{CC}+ь | _дәр
+го > ғө / _{CC}+[әеөүи] | _{CC}+ь
+ко > қө / _{CC}+[әеөүи] | _{CC}+ь
+гу > ғү / _{CC}+[әеөүи] | _{CC}+ь
+ку > қү / _{CC}+[әеөүи] | _{CC}+ь
+гы > ғе / _{CC}+[әеөүи] | _{CC}+ь
+кы > қе / _{CC}+[әеөүи] | _{CC}+ь
+// е я ю: the back or front pair, from the vowel before, else from the next syllable
+е > йы / #_{CC}+{BV} | [аоуы]_ | #_{CC}+я
+е > йе / #_ | {L}_ | [ъь]_
+я > йә / [әеөүиэ]_ | и_ | #_{CC}+[әеөүи] | #_{CC}+ь | ғи_ | _ть#
+я > йа
+ю > йү / [әеөүиэ]_ | #_{CC}+[әеөүи] | #_{CC}+ь
+ю > йу
+ё > йо
+// the glide
+у > ў / {L}_
+ү > ў / {L}_
+// w in native and Arabic words
+в > ў / _[ыәөү] | {S}{*}*_ | #_ак~[цу] | _акыт | #_ат | [аә]_[аә]п
+// the hamza
+э > ъ / [аә]_{CC}
+
+[map]
+а > ɑ
+ә > æ
+б > b
+в > v
+г > ʁ / _{BV} | {BV}_~{L} | {BV}{CC}_~{L}
+г > ɡ
+ғ > ʁ
+д > d
+е > e
+ж > ʒ
+җ > ʑ
+з > z
+и > i
+й > j
+к > k / {R}{*}*_ | _{*}*{R}
+к > q / _{BV} | {BV}_~{L} | {BV}{CC}_~{L}
+к > k
+қ > q
+л > l
+м > m
+н > n
+ң > ŋ
+о > o
+ө > ɵ
+п > p
+р > r
+с > s
+т > t
+у > u
+ү > y
+ў > w
+ф > f
+х > χ
+һ > h
+ц > t͡s
+ч > ɕ
+ш > ʃ
+щ > ʃɕ
+ы > ɤ
+э > e
+ъ > ʔ / _{CC}
+ъ > ʔ / _[әаи]
+ъ > 0
+ь > ʔ / _[ә]
+ь > 0
+
+[post]
+// ы е take the rounding of the first syllable: соры [soro], көзге [kɵzɡɵ]
+ɤ > o / #{C}*o{C}+_
+e > ɵ / #{C}*ɵ{C}+_
+// унбиш [umbiʃ], менгеч [meŋɡeɕ]
+n > m / _[bp]
+n > ŋ / _[kɡqʁ]
+// күзсез [kyssez]; loans: табиб [tɑbip]
+z > s / _[sʃɕ]
+b > p / _#
+d > t / _#
+v > f / _# | _[ptkqsʃɕ]
+
+[stress]
+mono = yes
+// stress falls before these endings: -ча/-чә (татарча), the question -мы/-ме, -мын/-мен after a consonant, the negation
+// in forms that cannot be anything else
+-2 / _{C}+ɕ(ɑ|æ)#
+-2 / _~m{C}m(ɤ|e)#
+-2 / _~m{C}m(ɤn|en)#
+-3 / _{C}*(mɑ|mæ)(dɤ|de|dɤm|dem|dɤŋ|deŋ|dɤq|dek|ʁɑn|ɡæn)#
+-2 / _{C}+(mɑs|mæs|mɤj|mɤjm)#
+-2 / _[lrtn](mi|mim)#
+-3 / _{*}*t͡sij(ɑ|æ)#
+final
+
+[words]
+килограмм kiloɡrˈɑm
+грамм ɡrˈɑm
+ел jˈɤl
+ярдәм jɑrdˈæm
+яки jˈɑki
+якшәмбе jɑqʃæmbˈe
+акча ɑqɕˈɑ
+бакча bɑqɕˈɑ
+барча bɑrɕˈɑ
+// question words and conjunctions with first-syllable stress
+кайда qˈɑjdɑ
+кайчан qˈɑjɕɑn
+кайсы qˈɑjsɤ
+ничек nˈiɕek
+нинди nˈindi
+нигә nˈiɡæ
+нәрсә nˈærsæ
+гыйльми ʁilmˈi
+әмма ˈæmmɑ
+ләкин lˈækin
+
+[clitics]
+да дә та тә гына генә кына кенә ук үк мы ме бит һәм
+
+[num]
+%cardinal
+0: нуль
+1: бер
+2: ике
+3: өч
+4: дүрт
+5: биш
+6: алты
+7: җиде
+8: сигез
+9: тугыз
+10: ун[>>]
+20: егерме[ >>]
+30: утыз[ >>]
+40: кырык[ >>]
+50: илле[ >>]
+60: алтмыш[ >>]
+70: җитмеш[ >>]
+80: сиксән[ >>]
+90: туксан[ >>]
+100: йөз[ >>]
+200: << йөз[ >>]
+1000: мең[ >>]
+2000: << мең[ >>]
+1000000: << миллион[ >>]
+1000000000: << миллиард[ >>]
+1000000000000: << триллион[ >>]
+%ordinal
+0: нуленче
+1: беренче
+2: икенче
+3: өченче
+4: дүртенче
+5: бишенче
+6: алтынчы
+7: җиденче
+8: сигезенче
+9: тугызынчы
+10: унынчы
+11: ун>>
+20: егерменче
+21: егерме >>
+30: утызынчы
+31: утыз >>
+40: кырыгынчы
+41: кырык >>
+50: илленче
+51: илле >>
+60: алтмышынчы
+61: алтмыш >>
+70: җитмешенче
+71: җитмеш >>
+80: сиксәненче
+81: сиксән >>
+90: туксанынчы
+91: туксан >>
+100: йөзенче
+101: йөз >>
+200: <%cardinal< йөзенче
+201: <%cardinal< йөз >>
+1000: меңенче
+1001: мең >>
+2000: <%cardinal< меңенче
+2001: <%cardinal< мең >>
+1000000: <%cardinal< миллионынчы
+1000001: <%cardinal< миллион >>
+1000000000: <%cardinal< миллиардынчы
+1000000001: <%cardinal< миллиард >>
+
+[symbols]
+% = процент
+& = һәм
++ = плюс
+= = тигез
+€ = евро
+$ = доллар
+£ = фунт
+₽ = сум
+° = градус
+№ = номер
+
+[abbrev]
+һ.б = һәм башкалар
+б.э = безнең эра
+
+[units]
+км = километр
+м = метр
+см = сантиметр
+мм = миллиметр
+кг = килограмм
+г = грамм
+л = литр
+га = гектар
+т = тонна

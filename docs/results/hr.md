@@ -1,0 +1,66 @@
+# Croatian, Serbian, Bosnian (`hr`, `sr`, `bs`; `cnr`, `sr-ME` read as `bs`)
+
+One engine, `src/hr.rs`: spelling rules and a hand-written accent table (`data/hr_stress.txt`). Cyrillic is transliterated first, so
+both scripts give the same output. The languages differ in number words, months, abbreviations and units.
+
+## Accuracy: Croatian
+
+Every set was split before anything was read: accented lists by sha256 of the lemma, WikiPron by sha256 of the word, bucket 0 of 5 is
+test. Rules and tables were written against dev only; test was scored once, on 2026-12-22, with the final build. Before this change the
+language was not implemented. Scripts: `tools/eval_stress.py`, `tools/eval_acc.py`.
+The speech set is the stress label of each word in ParlaSpeech 3.0 (for Croatian the first 1.1 GB of the file); four enclitics that carry no
+mark are left out of it.
+
+**The hr and sr test rows are not fully unseen.** Speech is split by recording, not by word: 83% of the Croatian and 82% of the Serbian test
+word types also occur in dev, so those rows say how the table does on parliament speech, not on new words. Of the 10 727 accented test forms
+4 115 (38%, the frequent ones) occur in the speech dev list, whose errors were read. The accuracy on words nobody looked at
+was not measured separately; the unweighted accented row, about 82%, is an upper estimate of it.
+
+| set | split, n | polyg2p | espeak-ng |
+|---|---|---|---|
+| stress, accented Wiktionary forms | dev, 42 842 | 82.0% | 61.2% |
+| the same, weighted by word frequency | dev | 95.2% | 84.5% |
+| whole word, segments and stress, on the forms WikiPron has | dev, 18 309 | 82.4% | 59.0% |
+| segments only, WikiPron: word accuracy (PER) | dev, 21 141 | 98.7% (0.2%) | 97.0% (0.5%) |
+| stress, tokens of recorded parliament speech | dev, 3 599 218 | 93.01% | 76.29% |
+| stress, accented Wiktionary forms | test, 10 636 | 81.9% | 61.2% |
+| the same, weighted by word frequency | test | 96.2% | 89.1% |
+| whole word, segments and stress, on the forms WikiPron has | test, 4 559 | 82.3% | 59.0% |
+| segments only, WikiPron: word accuracy (PER) | test, 5 301 | 98.5% (0.2%) | 96.6% (0.5%) |
+| stress, tokens of recorded parliament speech | test, 897 138 | 92.94% | 76.33% |
+
+## Accuracy: Serbian (Cyrillic input)
+
+| set | split, n | polyg2p | espeak-ng |
+|---|---|---|---|
+| stress, accented Wiktionary forms | dev, 42 842 | 82.0% | 61.2% |
+| the same, weighted by word frequency | dev | 95.2% | 84.5% |
+| whole word, segments and stress, on the forms WikiPron has | dev, 17 012 | 82.6% | 58.8% |
+| segments only, WikiPron: word accuracy (PER) | dev, 18 864 | 98.9% (0.1%) | 97.1% (0.6%) |
+| stress, tokens of recorded parliament speech | dev, 1 591 045 | 94.02% | 79.29% |
+| stress, accented Wiktionary forms | test, 10 636 | 81.9% | 61.2% |
+| the same, weighted by word frequency | test | 96.2% | 89.1% |
+| whole word, segments and stress, on the forms WikiPron has | test, 4 252 | 82.7% | 58.9% |
+| segments only, WikiPron: word accuracy (PER) | test, 4 598 | 98.8% (0.2%) | 97.0% (0.6%) |
+| stress, tokens of recorded parliament speech | test, 400 626 | 93.98% | 79.32% |
+
+**The WikiPron test rows are not clean**: the segment rules started from an earlier draft of this language that was tuned on 90% of the same
+WikiPron file under another split.
+
+The Serbian accented list is the Croatian one in Cyrillic, so its stress numbers are the same by construction; the speech sets are
+different recordings. Bosnian shares the rules and has not been scored on its own.
+
+The first-syllable default alone gives 62.2% of the accented dev forms, 77.6% of the Croatian and 80.6% of the Serbian dev tokens; no
+rule can pass 96.4% (Croatian) and 97.6% (Serbian) of the dev tokens, because speakers differ on the same word.
+Accented forms, WikiPron `hbs_latn_broad` / `hbs_cyrl_broad` and ParlaSpeech are CC BY-SA, used for scoring only.
+
+## Notation
+
+`a ɛ i o u`, `r̩`, `v x ts tʃ tɕ dʒ dʑ ʎ ɲ ŋ`. The stress mark is before the vowel. A long yat (`vrijeme`) is written `ijɛ` with the stress on
+`ɛ`; WikiPron writes `je`, which accounts for most remaining segment misses.
+
+## Known limits
+
+- Pitch accent and vowel length are not written.
+- Voicing that the spelling leaves out (`iz kuće`, `kanadski`) and voicing across words are left as spelled.
+- An ordinal takes its gender from the ending of the next noun; an unlisted noun can get the wrong ending.

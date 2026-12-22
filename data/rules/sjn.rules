@@ -1,0 +1,132 @@
+// Sindarin (J. R. R. Tolkien) in Tolkien's Latin spelling.
+// Sources: Wikipedia "Sindarin" (consonants, spelling conventions, vowels, diphthongs, stress); numerals from
+// languagesandnumbers.com.
+// c [k], ch [χ], dh [ð], th [θ], ph [f], f [v] at the end and before n, lh [ɬ], rh [r̥], hw [ʍ], y [ʏ yː], i [j] at the start before a vowel,
+// ng [ŋ] at the end, else [ŋɡ]. Circumflex and acute mark length. ll inside a word can be [ll] or [ɬ] (by etymology): written [ll].
+// Stress as in Latin: the penult if it is heavy, else the antepenult.
+name = Sindarin
+alias = sindarin
+script = Latn
+status = unmeasured
+
+[classes]
+V = a e i o u y á é í ó ú ý
+VP = a ɛ ɪ ɔ ʊ ʏ aː ɛː iː ɔː uː yː
+CP = p b t d k ɡ f v θ ð s χ h r̥ r ʍ w l ɬ j m n ŋ
+
+[pre]
+ä > a
+ë > e
+ï > i
+ö > o
+ü > u
+â > á
+ê > é
+î > í
+ô > ó
+û > ú
+ŷ > ý
+œ > e
+
+[map]
+a > a
+á > aː
+ae > aɛ̯
+ai > aɪ̯
+au > aʊ̯
+aw > aʊ̯
+b > b
+c > k
+ch > χ
+d > d
+dh > ð
+e > ɛ
+é > ɛː
+ei > ɛɪ̯
+f > f
+f > v / _# | _n
+g > ɡ
+h > h
+hw > ʍ
+i > ɪ
+í > iː
+i > j / #_{V}
+k > k
+l > l
+lh > ɬ
+m > m
+n > n
+ng > ŋɡ
+ng > ŋ / _#
+o > ɔ
+ó > ɔː
+oe > ɔɛ̯
+p > p
+ph > f
+r > r
+rh > r̥
+s > s
+ss > s / _#
+t > t
+th > θ
+u > ʊ
+ú > uː
+ui > ʊɪ̯
+v > v
+w > w
+y > ʏ
+ý > yː
+
+[post]
+n > ŋ / _(k|ɡ)
+
+[stress]
+initial / _(ɛ̯|ɪ̯|ʊ̯)?{CP}*{VP}(ɛ̯|ɪ̯|ʊ̯)?{CP}*#
+penult [aː ɛː iː ɔː uː yː]
+penult / _(ɛ̯|ɪ̯|ʊ̯) | _{CP}{CP}
+antepenult
+
+[clitics]
+i in a ar o na
+
+[num]
+%main
+0: lad
+1: mîn
+2: tâd
+3: nêl
+4: canad
+5: leben
+6: eneg
+7: odog
+8: tolodh
+9: neder
+10: pae
+11: minig
+12: uiug
+13: pae a nêl
+14: pae a canad
+15: pae a leben
+16: pae ar eneg
+17: pae ar odog
+18: pae a tolodh
+19: pae a neder
+20: taphae[ a >>]
+30: nelphae[ a >>]
+40: canaphae[ a >>]
+50: lephae[ a >>]
+60: enephae[ a >>]
+70: odophae[ a >>]
+80: tolophae[ a >>]
+90: nederphae[ a >>]
+100: haran[ >>]
+200: tacharan[ >>]
+300: nelcharan[ >>]
+400: canacharan[ >>]
+500: lefaran[ >>]
+600: enecharan[ >>]
+700: odocharan[ >>]
+800: tolocharan[ >>]
+900: nedercharan[ >>]
+1000: meneg[ >>]
+2000: << menig[ >>]

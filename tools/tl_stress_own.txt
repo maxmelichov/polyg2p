@@ -1,0 +1,102 @@
+# Stress and final glottal stop of common Tagalog words, written by the polyg2p authors.
+# á: stressed vowel; à: penultimate stress and a final glottal stop; â: final stress and a final glottal stop;
+# no mark: penultimate stress. '=' the bare word only (its affixed forms take the other entry).
+akó ikáw siyá kamí tayo kayó silá niyá nilá namin natin ninyó niyó nitó
+niyán niyón amin atin inyó iyó kaniyá kanyá kanilá siná niná kiná itó iyán
+iyón diyán riyán doón roón dito rito saán sino anó kailán paano bakit ilán
+alín gaano ninumán sinumán anumán alinmán kailanmán saanmán gayunmán gayunpamán bagamán bagamát datapwát datapuwát
+subalit ngunit kahit sapagkát kapág habang upang hanggáng mulâ patí opò hindî huwág walâ
+mayroón baká yatà palá lamang muna mulî tulóy agád kayâ kundî maliban bukód laban
+tungkól ukol ayon alinsunód hinggíl dahil ganún ganón ganoón ganyán ganitó gayón ganireng gayundín
+kasí namán kanino kaninuman paanumán iláng niyaón noón simulâ babae lalaki lalake batà lungsód
+kapangyarihan sarili mamamayán paksâ tunóg likás likhâ ulat hugis antás halíp ugnáy utak aklát
+tampók bilís dulot ilóng tuktók sining dagdág gabáy sanggól sakláw katumbás sakít taták kambál
+buód lagáy dakò salot ngitî ngipin ganáp hilig unlád daigdíg tiyák timog hilagà silangan
+kanluran panig saliksík sampalataya pangarap angkóp alók ikot daloy lunas salin alaala lasa sangáy
+tanyág tukoy iral lunsád tuklás tugón hadláng lahók iwas taguyod labág tutol dalisay hiyas
+payák pakpák pantíg hudyát talakay handóg haligi lansangan sandata balangkás sagisag ulap yakap bunsô
+gantimpalà tanghalan talampakan singáw kadirí sinag patnubay ubod batis tuláy bagay pantáy hugot gawad
+awit tulâ kapós kulót balíw titig ulán buwán araw taón linggó lunes martés miyérkules
+miyérkoles huwebes biyernes sábado abríl isá dalawá tatló apat limá anim pitó waló siyám
+sampû daán raán libo milyón bilyón trilyón gawâ gawín gagawín gawán bigáy bigyán bibigyán
+binigyán kuha kunin kunan tingín tingnán tignán titingnán titignán sabi bilí bilhín dalá dalhín
+dadalhín sunód sundín sundán susundín damdám maramdamán naramdamán nararamdamán mararamdamán alamín kaalamán tulong tulog
+inóm kain pagkain kumain kainin aral paaralán mag-aarál mag-arál kamag-arál kamag-aarál karapatán kagamitán karanasán
+kakayahán kakulangán kahalagahán katapusán kaibigan kapatíd panitikán panahón pamahalaán kalakalán hinaharáp nakaraán pinakamahusay halagá
+husay galíng sayá lungkót baít layà yaman hirap dukhâ tahimik ingay linis dumí init
+lamíg taás lalim babaw lapad kitid lapot tigás lambót tamís alat asim paít bago
+lumà bulók sariwà hinóg hiláw lutò tuyô punô dami rami untî kontî lahát ibá
+itím putî pulá diláw asúl kayumanggí bugháw ulo matá tainga tenga bibíg labì dilà
+leég balikat kamáy dalirì kukó dibdíb tiyán likód baywáng hità tuhod bintî paá sakong
+balát butó dugô pusò atáy bagà bituka buhók kilay noó pisngí pusod puwít balahibo
+mukhâ katawán kilikili litid ugát kalamnán amá iná anák kuya ate lolo lola asawa
+pinsan tiyo tiya tito tita manugang biyenán bayáw hipag apó nínunò magulang binatà dalaga
+matandâ ninong ninang inaanák kumpare kumare kasintahan nobyo nobya bisita panauhin kapitbahay bituín langit
+hangin bagyó kidlát kulóg lupà dagat ilog lawà bundók buról lambák gubat damó bulaklák
+dahon sangá bunga bató buhangin putik apóy tubig usok abó alikabók bulkán lindól bahâ
+tagtuyót tag-ulán tag-aráw dalampasigan baybayin pulô kapuluán hamóg yelo bukid palayan parang aso pusà
+ibon isdâ manók baboy kalabáw kabayo kambíng tupa dagâ ahas unggóy león tigre paniki
+palakâ butikî bubuyog langgám lamók langaw ipis gagambá paruparó pagóng buwaya patíng pugità pusít
+alimango hipon talabá tahóng kuneho usá itik gansâ pabo ágila kuwago maya kalapati sisiw
+tandáng inahín bulate uód alupihan matsíng musang kanin bigás palay ulam karné gulay saging
+manggá bayabas pinyá niyóg buko langkâ kamatis sibuyas bawang luya talóng ampalayá kalabasa sitaw
+patatas kamote itlóg gatas tinapay asukal asín sukà toyò patís mantikà pamintá sili kapé
+tsaá alak sabáw sinigáng adobo litsón letsón pansít lumpiyâ puto bibingká singkamás santól suhà
+dalandán kalamansî labanós mustasa petsay kangkóng malunggáy patola monggo bahay pintô bintanà dingdíng bubóng
+sahíg kísame hagdán silíd kusinà unan kumot baníg upuan aparadór salamín ilaw kandilà palayók
+kawalì kutsara tinidór sandók kaldero kalán walís sabón tuwalya sukláy damít pantalón sapatos tsinelas
+singsíng hikaw relós payong salapî pitakà orasán susì kandado gunting karayom sinulid lubid pakò
+martilyo itak bayan nayon barangáy lalawigan simbahan tindahan ospitál aklatan kalsada paliparan daungan himpilan
+bukirín bakuran hardín kulungan bilangguan libingan pabrika buhay kamatayan ibig mahál galit takot hiyâ
+tuwâ ligaya asa panaginip isip diwà kaluluwá diyós impyerno anghél santó parì dasál panalangin
+kasál binyág libíng bathalà budhî lakás hinà tapang duwág bayani kaaway kakampí digmaan kapayapaan
+kalayaan batas hukóm sala kasalanan parusa bilanggô pulís sundalo sandatahan ngayón kahapon kanina mamayâ
+kagabí umaga tanghalì hapon gabí hatinggabí oras palagì madalás minsan bihirà sandalî saglít unti-untî
+puntá alís datíng daratíng uwî balík pasok labás akyát babâ takbó lakad langóy lipád
+upô higâ gising hugas labá ligò bihis suót hubád bayad utang hirám tanggáp hawak
+hagis tapon saló hanap kita noód kiníg pakinggán amóy hipò limot turò gurò basa
+sulat guhit kantá sayáw larô tugtóg tawa iyák sigáw salitâ tanóng sagót tawag usap
+kuwento kwento utos hingî payag tanggí trabaho sirà ayos sará sarado hintô tigil subok
+away patáy saktán tamà talì kagát hulí dakíp takas habol una gitnâ dulo loób
+ibabaw ilalim haráp tabí pagitan kanan kaliwâ gilid sulok paligid gutóm uhaw antók pagód
+sawà inís inggít selos hanggán hanggahan sukat timbáng bigát gaán habà iklî laki liít
+kapál nipís lawak kipot bilog parisukát tatsulók gulóng gulò linaw labò liwanag dilím anino
+kulay tinig tunay totoó tapát sinungaling kasinungalingan lihim hayág bantóg kilala bantáy ingat panganib
+ligtás kaligtasan sakunâ sunog bunggô bangin hukay butas biták piraso buô hatì bahagi kalahatì
+dalawampû tatlumpû limampû apatnapû animnapû pitumpû walumpû siyamnapû pagkatao pagkakataón pagkakaisá pagkakaibá pamumuhay pamumunò
+pinunò pangulo pangalan ngalan apelyido kaarawán pistá paskó bagong handâ regalo pasalamat salamat paalam
+kumustá kamustá pasénsiya pasensya patawad tawad paumanhín mabuhay kawayan kahoy tablá punongkahoy pananím aní
+anihán magsasaká mangingisdâ mananayaw mang-aawit manunulát manggagawà manggagamot gamót lason sugat lagnát ubó sipón
+doktór nars pasyente wikà salinlahì lahì kaugalián ugalì asal gawì gawain tungkulin katungkulan layunin
+layon adhikâ mithî nasà hangád nais gustó ayaw kailangan dapat maaarì puwede pwede bulsá
+lagóm buhol buhat dalás tagál tagpô tagpuan kublí tagò taguán litáw lubóg lutang lihís
+likô tuwíd baluktót hubóg hugpóng dikít kabít hiwaláy hiwà tagâ saksák putók tamaan tinamaan
+putol tilí bulóng ungol halakhák simangot kindát kurap silip tanáw masíd pansín suri pagsusuri
+sipì siyasat usisà hulà sapantahà palagáy pasyá pasiyá pilì halal boto botante eleksiyón sangkatauhan
+sanlibután sansinukob sandaigdigan daigdigan himalâ hiwagà alamát kasaysayan salaysáy sanaysáy talumpatì talatà taludtód saknóng
+tugmâ pangungusap pangngalan pandiwà pang-urì urì panghalíp pang-abay pang-ukol pangatníg balarilà titik palabaybayan bantás
+bigkás diín puhunan tubò lugi nenegosyo negosyo sahod sweldo upa buwís presyo mura suklî
+baryá baratilyo kalakal pamilihan maliít malakí malakás mahinà mahabà maiklî mataás mababà magandá pangit
+matabâ mabigát magaán makapál manipís malawak makipot maluwáng luwáng luwág masikíp sikíp mabangó bangó
+mabahò bahò maruno marunong dunong bobo tangá matalino talino tamád sipag masipag masunurin mapagmahál
+matapát maasahan bakal gintô pilak tansô perlas brilyante bakas landás lakbáy biyahe sakáy sasakyán
+barkó bangkâ eroplano tren dyip traysikel kariton kalesa bigô tagumpáy panalo talo tawíd tawirán
+habilin bilin payo babalâ banta paalala gunitâ pakiramdám damdamin saloobín hinalà alinlangan pagkukulang kulang
+sobra labis husto sapát tamang malî tumpák wastô ako'y ikaw'y pagsubok pagkilos kilos galáw
+pahingá tindíg luhód yukô tungo pikít dilat nguyâ lunók lurâ dighay hikáb hingá hilík
+pawis luhà uhog laway ihì tae =ulít ulit batís =payát payat =alám alam =sikát
+sikat hakà =tapós tapos =bukas bukás tabâ número koléhiyo indústriya bíktima espíritu teléfono telépono
+mikrópono kámera pábrika repúblika polítika pulítika gramátika matemátika título artíkulo mákina lámpara katóliko página
+klínika téknika lóhika étika estétika kímika písika mekánika elektrónika plástiko elástiko líkido sólido rápido
+término demokrátiko ópera kámara époka método perýodo pilósopo pilosópiko krítiko probínsiya sírkulo hipótesis síntesis
+análisis atmóspera sílaba símbolo ídolo diyálogo katálogo prólogo epílogo átomo éksodo antibiyótiko trópiko oksíheno
+hidróheno prínsipe kódigo depósito obíspo sélula páhina sakalì kunwarì dalubhasà
+dî ingglés kahulugán
+sayó nakú dibá kaisipán kapalarán kasunduán kalagayan kabuuán kasaysayan kasarián kaayusán kagawarán kalakarán kinabukasan kapulisán
+kahihiyán katiwalián pahayagán sanggunián samahán lipunan tahanan himpapawíd pamayanán pamantasan paraán dahilán lupaín usapin suliranín aralín
+awitin tuntunin alituntunin simulán puntahán gampanín kamalayán kabataan kalikasan kababaihan kalalakihan kalusugan kahirapan kagandahan kabutihan
+katotohanan kapaligirán karamihan kabihasnán kaunlarán kamatayan kaharián halikan bayaran tawagan mataás paliwanag pahintulot paningín
+pandinig panlasa pangungulila pagtitipon pagsasanay kasanayán kaligayahan kalungkutan katahimikan kaguluhán kasamahán kababayan kapitbahay naglalakad
+rasón pabór hotél motór lokál metál morál kanál sibíl  legál reál mayór menór tumór sensór bapór populár militár regulár partikulár similár dolyár
+teksto templo álbum pisikal lahát panayám liwaywáy taliwás salungát tibók bilíb hinuhà balakáng makatì
+singko medya kuwatro singkwenta kinse

@@ -36,6 +36,33 @@ vowel spelling of i/u, geminates (`l·l`, `bbl`, `nn`), `ɲʃ/ɲs`, initial `dʒ
 | 20k most frequent lower-case words, uniform weights | **95.9%** | **0.6%** | 94.7% | 0.9% |
 | shipped `cat_latn_broad.tsv` (71 words, dialectal) | 82.2% | 16.9% | 82.1% | 18.1% |
 
+### 2026-12-22
+
+| set (n) | measure | before | now | espeak |
+|---|---|---|---|---|
+| Wiktionary Central, dev (34 468) | segments | 94.2% | **96.1%** | 92.9% |
+| Wiktionary Central, dev (34 468) | stress | 99.2% | **99.4%** | 98.9% |
+| Wiktionary Central, dev (34 468) | segments, by frequency | 95.4% | **96.8%** | 95.4% |
+| Wiktionary Central, test (8 596) | segments | 94.4% | **95.3%** | 92.7% |
+| Wiktionary Central, test (8 596) | stress | 99.2% | **99.4%** | 98.9% |
+| Wiktionary Central, test (8 596) | segments, by frequency | 89.8% | **90.0%** | 90.0% |
+| 4catac Central, dev (123 sentences) | phone error rate | 5.69% | **2.74%** | 3.94% |
+| 4catac Central, test (37 sentences) | phone error rate | 6.26% | **3.18%** | 4.34% |
+
+WikiPron (development): frequent words 93.9% -> 94.1% (espeak 93.2%), all 42 559 words 94.5% -> 95.8% (espeak 92.5%).
+
+The Wiktionary list is the kaikki.org extract, entries labelled Central (CC BY-SA, evaluation only). 4catac
+(huggingface.co/datasets/projecte-aina/4catac, CC BY 4.0) has 160 sentences transcribed by hand in four accents;
+the Central ones are scored as phone error rate over the sentence. Both are split by sha256 % 5 of the word or
+sentence; bucket 0 is the test part, scored once. The older table `data/ca_open.tsv` was counted on Wiktionary words of
+both parts, so the Wiktionary test is held out only for the rules of this date; 4catac is fully independent.
+
+New: full vowels in the first member of compounds (autobús, antibiòtic, neoclàssic), -ior and -enor keep the r,
+-isme/-ista after a vowel is a syllable (egoista), sub- + vowel, arbre and prendre lose the first r, open/closed
+by ending (-ers, -osa, -egui, -el·la, learned -ema) and corrected word lists, possessives unstressed. Between words:
+two schwas are one, a stressed vowel absorbs a following schwa, one of two like consonants is lost, s is lost before
+r, ʒ, ʃ, amb keeps its b before a vowel.
+
 The open/closed table alone predicts the quality of an unaccented stressed e/o
 in 89.0% of held-out words (5-fold CV over 9 213 words); the remaining errors
 are lexical (Catalan orthography does not mark the distinction), and a
@@ -81,7 +108,7 @@ covers the common exceptions to the ending statistics.
   `sh` is s + silent h (`ələzˈɔɾəs`), `ps-` keeps p (`psikuluʒˈiə`).
 - **Word end**: devoicing (`sˈut`, `fɾˈɛt`, `bˈɛrt`, `klˈup`), `-nt -lt -nd`
   lose the stop (`sˈan`, `mˈol`, also before s: `pˈuns`), `-mp -mb` -> `m`
-  (`kˈam`, `əm`), `-nc -ng` -> `ŋ` (`sˈiŋ`, `sˈaŋ`), `-sts` -> `ts`
+  (`kˈam`, `əm`), `-nc -ng` -> `ŋ` (`sˈiŋ`, `sˈaŋ`), `aquests` -> `ts`
   (`əkˈɛts`), `-rt -st` keep the stop. Final **-r** is silent in infinitives
   and in polysyllables in -ar/-er/-or/-ir (`kəntˈa`, `pɾimˈe`, `səɲˈo`,
   `kullˈo`; plural `kərˈes`), pronounced in monosyllables (`mˈar`, `kˈɔr`;

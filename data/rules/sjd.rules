@@ -1,0 +1,216 @@
+// Kildin Sámi, Cyrillic spelling of Antonova et al. 1985 (with ҋ ӎ ӊ ҏ ӆ һ for the voiceless sounds and ҍ for the
+// half-soft dentals). Length: a macron on the vowel, a doubled consonant [Cː]; е̄ and я̄ are the diphthongs [i̯e] and [e̯a].
+// Stress is on the first syllable. Sources: Wikipedia "Kildin Sámi", "Kildin Sámi orthography", Wiktionary number list,
+// Chan, Numeral Systems (number words).
+name = Kildin Sámi
+script = Cyrl
+gold = sjd_cyrl_broad
+decimal = запятӭ
+minus = минус
+
+[classes]
+v = а о у ы э и е ё ю я ӣ ӯ ӭ ̄
+s = е ё ю я ӭ ь ҍ
+c = б в г д ж з к л ӆ м ӎ н ӊ ӈ п р ҏ с т ф х ц ч ш щ й ҋ һ
+N = a aː ɒ ɒː o oː ɛ ɛː e eː i iː ɨ ɨː u uː
+C = b bʲ bː bʲː v vʲ vː vʲː ɡ ɡʲ ɡː ɡʲː d dʲ dː dʲː ʒ ʒʲ ʒː ʒʲː z zʲ zː zʲː k kʲ kː kʲː l lʲ lː lʲː l̥ l̥ʲ l̥ː l̥ʲː m mʲ mː mʲː m̥ m̥ʲ m̥ː m̥ʲː n ɲ nː ɲː n̥ n̥ʲ n̥ː n̥ʲː ŋ ŋʲ ŋː ŋʲː p pʲ pː pʲː r rʲ rː rʲː r̥ r̥ʲ r̥ː r̥ʲː s sʲ sː sʲː t tʲ tː tʲː f fʲ fː fʲː x xʲ xː xʲː t͡s t͡sʲ t͡sː t͡sʲː ʃ ʃʲ ʃː ʃʲː nʲ nʲː j jː j̥ j̥ː ʎ ʎː h hʲ t͡ʃʲ t͡ʃʲː ʃʲː d͡z d͡zʲ d͡ʒ d͡ʒʲ b̥͡p b̥͡pʲ d̥͡t d̥͡tʲ i̯ u̯ e̯
+P = bʲ bʲː vʲ vʲː ɡʲ ɡʲː dʲ dʲː zʲ zʲː kʲ kʲː lʲ lʲː l̥ʲ l̥ʲː mʲ mʲː m̥ʲ m̥ʲː nʲ nʲː ŋʲ ŋʲː pʲ pʲː rʲ rʲː r̥ʲ r̥ʲː sʲ sʲː tʲ tʲː fʲ fʲː xʲ xʲː t͡sʲ t͡sʲː ʃʲ ʃʲː hʲ hʲː
+H = b v ɡ k m n p s t x t͡s ʃ l r
+S = bʲ vʲ ɡʲ kʲ mʲ nʲ pʲ sʲ tʲ xʲ t͡sʲ ʃʲ lʲ rʲ
+
+[map]
+б > b
+б > bʲ / _{s}
+бб > bː
+бб > bʲː / _{s}
+в > v
+в > vʲ / _{s}
+вв > vː
+вв > vʲː / _{s}
+г > ɡ
+г > ɡʲ / _{s}
+гг > ɡː
+гг > ɡʲː / _{s}
+д > d
+д > dʲ / _{s}
+дд > dː
+дд > dʲː / _{s}
+ж > ʒ
+ж > ʒʲ / _{s}
+жж > ʒː
+жж > ʒʲː / _{s}
+з > z
+з > zʲ / _{s}
+зз > zː
+зз > zʲː / _{s}
+к > k
+к > kʲ / _{s}
+кк > kː
+кк > kʲː / _{s}
+л > l
+л > lʲ / _{s}
+лл > lː
+лл > lʲː / _{s}
+ӆ > l̥
+ӆ > l̥ʲ / _{s}
+ӆӆ > l̥ː
+ӆӆ > l̥ʲː / _{s}
+м > m
+м > mʲ / _{s}
+мм > mː
+мм > mʲː / _{s}
+ӎ > m̥
+ӎ > m̥ʲ / _{s}
+ӎӎ > m̥ː
+ӎӎ > m̥ʲː / _{s}
+н > n
+н > ɲ / _[еёюяь]
+нн > nː
+нн > ɲː / _[еёюяь]
+ӊ > n̥
+ӊ > n̥ʲ / _{s}
+ӊӊ > n̥ː
+ӊӊ > n̥ʲː / _{s}
+ӈ > ŋ
+ӈ > ŋʲ / _{s}
+ӈӈ > ŋː
+ӈӈ > ŋʲː / _{s}
+п > p
+п > pʲ / _{s}
+пп > pː
+пп > pʲː / _{s}
+р > r
+р > rʲ / _{s}
+рр > rː
+рр > rʲː / _{s}
+ҏ > r̥
+ҏ > r̥ʲ / _{s}
+ҏҏ > r̥ː
+ҏҏ > r̥ʲː / _{s}
+с > s
+с > sʲ / _{s}
+сс > sː
+сс > sʲː / _{s}
+т > t
+т > tʲ / _{s}
+тт > tː
+тт > tʲː / _{s}
+ф > f
+ф > fʲ / _{s}
+фф > fː
+фф > fʲː / _{s}
+х > x
+х > xʲ / _{s}
+хх > xː
+хх > xʲː / _{s}
+ц > t͡s
+ц > t͡sʲ / _{s}
+цц > t͡sː
+цц > t͡sʲː / _{s}
+ш > ʃ
+ш > ʃʲ / _{s}
+шш > ʃː
+шш > ʃʲː / _{s}
+н > nʲ / _[ӭҍ]
+нн > nʲː / _[ӭҍ]
+лльй > ʎː
+льй > ʎ
+лля > lː j a
+лле > lː j e
+бп > b̥͡p
+бп > b̥͡pʲ / _{s}
+дт > d̥͡t
+дт > d̥͡tʲ / _{s}
+гк > ɡ k
+гк > ɡʲ kʲ / _{s}
+дз > d͡z
+дз > d͡zʲ / _{s}
+дж > d͡ʒ
+дж > d͡ʒʲ / _{s}
+ч > t͡ʃʲ
+чч > t͡ʃʲː
+һ > h
+һ > hʲ / _{c}(ь|ҍ)
+й > j
+йй > jː
+ҋ > j̥
+ҋҋ > j̥ː
+щ > ʃʲː
+а > a
+а̄ > aː
+оа > ɒ
+оа̄ > ɒː
+ёа̄ > ɒː
+ёа̄ > j ɒː / #_
+о > o
+о̄ > oː
+у > u
+ӯ > uː
+у > u̯ / _[эа]
+ы > ɨ
+ы̄ > ɨː
+э > ɛ
+э̄ > ɛː
+ӭ > ɛ
+и > i
+ӣ > iː
+е > e
+е > j e / #_ | {v}_ | [ъь]_
+е̄ > i̯ e
+е̄ > j i̯ e / #_ | {v}_
+е̄ > i̯ eː / _#
+ё > o
+ё > j o / #_ | {v}_
+ё̄ > oː
+ё̄ > j oː / #_ | {v}_
+ю > u
+ю > j u / #_ | {v}_
+ю̄ > uː
+ю̄ > j uː / #_ | {v}_
+я > a
+я > j a / #_ | {v}_
+я̄ > e̯ a
+я̄ > j e̯ a / #_ | {v}_
+я̄ > aː / н_
+ь > 0
+ҍ > 0
+ъ > 0
+
+[post]
+// consonants before the diphthong i̯e are not softened, except n
+{S} > {H} / _i̯
+// softness spreads over a cluster, except after l and r
+{H} > {S} / (vʲː|mʲː|ŋʲː|r̥ʲː|t͡sʲː|ʃʲː|pʲː|xʲː|nʲː|tʲː|dʲː|bʲː)_#
+t > tʲ / ({P})_ɛ
+
+[stress]
+initial
+
+[final]
+{N} > ˌ{N} / ˈ{N}{C}*{N}{C}*_{C}*{N}
+
+[num]
+0: нӯлль
+1: э̄ххт
+2: кӯһт
+3: ко̄ллм
+4: не̄лльй
+5: выдт
+6: кудт
+7: кыджемь
+8: ка̄ххц
+9: аххц
+10: лоагкь
+11: >>эмплоагкь
+20: <<-лоагкь[ >>]
+100: чӯдтҍ[ >>]
+200: <<-чӯдтҍ[ >>]
+1000: тоафант[ >>]
+2000: << тоафант[ >>]
+1000000: миллион[ >>]
+2000000: << миллион[ >>]
+
+[symbols]
+% = процент
++ = плюс
+€ = евро

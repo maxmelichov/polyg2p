@@ -1,0 +1,147 @@
+// Jewish Aramaic (Targum, Talmud, liturgy) in Hebrew letters WITH vowel points: the reading of the Tiberian signs, not the
+// Ashkenazi or Sephardi school pronunciations. Letter values and number words written from general knowledge, no source
+// opened; checked against the dev part of the gold (kaikki.org extract). An unpointed word comes out as consonants.
+// b g d k p t without a dagesh are v ɣ ð x f θ, a dagesh after a vowel is a long consonant, the sheva is ə at the start of
+// a word, after another sheva and under a long consonant. Stress on the last syllable. Vowel length is not written.
+name = Aramaic (Jewish, pointed)
+alias = arc jpa tmr
+script = Hebr
+status = indicative
+thousands = ,
+
+[classes]
+VW = ֱ ֲ ֳ ִ ֵ ֶ ַ ָ ֹ ֺ ֻ ׇ
+VX = {VW} ְ
+BG = ב ג ד כ פ ת
+BH = ƀ ǥ đ ƙ ƥ ƭ
+BS = ḇ ḡ ḏ ḵ ɸ ṯ
+CL = א ב ג ד ה ו ז ח ט י כ ל מ נ ס ע פ צ ק ר ש ת
+GM = ו ז ט י ל מ נ ס צ ק ש ר ה
+C = b d ɡ p t k q ʔ tˤ sˤ s z ʃ f v w j l m n r x ɣ θ ð h ʕ ħ
+
+[pre]
+ֽ > 0
+ֺ > ֹ
+// final letters, then the marks in the order: dot of shin, dagesh, vowel
+ך > כ
+ם > מ
+ן > נ
+ף > פ
+ץ > צ
+{VX}ּ > ּ{VX}
+{VX}ׁ > ׁ{VX}
+ּׁ > ׁ ּ
+{VX}ׂ > ׂ{VX}
+ּׂ > ׂ ּ
+שׁ > ש
+שׂ > ס
+{VX}ּ > ּ{VX}
+// a dagesh: hard, and long after a vowel
+וּ > ŭ / _~{VX}
+{BG}ּ > {BH}{BH} / {VW}_{VX} | {VW}_וֹ | {VW}_ŭ | ִי_{VX} | ִי_וֹ
+{BG}ּ > {BH}
+{BG} > {BS}
+{BH} > {BG}
+{GM}ּ > {GM}{GM} / {VW}_{VX} | {VW}_וֹ | {VW}_ŭ | ִי_{VX} | ִי_וֹ | ִי_ֹו
+הּ > ĥ
+ּ > 0
+
+[map]
+א > ʔ / _{VX} | _ŭ | _וֹ | #_
+א > 0
+ב > b
+ג > ɡ
+ד > d
+ה > h
+ה > 0 / _#
+ĥ > h
+ו > w
+ŭ > u
+וֹ > o
+ֹו > o / _~{VX}
+ז > z
+ח > ħ
+ט > tˤ
+י > j
+י > 0 / ִ_~{VX} | ֵ_~{VX} | ֶ_~{VX}
+כ > k
+ל > l
+מ > m
+נ > n
+ס > s
+ע > ʕ
+פ > p
+צ > sˤ
+ק > q
+ר > r
+ש > ʃ
+ת > t
+ḇ > v
+ḡ > ɣ
+ḏ > ð
+ḵ > x
+ɸ > f
+ṯ > θ
+ֱ > ɛ
+ֲ > a
+ֳ > o
+ִ > i
+ִי > i / _~{VX}
+ֵי > e / _~{VX}
+ֶי > ɛ / _~{VX}
+ֵ > e
+ֶ > ɛ
+ַ > a
+ָ > ɑ
+ׇ > o
+ֹ > o
+ֻ > u
+ְ > 0
+ְ > ə / #{CL}_ | ְ{CL}_ | ְ{BS}_ | #{BS}_
+־ > 0
+
+[post]
+0 > ə / #{C}_{C}
+
+[stress]
+final
+
+[num]
+1: חַד
+2: תְּרֵין
+3: תְּלָתָא
+4: אַרְבְּעָא
+5: חַמְשָׁא
+6: שִׁתָּא
+7: שַׁבְעָא
+8: תְּמָנְיָא
+9: תִּשְׁעָא
+10: עַסְרָא
+11: חַד עֲסַר
+12: תְּרֵי עֲסַר
+13: תְּלָתַת עֲסַר
+14: אַרְבְּעַת עֲסַר
+15: חַמְשַׁת עֲסַר
+16: שִׁתַּת עֲסַר
+17: שַׁבְעַת עֲסַר
+18: תְּמָנְיַת עֲסַר
+19: תִּשְׁעַת עֲסַר
+20: עֶסְרִין[ וְ>>]
+30: תְּלָתִין[ וְ>>]
+40: אַרְבְּעִין[ וְ>>]
+50: חַמְשִׁין[ וְ>>]
+60: שִׁתִּין[ וְ>>]
+70: שַׁבְעִין[ וְ>>]
+80: תְּמָנִין[ וְ>>]
+90: תִּשְׁעִין[ וְ>>]
+100: מְאָה[ וְ>>]
+200: מָאתָן[ וְ>>]
+300: תְּלָת מְאָה[ וְ>>]
+400: אַרְבַּע מְאָה[ וְ>>]
+500: חֲמֵשׁ מְאָה[ וְ>>]
+600: שִׁת מְאָה[ וְ>>]
+700: שְׁבַע מְאָה[ וְ>>]
+800: תְּמָנֵי מְאָה[ וְ>>]
+900: תְּשַׁע מְאָה[ וְ>>]
+1000: אֲלַף[ וְ>>]
+2000: << אַלְפִין[ וְ>>]

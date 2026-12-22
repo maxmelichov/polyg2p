@@ -1,0 +1,207 @@
+// Ilocano (Iloko), the northern (Amianan) standard: e is ɛ also in native words, where southern speakers have ɯ.
+// Sources: Wikipedia "Ilocano language" (phonology, prosody) and "Ilocano numbers".
+// What the spelling does not show: the stress, and the glottal stop before a first vowel and between vowels. i and u
+// before a vowel are the glides j and w (kuarta, paria); ts, ti before a vowel in otso, disiotso is t͡ʃ.
+name = Ilocano
+alias = iloko ilokano ilo-ph
+script = Latn
+gold = ilo_latn_broad
+apostrophe = ʼ
+decimal = punto
+minus = minus
+
+[classes]
+V = a e i o u á é í ó ú à è ì ò ù â ê î ô û
+C = b c d f g h j k l m n ñ p q r s t v w x y z
+P = b d ɡ k l m n ŋ ɲ p ɾ r s t h j w ʔ t͡s t͡ʃ d͡ʒ
+VP = a e ɛ i o u ə ɨ ɪ ʊ
+
+[map]
+a > a
+i > i
+o > o
+u > u
+á > ˈa
+í > ˈi
+ó > ˈo
+ú > ˈu
+à > a ʔ
+ì > i ʔ
+ò > o ʔ
+ù > u ʔ
+â > ˈa ʔ
+î > ˈi ʔ
+ô > ˈo ʔ
+û > ˈu ʔ
+b > b
+c > k
+c > s / _[eiéí]
+cc > k
+ch > t͡ʃ
+ck > k
+d > d
+dy > d͡ʒ / #_ | n_{V} | u_{V}
+f > p
+ff > p
+g > ɡ
+gu > ɡ / _[eiéí]
+ngu > ŋ ɡ / _[eiéí]~{V}
+h > h
+k > k
+l > l
+m > m
+n > n
+n > ŋ / _[kgqx] | _c~[eihéí]
+ñ > ɲ
+ng > ŋ
+ng > ŋ ɡ / _r | #i_l
+ngg > ŋ ɡ
+o > w / a_#
+p > p
+ph > p / #_
+q > k
+qu > k / _[eiéí]
+qu > k w / _[aoáó]
+r > ɾ
+s > s
+sh > s
+t > t
+th > t / #_ | _#
+v > b
+w > w
+x > k s
+x > s / #_
+y > j
+y > i / {C}_# | {C}_{C} | #_{C}
+z > s
+zz > s
+- > 0
+- > ʔ / {C}_{V}
+ʼ > ʔ
+ʼ > 0 / #_ | {V}_[yg]# | {V}_ng#
+e > ɛ
+é > ˈɛ
+è > ɛ ʔ
+ê > ˈɛ ʔ
+j > h
+j > d͡ʒ / #_
+rr > r r
+ts > t͡ʃ
+i > j / {C}_[aoeáóé]
+u > w / {C}_[aeioáéíó]
+// the pronoun stem kua-, kukua-, kadakua-, kenkua-
+u > u / #k_a | #kuk_a | #kadak_a | #kenk_a
+o > w / {C}_a[eio] | a_[aei]
+ao > a w / _#
+aoi > a w i
+bb > b b
+dd > d d
+gg > ɡ ɡ
+kk > k k
+ll > l l
+ll > l j / _{V}{C}*e | _[ao]n[ao]# | _an
+mm > m m
+nn > n n
+pp > p p
+ss > s s
+tt > t t
+ngng > ŋ ŋ
+
+[post]
+0 > ʔ / #_{VP} | {VP}_{VP}
+
+[stress]
+// a closed penult leaves the stress to the last syllable, but not before ŋk; so does a glide after a consonant
+final / {P}[jw]_ | {P}[jw]_{P}#
+penult / _ŋk
+// loans: o in a closed penult, or a rising ie, ue (porsiento, puerto)
+penult [o] / _{P}{P}
+penult [ɛ] / [jw]_{P}{P}
+penult / _ʔ
+final / {P}{P}_ | {P}{P}_{P}#
+penult
+
+[clitics]
+ti iti dagiti a nga ket ken ni si
+
+[words]
+barangay baɾaŋɡˈaj
+punto pˈunto
+marso mˈaɾso
+km kilomˈɛtɾo
+kg kˈilo
+
+[num]
+0: ibbong
+1: maysa
+2: dua
+3: tallo
+4: uppat
+5: lima
+6: innem
+7: pito
+8: walo
+9: siam
+10: sangapulo[ ket >>]
+20: duapulo[ ket >>]
+30: tallopulo[ ket >>]
+40: uppat a pulo[ ket >>]
+50: limapulo[ ket >>]
+60: innem a pulo[ ket >>]
+70: pitopulo[ ket >>]
+80: walopulo[ ket >>]
+90: siam a pulo[ ket >>]
+100: sangagasut[ >%r>]
+200: << a gasut[ >%r>]
+1000: sangaribo[ >%r>]
+2000: << a ribo[ >%r>]
+1000000: sangariwriw[ >%r>]
+2000000: << a riwriw[ >%r>]
+1000000000: << a bilion[ >%r>]
+%r
+0: ket =%main=
+10: =%main=
+
+[symbols]
+% = porsiento
+& = ken
++ = mainayon iti
+€ = euro
+$ = doliar
+£ = libra
+₱ = pisos
+° = grado
+= = agpada iti
+
+[abbrev]
+dr = doktor
+sto = santo
+sta = santa
+
+[letters]
+a = ej
+b = bi
+c = si
+d = di
+e = i
+f = ef
+g = d͡ʒi
+h = ejt͡ʃ
+i = aj
+j = d͡ʒej
+k = kej
+l = el
+m = em
+n = en
+o = o
+p = pi
+q = kju
+r = aɾ
+s = es
+t = ti
+u = ju
+v = vi
+w = dobolju
+x = eks
+y = waj
+z = zi

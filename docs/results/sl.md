@@ -49,3 +49,17 @@ shipped and 0.9% with the held-out pack (limit 3%): met.
 
 Native-accented running text (G3b): not run, no free accented running text was found.
 Sources: Sloleks 3.0 manual part (CLARIN.SI, CC BY-SA 4.0) for the pack; the pack is not in the repo.
+
+## Numbers in running text (2026-12-22)
+
+`src/slavic_num.rs` gives a number the case and gender of its sentence: `2 knjigi` dve knjigi, `5. maja` petega maja, `v 21. stoletju` v enaindvajsetem stoletju. Preposition, noun ending, month, year
+and century words decide; units, thousands and millions are written out before the number is read.
+
+Benchmark: Tatoeba and Common Voice sentences with spelled-out numerals, the numerals rewritten as digits; right = the digits are read exactly as
+the writer spelled them (for espeak-ng: as espeak-ng reads the spelled-out sentence). Cut by sha256 of the sentence before
+scoring; test was scored once.
+
+| set | part | n | before | after | espeak-ng |
+|---|---|---|---|---|---|
+| spelled-out numerals | dev | 151 | 67.5 % | **92.0 %** | 60.9 % |
+| spelled-out numerals | test | 26 | 65.4 % | **84.6 %** | 53.9 % |

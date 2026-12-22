@@ -1,0 +1,41 @@
+// Komi-Permyak, standard (Kudymkar) in Cyrillic. Letters as in Komi-Zyrian (kv.rules); ы is central [ɨ].
+// Stress is on a syllable of the stem that the spelling does not show (сизи́м, куи́м, ӧ́тік): the first syllable is
+// written, the numerals with another stress are listed.
+// Sources: Wikipedia "Komi-Permyak language", Wiktionary number list, Chan, Numeral Systems.
+name = Komi-Permyak
+script = Cyrl
+gold = koi_cyrl_broad
+include = kv
+decimal = запятӧй
+minus = минус
+
+[map]
+ы > ɨ
+ыы > ɨː
+
+[words]
+куим kuˈim
+сизим ɕiʑˈim
+кыкьямыс kɨkjˈamɨs
+
+[num]
+0: ноль
+1: ӧтік
+2: кык
+3: куим
+4: нёль
+5: вит
+6: квать
+7: сизим
+8: кыкьямыс
+9: ӧкмыс
+10: дас
+11: дас->>
+20: кык-дас[ >>]
+30: <<-дас[ >>]
+100: сё[ >>]
+200: << сё[ >>]
+1000: сюрс[ >>]
+2000: << сюрс[ >>]
+1000000: миллион[ >>]
+2000000: << миллион[ >>]

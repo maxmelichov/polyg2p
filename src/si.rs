@@ -9,6 +9,9 @@
 //! * a doubled consonant (`ස්ස`, `ල්ල`) is long; stress on the first syllable (espeak writes secondary stress
 //!   too; not written here).
 
+use std::sync::OnceLock;
+
+use crate::lettag::LetTag;
 use crate::Out;
 
 pub const IMPLEMENTED: bool = true;
@@ -21,7 +24,7 @@ pub fn join(_outs: &mut [Out]) {}
 const ONES: [&str; 20] = ["බිංදුව", "එක", "දෙක", "තුන", "හතර", "පහ", "හය", "හත", "අට", "නවය", "දහය", "එකොළහ", "දොළහ", "දහතුන", "දහහතර", "පහළොව", "දහසය", "දහහත", "දහඅට", "දහනවය"];
 const TENS: [&str; 8] = ["විස්ස", "තිහ", "හතළිහ", "පනහ", "හැට", "හැත්තෑව", "අසූව", "අනූව"];
 /// Tens stem that joins a unit (විසි එක).
-const TENS_STEM: [&str; 8] = ["විසි", "තිස්", "හතලිස්", "පනස්", "හැට", "හැත්තෑ", "අසූ", "අනූ"];
+const TENS_STEM: [&str; 8] = ["විසි", "තිස්", "හතළිස්", "පනස්", "හැට", "හැත්තෑ", "අසූ", "අනූ"];
 const HUNDREDS: [&str; 9] = ["සීය", "දෙසීය", "තුන්සීය", "හාරසීය", "පන්සීය", "හයසීය", "හත්සීය", "අටසීය", "නවසීය"];
 const HUNDREDS_STEM: [&str; 9] = ["එකසිය", "දෙසිය", "තුන්සිය", "හාරසිය", "පන්සිය", "හයසිය", "හත්සිය", "අටසිය", "නවසිය"];
 
@@ -36,8 +39,9 @@ fn below_100(n: usize, out: &mut Vec<String>) {
     }
 }
 
-/// Cardinals: 21-99 are a tens stem + unit; hundreds are one word (දෙසිය) with a stem before a remainder;
-/// දහස, ලක්ෂ, කෝටි. From 10^14 up the digits are read one by one.
+/// Cardinals: 21-99 are a tens stem + unit; hundreds are one word (දෙසිය) with a stem before a remainder. What
+/// multiplies දහස, ලක්ෂ, කෝටි takes its stem form (තුන්දහස්, දොළොස් දහස්, විසි කෝටි), and දහස before a remainder is දහස්.
+/// From 10^14 up the digits are read one by one.
 pub fn cardinal(n: u128) -> Vec<String> {
     if n >= 100_000_000_000_000 {
         return n.to_string().chars().map(|d| ONES[d as usize - '0' as usize].to_string()).collect();
@@ -47,22 +51,42 @@ pub fn cardinal(n: u128) -> Vec<String> {
     out
 }
 
-/// Number prefixes that fuse with the scale word (2000 = දෙදහස).
-const MULT: [&str; 11] = ["", "", "දෙ", "තුන්", "හාර", "පන්", "හය", "හත්", "අට", "නව", "දස"];
+/// Stem forms of 1..=19 before a scale word.
+const STEM: [&str; 20] = ["", "එක්", "දෙ", "තුන්", "හාර", "පන්", "හය", "හත්", "අට", "නව", "දස", "එකොළොස්", "දොළොස්", "දහතුන්", "දහහතර", "පහළොස්", "දහසය", "දහහත්", "දහඅට", "දහනව"];
+
+/// `q` as the multiplier of a scale word.
+fn multiplier(q: u128, out: &mut Vec<String>) {
+    let (h, r) = (q / 100, (q % 100) as usize);
+    if q >= 1_000 {
+        words(q, out);
+        return;
+    }
+    if h > 0 {
+        out.push(HUNDREDS_STEM[h as usize - 1].to_string());
+    }
+    if r >= 20 {
+        out.push(TENS_STEM[r / 10 - 2].to_string());
+    }
+    let u = if r >= 20 { r % 10 } else { r };
+    if u > 0 {
+        out.push(STEM[u].to_string());
+    }
+}
 
 fn words(n: u128, out: &mut Vec<String>) {
     if n < 100 {
         below_100(n as usize, out);
         return;
     }
-    for (v, scale) in [(10_000_000u128, "කෝටි"), (100_000, "ලක්ෂ"), (1_000, "දහස")] {
+    for (v, scale) in [(10_000_000u128, "කෝටි"), (100_000, "ලක්ෂ"), (1_000, "දහස්")] {
         if n >= v {
             let (q, r) = (n / v, n % v);
+            let scale = if v == 1_000 && r == 0 { "දහස" } else { scale };
             if (2..=10).contains(&q) {
-                // one word: දෙදහස, තුන්දහස, හාරලක්ෂ
-                out.push(format!("{}{}", MULT[q as usize], scale));
+                // one word: දෙදහස, තුන්දහස්, දසදහස, දෙලක්ෂ
+                out.push(format!("{}{}", STEM[q as usize], scale));
             } else {
-                words(q, out);
+                multiplier(q, out);
                 out.push(scale.to_string());
             }
             if r > 0 {
@@ -126,7 +150,42 @@ fn sign(c: char) -> Option<&'static str> {
     })
 }
 
+/// Letter tagger trained on Google's Sinhala pronunciation dictionary (CC BY 4.0, see NOTICE; tools/google_lex.py).
+fn tagger() -> &'static LetTag {
+    static T: OnceLock<LetTag> = OnceLock::new();
+    T.get_or_init(|| LetTag::from_static(include_bytes!("../data/si.ltag")))
+}
+
+/// One word: the tagger's reading, or the rules for a word with a letter the tagger does not know.
 pub fn word(lw: &str) -> String {
+    let w: String = lw.chars().filter(|c| !matches!(c, '\u{200C}' | '\u{200D}' | '-' | '‐' | '\'' | '·')).collect();
+    let ph = if w.chars().count() < 2 { None } else { tagger().read(&w) };
+    let Some(ph) = ph else { return rules(lw) };
+    // a doubled consonant is written long
+    let mut out = String::with_capacity(lw.len() + 4);
+    // the source closes a diphthong with a glide where espeak-ng and Wiktionary write the vowel (මයිල් majil, පවුර paʋurə, තෛලය)
+    let mut s = String::new();
+    let mut before = ' ';
+    for (p, c) in ph.iter().zip(w.chars()) {
+        match (before, c, *p) {
+            ('ය', 'ි', "") => s.push('i'),
+            ('ව', 'ු', "") => s.push('u'),
+            (_, 'ෛ' | 'ෞ' | 'ඓ' | 'ඖ', _) => s.push_str(&p.replace('j', "i").replace('ʋ', "u")),
+            _ => s.push_str(p),
+        }
+        before = c;
+    }
+    let s = crate::lettag::doubled_aspirates(&s).replace("ttʃ", "tʃː").replace("ddʒ", "dʒː");
+    let mut prev = ' ';
+    for c in s.chars() {
+        out.push(if c == prev && !crate::lettag::is_vowel(c) { 'ː' } else { c });
+        prev = c;
+    }
+    crate::indic::mark_stress(&out)
+}
+
+/// The rules alone.
+fn rules(lw: &str) -> String {
     let cs: Vec<char> = lw.chars().filter(|&c| c != '\u{200C}' && c != '\u{200D}').collect();
     let n = cs.len();
     let mut out = String::new();
@@ -229,10 +288,11 @@ mod tests {
             (21, "විසි එක"),
             (100, "සීය"),
             (101, "එකසිය එක"),
-            (2024, "දෙදහස විසි හතර"),
-            (100000, "එක ලක්ෂ"),
-            (12345678, "එක කෝටි විසි තුන ලක්ෂ හතලිස් පහ දහස හයසිය හැත්තෑ අට"),
-            (999999999, "අනූ නවය කෝටි අනූ නවය ලක්ෂ අනූ නවය දහස නවසිය අනූ නවය"),
+            (2024, "දෙදහස් විසි හතර"),
+            (3000, "තුන්දහස"),
+            (100000, "එක් ලක්ෂ"),
+            (12345678, "එක් කෝටි විසි තුන් ලක්ෂ හතළිස් පන් දහස් හයසිය හැත්තෑ අට"),
+            (999999999, "අනූ නව කෝටි අනූ නව ලක්ෂ අනූ නව දහස් නවසිය අනූ නවය"),
         ] {
             assert_eq!(super::cardinal(n).join(" "), e, "{n}");
         }

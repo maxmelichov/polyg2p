@@ -206,7 +206,7 @@ fn accent_minimal_pairs() {
 fn phrases_numbers_and_counters() {
     let Some(g) = engine() else { return };
     let cases = [
-        ("東京の大学で日本語を勉強しています。", "toːkʲoːno daiɡakɯde nihoŋɡoo beŋkʲoː ɕite ima↓sɯ."),
+        ("東京の大学で日本語を勉強しています。", "toːkʲoːno daiɡakɯde nihoŋɡoo beŋkʲoːɕiteima↓sɯ."),
         // tsuitachi after a month, the counter reading of 20 people, question mark kept
         ("３月１日に２０人が来た？", "saŋ↓ɡatsɯ tsɯitatɕi↓ni nidʑɯː↓niŋɡa ki↓ta?"),
         ("１２３４５円です。", "itɕimaɴ↓ niseɴ↓ sam↓bʲakɯ jon↓dʑɯː ɡo↓endesɯ."),
@@ -216,10 +216,25 @@ fn phrases_numbers_and_counters() {
         ("学校に行った。", "ɡakkoːni itta."),
         // 言う is spoken ユー (its dictionary pronunciation is the spelling イウ); 言った keeps i
         ("彼は何も言う気がなかった。", "ka↓ɾewa na↓nimo jɯː kiɡa na↓katta."),
-        ("それは猫という動物だ。", "soɾewa ne↓koto jɯː doːbɯtsɯda."),
+        ("それは猫という動物だ。", "soɾewa ne↓kotojɯː doːbɯtsɯda."),
     ];
     for (text, want) in cases {
         assert_eq!(g.phonemize(text, Lang::Ja), want, "{text}");
+    }
+}
+
+/// Phrases that speakers do not separate (after Open JTalk's own rules), and two readings.
+#[test]
+fn joined_phrases_and_readings() {
+    let Some(g) = engine() else { return };
+    let ja = g.japanese().unwrap();
+    for (text, want) in [
+        ("女の子は母親を探していた。", "^オ[ンナ]ノコワ#ハ[ハオヤヲ#サ[ガシテイタ$"),
+        ("会議が終了した。", "^カ]イギガ#シュ[ーリョーシタ$"),
+        ("何の本ですか。", "^ナ]ンノ#ホ]ンデスカ$"),
+        ("他の人に聞く。", "^ホ[カノ#ヒ[トニ#キ[ク$"),
+    ] {
+        assert_eq!(ja.prosody_kana(text), want, "{text}");
     }
 }
 

@@ -1,0 +1,141 @@
+// Yucatec Maya in the 1984 / 2014 (INALI) alphabet: short vowel a, long low aa, long high áa, rearticulated (high)
+// a'a. Older letters (h, dz, tz, th, pp) are read as well.
+// Tones are Chao letters at the end of the syllable: high ˥ (áa, a'a), low ˩ (aa); short vowels carry none.
+// Sources: Wikipedia "Yucatec Maya language". Stress: the first long vowel, else the last
+// vowel. Numbers: the vigesimal school count, written from general knowledge (k'áal 20, bak 400, pik 8000); in daily
+// speech numbers
+// above four are mostly Spanish.
+name = Yucatec Maya
+alias = yua-mx
+script = Latn
+status = indicative
+apostrophe = ʼ
+typed = 7:ʔ
+decimal = punto
+minus = menos
+
+[classes]
+V = a e i o u aː eː iː oː uː
+L = aː eː iː oː uː
+C = b ɓ d f ɡ h j k kʼ l m n ɲ ŋ p pʼ ɾ r s ʃ t tʼ t͡ʃ t͡ʃʼ t͡s t͡sʼ w ʔ
+T = ˥ ˩
+PL = a e i o u
+GR = à è ì ò ù
+AC = á é í ó ú
+
+[pre]
+[ʔꞌ] > ʼ
+{GR} > {PL}
+// á'a, áa'a and a'a are one vowel shape
+{AC}ʼ{PL} > {PL}ʼ{PL}
+{AC}{PL}ʼ{PL} > {PL}ʼ{PL}
+
+[map]
+a > a
+aa > aː˩
+áa > aː˥
+áá > aː˥
+á > ˈa
+aʼa > a˥ʔa
+e > e
+ee > eː˩
+ée > eː˥
+éé > eː˥
+é > ˈe
+eʼe > e˥ʔe
+i > i
+ii > iː˩
+íi > iː˥
+íí > iː˥
+í > ˈi
+iʼi > i˥ʔi
+o > o
+oo > oː˩
+óo > oː˥
+óó > oː˥
+ó > ˈo
+oʼo > o˥ʔo
+u > u
+uu > uː˩
+úu > uː˥
+úú > uː˥
+ú > ˈu
+uʼu > u˥ʔu
+b > ɓ
+bʼ > ɓ
+c > k
+ch > t͡ʃ
+chʼ > t͡ʃʼ
+d > d
+dz > t͡sʼ
+f > f
+g > ɡ
+h > h
+j > h
+k > k
+kʼ > kʼ
+l > l
+m > m
+n > n
+ñ > ɲ
+p > p
+pʼ > pʼ
+pp > pʼ
+q > k
+r > ɾ
+rr > r
+s > s
+t > t
+tʼ > tʼ
+th > tʼ
+ts > t͡s
+tsʼ > t͡sʼ
+tz > t͡s
+tzʼ > t͡sʼ
+v > b
+w > w
+x > ʃ
+y > j
+z > s
+ʼ > ʔ
+
+[stress]
+first {V} / _{T}
+final
+
+[final]
+{T}{C} > {C:2}{T:1} / _# | _{C}
+
+[num]
+%card
+0: mix baʼal
+1: jun
+2: kaʼa
+3: óox
+4: kan
+5: joʼo
+6: wak
+7: uk
+8: waxak
+9: bolon
+10: lajun
+11: buluk
+12: lajkaʼa
+13: óoxlajun
+14: kanlajun
+15: joʼolajun
+16: waklajun
+17: uklajun
+18: waxaklajun
+19: bolonlajun
+20/20: << kʼáal[ yéetel >>]
+400/400: << bak[ yéetel >>]
+8000/8000: << pik[ yéetel >>]
+160000/160000: << kalab[ yéetel >>]
+
+[symbols]
+% = por ciento
+& = yéetel
++ = yéetel
+€ = euro
+$ = pesos

@@ -1,0 +1,403 @@
+// Plains Cree (nêhiyawêwin, y dialect) in the Standard Roman Orthography, with circumflex or macron for the long vowels, and
+// in Western Cree syllabics, which are first rewritten as SRO. Pointed syllabics show the long vowels; in unpointed text
+// they are read short. The stops are plain p t k, c is [t͡s], h before a stop is preaspiration.
+// Stress: the last syllable but two; the last one in words of two syllables.
+// Sources: Wikipedia "Cree syllabics"; syllable values: the Unicode character names. Values of the Roman letters, stress
+// and number words written from general knowledge, no source opened; checked against the dev part of crk_latn_narrow.
+name = Plains Cree
+alias = cr cre cwd csw crm
+script = Latn
+gold = crk_latn_narrow
+apostrophe = ʼ
+
+[classes]
+V = ʌ ɪ i ʊ ɑː iː oː eː
+C = p t k t͡s d͡ʒ s ʃ m n l ɾ h w j ð b d ɡ f v kʷ pʷ tʷ t͡sʷ sʷ mʷ nʷ
+W = p t k t͡s s m n
+WW = pʷ tʷ kʷ t͡sʷ sʷ mʷ nʷ
+
+[pre]
+ᐁ > ê
+ᐃ > i
+ᐄ > î
+ᐅ > o
+ᐆ > ô
+ᐊ > a
+ᐋ > â
+ᐌ > wê
+ᐍ > wê
+ᐎ > wi
+ᐏ > wi
+ᐐ > wî
+ᐑ > wî
+ᐒ > wo
+ᐓ > wo
+ᐔ > wô
+ᐕ > wô
+ᐗ > wa
+ᐘ > wa
+ᐙ > wâ
+ᐚ > wâ
+ᐯ > pê
+ᐱ > pi
+ᐲ > pî
+ᐳ > po
+ᐴ > pô
+ᐸ > pa
+ᐹ > pâ
+ᐺ > pwê
+ᐻ > pwê
+ᐼ > pwi
+ᐽ > pwi
+ᐾ > pwî
+ᐿ > pwî
+ᑀ > pwo
+ᑁ > pwo
+ᑂ > pwô
+ᑃ > pwô
+ᑄ > pwa
+ᑅ > pwa
+ᑆ > pwâ
+ᑇ > pwâ
+ᑌ > tê
+ᑎ > ti
+ᑏ > tî
+ᑐ > to
+ᑑ > tô
+ᑕ > ta
+ᑖ > tâ
+ᑗ > twê
+ᑘ > twê
+ᑙ > twi
+ᑚ > twi
+ᑛ > twî
+ᑜ > twî
+ᑝ > two
+ᑞ > two
+ᑟ > twô
+ᑠ > twô
+ᑡ > twa
+ᑢ > twa
+ᑣ > twâ
+ᑤ > twâ
+ᑫ > kê
+ᑭ > ki
+ᑮ > kî
+ᑯ > ko
+ᑰ > kô
+ᑲ > ka
+ᑳ > kâ
+ᑴ > kwê
+ᑵ > kwê
+ᑶ > kwi
+ᑷ > kwi
+ᑸ > kwî
+ᑹ > kwî
+ᑺ > kwo
+ᑻ > kwo
+ᑼ > kwô
+ᑽ > kwô
+ᑾ > kwa
+ᑿ > kwa
+ᒀ > kwâ
+ᒁ > kwâ
+ᒉ > cê
+ᒋ > ci
+ᒌ > cî
+ᒍ > co
+ᒎ > cô
+ᒐ > ca
+ᒑ > câ
+ᒒ > cwê
+ᒓ > cwê
+ᒔ > cwi
+ᒕ > cwi
+ᒖ > cwî
+ᒗ > cwî
+ᒘ > cwo
+ᒙ > cwo
+ᒚ > cwô
+ᒛ > cwô
+ᒜ > cwa
+ᒝ > cwa
+ᒞ > cwâ
+ᒟ > cwâ
+ᒣ > mê
+ᒥ > mi
+ᒦ > mî
+ᒧ > mo
+ᒨ > mô
+ᒪ > ma
+ᒫ > mâ
+ᒬ > mwê
+ᒭ > mwê
+ᒮ > mwi
+ᒯ > mwi
+ᒰ > mwî
+ᒱ > mwî
+ᒲ > mwo
+ᒳ > mwo
+ᒴ > mwô
+ᒵ > mwô
+ᒶ > mwa
+ᒷ > mwa
+ᒸ > mwâ
+ᒹ > mwâ
+ᓀ > nê
+ᓂ > ni
+ᓃ > nî
+ᓄ > no
+ᓅ > nô
+ᓇ > na
+ᓈ > nâ
+ᓉ > nwê
+ᓊ > nwê
+ᓋ > nwa
+ᓌ > nwa
+ᓍ > nwâ
+ᓎ > nwâ
+ᓓ > lê
+ᓕ > li
+ᓖ > lî
+ᓗ > lo
+ᓘ > lô
+ᓚ > la
+ᓛ > lâ
+ᓜ > lwê
+ᓝ > lwê
+ᓞ > lwi
+ᓟ > lwi
+ᓠ > lwî
+ᓡ > lwî
+ᓢ > lwo
+ᓣ > lwo
+ᓤ > lwô
+ᓥ > lwô
+ᓦ > lwa
+ᓧ > lwa
+ᓨ > lwâ
+ᓩ > lwâ
+ᓭ > sê
+ᓯ > si
+ᓰ > sî
+ᓱ > so
+ᓲ > sô
+ᓴ > sa
+ᓵ > sâ
+ᓶ > swê
+ᓷ > swê
+ᓸ > swi
+ᓹ > swi
+ᓺ > swî
+ᓻ > swî
+ᓼ > swo
+ᓽ > swo
+ᓾ > swô
+ᓿ > swô
+ᔀ > swa
+ᔁ > swa
+ᔂ > swâ
+ᔃ > swâ
+ᔐ > shê
+ᔑ > shi
+ᔒ > shî
+ᔓ > sho
+ᔔ > shô
+ᔕ > sha
+ᔖ > shâ
+ᔗ > shwê
+ᔘ > shwê
+ᔙ > shwi
+ᔚ > shwi
+ᔛ > shwî
+ᔜ > shwî
+ᔝ > shwo
+ᔞ > shwo
+ᔟ > shwô
+ᔠ > shwô
+ᔡ > shwa
+ᔢ > shwa
+ᔣ > shwâ
+ᔤ > shwâ
+ᔦ > yê
+ᔨ > yi
+ᔩ > yî
+ᔪ > yo
+ᔫ > yô
+ᔭ > ya
+ᔮ > yâ
+ᔯ > ywê
+ᔰ > ywê
+ᔱ > ywi
+ᔲ > ywi
+ᔳ > ywî
+ᔴ > ywî
+ᔵ > ywo
+ᔶ > ywo
+ᔷ > ywô
+ᔸ > ywô
+ᔹ > ywa
+ᔺ > ywa
+ᔻ > ywâ
+ᔼ > ywâ
+ᕂ > rê
+ᕄ > lê
+ᕆ > ri
+ᕇ > rî
+ᕈ > ro
+ᕉ > rô
+ᕊ > lo
+ᕋ > ra
+ᕌ > râ
+ᕍ > la
+ᕎ > rwâ
+ᕏ > rwâ
+ᕞ > thê
+ᕠ > thi
+ᕢ > thî
+ᕤ > tho
+ᕥ > thô
+ᕦ > tha
+ᕧ > thâ
+ᕨ > thwâ
+ᕩ > thwâ
+ᖊ > rê
+ᖋ > ri
+ᖌ > ro
+ᖍ > ra
+ᑊ > p
+ᐟ > t
+ᐠ > k
+ᐨ > c
+ᒼ > m
+ᐣ > n
+ᐢ > s
+ᐩ > y
+ᕀ > y
+ᐤ > w
+ᐦ > h
+ᕁ > hk
+ᕽ > hk
+ᐧ > w
+ᓬ > l
+ᕒ > r
+ᙾ > hk
+ā > â
+á > â
+aa > â
+ē > ê
+é > ê
+e > ê
+ī > î
+í > î
+ii > î
+ō > ô
+ó > ô
+oo > ô
+č > c
+š > sh
+ý > y
+[ʼʻꞌ] > 0
+
+[map]
+a > ʌ
+â > ɑː
+ê > eː
+i > ɪ
+î > iː
+o > ʊ
+ô > oː
+u > ʊ
+b > b
+c > t͡s
+ch > t͡s
+d > d
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+p > p
+q > k
+r > ɾ
+s > s
+sh > ʃ
+t > t
+th > ð
+ð > ð
+v > v
+w > w
+x > ks
+y > j
+z > s
+- > 0
+
+[post]
+{W}w > {WW} / _{V}
+// i is close before a final y, w
+ɪ > i / _(j|w)#
+
+[stress]
+antepenult
+final
+
+[num]
+%card
+0: mwâc kîkway
+1: pêyak
+2: nîso
+3: nisto
+4: nêwo
+5: niyânan
+6: nikotwâsik
+7: têpakohp
+8: ayinânêw
+9: kêkâ-mitâtaht
+10: mitâtaht
+11: pêyakosâp
+12: nîsosâp
+13: nistosâp
+14: nêwosâp
+15: niyânanosâp
+16: nikotwâsosâp
+17: têpakohposâp
+18: ayinânêwosâp
+19: kêkâ-mitâtahtosâp
+20: nîstanaw[ >%teen>]
+30: nistomitanaw[ >%teen>]
+40: nêmitanaw[ >%teen>]
+50: niyânomitanaw[ >%teen>]
+60: nikotwâsomitanaw[ >%teen>]
+70: têpakohpomitanaw[ >%teen>]
+80: ayinânêmitanaw[ >%teen>]
+90: kêkâ-mitâtahtomitanaw[ >%teen>]
+100: <%times< mitâtahtomitanaw[ ayiwâk >>]
+1000: <%times< kihci-mitâtahtomitanaw[ ayiwâk >>]
+1000000: <%times< kihci-kihci-mitâtahtomitanaw[ ayiwâk >>]
+%teen
+1: =%card=osâp
+2: nîsosâp
+3: nistosâp
+4: nêwosâp
+5: =%card=osâp
+6: nikotwâsosâp
+7: =%card=osâp
+%times
+1: 
+2: nîswâw
+3: nistwâw
+4: nêwâw
+5: niyânanwâw
+6: nikotwâswâw
+7: têpakohpwâw
+8: ayinânêwâw
+9: kêkâ-mitâtahtwâw
+10: mitâtahtwâw
+11: =%card=wâw
+
+[symbols]
+& = mîna
++ = mîna

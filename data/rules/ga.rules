@@ -1,0 +1,491 @@
+// Irish. The model is the common core of the standard ("An Lárchanúint") with the sounds of
+// Connacht: stress on the first syllable, ao = iː, bh mh = w / vʲ, long vowels before ll nn m (ceann, trom), -igh = iː.
+// Sources: Wikipedia "Irish orthography"; checked against the dev part of gle_latn_broad.
+// Every consonant is broad (ˠ) or slender (ʲ). The spelling shows it through the vowel letters next to it: the first
+// section writes slender consonants with Cyrillic letters (б ц д ф г х л м н п р с т в for b c d f g h l m n p r s t v),
+// the rest of the file reads b = bˠ and б = bʲ.
+// Strong n l (initial, double, beside t d s) are dental n̪ˠ l̪ˠ and n̠ʲ l̠ʲ, the others nˠ lˠ nʲ lʲ.
+name = Irish
+alias = gle ga-ie
+script = Latn
+gold = gle_latn_broad
+status = indicative
+decimal = pointe
+minus = míneas
+
+[classes]
+// broad consonant letters, and the letters that stand for the slender ones
+C = b c d f g h l m n p r s t v
+S = б ц д ф г х л м н п р с т в
+W = b c d f g h l m n p r s t v б ц д ф г х л м н п р с т в
+// phones
+VS = a ɛ ɪ ɔ ʊ
+K = bˠ bʲ k c d̪ˠ dʲ fˠ fʲ ɡ ɟ h lˠ lʲ l̪ˠ l̠ʲ l̪ˠː l̠ʲː mˠ mʲ nˠ nʲ n̪ˠ n̠ʲ n̪ˠː n̠ʲː ŋ ɲ pˠ pʲ ɾˠ ɾʲ ɾˠː sˠ ʃ t̪ˠ tʲ w vˠ vʲ x ç ɣ j
+
+[pre]
+' > 0
+’ > 0
+// ae is [eː] between broad consonants
+ae > æ
+// aon, haon "one" have [eː], the other words in ao [iː]
+aon > æn / #h?_#
+// tabhair "give" has [uː]
+abha > ú / #(t|th|dt)_
+umhacht > úcht
+// slender beside e i; r is broad at the beginning and before d l n s t, s before m p f r
+{C} > {S} / _{C}*[eéií] | [ií]{C}*_{C}*#
+р > r / #_ | #с_ | _[длнс] | _т~х
+с > s / #_[мпфr]
+// future and conditional -f- is h or devoices the consonant before it
+f > θ / {W}_(aiдх|aiмiд|aiнн|adh|ar|ad|as|aí|á|aр)# | [áéíóúiua]_(aiдх|aiмiд|aiнн|adh|ar|ad|aí|á)#
+ф > θ / {W}_(iдх|iмiд|iнн|eadh|ear|ead|eas|í|eá)# | [áéíóúi]_(iдх|iмiд|iнн|eadh|ear|ead|í|eá)#
+
+// bh mh dh gh after a short stressed vowel: diphthongs and long vowels
+omh > α / #d_a
+omh > ó / #{W}*_
+abh > α / #{W}*_
+eabh > eα / #{W}*_
+amh > α / #{W}*_
+eamh > eα / #{W}*_
+o(bh|dh|gh) > α / #{W}*_
+u(bh|mh) > ú / #{W}*_{W} | #{W}*_[aáio]
+adh > β / #{W}*_{W} | #{W}*_[aáio]
+agh > β / #{W}*_{W} | #{W}*_[aáio]
+(ai|oi|ei)(дх|гх) > β / #{W}*_
+ui(дх|гх) > í / #{W}*_
+i(дх|гх) > í / #{W}*_
+// unstressed endings
+ai(дх|гх) > a / #{W}*u_#
+(дх|гх) > 0 / [áéóú]i_#
+ai(дх|гх) > í / _#
+i(дх|гх) > í / _#
+// conditional and habitual past: [əx] (before a pronoun Connacht has [ətʲ], Ulster has [uː] everywhere)
+θeadh > θach / _#
+eadh > e / _#
+θadh > θach / _#
+adh > a / _#
+eamh > av / _#
+amh > av / _#
+
+[map]
+// vowels
+a > a
+ai > a
+ea > a
+eai > a
+e > ɛ
+ei > ɛ
+i > ɪ
+io > ɪ
+io > ʊ / _[bcgmpf]
+o > ɔ
+oi > ɛ
+oi > ɪ / _[нмnm]
+oi > ɔ / _с | _cht | _цхт | _[рr][тснд]
+u > ʊ
+ui > ɪ
+iu > ʊ
+á > ɑː
+ái > ɑː
+eá > ɑː
+eái > ɑː
+é > eː
+éa > eː
+éi > eː
+æ > eː
+æi > eː
+í > iː
+ío > iː
+aí > iː
+aío > iː
+oí > iː
+oío > iː
+uí > iː
+uío > iː
+ao > iː
+aoi > iː
+ó > oː
+ói > oː
+eo > oː
+eoi > oː
+eó > oː
+eói > oː
+ú > uː
+úi > uː
+iú > uː
+iúi > uː
+ia > i͡ə
+iai > i͡ə
+ua > u͡ə
+uai > u͡ə
+iá > iː ɑː
+iái > iː ɑː
+ió > iː oː
+iói > iː oː
+uá > uː ɑː
+uái > uː ɑː
+uó > uː oː
+uói > uː oː
+α > a͡u
+αi > a͡u
+αa > a͡u
+αai > a͡u
+eα > a͡u
+eαi > a͡u
+eαa > a͡u
+eαai > a͡u
+eβ > a͡i
+β > a͡i
+βa > a͡i
+βai > a͡i
+βea > a͡i
+βi > a͡i
+
+// eclipsis
+mb > mˠ / #_
+мб > mʲ / #_
+gc > ɡ / #_
+гц > ɟ / #_
+nd > n̪ˠ / #_
+нд > n̠ʲ / #_
+bp > bˠ / #_
+бп > bʲ / #_
+dt > d̪ˠ / #_
+дт > dʲ / #_
+bhf > w / #_
+бхф > vʲ / #_
+ng > ŋ / #_
+нг > ɲ / #_
+ts > t̪ˠ / #_
+тс > tʲ / #_
+
+// consonants
+b > bˠ
+б > bʲ
+bh > w
+бх > vʲ
+c > k
+ц > c
+ch > x
+цх > ç
+цх > x / _т
+d > d̪ˠ
+д > dʲ
+dh > ɣ / #_
+дх > j / #_
+dh > 0
+дх > 0
+f > fˠ
+ф > fʲ
+fh > 0
+фх > 0
+g > ɡ
+г > ɟ
+gh > ɣ / #_
+гх > j / #_
+gh > 0
+гх > 0
+h > h
+х > h
+l > l̪ˠ / #_ | _[tdsnr] | [tdsnr]_
+л > l̠ʲ / #_ | _[тдсн] | [тдсн]_
+l > lˠ
+л > lʲ
+ll > l̪ˠː
+лл > l̠ʲː
+m > mˠ
+м > mʲ
+mh > w
+мх > vʲ
+n > n̪ˠ / #_ | _[tdslr] | [tdslr]_
+н > n̠ʲ / #_ | _[тдсл] | [тдсл]_
+n > nˠ
+н > nʲ
+nn > n̪ˠː
+нн > n̠ʲː
+nc > ŋ k
+нц > ɲ c
+ng > ŋ ɡ
+нг > ɲ ɟ
+ng > ŋ / _[lnr]
+нгт > n̠ʲ tʲ
+p > pˠ
+п > pʲ
+ph > fˠ
+пх > fʲ
+r > ɾˠ
+р > ɾʲ
+rr > ɾˠː
+рр > ɾˠː
+s > sˠ
+с > ʃ
+sh > h
+сх > h
+t > t̪ˠ
+т > tʲ
+th > h
+тх > h
+th > 0 / [áóúéí]_# | ao_# | ua_# | ia_#
+тх > 0 / [áóúéí]i?_# | aoi_# | uai_#
+v > vˠ
+в > vʲ
+// voiced stops before th and the f of the future are voiceless
+bth > pˠ
+бтх > pʲ
+gth > k
+гтх > c
+dth > t̪ˠ
+дтх > tʲ
+cth > k
+цтх > c
+pth > pˠ
+птх > pʲ
+tth > t̪ˠ
+ттх > tʲ
+bθ > pˠ
+бθ > pʲ
+gθ > k
+гθ > c
+dθ > t̪ˠ
+дθ > tʲ
+cθ > k
+цθ > c
+pθ > pˠ
+пθ > pʲ
+tθ > t̪ˠ
+тθ > tʲ
+sθ > sˠ
+сθ > ʃ
+chθ > x
+цхθ > ç
+θ > h
+j > dʒ
+k > k
+q > k
+w > w
+x > k sˠ
+y > ɪ
+z > z
+
+[post]
+// long vowels before rd rl rn rr, and before ll nn m ng at the end of a stressed syllable
+a > ɑː / #{K}*_ɾˠː# | #{K}*_ɾˠː{K} | #{K}*_[ɾˠɾʲ](d̪ˠ|dʲ|l̪ˠ|l̠ʲ|n̪ˠ|n̠ʲ|lʲ|nʲ)
+ɔ > oː / #{K}*_ɾˠː# | #{K}*_ɾˠː{K} | #{K}*_[ɾˠɾʲ](d̪ˠ|dʲ|l̪ˠ|l̠ʲ|n̪ˠ|n̠ʲ|lʲ|nʲ)
+ʊ > uː / #{K}*_[ɾˠɾʲ](d̪ˠ|dʲ|l̪ˠ|l̠ʲ|n̪ˠ|n̠ʲ|lʲ|nʲ)
+a > ɑː / #{K}*_[n̪ˠːn̠ʲːl̪ˠːl̠ʲːmˠ]#
+ɔ > a͡u / #{K}*_l̪ˠː#
+ɔ > uː / #{K}*_[n̪ˠːmˠ]# | #{K}*_ŋ ɡ#
+ɪ > iː / #{K}*_[n̠ʲːl̠ʲːmʲ]#
+ɛ > iː / #{K}*_[n̠ʲːl̠ʲːmʲ]#
+n̪ˠː > n̪ˠ
+n̠ʲː > n̠ʲ
+l̪ˠː > l̪ˠ
+l̠ʲː > l̠ʲ
+ɾˠː > ɾˠ
+// a vowel sounds between l n r and b f g m bh ch after a short vowel: gorm, dearg, ainm
+0 > ə / #{K}*{VS}[ɾˠlˠnˠl̪ˠn̪ˠ]_[bˠfˠɡmˠwx] | #{K}*{VS}[ɾʲlʲnʲl̠ʲn̠ʲ]_[bʲfʲɟmʲvʲç]
+
+[stress]
+initial
+
+[final]
+%{VS} > ə
+ə > ɪ / _[cɟ]
+
+[words]
+// particles, prepositions and pronouns with a weak vowel of their own
+an ən̪ˠ
+na n̪ˠə
+a ə
+ag ɛɟ
+ar ɛɾʲ
+as asˠ
+is ɪsˠ
+agus aɡəsˠ
+go ɡə
+do d̪ˠə
+de dʲə
+den dʲɛnˠ
+don d̪ˠɔnˠ
+i ə
+in ənʲ
+le lʲɛ
+mo mˠə
+sa sˠə
+san sˠənˠ
+nach n̪ˠax
+gur ɡəɾˠ
+gan ɡanˠ
+seo ʃɔ
+sin ʃɪnʲ
+// stress on the second syllable
+anseo ənʲʃˈɔ
+ansin ənʲʃˈɪnʲ
+ansiúd ənʲʃˈuːd̪ˠ
+anois ənˠˈɪʃ
+aniar ənʲˈi͡əɾˠ
+aníos ənʲˈiːsˠ
+anuas ənˠˈu͡əsˠ
+anoir ənˠˈɛɾʲ
+anocht ənˠˈɔxt̪ˠ
+anonn ənˠˈuːn̪ˠ
+anall ənˠˈɑːl̪ˠ
+aneas ənʲˈasˠ
+aduaidh əd̪ˠˈu͡ə
+aréir əɾʲˈeːɾʲ
+arís əɾʲˈiːʃ
+araon əɾˠˈiːnˠ
+arú əɾˠˈuː
+amú əmˠˈuː
+ariamh əɾʲˈi͡əw
+amach əmˠˈax
+amuigh əmˠˈɪɟ
+amháin əwˈɑːnʲ
+amárach əmˠˈɑːɾˠəx
+isteach əʃtʲˈax
+istigh əʃtʲˈɪɟ
+istoíche əsˠt̪ˠˈiːçə
+inniu ənʲˈʊ
+inné ənʲˈeː
+abhaile əwˈalʲə
+abhus əwˈʊsˠ
+atá ət̪ˠˈɑː
+tobac t̪ˠəbˠˈak
+cathain kəhˈɪnʲ
+// irregular
+aige ˈɛɟə
+aici ˈɛcə
+bead bʲˈɛd̪ˠ
+bheas vʲˈɛsˠ
+beag bʲˈɛɡ
+beaga bʲˈɛɡə
+bheag vʲˈɛɡ
+bheadh vʲˈɛx
+mbeadh mʲˈɛx
+beidh bʲˈɛj
+bheidh vʲˈɛj
+mbeidh mʲˈɛj
+bhfuil wˈɪlʲ
+raibh ɾˠˈɛvʲ
+euro jˈuːɾˠoː
+faigh fˠˈaː
+maith mˠˈah
+mhaith wˈah
+athair ˈahəɾʲ
+deoch dʲˈɔx
+eochair ˈɔxəɾʲ
+domhan d̪ˠˈa͡unˠ
+domhain d̪ˠˈa͡unʲ
+
+[num]
+%m
+0: náid
+1: a haon
+2: a dó
+3: a trí
+4: a ceathair
+5: a cúig
+6: a sé
+7: a seacht
+8: a hocht
+9: a naoi
+10: a deich
+11: a haon déag
+12: a dó dhéag
+13: >> déag
+20: fiche[ >>]
+30: tríocha[ >>]
+40: daichead[ >>]
+50: caoga[ >>]
+60: seasca[ >>]
+70: seachtó[ >>]
+80: ochtó[ >>]
+90: nócha[ >>]
+100: céad[ >>]
+200: <%c< chéad[ >>]
+700: <%c< gcéad[ >>]
+1000: míle[ >>]
+2000: <%c< mhíle[ >>]
+7000: <%c< míle[ >>]
+11000/1000: aon mhíle dhéag[ >>]
+12000/1000: <%t<[ >>]
+20000/1000: <%c< mhíle[ >>]
+100000/1000: <%c< míle[ >>]
+1000000: milliún[ >>]
+2000000: <%c< mhilliún[ >>]
+7000000: <%c< milliún[ >>]
+20000000/1000000: <%c< milliún[ >>]
+1000000000: billiún[ >>]
+2000000000: <%c< billiún[ >>]
+// before a noun
+%c
+1: aon
+2: dhá
+3: trí
+4: ceithre
+5: cúig
+6: sé
+7: seacht
+8: ocht
+9: naoi
+10: deich
+11: >> déag
+20: fiche[ is >>]
+30: tríocha[ is >>]
+40: daichead[ is >>]
+50: caoga[ is >>]
+60: seasca[ is >>]
+70: seachtó[ is >>]
+80: ochtó[ is >>]
+90: nócha[ is >>]
+100: céad[ >>]
+200: << chéad[ >>]
+700: << gcéad[ >>]
+// thousands 12 to 19: dhá mhíle dhéag
+%t
+12: >%c> mhíle dhéag
+17: >%c> míle dhéag
+
+[symbols]
+% = faoin gcéad
+& = agus
++ = móide
+€ = euro
+$ = dollar
+£ = punt
+° = céim
+= = cothrom le
+@ = ag
+
+[abbrev]
+srl = agus araile
+lch = leathanach
+uimh = uimhir
+
+[letters]
+a = ɑː
+b = bʲeː
+c = ceː
+d = dʲeː
+e = eː
+f = ɛfʲ
+g = ɟeː
+h = heːtʃ
+i = iː
+j = dʒeː
+k = kɑː
+l = ɛlʲ
+m = ɛmʲ
+n = ɛnʲ
+o = oː
+p = pʲeː
+q = kuː
+r = ɛɾʲ
+s = ɛʃ
+t = tʲeː
+u = uː
+v = vʲeː
+w = d̪ˠʊbəluː
+x = ɛksˠ
+y = waɪ
+z = zɛd

@@ -1,7 +1,7 @@
 """Broad-phone collapse for Luxembourgish (used by eval_acc.py). Very generous, because the gold mixes the
 conventions of its contributors: ë as `ə` or `e`, r as `r ʀ ʁ ɐ`, ch as `ç χ ɕ x`, diphthongs as `æ i̯` / `æɪ`,
 dark vowels with length marks. Folded: ə/e/ɛ/æ?/ɐ (one reduced class), ɑ/a/ä, length, glide marks,
-r variants, the dorsal fricatives, ʊ/u, ɪ/i, voicing of final obstruents, ɜ/ə, stress.
+r variants, r in the coda (written r, ɐ, ɐ̯ or not at all after aː), the dorsal fricatives, ʊ/u, ɪ/i, voicing of final obstruents, ɜ/ə, stress.
 Not folded: consonant identity otherwise, the diphthong vs vowel+glide count (written as two phones)."""
 import re
 import unicodedata
@@ -24,4 +24,8 @@ PAIRS = [("ɑ", "a"), ("ä", "a"), ("ɛ", "e"), ("æ", "e"), ("ə", "e"), ("ɐ",
 def collapse(s):
     for a, b in PAIRS:
         s = s.replace(a, b)
+    s = re.sub(r"(.)\1", r"\1", s)
+    # r in the coda: the gold writes Buer as uər uɐ uɐ̯, -er as ər ɐ, Aarm as aːrm aːm
+    s = re.sub("(?<=a)r(?=[^aeiou]|$)", "", s)
+    s = re.sub("(?<=[eiou])r(?=[^aeiou]|$)", "e", s)
     return re.sub(r"(.)\1", r"\1", s)

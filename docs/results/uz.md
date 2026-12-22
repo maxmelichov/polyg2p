@@ -3,7 +3,7 @@
 Rules only (`src/uz.rs`), Latin script (`oʻ gʻ` with any of the apostrophe characters in use), no
 lexicon. `sh ch ng` are digraphs, `ng` is `ŋɡ` before a vowel (`menga`) and `ŋ` elsewhere (`tong`),
 `n`+`gʻ` is two sounds (`toʻngʻiz`), `x` is `χ`, `j` is `dʒ`, `y` is `j`, the tutuq belgisi is `ʔ`,
-`o` is `ɒ` and `oʻ` is `o`. Stress is the last syllable.
+`o` is `ɒ` and `oʻ` is `o`. Stress is the last syllable but for the cases at the end of this page.
 
 ## Accuracy: unmeasured (330 gold words)
 
@@ -25,7 +25,6 @@ tSyɾˈɑjɫy), so its 39% is mostly notation. Vowels follow the Wiktionary broa
 ## Known gaps
 
 * No vowel harmony or reduction (`a` is not lowered, `i` is not centralised).
-* Stress is always final; the exceptions (particles, some loans) are not listed.
 * Russian loans keep their spelling reading (`Rossiya`, which the gold writes with a Russian reduction).
 
 ## Cyrillic script
@@ -37,3 +36,22 @@ spelling (327/327; before: 324 empty outputs).
 Letters of the neighbouring Cyrillic alphabets that turn up in Uzbek text (`і ї є ґ ҷ ӣ ӯ ү ұ ө ә ң ҡ ҫ`, in names and in
 Tajik or Kazakh spellings) are read as the nearest Uzbek letter instead of being dropped inside the word
 (`Садиківна` `sadikivnˈa`, before `sadikvna`).
+
+## 2026-12-22: Wiktionary IPA with stress marks
+
+The WikiPron files drop the stress marks, so stress was unmeasured until now. This set is the IPA of the Uzbek entries of en.wiktionary
+(kaikki.org dump, CC BY-SA, evaluation only, not in the repository), split by sha256(word) % 5: bucket 0 is test, scored once on this date,
+the rest is dev, which the rules were tuned on. Words: through `tools/collapse_uz.py`. Stress: position of the stressed vowel, words of two
+or more syllables whose entry marks it. Where this section and the text above disagree, this section is the current state.
+
+| set | system | words right | stress right |
+|---|---|---|---|
+| dev (387 words, stress on 241) | before | 92.5% | 92.9% |
+| dev (387 words, stress on 241) | after | 92.5% | 95.0% |
+| dev (387 words, stress on 241) | espeak-ng | 36.2% | 7.1% |
+| test (100 words, stress on 62) | before | 91.0% | 93.5% |
+| test (100 words, stress on 62) | after | 91.0% | 93.5% |
+| test (100 words, stress on 62) | espeak-ng | 33.0% | 8.1% |
+
+New: stress before the negative -ma (bormadi), the question particle -mi outside the stress, a short list of adverbs (bugun, ertaga). They come
+from general knowledge of the language; the gold has almost no such words, so the change is unmeasured beyond "no loss".

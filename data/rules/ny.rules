@@ -1,0 +1,162 @@
+// Chichewa / Chinyanja (Malawi, Zambia), standard orthography.
+// Source: Wikipedia "Chewa language" (phonology).
+// Not in the spelling: tone. l and r are one sound, a retroflex tap; e and o are written e o.
+name = Chichewa
+alias = nya ny-mw chewa nyanja
+script = Latn
+gold = nya_latn_broad
+decimal = pointi
+minus = kuchotsa
+range = mpaka
+thousands = ,
+unit_first = yes
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w ŵ x y z
+NL = c d g h j k l n q r s t x z
+
+[pre]
+[’ʼ‘`] > '
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+b > ɓ
+b > b / m_ | _z | _v
+c > k
+ch > t͡ʃ
+tch > t͡ʃʰ
+ntch > nt͡ʃʰ
+d > ɗ
+d > d / n_
+dy > ɗʲ
+dz > d͡z
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+kh > kʰ
+l > ɽ
+m > m
+m > ɱ / _f | _v
+m' > m̩
+n > n
+n > ŋ / _g | _k
+ng > ŋɡ
+ng' > ŋ
+ny > ɲ
+p > p
+ph > pʰ
+ps > psʲ
+bz > bzʲ
+q > k
+r > ɽ
+s > s
+sh > ʃ
+t > t
+th > tʰ
+ts > t͡s
+v > v
+w > w
+ŵ > β
+x > ks
+y > j
+y > i / {C}_# | {C}_{C}
+ny > ni / _#
+z > z
+zy > ʒ
+// m from mu- before a consonant that is not labial is a syllable: mtsikana, mkazi
+m > m̩ / _{NL}
+
+[stress]
+mono = no
+penult
+
+[num]
+%spellout
+0: ziro
+1: chimodzi
+2: ziwiri
+3: zitatu
+4: zinayi
+5: zisanu
+6: zisanu ndi chimodzi
+7: zisanu ndi ziwiri
+8: zisanu ndi zitatu
+9: zisanu ndi zinayi
+10: khumi[ ndi >>]
+20: makumi <%ma<[ ndi >>]
+100: zana[ ndi >>]
+200: mazana <%ma<[ ndi >>]
+1000: chikwi[ ndi >>]
+2000: zikwi <<[ ndi >>]
+1000000: miliyoni[ ndi >>]
+2000000: mamiliyoni <%ma<[ ndi >>]
+1000000000: biliyoni[ ndi >>]
+2000000000: mabiliyoni <%ma<[ ndi >>]
+%ma
+1: limodzi
+2: awiri
+3: atatu
+4: anayi
+5: asanu
+6: asanu ndi limodzi
+7: asanu ndi awiri
+8: asanu ndi atatu
+9: asanu ndi anayi
+10: =%spellout=
+
+[symbols]
+% = peresenti
+$ = madola
+€ = mayuro
+£ = mapaundi
+& = ndi
++ = kuphatikiza
+° = madigiri
+= = ndi
+
+[abbrev]
+dr = dokotala
+bz = bizinesi
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt
+
+[units]
+km = makilomita
+m = mamita
+cm = masentimita
+mm = mamilimita
+kg = makilogalamu
+km/h = makilomita pa ola

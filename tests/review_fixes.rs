@@ -11,6 +11,9 @@ fn armenian_marks_and_copula() {
     for (w, ph) in [("եմ", "ˈem"), ("եք", "ˈekʰ"), ("ով", "ˈov"), ("ես", "jˈes")] {
         assert_eq!(p("hy", w), ph, "{w}");
     }
+    // Western Armenian is its own reading, not the Eastern one
+    assert_eq!((p("hy", "տուն"), p("hyw", "տուն")), ("tˈun".into(), "dˈun".into()));
+    assert_eq!(p("hyw", "2"), p("hyw", "երկու"));
 }
 
 #[test]
@@ -35,7 +38,7 @@ fn hausa_initial_apostrophe_y() {
 
 #[test]
 fn tagalog_ng_particle() {
-    assert_eq!(p("tl", "ng"), "nˈaŋ");
+    assert_eq!(p("tl", "ng"), "naŋ"); // a clitic particle: no stress
 }
 
 #[test]
@@ -56,7 +59,7 @@ fn vietnamese_level_tone_and_acronyms() {
 #[test]
 fn luxembourgish_sechs_merci() {
     assert_eq!(p("lb", "sechs"), "zˈæks");
-    assert_eq!(p("lb", "merci"), "mˈɛʁsiː");
+    assert_eq!(p("lb", "merci"), "mˈæʀsi");
 }
 
 #[test]

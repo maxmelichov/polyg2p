@@ -35,7 +35,8 @@ const UNSTRESSED: &[&str] = &[
     "als", "ho", "ens", "se", "pel", "li", "em", "us", "pels", "et", "uns", "lo", "nos", "los", "me", "te",
     "vos", "ne", "ses", "tes", "sos", "tos", "mos", "n", "l", "d", "m", "t",
     "s", "ls", "ns",
-    
+    // unstressed possessives (mon pare, sa mare)
+    "mon", "ton", "son", "ma", "ta", "sa",
 ];
 /// Enclitic pronouns after a hyphen (unstressed, reduced).
 const ENCLITIC: &[&str] = &[
@@ -57,24 +58,57 @@ const RS_STEMS: &[&str] = &[
 /// Compounds and prefixes whose first vowel is not reduced: (prefix, letter index, phone).
 const UNREDUCED: &[(&str, usize, &str)] = &[
     ("sobre", 1, "o"), ("benvingu", 1, "e"), ("benestar", 1, "e"), ("gairebé", 1, "a"), ("qualsevol", 2, "a"),
-    ("portaveu", 1, "ɔ"), ("passaport", 1, "a"), ("malaurada", 1, "a"), ("contrasenya", 1, "ɔ"),
+    ("portaveu", 1, "ɔ"), ("passaport", 1, "a"), ("malaurada", 1, "a"), ("contrasenya", 1, "o"),
+    ("benvolg", 1, "e"), ("menyspre", 1, "ɛ"),
+];
+/// Prefixes and first members of compounds that keep a full vowel under their
+/// secondary stress (antibiòtic, autobús, contraatac): (prefix, letter index,
+/// phone, continuations where the letters are not that prefix).
+const COMPOUND: &[(&str, usize, &str, &[&str])] = &[
+    ("anti", 0, "a", &["c#", "cs#", "g", "q", "lop", "pat", "pod", "fon", "cip", "monià", "ll", "ł", "ciclònic"]),
+    ("auto", 0, "a", &["r", "nom", "màt", "mat", "nòm", "psi"]),
+    ("contra", 1, "ɔ", &["r", "ct", "st", "d", "ban", "cci", "cc", "b#", "ure", "u", "c#", "ll", "ent", "lt"]),
+    ("macro", 1, "a", &["cos", "scò"]),
+    ("aero", 1, "e", &[]),
+    ("neo", 1, "e", &["#", "n#", "lít"]),
+    ("termo", 1, "ɛ", &["#", "s#"]),
+    ("euro", 0, "ɛ", &["#", "s#", "pe"]),
+    ("neuro", 1, "ɛ", &["na", "nes", "log", "lòg", "pat", "pàt", "deg", "si", "ti"]),
+    ("pseudo", 2, "ɛ", &[]),
+    ("semi", 1, "ɛ", &["n", "t", "r", "o"]),
+    ("arxi", 0, "a", &["u#", "us#", "v", "pèl"]),
+    ("electro", 2, "ɛ", &["l", "n#", "ns#", "nic", "cu"]),
+    ("socio", 1, "ɔ", &["l", "paties"]),
+    ("porta", 1, "ɔ", &["#", "r", "l", "da", "nt", "t", "v", "d", "ble", "bil", "m#", "u#"]),
+    ("passa", 1, "a", &["#", "r", "tg", "v", "d", "nt", "m#", "u#", "ssin"]),
+    ("paraca", 3, "a", &["#"]),
+    ("paranormal", 3, "a", &[]), ("parabris", 3, "a", &[]), ("paramilitar", 3, "a", &[]), ("parafang", 3, "a", &[]),
+    ("parallamp", 3, "a", &[]), ("para-sol", 3, "a", &[]), ("parasol", 3, "a", &[]), ("paravent", 3, "a", &[]),
+    ("mals", 1, "a", &["#"]), ("malb", 1, "a", &[]), ("maldec", 1, "a", &[]), ("maldes", 1, "a", &[]), ("malfi", 1, "a", &[]),
+    ("maln", 1, "a", &[]), ("malp", 1, "a", &[]), ("malv", 1, "a", &["at", "ad"]), ("malent", 1, "a", &[]),
+    ("malest", 1, "a", &[]), 
+    ("capd", 1, "a", &[]), ("capv", 1, "a", &[]), ("capn", 1, "a", &[]),
+    ("benestar", 1, "e", &[]), ("rere", 1, "e", &["#"]), ("renta", 1, "e", &["#", "r", "t", "d", "ble", "v#", "nt"]),
 ];
 /// Polysyllables in -or/-ar/-er/-ir whose final r is pronounced.
 const R_PRONOUNCED: &[&str] = &[
     "favor", "motor", "valor", "vapor", "vigor", "rigor", "tumor", "sabor", "sonor", "decor", "licor", "labor",
     "furor", "fervor", "pudor", "tricolor", "incolor", "locomotor", "ciclomotor", "fluor", "meteor", "estor",
-    "icor", "astor", "clor", "amor", "honor", "humor", "rumor", "horror", "error", "terror", "fòsfor", "condor",
+    "icor", "astor", "clor", "menor", "tenor", "tresor", "amor", "honor", "humor", "rumor", "temor", "socor", "horror", "error", "terror", "fòsfor", "condor",
     "popular", "singular", "regular", "irregular", "particular", "similar", "familiar", "militar", "circular",
     "nuclear", "solar", "polar", "lunar", "escalar", "exemplar", "vulgar", "cel·lular", "molecular", "muscular",
     "titular", "secular", "angular", "triangular", "rectangular", "auxiliar", "peculiar", "articular",
-    "espectacular", "capitular", "consular", "insular", "peninsular", "radar", "cigar", "jaguar", "avatar",
+    "espectacular", "capitular", "consular", "insular", "peninsular", "radar", "cigar", "balear", "madagascar", "jaguar", "avatar",
     "autocar", "caviar", "tsar", "calamar", "atzar", "basar", "billar", "mular", "ultramar", "plenamar",
-    "baixamar", "aerofar", "hangar", "bazar", "pilar", "altar", "nectar", "nèctar", "estàndard", "lumbar",
+    "baixamar", "aerofar", "hangar", "bazar", "nectar", "nèctar", "estàndard", "lumbar",
     "linear", "ocular", "dinar", "sonar", "velar", "tubular", "vascular", "cardiovascular", "mandibular",
-    "sincer", "enter", "sever", "auster", "iber", "berber", "khmer", "moher", "acer", "afer", "bòer",
+    "enter", "sever", "auster", "iber", "berber", "khmer", "moher", "acer", "afer", "bòer",
     "emir", "safir", "visir", "vampir", "tapir", "papir", "albir", "respir", "sospir", "retir", "algutzir",
     "caixmir", "autogir", "faquir", "baixkir", "cuir", "amateur", "zèfir",
 ];
+
+/// What follows sub- when it is a prefix before a vowel (not suborn, subhasta, suburbi).
+const SUB_VOWEL: &[&str] = &["al", "at", "aq", "à", "es", "un", "ordre", "índ", "eq", "ocup"];
 
 /// Paroxytones in -er that are nouns (the r is pronounced); other -er
 /// paroxytones are infinitives (córrer, néixer) with a silent r.
@@ -247,46 +281,80 @@ const OPEN_WORDS: &[&str] = &[
     "noves", "nou", "nous", "pot", "poden", "lloc", "llocs", "com", "sort", "fort", "forts", "forta", "fortes",
     "mort", "morts", "morta", "cor", "cors", "flor", "flors", "escola", "escoles", "obra", "obres", "porta",
     "portes", "roba", "prova", "proves", "poble", "pobles", "nord", "acord", "acords", "doncs", "font", "fonts",
-    "pont", "ponts", "foc", "focs", "joc", "jocs", "cop", "cops", "roca", "hola",
-    "jo", "roig", "boig", "goig", "cos", "cossos", "os", "ordre", "ordres", "bosc", "boscos", "costa",
-    "costes", "força", "forces", "noia", "noies", "roda", "moda", "boda", "colla", "olla", "oli", "or", "fora",
-    "prou", "bou", "sou", "oca", "tort", "port", "ports", "hort", "record", "tropa", "poca", "poc", "pocs", "poques", "roc", "groc", "groga", "rosa", "roses", "nosa", "prosa", "posa", "posen",
-    "poso", "sol", "sols", "soc", "esport", "esports", "corda", "cordes", "cova", "coves", "ou", "ous",
-    "goma", "proa", "gota", "gotes", "nota", "notes", "coll", "colls", "moll", "soca", "toca", "toquen", "toco",
-    "troba", "troben", "trobo", "trobes", "col", "cols", "vol", "volen", "vols", "volem", "voleu",
-    "porto", "porten", "portem", "porteu", "plora", "ploren", "ploro", "mora", "gros", "grossos", "grossa", "grosses", "cost", "costos", "post", "posts", "tros", "trossos",
-    "terra", "terres", "ferro", "serra", "guerra", "guerres", "cert", "certa", "certs", "certes", "obert",
-    "oberta", "oberts", "obertes", "verd", "verda", "verds", "verdes", "nen", "nena", "nens", "nenes", "tres",
-    "deu", "deus", "peu", "peus", "veu", "veus", "creu", "creus", "preu", "preus", "fred", "freda", "freds",
-    "cel", "cels", "mel", "aquell",
-    "aquella", "aquells", "aquelles", "sec", "seca", "secs", "seques",
-    "hivern", "govern", "governs", "escena", "escenes", "verb", "verbs", "perd", "perdre",
-    "perden", "perdo", "servei", "serveis", "veure", "creure", "treure", "beure", "seure", "mesos", "res", "feina", "feines", "feia", "deia", "veia", "feien", "deien",
-    "esquerra", "gel", "arrel", "arrels", "lleu", "europeu", "europeus",
-    "museu", "museus", "hebreu", "ferm", "ferma", "expert", "experta", "experts", "concert", "concerts",
-    "desert", "deserts", "cobert", "coberta", "descobert", "ofert", "oferta", "ofertes", "trec", "trenc", "venc",
-    "vens", "dent", "dents", "serp", "serps", "setze", "quinze",
-    "disset", "divuit", "dinou", "vuit", "mestre", "mestres", "mestra", "metre", "metres", "problema", "problemes", "haver", "poder", "voler", "saber", "valer",
-    "caber", "deure",
-    "aquest", "aquesta", "aquests", "aquestes", "contra", "nom", "noms", "bon", "sembla", "semblen", "consell", "consells", "mena", "dreta", "cadena", "cadenes", "plena", "plenes", "parella", "parelles", "parell", "parells", "vermell", "vermella", "vermells", "vermelles", "trenta", "arreu", "reus", "imperi", "francesos", "esposa", "quelcom", "con", "vora", "propi", "propis", "pròpia", "noi", "nois", "alhora", "sola", "soles", "to", "plaer", "museu", "museus", "mesos", "sens", "concert", "ensems", "dimecres", "tenebra", "secreta", "escena", "escola", "terra", "serp", "cel", "mel", "gel",
-    "porc", "porcs", "sona", "sonen", "pobla", "poema", "poemes", "zero", "sencer", "sencera", "cabell", "cabells", "aparell", "aparells", "ven", "penes", "estreta", "estret", "perfecta", "perfecte", "verge", "fenomen", "rellotge", "rellotges", "aleshores", "setze", "univers", "pep", "texas",
-    "colles", "sons", "pons", "flora", "eco", "arena", "orella", "orelles", "meravella", "empenta", "cel·la", "afores", "ter", "coll", "malson", "col·legi", "col·legis",
+    "pont", "ponts", "foc", "focs", "joc", "jocs", "cop", "cops", "roca", "hola", "jo", "roig", "boig", "goig",
+    "cos", "cossos", "os", "bosc", "boscos", "costa", "costes", "força", "forces", "noia", "noies", "roda", "moda",
+    "colla", "olla", "oli", "or", "fora", "prou", "bou", "sou", "oca", "tort", "port", "ports", "hort", "record",
+    "poca", "poc", "pocs", "poques", "roc", "groc", "groga", "rosa", "roses", "nosa", "prosa", "posa", "posen",
+    "poso", "sol", "sols", "soc", "esport", "esports", "corda", "cordes", "cova", "coves", "ou", "ous", "nota",
+    "notes", "coll", "colls", "moll", "soca", "toca", "toquen", "toco", "troba", "troben", "trobo", "trobes", "col",
+    "cols", "vol", "volen", "vols", "volem", "voleu", "porto", "porten", "portem", "porteu", "plora", "ploren",
+    "ploro", "mora", "gros", "grossos", "grossa", "grosses", "cost", "costos", "post", "posts", "tros", "trossos",
+    "terra", "terres", "ferro", "serra", "guerra", "guerres", "cert", "certa", "certs", "certes", "obert", "oberta",
+    "oberts", "obertes", "verd", "verda", "verds", "verdes", "nen", "nena", "nens", "nenes", "tres", "deu", "deus",
+    "peu", "peus", "veu", "veus", "creu", "creus", "preu", "preus", "fred", "freda", "freds", "cel", "cels", "mel",
+    "aquell", "aquella", "aquells", "aquelles", "sec", "seca", "secs", "seques", "hivern", "govern", "governs",
+    "escena", "escenes", "verb", "verbs", "perd", "perdre", "perden", "perdo", "servei", "serveis", "veure",
+    "creure", "treure", "beure", "seure", "mesos", "res", "feina", "feines", "feia", "deia", "veia", "feien",
+    "deien", "esquerra", "gel", "arrel", "arrels", "lleu", "europeu", "europeus", "museu", "museus", "hebreu",
+    "ferm", "ferma", "expert", "experta", "experts", "concert", "concerts", "desert", "deserts", "cobert",
+    "coberta", "descobert", "ofert", "oferta", "ofertes", "trec", "trenc", "venc", "vens", "dent", "dents", "serp",
+    "serps", "setze", "quinze", "disset", "divuit", "dinou", "vuit", "mestre", "mestres", "mestra", "metre",
+    "metres", "problema", "problemes", "haver", "poder", "voler", "saber", "valer", "caber", "deure", "aquest",
+    "aquesta", "aquests", "aquestes", "contra", "nom", "noms", "bon", "sembla", "semblen", "consell", "consells",
+    "mena", "dreta", "cadena", "cadenes", "plena", "plenes", "parella", "parelles", "parell", "parells", "vermell",
+    "vermella", "vermells", "vermelles", "trenta", "arreu", "reus", "imperi", "francesos", "esposa", "quelcom",
+    "con", "vora", "propi", "propis", "pròpia", "noi", "nois", "alhora", "sola", "soles", "to", "plaer", "ensems",
+    "dimecres", "porc", "porcs", "sona", "sonen", "pobla", "poema", "poemes", "zero", "sencer", "sencera", "cabell",
+    "cabells", "aparell", "aparells", "ven", "penes", "estreta", "estret", "verge", "fenomen", "rellotge",
+    "rellotges", "aleshores", "univers", "pep", "texas", "colles", "sons", "pons", "flora", "eco", "arena",
+    "orella", "orelles", "meravella", "empenta", "cel·la", "afores", "ter", "malson", "col·legi", "col·legis",
+    "dret", "drets", "crec", "set", "pena", "cinema", "cinemes", "directe", "directa", "directes", "directament",
+    "tren", "trens", "rep", "pren", "setge", "setges", "ple", "plens", "paquet", "paquets", "josep", "noruega",
+    "dilema", "emblema", "xef", "xefs", "fre", "frens", "quebec", "cera", "ceres", "deixeble", "deixebles",
+    "tendre", "tendra", "ovella", "ovelles", "abella", "abelles", "bufet", "ren", "rens", "cep", "ceps", "romeva",
+    "pesos", "rovell", "xec", "xecs", "bodega", "eros", "mec", "anglesos", "pagesos", "estrets", "gen", "gens",
+    "vera", "ver", "correu", "correus", "egua", "egües", "teula", "teules", "clero", "esquerp", "quer", "estepa",
+    "torpede", "barrufet", "patufet", "gafet", "ble", "blets", "septe", "teca", "atles", "net", "nets", "neta",
+    "netes", "conec", "tresor", "tresors", "tro", "trons", "torra", "tor", "corpus", "osca", "oslo", "llosa",
+    "lloses", "oda", "odes", "sor", "plor", "plors", "noto", "zombi", "clor", "corn", "corns", "clon", "clons",
+    "rosca", "colza", "closa", "closes", "clos", "exclosa", "exclosos", "resclosa", "inclosa", "conclosa", "dormo",
+    "pro", "nora", "nona", "cotó", "molles", "pessigolles", "cove", "glosa", "broda", "codi", "orri", "comores",
+    "abdomen", "contrarellotge", "defora", "tothora", "ortodox", "ortodoxa", "trona", "bor", "feroç", "atroç",
+    "rinoceront", "macedoni", "meteor",
 ];
 const CLOSED_WORDS: &[&str] = &[
-    "molt", "molts", "molta", "moltes", "tot", "tots", "tota", "totes", "dos", "no", "fou",
-    "pou", "pous", "fons", "forma", "formes", "cotxe", "cotxes", "pols", "ona", "ones", "persona", "persones",
-    "corona", "gola", "conte", "contes", "compte", "comptes", "ell", "ella", "ells", "elles", "gent",
-    "temps", "sempre", "pena", "arena", "mes", "dret", "drets", "crec", "neu",
-    "paper", "papers", "carrer", "carrers", "primer", "primera", "metge", "fetge", "llet", "net", "neta", "fet",
-    "fets", "feta", "fetes", "ple", "plens", "entre", "sense", "mentre", "mateix", "mateixa", "mateixos", "mateixes", "conec", "coneix", "coneixen",
-    "sembla", "semblen", "pes", "pesos", "mesa", "meses", "estrena", "peça", "peces",
-    "castell", "castells", "ocell", "ocells", "anell", "anells",
-    "clavell", "cervell", "orella", "orelles", "abella", "abelles", "ampolla", "ampolles", "fulla", "fulles", "francesos", "anglesos", "pagesos", "sota", "nosaltres", "vosaltres", "llarg", "llarga", "llargs", "llargues", "sord", "sorda", "sords", "surt",
-    "surten", "trenta", "cinquanta", "seixanta", "setanta", "vuitanta", "noranta", "cent", "vint", "era", "eres",
-    "ser", "fer", "veritat",
-    "festa", "festes", "terme", "termes", "pedra", "pedres", "pell", "pells", "vell", "vella", "vells", "velles", "meu", "teu", "seu", "meus", "teus", "seus", "greu", "greus", "breu", "breus", "sistema", "sistemes", "tema", "temes", "esquema", "cinema", "poema", "poemes", "onze", "boca", "copa", "vent", "vents", "primavera", "tenen", "sobre", "sobretot", "foto", "fotos", "joves", "jove", "doble", "donen", "gos", "gossos", "membres", "membre", "reina", "secret", "crema", "diners", "darrers", "darrer", "ebre", "dret", "drets", "sota", "dimecres", "sens", "fera", "esfera", "set", "sec", "seca",
-    "foto", "fotos", "moto", "sopa", "bossa", "bosses", "tomba", "bord", "cort", "pop", "llop", "fosc", "dono", "formen", "escolta", "escolten", "fossin", "dobles", "dotze", "extrem", "extrema", "extrems", "extremes", "concret", "concreta", "concrets", "concretes", "adreça", "pressa", "expressa", "bell", "bella", "bells", "belles", "alegre", "nega", "directa", "directes", "directe", "olot", "neu", "correu", "fosca",
-    "andreu", "mateu", "relleu", "bartomeu", "correu", "correus", "rei", "reis", "llei", "lleis", "motos", "febre", "cec", "coco", "catorze", "tretze", "encendre", "travessa", "ossos", "paquet", "paquets",
+    "molt", "molts", "molta", "moltes", "tot", "tots", "tota", "totes", "dos", "no", "fou", "pou", "pous", "fons",
+    "forma", "formes", "cotxe", "cotxes", "pols", "ona", "ones", "persona", "persones", "corona", "gola", "conte",
+    "contes", "compte", "comptes", "ell", "ella", "ells", "elles", "gent", "temps", "sempre", "mes", "neu", "paper",
+    "papers", "carrer", "carrers", "primer", "primera", "metge", "fetge", "llet", "fet", "fets", "feta", "fetes",
+    "entre", "sense", "mentre", "mateix", "mateixa", "mateixos", "mateixes", "coneix", "coneixen", "pes", "mesa",
+    "meses", "estrena", "peça", "peces", "castell", "castells", "ocell", "ocells", "anell", "anells", "clavell",
+    "cervell", "ampolla", "ampolles", "fulla", "fulles", "sota", "nosaltres", "vosaltres", "llarg", "llarga",
+    "llargs", "llargues", "sord", "sorda", "sords", "surt", "surten", "cinquanta", "seixanta", "setanta",
+    "vuitanta", "noranta", "cent", "vint", "era", "eres", "ser", "fer", "veritat", "festa", "festes", "terme",
+    "termes", "pedra", "pedres", "pell", "pells", "vell", "vella", "vells", "velles", "meu", "teu", "seu", "meus",
+    "teus", "seus", "greu", "greus", "breu", "breus", "sistema", "sistemes", "tema", "temes", "esquema", "onze",
+    "boca", "copa", "vent", "vents", "primavera", "tenen", "sobre", "sobretot", "foto", "fotos", "joves", "jove",
+    "doble", "donen", "gos", "gossos", "membres", "membre", "reina", "secret", "crema", "diners", "darrers",
+    "darrer", "ebre", "sens", "fera", "esfera", "moto", "sopa", "bossa", "bosses", "tomba", "bord", "cort", "pop",
+    "llop", "fosc", "dono", "formen", "escolta", "escolten", "fossin", "dobles", "dotze", "extrem", "extrema",
+    "extrems", "extremes", "concret", "concreta", "concrets", "concretes", "adreça", "pressa", "expressa", "bell",
+    "bella", "bells", "belles", "alegre", "nega", "olot", "fosca", "andreu", "mateu", "relleu", "bartomeu", "rei",
+    "reis", "llei", "lleis", "motos", "febre", "cec", "coco", "catorze", "tretze", "encendre", "travessa", "ossos",
+    "colze", "seua", "seues", "teua", "meua", "entenc", "tret", "trets", "extret", "extreta", "atret", "distret",
+    "sostret", "suprem", "suprema", "supremes", "ei", "perfecte", "perfecta", "perfectes", "poeta", "poetes",
+    "textos", "text", "texts", "jueu", "jueus", "entenen", "lleig", "llenya", "tecla", "tecles", "ego", "atreu",
+    "reg", "ela", "adeu", "nego", "greuge", "cessa", "cessen", "pessebre", "pessebres", "llegua", "llegües",
+    "hiena", "hienes", "feltre", "tenebra", "gebre", "discret", "discreta", "discretes", "vivenda", "vivendes",
+    "conserge", "ema", "efa", "efe", "resa", "resen", "reso", "preguen", "prego", "llebre", "llebres", "ginebre",
+    "insecte", "insectes", "tenebres", "secrets", "secreta", "secretes", "ordre", "ordres", "corts", "gota",
+    "gotes", "gotejar", "roure", "roures", "fosques", "foscos", "jou", "jous", "vota", "boda", "bodes", "boques",
+    "tova", "rota", "consola", "proa", "gossa", "gosses", "dogma", "boxa", "solc", "solcs", "glop", "glops",
+    "sofre", "rossos", "rossa", "rosses", "foca", "foques", "borsa", "borses", "forca", "forques", "lloba",
+    "llobes", "singlot", "gnom", "goma", "gomes", "fossa", "fosses", "tropa", "tropes", "adoro", "jova", "coça",
+    "coces", "cobla", "cobles", "rebrot", "brot", "brots", "brotxa", "melbourne", "kosovo", "togo", "waterpolo",
+    "podi", "podis", "mosso", "mossos", "most", "progre", "idiota", "idiotes", "tapaboques", "botxa", "sinagoga",
+    "moc", "mocs",
 ];
 
 /// Open (true) or closed stressed e/o without a written accent: hand-written
@@ -298,6 +366,9 @@ fn is_open(letters: &[char], si: usize) -> bool {
     }
     if CLOSED_WORDS.contains(&w.as_str()) {
         return false;
+    }
+    if let Some(open) = open_by_ending(&w, si, letters) {
+        return open;
     }
     let t = open_table();
     let sv = letters[si];
@@ -325,6 +396,35 @@ fn is_open(letters: &[char], si: usize) -> bool {
         }
     }
     best.map_or(false, |p| p > 0.5)
+}
+
+/// Endings whose quality is regular but mixed up in the counts.
+fn open_by_ending(w: &str, si: usize, letters: &[char]) -> Option<bool> {
+    let after: String = letters[si + 1..].iter().collect();
+    let nuclei = letters.iter().filter(|&&c| is_vowel_letter(c)).count();
+    if letters[si] == 'e' {
+        // novel·la, varicel·la
+        if after.starts_with('ł') && !w.starts_with("passarel") {
+            return Some(true);
+        }
+        // subjunctives in -egui, -engui (begui, prenguin)
+        if matches!(after.trim_end_matches(['s', 'n']), "gui" | "ngui") && !w.starts_with("neg") && !w.contains("ntingui") {
+            return Some(true);
+        }
+        // learned -ema after n, l, f, x (fonema, dilema, grafema, lexema)
+        if matches!(after.as_str(), "ma" | "mes") && si > 0 && matches!(letters[si - 1], 'n' | 'l' | 'f' | 'x') && nuclei >= 3 {
+            return Some(true);
+        }
+        // -ers as -er: obrers, mariners (univers, invers keep the open vowel)
+        if after == "rs" && nuclei >= 2 && !RS_STEMS.contains(&w) {
+            return Some(false);
+        }
+    }
+    // -osa, -oses, -osos of the adjectives in -ós (perillosa); -posa verbs are open
+    if letters[si] == 'o' && matches!(after.as_str(), "sa" | "ses" | "sos") && nuclei >= 3 && !w.contains("pos") && !w.contains("clos") {
+        return Some(false);
+    }
+    None
 }
 
 #[derive(Clone, Copy, PartialEq)]
@@ -359,7 +459,10 @@ pub fn word(w: &str) -> String {
                 "i".to_string()
             } else {
                 // a verb keeps its final r/t before an enclitic (portar-se, tenint-ho)
-                word_plain(p, Stress::Primary, last && !next_enclitic)
+                // and vint keeps its t in vint-i-u; elsewhere a part ends as a word does (nord-est, Mont-real)
+                let next_i = parts.get(k + 1).is_some_and(|n| *n == "i");
+                let st = if k > 0 && !last && matches!(*p, "de" | "d" | "del" | "la" | "el") { Stress::None } else { Stress::Primary };
+                word_plain(p, st, !next_enclitic && !next_i)
             };
             glue(&mut out, &piece);
         }
@@ -378,7 +481,11 @@ pub fn word(w: &str) -> String {
                 let st = if UNSTRESSED.contains(p) { Stress::None } else { Stress::Primary };
                 word_plain(p, st, last)
             };
-            glue(&mut out, &piece);
+            if k == 1 && out == "s" {
+                out.push_str(&piece); // s'ha -> sˈa: a word-initial s, never voiced
+            } else {
+                glue(&mut out, &piece);
+            }
         }
         return out;
     }
@@ -422,6 +529,9 @@ fn word_full(lw: &str) -> String {
             if st.ends_with('n') {
                 st.pop();
                 st.push('m');
+            } else if st.ends_with('s') {
+                st.pop();
+                st.push('z');
             }
             return format!("{st}mˈen");
         }
@@ -489,6 +599,10 @@ fn final_r_silent(letters: &[char], nuclei: &[usize], stressed: usize) -> bool {
     if R_PRONOUNCED.contains(&w.as_str()) || RS_STEMS.iter().any(|st| w.as_str() == &st[..st.len() - 1]) {
         return false;
     }
+    // comparatives: interior, superior, ulterior
+    if w.ends_with("ior") && w != "prior" {
+        return false;
+    }
     if w.ends_with("ur") || w.ends_with("ür") {
         return UR_SILENT.contains(&w.as_str());
     }
@@ -536,6 +650,10 @@ fn word_plain(lw: &str, stress: Stress, final_: bool) -> String {
                         let inf_hiatus = l == 'i' && prev_nuc && next.is_none()
                             && ((after == 'r' && matches!(tail.as_str(), "" | "é" | "à" | "ia" | "ies" | "ien" | "em" | "eu" | "an" | "às" | "íem" | "íeu"))
                                 || (after == 'n' && at(j as isize + 1) == 't'));
+                        // egoista, ateisme, judaisme: the suffix is a syllable
+                        let suffix = l == 'i' && prev_nuc && next.is_none()
+                            && matches!(c[j..].iter().collect::<String>().as_str(), "sme" | "smes" | "sta" | "stes");
+                        let inf_hiatus = inf_hiatus || suffix;
                         if let Some(nv) = next {
                             if l == 'u' && first && matches!(pc, 'g' | 'q') {
                                 if matches!(base(nv), 'e' | 'i') {
@@ -589,6 +707,11 @@ fn word_plain(lw: &str, stress: Stress, final_: bool) -> String {
             'b' | 'v' => {
                 if nx == 'b' || nx == 'v' || (pv == 'm' && !next_vowel && !matches!(nx, 'l' | 'r')) {
                     // bb: one stop; mb + consonant: silent b (ambdós)
+                } else if i == 2 && lw.starts_with("sub") && SUB_VOWEL.iter().any(|x| lw[3..].starts_with(x)) {
+                    // the prefix keeps its own syllable: subestimar, subaltern
+                    segs.push(seg("p"));
+                } else if i == 2 && lw.starts_with("subm") && !lw.starts_with("subminist") {
+                    segs.push(seg("m"));
                 } else {
                     let stop = initial || matches!(pv, 'm' | 'n' | 'p' | 't' | 'd' | 'k' | 'c' | 'g') || last
                         || (!next_vowel && !matches!(nx, 'l' | 'r' | 'h'));
@@ -663,8 +786,10 @@ fn word_plain(lw: &str, stress: Stress, final_: bool) -> String {
                     i += 1;
                 } else if prev_vowel && next_vowel {
                     segs.push(seg("z"));
-                } else if !initial && !prev_vowel && next_vowel && pv == 'n' && i == 4 && c.len() > 4
-                    && c[..4].iter().map(|&x| base(x)).collect::<String>() == "tran" {
+                } else if next_vowel && (lw.starts_with("enfons") || lw.starts_with("endins")) && i == 5 {
+                    segs.push(seg("z"));
+                } else if !initial && !prev_vowel && next_vowel && pv == 'n' && c.len() > i + 1
+                    && (i == 4 && c[..4].iter().map(|&x| base(x)).collect::<String>() == "tran" || i == 6 && lw.starts_with("intran")) {
                     segs.push(seg("z"));
                 } else {
                     segs.push(seg("s"));
@@ -676,6 +801,9 @@ fn word_plain(lw: &str, stress: Stress, final_: bool) -> String {
                 if nx == 'l' {
                     segs.push(seg("ʎ"));
                     i += 1;
+                } else if matches!(nx, 'j' | 'x') || nx == 'g' && matches!(at(i as isize + 2), 'e' | 'i' | 'è' | 'é' | 'í') {
+                    // palatal before a palatal: Bèlgica, àlgebra
+                    segs.push(seg("ʎ"));
                 } else {
                     segs.push(seg("l"));
                 }
@@ -688,6 +816,8 @@ fn word_plain(lw: &str, stress: Stress, final_: bool) -> String {
                 if nx == 'r' {
                     segs.push(seg("r"));
                     i += 1;
+                } else if pv == 'p' && c[i..].starts_with(&['r', 'e', 'n', 'd', 'r']) || matches!(lw, "arbre" | "arbres") && i == 1 {
+                    // the first of two r's is lost: prendre -> pˈɛndɾə, arbre -> ˈaβɾə
                 } else if initial || matches!(pv, 'n' | 'l' | 's') || !next_vowel {
                     segs.push(seg("r"));
                 } else {
@@ -708,6 +838,10 @@ fn word_plain(lw: &str, stress: Stress, final_: bool) -> String {
                     segs.push(seg("ɲ"));
                 } else if matches!(nx, 'k' | 'q') || (nx == 'c' && !front2) || (nx == 'g' && !front2) {
                     segs.push(seg("ŋ"));
+                } else if nx == 't' && matches!(n2, 'b' | 'v' | 'p' | 'm') {
+                    segs.push(seg("m")); // Montblanc, avantpassat
+                } else if nx == 't' && n2 == 'f' {
+                    segs.push(seg("ɱ"));
                 } else if matches!(nx, 'b' | 'v' | 'p' | 'm') {
                     segs.push(seg("m"));
                 } else if nx == 'f' {
@@ -731,7 +865,7 @@ fn word_plain(lw: &str, stress: Stress, final_: bool) -> String {
                 } else if nx == 'h' {
                     segs.push(seg("f"));
                     i += 1;
-                } else if nx == 'p' || (pv == 'm' && nx == 't') {
+                } else if nx == 'p' || (pv == 'm' && matches!(nx, 't' | 'c' | 'ç')) {
                 } else {
                     segs.push(seg("p"));
                 }
@@ -778,10 +912,19 @@ fn word_plain(lw: &str, stress: Stress, final_: bool) -> String {
                         || lw.starts_with("hex")
                         || lw.starts_with("coex")
                         || lw.starts_with("preex"));
-                if lw.starts_with("arxi") && i == 2 {
-                    segs.push(seg("tʃ"));
-                } else if pv == 'i' && at(i as isize - 2) == 'f' {
-                    // fix, prefix, sufix
+                if pv == 'u' && is_vowel_letter(at(i as isize - 2)) && !lw.contains("auxili") {
+                    // disbauxa, rauxa
+                    segs.push(seg("ʃ"));
+                } else if pv == 'i' && at(i as isize - 2) == 'f'
+                    || pv == 'i' && last && !is_vowel_letter(at(i as isize - 2)) && c.iter().any(|&x| x != 'ï' && base(x) != x && x != 'y')
+                    || lw.starts_with("mixt")
+                    || matches!(lw, "marxista" | "marxisme")
+                {
+                    // fix, prefix, sufix; Fèlix, apèndix; mixt, marxisme
+                    segs.push(seg("k"));
+                    segs.push(seg("s"));
+                } else if initial && ["xeno", "xenò", "xilo", "xilò", "xilem", "xero", "xerò"].iter().any(|x| lw.starts_with(x)) {
+                    // Greek roots: xenofòbia, xilografia
                     segs.push(seg("k"));
                     segs.push(seg("s"));
                 } else if initial || pv == 'i' || !prev_vowel {
@@ -851,7 +994,10 @@ fn word_plain(lw: &str, stress: Stress, final_: bool) -> String {
                 'a' => "ə",
                 'e' => {
                     // unstressed e stays e before a (teatre, ideal, àrea)
-                    let next_a = segs.get(ix + 1).map_or(false, |t| t.nucleus && t.letter == 'a');
+                    // and before a stressed o (geòleg, teòric)
+                    let next_a = segs.get(ix + 1).map_or(false, |t| {
+                        t.nucleus && (t.letter == 'a' || t.letter == 'o' && t.accent == Some(true))
+                    });
                     if next_a { "e" } else { "ə" }
                 }
                 'o' => "u",
@@ -861,6 +1007,16 @@ fn word_plain(lw: &str, stress: Stress, final_: bool) -> String {
             }
         };
         segs[ix].ph = ph;
+    }
+    let with_end: String = lw.chars().chain(['#']).collect();
+    for (pre, idx, phone, not) in COMPOUND {
+        if n > pre.chars().count() + 2
+            && with_end.strip_prefix(pre).is_some_and(|rest| !not.iter().any(|x| rest.starts_with(x)))
+        {
+            if let Some(p) = nuclei.iter().position(|&ix| segs[ix].idx == *idx).filter(|&p| p != primary) {
+                segs[nuclei[p]].ph = phone;
+            }
+        }
     }
     for (pre, idx, phone) in UNREDUCED {
         if lw.starts_with(pre) {
@@ -900,7 +1056,7 @@ fn word_plain(lw: &str, stress: Stress, final_: bool) -> String {
         let ends = |p: &[&str], pat: &[&str]| p.len() >= pat.len() && &p[p.len() - pat.len()..] == pat;
         if ends(&ph, &["n", "t"]) || ends(&ph, &["l", "t"]) || ends(&ph, &["n", "d"]) {
             ph.truncate(l - 1);
-        } else if ends(&ph, &["n", "t", "s"]) || ends(&ph, &["l", "t", "s"]) {
+        } else if ends(&ph, &["n", "t", "s"]) || ends(&ph, &["l", "t", "s"]) || ends(&ph, &["n", "d", "s"]) {
             ph.remove(l - 2);
         } else if ends(&ph, &["m", "p"]) || ends(&ph, &["m", "b"]) {
             ph.truncate(l - 1);
@@ -910,7 +1066,7 @@ fn word_plain(lw: &str, stress: Stress, final_: bool) -> String {
             ph.truncate(l - 1);
         } else if ends(&ph, &["ŋ", "k", "s"]) {
             ph.remove(l - 2);
-        } else if ends(&ph, &["s", "t", "s"]) {
+        } else if ends(&ph, &["s", "t", "s"]) && lw == "aquests" {
             ph.remove(l - 3);
         }
         // final devoicing
@@ -919,6 +1075,14 @@ fn word_plain(lw: &str, stress: Stress, final_: bool) -> String {
                 *last = voiceless_of(last);
             }
         }
+    }
+    // s is lost before a palatal fricative: Cisjordània, transgènic
+    let mut k = 0;
+    while k + 1 < ph.len() {
+        if matches!(ph[k], "s" | "z") && ph[k + 1] == "ʒ" {
+            ph.remove(k);
+        }
+        k += 1;
     }
     // regressive voicing assimilation
     for k in (0..ph.len().saturating_sub(1)).rev() {
@@ -985,7 +1149,7 @@ fn last_phone(s: &str) -> Option<&str> {
     let (i, _) = it.next()?;
     if let Some((j, _)) = it.next() {
         let two = &s[j..];
-        if matches!(two, "tʃ" | "dʒ" | "dz" | "ts" | "ks") {
+        if matches!(two, "tʃ" | "dʒ" | "dz" | "ts" | "ks" | "ps") {
             return Some(two);
         }
     }
@@ -1048,6 +1212,8 @@ fn sandhi(prev: &mut String, cur: &mut String, inside: bool) {
         "ʃ" if next_voiced => "ʒ",
         "tʃ" if next_voiced => "dʒ",
         "ts" if next_voiced => "dz",
+        "ks" if next_voiced => "ɡz",
+        "ps" if next_voiced => "bz",
         "p" if next_voiced_cons => "b",
         "t" if next_voiced_cons => "d",
         "k" if next_voiced_cons => "ɡ",
@@ -1056,6 +1222,24 @@ fn sandhi(prev: &mut String, cur: &mut String, inside: bool) {
     };
     if !rep.is_empty() {
         *prev = replace_last(prev, &l, rep);
+    }
+    // one of two like consonants is lost across words (dels serveis, per raons),
+    // and s before r / ʒ / ʃ (dos rius, tres joves); l and n turn palatal before ʎ
+    if !inside && prev.chars().count() > 1 {
+        let lost = match l.as_str() {
+            "s" => matches!(f.as_str(), "s" | "ʃ" | "ʒ" | "r"),
+            "ʃ" => f == "ʃ",
+            "r" => f == "r",
+            _ => false,
+        };
+        if lost {
+            prev.pop();
+            return;
+        }
+    }
+    if f == "ʎ" && matches!(l.as_str(), "l" | "n") {
+        *prev = replace_last(prev, &l, if l == "l" { "ʎ" } else { "ɲ" });
+        return;
     }
     // nasal assimilation
     if l == "n" {
@@ -1099,7 +1283,43 @@ pub fn join(outs: &mut [Out]) {
         if prev.pause_after || prev.ph.is_empty() || cur.ph.is_empty() {
             continue;
         }
+        // amb keeps its b before a vowel: əmb ˈunə
+        if prev.src == "amb" && first_phone(&cur.ph).is_some_and(|f| kind(f) == Kind::Vowel) {
+            prev.ph.push('b');
+        }
+        elide(&mut prev.ph, &mut cur.ph);
         sandhi(&mut prev.ph, &mut cur.ph, false);
+    }
+}
+
+/// A schwa is lost next to another vowel across words: two schwas make one
+/// (sˈɛdzə əɡzərsˈisis -> sˈɛdz əɡzərsˈisis), a stressed vowel absorbs a
+/// following schwa (ʒˈa əm -> ʒˈa m) and a schwa goes before a stressed a/e/o
+/// (kə ˈeɾə -> k ˈeɾə). Schwa + unstressed i/u stays. A word never loses its
+/// only phone.
+fn elide(prev: &mut String, cur: &mut String) {
+    let Some(f) = cur.chars().next() else { return };
+    let drop_next = |cur: &mut String| {
+        if f == 'ə' && cur.chars().count() > 1 {
+            cur.remove(0);
+        }
+    };
+    if prev.ends_with('ə') {
+        let stressed = f == 'ˈ' && cur.chars().nth(1).is_some_and(|c| matches!(c, 'a' | 'e' | 'ɛ' | 'o' | 'ɔ'));
+        if f == 'ə' || stressed {
+            if prev.chars().count() > 1 {
+                prev.pop();
+            } else {
+                drop_next(cur);
+            }
+        }
+        return;
+    }
+    let mut rev = prev.chars().rev();
+    if let (Some(v), Some('ˈ')) = (rev.next(), rev.next()) {
+        if kind(v.encode_utf8(&mut [0; 4])) == Kind::Vowel {
+            drop_next(cur);
+        }
     }
 }
 
@@ -1202,6 +1422,41 @@ pub fn symbol(c: char) -> Option<&'static str> {
 #[cfg(test)]
 mod tests {
     use super::{cardinal, word};
+    #[test]
+    fn compounds_and_endings() {
+        for (w, p) in [
+            ("autobús", "awtuβˈus"),
+            ("antibiòtic", "antiβiˈɔtik"),
+            ("superior", "supəɾiˈor"),
+            ("arbre", "ˈaβɾə"),
+            ("prendre", "pˈɛndɾə"),
+            ("ateisme", "ətəˈizmə"),
+            ("subestimar", "supəstimˈa"),
+            ("fèlix", "fˈɛliks"),
+            ("perillosa", "pəɾiʎˈozə"),
+            ("nord-est", "nˈɔrtˈest"),
+            ("s'ha", "sˈa"),
+        ] {
+            assert_eq!(word(w), p, "{w}");
+        }
+    }
+
+    #[test]
+    fn across_words() {
+        let g = crate::G2p::new(None);
+        for (t, p) in [
+            ("ja em va", "ʒˈa m bˈa"),
+            ("que era", "k ˈeɾə"),
+            ("dels serveis", "dəl sərβˈɛjs"),
+            ("dos rius", "dˈo rˈiws"),
+            ("tres joves", "tɾˈɛ ʒˈoβəs"),
+            ("amb una", "əmb ˈunə"),
+            ("el lluç", "əʎ ʎˈus"),
+        ] {
+            assert_eq!(g.phonemize(t, crate::Lang::Ca), p, "{t}");
+        }
+    }
+
     #[test]
     fn basics() {
         for (w, p) in [

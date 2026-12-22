@@ -1,0 +1,149 @@
+// Bats (Batsbi, Tsova-Tush), in the Mkhedruli transcription of Kadagidze's dictionary (1984) and of the later dictionaries.
+// Sources: Wikipedia, English "Bats language" and Russian "Бацбийский язык" (inventory, comparison of the transcriptions); numbers:
+// E. Chan, Numeral systems of the world.
+// Letters beyond Georgian: ჼ nasal vowel, ჴ q, ჸ ʔ, ჵ ʡ, ჺ ʕ, ლʼ ɬ, ჰʼ ħ; doubled or with ჾ the strong consonants. The aspiration of
+// the plain stops (pʰ tʰ kʰ in Wikipedia) is not written, as in the Chechen file.
+// Not shown by the spelling: long vowels (seldom marked). The last vowel of longer words is ultra-short, except ა.
+// Stress is on the first syllable. The language has native numerals up to 199 in the sources; larger numbers are read digit by digit.
+name = Bats
+alias = batsbi tsova-tush bbl-ge
+script = Geor
+gold = bbl_geor_broad
+decimal = მთელი
+minus = მინუს
+
+[classes]
+V = ა ე ი ო უ
+
+[text]
+// signs of the transcriptions
+[ʼʻ’‘′⁊] > ʼ / [ლჰ]_
+ⁿ > ჼ
+
+[pre]
+თჾ > თთ
+ტჾ > ტტ
+ყჾ > ყყ
+ჴჾ > ჴჴ
+სჾ > სს
+ხჾ > ხხ
+ლჾ > ლლ
+
+[map]
+ა > a
+ბ > b
+გ > ɡ
+დ > d
+ე > e
+ვ > v
+ზ > z
+თ > t
+ი > i
+კ > kʼ
+ლ > l
+მ > m
+ნ > n
+ო > o
+პ > pʼ
+ჟ > ʒ
+რ > r
+ს > s
+ტ > tʼ
+უ > u
+ფ > p
+ქ > k
+ღ > ɣ
+ყ > qʼ
+შ > ʃ
+ჩ > t͡ʃ
+ც > t͡s
+ძ > d͡z
+წ > t͡sʼ
+ჭ > t͡ʃʼ
+ხ > x
+ჯ > d͡ʒ
+ჰ > h
+ჲ > j
+ჸ > ʔ
+ჷ > ə
+ჶ > f
+ჳ > w
+ჴ > q
+ჱ > ej
+ლʼ > ɬ
+ჰʼ > ħ
+ჵ > ʡ
+ჺ > ʕ
+ჼ > 0
+თთ > tː
+ტტ > tʼː
+ყყ > qʼː
+ჴჴ > qː
+სს > sː
+ხხ > xː
+ლლ > lː
+ʼ > 0
+// second part of the diphthongs
+უ > u̯ / [აო]_ჼ | [აო]_~#
+// nasal vowels, also in diphthongs: აჼ ã, ეჲჼ ẽj
+ა > ã / _ჼ | _[ჲუ]ჼ
+ე > ẽ / _ჼ | _[ჲუ]ჼ
+ი > ĩ / _ჼ | _[ჲუ]ჼ
+ო > õ / _ჼ | _[ჲუ]ჼ
+უ > ũ / _ჼ | _[ჲუ]ჼ
+// ultra-short vowels: written with a breve in some texts; by rule every last vowel but ა in words of two and more syllables
+ა̆ > ă
+ა̄ > aː
+ე̆ > ĕ
+ე > ĕ / {V}{*}+_#
+ე̄ > eː
+ი̆ > ĭ
+ი > ĭ / {V}{*}+_#
+ი̄ > iː
+ო̆ > ŏ
+ო > ŏ / {V}{*}+_#
+ო̄ > oː
+უ̆ > ŭ
+უ > ŭ / {V}{*}+_#
+უ̄ > uː
+
+[stress]
+initial
+
+[num]
+%main
+0: ნული
+1: ცჰʼა
+2: ში
+3: ჴო
+4: დჵივჸ
+5: ფხი
+6: ჲეთხ
+7: ვორლʼ
+8: ბარლʼ
+9: ისს
+10: იტტ
+11: ცჰʼეჲტტ
+12: შიიტტ
+13: ჴოიტტ
+14: დჵევეჲტტ
+15: ფხიიტტ
+16: ჲეთხეჲტტ
+17: ვორლʼეჲტტ
+18: ბარლʼეჲტტ
+19: ტყეხწ
+20/20: ტყა[ >>]
+40/20: შაუზტყა[ >>]
+60/20: ჴოუზტყა[ >>]
+80/20: დჵეუზტყა[ >>]
+100: ფხაუზტყა[ >>]
+// no sources above
+200: =%none=
+%none
+1000000000000000000: ათას
+
+[symbols]
+% = პროცენტ
++ = პლუს
+€ = ევრო
+$ = დოლარ

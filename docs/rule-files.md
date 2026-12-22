@@ -31,7 +31,9 @@ keeps its number), `apostrophe = ʻ` (every kind of quote mark next to a letter 
 word or phrase; `ʼ always`: also in such a pair), `spelling_of = az` (a second script of a
 language the package reads, in Rust or by a rule file: only `[pre]` is needed, it writes the word in the other
 language's spelling, and that language reads the whole text with its numbers, stress and symbols), `jamo = yes` (Hangul syllables are split into letters), `ties = yes` (keep tie bars in the output), `include = xx` (start from another
-file: its rewrites run first, its `[map]` rules lose against this file's, single entries here replace its entries).
+file: its rewrites run first, its `[map]` rules lose against this file's, single entries here replace its entries; the other file may have an
+`include` itself). A word in another script is read by the file when its rules cover all its letters, else by that
+script's language.
 
 **`[classes]`** `V = a e i o u`. Members are separated by spaces and may be longer than one letter; `{FV}` inside a
 definition inserts another class.
@@ -83,15 +85,24 @@ before the number, `range` = the word between the numbers of `5–10 km`, `times
 | `#` | word boundary (contexts) |
 | `{NAME}` | a member of a class; on the right side the member in the same place of that class: `{D} > {T} / _#`, `{V} > {V}ː / _{C}{V}`. `{NAME:2}` picks by the second class of the left side |
 | `[abc]` | one of these letters / phones |
-| `(ch\|x\|{V})` | one of these sequences |
+| `(ch\|x\|{V})` | one of these sequences. In a context each may be any pattern: `(#\|{C}r)_([kg]\|s#)`; on the left side only plain sequences and whole classes |
 | `{*}` | anything (one unit) |
 | `x?` `x*` `x+` | optional, repeated (contexts) |
 | `~x` | not x here; takes no room (contexts): `n > ŋ / _~{V}` |
 | `ˈx` `ˌx` `%x` | x with primary / secondary / no stress (`[final]`): `a > ə / _#`, `%{V} > ə` |
 | `0` | nothing: `h > 0`, `0 > ə / {C}_{C}#` |
+| `r > R` | a capital that `[pre]` writes is a sign of the file's own (here a silent r) which later rules can name; every other capital on a left side is read as the small letter, as words are |
 | `\` | the next character as itself |
 
 `x+` and `x*` may also stand on the left side. Left sides are lower-cased, as the words are (not in `[text]`).
 
 `>` finds all its matches in the word as it was before the rule. `>>` works from left to right and `<<` from right to
 left, each match seeing the changes made so far (harmony, schwa deletion).
+
+## Scripts that leave vowels out
+
+Persian and Urdu do not write short vowels. For such a language the rule file reads a *sounded spelling*, one letter for one sound,
+and `src/reader.rs` writes it: `<code>.g2p` in the data folder is a character tagger over the sentence (`tools/train_reader.py`; the
+strings of its classes are set by `tools/reader_names.py`), `<code>-read.tsv` (word, tab, sounded spelling) an optional list of words
+with one reading. Both are found by name; no Rust is needed for a new language. Number words, symbols and `[clitics]` are written in the
+sounded spelling. Marks of the author win over the model. See `data/rules/fa.rules`, `data/rules/ur.rules`.

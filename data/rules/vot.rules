@@ -1,0 +1,173 @@
+// Votic, the Luuditsa (Lower Luga) dialect in the Latin spelling of Markus & Rozhanskiy: õ and e at the end of a word
+// are reduced [ə], consonants are soft before front vowels, l is dark except before front vowels, j is a fricative.
+// Sources: Wikipedia "Votic language" (after Ariste), Wiktionary number list (number words),
+// Chan, Numeral Systems of the World's Languages. The other spellings (Muslimov's c = č, tš) are accepted.
+name = Votic
+script = Latn
+gold = vot_latn_narrow
+decimal = koma
+minus = miinus
+
+[classes]
+v = a e i o u ä ö ü õ y
+f = e i ä ö ü
+c = b c č d f g h j k l m n p r s š t v z ž x ʹ
+N = ɑ e i o u y æ ø ɤ ə ɨ ɑː eː iː oː uː yː æː øː ɤː ɨː
+F = e i y æ ø eː iː yː æː øː
+B = ɑ o u ɤ ə ɨ ɑː oː uː ɤː ɨː
+L = ɑː eː iː oː uː yː æː øː ɤː ɨː
+G = pː bː tː dː kː ɡː mː nː fː vː sː zː hː rː pʲː bʲː tʲː dʲː kʲː ɡʲː mʲː nʲː fʲː vʲː sʲː zʲː hʲː rʲː ʃː ʒː t͡sː t͡ʃː ʝː ɫː
+M = ɑ e i o u y æ ø ɤ ɨ
+Q = p b t d k ɡ m n f v s z h r ɫ l pʲ bʲ tʲ dʲ kʲ ɡʲ mʲ nʲ vʲ sʲ zʲ hʲ rʲ ʝ ʒ ʃ t͡ʃ
+H = p b t d k ɡ m n f v s z x h r pː bː tː dː kː ɡː mː nː fː vː sː zː hː rː
+S = pʲ bʲ tʲ dʲ kʲ ɡʲ mʲ nʲ fʲ vʲ sʲ zʲ xʲ hʲ rʲ pʲː bʲː tʲː dʲː kʲː ɡʲː mʲː nʲː fʲː vʲː sʲː zʲː hʲː rʲː
+C = {H} {S} ɫ ɫː l lː lʲ lʲː ŋ ʃ ʃː ʒ ʒː t͡s t͡sː t͡ʃ t͡ʃː d͡z d͡ʒ ʝ ʝː i̯ u̯ y̯ ɑ̯ æ̯ o̯
+D = b d ɡ z ʒ
+T = p t k s ʃ
+W = b̥ d̥ ɡ̊ z̥ ʒ̊
+
+[pre]
+y > ü
+tš > č
+š' > š
+' > ʹ
+
+[map]
+a > ɑ
+aa > ɑː
+b > b
+bb > bː
+c > t͡ʃ
+cc > t͡ʃː
+č > t͡ʃ
+čč > t͡ʃː
+tč > t͡ʃː
+d > d
+dd > dː
+dʹ > dʲ
+e > e
+ee > eː
+f > f
+ff > fː
+g > ɡ
+gg > ɡː
+h > h
+hh > hː
+i > i
+i > i̯ / {v}_
+ii > iː
+ia > i ɑ̯ / {c}_
+iä > i æ̯ / {c}_
+io > i o̯ / {c}_
+j > ʝ
+jj > ʝː
+k > k
+kk > kː
+l > ɫ
+l > l / _{f}
+ll > ɫː
+ll > lː / _{f}
+lʹ > lʲ
+lʹlʹ > lʲː
+m > m
+mm > mː
+n > n
+n > ŋ / _[kg]
+nn > nː
+nʹ > nʲ
+nʹnʹ > nʲː
+o > o
+oo > oː
+õ > ɤ
+õõ > ɤː
+ö > ø
+öö > øː
+p > p
+pp > pː
+r > r
+rr > rː
+rʹ > rʲ
+s > s
+ss > sː
+sʹ > sʲ
+š > ʃ
+šš > ʃː
+t > t
+tt > tː
+tʹ > tʲ
+tʹtʹ > tʲː
+ts > t͡s
+tts > t͡sː
+u > u
+u > u̯ / {v}_
+uu > uː
+ua > u ɑ̯ / {c}_
+v > v
+vv > vː
+w > v
+ü > y
+ü > y̯ / {v}_
+üü > yː
+üä > y æ̯ / {c}_
+z > z
+zz > zː
+zʹ > zʲ
+ž > ʒ
+žž > ʒː
+x > x
+ä > æ
+ää > æː
+
+[post]
+{D} > {T} / _(p|t|k|s|ʃ|t͡s|t͡ʃ|pː|tː|kː|h)
+// l is clear after a front vowel when no back vowel follows
+ɫ > l / {F}[i̯y̯æ̯]?_{C}*{F} | {F}[i̯y̯æ̯]?_{C}*#
+ɫː > lː / {F}[i̯y̯æ̯]?_{C}*{F} | {F}[i̯y̯æ̯]?_{C}*#
+h > x / _(k|kː|ʃ|ʃː)
+{H} > {S} / _{F}
+// final õ and e are reduced, but not after a light first syllable (näre, kuhõ)
+ɤ > ɤ̟ / #{C}*{M}{Q}_#
+e > e̟ / #{C}*{M}{Q}_#
+ɤ > ə / {N}{C}+_#
+e > ə / {N}{C}+_#
+ɤ̟ > ɤ
+e̟ > e
+
+[stress]
+initial
+
+[final]
+{D} > {W} / _#
+{N} > ˌ{N} / ˈ{N}{C}*{N}{C}*_{C}*{N}
+
+[clitics]
+ja a i no on ni
+
+[num]
+0: nolʹ
+1: ühs
+2: kahs
+3: kõlmõd
+4: nelʹlʹe
+5: viis
+6: kuus
+7: seittse
+8: kahõsa
+9: ühesä
+10: čümme
+11: >>teiššümed
+20: kahčümmed[ >>]
+30: <<čümmed[ >>]
+100: sata[ >>]
+200: <<-sataa[ >>]
+1000: tuhattõ[ >>]
+2000: << tuhattõ[ >>]
+1000000: miljona[ >>]
+2000000: << miljonaa[ >>]
+
+[symbols]
+% = prosenttia
+& = ja
++ = plus
+€ = euroa
+$ = dollaria

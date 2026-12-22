@@ -1813,6 +1813,16 @@ impl Russian {
         (insert_plus(&w, py_pick(&vs, k)), tier)
     }
 
+    /// The stressed vowel letter (counted from the first) of a word of two or more syllables the dictionaries list, for
+    /// languages that take Russian loans over with their stress (Kazakh, Mongolian).
+    pub fn dictionary_stress(&self, w: &str) -> Option<usize> {
+        let (marked, tier) = self.stress_word(w, 0, None, None, None, None, None);
+        if matches!(tier, "ood" | "mono" | "novowel") {
+            return None;
+        }
+        marked.split('+').next().map(|head| head.chars().filter(|&c| is_ru_vowel(c)).count())
+    }
+
     fn flush_latin(&self, latin_run: &mut Vec<&str>, out: &mut Vec<String>, report: &mut Option<&mut Report>) {
         if latin_run.is_empty() {
             return;

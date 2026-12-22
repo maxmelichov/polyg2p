@@ -1,0 +1,129 @@
+// Erzya, standard literary language, Cyrillic, phonemic. Softness is distinctive and written on the dentals only.
+// и after the hard sibilants ч ш ж is central [ɨ]. Stress is not distinctive; the first syllable is written.
+// Sources: Wikipedia "Erzya language" (after Rueter 2010), Chan, Numeral Systems (number words).
+// gold for the evaluation: IPA of the English Wiktionary, not in the WikiPron set (see docs/results/myv.md).
+name = Erzya
+script = Cyrl
+gold = wikt_myv
+decimal = запятой
+minus = минус
+
+[classes]
+v = а е ё и о у ы э ю я
+
+s = е ё и ю я ь
+S = tʲ dʲ sʲ zʲ
+
+[map]
+а > a
+б > b
+в > v
+г > ɡ
+д > d
+д > dʲ / _{s}
+е > e
+е > j e / #_ | {v}_ | [ъь]_
+ё > o
+ё > j o / #_ | {v}_ | [ъь]_
+ж > ʒ
+з > z
+з > zʲ / _{s}
+и > i
+и > ɨ / [чшжц]_
+и > j i / ь_
+й > j
+к > k
+кк > kː
+л > l
+л > lʲ / _{s}
+лл > lː
+лл > lʲː / _{s}
+м > m
+мм > mː
+н > n
+н > nʲ / _{s}
+н > ŋ / _[кг]
+нн > nː
+нн > nʲː / _{s}
+о > o
+п > p
+р > r
+р > rʲ / _{s}
+с > s
+с > sʲ / _{s}
+сс > sː
+т > t
+т > tʲ / _{s}
+тт > tː
+тт > tʲː / _{s}
+тть > tʲː
+у > u
+ф > f
+х > x
+ц > t͡s
+ц > t͡sʲ / _{s}
+ч > t͡ʃ
+ш > ʃ
+щ > ʃ t͡ʃ
+ъ > 0
+ы > ɨ
+ь > 0
+э > e
+ю > u
+ю > j u / #_ | {v}_ | [ъь]_
+я > a
+я > j a / #_ | {v}_ | [ъь]_
+
+[post]
+// assimilation of softness between dentals
+[tdsz] << {S} / _(tʲ|dʲ|sʲ|zʲ|t͡sʲ)
+n > nʲ / _(tʲ|dʲ|sʲ|zʲ|t͡sʲ)
+r > rʲ / _(tʲ|dʲ|sʲ|zʲ|t͡sʲ)
+
+[stress]
+initial
+
+[clitics]
+ды но а и
+
+[num]
+0: ноль
+1: вейке
+2: кавто
+3: колмо
+4: ниле
+5: вете
+6: кото
+7: сисем
+8: кавксо
+9: вейксэ
+10: кемень
+11: кевейкее
+12: кемгавтово
+13: кемголмово
+14: кемнилее
+15: кеветее
+16: кемготово
+17: кемзисемге
+18: кемгавксово
+19: кевейксэе
+20: комсь[ >>]
+30: колоньгемень[ >>]
+40: ниленьгемень[ >>]
+50: ведьгемень[ >>]
+60: кодгемень[ >>]
+70: сизьгемень[ >>]
+80: кавксоньгемень[ >>]
+90: вейксэньгемень[ >>]
+100: сядо[ >>]
+200: << сядт[ >>]
+1000: тёжа[ >>]
+2000: << тёжат[ >>]
+1000000: миллион[ >>]
+2000000: << миллион[ >>]
+
+[symbols]
+% = процент
+& = ды
++ = плюс
+€ = евро

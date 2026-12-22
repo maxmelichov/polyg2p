@@ -1,0 +1,219 @@
+// Kalmyk (standard, Oirat of Kalmykia), Cyrillic. Written from published descriptions:
+// en.wikipedia.org/wiki/Kalmyk_Oirat (phonology, vowel reduction, stress).
+// The reduced vowel ə is not written (арслң arsləŋk, келх kelʲxə). The file inserts it by the syllable structure
+// (C)V(C): in clusters from the end of the word, and after a final obstruent that cannot be a coda. Whether a word like
+// сар, гер, лам ends in ə is not predictable; the more frequent shape is taken for each consonant.
+// The last syllable is stressed, also with ə. Loans with п ф ж щ ё keep their clusters.
+name = Kalmyk
+alias = kalmyk-oirat oirat xal-ru
+script = Cyrl
+gold = xal_cyrl_broad
+minus = минус
+
+[text]
+гч > дггч / {digit}-_~{letter}
+
+[classes]
+L = а ә е ё и о ө у ү ы э ю я
+// letters of front-vowel words
+NB = ә е и ө ү э б в г һ д җ з й к л м н ң р с т х ц ч ш ь
+V = a aː æ æː e eː i iː ɨ o oː ø øː u uː y yː
+VL = aː æː eː iː oː øː uː yː
+C = b w ɡ ʁ d dʲ d͡ʑ z j k l lʲ m n nʲ ŋ r s t tʲ χ t͡s t͡ɕ ʃ
+SON = r l lʲ m n nʲ ŋ
+ALL = {V} {C} ə
+// voiceless obstruents
+T = p t tʲ k s χ t͡s t͡ɕ ʃ
+
+[pre]
+// Latin letters typed for һ ә ү
+h > һ
+ə > ә
+ǝ > ә
+y > ү
+// 3-гч: the number is read as an ordinal, its ending is not read twice
+дггч > 0 / #_#
+
+[map]
+а > a
+аа > aː
+ә > æ
+әә > æː
+б > b
+в > w
+г > ɡ
+һ > ʁ
+д > d
+дь > dʲ
+е > e
+е > je / #_ | {L}_
+ее > eː
+ё > jo
+ж > ʒ
+җ > d͡ʑ
+з > z
+и > i
+ии > iː
+й > j
+к > k
+л > lʲ / #{NB}*_{NB}*# | _[чҗ]
+л > l
+ль > lʲ
+м > m
+н > n
+нь > nʲ
+ң > ŋ
+о > o
+оо > oː
+ө > ø
+өө > øː
+п > p
+р > r
+с > s
+т > t
+ть > tʲ
+у > u
+уу > uː
+ү > y
+үү > yː
+ф > f
+х > χ
+ц > t͡s
+ч > t͡ɕ
+ш > ʃ
+щ > ɕː
+ъ > 0
+ы > ɨ
+ь > 0
+э > e
+ээ > eː
+ю > ju
+юу > juː
+я > ja
+яа > jaː
+
+[post]
+// a final obstruent other than г д с з т is followed by ə, any other after a consonant or a long vowel of a monosyllable
+0 > ə / #{ALL}*(χ|t͡ɕ|d͡ʑ|ʃ|k|t͡s)_#
+0 > ə / #{ALL}*{C}(ʁ|d|t|b|w)_#
+0 > ə / #{C}?{VL}{C}_#
+0 > ə / #{C}?{V}(m|d|t|ʁ|w|b)_#
+// ə before the last consonant of a cluster, and before a sonorant that a consonant follows, from right to left
+0 << ə / #{ALL}*{C}_{C}#
+0 << ə / #{ALL}*{C}_{SON}{C}{ALL}*#
+// the agent suffix: зурач [zuraːt͡ɕə]
+a > aː / {ALL}{C}_t͡ɕə#
+æ > æː / {ALL}{C}_t͡ɕə#
+// voicing: a stop takes the voicelessness of the next consonant, final г д are voiceless
+ɡ > k / _{T}
+z > s / _{T}
+d > t / _{T}
+ʁ > χ / _{T}
+// өгх [økkə], охх [oχkə]
+χ > k / [kχ]_
+ɡ > k / _#
+d > t / _#
+// n before a velar; ч before т is a fricative
+n > ŋ / _(ɡ|k|ʁ|χ)
+n > m / _b
+t͡ɕ > ʃ / _t
+ŋ > ŋk / _#
+
+[stress]
+mono = yes
+final
+
+[words]
+// Written Oirat stems in a vowel: ene tere xara šira šine čino sara nara büri xola köke
+эн enˈə
+тер terˈə
+хар χarˈə
+шар ʃarˈə
+шин ʃinˈə
+чон t͡ɕonˈə
+сар sarˈə
+нар narˈə
+бүр byrˈə
+хол χolˈə
+
+[clitics]
+болн чигн
+
+[num]
+%cardinal
+0: нуль
+1: негн
+2: хойр
+3: һурвн
+4: дөрвн
+5: тавн
+6: зурһан
+7: долан
+8: нәәмн
+9: йисн
+10: арвн[ >>]
+20: хөрн[ >>]
+30: һучн[ >>]
+40: дөчн[ >>]
+50: тәвн[ >>]
+60: җирн[ >>]
+70: далн[ >>]
+80: найн[ >>]
+90: йирн[ >>]
+100: зун[ >>]
+200: << зун[ >>]
+1000: миңһн[ >>]
+2000: << миңһн[ >>]
+1000000: << миллион[ >>]
+1000000000: << миллиард[ >>]
+
+%ordinal
+0: =%cardinal=
+1: негдгч
+2: хойрдгч
+3: һурвдгч
+4: дөрвдгч
+5: тавдгч
+6: зурһадгч
+7: долдгч
+8: нәәмдгч
+9: йисдгч
+10: арвдгч
+11: арвн >>
+20: хөрдгч
+21: хөрн >>
+30: һучдгч
+31: һучн >>
+40: дөчдгч
+41: дөчн >>
+50: тәвдгч
+51: тәвн >>
+60: җирдгч
+61: җирн >>
+70: далдгч
+71: далн >>
+80: найдгч
+81: найн >>
+90: йирдгч
+91: йирн >>
+100: =%cardinal=
+
+[symbols]
+% = процент
+& = болн
++ = плюс
+€ = евро
+$ = доллар
+₽ = арслң
+° = градус
+№ = номер
+
+[units]
+км = километр
+м = метр
+см = сантиметр
+мм = миллиметр
+кг = килограмм
+г = грамм
+л = литр
+га = гектар

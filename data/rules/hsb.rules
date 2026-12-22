@@ -1,0 +1,204 @@
+// Upper Sorbian (Lusatia, Saxony), the literary language in the pronunciation of the Catholic and Bautzen speakers.
+// Sources: Wikipedia "Upper Sorbian language" (phonology after Howson 2017, Stone 2002, Šewc-Schuster 1984) and
+// "Sorbian alphabet"; numerals from Wiktionary's list of numerals (facts).
+// ě [ɪ], ó [ʊ], r uvular; ł and w are both [w]; ř is [ʃ] and stands after k p t only; ch at the start of a word is an
+// aspirated [kʰ]; h is silent before most consonants and at the end of a word, w is silent before a consonant at the
+// start. ń is [jn] before a consonant and at the end.
+// Not written: the short [j] glide many speakers have between a vowel and a soft consonant (myš [mɨjʃ]). Loans that keep
+// the stress of the source language cannot be told from the spelling; every word gets the initial stress.
+name = Upper Sorbian
+alias = hsb-de
+script = Latn
+gold = hsb_latn_broad
+decimal = koma
+minus = minus
+range = do
+times = króć
+
+[classes]
+V = a e ě i o ó u y ä ö ü
+C = b c ć č d f g h j k l ł m n ń p r ř s š t v w x z ž
+D = b d ɡ v z ʒ d͡z d͡ʒ
+T = p t k f s ʃ t͡s t͡ʃ
+
+[pre]
+kh > k
+qu > kw
+x > ks
+ŕ > r
+ß > s
+
+[map]
+a > a
+ä > ɛ
+b > b
+c > t͡s
+ć > t͡ʃ
+č > t͡ʃ
+ch > x
+ch > kʰ / #_({V}|l|ł|w|m|r)
+chc > t͡s / #_
+d > d
+dz > d͡z
+dź > d͡ʒ
+dž > d͡ʒ
+e > ɛ
+ě > ɪ
+f > f
+g > ɡ
+h > ɦ
+h > 0 / (z|s|m|t|d)_ | _# | _(b|c|č|ć|d|g|j|k|m|n|ń|p|r|s|š|t|z|ž)
+hw > f / #_
+i > i
+j > j
+k > k
+l > l
+ł > w
+łh > f / #_
+m > m
+n > n
+nj > ɲ
+ń > jn
+ni > ɲi
+o > ɔ
+ö > ɛ
+ó > ʊ
+p > p
+q > k
+r > ʀ
+ř > ʃ
+s > s
+š > ʃ
+t > t
+u > u
+ü > i
+v > v
+w > w
+w > 0 / #_(b|c|č|ć|d|g|h|k|m|n|p|r|s|š|t|z|ž|ł)
+wj > ɥ
+y > ɨ
+z > z
+ź > ʒ            // only in dź, and in Lower Sorbian names
+ž > ʒ
+
+[post]
+{D} > {T} / {*}_#
+{D} << {T} / _(p|t|k|f|s|ʃ|t͡s|t͡ʃ|x|kʰ)
+{T} << {D} / _(b|d|ɡ|z|ʒ|d͡z|d͡ʒ)
+n > ŋ / _(k|ɡ)
+
+[stress]
+initial
+
+[final]
+// four syllables and more: a secondary stress on the penult
+%{PV} > ˌ{PV} / ˈ{PV}{PC}*{PV}{*}*_{PC}*{PV}{PC}*#
+
+[classes]
+PV = a ɛ ɪ i ɨ ɔ ʊ u
+PC = b d ɡ v z ʒ d͡z d͡ʒ p t k f s ʃ t͡s t͡ʃ x kʰ ɦ j l w ɥ m n ɲ ŋ ʀ
+
+[clitics]
+a i w we z ze na do k ke wo po za při so je
+
+[num]
+%main
+0: nula
+1: jedyn
+2: dwaj
+3: tři
+4: štyri
+5: pjeć
+6: šěsć
+7: sydom
+8: wosom
+9: dźewjeć
+10: dźesać
+11: jědnaće
+12: dwanaće
+13: třinaće
+14: štyrnaće
+15: pjatnaće
+16: šěsnaće
+17: sydomnaće
+18: wosomnaće
+19: dźewjatnaće
+20: [>>a]dwaceći
+30: [>>a]třiceći
+40: [>>a]štyrceći
+50: [>>a]pjećdźesat
+60: [>>a]šěsćdźesat
+70: [>>a]sydomdźesat
+80: [>>a]wosomdźesat
+90: [>>a]dźewjećdźesat
+100: sto[ >>]
+200: dwě sće[ >>]
+300: tři sta[ >>]
+400: štyri sta[ >>]
+500: << stow[ >>]
+1000: tysac[ >>]
+2000: dwaj tysacaj[ >>]
+3000: << tysacy[ >>]
+5000: << tysac[ >>]
+1000000: milion[ >>]
+2000000: dwaj milionaj[ >>]
+3000000: << miliony[ >>]
+5000000: << milionow[ >>]
+1000000000: miliarda[ >>]
+2000000000: << miliardow[ >>]
+
+[symbols]
+% = procentow
+& = a
++ = plus
+= = je runja
+€ = eurow
+$ = dolarow
+£ = puntow
+° = stopnjow
+
+[units]
+km = kilometer, kilometrow
+m = meter, metrow
+cm = centimeter, centimetrow
+mm = milimeter, milimetrow
+kg = kilogram, kilogramow
+g = gram, gramow
+l = liter, litrow
+min = mjeńšina, mjeńšin
+°C = stopjeń Celsiusa, stopnjow Celsiusa
+
+[abbrev]
+dr = doktor
+prof = profesor
+atd = a tak dale
+str = strona
+čo = čisło
+
+[letters]
+a = a
+b = bɛj
+c = t͡sɛj
+d = dɛj
+e = ɛj
+f = ɛf
+g = ɡɛj
+h = ha
+i = i
+j = jɔt
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = ɔ
+p = pɛj
+q = ku
+r = ɛʀ
+s = ɛs
+t = tɛj
+u = u
+v = faw
+w = wɛj
+x = iks
+y = ɨpsilɔn
+z = zɛt

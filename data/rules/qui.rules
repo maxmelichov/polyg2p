@@ -1,0 +1,129 @@
+// Quileute in the 1969 alphabet of the Quileute Culture Committee: ḳ x̣ uvular, a comma above (p̓ t̓ s ḳ̓ʷ, c̓h) or an
+// apostrophe the ejectives, ƚ [ɬ], tƚ [t͡ɬ], ʷ rounding, a raised dot long vowels, a̱· the long [æː]. There are no nasals:
+// b and d stand where the related languages have m and n. Written a i o are /a e o/: i is [ɪ] when short, [eː] when long.
+// Vowel length is contrastive and kept. Plain stops are only slightly aspirated and written plain.
+// Stress: where the accent is written, else the last syllable but one.
+// Sources: Wikipedia "Quileute language" (which cites Andrade and Powell).
+// No gold exists and no list of number words was found, so there is no [num]. Not checked by a speaker.
+name = Quileute
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+typed = 7:ʔ
+
+[classes]
+V = a ɪ o æ aː eː oː æː e u i
+C = p t k kʷ q qʷ pʼ tʼ kʼ kʷʼ qʼ qʷʼ ʔ b d ɡ t͡s t͡ɬ t͡ʃ t͡sʼ t͡ɬʼ t͡ʃʼ s ɬ ʃ x xʷ χ χʷ h l j w
+
+[text]
+// a dot, a middle dot or a colon after a vowel is the length mark
+: > · / {letter}_{letter}
+
+[pre]
+(̓|̕|ꞌ) > ʼ
+[•ꞏː] > ·
+[łɬ] > ƚ
+q > ḳ
+x̌ > x̣
+
+[map]
+a > a
+á > ˈa
+à > ˌa
+a· > aː
+á· > ˈaː
+à· > ˌaː
+aa > aː
+a̱ > æ
+a̱· > æː
+á̱· > ˈæː
+á̱ > ˈæ
+i > ɪ
+í > ˈɪ
+ì > ˌɪ
+i· > eː
+í· > ˈeː
+ì· > ˌeː
+ii > eː
+e > e
+é > ˈe
+e· > eː
+é· > ˈeː
+o > o
+ó > ˈo
+ò > ˌo
+o· > oː
+ó· > ˈoː
+ò· > ˌoː
+oo > oː
+u > u
+ú > ˈu
+b > b
+ch > t͡ʃ
+chʼ > t͡ʃʼ
+cʼh > t͡ʃʼ
+č > t͡ʃ
+čʼ > t͡ʃʼ
+c > t͡s
+cʼ > t͡sʼ
+d > d
+g > ɡ
+h > h
+k > k
+kʼ > kʼ
+kʷ > kʷ
+kw > kʷ
+kʼʷ > kʷʼ
+kʷʼ > kʷʼ
+kʼw > kʷʼ
+kwʼ > kʷʼ
+ḳ > q
+ḳʼ > qʼ
+ḳʷ > qʷ
+ḳw > qʷ
+ḳʼʷ > qʷʼ
+ḳʷʼ > qʷʼ
+ḳʼw > qʷʼ
+ḳwʼ > qʷʼ
+l > l
+ƚ > ɬ
+lh > ɬ
+p > p
+pʼ > pʼ
+s > s
+sh > ʃ
+š > ʃ
+t > t
+tʼ > tʼ
+ts > t͡s
+tsʼ > t͡sʼ
+tʼs > t͡sʼ
+tƚ > t͡ɬ
+tƚʼ > t͡ɬʼ
+tʼƚ > t͡ɬʼ
+tl > t͡ɬ
+tlʼ > t͡ɬʼ
+tʼl > t͡ɬʼ
+ƛ > t͡ɬ
+ƛʼ > t͡ɬʼ
+w > w
+x > x
+xʷ > xʷ
+xw > xʷ
+x̣ > χ
+x̣ʷ > χʷ
+x̣w > χʷ
+y > j
+ʔ > ʔ
+ʼ > ʔ
+// loans
+f > f
+m > m
+n > n
+r > ɹ
+v > v
+z > z
+- > 0
+
+[stress]
+penult

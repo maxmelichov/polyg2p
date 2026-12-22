@@ -1,0 +1,29 @@
+// Southern Quechua, Cusco-Collao pronunciation. The spelling is the unified one of Rodolfo Cerrón-Palomino (three
+// vowels); the five-vowel spelling of Cusco (e, o written next to q) reads the same.
+// The spelling does not show: the open vowels next to the uvulars (sunqu [ˈsoɴqo]), the fricative stops at the end of
+// a syllable (llaqta [ˈʎaχta], pachak [ˈpat͡ʃax]) and the place of n. The rules add them.
+// Sources: Wikipedia "Cusco Quechua", "Southern Quechua", "Help:IPA/Quechua". The lowering across n, r, l, ll, s and y is
+// from general knowledge. Number words: common Southern Quechua (CLDR rbnf qu checked).
+name = Quechua
+alias = que quz qve quh cuz qu-pe qu-bo
+script = Latn
+status = indicative
+decimal = koma
+minus = minusu
+include = quy
+
+[map]
+q > q
+rr > r
+
+[post]
+// the progressive -chka- is [ʃa]
+t͡ʃk > ʃ / {V}_a
+// stops at the end of a syllable
+q > χ / _{C} | _#
+k > x / _{C} | _#
+p > ɸ / _{C} | _#
+t͡ʃ > s / _{C} | _#
+ʎ > l / _{C} | _#
+m > ŋ / _(k|kʰ|kʼ|t͡ʃ|w) | _#
+m > n / _(s|t|n)

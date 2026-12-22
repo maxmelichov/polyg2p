@@ -1,0 +1,21 @@
+# Romagnol (`rgn`)
+
+Status: indicative. Rule file `data/rules/rgn.rules`: the central type (Ravenna, Forlì), whose spelling writes the stressed vowel (*é* `eː`, *ê* `eə`,
+*ë* `ɛː`, *è* `ɛ`, *à* `aɐ`, *ân* `ɤɤ̃`), unstressed a `ɐ`, z `θ`, *ẓ* `ð`; n is lost after a stressed vowel before a consonant (*cuntént* `kuntˈeːt`).
+
+Letter values written from general knowledge, no source opened; checked against the dev part of wikt_rgn.
+No word list is shipped.
+
+## Score (Wiktionary `rgn`, rows tagged Central, Ravenna, Forlì or Faenza; espeak-ng has no Romagnol voice)
+
+| split | words | broad acc / PER | lang acc / PER |
+|---|---|---|---|
+| dev | 414 | 75.8% / 5.2% | 88.4% / 3.0% |
+| test (once, 2026-12-22) | 102 | 75.5% / 5.3% | 82.4% / 4.1% |
+
+Most of the gold is by one contributor and follows the spelling closely. `tools/collapse_rgn.py` folds glides and doubled letters.
+
+## Known gaps
+
+* Numbers are not read: no reliable list of the central number words was found (the "Romagnol" page of Omniglot gives Bolognese forms).
+* Rimini, San Marino and Sarsina have other vowels.

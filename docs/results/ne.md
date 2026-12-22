@@ -1,9 +1,9 @@
 # Nepali (`ne`)
 
-Rules only (`src/ne.rs`; Brahmic decoder `src/indic.rs`, segment / stress code of `src/hi.rs`).
+A letter tagger, with rules as the fallback (`src/ne.rs`; Brahmic decoder `src/indic.rs`, segment / stress code of `src/hi.rs`).
 Notation is espeak-ng's (`ʌ` stressed / `ə` unstressed inherent vowel).
 
-## Rules
+## Rules (fallback)
 
 * Inherent vowel `ʌ`; `ऐ औ` are `ʌi ʌu`; `ऋ` `ri`; no vowel length.
 * `च छ ज झ` = `ts tsʰ dz dzʰ`; `श ष स` = `s`; `व` = `w`, `b` after a nasal (`संवाद`).
@@ -13,6 +13,26 @@ Notation is espeak-ng's (`ʌ` stressed / `ə` unstressed inherent vowel).
 * `न्` and `ं` take the place of a following stop (`झन्डा ɳɖ`); geminate `च्छ` is `t` + `tsʰ`; `ट ठ ड`
   after `स्` are dental in loans (`इस्टोनिया`).
 
+## 2026-12-22: letter tagger
+
+Words are read by a letter tagger (`src/lettag.rs`): every letter picks a phone string out of the ones a dictionary shows for
+it, by an averaged perceptron over the letters around it and the readings already chosen, with beam search. The model
+(`data/ne.ltag`, about 0.6 MB, compiled in) was trained by `src/bin/lettag_train.rs` on four fifths of the Nepali pronunciation dictionary of
+Google's language-resources (CC BY 4.0, see NOTICE; `tools/google_lex.py` converts it). The words are split by sha256(word) % 5:
+bucket 0 is `test`: not trained on, scored once, never used for a rule or an error list (a few rows of the raw file were seen before the split was made). The rules below read only what holds a letter the model does not know.
+
+A nasal sign takes the place of the stop after it by rule (`झन्डा ɳɖ`). The source doubles every consonant before another one
+(`put.trə`); that is automatic in the language, is not written by Wiktionary or espeak-ng, and was taken out before training and scoring.
+
+| set | before | after | espeak-ng |
+|---|---|---|---|
+| Google dictionary, test (9 626 words, scored once) | 63.8% | 91.5% | 41.3% |
+| Wiktionary, all 2 081 | 71.6% | 76.7% | 44.0% |
+
+Google verbaliser cardinals, test: 91.4% -> 94.8% of 58; the rest are other accepted spellings of the number words.
+
+Weak: loans and names outside the dictionary; the Wiktionary list agrees with the dictionary on only about 74% of the words they share.
+
 ## Accuracy vs Wiktionary (WikiPron `nep_deva_narrow.tsv`, 2 081 words after the letters-only filter)
 
 The only Nepali list is narrow, so `tools/collapse_ne.py` drops breathy-voice, release, glide and centring
@@ -21,7 +41,7 @@ voice on the vowel in some entries and as `ʱ` in others).
 
 | set | word acc | PER |
 |---|---|---|
-| all gold words, uniform | 71.6% | 7.3% |
+| all gold words, uniform | 76.7% | 5.8% |
 | espeak-ng | 44.0% | 21.0% |
 
 Weakest of the set: the list holds several spellings / dialect variants per word and lexical choices

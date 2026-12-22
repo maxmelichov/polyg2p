@@ -14,10 +14,44 @@ data/en_func.tsv, data/en_merge.tsv, data/de_func.tsv, data/hetero_<lang>.tsv
 data/de_stems.txt
     A list of common German word stems used to split compounds, written by the polyg2p authors.
 
+data/th_words.txt (Thai word list with word costs, for the segmenter)
+    Built by tools/th_build_words.py from words_th.txt and tnc_freq.txt of PyThaiNLP
+    (https://github.com/PyThaiNLP/pythainlp, pythainlp/corpus; both CC0 1.0 by its corpus_license.md).
+
+data/th_lex.tsv (Thai words whose spelling does not give the reading, respelled)
+    Written by the polyg2p authors.
+
+data/lo_words.txt (Lao word list, for the segmenter)
+    Built by tools/lo_build_words.py from ICU's laodict.txt (https://github.com/unicode-org/icu), which is
+    Copyright (C) 2013 Brian Eugene Wilson, Robert Martin Campbell. All rights reserved.
+    Redistribution and use in source and binary forms, with or without modification, are permitted provided that
+    the following conditions are met: Redistributions of source code must retain the above copyright notice, this
+    list of conditions and the following disclaimer. Redistributions in binary form must reproduce the above
+    copyright notice, this list of conditions and the following disclaimer in the documentation and/or other
+    materials provided with the distribution.
+    THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED
+    WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A
+    PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY
+    DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+    PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+    CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR
+    OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
 da.lex (Danish lexicon)
+da.lex, da.l2s (Danish lexicon and the letter-to-sound trees trained on it)
     Converted from the NST Pronunciation Lexicon for Danish (dan030224NST.pron), published by Språkbanken at
     the National Library of Norway (https://www.nb.no/sprakbanken/en/resource-catalogue/oai-nb-no-sbr-26/),
-    licence "CC Zero (public domain)". SAMPA converted to IPA by tools/da_build_lex.py.
+    licence "CC Zero (public domain)". SAMPA converted to IPA by tools/da_build_lex.py;
+    da.lex lists the words the trees misread.
+
+data/bn.ltag, data/ne.ltag, data/si.ltag (Bengali, Nepali and Sinhala letter taggers, compiled into the library)
+    Trained by src/bin/lettag_train.rs on, and carrying the readings of some words from, the pronunciation
+    dictionaries of Google's language-resources (https://github.com/google/language-resources, bn/data/lexicon.tsv,
+    ne/data/lexicon.tsv, si/data/lexicon.tsv):
+    Copyright 2015, 2016, 2017, 2018 Google Inc. All Rights Reserved.
+    Licensed under the Creative Commons Attribution 4.0 International License
+    (https://creativecommons.org/licenses/by/4.0/). Changes made: transcriptions converted to polyg2p's symbols,
+    the notation normalised (tools/google_lex.py), four fifths of the words used, the rest held out for testing.
 
 en.lex (English lexicon) and en.g2p (English out-of-vocabulary model)
     Derived from the CMU Pronouncing Dictionary:
@@ -87,6 +121,13 @@ data/it_suffix.tsv, data/it_open.tsv (Italian stress / vowel-openness statistics
     Aggregate counts computed from WikiPron's Italian data, which is extracted
     from Wiktionary (CC BY-SA). The tables hold only per-ending statistics, not
     pronunciations; see "Data licensing" in README.md before redistributing.
+
+data/ipa/symbols.tsv, data/ipa/lookalikes.tsv, data/ipa/segments.tsv (IPA inventory, see docs/ipa.md)
+    Written by the polyg2p authors from the published IPA, extIPA and VoQS charts; the enumerated segments are generated
+    by src/bin/ipa.rs. The character names and the letters behind the superscripts come from the Unicode Character
+    Database 18.0 (Unicode License v3, https://www.unicode.org/license.txt, copyright Unicode, Inc.). PHOIBLE,
+    CLTS, PanPhon, BDPROTO, WikiPron, Index Diachronica and espeak-ng were used to measure coverage; nothing of them
+    is included.
 
 OPTIONAL data packs (not part of the Apache-2.0 distribution)
     en_homograph.g2p - English heteronym model trained with tools/train_homograph.py on the Wikipedia Homograph
@@ -251,3 +292,231 @@ sv-nst.lex - Swedish pronunciation lexicon, in the wheel: converted by tools/sv_
     licence "CC Zero (public domain)", https://creativecommons.org/publicdomain/zero/1.0/). Proper names,
     acronyms and abbreviations are left out, some source errors are repaired or left out, and the notation is
     changed to the one of src/sv.rs.
+
+data/rules/jv.rules holds readings of about 540 frequent words taken from the Javanese pronunciation lexicon,
+    data/rules/su.rules of about 150 taken from the Sundanese one, of
+    Google language-resources (https://github.com/google/language-resources, jv/data/lexicon.tsv, su/data/lexicon.tsv),
+    Copyright Google Inc., Apache License 2.0; the notation was changed and the stress added.
+
+data/rules/pam.rules, data/rules/cbk.rules hold the stress of about 530 Kapampangan and 100 Chavacano words, taken from
+    the accent marks in sentences of Tatoeba (https://tatoeba.org), CC BY 2.0 FR: the accent of each word form was
+    counted over the sentences; the sentences themselves are not included.
+
+data/rules/ceb.rules holds the stress and glottal stops of about 1,760 words from John U. Wolff, A Dictionary of
+    Cebuano Visayan (1972, Cornell University; "all portions of this work covered by this copyright will be in the
+    public domain" after 1982), Project Gutenberg eBook 40074.
+data/rules/is.rules (Icelandic): the rules follow "A Short Overview of the Icelandic Sound System" (Eiríkur Rögnvaldsson,
+    SÍM, 2020), and the lists of compound members are counted from the Icelandic Pronunciation Dictionary for Language
+    Technology (Anna Björk Nikulásdóttir, Bjarki Ármannsson, Bryndís Bergþórsdóttir, Eiríkur Rögnvaldsson; Grammatek ehf),
+    https://github.com/grammatek/iceprondict, both CC BY 4.0. Number words from Unicode CLDR (Unicode licence).
+ang.rules - Old English rule file, in the wheel: the vowel length rules are learned (tools/ang_length_rules.py) from the
+    headwords of "Bosworth-Toller's Anglo-Saxon Dictionary online" (Ondrej Tichy, Martin Rocek and others, Charles
+    University, https://hdl.handle.net/11234/1-3532, licence CC BY 4.0, https://creativecommons.org/licenses/by/4.0/).
+    Changed: only the vowels, their length marks and the letters around them are used.
+data/rules/{as,brx,doi,kok,mai,mni,sa,sat}.rules - number words checked against or taken from AI4Bharat
+    indic-numtowords (https://github.com/AI4Bharat/indic-numtowords), MIT License, Copyright (c) 2022 AI4Bhārat.
+
+data/rules/{as,awa,bho,brx,doi,hne,kok,mag,mai,mni,new,or,raj,sa,sat,syl}.rules - words for currencies, %, °, &,
+    decimal and minus, the Odia number words and Sylheti 51 to 99 (transliterated from Bengali): Unicode CLDR,
+    Unicode License v3 (https://www.unicode.org/license.txt), Copyright (c) 1991-2026 Unicode, Inc.
+zh.lex - Mandarin lexicon (src/zh.rs), 2.1 MB, in the wheel: built by tools/build_zh.py from permissively licensed sources
+    Unihan database, Unihan_Readings.txt of Unicode 18.0 (kMandarin, kHanyuPinlu, kTGHZ2013, kXHC1983): Unicode License
+        v3, Copyright (c) 1991-2026 Unicode, Inc., https://www.unicode.org/terms_of_use.html
+    jieba word list with counts (dict.txt): MIT, Copyright (c) 2013 Sun Junyi, https://github.com/fxsjy/jieba
+    McBopomofo phrase readings (BPMFMappings.txt; also the readings of zh-tw): MIT, Copyright (c) 2011-2026 Mengjuei
+        Hsieh et al., https://github.com/openvanilla/McBopomofo
+    AISHELL-1 lexicon (OpenSLR 33), THCHS-30 lexicon (OpenSLR 18) and the training transcripts with pinyin of AISHELL-3
+        (OpenSLR 93; the dev part of a hash split, for counts and the context weights): Apache-2.0
+    OpenCC TSCharacters.txt (traditional to simplified): Apache-2.0, https://github.com/BYVoid/OpenCC
+    Tatoeba sentences with human-reviewed pinyin (only as training data of the context weights, packs/zh-ctx.tsv; the dev
+        part of a hash split): CC BY 2.0 FR, attribution: Tatoeba contributors, https://tatoeba.org
+    packs/zh-neutral.txt, packs/zh-words.tsv: written by the polyg2p authors
+
+yue.lex - Cantonese lexicon (src/yue.rs), 3.4 MB, in the wheel: built by tools/build_yue.py from
+    rime-cantonese and rime-cantonese-upstream (characters, words, phrases, counts), by the Cantonese Computational
+        Linguistics Infrastructure Development Workgroup (CanCLID): CC BY 4.0, https://github.com/rime/rime-cantonese,
+        https://github.com/CanCLID/rime-cantonese-upstream; changed: keyed by simplified characters, merged with the
+        sources below. The ODbL file jyut6ping3.maps is not used.
+    ToJyutping readings (trie.txt): BSD-2-Clause, Copyright (c) 2024 Cantonese Computational Linguistics Infrastructure
+        Development Workgroup, https://github.com/CanCLID/ToJyutping (licence text below)
+    HKCanCor (reading counts of the dev part of a hash split of its files): CC BY 4.0, attribution: Luke & Wong, 2015
+    Unihan kCantonese (Unicode License v3), OpenCC TSCharacters.txt and HKVariants.txt (Apache-2.0)
+
+    Redistribution and use in source and binary forms, with or without modification, are permitted provided that the
+    following conditions are met: 1. Redistributions of source code must retain the above copyright notice, this list of
+    conditions and the following disclaimer. 2. Redistributions in binary form must reproduce the above copyright notice,
+    this list of conditions and the following disclaimer in the documentation and/or other materials provided with the
+    distribution. THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED
+data/km_lex.tsv (Khmer word list with pronunciations), in the wheel
+    Derived from the Khmer lexicon of Google's language resources (km/data/lexicon.tsv,
+    https://github.com/google/language-resources), Copyright 2018 Google Inc., licensed under the Creative Commons
+    Attribution 4.0 International licence (https://creativecommons.org/licenses/by/4.0/). Changes, made by
+    tools/km_lex.py: only the Khmer-script entries, the first pronunciation of each, and the notation of src/km.rs.
+
+data/my_words.txt (Burmese word list), in the wheel
+    Derived by tools/my_words.py from burmesedict.txt of ICU, part of github.com/kanyawtech/myanmar-karen-word-lists:
+    Copyright (c) 2014 International Business Machines Corporation and others. All Rights Reserved.
+    Copyright (c) 2013, LeRoy Benjamin Sharon. All rights reserved.
+    Redistribution and use in source and binary forms, with or without modification, are permitted provided that the
+    following conditions are met: Redistributions of source code must retain the above copyright notice, this list of
+    conditions and the following disclaimer. Redistributions in binary form must reproduce the above copyright
+    notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided
+    with the distribution. Neither the name Myanmar Karen Word Lists, nor the names of its contributors may be used to
+    endorse or promote products derived from this software without specific prior written permission.
+    THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED
+    WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+    PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT,
+    INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE
+    GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
+    LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
+    OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+    MIT licence of jieba and McBopomofo: Permission is hereby granted, free of charge, to any person obtaining a copy of
+    this software and associated documentation files (the "Software"), to deal in the Software without restriction,
+    including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following
+    conditions: The above copyright notice and this permission notice shall be included in all copies or substantial
+    portions of the Software. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+    INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+    IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN
+    ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+    DEALINGS IN THE SOFTWARE.
+    LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY
+    OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+src/my.rs (Zawgyi to Unicode)
+    The code point mapping follows ZawgyiToUnicodeConverter of https://github.com/google/myanmar-tools,
+    Copyright 2017 Google LLC, Apache License 2.0; rewritten.
+lt-stress.g2p, lt-stress.lex - Lithuanian stress tagger and the list of its exceptions, compiled into the crate: made by
+    tools/lt_stress_data.py and tools/train_stress.py from two CC BY 4.0 sources. (1) Lithuanian Pronunciation
+    Lexicon (Arūnas Smaliukas, 2026, https://huggingface.co/datasets/svogunas/g2p-lt-lexicon), derived from LIEPA-3
+    and the VDU Lithuanian emotional-speech corpus (EMO), distributed via CLARIN-LT. (2) The `default` configuration
+    of the LT Stressed Corpus (Aleksas Pielikis, 2026, https://huggingface.co/datasets/meldynamics/lt-stressed-corpus):
+    MATAS v1.0 (Rimkutė, Daudaravičius, Utka) and ALKSNIS v3.0 (Bielinskienė, Boizou, Kovalevskaitė, Rimkutė) with
+    stress marks. The CC BY-SA review configurations of that dataset are not used. Changes: the stressed syllable and
+    the vowel length of each word were extracted, and a model was trained on them.
+
+bg_stress.txt, hr_stress.txt, mk_stress.txt - accent tables of Bulgarian, Croatian / Serbian / Bosnian and Macedonian,
+    compiled into the crate: suffix classes and frequent stems written by the polyg2p authors.
+lb.lex, lb.l2s - Luxembourgish word list and letter-to-sound trees, in the wheel: made by tools/lb_build_lex.py from
+    the data of the Lëtzebuerger Online Dictionnaire (new_lod-art.xml, new_lod-tab.xml; Zenter fir d'Lëtzebuerger
+    Sprooch, https://data.public.lu/fr/datasets/letzebuerger-online-dictionnaire-lod-linguistesch-daten/ and
+    https://data.public.lu/fr/datasets/letzebuerger-online-dictionnaire-lod-flexiounstabellen/, licence CC0 1.0). The readings of inflected forms are derived from those of their headwords.
+
+af.lex, af.l2s - Afrikaans word list and letter-to-sound trees, in the wheel: made by tools/af_build_lex.py from
+    * the NCHLT-inlang Pronunciation Dictionaries v1.2, https://hdl.handle.net/20.500.12185/365, Creative Commons
+      Attribution 3.0 Unported (https://creativecommons.org/licenses/by/3.0/). Attribution: Department of Arts and
+      Culture of the government of the Republic of South Africa (DAC), Council for Scientific and Industrial Research
+      (CSIR) and North-West University (NWU);
+    * the Lwazi Afrikaans Pronunciation Dictionary v1.2, https://hdl.handle.net/20.500.12185/435, Creative Commons
+      Attribution 2.5 South Africa (https://creativecommons.org/licenses/by/2.5/za/). Attribution: The Department of
+      Arts and Culture of the Government of the Republic of South Africa; and the Meraka Institute, CSIR, South Africa.
+    Changes: the phone notation, the length of ê ô û, a stress mark placed by rule, misspelled entries left out.
+
+nb.lex, nb.l2s - Norwegian Bokmål word list and letter-to-sound trees, in the wheel: made by tools/nb_build_lex.py from
+    NB Uttale (https://www.nb.no/sprakbanken/en/resource-catalogue/oai-nb-no-sbr-79/) and the NST Pronunciation Lexicon
+    for Norwegian Bokmål (https://www.nb.no/sprakbanken/en/resource-catalogue/oai-nb-no-sbr-23/), both published by
+    Språkbanken at the National Library of Norway with the licence "CC Zero (public domain)".
+
+de-vietor.lex, de.l2s - German word list and letter-to-sound trees, in the wheel: made by tools/de_build_lex.py from
+    "Viëtor 1921 - German pronunciation dictionary as open data" (https://github.com/CasparDavi/vietor-1921, CC0 1.0),
+    a transcription of Wilhelm Viëtor, Deutsches Aussprachewörterbuch, 3rd edition revised by Ernst A. Meyer, Leipzig
+    1921 (public domain). Changes: spelling of 1996, notation, implausible rows left out, regular inflected forms added.
+data/ko_sino.txt (Korean: Sino-Korean syllable pairs whose second syllable is tensed after ㄹ), compiled in
+    Extracted by tools/build_ko_sino.py from hanja.txt of libhangul (https://github.com/libhangul/libhangul), which
+    is distributed under the following licence (reproduced as written in the file):
+
+    Copyright (c) 2005,2006 Choe Hwanjin
+    All rights reserved.
+
+    Redistribution and use in source and binary forms, with or without
+    modification, are permitted provided that the following conditions are met:
+
+    1. Redistributions of source code must retain the above copyright notice,
+       this list of conditions and the following disclaimer.
+    2. Redistributions in binary form must reproduce the above copyright notice,
+       this list of conditions and the following disclaimer in the documentation
+       and/or other materials provided with the distribution.
+    3. Neither the name of the author nor the names of its contributors
+       may be used to endorse or promote products derived from this software
+       without specific prior written permission.
+
+    THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+    AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+    IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+    ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE
+    LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+    CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+    SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+    INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+    CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+    ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+    POSSIBILITY OF SUCH DAMAGE.
+
+data/ko_compounds.txt (Korean compounds with a tensed onset or an inserted ㄴ), compiled in
+    A word list written by the polyg2p authors, checked and extended while reading the development errors of the
+    evaluation against the NIKL dictionaries (CC BY-SA 2.0 KR, evaluation only; no entry text or pronunciation field
+    is copied).
+
+data/tl_stress.tsv (Tagalog stress classes), compiled in
+    Generated by tools/build_tl_stress.py from two public-domain books as transcribed by Project Gutenberg,
+    L. Bloomfield, Tagalog Texts with Grammatical Analysis (1917, etext 50797) and S. G. Calderon, Diccionario
+    Ingles-Español-Tagalog (1915, etext 20738), and from tools/tl_stress_own.txt, a list written by the polyg2p
+    authors.
+data/be_stress.bin - Belarusian stress model, compiled into the crate: converted by tools/stress_ngram_export.py from
+    the Belarusian "simple accentor" of silero-stress (https://github.com/snakers4/silero-stress), distributed under
+    the MIT License:
+
+    Copyright (c) 2020-present Silero Team
+
+uk_accents.lex - Ukrainian stress lexicon, in the wheel, and data/uk_stress_exceptions.tsv: converted by
+    tools/uk_build_lex.py from the stress dictionary of ukrainian-word-stress
+    (https://github.com/lang-uk/ukrainian-word-stress), distributed under the MIT License:
+
+    Copyright (c) 2022 lang-uk
+
+    Origin: that dictionary is compiled from https://github.com/lang-uk/ukrainian-word-stress-dictionary, which names
+    "Словники України" (Ukrainian Lingua-Information Fund, https://lcorp.ulif.org.ua/dictua/) as its basis and states
+    no licence of its own; the MIT licence is the one of the package that distributes the dictionary.
+
+    The order of the readings of ambiguous forms and data/uk_ctx.bin (tools/uk_ctx_train.py) use the stress-marked
+    Voice of America corpus of https://github.com/lang-uk/ukrainian-tts-preprocessing (Apache-2.0; the text is a work
+    of the US government, public domain).
+
+    MIT License, for both works above:
+    Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+    documentation files (the "Software"), to deal in the Software without restriction, including without limitation
+    the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and
+    to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+    The above copyright notice and this permission notice shall be included in all copies or substantial portions of
+    the Software.
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO
+    THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF
+    CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
+    IN THE SOFTWARE.
+
+data/num_gender.tsv - endings that tell the gender of a counted noun, compiled into the crate, learned by
+    tools/num_gender.py. The Polish rows come from the inflection table of SGJP (sgjp-20261213.tab.gz,
+    http://download.sgjp.pl/morfeusz/), distributed under the 2-clause BSD licence:
+
+    Copyright © 2007–2026 Marcin Woliński, Zbigniew Bronk, Włodzimierz Gruszczyński, Witold Kieraś, Zygmunt Saloni,
+    Danuta Skowrońska, Robert Wołosz
+    All rights reserved.
+    Redistribution and use in source and binary forms, with or without modification, are permitted provided that the
+    following conditions are met:
+    Redistributions of source code must retain the above copyright notice, this list of conditions and the following
+    disclaimer.
+    Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following
+    disclaimer in the documentation and/or other materials provided with the distribution.
+    THIS SOFTWARE IS PROVIDED BY COPYRIGHT HOLDERS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+    LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO
+    EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY,
+    OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+    DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT,
+    STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE,
+    EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+    The Ukrainian, Belarusian, Czech and Slovak rows are aggregate statistics over the word forms of Tatoeba sentences
+    (https://tatoeba.org, CC BY 2.0 FR) and, for Belarusian and Slovak, Common Voice sentences (CC0); the Ukrainian ones
+    also use the word list of ukrainian-word-stress (MIT, above).

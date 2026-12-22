@@ -1,0 +1,104 @@
+// Edo (Bini, Nigeria).
+// Source: Wikipedia "Edo language" (sounds, nasal vowels).
+// Not in the spelling: tone. A vowel before a syllable-final n and after m n is nasal.
+name = Edo
+alias = bini bin-ng
+script = Latn
+gold = wikt_bin
+status = indicative
+
+[classes]
+V = a e ɛ i o ɔ u
+C = b d f g h k l m n p r s t v w y z
+
+[pre]
+ẹ > ɛ
+ọ > ɔ
+[àáâ] > a
+[èé] > e
+[ìí] > i
+[òó] > o
+[ùú] > u
+
+[map]
+a > a
+e > e
+ɛ > ɛ
+i > i
+o > o
+ɔ > ɔ
+u > u
+an > ã / _{C} | _#
+en > ẽ / _{C} | _#
+ɛn > ɛ̃ / _{C} | _#
+in > ĩ / _{C} | _#
+on > õ / _{C} | _#
+ɔn > ɔ̃ / _{C} | _#
+un > ũ / _{C} | _#
+a > ã / [mn]_ | mw_
+ɛ > ɛ̃ / [mn]_ | mw_
+i > ĩ / [mn]_ | mw_
+ɔ > ɔ̃ / [mn]_ | mw_
+u > ũ / [mn]_ | mw_
+b > b
+d > d
+f > f
+g > ɡ
+gu > ɡw / _{V}
+gb > ɡ͡b
+gh > ɣ
+h > h
+k > k
+kh > x
+kp > k͡p
+l > l
+m > m
+mw > ʋ̃
+n > n
+p > p
+r > ɾ
+rh > ɹ̥
+rr > ɹ
+s > s
+t > t
+v > v
+vb > ʋ
+w > w
+y > j
+z > z
+c > k
+j > dʒ
+q > k
+x > ks
+
+[stress]
+none
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt
+

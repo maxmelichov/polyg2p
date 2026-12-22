@@ -29,6 +29,9 @@ fn is_apos(c: char) -> bool {
     matches!(c, '\'' | '’' | 'ʼ' | '‘' | '`')
 }
 
+/// Abbreviations with a period.
+pub const ABBREV: &[(&str, &str)] = &[("d.s", "da sauransu"), ("alh", "alhaji"), ("mal", "malam"), ("dr", "dakta"), ("mr", "mista"), ("prof", "farfesa")];
+
 pub fn word(w: &str) -> String {
     if w.contains('-') && w.chars().any(char::is_alphabetic) {
         return w.split('-').map(word).filter(|p| !p.is_empty()).collect::<Vec<_>>().join(" ");

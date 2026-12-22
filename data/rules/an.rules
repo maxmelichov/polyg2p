@@ -1,0 +1,210 @@
+// Aragonese, general (central) pronunciation; reads the spellings of 1987 (Uesca), 2010 (Academia) and 2023.
+// Sources: Wikipedia "Aragonese language" (orthography table), Omniglot (number words; forms vary by valley, quatre,
+// dotze, ueitanta are used here).
+// The written accents follow the Spanish rules, except that learned words are paroxytone and carry none (pachina, musica).
+// ix after a vowel is ʃ; final t after n is silent (chent); the final r of infinitives is kept, as written, although most
+// valleys drop it before a pause. Written as phonemes: b d ɡ also where they are spirants.
+name = Aragonese
+alias = arg an-es
+script = Latn
+gold = arg_latn_broad
+decimal = coma
+minus = menos
+
+[classes]
+V = a e i o u á é í ó ú ü ï
+A = a e o á é ó
+C = b c d f g h j k l m n ñ p q r s t v w x z ʎ ḷ ḥ
+K = p t k b d ɡ f θ ʃ x h ʎ ʝ ɲ t͡ʃ t͡s m l ɾ r w j
+
+[pre]
+gu > ɡ / _[eiéí]
+qu > k / _[eiéí]
+qu > cu / _[aoáó]
+qü > cu
+hue > güe / #_
+ix > x / [aeoáéó]_
+hie > ye
+ny > ñ
+l·l > l
+
+[map]
+ui > wi / _x
+a > a
+á > ˈa
+b > b
+c > k
+c > θ / _[eiéí]
+ch > t͡ʃ
+ç > θ
+d > d
+e > e
+é > ˈe
+f > f
+g > ɡ
+ɡ > ɡ
+g > t͡ʃ / _[eiéí]
+gu > ɡw / _[aoáó]
+gü > ɡw / _{V}
+gü > w / #_{V}
+h > 0
+i > i
+i > j / _{A} | _ú | [aeoáéóú]_
+i > i̯ / u_
+iu > iw / _#
+í > ˈi
+ï > i
+j > t͡ʃ
+tj > t͡ʃ
+tg > t͡ʃ / _[eiéí]
+k > k
+l > l
+ll > ʎ
+m > m
+n > n
+ñ > ɲ
+o > o
+ó > ˈo
+p > p
+ph > f
+q > k
+r > ɾ
+r > 0 / _s#
+r > r / #_ | [lns]_
+rr > r
+s > s
+t > t
+nt > n̪ / _s?#
+tz > θ
+u > u
+u > w / _[aeoáéó] | [aeoáéóíi]_
+ú > ˈu
+ü > u
+v > b
+w > w
+x > ʃ
+x > ks / _[ctp]
+y > ʝ
+y > j / {V}_# | {V}_s#
+y > i / {C}_
+z > θ
+' > 0
+
+[post]
+n > m / _[bp]
+n > ŋ / _[kɡx] | _#
+
+[stress]
+-1 / _~s{K}+s?#
+-1 / _(n̪|n̪s|ns|ŋs)#
+penult
+
+[final]
+n̪ > n
+
+[words]
+y i
+
+[clitics]
+o a os as lo la los las un una uns unas d'o d'a d'os d'as n'o n'a de en ta con por per y e u que se me te li lis le les mos nos tos vos i ne bi
+mi ma si no como
+
+[letters]
+a = a
+b = be
+c = θe
+d = de
+e = e
+f = ˈefe
+g = ɡe
+h = ˈat͡ʃe
+i = i
+j = jˈota
+k = ka
+l = ˈele
+m = ˈeme
+n = ˈene
+o = o
+p = pe
+q = ku
+r = ˈere
+s = ˈese
+t = te
+u = u
+v = ˈube
+w = ˈube dˈople
+x = ʃe
+y = je
+z = θˈeta
+
+[abbrev]
+sr = siñor
+sra = siñora
+d = don
+dr = doctor
+dra = doctora
+etc = etcétera
+pach = pachina
+num = numero
+tel = telefono
+
+[num]
+0: zero
+1: un
+2: dos
+3: tres
+4: quatre
+5: cinco
+6: seis
+7: siete
+8: ueito
+9: nueu
+10: diez
+11: once
+12: dotze
+13: tretze
+14: catorce
+15: quince
+16: deciséis
+17: decisiete
+18: deciueito
+19: decinueu
+20: vinte
+21: vintiún
+22: vintidós
+23: vintitrés
+24: vinti>>
+30: trenta[ y >>]
+40: quaranta[ y >>]
+50: cinquanta[ y >>]
+60: sixanta[ y >>]
+70: setanta[ y >>]
+80: ueitanta[ y >>]
+90: novanta[ y >>]
+100: cient
+101: ciento >>
+200: << cientos[ >>]
+300: << cientos[ >>]
+400: << cientos[ >>]
+500: << cientos[ >>]
+600: << cientos[ >>]
+700: << cientos[ >>]
+800: << cientos[ >>]
+900: << cientos[ >>]
+1000: mil[ >>]
+2000: << mil[ >>]
+1000000: un millón[ >>]
+2000000: << millons[ >>]
+1000000000: mil millons[ >>]
+2000000000: << mil millons[ >>]
+
+[symbols]
+% = per ciento
+& = y
++ = más
+€ = euros
+$ = dolars
+£ = libras
+@ = arroba
+° = graus
+= = igual a

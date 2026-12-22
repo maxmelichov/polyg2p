@@ -1,0 +1,196 @@
+// Madurese (bhâsa Madhurâ), Sumenep standard, the 2008 spelling and older texts without â.
+// Sources: Wikipedia "Madurese language" (sounds, spelling, vowel raising); omniglot.com, numbers in Madurese.
+// a and e have a high variant (ɤ, ɨ) after voiced and aspirated consonants, and after l, r, s, y, w that follow a high vowel; the file
+// applies this to a also when the text does not write â. bh dh ḍh jh gh are voiceless aspirated pʰ t̪ʰ ʈʰ cʰ kʰ; ṭ ḍ ṇ retroflex; ʼ the
+// glottal stop. The descriptions at hand do not give the stress; it is put on the penult.
+name = Madurese
+alias = madura mad-id
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+decimal = koma
+minus = korang
+
+[classes]
+V = a e i o u ā ē ī ō ū á é í ó ú
+C = b c d f g h j k l m n ñ p q r s t v w x y z
+L = aː eː iː oː uː
+S = i̯ u̯ e̯ o̯
+N = a e i o u aː eː iː oː uː
+K = p b t d k ɡ m n ŋ ɲ l r s h f x ʃ w j ʔ z c ɟ t͡ʃ d͡ʒ mː nː ŋː ɲː pː tː cː kː sː lː rː
+VO = b d ḍ j g bh dh ḍh jh gh
+LQ = l r s y w ll rr ss
+
+[map]
+
+a > a
+â > ɤ
+e > ə
+è > ɛ
+é > ɛ
+i > i
+o > ɔ
+u > u
+a > ɤ / {VO}_ | [iuâ]{LQ}_ | {VO}[ae]{LQ}_ | {VO}{LQ}_
+a > a / #h_ | [aeèo]h_ | n[g]_
+e > ɨ / {VO}_ | [iuâ]{LQ}_ | {VO}{LQ}_
+e > ə / #h_
+b > b
+bh > pʰ
+c > c
+d > d
+dh > tʰ
+ḍ > ɖ
+ḍh > ʈʰ
+f > f
+g > ɡ
+gh > kʰ
+h > h
+j > ɟ
+jh > cʰ
+k > k
+l > l
+m > m
+n > n
+ṇ > ɳ
+ng > ŋ
+ngg > ŋ ɡ
+nggh > ŋ kʰ
+ny > ɲ
+nj > ɲ ɟ
+njh > ɲ cʰ
+nc > ɲ c
+p > p
+q > k
+r > r
+s > s
+t > t
+ṭ > ʈ
+v > f
+w > w
+x > k s
+y > j
+z > z
+ʼ > ʔ
+- > 0
+bb > bː
+bbh > pʰː
+dd > dː
+ddh > tʰː
+ḍḍ > ɖː
+ḍḍh > ʈʰː
+gg > ɡː
+ggh > kʰː
+jj > ɟː
+jjh > cʰː
+kk > kː
+ll > lː
+mm > mː
+nn > nː
+pp > pː
+rr > rː
+ss > sː
+tt > tː
+ṭṭ > ʈː
+cc > cː
+i > j / [aâou]_#
+y > j / _#
+
+[stress]
+penult
+
+[clitics]
+è sè ka bân dâ'
+
+[words]
+km kilomˈɛtər
+kg kˈilo
+
+[num]
+0: nol
+1: settong
+2: duwâʼ
+3: telloʼ
+4: empaʼ
+5: lèmaʼ
+6: ennem
+7: pettoʼ
+8: balluʼ
+9: sangaʼ
+10: sapolo
+11: sabellâs
+12: dubellâs
+13: tello bellâs
+14: paʼ bellâs
+15: lèma bellâs
+16: nem bellâs
+17: pettong bellâs
+18: ballung bellâs
+19: sangang bellâs
+20: dupolo[ >>]
+30: tello polo[ >>]
+40: paʼ polo[ >>]
+50: saèket[ >>]
+60: sabidhâk[ >>]
+70: pettong polo[ >>]
+80: ballung polo[ >>]
+90: sangang polo[ >>]
+100: saratos[ >>]
+200: duratos[ >>]
+300: tello ratos[ >>]
+400: paʼ ratos[ >>]
+500: lèma ratos[ >>]
+600: nem ratos[ >>]
+700: pettong ratos[ >>]
+800: ballung ratos[ >>]
+900: sangang ratos[ >>]
+1000: saèbu[ >>]
+2000: <%c< èbu[ >>]
+1000000: sajuta[ >>]
+2000000: <%c< juta[ >>]
+%c
+0: nol
+1: sa
+2: du
+3: tello
+4: paʼ
+5: lèma
+6: nem
+7: pettong
+8: ballung
+9: sangang
+10: =%main=
+
+[symbols]
+% = persèn
+& = bân
+€ = èuro
+$ = dolar
+
+[letters]
+a = a
+b = be
+c = t͡ʃe
+d = de
+e = e
+f = ef
+g = ɡe
+h = ha
+i = i
+j = d͡ʒe
+k = ka
+l = el
+m = em
+n = en
+o = o
+p = pe
+q = ki
+r = er
+s = es
+t = te
+u = u
+v = fe
+w = we
+x = eks
+y = je
+z = zet

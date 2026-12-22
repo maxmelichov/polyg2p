@@ -1,0 +1,154 @@
+// Samoan (Gagana Sāmoa), the formal register (t, n, ŋ; the colloquial one has k and ŋ for t and n).
+// Sources: Wikipedia "Samoan language" (alphabet, phonology, stress, numbers); omniglot.com, numbers in Samoan.
+// The spelling with the glottal stop (ʻ) and macrons is phonemic; many texts leave both out, and then the glottal stops and
+// long vowels are lost. g is ŋ; l is a tap between a, o, u and i.
+name = Samoan
+alias = smo sm-ws sm-as
+script = Latn
+gold = wikt_sm
+status = indicative
+apostrophe = ʻ
+decimal = pine
+minus = tōʻese
+
+[classes]
+V = a e i o u ā ē ī ō ū á é í ó ú
+L = aː eː iː oː uː
+S = i̯ u̯ e̯ o̯
+N = a e i o u aː eː iː oː uː
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+ā > aː
+ē > eː
+ī > iː
+ō > oː
+ū > uː
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+// falling diphthongs, one syllable; three vowels are read from the left (ai-a, au-i)
+ai > a i̯
+āi > aː i̯
+ae > a e̯
+āe > aː e̯
+ao > a o̯
+āo > aː o̯
+au > a u̯
+āu > aː u̯
+ei > e i̯
+ēi > eː i̯
+eu > e u̯
+ēu > eː u̯
+oi > o i̯
+ōi > oː i̯
+ou > o u̯
+ōu > oː u̯
+f > f
+g > ŋ
+l > l
+l > ɾ / [aouāōū]_[iī]
+m > m
+n > n
+p > p
+s > s
+t > t
+v > v
+ʻ > ʔ
+h > h
+k > k
+r > ɾ
+b > p
+c > k
+d > t
+j > s
+q > k
+w > v
+x > s
+y > i
+z > s
+ng > ŋ
+- > 0
+
+[stress]
+// the last syllable when it is long or a diphthong, else the one before it (the mora next to the last)
+final {L}
+final / _{S}#
+penult
+
+[clitics]
+le se o i e a ma ʻo ona te
+
+[words]
+km kilomˈita
+kg kilokalˈama
+
+[num]
+0: selo
+1: tasi
+2: lua
+3: tolu
+4: fā
+5: lima
+6: ono
+7: fitu
+8: valu
+9: iva
+10: sefulu[ ma le >>]
+20: luasefulu[ ma le >>]
+30: << sefulu[ ma le >>]
+100: selau[ >%r>]
+200: << selau[ >%r>]
+1000: afe[ >%r>]
+2000: << afe[ >%r>]
+1000000: miliona[ >%r>]
+2000000: << miliona[ >%r>]
+1000000000: piliona[ >%r>]
+2000000000: << piliona[ >%r>]
+%r
+0: ma le =%main=
+10: =%main=
+
+[symbols]
+% = pasene
+& = ma
++ = faʻaopoopo
+€ = iulo
+$ = tālā
+£ = pauna
+° = tikerī
+= = tutusa ma
+
+[letters]
+a = aː
+b = bi
+c = si
+d = di
+e = eː
+f = faː
+g = ŋaː
+h = heː
+i = iː
+j = d͡ʒej
+k = kaː
+l = laː
+m = moː
+n = nuː
+o = oː
+p = piː
+q = kju
+r = roː
+s = saː
+t = tiː
+u = uː
+v = viː
+w = dabolju
+x = eks
+y = waj
+z = zi

@@ -6,6 +6,7 @@
 use std::collections::HashMap;
 use std::path::Path;
 
+use crate::l2s::{L2s, Reader};
 use crate::lexicon::Lexicon;
 use crate::nn::Model;
 
@@ -15,6 +16,8 @@ pub struct German {
     lex: Option<Lexicon>,
     model: Option<Model>,
     func: HashMap<&'static str, &'static str>,
+    /// `de-vietor.lex` + `de.l2s` (Viëtor 1921, CC0), for an installation without `de.lex`
+    open: Reader,
 }
 
 /// Linking elements allowed between compound parts, with their pronunciation.
@@ -38,6 +41,12 @@ impl German {
         German {
             lex: lex.and_then(|p| Lexicon::open(p).ok()),
             model: model.and_then(|p| Model::open(p).ok()),
+            open: match crate::data_dir() {
+                Some(d) if lex.is_none() => {
+                    Reader { lex: Lexicon::open(&d.join("de-vietor.lex")).ok(), l2s: L2s::open(&d.join("de.l2s")).ok() }
+                }
+                _ => Reader::default(),
+            },
             func: FUNC_TSV.lines().filter_map(|l| l.split_once('\t')).collect(),
         }
     }
@@ -65,7 +74,58 @@ impl German {
         }
         match &self.model {
             Some(m) => m.predict(&w.to_lowercase()),
-            None => rules(&w.to_lowercase()),
+            None => self.open_word(w),
+        }
+    }
+
+    /// Reading without `de.lex` and the model: the frequent words, the open lexicon, a compound read part by part, the
+    /// letter-to-sound trees, the letter rules.
+    fn open_word(&self, w: &str) -> String {
+        let lw = w.to_lowercase();
+        if self.open.l2s.is_none() {
+            return rules(&lw);
+        }
+        if let Ok(k) = FREQUENT.binary_search_by(|(k, _)| (*k).cmp(lw.as_str())) {
+            return FREQUENT[k].1.to_string();
+        }
+        let listed = |x: &str| self.open.lex.as_ref().and_then(|l| l.get(x).or_else(|| l.get(&x.to_lowercase())).or_else(|| l.get(&capitalize(x))));
+        let part = |x: &str| {
+            if SHORT_PREFIX.contains(&x) {
+                return prefix_reading(x);
+            }
+            if let Ok(k) = FREQUENT.binary_search_by(|(k, _)| (*k).cmp(x)) {
+                return FREQUENT[k].1.to_string();
+            }
+            let read = |x: &str| listed(x).map(str::to_string).or_else(|| self.open.read(x)).unwrap_or_else(|| rules_word(x));
+            // ge|schlagen, ver|bindet: the prefix and the stem it stands before
+            if listed(x).is_none()
+                && let Some((ph, stem)) = stem_of(x, &|y| listed(y).is_some())
+            {
+                return format!("{ph}{}", read(stem));
+            }
+            read(x)
+        };
+        let known = listed(w);
+        if known.is_none() && (lw.chars().count() < 3 || !lw.contains(is_v)) {
+            return rules_word(&lw);
+        }
+        // be|eindrucken, be|einträchtigen: neither Bee- nor a compound
+        if known.is_none() && lw.starts_with("beein") {
+            return rules_word(&lw);
+        }
+        let join = |ps: Vec<String>| join_parts(&ps, &part);
+        if let Some(p) = numeral(&lw).map(|ps| join(ps)) {
+            return p;
+        }
+        let has = |x: &str| listed(x).is_some();
+        let split = separable(&lw, &has).filter(|_| known.is_none()).or_else(|| split_compound(&lw)).or_else(|| if known.is_none() { split_listed(&lw, &|x| listed(x).is_some(), 0) } else { None }).map(join);
+        let bare = |p: &str| p.replace(['ˈ', 'ˌ', 'ː'], "");
+        match (known, split) {
+            // the dictionary marks one stress in a compound: take the secondary ones of the parts
+            (Some(k), Some(s)) if bare(k) == bare(&s) => s,
+            (Some(k), _) => k.to_string(),
+            (None, Some(s)) => s,
+            _ => part(&lw),
         }
     }
 
@@ -127,7 +187,7 @@ impl German {
         }
         match &self.model {
             Some(m) => m.predict(&lw),
-            None => rules(&lw),
+            None => self.open_word(w),
         }
     }
 
@@ -873,6 +933,9 @@ const FREQUENT: &[(&str, &str)] = &[
     ("videos", "vˈiːdeoːs"),
     ("vielleicht", "fiːlˈaɪçt"),
     ("vier", "fˈiːɾ"),
+    ("viertel", "fˈɪɾtəl"),
+    ("vierzehn", "fˈɪɾtseːn"),
+    ("vierzig", "fˈɪɾtsɪç"),
     ("vor", "fˈoːɾ"),
     ("vorbei", "foːɾbˈaɪ"),
     ("vorher", "fˈoːɾheːɾ"),
@@ -1054,7 +1117,7 @@ fn part_stem_x(seg: &str, depth: usize, endings: bool) -> Option<usize> {
 /// An unlisted last part: long enough, starting with a legal consonant onset, and not a consonant
 /// plus a foreign suffix (Mini|mierung, Kasu|istik are one word).
 fn open_head(seg: &str) -> bool {
-    if seg.chars().count() < 5 || seg.starts_with(is_v) || seg.starts_with("ch") || !legal_onset(seg) || seg.chars().filter(|&c| is_v(c)).count() < 2 {
+    if seg.chars().count() < 5 || seg.starts_with(is_v) || seg.starts_with("ch") || seg.starts_with("tion") || !legal_onset(seg) || seg.chars().filter(|&c| is_v(c)).count() < 2 {
         return false;
     }
     let v = seg.find(is_v).unwrap_or(0);
@@ -1065,6 +1128,154 @@ fn open_head(seg: &str) -> bool {
     ];
     !LOAN_TAIL.contains(&&seg[v..])
 }
+
+/// acht|und|vierzig(ste): the parts of a number between 21 and 99, with an ending or a noun after it.
+fn numeral(w: &str) -> Option<Vec<String>> {
+    let (one, rest) = w.split_once("und")?;
+    const ONE: &[&str] = &["ein", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun"];
+    const TEN: &[&str] = &["zwanzig", "dreißig", "vierzig", "fünfzig", "sechzig", "siebzig", "achtzig", "neunzig"];
+    let ten = TEN.iter().find(|t| rest.starts_with(**t)).filter(|_| ONE.contains(&one))?;
+    let mut out = vec![one.to_string(), "und".to_string()];
+    let tail = &rest[ten.len()..];
+    // -ste, -stel, -er are endings; a longer rest is a word (achtundvierzig|jährig)
+    if tail.chars().count() >= 4 && !tail.starts_with("st") {
+        out.extend([ten.to_string(), tail.to_string()]);
+    } else {
+        out.push(rest.to_string());
+    }
+    Some(out)
+}
+
+/// Endings of an inflected head whose stem or infinitive is listed (steigt: steigen).
+const HEAD_ENDINGS: &[&str] = &["e", "en", "n", "s", "es", "er", "ern", "ns", "em", "t", "st", "te", "ten", "tet", "et", "ete", "eten", "est", "end", "ende", "enden", "in", "innen"];
+
+/// A regular inflected form of a listed word (schneidet: schneiden, Studenten: Student, gelernt: lernen).
+fn inflection(x: &str, listed: &dyn Fn(&str) -> bool) -> bool {
+    let of = |b: &str| {
+        let n = b.chars().count();
+        n >= 4 && listed(b) || n >= 3 && (listed(&format!("{b}en")) || listed(&format!("{b}e")))
+    };
+    HEAD_ENDINGS.iter().any(|e| {
+        x.strip_suffix(e).is_some_and(|b| of(b) || matches!(*e, "t" | "et" | "en" | "te" | "ten") && b.strip_prefix("ge").is_some_and(|b| b.chars().count() >= 3 && listed(&format!("{b}en"))))
+    })
+}
+
+/// A compound head: a word of five letters or more that is listed or an inflected form of a listed one, or one with a
+/// stem of the stem list. Not the ending -ende(n) of a participle.
+fn listed_head(x: &str, listed: &dyn Fn(&str) -> bool) -> bool {
+    let n = x.chars().count();
+    n >= 4 && legal_onset(x) && !matches!(x, "enden" | "ender" | "endes" | "endem") && (n >= 5 && listed(x) || part_stem(x, 0).is_some() || inflection(x, listed))
+}
+
+/// An unstressed prefix and the listed stem after it: ge|schlagen, ver|antwortung (be- ge- er- not before a vowel).
+fn stem_of<'a>(w: &'a str, listed: &dyn Fn(&str) -> bool) -> Option<(&'static str, &'a str)> {
+    PREFIX_UNSTRESSED_PH.iter().filter(|(p, _)| *p != "miss").find_map(|&(p, ph)| {
+        let b = w.strip_prefix(p)?;
+        ((!b.starts_with(is_v) || matches!(p, "ver" | "zer" | "ent")) && listed_head(b, listed)).then_some((ph, b))
+    })
+}
+
+/// A separable prefix before a listed verb or noun, or an inflected form of one: ein|gestellt, auf|steigst.
+fn separable(w: &str, listed: &dyn Fn(&str) -> bool) -> Option<Vec<String>> {
+    if inflection(w, listed) {
+        return None;
+    }
+    PREFIX_STRESSED.iter().find_map(|p| {
+        let b = w.strip_prefix(p)?;
+        (b.chars().count() >= 5 && !b.starts_with(is_v) && legal_onset(b) && (listed(b) || inflection(b, listed))).then(|| vec![p.to_string(), b.to_string()])
+    })
+}
+
+/// Split a word the stem list does not split, by the words of the open lexicon: a separable prefix or a listed first
+/// part (with or without a linking element) and a listed head of four letters or more. The longest head wins.
+fn split_listed(w: &str, listed: &dyn Fn(&str) -> bool, depth: usize) -> Option<Vec<String>> {
+    let cuts: Vec<usize> = w.char_indices().map(|x| x.0).collect();
+    let n = cuts.len();
+    if !(6..=40).contains(&n) || depth > 2 {
+        return None;
+    }
+    let len = |x: &str| x.chars().count();
+    let head = |x: &str| listed_head(x, listed);
+    let first = |x: &str| {
+        len(x) >= 4 && listed(x)
+            || len(x) >= 3 && part_stem_x(x, 0, false).is_some()
+            || LINKS.iter().any(|(l, _)| !l.is_empty() && x.strip_suffix(l).is_some_and(|y| len(y) >= 4 && listed(y)))
+    };
+    let two = |a: &str, b: &str| Some(vec![a.to_string(), b.to_string()]);
+    let at = |k: usize| w.split_at(cuts[k]);
+    let prefixed = |k: usize| {
+        let (a, b) = at(k);
+        // a separable prefix and a verb or noun (ab|fertigung, auf|steigst), not the start of a loan (Ab|itur, An|alyse)
+        PREFIX_STRESSED.contains(&a) && (head(b) || SEPARABLE.contains(&a) && !b.starts_with(is_v) && legal_onset(b) && b.chars().any(is_v) && !LOAN_END.iter().any(|e| w.ends_with(e)))
+    };
+    // an unstressed prefix belongs to its stem: ver|brennen, not Verb|rennen
+    if inflection(w, listed) || stem_of(w, listed).is_some() {
+        return None;
+    }
+    // wieder|sehen, not wied|ersehen
+    if let Some(k) = (4..(n - 3).min(9)).rev().find(|&k| prefixed(k)) {
+        return two(at(k).0, at(k).1);
+    }
+    // Abend|essen before ab|endessen
+    for k in 3..n - 3 {
+        let (a, b) = at(k);
+        // the s after -ung -heit -ion is the link (Veranstaltungs|teilnehmer)
+        // a short listed head after a longer word (Beulen|pest); -ende after a noun (Winter|ende), not a participle
+        let short = k >= 5 && len(b) == 4 && !b.starts_with(is_v) && !b.starts_with("st") && legal_onset(b) && listed(b);
+        let ende = matches!(b, "ende" | "enden" | "endes") && k >= 4 && (listed(a) || a.ends_with('s')) && !listed(&format!("{a}en"));
+        if PREFIX_STRESSED.contains(&a) || !(head(b) && b != "ende" || short || ende) || b.starts_with('s') && FUGEN_S.iter().any(|e| a.ends_with(e)) {
+            continue;
+        }
+        // wunder|baren, not wund|erbaren; zu|geben, not zug|eben
+        if b.starts_with("er") && first(&format!("{a}er")) && head(&b[2..]) {
+            continue;
+        }
+        // the end of -ung is not a head: Vorstellung, not Vorstel|lung
+        if len(b) == 4 && b.ends_with("ung") {
+            continue;
+        }
+        // du soll|test: a past form, not a Test; stems in t and d take -etest (Blut|test)
+        if b == "test" && !a.ends_with(['t', 'd']) && listed(&format!("{a}en")) {
+            continue;
+        }
+        if first(a) && !(b.starts_with(is_v) && (2..k).any(|j| PREFIX_STRESSED.contains(&at(j).0) && (listed(at(j).1) || inflection(at(j).1, listed)))) {
+            return two(a, b);
+        }
+        if k >= 7 && let Some(mut ps) = split_listed(a.strip_suffix('s').unwrap_or(a), listed, depth + 1) {
+            if a.ends_with('s') {
+                ps.last_mut().unwrap().push('s');
+            }
+            ps.push(b.to_string());
+            return Some(ps);
+        }
+    }
+    if let Some(k) = (2..n - 3).find(|&k| prefixed(k)) {
+        return two(at(k).0, at(k).1);
+    }
+    let vowels = |x: &str| x.chars().any(is_v);
+    // an unlisted first part before a long listed head (Agrar|wissenschaft)
+    for k in 3..n.saturating_sub(5) {
+        let (a, b) = at(k);
+        if len(b) >= 6 && listed(b) && legal_onset(b) && vowels(a) && !a.ends_with("sc") {
+            return two(a, b);
+        }
+    }
+    // a listed first part before an unlisted head (Kleider|ständer)
+    for k in (5..n.saturating_sub(4)).rev() {
+        let (a, b) = at(k);
+        if first(a) && open_head(b) && !LOAN_END.iter().any(|e| w.ends_with(e)) && !(b.starts_with('s') && FUGEN_S.iter().any(|e| a.ends_with(e))) {
+            return two(a, b);
+        }
+    }
+    None
+}
+
+/// First members of the adverbs in -weg.
+const WEG_ADV: &[&str] = &["hin", "durch", "schlecht", "rund", "vorne", "kurz", "glatt", "frei", "schlank", "leicht", "flott", "frisch"];
+
+/// Prefixes that split a word off even when its rest is unlisted.
+const SEPARABLE: &[&str] = &["zurück", "zusammen", "auf", "aus", "ab", "ein", "nach", "vor", "weg", "hin", "her", "fort", "fest", "durch", "unter", "über"];
+const LOAN_END: &[&str] = &["tion", "tionen", "ion", "ionen", "tiv", "tive", "ieren", "iert", "ität", "or", "oren", "um", "us", "ist", "isten", "ismus", "ell", "elle", "al", "ale", "är"];
 
 /// Split a word into compound parts (each with its linking element) using the stem list: fewest parts,
 /// every part a listed stem with prefixes/endings, except that the head may be an unlisted word of five or
@@ -1119,7 +1330,7 @@ pub fn split_compound(w: &str) -> Option<Vec<String>> {
             // an unlisted head s + prefix after a part that takes the linking s: the s is the link
             // (Gehalts|erhöhung, not Gehalt|serhöhung)
             // (unless the head itself opens with a listed stem: Bunt|sandsteinbruch)
-            let head_listed = stems().iter().any(|st| st.chars().count() >= 4 && j < n && s(j, n).starts_with(st.as_str()));
+            let head_listed = j < n && (j + 4..=n).any(|k| stems().contains(&s(j, k)));
             if ok && before_open && c[j] == 's' && !head_listed {
                 let h1 = s(j + 1, n);
                 let p2 = format!("{piece}s");
@@ -1208,32 +1419,40 @@ pub fn rules(w: &str) -> String {
         return FREQUENT[k].1.to_string();
     }
     if let Some(parts) = split_compound(w) {
-        // each part keeps its own syllable-initial st/sp, final devoicing and full vowels;
-        // the first part carries the main stress
-        let mut out = String::new();
-        for (k, part) in parts.iter().enumerate() {
-            // a later -sucht is the noun (Gelbsucht), not the verb form sucht
-            let p = if k > 0 && part == "sucht" {
-                "zˈʊxt".to_string()
-            } else if k + 1 < parts.len() && part.ends_with("chs") && !stems().contains(part.as_str()) && part_stem(&part[..part.len() - 1], 0).is_some() {
-                // a linking s after ch keeps the fricative: Reichs-, Gesprächs- (not the ks of Fuchs)
-                format!("{}s", rules_word(&part[..part.len() - 1]))
-            } else {
-                rules_word(part)
-            };
-            // acht + zehn: one t (achtzehn, as the number words built in num.rs)
-            if k > 0 && parts[k - 1] == "acht" && p.trim_start_matches(['ˈ', 'ˌ']).starts_with("ts") {
-                out.pop();
-            }
-            if k == 0 {
-                out.push_str(&p);
-            } else {
-                out.push_str(&secondary(&p));
-            }
-        }
-        return out;
+        return join_parts(&parts, &rules_word);
     }
     rules_word(w)
+}
+
+/// Read the parts of a compound with `read` and put them together.
+fn join_parts(parts: &[String], read: &dyn Fn(&str) -> String) -> String {
+    // each part keeps its own syllable-initial st/sp, final devoicing and full vowels;
+    // the first part carries the main stress
+    let mut out = String::new();
+    for (k, part) in parts.iter().enumerate() {
+        // a later -sucht is the noun (Gelbsucht), not the verb form sucht
+        let p = if k > 0 && part == "sucht" {
+            "zˈʊxt".to_string()
+        } else if k > 0 && k + 1 == parts.len() && part == "weg" && !WEG_ADV.contains(&parts[k - 1].as_str()) {
+            // the noun (Feldweg), not the adverb (durchweg)
+            "vˈeːk".to_string()
+        } else if k + 1 < parts.len() && part.ends_with("chs") && !stems().contains(part.as_str()) && part_stem(&part[..part.len() - 1], 0).is_some() {
+            // a linking s after ch keeps the fricative: Reichs-, Gesprächs- (not the ks of Fuchs)
+            format!("{}s", read(&part[..part.len() - 1]))
+        } else {
+            read(part)
+        };
+        // acht + zehn: one t (achtzehn, as the number words built in num.rs)
+        if k > 0 && parts[k - 1] == "acht" && p.trim_start_matches(['ˈ', 'ˌ']).starts_with("ts") {
+            out.pop();
+        }
+        if k == 0 {
+            out.push_str(&p);
+        } else {
+            out.push_str(&secondary(&p));
+        }
+    }
+    out
 }
 
 /// Letter-to-sound rules for one word or compound part.
@@ -1286,14 +1505,19 @@ fn rules_word(w: &str) -> String {
         let doubled = rest.starts_with(p.chars().last().unwrap_or('#')) && loan_any; // annektieren, annullieren
         if !(loan_any && rest.starts_with(is_v)) && legal_onset(rest) && !doubled {
             let rest = &w[p.len()..];
-            let mut head = core(p, true);
-            if SHORT_PREFIX.contains(p) {
-                head = head.replace("ɑː", "a").replace("uː", "ʊ").replace("iː", "ɪ");
-            }
-            return format!("{}{}", head, secondary(&core(rest, true)));
+            return format!("{}{}", prefix_reading(p), secondary(&core(rest, true)));
         }
     }
     core(w, true)
+}
+
+/// A separable prefix: an- ab- un- mit- have short vowels.
+fn prefix_reading(p: &str) -> String {
+    let head = core(p, true);
+    if SHORT_PREFIX.contains(&p) {
+        return head.replace("ɑː", "a").replace("uː", "ʊ").replace("iː", "ɪ");
+    }
+    head
 }
 
 fn core(w: &str, stem_initial: bool) -> String {
@@ -1769,6 +1993,18 @@ mod tests {
 
     /// Compounds split on the hand-written stem list: each part keeps its own st/sp, final devoicing
     /// and full vowels; the linking s after ch keeps the fricative; v between vowels in loans.
+    /// -ung is not cut (vor|stel|lung), nor the past form in -test (soll|test); a real Test is.
+    #[test]
+    fn split_by_listed_words() {
+        let listed = |x: &str| matches!(x, "stelle" | "stellen" | "lunge" | "sollen" | "test" | "blut" | "bluten");
+        let split = |w: &str| super::split_listed(w, &listed, 0).map(|v| v.join("|"));
+        for w in ["vorstellung", "aufstellung", "herstellung", "solltest"] {
+            assert!(!split(w).is_some_and(|x| x.ends_with("|lung") || x.ends_with("|test")), "{w} {:?}", split(w));
+        }
+        assert_eq!(split("vorstellung").as_deref(), Some("vor|stellung"));
+        assert_eq!(split("bluttest").as_deref(), Some("blut|test"));
+    }
+
     #[test]
     fn compounds() {
         assert_eq!(super::split_compound("gartenstuhl"), Some(vec!["garten".to_string(), "stuhl".to_string()]));

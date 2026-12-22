@@ -1,0 +1,94 @@
+// Miskito in the school spelling of Nicaragua: a i u and long â î û, ng = [ŋ], mh nh ngh lh rh the voiceless sonorants, h at
+// the end of a syllable a devoicing of the vowel, written [h]. e o only in loans. Many texts leave the length mark out.
+// Stress on the first syllable.
+// Sources: Wikipedia "Miskito language" and Omniglot "Miskito". Number words: Omniglot (count by twenties to 99, then
+// hundreds and thousands with English loans).
+name = Miskito
+alias = miskitu
+script = Latn
+gold = miq_wikt
+status = indicative
+apostrophe = ʼ
+
+[classes]
+V = a i u aː iː uː e o
+
+[pre]
+[ꞌʔ] > ʼ
+
+[map]
+a > a
+i > i
+u > u
+â > aː
+î > iː
+û > uː
+á > aː
+í > iː
+ú > uː
+e > e
+ê > eː
+o > o
+ô > oː
+ã > ã
+ĩ > ĩ
+ũ > ũ
+b > b
+ch > t͡ʃ
+c > k
+d > d
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+l > l
+lh > l̥
+m > m
+mh > m̥
+n > n
+n > ŋ / _k | _[g]
+ng > ŋ
+nk > ŋk
+ngk > ŋk
+ngg > ŋɡ
+ngh > ŋ̊
+nh > n̥
+p > p
+q > k
+r > r
+rh > r̥
+s > s
+t > t
+v > v
+w > w
+x > ks
+y > j
+z > s
+ʼ > ʔ
+- > 0
+
+[stress]
+initial
+
+[num]
+0: diara âpu
+1: kumi
+2: wâl
+3: yumhpa
+4: walhwal
+5: matsip
+6: matlalkahbi
+7: matlalkahbi pura kumi
+8: matlalkahbi pura wâl
+9: matlalkahbi pura yumhpa
+10: matawalsip[ pura >>]
+20: yawanaiska[ pura >>]
+40/20: yawanaiska <<[ pura >>]
+100: andat <<[ pura >>]
+1000: tausin <<[ pura >>]
+1000000: milian <<[ pura >>]
+
+[symbols]
+& = bara
++ = pura

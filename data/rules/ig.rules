@@ -1,0 +1,164 @@
+// Igbo (standard, Nigeria), Ọnwụ orthography.
+// Source: Wikipedia "Igbo language".
+// Tone is not marked in ordinary text. A written mark is read (á ˥ high, à ˩ low, ā ꜜ-high as ˧); an unmarked vowel gets no tone
+// letter, nothing is guessed. The dot below (ị ọ ụ) is read when it is typed.
+name = Igbo
+alias = ibo ig-ng
+script = Latn
+gold = wikt_ig
+status = indicative
+decimal = ntụpọ
+minus = mwepu
+range = ruo
+thousands = ,
+unit_first = yes
+
+[classes]
+P = a e i ị o ọ u ụ n m
+P1 = á é í ị́ ó ọ́ ú ụ́ ń ḿ
+P3 = à è ì ị̀ ò ọ̀ ù ụ̀ ǹ m̀
+P2 = ā ē ī ị̄ ō ọ̄ ū ụ̄ n̄ m̄
+V = a e i ị o ọ u ụ
+C = b c d f g h j k l m n ṅ p q r s t v w x y z
+
+[pre]
+{P1} > {P}1
+{P3} > {P}3
+{P2} > {P}2
+́ > 1
+̀ > 3
+̄ > 2
+// n with a dot below or an apostrophe typed for ṅ
+ñ > ṅ
+
+[map]
+1 > ˥
+2 > ˧
+3 > ˩
+a > a
+e > e
+i > i
+ị > ɪ
+// bịa, abịa: a glide after a consonant
+ị > j / {C}_a
+o > o
+ọ > ɔ
+u > u
+ụ > ʊ
+b > b
+c > k
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+gb > ɡ͡b
+gh > ɣ
+gw > ɡʷ
+h > h
+j > d͡ʒ
+k > k
+kp > k͡p
+kw > kʷ
+l > l
+m > m
+n > n
+ṅ > ŋ
+nw > ŋʷ / _{V}
+ny > ɲ / _{V}
+p > p
+q > k
+r > ɹ
+s > s
+sh > ʃ
+t > t
+v > v
+w > w
+x > ks
+y > j
+z > z
+// a nasal before a consonant is a syllable of its own and takes its place
+m > m̩ / _{C} | #_#
+n > n̩ / _{C} | _[123] | #_#
+m > m̩ / _[123]
+n > ŋ̩ / _(g|k|h|w) | _[123](g|k|h|w)
+n > n̩ / _ny | _nw
+// final y of names (Italy)
+y > i / {C}_#
+
+[stress]
+none
+
+[num]
+0: efu
+1: otu
+2: abụọ
+3: atọ
+4: anọ
+5: ise
+6: isii
+7: asaa
+8: asatọ
+9: itoolu
+10: iri[ na >>]
+20: iri <<[ na >>]
+100: otu narị[ na >>]
+200: narị <<[ na >>]
+1000: otu puku[ na >>]
+2000: puku <<[ na >>]
+1000000: otu nde[ na >>]
+2000000: nde <<[ na >>]
+1000000000: otu ijeri[ na >>]
+2000000000: ijeri <<[ na >>]
+
+[symbols]
+% = pasentị
+$ = dọla
+€ = yuro
+£ = paụnd
+& = na
++ = gbakwunye
+° = digrii
+= = bụ
+
+[abbrev]
+dkt = dọkịta
+dr = dọkịta
+maz = mazị
+wdg = were dị gawazie
+dgz = were dị gawazie
+
+[letters]
+a = e
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = et͡ʃ
+i = ai
+j = d͡ʒe
+k = ke
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dɔbuliu
+x = ɛks
+y = wai
+z = zɛd
+
+[units]
+km = kilomita
+m = mita
+cm = sentimita
+mm = milimita
+kg = kilogram
+km/h = kilomita kwa awa

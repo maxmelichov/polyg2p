@@ -1,0 +1,95 @@
+// Tsuut'ina (Sarcee) in the community spelling: á high, à low, ā or no mark mid tone; doubled vowels long; o is [ɒ] in
+// descriptions, written o here; stops as in the other Dene languages (d plain, t aspirated, t' ejective); ʔ or ' glottal
+// stop.
+// Mid tone is written ˧ only where the spelling writes a macron: texts without any accents give no tones.
+// Sources: Wikipedia "Tsuutʼina language". No [num]: no checked list of number words.
+name = Tsuut'ina
+alias = sarcee tsuutina
+script = Latn
+gold = srs_latn_broad
+apostrophe = ʼ
+
+[classes]
+V = a i o u aː iː oː uː
+C = p t k ʔ tʰ kʰ tʼ kʼ kʷ kʷʰ kʷʼ t͡s t͡sʰ t͡sʼ t͡ʃ t͡ʃʰ t͡ʃʼ t͡ɬ t͡ɬʰ t͡ɬʼ s z ʃ ʒ ɬ l ɣ x h j w m n
+T = ˥ ˧ ˩
+
+[pre]
+[ꞌʔ] > ʼ
+[·•ꞏ] > ː
+
+[map]
+a > a
+á > a˥
+à > a˩
+ā > a˧
+aa > aː
+áá > aː˥
+àà > aː˩
+āā > aː˧
+i > i
+í > i˥
+ì > i˩
+ī > i˧
+ii > iː
+íí > iː˥
+ìì > iː˩
+īī > iː˧
+o > o
+ó > o˥
+ò > o˩
+ō > o˧
+oo > oː
+óó > oː˥
+òò > oː˩
+ōō > oː˧
+u > u
+ú > u˥
+ù > u˩
+ū > u˧
+uu > uː
+úú > uː˥
+ùù > uː˩
+ūū > uː˧
+e > i
+ː > ː
+b > p
+ch > t͡ʃʰ
+chʼ > t͡ʃʼ
+d > t
+dl > t͡ɬ
+dz > t͡s
+g > k
+gw > kʷ
+gh > ɣ
+h > h
+j > t͡ʃ
+k > kʰ
+kʼ > kʼ
+kw > kʷʰ
+kwʼ > kʷʼ
+l > l
+ł > ɬ
+m > m
+n > n
+s > s
+sh > ʃ
+t > tʰ
+tʼ > tʼ
+tł > t͡ɬʰ
+tłʼ > t͡ɬʼ
+ts > t͡sʰ
+tsʼ > t͡sʼ
+w > w
+x > x
+y > j
+z > z
+zh > ʒ
+ʼ > ʔ
+- > 0
+
+[stress]
+none
+
+[final]
+{T}{C} > {C:2}{T:1} / _# | _{C}

@@ -1,0 +1,112 @@
+// Koryak (Chawchuven), Cyrillic with вʼ [w], гʼ [ʕ], ӄ, ӈ. A word cannot begin with a vowel and vowels do not meet: a glottal stop
+// is read there. Surface vowels: а is [æ] before й ч and soft consonants, [ɑ] before ŋ and [ɐ] at
+// the end, у [ʊ], и [ɪ] before ŋ and at the end.
+// Consonants are soft before и е ё ю я; final к is preaspirated.
+// Sources: Wikipedia "Koryak language", Chan, Numeral Systems (S. Kodzasov, V. Dedyk; number words).
+name = Koryak
+script = Cyrl
+gold = wikt_kpy
+apostrophe = ʼ
+
+[classes]
+v = а е ё и о у ы э ю я
+s = е ё и ю я ь
+N = a ɑ æ ɐ e i ɪ o ʊ ə
+F = a ɑ æ ɐ e i ɪ o ʊ
+P = pʲ mʲ nʲ lʲ ɲ t͡ʃ
+C = p t c k q b d ʔ m n ɲ ŋ ʋ w f s z ʃ ʒ x ɣ ʕ l r j t͡ʃ t͡s pʲ mʲ nʲ lʲ kʲ tʲ ɣʲ ʋʲ ʰ pː tː kː qː mː nː ŋː lː lʲː t͡ʃː
+
+[map]
+а > a
+б > b
+в > ʋ
+вʼ > w
+г > ɣ
+гʼ > ʕ
+д > d
+е > e
+е > j e / #_ | {v}_ | [ъь]_
+ё > o
+ё > j o / #_ | {v}_ | [ъь]_
+ж > ʒ
+з > z
+и > i
+й > j
+к > k
+ӄ > q
+кʼ > q
+л > l
+л > lʲ / _[еёюяь]
+м > m
+н > n
+н > nʲ / _{s}
+н > ɲ / _[яюё]
+нь > ɲ
+нʼ > ŋ
+ӈ > ŋ
+о > o
+п > p
+п > pʲ / _{s} | _э
+р > r
+с > s
+т > t
+т > c / _к | _г~ʼ
+у > ʊ
+ф > f
+х > x
+ц > t͡s
+ч > t͡ʃ
+чч > t͡ʃ ː
+ш > ʃ
+щ > ʃ
+ъ > ʔ
+ъ > 0 / _[еёюя]
+ы > ə
+ь > 0
+э > e
+ю > ʊ
+ю > j ʊ / #_ | {v}_ | [ъь]_
+я > a
+я > j a / #_ | {v}_ | [ъь]_
+ʼ > ʔ
+
+[post]
+// long consonants
+k k > k ː
+q q > q ː
+t t > t ː
+n n > n ː
+p p > p ː
+l l > l ː
+// no vowel at the start of a word or after another vowel
+{N} > ʔ {N} / #_ | {N}_
+i > ɪ / _ŋ | _#
+a > ɐ / _#
+a > æ / _j | _{P}
+a > ɑ / _ŋ
+k > ʰ k / {N}_#
+
+[stress]
+2 {F} / #{C}*{N}{C}*_{C}*{N}
+2 / #{C}*{N}{C}*_{C}{C}+{N}
+initial
+
+[num]
+0: ноль
+1: ыннэн
+2: ӈыччеӄ
+3: ӈыёӄ
+4: ӈыяӄ
+5: мыллыӈэн
+6: ыннанмыллыӈэн
+7: ӈыяӄмыллыӈэн
+8: ӈыёӄмыллыӈэн
+9: ӄоньгайчыӈкэн
+10: мынгыкэн
+11: мынгыкэн >> паёл
+20: ӈыччеӄ мынгыттэ[ >> паёл]
+30: << мынгыто[ >> паёл]
+100: ыстон[ >>]
+200: << ыстон[ >>]
+1000: тытячан[ >>]
+2000: << тытячан[ >>]

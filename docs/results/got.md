@@ -1,0 +1,22 @@
+# Gothic (`got`)
+
+Rule file `data/rules/got.rules`. Biblical Gothic, written in the Gothic alphabet or in the usual transliteration
+(þ ƕ q ei, with or without accents: `aí` ɛ, `ái` ɛː). `ai au` are [ɛ ɔ] before r h ƕ and [ɛː ɔː] elsewhere, `b d g` are
+[β ð ɣ] after a vowel, `h` is [x] before a consonant and at the end, `gg gk` have ŋ, `q ƕ` are kʷ ʍ. Letter values and number words
+written from general knowledge, no source opened; checked against the dev part of got_goth_broad and got_goth_narrow.
+
+## Accuracy
+
+Gold: WikiPron `got_goth_broad` and `got_goth_narrow`, split by `sha256(word) % 5` (bucket 0 = test). espeak-ng has no voice for this language.
+
+| set | n | broad: word acc | PER | lang: word acc | PER |
+|---|---|---|---|---|---|
+| dev (tuned on) | 1467 | 79.9% | 3.4% | 92.6% | 1.4% |
+| test (scored once) | 360 | 78.9% | 3.3% | 91.1% | 1.4% |
+
+## Known gaps
+
+* Long and short u and a are written alike; only the known stems (`brūþs`, `þūsundi`, `ūt`) are listed as contexts.
+* Some editors read ai au as diphthongs [ai au] in stressed native syllables.
+* 13 and 16 to 19 are not attested; the words are formed after `fidwortaihun`.
+* Gothic numeral letters (·ƕ·) are read as letters of a word.

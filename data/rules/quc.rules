@@ -1,0 +1,142 @@
+// K'iche' in the ALMG alphabet. The spelling does not write the vowel length that western dialects keep, so a e i o u
+// are read short; ä (the central vowel of the six-vowel dialects) is ə, doubled vowels are long.
+// Stops and affricates are aspirated before a pause or consonant; that detail is left out.
+// Sources: Wikipedia "Kʼicheʼ language" (after Larsen 1988). Final stress. Number words from general knowledge.
+name = K'iche'
+alias = quc-gt
+script = Latn
+status = indicative
+apostrophe = ʼ
+typed = 7:ʔ
+decimal = punto
+minus = menos
+
+[classes]
+V = a e i o u ə aː eː iː oː uː
+C = ɓ b d f ɡ h x j k kʼ l m n ɲ p pʼ q qʼ ɾ r s ʃ t tʼ t͡ʃ t͡ʃʼ t͡s t͡sʼ w ʔ
+
+[pre]
+[ʔꞌ] > ʼ
+
+[map]
+a > a
+aa > aː
+ä > ə
+á > ˈa
+e > e
+ee > eː
+ë > e
+é > ˈe
+i > i
+ii > iː
+ï > i
+í > ˈi
+o > o
+oo > oː
+ö > o
+ó > ˈo
+u > u
+uu > uː
+ü > u
+ú > ˈu
+b > ɓ
+bʼ > ɓ
+c > k
+c > s / _[ei]
+ch > t͡ʃ
+chʼ > t͡ʃʼ
+d > d
+f > f
+g > ɡ
+h > h
+j > x
+k > k
+kʼ > kʼ
+l > l
+ll > j
+m > m
+n > n
+ñ > ɲ
+p > p
+pʼ > pʼ
+q > q
+qʼ > qʼ
+qu > k / _[ei]
+r > ɾ
+rr > r
+s > s
+t > t
+tʼ > tʼ
+tz > t͡s
+tzʼ > t͡sʼ
+ts > t͡s
+tsʼ > t͡sʼ
+v > b
+w > w
+x > ʃ
+y > j
+z > s
+ʼ > ʔ
+- > 0
+
+[stress]
+final
+
+[symbols]
+% = por ciento
+& = xuquje
+€ = euro
+
+[num]
+// the vigesimal count; the additive form used in schools (20 + 1), k'al 20, q'o' 400, chuy 8000
+0: maj
+1: jun
+2: kebʼ
+3: oxibʼ
+4: kajibʼ
+5: jobʼ
+6: waqibʼ
+7: wuqubʼ
+8: wajxaqibʼ
+9: bʼelejebʼ
+10: lajuj
+11: julajuj
+12: kabʼlajuj
+13: oxlajuj
+14: kajlajuj
+15: joʼlajuj
+16: waqlajuj
+17: wuqlajuj
+18: wajxaqlajuj
+19: bʼelejlajuj
+20/20: juwinaq[ >>]
+40/20: kawinaq[ >>]
+60/20: oxkʼal[ >>]
+80/20: jumuchʼ[ >>]
+100/20: jokʼal[ >>]
+120/20: waqkʼal[ >>]
+140/20: wuqkʼal[ >>]
+160/20: wajxaqkʼal[ >>]
+180/20: bʼelejkʼal[ >>]
+200/20: lajkʼal[ >>]
+220/20: julajkʼal[ >>]
+240/20: kabʼlajkʼal[ >>]
+260/20: oxlajkʼal[ >>]
+280/20: kajlajkʼal[ >>]
+300/20: jolajkʼal[ >>]
+320/20: waqlajkʼal[ >>]
+340/20: wuqlajkʼal[ >>]
+360/20: wajxaqlajkʼal[ >>]
+380/20: bʼelejlajkʼal[ >>]
+400/400: juqʼoʼ[ >>]
+800/400: kaqʼoʼ[ >>]
+1200/400: oxqʼoʼ[ >>]
+1600/400: kajqʼoʼ[ >>]
+2000/400: joqʼoʼ[ >>]
+2400/400: waqqʼoʼ[ >>]
+2800/400: wuqqʼoʼ[ >>]
+3200/400: wajxaqqʼoʼ[ >>]
+3600/400: bʼelejqʼoʼ[ >>]
+4000/2000: lajqʼoʼ[ >>]
+6000/2000: jolajqʼoʼ[ >>]
+8000/8000: << chuy[ >>]

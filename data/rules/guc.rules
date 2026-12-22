@@ -1,0 +1,158 @@
+// Wayuu (Wayuunaiki, Guajiro) in the ALIV spelling: ü = [ɨ], l the lateral flap [ɺ], r the trill, j = [h], y = [j], ' = glottal
+// stop, doubled letters long. e o are open.
+// Stress: the first syllable when it has a long vowel or is closed, else the second; written accents win.
+// Sources: Wikipedia "Wayuu language". Number words: languagesandnumbers.com and Omniglot.
+name = Wayuu
+alias = wayuunaiki guajiro
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+V = a ɛ i ɔ u ɨ aː ɛː iː ɔː uː ɨː
+G = aː ɛː iː ɔː uː ɨː
+C = p t t͡ʃ k ʔ s ʃ h m n ɲ ŋ ɺ r j w pː tː kː mː nː b d ɡ f
+D = pː tː kː mː nː
+
+[pre]
+[ꞌʔ] > ʼ
+
+[map]
+a > a
+e > ɛ
+i > i
+o > ɔ
+u > u
+ü > ɨ
+á > ˈa
+é > ˈɛ
+í > ˈi
+ó > ˈɔ
+ú > ˈu
+ǘ > ˈɨ
+aa > aː
+ee > ɛː
+ii > iː
+oo > ɔː
+uu > uː
+üü > ɨː
+áa > ˈaː
+ée > ˈɛː
+íi > ˈiː
+óo > ˈɔː
+úu > ˈuː
+ǘü > ˈɨː
+i > j / [aeouü]_
+u > w / [ae]_
+p > p
+t > t
+k > k
+pp > pː
+tt > tː
+kk > kː
+mm > mː
+nn > nː
+ch > t͡ʃ
+s > s
+sh > ʃ
+j > h
+h > h
+l > ɺ
+r > r
+m > m
+n > n
+n > ŋ / _k
+ñ > ɲ
+w > w
+y > j
+ʼ > ʔ
+- > 0
+// loans
+b > b
+c > k
+c > s / _[ei]
+d > d
+f > f
+g > ɡ
+q > k
+qu > k / _[ei]
+v > b
+x > ks
+z > s
+
+[stress]
+1 {G}
+1 / _{C}{C}
+1 / _{D}
+2
+
+[num]
+%card
+0: seero
+1: wanee
+2: piama
+3: apünüin
+4: pienchi
+5: jaʼrai
+6: aipirua
+7: akaraishi
+8: mekiisalü
+9: mekieʼetasalü
+10: poʼloo
+11: poʼloo >%unit>
+20: << shikii[ >%unit>]
+100: poʼloo shikii[ >%rem>]
+200: piantua poʼlooin shikii[ >%rem>]
+300: apünüintua poʼlooin shikii[ >%rem>]
+400: pienchitua poʼlooin shikii[ >%rem>]
+500: jaʼraitua poʼlooin shikii[ >%rem>]
+600: aipiruatua poʼlooin shikii[ >%rem>]
+700: akaraishitua poʼlooin shikii[ >%rem>]
+800: mekiisattua poʼlooin shikii[ >%rem>]
+900: mekieʼetasattua poʼlooin shikii[ >%rem>]
+1000: miirü[ >%rem>]
+2000: << miirü[ >%rem>]
+1000000: wanee miyon[ >%rem>]
+2000000: << miyon[ >%rem>]
+%unit
+1: waneemüin
+2: piamamüin
+3: apünüinmüin
+4: pienchimüin
+5: jaʼraimüin
+6: aipiruamüin
+7: akaraishimüin
+8: mekiisalümüin
+9: mekieʼetasalümüin
+%rem
+1: waneemüin
+2: piamamüin
+3: apünüinmüin
+4: pienchimüin
+5: jaʼraimüin
+6: aipiruamüin
+7: akaraishimüin
+8: mekiisalümüin
+9: mekieʼetasalümüin
+10: poʼloomüin
+11: =%card=
+20: <%unit< shikii
+21: =%card=
+30: <%unit< shikii
+31: =%card=
+40: <%unit< shikii
+41: =%card=
+50: <%unit< shikii
+51: =%card=
+60: <%unit< shikii
+61: =%card=
+70: <%unit< shikii
+71: =%card=
+80: <%unit< shikii
+81: =%card=
+90: <%unit< shikii
+91: =%card=
+100: =%card=
+
+[symbols]
+& = otta

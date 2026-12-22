@@ -1,0 +1,205 @@
+// Pannonian Rusyn (Vojvodina and Croatia), the literary language of Ruski Krstur.
+// Sources: Wikipedia "Pannonian Rusyn" (inventory, stress, voicing, orthography); numerals from Wiktionary's list of
+// numerals (facts).
+// д л н т are palatal stops and sonorants [ɟ ʎ ɲ c] before ь є ї ю я and before another palatal or a hushing sound;
+// в is [w] after a vowel when no vowel follows, [f] at the start of a word before a voiceless consonant. Stress on the
+// penult; -изм has a syllabic m.
+name = Pannonian Rusyn
+alias = rsk-rs
+script = Cyrl
+gold = rsk_cyrl_narrow
+decimal = кома
+minus = минус
+range = до
+times = раз
+
+[classes]
+D = b d ɟ ɡ z ʒ d͡z d͡ʒ
+T = p t c k s ʃ t͡s t͡ʃ
+CP = b d ɟ ɡ z ʒ d͡z d͡ʒ p t c k s ʃ t͡s t͡ʃ f x ɦ v m n ɲ l ʎ r
+VP = a ɛ i ɔ u
+
+[pre]
+’ > '
+ʼ > '
+і > и
+ы > и
+ё > йо
+љ > ль           // Serbian letters in names
+њ > нь
+ђ > дь
+ћ > ч
+ј > й
+џ > дж
+
+[map]
+а > a
+б > b
+в > v
+г > ɦ
+ґ > ɡ
+д > d
+дь > ɟ
+дє > ɟɛ
+дї > ɟi
+дю > ɟu
+дя > ɟa
+дж > d͡ʒ
+дз > d͡z
+е > ɛ
+є > jɛ
+ж > ʒ
+з > z
+и > i
+ї > ji
+й > j
+к > k
+л > l
+ль > ʎ
+лє > ʎɛ
+лї > ʎi
+лю > ʎu
+ля > ʎa
+льо > ʎɔ
+м > m
+н > n
+нь > ɲ
+нє > ɲɛ
+нї > ɲi
+ню > ɲu
+ня > ɲa
+о > ɔ
+п > p
+р > r
+с > s
+т > t
+ть > c
+тє > cɛ
+тї > ci
+тю > cu
+тя > ca
+у > u
+ф > f
+х > x
+ц > t͡s
+ч > t͡ʃ
+ш > ʃ
+щ > ʃt͡ʃ
+ю > ju
+я > ja
+ь > 0
+' > 0
+
+[post]
+v > f / #_(p|t|c|k|s|ʃ|t͡s|t͡ʃ|x|f)
+v > w / {VP}_{CP} | {VP}_#
+w > v / pri_rɛd       // привреда: v belongs to the second part
+ʎʎ > ʎː
+ɦ > x / _#
+{D} > {T} / {*}_#
+ɦ > x / _(p|t|c|k|f|s|ʃ|t͡s|t͡ʃ)
+{D} << {T} / _(p|t|c|k|f|s|ʃ|t͡s|t͡ʃ|x)
+{T} << {D} / _(b|d|ɟ|ɡ|z|ʒ|d͡z|d͡ʒ)
+s > ʃ / _ʃ
+z > ʒ / _ʒ
+t << c / _(c|ɟ|ɲ|ʎ)
+d << ɟ / _(c|ɟ|ɲ|ʎ)
+n << ɲ / _(c|ɟ|ɲ|t͡ʃ|d͡ʒ|ʃ|ʒ)
+l << ʎ / _(c|ɟ|ɲ|ʎ|t͡ʃ|d͡ʒ)
+n > ŋ / _(k|ɡ)
+ʃʃ > ʃː
+ʒʒ > ʒː
+ss > sː
+zz > zː
+jj > jː
+nn > nː
+ɲɲ > ɲː
+mm > mː
+ll > lː
+vv > vː
+kk > kː
+tt > tː
+tt͡s > t͡sː
+tt͡ʃ > t͡ʃː
+dd͡z > d͡zː
+dd͡ʒ > d͡ʒː
+m > m̩ / iz_#
+
+[stress]
+penult
+
+[clitics]
+и а у з зоз на по до од за у при о ше го му ме це мо то би сом
+
+[num]
+%main
+0: нула
+1: єден
+2: два
+3: три
+4: штири
+5: пейц
+6: шейсц
+7: седем
+8: осем
+9: дзевец
+10: дзешец
+11: єденац
+12: дванац
+13: тринац
+14: штернац
+15: петнац
+16: шеснац
+17: седемнац
+18: осемнац
+19: дзеветнац
+20: двацец[ >>]
+30: трицец[ >>]
+40: штерацец[ >>]
+50: пейдзешат[ >>]
+60: шейдзешат[ >>]
+70: седемдзешат[ >>]
+80: осемдзешат[ >>]
+90: дзеведзешат[ >>]
+100: сто[ >>]
+200: двасто[ >>]
+300: тристо[ >>]
+400: штиристо[ >>]
+500: пейцсто[ >>]
+600: шейсцсто[ >>]
+700: седемсто[ >>]
+800: осемсто[ >>]
+900: дзевецсто[ >>]
+1000: тисяч[ >>]
+2000: << тисячи[ >>]
+1000000: милион[ >>]
+2000000: << милиони[ >>]
+1000000000: милиярда[ >>]
+2000000000: << милиярди[ >>]
+
+[symbols]
+% = проценти
+& = и
++ = плус
+€ = евро
+$ = долари
+£ = фунти
+° = ступнї
+
+[abbrev]
+др = доктор
+проф = професор
+итд = и так далєй
+серб = сербски
+мадь = мадярски
+нєм = нємецки
+нпр = на приклад
+
+[units]
+км = километер, километри
+м = метер, метри
+см = центиметер, центиметри
+мм = милиметер, милиметри
+кг = килоґрам, килоґрами
+г = ґрам, ґрами
+л = литра, литри

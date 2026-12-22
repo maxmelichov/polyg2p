@@ -1,0 +1,181 @@
+// Sylheti, the speech of the Surma valley (Sylhet), in Syloti Nagri. Five vowels i e a ɔ u, no breathy or aspirated stops:
+// their place is taken by a high tone.
+// Sources: en.wikipedia.org Sylheti_language (read 2026-12-22): sounds, the lost aspirates and their high tone. It
+// also reports a newer analysis with three tones (low after an old initial aspirate), which is not used here. The
+// loss of the inherent vowel is checked only on the dev part of the gold. Number words: omniglot.com (0 to 50, tens,
+// 100 and up); 51 to 99, decimal, minus and most symbols are the Bengali words of Unicode CLDR in Sylheti letters,
+// not from a Sylheti source.
+// Not written: the inherent vowel ɔ (dropped at the end after one consonant and between VC and CV) and the tone.
+name = Sylheti
+alias = sylheti syl-sylo
+script = Sylo
+gold = syl_sylo_broad
+decimal = ꠖꠡꠝꠤꠇ
+minus = ꠞꠤꠘ
+
+[classes]
+C = ꠇ ꠈ ꠉ ꠊ ꠌ ꠍ ꠎ ꠏ ꠐ ꠑ ꠒ ꠓ ꠔ ꠕ ꠖ ꠗ ꠘ ꠙ ꠚ ꠛ ꠜ ꠝ ꠞ ꠟ ꠠ ꠡ ꠢ
+// ʱ stands for the lost breath until the tone is set
+P = x xʱ ɡ ɡʱ s sʱ z zʱ ʈ ʈʱ ɖ ɖʱ t tʱ d dʱ n ɸ ɸʱ b bʱ m ɾ l ɽ ʃ ɦ
+S = ꠣ ꠤ ꠥ ꠦ ꠧ ꠂ ꠆ ꠋ
+H = xʱ kʱ ɡʱ sʱ zʱ ʈʱ ɖʱ tʱ dʱ bʱ ɸʱ t͡ʃʱ
+U = x k ɡ s z ʈ ɖ t d b ɸ t͡ʃ
+K = x xʱ ɡ ɡʱ s sʱ z zʱ ʈ ʈʱ ɖ ɖʱ t tʱ d dʱ n ɸ ɸʱ b bʱ m ɾ l ɽ ʃ ɦ
+V = i e a ɔ u ə
+T = i e a ɔ u
+
+[map]
+ꠀ > a
+ꠁ > i
+ꠃ > u
+ꠄ > e
+ꠅ > ɔ
+ꠅ > u / ꠣ_#
+ꠣ > a
+ꠤ > i
+ꠥ > u
+ꠦ > e
+ꠧ > ɔ
+ꠂ > i
+ꠂ > ɔi / {C}_
+ꠋ > ŋ
+ꠋ > ɔŋ / {C}_
+꠆ > 0
+꠬ > 0
+// ch keeps its stop when long
+ꠌ꠆ꠌ > t͡ʃ t͡ʃ
+ꠌ꠆ꠍ > t͡ʃ t͡ʃʱ
+ꠌ꠆ꠌ > t͡ʃ t͡ʃ ə / _~{S}
+ꠌ꠆ꠍ > t͡ʃ t͡ʃʱ ə / _~{S}
+{C} > {P}
+// ə: an inherent vowel that may still be dropped
+{C} > {P}ə / _~{S}
+
+[post]
+// the inherent vowel
+ə > 0 / {V}{K}_#
+ə >> 0 / {V}{K}_{K}{V}
+ə > ɔ
+// k is a stop next to i and u and when long
+xʱ > kʱ / _[iu] | [iu]_
+x > k / _[iu] | [iu]_ | _x | x_
+// the breath of a consonant is the high tone of the vowel after it
+{H}{T} > {U}{T}˥
+{H} > {U}
+
+[stress]
+initial
+
+[num]
+0: ꠡꠥꠁꠘ꠆ꠘ
+1: ꠄꠇ
+2: ꠖꠥꠁ
+3: ꠔꠤꠘ
+4: ꠌꠣꠁꠞ
+5: ꠙꠣꠌ
+6: ꠍꠄ
+7: ꠡꠣꠔ
+8: ꠀꠐ
+9: ꠘꠄ
+10: ꠖꠡ
+11: ꠄꠉꠣꠞꠧ
+12: ꠛꠣꠞꠧ
+13: ꠔꠦꠞꠧ
+14: ꠌꠂꠖ꠆ꠖ
+15: ꠙꠘꠦꠞꠧ
+16: ꠡꠥꠟꠧ
+17: ꠡꠔꠦꠞꠧ
+18: ꠀꠑꠣꠞꠧ
+19: ꠃꠘꠤꠡ
+20: ꠇꠥꠠꠤ
+21: ꠄꠇꠥꠡ
+22: ꠛꠣꠁꠡ
+23: ꠔꠦꠁꠡ
+24: ꠌꠛ꠆ꠛꠤꠡ
+25: ꠙꠌꠤꠡ
+26: ꠍꠣꠛ꠆ꠛꠤꠡ
+27: ꠡꠣꠔꠣꠡ
+28: ꠀꠑꠣꠡ
+29: ꠃꠘꠔꠤꠞꠤꠡ
+30: ꠔꠤꠞꠤꠡ
+31: ꠄꠇꠔꠤꠞꠤꠡ
+32: ꠛꠔ꠆ꠔꠤꠞꠤꠡ
+33: ꠔꠦꠔ꠆ꠔꠤꠞꠤꠡ
+34: ꠌꠃꠔꠤꠞꠤꠡ
+35: ꠙꠄꠔꠤꠞꠤꠡ
+36: ꠍꠄꠔꠤꠞꠤꠡ
+37: ꠡꠣꠔꠔꠤꠞꠤꠡ
+38: ꠀꠐꠔꠤꠞꠤꠡ
+39: ꠃꠘꠌꠟ꠆ꠟꠤꠡ
+40: ꠌꠟ꠆ꠟꠤꠡ
+41: ꠄꠇꠌꠟ꠆ꠟꠤꠡ
+42: ꠛꠤꠀꠟ꠆ꠟꠤꠡ
+43: ꠔꠤꠔꠣꠟ꠆ꠟꠤꠡ
+44: ꠌꠥꠀꠟ꠆ꠟꠤꠡ
+45: ꠙꠄꠔꠣꠟ꠆ꠟꠤꠡ
+46: ꠍꠄꠌꠟ꠆ꠟꠤꠡ
+47: ꠡꠣꠔꠌꠟ꠆ꠟꠤꠡ
+48: ꠀꠐꠌꠟ꠆ꠟꠤꠡ
+49: ꠃꠘꠙꠘ꠆ꠌꠣꠡ
+50: ꠙꠘ꠆ꠌꠣꠡ
+51: ꠄꠇꠣꠘ꠆ꠘ
+52: ꠛꠣꠀꠘ꠆ꠘ
+53: ꠔꠤꠙꠣꠘ꠆ꠘ
+54: ꠌꠥꠀꠘ꠆ꠘ
+55: ꠙꠘ꠆ꠌꠣꠘ꠆ꠘ
+56: ꠍꠣꠙꠣꠘ꠆ꠘ
+57: ꠡꠣꠔꠣꠘ꠆ꠘ
+58: ꠀꠐꠣꠘ꠆ꠘ
+59: ꠃꠘꠡꠣꠁꠐ
+60: ꠡꠣꠁꠐ
+61: ꠄꠇꠡꠐ꠆ꠐꠤ
+62: ꠛꠣꠡꠐ꠆ꠐꠤ
+63: ꠔꠦꠡꠐ꠆ꠐꠤ
+64: ꠌꠃꠡꠐ꠆ꠐꠤ
+65: ꠙꠄꠡꠐ꠆ꠐꠤ
+66: ꠍꠦꠡꠐ꠆ꠐꠤ
+67: ꠡꠣꠔꠡꠐ꠆ꠐꠤ
+68: ꠀꠐꠡꠐ꠆ꠐꠤ
+69: ꠃꠘꠡꠔ꠆ꠔꠞ
+70: ꠡꠔ꠆ꠔꠞ
+71: ꠄꠇꠣꠔ꠆ꠔꠞ
+72: ꠛꠣꠢꠣꠔ꠆ꠔꠞ
+73: ꠔꠤꠀꠔ꠆ꠔꠞ
+74: ꠌꠥꠀꠔ꠆ꠔꠞ
+75: ꠙꠌꠣꠔ꠆ꠔꠞ
+76: ꠍꠤꠀꠔ꠆ꠔꠞ
+77: ꠡꠣꠔꠣꠔ꠆ꠔꠞ
+78: ꠀꠐꠣꠔ꠆ꠔꠞ
+79: ꠃꠘꠀꠡꠤ
+80: ꠀꠡꠤ
+81: ꠄꠇꠣꠡꠤ
+82: ꠛꠤꠞꠣꠡꠤ
+83: ꠔꠤꠞꠣꠡꠤ
+84: ꠌꠥꠞꠣꠡꠤ
+85: ꠙꠌꠣꠡꠤ
+86: ꠍꠤꠀꠡꠤ
+87: ꠡꠣꠔꠣꠡꠤ
+88: ꠅꠡ꠆ꠐꠀꠡꠤ
+89: ꠃꠘꠘꠛ꠆ꠛꠁ
+90: ꠘꠛ꠆ꠛꠁ
+91: ꠄꠇꠣꠘꠛ꠆ꠛꠁ
+92: ꠛꠤꠞꠣꠘꠛ꠆ꠛꠁ
+93: ꠔꠤꠞꠣꠘꠛ꠆ꠛꠁ
+94: ꠌꠥꠞꠣꠘꠛ꠆ꠛꠁ
+95: ꠙꠌꠣꠘꠛ꠆ꠛꠁ
+96: ꠍꠤꠀꠘꠛ꠆ꠛꠁ
+97: ꠡꠣꠔꠣꠘꠛ꠆ꠛꠁ
+98: ꠀꠐꠣꠘꠛ꠆ꠛꠁ
+99: ꠘꠤꠞꠣꠘꠛ꠆ꠛꠁ
+100: <<ꠡ[ >>]
+1000: << ꠢꠣꠎꠣꠞ[ >>]
+100000: << ꠟꠣꠈ[ >>]
+10000000: << ꠇꠥꠐꠤ[ >>]
+
+[symbols]
+% = ꠡꠔꠣꠋꠡ
+& = ꠀꠞ
+৳ = ꠐꠦꠇꠣ
+$ = ꠒꠟꠣꠞ
+€ = ꠁꠃꠞꠧ
+£ = ꠙꠣꠃꠘ꠆ꠒ

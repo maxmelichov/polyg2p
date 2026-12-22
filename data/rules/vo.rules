@@ -1,0 +1,76 @@
+// Volapük (Schleyer 1880; the modern spelling and vocabulary of de Jong 1931).
+// Sources: Wikipedia "Volapük" (letters, phonology, stress); numerals
+// written in one word per group of three digits as in the grammar at volapuk.evertype.com (teltumkildegfolmil lultummäldegvel).
+// One letter, one sound, no diphthongs. The norm lets c j s z be voiced next to voiced sounds; the file writes the voiceless ones.
+// Stress is always on the last vowel; the question clitic -li does not move it. The secondary stress of compounds needs their
+// division and is not written.
+name = Volapük
+alias = vol
+script = Latn
+gold = vol_latn_broad
+
+[pre]
+ꞛ > ä
+ꞝ > ö
+ꞟ > ü
+
+[map]
+a > a
+ä > ɛ
+b > b
+c > t͡ʃ
+d > d
+e > e
+f > f
+g > ɡ
+h > h
+i > i
+j > ʃ
+k > k
+l > l
+m > m
+n > n
+o > o
+ö > ø
+p > p
+q > k
+r > r
+s > s
+t > t
+u > u
+ü > y
+v > v
+w > w
+x > ks
+y > j
+z > t͡s
+
+[stress]
+final
+
+[clitics]
+li e ed u ud in de al as ko ma se fa ta su da pro dö
+
+[num]
+%main
+0: ser
+1: bal
+2: tel
+3: kil
+4: fol
+5: lul
+6: mäl
+7: vel
+8: jöl
+9: zül
+10: deg[>>]
+20: <<deg[>>]
+100: tum[>>]
+200: <<tum[>>]
+1000: mil[ >>]
+2000: <<mil[ >>]
+1000000: balion[ >>]
+2000000: << balions[ >>]
+
+[symbols]
+& = e

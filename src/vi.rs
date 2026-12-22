@@ -160,8 +160,167 @@ fn tone_ph(t: u8) -> &'static str {
     }
 }
 
-/// One syllable.
+/// The regional standards: Hanoi (`vi`), Saigon (`vi-vn-x-south`) and Hue (`vi-vn-x-central`).
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Region {
+    North,
+    South,
+    Central,
+}
+
+thread_local! {
+    static REGION: std::cell::Cell<Region> = const { std::cell::Cell::new(Region::North) };
+}
+
+/// Runs `f` with Vietnamese read in the pronunciation of `r`.
+pub fn with_region<R>(r: Region, f: impl FnOnce() -> R) -> R {
+    struct Reset(Region);
+    impl Drop for Reset {
+        fn drop(&mut self) {
+            REGION.set(self.0);
+        }
+    }
+    let _reset = Reset(REGION.replace(r));
+    f()
+}
+
+/// One syllable in the current region.
 fn syllable(s: &[char], tone: u8, func: bool) -> Option<String> {
+    match REGION.with(|c| c.get()) {
+        Region::North => northern(s, tone, func),
+        r => regional(s, tone, func, r),
+    }
+}
+
+/// The onset of a syllable outside the North: tr and ch, d/gi and r stay apart, v is j in the South.
+fn regional_onset(s: &[char], south: bool) -> (&'static str, usize) {
+    for (l, p) in [("ngh", "ŋ"), ("ng", "ŋ"), ("nh", "ɲ"), ("ch", "c"), ("tr", "ʈ"), ("th", "t"), ("ph", "f"), ("kh", "x"), ("gh", "ɣ")] {
+        if starts(s, l) {
+            return (p, l.len());
+        }
+    }
+    if starts(s, "gi") {
+        // giết, giếng: one i for the digraph and the vowel
+        let one = !s.get(2).is_some_and(|&c| is_vowel(c)) || s.get(2) == Some(&'E') && s.get(3).is_some();
+        return ("j", if one { 1 } else { 2 });
+    }
+    if starts(s, "qu") {
+        return (if south { "" } else { "k" }, 1);
+    }
+    let p = match s.first() {
+        Some('b') => "b",
+        Some('c' | 'k' | 'q') => "k",
+        Some('d' | 'j' | 'z') => "j",
+        Some('D') => "ɗ",
+        Some('g') => "ɣ",
+        Some('h') => "h",
+        Some('l') => "l",
+        Some('m') => "m",
+        Some('n') => "n",
+        Some('p') => "p",
+        Some('r') => if south { "ɹ" } else { "ʐ" },
+        Some('s' | 'x') => "s",
+        Some('t') => "t̪",
+        Some('v') => if south { "j" } else { "v" },
+        Some('f') => "f",
+        Some('w') => "w",
+        _ => return ("", 0),
+    };
+    (p, 1)
+}
+
+/// A syllable in the Saigon or Hue standard. Finals: n and t are ŋ and k except after i ê (`ăn` aŋ, `mặt` mak, `lên`
+/// ləːn), nh and ch are n and t (`anh` an, `sách` sat̪; Hue keeps ɲ in anh), the rounded o ô before ng c open into
+/// aw əw (`ông` əwŋ). hỏi and ngã are one tone.
+fn regional(s: &[char], tone: u8, func: bool, r: Region) -> Option<String> {
+    let south = r == Region::South;
+    let (mut on, n) = regional_onset(s, south);
+    let rest = &s[n..];
+    let mut fin = "";
+    for f in ["ch", "nh", "ng", "c", "t", "p", "m", "n"] {
+        let k = f.len();
+        if rest.len() > k && rest[rest.len() - k..].iter().copied().eq(f.chars()) && rest[..rest.len() - k].iter().all(|&c| is_vowel(c)) {
+            fin = f;
+            break;
+        }
+    }
+    let mut nuc: String = rest[..rest.len() - fin.len()].iter().collect();
+    if nuc.is_empty() || !nuc.chars().all(is_vowel) {
+        return None;
+    }
+    let qu = starts(s, "qu");
+    if qu {
+        // the u of qu is the glide: quả, quốc (South wək), quy
+        nuc = match nuc.as_str() {
+            "uO" => if south { "uA".into() } else { "O".into() },
+            _ => nuc,
+        };
+    }
+    let cs: Vec<char> = nuc.chars().collect();
+    let (mut glide, mut v, mut off) = if qu && cs.len() >= 2 && cs[0] == 'u' {
+        let (_, v, off) = nucleus(&cs[1..], fin)?;
+        ("w", v, off)
+    } else {
+        nucleus(&cs, fin)?
+    };
+    if qu && !south && nuc == "O" {
+        (glide, v, off) = ("", "uə", "");
+    }
+    if south && on == "h" && glide == "w" {
+        on = ""; // hoa waː
+    }
+    match v {
+        "e-" => v = if south || fin == "ch" { "a" } else { "ɛ" },
+        "iɛ" => v = "iə",
+        _ => {}
+    }
+    match (v, off) {
+        ("iə", "w") => v = "i",  // yêu iw
+        ("yə", "j") => v = "y",  // người ŋyj
+        ("uə", "j") => v = "u",  // tuổi t̪uj
+        ("iə", "") if south && matches!(fin, "m" | "p") && on != "" => v = "i", // tiếp t̪ip
+        _ => {}
+    }
+    let front = matches!(v, "i" | "e");
+    let coda = match fin {
+        "ch" => "t̪",
+        "nh" if v == "ɛ" => "ɲ",
+        "nh" => "n",
+        "n" if front || !south && v == "u" => "n",
+        "t" if front || !south && matches!(v, "ɛ" | "u") => if v == "u" { "k" } else { "t̪" },
+        "n" | "ng" => "ŋ",
+        "t" | "c" => "k",
+        f => f,
+    };
+    if matches!(fin, "ng" | "c") {
+        match v {
+            "ɔ" => (v, off) = ("a", "w"),
+            "o" => (v, off) = ("ə", "w"),
+            _ => {}
+        }
+    }
+    if v == "i" && !(matches!(fin, "m" | "p" | "")) && (south || matches!(fin, "nh" | "ch" | "c") || glide == "w") {
+        v = "y"; // tin t̪yn, thích tyt̪
+    }
+    if v == "e" && south && matches!(fin, "n" | "nh" | "t" | "ch") {
+        v = "əː"; // lên, bệnh, hết
+    }
+    let tone = if tone == 5 { 4 } else { tone };
+    Some(format!("{on}{glide}{}{v}{}{off}{coda}", if func { 'ˌ' } else { 'ˈ' }, tone_ph(tone)))
+}
+
+/// One syllable, Hanoi.
+fn northern(s: &[char], tone: u8, func: bool) -> Option<String> {
+    // ưu ươu have merged with iu iêu: lưu liw, rượu ziəw
+    if s.ends_with(&['U', 'u']) || s.ends_with(&['U', 'Q', 'u']) {
+        let k = s.iter().rposition(|&c| c == 'U')?;
+        let mut m = s.to_vec();
+        m[k] = 'i';
+        if m[k + 1] == 'Q' {
+            m[k + 1] = 'E';
+        }
+        return northern(&m, tone, func);
+    }
     let mut i = 0;
     let mut out = String::new();
     // initial
@@ -262,57 +421,350 @@ pub fn word(lw: &str) -> String {
         return String::new();
     }
     let func = FUNC.contains(&lw.nfc().collect::<String>().as_str());
+    // a syllable closed by a stop has the sắc tone when none is written (hot, chip, mic)
+    let tone = if tone == 7 && (s.ends_with(&['p']) || s.ends_with(&['t']) || s.ends_with(&['c']) || s.ends_with(&['c', 'h'])) && s.len() > 2 { 3 } else { tone };
     if let Some(p) = syllable(&s, tone, func) {
         return p;
     }
-    // not a syllable of the orthography (loanword, name, typo): letter by letter would be wrong;
-    // read the consonants and vowels as they stand
-    let mut o = String::new();
-    for &c in &s {
-        o.push_str(match c {
-            'a' => "a",
-            'e' => "ɛ",
-            'i' | 'y' => "i",
-            'o' => "ɔ",
-            'u' => "u",
-            'W' => "a",
-            'A' => "ə",
-            'E' => "e",
-            'O' => "o",
-            'Q' => "əː",
-            'U' => "y",
-            'D' => "ɗ",
-            'b' => "b",
-            'c' | 'k' | 'q' => "k",
-            'd' | 'j' | 'r' | 'z' => "z",
-            'g' => "ɣ",
-            'h' => "h",
-            'l' => "l",
-            'm' => "m",
-            'n' => "n",
-            'p' => "p",
-            's' | 'x' => "s",
-            't' => "t̪",
-            'v' => "v",
-            'f' => "f",
-            'w' => "w",
-            _ => "",
-        });
+    // not a syllable of the orthography: a loanword, a name or a typo
+    if let Some((_, r)) = NAMES.iter().find(|(k, _)| *k == lw) {
+        return level(r.split(' ').map(|w| {
+            let (s, t) = letters(w);
+            syllable(&s, t, false).unwrap_or_default()
+        }));
     }
-    format!("ˈ{o}")
+    loan(&s, tone)
+}
+
+/// Joins the syllables of one word; the level tone is `7` on the last one only.
+fn level(syl: impl Iterator<Item = String>) -> String {
+    let v: Vec<String> = syl.collect();
+    let n = v.len();
+    v.into_iter().enumerate().map(|(i, p)| if i + 1 < n { p.replace('7', "1") } else { p }).collect()
+}
+
+/// Foreign names and words of everyday Vietnamese text whose spelling does not show the reading, respelled.
+const NAMES: &[(&str, &str)] = &[
+    ("facebook", "phây búc"), ("google", "gu gồ"), ("youtube", "diu túp"), ("twitter", "tuýt tơ"), ("instagram", "in ta gam"), ("iphone", "ai phôn"),
+    ("ipad", "ai pát"), ("ios", "ai ô ét"), ("apple", "áp pồ"), ("windows", "uyn đâu"), ("microsoft", "mai cờ rô sóp"), ("android", "an roi"),
+    ("internet", "in tơ nét"), ("email", "i meo"), ("gmail", "gờ meo"), ("website", "oép sai"), ("web", "oép"), ("online", "on lai"),
+    ("offline", "óp lai"), ("game", "gêm"), ("games", "gêm"), ("video", "vi đê ô"), ("file", "phai"), ("live", "lai"), ("livestream", "lai trim"),
+    ("show", "sô"), ("style", "xì tai"), ("sale", "xeo"), ("wifi", "oai phai"), ("album", "an bum"), ("camera", "ca mê ra"), ("tour", "tua"),
+    ("taxi", "tắc xi"), ("marketing", "ma két ting"), ("like", "lai"), ("share", "se"), ("chat", "chát"), ("clip", "cờ líp"), ("fan", "phan"),
+    ("team", "tim"), ("top", "tóp"), ("hot", "hót"), ("style", "xờ tai"), ("mobile", "mô bai"), ("smartphone", "xờ mát phôn"), ("laptop", "láp tóp"),
+    ("michael", "mai cơn"), ("john", "giôn"), ("james", "giêm"), ("george", "gioóc"), ("david", "đa vít"), ("peter", "pi tơ"), ("charles", "chác lơ"),
+    ("new", "niu"), ("york", "oóc"), ("washington", "oa sinh tơn"), ("chicago", "chi ca gô"), ("london", "luân đôn"), ("paris", "pa ri"),
+    ("singapore", "xinh ga po"), ("moscow", "mát xcơ va"), ("euro", "ơ rô"), ("trump", "trăm"), ("putin", "pu tin"), ("obama", "ô ba ma"),
+    ("louis", "lu i"), ("premier", "pờ rê mi ơ"), ("league", "lích"), ("juventus", "giu ven tút"), ("samsung", "xam xung"), ("youtuber", "diu túp bơ"),
+    ("resort", "ri xọt"), ("cocktail", "cốc tai"), ("check", "chéc"), ("mic", "míc"), ("inbox", "in bốc"), ("meme", "mim"),
+    ("photphat", "phốt phát"), ("photpho", "phốt pho"), ("covid", "cô vít"), ("ampe", "am pe"), ("guitar", "ghi ta"), ("container", "công te nơ"), ("tv", "ti vi"), ("ok", "ô kê"), ("mike", "mai"), ("steve", "xì ti"), ("jack", "giắc"), ("smith", "xì mít"),
+];
+
+/// A loanword cut into Vietnamese syllables: a stop closes its syllable with the sắc tone (`robot` rô bốt), l closes as
+/// n (`phenol` phê nôn), r before a consonant is silent, one of two consonants between vowels closes, stop + l r stay together.
+/// Unmarked o is ô, e is ê in an open syllable; c is x before e i y.
+fn loan(s: &[char], tone: u8) -> String {
+    // units: (letters as Vietnamese spells them, vowel?)
+    let mut u: Vec<(String, bool)> = Vec::new();
+    let mut i = 0;
+    let front = |k: usize| matches!(s.get(k), Some('e' | 'E' | 'i' | 'y'));
+    while i < s.len() {
+        let c = s[i];
+        if is_vowel(c) {
+            let pair: String = s[i..(i + 2).min(s.len())].iter().collect();
+            let (v, n) = match pair.as_str() {
+                "oo" | "ou" => ("u".to_string(), 2),
+                "eu" => ("Eu".to_string(), 2),
+                "ee" => ("i".to_string(), 2),
+                "ai" | "ay" | "au" | "ao" | "oi" | "Oi" | "oa" | "ui" => (pair, 2),
+                "ua" | "ia" if i + 2 == s.len() && pair == "ua" => (pair, 2),
+                _ => (c.to_string(), 1),
+            };
+            u.push((v, true));
+            i += n;
+            continue;
+        }
+        let two: String = s[i..(i + 2).min(s.len())].iter().collect();
+        let (o, n) = match two.as_str() {
+            "ch" | "tr" | "th" | "ph" | "kh" | "nh" | "gh" => (two.clone(), 2),
+            "ng" if !s.get(i + 2).is_some_and(|&c| is_vowel(c) || c == 'r' || c == 'l') => (two.clone(), 2),
+            "sh" => ("s".into(), 2),
+            "ck" => ("c".into(), 2),
+            "qu" => ("qu".into(), 2),
+            "gi" if s.get(i + 2).is_some_and(|&c| is_vowel(c)) => ("gi".into(), 2),
+            _ => (
+                match c {
+                    'c' if front(i + 1) => "x",
+                    'c' | 'k' | 'q' => "c",
+                    'g' if front(i + 1) => "gi",
+                    'd' => "D",
+                    'j' => "gi",
+                    'z' => "d",
+                    'f' => "ph",
+                    's' => "s",
+                    x => return_letter(x),
+                }
+                .into(),
+                1,
+            ),
+        };
+        u.push((o, false));
+        i += n;
+    }
+    // a silent final e of English and French names (Mike, Chelsea stays)
+    let vowels = u.iter().filter(|x| x.1).count();
+    if vowels >= 2 && s.len() >= 4 && s.last() == Some(&'e') && u.len() >= 2 && !u[u.len() - 2].1 {
+        u.pop();
+    }
+    let vs: Vec<usize> = (0..u.len()).filter(|&k| u[k].1).collect();
+    if vs.is_empty() {
+        // no vowel: the letters by name, stressed on the last
+        let names: Vec<&str> = s.iter().filter_map(|&c| if c == 'D' { Some("ɗe7") } else { LETTERS?.get((c as usize).checked_sub('a' as usize)?).copied() }).collect();
+        let n = names.len();
+        return names
+            .iter()
+            .enumerate()
+            .map(|(i, p)| {
+                let v = p.find(|c| matches!(c, 'a' | 'e' | 'ɛ' | 'i' | 'ɔ' | 'u')).unwrap_or(0);
+                let v = if p.starts_with("kwi") { 2 } else { v };
+                let (mark, p) = if i + 1 < n { ('ˌ', p.replace('7', "1")) } else { ('ˈ', p.to_string()) };
+                format!("{}{mark}{}", &p[..v], &p[v..])
+            })
+            .collect();
+    }
+    let mut out: Vec<String> = Vec::new();
+    let mut from = 0; // where the onset of this syllable starts
+    for (n, &v) in vs.iter().enumerate() {
+        let next = vs.get(n + 1).copied();
+        // consonants after the vowel: which close this syllable, which open the next
+        let end = next.unwrap_or(u.len());
+        let cs = end - v - 1;
+        let open = match next {
+            None => 0,
+            Some(_) if cs == 0 => 0,
+            Some(_) if cs == 1 => 1,
+            Some(e) => {
+                let liquid = matches!(u[e - 1].0.as_str(), "l" | "r") && matches!(u[e - 2].0.as_str(), "b" | "c" | "D" | "ph" | "g" | "p" | "t");
+                if liquid { 2 } else { 1 }
+            }
+        };
+        let coda = u[v + 1..end - open].iter().find_map(|(c, _)| match c.as_str() {
+            "n" | "l" => Some("n"),
+            "m" | "nh" | "ng" => Some(match c.as_str() { "m" => "m", "ng" => "ng", _ => "nh" }),
+            "p" | "b" | "ph" | "v" => Some("p"),
+            "t" | "D" | "th" | "d" => Some("t"),
+            "s" if next.is_none() => Some("t"),
+            "c" | "g" | "ch" | "kh" | "x" => Some("c"),
+            _ => None,
+        });
+        // onset cluster: all but the last consonant before the syllable
+        let on = &u[from..v];
+        let mut lead = String::new();
+        for (c, _) in on.iter().take(on.len().saturating_sub(1)) {
+            let l: Vec<char> = c.chars().chain(['a']).collect();
+            if let Some(p) = syllable(&l, 7, false) {
+                lead.push_str(p.split('ˈ').next().unwrap_or(""));
+            }
+        }
+        let on = on.last().map(|x| x.0.as_str()).unwrap_or("");
+        // tr after a consonant or in a name is still the Vietnamese tr
+        let nuc = match u[v].0.as_str() {
+            "e" if coda.is_none() => "E",
+            "o" => "O",
+            "y" => "i",
+            "ao" => "ao",
+            x => x,
+        };
+        let glide = nuc.chars().count() > 1 && nuc != "ua" && nuc != "oa";
+        let coda = coda.filter(|_| !glide).unwrap_or("");
+        let coda = if coda == "c" && nuc == "i" { "ch" } else { coda };
+        let w: Vec<char> = on.chars().chain(nuc.chars()).chain(coda.chars()).collect();
+        let last = next.is_none();
+        let t = if tone != 7 && last {
+            tone
+        } else if matches!(coda, "p" | "t" | "c" | "ch") {
+            3
+        } else {
+            7
+        };
+        // gi + i: one i
+        let w: Vec<char> = if on == "gi" && nuc.starts_with('i') { "gi".chars().chain(coda.chars()).collect() } else { w };
+        let p = syllable(&w, t, false).unwrap_or_default();
+        out.push(format!("{lead}{p}"));
+        from = end - open;
+    }
+    level(out.into_iter())
+}
+
+/// The Vietnamese letter of a consonant that is spelled the same (others are dropped).
+fn return_letter(c: char) -> &'static str {
+    match c {
+        'b' => "b",
+        'D' => "D",
+        'g' => "g",
+        'h' => "h",
+        'l' => "l",
+        'm' => "m",
+        'n' => "n",
+        'p' => "p",
+        'r' => "r",
+        't' => "t",
+        'v' => "v",
+        'w' => "qu",
+        'x' => "x",
+        _ => "",
+    }
 }
 
 /// espeak writes the level tone (ngang) as `1`, and as `7` only on the last stressed syllable of a clause (a clause
 /// ends at `, ! ? : ;` or at the end of the text; a full stop followed by more words does not end one). A function
 /// word (`ˌ`) is always `1`. `word()` writes `7` everywhere; this pass puts the `1`s in.
-/// `TP.HCM`, `T.Ư.`: the full stops between capitals of an abbreviation are dropped, so it is spelled as one acronym.
+/// `TP.HCM`: the full stops between capitals of an abbreviation are dropped, so it is spelled as one acronym.
 pub fn prenormalize(text: &str) -> String {
+    // T.Ư. (trung ương) is not spelled
+    let text = text.replace("T.Ư.", "Trung ương").replace("T.Ư", "Trung ương");
     let cs: Vec<char> = text.chars().collect();
-    cs.iter()
+    let c: Vec<char> = cs
+        .iter()
         .enumerate()
         .filter(|&(i, &c)| !(c == '.' && i > 0 && cs[i - 1].is_ascii_uppercase() && cs.get(i + 1).is_some_and(|n| n.is_ascii_uppercase())))
         .map(|(_, &c)| c)
-        .collect()
+        .collect();
+    let at = |k: usize| c.get(k).copied().unwrap_or(' ');
+    let dig = |k: usize| at(k).is_ascii_digit();
+    let end = |mut k: usize| {
+        while dig(k) {
+            k += 1;
+        }
+        k
+    };
+    let num = |a: usize, b: usize| c[a..b].iter().collect::<String>().parse::<u32>().unwrap_or(u32::MAX);
+    let mut out = String::with_capacity(text.len() + 16);
+    let mut i = 0;
+    while i < c.len() {
+        let prev = if i > 0 { c[i - 1] } else { ' ' };
+        let before = out.trim_end().rsplit(|x: char| !x.is_alphabetic()).next().unwrap_or("").to_lowercase();
+        if dig(i) && !prev.is_alphanumeric() && !matches!(prev, '.' | ',' | '/' | ':') {
+            let j = end(i);
+            let n = num(i, j);
+            // phone numbers: 0912345678, 0912 345 678, 024.3825.1234
+            if at(i) == '0' && j - i >= 2 {
+                let mut e = j;
+                while matches!(at(e), ' ' | '.' | '-') && end(e + 1) - (e + 1) >= 3 {
+                    e = end(e + 1);
+                }
+                let ds: Vec<char> = c[i..e].iter().copied().filter(char::is_ascii_digit).collect();
+                if (9..=11).contains(&ds.len()) {
+                    out.push_str(&ds.iter().map(|&d| ONES[d as usize - 48]).collect::<Vec<_>>().join(" "));
+                    i = e;
+                    continue;
+                }
+            }
+            // 8h30, 8h, 7g15, 15:30
+            if j - i <= 2 && n <= 24 && matches!(at(j), 'h' | 'g' | ':') {
+                let e = end(j + 1);
+                let m = num(j + 1, e);
+                let ok = !at(e).is_alphanumeric() && !(at(e) == ':') && !(at(e) == '\'');
+                if e == j + 3 && m < 60 && ok {
+                    out.push_str(&format!("{n} giờ"));
+                    if m > 0 {
+                        out.push_str(&format!(" {m}"));
+                    }
+                    i = e;
+                    continue;
+                }
+                if at(j) == 'h' && e == j + 1 && ok {
+                    out.push_str(&format!("{n} giờ"));
+                    i = e;
+                    continue;
+                }
+            }
+            // 12/3/2024, 12-3-2024, 12.3.2024
+            if matches!(at(j), '/' | '-' | '.') && dig(j + 1) {
+                let e = end(j + 1);
+                let m = num(j + 1, e);
+                if at(e) == at(j) && dig(e + 1) && (1..=31).contains(&n) && (1..=12).contains(&m) && j - i <= 2 && e - j <= 3 {
+                    let y = end(e + 1);
+                    if y - e == 5 && !at(y).is_alphanumeric() && (1000..=2999).contains(&num(e + 1, y)) {
+                        let day = if before == "ngày" || before == "mùng" { "" } else { "ngày " };
+                        out.push_str(&format!("{day}{n} tháng {} năm {}", if m == 4 { "tư".to_string() } else { m.to_string() }, num(e + 1, y)));
+                        i = y;
+                        continue;
+                    }
+                }
+            }
+            // 1/2: a fraction, unless a day or a page stands before it; 25/12 is a date
+            if at(j) == '/' && dig(j + 1) {
+                let e = end(j + 1);
+                let m = num(j + 1, e);
+                let day = matches!(before.as_str(), "ngày" | "mùng" | "mồng" | "hôm" | "sáng" | "trưa" | "chiều" | "tối" | "đêm" | "đến" | "từ" | "và" | "rằm" | "nay" | "qua");
+                if at(e) != '/' && !at(e).is_alphanumeric() && (1..=31).contains(&n) {
+                    if (day || n > m && n > 12) && (1..=12).contains(&m) {
+                        out.push_str(&format!("{n} tháng {}", if m == 4 { "tư".to_string() } else { m.to_string() }));
+                        i = e;
+                        continue;
+                    }
+                    if n < m && m > 1 && !day {
+                        out.push_str(&format!("{n} phần {}", if m == 4 { "tư".to_string() } else { m.to_string() }));
+                        i = e;
+                        continue;
+                    }
+                }
+            }
+            // 5-10 người: from five to ten
+            if matches!(at(j), '-' | '–') && dig(j + 1) {
+                let e = end(j + 1);
+                let m = num(j + 1, e);
+                let more = matches!(at(e), '-' | '–' | '/' | ':') || matches!(at(e), '.' | ',') && dig(e + 1);
+                if !more && n < m && !matches!(before.as_str(), "số" | "tỉ" | "tỷ") {
+                    out.push_str(&format!("{n} đến {m}"));
+                    i = e;
+                    continue;
+                }
+            }
+            // tháng 4, thứ 4: tư
+            if j == i + 1 && at(i) == '4' && matches!(before.as_str(), "tháng" | "thứ") && !matches!(at(j), '/' | '-' | '.' | ',') {
+                out.push_str("tư");
+                i = j;
+                continue;
+            }
+        }
+        // thế kỷ XXI, chương IV, Louis XIV
+        if matches!(at(i), 'I' | 'V' | 'X' | 'L') && !prev.is_alphanumeric() {
+            let mut j = i;
+            while matches!(at(j), 'I' | 'V' | 'X' | 'L') {
+                j += 1;
+            }
+            let w: String = c[i..j].iter().collect();
+            let context = matches!(before.as_str(), "kỷ" | "kỉ" | "chương" | "khóa" | "khoá" | "lần" | "phần" | "tập" | "quý" | "hạng" | "loại" | "cấp" | "quyển" | "điều" | "mục" | "bậc" | "hội" | "kỳ" | "thứ");
+            if !at(j).is_alphanumeric() && (context || j - i >= 2 && !w.contains('L')) {
+                if let Some(n) = roman(&w) {
+                    out.push_str(&if n == 4 && before == "quý" { "tư".to_string() } else { n.to_string() });
+                    i = j;
+                    continue;
+                }
+            }
+        }
+        out.push(c[i]);
+        i += 1;
+    }
+    out
+}
+
+/// A Roman numeral written the standard way.
+pub(crate) fn roman(w: &str) -> Option<u32> {
+    let v = |c| match c { 'I' => 1, 'V' => 5, 'X' => 10, 'L' => 50, _ => 0 };
+    let x: Vec<u32> = w.chars().map(v).collect();
+    let n: u32 = (0..x.len()).fold(0i32, |a, k| if x.get(k + 1).is_some_and(|&y| y > x[k]) { a - x[k] as i32 } else { a + x[k] as i32 }).try_into().ok()?;
+    let mut back = String::new();
+    let mut m = n;
+    for (k, s) in [(50, "L"), (40, "XL"), (10, "X"), (9, "IX"), (5, "V"), (4, "IV"), (1, "I")] {
+        while m >= k {
+            back.push_str(s);
+            m -= k;
+        }
+    }
+    (back == w).then_some(n)
 }
 
 pub fn join(outs: &mut [Out]) {
@@ -431,7 +883,73 @@ pub fn symbol(c: char) -> Option<&'static str> {
 
 #[cfg(test)]
 mod tests {
-    use super::{cardinal, word};
+    use super::{cardinal, prenormalize, with_region, word, Region};
+
+    #[test]
+    fn loans() {
+        for (w, p) in [
+            ("robot", "zˈo1bˈoɜt̪"),
+            ("ampli", "ˈaː1mplˈi7"),
+            ("phenol", "fˈe1nˈo7n"),
+            ("nitrat", "nˈi1tʃˈaːɜt̪"),
+            ("facebook", "fˈəɪ1bˈuɜc"),
+            ("martin", "mˈaː1t̪ˈi7n"),
+            ("hot", "hˈɔɜt̪"),
+        ] {
+            assert_eq!(word(w), p, "{w}");
+        }
+    }
+
+    #[test]
+    fn normalization() {
+        for (a, b) in [
+            ("8h30", "8 giờ 30"),
+            ("lúc 15:30", "lúc 15 giờ 30"),
+            ("0912345678", "không chín một hai ba bốn năm sáu bảy tám"),
+            ("1/2", "1 phần 2"),
+            ("ngày 1/2", "ngày 1 tháng 2"),
+            ("25/12", "25 tháng 12"),
+            ("ngày 12/3/2024", "ngày 12 tháng 3 năm 2024"),
+            ("2.500.000 người", "2.500.000 người"),
+            ("5-10 người", "5 đến 10 người"),
+            ("tháng 4", "tháng tư"),
+            ("thứ 4", "thứ tư"),
+            ("thế kỷ XXI", "thế kỷ 21"),
+            ("T.Ư. Đảng", "Trung ương Đảng"),
+            ("TP.HCM", "TPHCM"),
+        ] {
+            assert_eq!(prenormalize(a), b, "{a}");
+        }
+    }
+
+    #[test]
+    fn regions() {
+        for (w, south, central) in [
+            ("trời", "ʈˈəː2j", "ʈˈəː2j"),
+            ("chào", "cˈaː2w", "cˈaː2w"),
+            ("vui", "jˈu7j", "vˈu7j"),
+            ("dạ", "jˈaː6", "jˈaː6"),
+            ("rồi", "ɹˈo2j", "ʐˈo2j"),
+            ("quả", "wˈaː4", "kwˈaː4"),
+            ("hoa", "wˈaː7", "hwˈaː7"),
+            ("ngã", "ŋˈaː4", "ŋˈaː4"),
+            ("ăn", "ˈa7ŋ", "ˈa7ŋ"),
+            ("mặt", "mˈa6k", "mˈa6k"),
+            ("anh", "ˈa7n", "ˈɛ7ɲ"),
+            ("sách", "sˈaɜt̪", "sˈaɜt̪"),
+            ("lên", "lˈəː7n", "lˈe7n"),
+            ("tính", "t̪ˈyɜn", "t̪ˈyɜn"),
+            ("ông", "ˈə7wŋ", "ˈə7wŋ"),
+            ("học", "hˈa6wk", "hˈa6wk"),
+            ("người", "ŋˈy2j", "ŋˈy2j"),
+            ("một", "mˈo6k", "mˈo6k"),
+            ("quốc", "wˈəɜk", "kˈuəɜk"),
+        ] {
+            assert_eq!(with_region(Region::South, || word(w)), south, "{w} South");
+            assert_eq!(with_region(Region::Central, || word(w)), central, "{w} Central");
+        }
+        assert_eq!(word("trời"), "tʃˈəː2j");
+    }
 
     #[test]
     fn syllables() {

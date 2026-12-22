@@ -7,7 +7,8 @@ Context readings for characters that have more than one reading: `G2p::readings(
 
 The module only chooses among a character's listed readings. Mapping a reading to phonemes (pinyin to IPA, tone
 sandhi, word spacing) stays with the caller, so a front end can keep its own segmentation and sandhi and swap only
-the reading step.
+the reading step. The engines behind `phonemize` for `zh` and `yue` have their own readings (docs/results/zh.md, yue.md) and do
+not call these models.
 
 ## How it works
 

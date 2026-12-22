@@ -528,8 +528,13 @@ fn resolve(segs: &mut Vec<Seg>, ls: &[L]) {
         let after_iota: String = tail.chars().skip(s.pos + if s.dig { 2 } else { 1 }).collect();
         let gen_pl = after_iota.starts_with("ων") && after_iota.chars().count() == 2 && segs[k + 1].acc; // -ιών
         let ending_e = next_ph == "e" && segs[k + 1].acc; // ιέ
-        let glide = if lw.starts_with("δημιουργ") || after_iota.starts_with("οτητ") {
-            false // δημιουργία, ποιότητα, αρμοδιότητα
+        let accented_before = k >= 2 && segs[k - 2].acc;
+        let glide = if lw.starts_with("δημιουργ") || after_iota.starts_with("οτητ") || lw.contains("ζημιω") || last == 'm' && s.ltr == 'υ' && next_ph == "o" {
+            false // δημιουργία, ποιότητα, αρμοδιότητα, αποζημιώνω, μυώδης
+        } else if lw.starts_with("καινουρι") || lw.starts_with("καινουργι") || accented_before && segs[k - 2].ph == "e" && last == 'n' && s.ltr == 'ι' && !ei && fin && !["αρμενι", "σλοβενι", "ρουθενι"].iter().any(|p| lw.starts_with(p)) && matches!(next_ph, "o" | "u" | "a" | "e") {
+            true // καινούριος; the adjectives of material: ασημένιος, πλατινένιος
+        } else if accented_before && (after_iota.starts_with("αξ") || after_iota.starts_with("ασ") && matches!(last, 'l' | 'n')) {
+            true // the aorist of verbs in -ιάζω: γρίνιαξα, αγκάλιασα (not πλησίασα)
         } else if next_ph == "i" && (!fin || segs[k + 1].acc) {
             false // περιήγηση, υγιεινή, χρησιμοποιεί
         } else if last == 'j' || last == 'ɣ' {
@@ -591,7 +596,7 @@ fn resolve(segs: &mut Vec<Seg>, ls: &[L]) {
             matches!(last, 'z') || ["ηλι", "γελι", "μπανι", "δικι"].iter().any(|p| lw.starts_with(p) && lw.chars().count() <= p.chars().count() + 3)
         } else if last == 'r' {
             // ψάρια, ζευγάρια, αγόρια glide; learned εκατομμύρια, κύρια, εργαστήρια keep the hiatus
-            k >= 2 && matches!(segs[k - 2].ph, "a" | "o" | "e") && segs[k - 2].acc
+            k >= 2 && matches!(segs[k - 2].ph, "a" | "o" | "e" | "u") && segs[k - 2].acc && !lw.starts_with("φρουρ")
         } else if last == 'v' {
             false // Εύβοια, ακρίβεια, σωσίβια
         } else {
@@ -929,6 +934,16 @@ pub fn symbol(c: char) -> Option<&'static str> {
 #[cfg(test)]
 mod tests {
     use super::{cardinal, word};
+
+    #[test]
+    fn synizesis_of_material_adjectives_and_aorists() {
+        for (w, p) in [
+            ("ασημένιος", "ˌasimˈeɲos"), ("καινούριος", "cenˈurjos"), ("αγκάλιασα", "aŋɡˈaʎasˌa"), ("γρίνιαξα", "ɣrˈiɲaksˌa"), ("αγγούρια", "aŋɡˈurja"),
+            ("οικογένεια", "ˌikojˈeniˌa"), ("αποζημιώνω", "ˌapozˌimiˈono"), ("μυώδης", "miˈoðis"), ("φρούρια", "frˈuriˌa"),
+        ] {
+            assert_eq!(word(w), p, "{w}");
+        }
+    }
 
     #[test]
     fn basics() {

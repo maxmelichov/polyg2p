@@ -1,0 +1,191 @@
+// Tuvan (standard, central), Cyrillic. Written from published descriptions:
+// en.wikipedia.org/wiki/Tuvan_language (Harrison 2001, Anderson & Harrison 1999, cited there).
+// Stops differ by aspiration at the start of a word (б д = p t, п т = pʰ tʰ) and by voice inside. Uvulars q ʁ χ in back
+// words, k ɣ x in front ones. ъ marks the low, creaky pitch accent (аът a̰t); it is not written in every word that has it.
+name = Tuvan
+alias = tuvinian tyv-ru
+script = Cyrl
+gold = tyv_cyrl_broad tyv_cyrl_narrow
+decimal = бүдүн
+minus = минус
+
+[classes]
+BV = а о у ы я ё ю
+FV = э е и ө ү
+L = а о у ы я ё ю э е и ө ү
+CC = б в г д ж з й к л м н ң п р с т ф х ц ч ш щ ъ ь
+R = ф ц щ
+
+[map]
+а > a
+аа > aː
+аъ > a̰
+б > b
+б > p / #_
+в > ʋ
+// a fricative after a vowel, a stop elsewhere
+г > ɡ
+г > ʁ / {BV}_ | {BV}ъ_
+г > ɣ / {FV}_ | {FV}ъ_
+г > ɢ / {CC}_{BV}
+д > d
+д > t / #_
+е > e
+е > je / #_ | {L}_ | [ъь]_
+ее > eː
+ё > jo
+ж > ʒ
+з > z
+и > i
+ии > iː
+иъ > ḭ
+й > j
+к > q / _{BV} | {BV}_~{L} | {BV}ъ_ | {BV}{CC}_~{L}
+к > k
+л > l
+м > m
+н > n
+ң > ŋ
+о > o
+оо > oː
+оъ > o̰
+ө > ø
+өө > øː
+өъ > ø̰
+п > p
+п > pʰ / #_
+р > ɾ
+с > s
+т > t
+т > tʰ / #_
+у > u
+уу > uː
+уъ > ṵ
+ү > y
+үү > yː
+үъ > y̰
+ф > f
+х > χ / _{BV} | {BV}_
+х > x
+ц > t͡s
+ч > t͡ʃ
+ш > ʃ
+щ > ʃː
+// a particle after a hyphen is not the start of a word: терең-дир
+- > 0
+ъ > 0
+ы > ɯ
+ыы > ɯː
+ыъ > ɯ̰
+ь > 0
+э > e
+ээ > eː
+эъ > ḛ
+ю > ju
+юу > juː
+я > ja
+яа > jaː
+
+[post]
+n > ŋ / _(ɡ|ɢ|k|q)
+
+[stress]
+mono = yes
+-3 / _{*}*t͡sija#
+final
+
+[clitics]
+болгаш биле
+
+[symbols]
+% = хуу
+& = болгаш
++ = плюс
+= = дең
+€ = евро
+$ = доллар
+£ = фунт
+₽ = рубль
+° = градус
+№ = номер
+
+[units]
+км = километр
+м = метр
+см = сантиметр
+мм = миллиметр
+кг = килограмм
+г = грамм
+л = литр
+га = гектар
+т = тонна
+
+[num]
+%cardinal
+0: тик
+1: бир
+2: ийи
+3: үш
+4: дөрт
+5: беш
+6: алды
+7: чеди
+8: сес
+9: тос
+10: он[ >>]
+20: чээрби[ >>]
+30: үжен[ >>]
+40: дөртен[ >>]
+50: бежен[ >>]
+60: алдан[ >>]
+70: чеден[ >>]
+80: сезен[ >>]
+90: тозан[ >>]
+100: чүс[ >>]
+200: << чүс[ >>]
+1000: муң[ >>]
+2000: << муң[ >>]
+1000000: << миллион[ >>]
+1000000000: << миллиард[ >>]
+1000000000000: << триллион[ >>]
+%ordinal
+0: тикки
+1: бирги
+2: ийиги
+3: үшкү
+4: дөрткү
+5: бешки
+6: алдыгы
+7: чедиги
+8: сески
+9: тоску
+10: онгу
+11: он >>
+20: чээрбиги
+21: чээрби >>
+30: үженги
+31: үжен >>
+40: дөртенги
+41: дөртен >>
+50: беженги
+51: бежен >>
+60: алдангы
+61: алдан >>
+70: чеденги
+71: чеден >>
+80: сезенги
+81: сезен >>
+90: тозангы
+91: тозан >>
+100: чүскү
+101: чүс >>
+200: <%cardinal< чүскү
+201: <%cardinal< чүс >>
+1000: муңгу
+1001: муң >>
+2000: <%cardinal< муңгу
+2001: <%cardinal< муң >>
+1000000: <%cardinal< миллионгу
+1000001: <%cardinal< миллион >>
+1000000000: <%cardinal< миллиардгы
+1000000001: <%cardinal< миллиард >>

@@ -1,0 +1,266 @@
+// Neapolitan, the speech of the city in the literary spelling.
+// Letter values written from general knowledge, no description opened; checked against the dev part of nap_latn_broad and
+// nap_latn_narrow. Number words: Omniglot "Neapolitan".
+// Unstressed final vowels are ə, unstressed e is ə and unstressed o is u; after a nasal p t c s z are voiced (tante tˈandə); s is ʃ
+// before p f c g b v m; single d is ɾ at the start and between vowels; infinitives in -are -ere -ire lose -re.
+// The quality of stressed e o is not written: ie and uo are je wo, e o are closed except where [final] opens them.
+name = Neapolitan
+alias = nap-it
+status = indicative
+script = Latn
+gold = nap_latn_broad nap_latn_narrow
+decimal = vìrgula
+minus = meno
+
+[classes]
+V = a e i o u j à è é ì ò ó ù â ê î ô û
+C = b c d f g h j k l m n p q r s t v x z
+F = i e ì è é ê î
+A = a o u e à ò ó ù è é ê ô â û
+B = a e i o u ɛ ɔ ə
+G = pː bː tː dː kː ɡː mː nː lː rː sː t͡sː t͡ʃː d͡ʒː
+K = p pː b bː t tː d dː k kː ɡ ɡː f fː v vː s sː z ʃ ʃː ʒ t͡s t͡sː d͡z d͡zː t͡ʃ t͡ʃː d͡ʒ d͡ʒː m mː n nː ŋ ɲ ɲː l lː ʎː r rː ɾ
+
+[map]
+a > a
+à > ˈa
+â > ˈa
+b > b
+bb > bː
+c > k
+cc > kː
+c > t͡ʃ / _{F}
+cc > t͡ʃː / _{F}
+ci > t͡ʃ / _{A}
+cci > t͡ʃː / _{A}
+ch > k
+cch > kː
+cq > kː
+d > d
+d > ɾ / #_{V} | {V}_{V}
+dd > dː
+e > e
+è > ˈɛ
+é > ˈe
+ê > ˈe
+f > f
+ff > fː
+g > ɡ
+g > ɣ / {V}_[aouàòù]
+gg > ɡː
+g > d͡ʒ / _{F}
+gg > d͡ʒː / _{F}
+gi > d͡ʒ / _{A}
+ggi > d͡ʒː / _{A}
+gh > ɡ
+ggh > ɡː
+gli > ʎː / _{V}
+gl > ʎː / _{F}
+gn > ɲː
+gn > ɲ / #_ | {C}_
+gu > ɡw / _{A}
+h > 0
+i > i
+i > j / {C}_{A} | {V}_{V}
+ì > ˈi
+î > ˈi
+j > j
+l > l
+ll > lː
+ll > l / #_
+m > m
+mm > mː
+mm > m / #_
+n > n
+nn > nː
+nn > n / #_
+o > o
+ò > ˈɔ
+ó > ˈo
+ô > ˈo
+p > p
+pp > pː
+pp > p / #_
+qu > kw
+r > r
+r > ɾ / {V}_{V}
+rr > rː
+s > s
+s > ʃ / _[cpfq]
+s > ʒ / _[bgvm]
+s > z / _[dnlr]
+ss > sː
+sc > ʃː / {V}_{F}
+sci > ʃː / {V}_{A}
+sc > ʃ / _{F}
+sci > ʃ / _{A}
+t > t
+tt > tː
+u > u
+u > w / {C}_[aoeòèéà]
+ù > ˈu
+v > v
+vv > vː
+x > ks
+y > j
+z > t͡s
+zz > t͡sː
+' > 0
+’ > 0
+
+[post]
+p > b / m_ | n_
+n > m / _[pbm]
+t > d / n_
+k > ɡ / n_
+t͡ʃ > d͡ʒ / n_
+t͡s > d͡z / n_
+s > d͡z / n_{B}
+n > ŋ / _[kɡ]
+n > ɱ / _[fv]
+n > ɲ / _d͡ʒ
+j > 0 / _j
+
+[stress]
+last (e|o) / {K}(j|w)_                      // ie, uo stand in stressed syllables only: miedeco, cuofano
+antepenult / _{K}+eɾ[eoa]#                  // chiudere, cammera
+antepenult / _{K}+e(k|t͡ʃ|n)[oaei]#          // dumeneca, jodece
+antepenult / _({K}{K}|{G})ul[oaei]#         // ammennula, arvulo (not fasulo)
+penult
+
+[final]
+aɾe > a / {B}{K}+j?ˈ_#                       // infinitives: parlare
+iɾe > i / {B}{K}+ˈ_#
+%o > %u / _{*}*ˈ{B}
+%e > %ə / _{*}*ˈ{B} | ˈ{B}{*}*_
+%o > %ə / ˈ{B}{*}*_
+%a > %ə / ˈ{B}{*}*_#
+%i > %ə / ˈ{B}{*}*_#
+%u > %ə / ˈ{B}{*}*_
+ˈe > ˈɛ / (#|{K})_(nd|d͡ʒː|rt|rd|rv|rː|st|tːə|lːa|lːə)
+ˈo > ˈɔ / (#|{K})_(tː|rt|rd|k|d͡ʒ|la|lə|j)
+
+[words]
+'o o
+'a a
+'e e
+'i i
+'u u
+'nu nu
+'na na
+'n n
+nu nu
+na na
+lu lu
+li li
+le le
+la la
+lo lo
+me me
+te te
+ce t͡ʃe
+ve ve
+se se
+ne ne
+che ke
+pe pe
+cu ku
+no nˈo
+napule nˈapulə
+otto ˈɔtːə
+una ˈunə
+prevete pɾˈɛvətə
+puteca putˈekə
+fecato fˈekətə
+addò adːˈo
+
+[clitics]
+'o 'a 'e o a e 'u 'i 'nu 'na nu na 'n 'nt' d' l' 'ncopp' 'int' cu pe se me te ce ve ne che ca lle lo la li le 'int'ô d'ô d'a d'e
+
+[num]
+0: zero
+1: uno
+2: duje
+3: tre
+4: quatto
+5: cinche
+6: seje
+7: sette
+8: otto
+9: nove
+10: diece
+11: ùnnece
+12: dùdece
+13: trìdece
+14: quattuòrdece
+15: quìnnece
+16: sìdece
+17: diciassette
+18: diciotto
+19: diciannove
+20: vinte
+21: vintuno
+22: vinti>>
+28: vintotto
+29: vinti>>
+30: trenta
+31: trentuno
+32: trenta>>
+38: trentotto
+39: trenta>>
+40: quaranta
+41: quarantuno
+42: quaranta>>
+48: quarantotto
+49: quaranta>>
+50: cinquanta
+51: cinquantuno
+52: cinquanta>>
+58: cinquantotto
+59: cinquanta>>
+60: sissanta
+61: sissantuno
+62: sissanta>>
+68: sissantotto
+69: sissanta>>
+70: sittanta
+71: sittantuno
+72: sittanta>>
+78: sittantotto
+79: sittanta>>
+80: uttanta
+81: uttantuno
+82: uttanta>>
+88: uttantotto
+89: uttanta>>
+90: nuvanta
+91: nuvantuno
+92: nuvanta>>
+98: nuvantotto
+99: nuvanta>>
+100: ciento[ >>]
+200: duiciento[ >>]
+300: treciento[ >>]
+400: quattuciento[ >>]
+500: cincuciento[ >>]
+600: seiciento[ >>]
+700: setteciento[ >>]
+800: ottociento[ >>]
+900: noveciento[ >>]
+1000: mille[ >>]
+2000: << mila[ >>]
+1000000: nu melione[ >>]
+2000000: << meliune[ >>]
+1000000000: nu meliardo[ >>]
+2000000000: << meliarde[ >>]
+
+[symbols]
+% = pe ciento
+& = e
++ = cchiù
+€ = euro
+$ = dollare
+£ = lire
+@ = chiocciola
+° = grade
+= = eguale a

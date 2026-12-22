@@ -1,0 +1,231 @@
+// Romansh: Rumantsch Grischun, the written standard of 1982, read letter by letter as in its school pronunciation.
+// Sources: Wikipedia "Romansh language" (it describes mainly Sursilvan); Omniglot (number words, the RG column). What is
+// special to Rumantsch Grischun is from general knowledge.
+// tg and ch before a o u are t͡ɕ, ch before e i is k, g before e i d͡ʑ, tsch t͡ʃ, gl ʎ and gn ɲ, z t͡s; s before a consonant is ʃ ʒ; final voiced
+// consonants lose their voice. sch between vowels is ʒ (it is ʃ in some words). Weak a is ɐ, weak e ə; e o are open under stress.
+// Stress: penult after a vowel, last after a consonant, but the weak endings -el -en -er -esch are not stressed.
+// Vowel length, automatic before r and voiced consonants, is not written. The five regional written languages are not modelled.
+name = Romansh
+alias = roh rm-ch rumantsch
+status = indicative
+script = Latn
+gold = wikt_rm
+decimal = comma
+minus = minus
+
+[classes]
+V = a e i o u ä ö ü é è à ê ï y ì ò ù
+C = b c d f g h j k l m n p q r s t v w x z
+F = e i é è ê ö ü ï ì
+A = a o u à ä ò ù
+D = b d g l m n r v
+K = p b t d k ɡ f v s z ʃ ʒ t͡s t͡ʃ t͡ɕ d͡ʑ m n ŋ ɲ ʎ l r h j w
+L = b d ɡ v z ʒ d͡ʑ
+T = p t k f s ʃ t͡ɕ
+
+[map]
+a > a
+à > ˈa
+ä > ɛ
+ai > aj
+au > aw
+b > b
+bb > b
+c > k
+c > t͡s / _{F}
+cc > k
+ch > t͡ɕ
+ch > k / _{F} | _{C} | _#
+ck > k
+d > d
+dd > d
+e > e
+é > ˈe
+ê > ˈe
+è > ˈɛ
+ei > ɛj
+eu > ɛw
+f > f
+ff > f
+g > ɡ
+g > d͡ʑ / _{F}
+gi > d͡ʑ / _{A}
+gg > ɡ
+ggi > d͡ʑ / _{A}
+gh > ɡ
+gl > ɡl
+gl > ʎ / _i | _ü | _# | _s#
+gli > ʎ / _[aeou]
+gn > ɲ
+gni > ɲ / _[aou]
+h > 0
+h > h / #_
+i > i
+i > j / {C}_[aou] | _eu
+ie > iə̯
+ie > jɛ / _nz | _nt
+ï > i
+ì > ˈi
+j > j
+k > k
+l > l
+ll > l
+m > m
+mm > m
+n > n
+nn > n
+o > ɔ
+ö > ø
+ò > ˈɔ
+p > p
+pp > p
+ph > f
+qu > kw
+r > r
+rr > r
+s > s
+s > z / {V}_{V}
+s > ʃ / _[ptqf] | _c{A} | _c{C}
+s > ʒ / _[bdgv] | #_[mnlr]
+ss > s
+sch > ʃ
+sch > ʒ / {V}_{V}
+s-ch > ʃt͡ɕ
+t > t
+tt > t
+tg > t͡ɕ
+tgi > t͡ɕ / _[aou]
+tsch > t͡ʃ
+tz > t͡s
+u > u
+u > w / {C}_[aeio] | [ao]_
+ü > y
+ù > ˈu
+v > v
+w > v
+x > ks
+y > i
+z > t͡s
+zz > t͡s
+' > 0
+
+[post]
+n > ŋ / _[kɡ]
+{L} > {T} / _# | _{T}
+{L} > {T} / _s#
+
+[stress]
+penult / _ə̯?{K}+[aeiouɔ]s?#
+penult / _{K}+an#                       // third plural: naschan, vegnan
+penult / _ə̯?{K}+e[lrn]s?#
+penult / _ə̯?{K}+eʃ#
+last
+
+[final]
+ˈe > ˈɛ / _{K}
+%a > %ɐ
+%e > %ə
+
+[words]
+e e
+ed ed
+è ˈɛ
+jau jˈaw
+tge t͡ɕe
+che ke
+betg bˈet͡ɕ
+naschan nˈaʃən
+nascher nˈaʃər
+lia lˈiɐ
+naschì nɐʃˈi
+crescher krˈɛʃər
+creschì krəʃˈi
+enconuscher ənkɔnˈuʃər
+uman umˈan
+grischun ɡriʒˈun
+lieu ljˈɛw
+
+[clitics]
+il la ils las in ina da dal dals dad en cun per che ch' e ed a al als ma sa ta ans as es tar sin sur
+
+[num]
+0: nulla
+1: in
+2: dus
+3: trais
+4: quatter
+5: tschintg
+6: sis
+7: set
+8: otg
+9: nov
+10: diesch
+11: indesch
+12: dudesch
+13: tredesch
+14: quattordesch
+15: quindesch
+16: sedesch
+17: deschset
+18: deschdotg
+19: deschnov
+20: ventg
+21: ventgin
+22: ventga>>
+28: ventgotg
+29: ventga>>
+30: trenta
+31: trentin
+32: trenta>>
+38: trentotg
+39: trenta>>
+40: quaranta
+41: quarantin
+42: quaranta>>
+48: quarantotg
+49: quaranta>>
+50: tschuncanta
+51: tschuncantin
+52: tschuncanta>>
+58: tschuncantotg
+59: tschuncanta>>
+60: sessanta
+61: sessantin
+62: sessanta>>
+68: sessantotg
+69: sessanta>>
+70: settanta
+71: settantin
+72: settanta>>
+78: settantotg
+79: settanta>>
+80: otganta
+81: otgantin
+82: otganta>>
+88: otgantotg
+89: otganta>>
+90: novanta
+91: novantin
+92: novanta>>
+98: novantotg
+99: novanta>>
+100: tschient[ >>]
+200: duatschient[ >>]
+300: traitschient[ >>]
+400: << tschient[ >>]
+1000: milli[ >>]
+2000: duamilli[ >>]
+3000: traimilli[ >>]
+4000: << milli[ >>]
+1000000: in milliun[ >>]
+2000000: << milliuns[ >>]
+1000000000: ina milliarda[ >>]
+2000000000: duas milliardas[ >>]
+3000000000: << milliardas[ >>]
+
+[symbols]
+% = pertschient
+& = e
++ = plus
+€ = euros
+$ = dollars

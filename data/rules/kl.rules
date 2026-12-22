@@ -1,0 +1,190 @@
+// Kalaallisut (West Greenlandic, Nuuk), spelling of 1973. The surface reading: vowels before uvulars are [ɑ ɜ ɔ], a cluster
+// with r is a long consonant (arpoq [ɑppɔq]), ll is [ɬɬ], t before i is [t͡s], b d g of loans are [p t k].
+// No stress accent: heavy syllables sound prominent, nothing is marked.
+// Sources: Wikipedia "Greenlandic phonology" (after Rischel 1974, Fortescue 1984, Bjørnum 2003, Hagerup 2011); CLDR rbnf
+// (numbers, Unicode licence).
+name = Kalaallisut
+alias = kal
+script = Latn
+gold = kal_latn_narrow
+decimal = komma
+minus = minus
+
+[classes]
+v = a e i o u y æ ø å
+c = b c d f g h j k l m n p q r s t v w x z
+T = s t l n
+
+[pre]
+// spelling of before 1973
+ĸ > q
+á > aa
+é > ee
+í > ii
+ó > oo
+ú > uu
+â > aa
+î > ii
+û > uu
+ê > ee
+ô > oo
+rng > rnng
+w > v
+x > ks
+z > s
+c > k
+
+[map]
+a > ə
+a > ɑ / _[qr]
+a > a / #_ | _#
+aa > əː
+aa > ɑː / _[qr]
+aa > aː / #_
+i > ɪ
+i > y / _[pbm]
+i > i / #_
+ii > ɪː
+ii > yː / _[pbm]
+ii > iː / #_
+i > ɜ / _[qr]
+ii > ɜː / _[qr]
+e > ɜ
+ee > ɜː
+o > ɔ
+oo > ɔː
+u > ʊ
+u > uʷ / #_[aei]
+u > ʊʷ / _[aei]
+u > u / #_
+u > ʊ / {T}_ng
+u > ʉ / {T}_{T}
+uvo > ʊʷ ɔ
+uuvo > ʊː ʷ ɔ
+uu > ʊː
+uu > uː / #_
+uu > ʊː / {T}_ng
+uu > ʉː / {T}_{T}
+y > y
+ø > ø
+æ > æ
+å > ɔ
+b > p
+bb > p p
+d > t
+dd > t t
+f > f
+ff > f f
+rf > f f / {v}_
+g > ɣ
+g > k / #_
+gg > x x
+gg > ç ç / i_
+h > h
+j > j
+k > k
+kk > k k
+l > l
+ll > ɬ ɬ
+rl > ɬ ɬ / {v}_
+m > m
+mm > m m
+rm > m m / {v}_
+n > n
+nn > n n
+rn > n n / {v}_
+ng > ŋ
+nng > ŋ ŋ
+rnng > ŋ ŋ / {v}_
+n > ŋ / _k
+p > p
+pp > p p
+rp > p p / {v}_
+rk > k k / {v}_
+rb > p p / {v}_
+q > q
+qq > q q
+r > ʁ
+rr > χ χ
+s > s
+ss > s s
+rs > s s / {v}_
+t > t
+t > t͡s / _i
+tt > t t
+tt > t t͡s / _i
+rt > t t͡s / {v}_i
+rt > t t / {v}_
+ts > t t͡s
+rts > t t͡s / {v}_
+v > v
+vv > f f
+rv > f f / {v}_
+rj > j j / {v}_
+rg > x x / {v}_
+
+[stress]
+none
+
+[num]
+%main
+0: =%card=
+%times
+1: ataaseq
+2: marlunnik
+3: pingasunik
+4: sisamanik
+5: tallimanik
+6: arfinilinnik
+7: arfineq-marlunnik
+8: arfineq-pingasunik
+9: arfineq-sisamanik
+10: qulinik
+11: aqqanilinik
+12: aqqaneq-marlunnik
+13: aqqaneq-pingasunik
+14: aqqaneq-sisamanik
+15: aqqaneq-tallimanik
+16: arfersanilinnik
+17: arfersaneq-marlunnik
+18: arfersaneq-pingasunik
+19: arfersaneq-sisamanik
+20: <%times< qulillit[ >>]
+100: uutritit[ >>]
+200: <%times< uutritillit[ >>]
+%card
+0: nuulu
+1: ataaseq
+2: marluk
+3: pingasut
+4: sisamat
+5: tallimat
+6: arfinillit
+7: arfineq-marluk
+8: arfineq-pingasut
+9: arfineq-sisamat
+10: qulit
+11: aqqanilit
+12: aqqaneq-marluk
+13: aqqaneq-pingasut
+14: aqqaneq-sisamat
+15: aqqaneq-tallimat
+16: arfersanillit
+17: arfersaneq-marluk
+18: arfersaneq-pingasut
+19: arfersaneq-sisamat
+20: <%times< qulillit[ >>]
+100: uutritit[ >>]
+200: <%times< uutritillit[ >>]
+1000: tuusintit[ >>]
+2000: <%times< tuusintillit[ >>]
+1000000: millionit[ >>]
+2000000: <%times< millionillit[ >>]
+1000000000: milliardit[ >>]
+2000000000: <%times< milliardillit[ >>]
+
+[symbols]
+% = procenti
++ = plus
+€ = euro
+$ = dollari

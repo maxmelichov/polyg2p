@@ -1,0 +1,170 @@
+// Old High German (East Franconian and Upper German of the 9th century, normalised or manuscript spelling).
+// Letter values and number words written from general knowledge, no source opened; checked against the dev part of
+// goh_latn_broad and wikt_goh.
+// What the spelling does not show, and what this file does:
+// - length: editions mark it (ā â), manuscripts do not. Unmarked vowels are short, except in the monosyllables and
+//   endings that are always long (mīn, dīn, sīn, sō, dō, hūs, ūf, -līh, -ōn) and the e of dēr is not one of them
+// - ë and e: e is [e] before an i or j of the next syllable (umlaut) and [ɛ] elsewhere
+// - z zz is [s] after a vowel (wazzar, daz) and [ts] at the start and after a consonant (zīt, holz)
+// - ch is [kx] at the start of a word (Upper German) and [x] elsewhere; h is [x] before a consonant and at the end
+name = Old High German
+alias = old-high-german
+script = Latn
+gold = goh_latn_broad wikt_goh
+minus = min
+
+[classes]
+V = a e i o u y ā ē ī ō ū ë
+C = b c d f g h j k l m n p q r s t þ v w x z
+PV = a aː e ɛ eː i iː o oː u uː ə
+PC = b k t͡s x k͡x d ð θ ɡ f h j l m n ŋ p p͡f r s t w v z
+
+[pre]
+[âáæ] > ā
+[êé] > ē
+[îí] > ī
+[ôó] > ō
+[ûú] > ū
+[äę] > e
+ö > o
+ü > u
+[ȥʒ] > z
+uu > w
+vu > w
+ck > kk
+
+[map]
+a > a
+a > a / #(w|d|th|h|b)_z#
+a > aː / #g_nt?# | #st_nt?# | #(r|t|sl|j|w|br|h|fr|str|st|gir|git)_(t|r|f|z|h)(a|i|es|e|um|o)?#  | #_n# | bl_o | gr_o
+ā > aː
+b > b
+c > k
+c > t s / _[eiī]
+ch > x
+ch > k͡x / #_ | n_ | r_ | l_
+cch > k x
+kh > k͡x
+khh > k x
+d > d
+dh > ð
+e > ɛ
+e > eː / #_w
+e > e / _{C}+[ijī]
+// ē from ai before r h w and at the end: ēra, ēwa, sēo, wēwurt; gēn, stēn
+e > eː / #_(ra|re|ro|r#|wa|wi|we) | #m_r | #l_r | _w | #(s|h|sn|kl)_o | #(g|st)_nt?#
+// prefixes of late texts
+e > ə / #(g|b|z)_{C}+{V}{C}*{V}
+e > e / {V}{C}+_
+ē > eː
+ei > e i̯
+ë > ɛ
+f > f
+g > ɡ
+gg > ɡ ɡ
+h > h
+h > x / {V}_{C} | {V}_#
+hh > x x
+hh > x / [āēīōū]_ | #(r|l)i_
+ch > x x / {V}_{V}
+ch > x / [āēīōū]_{V} | [ieou][aeou]_{V} | #(r|l)i_{V} | ou_
+i > i
+// mīn dīn sīn, zīt, wīb, līb, rīhhi, wīs, wīz, drī, the ending -līh and -īg of ēwīg, the abstracts in -ī
+i > i / ew_g
+i > iː / #(m|d|s|th|w)_n(er|az|iu|an|es|emo|a|e|o)?# | #(z|w|l|str|wr|n)_[tbdpz](es|e|a|o|um|i|in|an)?# | #r_(hh|ch) | #dr_# | #s_# | #l_hh | #b_# | #(is|w)_n# | {V}{C}+l_(h|hh|ch){V}*{C}*# | #f_ant
+ī > iː
+ie > i ə̯
+io > i o̯
+iu > i u̯
+ia > i a̯
+iw > i u̯ w
+iw > i w / #g_
+ae > e i̯
+j > j
+k > k
+l > l
+m > m
+n > n
+ng > ŋ ɡ
+nk > ŋ k
+o > o
+// ō from au before h and dentals, in the frequent stems; the verbs in -ōn; the ending -ōno
+o > oː / #_(ra|re|ru|st) | #(bl|r|t|n|gr|st|l|h|sc|kr|br|fr)_(t|d|z|h|n|s|zz)(es|e|a|o|i|um|er)?# | #(s|d|z|fr)_# | {V}{C}+_nt?# | {V}{C}+_(no|n|ta|tun)# | #(gi)?h_r | #b_n
+ō > oː
+ou > o u̯
+p > p
+pf > p͡f
+ph > p͡f / #_ | m_
+ph > f
+pph > p͡f
+q > k
+qu > k w
+r > r
+s > s
+sc > s k
+sch > s k
+t > t
+th > d
+th > θ / #_
+þ > θ
+u > u
+u > uː / #_(f|z)# | #_(f|z){C} | #(h|l|br|tr|kr|r|m)_[stmr](es|e|i|a|o)?# | #(d|th|t)_sunt
+ū > uː
+uo > u o̯
+ua > u a̯
+v > f
+w > w
+x > k s
+y > i
+z > t͡s
+z > t͡s / _ug | _ehan | _og
+z > s / {V}_{V} | {V}_#
+zz > s s
+zz > t t͡s / _j | #(n|s|sc|h|l)[aeiu]_
+z > t͡s / _ug | _ehan | _og
+tz > t͡s
+
+[stress]
+2 / #(ɡɛ|ɡi|ɡa|ɡə|bi|bə|fir|far|fər|ir|ar|t͡si|int){PC}+_
+initial
+
+[clitics]
+inti in zi ze za ni ne diu daz den der dër dia thaz thie thiu ther
+
+[num]
+0: niowiht
+1: ein
+2: zwei
+3: drī
+4: fior
+5: fimf
+6: sehs
+7: sibun
+8: ahto
+9: niun
+10: zehan
+11: einlif
+12: zwelif
+13: drīzehan
+14: fiorzehan
+15: fimfzehan
+16: sehszehan
+17: sibunzehan
+18: ahtozehan
+19: niunzehan
+20: [>> inti ]zweinzug
+30: [>> inti ]drīzug
+40: [>> inti ]fiorzug
+50: [>> inti ]fimfzug
+60: [>> inti ]sehszug
+70: [>> inti ]sibunzug
+80: [>> inti ]ahtozug
+90: [>> inti ]niunzug
+100: hunt[ inti >>]
+200: << hunt[ inti >>]
+1000: dūsunt[ inti >>]
+2000: << dūsunt[ inti >>]
+
+[symbols]
+& = inti
++ = inti

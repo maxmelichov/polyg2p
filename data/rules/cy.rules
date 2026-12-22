@@ -1,0 +1,364 @@
+// Welsh, northern standard: u and "clear" y are ɨ, au ae eu oe wy end in ɨ̯, only the stressed vowel of a one-syllable
+// word (or of a stressed last syllable) is long.
+// Letter values written from general knowledge, no source opened; checked against the dev part of cym_latn_nw_broad.
+// The formal reading is written: -au aɨ̯ (spoken a or ɛ), -ai -aid -ain with ai̯, final -f sounds.
+// What the spelling does not show: wy as a diphthong (mwyn ʊɨ̯) or w + y (gwyn wɨ): by its place and by a list.
+name = Welsh
+alias = cym wel cy-gb cy-north
+script = Latn
+gold = cym_latn_nw_broad
+decimal = pwynt
+minus = minws
+
+[classes]
+V = a e i o u w y â ê î ô û ŵ ŷ á é í ó ú à è ì ò ù ẁ ä ë ï ö ü ɨ ʉ
+C = b c d f g h j k l m n p q r s t v x z
+// short and long phones; ə has no long partner
+SV = a ɛ ɪ ɔ ʊ ɨ
+LV = aː eː iː oː uː ɨː
+CW = b c d f g h j k l m n p q r s t v x z w ẇ i
+SA = a ɛ
+LA = aː eː
+V2 = a ɛ ɪ ɔ ʊ ɨ
+K = b d ɡ p t k v f θ ð s z ʃ χ h l r ɬ r̥ m n ŋ m̥ n̥ ŋ̥ j w t͡ʃ d͡ʒ
+G = i̯ u̯ ɨ̯
+
+[pre]
+' > 0
+’ > 0
+ẃ > ŵ
+ẁ > w
+// wy is w + y (gwyn, arwyr, celwydd) or the diphthong ʊɨ̯ (mwyn, caredigrwydd); ω is the diphthong, ẇ the consonant
+gwybo > gʊbo
+gwyb > gẇyb
+gwy > gω / #_a | #_dda
+w > ẇ / g_y | {V}{C}+_yr# | {V}{C}*(n|ch|r|dd|d|t|s)_yn# | {V}{C}*(l|g|t|b)_ydd#
+w > ẇ / {C}_yr(iaeth|es) | #_y(dd|lia|bod|n|ch|dr|ll|m|r|s) | #ch_yrn# | #cg?_ymp
+w > ẇ / {V}[nmsr]_ydd | #an_yb | #ar_yn | #gwrth_yn | ch_y(dd|s|r|th){C}*{V}
+wy > ω / {C}_ | #_
+// y: clear [ɨ] in the last syllable, written ʉ here, obscure [ə] before it
+// clear in the first part of a compound and in Greek words
+y > ʉ / #ll?_s(e|f|t) | #t_dd | #gẇ_(n[aefgst]|rdd) | #s_(mb|st|nag|nap|nth) | #pol_ | #h_dr[ao] | l_mff | #cr_(pt|sal) | #p_ra
+y > ʉ / _{C}*# | _w# | ẇ_(dd|l|m|bo|s) | #(rh|r|b|f)_w | r_wi | _wio
+// one-syllable words: long first part of ae oe wy, and long i u before one l n r
+ae > âe / #{CW}*_{C}*#
+oe > ôe / #{CW}*_{C}*#
+ω > ŵy / #{C}*_{C}*#
+i > î / #{C}*w?_[lnr]#
+u > û / #{C}*_[lnr]#
+// gwneud, wnaeth, gwnes: no w
+w > 0 / #g?_neu
+wryw > wrʉw
+iwy > iwʉ
+// Caer- in place names keeps the open vowel
+caer > käer / #_
+gaer > gäer / #_
+chaer > chäer / #n?g?_
+rhy > rhʉ / #_#
+
+[map]
+a > a
+b > b
+c > k
+ch > χ
+d > d
+dd > ð
+e > ɛ
+f > v
+ff > f
+g > ɡ
+ng > ŋ
+ngc > ŋ k
+nc > ŋ k
+h > h
+i > ɪ
+i > iː / #{C}+_[aeo]{C}*#
+i > ɪ / #d_[aeou] | #dd_[aeou]
+i > j / _{V}
+j > d͡ʒ
+k > k
+l > l
+ll > ɬ
+m > m
+mh > m̥ / #_
+n > n
+nh > n̥ / #_
+ngh > ŋ̥ / #_
+ngh > ŋ h
+ng > n ɡ / #(l|ll)a_ | huna_ | cef_
+ng > ŋ ɡ / {V}_[lw]
+nn > n
+mm > m
+o > ɔ
+p > p
+ph > f
+q > k
+r > r
+rh > r̥ / #_ | n_
+rh > r h
+nhr > n r̥
+nhr > n̥ r / #_
+rr > r
+s > s
+ss > s
+sh > ʃ
+si > ʃ / _{V}
+t > t
+tt > t
+th > θ
+ts > t s
+ts > t͡ʃ / #_ | _#
+tsh > t͡ʃ
+tsi > t͡ʃ / _{V}
+u > ɨ
+v > v
+w > ʊ
+w > ʊ / g_[rl]w# | g_ryw
+w > w / _{V} | #_[lr]{V} | g_[lrn]{V}
+ω > ʊ ɨ̯
+ẇ > w
+x > k s
+y > ə
+ʉ > ɨ
+ʊ > ʊ
+z > z
+// diphthongs
+ae > ɛ ɨ̯
+ae > a ɨ̯ / _{C}*#
+äe > a ɨ̯
+ai > a i̯
+au > a ɨ̯
+aw > a u̯
+ei > ɛ i̯
+eu > ɛ ɨ̯
+ey > ɛ ɨ̯
+eʉ > ɛ ɨ̯
+ew > ɛ u̯
+iw > ɪ u̯
+iw > j ʊ / _(n|ch|m|r)#
+siw > ʃ ʊ / _(n|ch|m|r)#
+oe > ɔ ɨ̯
+oi > ɔ i̯
+ou > ɔ ɨ̯
+ow > ɔ u̯
+oyw > ɔ ɨ̯ u̯
+oʉw > ɔ ɨ̯ u̯
+uw > ɨ u̯
+yw > ə u̯
+ʉw > ɨ u̯
+// accents: length, or the stress of the last syllable
+â > ˈaː
+ê > ˈeː
+î > ˈiː
+ô > ˈoː
+û > ˈɨː
+ŵ > ˈuː
+ŷ > ˈɨː
+âe > ˈaː ɨ̯
+ôe > ˈoː ɨ̯
+ŵy > ˈuː ɨ̯
+áu > ˈa ɨ̯
+ái > ˈa i̯
+á > ˈa
+é > ˈɛ
+í > ˈɪ
+ó > ˈɔ
+ú > ˈɨ
+à > ˈa
+è > ˈɛ
+ì > ˈɪ
+ò > ˈɔ
+ï > iː
+ë > ɛ
+ö > ɔ
+ä > a
+ü > ɨ
+
+[post]
+ɛ > e / _{G}
+ɔ > o / _u̯
+
+[stress]
+// verbs in -hau (glanhau) have it on the last syllable
+-1 / h_ɨ̯#
+-1 / [l r n ð]h_d#
+-1 / [l r n ð]h_v#
+penult
+
+[final]
+// a stressed vowel before another one
+ˈ{SV} > ˈ{LV} / _{V2}
+// tew, llaw
+ˈ{SA} > ˈ{LA} / #{K}*_u̯#
+// one-syllable words: long before b d g f dd th ch s and at the end, and before ll t, s g
+ˈ{SV} > ˈ{LV} / #{K}*_# | _[b d ɡ v ð θ χ s f]# | #{K}*_(ɬ t|s ɡ)#
+
+[clitics]
+ag nag y yr yn ys o'r i'r a'r i'n o'n a'n a'i i'w a'u o'i o'u i'ch o'ch a'ch 'r 'n 'i 'u fy dy a ac o i ar am at er ei ein eich eu na nac mai neu
+
+[words]
+// obscure y in words of one syllable
+syr sˈər
+nyrs nˈərs
+myn mˈən
+hyd hˈɨːd
+// stress on the last syllable: yn + word, contracted -aeg
+cymraeg kəmrˈaːɨ̯ɡ
+gymraeg ɡəmrˈaːɨ̯ɡ
+ymlaen əmlˈaːɨ̯n
+ymhen əmhˈɛn
+ymhell əmhˈɛɬ
+ymhlith əmhlˈiːθ
+ynghyd əŋhˈɨːd
+ynghylch əŋhˈɨlχ
+ynglŷn əŋlˈɨːn
+erioed ɛrjˈoːɨ̯d
+paham pahˈam
+gerllaw ɡɛrɬˈau̯
+heb hˈɛb
+nid nˈɪd
+os ˈɔs
+dros drˈɔs
+tros trˈɔs
+ag aɡ
+nag naɡ
+o'r ɔr
+i'r iːr
+a'r ar
+i'n iːn
+o'n ɔn
+a'n an
+a'i ai̯
+i'w iːu̯
+a'u aɨ̯
+o'i ɔi̯
+o'u ɔɨ̯
+i'ch iːχ
+o'ch ɔχ
+a'ch aχ
+'r r
+'n n
+'i i
+'u ɨ
+heblaw hɛblˈau̯
+prynhawn prənhˈau̯n
+// long vowel against the rule
+hen hˈeːn
+dyn dˈɨːn
+ddyn ðˈɨːn
+yw ˈɨu̯
+ac ak
+y ə
+yr ər
+yn ən
+ys əs
+ym əm
+yng əŋ
+fy və
+dy də
+nac nak
+i iː
+ei i
+eu i
+ein ən
+eich əχ
+eisiau ˈei̯ʃaɨ̯
+
+[num]
+%m
+0: dim
+1: un
+2: dau
+3: tri
+4: pedwar
+5: pump
+6: chwech
+7: saith
+8: wyth
+9: naw
+10: un deg[ >>]
+20: dau ddeg[ >>]
+30: tri deg[ >>]
+40: pedwar deg[ >>]
+50: pum deg[ >>]
+60: chwe deg[ >>]
+70: saith deg[ >>]
+80: wyth deg[ >>]
+90: naw deg[ >>]
+100: cant[ >>]
+200: dau gant[ >>]
+300: tri chant[ >>]
+400: pedwar cant[ >>]
+500: pum cant[ >>]
+600: chwe chant[ >>]
+700: saith cant[ >>]
+800: wyth cant[ >>]
+900: naw cant[ >>]
+1000: mil[ >>]
+2000: dwy fil[ >>]
+3000: tair mil[ >>]
+4000: pedair mil[ >>]
+5000: <%b< mil[ >>]
+1000000: miliwn[ >>]
+2000000: dwy filiwn[ >>]
+3000000: <%b< miliwn[ >>]
+1000000000: biliwn[ >>]
+2000000000: <%b< biliwn[ >>]
+// before a noun
+%b
+1: un
+2: dwy
+3: tair
+4: pedair
+5: pum
+6: chwe
+7: saith
+8: wyth
+9: naw
+10: deg
+11: =%m=
+
+[symbols]
+% = y cant
+& = a
++ = plws
+€ = ewro
+$ = doler
+£ = punt
+° = gradd
+= = yn hafal i
+@ = at
+
+[abbrev]
+e.e = er enghraifft
+h.y = hynny yw
+ayyb = ac yn y blaen
+dr = doctor
+
+[letters]
+a = aː
+b = biː
+c = ɛk
+d = diː
+e = eː
+f = ɛv
+g = ɛɡ
+h = aɨ̯t͡ʃ
+i = iː
+j = d͡ʒeː
+k = keː
+l = ɛl
+m = ɛm
+n = ɛn
+o = oː
+p = piː
+q = kɨu̯
+r = ɛr
+s = ɛs
+t = tiː
+u = ɨː
+v = viː
+w = uː
+x = ɛks
+y = əː
+z = zɛd

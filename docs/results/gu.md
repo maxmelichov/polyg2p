@@ -11,6 +11,18 @@ Rules only (`src/gu.rs`; Brahmic decoder `src/indic.rs`, segment / stress code o
 * `ં` is the homorganic nasal before a stop (`ɲ` before a palatal), a nasalised vowel elsewhere; geminate
   aspirates lose the aspiration on the first half.
 
+## 2026-12-22: compounds, nasal vowels
+
+The last element of a compound starts afresh (`નગર ખબર પતિ ગણિત વતી કથા સભા પણું પણી મરો જગત`: `ગાંધીનગર ɡandʰinəɡəɾ`), a final CəCV element keeps its schwa as in
+Hindi but not the suffixes `-વું -ડું -ડો -ડી` (`કરડવું kəɾəɽʋũ`), and `ં` after a long vowel before a voiceless stop is a nasal vowel (`પાંચ pãc`) but for the learned
+words in `-ાંત-` (`શાંતિ`).
+
+| set | before | after | espeak-ng |
+|---|---|---|---|
+| Wiktionary, all 4 086 (tuned on) | 90.0% | 91.8% | 65.8% |
+
+`tools/collapse_gu.py` writes the aspiration of a vowel as `h`; old and new numbers use it. No independent list with an open licence was found.
+
 ## Accuracy vs Wiktionary (WikiPron `guj_gujr_broad.tsv`, 4 086 words after the letters-only filter)
 
 `tools/collapse_gu.py` is the Hindi collapse (length, `ɑ/a`, `ʌ/ə`, `ɪ/i`, `ʊ/u`, `h/ɦ`, `c/tʃ`, `ɟ/dʒ`, r-sounds, aspirate
@@ -18,8 +30,8 @@ spelling `ʰ/ʱ`; keeps aspiration, nasal vowels, retroflexes).
 
 | set | word acc | PER |
 |---|---|---|
-| all gold words, uniform | 83.7% | 3.4% |
-| espeak-ng | 64.6% | 7.9% |
+| all gold words, uniform | 91.8% | 1.6% |
+| espeak-ng | 65.8% | 7.6% |
 
 No Gujarati frequency list in wordfreq, so no frequency-weighted number. Rules tuned on this list (the
 final-cluster and flap rules were chosen by measuring); no held-out split.

@@ -55,10 +55,10 @@ impl Entry {
     }
 }
 
-/// Every rule-file language, ordered by code.
-pub fn all() -> &'static [Entry] {
-    static ALL: OnceLock<Vec<Entry>> = OnceLock::new();
-    ALL.get_or_init(|| {
+/// Code and text of every rule file: the built-in ones, replaced or joined by those of `POLYG2P_RULES`.
+fn all_sources() -> &'static [(&'static str, &'static str)] {
+    static SRC: OnceLock<Vec<(&'static str, &'static str)>> = OnceLock::new();
+    SRC.get_or_init(|| {
         let mut v: Vec<(&'static str, &'static str)> = FILES.to_vec();
         if let Some(dir) = std::env::var_os("POLYG2P_RULES").filter(|d| !d.is_empty()) {
             for f in std::fs::read_dir(&dir).into_iter().flatten().flatten().map(|e| e.path()) {
@@ -73,8 +73,14 @@ pub fn all() -> &'static [Entry] {
             }
         }
         v.sort_by_key(|(c, _)| *c);
-        v.into_iter().map(|(c, s)| Entry::new(c, s)).collect()
+        v
     })
+}
+
+/// Every rule-file language, ordered by code.
+pub fn all() -> &'static [Entry] {
+    static ALL: OnceLock<Vec<Entry>> = OnceLock::new();
+    ALL.get_or_init(|| all_sources().iter().map(|&(c, s)| Entry::new(c, s)).collect())
 }
 
 /// The index in [`all`] of a code or alias (lower case).
@@ -116,6 +122,8 @@ enum El {
     Kind(char),
     Bound,
     Not(Box<El>),
+    /// one of several patterns (contexts)
+    Alt(Vec<Vec<El>>),
     Rep(Box<El>, usize, usize),
 }
 
@@ -192,6 +200,8 @@ pub struct Rules {
     pub minus: Option<&'static str>,
     pub comma_thousands: bool,
     pub letters: Option<&'static [&'static str; 26]>,
+    /// the letters `[pre]` and `[map]` read
+    known: HashSet<U>,
 }
 
 struct NumRule {
@@ -277,6 +287,8 @@ struct Parser {
     r: Rules,
     /// in `[text]`: capitals and spaces are kept
     raw: bool,
+    /// capitals that `[pre]` writes
+    marks: HashSet<char>,
     /// class name -> members as written
     classes: HashMap<String, Vec<String>>,
 }
@@ -303,7 +315,7 @@ impl Parser {
         } else {
             // words are lower case when the rules see them
             let s: String = s.nfc().filter(|c| !c.is_whitespace()).collect();
-            let s = if self.raw { s } else { self.r.lower(&s) };
+            let s = if self.raw { s } else { s.chars().map(|c| if self.marks.contains(&c) { c.to_string() } else { self.r.lower(&c.to_string()) }).collect() };
             if self.r.jamo { jamo(&s).chars().map(|c| c as u32).collect() } else { s.nfc().map(|c| c as u32).collect() }
         }
     }
@@ -378,18 +390,40 @@ impl Parser {
                     self.class_el(m, phon, req)
                 }
                 '(' => {
-                    let e = cs[i..].iter().position(|&c| c == ')').ok_or("missing )")? + i;
-                    let body: String = cs[i + 1..e].iter().collect();
-                    i = e + 1;
-                    let mut m: Vec<String> = Vec::new();
-                    for p in body.split('|') {
-                        let p = p.trim();
-                        match p.strip_prefix('{').and_then(|p| p.strip_suffix('}')) {
-                            Some(n) if !n.contains('{') => m.extend(self.members(n)?),
-                            _ => m.push(p.to_string()),
+                    // the alternatives, split at the bars outside inner brackets
+                    let (mut depth, mut parts, mut from) = (1, Vec::new(), i + 1);
+                    let mut e = i + 1;
+                    while depth > 0 {
+                        match *cs.get(e).ok_or("missing )")? {
+                            '\\' => e += 1,
+                            '(' => depth += 1,
+                            ')' => depth -= 1,
+                            _ => {}
                         }
+                        if depth == 0 || depth == 1 && cs.get(e) == Some(&'|') && cs[e - 1] != '\\' {
+                            parts.push(cs[from..e].iter().collect::<String>().trim().to_string());
+                            from = e + 1;
+                        }
+                        e += 1;
                     }
-                    self.class_el(m, phon, req)
+                    i = e;
+                    let class = |p: &str| p.strip_prefix('{').and_then(|p| p.strip_suffix('}')).filter(|n| !n.contains(['{', '*']) && (phon || !matches!(*n, "letter" | "digit" | "space"))).map(str::to_string);
+                    let nested = |p: &String| class(p).is_none() && (p.is_empty() || p.contains(['{', '[', '(', '#', '~', '*', '+', '?', '\\']) || phon && p.contains(['ˈ', 'ˌ', '%']));
+                    if parts.iter().any(nested) {
+                        if req != Req::Any {
+                            return Err("a stress mark before a group of patterns: write it inside the group".into());
+                        }
+                        El::Alt(parts.iter().map(|p| self.pattern(p, phon)).collect::<Result<_, _>>()?)
+                    } else {
+                        let mut m: Vec<String> = Vec::new();
+                        for p in parts {
+                            match class(&p) {
+                                Some(n) => m.extend(self.members(&n)?),
+                                None => m.push(p),
+                            }
+                        }
+                        self.class_el(m, phon, req)
+                    }
                 }
                 '}' | ']' | ')' | '|' | '*' | '+' | '?' => return Err(format!("unexpected {c}")),
                 _ => {
@@ -477,7 +511,7 @@ impl Parser {
         for p in parts {
             let (l, r) = p.split_once('_').ok_or("a context needs a _")?;
             let mut l = self.pattern(l, phon)?;
-            l.reverse();
+            reverse(&mut l);
             out.push((l, self.pattern(r, phon)?));
         }
         Ok(out)
@@ -502,6 +536,9 @@ impl Parser {
         let lhs = if lhs.trim() == "0" { vec![] } else { self.pattern(lhs, phon_in)? };
         if lhs.iter().any(|e| matches!(e, El::Bound | El::Not(_))) {
             return Err("# and ~ belong in the context, not on the left side".into());
+        }
+        if lhs.iter().any(|e| matches!(e, El::Alt(_))) {
+            return Err("on the left side ( | ) takes plain sequences and whole {CLASSES} only".into());
         }
         let ctx = match ctx {
             Some(c) => self.contexts(c, phon_in)?,
@@ -600,30 +637,43 @@ impl Rules {
     /// Compile a rule file; bad lines are left out and listed.
     pub fn parse(src: &'static str) -> (Rules, Vec<String>) {
         let mut errs = Vec::new();
-        let mut p = Parser { r: Rules { decimal: "", num_main: "", ..Default::default() }, raw: false, classes: HashMap::new() };
+        let mut p = Parser { r: Rules { decimal: "", num_main: "", ..Default::default() }, raw: false, marks: HashSet::new(), classes: HashMap::new() };
         let own: Vec<(usize, &'static str)> = src.lines().map(strip_comment).enumerate().map(|(i, l)| (i + 1, l)).filter(|(_, l)| !l.is_empty()).collect();
-        // `include = xx`: the lines of another file first; its [map] rules come after this file's (first match wins)
-        let inc = own.iter().take_while(|(_, l)| !l.starts_with('[')).find_map(|(_, l)| l.strip_prefix("include")?.trim().strip_prefix('=').map(str::trim));
-        let base: Vec<(usize, &'static str)> = match inc {
-            Some(code) => match FILES.iter().find(|(c, _)| *c == code).map(|(_, s)| *s).or_else(|| {
-                let f = std::path::Path::new(&std::env::var_os("POLYG2P_RULES")?).join(format!("{code}.rules"));
-                std::fs::read_to_string(f).ok().map(|s| &*Box::leak(s.into_boxed_str()))
-            }) {
-                Some(s) => s.lines().map(strip_comment).enumerate().map(|(i, l)| (i + 1, l)).filter(|(_, l)| !l.is_empty()).collect(),
+        // `include = xx`: the lines of another file, which may include one itself. Its rewrites run before this file's, its
+        // [map] rules come after them (first match wins)
+        let mut files = vec![own];
+        while let Some(code) = files.last().unwrap().iter().take_while(|(_, l)| !l.starts_with('[')).find_map(|(_, l)| l.strip_prefix("include")?.trim().strip_prefix('=').map(str::trim)) {
+            if files.len() > 5 {
+                errs.push(format!("include: more than 5 files, or a circle at {code}"));
+                break;
+            }
+            let text = all_sources().iter().find(|(c, _)| *c == code).map(|(_, s)| *s);
+            match text {
+                Some(s) => files.push(s.lines().map(strip_comment).enumerate().map(|(i, l)| (i + 1, l)).filter(|(_, l)| !l.is_empty()).collect()),
                 None => {
                     errs.push(format!("include: no rule file {code}"));
-                    vec![]
+                    break;
                 }
-            },
-            None => vec![],
-        };
+            }
+        }
         // class definitions may stand anywhere, so they are read first; this file's replace the included ones
-        for lines in [&base, &own] {
+        for lines in files.iter().rev() {
             let mut sec = "";
             for &(n, l) in lines.iter() {
                 if let Some(s) = section(l) {
                     sec = s;
                     continue;
+                }
+                // capitals that [pre] writes are the file's own signs (r > R: a silent r), not letters of a word
+                if sec == "pre" {
+                    let rhs = [" >> ", " << ", " > "].iter().find_map(|a| l.split_once(a)).map_or("", |(_, r)| r.split_once(" / ").map_or(r, |(r, _)| r));
+                    let mut name = false;
+                    for c in rhs.chars() {
+                        name = c == '{' || name && c != '}';
+                        if !name && c.is_uppercase() {
+                            p.marks.insert(c);
+                        }
+                    }
                 }
                 if sec == "classes" {
                     let Some((name, body)) = l.split_once('=') else {
@@ -647,8 +697,9 @@ impl Rules {
         let mut letters: Vec<(char, &'static str)> = Vec::new();
         let (mut range, mut times) = ("", "");
         let mut units: Vec<&'static str> = Vec::new();
-        for (k, lines) in [&own, &base].into_iter().enumerate() {
-            let included = k == 1;
+        let mut num_from = None;
+        for (k, lines) in files.iter().enumerate() {
+            let included = k > 0;
             let mut sec = "";
             let mut set: &'static str = "";
             let (mut text, mut pre, mut post, mut fin, mut stress) = (vec![], vec![], vec![], vec![], vec![]);
@@ -747,7 +798,8 @@ impl Rules {
                         }
                         "clitics" => p.r.clitics.extend(l.split_whitespace().map(key)),
                         "num" => {
-                            if included && !p.r.num.is_empty() && !p.r.num_main.is_empty() && own.iter().any(|(_, l)| *l == "[num]") {
+                            // the nearest file with a [num] section has the numbers
+                            if *num_from.get_or_insert(k) != k {
                                 return Ok(());
                             }
                             if l.starts_with('%') && !l.contains(' ') {
@@ -841,6 +893,15 @@ impl Rules {
             v.sort_by_key(|r| r.base);
         }
         let mut r = p.r;
+        for rule in r.pre.iter().chain(&r.map) {
+            for e in &rule.lhs {
+                match e {
+                    El::Unit(u, _) => drop(r.known.insert(*u)),
+                    El::Class(m, _) => r.known.extend(m.iter().flat_map(|(v, _)| v)),
+                    _ => {}
+                }
+            }
+        }
         for (i, rule) in r.map.iter().enumerate() {
             let firsts: Vec<U> = match &rule.lhs[0] {
                 El::Unit(u, _) => vec![*u],
@@ -1006,7 +1067,10 @@ impl Rules {
 
     fn write(&self, w: &[Seg]) -> String {
         let mut out = String::with_capacity(w.len() * 3);
-        for s in w {
+        // a raised letter or length mark with no phone before it says nothing (a labialisation letter typed first)
+        let raised = |c: char| "ʲʷʰʱˠˤːˑ".contains(c);
+        let bare = w.iter().take_while(|s| if s.u < INTERNED { char::from_u32(s.u).is_some_and(raised) } else { self.units[(s.u - INTERNED) as usize].chars().all(raised) }).count();
+        for s in &w[bare..] {
             match s.s {
                 1 => out.push('ˈ'),
                 2 => out.push('ˌ'),
@@ -1149,6 +1213,12 @@ impl Rules {
         self.symbols.get(&c).copied()
     }
 
+    /// Do the rules cover every letter of `w`? Then a word in another script than the file's (Oscan in Greek letters,
+    /// Gothic in transliteration) is not handed to the language of that script.
+    pub fn reads(&self, w: &str) -> bool {
+        self.lower(w).nfc().filter(|c| c.is_alphabetic()).all(|c| self.known.contains(&(c as u32)))
+    }
+
     /// Is `lw` a word of the file's own lists (a one-letter preposition is not a letter name)?
     pub fn listed(&self, lw: &str) -> bool {
         self.clitics.contains(lw) || self.words.contains_key(lw)
@@ -1280,10 +1350,35 @@ fn section(l: &'static str) -> Option<&'static str> {
     l.strip_prefix('[')?.strip_suffix(']').filter(|s| !s.is_empty() && s.chars().all(|c| c.is_ascii_lowercase()))
 }
 
+/// A pattern read from its end, for the left context.
+fn reverse(els: &mut [El]) {
+    fn inner(e: &mut El) {
+        match e {
+            El::Alt(alts) => alts.iter_mut().for_each(|a| reverse(a)),
+            El::Not(e) | El::Rep(e, ..) => inner(e),
+            _ => {}
+        }
+    }
+    els.reverse();
+    els.iter_mut().for_each(inner);
+}
+
+/// What follows a group: the rest of the pattern around it.
+struct After<'a>(&'a [El], Option<&'a After<'a>>);
+
 /// Match `els` from `pos`, walking right (`dir` 1: the next unit is `w[pos]`) or left (`dir` -1: `w[pos - 1]`).
 /// Returns the position reached; `caps` gets the place of the member each class matched.
 fn walk(els: &[El], w: &[Seg], pos: usize, dir: i8, caps: &mut Vec<usize>) -> Option<usize> {
-    let Some((el, rest)) = els.split_first() else { return Some(pos) };
+    walk_on(els, None, w, pos, dir, caps)
+}
+
+fn walk_on(els: &[El], after: Option<&After>, w: &[Seg], pos: usize, dir: i8, caps: &mut Vec<usize>) -> Option<usize> {
+    let Some((el, rest)) = els.split_first() else {
+        return match after {
+            Some(After(els, after)) => walk_on(els, *after, w, pos, dir, caps),
+            None => Some(pos),
+        };
+    };
     let next = |pos: usize| if dir > 0 { w.get(pos) } else { pos.checked_sub(1).map(|p| &w[p]) };
     let step = |pos: usize, n: usize| if dir > 0 { pos + n } else { pos - n };
     let ok = |s: &Seg, r: Req| match r {
@@ -1297,13 +1392,17 @@ fn walk(els: &[El], w: &[Seg], pos: usize, dir: i8, caps: &mut Vec<usize>) -> Op
                 return None;
             }
         }
+        El::Alt(alts) => {
+            let after = After(rest, after);
+            return alts.iter().find_map(|a| walk_on(a, Some(&after), w, pos, dir, caps));
+        }
         El::Unit(u, r) => {
             next(pos).filter(|s| s.u == *u && ok(s, *r))?;
-            return walk(rest, w, step(pos, 1), dir, caps);
+            return walk_on(rest, after, w, step(pos, 1), dir, caps);
         }
         El::AnyUnit(r) => {
             next(pos).filter(|s| ok(s, *r))?;
-            return walk(rest, w, step(pos, 1), dir, caps);
+            return walk_on(rest, after, w, step(pos, 1), dir, caps);
         }
         El::Kind(k) => {
             next(pos).and_then(|s| char::from_u32(s.u)).filter(|&c| match k {
@@ -1311,7 +1410,7 @@ fn walk(els: &[El], w: &[Seg], pos: usize, dir: i8, caps: &mut Vec<usize>) -> Op
                 'd' => c.is_ascii_digit(),
                 _ => c.is_whitespace(),
             })?;
-            return walk(rest, w, step(pos, 1), dir, caps);
+            return walk_on(rest, after, w, step(pos, 1), dir, caps);
         }
         El::Class(m, r) => {
             for (seq, place) in m {
@@ -1321,7 +1420,7 @@ fn walk(els: &[El], w: &[Seg], pos: usize, dir: i8, caps: &mut Vec<usize>) -> Op
                 if n > 0 && span.iter().zip(seq).all(|(s, u)| s.u == *u) && (*r == Req::Any || span.iter().any(|s| s.s != 0) == (*r != Req::Is(0)) && span.iter().any(|s| ok(s, *r))) {
                     let at = caps.len();
                     caps.push(*place);
-                    if let Some(e) = walk(rest, w, step(pos, n), dir, caps) {
+                    if let Some(e) = walk_on(rest, after, w, step(pos, n), dir, caps) {
                         return Some(e);
                     }
                     caps.truncate(at);
@@ -1340,14 +1439,14 @@ fn walk(els: &[El], w: &[Seg], pos: usize, dir: i8, caps: &mut Vec<usize>) -> Op
                 }
             }
             while stops.len() > *min {
-                if let Some(e) = walk(rest, w, stops.pop().unwrap(), dir, caps) {
+                if let Some(e) = walk_on(rest, after, w, stops.pop().unwrap(), dir, caps) {
                     return Some(e);
                 }
             }
             return None;
         }
     }
-    walk(rest, w, pos, dir, caps)
+    walk_on(rest, after, w, pos, dir, caps)
 }
 
 /// Does `r` match at `i`? Returns the end of the match.
@@ -1452,9 +1551,13 @@ fn apply(r: &Rule, w: &mut Vec<Seg>, rules: &Rules) -> bool {
     changed
 }
 
-/// Sentence punctuation of the scripts the rule files use, as the marks the tokenizer keeps.
-pub fn punct(text: &str) -> std::borrow::Cow<'_, str> {
+/// Sentence punctuation of the scripts the rule files use, as the marks the tokenizer keeps, and the Arabic number signs
+/// as the ones of the language (`comma`: 1,000 is a thousand there).
+pub fn punct(text: &str, comma: bool) -> std::borrow::Cow<'_, str> {
     let to = |c: char| match c {
+        '\u{066A}' => Some('%'),
+        '\u{066B}' => Some(if comma { '.' } else { ',' }),
+        '\u{066C}' => Some(if comma { ',' } else { '.' }),
         '\u{060C}' | '\u{3001}' | '\u{104A}' | '\u{1802}' | '\u{1808}' | '\u{0F14}' | '\u{0701}' => Some(','),
         '\u{061B}' => Some(';'),
         '\u{061F}' | '\u{0706}' => Some('?'),
@@ -1474,6 +1577,12 @@ mod tests {
     }
 
     #[test]
+    fn arabic_number_signs() {
+        assert_eq!(punct("۱٬۲۵۰٫۵٪؟", true), "۱,۲۵۰.۵%?");
+        assert_eq!(punct("١٬٢٥٠٫٥", false), "١.٢٥٠,٥");
+    }
+
+    #[test]
     fn errors_name_the_line() {
         let (_, e) = parse("[map]\na > a\nb c\n[post]\n[bd] > {X}\n0 > ə\n");
         assert_eq!(e.len(), 3, "{e:?}");
@@ -1489,7 +1598,8 @@ mod tests {
                 assert!(crate::Lang::parse(l).is_some_and(|l| l.implemented() && l.rule_file().is_none_or(|e| e.rules().spelling_of.is_none())), "{}: spelling_of {l}", e.code);
             }
             assert!(crate::Lang::parse(e.code).is_some_and(|l| l.code() == e.code), "{}: the code belongs to another language", e.code);
-            for n in [0, 1, 7, 10, 11, 19, 20, 21, 42, 99, 100, 101, 110, 200, 999, 1000, 1001, 2024, 10_000, 123_456, 1_000_000] {
+            // (not every language has a word for 0; `g2p rules-check` lists those without)
+            for n in [1, 7, 10, 11, 19, 20, 21, 42, 99, 100, 101, 110, 200, 999, 1000, 1001, 2024, 10_000, 123_456, 1_000_000] {
                 assert!(!e.rules().has_numbers() || !e.rules().cardinal(n).is_empty(), "{} {n}", e.code);
             }
         }
@@ -1523,6 +1633,9 @@ mod tests {
         assert_eq!(r.word("그르"), "ɡɨɾɨ");
         // capitals on the left side of a rule match the lower-cased word
         assert_eq!(rules("[map]\nᎠ > a\nB > b\n").word("Ꭰb".to_lowercase().as_str()), "ab");
+        // a capital written by [pre] is a sign of its own
+        let r = rules("[classes]\nD = d t\n[pre]\nr > R / _{D}\n[map]\nR > 0\nu > ø / _R\nu > u\nr > r\nd > d\n");
+        assert_eq!((r.word("urd"), r.word("rur")), ("ød".into(), "rur".into()));
     }
 
     #[test]
@@ -1538,6 +1651,30 @@ mod tests {
     fn spelling_of_another_language() {
         let r = rules("spelling_of = az\nscript = Cyrl\n[pre]\nа > a\nб > b\nи > i\nш > ş\n");
         assert_eq!(r.respell("Баш, ИШ 12 иб!"), "Baş, İŞ 12 ib!");
+    }
+
+    #[test]
+    fn no_raised_letter_at_the_start() {
+        let r = rules("[map]\nь > ʲ\nм > m\nа > a\nу > ʷ\n");
+        assert_eq!((r.word("ь"), r.word("ьуа"), r.word("маь")), ("".into(), "a".into(), "maʲ".into()));
+    }
+
+    #[test]
+    fn letters_of_another_script() {
+        let r = rules("[map]\na > a\nᾱ > aː\nα > a\nν > n\n");
+        assert!(r.reads("Ανα") && r.reads("aa") && !r.reads("Αμα"));
+    }
+
+    #[test]
+    fn groups_of_patterns() {
+        let r = rules("[classes]\nV = a e i o u\nC = b d k l n r s t\nL = a b d e k l n o r s t\n[map]\n{L} > {L}\nn > ŋ / _([kg]|#k?)\no > ɔ / (#|{C}r)_({C}{C}|s#|~{V}t)\ne > ə / ((b|d)l|#)_\nl > ɫ / _(#|{C}+a)\n[letters]\n");
+        // n before k, at the end; not before t
+        assert_eq!((r.word("ank"), r.word("an"), r.word("ant")), ("aŋk".into(), "aŋ".into(), "ant".into()));
+        // o after the word start or a consonant and r, in the order they are written
+        assert_eq!((r.word("ost"), r.word("bros"), r.word("rbost"), r.word("arot")), ("ɔst".into(), "brɔs".into(), "rbost".into(), "arot".into()));
+        assert_eq!((r.word("ble"), r.word("dle"), r.word("lbe"), r.word("e")), ("blə".into(), "dlə".into(), "lbe".into(), "ə".into()));
+        // a repeat inside a group gives back units
+        assert_eq!((r.word("alkta"), r.word("al"), r.word("alo")), ("aɫkta".into(), "aɫ".into(), "alo".into()));
     }
 
     #[test]
@@ -1580,7 +1717,7 @@ mod tests {
         for n in [0, 1, 7, u128::MAX] {
             r.cardinal(n);
         }
-        for bad in ["[map]\n{ > a\n", "[map]\na > {X}\n", "[map]\n( > a\n", "[post]\n0 > a\n", "[num]\n5/0: x\n", "[stress]\n0\n", "[map]\na\\ > \\\n", "[foo]\nx\n", "x\n"] {
+        for bad in ["[map]\n{ > a\n", "[map]\na > {X}\n", "[map]\n( > a\n", "[post]\n0 > a\n", "[num]\n5/0: x\n", "[stress]\n0\n", "[map]\na\\ > \\\n", "[map]\n(a|[bc]) > a\n", "[map]\na > b / (b|{X}b)_\n", "[map]\na > b / (b|c_\n", "[foo]\nx\n", "x\n"] {
             let (r, e) = parse(bad);
             assert!(!e.is_empty() || bad.contains('\\'), "{bad}");
             r.word("abc");

@@ -1,0 +1,169 @@
+// Ladino (Judaeo-Spanish) in the Latin spelling of Aki Yerushalayim (1979), Istanbul reading. The older x (= ʃ) is read as well.
+// Letter values written from general knowledge, no description opened; checked against the dev part of lad_latn_broad and
+// wikt_lad. Number words: Omniglot "Ladino".
+// One letter one sound: k, s (never z), z, sh ʃ, j ʒ, dj d͡ʒ, ch t͡ʃ, ny ñ ɲ, y j, h ḥ x (Hebrew, Arabic; mute only in old spellings), v v, b b.
+// Stress is not written: penult after a vowel, n or s, else last; the past -o and the loans in -a from Turkish are not shown.
+// The Hebrew alphabet (Rashi, square letters) is not read.
+name = Ladino
+alias = lad-latn judaeo-spanish
+script = Latn
+gold = lad_latn_broad wikt_lad
+decimal = koma
+minus = menos
+
+[classes]
+V = a e i o u á é í ó ú y ü ö
+C = b c d f g h j k l m n ñ p q r s t v w x z ç ḥ ş
+F = e i é í
+K = p b t d k ɡ f v s z ʃ ʒ t͡s d͡z t͡ʃ d͡ʒ m n ŋ ɲ l r ɾ h x j w
+
+[map]
+a > a
+á > ˈa
+b > b
+c > k
+c > s / _{F}
+ch > t͡ʃ
+tch > t͡ʃ
+ç > s
+d > d
+dj > d͡ʒ
+e > e
+é > ˈe
+f > f
+g > ɡ
+gu > ɡ / _{F}
+gh > ɡ
+gu > ɡw / _[aoáó]
+gw > ɡw
+h > x
+ḥ > x
+i > i
+i > j / {C}_[aeouáéóú] | [aeouáéóú]_~{C}{V}
+í > ˈi
+j > ʒ
+k > k
+l > l
+ll > j
+m > m
+mm > m
+n > n
+ñ > ɲ
+ny > ɲ / _{V}
+o > o
+ó > ˈo
+ö > ø
+p > p
+q > k
+qu > k / _{F}
+qu > kw / _[aáoó]
+r > ɾ
+r > r / #_ | [nl]_
+rr > r
+s > s
+ss > s
+sh > ʃ
+ş > ʃ
+t > t
+u > u
+u > w / {C}_[aeoáéó]
+ú > ˈu
+ü > y
+ü > w / g_{F}
+v > v
+w > w
+x > ʃ / {V}_{V} | #_
+x > ks
+ex > eɡz / #_{V}
+y > j
+y > i / {C}_# | {C}_{C} | #_#
+y > j / {C}_{V}
+z > z
+' > 0
+
+[post]
+n > ŋ / _[kɡ]
+n > m / _[pb]
+j > 0 / _j
+
+[stress]
+penult / _{K}+[aeiou][ns]?#
+penult / _[aeiou][ns]?#
+last
+
+[words]
+i i
+no nˈo
+o o
+el el
+yo jˈo
+ay ˈaj
+agora aɡˈoɾa
+ansina ansˈina
+kafe kafˈe
+papa papˈa
+mama mamˈa
+aki akˈi
+ladino ladˈino
+
+[clitics]
+el la los las un una de del en kon por para i o ke se me te le les mos vos lo su sus mi mis tu tus a al
+
+[num]
+0: zero
+1: uno
+2: dos
+3: tres
+4: kuatro
+5: sinko
+6: sesh
+7: siete
+8: ocho
+9: mueve
+10: diez
+11: onze
+12: dodje
+13: tredje
+14: katorze
+15: kinze
+16: diezisesh
+17: dizisiete
+18: diziocho
+19: dizimueve
+20: vente
+21: vente i >>
+30: trenta
+31: trenta i >>
+40: kuarenta
+41: kuarenta i >>
+50: sinkuenta
+51: sinkuenta i >>
+60: sesenta
+61: sesenta i >>
+70: setenta
+71: setenta i >>
+80: ochenta
+81: ochenta i >>
+90: noventa
+91: noventa i >>
+100: sien
+101: siento i >>
+200: dozientos[ i >>]
+300: trezientos[ i >>]
+400: kuatrosientos[ i >>]
+500: sinkosientos[ i >>]
+600: seshsientos[ i >>]
+700: setesientos[ i >>]
+800: ochosientos[ i >>]
+900: muevesientos[ i >>]
+1000: mil[ i >>]
+2000: << mil[ i >>]
+1000000: un milyon[ i >>]
+2000000: << milyones[ i >>]
+
+[symbols]
+% = por siento
+& = i
++ = mas
+€ = euro
+$ = dolar

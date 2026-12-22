@@ -1,0 +1,107 @@
+// Lojban (Logical Language Group, 1987).
+// Sources: Wikipedia "Lojban" and "Lojban grammar" (letters, preferred sounds, diphthongs, stress, numbers); digits from Wiktionary.
+// c [ʃ], j [ʒ], x [x], y [ə], ' [h]; ai ei oi au falling diphthongs; i u before a vowel are glides. The full stop is a pause [ʔ] and
+// is not written. Stress on the penult; a syllable with y does not count; a capital vowel marks another stress (djOzefin).
+// Words of one syllable (cmavo) have no stress mark.
+name = Lojban
+alias = lojban
+script = Latn
+status = unmeasured
+decimal = pi
+minus = niʼu
+apostrophe = ʼ
+
+[classes]
+V = a e i o u y
+C = b c d f g j k l m n p r s t v x z
+VP = a ɛ i o u
+CP = b d ɡ v z ʒ p t k f s ʃ x h l m n r
+
+[text]
+A > á / {letter}_
+E > é / {letter}_
+I > í / {letter}_
+O > ó / {letter}_
+U > ú / {letter}_
+
+[map]
+a > a
+á > ˈa
+ai > ai̯
+au > au̯
+b > b
+c > ʃ
+d > d
+e > ɛ
+é > ˈɛ
+ei > ɛi̯
+f > f
+g > ɡ
+i > i
+í > ˈi
+i > j / _{V} | _[áéíóú]
+j > ʒ
+k > k
+l > l
+m > m
+n > n
+o > o
+ó > ˈo
+oi > oi̯
+p > p
+r > r
+s > s
+t > t
+u > u
+ú > ˈu
+u > w / _{V} | _[áéíóú]
+v > v
+x > x
+y > ə
+z > z
+h > h
+ʼ > h
+
+[stress]
+mono = no
+antepenult / _{CP}*ə{CP}*{VP}(i̯|u̯)?{CP}*#
+penult
+
+[num]
+%main
+0: no
+1: pa
+2: re
+3: ci
+4: vo
+5: mu
+6: xa
+7: ze
+8: bi
+9: so
+10: <<>>
+100: <<>%two>
+1000: <%main<>%three>
+1000000: <%main<>%six>
+%two
+0: no=%main=
+10: =%main=
+// a group of three zeros is kiʼo
+%three
+0: kiʼo
+1: nono=%main=
+10: no=%main=
+100: =%main=
+%six
+0: kiʼokiʼo
+1: nonono=%three=
+1000: =%pad=
+%pad
+1000: nono<%main<>%three>
+10000: no<%main<>%three>
+100000: <%main<>%three>
+
+[symbols]
+% = ceʼi
++ = suʼi
+= = du

@@ -1,0 +1,239 @@
+// Waray (Winaray, Samar-Leyte Visayan), the Tacloban standard.
+// Sources: Wikipedia "Waray language" (phonology, numbers).
+// What the spelling does not show: the stress and the glottal stop at the end of a word (written only with the accents of
+// careful texts), before a first vowel and between vowels. From eleven on the numbers are the Spanish ones, as spoken.
+name = Waray
+alias = winaray war-ph
+script = Latn
+gold = war_latn_broad
+apostrophe = ʼ
+decimal = punto
+minus = minus
+
+[classes]
+V = a e i o u á é í ó ú à è ì ò ù â ê î ô û
+C = b c d f g h j k l m n ñ p q r s t v w x y z
+P = b d ɡ k l m n ŋ ɲ p ɾ r s t h j w ʔ t͡s t͡ʃ d͡ʒ
+VP = a e ɛ i o u ə ɨ ɪ ʊ
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+à > a ʔ
+è > e ʔ
+ì > i ʔ
+ò > o ʔ
+ù > u ʔ
+â > ˈa ʔ
+ê > ˈe ʔ
+î > ˈi ʔ
+ô > ˈo ʔ
+û > ˈu ʔ
+b > b
+bb > b
+c > k
+c > s / _[eiéí]
+cc > k
+ch > t͡ʃ
+ck > k
+d > d
+dd > d
+dy > d͡ʒ / #_ | n_{V} | u_{V}
+f > p
+ff > p
+g > ɡ
+gg > ɡ
+gg > ɡ ɡ / #pa_ | #ma_
+gu > ɡ / _[eiéí]
+ngu > ŋ ɡ / _[eiéí]~{V}
+h > h
+j > h
+j > d͡ʒ / #_ | n_
+k > k
+kk > k
+l > l
+ll > l j / {V}_{V}
+ll > l
+m > m
+mm > m
+n > n
+n > ŋ / _[kgqx] | _c~[eihéí]
+nn > n
+ñ > ɲ
+ng > ŋ
+ng > ŋ ɡ / _r | #i_l
+ngg > ŋ ɡ
+o > w / a_#
+p > p
+ph > p / #_
+pp > p
+q > k
+qu > k / _[eiéí]
+qu > k w / _[aoáó]
+r > ɾ
+rr > ɾ
+s > s
+ss > s
+sh > s
+t > t
+tt > t
+th > t / #_ | _#
+ts > t͡s
+v > b
+w > w
+x > k s
+x > s / #_
+y > j
+y > i / {C}_# | {C}_{C} | #_{C}
+z > s
+zz > s
+- > 0
+- > ʔ / {C}_{V}
+ʼ > ʔ
+ʼ > 0 / #_ | {V}_[yg]# | {V}_ng#
+i > i / y_
+i > j / {V}{C}+{V}{C}+_[ao]# | {C}_(o|on|or|ong)# | {C}_e
+i > i j / #{C}*{V}{C}+_a#
+u > w / {C}_[eé]
+
+[post]
+0 > ʔ / #_{VP} | {VP}_{VP}
+
+[stress]
+final [o] / (j|ʎ)_n#
+penult / _{P}{P}
+final / _[lɾ]#
+penult
+
+[clitics]
+an in it ha hi si ni ngan nga ka san kan
+
+[words]
+barangay baɾaŋɡˈaj
+mga maŋˈa
+waray waɾˈaj
+diri dˈiɾiʔ
+bata bˈataʔ
+napulo napˈuloʔ
+usa ʔusˈa
+duha duhˈa
+tulo tulˈo
+upat ʔupˈat
+lima limˈa
+unom ʔunˈom
+pito pitˈo
+walo walˈo
+siyam sijˈam
+gatos ɡatˈos
+yukot jukˈot
+ako ʔakˈo
+ikaw ʔikˈaw
+hiya hijˈa
+siya sijˈa
+kita kitˈa
+kami kamˈi
+kamo kamˈo
+hira hiɾˈa
+sira siɾˈa
+km kilomˈetɾo
+kg kˈilo
+
+[num]
+0: sero
+1: usa
+2: duha
+3: tulo
+4: upat
+5: lima
+6: unom
+7: pito
+8: walo
+9: siyam
+10: napulo
+11: onse
+12: dose
+13: trese
+14: katorse
+15: kinse
+16: disisays
+17: disisyete
+18: disiotso
+19: disinuybe
+20: baynte[ >%s>]
+30: traynta[ >%s>]
+40: kuwarenta[ >%s>]
+50: singkwenta[ >%s>]
+60: saysenta[ >%s>]
+70: sitenta[ >%s>]
+80: otsenta[ >%s>]
+90: nobenta[ >%s>]
+100: << ka gatos[ >%r>]
+1000: << ka yukot[ >%r>]
+1000000: << ka milyon[ >%r>]
+1000000000: << ka bilyon[ >%r>]
+%r
+0: kag =%main=
+10: =%main=
+%s
+0: sero
+1: uno
+2: dos
+3: tres
+4: kuwatro
+5: singko
+6: says
+7: syete
+8: otso
+9: nuybe
+
+[symbols]
+% = porsyento
+& = ngan
++ = dugangan hin
+€ = euro
+$ = dolyar
+£ = libra
+₱ = piso
+° = grado
+= = katumbas han
+
+[abbrev]
+dr = doktor
+sto = santo
+sta = santa
+
+[letters]
+a = ej
+b = bi
+c = si
+d = di
+e = i
+f = ef
+g = d͡ʒi
+h = ejt͡ʃ
+i = aj
+j = d͡ʒej
+k = kej
+l = el
+m = em
+n = en
+o = o
+p = pi
+q = kju
+r = aɾ
+s = es
+t = ti
+u = ju
+v = vi
+w = dobolju
+x = eks
+y = waj
+z = zi

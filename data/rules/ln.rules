@@ -1,0 +1,160 @@
+// Lingala (Kinshasa and Brazzaville), standard orthography of 1976 (ɛ ɔ, tone marks) and the popular one without them.
+// Source: Wikipedia "Lingala" (phonology, writing system).
+// A written tone mark is read (˥ high, ˥˩ falling, ˩˥ rising); an unmarked vowel gets no tone letter. e and o typed for ɛ and ɔ
+// stay e o, as in the speech of Kinshasa.
+name = Lingala
+alias = lin ln-cd ln-cg
+script = Latn
+gold = wikt_ln
+status = indicative
+decimal = virgile
+minus = kolongola
+range = kino na
+thousands = .
+unit_first = yes
+
+[classes]
+V = a e ɛ i o ɔ u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[pre]
+ε > ɛ
+{V}́ > {V}1
+{V}̌ > {V}4
+{V}̂ > {V}5
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+ǎ > a4
+ě > e4
+ǐ > i4
+ǒ > o4
+ǔ > u4
+â > a5
+ê > e5
+î > i5
+ô > o5
+û > u5
+// French spellings of the popular orthography
+ï > i
+è > ɛ
+
+[map]
+1 > ˥
+4 > ˩˥
+5 > ˥˩
+a > a
+e > e
+ɛ > ɛ
+i > i
+o > o
+ɔ > ɔ
+u > u
+b > b
+c > k
+c > s / _[ei]
+ç > s
+ch > ʃ
+d > d
+f > f
+g > ɡ
+h > h
+j > ʒ
+k > k
+l > l
+m > m
+n > n
+n > ŋ / _[kg]
+ny > ɲ
+ny > ni / _#
+p > p
+q > k
+r > r
+s > s
+ss > s
+sh > ʃ
+t > t
+v > v
+w > w
+x > ks
+y > j
+y > i / {C}_#
+z > z
+
+[stress]
+none
+
+[num]
+%spellout
+0: zelo
+1: mɔkɔ
+2: mibale
+3: misato
+4: minei
+5: mitano
+6: motoba
+7: nsambo
+8: mwambe
+9: libwa
+10: zomi[ na >>]
+20: ntuku <<[ na >>]
+100: nkama mɔkɔ[ na >>]
+200: nkama <<[ na >>]
+1000: nkoto mɔkɔ[ na >>]
+2000: nkoto <<[ na >>]
+1000000: milio mɔkɔ[ na >>]
+2000000: milio <<[ na >>]
+1000000000: miliare mɔkɔ[ na >>]
+2000000000: miliare <<[ na >>]
+
+[symbols]
+% = likolo ya nkama
+$ = dolare
+€ = ero
+£ = livre
+& = mpe
++ = kobakisa
+° = degre
+= = ekokani na
+
+[abbrev]
+dr = dokotolo
+ndk = mpe bongo na bongo
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = d͡ʒe
+h = aʃ
+i = i
+j = d͡ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd
+
+[units]
+km = bakilometele
+m = bametele
+cm = basantimetele
+mm = bamilimetele
+kg = bakilo
+km/h = bakilometele na ngonga

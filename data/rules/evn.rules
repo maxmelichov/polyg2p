@@ -1,0 +1,119 @@
+// Evenki (Russia), Cyrillic, literary language on the Poligus dialect. д before и е ё ю я is [d͡ʒ], н there is [ɲ], в is [β].
+// Vowel length is phonemic but ordinary spelling leaves it out; a macron (ӯ, о̄) is read, and a final и is long.
+// Stress is weak: here on the last long vowel, else on the first syllable (a convention, no source gives a rule).
+// Sources: Wikipedia "Evenki language" (after Nedjalkov 1997, Bulatova & Grenoble 1999), Russian Wikipedia (number words to 100).
+name = Evenki
+script = Cyrl
+gold = evn_cyrl_broad
+decimal = запятай
+minus = минус
+
+[classes]
+v = а о у ы э е ё ю я и ӣ ӯ
+c = б в г д ж з й к л м н ӈ п р с т ф х ц ч ш щ h
+s = и ӣ е ё ю я ь
+N = a aː o oː u uː i iː e eː ə əː
+L = aː oː uː iː eː əː
+C = p b t d t͡ʃ d͡ʒ k ɡ m n ɲ ŋ β f s ʃ z ʒ x h l r j t͡s
+
+[pre]
+ң > ӈ
+һ > h
+
+[map]
+а > a
+а̄ > aː
+б > b
+в > β
+г > ɡ
+д > d
+д > d͡ʒ / _{s}
+е > ə
+е > j ə / #_ | {v}_ | {v}̄_ | [ъь]_
+е > j e / б_ | г_
+е > e / с_
+е̄ > əː
+е̄ > j əː / #_ | {v}_ | [ъь]_
+ё > o
+ё > j o / #_ | {v}_ | [ъь]_
+ё̄ > oː
+ё̄ > j oː / #_ | {v}_ | [ъь]_
+ж > ʒ
+з > z
+и > i
+и > iː / _#
+ӣ > iː
+й > j
+к > k
+л > l
+м > m
+н > n
+н > ɲ / _{s}
+ӈ > ŋ
+о > o
+о̄ > oː
+п > p
+р > r
+с > s
+т > t
+т > t͡ʃ / _[ьеёюя]
+у > u
+ӯ > uː
+ф > f
+х > x
+h > h
+ц > t͡s
+ч > t͡ʃ
+ш > ʃ
+щ > ʃ
+ъ > 0
+ы > i
+ы > iː / _#
+ы̄ > iː
+ь > 0
+э > ə
+э̄ > əː
+ю > u
+ю > j u / #_ | {v}_ | [ъь]_
+ю̄ > uː
+ю̄ > j uː / #_ | {v}_ | [ъь]_
+я > a
+я > j a / #_ | {v}_ | [ъь]_
+я̄ > aː
+я̄ > j aː / #_ | {v}_ | [ъь]_
+
+[post]
+// a word of one open syllable has a long vowel (мо, му)
+a > aː / #{C}*_#
+o > oː / #{C}*_#
+u > uː / #{C}*_#
+e > eː / #{C}*_#
+ə > əː / #{C}*_#
+
+[stress]
+last {L}
+initial
+
+[num]
+0: ноль
+1: умӯн
+2: дю̄р
+3: илан
+4: дыгин
+5: тунӈа
+6: нюӈун
+7: надан
+8: дяпкун
+9: егин
+10: дя̄н
+11: дя̄н >>
+20: <<-дя̄р[ >>]
+100: нямадӣ[ >>]
+200: << нямадӣ[ >>]
+1000: тысяча[ >>]
+2000: << тысяча[ >>]
+1000000: миллион[ >>]
+2000000: << миллион[ >>]
+
+[symbols]
++ = плюс

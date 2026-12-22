@@ -1,0 +1,80 @@
+// Isthmus-Mecayapan Nahuatl (Veracruz) in the spelling of the Summer Institute of Linguistics: an underlined vowel is
+// long, ꞌ or ʼ the glottal stop, j the fricative [h], and the old tl is plain t.
+// Letter values written from general knowledge, no source opened; checked against the dev part of nhx_latn_broad.
+// Penultimate stress unless
+// an accent is written. Numbers above the first few are Spanish in the variety; no [num] section.
+name = Isthmus Nahuatl (Mecayapan)
+alias = nhk nhp
+script = Latn
+gold = nhx_latn_broad
+apostrophe = ʼ
+minus = menos
+
+[classes]
+V = a e i o u aː eː iː oː uː
+C = b d f ɡ h k kʷ l m n ŋ ɲ p ɾ r s ʃ t t͡s t͡ʃ w j ʔ
+E = e i é í e̱ i̱ é̱ í̱
+
+[pre]
+[ʻꞌʔ] > ʼ
+á̱ > a̱
+é̱ > e̱
+í̱ > i̱
+ó̱ > o̱
+
+[map]
+a > a
+a̱ > aː
+á > ˈa
+e > e
+e̱ > eː
+é > ˈe
+i > i
+i̱ > iː
+í > ˈi
+o > o
+o̱ > oː
+ó > ˈo
+u > u
+u̱ > uː
+ú > ˈu
+b > b
+c > k
+c > s / _{E}
+ch > t͡ʃ
+cu > kʷ / _[aáeéií]
+d > d
+f > f
+g > ɡ
+gu > ɡ / _{E}
+h > 0
+hu > w
+j > h
+k > k
+l > l
+ll > j
+m > m
+n > n
+ñ > ɲ
+p > p
+qu > k
+r > ɾ
+rr > r
+s > s
+t > t
+tz > t͡s
+v > b
+w > w
+x > ʃ
+y > j
+z > s
+ʼ > ʔ
+
+[post]
+// i before another vowel is a glide
+i > j / {C}_{V}
+n > ŋ / _(k|kʷ|ɡ)
+
+[stress]
+penult
+initial

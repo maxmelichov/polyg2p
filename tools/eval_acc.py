@@ -38,8 +38,8 @@ GOLD.update({"hi": "hin_deva_broad.tsv", "mr": "mar_deva_broad.tsv", "ne": "nep_
              "pa": "pan_guru_broad.tsv", "gu": "guj_gujr_broad.tsv", "ta": "tam_taml_broad.tsv", "te": "tel_telu_broad.tsv",
              "kn": "kan_knda_broad.tsv", "ml": "mal_mlym_broad.tsv", "si": "sin_sinh_broad.tsv"})
 ESPEAK.update({c: c for c in "hi mr ne bn pa gu ta te kn ml si".split()})
-GOLD.update({"ko": "kor_hang_narrow.tsv", "vi": "vie_latn_hanoi_narrow.tsv", "ka": "kat_geor_narrow.tsv", "hy": "hye_armn_e_broad.tsv", "kk": "kaz_cyrl_narrow.tsv", "uz": "uzb_latn_broad.tsv", "az": "aze_latn_narrow.tsv", "sq": "sqi_latn_broad.tsv", "tl": "tgl_latn_broad.tsv", "ms": "msa_latn_broad.tsv", "eo": "epo_latn_broad.tsv", "la": "lat_latn_clas_narrow.tsv", "mn": "mon_cyrl_broad.tsv", "be": "bel_cyrl_narrow.tsv", "lb": "ltz_latn_broad.tsv"})
-ESPEAK.update({"ko": "ko", "vi": "vi", "ka": "ka", "hy": "hy", "kk": "kk", "uz": "uz", "az": "az", "sq": "sq", "ms": "ms", "eo": "eo", "la": "la", "be": "be", "lb": "lb"})
+GOLD.update({"th": "tha_thai_broad.tsv", "lo": "lao_laoo_narrow.tsv", "ko": "kor_hang_narrow.tsv", "vi": "vie_latn_hanoi_narrow.tsv", "ka": "kat_geor_narrow.tsv", "hy": "hye_armn_e_broad.tsv", "kk": "kaz_cyrl_narrow.tsv", "uz": "uzb_latn_broad.tsv", "az": "aze_latn_narrow.tsv", "sq": "sqi_latn_broad.tsv", "tl": "tgl_latn_broad.tsv", "ms": "msa_latn_broad.tsv", "eo": "epo_latn_broad.tsv", "la": "lat_latn_clas_narrow.tsv", "mn": "mon_cyrl_broad.tsv", "be": "bel_cyrl_narrow.tsv", "lb": "ltz_latn_broad.tsv", "zh": "cmn_hani_standard_broad.tsv", "yue": "yue_hani_standard_broad.tsv", "sr": "hbs_cyrl_broad.tsv", "bs": "hbs_latn_broad.tsv", "mk": "mkd_cyrl_narrow.tsv", "nb": "nob_latn_broad.tsv", "vi-vn-x-south": "vie_latn_saigon_narrow.tsv", "vi-vn-x-central": "vie_latn_hue_narrow.tsv"})
+ESPEAK.update({"th": "th", "ko": "ko", "vi": "vi", "ka": "ka", "hy": "hy", "kk": "kk", "uz": "uz", "az": "az", "sq": "sq", "ms": "ms", "eo": "eo", "la": "la", "be": "be", "lb": "lb", "zh": "cmn", "yue": "yue", "sr": "sr", "bs": "bs", "mk": "mk", "nb": "nb"})
 # languages beyond the original four plug their collapse rules in as tools/collapse_<lang>.py (def collapse(s) -> s)
 import importlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -47,14 +47,14 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 def _plugin_raw(lang):
     try:
-        return getattr(importlib.import_module(f"collapse_{lang}"), "collapse_raw", None)
+        return getattr(importlib.import_module(f"collapse_{lang.replace('-', '')}"), "collapse_raw", None)
     except ImportError:
         return None
 
 
 def _plugin(lang):
     try:
-        return importlib.import_module(f"collapse_{lang}").collapse
+        return importlib.import_module(f"collapse_{lang.replace('-', '')}").collapse
     except ImportError:
         return None
 CLI = os.environ.get('G2P_CLI', os.path.join(ROOT, 'target', 'release', 'g2p'))

@@ -137,7 +137,7 @@ fn p8_symbols_fractions_section_numero() {
 }
 
 #[test]
-fn p9_cli_bad_utf8_and_unimplemented_language() {
+fn p9_cli_bad_utf8_and_unknown_language() {
     use std::io::Write;
     use std::process::{Command, Stdio};
     let bin = env!("CARGO_BIN_EXE_g2p");
@@ -146,7 +146,7 @@ fn p9_cli_bad_utf8_and_unimplemented_language() {
     let o = c.wait_with_output().unwrap();
     assert!(o.status.success());
     assert_eq!(String::from_utf8_lossy(&o.stdout).lines().count(), 2);
-    let o = Command::new(bin).arg("lt").stdin(Stdio::null()).output().unwrap();
+    let o = Command::new(bin).arg("xx").stdin(Stdio::null()).output().unwrap();
     assert_eq!(o.status.code(), Some(2));
-    assert!(String::from_utf8_lossy(&o.stderr).contains("not implemented"));
+    assert!(String::from_utf8_lossy(&o.stderr).contains("usage"));
 }

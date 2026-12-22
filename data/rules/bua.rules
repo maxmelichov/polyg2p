@@ -1,0 +1,213 @@
+// Buryat (literary, Khori base), Cyrillic. Written from published descriptions:
+// en.wikipedia.org/wiki/Buryat_language (Poppe 1960, Svantesson et al. 2005, Walker 1997 cited there).
+// The spelling writes length and the short vowels of all syllables. Not shown: the diphthongs that are long front vowels
+// (ай ɛː, ой œː, эй eː), uvular ɢ ʁ χ in back words, final n as ŋ, reduced short vowels after the first syllable (written
+// in full here), devoicing, the stress: the last long vowel before the last syllable, else a long last one, else the first.
+// Palatal consonants stand before и and in Cь, Cя Cё Cю. у ү are ʊ u, э is e, as in the Khalkha module mn.
+name = Buryat
+alias = buriat bxr bua-ru
+script = Cyrl
+gold = bua_cyrl_broad bua_cyrl_narrow
+minus = минус
+
+[classes]
+BV = а о у я ё ю
+FV = э е ө ү
+L = а о у ы и я ё ю э е ө ү
+CC = б в г д ж з й к л м н п р с т ф х һ ц ч ш щ ь ъ
+V = a aː ɔ ɔː ʊ ʊː u uː ɵ ɵː e eː i iː ɨː ɛː œː ʊi̯ ə
+VL = aː ɔː ʊː uː ɵː eː iː ɨː ɛː œː ʊi̯
+C = b v w f ɡ ɢ ʁ d ʒ z j k l m n ŋ p r s ʃ tʰ x χ h t͡s t͡ʃ ʲ
+
+[pre]
+// 3-дахи: the number is read as an ordinal, its ending is not read twice
+дахи > 0 / #_#
+дэхи > 0 / #_#
+дохи > 0 / #_#
+// other letters typed for һ ү ө
+h > һ
+γ > ү
+y > ү
+ѳ > ө
+// Cя Cё Cю Cе: a palatal consonant and the plain vowel
+я > ьа / {CC}_
+ё > ьо / {CC}_
+ю > ьү / {CC}_{CC}*{FV} | {FV}{CC}+_
+ю > ьу / {CC}_
+е > ье / {CC}_
+ь > 0 / [шжчщ]_
+
+[map]
+а > a
+аа > aː
+ай > ɛː
+ай > aj / _{L}
+яй > jɛː
+б > b
+в > v
+г > ɢ / _{BV} | {BV}_ | _{CC}{BV}
+г > ʁ / {BV}_{BV}
+г > ɡ
+д > d
+е > je
+е > e / ь_
+еэ > jeː
+ёо > jɔː
+ё > jɔ
+ж > ʒ
+з > z
+и > i
+ии > iː
+й > j
+к > k
+л > l
+м > m
+н > n
+о > ɔ
+оо > ɔː
+ой > œː
+ой > ɔj / _{L}
+ө > ɵ
+өө > ɵː
+п > p
+р > r
+с > s
+т > tʰ
+у > ʊ
+уу > ʊː
+уй > ʊi̯
+уй > ʊj / _{L}
+ү > u
+үү > uː
+үй > uː
+үй > uj / _{L}
+ф > f
+х > χ / _{BV} | {BV}_
+х > x
+һ > h
+ц > t͡s
+ч > t͡ʃ
+ш > ʃ
+щ > ʃː
+ъ > 0
+ы > ɨː
+ь > ʲ
+э > e
+ээ > eː
+эй > eː
+эй > ej / _{L}
+ю > jʊ
+ю > ju / _{CC}*{FV}
+юу > jʊː
+юү > juː
+я > ja
+яа > jaː
+
+[post]
+n > ŋ / _# | _(ɡ|ɢ|x|χ|k)
+// voiced stops are voiceless at the end of a word of two or more syllables
+b > p / {V}{C}+{V}_#
+d > t / {V}{C}+{V}_#
+ɡ > k / {V}{C}+{V}_#
+ɢ > q / {V}{C}+{V}_#
+v > f / _#
+
+[stress]
+mono = yes
+last {VL} / _{C}+{V}
+final {VL}
+initial
+
+[clitics]
+ба болон гү юм
+
+[symbols]
+% = процент
+& = ба
++ = плюс
+€ = евро
+$ = доллар
+₽ = түхэриг
+₮ = түгриг
+° = градус
+№ = номер
+
+[units]
+км = километр
+м = метр
+см = сантиметр
+мм = миллиметр
+кг = килограмм
+г = грамм
+л = литр
+га = гектар
+
+[num]
+%cardinal
+0: ноль
+1: нэгэн
+2: хоёр
+3: гурбан
+4: дүрбэн
+5: табан
+6: зургаан
+7: долоон
+8: найман
+9: юһэн
+10: арбан[ >>]
+20: хорин[ >>]
+30: гушан[ >>]
+40: дүшэн[ >>]
+50: табин[ >>]
+60: жаран[ >>]
+70: далан[ >>]
+80: наян[ >>]
+90: ерэн[ >>]
+100: зуун[ >>]
+200: << зуун[ >>]
+1000: мянган[ >>]
+2000: << мянган[ >>]
+1000000: << миллион[ >>]
+1000000000: << миллиард[ >>]
+1000000000000: << триллион[ >>]
+%ordinal
+0: нолидохи
+1: нэгэдэхи
+2: хоёрдохи
+3: гурбадахи
+4: дүрбэдэхи
+5: табадахи
+6: зургаадахи
+7: долоодохи
+8: наймадахи
+9: юһэдэхи
+10: арбадахи
+11: арбан >>
+20: хоридохи
+21: хорин >>
+30: гушадахи
+31: гушан >>
+40: дүшэдэхи
+41: дүшэн >>
+50: табидахи
+51: табин >>
+60: жарадахи
+61: жаран >>
+70: даладахи
+71: далан >>
+80: наядахи
+81: наян >>
+90: ерэдэхи
+91: ерэн >>
+100: зуудахи
+101: зуун >>
+200: <%cardinal< зуудахи
+201: <%cardinal< зуун >>
+1000: мянгадахи
+1001: мянган >>
+2000: <%cardinal< мянгадахи
+2001: <%cardinal< мянган >>
+1000000: <%cardinal< миллионой
+1000001: <%cardinal< миллион >>
+1000000000: <%cardinal< миллиардай
+1000000001: <%cardinal< миллиард >>

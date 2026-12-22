@@ -1,11 +1,13 @@
 # Korean (`ko`)
 
-Rules only (`src/ko.rs`), no lexicon or model. Hangul syllables are decomposed into initial,
-vowel and final jamo and the sound changes of the Standard Pronunciation Rules are applied to the
-syllable list before phonemes are written (liaison, final neutralisation, tensification after
-obstruents, aspiration across ㅎ, nasalisation, ㄴ/ㄹ lateralisation, palatalisation before 이/히).
-Hanja, jamo-only strings and Latin text are not read (the word is empty); numbers are read
-Sino-Korean.
+Rules (`src/ko.rs`) and two compiled-in lists: `data/ko_compounds.txt` (compounds with a tensed onset or an
+inserted ㄴ) and `data/ko_sino.txt` (Sino-Korean syllable pairs tensed after ㄹ, from libhangul's Hanja list).
+Hangul syllables are decomposed into initial, vowel and final jamo and the sound changes of the Standard
+Pronunciation Rules are applied to the syllables of the whole phrase, so they also cross word boundaries
+(`밥 먹는다` pɐm mʌŋnɯndɐ, `할 일` hɐɫ ɫiɫ, `못 잊어` mon nidʑʌ). A text pass writes digits out in Hangul first:
+native numerals before native counters (`3개` 세개, `20살` 스무살, `3시` 세시), Sino-Korean elsewhere, dates
+(`6월` 유월), clock times, phone numbers, fractions, ranges, units and currencies; capital-letter acronyms are read by
+their Korean letter names (`KBS` 케이비에스). Hanja and jamo-only strings are not read.
 
 ## Accuracy vs Wiktionary (WikiPron `kor_hang_narrow.tsv`)
 
@@ -17,15 +19,37 @@ the glottal/palatal/labial allophones of ㅎ (`ɦ ç ɸ x`), `ɲ ʎ` vs `nj lj`,
 
 | set | polyg2p word acc | PER | espeak word acc | PER |
 |---|---|---|---|---|
-| top 20k frequent words found in the gold (11 666, frequency-weighted, `wordfreq[cjk]`) | **98.5%** | 0.8% | 88.2% | 9.6% |
-| every whole-Hangul headword of the gold (30 385, uniform) | **95.2%** | 0.7% | 59.1% | 9.9% |
+| top 20k frequent words found in the gold (11 666, frequency-weighted, `wordfreq[cjk]`) | **99.3%** | 0.4% | 88.2% | 9.6% |
+| every headword of the gold (`--all`, 30 421, uniform) | **96.0%** | 0.6% | 59.1% | 9.9% |
 
-(`tools/gold_words.py sources/kor_hang_narrow.tsv '[가-힣]+'` makes the uniform list.) The gold is
+2026-12-22; before that date 98.5% and 95.1%. The gold is
 Wiktionary's narrow transcription, which already applies Wiktionary's own sound-change module, so the
 agreement shows that the rules reproduce that module, not that they match a speaker.
 
 espeak applies none of the sound changes (`국물` ɡˈuqmuɫ, `같이` ɡˈɐtɕhi, `학교` hˈɐqk-jo) and
 writes tense stops as `q`, `t-`, `p-`; its large gap on the uniform list is mostly that.
+
+## Accuracy vs dictionary pronunciations (2026-12-22)
+
+`tools/ko_pron_eval.py GOLD`: pronunciations written in Hangul, spelled out letter by letter. Sources: the learner's
+dictionary (한국어기초사전, headwords and conjugated forms) and the Standard Dictionary (표준국어대사전, headwords) of
+the National Institute of Korean Language, CC BY-SA 2.0 KR, evaluation only; and the worked examples of the Standard
+Pronunciation Rules as collected in g2pK (Apache-2.0). Dictionary items were split by sha256(item) % 5 before any
+error was read: bucket 0 is the test part, scored once.
+
+| set | n | before | after | espeak |
+|---|---|---|---|---|
+| rule examples, words and phrases (development) | 371 | 62.0% | **95.7%** | 22.9% |
+| learner's dictionary headwords, dev | 33 773 | 93.5% | **99.8%** | 57.5% |
+| learner's dictionary conjugated forms, dev | 25 426 | 94.0% | **99.3%** | 34.2% |
+| Standard Dictionary headwords (mostly rare), dev | 174 393 | 92.0% | **96.4%** | 51.5% |
+| learner's dictionary headwords, **test** | 8 526 | 93.4% | **98.7%** | 58.4% |
+| learner's dictionary conjugated forms, **test** | 6 295 | 94.3% | **99.2%** | 34.9% |
+| Standard Dictionary headwords, **test** | 43 605 | 92.0% | **96.1%** | 51.5% |
+
+The learner's headwords score 99.8% on dev and 98.7% on test: the compound list was extended while reading development
+errors, so the test figure is the one to quote.
+Part of the remaining headword errors are typing errors of the dictionaries (`학쑬지` for 학술지 next to 학쑬찌, `놀고먹슴니다`).
 
 ## Notation
 
@@ -40,9 +64,9 @@ espeak's inventory: `ɐ ʌ ɯ ɛ e o u i`, `ɕ`, `dʑ`, onset `ɾ` / final `ɫ`,
 
 ## Known gaps
 
-* Lexical tensification is not predicted: Sino-Korean ㄹ + ㄷ ㅅ ㅈ (`실장`, `발달`; switching the rule on
-  lowered accuracy 90.3% -> 89.9% at the time it was measured), tense ㅅ in `-성 -수`, compounds
-  (`강가`), loanword tensification (`가스`).
-* ㄴ-insertion in compounds (`별일` pjʌllil, `볼일`) and `ㅢ` as the genitive particle are not predicted
-  (`의` is `ɯj` word-initially and `i` elsewhere).
-* The remaining mismatches were sorted only down to the classes above; the rest were not audited word by word.
+* Tensification and ㄴ-insertion in compounds are lexical. Outside the lists a few second members are handled by rule
+  (`-성 -권 -법 -증 -점`, `길 거리 소리 집`, `역 용 염 잎`); rare compounds of the Standard Dictionary are the largest
+  remaining group (`적성병`, `잣엿`).
+* Homographs are not told apart: 잠자리 (bed 잠짜리 / dragonfly 잠자리), 고가, 인적.
+* Counter choice is by the counter alone: `번`, `대`, `장` with two readings follow short context lists.
+* Running text has no gold here; sentence-level errors (phrase breaks that block the sound changes) are not measured.
