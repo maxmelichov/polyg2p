@@ -1,0 +1,152 @@
+// Old Javanese (Kawi), in the scholarly transliteration of P. J. Zoetmulder, Old Javanese-English Dictionary (1982)
+// and in the ISO 15919 forms (ŋ for ṅ, v for w, ə for ĕ).
+// Reading as in Zoetmulder's introduction and Wiktionary: the length of ā ī ū, the aspirates of Sanskrit words (kh dh
+// bh ...) and the difference of ś ṣ s are spelling only; c j are affricates, ĕ is ə and ö its long partner, ḥ is h, ṃ is ŋ, ṛ ḷ are rə lə.
+// Zoetmulder's ḍ and ṭ are retroflex as in Modern Javanese; ṇ is n. The dictionary does not mark stress: the penult
+// is stressed, as in the modern language, the last syllable when the penult is ə (an assumption, not measured).
+// Numbers: the Old Javanese words (likur for 21 to 29, salawe 25), thousands counted with iwu.
+name = Old Javanese
+alias = ojv kawi
+script = Latn
+gold = kaw_latn_broad
+
+[classes]
+V = a ā i ī u ū ĕ ə ö ӧ e o ē ō é è ê
+C = b c d ḍ g h j k l m n ṅ ñ ṇ p r s ś ṣ t ṭ w v y ŋ
+
+[map]
+a > a
+ā > a
+â > a
+i > i
+ī > i
+î > i
+u > u
+ū > u
+û > u
+ĕ > ə
+ə > ə
+ě > ə
+ö > əː
+e > e
+é > e
+è > e
+ê > ə
+ē > e
+o > o
+ō > o
+ṛ > rə
+ṝ > rə
+r̥ > rə
+r̥̄ > rə
+ḷ > lə
+l̥ > lə
+b > b
+bh > b
+c > t͡ʃ
+ch > t͡ʃ
+cch > t͡ʃ
+d > d
+dh > d
+ḍ > ɖ
+ḍh > ɖ
+f > p
+g > ɡ
+gh > ɡ
+h > h
+ḥ > h
+j > d͡ʒ
+jh > d͡ʒ
+jñ > d͡ʒɲ
+k > k
+x > ks
+kh > k
+l > l
+m > m
+ṃ > ŋ
+ṁ > ŋ
+n > n
+ṇ > n
+ñ > ɲ
+n > ɲ / _[cj]
+ṅ > ŋ
+ng > ŋ
+ŋ > ŋ
+p > p
+ph > p
+q > k
+r > r
+s > s
+ś > s
+ṣ > s
+t > t
+th > t
+ṭ > ʈ
+ṭh > ʈ
+v > w
+w > w
+y > j
+z > s
+
+[stress]
+penult ~ə
+penult / _
+final
+
+[num]
+0: sunya
+1: sa
+2: rwa
+3: tĕlu
+4: pat
+5: lima
+6: nĕm
+7: pitu
+8: wwalu
+9: saṅa
+10: sapuluh
+11: sawĕlas
+12: rwawĕlas
+13: tĕluwĕlas
+14: patwĕlas
+15: limawĕlas
+16: nĕmbĕlas
+17: pituwĕlas
+18: wwaluwĕlas
+19: saṅawĕlas
+20: rwaṅ puluh
+21: salikur
+22: rwalikur
+23: tĕlulikur
+24: patlikur
+25: salawe
+26: nĕmlikur
+27: pitulikur
+28: wwalulikur
+29: saṅalikur
+30: tĕluṅ puluh[ >>]
+40: pataṅ puluh[ >>]
+50: limaṅ puluh[ >>]
+60: nĕm puluh[ >>]
+70: pituṅ puluh[ >>]
+80: wwaluṅ puluh[ >>]
+90: saṅaṅ puluh[ >>]
+100: satus[ >>]
+200: rwaṅ atus[ >>]
+300: tĕluṅ atus[ >>]
+400: pataṅ atus[ >>]
+500: limaṅ atus[ >>]
+600: nĕmaṅ atus[ >>]
+700: pituṅ atus[ >>]
+800: wwaluṅ atus[ >>]
+900: saṅaṅ atus[ >>]
+1000: sewu[ >>]
+2000: rwaṅ iwu[ >>]
+3000: tĕluṅ iwu[ >>]
+4000: pataṅ iwu[ >>]
+5000: limaṅ iwu[ >>]
+6000: nĕmaṅ iwu[ >>]
+7000: pituṅ iwu[ >>]
+8000: wwaluṅ iwu[ >>]
+9000: saṅaṅ iwu[ >>]
+10000/1000: << iwu[ >>]

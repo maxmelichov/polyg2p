@@ -1,0 +1,49 @@
+// Koine Greek of the 1st century AD (polytonic spelling), the pronunciation of the papyri of Roman Egypt.
+// Reconstruction: F. T. Gignac, A Grammar of the Greek Papyri of the Roman and Byzantine Periods I (1976) and
+// G. Horrocks, Greek: A History of the Language and its Speakers (2nd ed., 2010); this is Wiktionary's "1st CE
+// Egyptian" line. Against Attic: vowel length is gone, the accent is a stress, αι is ɛ, ει is i, οι and υ are y,
+// ου is u, η is a close e, the second part of αυ ευ is w, the subscript iota is silent, ζ is z; the aspirates
+// φ θ χ and the stops β δ γ are still stops, and h is still said by careful speakers.
+// For the fricative pronunciation see grc-koine4 (4th century) and grc-byz (10th century).
+name = Koine Greek (1st century)
+alias = grc-koi grc-x-koine
+script = Grek
+include = grc
+
+[pre]
+6 > 0
+5 > 0
+
+[map]
+{V} > {KV}
+{V}1 > ˈ{KV}
+{V}2 > ˈ{KV}
+{V}3 > ˈ{KV}
+{DI} > {KD}
+{DI}1 > ˈ{KD}
+{DI}2 > ˈ{KD}
+{DI}3 > ˈ{KD}
+{DU} > {KU}w
+{DU}1 > ˈ{KU}w
+{DU}2 > ˈ{KU}w
+{DU}3 > ˈ{KU}w
+ζ > z
+ρ > r / #_
+ρρ > rr
+γ > ɡ / _μ
+κ > k / #ε_[θφ]
+ϝ > w
+
+[classes]
+KV = a e e̝ i o y o i y
+DI = αι ει οι υι ου
+KD = ɛ i y y u
+DU = αυ ευ ηυ ωυ
+KU = a e e̝ o
+
+[post]
+w > ʍ / _(p|t|k|pʰ|tʰ|kʰ|s)
+
+[stress]
+keep = first
+none

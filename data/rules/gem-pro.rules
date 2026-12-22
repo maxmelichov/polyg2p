@@ -1,0 +1,93 @@
+// Proto-Germanic, in the usual reconstruction notation (D. Ringe, From Proto-Indo-European to Proto-Germanic, 2nd ed.
+// 2017; G. Kroonen, Etymological Dictionary of Proto-Germanic, 2013; the spelling is Wiktionary's: þ, ō ô, ą ǫ).
+// The sounds follow Ringe: b d g are fricatives β ð ɣ except where they are stops (doubled, after a nasal; b and d also
+// at the start of a word, d also after l and z); g at the start of a word is ɣ; f is ɸ, h is x, hw kw gw are single
+// labialised sounds; ō ē are the open ɔː ɛː, a circumflex marks the overlong vowels ɔːː ɛːː; a hook is nasalisation,
+// and a vowel before nh is long and nasal. Stress is on the first syllable of the root: the verbal prefixes ga- bi-
+// uz- fra- and- are not stressed in verbs in -aną.
+// Numbers are not read: the compound numerals are not reconstructed.
+name = Proto-Germanic
+alias = gem gmc-pro
+script = Latn
+gold = ProtoGermanic
+
+[classes]
+V = a ą ā ą̄ e ę ē ê i į ī į̄ o ō ô ǭ ǫ̂ ǫ u ų ū ų̄
+VS = a e i o u
+VNL = ą̄ ę̄ į̄ ǭ ų̄
+VA = a e i o
+VAL = ą̄ ę̄ į̄ ǭ
+PC = p t k kʷ b d ɡ β ð ɣ ɸ θ s z x xʷ m n ŋ l r w j ɣʷ ɡʷ
+CL = b d g f þ h z s k p t l m n r w j
+FR = β ð ɣ
+STOP = b d ɡ
+
+[pre]
+// Vnh: the nasal is lost, the vowel is long and nasal; not in the prefix un-
+{VS}n > {VNL} / {CL}_h
+{VA}n > {VAL} / #_h
+// Greek and other look-alikes in typed text
+đ > d
+ƀ > b
+χ > h
+
+[map]
+a > ɑ
+ą > ɑ̃
+ā > ɑː
+ą̄ > ɑ̃ː
+e > e
+ę > ẽ
+ę̄ > ẽː
+ē > ɛː
+ē₂ > eː
+ē² > eː
+ê > ɛːː
+i > i
+į > ĩ
+ī > iː
+į̄ > ĩː
+o > ɔ
+ō > ɔː
+ô > ɔːː
+ǫ > ɔ̃
+ǭ > ɔ̃ː
+ǫ̂ > ɔ̃ːː
+u > u
+ų > ũ
+ū > uː
+ų̄ > ũː
+ai > ɑi̯
+au > ɑu̯
+eu > eu̯
+iu > iu̯
+b > β
+b > b / #_ | m_ | b_ | _b
+d > ð
+d > d / #_ | [nlz]_ | d_ | _d
+g > ɣ
+g > ɡ / n_ | g_ | _g
+gw > ɣʷ
+gw > ɡʷ / #_ | n_
+f > ɸ
+þ > θ
+h > x
+hw > xʷ
+j > j
+k > k
+kw > kʷ
+l > l
+m > m
+n > n
+n > ŋ / _[kg]
+p > p
+r > r
+s > s
+t > t
+w > w
+z > z
+
+[stress]
+// the unstressed prefix of a verb
+first / #(ɣɑ|bi|uz|ɸrɑ|ɑnd|ɸur|ɸer){PC}*_~j{*}*ɑnɑ̃#
+initial

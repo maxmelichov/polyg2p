@@ -1,0 +1,68 @@
+// Medieval (Byzantine) Greek of about the 10th century (polytonic spelling).
+// Reconstruction: G. Horrocks, Greek: A History of the Language and its Speakers (2nd ed., 2010), part II; this is
+// Wiktionary's "10th CE Byzantine" line. As Modern Greek, except that υ and οι are still y (they became i in the 11th
+// century), double consonants are still long and π τ κ are not yet voiced after a nasal.
+name = Byzantine Greek (10th century)
+alias = grc-x-byzant grc-byzantine
+script = Grek
+include = grc
+
+[pre]
+6 > 0
+5 > 0
+
+[map]
+{V} > {KV}
+{V}1 > ˈ{KV}
+{V}2 > ˈ{KV}
+{V}3 > ˈ{KV}
+{DI} > {KD}
+{DI}1 > ˈ{KD}
+{DI}2 > ˈ{KD}
+{DI}3 > ˈ{KD}
+{DU} > {KU}w
+{DU}1 > ˈ{KU}w
+{DU}2 > ˈ{KU}w
+{DU}3 > ˈ{KU}w
+ζ > z
+ρ > r / #_
+ρρ > rr
+γ > ɣ / _μ
+κ > k / #ε_[θφ]
+ϝ > 0
+ͱ > 0
+β > β
+δ > ð
+γ > ɣ
+θ > θ
+φ > ɸ
+χ > x
+
+[classes]
+KV = a e i i o y o i y
+DI = αι ει οι υι ου
+KD = e i y y u
+DU = αυ ευ ηυ ωυ
+KU = a e i o
+FR = e i y
+VLESS = p t k ɸ θ x s
+
+[post]
+w > ɸ / _{VLESS}
+w > β
+β > b / m_
+ð > d / n_
+ɣ > ɡ / ŋ_
+k > c / _{FR}
+x > ç / _{FR}
+ɣ > ʝ / _{FR}
+ɡ > ɟ / _{FR}
+ŋ > ɲ / _[cçɟ]
+s > z / _[βðɣʝ]
+// the 10th century against the 4th: labiodentals
+β > v
+ɸ > f
+
+[stress]
+keep = first
+none

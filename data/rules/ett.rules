@@ -1,0 +1,90 @@
+// Etruscan, in the Old Italic script (Unicode) and in the usual transliteration (a c e v z h θ i l m n p ś r s t u φ χ f).
+// Reconstruction: H. Rix, "Etruscan" in The Cambridge Encyclopedia of the World's Ancient Languages (2004), and the
+// Wikipedia article "Etruscan language": four vowels a e i u, no voiced stops (𐌁 𐌃 only in foreign words), aspirates
+// θ φ χ as tʰ pʰ kʰ, 𐌂 𐌊 𐌒 all k, 𐌅 w (f before or after h: 𐌅𐌇), 𐌆 ts, 𐌑 (ś) ʃ and 𐌔 (s) s as in the southern
+// spelling (the northern one has them the other way round), diphthongs ai ei au eu. The first syllable is stressed,
+// which is what the later loss of inner vowels shows. Numbers are not read: no word for zero, 100 or 1000 is known.
+name = Etruscan
+script = Latn
+gold = ett_ital_broad
+
+[classes]
+V = 𐌀 𐌄 𐌉 𐌏 𐌖 a e i o u
+
+[map]
+𐌀 > a
+𐌁 > b
+𐌂 > k
+𐌃 > d
+𐌄 > e
+𐌅 > w
+𐌅𐌇 > f
+𐌇𐌅 > f
+𐌆 > t͡s
+𐌇 > h
+𐌈 > tʰ
+𐌉 > i
+𐌊 > k
+𐌋 > l
+𐌌 > m
+𐌍 > n
+𐌎 > ʃ
+𐌏 > o
+𐌐 > p
+𐌑 > ʃ
+𐌒 > k
+𐌓 > r
+𐌔 > s
+𐌕 > t
+𐌖 > u
+𐌗 > kʰ
+𐌘 > pʰ
+𐌙 > kʰ
+𐌚 > f
+𐌀𐌉 > ai̯
+𐌄𐌉 > ei̯
+𐌖𐌉 > ui̯
+𐌀𐌖 > au̯
+𐌄𐌖 > eu̯
+𐌉 > i / {V}_{V}
+a > a
+b > b
+c > k
+d > d
+e > e
+f > f
+g > k
+h > h
+i > i
+k > k
+l > l
+m > m
+n > n
+o > o
+p > p
+q > k
+r > r
+s > s
+ś > ʃ
+σ > ʃ
+š > ʃ
+t > t
+u > u
+v > w
+vh > f
+hv > f
+z > t͡s
+θ > tʰ
+φ > pʰ
+χ > kʰ
+th > tʰ
+ph > pʰ
+ch > kʰ
+ai > ai̯
+ei > ei̯
+ui > ui̯
+au > au̯
+eu > eu̯
+
+[stress]
+initial
