@@ -300,10 +300,10 @@ fn x_kind(c: &[char], i: usize) -> &'static str {
     }
     // learned stems with ks: dióxido, inoxidável, anorexia, taxonomia, tóxico
     let from = |k: usize| w.chars().skip(i.saturating_sub(k)).collect::<String>();
-    if ["oxid", "oxig", "oxic", "oxin"].iter().any(|p| from(1).starts_with(p)) || from(2).starts_with("rexi") || from(2).starts_with("taxon") || from(2).starts_with("mexican") {
+    if ["oxid", "oxig", "oxic", "oxin"].iter().any(|p| from(1).starts_with(p)) || from(3).starts_with("orexi") || from(2).starts_with("taxon") {
         return "ks";
     }
-    if ["capixab", "texug", "cartax", "pixa"].iter().any(|p| w.starts_with(p)) {
+    if ["capixab", "texug", "cartax", "pixa"].iter().any(|p| w.starts_with(p)) || from(0).starts_with("xinh") {
         return "ʃ";
     }
     // stems (the letters before the x) read with ks; roxo/coxa/lixo/taxa keep ʃ
@@ -315,7 +315,7 @@ fn x_kind(c: &[char], i: usize) -> &'static str {
             if s == "te" && !(before == "te" || before == "late") {
                 continue;
             }
-            if (s == "de" || s == "le" || s == "ta") && !matches!(c[i - 1], 'é' | 'á') && before.len() <= 3 && !(s == "ta" && next == 'i') {
+            if (s == "de" || s == "le" || s == "ta") && !matches!(c[i - 1], 'é' | 'á') && before.len() <= 3 && !(s == "ta" && base(next) == 'i') {
                 continue; // mexer/relaxar/taxa are ʃ, léxico/táxi/galáxia are ks
             }
             if s == "o" && before != "o" {
@@ -468,7 +468,7 @@ fn antepenult_stem(stem: &str) -> Option<usize> {
         "rapida", "valida", "solida", "timida", "liquida", "rigida", "nitida", "lucida", "placida", "estupida", "intrepida", "hibrida",
         "ultima", "proxima", "maxima", "minima", "legitima", "intima", "otima", "pessima", "anonima", "unanime", "simultanea", "instantanea",
         "espontanea", "momentanea", "contemporanea", "subterranea", "erronea", "homogenea", "continua", "mutua", "perpetua", "ambigua",
-        "assidua", "ingenua", "prospera", "aspera", "integra", "solidaria", "unica", "publica", "comoda", "incomoda",
+        "assidua", "ingenua", "facil", "dificil", "util", "inutil", "agil", "fragil", "habil", "debil", "docil", "fertil", "prospera", "aspera", "integra", "solidaria", "unica", "publica", "comoda", "incomoda",
     ];
     // -ica: prática, típica, económica (rica, antiga keep the penult)
     let ica = stem.ends_with("ica") && stem.chars().filter(|&c| is_v(c)).count() >= 3 && !stem.ends_with("rrica");
@@ -478,6 +478,9 @@ fn antepenult_stem(stem: &str) -> Option<usize> {
     }
     let ch: Vec<char> = stem.chars().collect();
     let last_v = ch.iter().rposition(|&c| is_v(c))?;
+    if stem.ends_with("il") {
+        return ch[..last_v].iter().rposition(|&c| is_v(c)); // fácil-mente
+    }
     // -ea, -ua count as one syllable
     let end = if last_v > 0 && matches!(ch[last_v - 1], 'e' | 'u') && ch[last_v] == 'a' { last_v - 1 } else { last_v };
     let pen = if end < last_v { end } else { ch[..end].iter().rposition(|&c| is_v(c))? };
@@ -496,7 +499,8 @@ pub(crate) fn adverb_stem(stem: &str) -> String {
     } else if let Some(at) = antepenult_stem(&stem) {
         // rápida-mente, prática-mente, última-mente, instantânea-mente
         let mut ch: Vec<char> = stem.chars().collect();
-        let nasal = ch.get(at + 1).is_some_and(|x| matches!(x, 'm' | 'n')) && !is_european();
+        // closed before a nasal in Brazil, and in eu / oi
+        let nasal = ch.get(at + 1).is_some_and(|x| matches!(x, 'm' | 'n') && !is_european() || matches!(x, 'i' | 'u'));
         ch[at] = match (ch[at], nasal) {
             ('a', false) => 'á', ('e', false) => 'é', ('o', false) => 'ó',
             ('a', _) => 'â', ('e', _) => 'ê', ('o', _) => 'ô', ('i', _) => 'í', ('u', _) => 'ú', (x, _) => x,

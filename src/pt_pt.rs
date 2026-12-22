@@ -34,7 +34,7 @@ const FIXED: &[(&str, &str)] = &[
     ("é", "ˈɛ"), ("muito", "mˈũɪŋtʊ"), ("muita", "mˈũɪŋtɐ"), ("muitos", "mˈũɪŋtʊʃ"), ("muitas", "mˈũɪŋtɐʃ"),
     ("porque", "pˈuɾkɨ"), ("porquê", "puɾkˈe"), ("você", "vɔsˈe"), ("vocês", "vɔsˈeʃ"), ("também", "tɐ̃mbˈeɪŋ"),
     ("super", "sˈupɛɾ"), ("senhora", "sɨɲˈoɾɐ"), ("senhoras", "sɨɲˈoɾɐʃ"), ("foste", "fˈoʃtɨ"), ("dona", "dˈonɐ"), ("ma", "mɐ"), ("ta", "tɐ"), ("to", "tʊ"), ("mo", "mʊ"),
-    ("ele", "ˈelɨ"), ("eles", "ˈelɨʃ"), ("esse", "ˈesɨ"), ("esses", "ˈesɨʃ"), ("este", "ˈeʃtɨ"), ("estes", "ˈeʃtɨʃ"),
+    ("maior", "mɐɪˈɔɾ"), ("maiores", "mɐɪˈɔɾɨʃ"), ("ele", "ˈelɨ"), ("eles", "ˈelɨʃ"), ("esse", "ˈesɨ"), ("esses", "ˈesɨʃ"), ("este", "ˈeʃtɨ"), ("estes", "ˈeʃtɨʃ"),
     ("ideia", "idˈɐɪɐ"), ("ideias", "idˈɐɪɐʃ"), ("hoje", "ˈoʒɨ"), ("dez", "dˈɛʃ"), ("vez", "vˈeʃ"), ("ok", "okˈeɪ"),
     ("internet", "ˌiŋtɛɾnˈɛt"), ("hotel", "ɔtˈɛl"), ("hotéis", "ɔtˈɛɪʃ"), ("site", "sˈaɪtɨ"), ("sites", "sˈaɪtɨʃ"), ("online", "ˌɔnlˈaɪnɨ"), ("software", "sˈɔftwɛɾ"),
     ("email", "imˈeɪlɨ"), ("facebook", "fˈeɪsbuk"), ("google", "ɡˈuɡɛl"), ("youtube", "jutˈubɨ"), ("ex", "ˈɐɪʃ"),
@@ -43,7 +43,7 @@ const FIXED: &[(&str, &str)] = &[
 /// Unstressed vowels that keep their quality because two vowels or a lost
 /// consonant once stood there: (start of the word, letter index, phone).
 const FULL: &[(&str, usize, &str)] = &[
-    ("padei", 1, "a"), ("padar", 1, "a"), ("sadi", 1, "a"), ("vadi", 1, "a"), ("caveir", 1, "a"), ("aquec", 3, "ɛ"), ("esquec", 4, "ɛ"),
+    ("padei", 1, "a"), ("padar", 1, "a"), ("sadi", 1, "a"), ("vadi", 1, "a"), ("caveir", 1, "a"), ("aquec", 3, "ɛ"), ("esquece", 4, "ɛ"),
     ("prega", 2, "ɛ"), ("prego", 2, "ɛ"), ("credor", 2, "ɛ"), ("corad", 1, "ɔ"), ("corar", 1, "ɔ"), ("invasor", 3, "a"),
     ("adota", 2, "ɔ"), ("adoç", 2, "ɔ"), ("adopt", 2, "ɔ"), ("setor", 1, "ɛ"), ("espetác", 3, "ɛ"), ("especta", 3, "ɛ"), ("espetador", 3, "ɛ"),
     ("lecion", 1, "ɛ"), ("direcion", 3, "ɛ"), ("selecion", 3, "ɛ"), ("colecion", 3, "ɛ"), ("ação", 0, "a"), ("ações", 0, "a"),
@@ -51,7 +51,7 @@ const FULL: &[(&str, usize, &str)] = &[
     ("redaç", 3, "a"), ("redat", 3, "a"), ("fraç", 2, "a"), ("fratur", 2, "a"), ("trator", 2, "a"), ("batism", 1, "a"), ("batiz", 1, "a"),
     ("noturn", 1, "ɔ"), ("sozinh", 1, "ɔ"), ("republic", 1, "ɛ"), ("públic", 1, "u"), ("normal", 1, "ɔ"), ("normas", 1, "ɔ"), ("normat", 1, "ɔ"),
     ("procur", 2, "ɔ"), ("proxim", 2, "ɔ"), ("aproxim", 3, "ɔ"), ("econom", 2, "ɔ"), ("amanhã", 0, "a"), ("além", 0, "a"), ("acaba", 0, "a"),
-    ("sociedad", 3, "ɛ"), ("lider", 3, "ɛ"), ("adoles", 2, "ɔ"), ("absor", 2, "ɔ"),
+    ("proib", 2, "uɪ"), ("depoiment", 3, "uɪ"), ("adoles", 2, "ɔ"), ("absor", 2, "ɔ"),
 ];
 
 /// First members of learned compounds, whose vowels all stay full: every pretonic
@@ -63,8 +63,11 @@ const COMBINING: &[&str] = &[
     "poli", "proto", "pseudo", "psico", "radio", "retro", "rino", "rodo", "socio", "super", "tecno", "tele", "termo", "turbo", "video", "xeno", "xilo", "zoo",
 ];
 
-/// A stem with a c or p that is no longer written before the t (objeto, projetar, afetar).
-const LOST_C: &[&str] = &["jet", "afet", "efet", "infet", "detet", "seletiv", "selecç", "arquitet", "dialet", "conet", "diret", "refleti", "elefa", "coletiv", "coletar", "perspet", "respetiv", "expetat"];
+/// Stems with a c or p that is no longer written before the t (objeto, projetar,
+/// afetar); the capital marks the vowel it keeps open.
+const LOST_C: &[&str] = &[
+    "jEt", "afEt", "efEt", "infEt", "detEt", "selEt", "arquitEt", "dialEt", "conEt", "dirEt", "reflEt", "colEtiv", "perspEt", "respEtiv", 
+];
 
 fn vowel_glide(s: &Seg) -> &'static str {
     match (s.v, s.glide) {
@@ -213,12 +216,13 @@ fn full(lw: &str) -> String {
                 1 => true,
                 0 if s.v == 'e' && s.glide == 'i' => false,
                 2 => false,
+                // tivemos, fizemos (strong preterites); blog, set, pop: closed by a final stop
+                0 if stressed && lw.ends_with("emos") && ["tiv", "fiz", "diss", "troux", "soub", "pud", "quis", "houv", "vi"].iter().any(|x| lw[..lw.len() - 4].ends_with(x)) => true,
+                0 if stressed && ix == last && matches!(next, 'b' | 'p' | 't' | 'd' | 'k' | 'c' | 'g') => true,
                 _ => stressed && !s.nasal_onset && matches!(s.v, 'e' | 'o') && is_open(lw, &c, s.pos),
             };
             let v = match s.v {
                 'a' if stressed || s.acc != 0 => if s.nasal_onset && s.glide == '\0' && s.acc != 1 { "ɐ" } else { "a" },
-                // maior, but caixote
-                'a' if s.glide == 'i' && is_v(next) => "ɐ",
                 'a' => if coda_l || closed_final || s.glide != '\0' || next == 'g' && next2 == 'n' { "a" } else { "ɐ" },
                 'e' if stressed || s.acc != 0 => if open { "ɛ" } else { "e" },
                 'e' if s.glide != '\0' => "e",
@@ -228,6 +232,10 @@ fn full(lw: &str) -> String {
                 // técnico, conexão: closed by a stop
                 'e' if stop_coda(&c, s.pos + 1) || c[s.pos + 1..].starts_with(&['x']) && segs.get(ix + 1).is_some_and(|x| x.ph == "k") => "ɛ",
                 'e' if coda_l || closed_final => "ɛ",
+                // cafeína, veículo keep it apart from the i
+                'e' if before_vowel && matches!(next, 'i' | 'í') => "e",
+                // -iedade
+                'e' if ix > 0 && segs[ix - 1].v == 'i' && lw_at(&c, s.pos, "edad") => "ɛ",
                 'e' if before_vowel => "i",
                 // espaço, estado, excelente: the vowel is lost before s, x + consonant
                 'e' if s.pos == 0 && c[0] == 'e' && matches!(next, 's' | 'x') && !is_v(next2) && next2 != 's' && next2 != '#' => "",
@@ -254,18 +262,31 @@ fn full(lw: &str) -> String {
             e.ph = "i".into();
         }
     }
-    let combining = COMBINING.iter().filter(|p| lw.starts_with(**p) && n > p.len() + 2).map(|p| p.len()).max().unwrap_or(0);
+    // -logia, -grafia, -nomia, -grama have reduced vowels before them (futuɡɾɐfˈiɐ)
+    let combining = COMBINING
+        .iter()
+        .filter(|p| {
+            lw.strip_prefix(**p).is_some_and(|rest| {
+                n > p.len() + 2
+                    && !["log", "lóg", "graf", "gráf", "gram", "nom", "nóm", "r"].iter().any(|x| rest.starts_with(x))
+                    && !(**p == "poli" && rest.starts_with(['c', 'd', 'r']) || **p == "super" && rest.starts_with(['a', 'i', 'f', 'l', 'á']))
+            })
+        })
+        .map(|p| p.len())
+        .max()
+        .unwrap_or(0);
     for &ix in nk.iter().take_while(|&&ix| ix < pidx) {
         let s = &mut segs[ix];
         if s.glide != '\0' || s.nasal != '\0' || s.acc != 0 {
             continue;
         }
-        let lost_c = LOST_C.iter().any(|x| s.v == 'e' && x.char_indices().any(|(i, ch)| ch == 'e' && s.pos >= i && lw_at(&c, s.pos - i, x)));
+        let lost_c = s.v == 'e' && LOST_C.iter().any(|x| lost_c_at(&c, s.pos, x));
         if s.pos < combining && (s.pos > 0 || s.v != 'e' || lw.starts_with("eco") || lw.starts_with("etno")) || lost_c {
             s.ph = match s.v {
+                'e' if lw.starts_with("video") => "i",
                 'e' => "ɛ",
                 'o' => "ɔ",
-                'a' if s.pos + 1 != combining => "a",
+                'a' if s.pos + 1 != combining && !lw.starts_with("aero") => "a",
                 _ => continue,
             }
             .into();
@@ -273,9 +294,15 @@ fn full(lw: &str) -> String {
     }
     for (pre, at, ph) in FULL {
         if lw.starts_with(pre) {
-            if let Some(&ix) = nk.iter().find(|&&ix| segs[ix].pos == *at && ix != pidx && segs[ix].nasal == '\0' && segs[ix].glide == '\0') {
+            if let Some(&ix) = nk.iter().find(|&&ix| segs[ix].pos == *at && ix != pidx && segs[ix].nasal == '\0' && (segs[ix].glide == '\0' || ph.chars().count() > 1)) {
                 segs[ix].ph = (*ph).into();
             }
+        }
+    }
+    // kit, app, blog: a final stop is released with a weak vowel
+    if let Some(l) = segs.last_mut() {
+        if !l.nucleus && matches!(l.ph.as_str(), "b" | "p" | "t" | "k" | "ɡ") {
+            l.ph.push('ɨ');
         }
     }
     // ---- stress marks ----
@@ -292,6 +319,11 @@ fn full(lw: &str) -> String {
         out.push_str(&s.ph);
     }
     out
+}
+
+/// Does the stem `pat` stand around letter `pos`, with its capital on that letter?
+fn lost_c_at(c: &[char], pos: usize, pat: &str) -> bool {
+    pat.find('E').is_some_and(|k| pos >= k && lw_at(c, pos - k, &pat.to_lowercase()))
 }
 
 /// Does `pat` stand in the word at letter `i`?
