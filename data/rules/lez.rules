@@ -16,7 +16,7 @@ typed = 1:ӏ |:ӏ
 
 [classes]
 VL = а е ё и о у ы э ю я
-CL = б в г д ж з к л м н п р с т ф х ц ч ш щ ӏ
+CL = б в г д ж з к л м н п р с т ф х ц ч ш щ ӏ ь ъ
 CW = b ɡ ʁ h d ʒ d͡ʒ z d͡z k kʼ q qʼ qʰ l m n p pʼ r s t tʼ f χ x t͡s t͡sʼ t͡ʃ t͡ʃʼ ʃ
 CU = bʷ ɡʷ ʁʷ hʷ dʷ ʒʷ d͡ʒʷ zʷ d͡zʷ kʷ kʷʼ qʷ qʷʼ qʷʰ lʷ mʷ nʷ pʷ pʷʼ rʷ sʷ tʷ tʷʼ fʷ χʷ xʷ t͡sʷ t͡sʷʼ t͡ʃʷ t͡ʃʷʼ ʃʷ
 VO = a e i o u y æ
