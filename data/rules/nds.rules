@@ -1,0 +1,322 @@
+// Low German (Low Saxon): Northern Low Saxon of Hamburg, Holstein and Bremen in the Sass spelling.
+// Written from: Sass, Plattdeutsches Wörterbuch / Plattdeutsche Rechtschreibung (spelling rules); SASS grammar pages
+// (sass-platt.de, spelling and pronunciation); Wikipedia "Low German", "Low German phonology", "Nordniedersächsisch".
+// What the spelling does not show, and what this file does:
+// - a in an open syllable, aa and ah are [ɔː] (maken, Water), with [aː] in loans that end in -a and before stressed suffixes
+// - ee oo öö are written [eː oː øː] (many speakers have [ɛɪ ɔʊ ɔɪ])
+// - st sp sl sm sn sw keep [s], as in the north; younger speakers have [ʃ]
+name = Low German
+alias = nds-de lowgerman
+script = Latn
+gold = nds_latn_broad
+decimal = komma
+minus = minus
+
+[classes]
+V = a e i o u y ä ö ü å ę ə â à é
+FV = a e i o u y ä ö ü å ę
+C = b c d f g h j k l m n p q r s t v w x z ß
+CC = bb dd ff gg kk ll mm nn pp ss tt zz rr ck
+ON = {C} bl br dr fl fr gl gr kl kn kr pl pr qu sch schr schl sl sm sn sp st str sw tr tw spr dw
+FR = ɛ ɛː e eː i iː ɪ y yː ʏ ø øː œ œː l n r ɐ̯ ɪ̯
+PV = a aː ɔ ɔː ɛ ɛː e eː ə ɐ i iː ɪ o oː u uː ʊ y yː ʏ ø øː œ œː ɑ
+B = b d v z ɡ ɣ
+P = p t f s x x
+
+[pre]
+’ > 0
+' > 0
+dt > t
+tion > tschoon / _#
+tionen > tschonen / _#
+// prefixes and unstressed endings with schwa
+e > ə / (au|ei|eu|ie|oo|öö|üü|uu|äu|ää|aa|[aeiouöüä]h)_(n|r|s|t|rn|rs|st)?#
+e > ə / #(b|g)_{ON}~e{V} | #(b|g)_{ON}(ee|eh|ei|eu) | #(b|g)_{ON}e{C}{*}{*}* | #v_r
+e > ə / {V}{C}+_# | {V}{C}+_(n|r|l|m|s|t|ns|rs|ls|st|nd|ns|rn|ln|rt|lt|nt)#
+e > ə / {FV}{C}+_({C}|sch|st){V} | {FV}{C}+_[rl]({C}|sch|st){V}
+
+[map]
+a > a
+a > ɔː / _{C}(e|i|ə)
+a > aː / _{C}(a|o|u) | _#
+a > a / _(ch|sch|x){V}
+aa > ɔː
+ah > ɔː / _~{V}
+aah > ɔː / _~{V}
+ai > aɪ̯
+ao > ɔː
+au > aʊ̯
+ä > ɛ
+ä > ɛː / _{C}{V}
+ä > ɛ / _(ch|sch|x){V}
+ää > ɛː
+äh > ɛː / _~{V}
+äö > œː
+ää > ɛː
+äu > ɔɪ̯
+å > ɔ
+å > ɔː / _{C}{V} | _#
+åå > ɔː
+â > aː
+æ > œː
+b > b
+bb > b
+c > k
+c > s / _[eiy]
+ch > x
+chs > k s
+ck > k
+d > d
+dd > d
+e > ɛ
+e > eː / _{C}{V}
+e > eː / #{C}*_#
+e > ɛ / _(ch|sch|x){V}
+ę > ɛː
+ə > ə
+er > ɐ / {V}{C}+_#
+ər > ɐ / _# | _{C}
+e > eː / _r#
+ee > eː
+eh > eː / _~{V}
+eeh > eː / _~{V}
+ei > aɪ̯
+eih > aɪ̯ / _~{V}
+eu > ɔɪ̯
+f > f
+ff > f
+g > ɡ
+gg > ɡ
+h > h
+h > 0 / {V}_{C} | {V}_# | {V}_ə
+i > ɪ
+i > iː / _{C}{V} | _#
+i > ɪ / _(ch|sch|x){V}
+i > iː / _r#
+iä > ɪ̯ ɛ
+ië > iː ə̯
+ie > iː
+ieh > iː / _~{V}
+ih > iː / _~{V}
+ig > ɪ x / {V}{C}+_#
+j > j
+k > k
+kk > k
+l > l
+ll > l
+m > m
+mm > m
+n > n
+nn > n
+ng > ŋ
+nk > ŋ k
+o > ɔ
+o > oː / _{C}{V} | _#
+o > ɔ / _(ch|sch|x){V}
+o > ɔː / _r#
+oo > oː
+oh > oː / _~{V}
+ooh > oː / _~{V}
+oi > ɔɪ̯
+oe > uː
+oll > ɔ l
+old > ɔː l t / _#
+oolt > ɔː l t
+ö > œ
+ö > øː / _{C}{V}
+ö > œ / _(ch|sch|x){V}
+ö > øː / _r#
+öö > øː
+öh > øː / _~{V}
+öi > ɔɪ̯
+öu > ɔɪ̯
+p > p
+pp > p
+ph > f
+q > k
+qu > k v
+r > r
+rr > r
+rh > r
+s > s
+s > z / #_{V} | {V}_{V} | [nrlm]_{V}
+ss > s
+ß > s
+sch > ʃ
+t > t
+tt > t
+th > t
+tsch > t͡ʃ
+tz > t͡s
+u > ʊ
+u > uː / _{C}{V} | _#
+u > ʊ / _(ch|sch|x){V}
+u > uː / _r#
+uo > ʊ̯ ɔ
+ue > ʊ ə̯
+uh > uː / _~{V}
+uu > uː
+ui > uː ɪ̯
+ü > ʏ
+ü > yː / _{C}{V} | _#
+ü > ʏ / _(ch|sch|x){V}
+ü > yː / _r#
+üö > y̯ œ
+üe > ʏ ə
+üh > yː / _~{V}
+üü > yː
+v > f
+v > v / {V}_{V} | [lr]_{V}
+w > v
+x > k s
+y > ʏ
+y > iː / _{C}{V} | _#
+z > t͡s
+zz > t͡s
+
+[post]
+{B} > {P} / _#
+{B} > {P} / _(p|t|k|f|s|x|ʃ)
+x > ç / {FR}_
+// r after a vowel is a vowel
+r > ɐ̯ / {PV}_~{PV}
+
+[stress]
+-1 / ʃ_n#
+-2 eː / {PV}{*}*_rən#
+-1 eː / {PV}{*}*_ɐ̯(t|n|st)#
+2 / #(b|ɡ|f)ə(ɐ̯|r)?{*}*_
+2 / #fɐ{*}*_
+2 / #fə(ɐ̯|r){*}*_
+initial
+
+[words]
+'n ən
+n ən
+'t ət
+vörbi fœɐ̯bˈiː
+worüm voːrˈʏm
+woneem voːnˈeːm
+tohuus toːhˈuːs
+tohoop toːhˈoːp
+torüch torˈʏç
+trüch trˈʏç
+dat dat
+de də
+den dɛn
+dat dat
+een ˈeːn
+en ən
+un ʊn
+to toː
+is ɪs
+nich nˈɪç
+nix nˈɪks
+mi mˈiː
+di dˈiː
+ik ˈɪk
+op ɔp
+bi biː
+wat vˈat
+hebben hˈɛbən
+hett hˈɛt
+as as
+von fɔn
+vun fʊn
+van fan
+europa ɔɪ̯rˈoːpa
+hamborg hˈambɔrç
+euro ˈɔɪ̯ro
+perzent pɐt͡sˈɛnt
+million mɪljˈoːn
+millionen mɪljˈoːnən
+söven zˈøːvən
+söventeihn zˈøːvəntaɪ̯n
+söventig zˈøːvəntɪç
+söss zˈœs
+sössteihn zˈœstaɪ̯n
+sösstig zˈœstɪç
+
+[clitics]
+de den dat en un to is op bi as von vun van in an för mit ut na wi se he ji sik
+
+[num]
+0: null
+1: een
+2: twee
+3: dree
+4: veer
+5: fief
+6: söss
+7: söven
+8: acht
+9: negen
+10: teihn
+11: ölven
+12: twölf
+13: dörteihn
+14: veerteihn
+15: föffteihn
+16: sössteihn
+17: söventeihn
+18: achtteihn
+19: negenteihn
+20: [>> un ]twintig
+30: [>> un ]dörtig
+40: [>> un ]veertig
+50: [>> un ]föfftig
+60: [>> un ]sösstig
+70: [>> un ]söventig
+80: [>> un ]achtig
+90: [>> un ]negentig
+100: hunnert[ >>]
+200: << hunnert[ >>]
+1000: dusend[ >>]
+2000: << dusend[ >>]
+1000000: een Million[ >>]
+2000000: << Millionen[ >>]
+1000000000: een Milliard[ >>]
+2000000000: << Milliarden[ >>]
+
+[symbols]
+% = Perzent
+& = un
++ = plus
+= = is
+€ = Euro
+$ = Dollar
+£ = Pund
+° = Graad
+
+[abbrev]
+dr = Dokter
+nr = Nummer
+usw = un so wieder
+
+[letters]
+a = aː
+b = beː
+c = t͡seː
+d = deː
+e = eː
+f = ɛf
+g = ɡeː
+h = haː
+i = iː
+j = jɔt
+k = kaː
+l = ɛl
+m = ɛm
+n = ɛn
+o = oː
+p = peː
+q = kuː
+r = ɛɐ̯
+s = ɛs
+t = teː
+u = uː
+v = faʊ̯
+w = veː
+x = ɪks
+y = ʏpsilɔn
+z = t͡sɛt
