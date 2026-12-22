@@ -1,0 +1,59 @@
+// Hill Mari (Western Mari literary language), Cyrillic. Letters as in Meadow Mari (mhr.rules) with ӓ [æ], ӹ [ɘ], ц [t͡s],
+// ч [t͡ʃ]; the velar nasal is written нг. Stress is on the last syllable but one (Alhoniemi; Savatkova; Saarinen 2022).
+// Sources: Wikipedia "Mari language", "Hill Mari language", Chan, Numeral Systems (number words, data by A. Künnap).
+name = Hill Mari
+script = Cyrl
+status = unmeasured
+include = mhr
+decimal = запятой
+minus = минус
+
+[classes]
+v = а ӓ е ё и о ӧ у ӱ ы ӹ э ю я
+
+[map]
+ӓ > æ
+ӹ > ɘ
+ч > t͡ʃ
+н > ɲ / _ч
+нг > ŋ ɡ / _{v}
+нг > ŋ
+т > tʲ / _[ьюя]
+д > dʲ / _[ьюя]
+с > sʲ / _[ьюя]
+з > zʲ / _[ьюя]
+р > r
+
+[stress]
+penult
+
+[clitics]
+дон доно гӹц дӓ да гань
+
+[num]
+0: ноль
+1: ик
+2: кок
+3: кым
+4: нӹл
+5: вӹц
+6: куд
+7: шӹм
+8: кӓндӓкш
+9: ӹндекш
+10: лу
+11: луат>>
+20: коклы[ >>]
+30: кымлы[ >>]
+40: нӹллӹ[ >>]
+50: вӹцлӹ[ >>]
+60: кудлу[ >>]
+70: шӹмлу[ >>]
+80: кӓндӓкшлу[ >>]
+90: ӹндекшлу[ >>]
+100: шӱдӹ[ >>]
+200: <<шӱдӹ[ >>]
+1000: тӹжем[ >>]
+2000: << тӹжем[ >>]
+1000000: миллион[ >>]
+2000000: << миллион[ >>]
