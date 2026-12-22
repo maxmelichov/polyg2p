@@ -2,7 +2,7 @@
 
 Rules only (`src/az.rs`), Latin script (1991 orthography), no lexicon. espeak-ng's `az` notation:
 `æ ɯ œ y` for ə ı ö ü, `dʒ tʃ ʃ ʒ` for c ç ş j, `ɣ` ğ, `ɡ` q, `ɟ`/`c` for g/k next to a front vowel
-(`ɡ`/`k` next to a back one), dark `ɫ` for l next to a back vowel, stress on the last syllable.
+(`ɡ`/`k` next to a back one), dark `ɫ` for l next to a back vowel, stress on the last syllable but for listed exceptions.
 Front/back is decided by the nearest vowel (the following one, else the preceding). `I İ` are read
 as Turkish `ı i` (`lib.rs` lower-cases `az` like `tr`).
 
@@ -24,6 +24,24 @@ collapse of geminates; applying q > x before consonants too lowered the score an
 
 ## Known gaps
 
-* Dialect variants and the hiatus glide (`ailə` -> `ajilæ`), `n`+`q`/`k` as `ŋ`, loan words (`abonent`).
+* Dialect variants and the hiatus glide (`ailə` -> `ajilæ`), loan words (`abonent`).
 * Final q is `x` in native words but `k` in loans (`arxipelaq`, `aysberq`): not distinguished.
 * Unstressed vowel reduction and lengthening before ğ are not written.
+
+## 2026-12-22: Wiktionary IPA with stress marks
+
+The WikiPron files drop the stress marks, so stress was unmeasured until now. This set is the IPA of the Azerbaijani entries of en.wiktionary
+(kaikki.org dump, CC BY-SA, evaluation only, not in the repository), split by sha256(word) % 5: bucket 0 is test, scored once on this date,
+the rest is dev, which the rules were tuned on. Words: through `tools/collapse_az.py`. Stress: position of the stressed vowel, words of two
+or more syllables whose entry marks it. Where this section and the text above disagree, this section is the current state.
+
+| set | system | words right | stress right |
+|---|---|---|---|
+| dev (4,785 words, stress on 4,369) | before | 89.1% | 92.9% |
+| dev (4,785 words, stress on 4,369) | after | 90.1% | 97.4% |
+| dev (4,785 words, stress on 4,369) | espeak-ng | 84.0% | 87.4% |
+| test (1,141 words, stress on 1,047) | before | 89.9% | 92.8% |
+| test (1,141 words, stress on 1,047) | after | 91.1% | 94.5% |
+| test (1,141 words, stress on 1,047) | espeak-ng | 84.4% | 88.3% |
+
+Stress exceptions (roots, unstressable suffixes, loan endings, surnames in -ov -yev), stem-final q as x, n before a velar as ŋ.

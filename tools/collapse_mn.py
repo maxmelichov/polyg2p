@@ -1,32 +1,55 @@
 """Broad-phone collapse for Mongolian, Khalkha (used by eval_acc.py).
 
-The gold is a broad-but-inconsistent mix of contributors (reduced vowels written ə or dropped,
-ɢ/ɡ/k for г, x/χ/xʲ, ɮ/l for л, voiced/voiceless r). Folded: lax/tense and front/back vowel pairs
-(ɔ o, ʊ u, ɵ ө, ɐ a ä ɑ, æ e ɛ?), aspiration (ʰ), palatalisation (ʲ), the glide spellings (i̯ u̯ w̜),
-length, ɢ/ɡ/k/ɣ, ɮ/l/ɬ, ɕ/ʃ, t͡ɕ/t͡ʃ/t͡s... as one affricate class per series, r variants.
-Length is kept; it is phonemic in Mongolian.
+The gold mixes two transcriptions: hand-written Ulaanbaatar entries (short vowels after the
+first syllable are ə and predictable, final ones not said, long ones written without a mark) and the output of a
+Wiktionary template that spells every written vowel out. What the two share is scored: the consonants and the vowel of the
+first syllable with its length. The vowels of the later syllables are dropped on both sides: the long ones are copied from
+the spelling and the short ones follow one convention or the other.
+
+Folded: lax/tense and front/back vowel pairs (ɔ, ʊ u, ɵ o, ɐ a ä ɑ), e/i (the Ulaanbaatar merger), ai/æː/ɛː, ɔi/œː,
+aspiration, palatalisation, the glide spellings (i̯ u̯ w̜), ɢ/ɡ/k/ɣ, ɮ/l/ɬ, ɕ/ʃ, the affricates of one series, r variants, n/ŋ/ɴ.
+Set POLYG2P_MN_STRICT=1 to keep every vowel (for the hand-written entries only, whose ə is systematic).
 """
+import os
 import re
 import unicodedata
+
+STRICT = os.environ.get("POLYG2P_MN_STRICT") == "1"
 
 
 def collapse_raw(s):
     s = unicodedata.normalize("NFD", s.strip())
-    s = s.replace("͡", "").replace("͜", "").replace(" ", "")
-    for m in ("̯", "̜", "̥", "̊", "̟", "̠", "̪", "̞", "̝", "̆", "̈", "̃", "̂", "̌", "̄", "́", "̀", "̹", "̩", "̚", "̤", "̰", "͉", "ʲ"):
+    s = s.replace("͡", "").replace("͜", "").replace("‿", "").replace(" ", "").replace(".", "")
+    s = re.sub(r"[aɐɑ][̯̟̠̈]*[ie]̯?", "æː", s)
+    for m in "̯̜̥̟̠̪̞̝̹̩̤̰͉̙̘̝̊̆̈̃̂̌̄́̀̚":
         s = s.replace(m, "")
     s = unicodedata.normalize("NFC", s)
-    return s.replace("ˈ", "").replace("ˌ", "").replace("ˑ", "ː")
+    # plain o is the ө of the hand-written entries (о is ɔ)
+    s = s.replace("o", "ɵ").replace("œː", "ɔj").replace("œˑ", "ɔj")
+    for m in "ʲˈˌ˖˕()ʰ":
+        s = s.replace(m, "")
+    return s.replace("ˑ", "ː")
 
 
-PAIRS = [("tɕ", "ʧ"), ("tʃ", "ʧ"), ("dʑ", "ʧ"), ("dʒ", "ʧ"), ("ts", "ʦ"), ("dz", "ʦ"), ("ɕ", "ʃ"), ("ʰ", ""),
-         ("ɐ", "a"), ("ä", "a"), ("ɑ", "a"), ("æ", "e"), ("ɛ", "e"), ("ɔ", "o"), ("ʊ", "u"), ("ɵ", "u"), ("ø", "u"), ("ɪ", "i"), ("ə", ""), ("ɨ", "i"), ("y", "u"),
-         ("ɢ", "k"), ("ɡ", "k"), ("g", "k"), ("ɣ", "k"), ("ɴ", "ŋ"), ("χ", "x"), ("ɮ", "l"), ("ɬ", "l"), ("ɾ", "r"), ("p", "p"), ("d", "t"), ("b", "p"),
-         ("w", "v"), ("β", "v"), ("ʋ", "v")]
+PAIRS = [("tɕ", "ʧ"), ("tʃ", "ʧ"), ("dʑ", "ʧ"), ("dʒ", "ʧ"), ("ts", "ʦ"), ("dz", "ʦ"), ("ɕ", "ʃ"),
+         ("ɐ", "a"), ("ɑ", "a"), ("æ", "e"), ("ɛ", "e"), ("œ", "o"), ("ɞ", "o"), ("ɔ", "o"), ("ʊ", "u"), ("ɵ", "u"), ("ø", "u"), ("ɪ", "i"), ("ɘ", "ə"), ("ɨ", "i"), ("y", "u"),
+         ("ɢ", "k"), ("ɡ", "k"), ("g", "k"), ("ɣ", "k"), ("ʁ", "k"), ("q", "k"), ("ɴ", "n"), ("ŋ", "n"), ("χ", "x"), ("ç", "x"), ("ɮ", "l"), ("ɬ", "l"), ("ɾ", "r"), ("d", "t"), ("b", "p"),
+         ("w", "v"), ("β", "v"), ("ʋ", "v"), ("ʍ", "v"), ("ɸ", "v")]
+V = "aeiouə"
 
 
 def collapse(s):
     for a, b in PAIRS:
         s = s.replace(a, b)
+    s = s.replace("e", "i")
     # a glide after a vowel and not before one is the second half of a diphthong (uj = ui)
-    return re.sub("(?<=[aeouiː])j(?![aeoui])", "i", s)
+    s = re.sub(f"(?<=[{V}ː])j(?![{V}])", "i", s)
+    m = re.search(f"[{V}]", s)
+    if not m:
+        return s
+    head, rest = s[: m.end()], s[m.end():]
+    if rest[:1] == "ː":
+        head, rest = head + "ː", rest[1:]
+    if STRICT:
+        return head + rest.replace("ː", "")
+    return head + re.sub(f"[{V}ː]", "", rest)

@@ -26,3 +26,25 @@ espeak's symbols and stress; see the unit tests).
 * No Russian-loan phonology (akanye, gemination loss, final reduced vowels): loans are read as written.
 * и is `ɪ` (the gold has no glide); the diphthong and the narrow vowel allophones are not written.
 * Stress rule is read off espeak's output on a sample, not from a source on Kazakh prosody.
+
+## 2026-12-22: Wiktionary IPA with stress marks
+
+The WikiPron files drop the stress marks, so stress was unmeasured until now. This set is the IPA of the Kazakh entries of en.wiktionary
+(kaikki.org dump, CC BY-SA, evaluation only, not in the repository), split by sha256(word) % 5: bucket 0 is test, scored once on this date,
+the rest is dev, which the rules were tuned on. Words: through `tools/collapse_kk.py`. Stress: position of the stressed vowel, words of two
+or more syllables whose entry marks it. Where this section and the text above disagree, this section is the current state.
+
+| set | system | words right | stress right |
+|---|---|---|---|
+| dev (1,596 words, stress on 1,337) | before | 59.7% | 56.1% |
+| dev (1,596 words, stress on 1,337) | after | 63.7% | 94.5% |
+| dev (1,596 words, stress on 1,337) | espeak-ng | 61.6% | 47.5% |
+| test (421 words, stress on 337) | before | 58.9% | 53.4% |
+| test (421 words, stress on 337) | after | 63.7% | 94.7% |
+| test (421 words, stress on 337) | espeak-ng | 61.5% | 48.1% |
+
+espeak's notation was kept where the phonemic transcription of McCollum & Chen, "Kazakh" (JIPA 51, 2021) agrees. New rules: the reduced vowels,
+the glides of и у, voicing and place assimilation across suffixes, unstressed person endings, and the stress of Russian loans from the Russian
+dictionary of the data directory. The gold is small, narrow and mixed, with many Russian loans and names. `collapse_kk.py`
+folds more variants than before, so the WikiPron number of the older table is not comparable; with the new collapse the old engine scores
+66.2% / 52.0% (frequent words / all) and the new one 76.8% / 55.4% (espeak 76.0% / 53.1%).

@@ -171,6 +171,8 @@ pub enum Lang {
     Uz,
     Kk,
     Hy,
+    /// Western Armenian
+    Hyw,
     Ka,
     Vi,
     /// Thai (Bangkok).
@@ -313,6 +315,7 @@ impl Lang {
             "lo" | "lao" | "lo-la" => Some(Lang::Lo),
             "ka" | "kat" => Some(Lang::Ka),
             "hy" | "hye" => Some(Lang::Hy),
+            "hyw" | "hy-arevmda" => Some(Lang::Hyw),
             "kk" | "kaz" => Some(Lang::Kk),
             "uz" | "uzb" => Some(Lang::Uz),
             "az" | "aze" => Some(Lang::Az),
@@ -384,7 +387,7 @@ impl Lang {
     }
 
     /// Every language code the crate knows, in a stable order.
-    pub const ALL: &[Lang] = &[Lang::En, Lang::EnGb, Lang::EnAu, Lang::EnNz, Lang::EnIn, Lang::EnSc, Lang::EnIe, Lang::EnCa, Lang::Es, Lang::EsLa, Lang::It, Lang::De, Lang::Ru, Lang::Fr, Lang::Pt, Lang::Pl, Lang::Uk, Lang::Tr, Lang::Nl, Lang::Cs, Lang::El, Lang::Ro, Lang::Hu, Lang::Fi, Lang::Sv, Lang::Id, Lang::Ca, Lang::Ar, Lang::ArLev, Lang::ArLb, Lang::ArSy, Lang::ArJo, Lang::ArPs, Lang::ArPsRural, Lang::ArEg, Lang::ArSaid, Lang::ArGulf, Lang::ArNajd, Lang::ArHijz, Lang::ArBh, Lang::ArOm, Lang::ArBdw, Lang::ArIq, Lang::ArYe, Lang::ArSd, Lang::ArMa, Lang::ArDz, Lang::ArTn, Lang::ArLy, Lang::Am, Lang::Bg, Lang::Da, Lang::Et, Lang::Hr, Lang::Lt, Lang::Lv, Lang::Sk, Lang::Sl, Lang::Ti, Lang::Sw, Lang::Ha, Lang::Zu, Lang::Xh, Lang::Af, Lang::Rw, Lang::Sn, Lang::Om, Lang::Hi, Lang::Mr, Lang::Ne, Lang::Bn, Lang::Pa, Lang::Gu, Lang::Ta, Lang::Te, Lang::Kn, Lang::Ml, Lang::Si, Lang::Ko, Lang::Lb, Lang::Be, Lang::Mn, Lang::La, Lang::Eo, Lang::Ms, Lang::Tl, Lang::Sq, Lang::Az, Lang::Uz, Lang::Kk, Lang::Hy, Lang::Ka, Lang::Vi, Lang::Ja, Lang::Th, Lang::Lo];
+    pub const ALL: &[Lang] = &[Lang::En, Lang::EnGb, Lang::EnAu, Lang::EnNz, Lang::EnIn, Lang::EnSc, Lang::EnIe, Lang::EnCa, Lang::Es, Lang::EsLa, Lang::It, Lang::De, Lang::Ru, Lang::Fr, Lang::Pt, Lang::Pl, Lang::Uk, Lang::Tr, Lang::Nl, Lang::Cs, Lang::El, Lang::Ro, Lang::Hu, Lang::Fi, Lang::Sv, Lang::Id, Lang::Ca, Lang::Ar, Lang::ArLev, Lang::ArLb, Lang::ArSy, Lang::ArJo, Lang::ArPs, Lang::ArPsRural, Lang::ArEg, Lang::ArSaid, Lang::ArGulf, Lang::ArNajd, Lang::ArHijz, Lang::ArBh, Lang::ArOm, Lang::ArBdw, Lang::ArIq, Lang::ArYe, Lang::ArSd, Lang::ArMa, Lang::ArDz, Lang::ArTn, Lang::ArLy, Lang::Am, Lang::Bg, Lang::Da, Lang::Et, Lang::Hr, Lang::Lt, Lang::Lv, Lang::Sk, Lang::Sl, Lang::Ti, Lang::Sw, Lang::Ha, Lang::Zu, Lang::Xh, Lang::Af, Lang::Rw, Lang::Sn, Lang::Om, Lang::Hi, Lang::Mr, Lang::Ne, Lang::Bn, Lang::Pa, Lang::Gu, Lang::Ta, Lang::Te, Lang::Kn, Lang::Ml, Lang::Si, Lang::Ko, Lang::Lb, Lang::Be, Lang::Mn, Lang::La, Lang::Eo, Lang::Ms, Lang::Tl, Lang::Sq, Lang::Az, Lang::Uz, Lang::Kk, Lang::Hy, Lang::Hyw, Lang::Ka, Lang::Vi, Lang::Ja, Lang::Th, Lang::Lo];
 
     pub fn code(self) -> &'static str {
         match self {
@@ -478,6 +481,7 @@ impl Lang {
             Lang::Uz => "uz",
             Lang::Kk => "kk",
             Lang::Hy => "hy",
+            Lang::Hyw => "hyw",
             Lang::Ka => "ka",
             Lang::Vi => "vi",
             Lang::Th => "th",
@@ -495,7 +499,7 @@ impl Lang {
 
     /// Languages whose own script is not Latin and that new text mixes with Latin words (see `push_word`).
     pub fn is_non_latin(self) -> bool {
-        self.is_indic() || matches!(self, Lang::Ko | Lang::Ka | Lang::Hy | Lang::Be | Lang::Kk | Lang::Mn | Lang::Am | Lang::Ti | Lang::Uk | Lang::El | Lang::Th | Lang::Lo) || self.ar_dialect().is_some() || self.rule_file().is_some_and(|e| e.script != "Latn")
+        self.is_indic() || matches!(self, Lang::Ko | Lang::Ka | Lang::Hy | Lang::Hyw | Lang::Be | Lang::Kk | Lang::Mn | Lang::Am | Lang::Ti | Lang::Uk | Lang::El | Lang::Th | Lang::Lo) || self.ar_dialect().is_some() || self.rule_file().is_some_and(|e| e.script != "Latn")
     }
 
     /// A code with an optional private-use register subtag, Arabic dialects only: `ar-eg-x-casual`,
@@ -602,7 +606,7 @@ impl Lang {
             Lang::Az => az::IMPLEMENTED,
             Lang::Uz => uz::IMPLEMENTED,
             Lang::Kk => kk::IMPLEMENTED,
-            Lang::Hy => hy::IMPLEMENTED,
+            Lang::Hy | Lang::Hyw => hy::IMPLEMENTED,
             Lang::Ka => ka::IMPLEMENTED,
             Lang::Vi => vi::IMPLEMENTED,
             Lang::Th => th::IMPLEMENTED,
@@ -1144,7 +1148,7 @@ impl G2p {
             Lang::Az => az::join(&mut outs),
             Lang::Uz => uz::join(&mut outs),
             Lang::Kk => kk::join(&mut outs),
-            Lang::Hy => hy::join(&mut outs),
+            Lang::Hy | Lang::Hyw => hy::join(&mut outs),
             Lang::Ka => ka::join(&mut outs),
             Lang::Vi => vi::join(&mut outs),
             Lang::Th => th::join(&mut outs),
@@ -1189,7 +1193,7 @@ impl G2p {
                 Some({ use unicode_normalization::UnicodeNormalization; text.nfc().collect() })
             }
             Lang::Uz => Some(uz::prenormalize(text)),
-            Lang::Hy => Some(hy::prenormalize(text)),
+            Lang::Hy | Lang::Hyw => Some(hy::prenormalize(text)),
             Lang::Vi => Some(vi::prenormalize(text)),
             Lang::Th => Some(th::prenormalize(text)),
             Lang::Lo => Some(lo::prenormalize(text)),
@@ -1551,7 +1555,7 @@ impl G2p {
                 Lang::Pt => pt::word(&lw),
                 Lang::Pl => pl::word(&lw),
                 Lang::Uk => uk::word(&lw),
-                Lang::Tr => tr::word(&lw),
+                Lang::Tr => tr::word_cased(&lw, w.starts_with(char::is_uppercase)),
                 Lang::Nl => nl::word(&lw),
                 Lang::Cs => cs::word(&lw),
                 Lang::El => el::word(&lw),
@@ -1595,7 +1599,7 @@ impl G2p {
                 Lang::Si => si::word(&lw),
                 Lang::Lb => lb::word(&lw),
                 Lang::Be => be::word(&lw),
-                Lang::Mn => mn::word(&lw),
+                Lang::Mn => mn::word_with(&lw, if mn::loan_shape(&lw) { self.russian().dictionary_stress(&lw) } else { None }),
                 Lang::La => la::word(&lw),
                 Lang::Eo => eo::word(&lw),
                 Lang::Ms => ms::word(&lw),
@@ -1603,8 +1607,9 @@ impl G2p {
                 Lang::Sq => sq::word(&lw),
                 Lang::Az => az::word(&lw),
                 Lang::Uz => uz::word(&lw),
-                Lang::Kk => kk::word(&lw),
+                Lang::Kk => kk::word_with(&lw, if kk::loan_shape(&lw) { self.russian().dictionary_stress(&lw) } else { None }),
                 Lang::Hy => hy::word(&lw),
+                Lang::Hyw => hy::word_western(&lw),
                 Lang::Ka => ka::word(&lw),
                 Lang::Vi => vi::word(&lw),
                 Lang::Th => th::word(&lw),
@@ -1853,7 +1858,7 @@ fn script_of(l: Lang) -> u8 {
         Lang::El => 2,
         Lang::Ko => 3,
         Lang::Ka => 4,
-        Lang::Hy => 5,
+        Lang::Hy | Lang::Hyw => 5,
         Lang::Am | Lang::Ti => 6,
         Lang::Hi | Lang::Mr | Lang::Ne => 7,
         Lang::Bn => 8,

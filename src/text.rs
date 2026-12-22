@@ -270,7 +270,7 @@ pub fn minus_word(lang: crate::Lang) -> Option<&'static str> {
         Lv => "mīnus",
         Sq | Uz | Eo => "minus",
         Az => "mənfi",
-        Hy => "մինուս",
+        Hy | Hyw => "մինուս",
         Ka => "მინუს",
         Hi | Ne => "माइनस",
         Mr => "उणे",

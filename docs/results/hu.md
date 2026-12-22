@@ -113,7 +113,25 @@ and single letters/abbreviations with several readings (*q, mp, tsz, ui*).
   *ch* in loans is `h` (*technika*) unless word-initial or final.
 * Compound boundaries are not detected beyond the listed prefixes, so
   *házsor* is read with `ʒ` and *kisszoba* with `sː`.
-* No cross-word voicing assimilation in `join` (espeak does none either).
 * Vowel shortening in derived stems (*víz* → *vizet*) only when spelled.
 * Secondary stress (`ˌ`) is never written; espeak's `$unstressend` word list
   is not reproduced (always `ˈ` on the first syllable).
+
+## 2026-12-22: Wiktionary IPA with stress marks
+
+The WikiPron files drop the stress marks, so stress was unmeasured until now. This set is the IPA of the Hungarian entries of en.wiktionary
+(kaikki.org dump, CC BY-SA, evaluation only, not in the repository), split by sha256(word) % 5: bucket 0 is test, scored once on this date,
+the rest is dev, which the rules were tuned on. Words: through `tools/collapse_hu.py`. Stress: position of the stressed vowel, words of two
+or more syllables whose entry marks it. Where this section and the text above disagree, this section is the current state.
+
+| set | system | words right | stress right |
+|---|---|---|---|
+| dev (31,227 words, stress on 30,053) | before | 98.7% | 99.6% |
+| dev (31,227 words, stress on 30,053) | after | 98.7% | 99.6% |
+| dev (31,227 words, stress on 30,053) | espeak-ng | 92.1% | 94.5% |
+| test (7,702 words, stress on 7,424) | before | 98.9% | 99.7% |
+| test (7,702 words, stress on 7,424) | after | 98.9% | 99.7% |
+| test (7,702 words, stress on 7,424) | espeak-ng | 92.5% | 94.4% |
+
+New: voicing assimilation between two words without a pause (hat gép hˈɑd ɡˈeːp, víz kell vˈiːs kˈɛll, egy ház ˈɛcː hˈaːz); v does not trigger it.
+No gold here scores running text and espeak does not do it, so it is unmeasured; single words are unchanged.

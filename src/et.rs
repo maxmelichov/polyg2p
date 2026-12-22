@@ -2,14 +2,20 @@
 //!
 //! Estonian spelling is close to phonemic (Wikipedia, "Estonian phonology" and the Wiktionary
 //! Estonian pronunciation appendix, both CC BY-SA, read 2026-11-28). Rules written here:
-//! * stress on the first syllable (compounds' later stress is not marked);
+//! * stress on the first syllable (compounds' later stress is not marked); in loans on a later syllable with a long
+//!   vowel (restoran, but baleriin bɑlerˈiːn, operatsioon) or a loan ending such as -ell -ett -ent -ism, told apart from
+//!   compounds by a list of native second members (ülikool, raudtee);
+//! * l n s t are palatalised (`ʲ`) after a short stressed vowel when they begin a geminate or a cluster before i or j
+//!   (kotti kˈotʲːi, palki pˈɑlʲki, tantsi tˈɑnʲtsi); in the nominative of such nouns, where the
+//!   i is gone, only for the listed ones (kott, kass, palk);
 //! * `õ ä ö ü` are `ɤ æ ø y`, `a` is `ɑ`; a doubled vowel is long (`ː`);
 //! * a doubled consonant is long (`ː`), `pp tt kk` likewise: the third (overlong) degree is not
 //!   written in the orthography and is not marked;
 //! * `b d g` are the unaspirated lenis stops, written `b d ɡ` as spelled; `p t k` are written `p t k`;
 //! * `ng` is `ŋk`, `nk` is `ŋk`, `š ž` are `ʃ ʒ`, `h` is `h`, `j` is `j`, `v` is `v`;
-//! * loan letters `c q w x z f` are mapped to `k k v ks ts f`.
-//! Palatalisation and quantity degree 3 are not in the spelling and are left unmarked.
+//! * loan letters `c q w x z f` are mapped to `k k v ks s f`.
+//! Quantity degree 3 is not in the spelling (kooli is both the genitive with degree 2 and the partitive with degree 3) and
+//! is left unmarked.
 
 use crate::Out;
 
@@ -45,10 +51,98 @@ fn vowel(c: char) -> Option<(&'static str, &'static str)> {
 fn cons(c: char) -> Option<&'static str> {
     Some(match c {
         'b' => "b", 'd' => "d", 'f' => "f", 'g' => "ɡ", 'h' => "h", 'j' => "j", 'k' => "k", 'l' => "l", 'm' => "m",
-        'n' => "n", 'p' => "p", 'r' => "r", 's' => "s", 't' => "t", 'v' => "v", 'w' => "v", 'z' => "ts", 'š' => "ʃ",
+        'n' => "n", 'p' => "p", 'r' => "r", 's' => "s", 't' => "t", 'v' => "v", 'w' => "v", 'z' => "s", 'š' => "ʃ",
         'ž' => "ʒ", 'c' => "k", 'q' => "k", 'x' => "ks",
         _ => return None,
     })
+}
+
+/// Second members of compounds with a long vowel or a loan ending: they do not take the stress.
+#[rustfmt::skip]
+const SECOND_MEMBERS: &[&str] = &[
+    "kool", "tool", "maa", "töö", "raamat", "keel", "saar", "mees", "naine", "juur", "puu", "suu", "luu", "kuu", "muuseum", "noor", "poeg", "joon", "hoov", "riik", "söök", "jook", "kiir", "hiir", "piir", "piim", "pool", "saade", "saal", "saali", "kaart", "paat", "saak", "tee",
+    "maal", "keelne", "aasta", "päev", "voor", "vool", "kaal", "laad", "loom", "seen", "viin", "liin", "liik", "viis", "teel", "reede", "neem", "meel", "keeld", "keelt", "saad", "käärid", "sööt", "roog", "toode", "hoone", "kiiv", "laager", "aare", "haav", "vaag", "vaat", "nõõr", "sõõr",
+    "jäätis", "jää", "määr", "väär", "äär", "õõn", "tööd", "nööp", "röövel", "hüüd", "püük", "müük", "süüd", "süü", "rüü", "luud", "ruum", "suur", "kuul", "muutus", "kuusk", "kuum", "puur", "soo", "roos", "hoog", "loo", "too", "roots", "koor", "hool", "moos", "poest",
+    "kaas", "taas", "vaas", "klaas", "kraan", "laas", "raam", "raap", "laasti", "raadio", "baas", "baar", "gaas", "paar", "haab", "saag", "vaade", "taar", "paak", "aas", "aeg", "teema", "meeter", "meetri", "tiib", "tiik", "kiil", "kiik",
+    "viit", "niit", "pliit", "siid", "liiv", "riie", "riis", "tiim", "keet", "leek", "leer", "veer", "peegel", "meede", "sees", "suusa", "jaam", "hääl", "haara", "koondis", "koosolek", "koostöö", "pääs", "jääk", "löök", "lööm", "käänd", "käänu", "võõras", "võõra", "rõõm", "saami", "saaja", "töötus", "tööta", "töötlus", "tooja", "tootja", "liit", "liid", "loov", "vääri", "väärt", "ruumi", "hoid", "hoiu", "riig", "piirk", "hoole",
+    "haarde", "juuli", "juuni", "leevendus", "keetja", "jääge", "jäägi", "maastik", "maale", "loome", "looma", "looja", "loolane", "seade", "seadme", "seadus", "sõõrik", "süsteem", "saavutus", "naaber", "naabri", "muusik", "kaamera", "raamis", "raamid", "poodi", "pood", "söödav", "jooks", "jooksu",
+    "leeve", "keere", "keeris", "teemant", "sool", "voog", "voodi", "poole", "poolne", "kooli",
+];
+
+/// Endings that take the stress, in the shape they have before an ending in -i or another vowel.
+const STRESSED_ENDINGS: &[&str] = &["ell", "ett", "ull", "oll", "ess", "iss", "ent", "ant", "ekt", "akt", "ism", "alist", "urist", "anss", "enss", "ont", "erm", "ekst", "end$", "app"];
+
+const CASES: &[&str] = &["", "d", "l", "lt", "le", "s", "st", "sse", "ga", "ks", "ni", "na", "ta", "de", "del", "dele", "delt", "dest", "desse", "des", "dega", "deni", "deks", "dena", "deta", "id", "ke", "kest", "kese", "kesed"];
+
+/// Byte offset where the stressed syllable's vowel starts: the first vowel, or a later one in a loan.
+fn stress_at(lw: &str) -> usize {
+    let c: Vec<(usize, char)> = lw.char_indices().collect();
+    let v = |i: usize| c.get(i).is_some_and(|x| vowel(x.1).is_some());
+    let first = (0..c.len()).find(|&i| v(i)).unwrap_or(0);
+    // a later long vowel, the last one; a second member of a compound that begins at or before it blocks this
+    let mut at = None;
+    let mut i = first + 1;
+    while i + 1 < c.len() {
+        if v(i) && c[i].1 == c[i + 1].1 && !(i == first + 1 && v(first)&& c[first].1 == c[i].1) {
+            at = Some(i);
+            i += 1;
+        }
+        i += 1;
+    }
+    if at.is_none() {
+        // a loan ending with a short vowel, bare or before a case ending in a vowel
+        for e in STRESSED_ENDINGS {
+            let (e, bare) = e.strip_suffix('$').map_or((*e, false), |e| (e, true));
+            for (b, _) in lw.rmatch_indices(e) {
+                let tail = &lw[b + e.len()..];
+                let i = c.iter().position(|x| x.0 == b).unwrap_or(0);
+                let k = (i..c.len()).rfind(|&k| v(k) && k < i + e.chars().count()).unwrap_or(i);
+                if i > first && !v(i - 1) && (tail.is_empty() || !bare && ["i", "id", "it", "iga", "is", "ist", "ile", "ilt", "il", "ina", "ini", "iks", "iga", "ita", "ina", "ini", "ide", "idesse", "idest", "idelt", "idena", "ideks", "ideta", "ideni", "isse", "ide", "eid", "ides", "idel", "idele", "idega"].contains(&tail)) {
+                    at = Some(k);
+                }
+            }
+        }
+    }
+    let Some(i) = at else { return c.get(first).map_or(0, |x| x.0) };
+    let b = c[i].0;
+    let blocked = SECOND_MEMBERS.iter().any(|m| {
+        let k = m.char_indices().zip(m.chars().skip(1)).find(|((_, a), b)| a == b && vowel(*a).is_some()).map(|((k, _), _)| k);
+        match k {
+            // short members (tee, maa, loo) only before a case ending, so that they do not match inside a loan
+            Some(k) => {
+                b >= k && b - k > c[first].0 && lw.is_char_boundary(b - k) && lw[b - k..].strip_prefix(m).is_some_and(|rest| m.chars().count() > 3 || CASES.contains(&rest))
+            }
+            None => false,
+        }
+    });
+    // the verbs in -eerima are never compounds
+    let verb = ["eeri", "eeru"].iter().any(|e| lw[b..].starts_with(e)) && c[..i].iter().filter(|x| vowel(x.1).is_some()).count() >= 2 || lw[b..].starts_with("eeri") && !blocked;
+    if blocked && !verb { c[first].0 } else { b }
+}
+
+/// Nouns in an old -i whose final consonant keeps its palatalisation in the nominative.
+#[rustfmt::skip]
+const PALATAL_NOMINATIVES: &[&str] = &[
+    "kott", "kass", "palk", "hunt", "pall", "sall", "kunst", "loss", "klass", "kast", "mast", "plats", "müts", "kutt", "nutt", "jutt", "rott", "pott", "tort", "kett", "vatt", "mutt", "nett", "lill", "pill", "müll", "tüll", "null", "rull", "vall", "sell", "tell",
+    "pann", "kann", "vann", "konn", "punn", "tünn", "süst", "test", "post", "rist", "tants", "kants", "sants", "film", "pilt", "sült", "silt", "salk", "talk", "tolk", "pulk", "valss", "kents", "poiss", "sort", "käsn",
+];
+
+/// Is the consonant at `i` (a letter index) palatalised: l n s t that open a geminate or cluster after the short stressed
+/// vowel at `sv`, before i or j?
+fn palatal(c: &[char], i: usize, sv: usize, lw: &str) -> bool {
+    if i != sv + 1 || vowel(c[sv]).is_none() || !matches!(c[i], 'l' | 'n' | 's' | 't') {
+        return false;
+    }
+    let end = (i..c.len()).find(|&k| vowel(c[k]).is_some() || c[k] == 'j').unwrap_or(c.len());
+    let cl: String = c[i..end].iter().collect();
+    let fit = match c[i] {
+        'l' => cl.len() >= 2 || c.get(end) == Some(&'j'),
+        'n' => matches!(cl.as_str(), "nn" | "nt" | "nd" | "nts") || cl == "n" && c.get(end) == Some(&'j'),
+        's' => matches!(cl.as_str(), "ss" | "st"),
+        _ => matches!(cl.as_str(), "tt" | "ts"),
+    };
+    let before = matches!(c.get(end), Some('i') | Some('j')) && !(c.get(end) == Some(&'i') && c.get(end + 1).is_some_and(|&x| vowel(x).is_some()));
+    fit && (before || end == c.len() && PALATAL_NOMINATIVES.contains(&lw))
 }
 
 pub fn word(w: &str) -> String {
@@ -61,12 +155,16 @@ pub fn word(w: &str) -> String {
         return String::new();
     }
     let mut out = String::new();
+    let text: String = c.iter().collect();
+    let byte = stress_at(&text);
+    // letter index of the stressed vowel
+    let sv = text[..byte].chars().count();
     let mut stressed = !UNSTRESSED.contains(&lw.as_str());
     let mut i = 0;
     while i < c.len() {
         let ch = c[i];
         if let Some((short, long)) = vowel(ch) {
-            if stressed {
+            if stressed && i >= sv {
                 out.push('ˈ');
                 stressed = false;
             }
@@ -92,6 +190,9 @@ pub fn word(w: &str) -> String {
                 continue;
             }
             out.push_str(ph);
+            if palatal(&c, i, sv, &text) {
+                out.push('ʲ');
+            }
             if dbl {
                 out.push('ː');
                 i += 2;
@@ -188,6 +289,16 @@ mod tests {
             ("ja", "jɑ"), ("tere", "tˈere"),
         ] {
             assert_eq!(p(w), e, "{w}");
+        }
+    }
+
+    #[test]
+    fn loan_stress_and_palatalisation() {
+        for (w, e) in [
+            ("baleriin", "bɑlerˈiːn"), ("operatsioon", "operɑtsiˈoːn"), ("hotell", "hotˈelː"), ("devalveerima", "devɑlvˈeːrimɑ"), ("raudtee", "rˈɑudteː"), ("keskkool", "kˈeskːoːl"),
+            ("restoran", "rˈestorɑn"), ("tegemist", "tˈeɡemist"), ("kotti", "kˈotʲːi"), ("palk", "pˈɑlʲk"), ("tantsima", "tˈɑnʲtsimɑ"), ("kasti", "kˈɑsʲti"), ("hani", "hˈɑni"), ("ringi", "rˈiŋki"),
+        ] {
+            assert_eq!(super::word(w), e, "{w}");
         }
     }
 

@@ -33,7 +33,7 @@ fn digitwise_fraction(lang: Lang) -> bool {
         lang,
         Lang::Sw | Lang::Ha | Lang::Zu | Lang::Xh | Lang::Af | Lang::Rw | Lang::Sn | Lang::Om | Lang::Hi | Lang::Mr | Lang::Ne
             | Lang::Bn | Lang::Pa | Lang::Gu | Lang::Ta | Lang::Te | Lang::Kn | Lang::Ml | Lang::Si | Lang::Lb | Lang::Be
-            | Lang::Mn | Lang::La | Lang::Eo | Lang::Ms | Lang::Tl | Lang::Sq | Lang::Az | Lang::Uz | Lang::Kk | Lang::Hy
+            | Lang::Mn | Lang::La | Lang::Eo | Lang::Ms | Lang::Tl | Lang::Sq | Lang::Az | Lang::Uz | Lang::Kk | Lang::Hy | Lang::Hyw
             | Lang::Ka | Lang::Vi | Lang::Ko | Lang::Ti | Lang::Th | Lang::Lo | Lang::Rules(_)
     )
 }
@@ -313,7 +313,7 @@ fn expand_plain(tok: &str, lang: Lang, _prev: &str, next: &str, out: &mut Vec<St
             Lang::Uz => uz::DECIMAL,
             Lang::Kk => kk::DECIMAL,
             Lang::Rules(i) => crate::ruleset::entry(i).rules().decimal,
-            Lang::Hy => hy::DECIMAL,
+            Lang::Hy | Lang::Hyw => hy::DECIMAL,
             Lang::Ka => ka::DECIMAL,
             Lang::Vi => vi::DECIMAL,
             Lang::Th => th::DECIMAL,
@@ -430,7 +430,7 @@ pub fn symbol(c: char, lang: Lang) -> Option<&'static str> {
         (Lang::Uz, _) => return uz::symbol(c),
         (Lang::Kk, _) => return kk::symbol(c),
         (Lang::Rules(i), _) => return crate::ruleset::entry(i).rules().symbol(c),
-        (Lang::Hy, _) => return hy::symbol(c),
+        (Lang::Hy | Lang::Hyw, _) => return hy::symbol(c),
         (Lang::Ka, _) => return ka::symbol(c),
         (Lang::Vi, _) => return vi::symbol(c),
         (Lang::Th, _) => return th::symbol(c),
@@ -572,7 +572,7 @@ pub fn cardinal(n: u128, lang: Lang) -> Vec<String> {
         Lang::Az => az::cardinal(n),
         Lang::Uz => uz::cardinal(n),
         Lang::Kk => kk::cardinal(n),
-        Lang::Hy => hy::cardinal(n),
+        Lang::Hy | Lang::Hyw => hy::cardinal(n),
         Lang::Ka => ka::cardinal(n),
         Lang::Vi => vi::cardinal(n),
         Lang::Th => th::cardinal(n),
