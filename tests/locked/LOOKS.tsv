@@ -48,3 +48,7 @@
 2026-12-22	wikt_niu words sha256%5==0	b8c9f28eec12b6208cff5c301d8606a36450f9e5ab9fb63915e3d16d56ef77d6	-	-	rule file niu: polyg2p broad acc 100.0% PER 0.0%; polyg2p lang acc 100.0% PER 0.0% (n 1)
 2026-12-22	wikt_tvl words sha256%5==0	d6fb15122ed21993461d5a323ebd36d48f0e7d3a47088de40578158744ddc23f	-	-	rule file tvl: polyg2p broad acc 100.0% PER 0.0%; polyg2p lang acc 100.0% PER 0.0% (n 2)
 2026-12-22	bench/austro/gold/wikt_cbk_ipa.tsv words sha256%5==0	71dee5e94be05815ca4b1774c94aee08e400f4d96adf5a711733106c5bb3264a	-	-	rule file cbk: polyg2p broad acc 59.1% PER 9.3%; polyg2p lang acc 78.2% PER 5.0% (n 110)
+2026-12-22	wikt_ch words sha256%5==0	78d5bb7adef0ad051e053e695e111c88fe5c33b52eb036947db229c44d30cdb5	-	-	rule file ch: polyg2p broad acc 80.0% PER 7.1%; polyg2p lang acc 80.0% PER 7.1% (n 5)
+2026-12-22	wikt_gil words sha256%5==0	07f8926e7f0572c9497e5e5a959db29b4a9bd607497c693af8855b576d25994d	-	-	rule file gil: polyg2p broad acc 50.0% PER 20.0%; polyg2p lang acc 50.0% PER 20.0% (n 4)
+2026-12-22	wikt_pau words sha256%5==0	e39aaa795b57d3c2cfa292f15dabfd09ff6b12ce4197da6d1a57ad96781b4fe8	-	-	rule file pau: polyg2p broad acc 26.7% PER 22.4%; polyg2p lang acc 46.7% PER 12.9% (n 15)
+2026-12-22	wikt_pon words sha256%5==0	f0d77bddd47116708517e7ac8855d33caf7e354283b15a0507ba305a803a984d	-	-	rule file pon: polyg2p broad acc 79.5% PER 6.4%; polyg2p lang acc 84.1% PER 4.5% (n 44)

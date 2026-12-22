@@ -1,0 +1,162 @@
+// Pohnpeian (lokaiahn Pohnpei).
+// Sources: Wikipedia "Pohnpeian language" (spelling, sounds, assimilation, numerals); omniglot.com, numbers in Pohnpeian.
+// h marks a long vowel, oa is ɔ, d is t and t the laminal t̻, s is sʲ, pw pʷ, mw mʷ. e is written ɛ; the spelling does not show the
+// closer e. Glides between vowels that the spelling leaves out are added (diar tijɐr, moul mowul). n takes the place of a
+// following p, k. Stress on a last syllable that is long or closed, else on the penult.
+name = Pohnpeian
+alias = pon-fm ponapean
+script = Latn
+gold = wikt_pon
+apostrophe = ʼ
+decimal = poaint
+minus = mainus
+
+[classes]
+V = a e i o u ā ē ī ō ū á é í ó ú
+C = b c d f g h j k l m n ñ p q r s t v w x y z
+L = aː eː iː oː uː
+S = i̯ u̯ e̯ o̯
+N = a e i o u aː eː iː oː uː
+K1 = b c d f g j k l m n p q r s t v x y z
+K = p pʷ t t̻ k m mʷ n ŋ l r s sʲ w j
+LV = ɐː ɛː iː oː ɔː uː
+
+[map]
+
+a > ɐ
+ah > ɐː
+e > ɛ
+eh > ɛː
+i > i
+ih > iː
+o > o
+oh > oː
+oa > ɔ
+oah > ɔː
+u > u
+uh > uː
+ai > ɐ j
+ei > ɛ j
+oi > o j
+ui > u j
+oai > ɔ j
+au > ɐ w
+eu > ɛ w
+ou > o w
+iu > i w
+ai > ɐ j i / #_{K1}
+au > ɐ w u / _{K1}
+ou > o w u / _l | _n
+i > j / #_[aeou] | [aeouh]_[aeou]
+i > i j / {C}~h_[aeou]
+u > u w / {C}~h_[aei]
+u > w / [aeio]_[aeio]
+i > j / [aeo]h_#
+u > w / [aeio]h_#
+k > k
+l > l
+m > m
+mw > mʷ
+mmw > mʷ mʷ
+mpw > mʷ pʷ
+n > n
+n > m / [aeiou]_p~w
+n > mʷ / [aeiou]_pw
+n > ŋ / [aeiou]_k
+tt > t̻
+ng > ŋ
+p > p
+pw > pʷ
+r > r
+s > sʲ
+d > t
+t > t̻
+w > w
+h > 0
+c > k
+f > p
+g > k
+j > s
+q > k
+v > p
+x > k s
+y > j
+z > s
+b > p
+ʼ > 0
+- > 0
+
+[stress]
+final {LV}
+final / _{K}+#
+penult
+
+[clitics]
+a e en i oh me nan
+
+[num]
+0: sohte
+1: ehu
+2: riau
+3: siluh
+4: pahieu
+5: limau
+6: weneu
+7: isuh
+8: waluh
+9: duwau
+10: eisek[ >>]
+20: rieisek[ >>]
+30: silihsek[ >>]
+40: pahisek[ >>]
+50: limeisek[ >>]
+60: weneisek[ >>]
+70: isihsek[ >>]
+80: welihsek[ >>]
+90: duweisek[ >>]
+100: epwiki[ >>]
+200: riepwiki[ >>]
+300: silipwiki[ >>]
+400: pahpwiki[ >>]
+500: limepwiki[ >>]
+600: wenepwiki[ >>]
+700: isipwiki[ >>]
+800: welipwiki[ >>]
+900: duwepwiki[ >>]
+1000: kid[ >>]
+2000: << kid[ >>]
+1000000: << milion[ >>]
+
+[symbols]
+% = pwihsent
+& = oh
+$ = dala
+€ = euro
+
+[letters]
+a = ej
+b = bi
+c = si
+d = di
+e = i
+f = ef
+g = d͡ʒi
+h = ejt͡ʃ
+i = aj
+j = d͡ʒej
+k = kej
+l = el
+m = em
+n = en
+o = ow
+p = pi
+q = kju
+r = ar
+s = es
+t = ti
+u = ju
+v = vi
+w = dabolju
+x = eks
+y = waj
+z = zi
