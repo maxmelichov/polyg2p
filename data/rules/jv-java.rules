@@ -1,0 +1,143 @@
+// Javanese in Aksara Jawa (hanacaraka). The script writes what the Latin spelling leaves out: taling (é, è) and pepet (ə)
+// are different signs, and the dental and retroflex stops have letters of their own. The [pre] rules turn the aksara into
+// the Latin spelling with é for taling and ê for pepet, and the rules of jv.rules read that.
+// ꦲ is h between vowels and only carries the vowel at the start of a word (modern pronunciation: ꦲꦫ "ara").
+// Sources: Wikipedia "Javanese script" and "Javanese orthography".
+name = Javanese (Aksara Jawa)
+script = Java
+include = jv
+decimal = ꦏꦺꦴꦩ
+minus = ꦩꦶꦤ꧀
+gold = jav_java_broad
+
+[classes]
+K  = ꦏ ꦑ ꦐ ꦒ ꦓ ꦔ  ꦕ ꦖ ꦗ ꦙ ꦚ  ꦘ  ꦛ  ꦜ  ꦝ  ꦞ  ꦟ ꦠ ꦡ ꦢ ꦣ ꦤ ꦥ ꦦ ꦧ ꦨ ꦩ ꦪ ꦫ ꦬ ꦭ ꦮ ꦯ ꦰ ꦱ ꦲ
+KL = k k q g g ng c c j j ny ny th th dh dh n t t d d n p p b b m y r r l w ś ś ś h
+// signs that replace the inherent vowel, and the medial r and y, which carry it further
+VS = ꦴ ꦶ ꦷ ꦸ ꦹ ꦺ ꦻ ꦼ ꦽ ꦾ ꦿ ꧀ ꦵ
+F  = f v z sy '
+
+[pre]
+// letters for foreign sounds (cecak telu)
+ꦏ꦳ > ꦏ꧀ꦲ
+ꦥ꦳ > f
+ꦮ꦳ > v
+ꦗ꦳ > z
+ꦱ꦳ > sy
+ꦒ꦳ > ꦒ
+ꦢ꦳ > ꦢ
+ꦲ꦳ > ꦲ
+ꦔ꦳ > '
+꦳ > 0
+{F} > {F}a / _~{VS}
+// independent vowels
+ꦄꦴ > a
+ꦄ > a
+ꦆ > i
+ꦇ > i
+ꦈꦴ > u
+ꦈ > u
+ꦌ > é
+ꦍ > ai
+ꦎꦴ > au
+ꦎ > o
+ꦉꦴ > rê
+ꦉ > rê
+ꦊ > lê
+ꦋ > lê
+ꦚ꧀ > n / _[ꦕꦗꦖꦙ]
+ꦲ > a / #_~{VS}
+ꦲ > 0 / #_{VS}
+{K} > {KL}a / _~{VS}
+{K} > {KL}
+ꦾ > ya / _~{VS}
+ꦾ > y
+ꦿ > ra / _~{VS}
+ꦿ > r
+ꦽ > rê
+ꦺꦴ > o
+ꦻꦴ > au
+ꦻ > ai
+ꦼꦴ > ê
+ꦺ > é
+ꦼ > ê
+ꦶ > i
+ꦷ > i
+ꦸ > u
+ꦹ > u
+ꦴ > 0
+ꦵ > o
+꧀ > 0
+ꦁ > ng
+ꦀ > m
+ꦂ > r
+ꦃ > h
+
+[num]
+// the words of jv.rules in aksara
+0: ꦤꦺꦴꦭ꧀
+1: ꦱꦶꦗꦶ
+2: ꦭꦺꦴꦫꦺꦴ
+3: ꦠꦼꦭꦸ
+4: ꦥꦥꦠ꧀
+5: ꦭꦶꦩ
+6: ꦲꦼꦤꦼꦩ꧀
+7: ꦥꦶꦠꦸ
+8: ꦮꦺꦴꦭꦸ
+9: ꦱꦔ
+10: ꦱꦼꦥꦸꦭꦸꦃ
+11: ꦱꦼꦮꦼꦭꦱ꧀
+12: ꦫꦺꦴꦭꦱ꧀
+13: ꦠꦼꦭꦸꦭꦱ꧀
+14: ꦥꦠ꧀ꦧꦼꦭꦱ꧀
+15: ꦭꦶꦩꦭꦱ꧀
+16: ꦤꦼꦩ꧀ꦧꦼꦭꦱ꧀
+17: ꦥꦶꦠꦸꦭꦱ꧀
+18: ꦮꦺꦴꦭꦸꦭꦱ꧀
+19: ꦱꦔꦭꦱ꧀
+20: ꦫꦺꦴꦁ ꦥꦸꦭꦸꦃ
+21: ꦱꦼꦭꦶꦏꦸꦂ
+22: ꦫꦺꦴꦭꦶꦏꦸꦂ
+23: ꦠꦼꦭꦸꦭꦶꦏꦸꦂ
+24: ꦥꦠ꧀ꦭꦶꦏꦸꦂ
+25: ꦱꦼꦭꦮꦺ
+26: ꦤꦼꦩ꧀ꦭꦶꦏꦸꦂ
+27: ꦥꦶꦠꦸꦭꦶꦏꦸꦂ
+28: ꦮꦺꦴꦭꦸꦭꦶꦏꦸꦂ
+29: ꦱꦔꦭꦶꦏꦸꦂ
+30: <%link< ꦥꦸꦭꦸꦃ[ >>]
+50: ꦱꦺꦏꦼꦠ꧀[ >>]
+60: ꦱꦼꦮꦶꦢꦏ꧀[ >>]
+70: <%link< ꦥꦸꦭꦸꦃ[ >>]
+100: ꦱꦠꦸꦱ꧀[ >>]
+200: <%link< ꦲꦠꦸꦱ꧀[ >>]
+1000: ꦱꦺꦮꦸ[ >>]
+2000: <%link< ꦲꦺꦮꦸ[ >>]
+10000/1000: << ꦲꦺꦮꦸ[ >>]
+1000000: ꦱꦪꦸꦠ[ >>]
+2000000: <%link< ꦪꦸꦠ[ >>]
+10000000/1000000: << ꦪꦸꦠ[ >>]
+1000000000: ꦱꦩꦶꦭ꧀ꦪꦂ[ >>]
+2000000000: <%link< ꦩꦶꦭ꧀ꦪꦂ[ >>]
+10000000000/1000000000: << ꦩꦶꦭ꧀ꦪꦂ[ >>]
+%link
+0: ꦤꦺꦴꦭ꧀
+1: ꦱꦶꦗꦶ
+2: ꦫꦺꦴꦁ
+3: ꦠꦼꦭꦸꦁ
+4: ꦥꦠꦁ
+5: ꦭꦶꦩꦁ
+6: ꦤꦼꦩ꧀
+7: ꦥꦶꦠꦸꦁ
+8: ꦮꦺꦴꦭꦸꦁ
+9: ꦱꦔꦁ
+
+[symbols]
+% = ꦥꦼꦂꦱꦺꦤ꧀
+& = ꦭꦤ꧀
++ = ꦠꦩ꧀ꦧꦃ
+€ = ꦲꦼꦲꦸꦫꦺꦴ
+$ = ꦢꦺꦴꦭꦂ
+£ = ꦥꦺꦴꦤ꧀
+° = ꦢꦼꦫꦗꦠ꧀
+= = ꦥꦝ ꦏꦫꦺꦴ
