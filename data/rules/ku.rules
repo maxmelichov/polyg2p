@@ -1,0 +1,225 @@
+// Northern Kurdish, Kurmanji (ku, kmr) in the Latin alphabet of the Hawar magazine (Bedirxan 1932).
+// Sources: C. Bedirxan & R. Lescot, Grammaire kurde (1970), ch. 1; W. Thackston, Kurmanji Kurdish: A Reference Grammar,
+// "Phonology" (sounds, stress of nouns and verbs, unstressed endings); Wikipedia "Kurdish alphabets", "Kurmanji".
+// Not in the spelling, and not guessed here: the unaspirated p t k ç (kal), the pharyngeal ħ ʕ of Arabic loans (heft, ereb),
+// the trill inside a word unless written rr. The stress is by rule: last syllable, with unstressed endings.
+name = Kurdish (Kurmanji)
+alias = kmr kur ku-tr ku-sy
+script = Latn
+gold = kmr_latn_broad
+decimal = bîhnok
+minus = kêm
+
+[classes]
+V = a e ê i î o u û
+C = b c ç d f g h j k l m n p q r s ş t v w x y z
+P = ɑː ɛ eː ɪ iː oː ʊ uː
+Q = b d͡ʒ t͡ʃ d f ɡ h ʒ k l m n ŋ p q ɾ r s ʃ t v w x xʷ j z
+
+[pre]
+// endings that take no stress: the ezafe -ê -a -ên, the article -ek and its cases
+0 > · / {V}{*}*{C}_(ê|ên)#
+0 > · / {V}{*}*{C}_(ek|ekê|ekî|eke)#
+0 > · / {V}{*}*{C}_a#
+0 > · / {V}{*}*[aeêoûîu]_(yê|yên|ya|yek|yekê|yekî)#
+
+[map]
+a > ɑː
+b > b
+c > d͡ʒ
+ç > t͡ʃ
+d > d
+e > ɛ
+ê > eː
+f > f
+g > ɡ
+h > h
+ḧ > ħ
+// the numbers seven and eight and their family have ħ everywhere
+h > ħ / #_e(f|ş)t
+i > ɪ
+î > iː
+j > ʒ
+k > k
+l > l
+m > m
+n > n
+n > ŋ / _[gk]
+o > oː
+p > p
+q > q
+r > ɾ
+r > r / #_
+rr > r
+s > s
+ş > ʃ
+t > t
+u > ʊ
+û > uː
+v > v
+w > w
+x > x
+ẍ > ɣ
+xw > xʷ
+y > j
+z > z
+' > 0
+’ > 0
+// foreign letters
+ı > ɪ
+ö > oː
+ü > uː
+ğ > ɣ
+· > ·
+
+[stress]
+mono = yes
+first / _{Q}*·
+// the prefix of the negative and the subjunctive or imperative carries the stress (nákim, bíke)
+first ɪ / #b_{*}+ɪm#
+first (ɑː|ɛ) / #n_{*}+(ɪm|ɪjɛ)#
+first ɑː / #n_{Q}+ɪn#
+// the perfect: the stem is stressed (kirîye, miriye)
+-2 / _jɛ#
+final
+
+[final]
+· > 0
+
+[clitics]
+û
+ji
+bi
+di
+li
+ku
+de
+da
+re
+ra
+ve
+va
+ne
+jî
+e
+in
+im
+
+[words]
+// words that end in ê or a of their own
+xwedê xʷɛdˈeː
+heftê ħɛftˈeː
+heştê ħɛʃtˈeː
+bira bɪrˈɑː
+çima t͡ʃɪmˈɑː
+dinya dɪnjˈɑː
+sema sɛmˈɑː
+çira t͡ʃɪɾˈɑː
+wisa wɪsˈɑː
+niha nɪhˈɑː
+herwiha hɛɾwɪhˈɑː
+wiha wɪhˈɑː
+gelek ɡɛlˈɛk
+yek jˈɛk
+hinek hɪnˈɛk
+çek t͡ʃˈɛk
+heyra hˈɛjɾɑː
+belê bˈɛleː
+erê ˈɛɾeː
+na nˈɑː
+lê lˈeː
+belkî bˈɛlkiː
+yanî jˈɑːniː
+nabe nˈɑːbɛ
+nake nˈɑːkɛ
+naçe nˈɑːt͡ʃɛ
+naxwaze nˈɑːxʷɑːzɛ
+bibe bˈɪbɛ
+bike bˈɪkɛ
+
+[num]
+0: sifir
+1: yek
+2: du
+3: sê
+4: çar
+5: pênc
+6: şeş
+7: heft
+8: heşt
+9: neh
+10: deh
+11: yanzdeh
+12: dwanzdeh
+13: sêzdeh
+14: çardeh
+15: panzdeh
+16: şanzdeh
+17: hivdeh
+18: hijdeh
+19: nozdeh
+20: bîst[ û >>]
+30: sî[ û >>]
+40: çil[ û >>]
+50: pêncî[ û >>]
+60: şêst[ û >>]
+70: heftê[ û >>]
+80: heştê[ û >>]
+90: nod[ û >>]
+100: sed[ û >>]
+200: dused[ û >>]
+300: sêsed[ û >>]
+400: çarsed[ û >>]
+500: pêncsed[ û >>]
+600: şeşsed[ û >>]
+700: heftsed[ û >>]
+800: heştsed[ û >>]
+900: nehsed[ û >>]
+1000: hezar[ û >>]
+2000: << hezar[ û >>]
+1000000: << milyon[ û >>]
+1000000000: << milyar[ û >>]
+
+[symbols]
+% = ji sedî
+& = û
++ = zêde
+= = wekhev
+@ = et
+° = pile
+$ = dolar
+€ = ewro
+£ = pawnd
+
+[abbrev]
+dr = doktor
+prof = profesor
+hwd = her wekî din
+
+[letters]
+a = ɑː
+b = beː
+c = d͡ʒeː
+d = deː
+e = ɛ
+f = feː
+g = ɡeː
+h = heː
+i = ɪ
+j = ʒeː
+k = keː
+l = leː
+m = meː
+n = neː
+o = oː
+p = peː
+q = qeː
+r = reː
+s = seː
+t = teː
+u = ʊ
+v = veː
+w = weː
+x = xeː
+y = jeː
+z = zeː
