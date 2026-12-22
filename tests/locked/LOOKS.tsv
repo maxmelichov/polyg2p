@@ -61,3 +61,6 @@
 2026-12-22	wikt_kri words sha256%5==0	8bf879f00eac58a8b34ab29e6837d6cd5cd35017330358eab2b1fb2888baf268	-	-	rule file kri: polyg2p broad acc 0.0% PER 46.2%; polyg2p lang acc 100.0% PER 0.0% (n 5)
 2026-12-22	wikt_byn words sha256%5==0	e0f37f70093f5e7579743248a669fe512088ea6e1c555080698edd43f26208ad	-	-	rule file byn: polyg2p broad acc 83.3% PER 3.6%; polyg2p lang acc 83.3% PER 3.6% (n 12)
 2026-12-22	wikt_amf words sha256%5==0	f69d66c1d3728bd5d8b7253394276e3cbd39fa2839418892a0d5dacf2f0a5c69	-	-	rule file amf: polyg2p broad acc 78.9% PER 5.3%; polyg2p lang acc 99.2% PER 0.1% (n 123)
+2026-12-22	nchlt_zul words sha256%5==0	8609000b3fc931ee67334e41bd7c4e49768e226fabc6aa202ae0199000b32051	-	-	tools/africa_eval.py zu: base 99.90% PER 0.01%, new 99.90% PER 0.01% (n 3084)
+2026-12-22	nchlt_xho words sha256%5==0	b9481d810adbe47b723ec8bef29a1c7172fd2bc8b74b6e515cf05a56ff2e9070	-	-	tools/africa_eval.py xh: base 94.31% PER 0.64%, new 98.97% PER 0.12% (n 3024)
+2026-12-22	k_Oromo words sha256%5==0	8492c2781ee7047191dd74c48835cdfa93c297306960395a43ac756186a43c62	-	-	tools/africa_eval.py om: base 95.45% PER 1.07%, new 96.36% PER 0.94% (n 110)
