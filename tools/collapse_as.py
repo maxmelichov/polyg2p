@@ -3,7 +3,7 @@ import re
 
 
 def collapse(s):
-    # vowel harmony (ɔ -> o, ɛ -> e before a syllable with i or u) is regular in Assamese (Mahanta 2007, 2012), but only
+    # vowel harmony (ɔ -> o, ɛ -> e before a syllable with i or u) is regular in Assamese (en.wikipedia.org Assamese_language), but only
     # part of the entries write it: it is applied to both sides
     for _ in range(4):
         s = re.sub(r"ɔ(?=[^aeiouɔɛʊɪɒ][ʰʱ]?[iueo])", "o", s)

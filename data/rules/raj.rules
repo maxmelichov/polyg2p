@@ -1,8 +1,8 @@
 // Rajasthani, the Marwari-based written language, Devanagari.
-// Sources: L. Magier, "Topics in the Grammar of Marwari" (1983); K. C. Bahl, "A Structural Grammar of Rajasthani" (1989);
-// en.wikipedia.org Rajasthani_languages, Marwari_language. Number words: omniglot.com (0 to 20, tens, 100 and up) and the
-// Mewari, Malvi and Harauti lists in E. Chan, "Numeral Systems of the World's Languages"; the numbers between follow the
-// Hindi ones.
+// Sources: en.wikipedia.org Marwari_language (read 2026-12-22): sounds. The loss of vowels follows Hindi; that and
+// the stress are not from a source. Number words: omniglot.com (0 to 20, tens, 100 and up) and the Mewari, Malvi and
+// Harauti lists in E. Chan, "Numeral Systems of the World's Languages"; 21 to 99 follow the Hindi ones. Decimal,
+// minus and the symbols are the Hindi words of Unicode CLDR.
 // ळ is ɭ and ण ɳ (both phonemes), श ष are s, ऐ औ are ɛː ɔː. Not written: the dropped inherent vowels (as in Hindi). Also
 // not written, and not added here: the implosives of Marwari (word-initial b d ɡ) and the high tone left by a lost h.
 name = Rajasthani
@@ -230,12 +230,9 @@ initial
 
 [symbols]
 % = प्रतिशत
-& = अर
-+ = जोड़
-= = बराबर
-₹ = रिपिया
+₹ = रुपया
 $ = डॉलर
 € = यूरो
 £ = पाउंड
+¥ = येन
 ° = डिग्री
-@ = एट

@@ -9,6 +9,9 @@ espeak-ng has no voice. Speech of Raipur and Bilaspur.
 
 Checked by reading: a few sentences written for the purpose; no public text was used. No letter is dropped and every symbol is in the vocabulary.
 
-Sources: Kavyopadhyay and Grierson 1921. Numbers: up to 30 and the tens from Varghese and Leedurai (in Chan), who call the system similar to Hindi; 31 to 99 follow Hindi.
+Sources: en.wikipedia.org Chhattisgarhi_language (read 2026-12-22): sounds. The loss of vowels follows Hindi; that
+and the stress are not from a source. Number words: D. Varghese and J. Leedurai in E. Chan, "Numeral Systems of the
+World's Languages" (up to 30, the tens, 100, 1000; "similar to that of Hindi"); 31 to 99 follow the Hindi ones.
+Decimal, minus and the symbols are the Hindi words of Unicode CLDR.
 
 Not checked by a native speaker; the first things to look at are the numbers between 31 and 99.

@@ -1,7 +1,9 @@
 // Awadhi, Devanagari (the modern prose of Lucknow, Faizabad and Nepal; the poetry of Tulsidas uses the same letters).
-// Sources: B. R. Saksena, "Evolution of Awadhi" (1937); en.wikipedia.org Awadhi_language. Number words: M. Shaikh and
-// F. C. Southworth in E. Chan, "Numeral Systems of the World's Languages" (up to 30, the tens, 100, 1000; "similar to that
-// of Hindi"), the numbers between follow the Hindi ones.
+// Sources: en.wikipedia.org Awadhi_language (read 2026-12-22): sounds, short e and o, voiceless final vowels. The
+// loss of vowels follows Hindi; that and the stress are not from a source. Number words: M. Shaikh and F. C.
+// Southworth in E. Chan, "Numeral Systems of the World's Languages" (up to 30, the tens, 100, 1000; "similar to that
+// of Hindi"); 31 to 99 follow the Hindi ones. The word for & is from Tatoeba; decimal, minus and the other symbols
+// are the Hindi words of Unicode CLDR.
 // Not written: the dropped inherent vowels (as in Hindi) and the shortening of ए ओ before two consonants. श ष are s, ण
 // is n, ऐ औ are the diphthongs əɪ əʊ. Final short i and u, voiceless in slow speech, are written ɪ ʊ.
 name = Awadhi
@@ -234,11 +236,9 @@ initial
 [symbols]
 % = प्रतिशत
 & = अउर
-+ = जोड़
-= = बराबर
 ₹ = रुपया
 $ = डॉलर
 € = यूरो
 £ = पाउंड
+¥ = येन
 ° = डिग्री
-@ = एट

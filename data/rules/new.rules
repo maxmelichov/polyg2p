@@ -1,7 +1,8 @@
 // Newar (Nepal Bhasa), the Kathmandu standard, Devanagari.
-// Sources: D. Hargreaves, "Kathmandu Newar" (The Sino-Tibetan Languages, 2003); A. Hale and K. P. Shrestha, "Newar" (2006);
-// en.wikipedia.org Newar_language. Number words: omniglot.com for the counted forms with the classifier -गू, the tens,
-// 100 and 1000; multiples of 100 and 1000 by the grammar.
+// Sources: en.wikipedia.org Newar_language (read 2026-12-22): sounds. The values of visarga, anusvara and य after a
+// vowel and the stress are checked only on the dev part of the gold. Number words: omniglot.com for the counted
+// forms with the classifier -गू, the tens, 100 and 1000; the multiples of 100 and 1000 are put together here without
+// a source. Decimal, minus and the symbols have no source of their own: the Nepali words of Unicode CLDR.
 // The spelling is close to the sound: the inherent vowel ə is always read, also at the end; visarga is only length
 // (पलः pələː), anusvara a long nasal vowel (पतिं pətĩː), chandrabindu a short one; a vowel with य् is a long front vowel
 // (भाय् bʱæː, फय् pʰɛː); ə after w is ɔ (वचु wɔt͡ɕu). आ इ उ are short, ई ऊ long.
@@ -10,7 +11,7 @@ alias = nwr newari nepal-bhasa
 script = Deva
 gold = new_deva_narrow
 decimal = दशमलव
-minus = ऋण
+minus = ऋणात्मक
 
 [classes]
 C = क ख ग घ ङ च छ ज झ ञ ट ठ ड ढ ण त थ द ध न प फ ब भ म य र ल ळ व श ष स ह ड़ ढ़
@@ -313,12 +314,9 @@ initial
 
 [symbols]
 % = प्रतिशत
-& = व
-+ = प्लस
-= = बराबर
-₹ = रुपियाँ
+₹ = रूपिँया
 $ = डलर
 € = युरो
-£ = पाउन्ड
+£ = पाउण्ड
+¥ = येन
 ° = डिग्री
-@ = एट

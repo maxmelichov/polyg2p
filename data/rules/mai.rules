@@ -1,7 +1,8 @@
 // Maithili, the standard of Madhubani and Darbhanga, Devanagari.
-// Sources: R. Yadav, "A Reference Grammar of Maithili" (1996) and "Maithili Phonetics and Phonology" (1984);
-// S. Jha, "The Formation of the Maithili Language" (1958); en.wikipedia.org Maithili_language, Maithili_phonology.
-// Number words: AI4Bharat indic-numtowords (MIT).
+// Sources: en.wikipedia.org Maithili_language (read 2026-12-22): sounds, the diphthongs, final i and u moved before
+// their consonant. The shortening rules and the stress are general knowledge, checked only on the dev part of the
+// gold. Number words: AI4Bharat indic-numtowords (MIT). Symbols: Unicode CLDR; आ as in the UDHR; decimal, minus, %
+// and ° are the Hindi words of Unicode CLDR.
 // Not written: the dropped inherent vowels; a short final i or u moves before its consonant (पानि paːɪn, साधु
 // saːʊdʱ); ए ओ ई ऊ are short before a consonant whose vowel is dropped (एकरा ekɾaː). श ष are s, ण is n.
 name = Maithili
@@ -235,11 +236,9 @@ initial
 [symbols]
 % = प्रतिशत
 & = आ
-+ = जोड़
-= = बराबर
-₹ = रुपैया
+₹ = रुपया
 $ = डॉलर
 € = यूरो
 £ = पाउंड
+¥ = येन
 ° = डिग्री
-@ = एट

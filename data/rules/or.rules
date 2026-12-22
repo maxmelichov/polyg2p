@@ -1,13 +1,14 @@
 // Odia (Oriya), the standard of the Cuttack-Puri coast. Six vowels i u e o ɔ a without length; the inherent vowel ɔ is
 // always read, at the end of the word too (ଭାରତ bʱaɾɔtɔ), unlike in the neighbouring languages; ɳ and ɭ are phonemes.
-// Sources: B. P. Mahapatra, "Oriya" and T. Neukom and M. Patnaik, "A Grammar of Oriya" (2003); D. Ray, "Oriya" (The
-// Indo-Aryan Languages, 2003); en.wikipedia.org Odia_language, Odia_script. Number words: Unicode CLDR rbnf/or.xml.
+// Sources: en.wikipedia.org Odia_language (read 2026-12-22): phonemes, the final ɔ, nasals before stops. What it
+// does not give (the stress, ଋ, single conjuncts) is general knowledge, checked only on the dev part of the gold.
+// Number words, decimal, minus and symbols: Unicode CLDR.
 // The spelling shows the rest: ଶ ଷ ସ are s, ଯ is d͡ʒ and ୟ j, ଋ is ɾu, long vowel signs are read short.
 name = Odia
 alias = ori ory or-in oriya
 script = Orya
 decimal = ଦଶମିକ
-minus = ଋଣାତ୍ମକ
+minus = ଋଣ
 
 [classes]
 C = କ ଖ ଗ ଘ ଙ ଚ ଛ ଜ ଝ ଞ ଟ ଠ ଡ ଢ ଣ ତ ଥ ଦ ଧ ନ ପ ଫ ବ ଭ ମ ଯ ୟ ର ଲ ଳ ଵ ୱ ଶ ଷ ସ ହ ଡ଼ ଢ଼
@@ -191,46 +192,11 @@ initial
 100000000000: << ଖରବ[ >>]
 
 [symbols]
-% = ପ୍ରତିଶତ
-& = ଏବଂ
-+ = ଯୋଗ
-= = ସମାନ
-@ = ଆଟ୍
+% = ଶତକଡ଼ା
+& = ଓ
 ° = ଡିଗ୍ରୀ
 ₹ = ଟଙ୍କା
-$ = ଡଲାର
+$ = ଡଲାର୍
 € = ୟୁରୋ
-£ = ପାଉଣ୍ଡ
+£ = ପାଉଣ୍ଡ୍
 ¥ = ୟେନ୍
-
-[abbrev]
-ଡ଼ = ଡାକ୍ତର
-ଡଃ = ଡକ୍ଟର
-
-[letters]
-a = ˈe
-b = bˈi
-c = sˈi
-d = ɖˈi
-e = ˈi
-f = ˈepʰ
-g = d͡ʒˈi
-h = ˈet͡ʃ
-i = ˈai
-j = d͡ʒˈe
-k = kˈe
-l = ˈel
-m = ˈem
-n = ˈen
-o = ˈo
-p = pˈi
-q = kjˈu
-r = ˈaɾ
-s = ˈes
-t = ʈˈi
-u = jˈu
-v = bʱˈi
-w = ɖˈɔblju
-x = ˈeks
-y = wˈai
-z = d͡ʒˈeɖ

@@ -1,7 +1,8 @@
 // Bhojpuri, the standard of Bhojpur, Saran and Ballia, Devanagari.
-// Sources: S. Shukla, "Bhojpuri Grammar" (1981); M. K. Verma, "Bhojpuri" (The Indo-Aryan Languages, 2003); R. Trammell,
-// "The phonology of the northern standard dialect of Bhojpuri" (1971); en.wikipedia.org Bhojpuri_language.
-// Number words: en.wikipedia.org Bhojpuri_numerals and Y. P. Yadava in E. Chan, "Numeral Systems of the World's Languages".
+// Sources: en.wikipedia.org Bhojpuri_language (read 2026-12-22): sounds; it calls the stress phonemic, the file can
+// only set a regular one. The loss and shortening of vowels follow Hindi and are not from a source. Number words:
+// en.wikipedia.org Bhojpuri_numerals and Y. P. Yadava in E. Chan, "Numeral Systems of the World's Languages". The
+// word for & is from the UDHR; decimal, minus and the other symbols are the Hindi words of Unicode CLDR.
 // Not written: the dropped inherent vowels (as in Hindi: at the end, and between VC and CV), and the shortening of long
 // vowels before two consonants. श ष are s, ण is n, ऐ औ are əɪ əʊ; इ उ after a vowel close a diphthong (गइल ɡəɪl).
 name = Bhojpuri
@@ -233,12 +234,10 @@ initial
 
 [symbols]
 % = प्रतिशत
-& = आ
-+ = जोड़
-= = बराबर
-₹ = रुपिया
+& = और
+₹ = रुपया
 $ = डॉलर
 € = यूरो
 £ = पाउंड
+¥ = येन
 ° = डिग्री
-@ = एट

@@ -1,8 +1,9 @@
 // Assamese, the standard of eastern (upper) Assam. Eight vowels i u ʊ e o ɛ ɔ a, no length; dentals and retroflexes
 // are one alveolar series, চ ছ are s, জ ঝ য z, শ ষ স x.
-// Sources: S. Mahanta, "Assamese" (Illustrations of the IPA, JIPA 42, 2012) and "Directionality and locality in vowel
-// harmony" (2007); G. C. Goswami and J. Tamuli, "Asamiya" (The Indo-Aryan Languages, 2003); en.wikipedia.org
-// Assamese_language, Assamese_alphabet. Number words: AI4Bharat indic-numtowords (MIT).
+// Sources: en.wikipedia.org Assamese_language (read 2026-12-22): letter values, vowel harmony, the loss of the final
+// ɔ. What it does not give (conjuncts with ব and য, the values of য়, the stress) is general knowledge, checked only
+// on the dev part of the gold. Number words: AI4Bharat indic-numtowords (MIT). Symbols: Unicode CLDR; টকা and
+// ঋণাত্মক as in Tatoeba sentences, দশমিক as in CLDR Bengali.
 // Not written: the inherent vowel (dropped at the end after one consonant, kept elsewhere) and the harmony that raises
 // ɔ ɛ ʊ to o e u before i or u of the next syllable; the apostrophe (ল'ৰা) marks o.
 name = Assamese
@@ -253,44 +254,9 @@ initial
 [symbols]
 % = শতাংশ
 & = আৰু
-+ = যোগ
-= = সমান
-@ = এট
 ° = ডিগ্ৰী
 ₹ = টকা
 $ = ডলাৰ
 € = ইউৰো
 £ = পাউণ্ড
 ¥ = য়েন
-
-[abbrev]
-ড = ডক্টৰ
-ডঃ = ডক্টৰ
-
-[letters]
-a = ˈɛ
-b = bˈi
-c = sˈi
-d = dˈi
-e = ˈi
-f = ˈɛpʰ
-g = zˈi
-h = ˈɛs
-i = ˈai
-j = zˈɛ
-k = kˈɛ
-l = ˈɛl
-m = ˈɛm
-n = ˈɛn
-o = ˈʊ
-p = pˈi
-q = kˈiu
-r = ˈaɹ
-s = ˈɛs
-t = tˈi
-u = ˈiu
-v = bʱˈi
-w = dˈɔblu
-x = ˈɛks
-y = wˈai
-z = zˈɛd

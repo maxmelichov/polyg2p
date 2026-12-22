@@ -1,11 +1,12 @@
 // Sanskrit, the Classical pronunciation as taught today (Paninian phonetics, quantity kept), Devanagari. Vedic spelling is
 // read the same way: the accent marks ॑ ॒ change nothing, ळ is ɭ.
-// Sources: W. S. Allen, "Phonetics in Ancient India" (1953); Whitney, "Sanskrit Grammar" (1889) sections 19-93;
-// M. Coulson, "Sanskrit" (1976), for the place of the stress; en.wikipedia.org Shiksha, Sanskrit phonology.
+// Sources: en.wikipedia.org Sanskrit (read 2026-12-22): sounds, anusvara, the Classical stress rule; W. D. Whitney,
+// "Sanskrit Grammar", chapter VI (Wikisource, public domain): §478b for the compounds with -adhika-. Number words:
+// AI4Bharat indic-numtowords (MIT) for 0 to 99. Symbols: Unicode CLDR; decimal and minus are the Sanskrit words that
+// CLDR has for Hindi.
 // Every letter is read, so there is no vowel to guess: a is the short central ɐ, ā ɑː, e and o are long, ai au are
 // ɑj ɑw. What the letters do not show: anusvara is the nasal of the next stop and m at the end, a nasal vowel before
 // sibilants, h, r; the stress is the weight rule: the last heavy syllable of the fourth, third and second from the end.
-// Number words: AI4Bharat indic-numtowords (MIT) for 0 to 99, the compounds with -adhika- by the grammar.
 name = Sanskrit
 alias = san sa-in
 script = Deva
@@ -16,7 +17,7 @@ minus = ऋण
 [classes]
 C = क ख ग घ ङ च छ ज झ ञ ट ठ ड ढ ण त थ द ध न प फ ब भ म य र ल ळ व श ष स ह
 P = k kʰ ɡ ɡʱ ŋ t͡ɕ t͡ɕʰ d͡ʑ d͡ʑʱ ɲ ʈ ʈʰ ɖ ɖʱ ɳ t tʰ d dʱ n p pʰ b bʱ m j ɾ l ɭ ʋ ɕ ʂ s ɦ
-S = ा ि ी ु ू ृ ॄ ॢ ॣ े ै ो ौ ्
+S = ा ि ी ु ू ृ ॄ ॢ ॣ े ै ो ौ ् ॉ
 VO = ɐ i u r̩ l̩ ɑː iː uː r̩ː l̩ː eː oː
 VN = ɐ̃ ĩ ũ r̩̃ l̩̃ ɑ̃ː ĩː ũː r̩̃ː l̩̃ː ẽː õː
 L = ɑː iː uː r̩ː l̩ː eː oː ɑ̃ː ĩː ũː ẽː õː
@@ -59,6 +60,8 @@ K = {P} h
 ै > ɑ j
 ो > oː
 ौ > ɑ w
+// only in modern loans (डॉलर), the Hindi value
+ॉ > ɔː
 ् > 0
 ः > h
 ँ > X
@@ -423,12 +426,8 @@ initial
 200000: [>%adhika> ]<%stem<लक्षाधिक
 
 [symbols]
-% = प्रतिशतम्
-& = च
-+ = युतम्
-= = समम्
-° = अंशाः
-₹ = रूप्यकाणि
-$ = डालर्
-€ = यूरो
-£ = पौण्ड्
+& = तथा
+₹ = रूप्यकम्
+$ = डॉलर
+£ = पाउंड
+¥ = येन

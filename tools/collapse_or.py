@@ -3,7 +3,7 @@ import re
 
 
 def collapse(s):
-    # କ୍ଷ is kʰj in speech (Neukom and Patnaik 2003), spelled out as ks in the gold; ଜ୍ଞ is ɡj, spelled out as dʒn
+    # କ୍ଷ is kʰj in speech (general knowledge, no source read), spelled out as ks in the gold; ଜ୍ଞ is ɡj, spelled out as dʒn
     s = s.replace("ks", "kʰj").replace("dʒn", "ɡj")
     # ହ୍ନ ହ୍ମ are nh mh in speech
     s = re.sub("h([nɳm])", r"\1h", s)

@@ -11,6 +11,9 @@ espeak-ng has no voice. Standard of Bhojpur, Saran and Ballia.
 
 Checked by reading: the declaration of human rights (91 paragraphs) and 55 Tatoeba sentences. No letter is dropped and every symbol is in the vocabulary.
 
-Sources: Shukla 1981, Verma 2003, Trammell 1971. Numbers: complete to 99 from Wikipedia's Bhojpuri numerals and Yadava (in Chan); our reading of 1 to 30 agrees with Yadava's transcription.
+Sources: en.wikipedia.org Bhojpuri_language (read 2026-12-22): sounds; it calls the stress phonemic, the file can
+only set a regular one. The loss and shortening of vowels follow Hindi and are not from a source. Number words:
+en.wikipedia.org Bhojpuri_numerals and Y. P. Yadava in E. Chan, "Numeral Systems of the World's Languages". The word
+for & is from the UDHR; decimal, minus and the other symbols are the Hindi words of Unicode CLDR.
 
 Not checked by a native speaker; the first things to look at are the shortening of `e o` and the stress.

@@ -7,7 +7,10 @@ Rule file `data/rules/new.rules`, Kathmandu standard, Devanagari. The spelling i
 * a vowel with `य्` is a long front vowel (`भाय् bʱæː`, `फय् pʰɛː`, `क्वँय् kwɔ̃ɛː`);
 * `ई ऊ` are long, the other vowels short; `श ष` = `s`, `ण` = `n`; `म्ह न्ह ल्ह` are breathy sonorants.
 
-Sources: Hargreaves 2003, Hale and Shrestha 2006; counted number words from Omniglot.
+Sources: en.wikipedia.org Newar_language (read 2026-12-22): sounds. The values of visarga, anusvara and य after a
+vowel and the stress are checked only on the dev part of the gold. Number words: omniglot.com for the counted forms
+with the classifier -गू, the tens, 100 and 1000; the multiples of 100 and 1000 are put together here without a
+source. Decimal, minus and the symbols have no source of their own: the Nepali words of Unicode CLDR.
 
 | WikiPron `new_deva_narrow`, 2026-12-22 | n | word acc | PER |
 |---|---|---|---|
@@ -15,4 +18,7 @@ Sources: Hargreaves 2003, Hale and Shrestha 2006; counted number words from Omni
 | **test** (one look) | 88 | **96.6%** | **1.2%** |
 
 espeak-ng has no Newar voice. Known gaps: Hindi and Nepali loans that drop the last `ə` (`भूगोल bʱuːɡol`); the multiples of
-100 and 1000 are built by the grammar and have not been checked by a native speaker.
+100 and 1000 are put together without a source and have not been checked by a native speaker.
+
+Scored once at commit c53cab5; changed since: words for symbols, decimal and minus that had been written
+from memory now follow the sources above or are gone; dev 98.8% -> 98.8%. Test not rerun.

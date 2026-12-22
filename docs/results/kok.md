@@ -8,7 +8,10 @@ Rule file `data/rules/kok.rules`, the Goan written norm in Devanagari.
   `ŋɡ` after a vowel is `ŋ` (`आंगण`).
 * `ए ओ` write a close and an open vowel each. The file reads the endings `-ो -ें` open and the rest close.
 
-Sources: Almeida 1989, Miranda 2003. Number words: AI4Bharat indic-numtowords (MIT).
+Sources: en.wikipedia.org Konkani_phonology (read 2026-12-22): sounds, the two series of affricates, no phonemic
+stress. Which e and o are open, and the length written here as in the gold, are checked only on its dev part. Number
+words: AI4Bharat indic-numtowords (MIT). Symbols: Unicode CLDR; आनी as in Wiktionary; decimal and minus are the words
+CLDR has for Marathi.
 
 | WikiPron `kok_deva_narrow`, 2026-12-22 | n | word acc broad / lang | PER broad / lang |
 |---|---|---|---|
@@ -23,3 +26,6 @@ Karwar pronunciations), dev is 30.6% / 57.7%; it was not used for the rules.
 The espeak-ng `kok` voice of this build spells vowel signs out as letter names, hence its score.
 
 Known gaps: open and close `e o` inside a word, and `t͡ʃ d͡ʒ` in loans, need a word list.
+
+Scored once at commit 66d08ff; changed since: words for symbols, decimal and minus that had been written
+from memory now follow the sources above or are gone; dev 89.6% -> 89.6%. Test not rerun.

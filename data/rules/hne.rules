@@ -1,7 +1,8 @@
 // Chhattisgarhi, the speech of Raipur and Bilaspur, Devanagari.
-// Sources: Hiralal Kavyopadhyay and G. Grierson, "A Grammar of the Chhattisgarhi Dialect" (1921); en.wikipedia.org
-// Chhattisgarhi_language. Number words: D. Varghese and J. Leedurai in E. Chan, "Numeral Systems of the World's Languages"
-// (up to 30, the tens, 100, 1000; "similar to that of Hindi"), the numbers between follow the Hindi ones.
+// Sources: en.wikipedia.org Chhattisgarhi_language (read 2026-12-22): sounds. The loss of vowels follows Hindi; that
+// and the stress are not from a source. Number words: D. Varghese and J. Leedurai in E. Chan, "Numeral Systems of
+// the World's Languages" (up to 30, the tens, 100, 1000; "similar to that of Hindi"); 31 to 99 follow the Hindi
+// ones. Decimal, minus and the symbols are the Hindi words of Unicode CLDR.
 // Not written: the dropped inherent vowels (as in Hindi). श ष are s, ण is n, ऐ औ are the diphthongs əɪ əʊ.
 name = Chhattisgarhi
 alias = chhattisgarhi hne-in
@@ -228,12 +229,9 @@ initial
 
 [symbols]
 % = प्रतिशत
-& = अउ
-+ = जोड़
-= = बराबर
-₹ = रुपिया
+₹ = रुपया
 $ = डॉलर
 € = यूरो
 £ = पाउंड
+¥ = येन
 ° = डिग्री
-@ = एट

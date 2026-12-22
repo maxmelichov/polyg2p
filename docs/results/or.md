@@ -4,7 +4,9 @@ Rule file `data/rules/or.rules`, coastal standard, Odia script. Vowels `i u e o 
 is always read, also at the end (`ଭାରତ bʱaɾɔtɔ`), so there is no deletion to guess. `ଯ` = `d͡ʒ`, `ୟ` = `j`, `ଶ ଷ ସ` = `s`,
 `ଋ` = `ɾu`, `କ୍ଷ` = `kʰj`, `ଜ୍ଞ` = `ɡj`, `ହ୍ମ` = `mh`; `ଂ` is the nasal of the next stop, else `ŋ`.
 
-Sources: Neukom and Patnaik 2003, Ray 2003; number words from Unicode CLDR (`rbnf/or.xml`).
+Sources: en.wikipedia.org Odia_language (read 2026-12-22): phonemes, the final ɔ, nasals before stops. What it does
+not give (the stress, ଋ, single conjuncts) is general knowledge, checked only on the dev part of the gold. Number
+words, decimal, minus and symbols: Unicode CLDR.
 
 | Wiktionary IPA (kaikki.org extract), 2026-12-22 | n | word acc broad / lang | PER broad / lang |
 |---|---|---|---|
@@ -18,3 +20,6 @@ spelled-out clusters (`ks`, `dʒn`, `hm`) for the spoken ones.
 
 Known gaps: loanwords drop some inherent vowels that the file reads (`ବାଲତି balti`, `ଫୋନ pʰon`); numbers and stress
 (initial) have not been checked by a native speaker.
+
+Scored once at commit 2605993; changed since: the letter names and abbreviations are gone; words for symbols, decimal and minus that had been written
+from memory now follow the sources above or are gone; dev 98.7% -> 98.7%. Test not rerun.

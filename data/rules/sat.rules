@@ -1,15 +1,14 @@
 // Santali, the northern (Mayurbhanj, Ol Chiki) standard, Ol Chiki script.
-// Sources: A. Ghosh, "Santali" (The Munda Languages, 2008); en.wikipedia.org Santali_language, Ol_Chiki_script; the letter
-// names and values of the Unicode proposal L2/05-243. Number words: AI4Bharat indic-numtowords (MIT); thousand and lakh as in
-// E. Chan, "Numeral Systems of the World's Languages".
+// Sources: en.wikipedia.org Santali_language and Ol_Chiki_script (read 2026-12-22): letter values, checked final
+// stops, stress on the second syllable (loans, which the spelling does not mark, may differ). Number words:
+// AI4Bharat indic-numtowords (MIT); thousand and lakh as in E. Chan, "Numeral Systems of the World's Languages".
+// Symbols: Unicode CLDR; ᱟᱨ as in Wiktionary and Tatoeba.
 // An alphabet: every sound is written. ᱜ ᱫ ᱵ ᱡ are ɡ d b ɟ before a vowel and the checked stops kʼ tʼ pʼ cʼ at the end of a
 // word, before a hyphen (ᱼ) and before a voiceless consonant, unless ᱽ keeps them voiced; ᱷ is aspiration; ᱹ makes ᱟ ᱮ into ə ɛ; ᱸ nasal, ᱺ both.
-// Stress is on the second syllable (Ghosh).
+// Stress is on the second syllable.
 name = Santali
 alias = sat-olck sat-in
 script = Olck
-decimal = ᱴᱳᱰᱟᱜ
-minus = ᱵᱟᱹᱱᱩᱜ
 
 [classes]
 C = ᱛ ᱜ ᱞ ᱠ ᱡ ᱢ ᱥ ᱦ ᱧ ᱨ ᱪ ᱫ ᱬ ᱭ ᱯ ᱰ ᱱ ᱲ ᱴ ᱵ ᱝ ᱣ ᱶ
@@ -81,10 +80,9 @@ initial
 10000000: << ᱠᱳᱴᱤ[ >>]
 
 [symbols]
-% = ᱥᱟᱭᱠᱟᱲᱟ
 & = ᱟᱨ
-+ = ᱡᱚᱲᱟᱣ
 ₹ = ᱴᱟᱠᱟ
 $ = ᱰᱚᱞᱟᱨ
-€ = ᱭᱩᱨᱳ
-£ = ᱯᱟᱣᱱᱰ
+€ = ᱭᱩᱨᱚ
+£ = ᱯᱟᱣᱩᱸᱰ
+¥ = ᱭᱮᱱ
