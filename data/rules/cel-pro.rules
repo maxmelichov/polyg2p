@@ -1,0 +1,64 @@
+// Proto-Celtic, in the notation of R. Matasović, Etymological Dictionary of Proto-Celtic (2009): *wiros, *ɸatīr, *gʷenā, *oxtū.
+// Sounds as there: ɸ is the bilabial fricative left from *p, x stands before t and s, kʷ gʷ are labiovelars, y (j) and w glides,
+// n before a velar is ŋ. The place of the stress is not agreed on: none is written. Numbers are not read.
+name = Proto-Celtic
+alias = cel
+script = Latn
+status = unmeasured
+
+[text]
+\( > 0
+\) > 0
+
+[pre]
+- > 0
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+ā > aː
+ē > eː
+ī > iː
+ō > oː
+ū > uː
+ai > ai̯
+oi > oi̯
+ei > ei̯
+ui > ui̯
+au > au̯
+ou > ou̯
+eu > eu̯
+b > b
+β > ɸ
+d > d
+g > ɡ
+gʷ > ɡʷ
+h > h
+j > j
+y > j
+i̯ > j
+k > k
+kʷ > kʷ
+c > k
+l > l
+m > m
+n > n
+n > ŋ / _[kgx]
+ɸ > ɸ
+φ > ɸ
+p > p
+r > r
+s > s
+z > z
+t > t
+w > w
+v > w
+u̯ > w
+x > x
+xʷ > xʷ
+
+[stress]
+none

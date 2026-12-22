@@ -1,0 +1,161 @@
+// Avestan, in the Avestan script and in the transliteration of K. Hoffmann (ahurō mazdā̊, aṣ̌əm vohū, yaθā).
+// Sounds of the recitation the alphabet was made for (Sasanian period), after K. Hoffmann and B. Forssman, Avestische Laut- und
+// Flexionslehre (2nd ed. 2004), as in the table of the Wikipedia article "Avestan alphabet": three sibilants š ʃ, š́ ɕ, ṣ̌ ʂ,
+// t̰ an unreleased t, ŋ́ ŋᵛ xᵛ x́ single consonants, ą nasal, and the many epenthetic vowels are pronounced as written.
+// ii uu inside a word are the glides j w. The place of the accent is not known: no stress is written. Numbers are not read.
+name = Avestan
+alias = ave
+script = Latn
+status = unmeasured
+
+[text]
+// the word separators of the manuscripts and of editions
+𐬹 > .
+𐬺 > ,
+𐬻 > .
+𐬼 > .
+𐬽 > .
+𐬾 > .
+𐬿 > .
+\. > \- / {letter}_{letter}
+
+[classes]
+V = a ā å ą ə e ē o ō i ī u ū
+
+[pre]
+- > 0
+𐬀 > a
+𐬁 > ā
+𐬂 > å
+𐬃 > ā̊
+𐬄 > ą
+𐬅 > ą̇
+𐬆 > ə
+𐬇 > ə̄
+𐬈 > e
+𐬉 > ē
+𐬊 > o
+𐬋 > ō
+𐬌 > i
+𐬍 > ī
+𐬎 > u
+𐬏 > ū
+𐬐 > k
+𐬑 > x
+𐬒 > x́
+𐬓 > xᵛ
+𐬔 > g
+𐬕 > ġ
+𐬖 > γ
+𐬗 > c
+𐬘 > j
+𐬙 > t
+𐬚 > θ
+𐬛 > d
+𐬜 > δ
+𐬝 > t̰
+𐬞 > p
+𐬟 > f
+𐬠 > b
+𐬡 > β
+𐬢 > ŋ
+𐬣 > ŋ́
+𐬤 > ŋᵛ
+𐬥 > n
+𐬦 > ń
+𐬧 > ṇ
+𐬨 > m
+𐬩 > m̨
+𐬪 > ẏ
+𐬫 > y
+𐬬 > v
+𐬭 > r
+𐬮 > l
+𐬯 > s
+𐬰 > z
+𐬱 > š
+𐬲 > ž
+𐬳 > š́
+𐬴 > ṣ̌
+𐬵 > h
+uu > w / {V}_{V} | {V}_y | [δθdtrn]_{V} | #_
+ii > y / _{V}
+
+[map]
+a > a
+ā > aː
+å > ɒ
+ā̊ > ɒː
+ą > ã
+ą̇ > ãː
+ą̄ > ãː
+ə > ə
+ə̄ > əː
+e > e
+ē > eː
+o > ɔ
+ō > oː
+i > i
+ī > iː
+u > u
+ū > uː
+k > k
+x > x
+x́ > xʲ
+xᵛ > xʷ
+xv > xʷ
+xʷ > xʷ
+g > ɡ
+ġ > ɡʲ
+γ > ɣ
+ɣ > ɣ
+c > t͡ʃ
+č > t͡ʃ
+j > d͡ʒ
+ǰ > d͡ʒ
+t > t
+θ > θ
+ϑ > θ
+d > d
+δ > ð
+t̰ > t̚
+p > p
+f > f
+b > b
+β > β
+ŋ > ŋ
+ŋ́ > ŋʲ
+ŋᵛ > ŋʷ
+ŋᵘ > ŋʷ
+ŋʷ > ŋʷ
+n > n
+ń > ɲ
+ṇ > n
+m > m
+m̨ > m̥
+ẏ > j
+y > j
+v > w
+w > w
+r > r
+l > l
+s > s
+z > z
+š > ʃ
+ž > ʒ
+š́ > ɕ
+ṣ̌ > ʂ
+ṣ > ʂ
+h > h
+aē > ae̯
+aō > ao̯
+ao > ao̯
+ōi > oi̯
+āi > aːi̯
+āu > aːu̯
+ə̄u > əːu̯
+uu > uu
+ii > ii
+
+[stress]
+none

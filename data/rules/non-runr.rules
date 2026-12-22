@@ -1,0 +1,194 @@
+// Old Norse in the Younger Futhark (runestones, about 800 to 1100), in runes and in their transliteration
+// (ᚱᛅᛁᛋᛏᛁ ᛋᛏᛅᛁᚾ ᚦᛁᚾᛋᛅ, raisti stain þinsa).
+// Sixteen runes write some thirty sounds: ᚢ is u o y ø w, ᛁ i e j, ᛅ a æ, ᚴ k ɡ, ᛏ t d, ᛒ b p, and n is left out before a
+// consonant. The formula words of the memorial stones are therefore in [words], in the normalised Runic Swedish and Danish forms
+// of the Scandinavian Runic-text Database (ræisti, stæin, þinsa, æftiʀ); any other word is read by the first value of each rune,
+// which is a transliteration, not Old Norse. Sounds after M. Barnes, Runes: A Handbook (2012). ʀ (ᛦ) is the fricative trill r̝.
+// The dotted runes (ᛂ e, ᚵ g, ᚤ y) are read by their own value. Stress on the first syllable. For normalised Old Norse see non.
+// Numbers are not read.
+name = Old Norse (Younger Futhark)
+alias = non-x-runic
+script = Latn
+status = unmeasured
+
+[classes]
+V = a e i o u y ą ø æ
+
+[pre]
+- > 0
+ᚠ > f
+ᚢ > u
+ᚦ > þ
+ᚬ > ą
+ᚭ > ą
+ᚮ > ą
+ᚱ > r
+ᚴ > k
+ᚼ > h
+ᚽ > h
+ᚺ > h
+ᚾ > n
+ᚿ > n
+ᛁ > i
+ᛅ > a
+ᛆ > a
+ᛋ > s
+ᛌ > s
+ᛏ > t
+ᛐ > t
+ᛒ > b
+ᛓ > b
+ᛘ > m
+ᛙ > m
+ᛚ > l
+ᛦ > ʀ
+ᛧ > ʀ
+ᚤ > y
+ᚧ > ð
+ᛂ > e
+ᚵ > g
+ᛑ > d
+ᛔ > p
+ᚡ > v
+ᚯ > ø
+
+[map]
+a > a
+ą > ã
+e > e
+i > i
+o > o
+u > u
+y > y
+æ > æ
+ø > ø
+ai > æi̯
+au > au̯
+i > j / #_[aou]
+u > w / #_[aei]
+b > b
+d > d
+f > f
+f > v / {V}_{V} | {V}_[rlnð]
+g > ɡ
+h > h
+k > k
+l > l
+m > m
+n > n
+n > ŋ / _[kg]
+p > p
+r > r
+ʀ > r̝
+s > s
+t > t
+þ > θ
+þ > ð / {V}_ | r_
+ð > ð
+v > v
+w > w
+
+[stress]
+initial
+
+[words]
+raisti rˈæisti
+ᚱᛅᛁᛋᛏᛁ rˈæisti
+raistu rˈæistu
+ᚱᛅᛁᛋᛏᚢ rˈæistu
+risti rˈæisti
+ᚱᛁᛋᛏᛁ rˈæisti
+risþi rˈæisti
+ᚱᛁᛋᚦᛁ rˈæisti
+stain stˈæin
+ᛋᛏᛅᛁᚾ stˈæin
+stin stˈæin
+ᛋᛏᛁᚾ stˈæin
+þinsa θˈinsa
+ᚦᛁᚾᛋᛅ θˈinsa
+þina θˈinːa
+ᚦᛁᚾᛅ θˈinːa
+þansi θˈansi
+ᚦᛅᚾᛋᛁ θˈansi
+þasi θˈansi
+ᚦᛅᛋᛁ θˈansi
+aftiʀ ˈæftir̝
+ᛅᚠᛏᛁᛦ ˈæftir̝
+iftiʀ ˈæftir̝
+ᛁᚠᛏᛁᛦ ˈæftir̝
+aft ˈaft
+ᛅᚠᛏ ˈaft
+auk ˈauk
+ᛅᚢᚴ ˈauk
+uk ˈok
+ᚢᚴ ˈok
+han hˈanː
+ᚼᛅᚾ hˈanː
+hans hˈans
+ᚼᛅᚾᛋ hˈans
+hns hˈans
+ᚼᚾᛋ hˈans
+kuþ ɡˈuð
+ᚴᚢᚦ ɡˈuð
+hialbi hjˈalpi
+ᚼᛁᛅᛚᛒᛁ hjˈalpi
+ant ˈand
+ᛅᚾᛏ ˈand
+at ˈand
+ᛅᛏ ˈand
+salu sˈaːlu
+ᛋᛅᛚᚢ sˈaːlu
+faþur fˈaður
+ᚠᛅᚦᚢᚱ fˈaður
+bruþur brˈoːður
+ᛒᚱᚢᚦᚢᚱ brˈoːður
+muþur mˈoːður
+ᛘᚢᚦᚢᚱ mˈoːður
+sun sˈun
+ᛋᚢᚾ sˈun
+sin sˈinː
+ᛋᛁᚾ sˈinː
+sina sˈiːna
+ᛋᛁᚾᛅ sˈiːna
+kunukʀ kˈonunɡr̝
+ᚴᚢᚾᚢᚴᛦ kˈonunɡr̝
+kurmʀ ɡˈorːmr̝
+ᚴᚢᚱᛘᛦ ɡˈorːmr̝
+karþi ɡˈærði
+ᚴᛅᚱᚦᛁ ɡˈærði
+kubl kˈumbl
+ᚴᚢᛒᛚ kˈumbl
+þausi θˈausi
+ᚦᛅᚢᛋᛁ θˈausi
+þau θˈau
+ᚦᛅᚢ θˈau
+tanmarkaʀ dˈanmarkar̝
+ᛏᛅᚾᛘᛅᚱᚴᛅᛦ dˈanmarkar̝
+tanmaurk dˈanmɔrk
+ᛏᛅᚾᛘᛅᚢᚱᚴ dˈanmɔrk
+haraltʀ hˈaraldr̝
+ᚼᛅᚱᛅᛚᛏᛦ hˈaraldr̝
+uas wˈas
+ᚢᛅᛋ wˈas
+uarþ wˈarð
+ᚢᛅᚱᚦ wˈarð
+tauþr dˈauðr
+ᛏᛅᚢᚦᚱ dˈauðr
+iak jˈak
+ᛁᛅᚴ jˈak
+runaʀ rˈuːnar̝
+ᚱᚢᚾᛅᛦ rˈuːnar̝
+runar rˈuːnar̝
+ᚱᚢᚾᛅᚱ rˈuːnar̝
+kuna kˈona
+ᚴᚢᚾᛅ kˈona
+kuþan ɡˈoːðan
+ᚴᚢᚦᛅᚾ ɡˈoːðan
+buanta bˈoːanda
+ᛒᚢᛅᚾᛏᛅ bˈoːanda
+boanta bˈoːanda
+ᛒᚬᛅᚾᛏᛅ bˈoːanda
+austr ˈaustr
+ᛅᚢᛋᛏᚱ ˈaustr
+uikiku wˈiːkinɡu
+ᚢᛁᚴᛁᚴᚢ wˈiːkinɡu

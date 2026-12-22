@@ -1,0 +1,141 @@
+// Classical Mongolian (the written language of the 17th to 19th centuries), in the transliteration of N. Poppe, Grammar of Written
+// Mongolian (1954; qaγan, ǰirγuγan, mongγol) and in the Mongolian script.
+// Reading pronunciation: every letter is sounded, the way Poppe describes the written language, not the contracted modern forms
+// (aγula, not uul; for the spoken language see mn). q is the back k (q), γ (ɣ, gh) is ɣ, g and k stand with front vowels, č ǰ are tʃ dʒ,
+// s before i is ʃ, ö ü are ø y, ng is ŋ. In the script o and u, ö and ü, t and d, q and γ without dots can look alike in print
+// but have different code points; they are read by the code point. Stress on the first syllable (Poppe).
+// Numbers with the classical words, units after the tens (qorin tabun 25); 0 is read ügei "there is none".
+name = Classical Mongolian
+script = Latn
+status = unmeasured
+
+[text]
+// variation selectors and the vowel separator
+᠋ > 0
+᠌ > 0
+᠍ > 0
+᠎ > 0
+᠂ > \,
+᠃ > \.
+
+[classes]
+V = a e i o u ö ü
+
+[pre]
+- > 0
+ᠠ > a
+ᠡ > e
+ᠢ > i
+ᠣ > o
+ᠤ > u
+ᠥ > ö
+ᠦ > ü
+ᠧ > ē
+ᠨ > n
+ᠩ > ŋ
+ᠪ > b
+ᠫ > p
+ᠬ > k / _[eiöü]
+ᠬ > q
+ᠭ > g / _[eiöü] | [eiöü]_
+ᠭ > γ
+ᠮ > m
+ᠯ > l
+ᠰ > s
+ᠱ > š
+ᠲ > t
+ᠳ > d
+ᠴ > č
+ᠵ > ǰ
+ᠶ > y
+ᠷ > r
+ᠸ > w
+ᠹ > f
+ᠺ > k
+ᠻ > k
+ᠼ > c
+ᠽ > z
+ᠾ > h
+ᡀ > l
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+ö > ø
+ü > y
+ē > eː
+ā > aː
+ō > oː
+ū > uː
+b > b
+c > t͡s
+č > t͡ʃ
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+γ > ɣ
+ɣ > ɣ
+gh > ɣ
+ġ > ɣ
+h > h
+j > d͡ʒ
+ǰ > d͡ʒ
+ǰ > d͡ʒ
+k > k
+kh > k
+l > l
+m > m
+n > n
+ng > ŋ
+ŋ > ŋ
+p > p
+q > q
+r > r
+s > s
+si > ʃi
+š > ʃ
+sh > ʃ
+t > t
+v > w
+w > w
+x > x
+y > j
+z > d͡z
+
+[stress]
+initial
+
+[words]
+tngri tˈeŋri
+ᠲᠩᠷᠢ tˈeŋri
+
+[num]
+0: ügei
+1: nigen
+2: qoyar
+3: γurban
+4: dörben
+5: tabun
+6: ǰirγuγan
+7: doluγan
+8: naiman
+9: yisün
+10: arban[ >>]
+20: qorin[ >>]
+30: γučin[ >>]
+40: döčin[ >>]
+50: tabin[ >>]
+60: ǰiran[ >>]
+70: dalan[ >>]
+80: nayan[ >>]
+90: yeren[ >>]
+100: ǰaγun[ >>]
+200: << ǰaγun[ >>]
+1000: mingγan[ >>]
+2000: << mingγan[ >>]
+10000: tümen[ >>]
+20000/10000: << tümen[ >>]

@@ -1,0 +1,74 @@
+// Old Latin, before about 200 BC, in the spelling of the inscriptions (DVENOS MED FECED, HONC OINO PLOIRVME COSENTIONT).
+// Sounds after M. Weiss, Outline of the Historical and Comparative Grammar of Latin (2009), and W. S. Allen, Vox Latina: the old
+// diphthongs ai ei oi ou are kept (ei later eː), the final -d and -os are spoken, c is k (also written for ɡ in the oldest texts:
+// read k), qu kʷ, v or u before a vowel w, h h, m at the end a weak nasal written m. Classical Latin is the language la.
+// The stress of this time was on the first syllable (the vowel weakening of facio, conficio shows it).
+// Vowel length is read when written (ā, or the old doubling aa). Numbers are not read.
+name = Old Latin
+alias = la-old
+script = Latn
+status = unmeasured
+
+[classes]
+V = a e i o u v
+
+[pre]
+- > 0
+u > v / #_[aeio] | [aeiou]_[aeiou] | #d_[eo]
+v > u / _~[aeiou]
+i > j / #_[aeou] | [aeou]_[aeiou]
+
+[map]
+a > a
+e > ɛ
+i > ɪ
+o > ɔ
+u > ʊ
+ā > aː
+ē > eː
+ī > iː
+ō > oː
+ū > uː
+aa > aː
+ee > eː
+oo > oː
+uu > uː
+ai > ai̯
+ae > ae̯
+ei > ei̯
+oi > oi̯
+oe > oe̯
+au > au̯
+ou > ou̯
+eu > eu̯
+b > b
+c > k
+ch > kʰ
+d > d
+f > f
+fh > f
+g > ɡ
+h > h
+j > j
+k > k
+l > l
+m > m
+n > n
+n > ŋ / _[ckgqx]
+gn > ŋn
+p > p
+ph > pʰ
+q > k
+qu > kʷ / _[aeiou]
+qv > kʷ / _[aeiou]
+r > r
+s > s
+t > t
+th > tʰ
+v > w
+x > ks
+y > y
+z > z
+
+[stress]
+initial

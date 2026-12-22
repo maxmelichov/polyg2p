@@ -1,0 +1,9 @@
+// Luwian (cuneiform and, in bound transcription, hieroglyphic), in the transliteration used for Hittite (ti-wa-az, a-an-ni-iš,
+// zi-i-la). The spelling rules are those of Hittite: a stop written double is voiceless and long, a single one between vowels
+// lenis (H. C. Melchert, Cuneiform Luvian Lexicon, 1993; A. Kloekhorst). Luwian has only three vowels a i u, š is s, z ts, ḫ χ.
+// Stress: as in hit, on the first long vowel, else the first syllable. Numbers are not read.
+name = Luwian
+alias = hlu
+script = Latn
+include = hit
+status = unmeasured

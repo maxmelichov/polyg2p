@@ -1,0 +1,75 @@
+// Proto-Turkic, in the notation of the etymological literature (*yagmur, *kïŕ, *tāĺ, *ẹb; G. Clauson 1972, A. Róna-Tas, "The
+// Reconstruction of Proto-Turkic", in The Turkic Languages, 1998). Sounds as there: ï ɯ, ä æ and e (ẹ) e, ö ø, ü y, a macron is length,
+// č tʃ, š ʃ, y j, ŋ ŋ; ŕ and ĺ (also rᶻ lᶴ), the sounds that give z and š in Common Turkic and r and l in Chuvash, are read rʲ lʲ.
+// The place of the stress is not reconstructed: none is written. Numbers are not read.
+name = Proto-Turkic
+alias = trk
+script = Latn
+status = unmeasured
+
+[text]
+\( > 0
+\) > 0
+
+[pre]
+- > 0
+
+[map]
+a > a
+ä > æ
+e > e
+ẹ > e
+ė > e
+ï > ɯ
+ı > ɯ
+i > i
+o > o
+ö > ø
+u > u
+ü > y
+ā > aː
+ǟ > æː
+ä̃ > æː
+ē > eː
+ẹ̄ > eː
+ī > iː
+ï̄ > ɯː
+ō > oː
+ȫ > øː
+ū > uː
+ǖ > yː
+b > b
+č > t͡ʃ
+c > t͡ʃ
+d > d
+δ > ð
+g > ɡ
+γ > ɣ
+h > h
+j > j
+k > k
+q > k
+l > l
+ĺ > lʲ
+lᶴ > lʲ
+l² > lʲ
+m > m
+n > n
+ń > ɲ
+nʸ > ɲ
+ñ > ɲ
+ŋ > ŋ
+p > p
+r > r
+ŕ > rʲ
+rᶻ > rʲ
+s > s
+š > ʃ
+t > t
+w > w
+x > x
+y > j
+z > z
+
+[stress]
+none

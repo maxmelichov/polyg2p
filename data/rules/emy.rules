@@ -1,0 +1,90 @@
+// Classic Maya (the Ch'olan-Tzeltalan language of the inscriptions, 3rd to 9th centuries), in transcription (k'uhul ajaw, yaxuun bahlam) and in
+// sign transliteration (pa-ka-la, AJAW-wa).
+// Sounds after H. Kettunen and C. Helmke, Introduction to Maya Hieroglyphs (17th ed. 2020): j is the velar x and h the glottal h, x is ʃ,
+// ch tʃ, tz ts, an apostrophe after a consonant an ejective, b (b') the implosive ɓ, an apostrophe after a vowel ʔ, doubled vowels long.
+// In sign transliteration the vowel of the last sign is an echo and silent (pa-ka-la pakˈal), and a consonant sign that repeats the
+// end of a word sign is not read twice (AJAW-wa axˈaw). Stress on the last syllable, as in the Ch'olan languages.
+// Numbers are not read: large numbers are only known as signs of the calendar.
+name = Classic Maya
+script = Latn
+status = unmeasured
+
+[text]
+// all kinds of apostrophe
+ʼ > '
+’ > '
+ʔ > '
+\[ > 0
+\] > 0
+
+[classes]
+V = a e i o u
+K = b c h j k l m n p s t w x y z
+
+[pre]
+[aeiou] > 0 / {*}\-({K}|{K}'|{K}{K}|{K}{K}')_#
+b-b > b
+ch-ch > ch
+h-h > h
+j-j > j
+k-k > k
+k'-k' > k'
+l-l > l
+m-m > m
+n-n > n
+p-p > p
+s-s > s
+t-t > t
+tz-tz > tz
+w-w > w
+x-x > x
+y-y > y
+ch'-ch' > ch'
+tz'-tz' > tz'
+t'-t' > t'
+b'-b' > b'
+- > 0
+
+[map]
+a > a
+aa > aː
+e > e
+ee > eː
+i > i
+ii > iː
+o > o
+oo > oː
+u > u
+uu > uː
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+' > ʔ
+b > ɓ
+b' > ɓ
+ch > t͡ʃ
+ch' > t͡ʃʼ
+h > h
+j > x
+k > k
+k' > kʼ
+l > l
+m > m
+n > n
+p > p
+p' > pʼ
+s > s
+t > t
+t' > tʼ
+tz > t͡s
+tz' > t͡sʼ
+ts > t͡s
+ts' > t͡sʼ
+w > w
+x > ʃ
+y > j
+
+[stress]
+final

@@ -1,0 +1,72 @@
+// Proto-Finnic (Late Proto-Finnic, about the first centuries AD), in Wiktionary's notation (*näktäk, *kakci, *soo, *jokë).
+// Sounds after P. Kallio, "Kantasuomen konsonanttihistoriaa" (2007): ë ɤ, ä æ, ö ø, ü y, doubled letters are long, c ts, b d g the
+// fricatives β ð ɣ (the weak grade of p t k), p' t' k' the short geminate of the weak grade of pp tt kk (read p t k),
+// h h, ŋ before k. Stress on the first syllable. Numbers are not read.
+name = Proto-Finnic
+alias = fiu-fin-pro
+script = Latn
+status = unmeasured
+
+[text]
+\( > 0
+\) > 0
+
+[pre]
+- > 0
+
+[map]
+a > ɑ
+aa > ɑː
+ä > æ
+ää > æː
+e > e
+ee > eː
+ë > ɤ
+ëë > ɤː
+i > i
+ii > iː
+o > o
+oo > oː
+ö > ø
+öö > øː
+u > u
+uu > uː
+ü > y
+üü > yː
+b > β
+c > t͡s
+cc > t͡sː
+č > t͡ʃ
+d > ð
+g > ɣ
+h > h
+j > j
+k > k
+kk > kː
+k' > k
+l > l
+ll > lː
+m > m
+mm > mː
+n > n
+nn > nː
+n > ŋ / _[kg]
+ng > ŋɡ
+ŋ > ŋ
+p > p
+pp > pː
+p' > p
+r > r
+rr > rː
+s > s
+ss > sː
+š > ʃ
+t > t
+tt > tː
+t' > t
+v > ʋ
+w > ʋ
+z > z
+
+[stress]
+initial

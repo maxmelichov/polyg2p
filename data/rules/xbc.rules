@@ -1,0 +1,66 @@
+// Bactrian, in the Greek script with ϸ (Sims-Williams's transliteration of the cursive documents).
+// Sounds after S. Gholami, Selected Features of Bactrian Grammar (2010) and N. Sims-Williams, Bactrian Documents from Northern
+// Afghanistan I-III: β γ δ are fricatives v ɣ ð, doubled ββ δδ stops b d; υ is h, ϸ ʃ, η eː, ω oː, ει iː, ου u or w, ο is u or w;
+// the ο at the end of every word is only spelling. σ can also be ts and ζ dz or ʒ, which the script does not show (read s z).
+// The place of the accent is not known: no stress is written. Numbers are not read.
+name = Bactrian
+script = Grek
+status = unmeasured
+
+[classes]
+V = α ε η ι ο ω υ
+C = β γ δ ζ θ κ λ μ ν ξ π ρ σ τ υ φ χ ψ ϸ
+
+[pre]
+ς > σ
+ϲ > σ
+{A} > {B}
+ο > 0 / ~#{*}{*}*_#
+
+[classes]
+A = ά έ ή ί ό ύ ώ
+B = α ε η ι ο υ ω
+
+[map]
+α > a
+αα > aː
+ε > e
+η > eː
+ι > i
+ι > j / #_{V} | {V}_{V}
+ει > iː
+ο > u
+ο > w / #_{V} | {V}_{V}
+ου > u
+ου > w / #_{V} | {V}_{V}
+ω > oː
+αι > ai̯
+αυ > ah
+β > v
+ββ > b
+γ > ɣ
+γγ > ŋɡ
+γκ > ŋɡ
+δ > ð
+δδ > d
+ζ > z
+θ > θ
+κ > k
+λ > l
+μ > m
+ν > n
+ξ > ks
+π > p
+ρ > r
+σ > s
+τ > t
+υ > h
+φ > f
+χ > x
+χο > xʷ / _{V}
+χοα > xʷa
+ψ > ps
+ϸ > ʃ
+
+[stress]
+none

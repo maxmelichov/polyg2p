@@ -1,0 +1,138 @@
+// Sumerian, in transliteration (lugal-e e₂ mu-na-du₃; also ATF e2, sz, and g̃ = ŋ = ĝ, ETCSL's j and c).
+// Sounds after A. H. Jagersma, A Descriptive Grammar of Sumerian (2010): b d g z are voiceless unaspirated p t k ts and p t k
+// ř aspirated pʰ tʰ kʰ tsʰ, as in the third millennium; ḫ is x, r a tap, g̃ is ŋ. The older school reads b d g voiced.
+// Determinatives ({d} {ki}, raised letters) are not read, sign indices are silent, and a consonant written at the end of one
+// sign and the start of the next is one consonant (lugal-la lukala). Stress: the last syllable, the tendency Jagersma
+// finds in the Akkadian loans; its place is disputed. Vowel length is not written.
+// Numbers are the sexagesimal system (g̃eš₂ 60, g̃eš₂-u 600, šar₂ 3600); 0 is read nu-g̃al₂ "is not there".
+name = Sumerian
+script = Latn
+status = unmeasured
+
+[text]
+// determinatives {d} {ki}, sign names in brackets after a reading, editorial marks
+\{ {letter}+ \} > 0
+\{ {letter}+ {digit}+ \} > 0
+⸢ > 0
+⸣ > 0
+⌈ > 0
+⌉ > 0
+\[ > 0
+\] > 0
+\< > 0
+\> > 0
+\? > 0
+\! > 0
+\# > 0
+\* > 0
+\( > 0
+\) > 0
+// sign indices typed as digits, a full stop between signs
+{D} > {SUB} / {letter}_~{digit}
+\. > \- / {letter}_{letter}
+\. > \- / [₀₁₂₃₄₅₆₇₈₉ₓ]_{letter}
+
+[classes]
+D = 0 1 2 3 4 5 6 7 8 9
+SUB = ₀ ₁ ₂ ₃ ₄ ₅ ₆ ₇ ₈ ₉
+
+[pre]
+[ᵃᵇᵈᵉᶠᵍʰⁱʲᵏˡᵐⁿᵒᵖʳˢᵗᵘᵛʷˣʸᶻᶴ] > 0
+[₀₁₂₃₄₅₆₇₈₉ₓ] > 0
+sz > š
+c > š
+ĝ > g̃
+ŋ > g̃
+j > g̃
+dr > ř
+r̃ > ř
+b-b > b
+p-p > p
+d-d > d
+t-t > t
+g-g > g
+k-k > k
+z-z > z
+s-s > s
+š-š > š
+ḫ-ḫ > ḫ
+l-l > l
+r-r > r
+m-m > m
+n-n > n
+g̃-g̃ > g̃
+- > 0
+
+[map]
+a > a
+e > e
+i > i
+u > u
+o > o
+á > a
+à > a
+é > e
+è > e
+í > i
+ì > i
+ú > u
+ù > u
+ā > aː
+ē > eː
+ī > iː
+ū > uː
+b > p
+p > pʰ
+d > t
+t > tʰ
+g > k
+k > kʰ
+z > t͡s
+ř > t͡sʰ
+s > s
+š > ʃ
+ṣ > s
+ṭ > tʰ
+q > kʰ
+ḫ > x
+h > x
+l > l
+r > ɾ
+m > m
+n > n
+g̃ > ŋ
+ʾ > ʔ
+ʔ > ʔ
+' > ʔ
+w > w
+y > j
+
+[stress]
+final
+
+[num]
+0: nu-g̃al₂
+1: diš
+2: min
+3: eš₅
+4: limmu
+5: ia₂
+6: aš₃
+7: imin
+8: ussu
+9: ilimmu
+10: u[ >>]
+20: niš[ >>]
+30: ušu₃[ >>]
+40: nimin[ >>]
+50: ninnu[ >>]
+60/60: g̃eš₂[ >>]
+120/60: g̃eš₂ <<[ >>]
+600/600: g̃eš₂-u[ >>]
+1200/600: g̃eš₂-u <<[ >>]
+3600/3600: šar₂[ >>]
+7200/3600: šar₂ <<[ >>]
+36000/36000: šar₂-u[ >>]
+72000/36000: šar₂-u <<[ >>]
+216000/216000: šar₂-gal[ >>]
+432000/216000: šar₂-gal <<[ >>]

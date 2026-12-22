@@ -1,0 +1,78 @@
+// Sogdian, in the normalised transcription of N. Sims-Williams, "Sogdian", in Compendium Linguarum Iranicarum (1989), and
+// B. Gharib, Sogdian Dictionary (1995): βaγa, əspənē, xšēwan, čan. The letter-by-letter transliteration of the Sogdian, Manichaean
+// and Syriac scripts (ʾsp, βγʾ) is not read: it does not write the vowels.
+// Sounds: β γ δ are fricatives (δ is θ or ð in the spelling of the scripts; θ is read when written), z ž, c č tʃ, q k; a raised or
+// final n after a vowel is nasalisation ̃; ᵊ is ə. Stress: the first long vowel of the word, else the last syllable (the accent
+// behind the rhythmic law of Sims-Williams). Numbers are not read.
+name = Sogdian
+script = Latn
+status = unmeasured
+
+[classes]
+VL = aː eː iː oː uː ai̯ au̯ eːʳ
+
+[pre]
+- > 0
+
+[map]
+a > a
+ā > aː
+e > e
+ē > eː
+i > i
+ī > iː
+o > o
+ō > oː
+u > u
+ū > uː
+ə > ə
+ᵊ > ə
+ɨ > ɨ
+ā̃ > ãː
+ã > ã
+ə̃ > ə̃
+ē̃ > ẽː
+ō̃ > õː
+ī̃ > ĩː
+ū̃ > ũː
+b > b
+β > β
+v > β
+c > t͡ʃ
+č > t͡ʃ
+d > d
+δ > ð
+ð > ð
+f > f
+g > ɡ
+γ > ɣ
+ɣ > ɣ
+h > h
+j > d͡ʒ
+ǰ > d͡ʒ
+k > k
+q > k
+l > l
+m > m
+n > n
+n > ŋ / _[kgq]
+p > p
+r > r
+ṛ > r̩
+r̥ > r̩
+s > s
+š > ʃ
+t > t
+θ > θ
+w > w
+x > x
+xʷ > xʷ
+xw > xʷ
+y > j
+z > z
+ž > ʒ
+ʾ > 0
+
+[stress]
+first {VL}
+final

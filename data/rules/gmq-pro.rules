@@ -1,0 +1,89 @@
+// Proto-Norse, the language of the Elder Futhark inscriptions (about 200 to 700), in runes and in transliteration
+// (ᛖᚲ ᚺᛚᛖᚹᚨᚷᚨᛊᛏᛁᛉ, ek hlewagastiz holtijaz horna tawido).
+// Sounds after E. H. Antonsen, A Concise Grammar of the Older Runic Inscriptions (1975), and W. Krause, Die Sprache der urnordischen
+// Runeninschriften (1971): b d g are fricatives β ð ɣ after a vowel or r l and stops elsewhere, þ is θ, h is h, ᛉ is z in the early
+// inscriptions (transliterations with ʀ mean the later sound, read as the fricative trill r̝), ᛜ is ŋɡ, ï (ᛇ) a long i.
+// Runes do not show vowel length: a final -o is long (tawido tˈawiðoː), other vowels are read short unless written ā ē ō.
+// Stress on the first syllable. Numbers are not read. For the later runes see non-runr.
+name = Proto-Norse
+script = Latn
+status = unmeasured
+
+[classes]
+V = a e i o u ï ā ē ī ō ū
+
+[pre]
+- > 0
+ᚠ > f
+ᚢ > u
+ᚦ > þ
+ᚨ > a
+ᚱ > r
+ᚲ > k
+ᚷ > g
+ᚹ > w
+ᚺ > h
+ᚻ > h
+ᚾ > n
+ᛁ > i
+ᛃ > j
+ᛇ > ï
+ᛈ > p
+ᛉ > z
+ᛊ > s
+ᛋ > s
+ᛏ > t
+ᛒ > b
+ᛖ > e
+ᛗ > m
+ᛚ > l
+ᛜ > ŋ
+ᛝ > ŋ
+ᛞ > d
+ᛟ > o
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+o > oː / _#
+ï > iː
+ā > aː
+ē > eː
+ī > iː
+ō > oː
+ū > uː
+ą > ã
+ai > ai̯
+au > au̯
+eu > eu̯
+iu > iu̯
+b > b
+b > β / {V}_ | [rl]_
+d > d
+d > ð / {V}_ | r_
+g > ɡ
+g > ɣ / {V}_ | [rl]_
+f > f
+h > h
+j > j
+k > k
+l > l
+m > m
+n > n
+n > ŋ / _[kg]
+ŋ > ŋɡ
+p > p
+r > r
+ʀ > r̝
+s > s
+t > t
+þ > θ
+θ > θ
+w > w
+z > z
+
+[stress]
+initial

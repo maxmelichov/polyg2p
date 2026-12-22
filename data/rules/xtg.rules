@@ -1,0 +1,70 @@
+// Gaulish, in the Latin letters of the inscriptions and in the usual transliteration of the Greek ones (toutious, ueramos,
+// uxsellimos, đ); words in Greek letters themselves go to the Greek engine.
+// Sounds after P.-Y. Lambert, La langue gauloise (2nd ed. 2003), and X. Delamarre, Dictionnaire de la langue gauloise (2nd ed. 2003):
+// c is k, u or v before a vowel w, i before a vowel j, x before t and s the velar x, the tau gallicum đ (ð, θ, ts) the
+// affricate ts, ou the diphthong ou. Vowel length is not written. The place of the stress is not agreed on (the place names have
+// both the penult and the antepenult): none is written. Numbers are not read.
+name = Gaulish
+alias = cel-gaulish
+script = Latn
+status = unmeasured
+
+[classes]
+V = a e i o u
+
+[pre]
+- > 0
+ou > v / #_[aeio]
+u > v / #_[aeio] | [aeio]_[aeio]
+i > j / #_[aou] | [aeou]_[aeou]
+
+[map]
+a > a
+ā > aː
+e > e
+ē > eː
+i > i
+ī > iː
+o > o
+ō > oː
+u > u
+ū > uː
+ai > ai̯
+oi > oi̯
+ei > ei̯
+au > au̯
+ou > ou̯
+eu > eu̯
+b > b
+c > k
+cc > kk
+ch > x
+d > d
+đ > t͡s
+đđ > tt͡s
+ð > t͡s
+ðð > tt͡s
+f > f
+g > ɡ
+h > h
+j > j
+k > k
+l > l
+m > m
+n > n
+n > ŋ / _[cgkx]
+p > p
+qu > kʷ
+q > k
+r > r
+s > s
+t > t
+v > w
+w > w
+x > ks
+x > x / _[ts] | [aeiou]_t
+y > j
+z > z
+
+[stress]
+none

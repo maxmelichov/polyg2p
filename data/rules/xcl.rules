@@ -1,0 +1,131 @@
+// Classical Armenian (Grabar) of the 5th century, in the Armenian script.
+// Sounds after R. Godel, An Introduction to the Study of Classical Armenian (1975), and R. Schmitt, Grammatik des Klassisch-Armenischen
+// (2nd ed. 2007): three rows of stops b p pʰ (բ պ փ), ղ is the velar ɫ (not yet ʁ), ռ a trill r, ր a tap ɾ, ւ after a vowel w, օ the later
+// spelling of aw (read oː), ե e, է the close eː, յ j everywhere (h at the start only later), ու u. The unwritten ə is put in
+// where a word starts with two consonants (not before a sibilant and stop: there it stands in front) or ends in a consonant and
+// r l m n; inside a word three consonants get it too. Stress on the last full vowel. For the modern language see hy.
+// Numbers are the classical ones (եւ "and" joins the units: քսան եւ մի); 0 is read ոչինչ "nothing".
+name = Classical Armenian
+alias = hy-classical grabar
+script = Armn
+status = unmeasured
+
+[classes]
+V = ա ե է ը ի ո օ
+PC = b p pʰ d t tʰ ɡ k kʰ d͡z t͡s t͡sʰ d͡ʒ t͡ʃ t͡ʃʰ z ʒ s ʃ x h m n l ɫ r ɾ j v f
+ST = b p pʰ d t tʰ ɡ k kʰ t͡sʰ t͡ʃʰ
+SON = m n l ɫ r ɾ
+PV = a e eː ə i o oː u
+
+[pre]
+և > եւ
+- > 0
+
+[map]
+ա > a
+բ > b
+գ > ɡ
+դ > d
+ե > e
+զ > z
+է > eː
+ը > ə
+թ > tʰ
+ժ > ʒ
+ի > i
+լ > l
+խ > x
+ծ > t͡s
+կ > k
+հ > h
+ձ > d͡z
+ղ > ɫ
+ճ > t͡ʃ
+մ > m
+յ > j
+ն > n
+շ > ʃ
+ո > o
+չ > t͡ʃʰ
+պ > p
+ջ > d͡ʒ
+ռ > r
+ս > s
+վ > v
+տ > t
+ր > ɾ
+ց > t͡sʰ
+ւ > w
+փ > pʰ
+ք > kʰ
+օ > oː
+ֆ > f
+ու > u
+ու > w / _{V}
+աւ > au̯
+եւ > eu̯
+իւ > iu̯
+այ > ai̯
+ոյ > oi̯
+աւ > aw / _{V}
+եւ > ew / _{V}
+իւ > iw / _{V}
+այ > aj / _{V}
+ոյ > oj / _{V}
+եա > ea̯
+
+[post]
+0 > ə / #_(s|z|ʃ){ST}
+0 > ə / #{PC}_{PC}
+0 > ə / {PC}_{SON}{PC}
+0 > ə / {PV}{PC}{PC}_{PC}{PC}{PV}
+0 > ə / {PC}{PC}_{PC}{PV}
+0 > ə / {PC}_{SON}#
+
+[stress]
+last (a|e|eː|i|o|oː|u)
+final
+
+[clitics]
+եւ և ի առ զի
+
+[num]
+0: ոչինչ
+1: մի
+2: երկու
+3: երեք
+4: չորք
+5: հինգ
+6: վեց
+7: եւթն
+8: ութ
+9: ինն
+10: տասն
+11: մետասան
+12: երկոտասան
+13: երեքտասան
+14: չորեքտասան
+15: հնգետասան
+16: վեշտասան
+17: եւթնեւտասն
+18: ութեւտասն
+19: իննեւտասն
+20: քսան[ եւ >>]
+30: երեսուն[ եւ >>]
+40: քառասուն[ եւ >>]
+50: յիսուն[ եւ >>]
+60: վաթսուն[ եւ >>]
+70: եւթանասուն[ եւ >>]
+80: ութսուն[ եւ >>]
+90: իննսուն[ եւ >>]
+100: հարիւր[ եւ >>]
+200: երկերիւր[ եւ >>]
+300: երեքհարիւր[ եւ >>]
+400: չորեքհարիւր[ եւ >>]
+500: հինգհարիւր[ եւ >>]
+600: վեցհարիւր[ եւ >>]
+700: եւթնհարիւր[ եւ >>]
+800: ութհարիւր[ եւ >>]
+900: իննհարիւր[ եւ >>]
+1000: հազար[ եւ >>]
+2000: << հազար[ եւ >>]

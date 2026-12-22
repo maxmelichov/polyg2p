@@ -1,0 +1,100 @@
+// Umbrian, in the native alphabet of the older Iguvine Tables (𐌐𐌖𐌐𐌋𐌖𐌌), its transliteration (puplum, ařfertur, çersnatur) and the
+// Latin alphabet of the later ones (poplom, arsfertur, śersnatur).
+// Sounds after C. D. Buck, A Grammar of Oscan and Umbrian (1904, 2nd ed. 1928), and R. Wallace, The Sabellic Languages of Ancient Italy
+// (2007): ç (ś) is ʃ from k before e i; ř (rs) came from d between vowels and has no agreed value, it is read as the fricative
+// trill r̝; v is w, z ts. The native alphabet writes t k p u for d g b o as well: those words are read by the letter (𐌐𐌖𐌐𐌋𐌖𐌌 pˈuplum,
+// later poplom). h after a vowel marks length. Stress on the first syllable. Numbers are not read: the series is not complete.
+name = Umbrian
+script = Latn
+status = unmeasured
+
+[classes]
+V = a e i o u
+C = b c d f g h k l m n p q r s t v z ç ř ś
+
+[pre]
+- > 0
+𐌀 > a
+𐌁 > b
+𐌃 > d
+𐌄 > e
+𐌅 > v
+𐌆 > z
+𐌇 > h
+𐌉 > i
+𐌊 > k
+𐌋 > l
+𐌌 > m
+𐌍 > n
+𐌏 > o
+𐌐 > p
+𐌑 > ś
+𐌒 > q
+𐌓 > r
+𐌔 > s
+𐌕 > t
+𐌖 > u
+𐌗 > x
+𐌚 > f
+𐌛 > ř
+𐌜 > ç
+𐌝 > í
+𐌂 > g
+rs > ř / {V}_({V}|f)
+í > i
+ú > u
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+ā > aː
+ē > eː
+ī > iː
+ō > oː
+ū > uː
+ah > aː / _~{V}
+eh > eː / _~{V}
+ih > iː / _~{V}
+oh > oː / _~{V}
+uh > uː / _~{V}
+aha > aː
+ehe > eː
+ihi > iː
+oho > oː
+uhu > uː
+ei > ei̯
+ai > ai̯
+ou > ou̯
+oi > oi̯
+i > j / #_{V} | {V}_{V}
+u > w / {V}_{V}
+b > b
+c > k
+ç > ʃ
+ś > ʃ
+s' > ʃ
+d > d
+f > f
+g > ɡ
+h > h
+k > k
+l > l
+m > m
+n > n
+n > ŋ / _[kgcq]
+p > p
+q > k
+qu > kw
+r > r
+ř > r̝
+s > s
+t > t
+v > w
+x > ks
+z > t͡s
+
+[stress]
+initial
