@@ -6,7 +6,7 @@
 name = Rapa Nui
 alias = rapanui rap-cl
 script = Latn
-status = unmeasured
+gold = wikt_rap
 apostrophe = ʼ
 decimal = koma
 minus = menos

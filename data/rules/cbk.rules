@@ -1,19 +1,21 @@
 // Chavacano of Zamboanga (Chabacano), in the Spanish-based spelling; the phonemic Filipino-based one is read too.
-// Sources: Wikipedia "Chavacano" (writing system, sounds). No pronunciation list was found: the file is checked on running
-// text only.
-// Consonants are the Philippine ones: v is b, z and soft c are s, j and soft g are h, f is kept, ll is l j, rr and a first r
-// are trilled, b d g are stops. The h of Spanish words is silent at the start of a word. Stress as in Spanish: by the accent
-// mark, else on the penult of words in a vowel, n, s and on the last syllable of others. The accent of verbs (comé, llamá) is
-// often left out in texts; such words get the stress of the rule.
+// Sources: Wikipedia "Chavacano" (writing system, sounds). Gold: Wiktionary, without the entries that keep spelling letters (c, z, v,
+// accents) in the transcription.
+// Consonants are the Philippine ones: v is b, z and soft c are s, j and soft g are h, f is kept, ll is ʎ, r and rr are one tap,
+// b d g are stops, a glottal stop starts a word that is written with a vowel. The h of Spanish words is silent at the start of a word. Stress as in Spanish: by the accent
+// mark, else on the penult of words in a vowel, n, s and on the last syllable of others. The accent of verbs (comé, llamá), the
+// Spanish infinitives without -r, is often left out in texts; frequent verbs are listed.
 name = Chavacano
 alias = chabacano zamboangueno cbk-zam
 script = Latn
-status = unmeasured
+gold = wikt_cbk
 apostrophe = ʼ
 decimal = punto
 minus = menos
 
 [classes]
+SV = a i o u
+FC = k t p b ɡ m ŋ
 V = a e i o u á é í ó ú à è ì ò ù â ê î ô û
 C = b c d f g h j k l m n ñ p q r s t v w x y z
 P = b d ɡ k l m n ŋ ɲ p ɾ r s t h j w ʔ t͡s t͡ʃ d͡ʒ
@@ -45,6 +47,7 @@ bb > b
 c > k
 c > s / _[eiéí]
 cc > k
+cc > k s / _[eiéí]
 ch > t͡ʃ
 ck > k
 d > d
@@ -85,7 +88,7 @@ y > i / {C}_# | {C}_{C} | #_{C}
 z > s
 zz > s
 - > 0
-- > ʔ / {C}_{V}
+- > ʔ / {C}_{V} | {V}_{V}
 ʼ > ʔ
 ʼ > 0 / #_ | {V}_[yg]# | {V}_ng#
 ʼ > 0 / {V}_{C}#
@@ -97,9 +100,8 @@ h > h
 h > 0 / #_
 j > h
 r > ɾ
-r > r / #_ | [nls]_
-rr > r
-ll > l j
+rr > ɾ
+ll > ʎ
 ts > t͡ʃ
 dy > d͡ʒ
 ng > ŋ
@@ -108,14 +110,22 @@ ng > n h / _[eiéí]
 ñg > ŋ
 gü > ɡ w
 ü > u
-i > j / {C}_[aeouáéóú]
+// dia, tio, frio, alegria: the i before a last vowel is a syllable when there is no other before it, and in -eria, -gria
+i > ˈi / #{C}_{V}# | #{C}[rl]_{V}# | e[r]_a# | g[r]_a# | f_a#
+i > j / {C}_[aeouáéóú] | qu_[aeoáéó] | gu_[aeoáéó]
 u > w / {C}_[aeioáéíó]
 i > j / [aeo]_{C}
 u > w / [ae]_{C}
 y > i / #_#
-y > i / {V}_# | {V}_{C}
+
+[post]
+0 > ʔ / #_{VP}
 
 [stress]
+// Spanish words in -on, -an, -in, -un without their accent (melon, alacran); -en is on the penult (orden)
+final {SV} / _n#
+// Philippine words in k, t, p, b, g, m, ng (Spanish ones end in l, r, d, z)
+penult / _{P}*{VP}{FC}#
 penult / _{P}*{VP}[ns]?#
 final
 
@@ -123,35 +133,50 @@ final
 el un con na de del y si que kon para por ta ya ay lo la
 
 [words]
+// pronouns and adverbs stressed on the last syllable
+kita kitˈa
+sila silˈa
+kame kamˈe
+came kamˈe
+kamo kamˈo
+camo kamˈo
+kanda kandˈa
+aqui ʔakˈi
+alla ʔaʎˈa
+alli ʔaʎˈi
+uste ʔustˈe
+usted ʔustˈed
+tambien tambjˈen
+ole ʔolˈeʔ
 // stress from the accented sentences of tatoeba.org (CC BY 2.0 FR; see NOTICE)
-abandona abandonˈa
-abla ablˈa
-abraza abɾasˈa
-acaba akabˈa
-acusta akustˈa
-admira admiɾˈa
-alcanza alkansˈa
-aleman alemˈan
-ali alˈi
-almuersa almweɾsˈa
-alza alsˈa
-amula amulˈa
-apaga apaɡˈa
-aparece apaɾesˈe
-apura apuɾˈa
-apurao apuɾˈao
-arregla areɡlˈa
-ase asˈe
-atencion atensjˈon
-atende atendˈe
-atras atɾˈas
-aumenta awmentˈa
+abandona ʔabandonˈa
+abla ʔablˈa
+abraza ʔabɾasˈa
+acaba ʔakabˈa
+acusta ʔakustˈa
+admira ʔadmiɾˈa
+alcanza ʔalkansˈa
+aleman ʔalemˈan
+ali ʔalˈi
+almuersa ʔalmweɾsˈa
+alza ʔalsˈa
+amula ʔamulˈa
+apaga ʔapaɡˈa
+aparece ʔapaɾesˈe
+apura ʔapuɾˈa
+apurao ʔapuɾˈao
+arregla ʔaɾeɡlˈa
+ase ʔasˈe
+atencion ʔatensjˈon
+atende ʔatendˈe
+atras ʔatɾˈas
+aumenta ʔawmentˈa
 bangga baŋɡˈa
 baña baɲˈa
 bitay bˈitai
-borra borˈa
+borra boɾˈa
 boton botˈon
-brilla bɾiljˈa
+brilla bɾiʎˈa
 bunggu buŋɡˈuʔ
 bungo buŋˈoʔ
 calcetin kalsetˈin
@@ -177,18 +202,18 @@ dispensa dispensˈa
 dormi doɾmˈi
 dubla dublˈa
 dueña dweɲˈa
-empuja empuhˈa
-energia eneɾhˈia
-engranda eŋɡɾandˈa
-entra entɾˈa
-esconde eskondˈe
-escuji eskuhˈi
+empuja ʔempuhˈa
+energia ʔeneɾhˈia
+engranda ʔeŋɡɾandˈa
+entra ʔentɾˈa
+esconde ʔeskondˈe
+escuji ʔeskuhˈi
 gole ɡolˈe
-haragan aɾaɡˈan
-ingles iŋɡlˈes
-instala instalˈa
-inventa inbentˈa
-invitao inbitˈao
+haragan ʔaɾaɡˈan
+ingles ʔiŋɡlˈes
+instala ʔinstalˈa
+inventa ʔinbentˈa
+invitao ʔinbitˈao
 japon hapˈon
 jendeh hendˈeʔh
 jesus hesˈus
@@ -196,7 +221,7 @@ kari kaɾˈi
 ladron ladɾˈon
 lambe lambˈe
 larga laɾɡˈa
-lleva ljebˈa
+lleva ʎebˈa
 maiz maˈis
 makalawang makalˈawaŋ
 mantene mantenˈe
@@ -206,8 +231,8 @@ masquin maskˈin
 medicacion medikasjˈon
 mediodia medjodˈia
 nervia neɾbjˈa
-oracion oɾasjˈon
-orientacion oɾjentasjˈon
+oracion ʔoɾasjˈon
+orientacion ʔoɾjentasjˈon
 pantalon pantalˈon
 pasao pasˈao
 pasea paseˈa
@@ -229,13 +254,13 @@ pruba pɾubˈa
 pugaran puɡaɾˈan
 pukla puklˈa
 quisame kˈisame
-raspa raspˈa
-recepcion resepsjˈon
-rega reɡˈa
-resolla resoljˈa
-rindi rindˈi
-roba robˈa
-ruba rubˈa
+raspa ɾaspˈa
+recepcion ɾesepsjˈon
+rega ɾeɡˈa
+resolla ɾesoʎˈa
+rindi ɾindˈi
+roba ɾobˈa
+ruba ɾubˈa
 sabado sˈabado
 saguing sˈaɡiŋ
 seca sekˈa
@@ -259,12 +284,203 @@ traduci tɾadusˈi
 tranca tɾaŋkˈa
 travesa tɾabesˈa
 tumba tumbˈa
-uli ulˈi
+uli ʔulˈi
 vicia bisjˈa
 volve bolbˈe
+// frequent verbs (Spanish infinitives without -r): last syllable stressed
+abri ʔabɾˈi
+acorda ʔakoɾdˈa
+alquila ʔalkilˈa
+alega ʔaleɡˈa
+anda ʔandˈa
+aprende ʔapɾendˈe
+apunta ʔapuntˈa
+arranca ʔaɾaŋkˈa
+asa ʔasˈa
+asisti ʔasistˈi
+ataca ʔatakˈa
+avisa ʔabisˈa
+ayuda ʔajudˈa
+baila bajlˈa
+baja bahˈa
+barre baɾˈe
+bautiza bawtisˈa
+bebe bebˈe
+besa besˈa
+bota botˈa
+brinca bɾiŋkˈa
+busca buskˈa
+cabe kabˈe
+cae kaˈe
+calcula kalkulˈa
+calenta kalentˈa
+cambia kambjˈa
+camina kaminˈa
+canta kantˈa
+cansa kansˈa
+carga kaɾɡˈa
+castiga kastiɡˈa
+cerra seɾˈa
+chupa ʧupˈa
+cobra kobɾˈa
+cocina kosinˈa
+coce kosˈe
+coge kohˈe
+come komˈe
+comensa komensˈa
+compone komponˈe
+compra kompɾˈa
+comprende kompɾendˈe
+confesa konfesˈa
+conoce konosˈe
+consegui konseɡˈi
+considera konsideɾˈa
+construi konstɾwˈi
+contesta kontestˈa
+corre koɾˈe
+corta koɾtˈa
+cose kosˈe
+crece kɾesˈe
+cree kɾeˈe
+curri kuɾˈi
+deci desˈi
+decidi desidˈi
+defende defendˈe
+demanda demandˈa
+dibuja dibuhˈa
+disculpa diskulpˈa
+divide dibidˈe
+dobla doblˈa
+dura duɾˈa
+echa ʔeʧˈa
+ayuna ʔajunˈa
+ensaya ʔensajˈa
+enseña ʔenseɲˈa
+entende ʔentendˈe
+entrega ʔentɾeɡˈa
+envia ʔenbjˈa
+escapa ʔeskapˈa
+escoge ʔeskohˈe
+escribi ʔeskɾibˈi
+escucha ʔeskuʧˈa
+espera ʔespeɾˈa
+estudia ʔestudjˈa
+examina ʔeksaminˈa
+explica ʔeksplikˈa
+extraña ʔekstɾaɲˈa
+fuma fumˈa
+gana ɡanˈa
+gasta ɡastˈa
+grita ɡɾitˈa
+guarda ɡwaɾdˈa
+habla ʔablˈa
+hace ʔasˈe
+hinca ʔiŋkˈa
+imagina ʔimahinˈa
+inclui ʔiŋklwˈi
+insulta ʔinsultˈa
+invita ʔinbitˈa
+jala halˈa
+juga huɡˈa
+junta huntˈa
+jura huɾˈa
+lava labˈa
+lee leˈe
+levanta lebantˈa
+limpia limpjˈa
+llama ʎamˈa
+llega ʎeɡˈa
+llena ʎenˈa
+llora ʎoɾˈa
+lucha luʧˈa
+maneja manehˈa
+manda mandˈa
+mata matˈa
+mete metˈe
+mescla mesklˈa
+mira miɾˈa
+monta montˈa
+mori moɾˈi
+mostra mostɾˈa
+murmura muɾmuɾˈa
+nace nasˈe
+nada nadˈa
+necesita nesesitˈa
+nega neɡˈa
+nombra nombɾˈa
+obedece ʔobedesˈe
+ofrece ʔofɾesˈe
+olvida ʔolbidˈa
+paga paɡˈa
+parti paɾtˈi
+pasa pasˈa
+patea pateˈa
+pelea peleˈa
+pensa pensˈa
+perde peɾdˈe
+permiti peɾmitˈi
+persegui peɾseɡˈi
+pidi pidˈi
+pinta pintˈa
+pisa pisˈa
+pone ponˈe
+prende pɾendˈe
+prepara pɾepaɾˈa
+prohibi pɾohibˈi
+promete pɾometˈe
+protege pɾotehˈe
+pregunta pɾeɡuntˈa
+queda kedˈa
+quema kemˈa
+quere keɾˈe
+quita kitˈa
+recibi ɾesibˈi
+recorda ɾekoɾdˈa
+regala ɾeɡalˈa
+repara ɾepaɾˈa
+repiti ɾepitˈi
+resa ɾesˈa
+respeta ɾespetˈa
+responde ɾespondˈe
+revisa ɾebisˈa
+rompe ɾompˈe
+sabe sabˈe
+saca sakˈa
+saluda saludˈa
+salta saltˈa
+sali salˈi
+salva salbˈa
+sembra sembɾˈa
+senti sentˈi
+simbra simbɾˈa
+sirvi siɾbˈi
+sufri sufɾˈi
+tarda taɾdˈa
+termina teɾminˈa
+tira tiɾˈa
+toca tokˈa
+tolera toleɾˈa
+toma tomˈa
+torse toɾsˈe
+trabaja tɾabahˈa
+trae tɾaˈe
+trata tɾatˈa
+usa ʔusˈa
+vende bendˈe
+vene benˈe
+venci bensˈi
+viaja bjahˈa
+visita bisitˈa
+vivi bibˈi
+visti bistˈi
+vola bolˈa
+vota botˈa
 // end of table
 jendeʼ hendˈeʔ
 hinde hindˈeʔ
+hindé hindˈeʔ
+hende hindˈeʔ
+jende hindˈeʔ
 hendeʼ hendˈeʔ
 jende hendˈeʔ
 kilometro kilˈometɾo

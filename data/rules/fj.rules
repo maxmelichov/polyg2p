@@ -5,7 +5,8 @@
 name = Fijian
 alias = fij fj-fj
 script = Latn
-status = unmeasured
+gold = wikt_fj
+status = indicative
 apostrophe = ʼ
 decimal = pointe
 minus = kautani

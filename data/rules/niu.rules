@@ -5,7 +5,8 @@
 name = Niuean
 alias = niu-nu niue
 script = Latn
-status = unmeasured
+gold = wikt_niu
+status = indicative
 apostrophe = ʼ
 decimal = poini
 minus = toʼo

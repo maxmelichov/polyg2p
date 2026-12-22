@@ -7,7 +7,15 @@ Sources: Wikipedia "Tuvaluan language"; Omniglot, numbers in Tuvaluan.
 
 ## Scores
 
-Not measured: no public pronunciation list was found.
+Indicative only: a handful of Wiktionary entries, too few for a score. There is no collapse file.
+
+`tools/eval_rules.py tvl`, split by sha256 of the word, test scored once (2026-12-22). `broad` folds notation only, `lang` also the pairs of
+`tools/collapse_tvl.py`; word accuracy / phone error rate.
+
+| gold | split (words) | system | broad | lang |
+|---|---|---|---|---|
+| wikt_tvl | dev (4) | polyg2p | 75.0% / 8.0% | 75.0% / 8.0% |
+| wikt_tvl | test (2) | polyg2p | 100.0% / 0.0% | 100.0% / 0.0% |
 
 ## Known gaps
 

@@ -4,7 +4,8 @@
 name = Tuvaluan
 alias = tvl-tv tuvalu
 script = Latn
-status = unmeasured
+gold = wikt_tvl
+status = indicative
 apostrophe = ʼ
 decimal = poini
 minus = toese

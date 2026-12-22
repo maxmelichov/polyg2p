@@ -8,7 +8,15 @@ Sources: Wikipedia "Tahitian language"; Omniglot, numbers in Tahitian.
 
 ## Scores
 
-Not measured: no public pronunciation list was found.
+Indicative only: a handful of Wiktionary entries, too few for a score. There is no collapse file.
+
+`tools/eval_rules.py ty`, split by sha256 of the word, test scored once (2026-12-22). `broad` folds notation only, `lang` also the pairs of
+`tools/collapse_ty.py`; word accuracy / phone error rate.
+
+| gold | split (words) | system | broad | lang |
+|---|---|---|---|---|
+| wikt_ty | dev (7) | polyg2p | 85.7% / 4.2% | 85.7% / 4.2% |
+| wikt_ty | test (3) | polyg2p | 66.7% / 7.1% | 66.7% / 7.1% |
 
 ## Known gaps
 

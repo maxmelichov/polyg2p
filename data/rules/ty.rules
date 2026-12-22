@@ -5,7 +5,8 @@
 name = Tahitian
 alias = tah ty-pf tahitian
 script = Latn
-status = unmeasured
+gold = wikt_ty
+status = indicative
 apostrophe = ʼ
 decimal = toma
 minus = tātara

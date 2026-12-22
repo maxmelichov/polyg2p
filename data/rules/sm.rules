@@ -5,7 +5,8 @@
 name = Samoan
 alias = smo sm-ws sm-as
 script = Latn
-status = unmeasured
+gold = wikt_sm
+status = indicative
 apostrophe = ʻ
 decimal = pine
 minus = tōʻese
