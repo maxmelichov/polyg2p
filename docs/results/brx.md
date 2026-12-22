@@ -11,7 +11,10 @@ Checked by reading: the readings of 1 to 30, the tens, 100 and 1000 agree phone 
 E. Chan's "Numeral Systems of the World's Languages" (tones aside); article 1 of the declaration of human rights agrees
 with its romanisation on Omniglot.
 
-Sources: Bhattacharya 1977, Baro 2001. Number words: AI4Bharat indic-numtowords (MIT).
+Sources: en.wikipedia.org Boro_language_(India) (read 2026-12-22): sounds, plain unreleased stops at the end of a
+syllable. The letter values come from comparing the number words of AI4Bharat indic-numtowords (MIT) with the
+transcriptions of U. Moral and others in E. Chan, "Numeral Systems of the World's Languages". The loss of the
+inherent vowel and the stress are not from a source. Symbols: Unicode CLDR.
 
-Known gaps: the two tones are not written in the spelling and are not marked. Not checked by a native speaker; the first
-things to look at are the words for symbols and the decimal point.
+Known gaps: the two tones are not written in the spelling and are not marked. Not checked by a native speaker; there
+is no word for the decimal point, minus and %, for want of a source.
