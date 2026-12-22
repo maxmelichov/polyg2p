@@ -1920,9 +1920,9 @@ fn ill_is_l(w: &str, start: usize) -> bool {
     if start == 0 || (start == 3 && w.starts_with("dés")) {
         return true; // illusion, illégal, désillusion
     }
-    // place and family names in -ville (Granville, Tréville); the common words cheville, recroqueville keep /ij/
+    // place and family names in -ville (Granville, Tréville); the common words cheville, recroqueville and Séville keep /ij/
     let sing = w.strip_suffix('s').unwrap_or(w);
-    if sing.ends_with("ville") && !["cheville", "croqueville"].iter().any(|x| sing.ends_with(x)) && start + 4 == sing.chars().count() {
+    if sing.ends_with("ville") && !["cheville", "croqueville", "séville"].iter().any(|x| sing.ends_with(x)) && start + 4 == sing.chars().count() {
         return true;
     }
     for p in ["vill", "mill", "tranquill", "bacill", "oscill", "distill", "instill", "scintill" , "achill", "gill", "lill", "codicill", "pénicill", "cyrill", "capill", "pupill", "armill", "maxill", "axill", "vacill", "titill", "pusill", "imbécill"] {
@@ -2097,9 +2097,20 @@ fn prenominal(prev: &str, src: &str, next: &str) -> Option<&'static str> {
     })
 }
 
+/// Plural nouns that `tous` takes without an article (tous droits réservés, tous types de, tous publics). A list, because
+/// a participle or adjective looks the same (ils sont tous partis, tous unis).
+const TOUS_NOUNS: &[&str] = &[
+    "âges", "appareils", "budgets", "cas", "corps", "documents", "domaines", "droits", "feux", "formats", "frais", "genres", "horizons",
+    "membres", "métiers", "milieux", "modèles", "modes", "moyens", "niveaux", "pays", "points", "produits", "profils", "publics",
+    "renseignements", "secteurs", "services", "sexes", "styles", "supports", "travaux", "types", "usages", "véhicules",
+];
+
 /// `tous` is the determiner /tu/ before the rest of its noun phrase (an article, a possessive, `ceux`, a number, or a bare
-/// plural noun after a preposition: `de tous côtés`); otherwise it is the pronoun /tus/ (`ils ont tous voulu`, `tous sont là`).
+/// plural noun after a preposition: `de tous côtés`, or one of [`TOUS_NOUNS`]: `tous droits réservés`); otherwise it is the pronoun /tus/ (`ils ont tous voulu`, `tous sont là`).
 fn tous_is_determiner(prev: &str, next: &str) -> bool {
+    if TOUS_NOUNS.contains(&next) && !matches!(prev, "sont" | "sommes" | "êtes" | "étaient" | "étions" | "étiez" | "soient" | "seront" | "furent") {
+        return true;
+    }
     if matches!(next, "les" | "ces" | "mes" | "tes" | "ses" | "nos" | "vos" | "leurs" | "ceux" | "deux" | "trois" | "quatre" | "autres" | "azimuts" | "terrains" | "risques") {
         return true;
     }
@@ -2117,9 +2128,9 @@ fn subject_or_ne(src: &str) -> bool {
     matches!(w, "il" | "elle" | "on" | "ne" | "ce" | "cela" | "ça" | "qui")
 }
 
-/// Is there a `ne` / `n'` in the same phrase before word `k`?
+/// Is there a `ne` / `n'` in the same phrase before word `k`, not already closed by `pas`?
 fn negated(outs: &[Out], k: usize) -> bool {
-    outs[..k].iter().rev().take_while(|o| !o.pause_after).any(|o| o.src == "ne" || o.src.starts_with("n'") || o.src.starts_with("n’"))
+    outs[..k].iter().rev().take_while(|o| !o.pause_after && o.src != "pas").any(|o| o.src == "ne" || o.src.starts_with("n'") || o.src.starts_with("n’"))
 }
 
 /// Sentence pass: phrase-final stress on function words, number sandhi (six/dix/huit/plus/tous) by the next sound,
@@ -2188,7 +2199,7 @@ pub fn join(outs: &mut [Out]) {
                 } else if next_cons {
                     outs[k].ph = re("ply", stressed);
                 } else {
-                    // "non plus", "ne ... plus"; the superlative and "de plus" keep the /s/
+                    // "non plus", "ne ... plus"; the superlative, "de plus" and "ne ... pas plus" (not more) keep the /s/
                     let prev = if k > 0 { outs[k - 1].src.as_str() } else { "" };
                     let neg = prev == "non" || !matches!(prev, "le" | "la" | "les" | "de" | "au") && negated(outs, k);
                     outs[k].ph = re(if neg { "ply" } else { "plys" }, stressed);

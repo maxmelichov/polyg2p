@@ -165,6 +165,14 @@ fn fr_est_tous_neuf() {
     assert!(p("fr", "Ils sont tous ensemble.").contains("tus "));
     assert!(p("fr", "tous les jours").starts_with("tu "));
     assert!(p("fr", "de tous côtés").contains(" tu "));
+    assert!(p("fr", "Tous droits réservés.").starts_with("tu dʁ"), "{}", p("fr", "Tous droits réservés."));
+    assert!(p("fr", "Nous acceptons tous types de paiement.").contains(" tu tˈip"));
+    assert!(p("fr", "Un film tous publics.").contains(" tu pybl"));
+    assert!(p("fr", "Ils sont tous membres du club.").contains(" tus "));
+    // not more /plys/, no longer /ply/
+    assert!(p("fr", "Je n'en veux pas plus.").ends_with("plˈys."));
+    assert!(p("fr", "Je n'en veux plus.").ends_with("plˈy."));
+    assert!(p("fr", "Je n'en veux pas non plus.").ends_with("plˈy."));
     // neuf is fixed lexical sandhi (/v/ before ans, heures, autres, hommes), not a sense decision
     assert!(p("fr", "neuf heures").starts_with("nˈœv "), "{}", p("fr", "neuf heures"));
     assert!(p("fr", "neuf euros").starts_with("nˈœf "), "{}", p("fr", "neuf euros"));
@@ -187,7 +195,6 @@ fn fr_liaison_forms() {
     // plain words that look like numerals stay words
     assert!(p("fr", "la vie est belle").contains("vˈi"));
     assert_eq!(p("fr", "le ver"), "lə vˈɛʁ");
-}
     assert!(p("fr", "un film classé ixe").ends_with("ˈiks"), "{}", p("fr", "un film classé ixe"));
     assert!(p("fr", "au ixe siècle").contains("nœvjˈɛm"));
     assert_eq!(p("fr", "Séville"), "sevˈij");
@@ -200,3 +207,4 @@ fn es_mr_and_rio() {
     assert_eq!(p("es", "Mr. Smith"), "mˈisteɾ smˈit");
     assert!(p("es", "El rio es largo.").contains("rˈio"));
     assert!(p("es", "Juan se rio mucho.").contains("riˈo"));
+}
