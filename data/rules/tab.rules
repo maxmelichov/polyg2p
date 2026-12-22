@@ -1,0 +1,165 @@
+// Tabasaran, literary standard (southern dialect), Cyrillic orthography.
+// Sources: Wikipedia "Tabasaran language" (inventory, letter values), letter chart of Omniglot, the Russian Wikipedia on the alphabet (гъ is
+// the uvular ʁ); numbers: E. Chan, Numeral systems of the world, and Omniglot; the joining -на above 29 (сумчӏурна саб) follows
+// къанна саб 21 and the sister languages Aghul and Lezgian.
+// Aspiration is not written (п т к are pʰ tʰ kʰ against the strong пп тт кк). ж з also stand for dʒ dz, which the spelling does not
+// show. жв чв шв are the whistled labialised sounds.
+// Stress is not written; the sources only call it mobile. It is put on the second syllable, as in Aghul and Lezgian.
+// The palochka is accepted as Ӏ ӏ, Latin I i l, Ukrainian і, | and 1.
+name = Tabasaran
+alias = tabassaran tab-ru
+script = Cyrl
+status = unmeasured
+decimal = запятая
+minus = минус
+typed = 1:ӏ |:ӏ
+
+[classes]
+VL = а е ё и о у ы э ю я
+CL = б в г д ж з к л м н п р с т ф х ц ч ш щ ӏ ь ъ
+CW = ʒ d͡ʒ t͡ʃ t͡ʃː t͡ʃʼ ʃ ʃː
+CU = ʒʷ d͡ʒʷ t͡ʃʷ t͡ʃʷː t͡ʃʷʼ ʃʷ ʃʷː
+VO = a e i o u y æ
+// Latin lookalikes met inside Cyrillic words
+HL = a e o p c x y k m t h á é ó ý
+HC = а е о р с х у к м т н а е о у
+
+[pre]
+[iіlı|1ǀӀ] > ӏ
+{HL} > {HC}
+́ > 0
+
+[map]
+а > a
+б > b
+в > w
+г > ɡ
+д > d
+е > e
+ё > jo
+ж > ʒ
+з > z
+и > i
+й > j
+к > k
+л > l
+м > m
+н > n
+о > o
+п > p
+р > r
+с > s
+т > t
+у > u
+ф > f
+х > χ
+ц > t͡s
+ч > t͡ʃ
+ш > ʃ
+щ > ʃː
+ы > ɨ
+э > e
+ю > ju
+я > ja
+гъ > ʁ
+гь > h
+дж > d͡ʒ
+дз > d͡z
+къ > qː
+кь > qʼ
+кӏ > kʼ
+кк > kː
+пп > pː
+пӏ > pʼ
+сс > sː
+тт > tː
+тӏ > tʼ
+аь > æ
+уь > y
+хх > χː
+хъ > q
+хь > x
+хьхь > xː
+цц > t͡sː
+цӏ > t͡sʼ
+чч > t͡ʃː
+чӏ > t͡ʃʼ
+шш > ʃː
+ъ > ʔ
+ь > 0
+ӏ > ʔ
+гг > ɣ
+жъ > ʒʷ
+чъ > t͡ʃʷ
+шъ > ʃʷ
+е > je / #_ | {VL}_
+// after a consonant я ю are the front vowels
+я > æ / {CL}_
+ю > y / {CL}_
+
+[post]
+// labialised consonants
+{CW}w > {CU}
+
+[stress]
+2
+
+[clitics]
+ва
+
+[num]
+%main
+0: нул
+1: саб
+2: кьюб
+3: шубуб
+4: юкьуб
+5: хьуб
+6: йирхьуб
+7: ургуб
+8: миржиб
+9: урчӏвуб
+10: йицӏуб
+11: цӏусаб
+12: цӏукьюб
+13: цӏишубуб
+14: цӏиюкьуб
+15: цӏухьуб
+16: цӏирхьуб
+17: цӏургуб
+18: цӏимиржиб
+19: цӏурчӏвуб
+20: къаб
+21/20: къанна >>
+30: сумчӏур[на >>]
+40: ягъчӏвур[на >>]
+50: хьуцӏур[на >>]
+60: йирхьцӏур[на >>]
+70: ургцӏур[на >>]
+80: миржцӏур[на >>]
+90: урчӏвцӏур[на >>]
+100: варж[на >>]
+200: <%attr< варж[на >>]
+1000: агъзур[на >>]
+2000: <%attr< агъзур[на >>]
+1000000: миллион[на >>]
+2000000: <%attr< миллион[на >>]
+// before a noun: кьюд варж
+%attr
+1: саб
+2: кьюд
+3: шубуд
+4: юкьуд
+5: хьуд
+6: йирхьуд
+7: ургуд
+8: миржид
+9: урчӏвуд
+10: =%main=
+
+[symbols]
+% = процент
++ = плюс
+€ = евро
+$ = доллар
+& = ва
