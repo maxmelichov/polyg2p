@@ -16,6 +16,9 @@ The sets are small. The ALFFA lexicon (32,000 words) spells its phones with the 
 
 espeak-ng has no voice for the language.
 
+`eval_rules.py wo` without `--gold` takes the longer list `wikt_wo`, which also has single letters and digraphs as entries: dev 62 rows,
+`lang` 85.5%, PER 5.0%.
+
 ## Known gaps
 
 * French words are read with Wolof letters unless they are respelled.

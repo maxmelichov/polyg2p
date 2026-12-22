@@ -15,6 +15,9 @@ Far too few words to call this measured: `status = indicative`. The spelling is 
 
 espeak-ng has no voice for the language.
 
+`eval_rules.py ln` without `--gold` takes the longer list `wikt_ln`, which also has single letters and digraphs as entries: dev 49 rows,
+`lang` 85.7%, PER 4.1%.
+
 ## Known gaps
 
 * Tone.

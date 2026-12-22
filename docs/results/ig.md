@@ -16,6 +16,9 @@ The gold marks tone, the headwords do not, so the broad score counts every tone 
 
 The sets are small, hence `status = indicative`. espeak-ng has no Igbo voice.
 
+`eval_rules.py ig` without `--gold` takes the longer list `wikt_ig`, which also has single letters and digraphs as entries: dev 80 rows,
+`lang` 90.0%, PER 8.2%.
+
 ## Known gaps
 
 * Tone, and vowel assimilation across words.

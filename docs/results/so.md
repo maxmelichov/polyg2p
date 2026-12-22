@@ -17,6 +17,9 @@ spelling; `lang` (tools/collapse_so.py) folds the two vowel sets, tone, devoicin
 
 espeak-ng has no Somali voice.
 
+`eval_rules.py so` without `--gold` takes the longer list `wikt_so`, which also has single letters and digraphs as entries: dev 215 rows,
+`lang` 94.0%, PER 2.0%.
+
 ## Known gaps
 
 * Pitch accent (`ínan` boy, `inán` girl) and vowel harmony are not written.

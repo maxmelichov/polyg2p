@@ -17,6 +17,9 @@ of `w` and `ɣ` does not count.
 
 espeak-ng has no voice for the language.
 
+`eval_rules.py ee` without `--gold` takes the longer list `wikt_ee`, which also has single letters and digraphs as entries: dev 204 rows,
+`lang` 99.0%, PER 0.2%.
+
 ## Known gaps
 
 * Tone. An Ewe voice trained on this output has to learn tone from the audio.

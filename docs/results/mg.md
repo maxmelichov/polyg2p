@@ -15,6 +15,9 @@ Gold: the English Wiktionary's Malagasy entries (kaikki.org extract, CC BY-SA, e
 
 espeak-ng has no Malagasy voice.
 
+`eval_rules.py mg` without `--gold` takes the longer list `wikt_mg`, which also has single letters and digraphs as entries: dev 183 rows,
+`lang` 84.2%, PER 3.8%.
+
 ## Known gaps
 
 * `-na` is a weak ending in most words but not in all (`hanina`); the written accent decides only when it is there.
