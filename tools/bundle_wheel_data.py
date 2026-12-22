@@ -42,6 +42,7 @@ ALLOW = {
     "lb.lex": "Lëtzebuerger Online Dictionnaire (CC0), tools/lb_build_lex.py",
     "af.l2s": "trained on the NCHLT-inlang (CC BY 3.0) and Lwazi (CC BY 2.5 ZA) dictionaries, tools/af_build_lex.py",
     "af.lex": "NCHLT-inlang (CC BY 3.0) and Lwazi (CC BY 2.5 ZA) dictionaries, tools/af_build_lex.py",
+    "ar-msa.g2p": "own training on CATT labels (Apache-2.0) of UN, CC BY and CC0 text (tools/ar_msa_data.py)",
     "sv-nst.lex": "NST Swedish pronunciation lexicon, Språkbanken (CC0 1.0; tools/sv_nst_lex.py)",
     "zh.lex": "Unihan, jieba, McBopomofo, AISHELL, THCHS-30, OpenCC (Unicode, MIT, Apache-2.0; tools/build_zh.py)",
     "yue.lex": "rime-cantonese, HKCanCor (CC BY 4.0), ToJyutping (BSD-2), Unihan, OpenCC; tools/build_yue.py",
@@ -61,6 +62,10 @@ def main() -> None:
     missing = [f for f in ALLOW if not os.path.isfile(os.path.join(src, f))]
     if missing:
         sys.exit(f"missing in {src}: {', '.join(missing)} (run tools/build_data.py first)")
+    # an older file of the same name was trained on GPL and share-alike text; the one that ships has the node "endings"
+    with open(os.path.join(src, "ar-msa.g2p"), "rb") as f:
+        if b'"endings"' not in f.read(1 << 16):
+            sys.exit(f"{src}/ar-msa.g2p is not the file of tools/train_ar_msa.py: it must not go in the wheel")
     if os.path.isdir(DEST):
         shutil.rmtree(DEST)
     os.makedirs(DEST)

@@ -1110,9 +1110,9 @@ impl G2p {
         // Arabic: letter variants, presentation forms and both digit sets first (ar::normalize), so the minus
         // sign and the symbols below see ASCII digits
         let arn;
-        let text = if lang.ar_dialect().is_some() {
+        let text = if let Some(d) = lang.ar_dialect() {
             self.arabic_lexicon();
-            arn = ar::normalize(text);
+            arn = ar::prepare(text, d);
             arn.as_str()
         } else {
             text
@@ -1192,11 +1192,11 @@ impl G2p {
     fn plain_outs(&self, text: &str, lang: Lang, accent: Option<en_accent::Accent>) -> Vec<Out> {
         // Arabic: letter variants, presentation forms, Arabic-Indic digits (٢٥, ۱۲) and separators (ar::normalize)
         let digits;
-        let text = if lang.ar_dialect().is_some() {
+        let text = if let Some(d) = lang.ar_dialect() {
             // the per-word lexicon is read by the rules, so it is installed here too: an Arabizi (`-Latn`) or
             // tagger-off session never asks for the tagger, which installs it otherwise
             self.arabic_lexicon();
-            digits = ar::normalize(text);
+            digits = ar::prepare(text, d);
             digits.as_str()
         } else {
             text
