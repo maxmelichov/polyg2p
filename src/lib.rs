@@ -1974,7 +1974,7 @@ impl G2p {
         }
         // Chinese characters and kana, read by the Mandarin or Japanese engine when its dictionary is loaded
         if let Some(other) = cjk_lang(w).filter(|&o| !own && !matches!(lang.base(), Lang::Ko | Lang::Ja | Lang::Zh | Lang::Yue) && self.missing_data(o).is_none()) {
-            let ph = self.phonemize(w, other).trim_end_matches(['.', ',', '!', '?', ';', ':']).to_string();
+            let ph = handed_over(|| self.phonemize(w, other)).unwrap_or_default().trim_end_matches(['.', ',', '!', '?', ';', ':']).to_string();
             if !ph.is_empty() {
                 outs.push(Out { ph, punct: String::new(), pause_after: false, src: w.to_string(), cap: false });
                 return;
@@ -2073,6 +2073,26 @@ fn fold_letter(c: char) -> Option<String> {
     }
     let b = c.nfd().next()?;
     (b != c && b.is_ascii_alphabetic()).then(|| b.to_string())
+}
+
+thread_local! {
+    static HANDED_OVER: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+
+/// Runs `f`, the reading of a word by another engine; `None` inside such a reading. The Mandarin and Japanese engines give what they
+/// cannot read (々 alone, a rare character) back to the English reader, which must not hand it over again.
+fn handed_over<T>(f: impl FnOnce() -> T) -> Option<T> {
+    struct Reset;
+    impl Drop for Reset {
+        fn drop(&mut self) {
+            HANDED_OVER.with(|h| h.set(false));
+        }
+    }
+    if HANDED_OVER.with(|h| h.replace(true)) {
+        return None;
+    }
+    let _reset = Reset;
+    Some(f())
 }
 
 /// The engine for a word of Chinese characters and kana: Japanese when it has kana, else Mandarin.
