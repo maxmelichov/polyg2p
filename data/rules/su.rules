@@ -1,0 +1,296 @@
+// Sundanese (Latin spelling EBS, 1988), the Priangan (Bandung) standard.
+// Sources: Wikipedia "Sundanese language" (spelling, vowels, consonants); Müller-Gotama 2001 as cited there; Google
+// language-resources su/data/lexicon.tsv (Apache 2.0) as the development list and for the exceptions below. Number words: CLDR.
+// What the spelling does not show: hardly anything. é is e, plain e is ə, eu is the unrounded back vowel (ɤ in Bandung).
+// Texts without the accent of é, and loans, are read with ə; a list of frequent words corrects that.
+name = Sundanese
+alias = sun su-id
+script = Latn
+decimal = koma
+minus = mineus
+
+[classes]
+V = a e i o u é è ê ĕ
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > a
+b > b
+c > t͡ʃ
+ch > t͡ʃ
+d > d
+dh > d
+e > ə
+// at the start of a word a plain e is mostly the e of loans (efek, ekonomi, energi)
+e > e / #_ | _#
+e > ə / ism_#
+e > ə / #_(mas|mp|nd|ng|nya|num|nem|ntong)
+e > e / #_(mpir|nerg)
+eu > ɤ
+éu > e u
+é > e
+è > e
+ê > ə
+ĕ > ə
+f > f
+g > ɡ
+h > h
+i > i
+j > d͡ʒ
+k > k
+kh > x
+l > l
+m > m
+n > n
+n > ɲ / _[cj]
+n > ŋ / _k
+n > n / _keun
+ng > ŋ
+ngg > ŋ ɡ
+ny > ɲ
+o > o
+p > p
+q > k
+r > r
+s > s
+sy > ʃ
+t > t
+th > t
+u > u
+v > f
+w > w
+x > k s
+x > s / #_
+y > j
+z > z
+ll > l
+mm > m
+nn > n
+pp > p
+rr > r
+ss > s
+tt > t
+' > ʔ
+
+[stress]
+penult [aeiouɤ]
+final
+
+[words]
+km kilomˈetər
+kg kilˈoɡram
+cm sentimˈetər
+rp rupˈiah
+// frequent words written without the accent of é, from the lexicon of Google language-resources (Apache 2.0; see NOTICE)
+advent ˈadfent
+aldehid aldˈehid
+aldehida aldehˈida
+asetat asˈetat
+autokorelasi autokorelˈasi
+awewe awˈewe
+balarea balarˈea
+bebas bˈebas
+beda bˈeda
+bel bˈel
+biner bˈiner
+delta dˈelta
+densiti densˈiti
+diabetes diabˈetəs
+diameter diamˈetər
+didefinisikeun didefinisˈikɤn
+dieja diˈed͡ʒa
+dikodekeun dikodˈekɤn
+dimensi dimˈensi
+efisien efisˈien
+efisiensi efisiˈensi
+ekspektasi ekspektˈasi
+eksponensial eksponensˈial
+emas əmˈas
+endapan əndˈapan
+engang əŋˈaŋ
+enggeus əŋɡˈɤs
+estrogen estrˈoɡen
+fermentasi fermentˈasi
+festival festˈifal
+formaldehida formaldehˈida
+frekuensi frekuˈensi
+fundamental fundamˈental
+genetik ɡenˈetik
+genetika ɡenetˈika
+goreng ɡˈoreŋ
+handakuten handakˈuten
+hejo hˈed͡ʒo
+hektar hˈektar
+hengan hˈeŋan
+hipotesa hipotˈesa
+ide ˈidə
+inferensi inferˈensi
+interior interˈior
+interpretasi intərpretˈasi
+invertebrata infertebrˈata
+jejerna d͡ʒed͡ʒˈerna
+jentre d͡ʒˈentre
+kabebasan kabebˈasan
+kaetang kaˈetaŋ
+kampanye kampˈaɲə
+kanaekan kanaˈekan
+kareta karˈeta
+kawentar kawˈentar
+ke kˈə
+ken kˈen
+keneh kˈeneh
+komplek kˈomplek
+kompleks kˈompleks
+kondensasi kondensˈasi
+konsentrasi konsentrˈasi
+konservasi konserfˈasi
+konsumen konsˈumen
+konvergen konfərɡˈen
+kuliner kulˈiner
+label lˈabel
+legislatif leɡislˈatif
+magneto maɡnˈeto
+makromolekul makromolˈekul
+manajemen manad͡ʒəmˈen
+marentah marˈentah
+matematika matematˈika
+material materˈial
+media medˈia
+medium medˈium
+memang mˈemaŋ
+merdeka mərdˈeka
+mere mˈere
+merek mˈerək
+meter mˈetər
+metropolitan metropolˈitan
+mitembeyan mitəmbˈejan
+model mˈodel
+naek nˈaek
+naekeun naˈekɤn
+negatif neɡˈatif
+negatip neɡˈatip
+negri nˈeɡri
+ngabejaan ŋabed͡ʒˈaan
+nitrogen nitrˈoɡen
+novel nˈofel
+numerik numˈerik
+nyaeta ɲaˈeta
+observasi obserfˈasi
+paket pˈaket
+palestina palestˈina
+pamarentah pamarˈentah
+panel pˈanel
+paralel parˈalel
+parameter paramˈetər
+perfektur pərfˈektur
+persen pərsˈen
+persentase pərsentˈasə
+persentil pərsˈentil
+petana petˈana
+piksel pˈiksel
+planet plˈanet
+poles pˈoles
+posterior posterˈior
+prefektur prəfˈektur
+proses prˈoses
+prototipe prototˈipə
+proyek prˈojek
+rebu rˈebu
+rek rˈek
+rel rˈel
+rengse rˈeŋse
+reservoir resərfˈoir
+resolusi resolˈusi
+samemeh samˈemeh
+sejen sˈed͡ʒen
+sekunder sekˈunder
+seluler selˈuler
+semi sˈemi
+sengketa səŋkˈeta
+sensor sˈensor
+seri sˈeri
+strategis stratˈeɡis
+teh tˈeh
+teknis tˈeknis
+teknologi teknolˈoɡi
+telegraf telˈeɡraf
+temperatur tempərˈatur
+tempo tˈempo
+temporal tempˈoral
+teori teˈori
+terapi terˈapi
+uterus utˈerus
+vegetarian feɡetarˈian
+versi fˈersi
+wartel wˈartel
+wetan wˈetan
+yen jˈen
+
+[num]
+0: nol
+1: hiji
+2: dua
+3: tilu
+4: opat
+5: lima
+6: genep
+7: tujuh
+8: dalapan
+9: salapan
+10: sapuluh
+11: sabelas
+12: >> belas
+20: << puluh[ >>]
+100: saratus[ >>]
+200: << ratus[ >>]
+1000: sarébu[ >>]
+2000: << rébu[ >>]
+1000000: sajuta[ >>]
+2000000: << juta[ >>]
+1000000000: samiliar[ >>]
+2000000000: << miliar[ >>]
+
+[symbols]
+% = persén
+& = jeung
++ = tambah
+€ = éuro
+$ = dolar
+£ = pon
+° = darajat
+= = sarua jeung
+
+[abbrev]
+dr = dokter
+prof = profésor
+no = nomer
+jsb = jeung sajabana
+jrrd = jeung réa-réa deui
+
+[letters]
+a = a
+b = be
+c = t͡ʃe
+d = de
+e = e
+f = ef
+g = ɡe
+h = ha
+i = i
+j = d͡ʒe
+k = ka
+l = el
+m = em
+n = en
+o = o
+p = pe
+q = ki
+r = er
+s = es
+t = te
+u = u
+v = ve
+w = we
+x = eks
+y = je
+z = zet
