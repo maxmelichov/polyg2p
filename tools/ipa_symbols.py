@@ -619,6 +619,7 @@ U+0307 | dotted (in vowels: centralized; in tone notation: mid) | | | not IPA
     ("bracket", "non-IPA", """
 ⟨ | spelling (opening) | | -
 ⟩ | spelling (closing) | | -
+⫽ | morphophonemic transcription | | /
 """),
     ("digit", "non-IPA", """
 0 | tone or category number 0

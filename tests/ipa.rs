@@ -80,6 +80,8 @@ fn tokenize_cases() {
     assert_eq!(t("ŋ͡mɡ͡bʷa"), ["ŋ͡m", "ɡ͡bʷ", "a"]);
     assert_eq!(t("ᵑ̊ǃʰa"), ["ᵑ̊ǃʰ", "a"]);
     assert_eq!(t("tʃ"), ["t", "ʃ"]);
+    assert_eq!(t("baᵑ͡ᵐɡ͡ba"), ["b", "a", "ᵑ͡ᵐɡ͡b", "a"]);
+    assert_eq!(t("ɡ(ʱ)a(ː)t"), ["ɡ(ʱ)", "a(ː)", "t"]);
     use TokenKind::*;
     let kinds: Vec<(&str, TokenKind)> = ipa::tokenize("ˈma˥˩ |?ж").into_iter().map(|t| (t.text, t.kind)).collect();
     assert_eq!(kinds, [("ˈ", Stress), ("m", Segment), ("a", Segment), ("˥˩", Tone), (" ", Boundary), ("|", Boundary), ("?", Punctuation), ("ж", Unknown)]);
@@ -99,7 +101,7 @@ fn parse_classes() {
         ("a", Vowel), ("ɛ̃ː", Vowel), ("ḭ˞", Vowel), ("a̤˩˧", Vowel), ("yʼ", Vowel), ("ɔ̀ꜜ", Vowel),
         ("ai̯", Diphthong), ("wa", Diphthong), ("aːu", Diphthong), ("iau", Triphthong),
         ("ʦ", Affricate), ("t̠ʃʰ", Affricate), ("d͡ɮ", Affricate), ("p͡f", Affricate), ("cç", Affricate), ("kxʼ", Affricate),
-        ("mb", Prenasalized), ("ⁿd͡z", Prenasalized), ("ŋmɡb", Prenasalized), ("ᵑkʷ", Prenasalized),
+        ("mb", Prenasalized), ("ⁿd͡z", Prenasalized), ("ŋmɡb", Prenasalized), ("ᵑkʷ", Prenasalized), ("ᵑ͡ᵐɡ͡b", Prenasalized),
         ("k͡p", DoublyArticulated), ("ŋm", DoublyArticulated), ("ɡ͡ɓ", DoublyArticulated),
         ("ǃ", Click), ("ŋ̊ǃʰ", Click), ("ɡǁx", Click), ("ᵑǀˀ", Click),
         ("tx", Contour), ("ʔb", Contour), ("ps", Contour),
@@ -124,6 +126,7 @@ fn descriptions() {
     assert_eq!(d("ɛ̃ː"), "long nasalized open-mid front unrounded vowel");
     assert_eq!(d("ç"), "voiceless palatal fricative");
     assert_eq!(d("ⁿd"), "prenasalized voiced alveolar plosive");
+    assert_eq!(d("a(ː)"), "optionally long open front unrounded vowel");
     assert_eq!(d("h₂"), "voiceless glottal fricative with index 2");
     assert_eq!(d("t͡s"), "affricate: voiceless alveolar plosive + voiceless alveolar fricative");
 }

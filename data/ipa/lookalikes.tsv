@@ -77,6 +77,7 @@ g	U+0067	ɡ	y	ASCII letter
 〉	U+3009	⟩	y	CJK angle bracket
 〈	U+2329	⟨	y	angle bracket
 〉	U+232A	⟩	y	angle bracket
+⁓	U+2053	~	y	swung dash
 ⁼	U+207C	˭	y	superscript equals sign
 `	U+0060	ˋ	n	grave accent
 ´	U+00B4	ˊ	n	acute accent; often meant as primary stress
@@ -110,6 +111,7 @@ g	U+0067	ɡ	y	ASCII letter
 °	U+00B0	̥	n	degree sign
 ×	U+00D7	∅	n	multiplication sign
 ̳	U+0333	͇	n	double low line
+̭	U+032D	̪	n	circumflex below; dental in Bantu orthographies
 ̦	U+0326	ʲ	n	comma below
 	U+200B		y	invisible character
 	U+200C		y	invisible character

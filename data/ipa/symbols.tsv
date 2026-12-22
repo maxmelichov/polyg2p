@@ -805,3 +805,4 @@ id	symbol	codepoint	name	type	description	status	canonical	in_espeak_vocab	espea
 807	𝿿	U+1DFFF	MODIFIER LETTER SMALL T WITH HOOK AND RETROFLEX HOOK	superscript	with voiceless retroflex implosive release, onset or colouring	obsolete	𝿿	n	ɗ̠̥	superscript 𝼉
 808	𐞁	U+10781	MODIFIER LETTER SUPERSCRIPT TRIANGULAR COLON	length	long (of a superscript)	non-IPA	𐞁	n	ː	Unicode 14
 809	𐞂	U+10782	MODIFIER LETTER SUPERSCRIPT HALF TRIANGULAR COLON	length	half-long (of a superscript)	non-IPA	𐞂	n	ˑ	Unicode 14
+810	⫽	U+2AFD	DOUBLE SOLIDUS OPERATOR	bracket	morphophonemic transcription	non-IPA	⫽	n	/	

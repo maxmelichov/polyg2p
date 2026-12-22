@@ -450,6 +450,15 @@ fn spacing_tone(c: char) -> bool {
     kind(c) == Some(Kind::Tone) && !is_combining_mark(c)
 }
 
+/// The end of a mark in parentheses at `i`: sources write `a(ː)` and `b(ʱ)` for what may be left out.
+fn optional_mark(cs: &[(usize, char)], i: usize) -> Option<usize> {
+    if cs.get(i)?.1 != '(' {
+        return None;
+    }
+    let n = cs[i + 1..].iter().take_while(|c| attaches(c.1)).count();
+    (n > 0 && cs.get(i + 1 + n)?.1 == ')').then_some(i + n + 2)
+}
+
 /// Is the modifier at `i` an onset of the letter after it, given the last letter before it?
 fn onset(cs: &[(usize, char)], i: usize, before: Option<char>) -> bool {
     let mut j = i;
@@ -488,14 +497,21 @@ pub fn tokenize(s: &str) -> Vec<Token<'_>> {
         let tk = match k {
             Some(k) if is_base(k) || ((k == Kind::Superscript || k == Kind::Diacritic && !is_combining_mark(c)) && onset(&cs, i, before)) => {
                 loop {
-                    while i < cs.len() && !base(cs[i].1) && attaches(cs[i].1) {
-                        i += 1; // onset
+                    // onset; two raised letters may be tied (ᵑ͡ᵐ)
+                    while i < cs.len() && !base(cs[i].1) && (attaches(cs[i].1) || kind(cs[i].1) == Some(Kind::Tie)) {
+                        i += 1;
                     }
                     let Some(b) = cs.get(i).map(|c| c.1).filter(|&c| base(c)) else { break };
                     before = Some(b);
                     i += 1;
-                    while i < cs.len() && attaches(cs[i].1) && !opens_tone(&cs, i) && !(!is_combining_mark(cs[i].1) && kind(cs[i].1) == Some(Kind::Superscript) && onset(&cs, i, before)) {
-                        i += 1;
+                    loop {
+                        if let Some(end) = optional_mark(&cs, i) {
+                            i = end;
+                        } else if i < cs.len() && attaches(cs[i].1) && !opens_tone(&cs, i) && !(!is_combining_mark(cs[i].1) && kind(cs[i].1) == Some(Kind::Superscript) && onset(&cs, i, before)) {
+                            i += 1;
+                        } else {
+                            break;
+                        }
                     }
                     // a tie joins what follows, if a letter does
                     let tie = cs.get(i).is_some_and(|c| kind(c.1) == Some(Kind::Tie));
@@ -772,6 +788,11 @@ pub fn parse(s: &str) -> Result<Segment, ParseError> {
                 i += 1;
                 continue;
             }
+            if kind(cs[i]) == Some(Kind::Tie) && p.onset.chars().any(|c| kind(c) == Some(Kind::Superscript)) && kind(cs[i + 1]) == Some(Kind::Superscript) {
+                p.onset.push(cs[i]);
+                i += 1;
+                continue;
+            }
             if !attaches(cs[i]) || (p.onset.is_empty() && is_combining_mark(cs[i])) || kind(cs[i]) == Some(Kind::Length) {
                 return Err(ParseError::Unexpected(if cs[i] == '\0' { cs[i - 1] } else { cs[i] }));
             }
@@ -780,10 +801,18 @@ pub fn parse(s: &str) -> Result<Segment, ParseError> {
         }
         p.letter = cs[i];
         i += 1;
-        while attaches(cs[i]) {
+        let indexed: Vec<(usize, char)> = cs.iter().map(|&c| (0, c)).collect();
+        loop {
+            if let Some(end) = optional_mark(&indexed, i) {
+                p.modifiers.extend(&cs[i..end]);
+                i = end;
+                continue;
+            }
+            if !attaches(cs[i]) {
+                break;
+            }
             // raised letters between two letters belong to the second when they are its nasal or stop onset
-            let rest: Vec<(usize, char)> = cs[i..].iter().map(|&c| (0, c)).collect();
-            if kind(cs[i]) == Some(Kind::Superscript) && onset(&rest, 0, Some(p.letter)) {
+            if kind(cs[i]) == Some(Kind::Superscript) && onset(&indexed, i, Some(p.letter)) {
                 break;
             }
             if is_combining_mark(cs[i]) && p.modifiers.is_empty() { p.marks.push(cs[i]) } else { p.modifiers.push(cs[i]) }
@@ -845,7 +874,7 @@ impl Part {
         let r = self.row();
         let mut d: Vec<&str> = r.description.split(' ').collect();
         let mut front: Vec<String> = Vec::new();
-        for c in self.onset.chars() {
+        for c in self.onset.chars().filter(|&c| kind(c) != Some(Kind::Tie)) {
             front.push(match (nasal_superscript(c), c) {
                 (true, _) => "prenasalized".into(),
                 (_, 'ʰ' | 'ʱ') => "preaspirated".into(),
@@ -862,11 +891,20 @@ impl Part {
         };
         let coronal = &["alveolar", "postalveolar"][..];
         let mut last = '\0';
+        let mut optional = false;
         for c in self.marks.chars().chain(self.modifiers.chars()) {
             if c == last && c != 'ː' {
                 continue;
             }
             last = c;
+            if matches!(c, '(' | ')') {
+                optional = c == '(';
+                continue;
+            }
+            if optional {
+                front.push(format!("optionally {}", adjective(c)));
+                continue;
+            }
             let done = match c {
                 '\u{327}' => self.letter == 'c',
                 '\u{325}' => set(&mut d, &["voiced", "voiceless"], "voiceless"),

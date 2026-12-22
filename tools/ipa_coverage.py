@@ -9,7 +9,7 @@ CC BY-SA). Two kinds of source:
 
 * inventories: a set of phones; one counts as covered when `ipa parse` reads it as one segment, tone or feature.
   `marks` are strings that are only stress, boundary or punctuation marks of the inventory: known, but not phones.
-* running transcriptions (names ending in _words, diachronica, espeak): one counts as covered when `ipa tokenize`
+* running transcriptions (wikipron_words, wiktionary, diachronica, espeak): one counts as covered when `ipa tokenize`
   leaves no unknown character and no mark without a letter (a string that is only a mark is a feature: fine).
 
 Strings are split by sha256(string) % 5: bucket 0 is `test`, the rest `dev`.
@@ -96,8 +96,8 @@ class Run:
         return collections.Counter(r["Phoneme"] for n in ("bdproto", "bdproto-ane") for r in self.rows(n))
 
     def wikipron_files(self):
-        # cat_latn_central is made by tools/ca_gold.py and has no spaces between phones
-        return [f for f in sorted(glob.glob(os.path.join(self.a.wikipron, "*_*.tsv"))) if "cat_latn_central" not in f]
+        # <iso3>_<script>_...; cat_latn_central is made by tools/ca_gold.py and has no spaces between phones
+        return [f for f in sorted(glob.glob(os.path.join(self.a.wikipron, "???_????_*.tsv"))) if "cat_latn_central" not in f]
 
     def wikipron(self):
         """Every phone of every WikiPron file (living languages, and got akk egy ltc och ang non sga grc syc ota orv ...)."""
@@ -120,6 +120,21 @@ class Run:
         for f in self.wikipron_files():
             with open(f, encoding="utf8") as g:
                 c.update(p[1].replace(" ", "") for p in (line.rstrip("\n").split("\t") for line in g) if len(p) > 1)
+        return c
+
+    def wiktionary(self):
+        """Every transcription of an English Wiktionary extract, one file per language (--wiktionary DIR, word TAB
+        transcription). The delimiters / / and [ ] are taken off."""
+        c = collections.Counter()
+        self.langs = collections.defaultdict(set)
+        for f in sorted(glob.glob(os.path.join(self.a.wiktionary, "*.tsv"))):
+            with open(f, encoding="utf8") as g:
+                for line in g:
+                    p = line.rstrip("\n").split("\t")
+                    t = p[1].strip().strip("/[]") if len(p) > 1 else ""
+                    if t:
+                        c[t] += 1
+                        self.langs[t].add(os.path.basename(f)[:-4])
         return c
 
     def diachronica(self):
@@ -152,7 +167,7 @@ class Run:
         return c
 
 
-SOURCES = ["phoible", "upsid", "phoible_allophones", "clts", "panphon", "bdproto", "wikipron", "wikipron_words", "diachronica", "espeak"]
+SOURCES = ["phoible", "upsid", "phoible_allophones", "clts", "panphon", "bdproto", "wikipron", "wikipron_words", "wiktionary", "diachronica", "espeak"]
 
 
 def main():
@@ -160,6 +175,7 @@ def main():
     ap.add_argument("sources", nargs="*", default=SOURCES)
     ap.add_argument("--dir", default=os.path.expanduser("~/.cache/polyg2p-wt/bench/ipa"))
     ap.add_argument("--wikipron", default=os.path.expanduser("~/.cache/polyg2p-wt/sources"))
+    ap.add_argument("--wiktionary", default=os.path.expanduser("~/.cache/polyg2p-wt/bench/wiktextract"))
     ap.add_argument("--bin", default=os.path.join(ROOT, "target", "release", "ipa"))
     ap.add_argument("--split", default="dev", choices=["dev", "test", "all"])
     ap.add_argument("--show", type=int, default=0, help="failures to print per source")
@@ -176,20 +192,25 @@ def main():
         c = getattr(run, name)()
         items = [x for x in c if x and (a.split == "all" or (bucket(x) == 0) == (a.split == "test"))]
         tn = max(sum(c[x] for x in items), 1)
-        if name.endswith("_words") or name in ("diachronica", "espeak"):
+        if name.endswith("_words") or name in ("wiktionary", "diachronica", "espeak"):
             why = {x: [t for t in o.split("\t") if t.startswith("unknown:") or (t.startswith("stray:") and "\t" in o)] for x, o in zip(items, run.ipa("tokenize", run.ipa("normalize", items)))}
             bad = [x for x in items if why[x]]
             print(f"{name:20} {a.split:5} {len(items):8} {len(items) - len(bad):8} {100 - 100 * len(bad) / max(len(items), 1):7.3f} {'':6} {len(bad):5} | {'':8} {'':7} | {100 - 100 * sum(c[x] for x in bad) / tn:.4f}")
             if a.show:
                 n = collections.Counter(t for x in bad for t in why[x])
                 print("    ", "  ".join(f"{t!r} {k}" for t, k in n.most_common(a.show)))
+            if name == "wiktionary":
+                every = {g for x in items for g in run.langs[x]}
+                full = every - {g for x in bad for g in run.langs[x]}
+                print(f"     languages: {len(every)}, without a single unread string: {len(full)}")
             continue
         # PHOIBLE writes n̪|n for "dental or alveolar, the source does not say": both must parse
         split = lambda x: x.split("|") if "|" in x and len(x) > 1 else [x]
         parts = [p for x in items for p in split(x)]
         res = dict(zip(parts, run.ipa("parse", parts)))
         good = [x for x in items if not any(res[p].startswith("error") for p in split(x))]
-        rest = [x for x in items if x not in set(good)]
+        ok = set(good)
+        rest = [x for x in items if x not in ok]
         kinds = {x: {t.split(":", 1)[0] for t in o.split("\t")} for x, o in zip(rest, run.ipa("tokenize", rest))}
         marks = [x for x in rest if kinds[x] <= {"stress", "boundary", "punctuation", "stray"} and kinds[x] != {"stray"}]
         inlist = [x for x in good if all(key(res[p].split("\t")[-1]) in listed for p in split(x))]
