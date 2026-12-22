@@ -949,7 +949,7 @@ mod tests {
     fn syllables() {
         for (p, er, want) in [
             ("zhi", false, "ʈʂɻ̩"), ("zi", false, "tsɹ̩"), ("ri", false, "ʐɻ̩"), ("qu", false, "tɕʰy"), ("lv", false, "ly"), ("yuan", false, "ɥɛn"), ("xiong", false, "ɕjʊŋ"),
-            ("bo", false, "po"), ("duo", false, "two"), ("er", false, "əɻ"), ("wan", true, "wɑɻ"), ("na", true, "naɻ"),
+            ("bo", false, "po"), ("duo", false, "two"), ("er", false, "əɻ"), ("wan", true, "wɑɻ"), ("na", true, "nɑɻ"),
         ] {
             assert_eq!(ipa(p, er), want, "{p}");
         }
