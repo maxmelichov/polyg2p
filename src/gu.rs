@@ -12,7 +12,7 @@
 //!   and after another consonant it is `ɽ` only before a vowel (`ચામડી camɽi`);
 //!   `ં` before a palatal is `ɲ`; a geminate aspirate loses the aspiration on its first half.
 
-use crate::hi::{nasal_of, place, stress, Seg, K};
+use crate::hi::{final_element, nasal_of, place, stress, Seg, K};
 use crate::indic::{self, U};
 use crate::Out;
 
@@ -97,6 +97,9 @@ fn vowel(v: u32) -> &'static str {
     }
 }
 
+/// Elements that open a new word inside a compound: their first schwa is not touched.
+const ELEMENTS: &[&str] = &["નગર", "ખબર", "પતિ", "ગણિત", "વતી", "કથા", "સભા", "પણું", "પણી", "મરો", "જગત"];
+
 pub fn word(lw: &str) -> String {
     let mut u = indic::decode(lw, indic::GUJR);
     u.retain(|x| !matches!(x, U::Other(_)));
@@ -116,6 +119,7 @@ pub fn word(lw: &str) -> String {
             keep[i] = false;
         }
     }
+    let at = ELEMENTS.iter().find(|e| lw.ends_with(**e) && lw.len() > e.len() + 3).map(|e| n - indic::decode(e, indic::GUJR).len()).filter(|&a| u[a - 1] != U::Vir);
     // right to left: the rightmost deletable schwa goes first, its neighbours keep theirs
     for i in (1..n).rev() {
         if u[i] != U::Inh || !keep[i] || i == n - 1 || !matches!(u[i - 1], U::C { .. }) {
@@ -125,11 +129,19 @@ pub fn word(lw: &str) -> String {
             continue;
         }
         // never straight after a cluster (a conjunct or ં + consonant): ફેક્ટરી pʰeːkʈəɾi, જિંદગી ɟindəɡi
-        if i >= 2 && matches!(u[i - 2], U::Vir) {
+        if i >= 2 && u[i - 2] == U::Vir {
+            continue;
+        }
+        // the last element of a compound starts afresh: ગાંધીનગર ɡandʰinəɡəɾ, ભૂખમરો
+        if at.is_some_and(|a| a + 1 == i) {
             continue;
         }
         if matches!(u.get(i + 1), Some(U::C { .. })) && matches!(u.get(i + 2), Some(U::V(_)) | Some(U::Inh)) {
             if u[i + 2] == U::Inh && !keep[i + 2] {
+                continue;
+            }
+            // the infinitive ending -વું and the diminutive -ડું -ડો -ડી are suffixes, not elements (કરડવું, રમકડું)
+            if !matches!(u[i + 1], U::C { off: 0x35 | 0x21, .. }) && final_element(&u, &keep, i) {
                 continue;
             }
             keep[i] = false;
@@ -187,7 +199,13 @@ pub fn word(lw: &str) -> String {
             }
             U::Anu | U::Cand => {
                 let nx = u[i + 1..].iter().find(|x| !matches!(x, U::Inh));
+                // after a long vowel before a voiceless stop the sign is a nasalised vowel (આંખ ãkʰ, પાંચ pãc, ઈંટ ĩʈ), but for
+                // the learned words in -ાંત (શાંતિ, પ્રાંત, એકાંત; દાંત and આંત are native)
+                let long = matches!(segs.last(), Some(s) if s.k == K::V && !s.schwa) && !matches!(u[i - 1], U::V(0x07 | 0x09 | 0x13F | 0x141));
+                let voiceless = matches!(nx, Some(U::C { off: 0x15 | 0x16 | 0x1A | 0x1B | 0x1F | 0x20 | 0x24 | 0x25 | 0x2A | 0x2B, .. }));
+                let learned = matches!(nx, Some(U::C { off: 0x24, .. })) && lw.contains("ાંત") && !lw.starts_with("દાંત") || lw.starts_with("આંતર");
                 let pl = match nx {
+                    _ if long && voiceless && !learned => 0,
                     Some(U::C { off: 0x1A..=0x1E, .. }) if u[i] == U::Anu => 2, // palatal ɲ (અંજીર əɲɟir)
                     Some(U::C { off, .. }) if u[i] == U::Anu && !matches!(*off, 0x36..=0x39 | 0x35 | 0x2F | 0x30 | 0x32 | 0x33 | 0x28) => place(*off),
                     _ => 0,
@@ -239,6 +257,10 @@ mod tests {
             ("ખાધું", "kʰˈadʰũ"),
             ("અઠ્ઠાવન", "ˈʌʈʈʰaʋən"),
             ("જ્ઞાન", "ɡnˈan"),
+            ("ગાંધીનગર", "ɡˈandʰinəɡəɾ"),
+            ("લાકડી", "lˈakɽi"),
+            ("પાંચ", "pˈãc"),
+            ("શાંતિ", "ʃˈanti"),
         ] {
             assert_eq!(p(w), e, "{w}");
         }

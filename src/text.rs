@@ -121,6 +121,9 @@ pub fn tokenize_marks(text: &str, indic: bool, spaced: bool, index: bool) -> Vec
                 let d = chars[i];
                 if is_word_at(&chars, i, indic, index) {
                     i += 1;
+                } else if indic && matches!(d, '-' | '‐') && is_brahmic(chars[i - 1]) && (1..=3).all(|k| i + k < chars.len() && is_word_at(&chars, i + k, indic, index)) {
+                    // two words of a pair (माँ-बाप, ধন-সম্পদ); one or two characters after the hyphen are a suffix (టామ్-కు, -এর)
+                    break;
                 } else if matches!(d, '\'' | '’' | '-' | '‐' | '·') && i + 1 < chars.len() && is_word_at(&chars, i + 1, indic, index) {
                     i += 1;
                 } else {
@@ -281,6 +284,7 @@ pub fn minus_word(lang: crate::Lang) -> Option<&'static str> {
         Te => "మైనస్",
         Kn => "ಮೈನಸ್",
         Ml => "മൈനസ്",
+        Si => "ඍණ",
         Vi => "âm",
         Th => "ลบ",
         Lo => "ລົບ",

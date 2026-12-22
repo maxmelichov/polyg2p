@@ -116,6 +116,9 @@ pub fn word(lw: &str) -> String {
             keep[i] = false;
         }
     }
+    // the adverbs in -पणे (पूर्णपणे, मोठेपणे) do the same, but not the infinitives of short stems in प (करपणे, संतापणे)
+    let adverb = lw.strip_suffix("पणे").is_some_and(|stem| stem.ends_with('े') || stem.chars().filter(|c| matches!(c, 'क'..='ह')).count() >= 3);
+    let pana = n > 6 && (adverb || ["पणा", "पती"].iter().any(|e| lw.ends_with(e)));
     for i in (1..n).rev() {
         if u[i] != U::Inh || !keep[i] || i == n - 1 {
             continue;
@@ -124,7 +127,11 @@ pub fn word(lw: &str) -> String {
             continue;
         }
         if i >= 2 && u[i - 2] == U::Vir {
-            continue; // after a written cluster the schwa stays (अश्वमेध, आत्मघात)
+            continue; // after a cluster, written or nasal + consonant, the schwa stays (अश्वमेध, आत्मघात, मांडणे maɳɖəɳe)
+        }
+        // -पणा makes nouns of any word: its own schwa stays, the stem's goes (दमटपणा dəməʈpəɳa, कमीपणा)
+        if pana && i + 3 == n {
+            continue;
         }
         if matches!(u.get(i + 1), Some(U::C { .. })) && matches!(u.get(i + 2), Some(U::V(_)) | Some(U::Inh)) {
             if u[i + 2] == U::Inh && !keep[i + 2] {
@@ -177,7 +184,16 @@ pub fn word(lw: &str) -> String {
                     Some(U::C { off, .. }) if u[i] == U::Anu => place(*off),
                     _ => 0,
                 };
-                if pl > 0 {
+                // before र व श ष स ह the anusvara is a nasalised u-glide (संस्कार sə̃uskaɾ, सिंह sĩuhə, मांस mãusə), before य an
+                // i-glide (संयम sə̃ijəm); before ल it is l
+                let glide = match nx {
+                    Some(U::C { off: 0x30 | 0x35..=0x39, .. }) if u[i] == U::Anu => "u",
+                    Some(U::C { off: 0x2F, .. }) if u[i] == U::Anu => "i",
+                    _ => "",
+                };
+                if let (false, Some(last)) = (glide.is_empty(), segs.last_mut().filter(|l| l.k == K::V)) {
+                    last.ph = format!("{}\u{0303}{glide}", last.ph);
+                } else if pl > 0 {
                     segs.push(Seg { ph: nasal_of(pl).into(), k: K::C, schwa: false, long: false, off: 0 });
                 } else if let Some(last) = segs.last_mut() {
                     if last.k == K::V {
@@ -212,15 +228,20 @@ mod tests {
     fn rules() {
         for (w, e) in [
             ("कँवल", "kˈʌ̃ʋəl"),
-            ("संयम", "sˈʌ̃jəm"),
+            ("संयम", "sˈʌ̃ijəm"),
             ("अजब", "ˈʌʣəb"),
-            ("गणपती", "ɡəɳˈʌpti"),
+            ("गणपती", "ɡˈʌɳpəti"),
             ("करपवणे", "kəɾpˈʌʋɳe"),
             ("काच", "kˈaʦ"),
             ("चिडणे", "cˈiɖɳe"),
             ("उन्हाळा", "ˈunʰaɭa"),
             ("अंग", "ˈʌŋɡə"),
             ("आम्ही", "ˈamʰi"),
+            ("संस्कार", "sˈʌ̃uskaɾ"),
+            ("सिंह", "sˈĩuhə"),
+            ("दमटपणा", "dəmˈʌʈpəɳa"),
+            ("करपणे", "kəɾˈʌpɳe"),
+            ("पूर्णपणे", "pˈuɾɳəpəɳe"),
             ("पुठ्ठा", "pˈuʈʈʰa"),
             ("अख्खा", "ˈʌkkʰa"),
         ] {
