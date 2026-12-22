@@ -39,3 +39,4 @@
 2026-12-22	/Users/maxm/.cache/polyg2p-wt/bench/uralic/gold/mhr_kaikki.tsv words sha256%5==0	60052b9e4885e3b3636aa462f7e349cfc1c1ad8e61551e3f2943d862e70d0e96	-	-	rule file mhr: polyg2p broad acc 81.3% PER 3.4%; polyg2p lang acc 92.0% PER 1.4% (n 150)
 2026-12-22	yrk_cyrl_narrow words sha256%5==0	8002d3d1dcbfda3fa7f0ec21c61c6f7a83dfef5f025d275d663b291aeb9c3b48	-	-	rule file yrk: polyg2p broad acc 68.1% PER 7.2%; polyg2p lang acc 93.1% PER 1.3% (n 72)
 2026-12-22	sjd_cyrl_broad words sha256%5==0	93f5b48e320a744df664bde26ac3553d77bd299a3a8f0eb529553a8ea7b53741	-	-	rule file sjd: polyg2p broad acc 87.2% PER 3.4%; polyg2p lang acc 87.2% PER 3.4% (n 149)
+2026-12-22	sms_latn_broad words sha256%5==0	8ad9c7ee37fd49efb30a02d386b185b7c1714e3aabc411888596c6641a4d167b	-	-	rule file sms: polyg2p broad acc 100.0% PER 0.0%; polyg2p lang acc 100.0% PER 0.0% (n 32)
