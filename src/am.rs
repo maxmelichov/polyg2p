@@ -475,8 +475,8 @@ fn medial_split(seg: &[(&str, bool, &str)], i: usize, g: &[bool], at_stem: bool,
     // elsewhere the pair is inside a stem. Verbs keep `C1C2ɨC3` (አድርጎ adrɨɡo, ተሰብስቦ təsəbsɨbo, ተመስርቶ
     // təməsrɨto, like አክብሮ akbɨro), so `C1ɨ` only
     contact && match c2.0 {
-        "n" | "m" | "w" => true,                 // ሳምንታት samɨntat, አፍንጫ afɨntʃʼa, ህልውና hɨlɨwna
-        "s" | "ʃ" | "tʃʼ" | "dʒ" => c3.0 == "t" && c1.0 != "k", // ንግሥቶች nɨɡɨstotʃ, but አክስቴ aksɨte
+        "n" | "m" | "ɲ" | "w" => true, // ሳምንታት samɨntat, አፍንጫ afɨntʃʼa, አግኝቶ aɡɨɲto, ህልውና hɨlɨwna
+        "s" | "ʃ" | "tʃʼ" | "dʒ" => c3.0 == "t", // ንግሥቶች nɨɡɨstotʃ, አክስቴ akɨste like አክስት akɨst
         // እግርጌ ɨɡɨrɡe, ባህርዳር bahɨrdar, but ግብርና ɡɨbrɨna, ትውልዱ tɨwlɨdu
         "r" | "l" => {
             (matches!(c1.0, "h" | "w") || matches!(prev, "ɨ" | "i") || matches!(c3.0, "w" | "j"))
