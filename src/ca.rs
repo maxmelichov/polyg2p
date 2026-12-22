@@ -1443,7 +1443,7 @@ mod tests {
 
     #[test]
     fn across_words() {
-        let g = crate::G2p::new();
+        let g = crate::G2p::new(None);
         for (t, p) in [
             ("ja em va", "ʒˈa m bˈa"),
             ("que era", "k ˈeɾə"),

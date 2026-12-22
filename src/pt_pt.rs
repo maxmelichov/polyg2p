@@ -405,7 +405,7 @@ mod tests {
 
     #[test]
     fn words() {
-        let g = G2p::new();
+        let g = G2p::new(None);
         for (w, p) in [
             ("estado", "ʃtˈadʊ"),
             ("cidade", "sidˈadɨ"),
@@ -427,7 +427,7 @@ mod tests {
 
     #[test]
     fn sentence_and_scope() {
-        let g = G2p::new();
+        let g = G2p::new(None);
         assert_eq!(g.phonemize("os amigos", Lang::PtPt), "ʊz ɐmˈiɡʊʃ");
         assert_eq!(g.phonemize("os dias", Lang::PtPt), "ʊʒ dˈiɐʃ");
         // the European reading ends with the call
