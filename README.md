@@ -3,7 +3,7 @@
 Grapheme-to-phoneme conversion for TTS in about 400 languages, written in Rust.
 It writes espeak-ng's IPA notation, so models trained on espeak phonemes can switch without retraining.
 Against Wiktionary pronunciations it matches or beats espeak-ng in all 59 built-in languages that both can read and that
-have a comparable score. It is 35 to 65 times faster for most of them. Apache-2.0, with no espeak code or data.
+have a comparable score. On one core it is 1.3 to 8 times faster in the languages without a neural model. Apache-2.0, with no espeak code or data.
 
 ```python
 from polyg2p import Phonemizer
@@ -25,12 +25,11 @@ g2p("Всё хорошо, дверь закрыта.", "ru")
 - **Context-aware.** Homographs are read from the sentence: *read*, *record*,
   *live*, Russian замо́к / за́мок and все / всё.
   Sandhi, elision and liaison apply across words.
-- **Fast.** 400k to 550k sentences per second on a laptop for most languages,
-  against about 10k for espeak-ng. The CLI and the batch API use all cores.
+- **Fast.** 76,000 to 330,000 sentences per second on one laptop core for most languages, 1.3 to 8 times espeak-ng.
+  Russian, Persian, Urdu and Arabic use a neural model and need 1 to 2.5 ms per sentence. The CLI and the batch API use all cores.
 - **Drop-in.** Same symbols as espeak-ng: NFD, `ʧ ʤ ʦ ʣ` ligatures, and every
   symbol inside the usual 256-token espeak phoneme vocabulary.
-- **Small.** 12 MB of memory for English and 45 MB for Russian with its
-  dictionaries and context model. Lexicons are memory-mapped.
+- **Small.** 18 MB of memory for English, 78 MB for Russian with its dictionaries and context model. Lexicons are memory-mapped.
 
 ## Install
 
@@ -208,7 +207,7 @@ Optional CC BY-SA lexicons ([Licensing](#licensing)) raise five of them (frequen
 held-out 10% split the Dutch lexicon adds 1.8 points and the Swedish one 3.0.
 
 Russian is an exact port of [Russian-G2P](https://github.com/maxmelichov/Russian-G2P),
-with RUAccent's context models distilled into one 1.5M-parameter model.
+with RUAccent's context models distilled into one 14M-parameter model.
 
 Hebrew and Yiddish are not part of polyg2p: Hebrew goes through [RenikudPlus](https://github.com/maxmelichov/RenikudPlus) and Yiddish through its own engine. `g2p he` and `g2p yi` exit with a "not supported" error.
 
@@ -228,19 +227,31 @@ scoring works.
 
 ## Speed
 
-20,000 Tatoeba sentences per language piped through the CLI on an Apple M5
-laptop, including process start. espeak-ng 1.52 runs through `phonemizer` in
-batch mode.
+Sentences per second on up to 20,000 Tatoeba sentences per language, Apple M5 laptop with 10 cores, 2026-12-22. One core: `examples/speed.rs`,
+without start-up. All cores: the CLI, start-up included. espeak-ng 1.52 runs in one process through `phonemizer` in batch mode.
 
-| Language | polyg2p | espeak-ng |
-|---|---|---|
-| English | **402k sent/s** | 11.3k sent/s |
-| German | **549k sent/s** | 8.2k sent/s |
-| Spanish | **495k sent/s** | 11.8k sent/s |
-| Russian, with the context model | **12.0k sent/s** | 9.6k sent/s |
+| Language | polyg2p, one core | espeak-ng, one core | one core against one | polyg2p, all 10 cores |
+|---|---|---|---|---|
+| French | 228k/s | 29k/s | **7.9×** | 329k/s |
+| English | 226k/s | 30k/s | **7.5×** | 388k/s |
+| Spanish | 314k/s | 58k/s | **5.4×** | 468k/s |
+| Indonesian | 334k/s | 74k/s | **4.5×** | 526k/s |
+| Italian | 188k/s | 43k/s | **4.4×** | 433k/s |
+| Polish | 195k/s | 54k/s | **3.6×** | 379k/s |
+| Vietnamese | 94k/s | 33k/s | **2.8×** | 189k/s |
+| Hindi | 181k/s | 64k/s | **2.8×** | 329k/s |
+| Greek | 89k/s | 37k/s | **2.4×** | 245k/s |
+| Korean | 118k/s | 82k/s | **1.4×** | 218k/s |
+| Bengali | 76k/s | 58k/s | **1.3×** | 106k/s |
+| Russian | 1k/s | 41k/s | 1/41 | 3k/s |
+| Persian | 1k/s | 8k/s | 1/8 | 6k/s |
 
-Russian runs a neural model over the sentence. On aarch64 CPUs with
-the dot-product extension it uses an int8 kernel; `POLYG2P_INT8=0` forces f32.
+Russian, Persian, Urdu and Arabic run a neural model over the sentence and are much slower than espeak-ng: about 400 to 1,200 sentences
+per second on one core. That is roughly 1 to 2.5 ms per sentence, far below the cost of speech synthesis.
+
+More languages are in [docs/benchmarks.md](docs/benchmarks.md#speed).
+
+On aarch64 CPUs with the dot-product extension the neural models use an int8 kernel; `POLYG2P_INT8=0` forces f32.
 
 The aarch64 kernels (NEON f32 tiles and the int8 `sdot` kernel) round
 differently from x86_64, so a default arm64 build phonemizes a few sentences

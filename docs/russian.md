@@ -25,7 +25,7 @@ memory-mapped instead of taking about 1.5 GB of RAM.
 Homograph stress (замо́к / за́мок, цепи́, стены́) and е/ё (все / всё, чем / чём)
 need the sentence. Russian-G2P uses RUAccent's two ONNX models for this, a
 351 MB BERT and a 14 MB tagger. polyg2p replaces both with one
-1.5M-parameter character-level student, `ru-ctx.g2p`, distilled from them.
+14M-parameter character-level student, `ru-ctx.g2p`, distilled from them.
 
 Training data is 454k sentences that contain a homograph: Tatoeba, plus
 Leipzig news, web and Wikipedia sentences chosen for the rarer homographs.
@@ -62,11 +62,10 @@ real use. The `g2p` command says so on stderr when it finds no `ru_accents.lex`.
 
 ## Cost and switches
 
-The student runs only on sentences that contain a homograph, at about
-0.35 ms each with the int8 kernel. `ru-ctx-small.g2p` (0.55M parameters,
-92.0% of homograph decisions, 0.3 ms) is the faster option.
+The student runs only on sentences that contain a homograph. Over ordinary text (Tatoeba) Russian costs about 1 ms per sentence on
+one core with the int8 kernel. `POLYG2P_RU_CTX=0` is the fast option, at the price of the homographs.
 
-- An int8 copy of `ru-ctx.g2p` (1.7 MB, same accuracy) is compiled into the
+- An int8 copy of `ru-ctx.g2p` (15 MB) is compiled into the
   crate, so Russian works with no data folder.
 - A `ru-ctx.g2p` in the data folder overrides the built-in copy.
 - `POLYG2P_RU_CTX=0` turns the student off. Homographs then take the

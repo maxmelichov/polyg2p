@@ -20,6 +20,7 @@ mod ja_mecab;
 mod ja_njd;
 mod ja_tables;
 pub mod lettag;
+mod memo;
 pub mod l2s;
 pub mod lexicon;
 pub mod nn;
@@ -1706,8 +1707,19 @@ impl G2p {
         out.into_iter().flatten().collect()
     }
 
-    /// The word reader of `lang` alone (no acronym, foreign-script or letter-folding step).
+    /// The word reader of `lang` alone (no acronym, foreign-script or letter-folding step). Repeated words are remembered, except
+    /// where the reading depends on more than the lower-case word: capitals, the data of this `G2p`, a variety kept in a thread-local.
     fn read_word(&self, w: &str, lw: &str, lang: Lang, outs: &mut Vec<Out>) -> String {
+        let more = match lang.base() {
+            Lang::En | Lang::It | Lang::De | Lang::Ru | Lang::Mn | Lang::Kk | Lang::Tr | Lang::Pt | Lang::Vi => true,
+            Lang::Sv => w == "Tom",
+            Lang::Rules(i) => ruleset::entry(i).rules().spelling_target().is_some(),
+            l => l.ar_dialect().is_some(),
+        };
+        if more { self.read_word_new(w, lw, lang, outs) } else { memo::word(lang.code(), lw, || self.read_word_new(w, lw, lang, outs)) }
+    }
+
+    fn read_word_new(&self, w: &str, lw: &str, lang: Lang, outs: &mut Vec<Out>) -> String {
             match lang {
                 Lang::Es | Lang::EsLa => es::word(&lw),
                 Lang::En | Lang::EnGb | Lang::EnAu | Lang::EnNz | Lang::EnIn | Lang::EnSc | Lang::EnIe | Lang::EnCa => self.english().word(w, outs),

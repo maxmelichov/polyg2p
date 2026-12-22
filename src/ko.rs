@@ -255,7 +255,7 @@ fn lexical(sy: &mut [Syl]) {
         }
         i += 1;
     }
-    let stem = stem_len(&c);
+    let stem = crate::memo::number("ko", &c.iter().collect::<String>(), || stem_len(&c));
     for i in 1..n {
         if sy[i].plain {
             continue;

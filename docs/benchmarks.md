@@ -120,35 +120,40 @@ reading.
 
 ## Speed
 
-20,000 random Tatoeba sentences per language, piped through the CLI. The time
-includes process start; piped input is phonemized in 2,048-line chunks on all
-cores, in order. espeak-ng runs in `phonemizer` batch mode with one job.
+Sentences per second on up to 20,000 Tatoeba sentences per language, Apple M5 laptop with 10 cores, 2026-12-22. One core: `examples/speed.rs`,
+without start-up. All cores: the CLI, start-up included. espeak-ng 1.52 runs in one process through `phonemizer` in batch mode.
 
-| Language | polyg2p | espeak-ng |
-|---|---|---|
-| English | **402k sent/s** | 11.3k sent/s |
-| Spanish | **495k sent/s** | 11.8k sent/s |
-| Italian | **466k sent/s** | 12.9k sent/s |
-| German | **549k sent/s** | 8.2k sent/s |
-| French | **394k sent/s** | 11.7k sent/s |
-| Portuguese | **477k sent/s** | 10.6k sent/s |
-| Russian, with the context model | **12.0k sent/s** | 9.6k sent/s |
+| Language | polyg2p, one core | espeak-ng, one core | one core against one | polyg2p, all 10 cores |
+|---|---|---|---|---|
+| French | 228k/s | 29k/s | **7.9×** | 329k/s |
+| English | 226k/s | 30k/s | **7.5×** | 388k/s |
+| Spanish | 314k/s | 58k/s | **5.4×** | 468k/s |
+| Indonesian | 334k/s | 74k/s | **4.5×** | 526k/s |
+| Italian | 188k/s | 43k/s | **4.4×** | 433k/s |
+| Portuguese | 141k/s | 32k/s | **4.4×** | 352k/s |
+| Polish | 195k/s | 54k/s | **3.6×** | 379k/s |
+| Vietnamese | 94k/s | 33k/s | **2.8×** | 189k/s |
+| Hindi | 181k/s | 64k/s | **2.8×** | 329k/s |
+| Czech | 196k/s | 77k/s | **2.5×** | 266k/s |
+| Finnish | 179k/s | 76k/s | **2.4×** | 182k/s |
+| Greek | 89k/s | 37k/s | **2.4×** | 245k/s |
+| Turkish | 125k/s | 60k/s | **2.1×** | 322k/s |
+| Belarusian | 105k/s | 62k/s | **1.7×** | 116k/s |
+| Korean | 118k/s | 82k/s | **1.4×** | 218k/s |
+| Bengali | 76k/s | 58k/s | **1.3×** | 106k/s |
+| Russian | 1k/s | 41k/s | 1/41 | 3k/s |
+| Persian | 1k/s | 8k/s | 1/8 | 6k/s |
 
-Single-threaded, a Russian sentence with a homograph costs about 0.35 ms in
-the context model. An unknown English word
-costs about 0.5 ms in the default model and 1.6 ms in the large one; results
-are cached, and affix and compound splitting resolves many words before the
-model is needed.
+Russian, Persian, Urdu and Arabic run a neural model over the sentence and are much slower than espeak-ng: about 400 to 1,200 sentences
+per second on one core. That is roughly 1 to 2.5 ms per sentence, far below the cost of speech synthesis.
 
-Peak memory of the CLI on 5,000 sentences:
+Earlier versions of this page gave espeak-ng about 10k sentences per second and polyg2p 35 to 65 times that. Those numbers compared all
+cores with one, and espeak-ng measured faster when it was run again; they are replaced by the table above.
 
-| Language | peak memory |
-|---|---|
-| English | 12 MB |
-| German, with `de.lex` | 21 MB |
-| Russian, with dictionaries and context model | 45 MB |
+An unknown English word costs about 0.5 ms in the default model and 1.6 ms in the large one. Finished words are remembered per thread.
 
-The lexicons are memory-mapped, so several processes share them.
+Peak memory of the CLI on 5,000 sentences: English 18 MB, German 13 MB, Persian 33 MB, Arabic 35 MB, Russian with its dictionaries and
+context model 78 MB. The lexicons are memory-mapped, so several processes share them.
 
 ## Notation agreement with espeak
 
