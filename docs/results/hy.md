@@ -32,3 +32,35 @@ losses:
 
 espeak's placement, measured on 3 000 headwords: `ˈ` on the last syllable, `ˌ` on every odd syllable
 (1st, 3rd, ...) before the penultimate. The epenthetic schwa does not count as a syllable.
+
+## 2026-12-22: Wiktionary IPA with stress marks
+
+The WikiPron files drop the stress marks, so stress was unmeasured until now. This set is the IPA of the Armenian entries of en.wiktionary
+(kaikki.org dump, CC BY-SA, evaluation only, not in the repository), split by sha256(word) % 5: bucket 0 is test, scored once on this date,
+the rest is dev, which the rules were tuned on. Words: through `tools/collapse_hy.py`. Stress: position of the stressed vowel, words of two
+or more syllables whose entry marks it. Where this section and the text above disagree, this section is the current state.
+
+| set | system | words right | stress right |
+|---|---|---|---|
+| dev (14,319 words, stress on 13,005) | before | 87.3% | 96.4% |
+| dev (14,319 words, stress on 13,005) | after | 95.2% | 97.7% |
+| dev (14,319 words, stress on 13,005) | espeak-ng | 81.2% | 96.2% |
+| test (3,518 words, stress on 3,235) | before | 88.3% | 96.5% |
+| test (3,518 words, stress on 3,235) | after | 94.4% | 97.6% |
+| test (3,518 words, stress on 3,235) | espeak-ng | 82.7% | 96.3% |
+
+Only the readings tagged Eastern. The gain is the schwa template (which cluster takes an unwritten ə), the roots whose բ դ գ ձ ջ are
+aspirated, and the article -ը staying unstressed (the old engine stressed it in every definite noun, espeak does not).
+
+### Western Armenian (`hyw`)
+
+New: the same rules with the Western values of the stops (տ d, դ tʰ), ʏ for իւ, and the classical spelling (լեզուն, արուեստ, դիւրին, final silent յ).
+On the entries tagged Western:
+
+| set | words right | with the Eastern rules | stress right |
+|---|---|---|---|
+| dev (13,725) | 94.3% | 27.4% | 97.8% |
+| test (3,335) | 94.0% | 26.3% | 97.8% |
+
+There is no espeak voice for it. Numerals are read with the Eastern words. An initial յ is h (յառաջ), which is wrong in recent loans (յասաման);
+a verb in one written vowel + յ keeps the j (ծնայ).

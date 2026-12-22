@@ -50,7 +50,7 @@ clusters (`prens` → `pirens`, `trans` → `tɯrans`), final devoicing (`Bob` �
   after a vowel (`ijˈijɪm`, `ɟelˈɪrsinɪz`). Clitics `ve ki de da mi …` carry no
   mark, `ile veya yoksa` a secondary one. ~190 words with lexical non-final
   stress (place names by Sezer stress, adverbs, question words, kinship terms,
-  loans) are listed in `STRESS`; they keep their stress before case suffixes
+  loans) are listed in `src/tr_roots.rs`; they keep their stress before case suffixes
   and after an apostrophe (`Ankara'da` → `ˈankaɾada`).
 * Agreement with espeak on the 20k most frequent words after collapsing the
   affricate ligatures: ~69% exact; nearly all remaining differences are stress
@@ -74,6 +74,28 @@ Speed: 20k words in 0.05 s (CLI, single core).
   stem + verbal suffix chain), so a few nouns are pre-stressed (`hurma` and
   friends are in the lexicon; others may slip).
 * Foreign names are read letter by letter with Turkish values (`new` → `nɛv`).
-* Palatal `k` before front vowels is not written (espeak convention); long
-  vowels in Arabic/Persian loans without a circumflex (`mecbur`, `hâkim` written
-  `hakim`) are short.
+* Palatal `k` before front vowels is not written (espeak convention).
+
+## 2026-12-22: Wiktionary IPA with stress marks
+
+The WikiPron files drop the stress marks, so stress was unmeasured until now. This set is the IPA of the Turkish entries of en.wiktionary
+(kaikki.org dump, CC BY-SA, evaluation only, not in the repository), split by sha256(word) % 5: bucket 0 is test, scored once on this date,
+the rest is dev, which the rules were tuned on. Words: through `tools/collapse_tr.py`. Stress: position of the stressed vowel, words of two
+or more syllables whose entry marks it. Where this section and the text above disagree, this section is the current state.
+
+| set | system | words right | stress right |
+|---|---|---|---|
+| dev (11,666 words, stress on 8,642) | before | 97.1% | 85.5% |
+| dev (11,666 words, stress on 8,642) | after | 97.1% | 88.2% |
+| dev (11,666 words, stress on 8,642) | espeak-ng | 97.1% | 76.9% |
+| test (2,891 words, stress on 2,121) | before | 97.0% | 85.8% |
+| test (2,891 words, stress on 2,121) | after | 97.0% | 86.1% |
+| test (2,891 words, stress on 2,121) | espeak-ng | 97.0% | 77.3% |
+
+Every stress candidate of the word is collected and the leftmost wins; a root list (`src/tr_roots.rs`, written from general knowledge) holds
+exceptional roots and long vowels. On the literature examples of the MIT package turkce-vurgu (`tests/literatur.tsv`, read during the work, so a
+development set): suffix and root rules 87 of 90 (before 53, espeak 46), its dictionary words 43 of 43 (26, 8), Sezer names given in lower
+case 12 of 33 (6, 11). Long vowels of Arabic and Persian loans are written in open syllables: the length pattern is right on 568 of 1 143 dev words with a gold long vowel (before 173), with
+false length on 86 of 9 819 (before 48); on test 112 of 289 (before 47), false 20 of 2 417 (before 17).
+
+**The gain in stress is mostly the root list, and the list was completed on dev**: on test the types gain only 0.3 points.
