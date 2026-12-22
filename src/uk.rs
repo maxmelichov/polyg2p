@@ -965,6 +965,13 @@ mod tests {
     }
 
     #[test]
+    fn pronoun_after_preposition() {
+        let g = crate::G2p::new(None);
+        assert_eq!(g.phonemize("до мене", crate::Lang::Uk), "dˈo mˈɛnɛ");
+        assert_eq!(g.phonemize("бачить мене", crate::Lang::Uk).split(' ').next_back(), Some("mɛnˈɛ"));
+    }
+
+    #[test]
     fn stress_and_numbers() {
         for (w, p) in [
             ("в", "β"),

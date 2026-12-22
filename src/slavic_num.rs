@@ -36,7 +36,7 @@ enum Gen {
 /// Form of an ordinal: nominative m / n / f, genitive and dative (m, n), accusative f, instrumental and locative (m, n),
 /// genitive / locative / instrumental f, plural nominative and genitive. Index into the ending tables.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
-enum Ord {
+enum Form {
     Nm,
     Nn,
     Nf,
@@ -140,7 +140,7 @@ fn unit(lang: Lang, v: u64, c: Case, g: Gen) -> Option<String> {
             100 => infl("ст", c, ["о", "а", "а", "а", "а"]),
             50 | 60 | 70 | 80 => {
                 let u = v / 10;
-                let o = if c == N { N } else { if c == I { I } else { G } };
+                let o = if matches!(c, N | I) { c } else { G };
                 format!("{}{}", unit(lang, u, o, Gen::M)?, pick(c, ["десят", "десяти", "десяти", "десятью", "десяти"]))
             }
             200 => pick(c, ["двести", "двухсот", "двумстам", "двумястами", "двухстах"]),
@@ -256,8 +256,8 @@ fn unit(lang: Lang, v: u64, c: Case, g: Gen) -> Option<String> {
                 let st = ["pięć", "sześć", "siedem", "osiem", "dziewięć"][(v / 10 - 5) as usize];
                 format!("{st}{}", if c == N && !p { "dziesiąt" } else if c == I { "dziesięcioma" } else { "dziesięciu" })
             }
-            100 => if c == N && !p { "sto" } else { "stu" }.to_string(),
-            200 => if c == N && !p { "dwieście" } else { "dwustu" }.to_string(),
+            100 => String::from(if c == N && !p { "sto" } else { "stu" }),
+            200 => String::from(if c == N && !p { "dwieście" } else { "dwustu" }),
             300 | 400 => format!("{}{}", if v == 300 { "trzy" } else { "cztery" }, if c == N && !p { "sta" } else { "stu" }),
             500..=900 if c == N && !p => format!("{}set", ["pięć", "sześć", "siedem", "osiem", "dziewięć"][(v / 100 - 5) as usize]),
             500..=900 => format!("{}uset", ["pięci", "sześci", "siedmi", "ośmi", "dziewięci"][(v / 100 - 5) as usize]),
@@ -505,7 +505,7 @@ fn ord_stem(lang: Lang, v: u64) -> Option<(String, usize)> {
     Some((s, 0))
 }
 
-fn ord_end(lang: Lang, class: usize, o: Ord) -> &'static str {
+fn ord_end(lang: Lang, class: usize, o: Form) -> &'static str {
     // Nm Nn Nf G D Af I L Gf Lf If Pn Pg
     let t: [[&str; 13]; 3] = match lang {
         Lang::Ru => [
@@ -548,7 +548,7 @@ fn ord_end(lang: Lang, class: usize, o: Ord) -> &'static str {
 }
 
 /// The ordinal of n: the last component inflects, in pl cs sk the tens before it too; what stands before is a cardinal.
-fn ordinal(lang: Lang, n: u64, o: Ord) -> Option<String> {
+fn ordinal(lang: Lang, n: u64, o: Form) -> Option<String> {
     if n == 0 || n >= 10_000 || (matches!(lang, Lang::Cs | Lang::Sk | Lang::Sl) && n > 100) {
         return None;
     }
@@ -580,7 +580,7 @@ fn ordinal(lang: Lang, n: u64, o: Ord) -> Option<String> {
 fn preposition(lang: Lang, w: &str) -> Option<Case> {
     let t: &[(Case, &[&str])] = match lang {
         Lang::Ru => &[
-            (G, &["от", "до", "из", "без", "для", "около", "после", "кроме", "против", "среди", "вместо", "у", "с", "со", "более", "менее", "больше", "меньше", "свыше", "старше", "младше", "моложе", "выше", "ниже", "раньше", "позже", "дороже", "дешевле", "длиннее", "короче", "дольше", "возрасте", "порядка", "течение", "ранее", "позднее", "тяжелее", "минимум из"]),
+            (G, &["от", "до", "из", "без", "для", "около", "после", "кроме", "против", "среди", "вместо", "у", "с", "со", "более", "менее", "больше", "меньше", "свыше", "старше", "младше", "моложе", "выше", "ниже", "раньше", "позже", "дороже", "дешевле", "длиннее", "короче", "дольше", "возрасте", "порядка", "течение", "ранее", "позднее", "тяжелее"]),
             (D, &["к", "ко", "благодаря", "равняется", "равно", "равна", "равен"]),
             (I, &["между", "перед", "над"]),
             (L, &["при", "о", "об", "обо"]),
@@ -591,25 +591,25 @@ fn preposition(lang: Lang, w: &str) -> Option<Case> {
             (L, &["при"]),
         ],
         Lang::Be => &[
-            (G, &["ад", "да", "з", "са", "без", "для", "каля", "пасля", "акрамя", "апроч", "больш", "болей", "менш", "меней", "звыш", "сярод", "замест", "супраць", "вышэй", "ніжэй", "раней", "пазней", "старэй", "ва ўзросце", "узросце", "ўзросце", "не"]),
+            (G, &["ад", "да", "з", "са", "без", "для", "каля", "пасля", "акрамя", "апроч", "больш", "болей", "менш", "меней", "звыш", "сярод", "замест", "супраць", "вышэй", "ніжэй", "раней", "пазней", "старэй", "узросце", "ўзросце"]),
             (D, &["к", "ка", "дзякуючы"]),
             (I, &["паміж", "над", "перад"]),
             (L, &["пры", "аб"]),
         ],
         Lang::Pl => &[
-            (G, &["od", "do", "z", "ze", "bez", "dla", "około", "koło", "oprócz", "podczas", "wśród", "spośród", "poniżej", "powyżej", "u", "obok", "blisko", "wieku", "zamiast", "wokół", "przeszło z", "mniej z", "ciągu"]),
+            (G, &["od", "do", "z", "ze", "bez", "dla", "około", "koło", "oprócz", "podczas", "wśród", "spośród", "poniżej", "powyżej", "u", "obok", "blisko", "wieku", "zamiast", "wokół", "ciągu"]),
             (D, &["ku", "dzięki", "przeciwko"]),
             (I, &["między", "pomiędzy", "przed", "nad"]),
             (L, &["przy"]),
         ],
         Lang::Cs => &[
-            (G, &["od", "ode", "do", "z", "ze", "bez", "beze", "během", "kolem", "okolo", "podle", "u", "místo", "včetně", "zhruba do", "průběhu", "věku"]),
+            (G, &["od", "ode", "do", "z", "ze", "bez", "beze", "během", "kolem", "okolo", "podle", "u", "místo", "včetně", "průběhu", "věku"]),
             (D, &["k", "ke", "ku", "kvůli", "proti", "díky", "oproti", "vůči"]),
             (I, &["s", "se", "před", "přede", "mezi", "nad"]),
             (L, &["při"]),
         ],
         Lang::Sk => &[
-            (G, &["od", "odo", "do", "z", "zo", "bez", "okolo", "počas", "u", "podľa", "vedľa", "asi do", "spomedzi", "veku"]),
+            (G, &["od", "odo", "do", "z", "zo", "bez", "okolo", "počas", "u", "podľa", "vedľa", "spomedzi", "veku"]),
             (D, &["k", "ku", "kvôli", "proti", "vďaka", "oproti", "voči"]),
             (I, &["s", "so", "pred", "medzi", "nad"]),
             (L, &["pri"]),
@@ -892,8 +892,8 @@ impl Pass<'_> {
 
     /// The day before a month name: the genitive unless the sentence names the date (`сегодня 5 мая`) or a preposition
     /// takes another case.
-    fn day(&self, i: usize) -> Ord {
-        use Ord::*;
+    fn day(&self, i: usize) -> Form {
+        use Form::*;
         let p = self.governor(i);
         let nom = if self.lang == Lang::Pl { Nm } else if matches!(self.lang, Lang::Ru | Lang::Uk | Lang::Be) { Nn } else { Nm };
         match (self.lang, p) {
@@ -913,8 +913,8 @@ impl Pass<'_> {
     }
 
     /// The ordinal form a year or century word asks for, `None` when the word is neither.
-    fn year_or_century(&self, i: usize, w: &str) -> Option<(bool, Ord)> {
-        use Ord::*;
+    fn year_or_century(&self, i: usize, w: &str) -> Option<(bool, Form)> {
+        use Form::*;
         let p = self.governor(i);
         let loc = |l: &[&str]| l.contains(&p);
         Some(match self.lang {
@@ -971,8 +971,8 @@ impl Pass<'_> {
     }
 
     /// Ordinal form for `N. noun` in cs sk sl: an adjective gives its own ending, a noun its gender and case.
-    fn dotted_form(&self, i: usize, n1: &str, n2: &str) -> Option<Ord> {
-        use Ord::*;
+    fn dotted_form(&self, i: usize, n1: &str, n2: &str) -> Option<Form> {
+        use Form::*;
         let p = self.governor(i);
         let loc = matches!(p, "v" | "ve" | "na" | "po" | "o" | "při" | "vo" | "pri" | "ob");
         let ends = |e: &[&str]| e.iter().any(|x| n1.ends_with(x));
@@ -1117,14 +1117,14 @@ impl Pass<'_> {
                 }
             }
             if (1000..2200).contains(&n) && self.months().contains(&p1) {
-                return Some((ordinal(lang, n, Ord::G)?, tok.e));
+                return Some((ordinal(lang, n, Form::G)?, tok.e));
             }
             if lang == Lang::Pl && (1000..2200).contains(&n) && matches!(p1, "roku" | "rok" | "rokiem") {
                 let o = match p1 {
-                    "rok" => Ord::Nm,
-                    "rokiem" => Ord::I,
-                    _ if matches!(self.prev(i, 2), "w" | "po") => Ord::L,
-                    _ => Ord::G,
+                    "rok" => Form::Nm,
+                    "rokiem" => Form::I,
+                    _ if matches!(self.prev(i, 2), "w" | "po") => Form::L,
+                    _ => Form::G,
                 };
                 return Some((ordinal(lang, n, o)?, tok.e));
             }
@@ -1155,20 +1155,20 @@ impl Pass<'_> {
     }
 
     /// Full hours, which uk be pl read as ordinals: о 5 годині, a 5 гадзіне, o godzinie 5, o 5 rano.
-    fn hour(&self, i: usize, n: u64) -> Option<Ord> {
+    fn hour(&self, i: usize, n: u64) -> Option<Form> {
         if n > 24 || n == 0 {
             return None;
         }
         let (p, w) = (self.prev(i, 1), self.word(i + 1));
         match self.lang {
-            Lang::Uk if w == "годині" => Some(Ord::Lf),
-            Lang::Uk if matches!(p, "о" | "об") && (w.is_empty() || matches!(w, "ранку" | "вечора" | "ночі" | "дня" | "і" | "та" | "в" | "у")) => Some(Ord::Lf),
-            Lang::Be if w == "гадзіне" => Some(Ord::Lf),
+            Lang::Uk if w == "годині" => Some(Form::Lf),
+            Lang::Uk if matches!(p, "о" | "об") && (w.is_empty() || matches!(w, "ранку" | "вечора" | "ночі" | "дня" | "і" | "та" | "в" | "у")) => Some(Form::Lf),
+            Lang::Be if w == "гадзіне" => Some(Form::Lf),
             Lang::Pl => match p {
-                "godzinie" | "godziny" => Some(Ord::Lf),
-                "godzina" => Some(Ord::Nf),
-                "godzinę" => Some(Ord::Af),
-                "o" if w.is_empty() || matches!(w, "rano" | "wieczorem" | "po" | "w" | "nad" | "i" | "na" | "czasu" | "wieczór") => Some(Ord::Lf),
+                "godzinie" | "godziny" => Some(Form::Lf),
+                "godzina" => Some(Form::Nf),
+                "godzinę" => Some(Form::Af),
+                "o" if w.is_empty() || matches!(w, "rano" | "wieczorem" | "po" | "w" | "nad" | "i" | "na" | "czasu" | "wieczór") => Some(Form::Lf),
                 _ => None,
             },
             _ => None,
@@ -1198,10 +1198,10 @@ impl Pass<'_> {
         }
         let next = self.word(i + 5);
         let (y, word) = match lang {
-            Lang::Ru => (ordinal(lang, y, Ord::G)?, "года"),
-            Lang::Uk => (ordinal(lang, y, Ord::G)?, "року"),
-            Lang::Be => (ordinal(lang, y, Ord::G)?, "года"),
-            Lang::Pl => (ordinal(lang, y, Ord::G)?, "roku"),
+            Lang::Ru => (ordinal(lang, y, Form::G)?, "года"),
+            Lang::Uk => (ordinal(lang, y, Form::G)?, "року"),
+            Lang::Be => (ordinal(lang, y, Form::G)?, "года"),
+            Lang::Pl => (ordinal(lang, y, Form::G)?, "roku"),
             Lang::Lv => (ord_lv(y, "ais")?, "gads"),
             _ => (y.to_string(), ""),
         };
@@ -1229,7 +1229,7 @@ impl Pass<'_> {
             }
         }
         if lang == Lang::Be {
-            use Ord::*;
+            use Form::*;
             let o = match s {
                 "ы" | "і" => Some(Nm),
                 "га" | "ага" | "га́" => Some(G),
@@ -1563,4 +1563,95 @@ pub fn pass(text: &str, lang: Lang) -> Option<String> {
     }
     out.extend(&c[at..]);
     changed.then_some(out)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn check(lang: Lang, cases: &[(&str, &str)]) {
+        for (a, b) in cases {
+            assert_eq!(pass(a, lang).as_deref().unwrap_or(a), *b, "{a}");
+        }
+    }
+
+    #[test]
+    fn russian() {
+        check(Lang::Ru, &[
+            ("с 5 до 10", "с пяти до десяти"),
+            ("2 книги", "две книги"),
+            ("2 дома", "2 дома"),
+            ("в 20 странах", "в двадцати странах"),
+            ("владеет 3 языками", "владеет тремя языками"),
+            ("20 октября", "двадцатого октября"),
+            ("сегодня 20 октября", "сегодня двадцатое октября"),
+            ("в XXI веке", "в двадцать первом веке"),
+            ("в 1945 году", "в тысяча девятьсот сорок пятом году"),
+            ("5-летний", "пятилетний"),
+            ("2-3 недели", "две-три недели"),
+            ("от 5% до 10%", "от пяти процентов до десяти процентов"),
+            ("05.05.2020", "пятого мая две тысячи двадцатого года"),
+            // left to the other rules
+            ("3,5 литра", "3,5 литра"),
+            ("в 15:30", "в 15:30"),
+            ("№ 5", "№ 5"),
+        ]);
+    }
+
+    #[test]
+    fn ukrainian_belarusian() {
+        check(Lang::Uk, &[
+            ("2 книжки", "дві книжки"),
+            ("2 будинки", "2 будинки"),
+            ("5 травня", "п'ятого травня"),
+            ("у 2020 році", "у дві тисячі двадцятому році"),
+            ("у XX столітті", "у двадцятому столітті"),
+            ("о 5 годині", "о п'ятій годині"),
+            ("більше 30 років", "більше тридцяти років"),
+        ]);
+        check(Lang::Be, &[
+            ("2 хвіліны", "дзве хвіліны"),
+            ("каля 10 метраў", "каля дзесяці метраў"),
+            ("з 2 частак", "з двух частак"),
+            ("5 мая", "пятага мая"),
+            ("3-га", "трэцяга"),
+        ]);
+    }
+
+    #[test]
+    fn west_slavic() {
+        check(Lang::Pl, &[
+            ("2 kobiety", "dwie kobiety"),
+            ("2 domy", "2 domy"),
+            ("10 policjantów", "dziesięciu policjantów"),
+            ("5 maja", "piątego maja"),
+            ("w 2020 roku", "w dwa tysiące dwudziestym roku"),
+            ("w XXI wieku", "w dwudziestym pierwszym wieku"),
+            ("po 5 latach", "po pięciu latach"),
+            ("o godzinie 17", "o godzinie siedemnastej"),
+        ]);
+        check(Lang::Cs, &[
+            ("2 ženy", "dvě ženy"),
+            ("před 3 lety", "před třemi lety"),
+            ("ve 21. století", "ve dvacátém prvním století"),
+            ("5. května", "pátého května"),
+        ]);
+        check(Lang::Sk, &[
+            ("2 ženy", "dve ženy"),
+            ("5. mája", "piateho mája"),
+            ("v 21. storočí", "v dvadsiatom prvom storočí"),
+            ("pred 3 rokmi", "pred troma rokmi"),
+        ]);
+    }
+
+    #[test]
+    fn slovenian_latvian() {
+        check(Lang::Sl, &[("5. maja", "petega maja"), ("2 knjigi", "dve knjigi"), ("v 21. stoletju", "v enaindvajsetem stoletju")]);
+        check(Lang::Lv, &[
+            ("2 sievietes", "divas sievietes"),
+            ("5. maijā", "piektajā maijā"),
+            ("2020. gadā", "divi tūkstoši divdesmitajā gadā"),
+            ("pēc 4 gadiem", "pēc četriem gadiem"),
+        ]);
+    }
 }
