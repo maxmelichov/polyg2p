@@ -49,6 +49,13 @@ def arpa(s, word):
         out[-2] = "AH0"
     if word.endswith("age") and out[-2:] == ["IY0", "JH"]:
         out[-2] = "IH0"
+    if word.endswith("ing") and out[-2:] == ["IY0", "NG"]:
+        out[-2] = "IH0"
+    if word.endswith("ically") and out[-4:] == ["K", "AH0", "L", "IY0"]:
+        del out[-3]  # basically: B EY1 S IH0 K L IY0 in CMUdict
+    # a reading without an r that is written (underfed AH2 N D AH0 F EH1 D) is British or a slip; a silent final -er is not (atelier)
+    if len(re.findall("r+", word.lower())) > sum(x == "R" or x[:2] == "ER" for x in out) and out[-1][:2] != "EY":
+        return None
     return out
 
 

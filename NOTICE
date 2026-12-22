@@ -37,6 +37,10 @@ data/lo_words.txt (Lao word list, for the segmenter)
     CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR
     OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
+data/es_accents.txt, data/fr_words.tsv
+    Spanish words whose written accent is often left out, and readings of French names, loans and irregular words. Both
+    written by the polyg2p authors.
+
 da.lex, da.l2s (Danish lexicon and the letter-to-sound trees trained on it)
     Converted from the NST Pronunciation Lexicon for Danish (dan030224NST.pron), published by Språkbanken at
     the National Library of Norway (https://www.nb.no/sprakbanken/en/resource-catalogue/oai-nb-no-sbr-26/),
@@ -52,8 +56,10 @@ data/bn.ltag, data/ne.ltag, data/si.ltag (Bengali, Nepali and Sinhala letter tag
     (https://creativecommons.org/licenses/by/4.0/). Changes made: transcriptions converted to polyg2p's symbols,
     the notation normalised (tools/google_lex.py), four fifths of the words used, the rest held out for testing.
 
-en.lex (English lexicon) and en.g2p (English out-of-vocabulary model)
-    Derived from the CMU Pronouncing Dictionary:
+en.lex (English lexicon), en.g2p (English out-of-vocabulary model) and data/en_compound_tails.tsv (second elements of
+English compounds, built by tools/en_compound_tails.py)
+    Derived from the CMU Pronouncing Dictionary. en.lex also holds the 1,159 entries of tools/en_fix.tsv (corrections and
+    words CMUdict lacks), written by hand by the polyg2p authors (Apache-2.0). CMUdict:
     Copyright (C) 1993-2015 Carnegie Mellon University. All rights reserved.
     Redistribution and use in source and binary forms, with or without
     modification, are permitted provided that the following conditions are met:
@@ -114,8 +120,8 @@ data/en_gb_lex.tsv (Southern British forms of about 1,000 words)
     data/en_brit_words.tsv alone (see docs/english-accents.md for what
     that costs in accuracy).
 
-data/en_homograph.tsv, tests/en_homograph_cases.tsv
-    Reading table (313 English heteronyms, 628 readings) and test sentences written by the polyg2p authors.
+data/en_homograph.tsv, tests/en_homograph_*.tsv
+    Reading table (337 English heteronyms, 676 readings) and test sentences written by the polyg2p authors.
 
 data/en_gb_func.tsv, data/en_brit_words.tsv
     Short lists of British function-word and word forms written by the polyg2p authors.
@@ -130,7 +136,7 @@ en_homograph.g2p (English heteronym model, in the wheel)
       Common Voice sentence collections (https://github.com/common-voice/common-voice), CC0 1.0.
     The readings were assigned by spaCy en_core_web_sm (MIT, Explosion), by a masked language model
     (distilroberta-base, Apache-2.0) scoring word lists written by the polyg2p authors, and by the authors' own sentences
-    (tools/homograph_seed_en*.tsv). Neither model is included.
+    (tools/homograph_seed_en*.tsv, tools/homograph_seed_r4.py). Neither model is included.
 
 data/it_suffix.tsv, data/it_open.tsv (Italian stress / vowel-openness statistics)
     Aggregate counts computed from WikiPron's Italian data, which is extracted

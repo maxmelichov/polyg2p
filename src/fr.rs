@@ -368,7 +368,14 @@ const H_ASPIRE: &[&str] = &[
 
 fn lex() -> &'static HashMap<&'static str, &'static str> {
     static L: OnceLock<HashMap<&'static str, &'static str>> = OnceLock::new();
-    L.get_or_init(|| LEX.iter().copied().collect())
+    L.get_or_init(|| {
+        let words = include_str!("../data/fr_words.tsv").lines().filter(|l| !l.starts_with('#')).filter_map(|l| l.split_once('\t'));
+        LEX.iter().copied().chain(words).collect()
+    })
+}
+/// The irregular-word reading of `w`, or of its singular: a plural `-s` is silent (`spécimens`, `géraniums`).
+fn irregular(w: &str) -> Option<&'static str> {
+    lex().get(w).or_else(|| w.strip_suffix('s').filter(|x| x.chars().count() >= 5 && !x.ends_with('s')).and_then(|x| lex().get(x))).copied()
 }
 fn set(list: &'static [&'static str], cell: &'static OnceLock<HashSet<&'static str>>) -> &'static HashSet<&'static str> {
     cell.get_or_init(|| list.iter().copied().collect())
@@ -411,7 +418,7 @@ pub fn word(lw: &str) -> String {
     if !w.chars().any(|c| c.is_alphabetic()) {
         return String::new();
     }
-    if let Some(p) = lex().get(w.as_str()) {
+    if let Some(p) = irregular(&w) {
         return apply_stress(p, stress_class(&w));
     }
     if w.contains('-') {
@@ -488,6 +495,10 @@ fn hyphenated(w: &str) -> String {
             "t" if k > 0 => "t".to_string(),
             "ce" if k > 0 => "s".to_string(),
             "ci" | "là" => apply_stress(if *p == "ci" { "si" } else { "la" }, Stress::Primary),
+            // the compass point keeps its consonants (est-ouest, nord-nord-est); the verb only stands before a pronoun
+            "est" | "l'est" if parts.get(k + 1).is_none_or(|x| !matches!(*x, "il" | "elle" | "on" | "ce" | "t" | "ils" | "elles")) => {
+                if *p == "est" { "ˈɛst" } else { "lˈɛst" }.to_string()
+            }
             _ => {
                 let st = if k + 1 == n || !unstressed().contains(p) { Stress::Primary } else { stress_class(p) };
                 if let Some((a, b)) = p.split_once('\'') {
@@ -503,13 +514,27 @@ fn hyphenated(w: &str) -> String {
             let next = parts[k + 1];
             let next_ph = base(next, Stress::None);
             if starts_with_vowel_phone(&next_ph) && !h_aspire(next) {
-                if let Some(cons) = liaison(p) {
-                    out.push_str(cons);
+                if let Some(cons) = liaison(p).or_else(|| compound_liaison(p, next, k + 2 == n)) {
+                    if !out.ends_with(cons) {
+                        out.push_str(cons);
+                    }
                 }
             }
         }
     }
     out
+}
+
+/// Liaison that only happens across a hyphen: the inverted subject (`dit-il`, `prend-elle`, `parlent-ils`),
+/// the imperative before a final `y` / `en` (`allons-y`, `prends-en`) and `saint` + vowel (`Saint-Antoine`).
+fn compound_liaison(p: &str, next: &str, next_is_last: bool) -> Option<&'static str> {
+    let end = p.chars().last()?;
+    match next {
+        "il" | "elle" | "on" | "ils" | "elles" if matches!(end, 't' | 'd') => Some("t"),
+        "y" | "en" if next_is_last && matches!(end, 's' | 'x' | 'z') => Some("z"),
+        _ if p == "saint" => Some("t"),
+        _ => None,
+    }
 }
 
 /// Pronounce a hyphenated number (`vingt-et-un`, `dix-huit`, `quatre-vingt-dix-neuf`).
@@ -613,7 +638,7 @@ fn vow(ph: &'static str) -> Seg {
 
 /// Rules-only pronunciation of a plain word (letters only).
 fn base(w: &str, st: Stress) -> String {
-    if let Some(p) = lex().get(w) {
+    if let Some(p) = irregular(w) {
         return apply_stress(p, st);
     }
     let mut segs = rules(w);
@@ -677,8 +702,11 @@ fn rewrite(w: &str) -> String {
     }
     if s.starts_with("emm") && !s.starts_with("emmental") {
         s = format!("{NAS_A}m{}", &s[3..]);
-    } else if s.starts_with("enn") && s.starts_with("ennui") || s.starts_with("ennob") {
+    } else if s.starts_with("enn") && (s.starts_with("ennui") || s.starts_with("ennuy")) || s.starts_with("ennob") {
         s = format!("{NAS_A}n{}", &s[3..]);
+    } else if s.starts_with("enivr") || s.starts_with("enorg") {
+        // en- + vowel: the prefix keeps its nasal vowel (enivrer, enorgueillir)
+        s = format!("{NAS_A}n{}", &s[2..]);
     }
     s
 }
@@ -699,8 +727,12 @@ fn silent_tail(c: &[char]) -> usize {
             if prev == 's' {
                 return 0;
             }
+            // accès, progrès, très ... are silent; names and loans are not (Dantès, Jaurès, aloès)
             if ends("ès") {
-                return 1;
+                return usize::from(matches!(s.as_str(), "dès" | "lès" | "profès") || ["près", "très", "cès", "grès"].iter().any(|x| ends(x)));
+            }
+            if ends("ius") || (["opolis", "épolis", "epolis", "apolis"].iter().any(|x| ends(x)) && s != "dépolis") {
+                return 0;
             }
             if n >= 3 && c[n - 2] == 'e' && !is_vl(c[n - 3]) && c[n - 3] != 'ə' {
                 // -es: silent e (the e rule handles it) + silent s; -ées, -ies etc. too
@@ -725,6 +757,9 @@ fn silent_tail(c: &[char]) -> usize {
             1 + silent_tail(base)
         }
         'x' => {
+            if prev == 'i' && !is_vl(c[n.max(3) - 3]) && !["prix", "dix", "six", "fix", "drix", "monix"].iter().any(|x| ends(x)) {
+                return 0; // Félix, Béatrix, phénix
+            }
             if is_vl(prev) && !matches!(prev, 'e' | 'a' | 'o' | 'y') {
                 return 1;
             }
@@ -845,7 +880,8 @@ fn ent_is_verb(w: &str, stem: &str) -> bool {
         "firmament", "testament", "médicament", "parlement", "ornement", "tempérament", "armement", "élément",
         "sentiment", "compliment", "document", "argument", "monument", "instrument", "vêtement", "mouvement",
         "bâtiment", "jugement", "régiment", "sédiment", "supplément", "complément", "détriment", "ferment",
-        "serment", "dément", "clément", "inclément", "véhément", "abstinent", "incontinent", "rent",
+        "pénitent", "impénitent", "prééminent", "repent", "contrevent", "serment", "dément", "clément", "inclément", "véhément", "abstinent", "incontinent", "rent",
+        "avent", "évent", "inconséquent", "sanguinolent", "supercontinent", "inintelligent",
     ];
     const VERBS: &[&str] = &[
         "aiment", "estiment", "expriment", "suppriment", "animent", "raniment", "riment", "abîment", "déciment",
@@ -876,6 +912,10 @@ fn ent_is_verb(w: &str, stem: &str) -> bool {
         "serpentent", "arpentent", "ventent", "éventent", "inventent", "chantent", "plantent", "tentent",
         "vantent", "rentent", "parent", "préparent", "séparent", "comparent", "réparent", "déclarent",
         "accaparent", "emparent", "garent", "égarent", "tarent", "effarent", "comparent", "disparent",
+        "impriment", "compriment", "dépriment", "répriment", "oppriment", "escriment", "enveniment", "légitiment",
+        "enflamment", "programment", "gomment", "rythment", "blâment", "pâment", "clament", "trament", "chôment",
+        "embaument", "licencient", "différencient", "soucient", "coïncident", "bousculent", "pullulent", "ondulent", "entraident",
+        "ry\u{E002}ment", "sucent", "accoutument",
     ];
     if NOUNS.contains(&w) {
         return false;
@@ -900,7 +940,7 @@ fn ent_is_verb(w: &str, stem: &str) -> bool {
                 return true;
             }
             if is_vl(prev) {
-                return false; // -Vment nouns and adverbs
+                return prev == 'è'; // -Vment nouns and adverbs; parsèment, sèment
             }
             false
         }
@@ -909,7 +949,7 @@ fn ent_is_verb(w: &str, stem: &str) -> bool {
                 return true; // -aient, -oient, -uient
             }
             // -ient: nouns unless a known -ier verb stem
-            ends("fi") || ends("pli") || ends("bli") || ends("cri") || ends("pri") || ends("tri") || ends("vari")
+            ends("ni") || ends("gi") || ends("ndi") || ends("fi") || ends("pli") || ends("bli") || ends("cri") || ends("pri") || ends("tri") || ends("vari")
                 || ends("mari") || ends("pari") || ends("tudi") || ends("rci") || ends("éci") || ends("oci") || ends("ici")
         }
         'a' | 'o' | 'u' | 'é' | 'e' | 'y' | 'ï' | 'ë' | 'ô' | 'û' => true,
@@ -934,8 +974,8 @@ fn ent_is_verb(w: &str, stem: &str) -> bool {
         }
         'n' => true,
         'r' => {
-            if ends("ér") || ends("rr") {
-                return false;
+            if ends("ér") || ends("curr") || ends("torr") || ends("aberr") {
+                return false; // différent, concurrent, torrent; but errent, serrent, enterrent
             }
             true
         }
@@ -1286,8 +1326,11 @@ fn gn_is_hard(c: &[char], i: usize) -> bool {
     if i == 0 {
         return true;
     }
-    if before == "i" && rest.starts_with("gn") {
-        return true;
+    if before == "i" && !["gnor", "gnob", "gnom", "gnar", "gnac"].iter().any(|r| rest.starts_with(r)) {
+        return true; // igné, ignifuge; but ignorer, ignoble, ignominie /iɲ/
+    }
+    if before.ends_with("répu") || before == "i" {
+        return false;
     }
     for (b, r) in [("dia", "gn"), ("a", "gnos"), ("co", "gniti"), ("co", "gnition"), ("sta", "gn"), ("ma", "gnat"), ("ma", "gnum"),  ("pro", "gnath"), ("pu", "gna"), ("inexpu", "gn"), ("", "gnom"), ("", "gnos"), ("", "gnou")] {
         if (b.is_empty() || before.ends_with(b)) && rest.starts_with(r) && !(r == "gnos" && b.is_empty()) {
@@ -1327,6 +1370,9 @@ fn ti_is_s(c: &[char], i: usize, m: usize) -> bool {
         return true;
     }
     let word_final = m == c.len() || c[m] == 's';
+    if rest == "tie" && ["abou", "englou", "abru", "apla", "amor", "bâ", "rô"].iter().any(|x| before.ends_with(x)) {
+        return false; // participles of -ir verbs
+    }
     if rest == "tie" && word_final && before.chars().last().map_or(false, |l| is_vl(l) && l != 'â') {
         return true;
     }
@@ -1874,6 +1920,11 @@ fn ill_is_l(w: &str, start: usize) -> bool {
     if start == 0 || (start == 3 && w.starts_with("dés")) {
         return true; // illusion, illégal, désillusion
     }
+    // place and family names in -ville (Granville, Tréville); the common words cheville, recroqueville and Séville keep /ij/
+    let sing = w.strip_suffix('s').unwrap_or(w);
+    if sing.ends_with("ville") && !["cheville", "croqueville", "séville"].iter().any(|x| sing.ends_with(x)) && start + 4 == sing.chars().count() {
+        return true;
+    }
     for p in ["vill", "mill", "tranquill", "bacill", "oscill", "distill", "instill", "scintill" , "achill", "gill", "lill", "codicill", "pénicill", "cyrill", "capill", "pupill", "armill", "maxill", "axill", "vacill", "titill", "pusill", "imbécill"] {
         if w.starts_with(p) && !(p == "scintill" || p == "vacill" || p == "titill") {
             return true;
@@ -2014,16 +2065,78 @@ fn liaison(src: &str) -> Option<&'static str> {
         "est" | "c'est" | "sont" | "ont" | "vont" | "font" | "vingt" | "cent" | "petit" | "grand" | "quand" | "dont"
         | "tout" | "peut"
         | "cet" | "sept" | "huit" | "fort" | "sont-ils" => t,
-        "un" | "mon" | "ton" | "son" | "bon" | "en" | "on" | "rien" | "bien" | "aucun" | "certain" | "ancien" | "prochain"
-        | "plein" | "moyen" | "divin" | "commun" | "vilain" | "lointain" | "hautain" | "souverain" | "sain" => n,
+        "un" | "mon" | "ton" | "son" | "en" | "on" | "rien" | "bien" | "aucun" => n,
         _ => None,
     }
 }
 
+/// Adjectives that link only to the noun they stand before (`un ancien élève`, `le premier étage`), with the reading they
+/// take there: the nasal vowel opens before the linking /n/, and -er gives /ɛʁ/ (Grevisse, Le bon usage, liaison).
+/// `moyen` and `commun` do so in fixed phrases only: elsewhere they are nouns or follow their noun.
+fn prenominal(prev: &str, src: &str, next: &str) -> Option<&'static str> {
+    let det = matches!(prev, "le" | "au" | "du" | "ce" | "un" | "mon" | "ton" | "son" | "notre" | "votre" | "leur" | "en");
+    if unstressed().contains(next) || matches!(next, "était" | "étaient" | "avait" | "avaient" | "ait" | "eut" | "eût" | "aura" | "aurait" | "ont" | "ai" | "as" | "hors" | "hier" | "aujourd'hui" | "ici") || next.contains('\'') {
+        return None;
+    }
+    Some(match src {
+        "bon" => "bɔn",
+        "ancien" => "ɑ̃sjɛn",
+        "l'ancien" => "lɑ̃sjɛn",
+        "d'ancien" => "dɑ̃sjɛn",
+        "certain" => "sɛʁtɛn",
+        "prochain" => "pʁɔʃɛn",
+        "plein" => "plɛn",
+        "vilain" => "vilɛn",
+        "divin" => "divin",
+        "moyen" if matches!(next, "âge" | "orient" | "age") => "mwajɛn",
+        "commun" if next == "accord" => "kɔmœ̃n",
+        "premier" if det => "pʁəmjɛʁ",
+        "dernier" if det && prev != "ce" => "dɛʁnjɛʁ",
+        "saint" => "sɛ̃t",
+        _ => return None,
+    })
+}
+
+/// Plural nouns that `tous` takes without an article (tous droits réservés, tous types de, tous publics). A list, because
+/// a participle or adjective looks the same (ils sont tous partis, tous unis).
+const TOUS_NOUNS: &[&str] = &[
+    "âges", "appareils", "budgets", "cas", "corps", "documents", "domaines", "droits", "feux", "formats", "frais", "genres", "horizons",
+    "membres", "métiers", "milieux", "modèles", "modes", "moyens", "niveaux", "pays", "points", "produits", "profils", "publics",
+    "renseignements", "secteurs", "services", "sexes", "styles", "supports", "travaux", "types", "usages", "véhicules",
+];
+
+/// `tous` is the determiner /tu/ before the rest of its noun phrase (an article, a possessive, `ceux`, a number, or a bare
+/// plural noun after a preposition: `de tous côtés`, or one of [`TOUS_NOUNS`]: `tous droits réservés`); otherwise it is the pronoun /tus/ (`ils ont tous voulu`, `tous sont là`).
+fn tous_is_determiner(prev: &str, next: &str) -> bool {
+    if TOUS_NOUNS.contains(&next) && !matches!(prev, "sont" | "sommes" | "êtes" | "étaient" | "étions" | "étiez" | "soient" | "seront" | "furent") {
+        return true;
+    }
+    if matches!(next, "les" | "ces" | "mes" | "tes" | "ses" | "nos" | "vos" | "leurs" | "ceux" | "deux" | "trois" | "quatre" | "autres" | "azimuts" | "terrains" | "risques") {
+        return true;
+    }
+    if matches!(prev, "des" | "les") {
+        return true; // l'un des tous meilleurs
+    }
+    matches!(prev, "de" | "en" | "à" | "sur" | "par" | "pour" | "contre" | "dans" | "avec" | "vers" | "sous")
+        && next.ends_with(['s', 'x'])
+        && !unstressed().contains(next)
+}
+
+/// Does this word end in a subject pronoun or `ne`, so that a verb must follow?
+fn subject_or_ne(src: &str) -> bool {
+    let w = src.rsplit(['\'', '’', '-']).next().unwrap_or(src);
+    matches!(w, "il" | "elle" | "on" | "ne" | "ce" | "cela" | "ça" | "qui")
+}
+
+/// Is there a `ne` / `n'` in the same phrase before word `k`, not already closed by `pas`?
+fn negated(outs: &[Out], k: usize) -> bool {
+    outs[..k].iter().rev().take_while(|o| !o.pause_after && o.src != "pas").any(|o| o.src == "ne" || o.src.starts_with("n'") || o.src.starts_with("n’"))
+}
+
 /// Sentence pass: phrase-final stress on function words, number sandhi (six/dix/huit/plus/tous) by the next sound,
-/// and obligatory liaison. No keyword decides a sense here: `l'est` is the compass point and `tous` before a consonant
-/// the determiner /tu/ (the dictionary readings), and a `-tions` form keeps its noun reading /sjɔ̃/ (no clause cue picks
-/// the verb /tjɔ̃/); the next-sound sandhi stays.
+/// and obligatory liaison. Grammar decides three cases: `tous` (see `tous_is_determiner`), phrase-final `plus` (negative
+/// /ply/ after `ne`) and `l'est` (the verb after a subject pronoun, else the compass point). A `-tions` form keeps its
+/// noun reading /sjɔ̃/ (no clause cue picks the verb /tjɔ̃/).
 pub fn join(outs: &mut [Out]) {
     let n = outs.len();
     for k in 0..n {
@@ -2037,8 +2150,9 @@ pub fn join(outs: &mut [Out]) {
             "sud-est" => Some("sydˈɛst"),
             "nord-ouest" => Some("nɔʁwˈɛst"),
             "sud-ouest" => Some("sydwˈɛst"),
-            // always the compass point: the verb reading ("elle l'est") is a context decision no keyword makes
-            "l'est" | "l’est" => Some("lˈɛst"),
+            // the verb after its subject or `ne` (qu'il l'est, elle ne l'est pas), else the compass point
+            "l'est" | "l’est" if k == 0 || !subject_or_ne(&outs[k - 1].src) => Some("lˈɛst"),
+            "d'est" | "d’est" => Some("dˈɛst"),
             _ => None,
         };
         if let Some(c) = compass {
@@ -2085,19 +2199,33 @@ pub fn join(outs: &mut [Out]) {
                 } else if next_cons {
                     outs[k].ph = re("ply", stressed);
                 } else {
-                    outs[k].ph = re("plys", stressed);
+                    // "non plus", "ne ... plus"; the superlative, "de plus" and "ne ... pas plus" (not more) keep the /s/
+                    let prev = if k > 0 { outs[k - 1].src.as_str() } else { "" };
+                    let neg = prev == "non" || !matches!(prev, "le" | "la" | "les" | "de" | "au") && negated(outs, k);
+                    outs[k].ph = re(if neg { "ply" } else { "plys" }, stressed);
                 }
                 continue;
             }
             "tous" if src == last => {
-                if next_cons {
-                    outs[k].ph = re("tu", stressed);
-                } else if next_vowel {
-                    outs[k].ph = re("tuz", stressed);
+                if !phrase_final {
+                    let prev = if k > 0 { outs[k - 1].src.as_str() } else { "" };
+                    let det = tous_is_determiner(prev, &next_src);
+                    outs[k].ph = re(if !det { "tus" } else if next_vowel { "tuz" } else { "tu" }, stressed);
                 }
                 continue;
             }
             _ => {}
+        }
+        if next_vowel {
+            if let Some(p) = prenominal(if k > 0 { &outs[k - 1].src } else { "" }, &src, &next_src) {
+                outs[k].ph = re(p, stressed);
+                continue;
+            }
+            // two fixed links of adverbs that otherwise never link
+            if src == "quant" || src == "comment" && next_src.starts_with("allez") {
+                outs[k].ph.push('t');
+                continue;
+            }
         }
         if next_vowel && !outs[k].ph.is_empty() {
             if let Some(cons) = liaison(&src) {

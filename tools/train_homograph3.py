@@ -278,6 +278,8 @@ def main():
     ap.add_argument("--cache", default=None, help="directory for featurized pool/silver arrays")
     ap.add_argument("--max-minutes", type=float, default=0, help="stop training after this wall time (cosine schedule is cut to fit from the 200-step ETA)")
     ap.add_argument("--drop-class", action="store_true")
+    ap.add_argument("--init", default=None, help="bag3 checkpoint of an earlier table to start from (its rows must be the first rows of the table; new output rows start fresh)")
+    ap.add_argument("--freeze-emb", action="store_true", help="with --init: keep the embedding table of the --init model; the two dense layers start fresh and are learnt")
     a = ap.parse_args()
     NB = a.buckets
     torch.set_num_threads(min(a.threads, 8)); torch.manual_seed(a.seed)
@@ -349,7 +351,14 @@ def main():
 
     def make_model():
         if a.arch == "bag3":
-            return Bag(R, a.d, a.hidden, NB).to(dev_)
+            m = Bag(R, a.d, a.hidden, NB)
+            if a.init:
+                sd, own = torch.load(a.init), m.state_dict()
+                for k, v in sd.items():
+                    if k == "emb.weight" or not a.freeze_emb:
+                        own[k][:v.shape[0]] = v
+                m.emb.weight.requires_grad_(not a.freeze_emb)
+            return m.to(dev_)
         return Ctx(R, a.d, NB, a.convs).to(dev_)
 
     def predict(model, e, bs=2048):
@@ -382,7 +391,7 @@ def main():
 
     def train(fit_ex, tag, steps):
         model = make_model()
-        opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=0.01, betas=(0.9, 0.98))
+        opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=a.lr, weight_decay=0.01, betas=(0.9, 0.98))
         total = [steps]
         sched = lambda s: min(1.0, (s + 1) / a.warmup) * (0.5 * (1 + math.cos(math.pi * min(1.0, s / total[0]))) * 0.99 + 0.01)
         has_pool = len(ex_pool.row) > 0

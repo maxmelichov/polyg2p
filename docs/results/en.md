@@ -42,7 +42,7 @@ What changed:
 
 - `src/en_text.rs`: one pass before the word split writes out dates, times, money, phone numbers, addresses, web addresses, codes, units of
   scale and acronyms by their shape.
-- Heteronyms: `en_homograph.g2p` (2.1 MB, 313 words) is in the wheel. It is trained on CC BY, CC0 and public-domain text only
+- Heteronyms: `en_homograph.g2p` (2.1 MB, 313 words; 337 words and 2.2 MB since the section below) is in the wheel. It is trained on CC BY, CC0 and public-domain text only
   ([sources](../en_homograph_licence_notes.txt)). Without the file a heteronym keeps its dictionary reading (the "before" column).
 - Lexicon: 58,000 words from the Moby Pronunciator (public domain) that CMUdict lacks, and `tools/en_new.tsv` for newer words.
 - The unknown-word model is trained on the larger lexicon, at the same size.
@@ -52,6 +52,29 @@ Speed, 50,000 Tatoeba sentences, user CPU time, best of 7 runs, three rounds: 0.
 Known errors: "lead" written for "led", `read` with no tense cue ("Every night I read to my kids"), rare senses (`bass` the fish, a `minute`
 crack, `bow` for a knot or an archer), verb readings after a plural noun ("Prices decrease when"), web addresses with run-together words,
 serial numbers and licence plates.
+
+### Same day: compounds, prefix and suffix joins, 24 more heteronyms
+
+Development sets only; the test sets were not run again.
+
+| set | items | before | after |
+|---|---|---|---|
+| WikiPron US, 20,000 most frequent words, weighted | 20,000 | 98.0% (PER 2.0%) | 98.0% (PER 1.9%) |
+| WikiPron US, every word | 80,992 | 68.4% (PER 8.1%) | 69.0% (PER 7.9%) |
+| WikiPron US words outside the lexicon | 30,882 | 48.1% (PER 14.4%) | 49.2% (PER 14.2%) |
+| PhonBench English words | 192 | 71.4% | 72.4% |
+| heteronyms: UD English-EWT, 175 added words | 234 | 91.9% | 96.6% |
+| `tests/en_homograph_dev3.tsv`, all 201 sentences | 201 | - | 89.1% |
+
+- Words of the lexicon are joined with the changes CMUdict has at the seam (`join_suffix`, `join_prefix` in `src/en.rs`), and a known word plus
+  a second element of `data/en_compound_tails.tsv` is a compound (washstand, greatcoat). British -ise words follow the -ize word.
+- Lexicon: about 1,070 more hand-written entries (`tools/en_fix.tsv`) go over CMUdict and Moby. Second elements keep their long vowel
+  (touchscreen, masterpiece). Moby entries without a written r (underfed), with iŋ or with ɪkəli are repaired or left out.
+- An add-on network (0.2 MB, `tools/homograph_addon.py`) decides 24 noun / verb pairs more. Labels: `tools/homograph_clean_pos.py`; on a fifth of
+  its pool that was held out it agrees with the label in 703 of 726 sentences, the dictionary reading in 359.
+
+What reads worse than Wiktionary now: productive re- before a stressed syllable has ᵻ (rebrand ɹᵻbɹˈænd), like rebuild in the lexicon and like
+espeak-ng; Wiktionary has iː.
 
 ## Earlier
 

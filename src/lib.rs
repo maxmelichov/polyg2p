@@ -1430,6 +1430,20 @@ impl G2p {
                     if w.chars().count() >= 2 && w.chars().all(|c| c.is_uppercase()) && !(lang.base() == Lang::Fr && lw == "mm") {
                         found = None;
                     }
+                    // fr vol, art, ex are words too (son dernier vol. / l'histoire de l'art. / mon ex.): abbreviations before
+                    // a number, ex. also before a lower-case word
+                    if lang.base() == Lang::Fr && matches!(lw.as_str(), "vol" | "art" | "ex") {
+                        let word = match toks[ti + 2..].iter().find(|t| !matches!(t, Tok::Sep)) {
+                            Some(Tok::Num(_)) => false,
+                            Some(Tok::Word(x)) if lw == "ex" => x.chars().next().is_some_and(char::is_uppercase),
+                            Some(Tok::Word(x)) => !x.chars().all(|c| matches!(c, 'I' | 'V' | 'X' | 'L' | 'R')),
+                            Some(_) => lw != "ex",
+                            None => true,
+                        };
+                        if word {
+                            found = None;
+                        }
+                    }
                     let single_found = found.clone();
                     // initials: every part one letter and the first a capital (`D. H. Lawrence`)
                     let mut cur_init = w.chars().count() == 1 && w.chars().all(|c| c.is_uppercase());
@@ -1900,6 +1914,8 @@ impl G2p {
             l if l.is_non_latin() || !l.implemented() => w,
             // a lone letter the language has a name for (de ç, it ß, es ß) is spelled below, not folded
             _ if w.chars().count() == 1 && matches!(lang, Lang::Es | Lang::It | Lang::De | Lang::Pt | Lang::Fr) && spell::spell(w, lang).is_some_and(|s| !s.is_empty()) => w,
+            // a German loan word the lexicon has with its accent (Varieté, Crêpe, Maurerdekolleté) is looked up as written
+            Lang::De if self.german().in_lexicon(w) => w,
             _ => match self.fold_dropped(w, lang) {
                 Some(f) => {
                     folded = f;

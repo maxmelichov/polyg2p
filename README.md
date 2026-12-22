@@ -336,7 +336,7 @@ Raw text can go straight in:
 
 | File | Source | License | In the wheel | Without it |
 |---|---|---|---|---|
-| `en.lex` | CMUdict; words it lacks from Moby Pronunciator and a hand-written list | BSD-style, public domain | yes | English needs it |
+| `en.lex` | CMUdict; words it lacks from Moby Pronunciator; hand-written corrections and newer words (`tools/en_fix.tsv`, `tools/en_new.tsv`) | BSD-style, public domain, Apache-2.0 | yes | English needs it |
 | `en.g2p` | trained on `en.lex` | BSD-style, public domain | yes | unknown words are spelled out |
 | `en-large.g2p` | trained on CMUdict | BSD-style | no | `POLYG2P_EN_MODEL=large` uses it |
 | `ru_*.lex` | RUAccent dictionaries | Apache-2.0 | yes | stress falls back to suffix rules |
