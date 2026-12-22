@@ -1,0 +1,133 @@
+// Hopi, Third Mesa, in the spelling of the Hopi Dictionary (1998): u = [ɨ], ö = [ø], e = [ɛ], v = [β] ([p] before a consonant
+// and at the end of a word), r = [ʐ], ng ngw ngy = [ŋ ŋʷ ɲ], ky = [c], q = the back k (written [q]), ' glottal stop, doubled
+// vowels long, grave accent = falling tone (˥˩ after the syllable; level syllables get no mark). k before i and e is [c].
+// Stress: words of one or two vowels on the first; else on the first when it is long or followed by two consonants, and on
+// the second otherwise (Jeanne 1978). A period or hyphen divides letters that are not a digraph.
+// Sources: Wikipedia "Hopi language"; Hopi Dictionary (University of Arizona 1998); Jeanne, Aspects of Hopi Grammar (1978);
+// Whorf 1946. Number words: Omniglot and languagesandnumbers.com, up to 100; larger numbers digit by digit.
+name = Hopi
+script = Latn
+gold = hop_wikt
+status = indicative
+apostrophe = ʼ
+
+[classes]
+V = a i ɛ o ø ɨ aː iː ɛː oː øː ɨː
+G = aː iː ɛː oː øː ɨː
+C = p t c k kʷ q ʔ t͡s β s ʐ h l j w m n ɲ ŋ ŋʷ b d ɡ f
+T = ˥˩
+U = a e i o ö u à è ì ò ö̀ ù
+
+[pre]
+[.·] > -
+
+[map]
+a > a
+e > ɛ
+i > i
+o > o
+ö > ø
+u > ɨ
+aa > aː
+ee > ɛː
+ii > iː
+oo > oː
+öö > øː
+uu > ɨː
+à > a˥˩
+è > ɛ˥˩
+ì > i˥˩
+ò > o˥˩
+ö̀ > ø˥˩
+ù > ɨ˥˩
+àa > aː˥˩
+èe > ɛː˥˩
+ìi > iː˥˩
+òo > oː˥˩
+ö̀ö > øː˥˩
+ùu > ɨː˥˩
+â > a˥˩
+ê > ɛ˥˩
+î > i˥˩
+ô > o˥˩
+û > ɨ˥˩
+h > h
+k > k
+k > c / _[ieìè]
+ky > c
+kw > kʷ
+l > l
+m > m
+n > n
+ng > ŋ
+ngw > ŋʷ
+ngy > ɲ
+p > p
+q > q
+qw > kʷ
+r > ʐ
+s > s
+t > t
+ts > t͡s
+v > β
+v > p / _# | _~{U}
+w > w
+y > j
+ʼ > ʔ
+- > 0
+// loans
+b > b
+c > k
+d > d
+f > f
+g > ɡ
+j > j
+x > ks
+z > s
+
+[stress]
+-2 / #{C}*_
+1 {G}
+1 / _{T}?{C}{C}
+2
+
+[final]
+{T}{C} > {C:2}{T:1} / _# | _{C}
+
+[num]
+%card
+0: qa hìita
+1: suukyaʼ
+2: lööyöm
+3: pàayom
+4: naalöyöm
+5: tsivot
+6: navay
+7: tsangeʼ
+8: nanalt
+9: pevt
+10: pakwt[ niikyang >%obj> siikyaʼta]
+20: sunat[ niikyang >%obj> siikyaʼta]
+30: payiv pakwt[ niikyang >%obj> siikyaʼta]
+40: naalöv pakwt[ niikyang >%obj> siikyaʼta]
+50: tsivotsikiv pakwt[ niikyang >%obj> siikyaʼta]
+60: navaysikiv pakwt[ niikyang >%obj> siikyaʼta]
+70: tsangeʼsikiv pakwt[ niikyang >%obj> siikyaʼta]
+80: nanalsikiv pakwt[ niikyang >%obj> siikyaʼta]
+90: peveʼsikiv pakwt[ niikyang >%obj> siikyaʼta]
+100: palotsikiv pakwt
+101: =%none=
+%obj
+1: suk
+2: löqmuy
+3: paykomuy
+4: naalöqmuy
+5: tsivot
+6: navay
+7: tsangeʼ
+8: nanalt
+9: pevt
+
+[symbols]
+& = niikyang
++ = niikyang
