@@ -1,0 +1,246 @@
+# Words that came into use after CMUdict was made, and names it lacks (word<TAB>ARPAbet with stress; written by hand for polyg2p).
+covid	K OW1 V IH0 D
+coronavirus	K ER0 OW1 N AH0 V AY2 R AH0 S
+coronaviruses	K ER0 OW1 N AH0 V AY2 R AH0 S IH0 Z
+omicron	AA1 M AH0 K R AA2 N
+mrna	EH2 M AA0 R EH0 N EY1
+vaxxed	V AE1 K S T
+unvaxxed	AH0 N V AE1 K S T
+vaxxer	V AE1 K S ER0
+vaping	V EY1 P IH0 NG
+vape	V EY1 P
+vapes	V EY1 P S
+iphone	AY1 F OW2 N
+iphones	AY1 F OW2 N Z
+ipad	AY1 P AE2 D
+ipads	AY1 P AE2 D Z
+ios	AY2 OW2 EH1 S
+macos	M AE2 K OW2 EH1 S
+ipod	AY1 P AA2 D
+imac	AY1 M AE2 K
+icloud	AY1 K L AW2 D
+itunes	AY1 T UW2 N Z
+macbook	M AE1 K B UH2 K
+airpods	EH1 R P AA2 D Z
+wifi	W AY1 F AY2
+bluetooth	B L UW1 T UW2 TH
+youtube	Y UW1 T UW2 B
+youtuber	Y UW1 T UW2 B ER0
+youtubers	Y UW1 T UW2 B ER0 Z
+tiktok	T IH1 K T AA2 K
+tiktoks	T IH1 K T AA2 K S
+whatsapp	W AH1 T S AE2 P
+snapchat	S N AE1 P CH AE2 T
+instagram	IH1 N S T AH0 G R AE2 M
+linkedin	L IH1 NG K T IH2 N
+pinterest	P IH1 N T R AH0 S T
+reddit	R EH1 D IH0 T
+spotify	S P AA1 T IH0 F AY2
+shopify	SH AA1 P IH0 F AY2
+airbnb	EH2 R B IY2 AH0 N B IY1
+uber	UW1 B ER0
+netflix	N EH1 T F L IH2 K S
+hulu	HH UW1 L UW0
+chatgpt	CH AE2 T JH IY2 P IY2 T IY1
+gpt	JH IY2 P IY2 T IY1
+openai	OW2 P AH0 N EY2 AY1
+github	G IH1 T HH AH2 B
+gitlab	G IH1 T L AE2 B
+nvidia	EH0 N V IH1 D IY0 AH0
+xiaomi	SH AW2 M IY1
+huawei	W AA1 W EY2
+hyundai	HH AH1 N D EY2
+kubernetes	K UW2 B ER0 N EH1 T IY0 Z
+docker	D AA1 K ER0
+linux	L IH1 N AH0 K S
+ubuntu	UH0 B UH1 N T UW0
+debian	D EH1 B IY0 AH0 N
+postgres	P OW1 S T G R EH2 S
+postgresql	P OW1 S T G R EH2 S K Y UW2 EH2 L
+mysql	M AY2 EH2 S K Y UW2 EH1 L
+mongodb	M AA1 NG G OW0 D IY2 B IY2
+javascript	JH AA1 V AH0 S K R IH2 P T
+typescript	T AY1 P S K R IH2 P T
+json	JH EY1 S AH0 N
+yaml	Y AE1 M AH0 L
+regex	R EH1 JH EH2 K S
+async	EY1 S IH2 NG K
+numpy	N AH1 M P AY2
+pytorch	P AY1 T AO2 R CH
+wordpress	W ER1 D P R EH2 S
+photoshop	F OW1 T OW0 SH AA2 P
+photoshopped	F OW1 T OW0 SH AA2 P T
+powerpoint	P AW1 ER0 P OY2 N T
+gmail	JH IY1 M EY2 L
+firefox	F AY1 ER0 F AA2 K S
+wikipedia	W IH2 K IH0 P IY1 D IY0 AH0
+paypal	P EY1 P AE2 L
+fintech	F IH1 N T EH2 K
+biotech	B AY1 OW0 T EH2 K
+startup	S T AA1 R T AH2 P
+startups	S T AA1 R T AH2 P S
+backend	B AE1 K EH2 N D
+frontend	F R AH1 N T EH2 N D
+middleware	M IH1 D AH0 L W EH2 R
+webhook	W EH1 B HH UH2 K
+webhooks	W EH1 B HH UH2 K S
+webcam	W EH1 B K AE2 M
+webinar	W EH1 B AH0 N AA2 R
+webinars	W EH1 B AH0 N AA2 R Z
+livestream	L AY1 V S T R IY2 M
+livestreams	L AY1 V S T R IY2 M Z
+livestreamed	L AY1 V S T R IY2 M D
+livestreaming	L AY1 V S T R IY2 M IH0 NG
+podcast	P AA1 D K AE2 S T
+podcasts	P AA1 D K AE2 S T S
+podcaster	P AA1 D K AE2 S T ER0
+podcasting	P AA1 D K AE2 S T IH0 NG
+hashtag	HH AE1 SH T AE2 G
+hashtags	HH AE1 SH T AE2 G Z
+emoji	IH0 M OW1 JH IY0
+emojis	IH0 M OW1 JH IY0 Z
+selfie	S EH1 L F IY0
+selfies	S EH1 L F IY0 Z
+meme	M IY1 M
+memes	M IY1 M Z
+retweet	R IY2 T W IY1 T
+retweets	R IY2 T W IY1 T S
+retweeted	R IY2 T W IY1 T IH0 D
+doomscrolling	D UW1 M S K R OW2 L IH0 NG
+clickbait	K L IH1 K B EY2 T
+deepfake	D IY1 P F EY2 K
+deepfakes	D IY1 P F EY2 K S
+blockchain	B L AA1 K CH EY2 N
+blockchains	B L AA1 K CH EY2 N Z
+bitcoin	B IH1 T K OY2 N
+bitcoins	B IH1 T K OY2 N Z
+ethereum	IH0 TH IH1 R IY0 AH0 M
+cryptocurrency	K R IH1 P T OW0 K ER2 AH0 N S IY0
+cryptocurrencies	K R IH1 P T OW0 K ER2 AH0 N S IY0 Z
+ransomware	R AE1 N S AH0 M W EH2 R
+malware	M AE1 L W EH2 R
+spyware	S P AY1 W EH2 R
+cybersecurity	S AY2 B ER0 S IH0 K Y UH1 R IH0 T IY0
+cyberattack	S AY1 B ER0 AH0 T AE2 K
+cyberattacks	S AY1 B ER0 AH0 T AE2 K S
+smartphone	S M AA1 R T F OW2 N
+smartphones	S M AA1 R T F OW2 N Z
+smartwatch	S M AA1 R T W AA2 CH
+smartwatches	S M AA1 R T W AA2 CH IH0 Z
+touchscreen	T AH1 CH S K R IY2 N
+touchscreens	T AH1 CH S K R IY2 N Z
+chatbot	CH AE1 T B AA2 T
+chatbots	CH AE1 T B AA2 T S
+paywall	P EY1 W AO2 L
+workflow	W ER1 K F L OW2
+workflows	W ER1 K F L OW2 Z
+geolocation	JH IY2 OW0 L OW0 K EY1 SH AH0 N
+multiverse	M AH1 L T IY0 V ER2 S
+metaverse	M EH1 T AH0 V ER2 S
+staycation	S T EY0 K EY1 SH AH0 N
+crowdfunding	K R AW1 D F AH2 N D IH0 NG
+coworking	K OW1 W ER2 K IH0 NG
+gluten	G L UW1 T AH0 N
+quinoa	K IY1 N W AA2
+acai	AA2 S AA0 IY1
+kombucha	K AH0 M B UW1 CH AH0
+sriracha	S IH0 R AA1 CH AH0
+matcha	M AA1 CH AH0
+latte	L AA1 T EY2
+lattes	L AA1 T EY2 Z
+gnocchi	N Y OW1 K IY0
+edamame	EH2 D AH0 M AA1 M EY2
+ramen	R AA1 M AH0 N
+sudoku	S UW0 D OW1 K UW0
+anime	AE1 N AH0 M EY2
+manga	M AE1 NG G AH0
+karaoke	K EH2 R IY0 OW1 K IY0
+nguyen	N UW0 Y EH1 N
+zelensky	Z AH0 L EH1 N S K IY0
+zelenskyy	Z AH0 L EH1 N S K IY0
+kyiv	K IY1 V
+kamala	K AA1 M AH0 L AH0
+siobhan	SH IH0 V AO1 N
+niamh	N IY1 V
+saoirse	S ER1 SH AH0
+zuckerberg	Z AH1 K ER0 B ER2 G
+pichai	P IH0 CH AY1
+nadella	N AH0 D EH1 L AH0
+greta	G R EH1 T AH0
+beyonce	B IY0 AA1 N S EY2
+rihanna	R IY0 AE1 N AH0
+hamas	HH AH0 M AA1 S
+houthi	HH UW1 TH IY0
+houthis	HH UW1 TH IY0 Z
+isis	AY1 S IH0 S
+brexit	B R EH1 K S IH0 T
+transgender	T R AE0 N Z JH EH1 N D ER0
+cisgender	S IH0 S JH EH1 N D ER0
+nonbinary	N AA0 N B AY1 N EH2 R IY0
+mansplaining	M AE1 N S P L EY2 N IH0 NG
+bougie	B UW1 ZH IY0
+app	AE1 P
+apps	AE1 P S
+asap	EY1 S AE2 P
+fomo	F OW1 M OW0
+nasdaq	N AE1 Z D AE2 K
+nafta	N AE1 F T AH0
+unesco	Y UW0 N EH1 S K OW0
+unicef	Y UW1 N IH0 S EH2 F
+opec	OW1 P EH2 K
+scuba	S K UW1 B AH0
+gestapo	G AH0 S T AA1 P OW0
+fema	F IY1 M AH0
+osha	OW1 SH AH0
+sars	S AA1 R Z
+lidar	L AY1 D AA2 R
+gif	G IH1 F
+gifs	G IH1 F S
+jpeg	JH EY1 P EH2 G
+jpegs	JH EY1 P EH2 G Z
+png	P IY2 EH2 N JH IY1
+pdfs	P IY2 D IY2 EH1 F S
+gpu	JH IY2 P IY2 Y UW1
+gpus	JH IY2 P IY2 Y UW1 Z
+cpu	S IY2 P IY2 Y UW1
+cpus	S IY2 P IY2 Y UW1 Z
+usb	Y UW2 EH2 S B IY1
+faq	EH2 F EY2 K Y UW1
+faqs	EH2 F EY2 K Y UW1 Z
+ceo	S IY2 IY2 OW1
+ceos	S IY2 IY2 OW1 Z
+ngo	EH2 N JH IY2 OW1
+ngos	EH2 N JH IY2 OW1 Z
+suv	EH2 S Y UW2 V IY1
+suvs	EH2 S Y UW2 V IY1 Z
+saas	S AE1 S
+devops	D EH1 V AA2 P S
+i'd've	AY1 D AH0 V
+couldn't've	K UH1 D AH0 N T AH0 V
+wouldn't've	W UH1 D AH0 N T AH0 V
+shouldn't've	SH UH1 D AH0 N T AH0 V
+y'all've	Y AO1 L AH0 V
+might've	M AY1 T AH0 V
+would've	W UH1 D AH0 V
+could've	K UH1 D AH0 V
+should've	SH UH1 D AH0 V
+wikipedias	W IH2 K IH0 P IY1 D IY0 AH0 Z
+# acronyms that CMUdict writes with the wrong letter, vowel or stress
+gdp	JH IY2 D IY2 P IY1
+gps	JH IY2 P IY2 EH1 S
+dmz	D IY2 EH2 M Z IY1
+dnc	D IY2 EH2 N S IY1
+kpmg	K EY2 P IY2 EH2 M JH IY1
+lcb	EH2 L S IY2 B IY1
+llc	EH2 L EH2 L S IY1
+mg	EH2 M JH IY1
+mgm	EH2 M JH IY2 EH1 M
+cgi	S IY2 JH IY2 AY1
+nypd	EH2 N W AY2 P IY2 D IY1
+ibm	AY2 B IY2 EH1 M
+abc	EY2 B IY2 S IY1
+cctv	S IY2 S IY2 T IY2 V IY1
+jfk	JH EY2 EH2 F K EY1
+sos	EH2 S OW2 EH1 S
+bbq	B AA1 R B IH0 K Y UW2
+bmw	B IY2 EH2 M D AH1 B AH0 L Y UW0

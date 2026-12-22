@@ -32,7 +32,9 @@ fn plain_text_comes_back_as_written() {
 #[test]
 fn word_level_readings_are_not_part_of_it() {
     // read out by `phonemize`, but later than this pass: the text comes back unchanged
-    assert_eq!(text_pass("Dr. Smith came at 14:30.", l("en")), "Dr. Smith came at 14:30.");
+    assert_eq!(text_pass("Dr. Smith came 3rd.", l("en")), "Dr. Smith came 3rd.");
+    // English dates, clock times and amounts are part of it (src/en_text.rs)
+    assert_eq!(text_pass("Dr. Smith came at 14:30.", l("en")), "Dr. Smith came at fourteen thirty.");
 }
 
 #[test]

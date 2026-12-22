@@ -4,12 +4,13 @@
     python tools/build_data.py --out data-out --ccbysa       # + de / it lexicons (CC BY-SA sources)
 
 Steps (run from any working directory; intermediates go to --work):
-  en  CMUdict -> espeak-style IPA -> en.lex (+ en_train.tsv for train_g2p.py)
+  en  CMUdict (BSD), tools/en_new.tsv (hand-written) and Moby Pronunciator (public domain) for the words CMUdict lacks
+      -> espeak-style IPA -> en.lex (+ en_train.tsv for train_g2p.py)
   it  WikiPron ita -> stress/openness tables (data/it_suffix.tsv, data/it_open.tsv) and it.lex
   de  ipa-dict de (Wiktionary) -> espeak-style IPA -> de.lex
 
 The English OOV model is trained separately:
-    python tools/train_g2p.py WORK/en_train.tsv models/en --epochs 20 --d 128 --ff 384 --layers 3
+    python tools/train_g2p.py WORK/en_train.tsv models/en --epochs 14 --d 96 --ff 256 --layers 2 --bs 384 --test 0.02
     cp models/en/g2p.bin data-out/en.g2p
 Requires the release binaries: cargo build --release (g2p, build_lex).
 """
@@ -21,6 +22,7 @@ SRC = os.environ.get("POLYG2P_SRC", os.path.join(ROOT, "sources"))
 SOURCES = {
     "cmudict.dict": "https://raw.githubusercontent.com/cmusphinx/cmudict/master/cmudict.dict",
     "cmudict.LICENSE": "https://raw.githubusercontent.com/cmusphinx/cmudict/master/LICENSE",
+    "moby_mpron.txt": "https://www.gutenberg.org/files/3205/files/mpron.txt",
     "ita_latn_broad.tsv": "https://raw.githubusercontent.com/CUNY-CL/wikipron/master/data/scrape/tsv/ita_latn_broad.tsv",
     "ipadict_de.txt": "https://raw.githubusercontent.com/open-dict-data/ipa-dict/master/data/de.txt",
 }
@@ -54,7 +56,16 @@ def edit(a, b):
 
 def build_en(work, out):
     from en_convert import load_cmudict, arpa_to_espeak
+    import en_moby
     lex = load_cmudict(os.path.join(SRC, "cmudict.dict"))
+    # twenty-one is read as its two words, like twenty-six
+    lex = {w: p for w, p in lex.items() if not re.match(r"(twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)-", w)}
+    for line in open(os.path.join(HERE, "en_new.tsv"), encoding="utf8"):
+        if line.strip() and not line.startswith("#"):
+            w, p = line.rstrip("\n").split("\t")
+            lex[w] = [p.split()]
+    for w, prons in en_moby.load(os.path.join(SRC, "moby_mpron.txt")).items():
+        lex.setdefault(w, prons[:2])
     tsv = os.path.join(work, "en_lex.tsv")
     fix = {}
     for line in open(os.path.join(HERE, "en_fix.tsv"), encoding="utf8"):

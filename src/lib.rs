@@ -7,6 +7,7 @@
 pub mod de;
 pub mod en;
 pub mod en_accent;
+pub mod en_text;
 pub mod es;
 pub mod fold;
 pub mod hetero;
@@ -750,8 +751,8 @@ fn mid_word_quote(text: &str) -> String {
 /// and some symbols as words (`%` and `§` stay). Plain numbers stay digits and every other word
 /// is returned as written.
 ///
-/// Readings made later, word by word, inside [`G2p::phonemize`] are not part of it (English and
-/// German abbreviations, ordinals and clock times, Finnish units), so this is not the full
+/// Readings made later, word by word, inside [`G2p::phonemize`] are not part of it (English titles
+/// and ordinals, German abbreviations, ordinals and clock times, Finnish units), so this is not the full
 /// wording `phonemize` reads. Text the pass changes may come back with single spaces where the
 /// input had runs of them; text it does not change is returned as given.
 pub fn text_pass(text: &str, lang: Lang) -> String {
@@ -763,8 +764,10 @@ pub fn text_pass(text: &str, lang: Lang) -> String {
     } {
         return zh_text::normalize(text, v);
     }
-    let pre = norm::prenormalize(text, lang);
-    let t = pre.as_deref().unwrap_or(text);
+    let en = if lang.base() == Lang::En { en_text::rewrite(text, en_text::day_first(lang.accent()), &|_| false).map(|t| en_text::plain_letters(&t)) } else { None };
+    let src = en.as_deref().unwrap_or(text);
+    let pre = norm::prenormalize(src, lang);
+    let t = pre.as_deref().unwrap_or(src);
     let t = text::spell_minus(t, lang);
     let t = text::spell_symbols(&t, lang);
     let out = if lang == Lang::El { el_text::prenormalize(&t) } else { t.into_owned() };
@@ -1114,6 +1117,9 @@ impl G2p {
         } else {
             text
         };
+        // English: dates, times, amounts, telephone numbers, addresses, acronyms (en_text.rs)
+        let en = if lang == Lang::En { en_text::rewrite(text, en_text::day_first(accent), &|w| self.english().has_word(w)) } else { None };
+        let text = en.as_deref().unwrap_or(text);
         // written abbreviations, units, numeric dates, ordinals and clock times of some languages are read out (norm.rs)
         let pre = norm::prenormalize(text, lang);
         let text = pre.as_deref().unwrap_or(text);

@@ -101,7 +101,7 @@ fn plural_and_possessive_of_final_e_acute() {
 fn final_ee_acute_is_ei() {
     let g = g2p();
     assert_eq!(g.phonemize("née", Lang::En), "nˈeɪ");
-    assert_eq!(g.phonemize("brûlée", Lang::En), "bɹulˈeɪ");
+    assert_eq!(g.phonemize("brûlée", Lang::En), "bɹˌuːlˈeɪ");
     assert_eq!(g.phonemize("entrée", Lang::En), "ˈɑːntɹˌeɪ");
 }
 

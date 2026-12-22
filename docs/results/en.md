@@ -1,5 +1,7 @@
 # English results
 
+The current numbers are in the 2026-12-22 section; the first table is from 2026-10-23.
+
 Measured with `tools/eval_acc.py en --data data-out` (20k most frequent words,
 frequency-weighted, against WikiPron/Wiktionary US broad transcriptions, both
 systems collapsed to a shared broad phone set) and `tools/homographs.py`.
@@ -9,7 +11,49 @@ systems collapsed to a shared broad phone set) and `tools/homographs.py`.
 | word accuracy, strict | **97.7%** | 96.7% |
 | phoneme error rate | **2.1%** | 2.8% |
 | word accuracy, unstressed ɪ = ə | **98.6%** | 97.6% |
-| homographs in context, Wikipedia Homograph Data eval split (1,615 sentences) | 71.3% rules; **91.7%** with the optional `en_homograph.g2p` | 72.9% |
+| homographs in context, Wikipedia Homograph Data eval split (1,615 sentences) | 71.3% with the keyword rules of that time (removed since); 91.7% with the optional model of that time | 72.9% |
+
+## 2026-12-22
+
+Before = the build at 582d6ec, after = the wheel data and code of this date, both against espeak-ng through the same scorer.
+"dev" items were read while the rules and the model were made; "test" is a fifth of every new set (sha256 of the item), scored once at the end.
+The WikiPron rows are development scores: that list has been used for tuning since the start.
+
+| set | items | before | after | espeak-ng |
+|---|---|---|---|---|
+| WikiPron US, 20,000 most frequent words, weighted (development) | 20,000 | 97.94% (PER 2.01%) | 97.95% (PER 1.96%) | 96.7% (2.8%) |
+| WikiPron US, every word (development) | 80,992 | 63.6% (PER 10.0%) | 68.4% (PER 8.1%) | 61.8% (9.7%) |
+| WikiPron US words outside the lexicon (development) | 6,000 | 46.1% (PER 15.2%) | 47.6% (PER 14.1%) | 45.5% (13.8%) |
+| PhonBench English words, dev / test | 192 / 55 | 67.2 / 78.2% | 71.4 / 81.8% | 65.1 / 63.6% |
+| PolyNorm en-US, sentence read like its spoken form, dev / test | 434 / 106 | 43.5 / 43.4% | 92.2 / 85.8% | 35.5 / 40.6% |
+| NeMo text normalization tests, same measure, dev / test | 382 / 97 | 55.0 / 50.5% | 80.9 / 81.4% | 33.5 / 30.9% |
+| heteronyms: Wikipedia Homograph Data, dev / test | 12,929 / 3,173 | 57.5 / 57.9% | 94.8 / 95.2% | 71.6 / 72.8% |
+| heteronyms: LlamaHD, dev / test | 2,604 / 656 | 49.7 / 45.6% | 92.4 / 92.5% | 64.4 / 67.7% |
+| heteronyms: heteronym-bench, dev / test | 238 / 61 | 48.7 / 44.3% | 92.4 / 86.9% | 53.4 / 49.2% |
+| heteronyms: UD English-EWT, 162 earlier words, dev / test | 908 / 218 | 51.5 / 52.3% | 97.1 / 95.4% | 84.5 / 81.7% |
+| heteronyms: UD English-EWT, 151 added words, dev / test | 217 / 55 | 60.8 / 61.8% | 96.3 / 96.4% | 68.2 / 72.7% |
+| noun / verb stress (prosodic-abx + osf.io/pkrh8), dev / test | 125 / 23 | 62 / 12 right | 122 / 23 right | 88 / 18 right |
+
+The normalization sets are scored by phonemes: the written sentence has to come out like its spoken form, commas and spaces aside, each system
+against its own reading of the spoken form. The PolyNorm test score is 6 points under its dev score, so part of the dev gain is fitted to the
+dev sentences; expect the test number.
+
+What changed:
+
+- `src/en_text.rs`: one pass before the word split writes out dates, times, money, phone numbers, addresses, web addresses, codes, units of
+  scale and acronyms by their shape.
+- Heteronyms: `en_homograph.g2p` (2.1 MB, 313 words) is in the wheel. It is trained on CC BY, CC0 and public-domain text only
+  ([sources](../en_homograph_licence_notes.txt)). Without the file a heteronym keeps its dictionary reading (the "before" column).
+- Lexicon: 58,000 words from the Moby Pronunciator (public domain) that CMUdict lacks, and `tools/en_new.tsv` for newer words.
+- The unknown-word model is trained on the larger lexicon, at the same size.
+
+Speed, 50,000 Tatoeba sentences, user CPU time, best of 7 runs, three rounds: 0.85-0.90 s before, 0.83-0.85 s after.
+
+Known errors: "lead" written for "led", `read` with no tense cue ("Every night I read to my kids"), rare senses (`bass` the fish, a `minute`
+crack, `bow` for a knot or an archer), verb readings after a plural noun ("Prices decrease when"), web addresses with run-together words,
+serial numbers and licence plates.
+
+## Earlier
 
 What changed on 2026-10-23 (`tools/en_convert.py`): CMUdict writes most
 unstressed vowels as `AH0`; espeak and Wiktionary distinguish `ɪ`/`ᵻ` from `ə`
