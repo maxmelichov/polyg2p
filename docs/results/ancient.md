@@ -19,7 +19,7 @@ Where nothing is known about the place of the accent, no stress mark is written;
 | `xld` | Lydian | Lydian alphabet, transliteration | Gusmani 1964 and later | Eichner 1986, else first (assumption) | no |
 | `xlc` | Lycian | Lycian alphabet, transliteration | Melchert 2004 | not written | no |
 | `xtg` | Gaulish | Latin letters, transliteration | Lambert 2003, Delamarre 2003 | not written | no |
-| `peo` | Old Persian | transcription; cuneiform for 36 words, else sign by sign | Kent 1953, Skjærvø | heavy penult, else antepenult (assumption) | no |
+| `peo` | Old Persian | transcription; cuneiform for 37 words, else sign by sign | Kent 1953, Skjærvø | heavy penult, else antepenult (assumption) | no |
 | `ae` | Avestan | Avestan script, transliteration | Hoffmann and Forssman 2004 | not written | no |
 | `pal` | Middle Persian | MacKenzie's transcription | MacKenzie 1971 | last syllable | yes |
 | `xbc` | Bactrian | Greek script with ϸ | Gholami 2010, Sims-Williams | not written | no |
@@ -52,8 +52,9 @@ are indications, not scores (`status = indicative`). Word accuracy / phone error
 | `map-pro` | 74.3% / 6.3% (140) | 92.9% / 1.7% | 75.0% / 7.6% (32) | 90.6% / 3.8% | reconstructions; palatals in another notation |
 | `gmy` | 1.8% / 50.4% (57) | 91.2% / 7.2% | 0.0% / 55.0% (18) | 83.3% / 12.5% | the sign list with vowel length left open, no words |
 
-The lists of the other languages have 1 to 14 entries. They were read, not scored: they agree with the files for Tocharian B (4 of 4 seen), and
-for Old Persian, Proto-Norse and Classic Maya up to vowel length and notation.
+The lists of the other languages have 1 to 14 entries. They were read, not scored: Tocharian B agrees (4 of 4 seen), Proto-Norse and
+Classic Maya agree up to vowel length and notation; the Sogdian, Oscan and Middle Persian ones are mostly in scripts or
+transliterations the files do not read.
 
 Transliterations: determinatives (`{d}`, raised letters) and sign indices (`e₂`, `e2`) are silent, hyphens between signs join them,
 editorial brackets are ignored. Cuneiform signs themselves are not read (except Old Persian).
