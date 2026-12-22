@@ -1,0 +1,163 @@
+// Moksha, standard (Central dialect), Cyrillic, phonemic. Softness is written on the dentals only: labials, velars and
+// ш ж are allophonically soft before front vowels. о and е outside the first syllable are [ə], final е is [æ].
+// The reduced vowel of an initial cluster (кргапарь) is not written and is restored here.
+// Sources: Wikipedia "Moksha language" (after Raun 1988, Feoktistov, Aasmäe), Chan, Numeral Systems (number words).
+name = Moksha
+script = Cyrl
+gold = mdf_cyrl_broad
+decimal = запятой
+minus = минус
+
+[classes]
+v = а е ё и о у ы э ю я
+c = б в г д ж з й к л м н п р с т ф х ц ч ш щ ь
+s = е ё и ю я ь
+N = ɑ æ e i ɨ o u ə e̞ o̞
+D = t d s z n l r t͡s l̥ r̥
+S2 = tʲ dʲ sʲ zʲ
+S = tʲ dʲ sʲ zʲ nʲ lʲ rʲ t͡sʲ l̥ʲ r̥ʲ
+H = {D} p b k ɡ f v m ŋ x ʃ ʒ
+C = {D} {S} p b k ɡ f v m ŋ ʃ ʒ x ç j t͡ɕ d͡ʒ ɕ tː dː sː zː nː lː rː kː pː tʲː sʲː nʲː lʲː mː
+
+[pre]
+// initial clusters with a liquid or nasal inside: врьгаз, кржа, плманжа, рдаз
+0 > ъ / #[бвгдзкпстфш]_[рлмн]ь?{c}
+0 > ъ / #[рлмн]_[бвгдзкпт] | #б_с{c}
+
+[map]
+а > ɑ
+б > b
+в > v
+г > ɡ
+д > d
+д > dʲ / _{s}
+дд > dː
+е > e
+е > j e / #_ | {v}_ | [ъь]_
+ё > o
+ё > j o / #_ | {v}_ | [ъь]_
+ж > ʒ
+ж > d͡ʒ / н_ | нь_
+з > z
+з > zʲ / _{s}
+и > i
+и > j i / ь_
+й > j
+йх > ç
+к > k
+кк > kː
+л > l
+л > lʲ / _{s}
+лл > lː
+лл > lʲː / _{s}
+лх > l̥
+лх > l̥ʲ / _{s}
+льх > l̥ʲ
+м > m
+мм > mː
+н > n
+н > nʲ / _{s}
+н > ŋ / _[кг]
+нн > nː
+нн > nʲː / _{s}
+о > o
+п > p
+р > r
+р > rʲ / _{s}
+рр > rː
+рх > r̥
+рх > r̥ʲ / _{s}
+рьх > r̥ʲ
+с > s
+с > sʲ / _{s}
+сс > sː
+сс > sʲː / _{s}
+т > t
+т > tʲ / _{s}
+тт > tː
+тт > tʲː / _{s}
+тть > tʲː
+у > u
+ф > f
+х > x
+ц > t͡s
+ц > t͡sʲ / _{s}
+ч > t͡ɕ
+ш > ʃ
+щ > ɕ t͡ɕ
+ъ > ə
+ъ > 0 / {c}_[еёюя]
+ы > ɨ
+ь > 0
+э > e
+ю > u
+ю > j u / #_ | {v}_ | [ъь]_
+я > æ
+я > j æ / #_ | {v}_ | [ъь]_
+
+[post]
+// я is a front vowel at the end of the word, before a soft consonant and when the next vowel is front
+æ > ɑ / _{H}{C}*[ɑouəɨ] | _{H}+#
+// assimilation of softness between dentals
+[tdsz] << {S2} / _(tʲ|dʲ|sʲ|zʲ|t͡sʲ)
+n > nʲ / _(tʲ|dʲ|sʲ|zʲ|t͡sʲ|t͡ɕ|d͡ʒ)
+// vowels outside the first syllable
+e > æ / {N}{C}*_#
+// the second part of a numeral keeps its vowel: кемголмува, колмогемонь
+o > o̞ / #kemɡ_
+e > e̞ / #kev_ | ɡ_monʲ#
+o > ə / {N}{C}*_
+e > ə / {N}{C}*_
+o̞ > o
+e̞ > e
+ɑ > ə / {N}{C}*{N}{C}+_#
+
+[stress]
+// the first non-high vowel; a word of high vowels only on the first syllable
+first [ɑæeo]
+initial
+
+[clitics]
+и да но аф а
+
+[num]
+0: ноль
+1: фкя
+2: кафта
+3: колма
+4: ниле
+5: вете
+6: кота
+7: сисем
+8: кафкса
+9: вейхкса
+10: кемонь
+11: кефкие
+12: кемгафтува
+13: кемголмува
+14: кемнилие
+15: кеветие
+16: кемготува
+17: кемзисемге
+18: кемгафксува
+19: кевейхксые
+20: комсь[ >>]
+30: колмогемонь[ >>]
+40: нильгемонь[ >>]
+50: ведьгемонь[ >>]
+60: кодгемонь[ >>]
+70: сизьгемонь[ >>]
+80: кафксогемонь[ >>]
+90: вейхксогемонь[ >>]
+100: сяда[ >>]
+200: << сятт[ >>]
+1000: тёжянь[ >>]
+2000: << тёжятть[ >>]
+1000000: миллион[ >>]
+2000000: << миллион[ >>]
+
+[symbols]
+% = процент
+& = и
++ = плюс
+€ = евро

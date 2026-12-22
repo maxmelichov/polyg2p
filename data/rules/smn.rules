@@ -1,0 +1,142 @@
+// Inari Sámi, official spelling of 1996. á and ä are both [æ] as in the language of today, b d g are voiced, z and ž are the
+// voiced affricates. Not in the spelling: half-long vowels and consonants, short and long diphthongs.
+// Feet: in a word with an odd number of syllables the last two make a foot, so the last syllable but one is stressed too.
+// Sources: Wikipedia "Inari Sámi language", Wiktionary number list, Chan, Numeral Systems (number words).
+name = Inari Sámi
+script = Latn
+status = unmeasured
+minus = miinus
+
+[classes]
+v = a â á ä e i o u y å ö
+N = ɑ ɑː ə əː æ æː e eː i iː o oː u uː y yː ø øː
+C = p t k b d ɡ t͡s t͡ʃ d͡z d͡ʒ f s ʃ h v ð j l r m n ɲ ŋ ʎ pː tː kː bː dː ɡː t͡sː t͡ʃː d͡zː d͡ʒː fː sː ʃː hː vː ðː jː lː rː mː nː ɲː ŋː i̯ u̯ y̯
+
+[pre]
+q > k
+w > v
+x > ks
+
+[map]
+a > ɑ
+aa > ɑː
+â > ə
+á > æ
+áá > æː
+ä > æ
+ää > æː
+e > e
+ee > eː
+i > i
+ii > iː
+i > i̯ / _(e|ä|á|â)
+i > j / {v}_
+o > o
+oo > oː
+u > u
+uu > uː
+u > u̯ / _(o|á|a|ä)
+y > y
+yy > yː
+y > y̯ / _(e|ö|o)
+å > oː
+ö > ø
+öö > øː
+b > b
+bb > bː
+c > t͡s
+cc > t͡sː
+č > t͡ʃ
+čč > t͡ʃː
+d > d
+dd > dː
+đ > ð
+đđ > ðː
+f > f
+ff > fː
+g > ɡ
+gg > ɡː
+h > h
+hh > hː
+j > j
+jj > jː
+k > k
+kk > kː
+l > l
+ll > lː
+lj > ʎ
+llj > ʎː
+m > m
+mm > mː
+n > n
+nn > nː
+nj > ɲ
+nnj > ɲː
+n > ŋ / _[kg]
+ŋ > ŋ
+ŋŋ > ŋː
+p > p
+pp > pː
+r > r
+rr > rː
+s > s
+ss > sː
+š > ʃ
+šš > ʃː
+t > t
+tt > tː
+v > v
+vv > vː
+z > d͡z
+zz > d͡zː
+ž > d͡ʒ
+žž > d͡ʒː
+
+[stress]
+initial
+
+[final]
+{N} > ˌ{N} / #{C}*ˈ{N}{C}*_{C}*{N}#
+{N} > ˌ{N} / #{C}*ˈ{N}{C}*{N}{C}*{N}{C}*_{C}*{N}#
+{N} > ˌ{N} / #{C}*ˈ{N}{C}*{N}{C}*_{C}*{N} | #{C}*ˈ{N}{C}*{N}{C}*_{C}*ˌ{N}
+{N} > ˌ{N} / ˌ{N}{C}*{N}{C}*_{C}*{N}
+
+[num]
+0: nolla
+1: ohtâ
+2: kyehti
+3: kulmâ
+4: nelji
+5: vittâ
+6: kuttâ
+7: čiččâm
+8: käävci
+9: oovce
+11: ohtnubáloh
+12: kyehtnubáloh
+13: kulmânubáloh
+14: neljinubáloh
+15: vittnubáloh
+16: kuttnubáloh
+17: čiččâmnubáloh
+18: käävcinubáloh
+19: oovcenubáloh
+10: love
+20: kyehtlov[->>]
+30: kulmâlov[->>]
+40: neljilov[->>]
+50: vittlov[->>]
+60: kuttlov[->>]
+70: čiččâmlov[->>]
+80: kähcilov[->>]
+90: ohcelov[->>]
+100: čyeti[ >>]
+200: <<-čyeti[ >>]
+1000: tuhhát[ >>]
+2000: <<-tuhhát[ >>]
+1000000: miljovn[ >>]
+2000000: << miljovn[ >>]
+
+[symbols]
++ = plus
+€ = euro

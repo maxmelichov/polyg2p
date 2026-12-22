@@ -1,0 +1,130 @@
+// South Sámi, northern dialect values, standard spelling of 1978. b d g are voiceless [p t k], p t k are aspirated at the start
+// of a word; -dh of the infinitive is [t]. i for [ɨ] is only written ï in careful texts.
+// Sources: Wikipedia "Southern Sámi" (letter values), J. Ylikoski 2017 (-dh), Wiktionary number list and Chan, Numeral Systems
+// (number words).
+name = South Sámi
+script = Latn
+status = unmeasured
+minus = minus
+
+[classes]
+v = a e i ï o u y å æ ä ø ö
+c = b d f g h j k l m n p r s t v
+N = ɑ ɑː aː e eː æ i ɨ ʉ u o oː y ø øː a
+G = o̯ e̯ æ̯ ɑ̯
+C = p t k pʰ tʰ kʰ f s ʃ h v j l r m n ɲ ŋ t͡s t͡ʃ pː tː kː fː sː ʃː vː jː lː rː mː nː ɲː ŋː
+
+[pre]
+ä > æ
+ö > ø
+q > k
+w > v
+x > ks
+c > s
+z > s
+
+[map]
+a > ɑ
+aa > ɑː
+ae > aː
+e > e
+ee > eː
+i > i
+i > j / {v}_
+ii > i
+ï > ɨ
+ïe > ɨ e̯
+ie > i e̯
+o > u
+oe > u o̯
+u > ʉ
+ue > ʉ e̯
+ua > ʉ ɑ̯
+y > y
+yø > y o̯
+å > o
+åå > oː
+åe > o æ̯
+åa > o ɑ̯
+æ > æ
+ææ > æ
+ea > e æ̯
+ø > ø
+øø > o e̯
+b > p
+bb > pː
+d > t
+dd > tː
+dh > t / _#
+f > f
+ff > fː
+g > k
+gg > kː
+h > h
+j > j
+jj > jː
+k > k
+k > kʰ / #_~[lrnv]
+kk > kː
+l > l
+ll > lː
+m > m
+mm > mː
+n > n
+n > ŋ / _k
+nn > nː
+ng > ŋ
+nng > ŋː
+nj > ɲ
+nnj > ɲː
+p > p
+p > pʰ / #_~[lrn]
+pp > pː
+r > r
+rr > rː
+s > s
+ss > sː
+sj > ʃ
+ssj > ʃː
+t > t
+t > tʰ / #_~[lrnv]
+tt > tː
+tj > t͡ʃ
+ttj > t t͡ʃ
+ts > t͡s
+tts > t t͡s
+v > v
+vv > vː
+
+[stress]
+initial
+
+[final]
+// longer words: secondary stress on the last syllable but one
+{N} > ˌ{N} / #{C}*ˈ{N}{G}?{C}*{N}{G}?{C}*_{G}?{C}*{N}{G}?{C}*#
+{N} > ˌ{N} / #{C}*ˈ{N}{G}?{C}*{N}{G}?{C}*{N}{G}?{C}*_{G}?{C}*{N}{G}?{C}*#
+
+[num]
+0: nulle
+1: akte
+2: göökte
+3: golme
+4: njieljie
+5: vïjhte
+6: govhte
+7: tjïjhtje
+8: gaektsie
+9: uktsie
+10: luhkie
+11: luhkie>>
+20: <<-luhkie[->>]
+100: tjuetie[->>]
+200: <<-tjuetie[->>]
+1000: tåvsene[ >>]
+2000: << tåvsene[ >>]
+1000000: millijovne[ >>]
+2000000: << millijovne[ >>]
+
+[symbols]
++ = plus
+€ = euro

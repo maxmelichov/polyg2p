@@ -1,0 +1,161 @@
+// Karelian (Karelian Proper: North and South/Tver), Latin spelling of 2007. Voiced b d g z ž are read as written, so
+// Southern and Olonets words come out as well, but Olonets final vowels and gradation are not modelled.
+// Dentals are soft before front vowels; the spelling marks softness only elsewhere (apostrophe).
+// Sources: Wikipedia "Karelian language", Wiktionary number list and Chan, Numeral Systems (number words).
+name = Karelian
+script = Latn
+gold = krl_latn_broad
+decimal = pilkku
+minus = miinuš
+apostrophe = ʹ
+
+[classes]
+v = a e i o u y ä ö ü
+c = b c č d f g h j k l m n p r s š t v z ž x w q
+N = ɑ e i o u y æ ø ɑː eː iː oː uː yː æː øː
+F = e i y æ ø eː iː yː æː øː
+H = l n t d s z lː nː tː dː sː zː
+S = lʲ nʲ tʲ dʲ sʲ zʲ lʲː nʲː tʲː dʲː sʲː zʲː
+C = {H} {S} p b k ɡ m ŋ f ʋ ʃ ʒ x h r j t͡s t͡ʃ d͡ʒ i̯ u̯ y̯ e̯ o̯ ɑ̯ æ̯ ø̯ pː bː kː ɡː mː fː ʋː ʃː ʒː hː rː jː t͡sː t͡ʃː rʲ pʲ bʲ mʲ ʋʲ kʲ ɡʲ rʲː
+
+[pre]
+ü > y
+' > ʹ
+’ > ʹ
+
+[map]
+a > ɑ
+aa > ɑː
+b > b
+bb > bː
+c > t͡s
+cc > t͡sː
+č > t͡ʃ
+čč > t͡ʃː
+tč > t͡ʃː
+d > d
+dd > dː
+dž > d͡ʒ
+e > e
+ee > eː
+f > f
+ff > fː
+g > ɡ
+gg > ɡː
+h > h
+hh > hː
+i > i
+i > i̯ / {v}_
+ii > iː
+ie > i e̯
+iä > i æ̯
+ia > i ɑ̯
+j > j
+jj > jː
+k > k
+kk > kː
+l > l
+ll > lː
+m > m
+mm > mː
+n > n
+n > ŋ / _[kg]
+nn > nː
+o > o
+oo > oː
+p > p
+pp > pː
+q > k
+r > r
+rr > rː
+s > s
+ss > sː
+š > ʃ
+šš > ʃː
+t > t
+tt > tː
+ts > t͡s
+tts > t͡sː
+u > u
+u > u̯ / {v}_
+uu > uː
+uo > u o̯
+ua > u ɑ̯
+v > ʋ
+vv > ʋː
+w > ʋ
+x > k s
+y > y
+y > y̯ / [aeiouyäö]_
+yy > yː
+yö > y ø̯
+yä > y æ̯
+z > z
+zz > zː
+ž > ʒ
+žž > ʒː
+ä > æ
+ää > æː
+ö > ø
+öö > øː
+bʹ > bʲ
+dʹ > dʲ
+gʹ > ɡʲ
+kʹ > kʲ
+lʹ > lʲ
+llʹ > lʲː
+mʹ > mʲ
+nʹ > nʲ
+nnʹ > nʲː
+pʹ > pʲ
+rʹ > rʲ
+sʹ > sʲ
+ssʹ > sʲː
+tʹ > tʲ
+ttʹ > tʲː
+vʹ > ʋʲ
+zʹ > zʲ
+
+[post]
+{H} > {S} / _{F}
+{H} > {S} / _(tʲ|dʲ|tʲː)
+n > m / _(p|b|pː|m)
+l > lʲ / {F}[i̯y̯æ̯]?_{C}[iyæø]
+ʒ > ʃ / _(k|t|p|kː)
+z > s / _(k|t|p|kː)
+
+[stress]
+initial
+
+[final]
+{N} > ˌ{N} / ˈ{N}{C}*{N}{C}*_{C}*{N}
+
+[clitics]
+ta da i on ei ka
+
+[num]
+0: nolla
+1: yksi
+2: kakši
+3: kolme
+4: nellä
+5: viisi
+6: kuuši
+7: šeiččemen
+8: kahekšan
+9: yhekšän
+10: kymmenen
+11: >>toista
+20: <<kymmentä[ >>]
+100: šata[ >>]
+200: <<-šatua[ >>]
+1000: tuhat[ >>]
+2000: << tuhatta[ >>]
+1000000: miljona[ >>]
+2000000: << miljonua[ >>]
+
+[symbols]
+% = prosenttie
+& = ta
++ = plus
+€ = euruo

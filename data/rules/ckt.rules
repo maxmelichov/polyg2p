@@ -1,0 +1,80 @@
+// Chukchi, standard Cyrillic. л and ԓ are both [ɬ]; ъ, ʼ and ь after л ԓ ч before a vowel are the glottal stop; e is also written е
+// after consonants. Men's pronunciation (р stays [r]). Stress: the last syllable but one, moved left from a schwa.
+// No [num]: the count goes by twenties and ends at 400 (Dunn, in Chan). Sources: Wikipedia "Chukchi language" (after Dunn 1999).
+name = Chukchi
+script = Cyrl
+gold = wikt_ckt
+status = indicative
+apostrophe = ʼ
+
+[classes]
+v = а е ё и о у ы э ю я
+c = б в г д ж з й к ӄ л ԓ ԯ м н ӈ п р с т ф х ц ч ш щ
+N = a e i iː o u ə
+F = a e i iː o u
+C = p t k q b d ɡ ʔ m n ŋ w f v s z ʃ ʒ x ɣ ɬ r j t͡ɕ t͡s
+
+[pre]
+ԯ > ԓ
+к̕ > ӄ
+кʼ > ӄ / #_
+нʼ > ӈ / #_
+// a glottal stop is written after the vowel it comes before
+аʼ > ʼа / #_
+еʼ > ʼе / #_
+иʼ > ʼи / #_
+оʼ > ʼо / #_
+уʼ > ʼу / #_
+ыʼ > ʼы / #_
+эʼ > ʼэ / #_
+
+[map]
+а > a
+б > b
+в > w
+г > ɣ
+д > d
+е > e
+е > j e / #_ | {v}_ | [ъ]_
+ё > o
+ё > j o / #_ | {v}_ | [ъ]_
+ж > ʒ
+з > z
+и > i
+ии > iː
+й > j
+к > k
+ӄ > q
+л > ɬ
+ԓ > ɬ
+м > m
+н > n
+ӈ > ŋ
+о > o
+п > p
+р > r
+с > s
+т > t
+у > u
+ф > f
+х > x
+ц > t͡s
+ч > t͡ɕ
+ш > ʃ
+щ > ʃ
+ъ > ʔ
+ъ > 0 / _[еёюя]
+ы > ə
+ь > 0
+ь > ʔ / _{v}
+э > e
+ю > u
+ю > j u / #_ | {v}_ | [ъ]_
+я > a
+я > j a / #_ | {v}_ | [ъ]_
+ʼ > ʔ
+
+[stress]
+penult {F}
+last {F} / _{C}*{N}{C}*{N}
+penult

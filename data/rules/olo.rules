@@ -1,0 +1,47 @@
+// Livvi (Olonets Karelian), Latin spelling of 2007. Letters as in Karelian (krl.rules). Here s and z are plain [s z], the final u of
+// most stems stays, and softness does not spread over a cluster (aste, huondes).
+// Sources: Wikipedia "Livvi-Karelian language", Chan, Numeral Systems (I. Pekkanen, 2007; number words).
+name = Livvi
+script = Latn
+include = krl
+gold = wikt_olo
+decimal = pilku
+minus = miinus
+apostrophe = ʹ
+
+
+
+[post]
+// soft s n l before a soft stop go back to hard
+sʲ > s / _(tʲ|dʲ)
+nʲ > n / _(tʲ|dʲ)
+lʲ > l / _(tʲ|dʲ)
+zʲ > z / _(tʲ|dʲ)
+// s and n are hard at the start of a word, n also in the ending -ine
+sʲ > s / #_
+nʲ > n / #_~ɑ | i̯_e#
+r > rʲ / _[iæ]
+
+[stress]
+initial
+
+[num]
+0: nol
+1: yksi
+2: kaksi
+3: kolme
+4: nelli
+5: viizi
+6: kuuzi
+7: seiččie
+8: kaheksa
+9: yheksä
+10: kymmene
+11: >>tostu
+20: <<kymmen[ >>]
+100: sada[ >>]
+200: <<sadua[ >>]
+1000: tuhat[ >>]
+2000: << tuhattu[ >>]
+1000000: miljonu[ >>]
+2000000: << miljonua[ >>]
