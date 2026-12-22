@@ -90,6 +90,9 @@ pub mod te;
 pub mod kn;
 pub mod ml;
 pub mod si;
+pub mod yue;
+pub mod zh;
+mod zh_text;
 
 
 use std::path::{Path, PathBuf};
@@ -105,6 +108,12 @@ pub enum Lang {
     En,
     /// Japanese (needs the `ja-dic/` dictionary of the data pack; see `ja.rs`)
     Ja,
+    /// Mandarin (needs `zh.lex` of the data directory; see `zh.rs`); simplified and traditional characters
+    Zh,
+    /// Mandarin with the readings of Taiwan
+    ZhTw,
+    /// Cantonese (needs `yue.lex`; see `yue.rs`)
+    Yue,
     Es,
     It,
     De,
@@ -298,6 +307,9 @@ impl Lang {
             "si" | "sin" => Some(Lang::Si),
             "ko" | "kor" => Some(Lang::Ko),
             "ja" | "jpn" | "ja-jp" | "ja_jp" => Some(Lang::Ja),
+            "zh" | "cmn" | "zho" | "chi" | "zh-cn" | "zh_cn" | "zh-hans" | "zh-hant" | "zh-sg" | "cmn-hans" | "cmn-hant" => Some(Lang::Zh),
+            "zh-tw" | "zh_tw" | "cmn-tw" => Some(Lang::ZhTw),
+            "yue" | "zh-hk" | "zh_hk" | "zh-yue" | "zh-mo" | "yue-hk" | "yue-hant" | "yue-hans" => Some(Lang::Yue),
             "vi" | "vie" => Some(Lang::Vi),
             "ka" | "kat" => Some(Lang::Ka),
             "hy" | "hye" => Some(Lang::Hy),
@@ -351,6 +363,7 @@ impl Lang {
     pub fn base(self) -> Lang {
         match self {
             Lang::EsLa => Lang::Es,
+            Lang::ZhTw => Lang::Zh,
             l if l.accent().is_some() => Lang::En,
             l => l,
         }
@@ -372,7 +385,7 @@ impl Lang {
     }
 
     /// Every language code the crate knows, in a stable order.
-    pub const ALL: &[Lang] = &[Lang::En, Lang::EnGb, Lang::EnAu, Lang::EnNz, Lang::EnIn, Lang::EnSc, Lang::EnIe, Lang::EnCa, Lang::Es, Lang::EsLa, Lang::It, Lang::De, Lang::Ru, Lang::Fr, Lang::Pt, Lang::Pl, Lang::Uk, Lang::Tr, Lang::Nl, Lang::Cs, Lang::El, Lang::Ro, Lang::Hu, Lang::Fi, Lang::Sv, Lang::Id, Lang::Ca, Lang::Ar, Lang::ArLev, Lang::ArLb, Lang::ArSy, Lang::ArJo, Lang::ArPs, Lang::ArPsRural, Lang::ArEg, Lang::ArSaid, Lang::ArGulf, Lang::ArNajd, Lang::ArHijz, Lang::ArBh, Lang::ArOm, Lang::ArBdw, Lang::ArIq, Lang::ArYe, Lang::ArSd, Lang::ArMa, Lang::ArDz, Lang::ArTn, Lang::ArLy, Lang::Am, Lang::Bg, Lang::Da, Lang::Et, Lang::Hr, Lang::Lt, Lang::Lv, Lang::Sk, Lang::Sl, Lang::Ti, Lang::Sw, Lang::Ha, Lang::Zu, Lang::Xh, Lang::Af, Lang::Rw, Lang::Sn, Lang::Om, Lang::Hi, Lang::Mr, Lang::Ne, Lang::Bn, Lang::Pa, Lang::Gu, Lang::Ta, Lang::Te, Lang::Kn, Lang::Ml, Lang::Si, Lang::Ko, Lang::Lb, Lang::Be, Lang::Mn, Lang::La, Lang::Eo, Lang::Ms, Lang::Tl, Lang::Sq, Lang::Az, Lang::Uz, Lang::Kk, Lang::Hy, Lang::Ka, Lang::Vi, Lang::Ja];
+    pub const ALL: &[Lang] = &[Lang::En, Lang::EnGb, Lang::EnAu, Lang::EnNz, Lang::EnIn, Lang::EnSc, Lang::EnIe, Lang::EnCa, Lang::Es, Lang::EsLa, Lang::It, Lang::De, Lang::Ru, Lang::Fr, Lang::Pt, Lang::Pl, Lang::Uk, Lang::Tr, Lang::Nl, Lang::Cs, Lang::El, Lang::Ro, Lang::Hu, Lang::Fi, Lang::Sv, Lang::Id, Lang::Ca, Lang::Ar, Lang::ArLev, Lang::ArLb, Lang::ArSy, Lang::ArJo, Lang::ArPs, Lang::ArPsRural, Lang::ArEg, Lang::ArSaid, Lang::ArGulf, Lang::ArNajd, Lang::ArHijz, Lang::ArBh, Lang::ArOm, Lang::ArBdw, Lang::ArIq, Lang::ArYe, Lang::ArSd, Lang::ArMa, Lang::ArDz, Lang::ArTn, Lang::ArLy, Lang::Am, Lang::Bg, Lang::Da, Lang::Et, Lang::Hr, Lang::Lt, Lang::Lv, Lang::Sk, Lang::Sl, Lang::Ti, Lang::Sw, Lang::Ha, Lang::Zu, Lang::Xh, Lang::Af, Lang::Rw, Lang::Sn, Lang::Om, Lang::Hi, Lang::Mr, Lang::Ne, Lang::Bn, Lang::Pa, Lang::Gu, Lang::Ta, Lang::Te, Lang::Kn, Lang::Ml, Lang::Si, Lang::Ko, Lang::Lb, Lang::Be, Lang::Mn, Lang::La, Lang::Eo, Lang::Ms, Lang::Tl, Lang::Sq, Lang::Az, Lang::Uz, Lang::Kk, Lang::Hy, Lang::Ka, Lang::Vi, Lang::Ja, Lang::Zh, Lang::ZhTw, Lang::Yue];
 
     pub fn code(self) -> &'static str {
         match self {
@@ -470,6 +483,9 @@ impl Lang {
             Lang::Vi => "vi",
             Lang::Ko => "ko",
             Lang::Ja => "ja",
+            Lang::Zh => "zh",
+            Lang::ZhTw => "zh-tw",
+            Lang::Yue => "yue",
         }
     }
 
@@ -572,7 +588,7 @@ impl Lang {
             Lang::Ka => ka::IMPLEMENTED,
             Lang::Vi => vi::IMPLEMENTED,
             Lang::Ko => ko::IMPLEMENTED,
-            Lang::Ja => true,
+            Lang::Ja | Lang::Zh | Lang::ZhTw | Lang::Yue => true,
         }
     }
 }
@@ -605,6 +621,8 @@ pub struct G2p {
     poly: [OnceLock<Option<polyphone::Polyphone>>; 3],
     am: OnceLock<am::Gem>,
     ja: OnceLock<Result<ja::Japanese, String>>,
+    zh: OnceLock<Result<zh::Chinese, String>>,
+    yue: OnceLock<Result<yue::Cantonese, String>>,
     /// optional Arabic diacritization taggers: MSA (`ar-msa.g2p`), Levantine (`ar-lev.g2p`) and the
     /// variety-conditioned one (`ar-dialect.g2p`, FiLM over the variety tree)
     ar: [OnceLock<Option<tagger::Tagger>>; 3],
@@ -633,6 +651,14 @@ fn mid_word_quote(text: &str) -> String {
 /// wording `phonemize` reads. Text the pass changes may come back with single spaces where the
 /// input had runs of them; text it does not change is returned as given.
 pub fn text_pass(text: &str, lang: Lang) -> String {
+    if let Some(v) = match lang {
+        Lang::Zh => Some(zh_text::Variety::Zh),
+        Lang::ZhTw => Some(zh_text::Variety::Tw),
+        Lang::Yue => Some(zh_text::Variety::Yue),
+        _ => None,
+    } {
+        return zh_text::normalize(text, v);
+    }
     let pre = norm::prenormalize(text, lang);
     let t = pre.as_deref().unwrap_or(text);
     let t = text::spell_minus(t, lang);
@@ -650,7 +676,7 @@ impl G2p {
     /// Without it, each language falls back to its built-in resources and rules.
     pub fn new(data_dir: Option<&Path>) -> Self {
         let _ = DATA_DIR.set(data_dir.map(|p| p.to_path_buf()));
-        G2p { data_dir: data_dir.map(|p| p.to_path_buf()), en: OnceLock::new(), de: OnceLock::new(), it: OnceLock::new(), ru: OnceLock::new(), poly: [OnceLock::new(), OnceLock::new(), OnceLock::new()], am: OnceLock::new(), ja: OnceLock::new(), ar: [OnceLock::new(), OnceLock::new(), OnceLock::new()], ar_lex: OnceLock::new(), dropped: Default::default() }
+        G2p { data_dir: data_dir.map(|p| p.to_path_buf()), en: OnceLock::new(), de: OnceLock::new(), it: OnceLock::new(), ru: OnceLock::new(), poly: [OnceLock::new(), OnceLock::new(), OnceLock::new()], am: OnceLock::new(), ja: OnceLock::new(), zh: OnceLock::new(), yue: OnceLock::new(), ar: [OnceLock::new(), OnceLock::new(), OnceLock::new()], ar_lex: OnceLock::new(), dropped: Default::default() }
     }
 
     fn file(&self, name: &str) -> Option<PathBuf> {
@@ -754,6 +780,29 @@ impl G2p {
             .map_err(String::as_str)
     }
 
+    /// The Mandarin engine, or why it could not be loaded (`zh.lex` of the data directory).
+    pub fn mandarin_status(&self) -> Result<&zh::Chinese, &str> {
+        let load = || self.data_dir.as_deref().map_or(Err("no data directory: Mandarin reads <data>/zh.lex".to_string()), zh::Chinese::load);
+        self.zh.get_or_init(load).as_ref().map_err(String::as_str)
+    }
+
+    /// The Cantonese engine, or why it could not be loaded (`yue.lex` of the data directory).
+    pub fn cantonese_status(&self) -> Result<&yue::Cantonese, &str> {
+        let load = || self.data_dir.as_deref().map_or(Err("no data directory: Cantonese reads <data>/yue.lex".to_string()), yue::Cantonese::load);
+        self.yue.get_or_init(load).as_ref().map_err(String::as_str)
+    }
+
+    /// Why `lang` cannot be read with this data directory: the dictionary of a language that has no rules without
+    /// one (Japanese, Chinese). `phonemize` returns an empty string then, so callers check this first.
+    pub fn missing_data(&self, lang: Lang) -> Option<String> {
+        match lang {
+            Lang::Ja => self.japanese_status().err().map(|why| format!("Japanese needs the Open JTalk dictionary as ja-dic/ in the data directory: {why}")),
+            Lang::Zh | Lang::ZhTw => self.mandarin_status().err().map(|why| format!("Mandarin needs zh.lex in the data directory: {why}")),
+            Lang::Yue => self.cantonese_status().err().map(|why| format!("Cantonese needs yue.lex in the data directory: {why}")),
+            _ => None,
+        }
+    }
+
     /// Optional Amharic gemination layer (empty without its table).
     pub fn amharic(&self) -> &am::Gem {
         self.am.get_or_init(|| am::Gem::load(self.data_dir.as_deref()))
@@ -771,6 +820,15 @@ impl G2p {
             if let Some(out) = self.phonemize_with_tags(text, lang) {
                 return out;
             }
+        }
+        if matches!(lang, Lang::Zh | Lang::ZhTw | Lang::Yue) {
+            // whole sentences: words, readings, tone sandhi (zh.rs, yue.rs). Empty without the lexicon (`missing_data`)
+            let en = |s: &str| self.phonemize(s, Lang::En);
+            let text = text_pass(text, lang);
+            return match lang {
+                Lang::Yue => self.cantonese_status().map_or(String::new(), |y| y.phonemize(&text, &en)),
+                _ => self.mandarin_status().map_or(String::new(), |z| z.phonemize(&text, lang == Lang::ZhTw, &en)),
+            };
         }
         if lang == Lang::Ja {
             // whole sentences: morphological analysis, then accent phrases (ja.rs). Empty without the dictionary:
@@ -1094,8 +1152,8 @@ impl G2p {
             Lang::Ka => ka::join(&mut outs),
             Lang::Vi => vi::join(&mut outs),
             Lang::Ko => ko::join(&mut outs),
-            // Japanese does not use the word pipeline (see `phonemize`)
-            Lang::Ja => {}
+            // Japanese and Chinese do not use the word pipeline (see `phonemize`)
+            Lang::Ja | Lang::Zh | Lang::ZhTw | Lang::Yue => {}
         }
         outs
     }
@@ -1547,7 +1605,7 @@ impl G2p {
                 Lang::Ka => ka::word(&lw),
                 Lang::Vi => vi::word(&lw),
                 Lang::Ko => ko::word(&lw),
-                Lang::Ja => String::new(),
+                Lang::Ja | Lang::Zh | Lang::ZhTw | Lang::Yue => String::new(),
             }
     }
 
@@ -1637,7 +1695,7 @@ impl G2p {
         // letters of other Latin alphabets that this language's rules do not read keep their base letter
         let folded;
         let w = match lang.base() {
-            Lang::En | Lang::Ja | Lang::Ru | Lang::Uk | Lang::El | Lang::Ar | Lang::Bg => w,
+            Lang::En | Lang::Ja | Lang::Zh | Lang::Yue | Lang::Ru | Lang::Uk | Lang::El | Lang::Ar | Lang::Bg => w,
             l if l.is_non_latin() || !l.implemented() => w,
             // a lone letter the language has a name for (de ç, it ß, es ß) is spelled below, not folded
             _ if w.chars().count() == 1 && matches!(lang, Lang::Es | Lang::It | Lang::De | Lang::Pt | Lang::Fr) && spell::spell(w, lang).is_some_and(|s| !s.is_empty()) => w,
@@ -1785,7 +1843,7 @@ fn script_of(l: Lang) -> u8 {
         Lang::Kn => 13,
         Lang::Ml => 14,
         Lang::Si => 15,
-        Lang::Ja => 16,
+        Lang::Ja | Lang::Zh | Lang::ZhTw | Lang::Yue => 16,
         Lang::Ar => 17,
         _ => 0,
     }

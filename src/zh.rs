@@ -24,8 +24,8 @@ pub struct Syl {
     pub tone: u8,
 }
 
-/// Toneless spelling of the 儿 that only colours the syllable before it.
-const ERHUA: &str = "r";
+/// Simplified characters that are written in traditional text as well (里, 后, 台, 只, informal 个, 体).
+const IN_BOTH: &str = "里后台只干几斗谷面松丑冬范余云征舍采虫别制表卜布才冲出淀吊恶复杆合回伙获饥家姜借尽巨卷克夸困累历帘了蒙弥蔑辟千签秋曲洒涂系咸向胡須须旋叶佣涌于郁欲愿岳占折致钟周朱注准仆朴凶症志着板岩吃床仿奸杰戚群泄锈腌扎灶庄凄厘胜叹荐据听声体当点旧属庙双乱无号个万与";
 
 struct Entry {
     cost: u16,
@@ -41,9 +41,25 @@ pub struct Chinese {
     poly: HashMap<char, Vec<Syl>>,
     /// traditional character -> simplified, and its own readings when they are fewer
     trad: HashMap<char, (char, Vec<Syl>)>,
+    /// characters that only simplified text has (们, 说)
+    simp_only: std::collections::HashSet<char>,
     words: HashMap<Box<str>, Entry>,
+    /// Taiwan: character and mainland reading -> reading, and the words this does not cover
+    tw: HashMap<(char, Syl), Syl>,
+    tw_words: HashMap<Box<str>, Box<[Syl]>>,
+    /// context weights of one-character words with several readings (tools/train_zh_ctx.py)
+    ctx: HashMap<char, Context>,
     max_len: usize,
     er: u16,
+    /// Mandarin (erhua); the Cantonese lexicon uses the same tables
+    mandarin: bool,
+}
+
+/// The readings of a character with their bias, and the weight each context feature gives them.
+#[derive(Default)]
+struct Context {
+    bias: Vec<(Syl, i32)>,
+    weight: HashMap<Box<str>, Vec<(usize, i32)>>,
 }
 
 /// A segmented word with its readings.
@@ -54,6 +70,8 @@ pub struct Word {
     pub syl: Vec<Syl>,
     /// tones after sandhi (6 = the half third tone never appears here: it is a matter of writing)
     pub surface: Vec<u8>,
+    /// the traditional form leaves one reading (隻 is only zhi1)
+    fixed: bool,
 }
 
 /// A piece of a sentence.
@@ -83,21 +101,30 @@ fn is_number_char(c: char) -> bool {
 impl Chinese {
     /// Opens `zh.lex` in `dir`; the error names the file.
     pub fn load(dir: &Path) -> Result<Chinese, String> {
-        let p = dir.join("zh.lex");
-        let t = std::fs::read_to_string(&p).map_err(|e| format!("{}: {e}", p.display()))?;
-        Self::parse(&t).ok_or_else(|| format!("{}: not a Mandarin lexicon", p.display()))
+        Self::open(&dir.join("zh.lex"), true)
     }
 
-    pub fn parse(text: &str) -> Option<Chinese> {
+    pub(crate) fn open(p: &Path, mandarin: bool) -> Result<Chinese, String> {
+        let t = std::fs::read_to_string(p).map_err(|e| format!("{}: {e}", p.display()))?;
+        Self::parse(&t, mandarin).ok_or_else(|| format!("{}: not a polyg2p Chinese lexicon", p.display()))
+    }
+
+    /// Reads the text of a lexicon file (tools/build_zh.py, tools/build_yue.py).
+    pub fn parse(text: &str, mandarin: bool) -> Option<Chinese> {
         let mut z = Chinese {
             base: Vec::new(),
             id: HashMap::new(),
             default: HashMap::new(),
             poly: HashMap::new(),
             trad: HashMap::new(),
+            simp_only: Default::default(),
             words: HashMap::with_capacity(140_000),
+            tw: HashMap::new(),
+            tw_words: HashMap::new(),
+            ctx: HashMap::new(),
             max_len: 1,
             er: 0,
+            mandarin,
         };
         z.er = z.intern("r5")?.base;
         let mut section = "";
@@ -131,6 +158,33 @@ impl Chinese {
                     };
                     z.trad.insert(t, (s, own));
                 }
+                "[tw]" => {
+                    let r = f.next()?.split(' ').map(|s| z.intern(s)).collect::<Option<Vec<_>>>()?;
+                    match (a.chars().next()?, a.chars().count(), &r[..]) {
+                        (c, 1, &[from, to]) => {
+                            z.tw.insert((c, from), to);
+                        }
+                        (_, n, r) if n == r.len() => {
+                            z.tw_words.insert(a.into(), r.into());
+                        }
+                        _ => return None,
+                    }
+                }
+                "[ctx]" => {
+                    let m = z.intern(f.next()?).map(|r| (a.chars().next(), r))?;
+                    let e = z.ctx.entry(m.0?).or_default();
+                    let k = e.bias.len();
+                    e.bias.push((m.1, 0));
+                    for x in f.next()?.split(' ') {
+                        let (name, v) = x.rsplit_once('=')?;
+                        let v = v.parse().ok()?;
+                        if name.is_empty() {
+                            e.bias[k].1 = v;
+                        } else {
+                            e.weight.entry(name.into()).or_default().push((k, v));
+                        }
+                    }
+                }
                 "[single]" | "[words]" => {
                     let cost = f.next()?.parse().ok()?;
                     let syl = match f.next() {
@@ -147,6 +201,8 @@ impl Chinese {
                 _ => return None,
             }
         }
+        // a simplified form without an entry of its own does not occur in traditional text
+        z.simp_only = z.trad.iter().filter(|(t, s)| **t != s.0 && !IN_BOTH.contains(s.0)).map(|(_, s)| s.0).collect();
         (!z.default.is_empty()).then_some(z)
     }
 
@@ -250,19 +306,27 @@ impl Chinese {
     }
 
     /// Words and readings (before sandhi) of a run of Han characters.
-    fn read(&self, run: &[char]) -> Vec<Word> {
-        let simp: Vec<char> = run.iter().map(|&c| self.simplify(c)).collect();
+    /// `trad`: the text is in traditional characters, so a character that is its own simplified form has only the
+    /// readings of that form (只 is not 隻, 干 is not 幹).
+    fn read(&self, run: &[char], trad: bool) -> Vec<Word> {
+        let mut simp: Vec<char> = run.iter().map(|&c| self.simplify(c)).collect();
         let mut out: Vec<Word> = Vec::new();
         for (a, b) in self.segment(&simp) {
+            // the particle 着 is 著 in traditional text; the compounds of both are in the lexicon
+            if trad && a > 0 && simp[a..b] == ['著'] {
+                simp[a] = '着';
+            }
             let r = self.lookup(&simp[a..b]);
+            let mut fixed = false;
             let (mut chars, mut syl) = (Vec::new(), Vec::new());
             for (k, s) in r.into_iter().enumerate() {
                 let Some(mut s) = s else { continue };
                 // a traditional character with fewer readings than its simplified form keeps to its own
-                if let Some((_, own)) = self.trad.get(&run[a + k]) {
-                    if !own.is_empty() && s.tone != 5 && !own.contains(&s) {
+                if let Some((t, own)) = self.trad.get(&run[a + k]) {
+                    if (trad || *t != run[a + k]) && !own.is_empty() && s.tone != 5 && !own.contains(&s) {
                         s = own[0];
                     }
+                    fixed |= *t != run[a + k] && own.len() == 1;
                 }
                 chars.push(simp[a + k]);
                 syl.push(s);
@@ -271,14 +335,14 @@ impl Chinese {
                 continue;
             }
             // 儿 after a word that does not list it is erhua: 花 儿, 味 儿
-            if chars == ['儿'] && syl.len() == 1 {
+            if self.mandarin && chars == ['儿'] {
                 if let Some(p) = out.last_mut() {
                     p.chars.push('儿');
                     p.syl.push(Syl { base: self.er, tone: 5 });
                     continue;
                 }
             }
-            out.push(Word { chars, surface: Vec::new(), syl });
+            out.push(Word { chars, surface: Vec::new(), syl, fixed });
         }
         out
     }
@@ -288,6 +352,7 @@ impl Chinese {
     pub fn items(&self, text: &str, en: &dyn Fn(&str) -> String) -> Vec<Item> {
         let cs: Vec<char> = text.chars().collect();
         let mut out: Vec<Item> = Vec::new();
+        let trad = cs.iter().any(|c| self.trad.get(c).is_some_and(|t| t.0 != *c)) && !cs.iter().any(|c| self.simp_only.contains(c));
         let mut i = 0;
         while i < cs.len() {
             let c = cs[i];
@@ -296,7 +361,7 @@ impl Chinese {
                 while j < cs.len() && is_han(cs[j]) {
                     j += 1;
                 }
-                out.extend(self.read(&cs[i..j]).into_iter().map(Item::Word));
+                out.extend(self.read(&cs[i..j], trad).into_iter().map(Item::Word));
                 i = j;
             } else if c.is_alphabetic() || c.is_ascii_digit() {
                 let mut j = i;
@@ -333,9 +398,90 @@ impl Chinese {
         out
     }
 
-    /// Words with surface tones, Latin words and punctuation of `text`.
-    pub fn analyse(&self, text: &str, en: &dyn Fn(&str) -> String) -> Vec<Item> {
+    /// Reads the one-character words that have context weights (为, 地, 得, ...).
+    fn context(&self, items: &mut [Item]) {
+        if self.ctx.is_empty() {
+            return;
+        }
+        // the words of the clause as the features see them; a Latin word is `A`
+        let text = |it: Option<&Item>| match it {
+            Some(Item::Word(w)) => w.chars.iter().collect::<String>(),
+            Some(Item::Latin(_)) => "A".into(),
+            _ => "^".into(),
+        };
+        for i in 0..items.len() {
+            let Item::Word(w) = &items[i] else { continue };
+            let [c] = w.chars[..] else { continue };
+            if w.fixed {
+                continue;
+            }
+            let Some(m) = self.ctx.get(&c) else { continue };
+            let (p, n) = (text(i.checked_sub(1).and_then(|p| items.get(p))), text(items.get(i + 1)));
+            let clause = |it: &&Item| !matches!(it, Item::Punct(_));
+            // the two characters before and after, inside the clause
+            let mut left: Vec<char> = Vec::new();
+            for it in items[..i].iter().rev().take_while(clause) {
+                left.extend(text(Some(it)).chars().rev());
+                if left.len() >= 2 {
+                    break;
+                }
+            }
+            left.truncate(2);
+            left.reverse();
+            let right: Vec<char> = items[i + 1..].iter().take_while(clause).flat_map(|it| text(Some(it)).chars().collect::<Vec<_>>()).collect();
+            let edge = |s: &[char]| if s.is_empty() { "^".to_string() } else { s.iter().collect() };
+            let mut score: Vec<i32> = m.bias.iter().map(|b| b.1).collect();
+            let mut near: Vec<char> = right.iter().skip(2).take(10).copied().collect();
+            near.sort_unstable();
+            near.dedup();
+            let mut features = vec![
+                format!("p{p}"),
+                format!("n{n}"),
+                format!("P{}", edge(&left[left.len().saturating_sub(1)..])),
+                format!("N{}", edge(&right[..right.len().min(1)])),
+                format!("Q{}", edge(&left)),
+                format!("M{}", edge(&right[..right.len().min(2)])),
+                format!("B{p}|{n}"),
+                format!("Z{}", edge(&right[right.len().saturating_sub(1)..])),
+            ];
+            features.extend(near.iter().map(|c| format!("R{c}")));
+            for f in features {
+                for &(k, x) in m.weight.get(f.as_str()).into_iter().flatten() {
+                    score[k] += x;
+                }
+            }
+            let best = (0..score.len()).rev().max_by_key(|&k| score[k]);
+            if let (Some(k), Item::Word(w)) = (best, &mut items[i]) {
+                w.syl[0] = m.bias[k].0;
+            }
+        }
+    }
+
+    /// The readings of Taiwan (星期 xing1 qi2, 垃圾 le4 se4).
+    fn taiwan(&self, items: &mut [Item]) {
+        for it in items {
+            let Item::Word(w) = it else { continue };
+            if w.syl.len() != w.chars.len() {
+                continue;
+            }
+            match self.tw_words.get(w.chars.iter().collect::<String>().as_str()) {
+                Some(r) => w.syl.copy_from_slice(r),
+                None => {
+                    for (c, s) in w.chars.iter().zip(w.syl.iter_mut()) {
+                        *s = *self.tw.get(&(*c, *s)).unwrap_or(s);
+                    }
+                }
+            }
+        }
+    }
+
+    /// Words with surface tones, Latin words and punctuation of `text`; `taiwan` picks the readings of Taiwan.
+    pub fn analyse(&self, text: &str, taiwan: bool, en: &dyn Fn(&str) -> String) -> Vec<Item> {
         let mut items = self.items(text, en);
+        self.context(&mut items);
+        if taiwan {
+            self.taiwan(&mut items);
+        }
         let mut a = 0;
         while a < items.len() {
             let mut b = a;
@@ -351,7 +497,8 @@ impl Chinese {
         items
     }
 
-    fn base(&self, s: Syl) -> &str {
+    /// The toneless spelling of `s`.
+    pub fn base(&self, s: Syl) -> &str {
         &self.base[s.base as usize]
     }
 
@@ -394,7 +541,9 @@ impl Chinese {
             let Some((j, _, x, nc)) = next else { continue };
             let pc = prev.map(|p| p.2);
             // 看一看: neutral between the two halves of a doubled verb
-            if pc == Some(nc) && !is_number_char(nc) {
+            // (not the distributive 一层一层, 早上一上班)
+            let twice = n >= 2 && ws[at[n - 2].0].chars[at[n - 2].1] == '一';
+            if pc == Some(nc) && !is_number_char(nc) && !twice && !matches!(nc, '上' | '下' | '天' | '月' | '年' | '人') {
                 ws[i].surface[k] = 5;
                 continue;
             }
@@ -429,8 +578,8 @@ impl Chinese {
     }
 
     /// Phonemes of `text`; `en` reads the Latin-script words.
-    pub fn phonemize(&self, text: &str, en: &dyn Fn(&str) -> String) -> String {
-        let items = self.analyse(text, en);
+    pub fn phonemize(&self, text: &str, taiwan: bool, en: &dyn Fn(&str) -> String) -> String {
+        let items = self.analyse(text, taiwan, en);
         let mut out = String::new();
         for (i, it) in items.iter().enumerate() {
             match it {
@@ -488,9 +637,23 @@ impl Chinese {
         }
     }
 
+    /// `word=dictionary pinyin`, joined with ` / `: the input of tools/train_zh_ctx.py.
+    pub fn segmented(&self, text: &str) -> String {
+        let out: Vec<String> = self
+            .items(text, &|_| "A".to_string())
+            .iter()
+            .map(|it| match it {
+                Item::Punct(p) => p.to_string(),
+                Item::Latin(p) => p.clone(),
+                Item::Word(w) => format!("{}={}", w.chars.iter().collect::<String>(), w.syl.iter().map(|&s| self.spell(s)).collect::<Vec<_>>().join(" ")),
+            })
+            .collect();
+        out.join(" / ")
+    }
+
     /// Pinyin of `text`, a space between syllables and ` / ` between words when `words` is set.
-    pub fn pinyin(&self, text: &str, sandhi: bool, words: bool) -> String {
-        let items = self.analyse(text, &|_| "·".to_string());
+    pub fn pinyin(&self, text: &str, taiwan: bool, sandhi: bool, words: bool) -> String {
+        let items = self.analyse(text, taiwan, &|_| "·".to_string());
         let mut out: Vec<String> = Vec::new();
         for it in &items {
             match it {

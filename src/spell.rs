@@ -81,7 +81,7 @@ fn names(lang: Lang) -> Option<&'static [&'static str; 26]> {
         Lang::Ka => ka::LETTERS,
         Lang::Vi => vi::LETTERS,
         Lang::Ko => ko::LETTERS,
-        Lang::Ja => None,
+        Lang::Ja | Lang::Zh | Lang::ZhTw | Lang::Yue => None,
     }
 }
 

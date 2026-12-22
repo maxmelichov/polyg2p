@@ -11,7 +11,7 @@ SRC_DIR holds (see NOTICE for the licences):
   McBopomofo/Source/Data/BPMF{Mappings,Base}.txt   McBopomofo phrase readings (MIT)
   OpenCC/data/dictionary/TSCharacters.txt   OpenCC (Apache-2.0)
   a3_dev.tsv                                AISHELL-3 train labels, dev part of our hash split (Apache-2.0)
-and packs/zh-neutral.txt, packs/zh-words.tsv (hand-written).
+and packs/zh-neutral.txt, packs/zh-words.tsv (hand-written), packs/zh-ctx.tsv (tools/train_zh_ctx.py).
 
 The reading of a word is the candidate with the best sum of votes of the sources; readings that no source of the
 character's modern readings lists are dropped. A word is written with its reading only when it differs from the default
@@ -183,6 +183,9 @@ def main():
             if len(a) == 1:
                 t2s[a] = b.split()[0]
     simp = lambda w: "".join(t2s.get(c, c) for c in w)
+    forms = collections.defaultdict(set)
+    for a, b in t2s.items():
+        forms[b].update((a, b))
 
     freq = {}
     for l in open(f"{src}/jieba/dict.txt", encoding="utf8"):
@@ -197,7 +200,7 @@ def main():
         t = l.split()
         if len(t) == len(t[0]) + 1 and han(t[0]) and len(t[0]) > 1:
             try:
-                MB.setdefault(simp(t[0]), []).append(tuple(bpmf(x) for x in t[1:]))
+                MB.setdefault(simp(t[0]), []).append(tuple("men5" if c == "們" else bpmf(x) for c, x in zip(t[0], t[1:])))
             except KeyError:
                 pass
     hand = {}
@@ -277,6 +280,9 @@ def main():
         default[c] = sc.most_common(1)[0][0]
         reads[c] = [r for r, _ in sc.most_common()] + [r for r in sorted(modern[c]) if r not in sc]
     default["儿"] = "er2"
+    for w, r in hand.items():
+        if len(w) == 1:
+            default[w] = r[0]
 
     # --- word readings
     def clean(w, r):
@@ -329,7 +335,7 @@ def main():
             r = (r[:-1] if r else tuple(compose0(w[:-1]))) + ("r5",)
         if r:
             r = list(r)
-            if w in neutral:
+            if w in neutral and w not in hand:
                 r[-1] = SUFFIX.get(w[-1]) or default_base(reads, w[-1], r[-1])
             read[w] = tuple(r)
     # words that contain a neutral-tone word at their end or start keep its neutral syllable (好朋友, 朋友圈)
@@ -404,14 +410,27 @@ def main():
             if len(rs) > 1:
                 o.write(f"{c}\t{' '.join(rs)}\n")
         o.write("[trad]\n")
-        for a in sorted(t2s):
-            if a != t2s[a] and a in U:
-                # a traditional character that is less ambiguous than its simplified form: its own readings
-                own = [r for r in reads.get(a, [])]
-                s = t2s[a]
-                lim = f"\t{' '.join(own)}" if own and len(reads.get(s, [])) > 1 and set(reads[s]) - set(own) else ""
+        for a in sorted(set(t2s) | set(t2s.values())):
+            s = t2s.get(a, a)
+            own = list(reads.get(a, []))
+            if a == "誰":
+                own = ["shei2", "shui2"]
+            if a not in U or a != s and s not in default:
+                continue
+            # the readings of this form where they are fewer than those of the simplified character; for a character
+            # that is its own simplified form (只, beside 隻) they hold in traditional text
+            allr = {r for x in forms[s] for r in reads.get(x, [])}
+            lim = f"\t{' '.join(own)}" if own and allr - set(own) else ""
+            if a != s or lim:
                 o.write(f"{a}{s}{lim}\n")
+        o.write("[ctx]\n")
+        o.writelines(l for l in open(f"{ROOT}/packs/zh-ctx.tsv", encoding="utf8") if l[0] != "#")
         o.write("[words]\n")
+        # traditional text writes the particle 着 as 著 (看著, 接著)
+        for w in [w for w in vocab if "着" in w and w.replace("着", "著") not in vocab]:
+            f, r, known, _ = vocab[w]
+            v = w.replace("着", "著")
+            vocab[v] = (f, r, known, tuple(default[c] for c in v))
         for w in sorted(vocab):
             f, r, known, d = vocab[w]
             k = round((lt - math.log(max(f, 1))) * 10)
@@ -420,6 +439,27 @@ def main():
                 o.write(f"{w}\t{k}\t{' '.join(r)}\n")
             else:
                 o.write(f"{w}\t{k}\n")
+        # Taiwan: which reading McBopomofo gives a character where the mainland one is `r` (期 qi1 -> qi2), when it does so
+        # in four words out of five, then the words that this table gets wrong
+        pair = collections.defaultdict(collections.Counter)
+        for w, rs in MB.items():
+            if w in vocab and len(rs[0]) == len(w):
+                for c, a, b in zip(w, vocab[w][1], rs[0]):
+                    pair[c, a][b] += math.log(2 + vocab[w][0])
+        tw = {}
+        for (c, a), n in pair.items():
+            b, k = n.most_common(1)[0]
+            if b != a and k >= 0.8 * sum(n.values()) and (len(n) > 1 or k > 5) and a != "r5":
+                tw[c, a] = b
+        o.write("[tw]\n")
+        for (c, a), b in sorted(tw.items()):
+            o.write(f"{c}\t{a} {b}\n")
+        n_tw = 0
+        for w, rs in sorted(MB.items()):
+            if w in vocab and len(rs[0]) == len(w) and rs[0] != tuple(tw.get(x, x[1]) for x in zip(w, vocab[w][1])) and "r5" not in vocab[w][1]:
+                n_tw += 1
+                o.write(f"{w}\t{' '.join(rs[0])}\n")
+    print(len(tw), "characters and", n_tw, "words read differently in Taiwan", file=sys.stderr)
     print(len(default), "characters,", len(vocab), "words,", n_read, "with a reading,", os.path.getsize(out), "bytes", file=sys.stderr)
 
 

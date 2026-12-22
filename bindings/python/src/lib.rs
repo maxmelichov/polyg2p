@@ -13,14 +13,9 @@ fn lang(l: &str) -> PyResult<polyg2p::Lang> {
     polyg2p::Lang::parse(l).ok_or_else(|| PyValueError::new_err(format!("unsupported language for the Rust core: {l}")))
 }
 
-/// Japanese without its dictionary would come back empty: raise instead, naming the missing or bad file.
+/// Japanese and Chinese without their dictionaries would come back empty: raise instead, naming the missing or bad file.
 fn ready(g: &polyg2p::G2p, l: polyg2p::Lang) -> PyResult<()> {
-    if l == polyg2p::Lang::Ja {
-        if let Err(why) = g.japanese_status() {
-            return Err(PyRuntimeError::new_err(format!("Japanese needs the Open JTalk dictionary as ja-dic/ in data_dir: {why}")));
-        }
-    }
-    Ok(())
+    g.missing_data(l).map_or(Ok(()), |why| Err(PyRuntimeError::new_err(why)))
 }
 
 #[pymethods]
