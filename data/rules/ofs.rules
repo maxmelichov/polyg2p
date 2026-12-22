@@ -1,0 +1,156 @@
+// Old Frisian (the law texts of the 13th to 15th century, Old East and Old West Frisian).
+// Written from: Bremmer, An Introduction to Old Frisian (2009); Steller, Abriss der altfriesischen Grammatik; Wikipedia
+// "Old Frisian" (phonology).
+// What the spelling does not show, and what this file does:
+// - length: editions mark it with ā or â, manuscripts do not. Without marks the vowel of a word is short before two
+//   consonants and in the short stems, long in the stems the grammar gives as long (us, wif, bam, ded, thu)
+// - th is [θ] at the start and the end, [ð] between vowels; f is [v] between vowels; g is [ɣ] between vowels;
+//   ch is [x]; k before e i is written tz, sz, ts [ts]
+name = Old Frisian
+alias = old-frisian
+script = Latn
+gold = ofs_latn_broad wikt_ofs
+minus = min
+
+[classes]
+V = a e i o u y ā ē ī ō ū
+C = b c d f g h j k l m n p q r s t þ v w x z
+PV = a aː e eː i iː o oː ɔː u uː ɛː i̯ u̯
+PC = b k d ð θ ɡ ɣ x f h j l m n ŋ p r s t v w z
+
+[pre]
+[âáæ] > ā
+[êé] > ē
+[îí] > ī
+[ôó] > ō
+[ûú] > ū
+þ > th
+ck > kk
+gh > g
+uu > w
+u > v / {V}_[ei]
+
+[map]
+a > a
+a > a / #(th|m|f|st|h|s|w|n|b)_n# | #(f|g|sk|st|b|w)_(r|t|k|l)a# | #(w|b|th|d)_[st]# | #(n|s)_ma | #m_ki | #d_[gi] | #_nd[ae]?#
+a > aː / #(th|t|k|l|h|b|r|s|br|bl|br|dr|str|kl|n|g|str|f|d|wr|j|gr|lj|st|fr|w|m|p)_(m|n|f|th|d|r|s|p|t|g|l|k|ch|v|w)(e|a|em|es|er|en|ar|um|ere|on)?# | #(tw|dw|h|s|f|w)_# | #_(g|th|ft|n|i|st|rst|s)(e|a|um|om|em|ne|ich)?# | _s[tk](a|e|er|ere|em)?#
+ā > aː
+ai > aː i̯
+aththa > a ðː a
+aw > aː w
+au > aː u̯
+b > b
+c > k
+c > ts / _[ei]
+ch > x
+d > d
+e > e
+e > e / #(sk|sm|sp|w|f|h|th|m|n|b)_l(l|d)?(a|e)?# | #(f|w|b)_der | #(n|b|t|d)_ra# | #(sw|w|n)_r# | #k_nne | #b_r# | #s_lwm | #(th|r|m|k|b|w)_[kt]# | #(k|m|h)_n#
+e > eː / #h_li | #l_sa | #w_sa | #_n# | #(b|br|d|h|n|br|st|sk|t|l|r|w|k|str|j|kl|gr|g|hr|kn|f|s|m|sl|dr|tw|spr)_(d|n|r|m|t|th|l|k|g|p|v|f)(e|em|es|en|a|er|um|ne|ich)?# | #(th|thr|m|w|h|j)_# | #_(r|n|ng|ft|rst|nne|th|v|f|w|rest|vest|fest|le|m|le[kc]h|en)(e|a|en|em|er|es|osta)?# | #(l|m|br|h|f|s)_st(a|e|er|en)?# | #tw_ne
+ē > eː
+ee > eː
+eie > eː j e
+eia > eː j a
+ei > eː i̯
+ey > eː i̯
+f > f
+f > v / {V}_{V}
+ff > f f
+g > ɡ
+g > ɣ / {V}_{V} | {V}_#
+gg > ɡ ɡ
+ng > ŋ ɡ
+nk > ŋ k
+h > h
+i > i
+i > i / #(sk|m|b|w|h|f|s)_(p|t|l|ta|da)# | #m_th# | #(l|s)_bb | #(w|n|d|s)_(ta|ma|tta)#
+i > i / {V}{C}+_
+i > iː / #(m|th|s|w|p|sk|l|r|f|dr|bl|t|gr|kn|str|sn|sw|st|b|h|wr)_(n|f|v|th|t|d|k|l|g|s|r)(e|a|es|er|em|en|um|on|ch)?# | #(h|w|b|th|j|thr|s|m)_#
+ī > iː
+ia > i̯ aː
+ie > i̯ ɛː
+iu > i̯ uː
+ia > j a / {V}{C}+_ | #_
+iu > j u / #_
+ie > j e / {V}{C}+_ | #_
+j > j
+k > k
+kk > k k
+l > l
+m > m
+n > n
+o > o
+o > o / #f_re?# | #h_[nv][ae]# | #s_n# | #(g|f|h|l|k|n|r|w)_(d|n|l|lk|f|t|m|mp|va|na)# | #(b|f|h|f)_(da|la|ra|lk|r)#
+o > oː / #(g|n|s|t|bl|br|d|sk|f|h|m|gr|b|st|r|w|spr|st|kr|str|dr|fl)_(d|s|th|m|n|t|k|p|f|g|r|dem)(e|a|es|em|er|en|um|on|or|der|ne)?# | #(t|s|k|hw|d)_# | #_(ther|r|ra|s)
+o > ɔː / #m_n
+ō > oː
+oe > oː
+oo > oː
+p > p
+q > k
+qu > k w
+r > r
+s > s
+ss > s s
+sch > s k
+t > t
+th > θ
+th > ð / {V}_{V}
+thth > ð ð
+tz > ts
+sz > ts
+u > u
+u > u / #(s|h|w|k|b|f|g|n|th|d)_(nu|ndr|n|l|ma|mma|na|nd|ll)# | #(d|f)_ra?#
+u > uː / #(k|m|s|h|b|r|br|t|l|cl|kr|f|d|n|sk)_(th|d|s|t|n|r|l|m|f|v|p|g|ch)(e|a|er|en|es|em|um|on|ere)?# | #(th|n|h|k|j)_# | #_(s|t|p|ten|ter|se)(a|e|er)?#
+ū > uː
+v > v
+v > f / #_
+w > w
+x > k s
+y > iː
+z > ts
+
+[stress]
+2 / #(bi|for|fon|under|i|unt|te|ti|je|ur){PC}+_{*}*{PC}
+initial
+
+[clitics]
+and ande thet the thio thi tha fon to in on en an ne is and mith fora
+
+[num]
+0: nāwet
+1: ēn
+2: twēne
+3: thrē
+4: fiuwer
+5: fīf
+6: sex
+7: sogen
+8: achta
+9: nigen
+10: tian
+11: andlova
+12: twelef
+13: thretten
+14: fiuwertene
+15: fīftene
+16: sextene
+17: sogentene
+18: achtatene
+19: nigentene
+20: [>> and ]twintich
+30: [>> and ]thrītich
+40: [>> and ]fiuwertich
+50: [>> and ]fīftich
+60: [>> and ]sextich
+70: [>> and ]soventich
+80: [>> and ]achtantich
+90: [>> and ]niontich
+100: hundred[ and >>]
+200: << hundred[ and >>]
+1000: thūsend[ and >>]
+2000: << thūsend[ and >>]
+
+[symbols]
+& = and
++ = and
