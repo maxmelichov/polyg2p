@@ -32,3 +32,4 @@
 2026-12-22	ast_latn_broad+ast_latn_narrow words sha256%5==0	e3f62c9077a8c111b9693ab715d2c7de9feeecb77989a204d9f91d3ab39bb78e	-	-	rule file ast: polyg2p broad acc 75.1% PER 3.8%; polyg2p lang acc 99.1% PER 0.1% (n 822)
 2026-12-22	arg_latn_broad words sha256%5==0	4d4235df7cddd1ee65cf3d20e4a78a3701d138051e956f1cc36474bda0cea122	-	-	rule file an: polyg2p broad acc 86.0% PER 2.2%; polyg2p lang acc 99.4% PER 0.1%; espeak broad acc 50.8% PER 10.1%; espeak lang acc 51.4% PER 9.9% (n 179)
 2026-12-22	hat_latn_broad words sha256%5==0	19be0372f626ff405188cccc046b446e9c4a7990b1aef9d327f3eac62b79062d	-	-	rule file ht: polyg2p broad acc 97.3% PER 0.6%; polyg2p lang acc 97.3% PER 0.6%; espeak broad acc 26.1% PER 31.3%; espeak lang acc 26.1% PER 31.3% (n 329)
+2026-12-22	scn_latn_broad+scn_latn_narrow words sha256%5==0	ef0d211773b7bd77f9b158329d0d8704f6f9dde672c51829a0ec2cf7f86d0ae4	-	-	rule file scn: polyg2p broad acc 39.1% PER 19.6%; polyg2p lang acc 88.0% PER 2.4% (n 299)

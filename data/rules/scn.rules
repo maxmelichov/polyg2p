@@ -1,0 +1,241 @@
+// Sicilian, a general western-central koine, in the spelling of the dictionaries and of Cademia Siciliana (ḍḍ or dd).
+// Sources: Cademia Siciliana, Orthography proposal (2017); Piccitto & Tropea, Vocabolario siciliano; Varvaro & Sottile,
+// articles in the Lessico etimologico; Ledgeway & Maiden (eds.), Oxford Guide to the Romance Languages, ch. 28;
+// Wikipedia "Sicilian language", "Sicilian orthography".
+// Five stressed vowels a ɛ i ɔ u; unstressed i u are phonetically ɪ ʊ. ḍḍ/dd is ɖː, tr ʈɽ, str ʂɽ, initial r and rr ʐ,
+// c before e i is ʃ between vowels and at the start, g before a o u is weak (ɣ) between vowels. The accent marks stress off the penult.
+name = Sicilian
+alias = it-scn
+script = Latn
+gold = scn_latn_broad scn_latn_narrow
+decimal = vìrgula
+minus = menu
+
+[classes]
+V = a e i o u à è é ì ò ó ù â ê î ô û
+A = a e o u à è é ò ó ù â ê ô û
+F = i e ì è é î ê
+C = b c d f g h j k l m n p q r s t v z ḍ
+P = p b t d k ɡ f v m n l ɾ s ʃ
+
+[pre]
+x > sci / _[aouàòù]
+x > sc / _[eièì]
+k > c
+
+[map]
+a > a
+à > ˈa
+â > aː
+b > b
+bb > bː
+c > k
+cc > kː
+c > ʃ / {V}_{F} | #_{F}
+c > t͡ʃ / _{F}
+cc > t͡ʃː / _{F}
+ci > ʃ / {V}_{A}
+ci > t͡ʃ / _{A}
+cci > t͡ʃː / _{A}
+ch > k
+cch > kː
+ç > ç
+çç > çː
+d > d
+dd > dː / #a_u | #fri_
+dd > ɖː
+dr > ɖɽ
+ḍḍ > ɖː
+ḍ > ɖ
+ddh > ɖː
+e > ɛ
+è > ˈɛ
+é > ˈɛ
+ê > ɛː
+f > f
+ff > fː
+g > ɡ
+g > ɣ / {V}_[aouàòùr]
+gg > ɡː
+g > d͡ʒ / _{F}
+gg > d͡ʒː / _{F}
+gi > d͡ʒ / _{A}
+ggi > d͡ʒː / _{A}
+gh > ɡ
+ggh > ɡː
+gn > ɲɲ
+gn > ɲ / #_
+gu > ɡw / _{V}
+h > 0
+i > i
+i > j / {C}_{A} | {V}_ | #_{A}
+i > i / [tdgbcpf]r_{A} | #l_ot
+ì > ˈi
+î > iː
+j > j
+l > l
+ll > lː
+m > m
+mm > mː
+n > n
+nn > nː
+o > ɔ
+ò > ˈɔ
+ó > ˈɔ
+ô > ɔː
+p > p
+pp > pː
+qu > kw
+cu > kw / _[aàeèòo]
+r > ɾ
+r > ʐ / #_
+rr > ʐː
+s > s
+s > z / _[bdgmnvlr]
+ss > sː
+sc > ʃː / {V}_{F}
+sci > ʃː / {V}_{A}
+sc > ʃ / #_{F} | {C}_{F}
+sci > ʃ / #_{A} | {C}_{A}
+str > ʂɽ
+sdr > ʐɖɽ
+t > t
+tt > tː
+tr > ʈɽ
+ttr > ʈːɽ
+ḍr > ɖɽ
+u > u
+u > w / [aeoàèò]_
+ù > ˈu
+û > uː
+v > v
+vv > vː
+w > w
+y > i
+z > t͡s
+zz > t͡sː
+zi > t͡sj / _{A}
+zzi > t͡sːj / _{A}
+' > 0
+’ > 0
+
+[post]
+n > ŋ / _[kɡ]
+n > m / _[pb]
+
+[stress]
+penult
+
+[words]
+iu jˈu
+eu ˈɛu
+un un
+c'è t͡ʃˈɛ
+c'era t͡ʃˈɛɾa
+c'eranu t͡ʃˈɛɾanu
+diciottu dit͡ʃˈɔtːu
+diciassetti dit͡ʃasːˈɛtːi
+diciannovi dit͡ʃanːˈɔvi
+ci t͡ʃi
+ciuri çˈuɾi
+ciumi çˈumi
+ciamma çˈamːa
+ciatu çˈatu
+ciauru çˈawɾu
+
+[clitics]
+lu la li un na nu di a â ô ê dâ dô dê nta ntâ ntô cu câ cû pi pû pâ e o chi nun si ci mi ti vi cci mi l' d' ma me to so
+
+[num]
+0: zeru
+1: unu
+2: dui
+3: tri
+4: quattru
+5: cincu
+6: sei
+7: setti
+8: ottu
+9: novi
+10: deci
+11: ùnnici
+12: dùdici
+13: trìdici
+14: quattòrdici
+15: quìnnici
+16: sìdici
+17: diciassetti
+18: diciottu
+19: diciannovi
+20: vinti
+21: vintunu
+22: vinti>>
+28: vintottu
+29: vinti>>
+30: trenta
+31: trentunu
+32: trenta>>
+38: trentottu
+39: trenta>>
+40: quaranta
+41: quarantunu
+42: quaranta>>
+48: quarantottu
+49: quaranta>>
+50: cinquanta
+51: cinquantunu
+52: cinquanta>>
+58: cinquantottu
+59: cinquanta>>
+60: sissanta
+61: sissantunu
+62: sissanta>>
+68: sissantottu
+69: sissanta>>
+70: sittanta
+71: sittantunu
+72: sittanta>>
+78: sittantottu
+79: sittanta>>
+80: ottanta
+81: ottantunu
+82: ottanta>>
+88: ottantottu
+89: ottanta>>
+90: novanta
+91: novantunu
+92: novanta>>
+98: novantottu
+99: novanta>>
+100: centu[ >>]
+200: ducentu[ >>]
+300: tricentu[ >>]
+400: quattrucentu[ >>]
+500: cincucentu[ >>]
+600: seicentu[ >>]
+700: setticentu[ >>]
+800: ottucentu[ >>]
+900: novicentu[ >>]
+1000: milli[ >>]
+2000: dumila[ >>]
+3000: << mila[ >>]
+1000000: un miliuni[ >>]
+2000000: << miliuna[ >>]
+1000000000: un miliardu[ >>]
+2000000000: << miliardi[ >>]
+
+[symbols]
+% = pi centu
+& = e
++ = chiù
+€ = euru
+$ = dòllari
+£ = lìbbri
+@ = chiòcciula
+° = gradi
+= = uguali a
+
+[abbrev]
+sig = signuri
+dr = dutturi
+ecc = eccètira
