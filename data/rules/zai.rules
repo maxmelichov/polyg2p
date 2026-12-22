@@ -1,0 +1,119 @@
+// Isthmus Zapotec (Juchitán) in the popular alphabet of 1956: x = [ʒ], xh (and x before a consonant) = [ʃ], dx = [dʒ], c qu g gu
+// as in Spanish, gü = [ɡw], hu = [w], a vowel with ' is checked [aʔ], a doubled vowel is creaky [a̰]; nn ll long.
+// The three tones are not written and not marked.
+// Stress: a written accent, else the last syllable but one.
+// Sources: Wikipedia "Isthmus Zapotec"; Pickett, Villalobos & Marlett, Isthmus (Juchitán) Zapotec, JIPA 40 (2010); Pickett et
+// al., Gramática popular del zapoteco del Istmo (2001). Number words: languagesandnumbers.com (count by twenties).
+name = Isthmus Zapotec
+alias = zap diidxaza zapotec
+script = Latn
+gold = zai_wikt
+status = indicative
+apostrophe = ʼ
+
+[classes]
+V = a e i o u a̰ ḛ ḭ o̰ ṵ
+C = p t k b d ɡ t͡ʃ d͡ʒ s z ʃ ʒ m n ɲ ŋ l ɾ r j w h nː lː ʔ
+
+[pre]
+[ꞌʔ] > ʼ
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+aa > a̰
+ee > ḛ
+ii > ḭ
+oo > o̰
+uu > ṵ
+áa > ˈa̰
+ée > ˈḛ
+íi > ˈḭ
+óo > ˈo̰
+úu > ˈṵ
+i > j / _[aeouáéóú]
+u > w / _[aeiáéí]
+b > b
+c > k
+ch > t͡ʃ
+d > d
+dx > d͡ʒ
+f > f
+g > ɡ
+gu > ɡ / _[eiéí]
+gü > ɡw
+h > 0
+hu > w / _[aeiáéí]
+j > h
+k > k
+l > l
+ll > lː
+m > m
+n > n
+n > ŋ / _[cgkq]
+nh > ŋ
+nn > nː
+ñ > ɲ
+p > p
+qu > k / _[eiéí]
+q > k
+r > ɾ
+rr > r
+s > s
+t > t
+v > b
+w > w
+x > ʒ
+x > ʃ / _[bcdfgklmnñpqrstvwyz]
+xh > ʃ
+y > j
+z > z
+z > s / _[ptck]
+ʼ > ʔ
+- > 0
+
+[post]
+h > 0 / #_ɲ
+n > m / _p | _b
+
+[stress]
+penult
+
+[num]
+%card
+1: tobi
+2: chupa
+3: chonna
+4: tapa
+5: gaayuʼ
+6: xhoopaʼ
+7: gadxe
+8: xhono
+9: gaʼ
+10: chii[ ne >>]
+20: gande[ >%ne>]
+40/20: << late gande[ >%ne>]
+100: ti gayuaa[ >>]
+200: << gayuaa[ >>]
+1000: ti mil[ >%k>]
+2000: << mil[ >%k>]
+1000000: ti millón[ >%k>]
+2000000: << millón[ >%k>]
+%ne
+1: ne =%card=
+10: =%card=
+%k
+1: ne =%card=
+10: =%card=
+
+[symbols]
+& = ne
++ = ne

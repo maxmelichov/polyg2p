@@ -1,0 +1,90 @@
+// Old Tupi in the spelling of Navarro's dictionary: y = [ɨ], î û ŷ the semivowels, b = [β], x = [ʃ], nh = [ɲ], r = [ɾ], '
+// = glottal stop; mb nd ng prenasalised; gû kû pû rounded. Vowels are nasal before a nasal consonant. e o are open.
+// û after g is one sound with it ([ɡʷ]; Navarro also has [w]). Final unstressed a is [ə] in part of the descriptions, [a] here.
+// Stress: where the accent or a tilde is written; words in a e o without accent on the last syllable but one; all others
+// (i u y, semivowel, consonant) on the last.
+// Sources: Wikipedia "Tupi language"; Navarro, Dicionário de Tupi Antigo (2013) and Método Moderno de Tupi Antigo (2005);
+// Barbosa, Curso de Tupi Antigo (1956). No [num]: the old language counts to four.
+name = Old Tupi
+alias = tpn tupi
+script = Latn
+gold = tpw_latn_broad tpw_latn_narrow
+apostrophe = ʼ
+
+[classes]
+V = a ɛ i ɨ ɔ u ã ɛ̃ ĩ ɨ̃ ɔ̃ ũ
+O = a ɛ i ɨ ɔ u
+N = ã ɛ̃ ĩ ɨ̃ ɔ̃ ũ
+C = p t k ʔ β b d ɡ s ʃ m n ɲ ŋ ɾ j w ɡʷ kʷ pʷ sʷ dʷ tʷ mʷ l
+
+[pre]
+[ꞌʔ] > ʼ
+
+[map]
+a > a
+e > ɛ
+i > i
+o > ɔ
+u > u
+y > ɨ
+á > ˈa
+é > ˈɛ
+í > ˈi
+ó > ˈɔ
+ú > ˈu
+ý > ˈɨ
+ã > ã
+ẽ > ɛ̃
+ĩ > ĩ
+õ > ɔ̃
+ũ > ũ
+ỹ > ɨ̃
+â > a
+ê > ɛ
+ô > ɔ
+î > j
+û > w
+ŷ > j
+b > β
+mb > mb
+d > d
+g > ɡ
+gû > ɡʷ
+gu > ɡʷ / _[aeiouáéíóú]
+kû > kʷ
+pû > pʷ
+sû > sʷ
+dû > dʷ
+tû > tʷ
+k > k
+c > k
+ç > s
+qu > k
+h > h
+j > j
+l > l
+m > m
+n > n
+nh > ɲ
+ñ > ɲ
+ng > ŋɡ
+ng > ŋ / _#
+nk > ŋk
+p > p
+r > ɾ
+s > s
+t > t
+v > β
+x > ʃ
+z > s
+ʼ > ʔ
+- > 0
+
+[post]
+{O} > {N} / _[mnɲŋ]
+ˈ{O} > ˈ{N} / _[mnɲŋ]
+
+[stress]
+final / _{C}#
+-1 {N}
+-2 [aɛɔ]

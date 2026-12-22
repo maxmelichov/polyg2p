@@ -1,0 +1,90 @@
+// Asháninka (Tambo, Ene, Perené, Apurímac) in the official Peruvian alphabet of 2008: b = [β], sh = [ʃ], ty = [tʲ], j = [h],
+// doubled vowels long; the older Spanish-like letters c qu v z hu are read too. Stops after a nasal are voiced, n takes the
+// place of the next consonant.
+// Stress: written accents; else the last long vowel or diphthong before the last syllable, else the last syllable but one.
+// That is a simplification: the described system is iambic, and secondary stresses are left out.
+// Sources: Wikipedia "Asháninka language"; Ministerio de Educación del Perú, alphabet resolution 0606-2008-ED; Payne, The
+// Phonology and Morphology of Axininca Campa (1981). No [num]: native number words end at three.
+name = Asháninka
+alias = ashaninka campa
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+V = a e i o u aː eː iː oː
+G = aː eː iː oː
+C = p t tʲ dʲ k b d ɡ t͡s t͡ʃ d͡z d͡ʒ β s ʃ h m n ɲ ŋ ɾ j w pʲ kʲ mʲ ɾʲ βʲ ʔ
+
+[pre]
+[ꞌʔ] > ʼ
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > o
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+áa > ˈaː
+ée > ˈeː
+íi > ˈiː
+óo > ˈoː
+i > j / [aeo]_
+b > β
+v > β
+c > k
+c > s / _[ei]
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+hu > w / _[aei]
+j > h
+k > k
+l > ɾ
+m > m
+n > n
+ñ > ɲ
+p > p
+py > pʲ
+ky > kʲ
+my > mʲ
+by > βʲ
+vy > βʲ
+ry > ɾʲ
+qu > k / _[eiéí]
+q > k
+r > ɾ
+s > s
+sh > ʃ
+t > t
+ty > tʲ
+ts > t͡s
+tz > t͡s
+w > w
+x > ʃ
+y > j
+z > s
+ʼ > ʔ
+- > 0
+
+[post]
+n > m / _[pb] | _pʲ
+n > ŋ / _k | _ɡ | _kʲ
+p > b / [mn]_
+t > d / n_
+tʲ > dʲ / n_
+k > ɡ / ŋ_
+
+[stress]
+last {G} / _{C}*{V}
+penult

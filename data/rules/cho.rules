@@ -1,0 +1,57 @@
+// Choctaw in the traditional spelling (Byington; ʋ or v = [ə], u = [ʊ], e = [iː], an underlined vowel nasal, hl / lh [ɬ])
+// and the modern one with doubled long vowels. A vowel is heard between h and a voiced consonant (tohbi [tohəbi]), and the
+// second of two light syllables is long unless it ends the word (talowa [taloːwa]). Other long and nasal vowels are not
+// written in the traditional spelling and stay short.
+// Sources: Wikipedia "Choctaw language"; Broadwell, A Choctaw Reference Grammar (2006); Byington's dictionary for the
+// spelling. The pitch accent is not written; the last syllable is stressed, the usual place in nouns. Numbers: the forms
+// taught by the Choctaw Nation (pokoli tuklo akucha achʋffa 21).
+name = Choctaw
+script = Latn
+include = cic
+gold = cho_latn_broad
+apostrophe = ʼ
+
+[classes]
+S = a i o ə ʊ
+LS = aː iː oː aː oː
+V = a i o ə ʊ aː iː oː ãː ĩː õː
+
+[map]
+ʋ > ə
+v > ə
+u > ʊ
+e > iː
+lh > ɬ
+hl > ɬ / _[aiouʋve]
+
+[post]
+0 > w / o_a
+// rhythmic lengthening: the second of two light syllables, not at the end of a word
+{S} >> {LS} / {S}{C}_{C}{V}
+0 > ə / {V}h_[bmnlwj]
+
+[stress]
+final
+
+[num]
+%card
+0: iksho
+1: achʋffa
+2: tuklo
+3: tuchena
+4: ushta
+5: talhapi
+6: hʋnnali
+7: untuklo
+8: untuchena
+9: chakali
+10: pokoli
+11: auah >>
+20: pokoli <<[ akucha >>]
+100: tahlepa <<[ akucha >>]
+1000: tahlepa sipokni <<[ akucha >>]
+1000000: million <<[ akucha >>]
+
+[symbols]
+& = micha
++ = micha

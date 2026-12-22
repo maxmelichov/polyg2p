@@ -1,0 +1,69 @@
+// Cha'palaa (Cayapa, Ecuador) in the community spelling: four vowels a e i u, doubled long, ' = glottal stop, j = [χ], ty dy =
+// [tʲ dʲ], ll = [ʎ], ts, hu = [w], c qu g gu as in Spanish. Stress is not described in the sources used and is not marked.
+// Sources: Wikipedia "Chaʼpalaa language" (inventory and alphabet). No [num]: no checked list of number words.
+name = Cha'palaa
+alias = chapalaa cayapa chachi
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+V = a e i u aː eː iː uː
+
+[pre]
+[ꞌʔ] > ʼ
+
+[map]
+a > a
+e > e
+i > i
+u > u
+o > u
+aa > aː
+ee > eː
+ii > iː
+uu > uː
+oo > uː
+á > a
+é > e
+í > i
+ó > u
+ú > u
+b > b
+c > k
+c > s / _[ei]
+ch > t͡ʃ
+d > d
+dy > dʲ
+f > f
+g > ɡ
+gu > ɡ / _[ei]
+h > χ
+hu > w / _[aei]
+j > χ
+k > k
+l > l
+ll > ʎ
+m > m
+n > n
+n > ŋ / _[kcgq]
+ñ > ɲ
+p > p
+qu > k / _[ei]
+q > k
+r > ɾ
+s > s
+sh > ʃ
+t > t
+ts > t͡s
+ty > tʲ
+v > β
+w > w
+x > ks
+y > j
+z > s
+ʼ > ʔ
+- > 0
+
+[stress]
+none

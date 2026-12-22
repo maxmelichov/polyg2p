@@ -1,0 +1,122 @@
+// Lushootseed (Dxʷləšucid) in the NAPA alphabet of Hess and Hilbert: a comma above or an apostrophe marks the ejectives and
+// the laryngealised l m n w y, ʷ rounding, x̌ [χ], ƛ̓ [t͡ɬʼ], ł or ɬ [ɬ]. 7 and ? typed for ʔ are read.
+// Stress: the first full vowel, else the first ə (Hess 1977); u varies between [u] and [o].
+// Sources: Wikipedia "Lushootseed"; Bates, Hess & Hilbert, Lushootseed Dictionary (1994); Hess, Lushootseed Reader I.
+// Numbers: Hess and Hilbert's forms (padac yəxʷ kʷi dəč̓uʔ 11).
+name = Lushootseed
+alias = slh ska skagit dxwleshootseed
+script = Latn
+gold = lut_latn_broad
+apostrophe = ʼ
+typed = 7:ʔ
+
+[classes]
+V = ɑ i u ə ɑː iː uː
+F = ɑ i u ɑː iː uː
+C = b d d͡z d͡ʒ ɡ ɡʷ p t t͡s t͡ʃ k kʷ q qʷ ʔ pʼ tʼ t͡sʼ t͡ʃʼ kʼ kʷʼ qʼ qʷʼ t͡ɬʼ ɬ s ʃ x xʷ χ χʷ h l j w lˀ jˀ wˀ m n mˀ nˀ
+
+[pre]
+(̓|̕|ꞌ) > ʼ
+ł > ɬ
+ǝ > ə
+ɔ > u
+
+[map]
+a > ɑ
+aa > ɑː
+i > i
+ii > iː
+e > i
+u > u
+uu > uː
+o > u
+ə > ə
+b > b
+bʼ > ɓ
+c > t͡s
+cʼ > t͡sʼ
+č > t͡ʃ
+čʼ > t͡ʃʼ
+ch > t͡ʃ
+d > d
+dᶻ > d͡z
+dz > d͡z
+ǰ > d͡ʒ
+j > d͡ʒ
+g > ɡ
+gʷ > ɡʷ
+gw > ɡʷ
+h > h
+k > k
+kʼ > kʼ
+kʷ > kʷ
+kw > kʷ
+kʼʷ > kʷʼ
+kʷʼ > kʷʼ
+l > l
+lʼ > lˀ
+ɬ > ɬ
+ƛ > t͡ɬ
+ƛʼ > t͡ɬʼ
+m > m
+mʼ > mˀ
+n > n
+nʼ > nˀ
+p > p
+pʼ > pʼ
+q > q
+qʼ > qʼ
+qʷ > qʷ
+qw > qʷ
+qʼʷ > qʷʼ
+qʷʼ > qʷʼ
+s > s
+š > ʃ
+sh > ʃ
+t > t
+tʼ > tʼ
+w > w
+wʼ > wˀ
+x > x
+xʷ > xʷ
+xw > xʷ
+x̌ > χ
+x̌ʷ > χʷ
+x̌w > χʷ
+y > j
+yʼ > jˀ
+ʔ > ʔ
+ʼ > ʔ
+ʕʷ > ʕʷ
+- > 0
+
+[stress]
+first {F}
+first ə
+
+[num]
+0: pʼaƛʼ
+1: dəčʼuʔ
+2: saliʔ
+3: ɬixʷ
+4: buus
+5: cəlac
+6: dᶻəlačiʔ
+7: cʼukʷs
+8: təqačiʔ
+9: x̌ʷəl
+10: padac[ yəxʷ kʷi >>]
+20: saliʔačiʔ[ yəxʷ kʷi >>]
+30: sɬixʷačiʔ[ yəxʷ kʷi >>]
+40: sbuusačiʔ[ yəxʷ kʷi >>]
+50: cəlacačiʔ[ yəxʷ kʷi >>]
+60: dᶻəlačiʔačiʔ[ yəxʷ kʷi >>]
+70: cʼukʷsačiʔ[ yəxʷ kʷi >>]
+80: təqačiʔačiʔ[ yəxʷ kʷi >>]
+90: x̌ʷəlačiʔ[ yəxʷ kʷi >>]
+// a thousand is ten hundreds, ten thousand a hundred hundreds
+100/100: << sbəkʼʷačiʔ[ yəxʷ kʷi >>]
+
+[symbols]
+& = yəxʷ
++ = yəxʷ

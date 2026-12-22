@@ -1,0 +1,66 @@
+// Kaingang in Wiesemann's spelling: á = [ʌ], é ó open [ɛ ɔ], e o close, y = [ɨ ~ ɤ], ỹ = [ʌ̃], g = [ŋ], nh = [ɲ], s = [ʃ], f = [ɸ],
+// v = [w], r = [ɾ]. The nasals are read as nasals everywhere; beside oral vowels they are also said [mb nd ŋɡ, bm dn].
+// ã is written [ã] ([ɔ̃] in part of the dialects). Stress on the last syllable.
+// Sources: Wikipedia "Kaingang language"; Wiesemann, Kaingang-Português Dicionário (2002); Jolkesky 2009.
+// No [num]: number words above five differ between the schools' lists; none was found with a clear source.
+name = Kaingang
+script = Latn
+gold = kgp_latn_broad
+apostrophe = ʼ
+
+[classes]
+V = a ʌ e ɛ i ɨ o ɔ u ã ẽ ĩ ũ ʌ̃ õ
+C = p t k ʔ m n ɲ ŋ ɸ ɾ ʃ w h j
+
+[pre]
+[ꞌʔꞋ] > ʼ
+
+[map]
+a > a
+á > ʌ
+ã > ã
+â > ʌ
+e > e
+é > ɛ
+ẽ > ẽ
+ê > e
+i > i
+í > i
+ĩ > ĩ
+o > o
+ó > ɔ
+ô > o
+õ > ã
+u > u
+ú > u
+ũ > ũ
+y > ɨ
+ỹ > ʌ̃
+ý > ɨ
+f > ɸ
+g > ŋ
+h > h
+j > j
+k > k
+m > m
+n > n
+nh > ɲ
+p > p
+r > ɾ
+s > ʃ
+t > t
+v > w
+ʼ > ʔ
+- > 0
+// loans
+b > b
+c > k
+d > d
+l > l
+q > k
+w > w
+x > ʃ
+z > ʃ
+
+[stress]
+final
