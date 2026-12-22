@@ -1,0 +1,96 @@
+// Nasa Yuwe (Páez) in the unified alphabet of the communities (2000): x after a letter makes it palatal (tx [tʲ], çx [tʃ], sx
+// [ʃ], nx [ɲ], lx [ʎ], jx [xʲ], kx [kʲ]), h after a stop aspirates (ph txh çh kh), b d g z are prenasalised, ç = [ts], j =
+// [x], f = [ɸ], v = [β]. Vowels: a e i u, tilde nasal, doubled long, ' glottalised, h aspirated. ë ü are typed for ẽ ũ.
+// Stress on the last syllable but one.
+// Sources: Wikipedia "Páez language" (inventory after Rojas, Nieves & Yule 1991); Rojas Curieux, La lengua páez (1998);
+// unified alphabet as used by the Consejo Regional Indígena del Cauca. The SIL spelling of Slocum (c, qu, y after the
+// consonant) is not covered. No [num]: no checked list.
+name = Nasa Yuwe
+alias = paez nasa
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+V = a e i u ã ẽ ĩ ũ aː eː iː uː ãː ẽː ĩː ũː
+
+[pre]
+[ꞌʔ] > ʼ
+ë > ẽ
+ï > ĩ
+ü > ũ
+ä > ã
+
+[map]
+a > a
+e > e
+i > i
+u > u
+ã > ã
+ẽ > ẽ
+ĩ > ĩ
+ũ > ũ
+á > ˈa
+é > ˈe
+í > ˈi
+ú > ˈu
+aa > aː
+ee > eː
+ii > iː
+uu > uː
+ãa > ãː
+ẽe > ẽː
+ĩi > ĩː
+ũu > ũː
+o > u
+p > p
+px > pʲ
+ph > pʰ
+pxh > pʲʰ
+t > t
+tx > tʲ
+th > tʰ
+txh > tʲʰ
+ç > t͡s
+çx > t͡ʃ
+çh > t͡sʰ
+çxh > t͡ʃʰ
+k > k
+kx > kʲ
+kh > kʰ
+kxh > kʲʰ
+b > mb
+bx > mbʲ
+d > nd
+dx > ndʲ
+g > ŋɡ
+gx > ŋɡʲ
+z > nd͡z
+zx > nd͡ʒ
+m > m
+mb > mb
+n > n
+nd > nd
+nx > ɲ
+ñ > ɲ
+s > s
+sx > ʃ
+f > ɸ
+fx > ɸʲ
+j > x
+jx > xʲ
+h > h
+l > l
+lx > ʎ
+v > β
+vx > βʲ
+w > w
+y > j
+c > k
+r > ɾ
+x > 0
+ʼ > ʔ
+- > 0
+
+[stress]
+penult
