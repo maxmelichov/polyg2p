@@ -1,0 +1,76 @@
+// Kyrgyz in Arabic letters (the alphabet used in China). Letters from en.wikipedia.org/wiki/Kyrgyz_alphabets (tables). All
+// vowels are written, only ى stands for both и and ы: it follows the vowel before it, else the consonants
+// (ق ع beside back vowels, ك گ beside front ones), else the next vowel, else и. ky reads the result, with its numbers.
+name = Kyrgyz (Arabic)
+alias = kir-arab ky-cn
+script = Arab
+status = unmeasured
+spelling_of = ky
+
+[text]
+، > ,
+؛ > ;
+؟ > \?
+
+[classes]
+C = ب پ ت ج چ ح د ر ز س ش ف ل م ن ڭ ۋ ي ھ خ
+CK = ب پ ت ج چ ح د ر ز س ش ع ف ق ك گ ل م ن ڭ ۋ ي ھ خ
+// letters of a word without ك گ and front vowels
+NG = ب پ ت ج چ ح د ر ز س ش ع ف ق ل م ن ڭ ۋ ي ھ خ ا و ۇ ى ы
+
+[pre]
+// other codes of the same letters
+ک > ك
+ی > ى
+ه > ە
+ۆ > ۅ
+ۈ > ۉ
+غ > ع
+ئ > и
+ى > ы / _{C}*[قع] | [قع]_ | #{C}*_{NG}*[قع]
+ى >> ы / [اوۇы]{CK}*_
+ى > и / _{C}*[كگ] | [كگ]_
+ى >> и / [ەۅۉи]{CK}*_
+ى > ы / #{CK}*_{CK}*[اوۇ]
+ى > и / #{CK}*_{CK}*[ەۅۉ]
+// without any sign the word is taken as front: back ones mostly have ق ع
+ى > и
+تس > ц
+// long э, and е for йе after a vowel (маек) or at the start
+ەە > ээ
+يە > е / [اوۇەۅۉىыи]_ | #_
+يا > я
+يۇ > ю
+يۉ > йү
+يو > ё
+ا > а
+ب > б
+ۋ > в
+گ > г
+ع > г
+د > д
+ە > э / #_
+ە > е
+ج > ж
+ز > з
+ي > й
+ك > к
+ق > к
+ل > л
+م > м
+ن > н
+ڭ > ң
+و > о
+ۅ > ө
+پ > п
+ر > р
+س > с
+ت > т
+ۇ > у
+ۉ > ү
+ف > ф
+ح > х
+خ > х
+ھ > х
+چ > ч
+ش > ш

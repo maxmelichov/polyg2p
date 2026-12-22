@@ -1,0 +1,198 @@
+// Kyrgyz (standard, northern base), Cyrillic. Written from published descriptions of the phonology:
+// en.wikipedia.org/wiki/Kyrgyz_phonology (Kara 2003, Washington 2006-2007), en.wikipedia.org/wiki/Kyrgyz_alphabets.
+// The spelling writes every vowel and its length. It does not show: the back/front value of к г (q ʁ next to back
+// vowels, k ɡ next to front ones; Russian loans keep k ɡ) and the stress (final). Numbers: Unicode CLDR rbnf.
+name = Kyrgyz
+alias = kir kirghiz ky-kg
+script = Cyrl
+gold = kir_cyrl_broad
+decimal = бүтүн
+minus = минус
+
+[text]
+// 5-чи, 19-чу: the number is an ordinal, its ending is not read twice
+0 > н / {digit}-_ч(и|ы|у|ү)~{letter}
+
+[classes]
+BV = а о у ы я ё ю
+FV = э е и ө ү
+L = а о у ы я ё ю э е и ө ү
+CC = б в г д ж з й к л м н ң п р с т ф х ц ч ш щ ъ ь
+// letters that only Russian loans have
+R = в ф ц щ ъ ь ё
+
+[pre]
+нчи > 0 / #_#
+нчы > 0 / #_#
+нчу > 0 / #_#
+нчү > 0 / #_#
+
+[map]
+а > ɑ
+аа > ɑː
+б > b
+в > v
+г > ɡ
+г > ʁ / {BV}_~{L} | _{BV}
+г > ɡ / н_
+д > d
+е > e
+е > je / #_ | {L}_
+ё > jo
+ёо > joː
+ж > d͡ʒ
+з > z
+и > i
+й > j
+к > k
+// of the rules that fit the first one counts: the native suffix -лык; Russian loans; the rest by the next vowel
+к > q / [лдт]ы_# | [лдт]у_#
+к > k / {R}{*}*_ | _{*}*{R}
+к > q / _{BV} | {BV}_~{L} | {BV}{CC}_~{L}
+л > l
+м > m
+н > n
+ң > ŋ
+о > o
+оо > oː
+ө > ø
+өө > øː
+п > p
+р > r
+с > s
+т > t
+у > u
+уу > uː
+ү > y
+үү > yː
+ф > f
+х > x
+ц > t͡s
+ч > t͡ʃ
+ш > ʃ
+щ > ʃː
+ъ > 0
+ы > ɯ
+ь > 0
+э > e
+ээ > eː
+ю > ju
+юу > juː
+я > jɑ
+яа > jɑː
+
+[post]
+// тузсуз [tussuz], литовчо [litoft͡ʃo]
+z > s / _s(ɯ|i|u|y)
+v > f / _(p|t|k|q|t͡s|t͡ʃ|ʃ|f|x) | {*}_#
+
+[stress]
+mono = yes
+// Russian loans in -ция: the vowel before it
+-3 / _{*}*t͡sijɑ#
+final
+
+[words]
+кофе kˈofe
+килограмм kiloɡrˈɑm
+грамм ɡrˈɑm
+
+[clitics]
+да де до дө та те то тө бы би бу бү пы пи пу пү го гой эле
+
+[num]
+%cardinal
+0: нөл
+1: бир
+2: эки
+3: үч
+4: төрт
+5: беш
+6: алты
+7: жети
+8: сегиз
+9: тогуз
+10: он[ >>]
+20: жыйырма[ >>]
+30: отуз[ >>]
+40: кырк[ >>]
+50: элүү[ >>]
+60: алтымыш[ >>]
+70: жетимиш[ >>]
+80: сексен[ >>]
+90: токсон[ >>]
+100: жүз[ >>]
+200: << жүз[ >>]
+1000: миң[ >>]
+2000: << миң[ >>]
+1000000: << миллион[ >>]
+1000000000: << миллиард[ >>]
+1000000000000: << триллион[ >>]
+%ordinal
+0: нөлүнчү
+1: биринчи
+2: экинчи
+3: үчүнчү
+4: төртүнчү
+5: бешинчи
+6: алтынчы
+7: жетинчи
+8: сегизинчи
+9: тогузунчу
+10: онунчу
+11: он >>
+20: жыйырманчы
+21: жыйырма >>
+30: отузунчу
+31: отуз >>
+40: кыркынчы
+41: кырк >>
+50: элүүнчү
+51: элүү >>
+60: алтымышынчы
+61: алтымыш >>
+70: жетимишинчи
+71: жетимиш >>
+80: сексенинчи
+81: сексен >>
+90: токсонунчу
+91: токсон >>
+100: жүзүнчү
+101: жүз >>
+200: <%cardinal< жүзүнчү
+201: <%cardinal< жүз >>
+1000: миңинчи
+1001: миң >>
+2000: <%cardinal< миңинчи
+2001: <%cardinal< миң >>
+1000000: <%cardinal< миллионунчу
+1000001: <%cardinal< миллион >>
+1000000000: <%cardinal< миллиардынчы
+1000000001: <%cardinal< миллиард >>
+
+[symbols]
+% = пайыз
+& = жана
++ = плюс
+= = барабар
+€ = евро
+$ = доллар
+£ = фунт
+₽ = рубль
+° = градус
+₸ = теңге
+№ = номер
+
+[abbrev]
+ж.б = жана башкалар
+б.а = башкача айтканда
+
+[units]
+км = километр
+м = метр
+см = сантиметр
+мм = миллиметр
+кг = килограмм
+г = грамм
+л = литр
+га = гектар

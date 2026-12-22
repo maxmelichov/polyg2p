@@ -1,0 +1,52 @@
+// Uyghur in Cyrillic (Uyghur Siril Yëziqi, used in Kazakhstan). The letters stand one to one for those of the Arabic alphabet
+// (en.wikipedia.org/wiki/Uyghur_alphabets, table); ug reads the result, with its numbers.
+// The hamza seat ئ before a vowel at the start of a word or after another vowel is not written in Cyrillic.
+name = Uyghur (Cyrillic)
+alias = uig-cyrl ug-kz
+script = Cyrl
+status = unmeasured
+spelling_of = ug
+
+[pre]
+ю > йу
+я > йа
+ё > йо
+э > е
+ы > и
+0 > ئ / #_[аәеиоөуү] | [аәеиоөуү]_[аәеиоөуү]
+а > ا
+ә > ە
+б > ب
+в > ۋ
+г > گ
+ғ > غ
+д > د
+е > ې
+ж > ژ
+җ > ج
+з > ز
+и > ى
+й > ي
+к > ك
+қ > ق
+л > ل
+м > م
+н > ن
+ң > ڭ
+о > و
+ө > ۆ
+п > پ
+р > ر
+с > س
+т > ت
+у > ۇ
+ү > ۈ
+ф > ف
+х > خ
+һ > ھ
+ц > س
+ч > چ
+ш > ش
+щ > ش
+ъ > 0
+ь > 0

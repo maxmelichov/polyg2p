@@ -1,0 +1,174 @@
+// Tatar in the Latin alphabet (Zamanälif, law of 2012; the ə of the Common Turkic alphabet for ä is read too).
+// The letters say what tt.rules has to infer from the Cyrillic: q ğ w and the vowels. Sources as in tt.rules.
+name = Tatar (Latin script)
+alias = tat-latn tt-latn-ru
+script = Latn
+status = indicative
+include = tt
+dotless_i = yes
+decimal = böten
+minus = minus
+
+[text]
+0 > - / {digit}_nç(e|ı)~{letter}
+{space} > - / {digit}_nç(e|ı)~{letter}
+
+[classes]
+LV = a ä ə e i ı o ö u ü é
+BC = a ı o u
+
+[pre]
+ə > ä
+
+[pre]
+nçe > 0 / #_#
+nçı > 0 / #_#
+
+[map]
+a > ɑ
+ä > æ
+b > b
+c > ʑ
+ç > ɕ
+d > d
+e > e
+é > e
+f > f
+g > ɡ
+ğ > ʁ
+h > h
+i > i
+ı > ɤ
+j > ʒ
+k > k
+l > l
+m > m
+n > n
+ñ > ŋ
+o > o
+ö > ɵ
+p > p
+q > q
+r > r
+s > s
+ş > ʃ
+t > t
+u > u
+u > w / {LV}_
+ü > y
+ü > w / {LV}_
+v > v
+w > w
+x > χ
+y > j
+z > z
+' > ʔ
+’ > ʔ
+
+[words]
+qayda qˈɑjdɑ
+qayçan qˈɑjɕɑn
+qaysı qˈɑjsɤ
+niçek nˈiɕek
+nindi nˈindi
+nigä nˈiɡæ
+närsä nˈærsæ
+ämma ˈæmmɑ
+läkin lˈækin
+aqça ɑqɕˈɑ
+baqça bɑqɕˈɑ
+barça bɑrɕˈɑ
+
+[clitics]
+da dä ta tä ğına genä qına kenä uq ük mı me bit häm
+
+[symbols]
+% = protsent
+& = häm
++ = plüs
+= = tigez
+€ = yevro
+$ = dollar
+£ = funt
+₽ = sum
+° = gradus
+
+[units]
+km = kilometr
+m = metr
+sm = santimetr
+mm = millimetr
+kg = kilogram
+g = gram
+l = litr
+ga = gektar
+
+[num]
+%cardinal
+0: nul
+1: ber
+2: ike
+3: öç
+4: dürt
+5: biş
+6: altı
+7: cide
+8: sigez
+9: tuğız
+10: un[>>]
+20: yegerme[ >>]
+30: utız[ >>]
+40: qırıq[ >>]
+50: ille[ >>]
+60: altmış[ >>]
+70: citmeş[ >>]
+80: siksän[ >>]
+90: tuqsan[ >>]
+100: yöz[ >>]
+200: << yöz[ >>]
+1000: meñ[ >>]
+2000: << meñ[ >>]
+1000000: << million[ >>]
+1000000000: << milliard[ >>]
+1000000000000: << trillion[ >>]
+%ordinal
+0: nulençe
+1: berençe
+2: ikençe
+3: öçençe
+4: dürtençe
+5: bişençe
+6: altınçı
+7: cidençe
+8: sigezençe
+9: tuğızınçı
+10: unınçı
+11: un>>
+20: yegermençe
+21: yegerme >>
+30: utızınçı
+31: utız >>
+40: qırığınçı
+41: qırıq >>
+50: illençe
+51: ille >>
+60: altmışınçı
+61: altmış >>
+70: citmeşençe
+71: citmeş >>
+80: siksänençe
+81: siksän >>
+90: tuqsanınçı
+91: tuqsan >>
+100: yözençe
+101: yöz >>
+200: <%cardinal< yözençe
+201: <%cardinal< yöz >>
+1000: meñençe
+1001: meñ >>
+2000: <%cardinal< meñençe
+2001: <%cardinal< meñ >>
+1000000: <%cardinal< millionınçı
+1000001: <%cardinal< million >>
+1000000000: <%cardinal< milliardınçı
+1000000001: <%cardinal< milliard >>

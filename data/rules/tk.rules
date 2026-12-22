@@ -1,0 +1,201 @@
+// Turkmen (standard, Teke base), Latin alphabet of 1993/1999. Written from published descriptions:
+// en.wikipedia.org/wiki/Turkmen_language, en.wikipedia.org/wiki/Turkmen_alphabet (Clark 1998 cited there).
+// s z are the dental fricatives θ ð. The spelling does not show: vowel length (at 'horse', at 'name' ɑːt) except in ä,
+// which is always long, and in üý iý; the uvular q ʁ of back words; the stress. Length is given to the suffixes and
+// loans where the shape tells it, and to a list of frequent stems with a Common Turkic long vowel; elsewhere it is
+// missing from the output.
+name = Turkmen
+alias = tuk tk-tm
+script = Latn
+gold = tuk_latn_broad tuk_latn_narrow
+decimal = bitin
+minus = minus
+
+[classes]
+BV = a o u y ā ō ū ȳ
+FV = e ä i ö ü ī ȫ ǖ
+L = a o u y ā ō ū ȳ e ä i ö ü ī ȫ ǖ
+CC = b ç d f g h j ž k l m n ň p r s ş t w ý z
+V = ɑ ɑː o oː u uː ɯ ɯː e eː æː i iː ø øː y yː
+C = b p t d t͡ʃ d͡ʒ f h χ ʁ ɡ q k l m n ŋ ɾ θ ð ʃ ʒ w j
+// endings that may follow a stem
+SF = lar ler y i yň iň uň üň ň ym im um üm m a e da de dan den ny ni nyň niň sy si syn sin myz miz ňyz ňiz yna ine na ne dyr dir ly li lyk lik ça çe çy çi ja je ky ki
+// stems with a long vowel: name mountain stone narrow snow blood goose number spring side oil hungry white few moon bee
+// heavy yellow rich exists garden; fire(ot is also grass) ten road empty; four self lake blue; salt ice; girl trace;
+// one tooth work people night
+ST = ad dag daş dar gan gaz san ýaz ýan ýag aç ak az aý ary agyr sary baý bar bag ýol ýok ýog boş dört dörd öz köl gök gög duz buz gyz yz bir diş iş il gije
+SL = ād dāg dāş dār gān gāz sān ýāz ýān ýāg āç āk āz āý āry āgyr sāry bāý bār bāg ýōl ýōk ýōg bōş dȫrt dȫrd ȫz kȫl gȫk gȫg dūz būz gȳz ȳz bīr dīş īş īl gīje
+
+[pre]
+// 2025-nji: the number is read as an ordinal, its ending is not read twice
+nji > 0 / #_#
+njy > 0 / #_#
+// ñ is a common typing of ň
+ñ > ň
+{ST} > {SL} / #_{SF}*#
+// the present tense -ýar and the converb -man have the length of their twins -ýär -män
+ar > ār / ý_# | ý_yn# | ý_syň# | ý_ys# | ý_syňyz# | ý_lar# | ý_dy{*}*# | ý_ka#
+an > ān / m_# | st_{SF}*# | ý_#
+// Persian and Arabic loans: a in the last closed syllable after a front vowel (kitap, insan, merdiwan), -hana, -dar
+// and -ban -jan -han, which no native participle in -an gives
+a > ā / {FV}{CC}+_{CC}+{SF}*#
+a > ā / [bjh]_n{SF}*#
+a > ā / h_na{SF}*#
+üý > ǖ
+iý > ī / _{CC}
+
+[map]
+a > ɑ
+ā > ɑː
+b > b
+ç > t͡ʃ
+d > d
+e > e
+ä > æː
+f > f
+g > ʁ / {BV}_ | _{BV} | {BV}{CC}_
+g > ɡ
+h > χ / _{BV} | {BV}_
+h > h
+i > i
+ī > iː
+j > d͡ʒ
+ž > ʒ
+k > q / _{BV} | {BV}_~{L} | {BV}{CC}_~{L}
+k > k
+l > l
+m > m
+n > n
+ň > ŋ
+o > o
+ō > oː
+ö > ø
+ȫ > øː
+p > p
+r > ɾ
+s > θ
+ş > ʃ
+t > t
+u > u
+ū > uː
+ü > y
+ǖ > yː
+w > w
+y > ɯ
+ȳ > ɯː
+ý > j
+z > ð
+
+[post]
+// initial back g is a stop
+ʁ > ɢ / #_ | [nŋ]_
+b > p / _#
+d > t / _#
+d͡ʒ > t͡ʃ / _#
+
+[stress]
+mono = yes
+// before the question -my/-mi and the negation in forms that cannot be anything else
+-2 / _{C}m(ɯ|i)#
+-2 / _{C}+(mɑθ|mez)#
+-3 / _{C}*(mɑ|me)(dɯ|di|dɯm|dim|dɯŋ|diŋ|dɯk|dik)#
+final
+
+[words]
+on ˈoːn
+barada bɑɾɑdˈɑ
+
+[clitics]
+we hem bilen da de
+
+[symbols]
+% = göterim
+& = we
++ = goşmak
+= = deň
+€ = ýewro
+$ = dollar
+£ = funt
+° = gradus
+№ = belgi
+
+[units]
+km = kilometr
+m = metr
+sm = santimetr
+mm = millimetr
+kg = kilogram
+g = gram
+l = litr
+ga = gektar
+t = tonna
+
+[num]
+%cardinal
+0: nol
+1: bir
+2: iki
+3: üç
+4: dört
+5: bäş
+6: alty
+7: ýedi
+8: sekiz
+9: dokuz
+10: on[ >>]
+20: ýigrimi[ >>]
+30: otuz[ >>]
+40: kyrk[ >>]
+50: elli[ >>]
+60: altmyş[ >>]
+70: ýetmiş[ >>]
+80: segsen[ >>]
+90: togsan[ >>]
+100: ýüz[ >>]
+200: << ýüz[ >>]
+1000: müň[ >>]
+2000: << müň[ >>]
+1000000: << million[ >>]
+1000000000: << milliard[ >>]
+1000000000000: << trillion[ >>]
+%ordinal
+0: nolunjy
+1: birinji
+2: ikinji
+3: üçünji
+4: dördünji
+5: bäşinji
+6: altynjy
+7: ýedinji
+8: sekizinji
+9: dokuzynjy
+10: onunjy
+11: on >>
+20: ýigriminji
+21: ýigrimi >>
+30: otuzynjy
+31: otuz >>
+40: kyrkynjy
+41: kyrk >>
+50: ellinji
+51: elli >>
+60: altmyşynjy
+61: altmyş >>
+70: ýetmişinji
+71: ýetmiş >>
+80: segseninji
+81: segsen >>
+90: togsanynjy
+91: togsan >>
+100: ýüzünji
+101: ýüz >>
+200: <%cardinal< ýüzünji
+201: <%cardinal< ýüz >>
+1000: müňünji
+1001: müň >>
+2000: <%cardinal< müňünji
+2001: <%cardinal< müň >>
+1000000: <%cardinal< millionynjy
+1000001: <%cardinal< million >>
+1000000000: <%cardinal< milliardynjy
+1000000001: <%cardinal< milliard >>
