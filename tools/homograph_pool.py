@@ -8,7 +8,8 @@ word, held-out = corpus eval split, tests/en_homograph_cases*.tsv, dev, dev2) ar
 The unit finder of the engine (`en_homograph --units`) is applied later, when the pool is labelled.
 
 usage: homograph_pool.py --kind lines|tatoeba|gutenberg|europarl --in PATH [PATH ...] --out OUT.jsonl --corpus CORPUS/data
-         [--cap 20000] [--init-cap 20000] [--seed 0] [--max-bytes N]
+         [--cap 20000] [--init-cap 20000] [--seed 0] [--max-bytes N] [--words FILE]
+--words FILE: collect only these words (first field of each line, split at a tab or `|`), for rows added to the table later.
 kinds: lines = one sentence per line; tatoeba = id<TAB>lang<TAB>text (bz2 ok); gutenberg = parquet with a `text` column (books;
        header/footer between the `*** START OF` / `*** END OF` marks removed, paragraphs un-wrapped, then split);
        europarl = a tgz of one-sentence-per-line files.
@@ -74,9 +75,11 @@ def main():
     ap.add_argument("--init-cap", type=int, default=20000)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--max-bytes", type=int, default=0)
+    ap.add_argument("--words")
     a = ap.parse_args()
     rnd = random.Random(a.seed)
     tw, full, g = LK.load_forbidden(a.corpus)
+    want = {re.split(r"[\t|]", l.strip())[0] for l in open(a.words, encoding="utf8") if l.strip() and l[0] != "#"} & tw if a.words else tw
     res = collections.defaultdict(list); seen_n = collections.Counter(); init = collections.defaultdict(list)
     seen = set(); nsent = ncand = nleak = 0
     for s in lines_of(a.kind, a.inp, a.max_bytes):
@@ -85,7 +88,7 @@ def main():
         if nw < 4 or nw > 40:
             continue
         toks = [(m.group().lower(), m.start(), m.end()) for m in TOK.finditer(s)]
-        hits = [(w, x, y) for w, x, y in toks if w in tw]
+        hits = [(w, x, y) for w, x, y in toks if w in want]
         if not hits:
             continue
         key = s.lower()

@@ -1,4 +1,8 @@
-"""Training rows for the Ukrainian context stress model (tools/train_ru.py format).
+"""Training rows for the context model beside a user-built uk_accents.lex (tools/uk_ctx_train.py).
+
+NOT SHIPPED, like tools/uk_build_lex.py: both the dictionary and the stress marks of the corpus are of unclear licence. The
+recogniser that marked the corpus was trained on Common Voice text stressed with ukrainian-word-stress and ukrainian-accentor
+(README of lang-uk/ukrainian-tts-preprocessing).
 
 usage: uk_ctx_rows.py stress.trie tags.py voa_stressed_cleaned_data.csv out.jsonl counts.json
 
@@ -15,8 +19,8 @@ from uk_build_lex import Trie, V
 def closed_class():
     """pronouns, adverbs, particles, auxiliaries: the hand-written table of src/uk.rs, where the recogniser's marks are poor"""
     src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "uk.rs"), encoding="utf8").read()
-    src = src[src.index("STRESS_TABLE: &[") :]
-    return {w: int(k) for w, k in re.findall(r'\("([^"]+)", (\d)\)', src[: src.index('("пане"')])}
+    src = src[src.index("CLOSED: &[") :]
+    return {w: int(k) for w, k in re.findall(r'\("([^"]+)", (\d)\)', src[: src.index("];")])}
 
 
 def lines(voa):

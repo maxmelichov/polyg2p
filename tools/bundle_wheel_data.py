@@ -21,7 +21,7 @@ DEST = os.path.join(ROOT, "bindings", "python", "python", "polyg2p", "data")
 
 # file -> licence of its source
 ALLOW = {
-    "en.lex": "CMUdict (BSD-style) + Moby Pronunciator (public domain) + tools/en_new.tsv",
+    "en.lex": "CMUdict (BSD-style) + Moby Pronunciator (public domain) + tools/en_new.tsv and tools/en_fix.tsv",
     "en.g2p": "trained on the entries of en.lex (CMUdict, BSD-style + Moby Pronunciator, public domain)",
     "en_homograph.g2p": "trained on CC BY, CC0 and public-domain text (tools/train_homograph_clean.py; docs/en_homograph_licence_notes.txt)",
     "ru_accents.lex": "RUAccent dictionaries (Apache-2.0)",
@@ -31,7 +31,6 @@ ALLOW = {
     "ru_train.lex": "RUAccent dictionaries (Apache-2.0)",
     "ru_yo.lex": "RUAccent dictionaries (Apache-2.0)",
     "ru_yo_homographs.lex": "RUAccent dictionaries (Apache-2.0)",
-    "uk_accents.lex": "stress dictionary of ukrainian-word-stress (MIT), tools/uk_build_lex.py",
     "da.lex": "NST Danish pronunciation lexicon (CC0), tools/da_build_lex.py",
     "da.l2s": "trained on the NST Danish pronunciation lexicon (CC0), tools/da_build_lex.py",
     "de.l2s": "trained on Viëtor 1921 (CC0 1.0; tools/de_build_lex.py)",

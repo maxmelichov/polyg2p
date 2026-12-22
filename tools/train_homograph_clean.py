@@ -4,6 +4,8 @@ Text: homograph_clean_pool.py (Tatoeba, CC BY news and videos, Project Gutenberg
 Labels: homograph_clean_pos.py + homograph_clean_sense.py, combined by homograph_clean_labels.py; plus the author-written seed sentences
 (homograph_seed_en.tsv, _r3, _r4). No sentence and no label of a published heteronym set is used: those are the tests.
 
+The add-on for the words the first network does not have is trained the same way on a pool of those words only (--pool-words --frames).
+
 usage: train_homograph_clean.py POOL.jsonl POS.tsv SENSE.tsv --out DIR --data DATA_DIR [--held HELD.txt] [--dev DEV.jsonl] [--d 64] [--buckets 65536]
  DEV.jsonl: {"s","a","b","word","gold_row"} lines, for progress only.
 """
@@ -60,6 +62,8 @@ def main():
     ap.add_argument("--smooth", type=float, default=0.05), ap.add_argument("--threads", type=int, default=4), ap.add_argument("--rng", type=int, default=0)
     ap.add_argument("--cache", help="reuse / write the featurised pool here (npz)")
     ap.add_argument("--held", help="evaluation sentences, one per line: never trained on")
+    ap.add_argument("--frames", help="JSONL of homograph_seed_r4.py: more author-written seeds")
+    ap.add_argument("--pool-words", action="store_true", help="seeds only for the words of POOL (an add-on network, tools/homograph_addon.py)")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     torch.set_num_threads(a.threads); torch.manual_seed(a.rng)
@@ -105,7 +109,14 @@ def main():
         few = [f"{table[r][0]}:{table[r][1]}={len(by.get(r, []))}" for r in range(R) if len(by.get(r, [])) < 20]
         print(f"{n_held} dropped as held-out, {sum(map(len, by.values()))} labelled, {len(items)} kept, readings with fewer than 20: {len(few)}\n  {' '.join(few)}", flush=True)
         X, Y, _ = feats(items)
-        SX, SY, _ = feats(seeds(row_of, held))
+        sd = seeds(row_of, held)
+        for l in open(a.frames, encoding="utf8") if a.frames else ():
+            o = json.loads(l)
+            if o["s"] not in held:
+                sd.append((o["s"], o["a"], o["b"], o["row"]))
+        if a.pool_words:
+            have = {table[r][0] for r in by}; sd = [x for x in sd if table[x[3]][0] in have]
+        SX, SY, _ = feats(sd)
         if a.cache:
             np.savez(a.cache, X=X, Y=Y, SX=SX, SY=SY, nb=a.buckets)
     print(f"pool {X.shape} seeds {SX.shape} [{time.time() - t0:.0f}s]", flush=True)

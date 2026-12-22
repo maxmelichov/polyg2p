@@ -1,7 +1,9 @@
 English heteronym model in the wheel (en_homograph.g2p, 2026-12-22): training sources and licences
 
 Trainer: tools/train_homograph_clean.py (bag3 classifier of tools/train_homograph3.py). Pipeline: homograph_clean_pool.py (sentences),
-homograph_clean_pos.py and homograph_clean_sense.py (labels), homograph_clean_labels.py (one reading per sentence).
+homograph_clean_pos.py and homograph_clean_sense.py (labels), homograph_clean_labels.py (one reading per sentence). The file holds two networks:
+one for 313 words and an add-on for 24 more (tools/homograph_addon.py), trained on sentences of the same pool and Tatoeba that hold one of the 24
+words, part-of-speech labels only, and the author-written frames of tools/homograph_seed_r4.py.
 
 Training text (none of it share-alike or non-commercial; no Wikipedia text; no sentence of a published heteronym set)
 - Tatoeba English sentences: CC BY 2.0 FR.
@@ -10,7 +12,7 @@ Training text (none of it share-alike or non-commercial; no Wikipedia text; no s
 - Common Pile Project Gutenberg books and US Government Publishing Office documents: public domain in the US.
 - Common Voice English sentence-collector text: CC0 1.0.
 - tools/homograph_seed_en.tsv, homograph_seed_en_r3.tsv, homograph_seed_en_r4.tsv, data/en_homograph.tsv, data/en_classes.tsv: author-written.
-Sentences equal to, or sharing an 8-word window with, a sentence of the evaluation sets below or of tests/en_homograph_cases*.tsv were removed
+Sentences equal to, or sharing an 8-word window with, a sentence of the evaluation sets below or of tests/en_homograph_cases*.tsv, en_homograph_dev3.tsv were removed
 (train_homograph_clean.py --held).
 
 Labelling models (training time only, never shipped)
@@ -20,7 +22,8 @@ Labelling models (training time only, never shipped)
 Evaluation only, never trained on: Wikipedia Homograph Data (sentences CC BY-SA), LlamaHD (CC BY-NC 4.0), heteronym-bench (CC BY-SA 4.0),
 UD English-EWT (CC BY-SA 4.0), prosodic-abx (CC BY 4.0), English Prosody Dataset sentence lists (osf.io/pkrh8, no licence stated).
 
-Earlier optional model (round 3, never shipped, 162 words; the file still loads and then covers only its own words): training sources and licences
+Earlier optional models (rounds 3 and 4, never shipped, 162 and 282 words; the files still load and then cover only their own words): training
+sources and licences
 
 Trainer: tools/train_homograph3.py (bag3 student), tools/homograph_pool.py, homograph_pool_merge.py, homograph_label3.py,
 homograph_agree.py, homograph_policy3.py, homograph_bag3_export.py; polyg2p commit recorded in the PR.
@@ -44,3 +47,13 @@ Labelling models (training time only, never shipped, no output kept except the t
   part-of-speech pairs only.
 
 Not used: Wikipedia text as a pool, OpenSubtitles, wikiHow, news crawls, UD English-EWT (CC BY-SA; selection only), GUM, Stack Exchange.
+
+Round 4 (the add-on network for the appended noun / verb stress pairs)
+- Text: the same files of the same sources as above (Tatoeba, Project Gutenberg, Europarl, Common Voice sentence text, OANC); the round-3
+  training data, gold train split included, was used beside them. Seed frames (tools/homograph_seed_r4.py) are author-written.
+- Labels: spaCy en_core_web_trf 3.7.3 (MIT; roberta-base, trained on OntoNotes 5, ClearNLP conversion, WordNet 3.0) and en_core_web_sm 3.7.1
+  (MIT): the part-of-speech tag of the target word where both agree. Training time only, never shipped. The NLTK averaged perceptron
+  (MIT) was tried as a third vote and not used: its fixed-tag list calls survey, contracts and projects nouns in every sentence.
+- Word choice: CMUdict (BSD) and Webster's Unabridged Dictionary, 1913 (Project Gutenberg 29765, public domain in the US), as evidence
+  for which words have two stresses. The pronunciations in the table are author-written in polyg2p's notation.
+- UD English-EWT (CC BY-SA): selection only, as in round 3.

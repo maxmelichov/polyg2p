@@ -1,6 +1,6 @@
 # English heteronym model, round 3
 
-Replaced on 2026-12-22 by the model in the wheel (`tools/train_homograph_clean.py`, 313 words; numbers in [results/en.md](results/en.md), sources in
+Replaced on 2026-12-22 by the model in the wheel (`tools/train_homograph_clean.py`, 337 words; numbers in [results/en.md](results/en.md), sources in
 [en_homograph_licence_notes.txt](en_homograph_licence_notes.txt)). A round-3 file put in the data
 directory still loads and covers its own 162 words.
 

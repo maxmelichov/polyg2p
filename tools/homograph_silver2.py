@@ -13,7 +13,8 @@ Differences from v1 (each one answers a measured failure of round 1):
 
 Sources: Tatoeba English (CC BY 2.0 FR), WordNet 3.1 (WordNet licence), the gold train split only for the per-word prior
 (counts, no text). usage:
-  homograph_silver2.py SENTENCES.txt WORDNET_DICT_DIR CORPUS/data OUT.jsonl [--per-word N] [--seed S]
+  homograph_silver2.py SENTENCES.txt WORDNET_DICT_DIR CORPUS/data OUT.jsonl [--per-word N] [--seed S] [--round4]
+--round4: only the words added after the corpus words (they have no gold prior, so both readings get the same share).
 Each line: {"s", "a", "b", "row", "kind": "A|B|C|T", "init": bool, "src"}.
 """
 import collections, json, math, os, random, re, sys
@@ -50,7 +51,8 @@ def gold_prior(corpus, table):
     cands = bench.load_wordids(corpus)
     row_of = {}
     for i, (w, r, c, ipa) in enumerate(table):
-        row_of[(w, bench.match(ipa, cands[w]))] = i
+        if w in cands:
+            row_of[(w, bench.match(ipa, cands[w]))] = i
     cnt = collections.Counter()
     for h in cands:
         for r in bench.read_tsv(os.path.join(corpus, "train", h + ".tsv")):
@@ -78,6 +80,8 @@ def main():
     for c in ("N", "NPL", "A"):
         forms[c] = {f for f in forms[c] if not f.endswith(("ing", "ed", "ly"))}
     prior = gold_prior(corpus, table)
+    if "--round4" in sys.argv:
+        byw = {w: r for w, r in byw.items() if w in v1.R4_WORDS}
     # ---- sentences
     sents = []
     for l in open(sent_path, encoding="utf8"):
@@ -154,7 +158,7 @@ def main():
         if srcs:
             bw[w][r] = [h for sw in srcs.lower().split() for h in byword_b.get(sw, [])]
     for w, d in bw.items():
-        if len(d) == len(byw[w]) and all(len(h) >= 200 for h in d.values()):
+        if w in byw and len(d) == len(byw[w]) and all(len(h) >= 200 for h in d.values()):
             for r, hits in d.items():
                 for (si, a, b) in hits:
                     cand[index[(w, r)]].append((si, a, b, "B", False, sents[si][a:b].lower()))

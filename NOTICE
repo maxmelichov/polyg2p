@@ -37,6 +37,10 @@ data/lo_words.txt (Lao word list, for the segmenter)
     CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR
     OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
+data/es_accents.txt, data/fr_words.tsv
+    Spanish words whose written accent is often left out, and readings of French names, loans and irregular words. Both
+    written by the polyg2p authors.
+
 da.lex, da.l2s (Danish lexicon and the letter-to-sound trees trained on it)
     Converted from the NST Pronunciation Lexicon for Danish (dan030224NST.pron), published by Språkbanken at
     the National Library of Norway (https://www.nb.no/sprakbanken/en/resource-catalogue/oai-nb-no-sbr-26/),
@@ -52,8 +56,10 @@ data/bn.ltag, data/ne.ltag, data/si.ltag (Bengali, Nepali and Sinhala letter tag
     (https://creativecommons.org/licenses/by/4.0/). Changes made: transcriptions converted to polyg2p's symbols,
     the notation normalised (tools/google_lex.py), four fifths of the words used, the rest held out for testing.
 
-en.lex (English lexicon) and en.g2p (English out-of-vocabulary model)
-    Derived from the CMU Pronouncing Dictionary:
+en.lex (English lexicon), en.g2p (English out-of-vocabulary model) and data/en_compound_tails.tsv (second elements of
+English compounds, built by tools/en_compound_tails.py)
+    Derived from the CMU Pronouncing Dictionary. en.lex also holds the 1,159 entries of tools/en_fix.tsv (corrections and
+    words CMUdict lacks), written by hand by the polyg2p authors (Apache-2.0). CMUdict:
     Copyright (C) 1993-2015 Carnegie Mellon University. All rights reserved.
     Redistribution and use in source and binary forms, with or without
     modification, are permitted provided that the following conditions are met:
@@ -114,8 +120,8 @@ data/en_gb_lex.tsv (Southern British forms of about 1,000 words)
     data/en_brit_words.tsv alone (see docs/english-accents.md for what
     that costs in accuracy).
 
-data/en_homograph.tsv, tests/en_homograph_cases.tsv
-    Reading table (313 English heteronyms, 628 readings) and test sentences written by the polyg2p authors.
+data/en_homograph.tsv, tests/en_homograph_*.tsv
+    Reading table (337 English heteronyms, 676 readings) and test sentences written by the polyg2p authors.
 
 data/en_gb_func.tsv, data/en_brit_words.tsv
     Short lists of British function-word and word forms written by the polyg2p authors.
@@ -130,7 +136,7 @@ en_homograph.g2p (English heteronym model, in the wheel)
       Common Voice sentence collections (https://github.com/common-voice/common-voice), CC0 1.0.
     The readings were assigned by spaCy en_core_web_sm (MIT, Explosion), by a masked language model
     (distilroberta-base, Apache-2.0) scoring word lists written by the polyg2p authors, and by the authors' own sentences
-    (tools/homograph_seed_en*.tsv). Neither model is included.
+    (tools/homograph_seed_en*.tsv, tools/homograph_seed_r4.py). Neither model is included.
 
 data/it_suffix.tsv, data/it_open.tsv (Italian stress / vowel-openness statistics)
     Aggregate counts computed from WikiPron's Italian data, which is extracted
@@ -167,12 +173,21 @@ uk.lex (optional Ukrainian stress lexicon, data pack, not in the wheel)
     forms) plus tools/uk_stress.py output from WikiPron / Wiktionary. Wiktionary text is dual-licensed CC BY-SA 4.0
     and GFDL (https://en.wiktionary.org/wiki/Wiktionary:Copyrights, checked 2026-11-28; the kaikki.org index page
     itself states no licence, only a citation request). The data is share-alike and therefore kept outside the
-    Apache-licensed package. Data from dict_uk / ukrainian-word-stress (non-commercial licence) is not used.
+    Apache-licensed package. Data from dict_uk (non-commercial licence) and ukrainian-word-stress
+    (its dictionary states no licence) is not used.
 
 data/uk_stem.tsv, data/uk_suffix.tsv, data/uk_stress_exceptions.tsv (Ukrainian stress statistics and exception rows)
     Aggregate counts, and 394 word -> stressed-vowel rows, computed from the stress-marked headwords and inflected forms
     in the kaikki.org extract of en.wiktionary (CC BY-SA 4.0 / GFDL; tools/uk_stress.py --kaikki, tools/uk_exceptions.py).
     Individual stress positions are facts about words; the files hold no Wiktionary text. Same treatment as data/it_suffix.tsv.
+
+data/uk_hrinchenko.tsv (Ukrainian stress of 6,459 forms)
+    From Borys Hrinchenko, Словарь української мови, Kyiv 1907-1909 (reprint Berlin 1924), as transcribed on Ukrainian
+    Wikisource, https://uk.wikisource.org/wiki/Словарь_української_мови_(1924). Public domain; the page states: "Цей твір
+    перебуває в суспільному надбанні в усьому світі, тому що він опублікований до 1 січня 1931 року і автор помер щонайменше
+    100 років тому." Only headwords, accents, grammatical labels and printed endings were read (tools/uk_hrinchenko.py), and
+    the forms were chosen by their occurrence in Tatoeba (CC BY 2.0 FR) and Common Voice (CC0) sentences.
+data/uk_stress_hand.tsv: written by hand for this project.
 
 it.lex also from tools/it_kaikki.py: stress-marked IPA of single-word headwords in the kaikki.org extract of en.wiktionary
     (CC BY-SA 4.0 / GFDL), merged over the WikiPron entries; optional pack, not in the wheel.
@@ -364,6 +379,10 @@ yue.lex - Cantonese lexicon (src/yue.rs), 3.4 MB, in the wheel: built by tools/b
         Linguistics Infrastructure Development Workgroup (CanCLID): CC BY 4.0, https://github.com/rime/rime-cantonese,
         https://github.com/CanCLID/rime-cantonese-upstream; changed: keyed by simplified characters, merged with the
         sources below. The ODbL file jyut6ping3.maps is not used.
+        rime-cantonese-upstream names as sources of its entries, among others, the word list of words.hk ("Data License:
+        public domain. Credits to words.hk appreciated.", https://words.hk/faiman/analysis/wordslist/, read 2026-12-22), the
+        LSHK Jyutping table, hambaanglaang.hk and printed dictionaries; it does not say which entry comes from which, and
+        states no separate terms for them. No words.hk dictionary entry (Non-Commercial Open Data License) was downloaded.
     ToJyutping readings (trie.txt): BSD-2-Clause, Copyright (c) 2024 Cantonese Computational Linguistics Infrastructure
         Development Workgroup, https://github.com/CanCLID/ToJyutping (licence text below)
     HKCanCor (reading counts of the dev part of a hash split of its files): CC BY 4.0, attribution: Luke & Wong, 2015
@@ -511,26 +530,12 @@ data/la_quantity.txt (Latin vowel quantity of the penult), compiled in
     Written by the polyg2p authors from the grammar.
 
 data/be_stress.bin - Belarusian stress model, compiled into the crate: converted by tools/stress_ngram_export.py from
-    the Belarusian "simple accentor" of silero-stress (https://github.com/snakers4/silero-stress), distributed under
-    the MIT License:
+    the Belarusian "simple accentor" of silero-stress (https://github.com/snakers4/silero-stress), a trained model that its
+    authors distribute under the MIT License; they do not say what it was trained on:
 
     Copyright (c) 2020-present Silero Team
 
-uk_accents.lex - Ukrainian stress lexicon, in the wheel, and data/uk_stress_exceptions.tsv: converted by
-    tools/uk_build_lex.py from the stress dictionary of ukrainian-word-stress
-    (https://github.com/lang-uk/ukrainian-word-stress), distributed under the MIT License:
-
-    Copyright (c) 2022 lang-uk
-
-    Origin: that dictionary is compiled from https://github.com/lang-uk/ukrainian-word-stress-dictionary, which names
-    "Словники України" (Ukrainian Lingua-Information Fund, https://lcorp.ulif.org.ua/dictua/) as its basis and states
-    no licence of its own; the MIT licence is the one of the package that distributes the dictionary.
-
-    The order of the readings of ambiguous forms and data/uk_ctx.bin (tools/uk_ctx_train.py) use the stress-marked
-    Voice of America corpus of https://github.com/lang-uk/ukrainian-tts-preprocessing (Apache-2.0; the text is a work
-    of the US government, public domain).
-
-    MIT License, for both works above:
+    MIT License:
     Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
     documentation files (the "Software"), to deal in the Software without restriction, including without limitation
     the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and
@@ -565,5 +570,4 @@ data/num_gender.tsv - endings that tell the gender of a counted noun, compiled i
     EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
     The Ukrainian, Belarusian, Czech and Slovak rows are aggregate statistics over the word forms of Tatoeba sentences
-    (https://tatoeba.org, CC BY 2.0 FR) and, for Belarusian and Slovak, Common Voice sentences (CC0); the Ukrainian ones
-    also use the word list of ukrainian-word-stress (MIT, above).
+    (https://tatoeba.org, CC BY 2.0 FR) and, for Ukrainian, Belarusian and Slovak, Common Voice sentences (CC0).

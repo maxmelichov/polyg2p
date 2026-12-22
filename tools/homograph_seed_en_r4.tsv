@@ -91,3 +91,156 @@ The tear in her jacket got bigger.	tear	rip
 The scan showed a tear in the ligament.	tear	rip
 A single tear ran down his cheek.	tear	cry
 The police fired tear gas into the crowd.	tear	cry
+# the noun / verb pairs of the add-on network (tools/homograph_addon.py)
+He decided to absent himself from the meeting.	absent	verb
+You may not absent yourself without permission.	absent	verb
+She would often absent herself for days.	absent	verb
+They absent themselves whenever there is work to do.	absent	verb
+No juror shall absent himself during the trial.	absent	verb
+I had to absent myself from dinner.	absent	verb
+Why did you absent yourself last night?	absent	verb
+Members who absent themselves lose their vote.	absent	verb
+We cannot absent ourselves from this debate.	absent	verb
+He asked leave to absent himself for an hour.	absent	verb
+Pupils must not absent themselves from class.	absent	verb
+It would be rude to absent ourselves now.	absent	verb
+Three pupils were absent today.	absent	adj
+She has been absent since Monday.	absent	adj
+He gave an absent nod and went on reading.	absent	adj
+Any trace of fear was absent from his voice.	absent	adj
+The mayor addresses the crowd at noon.	addresses	verb
+This chapter addresses the main question.	addresses	verb
+She always addresses him as doctor.	addresses	verb
+The new law addresses the problem of waste.	addresses	verb
+He addresses every letter by hand.	addresses	verb
+Nobody addresses the real issue.	addresses	verb
+Please check both addresses.	addresses	noun
+The addresses are in the back of the book.	addresses	noun
+We lost all our email addresses.	addresses	noun
+An affix can stand before or after the stem.	affix	noun
+Take away the affix and look at the root.	affix	noun
+This affix turns a verb into a noun.	affix	noun
+The table shows each affix with an example.	affix	noun
+Please affix a stamp to the envelope.	affix	verb
+You must affix the label to the box.	affix	verb
+They affix a small tag to every coat.	affix	verb
+Affix your signature at the bottom of the page.	affix	verb
+This cream combats dry skin.	combats	verb
+The agency combats fraud.	combats	verb
+Regular exercise combats stress.	combats	verb
+The new drug combats the virus well.	combats	verb
+She combats every form of injustice.	combats	verb
+It cleans the air and combats bad smells.	combats	verb
+Few soldiers survived both combats.	combats	noun
+The combats lasted until sunset.	combats	noun
+He went to the woods to commune with nature.	commune	verb
+They commune with the spirits of their dead.	commune	verb
+She likes to sit there and commune with the sea.	commune	verb
+Monks commune in silence.	commune	verb
+We could commune with them only by letter.	commune	verb
+To commune with animals takes patience.	commune	verb
+I want to commune with my own thoughts.	commune	verb
+She grew up in a commune near the coast.	commune	noun
+The commune has a school and a church.	commune	noun
+Each commune elects its own mayor.	commune	noun
+He contents himself with a cup of tea.	contents	verb
+The author contents himself with a few hints.	contents	verb
+It never contents her for long.	contents	verb
+Nothing contents him any more.	contents	verb
+The committee contents itself with a warning.	contents	verb
+Whoever contents himself with little is rich.	contents	verb
+A simple meal contents the old man.	contents	verb
+The contents of the box were gone.	contents	noun
+Read the table of contents first.	contents	noun
+He emptied the contents into the sink.	contents	noun
+He did not dare to essay the climb.	essay	verb
+She will essay the role of the queen.	essay	verb
+They essay a new style in every book.	essay	verb
+I would not essay such a task alone.	essay	verb
+Few singers essay this part before forty.	essay	verb
+He essays a smile, but fails.	essays	verb
+The actor essays the part of a priest.	essays	verb
+She essays a difficult jump.	essays	verb
+The film essays a portrait of the city.	essays	verb
+Her essays are short and funny.	essays	noun
+He has to grade fifty essays.	essays	noun
+She wrote an essay about bees.	essay	noun
+The excise on tobacco went up again.	excise	noun
+They pay excise on every barrel.	excise	noun
+An excise duty was put on salt.	excise	noun
+The excise office is closed.	excise	noun
+The doctors had to excise the growth.	excise	verb
+The editor wants to excise two chapters.	excise	verb
+We should excise that sentence.	excise	verb
+Do not mismatch the plates and cups.	mismatch	verb
+There is a mismatch between the two lists.	mismatch	noun
+The overflow goes into a second tank.	overflow	noun
+An overflow pipe runs along the wall.	overflow	noun
+We seat the overflow in the next room.	overflow	noun
+The error is caused by a buffer overflow.	overflow	noun
+Rivers overflow in spring.	overflow	verb
+The sink will overflow if you leave the tap on.	overflow	verb
+Her closets overflow with shoes.	overflow	verb
+The shifts overlap by an hour.	overlap	verb
+These two courses overlap.	overlap	verb
+There is little overlap between the groups.	overlap	noun
+His job overlaps with hers.	overlaps	verb
+The red area overlaps the blue one.	overlaps	verb
+We removed the overlaps between the files.	overlaps	noun
+Small overlaps are allowed.	overlaps	noun
+The purport of his speech was clear.	purport	noun
+She did not grasp the purport of the letter.	purport	noun
+What was the purport of their talk?	purport	noun
+I told him the purport of the message.	purport	noun
+The general purport of the text is simple.	purport	noun
+The papers purport to be originals.	purport	verb
+They purport to speak for all of us.	purport	verb
+These rules purport to protect the poor.	purport	verb
+I do not purport to know everything.	purport	verb
+The stone will rebound from the wall.	rebound	verb
+Prices may rebound next month.	rebound	verb
+Tourism began to rebound in May.	rebound	verb
+He scored on the rebound.	rebound	noun
+A quick rebound in trade surprised us.	rebound	noun
+The echo rebounds from the cliff.	rebounds	verb
+The economy rebounds after each crisis.	rebounds	verb
+He averages eight rebounds a game.	rebounds	noun
+Parliament will recess before the holidays.	recess	verb
+Let us recess for a few minutes.	recess	verb
+The children play tag at recess.	recess	noun
+A small lamp stood in the recess.	recess	noun
+The court is in recess.	recess	noun
+He retakes the exam in June.	retakes	verb
+The army retakes the hill at dawn.	retakes	verb
+The scene needed four retakes.	retakes	noun
+There are no retakes in life.	retakes	noun
+A fuel surcharge was added to the bill.	surcharge	noun
+There is no surcharge for luggage.	surcharge	noun
+They surcharge guests who arrive late.	surcharge	verb
+The city plans to surcharge heavy cars.	surcharge	verb
+The traverse of the glacier took six hours.	traverse	noun
+It was her first winter traverse.	traverse	noun
+After a long traverse we reached the hut.	traverse	noun
+The traverse to the left is dangerous.	traverse	noun
+Two railways traverse the plain.	traverse	verb
+You must traverse the valley on foot.	traverse	verb
+The uplift of the mountains took ages.	uplift	noun
+There was an uplift in sales before Christmas.	uplift	noun
+His words gave us an uplift.	uplift	noun
+The uplift began ten million years ago.	uplift	noun
+We expect a small uplift in wages.	uplift	noun
+Tectonic uplift raised the coast.	uplift	noun
+Good music can uplift a tired mind.	uplift	verb
+These stories uplift me.	uplift	verb
+They want to uplift the poor.	uplift	verb
+She followed the dictate of her heart.	dictate	noun
+It was a dictate of common sense.	dictate	noun
+They ignored every dictate from the capital.	dictate	noun
+This dictate was never put in writing.	dictate	noun
+The party accepted the dictate without a word.	dictate	noun
+No dictate of fashion could move him.	dictate	noun
+He obeys the dictates of his conscience.	dictates	noun
+The dictates of fashion change fast.	dictates	noun
+The weather dictates our plans.	dictates	verb
+She dictates her letters to a clerk.	dictates	verb
+Custom dictates what we wear.	dictates	verb

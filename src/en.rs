@@ -16,6 +16,8 @@ use crate::Out;
 
 const FUNC_TSV: &str = include_str!("../data/en_func.tsv");
 const MERGE_TSV: &str = include_str!("../data/en_merge.tsv");
+/// second element of a compound -> its reading there (tools/en_compound_tails.py, from CMUdict)
+const TAILS_TSV: &str = include_str!("../data/en_compound_tails.tsv");
 const HOMOGRAPH_TSV: &str = include_str!("../data/en_homograph.tsv");
 /// An input needs this many words before the heteronym model reads it (`to record`, `a record`); a single word (word lists, `--words`)
 /// keeps the dictionary reading.
@@ -59,6 +61,7 @@ pub struct English {
     cache: std::sync::Mutex<HashMap<String, String>>,
     func: HashMap<&'static str, &'static str>,
     merge: HashMap<&'static str, &'static str>,
+    tails: HashMap<&'static str, &'static str>,
     /// optional sentence-level model for the words of data/en_homograph.tsv (`en_homograph.g2p`)
     hg: Option<homograph::Model>,
 }
@@ -160,6 +163,73 @@ fn s_ending(p: &str) -> &'static str {
     }
 }
 
+/// Stem + suffix, with the changes the lexicon's own derived words have at the boundary: t between a vowel (or r) and an
+/// unstressed vowel is flapped (quitted, waiter), a final r-coloured vowel links with ɹ (labouring, favourable), l + ly has
+/// one l (fearfully), consonant + le loses its ə (peddler, hurtling), -ical + ly is -ɪkli, and the final i of a -y stem is ɪ before -ly and -ful (happily; penniless keeps it).
+fn join_suffix(stem: &str, p: &str, suf: &str, tail: &str) -> String {
+    let vowel = |c: char| VOWEL_START.contains(c) || c == 'ː';
+    if tail.starts_with(|c| VOWEL_START.contains(c)) {
+        if let Some(head) = p.strip_suffix("əl").filter(|h| stem.ends_with("le") && !h.ends_with(|c| vowel(c) || c == 'ɹ')) {
+            return match head.strip_suffix('ɾ') {
+                Some(h) => format!("{h}tl{tail}"),
+                None => format!("{head}l{tail}"),
+            };
+        }
+        if let Some(head) = p.strip_suffix('t').filter(|h| h.ends_with(|c| vowel(c) || c == 'ɹ')) {
+            return format!("{head}ɾ{tail}");
+        }
+        if p.ends_with('ɚ') || p.ends_with("ɜː") {
+            return format!("{p}ɹ{tail}");
+        }
+    }
+    if suf == "ly" {
+        if let Some(head) = p.strip_suffix("ɪkəl") {
+            return format!("{head}ɪkli");
+        }
+        if let Some(head) = p.strip_suffix('l') {
+            return format!("{head}{tail}");
+        }
+    }
+    if matches!(suf, "ly" | "ful") {
+        if let Some(head) = p.strip_suffix('i') {
+            return format!("{head}ɪ{tail}");
+        }
+    }
+    format!("{p}{tail}")
+}
+
+/// Prefix + word, with the lexicon's stress pattern: a one-syllable prefix right before the primary stress is unstressed
+/// (dispute, miscount, rejoice with ᵻ, reopen with i), before a later stress it takes a secondary one (unconvinced, reorganization). An
+/// initial ɐ is ə inside the word (unaffected), ɚ links with ɹ (superintend) and s + s is one s (dissent; not in misspell).
+fn join_prefix(pre: &str, ph: &str, p: &str) -> String {
+    let mut rest = p.strip_prefix('ɐ').map_or_else(|| p.to_string(), |r| format!("ə{r}"));
+    let vowels = |s: &str| s.chars().filter(|&c| VOWEL_START.contains(c)).count();
+    let next_primary = p.find('ˈ').is_some_and(|i| vowels(&p[..i]) == 0);
+    let mut head = ph.to_string();
+    if matches!(pre, "un" | "re" | "non" | "pre" | "mis" | "dis" | "sub" | "trans") {
+        head = head.replace('ˌ', "");
+        if next_primary {
+            if pre == "re" {
+                head = if starts_with_vowel(p) { "ɹi" } else { "ɹᵻ" }.into();
+            }
+        } else {
+            let i = head.find(|c| VOWEL_START.contains(c)).unwrap_or(0);
+            head.insert(i, 'ˌ');
+        }
+    }
+    if head.ends_with('ɚ') && starts_with_vowel(p) {
+        head.push('ɹ');
+    }
+    // transact, transgender with z, transfigure with s
+    if pre == "trans" && rest.starts_with(|c| !matches!(c, 'p' | 't' | 'k' | 'f' | 'θ' | 's' | 'ʃ' | 'ʧ' | 'h')) {
+        head = head.replace('s', "z");
+    }
+    if pre != "mis" && head.ends_with('s') && rest.starts_with('s') {
+        rest.remove(0);
+    }
+    head + &rest
+}
+
 /// Edit distance between two pronunciations, stress marks ignored.
 fn edit(a: &str, b: &str) -> usize {
     let a: Vec<char> = a.chars().filter(|c| !matches!(c, 'ˈ' | 'ˌ')).collect();
@@ -179,6 +249,28 @@ fn table(s: &'static str) -> HashMap<&'static str, &'static str> {
     s.lines().filter_map(|l| l.split_once('\t')).collect()
 }
 
+/// Lexicon entries that are a name or a rare word where they start a longer one (gram-marian, merc-hantman, reap-portions).
+const NOT_HEAD: &[&str] = &[
+    "bene", "best", "brus", "che", "clothe", "cull", "dea", "decom", "dep", "exec", "gram", "hal", "hear", "isom", "laun", "lie", "lieu", "mace", "malin",
+    "merc", "mis", "mono", "muds", "par", "quon", "reap", "sir", "sten", "stent",
+];
+/// Heads in -s that are a word of their own, so the s is not the start of the second element.
+const PLURAL_HEAD: &[&str] = &["news", "sales", "sports", "clothes", "gas", "bus", "cross", "class", "glass", "grass", "brass", "press", "mass", "pass"];
+/// Second elements (without a plural -s) that surnames and place names do not end in: only these split a word with a capital.
+const NOUN_TAILS: &[&str] = &[
+    "back", "backed", "bag", "ball", "band", "bird", "bitten", "board", "boarding", "boat", "bodie", "body", "bone", "book", "bound", "box", "boxe", "boxing",
+    "brain", "brained", "bread", "break", "breaker", "breaking", "breeding", "broiled", "broker", "brush", "brushe", "button", "cake", "cap", "car", "card",
+    "care", "case", "cast", "caster", "casting", "catcher", "chair", "chat", "check", "checked", "checker", "checking", "children", "cloth", "clothe", "coat",
+    "coated", "code", "crow", "cutter", "cutting", "dog", "down", "drop", "eye", "fight", "fighter", "fighting", "finger", "fish", "fishe", "flie", "flight",
+    "fly", "folk", "footed", "girl", "guard", "gun", "hair", "handed", "headed", "hearted", "heartedly", "hole", "holder", "hook", "horn", "house", "keeper",
+    "kill", "knife", "knive", "light", "line", "link", "load", "loaded", "loading", "locker", "loud", "maid", "maker", "making", "maxxing", "monger", "most",
+    "mouth", "mouthed", "nail", "necked", "nut", "out", "over", "paper", "parent", "person", "piece", "pipe", "plane", "play", "pole", "pot", "proof",
+    "proofed", "proofing", "roll", "rolled", "room", "row", "saw", "scape", "screen", "screening", "script", "shake", "shaker", "shell", "shift", "shirt", "shop",
+    "shot", "show", "sick", "skin", "smith", "space", "spread", "spring", "stand", "stick", "stopper", "stream", "streaming", "string", "stroke", "suit", "surfing",
+    "sucker", "tail", "tailed", "time", "tooth", "top", "trap", "up", "waiter", "walker", "wall", "ware", "watch", "watche", "water", "way", "weight", "woman", "women",
+    "word", "work", "writer", "writing",
+];
+
 const VOWEL_START: &str = "aeiouæɑɔəɛɜɪʊʌɚᵻɐ";
 
 fn starts_with_vowel(ph: &str) -> bool {
@@ -193,6 +285,7 @@ impl English {
             cache: Default::default(),
             func: table(FUNC_TSV),
             merge: table(MERGE_TSV),
+            tails: table(TAILS_TSV),
             hg: None,
         }
     }
@@ -310,15 +403,70 @@ impl English {
         p
     }
 
-    /// Known word + productive suffix / prefix (cheap, and more reliable than the
-    /// model when it applies). There is no split into two known words: on words
-    /// held out of the lexicon it was right for under a third (hatred = hat+red,
-    /// theories = theo+ries), well below the model.
+    /// A compound read as its two words, first-stressed: a known word + a second element that compounds of the lexicon
+    /// have (`data/en_compound_tails.tsv`: wash-stand, touch-screen), else a 4+ letter word + a 6+ letter word
+    /// (country-women, church-warden). The longest second element wins. Any two known words would be wrong more often than
+    /// the model (hatred = hat+red, theories = theo+ries). A word with a capital (`name`) is only split before a second element
+    /// that names do not end in ([`NOUN_TAILS`]: Touchscreens, Livestreams; not Townsend, Salisbury).
+    fn compound(&self, lw: &str, name: bool) -> Option<String> {
+        let lex = self.lex.as_ref()?;
+        let n = lw.len();
+        if lw.ends_with("ness") || lw.ends_with("ability") || lw.ends_with("abilities") || lw.ends_with("fullest") {
+            return None;
+        }
+        let head = |a: &str| {
+            let p = match a {
+                "wind" => "wˈɪnd",
+                "bow" => "bˈoʊ",
+                "every" => "ˈɛvɹi",
+                "meta" => "mˈɛɾə",
+                "tele" => return None,
+                _ if NOT_HEAD.contains(&a) => return None,
+                _ => lex.get(a).filter(|p| p.contains('ˈ'))?,
+            };
+            Some(p.strip_suffix('ʦ').map_or_else(|| p.to_string(), |h| format!("{h}ts")))
+        };
+        for i in 3..n.saturating_sub(2) {
+            if name && !NOUN_TAILS.contains(&lw[i..].trim_end_matches('s')) {
+                continue;
+            }
+            if let (Some(t), Some(h)) = (self.tails.get(&lw[i..]), head(&lw[..i])) {
+                // door-stops, not doors-tops: the s belongs to the second word when that is one
+                if lw[..i].ends_with('s') && !PLURAL_HEAD.contains(&&lw[..i]) {
+                    if let (Some(t), Some(h)) = (lex.get(&lw[i - 1..]), head(&lw[..i - 1])) {
+                        return Some(h + &t.replace('ˌ', "").replace('ˈ', "ˌ"));
+                    }
+                }
+                return Some(h + t);
+            }
+        }
+        for i in 4..n.saturating_sub(5) {
+            // ortho-, retro-, omni- are no words here, and maceration is not mace + ration
+            if lw[..i].ends_with(['a', 'i', 'o']) || lw.ends_with("ion") || name && !NOUN_TAILS.contains(&lw[i..].trim_end_matches('s')) {
+                continue;
+            }
+            if let (Some(t), Some(h)) = (lex.get(&lw[i..]), head(&lw[..i])) {
+                return Some(h + &t.replace('ˌ', "").replace('ˈ', "ˌ"));
+            }
+        }
+        None
+    }
+
+    /// Known word + productive suffix / prefix, else a compound of two known words when the word is not a name (cheap,
+    /// and more reliable than the model when it applies).
     fn decompose(&self, lw: &str, name: bool) -> Option<String> {
         let lex = self.lex.as_ref()?;
         let n = lw.len();
         if n < 5 || !lw.is_ascii() {
             return None;
+        }
+        // British -ise, -yse of a verb the lexicon has with z (stigmatising, prioritisation, catalysed)
+        for end in ["e", "ed", "es", "ing", "er", "ers", "able", "ation", "ations"] {
+            let Some(stem) = lw.strip_suffix(end).and_then(|s| s.strip_suffix('s')).filter(|s| s.ends_with(['i', 'y'])) else { continue };
+            if lex.contains(&format!("{stem}ze")) {
+                let z = format!("{stem}z{end}");
+                return lex.get(&z).map(str::to_string).or_else(|| self.decompose(&z, name));
+            }
         }
         // suffixes with their pronunciation; `voice` picks s/z/ᵻz style allomorphs
         const SUF: &[(&str, &str)] = &[
@@ -327,6 +475,14 @@ impl English {
             ("ings", "ɪŋz"), ("ing", "ɪŋ"), ("ed", "d"), ("es", "z"), ("s", "z"),
         ];
         for (suf, sp) in SUF {
+            // a word in -ss is not a plural (cross, amiss), a name in -er not a verb + er (Bracher, Greiner)
+            if *suf == "s" && lw.ends_with("ss") || *suf == "er" && name {
+                continue;
+            }
+            // imposter + s, not impost + ers
+            if *suf == "ers" && lex.get(&lw[..n - 1]).is_some_and(|p| p.ends_with('ɚ') || p.ends_with("ɪɹ")) {
+                continue;
+            }
             if let Some(stem) = lw.strip_suffix(suf) {
                 // a 3-letter stem is too often a different word (belly = bel+ly); -less, -ness and -ful
                 // take one that is a word of its own (carless, hatless, wetness, joyful), but not in a word
@@ -344,9 +500,9 @@ impl English {
                         cands.push(stem[..stem.len() - 1].to_string()); // stopped -> stop
                     }
                 }
-                if *suf == "ly" || *suf == "ness" || *suf == "less" || *suf == "ful" {
+                if matches!(*suf, "ly" | "ness" | "less" | "ful" | "es" | "ed") {
                     if let Some(s2) = stem.strip_suffix('i') {
-                        cands.push(format!("{s2}y")); // happily -> happy
+                        cands.push(format!("{s2}y")); // happily -> happy, readabilities -> readability
                     }
                 }
                 let tail = |p: &str| -> &str {
@@ -360,7 +516,7 @@ impl English {
                         _ => sp,
                     }
                 };
-                let found: Vec<String> = cands.iter().filter_map(|c| lex.get(c)).map(|p| format!("{p}{}", tail(p))).collect();
+                let found: Vec<String> = cands.iter().filter_map(|c| lex.get(c).map(|p| join_suffix(c, p, suf, tail(p)))).collect();
                 let Some(first) = found.first() else { continue };
                 // the silent-e stem is certain when the plain stem cannot end an English word the
                 // same way: breathed, bathed (th + e is ð), served, traced
@@ -382,19 +538,21 @@ impl English {
         const PRE: &[(&str, &str)] = &[
             ("un", "ʌn"), ("re", "ɹˌiː"), ("non", "nˌɑːn"), ("pre", "pɹˌiː"), ("over", "ˌoʊvɚ"), ("under", "ˌʌndɚ"),
             ("out", "ˌaʊt"), ("mis", "mˌɪs"), ("dis", "dˌɪs"), ("anti", "ˌæntaɪ"), ("super", "sˌuːpɚ"),
-            ("sub", "sˌʌb"), ("inter", "ˌɪntɚ"), ("counter", "kˌaʊntɚ"), ("multi", "mˌʌlti"), ("self", "sˌɛlf"),
+            ("sub", "sˌʌb"), ("trans", "tɹˌæns"), ("hyper", "hˌaɪpɚ"), ("semi", "sˌɛmi"), ("post", "pˌoʊst"), ("inter", "ˌɪntɚ"), ("counter", "kˌaʊntɚ"), ("multi", "mˌʌlti"), ("self", "sˌɛlf"),
         ];
         for (pre, pp) in PRE {
             if let Some(rest) = lw.strip_prefix(pre) {
                 let rest = rest.trim_start_matches('-');
-                if rest.len() >= 4 {
+                // nouns made with these are first-stressed (hyperlink, postcode, postmistress)
+                let noun = matches!(*pre, "trans" | "hyper" | "semi" | "post") && (self.tails.contains_key(rest) || rest.starts_with("mistress"));
+                if rest.len() >= 4 && !noun {
                     if let Some(p) = lex.get(rest) {
-                        return Some(format!("{pp}{p}"));
+                        return Some(join_prefix(pre, pp, p));
                     }
                 }
             }
         }
-        None
+        self.compound(lw, name)
     }
 
     /// Context-free pronunciation of one word (a heteronym gets its dictionary default here;
@@ -646,7 +804,7 @@ mod tests {
     use super::*;
     #[test]
     fn spelling() {
-        let e = English { lex: None, model: None, cache: Default::default(), func: table(FUNC_TSV), merge: table(MERGE_TSV), hg: None };
+        let e = English { lex: None, model: None, cache: Default::default(), func: table(FUNC_TSV), merge: table(MERGE_TSV), tails: table(TAILS_TSV), hg: None };
         assert_eq!(e.spell("FBI"), "ˌɛfbˌiːˈaɪ");
         assert_eq!(e.spell("UK"), "jˌuːkˈeɪ");
     }

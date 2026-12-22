@@ -18,6 +18,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from it_stress import align, vowel_letters, VL
 
 IPA_V = "aeiouɛɔ"
+# entries that do not decide a homograph: the imperative + clitic (trovati! "find yourself" beside the participle trovati)
+RARE = re.compile(r"imperative of \w+(?:rsi|rmi|rti|rci|rvi)\b|second-person singular imperative")
+OFFGLIDE = re.compile("(?<=[aeouɛɔ])([jw])(?![ˈ.ˌ]*[aeiouɛɔjw])")
 
 
 def parse(word, ipa):
@@ -28,7 +31,15 @@ def parse(word, ipa):
     pre, post = ipa.split("ˈ", 1)
     j = sum(c in IPA_V for c in pre)
     wl = word.lower()
-    a = align(wl, pre + post)
+    # an offglide is a written i / u with its own letter (sbraitio /zbrajˈti.o/): read it as a vowel, so that `align` does not
+    # look for the letter without a nucleus there; foreign spellings that then no longer align (hockey) keep the glide reading
+    v_pre, v_post = (OFFGLIDE.sub(lambda m: "i" if m[1] == "j" else "u", x) for x in (pre + "ˈ", "ˈ" + post))
+    v_pre, v_post = v_pre.replace("ˈ", ""), v_post.replace("ˈ", "")
+    a = align(wl, v_pre + v_post)
+    if a is not None:
+        j = sum(c in IPA_V for c in v_pre)
+    else:
+        a = align(wl, pre + post)
     if a is None:
         return None
     m, _, nuc = a
@@ -45,18 +56,22 @@ def parse(word, ipa):
 def main():
     src, base = sys.argv[1], sys.argv[2]
     policy = sys.argv[sys.argv.index("--policy") + 1] if "--policy" in sys.argv else "first"
-    cand = {}
+    cand, late = {}, {}
     for line in open(src, encoding="utf8"):
         d = json.loads(line)
         w = unicodedata.normalize("NFC", d["word"])
         if not re.fullmatch(f"[A-Za-z{VL}]+", w) or w.lower() in ("a",):
             continue
+        gl = " ".join(g for x in d.get("senses", [])[:1] for g in x.get("glosses", []))
+        rare = bool(RARE.search(gl))
         for s in d.get("sounds", []):
             ipa = s.get("ipa")
             if ipa:
                 r = parse(w, ipa)
                 if r:
-                    cand.setdefault(w, []).append(r)
+                    (late if rare else cand).setdefault(w, []).append(r)
+    for w, rs in late.items():  # a reading of a rare entry only when the word has no other
+        cand.setdefault(w, rs)
     lex = {}
     for w, rs in cand.items():
         if policy == "first":

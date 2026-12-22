@@ -1,4 +1,5 @@
-"""Linear context model that picks one of the stresses uk_accents.lex allows for a form (src/uk.rs, data/uk_ctx.bin).
+"""Linear context model that picks one of the stresses uk_accents.lex allows for a form (src/uk.rs). NOT SHIPPED: put the
+output beside uk_accents.lex in your data directory as uk_ctx.bin (see tools/uk_build_lex.py for the licence question).
 
 usage: uk_ctx_train.py uk.tsv rows.jsonl out.bin [--epochs 6] [--bits 16]
 
