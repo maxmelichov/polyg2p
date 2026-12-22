@@ -3,7 +3,7 @@
 Everything here compares polyg2p with espeak-ng 1.52, called through
 `phonemizer`, against Wiktionary pronunciations from
 [WikiPron](https://github.com/CUNY-CL/wikipron). The scripts are in `tools/`.
-Numbers were measured on 2026-11-03 on an Apple M5 laptop with 10 cores.
+Each section says when it was measured; the machine is an Apple M5 laptop with 10 cores.
 
 ## How words are scored
 
@@ -18,37 +18,21 @@ uv run tools/eval_acc.py de --data data-out --all      # every gold word, unifor
 uv run tools/eval_acc.py de --data data-out --show 40  # list the misses
 ```
 
-## Frequent words
+## Word scores
 
-The 20,000 most frequent words in WikiPron, weighted by corpus frequency.
-"Rules only" means without the optional CC BY-SA lexicon, which is what the
-Python wheel ships.
+The table is in the [README](../README.md#word-accuracy): the 20,000 most frequent words in WikiPron, weighted by corpus
+frequency, and every word with the same weight, for all built-in languages with a comparable reference. It was measured on 2026-12-22 with the data in the
+wheel. The languages read by rule files are in [languages.md](languages.md).
 
-| Language | polyg2p | rules only | espeak-ng |
-|---|---|---|---|
-| English | **97.9%** | | 96.7% |
-| English, unstressed ɪ = ə ² | **98.6%** | | 97.6% |
-| Spanish | **99.5%** | | 99.3% |
-| Italian | **99.7%** | **98.6%** | 87.1% |
-| German | **98.7%** | **96.5%** | 96.5% |
-| French | **99.0%** | | 97.7% |
-| Portuguese (Brazil) | **99.7%** | **99.6%** | 96.9% |
-| Dutch | **99.9%** ¹ | **99.1%** | 96.8% |
-| Swedish (3.4k gold words) | **99.3%** ¹ | **98.7%** | 95.6% |
-| Ukrainian | **99.3%** | **99.3%** | 79.5% |
-| Polish | **99.8%** | | 91.5% |
-| Czech | **99.9%** | | 96.4% |
-| Hungarian | **99.8%** | | 95.2% |
-| Greek | **99.3%** | | 81.0% |
-| Romanian | **98.0%** | | 97.8% |
-| Catalan (Central) | **93.9%** | | 93.2% |
-| Turkish | 99.7% | | 99.7% |
-| Finnish | 99.5% | | 99.5% |
-| Indonesian | **99.6%** | | 88.4% |
-| Russian ³ | **98.9%** | | 62.4% |
+The unknown-word model does the work for most of the English list: it is mostly rare words, names and acronyms. CMUdict and
+Wiktionary disagree mostly on how reduced vowels are written; with unstressed ɪ = ə (`--lenient`) the frequent words score higher
+for both systems.
 
-¹ These lexicons come from Wiktionary too, so scoring them on Wiktionary is
-optimistic. Built from 90% of WikiPron and scored on the other 10%:
+Russian stress is scored through vowel reduction. It uses the `ru_*.lex` dictionaries and the context model; see
+[russian.md](russian.md).
+
+The optional lexicons come from Wiktionary too, so scoring them on Wiktionary is optimistic. Built from 90% of WikiPron and
+scored on the other 10% (2026-11-03, before the Swedish NST lexicon):
 
 | | rules only | with lexicon |
 |---|---|---|
@@ -56,43 +40,7 @@ optimistic. Built from 90% of WikiPron and scored on the other 10%:
 | Swedish | 68.7% | 71.7% |
 | Portuguese | 94.2% | 94.2% |
 
-The Portuguese lexicon stores only the open or closed e and o of words the
-rules misjudge.
-
-² CMUdict and Wiktionary disagree mostly on how reduced vowels are written.
-
-³ Stress is scored through vowel reduction. Uses the `ru_*.lex` dictionaries
-and the context model; see [russian.md](russian.md).
-
-## Every gold word
-
-All words in WikiPron with uniform weights, so rare words, names and
-abbreviations count as much as "the".
-
-| Language | words | polyg2p | rules only | espeak-ng |
-|---|---|---|---|---|
-| English ⁴ | 80,992 | 62.3% | | 61.8% |
-| Spanish | 132,191 | **97.2%** | | 97.1% |
-| Italian | 82,280 | **96.8%** | **89.4%** | 89.2% |
-| German | 53,011 | **97.6%** ¹ | 65.4% | 72.3% |
-| French | 85,516 | **94.0%** | | 89.9% |
-| Portuguese (Brazil) | 57,900 | **96.9%** ¹ | **94.3%** | 93.2% |
-| Dutch | 45,872 | **99.9%** ¹ | **82.0%** | 67.9% |
-| Swedish | 5,082 | **98.3%** ¹ | **70.1%** | 58.5% |
-| Ukrainian | 51,646 | **98.9%** | **98.9%** | 61.3% |
-| Polish | 148,992 | **99.0%** | | 97.5% |
-| Czech | 64,350 | **97.9%** | | 94.2% |
-| Hungarian | 64,286 | **98.8%** | | 91.3% |
-| Greek | 19,108 | **98.3%** | | 93.1% |
-| Romanian | 8,978 | **98.6%** | | 97.3% |
-| Catalan | 42,559 | **94.5%** | | 92.5% |
-| Turkish | 11,582 | 98.8% | | 98.7% |
-| Finnish | 168,814 | 99.3% | | 99.2% |
-| Indonesian | 17,967 | **90.6%** | | 78.8% |
-| Russian ³ | 403,834 | **94.4%** | | 31.2% |
-
-⁴ Mostly rare words, names and acronyms, where the unknown-word model does the
-work.
+The Portuguese lexicon stores only the open or closed e and o of words the rules misjudge.
 
 ## Whole sentences
 
