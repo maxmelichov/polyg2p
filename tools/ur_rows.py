@@ -1,0 +1,136 @@
+# /// script
+# requires-python = ">=3.10"
+# ///
+"""Training rows of the Urdu reading model (tools/train_reader.py) from the files of tools/ur_lexicon.py:
+  - Hindi sentences written in Urdu letters: Hindi keeps apart what Urdu writes alike (میں mẽ / mɛ̃, اس ɪs / ʊs, کیا kjaː / kɪjaː);
+  - Urdu sentences with the readings of the lexicon and of tools/ur_readings.txt; ambiguous and unknown words are null (not trained);
+  - isolated words.
+Out: ur/rows.jsonl, ur/words.jsonl.   usage: uv run tools/ur_rows.py DIR"""
+import collections
+import hashlib
+import json
+import math
+import multiprocessing as mp
+import os
+import random
+import re
+import subprocess
+import sys
+import unicodedata
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from ur_align import *  # noqa: E402,F403
+
+B = sys.argv[1]
+
+U=dict(json.load(open(B+"/ur/urfreq.json")))
+wd=json.load(open(B+"/ur/wd.json")); other=json.load(open(B+"/ur/other.json"))
+C={}
+for l in open(B+"/ur/cand.jsonl",encoding="utf8"):
+    r=json.loads(l); C[r["w"]]=r
+HN={}
+for l in open(B+"/ur/hiwords.tsv",encoding="utf8"):
+    h,n,p=l.rstrip("\n").split("\t")
+    if int(n): HN[h]=int(n)
+best=collections.defaultdict(lambda:9.)
+for w,r in C.items():
+    for x in r["c"]: best[x[2]]=min(best[x[2]],x[0])
+DBL=re.compile(r"([bcdfgjklmnpqrstz])\1|chch|cch|tth|shsh")
+def score(w,x,rr):
+    cost,n,h,s,rs,lab=x
+    v=cost+(rs if rs is not None else .3)*4-.12*math.log(n+1)+1.5*(cost-best[h])
+    if rr:
+        d=any(DBL.search(e) for e in rr); g=any(z[2] for z in lab)
+        v+= -.25 if d and g else .25 if d!=g else 0
+    return v
+lex={}
+for w,r in C.items():
+    c=sorted(((score(w,x,r["r"]),x) for x in r["c"]),key=lambda t:t[0])
+    top=c[0]; alts=[x for v,x in c[1:] if v-top[0]<.45 and x[3]!=top[1][3] and x[1]*8>top[1][1] and x[0]-top[1][0]<.35]
+    lex[w]=(top[1][3],[tuple(z) for z in top[1][5]],"cand",bool(alts),top[1][0])
+for w,(s,lab) in other["fa"].items():
+    if w not in lex: lex[w]=(s,[tuple(z) for z in lab],"fa",False,.5)
+for w,v in wd.items():
+    # the most frequent Hindi spelling among equal costs; a word with several readings keeps the ambiguity
+    v=sorted(v,key=lambda x:x[0]-.12*math.log(HN.get(x[1],0)+1))
+    alts={x[2] for x in v if HN.get(x[1],0)*8>HN.get(v[0][1],0)}
+    prev=lex.get(w)
+    lex[w]=(v[0][2],[tuple(z) for z in v[0][3]],"wd",len(alts)>1 or bool(prev and prev[3]),v[0][0])
+print("lexicon",len(lex),collections.Counter(v[2] for v in lex.values()),"ambiguous",sum(v[3] for v in lex.values()),"token cover",sum(U[w] for w in U if w in lex)/sum(U.values()))
+
+MAN={}
+for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "ur_readings.txt"),encoding="utf8"):
+    if l[0]!="#" and l.strip():
+        w,r=l.split(); w=norm(w); a=align(w,readings(r),True); MAN[w]=("".join(spell(w,a[0])),a[0])
+# words whose reading depends on the sentence: Hindi spells them apart, the label comes from there
+HOMO=set("میں اس ان کیا بنا کل سن بل سر کس گر دن لو لوں دور اور ادھر چین ملک عالم کی کے کن بن ہوں سو پر تو جو دو کو نہ اسی انہی اسے ملی کٹ پیر میل بیر کھلا چھپا دکھا سنا بنے جس تھے بیت کم گل پل تک رہ".split())
+for w,(s,lab) in MAN.items(): lex[w]=(s,lab,"man",False,0.)
+AMB={w for w,v in lex.items() if v[3]}|(HOMO)
+# Hindi word -> Urdu word and label
+inv={}
+def offer(h,w,cost,lab):
+    v=math.log(U.get(w,0)+1)-7*cost
+    if h not in inv or inv[h][0]<v: inv[h]=(v,w,lab)
+for w,r in C.items():
+    for x in r["c"]: offer(x[2],w,x[0],[tuple(z) for z in x[5]])
+for w,v in wd.items():
+    for x in v: offer(x[1],w,x[0]-.3,[tuple(z) for z in x[3]])
+json.dump({h:(w,lab if w in AMB or w not in lex else lex[w][1]) for h,(v,w,lab) in inv.items()},open(B+"/ur/inv.json","w"),ensure_ascii=False)
+print("hindi words",len(inv),{h:inv[h][1:] for h in ("में","मैं","है","इस","उस","क्या","किया","कि","की","और","मुल्क","दिन","नहीं")})
+def k(t): return int(hashlib.sha256(t.encode()).hexdigest(),16)%5
+rng=random.Random(1); st=collections.Counter()
+P={"।":"۔",",":"،","?":"؟",";":"؛","|":"۔"}
+def hindi(path,cap):
+    seen=set(); n=0
+    for l in open(path,encoding="utf8",errors="ignore"):
+        l=unicodedata.normalize("NFC",l.strip())
+        if not 15<len(l)<400 or l in seen: continue
+        seen.add(l)
+        for s in re.split(r"(?<=[।?!|])\s+",l):
+            if re.search(r"[0-9०-९A-Za-z]",s) or not 10<len(s)<200: continue
+            t=[];lab=[];tot=ok=0
+            for m in re.finditer(r"[ऀ-ॣ॰-ॿ]+|[^ऀ-ॣ॰-ॿ]",s):
+                x=m.group()
+                if re.match(r"[ऀ-ॣ॰-ॿ]",x):
+                    if x not in inv: break
+                    _,w,la=inv[x]
+                    if w in lex and w not in AMB: la=lex[w][1]
+                    if len(la)!=len(w): break
+                    t.append(w); lab+=la
+                else:
+                    x=P.get(x,x); t.append(x); lab+=[("",)*2+(0,)]*len(x)
+            else:
+                T="".join(t)
+                if " " in T:
+                    yield T,lab,"hi"; n+=1
+                    if n>=cap: return
+def urdu(path,cap):
+    seen=set(); n=0
+    for l in open(path,encoding="utf8",errors="ignore"):
+        for s in re.split(r"(?<=[۔؟!])\s*",norm(l.strip())):
+            s=s.strip()
+            if not 10<len(s)<200 or s in seen or re.search(r"[0-9۰-۹٠-٩A-Za-z]",s): continue
+            seen.add(s); lab=[];ok=tot=0
+            for m in re.finditer("["+"".join(LETTERS)+"]+|.",s):
+                x=m.group()
+                if x[0] in LETTERS:
+                    tot+=len(x)
+                    if x in lex and x not in AMB: lab+=lex[x][1]; ok+=len(x)
+                    else: lab+=[(None,None,0)]*len(x)
+                else: lab+=[("","",0)]
+            if tot and ok/tot>.7:
+                yield s,lab,"ur"; n+=1
+                if n>=cap: return
+with open(B+"/ur/rows.jsonl","w",encoding="utf8") as f:
+    for g in (hindi(B+"/icorp/hi.txt",170000),hindi(B+"/cv/hi.txt",20000),urdu(B+"/cv/ur.txt",20000),urdu(B+"/icorp/ur.txt",170000)):
+        for T,lab,src in g:
+            assert len(T)==len(lab)
+            f.write(json.dumps({"t":T,"c":[x[0] for x in lab],"v":[x[1] for x in lab],"g":"".join(str(x[2]) for x in lab),"k":k(T),"src":src},ensure_ascii=False)+"\n"); st[src]+=1
+print(st)
+with open(B+"/ur/words.jsonl","w",encoding="utf8") as f:
+    n=0
+    for w,(s,lab,src,amb,c) in lex.items():
+        if len(w)>1 and c<1.2:
+            for _ in range(3 if src in("man","wd") else 1):
+                f.write(json.dumps({"t":w,"c":[x[0] for x in lab],"v":[x[1] for x in lab],"g":"".join(str(x[2]) for x in lab),"k":1,"src":src},ensure_ascii=False)+"\n"); n+=1
+print("words",n)
