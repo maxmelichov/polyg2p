@@ -708,7 +708,7 @@ fn date_text(lang: Lang, d: u32, m: u32, y: &str) -> Option<String> {
     let mon = MON_NOM.iter().find(|(l, _)| *l == lang)?.1[m as usize - 1];
     Some(match lang {
         Lang::Pl | Lang::Ru | Lang::Uk => format!("{} {mon} {y}", slavic_day(lang, d)?),
-        Lang::Hu => format!("{y} {mon} {d}"),
+        Lang::Hu => format!("{y} {mon} {}", hu_day(d)?.0),
         Lang::Cs => format!("{d}. {mon} {y}"),
         // da: the day is an ordinal (12.3.2021: tolvte marts)
         Lang::Da => format!("{} {mon} {y}", da_ordinal(d)?),
@@ -1477,6 +1477,71 @@ fn roman_reading(chars: &[char], i: usize, e: usize, v: u32, base: Lang) -> Opti
 
 // ----- scanning ----------------------------------------------------------------
 
+/// The possessive ordinal of a Hungarian day of the month and its long-vowel stem: (elseje, elsejé),
+/// (harmadika, harmadiká), (tizenötödike, tizenötödiké).
+fn hu_day(v: u32) -> Option<(String, String)> {
+    if v == 1 {
+        return Some(("elseje".to_string(), "elsejé".to_string()));
+    }
+    let ord = crate::hu::ordinal(v as u128)?.pop()?;
+    let stem = ord.strip_suffix("dik")?;
+    let back = stem.chars().rev().find(|c| "aáoóuúeéiíöőüű".contains(*c)).is_some_and(|c| "aáoóuú".contains(c));
+    Some((format!("{ord}{}", if back { 'a' } else { 'e' }), format!("{ord}{}", if back { 'á' } else { 'é' })))
+}
+
+/// Hungarian day of the month after a month name: the ordinal with the possessive -a/-e (elseje, másodika,
+/// tizenötödike) and the case endings written after a hyphen on its long-vowel stem (-n, -ig, -tól/-től, -i).
+/// `e1` is the index after the digits; returns the words and the index after what they replace.
+fn hu_month_day(v: u32, chars: &[char], e1: usize) -> Option<(String, usize)> {
+    let (poss, long) = hu_day(v)?;
+    let back = long.ends_with('á');
+    match chars.get(e1) {
+        Some('.') => {
+            // `március 15. nemzeti ünnep`: the dot is the ordinal's; before a capital, a digit or the end it also ends the sentence
+            let mut k = e1 + 1;
+            while k < chars.len() && chars[k] == ' ' {
+                k += 1;
+            }
+            let inner = chars.get(k).is_some_and(|c| c.is_lowercase() || matches!(c, ',' | ';' | ')'));
+            Some((poss, if inner { e1 + 1 } else { e1 }))
+        }
+        Some('-' | '\u{2011}') => {
+            let mut k = e1 + 1;
+            while k < chars.len() && chars[k].is_alphabetic() {
+                k += 1;
+            }
+            let sfx: String = chars[e1 + 1..k].iter().collect::<String>().to_lowercase();
+            let core = sfx.strip_prefix('j').unwrap_or(&sfx);
+            let core = core.strip_prefix(['á', 'é']).unwrap_or(core);
+            let w = match core {
+                "a" | "e" => poss,
+                "n" => format!("{long}n"),
+                "ig" => format!("{long}ig"),
+                "tól" | "től" => format!("{long}{}", if back { "tól" } else { "től" }),
+                "i" | "ai" | "ei" => format!("{poss}i"),
+                _ => return None,
+            };
+            Some((w, k))
+        }
+        // no ordinal dot (`2010 április 1` from a numeric date): the day is still the possessive ordinal
+        Some(c) if c.is_alphanumeric() => None,
+        _ => {
+            let mut k = e1;
+            while k < chars.len() && chars[k] == ' ' {
+                k += 1;
+            }
+            // `január 31 napos`, `december 24 órás`: a bare number before a word is a count, not the day;
+            // `június 12 000 forint`: a group of three digits after a space continues the number
+            let three = k > e1 && k + 3 <= chars.len() && chars[k..k + 3].iter().all(|c| c.is_ascii_digit())
+                && !chars.get(k + 3).is_some_and(|c| c.is_ascii_digit());
+            if chars.get(k).is_some_and(|c| c.is_alphabetic()) || three {
+                return None;
+            }
+            Some((poss, e1))
+        }
+    }
+}
+
 fn word_before(chars: &[char], i: usize) -> String {
     let mut k = i;
     while k > 0 && matches!(chars[k - 1], ' ' | '.') {
@@ -1738,6 +1803,16 @@ fn numeric_pass(text: &str, lang: Lang) -> Option<String> {
                     changed = true;
                     continue;
                 }
+            }
+        }
+        // hu: the day after a month name is a possessive ordinal (`április 1.` -> április elseje, `március 15-én` ->
+        // március tizenötödikén, `május 3-ig` -> május harmadikáig). The ordinal dot is dropped only inside a sentence.
+        if base == Lang::Hu && e == e1 && e1 - i <= 2 && MON_NOM.iter().any(|(l, t)| *l == Lang::Hu && t.contains(&word_before(&chars, i).as_str())) {
+            if let Some((w, end)) = d1.parse::<u32>().ok().filter(|v| (1..=31).contains(v)).and_then(|v| hu_month_day(v, &chars, e1)) {
+                out.push_str(&w);
+                i = end;
+                changed = true;
+                continue;
             }
         }
         // ordinals
