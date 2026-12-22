@@ -1,5 +1,5 @@
 // Kyrgyz (standard, northern base), Cyrillic. Written from published descriptions of the phonology:
-// en.wikipedia.org/wiki/Kyrgyz_phonology (Kara 2003, Washington 2006-2007), en.wikipedia.org/wiki/Kyrgyz_alphabets.
+// en.wikipedia.org/wiki/Kyrgyz_phonology (Kara 2003, Washington 2006-2007 cited there).
 // The spelling writes every vowel and its length. It does not show: the back/front value of к г (q ʁ next to back
 // vowels, k ɡ next to front ones; Russian loans keep k ɡ) and the stress (final). Numbers: Unicode CLDR rbnf.
 name = Kyrgyz

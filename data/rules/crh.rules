@@ -1,5 +1,5 @@
 // Crimean Tatar (standard, central dialect base), Latin alphabet of 1997. Written from published descriptions:
-// en.wikipedia.org/wiki/Crimean_Tatar_language (Izidinova 1997, Kavitskaya 2010 cited there),
+// en.wikipedia.org/wiki/Crimean_Tatar_language (Kavitskaya 2010 cited there),
 // en.wikipedia.org/wiki/Crimean_Tatar_alphabet. Phonemic spelling: q ğ ñ have their own letters, h is x, â is a after a
 // palatal consonant. Not shown: the near-close quality of i ı, the stress (final, before negation and question).
 name = Crimean Tatar

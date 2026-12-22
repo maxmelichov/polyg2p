@@ -15,4 +15,4 @@ Gold: WikiPron `bak_cyrl_broad` + `bak_cyrl_narrow` (CC BY-SA, evaluation only),
 The fold (`tools/collapse_ba.py`): ɑ/a, ɾ/r, ʲ ʰ, ү as ʏ or ɵ, и as e, double consonants. The gold has no stress marks.
 
 Known gaps: Russian loans are read with Bashkir vowels and final stress (`почтальон`, `мобиль`); compounds of a front and a back part.
-The stress exceptions come from the grammars of Tatar and Bashkir and are unmeasured.
+The stress exceptions follow the section on stress in Wikipedia "Tatar language" and are unmeasured.

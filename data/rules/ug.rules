@@ -1,5 +1,5 @@
 // Uyghur (standard, Ürümqi norm), reformed Arabic script, which writes every vowel. Written from published descriptions:
-// en.wikipedia.org/wiki/Uyghur_phonology (Hahn 1991, 1998), en.wikipedia.org/wiki/Uyghur_alphabets.
+// en.wikipedia.org/wiki/Uyghur_phonology (Hahn 1991, 1998 cited there).
 // Broad transcription. Not written: the back allophone ɯ of ى, devoiced high vowels, the lenition of syllable-final
 // stops (k -> ç, q -> χ) and the r dropped in casual speech. ئ is a glottal stop at the start of a syllable.
 name = Uyghur
