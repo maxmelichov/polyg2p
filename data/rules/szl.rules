@@ -1,0 +1,217 @@
+// Silesian (Upper Silesia, Poland and Czechia), written in the Ślabikŏrz alphabet; the letters of the older Steuer
+// alphabet (ů) and of Polish and Czech based habits (ó, ą, ę, š, č, ž) are read too.
+// Sources: Wikipedia "Silesian orthography", "Silesian language" (inventory), "Silesian grammar" (numerals), all read
+// as descriptions; the letter values are the official ones of the Ślabikŏrzowy szrajbōnek.
+// What the spelling leaves open: ŏ is [ɔ] in most of Upper Silesia and a diphthong [ɔw]/[ɛw] around Opole; the file
+// writes [ɔ]. Word-final ã varies between [ã], [a] and [ɔ̃]; the file writes [ã].
+name = Silesian
+alias = szl-pl
+script = Latn
+gold = szl_latn_broad
+decimal = kōma
+minus = minus
+
+[classes]
+V = a ã e i o ō ô õ ŏ u y ó ů ą ę
+D = b d ɡ v z ʐ ʑ d͡z d͡ʐ d͡ʑ
+T = p t k f s ʂ ɕ t͡s t͡ʂ t͡ɕ
+X = p t k f s ʂ ɕ t͡s t͡ʂ t͡ɕ x
+
+[pre]
+о > o            // Cyrillic о typed for ŏ (о + breve)
+ǒ > ŏ
+š > sz
+č > cz
+ž > ż
+ř > rz
+v > w
+x > ks
+qu > kw
+
+[map]
+a > a
+ã > ã
+au > aw
+au > au / #(n|z)_
+ą > ɔ̃
+b > b
+c > t͡s
+ć > t͡ɕ
+ci > t͡ɕi
+ci > t͡ɕ / _{V}
+ch > x
+cz > t͡ʂ
+d > d
+dz > d͡z
+dzi > d͡ʑi
+dzi > d͡ʑ / _{V}
+dź > d͡ʑ
+dż > d͡ʐ
+e > ɛ
+eu > ɛw
+ę > ɛ̃
+f > f
+g > ɡ
+h > x
+i > i
+i > j / {*}_{V}
+j > j
+k > k
+l > l
+ł > w
+m > m
+n > n
+ń > ɲ
+ni > ɲi
+ni > ɲ / _{V}
+o > ɔ
+ŏ > ɔ
+ō > o
+ó > o
+ů > o
+ô > wɔ
+õ > ɔ̃
+p > p
+q > k
+r > r
+rz > ʐ
+rz > ʂ / (p|t|k|ch)_
+s > s
+si > ɕi
+si > ɕ / _{V}
+sz > ʂ
+ś > ɕ
+t > t
+u > u
+w > v
+w > f / (p|t|k|ch|s|sz|ś|c|cz|ć)_ | (p|t|k|ch)r_
+y > ɪ
+z > z
+zi > ʑi
+zi > ʑ / _{V}
+ź > ʑ
+ż > ʐ
+
+[post]
+{D} > {T} / {*}_#
+{D} << {T} / _{X}
+{T} << {D} / _(b|d|ɡ|z|ʐ|ʑ|d͡z|d͡ʐ|d͡ʑ)
+n > ŋ / _(k|ɡ)
+
+[stress]
+penult
+
+[words]
+ôn wˈon             // the pronoun has [o], as if it were spelled ōn
+ôna wˈona
+ôni wˈoɲi
+ône wˈonɛ
+ôno wˈonɔ
+barzo bˈarzɔ         // r + z, not the digraph rz
+
+[clitics]
+i a w we z ze na do ku ôd po za przi sie mi ci mu go
+
+[num]
+%main
+0: nul
+1: jedyn
+2: dwa
+3: trzi
+4: sztyry
+5: piyńć
+6: szejś
+7: siedym
+8: ôziym
+9: dziewiyńć
+10: dziesiyńć
+11: jedynŏście
+12: dwanŏście
+13: trzinŏście
+14: sztyrnŏście
+15: piytnŏście
+16: szesnŏście
+17: siedymnŏście
+18: ôziymnŏście
+19: dziewiytnŏście
+20: dwadzieścia[ >>]
+30: trzidzieści[ >>]
+40: sztyrdzieści[ >>]
+50: piyńćdziesiōnt[ >>]
+60: szejśdziesiōnt[ >>]
+70: siedymdziesiōnt[ >>]
+80: ôziymdziesiōnt[ >>]
+90: dziewiyńćdziesiōnt[ >>]
+100: sto[ >>]
+200: dwiesta[ >>]
+300: trzista[ >>]
+400: sztyrysta[ >>]
+500: piyńćset[ >>]
+600: szejśset[ >>]
+700: siedymset[ >>]
+800: ôziymset[ >>]
+900: dziewiyńćset[ >>]
+1000: tysiōnc[ >>]
+2000: << <%thousands<[ >>]
+1000000: milijōn[ >>]
+2000000: << <%millions<[ >>]
+1000000000: milijard[ >>]
+2000000000: << milijardōw[ >>]
+%thousands
+0: tysiyncy
+2: tysiōnce
+5: tysiyncy
+20: >%thousands>
+100: >%thousands>
+%millions
+0: milijōnōw
+2: milijōny
+5: milijōnōw
+20: >%millions>
+100: >%millions>
+
+[symbols]
+% = procynt
+& = i
++ = plus
+= = rōwnŏ sie
+€ = euro
+$ = dolar
+£ = fōnt
+° = stopni
+@ = afa
+
+[abbrev]
+dr = doktōr
+prof = profesōr
+np = na przikłŏd
+itd = i tak dalij
+nr = nōmer
+
+[letters]
+a = a
+b = bɛ
+c = t͡sɛ
+d = dɛ
+e = ɛ
+f = ɛf
+g = ɡɛ
+h = xa
+i = i
+j = jɔt
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = ɔ
+p = pɛ
+q = ku
+r = ɛr
+s = ɛs
+t = tɛ
+u = u
+v = faw
+w = vu
+x = iks
+y = ɪpsilɔn
+z = zɛt
