@@ -1,0 +1,95 @@
+// Sidamo (Sidaamu Afoo) in the official Latin alphabet. Source: Wikipedia, Sidama language (phonemes), after Kawachi 2007.
+// The spelling is phonemic: c = t͡ʃʼ, q = kʼ, x = tʼ, ch = t͡ʃ, ph = pʼ, dh = ɗ, ny = ɲ, ʼ = ʔ; a double letter is long, of a digraph
+// the first letter is doubled or the whole (chch, phph, dhdh). Stress is on the last syllable but one, on the last if it is long.
+name = Sidamo
+alias = sid sidaama sidama sidaamu
+script = Latn
+gold = sid_latn_broad
+apostrophe = ʼ
+thousands = ,
+
+[classes]
+LV = aː eː iː oː uː
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+rr > rː
+- > 0
+b > b
+bb > bː
+t > t
+tt > tː
+d > d
+dd > dː
+j > d͡ʒ
+jj > d͡ʒː
+k > k
+kk > kː
+g > ɡ
+gg > ɡː
+q > kʼ
+qq > kʼː
+x > tʼ
+xx > tʼː
+c > t͡ʃʼ
+cc > t͡ʃʼː
+f > f
+ff > fː
+s > s
+ss > sː
+z > z
+zz > zː
+h > h
+hh > hː
+m > m
+mm > mː
+n > n
+nn > nː
+l > l
+ll > lː
+w > w
+ww > wː
+y > j
+yy > jː
+p > p
+pp > pː
+v > b
+vv > bː
+ʼ > ʔ
+ʼʼ > ʔː
+r > ɾ
+ch > t͡ʃ
+chch > t͡ʃː
+cch > t͡ʃː
+sh > ʃ
+shsh > ʃː
+ssh > ʃː
+ph > pʼ
+phph > pʼː
+pph > pʼː
+dh > ɗ
+dhdh > ɗː
+ddh > ɗː
+ny > ɲ
+nyny > ɲː
+nny > ɲː
+ts > t͡s
+tsts > t͡sː
+tts > t͡sː
+zh > ʒ
+zhzh > ʒː
+zzh > ʒː
+
+[stress]
+-1 {LV} / _#
+penult
+

@@ -44,3 +44,4 @@
 2026-12-22	tzm_tfng_narrow words sha256%5==0	29d31b0430a190e3cd7f865ca08869a7b8cd3745eb51bd40785b94281bc053d5	-	-	rule file tzm: polyg2p broad acc 72.2% PER 13.7%; polyg2p lang acc 98.4% PER 0.4% (n 126)
 2026-12-22	wikt_rif words sha256%5==0	03e6541ef86a8036720b052d8f1c1c38bcfe6824a6ca369a65eecde90ba54712	-	-	rule file rif: polyg2p broad acc 49.3% PER 20.0%; polyg2p lang acc 80.1% PER 6.8% (n 351)
 2026-12-22	aar_latn_broad words sha256%5==0	2503380851ee7c13fedbc403e00da26e1d1984b4e5d1b3cae718d0f4da8ec0c8	-	-	rule file aa: polyg2p broad acc 88.6% PER 4.0%; polyg2p lang acc 99.1% PER 0.3% (n 334)
+2026-12-22	sid_latn_broad words sha256%5==0	2f65df8ff122e4389cfb322b6f6646ce4edbe2adc22ac7488b968cc18f93c27a	-	-	rule file sid: polyg2p broad acc 84.1% PER 4.5%; polyg2p lang acc 95.2% PER 0.9% (n 63)
