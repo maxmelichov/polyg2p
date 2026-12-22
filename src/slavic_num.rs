@@ -1058,7 +1058,8 @@ impl Pass<'_> {
         if matches!(after, Some('-' | '‑')) && self.c.get(tok.e + 1).is_some_and(|x| x.is_alphabetic()) {
             return self.suffixed(i, n);
         }
-        if matches!(before, Some('-' | '–')) && !(i >= 2 && self.is_num(i - 2) && self.t[i - 2].e + 1 == tok.a) {
+        // -5, or the second half of 1939-1945: the first number answers for both
+        if matches!(before, Some('-' | '–')) {
             return None;
         }
         if let Some(r) = self.date(i, n) {
@@ -1072,7 +1073,7 @@ impl Pass<'_> {
             let m = self.t.get(i + 2)?;
             let K::Num(n2) = m.k else { return None };
             let end = self.c.get(m.e).copied();
-            if n >= n2 || n2 >= 1000 || before.is_some_and(|x| matches!(x, '-' | '–')) || end.is_some_and(|x| x.is_alphanumeric() || matches!(x, '-' | '–' | '/' | ':' | '%')) || (matches!(end, Some('.' | ',')) && digit(m.e + 1)) {
+            if n >= n2 || n2 >= 1000 || end.is_some_and(|x| x.is_alphanumeric() || matches!(x, '-' | '–' | '/' | ':' | '%')) || (matches!(end, Some('.' | ',')) && digit(m.e + 1)) {
                 return None;
             }
             if self.latvian() {
@@ -1107,7 +1108,9 @@ impl Pass<'_> {
         } else {
             let (w1, p1) = (self.word(i + 1), self.prev(i, 1));
             let adjacent = self.t.get(i + 1).is_some_and(|t| self.c[tok.e..t.a].iter().all(|c| c.is_whitespace()));
-            if adjacent && (1..=31).contains(&n) && self.months().contains(&w1) || (lang == Lang::Be && w1 == "траўня" && n <= 31) {
+            // 5 мая, 5 и 6 мая
+            let month = self.word(self.after(i));
+            if adjacent && (1..=31).contains(&n) && (self.months().contains(&month) || (lang == Lang::Be && month == "траўня")) {
                 return Some((ordinal(lang, n, self.day(i))?, tok.e));
             }
             if adjacent && let Some((year, o)) = self.year_or_century(i, w1) {
@@ -1127,6 +1130,21 @@ impl Pass<'_> {
                     _ => Form::G,
                 };
                 return Some((ordinal(lang, n, o)?, tok.e));
+            }
+            // с 1941 по 1945, w 1945: a bare year after a preposition of time
+            if (1100..2100).contains(&n) && tok.e - tok.a == 4 && (w1.is_empty() || matches!(w1, "по" | "до" | "да" | "і" | "и" | "та" | "do" | "i" | "a" | "а")) {
+                let o = match (lang, p1) {
+                    (Lang::Ru, "в") | (Lang::Uk | Lang::Be, "у" | "в" | "ў") | (Lang::Pl, "w") => Some(Form::L),
+                    (Lang::Ru | Lang::Uk, "по") | (Lang::Be, "па") => Some(Form::Nm),
+                    (Lang::Ru, "с" | "до" | "от" | "после") | (Lang::Uk, "з" | "до" | "від" | "після") | (Lang::Be, "з" | "да" | "ад" | "пасля") | (Lang::Pl, "od" | "do" | "po" | "z") => {
+                        Some(if p1 == "po" { Form::L } else { Form::G })
+                    }
+                    (Lang::Ru, "к") => Some(Form::D),
+                    _ => None,
+                };
+                if let Some(o) = o {
+                    return Some((ordinal(lang, n, o)?, tok.e));
+                }
             }
             if let Some(o) = self.hour(i, n) {
                 return Some((ordinal(lang, n, o)?, tok.e));
@@ -1591,10 +1609,13 @@ mod tests {
             ("2-3 недели", "две-три недели"),
             ("от 5% до 10%", "от пяти процентов до десяти процентов"),
             ("05.05.2020", "пятого мая две тысячи двадцатого года"),
+            ("с 1941 по 1945", "с тысяча девятьсот сорок первого по тысяча девятьсот сорок пятый"),
+            ("5 и 6 мая", "пятого и шестого мая"),
             // left to the other rules
             ("3,5 литра", "3,5 литра"),
             ("в 15:30", "в 15:30"),
             ("№ 5", "№ 5"),
+            ("1939-1945", "1939-1945"),
         ]);
     }
 
