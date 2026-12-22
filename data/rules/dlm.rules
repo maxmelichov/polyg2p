@@ -1,12 +1,10 @@
 // Dalmatian, the Vegliote (Krk) variety of the last speaker, Tuone Udaina.
-// Source: M. G. Bartoli, Das Dalmatische (1906); the pronunciation follows Wiktionary's reading of his transcriptions.
-// The written forms go back to Italian-minded transcribers, so the letters are read the Italian way with a few of
-// Vegliote's own values: c is k before e (Latin k was not palatalised there: cenur keˈnur) but tʃ before i;
-// č, and ch at the end, are tʃ; v is β, final -o is a weak ə, final -n is ŋ, lj nj gn are ʎ ɲ, z ž are ts or dz.
+// Sounds: https://en.wikipedia.org/wiki/Dalmatian_language (consonant table, k > tʃ before j i y, a sample text with final ŋ); the page writes
+// v where Wiktionary's transcriptions of single words, the list this file was fitted to, mostly have β: β here.
+// The spelling (c is k before e but tʃ before i, č and final ch tʃ, final -o a weak ə, lj nj gn ʎ ɲ, z ž ts or dz) was worked out
+// from the development part of that list, not from a description.
 // Not in the spelling: the stress of longer words (final before a consonant, penult before a vowel here), the voicing
-// of z (ts at the end and after n, dz elsewhere here).
-// Numbers are not read: Bartoli has no complete series (attested: join, doi, tra, quater, cionco, si, siapto, guapto, nu,
-// dic, jonco, dotco, tretco, čonco, setco, dichisapto, dichidapto, dichinú, venč, ciant, mel).
+// of z (ts at the end and after n, dz elsewhere here). Numbers are not read: no page with the whole series was opened.
 name = Dalmatian (Vegliote)
 script = Latn
 gold = dlm_latn_broad wikt_dlm

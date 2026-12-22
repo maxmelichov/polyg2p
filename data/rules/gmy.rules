@@ -1,9 +1,10 @@
 // Mycenaean Greek, in Linear B (𐀷𐀙𐀏) and in transliteration (wa-na-ka, a₂ or a2).
-// Reference: M. Ventris and J. Chadwick, Documents in Mycenaean Greek (2nd ed. 1973). The syllabary does not tell p b ph, k g kh,
-// t th, r l, or vowel length apart and leaves out l m n r s at the end of a syllable. The words whose Greek form is agreed on are
-// in [words] with that form (wa-na-ka wˈanaks, no accent is known: the mark is on the syllable the later Greek word accents);
-// every other word is read as it is written: p t k, q as kʷ, z as ts, r as r, j w glides, a₂ ha, a₃ ai, pu₂ pʰu, ra₂ rja.
-// Numbers are written with signs for units, tens, hundreds; no number word above ten is attested, so they are not read.
+// Signs and sounds: https://en.wikipedia.org/wiki/Linear_B and https://en.wikipedia.org/wiki/Mycenaean_Greek . The syllabary does not
+// tell p b ph, k g kh, t th, r l, or vowel length apart and leaves out l m n r s at the end of a syllable. The words of [words] have the
+// Greek form that Wiktionary's entry for the Linear B spelling gives ( https://en.wiktionary.org/wiki/𐀷𐀙𐀏 and so on) or one of the two
+// articles; the mark ˈ is on the syllable the entry or the later Greek word accents, a word without one has no known accent.
+// Every other word is read as it is written: p t k, q as kʷ, z as ts (its value is not certain), r as r, j w glides, a₂ ha, a₃ ai,
+// pu₂ pʰu, ra₂ rja. Numbers are written with signs for units, tens, hundreds and are not read. Below the usual bar: indicative only.
 name = Mycenaean Greek
 script = Latn
 gold = wikt_gmy
@@ -142,16 +143,16 @@ ko-wo kˈorwos
 𐀒𐀺 kˈorwos
 ko-wa kˈorwaː
 𐀒𐀷 kˈorwaː
-do-e-ro dˈoelos
-𐀈𐀁𐀫 dˈoelos
-do-e-ra doˈelaː
-𐀈𐀁𐀨 doˈelaː
+do-e-ro dˈohelos
+𐀈𐀁𐀫 dˈohelos
+do-e-ra dohˈelaː
+𐀈𐀁𐀨 dohˈelaː
 te-o tʰehˈos
 𐀳𐀃 tʰehˈos
-i-je-re-ja ijˈereja
-𐀂𐀋𐀩𐀊 ijˈereja
-i-je-re-u ijerˈeus
-𐀂𐀋𐀩𐀄 ijerˈeus
+i-je-re-ja hiˈereja
+𐀂𐀋𐀩𐀊 hiˈereja
+i-je-re-u hijerˈeus
+𐀂𐀋𐀩𐀄 hijerˈeus
 ka-ko kʰalkˈos
 𐀏𐀒 kʰalkˈos
 ku-ru-so kʰrusˈos
@@ -186,30 +187,26 @@ di-we diwˈei
 𐀇𐀸 diwˈei
 po-se-da-o poseidˈaːhoːn
 𐀡𐀮𐀅𐀃 poseidˈaːhoːn
-a-ta-na-po-ti-ni-ja atʰˈaːnaːpotnˈija
-𐀀𐀲𐀙𐀡𐀴𐀛𐀊 atʰˈaːnaːpotnˈija
 po-ti-ni-ja pˈotnija
 𐀡𐀴𐀛𐀊 pˈotnija
-e-ke ˈekʰei
-𐀁𐀐 ˈekʰei
-e-ko-si ˈekʰonsi
-𐀁𐀒𐀯 ˈekʰonsi
+e-ke hˈekʰei
+𐀁𐀐 hˈekʰei
+e-ko-si hˈekʰonsi
+𐀁𐀒𐀯 hˈekʰonsi
 pa-ro parˈo
 𐀞𐀫 parˈo
 to-so tˈosos
 𐀵𐀰 tˈosos
-wo-ka worɡˈaː
-𐀺𐀏 worɡˈaː
-wo-zo wˈorzdoːn
-𐀺𐀿 wˈorzdoːn
+wo-ka worɡaː
+𐀺𐀏 worɡaː
+wo-zo wordzoːn
+𐀺𐀿 wordzoːn
 ka-ke-u kʰalkˈeus
 𐀏𐀐𐀄 kʰalkˈeus
 ke-ra-me-u keramˈeus
 𐀐𐀨𐀕𐀄 keramˈeus
 po-me poimˈeːn
 𐀡𐀕 poimˈeːn
-to-ko-do-mo toikʰodˈomos
-𐀵𐀒𐀈𐀗 toikʰodˈomos
 ra-wa-ke-ta laːwaːɡˈetaːs
 𐀨𐀷𐀐𐀲 laːwaːɡˈetaːs
 wa-tu wˈastu
@@ -218,13 +215,13 @@ te-me-no tˈemenos
 𐀳𐀕𐀜 tˈemenos
 pe-ma spˈerma
 𐀟𐀔 spˈerma
-ko-to-na ktoinˈaː
-𐀒𐀵𐀙 ktoinˈaː
+ko-to-na ktˈoinaː
+𐀒𐀵𐀙 ktˈoinaː
 a-pi-qo-ro ampʰˈikʷoloi
 𐀀𐀠𐀦𐀫 ampʰˈikʷoloi
-qe-to-ro-po-pi kʷetrˈopopʰi
-𐀤𐀵𐀫𐀡𐀠 kʷetrˈopopʰi
-e-ne-ka ˈeneka
-𐀁𐀚𐀏 ˈeneka
-o-u ˈuː
-𐀃𐀄 ˈuː
+qe-to-ro-po-pi kʷetrˈopoppʰi
+𐀤𐀵𐀫𐀡𐀠 kʷetrˈopoppʰi
+e-ne-ka hˈeneka
+𐀁𐀚𐀏 hˈeneka
+o-u ˈou
+𐀃𐀄 ˈou

@@ -1,11 +1,11 @@
-// Classic Maya (the Ch'olan-Tzeltalan language of the inscriptions, 3rd to 9th centuries), in transcription (k'uhul ajaw, yaxuun bahlam) and in
+// Classic Maya (the language of the inscriptions, 3rd to 9th centuries), in transcription (k'uhul ajaw, yaxuun bahlam) and in
 // sign transliteration (pa-ka-la, AJAW-wa).
-// Sounds after H. Kettunen and C. Helmke, Introduction to Maya Hieroglyphs (17th ed. 2020): j is the velar x and h the glottal h, x is ʃ,
-// ch tʃ, tz ts, an apostrophe after a consonant an ejective, b (b') the implosive ɓ, an apostrophe after a vowel ʔ, doubled vowels long;
-// a word that is written with a vowel first starts with ʔ (ajaw ʔaxˈaw).
-// In sign transliteration the vowel of the last sign is an echo and silent (pa-ka-la pakˈal), and a consonant sign that repeats the
-// end of a word sign is not read twice (AJAW-wa ʔaxˈaw). Stress on the last syllable, as in the Ch'olan languages.
-// Numbers are not read: large numbers are only known as signs of the calendar.
+// Sounds: https://en.wikipedia.org/wiki/Classic_Maya_language (table): j is the velar x and h the glottal h, x is ʃ, ch tʃ, tz ts, an
+// apostrophe after a consonant an ejective, b the implosive ɓ, an apostrophe after a vowel ʔ, doubled vowels long; no word starts with
+// a vowel, a ʔ stands in front (ajaw ʔaxˈaw). Spelling and stress (last syllable): H. Kettunen and C. Helmke, Introduction to Maya
+// Hieroglyphs (2020), https://www.mesoweb.com/resources/handbook/IMH2020.pdf , notes on orthography, appendices G and I.
+// In sign transliteration the vowel of the last sign is silent (pa-ka-la pakˈal), and a consonant sign that repeats the end of a word
+// sign is not read twice (AJAW-wa ʔaxˈaw); vowel length from unlike vowels (ba-ki) is not worked out. Numbers are not read.
 name = Classic Maya
 script = Latn
 status = unmeasured

@@ -1,10 +1,10 @@
 // Proto-Norse, the language of the Elder Futhark inscriptions (about 200 to 700), in runes and in transliteration
 // (ᛖᚲ ᚺᛚᛖᚹᚨᚷᚨᛊᛏᛁᛉ, ek hlewagastiz holtijaz horna tawido).
-// Sounds after E. H. Antonsen, A Concise Grammar of the Older Runic Inscriptions (1975), and W. Krause, Die Sprache der urnordischen
-// Runeninschriften (1971): b d g are fricatives β ð ɣ after a vowel or r l and stops elsewhere, þ is θ, h is h, ᛉ is z in the early
-// inscriptions (transliterations with ʀ mean the later sound, read as the fricative trill r̝), ᛜ is ŋɡ, ï (ᛇ) a long i.
-// Runes do not show vowel length: a final -o is long (tawido tˈawiðoː), other vowels are read short unless written ā ē ō.
-// Stress on the first syllable. Numbers are not read. For the later runes see non-runr.
+// Sounds: https://en.wikipedia.org/wiki/Proto-Norse_language : f ɸ, þ θ, h h, hw ʍ, g ɣ (a stop after ŋ and doubled), b d are β ð inside a
+// word and stops at its start, doubled, after a nasal, d also after l; final b d g are p t k; ᛉ (z, ʀ) is given there as ʒ or ʐ,
+// read ʐ; a is ɑ, ō ɔː; a final -o is short o; stress on the first syllable.
+// https://en.wikipedia.org/wiki/Elder_Futhark : ᛜ is ŋ, ᛇ (ï) a front vowel of disputed quality, read i.
+// Runes do not show vowel length: vowels are short unless written ā ē ī ō ū. Numbers are not read. For the later runes see non-runr.
 name = Proto-Norse
 script = Latn
 status = unmeasured
@@ -44,47 +44,55 @@ V = a e i o u ï ā ē ī ō ū
 ᛡ > a
 
 [map]
-a > a
+a > ɑ
 e > e
 i > i
 o > o
 u > u
-o > oː / _#
-ï > iː
-ā > aː
+ï > i
+ā > ɑː
 ē > eː
 ī > iː
-ō > oː
+ō > ɔː
 ū > uː
-ą > ã
-ai > ai̯
-au > au̯
+ą > ɑ̃
+ai > ɑi̯
+au > ɑu̯
 eu > eu̯
 iu > iu̯
 b > b
-b > β / {V}_ | [rl]_
+b > p / _#
+b > β / {V}_ | [rlz]_
+bb > bː
 d > d
-d > ð / {V}_ | r_
-g > ɡ
-g > ɣ / {V}_ | [rl]_
-f > f
+d > t / _#
+d > ð / {V}_ | [rz]_
+dd > dː
+g > ɣ
+g > k / _#
+g > ɡ / [nŋ]_
+gg > ɡː
+f > ɸ
 h > h
+hw > ʍ
+kw > kʷ
+gw > ɡʷ / n_
 j > j
 k > k
 l > l
 m > m
 n > n
 n > ŋ / _[kg]
-ŋ > ŋɡ
+ŋ > ŋ
 p > p
 r > r
-ʀ > r̝
+ʀ > ʐ
 s > s
 t > t
 þ > θ
 θ > θ
 w > w
-z > z
+z > ʐ
 
 [stress]
 initial

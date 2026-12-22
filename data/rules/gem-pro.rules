@@ -1,11 +1,10 @@
-// Proto-Germanic, in the usual reconstruction notation (D. Ringe, From Proto-Indo-European to Proto-Germanic, 2nd ed.
-// 2017; G. Kroonen, Etymological Dictionary of Proto-Germanic, 2013; the spelling is Wiktionary's: þ, ō ô, ą ǫ).
-// The sounds follow Ringe: b d g are fricatives β ð ɣ except where they are stops (doubled, after a nasal; b and d also
-// at the start of a word, d also after l and z); g at the start of a word is ɣ; f is ɸ, h is x, hw kw gw are single
+// Proto-Germanic, in the usual reconstruction notation (þ, ō ô, ą ǫ).
+// Sounds: https://en.wikipedia.org/wiki/Proto-Germanic_language : b d g are fricatives β ð ɣ except where they are stops (doubled, after a
+// nasal; b and d also at the start of a word, d also after l and z); g at the start of a word is ɣ; f is ɸ, h is x, hw kw gw are single
 // labialised sounds; ō ē are the open ɔː ɛː, a circumflex marks the overlong vowels ɔːː ɛːː; a hook is nasalisation,
-// and a vowel before nh is long and nasal. Stress is on the first syllable of the root: the verbal prefixes ga- bi-
-// uz- fra- and- are not stressed in verbs in -aną.
-// Numbers are not read: the compound numerals are not reconstructed.
+// and a vowel before nh is long and nasal. Notation and stress: https://en.wiktionary.org/wiki/Wiktionary:Proto-Germanic_entry_guidelines : the
+// root syllable, that is the first; a verb with a prefix (ga- bi- uz- fra- and-) is not a compound, its prefix has no stress.
+// Numbers are not read.
 name = Proto-Germanic
 alias = gem gmc-pro
 script = Latn
