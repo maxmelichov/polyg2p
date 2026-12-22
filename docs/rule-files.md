@@ -25,11 +25,19 @@ uv run tools/eval_rules.py eu --pairs 25 --show 40 --espeak eu
 **Header** (`key = value` before the first section): `name`, `alias` (space separated codes: ISO 639-3 and others),
 `script` (ISO 15924; Latin words in a text of another script go to the English engine), `gold` (WikiPron files for the
 evaluation), `decimal` (word for the decimal separator), `minus`, `thousands = ,` (when 1,000 is a thousand; default
-`.`), `dotless_i = yes` (I → ı, İ → i), `ties = yes` (keep tie bars in the output), `include = xx` (start from another
+`.`), `dotless_i = yes` (I → ı, İ → i), `typed = 1:ӏ |:ӏ` (characters people
+type for a letter: replaced next to a letter when no digit is beside them, before numbers are read. к1э is кӏэ, `21-рэ`
+keeps its number), `apostrophe = ʻ` (every kind of quote mark next to a letter is this letter, except a pair around a
+word or phrase; `ʼ always`: also in such a pair), `jamo = yes` (Hangul syllables are split into letters), `ties = yes` (keep tie bars in the output), `include = xx` (start from another
 file: its rewrites run first, its `[map]` rules lose against this file's, single entries here replace its entries).
 
 **`[classes]`** `V = a e i o u`. Members are separated by spaces and may be longer than one letter; `{FV}` inside a
 definition inserts another class.
+
+**`[text]`** rewrites of the raw text, before anything else reads it (words, numbers, punctuation, brackets). Capitals
+are still there; `{letter}`, `{digit}`, `{space}` match one such character, `#` is the start or end of the text:
+`: > ː / {letter}_{letter}`, `\{ {letter}+ \} > 0` (cuneiform determinatives), `{D} > {SUB} / {letter}_~{digit}`.
+Subscript digits after a letter (h₂) are part of the word in every rule-file language.
 
 **`[pre]`** rewrites of the spelling, one after the other, each over the whole word: `ph > f`.
 
@@ -54,10 +62,15 @@ before the vowel, as espeak writes it. A tone language or one without word stres
 **`[num]`** number words in ICU's rule-based number format: `BASE: text` or `BASE/RADIX: text`; `<<` the quotient, `>>`
 the remainder, `<%set<` `>%set>` `=%set=` by another rule set, `[...]` only when there is a remainder. `%name` on a line
 of its own starts a set; the first set is the cardinal. The CLDR data (Unicode licence) has these rules for many
-languages (common/rbnf); its arrows `←← →→` are accepted. Write every number word so that `[map]` reads it.
+languages (common/rbnf); its arrows `←← →→` are accepted. A set named `%ordinal` reads a number joined to a word by a
+hyphen (ky `19-кылым`, not `5-ке`). Write every number word so that `[map]` reads it.
 
 **`[symbols]`** `% = per cent`, also `& + @ ° = $ € £ ¥`. **`[abbrev]`** `dr = doctor` (read when a period follows).
-**`[letters]`** names of a to z in IPA (all 26) for acronyms.
+**`[units]`** `km = kilometre, kilometres` (read directly after a number: the form after 1, then the form after any other
+number; one form if the noun does not change), also `km/h`, `°C`, `m²`. Header keys: `unit_first = yes` when the unit is said
+before the number, `range` = the word between the numbers of `5–10 km`, `times` = the word for `×`.
+**`[letters]`** names of a to z in IPA (all 26) for acronyms. A capital one-letter word that is in `[words]` or
+`[clitics]` is read as the word.
 
 ## Rules
 
@@ -75,6 +88,8 @@ languages (common/rbnf); its arrows `←← →→` are accepted. Write every nu
 | `ˈx` `ˌx` `%x` | x with primary / secondary / no stress (`[final]`): `a > ə / _#`, `%{V} > ə` |
 | `0` | nothing: `h > 0`, `0 > ə / {C}_{C}#` |
 | `\` | the next character as itself |
+
+`x+` and `x*` may also stand on the left side. Left sides are lower-cased, as the words are (not in `[text]`).
 
 `>` finds all its matches in the word as it was before the rule. `>>` works from left to right and `<<` from right to
 left, each match seeing the changes made so far (harmony, schwa deletion).
