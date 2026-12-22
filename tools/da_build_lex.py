@@ -175,7 +175,9 @@ def main():
         subprocess.run([os.path.join(bins, "train_l2s"), f("da_train.tsv"), f("da.l2s"), "--trees", "5", "--gain", "6", "--bag", "100", "--feat", "40",
                         "--vowels", "aeiouyæøåéèüöä", "--exceptions", f("da_exc.tsv"), "--test", f("da_held.tsv")], check=True)
         with open(f("da_list.tsv"), "w", encoding="utf8") as o:
-            o.writelines(sorted(set(open(f("da_exc.tsv"), encoding="utf8")) | set(open(f("da_rest.tsv"), encoding="utf8"))))
+            # single letters are looked up before the trees read them; rare letters are outside the trees' alphabet
+            own = {l for l in open(tsv, encoding="utf8") if re.match("(.\\t|[^\\t]*[^a-zæøåéèüöä\\t])", l.split("\\t")[0] + "\\t")}
+            o.writelines(sorted(own | set(open(f("da_exc.tsv"), encoding="utf8")) | set(open(f("da_rest.tsv"), encoding="utf8"))))
         subprocess.run([os.path.join(bins, "build_lex"), f("da_list.tsv"), f("da.lex")], check=True)
 
 

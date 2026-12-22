@@ -14,10 +14,11 @@ data/en_func.tsv, data/en_merge.tsv, data/de_func.tsv, data/hetero_<lang>.tsv
 data/de_stems.txt
     A list of common German word stems used to split compounds, written by the polyg2p authors.
 
-da.lex (Danish lexicon)
+da.lex, da.l2s (Danish lexicon and the letter-to-sound trees trained on it)
     Converted from the NST Pronunciation Lexicon for Danish (dan030224NST.pron), published by Språkbanken at
     the National Library of Norway (https://www.nb.no/sprakbanken/en/resource-catalogue/oai-nb-no-sbr-26/),
-    licence "CC Zero (public domain)". SAMPA converted to IPA by tools/da_build_lex.py.
+    licence "CC Zero (public domain)". SAMPA converted to IPA by tools/da_build_lex.py;
+    da.lex lists the words the trees misread.
 
 en.lex (English lexicon) and en.g2p (English out-of-vocabulary model)
     Derived from the CMU Pronouncing Dictionary:

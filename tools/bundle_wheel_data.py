@@ -31,6 +31,7 @@ ALLOW = {
     "ru_yo.lex": "RUAccent dictionaries (Apache-2.0)",
     "ru_yo_homographs.lex": "RUAccent dictionaries (Apache-2.0)",
     "da.lex": "NST Danish pronunciation lexicon (CC0), tools/da_build_lex.py",
+    "da.l2s": "trained on the NST Danish pronunciation lexicon (CC0), tools/da_build_lex.py",
     "lb.l2s": "trained on the Lëtzebuerger Online Dictionnaire (CC0), tools/lb_build_lex.py",
     "lb.lex": "Lëtzebuerger Online Dictionnaire (CC0), tools/lb_build_lex.py",
     "af.l2s": "trained on the NCHLT-inlang (CC BY 3.0) and Lwazi (CC BY 2.5 ZA) dictionaries, tools/af_build_lex.py",

@@ -672,7 +672,7 @@ pub fn word(w: &str) -> String {
         }
     }
     // the trees read every word da.lex leaves out, NST's and unknown ones (tools/da_build_lex.py)
-    if let (Some(t), None) = (&res().l2s, &res().model) {
+    if let (Some(t), None, true) = (&res().l2s, &res().model, plain.contains(['a', 'e', 'i', 'o', 'u', 'y', 'æ', 'ø', 'å', 'é', 'ü', 'ö', 'ä'])) {
         let p = t.read(&plain);
         if !p.is_empty() {
             return p;

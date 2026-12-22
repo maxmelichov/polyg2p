@@ -2,7 +2,7 @@
 
 Lookup order for a word:
 
-1. `da.lex` (in the wheel): 198,061 words converted from the NST Pronunciation Lexicon for Danish
+1. `da.lex` and `da.l2s` (in the wheel): 198,061 words converted from the NST Pronunciation Lexicon for Danish
    (Språkbanken, National Library of Norway, licence "CC Zero (public domain)") by `tools/da_build_lex.py`.
    SAMPA becomes the notation `sv.rs` and `de.rs` use: `ˈ`/`ˌ` right before the vowel, length `ː`, stød `ˀ`
    after its carrier, `ɐ̯` for the r-vowel after a vowel, `ʌ` for SAMPA `6` as a stressed nucleus, `ɕ` for `s'`,
@@ -12,6 +12,9 @@ Lookup order for a word:
    word (`if` ifølge, `kgm`) and a lone letter read as a name (`j`, a surname; it is read as its letter name); a lower-case spelling beats a capitalised name; a
    closed-class reading wins (`i` ˈi rather than the letter name ˈiːˀ, `en` ˈen rather than the numeral ˈeːˀn,
    `af` ˈa, `man` mˈan), otherwise the most frequent transcription. Single words keep their stress mark.
+   `da.l2s` holds letter-to-sound decision trees trained on these words (`src/l2s.rs`), `da.lex` only the 35,000 words
+   the trees misread, so a listed word reads as before in 3.2 MB instead of 5.6 MB. The trees also read every word NST
+   does not have, inflected forms and compounds included. Steps 2, 4 and 5 below apply only without `da.l2s`.
 2. A listed word + `s` (genitive, Danmarks), or + a definite / plural ending (virusset).
 3. An optional char model `da.g2p`, when a data directory has one (none ships).
 4. A split into two or three listed words, with a linking `s` or `e` (the head keeps the primary stress);
@@ -21,6 +24,22 @@ Lookup order for a word:
    -nd -ld -rd -dt -ds; soft g (-ig, -lig, sige, dag, jeg ɑj, bog ɔw); hv- hj- lose the h; p t k are b d ɡ
    outside the stressed onset; stød only where it is predictable (long vowel in a closed monosyllable, short
    vowel before sonorant + consonant); everything else from the lexicon.
+
+## Letter-to-sound trees (2026-12-22)
+
+Development sets; "before" is the same engine with the full `da.lex` and no trees. Scored with `tools/collapse_da.py`
+(stress, stød, length dropped); "exact" keeps the primary stress, length and stød.
+
+| set | n | before | after | espeak-ng 1.52 |
+|---|---|---|---|---|
+| WikiPron `dan_latn_narrow`, all | 7,139 | 67.9% (PER 7.7%) | **68.5%** (PER 7.3%) | 10.0% |
+| WikiPron, frequency-weighted | | 89.0% (PER 7.1%) | 89.0% (PER 7.0%) | 47.2% |
+| NST words left out of the lexicon (`--held 20`) | 9,790 | 63.7% (PER 7.0%) | **85.5%** (PER 2.4%) | 3.5% (PER 40.0%) |
+| the same, exact | 9,790 | 38.3% | **72.7%** | |
+
+All 198,061 NST words were read with the old and the new files: one differs, `guðrún` (ð and ú are folded before the
+lookup). In 4,000 Tatoeba sentences 275 word types read differently, nearly all
+names, loans and compounds outside NST.
 
 ## Word accuracy (2026-12-15)
 
