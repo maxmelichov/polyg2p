@@ -1,4 +1,8 @@
-"""uk_accents.lex: the stress of 2.89 M Ukrainian forms, from the trie shipped with lang-uk/ukrainian-word-stress (MIT).
+"""uk_accents.lex for your own data directory: the stress of 2.89 M Ukrainian forms, from the trie of lang-uk/ukrainian-word-stress.
+
+NOT SHIPPED. The licence of the source dictionary is unclear: the package is MIT, but it compiles
+lang-uk/ukrainian-word-stress-dictionary, which states no licence and names "Словники України" (Ukrainian Lingua-Information Fund)
+as its basis. Nothing built with this script is in the repository or the wheel, and nothing derived from it may be added.
 
 usage: uk_build_lex.py stress.trie tags.py out.tsv [counts.json]     then: build_lex out.tsv uk_accents.lex
 needs marisa-trie. tags.py is read as text (the byte codes of the morphological tags), not run.

@@ -5,12 +5,13 @@
 //! voicing and softness assimilation, the з-/роз- sibilant clusters) are all
 //! here. What spelling does not give is the stress, which is lexical and
 //! mobile. It comes from, in order: a built-in table of function words and
-//! numerals, the stress lexicon `uk_accents.lex` (2.78 M forms from
-//! lang-uk/ukrainian-word-stress, MIT; `tools/uk_build_lex.py`; in the wheel), a
-//! table of common words, ending statistics (`data/uk_suffix.tsv`), and finally
-//! the penultimate syllable. A form the lexicon gives several stresses (`води́` of
-//! the water, `во́ди` waters) is settled by `join`: a small context model
-//! (`data/uk_ctx.bin`, `tools/uk_ctx_train.py`), a preposition rule for pronouns.
+//! numerals, a stress lexicon if the data directory has one (`uk_accents.lex`,
+//! built by the user with `tools/uk_build_lex.py`, or the pack `uk.lex`; neither is
+//! shipped), frequent words, ending statistics (`data/uk_suffix.tsv`), and finally
+//! the penultimate syllable. `join` moves the stress of a pronoun after a
+//! preposition. A form for which `uk_accents.lex` lists several stresses (`води́` of
+//! the water, `во́ди` waters) is settled there too, by the context model
+//! `uk_ctx.bin` beside it (`tools/uk_ctx_train.py`).
 //!
 //! Notation follows espeak-ng's `uk` voice: vowels `a o u ɛ ɪ iː`, `β` for в in
 //! every position, `h` for г, `t̪` for т (`d̪` when voiced by assimilation),
@@ -33,9 +34,6 @@ const HOMOGRAPH_TSV: &str = include_str!("../data/uk_homograph_fix.tsv");
 /// Frequent context-free forms whose stress the ending/stem statistics get wrong (stress from Wiktionary's accented forms,
 /// `tools/uk_exceptions.py`). The homograph pins above win over it.
 const EXCEPTIONS_TSV: &str = include_str!("../data/uk_stress_exceptions.tsv");
-
-/// Hashed weights of the context model (`tools/uk_ctx_train.py`): bits (u32), scale (f32), 2^bits i8.
-const CTX: &[u8] = include_bytes!("../data/uk_ctx.bin");
 
 pub const IMPLEMENTED: bool = true;
 pub const DECIMAL: &str = "кома";
@@ -214,6 +212,8 @@ struct Res {
     /// homograph word -> stress index from the end
     fix: HashMap<String, u8>,
     lex: Option<Lexicon>,
+    /// hashed i8 weights of the context model, 2^bits of them (`uk_ctx.bin` beside `uk_accents.lex`)
+    ctx: Option<Vec<u8>>,
 }
 
 fn load_table(tsv: &str) -> HashMap<String, u8> {
@@ -237,11 +237,16 @@ fn res() -> &'static Res {
         let stem = load_table(STEM_TSV);
         let mut fix = load_table(EXCEPTIONS_TSV);
         fix.extend(load_table(HOMOGRAPH_TSV));
-        // uk.lex: the older optional pack
+        // neither is shipped: uk_accents.lex is built by the user, uk.lex is the CC BY-SA pack
         let lex = crate::data_dir()
             .and_then(|d| ["uk_accents.lex", "uk.lex"].map(|f| d.join(f)).into_iter().find(|p| p.exists()))
             .and_then(|p| Lexicon::open(&p).ok());
-        Res { suffix, stem, lex, fix }
+        // bits (u32), scale (f32), 2^bits weights
+        let ctx = crate::data_dir().and_then(|d| std::fs::read(d.join("uk_ctx.bin")).ok()).and_then(|b| {
+            let bits = u32::from_le_bytes(b.get(..4)?.try_into().ok()?);
+            (bits < 28 && b.len() == 8 + (1 << bits)).then(|| b[8..].to_vec())
+        });
+        Res { suffix, stem, lex, ctx, fix }
     })
 }
 
@@ -730,8 +735,7 @@ fn fnv(parts: &[&str]) -> usize {
 }
 
 /// Score of a reading: the weights of (context feature, grammar) pairs and of the form itself (`feats` of the trainer).
-fn score(word: &str, ctx: &[String], st: usize, codes: &str) -> i32 {
-    let w = &CTX[8..];
+fn score(w: &[u8], word: &str, ctx: &[String], st: usize, codes: &str) -> i32 {
     let mask = w.len() - 1;
     let at = |parts: &[&str]| w[fnv(parts) & mask] as i8 as i32;
     let st = st.to_string();
@@ -772,6 +776,7 @@ pub fn join(outs: &mut [Out]) {
             set(&mut outs[i], w, 1);
             continue;
         }
+        let Some(weights) = &res().ctx else { continue };
         let Some(r) = readings(w) else { continue };
         let (p1, p2, n1, n2) = (tok(at[i], -1), tok(at[i], -2), tok(at[i], 1), tok(at[i], 2));
         let mut ctx = vec![String::new()];
@@ -784,7 +789,7 @@ pub fn join(outs: &mut [Out]) {
         // the first of equals: the default
         let mut best = (i32::MIN, 0);
         for (st, codes) in &r {
-            let s = score(w, &ctx, *st, codes);
+            let s = score(weights, w, &ctx, *st, codes);
             if s > best.0 {
                 best = (s, *st);
             }

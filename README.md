@@ -349,7 +349,6 @@ Raw text can go straight in:
 | `lb.lex`, `lb.l2s` | Lëtzebuerger Online Dictionnaire | CC0 | yes | Luxembourgish uses rules |
 | `af.lex`, `af.l2s` | NCHLT-inlang and Lwazi dictionaries | CC BY 3.0, CC BY 2.5 ZA | yes | Afrikaans uses rules |
 | `da.l2s` | letter-to-sound trees trained on the NST lexicon | CC0 | yes | letter rules |
-| `uk_accents.lex` | stress dictionary of ukrainian-word-stress (see its origin note in NOTICE) | MIT | yes | stress from endings and word starts |
 | `zh.lex` | Unihan, jieba, McBopomofo, AISHELL, THCHS-30, OpenCC | Unicode, MIT, Apache-2.0 | yes | Mandarin needs it |
 | `yue.lex` | rime-cantonese, HKCanCor, ToJyutping, Unihan, OpenCC | CC BY 4.0, BSD-2, Unicode, Apache-2.0 | yes | Cantonese needs it |
 | `fa.g2p` | trained on HomoRich-G2P-Persian | CC0 | yes | Persian vowels are not restored |

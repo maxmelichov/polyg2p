@@ -516,21 +516,7 @@ data/be_stress.bin - Belarusian stress model, compiled into the crate: converted
 
     Copyright (c) 2020-present Silero Team
 
-uk_accents.lex - Ukrainian stress lexicon, in the wheel, and data/uk_stress_exceptions.tsv: converted by
-    tools/uk_build_lex.py from the stress dictionary of ukrainian-word-stress
-    (https://github.com/lang-uk/ukrainian-word-stress), distributed under the MIT License:
-
-    Copyright (c) 2022 lang-uk
-
-    Origin: that dictionary is compiled from https://github.com/lang-uk/ukrainian-word-stress-dictionary, which names
-    "Словники України" (Ukrainian Lingua-Information Fund, https://lcorp.ulif.org.ua/dictua/) as its basis and states
-    no licence of its own; the MIT licence is the one of the package that distributes the dictionary.
-
-    The order of the readings of ambiguous forms and data/uk_ctx.bin (tools/uk_ctx_train.py) use the stress-marked
-    Voice of America corpus of https://github.com/lang-uk/ukrainian-tts-preprocessing (Apache-2.0; the text is a work
-    of the US government, public domain).
-
-    MIT License, for both works above:
+    MIT License:
     Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
     documentation files (the "Software"), to deal in the Software without restriction, including without limitation
     the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and
@@ -565,5 +551,4 @@ data/num_gender.tsv - endings that tell the gender of a counted noun, compiled i
     EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
     The Ukrainian, Belarusian, Czech and Slovak rows are aggregate statistics over the word forms of Tatoeba sentences
-    (https://tatoeba.org, CC BY 2.0 FR) and, for Belarusian and Slovak, Common Voice sentences (CC0); the Ukrainian ones
-    also use the word list of ukrainian-word-stress (MIT, above).
+    (https://tatoeba.org, CC BY 2.0 FR) and, for Ukrainian, Belarusian and Slovak, Common Voice sentences (CC0).
