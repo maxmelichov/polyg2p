@@ -304,7 +304,11 @@ def main():
         for k, r in enumerate(dict.fromkeys(clean(w, r) for r in TH.get(w, []))):
             v[r] += 1.5 - 0.1 * k
         for k, r in enumerate(dict.fromkeys(clean(w, r) for r in MB.get(w, []))):
-            v[r] += 1.2 - 0.1 * k
+            # the only reading McBopomofo has, equal to the other source but for ordinary readings where that one has a
+            # rare reading: the other source is wrong (it was made by machine)
+            a = max(v, key=v.get, default=None)
+            sure = a and len(MB[w]) == 1 and r != a and all(x == y or (x == default.get(c) and y[-1] != "5") for c, x, y in zip(w, r, a))
+            v[r] += (2.2 if sure else 1.2) - 0.1 * k
         tot = sum(cword[w].values()) if w in cword else 0
         for r, n in (cword[w].items() if tot else ()):
             if valid(w, r) == 0 and n >= 2:
