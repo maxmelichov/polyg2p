@@ -11,7 +11,7 @@ import unicodedata
 
 
 def collapse_raw(s):
-    s = unicodedata.normalize("NFD", s.strip())
+    s = unicodedata.normalize("NFD", s.strip()).replace(" ", "")
     # before s and f the gold writes n as a long nasalised vowel (mensis [ˈmẽːsɪs]): back to vowel + n
     s = re.sub("([aeiouɛɔɪʊy])\u0303(ː?)(ˈ?)(?=[sf])", r"\1\2n\3", s)
     # cui, huic: ʊj and ʊɪ are one diphthong; h between vowels is written ɦ
