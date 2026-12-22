@@ -58,6 +58,11 @@ impl German {
         Some(p.to_string())
     }
 
+    /// Whether the lexicon reads `w` as it is written: the word, or a compound of its words; every part of a hyphenated word.
+    pub fn in_lexicon(&self, w: &str) -> bool {
+        self.lex.is_some() && w.split('-').all(|p| p.is_ascii() || self.lookup(p).is_some() || self.compound(&p.to_lowercase()).is_some())
+    }
+
     /// Pronunciation ignoring the unstressed function-word forms.
     fn content_word(&self, w: &str) -> String {
         if let Some(p) = self.lookup(w) {

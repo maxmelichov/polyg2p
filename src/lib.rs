@@ -1655,6 +1655,8 @@ impl G2p {
             l if l.is_non_latin() || !l.implemented() => w,
             // a lone letter the language has a name for (de ç, it ß, es ß) is spelled below, not folded
             _ if w.chars().count() == 1 && matches!(lang, Lang::Es | Lang::It | Lang::De | Lang::Pt | Lang::Fr) && spell::spell(w, lang).is_some_and(|s| !s.is_empty()) => w,
+            // a German loan word the lexicon has with its accent (Varieté, Crêpe, Maurerdekolleté) is looked up as written
+            Lang::De if self.german().in_lexicon(w) => w,
             _ => match self.fold_dropped(w, lang) {
                 Some(f) => {
                     folded = f;
