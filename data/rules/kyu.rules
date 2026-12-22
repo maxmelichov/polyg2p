@@ -58,6 +58,8 @@ T = ˥ ˧ ˨
 // ꤌꤣ and ꤛꤣ behind a consonant write one more vowel, ɯə
 ꤛꤣ > ɯə / {C}_
 ꤌꤣ > ɯə / ({C}|ꤟ)_
+// behind a consonant ꤛꤥ is wo
+ꤛꤥ > wo / {C}_
 ꤫ > ˥
 ꤬ > ˨
 ꤭ > ˧
@@ -66,7 +68,7 @@ T = ˥ ˧ ˨
 0 > ʔ / #_{V}
 0 > ˦ / {V}_~({T}|{V})
 // breathy voice
-{V} > {VB} / ʱ_
+{V} > {VB} / ʱ[jwlr]?_
 ʱ > 0
 
 [stress]

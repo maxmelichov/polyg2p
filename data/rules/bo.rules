@@ -3,7 +3,8 @@
 // that the script leaves out (A), drops the silent letters (leaving X, which tells the voiced letters and the sonorants
 // apart), and puts the register (H high, L low) at the start; [map] reads the rest.
 // Sources: https://en.wikipedia.org/wiki/Lhasa_Tibetan#Phonology, https://en.wikipedia.org/wiki/Tibetan_script,
-// numbers https://en.wikipedia.org/wiki/Tibetan_numerals.
+// numbers https://en.wikipedia.org/wiki/Tibetan_numerals. The order from 10 000 on (ཁྲི་གཉིས) and the words for the decimal point,
+// the minus sign and the symbols come from no source that was opened and need a native check.
 // Notation: tones after the syllable: ˥˥ and ˩˨, before a lost or glottal stop or s ˥˨ and ˩˧˨; ʔ for final ག.
 // Not shown by the spelling: where a word ends. Each syllable is read by itself, so what happens inside a word (the
 // second syllable high and without aspiration, vowel harmony) is not there.

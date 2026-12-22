@@ -3,7 +3,7 @@
 // Source: https://en.wikipedia.org/wiki/Jingpo_language (sounds, alphabet).
 // Notation: b d g are voiced, p t k plain, hp ht hk aspirated; aw is ɔ, r ʐ. The weak vowel ă of the first half-syllable
 // is mostly written as a plain a; it is read as ə in an open first syllable (masha, kaba, galaw), which is the usual case
-// but not the only one.
+// but not the only one; that rule comes from no source that was opened and needs a native check.
 name = Jingpho
 alias = jingpho kachin
 script = Latn
