@@ -1,0 +1,152 @@
+// Livonian (Courland), standard spelling, phonemic, with the broken tone (stød) written ˀ.
+// The standard spelling does not write the broken tone (dictionaries mark it with ’, which is read here). It is
+// predictable in short first syllables: always before bb dd gg zz žž jj vv ḑḑ and before a voiced obstruent + consonant,
+// mostly in words like kad, im. Elsewhere it is lexical and is left out.
+// ō is [ɒː]: many texts write ō for ǭ. Sources: Wikipedia "Livonian language" (after Viitso, Tuisk), Wiktionary number
+// list (number words).
+name = Livonian
+script = Latn
+gold = liv_latn_broad
+decimal = koma
+minus = minus
+
+[classes]
+k = b c č d ḑ ḍ f g h j k l ļ m n ņ p r ŗ s š t ț ţ v w x z ž q
+v = a e i o u õ ä ö ü y ȯ ā ē ī ō ū ȭ ǟ ȫ ǖ ǭ ȱ
+S = ɑ e i o u æ ø y ɯ ɤ
+L = ɑː eː iː oː uː æː øː yː ɯː ɤː ɒː
+N = {S} {L} ə
+G = bː dː ɡː zː ʒː jː vː ɟː lː mː nː rː ɲː rʲː d͡zː d͡ʒː
+O = b d ɡ z ʒ ɟ
+R = ʎː m n l r v j ʎ ɲ rʲ
+K = p t k c f s ʃ h t͡s t͡ʃ
+C = {G} {O} {R} {K} ŋ d͡z d͡ʒ pː tː kː cː fː sː ʃː hː t͡sː t͡ʃː i̯ u̯ e̯ o̯ iˀ uˀ
+
+[pre]
+' > ’
+y > ü
+
+[map]
+a > ɑ
+ā > ɑː
+ä > æ
+ǟ > æː
+b > b
+bb > bː
+c > t͡s
+č > t͡ʃ
+d > d
+dd > dː
+dz > d͡z
+dž > d͡ʒ
+ḑ > ɟ
+ḑḑ > ɟː
+ḍ > ɟ
+e > e
+ē > eː
+f > f
+ff > fː
+g > ɡ
+gg > ɡː
+h > h
+i > i
+i > i̯ / {v}_
+ī > iː
+ie > i̯ e
+īe > iː e̯
+j > j
+jj > jː
+k > k
+kk > kː
+l > l
+ll > lː
+ļ > ʎ
+ļļ > ʎː
+m > m
+mm > mː
+n > n
+nn > nː
+ņ > ɲ
+ņņ > ɲː
+o > o
+ō > ɒː
+ǭ > ɒː
+ȯ > ɤ
+ȱ > ɤː
+õ > ə
+õ > ɯ / #{k}*_
+ȭ > ɯː
+ö > ø
+ȫ > øː
+p > p
+pp > pː
+r > r
+rr > rː
+ŗ > rʲ
+ŗŗ > rʲː
+s > s
+ss > sː
+š > ʃ
+šš > ʃː
+t > t
+tt > tː
+ts > t͡s
+tts > t͡sː
+tš > t͡ʃ
+ttš > t͡ʃː
+ț > c
+țț > cː
+ţ > c
+u > u
+u > u̯ / {v}_
+ū > uː
+uo > u̯ o
+ūo > uː o̯
+v > v
+vv > vː
+w > v
+x > k s
+z > z
+zz > zː
+ž > ʒ
+žž > ʒː
+q > k
+’ > ˀ
+
+[post]
+n > ŋ / _(k|ɡ|kː|ɡː)
+// broken tone in a short first syllable
+{S} > {S}ˀ / #{C}*_{G} | #{C}*_{O}{C} | #{C}*_[mvj]{C} | #{C}*_({O}|m|n|l|r|v|j)#
+
+[stress]
+initial
+
+[clitics]
+ja un um äb ka ku
+
+[num]
+0: nul
+1: ikš
+2: kakš
+3: kuolm
+4: nēļa
+5: vīž
+6: kūž
+7: seis
+8: kǭ’dõks
+9: ī’dõks
+10: kim
+11: >>tuoistõn
+20: <<kimdõ[ >>]
+100: sadā[ >>]
+200: <<-sadā[ >>]
+1000: tū’ontõ[ >>]
+2000: << tū’ontõ[ >>]
+1000000: miļļon[ >>]
+2000000: << miļļonõ[ >>]
+
+[symbols]
+% = protsent
+& = ja
++ = plus
+€ = eiro
