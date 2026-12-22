@@ -30,6 +30,7 @@ ALLOW = {
     "ru_train.lex": "RUAccent dictionaries (Apache-2.0)",
     "ru_yo.lex": "RUAccent dictionaries (Apache-2.0)",
     "ru_yo_homographs.lex": "RUAccent dictionaries (Apache-2.0)",
+    "uk_accents.lex": "stress dictionary of ukrainian-word-stress (MIT), tools/uk_build_lex.py",
     "da.lex": "NST Danish pronunciation lexicon (CC0), tools/da_build_lex.py",
     "sv-nst.lex": "NST Swedish pronunciation lexicon, Språkbanken (CC0 1.0; tools/sv_nst_lex.py)",
 }
