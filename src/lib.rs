@@ -18,6 +18,7 @@ pub mod ja;
 mod ja_mecab;
 mod ja_njd;
 mod ja_tables;
+pub mod l2s;
 pub mod lexicon;
 pub mod nn;
 pub mod num;
