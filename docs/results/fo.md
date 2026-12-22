@@ -10,9 +10,9 @@ consonants after it decide. *ð g* between vowels are `j w v` or silent, *ógv �
 `kʰv`; *b d g* are `p t k`, *p t k* are aspirated at the beginning, *pp tt kk* `ʰpː ʰtː ʰkː`; `l̥ m̥ n̥ ɹ̥` before *p t k*.
 The boundary of a compound is found from short lists of frequent second members and prefixes, written for this file.
 
-Sources: Wikipedia "Faroese orthography", "Faroese phonology"; H. Þráinsson et al., *Faroese: An Overview and Reference
-Grammar* (2004); K. Árnason, *The Phonology of Icelandic and Faroese* (2011). Numbers: Omniglot "Numbers in Faroese" (units
-first: *ein og tjúgu*); CLDR's Faroese rules put the ten first and were not used.
+Sources: Wikipedia "Faroese orthography", "Faroese phonology". Numbers: Omniglot "Numbers in Faroese" (units first: *ein og tjúgu*);
+CLDR's Faroese rules put the ten first and were not used. Further reading (not consulted): H. Þráinsson et al., *Faroese: An Overview
+and Reference Grammar* (2004); K. Árnason, *The Phonology of Icelandic and Faroese* (2011).
 
 ## Accuracy (2026-12-22), WikiPron `fao_latn_broad`
 

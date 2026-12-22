@@ -1,7 +1,6 @@
 // Welsh, northern standard: u and "clear" y are ɨ, au ae eu oe wy end in ɨ̯, only the stressed vowel of a one-syllable
 // word (or of a stressed last syllable) is long.
-// Sources: Wikipedia "Welsh phonology", "Welsh orthography"; G. King, Modern Welsh (1993); M. J. Ball & G. E. Jones,
-// Welsh Phonology (1984); J. Hannahs, The Phonology of Welsh (2013).
+// Letter values written from general knowledge, no source opened; checked against the dev part of cym_latn_nw_broad.
 // The formal reading is written: -au aɨ̯ (spoken a or ɛ), -ai -aid -ain with ai̯, final -f sounds.
 // What the spelling does not show: wy as a diphthong (mwyn ʊɨ̯) or w + y (gwyn wɨ): by its place and by a list.
 name = Welsh

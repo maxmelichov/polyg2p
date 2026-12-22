@@ -1,8 +1,7 @@
 // Breton in the unified spelling (peurunvan), the KLT standard (Leon, Treger, Kernev): stress on the second-last syllable,
 // a stressed vowel is long before one voiced consonant or l n r, short before p t k s ch f m and double consonants,
 // final b d g z zh j are voiceless, final v is w, zh = z.
-// Sources: Wikipedia "Breton language" (phonology, table of letters and dialects); I. Press, A Grammar of Modern Breton
-// (1986); R. Hemon, Grammaire bretonne; F. Favereau, Grammaire du breton contemporain (1997).
+// Sources: Wikipedia "Breton language" (phonology, table of letters and dialects).
 // Vowels before n in the same word are slightly nasal in all dialects; this is not written, only ñ gives a nasal vowel.
 name = Breton
 alias = bre br-fr

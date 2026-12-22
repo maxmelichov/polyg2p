@@ -11,8 +11,8 @@ it; the file writes the slender ones with Cyrillic letters inside. Eclipsis and 
 `ɡɔɾˠəmˠ`, *dearg*), the diphthongs of *abh amh adh agh*, the devoicing in *fágfaidh* are rules. Words with the stress on the
 second syllable (*anois, amach, isteach*) are listed.
 
-Sources: Ó Baoill, *Lárchanúint don Ghaeilge* (1986); Ó Siadhail, *Modern Irish* (1989); Wikipedia "Irish orthography" and
-"Irish phonology". Number words after Unicode CLDR.
+Sources: Wikipedia "Irish orthography". Number words after Unicode CLDR. Further reading (not consulted): Ó Siadhail, *Modern Irish*
+(1989).
 
 ## Accuracy (2026-12-22), WikiPron `gle_latn_broad`
 

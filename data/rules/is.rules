@@ -1,7 +1,6 @@
 // Icelandic, standard (southern) pronunciation: unaspirated stops inside a word, preaspiration, hv = kv.
 // Sources: Eiríkur Rögnvaldsson, "A Short Overview of the Icelandic Sound System" (SÍM 2020, CC BY 4.0, with the
-// Icelandic Pronunciation Dictionary, https://github.com/grammatek/iceprondict); Kristján Árnason, The Phonology of
-// Icelandic and Faroese (2011); Wikipedia "Icelandic phonology", "Icelandic orthography".
+// Icelandic Pronunciation Dictionary, https://github.com/grammatek/iceprondict). Number words: Unicode CLDR.
 // Notation: p t c k are voiceless unaspirated, ʰ is aspiration, h before a stop preaspiration; l̥ m̥ n̥ ŋ̥ r̥ voiceless;
 // au = øy (also written œi, œy). Double sonorants and fricatives are written long.
 // The spelling does not show the boundary inside a compound (vowel length, aspiration and the clusters stop there):

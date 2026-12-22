@@ -1,7 +1,7 @@
 // Welsh, southern standard: u and clear y are ɪ iː, the diphthongs in ɨ̯ end in i̯, a stressed vowel in the second-last
 // syllable is long before one b d g f dd th ch l n r (tadau, not cariad, mesur).
 // Everything else comes from cy.rules.
-// Sources: Wikipedia "Welsh phonology"; G. King, Modern Welsh (1993); G. E. Jones in Ball & Jones, Welsh Phonology (1984).
+// Letter values written from general knowledge, no source opened; checked against the dev part of cym_latn_sw_broad.
 name = Welsh (South)
 alias = cy-sw
 script = Latn

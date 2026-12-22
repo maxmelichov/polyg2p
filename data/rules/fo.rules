@@ -1,6 +1,5 @@
 // Faroese, the speech of Tórshavn and the central islands, in the reading of the dictionaries (-ur, -ir with full vowels).
-// Sources: Wikipedia "Faroese orthography", "Faroese phonology"; H. Þráinsson et al., Faroese: An Overview and Reference
-// Grammar (2004); K. Árnason, The Phonology of Icelandic and Faroese (2011).
+// Sources: Wikipedia "Faroese orthography", "Faroese phonology"; numbers: Omniglot.
 // Every stressed vowel has a long and a short sound of its own (a: ɛaː / a, ó: ɔuː / œ), chosen by the consonants after
 // it. ð and g between vowels are glides j w v or nothing. p t k are aspirated at the beginning and after a breath in
 // pp tt kk; b d g are p t k without voice.
