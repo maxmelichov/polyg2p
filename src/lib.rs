@@ -58,6 +58,7 @@ mod fi_ctx;
 mod fi_verbs;
 pub mod sv;
 pub mod id;
+pub mod ipa;
 pub mod ca;
 pub mod ar;
 pub mod am;

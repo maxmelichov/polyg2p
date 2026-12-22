@@ -1,0 +1,124 @@
+symbol	codepoint	ipa	normalized	note
+g	U+0067	ɡ	y	ASCII letter
+ꬶ	U+AB36	ɡ	y	script g with crossed tail
+ε	U+03B5	ɛ	y	Greek epsilon
+ϵ	U+03F5	ɛ	y	Greek lunate epsilon
+ә	U+04D9	ə	y	Cyrillic schwa
+ǝ	U+01DD	ə	y	Latin turned e
+γ	U+03B3	ɣ	y	Greek gamma
+δ	U+03B4	ð	y	Greek delta
+ẟ	U+1E9F	ð	y	Latin delta
+∂	U+2202	ð	y	partial differential
+ꝺ	U+A77A	ð	y	insular d
+φ	U+03C6	ɸ	y	Greek phi
+ϕ	U+03D5	ɸ	y	Greek phi symbol
+ϑ	U+03D1	θ	y	Greek theta symbol
+ß	U+00DF	β	y	sharp s
+η	U+03B7	ŋ	y	Greek eta
+ӈ	U+04C8	ŋ	y	Cyrillic en with hook
+α	U+03B1	ɑ	y	Greek alpha
+ꭤ	U+AB64	ɑ	y	Latin inverted alpha
+ι	U+03B9	ɪ	y	Greek iota
+υ	U+03C5	ʋ	y	Greek upsilon
+ν	U+03BD	v	y	Greek nu
+ο	U+03BF	o	y	Greek omicron
+κ	U+03BA	k	y	Greek kappa
+∫	U+222B	ʃ	y	integral sign
+ſ	U+017F	ʃ	y	long s
+ꭍ	U+AB4D	ʃ	y	baseline esh
+Ʃ	U+01A9	ʃ	y	capital esh
+ӡ	U+04E1	ʒ	y	Cyrillic abkhasian dze
+ȝ	U+021D	ʒ	y	yogh
+ӕ	U+04D5	æ	y	Cyrillic ligature
+а	U+0430	a	y	Cyrillic
+е	U+0435	e	y	Cyrillic
+о	U+043E	o	y	Cyrillic
+р	U+0440	p	y	Cyrillic
+с	U+0441	c	y	Cyrillic
+у	U+0443	y	y	Cyrillic
+х	U+0445	x	y	Cyrillic
+і	U+0456	i	y	Cyrillic
+ј	U+0458	j	y	Cyrillic
+ѕ	U+0455	s	y	Cyrillic
+һ	U+04BB	h	y	Cyrillic
+ԁ	U+0501	d	y	Cyrillic
+ԛ	U+051B	q	y	Cyrillic
+ԝ	U+051D	w	y	Cyrillic
+ө	U+04E9	ɵ	y	Cyrillic
+ꝋ	U+A74B	ɵ	y	o with long stroke
+ꞹ	U+A7B9	ʉ	y	u with stroke
+ı	U+0131	i	y	dotless i, a carrier for marks above
+ȷ	U+0237	j	y	dotless j, a carrier for marks above
+Ɂ	U+0241	ʔ	y	capital glottal stop
+ɂ	U+0242	ʔ	y	small glottal stop
+ꞌ	U+A78C	ʔ	y	saltillo
+℩	U+2129	ɿ	y	turned iota
+ᵞ	U+1D5E	ˠ	y	Greek modifier gamma
+ᵟ	U+1D5F	ᶞ	y	Greek modifier delta
+ᵠ	U+1D60	ᶲ	y	Greek modifier phi
+ª	U+00AA	ᵃ	y	ordinal indicator
+º	U+00BA	ᵒ	y	ordinal indicator
+꞉	U+A789	ː	y	modifier letter colon
+∶	U+2236	ː	y	ratio sign
+˸	U+02F8	ː	y	raised colon
+̕	U+0315	ʼ	y	comma above right
+̓	U+0313	ʼ	y	comma above (Americanist ejective)
+̱	U+0331	̠	y	macron below
+̲	U+0332	̠	y	low line
+̨	U+0328	̃	y	ogonek (Americanist nasal vowel)
+‡	U+2021	ǂ	y	double dagger
+⊙	U+2299	ʘ	y	circled dot operator
+❘	U+2758	|	y	light vertical bar
+∣	U+2223	|	y	divides sign
+∥	U+2225	‖	y	parallel sign
+⌀	U+2300	∅	y	diameter sign
+Ø	U+00D8	∅	y	capital o with stroke
+〈	U+3008	⟨	y	CJK angle bracket
+〉	U+3009	⟩	y	CJK angle bracket
+〈	U+2329	⟨	y	angle bracket
+〉	U+232A	⟩	y	angle bracket
+⁓	U+2053	~	y	swung dash
+⁼	U+207C	˭	y	superscript equals sign
+`	U+0060	ˋ	n	grave accent
+´	U+00B4	ˊ	n	acute accent; often meant as primary stress
+⁀	U+2040	͡	n	character tie
+¦	U+00A6	ˈ	n	primary or secondary stress
+λ	U+03BB	ʎ	n	Greek lambda; Americanist voiced lateral affricate
+ł	U+0142	ɫ	n	l with stroke; Americanist voiceless lateral fricative
+ω	U+03C9	ʊ	n	Greek omega; also a mid back vowel
+ρ	U+03C1	r	n	Greek rho
+ϱ	U+03F1	ʀ	n	Greek rho symbol
+π	U+03C0	p	n	Greek pi
+τ	U+03C4	t	n	Greek tau
+ψ	U+03C8	ʙ	n	Greek psi; also a retroflex click
+ȣ	U+0223	ɤ	n	ou ligature
+ȥ	U+0225	s̪	n	z with hook
+ƣ	U+01A3	ɣ	n	gha
+ƒ	U+0192	f	n	f with hook; also a bilabial fricative
+ƃ	U+0183	ʙ	n	b with topbar
+ы	U+044B	ɨ	n	Cyrillic yeru
+з	U+0437	ɜ	n	Cyrillic ze
+к	U+043A	k	n	Cyrillic ka
+м	U+043C	m	n	Cyrillic em
+т	U+0442	t	n	Cyrillic te
+н	U+043D	n	n	Cyrillic en
+л	U+043B	l	n	Cyrillic el
+ĸ	U+0138	q	n	kra
+ɋ	U+024B	ʘ	n	q with hook tail
+ꞓ	U+A793	ɔ	n	c with bar
+¬	U+00AC	̚	n	not sign
+˜	U+02DC	̃	n	small tilde
+°	U+00B0	̥	n	degree sign
+×	U+00D7	∅	n	multiplication sign
+̳	U+0333	͇	n	double low line
+̭	U+032D	̪	n	circumflex below; dental in Bantu orthographies
+̦	U+0326	ʲ	n	comma below
+	U+200B		y	invisible character
+	U+200C		y	invisible character
+	U+200D		y	invisible character
+	U+2060		y	invisible character
+	U+FEFF		y	invisible character
+	U+FE0E		y	invisible character
+	U+FE0F		y	invisible character
+	U+00AD		y	invisible character
+	U+034F		y	invisible character

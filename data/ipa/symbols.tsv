@@ -1,0 +1,808 @@
+id	symbol	codepoint	name	type	description	status	canonical	in_espeak_vocab	espeak	note
+4	p	U+0070	LATIN SMALL LETTER P	consonant	voiceless bilabial plosive	current	p	y	p	
+5	b	U+0062	LATIN SMALL LETTER B	consonant	voiced bilabial plosive	current	b	y	b	
+6	t	U+0074	LATIN SMALL LETTER T	consonant	voiceless alveolar plosive	current	t	y	t	
+7	d	U+0064	LATIN SMALL LETTER D	consonant	voiced alveolar plosive	current	d	y	d	
+8	ʈ	U+0288	LATIN SMALL LETTER T WITH RETROFLEX HOOK	consonant	voiceless retroflex plosive	current	ʈ	y	ʈ	
+9	ɖ	U+0256	LATIN SMALL LETTER D WITH TAIL	consonant	voiced retroflex plosive	current	ɖ	y	ɖ	
+10	c	U+0063	LATIN SMALL LETTER C	consonant	voiceless palatal plosive	current	c	y	c	
+11	ɟ	U+025F	LATIN SMALL LETTER DOTLESS J WITH STROKE	consonant	voiced palatal plosive	current	ɟ	y	ɟ	
+12	k	U+006B	LATIN SMALL LETTER K	consonant	voiceless velar plosive	current	k	y	k	
+13	ɡ	U+0261	LATIN SMALL LETTER SCRIPT G	consonant	voiced velar plosive	current	ɡ	y	ɡ	
+14	q	U+0071	LATIN SMALL LETTER Q	consonant	voiceless uvular plosive	current	q	y	q	
+15	ɢ	U+0262	LATIN LETTER SMALL CAPITAL G	consonant	voiced uvular plosive	current	ɢ	y	ɢ	
+16	ʔ	U+0294	LATIN LETTER GLOTTAL STOP	consonant	voiceless glottal plosive	current	ʔ	y	ʔ	
+17	m	U+006D	LATIN SMALL LETTER M	consonant	voiced bilabial nasal	current	m	y	m	
+18	ɱ	U+0271	LATIN SMALL LETTER M WITH HOOK	consonant	voiced labiodental nasal	current	ɱ	y	ɱ	
+19	n	U+006E	LATIN SMALL LETTER N	consonant	voiced alveolar nasal	current	n	y	n	
+20	ɳ	U+0273	LATIN SMALL LETTER N WITH RETROFLEX HOOK	consonant	voiced retroflex nasal	current	ɳ	y	ɳ	
+21	ɲ	U+0272	LATIN SMALL LETTER N WITH LEFT HOOK	consonant	voiced palatal nasal	current	ɲ	y	ɲ	
+22	ŋ	U+014B	LATIN SMALL LETTER ENG	consonant	voiced velar nasal	current	ŋ	y	ŋ	
+23	ɴ	U+0274	LATIN LETTER SMALL CAPITAL N	consonant	voiced uvular nasal	current	ɴ	y	ɴ	
+24	ʙ	U+0299	LATIN LETTER SMALL CAPITAL B	consonant	voiced bilabial trill	current	ʙ	y	ʙ	
+25	r	U+0072	LATIN SMALL LETTER R	consonant	voiced alveolar trill	current	r	y	r	
+26	ʀ	U+0280	LATIN LETTER SMALL CAPITAL R	consonant	voiced uvular trill	current	ʀ	y	ʀ	
+27	ⱱ	U+2C71	LATIN SMALL LETTER V WITH RIGHT HOOK	consonant	voiced labiodental tap	current	ⱱ	y	ⱱ	
+28	ɾ	U+027E	LATIN SMALL LETTER R WITH FISHHOOK	consonant	voiced alveolar tap	current	ɾ	y	ɾ	
+29	ɽ	U+027D	LATIN SMALL LETTER R WITH TAIL	consonant	voiced retroflex tap	current	ɽ	y	ɽ	
+30	ɸ	U+0278	LATIN SMALL LETTER PHI	consonant	voiceless bilabial fricative	current	ɸ	y	ɸ	
+31	β	U+03B2	GREEK SMALL LETTER BETA	consonant	voiced bilabial fricative	current	β	y	β	
+32	f	U+0066	LATIN SMALL LETTER F	consonant	voiceless labiodental fricative	current	f	y	f	
+33	v	U+0076	LATIN SMALL LETTER V	consonant	voiced labiodental fricative	current	v	y	v	
+34	θ	U+03B8	GREEK SMALL LETTER THETA	consonant	voiceless dental fricative	current	θ	y	θ	
+35	ð	U+00F0	LATIN SMALL LETTER ETH	consonant	voiced dental fricative	current	ð	y	ð	
+36	s	U+0073	LATIN SMALL LETTER S	consonant	voiceless alveolar fricative	current	s	y	s	
+37	z	U+007A	LATIN SMALL LETTER Z	consonant	voiced alveolar fricative	current	z	y	z	
+38	ʃ	U+0283	LATIN SMALL LETTER ESH	consonant	voiceless postalveolar fricative	current	ʃ	y	ʃ	
+39	ʒ	U+0292	LATIN SMALL LETTER EZH	consonant	voiced postalveolar fricative	current	ʒ	y	ʒ	
+40	ʂ	U+0282	LATIN SMALL LETTER S WITH HOOK	consonant	voiceless retroflex fricative	current	ʂ	y	ʂ	
+41	ʐ	U+0290	LATIN SMALL LETTER Z WITH RETROFLEX HOOK	consonant	voiced retroflex fricative	current	ʐ	y	ʐ	
+42	ç	U+00E7	LATIN SMALL LETTER C WITH CEDILLA	consonant	voiceless palatal fricative	current	ç	y	ç	written c + U+0327 (NFD)
+43	ʝ	U+029D	LATIN SMALL LETTER J WITH CROSSED-TAIL	consonant	voiced palatal fricative	current	ʝ	y	ʝ	
+44	x	U+0078	LATIN SMALL LETTER X	consonant	voiceless velar fricative	current	x	y	x	
+45	ɣ	U+0263	LATIN SMALL LETTER GAMMA	consonant	voiced velar fricative	current	ɣ	y	ɣ	
+46	χ	U+03C7	GREEK SMALL LETTER CHI	consonant	voiceless uvular fricative	current	χ	y	χ	
+47	ʁ	U+0281	LATIN LETTER SMALL CAPITAL INVERTED R	consonant	voiced uvular fricative	current	ʁ	y	ʁ	
+48	ħ	U+0127	LATIN SMALL LETTER H WITH STROKE	consonant	voiceless pharyngeal fricative	current	ħ	y	ħ	
+49	ʕ	U+0295	LATIN LETTER PHARYNGEAL VOICED FRICATIVE	consonant	voiced pharyngeal fricative	current	ʕ	y	ʕ	
+50	h	U+0068	LATIN SMALL LETTER H	consonant	voiceless glottal fricative	current	h	y	h	
+51	ɦ	U+0266	LATIN SMALL LETTER H WITH HOOK	consonant	voiced glottal fricative	current	ɦ	y	ɦ	breathy voiced
+52	ɬ	U+026C	LATIN SMALL LETTER L WITH BELT	consonant	voiceless alveolar lateral fricative	current	ɬ	y	ɬ	
+53	ɮ	U+026E	LATIN SMALL LETTER LEZH	consonant	voiced alveolar lateral fricative	current	ɮ	y	ɮ	
+54	ʋ	U+028B	LATIN SMALL LETTER V WITH HOOK	consonant	voiced labiodental approximant	current	ʋ	y	ʋ	
+55	ɹ	U+0279	LATIN SMALL LETTER TURNED R	consonant	voiced alveolar approximant	current	ɹ	y	ɹ	
+56	ɻ	U+027B	LATIN SMALL LETTER TURNED R WITH HOOK	consonant	voiced retroflex approximant	current	ɻ	y	ɻ	
+57	j	U+006A	LATIN SMALL LETTER J	consonant	voiced palatal approximant	current	j	y	j	
+58	ɰ	U+0270	LATIN SMALL LETTER TURNED M WITH LONG LEG	consonant	voiced velar approximant	current	ɰ	y	ɰ	
+59	l	U+006C	LATIN SMALL LETTER L	consonant	voiced alveolar lateral approximant	current	l	y	l	
+60	ɭ	U+026D	LATIN SMALL LETTER L WITH RETROFLEX HOOK	consonant	voiced retroflex lateral approximant	current	ɭ	y	ɭ	
+61	ʎ	U+028E	LATIN SMALL LETTER TURNED Y	consonant	voiced palatal lateral approximant	current	ʎ	y	ʎ	
+62	ʟ	U+029F	LATIN LETTER SMALL CAPITAL L	consonant	voiced velar lateral approximant	current	ʟ	y	ʟ	
+63	ʘ	U+0298	LATIN LETTER BILABIAL CLICK	consonant	bilabial click	current	ʘ	y	ʘ	
+64	ǀ	U+01C0	LATIN LETTER DENTAL CLICK	consonant	dental click	current	ǀ	y	ǀ	
+65	ǃ	U+01C3	LATIN LETTER RETROFLEX CLICK	consonant	postalveolar click	current	ǃ	y	ǃ	
+66	ǂ	U+01C2	LATIN LETTER ALVEOLAR CLICK	consonant	palatal click	current	ǂ	y	ǂ	
+67	ǁ	U+01C1	LATIN LETTER LATERAL CLICK	consonant	alveolar lateral click	current	ǁ	y	ǁ	
+68	ɓ	U+0253	LATIN SMALL LETTER B WITH HOOK	consonant	voiced bilabial implosive	current	ɓ	y	ɓ	
+69	ɗ	U+0257	LATIN SMALL LETTER D WITH HOOK	consonant	voiced alveolar implosive	current	ɗ	y	ɗ	
+70	ʄ	U+0284	LATIN SMALL LETTER DOTLESS J WITH STROKE AND HOOK	consonant	voiced palatal implosive	current	ʄ	y	ʄ	
+71	ɠ	U+0260	LATIN SMALL LETTER G WITH HOOK	consonant	voiced velar implosive	current	ɠ	y	ɠ	
+72	ʛ	U+029B	LATIN LETTER SMALL CAPITAL G WITH HOOK	consonant	voiced uvular implosive	current	ʛ	y	ʛ	
+73	ʍ	U+028D	LATIN SMALL LETTER TURNED W	consonant	voiceless labial-velar fricative	current	ʍ	y	ʍ	
+74	w	U+0077	LATIN SMALL LETTER W	consonant	voiced labial-velar approximant	current	w	y	w	
+75	ɥ	U+0265	LATIN SMALL LETTER TURNED H	consonant	voiced labial-palatal approximant	current	ɥ	y	ɥ	
+76	ʜ	U+029C	LATIN LETTER SMALL CAPITAL H	consonant	voiceless epiglottal fricative	current	ʜ	y	ʜ	
+77	ʢ	U+02A2	LATIN LETTER REVERSED GLOTTAL STOP WITH STROKE	consonant	voiced epiglottal fricative	current	ʢ	y	ʢ	
+78	ʡ	U+02A1	LATIN LETTER GLOTTAL STOP WITH STROKE	consonant	voiceless epiglottal plosive	current	ʡ	y	ʡ	
+79	ɕ	U+0255	LATIN SMALL LETTER C WITH CURL	consonant	voiceless alveolo-palatal fricative	current	ɕ	y	ɕ	
+80	ʑ	U+0291	LATIN SMALL LETTER Z WITH CURL	consonant	voiced alveolo-palatal fricative	current	ʑ	y	ʑ	
+81	ɺ	U+027A	LATIN SMALL LETTER TURNED R WITH LONG LEG	consonant	voiced alveolar lateral tap	current	ɺ	y	ɺ	
+82	ɧ	U+0267	LATIN SMALL LETTER HENG WITH HOOK	consonant	voiceless palatal-velar fricative	current	ɧ	y	ɧ	
+83	ɫ	U+026B	LATIN SMALL LETTER L WITH MIDDLE TILDE	consonant	voiced velarized alveolar lateral approximant	current	ɫ	y	ɫ	l + U+0334, the chart's example for that diacritic
+84	i	U+0069	LATIN SMALL LETTER I	vowel	close front unrounded vowel	current	i	y	i	
+85	y	U+0079	LATIN SMALL LETTER Y	vowel	close front rounded vowel	current	y	y	y	
+86	ɨ	U+0268	LATIN SMALL LETTER I WITH STROKE	vowel	close central unrounded vowel	current	ɨ	y	ɨ	
+87	ʉ	U+0289	LATIN SMALL LETTER U BAR	vowel	close central rounded vowel	current	ʉ	y	ʉ	
+88	ɯ	U+026F	LATIN SMALL LETTER TURNED M	vowel	close back unrounded vowel	current	ɯ	y	ɯ	
+89	u	U+0075	LATIN SMALL LETTER U	vowel	close back rounded vowel	current	u	y	u	
+90	ɪ	U+026A	LATIN LETTER SMALL CAPITAL I	vowel	near-close front unrounded vowel	current	ɪ	y	ɪ	
+91	ʏ	U+028F	LATIN LETTER SMALL CAPITAL Y	vowel	near-close front rounded vowel	current	ʏ	y	ʏ	
+92	ʊ	U+028A	LATIN SMALL LETTER UPSILON	vowel	near-close back rounded vowel	current	ʊ	y	ʊ	
+93	e	U+0065	LATIN SMALL LETTER E	vowel	close-mid front unrounded vowel	current	e	y	e	
+94	ø	U+00F8	LATIN SMALL LETTER O WITH STROKE	vowel	close-mid front rounded vowel	current	ø	y	ø	
+95	ɘ	U+0258	LATIN SMALL LETTER REVERSED E	vowel	close-mid central unrounded vowel	current	ɘ	y	ɘ	
+96	ɵ	U+0275	LATIN SMALL LETTER BARRED O	vowel	close-mid central rounded vowel	current	ɵ	y	ɵ	
+97	ɤ	U+0264	LATIN SMALL LETTER RAMS HORN	vowel	close-mid back unrounded vowel	current	ɤ	y	ɤ	
+98	o	U+006F	LATIN SMALL LETTER O	vowel	close-mid back rounded vowel	current	o	y	o	
+99	ə	U+0259	LATIN SMALL LETTER SCHWA	vowel	mid central vowel	current	ə	y	ə	
+100	ɛ	U+025B	LATIN SMALL LETTER OPEN E	vowel	open-mid front unrounded vowel	current	ɛ	y	ɛ	
+101	œ	U+0153	LATIN SMALL LIGATURE OE	vowel	open-mid front rounded vowel	current	œ	y	œ	
+102	ɜ	U+025C	LATIN SMALL LETTER REVERSED OPEN E	vowel	open-mid central unrounded vowel	current	ɜ	y	ɜ	
+103	ɞ	U+025E	LATIN SMALL LETTER CLOSED REVERSED OPEN E	vowel	open-mid central rounded vowel	current	ɞ	y	ɞ	
+104	ʌ	U+028C	LATIN SMALL LETTER TURNED V	vowel	open-mid back unrounded vowel	current	ʌ	y	ʌ	
+105	ɔ	U+0254	LATIN SMALL LETTER OPEN O	vowel	open-mid back rounded vowel	current	ɔ	y	ɔ	
+106	æ	U+00E6	LATIN SMALL LETTER AE	vowel	near-open front unrounded vowel	current	æ	y	æ	
+107	ɐ	U+0250	LATIN SMALL LETTER TURNED A	vowel	near-open central vowel	current	ɐ	y	ɐ	
+108	a	U+0061	LATIN SMALL LETTER A	vowel	open front unrounded vowel	current	a	y	a	
+109	ɶ	U+0276	LATIN LETTER SMALL CAPITAL OE	vowel	open front rounded vowel	current	ɶ	y	ɶ	
+110	ɑ	U+0251	LATIN SMALL LETTER ALPHA	vowel	open back unrounded vowel	current	ɑ	y	ɑ	
+111	ɒ	U+0252	LATIN SMALL LETTER TURNED ALPHA	vowel	open back rounded vowel	current	ɒ	y	ɒ	
+112	ɚ	U+025A	LATIN SMALL LETTER SCHWA WITH HOOK	vowel	rhotacized mid central vowel	current	ɚ	y	ɚ	ə + ˞
+113	ɝ	U+025D	LATIN SMALL LETTER REVERSED OPEN E WITH HOOK	vowel	rhotacized open-mid central unrounded vowel	current	ɝ	y	ɝ	ɜ + ˞
+114	̥	U+0325	COMBINING RING BELOW	diacritic	voiceless	current	̥	y	̥	
+115	̊	U+030A	COMBINING RING ABOVE	diacritic	voiceless	current	̥	n	̥	the ring placed above a descender
+116	̬	U+032C	COMBINING CARON BELOW	diacritic	voiced	current	̬	y	̬	
+117	̤	U+0324	COMBINING DIAERESIS BELOW	diacritic	breathy-voiced	current	̤	y	̤	
+118	̰	U+0330	COMBINING TILDE BELOW	diacritic	creaky-voiced	current	̰	y	̰	
+119	̼	U+033C	COMBINING SEAGULL BELOW	diacritic	linguolabial	current	̼	y	̼	
+120	̪	U+032A	COMBINING BRIDGE BELOW	diacritic	dental	current	̪	y	̪	
+121	̺	U+033A	COMBINING INVERTED BRIDGE BELOW	diacritic	apical	current	̺	y	̺	
+122	̻	U+033B	COMBINING SQUARE BELOW	diacritic	laminal	current	̻	y	̻	
+123	̟	U+031F	COMBINING PLUS SIGN BELOW	diacritic	advanced	current	̟	y	̟	
+124	̠	U+0320	COMBINING MINUS SIGN BELOW	diacritic	retracted	current	̠	y	̠	
+125	̈	U+0308	COMBINING DIAERESIS	diacritic	centralized	current	̈	y	̈	
+126	̽	U+033D	COMBINING X ABOVE	diacritic	mid-centralized	current	̽	n	̈	
+127	͓	U+0353	COMBINING X BELOW	diacritic	mid-centralized	current	͓	n	̈	U+033D placed below; PHOIBLE writes it for a fricated release, so it keeps its own token
+128	̝	U+031D	COMBINING UP TACK BELOW	diacritic	raised	current	̝	y	̝	
+129	̞	U+031E	COMBINING DOWN TACK BELOW	diacritic	lowered	current	̞	y	̞	
+130	̹	U+0339	COMBINING RIGHT HALF RING BELOW	diacritic	more rounded	current	̹	y	̹	
+131	̜	U+031C	COMBINING LEFT HALF RING BELOW	diacritic	less rounded	current	̜	y	̜	
+132	͗	U+0357	COMBINING RIGHT HALF RING ABOVE	diacritic	more rounded	current	̹	n	̹	placed above
+133	͑	U+0351	COMBINING LEFT HALF RING ABOVE	diacritic	less rounded	current	̜	n	̜	placed above
+134	̘	U+0318	COMBINING LEFT TACK BELOW	diacritic	advanced-tongue-root	current	̘	y	̘	
+135	̙	U+0319	COMBINING RIGHT TACK BELOW	diacritic	retracted-tongue-root	current	̙	y	̙	
+136	̴	U+0334	COMBINING TILDE OVERLAY	diacritic	velarized or pharyngealized	current	̴	y	̴	
+137	̃	U+0303	COMBINING TILDE	diacritic	nasalized	current	̃	y	̃	
+138	̩	U+0329	COMBINING VERTICAL LINE BELOW	diacritic	syllabic	current	̩	y	̩	
+139	̍	U+030D	COMBINING VERTICAL LINE ABOVE	diacritic	syllabic	current	̩	n	̩	placed above
+140	̯	U+032F	COMBINING INVERTED BREVE BELOW	diacritic	non-syllabic	current	̯	y	̯	
+141	̑	U+0311	COMBINING INVERTED BREVE	diacritic	non-syllabic	current	̯	n	̯	placed above
+142	̚	U+031A	COMBINING LEFT ANGLE ABOVE	diacritic	unreleased	current	̚	y	̚	
+143	ʼ	U+02BC	MODIFIER LETTER APOSTROPHE	diacritic	ejective	current	ʼ	y	ʼ	
+144	˞	U+02DE	MODIFIER LETTER RHOTIC HOOK	diacritic	rhotacized	current	˞	y	˞	
+145	̧	U+0327	COMBINING CEDILLA	diacritic	palatal fricative (cedilla of ç)	current	̧	y	̧	only as part of ç
+146	᫥	U+1AE5	COMBINING SEAGULL ABOVE	diacritic	linguolabial	current	̼	n	̼	placed above (Unicode 17)
+147	᫣	U+1AE3	COMBINING INVERTED BRIDGE ABOVE	diacritic	apical	current	̺	n	̺	placed above (Unicode 17)
+148	᫤	U+1AE4	COMBINING SQUARE ABOVE	diacritic	laminal	current	̻	n	̻	placed above (Unicode 17)
+149	᫈	U+1AC8	COMBINING PLUS SIGN ABOVE	diacritic	advanced	current	̟	n	̟	placed above (Unicode 14)
+150	᫢	U+1AE2	COMBINING MINUS SIGN ABOVE	diacritic	retracted	current	̠	n	̠	placed above (Unicode 17)
+151	᷵	U+1DF5	COMBINING UP TACK ABOVE	diacritic	raised	current	̝	n	̝	placed above
+152	᫛	U+1ADB	COMBINING DOWN TACK ABOVE	diacritic	lowered	current	̞	n	̞	placed above (Unicode 17)
+153	᫠	U+1AE0	COMBINING LEFT TACK ABOVE	diacritic	advanced-tongue-root	current	̘	n	̘	placed above (Unicode 17)
+154	᫡	U+1AE1	COMBINING RIGHT TACK ABOVE	diacritic	retracted-tongue-root	current	̙	n	̙	placed above (Unicode 17)
+155	ʰ	U+02B0	MODIFIER LETTER SMALL H	superscript	aspirated	current	ʰ	y	ʰ	
+156	ʱ	U+02B1	MODIFIER LETTER SMALL H WITH HOOK	superscript	breathy-aspirated	current	ʱ	y	ʱ	
+157	ʷ	U+02B7	MODIFIER LETTER SMALL W	superscript	labialized	current	ʷ	y	ʷ	
+158	ʲ	U+02B2	MODIFIER LETTER SMALL J	superscript	palatalized	current	ʲ	y	ʲ	
+159	ˠ	U+02E0	MODIFIER LETTER SMALL GAMMA	superscript	velarized	current	ˠ	y	ˠ	
+160	ˤ	U+02E4	MODIFIER LETTER SMALL REVERSED GLOTTAL STOP	superscript	pharyngealized	current	ˤ	y	ˤ	
+161	ⁿ	U+207F	SUPERSCRIPT LATIN SMALL LETTER N	superscript	with nasal release or onset	current	ⁿ	n	n	
+162	ˡ	U+02E1	MODIFIER LETTER SMALL L	superscript	with lateral release or onset	current	ˡ	n	l	
+163	ᶿ	U+1DBF	MODIFIER LETTER SMALL THETA	superscript	with dental fricative release	current	ᶿ	n	θ	
+164	ˣ	U+02E3	MODIFIER LETTER SMALL X	superscript	with velar fricative release	current	ˣ	n	x	
+165	ᵊ	U+1D4A	MODIFIER LETTER SMALL SCHWA	superscript	with mid central vowel release	current	ᵊ	n	ə	
+166	ˀ	U+02C0	MODIFIER LETTER GLOTTAL STOP	superscript	glottalized	current	ˀ	y	ˀ	
+167	ᶣ	U+1DA3	MODIFIER LETTER SMALL TURNED H	superscript	labio-palatalized	current	ᶣ	n	ʲʷ	
+168	ʳ	U+02B3	MODIFIER LETTER SMALL R	superscript	with trilled release or onset	current	ʳ	n	r	
+169	ʴ	U+02B4	MODIFIER LETTER SMALL TURNED R	superscript	r-coloured	current	ʴ	y	ʴ	
+170	ʶ	U+02B6	MODIFIER LETTER SMALL CAPITAL INVERTED R	superscript	uvularized	current	ʶ	n	ʁ	
+171	ᵝ	U+1D5D	MODIFIER LETTER SMALL BETA	superscript	with bilabial compression	current	ᵝ	n	β	
+172	͡	U+0361	COMBINING DOUBLE INVERTED BREVE	tie	tie bar	current	͡	y	͡	
+173	͜	U+035C	COMBINING DOUBLE BREVE BELOW	tie	tie bar	current	͡	y	͜	placed below; the two are free variants
+174	ː	U+02D0	MODIFIER LETTER TRIANGULAR COLON	length	long	current	ː	y	ː	
+175	ˑ	U+02D1	MODIFIER LETTER HALF TRIANGULAR COLON	length	half-long	current	ˑ	y	ˑ	
+176	̆	U+0306	COMBINING BREVE	length	extra-short	current	̆	y	̆	
+177	̮	U+032E	COMBINING BREVE BELOW	length	extra-short	current	̆	n	̆	placed below
+178	ˈ	U+02C8	MODIFIER LETTER VERTICAL LINE	stress	primary stress	current	ˈ	y	ˈ	
+179	ˌ	U+02CC	MODIFIER LETTER LOW VERTICAL LINE	stress	secondary stress	current	ˌ	y	ˌ	
+180	˥	U+02E5	MODIFIER LETTER EXTRA-HIGH TONE BAR	tone	extra-high tone	current	˥	y	˥	
+181	˦	U+02E6	MODIFIER LETTER HIGH TONE BAR	tone	high tone	current	˦	y	˦	
+182	˧	U+02E7	MODIFIER LETTER MID TONE BAR	tone	mid tone	current	˧	y	˧	
+183	˨	U+02E8	MODIFIER LETTER LOW TONE BAR	tone	low tone	current	˨	y	˨	
+184	˩	U+02E9	MODIFIER LETTER EXTRA-LOW TONE BAR	tone	extra-low tone	current	˩	y	˩	
+185	꜒	U+A712	MODIFIER LETTER EXTRA-HIGH LEFT-STEM TONE BAR	tone	extra-high tone (sandhi or intonation)	current	꜒	n	˥	right-facing letter
+186	꜓	U+A713	MODIFIER LETTER HIGH LEFT-STEM TONE BAR	tone	high tone (sandhi or intonation)	current	꜓	n	˦	right-facing letter
+187	꜔	U+A714	MODIFIER LETTER MID LEFT-STEM TONE BAR	tone	mid tone (sandhi or intonation)	current	꜔	n	˧	right-facing letter
+188	꜕	U+A715	MODIFIER LETTER LOW LEFT-STEM TONE BAR	tone	low tone (sandhi or intonation)	current	꜕	n	˨	right-facing letter
+189	꜖	U+A716	MODIFIER LETTER EXTRA-LOW LEFT-STEM TONE BAR	tone	extra-low tone (sandhi or intonation)	current	꜖	n	˩	right-facing letter
+190	̋	U+030B	COMBINING DOUBLE ACUTE ACCENT	tone	extra-high tone	current	̋	n	́́	
+191	́	U+0301	COMBINING ACUTE ACCENT	tone	high tone	current	́	y	́	
+192	̄	U+0304	COMBINING MACRON	tone	mid tone	current	̄	y	̄	
+193	̀	U+0300	COMBINING GRAVE ACCENT	tone	low tone	current	̀	y	̀	
+194	̏	U+030F	COMBINING DOUBLE GRAVE ACCENT	tone	extra-low tone	current	̏	n	̀̀	
+195	̌	U+030C	COMBINING CARON	tone	rising tone	current	̌	y	̌	
+196	̂	U+0302	COMBINING CIRCUMFLEX ACCENT	tone	falling tone	current	̂	y	̂	
+197	᷄	U+1DC4	COMBINING MACRON-ACUTE	tone	high-rising tone	current	᷄	n	̄́	macron + acute
+198	᷅	U+1DC5	COMBINING GRAVE-MACRON	tone	low-rising tone	current	᷅	n	̀̄	grave + macron
+199	᷇	U+1DC7	COMBINING ACUTE-MACRON	tone	high-falling tone	current	᷇	n	́̄	acute + macron
+200	᷆	U+1DC6	COMBINING MACRON-GRAVE	tone	low-falling tone	current	᷆	n	̄̀	macron + grave
+201	᷈	U+1DC8	COMBINING GRAVE-ACUTE-GRAVE	tone	rising-falling tone	current	᷈	n	̀́̀	grave + acute + grave
+202	᷉	U+1DC9	COMBINING ACUTE-GRAVE-ACUTE	tone	falling-rising tone	current	᷉	n	́̀́	acute + grave + acute
+203	ꜛ	U+A71B	MODIFIER LETTER RAISED UP ARROW	tone	upstep	current	ꜛ	n	↑	
+204	ꜜ	U+A71C	MODIFIER LETTER RAISED DOWN ARROW	tone	downstep	current	ꜜ	n	↓	
+205	↗	U+2197	NORTH EAST ARROW	tone	global rise	current	↗	y	↗	
+206	↘	U+2198	SOUTH EAST ARROW	tone	global fall	current	↘	y	↘	
+207	.	U+002E	FULL STOP	boundary	syllable break	current	.	y	.	
+208	|	U+007C	VERTICAL LINE	boundary	minor (foot) group	current	|	n	,	
+209	‖	U+2016	DOUBLE VERTICAL LINE	boundary	major (intonation) group	current	‖	n	.	
+210	‿	U+203F	UNDERTIE	boundary	linking (absence of a break)	current	‿	n		
+211	ᶑ	U+1D91	LATIN SMALL LETTER D WITH HOOK AND TAIL	consonant	voiced retroflex implosive	non-IPA	ᶑ	n	ɗ̠	implicit in the chart, named in the Handbook
+212	ꞎ	U+A78E	LATIN SMALL LETTER L WITH RETROFLEX HOOK AND BELT	consonant	voiceless retroflex lateral fricative	non-IPA	ꞎ	n	ɬ̠	implicit in the chart; on the extIPA chart
+213	𝼈	U+1DF08	LATIN SMALL LETTER TURNED R WITH LONG LEG AND RETROFLEX HOOK	consonant	voiced retroflex lateral tap	non-IPA	𝼈	n	ɺ̠	implicit in the chart
+214	𝼊	U+1DF0A	LATIN LETTER RETROFLEX CLICK WITH RETROFLEX HOOK	consonant	retroflex click	non-IPA	𝼊	n	ǃ̠	implicit in the chart
+215	ȶ	U+0236	LATIN SMALL LETTER T WITH CURL	consonant	voiceless alveolo-palatal plosive	non-IPA	t̠ʲ	n	t̠ʲ	Sinological
+216	ȡ	U+0221	LATIN SMALL LETTER D WITH CURL	consonant	voiced alveolo-palatal plosive	non-IPA	d̠ʲ	n	d̠ʲ	Sinological
+217	ȵ	U+0235	LATIN SMALL LETTER N WITH CURL	consonant	voiced alveolo-palatal nasal	non-IPA	n̠ʲ	n	n̠ʲ	Sinological
+218	ȴ	U+0234	LATIN SMALL LETTER L WITH CURL	consonant	voiced alveolo-palatal lateral approximant	non-IPA	l̠ʲ	n	l̠ʲ	Sinological
+219	ȸ	U+0238	LATIN SMALL LETTER DB DIGRAPH	consonant	voiced labiodental plosive	non-IPA	b̪	n	b̪	Bantuist
+220	ȹ	U+0239	LATIN SMALL LETTER QP DIGRAPH	consonant	voiceless labiodental plosive	non-IPA	p̪	n	p̪	Bantuist
+221	ⱳ	U+2C73	LATIN SMALL LETTER W WITH HOOK	consonant	voiced bilabial tap	non-IPA	ⱱ̟	n	ⱱ̟	Africanist
+222	ⱴ	U+2C74	LATIN SMALL LETTER V WITH CURL	consonant	voiced labiodental tap	non-IPA	ⱱ	n	ⱱ	before 2005
+223	ƴ	U+01B4	LATIN SMALL LETTER Y WITH HOOK	consonant	voiced glottalized palatal approximant	non-IPA	j̰	n	j̰	African orthographies
+224	ȿ	U+023F	LATIN SMALL LETTER S WITH SWASH TAIL	consonant	voiceless whistled alveolar fricative	non-IPA	s͎	n	sʷ	Doke, Shona
+225	ɀ	U+0240	LATIN SMALL LETTER Z WITH SWASH TAIL	consonant	voiced whistled alveolar fricative	non-IPA	z͎	n	zʷ	Doke, Shona
+226	𝼍	U+1DF0D	LATIN SMALL LETTER TURNED T WITH CURL	consonant	nasalized dental click	non-IPA	ᵑǀ	n	ŋǀ	Beach 1938
+227	𝼏	U+1DF0F	LATIN LETTER STRETCHED C WITH CURL	consonant	nasalized postalveolar click	non-IPA	ᵑǃ	n	ŋǃ	Beach 1938
+228	𝼎	U+1DF0E	LATIN LETTER INVERTED GLOTTAL STOP WITH CURL	consonant	nasalized alveolar lateral click	non-IPA	ᵑǁ	n	ŋǁ	Beach 1938
+229	𝼌	U+1DF0C	LATIN SMALL LETTER ESH WITH DOUBLE BAR AND CURL	consonant	nasalized palatal click	non-IPA	ᵑǂ	n	ŋǂ	Beach 1938
+230	𝼋	U+1DF0B	LATIN SMALL LETTER ESH WITH DOUBLE BAR	consonant	fricated palatal click	non-IPA	𝼋	n	ǂ	Ekoka !Kung
+231	‼	U+203C	DOUBLE EXCLAMATION MARK	consonant	retroflex click	non-IPA	𝼊	n	ǃ̠	typewriter form (PHOIBLE); after a VoQS letter it is ventricular phonation
+232	𝼑	U+1DF11	LATIN SMALL LETTER L WITH FISHHOOK	consonant	voiced alveolar lateral tap	non-IPA	ɺ	n	ɺ	Anthropos
+233	𝼞	U+1DF1E	LATIN SMALL LETTER S WITH CURL	consonant	voiceless alveolo-palatal fricative	non-IPA	ɕ	n	ɕ	
+234	𝼧	U+1DF27	LATIN SMALL LETTER N WITH MID-HEIGHT LEFT HOOK	consonant	voiced retroflex nasal	non-IPA	ɳ	n	ɳ	mid-height left hook, Dravidian studies
+235	𝼥	U+1DF25	LATIN SMALL LETTER D WITH MID-HEIGHT LEFT HOOK	consonant	voiced retroflex plosive	non-IPA	ɖ	n	ɖ	mid-height left hook
+236	𝼪	U+1DF2A	LATIN SMALL LETTER T WITH MID-HEIGHT LEFT HOOK	consonant	voiceless retroflex plosive	non-IPA	ʈ	n	ʈ	mid-height left hook
+237	𝼦	U+1DF26	LATIN SMALL LETTER L WITH MID-HEIGHT LEFT HOOK	consonant	voiced retroflex lateral approximant	non-IPA	ɭ	n	ɭ	mid-height left hook
+238	𝼨	U+1DF28	LATIN SMALL LETTER R WITH MID-HEIGHT LEFT HOOK	consonant	voiced retroflex approximant	non-IPA	ɻ	n	ɻ	mid-height left hook
+239	𝼩	U+1DF29	LATIN SMALL LETTER S WITH MID-HEIGHT LEFT HOOK	consonant	voiceless retroflex fricative	non-IPA	ʂ	n	ʂ	mid-height left hook
+240	ᴅ	U+1D05	LATIN LETTER SMALL CAPITAL D	consonant	voiced alveolar tap	non-IPA	ɾ	n	ɾ	Americanist
+241	ƀ	U+0180	LATIN SMALL LETTER B WITH STROKE	consonant	voiced bilabial fricative	non-IPA	β	n	β	Americanist, Hispanist
+242	đ	U+0111	LATIN SMALL LETTER D WITH STROKE	consonant	voiced dental fricative	non-IPA	ð	n	ð	Americanist, Hispanist
+243	ǥ	U+01E5	LATIN SMALL LETTER G WITH STROKE	consonant	voiced velar fricative	non-IPA	ɣ	n	ɣ	Americanist; IPA until 1931
+244	ŧ	U+0167	LATIN SMALL LETTER T WITH STROKE	consonant	voiceless dental fricative	non-IPA	θ	n	θ	
+245	þ	U+00FE	LATIN SMALL LETTER THORN	consonant	voiceless dental fricative	non-IPA	θ	n	θ	Germanic philology
+246	ᵽ	U+1D7D	LATIN SMALL LETTER P WITH STROKE	consonant	voiceless bilabial fricative	non-IPA	ɸ	n	ɸ	Americanist
+247	ꝁ	U+A741	LATIN SMALL LETTER K WITH STROKE	consonant	voiceless velar fricative	non-IPA	x	n	x	
+248	ꜧ	U+A727	LATIN SMALL LETTER HENG	consonant	voiced alveolar lateral fricative	non-IPA	ɮ	n	ɮ	
+249	ƹ	U+01B9	LATIN SMALL LETTER EZH REVERSED	consonant	voiced pharyngeal fricative	non-IPA	ʕ	n	ʕ	Semitic studies
+250	ʾ	U+02BE	MODIFIER LETTER RIGHT HALF RING	consonant	voiceless glottal plosive	non-IPA	ʔ	y	ʔ	Semitic romanization
+251	ʿ	U+02BF	MODIFIER LETTER LEFT HALF RING	consonant	voiced pharyngeal fricative	non-IPA	ʕ	y	ʕ	Semitic romanization
+252	ꜫ	U+A72B	LATIN SMALL LETTER TRESILLO	consonant	uvular ejective plosive	non-IPA	qʼ	n	qʼ	tresillo, Mayan studies
+253	ꜭ	U+A72D	LATIN SMALL LETTER CUATRILLO	consonant	velar ejective plosive	non-IPA	kʼ	n	kʼ	cuatrillo, Mayan studies
+254	ᴘ	U+1D18	LATIN LETTER SMALL CAPITAL P	consonant	voiceless bilabial trill	non-IPA	ʙ̥	n	ʙ̥	
+255	ᴃ	U+1D03	LATIN LETTER SMALL CAPITAL BARRED B	consonant	voiceless bilabial fricative	non-IPA	β̥	n	β̥	Uralicist
+256	ᴊ	U+1D0A	LATIN LETTER SMALL CAPITAL J	consonant	voiceless palatal approximant	non-IPA	j̥	n	j̥	Uralicist
+257	ᴌ	U+1D0C	LATIN LETTER SMALL CAPITAL L WITH STROKE	consonant	voiceless velarized alveolar lateral approximant	non-IPA	ɫ̥	n	ɫ̥	Uralicist
+258	ᴎ	U+1D0E	LATIN LETTER SMALL CAPITAL REVERSED N	consonant	voiceless velar nasal	non-IPA	ŋ̥	n	ŋ̥	Uralicist
+259	ᴩ	U+1D29	GREEK LETTER SMALL CAPITAL RHO	consonant	voiceless uvular trill	non-IPA	ʀ̥	n	ʀ̥	Uralicist
+260	ᶘ	U+1D98	LATIN SMALL LETTER ESH WITH RETROFLEX HOOK	consonant	voiceless laminal retroflex fricative	non-IPA	ʂ̻	n	ʂ̻	
+261	ᶚ	U+1D9A	LATIN SMALL LETTER EZH WITH RETROFLEX HOOK	consonant	voiced laminal retroflex fricative	non-IPA	ʐ̻	n	ʐ̻	
+262	ꭓ	U+AB53	LATIN SMALL LETTER CHI	consonant	voiceless uvular fricative	non-IPA	χ	n	χ	Latin chi
+263	ꞵ	U+A7B5	LATIN SMALL LETTER BETA	consonant	voiced bilabial fricative	non-IPA	β	n	β	Latin beta
+264	ꟛ	U+A7DB	LATIN SMALL LETTER LAMBDA	consonant	voiced palatal lateral approximant	non-IPA	ʎ	n	ʎ	Latin lambda
+265	ᵻ	U+1D7B	LATIN SMALL CAPITAL LETTER I WITH STROKE	vowel	near-close central unrounded vowel	non-IPA	ɪ̈	y	ᵻ	espeak-ng, OED
+266	ᵿ	U+1D7F	LATIN SMALL LETTER UPSILON WITH STROKE	vowel	near-close central rounded vowel	non-IPA	ʊ̈	n	ʊ̈	espeak-ng, OED
+267	ɿ	U+027F	LATIN SMALL LETTER REVERSED R WITH FISHHOOK	vowel	syllabic alveolar approximant	non-IPA	ɹ̩	n	ɹ̩	Sinological apical vowel (Mandarin si)
+268	ʅ	U+0285	LATIN SMALL LETTER SQUAT REVERSED ESH	vowel	syllabic retroflex approximant	non-IPA	ɻ̩	n	ɻ̩	Sinological apical vowel (Mandarin shi)
+269	ʮ	U+02AE	LATIN SMALL LETTER TURNED H WITH FISHHOOK	vowel	labialized syllabic alveolar approximant	non-IPA	ɹ̩ʷ	n	ɹ̩ʷ	Sinological apical vowel
+270	ʯ	U+02AF	LATIN SMALL LETTER TURNED H WITH FISHHOOK AND TAIL	vowel	labialized syllabic retroflex approximant	non-IPA	ɻ̩ʷ	n	ɻ̩ʷ	Sinological apical vowel
+271	ᴀ	U+1D00	LATIN LETTER SMALL CAPITAL A	vowel	open central unrounded vowel	non-IPA	ä	n	ä	Sinological
+272	ᴇ	U+1D07	LATIN LETTER SMALL CAPITAL E	vowel	mid front unrounded vowel	non-IPA	e̞	n	e̞	Sinological, Koreanist
+273	ꭥ	U+AB65	GREEK LETTER SMALL CAPITAL OMEGA	vowel	mid back rounded vowel	non-IPA	o̞	n	o̞	Bloch and Trager
+274	ꬳ	U+AB33	LATIN SMALL LETTER BARRED E	vowel	close-mid central unrounded vowel	non-IPA	ɘ	n	ɘ	Teuthonista
+275	ꬰ	U+AB30	LATIN SMALL LETTER BARRED ALPHA	vowel	open central unrounded vowel	non-IPA	ä	n	ä	
+276	ᵼ	U+1D7C	LATIN SMALL LETTER IOTA WITH STROKE	vowel	near-close central unrounded vowel	non-IPA	ɪ̈	n	ɪ̈	Slavicist
+277	ᵾ	U+1D7E	LATIN SMALL CAPITAL LETTER U WITH STROKE	vowel	near-close central rounded vowel	non-IPA	ʊ̈	n	ʊ̈	Americanist
+278	ᴜ	U+1D1C	LATIN LETTER SMALL CAPITAL U	vowel	near-close back rounded vowel	non-IPA	ʊ	n	ʊ	Americanist; IPA before 1921
+279	ᴏ	U+1D0F	LATIN LETTER SMALL CAPITAL O	vowel	voiceless close-mid back rounded vowel	non-IPA	o̥	n	o̥	Uralicist
+280	ᴐ	U+1D10	LATIN LETTER SMALL CAPITAL OPEN O	vowel	voiceless open-mid back rounded vowel	non-IPA	ɔ̥	n	ɔ̥	Uralicist
+281	ᴁ	U+1D01	LATIN LETTER SMALL CAPITAL AE	vowel	voiceless near-open front unrounded vowel	non-IPA	æ̥	n	æ̥	Uralicist
+282	ⱻ	U+2C7B	LATIN LETTER SMALL CAPITAL TURNED E	vowel	voiceless mid central vowel	non-IPA	ə̥	n	ə̥	Uralicist
+283	ᵫ	U+1D6B	LATIN SMALL LETTER UE	vowel	close front rounded vowel	non-IPA	y	n	y	English dictionaries
+284	ɏ	U+024F	LATIN SMALL LETTER Y WITH STROKE	vowel	centralized close front rounded vowel	non-IPA	ÿ	n	ÿ	
+285	ꞷ	U+A7B7	LATIN SMALL LETTER OMEGA	vowel	near-close back rounded vowel	non-IPA	ʊ	n	ʊ	
+286	ь	U+044C	CYRILLIC SMALL LETTER SOFT SIGN	vowel	extra-short near-close front unrounded vowel	non-IPA	ɪ̆	n	ɪ̆	the front jer of Proto-Slavic
+287	ъ	U+044A	CYRILLIC SMALL LETTER HARD SIGN	vowel	extra-short near-close back rounded vowel	non-IPA	ʊ̆	n	ʊ̆	the back jer of Proto-Slavic
+288	ʇ	U+0287	LATIN SMALL LETTER TURNED T	consonant	dental click	obsolete	ǀ	n	ǀ	withdrawn 1989
+289	ʗ	U+0297	LATIN LETTER STRETCHED C	consonant	postalveolar click	obsolete	ǃ	n	ǃ	withdrawn 1989
+290	ʖ	U+0296	LATIN LETTER INVERTED GLOTTAL STOP	consonant	alveolar lateral click	obsolete	ǁ	n	ǁ	withdrawn 1989
+291	ʞ	U+029E	LATIN SMALL LETTER TURNED K	consonant	velar click	obsolete	ʞ	n	k	withdrawn 1979; velodorsal plosive in extIPA 2008-2015
+292	ƥ	U+01A5	LATIN SMALL LETTER P WITH HOOK	consonant	voiceless bilabial implosive	obsolete	ɓ̥	n	ɓ̥	withdrawn 1993
+293	ƭ	U+01AD	LATIN SMALL LETTER T WITH HOOK	consonant	voiceless alveolar implosive	obsolete	ɗ̥	n	ɗ̥	withdrawn 1993
+294	𝼉	U+1DF09	LATIN SMALL LETTER T WITH HOOK AND RETROFLEX HOOK	consonant	voiceless retroflex implosive	obsolete	ᶑ̥	n	ɗ̠̥	never official, analogous to ƭ
+295	ƈ	U+0188	LATIN SMALL LETTER C WITH HOOK	consonant	voiceless palatal implosive	obsolete	ʄ̥	n	ʄ̥	withdrawn 1993
+296	ƙ	U+0199	LATIN SMALL LETTER K WITH HOOK	consonant	voiceless velar implosive	obsolete	ɠ̥	n	ɠ̥	withdrawn 1993
+297	ʠ	U+02A0	LATIN SMALL LETTER Q WITH HOOK	consonant	voiceless uvular implosive	obsolete	ʛ̥	n	ʛ̥	withdrawn 1993
+298	ɼ	U+027C	LATIN SMALL LETTER R WITH LONG LEG	consonant	voiced alveolar fricative trill	obsolete	r̝	n	r̝	withdrawn 1989
+299	ʆ	U+0286	LATIN SMALL LETTER ESH WITH CURL	consonant	voiceless palatalized postalveolar fricative	obsolete	ʃʲ	n	ʃʲ	withdrawn 1989
+300	ʓ	U+0293	LATIN SMALL LETTER EZH WITH CURL	consonant	voiced palatalized postalveolar fricative	obsolete	ʒʲ	n	ʒʲ	withdrawn 1989
+301	ƍ	U+018D	LATIN SMALL LETTER TURNED DELTA	consonant	voiced labialized alveolar fricative	obsolete	zʷ	n	zʷ	withdrawn 1976
+302	ƺ	U+01BA	LATIN SMALL LETTER EZH WITH TAIL	consonant	voiced labialized postalveolar fricative	obsolete	ʒʷ	n	ʒʷ	withdrawn 1976
+303	ƪ	U+01AA	LATIN LETTER REVERSED ESH LOOP	consonant	voiceless labialized postalveolar fricative	obsolete	ʃʷ	n	ʃʷ	withdrawn 1976
+304	ƞ	U+019E	LATIN SMALL LETTER N WITH LONG RIGHT LEG	consonant	syllabic nasal	obsolete	n̩	n	n̩	withdrawn 1976; moraic nasal of Japanese
+305	ƕ	U+0195	LATIN SMALL LETTER HV	consonant	voiceless labial-velar fricative	obsolete	ʍ	n	ʍ	1921 chart
+306	ꜰ	U+A730	LATIN LETTER SMALL CAPITAL F	consonant	voiceless bilabial fricative	obsolete	ɸ	n	ɸ	replaced 1928
+307	ɩ	U+0269	LATIN SMALL LETTER IOTA	vowel	near-close front unrounded vowel	obsolete	ɪ	n	ɪ	withdrawn 1989
+308	ɷ	U+0277	LATIN SMALL LETTER CLOSED OMEGA	vowel	near-close back rounded vowel	obsolete	ʊ	n	ʊ	withdrawn 1989
+309	ʚ	U+029A	LATIN SMALL LETTER CLOSED OPEN E	vowel	open-mid central rounded vowel	obsolete	ɞ	n	ɞ	a misprint for ɞ, corrected 1996
+310	ʦ	U+02A6	LATIN SMALL LETTER TS DIGRAPH	affricate	voiceless alveolar affricate	obsolete	t͡s	y	ʦ	ligature, withdrawn 1989; kept by espeak-ng
+311	ʣ	U+02A3	LATIN SMALL LETTER DZ DIGRAPH	affricate	voiced alveolar affricate	obsolete	d͡z	y	ʣ	ligature, withdrawn 1989
+312	ʧ	U+02A7	LATIN SMALL LETTER TESH DIGRAPH	affricate	voiceless postalveolar affricate	obsolete	t͡ʃ	y	ʧ	ligature, withdrawn 1989; kept by espeak-ng
+313	ʤ	U+02A4	LATIN SMALL LETTER DEZH DIGRAPH	affricate	voiced postalveolar affricate	obsolete	d͡ʒ	y	ʤ	ligature, withdrawn 1989; kept by espeak-ng
+314	ʨ	U+02A8	LATIN SMALL LETTER TC DIGRAPH WITH CURL	affricate	voiceless alveolo-palatal affricate	obsolete	t͡ɕ	n	t͡ɕ	ligature, withdrawn 1989
+315	ʥ	U+02A5	LATIN SMALL LETTER DZ DIGRAPH WITH CURL	affricate	voiced alveolo-palatal affricate	obsolete	d͡ʑ	n	d͡ʑ	ligature, withdrawn 1989
+316	ƻ	U+01BB	LATIN LETTER TWO WITH STROKE	affricate	voiced alveolar affricate	obsolete	d͡z	n	d͡z	withdrawn 1976
+317	ƾ	U+01BE	LATIN LETTER INVERTED GLOTTAL STOP WITH STROKE	affricate	voiceless alveolar affricate	obsolete	t͡s	n	t͡s	withdrawn 1976
+318	ꭧ	U+AB67	LATIN SMALL LETTER TS DIGRAPH WITH RETROFLEX HOOK	affricate	voiceless retroflex affricate	non-IPA	ʈ͡ʂ	n	ʈ͡ʂ	ligature
+319	ꭦ	U+AB66	LATIN SMALL LETTER DZ DIGRAPH WITH RETROFLEX HOOK	affricate	voiced retroflex affricate	non-IPA	ɖ͡ʐ	n	ɖ͡ʐ	ligature
+320	𝼜	U+1DF1C	LATIN SMALL LETTER TESH DIGRAPH WITH RETROFLEX HOOK	affricate	voiceless retroflex affricate	non-IPA	ʈ͡ʂ	n	ʈ͡ʂ	ligature
+321	𝼙	U+1DF19	LATIN SMALL LETTER DEZH DIGRAPH WITH RETROFLEX HOOK	affricate	voiced retroflex affricate	non-IPA	ɖ͡ʐ	n	ɖ͡ʐ	ligature
+322	𝼝	U+1DF1D	LATIN SMALL LETTER C WITH RETROFLEX HOOK	affricate	voiceless retroflex affricate	non-IPA	ʈ͡ʂ	n	ʈ͡ʂ	
+323	𝼗	U+1DF17	LATIN SMALL LETTER TESH DIGRAPH WITH PALATAL HOOK	affricate	voiceless palatalized postalveolar affricate	non-IPA	t͡ʃʲ	n	t͡ʃʲ	ligature with palatal hook
+324	𝼒	U+1DF12	LATIN SMALL LETTER DEZH DIGRAPH WITH PALATAL HOOK	affricate	voiced palatalized postalveolar affricate	non-IPA	d͡ʒʲ	n	d͡ʒʲ	ligature with palatal hook
+325	𝼤	U+1DF24	LATIN SMALL LETTER T-THETA DIGRAPH	affricate	voiceless dental affricate	non-IPA	t͡θ	n	t͡θ	ligature (Unicode 18)
+326	𝼟	U+1DF1F	LATIN SMALL LETTER D-ETH DIGRAPH	affricate	voiced dental affricate	non-IPA	d͡ð	n	d͡ð	ligature (Unicode 18)
+327	𝼢	U+1DF22	LATIN SMALL LETTER TL DIGRAPH WITH BELT	affricate	voiceless alveolar lateral affricate	non-IPA	t͡ɬ	n	t͡ɬ	ligature (Unicode 18)
+328	𝼠	U+1DF20	LATIN SMALL LETTER D-LEZH DIGRAPH	affricate	voiced alveolar lateral affricate	non-IPA	d͡ɮ	n	d͡ɮ	ligature (Unicode 18)
+329	𝼣	U+1DF23	LATIN SMALL LETTER TL DIGRAPH WITH RETROFLEX HOOK AND BELT	affricate	voiceless retroflex lateral affricate	non-IPA	ʈ͡ꞎ	n	ʈ͡ɬ̠	ligature (Unicode 18)
+330	𝼡	U+1DF21	LATIN SMALL LETTER D-LEZH DIGRAPH WITH RETROFLEX HOOK	affricate	voiced retroflex lateral affricate	non-IPA	ɖ͡𝼅	n	ɖ͡ɮ̠	ligature (Unicode 18)
+331	𝼬	U+1DF2C	LATIN SMALL LETTER TESH DIGRAPH WITH CURL	affricate	voiceless alveolo-palatal affricate	non-IPA	t͡ɕ	n	t͡ɕ	ligature (Unicode 18)
+332	𝼫	U+1DF2B	LATIN SMALL LETTER DEZH DIGRAPH WITH CURL	affricate	voiced alveolo-palatal affricate	non-IPA	d͡ʑ	n	d͡ʑ	ligature (Unicode 18)
+333	𝼸	U+1DF38	LATIN SMALL LETTER TS DIGRAPH WITH PALATAL HOOK	affricate	voiceless palatalized alveolar affricate	non-IPA	t͡sʲ	n	t͡sʲ	ligature (Unicode 18)
+334	𝼮	U+1DF2E	LATIN SMALL LETTER DZ DIGRAPH WITH PALATAL HOOK	affricate	voiced palatalized alveolar affricate	non-IPA	d͡zʲ	n	d͡zʲ	ligature (Unicode 18)
+335	ƛ	U+019B	LATIN SMALL LETTER LAMBDA WITH STROKE	affricate	voiceless alveolar lateral affricate	non-IPA	t͡ɬ	n	t͡ɬ	Americanist barred lambda
+336	ȼ	U+023C	LATIN SMALL LETTER C WITH STROKE	affricate	voiceless alveolar affricate	non-IPA	t͡s	n	t͡s	Americanist
+337	̡	U+0321	COMBINING PALATALIZED HOOK BELOW	diacritic	palatalized	obsolete	ʲ	n	ʲ	palatal hook, withdrawn 1989
+338	̢	U+0322	COMBINING RETROFLEX HOOK BELOW	diacritic	retroflex	obsolete	̢	n	̠	retroflex hook; joined to its letter where one exists (t: ʈ), ˞ on vowels
+339	̫	U+032B	COMBINING INVERTED DOUBLE ARCH BELOW	diacritic	labialized	obsolete	ʷ	n	ʷ	replaced by ʷ in 1989
+340	˔	U+02D4	MODIFIER LETTER UP TACK	diacritic	raised	obsolete	̝	n	̝	spacing form, retired 1989
+341	˕	U+02D5	MODIFIER LETTER DOWN TACK	diacritic	lowered	obsolete	̞	n	̞	spacing form, retired 1989
+342	˖	U+02D6	MODIFIER LETTER PLUS SIGN	diacritic	advanced	obsolete	̟	n	̟	spacing form, retired 1989
+343	˗	U+02D7	MODIFIER LETTER MINUS SIGN	diacritic	retracted	obsolete	̠	n	̠	spacing form, retired 1989
+344	ʻ	U+02BB	MODIFIER LETTER TURNED COMMA	diacritic	weakly aspirated	obsolete	ʰ	y	ʰ	IPA until 1979; also the Hawaiian ʻokina
+345	ʽ	U+02BD	MODIFIER LETTER REVERSED COMMA	diacritic	weakly aspirated	obsolete	ʰ	n	ʰ	
+346	̔	U+0314	COMBINING REVERSED COMMA ABOVE	diacritic	breathy-voiced	obsolete	̤	n	̤	1949 only
+347	ˁ	U+02C1	MODIFIER LETTER REVERSED GLOTTAL STOP	superscript	pharyngealized	obsolete	ˤ	y	ˤ	the glyph variant U+02C1
+348	ˉ	U+02C9	MODIFIER LETTER MACRON	tone	high level pitch	obsolete	ˉ	y	ˉ	staveless letter, before 1989
+349	ˊ	U+02CA	MODIFIER LETTER ACUTE ACCENT	tone	rising pitch	obsolete	ˊ	y	ˊ	staveless letter, before 1989
+350	ˋ	U+02CB	MODIFIER LETTER GRAVE ACCENT	tone	falling pitch	obsolete	ˋ	y	ˋ	staveless letter, before 1989
+351	ˆ	U+02C6	MODIFIER LETTER CIRCUMFLEX ACCENT	tone	rising-falling pitch	obsolete	ˆ	y	ˆ	staveless letter, before 1989
+352	ˇ	U+02C7	CARON	tone	falling-rising pitch	obsolete	ˇ	n	ˋˊ	staveless letter, before 1989
+353	ˍ	U+02CD	MODIFIER LETTER LOW MACRON	tone	low level pitch	obsolete	ˍ	n	˩	staveless letter, before 1989
+354	ˏ	U+02CF	MODIFIER LETTER LOW ACUTE ACCENT	tone	low rising pitch	obsolete	ˏ	n	˩˧	staveless letter, before 1989
+355	ˎ	U+02CE	MODIFIER LETTER LOW GRAVE ACCENT	tone	low falling pitch	obsolete	ˎ	n	˧˩	staveless letter, before 1989
+356	˴	U+02F4	MODIFIER LETTER MIDDLE GRAVE ACCENT	tone	mid falling pitch	obsolete	˴	n	˧˨	staveless letter, before 1989
+357	˙	U+02D9	DOT ABOVE	tone	neutral tone	obsolete	˙	n	˧	staveless letter, before 1989
+358	̖	U+0316	COMBINING GRAVE ACCENT BELOW	tone	low falling tone	obsolete	̖	n	̄̀	before 1989
+359	̗	U+0317	COMBINING ACUTE ACCENT BELOW	tone	low rising tone	obsolete	̗	n	̀̄	before 1989
+360	𝼅	U+1DF05	LATIN SMALL LETTER LEZH WITH RETROFLEX HOOK	consonant	voiced retroflex lateral fricative	extIPA	𝼅	n	ɮ̠	
+361	𝼆	U+1DF06	LATIN SMALL LETTER TURNED Y WITH BELT	consonant	voiceless palatal lateral fricative	extIPA	𝼆	n	ʎ̥	
+362	𝼄	U+1DF04	LATIN LETTER SMALL CAPITAL L WITH BELT	consonant	voiceless velar lateral fricative	extIPA	𝼄	n	ʟ̥	
+363	ʪ	U+02AA	LATIN SMALL LETTER LS DIGRAPH	consonant	voiceless grooved lateral alveolar fricative	extIPA	ʪ	n	ɬs	lateral lisp
+364	ʫ	U+02AB	LATIN SMALL LETTER LZ DIGRAPH	consonant	voiced grooved lateral alveolar fricative	extIPA	ʫ	n	ɮz	lateral lisp
+365	ʩ	U+02A9	LATIN SMALL LETTER FENG DIGRAPH	consonant	voiceless velopharyngeal fricative	extIPA	ʩ	n	x̃	
+366	𝼀	U+1DF00	LATIN SMALL LETTER FENG DIGRAPH WITH TRILL	consonant	voiceless velopharyngeal trill	extIPA	𝼀	n	ʀ̃	
+367	𝼃	U+1DF03	LATIN SMALL LETTER REVERSED K	consonant	voiceless velodorsal plosive	extIPA	𝼃	n	k	
+368	𝼁	U+1DF01	LATIN SMALL LETTER REVERSED SCRIPT G	consonant	voiced velodorsal plosive	extIPA	𝼁	n	ɡ	
+369	𝼇	U+1DF07	LATIN SMALL LETTER REVERSED ENG	consonant	voiced velodorsal nasal	extIPA	𝼇	n	ŋ	
+370	ꞯ	U+A7AF	LATIN LETTER SMALL CAPITAL Q	consonant	voiceless upper-pharyngeal plosive	extIPA	ꞯ	n	q̠	
+371	𝼂	U+1DF02	LATIN LETTER SMALL CAPITAL TURNED G	consonant	voiced upper-pharyngeal plosive	extIPA	𝼂	n	ɢ̠	
+372	ʬ	U+02AC	LATIN LETTER BILABIAL PERCUSSIVE	consonant	bilabial percussive	extIPA	ʬ	n	ʘ	
+373	ʭ	U+02AD	LATIN LETTER BIDENTAL PERCUSSIVE	consonant	bidental percussive	extIPA	ʭ	n	ǀ	
+374	¡	U+00A1	INVERTED EXCLAMATION MARK	consonant	sublaminal lower-alveolar percussive	extIPA	¡	y	¡	
+375	͆	U+0346	COMBINING BRIDGE ABOVE	diacritic	dentolabial or interdental	extIPA	͆	n	̪	
+376	͇	U+0347	COMBINING EQUALS SIGN BELOW	diacritic	alveolar	extIPA	͇	n		the letters s t n mean alveolar without it
+377	͍	U+034D	COMBINING LEFT RIGHT ARROW BELOW	diacritic	lip-spread	extIPA	͍	n	̜	
+378	͎	U+034E	COMBINING UPWARDS ARROW BELOW	diacritic	whistled	extIPA	͎	n	ʷ	
+379	͈	U+0348	COMBINING DOUBLE VERTICAL LINE BELOW	diacritic	strong	extIPA	͈	y	͈	
+380	͉	U+0349	COMBINING LEFT ANGLE BELOW	diacritic	weak	extIPA	͉	n		
+381	͊	U+034A	COMBINING NOT TILDE ABOVE	diacritic	denasalized	extIPA	͊	n		
+382	̾	U+033E	COMBINING VERTICAL TILDE	diacritic	with nareal friction	extIPA	̾	n	̃	
+383	͋	U+034B	COMBINING HOMOTHETIC ABOVE	diacritic	with nareal friction	extIPA	̾	n	̃	the sign before 2024
+384	͌	U+034C	COMBINING ALMOST EQUAL TO ABOVE	diacritic	with velopharyngeal friction	extIPA	𐞐	n	̃	the sign before 2024
+385	͔	U+0354	COMBINING LEFT ARROWHEAD BELOW	diacritic	offset to the left	extIPA	͔	n		
+386	͕	U+0355	COMBINING RIGHT ARROWHEAD BELOW	diacritic	offset to the right	extIPA	͕	n		
+387	˭	U+02ED	MODIFIER LETTER UNASPIRATED	diacritic	unaspirated	extIPA	˭	n		
+388	ˬ	U+02EC	MODIFIER LETTER VOICING	diacritic	voiced (displaced)	extIPA	ˬ	n	̬	before the letter: voicing starts early, after it: late
+389	˳	U+02F3	MODIFIER LETTER LOW RING	diacritic	voiceless (displaced)	extIPA	˳	n	̥	
+390	˷	U+02F7	MODIFIER LETTER LOW TILDE	diacritic	creaky (displaced)	extIPA	˷	n	̰	
+391	↓	U+2193	DOWNWARDS ARROW	diacritic	ingressive airflow	extIPA	↓	y	↓	
+392	↑	U+2191	UPWARDS ARROW	diacritic	egressive airflow	extIPA	↑	y	↑	
+393	᪽	U+1ABD	COMBINING PARENTHESES BELOW	diacritic	partially (sign below)	extIPA	᪽	n		parentheses around the diacritic below
+394	᪻	U+1ABB	COMBINING PARENTHESES ABOVE	diacritic	partially (sign above)	extIPA	᪻	n		parentheses around the diacritic above
+395	᫁	U+1AC1	COMBINING LEFT PARENTHESIS ABOVE LEFT	diacritic	initially (sign above)	extIPA	᫁	n		
+396	᫂	U+1AC2	COMBINING RIGHT PARENTHESIS ABOVE RIGHT	diacritic	finally (sign above)	extIPA	᫂	n		
+397	᫃	U+1AC3	COMBINING LEFT PARENTHESIS BELOW LEFT	diacritic	initially (sign below)	extIPA	᫃	n		
+398	᫄	U+1AC4	COMBINING RIGHT PARENTHESIS BELOW RIGHT	diacritic	finally (sign below)	extIPA	᫄	n		
+399	⁽	U+207D	SUPERSCRIPT LEFT PARENTHESIS	diacritic	partially (opening)	extIPA	⁽	n		parenthesis around a superscript
+400	⁾	U+207E	SUPERSCRIPT RIGHT PARENTHESIS	diacritic	partially (closing)	extIPA	⁾	n		
+401	⃝	U+20DD	COMBINING ENCLOSING CIRCLE	diacritic	unidentified sound (circled)	extIPA	⃝	n		
+402	͢	U+0362	COMBINING DOUBLE RIGHTWARDS ARROW BELOW	tie	sliding articulation	extIPA	͢	n	͡	
+403	𐞐	U+10790	MODIFIER LETTER SMALL FENG DIGRAPH	superscript	with velopharyngeal friction	extIPA	𐞐	n	̃	
+404	ꜞ	U+A71E	MODIFIER LETTER RAISED INVERTED EXCLAMATION MARK	superscript	with sublaminal percussive release	extIPA	ꜞ	n	¡	
+405	𐞪	U+107AA	MODIFIER LETTER SMALL CAPITAL R	superscript	with uvular trill	extIPA	𐞪	n	ʀ	
+406	◯	U+25EF	LARGE CIRCLE	wildcard	unidentified segment	extIPA	◯	n		
+407	Ⓒ	U+24B8	CIRCLED LATIN CAPITAL LETTER C	wildcard	unidentified consonant	extIPA	Ⓒ	n		
+408	Ⓕ	U+24BB	CIRCLED LATIN CAPITAL LETTER F	wildcard	unidentified fricative	extIPA	Ⓕ	n		
+409	Ⓖ	U+24BC	CIRCLED LATIN CAPITAL LETTER G	wildcard	unidentified glide	extIPA	Ⓖ	n		
+410	Ⓛ	U+24C1	CIRCLED LATIN CAPITAL LETTER L	wildcard	unidentified liquid	extIPA	Ⓛ	n		
+411	Ⓝ	U+24C3	CIRCLED LATIN CAPITAL LETTER N	wildcard	unidentified nasal	extIPA	Ⓝ	n		
+412	Ⓟ	U+24C5	CIRCLED LATIN CAPITAL LETTER P	wildcard	unidentified plosive	extIPA	Ⓟ	n		
+413	Ⓡ	U+24C7	CIRCLED LATIN CAPITAL LETTER R	wildcard	unidentified rhotic or resonant	extIPA	Ⓡ	n		
+414	Ⓢ	U+24C8	CIRCLED LATIN CAPITAL LETTER S	wildcard	unidentified sibilant	extIPA	Ⓢ	n		
+415	Ⓣ	U+24C9	CIRCLED LATIN CAPITAL LETTER T	wildcard	unidentified tone or accent	extIPA	Ⓣ	n		
+416	Ⓥ	U+24CB	CIRCLED LATIN CAPITAL LETTER V	wildcard	unidentified vowel	extIPA	Ⓥ	n		
+417	⸨	U+2E28	LEFT DOUBLE PARENTHESIS	bracket	sound obscured by noise (opening)	extIPA	⸨	n	(	
+418	⸩	U+2E29	RIGHT DOUBLE PARENTHESIS	bracket	sound obscured by noise (closing)	extIPA	⸩	n	)	
+419	{	U+007B	LEFT CURLY BRACKET	bracket	start of a prosodic or voice-quality span	extIPA	{	n		
+420	}	U+007D	RIGHT CURLY BRACKET	bracket	end of a prosodic or voice-quality span	extIPA	}	n		
+421	𝆑	U+1D191	MUSICAL SYMBOL FORTE	voqs	loud speech (forte)	extIPA	𝆑	n		
+422	𝆏	U+1D18F	MUSICAL SYMBOL PIANO	voqs	quiet speech (piano)	extIPA	𝆏	n		
+423	V	U+0056	LATIN CAPITAL LETTER V	voqs	modal voice; cover symbol: any vowel	VoQS	V	y	V	
+424	F	U+0046	LATIN CAPITAL LETTER F	voqs	falsetto; cover symbol: any fricative	VoQS	F	y	F	
+425	W	U+0057	LATIN CAPITAL LETTER W	voqs	whisper; cover symbol: any glide	VoQS	W	y	W	
+426	C	U+0043	LATIN CAPITAL LETTER C	voqs	creak; cover symbol: any consonant	VoQS	C	y	C	
+427	L	U+004C	LATIN CAPITAL LETTER L	voqs	larynx setting; cover symbol: any liquid or lateral	VoQS	L	y	L	
+428	J	U+004A	LATIN CAPITAL LETTER J	voqs	jaw setting; cover symbol: any glide	VoQS	J	y	J	
+429	Œ	U+0152	LATIN CAPITAL LIGATURE OE	voqs	oesophageal speech	VoQS	Œ	n		
+430	Ю	U+042E	CYRILLIC CAPITAL LETTER YU	voqs	tracheo-oesophageal speech	VoQS	Ю	n		
+431	ↀ	U+2180	ROMAN NUMERAL ONE THOUSAND C D	voqs	buccal speech	VoQS	ↀ	n		
+432	И	U+0418	CYRILLIC CAPITAL LETTER I	voqs	electrolarynx speech	VoQS	И	n		
+433	ꟿ	U+A7FF	LATIN EPIGRAPHIC LETTER ARCHAIC M	voqs	spasmodic dysphonia	VoQS	ꟿ	n		
+434	Θ	U+0398	GREEK CAPITAL LETTER THETA	voqs	protruded-tongue voice	VoQS	Θ	n	θ	
+435	̣	U+0323	COMBINING DOT BELOW	diacritic	whispery	VoQS	̣	n	̥	dot below; in philology retroflex or emphatic, closer vowel before 1989
+436	ꟹ	U+A7F9	MODIFIER LETTER SMALL LIGATURE OE	superscript	open-rounded	VoQS	ꟹ	n	ʷ	
+437	ᶹ	U+1DB9	MODIFIER LETTER SMALL V WITH HOOK	superscript	labiodentalized	VoQS	ᶹ	n	ʋ	
+438	ꟸ	U+A7F8	MODIFIER LETTER CAPITAL H WITH STROKE	superscript	faucalized	VoQS	ꟸ	n	ˤ	
+439	𐞀	U+10780	MODIFIER LETTER SMALL CAPITAL AA	superscript	with aryepiglottic phonation	VoQS	𐞀	n	ˤ	
+440	᷽	U+1DFD	COMBINING ALMOST EQUAL TO BELOW	diacritic	strident (extra-creaky)	non-IPA	᷽	n	̰	Khoisan studies
+441	᫦	U+1AE6	COMBINING DOUBLE ARCH BELOW	diacritic	compressed	non-IPA	᫦	n	ʷ	turned omega below, inverse of U+032B
+442	ᪿ	U+1ABF	COMBINING LATIN SMALL LETTER W BELOW	diacritic	protruded	non-IPA	ʷ	n	ʷ	w below
+443	ᫀ	U+1AC0	COMBINING LATIN SMALL LETTER TURNED W BELOW	diacritic	compressed	non-IPA	᫦	n	ʷ	turned w below
+444	˂	U+02C2	MODIFIER LETTER LEFT ARROWHEAD	diacritic	implosive	non-IPA	˂	n		after a plosive letter
+445	ˮ	U+02EE	MODIFIER LETTER DOUBLE APOSTROPHE	diacritic	strongly ejective	non-IPA	ˮ	n	ʼ	
+446	′	U+2032	PRIME	diacritic	palatalized	non-IPA	ʲ	n	ʲ	prime, Slavicist and Irish studies
+447	ʹ	U+02B9	MODIFIER LETTER PRIME	diacritic	palatalized	non-IPA	ʲ	n	ʲ	prime, Slavicist and Irish studies
+448	ᴱ	U+1D31	MODIFIER LETTER CAPITAL E	superscript	with epilaryngeal phonation	non-IPA	ᴱ	n	ˤ	PHOIBLE
+449	A	U+0041	LATIN CAPITAL LETTER A	wildcard	cover symbol: open or harmonic vowel	non-IPA	A	y	A	
+450	B	U+0042	LATIN CAPITAL LETTER B	wildcard	cover symbol: labial consonant	non-IPA	B	y	B	
+451	D	U+0044	LATIN CAPITAL LETTER D	wildcard	cover symbol: coronal stop	non-IPA	D	y	D	
+452	E	U+0045	LATIN CAPITAL LETTER E	wildcard	cover symbol: front or harmonic vowel	non-IPA	E	y	E	
+453	G	U+0047	LATIN CAPITAL LETTER G	wildcard	cover symbol: glide or dorsal	non-IPA	G	y	G	
+454	H	U+0048	LATIN CAPITAL LETTER H	wildcard	cover symbol: laryngeal consonant, high tone, or length	non-IPA	H	y	H	
+455	I	U+0049	LATIN CAPITAL LETTER I	wildcard	cover symbol: close harmonic vowel	non-IPA	I	y	I	
+456	K	U+004B	LATIN CAPITAL LETTER K	wildcard	cover symbol: dorsal stop	non-IPA	K	y	K	
+457	M	U+004D	LATIN CAPITAL LETTER M	wildcard	cover symbol: nasal, or mid tone	non-IPA	M	y	M	
+458	N	U+004E	LATIN CAPITAL LETTER N	wildcard	cover symbol: any nasal	non-IPA	N	y	N	
+459	O	U+004F	LATIN CAPITAL LETTER O	wildcard	cover symbol: rounded or harmonic vowel	non-IPA	O	y	O	
+460	P	U+0050	LATIN CAPITAL LETTER P	wildcard	cover symbol: any plosive	non-IPA	P	y	P	
+461	Q	U+0051	LATIN CAPITAL LETTER Q	wildcard	cover symbol: uvular, or first half of a geminate	non-IPA	Q	y	Q	
+462	R	U+0052	LATIN CAPITAL LETTER R	wildcard	cover symbol: rhotic or resonant	non-IPA	R	y	R	
+463	S	U+0053	LATIN CAPITAL LETTER S	wildcard	cover symbol: sibilant or stop	non-IPA	S	y	S	
+464	T	U+0054	LATIN CAPITAL LETTER T	wildcard	cover symbol: stop, or tone	non-IPA	T	y	T	
+465	U	U+0055	LATIN CAPITAL LETTER U	wildcard	cover symbol: close or rounded harmonic vowel	non-IPA	U	y	U	
+466	X	U+0058	LATIN CAPITAL LETTER X	wildcard	cover symbol: any sound	non-IPA	X	y	X	
+467	Y	U+0059	LATIN CAPITAL LETTER Y	wildcard	cover symbol: any sound	non-IPA	Y	y	Y	
+468	Z	U+005A	LATIN CAPITAL LETTER Z	wildcard	cover symbol: voiced sibilant	non-IPA	Z	y	Z	
+469	∅	U+2205	EMPTY SET	wildcard	no sound (zero)	non-IPA	∅	n		
+470	σ	U+03C3	GREEK SMALL LETTER SIGMA	wildcard	any syllable	non-IPA	σ	n		from 1949 to 1976 a labialized s in the IPA
+471	μ	U+03BC	GREEK SMALL LETTER MU	wildcard	any mora	non-IPA	μ	n		
+472	◌	U+25CC	DOTTED CIRCLE	wildcard	placeholder letter	non-IPA	◌	n		
+473	₀	U+2080	SUBSCRIPT ZERO	index	index 0	non-IPA	₀	n	0	
+474	₁	U+2081	SUBSCRIPT ONE	index	index 1	non-IPA	₁	n	1	with h: the first laryngeal of Proto-Indo-European
+475	₂	U+2082	SUBSCRIPT TWO	index	index 2	non-IPA	₂	n	2	with h: the second laryngeal
+476	₃	U+2083	SUBSCRIPT THREE	index	index 3	non-IPA	₃	n	3	with h: the third laryngeal
+477	₄	U+2084	SUBSCRIPT FOUR	index	index 4	non-IPA	₄	n	4	
+478	₅	U+2085	SUBSCRIPT FIVE	index	index 5	non-IPA	₅	n	5	
+479	₆	U+2086	SUBSCRIPT SIX	index	index 6	non-IPA	₆	n	6	
+480	₇	U+2087	SUBSCRIPT SEVEN	index	index 7	non-IPA	₇	n	7	
+481	₈	U+2088	SUBSCRIPT EIGHT	index	index 8	non-IPA	₈	n	8	
+482	₉	U+2089	SUBSCRIPT NINE	index	index 9	non-IPA	₉	n	9	
+483	ₓ	U+2093	LATIN SUBSCRIPT SMALL LETTER X	index	index x	non-IPA	ₓ	n		with h: a laryngeal of unknown colour
+484	¹	U+00B9	SUPERSCRIPT ONE	tone	Chao digit 1 (extra-low), or tone category 1	non-IPA	˩	n	1	
+485	²	U+00B2	SUPERSCRIPT TWO	tone	Chao digit 2 (low), or tone category 2	non-IPA	˨	n	2	
+486	³	U+00B3	SUPERSCRIPT THREE	tone	Chao digit 3 (mid), or tone category 3	non-IPA	˧	n	3	
+487	⁴	U+2074	SUPERSCRIPT FOUR	tone	Chao digit 4 (high), or tone category 4	non-IPA	˦	n	4	
+488	⁵	U+2075	SUPERSCRIPT FIVE	tone	Chao digit 5 (extra-high), or tone category 5	non-IPA	˥	n	5	
+489	⁰	U+2070	SUPERSCRIPT ZERO	tone	neutral tone, or tone category 0	non-IPA	⁰	n	0	
+490	⁶	U+2076	SUPERSCRIPT SIX	tone	tone category 6	non-IPA	⁶	n	6	
+491	⁷	U+2077	SUPERSCRIPT SEVEN	tone	tone category 7	non-IPA	⁷	n	7	
+492	⁸	U+2078	SUPERSCRIPT EIGHT	tone	tone category 8	non-IPA	⁸	n	8	
+493	⁹	U+2079	SUPERSCRIPT NINE	tone	tone category 9	non-IPA	⁹	n	9	
+494	ꞏ	U+A78F	LATIN LETTER SINOLOGICAL DOT	tone	neutral tone	non-IPA	ꞏ	n	0	Sinological dot
+495	˟	U+02DF	MODIFIER LETTER CROSS ACCENT	tone	second word accent	non-IPA	˟	n	2	Scandinavian accent 2
+496	⁻	U+207B	SUPERSCRIPT MINUS	tone	becomes (between citation and sandhi tone)	non-IPA	⁻	n	-	
+497	→	U+2192	RIGHTWARDS ARROW	tone	level pitch, or becomes	non-IPA	→	y	→	
+498	꜀	U+A700	MODIFIER LETTER CHINESE TONE YIN PING	tone	yin ping tone category	non-IPA	꜀	n	1	
+499	꜁	U+A701	MODIFIER LETTER CHINESE TONE YANG PING	tone	yang ping tone category	non-IPA	꜁	n	2	
+500	꜂	U+A702	MODIFIER LETTER CHINESE TONE YIN SHANG	tone	yin shang tone category	non-IPA	꜂	n	3	
+501	꜃	U+A703	MODIFIER LETTER CHINESE TONE YANG SHANG	tone	yang shang tone category	non-IPA	꜃	n	4	
+502	꜄	U+A704	MODIFIER LETTER CHINESE TONE YIN QU	tone	yin qu tone category	non-IPA	꜄	n	5	
+503	꜅	U+A705	MODIFIER LETTER CHINESE TONE YANG QU	tone	yang qu tone category	non-IPA	꜅	n	6	
+504	꜆	U+A706	MODIFIER LETTER CHINESE TONE YIN RU	tone	yin ru tone category	non-IPA	꜆	n	7	
+505	꜇	U+A707	MODIFIER LETTER CHINESE TONE YANG RU	tone	yang ru tone category	non-IPA	꜇	n	8	
+506	꜈	U+A708	MODIFIER LETTER EXTRA-HIGH DOTTED TONE BAR	tone	neutral extra-high tone	non-IPA	꜈	n	˥	dotted
+507	꜉	U+A709	MODIFIER LETTER HIGH DOTTED TONE BAR	tone	neutral high tone	non-IPA	꜉	n	˦	dotted
+508	꜊	U+A70A	MODIFIER LETTER MID DOTTED TONE BAR	tone	neutral mid tone	non-IPA	꜊	n	˧	dotted
+509	꜋	U+A70B	MODIFIER LETTER LOW DOTTED TONE BAR	tone	neutral low tone	non-IPA	꜋	n	˨	dotted
+510	꜌	U+A70C	MODIFIER LETTER EXTRA-LOW DOTTED TONE BAR	tone	neutral extra-low tone	non-IPA	꜌	n	˩	dotted
+511	꜍	U+A70D	MODIFIER LETTER EXTRA-HIGH DOTTED LEFT-STEM TONE BAR	tone	neutral extra-high tone (sandhi)	non-IPA	꜍	n	˥	dotted, right-facing
+512	꜎	U+A70E	MODIFIER LETTER HIGH DOTTED LEFT-STEM TONE BAR	tone	neutral high tone (sandhi)	non-IPA	꜎	n	˦	dotted, right-facing
+513	꜏	U+A70F	MODIFIER LETTER MID DOTTED LEFT-STEM TONE BAR	tone	neutral mid tone (sandhi)	non-IPA	꜏	n	˧	dotted, right-facing
+514	꜐	U+A710	MODIFIER LETTER LOW DOTTED LEFT-STEM TONE BAR	tone	neutral low tone (sandhi)	non-IPA	꜐	n	˨	dotted, right-facing
+515	꜑	U+A711	MODIFIER LETTER EXTRA-LOW DOTTED LEFT-STEM TONE BAR	tone	neutral extra-low tone (sandhi)	non-IPA	꜑	n	˩	dotted, right-facing
+516	꜠	U+A720	MODIFIER LETTER STRESS AND HIGH TONE	tone	stress and high tone	non-IPA	꜠	n	ˈ˥	
+517	꜡	U+A721	MODIFIER LETTER STRESS AND LOW TONE	tone	stress and low tone	non-IPA	꜡	n	ˈ˩	
+518	̇	U+0307	COMBINING DOT ABOVE	tone	dotted (in vowels: centralized; in tone notation: mid)	non-IPA	̇	y	̇	not IPA
+519	·	U+00B7	MIDDLE DOT	boundary	syllable or morpheme break	non-IPA	·	n	.	also half-long in older sources
+520	⟨	U+27E8	MATHEMATICAL LEFT ANGLE BRACKET	bracket	spelling (opening)	non-IPA	⟨	n		
+521	⟩	U+27E9	MATHEMATICAL RIGHT ANGLE BRACKET	bracket	spelling (closing)	non-IPA	⟩	n		
+522	0	U+0030	DIGIT ZERO	digit	tone or category number 0	non-IPA	0	y	0	
+523	1	U+0031	DIGIT ONE	digit	tone or category number 1	non-IPA	1	y	1	
+524	2	U+0032	DIGIT TWO	digit	tone or category number 2	non-IPA	2	y	2	
+525	3	U+0033	DIGIT THREE	digit	tone or category number 3	non-IPA	3	y	3	
+526	4	U+0034	DIGIT FOUR	digit	tone or category number 4	non-IPA	4	y	4	
+527	5	U+0035	DIGIT FIVE	digit	tone or category number 5	non-IPA	5	y	5	
+528	6	U+0036	DIGIT SIX	digit	tone or category number 6	non-IPA	6	y	6	
+529	7	U+0037	DIGIT SEVEN	digit	tone or category number 7	non-IPA	7	y	7	
+530	8	U+0038	DIGIT EIGHT	digit	tone or category number 8	non-IPA	8	y	8	
+531	9	U+0039	DIGIT NINE	digit	tone or category number 9	non-IPA	9	y	9	
+532	 	U+0020	SPACE	punctuation	word space	non-IPA	 	y	 	
+533	,	U+002C	COMMA	punctuation	comma	non-IPA	,	y	,	
+534	?	U+003F	QUESTION MARK	punctuation	question mark	non-IPA	?	y	?	
+535	!	U+0021	EXCLAMATION MARK	punctuation	exclamation mark	non-IPA	!	y	!	
+536	;	U+003B	SEMICOLON	punctuation	semicolon	non-IPA	;	y	;	
+537	:	U+003A	COLON	punctuation	colon	non-IPA	:	y	:	
+538	-	U+002D	HYPHEN-MINUS	punctuation	hyphen	non-IPA	-	y	-	
+539	–	U+2013	EN DASH	punctuation	dash	non-IPA	–	n	-	
+540	—	U+2014	EM DASH	punctuation	long dash	non-IPA	—	n	-	
+541	…	U+2026	HORIZONTAL ELLIPSIS	punctuation	ellipsis	non-IPA	…	y	…	
+542	"	U+0022	QUOTATION MARK	punctuation	quotation mark	non-IPA	"	y	"	
+543	“	U+201C	LEFT DOUBLE QUOTATION MARK	punctuation	opening quotation mark	non-IPA	“	n	"	
+544	”	U+201D	RIGHT DOUBLE QUOTATION MARK	punctuation	closing quotation mark	non-IPA	”	n	"	
+545	«	U+00AB	LEFT-POINTING DOUBLE ANGLE QUOTATION MARK	punctuation	opening quotation mark	non-IPA	«	y	«	
+546	»	U+00BB	RIGHT-POINTING DOUBLE ANGLE QUOTATION MARK	punctuation	closing quotation mark	non-IPA	»	y	»	
+547	‘	U+2018	LEFT SINGLE QUOTATION MARK	punctuation	opening quotation mark	non-IPA	‘	n	'	
+548	’	U+2019	RIGHT SINGLE QUOTATION MARK	punctuation	closing quotation mark	non-IPA	’	n	'	
+549	'	U+0027	APOSTROPHE	punctuation	apostrophe	non-IPA	'	y	'	
+550	¿	U+00BF	INVERTED QUESTION MARK	punctuation	opening question mark	non-IPA	¿	y	¿	
+551	(	U+0028	LEFT PARENTHESIS	punctuation	opening parenthesis	non-IPA	(	y	(	
+552	)	U+0029	RIGHT PARENTHESIS	punctuation	closing parenthesis	non-IPA	)	y	)	
+553	[	U+005B	LEFT SQUARE BRACKET	punctuation	opening bracket	non-IPA	[	n		
+554	]	U+005D	RIGHT SQUARE BRACKET	punctuation	closing bracket	non-IPA	]	n		
+555	/	U+002F	SOLIDUS	punctuation	slash	non-IPA	/	y	/	
+556	\	U+005C	REVERSE SOLIDUS	punctuation	backslash; extIPA: reiterated articulation	non-IPA	\	y	\	
+557	*	U+002A	ASTERISK	punctuation	asterisk; reconstructed form	non-IPA	*	y	*	
+558	~	U+007E	TILDE	punctuation	tilde; alternation	non-IPA	~	y	~	
+559	&	U+0026	AMPERSAND	punctuation	ampersand	non-IPA	&	y	&	
+560	#	U+0023	NUMBER SIGN	punctuation	number sign; word boundary	non-IPA	#	y	#	
+561	+	U+002B	PLUS SIGN	punctuation	plus; morpheme boundary	non-IPA	+	n		
+562	=	U+003D	EQUALS SIGN	punctuation	equals sign; clitic boundary	non-IPA	=	n		
+563	%	U+0025	PERCENT SIGN	punctuation	percent sign; prosodic boundary	non-IPA	%	n		
+564	<	U+003C	LESS-THAN SIGN	punctuation	less-than sign	non-IPA	<	n		
+565	>	U+003E	GREATER-THAN SIGN	punctuation	greater-than sign	non-IPA	>	n		
+566	ᶀ	U+1D80	LATIN SMALL LETTER B WITH PALATAL HOOK	consonant	voiced palatalized bilabial plosive	obsolete	bʲ	n	bʲ	palatal hook, withdrawn 1989
+567	ꞔ	U+A794	LATIN SMALL LETTER C WITH PALATAL HOOK	consonant	voiceless palatalized palatal plosive	obsolete	cʲ	n	cʲ	palatal hook, withdrawn 1989
+568	ᶁ	U+1D81	LATIN SMALL LETTER D WITH PALATAL HOOK	consonant	voiced palatalized alveolar plosive	obsolete	dʲ	n	dʲ	palatal hook, withdrawn 1989
+569	ᶂ	U+1D82	LATIN SMALL LETTER F WITH PALATAL HOOK	consonant	voiceless palatalized labiodental fricative	obsolete	fʲ	n	fʲ	palatal hook, withdrawn 1989
+570	ᶃ	U+1D83	LATIN SMALL LETTER G WITH PALATAL HOOK	consonant	voiced palatalized velar plosive	obsolete	ɡʲ	n	ɡʲ	palatal hook, withdrawn 1989
+571	ꞕ	U+A795	LATIN SMALL LETTER H WITH PALATAL HOOK	consonant	voiceless palatalized glottal fricative	obsolete	hʲ	n	hʲ	palatal hook, withdrawn 1989
+572	ᶄ	U+1D84	LATIN SMALL LETTER K WITH PALATAL HOOK	consonant	voiceless palatalized velar plosive	obsolete	kʲ	n	kʲ	palatal hook, withdrawn 1989
+573	ᶅ	U+1D85	LATIN SMALL LETTER L WITH PALATAL HOOK	consonant	voiced palatalized alveolar lateral approximant	obsolete	lʲ	n	lʲ	palatal hook, withdrawn 1989
+574	ᶆ	U+1D86	LATIN SMALL LETTER M WITH PALATAL HOOK	consonant	voiced palatalized bilabial nasal	obsolete	mʲ	n	mʲ	palatal hook, withdrawn 1989
+575	ᶇ	U+1D87	LATIN SMALL LETTER N WITH PALATAL HOOK	consonant	voiced palatalized alveolar nasal	obsolete	nʲ	n	nʲ	palatal hook, withdrawn 1989
+576	ᶈ	U+1D88	LATIN SMALL LETTER P WITH PALATAL HOOK	consonant	voiceless palatalized bilabial plosive	obsolete	pʲ	n	pʲ	palatal hook, withdrawn 1989
+577	ᶉ	U+1D89	LATIN SMALL LETTER R WITH PALATAL HOOK	consonant	voiced palatalized alveolar trill	obsolete	rʲ	n	rʲ	palatal hook, withdrawn 1989
+578	ᶊ	U+1D8A	LATIN SMALL LETTER S WITH PALATAL HOOK	consonant	voiceless palatalized alveolar fricative	obsolete	sʲ	n	sʲ	palatal hook, withdrawn 1989
+579	ᶋ	U+1D8B	LATIN SMALL LETTER ESH WITH PALATAL HOOK	consonant	voiceless palatalized postalveolar fricative	obsolete	ʃʲ	n	ʃʲ	palatal hook, withdrawn 1989
+580	ƫ	U+01AB	LATIN SMALL LETTER T WITH PALATAL HOOK	consonant	voiceless palatalized alveolar plosive	obsolete	tʲ	n	tʲ	palatal hook, withdrawn 1989
+581	ᶌ	U+1D8C	LATIN SMALL LETTER V WITH PALATAL HOOK	consonant	voiced palatalized labiodental fricative	obsolete	vʲ	n	vʲ	palatal hook, withdrawn 1989
+582	ᶍ	U+1D8D	LATIN SMALL LETTER X WITH PALATAL HOOK	consonant	voiceless palatalized velar fricative	obsolete	xʲ	n	xʲ	palatal hook, withdrawn 1989
+583	ᶎ	U+1D8E	LATIN SMALL LETTER Z WITH PALATAL HOOK	consonant	voiced palatalized alveolar fricative	obsolete	zʲ	n	zʲ	palatal hook, withdrawn 1989
+584	𝼓	U+1DF13	LATIN SMALL LETTER L WITH BELT AND PALATAL HOOK	consonant	voiceless palatalized alveolar lateral fricative	obsolete	ɬʲ	n	ɬʲ	palatal hook, withdrawn 1989
+585	𝼔	U+1DF14	LATIN SMALL LETTER ENG WITH PALATAL HOOK	consonant	voiced palatalized velar nasal	obsolete	ŋʲ	n	ŋʲ	palatal hook, withdrawn 1989
+586	𝼕	U+1DF15	LATIN SMALL LETTER TURNED R WITH PALATAL HOOK	consonant	voiced palatalized alveolar approximant	obsolete	ɹʲ	n	ɹʲ	palatal hook, withdrawn 1989
+587	𝼖	U+1DF16	LATIN SMALL LETTER R WITH FISHHOOK AND PALATAL HOOK	consonant	voiced palatalized alveolar tap	obsolete	ɾʲ	n	ɾʲ	palatal hook, withdrawn 1989
+588	𝼘	U+1DF18	LATIN SMALL LETTER EZH WITH PALATAL HOOK	consonant	voiced palatalized postalveolar fricative	obsolete	ʒʲ	n	ʒʲ	palatal hook, withdrawn 1989
+589	𝼭	U+1DF2D	LATIN SMALL LETTER D WITH HOOK AND PALATAL HOOK	consonant	voiced palatalized alveolar implosive	obsolete	ɗʲ	n	ɗʲ	palatal hook, withdrawn 1989
+590	𝼯	U+1DF2F	LATIN SMALL LETTER ETH WITH PALATAL HOOK	consonant	voiced palatalized dental fricative	obsolete	ðʲ	n	ðʲ	palatal hook, withdrawn 1989
+591	𝼰	U+1DF30	LATIN LETTER SMALL CAPITAL G WITH PALATAL HOOK	consonant	voiced palatalized uvular plosive	obsolete	ɢʲ	n	ɢʲ	palatal hook, withdrawn 1989
+592	𝼱	U+1DF31	LATIN SMALL LETTER GAMMA WITH PALATAL HOOK	consonant	voiced palatalized velar fricative	obsolete	ɣʲ	n	ɣʲ	palatal hook, withdrawn 1989
+593	𝼲	U+1DF32	LATIN SMALL LETTER H WITH STROKE AND PALATAL HOOK	consonant	voiceless palatalized pharyngeal fricative	obsolete	ħʲ	n	ħʲ	palatal hook, withdrawn 1989
+594	𝼳	U+1DF33	LATIN SMALL LETTER PHI WITH PALATAL HOOK	consonant	voiceless palatalized bilabial fricative	obsolete	ɸʲ	n	ɸʲ	palatal hook, withdrawn 1989
+595	𝼴	U+1DF34	LATIN SMALL LETTER Q WITH PALATAL HOOK	consonant	voiceless palatalized uvular plosive	obsolete	qʲ	n	qʲ	palatal hook, withdrawn 1989
+596	𝼵	U+1DF35	LATIN LETTER SMALL CAPITAL R WITH PALATAL HOOK	consonant	voiced palatalized uvular trill	obsolete	ʀʲ	n	ʀʲ	palatal hook, withdrawn 1989
+597	𝼶	U+1DF36	LATIN LETTER SMALL CAPITAL INVERTED R WITH PALATAL HOOK	consonant	voiced palatalized uvular fricative	obsolete	ʁʲ	n	ʁʲ	palatal hook, withdrawn 1989
+598	𝼷	U+1DF37	LATIN SMALL LETTER R WITH TAIL AND PALATAL HOOK	consonant	voiced palatalized retroflex tap	obsolete	ɽʲ	n	ɽʲ	palatal hook, withdrawn 1989
+599	𝼹	U+1DF39	LATIN SMALL LETTER V WITH HOOK AND PALATAL HOOK	consonant	voiced palatalized labiodental approximant	obsolete	ʋʲ	n	ʋʲ	palatal hook, withdrawn 1989
+600	𝼺	U+1DF3A	LATIN LETTER PHARYNGEAL VOICED FRICATIVE WITH PALATAL HOOK	consonant	voiced palatalized pharyngeal fricative	obsolete	ʕʲ	n	ʕʲ	palatal hook, withdrawn 1989
+601	𝼻	U+1DF3B	LATIN SMALL LETTER BETA WITH PALATAL HOOK	consonant	voiced palatalized bilabial fricative	obsolete	βʲ	n	βʲ	palatal hook, withdrawn 1989
+602	𝼼	U+1DF3C	LATIN SMALL LETTER THETA WITH PALATAL HOOK	consonant	voiceless palatalized dental fricative	obsolete	θʲ	n	θʲ	palatal hook, withdrawn 1989
+603	𝼽	U+1DF3D	LATIN SMALL LETTER CHI WITH PALATAL HOOK	consonant	voiceless palatalized uvular fricative	obsolete	χʲ	n	χʲ	palatal hook, withdrawn 1989
+604	ᵬ	U+1D6C	LATIN SMALL LETTER B WITH MIDDLE TILDE	consonant	voiced velarized or pharyngealized bilabial plosive	obsolete	b̴	n	b̴	middle tilde
+605	ᵭ	U+1D6D	LATIN SMALL LETTER D WITH MIDDLE TILDE	consonant	voiced velarized or pharyngealized alveolar plosive	obsolete	d̴	n	d̴	middle tilde
+606	ᵮ	U+1D6E	LATIN SMALL LETTER F WITH MIDDLE TILDE	consonant	voiceless velarized or pharyngealized labiodental fricative	obsolete	f̴	n	f̴	middle tilde
+607	ᵯ	U+1D6F	LATIN SMALL LETTER M WITH MIDDLE TILDE	consonant	voiced velarized or pharyngealized bilabial nasal	obsolete	m̴	n	m̴	middle tilde
+608	ᵰ	U+1D70	LATIN SMALL LETTER N WITH MIDDLE TILDE	consonant	voiced velarized or pharyngealized alveolar nasal	obsolete	n̴	n	n̴	middle tilde
+609	ᵱ	U+1D71	LATIN SMALL LETTER P WITH MIDDLE TILDE	consonant	voiceless velarized or pharyngealized bilabial plosive	obsolete	p̴	n	p̴	middle tilde
+610	ᵲ	U+1D72	LATIN SMALL LETTER R WITH MIDDLE TILDE	consonant	voiced velarized or pharyngealized alveolar trill	obsolete	r̴	n	r̴	middle tilde
+611	ᵳ	U+1D73	LATIN SMALL LETTER R WITH FISHHOOK AND MIDDLE TILDE	consonant	voiced velarized or pharyngealized alveolar tap	obsolete	ɾ̴	n	ɾ̴	middle tilde
+612	ᵴ	U+1D74	LATIN SMALL LETTER S WITH MIDDLE TILDE	consonant	voiceless velarized or pharyngealized alveolar fricative	obsolete	s̴	n	s̴	middle tilde
+613	ᵵ	U+1D75	LATIN SMALL LETTER T WITH MIDDLE TILDE	consonant	voiceless velarized or pharyngealized alveolar plosive	obsolete	t̴	n	t̴	middle tilde
+614	ᵶ	U+1D76	LATIN SMALL LETTER Z WITH MIDDLE TILDE	consonant	voiced velarized or pharyngealized alveolar fricative	obsolete	z̴	n	z̴	middle tilde
+615	ꭨ	U+AB68	LATIN SMALL LETTER TURNED R WITH MIDDLE TILDE	consonant	voiced velarized or pharyngealized alveolar approximant	obsolete	ɹ̴	n	ɹ̴	middle tilde
+616	ᶏ	U+1D8F	LATIN SMALL LETTER A WITH RETROFLEX HOOK	vowel	rhotacized open front unrounded vowel	obsolete	a˞	n	a˞	retroflex hook, withdrawn 1989
+617	ᶐ	U+1D90	LATIN SMALL LETTER ALPHA WITH RETROFLEX HOOK	vowel	rhotacized open back unrounded vowel	obsolete	ɑ˞	n	ɑ˞	retroflex hook, withdrawn 1989
+618	ᶒ	U+1D92	LATIN SMALL LETTER E WITH RETROFLEX HOOK	vowel	rhotacized close-mid front unrounded vowel	obsolete	e˞	n	e˞	retroflex hook, withdrawn 1989
+619	ᶓ	U+1D93	LATIN SMALL LETTER OPEN E WITH RETROFLEX HOOK	vowel	rhotacized open-mid front unrounded vowel	obsolete	ɛ˞	n	ɛ˞	retroflex hook, withdrawn 1989
+620	ᶔ	U+1D94	LATIN SMALL LETTER REVERSED OPEN E WITH RETROFLEX HOOK	vowel	rhotacized open-mid central unrounded vowel	obsolete	ɝ	n	ɝ	retroflex hook, withdrawn 1989
+621	ᶕ	U+1D95	LATIN SMALL LETTER SCHWA WITH RETROFLEX HOOK	vowel	rhotacized mid central vowel	obsolete	ɚ	n	ɚ	retroflex hook, withdrawn 1989
+622	ᶖ	U+1D96	LATIN SMALL LETTER I WITH RETROFLEX HOOK	vowel	rhotacized close front unrounded vowel	obsolete	i˞	n	i˞	retroflex hook, withdrawn 1989
+623	ᶗ	U+1D97	LATIN SMALL LETTER OPEN O WITH RETROFLEX HOOK	vowel	rhotacized open-mid back rounded vowel	obsolete	ɔ˞	n	ɔ˞	retroflex hook, withdrawn 1989
+624	ᶙ	U+1D99	LATIN SMALL LETTER U WITH RETROFLEX HOOK	vowel	rhotacized close back rounded vowel	obsolete	u˞	n	u˞	retroflex hook, withdrawn 1989
+625	𝼚	U+1DF1A	LATIN SMALL LETTER I WITH STROKE AND RETROFLEX HOOK	vowel	rhotacized close central unrounded vowel	obsolete	ɨ˞	n	ɨ˞	retroflex hook, withdrawn 1989
+626	𝼛	U+1DF1B	LATIN SMALL LETTER O WITH RETROFLEX HOOK	vowel	rhotacized close-mid back rounded vowel	obsolete	o˞	n	o˞	retroflex hook, withdrawn 1989
+627	ʵ	U+02B5	MODIFIER LETTER SMALL TURNED R WITH HOOK	superscript	with voiced retroflex approximant release, onset or colouring	current	ʵ	n	ɻ	superscript ɻ
+628	ʸ	U+02B8	MODIFIER LETTER SMALL Y	superscript	with close front rounded vowel release, onset or colouring	current	ʸ	n	y	superscript y
+629	ˢ	U+02E2	MODIFIER LETTER SMALL S	superscript	with voiceless alveolar fricative release, onset or colouring	current	ˢ	n	s	superscript s
+630	ᴬ	U+1D2C	MODIFIER LETTER CAPITAL A	superscript	with cover symbol: open or harmonic vowel release, onset or colouring	non-IPA	ᴬ	n	A	superscript A
+631	ᴮ	U+1D2E	MODIFIER LETTER CAPITAL B	superscript	with cover symbol: labial consonant release, onset or colouring	non-IPA	ᴮ	n	B	superscript B
+632	ᴰ	U+1D30	MODIFIER LETTER CAPITAL D	superscript	with cover symbol: coronal stop release, onset or colouring	non-IPA	ᴰ	n	D	superscript D
+633	ᴳ	U+1D33	MODIFIER LETTER CAPITAL G	superscript	with cover symbol: glide or dorsal release, onset or colouring	non-IPA	ᴳ	n	G	superscript G
+634	ᴴ	U+1D34	MODIFIER LETTER CAPITAL H	superscript	with cover symbol: laryngeal consonant, high tone, or length release, onset or colouring	non-IPA	ᴴ	n	H	superscript H
+635	ᴵ	U+1D35	MODIFIER LETTER CAPITAL I	superscript	with cover symbol: close harmonic vowel release, onset or colouring	non-IPA	ᴵ	n	I	superscript I
+636	ᴶ	U+1D36	MODIFIER LETTER CAPITAL J	superscript	with jaw setting; cover symbol: any glide release, onset or colouring	VoQS	ᴶ	n	J	superscript J
+637	ᴷ	U+1D37	MODIFIER LETTER CAPITAL K	superscript	with cover symbol: dorsal stop release, onset or colouring	non-IPA	ᴷ	n	K	superscript K
+638	ᴸ	U+1D38	MODIFIER LETTER CAPITAL L	superscript	with larynx setting; cover symbol: any liquid or lateral release, onset or colouring	VoQS	ᴸ	n	L	superscript L
+639	ᴹ	U+1D39	MODIFIER LETTER CAPITAL M	superscript	with cover symbol: nasal, or mid tone release, onset or colouring	non-IPA	ᴹ	n	M	superscript M
+640	ᴺ	U+1D3A	MODIFIER LETTER CAPITAL N	superscript	with cover symbol: any nasal release, onset or colouring	non-IPA	ᴺ	n	N	superscript N
+641	ᴼ	U+1D3C	MODIFIER LETTER CAPITAL O	superscript	with cover symbol: rounded or harmonic vowel release, onset or colouring	non-IPA	ᴼ	n	O	superscript O
+642	ᴾ	U+1D3E	MODIFIER LETTER CAPITAL P	superscript	with cover symbol: any plosive release, onset or colouring	non-IPA	ᴾ	n	P	superscript P
+643	ᴿ	U+1D3F	MODIFIER LETTER CAPITAL R	superscript	with cover symbol: rhotic or resonant release, onset or colouring	non-IPA	ᴿ	n	R	superscript R
+644	ᵀ	U+1D40	MODIFIER LETTER CAPITAL T	superscript	with cover symbol: stop, or tone release, onset or colouring	non-IPA	ᵀ	n	T	superscript T
+645	ᵁ	U+1D41	MODIFIER LETTER CAPITAL U	superscript	with cover symbol: close or rounded harmonic vowel release, onset or colouring	non-IPA	ᵁ	n	U	superscript U
+646	ᵂ	U+1D42	MODIFIER LETTER CAPITAL W	superscript	with whisper; cover symbol: any glide release, onset or colouring	VoQS	ᵂ	n	W	superscript W
+647	ᵃ	U+1D43	MODIFIER LETTER SMALL A	superscript	with open front unrounded vowel release, onset or colouring	current	ᵃ	n	a	superscript a
+648	ᵄ	U+1D44	MODIFIER LETTER SMALL TURNED A	superscript	with near-open central vowel release, onset or colouring	current	ᵄ	n	ɐ	superscript ɐ
+649	ᵅ	U+1D45	MODIFIER LETTER SMALL ALPHA	superscript	with open back unrounded vowel release, onset or colouring	current	ᵅ	n	ɑ	superscript ɑ
+650	ᵇ	U+1D47	MODIFIER LETTER SMALL B	superscript	with voiced bilabial plosive release, onset or colouring	current	ᵇ	n	b	superscript b
+651	ᵈ	U+1D48	MODIFIER LETTER SMALL D	superscript	with voiced alveolar plosive release, onset or colouring	current	ᵈ	n	d	superscript d
+652	ᵉ	U+1D49	MODIFIER LETTER SMALL E	superscript	with close-mid front unrounded vowel release, onset or colouring	current	ᵉ	n	e	superscript e
+653	ᵋ	U+1D4B	MODIFIER LETTER SMALL OPEN E	superscript	with open-mid front unrounded vowel release, onset or colouring	current	ᵋ	n	ɛ	superscript ɛ
+654	ᵌ	U+1D4C	MODIFIER LETTER SMALL TURNED OPEN E	superscript	with open-mid central unrounded vowel release, onset or colouring	current	ᵌ	n	ɜ	superscript ɜ
+655	ᵏ	U+1D4F	MODIFIER LETTER SMALL K	superscript	with voiceless velar plosive release, onset or colouring	current	ᵏ	n	k	superscript k
+656	ᵐ	U+1D50	MODIFIER LETTER SMALL M	superscript	with voiced bilabial nasal release, onset or colouring	current	ᵐ	n	m	superscript m
+657	ᵑ	U+1D51	MODIFIER LETTER SMALL ENG	superscript	with voiced velar nasal release, onset or colouring	current	ᵑ	n	ŋ	superscript ŋ
+658	ᵒ	U+1D52	MODIFIER LETTER SMALL O	superscript	with close-mid back rounded vowel release, onset or colouring	current	ᵒ	n	o	superscript o
+659	ᵓ	U+1D53	MODIFIER LETTER SMALL OPEN O	superscript	with open-mid back rounded vowel release, onset or colouring	current	ᵓ	n	ɔ	superscript ɔ
+660	ᵖ	U+1D56	MODIFIER LETTER SMALL P	superscript	with voiceless bilabial plosive release, onset or colouring	current	ᵖ	n	p	superscript p
+661	ᵗ	U+1D57	MODIFIER LETTER SMALL T	superscript	with voiceless alveolar plosive release, onset or colouring	current	ᵗ	n	t	superscript t
+662	ᵘ	U+1D58	MODIFIER LETTER SMALL U	superscript	with close back rounded vowel release, onset or colouring	current	ᵘ	n	u	superscript u
+663	ᵚ	U+1D5A	MODIFIER LETTER SMALL TURNED M	superscript	with close back unrounded vowel release, onset or colouring	current	ᵚ	n	ɯ	superscript ɯ
+664	ᵛ	U+1D5B	MODIFIER LETTER SMALL V	superscript	with voiced labiodental fricative release, onset or colouring	current	ᵛ	n	v	superscript v
+665	ᵡ	U+1D61	MODIFIER LETTER SMALL CHI	superscript	with voiceless uvular fricative release, onset or colouring	current	ᵡ	n	χ	superscript χ
+666	ᶛ	U+1D9B	MODIFIER LETTER SMALL TURNED ALPHA	superscript	with open back rounded vowel release, onset or colouring	current	ᶛ	n	ɒ	superscript ɒ
+667	ᶜ	U+1D9C	MODIFIER LETTER SMALL C	superscript	with voiceless palatal plosive release, onset or colouring	current	ᶜ	n	c	superscript c
+668	ᶝ	U+1D9D	MODIFIER LETTER SMALL C WITH CURL	superscript	with voiceless alveolo-palatal fricative release, onset or colouring	current	ᶝ	n	ɕ	superscript ɕ
+669	ᶞ	U+1D9E	MODIFIER LETTER SMALL ETH	superscript	with voiced dental fricative release, onset or colouring	current	ᶞ	n	ð	superscript ð
+670	ᶟ	U+1D9F	MODIFIER LETTER SMALL REVERSED OPEN E	superscript	with open-mid central unrounded vowel release, onset or colouring	current	ᶟ	n	ɜ	superscript ɜ
+671	ᶠ	U+1DA0	MODIFIER LETTER SMALL F	superscript	with voiceless labiodental fricative release, onset or colouring	current	ᶠ	n	f	superscript f
+672	ᶡ	U+1DA1	MODIFIER LETTER SMALL DOTLESS J WITH STROKE	superscript	with voiced palatal plosive release, onset or colouring	current	ᶡ	n	ɟ	superscript ɟ
+673	ᶢ	U+1DA2	MODIFIER LETTER SMALL SCRIPT G	superscript	with voiced velar plosive release, onset or colouring	current	ᶢ	n	ɡ	superscript ɡ
+674	ᶤ	U+1DA4	MODIFIER LETTER SMALL I WITH STROKE	superscript	with close central unrounded vowel release, onset or colouring	current	ᶤ	n	ɨ	superscript ɨ
+675	ᶥ	U+1DA5	MODIFIER LETTER SMALL IOTA	superscript	with near-close front unrounded vowel release, onset or colouring	obsolete	ᶥ	n	ɪ	superscript ɩ
+676	ᶦ	U+1DA6	MODIFIER LETTER SMALL CAPITAL I	superscript	with near-close front unrounded vowel release, onset or colouring	current	ᶦ	n	ɪ	superscript ɪ
+677	ᶧ	U+1DA7	MODIFIER LETTER SMALL CAPITAL I WITH STROKE	superscript	with near-close central unrounded vowel release, onset or colouring	non-IPA	ᶧ	n	ᵻ	superscript ᵻ
+678	ᶨ	U+1DA8	MODIFIER LETTER SMALL J WITH CROSSED-TAIL	superscript	with voiced palatal fricative release, onset or colouring	current	ᶨ	n	ʝ	superscript ʝ
+679	ᶩ	U+1DA9	MODIFIER LETTER SMALL L WITH RETROFLEX HOOK	superscript	with voiced retroflex lateral approximant release, onset or colouring	current	ᶩ	n	ɭ	superscript ɭ
+680	ᶪ	U+1DAA	MODIFIER LETTER SMALL L WITH PALATAL HOOK	superscript	with voiced palatalized alveolar lateral approximant release, onset or colouring	obsolete	ᶪ	n	lʲ	superscript ᶅ
+681	ᶫ	U+1DAB	MODIFIER LETTER SMALL CAPITAL L	superscript	with voiced velar lateral approximant release, onset or colouring	current	ᶫ	n	ʟ	superscript ʟ
+682	ᶬ	U+1DAC	MODIFIER LETTER SMALL M WITH HOOK	superscript	with voiced labiodental nasal release, onset or colouring	current	ᶬ	n	ɱ	superscript ɱ
+683	ᶭ	U+1DAD	MODIFIER LETTER SMALL TURNED M WITH LONG LEG	superscript	with voiced velar approximant release, onset or colouring	current	ᶭ	n	ɰ	superscript ɰ
+684	ᶮ	U+1DAE	MODIFIER LETTER SMALL N WITH LEFT HOOK	superscript	with voiced palatal nasal release, onset or colouring	current	ᶮ	n	ɲ	superscript ɲ
+685	ᶯ	U+1DAF	MODIFIER LETTER SMALL N WITH RETROFLEX HOOK	superscript	with voiced retroflex nasal release, onset or colouring	current	ᶯ	n	ɳ	superscript ɳ
+686	ᶰ	U+1DB0	MODIFIER LETTER SMALL CAPITAL N	superscript	with voiced uvular nasal release, onset or colouring	current	ᶰ	n	ɴ	superscript ɴ
+687	ᶱ	U+1DB1	MODIFIER LETTER SMALL BARRED O	superscript	with close-mid central rounded vowel release, onset or colouring	current	ᶱ	n	ɵ	superscript ɵ
+688	ᶲ	U+1DB2	MODIFIER LETTER SMALL PHI	superscript	with voiceless bilabial fricative release, onset or colouring	current	ᶲ	n	ɸ	superscript ɸ
+689	ᶳ	U+1DB3	MODIFIER LETTER SMALL S WITH HOOK	superscript	with voiceless retroflex fricative release, onset or colouring	current	ᶳ	n	ʂ	superscript ʂ
+690	ᶴ	U+1DB4	MODIFIER LETTER SMALL ESH	superscript	with voiceless postalveolar fricative release, onset or colouring	current	ᶴ	n	ʃ	superscript ʃ
+691	ᶵ	U+1DB5	MODIFIER LETTER SMALL T WITH PALATAL HOOK	superscript	with voiceless palatalized alveolar plosive release, onset or colouring	obsolete	ᶵ	n	tʲ	superscript ƫ
+692	ᶶ	U+1DB6	MODIFIER LETTER SMALL U BAR	superscript	with close central rounded vowel release, onset or colouring	current	ᶶ	n	ʉ	superscript ʉ
+693	ᶷ	U+1DB7	MODIFIER LETTER SMALL UPSILON	superscript	with near-close back rounded vowel release, onset or colouring	current	ᶷ	n	ʊ	superscript ʊ
+694	ᶸ	U+1DB8	MODIFIER LETTER SMALL CAPITAL U	superscript	with near-close back rounded vowel release, onset or colouring	non-IPA	ᶸ	n	ʊ	superscript ᴜ
+695	ᶺ	U+1DBA	MODIFIER LETTER SMALL TURNED V	superscript	with open-mid back unrounded vowel release, onset or colouring	current	ᶺ	n	ʌ	superscript ʌ
+696	ᶻ	U+1DBB	MODIFIER LETTER SMALL Z	superscript	with voiced alveolar fricative release, onset or colouring	current	ᶻ	n	z	superscript z
+697	ᶼ	U+1DBC	MODIFIER LETTER SMALL Z WITH RETROFLEX HOOK	superscript	with voiced retroflex fricative release, onset or colouring	current	ᶼ	n	ʐ	superscript ʐ
+698	ᶽ	U+1DBD	MODIFIER LETTER SMALL Z WITH CURL	superscript	with voiced alveolo-palatal fricative release, onset or colouring	current	ᶽ	n	ʑ	superscript ʑ
+699	ᶾ	U+1DBE	MODIFIER LETTER SMALL EZH	superscript	with voiced postalveolar fricative release, onset or colouring	current	ᶾ	n	ʒ	superscript ʒ
+700	ⁱ	U+2071	SUPERSCRIPT LATIN SMALL LETTER I	superscript	with close front unrounded vowel release, onset or colouring	current	ⁱ	n	i	superscript i
+701	ⱽ	U+2C7D	MODIFIER LETTER CAPITAL V	superscript	with modal voice; cover symbol: any vowel release, onset or colouring	VoQS	ⱽ	n	V	superscript V
+702	ꚜ	U+A69C	MODIFIER LETTER CYRILLIC HARD SIGN	superscript	with extra-short near-close back rounded vowel release, onset or colouring	non-IPA	ꚜ	n	ʊ̆	superscript ъ
+703	ꚝ	U+A69D	MODIFIER LETTER CYRILLIC SOFT SIGN	superscript	with extra-short near-close front unrounded vowel release, onset or colouring	non-IPA	ꚝ	n	ɪ̆	superscript ь
+704	ꜝ	U+A71D	MODIFIER LETTER RAISED EXCLAMATION MARK	superscript	with postalveolar click release, onset or colouring	current	ꜝ	n	ǃ	superscript ǃ
+705	꟱	U+A7F1	MODIFIER LETTER CAPITAL S	superscript	with cover symbol: sibilant or stop release, onset or colouring	non-IPA	꟱	n	S	superscript S
+706	ꟲ	U+A7F2	MODIFIER LETTER CAPITAL C	superscript	with creak; cover symbol: any consonant release, onset or colouring	VoQS	ꟲ	n	C	superscript C
+707	ꟳ	U+A7F3	MODIFIER LETTER CAPITAL F	superscript	with falsetto; cover symbol: any fricative release, onset or colouring	VoQS	ꟳ	n	F	superscript F
+708	ꟴ	U+A7F4	MODIFIER LETTER CAPITAL Q	superscript	with cover symbol: uvular, or first half of a geminate release, onset or colouring	non-IPA	ꟴ	n	Q	superscript Q
+709	ꭜ	U+AB5C	MODIFIER LETTER SMALL HENG	superscript	with voiced alveolar lateral fricative release, onset or colouring	non-IPA	ꭜ	n	ɮ	superscript ꜧ
+710	ꭞ	U+AB5E	MODIFIER LETTER SMALL L WITH MIDDLE TILDE	superscript	with voiced velarized alveolar lateral approximant release, onset or colouring	current	ꭞ	n	ɫ	superscript ɫ
+711	ꭩ	U+AB69	MODIFIER LETTER SMALL TURNED W	superscript	with voiceless labial-velar fricative release, onset or colouring	current	ꭩ	n	ʍ	superscript ʍ
+712	𐞃	U+10783	MODIFIER LETTER SMALL AE	superscript	with near-open front unrounded vowel release, onset or colouring	current	𐞃	n	æ	superscript æ
+713	𐞄	U+10784	MODIFIER LETTER SMALL CAPITAL B	superscript	with voiced bilabial trill release, onset or colouring	current	𐞄	n	ʙ	superscript ʙ
+714	𐞅	U+10785	MODIFIER LETTER SMALL B WITH HOOK	superscript	with voiced bilabial implosive release, onset or colouring	current	𐞅	n	ɓ	superscript ɓ
+715	𐞇	U+10787	MODIFIER LETTER SMALL DZ DIGRAPH	superscript	with voiced alveolar affricate release, onset or colouring	obsolete	𐞇	n	ʣ	superscript ʣ
+716	𐞈	U+10788	MODIFIER LETTER SMALL DZ DIGRAPH WITH RETROFLEX HOOK	superscript	with voiced retroflex affricate release, onset or colouring	non-IPA	𐞈	n	ɖ͡ʐ	superscript ꭦ
+717	𐞉	U+10789	MODIFIER LETTER SMALL DZ DIGRAPH WITH CURL	superscript	with voiced alveolo-palatal affricate release, onset or colouring	obsolete	𐞉	n	d͡ʑ	superscript ʥ
+718	𐞊	U+1078A	MODIFIER LETTER SMALL DEZH DIGRAPH	superscript	with voiced postalveolar affricate release, onset or colouring	obsolete	𐞊	n	ʤ	superscript ʤ
+719	𐞋	U+1078B	MODIFIER LETTER SMALL D WITH TAIL	superscript	with voiced retroflex plosive release, onset or colouring	current	𐞋	n	ɖ	superscript ɖ
+720	𐞌	U+1078C	MODIFIER LETTER SMALL D WITH HOOK	superscript	with voiced alveolar implosive release, onset or colouring	current	𐞌	n	ɗ	superscript ɗ
+721	𐞍	U+1078D	MODIFIER LETTER SMALL D WITH HOOK AND TAIL	superscript	with voiced retroflex implosive release, onset or colouring	non-IPA	𐞍	n	ɗ̠	superscript ᶑ
+722	𐞎	U+1078E	MODIFIER LETTER SMALL REVERSED E	superscript	with close-mid central unrounded vowel release, onset or colouring	current	𐞎	n	ɘ	superscript ɘ
+723	𐞏	U+1078F	MODIFIER LETTER SMALL CLOSED REVERSED OPEN E	superscript	with open-mid central rounded vowel release, onset or colouring	current	𐞏	n	ɞ	superscript ɞ
+724	𐞑	U+10791	MODIFIER LETTER SMALL RAMS HORN	superscript	with close-mid back unrounded vowel release, onset or colouring	current	𐞑	n	ɤ	superscript ɤ
+725	𐞒	U+10792	MODIFIER LETTER SMALL CAPITAL G	superscript	with voiced uvular plosive release, onset or colouring	current	𐞒	n	ɢ	superscript ɢ
+726	𐞓	U+10793	MODIFIER LETTER SMALL G WITH HOOK	superscript	with voiced velar implosive release, onset or colouring	current	𐞓	n	ɠ	superscript ɠ
+727	𐞔	U+10794	MODIFIER LETTER SMALL CAPITAL G WITH HOOK	superscript	with voiced uvular implosive release, onset or colouring	current	𐞔	n	ʛ	superscript ʛ
+728	𐞕	U+10795	MODIFIER LETTER SMALL H WITH STROKE	superscript	with voiceless pharyngeal fricative release, onset or colouring	current	𐞕	n	ħ	superscript ħ
+729	𐞖	U+10796	MODIFIER LETTER SMALL CAPITAL H	superscript	with voiceless epiglottal fricative release, onset or colouring	current	𐞖	n	ʜ	superscript ʜ
+730	𐞗	U+10797	MODIFIER LETTER SMALL HENG WITH HOOK	superscript	with voiceless palatal-velar fricative release, onset or colouring	current	𐞗	n	ɧ	superscript ɧ
+731	𐞘	U+10798	MODIFIER LETTER SMALL DOTLESS J WITH STROKE AND HOOK	superscript	with voiced palatal implosive release, onset or colouring	current	𐞘	n	ʄ	superscript ʄ
+732	𐞙	U+10799	MODIFIER LETTER SMALL LS DIGRAPH	superscript	with voiceless grooved lateral alveolar fricative release, onset or colouring	extIPA	𐞙	n	ɬs	superscript ʪ
+733	𐞚	U+1079A	MODIFIER LETTER SMALL LZ DIGRAPH	superscript	with voiced grooved lateral alveolar fricative release, onset or colouring	extIPA	𐞚	n	ɮz	superscript ʫ
+734	𐞛	U+1079B	MODIFIER LETTER SMALL L WITH BELT	superscript	with voiceless alveolar lateral fricative release, onset or colouring	current	𐞛	n	ɬ	superscript ɬ
+735	𐞜	U+1079C	MODIFIER LETTER SMALL CAPITAL L WITH BELT	superscript	with voiceless velar lateral fricative release, onset or colouring	extIPA	𐞜	n	ʟ̥	superscript 𝼄
+736	𐞝	U+1079D	MODIFIER LETTER SMALL L WITH RETROFLEX HOOK AND BELT	superscript	with voiceless retroflex lateral fricative release, onset or colouring	non-IPA	𐞝	n	ɬ̠	superscript ꞎ
+737	𐞞	U+1079E	MODIFIER LETTER SMALL LEZH	superscript	with voiced alveolar lateral fricative release, onset or colouring	current	𐞞	n	ɮ	superscript ɮ
+738	𐞟	U+1079F	MODIFIER LETTER SMALL LEZH WITH RETROFLEX HOOK	superscript	with voiced retroflex lateral fricative release, onset or colouring	extIPA	𐞟	n	ɮ̠	superscript 𝼅
+739	𐞠	U+107A0	MODIFIER LETTER SMALL TURNED Y	superscript	with voiced palatal lateral approximant release, onset or colouring	current	𐞠	n	ʎ	superscript ʎ
+740	𐞡	U+107A1	MODIFIER LETTER SMALL TURNED Y WITH BELT	superscript	with voiceless palatal lateral fricative release, onset or colouring	extIPA	𐞡	n	ʎ̥	superscript 𝼆
+741	𐞢	U+107A2	MODIFIER LETTER SMALL O WITH STROKE	superscript	with close-mid front rounded vowel release, onset or colouring	current	𐞢	n	ø	superscript ø
+742	𐞣	U+107A3	MODIFIER LETTER SMALL CAPITAL OE	superscript	with open front rounded vowel release, onset or colouring	current	𐞣	n	ɶ	superscript ɶ
+743	𐞤	U+107A4	MODIFIER LETTER SMALL CLOSED OMEGA	superscript	with near-close back rounded vowel release, onset or colouring	obsolete	𐞤	n	ʊ	superscript ɷ
+744	𐞥	U+107A5	MODIFIER LETTER SMALL Q	superscript	with voiceless uvular plosive release, onset or colouring	current	𐞥	n	q	superscript q
+745	𐞦	U+107A6	MODIFIER LETTER SMALL TURNED R WITH LONG LEG	superscript	with voiced alveolar lateral tap release, onset or colouring	current	𐞦	n	ɺ	superscript ɺ
+746	𐞧	U+107A7	MODIFIER LETTER SMALL TURNED R WITH LONG LEG AND RETROFLEX HOOK	superscript	with voiced retroflex lateral tap release, onset or colouring	non-IPA	𐞧	n	ɺ̠	superscript 𝼈
+747	𐞨	U+107A8	MODIFIER LETTER SMALL R WITH TAIL	superscript	with voiced retroflex tap release, onset or colouring	current	𐞨	n	ɽ	superscript ɽ
+748	𐞩	U+107A9	MODIFIER LETTER SMALL R WITH FISHHOOK	superscript	with voiced alveolar tap release, onset or colouring	current	𐞩	n	ɾ	superscript ɾ
+749	𐞫	U+107AB	MODIFIER LETTER SMALL TC DIGRAPH WITH CURL	superscript	with voiceless alveolo-palatal affricate release, onset or colouring	obsolete	𐞫	n	t͡ɕ	superscript ʨ
+750	𐞬	U+107AC	MODIFIER LETTER SMALL TS DIGRAPH	superscript	with voiceless alveolar affricate release, onset or colouring	obsolete	𐞬	n	ʦ	superscript ʦ
+751	𐞭	U+107AD	MODIFIER LETTER SMALL TS DIGRAPH WITH RETROFLEX HOOK	superscript	with voiceless retroflex affricate release, onset or colouring	non-IPA	𐞭	n	ʈ͡ʂ	superscript ꭧ
+752	𐞮	U+107AE	MODIFIER LETTER SMALL TESH DIGRAPH	superscript	with voiceless postalveolar affricate release, onset or colouring	obsolete	𐞮	n	ʧ	superscript ʧ
+753	𐞯	U+107AF	MODIFIER LETTER SMALL T WITH RETROFLEX HOOK	superscript	with voiceless retroflex plosive release, onset or colouring	current	𐞯	n	ʈ	superscript ʈ
+754	𐞰	U+107B0	MODIFIER LETTER SMALL V WITH RIGHT HOOK	superscript	with voiced labiodental tap release, onset or colouring	current	𐞰	n	ⱱ	superscript ⱱ
+755	𐞲	U+107B2	MODIFIER LETTER SMALL CAPITAL Y	superscript	with near-close front rounded vowel release, onset or colouring	current	𐞲	n	ʏ	superscript ʏ
+756	𐞳	U+107B3	MODIFIER LETTER GLOTTAL STOP WITH STROKE	superscript	with voiceless epiglottal plosive release, onset or colouring	current	𐞳	n	ʡ	superscript ʡ
+757	𐞴	U+107B4	MODIFIER LETTER REVERSED GLOTTAL STOP WITH STROKE	superscript	with voiced epiglottal fricative release, onset or colouring	current	𐞴	n	ʢ	superscript ʢ
+758	𐞵	U+107B5	MODIFIER LETTER BILABIAL CLICK	superscript	with bilabial click release, onset or colouring	current	𐞵	n	ʘ	superscript ʘ
+759	𐞶	U+107B6	MODIFIER LETTER DENTAL CLICK	superscript	with dental click release, onset or colouring	current	𐞶	n	ǀ	superscript ǀ
+760	𐞷	U+107B7	MODIFIER LETTER LATERAL CLICK	superscript	with alveolar lateral click release, onset or colouring	current	𐞷	n	ǁ	superscript ǁ
+761	𐞸	U+107B8	MODIFIER LETTER ALVEOLAR CLICK	superscript	with palatal click release, onset or colouring	current	𐞸	n	ǂ	superscript ǂ
+762	𐞹	U+107B9	MODIFIER LETTER RETROFLEX CLICK WITH RETROFLEX HOOK	superscript	with retroflex click release, onset or colouring	non-IPA	𐞹	n	ǃ̠	superscript 𝼊
+763	𐞺	U+107BA	MODIFIER LETTER SMALL S WITH CURL	superscript	with voiceless alveolo-palatal fricative release, onset or colouring	non-IPA	𐞺	n	ɕ	superscript 𝼞
+764	𐞻	U+107BB	MODIFIER LETTER SMALL TURNED T	superscript	with dental click release, onset or colouring	obsolete	𐞻	n	ǀ	superscript ʇ
+765	𐞼	U+107BC	MODIFIER LETTER INVERTED GLOTTAL STOP	superscript	with alveolar lateral click release, onset or colouring	obsolete	𐞼	n	ǁ	superscript ʖ
+766	𐞽	U+107BD	MODIFIER LETTER STRETCHED C	superscript	with postalveolar click release, onset or colouring	obsolete	𐞽	n	ǃ	superscript ʗ
+767	𐞾	U+107BE	MODIFIER LETTER SMALL TURNED K	superscript	with velar click release, onset or colouring	obsolete	𐞾	n	k	superscript ʞ
+768	𐞿	U+107BF	MODIFIER LETTER SMALL ESH WITH DOUBLE BAR	superscript	with fricated palatal click release, onset or colouring	non-IPA	𐞿	n	ǂ	superscript 𝼋
+769	𝿑	U+1DFD1	MODIFIER LETTER SMALL CAPITAL P	superscript	with voiceless bilabial trill release, onset or colouring	non-IPA	𝿑	n	ʙ̥	superscript ᴘ
+770	𝿒	U+1DFD2	MODIFIER LETTER SMALL B WITH STROKE	superscript	with voiced bilabial fricative release, onset or colouring	non-IPA	𝿒	n	β	superscript ƀ
+771	𝿓	U+1DFD3	MODIFIER LETTER SMALL D WITH STROKE	superscript	with voiced dental fricative release, onset or colouring	non-IPA	𝿓	n	ð	superscript đ
+772	𝿔	U+1DFD4	MODIFIER LETTER SMALL G WITH STROKE	superscript	with voiced velar fricative release, onset or colouring	non-IPA	𝿔	n	ɣ	superscript ǥ
+773	𝿚	U+1DFDA	MODIFIER LETTER SMALL UPSILON WITH STROKE	superscript	with near-close central rounded vowel release, onset or colouring	non-IPA	𝿚	n	ʊ̈	superscript ᵿ
+774	𝿜	U+1DFDC	MODIFIER LETTER SMALL N WITH LONG RIGHT LEG	superscript	with syllabic nasal release, onset or colouring	obsolete	𝿜	n	n̩	superscript ƞ
+775	𝿝	U+1DFDD	MODIFIER LETTER SMALL R WITH LONG LEG	superscript	with voiced alveolar fricative trill release, onset or colouring	obsolete	𝿝	n	r̝	superscript ɼ
+776	𝿞	U+1DFDE	MODIFIER LETTER SMALL DB DIGRAPH	superscript	with voiced labiodental plosive release, onset or colouring	non-IPA	𝿞	n	b̪	superscript ȸ
+777	𝿟	U+1DFDF	MODIFIER LETTER SMALL QP DIGRAPH	superscript	with voiceless labiodental plosive release, onset or colouring	non-IPA	𝿟	n	p̪	superscript ȹ
+778	𝿠	U+1DFE0	MODIFIER LETTER SMALL DEZH DIGRAPH WITH CURL	superscript	with voiced alveolo-palatal affricate release, onset or colouring	non-IPA	𝿠	n	d͡ʑ	superscript 𝼫
+779	𝿡	U+1DFE1	MODIFIER LETTER SMALL DEZH DIGRAPH WITH RETROFLEX HOOK	superscript	with voiced retroflex affricate release, onset or colouring	non-IPA	𝿡	n	ɖ͡ʐ	superscript 𝼙
+780	𝿢	U+1DFE2	MODIFIER LETTER SMALL ESH WITH CURL	superscript	with voiceless palatalized postalveolar fricative release, onset or colouring	obsolete	𝿢	n	ʃʲ	superscript ʆ
+781	𝿣	U+1DFE3	MODIFIER LETTER SMALL ESH WITH RETROFLEX HOOK	superscript	with voiceless laminal retroflex fricative release, onset or colouring	non-IPA	𝿣	n	ʂ̻	superscript ᶘ
+782	𝿤	U+1DFE4	MODIFIER LETTER SMALL TESH DIGRAPH WITH CURL	superscript	with voiceless alveolo-palatal affricate release, onset or colouring	non-IPA	𝿤	n	t͡ɕ	superscript 𝼬
+783	𝿥	U+1DFE5	MODIFIER LETTER SMALL TESH DIGRAPH WITH RETROFLEX HOOK	superscript	with voiceless retroflex affricate release, onset or colouring	non-IPA	𝿥	n	ʈ͡ʂ	superscript 𝼜
+784	𝿦	U+1DFE6	MODIFIER LETTER SMALL EZH WITH CURL	superscript	with voiced palatalized postalveolar fricative release, onset or colouring	obsolete	𝿦	n	ʒʲ	superscript ʓ
+785	𝿧	U+1DFE7	MODIFIER LETTER SMALL EZH WITH RETROFLEX HOOK	superscript	with voiced laminal retroflex fricative release, onset or colouring	non-IPA	𝿧	n	ʐ̻	superscript ᶚ
+786	𝿨	U+1DFE8	MODIFIER LETTER SMALL CAPITAL D	superscript	with voiced alveolar tap release, onset or colouring	non-IPA	𝿨	n	ɾ	superscript ᴅ
+787	𝿩	U+1DFE9	MODIFIER LETTER SMALL CAPITAL A	superscript	with open central unrounded vowel release, onset or colouring	non-IPA	𝿩	n	ä	superscript ᴀ
+788	𝿪	U+1DFEA	MODIFIER LETTER SMALL CAPITAL E	superscript	with mid front unrounded vowel release, onset or colouring	non-IPA	𝿪	n	e̞	superscript ᴇ
+789	𝿫	U+1DFEB	MODIFIER LETTER SMALL REVERSED R WITH FISHHOOK	superscript	with syllabic alveolar approximant release, onset or colouring	non-IPA	𝿫	n	ɹ̩	superscript ɿ
+790	𝿬	U+1DFEC	MODIFIER LETTER SMALL SQUAT REVERSED ESH	superscript	with syllabic retroflex approximant release, onset or colouring	non-IPA	𝿬	n	ɻ̩	superscript ʅ
+791	𝿭	U+1DFED	MODIFIER LETTER SMALL TURNED H WITH FISHHOOK	superscript	with labialized syllabic alveolar approximant release, onset or colouring	non-IPA	𝿭	n	ɹ̩ʷ	superscript ʮ
+792	𝿮	U+1DFEE	MODIFIER LETTER SMALL TURNED H WITH FISHHOOK AND TAIL	superscript	with labialized syllabic retroflex approximant release, onset or colouring	non-IPA	𝿮	n	ɻ̩ʷ	superscript ʯ
+793	𝿯	U+1DFEF	MODIFIER LETTER SMALL D WITH CURL	superscript	with voiced alveolo-palatal plosive release, onset or colouring	non-IPA	𝿯	n	d̠ʲ	superscript ȡ
+794	𝿰	U+1DFF0	MODIFIER LETTER SMALL L WITH CURL	superscript	with voiced alveolo-palatal lateral approximant release, onset or colouring	non-IPA	𝿰	n	l̠ʲ	superscript ȴ
+795	𝿱	U+1DFF1	MODIFIER LETTER SMALL N WITH CURL	superscript	with voiced alveolo-palatal nasal release, onset or colouring	non-IPA	𝿱	n	n̠ʲ	superscript ȵ
+796	𝿲	U+1DFF2	MODIFIER LETTER SMALL T WITH CURL	superscript	with voiceless alveolo-palatal plosive release, onset or colouring	non-IPA	𝿲	n	t̠ʲ	superscript ȶ
+797	𝿵	U+1DFF5	MODIFIER LETTER SMALL D WITH PALATAL HOOK	superscript	with voiced palatalized alveolar plosive release, onset or colouring	obsolete	𝿵	n	dʲ	superscript ᶁ
+798	𝿶	U+1DFF6	MODIFIER LETTER SMALL H WITH PALATAL HOOK	superscript	with voiceless palatalized glottal fricative release, onset or colouring	obsolete	𝿶	n	hʲ	superscript ꞕ
+799	𝿷	U+1DFF7	MODIFIER LETTER SMALL N WITH PALATAL HOOK	superscript	with voiced palatalized alveolar nasal release, onset or colouring	obsolete	𝿷	n	nʲ	superscript ᶇ
+800	𝿸	U+1DFF8	MODIFIER LETTER SMALL S WITH PALATAL HOOK	superscript	with voiceless palatalized alveolar fricative release, onset or colouring	obsolete	𝿸	n	sʲ	superscript ᶊ
+801	𝿹	U+1DFF9	MODIFIER LETTER SMALL Z WITH PALATAL HOOK	superscript	with voiced palatalized alveolar fricative release, onset or colouring	obsolete	𝿹	n	zʲ	superscript ᶎ
+802	𝿺	U+1DFFA	MODIFIER LETTER SMALL C WITH HOOK	superscript	with voiceless palatal implosive release, onset or colouring	obsolete	𝿺	n	ʄ̥	superscript ƈ
+803	𝿻	U+1DFFB	MODIFIER LETTER SMALL K WITH HOOK	superscript	with voiceless velar implosive release, onset or colouring	obsolete	𝿻	n	ɠ̥	superscript ƙ
+804	𝿼	U+1DFFC	MODIFIER LETTER SMALL P WITH HOOK	superscript	with voiceless bilabial implosive release, onset or colouring	obsolete	𝿼	n	ɓ̥	superscript ƥ
+805	𝿽	U+1DFFD	MODIFIER LETTER SMALL Q WITH HOOK	superscript	with voiceless uvular implosive release, onset or colouring	obsolete	𝿽	n	ʛ̥	superscript ʠ
+806	𝿾	U+1DFFE	MODIFIER LETTER SMALL T WITH HOOK	superscript	with voiceless alveolar implosive release, onset or colouring	obsolete	𝿾	n	ɗ̥	superscript ƭ
+807	𝿿	U+1DFFF	MODIFIER LETTER SMALL T WITH HOOK AND RETROFLEX HOOK	superscript	with voiceless retroflex implosive release, onset or colouring	obsolete	𝿿	n	ɗ̠̥	superscript 𝼉
+808	𐞁	U+10781	MODIFIER LETTER SUPERSCRIPT TRIANGULAR COLON	length	long (of a superscript)	non-IPA	𐞁	n	ː	Unicode 14
+809	𐞂	U+10782	MODIFIER LETTER SUPERSCRIPT HALF TRIANGULAR COLON	length	half-long (of a superscript)	non-IPA	𐞂	n	ˑ	Unicode 14
+810	⫽	U+2AFD	DOUBLE SOLIDUS OPERATOR	bracket	morphophonemic transcription	non-IPA	⫽	n	/	

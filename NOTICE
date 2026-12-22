@@ -88,6 +88,13 @@ data/it_suffix.tsv, data/it_open.tsv (Italian stress / vowel-openness statistics
     from Wiktionary (CC BY-SA). The tables hold only per-ending statistics, not
     pronunciations; see "Data licensing" in README.md before redistributing.
 
+data/ipa/symbols.tsv, data/ipa/lookalikes.tsv, data/ipa/segments.tsv (IPA inventory, see docs/ipa.md)
+    Written by the polyg2p authors from the published IPA, extIPA and VoQS charts; the enumerated segments are generated
+    by src/bin/ipa.rs. The character names and the letters behind the superscripts come from the Unicode Character
+    Database 18.0 (Unicode License v3, https://www.unicode.org/license.txt, copyright Unicode, Inc.). PHOIBLE,
+    CLTS, PanPhon, BDPROTO, WikiPron, Index Diachronica and espeak-ng were used to measure coverage; nothing of them
+    is included.
+
 OPTIONAL data packs (not part of the Apache-2.0 distribution)
     en_homograph.g2p - English heteronym model trained with tools/train_homograph.py on the Wikipedia Homograph
                        Data (Apache-2.0; its sentences are English Wikipedia text, CC BY-SA 3.0), Tatoeba
