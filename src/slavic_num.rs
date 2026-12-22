@@ -889,7 +889,9 @@ impl Pass<'_> {
         if lang == Lang::Be && matches!(gov, "з" | "са") && matches!(self.prev(i, 2), "дзён" | "гадоў" | "гадзін" | "хвілін" | "разоў" | "метраў" | "тыдняў" | "месяцаў" | "чалавек") {
             c = N;
         }
-        if c == N && last > 0 && k == i + 1 && (n < 5 || !matches!(lang, Lang::Cs | Lang::Sk)) && (genitive_plural(lang, noun) || (lang == Lang::Pl && noun_class(lang, noun) == 'q' && !noun.is_empty())) {
+        // киловатт-часа: the first half of a compound is no genitive
+        let halved = self.punct(m + 1) == '-' && self.t.get(m).is_some_and(|t| t.e == self.t[m + 1].a);
+        if c == N && last > 0 && k == i + 1 && !halved && (n < 5 || !matches!(lang, Lang::Cs | Lang::Sk)) && (genitive_plural(lang, noun) || (lang == Lang::Pl && noun_class(lang, noun) == 'q' && !noun.is_empty())) {
             c = G;
         }
         let mut g = Gen::M;
@@ -1317,7 +1319,7 @@ impl Pass<'_> {
             Some(Tok { k: K::Num(y), a, e, .. }) if e - a == 4 && (1000..2200).contains(y) && a - self.t[i + 3].e <= 1 => Some((*y, *e)),
             _ => None,
         };
-        let day = if self.latvian() { ord_lv(d, "ais")? } else { ordinal(lang, d, self.day(i))? };
+        let day = if self.latvian() { ord_lv(d, "ais")? } else { ordinal(lang, d, Form::G)? };
         let Some((y, e)) = year else {
             // without a year only where the dot marks an ordinal, and with the space of a written date or a closing dot
             let spaced = self.t[i + 2].a > self.t[i + 1].e;
@@ -1900,6 +1902,7 @@ mod tests {
             ("1939-1945", "1939-1945"),
             ("до 50 км/ч", "до пятидесяти километров в час"),
             ("50 км", "50 километров"),
+            ("2 кВт·ч", "2 киловатт-часа"),
             ("до 5 млн рублей", "до пяти миллионов рублей"),
             ("1,5 млн", "1,5 миллиона"),
             ("2 плюс 2", "2 плюс 2"),
@@ -1952,6 +1955,8 @@ mod tests {
             ("2 tys. osób", "2 tysiące osób"),
             ("5 mln zł", "5 milionów złotych"),
             ("2 rzeczy", "dwie rzeczy"),
+            ("5 m", "5 metrów"),
+            ("2 kHz", "2 kiloherce"),
         ]);
         check(Lang::Cs, &[
             ("2 ženy", "dvě ženy"),

@@ -116,6 +116,9 @@ def main():
             return cs
 
         forms = {w: (settle(w, cs), 0.05 + 4 * math.log1p(freq[w]), freq[w]) for w, cs in pl(*a.src).items()}
+        for w, (cs, _, n) in list(forms.items()):  # units of measure: the rare personal or feminine namesake does not count
+            if "-" in cs and re.search("(metr|herc|amper|wolt|wat|dżul|decybel|promil)(y|e|i|ów)$", w):
+                forms[w] = ({"-"}, 20.0, max(n, 5))
     else:
         forms = paradigm(a.lang, a.text, *a.src)
     for w, (cs, x, n) in forms.items():
