@@ -293,6 +293,8 @@ Wiktionary that were first set aside as test splits and later scored more than o
 (`tests/locked/LOOKS.tsv`). The pack is `ar-dialect.g2p` with `ar-lex.tsv`; text is bare unless a row says
 otherwise.
 
+The pack files are not in this repository. The pack rows were measured when it was built and were not run again on 2026-12-22.
+
 | Set (all dev) | Measure | Score |
 |---|---|---|
 | WikiNews (Darwish et al. 2017), MSA | diacritic error rate without / with case endings | 3.32% / 17.70% |

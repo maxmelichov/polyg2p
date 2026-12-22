@@ -14,10 +14,10 @@ fn lexicon_overrides_by_node() {
     let g = G2p::new(Some(&dir));
     let ar = |code: &str, t: &str| g.phonemize(t, Lang::parse(code).unwrap());
     // the leaf entry wins over its region; a sibling leaf reads the region entry (marks in the file are ignored)
-    assert_eq!(ar("ar-lb", "قَلْب"), "ˈgalb");
+    assert_eq!(ar("ar-lb", "قَلْب"), "ˈɡalb");
     assert_eq!(ar("ar-sy", "قَلْب"), "ˈqalb");
     // a k for ق in the file stands for a devoiced g: g where the variety has g, not read where it has ʔ
-    assert_eq!((ar("ar-najd", "وَرَق"), ar("ar-eg", "وَرَق")), ("ˈwarag".into(), "ˈwaraʔ".into()));
+    assert_eq!((ar("ar-najd", "وَرَق"), ar("ar-eg", "وَرَق")), ("ˈwaraɡ".into(), "ˈwaraʔ".into()));
     // tāʾ marbūṭa vowel from the lexicon (the Levant default is -e)
     assert!(ar("ar-lb", "مَدْرَسَة").ends_with('a'), "{}", ar("ar-lb", "مَدْرَسَة"));
     // interdentals; unknown kinds and values are ignored
@@ -25,7 +25,7 @@ fn lexicon_overrides_by_node() {
     assert!(ar("ar-jo", "ثُوم").contains('θ'));
     // a word keeps its hamza spelling (يقرأ q, يقرا g); the fields it leaves open come from its spelling without
     // the initial hamza (أكثر: th from اكثر)
-    assert_eq!((ar("ar-gulf", "يِقْرَأ"), ar("ar-gulf", "يِقْرَا")), ("ˈjiqraʔ".into(), "ˈjigra".into()));
+    assert_eq!((ar("ar-gulf", "يِقْرَأ"), ar("ar-gulf", "يِقْرَا")), ("ˈjiqraʔ".into(), "ˈjiɡra".into()));
     assert!(ar("ar-jo", "أَكْثَر").contains('t'), "{}", ar("ar-jo", "أَكْثَر"));
     // a variety that keeps θ ð reads no stop for them from the file (one word, one reading: taːxuð, w-taːxuð);
     // the Levant does

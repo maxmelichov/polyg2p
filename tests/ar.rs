@@ -59,13 +59,13 @@ fn sub_dialect_consonants() {
     let g = G2p::new(None);
     let ar = |code: &str, t: &str| g.phonemize(t, Lang::parse(code).unwrap());
     assert_eq!(ar("ar-eg", "قَلْب"), "ˈʔalb");
-    assert_eq!(ar("ar-said", "قَلْب"), "ˈgalb");
-    assert_eq!(ar("ar-gulf", "قَلْب"), "ˈgalb");
+    assert_eq!(ar("ar-said", "قَلْب"), "ˈɡalb");
+    assert_eq!(ar("ar-gulf", "قَلْب"), "ˈɡalb");
     assert_eq!(ar("ar-ma", "قَلْب"), "ˈqalb");
-    assert_eq!(ar("ar-eg", "جَمَل"), "ˈgamal");
+    assert_eq!(ar("ar-eg", "جَمَل"), "ˈɡamal");
     assert_eq!(ar("ar-ma", "جَمَل"), "ʒˈmal"); // Maghrebi vowel collapse: the open-syllable a is dropped
     assert_eq!(ar("ar-iq", "جَمَل"), "ˈʤamal");
-    assert_eq!(ar("ar-eg", "ثَلْج"), "ˈtalg");
+    assert_eq!(ar("ar-eg", "ثَلْج"), "ˈtalɡ");
     assert_eq!(ar("ar-tn", "ثَلْج"), "ˈθalʒ");
     assert_eq!(ar("ar-eg", "ظُهْر"), "ˈdˤuhr");
     assert_eq!(ar("ar-sy", "ظُهْر"), "ˈdˤuhr");
@@ -110,7 +110,7 @@ fn regional_rules() {
     assert_eq!((ar("ar-sd", "مَثَلاً"), ar("ar-sd", "إِذَا"), ar("ar-sd", "تَلَاتَة")), ("ˈmasalan".into(), "ˈiza".into(), "taˈlaːta".into()));
     assert_eq!((ar("ar-ly", "ثَلَاثَة"), ar("ar-ly", "ثَقَافَة")), ("tˈlaːta".into(), "θˈqaːfa".into()));
     // Egypt: inherited words have stops, learned ones sibilants (s z zˤ)
-    assert_eq!(ar("ar-eg", "ثَلْج"), "ˈtalg");
+    assert_eq!(ar("ar-eg", "ثَلْج"), "ˈtalɡ");
     assert_eq!(ar("ar-eg", "ثَقَافَة"), "saˈqaːfa");
     assert_eq!(ar("ar-hijz", "ثَقَافَة"), "saˈqaːfa");
     // Gulf j and Iraqi tʃ from the word lists
@@ -168,14 +168,14 @@ fn registers() {
     let ar = |code: &str, t: &str| g.phonemize_code(t, code).unwrap();
     // learned words keep q in observed speech; in everyday talk only the ʔ dialects keep it
     assert_eq!(ar("ar-hijz", "اِقْتِصَاد"), "iqtiˈsˤaːd");
-    assert_eq!(ar("ar-hijz-x-casual", "اِقْتِصَاد"), "igtiˈsˤaːd");
+    assert_eq!(ar("ar-hijz-x-casual", "اِقْتِصَاد"), "iɡtiˈsˤaːd");
     assert_eq!(ar("ar-sy-x-casual", "اِقْتِصَاد"), "iqtiˈsˤaːd");
     assert_eq!((ar("ar-ps", "قَلْب"), ar("ar-ps-x-casual", "قَلْب")), ("ˈqalb".to_string(), "ˈʔalb".to_string()));
     assert_eq!(ar("ar-hijz-x-casual", "القُرْآن"), ar("ar-hijz", "القُرْآن"));
     // formal: the standard consonants in every word, the dialect's vowels
     assert_eq!(ar("ar-sy-x-formal", "قَلْب"), "ˈqalb");
-    assert_eq!(ar("ar-eg-x-formal", "ثَلْج"), "ˈθalg");
-    assert_eq!(ar("ar-eg-x-observed", "ثَلْج"), "ˈtalg");
+    assert_eq!(ar("ar-eg-x-formal", "ثَلْج"), "ˈθalɡ");
+    assert_eq!(ar("ar-eg-x-observed", "ثَلْج"), "ˈtalɡ");
     // not a register, not an Arabic dialect
     assert!(g.phonemize_code("x", "ar-sy-x-loud").is_none());
     assert!(g.phonemize_code("x", "en-x-casual").is_none());
@@ -196,11 +196,11 @@ fn local_varieties() {
     // the Baḥārna villages: f d for ث ذ
     assert_eq!((ar("ar-bh-baharna", "ثَلَاثَة"), ar("ar-bh", "ثَلَاثَة")), ("faˈlaːfa".into(), "θaˈlaːθa".into()));
     // Yemen: Taʿizz has g for ج and stops, Ḥaḍramawt j
-    assert_eq!((ar("ar-ye-taiz", "جَمَل"), ar("ar-ye-taiz", "ثَلَاثَة"), ar("ar-ye-hadr", "جَمَل")), ("ˈgamal".into(), "taˈlaːta".into(), "ˈjamal".into()));
+    assert_eq!((ar("ar-ye-taiz", "جَمَل"), ar("ar-ye-taiz", "ثَلَاثَة"), ar("ar-ye-hadr", "جَمَل")), ("ˈɡamal".into(), "taˈlaːta".into(), "ˈjamal".into()));
     assert_eq!((ar("ar-sy-aleppo", "جَبَل"), ar("ar-sy", "جَبَل")), ("ˈʤabal".into(), "ˈʒabal".into()));
-    assert_eq!((ar("ar-dz-const", "قَلْب"), ar("ar-dz-oran", "قَلْب"), ar("ar-ps-bdw", "قَلْب")), ("ˈqalb".into(), "ˈgalb".into(), "ˈgalb".into()));
+    assert_eq!((ar("ar-dz-const", "قَلْب"), ar("ar-dz-oran", "قَلْب"), ar("ar-ps-bdw", "قَلْب")), ("ˈqalb".into(), "ˈɡalb".into(), "ˈɡalb".into()));
     // learned words keep q; registers apply on top; codes are case-insensitive; an alias reads as its parent
-    assert_eq!((ar("ar-kw", "اِقْتِصَاد"), ar("ar-kw-x-casual", "اِقْتِصَاد")), ("iqtiˈsˤaːd".into(), "igtiˈsˤaːd".into()));
+    assert_eq!((ar("ar-kw", "اِقْتِصَاد"), ar("ar-kw-x-casual", "اِقْتِصَاد")), ("iqtiˈsˤaːd".into(), "iɡtiˈsˤaːd".into()));
     assert_eq!(ar("ar-iq-mosul-x-formal", "رَاح"), "ˈraːħ");
     assert_eq!((ar("AR-KW", "سِمَك"), ar("ar-eg-alex", "قَلْب")), ("ˈsimaʧ".into(), "ˈʔalb".into()));
     assert!(g.phonemize_code("x", "ar-zz-nowhere").is_none());
@@ -234,14 +234,14 @@ fn variety_passes() {
     assert_eq!(ar("ar-said", "كِتَابِين"), "kitaːˈbiːn");
     // the Hijaz, the Gulf, Iraq: a final cluster of rising sonority is broken; a falling one stays
     assert_eq!(ar("ar-hijz", "حُكْم"), "ˈħukum");
-    assert_eq!(ar("ar-gulf", "عَقْل"), "ˈʕagil");
+    assert_eq!(ar("ar-gulf", "عَقْل"), "ˈʕaɡil");
     assert_eq!(ar("ar-iq", "شَهْر"), "ˈʃahar");
-    assert_eq!(ar("ar-hijz", "قَلْب"), "ˈgalb");
+    assert_eq!(ar("ar-hijz", "قَلْب"), "ˈɡalb");
     assert_eq!(ar("ar-hijz", "بِنْت"), "ˈbint");
     assert_eq!(ar("ar-sy", "حُكْم"), "ˈħukm");
     // Hijazi derived verbs start with a-, their verbal nouns with i-
     assert_eq!(ar("ar-hijz", "اِتْكَلَّم"), "atˈkallam");
-    assert_eq!(ar("ar-hijz", "اِنْتِقَام"), "intiˈgaːm");
+    assert_eq!(ar("ar-hijz", "اِنْتِقَام"), "intiˈɡaːm");
     assert_eq!(ar("ar-gulf", "اِتْكَلَّم"), "itˈkallam");
     // Tunis: ā is ē away from emphatics, r, q, ɣ
     assert_eq!(ar("ar-tn", "بَاب"), "ˈbeːb");

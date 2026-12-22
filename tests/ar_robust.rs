@@ -62,7 +62,7 @@ fn normalisation() {
     }
     // the letters of the dialects keep their consonants: گ g, چ tʃ, ڤ v, پ p
     let eg = |t: &str| g.phonemize(t, Lang::ArEg);
-    assert!(eg("گلت").contains('g'));
+    assert!(eg("گلت").contains('ɡ'));
     assert!(eg("چاي").contains('ʧ') || eg("چاي").contains("tʃ"));
     assert!(eg("ڤيديو").contains('v'));
     assert!(eg("پيتزا").contains('p'));

@@ -1314,6 +1314,10 @@ impl G2p {
             Lang::Ja | Lang::Zh | Lang::ZhTw | Lang::Yue => {}
             Lang::Rules(_) => {}
         }
+        // ar.rs works with ASCII g; the output has the IPA letter, like every other language
+        if lang.ar_dialect().is_some() {
+            outs.iter_mut().filter(|o| o.ph.contains('g')).for_each(|o| o.ph = o.ph.replace('g', "ɡ"));
+        }
         outs
     }
 

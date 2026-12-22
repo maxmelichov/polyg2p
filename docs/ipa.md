@@ -164,8 +164,7 @@ level marks, `ᶑ` is `ɗ̠`. It loses extIPA detail (weak articulation, denasal
 become full letters: `ⁿd` and `nd` are the same afterwards. The output of this crate survives
 `normalize` followed by `to_espeak_vocab` unchanged, checked in `tests/ipa.rs` on a few sentences per language. Japanese needs its
 dictionary pack and is checked on five written-out strings only. For the languages of `data/rules` the test runs the spellings of the
-file and asks only that every symbol is in the inventory. One inconsistency showed up there: the Arabic varieties
-write ASCII `g` where the other languages write `ɡ`.
+file and asks only that every symbol is in the inventory.
 
 ## Limits
 

@@ -2,7 +2,7 @@
 
 Grapheme-to-phoneme conversion for TTS in about 400 languages, written in Rust.
 It writes espeak-ng's IPA notation, so models trained on espeak phonemes can switch without retraining.
-Against Wiktionary pronunciations it matches or beats espeak-ng in all 58 built-in languages that both can read and that
+Against Wiktionary pronunciations it matches or beats espeak-ng in all 59 built-in languages that both can read and that
 have a comparable score. It is 35 to 65 times faster for most of them. Apache-2.0, with no espeak code or data.
 
 ```python
@@ -47,7 +47,7 @@ Or add it to a uv project:
 uv add "polyg2p @ git+https://github.com/maxmelichov/polyg2p#subdirectory=bindings/python"
 ```
 
-The English and Russian data are committed with the package, so
+The data files of the wheel are committed with the package, so
 `Phonemizer()` works with no arguments.
 
 ## Usage
@@ -102,7 +102,7 @@ let ipa = g2p.phonemize("Die Bundesregierung hat entschieden.", polyg2p::Lang::D
 
 polyg2p reads about 400 languages in three groups.
 
-**Built in.** 75 languages have their own Rust module. The table scores 64 of them.
+**Built in.** 75 languages have their own Rust module. The table scores 65 of them.
 
 **Rule files.** 337 more languages and scripts are plain-text files in `data/rules/` that anyone can read and correct
 ([format](docs/rule-files.md)). [docs/languages.md](docs/languages.md) lists every one with its score: 137 are measured on at
@@ -110,7 +110,7 @@ least 50 test words, 143 have only a small or mixed reference, and 57 have none,
 
 **Without a comparable word score.** These are scored in other ways on their own pages: [Japanese](docs/results/ja.md) `ja`,
 [Thai](docs/results/th.md) `th`, [Lao](docs/results/lo.md) `lo`, [Burmese](docs/results/my.md) `my`, [Khmer](docs/results/km.md) `km`,
-[Arabic](docs/arabic.md) `ar` and its dialects, [Amharic](docs/results/am.md) `am`, [Tigrinya](docs/results/ti.md) `ti`,
+[Amharic](docs/results/am.md) `am`, [Tigrinya](docs/results/ti.md) `ti`,
 [Oromo](docs/results/om.md) `om`, [Kinyarwanda](docs/results/rw.md) `rw` and [Shona](docs/results/sn.md) `sn`. No reference
 pronunciations were found for the last three.
 
@@ -128,7 +128,7 @@ Percent of words read exactly like a Wiktionary pronunciation ([WikiPron](https:
 
 | Language | Code | Frequent words | espeak-ng | All words | espeak-ng | Words | Also |
 |---|---|---|---|---|---|---|---|
-| [English](docs/results/en.md) | `en` | **97.9%** | 96.7% | **63.6%** | 61.8% | 80,995 | `en-gb`, `en-au`, `en-nz`, `en-in`, `en-sc`, `en-ie`, `en-ca` ([accents](docs/english-accents.md)) |
+| [English](docs/results/en.md) | `en` | **98.0%** | 96.7% | **68.4%** | 61.8% | 80,995 | `en-gb`, `en-au`, `en-nz`, `en-in`, `en-sc`, `en-ie`, `en-ca` ([accents](docs/english-accents.md)) |
 | Spanish | `es` | **99.5%** | 99.3% | **97.2%** | 97.1% | 132,191 | `es-419` |
 | [Italian](docs/results/it.md) | `it` | **98.7%** | 87.1% | **90.4%** | 89.2% | 82,280 |  |
 | [German](docs/results/de.md) | `de` | **98.0%** | 96.5% | **86.7%** | 72.3% | 53,011 |  |
@@ -169,6 +169,7 @@ Percent of words read exactly like a Wiktionary pronunciation ([WikiPron](https:
 | [Mongolian](docs/results/mn.md) | `mn` |  |  | **93.2%** |  | 3,528 |  |
 | [Georgian](docs/results/ka.md) | `ka` |  |  | **99.9%** | 86.9% | 20,865 |  |
 | [Armenian](docs/results/hy.md) | `hy` |  |  | **95.6%** | 82.1% | 17,736 | `hyw` (Western) |
+| [Arabic (MSA)](docs/arabic.md) | `ar` | **93.0%** | 73.3% | **75.0%** | 42.4% | 14,272 | the dialects ([below](#arabic)) |
 | [Hindi](docs/results/hi.md) | `hi` | **99.4%** | 93.3% | **96.1%** | 73.6% | 30,377 |  |
 | [Marathi](docs/results/mr.md) | `mr` |  |  | **95.8%** | 69.1% | 4,268 |  |
 | [Nepali](docs/results/ne.md) | `ne` |  |  | **76.7%** | 44.0% | 2,081 |  |
@@ -210,7 +211,15 @@ Russian is an exact port of [Russian-G2P](https://github.com/maxmelichov/Russian
 with RUAccent's context models distilled into one 1.5M-parameter model.
 
 Hebrew and Yiddish are not part of polyg2p: Hebrew goes through [RenikudPlus](https://github.com/maxmelichov/RenikudPlus) and Yiddish through its own engine. `g2p he` and `g2p yi` exit with a "not supported" error.
-Arabic needs a tagger file for the vowels: `ar-dialect.g2p` in the table below is an optional pack, so the wheel alone reads Arabic poorly.
+
+### Arabic
+
+Arabic is written without most of its vowels. The wheel has a model that restores them for Modern Standard Arabic (`ar`). It also
+serves the dialect codes: `ar-lev` (Levantine), `ar-lb`, `ar-sy`, `ar-jo`, `ar-ps`, `ar-ps-rural`, `ar-eg`, `ar-said`, `ar-gulf`, `ar-najd`, `ar-hijz`, `ar-bh`, `ar-om`,
+`ar-bdw`, `ar-iq`, `ar-ye`, `ar-sd`, `ar-ma`, `ar-dz`, `ar-tn` and `ar-ly`. Their consonants and stress follow the dialect, but their vowels come from the
+standard language: on Levantine speech (SHAMS, development part) 18.4% of characters are wrong. The optional pack `ar-dialect.g2p` was
+trained on dialect text; [docs/arabic.md](docs/arabic.md) has its scores.
+
 Amharic and Tigrinya gemination is not written in the script and is not predicted. An optional word table (below, `docs/results/am.md`) adds the unwritten long consonants for the words it lists.
 
 [docs/benchmarks.md](docs/benchmarks.md) has every table: all gold words,
@@ -341,10 +350,10 @@ Raw text can go straight in:
 | `am-gem.tsv` | hand-marked Amharic gemination lists and Armbruster verb tables (GFF Data Archive), Wiktionary romanisations, CC BY-SA 4.0; heteronym rows from a CC BY 4.0 lexicon | CC BY-SA 4.0 | no | no length marks (`ː`) in Amharic; words not in the table are unchanged |
 | `am-verbs.tsv` | verb rules (root list and templates) learnt from the Armbruster verb tables (GFF Data Archive), CC BY-SA 4.0 | CC BY-SA 4.0 | no | unwritten long consonants in the forms of listed verb roots, for words `am-gem.tsv` does not list; none without the file |
 | `am-suffix.tsv` (`packs/`) | hand-written suffix rules (plural -očč and its clitics, possessive -aččäw / -aččɨn, conjunction -nna, -ñña, -nnät), no third-party data in the file | Apache-2.0 | yes | unwritten long consonants carried by a suffix, for words `am-gem.tsv` does not list; none without the file |
-| `ar-dialect.g2p` | tagger for the vowel marks and the word-dependent consonants of every Arabic code ([docs/arabic.md](docs/arabic.md); attributions in NOTICE) | CC BY-SA 4.0 | no | every Arabic code; without it, `ar-msa.g2p` / `ar-lev.g2p`, or no vowels |
+| `ar-dialect.g2p` | tagger for the vowel marks and the word-dependent consonants of every Arabic code ([docs/arabic.md](docs/arabic.md); attributions in NOTICE) | CC BY-SA 4.0 | no | every Arabic code reads through `ar-msa.g2p` |
 | `ar-lex.tsv` | per-word consonant reflexes for the Arabic dialects (attributions in NOTICE) | CC BY-SA 4.0 | no | the rules' defaults and word lists |
-| `ar-lev.g2p` | older Levantine tagger | GPLv2 / CC BY-SA chain | no (superseded by `ar-dialect.g2p`, not in the pack) | the Levantine codes read through `ar-msa.g2p`, or without vowels if that is missing too |
-| `ar-msa.g2p` | older MSA tagger | GPLv2 / CC BY-SA chain | no (superseded by `ar-dialect.g2p`, not in the pack) | MSA reads through `ar-lev.g2p`, or without vowels |
+| `ar-lev.g2p` | older Levantine tagger | GPLv2 / CC BY-SA chain | no (superseded by `ar-dialect.g2p`, not in the pack) | the Levantine codes read through `ar-msa.g2p` |
+| `ar-msa.g2p` | own training on UN, CC BY, CC0 and public-domain text, vowel marks from CATT (Apache-2.0) | Apache-2.0 | yes | Arabic vowels are not restored |
 
 Rebuild from the public sources in `sources/`:
 
