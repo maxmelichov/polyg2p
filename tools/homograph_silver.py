@@ -59,6 +59,11 @@ READ_PAST_PREV = {"he", "she", "it", "had", "has", "have", "was", "were"}
 READ_BASE_PREV = {"will", "would", "can", "could", "shall", "should", "may", "might", "must", "to", "do", "does", "please", "let's", "didn't", "don't", "doesn't"}
 # slots of recipe A not used for a word because another recipe owns it
 S_WORDS = {"abuses", "analyses", "axes", "confines", "diagnoses", "lives", "uses", "winds"}
+# round 4: the -s forms added after the 162 corpus words (their noun is a plural, their verb a third person)
+R4_START = "address"
+_t = [l.split("\t")[0] for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "en_homograph.tsv"), encoding="utf8") if l.strip() and l[0] != "#"]
+R4_WORDS = set(_t[_t.index(R4_START):]) if R4_START in _t else set()
+S_WORDS |= {w for w in R4_WORDS if w.endswith("s") and not w.endswith("ss")}
 A_SKIP = {("lead", "PAST"), ("read", "PAST"), ("read", "V")}
 
 

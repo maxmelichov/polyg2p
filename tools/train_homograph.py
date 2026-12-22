@@ -152,6 +152,8 @@ def load_gold(corpus, table, split="train"):
     cands = bench.load_wordids(corpus)
     row_of = {}
     for i, (w, r, c, ipa) in enumerate(table):
+        if w not in cands:      # a word of a later round: the corpus has no sentences for it
+            continue
         wid = bench.match(ipa, cands[w])
         assert wid is not None and (w, wid) not in row_of, f"table row {w} {r} does not map to one corpus label"
         row_of[(w, wid)] = i

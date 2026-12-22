@@ -2,7 +2,7 @@
 
 A training / seed / template / pool sentence is an offender when, lower-cased, it equals a held-out sentence (corpus eval
 split, tests/en_homograph_cases*.tsv, tests/en_homograph_dev.tsv) or shares with one a 4-word window that contains a table
-word. Prints counts only; with --filter it writes the kept lines to OUT (one record per line, jsonl / tsv / plain text).
+word. More held-out sentences (plain text, one per line) can be named in EN_HOMOGRAPH_HELDOUT (paths joined by `:`). Prints counts only; with --filter it writes the kept lines to OUT (one record per line, jsonl / tsv / plain text).
 
 usage: homograph_leakcheck.py CORPUS/data IN [--filter OUT] [--kind jsonl|tsv|txt]
 """
@@ -26,10 +26,12 @@ def held_out(corpus):
     for f in glob.glob(os.path.join(corpus, "eval", "*.tsv")):
         for r in list(csv.reader(open(f, encoding="utf8", newline=""), delimiter="\t", quotechar='"'))[1:]:
             sents.append(r[2])
-    for p in ("en_homograph_cases.tsv", "en_homograph_cases2.tsv", "en_homograph_dev.tsv", "en_homograph_dev2.tsv"):
+    for p in ("en_homograph_cases.tsv", "en_homograph_cases2.tsv", "en_homograph_dev.tsv", "en_homograph_dev2.tsv", "en_homograph_dev3.tsv"):
         for l in open(os.path.join(HERE, "..", "tests", p), encoding="utf8"):
             if not l.startswith("#") and l.strip():
                 sents.append(l.split("\t")[0])
+    for p in filter(None, os.environ.get("EN_HOMOGRAPH_HELDOUT", "").split(":")):
+        sents += [l.strip() for l in open(p, encoding="utf8") if l.strip()]
     return sents
 
 

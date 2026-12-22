@@ -1,4 +1,4 @@
-English heteronym model (en_homograph.g2p, round 3): training sources and licences
+English heteronym model (en_homograph.g2p, rounds 3 and 4): training sources and licences
 
 Trainer: tools/train_homograph3.py (bag3 student), tools/homograph_pool.py, homograph_pool_merge.py, homograph_label3.py,
 homograph_agree.py, homograph_policy3.py, homograph_bag3_export.py; polyg2p commit recorded in the PR.
@@ -22,3 +22,13 @@ Labelling models (training time only, never shipped, no output kept except the t
   part-of-speech pairs only.
 
 Not used: Wikipedia text as a pool, OpenSubtitles, wikiHow, news crawls, UD English-EWT (CC BY-SA; selection only), GUM, Stack Exchange.
+
+Round 4 (the add-on network for the appended noun / verb stress pairs)
+- Text: the same files of the same sources as above (Tatoeba, Project Gutenberg, Europarl, Common Voice sentence text, OANC); the round-3
+  training data, gold train split included, was used beside them. Seed frames (tools/homograph_seed_r4.py) are author-written.
+- Labels: spaCy en_core_web_trf 3.7.3 (MIT; roberta-base, trained on OntoNotes 5, ClearNLP conversion, WordNet 3.0) and en_core_web_sm 3.7.1
+  (MIT): the part-of-speech tag of the target word where both agree. Training time only, never shipped. The NLTK averaged perceptron
+  (MIT) was tried as a third vote and not used: its fixed-tag list calls survey, contracts and projects nouns in every sentence.
+- Word choice: CMUdict (BSD) and Webster's Unabridged Dictionary, 1913 (Project Gutenberg 29765, public domain in the US), as evidence
+  for which words have two stresses. The pronunciations in the table are author-written in polyg2p's notation.
+- UD English-EWT (CC BY-SA): selection only, as in round 3.
