@@ -504,6 +504,10 @@ impl Lang {
     /// (read by `ar::arabizi`), `-Arab` is the default script. Codes without a subtag parse as `Lang::parse`.
     pub fn parse_script(s: &str) -> Option<(Lang, bool)> {
         let low = s.to_ascii_lowercase().replace('_', "-");
+        // a rule file may be the reading of one script (`tt-latn`)
+        if let Some(l @ Lang::Rules(_)) = Lang::parse(&low) {
+            return Some((l, false));
+        }
         let parts: Vec<&str> = low.split('-').collect();
         let Some(k) = parts.iter().skip(1).position(|p| matches!(*p, "latn" | "arab")).map(|k| k + 1) else {
             return Lang::parse(s).map(|l| (l, false));
@@ -796,6 +800,21 @@ impl G2p {
             use unicode_normalization::UnicodeNormalization;
             return self.phonemize(&text.nfc().collect::<String>(), lang);
         }
+        // a rule file may rewrite the raw text: characters typed for a letter (Adyghe к1э for кӏэ), `[text]` rules
+        if let Some(e) = lang.rule_file() {
+            let r = e.rules();
+            let text = r.retype(text);
+            // a second script of a language: its spelling is converted and that language reads the text
+            return match r.spelling_target() {
+                Some(l) => self.phonemize(&r.respell(&text), l),
+                None => self.phonemize_text(&text, lang),
+            };
+        }
+        self.phonemize_text(text, lang)
+    }
+
+    /// `phonemize` after the raw-text rules, which run once per text.
+    fn phonemize_text(&self, text: &str, lang: Lang) -> String {
         if text.contains('[') {
             if let Some(out) = self.phonemize_with_tags(text, lang) {
                 return out;
@@ -899,7 +918,7 @@ impl G2p {
             }
             search = 0;
             found = true;
-            let before = self.phonemize(rest[..a].trim(), lang);
+            let before = self.phonemize_text(rest[..a].trim(), lang);
             if !before.is_empty() {
                 parts.push(before);
             }
@@ -914,7 +933,7 @@ impl G2p {
         if !found {
             return None;
         }
-        let after = self.phonemize(rest.trim(), lang);
+        let after = self.phonemize_text(rest.trim(), lang);
         if !after.is_empty() {
             parts.push(after);
         }
@@ -1000,6 +1019,8 @@ impl G2p {
             use unicode_normalization::UnicodeNormalization;
             return self.phonemize_words(&text.nfc().collect::<String>(), lang);
         }
+        let typed = lang.rule_file().map(|e| e.rules().retype(text));
+        let text = typed.as_deref().unwrap_or(text);
         self.plain_outs(text, lang.base(), lang.accent())
             .into_iter()
             .filter(|o| !o.src.is_empty())
@@ -1202,7 +1223,7 @@ impl G2p {
         };
         // Finnish: thousands written with a space, minus signs, km/h (fi.rs)
         let fi_text = if lang == Lang::Fi { Some(fi::prenormalize(text)) } else { None };
-        let toks = text::tokenize_full(fi_text.as_deref().unwrap_or(text), native, lang != Lang::Fi);
+        let toks = text::tokenize_marks(fi_text.as_deref().unwrap_or(text), native, lang != Lang::Fi, lang.rule_file().is_some());
         let mut outs: Vec<Out> = Vec::with_capacity(toks.len());
         let mut words: Vec<String> = Vec::new();
         let mut skip = 0usize;
@@ -1589,7 +1610,16 @@ impl G2p {
                 Lang::Vi => vi::word(&lw),
                 Lang::Ko => ko::word(&lw),
                 Lang::Ja => String::new(),
-                Lang::Rules(i) => ruleset::entry(i).rules().word(&lw),
+                Lang::Rules(i) => {
+                    let r = ruleset::entry(i).rules();
+                    match r.spelling_target() {
+                        Some(l) => {
+                            let w = r.word(lw);
+                            self.read_word(&w, &w, l, outs)
+                        }
+                        None => r.word(&lw),
+                    }
+                }
             }
     }
 
@@ -1658,7 +1688,8 @@ impl G2p {
         }
         // a Latin-script word inside text of a non-Latin-script language (iPhone, KBS): the English engine reads it,
         // and the language's letter names (else English's) spell it when English has nothing
-        if lang.is_non_latin() && is_latin_word(w) && !(matches!(lang, Lang::Uk | Lang::El) && w.chars().count() == 1) {
+        let own = lang.rule_file().is_some_and(|e| e.rules().reads(w));
+        if !own && lang.is_non_latin() && is_latin_word(w) && !(matches!(lang, Lang::Uk | Lang::El) && w.chars().count() == 1) {
             let ph = self.english().word(w, outs);
             let ph = if ph.trim().is_empty() { spell::spell(w, lang).or_else(|| spell::spell(w, Lang::Es)).unwrap_or_default() } else { ph };
             outs.push(Out { ph, punct: String::new(), pause_after: false, src: w.to_lowercase(), cap: w.chars().next().is_some_and(char::is_uppercase) });
@@ -1667,7 +1698,7 @@ impl G2p {
         // a word written wholly in another script that a served language reads (a Cyrillic or Greek name in
         // Latin-script text, Hangul in Hindi text) is read by that language instead of being dropped
         // (a lone letter is a symbol or a label there: 2π, α β γ, γ rays)
-        if let Some(other) = script_lang(w).filter(|&o| o.implemented() && script_of(o) != script_of(lang.base()) && w.chars().filter(|c| c.is_alphabetic()).count() > 1) {
+        if let Some(other) = script_lang(w).filter(|&o| !own && o.implemented() && script_of(o) != script_of(lang.base()) && w.chars().filter(|c| c.is_alphabetic()).count() > 1) {
             {
                 let mut sub = Vec::new();
                 self.push_word(&mut sub, w, other);
@@ -1709,6 +1740,7 @@ impl G2p {
                     // la h, la ñ: lower-case single consonants are letter names in languages with no one-letter words
                     || c.is_lowercase() && !"aeiouyàèìòùáéíóúâêôäöüãõ".contains(c) && matches!(lang, Lang::Es | Lang::It | Lang::De | Lang::Pt | Lang::Fr)
             });
+        let single_letter = single_letter && !lang.rule_file().is_some_and(|e| e.rules().listed(&lw));
         // fr l'ADN, d'EDF, qu'EDF: the elided article, then the acronym's letter names
         if lang == Lang::Fr {
             if let Some((pre, rest)) = w.split_once('\'') {
@@ -1848,6 +1880,8 @@ fn script_of(l: Lang) -> u8 {
             "Mlym" => 14,
             "Sinh" => 15,
             "Arab" => 17,
+            "Hang" => 3,
+            "Jpan" | "Kana" | "Hira" => 16,
             _ => 18,
         },
         _ => 0,
