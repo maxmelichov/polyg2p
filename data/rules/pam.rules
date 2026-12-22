@@ -10,6 +10,7 @@ script = Latn
 gold = pam_latn_broad
 apostrophe = ʼ
 decimal = puntu
+thousands = ,
 minus = minus
 
 [classes]

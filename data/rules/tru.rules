@@ -7,7 +7,6 @@ alias = tru
 script = Syrc
 status = indicative
 decimal = ܢܘܩܙܐ
-thousands = ,
 
 [classes]
 L = ܐ ܒ ܓ ܕ ܗ ܘ ܙ ܚ ܛ ܝ ܟ ܠ ܡ ܢ ܣ ܤ ܥ ܦ ܨ ܩ ܪ ܫ ܬ ܔ

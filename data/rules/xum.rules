@@ -7,6 +7,7 @@
 // of the Latin alphabet mostly for a simple vowel; it is read as written, ei. Numbers are not read.
 name = Umbrian
 script = Latn
+thousands = ,
 status = unmeasured
 
 [classes]

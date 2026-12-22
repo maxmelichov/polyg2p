@@ -10,6 +10,7 @@
 name = Dhivehi
 alias = div dhivehi maldivian dv-mv
 script = Thaa
+thousands = ,
 gold = div_thaa_broad
 
 [classes]

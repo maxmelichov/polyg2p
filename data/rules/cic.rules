@@ -6,6 +6,7 @@
 // syllables (pisali [pɪsəˑlɪ]) is automatic and not written out. Numbers: languagesandnumbers.com.
 name = Chickasaw
 script = Latn
+thousands = ,
 gold = cic_latn_broad
 apostrophe = ʼ
 

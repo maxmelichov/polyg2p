@@ -10,6 +10,7 @@ alias = bhojpuri bho-in
 script = Deva
 status = unmeasured
 decimal = दशमलव
+thousands = ,
 minus = ऋण
 
 [classes]

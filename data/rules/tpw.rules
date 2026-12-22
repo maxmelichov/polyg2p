@@ -7,6 +7,7 @@
 name = Old Tupi
 alias = tpn tupi
 script = Latn
+thousands = ,
 gold = tpw_latn_broad tpw_latn_narrow
 apostrophe = ʼ
 

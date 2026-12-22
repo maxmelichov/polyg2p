@@ -6,6 +6,7 @@
 name = Miskito
 alias = miskitu
 script = Latn
+thousands = ,
 gold = miq_wikt
 status = indicative
 apostrophe = ʼ

@@ -10,7 +10,6 @@ script = Latn
 decimal = liphuzu
 minus = susa
 range = kuya ku
-thousands = ,
 unit_first = yes
 
 [classes]

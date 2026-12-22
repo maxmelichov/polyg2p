@@ -10,6 +10,7 @@ gold = wikt_ami
 status = indicative
 apostrophe = ʼ always
 decimal = tin
+thousands = ,
 minus = caay
 
 [classes]

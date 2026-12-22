@@ -9,6 +9,7 @@ script = Latn
 gold = mri_latn_broad
 apostrophe = ʼ
 decimal = ira
+thousands = ,
 minus = tango
 
 [classes]

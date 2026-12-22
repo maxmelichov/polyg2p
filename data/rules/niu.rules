@@ -9,6 +9,7 @@ gold = wikt_niu
 status = indicative
 apostrophe = ʼ
 decimal = poini
+thousands = ,
 minus = toʼo
 
 [classes]

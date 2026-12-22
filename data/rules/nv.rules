@@ -7,6 +7,7 @@
 name = Navajo
 alias = nav
 script = Latn
+thousands = ,
 gold = nav_latn_broad
 apostrophe = ʼ
 typed = 7:ʔ

@@ -6,6 +6,7 @@
 name = Isthmus Nahuatl (Mecayapan)
 alias = nhk nhp
 script = Latn
+thousands = ,
 gold = nhx_latn_broad
 status = indicative
 apostrophe = ʼ

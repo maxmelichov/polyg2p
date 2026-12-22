@@ -701,6 +701,8 @@ impl Rules {
         let (mut range, mut times) = ("", "");
         let mut units: Vec<&'static str> = Vec::new();
         let mut num_from = None;
+        // (a file's own line is read before the one of the file it includes)
+        let mut thousands = None;
         for (k, lines) in files.iter().enumerate() {
             let included = k > 0;
             let mut sec = "";
@@ -721,7 +723,7 @@ impl Rules {
                                 "name" | "alias" | "script" | "include" | "iso" | "status" | "gold" => {}
                                 "decimal" => p.r.decimal = if included && !p.r.decimal.is_empty() { p.r.decimal } else { v },
                                 "minus" => p.r.minus = p.r.minus.filter(|_| included).or(Some(v)),
-                                "thousands" => p.r.comma_thousands = v == ",",
+                                "thousands" => p.r.comma_thousands = *thousands.get_or_insert(v == ","),
                                 "ties" => p.r.keep_ties = v == "yes",
                                 "typed" => {
                                     for t in v.split_whitespace() {

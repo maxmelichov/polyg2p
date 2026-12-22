@@ -7,6 +7,7 @@
 // Numbers are not read.
 name = Sogdian
 script = Latn
+thousands = ,
 status = unmeasured
 
 [classes]

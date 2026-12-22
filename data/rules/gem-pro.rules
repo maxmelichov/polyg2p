@@ -8,6 +8,7 @@
 name = Proto-Germanic
 alias = gem gmc-pro
 script = Latn
+thousands = ,
 gold = wikt_gem-pro
 
 [classes]

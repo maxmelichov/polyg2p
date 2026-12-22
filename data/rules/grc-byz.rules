@@ -5,6 +5,7 @@
 name = Byzantine Greek (10th century)
 alias = grc-x-byzant grc-byzantine
 script = Grek
+thousands = ,
 include = grc
 
 [pre]

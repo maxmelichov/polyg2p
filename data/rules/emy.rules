@@ -8,6 +8,7 @@
 // sign is not read twice (AJAW-wa ʔaxˈaw); vowel length from unlike vowels (ba-ki) is not worked out. Numbers are not read.
 name = Classic Maya
 script = Latn
+thousands = ,
 status = unmeasured
 apostrophe = ʼ always
 

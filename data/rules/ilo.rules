@@ -8,6 +8,7 @@ script = Latn
 gold = ilo_latn_broad
 apostrophe = ʼ
 decimal = punto
+thousands = ,
 minus = minus
 
 [classes]

@@ -10,6 +10,7 @@
 name = S'gaw Karen
 alias = sgaw kar
 script = Mymr
+thousands = ,
 gold = ksw_mymr_broad
 status = indicative
 

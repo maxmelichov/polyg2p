@@ -11,6 +11,7 @@ gold = wikt_pau
 status = indicative
 apostrophe = ʼ
 decimal = boint
+thousands = ,
 minus = moins
 
 [classes]

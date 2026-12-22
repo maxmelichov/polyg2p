@@ -7,6 +7,7 @@
 name = Mi'kmaq
 alias = micmac
 script = Latn
+thousands = ,
 gold = mic_latn_broad mic_latn_narrow
 status = indicative
 apostrophe = ʼ

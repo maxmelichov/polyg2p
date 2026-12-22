@@ -7,6 +7,7 @@
 // of z (ts at the end and after n, dz elsewhere here). Numbers are not read: no page with the whole series was opened.
 name = Dalmatian (Vegliote)
 script = Latn
+thousands = ,
 gold = dlm_latn_broad wikt_dlm
 status = indicative
 

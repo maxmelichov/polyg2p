@@ -9,6 +9,7 @@ status = indicative
 script = Latn
 gold = mfe_latn_broad mfe_latn_narrow
 decimal = virgil
+thousands = ,
 minus = mwins
 
 [classes]

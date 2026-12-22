@@ -11,6 +11,7 @@ alias = asm as-in
 script = Beng
 gold = asm_beng_broad
 decimal = দশমিক
+thousands = ,
 minus = ঋণাত্মক
 
 [classes]

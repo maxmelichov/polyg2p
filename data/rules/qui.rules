@@ -7,6 +7,7 @@
 // No gold exists and no list of number words was found, so there is no [num]. Not checked by a speaker.
 name = Quileute
 script = Latn
+thousands = ,
 status = unmeasured
 apostrophe = ʼ
 typed = 7:ʔ

@@ -7,6 +7,7 @@
 name = Sindarin
 alias = sindarin
 script = Latn
+thousands = ,
 status = unmeasured
 
 [classes]

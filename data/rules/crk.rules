@@ -10,6 +10,7 @@
 name = Plains Cree
 alias = cr cre cwd csw crm
 script = Latn
+thousands = ,
 gold = crk_latn_narrow
 status = indicative
 apostrophe = ʼ

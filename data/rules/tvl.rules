@@ -8,6 +8,7 @@ gold = wikt_tvl
 status = indicative
 apostrophe = ʼ
 decimal = poini
+thousands = ,
 minus = toese
 
 [classes]

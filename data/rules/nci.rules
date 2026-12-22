@@ -9,6 +9,7 @@
 name = Classical Nahuatl
 alias = nah azc nah-classical
 script = Latn
+thousands = ,
 gold = nci_latn_broad nci_latn_narrow
 apostrophe = ʼ
 minus = menos

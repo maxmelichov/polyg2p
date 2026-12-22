@@ -6,6 +6,7 @@
 name = Inuktitut
 alias = ike iu-cans iu-latn
 script = Latn
+thousands = ,
 status = indicative
 gold = wikt_iu
 

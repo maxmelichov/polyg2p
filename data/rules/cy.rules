@@ -8,6 +8,7 @@ alias = cym wel cy-gb cy-north
 script = Latn
 gold = cym_latn_nw_broad
 decimal = pwynt
+thousands = ,
 minus = minws
 
 [classes]

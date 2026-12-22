@@ -12,6 +12,7 @@
 // 百 千 萬 億 ( https://en.wiktionary.org/wiki/一 and so on).
 name = Middle Korean
 script = Hang
+thousands = ,
 jamo = yes
 gold = okm_hang_broad wikt_okm
 

@@ -12,6 +12,7 @@
 name = Middle Dutch
 alias = middle-dutch
 script = Latn
+thousands = ,
 gold = dum_latn_broad wikt_dum
 status = indicative
 minus = min

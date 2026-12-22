@@ -5,6 +5,7 @@
 name = Welsh (South)
 alias = cy-sw
 script = Latn
+thousands = ,
 gold = cym_latn_sw_broad
 include = cy
 

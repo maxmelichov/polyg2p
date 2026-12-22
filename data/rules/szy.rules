@@ -8,6 +8,7 @@ script = Latn
 gold = wikt_szy
 apostrophe = ʼ always
 decimal = tin
+thousands = ,
 minus = tagi
 
 [classes]

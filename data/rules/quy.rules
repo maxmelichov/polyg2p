@@ -11,6 +11,7 @@ script = Latn
 apostrophe = ʼ
 status = indicative
 decimal = koma
+thousands = ,
 minus = minusu
 
 [classes]

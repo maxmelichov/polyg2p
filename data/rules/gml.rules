@@ -9,6 +9,7 @@
 name = Middle Low German
 alias = middle-low-german
 script = Latn
+thousands = ,
 gold = gml_latn_broad wikt_gml
 status = indicative
 minus = min

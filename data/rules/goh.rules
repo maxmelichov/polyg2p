@@ -14,6 +14,7 @@
 name = Old High German
 alias = old-high-german
 script = Latn
+thousands = ,
 gold = goh_latn_broad wikt_goh
 minus = min
 

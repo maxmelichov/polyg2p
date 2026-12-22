@@ -6,6 +6,7 @@
 // marked. Neither page says where the stress is: none is written. Numbers are not read.
 name = Gandhari
 script = Latn
+thousands = ,
 status = unmeasured
 
 [pre]

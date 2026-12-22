@@ -8,6 +8,7 @@ alias = kas ks-arab
 script = Arab
 gold = kas_arab_broad
 decimal = اعشاریہ
+thousands = ,
 minus = منفی
 
 [classes]

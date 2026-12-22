@@ -12,6 +12,7 @@
 name = Old Saxon
 alias = old-saxon
 script = Latn
+thousands = ,
 gold = osx_latn_broad wikt_osx
 minus = min
 

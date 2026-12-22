@@ -8,6 +8,7 @@
 name = Dakota
 alias = dakota
 script = Latn
+thousands = ,
 include = lkt
 status = indicative
 apostrophe = ʼ

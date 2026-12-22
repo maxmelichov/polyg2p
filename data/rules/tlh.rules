@@ -6,6 +6,7 @@
 name = Klingon
 alias = klingon
 script = Latn
+thousands = ,
 status = unmeasured
 apostrophe = ʼ always
 

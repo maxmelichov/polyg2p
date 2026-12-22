@@ -6,6 +6,7 @@
 name = Isthmus Zapotec
 alias = zap diidxaza zapotec
 script = Latn
+thousands = ,
 gold = zai_wikt
 status = indicative
 apostrophe = ʼ

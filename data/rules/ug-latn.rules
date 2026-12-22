@@ -6,6 +6,7 @@ script = Latn
 status = unmeasured
 include = ug
 decimal = pütün
+thousands = ,
 minus = minus
 
 [pre]

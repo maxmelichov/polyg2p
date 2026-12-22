@@ -6,6 +6,7 @@
 name = Lisu
 alias = lis-lisu
 script = Lisu
+thousands = ,
 status = unmeasured
 
 [classes]

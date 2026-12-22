@@ -6,6 +6,7 @@
 // Stress: as in hit, on the first long vowel, else the first syllable (an assumption). Numbers are not read.
 name = Luwian
 script = Latn
+thousands = ,
 include = hit
 status = unmeasured
 

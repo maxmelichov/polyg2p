@@ -11,6 +11,7 @@ script = Deva
 gold = mai_deva_narrow
 status = indicative
 decimal = दशमलव
+thousands = ,
 minus = ऋण
 
 [classes]

@@ -8,6 +8,7 @@
 name = Polabian
 alias = pox-de
 script = Latn
+thousands = ,
 status = indicative
 gold = pox_latn_broad
 

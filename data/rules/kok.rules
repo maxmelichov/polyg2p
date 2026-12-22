@@ -10,6 +10,7 @@ alias = gom knn kok-in konkani
 script = Deva
 gold = kok_deva_narrow
 decimal = दशांश
+thousands = ,
 minus = उणे
 
 [classes]

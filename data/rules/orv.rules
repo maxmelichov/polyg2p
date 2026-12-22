@@ -8,6 +8,7 @@
 name = Old East Slavic
 alias = orv-ru
 script = Cyrl
+thousands = ,
 gold = orv_cyrl_broad
 
 [classes]

@@ -8,6 +8,7 @@
 // Numbers: the sexagesimal system of the same page (g̃eš₂ 60, g̃eš₂-u 600, šar₂ 3600), the smaller unit after the larger one.
 name = Sumerian
 script = Latn
+thousands = ,
 status = unmeasured
 
 [text]

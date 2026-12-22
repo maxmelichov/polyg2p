@@ -12,6 +12,7 @@ script = Latn
 gold = lad_latn_broad wikt_lad
 status = indicative
 decimal = koma
+thousands = ,
 minus = menos
 
 [classes]

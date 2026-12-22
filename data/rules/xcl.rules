@@ -9,6 +9,7 @@
 name = Classical Armenian
 alias = hy-classical grabar
 script = Armn
+thousands = ,
 status = unmeasured
 
 [classes]

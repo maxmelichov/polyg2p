@@ -12,6 +12,7 @@ alias = magahi mag-in
 script = Deva
 status = unmeasured
 decimal = दशमलव
+thousands = ,
 minus = ऋण
 
 [classes]

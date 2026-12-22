@@ -11,6 +11,7 @@ script = Latn
 gold = gla_latn_broad
 status = indicative
 decimal = puing
+thousands = ,
 minus = mionas
 
 [classes]

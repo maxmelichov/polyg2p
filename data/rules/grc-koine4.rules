@@ -6,6 +6,7 @@
 name = Koine Greek (4th century)
 alias = grc-koi4 grc-x-koine4
 script = Grek
+thousands = ,
 include = grc
 
 [pre]

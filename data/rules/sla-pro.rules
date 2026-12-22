@@ -6,6 +6,7 @@
 name = Proto-Slavic
 alias = sla
 script = Latn
+thousands = ,
 status = unmeasured
 
 [text]

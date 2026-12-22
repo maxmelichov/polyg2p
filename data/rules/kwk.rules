@@ -6,6 +6,7 @@
 name = Kwak'wala
 alias = kwakiutl kwakwala
 script = Latn
+thousands = ,
 gold = kwk_latn_broad
 status = indicative
 apostrophe = ʼ always

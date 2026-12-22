@@ -6,6 +6,7 @@
 name = Limbu
 alias = lif-limb
 script = Limb
+thousands = ,
 gold = lif_limb_broad
 status = indicative
 

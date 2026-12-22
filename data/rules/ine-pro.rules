@@ -9,6 +9,7 @@
 name = Proto-Indo-European
 alias = ine
 script = Latn
+thousands = ,
 status = unmeasured
 
 [text]

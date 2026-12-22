@@ -9,6 +9,7 @@ gold = ton_latn_broad
 status = indicative
 apostrophe = ʻ
 decimal = poini
+thousands = ,
 minus = toʻo
 
 [classes]

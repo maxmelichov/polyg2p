@@ -11,6 +11,7 @@ alias = sylheti syl-sylo
 script = Sylo
 gold = syl_sylo_broad
 decimal = ꠖꠡꠝꠤꠇ
+thousands = ,
 minus = ꠞꠤꠘ
 
 [classes]

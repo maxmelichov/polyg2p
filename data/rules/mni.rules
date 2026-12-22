@@ -10,6 +10,7 @@
 name = Meitei
 alias = mni-mtei mni-in manipuri meithei
 script = Mtei
+thousands = ,
 
 [classes]
 C = ꯀ ꯁ ꯂ ꯃ ꯄ ꯅ ꯆ ꯇ ꯈ ꯉ ꯊ ꯋ ꯌ ꯍ ꯐ ꯒ ꯓ ꯔ ꯕ ꯖ ꯗ ꯘ ꯙ ꯚ

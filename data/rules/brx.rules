@@ -9,6 +9,7 @@
 name = Bodo
 alias = brx-in boro bodo
 script = Deva
+thousands = ,
 status = unmeasured
 apostrophe = ʼ
 

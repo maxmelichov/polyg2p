@@ -12,6 +12,7 @@ alias = san sa-in
 script = Deva
 gold = san_deva_broad
 decimal = दशमलव
+thousands = ,
 minus = ऋण
 
 [classes]

@@ -10,6 +10,7 @@ script = Cher
 gold = chr_cher_broad
 status = indicative
 decimal = ᎪᏍᏓᏱ
+thousands = ,
 
 [classes]
 V = a e i o u ə̃

@@ -3,6 +3,7 @@
 name = Blin
 alias = bilen byn-er
 script = Latn
+thousands = ,
 gold = wikt_byn
 status = indicative
 

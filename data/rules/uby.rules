@@ -8,6 +8,7 @@
 name = Ubykh
 alias = ubyx uby-tr
 script = Cyrl
+thousands = ,
 gold = uby_cyrl_narrow
 apostrophe = ʼ
 

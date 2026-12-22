@@ -9,6 +9,7 @@ gold = mdh_latn_broad
 status = indicative
 apostrophe = ʼ
 decimal = puntu
+thousands = ,
 minus = minus
 
 [classes]

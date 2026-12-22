@@ -9,6 +9,7 @@ alias = sorani ku-arab ku-iq ku-ir
 script = Arab
 gold = ckb_arab_broad
 decimal = پۆینت
+thousands = ,
 minus = سالب
 
 [classes]

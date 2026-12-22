@@ -5,6 +5,7 @@
 name = Slavey
 alias = slavey den scs
 script = Latn
+thousands = ,
 gold = xsl_latn_narrow
 status = indicative
 apostrophe = ʼ

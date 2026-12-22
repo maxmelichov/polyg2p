@@ -9,6 +9,7 @@ script = Latn
 gold = haw_latn_broad
 apostrophe = ʻ
 decimal = kiko
+thousands = ,
 minus = hoʻemi
 
 [classes]

@@ -25,7 +25,7 @@ uv run tools/eval_rules.py eu --pairs 25 --show 40 --espeak eu
 **Header** (`key = value` before the first section): `name`, `alias` (space separated codes: ISO 639-3 and others),
 `script` (ISO 15924; Latin words in a text of another script go to the English engine), `gold` (WikiPron files for the
 evaluation), `decimal` (word for the decimal separator), `minus`, `thousands = ,` (when 1,000 is a thousand; default
-`.`), `dotless_i = yes` (I → ı, İ → i), `typed = 1:ӏ |:ӏ` (characters people
+`.`; set by `tools/number_separators.py`, see `docs/number-separators.md`), `dotless_i = yes` (I → ı, İ → i), `typed = 1:ӏ |:ӏ` (characters people
 type for a letter: replaced next to a letter when no digit is beside them, before numbers are read. к1э is кӏэ, `21-рэ`
 keeps its number), `apostrophe = ʻ` (every kind of quote mark next to a letter is this letter, except a pair around a
 word or phrase; `ʼ always`: also in such a pair), `spelling_of = az` (a second script of a

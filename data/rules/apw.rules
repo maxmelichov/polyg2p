@@ -5,6 +5,7 @@
 // read digit by digit): no checked list of the compound forms.
 name = Western Apache
 script = Latn
+thousands = ,
 include = nv
 gold = apw_latn_narrow
 status = indicative

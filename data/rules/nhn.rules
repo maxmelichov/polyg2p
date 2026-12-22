@@ -5,6 +5,7 @@
 name = Central Nahuatl
 alias = ngu ncx nhm nhe nhw nch
 script = Latn
+thousands = ,
 include = nci
 gold = nhn_latn_broad
 status = indicative

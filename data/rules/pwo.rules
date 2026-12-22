@@ -6,6 +6,7 @@
 name = Pwo Karen
 alias = pwo-western
 script = Mymr
+thousands = ,
 gold = pwo_mymr_broad
 status = indicative
 

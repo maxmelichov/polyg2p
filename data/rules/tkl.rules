@@ -10,6 +10,7 @@ gold = tkl_latn_narrow
 status = indicative
 apostrophe = ʼ
 decimal = poini
+thousands = ,
 minus = tōʼehe
 
 [classes]

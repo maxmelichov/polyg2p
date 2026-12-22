@@ -10,6 +10,7 @@
 name = Gothic
 alias = goth
 script = Latn
+thousands = ,
 gold = got_goth_broad got_goth_narrow
 minus = mins
 

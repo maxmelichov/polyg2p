@@ -6,6 +6,7 @@
 // languages. The letters θ φ χ x of the table below are not native, they are read in case an edition has them. Numbers are not read.
 name = Oscan
 script = Latn
+thousands = ,
 status = unmeasured
 
 [classes]

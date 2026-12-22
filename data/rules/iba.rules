@@ -8,6 +8,7 @@ script = Latn
 gold = iba_latn_broad
 apostrophe = ʼ
 decimal = titik
+thousands = ,
 minus = tulak
 
 [classes]

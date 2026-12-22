@@ -4,6 +4,7 @@
 name = Hamer
 alias = hamar amf-et
 script = Latn
+thousands = ,
 gold = wikt_amf
 
 [classes]

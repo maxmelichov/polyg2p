@@ -9,6 +9,7 @@
 // spelling has been taken for stress, but not always marked it). Numbers are not read.
 name = Hittite
 script = Latn
+thousands = ,
 status = unmeasured
 
 [text]

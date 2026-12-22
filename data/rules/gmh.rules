@@ -12,6 +12,7 @@
 name = Middle High German
 alias = middle-high-german
 script = Latn
+thousands = ,
 gold = gmh_latn_broad wikt_gmh
 minus = minner
 

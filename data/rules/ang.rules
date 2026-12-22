@@ -14,6 +14,7 @@ alias = oe anglo-saxon
 script = Latn
 gold = ang_latn_narrow
 decimal = prica
+thousands = ,
 minus = læs
 
 [classes]

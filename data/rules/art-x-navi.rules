@@ -6,6 +6,7 @@
 name = Na'vi
 alias = navi
 script = Latn
+thousands = ,
 status = unmeasured
 apostrophe = ʼ always
 

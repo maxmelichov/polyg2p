@@ -5,6 +5,7 @@
 name = Nupe
 alias = nup-ng
 script = Latn
+thousands = ,
 gold = nup_latn_broad
 
 [classes]

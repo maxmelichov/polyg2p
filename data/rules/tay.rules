@@ -6,6 +6,7 @@
 name = Atayal
 alias = tayal tay-tw
 script = Latn
+thousands = ,
 gold = wikt_tay
 status = indicative
 apostrophe = ʼ always

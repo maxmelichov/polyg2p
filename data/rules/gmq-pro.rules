@@ -7,6 +7,7 @@
 // Runes do not show vowel length: vowels are short unless written ā ē ī ō ū. Numbers are not read. For the later runes see non-runr.
 name = Proto-Norse
 script = Latn
+thousands = ,
 status = unmeasured
 
 [classes]

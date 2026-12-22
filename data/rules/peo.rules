@@ -9,6 +9,7 @@
 // after the same two sources and general knowledge); others are read sign by sign. Numbers are not read.
 name = Old Persian
 script = Latn
+thousands = ,
 status = unmeasured
 
 [text]

@@ -9,6 +9,7 @@
 name = Kurtöp
 alias = kurtop
 script = Tibt
+thousands = ,
 gold = xkz_tibt_narrow
 status = indicative
 

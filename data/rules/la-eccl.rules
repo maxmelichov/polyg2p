@@ -14,6 +14,7 @@ alias = lat-eccl la-va la-x-eccl
 script = Latn
 gold = lat_latn_eccl_narrow
 decimal = comma
+thousands = ,
 minus = minus
 
 [classes]

@@ -8,6 +8,7 @@ alias = lojban
 script = Latn
 status = unmeasured
 decimal = pi
+thousands = ,
 minus = niʼu
 apostrophe = ʼ
 

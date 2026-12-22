@@ -4,6 +4,7 @@
 // Sources: Wikipedia "Aleut language" (after Bergsland); Chan, Numeral Systems (O. Mudrak, 1991; number words).
 name = Aleut
 script = Latn
+thousands = ,
 gold = ale_latn_broad
 status = indicative
 

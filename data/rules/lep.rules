@@ -6,6 +6,7 @@
 name = Lepcha
 alias = rong
 script = Lepc
+thousands = ,
 status = unmeasured
 
 [classes]

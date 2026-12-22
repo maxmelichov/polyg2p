@@ -11,6 +11,7 @@
 name = Old Norse (Younger Futhark)
 alias = non-x-runic
 script = Latn
+thousands = ,
 status = unmeasured
 
 [classes]

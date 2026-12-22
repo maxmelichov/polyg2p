@@ -7,6 +7,7 @@
 // attested (1 to 10, round tens, 100, 1000); others are read digit by digit.
 name = Osage
 script = Latn
+thousands = ,
 gold = osa_wikt
 status = indicative
 apostrophe = ʼ

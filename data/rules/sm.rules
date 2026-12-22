@@ -9,6 +9,7 @@ gold = wikt_sm
 status = indicative
 apostrophe = ʻ
 decimal = pine
+thousands = ,
 minus = tōʻese
 
 [classes]

@@ -10,6 +10,7 @@ script = Latn
 gold = ceb_latn_broad
 apostrophe = ʼ
 decimal = punto
+thousands = ,
 minus = minus
 
 [classes]

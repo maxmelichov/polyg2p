@@ -4,6 +4,7 @@
 // rule of Tocharian B may not hold for A: no stress is written. Numbers are not read.
 name = Tocharian A
 script = Latn
+thousands = ,
 status = unmeasured
 
 [text]

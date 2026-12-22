@@ -4,6 +4,7 @@
 name = Edo
 alias = bini bin-ng
 script = Latn
+thousands = ,
 gold = wikt_bin
 status = indicative
 

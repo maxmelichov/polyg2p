@@ -13,6 +13,7 @@ alias = spa-old
 script = Latn
 gold = osp_latn_broad
 decimal = coma
+thousands = ,
 minus = menos
 
 [classes]

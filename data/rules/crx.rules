@@ -8,6 +8,7 @@
 name = Carrier
 alias = caf dakelh
 script = Latn
+thousands = ,
 gold = crx_cans_broad
 status = indicative
 apostrophe = ʼ

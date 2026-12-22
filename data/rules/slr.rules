@@ -7,6 +7,7 @@
 name = Salar
 alias = salar slr-latn
 script = Latn
+thousands = ,
 gold = slr_latn_broad slr_latn_narrow
 
 [classes]

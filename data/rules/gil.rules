@@ -9,6 +9,7 @@ gold = wikt_gil
 status = indicative
 apostrophe = ʼ
 decimal = boini
+thousands = ,
 minus = keke
 
 [classes]

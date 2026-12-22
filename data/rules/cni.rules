@@ -7,6 +7,7 @@
 name = Asháninka
 alias = ashaninka campa
 script = Latn
+thousands = ,
 status = unmeasured
 apostrophe = ʼ
 

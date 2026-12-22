@@ -13,6 +13,7 @@ alias = me-en
 script = Latn
 gold = enm_latn_broad
 decimal = poynt
+thousands = ,
 minus = lasse
 
 [classes]

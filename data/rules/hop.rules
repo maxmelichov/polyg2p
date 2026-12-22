@@ -7,6 +7,7 @@
 // languagesandnumbers.com, up to 100; larger numbers digit by digit.
 name = Hopi
 script = Latn
+thousands = ,
 gold = hop_wikt
 status = indicative
 apostrophe = ʼ

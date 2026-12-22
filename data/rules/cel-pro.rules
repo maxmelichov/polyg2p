@@ -6,6 +6,7 @@
 name = Proto-Celtic
 alias = cel
 script = Latn
+thousands = ,
 status = unmeasured
 
 [text]

@@ -8,6 +8,7 @@ gold = wikt_pwn
 status = indicative
 apostrophe = ʼ always
 decimal = tin
+thousands = ,
 minus = neka
 
 [classes]

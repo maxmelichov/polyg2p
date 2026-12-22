@@ -12,6 +12,7 @@ status = indicative
 apostrophe = ʼ
 typed = 7:ʔ
 decimal = punto
+thousands = ,
 minus = menos
 
 [classes]

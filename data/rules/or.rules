@@ -10,6 +10,7 @@ name = Odia
 alias = ori ory or-in oriya
 script = Orya
 decimal = ଦଶମିକ
+thousands = ,
 minus = ଋଣ
 
 [classes]

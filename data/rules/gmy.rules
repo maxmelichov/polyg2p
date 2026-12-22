@@ -7,6 +7,7 @@
 // pu₂ pʰu, ra₂ rja. Numbers are written with signs for units, tens, hundreds and are not read. Below the usual bar: indicative only.
 name = Mycenaean Greek
 script = Latn
+thousands = ,
 gold = wikt_gmy
 status = indicative
 

@@ -8,6 +8,7 @@
 // teens, akucha after tens and hundreds, tahlepa sipokni 1000. From 1,000,000 on the digits are read.
 name = Choctaw
 script = Latn
+thousands = ,
 include = cic
 gold = cho_latn_broad
 status = indicative

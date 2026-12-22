@@ -7,6 +7,7 @@
 name = Mohawk
 alias = kanienkeha
 script = Latn
+thousands = ,
 include = one
 status = indicative
 apostrophe = ʼ

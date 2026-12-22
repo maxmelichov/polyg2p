@@ -11,6 +11,7 @@ script = Latn
 gold = gle_latn_broad
 status = indicative
 decimal = pointe
+thousands = ,
 minus = míneas
 
 [classes]

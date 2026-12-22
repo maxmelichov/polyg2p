@@ -4,6 +4,7 @@
 name = Sidaama
 alias = sidamo sid-et
 script = Latn
+thousands = ,
 gold = sid_latn_broad
 
 [classes]

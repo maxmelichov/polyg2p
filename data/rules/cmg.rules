@@ -8,6 +8,7 @@
 // Letters of the script: also https://en.wikipedia.org/wiki/Mongolian_script . Numbers: §194.
 name = Classical Mongolian
 script = Latn
+thousands = ,
 status = unmeasured
 
 [text]

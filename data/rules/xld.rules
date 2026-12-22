@@ -6,6 +6,7 @@
 // marked (an assumption). Not covered: his rule that enclitics and prefixes have no stress. Numbers are not read.
 name = Lydian
 script = Latn
+thousands = ,
 status = unmeasured
 
 [pre]

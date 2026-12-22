@@ -8,6 +8,7 @@
 name = Avestan
 alias = ave
 script = Latn
+thousands = ,
 gold = wikt_ae  // without its Devanagari rows
 status = indicative
 

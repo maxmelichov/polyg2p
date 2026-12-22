@@ -54,3 +54,25 @@ fn mongolian_attributive_before_a_noun() {
         ("128-хан килобайт", "зуун хорин найм хан килобайт"),
     ]);
 }
+
+/// docs/number-separators.md says what the rule files do: one comma groups where the table says comma.
+#[test]
+fn separators_follow_the_table() {
+    let g = G2p::new(None);
+    let table = include_str!("../docs/number-separators.md");
+    let mut n = 0;
+    for row in table.lines().filter(|l| l.starts_with("| ") && !l.starts_with("| code")) {
+        let c: Vec<&str> = row.split('|').map(str::trim).collect();
+        let l = Lang::parse(c[1]).unwrap_or_else(|| panic!("{row}"));
+        let e = l.rule_file().unwrap();
+        assert_eq!(e.rules().comma_thousands, c[3] == "comma", "{row}");
+        n += 1;
+        if e.rules().has_numbers() {
+            let (own, other) = if c[3] == "comma" { ("1,250", "1.250") } else { ("1.250", "1,250") };
+            assert_eq!(g.phonemize(own, l), g.phonemize("1250", l), "{row}");
+            assert!(g.phonemize(other, l) != g.phonemize("1250", l) || e.rules().decimal.is_empty(), "{row}");
+        }
+    }
+    let listed = polyg2p::ruleset::all().iter().filter(|e| e.rules().spelling_of.is_none()).count();
+    assert_eq!(n, listed, "run tools/number_separators.py");
+}

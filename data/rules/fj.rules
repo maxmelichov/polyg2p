@@ -9,6 +9,7 @@ gold = wikt_fj
 status = indicative
 apostrophe = ʼ
 decimal = pointe
+thousands = ,
 minus = kautani
 
 [classes]

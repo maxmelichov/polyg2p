@@ -9,6 +9,7 @@
 name = Ojibwe
 alias = oji ojg ciw ojw ojs ojb otw
 script = Latn
+thousands = ,
 gold = oji_latn_broad
 status = indicative
 apostrophe = ʼ

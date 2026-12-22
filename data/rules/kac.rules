@@ -7,6 +7,7 @@
 name = Jingpho
 alias = jingpho kachin
 script = Latn
+thousands = ,
 status = unmeasured
 
 [classes]

@@ -10,6 +10,7 @@ gold = wikt_pon
 status = indicative
 apostrophe = ʼ
 decimal = poaint
+thousands = ,
 minus = mainus
 
 [classes]

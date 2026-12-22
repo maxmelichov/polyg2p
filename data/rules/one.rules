@@ -8,6 +8,7 @@
 // digits are read.
 name = Oneida
 script = Latn
+thousands = ,
 status = unmeasured
 apostrophe = ʼ
 

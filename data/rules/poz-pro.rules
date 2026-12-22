@@ -5,6 +5,7 @@
 name = Proto-Malayo-Polynesian
 alias = pmp poz
 script = Latn
+thousands = ,
 gold = wikt_poz-pro
 
 [text]

@@ -6,6 +6,7 @@
 // for the numbers are known only in part ( https://en.wikipedia.org/wiki/Etruscan_numerals ).
 name = Etruscan
 script = Latn
+thousands = ,
 gold = ett_ital_broad wikt_ett
 
 [classes]

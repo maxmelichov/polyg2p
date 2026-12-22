@@ -8,6 +8,7 @@
 name = Old Polish
 alias = opl pl-old
 script = Latn
+thousands = ,
 gold = wikt_zlw-opl
 
 [classes]

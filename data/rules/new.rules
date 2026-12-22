@@ -12,6 +12,7 @@ alias = nwr newari nepal-bhasa
 script = Deva
 gold = new_deva_narrow
 decimal = दशमलव
+thousands = ,
 minus = ऋणात्मक
 
 [classes]

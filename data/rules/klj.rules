@@ -6,6 +6,7 @@
 name = Khalaj
 alias = xalaj khalaj klj-latn
 script = Latn
+thousands = ,
 gold = wikt_klj
 dotless_i = yes
 

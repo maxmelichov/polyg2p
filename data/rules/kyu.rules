@@ -5,6 +5,7 @@
 name = Kayah
 alias = eky kayah-li
 script = Kali
+thousands = ,
 gold = kyu_kali_broad
 status = indicative
 

@@ -13,6 +13,7 @@ script = Deva
 status = unmeasured
 apostrophe = ʼ
 decimal = दशमलव
+thousands = ,
 minus = ऋण
 
 [classes]

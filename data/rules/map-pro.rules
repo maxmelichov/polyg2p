@@ -6,6 +6,7 @@
 name = Proto-Austronesian
 alias = map
 script = Latn
+thousands = ,
 gold = wikt_map-pro
 status = indicative
 

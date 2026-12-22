@@ -7,6 +7,7 @@
 // languagesandnumbers.com, published to 999; thousands are counted in hundreds here.
 name = Tlingit
 script = Latn
+thousands = ,
 gold = tli_wikt
 status = indicative
 apostrophe = ʼ

@@ -9,6 +9,7 @@ alias = que quz qve quh cuz qu-pe qu-bo
 script = Latn
 status = indicative
 decimal = koma
+thousands = ,
 minus = minusu
 include = quy
 

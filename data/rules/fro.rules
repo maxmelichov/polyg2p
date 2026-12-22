@@ -11,6 +11,7 @@ name = Old French
 alias = fro-fr
 status = indicative
 script = Latn
+thousands = ,
 gold = fro_latn_broad
 minus = meins
 

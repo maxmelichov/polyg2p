@@ -5,6 +5,7 @@
 // Neither page says where the stress is: none is written. Numbers are not read.
 name = Lycian
 script = Latn
+thousands = ,
 status = unmeasured
 
 [classes]

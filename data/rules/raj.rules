@@ -12,6 +12,7 @@ alias = mwr raj-in rajasthani marwari
 script = Deva
 status = unmeasured
 decimal = दशमलव
+thousands = ,
 minus = ऋण
 
 [classes]

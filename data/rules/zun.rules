@@ -8,6 +8,7 @@
 // 999,999 but 100 and 1000 themselves, extend the pattern of 11 to 19 and 20 to 90 and are not attested. No word for zero.
 name = Zuni
 script = Latn
+thousands = ,
 status = unmeasured
 apostrophe = ʼ
 typed = 7:ʔ

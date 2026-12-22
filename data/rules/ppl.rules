@@ -6,6 +6,7 @@
 name = Nawat (Pipil)
 alias = pipil
 script = Latn
+thousands = ,
 gold = ppl_latn_broad
 status = indicative
 apostrophe = ʼ

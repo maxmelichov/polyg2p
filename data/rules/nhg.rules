@@ -5,6 +5,7 @@
 // Numbers above the first few are Spanish; no [num] section.
 name = Tetelcingo Nahuatl
 script = Latn
+thousands = ,
 gold = nhg_latn_narrow
 apostrophe = ʼ
 minus = menos

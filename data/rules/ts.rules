@@ -10,7 +10,6 @@ script = Latn
 decimal = poyinti
 minus = susa
 range = ku ya eka
-thousands = ,
 unit_first = yes
 
 [classes]

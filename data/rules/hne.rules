@@ -9,6 +9,7 @@ alias = chhattisgarhi hne-in
 script = Deva
 status = unmeasured
 decimal = दशमलव
+thousands = ,
 minus = ऋण
 
 [classes]

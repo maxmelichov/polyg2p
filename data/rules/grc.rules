@@ -11,6 +11,7 @@
 name = Ancient Greek (Attic)
 alias = grc-att grc-x-attic
 script = Grek
+thousands = ,
 gold = grc_grek_broad
 
 [classes]

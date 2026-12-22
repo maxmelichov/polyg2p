@@ -6,6 +6,7 @@
 // with https://en.wiktionary.org/wiki/Category:Tocharian_B_numerals ; hundreds and thousands follow a unit side by side (an assumption).
 name = Tocharian B
 script = Latn
+thousands = ,
 status = unmeasured
 
 [text]

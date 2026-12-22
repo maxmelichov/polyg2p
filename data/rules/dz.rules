@@ -12,6 +12,7 @@
 name = Dzongkha
 alias = dzo dz-bt
 script = Tibt
+thousands = ,
 gold = dzo_tibt_broad
 status = indicative
 

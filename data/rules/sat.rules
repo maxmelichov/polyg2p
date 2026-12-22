@@ -9,6 +9,7 @@
 name = Santali
 alias = sat-olck sat-in
 script = Olck
+thousands = ,
 
 [classes]
 C = ᱛ ᱜ ᱞ ᱠ ᱡ ᱢ ᱥ ᱦ ᱧ ᱨ ᱪ ᱫ ᱬ ᱭ ᱯ ᱰ ᱱ ᱲ ᱴ ᱵ ᱝ ᱣ ᱶ

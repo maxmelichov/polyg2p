@@ -10,6 +10,7 @@
 name = Old Javanese
 alias = kawi
 script = Latn
+thousands = ,
 gold = kaw_latn_broad wikt_kaw
 
 [classes]

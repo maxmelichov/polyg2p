@@ -6,6 +6,7 @@
 name = Proto-Finnic
 alias = fiu-fin-pro
 script = Latn
+thousands = ,
 status = unmeasured
 
 [text]
