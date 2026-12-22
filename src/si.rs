@@ -40,7 +40,7 @@ fn below_100(n: usize, out: &mut Vec<String>) {
 }
 
 /// Cardinals: 21-99 are a tens stem + unit; hundreds are one word (දෙසිය) with a stem before a remainder. What
-/// multiplies දහස, ලක්ෂ, කෝටි takes its stem form (තුන් දහස්, දොළොස් දහස්, විසි කෝටි), and දහස before a remainder is දහස්.
+/// multiplies දහස, ලක්ෂ, කෝටි takes its stem form (තුන්දහස්, දොළොස් දහස්, විසි කෝටි), and දහස before a remainder is දහස්.
 /// From 10^14 up the digits are read one by one.
 pub fn cardinal(n: u128) -> Vec<String> {
     if n >= 100_000_000_000_000 {
@@ -81,8 +81,14 @@ fn words(n: u128, out: &mut Vec<String>) {
     for (v, scale) in [(10_000_000u128, "කෝටි"), (100_000, "ලක්ෂ"), (1_000, "දහස්")] {
         if n >= v {
             let (q, r) = (n / v, n % v);
-            multiplier(q, out);
-            out.push(if v == 1_000 && r == 0 { "දහස" } else { scale }.to_string());
+            let scale = if v == 1_000 && r == 0 { "දහස" } else { scale };
+            if (2..=10).contains(&q) {
+                // one word: දෙදහස, තුන්දහස්, දසදහස, දෙලක්ෂ
+                out.push(format!("{}{}", STEM[q as usize], scale));
+            } else {
+                multiplier(q, out);
+                out.push(scale.to_string());
+            }
             if r > 0 {
                 words(r, out);
             }
@@ -282,8 +288,8 @@ mod tests {
             (21, "විසි එක"),
             (100, "සීය"),
             (101, "එකසිය එක"),
-            (2024, "දෙ දහස් විසි හතර"),
-            (3000, "තුන් දහස"),
+            (2024, "දෙදහස් විසි හතර"),
+            (3000, "තුන්දහස"),
             (100000, "එක් ලක්ෂ"),
             (12345678, "එක් කෝටි විසි තුන් ලක්ෂ හතළිස් පන් දහස් හයසිය හැත්තෑ අට"),
             (999999999, "අනූ නව කෝටි අනූ නව ලක්ෂ අනූ නව දහස් නවසිය අනූ නවය"),

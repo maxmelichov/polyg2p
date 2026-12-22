@@ -30,7 +30,7 @@ written long or short at random (length follows the spelling; counted on the who
 | Wiktionary narrow, 621 | 85.8% | 85.7% | 83.4% |
 
 The gain is mostly the choice of `ɐ` / `ə` (`අංකයක් ɐŋkəjɐk`, was `ɐŋkəjək`), which the Wiktionary score merges.
-Numbers: what multiplies දහස, ලක්ෂ, කෝටි takes its stem form (`තුන් දහස්`, `එක් ලක්ෂ`, `හතළිස් පන් දහස්`), and a minus sign is read (`ඍණ`).
+Numbers: what multiplies දහස, ලක්ෂ, කෝටි takes its stem form (`තුන්දහස්`, `එක් ලක්ෂ`, `හතළිස් පන් දහස්`), and a minus sign is read (`ඍණ`).
 Google verbaliser cardinals, test: 50.0% -> 98.3% of 58. That data adds `-යි` to the digits of a decimal (`බින්දුවයි දශම පහ`); ours do not.
 
 Weak: loans and names outside the dictionary.
