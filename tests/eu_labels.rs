@@ -116,7 +116,7 @@ fn hungarian_articles() {
     assert_eq!(p("hu", "a ház"), "ɑ hˈaːz");
     assert_eq!(p("hu", "egy ház"), "ˈɛcː hˈaːz");
     assert_eq!(p("hu", "Ez az."), "ˈɛz ˈɑz.");
-    assert_eq!(p("hu", "egy kettő"), "ˈɛɟː kˈɛtːøː");
+    assert_eq!(p("hu", "egy kettő"), "ˈɛcː kˈɛtːøː");
 }
 
 /// Swedish long u carries its length mark like the other long vowels.

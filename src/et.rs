@@ -58,10 +58,11 @@ fn cons(c: char) -> Option<&'static str> {
 }
 
 /// Second members of compounds with a long vowel or a loan ending: they do not take the stress.
+/// laad (fair, kind) only in its native forms: the bare stem is also the end of loans (marmelaad, šokolaadi).
 #[rustfmt::skip]
 const SECOND_MEMBERS: &[&str] = &[
     "kool", "tool", "maa", "töö", "raamat", "keel", "saar", "mees", "naine", "juur", "puu", "suu", "luu", "kuu", "muuseum", "noor", "poeg", "joon", "hoov", "riik", "söök", "jook", "kiir", "hiir", "piir", "piim", "pool", "saade", "saal", "saali", "kaart", "paat", "saak", "tee",
-    "maal", "keelne", "aasta", "päev", "voor", "vool", "kaal", "laad", "loom", "seen", "viin", "liin", "liik", "viis", "teel", "reede", "neem", "meel", "keeld", "keelt", "saad", "käärid", "sööt", "roog", "toode", "hoone", "kiiv", "laager", "aare", "haav", "vaag", "vaat", "nõõr", "sõõr",
+    "maal", "keelne", "aasta", "päev", "voor", "vool", "kaal", "laada", "laadne", "laadse", "laadij", "loom", "seen", "viin", "liin", "liik", "viis", "teel", "reede", "neem", "meel", "keeld", "keelt", "saad", "käärid", "sööt", "roog", "toode", "hoone", "kiiv", "laager", "aare", "haav", "vaag", "vaat", "nõõr", "sõõr",
     "jäätis", "jää", "määr", "väär", "äär", "õõn", "tööd", "nööp", "röövel", "hüüd", "püük", "müük", "süüd", "süü", "rüü", "luud", "ruum", "suur", "kuul", "muutus", "kuusk", "kuum", "puur", "soo", "roos", "hoog", "loo", "too", "roots", "koor", "hool", "moos", "poest",
     "kaas", "taas", "vaas", "klaas", "kraan", "laas", "raam", "raap", "laasti", "raadio", "baas", "baar", "gaas", "paar", "haab", "saag", "vaade", "taar", "paak", "aas", "aeg", "teema", "meeter", "meetri", "tiib", "tiik", "kiil", "kiik",
     "viit", "niit", "pliit", "siid", "liiv", "riie", "riis", "tiim", "keet", "leek", "leer", "veer", "peegel", "meede", "sees", "suusa", "jaam", "hääl", "haara", "koondis", "koosolek", "koostöö", "pääs", "jääk", "löök", "lööm", "käänd", "käänu", "võõras", "võõra", "rõõm", "saami", "saaja", "töötus", "tööta", "töötlus", "tooja", "tootja", "liit", "liid", "loov", "vääri", "väärt", "ruumi", "hoid", "hoiu", "riig", "piirk", "hoole",
