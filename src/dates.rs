@@ -120,9 +120,14 @@ fn bg_mk(t: &Text, i: usize, e: usize, n: u128, lang: Lang) -> Found {
     // the year after a month, or alone: 2021 г., 2021 година
     let year = |n: u128, k: usize, must: bool| -> Found {
         match t.word(k) {
-            Some((_, e2, w)) if w == "г" => {
+            // 681 г., 2021 г.; `на 5 г.` counts years. Macedonian also writes grams so (`500 г`)
+            Some((_, e2, w)) if w == "г" && (must || n > 1000 || bulg) => {
                 let (e3, dot) = t.stop(e2);
-                Some((format!("{} година{dot}", ord(n, "а")), e3))
+                Some(if n < 100 {
+                    (format!("{n} {}{dot}", if n == 1 { "година" } else { "години" }), e3)
+                } else {
+                    (format!("{} година{dot}", ord(n, "а")), e3)
+                })
             }
             Some((_, _, w)) if matches!(w.as_str(), "година" | "годината") => Some((ord(n, if bulg || w == "година" { "а" } else { "ата" }), k)),
             _ => must.then(|| (ord(n, "а"), k)),
@@ -258,7 +263,8 @@ fn lithuanian(t: &Text, i: usize, e: usize, n: u128) -> Found {
     let (_, e2, w) = t.word(e)?;
     if e - i == 4 {
         let (end, noun, k, dot) = match w.as_str() {
-            "m" if t.at(e2) == '.' => {
+            // `1000 m.` are metres
+            "m" if t.at(e2) == '.' && n > 1000 => {
                 let (e3, dot) = t.stop(e2);
                 match t.word(e3).filter(|(_, _, w)| month(w)) {
                     Some(_) => ("ųjų", " metų", e3, ""),
@@ -385,6 +391,7 @@ mod tests {
         assert_eq!(s("24.05.2021", Lang::Bg), "двадесет и четвърти май две хиляди двадесет и първа");
         assert_eq!(s("5-ти и 7-мо", Lang::Bg), "пети и седмо");
         assert_eq!(s("XX век", Lang::Bg), "двадесети век");
+        assert_eq!(s("през 681 г. и на 5 г.", Lang::Bg), "през шестстотин осемдесет и първа година и на 5 години.");
         assert_eq!(s("има 5 ябълки", Lang::Bg), "има 5 ябълки");
         assert_eq!(s("3.14 и 10:30", Lang::Bg), "3.14 и 10:30");
     }
@@ -407,13 +414,14 @@ mod tests {
     #[test]
     fn macedonian() {
         assert_eq!(s("на 2 август 1903 година", Lang::Mk), "на втори август илјада деветстотини и трета година");
-        assert_eq!(s("5-ти", Lang::Mk), "петти");
+        assert_eq!(s("5-ти, 500 г.", Lang::Mk), "петти, 500 г.");
     }
 
     #[test]
     fn lithuanian() {
         assert_eq!(s("2021 m. gegužės 5 d. įvyko", Lang::Lt), "du tūkstančiai dvidešimt pirmųjų metų gegužės penktą dieną įvyko");
         assert_eq!(s("Gimė 1985 m.", Lang::Lt), "Gimė tūkstantis devyni šimtai aštuoniasdešimt penktaisiais metais.");
+        assert_eq!(s("iki 1000 m.", Lang::Lt), "iki 1000 m.");
         assert_eq!(s("2021-05-05", Lang::Lt), "du tūkstančiai dvidešimt pirmųjų metų gegužės penktą dieną");
         assert_eq!(s("XX a. pradžia", Lang::Lt), "dvidešimto amžiaus pradžia");
         assert_eq!(s("turi 5 obuolius", Lang::Lt), "turi 5 obuolius");
