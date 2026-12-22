@@ -1,0 +1,244 @@
+// Magahi, the speech of Patna and Gaya, Devanagari.
+// Sources: en.wikipedia.org Magahi_language (read 2026-12-22): sounds, and 30 words with IPA, of which 27 are read
+// alike (apart from the signs for e and for breathy stops). The place of the stress is not from a source. Number
+// words: E. Chan, "Numeral Systems of the World's Languages" (up to 30 and the tens; "similar to that of Bhojpuri");
+// 31 to 99 follow the Bhojpuri ones. The word for & is from the UDHR; decimal, minus and the other symbols are the
+// Hindi words of Unicode CLDR.
+// Not written: the dropped inherent vowels (as in Hindi) and the shortening of long vowels before two consonants.
+// श ष are s, ण is n, ऐ औ are əɪ əʊ; इ उ after a vowel close a diphthong.
+name = Magahi
+alias = magahi mag-in
+script = Deva
+status = unmeasured
+decimal = दशमलव
+minus = ऋण
+
+[classes]
+C = क ख ग घ ङ च छ ज झ ञ ट ठ ड ढ ण त थ द ध न ऩ प फ ब भ म य र ऱ ल ळ व श ष स ह क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़ ॻ ॼ ॾ ॿ
+P = k kʰ ɡ ɡʱ ŋ t͡ʃ t͡ʃʰ d͡ʒ d͡ʒʱ ɲ ʈ ʈʰ ɖ ɖʱ n t tʰ d dʱ n n p pʰ b bʱ m j ɾ ɾ l ɭ ʋ s s s ɦ k kʰ ɡ d͡ʒ ɽ ɽʱ f j ɡ d͡ʒ ɖ b
+// signs that take the place of the inherent vowel
+M = ा ि ी ु ू े ै ो ौ
+S = ा ि ी ु ू ृ ॄ े ै ो ौ ॅ ॉ ॆ ॊ ॏ ॖ ॗ ऺ ऻ ् ़
+O = ə ʌ ɪ ʊ iː uː aː eː oː ɛː ɔː e o ɛ ɔ æ ɪ̯ ʊ̯
+N = ə̃ ʌ̃ ɪ̃ ʊ̃ ĩː ũː ãː ẽː õː ɛ̃ː ɔ̃ː ẽ õ ɛ̃ ɔ̃ æ̃ ɪ̯̃ ʊ̯̃
+V = {O} {N}
+L = iː uː aː eː oː ɛː ɔː ĩː ũː ãː ẽː õː ɛ̃ː ɔ̃ː
+K = k kʰ ɡ ɡʱ ŋ t͡ʃ t͡ʃʰ d͡ʒ d͡ʒʱ ɲ ʈ ʈʰ ɖ ɖʱ n t tʰ d dʱ p pʰ b bʱ m j ɾ l ɭ ʋ s ɦ ɽ ɽʱ f
+// second consonants of the clusters that end a word
+E = k kʰ ɡ ɡʱ t͡ʃ t͡ʃʰ d͡ʒ d͡ʒʱ ʈ ʈʰ ɖ ɖʱ t tʰ d dʱ p pʰ b bʱ s ʃ ʂ f z
+H = kʰ ɡʱ t͡ʃʰ d͡ʒʱ ʈʰ ɖʱ tʰ dʱ pʰ bʱ
+U = k ɡ t͡ʃ d͡ʒ ʈ ɖ t d p b
+L1 = iː uː eː oː
+L2 = i u e o
+
+[text]
+// joiners; a colon typed for visarga
+[‌‍] > 0
+: > ः / {letter}_{letter}
+
+[pre]
+// a nukta typed after the vowel sign
+{M}़ > ़{M}
+ॐ > ओम
+
+[map]
+अ > ə
+आ > aː
+इ > ɪ
+ई > iː
+उ > ʊ
+ऊ > uː
+ऋ > ɾɪ
+ए > eː
+ऐ > əɪ̯
+ओ > oː
+औ > əʊ̯
+ऍ > ɛː
+ऑ > ɔː
+ऎ > e
+ऒ > o
+ॲ > ɛː
+ऽ > ː
+इ > ɪ̯ / {C}_ | [अआाोे]_
+उ > ʊ̯ / {C}_ | [अआाोे]_
+इ > ɪ / {C}_[ँं]
+उ > ʊ / {C}_[ँं]
+ा > aː
+ि > ɪ
+ी > iː
+ु > ʊ
+ू > uː
+ृ > ɾɪ
+ॄ > ɾɪ
+े > eː
+ै > əɪ̯
+ो > oː
+ौ > əʊ̯
+ॅ > ɛː
+ॉ > ɔː
+ॆ > e
+ॊ > o
+् > 0
+ः > ɦ
+ँ > X
+// anusvara: the nasal of the next stop, else a nasal vowel
+ं > X
+ं > ŋ / _[कखगघङ]
+ं > n / _[चछजझतथदधन]
+ं > ɳ / _[टठडढण]
+ं > m / _[पफबभम]
+ञ > n / _्[चछजझ]
+क्ष > t͡ʃʰ
+क्ष > t͡ʃʰə / _~{S}
+ज्ञ > ɡj
+ज्ञ > ɡjə / _~{S}
+{C} > {P}
+{C} > {P}ə / _~{S}
+
+[post]
+{O}X > {N}
+X > 0
+{H}{H} > {U}{H}
+t͡ʃt͡ʃʰ > tt͡ʃʰ
+t͡ʃt͡ʃ > tt͡ʃ
+d͡ʒd͡ʒ > dd͡ʒ
+d͡ʒd͡ʒʱ > dd͡ʒʱ
+// ऽ says that the vowel before it is read, and long (कहऽ kəɦəː)
+ə ː > əː
+ː > 0
+// the inherent vowel: dropped at the end after one consonant, and after a cluster a syllable can end with (not
+// before j ɾ ʋ and nasals: सत्य, मित्र, जन्म keep it) ...
+ə > 0 / {V}{K}_#
+ə > 0 / {V}[nmŋɳɾlsʃʂkptʈdbɡ]{E}_# | {V}(nn|mm|ll|ɾm|lm|ɾn)_#
+// ... and inside the word between VC and CV, from the right (करना kəɾnaː, निकलना nɪkəlnaː)
+ə << 0 / {V}{K}_{K}{V}
+// long mid and high vowels are short before two consonants, also when a dropped vowel made them meet (ओकरा okɾaː)
+{L1} > {L2} / _{K}{K}{V}
+
+[stress]
+// by weight, as in Hindi: a long final syllable, else the last heavy one before it, else the first
+-1 {L} / _{K}+#
+-1 / _{K}{K}+#
+-2 {L}
+-2 / _{K}{K}
+-3 {L}
+-3 / _{K}{K}
+initial
+
+[num]
+0: सुन्ना
+1: एक
+2: दू
+3: तीन
+4: चार
+5: पाँच
+6: छौ
+7: सात
+8: आठ
+9: नौ
+10: दस
+11: एगारह
+12: बारह
+13: तेरह
+14: चौदह
+15: पनरह
+16: सोरह
+17: सतरह
+18: अठारह
+19: उनइस
+20: बीस
+21: एकइस
+22: बाइस
+23: तेइस
+24: चौबीस
+25: पचीस
+26: छब्बीस
+27: सताइस
+28: अठाइस
+29: उनतीस
+30: तीस
+31: एकतीस
+32: बत्तीस
+33: तैंतीस
+34: चौंतीस
+35: पैंतीस
+36: छत्तीस
+37: सैंतीस
+38: अड़तीस
+39: उनचालीस
+40: चालीस
+41: एकतालीस
+42: बेयालीस
+43: तैंतालीस
+44: चौवालीस
+45: पैंतालीस
+46: छियालीस
+47: सैंतालीस
+48: अड़तालीस
+49: उनचास
+50: पचास
+51: एकावन
+52: बावन
+53: तिरपन
+54: चौवन
+55: पचपन
+56: छप्पन
+57: सन्तावन
+58: अन्ठावन
+59: उनसठ
+60: साठ
+61: एकसठ
+62: बासठ
+63: तिरसठ
+64: चौंसठ
+65: पैंसठ
+66: छाछठ
+67: सड़सठ
+68: अड़सठ
+69: उनहत्तर
+70: सत्तर
+71: एकहत्तर
+72: बहत्तर
+73: तिहत्तर
+74: चौहत्तर
+75: पचहत्तर
+76: छिहत्तर
+77: सतहत्तर
+78: अठहत्तर
+79: उनासी
+80: अस्सी
+81: एकासी
+82: बेरासी
+83: तिरासी
+84: चौरासी
+85: पचासी
+86: छियासी
+87: सतासी
+88: अठासी
+89: नवासी
+90: नब्बे
+91: एकानबे
+92: बानबे
+93: तिरानबे
+94: चौरानबे
+95: पंचानबे
+96: छियानबे
+97: संतानबे
+98: अंठानबे
+99: निनानबे
+100: << सौ[ >>]
+1000: << हजार[ >>]
+100000: << लाख[ >>]
+10000000: << करोड़[ >>]
+1000000000: << अरब[ >>]
+100000000000: << खरब[ >>]
+
+[symbols]
+% = प्रतिशत
+& = और
+₹ = रुपया
+$ = डॉलर
+€ = यूरो
+£ = पाउंड
+¥ = येन
+° = डिग्री

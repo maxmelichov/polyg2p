@@ -1,0 +1,197 @@
+// Bodo (Boro), the standard of Kokrajhar, Devanagari.
+// Sources: en.wikipedia.org Boro_language_(India) (read 2026-12-22): sounds, plain unreleased stops at the end of a
+// syllable. The letter values come from comparing the number words of AI4Bharat indic-numtowords (MIT) with the
+// transcriptions of U. Moral and others in E. Chan, "Numeral Systems of the World's Languages". The loss of the
+// inherent vowel and the stress are not from a source. Symbols: Unicode CLDR.
+// Six vowels i e a ɔ u ɯ. The letters have their own values: अ and the inherent vowel are ɔ, ओ is ɯ, ऐ ɯi, औ ɯu, ं ŋ, ज z.
+// The inherent vowel is dropped at the end and between VC and CV; an apostrophe says that it is read (बरʼ bɔɾɔ).
+// The two tones are not written and are not added.
+name = Bodo
+alias = brx-in boro bodo
+script = Deva
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+C = क ख ग घ ङ च छ ज झ ञ ट ठ ड ढ ण त थ द ध न प फ ब भ म य र ल व श ष स ह ड़ ढ़
+P = k kʰ ɡ ɡʱ ŋ s s z z n t tʰ d dʱ n t tʰ d dʱ n p pʰ b bʱ m j ɾ l w s s s h ɾ ɾʱ
+M = ा ि ी ु ू े ै ो ौ
+S = {M} ृ ॅ ॉ ् ़ ʼ
+O = ɔ i u ɯ a e
+N = ɔ̃ ĩ ũ ɯ̃ ã ẽ
+V = {O} {N}
+K = k kʰ ɡ ɡʱ ŋ s z n t tʰ d dʱ p pʰ b bʱ m j ɾ ɾʱ l w h
+
+[text]
+[‌‍] > 0
+
+[pre]
+{M}़ > ़{M}
+
+[map]
+अ > ɔ
+आ > a
+इ > i
+ई > i
+उ > u
+ऊ > u
+ऋ > ɾi
+ए > e
+ऐ > ɯi̯
+ओ > ɯ
+औ > ɯu̯
+इ > i̯ / [ाोुेआउएओअ]_ | {C}_
+उ > u̯ / [ाोिेआइएओअ]_ | {C}_
+ा > a
+ि > i
+ी > i
+ु > u
+ू > u
+ृ > ɾi
+े > e
+ै > ɯi̯
+ो > ɯ
+ौ > ɯu̯
+ॅ > e
+ॉ > ɔ
+् > 0
+ʼ > 0
+{C}ʼ > {P}ɔ̆
+अʼ > ɔ̆
+ं > ŋ
+ः > 0
+ँ > X
+य > i̯ / [ाोुेआउएओअ]_~{M}
+व > u̯ / [ाोिेआइएओअ]_~{M}
+क्ष > kʰ
+{C} > {P}
+{C} > {P}ɔ / _~{S}
+
+[post]
+{O}X > {N}
+X > 0
+// the inherent vowel
+ɔ > 0 / ({V}|i̯|u̯){K}_#
+ɔ << 0 / ({V}|i̯|u̯){K}_{K}({V}|ɔ̆)
+ɔ̆ > ɔ
+// the aspirates are plain, unreleased stops at the end of a syllable
+kʰ > k / _# | _{K}
+tʰ > t / _# | _{K}
+pʰ > p / _# | _{K}
+
+[stress]
+initial
+
+[num]
+0: लाथिखʼ
+1: से
+2: नै
+3: थाम
+4: ब्रै
+5: बा
+6: दʼ
+7: स्नि
+8: दाइन
+9: गु
+10: जि
+11: जिसे
+12: जिनै
+13: जिथाम
+14: जिब्रै
+15: जिबा
+16: जिदʼ
+17: जिस्नि
+18: जिदाइन
+19: जिगु
+20: नैजि
+21: नैजिसे
+22: नैजिनै
+23: नैजिथाम
+24: नैजिब्रै
+25: नैजिबा
+26: नैजिदʼ
+27: नैजिस्नि
+28: नैजिदाइन
+29: नैजिगु
+30: थामजि
+31: थामजिसे
+32: थामजिनै
+33: थामजिथाम
+34: थामजिब्रै
+35: थामजिबा
+36: थामजिदʼ
+37: थामजिस्नि
+38: थामजिदाइन
+39: थामजिगु
+40: ब्रैजि
+41: ब्रैजिसे
+42: ब्रैजिनै
+43: ब्रैजिथाम
+44: ब्रैजिब्रै
+45: ब्रैजिबा
+46: ब्रैजिदʼ
+47: ब्रैजिस्नि
+48: ब्रैजिदाइन
+49: ब्रैजिगु
+50: बाजि
+51: बाजिसे
+52: बाजिनै
+53: बाजिथाम
+54: बाजिब्रै
+55: बाजिबा
+56: बाजिदʼ
+57: बाजिस्नि
+58: बाजिदाइन
+59: बाजिगु
+60: दजि
+61: दजिसे
+62: दजिनै
+63: दजिथाम
+64: दजिब्रै
+65: दजिबा
+66: दजिदʼ
+67: दजिस्नि
+68: दजिदाइन
+69: दजिगु
+70: स्निजि
+71: स्निजिसे
+72: स्निजिनै
+73: स्निजिथाम
+74: स्निजिब्रै
+75: स्निजिबा
+76: स्निजिदʼ
+77: स्निजिस्नि
+78: स्निजिदाइन
+79: स्निजिगु
+80: दाइनजि
+81: दाइनजिसे
+82: दाइनजिनै
+83: दाइनजिथाम
+84: दाइनजिब्रै
+85: दाइनजिबा
+86: दाइनजिदʼ
+87: दाइनजिस्नि
+88: दाइनजिदाइन
+89: दाइनजिगु
+90: गुजि
+91: गुजिसे
+92: गुजिनै
+93: गुजिथाम
+94: गुजिब्रै
+95: गुजिबा
+96: गुजिदʼ
+97: गुजिस्नि
+98: गुजिदाइन
+99: गुजिगु
+100: जौ<<[ >>]
+1000: रोजा<<[ >>]
+100000: लाख<<[ >>]
+10000000: कौटि<<[ >>]
+
+[symbols]
+& = आरो
+₹ = रुपी
+$ = डलार
+€ = इउरʼ
+£ = पाउण्ड
+¥ = येन

@@ -279,3 +279,9 @@ ang.rules - Old English rule file, in the wheel: the vowel length rules are lear
     headwords of "Bosworth-Toller's Anglo-Saxon Dictionary online" (Ondrej Tichy, Martin Rocek and others, Charles
     University, https://hdl.handle.net/11234/1-3532, licence CC BY 4.0, https://creativecommons.org/licenses/by/4.0/).
     Changed: only the vowels, their length marks and the letters around them are used.
+data/rules/{as,brx,doi,kok,mai,mni,sa,sat}.rules - number words checked against or taken from AI4Bharat
+    indic-numtowords (https://github.com/AI4Bharat/indic-numtowords), MIT License, Copyright (c) 2022 AI4Bhārat.
+
+data/rules/{as,awa,bho,brx,doi,hne,kok,mag,mai,mni,new,or,raj,sa,sat,syl}.rules - words for currencies, %, °, &,
+    decimal and minus, the Odia number words and Sylheti 51 to 99 (transliterated from Bengali): Unicode CLDR,
+    Unicode License v3 (https://www.unicode.org/license.txt), Copyright (c) 1991-2026 Unicode, Inc.

@@ -1,0 +1,270 @@
+// Dogri, the Jammu standard, Devanagari.
+// Sources: en.wikipedia.org Dogri_language (read 2026-12-22): sounds, and the tones with their spelling. The loss of
+// the inherent vowel and the stress follow Hindi and are not from a source. Number words: AI4Bharat indic-numtowords
+// (MIT); their tones agree with U. S. Bahri in E. Chan, "Numeral Systems of the World's Languages". Symbols: Unicode
+// CLDR; decimal, minus, % and ° are the Hindi words of Unicode CLDR.
+// Dogri has tones like Punjabi, written here as there: the tone letter stands right after its vowel. घ झ ढ ध भ are read
+// k t͡ʃ ʈ t p with a low tone on the next vowel at the beginning of a word, and ɡ d͡ʒ ɽ d b with a high tone on the vowel
+// before elsewhere; ह् and the apostrophe (उʼनें) are only a high tone on that vowel; ह before a vowel is
+// a low tone on it (हत्थ ə˩ttʰ, ज्हार d͡ʒaː˩ɾ). The inherent vowel is dropped as in Hindi. ऐ औ are ɛː ɔː.
+name = Dogri
+alias = dgo doi-in dogri
+script = Deva
+status = unmeasured
+apostrophe = ʼ
+decimal = दशमलव
+minus = ऋण
+
+[classes]
+C = क ख ग घ ङ च छ ज झ ञ ट ठ ड ढ ण त थ द ध न ऩ प फ ब भ म य र ऱ ल ळ व श ष स ह क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़ ॻ ॼ ॾ ॿ
+P = k kʰ ɡ ɡʱ ŋ t͡ʃ t͡ʃʰ d͡ʒ d͡ʒʱ ɲ ʈ ʈʰ ɖ ɖʱ ɳ t tʰ d dʱ n n p pʰ b bʱ m j ɾ ɾ l ɭ ʋ ʃ ʃ s ɦ k kʰ ɡ d͡ʒ ɽ ɽʱ f j ɡ d͡ʒ ɖ b
+SV = ə ɪ ʊ ə̃ ɪ̃ ʊ̃
+// signs that take the place of the inherent vowel
+M = ा ि ी ु ू े ै ो ौ
+S = ा ि ी ु ू ृ ॄ े ै ो ौ ॅ ॉ ॆ ॊ ॏ ॖ ॗ ऺ ऻ ् ़
+O = ə ʌ ɪ ʊ iː uː aː eː oː ɛː ɔː e o ɛ ɔ æ ɪ̯ ʊ̯
+N = ə̃ ʌ̃ ɪ̃ ʊ̃ ĩː ũː ãː ẽː õː ɛ̃ː ɔ̃ː ẽ õ ɛ̃ ɔ̃ æ̃ ɪ̯̃ ʊ̯̃
+V = {O} {N}
+L = iː uː aː eː oː ɛː ɔː ĩː ũː ãː ẽː õː ɛ̃ː ɔ̃ː
+K = k kʰ ɡ ɡʱ ŋ t͡ʃ t͡ʃʰ d͡ʒ d͡ʒʱ ɲ ʈ ʈʰ ɖ ɖʱ ɳ t tʰ d dʱ n p pʰ b bʱ m j ɾ l ɭ ʋ ʃ s ɦ ɽ ɽʱ f
+// second consonants of the clusters that end a word
+E = k kʰ ɡ ɡʱ t͡ʃ t͡ʃʰ d͡ʒ d͡ʒʱ ʈ ʈʰ ɖ ɖʱ t tʰ d dʱ p pʰ b bʱ s ʃ ʂ f z ɽ ɽʱ
+H = kʰ ɡʱ t͡ʃʰ d͡ʒʱ ʈʰ ɖʱ tʰ dʱ pʰ bʱ
+U = k ɡ t͡ʃ d͡ʒ ʈ ɖ t d p b
+BH = ɡʱ d͡ʒʱ ɖʱ dʱ bʱ ɽʱ
+PT = k t͡ʃ ʈ t p ʈ
+BB = ɡ d͡ʒ ɖ d b ɽ
+R = n m ŋ ɳ ɲ ɾ l
+
+[text]
+// joiners; a colon typed for visarga
+[‌‍] > 0
+: > ः / {letter}_{letter}
+
+[pre]
+// a nukta typed after the vowel sign
+{M}़ > ़{M}
+ॐ > ओम
+
+[map]
+अ > ə
+आ > aː
+इ > ɪ
+ई > iː
+उ > ʊ
+ऊ > uː
+ऋ > ɾɪ
+ए > eː
+ऐ > ɛː
+ओ > oː
+औ > ɔː
+ऍ > ɛː
+ऑ > ɔː
+ऎ > e
+ऒ > o
+ॲ > ɛː
+ऽ > ː
+ʼ > Q
+ा > aː
+ि > ɪ
+ी > iː
+ु > ʊ
+ू > uː
+ृ > ɾɪ
+ॄ > ɾɪ
+े > eː
+ै > ɛː
+ो > oː
+ौ > ɔː
+ॅ > ɛː
+ॉ > ɔː
+ॆ > e
+ॊ > o
+् > 0
+ः > ɦ
+ँ > X
+// anusvara: the nasal of the next stop, else a nasal vowel
+ं > X
+ं > n / _ʼ[चछजझतथदधन]
+ं > ɳ / _ʼ[टठडढ]
+ं > ŋ / _ʼ[कखगघ]
+ं > m / _ʼ[पफबभम]
+ं > ŋ / _[कखगघङ]
+ं > n / _[चछजझतथदधन]
+ं > ɳ / _[टठडढण]
+ं > m / _[पफबभम]
+ञ > n / _्[चछजझ]
+क्ष > kʃ
+क्ष > kʃə / _~{S}
+ज्ञ > ɡj
+ज्ञ > ɡjə / _~{S}
+{C} > {P}
+{C} > {P}ə / _~{S}
+
+[post]
+{O}X > {N}
+X > 0
+{H}{H} > {U}{H}
+t͡ʃt͡ʃʰ > tt͡ʃʰ
+t͡ʃt͡ʃ > tt͡ʃ
+d͡ʒd͡ʒ > dd͡ʒ
+d͡ʒd͡ʒʱ > dd͡ʒʱ
+ə ː > əː
+ː > 0
+{R}Q > Q{R}
+// the inherent vowel: dropped at the end after one consonant, and after a cluster a syllable can end with (not
+// before j ɾ ʋ and nasals: सत्य, मित्र, जन्म keep it) ...
+ə > 0 / {V}Q?{K}_#
+ə > 0 / {V}Q?[ɦnmŋɳɾlsʃʂkptʈdbɡ]{E}_# | {V}Q?(nn|mm|ll|ɾm|lm|ɾn)_#
+// ... and inside the word between VC and CV, from the right (करना kəɾnaː, निकलना nɪkəlnaː)
+ə << 0 / {V}Q?{K}_{K}{V}
+
+[stress]
+// by weight, as in Hindi: a long final syllable, else the last heavy one before it, else the first
+-1 {L} / _{K}+#
+-1 / _{K}{K}+#
+-2 {L}
+-2 / _{K}{K}
+-3 {L}
+-3 / _{K}{K}
+initial
+
+[final]
+// tones
+// ह before a vowel is no consonant but a low tone on that vowel (हत्थ ə˩ttʰ, पहाड़ pəaː˩ɽ)
+0 > ˩ / ɦ{V}_
+ɦ > 0 / _{V}
+// the same tone after घ झ ढ ध भ ढ़ between a short and a long vowel, unless that vowel ends the word (पढ़ाई pəɽaː˩iː)
+0 > ˩ / {SV}{BH}{L}_~#
+{BH} > {BB} / {SV}_{L}˩
+0 > ˩ / #{BH}{V}_ | #{BH}[ɾ j ʋ]{V}_
+{BH} > {PT} / #_
+{V}Q > {V}˥
+Q > 0
+{V}ɦ > {V}˥
+{V}{BH} > {V}˥{BB}
+{V}{R}{BH} > {V}˥{R}{BB}
+{V}{K}{BH} > {V}˥{K}{BB}
+˥{BH} > ˥{BB}
+˩{BH} > ˩{BB}
+{BH} > {BB}
+˥˥ > ˥
+˩˥ > ˩
+
+[num]
+0: सिफर
+1: इक
+2: दो
+3: त्रै
+4: चार
+5: पंज
+6: छे
+7: सत्त
+8: अट्ठ
+9: नौ
+10: दस
+11: ञारां
+12: बारां
+13: तेरां
+14: चौदां
+15: पंदरां
+16: सोलां
+17: सतारां
+18: ठारां
+19: उन्नी
+20: बीह्
+21: इक्की
+22: बाई
+23: त्रेई
+24: चौबी
+25: पंʼजी
+26: छब्बी
+27: सताई
+28: ठाई
+29: नत्ती
+30: त्रीह्
+31: कत्ती
+32: बत्ती
+33: तेत्ती
+34: चौत्ती
+35: पैंत्ती
+36: छित्ती
+37: सैंत्ती
+38: ठत्ती
+39: उनताली
+40: चाली
+41: कताली
+42: बताली
+43: तरताली
+44: चरताली
+45: पंजताली
+46: छताली
+47: संताली
+48: अठताली
+49: नुंजा
+50: पंजाह्
+51: कुंजा
+52: बुंजा
+53: त्रुंजा
+54: चरुंजा
+55: पचुंजा
+56: छपुंजा
+57: सतुंजा
+58: ठुंजा
+59: नाह्ट
+60: सट्ठ
+61: काह्ट
+62: बाह्ट
+63: त्रेह्ट
+64: चौंह्ट
+65: पैंह्ट
+66: छेआह्ट
+67: सताह्ट
+68: ठाह्ट
+69: न्हत्तर
+70: स्हत्तर
+71: क्हत्तर
+72: ब्हत्तर
+73: तर्हत्तर
+74: चौर्हत्तर
+75: पच्हत्तर
+76: छेहत्तर
+77: सत्हत्तर
+78: ठ्हत्तर
+79: नासी
+80: अस्सी
+81: कासी
+82: बासी
+83: तरासी
+84: चौरासी
+85: पचासी
+86: छेआसी
+87: सतासी
+88: ठासी
+89: नानुए
+90: नब्बै
+91: कानुए
+92: बानुए
+93: त्रानुए
+94: चरानुए
+95: पचानुए
+96: छेआनुए
+97: सतानुए
+98: ठानुए
+99: नड़िनुए
+100: << सौ[ >>]
+1000: << ज्हार[ >>]
+100000: << लक्ख[ >>]
+10000000: << करोड़[ >>]
+1000000000: << अरब[ >>]
+100000000000: << खरब[ >>]
+
+[symbols]
+% = प्रतिशत
+& = ते
+₹ = रपेऽ
+$ = डालर
+€ = यूरो
+£ = पाउंड
+¥ = येन
+° = डिग्री
