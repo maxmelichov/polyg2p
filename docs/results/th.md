@@ -1,0 +1,49 @@
+# Thai (`th`)
+
+`src/th.rs`, Central Thai (Bangkok). Thai has no spaces between words and leaves vowels unwritten, so a run of letters is
+cut into words (cheapest path over `data/th_words.txt`), each word is read from `data/th_lex.tsv` or by a syllable grammar
+(clusters, unwritten vowels, linking syllables, letters silenced by `์`, leading ห and อ), and the tone follows from consonant
+class, tone mark and syllable type.
+
+Notation: Chao letters after the syllable, mid `˧`, low `˨˩`, falling `˥˩`, high `˦˥`, rising `˩˩˦`; long vowels `ː`; `tɕ tɕʰ`;
+`ia ɯa ua`; a short open syllable ends in `ʔ` at the end of a word group.
+
+Text: Thai digits, numbers (CLDR rules), decimals, clock times (`10.30 น.`), telephone numbers, ranges, `ๆ`, `ฯ`, units and month
+names after CLDR, common abbreviations (`พ.ศ.`, `ดร.`; unknown ones of only consonants are spelled: `ส.ส.`), `฿`. Latin words go to
+the English engine.
+
+## Data and licences
+
+| file | size | what | licence |
+|---|---|---|---|
+| `data/th_words.txt` | 704 KB, 30 790 words | words and costs for the segmenter, from PyThaiNLP `words_th.txt` and `tnc_freq.txt` | CC0 1.0 |
+| `data/th_lex.tsv` | 58 KB, 1 237 entries | irregular words and word parts, respelled in regular Thai spelling | own work |
+
+The respellings were written by the authors, choosing words by corpus frequency and by the errors on the dev split; the
+Wiktionary dev words and the respelling column of Thai_W2P were used to find and check them. Thai_W2P states no source, so
+nothing is taken from it as data.
+
+## Accuracy
+
+WikiPron `tha_thai_broad`, exact word with tones, split by `sha256(word) % 5` (`tools/eval_rules.py`). Errors were read on
+dev only.
+
+@TABLE@
+
+Segmentation, dev part (sentences split by the same hash; the test part was not scored):
+
+| set | boundary F1 | word F1 | our words that cross a gold word |
+|---|---|---|---|
+| Wisesight 1000 (CC0) | 92.4% | 84.7% | 0.24% |
+| UD Thai-PUD (CC BY-SA, evaluation only) | 90.4% | 77.6% | 0.30% |
+
+The references split compounds that the word list keeps whole, which does not change the reading; words that cross a gold word do.
+
+## Known gaps
+
+* The dev number includes words the lexicon was written for. The test number is the one to quote.
+* English loans: the high tone in stopped syllables, short vowels and the falling last syllable are right only for listed words.
+* Words spelled alike with two readings (`เพลา`, `ตากลม`) get one reading.
+* The full forms of titles, ranks, laws and addresses in the abbreviation table were written by the authors. The
+  abbreviations are in PyThaiNLP's list, the full forms were not checked against a published list.
+* `ๆ` repeats one word of the segmenter, also where a phrase is meant.

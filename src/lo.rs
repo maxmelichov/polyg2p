@@ -460,16 +460,18 @@ pub fn word(lw: &str) -> String {
 
 pub fn join(_outs: &mut [Out]) {}
 
-/// Abbreviations, read in full. The second list only after a number.
+/// Abbreviations read in full: months and the era of CLDR (lo.xml). `UNITS` (CLDR too) only after a number; `ຊມ` is
+/// both centimetre and hour there and is read as the first.
 const ABBREV: &[(&str, &str)] = &[
-    ("ພ.ສ.", "ພຸດທະສັກກະລາດ"), ("ຄ.ສ.", "ຄິດສັກກະລາດ"), ("ສປປ", "ສາທາລະນະລັດ ປະຊາທິປະໄຕ ປະຊາຊົນ"), ("ດຣ.", "ດອກເຕີ"),
-    ("ຯລຯ", "ແລະ ອື່ນ ອື່ນ"),
+    ("ຄ.ສ.", "ຄຣິດສັກກະລາດ"), ("ມ.ກ.", "ມັງກອນ"), ("ກ.ພ.", "ກຸມພາ"), ("ມ.ນ.", "ມີນາ"), ("ມ.ສ.", "ເມສາ"), ("ພ.ພ.", "ພຶດສະພາ"),
+    ("ມິ.ຖ.", "ມິຖຸນາ"), ("ກ.ລ.", "ກໍລະກົດ"), ("ສ.ຫ.", "ສິງຫາ"), ("ກ.ຍ.", "ກັນຍາ"), ("ຕ.ລ.", "ຕຸລາ"), ("ພ.ຈ.", "ພະຈິກ"), ("ທ.ວ.", "ທັນວາ"),
 ];
 const UNITS: &[(&str, &str)] = &[
-    ("°C", "ອົງສາເຊ"), ("℃", "ອົງສາເຊ"), ("₭", "ກີບ"), ("ກມ", "ກິໂລແມັດ"), ("ຊມ", "ຊັງຕີແມັດ"), ("ມມ", "ມີລີແມັດ"), ("ກກ", "ກິໂລກາມ"),
+    ("°C", "ອົງສາ ຊີ"), ("℃", "ອົງສາ ຊີ"), ("₭", "ກີບ"), ("ກມ/ຊມ", "ກິໂລແມັດຕໍ່ຊົ່ວໂມງ"), ("ກມ²", "ກິໂລຕາແມັດ"), ("ມ²", "ຕາແມັດ"),
+    ("ມ³", "ແມັດກ້ອນ"), ("ກມ", "ກິໂລແມັດ"), ("ຊມ", "ຊັງຕີແມັດ"), ("ມມ", "ມິນລິແມັດ"), ("ມກ", "ມິນລີກຣາມ"), ("ນທ", "ນາທີ"), ("ມ", "ແມັດ"),
 ];
 
-/// Text to text, before the tokenizer: digits, `ໆ`, abbreviations, clock times, ranges.
+/// Text to text, before the tokenizer: digits, `ໆ`, abbreviations, clock times.
 pub fn prenormalize(text: &str) -> String {
     let mut s: Vec<char> = Vec::with_capacity(text.len());
     for c in text.chars() {
@@ -518,17 +520,6 @@ pub fn prenormalize(text: &str) -> String {
                 continue;
             }
             after_number = true;
-            if matches!(s.get(k), Some('-' | '–')) {
-                let mut d = k + 1;
-                while s.get(d) == Some(&' ') {
-                    d += 1;
-                }
-                if digit(d) && s[k + 1..].iter().take_while(|c| **c != ' ').filter(|c| **c == '-').count() == 0 {
-                    out.push_str(" ຫາ ");
-                    i = d;
-                    continue;
-                }
-            }
             i = j;
             continue;
         }
@@ -569,51 +560,30 @@ pub fn prenormalize(text: &str) -> String {
 
 const ONES: [&str; 10] = ["ສູນ", "ໜຶ່ງ", "ສອງ", "ສາມ", "ສີ່", "ຫ້າ", "ຫົກ", "ເຈັດ", "ແປດ", "ເກົ້າ"];
 
-/// `n` below a hundred; 20 is `ຊາວ`, a final 1 after a higher digit `ເອັດ`.
-fn below_100(n: u128, higher: bool, out: &mut Vec<String>) {
-    let (t, u) = (n / 10, n % 10);
-    match t {
-        0 => {}
-        1 => out.push("ສິບ".into()),
-        2 => out.push("ຊາວ".into()),
-        _ => out.push(format!("{}ສິບ", ONES[t as usize])),
-    }
-    match u {
-        0 => {}
-        1 if higher || t > 0 => out.push("ເອັດ".into()),
-        _ => out.push(ONES[u as usize].into()),
-    }
-}
+const PLACES: [&str; 6] = ["", "ສິບ", "ຮ້ອຍ", "ພັນ", "ໝື່ນ", "ແສນ"];
 
-/// Thousands are counted in tens (10 000 `ສິບພັນ`), a hundred thousand is `ແສນ`, 10⁹ `ຕື້`.
+/// As in CLDR's rules: 1 after tens is `ເອັດ`, 20 `ຊາວ`, 10 `ສິບ`, 10 000 `ໝື່ນ`, a million and above count `ລ້ານ`.
 pub fn cardinal(n: u128) -> Vec<String> {
     if n == 0 {
         return vec![ONES[0].into()];
     }
-    if n >= 1_000_000_000_000 {
+    if n >= 1_000_000_000_000_000_000 {
         return n.to_string().bytes().map(|d| ONES[usize::from(d - b'0')].to_string()).collect();
     }
     let mut out = Vec::new();
-    for (v, name) in [(n / 1_000_000_000, "ຕື້"), (n / 1_000_000 % 1000, "ລ້ານ")] {
-        if v > 0 {
-            out.extend(cardinal(v));
-            out.push(name.into());
+    if n >= 1_000_000 {
+        out = cardinal(n / 1_000_000);
+        out.push("ລ້ານ".into());
+    }
+    for p in (0..6).rev() {
+        match (p, n / 10u128.pow(p) % 10) {
+            (_, 0) => {}
+            (0, 1) if n / 10 % 10 > 0 => out.push("ເອັດ".into()),
+            (1, 1) => out.push(PLACES[1].into()),
+            (1, 2) => out.push("ຊາວ".into()),
+            (_, d) => out.push(format!("{}{}", ONES[d as usize], PLACES[p as usize])),
         }
     }
-    let (r, high) = (n % 1_000_000, n >= 1_000_000);
-    if r / 100_000 > 0 {
-        out.push(ONES[(r / 100_000) as usize].into());
-        out.push("ແສນ".into());
-    }
-    if r / 1000 % 100 > 0 {
-        below_100(r / 1000 % 100, false, &mut out);
-        out.push("ພັນ".into());
-    }
-    if r / 100 % 10 > 0 {
-        out.push(ONES[(r / 100 % 10) as usize].into());
-        out.push("ຮ້ອຍ".into());
-    }
-    below_100(r % 100, high || r >= 100, &mut out);
     out
 }
 
@@ -673,10 +643,10 @@ mod tests {
             (0, "ສູນ"),
             (11, "ສິບເອັດ"),
             (21, "ຊາວເອັດ"),
-            (101, "ໜຶ່ງຮ້ອຍເອັດ"),
+            (101, "ໜຶ່ງຮ້ອຍໜຶ່ງ"),
             (1975, "ໜຶ່ງພັນເກົ້າຮ້ອຍເຈັດສິບຫ້າ"),
-            (250_000, "ສອງແສນຫ້າສິບພັນ"),
-            (999_999, "ເກົ້າແສນເກົ້າສິບເກົ້າພັນເກົ້າຮ້ອຍເກົ້າສິບເກົ້າ"),
+            (250_000, "ສອງແສນຫ້າໝື່ນ"),
+            (999_999, "ເກົ້າແສນເກົ້າໝື່ນເກົ້າພັນເກົ້າຮ້ອຍເກົ້າສິບເກົ້າ"),
         ] {
             assert_eq!(cardinal(n).concat(), w, "{n}");
         }
@@ -689,7 +659,6 @@ mod tests {
             ("ຊ້າໆ", "ຊ້າ ຊ້າ"),
             ("ປີ ໒໐໒໔", "ປີ 2024"),
             ("8:30 ໂມງ", "8 ໂມງ 30 ນາທີ"),
-            ("5-10 ຄົນ", "5 ຫາ 10 ຄົນ"),
             ("₭5000", "5000 ກີບ"),
             ("10 ກມ", "10 ກິໂລແມັດ"),
         ] {

@@ -1030,7 +1030,8 @@ pub fn word(lw: &str) -> String {
 
 pub fn join(_outs: &mut [Out]) {}
 
-/// Abbreviations with full stops, and what is read. Those of only consonants that are not here are spelled out by
+/// Abbreviations with full stops, and what is read. Months and eras are CLDR's (th.xml); titles, ranks, laws and
+/// addresses are abbreviations of PyThaiNLP's word list, their full forms written by the authors. Those of only consonants that are not here are spelled out by
 /// their letter names (`ส.ส.` sɔː sɔː, `อบต.`), as Thai speakers do.
 const ABBREV: &[(&str, &str)] = &[
     ("พ.ศ.", "พุทธศักราช"), ("ค.ศ.", "คริสต์ศักราช"), ("ร.ศ.", "รัตนโกสินทร์ศก"), ("จ.ศ.", "จุลศักราช"), ("ฮ.ศ.", "ฮิจเราะห์ศักราช"),
@@ -1049,7 +1050,7 @@ const ABBREV: &[(&str, &str)] = &[
     ("กรุงเทพฯ", "กรุงเทพมหานคร"),
 ];
 
-/// Units and other abbreviations read so only after a number.
+/// Units (CLDR th.xml) and other abbreviations read so only after a number.
 const UNITS: &[(&str, &str)] = &[
     ("°C", "องศาเซลเซียส"), ("℃", "องศาเซลเซียส"), ("°F", "องศาฟาเรนไฮต์"), ("กม./ชม.", "กิโลเมตรต่อชั่วโมง"), ("ตร.กม.", "ตารางกิโลเมตร"), ("ตร.ม.", "ตารางเมตร"), ("ตร.ว.", "ตารางวา"),
     ("ลบ.ม.", "ลูกบาศก์เมตร"), ("กก.", "กิโลกรัม"), ("กม.", "กิโลเมตร"), ("ซม.", "เซนติเมตร"), ("มม.", "มิลลิเมตร"), ("มก.", "มิลลิกรัม"),
@@ -1230,22 +1231,20 @@ pub fn prenormalize(text: &str) -> String {
 const ONES: [&str; 10] = ["ศูนย์", "หนึ่ง", "สอง", "สาม", "สี่", "ห้า", "หก", "เจ็ด", "แปด", "เก้า"];
 const PLACES: [&str; 6] = ["", "สิบ", "ร้อย", "พัน", "หมื่น", "แสน"];
 
-/// `n` below a million; a final 1 after a higher digit is `เอ็ด`, 20 is `ยี่สิบ`, 10 is `สิบ`.
-fn below_million(n: u128, higher: bool, out: &mut Vec<String>) {
-    let mut written = higher;
+/// `n` below a million as in CLDR's rules: 1 after tens is `เอ็ด` (101 `หนึ่งร้อยหนึ่ง`), 20 is `ยี่สิบ`, 10 is `สิบ`.
+fn below_million(n: u128, out: &mut Vec<String>) {
     for p in (0..6).rev() {
         let d = (n / 10u128.pow(p)) % 10;
         if d == 0 {
             continue;
         }
         let one = match (p, d) {
-            (0, 1) if written => "เอ็ด",
+            (0, 1) if n / 10 % 10 > 0 => "เอ็ด",
             (1, 1) => "",
             (1, 2) => "ยี่",
             _ => ONES[d as usize],
         };
         out.push(format!("{one}{}", PLACES[p as usize]));
-        written = true;
     }
 }
 
@@ -1261,7 +1260,7 @@ pub fn cardinal(n: u128) -> Vec<String> {
         out = cardinal(n / 1_000_000);
         out.push("ล้าน".into());
     }
-    below_million(n % 1_000_000, n >= 1_000_000, &mut out);
+    below_million(n % 1_000_000, &mut out);
     out
 }
 
@@ -1343,7 +1342,7 @@ mod tests {
             (0, "ศูนย์"),
             (11, "สิบเอ็ด"),
             (21, "ยี่สิบเอ็ด"),
-            (101, "หนึ่งร้อยเอ็ด"),
+            (101, "หนึ่งร้อยหนึ่ง"),
             (2540, "สองพันห้าร้อยสี่สิบ"),
             (999_999, "เก้าแสนเก้าหมื่นเก้าพันเก้าร้อยเก้าสิบเก้า"),
             (21_000_000, "ยี่สิบเอ็ดล้าน"),
