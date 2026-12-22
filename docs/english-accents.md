@@ -87,14 +87,17 @@ languages.
 
 | | words in the list (834) | other Britfone words (11,003) | words Britfone lacks (53,859) |
 |---|---|---|---|
-| plain `en` scored as British | 24.3% | 69.5% | 41.9% |
-| `en-gb`, rules only | 33.6% | 92.5% | 55.9% |
-| `en-gb` | 93.6% | 92.6% | 56.1% |
+| plain `en` scored as British | 27.7% | 69.5% | 46.8% |
+| `en-gb`, rules only | 37.8% | 92.5% | 62.5% |
+| `en-gb` | 94.2% | 92.3% | 62.7% |
+
+Measured 2026-12-22, after the lexicon grew by 58,000 words and the unknown-word model was retrained; the build before that scored 94.2%, 92.3%
+and 57.5% on the last row.
 
 The first column is not an independent result for the full variant: those entries were kept
 because this reference confirms them (or, for words it lacks, is not consulted). The other two columns are independent of the list. The
 last one is mostly rare words and names, where the out-of-vocabulary model does the work (plain
-`en` scores 62% on the same kind of list against American pronunciations).
+`en` scores 68% on the same kind of list against American pronunciations).
 
 Rules against Britfone itself: 90.5% of 15,147 words agree up to secondary stress and the
 spelling of unstressed vowels.
@@ -110,11 +113,8 @@ so an accent adds about 30-50% on top of plain `en`, which is unchanged.
 
 ## Tests
 
-`cargo test` runs the rule tests. The sentence and word cases need the English lexicon:
-
-```
-POLYG2P_DATA=<dir with en.lex and en.g2p> cargo test --test en_accent -- --include-ignored
-```
+`cargo test --test en_accent` runs the rule tests and the sentence and word cases, with the English data of the Python package (or the folder in
+`POLYG2P_DATA`).
 
 ## Rebuilding the word list
 
