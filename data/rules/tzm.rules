@@ -1,0 +1,229 @@
+// Central Atlas Tamazight in Tifinagh, read as in the Middle Atlas (Ayt Ndhir, Ayt Ayache). Sources: Wikipedia, Central Atlas
+// Tamazight (phonemes, allophones of the vowels, epenthesis), after Penchoen 1973 and Abdel-Massih 1971.
+// Single b d g k t are the spirants β ð ʝ ç θ, double ones stops, double ɣ is qː. The neutral vowel ə is not written; it opens
+// every consonant that has no vowel, counted from the end of the word (ⵍⵎⴷ lməð, ⵍⴱⵃⵔ ləβħər). a is æ, but ɑ at the end of a word,
+// next to uvulars and pharyngeals and in a word with an emphatic consonant; i and u are ɪ ʊ there.
+// Numbers above three are the Arabic ones, as these dialects count.
+// Not said here: the assimilations between words, the variation between the tribes. No word stress is marked.
+name = Central Atlas Tamazight
+alias = tzm
+script = Tfng
+thousands = .
+gold = tzm_tfng_narrow
+
+[classes]
+V = a i u ə
+
+C = β ʃ ð ðˤ f ʝ h ħ ʒ ç l m n p q r rˤ s sˤ θ tˤ w χ j z zˤ ʁ ʕ v xʷ ɣʷ qʷ χʷ ʁʷ
+CC = bː t͡ʃː dː tˤː fː ɡː hː ħː d͡ʒː kː lː mː nː pː qː rː rˤː sː sˤː tː ɡʷː χː jː zː zˤː ʕː vː kʷː qʷː χʷː ʁʷː
+A = β ʃ ð ðˤ f ʝ h ħ ʒ ç l m n p q r rˤ s sˤ θ tˤ w χ j z zˤ ʁ ʕ v xʷ ɣʷ qʷ χʷ ʁʷ bː t͡ʃː dː tˤː fː ɡː hː ħː d͡ʒː kː lː mː nː pː qː rː rˤː sː sˤː tː ɡʷː χː jː zː zˤː ʕː vː kʷː qʷː χʷː ʁʷː
+IL = sː tː tˤː
+IS = s t tˤ
+PL = θ s r
+EM = tˤ sˤ rˤ
+UV = s ʃ ç χ f θ
+VO = z ʒ ʝ ʁ β ð
+E = ðˤ sˤ tˤ zˤ rˤ sˤː tˤː zˤː rˤː
+G = χ ʁ q χʷ ʁʷ qʷ χː qː ħ ʕ ħː ʕː
+
+[map]
+ⴰ > a
+ⵉ > i
+ⵓ > u
+ⴻ > ə
+ⴱ > β
+ⴱⴱ > bː
+ⵛ > ʃ
+ⵛⵛ > t͡ʃː
+ⴷ > ð
+ⴷⴷ > dː
+ⴹ > ðˤ
+ⴹⴹ > tˤː
+ⴼ > f
+ⴼⴼ > fː
+ⴳ > ʝ
+ⴳⴳ > ɡː
+ⵀ > h
+ⵀⵀ > hː
+ⵃ > ħ
+ⵃⵃ > ħː
+ⵊ > ʒ
+ⵊⵊ > d͡ʒː
+ⴽ > ç
+ⴽⴽ > kː
+ⵍ > l
+ⵍⵍ > lː
+ⵎ > m
+ⵎⵎ > mː
+ⵏ > n
+ⵏⵏ > nː
+ⵒ > p
+ⵒⵒ > pː
+ⵇ > q
+ⵇⵇ > qː
+ⵔ > r
+ⵔⵔ > rː
+ⵕ > rˤ
+ⵕⵕ > rˤː
+ⵙ > s
+ⵙⵙ > sː
+ⵚ > sˤ
+ⵚⵚ > sˤː
+ⵜ > θ
+ⵜⵜ > tː
+ⵟ > tˤ
+ⵟⵟ > tˤː
+ⵡ > w
+ⵡⵡ > ɡʷː
+ⵅ > χ
+ⵅⵅ > χː
+ⵢ > j
+ⵢⵢ > jː
+ⵣ > z
+ⵣⵣ > zː
+ⵥ > zˤ
+ⵥⵥ > zˤː
+ⵖ > ʁ
+ⵖⵖ > qː
+ⵄ > ʕ
+ⵄⵄ > ʕː
+ⵠ > v
+ⵠⵠ > vː
+ⴽⵯ > xʷ
+ⴽⴽⵯ > kʷː
+ⴽⵯⴽⵯ > kʷː
+ⴳⵯ > ɣʷ
+ⴳⴳⵯ > ɡʷː
+ⴳⵯⴳⵯ > ɡʷː
+ⵇⵯ > qʷ
+ⵇⵇⵯ > qʷː
+ⵇⵯⵇⵯ > qʷː
+ⵅⵯ > χʷ
+ⵅⵅⵯ > χʷː
+ⵅⵯⵅⵯ > χʷː
+ⵖⵯ > ʁʷ
+ⵖⵖⵯ > ʁʷː
+ⵖⵯⵖⵯ > ʁʷː
+ⵯ > ʷ
+- > 0
+
+[post]
+// the t that closes a feminine noun keeps to the consonant before it
+θ > ƭ / #θ{*}*{A}_# | (w|j|ʕ)_#
+j > i / {A}_# | #_{A}
+w > u / {A}_# | #_{A}
+0 << ə / {A}_{C}{A} | {A}_{A}# | {A}_{CC} | #_{A}# | {A}_{A}ƭ
+ƭ > θ
+{IL} > {IS} / #_
+// Ayt Ndhir
+ʁ > ʁː / #i_{V}
+// emphasis spreads over the word
+{PL} > {EM} / {E}{*}*_ | _{*}*{E}
+// voice of the next consonant
+{UV} > {VO} / _(ð|ðˤ|β|z|zˤ|ʒ)
+{VO} > {UV} / _(θ|f|tˤ)
+ə > i / _ʝ
+a > ɑ / _# | {G}_ | _{G} | {E}{*}*_ | _{*}*{E}
+i > ɪ / {G}_ | _{G} | {E}{*}*_ | _{*}*{E}
+u > ʊ / {G}_ | _{G} | {E}{*}*_ | _{*}*{E}
+a > æ
+
+[stress]
+none
+
+[num]
+%n
+0: ⴰⵎⵢⴰ
+1: ⵢⵓⵏ
+2: ⵙⵉⵏ
+3: ⵛⵔⴰⴹ
+4: ⵔⴱⵄⴰ
+5: ⵅⵎⵙⴰ
+6: ⵙⵜⵜⴰ
+7: ⵙⴱⵄⴰ
+8: ⵜⵎⵏⵢⴰ
+9: ⵜⵙⵄⴰ
+10: ⵄⵛⵔⴰ
+11: ⵃⴹⴰⵛ
+12: ⵟⵏⴰⵛ
+13: ⵜⵍⵟⵟⴰⵛ
+14: ⵔⴱⵄⵟⴰⵛ
+15: ⵅⵎⵙⵟⴰⵛ
+16: ⵙⵟⵟⴰⵛ
+17: ⵙⴱⵄⵟⴰⵛ
+18: ⵜⵎⵏⵟⴰⵛ
+19: ⵜⵙⵄⵟⴰⵛ
+20: [>%a> ⵓ ]ⵄⵛⵔⵉⵏ
+30: [>%a> ⵓ ]ⵜⵍⴰⵜⵉⵏ
+40: [>%a> ⵓ ]ⵔⴱⵄⵉⵏ
+50: [>%a> ⵓ ]ⵅⵎⵙⵉⵏ
+60: [>%a> ⵓ ]ⵙⵜⵜⵉⵏ
+70: [>%a> ⵓ ]ⵙⴱⵄⵉⵏ
+80: [>%a> ⵓ ]ⵜⵎⴰⵏⵉⵏ
+90: [>%a> ⵓ ]ⵜⵙⵄⵉⵏ
+100: ⵎⵢⴰ[ ⵓ >%a>]
+200: ⵎⵉⵜⴰⵢⵏ[ ⵓ >%a>]
+300: <%c< ⵎⵢⴰ[ ⵓ >%a>]
+1000: ⴰⵍⴼ[ ⵓ >%a>]
+2000: ⴰⵍⴼⴰⵢⵏ[ ⵓ >%a>]
+3000: <%c< ⴰⵍⴰⴼ[ ⵓ >%a>]
+11000/1000: <%a< ⴰⵍⴼ[ ⵓ >%a>]
+1000000: ⵎⵍⵢⵓⵏ[ ⵓ >%a>]
+2000000: <%a< ⵎⵍⵢⵓⵏ[ ⵓ >%a>]
+%a
+0: ⴰⵎⵢⴰ
+1: ⵡⴰⵃⴷ
+2: ⵜⵏⴰⵢⵏ
+3: ⵜⵍⴰⵜⴰ
+4: ⵔⴱⵄⴰ
+5: ⵅⵎⵙⴰ
+6: ⵙⵜⵜⴰ
+7: ⵙⴱⵄⴰ
+8: ⵜⵎⵏⵢⴰ
+9: ⵜⵙⵄⴰ
+10: ⵄⵛⵔⴰ
+11: ⵃⴹⴰⵛ
+12: ⵟⵏⴰⵛ
+13: ⵜⵍⵟⵟⴰⵛ
+14: ⵔⴱⵄⵟⴰⵛ
+15: ⵅⵎⵙⵟⴰⵛ
+16: ⵙⵟⵟⴰⵛ
+17: ⵙⴱⵄⵟⴰⵛ
+18: ⵜⵎⵏⵟⴰⵛ
+19: ⵜⵙⵄⵟⴰⵛ
+20: [>%a> ⵓ ]ⵄⵛⵔⵉⵏ
+30: [>%a> ⵓ ]ⵜⵍⴰⵜⵉⵏ
+40: [>%a> ⵓ ]ⵔⴱⵄⵉⵏ
+50: [>%a> ⵓ ]ⵅⵎⵙⵉⵏ
+60: [>%a> ⵓ ]ⵙⵜⵜⵉⵏ
+70: [>%a> ⵓ ]ⵙⴱⵄⵉⵏ
+80: [>%a> ⵓ ]ⵜⵎⴰⵏⵉⵏ
+90: [>%a> ⵓ ]ⵜⵙⵄⵉⵏ
+100: ⵎⵢⴰ[ ⵓ >%a>]
+200: ⵎⵉⵜⴰⵢⵏ[ ⵓ >%a>]
+300: <%c< ⵎⵢⴰ[ ⵓ >%a>]
+1000: ⴰⵍⴼ[ ⵓ >%a>]
+2000: ⴰⵍⴼⴰⵢⵏ[ ⵓ >%a>]
+3000: <%c< ⴰⵍⴰⴼ[ ⵓ >%a>]
+11000/1000: <%a< ⴰⵍⴼ[ ⵓ >%a>]
+1000000: ⵎⵍⵢⵓⵏ[ ⵓ >%a>]
+2000000: <%a< ⵎⵍⵢⵓⵏ[ ⵓ >%a>]
+%c
+3: ⵜⵍⵜ
+4: ⵔⴱⵄ
+5: ⵅⵎⵙ
+6: ⵙⵜⵜ
+7: ⵙⴱⵄ
+8: ⵜⵎⵏ
+9: ⵜⵙⵄ
+10: ⵄⵛⵔ
+
+[symbols]
+% = ⴳ ⵎⵢⴰ
+& = ⴷ
++ = ⴷ
+€ = ⵓⵕⵓ
+$ = ⵉⴷⵓⵍⴰⵕⵏ
+
+[clitics]
+ⵏ ⴷ ⵙ ⵉ ⴳ ⵖ ⴰⴷ ⵓⵔ ⵉⵙ ⴼ ⵖⴼ ⵙⴳ ⴰⵔ

@@ -1,0 +1,105 @@
+// Akkadian (Old Babylonian to Neo-Assyrian) in the scholars' normalised transcription (šarrum, bītum) and in
+// transliteration of the cuneiform (šar-ru-um, {d}utu, e₂). Sources: Huehnergard, A Grammar of Akkadian (phonology as
+// summarised on Wikipedia, Akkadian language); Wikipedia, Old Babylonian grammar. The values are the conventional ones of
+// Assyriology: š ʃ, ṣ sˤ, ṭ tˤ, q q, ḫ χ. Logograms (LUGAL, KI) are read by their Sumerian letters.
+// No [num]: the numerals are known, their order in long numbers is not.
+// Stress, by the syllable weights of the grammars: the last syllable when it has a contracted vowel (â ê î û) or is long and
+// closed; else the last heavy syllable before the end; else the first one.
+name = Akkadian
+alias = akk
+script = Latn
+gold = akk_latn_broad
+status = indicative
+thousands = ,
+
+[classes]
+V = a e i o u aː eː iː oː uː
+LV = aː eː iː oː uː
+C = b d ɡ p t k q ʔ tˤ sˤ s z ʃ χ m n r l j w h ʕ ɣ θ
+
+[text]
+// determinatives are not spoken: {d}marduk, {giš}
+\{ {letter}+ \} > 0
+⸢ > 0
+⸣ > 0
+˹ > 0
+˺ > 0
+\[ > 0
+\] > 0
+
+[pre]
+ʿ > ʕ
+ˀ > ʾ
+ʼ > ʾ
+' > ʾ
+// šar-ru-um is one syllable šar, one rum
+a-a > a
+e-e > e
+i-i > i
+u-u > u
+[₀₁₂₃₄₅₆₇₈₉ₓ] > 0
+. > 0
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+ā > aː
+ē > eː
+ī > iː
+ō > oː
+ū > uː
+â > ˈaː
+ê > ˈeː
+î > ˈiː
+ô > ˈoː
+û > ˈuː
+á > a
+à > a
+é > e
+è > e
+í > i
+ì > i
+ú > u
+ù > u
+b > b
+d > d
+g > ɡ
+ĝ > ŋ
+ŋ > ŋ
+h > χ
+ḫ > χ
+j > j
+k > k
+l > l
+m > m
+n > n
+p > p
+q > q
+r > r
+s > s
+ṣ > sˤ
+š > ʃ
+ś > ʃ
+sz > ʃ
+t > t
+ṭ > tˤ
+w > w
+y > j
+z > z
+ʾ > ʔ
+ʕ > ʕ
+ġ > ɣ
+ṯ > θ
+- > 0
+
+[post]
+// every syllable that can carry the stress is marked, the last mark stays
+{LV} > ˈ{LV} / _{C}{V}
+{V} > ˈ{V} / _{C}{C}+{V}
+{LV} > ˈ{LV} / _{C}+#
+
+[stress]
+initial

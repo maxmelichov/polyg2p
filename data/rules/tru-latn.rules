@@ -1,0 +1,99 @@
+// Turoyo in the Latin alphabet of the Surayt textbooks (Aramaic-Online, Šlomo Surayt): š č ž j ġ ḏ ṯ ḥ ṭ ṣ ḍ, c or ʿ for ayin, ë for
+// the short central vowel. Sounds and stress as in tru.rules.
+name = Turoyo (Latin)
+alias = surayt
+script = Latn
+status = unmeasured
+include = tru
+apostrophe = ʾ
+
+[pre]
+c > ʿ
+
+[map]
+a > a
+ä > a
+b > b
+č > t͡ʃ
+d > d
+ḏ > ð
+ḍ > dˤ
+e > e
+ë > ə
+ə > ə
+f > f
+g > ɡ
+ġ > ɣ
+ǧ > d͡ʒ
+h > h
+ḥ > ħ
+i > i
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+o > o
+p > p
+q > q
+r > r
+s > s
+š > ʃ
+ṣ > sˤ
+t > t
+ṭ > tˤ
+ṯ > θ
+u > u
+v > v
+w > w
+x > x
+y > j
+z > z
+ẓ > zˤ
+ž > ʒ
+ʿ > ʕ
+ʾ > ʔ
+ʾ > 0 / #_
+
+[num]
+1: ḥa
+2: tre
+3: tloṯo
+4: arbʿo
+5: ḥamšo
+6: ëšto
+7: šawʿo
+8: tmanyo
+9: tëšʿo
+10: ʿaṣro
+11: ḥḏaʿsar
+12: traʿsar
+13: tloṯaʿsar
+14: arbaʿsar
+15: ḥamšaʿsar
+16: ëštaʿsar
+17: šwaʿsar
+18: tmonaʿsar
+19: tšaʿsar
+20: ʿëšri[ w >>]
+30: tleṯi[ w >>]
+40: arbʿi[ w >>]
+50: ḥamši[ w >>]
+60: ëšti[ w >>]
+70: šawʿi[ w >>]
+80: tmoni[ w >>]
+90: tëšʿi[ w >>]
+100: mo[ w >>]
+200: maṯe[ w >>]
+300: tlëṯmo[ w >>]
+400: arbaʿmo[ w >>]
+500: ḥammëšmo[ w >>]
+600: šeṯmo[ w >>]
+700: šwaʿmo[ w >>]
+800: tmonemo[ w >>]
+900: tšaʿmo[ w >>]
+1000: alfo[ w >>]
+2000: << alfe[ w >>]
+
+[clitics]
+w u i b d l
