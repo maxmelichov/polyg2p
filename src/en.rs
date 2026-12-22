@@ -176,18 +176,18 @@ fn join_suffix(stem: &str, p: &str, suf: &str, tail: &str) -> String {
 }
 
 /// Prefix + word, with the lexicon's stress pattern: a one-syllable prefix right before the primary stress is unstressed
-/// (dispute, miscount, rejoice with ᵻ), before a later stress it takes a secondary one (unconvinced, reorganization). An
+/// (dispute, miscount, rejoice with ᵻ, reopen with i), before a later stress it takes a secondary one (unconvinced, reorganization). An
 /// initial ɐ is ə inside the word (unaffected), ɚ links with ɹ (superintend) and s + s is one s (dissent).
 fn join_prefix(pre: &str, ph: &str, p: &str) -> String {
     let mut rest = p.strip_prefix('ɐ').map_or_else(|| p.to_string(), |r| format!("ə{r}"));
     let vowels = |s: &str| s.chars().filter(|&c| VOWEL_START.contains(c)).count();
     let next_primary = p.find('ˈ').is_some_and(|i| vowels(&p[..i]) == 0);
     let mut head = ph.to_string();
-    if matches!(pre, "un" | "re" | "non" | "pre" | "mis" | "dis" | "sub") {
+    if matches!(pre, "un" | "re" | "non" | "pre" | "mis" | "dis" | "sub" | "trans") {
         head = head.replace('ˌ', "");
         if next_primary {
             if pre == "re" {
-                head = "ɹᵻ".into();
+                head = if starts_with_vowel(p) { "ɹi" } else { "ɹᵻ" }.into();
             }
         } else {
             let i = head.find(|c| VOWEL_START.contains(c)).unwrap_or(0);
@@ -196,6 +196,10 @@ fn join_prefix(pre: &str, ph: &str, p: &str) -> String {
     }
     if head.ends_with('ɚ') && starts_with_vowel(p) {
         head.push('ɹ');
+    }
+    // transact, transgender with z, transfigure with s
+    if pre == "trans" && rest.starts_with(|c| !matches!(c, 'p' | 't' | 'k' | 'f' | 'θ' | 's' | 'ʃ' | 'ʧ' | 'h')) {
+        head = head.replace('s', "z");
     }
     if head.ends_with('s') && rest.starts_with('s') {
         rest.remove(0);
@@ -222,20 +226,56 @@ fn table(s: &'static str) -> HashMap<&'static str, &'static str> {
     s.lines().filter_map(|l| l.split_once('\t')).collect()
 }
 
+/// Lexicon entries that are a name or a rare word where they start a longer one (gram-marian, merc-hantman, reap-portions).
+const NOT_HEAD: &[&str] = &[
+    "bene", "best", "brus", "che", "clothe", "cull", "dea", "decom", "dep", "exec", "gram", "hal", "hear", "isom", "laun", "lie", "lieu", "mace", "malin",
+    "merc", "mis", "mono", "muds", "par", "quon", "reap", "sir", "sten", "stent",
+];
+/// Heads in -s that are a word of their own, so the s is not the start of the second element.
+const PLURAL_HEAD: &[&str] = &["news", "sales", "sports", "clothes", "gas", "bus", "cross", "class", "glass", "grass", "brass", "press", "mass", "pass"];
+/// Second elements (without a plural -s) that surnames and place names do not end in: only these split a word with a capital.
+const NOUN_TAILS: &[&str] = &[
+    "back", "backed", "bag", "ball", "band", "bird", "bitten", "board", "boarding", "boat", "bodie", "body", "bone", "book", "bound", "box", "boxe", "boxing",
+    "brain", "brained", "bread", "break", "breaker", "breaking", "breeding", "broiled", "broker", "brush", "brushe", "button", "cake", "cap", "car", "card",
+    "care", "case", "cast", "caster", "casting", "catcher", "chair", "chat", "check", "checked", "checker", "checking", "children", "cloth", "clothe", "coat",
+    "coated", "code", "crow", "cutter", "cutting", "dog", "down", "drop", "eye", "fight", "fighter", "fighting", "finger", "fish", "fishe", "flie", "flight",
+    "fly", "folk", "footed", "girl", "guard", "gun", "hair", "handed", "headed", "hearted", "heartedly", "hole", "holder", "hook", "horn", "house", "keeper",
+    "kill", "knife", "knive", "light", "line", "link", "load", "loaded", "loading", "locker", "loud", "maid", "maker", "making", "maxxing", "monger", "most",
+    "mouth", "mouthed", "nail", "necked", "nut", "out", "over", "paper", "parent", "person", "piece", "pipe", "plane", "play", "pole", "pot", "proof",
+    "proofed", "proofing", "roll", "rolled", "room", "row", "saw", "scape", "screen", "screening", "script", "shake", "shaker", "shell", "shift", "shirt", "shop",
+    "shot", "show", "sick", "skin", "smith", "space", "spread", "spring", "stand", "stick", "stopper", "stream", "streaming", "string", "stroke", "suit", "surfing",
+    "sucker", "tail", "tailed", "time", "tooth", "top", "trap", "up", "waiter", "walker", "wall", "ware", "watch", "watche", "water", "way", "weight", "woman", "women",
+    "word", "work", "writer", "writing",
+];
+
 const VOWEL_START: &str = "aeiouæɑɔəɛɜɪʊʌɚᵻɐ";
 
-/// A heteronym whose reading the word before it settles, whatever the heteronym model says: "long live the king",
-/// "they went live", "to wound" (the past of "wind" never follows "to" or a modal), "had better read".
-fn fixed_reading(prev: &str, w: &str) -> Option<&'static str> {
-    const BASE: &[&str] = &[
-        "to", "will", "would", "shall", "should", "can", "could", "may", "might", "must", "did", "do", "does", "not", "cannot", "can't", "won't", "wouldn't",
-        "couldn't", "didn't", "don't", "doesn't",
-    ];
+/// A heteronym whose reading the words before it settle, whatever the heteronym model says: "long live the king",
+/// "they went live", "to wound" (the past of "wind" never follows "to" or a modal, but "was not wound" is one), "had better
+/// read" (not "is better read than"), "takes supplements". `prev` is the word before, `prev2` the one before that.
+fn fixed_reading(prev2: &str, prev: &str, w: &str) -> Option<&'static str> {
+    let base = |x: &str| {
+        matches!(
+            x,
+            "to" | "will" | "would" | "shall" | "should" | "can" | "could" | "may" | "might" | "must" | "did" | "do" | "does" | "cannot" | "can't" | "won't"
+                | "wouldn't" | "couldn't" | "didn't" | "don't" | "doesn't"
+        )
+    };
     match w {
         "live" if prev == "long" => Some("lˈɪv"),
         "live" if matches!(prev, "goes" | "went" | "going") => Some("lˈaɪv"),
-        "wound" if BASE.contains(&prev) => Some("wˈuːnd"),
-        "read" if prev == "better" => Some("ɹˈiːd"),
+        "wound" if base(prev) || prev == "not" && base(prev2) => Some("wˈuːnd"),
+        "read" if prev == "better" && (prev2 == "had" || prev2.ends_with("'d")) => Some("ɹˈiːd"),
+        // the verb follows its subject, never another verb
+        "supplements"
+            if matches!(
+                prev,
+                "take" | "takes" | "took" | "taken" | "taking" | "buy" | "buys" | "bought" | "buying" | "sell" | "sells" | "sold" | "selling" | "need"
+                    | "needs" | "use" | "uses" | "used" | "using" | "give" | "gives" | "gave" | "giving"
+            ) =>
+        {
+            Some("sˈʌpləmənʦ")
+        }
         _ => None,
     }
 }
@@ -364,11 +404,12 @@ impl English {
     /// A compound read as its two words, first-stressed: a known word + a second element that compounds of the lexicon
     /// have (`data/en_compound_tails.tsv`: wash-stand, touch-screen), else a 4+ letter word + a 6+ letter word
     /// (country-women, church-warden). The longest second element wins. Any two known words would be wrong more often than
-    /// the model (hatred = hat+red, theories = theo+ries).
-    fn compound(&self, lw: &str) -> Option<String> {
+    /// the model (hatred = hat+red, theories = theo+ries). A word with a capital (`name`) is only split before a second element
+    /// that names do not end in ([`NOUN_TAILS`]: Touchscreens, Livestreams; not Townsend, Salisbury).
+    fn compound(&self, lw: &str, name: bool) -> Option<String> {
         let lex = self.lex.as_ref()?;
         let n = lw.len();
-        if lw.ends_with("ness") || lw.ends_with("ability") {
+        if lw.ends_with("ness") || lw.ends_with("ability") || lw.ends_with("abilities") || lw.ends_with("fullest") {
             return None;
         }
         let head = |a: &str| {
@@ -377,18 +418,28 @@ impl English {
                 "bow" => "bˈoʊ",
                 "every" => "ˈɛvɹi",
                 "tele" => return None,
+                _ if NOT_HEAD.contains(&a) => return None,
                 _ => lex.get(a).filter(|p| p.contains('ˈ'))?,
             };
             Some(p.strip_suffix('ʦ').map_or_else(|| p.to_string(), |h| format!("{h}ts")))
         };
         for i in 3..n.saturating_sub(2) {
+            if name && !NOUN_TAILS.contains(&lw[i..].trim_end_matches('s')) {
+                continue;
+            }
             if let (Some(t), Some(h)) = (self.tails.get(&lw[i..]), head(&lw[..i])) {
+                // door-stops, not doors-tops: the s belongs to the second word when that is one
+                if lw[..i].ends_with('s') && !PLURAL_HEAD.contains(&&lw[..i]) {
+                    if let (Some(t), Some(h)) = (lex.get(&lw[i - 1..]), head(&lw[..i - 1])) {
+                        return Some(h + &t.replace('ˌ', "").replace('ˈ', "ˌ"));
+                    }
+                }
                 return Some(h + t);
             }
         }
         for i in 4..n.saturating_sub(5) {
             // ortho-, retro-, omni- are no words here, and maceration is not mace + ration
-            if lw[..i].ends_with(['a', 'i', 'o']) || lw.ends_with("ion") {
+            if lw[..i].ends_with(['a', 'i', 'o']) || lw.ends_with("ion") || name && !NOUN_TAILS.contains(&lw[i..].trim_end_matches('s')) {
                 continue;
             }
             if let (Some(t), Some(h)) = (lex.get(&lw[i..]), head(&lw[..i])) {
@@ -415,6 +466,10 @@ impl English {
         for (suf, sp) in SUF {
             // a word in -ss is not a plural (cross, amiss), a name in -er not a verb + er (Bracher, Greiner)
             if *suf == "s" && lw.ends_with("ss") || *suf == "er" && name {
+                continue;
+            }
+            // imposter + s, not impost + ers
+            if *suf == "ers" && lex.get(&lw[..n - 1]).is_some_and(|p| p.ends_with('ɚ') || p.ends_with("ɪɹ")) {
                 continue;
             }
             if let Some(stem) = lw.strip_suffix(suf) {
@@ -472,19 +527,21 @@ impl English {
         const PRE: &[(&str, &str)] = &[
             ("un", "ʌn"), ("re", "ɹˌiː"), ("non", "nˌɑːn"), ("pre", "pɹˌiː"), ("over", "ˌoʊvɚ"), ("under", "ˌʌndɚ"),
             ("out", "ˌaʊt"), ("mis", "mˌɪs"), ("dis", "dˌɪs"), ("anti", "ˌæntaɪ"), ("super", "sˌuːpɚ"),
-            ("sub", "sˌʌb"), ("inter", "ˌɪntɚ"), ("counter", "kˌaʊntɚ"), ("multi", "mˌʌlti"), ("self", "sˌɛlf"),
+            ("sub", "sˌʌb"), ("trans", "tɹˌæns"), ("hyper", "hˌaɪpɚ"), ("semi", "sˌɛmi"), ("post", "pˌoʊst"), ("inter", "ˌɪntɚ"), ("counter", "kˌaʊntɚ"), ("multi", "mˌʌlti"), ("self", "sˌɛlf"),
         ];
         for (pre, pp) in PRE {
             if let Some(rest) = lw.strip_prefix(pre) {
                 let rest = rest.trim_start_matches('-');
-                if rest.len() >= 4 {
+                // nouns made with these are first-stressed (hyperlink, postcode, postmistress)
+                let noun = matches!(*pre, "trans" | "hyper" | "semi" | "post") && (self.tails.contains_key(rest) || rest.starts_with("mistress"));
+                if rest.len() >= 4 && !noun {
                     if let Some(p) = lex.get(rest) {
                         return Some(join_prefix(pre, pp, p));
                     }
                 }
             }
         }
-        if name { None } else { self.compound(lw) }
+        self.compound(lw, name)
     }
 
     /// Context-free pronunciation of one word (a heteronym gets its dictionary default here;
@@ -656,7 +713,8 @@ impl English {
             if let Some((m, u, at)) = &hg {
                 if m.covers(&src) {
                     let prev = if k > 0 && !outs[k - 1].pause_after { outs[k - 1].src.as_str() } else { "" };
-                    if let Some(p) = fixed_reading(prev, &src) {
+                    let prev2 = if k > 1 && !prev.is_empty() && !outs[k - 2].pause_after { outs[k - 2].src.as_str() } else { "" };
+                    if let Some(p) = fixed_reading(prev2, prev, &src) {
                         outs[k].ph = p.to_string();
                         continue;
                     }

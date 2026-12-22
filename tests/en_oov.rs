@@ -172,3 +172,44 @@ fn lexicon_additions() {
         ],
     );
 }
+
+/// Words that only look like two known ones, or like stem + suffix, are not split; trans-, hyper- and semi- leave the stress
+/// on the stem; re- before a stressed vowel is ɹi.
+#[test]
+fn no_wrong_splits() {
+    let g = engine();
+    check(
+        &g,
+        &[
+            ("doorstops", "dˈɔːɹstˌɑːps"),
+            ("imposters", "ɪmpˈɔːstɚz"),
+            ("grammarian", "ɡɹæmˈɛɹiən"),
+            ("stentorian", "stɛntˈɔːɹiən"),
+            ("merchantman", "mˈɜːʧəntmən"),
+            ("semiskilled", "sˌɛmiskˈɪld"),
+            ("transphobia", "tɹænsfˈoʊbiə"),
+            ("transfigure", "tɹænsfˈɪɡjɚ"),
+            ("hyperventilate", "hˌaɪpɚvˈɛntɪlˌeɪt"),
+            ("hypermarket", "hˈaɪpɚmˌɑːɹkɪt"),
+            ("reupload", "ɹiˈʌplˌoʊd"),
+            ("reorganise", "ɹiˈɔːɹɡənˌaɪz"),
+        ],
+    );
+    for (w, first) in [
+        ("mudslinger", "mˈʌʣ"), ("macerating", "mˈeɪs"), ("execrating", "ɛɡz"), ("bestridden", "bˈɛst"), ("monolog", "mˈoʊnoʊ"),
+        ("readabilities", "ɹˈɛd"), ("reapportions", "ɹˈiːp"),
+    ] {
+        assert!(!en(&g, w).starts_with(first), "{w} {}", en(&g, w));
+    }
+}
+
+/// A capital does not change the reading of a compound (start of a sentence, title), but names are not split.
+#[test]
+fn compounds_with_a_capital() {
+    let g = engine();
+    for w in ["Touchscreens", "Livestreams", "Washstand", "Countrywomen"] {
+        assert_eq!(en(&g, w), en(&g, &w.to_lowercase()), "{w}");
+    }
+    check(&g, &[("Merkel", "mˈɜːkəl"), ("Townsend", "tˈaʊnzənd"), ("Salisbury", "sˈælzbɚɹi")]);
+    assert!(!en(&g, "Gateshead").contains("hˌɛd"), "{}", en(&g, "Gateshead"));
+}

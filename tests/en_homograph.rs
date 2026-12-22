@@ -89,6 +89,12 @@ fn fixed_by_the_word_before() {
         ("They went live in March with the new system.", "lˈaɪv"),
         ("I did not mean to wound you with my words.", "wˈuːnd"),
         ("You had better read it aloud to all of us.", "ɹˈiːd"),
+        ("I would not wound him with my words.", "wˈuːnd"),
+        // and readings it does not settle
+        ("The watch was not wound last night.", "wˈaʊnd"),
+        ("He is better read than most.", "ɹˈɛd"),
+        ("She takes supplements every day.", "sˈʌpləmənʦ"),
+        ("A part-time job supplements his income.", "sˌʌpləmˈɛnʦ"),
     ] {
         let p = g.phonemize(s, Lang::En);
         assert!(p.contains(want), "{s} -> {p}");
