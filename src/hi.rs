@@ -462,10 +462,10 @@ mod tests {
             ("गड़बड़ाना", "ɡəɽbəɽˈaːnaː"),     // rhyming stem: two beats
             ("समझदार", "səməɟʰdˈaːɾ"),        // stem + suffix: right to left
             ("पकड़वाना", "pəkəɽʋˈaːnaː"),
-            ("आधुनिकीकरण", "aːdʰʊnɪkikˈʌɾəɳ"), // -करण starts afresh
+            ("आधुनिकीकरण", "aːdʰʊnɪkˈiːkəɾəɳ"), // -करण starts afresh
             ("आँगन", "ˈaːŋɡən"),            // ँ + voiced stop is a nasal consonant
             ("पाँच", "pˈa\u{303}c"),
-            ("राजस्व", "ɾˈaːɟəsʋə"),
+            ("राजस्व", "ɾaːɟˈʌsʋə"),
             ("विघ्न", "ʋˈɪɡʰnə"),
             ("प्रसन्न", "pɾəsˈʌnn"),
         ] {

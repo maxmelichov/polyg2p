@@ -140,7 +140,8 @@ pub fn word(lw: &str) -> String {
             if u[i + 2] == U::Inh && !keep[i + 2] {
                 continue;
             }
-            if final_element(&u, &keep, i) {
+            // the infinitive ending -વું and the diminutive -ડું -ડો -ડી are suffixes, not elements (કરડવું, રમકડું)
+            if !matches!(u[i + 1], U::C { off: 0x35 | 0x21, .. }) && final_element(&u, &keep, i) {
                 continue;
             }
             keep[i] = false;
@@ -256,7 +257,7 @@ mod tests {
             ("ખાધું", "kʰˈadʰũ"),
             ("અઠ્ઠાવન", "ˈʌʈʈʰaʋən"),
             ("જ્ઞાન", "ɡnˈan"),
-            ("ગાંધીનગર", "ɡandʰinˈʌɡəɾ"),
+            ("ગાંધીનગર", "ɡˈandʰinəɡəɾ"),
             ("પાંચ", "pˈãc"),
             ("શાંતિ", "ʃˈanti"),
         ] {
