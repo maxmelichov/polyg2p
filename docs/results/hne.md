@@ -11,7 +11,8 @@ Checked by reading: a few sentences written for the purpose; no public text was 
 
 Sources: en.wikipedia.org Chhattisgarhi_language (read 2026-12-22): sounds. The loss of vowels follows Hindi; that
 and the stress are not from a source. Number words: D. Varghese and J. Leedurai in E. Chan, "Numeral Systems of the
-World's Languages" (up to 30, the tens, 100, 1000; "similar to that of Hindi"); 31 to 99 follow the Hindi ones.
+World's Languages" (up to 30, the tens, 100, 1000; "similar to that of Hindi"); 0, 9, 14, 18 and 21 to 99 from UniNum
+(Ritchie et al. 2019, Numeralbank copy).
 Decimal, minus and the symbols are the Hindi words of Unicode CLDR.
 
 Not checked by a native speaker; the first things to look at are the numbers between 31 and 99.

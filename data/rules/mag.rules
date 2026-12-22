@@ -2,7 +2,8 @@
 // Sources: en.wikipedia.org Magahi_language (read 2026-12-22): sounds, and 30 words with IPA, of which 27 are read
 // alike (apart from the signs for e and for breathy stops). The place of the stress is not from a source. Number
 // words: E. Chan, "Numeral Systems of the World's Languages" (up to 30 and the tens; "similar to that of Bhojpuri");
-// 31 to 99 follow the Bhojpuri ones. The word for & is from the UDHR; decimal, minus and the other symbols are the
+// 31 to 99 from UniNum (Ritchie et al. 2019, Numeralbank copy). The word for & is from the UDHR; decimal, minus and
+// the other symbols are the
 // Hindi words of Unicode CLDR.
 // Not written: the dropped inherent vowels (as in Hindi) and the shortening of long vowels before two consonants.
 // श ष are s, ण is n, ऐ औ are əɪ əʊ; इ उ after a vowel close a diphthong.
@@ -159,7 +160,7 @@ initial
 30: तीस
 31: एकतीस
 32: बत्तीस
-33: तैंतीस
+33: तेंतीस
 34: चौंतीस
 35: पैंतीस
 36: छत्तीस
@@ -169,12 +170,12 @@ initial
 40: चालीस
 41: एकतालीस
 42: बेयालीस
-43: तैंतालीस
+43: तेंतालीस
 44: चौवालीस
 45: पैंतालीस
-46: छियालीस
+46: छेयालीस
 47: सैंतालीस
-48: अड़तालीस
+48: अड़तालीस
 49: उनचास
 50: पचास
 51: एकावन
@@ -183,8 +184,8 @@ initial
 54: चौवन
 55: पचपन
 56: छप्पन
-57: सन्तावन
-58: अन्ठावन
+57: संतावन
+58: अंठावन
 59: उनसठ
 60: साठ
 61: एकसठ
@@ -192,9 +193,9 @@ initial
 63: तिरसठ
 64: चौंसठ
 65: पैंसठ
-66: छाछठ
-67: सड़सठ
-68: अड़सठ
+66: छियासठ
+67: सरसठ
+68: अड़सठ
 69: उनहत्तर
 70: सत्तर
 71: एकहत्तर
@@ -209,7 +210,7 @@ initial
 80: अस्सी
 81: एकासी
 82: बेरासी
-83: तिरासी
+83: तेरासी
 84: चौरासी
 85: पचासी
 86: छियासी
@@ -222,7 +223,7 @@ initial
 93: तिरानबे
 94: चौरानबे
 95: पंचानबे
-96: छियानबे
+96: छेयानबे
 97: संतानबे
 98: अंठानबे
 99: निनानबे

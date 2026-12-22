@@ -1,11 +1,13 @@
 // Limburgish. The Veldeke spelling (2003) with the values of central and eastern Limburg; the letters of the
 // Krefeld / Rhenish spelling that much of the gold uses (sch, ï, ë, ǫ, e̩) are read too.
-// Letter values and number words written from general knowledge, no source opened; checked against the dev part of
+// Letter values written from general knowledge, no source opened; checked against the dev part of
 // lim_latn_broad.
 // What the spelling does not show, and what this file does:
 // - the two tone accents (stoottoon, sleeptoon) are not written in the spelling and not given
 // - dialects differ; one value per spelling is given (ie [iː], oe [uː], ao [ɔː], ae [æː], äö [œː])
 // - a vowel between l r and k p f m ch (berg [bæʁəç]) is written out
+// Numbers: 0 to 100, 1000 and the powers of ten to 10¹¹ from UniNum, Google's table of number names (Ritchie et al.
+// 2019, Numeralbank copy); 200 to 999,999 by multiplication from the same words. Forms vary by town.
 name = Limburgish
 alias = lim
 script = Latn
@@ -263,36 +265,37 @@ de d'n 't t 'n n het en in is van vaan mit mèt op zich tot bie veur nao aan oet
 0: nöl
 1: ein
 2: twie
-3: drie
+3: drei
 4: veer
 5: vief
 6: zès
 7: zeve
 8: ach
-9: nege
-10: tien
+9: neuge
+10: teen
 11: èlf
 12: twelf
-13: dertien
-14: veertien
-15: vieftien
-16: zèstien
-17: zeventien
-18: achtien
-19: negentien
+13: darteen
+14: veerteen
+15: viefteen
+16: zèsteen
+17: zeveteen
+18: achteen
+19: neugeteen
 20: [>> en ]twintig
-30: [>> en ]dertig
+30: [>> en ]dartig
 40: [>> en ]veertig
 50: [>> en ]vieftig
-60: [>> en ]zestig
-70: [>> en ]zeventig
+60: [>> en ]zèstig
+70: [>> en ]zevetig
 80: [>> en ]tachtig
-90: [>> en ]negentig
+90: [>> en ]neugetig
 100: hónderd[ >>]
 200: << hónderd[ >>]
 1000: doezend[ >>]
 2000: << doezend[ >>]
-1000000: << miljoen[ >>]
+1000000: << miljoon[ >>]
+1000000000: << miljaar[ >>]
 
 [symbols]
 % = persent

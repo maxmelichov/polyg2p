@@ -211,7 +211,7 @@ z = tsɛt
 18: achtien
 19: njuugentien
 20: [>>-un-]twintich
-30: [>>-un-]träitich
+30: [>>-un-]trüütich
 40: [>>-un-]fjautich
 50: [>>-un-]füüftich
 60: [>>-un-]säkstich
@@ -223,6 +223,7 @@ z = tsɛt
 1000: duusend[ >>]
 2000: << duusend[ >>]
 1000000: << millione[ >>]
+1000000000: << milliarde[ >>]
 
 [symbols]
 % = prozänt

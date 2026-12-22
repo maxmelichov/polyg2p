@@ -5,8 +5,10 @@ is always read, also at the end (`ଭାରତ bʱaɾɔtɔ`), so there is no del
 `ଋ` = `ɾu`, `କ୍ଷ` = `kʰj`, `ଜ୍ଞ` = `ɡj`, `ହ୍ମ` = `mh`; `ଂ` is the nasal of the next stop, else `ŋ`.
 
 Sources: en.wikipedia.org Odia_language (read 2026-12-22): phonemes, the final ɔ, nasals before stops. What it does
-not give (the stress, ଋ, single conjuncts) is general knowledge, checked only on the dev part of the gold. Number
-words, decimal, minus and symbols: Unicode CLDR.
+not give (the stress, ଋ, single conjuncts) is general knowledge, checked only on the dev part of the gold. Decimal,
+minus and symbols: Unicode CLDR. Numbers: Unicode CLDR; between 24 and 99 the forms of the Wiktionary number module and
+of UniNum (Ritchie et al. 2019) where both and the spoken list of the South Asian Numeral Database (SAND) differ from it
+(ଅଣଚାଳିଶ 39, ଏକସ୍ତରି 71, ଅନେଶତ 99).
 
 | Wiktionary IPA (kaikki.org extract), 2026-12-22 | n | word acc broad / lang | PER broad / lang |
 |---|---|---|---|

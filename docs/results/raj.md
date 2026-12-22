@@ -12,7 +12,9 @@ Checked by reading: a few sentences written for the purpose; no public text was 
 
 Sources: en.wikipedia.org Marwari_language (read 2026-12-22): sounds. The loss of vowels follows Hindi; that and the
 stress are not from a source. Number words: omniglot.com (0 to 20, tens, 100 and up) and the Mewari, Malvi and
-Harauti lists in E. Chan, "Numeral Systems of the World's Languages"; 21 to 99 follow the Hindi ones. Decimal, minus
+Harauti lists in E. Chan, "Numeral Systems of the World's Languages"; 21 to 99 are checked against the Marwari lists of
+UniNum (Ritchie et al. 2019) and of the South Asian Numeral Database (SAND), which give 29, 39, 49, 83 and 89. Decimal,
+minus
 and the symbols are the Hindi words of Unicode CLDR.
 
 Not checked by a native speaker; the first things to look at are the numbers between 21 and 99, the implosives and the tones.

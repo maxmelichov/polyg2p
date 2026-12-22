@@ -1,7 +1,9 @@
 // Rajasthani, the Marwari-based written language, Devanagari.
 // Sources: en.wikipedia.org Marwari_language (read 2026-12-22): sounds. The loss of vowels follows Hindi; that and
 // the stress are not from a source. Number words: omniglot.com (0 to 20, tens, 100 and up) and the Mewari, Malvi and
-// Harauti lists in E. Chan, "Numeral Systems of the World's Languages"; 21 to 99 follow the Hindi ones. Decimal,
+// Harauti lists in E. Chan, "Numeral Systems of the World's Languages"; 21 to 99 are checked against the Marwari
+// lists of UniNum (Ritchie et al. 2019) and of the South Asian Numeral Database (SAND), which give 29, 39, 49, 83 and
+// 89. Decimal,
 // minus and the symbols are the Hindi words of Unicode CLDR.
 // ळ is ɭ and ण ɳ (both phonemes), श ष are s, ऐ औ are ɛː ɔː. Not written: the dropped inherent vowels (as in Hindi). Also
 // not written, and not added here: the implosives of Marwari (word-initial b d ɡ) and the high tone left by a lost h.
@@ -150,7 +152,7 @@ initial
 26: छब्बीस
 27: सत्ताईस
 28: अट्ठाईस
-29: गुणतीस
+29: उनतीस
 30: तीस
 31: इकतीस
 32: बत्तीस
@@ -160,7 +162,7 @@ initial
 36: छत्तीस
 37: सैंतीस
 38: अड़तीस
-39: गुणचाळीस
+39: उन्ताळीस
 40: चाळीस
 41: इकताळीस
 42: बयाळीस
@@ -170,7 +172,7 @@ initial
 46: छियाळीस
 47: सैंताळीस
 48: अड़ताळीस
-49: गुणपचास
+49: गुणचास
 50: पचास
 51: इक्यावन
 52: बावन
@@ -204,13 +206,13 @@ initial
 80: अस्सी
 81: इक्यासी
 82: बयासी
-83: तियासी
+83: तेरासी
 84: चौरासी
 85: पचासी
 86: छियासी
 87: सत्यासी
 88: अठ्यासी
-89: निव्यासी
+89: नवासी
 90: नब्बै
 91: इक्याणवै
 92: बाणवै
