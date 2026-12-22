@@ -19,6 +19,9 @@ On the same test words espeak-ng (voice `tn`) has 1.4% / 1.6% and PER 51.3% / 54
 no ejectives). With those folded for both, a sample of 1,497 dev words gives espeak 17.2% and PER 22.4%: it reads `tl` as `ɬ` or `K`, a final
 `ng` as `ŋɡ` and a final `e` as `l`.
 
+An independent check: 86 of 87 Tswana words of the English Wiktionary (development part, letters and phrases left out) agree once
+vowel height ([ɪ ʊ] against our `ɛ ɔ`), tone, ejection, aspiration and the place of `kg` are folded.
+
 ## Known gaps
 
 * `e o` stand for three vowels each (`ɪ e ɛ`, `ʊ o ɔ`); one value is written, as in the dictionary.
