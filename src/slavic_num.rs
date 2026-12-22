@@ -328,7 +328,7 @@ fn unit(lang: Lang, v: u64, c: Case, g: Gen) -> Option<String> {
 /// `few` 2-4, `one` 1 (not 11), else `many`: which form of a counted noun the East Slavic and Polish numbers take.
 fn count<'a>(lang: Lang, n: u64, one: &'a str, few: &'a str, many: &'a str) -> &'a str {
     let (t, o) = (n % 100, n % 10);
-    if (if lang == Lang::Pl { n == 1 } else { o == 1 && t != 11 }) {
+    if o == 1 && t != 11 && (lang != Lang::Pl || n == 1) {
         one
     } else if (2..=4).contains(&o) && !(12..=14).contains(&t) {
         few
@@ -694,6 +694,11 @@ fn ending_case(lang: Lang, w: &str) -> Option<Case> {
     }
 }
 
+/// тысячи, miliony: a noun of its own that the next noun depends on.
+fn counting_word(w: &str) -> bool {
+    ["тысяч", "тисяч", "миллион", "мільйон", "мільён", "миллиард", "мільярд", "tysi", "tisíc", "tisoč", "mili", "bilion"].iter().any(|s| w.starts_with(s))
+}
+
 /// Adjective before the noun: its own ending does not settle the case (`2 больших дома`, `z 3 nowych domów`).
 fn adjective(lang: Lang, w: &str) -> bool {
     let e: &[&str] = match lang {
@@ -740,7 +745,10 @@ fn genitive_plural(lang: Lang, w: &str) -> bool {
     if matches!(w, "лет" | "dnů" | "let" | "žen" | "ur") && lang != Lang::Pl {
         return true;
     }
-    if w.chars().count() < 4 {
+    if w.chars().count() < 4
+        || matches!(w, "плюс" | "минус" | "мінус" | "plus" | "minus" | "mínus" | "назад" | "один" | "адзін" | "jeden" | "mega" | "napřed" | "percent" | "procent")
+        || (lang == Lang::Cs && ends(&["it", "at", "et", "ět", "ít"]) && w != "let" && w != "set")
+    {
         return false;
     }
     match lang {
@@ -848,7 +856,7 @@ impl Pass<'_> {
         let gov = self.governor(i);
         // 2 самые населённые страны: up to three adjectives before the noun
         let mut m = k;
-        while m < k + 3 && adjective(lang, self.word(m)) && !self.word(m + 1).is_empty() && !conjunction(lang, self.word(m + 1)) {
+        while m < k + 3 && adjective(lang, self.word(m)) && !counting_word(self.word(m)) && !self.word(m + 1).is_empty() && !conjunction(lang, self.word(m + 1)) {
             m += 1;
         }
         let (adj, noun) = (m > k, self.word(m));
@@ -861,7 +869,7 @@ impl Pass<'_> {
             case = None;
         }
         // a dative or instrumental ending against a preposition of another case is not a counted noun (`с 5 сим`)
-        let pre = preposition(lang, gov).filter(|_| lang != Lang::Cs || gov != "se" || case.is_some());
+        let pre = preposition(lang, gov).filter(|_| lang != Lang::Cs || gov != "se" || case.is_some() || (few && n < 5 && noun.ends_with(['y', 'i'])));
         if case == Some(D) && matches!(pre, Some(G | I)) {
             case = pre;
         }
@@ -1698,7 +1706,10 @@ fn abbreviations(text: &str, lang: Lang) -> Option<String> {
         }
         if t.k == K::Punct('№') && matches!(lang, Lang::Uk | Lang::Be) && p.t.get(i + 1).is_some_and(|x| matches!(x.k, K::Num(_))) {
             out.extend(&c[at..t.a]);
-            out.push_str(if lang == Lang::Uk { "номер " } else { "нумар " });
+            out.push_str(if lang == Lang::Uk { "номер" } else { "нумар" });
+            if p.t[i + 1].a == t.e {
+                out.push(' ');
+            }
             at = t.e;
             continue;
         }
@@ -1746,9 +1757,21 @@ fn abbreviations(text: &str, lang: Lang) -> Option<String> {
                 forms[2]
             })
         });
+        let here = matches!(gov, "в" | "во");
+        let counted = counted.or_else(|| match (lang, t.s.as_str()) {
+            // norm.rs writes г. в. гг. out in one form
+            (Lang::Ru, "года") if year && here => Some("году"),
+            (Lang::Ru, "века") if century && here => Some("веке"),
+            (Lang::Ru, "годах") if num.is_some() && !here && !matches!(gov, "о" | "об" | "при" | "на" | "по") => Some(if gen_prep { "годов" } else { "годы" }),
+            // 5 mln zł
+            (Lang::Pl, "zł") if i > 0 && counting_word(p.word(i - 1)) || matches!(p.word(i.wrapping_sub(1)), "mln" | "mld" | "tys") => Some("złotych"),
+            _ => None,
+        });
         if counted.is_some_and(|w| w == t.s) || (counted.is_none() && !dot) {
             continue;
         }
+        // XX. stol. in cs sk: the number has a dot of its own
+        let numbered = num.is_some() || (i >= 2 && p.punct(i - 1) == '.' && p.is_num(i - 2));
         let w: &str = match counted {
             Some(w) => w,
             None => match (lang, t.s.as_str()) {
@@ -1760,8 +1783,8 @@ fn abbreviations(text: &str, lang: Lang) -> Option<String> {
             (Lang::Be, "ст") if century => if inside { "стагоддзі" } else { "стагоддзя" },
             (Lang::Be, "стст") if century => if inside { "стагоддзях" } else { "стагоддзяў" },
             (Lang::Be, "тыс") => "тысяч",
-            (Lang::Cs, "stol") if num.is_some() => "století",
-            (Lang::Sk, "stor") if num.is_some() => if inside { "storočí" } else { "storočia" },
+            (Lang::Cs, "stol") if numbered => "století",
+            (Lang::Sk, "stor") if numbered => "storočia",
             (Lang::Be, "вул") => "вуліца",
             (Lang::Be, "напр") => "напрыклад",
             (Lang::Be, "інш") => "іншыя",
@@ -1854,6 +1877,8 @@ mod tests {
             ("50 км", "50 км"),
             ("до 5 млн рублей", "до пяти миллионов рублей"),
             ("1,5 млн", "1,5 миллиона"),
+            ("2 плюс 2", "2 плюс 2"),
+            ("в 2020 года.", "в две тысячи двадцатом году."),
             ("в 1941-1945 годах", "в тысяча девятьсот сорок первом тысяча девятьсот сорок пятом годах"),
         ]);
     }
@@ -1871,12 +1896,14 @@ mod tests {
             ("у 2020 р. він", "у дві тисячі двадцятому році він"),
             ("ХХ ст.", "двадцяте століття."),
             ("№ 5", "номер 5"),
+            ("2 тисяч осіб", "дві тисячі осіб"),
         ]);
         check(Lang::Be, &[
             ("2 хвіліны", "дзве хвіліны"),
             ("каля 10 метраў", "каля дзесяці метраў"),
             ("на 2 мовах", "на дзвюх мовах"),
             ("2 млн", "2 мільёны"),
+            ("№5", "нумар 5"),
             ("5 мая", "пятага мая"),
             ("3-га", "трэцяга"),
             ("у 2020 г. ён", "у дзве тысячы дваццатым годзе ён"),
@@ -1897,6 +1924,8 @@ mod tests {
             ("o godzinie 17", "o godzinie siedemnastej"),
             ("do 10 cm", "do dziesięciu centymetrów"),
             ("2 tys. osób", "2 tysiące osób"),
+            ("5 mln zł", "5 milionów złotych"),
+            ("2 rzeczy", "dwie rzeczy"),
         ]);
         check(Lang::Cs, &[
             ("2 ženy", "dvě ženy"),
