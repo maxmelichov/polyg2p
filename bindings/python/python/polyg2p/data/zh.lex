@@ -116112,8 +116112,8 @@ zuo5	咗
 花乡	143
 花会	140
 花俏	163
-花儿	122
-花儿匠	160
+花儿	122	hua1 r5
+花儿匠	160	hua1 r5 jiang4
 花关索	161
 花军	163
 花农	158
@@ -140855,7 +140855,7 @@ zuo5	咗
 鳞翅目	135
 鳞茎	140
 鳟鱼	153
-鸟儿	123
+鸟儿	123	niao3 r5
 鸟兽	132
 鸟兽散	160
 鸟啼	153
@@ -144213,7 +144213,6 @@ zuo5	咗
 节骨眼	jie2 gu3 yan3
 芥末	jie4 mo4
 芫荽	yuan2 sui1
-花儿	hua1 er1
 花子	hua1 zi3
 苍穹	cang1 qiong1
 苏俄	su1 e4
@@ -144496,7 +144495,6 @@ zuo5	咗
 鲜货	xian3 huo4
 鲱鱼	fei4 yu2
 鳞次栉比	lin2 ci4 jie2 bi4
-鸟儿	niao3 er1
 鸬鹚	lu2 zi1
 鹤发童颜	he4 fa3 tong2 yan2
 默不作声	mo4 bu2 zuo4 sheng1

@@ -246,6 +246,10 @@ impl Chinese {
             while j < n && is_number_char(t[j]) {
                 j += 1;
             }
+            // 千克, 千瓦, 千米: the 千 belongs to the unit
+            if j > i + 1 && t[j - 1] == '千' && j < n && self.words.contains_key(t[j - 1..=j].iter().collect::<String>().as_str()) {
+                j -= 1;
+            }
             if j - i >= 3 && t[i..j].iter().any(|&c| is_digit_char(c) || c == '两') {
                 num_end[i] = j;
             }
@@ -935,4 +939,19 @@ fn ipa(p: &str, er: bool) -> String {
         }
     };
     format!("{i}{v}")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::ipa;
+
+    #[test]
+    fn syllables() {
+        for (p, er, want) in [
+            ("zhi", false, "ʈʂɻ̩"), ("zi", false, "tsɹ̩"), ("ri", false, "ʐɻ̩"), ("qu", false, "tɕʰy"), ("lv", false, "ly"), ("yuan", false, "ɥɛn"), ("xiong", false, "ɕjʊŋ"),
+            ("bo", false, "po"), ("duo", false, "two"), ("er", false, "əɻ"), ("wan", true, "wɑɻ"), ("na", true, "naɻ"),
+        ] {
+            assert_eq!(ipa(p, er), want, "{p}");
+        }
+    }
 }
