@@ -6,8 +6,9 @@ first network, 24 in an add-on made with the same `tools/homograph_addon.py`. Co
 
 - `tests/en_homograph_dev3.tsv`, the selection set of round 4: the model in the wheel reads 179 of 201 sentences, round 4 read 95.5%. Most of
   its misses are a bare verb after a noun ("Chile exports copper", "The page updates by itself").
-- Four fixed readings by the word before (`to wound`, `went live`, `had better read`, `takes supplements`) are not in the code: the model
-  decides every word. It gets seven of nine such sentences right, and "I would not wound him", "He is better read than most" wrong.
+- Four words take a fixed reading from the words before them, ahead of the model (`fixed_reading` in `src/en.rs`): *live* (long live, went
+  live), *wound* (to wound, would not wound), *read* (had better read, is better read) and *supplements* (takes supplements). Every other
+  decision is the model's.
 
 Add-on: `train_homograph_clean.py POOL POS SENSE --pool-words --frames FRAMES --d 16 --hidden 64 --buckets 8192 --steps 3000 --seed-share 0.4`,
 then `homograph_addon.py BASE bag3.pt OUT --d 16 --hidden 64 --buckets 8192`.
