@@ -31,3 +31,4 @@
 2026-12-22	abk_cyrl_narrow+abk_cyrl_broad words sha256%5==0	7e41e83f27a61f4fc04a622696f02141fb15c039d94b5651a0f3be64178865f2	-	-	rule file ab: polyg2p broad acc 54.8% PER 10.9%; polyg2p lang acc 84.6% PER 3.3% (n 208)
 2026-12-22	che_cyrl_broad words sha256%5==0	b33d592d31feb673b2c12c6bca3054ea714cb50d89a79975806ebc85144c884e	-	-	rule file ce: polyg2p broad acc 41.4% PER 15.6%; polyg2p lang acc 79.8% PER 5.3% (n 99)
 2026-12-22	inh_cyrl_broad words sha256%5==0	360e249a9b9d4eeef32faf03d2ddebcd4a6da5b3dfc57f54c6d21abe949a9b69	-	-	rule file inh: polyg2p broad acc 46.8% PER 18.2%; polyg2p lang acc 82.3% PER 6.2% (n 62)
+2026-12-22	oss_cyrl_broad words sha256%5==0	3617066b1474d8dc8d2fde967ed8aa10bac8f803d2d4594d380b9842c66d7845	-	-	rule file os: polyg2p broad acc 68.8% PER 11.9%; polyg2p lang acc 93.8% PER 3.4% (n 16)
