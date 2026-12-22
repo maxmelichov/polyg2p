@@ -220,7 +220,10 @@ fn render(c: &[char], st: Option<usize>) -> String {
             'р' => ("r", false),
             'с' => ("s", true),
             // младостта: one t
-            'т' if nx == Some('т') && i > 0 && !is_v(c[i - 1]) => continue,
+            'т' if nx == Some('т') && i > 0 && !is_v(c[i - 1]) => {
+                i += 1;
+                continue;
+            }
             'т' => ("t", true),
             'ф' => ("f", true),
             'х' => ("x", true),
