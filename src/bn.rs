@@ -14,7 +14,10 @@
 //! * `ং` is `ŋ`, `ঁ` nasalises the vowel; stress on the first syllable (espeak writes secondary stress too;
 //!   it is not written here).
 
+use std::sync::OnceLock;
+
 use crate::indic::{self, U};
+use crate::lettag::{self, LetTag};
 use crate::Out;
 
 pub const IMPLEMENTED: bool = true;
@@ -22,27 +25,53 @@ pub const DECIMAL: &str = "দশমিক";
 /// English letter names as spoken in bn text (ए बी सी style), phonemized by this module's own rules.
 pub const LETTERS: Option<&[&str; 26]> = Some(&["ˈe", "bˈi", "ʃˈi", "ɖˈi", "ˈi", "ˈef", "ɟˈi", "ˈejʧ", "ˈaj", "ɟˈe", "kˈe", "ˈel", "ˈem", "ˈen", "ˈo", "pˈi", "kˈiu", "ˈaɾ", "ˈeʃ", "ʈˈi", "ˈiu", "bʰˈi", "ɖˈabliu", "ˈekʃo", "wˈaj", "ɟˈeɖ"]);
 
-pub fn join(_outs: &mut [Out]) {}
+/// Verbs whose finite present (সে করে kɔɾe) and perfective participle (করে koɾe "having done") share one spelling: the
+/// participle has the raised vowel (Google's bn/data/verbs.tsv documents the pair).
+const FINITE_OR_PARTICIPLE: [&str; 13] = ["করে", "বলে", "ধরে", "চলে", "পড়ে", "মরে", "সরে", "নড়ে", "ঝরে", "গলে", "ভরে", "লড়ে", "বসে"];
+
+/// Bengali is verb-final: a form of [`FINITE_OR_PARTICIPLE`] is finite at the end of a clause or before a negation or
+/// question particle, else the participle (কাজ করে বাড়ি যায় koɾe; কাজ করে। kɔɾe). A word on its own is the finite form.
+pub fn join(outs: &mut [Out]) {
+    for i in 0..outs.len() {
+        let w = outs[i].src.replace("ড\u{09BC}", "\u{09DC}");
+        if !FINITE_OR_PARTICIPLE.iter().any(|v| v.replace("ড\u{09BC}", "\u{09DC}") == w) {
+            continue;
+        }
+        let finite = outs[i].pause_after || !outs[i].punct.is_empty() || outs.get(i + 1).is_none_or(|n| matches!(n.src.as_str(), "না" | "নাকি" | "কি" | "তো" | "কেন"));
+        let (from, to) = if finite { ('o', "ɔ") } else { ('ɔ', "o") };
+        outs[i].ph = outs[i].ph.replacen(from, to, 1);
+    }
+}
 
 const NUM: indic::Indian = indic::Indian {
     ones: "শূন্য এক দুই তিন চার পাঁচ ছয় সাত আট নয় \
-           দশ এগারো বারো তেরো চৌদ্দ পনেরো ষোল সতেরো আঠারো ঊনিশ \
+           দশ এগারো বারো তেরো চৌদ্দ পনেরো ষোলো সতেরো আঠারো ঊনিশ \
            বিশ একুশ বাইশ তেইশ চব্বিশ পঁচিশ ছাব্বিশ সাতাশ আটাশ ঊনত্রিশ \
            ত্রিশ একত্রিশ বত্রিশ তেত্রিশ চৌত্রিশ পঁয়ত্রিশ ছত্রিশ সাঁইত্রিশ আটত্রিশ ঊনচল্লিশ \
            চল্লিশ একচল্লিশ বিয়াল্লিশ তেতাল্লিশ চুয়াল্লিশ পঁয়তাল্লিশ ছেচল্লিশ সাতচল্লিশ আটচল্লিশ ঊনপঞ্চাশ \
            পঞ্চাশ একান্ন বাহান্ন তিপ্পান্ন চুয়ান্ন পঞ্চান্ন ছাপ্পান্ন সাতান্ন আটান্ন ঊনষাট \
            ষাট একষট্টি বাষট্টি তেষট্টি চৌষট্টি পঁয়ষট্টি ছেষট্টি সাতষট্টি আটষট্টি ঊনসত্তর \
            সত্তর একাত্তর বাহাত্তর তিয়াত্তর চুয়াত্তর পঁচাত্তর ছিয়াত্তর সাতাত্তর আটাত্তর ঊনআশি \
-           আশি একাশি বিরাশি তিরাশি চুরাশি পঁচাশি ছিয়াশি সাতাশি আটাশি ঊননব্বই \
+           আশি একাশি বিরাশি তিরাশি চুরাশি পঁচাশি ছিয়াশি সাতাশি অষ্টাশি ঊননব্বই \
            নব্বই একানব্বই বিরানব্বই তিরানব্বই চুরানব্বই পঁচানব্বই ছিয়ানব্বই সাতানব্বই আটানব্বই নিরানব্বই",
-    hundred: "একশো দুইশো তিনশো চারশো পাঁচশো ছয়শো সাতশো আটশো নয়শো",
-    hundred_rem: "একশো দুইশো তিনশো চারশো পাঁচশো ছয়শো সাতশো আটশো নয়শো",
-    scales: ["হাজার", "লাখ", "কোটি", "শত_কোটি", "হাজার_কোটি"],
-    max: 100_000_000_000,
+    hundred: "এক_শো দুই_শো তিন_শো চার_শো পাঁচ_শো ছয়_শো সাত_শো আট_শো নয়_শো",
+    hundred_rem: "এক_শো দুই_শো তিন_শো চার_শো পাঁচ_শো ছয়_শো সাত_শো আট_শো নয়_শো",
+    scales: ["হাজার", "লাখ", "কোটি", "", ""], // 10^9 up: see `cardinal`
+    max: 1_000_000_000,
 };
 
-/// Cardinals in the Indian system; numbers the scale words do not reach are read digit by digit.
+/// Cardinals in the Indian system. `কোটি` is the largest scale word in use: 10^9 is এক শো কোটি, and any number of crores is
+/// read before it (117 055 051 760 = এগারো হাজার সাত শো পাঁচ কোটি ...). From 10^14 up the digits are read one by one.
 pub fn cardinal(n: u128) -> Vec<String> {
+    const CRORE: u128 = 10_000_000;
+    if (100 * CRORE..CRORE * CRORE).contains(&n) {
+        let mut out = NUM.cardinal(n / CRORE);
+        out.push("কোটি".into());
+        if n % CRORE > 0 {
+            out.extend(NUM.cardinal(n % CRORE));
+        }
+        return out;
+    }
     NUM.cardinal(n)
 }
 
@@ -103,7 +132,121 @@ fn c(ph: &str) -> Seg {
     Seg { ph: ph.to_string(), vowel: false, inh: false }
 }
 
+/// Letter tagger trained on Google's Bengali pronunciation dictionary (CC BY 4.0, see NOTICE; tools/google_lex.py).
+fn tagger() -> &'static LetTag {
+    static T: OnceLock<LetTag> = OnceLock::new();
+    T.get_or_init(|| LetTag::from_static(include_bytes!("../data/bn.ltag")))
+}
+
+/// The spelling the tagger sees (`fold` in tools/google_lex.py): letter + nukta as one character, joiners dropped but
+/// for the ZWJ of `র‍্য`, chandrabindu taken out. The second value marks the letters a chandrabindu followed.
+fn letters(w: &str) -> (Vec<char>, Vec<bool>) {
+    let (mut out, mut nasal): (Vec<char>, Vec<bool>) = (Vec::new(), Vec::new());
+    let cs: Vec<char> = w.chars().collect();
+    let mut i = 0;
+    while i < cs.len() {
+        let c = match cs[i] {
+            'র' if cs[i + 1..].starts_with(&['\u{200D}', '্', 'য']) => {
+                out.extend(['র', '\u{200D}']);
+                nasal.extend([false, false]);
+                i += 3;
+                continue;
+            }
+            '\u{200C}' | '\u{200D}' | '-' | '‐' | '\'' | '·' => {
+                i += 1;
+                continue;
+            }
+            'ঁ' => {
+                if let Some(n) = nasal.last_mut() {
+                    *n = true;
+                }
+                i += 1;
+                continue;
+            }
+            '\u{09BC}' => {
+                if let Some(l) = out.last_mut() {
+                    *l = match *l {
+                        'য' => '\u{09DF}',
+                        'ড' => '\u{09DC}',
+                        'ঢ' => '\u{09DD}',
+                        x => x,
+                    };
+                }
+                i += 1;
+                continue;
+            }
+            c => c,
+        };
+        out.push(c);
+        nasal.push(false);
+        i += 1;
+    }
+    (out, nasal)
+}
+
+/// Native stems whose স is ʃ. The source writes s in some of their most frequent words (সময়, সে, সদস্য, সমস্যা) and ʃ in
+/// nearly all their relatives (সম-: 362 of 379), as Wiktionary does everywhere; s stays in loans (সিস্টেম, সালফার).
+const NATIVE_S: [&str; 18] = ["সম", "সং", "সন্ধ", "সন্ত", "সন্দ", "সত", "সব", "সর্ব", "সকাল", "সকল", "সদর", "সদস্য", "সঙ্গ", "সাধ", "সাথ", "সুন্দ", "সূর্য", "সেখান"];
+
+/// Frequent words the source reads against the standard pronunciation, or by the rarer of two readings (হলে "if it is",
+/// not "in the hall").
+fn frequent(w: &str) -> Option<&'static str> {
+    Some(match w {
+        "এমন" => "æmon",
+        "কেন" => "kæno",
+        "হলে" => "hole",
+        "সঙ্গে" => "ʃɔŋɡe",
+        "দলের" => "dɔleɾ",
+        "হন" => "hɔn",
+        "একই" => "ækoj",
+        "নিশ্চিত" => "niʃtʃito",
+        _ => return None,
+    })
+}
+
+fn native_s(w: &str) -> bool {
+    matches!(w, "সে" | "সেই" | "সাত") || (NATIVE_S.iter().any(|p| w.starts_with(p)) && !w.starts_with("সমার"))
+}
+
+/// One word: the tagger's reading, or the rules for a word with a letter the tagger does not know.
 pub fn word(lw: &str) -> String {
+    let (ls, nasal) = letters(lw);
+    if ls.len() < 2 {
+        return rules(lw);
+    }
+    let spelled = ls.iter().collect::<String>();
+    let Some(ph) = tagger().read(&spelled) else { return rules(lw) };
+    if let Some(fixed) = frequent(&spelled) {
+        return indic::mark_stress(fixed);
+    }
+    // how many letters from the start read স as ʃ
+    let native = if spelled.starts_with("সদস্য") { 3 } else { native_s(&spelled) as usize };
+    let mut out = String::with_capacity(lw.len() + 4);
+    for (i, ((p, c), n)) in ph.iter().zip(&ls).zip(&nasal).enumerate() {
+        // the source writes ড় ঢ় as r
+        match c {
+            '\u{09DC}' => out.push_str(&p.replace('ɾ', "ɽ")),
+            '\u{09DD}' => out.push_str(&p.replace('ɾ', "ɽʰ")),
+            // বিষয় keeps its ɔ before every ending (বিষয়ে biʃɔe, বিষয়টি)
+            'ষ' if i == 2 && spelled.starts_with("বিষ\u{09DF}") => out.push_str("ʃɔ"),
+            'ষ' => out.push_str(&p.replace('s', "ʃ")),
+            'স' if i < native => out.push_str(&p.replace('s', "ʃ")),
+            _ => out.push_str(p),
+        }
+        // and leaves out nasal vowels: the tilde of a chandrabindu goes on the vowel before it
+        if *n {
+            if let Some((k, v)) = out.char_indices().rfind(|(_, c)| c.is_alphabetic()) {
+                if "aeiouɔæ".contains(v) {
+                    out.insert(k + v.len_utf8(), '\u{0303}');
+                }
+            }
+        }
+    }
+    indic::mark_stress(&lettag::doubled_aspirates(&out))
+}
+
+/// The rules alone.
+fn rules(lw: &str) -> String {
     // অ্যা is the vowel æ (অ্যাপ ˈæp, অ্যানিমেশন): swapped for a Latin marker the decoder passes through
     // র‍্যা (ra, ZWJ, ya-phala: র‍্যাব, র‍্যাঙ্ক) is ɾæ; the ZWJ is dropped by the decoder, so it is marked here
     let w = lw.replace('ৎ', "ত্").replace("অ্যা", "æ").replace("র\u{200d}্যা", "ɾæ");
@@ -334,6 +477,32 @@ mod tests {
     }
 
     #[test]
+    fn participle_or_finite() {
+        let g = G2p::new(None);
+        assert_eq!(g.phonemize("সে কাজ করে।", Lang::Bn), "ʃˈe kˈaɟ kˈɔɾe.");
+        assert_eq!(g.phonemize("সে কাজ করে না", Lang::Bn), "ʃˈe kˈaɟ kˈɔɾe nˈa");
+        assert_eq!(g.phonemize("কাজ করে বাড়ি যায়", Lang::Bn), "kˈaɟ kˈoɾe bˈaɽi ɟˈaj");
+    }
+
+    #[test]
+    fn frequent_words() {
+        // স is ʃ in native stems, s in loans
+        for (w, e) in [("সময়", "ʃˈɔmɔj"), ("সে", "ʃˈe"), ("সদস্য", "ʃˈɔdoʃʃo"), ("সিস্টেম", "sˈisʈem"), ("এমন", "ˈæmon"), ("হলে", "hˈole"), ("বিষয়ে", "bˈiʃɔe")] {
+            assert_eq!(p(w), e, "{w}");
+        }
+        // chandrabindu and ড় are put back from the spelling
+        assert_eq!(p("চাঁদ"), "ʧˈa\u{303}d");
+        assert_eq!(p("বাড়ি"), "bˈaɽi");
+    }
+
+    #[test]
+    fn hyphens() {
+        assert_eq!(p("ধন-সম্পদ"), format!("{} {}", p("ধন"), p("সম্পদ")));
+        // a suffix stays on its word
+        assert_eq!(p("করিম-এর").split(' ').count(), 1);
+    }
+
+    #[test]
     fn rules() {
         for (w, e) in [
             ("হয়", "hˈɔj"),
@@ -352,12 +521,14 @@ mod tests {
         for (n, e) in [
             (0, "শূন্য"),
             (21, "একুশ"),
-            (100, "একশো"),
-            (101, "একশো এক"),
+            (100, "এক শো"),
+            (1_000_000_009, "এক শো কোটি নয়"),
+            (117_055_051_760, "এগারো হাজার সাত শো পাঁচ কোটি পঞ্চাশ লাখ একান্ন হাজার সাত শো ষাট"),
+            (101, "এক শো এক"),
             (2024, "দুই হাজার চব্বিশ"),
             (100000, "এক লাখ"),
-            (12345678, "এক কোটি তেইশ লাখ পঁয়তাল্লিশ হাজার ছয়শো আটাত্তর"),
-            (999999999, "নিরানব্বই কোটি নিরানব্বই লাখ নিরানব্বই হাজার নয়শো নিরানব্বই"),
+            (12345678, "এক কোটি তেইশ লাখ পঁয়তাল্লিশ হাজার ছয় শো আটাত্তর"),
+            (999999999, "নিরানব্বই কোটি নিরানব্বই লাখ নিরানব্বই হাজার নয় শো নিরানব্বই"),
         ] {
             assert_eq!(super::cardinal(n).join(" "), e, "{n}");
         }
