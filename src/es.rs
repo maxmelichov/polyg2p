@@ -5,6 +5,8 @@
 //! the previous word (b/d/g after a pause or nasal, n -> ŋ before velars).
 
 use crate::Out;
+use std::collections::HashMap;
+use std::sync::OnceLock;
 
 /// Unstressed function words (espeak reads these without a stress mark).
 const UNSTRESSED: &[&str] = &[
@@ -66,7 +68,48 @@ const LOAN: &[(&str, &str)] = &[
     ("smoking", "esmˈokiŋ"), ("camping", "kˈampiŋ"), ("whisky", "wˈiski"), ("whiskey", "wˈiski"), ("jazz", "ʝˈas"),
     ("sandwich", "sˈanɡwitʃ"), ("sándwich", "sˈanɡwitʃ"), ("hobby", "xˈoβi"), ("hockey", "xˈokeɪ"), ("show", "ʃˈoʊ"),
     ("shock", "ʃˈok"), ("sheriff", "ʃˈeɾif"), ("sexy", "sˈeksi"), ("pizza", "pˈitsa"), ("pizzas", "pˈitsas"),
+    ("sandwiches", "sˈanɡwitʃes"), ("sándwiches", "sˈanɡwitʃes"), ("shows", "ʃˈoʊs"), ("hall", "xˈol"), ("lady", "lˈeɪði"),
+    ("hamster", "xˈamsteɾ"), ("hámster", "xˈamsteɾ"), ("hamsters", "xˈamsteɾs"), ("hámsters", "xˈamsteɾs"),
+    ("mail", "mˈeɪl"), ("mails", "mˈeɪls"), ("email", "ˈimeɪl"), ("emails", "ˈimeɪls"), ("google", "ɡˈuɣel"),
+    ("youtube", "ʝutˈuβ"), ("youtuber", "ʝutˈuβeɾ"), ("youtubers", "ʝutˈuβeɾs"), ("whatsapp", "wˈatsap"), ("whatsapps", "wˈatsaps"),
+    ("twitter", "twˈiteɾ"), ("instagram", "ˈinstaɣɾam"), ("netflix", "nˈetfliks"), ("spotify", "espˈotifaɪ"), ("paypal", "pˈeɪpal"),
+    ("iphone", "ˈaɪfon"), ("ipad", "ˈaɪpad"), ("skype", "skˈaɪp"), ("zoom", "sˈum"), ("tablet", "tˈaβlet"), ("tablets", "tˈaβlets"),
+    ("online", "onlˈaɪn"), ("offline", "oflˈaɪn"), ("laptop", "lˈaptop"), ("laptops", "lˈaptops"), ("podcast", "pˈodkast"), ("podcasts", "pˈodkasts"),
+    ("streaming", "estɾˈimiŋ"), ("hashtag", "xˈastaɡ"), ("spa", "espˈa"), ("ballet", "balˈet"), ("suite", "swˈit"), ("express", "ekspɾˈes"),
+    ("football", "fˈutbol"), ("basketball", "bˈasketbol"), ("rugby", "rˈuɣβi"), ("surf", "sˈuɾf"), ("jeans", "ʝˈins"), ("baby", "bˈeɪβi"),
+    ("hollywood", "xˈoliwud"), ("washington", "wˈaʃinton"), ("shakespeare", "ʃˈekspiɾ"), ("mozart", "mˈotsaɾt"), ("rousseau", "rusˈo"),
+    ("hamlet", "xˈamlet"), ("macbeth", "makβˈet"), ("beethoven", "betˈoβen"), ("brian", "bɾˈaʝan"), ("mary", "mˈeɾi"), ("william", "wˈiljam"),
+    ("henry", "xˈenɾi"), ("harry", "xˈari"), ("michael", "mˈaɪkel"), ("james", "ʝˈeɪms"), ("mike", "mˈaɪk"), ("elliot", "ˈeljot"), ("apple", "ˈapel"),
+    ("peter", "pˈiteɾ"), ("walter", "wˈalteɾ"), ("jane", "ʝˈeɪn"), ("kate", "kˈeɪt"), ("wagner", "bˈaɣneɾ"), ("jackson", "ʝˈakson"), ("jack", "ʝˈak"),
+    ("jim", "ʝˈim"), ("john", "ʝˈon"), ("johnny", "ʝˈoni"), ("robert", "rˈoβeɾt"), ("the", "ðˈe"), ("new", "nˈiu"), ("holmes", "xˈolms"),
+    ("vd", "ustˈed"), ("vds", "ustˈeðes"), ("ud", "ustˈed"), ("uds", "ustˈeðes"), ("mr", "mˈisteɾ"), ("mrs", "mˈises"),
+    ("tv", "tˌeˈuβe"), ("pc", "pˌeθˈe"), ("cd", "θˌedˈe"), ("cds", "θˌedˈes"), ("dvd", "dˌeˌuβedˈe"), ("cnn", "θˌeˌeneˈene"), ("bbc", "bˌebˌeθˈe"),
+    ("gps", "xˌepˌeˈese"), ("wc", "ˌuβeðoβleθˈe"), ("dj", "dˌexˈota"), ("pdf", "pˌedˌeˈefe"), ("usb", "ˌuˌesebˈe"), ("sms", "ˌeseˌemeˈese"),
 ];
+
+/// Words written without their accent (`habia`, `tambien`, `asi`): bare spelling -> the word. From data/es_accents.txt.
+fn accent_missing(w: &str) -> Option<String> {
+    static T: OnceLock<HashMap<String, &'static str>> = OnceLock::new();
+    if w.len() < 3 || w.chars().any(accented) {
+        return None;
+    }
+    // -cion -sion -xion -gion -nion: always stressed on the ending; so are the vosotros forms -ais -eis
+    if w.len() >= 5 {
+        for (e, a) in [("cion", "ción"), ("sion", "sión"), ("xion", "xión"), ("gion", "gión"), ("nion", "nión"), ("ais", "áis"), ("eis", "éis")] {
+            if let Some(stem) = w.strip_suffix(e) {
+                return Some(format!("{stem}{a}"));
+            }
+        }
+    }
+    let t = T.get_or_init(|| {
+        include_str!("../data/es_accents.txt")
+            .lines()
+            .filter(|l| !l.is_empty() && !l.starts_with('#'))
+            .map(|l| (l.chars().map(base).collect(), l))
+            .collect()
+    });
+    t.get(w).map(|v| v.to_string())
+}
 
 /// Latin American Spanish as espeak's es-419 writes it: seseo (θ → s) and
 /// yeísmo (ʎ → ʝ at the start of a word, jj between sounds).
@@ -91,6 +134,9 @@ pub fn word(w: &str) -> String {
     }
     if let Some((_, p)) = LOAN.iter().find(|(k, _)| *k == lw) {
         return p.to_string();
+    }
+    if let Some(v) = accent_missing(&lw) {
+        return word(&v);
     }
     // x read as /x/ in a few names (México, Texas, Oaxaca)
     for (pre, rep) in [("méxic", "méjic"), ("mexic", "mejic"), ("oaxac", "oajac"), ("texa", "teja"), ("xavier", "javier")] {
@@ -494,6 +540,26 @@ mod tests {
             ("huevo", "wˈeβo"),
             ("Paraguay", "pˌaɾaɣwˈaɪ"),
         ] {
+            assert_eq!(word(w), p, "{w}");
+        }
+    }
+
+    /// The accent left out in the text is read anyway; words that exist without it are left alone.
+    #[test]
+    fn missing_accents() {
+        for (bare, full) in [
+            ("habia", "había"), ("tambien", "también"), ("despues", "después"), ("cancion", "canción"), ("sabeis", "sabéis"),
+            ("dia", "día"), ("musica", "música"), ("respondio", "respondió"), ("arboles", "árboles"),
+        ] {
+            assert_eq!(word(bare), word(full), "{bare}");
+        }
+        for (w, p) in [("cambio", "kˈambjo"), ("sabia", "sˈaβja"), ("estudian", "estˈuðjan"), ("seis", "sˈeɪs"), ("papa", "pˈapa"), ("hablo", "ˈaβlo")] {
+            assert_eq!(word(w), p, "{w}");
+        }
+    }
+    #[test]
+    fn loans_and_abbreviations() {
+        for (w, p) in [("Google", "ɡˈuɣel"), ("mail", "mˈeɪl"), ("tv", "tˌeˈuβe"), ("vd", "ustˈed"), ("Mr", "mˈisteɾ"), ("ballet", "balˈet")] {
             assert_eq!(word(w), p, "{w}");
         }
     }
