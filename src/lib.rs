@@ -5,6 +5,7 @@
 //! pronunciations espeak gets wrong. Apache-2.0; contains no espeak code or data.
 
 pub mod de;
+mod de_text;
 pub mod en;
 pub mod en_accent;
 pub mod en_text;
