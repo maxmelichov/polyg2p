@@ -17,7 +17,12 @@ fn say(g: &G2p, code: &str, t: &str) -> String {
 fn persian() {
     let g = engine();
     for (t, want) in [
-@FA@
+        ("کتاب جدید من در خانه است.", "ketˈɑbe ʤadˈide mˈan dar xɑnˈe ast."),
+        ("خانه‌ی بزرگ پدرم", "xɑnˈeje bozˈorɡe pedˈaram"),
+        ("من این کتاب را نمی‌خواهم.", "mˈan ˈin ketˈɑb rɑ nemixˈɑham."),
+        ("قیمت آن ۱٬۲۵۰ تومان و ۳٫۵ دلار است.", "ɢejmˈate ˈɑn hezˈɑr o devˈist o panʤˈɑh tumˈɑn va sˈe momajjˈez pˈanʤ dolˈɑr ast."),
+        ("۱۵٪", "pɑnzdˈah darsˈad"),
+        ("گُل", "ɡˈol"),
     ] {
         assert_eq!(say(&g, "fa", t), want, "{t}");
     }
@@ -28,7 +33,12 @@ fn persian() {
 fn urdu() {
     let g = engine();
     for (t, want) in [
-@UR@
+        ("میں لاہور میں رہتا ہوں۔", "mˈɛ̃ laːhˈɔːɾ mˈẽ ɾˈʌhtaː hˈũ."),
+        ("کیا آپ نے یہ کام کیا؟", "kjˈaː ˈaːp nˈeː jˈeː kˈaːm kˈɪjaː?"),
+        ("پاکستان کے لوگ", "paːkɪstˈaːn kˈeː lˈoːɡ"),
+        ("۱٬۲۵٬۰۰۰ روپے", "ˈeːk dˈoː pˈãc sˈɪfəɾ sˈɪfəɾ sˈɪfəɾ ɾˈʊpəeː"),
+        ("۲٫۵٪", "dˈoː əʃˈaːɾɪjaː pˈãc fˈiː sˈʌd"),
+        ("اُس نے", "ˈʊs nˈeː"),
     ] {
         assert_eq!(say(&g, "ur", t), want, "{t}");
     }

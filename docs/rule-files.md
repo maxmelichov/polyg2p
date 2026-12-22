@@ -97,3 +97,11 @@ before the number, `range` = the word between the numbers of `5–10 km`, `times
 
 `>` finds all its matches in the word as it was before the rule. `>>` works from left to right and `<<` from right to
 left, each match seeing the changes made so far (harmony, schwa deletion).
+
+## Scripts that leave vowels out
+
+Persian and Urdu do not write short vowels. For such a language the rule file reads a *sounded spelling*, one letter for one sound,
+and `src/reader.rs` writes it: `<code>.g2p` in the data folder is a character tagger over the sentence (`tools/train_reader.py`; the
+strings of its classes are set by `tools/reader_names.py`), `<code>-read.tsv` (word, tab, sounded spelling) an optional list of words
+with one reading. Both are found by name; no Rust is needed for a new language. Number words, symbols and `[clitics]` are written in the
+sounded spelling. Marks of the author win over the model. See `data/rules/fa.rules`, `data/rules/ur.rules`.

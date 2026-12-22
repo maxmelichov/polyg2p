@@ -19,9 +19,9 @@ fn comma_thousands(lang: Lang) -> bool {
     )
 }
 
-/// Indic languages also group as 12,34,567 (lakh / crore).
+/// Indic languages also group as 12,34,567 (lakh / crore); rule files with `thousands = ,` read that too.
 fn indian_grouping(lang: Lang) -> bool {
-    matches!(
+    lang.rule_file().is_some() && comma_thousands(lang) || matches!(
         lang,
         Lang::Hi | Lang::Mr | Lang::Ne | Lang::Bn | Lang::Pa | Lang::Gu | Lang::Ta | Lang::Te | Lang::Kn | Lang::Ml | Lang::Si
     )
