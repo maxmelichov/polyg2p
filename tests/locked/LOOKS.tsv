@@ -32,3 +32,4 @@
 2026-12-22	mai_deva_narrow words sha256%5==0	8cdefed2c7d75c3cfdd40a64f8d686b59dfa4879ec4cea3fdc7f0b801af7c3b5	-	-	rule file mai: polyg2p broad acc 60.6% PER 9.4%; polyg2p lang acc 75.8% PER 6.0% (n 33)
 2026-12-22	kok_deva_narrow words sha256%5==0	d9977af49e38edad0c6bd5bef03b00375ca4fff01cf35c4ebd7db23ed5d9efb3	-	-	rule file kok: polyg2p broad acc 67.7% PER 8.2%; polyg2p lang acc 82.3% PER 4.3%; espeak broad acc 0.0% PER 206.1%; espeak lang acc 0.0% PER 189.7% (n 164)
 2026-12-22	new_deva_narrow words sha256%5==0	29ef7a2ec5df9e2dc22169609eded0992db789cbb562051a751ec6b325ac5e9d	-	-	rule file new: polyg2p broad acc 96.6% PER 1.2%; polyg2p lang acc 96.6% PER 1.2% (n 88)
+2026-12-22	kaikki.org Santali (Wiktionary IPA) words sha256%5==0	1056ee455a2c8426d67d69f70ca847e3cdc4b25d768939ab0e4168d3c1962b6b	-	-	rule file sat: polyg2p broad acc 92.0% PER 2.6%; polyg2p lang acc 92.0% PER 2.6% (n 88)
