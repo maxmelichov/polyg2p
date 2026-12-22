@@ -3,7 +3,13 @@
 Rule file `data/rules/osp.rules`: Castilian of the 13th to 15th centuries in the spelling of the manuscripts (u and v, i and j, ç, ss, nn, x).
 Six sibilants `t͡s d͡z s z ʃ ʒ`, v and consonant u `β`, `ʎ ɲ`, f- before a vowel `h` in popular words (*fijo* `hˈiʒo`), kept before *ue, r, l*.
 
-Letter values and number words written from general knowledge, no source opened; checked against the dev part of osp_latn_broad.
+Letter values written from general knowledge, no source opened; checked against the dev part of osp_latn_broad.
+
+Numbers: the Wiktionary entries (diez, onze, veynte, ochenta, mil) and the etymologies of the Spanish numerals there
+(quinze, doze, treze, catorze, mill; Spanish Wiktionary: setenta, cinquaenta), cuento 10⁶ (obsolete Spanish); texts of
+the Spanish Wikisource: dozientos and trezientos (Nebrija; Fuero de Peñafiel), sieteçientos et sessenta et tres (Crónica
+del moro Rasis), mill e cuatroçientos e diez e siete (Los doce trabajos de Hércules). 500, 600, 800, 900 by the same
+pattern.
 
 ## Score (WikiPron `osp_latn_broad`; espeak-ng has no Old Spanish voice)
 

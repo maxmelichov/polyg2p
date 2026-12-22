@@ -1,9 +1,12 @@
 // Old French, the central literary language of the later 12th century, in the usual edition spelling.
-// Letter values and number words written from general knowledge, no source opened; checked against the dev part of
+// Letter values written from general knowledge, no source opened; checked against the dev part of
 // fro_latn_broad.
 // ch t͡ʃ, c ç before a front vowel t͡s, z t͡s, j g+e,i d͡ʒ; every written consonant is sounded; diphthongs are falling (oi, ei, ai, au,
 // eu, ou) or rising (ie jɛ, ue wɛ); closed o is u, e in a weak syllable ə. en is an as in the centre; nasal vowels are not marked.
 // The language is a bundle of dialects and of three centuries: the reading is a convention.
+// Numbers: the Wiktionary entries (deus, treis / trois, onze, doze, quatorze, quinse, disnoef, vint, trente …
+// seisante, setante, uitante, nonante, cent, mil / mile), French Wiktionary for dis et set. From 1,000,000 on the
+// digits are read.
 name = Old French
 alias = fro-fr
 status = indicative
@@ -200,7 +203,7 @@ li le la les l' un une et de d' del du des a al au en el es ne n' que qu' se s' 
 16: seze
 17: dis et set
 18: dis et uit
-19: dis et nuef
+19: disnoef
 20: vint
 21: vint et >>
 30: trente
@@ -209,20 +212,19 @@ li le la les l' un une et de d' del du des a al au en el es ne n' que qu' se s' 
 41: quarante et >>
 50: cinquante
 51: cinquante et >>
-60: seissante
-61: seissante et >>
+60: seisante
+61: seisante et >>
 70: setante
 71: setante et >>
-80: quatre vinz
-81: quatre vinz et >>
+80: uitante
+81: uitante et >>
 90: nonante
 91: nonante et >>
 100: cent[ et >>]
 200: << cenz[ et >>]
 1000: mil[ et >>]
 2000: << mile[ et >>]
-1000000: mil mile[ et >>]
-2000000: << feiz mil mile[ et >>]
+1000000: =%none=
 
 [symbols]
 & = et

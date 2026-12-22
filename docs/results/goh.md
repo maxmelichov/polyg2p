@@ -3,8 +3,12 @@
 Rule file `data/rules/goh.rules`. Old High German of the 9th century, normalised (â ê î ô û or macrons) or manuscript spelling.
 Marked length is read; without marks the long vowels come from contexts and from a list of stems and endings that are always long
 (`min` mˈiːn, `zit` t͡sˈiːt, `hus` hˈuːs, verbs in -ōn). `z` is [t͡s] at the start and after a consonant and [s] after a vowel, `e` is [e]
-before i or j (umlaut), [ɛ] elsewhere, `uu` is w, `dh th` ð θ. Letter values and number words written from general knowledge, no source
+before i or j (umlaut), [ɛ] elsewhere, `uu` is w, `dh th` ð θ. Letter values written from general knowledge, no source
 opened; checked against the dev part of goh_latn_broad and wikt_goh.
+
+Numbers: the Wiktionary entries (ein … zwelif, zweinzug, niunzug, hunt, dūsunt), the descendants listed on the Wiktionary pages of the
+Proto-Germanic and Proto-West Germanic numerals (drīzehan, fiorzehan, sehszug) and the etymologies of the German tens there (fiorzug,
+sibunzug, ahtozug); inti between the parts by the pattern of the later language.
 
 ## Accuracy
 

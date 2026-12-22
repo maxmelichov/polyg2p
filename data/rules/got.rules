@@ -1,10 +1,12 @@
 // Gothic (Biblical Gothic, 4th century), in the Gothic alphabet and in the usual Latin transliteration.
-// Letter values and number words written from general knowledge, no source opened; checked against the dev part of
+// Letter values written from general knowledge, no source opened; checked against the dev part of
 // got_goth_broad and got_goth_narrow.
 // What the spelling does not show, and what this file does:
 // - ai au are [ɛ ɔ] before r h ƕ and [ɛː ɔː] elsewhere (transliterations with aí ái aú áu are read by their accents)
 // - u and a are written alike long and short: short, long a before h in the preterites in -āhta
 // - b d g are [β ð ɣ] after a vowel; gg gk gq have the nasal [ŋ]
+// Numbers: the Wiktionary number module and the Wiktionary entries: the attested numerals (11, 12, 14, 15, the tens,
+// taihuntehund 100, twa hunda 200, þusundi). 13 and 16 to 19 are not attested and are read digit by digit.
 name = Gothic
 alias = goth
 script = Latn
@@ -148,13 +150,10 @@ jah du in ni sa so þata þis uf us bi at
 10: taihun
 11: ainlif
 12: twalif
-13: þrijataihun
+13: =%none=
 14: fidwortaihun
 15: fimftaihun
-16: saihstaihun
-17: sibuntaihun
-18: ahtautaihun
-19: niuntaihun
+16: =%none=
 20: twai tigjus[ jah >>]
 30: þreis tigjus[ jah >>]
 40: fidwor tigjus[ jah >>]
@@ -163,7 +162,7 @@ jah du in ni sa so þata þis uf us bi at
 70: sibuntehund[ jah >>]
 80: ahtautehund[ jah >>]
 90: niuntehund[ jah >>]
-100: hund[ jah >>]
+100: taihuntehund[ jah >>]
 200: twa hunda[ jah >>]
 300: þrija hunda[ jah >>]
 400: << hunda[ jah >>]

@@ -1,11 +1,14 @@
 // Old Saxon (the language of the Heliand, 9th century), in normalised spelling (ā or â, ƀ, đ) and in plain spelling.
-// Letter values and number words written from general knowledge, no source opened; checked against the dev part of
+// Letter values written from general knowledge, no source opened; checked against the dev part of
 // osx_latn_broad and wikt_osx.
 // What the spelling does not show, and what this file does:
 // - length: marked vowels are long; without marks a vowel is short, except in the stems that are always long
 //   (hus, up, wif, lik, thin, god, nod) which are given as contexts
 // - ƀ (also written v, b, f) between vowels is [v]; th is [θ], đ [ð]; g is [ɣ], a stop after n and doubled
 // - h is [x] before consonants and at the end; hw hl hr hn keep the [x] or [h]
+// Numbers: the Wiktionary entries (ēn … ahtotein, niguntein, twēntig … sehstig, antsivuntig, antahtotig, antniguntig,
+// hunderod, thūsund) and the descendants listed on the Wiktionary pages of the Proto-Germanic and Proto-West Germanic
+// numerals.
 name = Old Saxon
 alias = old-saxon
 script = Latn
@@ -129,7 +132,7 @@ endi an te for fan mid the thiu that is ni so
 11: ellevan
 12: twelif
 13: thriutein
-14: fiertein
+14: fiuwartein
 15: fīftein
 16: sehstein
 17: sivuntein
@@ -140,11 +143,11 @@ endi an te for fan mid the thiu that is ni so
 40: [>> endi ]fiuwartig
 50: [>> endi ]fīftig
 60: [>> endi ]sehstig
-70: [>> endi ]antsivunda
-80: [>> endi ]antahtoda
-90: [>> endi ]antnigunda
-100: hund[ endi >>]
-200: << hund[ endi >>]
+70: [>> endi ]antsivuntig
+80: [>> endi ]antahtotig
+90: [>> endi ]antniguntig
+100: hunderod[ endi >>]
+200: << hunderod[ endi >>]
 1000: thūsund[ endi >>]
 2000: << thūsund[ endi >>]
 

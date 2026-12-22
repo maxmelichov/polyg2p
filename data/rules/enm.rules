@@ -1,11 +1,13 @@
 // Middle English of London about 1400 (the reading pronunciation used for Chaucer), before the Great Vowel Shift.
-// Letter values and number words written from general knowledge, no source opened; checked against the dev part of
+// Letter values written from general knowledge, no source opened; checked against the dev part of
 // enm_latn_broad.
 // What the spelling does not show, and what this file does:
 // - length: long before one consonant and a vowel, short before two; ee oo are long
 // - e o long close or open ([eː ɛː], [oː ɔː]): open, close for ee, oo and before n m p
 // - final -e is read [ə] (poets drop it before a vowel)
 // - g before e i is [dʒ] in French words and [ɡ] in native ones: by word beginnings and endings
+// Numbers: the Wiktionary number module for Middle English (thrittene … nyntene, thritty, eightety, nynty, thousend,
+// milioun); the unit stands first in 21 to 99.
 name = Middle English
 alias = me-en
 script = Latn
@@ -270,7 +272,7 @@ have hˈavə
 the þe and of to in ne a an on for with by
 
 [num]
-0: noght
+0: nought
 1: oon
 2: two
 3: three
@@ -281,26 +283,26 @@ the þe and of to in ne a an on for with by
 8: eighte
 9: nyne
 10: ten
-11: ellevene
-12: twelve
-13: thritteene
-14: fourteene
-15: fifteene
-16: sixteene
-17: seventeene
-18: eighteteene
-19: nynteene
+11: elleven
+12: twelf
+13: thrittene
+14: fourtene
+15: fiftene
+16: sixtene
+17: seventene
+18: eightetene
+19: nyntene
 20: [>> and ]twenty
 30: [>> and ]thritty
 40: [>> and ]fourty
 50: [>> and ]fifty
 60: [>> and ]sixty
 70: [>> and ]seventy
-80: [>> and ]eighty
+80: [>> and ]eightety
 90: [>> and ]nynty
 100: << hundred[ and >>]
-1000: << thousand[ and >>]
-1000000: << millioun[ and >>]
+1000: << thousend[ and >>]
+1000000: << milioun[ and >>]
 
 [symbols]
 & = and

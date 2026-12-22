@@ -2,8 +2,10 @@
 
 Rule file `data/rules/got.rules`. Biblical Gothic, written in the Gothic alphabet or in the usual transliteration
 (þ ƕ q ei, with or without accents: `aí` ɛ, `ái` ɛː). `ai au` are [ɛ ɔ] before r h ƕ and [ɛː ɔː] elsewhere, `b d g` are
-[β ð ɣ] after a vowel, `h` is [x] before a consonant and at the end, `gg gk` have ŋ, `q ƕ` are kʷ ʍ. Letter values and number words
-written from general knowledge, no source opened; checked against the dev part of got_goth_broad and got_goth_narrow.
+[β ð ɣ] after a vowel, `h` is [x] before a consonant and at the end, `gg gk` have ŋ, `q ƕ` are kʷ ʍ. Letter values written from general knowledge, no source opened; checked against the dev part of got_goth_broad and got_goth_narrow.
+
+Numbers: the Wiktionary number module and the Wiktionary entries: the attested numerals (11, 12, 14, 15, the tens, taihuntehund 100, twa
+hunda 200, þusundi). 13 and 16 to 19 are not attested and are read digit by digit.
 
 ## Accuracy
 

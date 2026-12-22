@@ -1,5 +1,5 @@
 // Old English, West Saxon (classroom pronunciation with the allophones written out).
-// Letter values and number words written from general knowledge, no description opened; checked against the dev part of
+// Letter values written from general knowledge, no description opened; checked against the dev part of
 // ang_latn_narrow. Opened: the vowel length of the headwords of Bosworth and Toller, An Anglo-Saxon Dictionary Online (CC
 // BY 4.0).
 // What the spelling does not show, and what this file does:
@@ -7,6 +7,8 @@
 //   the map section (tools/ang_length_rules.py) decide by the letters around the vowel
 // - palatal c g (dotted ċ ġ in modern editions, read here) by context: cild, ic, -lic, þencan; ge-, dæg, mengan
 // - f þ s are [v ð z] between voiced sounds, not after a prefix
+// Numbers: the Wiktionary number module for Old English (1 to 100, þūsend, the unit first with and); the poetic and
+// later variants (endleofan, sixtiġ) are not used. From 1,000,000 on the digits are read.
 name = Old English
 alias = oe anglo-saxon
 script = Latn
@@ -6249,7 +6251,7 @@ and ond ne to tō se on in mid for of þe þæs þǣm þām þone
 200: << hund[ and >>]
 1000: þūsend[ and >>]
 2000: << þūsendu[ and >>]
-1000000: þūsend þūsenda[ and >>]
+1000000: =%none=
 
 [symbols]
 & = and
