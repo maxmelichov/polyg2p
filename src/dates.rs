@@ -192,6 +192,15 @@ fn hbs(t: &Text, i: usize, e: usize, n: u128, lang: Lang) -> Found {
         let (y, k) = year(y, k);
         return Some((format!("{} {mon} {y}", ord(d, "og")), k));
     }
+    // 1950-ih, 1950ih, 5-ti, 12-og
+    let hyphen = usize::from(t.at(e) == '-');
+    let e2 = t.letters(e + hyphen);
+    if n > 0 && e2 > e + hyphen {
+        let suf = latin(&t.c[e + hyphen..e2].iter().collect::<String>());
+        let end = suf.strip_prefix('t').unwrap_or(&suf);
+        let known = matches!(end, "ih" | "im") || hyphen == 1 && (matches!(end, "og" | "oj" | "om") || end.len() < suf.len() && matches!(end, "i" | "a" | "o" | "e"));
+        return known.then(|| (ord(n, end), e2));
+    }
     if t.at(e) != '.' || n == 0 {
         // 2021 godine, without the period
         let (_, _, w) = t.word(e).filter(|_| e - i == 4)?;
@@ -388,6 +397,8 @@ mod tests {
         assert_eq!(s("od 1991. do kraja", Lang::Hr), "od tisuću devetsto devedeset prve do kraja");
         assert_eq!(s("do 1945., kada", Lang::Hr), "do tisuću devetsto četrdeset pete, kada");
         assert_eq!(s("Ima ih 5. Drugi dolaze", Lang::Hr), "Ima ih 5. Drugi dolaze");
+        assert_eq!(s("1950-ih i 5-ti", Lang::Hr), "tisuću devetsto pedesetih i peti");
+        assert_eq!(s("80-их, 5km", Lang::Sr), "osamdesetih, 5km");
         assert_eq!(s("у 20. веку", Lang::Sr), "у dvadesetom веку");
         assert_eq!(s("XIX vek", Lang::Sr), "devetnaesti vek");
         assert_eq!(s("2021. godine", Lang::Sr), "dve hiljade dvadeset prve godine");

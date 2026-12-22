@@ -10,6 +10,7 @@ fn two_years_joined_by_a_dash() {
     for (code, word) in [
         ("en", "to"), ("de", "bis"), ("da", "til"), ("sv", "till"), ("nl", "tot"), ("fr", "à"), ("es", "a"), ("pt", "a"),
         ("pl", "do"), ("cs", "až"), ("sk", "až"), ("sl", "do"), ("et", "kuni"), ("id", "sampai"), ("vi", "đến"),
+        ("hr", "do"), ("sr", "do"), ("bs", "do"), ("bg", "до"), ("mk", "до"),
     ] {
         let want = format!("x 1939 {word} 1945 x");
         for written in ["x 1939–1945 x", "x 1939-1945 x", "x 1939 – 1945 x"] {

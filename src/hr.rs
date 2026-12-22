@@ -27,7 +27,7 @@ pub const LETTERS: Option<&[&str; 26]> = Some(&[
 const UNSTRESSED: &[&str] = &[
     "i", "a", "u", "o", "na", "za", "od", "do", "po", "uz", "iz", "s", "sa", "k", "ka", "v", "je", "su", "se", "si",
     "sam", "smo", "ste", "ću", "ćeš", "će", "ćemo", "ćete", "bi", "li", "da", "ni", "ne", "mi", "ti", "ga", "ju", "ih",
-    "mu", "joj", "nam", "vam", "im", "te", "ali", "pa", "što", "kao", "me", "nas", "vas", "bih", "bismo", "biste", "jer", "ili",
+    "mu", "joj", "nam", "vam", "im", "te", "pa", "što", "me", "nas", "vas", "bih", "bismo", "biste", "jer",
     "pri", "kod", "pod", "nad", "bez", "kroz",
 ];
 
