@@ -44,6 +44,9 @@ Agreement with the teacher pipeline on held-out sentences:
 
 Stressed-ё words on the Tatoeba set: 98.4%.
 
+The student expects a sentence-final stop, so a line without one (`уже`, `Она уже ушла`) is given
+to it with a final `.`: the bare line then reads its homographs as the stopped one does.
+
 ## Stress exceptions
 
 `data/ru_stress_exceptions.tsv` is compiled into the crate and checked before the lexicon tiers. It lists
@@ -55,7 +58,7 @@ not listed. Because the table is built in, it applies with no data folder too.
 
 Without the data folder every polysyllable gets the suffix guess, so stress is wrong on about half of the 3,200
 most frequent forms; pass `--data` (or the Python wheel's bundled data) for
-real use.
+real use. The `g2p` command says so on stderr when it finds no `ru_accents.lex`.
 
 ## Cost and switches
 
@@ -96,7 +99,8 @@ Python wheel bundles them.
 like a pretonic vowel and its last consonant takes the voicing of the next sound (`nə stɐlʲˈe`, `pəd ɐknˈom`, `f park`,
 `z drˈuɡəm`); `то` after a hyphen (`кто-то`) is unstressed. A conjunction or particle after the preposition (`за и против`)
 is not a stress host, so the preposition keeps its full form; stranded prepositions (before punctuation) are unchanged.
-`через` and `перед` keep their weak stress and only assimilate. Fixed stressed-preposition phrases (`на́ уши`, `за́ город`)
+`через` and `перед` keep their weak stress and only assimilate. After a hyphen, `-то`, `-либо`, `-таки` and `-ка` are
+unstressed (`что-то`, `кто-либо`, `всё-таки`, `скажи-ка`), and `кое-` keeps a weak stress like `через` (`кое-что` `kˈojɪ ʂto`). Fixed stressed-preposition phrases (`на́ уши`, `за́ город`)
 are not listed: they vary in modern speech.
 
 Consequence for `tools/ru_parity.py`: the sentence-level comparison with the Python original now differs on exactly these

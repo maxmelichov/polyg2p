@@ -82,7 +82,16 @@ fn main() {
         eprintln!("g2p: language '{}' is not implemented", args[1]);
         std::process::exit(2)
     }
-    let data = args.iter().position(|a| a == "--data").and_then(|i| args.get(i + 1)).map(std::path::PathBuf::from);
+    // --data, else POLYG2P_DATA (the variable the Python package reads)
+    let data = args
+        .iter()
+        .position(|a| a == "--data")
+        .and_then(|i| args.get(i + 1))
+        .map(std::path::PathBuf::from)
+        .or_else(|| std::env::var_os("POLYG2P_DATA").filter(|v| !v.is_empty()).map(std::path::PathBuf::from));
+    if lang == polyg2p::Lang::Ru && !args.iter().any(|a| a == "--text") && !data.as_ref().is_some_and(|d| d.join("ru_accents.lex").is_file()) {
+        eprintln!("g2p: no ru_accents.lex in the data folder (--data DIR or POLYG2P_DATA): Russian stress is guessed by suffix rules and is often wrong");
+    }
     let g = polyg2p::G2p::new(data.as_deref());
     if lang == polyg2p::Lang::Ja && !args.iter().any(|a| a == "--text") {
         japanese_or_exit(&g);
