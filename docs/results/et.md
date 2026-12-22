@@ -55,4 +55,8 @@ CC BY-SA 4.0, evaluation only; one analysis per word, same split rule):
 **Compounds got worse**: the main stress moves to a second member that is a loan with a long vowel (sideministeerium, välisinvesteering) or a
 native stem missing from the list of second members (telesaateist, lihatööstuseks). The first member should keep it.
 
+The source gives 465 of the 32 332 other dev words two accents (š´okol`aad); the table counts the later one as the stress. Without these words
+the figures are 87.8% before, 97.4% after, espeak-ng 96.5%. If the first accent is the main one, the new rule moved some of them wrongly
+(right on 276, before 465).
+
 Degree 3 stays unmarked: the spelling does not show it (kooli is the genitive in degree 2 and the partitive in degree 3).
