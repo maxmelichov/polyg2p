@@ -1,0 +1,513 @@
+// Scottish Gaelic, the Hebridean type: stress on the first syllable, p t k without voice (b d g) and with a puff of
+// breath (p t c), a breath before them inside a word (cat kʰaht̪, mac maxk), broad and slender consonants, a copied vowel
+// between l n r and b f g m ch (dearg tʲɛɾɛk), long vowels and diphthongs before ll nn m rr, sr = s̪t̪ɾ, cn = kʰɾ.
+// Nasal vowels (beside m mh n) are not written.
+// Sources: Wikipedia "Scottish Gaelic orthography", "Scottish Gaelic phonology and orthography"; M. Bauer, Blas na Gàidhlig
+// (2011); W. Lamb, Scottish Gaelic (2003).
+// The first section writes slender consonants with Cyrillic letters (б ц д ф г х л м н п р с т в for b c d f g h l m n p r
+// s t v), the rest of the file reads b = broad and б = slender. · stands for a hyphen: the stress is on the part after it.
+name = Scottish Gaelic
+alias = gla gd-gb
+script = Latn
+gold = gla_latn_broad
+status = indicative
+decimal = puing
+minus = mionas
+
+[classes]
+C = b c d f g h l m n p r s t v
+S = б ц д ф г х л м н п р с т в
+W = b c d f g h l m n p r s t v б ц д ф г х л м н п р с т в
+V = a e i o u à è ì ò ù α β γ δ ε
+// consonants that keep a j before a back vowel (beò, sheòl)
+LB = б п ф м бх мх пх фх сх тх
+K = p pʰ t̪ t̪ʰ tʲ tʲʰ k kʰ kʲ kʲʰ f v s̪ ʃ x ç ɣ ʝ h m n n̪ˠ ɲ ŋ l l̪ˠ ʎ ɾ ɾʲ rˠ j
+
+[pre]
+' > 0
+’ > 0
+á > à
+é > è
+í > ì
+ó > ò
+ú > ù
+// t-sùil: the s is silent; t-each h-uile n-each belong to the word
+t-s > t / #_
+t- > t / #_
+h- > h / #_
+n- > n / #_
+- > ·
+// slender beside e i; r is broad at the beginning and beside d l n s t, s before m p f r
+{C} > {S} / _{C}*[eèiì] | [iì]{C}*_{C}*# | [iì]{C}*_{C}*·
+р > r / #_ | ·_ | _[длнст]
+с > s / #_[мпфг] | ·_[мпфг] | #_т?р | ·_т?р
+sr > str / #_ | ·_
+sр > stр / #_ | ·_
+
+[map]
+· > ·
+// unstressed vowels: everything after the first vowel of the word
+a > a / {V}{W}+_(g|n)#
+a > ə / {V}{W}+_
+ai > a / {V}{W}+_[лд]
+ai > ə / {V}{W}+_бх
+ai > ɪ / {V}{W}+_
+ea > a / {V}{W}+_g#
+ea > ə / {V}{W}+_
+eai > ɪ / {V}{W}+_
+e > ə / {V}{W}+_
+ei > a / {V}{W}+_л#
+ei > ɪ / {V}{W}+_
+i > ɪ / {V}{W}+_
+io > ə / {V}{W}+_
+iu > ə / {V}{W}+_
+o > ə / {V}{W}+_
+oi > ɪ / {V}{W}+_
+u > ə / {V}{W}+_
+ui > ɪ / {V}{W}+_
+eo > ə / {V}{W}+_
+adh > ə ɣ / {V}{W}+_#
+eadh > ə ɣ / {V}{W}+_#
+amh > u / {V}{W}+_#
+eamh > ə v / {V}{W}+_#
+abh > ə v / {V}{W}+_
+aiдх > ɪ / {V}{W}+_#
+iдх > ɪ / {V}{W}+_#
+aiгх > ɪ / {V}{W}+_#
+iгх > ɪ / {V}{W}+_#
+
+// diphthongs before ll nn m, long vowels before rr rn rd
+a > a͡u / _(ll|nn|m){W}*#
+a > a͡u / _(ll|nn){W} | _m[bpдптtd]
+a > aː / _rr# | _rr{W} | _r[nd] | _rl
+ai > a͡i / _(лл|нн|м)# | _(лл|нн){W} | _м[бпт] | _нг
+ai > aː / _рр# | _r[нд]
+ea > j a͡u / {LB}_(ll|nn)# | #_(ll|nn)# | {LB}_(ll|nn){W} | #_(ll|nn){W}
+ea > a͡u / _(ll|nn|m)# | _(ll|nn){W} | _m[pb]
+ea > aː / _rr# | _rn | _rr{W}
+ei > e͡i / _(лл|нн|м)# | _(лл|нн){W} | _м[пб]
+i > iː / _(лл|нн|м)# | _(лл|нн){W} | _м[пб]
+io > j uː / #_(ll|nn){W} | #_(ll|nn)# | {LB}_(ll|nn){W} | {LB}_(ll|nn)#
+io > uː / _(ll|nn|m)# | _(ll|nn){W}
+iu > uː / _r[rs] | _m#
+o > ɔ͡u / _(ll|nn|m)# | _(ll|nn){W} | _m[pb]
+o > ɔː / _rr# | _rr{W} | _r[nd]
+oi > ɤ͡i / _(лл|нн|м)# | _(лл|нн){W}
+u > uː / _(ll|nn|m)# | _(ll|nn){W} | _r[rnd]
+ui > ɯ͡i / _(лл|нн|м)# | _(лл|нн){W} | _м[пб]
+// bh mh dh gh that became vowels before a consonant
+abh > a͡u / _[clnrst]
+amh > a͡u / _[clnrst]
+eabh > ɔː / _[r]
+eamh > ɛ͡u / _[clnrst]
+adh > ɤː / _[bclnrst]
+agh > ɤː / _[bclnrst]
+aiбх > a͡i / _{W}
+aiмх > a͡i / _{W}
+aiдх > a͡i / _{W}
+aiгх > ɤ͡i / _{W}
+eagh > ɤː / _{W}
+iodh > i͡ə / _{W}
+iogh > i͡ə / _{W}
+ìodh > i͡ə / _{W}
+ìogh > iː / _{W}
+ogh > oː / _{W}
+oiбх > ɤ͡i / _{W}
+oiгх > ɤ͡i / _{W}
+oiдх > ɤ͡i / _{W}
+oiмх > ɔ͡i / _{W}
+uiмх > u͡i / _{W}
+aoiбх > ɤ͡i v / _
+aoiмх > ɯ͡i v / _{W}
+aoiгх > ɯ͡i / _
+aoiдх > ɤ͡i / _
+uiдх > ɯ͡i / _
+adh > ɤ ɣ / _#
+agh > ɤ ɣ / _#
+adh > ɤ / _{V}
+agh > ɤ / _{V}
+eadh > ɤ ɣ / _#
+eagh > ɤ ɣ / _#
+aiгх > ɤ j / _# | _{V}
+aghaiдх > ɤː ɪ / _#
+
+// stressed vowels
+a > a
+à > aː
+ai > a
+ài > aː
+e > e
+è > eː
+ea > ɛ
+ea > e / _(d|g|s)
+ea > j a / {LB}_l | {LB}_(ll|nn|rr) | #_(ll|nn|rr)
+ea > a / _(ll|nn|rr) | _l
+eai > ɛ
+eà > aː
+eà > j aː / {LB}_ | #_
+eài > aː
+eài > j aː / {LB}_ | #_
+ei > e
+èi > eː
+èa > i͡a
+eo > ɔ
+eo > j ɔ / {LB}_ | #_
+eò > ɔː
+òi > oː / _г
+eò > j ɔː / {LB}_ | #_
+eòi > ɔː
+eòi > j ɔː / {LB}_ | #_
+eoi > ɔ
+eu > i͡a
+eu > eː / _m | _nt
+eui > eː
+i > i
+ì > iː
+ia > i͡ə
+iai > i͡ə
+io > i
+io > j u / #_(ll|nn) | {LB}_(ll|nn)
+io > u / _(ll|nn)
+ìo > i͡ə
+ìo > iː / _[bp]
+ìoi > i͡ə
+iu > u
+iu > j u / {LB}_ | #_
+iui > u
+iù > uː
+iù > j uː / {LB}_ | #_
+iùi > uː
+iùi > j uː / {LB}_ | #_
+o > ɔ
+o > o / _(b|g|mh|gh|dh) | _m{V}
+oi > ɔ
+oi > ɤ / _(л|нн|г|д|р)
+ò > oː / #(b|m|mh|bh)_
+ò > ɔː
+òi > ɔː
+u > u
+ù > uː
+ùi > uː
+ua > u͡ə
+uai > u͡ə
+ui > u
+ui > ɯ / [dtslr]h?_[нс] | [dtslr]h?_лл | #_с
+ao > ɯː
+aoi > ɯː
+// consonants
+b > p
+б > p
+б > p j / _(eò|eà|eall|eann|iu|iù)
+bh > v
+bh > v / (ìo|ao|ua)_
+bh > 0 / [ou]_{V}
+бх > v
+c > kʰ
+ц > kʲʰ
+ц > kʰ / #_[лр]
+c > x k / {V}_# | {V}_[lnrts] | {V}_{V}
+ц > ç kʲ / {V}_# | {V}_[лнрст] | {V}_{V}
+c > k / s_
+c > x k / [rl]_#
+ц > kʲ / с_ | [рл]_#
+ch > x
+цх > ç
+chd > x k
+цхд > ç kʲ
+cn > kʰ ɾ / #_ | ·_
+цн > kʰ ɾʲ / #_ | ·_
+gn > k ɾ / #_ | ·_
+гн > k ɾʲ / #_ | ·_
+mn > m ɾ / #_ | ·_
+d > t̪
+д > tʲ
+д > t̪ / _р
+dh > ɣ
+дх > ʝ
+dh > 0 / {V}_{V}
+дх > j / #{W}*ai_# | uai_#
+дх > 0 / {V}_{V} | {V}_#
+f > f
+ф > f
+fh > 0
+фх > 0
+g > k
+г > kʲ
+г > k / _[лр]
+gh > ɣ
+гх > ʝ
+gh > 0 / {V}_{V}
+гх > 0 / {V}_{V} | {V}_#
+h > h
+х > h
+l > l̪ˠ
+л > l
+л > ʎ / #_ | ·_
+ll > l̪ˠ
+лл > ʎ
+m > m
+м > m
+mh > v
+mh > v / (ìo|ao|ua)_
+mh > 0 / [òàùè]_{W} | [ou]_{V}
+мх > v
+мх > v / (ìo|ao|ua)i_
+мх > 0 / [òàùè]i?_{W} | [ou]i?_{V}
+n > n
+n > n̪ˠ / #_ | ·_ | #s_ | _[tds]
+н > n
+н > ɲ / #_ | ·_ | [aouàòù]i_ | х_ | #с_ | _[тдс]
+н > n / _м
+nn > n̪ˠ
+нн > ɲ
+ng > ŋ k
+нг > ŋ kʲ
+nc > ŋ k
+nch > n x
+нцх > ɲ ç
+нц > ŋ kʲ
+p > pʰ
+п > pʰ
+p > h p / {V}_# | {V}_[lnrts] | {V}_{V}
+п > h p / {V}_# | {V}_[лнрст] | {V}_{V}
+// p that takes no vowel before it, for the rule below
+p > ɸ / [slrm]_
+п > ɸ / [сsлмрr]_
+ph > f
+пх > f
+r > ɾ
+r > rˠ / #_ | ·_ | _[tdnslтднсл]
+р > ɾʲ
+rr > rˠ
+рр > rˠ
+rt > rˠ ʃ t̪ / _#
+rd > rˠ ʃ t̪ / _#
+rт > rˠ ʃ tʲ / _#
+rд > rˠ ʃ tʲ / _#
+s > s̪
+с > ʃ
+sh > h
+сх > h
+t > t̪ʰ
+т > tʲʰ
+т > t̪ʰ / #_р
+т > t̪ / с_р
+t > h t̪ / {V}_# | {V}_[lnrs] | {V}_{V}
+т > h tʲ / {V}_# | {V}_[лнрс] | {V}_{V}
+t > t̪ / [slrnc]_
+т > tʲ / [сsлнrрцxп]_
+th > h
+тх > h
+th > 0 / _[lrns]
+тх > 0 / _[лрнсs]
+th > 0 / [àòùè]_# | ò_ | ao_ | ìo_
+тх > 0 / [àòùèì]i?_#
+v > v
+в > v
+j > tʲ
+k > kʰ
+q > kʰ
+w > v
+x > k s
+y > i
+z > s
+
+[post]
+// a vowel sounds between l n r and b f g m bh ch after a short vowel, a copy of that vowel
+0 > a / a[ɾl̪ˠnn̪ˠl]_[pfkmvx]
+0 > ɛ / ɛ[ɾl̪ˠnn̪ˠl]_[pfkmvx]
+0 > ɔ / ɔ[ɾl̪ˠnn̪ˠl]_[pfkmvx]
+0 > o / o[ɾl̪ˠnn̪ˠl]_[pfkmvx]
+0 > u / u[ɾl̪ˠnn̪ˠl]_[pfkmvx]
+0 > i / i[ɾl̪ˠnn̪ˠl]_[pfkmvx]
+0 > a / a[ɾʲlɲʎ]_[pfkʲmvç]
+0 > e / e[ɾʲlɲʎ]_[pfkʲmvç]
+0 > ɤ / [ɔɤ][ɾʲlɲʎ]_[pfkʲmvç]
+0 > u / u[ɾʲlɲʎ]_[pfkʲmvç]
+0 > i / i[ɾʲlɲʎ]_[pfkʲmvç]
+
+ɸ > p
+
+// and in iomradh, imlich
+0 > ə / #{K}*[aɛeiɔou]m_[ɾɾʲll̪ˠ]
+
+[stress]
+first / ·{K}*_
+initial
+
+[final]
+· > 0
+
+[clitics]
+tha bha cha chan gu bheil 's a' an t' nach a an am na nan nam ann air do de mo le ro gu gun gum is ag aig as
+
+[words]
+// l and r of the prepositions are the lenited ones
+le le
+leis lˈeʃ
+leam lˈaum
+leat lˈɛht̪
+leatha lˈɛhə
+leinn lˈeiɲ
+leibh lˈɤiv
+leotha lˈɔhə
+ri ɾʲi
+ris ɾʲˈiʃ
+rium ɾʲˈuːm
+riut ɾʲˈuht̪
+rithe ɾʲˈihə
+ro ɾɔ
+romham ɾˈoəm
+romhad ɾˈoət̪
+romhainn ɾˈoiɲ
+romhaibh ɾˈoəv
+romhpa ɾˈohpə
+roimhe ɾˈɔiə
+oidhche ˈɤiçə
+taigh t̪ʰˈɤj
+thaigh hˈɤj
+toil t̪ʰˈɔl
+an-diugh əɲtʲˈu
+dubh t̪ˈuh
+math mˈah
+leabhar ʎˈɔəɾ
+gàidhlig kˈaːlɪkʲ
+gàidheal kˈɛːəl̪ˠ
+gàidhealach kˈɛːəl̪ˠəx
+gàidhealtachd kˈɛːəl̪ˠt̪əxk
+fhuair hˈuəɾʲ
+fhèin hˈeːn
+fhathast hˈaəs̪t̪
+aig ɛkʲ
+aige ˈɛkʲə
+an ən̪ˠ
+am əm
+a ə
+na nə
+nan nən
+nam nəm
+air ɛɾʲ
+do t̪ɔ
+de tʲe
+mo mɔ
+gu kə
+gun kən
+gum kəm
+agus akəs̪
+is ɪs̪
+'s s̪
+a' ə
+bheil vel
+chan xan
+nach n̪ˠax
+
+[num]
+%m
+0: neoni
+1: a h-aon
+2: a dhà
+3: a trì
+4: a ceithir
+5: a còig
+6: a sia
+7: a seachd
+8: a h-ochd
+9: a naoi
+10: a deich
+11: aon deug
+12: dà dheug
+13: trì deug
+14: ceithir deug
+15: còig deug
+16: sia deug
+17: seachd deug
+18: ochd deug
+19: naoi deug
+20: fichead[ 's >>]
+30: trithead[ 's >>]
+40: ceathrad[ 's >>]
+50: caogad[ 's >>]
+60: seasgad[ 's >>]
+70: seachdad[ 's >>]
+80: ochdad[ 's >>]
+90: naochad[ 's >>]
+100: ceud[ 's >>]
+200: dà cheud[ 's >>]
+300: <%c< ceud[ 's >>]
+1000: mìle[ 's >>]
+2000: dà mhìle[ 's >>]
+3000: <%c< mìle[ 's >>]
+11000/1000: aon mhìle deug[ 's >>]
+12000/1000: dà mhìle dheug[ 's >>]
+13000/1000: trì mìle deug[ 's >>]
+14000/1000: ceithir mìle deug[ 's >>]
+15000/1000: còig mìle deug[ 's >>]
+16000/1000: sia mìle deug[ 's >>]
+17000/1000: seachd mìle deug[ 's >>]
+18000/1000: ochd mìle deug[ 's >>]
+19000/1000: naoi mìle deug[ 's >>]
+20000/1000: <%c< mìle[ 's >>]
+1000000: millean[ 's >>]
+2000000: dà mhillean[ 's >>]
+3000000: <%c< millean[ 's >>]
+1000000000: billean[ 's >>]
+2000000000: <%c< billean[ 's >>]
+// before a noun
+%c
+1: aon
+2: dà
+3: trì
+4: ceithir
+5: còig
+6: sia
+7: seachd
+8: ochd
+9: naoi
+10: deich
+11: =%m=
+
+[symbols]
+% = às a' cheud
+& = agus
++ = agus
+= = co-ionann ri
+€ = iùro
+$ = dolair
+£ = not
+° = ceum
+@ = aig
+
+[abbrev]
+msaa = mar sin air adhart
+me = mar eisimpleir
+tdd = taobh-duilleig
+dr = dotair
+
+// English letter names, as Gaelic speakers read BBC, CD
+[letters]
+a = eː
+b = piː
+c = siː
+d = tiː
+e = iː
+f = ɛf
+g = tʃiː
+h = eːtʃ
+i = ai̯
+j = tʃeː
+k = kʰeː
+l = ɛl
+m = ɛm
+n = ɛn
+o = oː
+p = pʰiː
+q = kʰjuː
+r = aːɾ
+s = ɛs
+t = tʰiː
+u = juː
+v = viː
+w = tapəljuː
+x = ɛks
+y = wai̯
+z = s̪ɛt̪
