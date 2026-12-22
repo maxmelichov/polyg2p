@@ -1,0 +1,145 @@
+// Lakota in the Standard Lakota Orthography (LLC): vowel + ŋ is a nasal vowel, č š ž, ȟ [χ], ǧ [ʁ], stops plain / aspirated
+// (ph) / with velar friction (pȟ) / ejective (pʼ). ƞ, n at the end of a syllable and ogonek vowels of older spellings are
+// nasal vowels as well. A short [ə] stands between b, g and l, m (automatic, not written). The accent is written; a word
+// without one is stressed on the second syllable. dak.rules (Dakota) builds on this file.
+// Sources: Wikipedia "Lakota language", "Lakota phonology"; Ullrich, New Lakota Dictionary (2011), grammar; Rood &
+// Taylor, Sketch of Lakhota (1996). Numbers: New Lakota Dictionary forms (wikčémna núŋpa aké waŋží, opáwiŋǧe sáŋm ...).
+name = Lakota
+alias = lak lakhota
+script = Latn
+status = indicative
+apostrophe = ʼ
+
+[classes]
+V = a e i o u ã ĩ ũ
+C = p pʰ pʼ t tʰ tʼ k kʰ kʼ t͡ʃ t͡ʃʰ t͡ʃʼ x b d ɡ s z ʃ ʒ χ ʁ sʼ ʃʼ χʼ h m n ŋ l w j ʔ
+S = pʰ tʰ kʰ
+
+[pre]
+[ƞň] > ŋ
+[ꞌʔʾ] > ʼ
+ą > aŋ
+į > iŋ
+ų > uŋ
+ą́ > áŋ
+į́ > íŋ
+ų́ > úŋ
+ḣ > ȟ
+ġ > ǧ
+ś > š
+ź > ž
+ć > č
+ḳ > kʼ
+ṗ > pʼ
+ṭ > tʼ
+c > č
+ĥ > ȟ
+ğ > ǧ
+ż > ž
+ṡ > š
+ḥ > ȟ
+ġ > ǧ
+// n at the end of a syllable is the old way to write the nasal vowel
+n > ŋ / [aiuáíú]_~[aeiouáéíóúʼny]
+
+[map]
+a > a
+á > ˈa
+aŋ > ã
+áŋ > ˈã
+e > e
+é > ˈe
+i > i
+í > ˈi
+iŋ > ĩ
+íŋ > ˈĩ
+o > o
+ó > ˈo
+oŋ > ũ
+óŋ > ˈũ
+u > u
+ú > ˈu
+uŋ > ũ
+úŋ > ˈũ
+ŋ > ŋ
+b > b
+č > t͡ʃ
+čh > t͡ʃʰ
+čʼ > t͡ʃʼ
+d > d
+g > ɡ
+ǧ > ʁ
+h > h
+ȟ > χ
+ȟʼ > χʼ
+j > ʒ
+k > k
+kh > kʰ
+kȟ > kx
+kʼ > kʼ
+l > l
+m > m
+n > n
+p > p
+ph > pʰ
+pȟ > px
+pʼ > pʼ
+s > s
+sʼ > sʼ
+š > ʃ
+šʼ > ʃʼ
+t > t
+th > tʰ
+tȟ > tx
+tʼ > tʼ
+w > w
+y > j
+z > z
+ž > ʒ
+ʼ > ʔ
+f > f
+r > ɾ
+v > v
+- > 0
+
+[post]
+0 > ə̯ / b_[lm] | ɡ_[lm]
+
+[stress]
+2
+initial
+
+[num]
+%card
+0: tákuni
+1: waŋží
+2: núŋpa
+3: yámni
+4: tópa
+5: záptaŋ
+6: šákpe
+7: šakówiŋ
+8: šaglógaŋ
+9: napčíyuŋka
+10: wikčémna
+11: akéwaŋži
+12: akénuŋpa
+13: akéyamni
+14: akétopa
+15: akézaptaŋ
+16: akéšakpe
+17: akéšakowiŋ
+18: akéšaglogaŋ
+19: akénapčiyuŋka
+20: wikčémna <<[ aké >>]
+100: opáwiŋǧe[ sáŋm >>]
+200: opáwiŋǧe <<[ sáŋm >>]
+1000: khektópawiŋǧe
+1001: kȟoktá sáŋm >>
+2000: kȟoktá <<[ sáŋm >>]
+1000000: kȟoktášiča[ sáŋm >>]
+2000000: kȟoktášiča <<[ sáŋm >>]
+
+[symbols]
+& = na
++ = sáŋm

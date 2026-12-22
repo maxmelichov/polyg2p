@@ -1,0 +1,102 @@
+// Chickasaw in the spelling of Munro & Willmond: aa ii oo long, an underlined vowel nasal (and long), lh [ɬ], ꞌ or ' the
+// glottal stop. An acute accent is the pitch accent and gives the stress; words without one take it on a long vowel of
+// the last two syllables, else on the last syllable.
+// Sources: Wikipedia "Chickasaw language"; Munro & Willmond, Chickasaw: An Analytical Dictionary (1994); Gordon, Munro &
+// Ladefoged, Chickasaw (JIPA 2001); Gordon 2004 for the place of the accent. The lengthening of short vowels in even open
+// syllables (pisali [pɪsəˑlɪ]) is automatic and not written out. Numbers: Munro & Willmond's forms.
+name = Chickasaw
+script = Latn
+gold = cic_latn_broad
+apostrophe = ʼ
+
+[classes]
+V = a i o aː iː oː ãː ĩː õː
+L = aː iː oː ãː ĩː õː
+C = p b t k ʔ t͡ʃ f s ɬ ʃ h m n l w j ŋ d ɡ ɾ v
+
+[pre]
+[ꞌʔ] > ʼ
+// macron below (U+0331), low line and minus sign below are the same mark
+̠ > ̱
+̲ > ̱
+̨ > ̱
+á̱ > a̱
+í̱ > i̱
+ó̱ > o̱
+
+[map]
+a > a
+aa > aː
+á > ˈa
+áa > ˈaː
+aá > ˈaː
+i > i
+ii > iː
+í > ˈi
+íi > ˈiː
+ií > ˈiː
+o > o
+oo > oː
+ó > ˈo
+óo > ˈoː
+oó > ˈoː
+a̱ > ãː
+i̱ > ĩː
+o̱ > õː
+e > i
+u > o
+b > b
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+l > l
+lh > ɬ
+lhlh > ɬɬ
+hl > ɬ / #_
+m > m
+n > n
+p > p
+r > ɾ
+s > s
+sh > ʃ
+t > t
+v > v
+w > w
+y > j
+ʼ > ʔ
+- > 0
+
+[post]
+n > ŋ / _[kɡ]
+
+[stress]
+-1 {L}
+-2 {L}
+final
+
+[num]
+%card
+0: iksho
+1: chaffa
+2: toklo
+3: tochchíʼna
+4: oshta
+5: talhlháʼpi
+6: hannáʼli
+7: ontoklo
+8: ontochchíʼna
+9: chakkáʼli
+10: pokkóʼli
+11: awa >>
+20: pokkóʼli <<[ awa >>]
+100: talhipaʼ <<[ awa >>]
+1000: talhipaʼ sipokniʼ <<[ awa >>]
+1000000: million <<[ awa >>]
+
+[symbols]
+& = micha
++ = awa

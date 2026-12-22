@@ -1,0 +1,38 @@
+// Dakota (Santee-Sisseton and Yankton) in the modern spelling (č š ž ȟ ǧ ŋ, ph th kh čh) and in Riggs' (ć ś ź ḣ ġ ƞ, ḳ ṗ ṭ
+// for the ejectives). Built on lkt.rules; Dakota has d where Lakota has l, and hd, bd without a vowel between.
+// Sources: Wikipedia "Dakota language"; Riggs, Dakota Grammar; Beginning Dakota (Minnesota Historical Society). Numbers as
+// in Lakota with the Dakota forms of 8 and 9.
+name = Dakota
+alias = dakota
+script = Latn
+include = lkt
+status = indicative
+apostrophe = ʼ
+
+[map]
+r > ɾ
+
+[num]
+%card
+0: tákudaŋ šni
+1: waŋží
+2: núŋpa
+3: yámni
+4: tópa
+5: záptaŋ
+6: šákpe
+7: šakówiŋ
+8: šahdóǧaŋ
+9: napčíŋwaŋka
+10: wikčémna[ aké >>]
+20: wikčémna <<[ aké >>]
+100: opáwiŋǧe[ sáŋpa >>]
+200: opáwiŋǧe <<[ sáŋpa >>]
+1000: kektópawiŋǧe[ sáŋpa >>]
+2000: kektópawiŋǧe <<[ sáŋpa >>]
+1000000: woyáwa táŋka[ sáŋpa >>]
+2000000: woyáwa táŋka <<[ sáŋpa >>]
+
+[symbols]
+& = k'a
++ = k'a
