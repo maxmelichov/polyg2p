@@ -1,0 +1,124 @@
+// Nanai (Naykhin, the literary language of Russia), Cyrillic. и is [ɪ] in words with а or о and [i] in words with э or у (vowel
+// harmony); a vowel before a final н is nasal and the н is silent. Long vowels are read where a macron marks them.
+// No stress mark: no source gives a rule. Sources: Wikipedia "Nanai language", Chan, Numeral Systems (after Avrorin 1959).
+name = Nanai
+script = Cyrl
+gold = wikt_gld
+decimal = запятай
+minus = минус
+
+[classes]
+v = а о у ы и э е ё ю я ӣ ӯ
+s = и ӣ е ё ю я ь
+c = б в г д ж з й к л м н ӈ п р с т ф х ц ч ш щ ь
+A = а о я ё
+C = p b t d k ɡ m n ɲ ŋ w f s z ʃ ʒ h l r j t͡s t͡ʃ d͡ʒ
+
+[pre]
+ң > ӈ
+нг > ӈг
+нк > ӈк
+
+[map]
+а > a
+а̄ > aː
+ан > ã / _#
+я > a
+я > j a / #_ | {v}_ | [ъь]_
+я̄ > aː
+ян > j ã / {v}_#
+ян > ã / _#
+о > o
+о̄ > oː
+он > õ / _#
+ё > o
+ё > j o / #_ | {v}_ | [ъь]_
+ёан > o ã / _#
+ён > õ / _#
+у > u
+ӯ > uː
+ун > ũ / _#
+ю > u
+ю > j u / #_ | {v}_ | [ъь]_
+юн > j ũ / {v}_#
+юн > ũ / _#
+э > ə
+э̄ > əː
+эн > ə̃ / _#
+е > ə
+е > j ə / #_ | {v}_ | [ъь]_
+ен > ə̃ / _#
+и > i
+и > ɪ / _({c}|{v})*{A} | {A}({c}|{v})*_
+ӣ > iː
+ин > ɪ̃ / {A}({c}|{v})*_#
+ин > ĩ / _#
+ы > i
+б > b
+в > w
+г > ɡ
+д > d
+д > d͡ʒ / _{s}
+ж > ʒ
+з > z
+й > i̯
+й > ɪ̯ / [ао]_
+й > j / #_
+к > k
+л > l
+м > m
+н > n
+н > ɲ / _[еёюяь]
+ӈ > ŋ
+п > p
+р > r
+с > s
+т > t
+ф > f
+х > h
+ц > t͡s
+ч > t͡ʃ
+ш > ʃ
+щ > ʃ
+ъ > 0
+ь > 0
+
+[post]
+// a word of one open syllable has a long vowel (мо, па)
+a > aː / #{C}*_#
+o > oː / #{C}*_#
+u > uː / #{C}*_#
+ə > əː / #{C}*_#
+
+[stress]
+none
+
+[num]
+0: ноль
+1: эмун
+2: дюэр
+3: илан
+4: дуин
+5: тойӈга
+6: нюӈгун
+7: надан
+8: дякпон
+9: хуюн
+10: дёан[ >>]
+20: хорин[ >>]
+30: гочин[ >>]
+40: дэхи[ >>]
+50: сосай[ >>]
+60: нюӈгуйӈгу[ >>]
+70: надайӈгу[ >>]
+80: дякпойӈгу[ >>]
+90: хуюйӈгу[ >>]
+100: эм таӈго[ >>]
+200: << таӈго[ >>]
+1000: эм миӈган[ >>]
+2000: << миӈган[ >>]
+1000000: эм миллион[ >>]
+2000000: << миллион[ >>]
+
+[symbols]
++ = плюс

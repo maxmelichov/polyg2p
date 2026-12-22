@@ -49,3 +49,4 @@
 2026-12-22	wikt_alr words sha256%5==0	e0c2e0c8d3c02ceb612e3729cacb23fd17e4cdd29cde581e26e5c1fea9293c41	-	-	rule file alr: polyg2p broad acc 100.0% PER 0.0%; polyg2p lang acc 100.0% PER 0.0% (n 21)
 2026-12-22	yux_cyrl_narrow words sha256%5==0	c8befe81d036a30dcf27e281d97f1ccf0fbdf65ca95500aff87643b268731b53	-	-	rule file yux: polyg2p broad acc 90.6% PER 1.8%; polyg2p lang acc 90.6% PER 1.8% (n 53)
 2026-12-22	evn_cyrl_broad words sha256%5==0	1bf8fdfc3c95e56d81401b2963f4726b2e3fe971e4c7fbb16e1fc92c0f34a62a	-	-	rule file evn: polyg2p broad acc 60.0% PER 7.4%; polyg2p lang acc 96.0% PER 0.7% (n 25)
+2026-12-22	wikt_gld words sha256%5==0	fba14bd148bba3f6d83a5482a2568b0f548edd138990f26ac112b1e4d28f86a4	-	-	rule file gld: polyg2p broad acc 57.1% PER 11.7%; polyg2p lang acc 71.4% PER 7.8% (n 21)
