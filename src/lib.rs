@@ -31,6 +31,7 @@ pub mod spell;
 pub mod text;
 pub mod fr;
 pub mod pt;
+pub mod pt_pt;
 pub mod pl;
 pub mod uk;
 pub mod tr;
@@ -209,6 +210,8 @@ pub enum Lang {
     Ko,
     /// Latin American Spanish (espeak's es-419): seseo, yeísmo
     EsLa,
+    /// European Portuguese
+    PtPt,
     /// Levantine Arabic: generic, Lebanese, Syrian, Jordanian, Palestinian urban and rural
     ArLev,
     ArLb,
@@ -272,6 +275,7 @@ impl Lang {
             "ru" | "ru-ru" | "rus" => Some(Lang::Ru),
             "fr" | "fr-fr" | "fra" | "fre" => Some(Lang::Fr),
             "pt" | "pt-br" | "por" => Some(Lang::Pt),
+            "pt-pt" | "pt_pt" => Some(Lang::PtPt),
             "pl" | "pol" => Some(Lang::Pl),
             "uk" | "ukr" => Some(Lang::Uk),
             "tr" | "tur" => Some(Lang::Tr),
@@ -402,7 +406,7 @@ impl Lang {
     pub fn base(self) -> Lang {
         match self {
             Lang::EsLa => Lang::Es,
-            Lang::ZhTw => Lang::Zh,
+            Lang::PtPt, Lang::Pt, Lang::ZhTw => Lang::Zh,
             l if l.accent().is_some() => Lang::En,
             l => l,
         }
@@ -424,7 +428,7 @@ impl Lang {
     }
 
     /// Every language code the crate knows, in a stable order.
-    pub const ALL: &[Lang] = &[Lang::En, Lang::EnGb, Lang::EnAu, Lang::EnNz, Lang::EnIn, Lang::EnSc, Lang::EnIe, Lang::EnCa, Lang::Es, Lang::EsLa, Lang::It, Lang::De, Lang::Ru, Lang::Fr, Lang::Pt, Lang::Pl, Lang::Uk, Lang::Tr, Lang::Nl, Lang::Cs, Lang::El, Lang::Ro, Lang::Hu, Lang::Fi, Lang::Sv, Lang::Id, Lang::Ca, Lang::Ar, Lang::ArLev, Lang::ArLb, Lang::ArSy, Lang::ArJo, Lang::ArPs, Lang::ArPsRural, Lang::ArEg, Lang::ArSaid, Lang::ArGulf, Lang::ArNajd, Lang::ArHijz, Lang::ArBh, Lang::ArOm, Lang::ArBdw, Lang::ArIq, Lang::ArYe, Lang::ArSd, Lang::ArMa, Lang::ArDz, Lang::ArTn, Lang::ArLy, Lang::Am, Lang::Bg, Lang::Da, Lang::Nb, Lang::Et, Lang::Hr, Lang::Sr, Lang::Bs, Lang::Lt, Lang::Mk, Lang::Lv, Lang::Sk, Lang::Sl, Lang::Ti, Lang::Sw, Lang::Ha, Lang::Zu, Lang::Xh, Lang::Af, Lang::Rw, Lang::Sn, Lang::Om, Lang::Hi, Lang::Mr, Lang::Ne, Lang::Bn, Lang::Pa, Lang::Gu, Lang::Ta, Lang::Te, Lang::Kn, Lang::Ml, Lang::Si, Lang::Ko, Lang::Lb, Lang::Be, Lang::Mn, Lang::La, Lang::Eo, Lang::Ms, Lang::Tl, Lang::Sq, Lang::Az, Lang::Uz, Lang::Kk, Lang::Hy, Lang::Hyw, Lang::Ka, Lang::Vi, Lang::My, Lang::Km, Lang::Ja, Lang::Zh, Lang::ZhTw, Lang::Yue, Lang::Th, Lang::Lo];
+    pub const ALL: &[Lang] = &[Lang::En, Lang::EnGb, Lang::EnAu, Lang::EnNz, Lang::EnIn, Lang::EnSc, Lang::EnIe, Lang::EnCa, Lang::Es, Lang::EsLa, Lang::It, Lang::De, Lang::Ru, Lang::Fr, Lang::Pt, Lang::PtPt, Lang::Pl, Lang::Uk, Lang::Tr, Lang::Nl, Lang::Cs, Lang::El, Lang::Ro, Lang::Hu, Lang::Fi, Lang::Sv, Lang::Id, Lang::Ca, Lang::Ar, Lang::ArLev, Lang::ArLb, Lang::ArSy, Lang::ArJo, Lang::ArPs, Lang::ArPsRural, Lang::ArEg, Lang::ArSaid, Lang::ArGulf, Lang::ArNajd, Lang::ArHijz, Lang::ArBh, Lang::ArOm, Lang::ArBdw, Lang::ArIq, Lang::ArYe, Lang::ArSd, Lang::ArMa, Lang::ArDz, Lang::ArTn, Lang::ArLy, Lang::Am, Lang::Bg, Lang::Da, Lang::Nb, Lang::Et, Lang::Hr, Lang::Sr, Lang::Bs, Lang::Lt, Lang::Mk, Lang::Lv, Lang::Sk, Lang::Sl, Lang::Ti, Lang::Sw, Lang::Ha, Lang::Zu, Lang::Xh, Lang::Af, Lang::Rw, Lang::Sn, Lang::Om, Lang::Hi, Lang::Mr, Lang::Ne, Lang::Bn, Lang::Pa, Lang::Gu, Lang::Ta, Lang::Te, Lang::Kn, Lang::Ml, Lang::Si, Lang::Ko, Lang::Lb, Lang::Be, Lang::Mn, Lang::La, Lang::Eo, Lang::Ms, Lang::Tl, Lang::Sq, Lang::Az, Lang::Uz, Lang::Kk, Lang::Hy, Lang::Hyw, Lang::Ka, Lang::Vi, Lang::My, Lang::Km, Lang::Ja, Lang::Zh, Lang::ZhTw, Lang::Yue, Lang::Th, Lang::Lo];
 
     pub fn code(self) -> &'static str {
         match self {
@@ -443,6 +447,7 @@ impl Lang {
             Lang::Ru => "ru",
             Lang::Fr => "fr",
             Lang::Pt => "pt",
+            Lang::PtPt => "pt-pt",
             Lang::Pl => "pl",
             Lang::Uk => "uk",
             Lang::Tr => "tr",
@@ -598,7 +603,7 @@ impl Lang {
             Lang::En | Lang::Es | Lang::EsLa | Lang::It | Lang::De | Lang::Ru => true,
             Lang::EnGb | Lang::EnAu | Lang::EnNz | Lang::EnIn | Lang::EnSc | Lang::EnIe | Lang::EnCa => true,
             Lang::Fr => fr::IMPLEMENTED,
-            Lang::Pt => pt::IMPLEMENTED,
+            Lang::Pt | Lang::PtPt => pt::IMPLEMENTED,
             Lang::Pl => pl::IMPLEMENTED,
             Lang::Uk => uk::IMPLEMENTED,
             Lang::Tr => tr::IMPLEMENTED,
@@ -989,7 +994,8 @@ impl G2p {
             parts.retain(|p| !p.is_empty());
             return parts.join(" ");
         }
-        let out = self.phonemize_plain(text, lang.base(), lang.accent());
+        let plain = || self.phonemize_plain(text, lang.base(), lang.accent());
+        let out = if lang == Lang::PtPt { pt::european(plain) } else { plain() };
         match lang {
             Lang::EsLa => es::latin_american(&out),
             _ => out,
@@ -1121,7 +1127,8 @@ impl G2p {
         }
         let typed = lang.rule_file().map(|e| e.rules().retype(text));
         let text = typed.as_deref().unwrap_or(text);
-        self.plain_outs(text, lang.base(), lang.accent())
+        let outs = || self.plain_outs(text, lang.base(), lang.accent());
+        (if lang == Lang::PtPt { pt::european(outs) } else { outs() })
             .into_iter()
             .filter(|o| !o.src.is_empty())
             .map(|o| (o.src, fold::fold(o.ph.trim_start_matches('\u{0}'))))
@@ -1180,7 +1187,7 @@ impl G2p {
             Lang::It => it::join(&mut outs),
             Lang::De | Lang::Ru => {}
             Lang::Fr => fr::join(&mut outs),
-            Lang::Pt => pt::join(&mut outs),
+            Lang::Pt | Lang::PtPt => pt::join(&mut outs),
             Lang::Pl => pl::join(&mut outs),
             Lang::Uk => uk::join(&mut outs),
             Lang::Tr => tr::join(&mut outs),
@@ -1651,7 +1658,7 @@ impl G2p {
                 Lang::De => self.german().word(w),
                 Lang::Ru => self.russian().phonemize(w),
                 Lang::Fr => fr::word(&lw),
-                Lang::Pt => pt::word(&lw),
+                Lang::Pt | Lang::PtPt => pt::word(&lw),
                 Lang::Pl => pl::word(&lw),
                 Lang::Uk => uk::word(&lw),
                 Lang::Tr => tr::word_cased(&lw, w.starts_with(char::is_uppercase)),

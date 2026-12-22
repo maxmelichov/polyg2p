@@ -47,14 +47,14 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 def _plugin_raw(lang):
     try:
-        return getattr(importlib.import_module(f"collapse_{lang}"), "collapse_raw", None)
+        return getattr(importlib.import_module(f"collapse_{lang.replace('-', '')}"), "collapse_raw", None)
     except ImportError:
         return None
 
 
 def _plugin(lang):
     try:
-        return importlib.import_module(f"collapse_{lang}").collapse
+        return importlib.import_module(f"collapse_{lang.replace('-', '')}").collapse
     except ImportError:
         return None
 CLI = os.environ.get('G2P_CLI', os.path.join(ROOT, 'target', 'release', 'g2p'))
