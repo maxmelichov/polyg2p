@@ -110,6 +110,10 @@ def plausible(w, p):
     inner = re.sub("[^aeiouyäöü]+$", "", w)
     if any(x in inner and not any(y in p for y in ys) for x, ys in (("n", "nmŋj\u0303"), ("r", "rɾɜɐ"), ("t", "tsʃʧ"))):
         return False
+    # an o or u sound has a letter for it (the suffix row en `ɪˈoːnən` is -ion[en])
+    v = p.replace("ɔø", "").replace("aʊ", "")
+    if re.search("[oɔ]", v) and not re.search("o|au|a|å", w) or re.search("[uʊ]", v) and not re.search("u|o|w", w):
+        return False
     # the letters a o u have a vowel of their kind
     if any(x in w and not any(y in p for y in ys) for x, ys in (("a", "aɑæɛeɔoʌ"), ("o", "oɔøœuʊwaʌəɑ"), ("u", "uʊʏywvɔøœəaɪɡkʌɑ"))):
         return False

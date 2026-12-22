@@ -1,7 +1,7 @@
 # Afrikaans (`af`)
 
 `af.l2s` + `af.lex` (in the wheel, 0.35 MB): letter-to-sound decision trees (`src/l2s.rs`) trained on 15,455 words of the
-NCHLT-inlang (CC BY 3.0) and Lwazi (CC BY 2.5 ZA) pronunciation dictionaries, and the 634 words of them the trees misread or that
+NCHLT-inlang (CC BY 3.0) and Lwazi (CC BY 2.5 ZA) pronunciation dictionaries, and the 613 words of them the trees misread or that
 hold c q x z (`tools/af_build_lex.py`). The dictionaries have no stress: the tool places it by its own rules (first
 syllable, not after be- ge- ver- her- ont-, loan endings), so stress is the weak part. The letter rules of `src/af.rs`
 read words with c q x z that are not listed, and everything when the files are missing. Notation follows espeak-ng's `af` voice (`ɐ` short a, `ɑː`, `ə`, `œ`, `iə`,

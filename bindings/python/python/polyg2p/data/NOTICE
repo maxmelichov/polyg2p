@@ -255,8 +255,8 @@ sv-nst.lex - Swedish pronunciation lexicon, in the wheel: converted by tools/sv_
 
 lb.lex, lb.l2s - Luxembourgish word list and letter-to-sound trees, in the wheel: made by tools/lb_build_lex.py from
     the data of the Lëtzebuerger Online Dictionnaire (new_lod-art.xml, new_lod-tab.xml; Zenter fir d'Lëtzebuerger
-    Sprooch, https://data.public.lu/en/datasets/letzebuerger-online-dictionnaire-lod-linguistesch-daten/, licence
-    CC0 1.0). The readings of inflected forms are derived from those of their headwords.
+    Sprooch, https://data.public.lu/fr/datasets/letzebuerger-online-dictionnaire-lod-linguistesch-daten/ and
+    https://data.public.lu/fr/datasets/letzebuerger-online-dictionnaire-lod-flexiounstabellen/, licence CC0 1.0). The readings of inflected forms are derived from those of their headwords.
 
 af.lex, af.l2s - Afrikaans word list and letter-to-sound trees, in the wheel: made by tools/af_build_lex.py from
     * the NCHLT-inlang Pronunciation Dictionaries v1.2, https://hdl.handle.net/20.500.12185/365, Creative Commons
@@ -267,3 +267,13 @@ af.lex, af.l2s - Afrikaans word list and letter-to-sound trees, in the wheel: ma
       Attribution 2.5 South Africa (https://creativecommons.org/licenses/by/2.5/za/). Attribution: The Department of
       Arts and Culture of the Government of the Republic of South Africa; and the Meraka Institute, CSIR, South Africa.
     Changes: the phone notation, the length of ê ô û, a stress mark placed by rule, misspelled entries left out.
+
+nb.lex, nb.l2s - Norwegian Bokmål word list and letter-to-sound trees, in the wheel: made by tools/nb_build_lex.py from
+    NB Uttale (https://www.nb.no/sprakbanken/en/resource-catalogue/oai-nb-no-sbr-79/) and the NST Pronunciation Lexicon
+    for Norwegian Bokmål (https://www.nb.no/sprakbanken/en/resource-catalogue/oai-nb-no-sbr-23/), both published by
+    Språkbanken at the National Library of Norway with the licence "CC Zero (public domain)".
+
+de-vietor.lex, de.l2s - German word list and letter-to-sound trees, in the wheel: made by tools/de_build_lex.py from
+    "Viëtor 1921 - German pronunciation dictionary as open data" (https://github.com/CasparDavi/vietor-1921, CC0 1.0),
+    a transcription of Wilhelm Viëtor, Deutsches Aussprachewörterbuch, 3rd edition revised by Ernst A. Meyer, Leipzig
+    1921 (public domain). Changes: spelling of 1996, notation, implausible rows left out, regular inflected forms added.
