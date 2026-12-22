@@ -10,7 +10,8 @@
 name = Lak
 alias = lbe-ru laki
 script = Cyrl
-status = unmeasured
+status = indicative
+gold = wikt_lbe
 decimal = щаллусса ва
 minus = минус
 typed = 1:ӏ |:ӏ

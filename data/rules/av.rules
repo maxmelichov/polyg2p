@@ -10,7 +10,8 @@
 name = Avar
 alias = ava av-ru avaric
 script = Cyrl
-status = unmeasured
+status = indicative
+gold = wikt_av
 decimal = запятая
 minus = минус
 typed = 1:ӏ |:ӏ

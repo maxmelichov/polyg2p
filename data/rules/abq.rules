@@ -7,7 +7,8 @@
 name = Abaza
 alias = abaza
 script = Cyrl
-status = unmeasured
+status = indicative
+gold = wikt_abq
 decimal = запятая
 minus = минус
 typed = 1:ӏ |:ӏ
@@ -99,6 +100,10 @@ HC = а е о р с х у к м т н а е о у
 э > e
 ю > ju
 я > ja
+// Russian loans: soft consonants (сентябрь sʲentʲabrʲ)
+я > ʲa / (б|в|д|з|л|м|н|п|р|с|т|ф)_
+ю > ʲu / (б|в|д|з|л|м|н|п|р|с|т|ф)_
+ь > ʲ / (б|в|д|з|м|н|п|р|с|т|ф)_
 ь > 0
 
 [stress]

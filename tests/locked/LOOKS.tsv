@@ -32,3 +32,8 @@
 2026-12-22	che_cyrl_broad words sha256%5==0	b33d592d31feb673b2c12c6bca3054ea714cb50d89a79975806ebc85144c884e	-	-	rule file ce: polyg2p broad acc 41.4% PER 15.6%; polyg2p lang acc 79.8% PER 5.3% (n 99)
 2026-12-22	inh_cyrl_broad words sha256%5==0	360e249a9b9d4eeef32faf03d2ddebcd4a6da5b3dfc57f54c6d21abe949a9b69	-	-	rule file inh: polyg2p broad acc 46.8% PER 18.2%; polyg2p lang acc 82.3% PER 6.2% (n 62)
 2026-12-22	oss_cyrl_broad words sha256%5==0	3617066b1474d8dc8d2fde967ed8aa10bac8f803d2d4594d380b9842c66d7845	-	-	rule file os: polyg2p broad acc 68.8% PER 11.9%; polyg2p lang acc 93.8% PER 3.4% (n 16)
+2026-12-22	wikt_av words sha256%5==0	e2622a056791f6c8be5f1ff6d1c818d253371967eec2d040ff39bb2b6e62085a	-	-	rule file av: polyg2p broad acc 50.0% PER 10.3%; polyg2p lang acc 81.2% PER 3.1% (n 16)
+2026-12-22	wikt_abq words sha256%5==0	5ee0562804459790b0f3367f1c46df368db3c248228b307c83652c93921f23f7	-	-	rule file abq: polyg2p broad acc 30.0% PER 16.1%; polyg2p lang acc 30.0% PER 16.1% (n 10)
+2026-12-22	wikt_lbe words sha256%5==0	6e5476b5d4d8cbf6dad9d566199781590202bfdeae1684e6fd653c02a114a222	-	-	rule file lbe: polyg2p broad acc 75.0% PER 5.3%; polyg2p lang acc 100.0% PER 0.0% (n 4)
+2026-12-22	wikt_lez words sha256%5==0	30c0e7e9ccc4cd27ca64a49d8e8f50b5cc1724faa50b9f263e1ffd90aaff1fba	-	-	rule file lez: polyg2p broad acc 0.0% PER 50.0%; polyg2p lang acc 0.0% PER 50.0% (n 1)
+2026-12-22	wikt_dar words sha256%5==0	d75722a0809e5d69b89cbef3c01b1451f4ad0369673555e5fa13b86045d7144e	-	-	rule file dar: polyg2p broad acc 100.0% PER 0.0%; polyg2p lang acc 100.0% PER 0.0% (n 2)
