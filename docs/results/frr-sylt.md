@@ -1,7 +1,8 @@
 # North Frisian (Sylt) (`frr-sylt`)
 
 Rule file `data/rules/frr-sylt.rules`, on top of `frr.rules`: Söl'ring. `aa` oː, `ia ua` ɛɐ̯ ɔɐ̯, final `-i` ə, `đ` [l], v and d voiceless at the end, p t k between vowels
-as lax [b d ɡ]. Sources: Möller, Söl'ring Uurterbok; Lasswell, An Ecological Reference Grammar of Sölring; Wikipedia "Sylt Frisian".
+as lax [b d ɡ]. Letter values and number words written from general knowledge, no source opened; checked against the dev part of
+wikt_frr (rows of this dialect).
 
 ## Accuracy
 

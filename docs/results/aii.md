@@ -5,7 +5,8 @@ without them, and an unpointed word comes out as its consonants: point the text 
 not show: a long consonant between a short vowel and a vowel, schwa in clusters, stress on the last syllable but one.
 
 Heth is `x`, ayin `ʕ`, the soft letters `w ɣ ð x θ`, as in the "Standard" transcriptions of Wiktionary; Urmi and Iraqi koine
-speech has `t d` for `θ ð` and often drops the ayin. Number words were checked against the Wiktionary entries of the numerals.
+speech has `t d` for `θ ð` and often drops the ayin. Letter values: the Epitran map aii-Syrc (MIT) and those transcriptions; the rest
+is general knowledge, no description opened. Number words were checked against the Wiktionary entries of the numerals.
 
 WikiPron has the unpointed page titles, so the gold is made with `tools/kaikki_gold.py` from the headword lines
 (kaikki.org extract of the English Wiktionary, CC BY-SA, evaluation only), accent tag "Standard".

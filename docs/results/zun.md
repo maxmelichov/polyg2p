@@ -6,4 +6,4 @@ Unmeasured: there is no public gold. The file follows Newman 1965 and Walker 197
 
 Numbers: 1 to 20, the tens, 100 and 1,000 are published; the rest extends the same pattern up to 999,999 and needs a speaker. No word for zero.
 
-Sources: Wikipedia (Zuni language, Zuni phonology), Omniglot number list.
+Sources: Wikipedia (Zuni language, Zuni phonology, after Newman 1965 and Walker 1972), Omniglot number list.

@@ -4,7 +4,7 @@
 // makes the vowel nasal. A few words have a glottal stop or a long consonant in place of the long vowel; the spelling does not tell.
 // Long vowels: every second open syllable from the left, not the last; the first of two in a word of two syllables.
 // The stress mark is on the first strong (long or closed) syllable.
-// Sources: Wikipedia "Kalina language"; Courtz, A Carib Grammar and Dictionary (2008). Numbers: languagesandnumbers.com
+// Sources: Wikipedia "Kalina language". Numbers: languagesandnumbers.com
 // (count by twenties); 400 is attested, its multiples to 160,000 are built
 // the same way (ours). No word for zero.
 name = Kali'na

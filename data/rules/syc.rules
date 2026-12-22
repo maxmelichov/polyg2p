@@ -1,6 +1,7 @@
 // Classical Syriac, vocalised (East Syriac points; the West Syriac vowels are accepted too), in the traditional eastern
-// pronunciation that keeps ā apart from ō. Sources: Nöldeke, Compendious Syriac Grammar (1904, public domain); Wikipedia
-// (Syriac alphabet, Syriac language). Reads the vowel points: a word written without them comes out as consonants.
+// pronunciation that keeps ā apart from ō. Letter values and number words written from general knowledge, no source
+// opened; checked against the dev part of the gold (kaikki.org extract). Reads the vowel points: a word written without
+// them comes out as consonants.
 // Added: soft b g d k p t after a vowel when the dots are missing, long consonants after short vowels, vocal schwa.
 name = Classical Syriac
 alias = syc

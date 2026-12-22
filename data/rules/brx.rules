@@ -1,7 +1,7 @@
 // Bodo (Boro), the standard of Kokrajhar, Devanagari.
 // Sources: en.wikipedia.org Boro_language_(India) (read 2026-12-22): sounds, plain unreleased stops at the end of a
 // syllable. The letter values come from comparing the number words of AI4Bharat indic-numtowords (MIT) with the
-// transcriptions of U. Moral and others in E. Chan, "Numeral Systems of the World's Languages". The loss of the
+// transcriptions of A. Brahma and S. R. Sharma in E. Chan, "Numeral Systems of the World's Languages". The loss of the
 // inherent vowel and the stress are not from a source. Symbols: Unicode CLDR.
 // Six vowels i e a ɔ u ɯ. The letters have their own values: अ and the inherent vowel are ɔ, ओ is ɯ, ऐ ɯi, औ ɯu, ं ŋ, ज z.
 // The inherent vowel is dropped at the end and between VC and CV; an apostrophe says that it is read (बरʼ bɔɾɔ).

@@ -2,11 +2,11 @@
 
 Community spelling, tones only where accents are written (most texts have none). d g dz j dl plain, t k ts ch tł aspirated.
 
-Notation (`tools/collapse_srs.py`): the gold leaves aspiration of affricates out in half of the entries, and has tones in a few whose headwords have none. It reads j as ʒ in several words; the grammars and the Tsuut'ina letter table have t͡ʃ, so we keep that.
+Notation (`tools/collapse_srs.py`): the gold leaves aspiration of affricates out in half of the entries, and has tones in a few whose headwords have none. It reads j as ʒ in several words; the letter table in Wikipedia has t͡ʃ, so we keep that.
 
 No numbers: no checked list.
 
-Sources: Wikipedia (Tsuutʼina language), Cook 1984.
+Sources: Wikipedia (Tsuutʼina language).
 
 ## Scores
 

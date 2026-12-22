@@ -2,8 +2,8 @@
 // the difference between plain and aspirated stops outside ga/ka, da/ta, de/te, di/ti, dla/tla: the file gives the
 // segments the letters show, with the plain (voiced) value where one letter stands for both. Two vowel letters in a row
 // have a glottal stop between them (Ꭰ Ꭹ Ꭰ -> aɡiʔa), since the language has no sequence of two vowels.
-// Sources: Wikipedia "Cherokee language", "Cherokee syllabary"; Montgomery-Anderson, Cherokee Reference Grammar (2015);
-// Uchihara 2016. Number words: Unicode CLDR, common/rbnf/chr.xml (Unicode licence).
+// Sources: Wikipedia "Cherokee language" (after Uchihara 2016 and Montgomery-Anderson 2015). Number words: Unicode CLDR,
+// common/rbnf/chr.xml (Unicode licence).
 name = Cherokee
 alias = chr-us
 script = Cher

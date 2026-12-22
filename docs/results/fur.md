@@ -3,8 +3,8 @@
 Rule file `data/rules/fur.rules`: the official spelling (*Grafie uficial*), central common language. `c ɟ` for *cj gj*, `t͡ʃ` for *ç, ce, ci*, z `d͡z` at the
 start and `t͡s` elsewhere, long stressed vowels where the circumflex is written, final n `ŋ`.
 
-Sources: ARLeF, *La grafie uficial de lenghe furlane*; Miotti, "Friulian" (JIPA 2002); Vicario, *Lezioni di linguistica friulana*; Wikipedia "Friulian
-language"; Omniglot (number words). No word list is shipped.
+Letter values written from general knowledge, no description opened; checked against the dev part of wikt_fur. Number words: Omniglot
+"Friulian".
 
 ## Score (Wiktionary `fur`; espeak-ng has no Friulian voice)
 

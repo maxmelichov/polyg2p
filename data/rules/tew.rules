@@ -1,8 +1,7 @@
 // Tewa (Rio Grande) in the spelling of the San Juan Pueblo Tewa Dictionary (Martinez): ay = [eː], ee = [iː], oe = [oː],
 // ä = [æ], doubled vowels long, ph th kh = [f θ x], wh = [xʷ]. n at the end of a syllable is [ŋ] and carries the nasality of
 // the vowel, an underlined vowel is nasal. Acute = high, circumflex = falling, no mark = low tone.
-// Sources: Wikipedia "Tewa language"; Martinez, San Juan Pueblo Tewa Dictionary (1982); Hoijer & Dozier 1949.
-// No [num]: no checked list of number words.
+// Sources: Wikipedia "Tewa language". No [num]: no checked list of number words.
 name = Tewa
 alias = tewa
 script = Latn

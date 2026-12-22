@@ -3,8 +3,7 @@
 // plain stops, slightly voiced at the start of a syllable, and written as voiced. In the Skidegate and Masset spellings g̱ x̱
 // are [ɢ χ] and 7 is the glottal stop; 7 is read.
 // The high pitch (acute; one syllable of most words) is written as the stress mark. Without an accent no mark is set.
-// Sources: Wikipedia "Haida language" (letter tables, tone); Lachler, Dictionary of Alaskan Haida (2010); Enrico, Haida Syntax
-// (2003). Number words: Omniglot and languagesandnumbers.com.
+// Sources: Wikipedia "Haida language" (letter tables, tone). Number words: Omniglot and languagesandnumbers.com.
 name = Haida
 alias = hdn hax xaadkil
 script = Latn

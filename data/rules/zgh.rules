@@ -1,5 +1,6 @@
-// Standard Moroccan Amazigh in Tifinagh (IRCAM, 33 letters). Sources: Wikipedia, Standard Moroccan Amazigh and Shilha language (its
-// main base: words without vowels, no word stress); letter values also in the Unicode charts of the Tifinagh block.
+// Standard Moroccan Amazigh in Tifinagh (IRCAM, 33 letters). Sources: Wikipedia, Standard Moroccan Amazigh and Shilha
+// language (its main base: words without vowels, no word stress). The letter values were checked against the dev part of
+// tzm_tfng_broad.
 // One letter is one phoneme. ⴻ (ə) is written only where IRCAM wants it, between two equal consonants and more.
 // Not said here: the spirants of the Middle Atlas (see tzm) and the emphasis that spreads to unmarked letters.
 name = Standard Moroccan Amazigh

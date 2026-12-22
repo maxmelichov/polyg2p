@@ -18,4 +18,4 @@ spelling does not show.
 Not written: the accent (not marked in the texts, no agreed reconstruction for all words). No espeak-ng voice.
 
 Scored once, before commit 09b9585. Changed since (dev 93.4% -> 93.4%): titlo and superscript letters, and ѵ (in that commit already;
-source: Wikipedia "Early Cyrillic alphabet"); a made-up word for minus removed.
+from general knowledge); a made-up word for minus removed.

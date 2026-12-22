@@ -1,11 +1,11 @@
-# Turoyo (`tru`, `tru-latn`)
+# Turoyo (`tru`)
 
-`data/rules/tru.rules` reads the pointed West Syriac script, `data/rules/tru-latn.rules` the Latin alphabet of the Surayt textbooks
-(`š č ž j ġ ḏ ṯ ḥ ṭ ṣ ḍ`, `c` or `ʿ` for ayin, `ë` ə). Tur Abdin Turoyo in its common features, after Jastrow's description and
-Wikipedia. Stress on the last syllable but one; endings that move it are not marked in either script. Numbers to 999,999;
+`data/rules/tru.rules` reads the pointed West Syriac script. Tur Abdin Turoyo in its common features. Letter values and number words written
+from general knowledge, no source opened; the pointed script was checked against the dev part of the gold.
+Numbers to 999,999;
 the hundreds 400 to 900 are formed like the attested `tləθmo` 300 and need a speaker's check.
 
-**Status: indicative** (the Latin file: unmeasured; it shares the sounds and the stress). Gold: headwords with vowel points and
+**Status: indicative**. Gold: headwords with vowel points and
 their IPA from the English Wiktionary (category Turoyo lemmas, CC BY-SA, evaluation only), singular forms.
 
 | 2026-12-22 | n | broad acc / PER | lang acc / PER |

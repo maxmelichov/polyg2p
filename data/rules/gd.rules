@@ -2,8 +2,7 @@
 // breath (p t c), a breath before them inside a word (cat kʰaht̪, mac maxk), broad and slender consonants, a copied vowel
 // between l n r and b f g m ch (dearg tʲɛɾɛk), long vowels and diphthongs before ll nn m rr, sr = s̪t̪ɾ, cn = kʰɾ.
 // Nasal vowels (beside m mh n) are not written.
-// Sources: Wikipedia "Scottish Gaelic orthography", "Scottish Gaelic phonology and orthography"; M. Bauer, Blas na Gàidhlig
-// (2011); W. Lamb, Scottish Gaelic (2003).
+// Sources: Wikipedia "Scottish Gaelic orthography"; numbers: Omniglot and Wikipedia "Scottish Gaelic grammar".
 // The first section writes slender consonants with Cyrillic letters (б ц д ф г х л м н п р с т в for b c d f g h l m n p r
 // s t v), the rest of the file reads b = broad and б = slender. · stands for a hyphen: the stress is on the part after it.
 name = Scottish Gaelic

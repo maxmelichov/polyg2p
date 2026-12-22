@@ -1,6 +1,6 @@
 // Ladino (Judaeo-Spanish) in the Latin spelling of Aki Yerushalayim (1979), Istanbul reading. The older x (= ʃ) is read as well.
-// Sources: Aki Yerushalayim, "La grafia del Ladino"; Harris, Death of a Language (1994); Hualde & Saul, "Istanbul Judeo-Spanish"
-// (JIPA 41, 2011); Wikipedia "Judaeo-Spanish", "Judaeo-Spanish orthography" pages; Omniglot (number words).
+// Letter values written from general knowledge, no description opened; checked against the dev part of lad_latn_broad and
+// wikt_lad. Number words: Omniglot "Ladino".
 // One letter one sound: k, s (never z), z, sh ʃ, j ʒ, dj d͡ʒ, ch t͡ʃ, ny ñ ɲ, y j, h ḥ x (Hebrew, Arabic; mute only in old spellings), v v, b b.
 // Stress is not written: penult after a vowel, n or s, else last; the past -o and the loans in -a from Turkish are not shown.
 // The Hebrew alphabet (Rashi, square letters) is not read.

@@ -4,7 +4,7 @@ Built on `nci.rules`; reads both the traditional spelling and the modern one (k,
 
 Notation: as for nci; the gold has vowel length, the spelling does not. Part of the gold entries transcribe another spelling of the word (tochi t o t ʃ t i).
 
-Sources: Wikipedia (Central Nahuatl, Nahuatl orthography), Tuggy.
+Letter values written from general knowledge, no source opened; checked against the dev part of nhn_latn_broad.
 
 ## Scores
 

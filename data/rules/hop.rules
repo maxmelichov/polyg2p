@@ -1,10 +1,10 @@
 // Hopi, Third Mesa, in the spelling of the Hopi Dictionary (1998): u = [ɨ], ö = [ø], e = [ɛ], v = [β] ([p] before a consonant
 // and at the end of a word), r = [ʐ], ng ngw ngy = [ŋ ŋʷ ɲ], ky = [c], q = the back k (written [q]), ' glottal stop, doubled
 // vowels long, grave accent = falling tone (˥˩ after the syllable; level syllables get no mark). k before i and e is [c].
-// Stress: words of one or two vowels on the first; else on the first when it is long or followed by two consonants, and on
-// the second otherwise (Jeanne 1978). A period or hyphen divides letters that are not a digraph.
-// Sources: Wikipedia "Hopi language"; Hopi Dictionary (University of Arizona 1998); Jeanne, Aspects of Hopi Grammar (1978);
-// Whorf 1946. Number words: Omniglot and languagesandnumbers.com, up to 100; larger numbers digit by digit.
+// Stress: words of one or two vowels on the first; else on the first when it is long or followed by two consonants, and
+// on the second otherwise. A period or hyphen divides letters that are not a digraph.
+// Sources: Wikipedia "Hopi language" (k before front vowels after Jeanne 1978). Number words: Omniglot and
+// languagesandnumbers.com, up to 100; larger numbers digit by digit.
 name = Hopi
 script = Latn
 gold = hop_wikt

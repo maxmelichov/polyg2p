@@ -1,6 +1,6 @@
 // Old Saxon (the language of the Heliand, 9th century), in normalised spelling (ā or â, ƀ, đ) and in plain spelling.
-// Written from: Gallée, Altsächsische Grammatik; Holthausen, Altsächsisches Elementarbuch; Cathey, Old Saxon (LINCOM);
-// Wikipedia "Old Saxon" (phonology).
+// Letter values and number words written from general knowledge, no source opened; checked against the dev part of
+// osx_latn_broad and wikt_osx.
 // What the spelling does not show, and what this file does:
 // - length: marked vowels are long; without marks a vowel is short, except in the stems that are always long
 //   (hus, up, wif, lik, thin, god, nod) which are given as contexts

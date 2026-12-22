@@ -2,7 +2,8 @@
 
 Rule file `data/rules/stq.rules`. Seeltersk in the spelling of Marron C. Fort: accents tell long `íe úu` from short `ie uu`, `oa ää öä` are ɔː ɛː œː,
 `ou au äi` diphthongs, `g` [ɣ], `w v` [v], `z s` [s], unstressed e [ə]. Stress on the first syllable, on the stem after be- fer- ou-.
-Sources: Fort, Saterfriesisches Wörterbuch; Kramer; Peters; Wikipedia "Saterland Frisian language".
+Letter values and number words written from general knowledge, no source opened; checked against the dev part of stq_latn_broad and
+wikt_stq.
 
 ## Accuracy
 

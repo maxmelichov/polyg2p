@@ -3,8 +3,8 @@
 Rule file `data/rules/lad.rules`: Judaeo-Spanish in the Latin spelling of *Aki Yerushalayim*, Istanbul reading; `ʃ ʒ d͡ʒ t͡ʃ z x v`, *ny* `ɲ`, stress on
 the penult after a vowel, n, s. The Hebrew alphabet is not read.
 
-Sources: *Aki Yerushalayim*, "La grafia del Ladino"; Hualde and Saul, "Istanbul Judeo-Spanish" (JIPA 2011); Harris, *Death of a Language*; Wikipedia
-"Judaeo-Spanish"; Omniglot (number words). No word list is shipped.
+Letter values written from general knowledge, no description opened; checked against the dev part of lad_latn_broad and wikt_lad.
+Number words: Omniglot "Ladino".
 
 ## Score (WikiPron `lad_latn_broad` + Wiktionary `lad`, words in Latin letters only; espeak-ng has no voice for it)
 

@@ -3,7 +3,7 @@
 Rule file `data/rules/kpy.rules`. Chawchuven, standard Cyrillic: вʼ [w], гʼ [ʕ], в [ʋ], г [ɣ], ы [ə]. Surface transcription: a
 glottal stop before a vowel at the start of a word and between vowels, а as [æ ɑ ɐ], и as [ɪ] before ŋ and at the end, у [ʊ],
 final к [ʰk], doubled consonants long. Stress on the second syllable of longer words when it is heavy, else on the first.
-Sources: Wikipedia "Koryak language" (after Zhukova 1972), Chan, Numeral Systems (Kodzasov, Dedyk).
+Sources: Wikipedia "Koryak language", Chan, Numeral Systems (Kodzasov, Dedyk).
 Gold: Wiktionary transcriptions (`wikt_kpy`), narrow, no stress marks. espeak-ng has no Koryak voice.
 
 | set | n | system | broad acc | broad PER | lang acc | lang PER |

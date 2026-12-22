@@ -6,7 +6,7 @@ Notation (`tools/collapse_quc.py`): the gold is a narrow transcription of a dial
 
 Numbers: the additive vigesimal count (juwinaq 20, k'al, q'o' 400, chuy 8000), built like the documented Kaqchikel one. A native speaker should check the forms above 100.
 
-Sources: Wikipedia (Kʼicheʼ language), Larsen 1988, López Ixcoy 1997. The test set is small (18 words).
+Sources: Wikipedia (Kʼicheʼ language, after Larsen 1988); number words from general knowledge. The test set is small (18 words).
 
 ## Scores
 

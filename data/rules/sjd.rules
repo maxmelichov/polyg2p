@@ -1,7 +1,7 @@
 // Kildin Sámi, Cyrillic spelling of Antonova et al. 1985 (with ҋ ӎ ӊ ҏ ӆ һ for the voiceless sounds and ҍ for the
 // half-soft dentals). Length: a macron on the vowel, a doubled consonant [Cː]; е̄ and я̄ are the diphthongs [i̯e] and [e̯a].
-// Stress is on the first syllable. Sources: Wikipedia "Kildin Sámi", "Kildin Sámi orthography" (after Rießler 2022),
-// Wiktionary number list, Chan, Numeral Systems (number words).
+// Stress is on the first syllable. Sources: Wikipedia "Kildin Sámi", "Kildin Sámi orthography", Wiktionary number list,
+// Chan, Numeral Systems (number words).
 name = Kildin Sámi
 script = Cyrl
 gold = sjd_cyrl_broad

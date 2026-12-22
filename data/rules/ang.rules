@@ -1,6 +1,7 @@
 // Old English, West Saxon (classroom pronunciation with the allophones written out).
-// Written from: Hogg, A Grammar of Old English; Mitchell and Robinson, A Guide to Old English; Wikipedia "Old English
-// phonology"; vowel length from the headwords of Bosworth and Toller, An Anglo-Saxon Dictionary Online (CC BY 4.0).
+// Letter values and number words written from general knowledge, no description opened; checked against the dev part of
+// ang_latn_narrow. Opened: the vowel length of the headwords of Bosworth and Toller, An Anglo-Saxon Dictionary Online (CC
+// BY 4.0).
 // What the spelling does not show, and what this file does:
 // - vowel length (god "god", gód "good"): macrons and acutes are read; without them the learned rules at the end of
 //   the map section (tools/ang_length_rules.py) decide by the letters around the vowel

@@ -2,8 +2,8 @@
 // other stops stay stops at the end of a syllable. The spelling is the unified one of Rodolfo Cerrón-Palomino (three
 // vowels); e and o written next to q read the same. The spelling does not show the open vowels next to q (sunqu
 // [ˈsoɴχo]) and the place of n; the rules add them. qu.rules (Cusco) builds on this file.
-// Sources: Wikipedia "Ayacucho Quechua", "Help:IPA/Quechua"; Clodoaldo Soto Ruiz, Quechua: manual de enseñanza;
-// Cerrón-Palomino, Quechumara (1994) for the lowering across n, r, l, ll. Number words: common Southern Quechua
+// Sources: Wikipedia "Ayacucho Quechua", "Help:IPA/Quechua". The lowering across n, r, l, ll is from general knowledge.
+// Number words: common Southern Quechua
 // (CLDR rbnf qu checked).
 name = Ayacucho Quechua
 alias = quy-pe qxu

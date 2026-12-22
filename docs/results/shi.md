@@ -1,7 +1,8 @@
 # Tashelhit (`shi`)
 
 Rule file `data/rules/shi.rules`: the Latin spelling (`c ɛ ɣ x ḥ`, dotted emphatics, `kʷ` or `k°`), one letter one phoneme, double
-letters long. Words may have no vowel and there is no word stress, as Ridouane and Roettger found. Numbers: Berber 1 to 19, then the
+letters long. Words may have no vowel and there is no word stress, as Wikipedia, Shilha language, reports (after Ridouane 2008 and
+Roettger 2017). Numbers: Berber 1 to 19, then the
 Arabic tens, hundreds and thousands of the modern language (Wikipedia, Shilha language). No word for the decimal comma was found, so
 `3,5` is read as two numbers. Tifinagh text: use `zgh`.
 

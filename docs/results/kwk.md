@@ -4,7 +4,7 @@ U'mista alphabet and NAPA letters. The gold is mostly single letters (a few word
 
 No numbers: the number words take classifiers and no complete list was found.
 
-Sources: Wikipedia (Kwakʼwala), U'mista Cultural Society alphabet, Zec 1994, Bach, Howe & Shaw 2005.
+Sources: Wikipedia (Kwakʼwala, stress after Zec 1994).
 
 ## Scores
 

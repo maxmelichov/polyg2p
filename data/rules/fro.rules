@@ -1,9 +1,9 @@
 // Old French, the central literary language of the later 12th century, in the usual edition spelling.
-// Sources: Kibler, An Introduction to Old French (1984); Einhorn, Old French: A Concise Handbook (1974); Pope, From Latin to
-// Modern French (1952); Wikipedia "Old French" (phonology). The number words are those of Kibler and Einhorn.
+// Letter values and number words written from general knowledge, no source opened; checked against the dev part of
+// fro_latn_broad.
 // ch t͡ʃ, c ç before a front vowel t͡s, z t͡s, j g+e,i d͡ʒ; every written consonant is sounded; diphthongs are falling (oi, ei, ai, au,
 // eu, ou) or rising (ie jɛ, ue wɛ); closed o is u, e in a weak syllable ə. en is an as in the centre; nasal vowels are not marked.
-// The language is a bundle of dialects and of three centuries: the reading is a convention of the handbooks.
+// The language is a bundle of dialects and of three centuries: the reading is a convention.
 name = Old French
 alias = fro-fr
 status = indicative

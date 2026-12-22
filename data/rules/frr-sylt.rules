@@ -1,6 +1,6 @@
 // North Frisian of the island Sylt (Söl'ring).
-// Built on frr.rules (Föhr and Amrum); this file holds what differs. Written from: Boy P. Möller, Söl'ring Uurterbok
-// (introduction); Lasswell, An Ecological Reference Grammar of Sölring North Frisian; Wikipedia "Sylt Frisian".
+// Built on frr.rules (Föhr and Amrum); this file holds what differs. Letter values and number words written from general
+// knowledge, no source opened; checked against the dev part of wikt_frr (rows of this dialect).
 // aa is [oː], ia ua are [ɛɐ̯ ɔɐ̯], long before r; final -i is [ə]; v d g s are voiceless at the end; p t k are lax between
 // vowels ([b d ɡ]); đ (older [ð]) is [l].
 name = North Frisian (Sylt)

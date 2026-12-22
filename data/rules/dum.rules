@@ -1,6 +1,6 @@
 // Middle Dutch (Flemish and Brabantian literary language, 13th to 15th century).
-// Written from: van Loey, Middelnederlandse Spraakkunst; van Kerckvoorde, An Introduction to Middle Dutch; Mooijaart and
-// van der Wal, Nederlands van Middeleeuwen tot Gouden Eeuw; Wikipedia "Middle Dutch" (phonology, orthography).
+// Letter values and number words written from general knowledge, no source opened; checked against the dev part of
+// dum_latn_broad and wikt_dum.
 // What the spelling does not show, and what this file does:
 // - vowels in open syllables are long (beter, maken, over), i u in closed syllables are [ɪ ʏ]
 // - ij and i in open syllables are [iː], not yet diphthongs; ui uy uu ue are [yː], oe is [uə], ie [iə]

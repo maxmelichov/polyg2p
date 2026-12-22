@@ -1,10 +1,10 @@
 # Ye'kwana (`mch`)
 
-Venezuelan standard spelling (ö ə, ü ɨ, j h, y j, d ɾ). The rules for h (hʷ, ç), y (ɟ), w (β, v), d and the iambic lengthening of open syllables follow Cáceres 2011. High pitch on the last syllable but one is the stress mark (not in the gold). The Brazilian spelling (ä ə, ö ɨ) is not covered.
+Venezuelan standard spelling (ö ə, ü ɨ, j h, y j, d ɾ). The rules for h (hʷ, ç), y (ɟ), w (β, v), d and the iambic lengthening of open syllables follow Wikipedia (after Cáceres 2011). High pitch on the last syllable but one is the stress mark (not in the gold). The Brazilian spelling (ä ə, ö ɨ) is not covered.
 
 No notation pairs. No numbers: no checked list.
 
-Sources: Wikipedia (Yeꞌkuana language), Cáceres 2011.
+Sources: Wikipedia (Yeꞌkuana language, after Cáceres 2011).
 
 ## Scores
 

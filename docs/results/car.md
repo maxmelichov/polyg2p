@@ -8,7 +8,7 @@ Numbers: published up to 400 (twenties); 800 to 159,999 built the same way (ours
 
 After the test score one bug seen on dev was fixed (no long vowel before a glottal stop: wòi); the test was not run again.
 
-Sources: Wikipedia (Kalina language), Courtz 2008, languagesandnumbers.com.
+Sources: Wikipedia (Kalina language), languagesandnumbers.com.
 
 ## Scores
 

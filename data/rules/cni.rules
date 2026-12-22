@@ -3,8 +3,7 @@
 // place of the next consonant.
 // Stress: written accents; else the last long vowel or diphthong before the last syllable, else the last syllable but one.
 // That is a simplification: the described system is iambic, and secondary stresses are left out.
-// Sources: Wikipedia "Asháninka language"; Ministerio de Educación del Perú, alphabet resolution 0606-2008-ED; Payne, The
-// Phonology and Morphology of Axininca Campa (1981). No [num]: native number words end at three.
+// Sources: Wikipedia "Asháninka language"; Omniglot "Asháninka". No [num]: native number words end at three.
 name = Asháninka
 alias = ashaninka campa
 script = Latn

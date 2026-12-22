@@ -2,7 +2,7 @@
 
 Rule file `data/rules/tzm.rules`: Tifinagh read as in the Middle Atlas: single `ⴱ ⴷ ⴳ ⴽ ⵜ` are `β ð ʝ ç θ`, the unwritten vowel `ə` opens
 clusters from the end of the word (`ⵍⴱⵃⵔ` ləβħər), emphasis spreads, `ⵛⵛ ⵊⵊ ⵖⵖ` are `t͡ʃ d͡ʒ qː`. Numbers from four up are the Arabic
-ones, as the grammars describe; their Tifinagh spelling is ours.
+ones, as Wikipedia, Central Atlas Tamazight, says (after Abdel-Massih 1971 and Penchoen 1973); their Tifinagh spelling is ours.
 
 Gold: WikiPron `tzm_tfng_narrow` (Ayt Ndhir, several entries per word). `tools/collapse_tzm.py` folds the diacritics of height,
 syllabic consonants (`l̩` = `əl`), the vowel colours, and final length that one editor drops.

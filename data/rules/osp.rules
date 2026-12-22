@@ -1,6 +1,6 @@
 // Old Spanish (Castilian, 13th-15th century) in the spelling of the manuscripts and of the usual editions.
-// Sources: Menendez Pidal, Manual de gramatica historica espanola; Penny, A History of the Spanish Language (2002), ch. 2;
-// Lapesa, Historia de la lengua espanola; Wikipedia "Old Spanish". The number words are those of the Alfonsine texts.
+// Letter values and number words written from general knowledge, no source opened; checked against the dev part of
+// osp_latn_broad.
 // Six sibilants: c ç t͡s, z d͡z, s ss s, -s- z, x ʃ, j g+e,i ʒ; v and the consonant u are β, b is b; ll ʎ, nn ñ ɲ, ch t͡ʃ.
 // f is kept (before rr, l and ue it was never lost). Stress as in Modern Spanish: penult after a vowel, n or s, else last.
 name = Old Spanish

@@ -3,8 +3,7 @@
 Rule file `data/rules/wa.rules`: the common spelling (*rifondou walon*) in a central reading: *xh sh* `ʃ`, *jh* `ʒ`, *sch* `sk`, *å* `ɔː`,
 *ea* `ja`, *oe* `wɛ`, *én* `ẽ`, *ô* `õ`; final consonants are silent or, before a mute -e, voiceless.
 
-Sources: rifondou.walon.org; Mahin (ed.), *Ene bauke po tos les walons*; Wikipedia "Walloon language", "Walloon orthography"; Omniglot for the
-number words. No word list is shipped.
+Sources: Wikipedia "Walloon language" (phonology) and "Walloon orthography"; Omniglot (number words). No word list is shipped.
 
 ## Score (WikiPron `wln_latn_broad`; espeak-ng has no Walloon voice)
 

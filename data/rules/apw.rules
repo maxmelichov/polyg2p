@@ -1,8 +1,8 @@
 // Western Apache (San Carlos / White Mountain) in the reservation spelling, which follows the Navajo letters: acute = high
 // tone, ogonek = nasal, doubled vowels long, ł, tł, ʼ. nd is [nt], ō of some writers is o, h at the end of a syllable [x].
 // Built on nv.rules.
-// Sources: Wikipedia "Western Apache language"; Bray, Western Apache-English Dictionary (1998); de Reuse, A Practical
-// Grammar of the San Carlos Apache Language (2006); Gordon et al., Phonetic structures of Western Apache (2001). Numbers: 0 to 10 only (larger ones are read digit by digit): no checked list of the compound forms.
+// Sources: Wikipedia "Western Apache language". Numbers: 0 to 10 only, written from general knowledge (larger ones are
+// read digit by digit): no checked list of the compound forms.
 name = Western Apache
 script = Latn
 include = nv

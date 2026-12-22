@@ -1,5 +1,5 @@
 // Kalmyk (standard, Oirat of Kalmykia), Cyrillic. Written from published descriptions:
-// en.wikipedia.org/wiki/Kalmyk_Oirat (Bläsing 2003 and Say 2009 cited there: phonology, vowel reduction, stress).
+// en.wikipedia.org/wiki/Kalmyk_Oirat (phonology, vowel reduction, stress).
 // The reduced vowel ə is not written (арслң arsləŋk, келх kelʲxə). The file inserts it by the syllable structure
 // (C)V(C): in clusters from the end of the word, and after a final obstruent that cannot be a coda. Whether a word like
 // сар, гер, лам ends in ə is not predictable; the more frequent shape is taken for each consonant.

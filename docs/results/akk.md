@@ -1,9 +1,10 @@
 # Akkadian (`akk`)
 
 Rule file `data/rules/akk.rules`, for the normalised transcription (`šarrum`, `bītum`) and for transliteration (`{d}marduk`,
-`šar-ru-um`, `e₂`: determinatives and sign numbers are not spoken, `šar-ru-um` is `ʃarrum`). The conventional values of
-Assyriology (Huehnergard's grammar, Wikipedia): `š ʃ, ḫ χ, ṣ sˤ, ṭ tˤ`, macron and circumflex long. Stress by syllable weight
-after Huehnergard; the gold carries no stress marks we could use, so stress is not measured.
+`šar-ru-um`, `e₂`: determinatives and sign numbers are not spoken, `šar-ru-um` is `ʃarrum`). The conventional values of Assyriology:
+`š` ʃ, `ḫ` χ, `ṣ` sˤ, `ṭ` tˤ, macron and circumflex long. Stress by syllable weight; the gold carries no stress marks we could use, so
+stress is
+not measured. Letter values written from general knowledge, no source opened; checked against the dev part of akk_latn_broad.
 
 | WikiPron `akk_latn_broad`, 2026-12-22 | n | word acc | PER |
 |---|---|---|---|

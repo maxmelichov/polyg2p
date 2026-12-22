@@ -3,8 +3,8 @@
 Rule file `data/rules/oc.rules`: classical (Alibert) spelling read in the Lengadocian way: *o* `u`, *v* `b`, unstressed final *a* `ɔ`,
 silent final *n* and infinitive *r*, `ct pt` as a long t, `x` and `cc` as ts. Phonemes: `b d ɡ` also where they are spirants.
 
-Sources: Alibert, *Gramatica occitana*; the Preconizacions of the Conselh de la Lenga Occitana; Wikipedia "Occitan phonology",
-"Occitan alphabet". No word list is shipped.
+Letter values and number words written from general knowledge, no source opened; checked against the dev part of oci_latn_broad and
+oci_latn_narrow.
 
 ## Score (WikiPron `oci_latn_broad` + `narrow`; espeak-ng has no Occitan voice)
 

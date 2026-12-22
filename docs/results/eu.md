@@ -4,8 +4,8 @@ Rule file `data/rules/eu.rules`: standard Basque (batua) in the southern pronunc
 contracted: *zahar* `s̻ar`; the h of *dihoa, zihoazen* is `x`). `s̺` apical (s), `s̻` laminal (z), `ʦ̺ ʦ̻ ʧ` (ts tz tx), `c ɟ`
 (tt dd), `ɲ ʎ` also for in/il between vowels, trill `r` against tap `ɾ`.
 
-Sources: Euskaltzaindia, Araua 87 (careful pronunciation of the standard) and Araua 7 (numerals); Hualde and Ortiz de
-Urbina, *A Grammar of Basque*; Wikipedia on the alphabet and phonology. No word list is shipped.
+Letter values and number words written from general knowledge, no source opened; checked against the dev part of eus_latn_broad and
+eus_latn_narrow.
 
 ## Score (WikiPron `eus_latn_broad` + `narrow`, `tools/eval_rules.py`)
 

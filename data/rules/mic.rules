@@ -2,9 +2,8 @@
 // for length, ɨ or î for schwa). Obstruents have one row: voiced between sonorants, voiceless elsewhere.
 // The spelling leaves out most schwas: before a word-initial cluster (gta'n əktaːn) and between a stop and l, n (amalignoq
 // amaliɡənox); a doubled consonant before another one ends in schwa. The rules add them.
-// Sources: Wikipedia "Miꞌkmaq language"; Francis & Hewson, The Mi'gmaw Grammar of Father Pacifique; the pronunciation
-// notes of the Mi'gmaq/Mi'kmaq Online Talking Dictionary. No agreed description of word stress: none is marked.
-// Numbers: Francis-Smith forms, built with jel "and".
+// Sources: Wikipedia "Miꞌkmaq language". No agreed description of word stress: none is marked.
+// Numbers: Francis-Smith forms, built with jel "and" (languagesandnumbers.com).
 name = Mi'kmaq
 alias = micmac
 script = Latn

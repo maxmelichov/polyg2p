@@ -2,7 +2,8 @@
 
 Rule file `data/rules/frr.rules`: Fering-Öömrang, the island dialects of Föhr and Amrum. `frr-mooring` (mainland) and `frr-sylt` build on it.
 Double letters are long, single vowels short; `ia ua` iɐ̯ uɐ̯; `tj dj nj lj` palatal, `sj` ʃ; g at the end [x] or [ç]; r after a vowel [ɐ̯], before t k p [x].
-Sources: Århammar; Walker and Wilts; spelling rules of the Nordfriisk Instituut; Wikipedia "Fering", "Öömrang", "North Frisian language".
+Letter values and number words written from general knowledge, no source opened; checked against the dev part of frr_latn_narrow and
+wikt_frr.
 
 ## Accuracy
 

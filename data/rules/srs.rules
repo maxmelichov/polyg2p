@@ -1,7 +1,8 @@
-// Tsuut'ina (Sarcee) in the community spelling: á high, à low, ā or no mark mid tone; doubled vowels long; o is [ɒ] in the
-// grammars, written o here; stops as in the other Dene languages (d plain, t aspirated, t' ejective); ʔ or ' glottal stop.
+// Tsuut'ina (Sarcee) in the community spelling: á high, à low, ā or no mark mid tone; doubled vowels long; o is [ɒ] in
+// descriptions, written o here; stops as in the other Dene languages (d plain, t aspirated, t' ejective); ʔ or ' glottal
+// stop.
 // Mid tone is written ˧ only where the spelling writes a macron: texts without any accents give no tones.
-// Sources: Wikipedia "Tsuutʼina language"; Cook, A Sarcee Grammar (1984). No [num]: no checked list of number words.
+// Sources: Wikipedia "Tsuutʼina language". No [num]: no checked list of number words.
 name = Tsuut'ina
 alias = sarcee tsuutina
 script = Latn

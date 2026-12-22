@@ -1,7 +1,6 @@
 // Ecclesiastical (church) Latin in the Roman pronunciation. The classical one is `la`.
-// Sources: Liber Usualis (1961), "The Pronunciation of Liturgical Latin"; De Angelis, The Correct Pronunciation of Latin
-// according to Roman Usage (1937); Allen & Greenough, New Latin Grammar, §§ 11-12 (quantity and accent); Wikipedia
-// "Ecclesiastical Latin", "Latin phonology and orthography".
+// Letter values and number words written from general knowledge, no source opened; checked against the dev part of
+// lat_latn_eccl_narrow.
 // ae oe are e; c and g are tʃ dʒ before e i y ae oe, sc ʃ, gn ɲ, ti + vowel tsi, x ks (exV eɡz, exce ekʃe), h silent (mihi,
 // nihil k), s between vowels is z. e o are open under stress.
 // Stress: the penult if heavy, else the antepenult. With macrons (ā) or accents (á, ǽ) in the text it is exact. Plain text

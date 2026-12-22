@@ -2,8 +2,8 @@
 
 Rule file `data/rules/nn.rules`. Variety: Nynorsk read with the East Norwegian sound system, notation as in Bokmål
 (`nb`): `ˈ` before the vowel, `ː` on vowels only, `ʈ ɖ ɳ ɭ ʂ` for r + dental, the two tone accents not marked.
-Sources: Kristoffersen, *The Phonology of Norwegian*; Språkrådet and Store norske leksikon on silent letters; number
-words from CLDR (Unicode licence). `[words]` holds about 480 frequent words the rules misread, with the readings of
+Letter values written from general knowledge, no description opened; checked against the dev part of nno_latn_broad. Number words from
+CLDR (Unicode licence). `[words]` holds about 480 frequent words the rules misread, with the readings of
 NB Uttale (Språkbanken, National Library of Norway, CC0), for words that Nynorsk and Bokmål spell alike.
 
 Development measure on running text (Tatoeba and Wikipedia, words that are also in NB Uttale, which is the source of

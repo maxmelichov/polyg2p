@@ -6,7 +6,7 @@ Notation (`tools/collapse_xsl.py`): the narrow gold rounds velars before o u, fr
 
 No numbers: no checked list above ten.
 
-Sources: Wikipedia (Slavey language), Rice 1989.
+Sources: Wikipedia (Slavey language).
 
 ## Scores
 

@@ -6,4 +6,4 @@ Unmeasured: there is no public gold. The file follows the published descriptions
 
 No numbers: no list of number words was found.
 
-Sources: Wikipedia (Quileute language), after Andrade 1933, Powell & Woodruff 1976.
+Sources: Wikipedia (Quileute language, which cites Andrade and Powell).

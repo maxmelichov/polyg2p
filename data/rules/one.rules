@@ -2,9 +2,8 @@
 // glottal stop, an underlined ending is whispered (read normally here). Mohawk (moh.rules) builds on this file.
 // t k kw ts are voiced before a vowel, j, w, n, l and voiceless elsewhere; s is voiced between vowels; th and sh are two
 // sounds, t / s + h.
-// Sources: Wikipedia "Oneida language"; Michelson & Doxtator, Oneida-English / English-Oneida Dictionary (2002); Abbott,
-// Oneida Teaching Grammar (2006). The accent is written; without it the last syllable but one is stressed. Numbers:
-// Abbott's forms, thousands by the counting of nouns (tekanutó·tslake "two boxes").
+// Sources: Wikipedia "Oneida language". The accent is written; without it the last syllable but one is stressed. Numbers:
+// languagesandnumbers.com; thousands by the counting of nouns (tekanutó·tslake "two boxes"), from general knowledge.
 name = Oneida
 script = Latn
 status = unmeasured

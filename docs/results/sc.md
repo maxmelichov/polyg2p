@@ -4,7 +4,8 @@ Rule file `data/rules/sc.rules`: the Limba Sarda Comuna spelling in a central, L
 too. `ʣ` z, `ʦ` tz, `ʒ` x, `ɖː` dd, long consonants `Cː`, s between vowels `z`. e and o are written `e o` (open before a, e, o in
 speech); spirants and the echo vowel after a final consonant are not written.
 
-Sources: Regione Autònoma de Sardigna, *Limba Sarda Comuna* (2006); Jones 1988; Molinu 2017; Wikipedia; Omniglot (number words).
+Letter values written from general knowledge, no description opened; checked against the dev part of srd_latn_broad and
+srd_latn_narrow. Number words: Omniglot "Sardinian".
 
 ## Score (WikiPron `srd_latn_broad` + `narrow`; espeak-ng has no Sardinian voice)
 

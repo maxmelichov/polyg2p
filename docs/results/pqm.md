@@ -6,7 +6,7 @@ Notation (`tools/collapse_pqm.py`): voicing as above, pitch and length marks of 
 
 Numbers: Leavitt-Francis forms ('qotinsk 10, 'qotatq 100, 'qotamqahk 1000).
 
-Sources: Wikipedia (Malecite-Passamaquoddy language), Leavitt 1996, LeSourd 1993.
+Sources: Wikipedia (Malecite-Passamaquoddy language), languagesandnumbers.com.
 
 ## Scores
 

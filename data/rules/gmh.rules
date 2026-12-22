@@ -1,6 +1,6 @@
 // Middle High German (the poets' language of about 1200), in the normalised spelling of the editions and in plain spelling.
-// Written from: Paul, Mittelhochdeutsche Grammatik; Weddige, Mittelhochdeutsch; Wright, A Middle High German Primer;
-// Wikipedia "Middle High German" (phonology, spelling).
+// Letter values and number words written from general knowledge, no source opened; checked against the dev part of
+// gmh_latn_broad and wikt_gmh.
 // What the spelling does not show, and what this file does:
 // - length: editions write â ê î ô û, æ œ and iu are always long. Without marks a vowel is short, except in the stems
 //   that are always long (zit, lip, wip, min, uf, hus, was/waren, gan, stan) which are given as contexts

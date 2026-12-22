@@ -1,7 +1,7 @@
 // Egyptian in transliteration (nfr, ḥtp, jmn), in the EGYPTOLOGICAL pronunciation: the vowels of the language are not known
 // from the hieroglyphs, so scholars read ꜣ and ꜥ as a, j and y as i, w as u and put e between the other consonants.
-// This is the convention of the handbooks (Wikipedia, Egyptian language, "Egyptological pronunciation"; Gardiner, Egyptian
-// Grammar § 19), not a reconstruction. Both the European (j z) and the older (ỉ s ḳ) transliterations are accepted.
+// This is a convention, not a reconstruction. Letter values written from general knowledge, no source opened; checked
+// against the dev part of egy_latn_broad. Both the European (j z) and the older (ỉ s ḳ) transliterations are accepted.
 // The convention has no stress, so none is written.
 name = Egyptian
 alias = egy

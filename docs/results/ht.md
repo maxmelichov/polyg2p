@@ -3,7 +3,7 @@
 Rule file `data/rules/ht.rules`: the official spelling, one letter or digraph for one sound. `an en on` are `ã ɛ̃ ɔ̃` before a consonant
 or at the end, `r` is `ɣ`, `ui` is `ɥi`; stress is final.
 
-Sources: Valdman, *Haitian Creole* (2015); Wikipedia "Haitian Creole". No word list is shipped.
+Letter values and number words written from general knowledge, no source opened; checked against the dev part of hat_latn_broad.
 
 ## Score (WikiPron `hat_latn_broad`)
 

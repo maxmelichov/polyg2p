@@ -2,8 +2,8 @@
 // (voiced) and p t k ch s sh the fortis row. A vowel before nh, and before n + s, z, sh, zh, y, is nasal.
 // Stress: feet from the left (weak + strong; long vowels and the last vowel are always strong); every strong vowel has at
 // least secondary stress, the strong vowel of the third foot from the end the primary one (irregular words exist).
-// Sources: Wikipedia "Ojibwe phonology", "Ojibwe language"; Nichols & Nyholm, A Concise Dictionary of Minnesota Ojibwe;
-// Valentine, Nishnaabemwin Reference Grammar. Numbers: the Southwestern forms (midaaswi ashi-bezhig 11).
+// Sources: Wikipedia "Ojibwe phonology", "Ojibwe language". Numbers: the Southwestern forms (midaaswi ashi-bezhig 11),
+// written from general knowledge.
 name = Ojibwe
 alias = oji ojg ciw ojw ojs ojb otw
 script = Latn

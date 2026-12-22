@@ -2,8 +2,7 @@
 // as in Spanish, gü = [ɡw], hu = [w], a vowel with ' is checked [aʔ], a doubled vowel is creaky [a̰]; nn ll long.
 // The three tones are not written and not marked.
 // Stress: a written accent, else the last syllable but one.
-// Sources: Wikipedia "Isthmus Zapotec"; Pickett, Villalobos & Marlett, Isthmus (Juchitán) Zapotec, JIPA 40 (2010); Pickett et
-// al., Gramática popular del zapoteco del Istmo (2001). Number words: languagesandnumbers.com (count by twenties).
+// Sources: Wikipedia "Isthmus Zapotec". Number words: languagesandnumbers.com (count by twenties).
 name = Isthmus Zapotec
 alias = zap diidxaza zapotec
 script = Latn

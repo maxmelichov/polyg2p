@@ -6,7 +6,7 @@ Notation (`tools/collapse_kgp.py`): quality of nasal vowels, nasal j, r, atonic 
 
 No numbers: no list with a clear source.
 
-Sources: Wikipedia (Kaingang language), Wiesemann 2002, Jolkesky 2009.
+Sources: Wikipedia (Kaingang language, vowels after Jolkesky 2009).
 
 ## Scores
 

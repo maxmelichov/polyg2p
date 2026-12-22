@@ -3,8 +3,7 @@
 Rule file `data/rules/la-eccl.rules`: the Roman church pronunciation (`la` stays the classical one). `ʧ ʤ` for c g before e, i, y, ae, oe,
 `ʃː` sc, `ɲː` gn, `ʦi` for ti + vowel, `z` for s between vowels, long consonants `Cː`, `ɛ ɔ` for stressed e o. Vowel length is not written.
 
-Sources: *Liber Usualis*, "The Pronunciation of Liturgical Latin"; De Angelis, *The Correct Pronunciation of Latin according to Roman
-Usage* (1937); Allen and Greenough §§ 11-12 for quantity and accent; Wikipedia. No word list is shipped.
+Letter values and number words written from general knowledge, no source opened; checked against the dev part of lat_latn_eccl_narrow.
 
 ## Score (WikiPron `lat_latn_eccl_narrow`; its headwords carry macrons)
 

@@ -4,15 +4,14 @@ Rule file `data/rules/gd.rules`, status *indicative*: the gold mixes dialects an
 
 ## Variety and notation
 
-The Hebridean type described in the reference works: *b d g* are `p t̪ k` (no voice), *p t c* `pʰ t̪ʰ kʰ`, with a breath before
+The Hebridean type: *b d g* are `p t̪ k` (no voice), *p t c* `pʰ t̪ʰ kʰ`, with a breath before
 them inside a word (*cat* `kʰaht̪`, *mac* `maxk`); slender consonants `tʲ kʲ ʎ ɲ ɾʲ ʃ ç ʝ`; *sr* `s̪t̪ɾ`, *cn* `kʰɾ`, final *rt rd*
 `rˠʃt̪`. Vowels are long or diphthongs before *ll nn m rr* at the end or before a consonant (*ceann* `kʲʰaun̪ˠ`, *trom* `t̪ʰɾɔum`).
 Between *l n r* and *b f g m ch* the vowel is repeated (*dearg* `tʲɛɾɛk`). *bh mh dh gh th* are silent, vowels or
 consonants by their place. The stress is on the first syllable; in words with a hyphen on the part after it (*an-diugh*).
 Nasal vowels are not written.
 
-Sources: Wikipedia "Scottish Gaelic orthography" and "Scottish Gaelic phonology and orthography"; M. Bauer, *Blas na
-Gàidhlig* (2011); W. Lamb, *Scottish Gaelic* (2003). Numbers: the decimal system taught in schools (*trithead 's a h-aon*).
+Sources: Wikipedia "Scottish Gaelic orthography"; for the numbers Omniglot and Wikipedia "Scottish Gaelic grammar".
 
 ## Accuracy (2026-12-22), WikiPron `gla_latn_broad`
 

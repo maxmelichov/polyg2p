@@ -1,8 +1,7 @@
 // North Frisian of the islands Föhr and Amrum (Fering-Öömrang), the dialect group most texts are written in today.
 // The mainland dialect is in frr-mooring.rules, the dialect of Sylt in frr-sylt.rules.
-// Written from: Århammar, "Das Nordfriesische, eine bedrohte Minderheitensprache in zehn Dialekten"; Walker and Wilts,
-// "Die nordfriesischen Mundarten" (Handbuch des Friesischen); the spelling rules of the Ferring Stiftung and the Nordfriisk
-// Instituut; Wikipedia "Fering dialect", "North Frisian language" and "Öömrang".
+// Letter values and number words written from general knowledge, no source opened; checked against the dev part of
+// frr_latn_narrow and wikt_frr.
 // The spelling shows vowel length (double letters are long, single letters always short, also in open syllables), ia ua are
 // [iɐ̯ uɐ̯], tj dj nj lj are palatal. What it does not show and this file does: g is [x] or [ç] at the end of a syllable, r is
 // [ɐ̯] after a vowel and [x] before t k p; s between vowels is [z].

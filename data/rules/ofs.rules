@@ -1,9 +1,9 @@
 // Old Frisian (the law texts of the 13th to 15th century, Old East and Old West Frisian).
-// Written from: Bremmer, An Introduction to Old Frisian (2009); Steller, Abriss der altfriesischen Grammatik; Wikipedia
-// "Old Frisian" (phonology).
+// Letter values and number words written from general knowledge, no source opened; checked against the dev part of
+// ofs_latn_broad and wikt_ofs.
 // What the spelling does not show, and what this file does:
 // - length: editions mark it with ā or â, manuscripts do not. Without marks the vowel of a word is short before two
-//   consonants and in the short stems, long in the stems the grammar gives as long (us, wif, bam, ded, thu)
+// consonants and in the short stems, long in the stems listed as long (us, wif, bam, ded, thu)
 // - th is [θ] at the start and the end, [ð] between vowels; f is [v] between vowels; g is [ɣ] between vowels;
 //   ch is [x]; k before e i is written tz, sz, ts [ts]
 name = Old Frisian

@@ -1,6 +1,5 @@
 // Venetian, the central and lagoon speech, in the spelling with x or z for z and ł for the weak l (Grafia Veneta Unitaria, DECA).
-// Sources: Zamboni, Veneto (1975); Regione del Veneto, Grafia Veneta Unitaria (1995); Academia de ła Bona Creansa, Grafia ofiçial;
-// Wikipedia "Venetian language"; CLDR rbnf vec (Unicode licence) and Omniglot for the number words.
+// Sources: Wikipedia "Venetian language" (phonology); CLDR rbnf vec (Unicode licence) and Omniglot for the number words.
 // x z are z, ç s ss s, c+e,i t͡ʃ, g+e,i d͡ʒ, j j, gn ɲ, no long consonants; n in the coda is ŋ. ł is silent next to e, i, else a short e̯.
 // Stress: penult after a vowel, last after a consonant, else the accent. è ò are open; unmarked stressed e o are closed except as in [final].
 name = Venetian

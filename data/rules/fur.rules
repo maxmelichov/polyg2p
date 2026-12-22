@@ -1,6 +1,6 @@
 // Friulian in the official spelling (Grafie uficial dal furlan, 1996/2002), the central common language.
-// Sources: Regione Friuli-Venezia Giulia / ARLeF, La grafie uficial de lenghe furlane; Vicario, Lezioni di linguistica friulana (2005);
-// Miotti, "Friulian" (JIPA 32, 2002); Wikipedia "Friulian language"; Omniglot (number words).
+// Letter values written from general knowledge, no description opened; checked against the dev part of wikt_fur. Number
+// words: Omniglot "Friulian".
 // cj gj are the palatal stops c ɟ, ç c+e,i t͡ʃ, z d͡z at the start and t͡s after it, 's and s between vowels z, ss s, gn ɲ; the
 // circumflex is a long stressed vowel, the grave a short one. n is ŋ at the end. Stress: penult after a vowel (or vowel + s), else last.
 // The quality of stressed e and o is not written (è ò are open, long ê ô closed): open before a consonant group and in final syllables.

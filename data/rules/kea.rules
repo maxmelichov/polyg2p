@@ -1,7 +1,6 @@
 // Cape Verdean Creole (Santiago) in the official alphabet ALUPEC (1998, 2009).
-// Sources: Veiga, Diskrison Strutural di Lingua Kabuverdianu (1982) and Dicionario Caboverdiano-Portugues (2011); Quint, Grammaire de la
-// langue cap-verdienne (2000); Baptista, The Syntax of Cape Verdean Creole (2002), ch. 1; Lang, "Santiago Creole" (APiCS); Wikipedia
-// "Cape Verdean Creole", "ALUPEC". The number words follow Quint and Lang.
+// Sources: Wikipedia "Cape Verdean Creole" (the passages on ALUPEC, stress and nasals). The rest and the number words are
+// from general knowledge, checked against the dev part of wikt_kea.
 // tx t͡ʃ, dj d͡ʒ, x ʃ, j ʒ, lh ʎ, nh ɲ, n̈ ŋ, rr r; a vowel + n in the coda is nasal; é ó are open, ê ô and plain e o closed;
 // a is ɐ without stress. Stress: penult after a vowel, last after a consonant, else the accent; the verbs, stressed on the last syllable
 // in dictionaries and on the root in the Santiago present, are read by the general rule. The pronoun N is a syllabic n.

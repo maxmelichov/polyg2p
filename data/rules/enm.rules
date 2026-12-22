@@ -1,6 +1,6 @@
 // Middle English of London about 1400 (the reading pronunciation used for Chaucer), before the Great Vowel Shift.
-// Written from: The Riverside Chaucer, "Language and Versification" (Davis); Jordan, Handbook of Middle English Grammar:
-// Phonology; Wikipedia "Middle English phonology" and "Middle English"; Harvard's Geoffrey Chaucer website.
+// Letter values and number words written from general knowledge, no source opened; checked against the dev part of
+// enm_latn_broad.
 // What the spelling does not show, and what this file does:
 // - length: long before one consonant and a vowel, short before two; ee oo are long
 // - e o long close or open ([eː ɛː], [oː ɔː]): open, close for ee, oo and before n m p

@@ -6,7 +6,7 @@ Notation (`tools/collapse_moh.py`): tones (marked in one gold entry), the glotta
 
 Numbers: standard forms to 9,999 (oié:ri tewen'niáwe 1000); from 10,000 on they are formed by analogy and need a speaker's check.
 
-Sources: Wikipedia (Mohawk language), Mithun. The test set is 6 words: indicative only.
+Sources: Wikipedia (Mohawk language), languagesandnumbers.com. The test set is 6 words: indicative only.
 
 ## Scores
 

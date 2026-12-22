@@ -3,9 +3,8 @@
 // The spelling marks nasality once per word; the rules spread it: every vowel before a nasal vowel, a nasal consonant
 // or a prenasalised stop is nasal, and so are the unstressed vowels after a nasal one, up to a prenasalised stop
 // (mitãme [mĩˈtãmẽ], panambi [pãnãmˈbi]). mb nd ng are written m b, n d, ŋ ɡ in the output.
-// Sources: Wikipedia "Guarani language", "Guarani alphabet"; Estigarribia, A Grammar of Paraguayan Guarani (UCL Press
-// 2020, open access); Walker 1999, Guaraní voiceless stops in oral versus nasal contexts. Numbers: official Paraguayan
-// school numerals (peteĩ ... pa, sa, su, sua).
+// Sources: Wikipedia "Guarani language" (after Estigarribia 2020 and Walker 1999). Numbers: the Paraguayan school
+// numerals (peteĩ ... pa, sa, su, sua), languagesandnumbers.com.
 name = Guarani
 alias = grn gug gn-py gui gun
 script = Latn

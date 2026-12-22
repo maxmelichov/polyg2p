@@ -1,8 +1,8 @@
 // Tetelcingo Nahuatl (Morelos) in the spelling of the Summer Institute of Linguistics. The old long vowels became other
 // vowels, which the spelling writes: i / i̱ = [i ɪ], ie = [je], ö = [ɔa], u = [u], a, e, o; b and hu before a back
 // vowel are [β w], j the fricative [h]. l is voiceless [ɬ] at the end of a syllable.
-// Sources: Wikipedia "Tetelcingo Nahuatl"; Pittman, A Grammar of Tetelcingo (Morelos) Nahuatl (1954); Brewer & Brewer,
-// Vocabulario mexicano de Tetelcingo (SIL 1962). Numbers above the first few are Spanish; no [num] section.
+// Letter values written from general knowledge, no source opened; checked against the dev part of nhg_latn_narrow.
+// Numbers above the first few are Spanish; no [num] section.
 name = Tetelcingo Nahuatl
 script = Latn
 gold = nhg_latn_narrow

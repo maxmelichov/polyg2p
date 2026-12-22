@@ -9,7 +9,8 @@ Rule file `data/rules/cy-south.rules`; it includes `cy.rules` (see `cy.md`) and 
 
 The register is formal: *-au* `ai` (spoken `ɛ`), *oes* `ɔis` (spoken `oːs`).
 
-Sources: Wikipedia "Welsh phonology"; G. King, *Modern Welsh*; Ball & Jones, *Welsh Phonology*. Numbers as in `cy`.
+Letter values written from general knowledge, no source opened; checked against the dev part of cym_latn_sw_broad.
+Numbers as in `cy`.
 
 ## Accuracy (2026-12-22), WikiPron `cym_latn_sw_broad`
 

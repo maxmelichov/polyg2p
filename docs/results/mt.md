@@ -1,7 +1,8 @@
 # Maltese (`mt`)
 
-Rule file `data/rules/mt.rules`, standard Maltese. Written from the published descriptions (Wikipedia, Maltese phonology and
-Maltese alphabet; Wiktionary, Appendix:Maltese pronunciation); number words from CLDR (Unicode licence), with the units
+Rule file `data/rules/mt.rules`, standard Maltese. Letter values written from general knowledge, no source opened; checked against the
+dev part of mlt_latn_broad. Number words from CLDR
+(Unicode licence), with the units
 of 21 to 99 in their independent form (`sitta u ħamsin`) and `u` only before the last part (`elf disa' mija u erbgħa u tmenin`).
 
 `għ` and `h` are silent: they lengthen a neighbouring vowel, make a glide between vowels and are `ħ` at the end of a word;

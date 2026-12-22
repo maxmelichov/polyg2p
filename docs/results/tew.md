@@ -6,7 +6,7 @@ Notation (`tools/collapse_tew.py`): tone letters against accents only.
 
 No numbers: no checked list. Texts without accents are read with low tones throughout.
 
-Sources: Wikipedia (Tewa language), Martinez 1982.
+Sources: Wikipedia (Tewa language).
 
 ## Scores
 

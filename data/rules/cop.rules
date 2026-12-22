@@ -1,6 +1,7 @@
 // Coptic, Bohairic dialect, in the Greco-Bohairic pronunciation of the Coptic Orthodox church (reform of the 19th century), the one
-// that is spoken today. Sources: Wikipedia, Coptic language and Coptic pronunciation reform; the reading rules taught with the
-// liturgy (ⲃ is v before a vowel, ϫ is ɡ before a back vowel, a jinkim over a consonant reads e before it).
+// that is spoken today. Letter values and number words written from general knowledge, no source opened; checked against
+// the dev part of the gold (kaikki.org extract, tag Greco-Bohairic). ⲃ is v before a vowel, ϫ is ɡ before a back vowel, a
+// jinkim over a consonant reads e before it.
 // Sahidic and the reconstructed classical sounds are a different reading of the same letters.
 name = Coptic (Bohairic, church)
 alias = cop

@@ -3,7 +3,7 @@
 // b and d stand where the related languages have m and n. Written a i o are /a e o/: i is [ɪ] when short, [eː] when long.
 // Vowel length is contrastive and kept. Plain stops are only slightly aspirated and written plain.
 // Stress: where the accent is written, else the last syllable but one.
-// Sources: Wikipedia "Quileute language" (after Andrade 1933 and Powell); Powell & Woodruff, Quileute Dictionary (1976).
+// Sources: Wikipedia "Quileute language" (which cites Andrade and Powell).
 // No gold exists and no list of number words was found, so there is no [num]. Not checked by a speaker.
 name = Quileute
 script = Latn

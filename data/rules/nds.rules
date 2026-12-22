@@ -1,6 +1,6 @@
 // Low German (Low Saxon): Northern Low Saxon of Hamburg, Holstein and Bremen in the Sass spelling.
-// Written from: Sass, Plattdeutsches Wörterbuch / Plattdeutsche Rechtschreibung (spelling rules); SASS grammar pages
-// (sass-platt.de, spelling and pronunciation); Wikipedia "Low German", "Low German phonology", "Nordniedersächsisch".
+// Letter values and number words written from general knowledge, no source opened; checked against the dev part of
+// nds_latn_broad.
 // What the spelling does not show, and what this file does:
 // - a in an open syllable, aa and ah are [ɔː] (maken, Water), with [aː] in loans that end in -a and before stressed suffixes
 // - ee oo öö are written [eː oː øː] (many speakers have [ɛɪ ɔʊ ɔɪ])

@@ -1,6 +1,6 @@
 // Gothic (Biblical Gothic, 4th century), in the Gothic alphabet and in the usual Latin transliteration.
-// Written from: Wright, Grammar of the Gothic Language; Braune and Heidermanns, Gotische Grammatik; Lambdin, An
-// Introduction to the Gothic Language; Wikipedia "Gothic language" (phonology) and "Gothic alphabet".
+// Letter values and number words written from general knowledge, no source opened; checked against the dev part of
+// got_goth_broad and got_goth_narrow.
 // What the spelling does not show, and what this file does:
 // - ai au are [ɛ ɔ] before r h ƕ and [ɛː ɔː] elsewhere (transliterations with aí ái aú áu are read by their accents)
 // - u and a are written alike long and short: short, long a before h in the preterites in -āhta

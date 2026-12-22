@@ -3,7 +3,7 @@
 Rule file `data/rules/liv.rules`. Variety: Courland Livonian, standard spelling, phonemic. `ˀ` after a vowel is the broken
 tone (stød). The spelling leaves it out; the file reads it when it is marked (`kǭ’dõks`) and predicts it only where it is
 regular: in a short first syllable before a voiced geminate, before a voiced obstruent + consonant, and in words like kad, im.
-Sources: Wikipedia "Livonian language" (after Viitso, Tuisk), Wiktionary number list (number words).
+Sources: Wikipedia "Livonian language", Wiktionary number list (number words).
 Gold: WikiPron `liv_latn_broad`. The language fold covers only ŋ = n before k, g (the gold writes the phoneme). espeak-ng has
 no Livonian voice.
 

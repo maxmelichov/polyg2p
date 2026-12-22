@@ -5,7 +5,7 @@ Rule file `data/rules/os.rules`. Variety: Iron, the literary standard, with the 
 гъ `ʁ`; у is `w` next to a vowel and labialises a back consonant (куы `kʷɘ`). ӕ is read from both code points
 (U+04D5 and the Latin U+00E6).
 
-Stress is not written. Rule of the grammars: the first syllable, or the second when the first has ӕ or ы. Names (stressed on
+Stress is not written. Rule given in Wikipedia: the first syllable, or the second when the first has ӕ or ы. Names (stressed on
 the second syllable) and Russian loans are not recognised, and the single stress of a phrase is only approximated by leaving
 the possessives and ӕмӕ unstressed.
 

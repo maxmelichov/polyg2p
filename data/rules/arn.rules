@@ -2,9 +2,8 @@
 // [ɻ], l̲ n̲ t̲ interdental (read as l n t). The letters of the Raguileo and Azümchefe alphabets are read too: c = ch, v = f,
 // z = d, x = tr, q = [ɣ], j = ll; in a word with one of them g is [ŋ].
 // Stress: the last syllable when it is closed and the one before is open, and in words of two syllables of one kind; else the
-// last but one (Wikipedia, after Zúñiga and Sadowsky et al.).
-// Sources: Wikipedia "Mapudungun"; Zúñiga, Mapudungun: El habla mapuche (2006); Sadowsky, Painequeo, Salamanca & Avelino,
-// Illustrations of the IPA: Mapudungun (JIPA 2013). Number words: Omniglot; standard decimal system.
+// last but one (Wikipedia).
+// Sources: Wikipedia "Mapudungun" (vowels after Sadowsky et al. 2013). Number words: Omniglot; standard decimal system.
 name = Mapudungun
 alias = mapuche mapudungun
 script = Latn

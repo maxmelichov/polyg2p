@@ -3,8 +3,7 @@
 Status: indicative. Rule file `data/rules/co.rules`: northern (Cismontane) spelling and forms, without the regional voicing of single stops
 between vowels (*capu* `kˈapu`, not `kˈabu`). `c ɟ ʎ ɲ ʒ` for chj ghj gli gn sgi, long consonants `Cː`, `ʦ` / `ʣ` for z.
 
-Sources: Marchetti and Geronimi, *Intricciate è cambiarine*; Dalbera-Stefanaggi, *La langue corse*; Wikipedia "Corsican language", "Corsican
-alphabet"; languagesandnumbers.com (number words). No word list is shipped.
+Sources: Wikipedia "Corsican language" and "Help:IPA/Corsican". Number words from general knowledge.
 
 ## Score (WikiPron `cos_latn_broad`; espeak-ng has no Corsican voice)
 

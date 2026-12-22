@@ -3,8 +3,7 @@
 Rule file `data/rules/osp.rules`: Castilian of the 13th to 15th centuries in the spelling of the manuscripts (u and v, i and j, ç, ss, nn, x).
 Six sibilants `t͡s d͡z s z ʃ ʒ`, v and consonant u `β`, `ʎ ɲ`, f- before a vowel `h` in popular words (*fijo* `hˈiʒo`), kept before *ue, r, l*.
 
-Sources: Menendez Pidal, *Manual*; Penny, *A History of the Spanish Language*; Lapesa; Wikipedia "Old Spanish". The numbers are the forms of the
-Alfonsine texts (*dozientos, treínta e uno, un cuento* for a million). No word list is shipped.
+Letter values and number words written from general knowledge, no source opened; checked against the dev part of osp_latn_broad.
 
 ## Score (WikiPron `osp_latn_broad`; espeak-ng has no Old Spanish voice)
 

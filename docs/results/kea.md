@@ -3,8 +3,8 @@
 Status: indicative (17 words of gold). Rule file `data/rules/kea.rules`: Santiago, in the official alphabet ALUPEC: *tx* `ʧ`, *dj* `ʤ`, *x* `ʃ`, *j* `ʒ`,
 nasal vowels for vowel + n in the coda, *é ó* open, a without stress `ɐ`.
 
-Sources: Veiga, *Diskrison Strutural* and *Dicionario*; Quint, *Grammaire de la langue cap-verdienne*; Lang, "Santiago Creole" (APiCS); Wikipedia
-"Cape Verdean Creole", "ALUPEC". No word list is shipped.
+Sources: Wikipedia "Cape Verdean Creole" (the passages on ALUPEC, stress and nasals). The rest and the number words are from general
+knowledge, checked against the dev part of wikt_kea.
 
 ## Score (Wiktionary `kea`; espeak-ng has no voice for it)
 

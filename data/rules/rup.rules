@@ -1,6 +1,5 @@
 // Aromanian in the standard Latin alphabet of Bitola (1997), northern/central pronunciation.
-// Sources: Caragiu Marioteanu, Compendiu de dialectologie romana (1975); Cuvata (Cunia), Dictsiunar a limbiljei armãneascã; Capidan,
-// Aromanii (1932); Wikipedia "Aromanian language", "Aromanian alphabet"; Omniglot (number words).
+// Sources: Wikipedia "Aromanian alphabet"; Omniglot (number words).
 // ã is ɨ under stress and ə elsewhere (one letter, dialects differ); lj ʎ, nj ɲ, ts dz, dh ð, th θ, y j before e i and ɣ elsewhere;
 // ea oa are falling-on diphthongs; a final u after one consonant is only a rounding ʷ. Stress: penult after a vowel, else last.
 name = Aromanian

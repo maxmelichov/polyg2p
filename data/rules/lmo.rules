@@ -1,6 +1,6 @@
 // Lombard: Milanese in the classical Milanese spelling (Cherubini, Porta; Circolo Filologico Milanese).
-// Sources: Nicoli, Grammatica milanese (1983); Sanga, "Lombardy" (Maiden & Parry, The Dialects of Italy, 1997); Wikipedia "Lombard
-// language", "Classical Milanese orthography"; Omniglot (number words).
+// Letter values written from general knowledge, no description opened; checked against the dev part of wikt_lmo. Number
+// words: Omniglot "Lombard", which lists another variety; the Milanese forms are from general knowledge.
 // o is u, ò ɔ, oeu œu eu ø, u y; a stressed vowel before one written final consonant is long, before a doubled one short; final voiced
 // consonants lose their voice (gh k, gg t͡ʃ, v f); a vowel + final n is a long nasal vowel, nn is a sounded n. s between vowels z.
 // Stress: last syllable of a word in a consonant, penult of a word in a vowel, else the accent.

@@ -1,5 +1,5 @@
 // Yakut (Sakha, standard), Cyrillic. Written from published descriptions:
-// en.wikipedia.org/wiki/Yakut_language (Krueger 1962, Stachowski & Menz 1998, Pakendorf & Stapert 2020).
+// en.wikipedia.org/wiki/Yakut_language (Krueger 1962, Stachowski & Menz 1998, Pakendorf & Stapert 2020 cited there).
 // The spelling is close to the sounds: length and the diphthongs иэ үө ыа уо are written. Not shown: the nasal glide of a few
 // words written with й, and the final stress. Letters в ж з ф ц ш щ е ё ю я belong to Russian loans.
 name = Yakut

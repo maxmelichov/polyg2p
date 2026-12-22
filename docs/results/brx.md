@@ -13,7 +13,7 @@ with its romanisation on Omniglot.
 
 Sources: en.wikipedia.org Boro_language_(India) (read 2026-12-22): sounds, plain unreleased stops at the end of a
 syllable. The letter values come from comparing the number words of AI4Bharat indic-numtowords (MIT) with the
-transcriptions of U. Moral and others in E. Chan, "Numeral Systems of the World's Languages". The loss of the
+transcriptions of A. Brahma and S. R. Sharma in E. Chan, "Numeral Systems of the World's Languages". The loss of the
 inherent vowel and the stress are not from a source. Symbols: Unicode CLDR.
 
 Known gaps: the two tones are not written in the spelling and are not marked. Not checked by a native speaker; there

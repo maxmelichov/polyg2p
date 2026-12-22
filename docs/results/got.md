@@ -2,8 +2,8 @@
 
 Rule file `data/rules/got.rules`. Biblical Gothic, written in the Gothic alphabet or in the usual transliteration
 (þ ƕ q ei, with or without accents: `aí` ɛ, `ái` ɛː). `ai au` are [ɛ ɔ] before r h ƕ and [ɛː ɔː] elsewhere, `b d g` are
-[β ð ɣ] after a vowel, `h` is [x] before a consonant and at the end, `gg gk` have ŋ, `q ƕ` are kʷ ʍ. Sources: Wright;
-Braune and Heidermanns; Lambdin; Wikipedia "Gothic language".
+[β ð ɣ] after a vowel, `h` is [x] before a consonant and at the end, `gg gk` have ŋ, `q ƕ` are kʷ ʍ. Letter values and number words
+written from general knowledge, no source opened; checked against the dev part of got_goth_broad and got_goth_narrow.
 
 ## Accuracy
 

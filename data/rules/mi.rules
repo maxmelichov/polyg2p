@@ -1,5 +1,5 @@
 // Māori (te reo Māori), the general northern standard with macrons.
-// Sources: Wikipedia "Māori phonology" (sounds, stress), "Māori language"; omniglot.com, numbers in Māori.
+// Sources: Wikipedia "Māori phonology" (sounds, stress); omniglot.com, numbers in Māori.
 // The spelling with macrons is phonemic. wh is f, as most speakers have it now (ɸ in older speech); r is a tap.
 // Stress (word stress, not the phrasal one): the first long vowel, else the first diphthong, else the first syllable, not
 // further than four moras from the end; the prefix whaka- is not stressed.

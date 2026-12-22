@@ -13,8 +13,9 @@ What the spelling hides: *y* (`ɨ` in the last syllable, `ə` before it; the fir
 *llys-, gwyrdd-, gwyn-*), *wy* (`ʊɨ` in *mwyn, caredigrwydd*; `wɨ` in *gwyn, arwyr, derwydd, conwydd*), *i u* before
 *l n r* (long in one-syllable words). `st sp sg` are written as spelled with voiceless or voiced letter; there is no contrast.
 
-Sources: Wikipedia "Welsh phonology" and "Welsh orthography"; G. King, *Modern Welsh*; Ball & Jones, *Welsh Phonology*;
-S. J. Hannahs, *The Phonology of Welsh*. Number words: Unicode CLDR (decimal system, *un deg un*).
+Letter values written from general knowledge, no source opened; checked against the dev part of cym_latn_nw_broad.
+Number words: Unicode CLDR (decimal
+system, *un deg un*).
 
 ## Accuracy (2026-12-22), WikiPron `cym_latn_nw_broad`
 

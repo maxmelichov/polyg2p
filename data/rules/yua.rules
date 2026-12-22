@@ -1,9 +1,9 @@
 // Yucatec Maya in the 1984 / 2014 (INALI) alphabet: short vowel a, long low aa, long high áa, rearticulated (high)
 // a'a. Older letters (h, dz, tz, th, pp) are read as well.
 // Tones are Chao letters at the end of the syllable: high ˥ (áa, a'a), low ˩ (aa); short vowels carry none.
-// Sources: Wikipedia "Yucatec Maya language"; Bricker, Po'ot Yah & Dzul de Po'ot, A Dictionary of the Maya Language as
-// Spoken in Hocabá; Normas de escritura para la lengua maya (INALI 2014). Stress: the first long vowel, else the last
-// vowel. Numbers: the vigesimal count of the school materials (k'áal 20, bak 400, pik 8000); in daily speech numbers
+// Sources: Wikipedia "Yucatec Maya language". Stress: the first long vowel, else the last
+// vowel. Numbers: the vigesimal school count, written from general knowledge (k'áal 20, bak 400, pik 8000); in daily
+// speech numbers
 // above four are mostly Spanish.
 name = Yucatec Maya
 alias = yua-mx

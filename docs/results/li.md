@@ -3,8 +3,7 @@
 Rule file `data/rules/li.rules`. Status: indicative. Models the Veldeke spelling (2003) with central and eastern
 Limburg values: `sj` ʃ, `ao` ɔː, `ae` æː, `äö` œː, `oe` uː, `uu` yː, `tj dj nj lj` c ɟ ɲ ʎ, svarabhakti in `berg`
 `bɛʁəx`, final devoicing. The Rhenish letters found in part of the gold (`sch ï ë ǫ e̩`) are read as well.
-Sources: *Spelling 2003 voor de Limburgse dialecten*; Heijmans and Gussenhoven, JIPA 1998 (Weert); Wikipedia.
-Numbers: general Limburgish words (`ein, twie, drie ... doezend`).
+Letter values and number words written from general knowledge, no source opened; checked against the dev part of lim_latn_broad.
 
 ## Accuracy
 

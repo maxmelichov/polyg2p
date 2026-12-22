@@ -3,8 +3,8 @@
 Status: indicative. Rule file `data/rules/lmo.rules`: Milanese in the classical Milanese spelling (*o* `u`, *ò* `ɔ`, *oeu* `ø`, *u* `y`), long vowel before one
 written final consonant, short before two, final devoicing (*noeuv* `nˈøːf`), nasal vowels for vowel + n in the coda (*pan* `pˈãː`).
 
-Sources: Nicoli, *Grammatica milanese*; Sanga in Maiden and Parry, *The Dialects of Italy*; Wikipedia "Lombard language", "Classical Milanese
-orthography"; Omniglot (number words). No word list is shipped.
+Letter values written from general knowledge, no description opened; checked against the dev part of wikt_lmo. Number words: Omniglot
+"Lombard", which lists another variety; the Milanese forms are from general knowledge.
 
 ## Score (Wiktionary `lmo`, rows tagged Milanese, Western or Ticinese only; espeak-ng has no Lombard voice)
 

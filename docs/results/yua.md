@@ -6,7 +6,7 @@ Notation (`tools/collapse_yua.py`): the gold marks tones in three ways or not at
 
 Numbers: the vigesimal school count (k'áal 20, bak 400, pik 8000). In daily speech numbers above four are mostly Spanish: a native speaker should say which one a TTS should use.
 
-Sources: Wikipedia (Yucatec Maya language), Bricker et al. (Hocabá dictionary), INALI spelling norm 2014.
+Sources: Wikipedia (Yucatec Maya language); number words from general knowledge.
 
 ## Scores
 

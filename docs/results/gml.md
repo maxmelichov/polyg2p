@@ -2,7 +2,8 @@
 
 Rule file `data/rules/gml.rules`. The written language of the Hanse (Lübeck, 14th and 15th century). Vowels in open syllables are long, final
 b d g are p t x, `g` is [ɣ] ([j] before i), `sch` [sk], `d` between vowels [ð], `v` [f] at the start and [v] inside words, unstressed e [ə].
-Sources: Lasch, Mittelniederdeutsche Grammatik; Peters; Wikipedia "Middle Low German".
+Letter values and number words written from general knowledge, no source opened; checked against the dev part of gml_latn_broad and
+wikt_gml.
 
 ## Accuracy
 

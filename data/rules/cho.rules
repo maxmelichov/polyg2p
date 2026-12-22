@@ -2,9 +2,8 @@
 // and the modern one with doubled long vowels. A vowel is heard between h and a voiced consonant (tohbi [tohəbi]), and the
 // second of two light syllables is long unless it ends the word (talowa [taloːwa]). Other long and nasal vowels are not
 // written in the traditional spelling and stay short.
-// Sources: Wikipedia "Choctaw language"; Broadwell, A Choctaw Reference Grammar (2006); Byington's dictionary for the
-// spelling. The pitch accent is not written; the last syllable is stressed, the usual place in nouns. Numbers: the forms
-// taught by the Choctaw Nation (pokoli tuklo akucha achʋffa 21).
+// Sources: Wikipedia "Choctaw language". The pitch accent is not written; the last syllable is stressed, the usual place
+// in nouns. Numbers (pokoli tuklo akucha achʋffa 21): written from general knowledge, no list opened.
 name = Choctaw
 script = Latn
 include = cic

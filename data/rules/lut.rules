@@ -1,8 +1,7 @@
 // Lushootseed (Dxʷləšucid) in the NAPA alphabet of Hess and Hilbert: a comma above or an apostrophe marks the ejectives and
 // the laryngealised l m n w y, ʷ rounding, x̌ [χ], ƛ̓ [t͡ɬʼ], ł or ɬ [ɬ]. 7 and ? typed for ʔ are read.
-// Stress: the first full vowel, else the first ə (Hess 1977); u varies between [u] and [o].
-// Sources: Wikipedia "Lushootseed"; Bates, Hess & Hilbert, Lushootseed Dictionary (1994); Hess, Lushootseed Reader I.
-// Numbers: Hess and Hilbert's forms (padac yəxʷ kʷi dəč̓uʔ 11).
+// Stress: the first full vowel, else the first ə; u varies between [u] and [o].
+// Sources: Wikipedia "Lushootseed". Numbers: languagesandnumbers.com (padac yəxʷ kʷi dəč̓uʔ 11).
 name = Lushootseed
 alias = slh ska skagit dxwleshootseed
 script = Latn

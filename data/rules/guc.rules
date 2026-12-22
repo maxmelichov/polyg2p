@@ -1,8 +1,7 @@
 // Wayuu (Wayuunaiki, Guajiro) in the ALIV spelling: ü = [ɨ], l the lateral flap [ɺ], r the trill, j = [h], y = [j], ' = glottal
 // stop, doubled letters long. e o are open.
 // Stress: the first syllable when it has a long vowel or is closed, else the second; written accents win.
-// Sources: Wikipedia "Wayuu language"; Mansen & Captain, El idioma wayuu (2000); Jusayú & Olza, Diccionario de la lengua
-// guajira. Number words: languagesandnumbers.com and Omniglot.
+// Sources: Wikipedia "Wayuu language". Number words: languagesandnumbers.com and Omniglot.
 name = Wayuu
 alias = wayuunaiki guajiro
 script = Latn
