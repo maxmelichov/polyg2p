@@ -53,8 +53,55 @@ fn ja_main(mode: &str, args: &[String]) {
     }
 }
 
+/// `g2p rules-check CODE...`: the errors of the rule files (all of them without a code), exit 1 when there are any.
+/// `g2p rules-trace CODE WORD...`: every step of a word through the rules. `g2p rules-phones CODE`: the phones the
+/// file can write. `g2p rules-list`: code, script and name of every rule-file language.
+/// With `POLYG2P_RULES=DIR` the files of DIR are read instead of the built-in ones (`docs/rule-files.md`).
+fn rules_main(mode: &str, args: &[String]) {
+    use polyg2p::ruleset;
+    let get = |c: &String| {
+        ruleset::find(c).map(ruleset::entry).unwrap_or_else(|| {
+            eprintln!("g2p: no rule file for {c}");
+            std::process::exit(2)
+        })
+    };
+    match mode {
+        "rules-check" => {
+            let list: Vec<&ruleset::Entry> = if args.is_empty() { ruleset::all().iter().collect() } else { args.iter().map(get).collect() };
+            let mut bad = false;
+            for e in list {
+                for m in e.check() {
+                    bad = true;
+                    println!("{}: {m}", e.code);
+                }
+                if !e.rules().has_numbers() {
+                    println!("{}: note: no [num] section, numbers are not read", e.code);
+                }
+            }
+            std::process::exit(i32::from(bad))
+        }
+        "rules-trace" if args.len() > 1 => {
+            let r = get(&args[0]).rules();
+            for w in &args[1..] {
+                let mut steps = Vec::new();
+                let out = r.word_traced(&r.lower(w), Some(&mut steps));
+                println!("{w}\n  {}\n  =        {}", steps.join("\n  "), polyg2p::fold_for_test(&out));
+            }
+        }
+        "rules-phones" if args.len() == 1 => println!("{}", get(&args[0]).rules().output_phones().join(" ")),
+        "rules-list" => ruleset::all().iter().for_each(|e| println!("{}\t{}\t{}", e.code, e.script, e.name)),
+        _ => {
+            eprintln!("usage: g2p rules-check [CODE...] | rules-trace CODE WORD... | rules-phones CODE | rules-list");
+            std::process::exit(2)
+        }
+    }
+}
+
 fn main() {
     let args: Vec<String> = std::env::args().collect();
+    if let Some(m) = args.get(1).filter(|m| m.starts_with("rules-")) {
+        return rules_main(m, &args[2..]);
+    }
     if let Some(m @ ("ja-kana" | "ja-words")) = args.get(1).map(String::as_str) {
         return ja_main(m, &args);
     }
