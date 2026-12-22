@@ -17,7 +17,14 @@ the same letters (1 3 6). espeak-ng's `yue` writes Jyutping letters with digits 
 
 ## Accuracy (2026-12-22)
 
-@@TABLE@@
+| set | part | polyg2p | ToJyutping 3.2.0 | PyCantonese 5.0.0 | espeak-ng 1.52 |
+|---|---|---|---|---|---|
+| yue-g2p-benchmark, marked character | dev, 1,682 | 90.1% | 91.0% | 80.9% | 76.2% |
+| | **test**, 446 | **89.0%** | 89.9% | 81.6% | 74.4% |
+| CantoMap, syllables | dev, 102,060 | 92.0% | 89.2% | 88.8% | 88.6% (sample) |
+| | **test**, 22,724 | **92.5%** | 89.9% | 89.4% | 88.9% (sample) |
+| HKCanCor, syllables | dev, 93,885 (in-sample) | 96.2% | 92.7% | 91.2% | 84.2% (sample) |
+| | **test**, 44,009 | **95.9%** | 92.4% | 90.7% | 84.7% (sample) |
 
 * yue-g2p-benchmark (hon9kon9ize; no licence file, evaluation only): one marked character per sentence from words.hk, a spoken and a
   classical text. CantoMap (GPL-3.0, evaluation only): spoken Hong Kong Cantonese as pronounced, with contractions and lazy

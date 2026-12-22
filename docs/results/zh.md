@@ -35,7 +35,18 @@ Syllable accuracy on sentences with pinyin written by people. "Neutral" counts a
 other way as right, because the label sets disagree on it (个: BZNSYP ge5 325, ge4 250; AISHELL-3 nearly always ge4). Tatoeba is
 scored on dictionary tones (`--lexical`), the others on spoken ones. "Before" there was no `zh`: the code was refused.
 
-@@TABLE@@
+| set | part | polyg2p | neutral tolerated | whole sentences | pypinyin 0.56.0 | espeak-ng 1.52 (sample) |
+|---|---|---|---|---|---|---|
+| AISHELL-3, read speech | dev, 578,804 syllables | 95.98% | 96.84% | 67.2% | 93.36% / 94.09% | 93.63% / 95.36% |
+| | **test**, 141,454 | **95.84%** | 96.71% | 66.3% | 93.35% / 94.08% | 93.11% / 94.90% |
+| BZNSYP, read speech | dev, 130,616 | 97.34% | 98.81% | 66.8% | 92.55% / 94.49% | 83.69% / 85.62% |
+| | **test**, 32,461 | **97.26%** | 98.76% | 66.5% | 92.42% / 94.53% | 83.46% / 85.50% |
+| Tatoeba, reviewed pinyin | dev, 97,270 | 97.92% | 99.37% | 82.7% | 94.45% / 97.99% | 89.14% / 91.39% |
+| | **test**, 25,291 | **97.84%** | 99.34% | 82.3% | 94.29% / 98.02% | 88.60% / 90.93% |
+| CPP, one polyphone per sentence | dev, 89,010 | 93.22% | 94.27% | | 88.07% / 88.68% | 70.8% / 72.4% |
+| | **test**, 10,254 | **93.14%** | 94.14% | | 88.12% / 88.72% | 71.7% / 73.0% |
+
+The pypinyin and espeak columns give the strict and the neutral-tolerant score.
 
 * espeak-ng was read through its `-x` mnemonics, turned back into pinyin, so its notation costs it nothing; it is scored on a
   sample of 1,500 sentences spread over the set. A sentence where its syllable count differs (it reads some erhua words with the
@@ -43,7 +54,7 @@ scored on dictionary tones (`--lexical`), the others on spoken ones. "Before" th
 * WikiPron `cmn_hani_standard_broad` (development score, `tools/collapse_zh.py`): 98.7% of the running words of wordfreq's list
   (31,038 words), 94.9% of all 147,289 words, PER 1.0%. Without tones: 97.3% against 60.1% for espeak-ng's IPA.
   Many of the errors are readings that Wiktionary lists for the traditional sense of a simplified character only (万 mo4, 广 yan3).
-* Written text: @@TN@@ of the cases of PaddleSpeech and WeTextProcessing (Apache-2.0) come out as expected.
+* Written text: 90.8% of 229 dev and 89.1% of 55 test of the cases of PaddleSpeech and WeTextProcessing (Apache-2.0) come out as expected.
 * Running text: 89,484 Tatoeba sentences give no empty line, no dropped character, no unread digit and no unknown symbol.
 
 Splits: every set was cut by sha256(sentence) % 5 before any error was read; bucket 0 is the test part, scored once. AISHELL-3
