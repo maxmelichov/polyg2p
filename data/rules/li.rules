@@ -1,7 +1,7 @@
 // Limburgish. The Veldeke spelling (2003) with the values of central and eastern Limburg; the letters of the
 // Krefeld / Rhenish spelling that much of the gold uses (sch, ï, ë, ǫ, e̩) are read too.
-// Written from: Bakkes, Crompvoets, Notten, Walraven, Spelling 2003 voor de Limburgse dialecten; Cornips and Gussenhoven
-// on Limburgish; Heijmans and Gussenhoven, "The Dutch dialect of Weert" (JIPA 1998); Wikipedia "Limburgish".
+// Letter values and number words written from general knowledge, no source opened; checked against the dev part of
+// lim_latn_broad.
 // What the spelling does not show, and what this file does:
 // - the two tone accents (stoottoon, sleeptoon) are not written in the spelling and not given
 // - dialects differ; one value per spelling is given (ie [iː], oe [uː], ao [ɔː], ae [æː], äö [œː])

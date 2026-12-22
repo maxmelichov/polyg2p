@@ -1,7 +1,9 @@
 # North Frisian (Mooring) (`frr-mooring`)
 
 Rule file `data/rules/frr-mooring.rules`, on top of `frr.rules`: the dialect of the Bökingharde on the mainland. `å åå` ɔ ɔː, `ou` ɔʊ̯, `ai` aɪ̯, r before t k p [ɐ̯],
-s between vowels [z]. Sources: Frasch Uurdebök; Walker and Wilts; Wikipedia "Mooring dialect".
+s between vowels [z]. Letter values and number words written from general knowledge, no source opened; checked against the dev part of
+wikt_frr (rows of this dialect). Further reading (not consulted): Walker and Wilts, "Die nordfriesischen Mundarten" (in *Handbuch des
+Friesischen*).
 
 ## Accuracy
 
@@ -15,4 +17,4 @@ Gold: Wiktionary `wikt_frr`, the rows tagged with this dialect only (a small set
 ## Known gaps
 
 * `åå` before g is [ɔː]; some speakers have [aʊ̯].
-* Number words were written from the grammars; not checked by a speaker.
+* Number words were written from general knowledge; not checked by a speaker.

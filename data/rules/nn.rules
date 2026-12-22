@@ -1,6 +1,6 @@
 // Norwegian Nynorsk, read with an East Norwegian sound system (the usual "talemål nært skrift" of the broadcasters);
-// notation as in Bokmål (nb). Written from: Kristoffersen, The Phonology of Norwegian; Store norske leksikon (uttale,
-// nynorsk); Wikipedia "Norwegian orthography", "Norwegian phonology", "Nynorsk"; Språkrådet on silent letters.
+// notation as in Bokmål (nb). Letter values written from general knowledge, no description opened; checked against the
+// dev part of nno_latn_broad. Data used: NB Uttale (CC0) for [words], Unicode CLDR for the numbers.
 // What the spelling does not show, and what this file does:
 // - long o is [uː] or [oː], short o is [ɔ] or [ʊ]: [uː] and [ɔ], exceptions by context and in [words]
 // - vowel length: long before at most one consonant in the stressed syllable, short before two

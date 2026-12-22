@@ -4,7 +4,9 @@ Rule file `data/rules/ang.rules`. Variety: West Saxon, classroom pronunciation w
 [v ð z] between voiced sounds, `h` [x ç], `hl hn hr hw` l̥ n̥ r̥ ʍ, `g` ɡ ɣ j, `c` k tʃ, `cg` dʒ, `sc` ʃ, `ng` ŋɡ or ndʒ.
 Macrons, acutes and dotted ċ ġ of modern editions are read. Texts without them get vowel length from about 6,000
 context rules learned from the headwords of Bosworth-Toller (CC BY 4.0; `tools/ang_length_rules.py`), and palatal c g
-from hand-written contexts. Sources: Hogg; Mitchell and Robinson; Wikipedia "Old English phonology".
+from hand-written contexts. Letter values and number words written from general knowledge, no description opened; checked against the
+dev part of ang_latn_narrow. Further reading (not consulted): Hogg, *A Grammar of Old English*; Mitchell and Robinson, *A Guide to Old
+English*.
 
 ## Accuracy
 

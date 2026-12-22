@@ -2,8 +2,9 @@
 
 Rule file `data/rules/enm.rules`. Variety: London English about 1400, the reading pronunciation used for Chaucer, before
 the Great Vowel Shift: `name` `nˈaːmə`, `whan` `hwˈan`, `knight` `knˈixt`, final `-e` as [ə], French endings stressed
-(`vertu`, `licour`, `corage`). Letters þ ð ȝ are read. Sources: *The Riverside Chaucer* (Davis on language); Jordan's
-handbook; Wikipedia "Middle English phonology". Each gold word lists up to 40 readings; a word counts as right when one fits.
+(`vertu`, `licour`, `corage`). Letters þ ð ȝ are read. Letter values and number words written from general knowledge, no source opened;
+checked against the dev part of enm_latn_broad. Further reading (not consulted): *The Riverside Chaucer*; Jordan, *Handbook of Middle
+English Grammar: Phonology*. Each gold word lists up to 40 readings; a word counts as right when one fits.
 
 ## Accuracy
 

@@ -1,6 +1,6 @@
 // West Frisian (Westerlauwersk Frysk), standard language on Klaaifrysk (Clay Frisian) basis.
-// Written from: Tiersma, Frisian Reference Grammar; Taalportaal (Frisian phonology); Wikipedia "West Frisian phonology",
-// "West Frisian alphabet", "West Frisian numerals"; spelling of the Fryske Akademy.
+// Letter values and number words written from general knowledge, no source opened; checked against the dev part of
+// fry_latn_broad.
 // What the spelling does not show, and what this file does:
 // - breaking (ea [ɪə] or [jɛ], oa [oə] or [wa], ie [iə] or [jɪ]): broken before a double consonant, before r + labial or
 //   velar and before the diminutives -ke, -tsje after n/r; unbroken elsewhere

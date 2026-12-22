@@ -1,8 +1,10 @@
 # Old Frisian (`ofs`)
 
 Rule file `data/rules/ofs.rules`. The law texts of the 13th to 15th century, in editions with marked length (ā, â) or as the manuscripts write them.
-Marked length is read; without marks the long vowels come from the stems the grammar gives as long. `th` is θ, [ð] between vowels, `f` [v] and `g` [ɣ]
-between vowels, `ch` x, `ia iu` rising diphthongs. Sources: Bremmer, An Introduction to Old Frisian; Steller; Wikipedia "Old Frisian".
+Marked length is read; without marks the long vowels come from a list of stems. `th` is θ, [ð] between vowels, `f` [v] and `g` [ɣ]
+between vowels, `ch` x, `ia iu` rising diphthongs. Letter values and number words written from general knowledge, no source opened;
+checked against the dev part of ofs_latn_broad and wikt_ofs. Further reading (not consulted): Bremmer, *An Introduction to Old Frisian*
+(2009).
 
 ## Accuracy
 

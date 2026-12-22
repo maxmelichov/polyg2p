@@ -1,6 +1,6 @@
 // Old High German (East Franconian and Upper German of the 9th century, normalised or manuscript spelling).
-// Written from: Braune and Heidermanns, Althochdeutsche Grammatik; Wright, An Old High German Primer; Wikipedia "Old High
-// German" (phonology and orthography).
+// Letter values and number words written from general knowledge, no source opened; checked against the dev part of
+// goh_latn_broad and wikt_goh.
 // What the spelling does not show, and what this file does:
 // - length: editions mark it (ā â), manuscripts do not. Unmarked vowels are short, except in the monosyllables and
 //   endings that are always long (mīn, dīn, sīn, sō, dō, hūs, ūf, -līh, -ōn) and the e of dēr is not one of them
