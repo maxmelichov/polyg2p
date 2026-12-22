@@ -85,7 +85,7 @@ before the number, `range` = the word between the numbers of `5–10 km`, `times
 | `#` | word boundary (contexts) |
 | `{NAME}` | a member of a class; on the right side the member in the same place of that class: `{D} > {T} / _#`, `{V} > {V}ː / _{C}{V}`. `{NAME:2}` picks by the second class of the left side |
 | `[abc]` | one of these letters / phones |
-| `(ch\|x\|{V})` | one of these sequences (plain ones, or a whole class) |
+| `(ch\|x\|{V})` | one of these sequences. In a context each may be any pattern: `(#\|{C}r)_([kg]\|s#)`; on the left side only plain sequences and whole classes |
 | `{*}` | anything (one unit) |
 | `x?` `x*` `x+` | optional, repeated (contexts) |
 | `~x` | not x here; takes no room (contexts): `n > ŋ / _~{V}` |

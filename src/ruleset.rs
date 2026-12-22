@@ -122,6 +122,8 @@ enum El {
     Kind(char),
     Bound,
     Not(Box<El>),
+    /// one of several patterns (contexts)
+    Alt(Vec<Vec<El>>),
     Rep(Box<El>, usize, usize),
 }
 
@@ -386,21 +388,40 @@ impl Parser {
                     self.class_el(m, phon, req)
                 }
                 '(' => {
-                    let e = cs[i..].iter().position(|&c| c == ')').ok_or("missing )")? + i;
-                    let body: String = cs[i + 1..e].iter().collect();
-                    i = e + 1;
-                    let mut m: Vec<String> = Vec::new();
-                    for p in body.split('|') {
-                        let p = p.trim();
-                        match p.strip_prefix('{').and_then(|p| p.strip_suffix('}')) {
-                            Some(n) if !n.contains('{') => m.extend(self.members(n)?),
-                            _ if p.contains(['{', '[', '(', '#', '~', '*', '+', '?']) => {
-                                return Err(format!("({p}): only plain sequences and single {{CLASSES}} may stand in ( | )"));
-                            }
-                            _ => m.push(p.to_string()),
+                    // the alternatives, split at the bars outside inner brackets
+                    let (mut depth, mut parts, mut from) = (1, Vec::new(), i + 1);
+                    let mut e = i + 1;
+                    while depth > 0 {
+                        match *cs.get(e).ok_or("missing )")? {
+                            '\\' => e += 1,
+                            '(' => depth += 1,
+                            ')' => depth -= 1,
+                            _ => {}
                         }
+                        if depth == 0 || depth == 1 && cs.get(e) == Some(&'|') && cs[e - 1] != '\\' {
+                            parts.push(cs[from..e].iter().collect::<String>().trim().to_string());
+                            from = e + 1;
+                        }
+                        e += 1;
                     }
-                    self.class_el(m, phon, req)
+                    i = e;
+                    let class = |p: &str| p.strip_prefix('{').and_then(|p| p.strip_suffix('}')).filter(|n| !n.contains(['{', '*']) && (phon || !matches!(*n, "letter" | "digit" | "space"))).map(str::to_string);
+                    let nested = |p: &String| class(p).is_none() && (p.is_empty() || p.contains(['{', '[', '(', '#', '~', '*', '+', '?', '\\']) || phon && p.contains(['ˈ', 'ˌ', '%']));
+                    if parts.iter().any(nested) {
+                        if req != Req::Any {
+                            return Err("a stress mark before a group of patterns: write it inside the group".into());
+                        }
+                        El::Alt(parts.iter().map(|p| self.pattern(p, phon)).collect::<Result<_, _>>()?)
+                    } else {
+                        let mut m: Vec<String> = Vec::new();
+                        for p in parts {
+                            match class(&p) {
+                                Some(n) => m.extend(self.members(&n)?),
+                                None => m.push(p),
+                            }
+                        }
+                        self.class_el(m, phon, req)
+                    }
                 }
                 '}' | ']' | ')' | '|' | '*' | '+' | '?' => return Err(format!("unexpected {c}")),
                 _ => {
@@ -488,7 +509,7 @@ impl Parser {
         for p in parts {
             let (l, r) = p.split_once('_').ok_or("a context needs a _")?;
             let mut l = self.pattern(l, phon)?;
-            l.reverse();
+            reverse(&mut l);
             out.push((l, self.pattern(r, phon)?));
         }
         Ok(out)
@@ -513,6 +534,9 @@ impl Parser {
         let lhs = if lhs.trim() == "0" { vec![] } else { self.pattern(lhs, phon_in)? };
         if lhs.iter().any(|e| matches!(e, El::Bound | El::Not(_))) {
             return Err("# and ~ belong in the context, not on the left side".into());
+        }
+        if lhs.iter().any(|e| matches!(e, El::Alt(_))) {
+            return Err("on the left side ( | ) takes plain sequences and whole {CLASSES} only".into());
         }
         let ctx = match ctx {
             Some(c) => self.contexts(c, phon_in)?,
@@ -1310,10 +1334,35 @@ fn section(l: &'static str) -> Option<&'static str> {
     l.strip_prefix('[')?.strip_suffix(']').filter(|s| !s.is_empty() && s.chars().all(|c| c.is_ascii_lowercase()))
 }
 
+/// A pattern read from its end, for the left context.
+fn reverse(els: &mut [El]) {
+    fn inner(e: &mut El) {
+        match e {
+            El::Alt(alts) => alts.iter_mut().for_each(|a| reverse(a)),
+            El::Not(e) | El::Rep(e, ..) => inner(e),
+            _ => {}
+        }
+    }
+    els.reverse();
+    els.iter_mut().for_each(inner);
+}
+
+/// What follows a group: the rest of the pattern around it.
+struct After<'a>(&'a [El], Option<&'a After<'a>>);
+
 /// Match `els` from `pos`, walking right (`dir` 1: the next unit is `w[pos]`) or left (`dir` -1: `w[pos - 1]`).
 /// Returns the position reached; `caps` gets the place of the member each class matched.
 fn walk(els: &[El], w: &[Seg], pos: usize, dir: i8, caps: &mut Vec<usize>) -> Option<usize> {
-    let Some((el, rest)) = els.split_first() else { return Some(pos) };
+    walk_on(els, None, w, pos, dir, caps)
+}
+
+fn walk_on(els: &[El], after: Option<&After>, w: &[Seg], pos: usize, dir: i8, caps: &mut Vec<usize>) -> Option<usize> {
+    let Some((el, rest)) = els.split_first() else {
+        return match after {
+            Some(After(els, after)) => walk_on(els, *after, w, pos, dir, caps),
+            None => Some(pos),
+        };
+    };
     let next = |pos: usize| if dir > 0 { w.get(pos) } else { pos.checked_sub(1).map(|p| &w[p]) };
     let step = |pos: usize, n: usize| if dir > 0 { pos + n } else { pos - n };
     let ok = |s: &Seg, r: Req| match r {
@@ -1327,13 +1376,17 @@ fn walk(els: &[El], w: &[Seg], pos: usize, dir: i8, caps: &mut Vec<usize>) -> Op
                 return None;
             }
         }
+        El::Alt(alts) => {
+            let after = After(rest, after);
+            return alts.iter().find_map(|a| walk_on(a, Some(&after), w, pos, dir, caps));
+        }
         El::Unit(u, r) => {
             next(pos).filter(|s| s.u == *u && ok(s, *r))?;
-            return walk(rest, w, step(pos, 1), dir, caps);
+            return walk_on(rest, after, w, step(pos, 1), dir, caps);
         }
         El::AnyUnit(r) => {
             next(pos).filter(|s| ok(s, *r))?;
-            return walk(rest, w, step(pos, 1), dir, caps);
+            return walk_on(rest, after, w, step(pos, 1), dir, caps);
         }
         El::Kind(k) => {
             next(pos).and_then(|s| char::from_u32(s.u)).filter(|&c| match k {
@@ -1341,7 +1394,7 @@ fn walk(els: &[El], w: &[Seg], pos: usize, dir: i8, caps: &mut Vec<usize>) -> Op
                 'd' => c.is_ascii_digit(),
                 _ => c.is_whitespace(),
             })?;
-            return walk(rest, w, step(pos, 1), dir, caps);
+            return walk_on(rest, after, w, step(pos, 1), dir, caps);
         }
         El::Class(m, r) => {
             for (seq, place) in m {
@@ -1351,7 +1404,7 @@ fn walk(els: &[El], w: &[Seg], pos: usize, dir: i8, caps: &mut Vec<usize>) -> Op
                 if n > 0 && span.iter().zip(seq).all(|(s, u)| s.u == *u) && (*r == Req::Any || span.iter().any(|s| s.s != 0) == (*r != Req::Is(0)) && span.iter().any(|s| ok(s, *r))) {
                     let at = caps.len();
                     caps.push(*place);
-                    if let Some(e) = walk(rest, w, step(pos, n), dir, caps) {
+                    if let Some(e) = walk_on(rest, after, w, step(pos, n), dir, caps) {
                         return Some(e);
                     }
                     caps.truncate(at);
@@ -1370,14 +1423,14 @@ fn walk(els: &[El], w: &[Seg], pos: usize, dir: i8, caps: &mut Vec<usize>) -> Op
                 }
             }
             while stops.len() > *min {
-                if let Some(e) = walk(rest, w, stops.pop().unwrap(), dir, caps) {
+                if let Some(e) = walk_on(rest, after, w, stops.pop().unwrap(), dir, caps) {
                     return Some(e);
                 }
             }
             return None;
         }
     }
-    walk(rest, w, pos, dir, caps)
+    walk_on(rest, after, w, pos, dir, caps)
 }
 
 /// Does `r` match at `i`? Returns the end of the match.
@@ -1577,6 +1630,18 @@ mod tests {
     }
 
     #[test]
+    fn groups_of_patterns() {
+        let r = rules("[classes]\nV = a e i o u\nC = b d k l n r s t\nL = a b d e k l n o r s t\n[map]\n{L} > {L}\nn > ŋ / _([kg]|#k?)\no > ɔ / (#|{C}r)_({C}{C}|s#|~{V}t)\ne > ə / ((b|d)l|#)_\nl > ɫ / _(#|{C}+a)\n[letters]\n");
+        // n before k, at the end; not before t
+        assert_eq!((r.word("ank"), r.word("an"), r.word("ant")), ("aŋk".into(), "aŋ".into(), "ant".into()));
+        // o after the word start or a consonant and r, in the order they are written
+        assert_eq!((r.word("ost"), r.word("bros"), r.word("rbost"), r.word("arot")), ("ɔst".into(), "brɔs".into(), "rbost".into(), "arot".into()));
+        assert_eq!((r.word("ble"), r.word("dle"), r.word("lbe"), r.word("e")), ("blə".into(), "dlə".into(), "lbe".into(), "ə".into()));
+        // a repeat inside a group gives back units
+        assert_eq!((r.word("alkta"), r.word("al"), r.word("alo")), ("aɫkta".into(), "aɫ".into(), "alo".into()));
+    }
+
+    #[test]
     fn typed_letters() {
         let r = rules("typed = 1:ӏ |:ӏ ':ʼ\n[map]\nк > k\n");
         for (a, b) in [("к1э к|э 1эгу шъо1", "кӏэ кӏэ ӏэгу шъоӏ"), ("1 кэ к 1", "1 кэ к 1"), ("21-рэ 1-рэ 2011гъ 11гъ", "21-рэ 1-рэ 2011гъ 11гъ"), ("к1эк1э", "кӏэкӏэ"), ("ta' 'a' '", "taʼ ʼaʼ '")] {
@@ -1616,7 +1681,7 @@ mod tests {
         for n in [0, 1, 7, u128::MAX] {
             r.cardinal(n);
         }
-        for bad in ["[map]\n{ > a\n", "[map]\na > {X}\n", "[map]\n( > a\n", "[post]\n0 > a\n", "[num]\n5/0: x\n", "[stress]\n0\n", "[map]\na\\ > \\\n", "[map]\n(a|[bc]) > a\n", "[map]\n(a|{X}b) > a\n", "[foo]\nx\n", "x\n"] {
+        for bad in ["[map]\n{ > a\n", "[map]\na > {X}\n", "[map]\n( > a\n", "[post]\n0 > a\n", "[num]\n5/0: x\n", "[stress]\n0\n", "[map]\na\\ > \\\n", "[map]\n(a|[bc]) > a\n", "[map]\na > b / (b|{X}b)_\n", "[map]\na > b / (b|c_\n", "[foo]\nx\n", "x\n"] {
             let (r, e) = parse(bad);
             assert!(!e.is_empty() || bad.contains('\\'), "{bad}");
             r.word("abc");
