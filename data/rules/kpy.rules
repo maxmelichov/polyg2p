@@ -6,6 +6,7 @@
 name = Koryak
 script = Cyrl
 gold = wikt_kpy
+status = indicative
 apostrophe = ʼ
 
 [classes]

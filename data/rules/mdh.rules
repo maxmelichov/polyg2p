@@ -6,6 +6,7 @@ name = Maguindanaon
 alias = maguindanao mdh-ph
 script = Latn
 gold = mdh_latn_broad
+status = indicative
 apostrophe = ʼ
 decimal = puntu
 minus = minus

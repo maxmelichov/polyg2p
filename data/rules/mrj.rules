@@ -6,6 +6,7 @@ name = Hill Mari
 script = Cyrl
 include = mhr
 gold = wikt_mrj
+status = indicative
 decimal = запятой
 minus = минус
 

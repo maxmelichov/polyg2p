@@ -7,6 +7,7 @@ name = Western Apache
 script = Latn
 include = nv
 gold = apw_latn_narrow
+status = indicative
 apostrophe = ʼ
 
 [map]

@@ -6,6 +6,7 @@ name = Lushootseed
 alias = slh ska skagit dxwleshootseed
 script = Latn
 gold = lut_latn_broad
+status = indicative
 apostrophe = ʼ
 typed = 7:ʔ
 

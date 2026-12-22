@@ -8,6 +8,7 @@
 name = Tlingit
 script = Latn
 gold = tli_wikt
+status = indicative
 apostrophe = ʼ
 
 [classes]

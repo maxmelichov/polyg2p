@@ -8,6 +8,7 @@ name = Buryat
 alias = buriat bxr bua-ru
 script = Cyrl
 gold = bua_cyrl_broad bua_cyrl_narrow
+status = indicative
 minus = минус
 
 [classes]

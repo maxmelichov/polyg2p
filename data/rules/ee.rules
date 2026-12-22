@@ -6,6 +6,7 @@ name = Ewe
 alias = ewe ee-gh ee-tg
 script = Latn
 gold = wikt_ee
+status = indicative
 decimal = kple kakɛ
 minus = ɖe eme
 range = vaseɖe

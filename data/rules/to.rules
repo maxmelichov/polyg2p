@@ -6,6 +6,7 @@ name = Tongan
 alias = ton to-to tonga
 script = Latn
 gold = ton_latn_broad
+status = indicative
 apostrophe = ʻ
 decimal = poini
 minus = toʻo

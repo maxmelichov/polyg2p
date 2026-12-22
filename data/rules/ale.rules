@@ -5,6 +5,7 @@
 name = Aleut
 script = Latn
 gold = ale_latn_broad
+status = indicative
 
 [classes]
 N = a aː i iː u uː e eː o oː

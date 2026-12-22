@@ -5,6 +5,7 @@
 name = Skolt Sámi
 script = Latn
 gold = sms_latn_broad
+status = indicative
 
 [classes]
 v = a â å ä e i o õ u y ö ü

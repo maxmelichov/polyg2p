@@ -7,6 +7,7 @@ name = Tsuut'ina
 alias = sarcee tsuutina
 script = Latn
 gold = srs_latn_broad
+status = indicative
 apostrophe = ʼ
 
 [classes]

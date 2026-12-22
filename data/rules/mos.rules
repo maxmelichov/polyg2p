@@ -6,6 +6,7 @@ name = Mooré
 alias = moore mos-bf mossi
 script = Latn
 gold = wikt_mos
+status = indicative
 decimal = virgul
 
 [classes]

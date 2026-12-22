@@ -8,6 +8,7 @@ name = Kurukh
 alias = kurukh kurux oraon kru-deva
 script = Deva
 gold = kru_deva_narrow
+status = indicative
 
 [classes]
 C = क ख ग घ ङ च छ ज झ ञ ट ठ ड ढ ण त थ द ध न प फ ब भ म य र ल व श ष स ह ख़ ड़ ढ़ ज़ फ़ क़ ग़

@@ -8,6 +8,7 @@
 name = Osage
 script = Latn
 gold = osa_wikt
+status = indicative
 apostrophe = ʼ
 
 [classes]

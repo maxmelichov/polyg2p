@@ -10,6 +10,7 @@ name = Nheengatu
 alias = nheengatu lga
 script = Latn
 gold = yrl_latn_broad yrl_latn_narrow
+status = indicative
 apostrophe = ʼ
 
 [classes]

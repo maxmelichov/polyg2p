@@ -7,6 +7,7 @@ name = Pangasinan
 alias = pangasinense pag-ph
 script = Latn
 gold = pag_latn_broad
+status = indicative
 apostrophe = ʼ
 decimal = punto
 minus = minus

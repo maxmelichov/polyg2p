@@ -7,6 +7,7 @@ name = Maliseet-Passamaquoddy
 alias = passamaquoddy maliseet
 script = Latn
 gold = pqm_latn_broad pqm_latn_narrow
+status = indicative
 apostrophe = ʼ
 
 [classes]

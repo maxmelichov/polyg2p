@@ -5,6 +5,7 @@
 name = Evenki
 script = Cyrl
 gold = evn_cyrl_broad
+status = indicative
 decimal = запятай
 minus = минус
 

@@ -6,6 +6,7 @@
 name = Kaingang
 script = Latn
 gold = kgp_latn_broad
+status = indicative
 apostrophe = ʼ
 
 [classes]

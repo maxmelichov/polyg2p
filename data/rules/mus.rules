@@ -11,6 +11,7 @@ name = Muscogee
 alias = creek muskogee seminole
 script = Latn
 gold = mus_wikt
+status = indicative
 apostrophe = ʼ
 
 [classes]

@@ -6,6 +6,7 @@ name = Tewa
 alias = tewa
 script = Latn
 gold = tew_latn_broad tew_latn_narrow
+status = indicative
 apostrophe = ʼ
 
 [classes]

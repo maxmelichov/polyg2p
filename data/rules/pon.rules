@@ -7,6 +7,7 @@ name = Pohnpeian
 alias = pon-fm ponapean
 script = Latn
 gold = wikt_pon
+status = indicative
 apostrophe = ʼ
 decimal = poaint
 minus = mainus

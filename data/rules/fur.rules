@@ -8,6 +8,7 @@ name = Friulian
 alias = fur-it furlan
 script = Latn
 gold = wikt_fur
+status = indicative
 decimal = virgule
 minus = mancul
 

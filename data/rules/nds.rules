@@ -9,6 +9,7 @@ name = Low German
 alias = nds-de lowgerman
 script = Latn
 gold = nds_latn_broad
+status = indicative
 decimal = komma
 minus = minus
 

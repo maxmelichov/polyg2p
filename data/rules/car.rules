@@ -11,6 +11,7 @@ name = Kali'na
 alias = kalina carib karinja galibi
 script = Latn
 gold = car_latn_narrow
+status = indicative
 apostrophe = ʼ
 
 [classes]

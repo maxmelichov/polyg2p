@@ -4,6 +4,7 @@
 name = Alutor
 script = Cyrl
 gold = wikt_alr
+status = indicative
 apostrophe = ʼ
 
 [classes]

@@ -9,6 +9,7 @@ name = Ossetian
 alias = oss os-ru ossetic iron
 script = Cyrl
 gold = oss_cyrl_broad
+status = indicative
 decimal = къӕдзыг
 minus = минус
 

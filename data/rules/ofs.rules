@@ -10,6 +10,7 @@ name = Old Frisian
 alias = old-frisian
 script = Latn
 gold = ofs_latn_broad wikt_ofs
+status = indicative
 minus = min
 
 [classes]

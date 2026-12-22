@@ -6,6 +6,7 @@ name = Malagasy
 alias = mlg plt mg-mg
 script = Latn
 gold = wikt_mg
+status = indicative
 decimal = faingo
 minus = miiba
 range = hatramin'ny

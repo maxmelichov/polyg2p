@@ -6,6 +6,7 @@ name = Aromanian
 alias = rup-mk aroumanian
 script = Latn
 gold = rup_latn_narrow wikt_rup
+status = indicative
 decimal = vírgulã
 minus = minus
 

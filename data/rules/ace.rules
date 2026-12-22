@@ -7,6 +7,7 @@ name = Acehnese
 alias = aceh achinese ace-id
 script = Latn
 gold = ace_latn_broad
+status = indicative
 apostrophe = ʼ
 decimal = koma
 minus = kureueng

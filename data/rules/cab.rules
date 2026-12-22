@@ -8,6 +8,7 @@ name = Garifuna
 alias = garifuna
 script = Latn
 gold = cab_wikt
+status = indicative
 apostrophe = ʼ
 
 [classes]

@@ -4,6 +4,7 @@ name = Blin
 alias = bilen byn-er
 script = Latn
 gold = wikt_byn
+status = indicative
 
 [classes]
 V = a e i o u é

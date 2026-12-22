@@ -4,6 +4,7 @@
 name = Nanai
 script = Cyrl
 gold = wikt_gld
+status = indicative
 decimal = запятай
 minus = минус
 

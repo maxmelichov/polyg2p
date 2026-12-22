@@ -6,6 +6,7 @@ name = Venetian
 alias = vec-it
 script = Latn
 gold = vec_latn_broad wikt_vec
+status = indicative
 decimal = vìrgoła
 minus = manca
 

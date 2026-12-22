@@ -7,6 +7,7 @@ name = Tokelauan
 alias = tkl-tk tokelau
 script = Latn
 gold = tkl_latn_narrow
+status = indicative
 apostrophe = ʼ
 decimal = poini
 minus = tōʼehe

@@ -6,6 +6,7 @@ name = Minangkabau
 alias = minang min-id
 script = Latn
 gold = wikt_min
+status = indicative
 apostrophe = ʼ
 decimal = koma
 minus = kurang

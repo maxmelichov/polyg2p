@@ -8,6 +8,7 @@ name = Ladino
 alias = lad-latn judaeo-spanish
 script = Latn
 gold = lad_latn_broad wikt_lad
+status = indicative
 decimal = koma
 minus = menos
 

@@ -8,6 +8,7 @@ name = Choctaw
 script = Latn
 include = cic
 gold = cho_latn_broad
+status = indicative
 apostrophe = ʼ
 
 [classes]
