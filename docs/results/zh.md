@@ -52,7 +52,7 @@ The pypinyin and espeak columns give the strict and the neutral-tolerant score.
   sample of 1,500 sentences spread over the set. A sentence where its syllable count differs (it reads some erhua words with the
   English voice) counts as wrong, which is most of its loss on BZNSYP. On Tatoeba its tone sandhi counts against it.
 * WikiPron `cmn_hani_standard_broad` (development score, `tools/collapse_zh.py`): 98.7% of the running words of wordfreq's list
-  (31,038 words), 94.9% of all 147,289 words, PER 1.0%. Without tones: 97.3% against 60.1% for espeak-ng's IPA.
+  (31,038 words), 94.9% of all 147,289 words, PER 1.0%. Without tones: 97.6% against 61.0% for espeak-ng's IPA.
   Many of the errors are readings that Wiktionary lists for the traditional sense of a simplified character only (万 mo4, 广 yan3).
 * Written text: 90.8% of 229 dev and 89.1% of 55 test of the cases of PaddleSpeech and WeTextProcessing (Apache-2.0) come out as expected.
 * Running text: 89,484 Tatoeba sentences give no empty line, no dropped character, no unread digit and no unknown symbol.
