@@ -1,19 +1,26 @@
-//! Tagalog (Filipino) grapheme-to-phoneme: Latin script to IPA. Rules only, no lexicon.
+//! Tagalog (Filipino) grapheme-to-phoneme: Latin script to IPA.
 //!
-//! The spelling is phonemic apart from two things it does not write: the glottal stop and the stress.
-//! A glottal stop is written word-initially before a vowel and between two vowels (`paalam` paʔˈalam,
-//! `tao` tˈaʔo, `mag-aral` magʔˈaɾal); the final glottal stop of the words that have one is
-//! unmarked in the spelling and not predicted.
+//! The spelling is phonemic apart from two things it does not write: the stress and the word-final glottal
+//! stop (`basa` bˈasa read, basˈaʔ wet). Letters are read by rule: a glottal stop word-initially before a
+//! vowel, after a hyphen or apostrophe and between two vowels (`paalam` paʔˈalam, `tao` tˈaʔo). The stress and
+//! the final glottal stop of a word come from, in order:
+//!
+//! 1. `data/tl_stress.tsv`: about 8,500 roots and words from two public-domain dictionaries (Bloomfield 1917,
+//!    Calderon 1915) and the authors' own list, built by `tools/build_tl_stress.py`;
+//! 2. the affixes: prefixes, infixes and reduplication keep the stress of the root (`bumasa`, `nagbabasa`),
+//!    a suffix moves it one syllable on, so it stays as far from the end as it was (`basa` -> `basahin`,
+//!    `bili` -> `bilhin`), with the exceptions listed at `shift`;
+//! 3. the shape of the word: Spanish endings (`-syon`, `-dad`, `-dor` final; `-iko`, `-nsiya` antepenultimate),
+//!    final stress after a closed penult in native words (`bundok`, `ganda`), else the penult.
 //!
 //! espeak-ng has no Tagalog voice, so there is no notation to copy: the symbols are standard IPA with
-//! `ŋ` for ng, `ɲ` for ñ, `ɾ` for r, `j` y, `ʔ`, `ɡ`. Stress is the penultimate syllable, the default of
-//! the language (the "malumay" words; of the words whose narrow Wiktionary transcription shows
-//! the stressed vowel long, 85% are penultimate). Final-stressed words (`mahal`, `bukas`), which are the
-//! stress-contrastive pairs of Tagalog, cannot be told from the spelling and are read as penultimate;
-//! that is the main weakness of this module. The gold's e/i and o/u variants (`pagkain` e or i) are
-//! read as written.
+//! `ŋ` for ng, `ɲ` for ñ, `ɾ` for r, `j` y, `ʔ`, `ɡ`, and `ˈ` before the stressed vowel. The particles that are
+//! always unstressed (`ang ng sa na at ay ...`) carry no mark. The gold's e/i and o/u variants (`pagkain` e or i)
+//! are read as written.
 
 use crate::Out;
+use std::collections::HashMap;
+use std::sync::OnceLock;
 
 pub const IMPLEMENTED: bool = true;
 pub const DECIMAL: &str = "kuwit";
@@ -27,31 +34,313 @@ fn is_vowel(c: char) -> bool {
     matches!(c, 'a' | 'e' | 'i' | 'o' | 'u' | 'á' | 'é' | 'í' | 'ó' | 'ú' | 'à' | 'è' | 'ì' | 'ò' | 'ù' | 'â' | 'ê' | 'î' | 'ô' | 'û')
 }
 
-pub fn word(lw: &str) -> String {
-    if lw == "mga" {
-        // mangá: the plural marker is read with its vowels
-        return "maŋˈa".into();
-    }
-    if lw == "ng" {
-        // the particle ng is read nang
-        return "nˈaŋ".into();
-    }
-    // (phoneme, is a vowel nucleus, glide-forming w/y after a vowel is not a nucleus)
-    let s: Vec<char> = lw.chars().collect();
-    let mut ph: Vec<(String, bool)> = vec![];
-    let mut i = 0;
-    let mut stress_at: Option<usize> = None; // an accented vowel marks the stress (á é í ó ú)
-    let mut prev_vowel = false;
-    let mut boundary = true;
-    while i < s.len() {
-        let c = s[i];
-        if c == '-' || c == '\'' || c == '’' {
-            boundary = true;
-            prev_vowel = false;
-            i += 1;
-            continue;
+/// Stress and final glottal stop: how many syllables follow the stressed one, and whether the word ends in `ʔ`.
+type Class = (usize, bool);
+
+const CLASSES: [Class; 6] = [(1, false), (0, false), (1, true), (0, true), (2, false), (2, true)];
+
+/// Words with a known stress (`any`: also as the root of an affixed word; `exact`: the bare word only).
+struct Lex {
+    any: HashMap<&'static str, Class>,
+    exact: HashMap<&'static str, Class>,
+}
+
+fn lex() -> &'static Lex {
+    static LEX: OnceLock<Lex> = OnceLock::new();
+    LEX.get_or_init(|| {
+        let mut l = Lex { any: HashMap::new(), exact: HashMap::new() };
+        for line in include_str!("../data/tl_stress.tsv").lines().filter(|l| !l.starts_with('#')) {
+            let Some((c, words)) = line.split_once('\t') else { continue };
+            let Some(&c) = c.parse::<usize>().ok().and_then(|c| CLASSES.get(c)) else { continue };
+            for w in words.split(' ') {
+                match w.strip_prefix('=') {
+                    Some(w) => l.exact.insert(w, c),
+                    None => l.any.insert(w, c),
+                };
+            }
         }
-        let two: Option<&str> = match (c, s.get(i + 1)) {
+        l
+    })
+}
+
+/// Prefixes and prefix chains.
+const PREFIXES: &[&str] = &[
+    "nagpapaka", "magpapaka", "pagpapaka", "makakapag", "nakakapag", "nakikipag", "makikipag", "pakikipag", "ikinapag", "nagpaka", "magpaka",
+    "pagpaka", "nakipag", "makipag", "nangag", "mangag", "ipinang", "ipinapa", "ipinaka", "nakapag", "makapag", "nagkaka", "magkaka",
+    "pagkaka", "nagpapa", "magpapa", "pagpapa", "ikapag", "pakipag", "magsing", "pinaka", "ipinag", "nakaka", "makaka", "makiki", "nakiki",
+    "pakiki", "maipag", "naipag", "mapapa", "napapa", "nakapa", "labing", "labin", "labim", "ipina", "ipapa", "ikina", "magka", "nagka",
+    "pagka", "nagpa", "magpa", "pagpa", "nagsa", "magsa", "pagsa", "nagsi", "magsi", "mapag", "napag", "mapang", "pinag", "kasing", "napaka",
+    "naipa", "maipa", "ipag", "ipang", "naka", "maka", "taga", "mapa", "napa", "kaka", "mala", "pala", "naki", "maki", "paki", "pina", "kina",
+    "manga", "isa", "ika", "ipa", "nai", "mai", "nag", "mag", "pag", "tag", "tig", "nang", "mang", "pang", "nan", "man", "pan", "nam", "mam",
+    "pam", "sing", "sang", "san", "sam", "hing", "him", "hin", "kay", "pa", "ma", "na", "ka", "in", "ni", "um", "di", "hi", "i",
+];
+
+fn vowels(s: &str) -> usize {
+    s.chars().filter(|c| "aeiou".contains(*c)).count()
+}
+
+/// The spelling the table uses: ay/aw before a consonant are ai/au (`kaybigan`, `kaibigan`).
+fn table_key(w: &str) -> String {
+    let c: Vec<char> = w.chars().collect();
+    (0..c.len())
+        .map(|i| match c[i] {
+            'y' | 'w' if i > 0 && c[i - 1] == 'a' && c.get(i + 1).is_some_and(|n| n.is_alphabetic() && !"aeiou".contains(*n)) => {
+                if c[i] == 'y' { 'i' } else { 'u' }
+            }
+            x => x,
+        })
+        .collect()
+}
+
+/// An affixed word taken apart.
+struct Parse {
+    prefix: &'static str,
+    /// "", "an" or "in"
+    suffix: &'static str,
+    /// has the infix `-in-`
+    infix_in: bool,
+    root_len: usize,
+    root: Class,
+}
+
+/// Every root `x` (a word without its prefix) can be an affixed form of: infix, reduplication, suffix.
+fn try_stems(prefix: &'static str, x: &str, best: &mut Option<Parse>) {
+    let mut look = |root: &str, suffix: &'static str, infix_in: bool| {
+        if vowels(root) < 2 {
+            return;
+        }
+        if let Some(&c) = lex().any.get(root) {
+            let better = best.as_ref().is_none_or(|b| (root.len(), b.prefix.len()) > (b.root_len, prefix.len()));
+            if better {
+                *best = Some(Parse { prefix, suffix, infix_in, root_len: root.len(), root: c });
+            }
+        }
+    };
+    let mut bases: Vec<(String, bool)> = vec![(x.to_string(), false)];
+    if let Some(v) = x.find(|c| "aeiou".contains(c)) {
+        let (on, rest) = x.split_at(v);
+        for (inf, is_in) in [("um", false), ("in", true)] {
+            if let Some(r) = rest.strip_prefix(inf).filter(|r| r.starts_with(|c| "aeiou".contains(c))) {
+                bases.push((format!("{on}{r}"), is_in));
+            }
+        }
+    }
+    for (y, infix_in) in bases {
+        // the root, and what follows a doubled first syllable (ba-basa, i-inom, ta-trabaho)
+        let mut roots = vec![y.as_str()];
+        if y.is_ascii() {
+            for n in 1..=3 {
+                if y.len() > 2 * n && y[n..2 * n] == y[..n] && "aeiou".contains(&y[n - 1..n]) {
+                    roots.push(&y[n..]);
+                }
+            }
+            if y.len() > 4 && "aeiou".contains(&y[1..2]) && !"aeiou".contains(&y[..1]) && y[2..3] == y[..1] {
+                let r = &y[2..];
+                if r.find(|c| "aeiou".contains(c)).is_some_and(|v| v > 1 && r[v..v + 1] == y[1..2]) {
+                    roots.push(r);
+                }
+            }
+        }
+        for z in roots {
+            look(z, "", infix_in);
+            for suf in ["han", "hin", "nan", "nin", "an", "in"] {
+                let Some(b) = z.strip_suffix(suf).filter(|b| vowels(b) >= 1) else { continue };
+                let kind = if suf.ends_with("an") { "an" } else { "in" };
+                look(b, kind, infix_in);
+                // the last vowel of the root is raised before a suffix (tapos -> tapusin), its d is r (tawid -> tawiran)
+                if let Some(v) = b.rfind(|c| "aeiou".contains(c)) {
+                    let low = match &b[v..v + 1] {
+                        "u" => "o",
+                        "i" => "e",
+                        _ => "",
+                    };
+                    let tail = &b[v + 1..];
+                    let d = if tail == "r" { "d" } else { "" };
+                    if !low.is_empty() {
+                        look(&format!("{}{low}{tail}", &b[..v]), kind, infix_in);
+                    }
+                    if !d.is_empty() {
+                        look(&format!("{}d", &b[..v + 1]), kind, infix_in);
+                        if !low.is_empty() {
+                            look(&format!("{}{low}d", &b[..v]), kind, infix_in);
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/// The root of a word in the table and its affixes: the longest root wins, then the shortest prefix.
+fn parse(w: &str) -> Option<Parse> {
+    let mut best = None;
+    try_stems("", w, &mut best);
+    for &p in PREFIXES {
+        let Some(x) = w.strip_prefix(p).filter(|x| vowels(x) >= 1) else { continue };
+        try_stems(p, x, &mut best);
+        // the nasal of mang- pang- replaces the first consonant of the root (mamili: bili, panulat: sulat)
+        let nasal: &[&str] = match p {
+            "mam" | "nam" | "pam" => &["p", "b"],
+            "man" | "nan" | "pan" => &["t", "s", "d"],
+            "mang" | "nang" | "pang" => &["k"],
+            _ => &[],
+        };
+        for c in nasal {
+            try_stems(p, &format!("{c}{x}"), &mut best);
+        }
+        // d between vowels is r (ma-rami: dami)
+        if let Some(r) = x.strip_prefix('r') {
+            try_stems(p, &format!("d{r}"), &mut best);
+        }
+    }
+    best
+}
+
+/// The stress of an affixed word from its root's. A suffixed word never keeps the root's glottal stop.
+fn shift(p: &Parse) -> Class {
+    let (k, g) = p.root;
+    match p.suffix {
+        // season nouns: tag-ulan, taglamig, taggutom are final-stressed
+        "" if p.prefix == "tag" => (0, g),
+        "" => (k, g),
+        // nouns of place, of quality and of reciprocal action are penultimate whatever the root:
+        // bilihan, kagandahan, palabigasan, sayawan
+        "an" if k == 0 && !p.infix_in && matches!(p.prefix, "" | "ka" | "pala" | "pa" | "pang" | "pan" | "pam" | "kina" | "ma" | "mag") => (1, false),
+        // ma- -in: habit (maramdamin, matulungin) has the other stress of the root
+        "in" if p.prefix == "ma" => (usize::from(k == 0), false),
+        _ => (k.min(1), false),
+    }
+}
+
+/// Stress of a word without a known root, from its shape.
+fn guess(w: &str) -> Class {
+    // one letter per sound
+    let s: Vec<char> = w.replace("ng", "N").replace("ch", "C").replace("ts", "C").replace("sh", "C").chars().collect();
+    let v: Vec<usize> = (0..s.len()).filter(|&i| "aeiou".contains(s[i])).collect();
+    let n = v.len();
+    if n < 2 {
+        return (0, false);
+    }
+    let mid: String = s[v[n - 2] + 1..v[n - 1]].iter().collect();
+    let open_end = v[n - 1] == s.len() - 1;
+    let ends = |l: &[&str]| l.iter().any(|e| w.ends_with(e));
+    if n >= 3 {
+        // Spanish words stressed on the antepenult: abundansiya, politiko, sosyolohiko, titulo
+        if ends(&["nsiya", "nsia", "iko", "ika", "isiya", "esiya", "asiya", "usiya", "isiyo", "esiyo", "asiyo", "osiyo", "idiyo", "ediyo", "odiyo", "ediya", "idiya", "ariya"])
+            || n >= 4 && ends(&["logo", "grapo", "kulo", "kula", "dulo"])
+        {
+            return (2, false);
+        }
+    }
+    if ends(&["syon", "siyon", "dad", "dor", "sor"]) {
+        return (0, false);
+    }
+    if ends(&["ista", "ismo", "ente", "ante", "ento", "able", "ible", "ilya", "ilyo", "nsya", "nsyo"]) {
+        return (1, false);
+    }
+    // native words have no r beside a consonant and end in no r: such words are loans (porma, motor)
+    if w.ends_with('r') {
+        return (usize::from(w.ends_with("er")), false);
+    }
+    let m: Vec<char> = mid.chars().collect();
+    if m.len() >= 2 {
+        // a closed penult is never stressed in native words (Bloomfield 1917, sec. 39)
+        if !open_end {
+            return (0, false);
+        }
+        let spanish = matches!(
+            mid.as_str(),
+            "nt" | "nd" | "st" | "ly" | "ny" | "sy" | "sm" | "kt" | "lt" | "ld" | "py" | "by" | "bl" | "pl" | "sp" | "nC" | "nsy" | "kr" | "kw" | "mn" | "lp" | "lg" | "gl"
+        ) || mid.contains('r') || m.len() > 2;
+        let foreign_letter = w.contains(|c| "fjvzcqx".contains(c));
+        // final i is native, final e a loan
+        let pen = spanish && !w.ends_with('i') || foreign_letter || w.ends_with('e') || n >= 3 && w.ends_with('o');
+        return (usize::from(pen), false);
+    }
+    if m.is_empty() && n == 2 && !open_end {
+        return (0, false); // baon, tuod
+    }
+    if !open_end && (ends(&["al", "ol", "el", "on", "ad", "ek", "ey", "uy"]) || n == 2 && ends(&["ak", "ok"]) || n >= 3 && w.ends_with("et")) {
+        return (0, false);
+    }
+    (1, false)
+}
+
+/// Stress class of a word written without accent marks or hyphens.
+fn class(w: &str) -> Class {
+    let w = table_key(w);
+    let l = lex();
+    if let Some(&c) = l.exact.get(w.as_str()).or_else(|| l.any.get(w.as_str())) {
+        return c;
+    }
+    let p = parse(&w);
+    // the linker -ng (malaki -> malaking) and -g after n (bayan -> bayang) do not change the stress
+    if let Some(x) = w.strip_suffix('g').filter(|x| x.ends_with('n') && vowels(x) >= 1) {
+        for y in [&x[..x.len() - 1], x] {
+            if !y.ends_with(|c| "aeioun".contains(c)) {
+                continue;
+            }
+            if let Some(&c) = l.exact.get(y).or_else(|| l.any.get(y)) {
+                return (c.0, false);
+            }
+            if p.is_none() {
+                if let Some(q) = parse(y).filter(|q| q.root_len >= 4) {
+                    return (shift(&q).0, false);
+                }
+            }
+        }
+    }
+    p.map_or_else(|| guess(&w), |p| shift(&p))
+}
+
+/// Particles that never carry stress (Bloomfield 1917, sec. 45).
+const ATONIC: [&str; 14] = ["ang", "at", "ay", "kay", "kung", "na", "nang", "ng", "ni", "o", "pag", "sa", "si", "'t"];
+
+/// The vowel letter without its accent, and the accent (`'`, `` ` `` or `^`).
+fn accent(c: char) -> (char, Option<char>) {
+    match c {
+        'á' => ('a', Some('\'')),
+        'é' => ('e', Some('\'')),
+        'í' => ('i', Some('\'')),
+        'ó' => ('o', Some('\'')),
+        'ú' => ('u', Some('\'')),
+        'à' => ('a', Some('`')),
+        'è' => ('e', Some('`')),
+        'ì' => ('i', Some('`')),
+        'ò' => ('o', Some('`')),
+        'ù' => ('u', Some('`')),
+        'â' => ('a', Some('^')),
+        'ê' => ('e', Some('^')),
+        'î' => ('i', Some('^')),
+        'ô' => ('o', Some('^')),
+        'û' => ('u', Some('^')),
+        c => (c, None),
+    }
+}
+
+/// The class an accented spelling writes: basá, sagò, dukhâ (the marks of the Tagalog dictionaries).
+fn written_class(s: &[char]) -> Option<Class> {
+    let marks: Vec<Option<char>> = s.iter().map(|&c| accent(c)).filter(|(c, _)| "aeiou".contains(*c)).map(|(_, m)| m).collect();
+    let last = *marks.last()?;
+    let n = marks.len();
+    let glottal = matches!(last, Some('`' | '^')) && s.last().is_some_and(|&c| is_vowel(c));
+    let acute = marks.iter().rposition(|m| *m == Some('\''));
+    match (acute, last) {
+        (_, Some('^')) => Some((0, glottal)),
+        (Some(k), _) => Some((n - 1 - k, glottal)),
+        (None, Some('`')) => Some((1.min(n - 1), glottal)),
+        _ => marks.iter().rposition(|m| m.is_some()).map(|k| (n - 1 - k, false)),
+    }
+}
+
+/// Phonemes of a run of letters: (phoneme, is a vowel). A glottal stop opens a vowel-initial run and splits two vowels.
+fn phones(s: &[char]) -> Vec<(&'static str, bool)> {
+    let mut ph: Vec<(&'static str, bool)> = vec![];
+    let mut i = 0;
+    while i < s.len() {
+        let c = accent(s[i]).0;
+        let next = s.get(i + 1).map(|&n| accent(n).0);
+        let two = match (c, next) {
             ('n', Some('g')) => Some("ŋ"),
             ('c', Some('h')) => Some("tʃ"),
             ('s', Some('h')) => Some("ʃ"),
@@ -60,37 +349,41 @@ pub fn word(lw: &str) -> String {
             _ => None,
         };
         if let Some(p) = two {
-            ph.push((p.into(), false));
-            prev_vowel = false;
-            boundary = false;
+            ph.push((p, false));
+            // Spanish ngr, ngl keep the g (kongreso); native ngl has none (tanglaw)
+            if p == "ŋ" && s.get(i + 2) == Some(&'r') {
+                ph.push(("ɡ", false));
+            }
             i += 2;
             continue;
         }
-        let base = match c {
-            'á' | 'à' | 'â' => 'a',
-            'é' | 'è' | 'ê' => 'e',
-            'í' | 'ì' | 'î' => 'i',
-            'ó' | 'ò' | 'ô' => 'o',
-            'ú' | 'ù' | 'û' => 'u',
-            c => c,
+        let v = match c {
+            'a' => "a",
+            'e' => "e",
+            'i' => "i",
+            'o' => "o",
+            'u' => "u",
+            _ => "",
         };
-        if is_vowel(c) {
-            // glottal stop word-initially, after a hyphen/apostrophe, and between two vowels
-            if boundary || prev_vowel && ph.last().is_some_and(|l| l.0 != "i" && !(l.0 == "a" && c == 'e')) && !ph.is_empty() {
-                ph.push(("ʔ".into(), false));
+        if !v.is_empty() {
+            // vowels in hiatus have a glottal stop between them, except in the Spanish sequences ae ea eo eu and
+            // i + a e o (museo, realidad, abogasia); the suffixed -ian and the prefix i- have it (katangian, iabot)
+            let split = |l: &str| match l {
+                "i" => matches!(c, 'i' | 'u') || i == 1 || c == 'a' && s.len() == i + 2 && s[i + 1] == 'n' || i == 4 && s[1..4] == ['a', 'k', 'i'],
+                "e" => !matches!(c, 'a' | 'o' | 'u'),
+                "a" => c != 'e' || next != Some('r'),
+                _ => true,
+            };
+            if ph.last().is_none_or(|l| l.1 && split(l.0)) {
+                ph.push(("ʔ", false));
             }
-            if matches!(c, 'á' | 'é' | 'í' | 'ó' | 'ú' | 'à' | 'è' | 'ì' | 'ò' | 'ù' | 'â' | 'ê' | 'î' | 'ô' | 'û') {
-                stress_at = Some(ph.len());
-            }
-            ph.push((base.to_string(), true));
-            prev_vowel = true;
-            boundary = false;
+            ph.push((v, true));
             i += 1;
             continue;
         }
-        let p = match base {
+        let p = match c {
             'b' => "b",
-            'c' => if matches!(s.get(i + 1), Some('e') | Some('i')) { "s" } else { "k" },
+            'c' => if matches!(next, Some('e') | Some('i')) { "s" } else { "k" },
             'd' => "d",
             'f' => "f",
             'g' => "ɡ",
@@ -100,7 +393,7 @@ pub fn word(lw: &str) -> String {
             'l' => "l",
             'm' => "m",
             // n before a velar is ŋ (abunkolokal)
-            'n' if matches!(s.get(i + 1), Some('k') | Some('g')) => "ŋ",
+            'n' if matches!(next, Some('k') | Some('g')) => "ŋ",
             'n' => "n",
             'ñ' => "ɲ",
             'p' => "p",
@@ -116,31 +409,74 @@ pub fn word(lw: &str) -> String {
             _ => "",
         };
         if !p.is_empty() {
-            ph.push((p.into(), false));
+            ph.push((p, false));
         }
-        prev_vowel = false;
-        boundary = false;
         i += 1;
     }
-    // a vowel after a vowel-glide w/y is not hiatus; w/y are consonants here, so nothing to undo.
-    let nuclei: Vec<usize> = ph.iter().enumerate().filter(|(_, p)| p.1).map(|(i, _)| i).collect();
-    let n = nuclei.len();
-    let prim = match stress_at {
-        Some(at) => nuclei.iter().position(|&k| k == at),
-        None if n >= 2 => Some(n - 2),
-        None => Some(0),
-    };
-    // when the penultimate nucleus follows a glide the syllable is the same (kuwait): the rule counts nuclei
+    ph
+}
+
+pub fn word(lw: &str) -> String {
+    if lw == "mga" {
+        // mangá: the plural marker is read with its vowels
+        return "maŋˈa".into();
+    }
+    if lw == "barangay" {
+        return "baɾaŋɡˈaj".into(); // ng is ŋɡ here
+    }
+    if lw == "ng" {
+        // the particle ng is read nang
+        return "naŋ".into();
+    }
+    if let Some((_, r)) = NAMES.iter().find(|(k, _)| *k == lw) {
+        return word(r);
+    }
+    // the runs of letters between hyphens and apostrophes
+    let runs: Vec<Vec<char>> = lw.split(['-', '\'', '’']).map(|r| r.chars().filter(|c| c.is_alphabetic()).collect::<Vec<_>>()).filter(|r| !r.is_empty()).collect();
+    let bare = |r: &[char]| r.iter().map(|&c| accent(c).0).collect::<String>();
     let mut out = String::new();
     let mut k = 0;
-    for (_, (p, v)) in ph.iter().enumerate() {
-        if *v {
-            if Some(k) == prim {
-                out.push('ˈ');
-            }
-            k += 1;
+    while k < runs.len() {
+        // a prefix and its root (mag-aral), or a word and its clitic consonant (dalawampu't, ako'y), carry one stress
+        let mut end = k + 1;
+        let first = bare(&runs[k]);
+        while end < runs.len() && (!runs[end].iter().any(|&c| is_vowel(c)) || end == k + 1 && first != "di" && PREFIXES.contains(&first.as_str())) {
+            end += 1;
         }
-        out.push_str(p);
+        let group = &runs[k..end];
+        // the word the stress is looked up for: without clitics
+        let mut core: String = group.iter().filter(|r| r.iter().any(|&c| is_vowel(c))).map(|r| bare(r)).collect();
+        if core.is_empty() {
+            core = first;
+        }
+        let clitic = group.len() > 1 && !group[group.len() - 1].iter().any(|&c| is_vowel(c));
+        let (after, glottal) = group.iter().rev().find_map(|r| written_class(r)).filter(|_| lw.chars().any(|c| accent(c).1.is_some())).unwrap_or_else(|| class(&core));
+        let mut ph: Vec<(&'static str, bool)> = group.iter().flat_map(|r| phones(r)).collect();
+        let n = ph.iter().filter(|p| p.1).count();
+        // one glottal stop between the halves of a doubled word (unti-unti)
+        let before_vowel = runs.get(end).and_then(|r| r.first()).is_some_and(|&c| is_vowel(c));
+        if glottal && !clitic && !before_vowel && ph.last().is_some_and(|p| p.1) {
+            ph.push(("ʔ", false));
+        }
+        let at = n.saturating_sub(1 + after);
+        let mark = if runs.len() == 1 && ATONIC.contains(&lw) {
+            None
+        } else if end < runs.len() {
+            Some('ˌ') // the first part of a compound or a doubled word (araw-araw)
+        } else {
+            Some('ˈ')
+        };
+        let mut nucleus = 0;
+        for (p, v) in ph {
+            if v {
+                if nucleus == at {
+                    out.extend(mark);
+                }
+                nucleus += 1;
+            }
+            out.push_str(p);
+        }
+        k = end;
     }
     out
 }
@@ -212,6 +548,190 @@ fn below_1000(n: u128, out: &mut Vec<String>) {
     }
 }
 
+/// The numeral before a noun, with its linker: limang piso, apat na araw, dalawampung tao.
+fn counted(n: u128) -> String {
+    let w = cardinal(n).join(" ");
+    if w.ends_with('n') {
+        format!("{w}g")
+    } else if w.ends_with(['a', 'e', 'i', 'o', 'u']) {
+        format!("{w}ng")
+    } else {
+        format!("{w} na")
+    }
+}
+
+/// The Spanish numerals of clock times and ages (alas tres, bente-uno anyos), 1 to 99.
+fn spanish(n: u32) -> String {
+    const LOW: [&str; 20] = [
+        "sero", "uno", "dos", "tres", "kuwatro", "singko", "sais", "siyete", "otso", "nuwebe", "diyes", "onse", "dose", "trese", "katorse", "kinse", "disisais", "disisiyete",
+        "disiotso", "disinuwebe",
+    ];
+    const TENS: [&str; 10] = ["", "", "bente", "trenta", "kuwarenta", "singkwenta", "sisenta", "sitenta", "otsenta", "nobenta"];
+    match n {
+        0..=19 => LOW[n as usize].into(),
+        20..=99 if n % 10 == 0 => TENS[n as usize / 10].into(),
+        21..=29 => format!("bente {}", LOW[n as usize % 10]),
+        30..=99 => format!("{} i {}", TENS[n as usize / 10], LOW[n as usize % 10]),
+        _ => n.to_string(),
+    }
+}
+
+/// Words that do not take a numeral before them: no linker after a number that one of these follows.
+const NO_LINK: &str = " ang ng sa at ay na pa lang lamang po ho nga ba din rin daw raw ni si nina sina kay kina mga ako ka ko mo siya niya kami tayo kayo sila nila natin namin ninyo o pero kung kaya para noong nang mula hanggang dahil bago habang per kada am pm ";
+
+/// Foreign names of everyday text, respelled the way they are said.
+const NAMES: &[(&str, &str)] = &[
+    ("facebook", "féysbuk"), ("google", "gúgel"), ("youtube", "yútyub"), ("twitter", "twíter"), ("iphone", "áyfon"), ("email", "ímeyl"), ("online", "ónlayn"),
+    ("internet", "ínternet"), ("wifi", "wáyfay"), ("website", "wébsayt"), ("tiktok", "tíktok"), ("instagram", "ínstagram"), ("video", "bídyo"), ("michael", "máykel"),
+];
+
+/// Units written short, as the Filipino noun.
+const UNITS: &[(&str, &str)] = &[
+    ("km/h", "kilometro kada oras"), ("kph", "kilometro kada oras"), ("km", "kilometro"), ("kg", "kilo"), ("cm", "sentimetro"), ("mm", "milimetro"), ("mg", "miligramo"),
+    ("ml", "mililitro"), ("°C", "digri Selsiyus"), ("°F", "digri Farenhayt"), ("m", "metro"), ("g", "gramo"), ("L", "litro"),
+];
+
+/// Text pass: pesos, clock times, ages, the linker between a numeral and its noun, units, phone numbers, titles.
+pub fn prenormalize(text: &str) -> Option<String> {
+    let c: Vec<char> = text.chars().collect();
+    if !c.iter().any(|x| x.is_ascii_digit() || *x == '.') {
+        return None;
+    }
+    let at = |k: usize| c.get(k).copied().unwrap_or(' ');
+    let dig = |k: usize| at(k).is_ascii_digit();
+    let end = |mut k: usize| {
+        while dig(k) {
+            k += 1;
+        }
+        k
+    };
+    let starts = |k: usize, w: &str| w.chars().enumerate().all(|(i, x)| at(k + i) == x);
+    // an integer with thousands commas
+    let int = |k: usize| {
+        let mut e = end(k);
+        while at(e) == ',' && end(e + 1) == e + 4 {
+            e += 4;
+        }
+        (c[k..e].iter().filter(|x| **x != ',').collect::<String>().parse::<u128>().unwrap_or(0), e)
+    };
+    let mut out = String::with_capacity(text.len() + 32);
+    let mut i = 0;
+    while i < c.len() {
+        let prev = if i > 0 { c[i - 1] } else { ' ' };
+        if prev.is_alphanumeric() {
+            out.push(c[i]);
+            i += 1;
+            continue;
+        }
+        // ₱150.00, P1,500, Php 2,000
+        if let Some(u) = ["₱", "Php", "PHP", "P"].iter().find(|u| starts(i, u)) {
+            let mut k = i + u.chars().count();
+            if at(k) == ' ' && *u != "P" {
+                k += 1;
+            }
+            if dig(k) {
+                let (n, e) = int(k);
+                let scale = ["milyon", "bilyon", "libo", "trilyon"].iter().find(|w| starts(e + 1, w) && at(e) == ' ');
+                let cents = if at(e) == '.' && end(e + 1) == e + 3 { at(e + 1).to_digit(10).unwrap_or(0) * 10 + at(e + 2).to_digit(10).unwrap_or(0) } else { 0 };
+                if let Some(w) = scale {
+                    out.push_str(&format!("{} {w}ng piso", counted(n)));
+                    i = e + 1 + w.len();
+                    continue;
+                }
+                if at(e) != '.' || end(e + 1) != e + 2 {
+                    out.push_str(&format!("{} piso", counted(n)));
+                    if cents > 0 {
+                        out.push_str(&format!(" at {} sentimo", counted(cents as u128)));
+                    }
+                    i = if at(e) == '.' && dig(e + 1) { e + 3 } else { e };
+                    continue;
+                }
+            }
+        }
+        if dig(i) {
+            let j = end(i);
+            // 0917-123-4567
+            if c[i] == '0' && j - i >= 3 {
+                let mut e = j;
+                while matches!(at(e), '-' | ' ') && end(e + 1) - (e + 1) >= 3 {
+                    e = end(e + 1);
+                }
+                let ds: Vec<char> = c[i..e].iter().copied().filter(char::is_ascii_digit).collect();
+                if (7..=12).contains(&ds.len()) {
+                    out.push_str(&ds.iter().map(|d| cardinal(*d as u128 - 48).join(" ")).collect::<Vec<_>>().join(" "));
+                    i = e;
+                    continue;
+                }
+            }
+            let (n, e) = int(i);
+            // 7:45 AM, alas-3:30
+            if at(j) == ':' && end(j + 1) == j + 3 && (1..=12).contains(&n) && at(j + 3) != ':' {
+                let m = (at(j + 1) as u32 - 48) * 10 + at(j + 2) as u32 - 48;
+                if m < 60 {
+                    if out.ends_with("alas-") || out.ends_with("Alas-") || out.ends_with("ala-") {
+                        out.pop();
+                        out.push(' ');
+                    } else if !out.to_lowercase().ends_with("alas ") && !out.to_lowercase().ends_with("ala ") {
+                        out.push_str(if n == 1 { "ala " } else { "alas " });
+                    }
+                    out.push_str(&if n == 1 { "una".to_string() } else { spanish(n as u32) });
+                    match m {
+                        0 => {}
+                        30 => out.push_str(" i medya"),
+                        m => out.push_str(&format!(" {}", spanish(m))),
+                    }
+                    i = j + 3;
+                    let k = if at(i) == ' ' { i + 1 } else { i };
+                    let half = ["AM", "am", "a.m.", "PM", "pm", "p.m."].iter().position(|w| starts(k, w) && !at(k + w.len()).is_alphanumeric());
+                    if let Some(h) = half {
+                        out.push_str(if h < 3 { " ng umaga" } else if n >= 6 && n < 12 { " ng gabi" } else { " ng hapon" });
+                        i = k + if h % 3 == 2 { 4 } else { 2 };
+                    }
+                    continue;
+                }
+            }
+            let k = if at(e) == ' ' { e + 1 } else { e };
+            if at(e) != '.' || !dig(e + 1) {
+                if let Some((u, name)) = UNITS.iter().find(|(u, _)| starts(k, u) && !at(k + u.chars().count()).is_alphanumeric()) {
+                    out.push_str(&format!("{} {name}", counted(n)));
+                    i = k + u.chars().count();
+                    continue;
+                }
+                let w: String = c.iter().skip(k).take_while(|x| x.is_alphabetic()).collect();
+                if at(e) == ' ' && w.chars().count() >= 2 && w.chars().all(|x| x.is_lowercase()) {
+                    let year = e - i == 4 && (1900..2100).contains(&n);
+                    if matches!(w.as_str(), "anyos" | "taong") && w == "anyos" && (1..100).contains(&n) {
+                        out.push_str(&spanish(n as u32));
+                        i = e;
+                        continue;
+                    }
+                    if !year && prev != '-' && prev != '.' && prev != ',' && !NO_LINK.contains(&format!(" {w} ")) && n > 0 {
+                        out.push_str(&counted(n));
+                        i = e;
+                        continue;
+                    }
+                }
+            }
+            out.extend(&c[i..e]);
+            i = e;
+            continue;
+        }
+        const TITLES: [(&str, &str); 9] = [
+            ("Gng.", "Ginang"), ("G.", "Ginoong"), ("Bb.", "Binibining"), ("Dr.", "Doktor"), ("Dra.", "Doktora"), ("Atty.", "Atorni"), ("Sen.", "Senador"), ("Gov.", "Gobernador"),
+            ("Prop.", "Propesor"),
+        ];
+        if let Some((t, w)) = TITLES.iter().find(|(t, _)| starts(i, t) && at(i + t.len()) == ' ' && at(i + t.len() + 1).is_uppercase()) {
+            out.push_str(w);
+            i += t.len();
+            continue;
+        }
+        out.push(c[i]);
+        i += 1;
+    }
+    (out != text).then_some(out)
+}
+
+
 pub fn cardinal(n: u128) -> Vec<String> {
     if n == 0 {
         return vec!["sero".into()];
@@ -274,11 +794,11 @@ mod tests {
     #[test]
     fn letters_glottal_and_stress() {
         for (w, p) in [
-            ("aklat", "ʔˈaklat"),
+            ("aklat", "ʔaklˈat"),
             ("paalam", "paʔˈalam"),
             ("tao", "tˈaʔo"),
             ("pagkain", "paɡkˈaʔin"),
-            ("ngayon", "ŋˈajon"),
+            ("ngayon", "ŋajˈon"),
             ("salamat", "salˈamat"),
             ("mag-aral", "maɡʔˈaɾal"),
             ("mga", "maŋˈa"),
@@ -286,6 +806,39 @@ mod tests {
             ("niño", "nˈiɲo"),
         ] {
             assert_eq!(word(w), p, "{w}");
+        }
+    }
+
+    #[test]
+    fn stress_classes_affixes_and_linker() {
+        for (w, p) in [
+            ("bata", "bˈataʔ"),        // final glottal stop
+            ("maganda", "maɡandˈa"),   // stressed on the last syllable
+            ("magandang", "maɡandˈaŋ"), // the linker keeps the stress
+            ("kumain", "kumˈaʔin"),    // infix -um-
+            ("araw-araw", "ʔˌaɾawʔˈaɾaw"),
+            ("barangay", "baɾaŋɡˈaj"),
+            ("ng", "naŋ"),
+        ] {
+            assert_eq!(word(w), p, "{w}");
+        }
+    }
+
+    #[test]
+    fn text_pass() {
+        for (a, b) in [
+            ("₱150.00 bawat", "isang daan at limampung piso bawat"),
+            ("P1,500", "isang libo at limang daang piso"),
+            ("15 taon", "labinlimang taon"),
+            ("4 na araw", "4 na araw"),
+            ("ika-3 na araw", "ika-3 na araw"),
+            ("alas-3:30 ng hapon", "alas tres i medya ng hapon"),
+            ("7:45 AM", "alas siyete kuwarenta i singko ng umaga"),
+            ("5 km", "limang kilometro"),
+            ("noong 1998", "noong 1998"),
+            ("Gng. Santos", "Ginang Santos"),
+        ] {
+            assert_eq!(super::prenormalize(a).unwrap_or(a.into()), b, "{a}");
         }
     }
 

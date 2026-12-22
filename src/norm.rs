@@ -2109,6 +2109,7 @@ pub fn prenormalize(text: &str, lang: Lang) -> Option<String> {
     }
     let mut cur: Option<String> = match lang {
         Lang::Id | Lang::Ms => crate::id::prenormalize(text, lang == Lang::Ms),
+        Lang::Tl => crate::tl::prenormalize(text),
         _ => None,
     };
     if abbrev_pass_lang(lang) {

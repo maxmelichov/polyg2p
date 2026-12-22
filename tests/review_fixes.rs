@@ -35,7 +35,7 @@ fn hausa_initial_apostrophe_y() {
 
 #[test]
 fn tagalog_ng_particle() {
-    assert_eq!(p("tl", "ng"), "nˈaŋ");
+    assert_eq!(p("tl", "ng"), "naŋ"); // a clitic particle: no stress
 }
 
 #[test]
