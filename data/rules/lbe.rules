@@ -1,0 +1,188 @@
+// Lak, literary standard (Kumukh), Cyrillic orthography.
+// Sources: Wikipedia, English "Lak language" (inventory, letter values) and Russian "Лакский язык" (vowels and stress after Anderson
+// 1997); transcriptions in E. Chan, Numeral systems of the world. Numbers: Digiev's Russian-Lak phrasebook (lakkumaz.narod.ru),
+// with 1997 азарлий урчӏттуршлий урцӏаллий арул- as the model of the long ones.
+// The three pharyngealised vowels iˤ aˤ uˤ are written with their usual sounds e æ œ (аь, я after a consonant: æ; оь, ю: œ).
+// Doubled letters and къ are the strong (long, unaspirated) consonants.
+// Not shown by the spelling: vowel length (few words), stress. Stress is little studied; the file follows Anderson's observation:
+// the last closed syllable, else the last but one.
+// The palochka is accepted as Ӏ ӏ, Latin I i l, Ukrainian і, | and 1.
+name = Lak
+alias = lbe-ru laki
+script = Cyrl
+status = unmeasured
+decimal = щаллусса ва
+minus = минус
+typed = 1:ӏ |:ӏ
+
+[classes]
+VL = а е ё и о у ы э ю я
+CL = б в г д ж з к л м н п р с т ф х ц ч ш щ ӏ ь ъ
+CI = b w ɡ ʁ h d ʒ z j k q l m n p r s t χ x ħ ʃ ʔ f
+CW = ɡ ʁ ʒ k kː kʼ q qː qʼ x xː χ χː t͡s t͡sː t͡sʼ t͡ʃ t͡ʃː t͡ʃʼ ʃ ʃː
+CU = ɡʷ ʁʷ ʒʷ kʷ kʷː kʷʼ qʷ qʷː qʷʼ xʷ xʷː χʷ χʷː t͡sʷ t͡sʷː t͡sʷʼ t͡ʃʷ t͡ʃʷː t͡ʃʷʼ ʃʷ ʃʷː
+VO = a e i o u æ œ
+// Latin lookalikes met inside Cyrillic words
+HL = a e o p c x y k m t h á é ó ý
+HC = а е о р с х у к м т н а е о у
+
+[pre]
+[iіlı|1ǀӀ] > ӏ
+{HL} > {HC}
+́ > 0
+
+[map]
+а > a
+б > b
+в > w
+г > ɡ
+д > d
+е > e
+ё > jo
+ж > ʒ
+з > z
+и > i
+й > j
+к > k
+л > l
+м > m
+н > n
+о > o
+п > p
+р > r
+с > s
+т > t
+у > u
+ф > f
+х > χ
+ц > t͡s
+ч > t͡ʃ
+ш > ʃ
+щ > ʃː
+ы > i
+э > e
+ю > ju
+я > ja
+аь > æ
+оь > œ
+гъ > ʁ
+гь > h
+къ > qː
+кк > kː
+ккк > kː
+кь > qʼ
+кӏ > kʼ
+пп > pː
+пӏ > pʼ
+сс > sː
+тт > tː
+тӏ > tʼ
+хх > χː
+хъ > q
+хь > x
+хьхь > xː
+хӏ > ħ
+цц > t͡sː
+цӏ > t͡sʼ
+чч > t͡ʃː
+чӏ > t͡ʃʼ
+ъ > ʔ
+ь > 0
+ӏ > ʔ
+къкъ > qː
+е > je / #_ | {VL}_
+// after a consonant я ю are the pharyngealised a u, as аь оь
+я > æ / {CL}_
+ю > œ / {CL}_
+
+[post]
+// labialised consonants
+{CW}w > {CU} / _{VO}
+
+[stress]
+-1 / _~#
+-2
+
+[clitics]
+ва
+
+[num]
+%main
+0: ноль
+1: ца
+2: кӏива
+3: шамма
+4: мукьва
+5: ххюва
+6: ряхва
+7: арулва
+8: мяйва
+9: урчӏва
+10: ацӏва
+11: ацӏния >>
+20: кьува
+21/20: кьуния >>
+30: зувива
+31/30: зувиллий >>
+40: мукьцӏала
+41/40: мукьцӏаллий >>
+50: ххюцӏала
+51/50: ххюцӏаллий >>
+60: ряхцӏала
+61/60: ряхцӏаллий >>
+70: арулцӏала
+71/70: арулцӏаллий >>
+80: мяйцӏала
+81/80: мяйцӏаллий >>
+90: урцӏала
+91/90: урцӏаллий >>
+100: ттуршва
+101/100: ттуршлий >>
+200: <%stem<ттуршва
+201/100: <%stem<ттуршлий >>
+1000: азарва
+1001/1000: азарлий >>
+2000: <%stem<азарва
+2001/1000: <%stem<азарлий >>
+1000000: миллион[ >>]
+2000000: << миллион[ >>]
+// first part of 200, 3000 ...
+%stem
+1: ца
+2: кӏи
+3: шан
+4: мукь
+5: ххю
+6: рях
+7: арул
+8: мяй
+9: урчӏ
+10: ацӏ
+11: ацӏния >>
+20: кьу
+21/20: кьуния >>
+30: зуви
+31/30: зувиллий >>
+40: мукьцӏал
+41/40: мукьцӏаллий >>
+50: ххюцӏал
+51/50: ххюцӏаллий >>
+60: ряхцӏал
+61/60: ряхцӏаллий >>
+70: арулцӏал
+71/70: арулцӏаллий >>
+80: мяйцӏал
+81/80: мяйцӏаллий >>
+90: урцӏал
+91/90: урцӏаллий >>
+100: ттурш
+101/100: ттуршлий >>
+200: <%stem<ттурш
+201/100: <%stem<ттуршлий >>
+
+[symbols]
+% = процент
++ = плюс
+€ = евро
+$ = доллар
+& = ва
