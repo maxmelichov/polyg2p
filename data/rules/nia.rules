@@ -1,0 +1,136 @@
+// Nias (li Niha), northern variety.
+// Sources: Wikipedia "Nias language" (sounds, spelling); the number words from years and counts in running text of the Nias Wikipedia
+// (sara ngahönö a siŵa ngaotu a önö ngafulu a önö, 1966).
+// ö is ɤ, kh x, ʼ ʔ, w v, ŵ w, z z; mb and ndr are written m b, n d r (their release differs from place to place). Every syllable is open.
+// Stress on the penult.
+name = Nias
+alias = nias-id li-niha
+script = Latn
+gold = wikt_nia
+apostrophe = ʼ
+decimal = koma
+minus = kurang
+
+[classes]
+V = a e i o u ā ē ī ō ū á é í ó ú
+C = b c d f g h j k l m n ñ p q r s t v w x y z
+L = aː eː iː oː uː
+S = i̯ u̯ e̯ o̯
+N = a e i o u aː eː iː oː uː
+K = p b t d k ɡ m n ŋ ɲ l r s h f x ʃ w j ʔ z c ɟ t͡ʃ d͡ʒ mː nː ŋː ɲː pː tː cː kː sː lː rː
+
+[map]
+
+a > a
+e > e
+i > i
+o > o
+u > u
+ö > ɤ
+ӧ > ɤ
+ŵ > w
+b > b
+c > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+kh > x
+l > l
+m > m
+n > n
+ng > ŋ
+ngg > ŋ ɡ
+ny > ɲ
+p > p
+q > k
+r > r
+s > s
+t > t
+v > v
+w > v
+x > k s
+y > j
+z > z
+ʼ > ʔ
+- > 0
+
+[stress]
+penult
+
+[clitics]
+ba si zi a me i ma
+
+[words]
+km kilomˈetere
+kg kˈilo
+
+[num]
+0: nolo
+1: sara
+2: dua
+3: tölu
+4: öfa
+5: lima
+6: önö
+7: fitu
+8: ŵalu
+9: siŵa
+10: fulu
+11: felezara
+12: felendrua
+13: feledölu
+14: feleʼöfa
+15: felelima
+16: feleʼönö
+17: felewitu
+18: feleŵalu
+19: feleziŵa
+20: dua wulu[ a >>]
+30: tölu ngafulu[ a >>]
+40: öfa wulu[ a >>]
+50: lima wulu[ a >>]
+60: önö ngafulu[ a >>]
+70: fitu ngafulu[ a >>]
+80: ŵalu ngafulu[ a >>]
+90: siŵa wulu[ a >>]
+100: otu[ a >>]
+200: << ngaotu[ a >>]
+1000: << ngahönö[ a >>]
+1000000: << zuta[ a >>]
+
+[symbols]
+% = fereseni
+& = ba
+€ = euro
+$ = dola
+
+[letters]
+a = a
+b = be
+c = t͡ʃe
+d = de
+e = e
+f = ef
+g = ɡe
+h = ha
+i = i
+j = d͡ʒe
+k = ka
+l = el
+m = em
+n = en
+o = o
+p = pe
+q = ki
+r = er
+s = es
+t = te
+u = u
+v = fe
+w = we
+x = eks
+y = je
+z = zet

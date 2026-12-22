@@ -1,0 +1,160 @@
+// Tetum (Tetun Dili), the official spelling of the INL (2004) and common variants (boot / bot, senhor / señór).
+// Sources: Wikipedia "Tetum language" (sounds, spelling); omniglot.com, numbers in Tetum.
+// Portuguese loans are written phonemically: x ʃ, j ʒ, ñ ɲ, ll ʎ, rr r. Double vowels are long, ʼ is the glottal stop. Stress on the
+// penult, on a written accent, and on -aun (edukasaun). Numbers are the Tetum ones; the Portuguese ones are also in daily use.
+name = Tetum
+alias = tetun tet-tl
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+decimal = vírgula
+minus = menus
+
+[classes]
+V = a e i o u ā ē ī ō ū á é í ó ú
+C = b c d f g h j k l m n ñ p q r s t v w x y z
+L = aː eː iː oː uː
+S = i̯ u̯ e̯ o̯
+N = a e i o u aː eː iː oː uː
+K = ɾ v ʒ ʎ p b t d k ɡ m n ŋ ɲ l r s h f x ʃ w j ʔ z c ɟ t͡ʃ d͡ʒ mː nː ŋː ɲː pː tː cː kː sː lː rː
+LV = aː eː iː oː uː
+
+[map]
+
+a > a
+e > e
+i > i
+o > o
+u > u
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+ã > a n
+õ > o n
+ê > ˈe
+ô > ˈo
+â > ˈa
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+b > b
+c > k
+c > s / _[eiéí]
+ç > s
+ch > ʃ
+d > d
+f > f
+g > ɡ
+gu > ɡ / _[eiéí]
+h > h
+j > ʒ
+k > k
+l > l
+lh > ʎ
+ll > ʎ
+m > m
+n > n
+nh > ɲ
+ñ > ɲ
+ng > ŋ / _#
+p > p
+q > k
+qu > k
+r > ɾ
+rr > r
+s > s
+ss > s
+t > t
+v > v
+w > w
+x > ʃ
+y > j
+z > z
+ʼ > ʔ
+- > 0
+au > a w
+ai > a j
+ei > e j
+oi > o j
+eu > e w
+ui > u j / _#
+iu > i w / _#
+i > j / {C}_[aeouáéóú]
+i > i / #{C}_{V} | _a#
+u > w / [kg]_[aeiáéí]
+
+[stress]
+final {LV} / _{K}*#
+final / _wn#
+final / _jn#
+penult
+
+[clitics]
+iha no ho ne'e sira ba nia
+
+[words]
+nia nˈia
+sia sˈia
+sira sˈiɾa
+ita ˈita
+haʼu hˈaʔu
+km kilˈometɾu
+kg kˈilu
+
+[num]
+0: zeru
+1: ida
+2: rua
+3: tolu
+4: haat
+5: lima
+6: neen
+7: hitu
+8: walu
+9: sia
+10: sanulu[ resin >>]
+20: << nulu[ resin >>]
+100: atus <<[ >%r>]
+1000: rihun <<[ >%r>]
+1000000: miliaun <<[ >%r>]
+%r
+0: resin =%main=
+10: =%main=
+
+[symbols]
+% = pursentu
+& = ho
+€ = euru
+$ = dolar
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = e
+f = efi
+g = ʒe
+h = aɡa
+i = i
+j = ʒota
+k = kapa
+l = eli
+m = emi
+n = eni
+o = o
+p = pe
+q = ke
+r = eri
+s = esi
+t = te
+u = u
+v = ve
+w = dubleve
+x = ʃis
+y = ipsilon
+z = ze

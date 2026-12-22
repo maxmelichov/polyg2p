@@ -1,0 +1,167 @@
+// Toba Batak (hata Batak Toba) in Latin letters.
+// Sources: Wikipedia "Toba Batak language" (after Nababan: sounds, spelling, stress); omniglot.com, numbers in Toba Batak; id.wikipedia
+// "Bahasa Batak Toba" (assimilation).
+// The spelling is morphophonemic: a nasal and a following stop are said as one long stop (ende ɛdːɛ, dengke dɛkːɛ), ns ts, ngs ks; a
+// consonant and h of -hon are a long stop too (gonghon ɡɔkːɔn). e o are written ɛ ɔ: the closer e o are phonemes that the spelling
+// does not show. Stress is phonemic and not written; the file puts it on the penult.
+name = Toba Batak
+alias = batak toba bbc-id
+script = Latn
+gold = wikt_bbc
+status = indicative
+apostrophe = ʼ
+decimal = koma
+minus = hurang
+
+[classes]
+V = a e i o u ā ē ī ō ū á é í ó ú
+C = b c d f g h j k l m n ñ p q r s t v w x y z
+L = aː eː iː oː uː
+S = i̯ u̯ e̯ o̯
+N = a e i o u aː eː iː oː uː
+K = p b t d k ɡ m n ŋ ɲ l r s h f x ʃ w j ʔ z c ɟ t͡ʃ d͡ʒ mː nː ŋː ɲː pː tː cː kː sː lː rː
+
+[map]
+
+a > a
+e > ɛ
+é > ˈe
+è > ɛ
+i > i
+o > ɔ
+ó > ˈo
+u > u
+á > ˈa
+í > ˈi
+ú > ˈu
+ck > k
+b > b
+c > t͡ɕ
+d > d
+f > f
+g > ɡ
+h > h
+j > d͡ʑ
+k > k
+l > l
+m > m
+n > n
+n > ŋ / _k
+n > ɲ / _c | _j
+ng > ŋ
+ngg > ŋ ɡ
+ny > ɲ
+p > p
+q > k
+r > r
+s > s
+sy > ʃ
+t > t
+v > f
+w > w
+x > k s
+y > j
+z > z
+kh > x
+- > 0
+mb > bː
+mp > pː
+nd > dː
+nt > tː
+ngk > kː
+nk > kː
+ngg > ɡː
+ns > t s
+ngs > k s
+np > pː
+nb > bː
+ng > ŋ
+ngt > k t
+ngp > k p
+ngh > kː
+nh > kː
+mh > pː
+ph > pː
+th > tː
+kh > kː / [aeiou]_
+nj > d d͡ʑ
+bb > bː
+dd > dː
+gg > ɡː
+kk > kː
+ll > lː
+mm > mː
+nn > nː
+ngng > ŋː
+pp > pː
+rr > rː
+ss > sː
+tt > tː
+i > j / [aou]_#
+u > w / a_#
+ʼ > ʔ
+
+[stress]
+penult
+
+[clitics]
+ni di tu na do ma dohot
+
+[words]
+km kilomˈɛtɛr
+kg kˈilo
+
+[num]
+0: nolo
+1: sada
+2: dua
+3: tolu
+4: opat
+5: lima
+6: onom
+7: pitu
+8: walu
+9: sia
+10: sappulu[ >>]
+20: << pulu[ >>]
+100: saratus[ >>]
+200: << ratus[ >>]
+1000: saribu[ >>]
+2000: << ribu[ >>]
+1000000: sajuta[ >>]
+2000000: << juta[ >>]
+
+[symbols]
+% = persen
+& = dohot
++ = tamba
+€ = euro
+$ = dolar
+
+[letters]
+a = a
+b = be
+c = t͡ʃe
+d = de
+e = e
+f = ef
+g = ɡe
+h = ha
+i = i
+j = d͡ʒe
+k = ka
+l = el
+m = em
+n = en
+o = o
+p = pe
+q = ki
+r = er
+s = es
+t = te
+u = u
+v = fe
+w = we
+x = eks
+y = je
+z = zet

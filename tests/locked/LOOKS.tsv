@@ -57,3 +57,7 @@
 2026-12-22	ace_latn_broad words sha256%5==0	5fa2c591f29179ed70174cae29b67762ecc6a4251d6784792698628c2a80f36c	-	-	rule file ace: polyg2p broad acc 90.9% PER 2.9%; polyg2p lang acc 93.2% PER 2.4% (n 44)
 2026-12-22	iba_latn_broad words sha256%5==0	edabb8c1d8758f306c9c853df5834b627a3d1a3abc79a9965a5df02cffd7f2d9	-	-	rule file iba: polyg2p broad acc 45.9% PER 12.8%; polyg2p lang acc 84.4% PER 3.8% (n 122)
 2026-12-22	mak_latn_broad words sha256%5==0	b11679cfa5e1159a45440a5a072bf82a0ca40a391d06bae79541ef9f84ee91eb	-	-	rule file mak: polyg2p broad acc 96.1% PER 1.2%; polyg2p lang acc 99.3% PER 0.1% (n 152)
+2026-12-22	bench/austro/gold/wikt_bug_latn.tsv words sha256%5==0	7771044d80cd8288ba115ed4a4cf2055d69bf24c98110918512cf4246deead9c	-	-	rule file bug: polyg2p broad acc 75.0% PER 2.9%; polyg2p lang acc 75.0% PER 2.9% (n 4)
+2026-12-22	wikt_bjn words sha256%5==0	f91b2c964c7342691e1a802e253c138acb5db8a59da298505ac3c509b2f70a56	-	-	rule file bjn: polyg2p broad acc 75.0% PER 5.3%; polyg2p lang acc 75.0% PER 5.3% (n 4)
+2026-12-22	wikt_bbc words sha256%5==0	ef5fa0a294eeba0f813198250cbb82c4eda34c4a45c976d6775c942aa8b6a87e	-	-	rule file bbc: polyg2p broad acc 33.3% PER 18.8%; polyg2p lang acc 33.3% PER 18.8% (n 3)
+2026-12-22	wikt_nia words sha256%5==0	a1422ccda1dba76d11d83a7fc4b7572a329c915b379019f0a3e4cb600d8d8930	-	-	rule file nia: polyg2p broad acc 88.9% PER 2.9%; polyg2p lang acc 88.9% PER 2.9% (n 9)
