@@ -3,7 +3,10 @@
 // they are read short. The stops are plain p t k, c is [t͡s], h before a stop is preaspiration.
 // Stress: the last syllable but two; the last one in words of two syllables.
 // Sources: Wikipedia "Cree syllabics"; syllable values: the Unicode character names. Values of the Roman letters, stress
-// and number words written from general knowledge, no source opened; checked against the dev part of crk_latn_narrow.
+// written from general knowledge, no source opened; checked against the dev part of crk_latn_narrow.
+// Numbers: the Wiktionary number module and Chan's "Numeral Systems of the World's Languages" (Numeralbank copy),
+// "Plains Cree" (J. Okimâsis and A. Wolvengrey): ayiwâk before the unit, kêkâc "nearly" for 19, 29 … 99; hundreds and
+// thousands with the counting form nîswâw. From 1,000,000 on the digits are read.
 name = Plains Cree
 alias = cr cre cwd csw crm
 script = Latn
@@ -365,28 +368,28 @@ final
 16: nikotwâsosâp
 17: têpakohposâp
 18: ayinânêwosâp
-19: kêkâ-mitâtahtosâp
-20: nîstanaw[ >%teen>]
-30: nistomitanaw[ >%teen>]
-40: nêmitanaw[ >%teen>]
-50: niyânomitanaw[ >%teen>]
-60: nikotwâsomitanaw[ >%teen>]
-70: têpakohpomitanaw[ >%teen>]
-80: ayinânêmitanaw[ >%teen>]
-90: kêkâ-mitâtahtomitanaw[ >%teen>]
+19: kêkâ-nîsitanaw
+20: nîsitanaw[ ayiwâk >>]
+29: kêkâc nistomitanaw
+30: nistomitanaw[ ayiwâk >>]
+39: kêkâc nêwomitanaw
+40: nêwomitanaw[ ayiwâk >>]
+49: kêkâc niyânanomitanaw
+50: niyânanomitanaw[ ayiwâk >>]
+59: kêkâc nikotwâsomitanaw
+60: nikotwâsomitanaw[ ayiwâk >>]
+69: kêkâc têpakohpomitanaw
+70: têpakohpomitanaw[ ayiwâk >>]
+79: kêkâc ayinânêwomitanaw
+80: ayinânêwomitanaw[ ayiwâk >>]
+89: kêkâc kêkâ-mitâtahtomitanaw
+90: kêkâ-mitâtahtomitanaw[ ayiwâk >>]
+99: kêkâc mitâtahtomitanaw
 100: <%times< mitâtahtomitanaw[ ayiwâk >>]
 1000: <%times< kihci-mitâtahtomitanaw[ ayiwâk >>]
-1000000: <%times< kihci-kihci-mitâtahtomitanaw[ ayiwâk >>]
-%teen
-1: =%card=osâp
-2: nîsosâp
-3: nistosâp
-4: nêwosâp
-5: =%card=osâp
-6: nikotwâsosâp
-7: =%card=osâp
+1000000: =%none=
 %times
-1: 
+1:
 2: nîswâw
 3: nistwâw
 4: nêwâw

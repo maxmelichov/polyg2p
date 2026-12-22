@@ -4,10 +4,11 @@ Traditional spelling (c / qu, cu, hu, z, tz, h for the saltillo). Macrons are re
 
 Notation (`tools/collapse_nci.py`): vowel length is folded (the headwords have no macrons), and the voiceless allophones of l, w, n at the end of a syllable in the narrow lines.
 
-Numbers: the vigesimal count, from general knowledge (cempohualli 20, centzontli 400, cenxiquipilli 8000) to 1.1 million.
-
-Letter values and number words written from general knowledge, no source opened; checked against the dev part of nci_latn_broad and
+Letter values written from general knowledge, no source opened; checked against the dev part of nci_latn_broad and
 nci_latn_narrow.
+
+Numbers: the vigesimal count of the Wiktionary number module and the Wikipedia page "Classical Nahuatl grammar" (cempōhualli 20, centzontli
+400, cenxiquipilli 8000; on- / om- before a unit, īpan before a smaller group) to 3,199,999; larger numbers are read digit by digit.
 
 ## Scores
 

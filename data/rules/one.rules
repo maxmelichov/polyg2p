@@ -2,8 +2,10 @@
 // glottal stop, an underlined ending is whispered (read normally here). Mohawk (moh.rules) builds on this file.
 // t k kw ts are voiced before a vowel, j, w, n, l and voiceless elsewhere; s is voiced between vowels; th and sh are two
 // sounds, t / s + h.
-// Sources: Wikipedia "Oneida language". The accent is written; without it the last syllable but one is stressed. Numbers:
-// languagesandnumbers.com; thousands by the counting of nouns (tekanutó·tslake "two boxes"), from general knowledge.
+// Sources: Wikipedia "Oneida language". The accent is written; without it the last syllable but one is stressed.
+// Numbers: languagesandnumbers.com and Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Oneida"
+// (C. Abbott), to 2000; thousands by the counting of nouns (tekanutó·tslake "two boxes"); from 1,000,000 on the
+// digits are read.
 name = Oneida
 script = Latn
 status = unmeasured
@@ -114,8 +116,7 @@ initial
 1000: skanutó·tslat[ ok >>]
 2000: tekanutó·tslake[ ok >>]
 3000: << nikanutó·tslake[ ok >>]
-1000000: úskah million[ ok >>]
-2000000: << million[ ok >>]
+1000000: =%none=
 %teen
 1: úskah
 2: tékni

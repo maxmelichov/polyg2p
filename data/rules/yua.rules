@@ -1,10 +1,10 @@
 // Yucatec Maya in the 1984 / 2014 (INALI) alphabet: short vowel a, long low aa, long high áa, rearticulated (high)
 // a'a. Older letters (h, dz, tz, th, pp) are read as well.
 // Tones are Chao letters at the end of the syllable: high ˥ (áa, a'a), low ˩ (aa); short vowels carry none.
-// Sources: Wikipedia "Yucatec Maya language". Stress: the first long vowel, else the last
-// vowel. Numbers: the vigesimal school count, written from general knowledge (k'áal 20, bak 400, pik 8000); in daily
-// speech numbers
-// above four are mostly Spanish.
+// Sources: Wikipedia "Yucatec Maya language". Stress: the first long vowel, else the last vowel.
+// Numbers: the vigesimal count of the Wiktionary number module: 21 to 39 count towards the next twenty (jun tu
+// kaʼakʼáal 21), junbaakʼ 400, junpiik 8000, junkʼalab 160,000, to 3,199,999; larger numbers are read digit by digit.
+// In daily speech numbers above four are mostly Spanish.
 name = Yucatec Maya
 alias = yua-mx
 script = Latn
@@ -128,10 +128,159 @@ final
 17: uklajun
 18: waxaklajun
 19: bolonlajun
-20/20: << kʼáal[ yéetel >>]
-400/400: << bak[ yéetel >>]
-8000/8000: << pik[ yéetel >>]
-160000/160000: << kalab[ yéetel >>]
+20/20: junkʼáal
+21/20: >> tu kaʼakʼáal
+40/20: kaʼakʼáal
+41/20: >> tu óoxkʼáal
+60/20: óoxkʼáal
+61/20: >> tu kankʼáal
+80/20: kankʼáal
+81/20: >> tu joʼokʼáal
+100/20: joʼokʼáal
+101/20: >> tu wakkʼáal
+120/20: wakkʼáal
+121/20: >> tu ukkʼáal
+140/20: ukkʼáal
+141/20: >> tu waxakkʼáal
+160/20: waxakkʼáal
+161/20: >> tu bolonkʼáal
+180/20: bolonkʼáal
+181/20: >> tu lajunkʼáal
+200/20: lajunkʼáal
+201/20: >> tu bulukkʼáal
+220/20: bulukkʼáal
+221/20: >> tu lajkaʼakʼáal
+240/20: lajkaʼakʼáal
+241/20: >> tu óoxlajunkʼáal
+260/20: óoxlajunkʼáal
+261/20: >> tu kanlajunkʼáal
+280/20: kanlajunkʼáal
+281/20: >> tu joʼolajunkʼáal
+300/20: joʼolajunkʼáal
+301/20: >> tu waklajunkʼáal
+320/20: waklajunkʼáal
+321/20: >> tu uklajunkʼáal
+340/20: uklajunkʼáal
+341/20: >> tu waxaklajunkʼáal
+360/20: waxaklajunkʼáal
+361/20: >> tu bolonlajunkʼáal
+380/20: bolonlajunkʼáal
+381/20: >> tu junbaakʼ
+400/400: junbaakʼ
+401/400: >> tu kaʼabaakʼ
+800/400: kaʼabaakʼ
+801/400: >> tu óoxbaakʼ
+1200/400: óoxbaakʼ
+1201/400: >> tu kanbaakʼ
+1600/400: kanbaakʼ
+1601/400: >> tu joʼobaakʼ
+2000/400: joʼobaakʼ
+2001/400: >> tu wakbaakʼ
+2400/400: wakbaakʼ
+2401/400: >> tu ukbaakʼ
+2800/400: ukbaakʼ
+2801/400: >> tu waxakbaakʼ
+3200/400: waxakbaakʼ
+3201/400: >> tu bolonbaakʼ
+3600/400: bolonbaakʼ
+3601/400: >> tu lajunbaakʼ
+4000/400: lajunbaakʼ
+4001/400: >> tu bulukbaakʼ
+4400/400: bulukbaakʼ
+4401/400: >> tu lajkaʼabaakʼ
+4800/400: lajkaʼabaakʼ
+4801/400: >> tu óoxlajunbaakʼ
+5200/400: óoxlajunbaakʼ
+5201/400: >> tu kanlajunbaakʼ
+5600/400: kanlajunbaakʼ
+5601/400: >> tu joʼolajunbaakʼ
+6000/400: joʼolajunbaakʼ
+6001/400: >> tu waklajunbaakʼ
+6400/400: waklajunbaakʼ
+6401/400: >> tu uklajunbaakʼ
+6800/400: uklajunbaakʼ
+6801/400: >> tu waxaklajunbaakʼ
+7200/400: waxaklajunbaakʼ
+7201/400: >> tu bolonlajunbaakʼ
+7600/400: bolonlajunbaakʼ
+7601/400: >> tu junpiik
+8000/8000: junpiik
+8001/8000: >> tu kaʼapiik
+16000/8000: kaʼapiik
+16001/8000: >> tu óoxpiik
+24000/8000: óoxpiik
+24001/8000: >> tu kanpiik
+32000/8000: kanpiik
+32001/8000: >> tu joʼopiik
+40000/8000: joʼopiik
+40001/8000: >> tu wakpiik
+48000/8000: wakpiik
+48001/8000: >> tu ukpiik
+56000/8000: ukpiik
+56001/8000: >> tu waxakpiik
+64000/8000: waxakpiik
+64001/8000: >> tu bolonpiik
+72000/8000: bolonpiik
+72001/8000: >> tu lajunpiik
+80000/8000: lajunpiik
+80001/8000: >> tu bulukpiik
+88000/8000: bulukpiik
+88001/8000: >> tu lajkaʼapiik
+96000/8000: lajkaʼapiik
+96001/8000: >> tu óoxlajunpiik
+104000/8000: óoxlajunpiik
+104001/8000: >> tu kanlajunpiik
+112000/8000: kanlajunpiik
+112001/8000: >> tu joʼolajunpiik
+120000/8000: joʼolajunpiik
+120001/8000: >> tu waklajunpiik
+128000/8000: waklajunpiik
+128001/8000: >> tu uklajunpiik
+136000/8000: uklajunpiik
+136001/8000: >> tu waxaklajunpiik
+144000/8000: waxaklajunpiik
+144001/8000: >> tu bolonlajunpiik
+152000/8000: bolonlajunpiik
+152001/8000: >> tu junkʼalab
+160000/160000: junkʼalab
+160001/160000: >> tu kaʼakʼalab
+320000/160000: kaʼakʼalab
+320001/160000: >> tu óoxkʼalab
+480000/160000: óoxkʼalab
+480001/160000: >> tu kankʼalab
+640000/160000: kankʼalab
+640001/160000: >> tu joʼokʼalab
+800000/160000: joʼokʼalab
+800001/160000: >> tu wakkʼalab
+960000/160000: wakkʼalab
+960001/160000: >> tu ukkʼalab
+1120000/160000: ukkʼalab
+1120001/160000: >> tu waxakkʼalab
+1280000/160000: waxakkʼalab
+1280001/160000: >> tu bolonkʼalab
+1440000/160000: bolonkʼalab
+1440001/160000: >> tu lajunkʼalab
+1600000/160000: lajunkʼalab
+1600001/160000: >> tu bulukkʼalab
+1760000/160000: bulukkʼalab
+1760001/160000: >> tu lajkaʼakʼalab
+1920000/160000: lajkaʼakʼalab
+1920001/160000: >> tu óoxlajunkʼalab
+2080000/160000: óoxlajunkʼalab
+2080001/160000: >> tu kanlajunkʼalab
+2240000/160000: kanlajunkʼalab
+2240001/160000: >> tu joʼolajunkʼalab
+2400000/160000: joʼolajunkʼalab
+2400001/160000: >> tu waklajunkʼalab
+2560000/160000: waklajunkʼalab
+2560001/160000: >> tu uklajunkʼalab
+2720000/160000: uklajunkʼalab
+2720001/160000: >> tu waxaklajunkʼalab
+2880000/160000: waxaklajunkʼalab
+2880001/160000: >> tu bolonlajunkʼalab
+3040000/160000: bolonlajunkʼalab
+3040001/160000: >> tu junkʼiinchil
+3200000: =%none=
 
 [symbols]
 % = por ciento

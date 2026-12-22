@@ -6,7 +6,8 @@ Stress: light and heavy feet from the left, the head of the last foot (from gene
 
 Notation (`tools/collapse_mus.py`): pitch accents are dropped; the gold writes length only under the accent. o is ambiguous for length and quality in the spelling (about a third of the errors).
 
-Numbers to 999,999 (Loughridge & Hodge); zero is sēko "there is none" and is ours.
+Numbers to 999,999, checked to 2000 against Chan's "Numeral Systems of the World's Languages" (Numeralbank copy),
+"Muskogee (Creek)" (J. Martin); zero is sēko "there is none" and is ours.
 
 Sources: Wikipedia (Muscogee language), Omniglot number list.
 

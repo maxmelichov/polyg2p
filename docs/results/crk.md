@@ -4,10 +4,12 @@ y dialect, in SRO (circumflex or macron) and in Western Cree syllabics. p t k t�
 
 Notation (`tools/collapse_crk.py`): the automatic lengthening of stops after a short vowel is not written out.
 
-Numbers (nîstanaw pêyakosâp, nîswâw mitâtahtomitanaw) are written from general knowledge.
-
-Sources: Wikipedia (Cree syllabics). Values of the Roman letters and stress written from general knowledge, no source opened, checked
+Sources: Wikipedia (Cree syllabics). Values of the Roman letters and the stress are written from general knowledge, no source opened, checked
 against the dev part of crk_latn_narrow.
+
+Numbers: the Wiktionary number module and Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Plains Cree" (J. Okimâsis
+and A. Wolvengrey): ayiwâk before the unit, kêkâc "nearly" for 19, 29 … 99; hundreds and thousands with the counting form nîswâw. From
+1,000,000 on the digits are read.
 
 ## Scores
 

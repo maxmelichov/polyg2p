@@ -1,8 +1,11 @@
 // Classical Nahuatl in the usual spelling: macrons (ā ē ī ō) and h for the glottal stop are
 // read when they are written; texts without them give short vowels and no saltillo, because the spelling does not say.
-// Letter values and number words written from general knowledge, no source opened; checked against the dev part of
+// Letter values written from general knowledge, no source opened; checked against the dev part of
 // nci_latn_broad and nci_latn_narrow. Penultimate stress (the vocative -é is written with its accent). Numbers: the
 // vigesimal count.
+// Numbers: the vigesimal count of the Wiktionary number module and the Wikipedia page "Classical Nahuatl grammar"
+// (cempōhualli 20, centzontli 400, cenxiquipilli 8000; on- / om- before a unit, īpan before a smaller group) to
+// 3,199,999; larger numbers are read digit by digit.
 name = Classical Nahuatl
 alias = nah azc nah-classical
 script = Latn
@@ -109,55 +112,93 @@ initial
 16/5: caxtōlli >%on>
 20/20: cempōhualli[ >%on>]
 40/20: ōmpōhualli[ >%on>]
-60/20: ēpōhualli[ >%on>]
-80/20: nāuhpōhualli[ >%on>]
-100/20: mācuīlpōhualli[ ipan >>]
-120/20: chicuacempōhualli[ ipan >>]
-140/20: chicōmpōhualli[ ipan >>]
-160/20: chicuēpōhualli[ ipan >>]
-180/20: chiucnāuhpōhualli[ ipan >>]
-200/100: mahtlācpōhualli[ ipan >>]
-300/100: caxtōlpōhualli[ ipan >>]
-400/400: centzontli[ ipan >>]
-800/400: ōntzontli[ ipan >>]
-1200/400: ētzontli[ ipan >>]
-1600/400: nāuhtzontli[ ipan >>]
-2000/400: mācuīltzontli[ ipan >>]
-2400/400: chicuacentzontli[ ipan >>]
-2800/400: chicōntzontli[ ipan >>]
-3200/400: chicuētzontli[ ipan >>]
-3600/400: chiucnāuhtzontli[ ipan >>]
-4000/2000: mahtlāctzontli[ ipan >>]
-6000/2000: caxtōltzontli[ ipan >>]
-8000/8000: cenxiquipilli[ ipan >>]
-16000/8000: ōnxiquipilli[ ipan >>]
-24000/8000: ēxiquipilli[ ipan >>]
-32000/8000: nāuhxiquipilli[ ipan >>]
-40000/8000: mācuīlxiquipilli[ ipan >>]
-48000/8000: chicuacenxiquipilli[ ipan >>]
-56000/8000: chicōnxiquipilli[ ipan >>]
-64000/8000: chicuēxiquipilli[ ipan >>]
-72000/8000: chiucnāuhxiquipilli[ ipan >>]
-80000/40000: mahtlācxiquipilli[ ipan >>]
-120000/40000: caxtōlxiquipilli[ ipan >>]
-160000/160000: cempōhualxiquipilli[ ipan >>]
-320000/160000: ōmpōhualxiquipilli[ ipan >>]
-480000/160000: ēpōhualxiquipilli[ ipan >>]
-640000/160000: nāuhpōhualxiquipilli[ ipan >>]
-800000/160000: mācuīlpōhualxiquipilli[ ipan >>]
-960000/160000: chicuacempōhualxiquipilli[ ipan >>]
+60/20: ēxpōhualli[ >%on>]
+80/20: nāppōhualli[ >%on>]
+100/20: mācuīlpōhualli[ >%on>]
+120/20: chicuacempōhualli[ >%on>]
+140/20: chicōmpōhualli[ >%on>]
+160/20: chicuēxpōhualli[ >%on>]
+180/20: chiucnāppōhualli[ >%on>]
+200/20: mahtlācpōhualli[ >%on>]
+220/20: mahtlāctli oncempōhualli[ >%on>]
+240/20: mahtlāctli omōmpōhualli[ >%on>]
+260/20: mahtlāctli omēxpōhualli[ >%on>]
+280/20: mahtlāctli onnāppōhualli[ >%on>]
+300/20: caxtōlpōhualli[ >%on>]
+320/20: caxtōlli oncempōhualli[ >%on>]
+340/20: caxtōlli omōmpōhualli[ >%on>]
+360/20: caxtōlli omēxpōhualli[ >%on>]
+380/20: caxtōlli onnāppōhualli[ >%on>]
+400/400: centzontli[ īpan >>]
+800/400: ōntzontli[ īpan >>]
+1200/400: ētzontli[ īpan >>]
+1600/400: nāuhtzontli[ īpan >>]
+2000/400: mācuīltzontli[ īpan >>]
+2400/400: chicuacentzontli[ īpan >>]
+2800/400: chicōntzontli[ īpan >>]
+3200/400: chicuētzontli[ īpan >>]
+3600/400: chiucnāuhtzontli[ īpan >>]
+4000/400: mahtlāctzontli[ īpan >>]
+4400/400: mahtlāctli oncentzontli[ īpan >>]
+4800/400: mahtlāctli omōntzontli[ īpan >>]
+5200/400: mahtlāctli omētzontli[ īpan >>]
+5600/400: mahtlāctli onnāuhtzontli[ īpan >>]
+6000/400: caxtōltzontli[ īpan >>]
+6400/400: caxtōlli oncentzontli[ īpan >>]
+6800/400: caxtōlli omōntzontli[ īpan >>]
+7200/400: caxtōlli omētzontli[ īpan >>]
+7600/400: caxtōlli onnāuhtzontli[ īpan >>]
+8000/8000: cenxiquipilli[ īpan >>]
+16000/8000: ōnxiquipilli[ īpan >>]
+24000/8000: ēxiquipilli[ īpan >>]
+32000/8000: nāuhxiquipilli[ īpan >>]
+40000/8000: mācuīlxiquipilli[ īpan >>]
+48000/8000: chicuacenxiquipilli[ īpan >>]
+56000/8000: chicōnxiquipilli[ īpan >>]
+64000/8000: chicuēxiquipilli[ īpan >>]
+72000/8000: chiucnāuhxiquipilli[ īpan >>]
+80000/8000: mahtlācxiquipilli[ īpan >>]
+88000/8000: mahtlāctli oncenxiquipilli[ īpan >>]
+96000/8000: mahtlāctli omōnxiquipilli[ īpan >>]
+104000/8000: mahtlāctli omēxiquipilli[ īpan >>]
+112000/8000: mahtlāctli onnāuhxiquipilli[ īpan >>]
+120000/8000: caxtōlxiquipilli[ īpan >>]
+128000/8000: caxtōlli oncenxiquipilli[ īpan >>]
+136000/8000: caxtōlli omōnxiquipilli[ īpan >>]
+144000/8000: caxtōlli omēxiquipilli[ īpan >>]
+152000/8000: caxtōlli onnāuhxiquipilli[ īpan >>]
+160000/160000: cempōhualxiquipilli[ īpan >>]
+320000/160000: ōmpōhualxiquipilli[ īpan >>]
+480000/160000: ēxpōhualxiquipilli[ īpan >>]
+640000/160000: nāppōhualxiquipilli[ īpan >>]
+800000/160000: mācuīlpōhualxiquipilli[ īpan >>]
+960000/160000: chicuacempōhualxiquipilli[ īpan >>]
+1120000/160000: chicōmpōhualxiquipilli[ īpan >>]
+1280000/160000: chicuēxpōhualxiquipilli[ īpan >>]
+1440000/160000: chiucnāppōhualxiquipilli[ īpan >>]
+1600000/160000: mahtlācpōhualxiquipilli[ īpan >>]
+1760000/160000: mahtlāctli oncempōhualxiquipilli[ īpan >>]
+1920000/160000: mahtlāctli omōmpōhualxiquipilli[ īpan >>]
+2080000/160000: mahtlāctli omēxpōhualxiquipilli[ īpan >>]
+2240000/160000: mahtlāctli onnāppōhualxiquipilli[ īpan >>]
+2400000/160000: caxtōlpōhualxiquipilli[ īpan >>]
+2560000/160000: caxtōlli oncempōhualxiquipilli[ īpan >>]
+2720000/160000: caxtōlli omōmpōhualxiquipilli[ īpan >>]
+2880000/160000: caxtōlli omēxpōhualxiquipilli[ īpan >>]
+3040000/160000: caxtōlli onnāppōhualxiquipilli[ īpan >>]
+3200000: =%none=
 %on
 1: oncē
 2: omōme
 3: omēyi
 4: onnāhui
-5: onmācuīlli
+5: ommācuīlli
 6: onchicuacē
 7: onchicōme
 8: onchicuēyi
 9: onchiucnāhui
-10: onmahtlāctli
-11: onmahtlāctli >>
+10: ommahtlāctli
+11: ommahtlāctli >>
 15: oncaxtōlli
 16/5: oncaxtōlli >>
 

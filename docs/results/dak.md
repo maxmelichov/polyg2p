@@ -2,10 +2,13 @@
 
 Santee-Sisseton and Yankton; built on `lkt.rules`, also reads Riggs' spelling (ć ś ź ḣ ġ ƞ ḳ ṗ ṭ). d for Lakota l, no vowel in bd, hd.
 
-Notation: as for Lakota. Numbers: Lakota pattern with the Dakota 8 and 9; the word for a million is doubtful.
+Notation: as for Lakota.
 
 Letter values written from general knowledge on top of the Lakota file, no source on Dakota opened; checked against the dev part of
 dak_wikt. The test set is small (14 words).
+
+Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Dakota" (A. R. Taylor), and the Wiktionary number module:
+aké- in the teens, sáŋm in 21 to 99 and after hundreds. From 1,000,000 on the digits are read.
 
 ## Scores
 

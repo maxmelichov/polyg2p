@@ -2,8 +2,10 @@
 // (voiced) and p t k ch s sh the fortis row. A vowel before nh, and before n + s, z, sh, zh, y, is nasal.
 // Stress: feet from the left (weak + strong; long vowels and the last vowel are always strong); every strong vowel has at
 // least secondary stress, the strong vowel of the third foot from the end the primary one (irregular words exist).
-// Sources: Wikipedia "Ojibwe phonology", "Ojibwe language". Numbers: the Southwestern forms (midaaswi ashi-bezhig 11),
-// written from general knowledge.
+// Sources: Wikipedia "Ojibwe phonology", "Ojibwe language".
+// Numbers: Wikipedia "Ojibwe grammar", section Counting, the Wiktionary number module and Chan's "Numeral Systems of
+// the World's Languages" (Numeralbank copy), "Ottawa" and "Northwestern Ojibwa"; ashi before the unit; from 11,000 on
+// X daso-midaaswaak as in midaaswaak daso-midaaswaak 10⁶ of the module.
 name = Ojibwe
 alias = oji ojg ciw ojw ojs ojb otw
 script = Latn
@@ -133,7 +135,7 @@ none
 900: zhaangaswaak[ >%ashi>]
 1000: midaaswaak[ >%ashi>]
 2000: <%times< midaaswaak[ >%ashi>]
-1000000: <%times< midaaswaak midaaswaak[ >%ashi>]
+11000/1000: <%card< daso-midaaswaak[ >%ashi>]
 %ashi
 1: ashi =%card=
 %times
@@ -147,7 +149,6 @@ none
 8: ishwaaching
 9: zhaangaching
 10: midaaching
-11: =%card= daching
 
 [symbols]
 & = miinawaa
