@@ -1,10 +1,10 @@
 """data/num_gender.tsv: which form of 2, 3, 4 ... a counted noun takes (src/slavic_num.rs), as a decision list over endings.
 
 usage: num_gender.py pl sgjp.tab.gz --text sentences ... > part.tsv
-       num_gender.py uk stress.trie tags.py uk.tsv --text ...   |   num_gender.py be|cs|sk --text ...
+       num_gender.py uk|be|cs|sk --text sentences ...
 
-pl: SGJP (BSD-2-Clause), http://sgjp.pl. uk: the word list of lang-uk/ukrainian-word-stress (MIT). be cs sk: the forms of the
-same stem in the text (Tatoeba CC BY, Common Voice sentences CC0). Then `sort` the parts into one file.
+pl: SGJP (BSD-2-Clause), http://sgjp.pl. uk be cs sk: the forms of the same stem in the text (Tatoeba CC BY, Common Voice
+sentences CC0). Then `sort` the parts into one file.
 Classes: f = feminine nominative plural (дві, dwie), p = masculine personal nominative plural (dwaj), q = masculine personal
 genitive / accusative plural (dwóch, pięciu), - = the rest. A longer ending is listed only where it changes the class.
 Words of --text (Tatoeba) weigh more than words that are only in the dictionary.
@@ -24,7 +24,7 @@ PARADIGM = {
 }
 
 
-def paradigm(lang, text, trie=None, tags=None, words=None):
+def paradigm(lang, text):
     """gender of the plural forms from the other forms of the same stem: книжки is feminine because книжкою is a word"""
     pl_, fem, masc, two_f, two_m = PARADIGM[lang]
     voc, pair = collections.Counter(), collections.Counter()
@@ -42,32 +42,16 @@ def paradigm(lang, text, trie=None, tags=None, words=None):
                 if len(b) > 4 and b.endswith(ADJ[lang]):
                     if a in two_f: pair[c] += 1
                     if a in two_m: pair[c] -= 1
-    known = None
-    if trie:
-        from uk_build_lex import Trie
-
-        known = Trie(trie, tags)
     out = {}
-    if words:  # the whole word list, with little weight
-        for l in open(words, encoding="utf8"):
-            w = l.split("\t")[0]
-            if w.endswith(pl_) and "-" not in w and w not in voc:
-                voc[w] = 0
     for w, n in list(voc.items()):
         e = next((e for e in sorted(pl_, key=len, reverse=True) if w.endswith(e)), None)
-        if e is None or len(w) < 3 or (n < 2 and not known):
+        if e is None or len(w) < 3 or n < 2:
             continue
         st = w[: -len(e)]
-        if known:
-            has = lambda x: known.t.get(x) is not None
-            if (e != "и" and (has(st + "им") or has(st + "ім"))) or has(st + "ла") or has(st[:-1] + "ла") or st.endswith("т") and has(st + "ь"):
-                if not pair[w]:
-                    continue  # an adjective or a verb
-            f, m = any(has(st + x) for x in fem[:3]), any(has(st + x) for x in masc[:5])
-            v = 1.0 * f - 1.0 * m if f or m else (0.7 if known.t.get(st + "ь") or known.t.get(st) else 0)
-        else:
-            f, m = sum(math.log1p(voc[st + x]) for x in fem), sum(math.log1p(voc[st + x]) for x in masc)
-            v = (f - m) / (f + m + 1)
+        if lang == "uk" and e != "и" and voc[st + "ого"] and not pair[w]:
+            continue  # an adjective
+        f, m = sum(math.log1p(voc[st + x]) for x in fem), sum(math.log1p(voc[st + x]) for x in masc)
+        v = (f - m) / (f + m + 1)
         if (lang == "be" and len(w) > 6 and w.endswith("сці")) or (lang == "uk" and len(w) > 5 and w.endswith("сті")):
             v = 1.0  # -сць, -сть
         v += 1.5 * max(-2, min(2, pair[w]))
@@ -120,7 +104,7 @@ def main():
             if "-" in cs and re.search("(metr|herc|amper|wolt|wat|dżul|decybel|promil)(y|e|i|ów)$", w):
                 forms[w] = ({"-"}, 20.0, max(n, 5))
     else:
-        forms = paradigm(a.lang, a.text, *a.src)
+        forms = paradigm(a.lang, a.text)
     for w, (cs, x, n) in forms.items():
         freq[w] = n
         c = next(x for x in "qpf-" if x in cs)
