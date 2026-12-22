@@ -37,3 +37,4 @@
 2026-12-22	div_thaa_broad words sha256%5==0	2d9f228c724585f3205c04cb841d9f1ab936e11699ca8a0f9f0a1f1ba0b9335c	-	-	rule file dv: polyg2p broad acc 57.9% PER 13.7%; polyg2p lang acc 97.6% PER 1.0% (n 328)
 2026-12-22	wikt_mai words sha256%5==0	5ea7840fd1c71e6e0da6715772f4beed4a081fb6d680f63a23b50625591bd5eb	-	-	rule file mai: polyg2p broad acc 46.5% PER 17.0%; polyg2p lang acc 58.1% PER 14.2% (n 43)
 2026-12-22	syl_sylo_broad words sha256%5==0	3350d139c0c03d3b1602e4aab2ef7ad53277facac046b932d24407275117ba3e	-	-	rule file syl: polyg2p broad acc 65.3% PER 17.3%; polyg2p lang acc 84.7% PER 5.4% (n 72)
+2026-12-22	kru_deva_narrow words sha256%5==0	c61c5dffe7731a02b64be18eeb0a6b6d95e81a2c394d01e318fde430be2fe105	-	-	rule file kru: polyg2p broad acc 75.7% PER 11.1%; polyg2p lang acc 91.9% PER 1.8% (n 37)
