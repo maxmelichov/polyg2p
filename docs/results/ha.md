@@ -32,3 +32,8 @@ vowel gets `ʔ`; `ai au` stay two letters. `cardinal` writes `goma sha ɗaya`, `
 
 A leading ASCII apostrophe (`'yar`, `'ya`) is dropped by the shared tokenizer before the word reaches the module (it only
 keeps it for short clitics), so write `ƴar` / `ƴa`. Inside a word the apostrophe is read (`na'ibi` `naʔibi`).
+
+## 2026-12-22
+
+No letter rule changed: 99.1% before and after on the WikiPron development words. Clock times, `-5`, `5–10 kg`, thousands and units (`5 km`, `120 km/h`) are read; so are `Alh. Mal. Dr. Prof. d.s.`.
+Tone and vowel length are still not written: the only lists that have them are CC BY-SA.

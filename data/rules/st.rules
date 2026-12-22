@@ -1,0 +1,188 @@
+// Southern Sotho (Sesotho), South African orthography; the Lesotho spelling (li, oa, ea, ch, kh, ts') is not read.
+// Source: Wikipedia "Sotho phonology".
+// Not in the spelling: tone, and the height of e and o (e is [ɪ e ɛ], o is [ʊ o ɔ]); one value each is written, ɛ ɔ.
+name = Southern Sotho
+alias = sot st-za st-ls
+script = Latn
+decimal = ntlha
+minus = ho tlosa
+range = ho isa ho
+thousands = ,
+unit_first = yes
+
+[classes]
+V = a e i o u ê ô
+C = b d f g h j k l m n p r s š t v w y z c q x
+
+[map]
+a > a
+e > ɛ
+i > i
+o > ɔ
+u > u
+// the circumflex of schoolbooks marks the open vowels
+ê > ɛ
+ô > ɔ
+b > b
+bj > bʒ
+d > d
+f > f
+fj > fʃ
+g > x
+h > ɦ
+hl > ɬ
+j > d͡ʒ
+k > kʼ
+kg > kx
+kh > kʰ
+l > l
+m > m
+n > n
+ng > ŋ
+ny > ɲ
+p > pʼ
+ph > pʰ
+pj > pʃʼ
+psh > psʰ
+pjh > pʃʰ
+q > ǃ
+qh > ǃʰ
+r > r
+s > s
+sh > ʃ
+t > tʼ
+th > tʰ
+tj > t͡ʃʼ
+tjh > t͡ʃʰ
+tl > tɬʼ
+tlh > tɬʰ
+ts > t͡sʼ
+tsh > t͡sʰ
+v > v
+w > w
+y > j
+// the final y of names
+y > i / {C}_# | {C}_{C}
+ny > ni / _#
+z > z
+// c is a click only in ideophones; in running text it comes from names and loans
+c > kʼ
+c > s / _[eiy]
+ch > t͡ʃʰ
+ck > kʼ
+x > ǁ
+// a nasal before a consonant is a syllable of its own and takes its place; so is the final ng
+m > m̩ / _{C}
+n > ŋ̩ / _g | _k | _ng | _q
+n > n̩ / _{C}
+ng > ŋ̩ / _#
+n > n / _w
+m > m / _w
+l > l̩ / _l
+r > r̩ / _r
+
+[stress]
+mono = no
+penult
+
+[num]
+%spellout
+0: noto
+1: nngwe
+2: pedi
+3: tharo
+4: nne
+5: hlano
+6: tshelela
+7: supa
+8: robedi
+9: robong
+10: leshome
+11: leshome le >%me>
+20: mashome a <%a<[ a >%me>]
+100: lekgolo[ le >>]
+200: makgolo a <%a<[ le >>]
+1000: sekete[ le >>]
+2000: dikete tse <%tse<[ le >>]
+1000000: milione[ le >>]
+2000000: dimilione tse <%tse<[ le >>]
+1000000000: bilione[ le >>]
+2000000000: dibilione tse <%tse<[ le >>]
+%me
+1: motso o mong
+2: metso e mmedi
+3: metso e meraro
+4: metso e mene
+5: metso e mehlano
+6: metso e tsheletseng
+7: metso e supileng
+8: metso e robedi
+9: metso e robong
+%a
+1: mong
+2: mabedi
+3: mararo
+4: mane
+5: mahlano
+6: tsheletseng
+7: supileng
+8: robedi
+9: robong
+%tse
+0: =%spellout=
+6: tsheletseng
+7: supileng
+8: =%spellout=
+
+[symbols]
+% = diphesente
+$ = didolara
+€ = diuro
+£ = diponto
+& = le
++ = ho eketsa
+° = dikgato
+= = e lekana le
+
+[abbrev]
+mof = mofumahadi
+ntate = ntate
+ngk = ngaka
+dr = ngaka
+jj = jwalo jwalo
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt
+
+[units]
+km = dikilomitara
+m = dimitara
+cm = disenthimitara
+mm = dimilimitara
+kg = dikilograma
+km/h = dikilomitara ka hora

@@ -129,6 +129,11 @@ pub fn abbrev(lang: Lang, key: &str) -> Option<&'static str> {
             ("руб", "рублей"), ("коп", "копеек"), ("т.н", "так называемый"), ("напр", "например"), ("проф", "профессор"),
             ("акад", "академик"), ("т.ч", "том числе"), ("рис", "рисунок"), ("табл", "таблица"), ("обл", "область"),
         ],
+        Lang::Sw => crate::sw::ABBREV,
+        Lang::Ha => crate::ha::ABBREV,
+        Lang::Zu => crate::zu::ABBREV,
+        Lang::Xh => crate::xh::ABBREV,
+        Lang::Om => crate::om::ABBREV,
         _ => return None,
     };
     table.iter().find(|(k, _)| *k == key).map(|(_, v)| *v)
@@ -149,6 +154,7 @@ pub fn is_title(lang: Lang, key: &str) -> bool {
         Lang::Nl => matches!(key, "dhr" | "mevr" | "dr" | "prof"),
         Lang::Tr => matches!(key, "dr" | "prof" | "doç" | "cad"),
         Lang::Ru => matches!(key, "ул" | "проф" | "акад" | "обл"),
+        Lang::Sw | Lang::Ha | Lang::Zu | Lang::Xh | Lang::Om => title_like(lang, key),
         _ => false,
     }
 }
@@ -457,6 +463,8 @@ fn title_like(lang: Lang, key: &str) -> bool {
         Lang::Id => matches!(key, "jl" | "jln" | "bpk" | "sdr" | "ir" | "drs" | "prof"),
         Lang::Nl => matches!(key, "dhr" | "mevr" | "dr" | "prof" | "mw"),
         Lang::Tr => matches!(key, "dr" | "prof" | "doç" | "cad" | "yrd" | "uzm" | "av"),
+        // every one-part abbreviation of these tables but the "and so on" ones is a title or stands before its word
+        Lang::Sw | Lang::Ha | Lang::Zu | Lang::Xh | Lang::Om => !matches!(key, "nk" | "sh" | "njl" | "njll" | "kkf") && !key.contains('.'),
         _ => false,
     }
 }

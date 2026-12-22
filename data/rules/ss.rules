@@ -1,0 +1,204 @@
+// Swati (siSwati), standard orthography.
+// Source: Wikipedia "Swazi language" (orthography table).
+// Not in the spelling: tone and breathy voice (all voiced obstruents are depressors). e and o are written ɛ ɔ.
+name = Swati
+alias = ssw ss-za ss-sz swazi
+script = Latn
+decimal = liphuzu
+minus = susa
+range = kuya ku
+thousands = ,
+unit_first = yes
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+// not after m: labials and glides
+NL = c d g h j k l n q r s t x z
+
+[map]
+a > a
+e > ɛ
+i > i
+o > ɔ
+u > u
+b > ɓ
+b > b / m_
+bh > b
+c > ǀ
+ch > ǀʰ
+d > d
+dl > ɮ
+dz > d͡z
+f > f
+g > ɡ
+gc > ɡǀ
+h > h
+hh > ɦ
+hl > ɬ
+j > d͡ʒ
+k > k
+kh > kʰ
+kl > kɬ
+l > l
+m > m
+n > n
+nc > ŋǀ
+nch > ŋǀʰ
+ngc > ŋɡǀ
+ng > ŋ
+nk > ŋk
+nkh > ŋkʰ
+ny > ɲ
+p > pʼ
+ph > pʰ
+q > ǃ
+qh > ǃʰ
+gq > ɡǃ
+nq > ŋǃ
+ngq > ŋɡǃ
+r > r
+s > s
+sh > ʃ
+t > tʼ
+tf > tɸ
+dv > dβ
+th > tʰ
+tj > t͡ʃʼ
+ts > t͡s
+tsh > t͡ʃʰ
+v > v
+w > w
+x > ǁ
+y > j
+// the final y of names
+y > i / {C}_# | {C}_{C}
+ny > ni / _#
+z > z
+zh > ʒ
+m > m̩ / _{NL}
+
+[stress]
+mono = no
+penult
+
+[num]
+%spellout
+0: licandza
+1: kunye
+2: kubili
+3: kutsatfu
+4: kune
+5: sihlanu
+6: sitfupha
+7: sikhombisa
+8: siphohlongo
+9: yimfica
+10: lishumi[ >%na>]
+20: emashumi <%la<[ >%na>]
+100: likhulu[ >%ne>]
+200: emakhulu <%la<[ >%ne>]
+1000: inkhulungwane[ >%ne>]
+2000: tinkhulungwane <%le<[ >%ne>]
+10000/1000: tinkhulungwane <%lge<[ >%ne>]
+1000000: sigidzi[ >%ne>]
+2000000: tigidzi <%le<[ >%ne>]
+10000000/1000000: tigidzi <%lge<[ >%ne>]
+%na
+1: nakunye
+2: nakubili
+3: nakutsatfu
+4: nakune
+5: nesihlanu
+6: nesitfupha
+7: nesikhombisa
+8: nesiphohlongo
+9: nemfica
+%ne
+1: =%na=
+10: nelishumi[ >%na>]
+20: nemashumi <%la<[ >%na>]
+100: nelikhulu[ >%ne>]
+200: nemakhulu <%la<[ >%ne>]
+1000: nenkhulungwane[ >%ne>]
+2000: netinkhulungwane <%le<[ >%ne>]
+10000/1000: netinkhulungwane <%lge<[ >%ne>]
+%lge
+1: =%le=
+10: letilishumi[ >%na>]
+20: letingemashumi <%la<[ >%na>]
+100: letilikhulu[ >%ne>]
+200: letingemakhulu <%la<[ >%ne>]
+%la
+1: linye
+2: lamabili
+3: lamatsatfu
+4: lamane
+5: lasihlanu
+6: lasitfupha
+7: lasikhombisa
+8: lasiphohlongo
+9: layimfica
+%le
+1: yinye
+2: letimbili
+3: letintsatfu
+4: letine
+5: letisihlanu
+6: letisitfupha
+7: letisikhombisa
+8: letisiphohlongo
+9: letiyimfica
+
+[symbols]
+% = emaphesenti
+$ = emadola
+€ = emayuro
+£ = emaphawondi
+& = ne
++ = kuhlanganisa
+° = emadigri
+= = kulingana
+
+[abbrev]
+mnu = mnumzane
+nkkt = nkosikati
+dkt = dokotela
+dr = dokotela
+njll = njalo njalo
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt
+
+[units]
+km = emakhilomitha
+m = emamitha
+cm = emasentimitha
+mm = emamilimitha
+kg = emakhilogremu
+km/h = emakhilomitha nge awa

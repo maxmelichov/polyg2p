@@ -48,7 +48,7 @@ pub fn unit_first(l: Lang) -> bool {
     if let Some(e) = l.rule_file() {
         return e.rules().unit_first;
     }
-    matches!(l.base(), Lang::Sw | Lang::Ha | Lang::Om)
+    matches!(l.base(), Lang::Sw | Lang::Ha | Lang::Om | Lang::Zu | Lang::Xh | Lang::Rw | Lang::Sn)
 }
 
 /// Form 0 after `1`, form 1 after every other number (decimals included).

@@ -1,0 +1,208 @@
+// Malagasy (standard, based on Merina).
+// Source: Wikipedia "Malagasy language" (phonology, stress).
+// Final unstressed i u a are weakly voiced or whispered in speech; they are written
+// as full vowels. ao, ai may contract to [o e] in fast speech; the careful form is written.
+name = Malagasy
+alias = mlg plt mg-mg
+script = Latn
+gold = wikt_mg
+decimal = faingo
+minus = miiba
+range = hatramin'ny
+
+[classes]
+V = a e i o u y à è ì ò ù ỳ â ê î ô á é í ó ú
+C = b c d f g h j k l m n p r s t v w z
+
+[pre]
+// amin'ny, an'ny: one n
+n'n > n
+n’n > n
+
+[map]
+a > a
+e > e
+i > i
+y > i
+o > u
+u > u
+ô > o
+// a written accent is the stress
+[àá] > ˈa
+[èé] > ˈe
+[ìí] > ˈi
+ỳ > ˈi
+[òó] > ˈu
+[ùú] > ˈu
+â > a
+ê > e
+î > i
+b > b
+c > k
+c > s / _[eiyéè]
+ç > s
+ch > ʃ
+d > d
+dr > ɖ͡ʐ
+f > f
+g > ɡ
+h > h
+j > d͡z
+k > k
+l > l
+m > m
+n > n
+n > ŋ / _[gk]
+n̈ > ŋ
+ñ > ŋ
+nn > n
+p > p
+ph > f
+q > k
+qu > k
+r > r
+rr > r
+s > s
+ss > s
+sh > ʃ
+t > t
+tr > ʈ͡ʂ
+ts > t͡s
+v > v
+w > w
+x > ks
+z > z
+
+[post]
+// a nasal before a retroflex affricate is retroflex too
+n > ɳ / _(ʈ͡ʂ|ɖ͡ʐ)
+
+[stress]
+mono = no
+// the weak endings -ka -tra -na do not count, a word in -e is stressed on it
+-1 e / _#
+-3 / _{*}+(k|ʈ͡ʂ|n)a#
+penult
+
+[words]
+// three-syllable words in -ka that are not weak roots
+isika isˈika
+antsika ant͡sˈika
+alika alˈika
+
+[clitics]
+ny sy i no fa ho ka na dia an ao eo
+
+[num]
+%mg
+// units before tens: 21 is iraika amby roapolo
+0: aotra
+1: iray
+2: roa
+3: telo
+4: efatra
+5: dimy
+6: enina
+7: fito
+8: valo
+9: sivy
+10: folo
+11: >%unit> ambin'ny folo
+20: roapolo
+21: >%unit> amby roapolo
+30: telopolo
+31: >%unit> amby telopolo
+40: efapolo
+41: >%unit> amby efapolo
+50: dimampolo
+51: >%unit> amby dimampolo
+60: enimpolo
+61: >%unit> amby enimpolo
+70: fitopolo
+71: >%unit> amby fitopolo
+80: valopolo
+81: >%unit> amby valopolo
+90: sivifolo
+91: >%unit> amby sivifolo
+100: zato
+101: >%unit> amby zato
+200: roanjato
+201: >%unit> sy roanjato
+300: telonjato
+301: >%unit> sy telonjato
+400: efajato
+401: >%unit> sy efajato
+500: dimanjato
+501: >%unit> sy dimanjato
+600: eninjato
+601: >%unit> sy eninjato
+700: fitonjato
+701: >%unit> sy fitonjato
+800: valonjato
+801: >%unit> sy valonjato
+900: sivinjato
+901: >%unit> sy sivinjato
+1000: arivo
+1001: >%unit> sy arivo
+2000: [>> sy ]<< arivo
+10000: [>> sy ]<< alina
+100000: [>> sy ]<< hetsy
+1000000: [>> sy ]<< tapitrisa
+1000000000: [>> sy ]<< lavitrisa
+%unit
+1: iraika
+2: =%mg=
+
+[symbols]
+% = isan-jato
+$ = dolara
+€ = eoro
+£ = livra
+& = sy
++ = ampiana
+° = degre
+= = mitovy amin'ny
+
+[abbrev]
+dr = dokotera
+sns = sy ny sisa
+atoa = andriamatoa
+rtoa = ramatoa
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = e
+f = ɛf
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd
+
+[units]
+km = kilaometatra
+m = metatra
+cm = santimetatra
+mm = milimetatra
+kg = kilao
+g = grama
+l = litatra
+km/h = kilaometatra isan'ora

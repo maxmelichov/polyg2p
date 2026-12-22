@@ -107,4 +107,4 @@ of the remainder is deliberate (see below).
 
 
 Note (2026-10-29): the voiceless ř is written `r̝̥` (U+0325, ring below). espeak-ng
-uses U+030A (ring above), which is outside BlueTTS's vocabulary and would be PAD.
+uses U+030A (ring above), which is outside the espeak phoneme vocabulary (src/fold.rs).

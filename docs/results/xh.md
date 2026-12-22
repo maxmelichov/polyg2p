@@ -19,7 +19,7 @@ sides) are folded.
 |---|---|---|
 | whole gold (874 words, uniform) | 98.6% | 0.3% |
 
-**In-sample**: the rules were fitted while reading this gold, the only Xhosa reference used; no held-out set. The misses
+**In-sample**: the rules were fitted while reading this gold; the NCHLT words below are an independent reference. The misses
 are gold variants (`inja` `indʒa`, `ipalamente` with `d`, `imhemhe`, `utyuthu` with `p`) and `ingxabela` where the gold has `ǃ`
 for `x`.
 
@@ -30,3 +30,15 @@ for `x`.
 `nj` `ɲdʒ`; `ng'` `ŋ`.
 
 Known limitation: the thousands multiplier and the added part are both joined with the same word, so 10 001 and 11 000 are read identically. The language has no separate standard spoken form that the module could use, so none is invented.
+
+## 2026-12-22: NCHLT-inlang
+
+The same dictionary and scoring as for Zulu ([zu.md](zu.md)), `tools/africa_eval.py xh`.
+
+| set | before | after |
+|---|---|---|
+| dev, 11,976 words | 94.65%, PER 0.60% | 99.16%, PER 0.09% |
+| test, 3,024 words, scored once | 94.31%, PER 0.64% | 98.97%, PER 0.12% |
+
+541 dev words gained, none lost: `tsh` is aspirated `tʃʰ` (`utshaba`) except after `n`, and a doubled vowel (`iibhodi`) is one long
+vowel, not two syllables. WikiPron development words: 98.6% before, 98.7% after. Clock times, `-5`, `5–10 kg`, thousands and units (`5 km`, `120 km/h`) are read; so are `Mnu. Nksz. Gq. Njing. njl.`.

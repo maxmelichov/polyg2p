@@ -192,7 +192,9 @@ pub fn word(lw: &str) -> String {
     ph.concat()
 }
 
-/// The punctuation pass before the shared tokenizer: Amharic's ([`am::marks`]). Digits and the symbols
+static ABBR: std::sync::OnceLock<Vec<(Vec<char>, String)>> = std::sync::OnceLock::new();
+
+/// The punctuation pass before the shared tokenizer: Amharic's ([`am::marks`]) with Tigrinya's own abbreviations. Digits and the symbols
 /// [`symbol`] names stay for the shared number code; other symbols are word boundaries. An unassigned code point
 /// inside the Ethiopic blocks is dropped without splitting the word, as every other letter [`fidel`] does not read.
 pub fn marks(text: &str) -> String {
@@ -213,7 +215,7 @@ pub fn marks(text: &str) -> String {
     // dots that group thousands: two or more (1.250.000), or one before 000 (5.000); 3.141 stays a decimal
     let num = dot_thousands(&num);
     let kept: String = num.chars().filter(|&c| c.is_alphabetic() || !matches!(c as u32, 0x1200..=0x135A | 0x1380..=0x138F | 0x2D80..=0x2DDF | 0xAB01..=0xAB2E)).collect();
-    am::marks_plain(&kept).chars().map(|c| if matches!(c, '₪' | '¥' | '₽' | '&' | '+' | '@' | '=') { ' ' } else { c }).collect()
+    am::marks_abbr(&kept, ABBR.get_or_init(|| am::parse_abbr(include_str!("ti_abbr.tsv")))).chars().map(|c| if matches!(c, '₪' | '¥' | '₽' | '&' | '+' | '@' | '=') { ' ' } else { c }).collect()
 }
 
 /// `5.000` and `1.250.000` with the dots removed. The decimal point of Tigrinya text is the dot and its

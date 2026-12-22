@@ -3,7 +3,8 @@
 //! * a doubled vowel is long (`aa` `aː`), a doubled consonant is long (`kk` `kː`, as espeak writes it); a
 //!   doubled digraph (`chch`, `shsh`, `dhdh`, `nyny`, `phph`) is long too;
 //! * the ejectives `x q c ph` -> `tʼ kʼ tʃʼ pʼ`; `ch sh ny j` -> `tʃ ʃ ɲ dʒ`; `dh` -> `ɗ` (the implosive/retroflex
-//!   stop, `ᶑ` is not in the shared vocabulary; espeak writes `ð`); `'` (hudhaa) -> `ʔ` between vowels;
+//!   stop, `ᶑ` is not in the shared vocabulary; espeak writes `ð`); `'` (hudhaa) -> `ʔ` before a vowel, after a vowel
+//!   (`ba'aa`) or a consonant (`baay'isuu`); a digraph is also doubled by its first letter (`qopphaa'uu` `pʼː`);
 //!   `y` -> `j`; `g` -> `ɡ`; `r` stays `r`;
 //! * stress: `ˈ` on the vowel of the penultimate syllable, or the last one when it is long and the penult short (espeak's
 //!   positions), none on a one-syllable word.
@@ -22,7 +23,17 @@ fn is_v(c: char) -> bool {
     matches!(c, 'a' | 'e' | 'i' | 'o' | 'u')
 }
 
+/// Abbreviations written without a period too (`ykn` "or").
+pub const ABBREV: &[(&str, &str)] = &[
+    ("ykn", "yookiin"), ("kkf", "kan kana fakkaatan"), ("k.k.f", "kan kana fakkaatan"), ("fkn", "fakkeenyaaf"), ("dr", "doktar"), ("lakk", "lakkoofsa"),
+    ("dh.k.d", "dhaloota kiristoos dura"), ("dh.k.b", "dhaloota kiristoos booda"),
+];
+
 pub fn word(w: &str) -> String {
+    if matches!(w, "ykn" | "kkf" | "fkn") {
+        let full = ABBREV.iter().find(|(k, _)| *k == w).map_or("", |(_, v)| v);
+        return full.split(' ').map(word).collect::<Vec<_>>().join(" ");
+    }
     if w.contains('-') && w.chars().any(char::is_alphabetic) {
         return w.split('-').map(word).filter(|p| !p.is_empty()).collect::<Vec<_>>().join(" ");
     }
@@ -36,6 +47,13 @@ pub fn word(w: &str) -> String {
         let c = cs[i];
         let a = at(i + 1);
         let (ph, adv): (&str, usize) = match c {
+            // pph, ddh, cch, ssh, nny: the digraph doubled by its first letter
+            'p' | 'd' | 'c' | 's' | 'n' if a == c && at(i + 2) == if c == 'n' { 'y' } else { 'h' } => {
+                let s = match c { 'p' => "pʼː", 'd' => "ɗː", 'c' => "tʃː", 's' => "ʃː", _ => "ɲː" };
+                u.push((s.to_string(), false));
+                i += 3;
+                continue;
+            }
             'a' | 'e' | 'i' | 'o' | 'u' => {
                 let s = c.to_string();
                 if a == c {
@@ -59,7 +77,7 @@ pub fn word(w: &str) -> String {
             'y' => ("j", 1),
             'g' => ("ɡ", 1),
             '\'' => {
-                if i > 0 && i + 1 < n && is_v(cs[i - 1]) && is_v(a) {
+                if i > 0 && cs[i - 1] != '\'' && is_v(a) {
                     ("ʔ", 1)
                 } else {
                     ("", 1)
@@ -229,6 +247,10 @@ mod tests {
             assert_eq!(word(w), p, "{w}");
         }
         assert_eq!(word("ba'aa"), "baʔˈaː");
+        assert_eq!(word("cir'achaa"), "tʃʼirʔatʃˈaː");
+        assert_eq!(word("baay'isuu"), "baːjʔisˈuː");
+        assert_eq!(word("qopphaa'uu"), "kʼopʼːˈaːʔuː");
+        assert_eq!(word("ykn"), word("yookiin"));
     }
 
     #[test]

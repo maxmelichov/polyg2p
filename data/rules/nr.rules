@@ -1,0 +1,213 @@
+// Southern Ndebele (isiNdebele of South Africa), standard orthography.
+// Source: Wikipedia "Southern Ndebele language". Not in the spelling: tone and breathy voice. e and o are written ɛ ɔ.
+name = Southern Ndebele
+alias = nbl nr-za
+script = Latn
+decimal = iphoyinti
+minus = susa
+range = ukuya ku
+thousands = ,
+unit_first = yes
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+// not after m: labials and glides
+NL = c d g h j k l n q r s t x z
+
+[map]
+a > a
+e > ɛ
+i > i
+o > ɔ
+u > u
+// the plural prefixes iin- een-: one long vowel
+aa > aː
+ee > ɛː
+ii > iː
+oo > ɔː
+uu > uː
+b > ɓ
+b > b / m_
+bh > b
+c > ǀ
+ch > ǀʰ
+d > d
+dl > ɮ
+dlh > ɮ
+dz > d͡z
+f > f
+g > ɡ
+gc > ɡǀ
+gh > ɡ
+h > h
+hh > ɦ
+hl > ɬ
+j > d͡ʒ
+k > k
+kg > kx
+kgh > kx
+kh > kʰ
+l > l
+m > m
+n > n
+nc > ŋǀ
+ng > ŋɡ
+ngc > ŋɡǀ
+nk > ŋk
+nkh > ŋkʰ
+nq > ŋǃ
+nqh > ŋǃʰ
+ngh > ŋ
+ngq > ŋɡǃ
+nx > ŋǁ
+ny > ɲ
+p > pʼ
+ph > pʰ
+q > ǃ
+qh > ǃʰ
+gq > ɡǃ
+r > r
+rh > x
+s > s
+sh > ʃ
+t > tʼ
+th > tʰ
+tj > t͡ʃʼ
+tjh > t͡ʃʰ
+tl > tɬʼ
+tlh > tɬʰ
+ts > t͡sʼ
+tsh > t͡sʰ
+v > v
+w > w
+x > ǁ
+y > j
+// the final y of names
+y > i / {C}_# | {C}_{C}
+ny > ni / _#
+z > z
+m > m̩ / _{NL}
+
+[stress]
+mono = no
+penult
+
+[num]
+%spellout
+0: iqanda
+1: kunye
+2: kubili
+3: kuthathu
+4: kune
+5: kuhlanu
+6: isithandathu
+7: ikhomba
+8: ubunane
+9: ithoba
+10: itjhumi[ >%na>]
+20: amatjhumi <%ama<[ >%na>]
+100: ikhulu[ >%ne>]
+200: amakhulu <%ama<[ >%ne>]
+1000: ikulungwana[ >%ne>]
+2000: iinkulungwana <%ezi<[ >%ne>]
+10000/1000: iinkulungwana <%ezi<[ >%ne>]
+1000000: isigidi[ >%ne>]
+2000000: iingidi <%ezi<[ >%ne>]
+10000000/1000000: iingidi <%ezi<[ >%ne>]
+%na
+1: nanye
+2: nambili
+3: nantathu
+4: nane
+5: nahlanu
+6: nesithandathu
+7: nekhomba
+8: nobunane
+9: nethoba
+%ne
+1: =%na=
+10: netjhumi[ >%na>]
+20: namatjhumi <%ama<[ >%na>]
+100: nekhulu[ >%ne>]
+200: namakhulu <%ama<[ >%ne>]
+1000: nekulungwana[ >%ne>]
+2000: neenkulungwana <%ezi<[ >%ne>]
+10000/1000: neenkulungwana <%ezi<[ >%ne>]
+%ama
+1: elilodwa
+2: amabili
+3: amathathu
+4: amane
+5: amahlanu
+6: asithandathu
+7: alikhomba
+8: abunane
+9: alithoba
+%ezi
+1: eyodwa
+2: ezimbili
+3: ezintathu
+4: ezine
+5: ezihlanu
+6: ezisithandathu
+7: ezilikhomba
+8: ezibunane
+9: ezilithoba
+10: ezilitjhumi[ >%na>]
+20: ezimatjhumi <%ama<[ >%na>]
+100: ezilikhulu[ >%ne>]
+200: ezimakhulu <%ama<[ >%ne>]
+
+[symbols]
+% = amaphesende
+$ = amadola
+€ = ama-yuro
+£ = amaponde
+& = ne
++ = hlanganisa
+° = amadigri
+= = kulingana
+
+[abbrev]
+nom = nomzana
+kkz = nomkhosikazi
+dorh = dorhodera
+dr = dorhodera
+njll = njalo njalo
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt
+
+[units]
+km = amakhilomitha
+m = amamitha
+cm = amasentimitha
+mm = amamilimitha
+kg = amakhilogremu
+km/h = amakhilomitha nge-iri

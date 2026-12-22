@@ -1,0 +1,152 @@
+// Afar (Qafar af; Ethiopia, Eritrea, Djibouti), Latin orthography (Qafar Feera).
+// Source: Wikipedia "Afar language" (consonant table, orthography).
+// The pitch accent is not in the spelling; it is written as stress by a rule of thumb, see [stress]. The narrow quality of the short vowels [ʌ ɪ ʊ ɛ ɔ] is not written.
+name = Afar
+alias = aar aa-et aa-dj
+script = Latn
+gold = aar_latn_broad
+decimal = exxa
+minus = kaliti
+thousands = ,
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+b > b
+c > ħ
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+kh > x
+l > l
+m > m
+n > n
+p > p
+q > ʕ
+r > r
+s > s
+sh > ʃ
+t > t
+v > v
+w > w
+x > ɖ
+y > j
+z > z
+bb > bː
+cc > ħː
+dd > dː
+ff > fː
+gg > ɡː
+hh > hː
+kk > kː
+ll > lː
+mm > mː
+nn > nː
+qq > ʕː
+rr > rː
+ss > sː
+tt > tː
+ww > wː
+xx > ɖː
+yy > jː
+
+[stress]
+// the accented vowel: the last one, in words on -u (masculine nouns) the one before; from the dev part of the Wiktionary list (81%)
+-2 / _{*}*u#
+final
+
+[num]
+%spellout
+0: foyya
+1: inik
+2: nammay
+3: sidoc
+4: ferey
+5: konoy
+6: lacey
+7: malciin
+8: bacaar
+9: sagaal
+10: taban[ kee >%u>]
+20: labaatanna[ kee >%u>]
+30: soddom[ kee >%u>]
+40: morootom[ kee >%u>]
+50: kontom[ kee >%u>]
+60: lactam[ kee >%u>]
+70: malcina-taban[ kee >%u>]
+80: bacra-taban[ kee >%u>]
+90: sagla-taban[ kee >%u>]
+100: bool[ kee >%u>]
+200: << bool[ kee >%u>]
+1000: alfi[ kee >%u>]
+2000: << alfi[ kee >%u>]
+1000000: malyuun[ kee >%u>]
+2000000: << malyuun[ kee >%u>]
+%u
+1: tiya
+2: =%spellout=
+
+[symbols]
+% = boolul
+$ = dolar
+€ = yuro
+£ = bawnd
+& = kee
++ = kee
+° = digri
+= = kinni
+
+[abbrev]
+dr = doktor
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt
+
+[units]
+km = kiilomitri
+m = mitri
+cm = sentimitri
+mm = milimitri
+kg = kiilo
+km/h = kiilomitri saaqatal

@@ -1,13 +1,16 @@
-//! Kinyarwanda grapheme-to-phoneme. Rules only; tone and vowel length are not written and not predicted.
+//! Kinyarwanda grapheme-to-phoneme. Rules only; tone is not written and not predicted.
 //!
 //! Spelling to IPA follows the orthography table (Wikipedia, "Kinyarwanda"): `c` `tʃ`, `cy` `c`, `j` `ʒ`, `jy` `ɟ`,
 //! `sh` `ʃ`, `shy` `ç`, `ts` `ts`, `pf` `pf`, `ny` `ɲ`, `r` `ɾ`, `y` `j`, `g` `ɡ`, five short vowels. A nasal before a
-//! velar stop (`nk ng`) is `ŋ`. No stress marks (the language has tone, not stress).
+//! velar stop (`nk ng`) is `ŋ`. `b` is the fricative `β` before a vowel (`ejobundi` `eʒoβuːndi`), a stop after `m` and
+//! before a glide. A vowel before a nasal + consonant is long unless it opens the word (`umuganga` `umuɡaːnɡa`,
+//! `ikiganza` `ikiɡaːnza` in Wiktionary; read as a general rule by analogy, no description of it was opened); other long vowels are not
+//! written and not predicted. No stress marks (the language has tone, not stress).
 
 use crate::Out;
 
 pub const IMPLEMENTED: bool = true;
-pub const DECIMAL: &str = "gutyo";
+pub const DECIMAL: &str = "n'ibice";
 pub const LETTERS: Option<&[&str; 26]> = Some(&[
     "e", "bi", "si", "di", "i", "ef", "ʤi", "eʧ", "ai", "ʤe", "ke", "el", "em", "en", "o", "pi", "kiju", "a", "es", "ti", "ju", "vi", "dabuliju", "eks", "wai", "zed",
 ]);
@@ -39,6 +42,13 @@ pub fn word(w: &str) -> String {
             ('r', _, _) => ("ɾ", 1),
             ('y', _, _) => ("j", 1),
             ('g', _, _) => ("ɡ", 1),
+            ('b', 'a' | 'e' | 'i' | 'o' | 'u', _) if i == 0 || cs[i - 1] != 'm' => ("β", 1),
+            ('a' | 'e' | 'i' | 'o' | 'u', 'm' | 'n', 'b' | 'p' | 'f' | 'v' | 't' | 'd' | 's' | 'z' | 'c' | 'j' | 'k' | 'g' | 'h') if i > 0 => {
+                out.push(c);
+                out.push('ː');
+                i += 1;
+                continue;
+            }
             ('a' | 'e' | 'i' | 'o' | 'u' | 'b' | 'd' | 'f' | 'h' | 'k' | 'l' | 'm' | 'n' | 'p' | 's' | 't' | 'v' | 'w' | 'z', _, _) => {
                 out.push(c);
                 i += 1;
@@ -181,8 +191,11 @@ mod tests {
         assert_eq!(word("umuceri"), "umutʃeɾi");
         assert_eq!(word("shyira"), "çiɾa");
         assert_eq!(word("inkoko"), "iŋkoko");
+        assert_eq!(word("ejobundi"), "eʒoβuːndi");
+        assert_eq!(word("umuganga"), "umuɡaːŋɡa");
+        assert_eq!(word("imbwa"), "imbwa");
         assert_eq!(word("ingoma"), "iŋɡoma");
-        assert_eq!(word("pfunda"), "pfunda");
+        assert_eq!(word("pfunda"), "pfuːnda");
     }
 
     #[test]

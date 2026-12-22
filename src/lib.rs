@@ -1,6 +1,6 @@
 //! polyg2p: fast multilingual grapheme-to-phoneme conversion for TTS.
 //!
-//! Output follows espeak-ng's IPA conventions (as normalized by BlueTTS) so it is
+//! Output follows espeak-ng's IPA conventions (with the foldings of `fold.rs`) so it is
 //! a drop-in replacement for models trained on espeak phonemes, while fixing the
 //! pronunciations espeak gets wrong. Apache-2.0; contains no espeak code or data.
 

@@ -4,7 +4,8 @@
 //! Tone is not written in the spelling and is not predicted. What differs from Zulu:
 //!
 //! * `h` is breathy `ɦ`; `rh` is `x`, plain `r` (loans) is `r`; `kr` is `kx`; `tl` is `tɬ`;
-//! * the palatal series `ty tyh dy` -> `c cʰ ɟ`; `dz` -> `dz`; `ts tsh` -> `ts tʃ`;
+//! * the palatal series `ty tyh dy` -> `c cʰ ɟ`; `dz` -> `dz`; `ts` -> `ts`; `tsh` -> `tʃʰ`, `tʃ` after `n`; a doubled
+//!   vowel (`iibhodi`) is one long vowel;
 //! * clicks as in Zulu, but `ngc ngq ngx` and `nkc nkq nkx` are the nasal clicks `ŋǀ ŋǃ ŋǁ` (as `nc nq nx`) and the
 //!   voiced `gc gq gx` are `ɡǀ ɡǃ ɡǁ` without the breathy mark;
 //! * `k` is `k` everywhere (no intervocalic `ɠ`); `b` is `ɓ` except `bh` and after `m`;
@@ -71,6 +72,11 @@ fn units(w: &[u8]) -> Vec<(String, bool)> {
             continue;
         }
         match c {
+            // a doubled vowel is one long vowel (iibhodi, oosisi)
+            b'a' | b'e' | b'i' | b'o' | b'u' if a == c => {
+                push(&format!("{}ː", c as char), true);
+                i += 1;
+            }
             b'a' | b'e' | b'i' | b'o' | b'u' => push(&(c as char).to_string(), true),
             b'h' if a == b'h' => {
                 push("ɦ", false);
@@ -122,6 +128,11 @@ fn units(w: &[u8]) -> Vec<(String, bool)> {
                 push("pʰ", false);
                 i += 1;
             }
+            // thsh, ths: the aspirated affricates written out
+            b't' if a == b'h' && b == b's' => {
+                push(if d == b'h' { "tʃʰ" } else { "tsʰ" }, false);
+                i += if d == b'h' { 3 } else { 2 };
+            }
             b't' if a == b'h' => {
                 push("tʰ", false);
                 i += 1;
@@ -132,7 +143,8 @@ fn units(w: &[u8]) -> Vec<(String, bool)> {
                 i += 1;
             }
             b't' if a == b's' && b == b'h' => {
-                push("tʃ", false);
+                // aspirated (utshaba) except after a nasal (intshukumo)
+                push(if i > 0 && w[i - 1] == b'n' { "tʃ" } else { "tʃʰ" }, false);
                 i += 2;
             }
             b't' if a == b's' => {
@@ -190,6 +202,12 @@ fn units(w: &[u8]) -> Vec<(String, bool)> {
     }
     u
 }
+
+/// Titles and the like with a period, bare and with the noun prefix `u-`.
+pub const ABBREV: &[(&str, &str)] = &[
+    ("mnu", "mnumzana"), ("umnu", "umnumzana"), ("nksz", "nkosazana"), ("unksz", "unkosazana"), ("nksk", "nkosikazi"), ("unksk", "unkosikazi"),
+    ("gq", "gqirha"), ("ugq", "ugqirha"), ("njing", "njingalwazi"), ("unjing", "unjingalwazi"), ("njl", "njalo njalo"), ("njl.njl", "njalo njalo"), ("umz", "umzekelo"),
+];
 
 pub fn word(w: &str) -> String {
     if w.contains('-') && w.chars().any(char::is_alphabetic) {
@@ -418,6 +436,9 @@ mod tests {
             ("ing'ang'ane", "iŋaŋˈane"),
             ("nje", "ɲdʒe"),
             ("isixeko", "isiǁˈeko"),
+            ("utshaba", "utʃʰˈaɓa"),
+            ("intshukumo", "iɲtʃukˈumo"),
+            ("iibhodi", "iːbˈodi"),
             ("inyhweba", "iɲ\u{325}wˈeɓa"),
         ] {
             assert_eq!(word(w), p, "{w}");

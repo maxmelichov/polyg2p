@@ -1,0 +1,173 @@
+// Venda (Tshivenḓa), standard orthography.
+// Source: Wikipedia "Venda language" (letters, phonology).
+// Not in the spelling: tone. e and o are written ɛ ɔ.
+name = Venda
+alias = ven ve-za tshivenda
+script = Latn
+decimal = phoindi
+minus = ṱusa
+range = u ya kha
+thousands = ,
+unit_first = yes
+
+[classes]
+V = a e i o u
+C = b d ḓ f g h k l ḽ m n ṋ ṅ p r s t ṱ v w x y z
+
+[map]
+a > a
+e > ɛ
+i > i
+o > ɔ
+u > u
+b > b
+bv > b͡v
+bw > bw
+d > d
+ḓ > d̪
+dz > d͡z
+dzh > d͡ʒ
+f > f
+fh > ɸ
+g > ɡ
+h > ɦ
+hw > ɦw
+k > kʼ
+kh > kʰ
+l > l
+ḽ > l̪
+m > m
+n > n
+ṋ > n̪
+ṅ > ŋ
+ng > ŋɡ
+ny > ɲ
+p > pʼ
+ph > pʰ
+pf > p͡f
+r > r
+s > s
+sh > ʃ
+t > tʼ
+ṱ > t̪ʼ
+th > tʰ
+ṱh > t̪ʰ
+ts > t͡sʼ
+tsh > t͡ʃʰ
+tsw > t͡sʼw
+ty > tʲʼ
+dy > dʲ
+v > v
+vh > β
+w > w
+x > x
+y > j
+// the final y of names
+y > i / {C}_# | {C}_{C}
+ny > ni / _#
+z > z
+zh > ʒ
+n > ŋ / _k
+j > d͡ʒ
+c > kʼ
+q > kʼ
+m > m̩ / _m
+n > n̩ / _n
+
+[stress]
+mono = no
+penult
+
+[num]
+%spellout
+0: ziro
+1: nthihi
+2: mbili
+3: raru
+4: nṋa
+5: ṱhanu
+6: rathi
+7: sumbe
+8: malo
+9: ṱahe
+10: fumi[ na >>]
+20: mahumi <%ma<[ na >>]
+100: ḓana[ na >>]
+200: maḓana <%ma<[ na >>]
+1000: tshigidi[ na >>]
+2000: zwigidi <%zwi<[ na >>]
+1000000: milioni[ na >>]
+2000000: milioni <<[ na >>]
+1000000000: bilioni[ na >>]
+2000000000: bilioni <<[ na >>]
+%ma
+1: nthihi
+2: mavhili
+3: mararu
+4: maṋa
+5: maṱanu
+6: a rathi
+7: a sumbe
+8: a malo
+9: a ṱahe
+%zwi
+1: nthihi
+2: zwivhili
+3: zwiraru
+4: zwiṋa
+5: zwiṱanu
+6: zwa rathi
+7: zwa sumbe
+8: zwa malo
+9: zwa ṱahe
+10: zwa =%spellout=
+
+[symbols]
+% = phesenthe
+$ = dolara
+€ = yuro
+£ = phaundu
+& = na
++ = u ṱanganya
+° = digirii
+= = i lingana na
+
+[abbrev]
+vho = vho
+dr = dokotela
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt
+
+[units]
+km = khilomitha
+m = mitha
+cm = senthimitha
+mm = milimitha
+kg = khilogireme
+km/h = khilomitha nga awara

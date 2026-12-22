@@ -1,0 +1,142 @@
+// Gun (Gungbe; Ogun, Lagos, Ouémé), Nigerian (ẹ ọ, p for kp) and Beninese (ɛ ɔ ɖ) orthography, tone-marked.
+// The letter values were written first and then checked against Wikipedia "Gun language" (sounds, alphabet); no grammar was opened.
+// Tone letters follow the vowel: ˥ high, ˩ low, ˧ no mark. Text typed without marks is read with mid tones: nothing is guessed.
+// h stands for x, ɣ and h, d for d and ɖ in the Nigerian spelling; the most frequent value is written. Numbers are left out:
+// no checked source for the compounds.
+name = Gun
+alias = gungbe guw-ng guw-bj
+script = Latn
+gold = guw_latn_broad
+
+[classes]
+P = a e ẹ ɛ i o ọ ɔ u n m
+P1 = á é ẹ́ ɛ́ í ó ọ́ ɔ́ ú ń ḿ
+P3 = à è ẹ̀ ɛ̀ ì ò ọ̀ ɔ̀ ù ǹ m̀
+P2 = ā ē ẹ̄ ɛ̄ ī ō ọ̄ ɔ̄ ū n̄ m̄
+V = a e ẹ ɛ i o ọ ɔ u
+NV = a ẹ ɛ i ọ ɔ u
+NP = ã ɛ̃ ɛ̃ ĩ ɔ̃ ɔ̃ ũ
+T = 1 2 3
+C = b c d ɖ f g h j k l m n p q r s ṣ t v w x y z
+TL = ˥ ˧ ˩
+VP = a e ɛ i o ɔ u ã ɛ̃ ĩ ɔ̃ ũ m̩ n̩ ŋ̩
+
+[pre]
+e̩ > ẹ
+ε > ɛ
+o̩ > ọ
+s̩ > ṣ
+ḍ > ɖ
+{P1} > {P}1
+{P3} > {P}3
+{P2} > {P}2
+ǎ > a31
+ě > e31
+ǐ > i31
+ǒ > o31
+ǔ > u31
+â > a13
+ê > e13
+î > i13
+ô > o13
+û > u13
+́ > 1
+̀ > 3
+̄ > 2
+̌ > 31
+̂ > 13
+
+
+[map]
+1 > ˥
+2 > ˧
+3 > ˩
+a > a
+e > e
+ẹ > ɛ
+ɛ > ɛ
+i > i
+// aí ayi: a glide
+i > ji / a{T}*_
+o > o
+ọ > ɔ
+ɔ > ɔ
+u > u
+// nasal before a syllable-final n and after m n ny
+{NV} > {NP} / _{T}*n# | _{T}*n{C} | [mn]_ | ny_
+n > 0 / {NV}{T}*_# | {NV}{T}*_{C}
+n > ŋ̩ / _{T}
+m > m̩ / _{T}
+m > m
+n > n
+n > n / {NV}{T}*_y{V}
+ny > ɲ
+b > b
+c > t͡ʃ
+ch > t͡ʃ
+d > d
+ɖ > ɖ
+f > f
+g > ɡ
+gb > ɡ͡b
+// h: x before an oral vowel, h before a nasal one
+h > x
+h > h / _{NV}{T}*n# | _{NV}{T}*n{C}
+hl > ɣl
+hw > ɣʷ
+wh > ɣʷ
+j > d͡ʒ
+k > k
+kp > k͡p
+kw > kʷ
+l > l
+p > k͡p
+q > k
+r > ɾ
+s > s
+ṣ > ʃ
+sh > ʃ
+t > t
+v > v
+w > w
+x > x
+xw > xʷ
+// y is ɲ before a nasal vowel
+y > j
+y > ɲ / _{NV}{T}*n# | _{NV}{T}*n{C}
+z > z
+
+[post]
+0 > ˧ / {VP}_~{TL}
+
+[stress]
+none
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt
+
