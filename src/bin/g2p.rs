@@ -76,6 +76,8 @@ fn rules_main(mode: &str, args: &[String]) {
                 }
                 if !e.rules().has_numbers() {
                     println!("{}: note: no [num] section, numbers are not read", e.code);
+                } else if e.rules().cardinal(0).is_empty() {
+                    println!("{}: note: no word for 0", e.code);
                 }
             }
             std::process::exit(i32::from(bad))

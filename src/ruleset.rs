@@ -1067,7 +1067,10 @@ impl Rules {
 
     fn write(&self, w: &[Seg]) -> String {
         let mut out = String::with_capacity(w.len() * 3);
-        for s in w {
+        // a raised letter or length mark with no phone before it says nothing (a labialisation letter typed first)
+        let raised = |c: char| "ʲʷʰʱˠˤːˑ".contains(c);
+        let bare = w.iter().take_while(|s| if s.u < INTERNED { char::from_u32(s.u).is_some_and(raised) } else { self.units[(s.u - INTERNED) as usize].chars().all(raised) }).count();
+        for s in &w[bare..] {
             match s.s {
                 1 => out.push('ˈ'),
                 2 => out.push('ˌ'),
@@ -1585,7 +1588,8 @@ mod tests {
                 assert!(crate::Lang::parse(l).is_some_and(|l| l.implemented() && l.rule_file().is_none_or(|e| e.rules().spelling_of.is_none())), "{}: spelling_of {l}", e.code);
             }
             assert!(crate::Lang::parse(e.code).is_some_and(|l| l.code() == e.code), "{}: the code belongs to another language", e.code);
-            for n in [0, 1, 7, 10, 11, 19, 20, 21, 42, 99, 100, 101, 110, 200, 999, 1000, 1001, 2024, 10_000, 123_456, 1_000_000] {
+            // (not every language has a word for 0; `g2p rules-check` lists those without)
+            for n in [1, 7, 10, 11, 19, 20, 21, 42, 99, 100, 101, 110, 200, 999, 1000, 1001, 2024, 10_000, 123_456, 1_000_000] {
                 assert!(!e.rules().has_numbers() || !e.rules().cardinal(n).is_empty(), "{} {n}", e.code);
             }
         }
@@ -1637,6 +1641,12 @@ mod tests {
     fn spelling_of_another_language() {
         let r = rules("spelling_of = az\nscript = Cyrl\n[pre]\nа > a\nб > b\nи > i\nш > ş\n");
         assert_eq!(r.respell("Баш, ИШ 12 иб!"), "Baş, İŞ 12 ib!");
+    }
+
+    #[test]
+    fn no_raised_letter_at_the_start() {
+        let r = rules("[map]\nь > ʲ\nм > m\nа > a\nу > ʷ\n");
+        assert_eq!((r.word("ь"), r.word("ьуа"), r.word("маь")), ("".into(), "a".into(), "maʲ".into()));
     }
 
     #[test]

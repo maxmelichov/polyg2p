@@ -255,6 +255,8 @@ const SAMPLES: &[(&str, &str)] = &[
     ("ka", "გამარჯობა, როგორ ხარ? ბაყაყი წყალში ყიყინებს, ჭიქა ძაღლი."),
     ("vi", "Xin chào, bạn khỏe không? Tôi yêu Việt Nam, nghiêng ngả, đẹp quá, chữ."),
     ("ko", "안녕하세요, 잘 지내세요? 깍두기와 떡볶이, 쌀, 짜장면."),
+    ("th", "สวัสดีครับ ผมชื่อสมชาย น้ำแข็ง 25"),
+    ("lo", "ສະບາຍດີ ຂອບໃຈຫຼາຍໆ 25"),
 ];
 
 /// The left-hand sides of the `[map]` section of a rule file, as a text.
@@ -272,6 +274,7 @@ fn crate_output_is_covered() {
     let g = G2p::new(None);
     let mut seen = HashSet::new();
     let mut look = std::collections::BTreeSet::new();
+    let mut bad = Vec::new();
     for l in Lang::every() {
         if l == Lang::Ja {
             continue; // needs the dictionary pack; its phones are in tests/ja.rs notation: see below
@@ -291,15 +294,20 @@ fn crate_output_is_covered() {
             }
             // the Arabic varieties write ASCII g (U+0067) for ɡ (U+0261)
             let out = if code == "ar" { out.replace('g', "ɡ") } else { out };
-            assert!(ipa::is_valid(&out), "{}: {out}", l.code());
+            if !ipa::is_valid(&out) {
+                let parts: Vec<&str> = out.split_whitespace().filter(|p| !ipa::is_valid(p)).collect();
+                bad.push(format!("{}: {parts:?}", l.code()));
+                continue;
+            }
             if rules.is_none() {
                 assert_eq!(ipa::to_espeak_vocab(&ipa::normalize(&out)), out, "{}", l.code());
             }
             let ids = ipa::encode(&out);
-            assert!(!ids.contains(&ipa::UNKNOWN));
+            assert!(!ids.contains(&ipa::UNKNOWN), "{}: {out}", l.code());
             assert_eq!(ipa::decode(&ids), ipa::normalize(&out));
         }
     }
+    assert!(bad.is_empty(), "not valid IPA:\n{}", bad.join("\n"));
     assert!(look.iter().all(|&(l, c)| l.starts_with("ar") && c == 'g'), "{look:?}");
     assert!(seen.len() > 90, "{}", seen.len());
     for s in ["koɴɲit͡ɕiɰa", "tookʲoo", "ɸɯʥisaɴ", "ɾʲoːɾʲi", "ʨiʣɯ"] {
