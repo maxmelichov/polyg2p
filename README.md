@@ -1,8 +1,8 @@
 # polyg2p
 
-Grapheme-to-phoneme conversion for TTS in about 400 languages, written in Rust.
+Grapheme-to-phoneme conversion for TTS in more than 400 languages, written in Rust.
 It writes espeak-ng's IPA notation, so models trained on espeak phonemes can switch without retraining.
-Against Wiktionary pronunciations it matches or beats espeak-ng in all 59 built-in languages that both can read and that
+On the full Wiktionary word lists it matches or beats espeak-ng in all 59 built-in languages that both can read and that
 have a comparable score. On one core it is 1.3 to 8 times faster in the languages without a neural model. Apache-2.0, with no espeak code or data.
 
 ```python
@@ -21,7 +21,7 @@ g2p("Всё хорошо, дверь закрыта.", "ru")
 
 - **Accurate.** Italian goes from 87.1% to 98.7% of frequent words against espeak-ng, Greek from 81.0% to 99.3%,
   Russian from 62.4% to 99.0%, Vietnamese from 74.5% to 99.9%. Every score has a page that says how it was measured.
-- **Broad.** About 400 languages, with a status for each: measured, indicative or unmeasured.
+- **Broad.** More than 400 languages, with a status for each: measured, indicative or unmeasured.
 - **Context-aware.** Homographs are read from the sentence: *read*, *record*,
   *live*, Russian замо́к / за́мок and все / всё.
   Sandhi, elision and liaison apply across words.
@@ -99,13 +99,13 @@ let ipa = g2p.phonemize("Die Bundesregierung hat entschieden.", polyg2p::Lang::D
 
 ## Languages
 
-polyg2p reads about 400 languages in three groups.
+polyg2p reads more than 400 languages in three groups.
 
 **Built in.** 75 languages have their own Rust module. The table scores 65 of them.
 
-**Rule files.** 337 more languages and scripts are plain-text files in `data/rules/` that anyone can read and correct
-([format](docs/rule-files.md)). [docs/languages.md](docs/languages.md) lists every one with its score: 137 are measured on at
-least 50 test words, 143 have only a small or mixed reference, and 57 have none, so nobody has checked them.
+**Rule files.** 380 more languages and scripts are plain-text files in `data/rules/` that anyone can read and correct
+([format](docs/rule-files.md)). [docs/languages.md](docs/languages.md) lists every one with its score: 146 are measured on at
+least 50 test words, 148 have only a small or mixed reference, and 86 have none, so nobody has checked them.
 
 **Without a comparable word score.** These are scored in other ways on their own pages: [Japanese](docs/results/ja.md) `ja`,
 [Thai](docs/results/th.md) `th`, [Lao](docs/results/lo.md) `lo`, [Burmese](docs/results/my.md) `my`, [Khmer](docs/results/km.md) `km`,
@@ -123,6 +123,7 @@ Percent of words read exactly like a Wiktionary pronunciation ([WikiPron](https:
 - These lists were also used while the rules were written, so they are not held-out tests. The linked pages have the held-out
   scores and the stress and tone scores.
 - Outside this table, Persian is mixed: polyg2p is ahead on sentences (86.4% against 74.4% of words) and behind on single words (70.0% against 72.0%).
+- On the most frequent words alone espeak-ng is slightly ahead in Latin (97.0% against 96.0% of 559 words) and Belarusian (99.7% against 99.6% of 594).
 - espeak-ng has no voice for the languages with an empty column. Its Mandarin tones are written differently and were not compared.
 
 | Language | Code | Frequent words | espeak-ng | All words | espeak-ng | Words | Also |
