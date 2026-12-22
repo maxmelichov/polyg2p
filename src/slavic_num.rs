@@ -668,6 +668,10 @@ fn ending_case(lang: Lang, w: &str) -> Option<Case> {
     if w.chars().count() < 4 {
         return None;
     }
+    // кілограм, програм: no dative
+    if matches!(lang, Lang::Uk | Lang::Be) && w.ends_with("грам") {
+        return None;
+    }
     let ends = |e: &[&str]| e.iter().any(|x| w.ends_with(x));
     let (l, i, d): (&[&str], &[&str], &[&str]) = match lang {
         Lang::Ru => (&["ах", "ях"], &["ами", "ями", "ьми", "ыми", "ими"], &["ам", "ям", "ым", "им"]),
@@ -857,7 +861,7 @@ impl Pass<'_> {
             case = None;
         }
         // a dative or instrumental ending against a preposition of another case is not a counted noun (`с 5 сим`)
-        let pre = preposition(lang, gov);
+        let pre = preposition(lang, gov).filter(|_| lang != Lang::Cs || gov != "se" || case.is_some());
         if case == Some(D) && matches!(pre, Some(G | I)) {
             case = pre;
         }
@@ -870,7 +874,7 @@ impl Pass<'_> {
         if lang == Lang::Be && matches!(gov, "з" | "са") && matches!(self.prev(i, 2), "дзён" | "гадоў" | "гадзін" | "хвілін" | "разоў" | "метраў" | "тыдняў" | "месяцаў" | "чалавек") {
             c = N;
         }
-        if c == N && last > 0 && k == i + 1 && (genitive_plural(lang, noun) || (lang == Lang::Pl && noun_class(lang, noun) == 'q' && !noun.is_empty())) {
+        if c == N && last > 0 && k == i + 1 && (n < 5 || !matches!(lang, Lang::Cs | Lang::Sk)) && (genitive_plural(lang, noun) || (lang == Lang::Pl && noun_class(lang, noun) == 'q' && !noun.is_empty())) {
             c = G;
         }
         let mut g = Gen::M;
@@ -970,6 +974,7 @@ impl Pass<'_> {
             (Lang::Cs, "je" | "dnes" | "zítra" | "byl" | "bude") => nom,
             (Lang::Sk, "je" | "dnes" | "zajtra" | "bol" | "bude") => nom,
             (Lang::Sl, "je" | "danes" | "jutri" | "bil") => nom,
+            (Lang::Cs, "se") => G,
             (_, w) => match preposition(self.lang, w) {
                 Some(Case::D) => D,
                 Some(Case::I) => I,
@@ -1125,7 +1130,7 @@ impl Pass<'_> {
             return self.suffixed(i, n);
         }
         // -5, or the second half of 1939-1945: the first number answers for both
-        if matches!(before, Some('-' | '–')) {
+        if matches!(before, Some('-' | '–' | '—')) {
             return None;
         }
         if let Some(r) = self.date(i, n) {
@@ -1135,10 +1140,20 @@ impl Pass<'_> {
             return None;
         }
         // 2-3 дня: both numbers in one go
-        if matches!(after, Some('-' | '–')) && digit(tok.e + 1) {
+        if matches!(after, Some('-' | '–' | '—')) && digit(tok.e + 1) {
             let m = self.t.get(i + 2)?;
             let K::Num(n2) = m.k else { return None };
             let end = self.c.get(m.e).copied();
+            // в 1941-1945 годах
+            let years = match self.word(i + 3) {
+                "годах" | "роках" | "гадах" | "latach" => Some(Form::L),
+                "годов" | "років" | "гадоў" | "lat" => Some(Form::G),
+                "годы" | "роки" | "гады" | "lata" => Some(Form::Nm),
+                _ => None,
+            };
+            if let Some(o) = years && (1000..2200).contains(&n) && (1000..2200).contains(&n2) {
+                return Some((format!("{} {}", ordinal(lang, n, o)?, ordinal(lang, n2, o)?), m.e));
+            }
             if n >= n2 || n2 >= 1000 || end.is_some_and(|x| x.is_alphanumeric() || matches!(x, '-' | '–' | '/' | ':' | '%')) || (matches!(end, Some('.' | ',')) && digit(m.e + 1)) {
                 return None;
             }
@@ -1147,6 +1162,13 @@ impl Pass<'_> {
             }
             let (c, g) = self.agreement(i, n);
             let (c2, g2) = self.agreement(i + 2, n2);
+            if let Some((_, e)) = crate::norm::unit_after(self.c, m.e, lang, &m.raw, m.a) {
+                if c != G {
+                    return None;
+                }
+                let (w, _) = crate::norm::unit_after(self.c, m.e, lang, "5", m.a)?;
+                return Some((format!("{} {} {w}", card(lang, n, G, Gen::M)?, card(lang, n2, G, Gen::M)?), e));
+            }
             if (c, g) == (N, Gen::M) && (c2, g2) == (N, Gen::M) {
                 return None;
             }
@@ -1155,9 +1177,9 @@ impl Pass<'_> {
             return Some((format!("{a}{sep}{b}"), m.e));
         }
         if self.latvian() {
-            return self.read_lv(i, n);
+            return if crate::norm::unit_after(self.c, tok.e, lang, &tok.raw, tok.a).is_some() { None } else { self.read_lv(i, n) };
         }
-        let dotted = after == Some('.') && self.c.get(tok.e + 1) == Some(&' ') && self.t.get(i + 2).is_some_and(|t| t.k == K::Word && t.raw.starts_with(char::is_lowercase));
+        let dotted = after == Some('.') && self.c.get(tok.e + 1) == Some(&' ') && self.t.get(i + 2).is_some_and(|t| t.k == K::Word && (t.raw.starts_with(char::is_lowercase) || self.months().contains(&t.s.as_str())));
         if matches!(lang, Lang::Cs | Lang::Sk | Lang::Sl) {
             if dotted && n <= 99 {
                 // 19. a 20. století
@@ -1217,6 +1239,14 @@ impl Pass<'_> {
             }
         }
         let (c, g) = self.agreement(i, n);
+        // до 5 км: the unit follows in the genitive plural; the other cases are left to the unit rule of norm.rs
+        if let Some((_, e)) = crate::norm::unit_after(self.c, tok.e, lang, &tok.raw, tok.a) {
+            if c != G {
+                return None;
+            }
+            let (w, _) = crate::norm::unit_after(self.c, tok.e, lang, "5", tok.a)?;
+            return Some((format!("{} {w}", card(lang, n, G, Gen::M)?), e));
+        }
         // 5 %
         let pc = if after == Some('%') { Some(tok.e + 1) } else if matches!(after, Some(' ' | '\u{a0}')) && self.c.get(tok.e + 1) == Some(&'%') { Some(tok.e + 2) } else { None };
         if let Some(e) = pc {
@@ -1622,12 +1652,41 @@ fn lv_head(n: u64) -> String {
     v.join(" ")
 }
 
-/// Abbreviations that lean on a number (uk be: `2020 р.`, `XX ст.`, `5 тыс.`; cs sk: `v r. 1945`) and a few that end a list, written
-/// out in the case of the sentence. The other languages expand theirs in `norm.rs`.
+/// Counting words after a number: how they are written (a genitive plural that `norm.rs` put there counts too), the forms after
+/// 1, after 2-4 and after 5, and the genitive singular after a decimal.
+const COUNTED: &[(Lang, &[&str], [&str; 4])] = &[
+    (Lang::Ru, &["млн"], ["миллион", "миллиона", "миллионов", "миллиона"]),
+    (Lang::Ru, &["млрд"], ["миллиард", "миллиарда", "миллиардов", "миллиарда"]),
+    (Lang::Ru, &["трлн"], ["триллион", "триллиона", "триллионов", "триллиона"]),
+    (Lang::Uk, &["тис", "тисяч"], ["тисяча", "тисячі", "тисяч", "тисячі"]),
+    (Lang::Uk, &["млн", "мільйонів"], ["мільйон", "мільйони", "мільйонів", "мільйона"]),
+    (Lang::Uk, &["млрд", "мільярдів"], ["мільярд", "мільярди", "мільярдів", "мільярда"]),
+    (Lang::Uk, &["грн", "гривень"], ["гривня", "гривні", "гривень", "гривні"]),
+    (Lang::Be, &["тыс"], ["тысяча", "тысячы", "тысяч", "тысячы"]),
+    (Lang::Be, &["млн"], ["мільён", "мільёны", "мільёнаў", "мільёна"]),
+    (Lang::Be, &["млрд"], ["мільярд", "мільярды", "мільярдаў", "мільярда"]),
+    (Lang::Be, &["руб"], ["рубель", "рублі", "рублёў", "рубля"]),
+    (Lang::Pl, &["tys", "tysięcy"], ["tysiąc", "tysiące", "tysięcy", "tysiąca"]),
+    (Lang::Pl, &["mln", "milionów"], ["milion", "miliony", "milionów", "miliona"]),
+    (Lang::Pl, &["mld", "miliardów"], ["miliard", "miliardy", "miliardów", "miliarda"]),
+    (Lang::Pl, &["zł", "złotych"], ["złoty", "złote", "złotych", "złotego"]),
+    (Lang::Cs, &["tis."], ["tisíc", "tisíce", "tisíc", "tisíce"]),
+    (Lang::Cs, &["mil."], ["milion", "miliony", "milionů", "milionu"]),
+    (Lang::Cs, &["mld", "mldr"], ["miliarda", "miliardy", "miliard", "miliardy"]),
+    (Lang::Sk, &["tis."], ["tisíc", "tisíc", "tisíc", "tisíca"]),
+    (Lang::Sk, &["mil."], ["milión", "milióny", "miliónov", "milióna"]),
+    (Lang::Sk, &["mld"], ["miliarda", "miliardy", "miliárd", "miliardy"]),
+    (Lang::Sl, &["tis."], ["tisoč", "tisoč", "tisoč", "tisoč"]),
+    (Lang::Sl, &["mio."], ["milijon", "milijone", "milijonov", "milijona"]),
+    (Lang::Sl, &["mrd."], ["milijarda", "milijarde", "milijard", "milijarde"]),
+    (Lang::Lv, &["tūkst."], ["tūkstotis", "tūkstoši", "tūkstoši", "tūkstoša"]),
+    (Lang::Lv, &["milj."], ["miljons", "miljoni", "miljoni", "miljona"]),
+    (Lang::Lv, &["mljrd."], ["miljards", "miljardi", "miljardi", "miljarda"]),
+];
+
+/// Abbreviations that lean on a number (`5 млн`, uk be: `2020 р.`, `XX ст.`; cs sk: `v r. 1945`) and a few that end a list, written
+/// out in the case of the sentence. The others are expanded in `norm.rs`.
 fn abbreviations(text: &str, lang: Lang) -> Option<String> {
-    if !matches!(lang, Lang::Uk | Lang::Be | Lang::Cs | Lang::Sk) || !text.contains(['.', '№']) {
-        return None;
-    }
     let c: Vec<char> = text.chars().collect();
     let p = Pass { lang, c: &c, t: tokenize(&c) };
     let mut out = String::with_capacity(text.len() + 32);
@@ -1643,9 +1702,10 @@ fn abbreviations(text: &str, lang: Lang) -> Option<String> {
             at = t.e;
             continue;
         }
-        if t.k != K::Word || p.punct(i + 1) != '.' || p.t[i + 1].a != t.e {
+        if t.k != K::Word {
             continue;
         }
+        let dot = p.punct(i + 1) == '.' && p.t[i + 1].a == t.e;
         let num = i.checked_sub(1).and_then(|k| if let K::Num(n) = p.t[k].k { Some(n) } else { None });
         let year = num.is_some_and(|n| (1000..2200).contains(&n));
         let century = num.is_some_and(|n| n <= 21) || i > 0 && value(&p.t[i - 1].raw).is_some();
@@ -1653,8 +1713,45 @@ fn abbreviations(text: &str, lang: Lang) -> Option<String> {
         let inside = matches!(gov, "у" | "в" | "ў" | "ва" | "на");
         let gen_prep = preposition(lang, gov) == Some(G);
         // last token of the abbreviation (its closing dot)
-        let mut last = i + 1;
-        let w: &str = match (lang, t.s.as_str()) {
+        let mut last = if dot { i + 1 } else { i };
+        let counted = num.and_then(|n| {
+            let key = |k: &&str| k.strip_suffix('.').map_or(**k == *t.s, |k| dot && k == t.s);
+            let forms = COUNTED.iter().find(|(l, keys, _)| *l == lang && keys.iter().any(key)).map(|x| &x.2)?;
+            // $5 млн is read by norm.rs
+            let a = p.t[i - 1].a;
+            if a > 0 && matches!(c[a - 1], '$' | '€' | '£') {
+                return None;
+            }
+            let decimal = a > 1 && matches!(c[a - 1], ',' | '.') && c[a - 2].is_ascii_digit();
+            let (few, one) = match lang {
+                Lang::Cs | Lang::Sk => ((2..=4).contains(&n), n == 1),
+                Lang::Sl => ((3..=4).contains(&(n % 100)), n % 100 == 1),
+                _ => (count(lang, n, "", "f", "") == "f", count(lang, n, "o", "", "") == "o"),
+            };
+            Some(if decimal {
+                forms[3]
+            } else if gen_prep && !one && lang != Lang::Lv {
+                forms[2]
+            } else if lang == Lang::Sl && n % 100 == 2 {
+                match forms[0] {
+                    "milijon" => "milijona",
+                    "milijarda" => "milijardi",
+                    x => x,
+                }
+            } else if one {
+                forms[0]
+            } else if few {
+                forms[1]
+            } else {
+                forms[2]
+            })
+        });
+        if counted.is_some_and(|w| w == t.s) || (counted.is_none() && !dot) {
+            continue;
+        }
+        let w: &str = match counted {
+            Some(w) => w,
+            None => match (lang, t.s.as_str()) {
             (Lang::Uk, "р") if year => if inside { "році" } else { "року" },
             (Lang::Uk, "рр") if num.is_some() => if inside { "роках" } else if gen_prep { "років" } else { "роки" },
             (Lang::Uk, "ст") if century => if inside { "столітті" } else { "століття" },
@@ -1662,8 +1759,9 @@ fn abbreviations(text: &str, lang: Lang) -> Option<String> {
             (Lang::Be, "гг") if num.is_some() => if inside { "гадах" } else if gen_prep { "гадоў" } else { "гады" },
             (Lang::Be, "ст") if century => if inside { "стагоддзі" } else { "стагоддзя" },
             (Lang::Be, "стст") if century => if inside { "стагоддзях" } else { "стагоддзяў" },
-            (Lang::Be, "тыс") => num.map_or("тысяч", |n| count(lang, n, "тысяча", "тысячы", "тысяч")),
-            (Lang::Be, "руб") if num.is_some() => num.map_or("", |n| count(lang, n, "рубель", "рублі", "рублёў")),
+            (Lang::Be, "тыс") => "тысяч",
+            (Lang::Cs, "stol") if num.is_some() => "století",
+            (Lang::Sk, "stor") if num.is_some() => if inside { "storočí" } else { "storočia" },
             (Lang::Be, "вул") => "вуліца",
             (Lang::Be, "напр") => "напрыклад",
             (Lang::Be, "інш") => "іншыя",
@@ -1676,6 +1774,7 @@ fn abbreviations(text: &str, lang: Lang) -> Option<String> {
                 if lang == Lang::Cs && matches!(p.prev(i, 1), "v" | "ve" | "po") { "roce" } else { "roku" }
             }
             _ => continue,
+            },
         };
         out.extend(&c[at..t.a]);
         if i > 0 && p.t[i - 1].e == t.a {
@@ -1683,7 +1782,7 @@ fn abbreviations(text: &str, lang: Lang) -> Option<String> {
         }
         out.push_str(w);
         // the dot also ends the sentence
-        let ends = p.t.get(last + 1).is_none_or(|x| x.raw.starts_with(char::is_uppercase));
+        let ends = dot && p.t.get(last + 1).is_none_or(|x| x.raw.starts_with(char::is_uppercase));
         at = if ends { p.t[last].a } else { p.t[last].e };
     }
     (at > 0).then(|| {
@@ -1751,6 +1850,11 @@ mod tests {
             ("в 15:30", "в 15:30"),
             ("№ 5", "№ 5"),
             ("1939-1945", "1939-1945"),
+            ("до 50 км/ч", "до пятидесяти километров в час"),
+            ("50 км", "50 км"),
+            ("до 5 млн рублей", "до пяти миллионов рублей"),
+            ("1,5 млн", "1,5 миллиона"),
+            ("в 1941-1945 годах", "в тысяча девятьсот сорок первом тысяча девятьсот сорок пятом годах"),
         ]);
     }
 
@@ -1771,7 +1875,8 @@ mod tests {
         check(Lang::Be, &[
             ("2 хвіліны", "дзве хвіліны"),
             ("каля 10 метраў", "каля дзесяці метраў"),
-            ("з 2 частак", "з двух частак"),
+            ("на 2 мовах", "на дзвюх мовах"),
+            ("2 млн", "2 мільёны"),
             ("5 мая", "пятага мая"),
             ("3-га", "трэцяга"),
             ("у 2020 г. ён", "у дзве тысячы дваццатым годзе ён"),
@@ -1790,12 +1895,17 @@ mod tests {
             ("w XXI wieku", "w dwudziestym pierwszym wieku"),
             ("po 5 latach", "po pięciu latach"),
             ("o godzinie 17", "o godzinie siedemnastej"),
+            ("do 10 cm", "do dziesięciu centymetrów"),
+            ("2 tys. osób", "2 tysiące osób"),
         ]);
         check(Lang::Cs, &[
             ("2 ženy", "dvě ženy"),
             ("před 3 lety", "před třemi lety"),
             ("ve 21. století", "ve dvacátém prvním století"),
             ("5. května", "pátého května"),
+            ("narodil se 28. července", "narodil se dvacátého osmého července"),
+            ("je mi 22 let", "je mi 22 let"),
+            ("v r. 1945", "v roce 1945"),
         ]);
         check(Lang::Sk, &[
             ("2 ženy", "dve ženy"),

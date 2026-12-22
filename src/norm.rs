@@ -762,7 +762,7 @@ fn is_digit(c: char) -> bool {
 }
 
 /// Unit written directly after the number that ends at `i`: (replacement words, index after the unit).
-fn unit_after(chars: &[char], i: usize, lang: Lang, num: &str, start: usize) -> Option<(String, usize)> {
+pub(crate) fn unit_after(chars: &[char], i: usize, lang: Lang, num: &str, start: usize) -> Option<(String, usize)> {
     let mut j = i;
     if chars.get(j) == Some(&' ') || chars.get(j) == Some(&'\u{a0}') {
         j += 1;
