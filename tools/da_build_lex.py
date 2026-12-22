@@ -7,7 +7,8 @@ NST.pron is `dan030224NST.pron` from https://www.nb.no/sprakbanken/en/resource-c
 1 the part of speech, 7 a GARB flag, 9 ABBR/ACR, 10 an expansion, 11 the SAMPA transcription (`"` primary and `%` secondary
 stress at the start of a syllable, `$` syllable boundary, `?` stød after its carrier, `:` length).
 
-Output (OUT_DIR): da_lex.tsv (word<TAB>IPA, lower case keys) and, if target/release/build_lex exists, da.lex.
+Output (OUT_DIR): da_lex.tsv (word<TAB>IPA, lower case keys) and, if target/release holds the tools, da.l2s (letter-to-sound
+trees trained on it, src/l2s.rs) and da.lex (the words the trees misread, so every NST word keeps its reading).
 With --held N, words with md5("da-held|" + word) % N == 0 go to da_held.tsv instead and are left out of the
 lexicon: that split scores the letter rules on words the lexicon never saw.
 
@@ -163,9 +164,19 @@ def main():
             else:
                 o.write(f"{w}\t{lex[w]}\n")
     print(f"{len(lex)} words ({bad} skipped: unknown symbols), {nh} held out", file=sys.stderr)
-    bl = os.path.join(ROOT, "target", "release", "build_lex")
-    if os.path.exists(bl):
-        subprocess.run([bl, tsv, os.path.join(a.out, "da.lex")], check=True)
+    bins = os.path.join(ROOT, "target", "release")
+    if os.path.exists(os.path.join(bins, "train_l2s")):
+        f = lambda x: os.path.join(a.out, x)
+        # the trees learn the words of one primary stress; da.lex lists the others and what the trees misread
+        with open(f("da_train.tsv"), "w", encoding="utf8") as o, open(f("da_rest.tsv"), "w", encoding="utf8") as r:
+            for l in open(tsv, encoding="utf8"):
+                w, p = l.rstrip("\n").split("\t")
+                (o if p.count("ˈ") == 1 and w.isalpha() else r).write(l)
+        subprocess.run([os.path.join(bins, "train_l2s"), f("da_train.tsv"), f("da.l2s"), "--trees", "5", "--gain", "6", "--bag", "100", "--feat", "40",
+                        "--vowels", "aeiouyæøåéèüöä", "--exceptions", f("da_exc.tsv"), "--test", f("da_held.tsv")], check=True)
+        with open(f("da_list.tsv"), "w", encoding="utf8") as o:
+            o.writelines(sorted(set(open(f("da_exc.tsv"), encoding="utf8")) | set(open(f("da_rest.tsv"), encoding="utf8"))))
+        subprocess.run([os.path.join(bins, "build_lex"), f("da_list.tsv"), f("da.lex")], check=True)
 
 
 if __name__ == "__main__":
