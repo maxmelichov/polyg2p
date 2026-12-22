@@ -176,10 +176,8 @@ i a w we z ze na do ku ôd po za przi sie mi ci mu go
 % = procynt
 & = i
 + = plus
-= = rōwnŏ sie
 € = euro
 $ = dolar
-£ = fōnt
 ° = stopni
 @ = afa
 
@@ -196,11 +194,11 @@ min = minuta, minut
 °C = stopiyń Celsjusza, stopni Celsjusza
 
 [abbrev]
-dr = doktōr
+dr = dochtor
 prof = profesōr
 np = na przikłŏd
 itd = i tak dalij
-nr = nōmer
+nr = numer
 
 [letters]
 a = a

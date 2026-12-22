@@ -15,3 +15,6 @@ The gold has two groups of entries: one writes `minjena` `mʲijɲɛna` (soft pho
 does not (`mjɛxki`, `nanja`). `tools/collapse_hsb.py` folds that difference, `h ~ ɦ` and `ŋk ~ nk`. espeak-ng has no Sorbian voice.
 
 Gaps: loans that keep a foreign stress (`student`, `matematika`) get the initial one; the stress is not marked in the gold.
+
+Scored once at commit 4f8d30d. Changed since (dev 98.7% -> 98.7%): the abbreviation `wzgl.` removed (its expansion is not attested in the
+Upper Sorbian Wikipedia).

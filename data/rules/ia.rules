@@ -59,6 +59,7 @@ ff > f
 g > ɡ
 gg > ɡ
 gi > ʒi / man_{V}
+g > ʒ / oran_e
 h > h
 i > i
 i > j / {*}*{V}{*}*[bcdfghjklmnpqrstvxz]_{V}
@@ -104,11 +105,18 @@ n > ŋ / _(k|ɡ)
 
 [stress]
 penult / m_ka# | m_ko# | m_kas# | m_kos#      // amico, inimico
-// -ica -ico -ide -ido -ula -ulo, -Vle -Vne -Vre
-antepenult / _{CP}+i(ka|ko|de|do)s?# | _{CP}+u(la|lo)s?# | _{CP}+{VP}(le|ne|re)s?#
+// maniera; the present of verbs in -rar -rer, which looks like the future: prepara, considera
+penult / [ij]_ra#
+penult / des_ra# | sid_ra# | ret_ra# | m_ra# | sp_ra# | (kom|se|pre|re)p_ra# | kl_ra# | aɡ_ra# | t͡sel_ra# | tol_ra# | alt_ra# | lib_ra# | ɡen_ra# | sup_ra# | op_ra# | firm_ra# | av_ra# | sf_ra# | kol_ra#
+// future -ra and conditional -rea carry the stress (Wikipedia "Interlingua grammar"): essera, deberea
+final [a] / {VP}(i̯|u̯)?{CP}*[aei]r_#
+penult [e] / {VP}(i̯|u̯)?{CP}*[aei]r_a#
+antepenult / m_nʒia#
+// -ica -ico -ide -ido -ula -ulo, -Vle -Vne -Vre; plurals: homines, mobiles, but animales, errores (from animal, error)
+antepenult / _(i̯|u̯)?{CP}+i(ka|ko|de|do)s?# | _(i̯|u̯)?{CP}+u(la|lo)s?# | _(i̯|u̯)?{CP}+{VP}(le|ne|re)# | _(i̯|u̯)?{CP}+[ie](le|ne|re)s#
 // linea, area, oleo: the vowel before the last consonant
-antepenult / _{CP}+e[ao]s?#
-penult / _{CP}+ik# | _{CP}+[uea]m# | _{CP}*{VP}s# | _{VP}s#
+antepenult / _(i̯|u̯)?{CP}+e[ao]s?#
+penult / _(i̯|u̯)?{CP}+ik# | _(i̯|u̯)?{CP}+[uea]m# | _(i̯|u̯)?{CP}*{VP}s# | _{VP}s#
 final / _{CP}+#
 penult
 
@@ -117,6 +125,8 @@ que ke
 qui ki
 anque ˈaŋke
 proque prˈoke
+perque pˈerke
+esque ˈeske
 chef ʃˈef
 chocolate ʃokolˈate
 ciao tʃˈao
@@ -126,6 +136,10 @@ super sˈuper
 inter ˈinter
 museo musˈeo
 idea idˈea
+camera kˈamera
+littera lˈitera
+puera pˈuera
+puero pˈuero
 pais paˈis
 paises paˈises
 ancora aŋkˈora
@@ -173,7 +187,6 @@ le un e o de a in con per pro ex que qui il io tu me te se nos vos su mi al del 
 $ = dollares
 £ = libras
 ° = grados
-@ = arroba
 
 [abbrev]
 sr = senior

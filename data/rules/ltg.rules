@@ -9,7 +9,6 @@ name = Latgalian
 alias = ltg-lv
 script = Latn
 gold = ltg_latn_narrow
-decimal = komats
 minus = minus
 range = leidz
 times = reizis
@@ -164,10 +163,10 @@ i a ka par pa nu da ar iz pi ni kai
 [symbols]
 % = procenti
 & = i
-+ = pluss
++ = plus
 € = eiro
 $ = dolari
-£ = muorcenis
+£ = muorcīnis
 ° = gradi
 
 [units]

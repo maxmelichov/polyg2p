@@ -16,3 +16,6 @@ a fair phonetic comparison.
 
 Gaps: open or closed e in stems (`students`, `lels`) and `ei` (`veirs` `æi`, `meils` `ɛi`) is lexical; the soft final -s of old
 i-stems (`zivs`, `uops`); words stressed on a later syllable (`itei`); tones.
+
+Scored once at commit b79d1df. Changed since (dev 85.3% -> 85.3%): `+` plus and `£` muorcīnis corrected after the Latgalian Wikipedia,
+the word for the decimal comma removed (not attested there; 3,5 is read as two numbers).

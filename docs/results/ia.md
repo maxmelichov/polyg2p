@@ -14,4 +14,9 @@ double consonants, r/ɾ, ʒ/dʒ, i u as glides, silent h).
 | dev (2026-12-22) | 357 | 80.7% / 97.5% | 3.4% / 0.6% | 69.7% / 86.8% | 4.8% / 2.0% |
 | test, scored once | 86 | 81.4% / 95.3% | 3.5% / 1.1% | 72.1% / 86.0% | 4.9% / 2.5% |
 
-The gold has no stress. The three-syllable stress of single words outside the endings above is not modelled.
+The gold has no stress. Proparoxytones outside the endings above (numero, ultime) follow the general rule, which the source allows.
+
+Scored once at commit 29a3e68. Changed since (dev 97.5% -> 97.5%): the stress of the future -ra and conditional -rea (Wikipedia
+"Interlingua grammar"), of plurals (errores, homines) and of words with a diphthong (autos); `k` in perque and esque like the
+source's anque, proque ("terms derived from" que); `ʒ` in orange (named there); an unsourced word for `@` removed. usque and alique keep
+`kw`: they are not derived from que and no source was found.

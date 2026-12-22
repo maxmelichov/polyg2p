@@ -14,3 +14,6 @@ WikiPron `ido_latn_broad`; "lang" folds the choices the norm leaves to the speak
 | test, scored once | 1365 | 86.7% / 99.6% | 1.9% / 0.1% | 87.3% / 97.8% | 1.8% / 0.3% |
 
 On the uncollapsed score espeak-ng is 0.6 points ahead; those differences are the free variants above. The gold has no stress.
+
+Scored once at commit 29a3e68. Changed since (dev 99.4% -> 99.4%): the stress of words whose only two vowels are i/u + vowel (dio, frua;
+source: the accent rule in Wikipedia "Ido"), and an unsourced word for `£` removed.

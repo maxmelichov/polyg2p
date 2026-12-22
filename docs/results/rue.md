@@ -14,3 +14,5 @@ Broad fold only. The gold has 107 words, so this is indicative. espeak-ng has no
 
 Gap: the stress. It is free and mobile in most varieties and not written; the file follows an acute accent in the text and
 writes the penult (the Lemko rule) otherwise. Not measured: the gold has no marks.
+
+Scored once at commit caac75b. Changed since (dev 94.3% -> 94.3%): unit names corrected to центіметер, кілоґрам after the Rusyn Wikipedia.

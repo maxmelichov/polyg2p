@@ -16,3 +16,6 @@ Broad fold only. espeak-ng has no Kashubian voice.
 Gaps: the stress is free and partly mobile in the north and centre and is not written in the spelling; the file writes the
 fixed initial stress of the south, which is not measured (no marks in the gold). The Tatoeba sentences mix spellings
 (`wòn`, `kniżka`), read as written.
+
+Scored once at commit 82038c0. Changed since (dev 99.7% -> 99.7%): `[units]` added; the words for the decimal comma, `£` and `@`
+removed, because the Kashubian Wikipedia does not attest them (3,5 is read as two numbers).

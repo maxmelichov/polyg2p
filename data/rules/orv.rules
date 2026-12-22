@@ -9,7 +9,6 @@ name = Old East Slavic
 alias = orv-ru
 script = Cyrl
 gold = orv_cyrl_broad
-minus = минусъ
 
 [classes]
 FV = и е ѥ ѣ ь ѧ ѩ ꙗ ю

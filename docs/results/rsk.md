@@ -15,3 +15,6 @@ no stress marks. espeak-ng has no Rusyn voice.
 
 Gaps: the few words with irregular stress (interjections, pronouns in -шик); proclitics that take the stress (`до нас`); the
 gold's extra sibilant in `вчас`, `вчера` (`fʃtʃ`) is not written.
+
+Scored once, before commit ceb4740. Changed since (dev 99.2% -> 99.2%): `[abbrev]` added (in that commit already); `€` read as евро, the
+form of the Pannonian Rusyn Wikipedia.

@@ -16,3 +16,6 @@ is not measured. espeak-ng has no Silesian voice.
 
 Gaps: German names with r+z or n+h (`fyrzich`, `krankynhaus`), `ou` in loans, hyphen-free compounds. Numbers use one form
 of 21, 22 (`dwadzieścia jedyn`), not the older inverted `jedyn a dwadzieścia`.
+
+Scored once at commit 82038c0. Changed since (dev 99.4% -> 99.4%): `[units]` added; words that I had written without a source checked
+against the Silesian Wikipedia: `dr` dochtor, `nr` numer corrected, the words for `=` and `£` removed (no attestation found).

@@ -10,7 +10,6 @@ name = Kashubian
 alias = csb-pl
 script = Latn
 gold = csb_latn_broad
-decimal = kòma
 minus = minus
 range = do
 times = razë
@@ -171,9 +170,7 @@ a i ë ò w we z ze na do kù òd pò za przë sã mie ce mù
 = = równo
 € = eùro
 $ = dolar
-£ = fùnt
 ° = stopni
-@ = małpa
 
 [units]
 km = kilométer, kilométrów

@@ -9,7 +9,6 @@ name = Old Church Slavonic
 alias = chu
 script = Cyrl
 status = unmeasured
-minus = минусъ
 
 [classes]
 GL = ⰰ ⰱ ⰲ ⰳ ⰴ ⰵ ⰶ ⰷ ⰸ ⰹ ⰺ ⰻ ⰽ ⰾ ⰿ ⱀ ⱁ ⱂ ⱃ ⱄ ⱅ ⱆ ⱇ ⱈ ⱉ ⱊ ⱋ ⱌ ⱍ ⱎ ⱏ ⱐ ⱑ ⱒ ⱓ ⱔ ⱗ ⱘ ⱙ ⱚ ⱛ
