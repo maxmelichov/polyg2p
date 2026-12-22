@@ -18,3 +18,4 @@ Gold: WikiPron `osx_latn_broad` and Wiktionary `wikt_osx` (words without length 
 * Length in plain spelling is only partly recovered (endings, rarer stems).
 * `god` (God) and `gōd` (good) need the mark; `god` is read short.
 * ē and ō are [ɛː ɔː] or [eː oː] by origin; only the frequent stems are told apart.
+* `c` before e and i is read [ks]; in Old Saxon texts (`rîceo`) it is [k]. Not corrected, because the test part was already scored.
