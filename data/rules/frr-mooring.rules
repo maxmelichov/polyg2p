@@ -1,7 +1,8 @@
 // North Frisian of the mainland, Bökingharde dialect (Mooring, Frasch), the dialect most taught on the mainland.
-// Built on frr.rules (Föhr and Amrum); this file holds what differs. Letter values and number words written from general
-// knowledge, no source opened; checked against the dev part of wikt_frr (rows of this dialect).
+// Built on frr.rules (Föhr and Amrum); this file holds what differs. Letter values written from general knowledge, no source opened; checked against the dev part of wikt_frr (rows of this dialect).
 // å åå are [ɔ ɔː], ou is [ɔʊ̯], single vowels are short also in open syllables (gripe, wine), r before t k is [ɐ̯], -i is [ɪ].
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "North Frisian" (A. Walker), to
+// 2000: dörti, sösti, söwenti; hunert and duusend as in the Wiktionary entries, which write dorti, süsti, soowenti.
 name = North Frisian (Mooring)
 alias = mooring frasch
 script = Latn

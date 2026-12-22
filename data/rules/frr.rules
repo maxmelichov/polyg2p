@@ -1,10 +1,12 @@
 // North Frisian of the islands Föhr and Amrum (Fering-Öömrang), the dialect group most texts are written in today.
 // The mainland dialect is in frr-mooring.rules, the dialect of Sylt in frr-sylt.rules.
-// Letter values and number words written from general knowledge, no source opened; checked against the dev part of
+// Letter values written from general knowledge, no source opened; checked against the dev part of
 // frr_latn_narrow and wikt_frr.
 // The spelling shows vowel length (double letters are long, single letters always short, also in open syllables), ia ua are
 // [iɐ̯ uɐ̯], tj dj nj lj are palatal. What it does not show and this file does: g is [x] or [ç] at the end of a syllable, r is
 // [ɐ̯] after a vowel and [x] before t k p; s between vowels is [z].
+// Numbers: the Wiktionary number module for Föhr-Amrum (1 to 99, the unit first with -an-), hunert and düüsen from
+// the Wiktionary entries.
 name = North Frisian
 alias = fering oomrang
 script = Latn

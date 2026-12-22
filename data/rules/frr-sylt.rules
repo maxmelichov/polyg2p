@@ -1,8 +1,9 @@
 // North Frisian of the island Sylt (Söl'ring).
-// Built on frr.rules (Föhr and Amrum); this file holds what differs. Letter values and number words written from general
-// knowledge, no source opened; checked against the dev part of wikt_frr (rows of this dialect).
+// Built on frr.rules (Föhr and Amrum); this file holds what differs. Letter values written from general knowledge, no source opened; checked against the dev part of wikt_frr (rows of this dialect).
 // aa is [oː], ia ua are [ɛɐ̯ ɔɐ̯], long before r; final -i is [ə]; v d g s are voiceless at the end; p t k are lax between
 // vowels ([b d ɡ]); đ (older [ð]) is [l].
+// Numbers: the Wiktionary entries marked Sylt: fif, soks, soowen, elev, twelev, trötain … niigentain, twuntig …
+// neegentig, hönert, düüsend, and jenentwuntig 21 for the compounds. nul and miljoon are those of frr.rules.
 name = North Frisian (Sylt)
 alias = solring soelring sylt
 script = Latn
@@ -63,7 +64,7 @@ gg > ɡ
 12: twelev
 13: trötain
 14: fjuurtain
-15: füftain
+15: fiftain
 16: sokstain
 17: soowentain
 18: achtain
@@ -73,13 +74,13 @@ gg > ɡ
 40: [>>-en-]fiartig
 50: [>>-en-]föftig
 60: [>>-en-]söstig
-70: [>>-en-]soowentig
+70: [>>-en-]sööwentig
 80: [>>-en-]tachentig
 90: [>>-en-]neegentig
-100: hunert[ >>]
-200: << hunert[ >>]
-1000: düüsent[ >>]
-2000: << düüsent[ >>]
+100: hönert[ >>]
+200: << hönert[ >>]
+1000: düüsend[ >>]
+2000: << düüsend[ >>]
 1000000: << miljoon[ >>]
 
 [clitics]

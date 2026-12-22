@@ -2,8 +2,11 @@
 
 Rule file `data/rules/nds.rules`. Variety: Northern Low Saxon (Hamburg, Holstein, Bremen) in the Sass spelling: long `a`
 ɔː (`Water` `vˈɔːtɐ`), initial `st sp sl` with [s], r after a vowel ɐ, final devoicing, schwa in `be- ge- ver-` and
-in the endings. Status: indicative (263 dev words from many dialects). Letter values and number words written from general knowledge,
+in the endings. Status: indicative (263 dev words from many dialects). Letter values written from general knowledge,
 no source opened; checked against the dev part of nds_latn_broad.
+
+Numbers: the Wiktionary number module for Low German and Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Low Saxon"
+(R. F. Hahn).
 
 ## Accuracy
 
