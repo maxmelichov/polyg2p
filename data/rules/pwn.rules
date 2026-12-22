@@ -1,0 +1,120 @@
+// Paiwan (pinayuanan), Central dialect, the official spelling of 2005.
+// Sources: Wikipedia "Paiwan language" (sounds, spelling); omniglot.com, numbers in Paiwan.
+// tj dj lj are the palatals c ɟ ʎ, dr ɖ, l ɭ, c t͡s, e ə, ʼ ʔ. Stress on the penult, on the last syllable when the penult is ə.
+name = Paiwan
+alias = paiwanese pwn-tw
+script = Latn
+gold = wikt_pwn
+status = indicative
+apostrophe = ʼ always
+decimal = tin
+minus = neka
+
+[classes]
+V = a e i o u ā ē ī ō ū á é í ó ú
+C = b c d f g h j k l m n ñ p q r s t v w x y z
+L = aː eː iː oː uː
+S = i̯ u̯ e̯ o̯
+N = a e i o u aː eː iː oː uː
+K = p b t d k ɡ m n ŋ q ʔ ʡ s z f v h ħ x χ ʜ β ɣ l ɭ ɺ ɾ r w j ʎ ð c ɟ ɖ t͡s t͡ɕ ɕ ʑ t͡ʃ
+
+[map]
+
+a > a
+e > ə
+i > i
+o > o
+u > u
+b > b
+c > t͡s
+d > d
+dj > ɟ
+dr > ɖ
+f > f
+g > ɡ
+h > h
+j > ɟ
+k > k
+l > ɭ
+lj > ʎ
+ł > ʎ
+m > m
+n > n
+ng > ŋ
+p > p
+q > q
+r > r
+s > s
+t > t
+tj > c
+v > v
+w > w
+x > k s
+y > j
+z > z
+ʼ > ʔ
+- > 0
+ay > a j / _# | _{C}
+aw > a w / _# | _{C}
+
+[stress]
+final / ə{K}*_
+penult
+
+[clitics]
+a i ta na nua tua ka
+
+[words]
+km kilumˈitu
+
+[num]
+0: neka
+1: ita
+2: dusa
+3: tjelu
+4: spatj
+5: lima
+6: unem
+7: pitju
+8: alu
+9: siva
+10: tapuluq[ saka >>]
+20: << a puluq[ saka >>]
+100: taiday[ saka >>]
+200: << iday[ saka >>]
+1000: takuzulj[ saka >>]
+2000/1000: << kuzulj[ saka >>]
+10000/10000: takudraw[ saka >>]
+20000/10000: << kudraw[ saka >>]
+
+[symbols]
+& = katua
+$ = paisu
+
+[letters]
+a = ej
+b = bi
+c = si
+d = di
+e = i
+f = ef
+g = d͡ʒi
+h = ejt͡ʃ
+i = aj
+j = d͡ʒej
+k = kej
+l = el
+m = em
+n = en
+o = ow
+p = pi
+q = kju
+r = ar
+s = es
+t = ti
+u = ju
+v = vi
+w = dabolju
+x = eks
+y = waj
+z = zi

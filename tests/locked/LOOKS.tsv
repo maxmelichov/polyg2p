@@ -61,3 +61,7 @@
 2026-12-22	wikt_bjn words sha256%5==0	f91b2c964c7342691e1a802e253c138acb5db8a59da298505ac3c509b2f70a56	-	-	rule file bjn: polyg2p broad acc 75.0% PER 5.3%; polyg2p lang acc 75.0% PER 5.3% (n 4)
 2026-12-22	wikt_bbc words sha256%5==0	ef5fa0a294eeba0f813198250cbb82c4eda34c4a45c976d6775c942aa8b6a87e	-	-	rule file bbc: polyg2p broad acc 33.3% PER 18.8%; polyg2p lang acc 33.3% PER 18.8% (n 3)
 2026-12-22	wikt_nia words sha256%5==0	a1422ccda1dba76d11d83a7fc4b7572a329c915b379019f0a3e4cb600d8d8930	-	-	rule file nia: polyg2p broad acc 88.9% PER 2.9%; polyg2p lang acc 88.9% PER 2.9% (n 9)
+2026-12-22	wikt_szy words sha256%5==0	dd68c0dcc3702e93dda6b7a7f984d48c3497623be646e60e488547ee1be764e9	-	-	rule file szy: polyg2p broad acc 98.4% PER 0.3%; polyg2p lang acc 98.4% PER 0.3% (n 124)
+2026-12-22	wikt_ami words sha256%5==0	5b258b290c92ebe76542298824db93281a8c69a4fd9c6b0dbebde02e8d192de1	-	-	rule file ami: polyg2p broad acc 100.0% PER 0.0%; polyg2p lang acc 100.0% PER 0.0% (n 2)
+2026-12-22	wikt_pwn words sha256%5==0	e6e66bc562fe02bffbcc68222d4c53e64d3ac76fb8ac8824f53c806fca971fc7	-	-	rule file pwn: polyg2p broad acc 75.0% PER 6.2%; polyg2p lang acc 100.0% PER 0.0% (n 4)
+2026-12-22	wikt_tay words sha256%5==0	b869ceb3350a781379b7ce249c4bb444e89879752ceba101eb3b97808b595823	-	-	rule file tay: polyg2p broad acc 73.3% PER 8.9%; polyg2p lang acc 80.0% PER 6.3% (n 15)
