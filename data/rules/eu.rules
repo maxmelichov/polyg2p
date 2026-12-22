@@ -1,0 +1,115 @@
+// Basque (standard, batua). Rules from the Euskaltzaindia pronunciation norm for the standard language.
+name = Basque
+alias = eus baq eu-es
+script = Latn
+gold = eus_latn_broad eus_latn_narrow
+decimal = koma
+minus = minus
+
+[classes]
+V = a e i o u ü
+C = b c d f g h j k l m n p q r s t v w x z ñ
+
+[map]
+a > a
+b > b
+c > k
+c > s / _[ei]
+ch > t͡ʃ
+ç > s̻
+d > d
+dd > ɟ
+e > e
+f > f
+g > ɡ
+h > 0
+i > i
+in > ɲ / {V}_{V}
+il > ʎ / {V}_{V}
+j > j
+k > k
+l > l
+ll > ʎ
+m > m
+n > n
+ñ > ɲ
+o > o
+p > p
+q > k
+qu > k / _[ei]
+r > ɾ
+r > r / #_ | _# | _{C} | [lns]_
+rr > r
+s > s̺
+t > t
+tt > c
+ts > t͡s̺
+tx > t͡ʃ
+tz > t͡s̻
+u > u
+ü > y
+v > b
+w > w
+x > ʃ
+y > i
+y > j / _{V}
+z > s̻
+
+[post]
+n > ŋ / _(k|ɡ)
+n > m / _(b|p)
+
+[stress]
+mono = yes
+2
+initial
+
+[num]
+0: zero
+1: bat
+2: bi
+3: hiru
+4: lau
+5: bost
+6: sei
+7: zazpi
+8: zortzi
+9: bederatzi
+10: hamar
+11: hamaika
+12: hamabi
+13: hamahiru
+14: hamalau
+15: hamabost
+16: hamasei
+17: hamazazpi
+18: hemezortzi
+19: hemeretzi
+20: hogei[ta >>]
+40/20: berrogei[ta >>]
+60/20: hirurogei[ta >>]
+80/20: laurogei[ta >>]
+100: ehun[ eta >>]
+200: berrehun[ eta >>]
+300: hirurehun[ eta >>]
+400: laurehun[ eta >>]
+500: bostehun[ eta >>]
+600: seiehun[ eta >>]
+700: zazpiehun[ eta >>]
+800: zortziehun[ eta >>]
+900: bederatziehun[ eta >>]
+1000: mila[ >>]
+2000: << mila[ >>]
+1000000: milioi bat[ >>]
+2000000: << milioi[ >>]
+
+[symbols]
+% = ehuneko
+& = eta
++ = gehi
+€ = euro
+$ = dolar
+£ = libera
+@ = a bildua
+° = gradu
+= = berdin
