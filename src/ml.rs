@@ -8,6 +8,7 @@
 //! * `റ്റ` after a vowel is the geminate `rː`, after a consonant the stop `t` (`ലിസ്റ്റ് lˈistɨ`); a stop before the
 //!   vowel sign `ൃ` stays voiceless (`അതൃപ്തി ˈɐtɾupti`); the au sign is written `ൗ` or `ൌ`;
 //! * `ം` is the homorganic nasal before a stop and `m` finally; `ന` is dental `n̪` before a dental stop; `ഴ` `ɻ`, `ള` `ɭ`, `റ` `r`, `ര` `ɾ`, `ഫ` `f`;
+//! * the kk of the verb endings `-ിക്കുക -ിക്കും -ിക്കുന്നു -യ്ക്കുക` is palatal, `kːj`;
 //! * stress on the first syllable (espeak writes secondary stress too; not written here).
 
 use crate::dravid::{self, Cfg};
@@ -159,6 +160,17 @@ pub fn word(lw: &str) -> String {
     // the au length mark ൗ (U+0D57) alone is the modern spelling of the au sign ൌ (U+0D4C = െ + ൗ); it was dropped
     // (പൗരൻ read as pɐɾɐn)
     let lw = lw.replace("\u{0D46}\u{0D57}", "\u{0D4C}").replace('\u{0D57}', "\u{0D4C}");
+    // the kk of the verb endings -ിക്കുക -ിക്കും -ിക്കുന്നു, -യ്ക്കുക is palatal, kːj (Wiktionary writes it in 380 of 416 and
+    // 49 of 49 such infinitives; ചിരിക്കുക cirikːjuɡɐ, അടയ്ക്കുക ɐɖɐkːjuɡɐ); the noun-initial kk of അടിക്കുറിപ്പ് is not
+    let mut lw = lw;
+    for tail in ["ക", "ം", "ന്ന", "മ്പ", "വാ", "മോ"] {
+        for before in ["ി", "യ്"] {
+            let from = format!("{before}ക്കു{tail}");
+            if lw.contains(&from) {
+                lw = lw.replace(&from, &format!("{}ക്ക്യു{tail}", before.trim_end_matches("യ്")));
+            }
+        }
+    }
     dravid::word(&lw, &CFG).replace("nt", "n̪t").replace("nd", "n̪d").replace("nr", "nd")
 }
 
@@ -177,9 +189,12 @@ mod tests {
             ("സന്തോഷം", "sˈɐn̪toːʂɐm"),
             ("അവന്‍", "ˈɐʋɐn"), // legacy chillu: n + virama + ZWJ, no closing vowel
             ("അട്ടുക", "ˈɐʈːuɡɐ"),
+            ("ചിരിക്കുക", "cˈiɾikːjuɡɐ"),
+            ("അടയ്ക്കുന്നു", "ˈɐɖɐkːjunːu"),
+            ("അടിക്കുറിപ്പ്", "ˈɐɖikːuripːɨ"),
             ("അങ്കം", "ˈɐŋkɐm"),
             ("കടുപ്പ്", "kˈɐɖupːɨ"),
-            ("ആചരിക്കുക", "ˈaːɟɐɾikːuɡɐ"),
+            ("ആചരിക്കുക", "ˈaːɟɐɾikːjuɡɐ"),
             ("അടിയന്തര", "ˈɐɖijɐn̪tɐɾɐ"),
             ("അണ്ടി", "ˈɐɳɖi"),
             ("ഉണക്കമുന്തിരി", "ˈuɳɐkːɐmun̪tiɾi"),
