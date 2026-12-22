@@ -25,6 +25,7 @@ pub mod nn;
 pub mod num;
 pub mod norm;
 pub mod ruleset;
+pub mod reader;
 pub mod units;
 pub mod ru;
 pub mod spell;
@@ -727,6 +728,8 @@ pub struct G2p {
     ar: [OnceLock<Option<tagger::Tagger>>; 3],
     /// optional per-word dialect reflexes (`ar-lex.tsv`), installed into `ar` on first use
     ar_lex: OnceLock<()>,
+    /// optional reading models of rule-file languages (`<code>.g2p`, `<code>-read.tsv`; reader.rs)
+    readers: std::sync::Mutex<std::collections::HashMap<Lang, Option<std::sync::Arc<reader::Reader>>>>,
     dropped: std::sync::Mutex<std::collections::HashMap<Lang, std::sync::Arc<Vec<char>>>>,
 }
 
@@ -775,7 +778,7 @@ impl G2p {
     /// Without it, each language falls back to its built-in resources and rules.
     pub fn new(data_dir: Option<&Path>) -> Self {
         let _ = DATA_DIR.set(data_dir.map(|p| p.to_path_buf()));
-        G2p { data_dir: data_dir.map(|p| p.to_path_buf()), en: OnceLock::new(), de: OnceLock::new(), it: OnceLock::new(), ru: OnceLock::new(), poly: [OnceLock::new(), OnceLock::new(), OnceLock::new()], am: OnceLock::new(), ja: OnceLock::new(), zh: OnceLock::new(), yue: OnceLock::new(), ar: [OnceLock::new(), OnceLock::new(), OnceLock::new()], ar_lex: OnceLock::new(), dropped: Default::default() }
+        G2p { data_dir: data_dir.map(|p| p.to_path_buf()), en: OnceLock::new(), de: OnceLock::new(), it: OnceLock::new(), ru: OnceLock::new(), poly: [OnceLock::new(), OnceLock::new(), OnceLock::new()], am: OnceLock::new(), ja: OnceLock::new(), zh: OnceLock::new(), yue: OnceLock::new(), ar: [OnceLock::new(), OnceLock::new(), OnceLock::new()], ar_lex: OnceLock::new(), dropped: Default::default(), readers: Default::default() }
     }
 
     fn file(&self, name: &str) -> Option<PathBuf> {
@@ -817,6 +820,12 @@ impl G2p {
         };
         let k = usize::from(d != ar::Dialect::Msa);
         load(2).or_else(|| load(k)).or_else(|| load(1 - k))
+    }
+
+    /// The reading model of a rule-file language, if its file is in the data directory.
+    fn reader(&self, lang: Lang) -> Option<std::sync::Arc<reader::Reader>> {
+        let code = lang.rule_file()?.code;
+        self.readers.lock().unwrap().entry(lang).or_insert_with(|| self.file(&format!("{code}.g2p")).and_then(|p| reader::Reader::open(&p, self.file(&format!("{code}-read.tsv")).as_deref())).map(std::sync::Arc::new)).clone()
     }
 
     /// Install the per-word Arabic dialect lexicon of the data pack (`ar-lex.tsv`), once.
@@ -1201,6 +1210,15 @@ impl G2p {
         } else {
             text
         };
+        // a rule-file language that leaves vowels out: the reading model writes them (reader.rs)
+        let read;
+        let text = match self.reader(lang) {
+            Some(tg) => {
+                read = reader::write_out(&tg, text);
+                read.as_str()
+            }
+            None => text,
+        };
         let mut outs = self.token_outs(text, lang);
         hetero::apply(self, lang, &mut outs);
         match lang {
@@ -1333,7 +1351,7 @@ impl G2p {
             Lang::Ha => Some(ha::prenormalize(text)),
             // abbreviations, Greek-capital acronyms, ranges, fractions, degrees (el_text.rs)
             Lang::El => Some(el_text::prenormalize(text)),
-            Lang::Rules(_) if lang.is_non_latin() => Some(ruleset::punct(text).into_owned()),
+            Lang::Rules(i) if lang.is_non_latin() => Some(ruleset::punct(text, ruleset::entry(i).rules().comma_thousands).into_owned()),
             _ => None,
         };
         let text = pre.as_deref().unwrap_or(text);

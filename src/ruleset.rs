@@ -1551,9 +1551,13 @@ fn apply(r: &Rule, w: &mut Vec<Seg>, rules: &Rules) -> bool {
     changed
 }
 
-/// Sentence punctuation of the scripts the rule files use, as the marks the tokenizer keeps.
-pub fn punct(text: &str) -> std::borrow::Cow<'_, str> {
+/// Sentence punctuation of the scripts the rule files use, as the marks the tokenizer keeps, and the Arabic number signs
+/// as the ones of the language (`comma`: 1,000 is a thousand there).
+pub fn punct(text: &str, comma: bool) -> std::borrow::Cow<'_, str> {
     let to = |c: char| match c {
+        '\u{066A}' => Some('%'),
+        '\u{066B}' => Some(if comma { '.' } else { ',' }),
+        '\u{066C}' => Some(if comma { ',' } else { '.' }),
         '\u{060C}' | '\u{3001}' | '\u{104A}' | '\u{1802}' | '\u{1808}' | '\u{0F14}' | '\u{0701}' => Some(','),
         '\u{061B}' => Some(';'),
         '\u{061F}' | '\u{0706}' => Some('?'),
@@ -1570,6 +1574,12 @@ mod tests {
 
     fn parse(s: &str) -> (Rules, Vec<String>) {
         Rules::parse(Box::leak(s.to_string().into_boxed_str()))
+    }
+
+    #[test]
+    fn arabic_number_signs() {
+        assert_eq!(punct("۱٬۲۵۰٫۵٪؟", true), "۱,۲۵۰.۵%?");
+        assert_eq!(punct("١٬٢٥٠٫٥", false), "١.٢٥٠,٥");
     }
 
     #[test]

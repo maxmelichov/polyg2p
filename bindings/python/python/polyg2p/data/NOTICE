@@ -372,3 +372,14 @@ data/tl_stress.tsv (Tagalog stress classes), compiled in
     L. Bloomfield, Tagalog Texts with Grammatical Analysis (1917, etext 50797) and S. G. Calderon, Diccionario
     Ingles-Español-Tagalog (1915, etext 20738), and from tools/tl_stress_own.txt, a list written by the polyg2p
     authors.
+fa.g2p - Persian reading model, in the wheel: trained by tools/train_reader.py on HomoRich-G2P-Persian (Mahta Fetrat Qharabagh
+    et al., CC0 1.0, https://huggingface.co/datasets/MahtaFetrat/HomoRich-G2P-Persian), whose sentences come from Common Voice
+    (CC0), ManaTTS (CC0), the dataset's own annotators and GPT-4o. SentenceBench and KaamelDict (GPL) and WikiPron / Wiktionary
+    (CC BY-SA) were not used for it; SentenceBench and WikiPron are evaluation only.
+
+ur.g2p, ur-read.tsv - Urdu reading model and word list, in the wheel: built by tools/ur_lexicon.py, tools/ur_rows.py and
+    tools/train_reader.py from Hindi - Urdu spelling pairs of Wikidata lexemes (CC0), Hindi and Urdu text of IndicCorpV2
+    (AI4Bharat, CC0) and Common Voice sentences (CC0), the Hindi rules of src/hi.rs, readings of Persian loans from
+    HomoRich-G2P-Persian (CC0) and hand-written readings (tools/ur_readings.txt). Candidates were ranked with romanised words of
+    Aksharantar (AI4Bharat, https://huggingface.co/datasets/ai4bharat/Aksharantar: mined part CC0, manual part CC BY 4.0; its
+    Dakshina part, CC BY-SA, was left out); no word of it is in the files. WikiPron / Wiktionary is evaluation only.
