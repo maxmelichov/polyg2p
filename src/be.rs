@@ -1,7 +1,7 @@
 //! Belarusian grapheme-to-phoneme: Cyrillic script (the official `narkamaŭka` orthography) to IPA.
 //!
 //! Belarusian spelling is phonemic: *akanne* and *jakanne* are written (вада́ / во́ды, зямля́ / зе́млі), so an unstressed
-//! о е э that is still written (`во́рна-бле́дны`, `велікі́`, `экра́н`) keeps its vowel. What the spelling does not give is the
+//! о е э that is still written (`экра́н`, `рэстара́н`) keeps its vowel. What the spelling does not give is the
 //! stress. It comes from, in order: an explicit mark (U+0301 over the vowel), `ё`, the table of frequent words here, and a
 //! character n-gram classifier (`stress_ngram.rs`, `data/be_stress.bin`, converted from the MIT-licensed silero-stress
 //! model, see NOTICE).
@@ -572,7 +572,7 @@ mod tests {
             ("універсітэта", "unʲivʲɛrsʲitˈɛta"),
             ("ўдваіх", "wdvajˈix"),
             ("сям'я", "sʲamjˈa"),
-            ("велікі", "vʲɛlʲˈikʲi"),
+            ("вялікі", "vʲalʲˈikʲi"),
         ] {
             assert_eq!(word(w), p, "{w}");
         }
