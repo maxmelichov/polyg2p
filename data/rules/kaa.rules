@@ -1,0 +1,186 @@
+// Karakalpak (standard), Latin alphabet of 2016. Written from published descriptions:
+// en.wikipedia.org/wiki/Karakalpak_language (Menges 1947 and the alphabet laws cited there). Phonemic spelling: q ǵ ń x h have
+// their own letters. Word-initial e o ó of native words are je wo wœ (the 2009 alphabet wrote them ye wo wó).
+// Not shown: stress (final, before the negation; the question particle is a word of its own).
+name = Karakalpak
+alias = qaraqalpaq kaa-latn kaa-uz
+script = Latn
+status = unmeasured
+decimal = pútin
+minus = minus
+
+[classes]
+LL = a á e i ı í o ó u ú
+C = b d f ɡ ɣ h x ʒ k q l m n ŋ p r s ʃ t t͡s t͡ʃ v w j z
+
+[pre]
+// spellings of 1995-2009 with an apostrophe after the letter
+aʻ > á
+oʻ > ó
+uʻ > ú
+gʻ > ǵ
+nʻ > ń
+iʻ > ı
+a' > á
+o' > ó
+u' > ú
+g' > ǵ
+n' > ń
+i' > ı
+a’ > á
+o’ > ó
+u’ > ú
+g’ > ǵ
+n’ > ń
+i’ > ı
+í > ı
+
+[map]
+a > ɑ
+á > æ
+b > b
+c > t͡s
+ch > t͡ʃ
+d > d
+e > e
+e > je / #_~v
+f > f
+g > ɡ
+ǵ > ɣ
+h > h
+x > x
+i > i
+ı > ɯ
+j > ʒ
+k > k
+q > q
+l > l
+m > m
+n > n
+ń > ŋ
+o > o
+o > wo / #_
+ó > œ
+ó > wœ / #_
+p > p
+r > r
+s > s
+sh > ʃ
+t > t
+u > u
+ú > y
+v > v
+w > w
+y > j
+z > z
+
+[post]
+n > ŋ / _(k|ɡ|q|ɣ)
+n > m / _(b|p)
+
+[stress]
+mono = yes
+-2 / _{C}+(mɑs|mes|mɑj|mej)#
+-3 / _{C}*(mɑ|me)(dɯ|di|dɯm|dim|dɯŋ|diŋ|dɯq|dik|ɣɑn|ɡen)#
+final
+
+[words]
+qayda qˈɑjdɑ
+qalay qˈɑlɑj
+qashan qˈɑʃɑn
+nege nˈeɡe
+
+[clitics]
+hám menen da de ta te ma me ba be pa pe
+
+[symbols]
+% = procent
+& = hám
++ = plyus
+= = teń
+€ = evro
+$ = dollar
+£ = funt
+° = gradus
+№ = nomer
+
+[units]
+km = kilometr
+m = metr
+sm = santimetr
+mm = millimetr
+kg = kilogramm
+g = gramm
+l = litr
+ga = gektar
+t = tonna
+
+[num]
+%cardinal
+0: nol
+1: bir
+2: eki
+3: úsh
+4: tórt
+5: bes
+6: altı
+7: jeti
+8: segiz
+9: toǵız
+10: on[ >>]
+20: jigirma[ >>]
+30: otız[ >>]
+40: qırıq[ >>]
+50: eliw[ >>]
+60: alpıs[ >>]
+70: jetpis[ >>]
+80: seksen[ >>]
+90: toqsan[ >>]
+100: júz[ >>]
+200: << júz[ >>]
+1000: mıń[ >>]
+2000: << mıń[ >>]
+1000000: << million[ >>]
+1000000000: << milliard[ >>]
+1000000000000: << trillion[ >>]
+%ordinal
+0: nolinshi
+1: birinshi
+2: ekinshi
+3: úshinshi
+4: tórtinshi
+5: besinshi
+6: altınshı
+7: jetinshi
+8: segizinshi
+9: toǵızınshı
+10: onınshı
+11: on >>
+20: jigirmanshı
+21: jigirma >>
+30: otızınshı
+31: otız >>
+40: qırqınshı
+41: qırıq >>
+50: eliwinshi
+51: eliw >>
+60: alpısınshı
+61: alpıs >>
+70: jetpisinshi
+71: jetpis >>
+80: sekseninshi
+81: seksen >>
+90: toqsanınshı
+91: toqsan >>
+100: júzinshi
+101: júz >>
+200: <%cardinal< júzinshi
+201: <%cardinal< júz >>
+1000: mıńınshı
+1001: mıń >>
+2000: <%cardinal< mıńınshı
+2001: <%cardinal< mıń >>
+1000000: <%cardinal< millionınshı
+1000001: <%cardinal< million >>
+1000000000: <%cardinal< milliardınshı
+1000000001: <%cardinal< milliard >>
