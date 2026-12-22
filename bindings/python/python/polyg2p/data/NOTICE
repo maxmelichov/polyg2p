@@ -364,6 +364,10 @@ yue.lex - Cantonese lexicon (src/yue.rs), 3.4 MB, in the wheel: built by tools/b
         Linguistics Infrastructure Development Workgroup (CanCLID): CC BY 4.0, https://github.com/rime/rime-cantonese,
         https://github.com/CanCLID/rime-cantonese-upstream; changed: keyed by simplified characters, merged with the
         sources below. The ODbL file jyut6ping3.maps is not used.
+        rime-cantonese-upstream names as sources of its entries, among others, the word list of words.hk ("Data License:
+        public domain. Credits to words.hk appreciated.", https://words.hk/faiman/analysis/wordslist/, read 2026-12-22), the
+        LSHK Jyutping table, hambaanglaang.hk and printed dictionaries; it does not say which entry comes from which, and
+        states no separate terms for them. No words.hk dictionary entry (Non-Commercial Open Data License) was downloaded.
     ToJyutping readings (trie.txt): BSD-2-Clause, Copyright (c) 2024 Cantonese Computational Linguistics Infrastructure
         Development Workgroup, https://github.com/CanCLID/ToJyutping (licence text below)
     HKCanCor (reading counts of the dev part of a hash split of its files): CC BY 4.0, attribution: Luke & Wong, 2015

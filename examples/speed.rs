@@ -1,4 +1,4 @@
-//! Sentences per second on one thread and on all cores, without start-up: `cargo run --release --example speed -- DATA_DIR code=file.txt ...`
+//! Sentences per second on one thread, first pass over the text, without start-up: `cargo run --release --example speed -- DATA_DIR code=file.txt ...`
 use polyg2p::{G2p, Lang};
 use std::time::Instant;
 
@@ -11,13 +11,11 @@ fn main() {
         let text = std::fs::read_to_string(file).expect("file");
         let t: Vec<&str> = text.lines().collect();
         g.phonemize(t[0], l);
-        let mut best = f64::MAX;
-        for _ in 0..3 {
-            let s = Instant::now();
-            let n: usize = t.iter().map(|t| g.phonemize(t, l).len()).sum();
-            assert!(n > 0);
-            best = best.min(s.elapsed().as_secs_f64());
-        }
-        println!("{code} {:.1}k sentences/s on one thread", t.len() as f64 / best / 1000.0);
+        // one pass over text the thread has not seen: words are remembered, so a second pass would be faster
+        let s = Instant::now();
+        let n: usize = t.iter().map(|t| g.phonemize(t, l).len()).sum();
+        let time = s.elapsed().as_secs_f64();
+        assert!(n > 0);
+        println!("{code} {:.1}k sentences/s on one thread", t.len() as f64 / time / 1000.0);
     }
 }
