@@ -44,3 +44,4 @@
 2026-12-22	osp_latn_broad words sha256%5==0	9ee2bef158671ebc1112312cc5772e14b52a1af9385f04591b2876d8214b1a11	-	-	rule file osp: polyg2p broad acc 79.3% PER 3.6%; polyg2p lang acc 91.0% PER 1.7% (n 145)
 2026-12-22	fro_latn_broad words sha256%5==0	4bce8ccf380e568cc04695a7c8f51c7d84c0475b1dfea0ec587ab57aeb69ac7c	-	-	rule file fro: polyg2p broad acc 39.5% PER 15.6%; polyg2p lang acc 68.2% PER 7.9% (n 129)
 2026-12-22	/Users/maxm/.cache/polyg2p-wt/bench/romance2/gold/lad.tsv words sha256%5==0	a8087521d26f45fb33e213bbea6d3fe24ea80893cb8fbfe6bd12cdd0c8661473	-	-	rule file lad: polyg2p broad acc 61.3% PER 10.2%; polyg2p lang acc 93.5% PER 1.1% (n 31)
+2026-12-22	/Users/maxm/.cache/polyg2p-wt/bench/romance2/gold/fur.tsv words sha256%5==0	44828643ef613069822427b03b01180acd003ec421f804018004a6ab83a85b39	-	-	rule file fur: polyg2p broad acc 94.1% PER 1.4%; polyg2p lang acc 97.1% PER 0.7% (n 34)
