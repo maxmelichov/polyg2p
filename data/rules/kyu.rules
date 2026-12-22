@@ -1,0 +1,73 @@
+// Kayah (Western Kayah Li, Myanmar) in the Kayah Li script, an alphabet: every vowel and tone is written.
+// Source: https://en.wikipedia.org/wiki/Kayah_Li_alphabet.
+// Notation: tones after the vowel, ˥ (◌꤫) ˧ (◌꤭) ˨ (◌꤬) and ˦ where nothing is written; ꤟ behind another consonant is no h
+// but the breathy voice of the vowel (a̤). ꤞ is ʂ, one of its values (ɕ θ s ʂ by dialect).
+name = Kayah
+alias = eky kayah-li
+script = Kali
+gold = kyu_kali_broad
+status = indicative
+
+[classes]
+C = ꤊ ꤋ ꤌ ꤍ ꤎ ꤏ ꤐ ꤑ ꤒ ꤓ ꤔ ꤕ ꤖ ꤗ ꤘ ꤙ ꤚ ꤛ ꤜ ꤝ ꤞ ꤠ ꤡ
+V = a ə i o ɯ ɛ u e ɔ
+VB = a̤ ə̤ i̤ o̤ ɯ̤ ɛ̤ ṳ e̤ ɔ̤
+T = ˥ ˧ ˨
+
+[map]
+ꤊ > k
+ꤋ > kʰ
+ꤌ > ɡ
+ꤍ > ŋ
+ꤎ > s
+ꤏ > sʰ
+ꤏ > ʃ / _ꤛ
+ꤐ > z
+ꤑ > ɲ
+ꤒ > t
+ꤓ > tʰ
+ꤔ > n
+ꤕ > p
+ꤖ > pʰ
+ꤗ > m
+ꤘ > d
+ꤙ > b
+ꤚ > r
+ꤛ > j
+ꤜ > l
+ꤝ > w
+ꤞ > ʂ
+ꤟ > h
+ꤟ > ʱ / {C}_
+ꤠ > v
+ꤡ > d͡ʒ
+ꤢ > a
+ꤣ > ə
+ꤤ > i
+ꤥ > o
+ꤢꤦ > ɯ
+ꤢꤧ > ɛ
+ꤢꤨ > u
+ꤢꤩ > e
+ꤢꤪ > ɔ
+ꤣꤦ > əɯ
+ꤣꤧ > ɯɛ
+ꤣꤨ > əu
+ꤣꤩ > əe
+ꤣꤪ > əɔ
+// ꤌꤣ and ꤛꤣ behind a consonant write one more vowel, ɯə
+ꤛꤣ > ɯə / {C}_
+ꤌꤣ > ɯə / ({C}|ꤟ)_
+꤫ > ˥
+꤬ > ˨
+꤭ > ˧
+
+[post]
+0 > ʔ / #_{V}
+0 > ˦ / {V}_~({T}|{V})
+// breathy voice
+{V} > {VB} / ʱ_
+ʱ > 0
+
+[stress]
+none

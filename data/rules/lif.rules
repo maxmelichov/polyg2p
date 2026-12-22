@@ -1,0 +1,85 @@
+// Limbu (Nepal, Sikkim) in the Limbu (Sirijonga) script. Every letter has the vowel ɔ in it until a vowel sign or ◌᤻ takes
+// it away; the finals have signs of their own.
+// Source: https://en.wikipedia.org/wiki/Limbu_script.
+// Notation: ɦ for ᤜ; ◌᤺ a long vowel, also in a syllable closed by a full letter with ◌᤻; ◌᤹ is ʔ. No stress mark: the sources
+// that were used give none.
+name = Limbu
+alias = lif-limb
+script = Limb
+gold = lif_limb_broad
+status = indicative
+
+[classes]
+C = ᤁ ᤂ ᤃ ᤄ ᤅ ᤆ ᤇ ᤈ ᤉ ᤊ ᤋ ᤌ ᤍ ᤎ ᤏ ᤐ ᤑ ᤒ ᤓ ᤔ ᤕ ᤖ ᤗ ᤘ ᤙ ᤚ ᤛ ᤜ ᤝ ᤞ ᤀ
+M = ᤩ ᤪ ᤫ
+VS = ᤠ ᤡ ᤢ ᤣ ᤤ ᤥ ᤦ ᤧ ᤨ
+V = a i u e o ɛ ɔ
+
+[pre]
+// the vowel in the letter
+0 > ᤨ / ({C}|{M})_~({VS}|{M}|᤻)
+// long vowel before a full letter without one
+0 > ᤺ / {VS}_{C}᤻
+᤻ > 0
+
+[map]
+ᤀ > 0
+ᤁ > k
+ᤂ > kʰ
+ᤃ > ɡ
+ᤄ > ɡʱ
+ᤅ > ŋ
+ᤆ > t͡ɕ
+ᤇ > t͡ɕʰ
+ᤈ > d͡ʑ
+ᤉ > d͡ʑʱ
+ᤊ > ɲ
+ᤋ > t
+ᤌ > tʰ
+ᤍ > d
+ᤎ > dʱ
+ᤏ > n
+ᤐ > p
+ᤑ > pʰ
+ᤒ > b
+ᤓ > bʱ
+ᤔ > m
+ᤕ > j
+ᤖ > r
+ᤗ > l
+ᤘ > w
+ᤙ > ʃ
+ᤚ > s
+ᤛ > s
+ᤜ > ɦ
+ᤝ > d͡ʑɲ
+ᤞ > tr
+ᤩ > j
+ᤪ > r
+ᤫ > w
+ᤠ > a
+ᤡ > i
+ᤢ > u
+ᤣ > e
+ᤤ > ai
+ᤥ > o
+ᤦ > au
+ᤧ > ɛ
+ᤨ > ɔ
+// the two-part signs typed as two
+ᤠᤣ > o
+ᤠᤧ > ɔ
+ᤰ > k
+ᤱ > ŋ
+ᤲ > ŋ
+ᤳ > t
+ᤴ > n
+ᤵ > p
+ᤶ > m
+ᤷ > r
+ᤸ > l
+᤹ > ʔ
+᤺ > ː
+
+[stress]
+none

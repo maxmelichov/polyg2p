@@ -1,0 +1,87 @@
+// Lisu in the Fraser (Old Lisu) script. Every consonant letter has the vowel a in it until a vowel letter follows; the
+// tones are written behind the syllable with letters that look like punctuation.
+// Sources: https://en.wikipedia.org/wiki/Fraser_script, https://en.wikipedia.org/wiki/Lisu_language#Phonology.
+// Notation: tones after the syllable: ꓸ ˥, ꓹ ˧˥, ꓺ ʔ˦ (mid creaky), ꓻ and no sign ˧, ꓽ ˨˩, ꓼ ʔ˨˩ (low checked); a vowel at
+// the beginning of a word has ʔ. ꓷ is ɤ, ꓬ j, ꓧ x; ꓚ ꓛ ꓙ ꓫ ꓣ are the postalveolar tʃ tʃʰ dʒ ʃ ʒ of the letter table.
+name = Lisu
+alias = lis-lisu
+script = Lisu
+status = unmeasured
+
+[classes]
+C = ꓐ ꓑ ꓒ ꓓ ꓔ ꓕ ꓖ ꓗ ꓘ ꓙ ꓚ ꓛ ꓜ ꓝ ꓞ ꓟ ꓠ ꓡ ꓢ ꓣ ꓤ ꓥ ꓦ ꓧ ꓨ ꓩ ꓪ ꓫ ꓬ ꓭ
+VL = ꓮ ꓯ ꓰ ꓱ ꓲ ꓳ ꓴ ꓵ ꓶ ꓷ
+V = a ɛ e ø i o u y ɯ ɤ
+VN = ã ɛ̃ ẽ ø̃ ĩ õ ũ ỹ ɯ̃ ɤ̃
+T = ˥ ˦ ˧ ˨ ʔ
+
+[pre]
+0 > ꓮ / {C}_~({VL}|ꓬ|ꓪ)
+ꓮˍ > ꓮꓽ
+
+[map]
+ꓐ > b
+ꓑ > p
+ꓒ > pʰ
+ꓓ > d
+ꓔ > t
+ꓕ > tʰ
+ꓖ > ɡ
+ꓗ > k
+ꓘ > kʰ
+ꓙ > d͡ʒ
+ꓚ > t͡ʃ
+ꓛ > t͡ʃʰ
+ꓜ > d͡z
+ꓝ > t͡s
+ꓞ > t͡sʰ
+ꓟ > m
+ꓠ > n
+ꓠꓬ > ɲ
+ꓡ > l
+ꓢ > s
+ꓣ > ʒ
+ꓤ > z
+ꓥ > ŋ
+ꓦ > h
+ꓧ > x
+ꓨ > ɦ
+ꓩ > f
+ꓪ > w
+ꓫ > ʃ
+ꓬ > j
+ꓭ > ɣ
+ꓮ > a
+ꓮ > ʔa / #_
+ꓯ > ɛ
+ꓯ > ʔɛ / #_
+ꓰ > e
+ꓰ > ʔe / #_
+ꓱ > ø
+ꓱ > ʔø / #_
+ꓲ > i
+ꓲ > ʔi / #_
+ꓳ > o
+ꓳ > ʔo / #_
+ꓴ > u
+ꓴ > ʔu / #_
+ꓵ > y
+ꓵ > ʔy / #_
+ꓶ > ɯ
+ꓷ > ɤ
+ˍ > a˨˩
+ꓸ > ˥
+ꓹ > ˧˥
+ꓺ > ʔ˦
+ꓻ > ˧
+ꓼ > ʔ˨˩
+ꓽ > ˨˩
+(ʼ|'|’) > N
+
+[post]
+0 > ˧ / {V}_~({V}|{T})
+{V} > {VN} / _{T}*n#
+N > 0
+
+[stress]
+none

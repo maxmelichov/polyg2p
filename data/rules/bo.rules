@@ -1,0 +1,276 @@
+// Tibetan, the Lhasa standard. The spelling is that of the classical language; a syllable is read from its letters:
+// prefix, superscript, root letter, subscript, vowel, one or two suffixes. [pre] finds the root and writes the vowel
+// that the script leaves out (A), drops the silent letters (leaving X, which tells the voiced letters and the sonorants
+// apart), and puts the register (H high, L low) at the start; [map] reads the rest.
+// Sources: https://en.wikipedia.org/wiki/Lhasa_Tibetan#Phonology, https://en.wikipedia.org/wiki/Tibetan_script,
+// numbers https://en.wikipedia.org/wiki/Tibetan_numerals.
+// Notation: tones after the syllable: ˥˥ and ˩˨, before a lost or glottal stop or s ˥˨ and ˩˧˨; ʔ for final ག.
+// Not shown by the spelling: where a word ends. Each syllable is read by itself, so what happens inside a word (the
+// second syllable high and without aspiration, vowel harmony) is not there.
+name = Tibetan
+alias = bod tib bo-cn
+script = Tibt
+gold = bod_tibt_broad
+status = indicative
+decimal = ཚེག
+minus = འཐེན
+
+[classes]
+B = ཀ ཁ ག ང ཅ ཆ ཇ ཉ ཏ ཐ ད ན པ ཕ བ མ ཙ ཚ ཛ ཝ ཞ ཟ འ ཡ ར ལ ཤ ས ཧ ཨ ཊ ཋ ཌ ཎ ཥ
+// subscripts; those that carry the root under a superscript, and the same as full letters
+S = ྐ ྑ ྒ ྔ ྕ ྖ ྗ ྙ ྟ ྠ ྡ ྣ ྤ ྥ ྦ ྨ ྩ ྪ ྫ ྭ ྮ ྯ ྰ ྱ ྲ ླ ྴ ྵ ྶ ྷ ྚ ྜ ྞ
+R = ྐ ྒ ྔ ྕ ྗ ྙ ྟ ྡ ྣ ྤ ྦ ྨ ྩ ྫ
+RB = ཀ ག ང ཅ ཇ ཉ ཏ ད ན པ བ མ ཙ ཛ
+U = ི ུ ེ ོ ཱ ྀ
+SU = {S} {U}
+// prefix and root that go together
+P = གཅ གཉ གཏ གད གན གཙ གཞ གཟ གཡ གཤ གས དཀ དག དང དཔ དབ དམ བཀ བག བཅ བཏ བད བཙ བཞ བཟ བཤ བས མཁ མག མང མཆ མཇ མཉ མཐ མད མན མཚ མཛ འཁ འག འཆ འཇ འཐ འད འཕ འབ འཚ འཛ
+// low register by itself, and low also after a silent letter
+LO = ག ང ཇ ཉ ད ན བ མ ཛ ཝ ཞ ཟ འ ཡ ར ལ
+VL = ག ཇ ད བ ཛ ཞ ཟ
+V = A ི ུ ེ ོ
+// how a syllable can end
+E = a i u e o aː iː uː yː eː øː oː ɛː ĩ ỹ ẽ ø̃ ɛ̃ ŋ m p ʔ
+
+[pre]
+(་|༌|ཿ|༔) > 0
+ཾ > མ
+ྃ > མ
+// old codings and Sanskrit letters
+ཱི > ཱི
+ཊ > ཏྲ
+ཋ > ཐྲ
+ཌ > དྲ
+ཎ > ན
+ཥ > ཤ
+ྀ > ི
+ྀ > ི
+ྷ > 0 / (ག|ད|བ|ཛ|ཇ|ྒ|ྡ|ྦ|ྗ)_
+// the endings འི འུ འོ
+འི > Y / {*}_
+འུ > W / {*}_
+འོ > O / {*}_
+འ > 0 / {*}_(ང|མ)#
+// the vowel that is not written
+0 > A / {S}_~{SU}
+0 > A / #{B}_#
+0 > A / #{B}_[YWO]
+0 > A / #{B}{B}_[YWO]
+0 > A / #{B}_{B}#
+0 > A / #(བ|མ)_(ག|ང)ས#
+0 > A / #{P}_{B}{B}?#
+0 > A / #{B}_{B}{B}#
+0 > A / {B}_ཱ
+ཱ > 0
+// superscripts, then prefixes
+(ར|ལ|ས) > X / #{B}?_{R}
+{R} > {RB} / X_
+(ཀ|ག|བ|ར|ས) > X / #{B}?_ླ
+དབྱ > Xཡ / #_
+དབ > XཨA / #_[ིེོུ]
+དབ > Xཝ / #_
+[གདབམའ] > X / #_(X|{B})
+X > 0 / _X
+X > 0 / X_
+ླ > ལ / X_
+A > 0 / _[ིེོུ]
+// silent suffixes
+ད > 0 / [ནརལ]_#
+འ > 0 / {V}_#
+ས > 0 / [གབ]_#
+ས > F / [ངམ]_#
+0 > F / {V}[གདབས]_#
+ྭ > 0
+// register
+0 > H / #_ལྷ
+0 > L / #_{LO}
+0 > L / #_X{VL}
+0 > H / #_~[HL]
+
+[map]
+H > 1
+L > 2
+F > 3
+X > 0
+ཀ > k
+ཁ > kʰ
+ག > kʰ
+ང > ŋ
+ཅ > t͡ɕ
+ཆ > t͡ɕʰ
+ཇ > t͡ɕʰ
+ཉ > ɲ
+ཏ > t
+ཐ > tʰ
+ད > tʰ
+ན > n
+པ > p
+ཕ > pʰ
+བ > pʰ
+མ > m
+ཙ > t͡s
+ཚ > t͡sʰ
+ཛ > t͡s
+ཝ > w
+ཞ > ɕ
+ཟ > s
+འ > ʔ
+ཡ > j
+ར > ɹ
+ལ > l
+ཤ > ɕ
+ས > s
+ཧ > h
+ཨ > ʔ
+Xག > k
+Xཇ > t͡ɕ
+Xད > t
+Xབ > p
+// subscripts
+ཀྱ > c
+ཁྱ > cʰ
+གྱ > cʰ
+Xགྱ > c
+པྱ > t͡ɕ
+ཕྱ > t͡ɕʰ
+བྱ > t͡ɕʰ
+Xབྱ > t͡ɕ
+མྱ > ɲ
+(ཀ|ཏ|པ)ྲ > ʈ͡ʂ
+(ཁ|ཐ|ཕ)ྲ > ʈ͡ʂʰ
+(ག|ད|བ)ྲ > ʈ͡ʂʰ
+X(ག|ད|བ)ྲ > ʈ͡ʂ
+ནྲ > n
+མྲ > m
+སྲ > s
+ཤྲ > ʂ
+ཧྲ > ʂ
+ཟླ > t
+ལྷ > ɬ
+ཧྥ > f
+ཕ༹ > f
+ཀྵ > kʰ
+// rhymes
+A > a
+ི > i
+ུ > u
+ེ > e
+ོ > o
+Aག > aʔ
+ིག > iʔ
+ུག > uʔ
+ེག > eʔ
+ོག > oʔ
+Aང > aŋ
+ིང > iŋ
+ུང > uŋ
+ེང > eŋ
+ོང > oŋ
+A(ད|ས|ལ) > ɛː
+ི(ད|ས|ལ|ར) > iː
+ུ(ད|ས|ལ) > yː
+ེ(ད|ས|ལ|ར) > eː
+ོ(ད|ས|ལ) > øː
+Aར > aː
+ུར > uː
+ོར > oː
+Aན > ɛ̃
+ིན > ĩ
+ུན > ỹ
+ེན > ẽ
+ོན > ø̃
+Aབ > ap
+ིབ > ip
+ུབ > up
+ེབ > ep
+ོབ > op
+Aམ > am
+ིམ > im
+ུམ > um
+ེམ > em
+ོམ > om
+AY > ɛː
+ིY > iː
+ུY > yː
+ེY > eː
+ོY > øː
+AW > au
+ིW > iu
+ུW > uː
+ེW > iu
+ོW > uː
+AO > ao
+ིO > io
+ུO > uo
+ེO > eo
+ོO > oː
+
+
+[post]
+// the tone goes behind the syllable
+3 > ˥˨ / #1{*}*_#
+3 > ˩˧˨ / #2{*}*_#
+0 > ˥˥ / #1{*}*{E}_#
+0 > ˩˨ / #2{*}*{E}_#
+[123] > 0
+
+[words]
+// the nominal ending (ཟླ་བ, བདེ་བ) and its cases; the noun བ 'cow' is rare
+བ wa˥˥
+བའི wɛː˥˥
+བས wɛː˥˨
+བར waː˥˥
+// the case particles stand inside a phrase, where the low stops have no aspiration
+གི ki˩˨
+གིས kiː˩˧˨
+གྱི ci˩˨
+གྱིས ciː˩˧˨
+དུ tu˩˨
+
+[stress]
+none
+
+[num]
+%main
+0: ཀླད་ཀོར
+1: གཅིག
+2: གཉིས
+3: གསུམ
+4: བཞི
+5: ལྔ
+6: དྲུག
+7: བདུན
+8: བརྒྱད
+9: དགུ
+10: བཅུ[ >>]
+15: བཅོ >>
+16: བཅུ >>
+18: བཅོ >>
+19: བཅུ >>
+20: ཉི ཤུ[ རྩ >>]
+30: སུམ ཅུ[ སོ >>]
+40: བཞི བཅུ[ ཞེ >>]
+50: ལྔ བཅུ[ ང >>]
+60: དྲུག ཅུ[ རེ >>]
+70: བདུན ཅུ[ དོན >>]
+80: བརྒྱད ཅུ[ གྱ >>]
+90: དགུ བཅུ[ གོ >>]
+100: བརྒྱ[ དང >>]
+200: <%times< བརྒྱ[ དང >>]
+1000: <%times< སྟོང[ >>]
+10000: ཁྲི <<[ >>]
+100000: འབུམ <<[ >>]
+1000000: ས ཡ <<[ >>]
+10000000: བྱེ བ <<[ >>]
+%times
+1: ཆིག
+2: ཉིས
+3: སུམ
+4: =%main=
+
+[symbols]
+% = བརྒྱ ཆ
+& = དང
++ = སྣོན
+$ = ཨ སྒོར
+€ = ཡུ རོ
