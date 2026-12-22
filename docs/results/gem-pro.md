@@ -9,7 +9,7 @@ with another reading of the same handbooks.
 
 | 2026-12-22 | dev (3 742) | test (909) |
 |---|---|---|
-| word accuracy / PER | 92.1% / 1.4% | 93.1% / 1.3% |
+| word accuracy / PER | 92.2% / 1.4% | 93.1% / 1.3% |
 | stress | 97.9% | 98.8% |
 
 What is left is mostly notation in single entries (a for ɑ, d for ð). Compounds of two nouns get no second stress.
