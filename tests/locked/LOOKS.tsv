@@ -300,3 +300,7 @@
 2026-12-22	nchlt_zul words sha256%5==0	8609000b3fc931ee67334e41bd7c4e49768e226fabc6aa202ae0199000b32051	-	-	tools/africa_eval.py zu: base 99.90% PER 0.01%, new 99.90% PER 0.01% (n 3084)
 2026-12-22	nchlt_xho words sha256%5==0	b9481d810adbe47b723ec8bef29a1c7172fd2bc8b74b6e515cf05a56ff2e9070	-	-	tools/africa_eval.py xh: base 94.31% PER 0.64%, new 98.97% PER 0.12% (n 3024)
 2026-12-22	k_Oromo words sha256%5==0	8492c2781ee7047191dd74c48835cdfa93c297306960395a43ac756186a43c62	-	-	tools/africa_eval.py om: base 95.45% PER 1.07%, new 96.36% PER 0.94% (n 110)
+2026-12-22	zha_latn_broad words sha256%5==0	12a75e593c9f4c3e7719afe5e3bc8b12e687d2a4cd6c2ef65193884b3172e3eb	-	-	rule file za: polyg2p broad acc 90.9% PER 3.4%; polyg2p lang acc 90.9% PER 3.4% (n 339)
+2026-12-22	lao_laoo_narrow words sha256%5==0	1fed97e8574f5c38589402d76a40b1e9f71362a53db6ec4920600b33178b5106	-	-	rule file lo: polyg2p broad acc 97.9% PER 0.7%; polyg2p lang acc 98.1% PER 0.7% (n 430)
+2026-12-22	tha_thai_broad words sha256%5==0	f639266fe276d8dbca0ac6aef1c8d859166fed12f9d386baa3ce7425f9889d38	-	-	rule file th: polyg2p broad acc 88.5% PER 3.2%; polyg2p lang acc 88.5% PER 3.2%; espeak broad acc 0.0% PER 99.0%; espeak lang acc 0.0% PER 99.0% (n 3400)
+2026-12-22	Wisesight 1000 (CC0) and UD Thai-PUD sentences, sha256%5==0: Thai word segmentation	-	-	-	th segmenter at 2b8b006: boundary F1 92.9% and 90.4%, word F1 85.6% and 77.6%, one run

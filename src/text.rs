@@ -282,6 +282,8 @@ pub fn minus_word(lang: crate::Lang) -> Option<&'static str> {
         Kn => "ಮೈನಸ್",
         Ml => "മൈനസ്",
         Vi => "âm",
+        Th => "ลบ",
+        Lo => "ລົບ",
         Ko => "마이너스",
         Sw => "hasi",
         // the loan is what a reader meets in these languages; dropping the sign would change the number
