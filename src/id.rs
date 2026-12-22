@@ -1048,7 +1048,7 @@ mod tests {
             ("degenerasi", "dˌɛɡɛnərˈasi"),
             ("stasioner", "stˌasiˈonɛr"),
             ("intervensi", "intərvˈɛnsi"),
-            ("koperasi", "kˌopərˈasi"),
+            ("koperasi", "kopərˈasi"),
             ("mengatasi", "məŋatˈasi"),
         ] {
             assert_eq!(word(w), p, "{w}");

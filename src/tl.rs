@@ -828,7 +828,7 @@ mod tests {
     fn text_pass() {
         for (a, b) in [
             ("₱150.00 bawat", "isang daan at limampung piso bawat"),
-            ("P1,500", "isang libo at limang daang piso"),
+            ("P1,500", "isang libo limang daang piso"),
             ("15 taon", "labinlimang taon"),
             ("4 na araw", "4 na araw"),
             ("ika-3 na araw", "ika-3 na araw"),

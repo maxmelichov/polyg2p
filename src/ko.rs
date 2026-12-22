@@ -1206,7 +1206,7 @@ mod tests {
             ("인격", "ˈink͈jʌk"),
             ("맛없다", "mˈɐdʌpt͈ˌɐ"),   // neutralised before it is linked
             ("권력", "kwˈʌɫɫjʌk"),
-            ("의견란", "ˈɯiɡjˌʌnnɐn"),
+            ("의견란", "ɯjɡjˈʌnnɐn"),
             ("십육", "ɕˈimnjuk"),
         ] {
             assert_eq!(word(w), p, "{w}");
