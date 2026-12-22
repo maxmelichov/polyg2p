@@ -1,0 +1,82 @@
+// Aleut (Unangam tunuu), Roman spelling, Atkan sound values (Bergsland's spelling, close to phonemic). x̂ [χ], ĝ [ʁ], d [ð],
+// g [ɣ], ch [t͡ʃ]; h before a nasal or l marks it as preaspirated and is written [h]. Stress is on the
+// first syllable, the more common place in Atkan (it moves with vowel length and sentence rhythm).
+// Sources: Wikipedia "Aleut language" (after Bergsland); Chan, Numeral Systems (O. Mudrak, 1991; number words).
+name = Aleut
+script = Latn
+gold = ale_latn_broad
+
+[classes]
+N = a aː i iː u uː e eː o oː
+C = p b t d k ɡ q m n ŋ f v θ ð s z ʃ ç x ɣ χ ʁ h w l r j t͡s t͡ʃ m̥ n̥ ŋ̊ ɬ
+
+[map]
+a > a
+aa > aː
+e > e
+ee > eː
+i > i
+ii > iː
+o > o
+oo > oː
+u > u
+uu > uː
+b > b
+c > k
+ch > t͡ʃ
+d > ð
+d > d / #_
+f > f
+g > ɣ
+ĝ > ʁ
+h > h
+hl > ɬ / #_#
+hm > m̥ / #_#
+hn > n̥ / #_#
+hng > ŋ̊ / #_#
+hy > ç
+j > j
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+p > p
+q > q
+r > r
+s > s
+t > t
+hd > θ
+v > v
+w > w
+x > x
+x̂ > χ
+y > j
+z > z
+
+[stress]
+initial
+
+[num]
+0: nulax̂
+1: attaqan
+2: allax
+3: qankus
+4: sichin
+5: chaang
+6: atung
+7: allung
+8: qamching
+9: siching
+10: hatxix̂
+11: hatxim >> signaxta
+20: allax hatxix̂[ >> signaxta]
+30: qankudim hatxix̂[ >> signaxta]
+40: sichinim hatxix̂[ >> signaxta]
+50: chaangim hatxix̂[ >> signaxta]
+60: atungim hatxix̂[ >> signaxta]
+70: allungim hatxix̂[ >> signaxta]
+80: qamchingim hatxix̂[ >> signaxta]
+90: sichingim hatxix̂[ >> signaxta]
+100: sisax̂[ >>]
+200: << sisax̂[ >>]
