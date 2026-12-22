@@ -1,0 +1,70 @@
+// Kazakh in Latin letters: the alphabet of April 2021 (ä ğ i ı ñ ö ş u ū ü y); also read: the acute letters of 2018
+// (á ǵ ń ó ú ý, sh ch) and w ï of the older converters. Letters from en.wikipedia.org/wiki/Kazakh_alphabets (table).
+// The words are respelled in Cyrillic and read by kk, with its numbers.
+// Not one to one: i stands for и and й (й beside a vowel), ia iu for ия ию after a consonant (Rossia, qiar) and я ю
+// elsewhere, h for х and һ (х here), e also for э.
+name = Kazakh (Latin)
+alias = kaz-latn
+script = Latn
+status = unmeasured
+spelling_of = kk
+
+[classes]
+W = a ä e i ı o ö u ü ū y
+CC = b v g ğ d j z k q l m n ñ p r s t f h c ç ş x
+
+[pre]
+á > ä
+ó > ö
+ú > ü
+ǵ > ğ
+ń > ñ
+ŋ > ñ
+ý > u
+w > u
+ï > и
+// асхана "canteen", else sh is the ш of 2018
+sh > сх / #a_ana
+sh > ş
+ch > ç
+ştş > щ
+tş > ç
+ia > ия / {CC}_
+iu > ию / {CC}_
+ia > я
+iu > ю
+i > й / {W}_ | #_{W}
+i > и
+ä > ә
+a > а
+b > б
+v > в
+g > г
+ğ > ғ
+d > д
+e > е
+j > ж
+z > з
+k > к
+q > қ
+l > л
+m > м
+n > н
+ñ > ң
+o > о
+ö > ө
+p > п
+r > р
+s > с
+t > т
+u > у
+ū > ұ
+ü > ү
+f > ф
+h > х
+x > х
+c > ц
+ç > ч
+ş > ш
+y > ы
+ı > і

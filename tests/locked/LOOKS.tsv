@@ -42,3 +42,4 @@
 2026-12-22	slr_latn_broad+slr_latn_narrow words sha256%5==0	9b5f417515e712057c2e1f87fc471c8a283273fdc50b45f1647d0c6489002078	-	-	rule file slr: polyg2p broad acc 55.1% PER 14.6%; polyg2p lang acc 72.7% PER 8.5% (n 198)
 2026-12-22	wikt_crh words sha256%5==0	67c3771b6f747e067509495b2641fdc2e262fc6b1b4da9ef564c8618d638540a	-	-	rule file crh: polyg2p broad acc 75.0% PER 10.0%; polyg2p lang acc 75.0% PER 10.0% (n 4)
 2026-12-22	wikt_kaa words sha256%5==0	c074a3d0dd47b64acf06df869177ab115ed4431278245c7bd3afb264ef4e500d	-	-	rule file kaa: polyg2p broad acc 66.7% PER 12.5%; polyg2p lang acc 66.7% PER 12.5%; espeak broad acc 0.0% PER 100.0%; espeak lang acc 0.0% PER 100.0% (n 3)
+2026-12-22	wikt_klj words sha256%5==0	062d37aabc2fb24ce16153192b032670dc8f055be5a4f5331c6158875ca48d91	-	-	rule file klj: polyg2p broad acc 40.7% PER 16.7%; polyg2p lang acc 75.3% PER 5.6% (n 182)
