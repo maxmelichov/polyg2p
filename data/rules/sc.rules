@@ -1,0 +1,191 @@
+// Sardinian in the Limba Sarda Comuna spelling, read in the central Logudorese-based way; Campidanese spellings (x, ç) too.
+// Sources: Regione Autònoma de Sardigna, Limba Sarda Comuna, norme linguistiche (2006); Jones, "Sardinian" (The Romance
+// Languages, 1988); Molinu, "Fonologia" (Manuale di linguistica sarda, 2017); Wikipedia "Sardinian language"; Omniglot (numbers).
+// ch gh are k ɡ before e i, c g before e i are tʃ dʒ, tz is ts, z is dz, dd is ɖː, s between vowels is z.
+// e o are written e o; phonetically they are open (ɛ ɔ) unless i or u follows in the next syllable. The echo vowel after a
+// final consonant (tempus > tempuzu) and the spirants of b d ɡ between vowels are left to the voice.
+name = Sardinian
+alias = srd sro src
+script = Latn
+gold = srd_latn_broad srd_latn_narrow
+decimal = vìrgula
+minus = mancu
+
+[classes]
+V = a e i o u à è é ì í ò ó ù á ú
+C = b c d f g h j k l m n p q r s t v x z
+F = i e ì è é í
+A = a o u e à ò ó ù á ú è é
+
+[map]
+a > a
+à > ˈa
+á > ˈa
+b > b
+bb > bː
+c > k
+c > t͡ʃ / _{F}
+ci > t͡ʃ / _{A}
+cc > kː
+cc > t͡ʃː / _{F}
+cci > t͡ʃː / _{A}
+ch > k
+cch > kː
+ç > ʃ
+d > d
+dd > ɖː
+dd > dː / #a_ | #a_r
+e > e
+è > ˈe
+é > ˈe
+f > f
+ff > fː
+g > ɡ
+g > d͡ʒ / _{F}
+gi > d͡ʒ / _{A}
+gg > ɡː
+gg > d͡ʒː / _{F}
+ggi > d͡ʒː / _{A}
+gh > ɡ
+ggh > ɡː
+gn > ɲɲ
+gn > ɲ / #_ | {C}_
+gli > ʎʎ / {V}_{A}
+gu > ɡw / _{A}
+h > 0
+i > i
+i > j / {C}_{A}{C} | [aeouàèòù]_ | {C}_[ou]# | #_{A}
+i > j / [àèìòùáéíóú]{*}+_{A}
+i > j / ch_[eèàoò]
+ì > ˈi
+í > ˈi
+j > j
+k > k
+l > l
+ll > lː
+m > m
+mm > mː
+n > n
+nn > nː
+nni > nːj / _{A}
+o > o
+ò > ˈo
+ó > ˈo
+p > p
+pp > pː
+qu > kw
+cu > kw / _[aàoò]
+r > ɾ
+r > r / #_ | _{C} | [lns]_
+rr > rː
+s > s
+s > z / {V}_{V} | _[bdgmnvlr]
+ss > sː
+sc > ʃ / _{F}
+sc > ʃː / {V}_{F}
+sci > ʃ / _{A}
+sci > ʃː / {V}_{A}
+t > t
+tt > tː
+th > θ
+tz > t͡s
+ttz > t͡sː
+u > u
+u > w / [aeoàèò]_
+ù > ˈu
+ú > ˈu
+v > v
+w > w
+x > ʒ
+y > i
+z > d͡z
+zz > d͡zː
+' > 0
+
+[post]
+n > ŋ / _[kɡ]
+n > m / _[pb]
+
+[stress]
+penult
+
+[words]
+bator bˈatːoɾ
+bàtor bˈatːoɾ
+
+[clitics]
+su sa sos sas is de in a cun pro dae e o chi si mi ti nos bos lu la los las bi nde ma
+
+[num]
+0: zeru
+1: unu
+2: duos
+3: tres
+4: bàtor
+5: chimbe
+6: ses
+7: sete
+8: oto
+9: noe
+10: deghe
+11: ùndighi
+12: dòighi
+13: trèighi
+14: batòrdighi
+15: bìndighi
+16: sèighi
+17: deghessete
+18: degheoto
+19: deghennoe
+20: binti
+21: bintunu
+22: binti>>
+30: trinta
+31: trintunu
+32: trinta>>
+40: baranta
+41: barantunu
+42: baranta>>
+50: chimbanta
+51: chimbantunu
+52: chimbanta>>
+60: sessanta
+61: sessantunu
+62: sessanta>>
+70: setanta
+71: setantunu
+72: setanta>>
+80: otanta
+81: otantunu
+82: otanta>>
+90: noranta
+91: norantunu
+92: noranta>>
+100: chentu[ e >>]
+200: dughentos[ e >>]
+300: treghentos[ e >>]
+400: batorghentos[ e >>]
+500: chimbighentos[ e >>]
+600: seschentos[ e >>]
+700: setighentos[ e >>]
+800: otighentos[ e >>]
+900: noighentos[ e >>]
+1000: milli[ e >>]
+2000: duamìgia[ e >>]
+3000: tremìgia[ e >>]
+4000: << mìgia[ e >>]
+1000000: unu milione[ e >>]
+2000000: << miliones[ e >>]
+1000000000: unu miliardu[ e >>]
+2000000000: << miliardos[ e >>]
+
+[symbols]
+% = pro chentu
+& = e
++ = prus
+€ = èuros
+$ = dòllaros
+£ = isterlinas
+@ = chiòtzula
+° = grados
+= = uguale a
