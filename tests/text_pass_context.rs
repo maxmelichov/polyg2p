@@ -39,7 +39,7 @@ fn b3_abbreviations_keep_prose_and_stops() {
     assert!(!o.contains("ɡˈodə"), "{o}");
     assert!(o.contains("ɡrˈam"), "{o}");
     let o = p("ru", "Это было в 1990 г. Потом он уехал.");
-    assert!(o.contains("ɡˈodə. "), "stop kept after года: {o}");
+    assert!(o.contains("ɡˈodʊ. "), "в … году, stop kept: {o}");
     let o = p("pl", "Urodził się w 1989 r. Potem wyjechał.");
     assert!(o.contains("rˈɔku. "), "{o}");
     assert!(p("pl", "Zobacz str. Potem wróć.").contains("strˈɔna. "));

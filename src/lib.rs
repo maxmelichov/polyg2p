@@ -1793,7 +1793,8 @@ impl G2p {
         if let Some(v) = self.dropped.lock().unwrap().get(&lang) {
             return v.clone();
         }
-        let sounds = |s: String| s.chars().filter(|c| c.is_alphabetic() && !matches!(c, 'ˈ' | 'ˌ' | 'ː' | 'ˑ')).collect::<String>();
+        // ʔ does not count: a Tagalog word list gives the probe word itself a final one
+        let sounds = |s: String| s.chars().filter(|c| c.is_alphabetic() && !matches!(c, 'ˈ' | 'ˌ' | 'ː' | 'ˑ' | 'ʔ')).collect::<String>();
         let mut scratch = Vec::new();
         let mut rd = |t: &str| sounds(self.read_word(t, t, lang, &mut scratch));
         // a dropped letter adds no sound; it may still shift a neighbour (a German vowel before it reads short)
