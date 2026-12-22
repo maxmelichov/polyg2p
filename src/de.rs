@@ -69,17 +69,25 @@ impl German {
         }
     }
 
-    pub fn word(&self, w: &str) -> String {
-        // spelling before 1901: Mittheilung, Hintertheil, Schalthier, Thür, vermuthen have a plain t, not t + h at a seam
-        let mut old = w.to_string();
+    /// Spelling before 1901: Mittheilung, Hintertheil, Schalthier, Thür, vermuthen have a plain t, not t + h at a seam.
+    /// Selbst-heilung, Welt-hierarchie, Prozent-hürde do have the seam and stay.
+    fn reform_th(&self, w: &str) -> Option<String> {
+        let mut new = w.to_string();
         for (a, b) in OLD_TH {
-            // Thüringen / Thüringer keep their th today and are in the lexicon that way
-            if !(b.ends_with("ür") && old.to_lowercase().contains("thüring")) {
-                old = old.replace(a, b);
+            // from the right, so the offsets found stay valid
+            for (k, _) in w.rmatch_indices(a) {
+                if !th_seam(&w[..k].to_lowercase(), &w[k + 1..].to_lowercase()) {
+                    new.replace_range(k..k + a.len(), b);
+                }
             }
         }
-        if old != w {
-            return self.word(&old);
+        // a word the lexicon has with its th only (a name) keeps it
+        (new != w && (self.lookup(w).is_none() || self.lookup(&new).is_some())).then_some(new)
+    }
+
+    pub fn word(&self, w: &str) -> String {
+        if let Some(new) = self.reform_th(w) {
+            return self.word(&new);
         }
         if w.contains('+') {
             // number words built by num.rs: ein+und+zwanzig
@@ -116,10 +124,8 @@ impl German {
                 return FREQUENT[k].1.to_string();
             }
         }
-        if self.lex.is_some() {
-            if let Ok(k) = OVERRIDE.binary_search_by(|(k, _)| (*k).cmp(lw.as_str())) {
-                return OVERRIDE[k].1.to_string();
-            }
+        if let Ok(k) = OVERRIDE.binary_search_by(|(k, _)| (*k).cmp(lw.as_str())) {
+            return OVERRIDE[k].1.to_string();
         }
         if let Some(p) = self.pronominal_adverb(&lw) {
             return p;
@@ -939,6 +945,21 @@ const OLD_TH: &[(&str, &str)] = &[
     ("theil", "teil"), ("Theil", "Teil"), ("thier", "tier"), ("Thier", "Tier"), ("thür", "tür"), ("Thür", "Tür"),
     ("muth", "mut"), ("Muth", "Mut"),
 ];
+
+/// Is the th in `before` + t + `rest` (rest starts with the h) the seam of a compound of today?
+fn th_seam(before: &str, rest: &str) -> bool {
+    // Thüringen keeps its th; Welt-hierarchie; Prozent-hürde
+    if rest.starts_with("hüring") || rest.starts_with("hierarch") || rest.starts_with("hürde") {
+        return true;
+    }
+    // Haut-heilung, Geist-heiler: the part before h is a word in -t. Nachtheil is Nach-theil, Mittheilung Mit-theilung.
+    let first = format!("{before}t");
+    let part = |s: &str| s.chars().count() >= 4 && stems().contains(s);
+    rest.starts_with("heil")
+        && !first.ends_with("nacht")
+        && !first.ends_with("mitt")
+        && (first.ends_with("selbst") || first.char_indices().any(|(i, _)| part(&first[i..]) && (i == 0 || first[..i].chars().count() >= 3)))
+}
 
 const OVERRIDE: &[(&str, &str)] = &[
     ("cafe", "kafˈeː"),
@@ -1856,8 +1877,24 @@ mod tests {
         for (old, new) in [("Mittheilung", "Mitteilung"), ("Hintertheile", "Hinterteile"), ("Schalthiere", "Schaltiere"), ("vermuthen", "vermuten")] {
             assert_eq!(g.word(old), g.word(new), "{old}");
         }
-        assert!(g.word("Bestimmtheit").contains("th"));
+        for (old, new) in [
+            ("Theil", "Teil"), ("Thier", "Tier"), ("Thür", "Tür"), ("Muth", "Mut"), ("Vortheil", "Vorteil"), ("Urtheil", "Urteil"),
+            ("Nachtheil", "Nachteil"), ("Abtheilung", "Abteilung"), ("Eintheilung", "Einteilung"), ("Bestandtheil", "Bestandteil"),
+            ("Landestheile", "Landesteile"), ("Hausthür", "Haustür"),
+        ] {
+            assert_eq!(g.word(old), g.word(new), "{old}");
+        }
+        for w in [
+            "Selbstheilung", "Selbstheilungskräfte", "Geistheiler", "Hautheilung", "Welthierarchie", "Machthierarchie", "Prozenthürde",
+            "Mindesthürde", "Bestimmtheit",
+        ] {
+            assert_eq!(g.reform_th(w), None, "{w}");
+        }
         assert_eq!(g.word("Thüringen"), "tˈyːrɪŋən");
+        // the loan-word table works without the lexicon too
+        for (w, p) in [("Café", "kafˈeː"), ("René", "rənˈeː"), ("Offenherzigkeit", "ˈɔfənhˌɛɾtsɪçkaɪt")] {
+            assert_eq!(g.word(w), p, "{w}");
+        }
     }
 
     /// OVERRIDE is read by binary search; loan words with a final accent are looked up with and without it
