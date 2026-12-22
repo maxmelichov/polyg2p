@@ -13,8 +13,8 @@ mark are left out of it.
 
 **The hr and sr test rows are not fully unseen.** Speech is split by recording, not by word: 83% of the Croatian and 82% of the Serbian test
 word types also occur in dev, so those rows say how the table does on parliament speech, not on new words. Of the 10 727 accented test forms
-4 115 (38%, the frequent ones) occur in the speech dev list, whose errors were read. Read the unweighted accented row, about 82%, as the
-number for a word nobody looked at.
+4 115 (38%, the frequent ones) occur in the speech dev list, whose errors were read. The accuracy on words nobody looked at
+was not measured separately; the unweighted accented row, about 82%, is an upper estimate of it.
 
 | set | split, n | polyg2p | espeak-ng |
 |---|---|---|---|
