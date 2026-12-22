@@ -32,6 +32,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 RAW = "https://raw.githubusercontent.com/"
 FILES = {  # name: (path, url)
     "phoible": ("phoible/phoible-2.0.csv", RAW + "phoible/dev/v2.0/data/phoible.csv"),
+    "phoible-cldf": ("phoible/cldf_parameters.csv", RAW + "cldf-datasets/phoible/master/cldf/parameters.csv"),
     "clts": ("clts/sounds.tsv", RAW + "cldf-clts/clts/master/data/sounds.tsv"),
     "panphon": ("panphon/ipa_all.csv", RAW + "dmort27/panphon/master/panphon/data/ipa_all.csv"),
     "bdproto": ("bdproto/bdproto.csv", RAW + "bdproto/bdproto/master/bdproto.csv"),
@@ -69,8 +70,11 @@ class Run:
 
     # ------------------------------------------------------------------------------------------------- sources
     def phoible(self):
-        """Phonemes of PHOIBLE 2.0. `n̪|n` (dental or alveolar, the source does not say) counts as its two readings."""
+        """Phonemes of PHOIBLE 2.0 and of its current CLDF release. `n̪|n` (dental or alveolar, the source does not say)
+        counts as its two readings."""
         c = collections.Counter(r["Phoneme"] for r in self.rows("phoible"))
+        for r in self.rows("phoible-cldf"):
+            c.setdefault(r["Name"], 0)
         return c
 
     def phoible_allophones(self):
