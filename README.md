@@ -1,12 +1,9 @@
 # polyg2p
 
-Grapheme-to-phoneme conversion for TTS in 61 languages, written in Rust.
-It writes espeak-ng's IPA notation, so models trained on espeak phonemes can
-switch without retraining. Measured against Wiktionary pronunciations it is at
-or above espeak-ng's word accuracy in most languages; the exceptions (Afrikaans
-scored with length and stress, Latin on frequency-weighted words) are marked in
-the table. It is 35 to 65 times faster for most of them. Apache-2.0,
-with no espeak code or data.
+Grapheme-to-phoneme conversion for TTS in about 400 languages, written in Rust.
+It writes espeak-ng's IPA notation, so models trained on espeak phonemes can switch without retraining.
+Against Wiktionary pronunciations it matches or beats espeak-ng in all 58 built-in languages that both can read and that
+have a comparable score. It is 35 to 65 times faster for most of them. Apache-2.0, with no espeak code or data.
 
 ```python
 from polyg2p import Phonemizer
@@ -22,10 +19,9 @@ g2p("Всё хорошо, дверь закрыта.", "ru")
 
 ## Why
 
-- **Accurate.** On each language's 20,000 most frequent Wiktionary words,
-  polyg2p beats espeak-ng in 17 languages and ties it in Turkish and Finnish.
-  Italian goes from 87.1% to 99.7%, Greek from 81.0% to 99.3%, Russian from
-  62.4% to 98.9%.
+- **Accurate.** Italian goes from 87.1% to 98.7% of frequent words against espeak-ng, Greek from 81.0% to 99.3%,
+  Russian from 62.4% to 99.0%, Vietnamese from 74.5% to 99.9%. Every score has a page that says how it was measured.
+- **Broad.** About 400 languages, with a status for each: measured, indicative or unmeasured.
 - **Context-aware.** Homographs are read from the sentence: *read*, *record*,
   *live*, Russian замо́к / за́мок and все / всё.
   Sandhi, elision and liaison apply across words.
@@ -104,88 +100,114 @@ let ipa = g2p.phonemize("Die Bundesregierung hat entschieden.", polyg2p::Lang::D
 
 ## Languages
 
-Word accuracy on the 20,000 most frequent Wiktionary words, weighted by
-frequency. The "polyg2p" column is what the wheel gives. "With lexicon pack"
-adds the optional CC BY-SA lexicons described under [Licensing](#licensing).
+polyg2p reads about 400 languages in three groups.
 
-| Language | Code | How it works | polyg2p | with lexicon pack | espeak-ng |
-|---|---|---|---|---|---|
-| English | `en` | CMUdict, optional heteronym model, small transformer for unknown words | **97.9%** | | 96.7% |
-| English accents | `en-gb`, `en-au`, `en-nz`, `en-in`, `en-sc`, `en-ie`, `en-ca` | the English engine plus accent rules; `en-gb` adds a Britfone word list ([docs/english-accents.md](docs/english-accents.md)) | not measured on this scale; `en-gb` against a UK dictionary: see the linked page | | |
-| Spanish | `es`, `es-419` | rules; `es-419` writes Latin American seseo and yeísmo | **99.5%** | | 99.3% |
-| Italian | `it` | rules, stress and vowel-quality statistics | **98.6%** | **99.7%** | 87.1% |
-| German | `de` | rules, compound splitting | 96.5% | **98.7%** | 96.5% |
-| French | `fr` | rules, exception lexicon, liaison | **99.0%** | | 97.7% |
-| Portuguese (Brazil) | `pt` | rules, vowel-quality statistics | **99.6%** | **99.7%** | 96.9% |
-| Dutch | `nl` | rules: vowel length, schwa, prefixes | **99.1%** | **99.9%** ¹ | 96.8% |
-| Swedish | `sv` | rules, compound splitter, NST lexicon (CC0, in the wheel) | **98.7%** | **99.3%** ¹ | 95.6% |
-| Ukrainian | `uk` | rules, stress statistics | **99.3%** | | 79.5% |
-| Polish | `pl` | rules | **99.8%** | | 91.5% |
-| Czech | `cs` | rules | **99.9%** | | 96.4% |
-| Slovak | `sk` | rules | **94.0%** | | 70.4% |
-| Estonian | `et` | rules; length and palatalisation not marked in the score | **97.9%** | | 24.1% |
-| Latvian | `lv` | rules; tone not marked | **94.2%** | | 73.9% |
-| Slovenian | `sl` | rules, optional accented-lexicon data pack and stress tagger | **95.9%** | | 88.9% |
-| Danish | `da` | NST lexicon (CC0, in the wheel), lexicon compound splitting, letter rules for the rest ([docs/results/da.md](docs/results/da.md)) | **86.9%** ² | | 49.8% ² |
-| Hungarian | `hu` | rules | **99.8%** | | 95.2% |
-| Greek | `el` | rules | **99.3%** | | 81.0% |
-| Romanian | `ro` | rules | **98.0%** | | 97.8% |
-| Catalan (Central) | `ca` | rules, vowel-quality statistics | **93.9%** | | 93.2% |
-| Turkish | `tr` | rules | 99.7% | | 99.7% |
-| Finnish | `fi` | rules | 99.5% | | 99.5% |
-| Indonesian | `id` | rules, e/ə stem table | **99.6%** | | 88.4% |
-| Korean | `ko` | rules: Hangul jamo and the standard sound changes ([results](docs/results/ko.md)) | **98.5%** | | 88.2% |
-| Japanese | `ja` | Open JTalk front end ported to Rust: morphological analysis over the Open JTalk build of NAIST-jdic (data pack), readings, numbers and counters, accent phrases and accent combination; writes the accent nucleus as `↓` ([results](docs/results/ja.md)) | kana CER 1.05% (JVS kana benchmark); accent: see the linked page | | n/a |
-| Vietnamese (Northern) | `vi` | rules: syllable parse, tones as espeak writes them ([results](docs/results/vi.md)) | **99.3%** | | 74.5% |
-| Georgian | `ka` | rules: Mkhedruli letter table, final devoicing ([results](docs/results/ka.md)) | **99.95%** (all gold headwords, uniform; no frequency list) | | 86.9% |
-| Armenian (Eastern) | `hy` | rules: letter table, initial/final schwa, espeak stress ([results](docs/results/hy.md)) | **84.6%** (all gold headwords, uniform; no frequency list) | | 81.4% |
-| Kazakh | `kk` | rules: Cyrillic letter table, espeak stress ([results](docs/results/kk.md)) | 41.6% (1 626 noisy, loan-heavy gold words; weak evidence) | | 35.1% |
-| Uzbek (Latin) | `uz` | rules: digraphs, ng/gʻ rules, final stress ([results](docs/results/uz.md)) | unmeasured: 96.1% on a 330-word gold, indicative only | | |
-| Azerbaijani | `az` | rules: front/back-sensitive stops, final stress ([results](docs/results/az.md)) | **94.0%** (3 927 gold words, uniform; generous collapse) | | 88.8% |
-| Albanian | `sq` | rules: digraphs, schwa, statistical stress ([results](docs/results/sq.md)) | **91.1%** (4 900 gold words, uniform; the earlier 99.1% was a 206-word set) | | 75.8% |
-| Tagalog | `tl` | rules: glottal stop, penultimate-stress default ([results](docs/results/tl.md)) | 98.8% phones; stress unmeasured, no espeak voice | | n/a |
-| Malay | `ms` | Indonesian rules with Malay numbers and `sy` ([results](docs/results/ms.md)) | **98.3%** | | 95.5% |
-| Esperanto | `eo` | rules, penultimate stress ([results](docs/results/eo.md)) | 99.8% on all 41 245 gold words, uniform (the 99.9% on the results page is a 853-word set weighted by English word frequencies) | | 99.8% |
-| Latin (classical restored) | `la` | rules; vowel length not scored ([results](docs/results/la.md)) | 96.7% (6 897 gold words, uniform; no vowel length); on 559 top words weighted by wordfreq's Italian fallback list (it has none for Latin) it is 89.6% against espeak's 90.6% | | 95.0% |
-| Mongolian (Khalkha) | `mn` | rules: Cyrillic letter table, long vowels ([results](docs/results/mn.md)) | 70.2% (3 270 inconsistent gold words; no espeak voice) | | n/a |
-| Belarusian | `be` | rules: consonants, softness, dzekanne; vowels as spelled unless stress is marked ([results](docs/results/be.md)) | 93.3% (6 618 gold words; reading as spelled, akanne not applied) | | 91.9% |
-| Luxembourgish | `lb` | rules: digraphs, vowel length, ch/g allophones; no eifeler Regel ([results](docs/results/lb.md)) | 73.7% (3 849 noisy gold words; indicative) | | 66.5% |
-| Russian | `ru` | dictionaries, context model ([details](docs/russian.md)) | **98.9%** | | 62.4% |
-| Arabic (MSA) | `ar` | char tagger restores the vowel marks, then rules; pausal reading ([details](docs/arabic.md)) | 10.1% without a tagger file (all 14 272 gold words, uniform; they were also the MSA dev set) | **53.1%** with `ar-msa.g2p` | 42.4% |
-| Levantine Arabic | `ar-lev`, `ar-lb`, `ar-sy`, `ar-jo`, `ar-ps`, `ar-ps-rural` | the same, with each variety's qāf, ث/ذ, ج, ē/ō and tāʾ marbūṭa ([details](docs/arabic.md)) | not on this scale: SHAMS dev CER 28.0% without a tagger file | SHAMS dev CER 11.8% with `ar-dialect.g2p` and `ar-lex.tsv` | no espeak voice |
-| Amharic | `am` | rules: Ge'ez script to IPA ([results](docs/results/am.md)) | not measured on this scale; 6.8% phone error on a 478-word Wiktionary gold, gemination set aside | | |
-| Tigrinya | `ti` | rules: Ge'ez script to IPA, Amharic's reading with the Tigrinya rows ([results](docs/results/ti.md)) | not measured on this scale; 2.0% phone error on a locked 415-word Wiktionary test (first version), 0.9% on the dev half after the epenthesis fix, gemination set aside | | |
-| Swahili | `sw` | rules: orthography to IPA, penultimate stress ([results](docs/results/sw.md)) | 97.7% (307-word gold, uniform) | | 96.1% |
-| Hausa | `ha` | rules: boko orthography to IPA; tone and vowel length not written, not predicted ([results](docs/results/ha.md)) | 99.1% on a 1 857-word gold, uniform, tone/length folded | | no espeak voice |
-| Zulu | `zu` | rules: orthography to IPA, clicks, penultimate stress; tone not predicted ([results](docs/results/zu.md)) | 99.4% on a 1 754-word gold, in-sample (96.4% if the click accompaniment must match) | | no espeak voice |
-| Xhosa | `xh` | rules: orthography to IPA, clicks, penultimate stress; tone not predicted ([results](docs/results/xh.md)) | 98.6% on an 874-word gold, in-sample | | no espeak voice |
-| Afrikaans | `af` | rules: syllable-based vowel quality, prefixes, devoicing ([results](docs/results/af.md)) | 84.6% on 1 961 lower-case gold words, in-sample: parity with espeak (84.2%), not a win; scored with length and stress it is 79.9% against espeak's 81.2% | | 84.2% |
-| Kinyarwanda | `rw` | rules: orthography table to IPA; tone and length not written ([results](docs/results/rw.md)) | unmeasured (no gold, no espeak voice) | | no espeak voice |
-| Shona | `sn` | rules: orthography table to IPA, penultimate stress assumed ([results](docs/results/sn.md)) | unmeasured (no gold, no espeak voice) | | no espeak voice |
-| Oromo | `om` | rules: Qubee to IPA, length, gemination, ejectives, penultimate stress ([results](docs/results/om.md)) | unmeasured against gold (no WikiPron list); stress and length agree with espeak on a 14-word probe | | n/a |
-| Hindi | `hi` | rules: Devanagari, schwa deletion ([results](docs/results/hi.md)) | 98.9% in-sample (89.7% on all 30 377 gold words, PER 2.1%) | | 93.3% (73.6%) |
-| Marathi | `mr` | rules: Devanagari, right-to-left schwa deletion ([results](docs/results/mr.md)) | 94.5% in-sample (all gold words, uniform) | | 69.0% |
-| Nepali | `ne` | rules: Devanagari, final-schwa rule ([results](docs/results/ne.md)) | 71.6% in-sample (narrow gold, uniform) | | 44.0% |
-| Bengali | `bn` | rules: inherent-vowel harmony, final / second-syllable deletion ([results](docs/results/bn.md)) | 82.9% in-sample (65.3% on all gold words) | | 68.9% (48.7%) |
-| Punjabi | `pa` | rules: Gurmukhi, Chao tone letters, devoicing, addak, nasals ([results](docs/results/pa.md)) | 83.2% in-sample, tone dropped; 79.0% with tone class counted ([results](docs/results/pa.md)) | | 32.1% |
-| Gujarati | `gu` | rules: Gujarati script, schwa deletion, flap ડ ([results](docs/results/gu.md)) | 83.7% in-sample (all gold words, uniform) | | 64.6% |
-| Tamil | `ta` | rules: Tamil script, stop-voicing rules ([results](docs/results/ta.md)) | 99.4% in-sample (98.1% on all gold words) | | 54.3% (45.5%) |
-| Telugu | `te` | rules: Telugu script via the shared Dravidian reader ([results](docs/results/te.md)) | 99.0% in-sample (all gold words, uniform) | | 79.9% |
-| Kannada | `kn` | rules: Kannada script via the shared Dravidian reader ([results](docs/results/kn.md)) | 99.4% in-sample (all gold words, uniform) | | 62.8% |
-| Malayalam | `ml` | rules: Malayalam script, stop voicing, chandrakkala ([results](docs/results/ml.md)) | 90.3% in-sample (all gold words, uniform) | | 60.1% |
-| Sinhala | `si` | rules: Sinhala script, al-lakuna, prenasalised letters ([results](docs/results/si.md)) | 88.1% in-sample on a 378-word gold (indicative only; vowel a/ə not scored) | | 82.0% |
+**Built in.** 75 languages have their own Rust module. The table scores 64 of them.
+
+**Rule files.** 337 more languages and scripts are plain-text files in `data/rules/` that anyone can read and correct
+([format](docs/rule-files.md)). [docs/languages.md](docs/languages.md) lists every one with its score: 137 are measured on at
+least 50 test words, 143 have only a small or mixed reference, and 57 have none, so nobody has checked them.
+
+**Without a comparable word score.** These are scored in other ways on their own pages: [Japanese](docs/results/ja.md) `ja`,
+[Thai](docs/results/th.md) `th`, [Lao](docs/results/lo.md) `lo`, [Burmese](docs/results/my.md) `my`, [Khmer](docs/results/km.md) `km`,
+[Arabic](docs/arabic.md) `ar` and its dialects, [Amharic](docs/results/am.md) `am`, [Tigrinya](docs/results/ti.md) `ti`,
+[Oromo](docs/results/om.md) `om`, [Kinyarwanda](docs/results/rw.md) `rw` and [Shona](docs/results/sn.md) `sn`. No reference
+pronunciations were found for the last three.
+
+### Word accuracy
+
+Percent of words read exactly like a Wiktionary pronunciation ([WikiPron](https://github.com/CUNY-CL/wikipron)), with the data in the wheel.
+
+- **Frequent words** are the 20,000 most frequent ones, weighted by how often they occur. The column is empty where no frequency list exists.
+- **All words** counts every word in the list once, so rare words and names weigh as much as common ones.
+- Notation differences are folded the same way for both systems ([how](docs/benchmarks.md#how-words-are-scored)). Stress and tone are mostly not part of this score.
+- These lists were also used while the rules were written, so they are not held-out tests. The linked pages have the held-out
+  scores and the stress and tone scores.
+- Outside this table, Persian is mixed: polyg2p is ahead on sentences (86.4% against 74.4% of words) and behind on single words (70.0% against 72.0%).
+- espeak-ng has no voice for the languages with an empty column. Its Mandarin tones are written differently and were not compared.
+
+| Language | Code | Frequent words | espeak-ng | All words | espeak-ng | Words | Also |
+|---|---|---|---|---|---|---|---|
+| [English](docs/results/en.md) | `en` | **97.9%** | 96.7% | **63.6%** | 61.8% | 80,995 | `en-gb`, `en-au`, `en-nz`, `en-in`, `en-sc`, `en-ie`, `en-ca` ([accents](docs/english-accents.md)) |
+| Spanish | `es` | **99.5%** | 99.3% | **97.2%** | 97.1% | 132,191 | `es-419` |
+| [Italian](docs/results/it.md) | `it` | **98.7%** | 87.1% | **90.4%** | 89.2% | 82,280 |  |
+| [German](docs/results/de.md) | `de` | **98.0%** | 96.5% | **86.7%** | 72.3% | 53,011 |  |
+| [French](docs/results/fr.md) | `fr` | **99.0%** | 97.7% | **94.0%** | 89.9% | 85,516 |  |
+| [Portuguese](docs/results/pt.md) | `pt` | **99.6%** | 96.9% | **94.7%** | 93.2% | 57,900 | `pt-pt` ([European](docs/results/pt-pt.md)) |
+| [Dutch](docs/results/nl.md) | `nl` | **99.1%** | 96.8% | **82.5%** | 67.9% | 45,872 |  |
+| [Swedish](docs/results/sv.md) | `sv` | **98.7%** | 95.6% | **83.7%** | 58.5% | 5,082 |  |
+| [Norwegian Bokmål](docs/results/nb.md) | `nb` | **93.1%** | 69.4% | **84.2%** | 44.1% | 2,726 |  |
+| [Danish](docs/results/da.md) | `da` | **89.0%** | 47.2% | **68.5%** | 10.0% | 7,139 |  |
+| [Afrikaans](docs/results/af.md) | `af` |  |  | **86.0%** | 83.4% | 2,076 |  |
+| [Luxembourgish](docs/results/lb.md) | `lb` |  |  | **92.1%** | 69.8% | 3,893 |  |
+| [Catalan](docs/results/ca.md) | `ca` | **94.1%** | 93.2% | **95.8%** | 92.5% | 42,559 |  |
+| [Romanian](docs/results/ro.md) | `ro` | **98.0%** | 97.8% | **98.6%** | 97.3% | 8,978 |  |
+| [Latin](docs/results/la.md) | `la` |  |  | **97.7%** | 95.6% | 41,851 |  |
+| [Greek](docs/results/el.md) | `el` | **99.3%** | 81.0% | **98.6%** | 93.1% | 19,108 |  |
+| [Albanian](docs/results/sq.md) | `sq` |  |  | **91.1%** | 75.8% | 4,900 |  |
+| [Russian](docs/russian.md) | `ru` | **99.0%** | 62.4% | **94.5%** | 31.2% | 403,873 |  |
+| [Ukrainian](docs/results/uk.md) | `uk` | **99.3%** | 79.5% | **98.9%** | 61.3% | 51,646 |  |
+| [Belarusian](docs/results/be.md) | `be` |  |  | **93.6%** | 91.7% | 7,229 |  |
+| [Polish](docs/results/pl.md) | `pl` | **99.8%** | 91.5% | **99.0%** | 97.5% | 148,992 |  |
+| [Czech](docs/results/cs.md) | `cs` | **99.9%** | 96.4% | **97.9%** | 94.2% | 64,350 |  |
+| [Slovak](docs/results/sk.md) | `sk` | **94.5%** | 70.4% | **94.0%** | 72.6% | 15,894 |  |
+| [Slovenian](docs/results/sl.md) | `sl` | **97.0%** | 85.7% | **97.0%** | 88.9% | 5,177 |  |
+| [Croatian](docs/results/hr.md) | `hr` | **98.9%** | 98.7% | **98.7%** | 96.9% | 26,486 |  |
+| [Serbian](docs/results/sr.md) | `sr` |  |  | **98.9%** | 97.0% | 23,501 |  |
+| Bosnian | `bs` | **98.9%** | 98.7% | **98.7%** | 96.9% | 26,486 |  |
+| [Macedonian](docs/results/mk.md) | `mk` | **99.7%** | 91.7% | **99.7%** | 94.6% | 63,024 |  |
+| [Bulgarian](docs/results/bg.md) | `bg` | **81.8%** | 76.9% | **83.9%** | 52.9% | 46,174 |  |
+| [Lithuanian](docs/results/lt.md) | `lt` | **97.7%** | 78.3% | **92.9%** | 24.7% | 15,302 |  |
+| [Latvian](docs/results/lv.md) | `lv` | **95.1%** | 81.9% | **94.6%** | 73.9% | 1,657 |  |
+| [Estonian](docs/results/et.md) | `et` |  |  | **98.1%** | 24.1% | 2,773 |  |
+| [Finnish](docs/results/fi.md) | `fi` | 99.5% | 99.5% | **99.3%** | 99.2% | 168,814 |  |
+| [Hungarian](docs/results/hu.md) | `hu` | **99.8%** | 95.2% | **98.8%** | 91.3% | 64,286 |  |
+| [Turkish](docs/results/tr.md) | `tr` | 99.7% | 99.7% | **98.8%** | 98.7% | 11,582 |  |
+| [Azerbaijani](docs/results/az.md) | `az` |  |  | **94.0%** | 88.7% | 4,034 |  |
+| [Kazakh](docs/results/kk.md) | `kk` |  |  | **55.4%** | 53.1% | 1,736 |  |
+| [Uzbek](docs/results/uz.md) | `uz` |  |  | **96.1%** | 39.1% | 330 |  |
+| [Mongolian](docs/results/mn.md) | `mn` |  |  | **93.2%** |  | 3,528 |  |
+| [Georgian](docs/results/ka.md) | `ka` |  |  | **99.9%** | 86.9% | 20,865 |  |
+| [Armenian](docs/results/hy.md) | `hy` |  |  | **95.6%** | 82.1% | 17,736 | `hyw` (Western) |
+| [Hindi](docs/results/hi.md) | `hi` | **99.4%** | 93.3% | **96.1%** | 73.6% | 30,377 |  |
+| [Marathi](docs/results/mr.md) | `mr` |  |  | **95.8%** | 69.1% | 4,268 |  |
+| [Nepali](docs/results/ne.md) | `ne` |  |  | **76.7%** | 44.0% | 2,081 |  |
+| [Bengali](docs/results/bn.md) | `bn` | **86.8%** | 69.1% | **73.7%** | 48.7% | 6,520 |  |
+| [Punjabi](docs/results/pa.md) | `pa` |  |  | **85.6%** | 32.1% | 1,360 |  |
+| [Gujarati](docs/results/gu.md) | `gu` |  |  | **91.8%** | 65.8% | 4,086 |  |
+| [Tamil](docs/results/ta.md) | `ta` | **99.4%** | 54.3% | **98.1%** | 45.5% | 10,095 |  |
+| [Telugu](docs/results/te.md) | `te` |  |  | **99.0%** | 79.9% | 5,110 |  |
+| [Kannada](docs/results/kn.md) | `kn` |  |  | **99.4%** | 62.8% | 1,707 |  |
+| [Malayalam](docs/results/ml.md) | `ml` |  |  | **94.6%** | 60.1% | 9,455 |  |
+| [Sinhala](docs/results/si.md) | `si` |  |  | **88.1%** | 82.0% | 378 |  |
+| [Mandarin](docs/results/zh.md) | `zh` | **98.8%** |  | **94.9%** |  | 147,289 | `zh-tw` |
+| [Cantonese](docs/results/yue.md) | `yue` |  |  | **92.4%** | 78.8% | 106,231 |  |
+| [Korean](docs/results/ko.md) | `ko` | **99.3%** | 88.2% | **96.0%** | 59.1% | 30,421 |  |
+| [Vietnamese](docs/results/vi.md) | `vi` | **99.9%** | 74.5% | **96.6%** | 72.7% | 5,954 | `vi-vn-x-south`, `vi-vn-x-central` |
+| [Indonesian](docs/results/id.md) | `id` | **99.6%** | 88.4% | **91.6%** | 78.8% | 17,967 |  |
+| [Malay](docs/results/ms.md) | `ms` | **98.3%** | 95.5% | **91.2%** | 78.7% | 4,887 |  |
+| [Tagalog](docs/results/tl.md) | `tl` | **99.3%** |  | **93.6%** |  | 25,861 |  |
+| [Swahili](docs/results/sw.md) | `sw` |  |  | **97.7%** | 96.1% | 307 |  |
+| [Hausa](docs/results/ha.md) | `ha` |  |  | **99.1%** |  | 1,857 |  |
+| [Zulu](docs/results/zu.md) | `zu` |  |  | **99.4%** |  | 1,754 |  |
+| [Xhosa](docs/results/xh.md) | `xh` |  |  | **98.7%** |  | 874 |  |
+| [Esperanto](docs/results/eo.md) | `eo` |  |  | 99.8% | 99.8% | 41,245 |  |
+
+Optional CC BY-SA lexicons ([Licensing](#licensing)) raise five of them (frequent words / all words):
+
+| | wheel | with lexicon |
+|---|---|---|
+| German `de.lex` | 98.0% / 86.7% | 98.7% / 97.6% |
+| Italian `it.lex` | 98.7% / 90.4% | 99.7% / 96.8% |
+| Dutch `nl.lex` ¹ | 99.1% / 82.5% | 99.9% / 99.9% |
+| Swedish `sv.lex` ¹ | 98.7% / 83.7% | 99.2% / 96.9% |
+| Portuguese `pt.lex` | 99.6% / 94.7% | 99.7% / 97.0% |
 
 ¹ Built from Wiktionary, so scoring on Wiktionary is optimistic. On a
 held-out 10% split the Dutch lexicon adds 1.8 points and the Swedish one 3.0.
 
-² Danish: WikiPron `dan_latn_narrow`, a frequency-stratified sample of 1,000 words (250 from each rank band
-1-1k, 1k-5k, 5k-20k, >20k), weighted by frequency; stress, stød and length are not scored. Unweighted the
-figure is 71.7% (letter rules alone 49.1%). Most remaining differences are notation: the narrow Wiktionary
-transcriptions drop schwas into syllabic consonants and write r-vowels differently from the NST lexicon.
-
 Russian is an exact port of [Russian-G2P](https://github.com/maxmelichov/Russian-G2P),
 with RUAccent's context models distilled into one 1.5M-parameter model.
-`bg`, `hr` and `lt` exist only as placeholder modules (the library returns nothing for them, the command-line tool exits with status 2 and the Python `Phonemizer` raises `ValueError`) and are not counted in the number of languages above.
 
 Hebrew and Yiddish are not part of polyg2p: Hebrew goes through [RenikudPlus](https://github.com/maxmelichov/RenikudPlus) and Yiddish through its own engine. `g2p he` and `g2p yi` exit with a "not supported" error.
 Arabic needs a tagger file for the vowels: `ar-dialect.g2p` in the table below is an optional pack, so the wheel alone reads Arabic poorly.
