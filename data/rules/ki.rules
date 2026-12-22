@@ -1,0 +1,161 @@
+// Kikuyu (Gĩkũyũ, Kenya), standard orthography with ĩ ũ.
+// Sources: Englebretson (ed.), A Basic Sketch Grammar of Gĩkũyũ (2015), as summarised in Wikipedia "Kikuyu language".
+// Not in the spelling: tone and most of the vowel length (a doubled letter is long). Without the tilde i and u are read as written.
+name = Kikuyu
+alias = kik ki-ke gikuyu
+script = Latn
+gold = kik_latn_broad
+decimal = kĩndoti
+minus = ruta
+thousands = ,
+unit_first = yes
+
+[classes]
+V = a e i ĩ o u ũ
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[pre]
+[’ʼ‘`] > '
+
+[map]
+a > a
+e > ɛ
+i > i
+ĩ > e
+o > ɔ
+u > u
+ũ > o
+aa > aː
+ee > ɛː
+ii > iː
+ĩĩ > eː
+oo > ɔː
+uu > uː
+ũũ > oː
+b > β
+b > b / m_
+c > ɕ
+ch > t͡ʃ
+d > d
+f > f
+g > ɣ
+ng > ŋɡ
+ng' > ŋ
+h > h
+j > d͡ʑ
+k > k
+l > l
+m > m
+n > n
+nj > ɲd͡ʑ
+ny > ɲ
+p > p
+q > k
+r > ɾ
+s > s
+sh > ʃ
+t > t
+th > ð
+v > v
+w > w
+x > ks
+y > j
+y > i / {C}_# | {C}_{C}
+ny > ni / _#
+z > z
+n > ŋ / _k
+
+[stress]
+none
+
+[num]
+%spellout
+0: kĩbũgũ
+1: ĩmwe
+2: igĩrĩ
+3: ithatũ
+4: inya
+5: ithano
+6: ithathatũ
+7: mũgwanja
+8: inyanya
+9: kenda
+10: ikũmi[ na >>]
+20: mĩrongo <%mi<[ na >>]
+100: igana rĩmwe[ na >>]
+200: magana <%ma<[ na >>]
+1000: ngiri ĩmwe[ na >>]
+2000: ngiri <<[ na >>]
+1000000: milioni ĩmwe[ na >>]
+2000000: milioni <<[ na >>]
+1000000000: bilioni ĩmwe[ na >>]
+2000000000: bilioni <<[ na >>]
+%mi
+1: ĩmwe
+2: ĩrĩ
+3: ĩtatũ
+4: ĩna
+5: ĩtano
+6: ĩtandatũ
+7: mũgwanja
+8: ĩnana
+9: kenda
+%ma
+1: rĩmwe
+2: merĩ
+3: matatũ
+4: mana
+5: matano
+6: matandatũ
+7: mũgwanja
+8: manana
+9: kenda
+
+[symbols]
+% = harĩ igana
+$ = ndora
+€ = yuro
+£ = baundi
+& = na
++ = na
+° = ndigirĩ
+= = nĩ
+
+[abbrev]
+dr = ndagĩtarĩ
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt
+
+[units]
+km = kiromita
+m = mita
+cm = sentimita
+mm = mirimita
+kg = kirogiramu
+km/h = kiromita o ithaa

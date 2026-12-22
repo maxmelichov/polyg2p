@@ -1,0 +1,180 @@
+// Wolof (Senegal), Latin orthography of the CLAD decrees.
+// Sources: Torrence, The Clause Structure of Wolof (2013), ch. 1, and Wikipedia "Wolof language" (phonology, numerals).
+// Final b j g are voiceless in speech; they are written as spelled. à is the long a of closed syllables (jàmm, làkk).
+name = Wolof
+alias = wol wo-sn
+status = indicative
+script = Latn
+decimal = poñ
+minus = wàññi
+thousands = .
+
+[classes]
+V = a à ã e é ë i o ó u
+C = b c d f g h j k l m n ñ ŋ p q r s t v w x y z
+
+[map]
+a > a
+aa > aː
+à > aː
+àa > aː
+ã > aː
+e > ɛ
+ee > ɛː
+é > e
+ée > eː
+éé > eː
+ë > ə
+ëe > əː
+ëë > əː
+i > i
+ii > iː
+o > ɔ
+oo > ɔː
+ó > o
+óo > oː
+óó > oː
+u > u
+uu > uː
+b > b
+bb > bː
+c > t͡ʃ
+cc > t͡ʃː
+ch > ʃ
+d > d
+dd > dː
+f > f
+ff > fː
+g > ɡ
+gg > ɡː
+h > h
+j > d͡ʒ
+jj > d͡ʒː
+k > k
+kk > kː
+l > l
+ll > lː
+m > m
+mm > mː
+n > n
+nn > nː
+n > n / _ch
+n > ɲ / _[cj]
+n > ŋ / _[kgq]
+ñ > ɲ
+ññ > ɲː
+ŋ > ŋ
+ŋŋ > ŋː
+p > p
+pp > pː
+q > q
+qq > qː
+r > r
+rr > rː
+s > s
+ss > s
+sh > ʃ
+t > t
+tt > tː
+v > w
+w > w
+ww > wː
+x > x
+xx > xː
+y > j
+yy > jː
+z > s
+
+[stress]
+mono = no
+initial
+
+[num]
+%spellout
+0: tus
+1: benn
+2: ñaar
+3: ñett
+4: ñeent
+5: juróom
+6: juróom-benn
+7: juróom-ñaar
+8: juróom-ñett
+9: juróom-ñeent
+10: fukk[ ak >>]
+20: <<-fukk[ ak >>]
+100: téeméer[ ak >>]
+200: <%i< téeméer[ ak >>]
+1000: junni[ ak >>]
+2000: <%i< junni[ ak >>]
+1000000: benn milioŋ[ ak >>]
+2000000: <%i< milioŋ[ ak >>]
+1000000000: benn miliyaar[ ak >>]
+2000000000: <%i< miliyaar[ ak >>]
+%i
+1: benn
+2: ñaari
+3: ñetti
+4: ñeenti
+5: juróomi
+6: juróom-benni
+7: juróom-ñaari
+8: juróom-ñetti
+9: juróom-ñeenti
+10: fukki
+11: fukk ak >>
+20: <%spellout<-fukki
+21/10: <%spellout<-fukk ak >>
+100: téeméeri
+101/100: téeméer ak >>
+200: <<  téeméeri
+201/100: << téeméer ak >>
+
+[symbols]
+% = ci téeméer bu nekk
+$ = dolaar
+€ = ëro
+£ = liiwar
+& = ak
++ = ak
+° = degre
+= = mooy
+
+[abbrev]
+dr = doktoor
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = d͡ʒe
+h = aʃ
+i = i
+j = d͡ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd
+
+[units]
+km = kilomet
+m = met
+cm = sàntimet
+mm = milimet
+kg = kiló
+km/h = kilomet ci waxtu
