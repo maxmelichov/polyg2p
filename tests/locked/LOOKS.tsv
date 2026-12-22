@@ -51,3 +51,4 @@
 2026-12-22	/Users/maxm/.cache/polyg2p-wt/bench/romance2/gold/rgn.tsv words sha256%5==0	d1acb411c0adfbba1357cfc0137255a26e11bb9c2cb9bdcc0ff774517ba1c21a	-	-	rule file rgn: polyg2p broad acc 75.5% PER 5.3%; polyg2p lang acc 82.4% PER 4.1% (n 102)
 2026-12-22	/Users/maxm/.cache/polyg2p-wt/bench/romance2/gold/rup.tsv words sha256%5==0	8a7f0497853abc9cc6eecd9ae7242df1ecca5e62d477044ff7c376e262843be9	-	-	rule file rup: polyg2p broad acc 82.9% PER 4.0%; polyg2p lang acc 91.4% PER 2.5% (n 35)
 2026-12-22	/Users/maxm/.cache/polyg2p-wt/bench/romance2/gold/kea.tsv words sha256%5==0	59f8b4e32011c2a1ed20407937e1516344eac24ee4dbb96d87c74b8dc757bcfa	-	-	rule file kea: polyg2p broad acc 50.0% PER 10.0%; polyg2p lang acc 75.0% PER 3.3% (n 4)
+2026-12-22	/Users/maxm/.cache/polyg2p-wt/bench/romance2/gold/rm.tsv words sha256%5==0	95f59c6e7989ef011ea98c6d47393c69eedecf82edaefe6d858a1752682e5c4a	-	-	rule file rm: polyg2p broad acc 0.0% PER 36.8%; polyg2p lang acc 25.0% PER 15.8% (n 4)
