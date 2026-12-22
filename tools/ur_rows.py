@@ -5,7 +5,7 @@
   - Hindi sentences written in Urdu letters: Hindi keeps apart what Urdu writes alike (میں mẽ / mɛ̃, اس ɪs / ʊs, کیا kjaː / kɪjaː);
   - Urdu sentences with the readings of the lexicon and of tools/ur_readings.txt; ambiguous and unknown words are null (not trained);
   - isolated words.
-Out: ur/rows.jsonl, ur/words.jsonl.   usage: uv run tools/ur_rows.py DIR"""
+Out: ur/rows.jsonl, ur/words.jsonl, ur/ur-read.tsv (the shipped word list).   usage: uv run tools/ur_rows.py DIR [--words-only]"""
 import collections
 import hashlib
 import json
@@ -66,6 +66,13 @@ for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "ur_readi
 HOMO=set("میں اس ان کیا بنا کل سن بل سر کس گر دن لو لوں دور اور ادھر چین ملک عالم کی کے کن بن ہوں سو پر تو جو دو کو نہ اسی انہی اسے ملی کٹ پیر میل بیر کھلا چھپا دکھا سنا بنے جس تھے بیت کم گل پل تک رہ".split())
 for w,(s,lab) in MAN.items(): lex[w]=(s,lab,"man",False,0.)
 AMB={w for w,v in lex.items() if v[3]}|(HOMO)
+# the word list of the engine (data/ur-read.tsv): words with one reading, in the sounded spelling
+with open(B + "/ur/ur-read.tsv", "w", encoding="utf8") as f:
+    for w, (_, lab, _, _, cost) in sorted(lex.items()):
+        if len(w) > 1 and w not in AMB and cost < 1.2:
+            f.write(w + "\t" + "".join((ch if WRITE_C[c] == "=" else WRITE_C[c]) + WRITE_V[v] + ("ّ" if g else "") for ch, (c, v, g) in zip(w, lab)) + "\n")
+if "--words-only" in sys.argv:
+    sys.exit()
 # Hindi word -> Urdu word and label
 inv={}
 def offer(h,w,cost,lab):

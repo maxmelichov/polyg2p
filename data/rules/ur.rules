@@ -121,6 +121,11 @@ C = b p t ʈ s ɟ c h x d ɖ z ɾ ɽ ʒ ʃ ɣ f q k ɡ l m n ʋ j ŋ ɲ bʰ pʰ 
 ء > 0
 
 [post]
+// a word has a vowel, and no Persian or Arabic word begins with two consonants
+0 > ə / #{C}_{C}+#
+0 > ə / #[zmnlɾxqhɡtdʋ]_[lmnhtdzqxʃsbkpfɡ]
+// the a of -at in the plural (طاقتوں) and of -agī (زندگی), which Hindi spelling hides
+0 > ə / {L}[qhɾzlmnɡdjʋkb]_toːɴ# | {L}[qhɾzlmnɡdjʋkb]_teːɴ# | d_ɡiː#
 // the nasal vowels
 aːɴ > ã
 iːɴ > ĩ
@@ -151,6 +156,10 @@ first
 · > 0
 ˈə > ˈʌ
 ˈə̃ > ˈʌ̃
+
+[words]
+چھ cʰˈɛː
+چھَ cʰˈɛː
 
 [num]
 0: سِفَر

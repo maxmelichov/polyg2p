@@ -8,8 +8,24 @@
 //!
 //! The model's class names are the strings to write: a consonant class replaces the letter (`=` keeps it), a vowel
 //! class follows it.
+//!
+//! `<code>-read.tsv` (word, tab, sounded spelling) has the words that are read the same in every sentence; they win over
+//! the model.
 
 use crate::tagger::Tagger;
+use std::{collections::HashMap, path::Path};
+
+pub struct Reader {
+    tg: Tagger,
+    words: HashMap<Box<str>, Box<str>>,
+}
+
+impl Reader {
+    pub fn open(model: &Path, words: Option<&Path>) -> Option<Reader> {
+        let list = words.and_then(|p| std::fs::read_to_string(p).ok()).unwrap_or_default();
+        Some(Reader { tg: Tagger::open(model).ok()?, words: list.lines().filter_map(|l| l.split_once('\t')).map(|(w, s)| (w.into(), s.into())).collect() })
+    }
+}
 
 const SHADDA: char = '\u{0651}';
 const ZWNJ: char = '\u{200C}';
@@ -40,7 +56,8 @@ fn letter(tg: &Tagger, c: char) -> char {
 
 /// `text` with every Arabic-script word in the sounded spelling. Marks the author wrote stay and win over the model's;
 /// everything else is passed through.
-pub fn write_out(tg: &Tagger, text: &str) -> String {
+pub fn write_out(rd: &Reader, text: &str) -> String {
+    let tg = &rd.tg;
     let mut plain: Vec<char> = Vec::with_capacity(text.len());
     let mut orig: Vec<char> = Vec::with_capacity(text.len());
     let mut given: Vec<String> = Vec::with_capacity(text.len());
@@ -67,6 +84,15 @@ pub fn write_out(tg: &Tagger, text: &str) -> String {
     let max = tg.cfg.max_len.clamp(16, 180);
     let (nc, nv) = (tg.cfg.n_cons, tg.cfg.n_vow);
     let argmax = |row: &[f32], it: &mut dyn Iterator<Item = usize>| it.filter(|&j| j < row.len()).max_by(|&a, &b| row[a].total_cmp(&row[b]));
+    // the word being written: its letters, where it starts in `out`, and whether the author marked it
+    let (mut word, mut from, mut marked) = (String::new(), 0, false);
+    let close = |word: &mut String, from: usize, marked: bool, out: &mut String| {
+        if let Some(s) = rd.words.get(word.as_str()).filter(|_| !marked) {
+            out.truncate(from);
+            out.push_str(s);
+        }
+        word.clear();
+    };
     let mut start = 0;
     while start < plain.len() {
         // a window is a sentence, as in training; a longer one ends at a comma, else at a space
@@ -89,10 +115,16 @@ pub fn write_out(tg: &Tagger, text: &str) -> String {
         for (k, &c) in plain[start..end].iter().enumerate() {
             let g = &given[start + k];
             let Some(legal) = tg.letter_cons.get(&c).filter(|_| k < lg.len) else {
+                close(&mut word, from, marked, &mut out);
                 out.push(orig[start + k]);
                 out.push_str(g);
                 continue;
             };
+            if word.is_empty() {
+                (from, marked) = (out.len(), false);
+            }
+            word.push(c);
+            marked |= !g.is_empty();
             let cons = argmax(&lg.cons[k * nc..(k + 1) * nc], &mut legal.iter().copied()).and_then(|j| tg.cons_vocab.get(j)).map_or("=", String::as_str);
             if cons == "=" {
                 out.push(c);
@@ -112,6 +144,7 @@ pub fn write_out(tg: &Tagger, text: &str) -> String {
                 out.push(SHADDA);
             }
         }
+        close(&mut word, from, marked, &mut out);
         start = end;
     }
     out
@@ -122,7 +155,7 @@ mod tests {
     use super::*;
 
     /// A model whose classes are fixed by the bias: ب is read as itself with a, و as ۇ.
-    fn tiny() -> Tagger {
+    fn tiny() -> Reader {
         let head = serde_json::json!({
             "config": {"d": 4, "heads": 1, "layers": 0, "ff": 4, "max_len": 32, "n_cons": 2, "n_vow": 2},
             "vocab": {"ب": 2, "و": 3, " ": 4, "ی": 5}, "cons_vocab": ["=", "ۇ"], "vow_vocab": ["", "\u{064E}"],
@@ -142,7 +175,7 @@ mod tests {
         b.extend((head.len() as u32).to_le_bytes());
         b.extend(head.as_bytes());
         b.extend(w.iter().flat_map(|x| x.to_le_bytes()));
-        Tagger::from_bytes(&b).unwrap()
+        Reader { tg: Tagger::from_bytes(&b).unwrap(), words: [("بوب".into(), "X".into())].into() }
     }
 
     #[test]
@@ -153,6 +186,9 @@ mod tests {
         assert_eq!(write_out(&t, "ب\u{0650}و, abc 12"), "ب\u{0650}ۇ\u{064E}, abc 12");
         assert_eq!(write_out(&t, "ي"), "ی\u{064E}");
         assert_eq!(write_out(&t, ""), "");
+        // a listed word, unless the author marked it
+        assert_eq!(write_out(&t, "بوب، بو"), "X، ب\u{064E}ۇ\u{064E}");
+        assert_eq!(write_out(&t, "ب\u{0650}وب"), "ب\u{0650}ۇ\u{064E}ب\u{064E}");
         assert_eq!(write_out(&t, &"بو ".repeat(50)).matches('ۇ').count(), 50);
     }
 }

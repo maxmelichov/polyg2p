@@ -635,8 +635,8 @@ pub struct G2p {
     ar: [OnceLock<Option<tagger::Tagger>>; 3],
     /// optional per-word dialect reflexes (`ar-lex.tsv`), installed into `ar` on first use
     ar_lex: OnceLock<()>,
-    /// optional reading models of rule-file languages (`<code>.g2p`, reader.rs)
-    readers: std::sync::Mutex<std::collections::HashMap<Lang, Option<std::sync::Arc<tagger::Tagger>>>>,
+    /// optional reading models of rule-file languages (`<code>.g2p`, `<code>-read.tsv`; reader.rs)
+    readers: std::sync::Mutex<std::collections::HashMap<Lang, Option<std::sync::Arc<reader::Reader>>>>,
     dropped: std::sync::Mutex<std::collections::HashMap<Lang, std::sync::Arc<Vec<char>>>>,
 }
 
@@ -722,9 +722,9 @@ impl G2p {
     }
 
     /// The reading model of a rule-file language, if its file is in the data directory.
-    fn reader(&self, lang: Lang) -> Option<std::sync::Arc<tagger::Tagger>> {
+    fn reader(&self, lang: Lang) -> Option<std::sync::Arc<reader::Reader>> {
         let code = lang.rule_file()?.code;
-        self.readers.lock().unwrap().entry(lang).or_insert_with(|| self.file(&format!("{code}.g2p")).and_then(|p| tagger::Tagger::open(&p).ok()).map(std::sync::Arc::new)).clone()
+        self.readers.lock().unwrap().entry(lang).or_insert_with(|| self.file(&format!("{code}.g2p")).and_then(|p| reader::Reader::open(&p, self.file(&format!("{code}-read.tsv")).as_deref())).map(std::sync::Arc::new)).clone()
     }
 
     /// Install the per-word Arabic dialect lexicon of the data pack (`ar-lex.tsv`), once.
