@@ -357,7 +357,6 @@ impl Lang {
     pub fn base(self) -> Lang {
         match self {
             Lang::EsLa => Lang::Es,
-            Lang::Hyw => Lang::Hy,
             l if l.accent().is_some() => Lang::En,
             l => l,
         }

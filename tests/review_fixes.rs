@@ -11,6 +11,9 @@ fn armenian_marks_and_copula() {
     for (w, ph) in [("եմ", "ˈem"), ("եք", "ˈekʰ"), ("ով", "ˈov"), ("ես", "jˈes")] {
         assert_eq!(p("hy", w), ph, "{w}");
     }
+    // Western Armenian is its own reading, not the Eastern one
+    assert_eq!((p("hy", "տուն"), p("hyw", "տուն")), ("tˈun".into(), "dˈun".into()));
+    assert_eq!(p("hyw", "2"), p("hyw", "երկու"));
 }
 
 #[test]
