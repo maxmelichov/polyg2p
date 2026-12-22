@@ -43,3 +43,17 @@ Not done: loan-word palatalisation beyond the stem list and the `-cia` ending, t
 
 2026-12-15 (v after a vowel except after a preposition or a prefix, `-cia`, demonstratives): all 15 894 gold words
 92.3% -> 94.0% exact, PER 1.44% -> 1.18% (scored in-sample: the counts above come from the same list).
+
+## Numbers in running text (2026-12-22)
+
+`src/slavic_num.rs` gives a number the case and gender of its sentence: `2 ženy` dve ženy, `pred 3 rokmi` pred troma rokmi, `5. mája` piateho mája. Preposition, noun ending, month, year
+and century words decide; units, thousands and millions are written out before the number is read. The gender comes from an ending table (`data/num_gender.tsv`).
+
+Benchmark: Tatoeba and Common Voice sentences with spelled-out numerals, the numerals rewritten as digits; right = the digits are read exactly as
+the writer spelled them (for espeak-ng: as espeak-ng reads the spelled-out sentence). Cut by sha256 of the sentence before
+scoring; test was scored once. The ending table was learned without the test sentences.
+
+| set | part | n | before | after | espeak-ng |
+|---|---|---|---|---|---|
+| spelled-out numerals | dev | 663 | 64.9 % | **88.7 %** | 39.7 % |
+| spelled-out numerals | test | 177 | 70.1 % | **89.8 %** | 37.9 % |

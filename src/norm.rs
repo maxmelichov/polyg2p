@@ -856,7 +856,7 @@ fn is_digit(c: char) -> bool {
 }
 
 /// Unit written directly after the number that ends at `i`: (replacement words, index after the unit).
-fn unit_after(chars: &[char], i: usize, lang: Lang, num: &str, start: usize) -> Option<(String, usize)> {
+pub(crate) fn unit_after(chars: &[char], i: usize, lang: Lang, num: &str, start: usize) -> Option<(String, usize)> {
     let mut j = i;
     if chars.get(j) == Some(&' ') || chars.get(j) == Some(&'\u{a0}') {
         j += 1;
@@ -2212,6 +2212,10 @@ pub fn prenormalize(text: &str, lang: Lang) -> Option<String> {
     };
     if abbrev_pass_lang(lang) {
         cur = expand_abbrevs(cur.as_deref().unwrap_or(text), lang).or(cur);
+    }
+    // ru uk be pl cs sk sl lv: numbers take the case and gender of the sentence
+    if let Some(t) = crate::slavic_num::pass(cur.as_deref().unwrap_or(text), lang) {
+        cur = Some(t);
     }
     if let Some(t) = bare_pass(cur.as_deref().unwrap_or(text), lang) {
         cur = Some(t);

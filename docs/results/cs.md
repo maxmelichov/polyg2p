@@ -98,8 +98,7 @@ of the remainder is deliberate (see below).
   Czech letter values.
 - `sh` is always `zh`; speakers from Bohemia say `sx` in some words
   (shoda, shodit).
-- No ordinal numbers (`3. května`), no Roman numerals (read as acronyms),
-  no year-specific number reading.
+- Roman numerals are read only before a century word (`XX. století`).
 - Secondary stress inside merged preposition units is not recomputed.
 - `eval_acc.py` maps `cs` to `ces_latn_broad.tsv`; the gold shipped in
   `sources/` is `ces_latn_narrow.tsv` (the evaluation above used a symlink
@@ -108,3 +107,17 @@ of the remainder is deliberate (see below).
 
 Note (2026-10-29): the voiceless ř is written `r̝̥` (U+0325, ring below). espeak-ng
 uses U+030A (ring above), which is outside the espeak phoneme vocabulary (src/fold.rs).
+
+## Numbers in running text (2026-12-22)
+
+`src/slavic_num.rs` gives a number the case and gender of its sentence: `2 ženy` dvě ženy, `před 3 lety` před třemi lety, `ve 21. století` ve dvacátém prvním století. Preposition, noun ending, month, year
+and century words decide; units, thousands and millions are written out before the number is read. The gender comes from an ending table (`data/num_gender.tsv`).
+
+Benchmark: Tatoeba sentences with spelled-out numerals, the numerals rewritten as digits; right = the digits are read exactly as
+the writer spelled them (for espeak-ng: as espeak-ng reads the spelled-out sentence). Cut by sha256 of the sentence before
+scoring; test was scored once. The ending table was learned without the test sentences.
+
+| set | part | n | before | after | espeak-ng |
+|---|---|---|---|---|---|
+| spelled-out numerals | dev | 1 484 | 71.8 % | **93.5 %** | 55.5 % |
+| spelled-out numerals | test | 391 | 72.9 % | **93.9 %** | 59.9 % |

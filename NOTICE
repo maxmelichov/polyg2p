@@ -463,3 +463,60 @@ data/tl_stress.tsv (Tagalog stress classes), compiled in
     L. Bloomfield, Tagalog Texts with Grammatical Analysis (1917, etext 50797) and S. G. Calderon, Diccionario
     Ingles-Español-Tagalog (1915, etext 20738), and from tools/tl_stress_own.txt, a list written by the polyg2p
     authors.
+data/be_stress.bin - Belarusian stress model, compiled into the crate: converted by tools/stress_ngram_export.py from
+    the Belarusian "simple accentor" of silero-stress (https://github.com/snakers4/silero-stress), distributed under
+    the MIT License:
+
+    Copyright (c) 2020-present Silero Team
+
+uk_accents.lex - Ukrainian stress lexicon, in the wheel, and data/uk_stress_exceptions.tsv: converted by
+    tools/uk_build_lex.py from the stress dictionary of ukrainian-word-stress
+    (https://github.com/lang-uk/ukrainian-word-stress), distributed under the MIT License:
+
+    Copyright (c) 2022 lang-uk
+
+    Origin: that dictionary is compiled from https://github.com/lang-uk/ukrainian-word-stress-dictionary, which names
+    "Словники України" (Ukrainian Lingua-Information Fund, https://lcorp.ulif.org.ua/dictua/) as its basis and states
+    no licence of its own; the MIT licence is the one of the package that distributes the dictionary.
+
+    The order of the readings of ambiguous forms and data/uk_ctx.bin (tools/uk_ctx_train.py) use the stress-marked
+    Voice of America corpus of https://github.com/lang-uk/ukrainian-tts-preprocessing (Apache-2.0; the text is a work
+    of the US government, public domain).
+
+    MIT License, for both works above:
+    Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+    documentation files (the "Software"), to deal in the Software without restriction, including without limitation
+    the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and
+    to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+    The above copyright notice and this permission notice shall be included in all copies or substantial portions of
+    the Software.
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO
+    THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF
+    CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
+    IN THE SOFTWARE.
+
+data/num_gender.tsv - endings that tell the gender of a counted noun, compiled into the crate, learned by
+    tools/num_gender.py. The Polish rows come from the inflection table of SGJP (sgjp-20261213.tab.gz,
+    http://download.sgjp.pl/morfeusz/), distributed under the 2-clause BSD licence:
+
+    Copyright © 2007–2026 Marcin Woliński, Zbigniew Bronk, Włodzimierz Gruszczyński, Witold Kieraś, Zygmunt Saloni,
+    Danuta Skowrońska, Robert Wołosz
+    All rights reserved.
+    Redistribution and use in source and binary forms, with or without modification, are permitted provided that the
+    following conditions are met:
+    Redistributions of source code must retain the above copyright notice, this list of conditions and the following
+    disclaimer.
+    Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following
+    disclaimer in the documentation and/or other materials provided with the distribution.
+    THIS SOFTWARE IS PROVIDED BY COPYRIGHT HOLDERS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+    LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO
+    EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY,
+    OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+    DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT,
+    STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE,
+    EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+    The Ukrainian, Belarusian, Czech and Slovak rows are aggregate statistics over the word forms of Tatoeba sentences
+    (https://tatoeba.org, CC BY 2.0 FR) and, for Belarusian and Slovak, Common Voice sentences (CC0); the Ukrainian ones
+    also use the word list of ukrainian-word-stress (MIT, above).
