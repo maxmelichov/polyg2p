@@ -9,8 +9,10 @@ Arabic is written without most of its vowels, so polyg2p reads it in two steps:
 2. Rules (`src/ar.rs`) turn the vowelled text into IPA: the article and sun letters, hamza, the
    long-vowel letters, tāʾ marbūṭa, gemination, stress, and the sound changes of each variety.
 
-Without a tagger file the rules still run, but on bare text they can only read the consonants and
-long vowels, so the output is poor (10.1% word accuracy on WikiPron Arabic, 28.0% CER on SHAMS dev).
+The Python package ships a tagger for MSA (`ar-msa.g2p`, 5.1 MB). It vowels the dialect codes too, as far as MSA
+vowels fit them, until the optional pack is installed. Without any tagger file the rules still run, but on bare text
+they can only read the consonants and long vowels, so the output is poor (10.1% word accuracy on WikiPron Arabic,
+27.5% CER on SHAMS dev).
 
 ## Codes
 
@@ -19,7 +21,7 @@ italics) stands for its region. The ISO 639-3 codes in brackets are aliases.
 
 | Region | Code | Variety | ق | ث ذ ظ | ض | ج | -a / -e | article |
 |---|---|---|---|---|---|---|---|---|
-| MSA | `ar` (`arb`) | Modern Standard Arabic (pausal reading: no case endings) | q | θ ð ðˤ | dˤ | dʒ | a | al- |
+| MSA | `ar` (`arb`) | Modern Standard Arabic (no case endings; see Final vowels) | q | θ ð ðˤ | dˤ | dʒ | a | al- |
 | Levant | *`ar-lev`* (`apc`) | Levantine, generic | ʔ | θ ð ðˤ | dˤ | dʒ | e | il- |
 | | `ar-lb` | Lebanese | ʔ | s z zˤ; list: t d dˤ | dˤ | ʒ | e | il- |
 | | `ar-sy` | Syrian | ʔ | s z zˤ; list: t d dˤ | dˤ | ʒ | e | il- |
@@ -126,6 +128,14 @@ long vowel before it is short (fi l-bajt, ʔila l-madrasa). So do allaːh, alla�
 (huwa llaðiː, ħajθu staxdama). Pronouns, demonstratives and laːkin(na) are read from a table, also behind wa- fa- bi-
 li- ka- (wahaːðaː, liðaːlika). Before a pause the tagger's -un / -in, and -an on
 tāʾ marbūṭa, are not written (naðˤiːfa, not naðˤiːfatan).
+
+### Final vowels
+
+MSA is read without case and mood endings, as speakers do outside formal recitation. With the packaged tagger the
+final vowels that belong to the word are kept inside a phrase: those of perfect verbs, particles and pronouns
+(ðahaba l-walad, ħajθu, ʔinna); before a pause they go (… ðahab). One word on its own is a citation form (kataba,
+kitaːb). The dialect codes drop the MSA final vowels. The file marks this convention with the node `endings` in its
+header; the other taggers write pause forms throughout.
 
 ### Local varieties
 
@@ -259,9 +269,21 @@ the Levant and Bahrain, where the stop is a local reading (Bahrain الذهب id
 |---|---|---|---|
 | `ar-dialect.g2p` | the tagger: vowel marks, shadda and the reading head, for every code | CC BY-SA 4.0 | no (optional pack) |
 | `ar-lex.tsv` | per-word consonant reflexes for the dialects | CC BY-SA 4.0 | no (optional pack) |
-| `ar-msa.g2p`, `ar-lev.g2p` | older taggers, read only when `ar-dialect.g2p` is missing | GPLv2 / CC BY-SA chain | no (not in the pack) |
+| `ar-msa.g2p` | the MSA tagger: vowel marks and shadda, 7 layers, int8; read when `ar-dialect.g2p` is missing | own training, Apache-2.0; sources in `NOTICE` | yes, 5.1 MB |
+| `ar-lev.g2p` and the `ar-msa.g2p` without the node `endings` | older taggers | GPLv2 / CC BY-SA chain | no (`tools/bundle_wheel_data.py` refuses the old file) |
 
 Attributions are in `NOTICE`. Without any file the rules still run on the bare text.
+
+### How the packaged tagger was made
+
+`tools/ar_msa_data.py` and `tools/train_ar_msa.py`. The encoder-only model of CATT (Apache-2.0, code and weights)
+vowelled 427k sentences: UN records 243k, Global Voices 81k (CC BY 3.0), Common Voice sentences 48k (CC0), Tatoeba
+41k (CC BY 2.0) and MASSIVE 13k (CC BY 4.0). Where the 1.8M vowelled word forms of Wikidata's Arabic lexemes (CC0)
+list a reading the teacher finds nearly as likely, that reading is taken. Vowelled text (the Van Dyck Bible, public
+domain; ClArTTS train, CC BY 4.0) and single words from the same lexemes and sentences are added. Sentences that share
+five words in a row with an evaluation text were dropped. No Wikipedia, Tashkeela or Wiktionary text is used directly.
+The CATT authors do not say what their model was trained on; its weights are under Apache-2.0. One run, 1.9 hours on a
+laptop GPU.
 
 ## Results
 
@@ -298,6 +320,36 @@ Notes on the sets:
   context, and most of the remaining error is of that kind (Limits).
 
 Speed: 26-29 ms per sentence on one core.
+
+### The packaged MSA tagger (2026-12-22)
+
+"Before" is the package without a tagger; "old" is the older, not redistributable `ar-msa.g2p`. DER* and WER* count
+only marks that change the reading: no last letter, a sukun is no mark, and the vowel a long letter implies is not
+counted. The last three rows are test buckets (`sha256 % 5 == 0`) of sets first used here, scored once.
+
+| Set | n | Measure | before | old | packaged | espeak-ng |
+|---|---|---|---|---|---|---|
+| WikiPron Arabic, dev | 14 272 | word accuracy | 10.1% | 53.5% | **75.0%** | 42.4% |
+| the same, words weighted by frequency | 14 272 | word accuracy | 36.6% | 71.5% | **93.1%** | 73.7% |
+| the same, words that are no Wikidata lemma | 3 945 | word accuracy | 17.7% | 57.3% | **61.4%** | 26.6% |
+| Arabic Speech Corpus, bare text, dev | 1 531 | phone error rate (its endings count) | 42.1% | 22.7% | 22.1% | not measured |
+| Arabic Speech Corpus, vowelled text, dev | 1 531 | phone error rate | 1.56% | - | 1.37% | not measured |
+| WikiNews, dev | 400 | DER* / WER* | - | 5.28 / 15.03 | 3.74 / 10.98 | - |
+| CATT benchmark, dev | 605 | DER* / WER* | - | 5.91 / 18.03 | 4.58 / 13.71 | - |
+| SadeedDiac-25 without its Fadel rows, dev | 483 | DER* / WER* | - | 5.08 / 14.11 | 4.64 / 12.65 | - |
+| Tashkeela file of Fadel et al. (classical), dev | 2 500 | DER* / WER* | - | 3.41 / 8.13 | 5.79 / 13.33 | - |
+| SHAMS dev, all codes through the MSA file | 278 | neutral CER | 27.5% | - | 18.4% | - |
+| CATT benchmark, test | 137 | DER* / WER* | - | 6.26 / 19.97 | 4.63 / 14.11 | - |
+| SadeedDiac-25 without its Fadel rows, test | 117 | DER* / WER* | - | 5.29 / 14.97 | 5.22 / 14.34 | - |
+| Arabic Speech Corpus, test, bare / vowelled | 382 | phone error rate | 41.4% / 1.38% | - | 21.4% / 1.21% | not measured |
+
+By the plain letter count of `tools/ar_der.py` (without case endings) WikiNews is 3.91% (old 5.54%) and the Fadel file
+6.17% (old 3.13%): the old file was trained on Tashkeela text, this one was not.
+WikiPron, the Arabic Speech Corpus (CC BY 4.0) dev split and SHAMS dev were read for errors.
+
+Wiktionary dialect headwords read with the packaged file (phone error rate after folding, before → now): Egyptian
+28.9 → 16.0, Hijazi 23.8 → 11.3, Gulf 28.7 → 29.5, South Levantine 29.6 → 14.5, North Levantine 25.2 → 21.5, Iraqi
+28.0 → 24.7, Moroccan 20.5 → 16.6, Libyan 21.3 → 20.5.
 
 ### MSA: WikiPron
 
@@ -356,8 +408,9 @@ the learned word.
   gold, and polyg2p takes the more frequent form.
 - A loanword that starts like a proclitic plus the article (كالسيوم) is read with the article, since
   the marks cannot tell them apart.
-- MSA in running text: only the closed-class words in the table keep their final vowel; other
-  words are read in pause form.
+- MSA in running text has no case endings, and no option for them (Final vowels).
+- The packaged tagger is weaker on classical text than on modern text (the Fadel row under Results), and it knows no
+  dialect: it gives the dialect codes MSA vowels, which cost about 6 points of SHAMS CER against a Levantine tagger.
 - Numbers: the gender of a counted noun comes from a list of the plurals that follow numbers most often, and from
   -āt; an unlisted broken plural leaves the number in its free form. Outside the Levant the dialects say the Levantine
   number words with their own consonants. A date with both parts up to 12 is read day first.

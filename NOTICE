@@ -179,6 +179,17 @@ ar-dialect.g2p - Arabic tagger, optional data pack, not in the wheel, CC BY-SA 4
         later snapshots carry a different licence),
         https://huggingface.co/changelinglab/PhoneticXeus/tree/8d83dee94817a07dc150f87d08f7e0ee01bdb66d
 
+ar-msa.g2p - Arabic diacritizer (vowel marks and shadda), in the wheel: trained by the polyg2p authors
+    (tools/ar_msa_data.py, tools/train_ar_msa.py) on text vowelled by the CATT encoder-only model and on vowelled text.
+    None of the texts is in the file. Attribution:
+    CATT (Copyright (c) 2025 Abjad AI), code and weights, Apache-2.0, https://github.com/abjadai/catt (teacher)
+    United Nations Parallel Corpus v1.0 (United Nations), https://conferences.unite.un.org/uncorpus
+    Global Voices (its contributors), CC BY 3.0, https://globalvoices.org
+    Tatoeba (its contributors), CC BY 2.0 FR, https://tatoeba.org
+    MASSIVE (Amazon.com, Inc.), CC BY 4.0, https://github.com/alexa/massive
+    ClArTTS (MBZUAI), CC BY 4.0, https://huggingface.co/datasets/MBZUAI/ClArTTS
+    Common Voice sentences (Mozilla), CC0; Wikidata lexemes, CC0; the Van Dyck Bible (eBible.org arb-vd), public domain
+
 ar-lex.tsv - Arabic per-word dialect reflexes, optional data pack, not in the wheel, CC BY-SA 4.0 (share-alike terms
     apply to the file), (c) 2026 Maxim Melichov. Attribution:
     Omnilingual ASR Corpus (Omnilingual ASR Team, Meta FAIR, 2025), CC BY 4.0,
