@@ -1,0 +1,62 @@
+// Toki Pona (Sonja Lang, 2001).
+// Sources: Wikipedia "Toki Pona" (14 phonemes, phonotactics, allophony, stress, additive numbers); sona.pona.la "nasin nanpa pona"
+// (the multiplying use of ale for numbers from 1000 on).
+// One letter, one sound; first syllable stressed; the nasal at the end of a syllable takes the place of the next consonant.
+name = Toki Pona
+alias = tokipona
+script = Latn
+status = unmeasured
+
+[map]
+a > a
+e > e
+i > i
+j > j
+k > k
+l > l
+m > m
+n > n
+o > o
+p > p
+s > s
+t > t
+u > u
+w > w
+
+[post]
+n > ŋ / _k
+n > m / _p
+
+[stress]
+initial
+
+[clitics]
+li e la pi o en
+
+[num]
+%main
+0: ala
+1: wan
+2: tu
+3: tu wan
+4: tu tu
+5: luka[ >>]
+10: luka luka[ >>]
+15: luka luka luka[ >>]
+20: mute[ >>]
+40: mute mute[ >>]
+60: mute mute mute[ >>]
+80: mute mute mute mute[ >>]
+100: ale[ >>]
+200: ale ale[ >>]
+300: ale ale ale[ >>]
+400: ale ale ale ale[ >>]
+500: ale ale ale ale ale[ >>]
+600: ale ale ale ale ale ale[ >>]
+700: ale ale ale ale ale ale ale[ >>]
+800: ale ale ale ale ale ale ale ale[ >>]
+900: ale ale ale ale ale ale ale ale ale[ >>]
+// 20 x 100 + 24: mute ale mute tu tu
+1000/100: << ale[ >>]
+10000: << ale ale[ >>]
+1000000: << ale ale ale[ >>]
