@@ -5,6 +5,7 @@
 // gold for the evaluation: IPA of the English Wiktionary, not in the WikiPron set (see docs/results/udm.md).
 name = Udmurt
 script = Cyrl
+gold = wikt_udm
 decimal = запятой
 minus = минус
 

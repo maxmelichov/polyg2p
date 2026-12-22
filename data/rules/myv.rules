@@ -4,6 +4,7 @@
 // gold for the evaluation: IPA of the English Wiktionary, not in the WikiPron set (see docs/results/myv.md).
 name = Erzya
 script = Cyrl
+gold = wikt_myv
 decimal = запятой
 minus = минус
 
