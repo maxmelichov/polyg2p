@@ -1,0 +1,154 @@
+// Lule Sámi, standard spelling. b d g are voiceless [p t k] except in the third quantity (bb dd gg, and doubled after another
+// consonant); p t k are aspirated at the start of a word. A cluster whose last consonant is doubled (gålmmå, vihtta) is in the
+// third quantity: its first consonant is long. bm dn dnj gŋ are third quantity, pm tn tnj kŋ second.
+// Sources: Wikipedia "Lule Sámi", "Pite Sámi" (letter values, quantities), Wiktionary number list, Chan, Numeral Systems.
+name = Lule Sámi
+script = Latn
+status = unmeasured
+minus = minus
+
+[classes]
+v = a á e i o u y å ä æ ö ø
+K = b d f g h j k l m n ŋ p r s t v
+c = b d f g h j k l m n ŋ p r s t v z
+N = a aː e eː i o u ɔ y ø
+G = e̯ a̯ ɑ̯ o̯
+// first members of a third-quantity cluster, spelling and sound
+Q = r l n m ŋ v j h s k p t f b d g sj
+R = r l n m ŋ w j h s k p t f b d ɡ ʃ
+C = p t k b d ɡ pʰ tʰ kʰ f v s ʃ h m n ɲ ŋ l ʎ r j ɟ t͡s t͡ʃ d͡z d͡ʒ w pː tː kː bː dː ɡː vː ʃː mː nː ɲː ŋː lː ʎː rː jː hː sː kː pː tː fː ɟː wː
+
+[pre]
+ń > ŋ
+ñ > ŋ
+æ > ä
+w > v
+q > k
+x > ks
+ngk > ŋk
+// third quantity of clusters: the doubled second part gives its length to the first
+bb > ːb / [lrvjmŋn]_
+dd > ːd / [lrvjmŋnbg]_
+gg > ːg / [lrvjmŋns]_
+ff > ːf / [lrvj]_
+kk > ːk / [lrvjhsmŋnf]_ | sj_
+pp > ːp / [lrvjhsmŋnf]_
+tt > ːt / [lrvjhsmŋnfkp]_
+mm > ːm / [lrvjsh]_
+nn > ːn / [lrvjsh]_
+ss > ːs / [lrvjknptm]_
+ll > ːl / [vjbdgks]_
+rr > ːr / [vjbdgkh]_
+vv > ːv / [lrjs]_
+jj > ːj / [lrv]_
+
+[map]
+{Q}ː > {R}ː
+a > a
+á > aː
+å > ɔ
+ä > e a̯
+e > eː / #{K}*_
+e > e
+i > i
+i > j / {v}_
+ie > i e̯
+o > o
+oa > o ɑ̯
+u > u
+uo > u o̯
+y > y
+ö > ø
+ø > ø
+b > p
+b > b / ː_
+bb > bː b
+bm > bː m
+d > t
+d > d / ː_
+dd > dː d
+dn > dː n
+dnj > dː ɲ
+dj > ɟ
+ddj > ɟː ɟ
+dtj > d͡ʒ
+dts > d͡z
+f > f
+ff > f f
+g > k
+g > ɡ / ː_
+gg > ɡː ɡ
+gŋ > ɡː ŋ
+h > h
+j > j
+jj > j j
+k > k
+k > kʰ / #_~[snlrjtv]
+kk > k k
+l > l
+ll > l l
+lj > ʎ
+llj > ʎ ʎ
+m > m
+mm > m m
+n > n
+n > ŋ / _[kg]
+nn > n n
+nj > ɲ
+nnj > ɲ ɲ
+ŋ > ŋ
+ŋŋ > ŋ ŋ
+p > p
+p > pʰ / #_~[snlr]
+pp > p p
+r > r
+rr > r r
+s > s
+ss > s s
+sj > ʃ
+ssj > ʃ ʃ
+t > t
+t > tʰ / #_~[snlrvj]
+tt > t t
+tj > t͡ʃ
+ttj > t t͡ʃ
+ts > t͡s
+tts > t t͡s
+v > v
+v > w / {v}_ː?{c}
+vv > v v
+z > s
+
+[stress]
+initial
+
+[final]
+{N} > ˌ{N} / ˈ{N}{G}?{C}*{N}{G}?{C}*_{G}?{C}*{N}
+
+[num]
+0: nålla
+1: akta
+2: guokta
+3: gålmmå
+4: niellja
+5: vihtta
+6: guhtta
+7: gietjav
+8: gáktsa
+9: aktse
+10: lågev
+11: lågenan>>
+20: <<låhke
+21: <<-låk->>
+30: <<låhke
+31: <<-låk->>
+100: tjuohte[ >>]
+200: <<-tjuohte[ >>]
+1000: duhát[ >>]
+2000: <<-duhát[ >>]
+1000000: millijåvnnå[ >>]
+2000000: << millijåvnnå[ >>]
+
+[symbols]
++ = plus
+€ = euro
