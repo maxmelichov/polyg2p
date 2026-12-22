@@ -91,6 +91,7 @@ before the number, `range` = the word between the numbers of `5–10 km`, `times
 | `~x` | not x here; takes no room (contexts): `n > ŋ / _~{V}` |
 | `ˈx` `ˌx` `%x` | x with primary / secondary / no stress (`[final]`): `a > ə / _#`, `%{V} > ə` |
 | `0` | nothing: `h > 0`, `0 > ə / {C}_{C}#` |
+| `r > R` | a capital that `[pre]` writes is a sign of the file's own (here a silent r) which later rules can name; every other capital on a left side is read as the small letter, as words are |
 | `\` | the next character as itself |
 
 `x+` and `x*` may also stand on the left side. Left sides are lower-cased, as the words are (not in `[text]`).

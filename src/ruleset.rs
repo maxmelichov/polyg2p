@@ -287,6 +287,8 @@ struct Parser {
     r: Rules,
     /// in `[text]`: capitals and spaces are kept
     raw: bool,
+    /// capitals that `[pre]` writes
+    marks: HashSet<char>,
     /// class name -> members as written
     classes: HashMap<String, Vec<String>>,
 }
@@ -313,7 +315,7 @@ impl Parser {
         } else {
             // words are lower case when the rules see them
             let s: String = s.nfc().filter(|c| !c.is_whitespace()).collect();
-            let s = if self.raw { s } else { self.r.lower(&s) };
+            let s = if self.raw { s } else { s.chars().map(|c| if self.marks.contains(&c) { c.to_string() } else { self.r.lower(&c.to_string()) }).collect() };
             if self.r.jamo { jamo(&s).chars().map(|c| c as u32).collect() } else { s.nfc().map(|c| c as u32).collect() }
         }
     }
@@ -635,7 +637,7 @@ impl Rules {
     /// Compile a rule file; bad lines are left out and listed.
     pub fn parse(src: &'static str) -> (Rules, Vec<String>) {
         let mut errs = Vec::new();
-        let mut p = Parser { r: Rules { decimal: "", num_main: "", ..Default::default() }, raw: false, classes: HashMap::new() };
+        let mut p = Parser { r: Rules { decimal: "", num_main: "", ..Default::default() }, raw: false, marks: HashSet::new(), classes: HashMap::new() };
         let own: Vec<(usize, &'static str)> = src.lines().map(strip_comment).enumerate().map(|(i, l)| (i + 1, l)).filter(|(_, l)| !l.is_empty()).collect();
         // `include = xx`: the lines of another file, which may include one itself. Its rewrites run before this file's, its
         // [map] rules come after them (first match wins)
@@ -661,6 +663,17 @@ impl Rules {
                 if let Some(s) = section(l) {
                     sec = s;
                     continue;
+                }
+                // capitals that [pre] writes are the file's own signs (r > R: a silent r), not letters of a word
+                if sec == "pre" {
+                    let rhs = [" >> ", " << ", " > "].iter().find_map(|a| l.split_once(a)).map_or("", |(_, r)| r.split_once(" / ").map_or(r, |(r, _)| r));
+                    let mut name = false;
+                    for c in rhs.chars() {
+                        name = c == '{' || name && c != '}';
+                        if !name && c.is_uppercase() {
+                            p.marks.insert(c);
+                        }
+                    }
                 }
                 if sec == "classes" {
                     let Some((name, body)) = l.split_once('=') else {
@@ -1606,6 +1619,9 @@ mod tests {
         assert_eq!(r.word("그르"), "ɡɨɾɨ");
         // capitals on the left side of a rule match the lower-cased word
         assert_eq!(rules("[map]\nᎠ > a\nB > b\n").word("Ꭰb".to_lowercase().as_str()), "ab");
+        // a capital written by [pre] is a sign of its own
+        let r = rules("[classes]\nD = d t\n[pre]\nr > R / _{D}\n[map]\nR > 0\nu > ø / _R\nu > u\nr > r\nd > d\n");
+        assert_eq!((r.word("urd"), r.word("rur")), ("ød".into(), "rur".into()));
     }
 
     #[test]
