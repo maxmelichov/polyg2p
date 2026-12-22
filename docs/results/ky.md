@@ -17,3 +17,6 @@ Numbers, ordinals before a hyphen (`19-кылым`), units and symbols are read 
 
 Known gaps: Russian loans keep their stress in speech, the file gives them final stress except in -ция; unstressed personal
 endings and negation are not modelled; the lenition of б between vowels and other casual forms are not written.
+
+Changed 2026-12-22 after the test score, for a defect seen in running text: к before a second consonant at the start of a word (only in Russian
+loans: класс, кран) is [k], not [q]; dev unchanged.

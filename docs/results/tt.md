@@ -19,3 +19,6 @@ of the Tatoeba sentences were read through by hand on 2026-12-22.
 Known gaps: в in unmarked words (авыз `w` by rule, some loans wrong), Russian loans in general, vowel elision.
 The Latin file was compared with the 11 Latin-script dev entries of the same source: 36.4% / 16.7% PER, no fold (the entries write
 affricates `dʒ tʃ` where the literary norm has `ʑ ɕ`); its test part has two words and was not run.
+
+Changed 2026-12-22 after the test score, for a defect seen in running text: к before a second consonant at the start of a word (only in Russian
+loans: класс, кран) is [k], not [q]; dev unchanged.
