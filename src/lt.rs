@@ -1,23 +1,411 @@
-//! Lt grapheme-to-phoneme: scaffold stub (`IMPLEMENTED = false`), see `docs/adding-a-language.md`.
-//! The engine lands in a later change; until then the language is listed but not served.
+//! Lithuanian grapheme-to-phoneme: rules, a character-level stress tagger and the list of its exceptions.
+//!
+//! * `ą ę ė į y ų ū` are long (`aː ɛː eː iː iː uː uː`); `ai au ei eu ui ie uo` are diphthongs; `o` is `oː`, and short
+//!   (`ɔ`) in many loans, which the tagger decides.
+//! * A consonant is soft (`ʲ`) before a front vowel. An `i` between a consonant and `a o u` is only the softening
+//!   mark, and `a` after it or after `j` is `ɛ`. Softness spreads left over a cluster, except to `k g ch h`.
+//! * `ch` = `x`, `h` = `ɣ`, `dž dz` = `dʒ dz`, `n` = `ŋ` before `k g`; obstruents take the voicing of the next one.
+//! * Stress is free and mobile and not written. `data/lt-stress.g2p` (`tools/train_stress.py`, trained on the LIEPA
+//!   lexicon and a stressed corpus, both CC BY 4.0, see NOTICE) finds the syllable and whether a stressed `a e` is
+//!   lengthened (nãmas `nˈaːmas`, màno `mˈanoː`); `data/lt-stress.lex` holds the words it gets wrong. An accent
+//!   written in the text wins. The pitch accent is not written.
 
+use std::sync::OnceLock;
+
+use crate::lexicon::Lexicon;
+use crate::stress::StressNet;
 use crate::Out;
 
-pub const IMPLEMENTED: bool = false;
-pub const DECIMAL: &str = "";
-pub const LETTERS: Option<&[&str; 26]> = None;
+pub const IMPLEMENTED: bool = true;
+pub const DECIMAL: &str = "kablelis";
+/// Letter names: a, bė, cė, dė, e, ef, gė, ha, i, jot, ka, el, em, en, o, pė, kū, er, es, tė, u, vė, dviguba vė, iks, ygrek, zė.
+pub const LETTERS: Option<&[&str; 26]> = Some(&[
+    "aː", "bʲeː", "tsʲeː", "dʲeː", "ɛː", "ɛf", "ɡʲeː", "ɣaː", "iː", "jɔt", "kaː", "ɛl", "ɛm", "ɛn", "oː", "pʲeː", "kuː", "ɛr",
+    "ɛs", "tʲeː", "uː", "vʲeː", "dvʲɪɡʊbavʲeː", "ɪks", "iːɡrʲɛk", "zʲeː",
+]);
 
-pub fn word(_lw: &str) -> String {
-    String::new()
+/// Clitics: no stress mark.
+const UNSTRESSED: &[&str] = &[
+    "ir", "o", "bet", "ar", "kad", "jei", "nes", "su", "be", "iš", "per", "prie", "už", "nuo", "į", "po", "pas", "ant", "ne", "nė", "gi", "tai",
+];
+
+struct Res {
+    net: Option<StressNet>,
+    lex: Option<Lexicon>,
+}
+
+fn res() -> &'static Res {
+    static RES: OnceLock<Res> = OnceLock::new();
+    RES.get_or_init(|| Res {
+        net: StressNet::from_bytes(include_bytes!("../data/lt-stress.g2p")),
+        lex: Lexicon::from_static(include_bytes!("../data/lt-stress.lex")).ok(),
+    })
+}
+
+fn is_v(c: char) -> bool {
+    matches!(c, 'a' | 'ą' | 'e' | 'ę' | 'ė' | 'i' | 'į' | 'y' | 'o' | 'u' | 'ų' | 'ū')
+}
+
+fn front(c: char) -> bool {
+    matches!(c, 'e' | 'ę' | 'ė' | 'i' | 'į' | 'y')
+}
+
+/// `i` between a consonant and a back vowel only softens the consonant.
+fn soft_mark(c: &[char], i: usize) -> bool {
+    c[i] == 'i' && i > 0 && !is_v(c[i - 1]) && matches!(c.get(i + 1), Some('a' | 'o' | 'u' | 'ą' | 'ų' | 'ū'))
+}
+
+/// The syllable nuclei as letter spans: vowels and diphthongs.
+pub fn nuclei(c: &[char]) -> Vec<(usize, usize)> {
+    let mut r = Vec::new();
+    let mut i = 0;
+    while i < c.len() {
+        if !is_v(c[i]) || soft_mark(c, i) {
+            i += 1;
+            continue;
+        }
+        let two = matches!(
+            (c[i], c.get(i + 1).copied().unwrap_or(' ')),
+            ('a', 'i') | ('a', 'u') | ('e', 'i') | ('e', 'u') | ('u', 'i') | ('i', 'e') | ('u', 'o')
+        );
+        r.push((i, i + 1 + usize::from(two)));
+        i += 1 + usize::from(two);
+    }
+    r
+}
+
+/// How a word is stressed: the nucleus, a lengthened `a e`, and which `o` are short.
+struct Accent {
+    at: Option<usize>,
+    long: bool,
+    short_o: Vec<bool>,
+}
+
+/// The tagger's reading of `c`.
+fn tagged(c: &[char], nu: &[(usize, usize)]) -> Accent {
+    let starts: Vec<usize> = nu.iter().map(|n| n.0).collect();
+    match res().net.as_ref().and_then(|n| n.predict(c, &starts)) {
+        Some(p) => Accent { at: Some(p.nucleus), long: p.class == 0, short_o: p.flag },
+        None => Accent { at: Some(0), long: false, short_o: vec![false; c.len()] },
+    }
+}
+
+/// Replaces the tagger's reading with a stress code: `<nucleus><l|s>`, then optionally `l` or `s` for each `o`.
+fn apply_code(a: &mut Accent, code: &str, c: &[char], nu: &[(usize, usize)]) {
+    let mut v = code.chars();
+    let Some(k) = v.next().and_then(|d| d.to_digit(10)) else { return };
+    a.at = Some((k as usize).min(nu.len().saturating_sub(1)));
+    a.long = v.next() == Some('l');
+    for (n, s) in nu.iter().filter(|n| c[n.0] == 'o').zip(v) {
+        a.short_o[n.0] = s == 's';
+    }
+}
+
+/// The word by the tagger alone, and by a stress code: `src/bin/lt_stress.rs` lists the words where they differ.
+pub fn tagger_and_code(w: &str, code: &str) -> (String, String) {
+    let c: Vec<char> = w.chars().collect();
+    let nu = nuclei(&c);
+    let mut a = tagged(&c, &nu);
+    let t = render(&c, &nu, &a);
+    apply_code(&mut a, code, &c, &nu);
+    (t, render(&c, &nu, &a))
+}
+
+pub fn word(w: &str) -> String {
+    let lw = w.to_lowercase();
+    if lw.contains('-') {
+        return lw.split('-').filter(|p| !p.is_empty()).map(word).filter(|p| !p.is_empty()).collect::<Vec<_>>().join("");
+    }
+    // written accents: grave is a short vowel, acute and tilde a long one
+    use unicode_normalization::UnicodeNormalization;
+    let mut plain = String::new();
+    let mut written: Option<(usize, bool)> = None;
+    for ch in lw.nfd() {
+        match ch {
+            '\u{300}' | '\u{301}' | '\u{303}' => written = Some((plain.nfc().count().saturating_sub(1), ch != '\u{300}')),
+            _ => plain.push(ch),
+        }
+    }
+    let c: Vec<char> = plain.nfc().filter(|c| c.is_alphabetic()).collect();
+    if c.is_empty() {
+        return String::new();
+    }
+    let nu = nuclei(&c);
+    let plain: String = c.iter().collect();
+    let mut a = Accent { at: None, long: false, short_o: vec![false; c.len()] };
+    if !nu.is_empty() {
+        a = tagged(&c, &nu);
+        if let Some(code) = res().lex.as_ref().and_then(|l| l.get(&plain)) {
+            apply_code(&mut a, code, &c, &nu);
+        }
+    }
+    if let Some((k, long)) = written.and_then(|(p, l)| Some((nu.iter().position(|n| (n.0..=n.1).contains(&p))?, l))) {
+        a.at = Some(k);
+        a.long = long;
+    } else if UNSTRESSED.contains(&plain.as_str()) {
+        a.at = None;
+    }
+    render(&c, &nu, &a)
+}
+
+fn voiced(p: &str) -> &'static str {
+    match p {
+        "p" => "b", "t" => "d", "k" => "ɡ", "f" => "v", "s" => "z", "ʃ" => "ʒ", "ts" => "dz", "tʃ" => "dʒ", "x" => "ɣ",
+        _ => "",
+    }
+}
+
+fn voiceless(p: &str) -> &'static str {
+    match p {
+        "b" => "p", "d" => "t", "ɡ" => "k", "z" => "s", "ʒ" => "ʃ", "dz" => "ts", "dʒ" => "tʃ", "ɣ" => "x",
+        _ => "",
+    }
+}
+
+struct Seg {
+    ph: &'static str,
+    vowel: bool,
+    obs: bool,
+    soft: bool,
+    stressed: bool,
+}
+
+fn render(c: &[char], nu: &[(usize, usize)], a: &Accent) -> String {
+    let n = c.len();
+    let mut segs: Vec<Seg> = Vec::with_capacity(n);
+    let mut i = 0;
+    while i < n {
+        let nx = c.get(i + 1).copied();
+        if let Some(k) = nu.iter().position(|s| s.0 == i) {
+            let (s, e) = nu[k];
+            let on = a.at == Some(k);
+            // the vowel is lengthened in an open or closed syllable, but not in the mixed diphthongs al am an ar el em en er
+            let mixed = matches!(nx, Some('l' | 'm' | 'n' | 'r')) && c.get(i + 2).is_none_or(|&x| !is_v(x));
+            let long = on && a.long && !mixed;
+            // a is fronted after j and after the softening i
+            let fronted = i > 0 && (c[i - 1] == 'j' || soft_mark(c, i - 1));
+            let ph = match (c[s], if e - s == 2 { c[s + 1] } else { ' ' }) {
+                ('a', 'i') => if fronted { "ɛi" } else { "ai" },
+                ('a', 'u') => if fronted { "ɛu" } else { "au" },
+                ('e', 'i') => "ei",
+                ('e', 'u') => "ɛu",
+                ('u', 'i') => "ui",
+                ('i', 'e') => "ie",
+                ('u', 'o') => "uo",
+                ('a', _) => match (fronted, long) {
+                    (false, false) => "a",
+                    (false, true) => "aː",
+                    (true, false) => "ɛ",
+                    (true, true) => "ɛː",
+                },
+                ('ą', _) => if fronted { "ɛː" } else { "aː" },
+                ('e', _) => if long { "ɛː" } else { "ɛ" },
+                ('ę', _) => "ɛː",
+                ('ė', _) => "eː",
+                ('i', _) => "ɪ",
+                ('į' | 'y', _) => "iː",
+                ('o', _) => if a.short_o[s] { "ɔ" } else { "oː" },
+                ('u', _) => "ʊ",
+                _ => "uː",
+            };
+            segs.push(Seg { ph, vowel: true, obs: false, soft: false, stressed: on });
+            i = e;
+            continue;
+        }
+        let (ph, obs, len) = match (c[i], nx) {
+            ('c', Some('h')) => ("x", true, 2),
+            ('d', Some('ž')) => ("dʒ", true, 2),
+            ('d', Some('z')) => ("dz", true, 2),
+            ('s', Some('h')) => ("ʃ", true, 2),
+            ('b', _) => ("b", true, 1),
+            ('c', _) => ("ts", true, 1),
+            ('č', _) => ("tʃ", true, 1),
+            ('d', _) => ("d", true, 1),
+            ('f', _) => ("f", true, 1),
+            ('g', _) => ("ɡ", true, 1),
+            ('h', _) => ("ɣ", true, 1),
+            ('j', _) => ("j", false, 1),
+            ('k' | 'q', _) => ("k", true, 1),
+            ('l', _) => ("l", false, 1),
+            ('m', _) => ("m", false, 1),
+            ('n', Some('k' | 'g')) => ("ŋ", false, 1),
+            ('n', _) => ("n", false, 1),
+            ('p', _) => ("p", true, 1),
+            ('r', _) => ("r", false, 1),
+            ('s', _) => ("s", true, 1),
+            ('š', _) => ("ʃ", true, 1),
+            ('t', _) => ("t", true, 1),
+            ('v' | 'w', _) => ("v", false, 1),
+            ('x', _) => ("ks", true, 1),
+            ('z', _) => ("z", true, 1),
+            ('ž', _) => ("ʒ", true, 1),
+            _ => ("", false, 1),
+        };
+        if !ph.is_empty() {
+            let soft = ph != "j" && c.get(i + len).is_some_and(|&x| front(x));
+            segs.push(Seg { ph, vowel: false, obs, soft, stressed: false });
+        }
+        i += len;
+    }
+    for j in (0..segs.len().saturating_sub(1)).rev() {
+        let (next_obs, next_ph, next_soft) = (segs[j + 1].obs, segs[j + 1].ph, !segs[j + 1].vowel && segs[j + 1].soft);
+        let s = &mut segs[j];
+        if s.obs && next_obs {
+            let rep = if voiceless(next_ph).is_empty() { voiceless(s.ph) } else { voiced(s.ph) };
+            if !rep.is_empty() {
+                s.ph = rep;
+            }
+        }
+        if next_soft && !s.vowel && !matches!(s.ph, "j" | "k" | "ɡ" | "x" | "ɣ") {
+            s.soft = true;
+        }
+    }
+    let mut out = String::with_capacity(n * 2);
+    for s in segs {
+        if s.stressed {
+            out.push('ˈ');
+        }
+        out.push_str(s.ph);
+        if s.soft {
+            out.push('ʲ');
+        }
+    }
+    out
 }
 
 pub fn join(_outs: &mut [Out]) {}
 
-/// Stub: the number is kept as digits (no panic for any size).
-pub fn cardinal(n: u128) -> Vec<String> {
-    vec![n.to_string()]
+const ONES: [&str; 20] = [
+    "nulis", "vienas", "du", "trys", "keturi", "penki", "šeši", "septyni", "aštuoni", "devyni", "dešimt", "vienuolika",
+    "dvylika", "trylika", "keturiolika", "penkiolika", "šešiolika", "septyniolika", "aštuoniolika", "devyniolika",
+];
+const TENS: [&str; 10] = [
+    "", "", "dvidešimt", "trisdešimt", "keturiasdešimt", "penkiasdešimt", "šešiasdešimt", "septyniasdešimt", "aštuoniasdešimt", "devyniasdešimt",
+];
+
+/// 0 after 1, 21 (not 11), 1 after 2-9, 22-29, 2 after 10-20, 30.
+fn form(n: u128) -> usize {
+    match (n % 10, n % 100) {
+        (0, _) | (_, 11..=19) => 2,
+        (1, _) => 0,
+        _ => 1,
+    }
 }
 
-pub fn symbol(_c: char) -> Option<&'static str> {
-    None
+fn below_1000(n: u128, out: &mut Vec<String>) {
+    let (h, r) = ((n / 100) as usize, (n % 100) as usize);
+    if h > 1 {
+        out.push(ONES[h].into());
+    }
+    if h > 0 {
+        out.push(if h == 1 { "šimtas" } else { "šimtai" }.into());
+    }
+    if r >= 20 {
+        out.push(TENS[r / 10].into());
+    }
+    let u = if r >= 20 { r % 10 } else { r };
+    if u > 0 {
+        out.push(ONES[u].into());
+    }
+}
+
+pub fn cardinal(n: u128) -> Vec<String> {
+    let mut out = Vec::new();
+    if n == 0 {
+        return vec![ONES[0].into()];
+    }
+    let mut rest = n;
+    for (div, forms) in [
+        (1_000_000_000u128, ["milijardas", "milijardai", "milijardų"]),
+        (1_000_000, ["milijonas", "milijonai", "milijonų"]),
+        (1000, ["tūkstantis", "tūkstančiai", "tūkstančių"]),
+    ] {
+        let g = rest / div;
+        rest %= div;
+        if g > 1 {
+            below_1000(g, &mut out);
+        }
+        if g > 0 {
+            out.push(forms[form(g)].into());
+        }
+    }
+    below_1000(rest, &mut out);
+    out
+}
+
+/// The ordinal of `n` with the case ending of its noun (`as ą aisiais ųjų`): only the last word changes. `None` for a round
+/// hundred or thousand, whose ordinal is one compound word.
+pub fn ordinal(n: u128, end: &str) -> Option<Vec<String>> {
+    let mut v = cardinal(n);
+    let l = v.last_mut()?;
+    let stem = match l.as_str() {
+        "vienas" => "pirm",
+        "du" => "antr",
+        "trys" => "treči",
+        "keturi" => "ketvirt",
+        "penki" => "penkt",
+        "šeši" => "šešt",
+        "septyni" => "septint",
+        "aštuoni" => "aštunt",
+        "devyni" => "devint",
+        // vienuolika -> vienuolikt-
+        w if w.ends_with("lika") => &w[..w.len() - 1],
+        w if w.ends_with("dešimt") => w,
+        _ => return None,
+    };
+    let t = if stem.ends_with("lik") { "t" } else { "" };
+    *l = format!("{stem}{t}{end}");
+    Some(v)
+}
+
+pub fn symbol(c: char) -> Option<&'static str> {
+    Some(match c {
+        '%' => "procentų",
+        '$' => "dolerių",
+        '€' => "eurų",
+        '£' => "svarų",
+        '&' => "ir",
+        '+' => "plius",
+        '@' => "eta",
+        '°' => "laipsnių",
+        '=' => "lygu",
+        _ => return None,
+    })
+}
+
+#[cfg(test)]
+mod tests {
+    use crate::{G2p, Lang};
+
+    fn p(t: &str) -> String {
+        G2p::new(None).phonemize(t, Lang::Lt)
+    }
+
+    #[test]
+    fn segments() {
+        for (w, e) in [
+            ("žmogus", "ʒmoːɡˈʊs"), ("šuo", "ʃˈuo"), ("ir", "ɪr"), ("žvakė", "ʒvˈaːkʲeː"), ("čia", "ʧʲˈɛ"), ("chalatas", "xalˈaːtas"),
+            ("penki", "pʲɛŋʲkʲˈɪ"), ("dždžiugus", "ʤʲʊɡˈʊs"), ("namas", "nˈaːmas"), ("vaikas", "vˈaikas"),
+        ] {
+            assert_eq!(p(w), e, "{w}");
+        }
+    }
+
+    #[test]
+    fn written_accents_win() {
+        assert_eq!(p("nãmas"), "nˈaːmas");
+        assert_eq!(p("namaĩ"), "namˈai");
+        assert_eq!(p("màno"), "mˈanoː");
+    }
+
+    #[test]
+    fn numbers() {
+        let c = |n| crate::num::cardinal(n, Lang::Lt).join(" ");
+        assert_eq!(c(2025), "du tūkstančiai dvidešimt penki");
+        assert_eq!(c(21_000), "dvidešimt vienas tūkstantis");
+        assert_eq!(c(11_000), "vienuolika tūkstančių");
+        assert_eq!(c(1_000_000), "milijonas");
+        assert_eq!(super::ordinal(2023, "aisiais").unwrap().join(" "), "du tūkstančiai dvidešimt trečiaisiais");
+        assert!(!p("1000000000000000000000").is_empty());
+    }
 }

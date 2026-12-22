@@ -1,7 +1,7 @@
 //! Letter-name spelling for acronyms (es, it, de; English has its own in en.rs).
 
 use crate::Lang;
-use crate::{fr, pt, pl, uk, tr, nl, cs, el, ro, hu, fi, sv, id, ca, ar, am, bg, da, et, hr, lt, lv, sk, sl, ti, sw, ha, zu, xh, af, rw, sn, om, hi, mr, ne, bn, pa, gu, ta, te, kn, ml, si, ko, vi, ka, hy, kk, uz, az, sq, tl, ms, eo, la, mn, be, lb};
+use crate::{fr, pt, pl, uk, tr, nl, cs, el, ro, hu, fi, sv, id, ca, ar, am, bg, da, et, hr, lt, mk, lv, sk, sl, ti, sw, ha, zu, xh, af, rw, sn, om, hi, mr, ne, bn, pa, gu, ta, te, kn, ml, si, ko, vi, ka, hy, kk, uz, az, sq, tl, ms, eo, la, mn, be, lb};
 
 fn names(lang: Lang) -> Option<&'static [&'static str; 26]> {
     const ES: [&str; 26] = [
@@ -41,8 +41,9 @@ fn names(lang: Lang) -> Option<&'static [&'static str; 26]> {
         Lang::Bg => bg::LETTERS,
         Lang::Da => da::LETTERS,
         Lang::Et => et::LETTERS,
-        Lang::Hr => hr::LETTERS,
+        Lang::Hr | Lang::Sr | Lang::Bs => hr::LETTERS,
         Lang::Lt => lt::LETTERS,
+        Lang::Mk => mk::LETTERS,
         Lang::Lv => lv::LETTERS,
         Lang::Sk => sk::LETTERS,
         Lang::Sl => sl::LETTERS,
@@ -162,6 +163,17 @@ pub fn cyrillic_acronym(w: &str, lang: Lang, shouted: bool) -> Option<String> {
     if !(2..=5).contains(&n) {
         return None;
     }
+    if matches!(lang, Lang::Bg | Lang::Mk | Lang::Sr | Lang::Bs) {
+        let listed = match lang {
+            Lang::Bg => matches!(w, "ЕС" | "ВМРО"),
+            Lang::Mk => matches!(w, "ЕУ" | "ВМРО"),
+            _ => matches!(w, "ЕУ" | "УН" | "САД" | "ОУН"),
+        };
+        if !listed && letters.iter().any(|c| "АЕИОУЪЮЯ".contains(*c)) {
+            return None;
+        }
+        return Some(letters.iter().map(|&c| balkan_letter(c, lang)).collect::<Option<Vec<_>>>()?.join(" "));
+    }
     let vowels = if uk { "АЕЄИІЇОУЮЯ" } else { "АЕЁИОУЫЭЮЯ" };
     let vowel = |c: &char| vowels.contains(*c);
     let names: Vec<&str> = letters.iter().map(|&c| cyrillic_letter(c, uk)).collect::<Option<_>>()?;
@@ -176,6 +188,23 @@ pub fn cyrillic_acronym(w: &str, lang: Lang, shouted: bool) -> Option<String> {
     }
     let _ = shouted;
     None
+}
+
+/// Letter names of the Bulgarian, Macedonian and Serbian alphabets, as acronyms are read (МВР `ме-ве-ре`, ДСС `де-ес-ес`).
+/// The accent keeps those spelled like a clitic (`се`, `не`) stressed.
+fn balkan_letter(c: char, lang: Lang) -> Option<&'static str> {
+    let sr = matches!(lang, Lang::Sr | Lang::Bs);
+    Some(match c {
+        'А' => "а́", 'Б' => "бе́", 'В' => "ве́", 'Г' => "ге́", 'Д' => "де́", 'Е' => "е́", 'Ж' => "же́", 'З' => "зе́", 'И' => "и́", 'К' => "ка́",
+        'Л' => if sr { "ел" } else { "ле́" }, 'М' => if sr { "ем" } else { "ме́" }, 'Н' => if sr { "ен" } else { "не́" }, 'О' => "о́", 'П' => "пе́",
+        'Р' => if sr { "ер" } else { "ре́" }, 'С' => if sr { "ес" } else { "се́" }, 'Т' => "те́", 'У' => "у́", 'Ф' => if sr { "еф" } else { "фе́" },
+        'Х' => "ха́", 'Ц' => "це́", 'Ч' => "че́", 'Ш' => if sr { "еш" } else { "ше́" },
+        'Й' if lang == Lang::Bg => "йе́", 'Щ' if lang == Lang::Bg => "ще́", 'Ъ' if lang == Lang::Bg => "ъ́", 'Ю' if lang == Lang::Bg => "ю́",
+        'Я' if lang == Lang::Bg => "я́",
+        'Ј' => "је́", 'Љ' => "ље́", 'Њ' => "ње́", 'Џ' => "џе́", 'Ђ' if sr => "ђе́", 'Ћ' if sr => "ће́", 'Ѓ' if !sr => "ѓе́", 'Ќ' if !sr => "ќе́",
+        'Ѕ' if !sr => "ѕе́",
+        _ => return None,
+    })
 }
 
 fn cyrillic_letter(c: char, uk: bool) -> Option<&'static str> {

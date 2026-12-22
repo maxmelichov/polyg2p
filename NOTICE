@@ -251,3 +251,15 @@ sv-nst.lex - Swedish pronunciation lexicon, in the wheel: converted by tools/sv_
     licence "CC Zero (public domain)", https://creativecommons.org/publicdomain/zero/1.0/). Proper names,
     acronyms and abbreviations are left out, some source errors are repaired or left out, and the notation is
     changed to the one of src/sv.rs.
+
+lt-stress.g2p, lt-stress.lex - Lithuanian stress tagger and the list of its exceptions, compiled into the crate: made by
+    tools/lt_stress_data.py and tools/train_stress.py from two CC BY 4.0 sources. (1) Lithuanian Pronunciation
+    Lexicon (Arūnas Smaliukas, 2026, https://huggingface.co/datasets/svogunas/g2p-lt-lexicon), derived from LIEPA-3
+    and the VDU Lithuanian emotional-speech corpus (EMO), distributed via CLARIN-LT. (2) The `default` configuration
+    of the LT Stressed Corpus (Aleksas Pielikis, 2026, https://huggingface.co/datasets/meldynamics/lt-stressed-corpus):
+    MATAS v1.0 (Rimkutė, Daudaravičius, Utka) and ALKSNIS v3.0 (Bielinskienė, Boizou, Kovalevskaitė, Rimkutė) with
+    stress marks. The CC BY-SA review configurations of that dataset are not used. Changes: the stressed syllable and
+    the vowel length of each word were extracted, and a model was trained on them.
+
+bg_stress.txt, hr_stress.txt, mk_stress.txt - accent tables of Bulgarian, Croatian / Serbian / Bosnian and Macedonian,
+    compiled into the crate: suffix classes and frequent stems written by the polyg2p authors.

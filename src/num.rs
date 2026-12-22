@@ -4,7 +4,7 @@
 //! (`ein+und+zwanzig`) so the German module can stress them as one compound.
 
 use crate::Lang;
-use crate::{fr, pt, pl, uk, tr, nl, cs, el, ro, hu, fi, sv, id, ca, ar, am, bg, da, et, hr, lt, lv, sk, sl, ti, sw, ha, zu, xh, af, rw, sn, om, hi, mr, ne, bn, pa, gu, ta, te, kn, ml, si, ko, vi, ka, hy, kk, uz, az, sq, tl, ms, eo, la, mn, be, lb};
+use crate::{fr, pt, pl, uk, tr, nl, cs, el, ro, hu, fi, sv, id, ca, ar, am, bg, da, et, hr, lt, mk, lv, sk, sl, ti, sw, ha, zu, xh, af, rw, sn, om, hi, mr, ne, bn, pa, gu, ta, te, kn, ml, si, ko, vi, ka, hy, kk, uz, az, sq, tl, ms, eo, la, mn, be, lb};
 
 /// Languages that write `,` for thousands and `.` for decimals (the rest of the table is `.` / `,`).
 fn comma_thousands(lang: Lang) -> bool {
@@ -271,8 +271,9 @@ fn expand_plain(tok: &str, lang: Lang, _prev: &str, next: &str, out: &mut Vec<St
             Lang::Bg => bg::DECIMAL,
             Lang::Da => da::DECIMAL,
             Lang::Et => et::DECIMAL,
-            Lang::Hr => hr::DECIMAL,
+            Lang::Hr | Lang::Sr | Lang::Bs => hr::DECIMAL,
             Lang::Lt => lt::DECIMAL,
+            Lang::Mk => mk::DECIMAL,
             Lang::Lv => lv::DECIMAL,
             Lang::Sk => sk::DECIMAL,
             Lang::Sl => sl::DECIMAL,
@@ -386,7 +387,9 @@ pub fn symbol(c: char, lang: Lang) -> Option<&'static str> {
         (Lang::Da, _) => return da::symbol(c),
         (Lang::Et, _) => return et::symbol(c),
         (Lang::Hr, _) => return hr::symbol(c),
+        (Lang::Sr | Lang::Bs, _) => return hr::symbol_sr(c),
         (Lang::Lt, _) => return lt::symbol(c),
+        (Lang::Mk, _) => return mk::symbol(c),
         (Lang::Lv, _) => return lv::symbol(c),
         (Lang::Sk, _) => return sk::symbol(c),
         (Lang::Sl, _) => return sl::symbol(c),
@@ -492,7 +495,7 @@ pub fn cardinal(n: u128, lang: Lang) -> Vec<String> {
         Lang::Tr | Lang::Ro => 1_000_000_000_000_000_000_000,
         Lang::Id | Lang::Sw | Lang::Ha | Lang::Af => 1_000_000_000_000_000_000,
         Lang::Zu | Lang::Xh | Lang::Sn | Lang::Om => 1_000_000_000,
-        Lang::Sk | Lang::Et | Lang::Lv | Lang::Sl => 1_000_000_000_000,
+        Lang::Sk | Lang::Et | Lang::Lv | Lang::Sl | Lang::Hr | Lang::Sr | Lang::Bs | Lang::Mk | Lang::Bg | Lang::Lt => 1_000_000_000_000,
         Lang::Uk => 1_000_000_000_000_000,
         _ => u128::MAX,
     };
@@ -526,7 +529,10 @@ pub fn cardinal(n: u128, lang: Lang) -> Vec<String> {
         Lang::Da => da::cardinal(n),
         Lang::Et => et::cardinal(n),
         Lang::Hr => hr::cardinal(n),
+        Lang::Sr => hr::cardinal_sr(n),
+        Lang::Bs => hr::cardinal_bs(n),
         Lang::Lt => lt::cardinal(n),
+        Lang::Mk => mk::cardinal(n),
         Lang::Lv => lv::cardinal(n),
         Lang::Sk => sk::cardinal(n),
         Lang::Sl => sl::cardinal(n),
@@ -897,6 +903,7 @@ mod tests {
         let langs = [
             Lang::En, Lang::EnGb, Lang::Es, Lang::EsLa, Lang::It, Lang::De, Lang::Fr, Lang::Pt, Lang::Pl, Lang::Uk,
             Lang::Tr, Lang::Nl, Lang::Cs, Lang::El, Lang::Ro, Lang::Hu, Lang::Fi, Lang::Sv, Lang::Id, Lang::Ca, Lang::Ar, Lang::Sk, Lang::Et, Lang::Lv, Lang::Da, Lang::Sl,
+            Lang::Bg, Lang::Hr, Lang::Sr, Lang::Bs, Lang::Mk, Lang::Lt,
         ];
         for lang in langs {
             for len in 1..=40usize {

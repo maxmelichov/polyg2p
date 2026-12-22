@@ -129,14 +129,79 @@ pub fn abbrev(lang: Lang, key: &str) -> Option<&'static str> {
             ("руб", "рублей"), ("коп", "копеек"), ("т.н", "так называемый"), ("напр", "например"), ("проф", "профессор"),
             ("акад", "академик"), ("т.ч", "том числе"), ("рис", "рисунок"), ("табл", "таблица"), ("обл", "область"),
         ],
+        Lang::Bg => &[
+            ("т.е", "то́ ест"), ("т.нар", "така́ наре́чен"), ("т.н", "така́ ната́тък"), ("др", "други"), ("напр", "например"), ("ул", "улица"),
+            ("бул", "булевард"), ("гр", "град"), ("лв", "лева"), ("ст", "стотинки"), ("хил", "хиляди"), ("млн", "милиона"), ("млрд", "милиарда"),
+            ("проф", "професор"), ("доц", "доцент"), ("акад", "академик"), ("инж", "инженер"), ("св", "свети"), ("стр", "страница"), ("ок", "около"),
+            ("вкл", "включително"), ("пр.н.е", "преди́ нашата ера"), ("н.е", "нашата ера"), ("пр.хр", "преди́ Христа́"), ("сл.хр", "след Христа́"),
+            ("тел", "телефон"), ("чл", "член"), ("ал", "алинея"), ("г", "година"), ("вж", "виж"), ("бр", "броя"), ("мин", "минути"), ("ч", "часа"),
+        ],
+        Lang::Mk => &[
+            ("т.е", "то ест"), ("т.н", "така наречен"), ("итн", "и така натаму"), ("др", "други"), ("проф", "професор"), ("бр", "број"),
+            ("стр", "страница"), ("ул", "улица"), ("бул", "булевар"), ("год", "година"), ("г", "година"), ("св", "свети"), ("сл", "слично"),
+            ("чл", "член"), ("мил", "милиони"), ("пр.н.е", "пред нашата ера"), ("н.е", "нашата ера"), ("тел", "телефон"), ("акад", "академик"),
+            ("доц", "доцент"), ("инж", "инженер"), ("на пр", "на пример"), ("ден", "денари"),
+        ],
+        Lang::Hr => &[
+            ("npr", "na primjer"), ("itd", "i tako dalje"), ("tj", "to jest"), ("tzv", "takozvani"), ("sl", "slično"), ("dr", "doktor"),
+            ("prof", "profesor"), ("gosp", "gospodin"), ("br", "broj"), ("str", "stranica"), ("god", "godine"), ("sv", "sveti"), ("mr", "magistar"),
+            ("čl", "članak"), ("st", "stavak"), ("tel", "telefon"), ("ul", "ulica"), ("mil", "milijuna"), ("mlrd", "milijardi"), ("tis", "tisuća"),
+            ("usp", "usporedi"), ("p.n.e", "prije nove ere"), ("pr.n.e", "prije nove ere"), ("n.e", "nove ere"), ("pr.kr", "prije Krista"),
+            ("odn", "odnosno"), ("uklj", "uključujući"), ("eng", "engleski"), ("ing", "inženjer"), ("min", "minuta"), ("sek", "sekundi"),
+        ],
+        Lang::Sr | Lang::Bs => return abbrev_sr(key, lang),
+        Lang::Lt => &[
+            ("pvz", "pavyzdžiui"), ("pav", "pavyzdžiui"), ("t.y", "tai yra"), ("t.t", "taip toliau"), ("pan", "panašiai"), ("kt", "kiti"),
+            ("dr", "daktaras"), ("prof", "profesorius"), ("doc", "docentas"), ("g", "gatvė"), ("pr", "prospektas"), ("str", "straipsnis"),
+            ("tūkst", "tūkstančių"), ("mln", "milijonų"), ("mlrd", "milijardų"), ("val", "valandų"), ("min", "minučių"), ("sek", "sekundžių"),
+            ("nr", "numeris"), ("vad", "vadinamas"), ("psl", "puslapis"), ("pr.kr", "prieš Kristų"), ("po.kr", "po Kristaus"), ("šv", "šventas"),
+            ("vid", "vidutiniškai"), ("proc", "procentų"), ("žr", "žiūrėk"), ("angl", "angliškai"), ("kun", "kunigas"), ("tel", "telefonas"),
+            ("a", "amžiaus"), ("m", "metais"),
+        ],
         _ => return None,
     };
     table.iter().find(|(k, _)| *k == key).map(|(_, v)| *v)
 }
 
+/// Serbian and Bosnian abbreviations, in either script; the words are Latin (`hr.rs` reads both).
+fn abbrev_sr(key: &str, lang: Lang) -> Option<&'static str> {
+    let k = crate::dates::latin(key);
+    // the words the two standards spell differently
+    let sr = lang == Lang::Sr;
+    Some(match k.as_str() {
+        "npr" => if sr { "na primer" } else { "na primjer" },
+        "p.n.e" | "pr.n.e" => if sr { "pre nove ere" } else { "prije nove ere" },
+        "itd" => "i tako dalje",
+        "tj" => "to jest",
+        "tzv" => "takozvani",
+        "sl" => "slično",
+        "dr" => "doktor",
+        "prof" => "profesor",
+        "gosp" => "gospodin",
+        "br" => "broj",
+        "str" => "strana",
+        "god" => "godine",
+        "sv" => "sveti",
+        "mr" => "magistar",
+        "čl" => "član",
+        "st" => "stav",
+        "tel" => "telefon",
+        "ul" => "ulica",
+        "mil" => "miliona",
+        "mlrd" => "milijardi",
+        "hilj" => "hiljada",
+        "n.e" => "nove ere",
+        "odn" => "odnosno",
+        "din" => "dinara",
+        "inž" => "inženjer",
+        "min" => "minuta",
+        _ => return None,
+    })
+}
+
 /// Abbreviations a sentence can end with (etc.).
 pub fn sentence_final(key: &str) -> bool {
-    matches!(key, "etc" | "usw" | "ecc" | "u.ä" | "o.ä" | "u.v.m" | "osv" | "o.s.v" | "m.m" | "m.fl" | "atd" | "apod" | "atp" | "atď" | "itd" | "ipd" | "utt" | "enz" | "vb" | "vs" | "т.д" | "т.п" | "т.е" | "др" | "f.eks" | "o.l" | "mfl")
+    matches!(key, "etc" | "usw" | "ecc" | "u.ä" | "o.ä" | "u.v.m" | "osv" | "o.s.v" | "m.m" | "m.fl" | "atd" | "apod" | "atp" | "atď" | "itd" | "ipd" | "utt" | "enz" | "vb" | "vs" | "т.д" | "т.п" | "т.е" | "др" | "f.eks" | "o.l" | "mfl" | "т.н" | "итн" | "итд" | "sl" | "сл" | "t.t" | "pan" | "kt" | "г" | "год" | "n.e" | "н.е" | "лв")
 }
 
 /// Titles and other abbreviations normally followed by a capitalized name.
@@ -149,6 +214,9 @@ pub fn is_title(lang: Lang, key: &str) -> bool {
         Lang::Nl => matches!(key, "dhr" | "mevr" | "dr" | "prof"),
         Lang::Tr => matches!(key, "dr" | "prof" | "doç" | "cad"),
         Lang::Ru => matches!(key, "ул" | "проф" | "акад" | "обл"),
+        Lang::Bg | Lang::Mk => matches!(key, "ул" | "бул" | "гр" | "проф" | "доц" | "акад" | "инж" | "св"),
+        Lang::Hr | Lang::Sr | Lang::Bs => matches!(crate::dates::latin(key).as_str(), "dr" | "prof" | "mr" | "gosp" | "sv" | "ul" | "ing" | "inž"),
+        Lang::Lt => matches!(key, "dr" | "prof" | "doc" | "šv" | "kun"),
         _ => false,
     }
 }
@@ -1619,6 +1687,7 @@ fn numeric_pass(text: &str, lang: Lang) -> Option<String> {
         let year_span = matches!(
             base,
             Lang::En | Lang::De | Lang::Da | Lang::Sv | Lang::Nl | Lang::Fr | Lang::Es | Lang::Pt | Lang::Pl | Lang::Cs | Lang::Sk | Lang::Sl | Lang::Et | Lang::Id | Lang::Vi
+                | Lang::Hr | Lang::Sr | Lang::Bs | Lang::Bg | Lang::Mk
         );
         if year_span && e1 - i == 4 && !(i > 0 && matches!(chars[i - 1], '-' | '–' | '—')) && range_before_unit(&chars, e1, base).is_none() {
             let rw = crate::units::lang(base).map_or("", |u| u.range);
@@ -2104,7 +2173,7 @@ fn bare_pass(text: &str, lang: Lang) -> Option<String> {
 
 /// The text pass: `None` when nothing changed.
 pub fn prenormalize(text: &str, lang: Lang) -> Option<String> {
-    let mut cur: Option<String> = None;
+    let mut cur: Option<String> = crate::dates::spell(text, lang);
     if abbrev_pass_lang(lang) {
         cur = expand_abbrevs(text, lang);
     }
