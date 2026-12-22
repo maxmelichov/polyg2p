@@ -26,7 +26,7 @@ SRC = os.environ.get("POLYG2P_SRC", os.path.join(ROOT, "sources"))
 CLI = os.environ.get("G2P_CLI", os.path.join(ROOT, "target", "release", "g2p"))
 RULES = os.environ.get("POLYG2P_RULES", os.path.join(ROOT, "data", "rules"))
 LIG = {"ʦ": "ts", "ʣ": "dz", "ʧ": "tʃ", "ʤ": "dʒ", "ʨ": "tɕ", "ʥ": "dʑ", "g": "ɡ", "ɫ": "ɫ", "ᵻ": "ɪ"}
-DROP = set("͜͡.‿ ˈˌ()[]/|ˑ̯̝̞̟̠̪̹̜̘̙̽̆̚˕˖̈̊̍")  # ties, stress, brackets, fine diacritics
+DROP = set("͜͡.‿ ˈˌ¹²()[]/|ˑ̯̝̞̟̠̪̹̜̘̙̽̆̚˕˖̈̊̍")  # ties, stress and pitch accents (¹ ²), brackets, fine diacritics
 
 
 def broad(s):

@@ -1,0 +1,176 @@
+// Gothic (Biblical Gothic, 4th century), in the Gothic alphabet and in the usual Latin transliteration.
+// Written from: Wright, Grammar of the Gothic Language; Braune and Heidermanns, Gotische Grammatik; Lambdin, An
+// Introduction to the Gothic Language; Wikipedia "Gothic language" (phonology) and "Gothic alphabet".
+// What the spelling does not show, and what this file does:
+// - ai au are [ɛ ɔ] before r h ƕ and [ɛː ɔː] elsewhere (transliterations with aí ái aú áu are read by their accents)
+// - u and a are written alike long and short: short, long a before h in the preterites in -āhta
+// - b d g are [β ð ɣ] after a vowel; gg gk gq have the nasal [ŋ]
+name = Gothic
+alias = goth
+script = Latn
+gold = got_goth_broad got_goth_narrow
+minus = mins
+
+[classes]
+V = a e i o u y
+C = b g d q z h þ k l m n j p r s t w f x ƕ
+PV = a aː ɛ ɛː eː i iː ɔ ɔː oː u uː y u̯
+PC = b β d ð ɡ ɣ ɡʷ kʷ z h x θ k l m n ŋ j p r s t w f ʍ
+S = l r n m j w
+
+[pre]
+𐌰 > a
+𐌱 > b
+𐌲 > g
+𐌳 > d
+𐌴 > e
+𐌵 > q
+𐌶 > z
+𐌷 > h
+𐌸 > þ
+𐌹 > i
+𐌺 > k
+𐌻 > l
+𐌼 > m
+𐌽 > n
+𐌾 > j
+𐌿 > u
+𐍀 > p
+𐍂 > r
+𐍃 > s
+𐍄 > t
+𐍅 > w
+𐍆 > f
+𐍇 > x
+𐍈 > ƕ
+𐍉 > o
+hv > ƕ
+hw > ƕ / #_ | {V}_
+ē > e
+ō > o
+[ïī] > i
+ī > ei
+// the transliterations with accents
+aí > ǣ
+ái > ā
+aú > ō
+áu > ū
+// w is [y] in Greek words
+w > y / #[bdgkhlmnprsþ]_[bdfgklmnprstþ]
+
+[map]
+a > a
+a > aː / #(ga|bi|at|and|fra|us|ana|du)?(br|þ|h|f)_h
+aa > a a
+aai > a ɛː
+aau > a ɔː
+aai > a ɛ / _[rh]
+aau > a ɔ / _[rh]
+aia > ɛː a / s_
+ā > ɛː
+ǣ > ɛ
+ō > ɔ
+ū > ɔː
+ai > ɛː
+ai > ɛ / _[hrƕ]
+ai > ɛː / _(risi|r#|rz)
+ai > ɛː / #(ga|us|ana|and)?(m|r|s)_r
+ai > a i / _a
+aei > a iː
+au > ɔː
+au > ɔ / _[hr]
+au > ɔː / h_h
+b > b
+c > k
+d > d
+e > eː
+ei > iː
+f > f
+g > ɡ
+gg > ŋ ɡ
+gg > ɡ ɡ / _{S}
+ggw > ŋ ɡʷ
+gk > ŋ k
+gq > ŋ kʷ
+ggq > ŋ kʷ
+gh > ɡ h
+h > h
+ƕ > ʍ
+i > i
+iu > i u̯
+j > j
+k > k
+l > l
+m > m
+n > n
+o > oː
+p > p
+q > kʷ
+r > r
+s > s
+t > t
+u > u
+v > w
+u > uː / (br|hr)_(k|þ) | #þ_[s#] | #j_[sz] | (ga|bi|us|#)r_n | #_[th] | l_k | #b_a
+w > w
+x > k s
+y > y
+z > z
+þ > θ
+
+[post]
+// voiced stops are fricatives after a vowel
+b > β / {PV}_({PV}|l|r|n|j|w)
+d > ð / {PV}_({PV}|l|r|n|j|w)
+ɡ > ɣ / {PV}_({PV}|l|r|n|m|j|w)
+ɡ > x / {PV}_s?#
+h > x / {PV}_{PC} | {PV}_#
+h > h / _{PV}
+
+[stress]
+2 / #(ɡa|bi|us|du|fra|dis){PC}*_{*}*{PV}
+initial
+
+[clitics]
+jah du in ni sa so þata þis uf us bi at
+
+[num]
+0: ni waiht
+1: ains
+2: twai
+3: þreis
+4: fidwor
+5: fimf
+6: saihs
+7: sibun
+8: ahtau
+9: niun
+10: taihun
+11: ainlif
+12: twalif
+13: þrijataihun
+14: fidwortaihun
+15: fimftaihun
+16: saihstaihun
+17: sibuntaihun
+18: ahtautaihun
+19: niuntaihun
+20: twai tigjus[ jah >>]
+30: þreis tigjus[ jah >>]
+40: fidwor tigjus[ jah >>]
+50: fimf tigjus[ jah >>]
+60: saihs tigjus[ jah >>]
+70: sibuntehund[ jah >>]
+80: ahtautehund[ jah >>]
+90: niuntehund[ jah >>]
+100: hund[ jah >>]
+200: twa hunda[ jah >>]
+300: þrija hunda[ jah >>]
+400: << hunda[ jah >>]
+1000: þusundi[ jah >>]
+2000: twos þusundjos[ jah >>]
+3000: << þusundjos[ jah >>]
+
+[symbols]
+& = jah
++ = jah

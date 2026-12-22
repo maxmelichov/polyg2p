@@ -275,3 +275,7 @@ data/rules/is.rules (Icelandic): the rules follow "A Short Overview of the Icela
     SÍM, 2020), and the lists of compound members are counted from the Icelandic Pronunciation Dictionary for Language
     Technology (Anna Björk Nikulásdóttir, Bjarki Ármannsson, Bryndís Bergþórsdóttir, Eiríkur Rögnvaldsson; Grammatek ehf),
     https://github.com/grammatek/iceprondict, both CC BY 4.0. Number words from Unicode CLDR (Unicode licence).
+ang.rules - Old English rule file, in the wheel: the vowel length rules are learned (tools/ang_length_rules.py) from the
+    headwords of "Bosworth-Toller's Anglo-Saxon Dictionary online" (Ondrej Tichy, Martin Rocek and others, Charles
+    University, https://hdl.handle.net/11234/1-3532, licence CC BY 4.0, https://creativecommons.org/licenses/by/4.0/).
+    Changed: only the vowels, their length marks and the letters around them are used.
