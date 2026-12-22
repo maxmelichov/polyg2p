@@ -2,12 +2,17 @@
 
 Rule files (`data/rules/grc*.rules`), polytonic spelling. Four periods, each a scholarly reconstruction:
 
-| code | period | who |
+| code | period | read from |
 |---|---|---|
-| `grc` | Attic, 5th century BC | W. S. Allen, *Vox Graeca* |
-| `grc-koine` | 1st century AD, papyri of Roman Egypt | F. T. Gignac's grammar of the papyri; G. Horrocks, *Greek* |
-| `grc-koine4` | 4th century AD | Horrocks |
-| `grc-byz` | about the 10th century | Horrocks |
+| `grc` | Attic, 5th century BC | [Ancient Greek phonology](https://en.wikipedia.org/wiki/Ancient_Greek_phonology) |
+| `grc-koine` | 1st century AD, Egypt | [Koine Greek phonology](https://en.wikipedia.org/wiki/Koine_Greek_phonology) |
+| `grc-koine4` | 4th century AD | the same |
+| `grc-byz` | about the 10th century | [Medieval Greek](https://en.wikipedia.org/wiki/Medieval_Greek) |
+
+All four also follow the lines that Wiktionary's [pronunciation module](https://en.wiktionary.org/wiki/Module:grc-pronunciation) writes for these periods. No grammar was
+opened. The Koine article already has fricatives for β γ in the popular speech of the 1st century AD; `grc-koine` keeps stops, as the module does.
+Numbers: [Appendix:Ancient Greek numerals](https://en.wiktionary.org/wiki/Appendix:Ancient_Greek_numerals), Attic forms in `grc`, τέσσαρα and τεσσαράκοντα in the later ones;
+zero is not read. The length of α ι υ in stems and endings was found on the development words and from general knowledge, not in a dictionary.
 
 A later pronunciation is Modern Greek (`el`). The Attic output has the pitch accent (`á` acute on a short vowel, `ǎː` on a
 long one, `âː` circumflex) together with the mark `ˈ`; the others have stress. A grave is `ˈ` without a pitch mark, and
@@ -30,6 +35,8 @@ reconstruction, not with recorded speech. Development and test are split by `sha
 | `grc-koine4` | 99.0% / 0.2% (46 303) | 98.9% / 0.3% | 17.5% / 24.7% |
 | `grc-byz` | 99.0% / 0.2% (46 370) | 98.8% / 0.3% | 19.4% / 23.9% |
 
+The test part (about 11 300 words each) was scored once, at commit 6d3ceaf. Changed since: headers and number words only; dev is the same.
+
 espeak-ng writes no pitch, so its 0% on Attic is partly notation. Without pitch, length and stress (8 000 dev words) it has
 41.9% / 10.4% and polyg2p 99.6% / 0.1%: espeak reads φ θ χ as fricatives next to an otherwise classical vowel system.
 
@@ -40,4 +47,4 @@ espeak-ng writes no pitch, so its 0% on Attic is partly notation. Without pitch,
 * Text without accents gets no accent at all.
 * Words are read one by one: no assimilation across words (τὸν βασιλέα is not tom b...).
 * The 4th century and later gold voices κ after γ but not π τ after a nasal; the files voice neither.
-* Attic φ θ χ after ἐκ and γ before μ follow the gold and Allen (kʰ, ŋ).
+* Attic φ θ χ after ἐκ and γ before μ follow the gold (kʰ, ŋ).
