@@ -1,9 +1,10 @@
 // Umbrian, in the native alphabet of the older Iguvine Tables (𐌐𐌖𐌐𐌋𐌖𐌌), its transliteration (puplum, ařfertur, çersnatur) and the
 // Latin alphabet of the later ones (poplom, arsfertur, śersnatur).
-// Sounds after C. D. Buck, A Grammar of Oscan and Umbrian (1904, 2nd ed. 1928), and R. Wallace, The Sabellic Languages of Ancient Italy
-// (2007): ç (ś) is ʃ from k before e i; ř (rs) came from d between vowels and has no agreed value, it is read as the fricative
-// trill r̝; v is w, z ts. The native alphabet writes t k p u for d g b o as well: those words are read by the letter (𐌐𐌖𐌐𐌋𐌖𐌌 pˈuplum,
-// later poplom). h after a vowel marks length. Stress on the first syllable. Numbers are not read: the series is not complete.
+// Sounds: C. D. Buck, A Grammar of Oscan and Umbrian (1904), §§25-29, read at https://archive.org/details/grammarofoscanum00buckuoft , and
+// https://en.wikipedia.org/wiki/Umbrian_language : ç (ś) comes from k before e i and is perhaps ʃ; ř (rs) came from d between vowels, Buck's "sort
+// of sibilant r, like the Bohemian r", read r̝; v is w, z ts; h after a vowel marks length; stress on the first syllable. The native
+// alphabet writes t k p u for d g b o as well: those words are read by the letter (𐌐𐌖𐌐𐌋𐌖𐌌 pˈuplum, later poplom). Buck takes the ei
+// of the Latin alphabet mostly for a simple vowel; it is read as written, ei. Numbers are not read.
 name = Umbrian
 script = Latn
 status = unmeasured

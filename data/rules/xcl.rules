@@ -1,10 +1,11 @@
 // Classical Armenian (Grabar) of the 5th century, in the Armenian script.
-// Sounds after R. Godel, An Introduction to the Study of Classical Armenian (1975), and R. Schmitt, Grammatik des Klassisch-Armenischen
-// (2nd ed. 2007): three rows of stops b p pʰ (բ պ փ), ղ is the velar ɫ (not yet ʁ), ռ a trill r, ր a tap ɾ, ւ after a vowel w, օ the later
-// spelling of aw (read oː), ե e, է the close eː, յ j everywhere (h at the start only later), ու u. The unwritten ə is put in
-// where a word starts with two consonants (not before a sibilant and stop: there it stands in front) or ends in a consonant and
-// r l m n; inside a word three consonants get it too. Stress on the last full vowel. For the modern language see hy.
-// Numbers are the classical ones (եւ "and" joins the units: քսան եւ մի); 0 is read ոչինչ "nothing".
+// Sounds: https://en.wikipedia.org/wiki/Classical_Armenian (table): three rows of stops b p pʰ (բ պ փ), ղ is the velar ɫ (not yet ʁ), ռ a
+// trill r, ր an approximant ɹ, յ j everywhere, ե an open ɛ, է a close e, ու u. https://lrc.la.utexas.edu/eieol/armol/10 : no vowel is
+// long or short, խ is the velar x (χ in the table), ւ after a vowel is w, օ is a later spelling of աւ and read like it, and the stress
+// is on the last full vowel. The same lesson shows the unwritten ə (սրտի səɹtˈi, քնոյ kʰənˈoj, հրոյ həɹˈoj, մտի mətˈi): put in here where
+// a word starts with two consonants (before a sibilant and stop in front of them) or ends in a consonant and r l m n, and between
+// three consonants inside a word; these places are generalised from such examples. For the modern language see hy.
+// Numbers: https://en.wiktionary.org/wiki/Category:Old_Armenian_cardinal_numbers ; եւ "and" joins tens and units (an assumption).
 name = Classical Armenian
 alias = hy-classical grabar
 script = Armn
@@ -12,10 +13,10 @@ status = unmeasured
 
 [classes]
 V = ա ե է ը ի ո օ
-PC = b p pʰ d t tʰ ɡ k kʰ d͡z t͡s t͡sʰ d͡ʒ t͡ʃ t͡ʃʰ z ʒ s ʃ x h m n l ɫ r ɾ j v f
+PC = b p pʰ d t tʰ ɡ k kʰ d͡z t͡s t͡sʰ d͡ʒ t͡ʃ t͡ʃʰ z ʒ s ʃ x h m n l ɫ r ɹ j v f
 ST = b p pʰ d t tʰ ɡ k kʰ t͡sʰ t͡ʃʰ
-SON = m n l ɫ r ɾ
-PV = a e eː ə i o oː u
+SON = m n l ɫ r ɹ
+PV = a ɛ e ə i o u
 
 [pre]
 և > եւ
@@ -26,9 +27,9 @@ PV = a e eː ə i o oː u
 բ > b
 գ > ɡ
 դ > d
-ե > e
+ե > ɛ
 զ > z
-է > eː
+է > e
 ը > ə
 թ > tʰ
 ժ > ʒ
@@ -53,26 +54,27 @@ PV = a e eː ə i o oː u
 ս > s
 վ > v
 տ > t
-ր > ɾ
+ր > ɹ
 ց > t͡sʰ
 ւ > w
 փ > pʰ
 ք > kʰ
-օ > oː
+օ > au̯
+օ > aw / _{V}
 ֆ > f
 ու > u
 ու > w / _{V}
 աւ > au̯
-եւ > eu̯
+եւ > ɛu̯
 իւ > iu̯
 այ > ai̯
 ոյ > oi̯
 աւ > aw / _{V}
-եւ > ew / _{V}
+եւ > ɛw / _{V}
 իւ > iw / _{V}
 այ > aj / _{V}
 ոյ > oj / _{V}
-եա > ea̯
+եա > ɛa̯
 
 [post]
 0 > ə / #_(s|z|ʃ){ST}
@@ -83,14 +85,13 @@ PV = a e eː ə i o oː u
 0 > ə / {PC}_{SON}#
 
 [stress]
-last (a|e|eː|i|o|oː|u)
+last (a|ɛ|e|i|o|u)
 final
 
 [clitics]
 եւ և ի առ զի
 
 [num]
-0: ոչինչ
 1: մի
 2: երկու
 3: երեք

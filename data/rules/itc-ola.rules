@@ -1,9 +1,9 @@
-// Old Latin, before about 200 BC, in the spelling of the inscriptions (DVENOS MED FECED, HONC OINO PLOIRVME COSENTIONT).
-// Sounds after M. Weiss, Outline of the Historical and Comparative Grammar of Latin (2009), and W. S. Allen, Vox Latina: the old
-// diphthongs ai ei oi ou are kept (ei later eː), the final -d and -os are spoken, c is k (also written for ɡ in the oldest texts:
-// read k), qu kʷ, v or u before a vowel w, h h, m at the end a weak nasal written m. Classical Latin is the language la.
-// The stress of this time was on the first syllable (the vowel weakening of facio, conficio shows it).
-// Vowel length is read when written (ā, or the old doubling aa). Numbers are not read.
+// Old Latin, before about 250 BC, in the spelling of the inscriptions (DVENOS MED FECED, HONC OINO PLOIRVME COSENTIONT).
+// Sounds: https://en.wikipedia.org/wiki/Old_Latin : the vowels a e i o u, the old diphthongs ai ei oi ou au eu, the final -d and -os are spoken,
+// f is ɸ (or already f), s between vowels is z (r after about 350 BC), c is k and in the names Caius Cnaeus also ɡ, qu kʷ, v or u
+// before a vowel w, double vowels are long; strong stress on the first syllable until about 250 BC.
+// Letters of loans (ch ph th y z x): general knowledge, no source opened. n is read ŋ before k g (an assumption). Vowel length is read
+// when written (ā, aa). Numbers are not read. Classical Latin is the language la.
 name = Old Latin
 alias = la-old
 script = Latn
@@ -11,19 +11,21 @@ status = unmeasured
 
 [classes]
 V = a e i o u v
+VY = a e i o u ā ē ī ō ū
 
 [pre]
 - > 0
 u > v / #_[aeio] | [aeiou]_[aeiou] | #d_[eo]
 v > u / _~[aeiou]
 i > j / #_[aeou] | [aeou]_[aeiou]
+c > g / #_naiv | #_naev | #_nae | #_aius | #_aios | #_aiv | #_ai#
 
 [map]
 a > a
-e > ɛ
-i > ɪ
-o > ɔ
-u > ʊ
+e > e
+i > i
+o > o
+u > u
 ā > aː
 ē > eː
 ī > iː
@@ -45,8 +47,8 @@ b > b
 c > k
 ch > kʰ
 d > d
-f > f
-fh > f
+f > ɸ
+fh > ɸ
 g > ɡ
 h > h
 j > j
@@ -56,6 +58,7 @@ m > m
 n > n
 n > ŋ / _[ckgqx]
 gn > ŋn
+gn > ɡn / #_
 p > p
 ph > pʰ
 q > k
@@ -63,6 +66,9 @@ qu > kʷ / _[aeiou]
 qv > kʷ / _[aeiou]
 r > r
 s > s
+s > z / {VY}_{VY}
+// cosentiont, cosol: cos- is cons-
+s > s / #co_
 t > t
 th > tʰ
 v > w
