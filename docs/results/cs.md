@@ -98,8 +98,7 @@ of the remainder is deliberate (see below).
   Czech letter values.
 - `sh` is always `zh`; speakers from Bohemia say `sx` in some words
   (shoda, shodit).
-- No ordinal numbers (`3. května`), no Roman numerals (read as acronyms),
-  no year-specific number reading.
+- Roman numerals are read only before a century word (`XX. století`).
 - Secondary stress inside merged preposition units is not recomputed.
 - `eval_acc.py` maps `cs` to `ces_latn_broad.tsv`; the gold shipped in
   `sources/` is `ces_latn_narrow.tsv` (the evaluation above used a symlink
