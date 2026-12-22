@@ -265,6 +265,7 @@ const SAMPLES: &[(&str, &str)] = &[
     ("sr", "Добар дан, човек из Београда 25"),
     ("bs", "Dobar dan, čovjek iz Sarajeva 25"),
     ("mk", "Добар ден, човек од Скопје 25"),
+    ("nb", "God dag, jeg heter Kjell og er 25 år"),
 ];
 
 /// The left-hand sides of the `[map]` section of a rule file, as a text.

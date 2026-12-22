@@ -126,7 +126,7 @@ pub fn abbrev(lang: Lang, key: &str) -> Option<&'static str> {
         Lang::Nb => &[
             ("f.eks", "for eksempel"), ("bl.a", "blant annet"), ("osv", "og så videre"), ("dvs", "det vil si"), ("ca", "cirka"),
             ("nr", "nummer"), ("kl", "klokka"), ("evt", "eventuelt"), ("pga", "på grunn av"), ("p.g.a", "på grunn av"),
-            ("mht", "med hensyn til"), ("m.m", "med mer"), ("mm", "med mer"), ("m.fl", "med flere"), ("mfl", "med flere"),
+            ("mht", "med hensyn til"), ("m.m", "med mer"), ("m.fl", "med flere"), ("mfl", "med flere"),
             ("o.l", "og lignende"), ("jf", "jamfør"), ("jfr", "jamfør"), ("dr", "doktor"), ("prof", "professor"),
             ("e.kr", "etter Kristus"), ("f.kr", "før Kristus"), ("hhv", "henholdsvis"), ("pst", "prosent"), ("pr", "per"),
             ("vha", "ved hjelp av"), ("t.o.m", "til og med"), ("f.o.m", "fra og med"), ("inkl", "inklusive"), ("ekskl", "eksklusive"),
