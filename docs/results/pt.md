@@ -71,6 +71,24 @@ disagree with espeak on purpose (next section).
   `vírgula`; symbols `% $ € £ & + @ ° =`; letter names for acronyms (`FBI` →
   `ˌɛfybˌeˈi`); single consonants and vowel-less tokens are spelled.
 
+## 2026-12-22
+
+Adverbs restore the dropped accent of -ica, -ida, -ima, -anea and -il adjectives, so the
+quality is right (tecnicamente `tˌɛknikæmˈeɪŋtʃy`); plurals in -ores are closed
+(vendedores); ks in óxido, inoxidável, anorexia; ph is f.
+
+| set (n) | measure | before | now | espeak |
+|---|---|---|---|---|
+| Wiktionary Brazil, dev (48 595) | segments | 94.2% | **94.5%** | 92.7% |
+| Wiktionary Brazil, dev (48 595) | stress | 98.4% | **98.4%** | 98.0% |
+| Wiktionary Brazil, dev (48 595) | segments, by frequency | 99.3% | **99.3%** | 96.4% |
+| Wiktionary Brazil, test (12 211) | segments | 94.3% | **94.6%** | 92.8% |
+| Wiktionary Brazil, test (12 211) | stress | 98.3% | **98.3%** | 98.0% |
+| Wiktionary Brazil, test (12 211) | segments, by frequency | 98.7% | **98.7%** | 79.8% |
+
+The Wiktionary list is the kaikki.org extract (CC BY-SA, evaluation only), split by sha256(word) % 5; bucket 0 is the
+test part, scored once. WikiPron (development): frequent words 99.6% as before, all words 94.3% -> 94.7% (espeak 93.2%).
+
 ## Where we differ from espeak on purpose
 
 * espeak keeps `l` after a stressed ɔ (`sol` → `sˈɔl`, `volta` → `vˈɔltæ`);
@@ -114,7 +132,7 @@ Roughly in order of frequency:
 * `R$` reaches `symbol` as the letter `R` + `$` and is read `ˈɛxy dˈɔlar`;
   `10:30` has no `e` between hours and minutes (both in `num.rs` /
   `text.rs`, outside this module).
-* European Portuguese is not supported (the engine is Brazilian only).
+* European Portuguese is a variant of its own: `pt-pt`, see `pt-pt.md`.
 
 ## Files
 
