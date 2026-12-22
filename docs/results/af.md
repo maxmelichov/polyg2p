@@ -20,7 +20,7 @@ primary stress.
 |---|---|---|---|---|
 | za_lex dev | 13,019 | 62.9% (PER 6.7%) | 82.5% (PER 2.9%) | 79.3% (PER 3.8%) |
 | za_lex test | 3,225 | 62.9% (PER 6.7%) | **83.1%** (PER 2.9%) | 79.1% (PER 3.8%) |
-| za_lex test, exact | 3,225 | 42.8% | **64.0%** | 55.3% |
+| za_lex test, exact | 3,225 | 43.0% | **64.5%** | 55.3% |
 | WikiPron, all (development) | 2,076 | 84.6% (PER 3.8%) | 86.0% (PER 3.7%) | 83.4% (PER 4.8%) |
 | WikiPron, frequency-weighted (development) | 987 | 98.8% (PER 3.0%) | 99.0% (PER 2.6%) | 98.2% (PER 3.5%) |
 

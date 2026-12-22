@@ -30,7 +30,15 @@ everyday text.
 | WikiPron dev | 3,250 | 83.5% (PER 3.1%) | 47.1% (PER 11.8%) |
 | WikiPron test | 804 | **86.8%** (PER 2.5%) | 49.1% (PER 11.6%) |
 
-@@HELD@@
+Words left out of the training (NB Uttale, whole lemmas, `--held 20 --salt "nb-test|"`), scored once; the trees here were trained without
+them. They come from the same dictionary as the training words, so they measure unseen words, not agreement with an independent source.
+
+| set | n | polyg2p | espeak-ng 1.52 `nb` |
+|---|---|---|---|
+| left-out words, a quarter of the split | 8,300 | **91.0%** (PER 1.1%) | 40.8% (PER 8.9%) |
+| the same, with primary stress and length | 8,300 | 78.8% | not comparable (other notation) |
+
+There is no "before": the language is new. Without the files the letter rules read, not measured.
 
 ## Gaps
 
