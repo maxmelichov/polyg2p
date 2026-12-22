@@ -31,6 +31,10 @@ fn stress(letters: &[char], vowels: &[usize]) -> usize {
     if let Some(k) = vowels.iter().rposition(|&i| letters[i] == 'ё').filter(|_| !w.starts_with("радыё")) {
         return k;
     }
+    // пяці́дзесяці, васьмю́дзесяццю: the oblique tens; шасцю́
+    if nv == 5 && (w.ends_with("дзесяці") || w.ends_with("дзесяццю")) || w == "шасцю" {
+        return 1;
+    }
     // о is written only where it is stressed; compounds and what is said of the first part (што-, фота-) keep theirs
     let mut o = (0..nv).filter(|&k| letters[vowels[k]] == 'о');
     if let (Some(k), None) = (o.next(), o.next()) {
