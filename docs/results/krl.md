@@ -12,3 +12,6 @@ Gold: WikiPron `krl_latn_broad`; no language fold. espeak-ng has no Karelian voi
 | test (one look) | 120 | polyg2p | 94.2% | 1.5% | 94.2% | 1.5% |
 
 Known gaps: softness before `e` varies in the gold (kate, anteliekaš hard; ne, lehmä soft); the file always writes it soft.
+
+The header key `apostrophe = ʹ` (a word-final ’ or ' softens the consonant) was added after the test look; the word list has no such
+word and the test was not scored again.

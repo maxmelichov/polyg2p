@@ -7,6 +7,7 @@ script = Cyrl
 gold = yrk_cyrl_narrow
 decimal = запятой
 minus = минус
+apostrophe = ʼ
 
 [classes]
 v = а е ё и о у ы э ю я

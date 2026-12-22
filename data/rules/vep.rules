@@ -4,6 +4,7 @@
 name = Veps
 script = Latn
 status = unmeasured
+apostrophe = ʹ
 minus = minus
 
 [classes]
@@ -84,14 +85,6 @@ z > z
 z > zʲ / _{s}
 ž > ʒ
 ʹ > 0
-
-// a final ’ or ' is taken for a closing quote by the tokenizer; frequent words that end in a soft consonant
-[words]
-üks ˈyksʲ
-kaks kˈɑksʲ
-nell nʲˈelʲː
-kuz kˈuzʲ
-kel kʲˈelʲ
 
 [stress]
 initial

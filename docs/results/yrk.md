@@ -13,4 +13,6 @@ long и у; `tools/collapse_yrk.py` folds these two contrasts, the broad score d
 | test (one look) | 72 | polyg2p | 68.1% | 7.2% | 93.1% | 1.3% |
 
 Known gaps: the reduced vowel and long и у (a dictionary would be needed; Salminen's morphological dictionary marks them),
-э between [ɤ] and [æ]. The apostrophe ’ at the end of a word is taken as a closing quote; use ʼ or ˮ.
+э between [ɤ] and [æ]. The header key
+`apostrophe = ʼ` (a word-final ’ is the glottal stop, not a closing quote) was added after the test look; the test was not scored
+again.
