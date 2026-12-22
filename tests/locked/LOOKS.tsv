@@ -30,3 +30,4 @@
 2026-12-22	izh_latn_broad words sha256%5==0	cadafe242b96c33b35ed4048f7baa9df90d7eec51948a7633d1c4328268b1908	-	-	rule file izh: polyg2p broad acc 94.7% PER 1.1%; polyg2p lang acc 95.7% PER 1.0% (n 1566)
 2026-12-22	vot_latn_narrow words sha256%5==0	0b10f2d59e74e552d1be0d654a22bd2ebea34c11c69e05d42f35d6c3fc6e5e42	-	-	rule file vot: polyg2p broad acc 94.8% PER 1.1%; polyg2p lang acc 94.8% PER 1.1% (n 555)
 2026-12-22	liv_latn_broad words sha256%5==0	412e1e27622db679c9497e8049ed100b65fdefc8d51b074dc697174c5dbb69e5	-	-	rule file liv: polyg2p broad acc 83.7% PER 3.4%; polyg2p lang acc 85.2% PER 3.1% (n 522)
+2026-12-22	krl_latn_broad words sha256%5==0	eac2d8b1942e05358f86c950432518adf4a3bc5306ba681b367f328ac17e3c71	-	-	rule file krl: polyg2p broad acc 94.2% PER 1.5%; polyg2p lang acc 94.2% PER 1.5% (n 120)
