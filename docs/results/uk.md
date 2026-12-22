@@ -156,7 +156,7 @@ and reads numbers wrongly (1000000 → "один тисяча").
 - Homographs of the same grammar (за́мок/замо́к) take the more frequent reading: the context model sees only case and number.
 - Secondary stress in compounds is not marked (espeak marks some, e.g. її
   `jˌiːjˈiː`).
-- Numbers: case and gender follow the sentence since 2026-12-22 (`src/slavic_num.rs`, docs/results/slavic-numbers.md).
+- Numbers: case and gender follow the sentence since 2026-12-22 (`src/slavic_num.rs`, last section).
 - Semi-palatalization of labials/velars before і is not written (espeak does
   not write it either).
 

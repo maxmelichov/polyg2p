@@ -40,7 +40,7 @@ def feats(word, ctx, st, codes, mask):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("tsv"); ap.add_argument("rows"); ap.add_argument("out")
-    ap.add_argument("--epochs", type=int, default=6); ap.add_argument("--bits", type=int, default=17)
+    ap.add_argument("--epochs", type=int, default=6); ap.add_argument("--bits", type=int, default=16)
     ap.add_argument("--l2", type=float, default=2e-6); ap.add_argument("--lr", type=float, default=0.15)
     a = ap.parse_args()
     amb = {}
