@@ -1,0 +1,94 @@
+// Ye'kwana (Ye'kuana, Makiritare) in the Venezuelan standard spelling: ö = [ə], ü = [ɨ], j = /h/, y = [j], d = [ɾ] between
+// vowels, dh = [ð], ' = glottal stop; ä is read as [ə] (Brazil and Amazonas, where ö then stands for [ɨ]: not covered).
+// /h/ is [hʷ] at the start of a word, after o u w and after a glottal stop, [ç] after i and y. y is [ɟ] at the start and after ʼ, w is
+// [β v] before o and i.
+// Short vowels are lengthened in every second open syllable of a run of open syllables from the left, never the last
+// syllable and not in words of two syllables: ejema [eheːma]. The high pitch falls on the last syllable but one (stress mark).
+// Sources: Wikipedia "Yeꞌkuana language" (after Cáceres, Grammaire fonctionnelle-typologique du ye'kwana, 2011).
+// No [num]: no checked list of number words.
+name = Ye'kwana
+alias = yekuana makiritare
+script = Latn
+gold = mch_latn_narrow
+apostrophe = ʼ
+
+[classes]
+// weak short vowels (first member of a foot) until the length is placed
+S = a e i o u ə ɨ
+W = ḁ e̥ i̥ o̥ u̥ ə̥ ɨ̥
+H = a e i o u ə ɨ aː eː iː oː uː əː ɨː
+V = a e i o u ə ɨ ḁ e̥ i̥ o̥ u̥ ə̥ ɨ̥ aː eː iː oː uː əː ɨː
+C = p t t͡ʃ k kʷ ʔ s ʃ h hʷ ç ð ɾ ɾʷ v d w β j ɟ m m̥ n ɲ ŋ b ɡ l
+O = o u oː uː o̥ u̥ w
+
+[pre]
+[ꞌʔ] > ʼ
+ä > ö
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+ö > ə
+ü > ɨ
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+öö > əː
+üü > ɨː
+i > j / [aeouöü]_
+u > w / [aeoöü]_
+ch > t͡ʃ
+d > ɾ
+dh > ð
+dd > dd
+j > h
+jh > h
+k > k
+kw > kʷ
+m > m
+n > n
+ñ > ɲ
+nh > ɲ
+p > p
+s > s
+sh > ʃ
+ssh > ʃʃ
+t > t
+w > w
+y > j
+ʼ > ʔ
+- > 0
+// loans
+b > b
+c > k
+f > f
+g > ɡ
+l > l
+r > ɾ
+v > β
+x > ʃ
+z > s
+
+[post]
+ɾ > d / #_ | ʔ_ | n_
+j > ɟ / #_{V} | ʔ_{V}
+ɾ > ɾʷ / w_
+n > ŋ / _k | _kʷ | _w | _ʔ | #_k | _#
+ŋʔ > ŋŋ
+h > ç / [ij]_ | [ij]ʔ_ | iː_
+mh > mm̥
+h > hʷ / #_ | {O}_ | ʔ_
+w > β / _o | _oː
+w > v / _i | _iː
+// iambic length
+{S} >> {W} / #{C}*_{C}{V} | {H}{C}*_{C}{V}
+{S} > {S}ː / {W}{C}*_{C}{V}
+{W} > {S}
+
+[stress]
+penult
