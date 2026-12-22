@@ -191,7 +191,9 @@ impl Japanese {
         njd.set_pronunciation();
         njd.set_iu_pronunciation();
         njd.set_digit();
+        njd.fix_readings();
         njd.set_accent_phrase();
+        njd.join_accent_phrases();
         njd.set_accent_type();
         njd
     }

@@ -14,8 +14,11 @@ sy, hiatus glides ija/uwa, n before palatal affricates, stress).
 
 | set | polyg2p word acc | polyg2p PER | espeak word acc | espeak PER |
 |---|---|---|---|---|
-| top 20k frequent words found in the gold, frequency-weighted (8 250 words) | **99.6%** | **0.6%** | 88.4% | 2.8% |
-| all lower-case gold words, uniform weights (16 506 words) | **90.9%** | **1.5%** | 80.0% | 3.1% |
+| top 20k frequent words found in the gold, frequency-weighted (8 250 words) | **99.6%** | **0.5%** | 88.4% | 2.8% |
+| every gold word (`--all`), uniform weights | **91.6%** | **1.5%** | 78.8% | |
+
+2026-12-22: `--all` 90.6% -> 91.6% (273 words gained, 82 lost) by reading `e` as taling in learned words, recognised by their
+ending (`reduksi`, `turbulensi`, `degenerasi`, `stasioner`); `er` before a vowel stays schwa (`koperasi`). Development scores.
 
 The e-table was derived from the same gold (aggregate statistics: for each
 written `e` of each word, schwa or not, grouped by stem), so the numbers
@@ -70,6 +73,10 @@ is right about three times out of four.
   PBB) and vowel-less tokens (`tv`); ~45 written abbreviations expanded
   (yg, dgn, dll, dsb, tsb, tdk, krn, spt, jl, rp, km, kg, cm, bpk, no, …).
 
+- **Text pass** (shared with Malay): `Rp 2,5 juta` dua koma lima juta rupiah, `US$100`, `buku2` buku-buku, `5-10` sampai, `1/2`
+  setengah, `25°C`, `Perang Dunia II`, `Dr.` / `dr.`, and respellings of about 25 foreign names (`facebook` fesbuk). Unit tests
+  only; not measured on running text.
+
 ## Where espeak is wrong and we differ on purpose
 
 - espeak guesses `e` with its own heuristics and gets the frequent words
@@ -97,7 +104,5 @@ is right about three times out of four.
   is not modelled; the gold lists both forms for some words.
 - English loanwords (`real`, `break`, `sound`, `dealer`) are read with
   Indonesian letter values, like espeak.
-- `Rp 5.000` is read `rupiah lima ribu` (the symbol first): making `Rp`
-  a currency prefix needs a change in `num.rs`/`lib.rs`.
 - Stress on `-nya`/`-lah` forms follows the whole word (`rumˈahɲa`), as
   espeak does; some speakers keep the stem stress.

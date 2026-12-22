@@ -1,6 +1,7 @@
 # Vietnamese (`vi`)
 
-Rules only (`src/vi.rs`), Northern (Hanoi) standard. A written syllable is parsed into initial +
+Rules only (`src/vi.rs`). `vi` is the Northern (Hanoi) standard; `vi-vn-x-south` (also `vi-sgn`, `vi-south`) is Saigon and
+`vi-vn-x-central` (also `vi-hue`, `vi-central`) is Hue, with the same tone digits and symbols. A written syllable is parsed into initial +
 nucleus + final + tone; there is no lexicon. Notation is espeak-ng's `vi` voice: tones as digits and
 `ɜ` right after the nucleus (ngang `1`, or `7` on the last stressed syllable of a clause; huyền `2`, sắc `ɜ`, hỏi `4`, ngã `5`, nặng `6`), `y` for ư,
 `e-` for `a` before `ch nh`, `t̪` for `t`, the 40 function syllables espeak leaves unstressed take `ˌ` (their level tone is always `1`).
@@ -17,17 +18,40 @@ dropped) and folds c/k, ɓ/b, ɨ/y, tʰ vs t̪.
 
 | set | polyg2p word acc | PER | espeak word acc | PER |
 |---|---|---|---|---|
-| top 20k frequent words found in the gold (4 207, frequency-weighted) | **99.3%** | 2.1% | 74.5% | 6.5% |
-| lower-case gold entries, multi-syllable (25 261, uniform) | **97.2%** | 0.8% | 57.0% | 6.6% |
-| every gold entry, with acronyms and names (27 496, uniform) | 96.7% | 1.1% | 55.2% | 7.2% |
+| top 20k frequent words found in the gold (4 207, frequency-weighted) | **99.9%** | 0.5% | 74.5% | 6.5% |
+| every gold entry without a space (`--all`, 5 954, uniform) | **96.6%** | 2.2% | 72.7% | |
 
-Most remaining errors are not Vietnamese syllables: loan words and chemistry terms the gold reads
-with its own habits (`adrenalin`, `axit`, `alpha`), where `ph th` and unmarked tones differ.
+2026-12-22; before that date 99.4% and 92.3%. The gain is loanwords, which are now cut into Vietnamese syllables with
+tones, and `ưu ươu` read `iw iəw` as in Hanoi (espeak and the gold agree for `ưu`).
+
+## Saigon and Hue
+
+Gold: WikiPron `vie_latn_saigon_narrow.tsv` and `vie_latn_hue_narrow.tsv` (CC BY-SA, evaluation only), split by
+sha256(word) % 5, bucket 0 = test. `tools/collapse_vi_region.py` compares tones and broad phones and folds espeak's own
+spellings of the same sounds. The aggregate table of rime correspondences that the rules were written from was counted
+over the whole file, test words included; single errors were read on the dev part only.
+
+| set | n | polyg2p | espeak |
+|---|---|---|---|
+| Saigon dev | 21 860 | **99.1%** | 58.5% |
+| Hue dev | 21 860 | **99.0%** | 66.5% |
+| Saigon **test** | 5 638 | **98.8%** | 58.5% |
+| Hue **test** | 5 638 | **98.8%** | 66.5% |
+What differs from Hanoi: `tr` ʈ, `ch` c, `r` ɹ (Saigon) ʐ (Hue), `d gi` j, `v` j in Saigon; final `n t` are ŋ k except after
+i ê; `anh ach` an at̪ (Hue anh ɛɲ), `inh ich` yn yt̪; `ông ong` əwŋ awŋ; `hỏi` and `ngã` are one tone (4); `hoa` waː and
+`quốc` wək in Saigon. The gold is Wiktionary's rule module, so agreement shows the same system, not a speaker.
 
 ## Known gaps
 
 * No tone sandhi and no sentence-level reduction beyond the 40 function syllables.
-* A token that is not a legal syllable (foreign word, name) is read letter by letter by a fallback
-  (`ˈ` + letters), tone 7 unmarked; it is right only for simple loans.
+* Loanwords and names follow general rules (a stop closes a syllable with sắc, l closes as n, r before a consonant is
+  silent) and a list of about 80 respellings (`facebook` phây búc); other English names are read by their letters.
+* Acronyms are spelled except for the list in `src/norm.rs`; the gold expands many of them.
 * The gold's Hanoi allophones (`w ŋ͡m`, `k͡p`, palatal glides) are not written, as in espeak.
-* Southern and Hue readings are not supported (the file is the Hanoi one).
+* Numbers in the regional variants use the Northern words (`nghìn`, `mốt`), not Southern `ngàn`.
+
+## Text pass (2026-12-22)
+
+`8h30` and `15:30` (giờ), `12/3/2024` and `25/12` (tháng, năm), `1/2` (phần), `5-10` (đến), `tháng 4` / `thứ 4` (tư), phone
+numbers digit by digit, Roman numerals after `thế kỷ` and similar words. Checked by unit tests; no public labelled set
+with a usable licence was found, so its accuracy on running text is not measured.

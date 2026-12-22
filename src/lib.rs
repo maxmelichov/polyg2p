@@ -207,6 +207,10 @@ pub enum Lang {
     My,
     /// Khmer (`km.rs`)
     Km,
+    /// Vietnamese, Saigon standard (espeak's vi-vn-x-south)
+    ViSouth,
+    /// Vietnamese, Hue (espeak's vi-vn-x-central)
+    ViCentral,
     Ko,
     /// Latin American Spanish (espeak's es-419): seseo, yeísmo
     EsLa,
@@ -353,6 +357,8 @@ impl Lang {
             "lo" | "lao" | "lo-la" => Some(Lang::Lo),
             "my" | "mya" | "bur" => Some(Lang::My),
             "km" | "khm" => Some(Lang::Km),
+            "vi-vn-x-south" | "vi-sgn" | "vi-south" => Some(Lang::ViSouth),
+            "vi-vn-x-central" | "vi-hue" | "vi-central" => Some(Lang::ViCentral),
             "ka" | "kat" => Some(Lang::Ka),
             "hy" | "hye" => Some(Lang::Hy),
             "hyw" | "hy-arevmda" => Some(Lang::Hyw),
@@ -402,12 +408,22 @@ impl Lang {
         })
     }
 
+    /// The Vietnamese standard a regional code selects (`None` for plain `vi`, Hanoi, and other languages).
+    pub fn vi_region(self) -> Option<vi::Region> {
+        match self {
+            Lang::ViSouth => Some(vi::Region::South),
+            Lang::ViCentral => Some(vi::Region::Central),
+            _ => None,
+        }
+    }
+
     /// The engine a dialect code runs on (es-419 uses the Spanish rules).
     pub fn base(self) -> Lang {
         match self {
             Lang::EsLa => Lang::Es,
             Lang::PtPt => Lang::Pt,
             Lang::ZhTw => Lang::Zh,
+            Lang::ViSouth | Lang::ViCentral => Lang::Vi,
             l if l.accent().is_some() => Lang::En,
             l => l,
         }
@@ -429,7 +445,7 @@ impl Lang {
     }
 
     /// Every language code the crate knows, in a stable order.
-    pub const ALL: &[Lang] = &[Lang::En, Lang::EnGb, Lang::EnAu, Lang::EnNz, Lang::EnIn, Lang::EnSc, Lang::EnIe, Lang::EnCa, Lang::Es, Lang::EsLa, Lang::It, Lang::De, Lang::Ru, Lang::Fr, Lang::Pt, Lang::PtPt, Lang::Pl, Lang::Uk, Lang::Tr, Lang::Nl, Lang::Cs, Lang::El, Lang::Ro, Lang::Hu, Lang::Fi, Lang::Sv, Lang::Id, Lang::Ca, Lang::Ar, Lang::ArLev, Lang::ArLb, Lang::ArSy, Lang::ArJo, Lang::ArPs, Lang::ArPsRural, Lang::ArEg, Lang::ArSaid, Lang::ArGulf, Lang::ArNajd, Lang::ArHijz, Lang::ArBh, Lang::ArOm, Lang::ArBdw, Lang::ArIq, Lang::ArYe, Lang::ArSd, Lang::ArMa, Lang::ArDz, Lang::ArTn, Lang::ArLy, Lang::Am, Lang::Bg, Lang::Da, Lang::Nb, Lang::Et, Lang::Hr, Lang::Sr, Lang::Bs, Lang::Lt, Lang::Mk, Lang::Lv, Lang::Sk, Lang::Sl, Lang::Ti, Lang::Sw, Lang::Ha, Lang::Zu, Lang::Xh, Lang::Af, Lang::Rw, Lang::Sn, Lang::Om, Lang::Hi, Lang::Mr, Lang::Ne, Lang::Bn, Lang::Pa, Lang::Gu, Lang::Ta, Lang::Te, Lang::Kn, Lang::Ml, Lang::Si, Lang::Ko, Lang::Lb, Lang::Be, Lang::Mn, Lang::La, Lang::Eo, Lang::Ms, Lang::Tl, Lang::Sq, Lang::Az, Lang::Uz, Lang::Kk, Lang::Hy, Lang::Hyw, Lang::Ka, Lang::Vi, Lang::My, Lang::Km, Lang::Ja, Lang::Zh, Lang::ZhTw, Lang::Yue, Lang::Th, Lang::Lo];
+    pub const ALL: &[Lang] = &[Lang::En, Lang::EnGb, Lang::EnAu, Lang::EnNz, Lang::EnIn, Lang::EnSc, Lang::EnIe, Lang::EnCa, Lang::Es, Lang::EsLa, Lang::It, Lang::De, Lang::Ru, Lang::Fr, Lang::Pt, Lang::PtPt, Lang::Pl, Lang::Uk, Lang::Tr, Lang::Nl, Lang::Cs, Lang::El, Lang::Ro, Lang::Hu, Lang::Fi, Lang::Sv, Lang::Id, Lang::Ca, Lang::Ar, Lang::ArLev, Lang::ArLb, Lang::ArSy, Lang::ArJo, Lang::ArPs, Lang::ArPsRural, Lang::ArEg, Lang::ArSaid, Lang::ArGulf, Lang::ArNajd, Lang::ArHijz, Lang::ArBh, Lang::ArOm, Lang::ArBdw, Lang::ArIq, Lang::ArYe, Lang::ArSd, Lang::ArMa, Lang::ArDz, Lang::ArTn, Lang::ArLy, Lang::Am, Lang::Bg, Lang::Da, Lang::Nb, Lang::Et, Lang::Hr, Lang::Sr, Lang::Bs, Lang::Lt, Lang::Mk, Lang::Lv, Lang::Sk, Lang::Sl, Lang::Ti, Lang::Sw, Lang::Ha, Lang::Zu, Lang::Xh, Lang::Af, Lang::Rw, Lang::Sn, Lang::Om, Lang::Hi, Lang::Mr, Lang::Ne, Lang::Bn, Lang::Pa, Lang::Gu, Lang::Ta, Lang::Te, Lang::Kn, Lang::Ml, Lang::Si, Lang::Ko, Lang::Lb, Lang::Be, Lang::Mn, Lang::La, Lang::Eo, Lang::Ms, Lang::Tl, Lang::Sq, Lang::Az, Lang::Uz, Lang::Kk, Lang::Hy, Lang::Hyw, Lang::Ka, Lang::Vi, Lang::ViSouth, Lang::ViCentral, Lang::My, Lang::Km, Lang::Ja, Lang::Zh, Lang::ZhTw, Lang::Yue, Lang::Th, Lang::Lo];
 
     pub fn code(self) -> &'static str {
         match self {
@@ -535,6 +551,8 @@ impl Lang {
             Lang::Lo => "lo",
             Lang::My => "my",
             Lang::Km => "km",
+            Lang::ViSouth => "vi-vn-x-south",
+            Lang::ViCentral => "vi-vn-x-central",
             Lang::Ko => "ko",
             Lang::Ja => "ja",
             Lang::Zh => "zh",
@@ -662,7 +680,7 @@ impl Lang {
             Lang::Kk => kk::IMPLEMENTED,
             Lang::Hy | Lang::Hyw => hy::IMPLEMENTED,
             Lang::Ka => ka::IMPLEMENTED,
-            Lang::Vi => vi::IMPLEMENTED,
+            Lang::Vi | Lang::ViSouth | Lang::ViCentral => vi::IMPLEMENTED,
             Lang::Th => th::IMPLEMENTED,
             Lang::Lo => lo::IMPLEMENTED,
             Lang::My => my::IMPLEMENTED,
@@ -996,7 +1014,11 @@ impl G2p {
             return parts.join(" ");
         }
         let plain = || self.phonemize_plain(text, lang.base(), lang.accent());
-        let out = if lang == Lang::PtPt { pt::european(plain) } else { plain() };
+        let out = match lang.vi_region() {
+            Some(r) => return vi::with_region(r, plain),
+            None if lang == Lang::PtPt => pt::european(plain),
+            None => plain(),
+        };
         match lang {
             Lang::EsLa => es::latin_american(&out),
             _ => out,
@@ -1129,7 +1151,11 @@ impl G2p {
         let typed = lang.rule_file().map(|e| e.rules().retype(text));
         let text = typed.as_deref().unwrap_or(text);
         let outs = || self.plain_outs(text, lang.base(), lang.accent());
-        (if lang == Lang::PtPt { pt::european(outs) } else { outs() })
+        (match lang.vi_region() {
+            Some(r) => vi::with_region(r, outs),
+            None if lang == Lang::PtPt => pt::european(outs),
+            None => outs(),
+        })
             .into_iter()
             .filter(|o| !o.src.is_empty())
             .map(|o| (o.src, fold::fold(o.ph.trim_start_matches('\u{0}'))))
@@ -1252,7 +1278,7 @@ impl G2p {
             Lang::Kk => kk::join(&mut outs),
             Lang::Hy | Lang::Hyw => hy::join(&mut outs),
             Lang::Ka => ka::join(&mut outs),
-            Lang::Vi => vi::join(&mut outs),
+            Lang::Vi | Lang::ViSouth | Lang::ViCentral => vi::join(&mut outs),
             Lang::Th => th::join(&mut outs),
             Lang::Lo => lo::join(&mut outs),
             Lang::My => my::join(&mut outs),
@@ -1720,7 +1746,7 @@ impl G2p {
                 Lang::Hy => hy::word(&lw),
                 Lang::Hyw => hy::word_western(&lw),
                 Lang::Ka => ka::word(&lw),
-                Lang::Vi => vi::word(&lw),
+                Lang::Vi | Lang::ViSouth | Lang::ViCentral => vi::word(&lw),
                 Lang::Th => th::word(&lw),
                 Lang::Lo => lo::word(&lw),
                 Lang::My => my::word(&lw),
