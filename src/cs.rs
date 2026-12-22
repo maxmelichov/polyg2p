@@ -9,7 +9,7 @@
 //! as espeak does) and voices word-final obstruents before a voiced one.
 //!
 //! Notation follows espeak's `cs` voice: `h` for the voiced glottal
-//! fricative (Wiktionary writes ɦ), `x` for ch, `r̝`/`r̝̥` for ř (voiceless mark U+0325; espeak writes U+030A, which is outside the BlueTTS vocabulary), `oʊ aʊ eʊ`
+//! fricative (Wiktionary writes ɦ), `x` for ch, `r̝`/`r̝̥` for ř (voiceless mark U+0325; espeak writes U+030A, which is outside the espeak phoneme vocabulary), `oʊ aʊ eʊ`
 //! for the diphthongs, `eɪ` for ej, `ts tʃ` for c č (folded to ligatures at
 //! the end by `fold.rs`), `r̩ l̩ m̩` for syllabic consonants.
 

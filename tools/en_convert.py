@@ -1,4 +1,4 @@
-"""CMUdict ARPAbet -> espeak en-us notation (as seen after BlueTTS normalize_text).
+"""CMUdict ARPAbet -> espeak en-us notation (ligatures folded).
 
 The pronunciation comes from CMUdict (BSD); only the symbol conventions follow espeak.
 """
@@ -230,7 +230,7 @@ _FOLD = [(re.compile(r"ts(?=[^\w]|$)"), "ʦ"), (re.compile(r"dz"), "ʣ")]
 
 
 def fold(s):
-    """Same ligature folding BlueTTS's normalize_text applies to espeak output."""
+    """The ligature folding that src/fold.rs applies."""
     for pat, rep in _FOLD:
         s = pat.sub(rep, s)
     return s
