@@ -30,3 +30,4 @@
 2026-12-22	kmr_latn_broad words sha256%5==0	6c1e293d2b38ac7adfbf006402acf121d42869fb49f1594cf1ce8b15aa506f36	-	-	rule file ku: polyg2p broad acc 94.2% PER 1.3%; polyg2p lang acc 96.5% PER 0.7%; espeak broad acc 8.9% PER 31.9%; espeak lang acc 9.6% PER 30.7% (n 428)
 2026-12-22	ckb_arab_broad words sha256%5==0	d0baaadbfb0a40be473f04d3094e340d73d62d4608c0947f43eeb202b73bff8b	-	-	rule file ckb: polyg2p broad acc 66.2% PER 9.8%; polyg2p lang acc 84.8% PER 3.9% (n 198)
 2026-12-22	/Users/maxm/.cache/polyg2p-wt/bench/iranian/ckb/gold_ipa.tsv words sha256%5==0	144cdcacd8213f601b0e6ebad9ded29bfb0e5b6ad23b10a066fe2a8998e78564	-	-	rule file ckb: polyg2p broad acc 91.1% PER 1.3%; polyg2p lang acc 94.4% PER 0.8% (n 1646)
+2026-12-22	zza_latn_narrow words sha256%5==0	8859331d4cb20a646cca3aa866a49eef245a62984149915b010f9d4044eb8b91	-	-	rule file zza: polyg2p broad acc 47.7% PER 19.5%; polyg2p lang acc 86.4% PER 4.6% (n 44)
