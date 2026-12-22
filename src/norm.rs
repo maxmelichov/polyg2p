@@ -2107,9 +2107,12 @@ pub fn prenormalize(text: &str, lang: Lang) -> Option<String> {
     if lang == Lang::Ko {
         return Some(crate::ko::prenormalize(text));
     }
-    let mut cur: Option<String> = None;
+    let mut cur: Option<String> = match lang {
+        Lang::Id | Lang::Ms => crate::id::prenormalize(text, lang == Lang::Ms),
+        _ => None,
+    };
     if abbrev_pass_lang(lang) {
-        cur = expand_abbrevs(text, lang);
+        cur = expand_abbrevs(cur.as_deref().unwrap_or(text), lang).or(cur);
     }
     if let Some(t) = bare_pass(cur.as_deref().unwrap_or(text), lang) {
         cur = Some(t);

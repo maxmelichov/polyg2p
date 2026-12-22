@@ -51,6 +51,184 @@ const ABBREV: &[(&str, &str)] = &[
     ("hr", "hari"), ("mnt", "menit"), ("dtk", "detik"), ("kec", "kecamatan"), ("kab", "kabupaten"), ("prov", "provinsi"),
 ];
 
+/// Foreign names and words of everyday text, respelled the way they are said.
+const NAMES: &[(&str, &str)] = &[
+    ("android", "andrid"), ("apple", "apel"), ("celsius", "selsius"), ("chat", "cet"), ("facebook", "fesbuk"), ("game", "gem"), ("gmail", "jimel"), ("google", "gugel"),
+    ("iphone", "aifon"), ("laptop", "leptop"), ("like", "laik"), ("live", "laif"), ("microsoft", "maikrosof"), ("mobile", "mobail"), ("offline", "oflain"),
+    ("online", "onlain"), ("software", "sofwer"), ("tiktok", "tiktok"), ("twitter", "twiter"), ("website", "websait"), ("whatsapp", "wotsap"),
+    ("wifi", "waifai"), ("windows", "windos"), ("youtube", "yutub"),
+];
+
+/// Text pass for Indonesian and (`ms`) Malay: money with its unit after the amount, dates, times, ranges, fractions, phone
+/// numbers, degrees, titles, Roman numerals and `buku2`.
+pub fn prenormalize(text: &str, ms: bool) -> Option<String> {
+    let c: Vec<char> = text.chars().collect();
+    if !c.iter().any(|x| x.is_ascii_digit() || matches!(x, '.' | 'I' | 'V' | 'X')) {
+        return None;
+    }
+    let at = |k: usize| c.get(k).copied().unwrap_or(' ');
+    let dig = |k: usize| at(k).is_ascii_digit();
+    let end = |mut k: usize| {
+        while dig(k) {
+            k += 1;
+        }
+        k
+    };
+    // a number with its separators: 1.250.000,50
+    let number = |k: usize| {
+        let mut e = end(k);
+        while matches!(at(e), '.' | ',') && dig(e + 1) {
+            e = end(e + 1);
+        }
+        e
+    };
+    let num = |a: usize, b: usize| c[a..b].iter().collect::<String>().parse::<u32>().unwrap_or(u32::MAX);
+    let starts = |k: usize, w: &str| w.chars().enumerate().all(|(i, x)| at(k + i) == x);
+    const SCALE: [&str; 7] = ["ribu", "juta", "miliar", "milyar", "triliun", "bilion", "trilion"];
+    const MONTH: [&str; 12] = ["Januari", "Februari", "Mac", "April", "Mei", "Jun", "Julai", "Ogos", "September", "Oktober", "November", "Disember"];
+    let mut out = String::with_capacity(text.len() + 16);
+    let mut i = 0;
+    while i < c.len() {
+        let prev = if i > 0 { c[i - 1] } else { ' ' };
+        if prev.is_alphanumeric() {
+            // buku2, anak2nya: the word said twice
+            if !ms && c[i] == '2' && prev.is_lowercase() && !dig(i + 1) {
+                let w: String = out.chars().rev().take_while(|x| x.is_alphabetic()).collect::<Vec<_>>().into_iter().rev().collect();
+                if w.chars().count() >= 3 {
+                    out.push('-');
+                    out.push_str(&w.to_lowercase());
+                    i += 1;
+                    continue;
+                }
+            }
+            out.push(c[i]);
+            i += 1;
+            continue;
+        }
+        let before = out.trim_end().rsplit(|x: char| !x.is_alphabetic()).next().unwrap_or("").to_lowercase();
+        // money
+        let unit = [("US$", "dolar Amerika"), ("Rp", "rupiah"), ("RM", "ringgit")].iter().find(|(u, _)| starts(i, u));
+        if let Some(&(u, name)) = unit {
+            let mut k = i + u.chars().count();
+            if at(k) == '.' {
+                k += 1;
+            }
+            if at(k) == ' ' {
+                k += 1;
+            }
+            if dig(k) {
+                let e = number(k);
+                let amount: String = c[k..e].iter().collect();
+                let scale = SCALE.iter().find(|w| at(e) == ' ' && starts(e + 1, w) && !at(e + 1 + w.len()).is_alphanumeric());
+                if let Some(w) = scale {
+                    out.push_str(&format!("{amount} {w} {name}"));
+                    i = e + 1 + w.len();
+                    continue;
+                }
+                // RM15.50: ringgit and sen
+                if ms && e - k > 3 && at(e - 3) == '.' && num(e - 2, e) > 0 {
+                    out.push_str(&format!("{} {name} {} sen", c[k..e - 3].iter().collect::<String>(), num(e - 2, e)));
+                } else if ms && e - k > 3 && at(e - 3) == '.' {
+                    out.push_str(&format!("{} {name}", c[k..e - 3].iter().collect::<String>()));
+                } else {
+                    out.push_str(&format!("{amount} {name}"));
+                }
+                i = e;
+                continue;
+            }
+        }
+        if dig(i) {
+            let j = end(i);
+            let n = num(i, j);
+            if ms {
+                // 012-3456789
+                if c[i] == '0' && (2..=3).contains(&(j - i)) && at(j) == '-' && end(j + 1) - j > 6 {
+                    let e = end(j + 1);
+                    out.push_str(&c[i..e].iter().filter(|x| x.is_ascii_digit()).map(|x| x.to_string()).collect::<Vec<_>>().join(" "));
+                    i = e;
+                    continue;
+                }
+                // 31/8/1957
+                if matches!(at(j), '/' | '-' | '.') && dig(j + 1) && (1..=31).contains(&n) {
+                    let e = end(j + 1);
+                    let m = num(j + 1, e);
+                    if at(e) == at(j) && dig(e + 1) && (1..=12).contains(&m) && end(e + 1) == e + 5 {
+                        out.push_str(&format!("{n} {} {}", MONTH[m as usize - 1], num(e + 1, e + 5)));
+                        i = e + 5;
+                        continue;
+                    }
+                }
+                // pukul 10.30, 10.00
+                if matches!(at(j), '.' | ':') && end(j + 1) == j + 3 && n <= 24 && num(j + 1, j + 3) < 60 && (at(j) == ':' || before == "pukul" || before == "jam") {
+                    let m = num(j + 1, j + 3);
+                    out.push_str(&if m == 0 { n.to_string() } else { format!("{n} {m}") });
+                    i = j + 3;
+                    continue;
+                }
+            }
+            // 1/2, 3/4
+            if at(j) == '/' && dig(j + 1) {
+                let e = end(j + 1);
+                let m = num(j + 1, e);
+                let named = matches!(before.as_str(), "tanggal" | "tgl" | "nomor" | "no" | "jalan" | "jl" | "jln" | "tarikh" | "nombor" | "bil" | "rt" | "blok");
+                if at(e) != '/' && !at(e).is_alphanumeric() && n < m && (2..=10).contains(&m) && !named {
+                    out.push_str(&if (n, m) == (1, 2) { "setengah".to_string() } else { format!("{n} per {m}") });
+                    i = e;
+                    continue;
+                }
+            }
+            // 5-10 orang
+            if matches!(at(j), '-' | '–') && dig(j + 1) && prev != '-' {
+                let e = end(j + 1);
+                if n < num(j + 1, e) && !matches!(at(e), '-' | '–' | '/' | '.' | ',' | ':') && !(j - i == 4 && e - j == 5) {
+                    out.push_str(&format!("{n} {} {}", if ms { "hingga" } else { "sampai" }, num(j + 1, e)));
+                    i = e;
+                    continue;
+                }
+            }
+            let e = number(i);
+            out.extend(&c[i..e]);
+            i = e;
+            if at(i) == '°' && matches!(at(i + 1), 'C' | 'F') && !at(i + 2).is_alphabetic() {
+                out.push_str(if ms { " darjah " } else { " derajat " });
+                out.push_str(if at(i + 1) == 'C' { "Celsius" } else { "Fahrenheit" });
+                i += 2;
+            } else if starts(i, " x ") && dig(i + 3) {
+                out.push_str(" kali ");
+                i += 3;
+            }
+            continue;
+        }
+        // Dr. Sutomo, dr. Sutomo, En. Ali
+        let title = [("Dr.", if ms { "Doktor" } else { "doktor" }), ("dr.", "dokter"), ("En.", "Encik"), ("Pn.", "Puan")]
+            .iter()
+            .position(|(t, _)| starts(i, t) && at(i + 3) == ' ' && at(i + 4).is_uppercase());
+        if let Some(k) = title.filter(|&k| if ms { k != 1 } else { k < 2 }) {
+            out.push_str(["doktor", "dokter", "Encik", "Puan"][k]);
+            i += 3;
+            continue;
+        }
+        // Perang Dunia II, abad XIX, ke-IV
+        if matches!(c[i], 'I' | 'V' | 'X') {
+            let mut j = i;
+            while matches!(at(j), 'I' | 'V' | 'X') {
+                j += 1;
+            }
+            let context = matches!(before.as_str(), "dunia" | "abad" | "bab" | "jilid" | "ke" | "kelas" | "bagian" | "bahagian" | "pasal" | "tahap" | "seri" | "babak" | "semester" | "triwulan");
+            if context && !at(j).is_alphanumeric() {
+                if let Some(n) = crate::vi::roman(&c[i..j].iter().collect::<String>()) {
+                    out.push_str(&n.to_string());
+                    i = j;
+                    continue;
+                }
+            }
+        }
+        out.push(c[i]);
+        i += 1;
+    }
+    (out != text).then_some(out)
+}
+
 /// Stems whose `e` readings the rules get wrong: one letter per written `e`
 /// of the key, `ə` or `e`. Sorted for binary search. Keys are what is left
 /// after stripping `-nya`, one suffix (`-kan -an -i`) and the derivational
@@ -137,7 +315,7 @@ const E_TABLE: &[(&str, &str)] = &[
     ("reserve", "əeə"), ("reses", "ee"), ("residen", "ee"), ("residu", "e"), ("resimen", "ee"), ("resistens", "ee"),
     ("resmi", "ə"), ("resume", "ee"), ("reta", "e"), ("retail", "e"), ("retina", "e"), ("retorika", "e"),
     ("revolusioner", "ee"), ("rezek", "əə"), ("rezeki", "əə"), ("ribet", "ə"), ("sampel", "ə"), ("sebelas", "əə"),
-    ("segel", "eə"), ("sekjen", "eə"), ("sekte", "eə"), ("sela", "e"), ("selandia", "e"), ("semak", "e"),
+    ("segel", "eə"), ("sekjen", "eə"), ("sekte", "eə"), ("sela", "e"), ("selandia", "e"), ("selsius", "e"), ("semak", "e"),
     ("semarang", "ə"), ("semest", "əə"), ("sempet", "əə"), ("sendok", "e"), ("senegal", "ee"), ("sensas", "e"),
     ("sense", "ee"), ("sensei", "ee"), ("sensus", "e"), ("senter", "eə"), ("sentra", "e"), ("sentral", "e"),
     ("september", "eeə"), ("sera", "e"), ("serah", "e"), ("serak", "e"), ("serbia", "e"), ("seri", "e"),
@@ -186,6 +364,11 @@ fn ascii_letters(w: &str) -> Vec<u8> {
 
 /// Phonemize one lower-case word (no context).
 pub fn word(w: &str) -> String {
+    if let Some((_, r)) = NAMES.iter().find(|(k, _)| *k == w) {
+        if r != &w {
+            return word(r);
+        }
+    }
     // hyphenated compounds and reduplications: each part on its own
     if w.contains('-') && w.chars().any(|c| c.is_alphabetic()) {
         let parts: Vec<String> = w.split('-').map(word).filter(|p| !p.is_empty()).collect();
@@ -307,7 +490,7 @@ fn peel_prefix(w: &[u8]) -> Option<usize> {
             _ => true,
         };
         if !ok {
-            return None;
+            continue;
         }
         if nv(rest) < 2 {
             return None;
@@ -346,6 +529,30 @@ fn native_pair(a: u8, b: u8) -> bool {
     )
 }
 
+/// A learned European word by its ending (reduksi, turbulensi, hipotesis, imperialisme, sentrifugal, stasioner).
+fn learned(s: &[u8]) -> bool {
+    if s == b"seketika" {
+        return false;
+    }
+    let end = |l: &[&str]| l.iter().any(|x| s.ends_with(x.as_bytes()));
+    match nv(s) {
+        0 | 1 => false,
+        2 => end(&["nsi", "ksi", "psi", "tis", "nsor", "ktor", "ntor", "ktif", "nsif"]),
+        _ => {
+            end(&[
+                "ensi", "ansi", "ksi", "psi", "usi", "isme", "itas", "esis", "osis", "itis", "etis", "etika", "logi", "grafi", "emia", "omi", "ium", "tor", "sor", "oid", "gen", "ensia",
+            ]) || nv(s) >= 4 && end(&["si", "is", "ik", "ika", "al", "if", "um"])
+                || dutch_er(s)
+        }
+    }
+}
+
+/// -er from Dutch -air and -eer (stasioner, molekuler, militer, komplementer, biosfer), not kilometer, semester.
+fn dutch_er(s: &[u8]) -> bool {
+    let end = |l: &[&str]| l.iter().any(|x| s.ends_with(x.as_bytes()));
+    nv(s) >= 3 && end(&["ner", "ler", "iter", "nter", "mer", "sfer", "ier"]) && !end(&["meter", "nder"])
+}
+
 /// Reading of the `e` at byte index `i` of `stem` (`prefixed`: a prefix was peeled before it).
 fn stem_rule(stem: &[u8], i: usize, prefixed: bool) -> u8 {
     const SCHWA: u8 = b'@';
@@ -357,6 +564,27 @@ fn stem_rule(stem: &[u8], i: usize, prefixed: bool) -> u8 {
     let cons_len = rest.iter().take_while(|&&c| !is_vowel(c)).count();
     let cons = &rest[..cons_len];
     if total == 1 {
+        return E;
+    }
+    if learned(stem) && after > 0 {
+        // pemroduksi, mengeksploitasi: the prefix of a stem the peeling does not know
+        if i == 1 && !prefixed && [&b"pem"[..], b"peng", b"mem", b"meng"].iter().any(|p| stem.starts_with(p)) {
+            return SCHWA;
+        }
+        // er before a consonant is schwa in the Latin prefixes and after v (interupsi, hipertrofi, versi)
+        if cons.len() >= 2 && cons[0] == b'r' && i > 0 && (pre.ends_with(b"int") || pre.ends_with(b"hip") || pre.ends_with(b"sup") || pre.ends_with(b"v") && cons[1] != b's' || pre == b"p") {
+            return SCHWA;
+        }
+        // koperasi, liberal, toleransi
+        if nv(pre) > 0 && !is_vowel(pre[i - 1]) && (rest.starts_with(b"ra") || rest.starts_with(b"ro")) {
+            return SCHWA;
+        }
+        return E;
+    }
+    if total >= 3 && rest == b"ter" && pre.ends_with(b"m") {
+        return E; // termometer
+    }
+    if after == 0 && dutch_er(stem) {
         return E;
     }
     if after == 0 {
@@ -455,7 +683,11 @@ fn e_pattern(w: &[u8]) -> Vec<bool> {
         }
     }
     let base = &w[..rule_base(w)];
-    let off = *peel_all(base).last().unwrap_or(&0);
+    let mut off = *peel_all(base).last().unwrap_or(&0);
+    // sedimentasi, sekuritas, kelenteng: se- and ke- do not start a learned word that has no -an
+    if base.len() == w.len() && learned(w) && nv(w) >= 4 && (w.starts_with(b"se") || w.starts_with(b"ke")) && peel_prefix(w) == Some(2) {
+        off = 0;
+    }
     let stem = &base[off..];
     for &i in &es {
         schwa[i] = i < off || (i < base.len() && stem_rule(stem, i - off, off > 0) == b'@');
@@ -805,6 +1037,42 @@ mod tests {
             ("korban", "kˈɔrban"),
         ] {
             assert_eq!(word(w), p, "{w}");
+        }
+    }
+
+    #[test]
+    fn learned_words() {
+        for (w, p) in [
+            ("reduksi", "rɛdˈuksi"),
+            ("turbulensi", "tˌurbulˈɛnsi"),
+            ("degenerasi", "dˌɛɡɛnərˈasi"),
+            ("stasioner", "stˌasiˈonɛr"),
+            ("intervensi", "intərvˈɛnsi"),
+            ("koperasi", "kˌopərˈasi"),
+            ("mengatasi", "məŋatˈasi"),
+        ] {
+            assert_eq!(word(w), p, "{w}");
+        }
+    }
+
+    #[test]
+    fn text_pass() {
+        for (a, ms, b) in [
+            ("Rp 2,5 juta", false, "2,5 juta rupiah"),
+            ("US$100", false, "100 dolar Amerika"),
+            ("buku2 dan anak2nya", false, "buku-buku dan anak-anaknya"),
+            ("Perang Dunia II", false, "Perang Dunia 2"),
+            ("25°C", false, "25 derajat Celsius"),
+            ("1/2, 3/4", false, "setengah, 3 per 4"),
+            ("5-10 orang", false, "5 sampai 10 orang"),
+            ("Dr. Sutomo", false, "doktor Sutomo"),
+            ("tanggal 17/8/1945", false, "tanggal 17/8/1945"),
+            ("RM15.50", true, "15 ringgit 50 sen"),
+            ("31/8/1957", true, "31 Ogos 1957"),
+            ("pukul 10.30", true, "pukul 10 30"),
+            ("012-3456789", true, "0 1 2 3 4 5 6 7 8 9"),
+        ] {
+            assert_eq!(super::prenormalize(a, ms).unwrap_or(a.into()), b, "{a}");
         }
     }
 
