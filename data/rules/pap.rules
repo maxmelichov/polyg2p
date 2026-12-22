@@ -1,0 +1,185 @@
+// Papiamento/Papiamentu: the phonemic spelling of Curaçao and Bonaire (1976); Aruban c, qu, cu are read as well.
+// Sources: Goilo, Papiamento Textbook; Ortografia i lista di palabra papiamentu (FPI, 2009); Kouwenberg & Murray, Papiamentu (1994);
+// Wikipedia "Papiamento", "Papiamento orthography"; Omniglot (number words).
+// è ɛ, ò ɔ, ù ʏ, ü y; ch tʃ, dj dʒ, sh ʃ, zj ʒ; n is ŋ at the end. Stress: the penult of a word in a vowel, the last syllable of
+// a word in a consonant or diphthong, else the acute accent; unstressed -el -er are əl ər. The word tones are not written:
+// two-syllable verbs (kome) have two even beats and are given the penult.
+// No public pronunciations exist for this language: the file is unmeasured, only compared with espeak-ng.
+name = Papiamento
+alias = pap-cw pap-aw papiamentu
+status = unmeasured
+script = Latn
+decimal = koma
+minus = ménos
+
+[classes]
+V = a e i o u á é í ó ú è ò ù ü
+C = b c d f g h j k l m n ñ p q r s t v w x y z
+F = e i é í è
+A = a e o á é ó è ò
+K = x p b t d k ɡ f v s z ʃ ʒ t͡ʃ d͡ʒ m n ŋ ɲ l r h
+
+[map]
+a > a
+á > ˈa
+b > b
+c > k
+c > s / _{F}
+ch > t͡ʃ
+d > d
+dj > d͡ʒ
+e > e
+é > ˈe
+è > ɛ
+ei > ɛj
+ey > ɛj / _#
+f > f
+g > ɡ
+g > x / _{F} | {V}_#
+g > ɡ / _e[lr]#
+gu > ɡ / _{F}
+gu > ɡw / _[aoáó]
+h > h
+i > i
+i > j / _{V} | {V}_
+í > ˈi
+j > j
+k > k
+l > l
+ll > l
+m > m
+n > n
+n > ŋ / _# | _[kgcq]
+ng > ŋ / _#
+ñ > ɲ
+o > o
+ó > ˈo
+ò > ɔ
+ou > ɔw
+p > p
+q > k
+qu > k / _{F}
+qu > kw / _[aoáó]
+r > r
+rr > r
+s > s
+ss > s
+sh > ʃ
+ssh > sʃ
+ssion > ʃon / _#
+sion > ʃon / _#
+cion > ʃon / _#
+t > t
+u > u
+u > w / _{A} | [aeo]_
+ú > ˈu
+ù > ʏ
+ü > y
+v > v
+w > w
+x > ks
+y > j
+y > i / {C}_{C} | {C}_# | #_#
+z > z
+zj > ʒ
+' > 0
+
+[post]
+i > j / ʏ_
+n > m / _[bp]
+
+[stress]
+penult / _[jw]?{K}+naŋ#                           // paisnan, regionnan
+antepenult / _{*}*[aeiou]naŋ#               // plural -nan leaves the stress of the noun: muchanan
+penult / _{*}*[bdtkf]e[lr]#
+-1 / _[jw]?{K}+#
+-1 / _[jw]#
+penult
+
+[final]
+%e > %ə / ˈ{*}{*}*[bdtkf]_[lr]#
+
+[words]
+mester mestˈer
+muhé muhˈe
+unu ˈunu
+un un
+sinembargo sinembˈarɡo
+no nˈo
+kòrsou kˈɔrsɔw
+number nˈʏmbər
+aruba arˈuba
+
+[clitics]
+e un di na ku pa i a ta tabata lo mi bo su nos boso nan ora si o den for te
+
+[num]
+0: sero
+1: unu
+2: dos
+3: tres
+4: kuater
+5: sinku
+6: seis
+7: shete
+8: ocho
+9: nuebe
+10: dies
+11: diesun
+12: diesdos
+13: diestres
+14: dieskuater
+15: diessinku
+16: diesseis
+17: diesshete
+18: diesocho
+19: diesnuebe
+20: binti
+21: bintiun
+22: binti>>
+30: trinta
+31: trintiun
+32: trinti>>
+40: kuarenta
+41: kuarentiun
+42: kuarenti>>
+50: sinkuenta
+51: sinkuentiun
+52: sinkuenti>>
+60: sesenta
+61: sesentiun
+62: sesenti>>
+70: setenta
+71: setentiun
+72: setenti>>
+80: ochenta
+81: ochentiun
+82: ochenti>>
+90: nobenta
+91: nobentiun
+92: nobenti>>
+100: shen[ >>]
+200: << shen[ >>]
+1000: mil[ >>]
+2000: << mil[ >>]
+1000000: un mion[ >>]
+2000000: << mion[ >>]
+1000000000: un mil mion[ >>]
+2000000000: << mil mion[ >>]
+
+[symbols]
+% = porshento
+& = i
++ = mas
+€ = euro
+$ = dòler
+£ = pònt
+@ = arroba
+° = grado
+= = igual na
+
+[abbrev]
+sr = señor
+sra = señora
+dr = dòkter
+tel = telefòn
