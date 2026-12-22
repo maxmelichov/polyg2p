@@ -48,13 +48,13 @@ contour and position as written), on all 1 360 words and on the 227 distinct ton
 
 | score | all: ours / espeak | tone-marked 227: ours / espeak |
 |---|---|---|
-| tone dropped (`PA_TONE` unset) | 83.2% / 32.1% | 68.3% / 6.6% |
-| tone class + position counted | 79.0% / 31.8% | 47.6% / 4.4% |
-| exact contour counted | 74.5% / 31.8% | 20.3% / 4.4% |
+| tone dropped (`PA_TONE` unset) | 85.6% / 32.1% | 77.5% / 6.6% |
+| tone class + position counted | 81.3% / 31.8% | 56.8% / 4.4% |
+| exact contour counted | 76.2% / 31.8% | 26.0% / 4.4% |
 
 Rules tuned on this list; no held-out split (see below); no frequency list exists for Punjabi in wordfreq.
 
-Weak: the gold's contours are lexical (strict score 20.3% on tone words); the medial `ਹ` rule and the `ਅ` + C + C
+Weak: the gold's contours are lexical (strict score 26.0% on tone words); the medial `ਹ` rule and the `ਅ` + C + C
 schwa pattern are lexical in the gold (`ਅਹਾਰ` keeps `h`, `ਅਹਿਣ` loses it); a bindi after a long vowel is
 both a nasal vowel and a consonant in the gold, the rules always emit the consonant before a stop.
 
