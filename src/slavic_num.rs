@@ -281,7 +281,7 @@ fn unit(lang: Lang, v: u64, c: Case, g: Gen) -> Option<String> {
             1 if f => pick(c, ["jedna", "jednej", "jednej", "jednou", "jednej"]),
             1 => pick(c, [if t { "jedno" } else { "jeden" }, "jedného", "jednému", "jedným", "jednom"]),
             2 => pick(c, [if f || t { "dve" } else if p { "dvaja" } else { "dva" }, "dvoch", "dvom", "dvoma", "dvoch"]),
-            3 => pick(c, [if p { "traja" } else { "tri" }, "troch", "trom", "troma", "troch"]),
+            3 => pick(c, [if p { "traja" } else { "tri" }, "troch", "trom", "tromi", "troch"]),
             4 => pick(c, [if p { "štyria" } else { "štyri" }, "štyroch", "štyrom", "štyrmi", "štyroch"]),
             100 => "sto".to_string(),
             5..=20 | 30 | 40 | 50 | 60 | 70 | 80 | 90 => {
@@ -339,16 +339,26 @@ fn count<'a>(lang: Lang, n: u64, one: &'a str, few: &'a str, many: &'a str) -> &
 
 /// The cardinal in a case; the gender matters for a final 1-4. `None`: not covered, the digits stay.
 fn card(lang: Lang, n: u64, c: Case, g: Gen) -> Option<String> {
-    if n == 0 || n >= 1_000_000 {
+    let east = matches!(lang, Lang::Ru | Lang::Uk | Lang::Be | Lang::Pl);
+    if n == 0 || n >= 1_000_000_000 || (!east && n >= 1000) {
         return None;
     }
     let mut out: Vec<String> = Vec::new();
-    let east = matches!(lang, Lang::Ru | Lang::Uk | Lang::Be | Lang::Pl);
+    let mil = n / 1_000_000;
+    if mil > 0 {
+        out.push(card(lang, mil, c, Gen::M)?);
+        let (st, few, many, ends) = match lang {
+            Lang::Ru => ("миллион", "а", "ов", ["", "а", "у", "ом", "е", "ов", "ам", "ами", "ах"]),
+            Lang::Uk => ("мільйон", "и", "ів", ["", "а", "у", "ом", "і", "ів", "ам", "ами", "ах"]),
+            Lang::Be => ("мільён", "ы", "аў", ["", "а", "у", "ам", "е", "аў", "ам", "амі", "ах"]),
+            _ => ("milion", "y", "ów", ["", "a", "owi", "em", "ie", "ów", "om", "ami", "ach"]),
+        };
+        let one = count(lang, mil, "1", "", "") == "1";
+        out.push(format!("{st}{}", if one { ends[c as usize] } else if c == N { count(lang, mil, "", few, many) } else { ends[4 + c as usize] }));
+    }
+    let n = n % 1_000_000;
     let (k, mut r) = (n / 1000, n % 1000);
     if k > 0 {
-        if !east {
-            return None;
-        }
         // the thousands: 1000-1999 without `one`, as years and prices are read
         if k > 1 {
             out.push(card(lang, k, c, if lang == Lang::Pl { Gen::M } else { Gen::F })?);
@@ -603,13 +613,13 @@ fn preposition(lang: Lang, w: &str) -> Option<Case> {
             (L, &["przy"]),
         ],
         Lang::Cs => &[
-            (G, &["od", "ode", "do", "z", "ze", "bez", "beze", "během", "kolem", "okolo", "podle", "u", "místo", "včetně", "průběhu", "věku"]),
+            (G, &["od", "ode", "do", "z", "ze", "bez", "beze", "během", "kolem", "okolo", "podle", "u", "místo", "včetně", "mladší", "starší", "průběhu", "věku"]),
             (D, &["k", "ke", "ku", "kvůli", "proti", "díky", "oproti", "vůči"]),
             (I, &["s", "se", "před", "přede", "mezi", "nad"]),
             (L, &["při"]),
         ],
         Lang::Sk => &[
-            (G, &["od", "odo", "do", "z", "zo", "bez", "okolo", "počas", "u", "podľa", "vedľa", "spomedzi", "veku"]),
+            (G, &["od", "odo", "do", "z", "zo", "bez", "okolo", "počas", "u", "podľa", "vedľa", "mladší", "starší", "spomedzi", "veku"]),
             (D, &["k", "ku", "kvôli", "proti", "vďaka", "oproti", "voči"]),
             (I, &["s", "so", "pred", "medzi", "nad"]),
             (L, &["pri"]),
@@ -642,12 +652,12 @@ fn conjunction(lang: Lang, w: &str) -> bool {
 fn transparent(lang: Lang, w: &str) -> bool {
     let ends = |e: &[&str]| e.iter().any(|x| w.ends_with(x));
     match lang {
-        Lang::Ru => ends(&["их", "ых", "ими", "ыми"]) || matches!(w, "этим" | "тем" | "всех" | "всем" | "примерно" | "приблизительно" | "почти" | "только" | "хотя" | "бы"),
-        Lang::Uk => ends(&["их", "іх", "ими", "їх"]) || matches!(w, "цим" | "тим" | "всіх" | "приблизно" | "майже" | "лише" | "тільки"),
-        Lang::Be => ends(&["іх", "ых", "ымі", "імі"]) || matches!(w, "прыкладна" | "амаль" | "толькі" | "усіх" | "за"),
-        Lang::Pl => ends(&["ych", "ich", "ymi", "imi"]) || matches!(w, "tym" | "prawie" | "tylko" | "jakichś"),
-        Lang::Cs => ends(&["ých", "ích", "ými", "ími"]) || matches!(w, "těch" | "těmi" | "těm" | "asi" | "zhruba" | "všech" | "všemi" | "pouhých" | "jen"),
-        Lang::Sk => ends(&["ých", "ích", "ými", "ími"]) || matches!(w, "tých" | "tými" | "tým" | "asi" | "zhruba" | "všetkých" | "len"),
+        Lang::Ru => ends(&["их", "ых", "ими", "ыми"]) && w != "их" || matches!(w, "этим" | "тем" | "всех" | "всем" | "примерно" | "приблизительно" | "почти" | "только" | "хотя" | "бы"),
+        Lang::Uk => ends(&["их", "іх", "ими", "їх"]) && w != "їх" || matches!(w, "цим" | "тим" | "всіх" | "приблизно" | "майже" | "лише" | "тільки"),
+        Lang::Be => ends(&["іх", "ых", "ымі", "імі"]) && w != "іх" || matches!(w, "прыкладна" | "амаль" | "толькі" | "усіх"),
+        Lang::Pl => ends(&["ych", "ich", "ymi", "imi"]) && w != "ich" || matches!(w, "ponad" | "tym" | "prawie" | "tylko" | "jakichś"),
+        Lang::Cs => ends(&["ých", "ích", "ými", "ími"]) || matches!(w, "těch" | "těmi" | "těm" | "asi" | "zhruba" | "všech" | "všemi" | "pouhých" | "jen" | "více" | "víc" | "než" | "alespoň"),
+        Lang::Sk => ends(&["ých", "ích", "ými", "ími"]) || matches!(w, "tých" | "tými" | "tým" | "asi" | "zhruba" | "všetkých" | "len" | "viac" | "než" | "ako" | "aspoň"),
         Lang::Sl => ends(&["ih", "imi"]) || matches!(w, "teh" | "temi" | "tema" | "tem" | "vseh" | "vsemi" | "skoraj" | "samo" | "komaj" | "približno"),
         _ => false,
     }
@@ -719,18 +729,57 @@ fn noun_class(lang: Lang, w: &str) -> char {
     }
 }
 
-/// A genitive plural after 2, 3, 4: the number itself is oblique (`видел 2 мальчиков`, `mám 3 bratrancov`).
+/// A genitive plural after 2, 3, 4: the number itself is oblique (`видел 2 мальчиков`, `mám 3 bratrancov`, `4 osób`). The
+/// nominative after these numbers ends in a vowel in all these languages, so a noun in a consonant is one.
 fn genitive_plural(lang: Lang, w: &str) -> bool {
     let ends = |e: &[&str]| e.iter().any(|x| w.ends_with(x));
+    if matches!(w, "лет" | "dnů" | "let" | "žen" | "ur") && lang != Lang::Pl {
+        return true;
+    }
+    if w.chars().count() < 4 {
+        return false;
+    }
     match lang {
-        Lang::Ru => w.chars().count() > 3 && ends(&["ов", "ев", "ёв", "ей"]) || matches!(w, "лет" | "человек" | "женщин" | "мужчин" | "часов" | "минут" | "девочек" | "девушек" | "собак" | "кошек" | "книг" | "недель"),
-        Lang::Uk => w.chars().count() > 3 && ends(&["ів", "їв", "ей"]) && !w.ends_with("ьвів") || matches!(w, "років" | "осіб" | "людей" | "дітей" | "жінок" | "годин" | "хвилин" | "тисяч"),
-        Lang::Be => w.chars().count() > 3 && ends(&["аў", "яў", "оў", "ёў", "ей"]) || matches!(w, "чалавек" | "жанчын" | "мужчын" | "людзей" | "дзяцей" | "гадзін" | "хвілін" | "тысяч"),
-        Lang::Cs => w.chars().count() > 3 && ends(&["ů"]) || matches!(w, "let" | "lidí" | "dětí" | "hodin" | "minut" | "korun" | "žen" | "dnů"),
-        Lang::Sk => w.chars().count() > 3 && ends(&["ov"]) || matches!(w, "ľudí" | "detí" | "hodín" | "minút" | "žien" | "mužov" | "dní"),
-        Lang::Sl => matches!(w, "let" | "ljudi" | "dni" | "ur" | "minut"),
+        Lang::Ru => {
+            ends(&["ов", "ев", "ёв", "ей"])
+                || (!ends(&["а", "е", "ё", "и", "о", "у", "ы", "э", "ю", "я", "ь", "й", "ъ", "ал", "ил", "ял", "ул", "ет", "ит", "ут", "ют", "ят", "ешь"])
+                    && !matches!(w, "через" | "перед" | "потом" | "сейчас" | "затем" | "против" | "более" | "вокруг" | "вместо" | "евро"))
+        }
+        Lang::Uk => {
+            ends(&["ів", "їв", "ей"])
+                || (!ends(&["а", "е", "є", "и", "і", "ї", "о", "у", "ю", "я", "ь", "й", "ав", "ив", "ув", "яв", "ла", "ть"])
+                    && !matches!(w, "через" | "перед" | "потім" | "зараз" | "разом" | "також" | "проти" | "більш" | "навпіл"))
+        }
+        Lang::Be => {
+            ends(&["аў", "яў", "оў", "ёў", "ей"]) && !ends(&["лаў", "ваў", "цаў", "саў", "заў", "даў", "жаў", "чаў", "шаў", "паў", "маў"])
+                || (!ends(&["а", "е", "ё", "і", "о", "у", "ў", "ы", "э", "ю", "я", "ь", "й"]) && !matches!(w, "праз" | "потым" | "цяпер" | "разам" | "зараз" | "перад" | "зусім" | "болей"))
+        }
+        Lang::Cs => {
+            ends(&["ů", "lidí", "dětí"])
+                || (!ends(&["a", "á", "e", "é", "ě", "i", "í", "o", "ó", "u", "ú", "y", "ý", "al", "il", "el", "yl", "em", "ím", "ám"]) && !matches!(w, "před" | "přes" | "potom" | "také" | "jsem" | "krát" | "procent"))
+        }
+        Lang::Sk => {
+            ends(&["ov", "ľudí", "detí", "dní"])
+                || (!ends(&["a", "á", "ä", "e", "é", "i", "í", "o", "ó", "ô", "u", "ú", "y", "ý", "al", "il", "el", "em", "ím", "ám", "ť", "š"]) && !matches!(w, "pred" | "cez" | "potom" | "teraz" | "krát" | "percent" | "okrem"))
+        }
+        Lang::Pl => {
+            !ends(&["a", "ą", "e", "ę", "i", "o", "ó", "u", "y", "ł", "ć", "j", "m", "sz"]) && !matches!(w, "przez" | "przed" | "potem" | "teraz" | "razem" | "oraz" | "jest" | "także" | "euro" | "mieć" | "pod")
+        }
+        Lang::Sl => matches!(w, "ljudi" | "minut" | "dolarjev" | "evrov" | "otrok"),
         _ => false,
     }
+}
+
+/// The nominative plural behind a Belarusian oblique plural: мовах -> мовы, кнігамі -> кнігі, вуліц -> вуліцы.
+fn be_nominative(w: &str) -> String {
+    let st = ["амі", "ямі", "ах", "ях", "ам", "ям"].iter().find_map(|e| w.strip_suffix(e).map(|s| (s, e.starts_with('я'))));
+    let (st, soft) = match st {
+        Some(x) => x,
+        // the genitive without an ending is mostly feminine
+        None if !w.ends_with(['ў', 'й', 'ь', 'а', 'я', 'ы', 'і', 'у', 'ю', 'о', 'е']) => (w, false),
+        None => return w.to_string(),
+    };
+    format!("{st}{}", if soft || st.ends_with(['г', 'к', 'х']) { 'і' } else { 'ы' })
 }
 
 struct Pass<'a> {
@@ -791,14 +840,18 @@ impl Pass<'_> {
     fn agreement(&self, i: usize, n: u64) -> (Case, Gen) {
         let lang = self.lang;
         let k = self.after(i);
-        let (n1, n2) = (self.word(k), self.word(k + 1));
+        let n1 = self.word(k);
         let gov = self.governor(i);
-        let adj = adjective(lang, n1) && !n2.is_empty() && !conjunction(lang, n2);
-        let noun = if adj { n2 } else { n1 };
+        // 2 самые населённые страны: up to three adjectives before the noun
+        let mut m = k;
+        while m < k + 3 && adjective(lang, self.word(m)) && !self.word(m + 1).is_empty() && !conjunction(lang, self.word(m + 1)) {
+            m += 1;
+        }
+        let (adj, noun) = (m > k, self.word(m));
         let (t, o) = (n % 100, n % 10);
         let few = (2..=4).contains(&o) && !(12..=14).contains(&t);
         let last = if few { o } else { 0 };
-        let mut case = ending_case(lang, n1).or_else(|| if adj { ending_case(lang, n2) } else { None });
+        let mut case = ending_case(lang, n1).or_else(|| if adj { ending_case(lang, noun) } else { None });
         // a singular noun after 1: only the preposition counts
         if n == 1 || (matches!(lang, Lang::Ru | Lang::Uk | Lang::Be) && o == 1 && t != 11) {
             case = None;
@@ -809,7 +862,15 @@ impl Pass<'_> {
             case = pre;
         }
         let mut c = case.or(pre).unwrap_or(N);
-        if c == N && last > 0 && (genitive_plural(lang, noun) || (lang == Lang::Pl && noun_class(lang, noun) == 'q' && !noun.is_empty())) {
+        // cs: an age or a year without its noun (v 18 jsem chtěl); hours up to twelve take the accusative (v 5)
+        if lang == Lang::Cs && c == N && n > 12 && matches!(gov, "v" | "ve" | "po") && (n1.is_empty() || matches!(n1, "jsem" | "jsme" | "se" | "si" | "už" | "a" | "byl" | "byla" | "bude")) {
+            c = L;
+        }
+        // be: дзён са 2, гадоў з 5: about two days
+        if lang == Lang::Be && matches!(gov, "з" | "са") && matches!(self.prev(i, 2), "дзён" | "гадоў" | "гадзін" | "хвілін" | "разоў" | "метраў" | "тыдняў" | "месяцаў" | "чалавек") {
+            c = N;
+        }
+        if c == N && last > 0 && k == i + 1 && (genitive_plural(lang, noun) || (lang == Lang::Pl && noun_class(lang, noun) == 'q' && !noun.is_empty())) {
             c = G;
         }
         let mut g = Gen::M;
@@ -820,15 +881,20 @@ impl Pass<'_> {
             g = match lang {
                 Lang::Ru if last == 2 => {
                     let verb = noun.ends_with("ли") && !matches!(noun, "недели" | "модели" | "земли" | "доли" | "роли" | "цели" | "мили" | "капли" | "медали" | "кровли" | "петли" | "пули" | "спирали");
-                    let fem = (matches!(last_ch, 'ы' | 'и') && !verb && !matches!(noun, "пути" | "или" | "этажи"))
-                        || (!adj && matches!(last_ch, 'е') && n1.ends_with(['е']) && adjective(lang, n1) && n2.is_empty());
+                    let fem = (matches!(last_ch, 'ы' | 'и') && !verb && !noun.ends_with("мени") && !matches!(noun, "пути" | "или" | "дяди"))
+                        || (!adj && (noun.ends_with("ые") || noun.ends_with("ие")));
                     if fem { Gen::F } else { Gen::M }
                 }
                 Lang::Uk | Lang::Be if last == 2 => {
-                    if matches!(last_ch, 'и' | 'і' | 'ї' | 'ы') && noun_class(lang, noun) == 'f' { Gen::F } else { Gen::M }
+                    // be marks the gender in the oblique cases too: дзвюх моў, на дзвюх мовах
+                    let nom = if lang == Lang::Be && c != N { be_nominative(noun) } else { noun.to_string() };
+                    if nom.ends_with(['и', 'і', 'ї', 'ы']) && noun_class(lang, &nom) == 'f' { Gen::F } else { Gen::M }
                 }
                 Lang::Pl => match noun_class(lang, noun) {
                     'q' => Gen::P,
+                    _ if last > 0 && noun.ends_with("owie") => Gen::P,
+                    // an adjective alone does not tell
+                    _ if adjective(lang, noun) && !noun.ends_with("ie") => Gen::M,
                     'p' if last > 0 => Gen::P,
                     'f' if last == 2 => Gen::F,
                     _ => Gen::M,
@@ -837,9 +903,9 @@ impl Pass<'_> {
                     if last_ch == 'a' || (matches!(last_ch, 'y' | 'e' | 'ě' | 'i') && noun_class(lang, noun) == 'f') { Gen::F } else { Gen::M }
                 }
                 Lang::Sk if last > 0 => {
-                    if matches!(last_ch, 'á' | 'a') && !noun.ends_with("ovia") && !matches!(noun, "ľudia" | "bratia" | "priatelia" | "rodičia" | "hostia" | "učitelia" | "obyvatelia")
-                        || (matches!(last_ch, 'y' | 'e' | 'i') && noun_class(lang, noun) == 'f')
-                    {
+                    let fem_i = noun.ends_with("sti") || matches!(noun, "deti" | "oči" | "uši" | "veci" | "noci" | "časti" | "myši" | "husi" | "reči");
+                    let neuter = (last_ch == 'á' && !matches!(noun, "rovná" | "má" | "dá" | "stojí")) || ["cia", "dia", "čia", "nia", "tia"].iter().any(|e| noun.ends_with(e)) && !matches!(noun, "priatelia" | "bratia" | "občania" | "hostia");
+                    if neuter || (matches!(last_ch, 'y' | 'e') && noun_class(lang, noun) == 'f') || fem_i {
                         Gen::F
                     } else if (last_ch == 'i' && noun != "dni") || noun.ends_with("ia") {
                         Gen::P
@@ -852,7 +918,7 @@ impl Pass<'_> {
                     if last_ch == 'i' && noun != "dni" { Gen::F } else { Gen::M }
                 }
                 Lang::Sl if (3..=4).contains(&(n % 100)) => {
-                    if (last_ch == 'i' && !matches!(noun, "stvari" | "noči" | "dni" | "osebi")) || noun.ends_with("je") || noun.ends_with("ovi") { Gen::P } else { Gen::M }
+                    if (last_ch == 'i' && !matches!(noun, "stvari" | "noči" | "dni" | "oči" | "poti" | "strani")) || matches!(noun, "možje" | "ljudje" | "fantje" | "bratje" | "gospodje" | "sosedje") || noun.ends_with("ovi") { Gen::P } else { Gen::M }
                 }
                 _ => Gen::M,
             };
@@ -1326,14 +1392,12 @@ impl Pass<'_> {
             form = lv_plural(self.word(k + 1)).filter(|_| w.chars().count() > 3);
         }
         let gov = self.governor(i);
-        let form = form.unwrap_or(match gov {
-            "līdz" | "pēc" | "ar" | "pirms" | "no" | "pie" | "ap" | "kopš" | "virs" | "zem" => "iem",
-            "pulksten" | "pulkstens" | "plkst" => "os",
-            _ => return None,
-        });
-        // 5 %
-        let r = card_lv(n, form)?;
-        Some((r, t.e))
+        let form = form.or(match gov {
+            "līdz" | "pēc" | "ar" | "pirms" | "no" | "pie" | "ap" | "kopš" | "virs" | "zem" => Some("iem"),
+            "pulksten" | "pulkstens" | "plkst" => Some("os"),
+            _ => None,
+        })?;
+        Some((card_lv(n, form)?, t.e))
     }
 }
 
@@ -1661,7 +1725,7 @@ mod tests {
             ("2 ženy", "dve ženy"),
             ("5. mája", "piateho mája"),
             ("v 21. storočí", "v dvadsiatom prvom storočí"),
-            ("pred 3 rokmi", "pred troma rokmi"),
+            ("pred 3 rokmi", "pred tromi rokmi"),
         ]);
     }
 

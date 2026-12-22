@@ -7,16 +7,24 @@ the place of a following ж ш ч дж, softness assimilation before a soft л �
 Notation is the broad Wiktionary one (`a ɛ i ɨ`, `ɣ x ɫ`, `ʐ ʂ`), not espeak's: espeak's `be` voice
 ships without its dictionary and writes `ɑ` and a retroflex `ɭ`.
 
-## What the module does not do: akanne and jakanne without a stress mark
+## Stress and akanne (2026-12-22)
 
-The spelling does not mark stress and no free Belarusian stress lexicon is built in. A word is
-therefore read **as spelled** (о `o`, е `ɛ`, no stress mark) unless it has one vowel or an explicit
-stress mark (U+0301 over the vowel, or `ё`): only then are *akanne* (unstressed о -> `a`) and *jakanne*
-(unstressed е -> `ʲi`) applied and the stress mark written. Reducing on a guessed (penultimate) stress was
-tried first and scored 56% against the gold; reading as spelled scored 81% before the other fixes. For a
-real Belarusian voice this is the main gap: text without marks is read with the wrong vowels in
-unstressed о/е/я syllables, and a stress source (an accented lexicon, `uk.rs`-style ending statistics
-from Wiktionary accents, or a trained stress model) is the missing part.
+Belarusian spelling writes *akanne* and *jakanne* (вада́ / во́ды, зямля́ / зе́млі), so an unstressed о е э that is still written
+keeps its vowel; earlier versions reduced it again. What the spelling leaves out is the stress. It comes from, in order: an explicit
+mark (U+0301), `ё`, a single written `о` in a word of up to three vowels, 193 hand-written frequent words (`STRESS_TABLE`), and a
+character n-gram classifier with an exception list (`data/be_stress.bin`, 2.2 MB, compiled in), converted from the Belarusian
+accentor of silero-stress (MIT, see `NOTICE`) by `tools/stress_ngram_export.py`.
+
+New reading rules: infinitive or finite form of вучыць / вучыцца and similar pairs after a governing verb, рукі / бацькі / музыкі by
+context; prepositions voice, soften and assimilate with the next word (`з татам` s tˈatam); не, без -> `nʲa`, `bʲas` before a first
+stressed syllable; і -> `ɨ` after a hard consonant; -сцк- -> `sk`; hushers before ц and in -шся; `ґ` in the listed roots.
+
+`tools/stress_eval.py` counts words of two or more vowels whose stressed vowel is right. Every set was cut by sha256 of the item
+(one fifth = test) before it was read; the sets are CC BY-SA or LGPL and used for evaluation only.
+
+BE_TABLE
+
+Before this change no stress was written on words without a mark, so the first column counts only words with one possible place.
 
 ## Accuracy vs Wiktionary (WikiPron `bel_cyrl_narrow.tsv`)
 

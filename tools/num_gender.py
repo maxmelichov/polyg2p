@@ -88,9 +88,20 @@ def main():
     if a.lang == "pl":
         for p in a.text:
             for l in open(p, encoding="utf8"):
+                if int(hashlib.sha256(l.rstrip("\n").split("\t")[-1].strip().encode()).hexdigest(), 16) % 5 == 0:
+                    continue
                 freq.update(re.findall(r"[^\W\d_]+", l.rstrip("\n").split("\t")[-1].lower()))
         # a form with a personal reading beside another one: the personal noun counts
-        forms = {w: (cs, 0.05 + 4 * math.log1p(freq[w]), freq[w]) for w, cs in pl(*a.src).items()}
+        def settle(w, cs):
+            """koty is the plural of kot and of a rare kota: the instrumental in the text decides"""
+            if "f" in cs and "-" in cs:
+                st = w[:-1]
+                f = 2 * freq[st + "ą"] + freq[st + "ę"]
+                m = 2 * freq[st + "em"] + 2 * freq[st + "iem"] + freq[st] + freq[st + "ów"]
+                cs = cs - ({"-"} if f > m else {"f"})
+            return cs
+
+        forms = {w: (settle(w, cs), 0.05 + 4 * math.log1p(freq[w]), freq[w]) for w, cs in pl(*a.src).items()}
     else:
         forms = paradigm(a.lang, a.text, *a.src)
     for w, (cs, x, n) in forms.items():
@@ -117,7 +128,7 @@ def main():
         if s[0:1] == "^":
             c = cnt[s]
             best, n = c.most_common(1)[0]
-            if n - c[pred(s[1:])] >= (4 * math.log1p(3) if a.lang == "pl" else 1.5) and freq[s[1:]] >= 3:
+            if n - c[pred(s[1:])] >= (4 * math.log1p(3) if a.lang == "pl" else 0.8) and freq[s[1:]] >= 2:
                 rule[s] = best
     # drop the ones that repeat their parent
     for s in sorted(rule, key=len, reverse=True):
