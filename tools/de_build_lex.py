@@ -26,7 +26,51 @@ VOICE = {"b": ("p", "b"), "d": ("t", "d"), "g": ("k", "ɡ"), "s": ("s", "z"), "v
 MODERN = [("telephon", "telefon"), ("photo", "foto"), ("graphik", "grafik"), ("delphin", "delfin"), ("bureau", "büro")]
 # rare nouns and names spelled like everyday words (kommende, chemischen, seines, jenen), a row with letters missing, a noun form that hides the verb
 DROP = {"Kommende", "Chemischen", "Seine", "Diese", "Jen", "dementsprechend", "übertragen"}
-OWN = {"übertragen": "yːbɜtɾˈɑːɡən"}  # our own readings, the verb of the noun dropped above
+# our own readings of everyday words the source does not have (Nacht), or has with a vowel no longer usual (starten with ɑː)
+OWN = dict(x.split() for x in """
+übertragen yːbɜtɾˈɑːɡən
+nacht nˈaxt
+soeben zoːˈeːbən
+beurteilen bəˈʊɐtaɪlən
+beurteilt bəˈʊɐtaɪlt
+beurteilung bəˈʊɐtaɪlʊŋ
+neueste nˈɔøəstə
+neuesten nˈɔøəstən
+neuester nˈɔøəstɜ
+neuestes nˈɔøəstəs
+reis rˈaɪs
+betrug bətɾˈuːk
+verbessern fɛɾbˈɛsɜn
+verbessert fɛɾbˈɛsɜt
+verbesserung fɛɾbˈɛsərʊŋ
+verbesserungen fɛɾbˈɛsərʊŋən
+tatort tˈɑːtˌɔɾt
+horst hˈɔɾst
+blödsinn blˈøːtzɪn
+zuhause tsuːhˈaʊzə
+zufriedenheit tsuːfrˈiːdənhaɪt
+zutiefst tsuːtˈiːfst
+lagerung lˈɑːɡərʊŋ
+renovierung reːnoːvˈiːrʊŋ
+gegebenenfalls ɡəɡˈeːbənənfˌals
+kontaktieren kɔntaktˈiːrən
+fotografieren foːtoːɡɾafˈiːrən
+fotografiert foːtoːɡɾafˈiːɾt
+fotografie foːtoːɡɾafˈiː
+studentin ʃtuːdˈɛntɪn
+präsidentin pɾɛːziːdˈɛntɪn
+autorin aʊtˈoːrɪn
+parameter parˈɑːmeːtɜ
+demenz deːmˈɛnʦ
+prost pɾˈoːst
+edle ˈeːdlə
+edlen ˈeːdlən
+starten ʃtˈaɾtən
+startet ʃtˈaɾtət
+erhob ɛɾhˈoːp
+aufmerksamkeit ˈaʊfmˌɛɾkzɑːmkaɪt
+hobby hˈɔbiː
+""".strip().split("\n"))
 SEP = ["zurück", "zusammen", "herunter", "hinunter", "heraus", "hinaus", "herein", "hinein", "herum", "vorbei", "weiter", "nieder", "wieder",
        "nach", "auf", "aus", "bei", "ein", "fest", "fort", "frei", "her", "hin", "los", "mit", "vor", "weg", "ab", "an", "um", "zu", "da"]
 
@@ -351,7 +395,9 @@ def main():
             w, p = l.rstrip("\n").split("\t")[:2]
             exc[w] = p
         exc.update(lex)
-        exc.update(OWN)
+        for w, p in OWN.items():
+            exc.pop(w.capitalize(), None)
+            exc[w] = p
         with open(f("de_lex.tsv"), "w", encoding="utf8") as o:
             o.writelines(f"{w}\t{p}\n" for w, p in sorted(exc.items()))
         run("build_lex", f("de_lex.tsv"), f("de-vietor.lex"))
