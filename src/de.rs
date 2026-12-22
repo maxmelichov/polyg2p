@@ -1220,14 +1220,18 @@ fn split_listed(w: &str, listed: &dyn Fn(&str) -> bool, depth: usize) -> Option<
     for k in 3..n - 3 {
         let (a, b) = at(k);
         // the s after -ung -heit -ion is the link (Veranstaltungs|teilnehmer)
-        // a short listed head after a longer word (Beulen|pest), not the end of -ung (Vorstel|lung); -ende after a noun (Winter|ende), not a participle
-        let short = k >= 5 && len(b) == 4 && !b.starts_with(is_v) && !b.starts_with("st") && !b.ends_with("ung") && legal_onset(b) && listed(b);
+        // a short listed head after a longer word (Beulen|pest); -ende after a noun (Winter|ende), not a participle
+        let short = k >= 5 && len(b) == 4 && !b.starts_with(is_v) && !b.starts_with("st") && legal_onset(b) && listed(b);
         let ende = matches!(b, "ende" | "enden" | "endes") && k >= 4 && (listed(a) || a.ends_with('s')) && !listed(&format!("{a}en"));
         if PREFIX_STRESSED.contains(&a) || !(head(b) && b != "ende" || short || ende) || b.starts_with('s') && FUGEN_S.iter().any(|e| a.ends_with(e)) {
             continue;
         }
         // wunder|baren, not wund|erbaren; zu|geben, not zug|eben
         if b.starts_with("er") && first(&format!("{a}er")) && head(&b[2..]) {
+            continue;
+        }
+        // the end of -ung is not a head: Vorstellung, not Vorstel|lung
+        if len(b) == 4 && b.ends_with("ung") {
             continue;
         }
         // du soll|test: a past form, not a Test; stems in t and d take -etest (Blut|test)
@@ -1989,6 +1993,18 @@ mod tests {
 
     /// Compounds split on the hand-written stem list: each part keeps its own st/sp, final devoicing
     /// and full vowels; the linking s after ch keeps the fricative; v between vowels in loans.
+    /// -ung is not cut (vor|stel|lung), nor the past form in -test (soll|test); a real Test is.
+    #[test]
+    fn split_by_listed_words() {
+        let listed = |x: &str| matches!(x, "stelle" | "stellen" | "lunge" | "sollen" | "test" | "blut" | "bluten");
+        let split = |w: &str| super::split_listed(w, &listed, 0).map(|v| v.join("|"));
+        for w in ["vorstellung", "aufstellung", "herstellung", "solltest"] {
+            assert!(!split(w).is_some_and(|x| x.ends_with("|lung") || x.ends_with("|test")), "{w} {:?}", split(w));
+        }
+        assert_eq!(split("vorstellung").as_deref(), Some("vor|stellung"));
+        assert_eq!(split("bluttest").as_deref(), Some("blut|test"));
+    }
+
     #[test]
     fn compounds() {
         assert_eq!(super::split_compound("gartenstuhl"), Some(vec!["garten".to_string(), "stuhl".to_string()]));
