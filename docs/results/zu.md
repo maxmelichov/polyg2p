@@ -18,8 +18,8 @@ diacritics, superscript prenasalisation and the velar/nasal that accompanies a c
 |---|---|---|
 | whole gold (1 754 words, uniform) | 99.4% | 0.1% |
 
-**In-sample.** The rules were written and adjusted while reading this same gold, which is the only Zulu reference used;
-there is no held-out set, so treat the figure as an upper bound. The ten misses are gold respellings (`inkwashu` without
+**In-sample.** The rules were written and adjusted while reading this same gold, so treat the figure as an upper bound; the
+NCHLT words below are an independent reference. The ten misses are gold respellings (`inkwashu` without
 `w`, `thwala` as `tala`, an initial `ʔ` on `oda`/`ayina`, `manje` with plain `n`) and `Botswana`.
 
 ## Rules
@@ -30,3 +30,16 @@ Clicks: `c q x` `ǀ ǃ ǁ`; `ch qh xh` aspirated; `gc gq gx` `ɡǀʱ…`; `nc nq
 A nasal `m` before a non-labial consonant (`umdwebo`, `umzali`) is syllabic `m̩`.
 
 Known limitation: the thousands multiplier and the added part are both joined with the same word, so 10 001 and 11 000 are read identically. The language has no separate standard spoken form that the module could use, so none is invented.
+
+## 2026-12-22: NCHLT-inlang
+
+The NCHLT-inlang pronunciation dictionary (SADiLaR, CC BY 3.0, 15,000 words; rule-made and checked by practitioners, so
+evidence for letters, not for exceptions), `tools/africa_eval.py zu`, split by `sha256(word) % 5`. Folded: ejective and breathy
+marks, `ɠ`/`k`, `ɦ`/`h`, `ɛ ɔ`/`e o`, the place of a nasal, the stop between a nasal and a fricative.
+
+| set | before | after |
+|---|---|---|
+| dev, 11,916 words | 99.92%, PER 0.01% | 99.92%, PER 0.01% |
+| test, 3,084 words, scored once | 99.90%, PER 0.01% | 99.90%, PER 0.01% |
+
+`hh` is `ɦ` (`ihhashi`), was `h`. Clock times, `-5`, `5–10 kg`, thousands and units (`5 km`, `120 km/h`) are read; so are `Mnu. uMnu. Nks. Nkk. Dkt. njll.`.

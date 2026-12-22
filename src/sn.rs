@@ -4,7 +4,7 @@
 //! separately in hiatus; `ch sh zh` `tʃ ʃ ʒ`; breathy `bh dh vh nh mh zh` as the consonant + `ʱ`; `bv dz` `bv dz`;
 //! the whistled sibilants `sv zv tsv dzv` as `sɸ zβ tsɸ dzβ`; `pf ts` `pf ts`; prenasalised `mb nd nj nz ng` kept as
 //! nasal + stop (`ng` before a vowel is `ŋɡ`, `n'`, `ng'` `ŋ`); `ny` `ɲ`; `y` `j`. Plain `b d` are the implosives `ɓ ɗ`
-//! (stops after a nasal), plain `v` the approximant `ʋ` (against breathy `vh`), `h` is `ɦ` (Fortune's consonant table).
+//! (stops after a nasal), plain `v` the approximant `ʋ` (against breathy `vh`), `h` is `ɦ` (the consonant table of Wikipedia "Shona language").
 //! Stress `ˈ` on the vowel of the penultimate syllable (Shona's usual word prominence; the page does not give the
 //! rule, so this is the one assumption here). Unmeasured: WikiPron has no Shona list.
 
