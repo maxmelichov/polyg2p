@@ -28,6 +28,8 @@ pub struct Node {
     pub mora_size: i32,
     chain_rule: Option<String>,
     pub chain_flag: i32,
+    /// set by `join_accent_phrases`
+    joined: bool,
     prev: Option<usize>,
     next: Option<usize>,
     alive: bool,
@@ -1092,6 +1094,59 @@ impl Njd {
         }
     }
 
+    // ---------------------------------------------------------------- not in Open JTalk
+
+    /// Two readings the dictionary's costs get wrong in running text: 何 before の だ です とか でも なら is ナン (何の ナンノ),
+    /// and 他の is ホカノ.
+    pub fn fix_readings(&mut self) {
+        for i in self.order() {
+            let next = self.next(i).map(|x| self.s(x).to_string()).unwrap_or_default();
+            let pron = self.nodes[i].pron().to_string();
+            let new = match (self.s(i), pron.as_str(), next.as_str()) {
+                ("何", "ナニ", "の" | "だ" | "だっ" | "だろ" | "です" | "でしょ" | "とか" | "でも" | "なら") => Some(("ナン", 1)),
+                ("他", "タ", "の") => Some(("ホカ", 0)),
+                _ => None,
+            };
+            if let Some((r, acc)) = new {
+                let n = &mut self.nodes[i];
+                n.pron = Some(r.into());
+                n.read = Some(r.into());
+                n.set_acc(acc);
+                n.set_mora_size(2);
+            }
+        }
+    }
+
+    /// Joins the phrases that speakers do not separate and Open JTalk's rules do: する after a noun (終了した),
+    /// an auxiliary verb after て (探していた), the formal nouns の こと ため まま とき after a verb or adjective, という,
+    /// による, なくなる. Chosen on hand-labelled read speech (docs/results/ja.md).
+    pub fn join_accent_phrases(&mut self) {
+        let Some(head) = self.head else { return };
+        let mut n = self.next(head);
+        while let Some(i) = n {
+            if self.nodes[i].chain_flag == 0 {
+                let p = self.prev(i).unwrap();
+                let (pp, pg1, ps) = (self.pos(p), self.g1(p), self.s(p));
+                let (np, ng1, ns, base) = (self.pos(i), self.g1(i), self.s(i), self.nodes[i].orig());
+                let verbal = matches!(pp, "動詞" | "形容詞" | "助動詞");
+                let suru = np == "動詞" && base == "する";
+                let join = suru && (pp == "名詞" || ps == "と" && ns != "さ")
+                    || np == "動詞" && ng1 == "非自立" && pp == "助詞" && matches!(ps, "て" | "で")
+                    || np == "名詞" && matches!(ns, "の" | "ん") && verbal
+                    || np == "名詞" && matches!(ns, "こと" | "事" | "ため" | "為" | "まま" | "際" | "とき" | "時") && verbal
+                    || np == "名詞" && ns == "よう" && (pp == "連体詞" || ps == "ない")
+                    || np == "動詞" && base == "いう" && ns != "いっ" && ps == "と"
+                    || np == "動詞" && base == "よる" && ps == "に"
+                    || np == "動詞" && base == "なる" && matches!(ps, "なく");
+                if join && pg1 != "数" {
+                    self.nodes[i].chain_flag = 1;
+                    self.nodes[i].joined = true;
+                }
+            }
+            n = self.next(i);
+        }
+    }
+
     // ---------------------------------------------------------------- njd_set_accent_type
 
     pub fn set_accent_type(&mut self) {
@@ -1108,6 +1163,9 @@ impl Njd {
                 let acc_i = self.nodes[i].acc;
                 let acc_t = self.nodes[t].acc;
                 let set = match rule.as_str() {
+                    // a joined phrase keeps its accent; an unaccented one takes that of the word joined to it
+                    // (説明する + こと セツメースルコ↓ト, 書いて + ください)
+                    _ if self.nodes[i].joined => (acc_t == 0 && acc_i != 0).then_some(mora_size + acc_i),
                     "F2" if acc_t == 0 => Some(mora_size + add_type),
                     "F3" if acc_t != 0 => Some(mora_size + add_type),
                     "F4" => Some(mora_size + add_type),
