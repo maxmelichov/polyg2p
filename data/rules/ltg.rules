@@ -1,0 +1,179 @@
+// Latgalian (eastern Latvia), the 2007 orthography; central dialect.
+// Sources: Wikipedia "Latgalian phonology" and "Latgalian language" (after Nau 2011), alphabet table; Omniglot (numerals).
+// Consonants are palatalized before i ī e ē and through a cluster (written Cʲ), r is not; ļ ņ ķ ģ are always soft.
+// e is closed [ɛ] before a soft consonant and open [æ] elsewhere and at the end of a word; ie [iɛ], uo [uɔ], y [ɨ].
+// The infinitive ending -t is soft; -ns is [nt͡s], v before a consonant and at the end is [w].
+// What the spelling leaves open: the two tones (not written here either) and the soft final -s of the old i-stems
+// (zivs, uops), which is written hard except in the regular endings -ņs, -cs, -ss, -īts, -eits, -nis, -lis.
+name = Latgalian
+alias = ltg-lv
+script = Latn
+gold = ltg_latn_narrow
+decimal = komats
+minus = minus
+range = leidz
+times = reizis
+
+[classes]
+V = a ā e ē i ī o ō u ū y
+H = b d ɡ v z d͡z p t k f s t͡s m n l x
+S = bʲ dʲ ɡʲ vʲ zʲ d͡zʲ pʲ tʲ kʲ fʲ sʲ t͡sʲ mʲ nʲ lʲ x
+D = b d ɡ z ʒ d͡z d͡ʒ bʲ dʲ ɡʲ zʲ d͡zʲ
+T = p t k s ʃ t͡s t͡ʃ pʲ tʲ kʲ sʲ t͡sʲ
+PV = a aː ɛ ɛː æ æː i iː ɔ ɔː u uː ɨ
+HARD = b d ɡ v z d͡z p t k f s t͡s m n l r x w
+
+[pre]
+ch > h
+ŗ > r
+x > ks
+qu > kv
+w > v
+
+[map]
+a > a
+ā > aː
+ai > ai̯
+au > au̯
+b > b
+c > t͡s
+č > t͡ʃ
+d > d
+dz > d͡z
+dž > d͡ʒ
+e > ɛ
+ē > ɛː
+ei > ɛi̯
+eib > ɛi̯b
+eu > ɛu̯
+f > f
+g > ɡ
+ģ > ɡʲ
+h > x
+i > i
+ī > iː
+ie > iɛ̯
+iu > iu̯
+j > j
+k > k
+ķ > kʲ
+l > l
+ļ > lʲ
+m > m
+n > n
+ņ > nʲ
+o > ɔ
+ō > ɔː
+oi > ɔi̯
+ou > ɔu̯
+p > p
+r > r
+s > s
+š > ʃ
+t > t
+u > u
+ū > uː
+ui > ui̯
+uo > uɔ̯
+v > v
+y > ɨ
+yu > ɨu̯
+z > z
+ž > ʒ
+
+[post]
+// open e: at the end, before a hard consonant that no front vowel follows, before a syllable with an open e
+ɛ > æ / _#
+ɛː > æː / _#
+ɛ > æ / {PV}{*}*_nʲ(ʃ|a|aː|u|ɨ)     // -eņš, -eņa
+ɛ << æ / _{HARD}+(a|aː|ɔ|ɔː|u|uː|ɨ|æ) | _{HARD}+#
+ɛː << æː / _{HARD}+(a|aː|ɔ|ɔː|u|uː|ɨ|æ) | _{HARD}+#
+// -eit, -eiba: verbs and their nouns; meita and its family
+ɛ > æ / _i̯b | _i̯t# | #m_i̯t
+// softening
+{H} > {S} / _(i|iː|ɛ|ɛː|æ|æː)
+t > tʲ / {*}_#
+{H} << {S} / _{S}
+// endings
+s > sʲ / (nʲ|lʲ|kʲ)i_#
+s > t͡sʲ / nʲ_#
+ʃ > t͡ʃ / nʲ_#
+s > t͡s / n_#
+ts > t͡s
+ds > t͡s
+t͡s > t͡sʲ / {PV}{*}*iː_# | {PV}{*}*{S}ɛi̯_# | {PV}{*}*rɛi̯_# | {PV}{*}*t͡ʃɛi̯_#
+t͡ss > t͡sʲsʲ / _#        // -cs, -dzs, -ss: the soft declension
+d͡zs > t͡sʲsʲ / _#
+ss > sʲsʲ / _#
+tʲ > t / sʲmʲi_#         // desmit and the numerals made with it
+v > w / _({H}|{S}|r|ʃ|ʒ|#)
+// voicing
+{D} > {T} / {*}_#
+{D} << {T} / _(p|t|k|f|s|ʃ|t͡s|t͡ʃ|x|pʲ|tʲ|kʲ|fʲ|sʲ|t͡sʲ)
+{T} << {D} / _(b|d|ɡ|z|ʒ|d͡z|d͡ʒ|bʲ|dʲ|ɡʲ|zʲ|d͡zʲ)
+n > ŋ / _(k|ɡ|kʲ|ɡʲ)
+
+[stress]
+initial
+
+[words]
+bet bʲˈæt
+
+[clitics]
+i a ka par pa nu da ar iz pi ni kai
+
+[num]
+%main
+0: nuļ
+1: vīns
+2: divi
+3: treis
+4: četri
+5: pīci
+6: seši
+7: septeni
+8: ostoni
+9: deveni
+10: desmit
+11: vīnpadsmit
+12: divpadsmit
+13: treispadsmit
+14: četrpadsmit
+15: pīcpadsmit
+16: sešpadsmit
+17: septeņpadsmit
+18: ostoņpadsmit
+19: deveņpadsmit
+20: divdesmit[ >>]
+30: treisdesmit[ >>]
+40: četrdesmit[ >>]
+50: pīcdesmit[ >>]
+60: sešdesmit[ >>]
+70: septeņdesmit[ >>]
+80: ostoņdesmit[ >>]
+90: deveņdesmit[ >>]
+100: symts[ >>]
+200: << symti[ >>]
+1000: tyukstūša[ >>]
+2000: << tyukstūšys[ >>]
+1000000: miljons[ >>]
+2000000: << miljoni[ >>]
+1000000000: miljards[ >>]
+2000000000: << miljardi[ >>]
+
+[symbols]
+% = procenti
+& = i
++ = pluss
+€ = eiro
+$ = dolari
+£ = muorcenis
+° = gradi
+
+[units]
+km = kilometrs, kilometri
+m = metrs, metri
+cm = centimetrs, centimetri
+kg = kilograms, kilogrami
+g = grams, grami
+l = litrs, litri
