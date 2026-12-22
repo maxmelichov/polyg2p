@@ -1,0 +1,114 @@
+// Afar (Qafar af) in the Latin alphabet of Dimis and Redo as used in Djibouti and Ethiopia (c = ħ, q = ʕ, x = ɖ). Source: Wikipedia,
+// Afar language (alphabet, phonemes, stress), after Kamil 2015; numerals after the dictionary headwords, joined with kee "and".
+// The spelling is phonemic: a double vowel is long, a double consonant is long. Stress is on the last syllable; the grammar gives
+// the first for negative verbs, which the spelling does not mark. Eritrean spelling (x = ħ, c = ʕ, dh = ɖ) is not read.
+// Not written here: the breath after a final stressed vowel (abeh), the quality ʌ of short a.
+name = Afar
+alias = aar qafar
+script = Latn
+gold = aar_latn_broad
+thousands = ,
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+â > aː
+ê > eː
+î > iː
+ô > oː
+û > uː
+b > b
+bb > bː
+t > t
+tt > tː
+s > s
+ss > sː
+c > ħ
+cc > ħː
+k > k
+kk > kː
+x > ɖ
+xx > ɖː
+d > d
+dd > dː
+q > ʕ
+qq > ʕː
+r > r
+rr > rː
+f > f
+ff > fː
+g > ɡ
+gg > ɡː
+l > l
+ll > lː
+m > m
+mm > mː
+n > n
+nn > nː
+w > w
+ww > wː
+h > h
+hh > hː
+y > j
+yy > jː
+p > p
+pp > pː
+v > v
+vv > vː
+z > z
+zz > zː
+j > d͡ʒ
+jj > d͡ʒː
+ch > t͡ʃ
+sh > ʃ
+kh > χ
+- > 0
+
+[stress]
+last
+
+[num]
+0: foyya
+1: inik
+2: nammay
+3: sidoc
+4: ferey
+5: konoy
+6: lacey
+7: malciin
+8: bacaar
+9: sagaal
+10: taban
+11: taban kee tiya
+12: taban kee >>
+20: labaatanna[ kee >>]
+30: soddom[ kee >>]
+40: morootom[ kee >>]
+50: kontom[ kee >>]
+60: lactam[ kee >>]
+70: malcina-taban[ kee >>]
+80: bacra-taban[ kee >>]
+90: sagla-taban[ kee >>]
+100: bool[ kee >>]
+200: << bool[ kee >>]
+1000: alfi[ kee >>]
+2000: << alfi[ kee >>]
+1000000: malyuun[ kee >>]
+2000000: << malyuun[ kee >>]
+1000000000: milyaar[ kee >>]
+2000000000: << milyaar[ kee >>]
+
+[symbols]
+& = kee
++ = kee
+
+[clitics]
+kee le ta
