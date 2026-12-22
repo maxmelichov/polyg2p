@@ -139,7 +139,12 @@ pub fn doubled_aspirates(s: &str) -> String {
 }
 
 pub fn is_vowel(c: char) -> bool {
-    "aeiouɐəʌæɨɔɛɪʊɑɯyøœɤʉɵ".contains(c)
+    matches!(c, 'a' | 'e' | 'i' | 'o' | 'u' | 'ɐ' | 'ə' | 'ʌ' | 'æ' | 'ɨ' | 'ɔ' | 'ɛ' | 'ɪ' | 'ʊ' | 'ɑ' | 'ɯ' | 'y' | 'ø' | 'œ' | 'ɤ' | 'ʉ' | 'ɵ')
+}
+
+/// `char::is_alphabetic` without the table look-up for the letters of IPA (all of U+00C0 to U+02C1 but × and ÷).
+fn is_letter(c: char) -> bool {
+    matches!(c, 'a'..='z' | '\u{c0}'..='\u{d6}' | '\u{d8}'..='\u{f6}' | '\u{f8}'..='\u{2c1}') || c.is_alphabetic()
 }
 
 impl Hist {
@@ -152,7 +157,7 @@ impl Hist {
                 self.v1 = c as u32;
                 self.vowels += 1;
                 self.gap = 0;
-            } else if c.is_alphabetic() {
+            } else if is_letter(c) {
                 self.gap += 1;
             }
         }
@@ -222,7 +227,7 @@ impl LetTag {
     }
 
     /// Beam search with the weights given by `wt` (the trainer passes its float table).
-    pub fn tag(&self, w: &[char], wt: &dyn Fn(usize) -> f32) -> Option<Vec<u16>> {
+    pub fn tag(&self, w: &[char], wt: &(impl Fn(usize) -> f32 + ?Sized)) -> Option<Vec<u16>> {
         if w.is_empty() || w.iter().any(|c| !self.letters.contains_key(c)) {
             return None;
         }
@@ -307,6 +312,11 @@ impl LetTag {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn letters_are_those_of_the_standard_library() {
+        assert!((0..0x3000).filter_map(char::from_u32).all(|c| super::is_letter(c) == c.is_alphabetic()));
+    }
+
     #[test]
     fn doubled_aspirates_lose_the_first_h() {
         assert_eq!(super::doubled_aspirates("ʌʈʰʈʰais"), "ʌʈʈʰais");

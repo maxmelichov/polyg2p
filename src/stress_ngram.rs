@@ -7,12 +7,14 @@
 
 pub struct NgramStress {
     grams: &'static [u8],
+    /// where the hashes with these upper 16 bits start: a word asks for some 45 n-grams, most of them unknown
+    starts: Vec<u32>,
     rows: &'static [u8],
     dim: usize,
     scale: f32,
     zero: f32,
     unk: usize,
-    /// (rows, cols, weights row by row, bias)
+    /// (outputs, inputs, weights input by input, bias)
     layers: Vec<(usize, usize, Vec<f32>, Vec<f32>)>,
     exc_hash: &'static [u8],
     exc_at: &'static [u8],
@@ -36,7 +38,10 @@ fn u32_at(b: &[u8], i: usize) -> u32 {
 }
 
 fn find(table: &[u8], h: u32) -> Option<usize> {
-    let (mut lo, mut hi) = (0, table.len() / 4);
+    find_in(table, h, 0, table.len() / 4)
+}
+
+fn find_in(table: &[u8], h: u32, mut lo: usize, mut hi: usize) -> Option<usize> {
     while lo < hi {
         let m = (lo + hi) / 2;
         match u32_at(table, m).cmp(&h) {
@@ -65,15 +70,24 @@ impl NgramStress {
             s
         };
         let grams = take(4 * n)?;
+        let mut starts = vec![0u32; (1 << 16) + 1];
+        for i in 0..n {
+            starts[(u32_at(grams, i) >> 16) as usize + 1] += 1;
+        }
+        for i in 0..1 << 16 {
+            starts[i + 1] += starts[i];
+        }
         let rows = take(n * dim)?;
         let mut layers = Vec::with_capacity(nl);
         for (r, c) in shapes {
             let f = |s: &[u8]| (0..s.len() / 4).map(|i| f32::from_bits(u32_at(s, i))).collect::<Vec<f32>>();
-            layers.push((r, c, f(take(4 * r * c)?), f(take(4 * r)?)));
+            // the file has the weights output by output; input by input the additions of a layer run side by side
+            let w = f(take(4 * r * c)?);
+            layers.push((r, c, (0..r * c).map(|i| w[i % r * c + i / r]).collect(), f(take(4 * r)?)));
         }
         let exc_hash = take(4 * ne)?;
         let exc_at = take(ne)?;
-        (unk < n).then_some(NgramStress { grams, rows, dim, scale, zero, unk, layers, exc_hash, exc_at, h0 })
+        (unk < n).then_some(NgramStress { grams, starts, rows, dim, scale, zero, unk, layers, exc_hash, exc_at, h0 })
     }
 
     /// Index of the stressed vowel among the `nv` vowels of a lower-case word.
@@ -97,7 +111,9 @@ impl NgramStress {
             let mut h = self.h0;
             for &ch in &c[i..] {
                 h = step(h, ch);
-                if let Some(row) = find(self.grams, fold(h)) {
+                let g = fold(h);
+                let b = (g >> 16) as usize;
+                if let Some(row) = find_in(self.grams, g, self.starts[b] as usize, self.starts[b + 1] as usize) {
                     add(row);
                 }
             }
@@ -107,14 +123,17 @@ impl NgramStress {
             n = 1;
         }
         let mut x: Vec<f32> = sum.iter().map(|&s| self.scale * (s as f32 / n as f32 - self.zero)).collect();
-        for (k, (r, c, w, b)) in self.layers.iter().enumerate() {
-            let relu = k + 1 < self.layers.len();
-            x = (0..*r)
-                .map(|i| {
-                    let y = w[i * c..(i + 1) * c].iter().zip(&x).fold(b[i], |a, (w, x)| a + w * x);
-                    if relu { y.max(0.0) } else { y }
-                })
-                .collect();
+        for (k, (r, _, w, b)) in self.layers.iter().enumerate() {
+            let mut y = b.clone();
+            for (w, x) in w.chunks_exact(*r).zip(&x) {
+                for (y, w) in y.iter_mut().zip(w) {
+                    *y += w * x;
+                }
+            }
+            if k + 1 < self.layers.len() {
+                y.iter_mut().for_each(|y| *y = y.max(0.0));
+            }
+            x = y;
         }
         let mut best = 0;
         for k in 1..nv.min(x.len()) {
