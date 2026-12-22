@@ -2108,6 +2108,10 @@ pub fn prenormalize(text: &str, lang: Lang) -> Option<String> {
     if abbrev_pass_lang(lang) {
         cur = expand_abbrevs(text, lang);
     }
+    // ru uk be pl cs sk sl lv: numbers take the case and gender of the sentence
+    if let Some(t) = crate::slavic_num::pass(cur.as_deref().unwrap_or(text), lang) {
+        cur = Some(t);
+    }
     if let Some(t) = bare_pass(cur.as_deref().unwrap_or(text), lang) {
         cur = Some(t);
     }

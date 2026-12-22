@@ -22,6 +22,7 @@ pub mod lexicon;
 pub mod nn;
 pub mod num;
 pub mod norm;
+mod slavic_num;
 pub mod units;
 pub mod ru;
 pub mod spell;
