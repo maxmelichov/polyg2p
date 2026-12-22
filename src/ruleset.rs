@@ -112,6 +112,8 @@ enum El {
     /// definition
     Class(Vec<(Vec<U>, usize)>, Req),
     AnyUnit(Req),
+    /// {letter} (a letter or a mark on one), {digit}, {space}: for `[text]`
+    Kind(char),
     Bound,
     Not(Box<El>),
     Rep(Box<El>, usize, usize),
@@ -169,6 +171,14 @@ pub struct Rules {
     keep_ties: bool,
     dotless_i: bool,
     hyphen_mapped: bool,
+    /// `typed = 1:ӏ`: characters people type for a letter
+    typed: Vec<(char, char)>,
+    /// `apostrophe = ʼ`: the letter that quote marks are typed for, and whether a quoted word keeps them too
+    apostrophe: Option<(char, bool)>,
+    text: Vec<Rule>,
+    jamo: bool,
+    /// `spelling_of = az`: `[pre]` writes the word in the spelling of this language, which reads the text
+    pub spelling_of: Option<&'static str>,
     words: HashMap<String, Vec<Seg>>,
     clitics: HashSet<String>,
     num: HashMap<&'static str, Vec<NumRule>>,
@@ -176,6 +186,9 @@ pub struct Rules {
     symbols: HashMap<char, &'static str>,
     abbrev: HashMap<String, &'static str>,
     pub decimal: &'static str,
+    /// `[units]`, in the form of `units.rs`
+    pub measures: Option<crate::units::UnitLang>,
+    pub unit_first: bool,
     pub minus: Option<&'static str>,
     pub comma_thousands: bool,
     pub letters: Option<&'static [&'static str; 26]>,
@@ -205,6 +218,11 @@ fn is_modifier(c: char) -> bool {
 
 fn is_tie(c: char) -> bool {
     matches!(c, '\u{0361}' | '\u{035C}')
+}
+
+/// Hangul syllables as their letters; everything else unchanged.
+fn jamo(s: &str) -> String {
+    s.chars().flat_map(|c| if ('\u{AC00}'..='\u{D7A3}').contains(&c) { c.nfd().collect::<Vec<_>>() } else { vec![c] }).collect()
 }
 
 /// Split a phone string into phones: a base letter with its diacritics, modifier letters and length mark; two
@@ -257,6 +275,8 @@ fn is_nucleus(p: &str) -> bool {
 
 struct Parser {
     r: Rules,
+    /// in `[text]`: capitals and spaces are kept
+    raw: bool,
     /// class name -> members as written
     classes: HashMap<String, Vec<String>>,
 }
@@ -281,7 +301,10 @@ impl Parser {
         if phon {
             phones(s).iter().map(|p| self.id(p)).collect()
         } else {
-            s.nfc().filter(|c| !c.is_whitespace()).map(|c| c as u32).collect()
+            // words are lower case when the rules see them
+            let s: String = s.nfc().filter(|c| !c.is_whitespace()).collect();
+            let s = if self.raw { s } else { self.r.lower(&s) };
+            if self.r.jamo { jamo(&s).chars().map(|c| c as u32).collect() } else { s.nfc().map(|c| c as u32).collect() }
         }
     }
 
@@ -340,6 +363,8 @@ impl Parser {
                     i = e + 1;
                     if name == "*" {
                         El::AnyUnit(req)
+                    } else if let ("letter" | "digit" | "space", false) = (name.as_str(), phon) {
+                        El::Kind(name.chars().next().unwrap())
                     } else {
                         let m = self.members(&name)?;
                         self.class_el(m, phon, req)
@@ -475,8 +500,8 @@ impl Parser {
             None => (rest.trim(), None),
         };
         let lhs = if lhs.trim() == "0" { vec![] } else { self.pattern(lhs, phon_in)? };
-        if lhs.iter().any(|e| matches!(e, El::Bound | El::Not(_) | El::Rep(..))) {
-            return Err("# ~ * + ? belong in the context, not on the left side".into());
+        if lhs.iter().any(|e| matches!(e, El::Bound | El::Not(_))) {
+            return Err("# and ~ belong in the context, not on the left side".into());
         }
         let ctx = match ctx {
             Some(c) => self.contexts(c, phon_in)?,
@@ -575,7 +600,7 @@ impl Rules {
     /// Compile a rule file; bad lines are left out and listed.
     pub fn parse(src: &'static str) -> (Rules, Vec<String>) {
         let mut errs = Vec::new();
-        let mut p = Parser { r: Rules { decimal: "", num_main: "", ..Default::default() }, classes: HashMap::new() };
+        let mut p = Parser { r: Rules { decimal: "", num_main: "", ..Default::default() }, raw: false, classes: HashMap::new() };
         let own: Vec<(usize, &'static str)> = src.lines().map(strip_comment).enumerate().map(|(i, l)| (i + 1, l)).filter(|(_, l)| !l.is_empty()).collect();
         // `include = xx`: the lines of another file first; its [map] rules come after this file's (first match wins)
         let inc = own.iter().take_while(|(_, l)| !l.starts_with('[')).find_map(|(_, l)| l.strip_prefix("include")?.trim().strip_prefix('=').map(str::trim));
@@ -620,11 +645,13 @@ impl Rules {
             }
         }
         let mut letters: Vec<(char, &'static str)> = Vec::new();
+        let (mut range, mut times) = ("", "");
+        let mut units: Vec<&'static str> = Vec::new();
         for (k, lines) in [&own, &base].into_iter().enumerate() {
             let included = k == 1;
             let mut sec = "";
             let mut set: &'static str = "";
-            let (mut pre, mut post, mut fin, mut stress) = (vec![], vec![], vec![], vec![]);
+            let (mut text, mut pre, mut post, mut fin, mut stress) = (vec![], vec![], vec![], vec![], vec![]);
             for &(n, l) in lines.iter() {
                 if let Some(s) = section(l) {
                     sec = s;
@@ -642,11 +669,39 @@ impl Rules {
                                 "minus" => p.r.minus = p.r.minus.filter(|_| included).or(Some(v)),
                                 "thousands" => p.r.comma_thousands = v == ",",
                                 "ties" => p.r.keep_ties = v == "yes",
+                                "typed" => {
+                                    for t in v.split_whitespace() {
+                                        let c: Vec<char> = t.chars().collect();
+                                        let [a, ':', b] = c[..] else { return Err("typed is CHARACTER:LETTER, separated by spaces".into()) };
+                                        if !b.is_alphabetic() || a.is_alphabetic() {
+                                            return Err(format!("typed {t}: from a character that is not a letter to one that is"));
+                                        }
+                                        if !p.r.typed.iter().any(|(x, _)| *x == a) {
+                                            p.r.typed.push((a, b));
+                                        }
+                                    }
+                                }
+                                "apostrophe" => {
+                                    let (c, always) = v.split_once(' ').map_or((v, false), |(c, w)| (c, w.trim() == "always"));
+                                    let c = c.chars().next().filter(|c| c.is_alphabetic()).ok_or("apostrophe is a letter such as ʼ or ʻ, and `always` after it if quoted words keep the marks")?;
+                                    p.r.apostrophe = p.r.apostrophe.filter(|_| included).or(Some((c, always)));
+                                }
+                                "unit_first" => p.r.unit_first = v == "yes",
+                                "range" => range = if included && !range.is_empty() { range } else { v },
+                                "times" => times = if included && !times.is_empty() { times } else { v },
+                                "spelling_of" => p.r.spelling_of = Some(v),
+                                "jamo" => p.r.jamo = v == "yes",
                                 "dotless_i" => p.r.dotless_i = v == "yes",
                                 _ => return Err(format!("unknown key {k}")),
                             }
                         }
                         "classes" => {}
+                        "text" => {
+                            p.raw = true;
+                            let r = p.rule(l, n, false, false);
+                            p.raw = false;
+                            text.push(r?)
+                        }
                         "pre" => pre.push(p.rule(l, n, false, false)?),
                         "map" => {
                             let r = p.rule(l, n, false, true)?;
@@ -725,6 +780,16 @@ impl Rules {
                                 p.r.symbols.insert(c, v);
                             }
                         }
+                        "units" => {
+                            // `km = kilometre, kilometres` (after 1, after other numbers), kept as units.rs writes it
+                            let (k, v) = kv()?;
+                            if k.is_empty() || v.is_empty() {
+                                return Err("expected UNIT = words[, words after other numbers than 1]".into());
+                            }
+                            if !units.iter().any(|u| u.split('=').next() == Some(k)) {
+                                units.push(Box::leak(format!("{k}={}", v.split(',').map(str::trim).collect::<Vec<_>>().join(",")).into_boxed_str()));
+                            }
+                        }
                         "abbrev" => {
                             let (k, v) = kv()?;
                             p.r.abbrev.entry(key(k.trim_end_matches('.'))).or_insert(v);
@@ -745,7 +810,7 @@ impl Rules {
                 }
             }
             // the included rewrites run before this file's
-            for (dst, mut v) in [(&mut p.r.pre, pre), (&mut p.r.post, post), (&mut p.r.fin, fin)] {
+            for (dst, mut v) in [(&mut p.r.text, text), (&mut p.r.pre, pre), (&mut p.r.post, post), (&mut p.r.fin, fin)] {
                 if included {
                     v.append(dst);
                     *dst = v;
@@ -768,6 +833,9 @@ impl Rules {
             } else {
                 errs.push(format!("[letters] lacks {missing}"));
             }
+        }
+        if !units.is_empty() || !range.is_empty() || !times.is_empty() {
+            p.r.measures = Some(crate::units::UnitLang { units: Vec::leak(units), range, times, form: crate::units::one_many });
         }
         for v in p.r.num.values_mut() {
             v.sort_by_key(|r| r.base);
@@ -827,11 +895,15 @@ impl Rules {
         if k.contains('-') && !self.hyphen_mapped {
             return k.split('-').filter(|p| !p.is_empty()).map(|p| self.word_traced(p, None)).collect();
         }
-        let mut w: Vec<Seg> = k.chars().map(|c| Seg { u: c as u32, s: 0 }).collect();
+        let k2 = if self.jamo { jamo(&k) } else { String::new() };
+        let mut w: Vec<Seg> = if self.jamo { &k2 } else { &k }.chars().map(|c| Seg { u: c as u32, s: 0 }).collect();
         for r in &self.pre {
             if apply(r, &mut w, self) {
                 note(&format!("pre:{}", r.line), self.show(&w));
             }
+        }
+        if self.spelling_of.is_some() {
+            return self.show(&w);
         }
         let mut w = self.map_word(&w, &mut |c| note("unmapped", c.to_string()));
         note("map", self.show(&w));
@@ -952,8 +1024,134 @@ impl Rules {
         out
     }
 
+    /// The characters of `typed` that stand for a letter, as that letter: next to a letter and not next to a digit
+    /// (Adyghe к1э is кӏэ, `1 кэ`, `21-рэ` and `2011гъ` keep their numbers).
+    pub fn retype<'t>(&self, text: &'t str) -> std::borrow::Cow<'t, str> {
+        let quote = |c: char| matches!(c, '\'' | '’' | '‘' | '`' | '´' | 'ʻ' | 'ʼ' | 'ʾ' | 'ʿ' | '′');
+        let quotes = self.apostrophe.is_some() && text.contains(quote);
+        let ordinals = self.num.contains_key("%ordinal") && text.contains(|c: char| c.is_ascii_digit());
+        if self.text.is_empty() && !quotes && !ordinals && (self.typed.is_empty() || !text.contains(|c| self.typed.iter().any(|(a, _)| *a == c))) {
+            return text.into();
+        }
+        let mut cs: Vec<char> = text.chars().collect();
+        if !self.text.is_empty() {
+            let mut w: Vec<Seg> = cs.iter().map(|&c| Seg { u: c as u32, s: 0 }).collect();
+            for r in &self.text {
+                apply(r, &mut w, self);
+            }
+            cs = w.iter().filter_map(|s| char::from_u32(s.u)).collect();
+        }
+        if let Some((to, always)) = self.apostrophe.filter(|_| quotes) {
+            let letter = |c: Option<&char>| c.is_some_and(|&c| (c.is_alphabetic() || is_combining(c)) && !quote(c));
+            // a mark before a word and one after the same or a later word are quotation marks, unless the text is
+            // that one word
+            let mut open: Option<usize> = None;
+            let one_word = !text.trim().contains(char::is_whitespace);
+            for i in 0..cs.len() {
+                if !quote(cs[i]) {
+                    continue;
+                }
+                let (l, r) = (i > 0 && letter(cs.get(i - 1)), letter(cs.get(i + 1)));
+                if l || r {
+                    let plain = !matches!(cs[i], 'ʻ' | 'ʼ' | 'ʾ' | 'ʿ');
+                    if plain && !always && !one_word && !l {
+                        open = Some(i);
+                    } else if let (true, false, Some(o)) = (plain, r, open) {
+                        (cs[o], cs[i]) = ('"', '"');
+                        open = None;
+                        continue;
+                    }
+                    cs[i] = to;
+                }
+            }
+        }
+        for i in 0..cs.len() {
+            let Some(&(_, to)) = self.typed.iter().find(|(a, _)| *a == cs[i]) else { continue };
+            let (l, r) = (i.checked_sub(1).map(|j| cs[j]), cs.get(i + 1).copied());
+            let near = |f: &dyn Fn(char) -> bool| l.is_some_and(f) || r.is_some_and(f);
+            if near(&|c| c.is_alphabetic() || is_combining(c)) && !near(&|c| c.is_ascii_digit()) {
+                cs[i] = to;
+            }
+        }
+        let s: String = cs.into_iter().collect();
+        if ordinals { self.ordinals(&s).into() } else { s.into() }
+    }
+
+    /// The language of `spelling_of`, unless that is itself a second script.
+    pub fn spelling_target(&self) -> Option<crate::Lang> {
+        self.spelling_of.and_then(crate::Lang::parse).filter(|l| l.rule_file().is_none_or(|e| e.rules().spelling_of.is_none()))
+    }
+
+    /// The text in the spelling of `spelling_of`: every word through `[pre]`, its capitals kept.
+    pub fn respell(&self, text: &str) -> String {
+        let turkic = matches!(self.spelling_of, Some("az" | "tr"));
+        let up = |c: char| if turkic && c == 'i' { "İ".to_string() } else { c.to_uppercase().collect() };
+        let mut out = String::with_capacity(text.len() * 2);
+        let mut run = String::new();
+        // (the space at the end closes the last word)
+        for c in text.chars().chain([' ']) {
+            if c.is_alphabetic() || crate::text::is_mark(c) || crate::text::is_script_mark(c) {
+                run.push(c);
+                continue;
+            }
+            if !run.is_empty() {
+                let new = self.word(&self.lower(&run));
+                let caps = run.chars().filter(|c| c.is_uppercase()).count();
+                if caps > 1 && caps == run.chars().filter(|c| c.is_alphabetic()).count() {
+                    out.extend(new.chars().map(up));
+                } else if caps > 0 && run.chars().next().is_some_and(char::is_uppercase) {
+                    let mut cs = new.chars();
+                    out.extend(cs.next().map(up));
+                    out.push_str(cs.as_str());
+                } else {
+                    out.push_str(&new);
+                }
+                run.clear();
+            }
+            out.push(c);
+        }
+        out.pop();
+        out
+    }
+
+    /// `19-кылым`: a whole number joined by a hyphen to a word of three letters or more is an ordinal (`%ordinal` of
+    /// `[num]`); shorter tails are case endings (`5-ке`).
+    fn ordinals(&self, text: &str) -> String {
+        let cs: Vec<char> = text.chars().collect();
+        let mut out = String::with_capacity(text.len());
+        let mut i = 0;
+        while i < cs.len() {
+            if !cs[i].is_ascii_digit() {
+                out.push(cs[i]);
+                i += 1;
+                continue;
+            }
+            let e = i + cs[i..].iter().take_while(|c| c.is_ascii_digit()).count();
+            let tail = cs.get(e + 1..).map_or(0, |r| r.iter().take_while(|c| c.is_alphabetic()).count());
+            let own = i == 0 || !(cs[i - 1].is_alphanumeric() || matches!(cs[i - 1], '.' | ',' | '-' | '–' | '/' | ':'));
+            let digits: String = cs[i..e].iter().collect();
+            match digits.parse::<u128>() {
+                Ok(n) if own && cs.get(e) == Some(&'-') && tail >= 3 => {
+                    out.push_str(&self.number("%ordinal", n).join(" "));
+                    out.push(' ');
+                    i = e + 1;
+                }
+                _ => {
+                    out.push_str(&digits);
+                    i = e;
+                }
+            }
+        }
+        out
+    }
+
     pub fn symbol(&self, c: char) -> Option<&'static str> {
         self.symbols.get(&c).copied()
+    }
+
+    /// Is `lw` a word of the file's own lists (a one-letter preposition is not a letter name)?
+    pub fn listed(&self, lw: &str) -> bool {
+        self.clitics.contains(lw) || self.words.contains_key(lw)
     }
 
     pub fn abbrev(&self, k: &str) -> Option<&'static str> {
@@ -971,8 +1169,12 @@ impl Rules {
 
     /// The words of a cardinal number; digit by digit above the largest rule, none without a `[num]` section.
     pub fn cardinal(&self, n: u128) -> Vec<String> {
+        self.number(self.num_main, n)
+    }
+
+    fn number(&self, set: &str, n: u128) -> Vec<String> {
         let mut s = String::new();
-        if self.num_main.is_empty() || !self.spell(self.num_main, n, 0, &mut s) {
+        if set.is_empty() || !self.spell(set, n, 0, &mut s) {
             s.clear();
             for d in n.to_string().bytes() {
                 self.spell(self.num_main, (d - b'0') as u128, 0, &mut s);
@@ -1101,6 +1303,14 @@ fn walk(els: &[El], w: &[Seg], pos: usize, dir: i8, caps: &mut Vec<usize>) -> Op
         }
         El::AnyUnit(r) => {
             next(pos).filter(|s| ok(s, *r))?;
+            return walk(rest, w, step(pos, 1), dir, caps);
+        }
+        El::Kind(k) => {
+            next(pos).and_then(|s| char::from_u32(s.u)).filter(|&c| match k {
+                'l' => c.is_alphabetic() || is_combining(c),
+                'd' => c.is_ascii_digit(),
+                _ => c.is_whitespace(),
+            })?;
             return walk(rest, w, step(pos, 1), dir, caps);
         }
         El::Class(m, r) => {
@@ -1275,6 +1485,9 @@ mod tests {
     fn shipped_files_are_clean() {
         for e in all() {
             assert!(e.check().is_empty(), "{}: {:?}", e.code, e.check());
+            if let Some(l) = e.rules().spelling_of {
+                assert!(crate::Lang::parse(l).is_some_and(|l| l.implemented() && l.rule_file().is_none_or(|e| e.rules().spelling_of.is_none())), "{}: spelling_of {l}", e.code);
+            }
             assert!(crate::Lang::parse(e.code).is_some_and(|l| l.code() == e.code), "{}: the code belongs to another language", e.code);
             for n in [0, 1, 7, 10, 11, 19, 20, 21, 42, 99, 100, 101, 110, 200, 999, 1000, 1001, 2024, 10_000, 123_456, 1_000_000] {
                 assert!(!e.rules().has_numbers() || !e.rules().cardinal(n).is_empty(), "{} {n}", e.code);
@@ -1294,6 +1507,46 @@ mod tests {
         for (w, p) in [("cena", "sˈenə"), ("cad", "kˈat"), ("chata", "t͡ʃˈatə"), ("tábana", "tˈabanə"), ("pitab", "pitˈap"), ("x", "ˈɛks"), ("de", "de"), ("tha", "tʰˈə"), ("ca-ta", "kˈətˈə"), ("", "")] {
             assert_eq!(r.word(w), p, "{w}");
         }
+    }
+
+    #[test]
+    fn apostrophes_and_text_rules() {
+        let r = rules("apostrophe = ʻ\n[map]\na > a\n");
+        for (a, b) in [("Hawai‘i nei, ‘O wau", "Hawaiʻi nei, ʻO wau"), ("'okina", "ʻokina"), ("he said 'aka' and 'ka ta'.", "he said \"aka\" and \"ka ta\"."), ("ta' ka'a", "taʻ kaʻa"), ("'aka'", "ʻakaʻ"), ("' a", "' a"), ("5' 6'", "5' 6'")] {
+            assert_eq!(r.retype(a), b);
+        }
+        let r = rules("[classes]\nD = 1 2 3\nS = ₁ ₂ ₃\n[text]\n\\{ {letter}+ \\} > 0\n{D} > {S} / {letter}_~{digit}\n\\. > \\- / {letter}_{letter}\n⸢ > 0\n: > ː / {letter}_{letter}\n[map]\na > a\n");
+        for (a, b) in [("{d}En-lil2", "En-lil₂"), ("GAL.LA. e22", "GAL-LA. e22"), ("⸢ta:k: ", "taːk: ")] {
+            assert_eq!(r.retype(a), b);
+        }
+        let r = rules("script = Hang\njamo = yes\n[map]\nᄀ > k\nᄅ > ɾ\nᅳ > ɨ\n그 > ɡɨ\nᆞ > ʌ\n");
+        assert_eq!(r.word("그르"), "ɡɨɾɨ");
+        // capitals on the left side of a rule match the lower-cased word
+        assert_eq!(rules("[map]\nᎠ > a\nB > b\n").word("Ꭰb".to_lowercase().as_str()), "ab");
+    }
+
+    #[test]
+    fn units_and_ordinals() {
+        let r = rules("range = to\n[map]\na > a\n[units]\nkm = kilo, kilos\n[num]\n1: one\n5: five\n%ordinal:\n5: fifth\n");
+        assert_eq!(r.measures.as_ref().map(|m| (m.units[0], m.range)), Some(("km=kilo,kilos", "to")));
+        for (a, b) in [("5-year", "fifth year"), ("5-ke 5-5 1.5-year x5-year", "5-ke 5-5 1.5-year x5-year"), ("5 km", "5 km")] {
+            assert_eq!(r.retype(a), b);
+        }
+    }
+
+    #[test]
+    fn spelling_of_another_language() {
+        let r = rules("spelling_of = az\nscript = Cyrl\n[pre]\nа > a\nб > b\nи > i\nш > ş\n");
+        assert_eq!(r.respell("Баш, ИШ 12 иб!"), "Baş, İŞ 12 ib!");
+    }
+
+    #[test]
+    fn typed_letters() {
+        let r = rules("typed = 1:ӏ |:ӏ ':ʼ\n[map]\nк > k\n");
+        for (a, b) in [("к1э к|э 1эгу шъо1", "кӏэ кӏэ ӏэгу шъоӏ"), ("1 кэ к 1", "1 кэ к 1"), ("21-рэ 1-рэ 2011гъ 11гъ", "21-рэ 1-рэ 2011гъ 11гъ"), ("к1эк1э", "кӏэкӏэ"), ("ta' 'a' '", "taʼ ʼaʼ '")] {
+            assert_eq!(r.retype(a), b);
+        }
+        assert!(!parse("typed = 1\n").1.is_empty() && !parse("typed = a:b\n").1.is_empty());
     }
 
     #[test]
