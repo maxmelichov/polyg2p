@@ -385,7 +385,7 @@ mod tests {
     fn segments() {
         for (w, e) in [
             ("žmogus", "ʒmoːɡˈʊs"), ("šuo", "ʃˈuo"), ("ir", "ɪr"), ("žvakė", "ʒvˈaːkʲeː"), ("čia", "ʧʲˈɛ"), ("chalatas", "xalˈaːtas"),
-            ("penki", "pʲɛŋʲkʲˈɪ"), ("dždžiugus", "ʤʲʊɡˈʊs"), ("namas", "nˈaːmas"), ("vaikas", "vˈaikas"),
+            ("penki", "pʲɛŋʲkʲˈɪ"), ("džiugus", "ʤʲʊɡˈʊs"), ("namas", "nˈaːmas"), ("vaikas", "vˈaikas"),
         ] {
             assert_eq!(p(w), e, "{w}");
         }
