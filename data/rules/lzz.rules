@@ -1,0 +1,138 @@
+// Laz, in the two alphabets in use: Mkhedruli (Georgia) and Latin (Turkey, alphabet of Lazoğlu and Feurstein, 1984).
+// Sources: Wikipedia "Laz language" (inventory, both alphabets) and Russian "Лазский язык" (stress); numbers: Omniglot and
+// E. Chan, Numeral systems of the world.
+// The Latin letters are first turned into Mkhedruli, so foreign words in Latin letters are read as Laz too.
+// One letter is one phoneme; the vowels are written ɑ ɛ ɔ as in the descriptions. The aspiration of ts tʃ (against the
+// ejectives) is not written. In the dialects of Vitse, Arkabi and Khopa r is lost between vowels (oxori, oxoi house); the
+// spelling has it and it is kept.
+// Stress is on the last syllable but one; verbs with a preverb or the negation have it one earlier (dóbçari), which is not
+// recognised.
+name = Laz
+alias = lazuri lzz-ge
+script = Geor
+gold = lzz_geor_broad
+decimal = მთელი
+minus = მინუს
+
+[classes]
+// the Latin alphabet, letter by letter in Mkhedruli
+LL = a b c d e f g h i j k l m n o p q r s t u v w x y z ç ğ ǩ ş ť ž ʒ ǯ ı A B C D E F G H I J K L M N O P Q R S T U V W X Y Z Ç Ğ Ǩ Ş Ť Ž Ʒ Ǯ İ Ĭ
+LG = ა ბ ჯ დ ე ჶ გ ჰ ი ჟ ქ ლ მ ნ ო ფ ყ რ ს თ უ ვ ჳ ხ ჲ ზ ჩ ღ კ შ ტ ძ ც წ ი ა ბ ჯ დ ე ჶ გ ჰ ი ჟ ქ ლ მ ნ ო ფ ყ რ ს თ უ ვ ჳ ხ ჲ ზ ჩ ღ კ შ ტ ძ ც წ ი ი
+LQ = ’ ʼ ′ ‘ ʹ '
+
+[text]
+// letters with a separate caron, and the ejectives written with an apostrophe
+[kK]̌ > კ
+[pP]̌ > პ
+[tT]̌ > ტ
+[çÇ]̌ > ჭ
+[zZ]̌ > ძ
+[ʒƷ]̌ > წ
+[kK]{LQ} > კ
+[pP]{LQ} > პ
+[tT]{LQ} > ტ
+[çÇ]{LQ} > ჭ
+[ʒƷ]{LQ} > წ
+// digraphs of other romanisations
+[dD][zZ] > ძ
+[dD]j > ჯ
+[gG]h > ღ
+[sS]h > შ
+{LL} > {LG}
+
+[map]
+ა > ɑ
+ბ > b
+გ > ɡ
+დ > d
+ე > ɛ
+ვ > v
+ზ > z
+თ > tʰ
+ი > i
+კ > kʼ
+ლ > l
+მ > m
+ნ > n
+ო > ɔ
+პ > pʼ
+ჟ > ʒ
+რ > r
+ს > s
+ტ > tʼ
+უ > u
+ფ > pʰ
+ქ > kʰ
+ღ > ɣ
+ყ > qʼ
+შ > ʃ
+ჩ > t͡ʃ
+ც > t͡s
+ძ > d͡z
+წ > t͡sʼ
+ჭ > t͡ʃʼ
+ხ > x
+ჯ > d͡ʒ
+ჰ > h
+ჲ > j
+ჸ > ʔ
+ჷ > ə
+ჶ > f
+ჳ > w
+ჴ > qʰ
+ჱ > ɛj
+
+[post]
+n > ŋ / _(ɡ|kʰ|kʼ)
+
+[stress]
+-2
+
+[clitics]
+დო
+
+[num]
+%main
+0: სუჶური
+1: არ
+2: ჟურ
+3: სუმ
+4: ოთხო
+5: ხუთ
+6: ანში
+7: შქვით
+8: ოვრო
+9: ჩხორო
+10: ვით
+11: ვიტო>>
+20: ეჩი
+21/20: ეჩიდო>>
+40/20: ჟურნეჩი
+41/20: ჟურნეჩიდო>>
+60/20: სუმენეჩი
+61/20: სუმენეჩიდო>>
+80/20: ოთხონეჩი
+81/20: ოთხონეჩიდო>>
+100: ოში[ დო >>]
+200: <%stem<ოში[ დო >>]
+1000: შილჲა[ >>]
+2000: <<შილჲა[ >>]
+10000/1000: << შილჲა[ >>]
+1000000: მილიონი[ >>]
+2000000: << მილიონი[ >>]
+%stem
+2: ჟურ
+3: სუმ
+4: ოთხ
+5: ხუთ
+6: ანშ
+7: შქვით
+8: ოვრ
+9: ჩხორ
+
+[symbols]
+% = პროცენტი
+& = დო
++ = პლიუს
+€ = ევრო
+$ = დოლარი
