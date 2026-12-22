@@ -3,6 +3,7 @@
 name = Uyghur (Latin script)
 alias = uig-latn ug-latn-cn
 script = Latn
+status = unmeasured
 include = ug
 decimal = pütün
 minus = minus
