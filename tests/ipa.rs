@@ -260,6 +260,8 @@ const SAMPLES: &[(&str, &str)] = &[
     ("hyw", "Պոլսոյ մէջ 25 մարդ կայ"),
     ("zh", "你好，我今天去北京，25 个人。"),
     ("yue", "你好，我今日去香港，25 個人。"),
+    ("my", "မင်္ဂလာပါ မြန်မာနိုင်ငံ ၂၅"),
+    ("km", "សួស្តី ខ្ញុំរៀនភាសាខ្មែរ ២៥"),
 ];
 
 /// The left-hand sides of the `[map]` section of a rule file, as a text.

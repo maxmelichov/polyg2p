@@ -48,6 +48,8 @@ pub mod lo;
 pub mod hy;
 pub mod ka;
 pub mod vi;
+pub mod my;
+pub mod km;
 pub mod ko;
 pub mod nl;
 pub mod cs;
@@ -188,6 +190,10 @@ pub enum Lang {
     Th,
     /// Lao (Vientiane).
     Lo,
+    /// Burmese (Myanmar script, `my.rs`)
+    My,
+    /// Khmer (`km.rs`)
+    Km,
     Ko,
     /// Latin American Spanish (espeak's es-419): seseo, yeísmo
     EsLa,
@@ -325,6 +331,8 @@ impl Lang {
             "vi" | "vie" => Some(Lang::Vi),
             "th" | "tha" | "th-th" => Some(Lang::Th),
             "lo" | "lao" | "lo-la" => Some(Lang::Lo),
+            "my" | "mya" | "bur" => Some(Lang::My),
+            "km" | "khm" => Some(Lang::Km),
             "ka" | "kat" => Some(Lang::Ka),
             "hy" | "hye" => Some(Lang::Hy),
             "hyw" | "hy-arevmda" => Some(Lang::Hyw),
@@ -400,7 +408,7 @@ impl Lang {
     }
 
     /// Every language code the crate knows, in a stable order.
-    pub const ALL: &[Lang] = &[Lang::En, Lang::EnGb, Lang::EnAu, Lang::EnNz, Lang::EnIn, Lang::EnSc, Lang::EnIe, Lang::EnCa, Lang::Es, Lang::EsLa, Lang::It, Lang::De, Lang::Ru, Lang::Fr, Lang::Pt, Lang::Pl, Lang::Uk, Lang::Tr, Lang::Nl, Lang::Cs, Lang::El, Lang::Ro, Lang::Hu, Lang::Fi, Lang::Sv, Lang::Id, Lang::Ca, Lang::Ar, Lang::ArLev, Lang::ArLb, Lang::ArSy, Lang::ArJo, Lang::ArPs, Lang::ArPsRural, Lang::ArEg, Lang::ArSaid, Lang::ArGulf, Lang::ArNajd, Lang::ArHijz, Lang::ArBh, Lang::ArOm, Lang::ArBdw, Lang::ArIq, Lang::ArYe, Lang::ArSd, Lang::ArMa, Lang::ArDz, Lang::ArTn, Lang::ArLy, Lang::Am, Lang::Bg, Lang::Da, Lang::Et, Lang::Hr, Lang::Lt, Lang::Lv, Lang::Sk, Lang::Sl, Lang::Ti, Lang::Sw, Lang::Ha, Lang::Zu, Lang::Xh, Lang::Af, Lang::Rw, Lang::Sn, Lang::Om, Lang::Hi, Lang::Mr, Lang::Ne, Lang::Bn, Lang::Pa, Lang::Gu, Lang::Ta, Lang::Te, Lang::Kn, Lang::Ml, Lang::Si, Lang::Ko, Lang::Lb, Lang::Be, Lang::Mn, Lang::La, Lang::Eo, Lang::Ms, Lang::Tl, Lang::Sq, Lang::Az, Lang::Uz, Lang::Kk, Lang::Hy, Lang::Hyw, Lang::Ka, Lang::Vi, Lang::Ja, Lang::Zh, Lang::ZhTw, Lang::Yue, Lang::Th, Lang::Lo];
+    pub const ALL: &[Lang] = &[Lang::En, Lang::EnGb, Lang::EnAu, Lang::EnNz, Lang::EnIn, Lang::EnSc, Lang::EnIe, Lang::EnCa, Lang::Es, Lang::EsLa, Lang::It, Lang::De, Lang::Ru, Lang::Fr, Lang::Pt, Lang::Pl, Lang::Uk, Lang::Tr, Lang::Nl, Lang::Cs, Lang::El, Lang::Ro, Lang::Hu, Lang::Fi, Lang::Sv, Lang::Id, Lang::Ca, Lang::Ar, Lang::ArLev, Lang::ArLb, Lang::ArSy, Lang::ArJo, Lang::ArPs, Lang::ArPsRural, Lang::ArEg, Lang::ArSaid, Lang::ArGulf, Lang::ArNajd, Lang::ArHijz, Lang::ArBh, Lang::ArOm, Lang::ArBdw, Lang::ArIq, Lang::ArYe, Lang::ArSd, Lang::ArMa, Lang::ArDz, Lang::ArTn, Lang::ArLy, Lang::Am, Lang::Bg, Lang::Da, Lang::Et, Lang::Hr, Lang::Lt, Lang::Lv, Lang::Sk, Lang::Sl, Lang::Ti, Lang::Sw, Lang::Ha, Lang::Zu, Lang::Xh, Lang::Af, Lang::Rw, Lang::Sn, Lang::Om, Lang::Hi, Lang::Mr, Lang::Ne, Lang::Bn, Lang::Pa, Lang::Gu, Lang::Ta, Lang::Te, Lang::Kn, Lang::Ml, Lang::Si, Lang::Ko, Lang::Lb, Lang::Be, Lang::Mn, Lang::La, Lang::Eo, Lang::Ms, Lang::Tl, Lang::Sq, Lang::Az, Lang::Uz, Lang::Kk, Lang::Hy, Lang::Hyw, Lang::Ka, Lang::Vi, Lang::My, Lang::Km, Lang::Ja, Lang::Zh, Lang::ZhTw, Lang::Yue, Lang::Th, Lang::Lo];
 
     pub fn code(self) -> &'static str {
         match self {
@@ -499,6 +507,8 @@ impl Lang {
             Lang::Vi => "vi",
             Lang::Th => "th",
             Lang::Lo => "lo",
+            Lang::My => "my",
+            Lang::Km => "km",
             Lang::Ko => "ko",
             Lang::Ja => "ja",
             Lang::Zh => "zh",
@@ -515,7 +525,7 @@ impl Lang {
 
     /// Languages whose own script is not Latin and that new text mixes with Latin words (see `push_word`).
     pub fn is_non_latin(self) -> bool {
-        self.is_indic() || matches!(self, Lang::Ko | Lang::Ka | Lang::Hy | Lang::Hyw | Lang::Be | Lang::Kk | Lang::Mn | Lang::Am | Lang::Ti | Lang::Uk | Lang::El | Lang::Th | Lang::Lo) || self.ar_dialect().is_some() || self.rule_file().is_some_and(|e| e.script != "Latn")
+        self.is_indic() || matches!(self, Lang::Ko | Lang::My | Lang::Km | Lang::Ka | Lang::Hy | Lang::Hyw | Lang::Be | Lang::Kk | Lang::Mn | Lang::Am | Lang::Ti | Lang::Uk | Lang::El | Lang::Th | Lang::Lo) || self.ar_dialect().is_some() || self.rule_file().is_some_and(|e| e.script != "Latn")
     }
 
     /// A code with an optional private-use register subtag, Arabic dialects only: `ar-eg-x-casual`,
@@ -627,6 +637,8 @@ impl Lang {
             Lang::Vi => vi::IMPLEMENTED,
             Lang::Th => th::IMPLEMENTED,
             Lang::Lo => lo::IMPLEMENTED,
+            Lang::My => my::IMPLEMENTED,
+            Lang::Km => km::IMPLEMENTED,
             Lang::Ko => ko::IMPLEMENTED,
             Lang::Ja | Lang::Zh | Lang::ZhTw | Lang::Yue => true,
             Lang::Rules(_) => true,
@@ -1211,6 +1223,8 @@ impl G2p {
             Lang::Vi => vi::join(&mut outs),
             Lang::Th => th::join(&mut outs),
             Lang::Lo => lo::join(&mut outs),
+            Lang::My => my::join(&mut outs),
+            Lang::Km => km::join(&mut outs),
             Lang::Ko => ko::join(&mut outs),
             // Japanese and Chinese do not use the word pipeline (see `phonemize`)
             Lang::Ja | Lang::Zh | Lang::ZhTw | Lang::Yue => {}
@@ -1255,6 +1269,9 @@ impl G2p {
             Lang::Vi => Some(vi::prenormalize(text)),
             Lang::Th => Some(th::prenormalize(text)),
             Lang::Lo => Some(lo::prenormalize(text)),
+            // words are not separated: these also segment
+            Lang::My => Some(my::prenormalize(text)),
+            Lang::Km => Some(km::prenormalize(text)),
             Lang::Ha => Some(ha::prenormalize(text)),
             // abbreviations, Greek-capital acronyms, ranges, fractions, degrees (el_text.rs)
             Lang::El => Some(el_text::prenormalize(text)),
@@ -1275,7 +1292,7 @@ impl G2p {
         let text = pre2.as_deref().unwrap_or(text);
         // native digits of the Brahmic scripts are read as the ASCII digits
         let digits;
-        let native = lang.is_indic() || matches!(lang, Lang::Th | Lang::Lo) || lang.rule_file().is_some_and(|e| e.script != "Latn");
+        let native = lang.is_indic() || matches!(lang, Lang::My | Lang::Km | Lang::Th | Lang::Lo) || lang.rule_file().is_some_and(|e| e.script != "Latn");
         let text = if native && text.chars().any(|c| native_digit(c).is_some()) {
             digits = text.chars().map(|c| native_digit(c).unwrap_or(c)).collect::<String>();
             digits.as_str()
@@ -1672,6 +1689,8 @@ impl G2p {
                 Lang::Vi => vi::word(&lw),
                 Lang::Th => th::word(&lw),
                 Lang::Lo => lo::word(&lw),
+                Lang::My => my::word(&lw),
+                Lang::Km => km::word(&lw),
                 Lang::Ko => ko::word(&lw),
                 Lang::Ja | Lang::Zh | Lang::ZhTw | Lang::Yue => String::new(),
                 Lang::Rules(i) => {
@@ -1893,6 +1912,8 @@ fn script_lang(w: &str) -> Option<Lang> {
             0x0D80..=0x0DFF => Lang::Si,
             0x0E00..=0x0E7F => Lang::Th,
             0x0E80..=0x0EFF => Lang::Lo,
+            0x1000..=0x109F => Lang::My,
+            0x1780..=0x17FF => Lang::Km,
             _ => return None,
         };
         match found {
@@ -1931,6 +1952,8 @@ fn script_of(l: Lang) -> u8 {
         Lang::Th => 19,
         Lang::Lo => 20,
         Lang::Ar => 17,
+        Lang::My => 21,
+        Lang::Km => 22,
         Lang::Rules(_) => match l.rule_file().map_or("Latn", |e| e.script) {
             "Latn" => 0,
             "Cyrl" => 1,
@@ -1950,6 +1973,8 @@ fn script_of(l: Lang) -> u8 {
             "Arab" => 17,
             "Thai" => 19,
             "Laoo" => 20,
+            "Mymr" => 21,
+            "Khmr" => 22,
             "Hang" => 3,
             "Jpan" | "Kana" | "Hira" => 16,
             _ => 18,

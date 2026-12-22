@@ -336,6 +336,23 @@ yue.lex - Cantonese lexicon (src/yue.rs), 3.4 MB, in the wheel: built by tools/b
     conditions and the following disclaimer. 2. Redistributions in binary form must reproduce the above copyright notice,
     this list of conditions and the following disclaimer in the documentation and/or other materials provided with the
     distribution. THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED
+data/km_lex.tsv (Khmer word list with pronunciations), in the wheel
+    Derived from the Khmer lexicon of Google's language resources (km/data/lexicon.tsv,
+    https://github.com/google/language-resources), Copyright 2018 Google Inc., licensed under the Creative Commons
+    Attribution 4.0 International licence (https://creativecommons.org/licenses/by/4.0/). Changes, made by
+    tools/km_lex.py: only the Khmer-script entries, the first pronunciation of each, and the notation of src/km.rs.
+
+data/my_words.txt (Burmese word list), in the wheel
+    Derived by tools/my_words.py from burmesedict.txt of ICU, part of github.com/kanyawtech/myanmar-karen-word-lists:
+    Copyright (c) 2014 International Business Machines Corporation and others. All Rights Reserved.
+    Copyright (c) 2013, LeRoy Benjamin Sharon. All rights reserved.
+    Redistribution and use in source and binary forms, with or without modification, are permitted provided that the
+    following conditions are met: Redistributions of source code must retain the above copyright notice, this list of
+    conditions and the following disclaimer. Redistributions in binary form must reproduce the above copyright
+    notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided
+    with the distribution. Neither the name Myanmar Karen Word Lists, nor the names of its contributors may be used to
+    endorse or promote products derived from this software without specific prior written permission.
+    THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED
     WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
     PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT,
     INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE
@@ -353,3 +370,9 @@ yue.lex - Cantonese lexicon (src/yue.rs), 3.4 MB, in the wheel: built by tools/b
     IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN
     ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
     DEALINGS IN THE SOFTWARE.
+    LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY
+    OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+src/my.rs (Zawgyi to Unicode)
+    The code point mapping follows ZawgyiToUnicodeConverter of https://github.com/google/myanmar-tools,
+    Copyright 2017 Google LLC, Apache License 2.0; rewritten.
