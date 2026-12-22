@@ -77,6 +77,7 @@ pub mod lt;
 pub mod lv;
 pub mod sk;
 pub mod sl;
+pub mod stress_ngram;
 pub mod indic;
 pub mod dravid;
 pub mod hi;
