@@ -251,3 +251,49 @@ sv-nst.lex - Swedish pronunciation lexicon, in the wheel: converted by tools/sv_
     licence "CC Zero (public domain)", https://creativecommons.org/publicdomain/zero/1.0/). Proper names,
     acronyms and abbreviations are left out, some source errors are repaired or left out, and the notation is
     changed to the one of src/sv.rs.
+
+zh.lex - Mandarin lexicon (src/zh.rs), 2.1 MB, in the wheel: built by tools/build_zh.py from permissively licensed sources
+    Unihan database, Unihan_Readings.txt of Unicode 18.0 (kMandarin, kHanyuPinlu, kTGHZ2013, kXHC1983): Unicode License
+        v3, Copyright (c) 1991-2026 Unicode, Inc., https://www.unicode.org/terms_of_use.html
+    jieba word list with counts (dict.txt): MIT, Copyright (c) 2013 Sun Junyi, https://github.com/fxsjy/jieba
+    McBopomofo phrase readings (BPMFMappings.txt; also the readings of zh-tw): MIT, Copyright (c) 2011-2026 Mengjuei
+        Hsieh et al., https://github.com/openvanilla/McBopomofo
+    AISHELL-1 lexicon (OpenSLR 33), THCHS-30 lexicon (OpenSLR 18) and the training transcripts with pinyin of AISHELL-3
+        (OpenSLR 93; the dev part of a hash split, for counts and the context weights): Apache-2.0
+    OpenCC TSCharacters.txt (traditional to simplified): Apache-2.0, https://github.com/BYVoid/OpenCC
+    Tatoeba sentences with human-reviewed pinyin (only as training data of the context weights, packs/zh-ctx.tsv; the dev
+        part of a hash split): CC BY 2.0 FR, attribution: Tatoeba contributors, https://tatoeba.org
+    packs/zh-neutral.txt, packs/zh-words.tsv: written by the polyg2p authors
+
+yue.lex - Cantonese lexicon (src/yue.rs), 3.4 MB, in the wheel: built by tools/build_yue.py from
+    rime-cantonese and rime-cantonese-upstream (characters, words, phrases, counts), by the Cantonese Computational
+        Linguistics Infrastructure Development Workgroup (CanCLID): CC BY 4.0, https://github.com/rime/rime-cantonese,
+        https://github.com/CanCLID/rime-cantonese-upstream; changed: keyed by simplified characters, merged with the
+        sources below. The ODbL file jyut6ping3.maps is not used.
+    ToJyutping readings (trie.txt): BSD-2-Clause, Copyright (c) 2024 Cantonese Computational Linguistics Infrastructure
+        Development Workgroup, https://github.com/CanCLID/ToJyutping (licence text below)
+    HKCanCor (reading counts of the dev part of a hash split of its files): CC BY 4.0, attribution: Luke & Wong, 2015
+    Unihan kCantonese (Unicode License v3), OpenCC TSCharacters.txt and HKVariants.txt (Apache-2.0)
+
+    Redistribution and use in source and binary forms, with or without modification, are permitted provided that the
+    following conditions are met: 1. Redistributions of source code must retain the above copyright notice, this list of
+    conditions and the following disclaimer. 2. Redistributions in binary form must reproduce the above copyright notice,
+    this list of conditions and the following disclaimer in the documentation and/or other materials provided with the
+    distribution. THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED
+    WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+    PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT,
+    INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE
+    GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
+    LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
+    OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+    MIT licence of jieba and McBopomofo: Permission is hereby granted, free of charge, to any person obtaining a copy of
+    this software and associated documentation files (the "Software"), to deal in the Software without restriction,
+    including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following
+    conditions: The above copyright notice and this permission notice shall be included in all copies or substantial
+    portions of the Software. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+    INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+    IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN
+    ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+    DEALINGS IN THE SOFTWARE.

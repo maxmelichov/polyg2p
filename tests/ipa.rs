@@ -258,6 +258,8 @@ const SAMPLES: &[(&str, &str)] = &[
     ("th", "สวัสดีครับ ผมชื่อสมชาย น้ำแข็ง 25"),
     ("lo", "ສະບາຍດີ ຂອບໃຈຫຼາຍໆ 25"),
     ("hyw", "Պոլսոյ մէջ 25 մարդ կայ"),
+    ("zh", "你好，我今天去北京，25 个人。"),
+    ("yue", "你好，我今日去香港，25 個人。"),
 ];
 
 /// The left-hand sides of the `[map]` section of a rule file, as a text.

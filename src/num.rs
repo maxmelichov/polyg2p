@@ -319,8 +319,8 @@ fn expand_plain(tok: &str, lang: Lang, _prev: &str, next: &str, out: &mut Vec<St
             Lang::Th => th::DECIMAL,
             Lang::Lo => lo::DECIMAL,
             Lang::Ko => ko::DECIMAL,
-            // Japanese numbers are read sentence by sentence in ja.rs
-            Lang::Ja => "",
+            // Japanese and Chinese numbers are read sentence by sentence (ja.rs, zh_text.rs)
+            Lang::Ja | Lang::Zh | Lang::ZhTw | Lang::Yue => "",
         }
         .to_string());
         // English and Amharic read the fraction digit by digit
@@ -578,7 +578,7 @@ pub fn cardinal(n: u128, lang: Lang) -> Vec<String> {
         Lang::Th => th::cardinal(n),
         Lang::Lo => lo::cardinal(n),
         Lang::Ko => ko::cardinal(n),
-        Lang::Ja => Vec::new(),
+        Lang::Ja | Lang::Zh | Lang::ZhTw | Lang::Yue => Vec::new(),
         Lang::Rules(i) => crate::ruleset::entry(i).rules().cardinal(n),
     }
 }
