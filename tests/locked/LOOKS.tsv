@@ -29,3 +29,4 @@
 2026-12-22	bench/austro/jav_freq.tsv words sha256%5==0	970ad867ae35713719cbaaf6f21c8ea93c0dd65c0c1b5b2957f3d5cb96849922	-	-	rule file jv: polyg2p broad acc 61.5% PER 7.3%; polyg2p lang acc 84.4% PER 3.3% (n 988)
 2026-12-22	jav_java_broad words sha256%5==0	1195d936a3a10560d0ffe6c3fbf012f10427186eafd3a5a01cf2f8da9689cdaf	-	-	rule file jv-java: polyg2p broad acc 77.5% PER 5.4%; polyg2p lang acc 88.4% PER 2.9% (n 258)
 2026-12-22	bench/austro/sun_freq.tsv words sha256%5==0	77700121a55dba2582c367be1697c316daf4de7b13b330a20a5c541e9c4bf701	-	-	rule file su: polyg2p broad acc 80.0% PER 5.2%; polyg2p lang acc 81.5% PER 4.9% (n 675)
+2026-12-22	ceb_latn_broad words sha256%5==0	1445af57c5becddbdbcb33641fb126088b54ae0bb6d7d995373846efce827252	-	-	rule file ceb: polyg2p broad acc 85.6% PER 3.2%; polyg2p lang acc 87.0% PER 2.9% (n 787)
