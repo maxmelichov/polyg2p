@@ -57,3 +57,5 @@
 2026-12-22	osa_wikt words sha256%5==0	f03eab05acedc009a64f46c493a18f293d52adf8ed3af183e055ce8fde448737	-	-	rule file osa: polyg2p broad acc 25.0% PER 45.5%; polyg2p lang acc 100.0% PER 0.0% (n 20)
 2026-12-22	mus_wikt words sha256%5==0	3d20dee19798811f4edb650f0660025789969d8a27d876ff70aba225b6f0089a	-	-	rule file mus: polyg2p broad acc 0.0% PER 21.4%; polyg2p lang acc 91.7% PER 1.4% (n 36)
 2026-12-22	hop_wikt words sha256%5==0	34cbf7858b75e163d0f310e15e391c6e6edb5fe2a73e3b96dbe0ee7917b4a6be	-	-	rule file hop: polyg2p broad acc 50.0% PER 22.2%; polyg2p lang acc 50.0% PER 22.2% (n 2)
+2026-12-22	tli_wikt words sha256%5==0	0e5aab5eb6a4aab966493f53addd2b09a482196340658cfb4b67f8a32b5171c6	-	-	rule file tli: polyg2p broad acc 33.3% PER 63.3%; polyg2p lang acc 91.7% PER 3.7% (n 36)
+2026-12-22	hai_wikt words sha256%5==0	23d72aa2e2e702b38e7c7356e747c486d5dccdfc756358467deb1514de20c402	-	-	rule file hai: polyg2p broad acc 100.0% PER 0.0%; polyg2p lang acc 100.0% PER 0.0% (n 3)
