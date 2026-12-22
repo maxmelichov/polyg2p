@@ -1,0 +1,175 @@
+// Mooré (Mossi, Burkina Faso), official orthography.
+// Sources: Canu, La langue mò:rē (1976), and the letter table of Wikipedia "Mooré".
+// Numbers: the table of omniglot.com (Mooré) and the numbers in the FLORES-200 sentences.
+// Not in the spelling: tone.
+name = Mooré
+alias = moore mos-bf mossi
+script = Latn
+gold = wikt_mos
+decimal = virgul
+
+[classes]
+V = a ã e ẽ ɛ i ĩ ɩ o õ u ũ ʋ
+C = b d f g h k l m n p r s t v w y z
+
+[pre]
+ε > ɛ
+ι > ɩ
+[υʊ] > ʋ
+[’ʼ‘`] > '
+
+[map]
+' > ʔ
+a > a
+ã > ã
+e > e
+ẽ > ẽ
+ɛ > ɛ
+i > i
+ĩ > ĩ
+ɩ > ɪ
+ɩ̃ > ɪ̃
+o > o
+õ > õ
+u > u
+ũ > ũ
+ʋ > ʊ
+ʋ̃ > ʊ̃
+aa > aː
+ãa > ãː
+ãã > ãː
+ee > eː
+ẽe > ẽː
+ɛɛ > ɛː
+ii > iː
+ĩi > ĩː
+ɩɩ > ɪː
+oo > oː
+õo > õː
+uu > uː
+ũu > ũː
+ʋʋ > ʊː
+b > b
+c > k
+d > d
+f > f
+g > ɡ
+h > h
+j > ʒ
+k > k
+l > l
+m > m
+n > n
+n > ŋ / _[kg]
+p > p
+q > k
+r > ɾ
+s > s
+t > t
+v > v
+w > w
+x > ks
+y > j
+z > z
+bb > bː
+dd > dː
+gg > ɡː
+kk > kː
+ll > lː
+mm > mː
+nn > nː
+ss > sː
+tt > tː
+
+[stress]
+none
+
+[num]
+%spellout
+0: zaalem
+1: a ye
+2: a yiibu
+3: a tãabo
+4: a naase
+5: a nu
+6: a yoobe
+7: a yopoe
+8: a nii
+9: a wɛ
+10: piiga
+11: piig la >>
+20: pisi
+21: pisi la >>
+30: pis <%t<[ la >>]
+100: koabga[ la >>]
+200: kobsi[ la >>]
+300: kobs <%t<[ la >>]
+1000: tusri[ la >>]
+2000: tus <<[ la >>]
+1000000: milyõ a ye[ la >>]
+2000000: milyõ <<[ la >>]
+%t
+3: tã
+4: naase
+5: nu
+6: yoobe
+7: yopoe
+8: nii
+9: wɛ
+
+[words]
+// one-letter pronouns and particles, not letter names
+a a
+b b
+d d
+f f
+m m
+n n
+
+[symbols]
+% = koabg pʋgẽ
+$ = dolaar
+€ = ero
+£ = livre
+& = la
++ = la
+° = degre
+= = yaa
+
+[abbrev]
+dr = dogtoɛɛga
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = d͡ʒe
+h = aʃ
+i = i
+j = d͡ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd
+
+[units]
+km = kilometre
+m = metre
+cm = sãntimetre
+mm = milimetre
+kg = kilo

@@ -1,0 +1,178 @@
+// Mauritian Creole (Kreol Morisien), spelling of 2011 (Lortograf Kreol Morisien).
+// Sources: Baker, Kreol: a description of Mauritian Creole (1972), and Wikipedia "Mauritian Creole". Numbers: omniglot.com.
+// r is ʁ before a vowel; after a vowel it is not said and the vowel is long.
+name = Mauritian Creole
+alias = mfe-mu
+script = Latn
+gold = wikt_mfe
+decimal = virgil
+minus = mwin
+range = a
+thousands = ,
+
+[classes]
+V = a e i o u é è ê
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[pre]
+é > e
+[èê] > e
+[àâ] > a
+ô > o
+[ïî] > i
+ç > s
+
+[map]
+a > a
+e > e
+i > i
+i > j / {C}_{V}
+o > o
+u > y
+ou > u
+b > b
+c > k
+c > s / _[ei]
+ch > tʃ
+d > d
+f > f
+g > ɡ
+h > h
+j > dʒ
+k > k
+l > l
+m > m
+n > n
+ng > ŋ / _#
+ing > iŋ / _#
+ang > aŋ / _#
+ong > oŋ / _#
+gn > ɲ
+ny > ɲ
+any > aɲ / _{V}
+eny > eɲ / _{V}
+iny > iɲ / _{V}
+ony > oɲ / _{V}
+p > p
+q > k
+r > ʁ
+s > s
+sh > ʃ
+t > t
+v > v
+w > w
+x > ks
+y > j
+z > z
+// a vowel before n + consonant or a final n is nasal; nn is an n after an oral vowel
+an > ɑ̃ / _{C} | _#
+in > ɛ̃ / _{C} | _#
+en > ɛ̃ / _{C} | _#
+on > ɔ̃ / _{C} | _#
+ann > an
+enn > en
+inn > in
+onn > on
+am > ɑ̃ / _[bp]
+om > ɔ̃ / _[bp]
+ar > ɑː / _{C} | _#
+er > ɛː / _{C} | _#
+ir > iː / _{C} | _#
+or > oː / _{C} | _#
+our > uː / _{C} | _#
+ur > yː / _{C} | _#
+
+[stress]
+none
+
+[num]
+%spellout
+0: zero
+1: enn
+2: de
+3: trwa
+4: kat
+5: sink
+6: sis
+7: set
+8: wit
+9: nef
+10: dis
+11: onz
+12: douz
+13: trez
+14: katorz
+15: kinz
+16: sez
+17: diset
+18: dizwit
+19: diznef
+20: vin
+21: vinteenn
+22: vinn>>
+28: vintwit
+29: vintnef
+30: trant[ >%e>]
+40: karant[ >%e>]
+50: sinkant[ >%e>]
+60: swasant[ >%e>]
+70/60: swasann>>
+80: katrovin[ >>]
+100: san[ >>]
+200: << san[ >>]
+1000: mil[ >>]
+2000: << mil[ >>]
+1000000: << milyon[ >>]
+%e
+0: =%spellout=
+1: e enn
+2: =%spellout=
+
+[symbols]
+% = poursan
+$ = dolar
+€ = ero
+£ = liv
+& = ek
++ = plis
+° = degre
+= = egal
+
+[abbrev]
+dr = dokter
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = d͡ʒe
+h = aʃ
+i = i
+j = d͡ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd
+
+[units]
+km = kilomet
+m = met
+cm = santimet
+mm = milimet
+kg = kilo
+km/h = kilomet par er

@@ -154,6 +154,7 @@ pub fn is_title(lang: Lang, key: &str) -> bool {
         Lang::Nl => matches!(key, "dhr" | "mevr" | "dr" | "prof"),
         Lang::Tr => matches!(key, "dr" | "prof" | "doç" | "cad"),
         Lang::Ru => matches!(key, "ул" | "проф" | "акад" | "обл"),
+        Lang::Sw | Lang::Ha | Lang::Zu | Lang::Xh | Lang::Om => title_like(lang, key),
         _ => false,
     }
 }

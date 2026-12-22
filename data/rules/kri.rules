@@ -1,0 +1,141 @@
+// Krio (Sierra Leone), standard orthography of 1984.
+// Sources: Fyle and Jones, A Krio-English Dictionary (1980), and Wikipedia "Krio language". Numbers: omniglot.com.
+// Not in the spelling: tone.
+name = Krio
+alias = kri-sl
+script = Latn
+gold = wikt_kri
+status = indicative
+decimal = pɔynt
+minus = maynɔs
+thousands = ,
+range = to
+
+[classes]
+V = a e ɛ i o ɔ u
+C = b c d f g h j k l m n p r s t v w y z
+
+[map]
+a > a
+e > e
+ɛ > ɛ
+i > i
+o > o
+ɔ > ɔ
+u > u
+ay > aj / _{C} | _#
+aw > aw / _{C} | _#
+ɔy > ɔj / _{C} | _#
+ai > aj / _#
+b > b
+ch > tʃ
+c > k
+d > d
+f > f
+g > ɡ
+gb > ɡ͡b
+h > h
+j > dʒ
+k > k
+kp > k͡p
+l > l
+m > m
+n > n
+n > ŋ / _[kg]
+ny > ɲ
+ŋ > ŋ
+p > p
+q > k
+r > r
+s > s
+sh > ʃ
+t > t
+v > v
+w > w
+x > ks
+y > j
+z > z
+zh > ʒ
+
+[stress]
+none
+
+[num]
+%spellout
+0: ziro
+1: wan
+2: tu
+3: tri
+4: fo
+5: fayv
+6: siks
+7: sɛvin
+8: et
+9: nayn
+10: tɛn
+11: ilɛvin
+12: twɛlv
+13: tɛtin
+14: fotin
+15: fiftin
+16: sikstin
+17: sɛvɛntin
+18: etin
+19: nayntin
+20: twɛnti[ >>]
+30: tati[ >>]
+40: fɔti[ >>]
+50: fifti[ >>]
+60: siksti[ >>]
+70: sɛvinti[ >>]
+80: eti[ >>]
+90: naynti[ >>]
+100: << ɔndrɛd[ ɛn >>]
+1000: << tawzin[ >>]
+1000000: << milyɔn[ >>]
+
+[symbols]
+% = pasɛnt
+$ = dɔla
+€ = yuro
+£ = pawn
+& = ɛn
++ = plɔs
+° = digri
+= = na
+
+[abbrev]
+dr = dɔkta
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt
+
+[units]
+km = kilomita
+m = mita
+kg = kilo

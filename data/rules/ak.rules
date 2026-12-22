@@ -1,0 +1,195 @@
+// Akan (Asante and Akuapem Twi, Ghana), unified orthography of 1978.
+// Sources: Dolphyne, The Akan (Twi-Fante) Language (1988), and Wikipedia "Akan language" (consonants, orthography).
+// Numbers: the table of omniglot.com (Twi); the words for the decimal point and minus from the Unicode CLDR (common/rbnf/ak.xml,
+// Unicode licence); ne "and" between the parts and mpem / ɔpepem as in the FLORES-200 sentences.
+// Not in the spelling: tone, and the tongue-root set of e o (e is [e ɪ], o is [o ʊ]); e o are written.
+name = Akan
+alias = aka tw twi fat ak-gh
+script = Latn
+gold = wikt_ak
+status = indicative
+decimal = pɔw
+minus = kaw
+range = kɔsi
+thousands = ,
+
+[classes]
+V = a e ɛ i o ɔ u
+F = e ɛ i
+C = b c d f g h j k l m n p r s t v w y z
+
+[pre]
+[εԑ] > ɛ
+[ͻᴐ] > ɔ
+
+[map]
+a > a
+e > e
+ɛ > ɛ
+i > i
+o > o
+ɔ > ɔ
+u > u
+aa > aː
+ee > eː
+ɛɛ > ɛː
+ii > iː
+oo > oː
+ɔɔ > ɔː
+uu > uː
+// i u a are nasal after a nasal consonant
+a > ã / [mn]_ | ny_ | nw_
+i > ĩ / [mn]_ | ny_ | nw_
+u > ũ / [mn]_
+aa > ãː / [mn]_ | ny_ | nw_
+ii > ĩː / [mn]_ | ny_ | nw_
+uu > ũː / [mn]_
+b > b
+c > k
+ch > t͡ʃ
+d > d
+dw > d͡ʑʷ
+f > f
+g > ɡ
+gy > d͡ʑ
+gw > ɡʷ
+h > h
+hy > ɕ
+hw > ɕʷ / _{F}
+hw > hʷ
+j > d͡ʑ
+k > k
+ky > t͡ɕ
+kw > kʷ
+l > l
+m > m
+n > n
+ny > ɲ
+nw > ŋʷ
+nw > ɲʷ / _{F}
+ng > ŋ
+p > p
+q > k
+r > ɾ
+s > s
+sh > ʃ
+t > t
+tw > t͡ɕʷ
+ts > t͡s
+v > v
+w > w
+x > ks
+y > j
+y > i / {C}_#
+z > z
+// u before a vowel is a glide: uɔfa
+u > w / #_{V}
+// a nasal before a consonant is a syllable and takes its place; the final n is velar in Asante
+m > m̩ / _[bpfm]
+n > n̩ / _[tdsnlr] | #_[tdsnlr]
+n > ŋ̩ / _[kgh]
+n > n / _y | _w
+n > ŋ / _#
+
+[stress]
+none
+
+[num]
+%spellout
+0: hwee
+1: baako
+2: mmienu
+3: mmiɛnsa
+4: ɛnan
+5: enum
+6: nsia
+7: nson
+8: nwɔtwe
+9: nkron
+10: edu
+11: dubaako
+12: dummienu
+13: dummiɛnsa
+14: dunan
+15: dunum
+16: dunsia
+17: dunson
+18: dunwɔtwe
+19: du nkron
+20: aduonu[ >%unit>]
+30: aduasa[ >%unit>]
+40: aduanan[ >%unit>]
+50: aduonum[ >%unit>]
+60: aduosia[ >%unit>]
+70: aduɔson[ >%unit>]
+80: aduɔwɔtwe[ >%unit>]
+90: aduɔkron[ >%unit>]
+100: ɔha[ ne >>]
+200: ahanu[ ne >>]
+300: ahasa[ ne >>]
+400: ahanan[ ne >>]
+500: ahanum[ ne >>]
+600: ahansia[ ne >>]
+700: ahanson[ ne >>]
+800: ahanwɔtwe[ ne >>]
+900: ahankron[ ne >>]
+1000: apem[ ne >>]
+2000: mpem <%unit<[ ne >>]
+1000000: ɔpepem baako[ ne >>]
+2000000: ɔpepem <%unit<[ ne >>]
+%unit
+0: =%spellout=
+4: nan
+5: num
+6: =%spellout=
+10: du
+11: =%spellout=
+
+[symbols]
+% = ɔha mu nkyekyɛm
+$ = dɔla
+€ = euro
+£ = pɔn
+& = ne
++ = ka ho
+° = digrii
+= = yɛ
+
+[abbrev]
+dr = dɔkota
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt
+
+[units]
+km = kilomita
+m = mita
+cm = sɛntimita
+mm = milimita
+kg = kilogram
+km/h = kilomita dɔnhwere biara
