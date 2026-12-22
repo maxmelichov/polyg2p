@@ -386,3 +386,41 @@ fn titles_and_contractions() {
         assert_eq!(p(l, t), p(l, said), "{l} {t}");
     }
 }
+
+/// Every line of every `[units]` section: `1 km` and `5 km` are read as the words of the file.
+#[test]
+fn units_of_the_rule_files() {
+    let g = G2p::new(None);
+    let mut bad = Vec::new();
+    for f in std::fs::read_dir(concat!(env!("CARGO_MANIFEST_DIR"), "/data/rules")).unwrap() {
+        let f = f.unwrap().path();
+        let text = std::fs::read_to_string(&f).unwrap();
+        let (code, Some((head, units))) = (f.file_stem().unwrap().to_str().unwrap(), text.split_once("\n[units]\n")) else { continue };
+        let l = Lang::parse(code).unwrap();
+        for line in units.lines().take_while(|l| !l.starts_with('[')) {
+            let Some((sym, words)) = line.split_once(" = ") else { continue };
+            let forms: Vec<&str> = words.split(',').map(str::trim).collect();
+            for (n, w) in [("1", forms[0]), ("5", forms[forms.len() - 1])] {
+                let said = if head.contains("unit_first = yes") { format!("{w} {n}") } else { format!("{n} {w}") };
+                let (got, want) = (g.phonemize(&format!("{n} {sym}"), l), g.phonemize(&said, l));
+                if got != want || want.len() < 5 {
+                    bad.push(format!("{code} {n} {sym}: {got:?}, expected {want:?}"));
+                }
+            }
+        }
+    }
+    assert!(bad.is_empty(), "{} readings differ:\n{}", bad.len(), bad.join("\n"));
+}
+
+#[test]
+fn chinese_and_japanese_words_in_other_text() {
+    let data = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("bindings/python/python/polyg2p/data");
+    let g = G2p::new(Some(&data));
+    let zh = g.phonemize("北京", Lang::Zh);
+    assert!(!zh.is_empty());
+    for l in [Lang::En, Lang::De, Lang::Hi] {
+        assert!(g.phonemize("a 北京 b", l).contains(&zh), "{l:?}");
+    }
+    // with no dictionary loaded there is nothing to read it with
+    assert_eq!(p("en", "one 北京 two"), p("en", "one two"));
+}

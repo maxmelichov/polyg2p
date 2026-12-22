@@ -192,3 +192,19 @@ $ = dòllaros
 @ = chiòtzula
 ° = grados
 = = uguale a
+
+[units]
+// words: Unicode CLDR, common/main (Unicode-3.0)
+km = chilòmetru, chilòmetros
+m = metru, metros
+cm = tzentìmetru, tzentìmetros
+mm = millìmetru, millìmetros
+kg = chilogrammu, chilogrammos
+g = grammu, grammos
+mg = milligrammu, milligrammos
+l = litru, litros
+ml = millìlitru, millìlitros
+m² = metru cuadradu, metros cuadrados
+km² = chilòmetru cuadradu, chilòmetros cuadrados
+km/h = chilòmetru a s’ora, chilòmetros a s’ora
+°C = gradu Cèlsius, grados Cèlsius

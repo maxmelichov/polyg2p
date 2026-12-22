@@ -434,3 +434,19 @@ w = tʰvœːfalt vafː
 x = ɛks
 y = ʏfsɪlɔn ɪː
 z = sɛːta
+
+[units]
+// words: Unicode CLDR, common/main (Unicode-3.0)
+km = kílómetri, kílómetrar
+m = metri, metrar
+cm = sentimetri, sentimetrar
+mm = millimetri, millimetrar
+kg = kílógramm, kílógrömm
+g = gramm, grömm
+mg = milligramm, milligrömm
+l = lítri, lítrar
+ml = millilítri, millilítrar
+m² = fermetri, fermetrar
+km² = ferkílómetri, ferkílómetrar
+km/h = kílómetri á klukkustund, kílómetrar á klukkustund
+°C = gráða á Celsíus, gráður á Celsíus

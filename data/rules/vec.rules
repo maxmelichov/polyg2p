@@ -190,3 +190,18 @@ el la ła łe ło i int inte int' ze un na uno una de del deła dei a al ała in
 + = pi
 € = euro
 $ = dołari
+
+[units]
+// words: Unicode CLDR, common/main (Unicode-3.0)
+km = kilòmetro, kilòmetri
+m = metro, metri
+cm = sentìmetro, sentìmetri
+mm = milìmetro, milìmetri
+kg = kilogramo, kilogrami
+g = gramo, grami
+mg = miligramo, miligrami
+l = litro, litri
+ml = milìlitro, milìlitri
+m² = metro cuadrà, metri cuadrài
+km² = kilòmetro cuadrà, kilòmetri cuadrài
+km/h = kilòmetro par ora, kilòmetri par ora

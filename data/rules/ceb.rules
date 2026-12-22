@@ -1971,3 +1971,19 @@ w = dobolju
 x = eks
 y = waj
 z = zi
+
+[units]
+// words: Unicode CLDR, common/main (Unicode-3.0)
+km = ka kilometro, ka mga kilometro
+m = ka metro, ka mga metro
+cm = ka sentimetro, ka mga sentimetro
+mm = ka millimetro
+kg = ka kilogramo, ka mga kilogramo
+g = ka gramo, ka mga gramo
+mg = ka milligram, ka mga milligram
+l = ka litro, ka mga litro
+ml = ka milliliter, ka mga milliliter
+m² = ka metro kwadrado, ka mga metro kwadrado
+km² = ka kilometro kwadrado, ka mga kilometro kwadrado
+km/h = ka kilometro kada oras, ka mga kilometro kada oras
+°C = ka degree Celsius, degree Celsius

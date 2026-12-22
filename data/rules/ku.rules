@@ -223,3 +223,15 @@ w = weː
 x = xeː
 y = jeː
 z = zeː
+
+[units]
+// words: Unicode CLDR, common/main (Unicode-3.0)
+km = kîlometre
+m = metre
+cm = santîmetre
+mm = mîlîmetre
+kg = kîlogram
+l = lître
+m² = metre kare
+km² = kîlometre kare
+km/h = kîlometreya serê saetê

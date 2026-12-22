@@ -71,7 +71,7 @@ hyphen (ky `19-кылым`, not `5-ке`). Write every number word so that `[map
 
 **`[symbols]`** `% = per cent`, also `& + @ ° = $ € £ ¥`. **`[abbrev]`** `dr = doctor` (read when a period follows).
 **`[units]`** `km = kilometre, kilometres` (read directly after a number: the form after 1, then the form after any other
-number; one form if the noun does not change), also `km/h`, `°C`, `m²`. Header keys: `unit_first = yes` when the unit is said
+number; one form if the noun does not change), also `km/h`, `°C`, `m²`; `tools/cldr_units.py` writes the section from the Unicode CLDR. Header keys: `unit_first = yes` when the unit is said
 before the number, `range` = the word between the numbers of `5–10 km`, `times` = the word for `×`.
 **`[letters]`** names of a to z in IPA (all 26) for acronyms. A capital one-letter word that is in `[words]` or
 `[clitics]` is read as the word.

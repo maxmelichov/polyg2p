@@ -207,3 +207,19 @@ $ = dolar
 @ = a bildua
 ° = gradu
 = = berdin
+
+[units]
+// words: Unicode CLDR, common/main (Unicode-3.0)
+km = kilometro
+m = metro
+cm = zentimetro
+mm = milimetro
+kg = kilogramo
+g = gramo
+mg = miligramo
+l = litro
+ml = mililitro
+m² = metro karratu
+km² = kilometro karratu
+km/h = kilometro orduko
+°C = Celsius gradu

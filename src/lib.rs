@@ -1972,6 +1972,14 @@ impl G2p {
                 return;
             }
         }
+        // Chinese characters and kana, read by the Mandarin or Japanese engine when its dictionary is loaded
+        if let Some(other) = cjk_lang(w).filter(|&o| !own && !matches!(lang.base(), Lang::Ko | Lang::Ja | Lang::Zh | Lang::Yue) && self.missing_data(o).is_none()) {
+            let ph = self.phonemize(w, other).trim_end_matches(['.', ',', '!', '?', ';', ':']).to_string();
+            if !ph.is_empty() {
+                outs.push(Out { ph, punct: String::new(), pause_after: false, src: w.to_string(), cap: false });
+                return;
+            }
+        }
         // letters of other Latin alphabets that this language's rules do not read keep their base letter
         let folded;
         let w = match lang.base() {
@@ -2065,6 +2073,16 @@ fn fold_letter(c: char) -> Option<String> {
     }
     let b = c.nfd().next()?;
     (b != c && b.is_ascii_alphabetic()).then(|| b.to_string())
+}
+
+/// The engine for a word of Chinese characters and kana: Japanese when it has kana, else Mandarin.
+fn cjk_lang(w: &str) -> Option<Lang> {
+    let kana = |c: char| matches!(c, '\u{3041}'..='\u{30ff}' | '\u{31f0}'..='\u{31ff}' | '\u{ff66}'..='\u{ff9f}');
+    let han = |c: char| matches!(c, '々' | '〇' | '\u{3400}'..='\u{4dbf}' | '\u{4e00}'..='\u{9fff}' | '\u{f900}'..='\u{faff}' | '\u{20000}'..='\u{323af}');
+    if w.is_ascii() || !w.chars().all(|c| kana(c) || han(c)) {
+        return None;
+    }
+    Some(if w.chars().any(kana) { Lang::Ja } else { Lang::Zh })
 }
 
 /// The served language that reads a word written wholly in one non-Latin script (Cyrillic: Ukrainian, Kazakh,

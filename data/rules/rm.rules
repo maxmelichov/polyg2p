@@ -231,3 +231,19 @@ il la ils las in ina da dal dals dad en cun per che ch' e ed a al als ma sa ta a
 + = plus
 € = euros
 $ = dollars
+
+[units]
+// words: Unicode CLDR, common/main (Unicode-3.0)
+km = kilometer, kilometers
+m = meter, meters
+cm = centimeter, centimeters
+mm = millimeter, millimeters
+kg = kilogram, kilograms
+g = gram, grams
+mg = milligram, milligrams
+l = liter, liters
+ml = milliliter, milliliters
+m² = meter quadrat, meters quadrats
+km² = kilometer quadrat, kilometers quadrats
+km/h = kilometer per ura, kilometers per ura
+°C = grad celsius, grads celsius

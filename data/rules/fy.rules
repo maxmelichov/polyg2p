@@ -319,3 +319,17 @@ w = veː
 x = ɪks
 y = ɛi̯
 z = sɛt
+
+[units]
+// words: Unicode CLDR, common/main (Unicode-3.0)
+km = kilometer
+m = meter
+cm = sentimeter
+mm = millimeter
+kg = kilogram
+g = gram
+l = liter
+m² = fjouwerkante meter
+km² = fjouwerkante kilometer
+km/h = kilometer de oere
+°C = graad Celsius, graden Celsius

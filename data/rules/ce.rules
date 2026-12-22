@@ -192,3 +192,10 @@ initial
 + = плюс
 € = евро
 $ = доллар
+
+[units]
+// words: Unicode CLDR, common/main (Unicode-3.0)
+km = километр
+км = километр
+cm = сантиметр
+см = сантиметр

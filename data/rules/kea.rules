@@ -155,3 +155,19 @@ n u e nu bu nhos es a di na ku ta sta ki pa pe si se nha bo un kel kes
 + = más
 € = éuru
 $ = skudu
+
+[units]
+// words: Unicode CLDR, common/main (Unicode-3.0)
+km = kilómetru
+m = metru
+cm = sentímetru
+mm = milímetru
+kg = kilograma
+g = grama
+mg = miligrama
+l = litru
+ml = mililitru
+m² = metru kuadradu
+km² = kilómetru kuadradu
+km/h = kilómetru pur ora
+°C = grau Celsius

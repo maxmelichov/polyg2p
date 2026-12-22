@@ -754,3 +754,19 @@ w = we
 x = ɛks
 y = je
 z = zɛt
+
+[units]
+// words: Unicode CLDR, common/main (Unicode-3.0)
+km = kilometer
+m = meter
+cm = sentimeter
+mm = milimeter
+kg = kilogram
+g = gram
+mg = miligram
+l = liter
+ml = mililiter
+m² = meter pesagi
+km² = kilometer pesagi
+km/h = kilometer saben jam
+°C = derajat celsius

@@ -65,3 +65,19 @@ z > ʃ
 
 [stress]
 final
+
+[units]
+// words: Unicode CLDR, common/main (Unicode-3.0)
+km = kiromẽturo, kiromẽturo ag
+m = mẽturo, mẽturo ag
+cm = sẽntimẽturo, sẽntimẽturo ag
+mm = mĩrimẽturo, mĩrimẽturo ag
+kg = kirogrỹmỹ, kirogrỹmỹ ag
+g = grỹmỹ, grỹmỹ ag
+mg = mĩrigrỹmỹ, mĩrigrỹmỹ ag
+l = ritru, ritru ag
+ml = mĩriritru, mĩriritru ag
+m² = mẽturo pénogno, mẽturo pénogno ag
+km² = kiromẽturo pénogno
+km/h = kiromẽturo óra ki, kiromẽturo ag óra ki
+°C = grav Celsius

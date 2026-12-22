@@ -491,3 +491,19 @@ w = d̪ˠʊbəluː
 x = ɛksˠ
 y = waɪ
 z = zɛd
+
+[units]
+// words: Unicode CLDR, common/main (Unicode-3.0)
+km = chiliméadar, ciliméadar
+m = mhéadar, méadar
+cm = cheintiméadar, ceintiméadar
+mm = mhilliméadar, milliméadar
+kg = chileagram, cileagram
+g = ghram, gram
+mg = mhilleagram, milleagram
+l = lítear
+ml = mhillilítear, millilítear
+m² = mhéadar cearnach, méadar cearnach
+km² = chiliméadar cearnach, ciliméadar cearnach
+km/h = km/u
+°C = chéim Celsius, céim Celsius

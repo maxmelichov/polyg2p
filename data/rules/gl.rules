@@ -251,3 +251,19 @@ $ = dólares
 ˈo > ˈɔ / _{K}+{V}{K}+j?{V}s?#                            // código, cómico
 ˈe > ˈɛ / _#
 ˈo > ˈɔ / _θ?#                                           // só, avó, voz, feroz
+
+[units]
+// words: Unicode CLDR, common/main (Unicode-3.0)
+km = quilómetro, quilómetros
+m = metro, metros
+cm = centímetro, centímetros
+mm = milímetro, milímetros
+kg = quilogramo, quilogramos
+g = gramo, gramos
+mg = miligramo, miligramos
+l = litro, litros
+ml = mililitro, mililitros
+m² = metro cadrado, metros cadrados
+km² = quilómetro cadrado, quilómetros cadrados
+km/h = quilómetro por hora, quilómetros por hora
+°C = grao Celsius, graos Celsius

@@ -150,3 +150,14 @@ w = dabolju
 x = eks
 y = waj
 z = zi
+
+[units]
+// words: Unicode CLDR, common/main (Unicode-3.0)
+km = manomita
+m = mita
+cm = mitarau
+mm = mitamano
+l = rita
+ml = ritamano
+m² = mita pūrua
+km² = ki te manomita pūrua

@@ -208,3 +208,19 @@ $ = dólares
 @ = arroba
 ° = graos
 = = igual a
+
+[units]
+// words: Unicode CLDR, common/main (Unicode-3.0)
+km = quilómetru, quilómetros
+m = metru, metros
+cm = centímetru, centímetros
+mm = milímetru, milímetros
+kg = quilogramu, quilogramos
+g = gramu, gramos
+mg = miligramu, miligramos
+l = llitru, llitros
+ml = milillitru, milillitros
+m² = metru cuadráu, metros cuadraos
+km² = kilómetru cuadráu, kilómetros cuadraos
+km/h = quilómetru per hora, quilómetros per hora
+°C = grau Celsius, graos Celsius

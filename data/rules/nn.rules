@@ -865,3 +865,19 @@ w = dɔbəltveː
 x = ɛks
 y = yː
 z = sɛt
+
+[units]
+// words: Unicode CLDR, common/main (Unicode-3.0)
+m = meter
+km = kilometer
+cm = centimeter
+mm = millimeter
+kg = kilogram
+g = gram
+mg = milligram
+l = liter
+ml = milliliter
+m² = kvadratmeter
+km² = kvadratkilometer
+km/h = kilometer per time
+°C = grad celsius, grader celsius

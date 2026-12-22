@@ -3,6 +3,7 @@
 // The spelling with fakauʻa and toloi is phonemic. Every vowel is a syllable (no diphthongs); the stress is on the last vowel
 // when it is long, else on the one before it. An acute on the last vowel (the definitive accent, falé) moves the stress there.
 name = Tongan
+unit_first = yes
 alias = ton to-to tonga
 script = Latn
 gold = ton_latn_broad
@@ -140,3 +141,19 @@ w = dabolju
 x = eks
 y = waj
 z = zi
+
+[units]
+// words: Unicode CLDR, common/main (Unicode-3.0)
+km = kilomita ʻe
+m = mita ʻe
+cm = senitimita ʻe
+mm = milimita ʻe
+kg = kilokalami ʻe
+g = kalami ʻe
+mg = milikalami ʻe
+l = lita ʻe
+ml = mililita ʻe
+m² = mita sikuea ʻe
+km² = kilomita sikuea ʻe
+km/h = kilomita he houa ʻe
+°C = tikili selisiasi ʻe

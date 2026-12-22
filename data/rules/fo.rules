@@ -350,3 +350,19 @@ w = tɔpʊltveː
 x = ɛks
 y = iː
 z = sɛta
+
+[units]
+// words: Unicode CLDR, common/main (Unicode-3.0)
+km = kilometur, kilometrar
+m = metur, metrar
+cm = sentimetur, sentimetrar
+mm = millimetur, millimetrar
+kg = kilogramm
+g = gramm
+mg = milligramm
+l = litur, litrar
+ml = millilitur, millilitrar
+m² = fermetur, fermetrar
+km² = ferkilometur, ferkilometrar
+km/h = kilometur um tíman, kilometrar um tíman
+°C = celsiusstig

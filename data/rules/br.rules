@@ -294,3 +294,19 @@ w = we
 x = iks
 y = je
 z = zɛd
+
+[units]
+// words: Unicode CLDR, common/main (Unicode-3.0)
+km = c'hilometr, kilometr
+m = metr
+cm = santimetr
+mm = milimetr
+kg = c'hilogramm, kilogramm
+g = gramm
+mg = miligramm
+l = litr
+ml = mililitr
+m² = metr karrez
+km² = c'hilometr karrez, kilometr karrez
+km/h = c'hilometr dre eur, kilometr dre eur
+°C = derez Celsius

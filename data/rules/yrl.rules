@@ -163,3 +163,19 @@ penult
 [symbols]
 % = pur sẽtu
 & = asuí
+
+[units]
+// words: Unicode CLDR, common/main (Unicode-3.0)
+km = apekatusawa, apekatusawa-ita
+m = meturu, meturu-ita
+cm = sẽtimeturu, sẽtimeturu-ita
+mm = mirimeturu, mirimeturu-ita
+kg = pusesawa, pusesawa-ita
+g = grama, grama-ita
+mg = mirigrama, mirigrama-ita
+l = irerú-pukú, irerú-pukú-ita
+ml = miriritru, miriritru-ita
+m² = meturu kuadaradu, meturu kuadaradu-ita
+km² = apekatusawa kuadaradu, apekatusawa kuadaradu-ita
+km/h = apekatusawa hura rupi, apekatusawa-ita hura rupi
+°C = garau Celsius, garau Celsius-ita

@@ -511,3 +511,19 @@ w = tapəljuː
 x = ɛks
 y = wai̯
 z = s̪ɛt̪
+
+[units]
+// words: Unicode CLDR, common/main (Unicode-3.0)
+km = chilemeatair, cilemeatair
+m = mheatair, meatair
+cm = cheudameatair, ceudameatair
+mm = mhili-meatair, mili-meatair
+kg = chileagram, cileagram
+g = ghram, gram
+mg = mhiligram, miligram
+l = liotair
+ml = mhililiotair, mililiotair
+m² = mheatair ceàrnagach, meatair ceàrnagach
+km² = chilemeatair ceàrnagach, cilemeatair ceàrnagach
+km/h = chilemeatair san uair, cilemeatair san uair
+°C = cheum Celsius, ceum Celsius

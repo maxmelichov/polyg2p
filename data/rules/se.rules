@@ -217,3 +217,17 @@ omd = ovdamearkka dihte
 jed = ja earáid
 nr = nummir
 dr = doavttir
+
+[units]
+// words: Unicode CLDR, common/main (Unicode-3.0)
+km = kilomehter, kilomehtera
+m = mehter, mehtera
+cm = sentimehter, sentimehtera
+mm = millimehter, millimehtera
+kg = kilogram
+g = gram
+l = lihtar, lihtara
+m² = neliömehter, neliömehtera
+km² = neliökilomehter, neliökilomehtera
+km/h = kilomehter kohti diibmu, kilomehtera kohti diibmu
+°C = grádat Celsius

@@ -363,3 +363,19 @@ w = uː
 x = ɛks
 y = əː
 z = zɛd
+
+[units]
+// words: Unicode CLDR, common/main (Unicode-3.0)
+km = cilometr
+m = metr
+cm = centimetr
+mm = milimetr
+kg = cilogram
+g = gram
+mg = miligram
+l = litr
+ml = mililitr
+m² = metr sgwâr
+km² = cilometr sgwâr
+km/h = cilometr yr awr
+°C = radd Celsius, gradd Celsius
