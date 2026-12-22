@@ -1423,6 +1423,41 @@ pub fn symbol(c: char) -> Option<&'static str> {
 mod tests {
     use super::{cardinal, word};
     #[test]
+    fn compounds_and_endings() {
+        for (w, p) in [
+            ("autobús", "awtuβˈus"),
+            ("antibiòtic", "antiβiˈɔtik"),
+            ("superior", "supəɾiˈor"),
+            ("arbre", "ˈaβɾə"),
+            ("prendre", "pˈɛndɾə"),
+            ("ateisme", "ətəˈizmə"),
+            ("subestimar", "supəstimˈa"),
+            ("fèlix", "fˈɛliks"),
+            ("perillosa", "pəɾiʎˈozə"),
+            ("nord-est", "nˈɔrtˈest"),
+            ("s'ha", "sˈa"),
+        ] {
+            assert_eq!(word(w), p, "{w}");
+        }
+    }
+
+    #[test]
+    fn across_words() {
+        let g = crate::G2p::new();
+        for (t, p) in [
+            ("ja em va", "ʒˈa m bˈa"),
+            ("que era", "k ˈeɾə"),
+            ("dels serveis", "dəl sərβˈɛjs"),
+            ("dos rius", "dˈo rˈiws"),
+            ("tres joves", "tɾˈɛ ʒˈoβəs"),
+            ("amb una", "əmb ˈunə"),
+            ("el lluç", "əʎ ʎˈus"),
+        ] {
+            assert_eq!(g.phonemize(t, crate::Lang::Ca), p, "{t}");
+        }
+    }
+
+    #[test]
     fn basics() {
         for (w, p) in [
             ("casa", "kˈazə"),

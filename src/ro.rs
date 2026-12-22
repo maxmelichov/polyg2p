@@ -1175,6 +1175,24 @@ mod tests {
     }
 
     #[test]
+    fn stress_by_class() {
+        for (w, p) in [
+            ("bisericii", "bisˈeɾitʃˌiɪ"),
+            ("polițiștii", "pˌolitsˈiʃtiɪ"),
+            ("celulă", "tʃelˈulə"),
+            ("sfinților", "sfˈintsilˌor"),
+            ("imaginile", "imˈadʒinˌile"),
+            ("extindere", "ekstˈindeɾˌe"),
+            ("interzicerea", "ˌinterzˈitʃeɾˌea"),
+            ("cântaseți", "kɨntˈasetsʲ"),
+            ("râuri", "rˈɨuɾʲ"),
+            ("civile", "tʃivˈile"),
+        ] {
+            assert_eq!(word(w), p, "{w}");
+        }
+    }
+
+    #[test]
     fn glides() {
         for (w, p) in [
             ("poate", "pˈɔate"),
