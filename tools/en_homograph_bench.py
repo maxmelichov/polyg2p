@@ -19,7 +19,7 @@ options: --split eval|train   which split to score (default eval)
                               data/en_homograph.tsv) instead of the corpus
          --system NAME=DIR[,off]  also run en_homograph with data dir DIR as a column NAME (repeatable);
                               ",off" sets POLYG2P_EN_HOMOGRAPH=off, i.e. the context rules only
-         --check-table        check that every row of data/en_homograph.tsv maps to a different corpus label
+         --check-table        check that every row of data/en_homograph.tsv whose word is in the corpus maps to a different corpus label
          --no-espeak          skip espeak-ng (needs `phonemizer` otherwise)
          --show N             list N misses of polyg2p
          --map                print, per homograph, each distinct output and the label it was matched to
@@ -149,14 +149,15 @@ def read_cases(path):
 
 def check_table(corpus):
     cands, table, bad = load_wordids(corpus), read_table(), 0
+    extra = [w for w in table if w not in cands]
     for w, rows in table.items():
         if w not in cands:
-            continue  # the table has more words than the corpus
+            continue
         labels = [match(ipa, cands[w]) for _, ipa in rows]
         if None in labels or len(set(labels)) != len(labels) or len(rows) != len(cands[w]):
             bad += 1
             print("table row does not map one-to-one:", w, [(r, l) for (r, _), l in zip(rows, labels)])
-    print(f"table: {len(table)} words, {sum(map(len, table.values()))} readings, {len(set(cands) - set(table))} corpus homographs missing, {bad} bad")
+    print(f"table: {len(table)} words, {sum(map(len, table.values()))} readings, {len(set(cands) - set(table))} corpus homographs missing, {len(extra)} words not in the corpus, {bad} bad")
     return bad == 0 and set(cands) <= set(table)
 
 

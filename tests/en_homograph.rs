@@ -6,6 +6,8 @@
 use polyg2p::{G2p, Lang};
 
 const CASES: &str = include_str!("en_homograph_cases.tsv");
+/// noun / verb stress pairs (selection sentences)
+const CASES4: &str = include_str!("en_homograph_dev3.tsv");
 const TABLE: &str = include_str!("../data/en_homograph.tsv");
 
 fn ipa_of(word: &str, reading: &str) -> String {
@@ -17,6 +19,12 @@ fn ipa_of(word: &str, reading: &str) -> String {
             (f.len() == 4 && f[0] == word && f[1] == reading).then(|| f[3].to_string())
         })
         .unwrap_or_else(|| panic!("no reading {word} {reading}"))
+}
+
+/// The engine on the data of the Python package, or of the folder `POLYG2P_DATA` names.
+fn engine() -> G2p {
+    let shipped = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("bindings/python/python/polyg2p/data");
+    G2p::new(Some(&std::env::var_os("POLYG2P_DATA").map_or(shipped, std::path::PathBuf::from)))
 }
 
 #[test]
@@ -49,9 +57,7 @@ fn adversarial_sentences() {
 /// Everyday sentences, two-word inputs and single words with the shipped model.
 #[test]
 fn everyday_sentences() {
-    let shipped = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("bindings/python/python/polyg2p/data");
-    let dir = std::env::var_os("POLYG2P_DATA").map_or(shipped, std::path::PathBuf::from);
-    let g = G2p::new(Some(&dir));
+    let g = engine();
     for (text, ipa) in [
         ("I have read the record, and I will record it again.", "aɪ hæv ɹˈɛd ðə ɹˈɛkɚd, ænd aɪ wɪl ɹᵻkˈɔːɹd ɪt ɐɡˈɛn."),
         ("I read it yesterday. I will read it tomorrow.", "aɪ ɹˈɛd ɪt jˈɛstɚdˌeɪ. aɪ wɪl ɹˈiːd ɪt təmˈɑːɹˌoʊ."),
@@ -63,4 +69,51 @@ fn everyday_sentences() {
     ] {
         assert_eq!(g.phonemize(text, Lang::En), ipa, "{text}");
     }
+}
+
+/// The noun / verb stress pairs the loaded model decides (the table holds a few pairs the model in the wheel does not have).
+#[test]
+fn stress_pairs() {
+    let g = engine();
+    let (mut right, mut n, mut skipped) = (0, 0, 0);
+    for l in CASES4.lines().filter(|l| !l.starts_with('#') && !l.trim().is_empty()) {
+        let f: Vec<&str> = l.split('\t').collect();
+        if !g.english().heteronym_covers(f[1]) {
+            skipped += 1;
+            continue;
+        }
+        let want = polyg2p::fold_for_test(&ipa_of(f[1], f[2]));
+        let got = g.phonemize_words(f[0], Lang::En).into_iter().find(|(src, _)| src == f[1]).map(|(_, p)| p);
+        n += 1;
+        if got.as_deref() == Some(want.as_str()) {
+            right += 1;
+        } else {
+            eprintln!("wrong: {} [{} {}] {got:?}", f[0], f[1], f[2]);
+        }
+    }
+    eprintln!("stress pairs: {right}/{n}, {skipped} not covered");
+    // 146 of 168 with the model in the wheel (2026-12-22); most misses are a bare verb after a noun ("Chile exports copper")
+    assert!(right * 100 >= n * 85, "{right}/{n}");
+}
+
+/// Readings that the words just before settle.
+#[test]
+fn settled_by_the_word_before() {
+    let g = engine();
+    let mut wrong = Vec::new();
+    for (s, want) in [
+        ("Long live the king and all his friends!", "lˈɪv"),
+        ("They went live in March with the new system.", "lˈaɪv"),
+        ("I did not mean to wound you with my words.", "wˈuːnd"),
+        ("You had better read it aloud to all of us.", "ɹˈiːd"),
+        ("The watch was not wound last night.", "wˈaʊnd"),
+        ("She takes supplements every day.", "sˈʌpləmənʦ"),
+        ("A part-time job supplements his income.", "sˌʌpləmˈɛnʦ"),
+    ] {
+        let p = g.phonemize(s, Lang::En);
+        if !p.contains(want) {
+            wrong.push(format!("{s} -> {p}"));
+        }
+    }
+    assert!(wrong.is_empty(), "{wrong:#?}");
 }

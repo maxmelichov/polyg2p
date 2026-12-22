@@ -4,7 +4,7 @@
     python tools/build_data.py --out data-out --ccbysa       # + de / it lexicons (CC BY-SA sources)
 
 Steps (run from any working directory; intermediates go to --work):
-  en  CMUdict (BSD), tools/en_new.tsv (hand-written) and Moby Pronunciator (public domain) for the words CMUdict lacks
+  en  CMUdict (BSD), tools/en_new.tsv and Moby Pronunciator (public domain) for the words CMUdict lacks, tools/en_fix.tsv over all
       -> espeak-style IPA -> en.lex (+ en_train.tsv for train_g2p.py)
   it  WikiPron ita -> stress/openness tables (data/it_suffix.tsv, data/it_open.tsv) and it.lex
   de  ipa-dict de (Wiktionary) -> espeak-style IPA -> de.lex
@@ -54,6 +54,19 @@ def edit(a, b):
     return prev[-1]
 
 
+def second_stress(w, e, lex, tails):
+    """Moby leaves the second element of many compounds unmarked (postcode P OW1 S T K OW0 D); give it the reading CMUdict's compounds
+    have (data/en_compound_tails.tsv)."""
+    for i in range(3, len(w) - 2):
+        t = tails.get(w[i:])
+        if t and w[:i] in lex:
+            plain = t.replace("ˌ", "")
+            head = e[: -len(plain)]
+            if e.endswith(plain) and re.search("ˈ.*[^ˈ]$", head) and "ˌ" not in head[head.rindex("ˈ"):]:
+                return head + t
+    return e
+
+
 def build_en(work, out):
     from en_convert import load_cmudict, arpa_to_espeak
     import en_moby
@@ -64,6 +77,9 @@ def build_en(work, out):
         if line.strip() and not line.startswith("#"):
             w, p = line.rstrip("\n").split("\t")
             lex[w] = [p.split()]
+    cmu = set(lex)
+    with open(os.path.join(ROOT, "data", "en_compound_tails.tsv"), encoding="utf8") as f:
+        tails = dict(l.rstrip("\n").split("\t") for l in f)
     for w, prons in en_moby.load(os.path.join(SRC, "moby_mpron.txt")).items():
         lex.setdefault(w, prons[:2])
     tsv = os.path.join(work, "en_lex.tsv")
@@ -77,6 +93,8 @@ def build_en(work, out):
             vs = []
             for p in prons:
                 e = unicodedata.normalize("NFD", arpa_to_espeak(p, w))
+                if w not in cmu:
+                    e = second_stress(w, e, lex, tails)
                 if e not in vs:
                     vs.append(e)
             if w in fix:
@@ -88,6 +106,10 @@ def build_en(work, out):
             if re.fullmatch(r"[a-z][a-z'\-\.]*", w) and len(w) <= 30:
                 for e in vs:
                     t.write(f"{w}\t{e}\n")
+        # words CMUdict does not have (lexicon only: the letter-to-sound model's training list stays CMUdict)
+        for w in fix:
+            if w not in lex:
+                f.write(f"{w}\t{fix[w]}\n")
     build_lex(tsv, os.path.join(out, "en.lex"))
 
 

@@ -61,3 +61,4 @@ b854bda7d2896589cd05d05201b3d8a9b25b51d1c8ce1489d05b7e6a34418288	tests/am_cases.
 a503bf668f375acb2b146533add2d4ed10c79168da825b5640dfa6922d8b93d9	tests/am_cases.tsv	dev	2026-12-15	rules tuned on this gold (fit); Latin rows now use Cyrillic/Greek (Latin goes to the English engine), medial-cluster ɨ pins added
 07760fad8f1f83b7e1cd4deabf2571edb13c52caa4b750963fdd60686c49d0c5	tests/ti_cases.tsv	unit	2026-12-15	ti rule pins; Latin rows now use Cyrillic (Latin goes to the English engine)
 62b51d60fda78f58165e3cc66f5498fcd58974846d969fae574ae2585965b926	tests/ti_cases.tsv	unit	2026-12-18	ti rule pins; digits are read as number words, % as ሚእታዊ
+a858846a3a9682e0eb901e65da5b8b952c4223fc8fa6c9bc8572a5c62e4a5f21	tests/en_homograph_dev3.tsv	dev	2026-12-22	selection set for the round-4 noun / verb stress pairs

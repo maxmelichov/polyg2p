@@ -28,12 +28,17 @@
 //! committed table, never from the file. A word whose readings the table does not
 //! know all of is not covered and falls back to the rules.
 //!
+//! A `v3` file may hold a second, smaller network for words added after the first one was trained: header `"addon":{"first_row":
+//! n,"config":{d,h,n_buckets}}`, tensors with the prefix `addon.`. It decides the rows from `first_row` on, so the first
+//! network (and every word it decides) stays exactly what it was.
+//!
 //! The file is optional and not in the crate (the Python wheel carries the English one): without it every language
 //! is exactly what it was.
 
 use std::collections::HashMap;
 use std::io;
 use std::path::Path;
+use std::sync::Arc;
 
 use memmap2::Mmap;
 
@@ -439,7 +444,7 @@ struct Meta {
 /// The bag network. The embedding table stays in the memory-mapped file (int8 rows, one f32 scale per row) and is read row by
 /// row; the two small dense layers are loaded as f32.
 struct BagNet {
-    map: Mmap,
+    map: Arc<Mmap>,
     data0: usize,
     emb: usize,
     scale: usize,
@@ -454,17 +459,31 @@ struct BagNet {
 }
 
 impl BagNet {
-    fn from_map(map: Mmap, hv: &serde_json::Value, data0: usize, v3: bool) -> io::Result<BagNet> {
+    /// The networks of a file with the first output row each one decides: the main one and, when the header has one, the add-on.
+    fn all_from_map(map: Mmap, hv: &serde_json::Value, data0: usize, v3: bool) -> io::Result<Vec<(usize, BagNet)>> {
         let bad = |m: &str| io::Error::new(io::ErrorKind::InvalidData, m.to_string());
-        let cfg: BagCfg = serde_json::from_value(hv["config"].clone()).map_err(|e| bad(&e.to_string()))?;
+        let n = hv["readings"].as_array().map_or(0, |a| a.len());
+        let map = Arc::new(map);
+        let Some(add) = hv.get("addon") else {
+            return Ok(vec![(0, Self::from_map(map, hv, &hv["config"], "", n, data0, v3)?)]);
+        };
+        let first = add["first_row"].as_u64().map(|x| x as usize).filter(|&x| x <= n).ok_or_else(|| bad("bad add-on first_row"))?;
+        Ok(vec![
+            (0, Self::from_map(map.clone(), hv, &hv["config"], "", first, data0, v3)?),
+            (first, Self::from_map(map, hv, &add["config"], "addon.", n - first, data0, v3)?),
+        ])
+    }
+
+    fn from_map(map: Arc<Mmap>, hv: &serde_json::Value, cfg: &serde_json::Value, prefix: &str, n_out: usize, data0: usize, v3: bool) -> io::Result<BagNet> {
+        let bad = |m: &str| io::Error::new(io::ErrorKind::InvalidData, m.to_string());
+        let cfg: BagCfg = serde_json::from_value(cfg.clone()).map_err(|e| bad(&e.to_string()))?;
         let metas: Vec<Meta> = serde_json::from_value(hv["tensors"].clone()).map_err(|e| bad(&e.to_string()))?;
-        let off = |name: &str| metas.iter().find(|m| m.name == name).map(|m| data0 + m.offset).ok_or_else(|| bad(&format!("missing tensor {name}")));
+        let off = |name: &str| metas.iter().find(|m| m.name.strip_prefix(prefix) == Some(name)).map(|m| data0 + m.offset).ok_or_else(|| bad(&format!("missing tensor {name}")));
         let f32s = |name: &str, n: usize| -> io::Result<Vec<f32>> {
             let o = off(name)?;
             let b = map.get(o..o + n * 4).ok_or_else(|| bad("truncated tensor"))?;
             Ok(b.chunks_exact(4).map(|c| f32::from_le_bytes(c.try_into().unwrap())).collect())
         };
-        let n_out = hv["readings"].as_array().map_or(0, |a| a.len());
         let (emb, scale) = (off("emb.weight")?, off("emb.weight.scale")?);
         if map.len() < emb + cfg.n_buckets * cfg.d || map.len() < scale + cfg.n_buckets * 4 {
             return Err(bad("embedding does not fit the file"));
@@ -473,7 +492,7 @@ impl BagNet {
         let b1 = f32s("l1.bias", cfg.h)?;
         let out = f32s("out.weight", n_out * cfg.h)?;
         let bo = f32s("out.bias", n_out)?;
-        let pad = if metas.iter().any(|m| m.name == "emb.pad") { Some(f32s("emb.pad", cfg.d)?) } else { None };
+        let pad = if metas.iter().any(|m| m.name.strip_prefix(prefix) == Some("emb.pad")) { Some(f32s("emb.pad", cfg.d)?) } else { None };
         Ok(BagNet { map, data0, emb, scale, cfg, v3, pad, l1, b1, out, bo })
     }
 
@@ -519,7 +538,8 @@ impl BagNet {
 
 enum Net {
     Trunk { cfg: Cfg, emb: Vec<f32>, enc: Encoder, out: Lin },
-    Bag(BagNet),
+    /// (first output row, network), in row order
+    Bag(Vec<(usize, BagNet)>),
 }
 
 /// A loaded heteronym model, bound to a reading table.
@@ -543,7 +563,7 @@ impl Model {
                 if (feat == Some("v2") || feat == Some("v3")) && hv.get("kind").and_then(|k| k.as_str()) == Some("homograph") {
                     let readings: Vec<String> = serde_json::from_value(hv["readings"].clone()).map_err(|e| bad(&e.to_string()))?;
                     let rows = Self::group(&readings, table)?;
-                    let net = BagNet::from_map(map, &hv, 8 + hl, feat == Some("v3"))?;
+                    let net = BagNet::all_from_map(map, &hv, 8 + hl, feat == Some("v3"))?;
                     return Ok(Model { net: Net::Bag(net), rows });
                 }
             }
@@ -595,8 +615,10 @@ impl Model {
     pub fn scores(&self, units: &[Unit], target: usize) -> Option<Vec<(&str, f32)>> {
         let rows = self.rows.get(units.get(target)?.text.as_str())?;
         match &self.net {
-            Net::Bag(b) => {
-                let idx: Vec<usize> = rows.iter().map(|(i, _)| *i).collect();
+            Net::Bag(nets) => {
+                // all rows of a word belong to one network
+                let (first, b) = nets.iter().rev().find(|(first, _)| rows.iter().all(|(i, _)| i >= first))?;
+                let idx: Vec<usize> = rows.iter().map(|(i, _)| i - first).collect();
                 let lg = b.logits(units, target, &idx);
                 Some(rows.iter().zip(lg).map(|((_, p), l)| (p.as_str(), l)).collect())
             }

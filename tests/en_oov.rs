@@ -74,7 +74,7 @@ fn lexicon_default_variant() {
 fn suffix_plain_stem_when_both_are_words() {
     let g = engine();
     for (w, want) in [
-        ("butted", "bˈʌtᵻd"),
+        ("butted", "bˈʌɾᵻd"),
         ("ballers", "bˈɔːlɚz"),
         ("psyching", "sˈaɪkɪŋ"),
         ("hoped", "hˈoʊpt"),
@@ -105,4 +105,114 @@ fn overrides_cover_inflected_forms() {
     // British accents keep the network router as "rooter"
     assert_eq!(g.phonemize("router", Lang::parse("en-gb").unwrap()).trim(), "ɹˈuːtə");
     assert_eq!(g.phonemize("routers", Lang::parse("en-gb").unwrap()).trim(), "ɹˈuːtəz");
+}
+
+fn check(g: &G2p, cases: &[(&str, &str)]) {
+    for (w, want) in cases {
+        assert_eq!(en(g, w), *want, "{w}");
+    }
+}
+
+/// Suffix joins: no schwa between a consonant and -le + vowel, the flap before a vowel suffix, the linking ɹ, -ically.
+#[test]
+fn suffix_joins() {
+    check(
+        &engine(),
+        &[
+            ("wriggling", "ɹˈɪɡlɪŋ"),
+            ("carpentering", "kˈɑːɹpəntɚɹɪŋ"),
+            ("hypocritically", "hˌɪpəkɹˈɪɾɪkli"),
+            ("moodily", "mˈuːdɪli"),
+            ("readabilities", "ɹˌiːdəbˈɪlɪɾiz"),
+            ("repainted", "ɹᵻpˈeɪntᵻd"),
+        ],
+    );
+}
+
+/// A prefix directly before the primary stress is not stressed itself.
+#[test]
+fn prefix_joins() {
+    check(&engine(), &[("overspread", "ˌoʊvɚspɹˈɛd"), ("unacquainted", "ˌʌnəkwˈeɪntᵻd"), ("retold", "ɹᵻtˈoʊld")]);
+}
+
+/// Compounds of a known word and a known second element are first-stressed; names, -ness words and Latin -ion words are not
+/// split.
+#[test]
+fn compounds() {
+    let g = engine();
+    check(
+        &g,
+        &[
+            ("washstand", "wˈɑːʃstˌænd"),
+            ("touchscreen", "tˈʌʧskɹˌiːn"),
+            ("churchwarden", "ʧˈɜːʧwˌɔːɹdən"),
+            ("greatcoat", "ɡɹˈeɪtkˌoʊt"),
+            ("postcode", "pˈoʊstkˌoʊd"),
+            ("windbreaker", "wˈɪndbɹˌeɪkɚ"),
+            ("bowstring", "bˈoʊstɹˌɪŋ"),
+        ],
+    );
+    assert_ne!(en(&g, "maceration"), "mˈeɪsɹˌæʃən");
+    assert_ne!(en(&g, "fearlessness"), "fˈɪɹlˌɛsnəs");
+}
+
+/// Words added to the lexicon and defaults that CMUdict gets wrong.
+#[test]
+fn lexicon_additions() {
+    check(
+        &engine(),
+        &[
+            ("sometimes", "sˈʌmtˌaɪmz"),
+            ("infrastructure", "ˈɪnfɹəstɹˌʌkʧɚ"),
+            ("everyday", "ˈɛvɹidˌeɪ"),
+            ("leicestershire", "lˈɛstɚʃɚ"),
+            ("coronavirus", "kɚɹˈoʊnəvˌaɪɹəs"),
+            ("kubernetes", "kˌuːbɚnˈɛɾiz"),
+            ("duchesses", "dˈʌʧəsᵻz"),
+            ("englishwomen", "ˈɪŋɡlɪʃwˌɪmən"),
+        ],
+    );
+}
+
+/// Words that only look like two known ones, or like stem + suffix, are not split; trans-, hyper- and semi- leave the stress
+/// on the stem; re- before a stressed vowel is ɹi.
+#[test]
+fn no_wrong_splits() {
+    let g = engine();
+    check(
+        &g,
+        &[
+            ("doorstops", "dˈɔːɹstˌɑːps"),
+            ("imposters", "ɪmpˈɔːstɚz"),
+            ("grammarian", "ɡɹɐmˈɛɹiən"),
+            ("stentorian", "stɛntˈɔːɹiən"),
+            ("merchantman", "mˈɜːʧəntmən"),
+            ("semiskilled", "sˌɛmiskˈɪld"),
+            ("transphobia", "tɹænsfˈoʊbiə"),
+            ("transfigure", "tɹænsfˈɪɡjɚ"),
+            ("hyperventilate", "hˌaɪpɚvˈɛntɪlˌeɪt"),
+            ("hypermarket", "hˈaɪpɚmˌɑːɹkɪt"),
+            ("reupload", "ɹiˈʌplˌoʊd"),
+            // in the lexicon now, read like reorganize
+            ("reorganise", "ɹiˈɔːɹɡənaɪz"),
+        ],
+    );
+    for (w, first) in [
+        ("mudslinger", "mˈʌʣ"), ("macerating", "mˈeɪs"), ("execrating", "ɛɡz"), ("bestridden", "bˈɛst"), ("monolog", "mˈoʊnoʊ"),
+        ("readabilities", "ɹˈɛd"), ("reapportions", "ɹˈiːp"),
+    ] {
+        assert!(!en(&g, w).starts_with(first), "{w} {}", en(&g, w));
+    }
+}
+
+/// A capital does not change the reading of a compound (start of a sentence, title), but names are not split.
+#[test]
+fn compounds_with_a_capital() {
+    let g = engine();
+    for w in ["Touchscreens", "Livestreams", "Washstand", "Countrywomen"] {
+        assert_eq!(en(&g, w), en(&g, &w.to_lowercase()), "{w}");
+    }
+    check(&g, &[("Merkel", "mˈɜːkəl"), ("Townsend", "tˈaʊnzənd"), ("Salisbury", "sˈælzbɚɹi")]);
+    // Moby and Wiktionary have the h (ˈɡeɪtshɛd)
+    assert_eq!(en(&g, "Gateshead"), "ɡˈeɪtshˌɛd");
 }
