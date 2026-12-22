@@ -8,6 +8,7 @@
 name = Dalmatian (Vegliote)
 script = Latn
 gold = dlm_latn_broad wikt_dlm
+status = indicative
 
 [classes]
 V = a e i o u á é í ó ú à è ì ò ù

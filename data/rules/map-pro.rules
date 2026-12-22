@@ -7,6 +7,7 @@ name = Proto-Austronesian
 alias = map
 script = Latn
 gold = wikt_map-pro
+status = indicative
 
 [text]
 // capitals are letters of their own (*R is not *r)
