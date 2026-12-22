@@ -9,6 +9,7 @@
 name = Guarani
 alias = grn gug gn-py gui gun
 script = Latn
+apostrophe = ʼ
 gold = gug_latn_broad gug_latn_narrow
 decimal = kóma
 minus = menos
@@ -21,7 +22,7 @@ P = p t k kʷ ʔ s ʃ h ʋ l ɰ w ɾ ʝ m n ɲ ŋ ŋʷ f r j
 C = b d ɡ ɡʷ p t k kʷ ʔ s ʃ h ʋ l ɰ w ɾ ʝ m n ɲ ŋ ŋʷ f r j
 
 [pre]
-(’|ʼ|‘|ʻ|ꞌ|´|ʹ|`) > '
+(ꞌ|´|ʹ) > ʼ
 g̃ > ŋ
 ỹ > ỹ
 
@@ -85,7 +86,7 @@ y > ɨ
 ý > ˈɨ
 ỹ > ɨ̃
 z > s
-' > ʔ
+ʼ > ʔ
 
 [stress]
 // the diminutive -'i is stressed; then a written tilde near the end; then the last vowel

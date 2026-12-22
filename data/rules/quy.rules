@@ -8,6 +8,7 @@
 name = Ayacucho Quechua
 alias = quy-pe qxu
 script = Latn
+apostrophe = ʼ
 status = indicative
 decimal = koma
 minus = minusu
@@ -19,7 +20,7 @@ N = n r l ʎ ɾ
 C = b d f ɡ h j k kʰ kʼ l ʎ m n ɲ ŋ ɴ p pʰ pʼ q qʰ qʼ ɾ r s ʃ t tʰ tʼ t͡ʃ t͡ʃʰ t͡ʃʼ w x
 
 [pre]
-(’|ʼ|‘|ʻ|ꞌ|´|ʹ|`) > '
+(ꞌ|´|ʹ) > ʼ
 ü > u
 ä > a
 ï > i
@@ -32,7 +33,7 @@ c > k
 c > s / _[ei]
 ch > t͡ʃ
 chh > t͡ʃʰ
-ch' > t͡ʃʼ
+chʼ > t͡ʃʼ
 d > d
 e > e
 é > ˈe
@@ -44,7 +45,7 @@ i > i
 j > h
 k > k
 kh > kʰ
-k' > kʼ
+kʼ > kʼ
 l > l
 ll > ʎ
 m > m
@@ -54,18 +55,18 @@ o > o
 ó > ˈo
 p > p
 ph > pʰ
-p' > pʼ
+pʼ > pʼ
 q > χ
 qu > k / _[eiéí]
 qh > qʰ
-q' > qʼ
+qʼ > qʼ
 r > ɾ
 rr > r
 s > s
 sh > ʃ
 t > t
 th > tʰ
-t' > tʼ
+tʼ > tʼ
 u > u
 ú > ˈu
 v > b
@@ -73,7 +74,7 @@ w > w
 x > ks
 y > j
 z > s
-' > 0
+ʼ > 0
 
 [post]
 // open vowels next to a uvular, also with one consonant between

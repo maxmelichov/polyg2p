@@ -6,7 +6,7 @@
 name = Aymara
 alias = aym ayr ayc ay-bo ay-pe
 script = Latn
-status = indicative
+status = unmeasured
 apostrophe = ʼ
 decimal = koma
 minus = minusu
@@ -38,8 +38,7 @@ h > h
 i > i
 ï > iː
 í > ˈi
-j > h
-j > x / _{C}
+j > x
 k > k
 kh > kʰ
 kʼ > kʼ
