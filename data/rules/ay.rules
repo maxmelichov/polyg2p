@@ -1,0 +1,143 @@
+// Aymara (Central, La Paz and Puno) in the unified alphabet. Three vowels, long ones with a diaeresis; they open to e, o
+// next to the uvulars q qh q' x (also with n, r, l, ll between). The loss of final vowels inside a phrase is not
+// written and not modelled: words are read in full.
+// Sources: Wikipedia "Aymara language"; Hardman, Vásquez & Yapita, Aymar ar yatiqañataki; Coler, A Grammar of
+// Muylaq' Aymara (2014). Numbers: the common La Paz forms (kimsaqallqu 8, llatunka 9, compound units with -ni).
+name = Aymara
+alias = aym ayr ayc ay-bo ay-pe
+script = Latn
+status = indicative
+apostrophe = ʼ
+decimal = koma
+minus = minusu
+
+[classes]
+V = a e i o u aː eː iː oː uː
+L = aː eː iː oː uː
+Q = q qʰ qʼ χ
+S = n l ʎ ɾ
+C = b d f ɡ h x χ j k kʰ kʼ l ʎ m n ɲ ŋ p pʰ pʼ q qʰ qʼ ɾ r s ʃ t tʰ tʼ t͡ʃ t͡ʃʰ t͡ʃʼ w
+
+[map]
+a > a
+ä > aː
+á > ˈa
+b > b
+c > k
+c > s / _[ei]
+ch > t͡ʃ
+chh > t͡ʃʰ
+chʼ > t͡ʃʼ
+d > d
+e > e
+ë > eː
+é > ˈe
+f > f
+g > ɡ
+h > h
+i > i
+ï > iː
+í > ˈi
+j > h
+j > x / _{C}
+k > k
+kh > kʰ
+kʼ > kʼ
+l > l
+ll > ʎ
+m > m
+n > n
+nh > ŋ
+ñ > ɲ
+o > o
+ö > oː
+ó > ˈo
+p > p
+ph > pʰ
+pʼ > pʼ
+q > q
+qh > qʰ
+qʼ > qʼ
+r > ɾ
+rr > r
+s > s
+sh > ʃ
+t > t
+th > tʰ
+tʼ > tʼ
+u > u
+ü > uː
+ú > ˈu
+v > b
+w > w
+x > χ
+y > j
+z > s
+ʼ > 0
+
+[post]
+i > e / _{Q} | _{S}{Q} | {Q}_
+iː > eː / _{Q} | _{S}{Q} | {Q}_
+u > o / _{Q} | _{S}{Q} | {Q}_
+uː > oː / _{Q} | _{S}{Q} | {Q}_
+n > m / _(p|pʰ|pʼ|b)
+n > ŋ / _(k|kʰ|kʼ|ɡ)
+n > ɴ / _{Q}
+
+[stress]
+-1 {L}
+penult
+initial
+
+[num]
+%card
+0: chʼusa
+1: maya
+2: paya
+3: kimsa
+4: pusi
+5: phisqa
+6: suxta
+7: paqallqu
+8: kimsaqallqu
+9: llatunka
+10: tunka[ >%ni>]
+20: <%mul< tunka[ >%ni>]
+100: pataka[ >%ni>]
+200: <%mul< pataka[ >%ni>]
+1000: waranqa[ >%ni>]
+2000: <%mul< waranqa[ >%ni>]
+1000000: mä millona[ >%ni>]
+2000000: <%mul< millona[ >%ni>]
+%mul
+1: mä
+2: pä
+3: =%card=
+%ni
+1: mayani
+2: payani
+3: kimsani
+4: pusini
+5: phisqani
+6: suxtani
+7: paqallquni
+8: kimsaqallquni
+9: llatunkani
+10: tunkani
+11: tunka >%ni>
+20: <%mul< tunkani
+21: <%mul< tunka >%ni>
+100: patakani
+101: pataka >%ni>
+200: <%mul< patakani
+201/100: <%mul< pataka >%ni>
+1000: waranqani
+1001: waranqa >%ni>
+2000: <%mul< waranqani
+2001/1000: <%mul< waranqa >%ni>
+
+[symbols]
+% = por siénto
+& = ukhamaraki
+€ = euro
+$ = dólar

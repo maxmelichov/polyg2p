@@ -1,0 +1,165 @@
+// Classical Nahuatl in the usual spelling (Molina, Carochi, Andrews): macrons (ā ē ī ō) and h for the glottal stop are
+// read when they are written; texts without them give short vowels and no saltillo, because the spelling does not say.
+// Sources: Wikipedia "Classical Nahuatl", "Nahuatl orthography"; Launey, An Introduction to Classical Nahuatl (2011);
+// Andrews 2003. Penultimate stress (the vocative -é is written with its accent). Numbers: the vigesimal count.
+name = Classical Nahuatl
+alias = nah azc nah-classical
+script = Latn
+gold = nci_latn_broad nci_latn_narrow
+apostrophe = ʼ
+minus = menos
+
+[classes]
+V = a e i o u aː eː iː oː uː
+C = b d f ɡ h k kʷ l m n ŋ ɲ p ɾ r s ʃ t t͡ɬ t͡s t͡ʃ w j ʔ
+F = a e i o ā ē ī ō á é í ó à è ì ò â ê î ô
+E = e i ē ī é í è ì ê î
+
+[pre]
+// the old letters: ç = z, j and y before a consonant = i, v and u before a vowel = hu
+ç > z
+[ʼʻꞌ] > ʔ
+// Carochi's accents: à and â have a saltillo after the vowel
+à > ah
+è > eh
+ì > ih
+ò > oh
+â > ah
+ê > eh
+î > ih
+ô > oh
+
+[map]
+a > a
+ā > aː
+á > ˈa
+e > e
+ē > eː
+é > ˈe
+i > i
+ī > iː
+í > ˈi
+o > o
+ō > oː
+ó > ˈo
+u > u
+ū > uː
+ú > ˈu
+b > b
+c > k
+c > s / _{E}
+ch > t͡ʃ
+cu > kʷ / _{F}
+cuh > kʷ / _~{F}
+uc > kʷ / {F}_~{F}
+d > d
+f > f
+g > ɡ
+h > ʔ
+hu > w / _{F}
+uh > w / {F}_
+j > h
+k > k
+kw > kʷ
+l > l
+m > m
+n > n
+ñ > ɲ
+p > p
+qu > kʷ / _[aāáoōó]
+qu > k / _{E}
+q > k
+r > ɾ
+s > s
+t > t
+tl > t͡ɬ
+tz > t͡s
+ts > t͡s
+v > w
+w > w
+x > ʃ
+y > j
+z > s
+ʔ > ʔ
+
+[post]
+n > m / _(p|m)
+n > ŋ / _(k|kʷ|ɡ)
+
+[stress]
+penult
+initial
+
+[num]
+%card
+0: ahtle
+1: cē
+2: ōme
+3: ēyi
+4: nāhui
+5: mācuīlli
+6: chicuacē
+7: chicōme
+8: chicuēyi
+9: chiucnāhui
+10: mahtlāctli
+11: mahtlāctli >%on>
+15: caxtōlli
+16/5: caxtōlli >%on>
+20/20: cempōhualli[ >%on>]
+40/20: ōmpōhualli[ >%on>]
+60/20: ēpōhualli[ >%on>]
+80/20: nāuhpōhualli[ >%on>]
+100/20: mācuīlpōhualli[ ipan >>]
+120/20: chicuacempōhualli[ ipan >>]
+140/20: chicōmpōhualli[ ipan >>]
+160/20: chicuēpōhualli[ ipan >>]
+180/20: chiucnāuhpōhualli[ ipan >>]
+200/100: mahtlācpōhualli[ ipan >>]
+300/100: caxtōlpōhualli[ ipan >>]
+400/400: centzontli[ ipan >>]
+800/400: ōntzontli[ ipan >>]
+1200/400: ētzontli[ ipan >>]
+1600/400: nāuhtzontli[ ipan >>]
+2000/400: mācuīltzontli[ ipan >>]
+2400/400: chicuacentzontli[ ipan >>]
+2800/400: chicōntzontli[ ipan >>]
+3200/400: chicuētzontli[ ipan >>]
+3600/400: chiucnāuhtzontli[ ipan >>]
+4000/2000: mahtlāctzontli[ ipan >>]
+6000/2000: caxtōltzontli[ ipan >>]
+8000/8000: cenxiquipilli[ ipan >>]
+16000/8000: ōnxiquipilli[ ipan >>]
+24000/8000: ēxiquipilli[ ipan >>]
+32000/8000: nāuhxiquipilli[ ipan >>]
+40000/8000: mācuīlxiquipilli[ ipan >>]
+48000/8000: chicuacenxiquipilli[ ipan >>]
+56000/8000: chicōnxiquipilli[ ipan >>]
+64000/8000: chicuēxiquipilli[ ipan >>]
+72000/8000: chiucnāuhxiquipilli[ ipan >>]
+80000/40000: mahtlācxiquipilli[ ipan >>]
+120000/40000: caxtōlxiquipilli[ ipan >>]
+160000/160000: cempōhualxiquipilli[ ipan >>]
+320000/160000: ōmpōhualxiquipilli[ ipan >>]
+480000/160000: ēpōhualxiquipilli[ ipan >>]
+640000/160000: nāuhpōhualxiquipilli[ ipan >>]
+800000/160000: mācuīlpōhualxiquipilli[ ipan >>]
+960000/160000: chicuacempōhualxiquipilli[ ipan >>]
+%on
+1: oncē
+2: omōme
+3: omēyi
+4: onnāhui
+5: onmācuīlli
+6: onchicuacē
+7: onchicōme
+8: onchicuēyi
+9: onchiucnāhui
+10: onmahtlāctli
+11: onmahtlāctli >>
+15: oncaxtōlli
+16/5: oncaxtōlli >>
+
+[symbols]
+& = īhuān
++ = īhuān
