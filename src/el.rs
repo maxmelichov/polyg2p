@@ -699,6 +699,9 @@ pub fn join(words: &mut [Out]) {
         if enclitic_next {
             continue;
         }
+        if !words[k].src.chars().any(|c| matches!(c as u32, 0x0370..=0x03FF | 0x1F00..=0x1FFF)) {
+            continue;
+        }
         if let Some(pri) = words[k].ph.find('ˈ') {
             let tail = words[k].ph[pri..].replace('ˌ', "");
             words[k].ph = format!("{}{}", &words[k].ph[..pri], tail);
@@ -716,7 +719,7 @@ pub fn join(words: &mut [Out]) {
         if prev.src == "γι" && first_phone(&cur.ph).is_some_and(|c| "aeiou".contains(c)) {
             prev.ph = "j".into(); // γι' αυτό
         }
-        if (!prev_has_vowel || prev.src == "γι") && !prev.src.is_empty() {
+        if (!prev_has_vowel || prev.src == "γι") && prev.src.chars().any(|c| matches!(c as u32, 0x0370..=0x03FF | 0x1F00..=0x1FFF)) {
             if prev.ph.chars().all(|c| c.is_alphabetic() || c == 'ŋ') {
                 let mut glued = String::with_capacity(cur.ph.len() + 1);
                 glued.push('\u{0}');
