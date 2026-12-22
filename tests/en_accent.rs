@@ -1,24 +1,20 @@
 //! English accent variants on whole sentences (tests/en_accent_cases.tsv).
 //!
-//! `codes` needs nothing. `sentences` and `words` need the English lexicon and are
-//! marked `#[ignore]`: run them with
-//!   POLYG2P_DATA=<dir with en.lex and en.g2p> cargo test --test en_accent -- --include-ignored
-//! They fail (they do not skip) when that folder has no en.lex. The cases were
-//! written with the default English model; unset POLYG2P_EN_MODEL for them.
+//! `codes` needs nothing. `sentences` and `words` use the English data shipped with the Python package (lexicon,
+//! unknown-word model and heteronym model), or the folder named by POLYG2P_DATA. The cases were written with the
+//! default English model; unset POLYG2P_EN_MODEL for them.
 //! The `en` rows pin plain English, which the accent layer must never change.
 use polyg2p::{G2p, Lang};
 
 const CODES: [&str; 7] = ["en-gb", "en-au", "en-nz", "en-in", "en-sc", "en-ie", "en-ca"];
 
 fn engine() -> G2p {
-    let dir = std::env::var_os("POLYG2P_DATA").map(std::path::PathBuf::from).expect("set POLYG2P_DATA to a folder with en.lex and en.g2p");
-    assert!(dir.join("en.lex").exists(), "POLYG2P_DATA has no en.lex");
+    let shipped = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("bindings/python/python/polyg2p/data");
+    let dir = std::env::var_os("POLYG2P_DATA").map_or(shipped, std::path::PathBuf::from);
+    for f in ["en.lex", "en_homograph.g2p"] {
+        assert!(dir.join(f).exists(), "no {f} in {}", dir.display());
+    }
     assert!(std::env::var("POLYG2P_EN_MODEL").map_or(true, |v| v != "large"), "the cases were written with the default model: unset POLYG2P_EN_MODEL");
-    // the cases pin the context rules; the optional heteronym model reads some of their sentences differently
-    assert!(
-        !dir.join("en_homograph.g2p").exists() || std::env::var("POLYG2P_EN_HOMOGRAPH").is_ok_and(|v| v == "off"),
-        "the cases were written with the context rules: set POLYG2P_EN_HOMOGRAPH=off when the folder has en_homograph.g2p"
-    );
     G2p::new(Some(&dir))
 }
 
@@ -43,7 +39,6 @@ fn codes() {
 }
 
 #[test]
-#[ignore = "needs POLYG2P_DATA (en.lex, en.g2p)"]
 fn sentences() {
     let g = engine();
     let cases = std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/tests/en_accent_cases.tsv")).unwrap();
@@ -58,7 +53,6 @@ fn sentences() {
 }
 
 #[test]
-#[ignore = "needs POLYG2P_DATA (en.lex, en.g2p)"]
 fn words() {
     let g = engine();
     let say = |code: &str, text: &str| g.phonemize(text, Lang::parse(code).unwrap());

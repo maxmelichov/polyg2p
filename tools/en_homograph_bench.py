@@ -150,12 +150,14 @@ def read_cases(path):
 def check_table(corpus):
     cands, table, bad = load_wordids(corpus), read_table(), 0
     for w, rows in table.items():
+        if w not in cands:
+            continue  # the table has more words than the corpus
         labels = [match(ipa, cands[w]) for _, ipa in rows]
         if None in labels or len(set(labels)) != len(labels) or len(rows) != len(cands[w]):
             bad += 1
             print("table row does not map one-to-one:", w, [(r, l) for (r, _), l in zip(rows, labels)])
     print(f"table: {len(table)} words, {sum(map(len, table.values()))} readings, {len(set(cands) - set(table))} corpus homographs missing, {bad} bad")
-    return bad == 0 and set(cands) == set(table)
+    return bad == 0 and set(cands) <= set(table)
 
 
 def main_cases(a):

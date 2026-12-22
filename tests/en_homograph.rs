@@ -1,10 +1,8 @@
 //! English heteronym model on the author-written sentences (tests/en_homograph_cases.tsv).
 //!
-//! Needs `POLYG2P_DATA` to point at a folder with en.lex, en.g2p and the optional
-//! `en_homograph.g2p`; without that model file the test prints why and passes, so a default
-//! build stays green. With it, the four 'must' sentences have to be right and the accuracy over
-//! the file has to reach `HOMOGRAPH_MIN_ACC` (default 0.85, a regression guard; the acceptance
-//! number of the plan is 0.90).
+//! Uses the data committed with the Python package, or the folder `POLYG2P_DATA` names. The four
+//! 'must' sentences have to be right and the accuracy over the file has to reach
+//! `HOMOGRAPH_MIN_ACC` (default 0.85, a regression guard).
 use polyg2p::{G2p, Lang};
 
 const CASES: &str = include_str!("en_homograph_cases.tsv");
@@ -23,13 +21,10 @@ fn ipa_of(word: &str, reading: &str) -> String {
 
 #[test]
 fn adversarial_sentences() {
-    let Some(dir) = std::env::var_os("POLYG2P_DATA").map(std::path::PathBuf::from) else {
-        eprintln!("skipped: POLYG2P_DATA is not set");
-        return;
-    };
-    if !dir.join("en_homograph.g2p").exists() || !dir.join("en.lex").exists() {
-        eprintln!("skipped: {} has no en_homograph.g2p / en.lex", dir.display());
-        return;
+    let shipped = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("bindings/python/python/polyg2p/data");
+    let dir = std::env::var_os("POLYG2P_DATA").map_or(shipped, std::path::PathBuf::from);
+    for f in ["en.lex", "en_homograph.g2p"] {
+        assert!(dir.join(f).exists(), "no {f} in {}", dir.display());
     }
     let g = G2p::new(Some(&dir));
     let (mut right, mut n, mut must_wrong) = (0, 0, Vec::new());
@@ -49,4 +44,23 @@ fn adversarial_sentences() {
     assert!(must_wrong.is_empty(), "must-pass sentences wrong: {must_wrong:?}");
     let min = std::env::var("HOMOGRAPH_MIN_ACC").ok().and_then(|v| v.parse().ok()).unwrap_or(0.85);
     assert!(acc >= min, "accuracy {acc:.3} < {min}");
+}
+
+/// Everyday sentences, two-word inputs and single words with the shipped model.
+#[test]
+fn everyday_sentences() {
+    let shipped = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("bindings/python/python/polyg2p/data");
+    let dir = std::env::var_os("POLYG2P_DATA").map_or(shipped, std::path::PathBuf::from);
+    let g = G2p::new(Some(&dir));
+    for (text, ipa) in [
+        ("I have read the record, and I will record it again.", "aɪ hæv ɹˈɛd ðə ɹˈɛkɚd, ænd aɪ wɪl ɹᵻkˈɔːɹd ɪt ɐɡˈɛn."),
+        ("I read it yesterday. I will read it tomorrow.", "aɪ ɹˈɛd ɪt jˈɛstɚdˌeɪ. aɪ wɪl ɹˈiːd ɪt təmˈɑːɹˌoʊ."),
+        ("He did not object to the object.", "hiː dˈɪd nˌɑːt əbʤˈɛkt tə ðɪ ˈɑːbʤɛkt."),
+        ("The wind will wind down.", "ðə wˈɪnd wɪl wˈaɪnd dˌaʊn."),
+        ("It was a live show.", "ɪt wʌzɐ lˈaɪv ʃˈoʊ."),
+        ("to record", "tə ɹᵻkˈɔːɹd"),
+        ("a record", "ɐ ɹˈɛkɚd"),
+    ] {
+        assert_eq!(g.phonemize(text, Lang::En), ipa, "{text}");
+    }
 }

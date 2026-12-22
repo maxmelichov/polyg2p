@@ -28,7 +28,7 @@
 //! committed table, never from the file. A word whose readings the table does not
 //! know all of is not covered and falls back to the rules.
 //!
-//! The file is optional and never shipped with the crate: without it every language
+//! The file is optional and not in the crate (the Python wheel carries the English one): without it every language
 //! is exactly what it was.
 
 use std::collections::HashMap;

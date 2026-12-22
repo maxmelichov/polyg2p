@@ -17,8 +17,9 @@ use crate::Out;
 const FUNC_TSV: &str = include_str!("../data/en_func.tsv");
 const MERGE_TSV: &str = include_str!("../data/en_merge.tsv");
 const HOMOGRAPH_TSV: &str = include_str!("../data/en_homograph.tsv");
-/// A sentence needs this many words before the heteronym model reads it; shorter inputs (word lists, `--words`) keep the dictionary reading.
-const HG_MIN_WORDS: usize = 3;
+/// An input needs this many words before the heteronym model reads it (`to record`, `a record`); a single word (word lists, `--words`)
+/// keeps the dictionary reading.
+const HG_MIN_WORDS: usize = 2;
 
 const LETTERS: [&str; 26] = [
     "eɪ", "biː", "siː", "diː", "iː", "ɛf", "dʒiː", "eɪtʃ", "aɪ", "dʒeɪ", "keɪ", "ɛl", "ɛm", "ɛn", "oʊ", "piː",

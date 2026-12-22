@@ -1,4 +1,26 @@
-English heteronym model (en_homograph.g2p, round 3): training sources and licences
+English heteronym model in the wheel (en_homograph.g2p, 2026-12-22): training sources and licences
+
+Trainer: tools/train_homograph_clean.py (bag3 classifier of tools/train_homograph3.py). Pipeline: homograph_clean_pool.py (sentences),
+homograph_clean_pos.py and homograph_clean_sense.py (labels), homograph_clean_labels.py (one reading per sentence).
+
+Training text (none of it share-alike or non-commercial; no Wikipedia text; no sentence of a published heteronym set)
+- Tatoeba English sentences: CC BY 2.0 FR.
+- Common Pile news articles and transcripts of YouTube videos published under CC BY; documents whose metadata names a
+  share-alike or non-commercial licence are skipped by the pool script.
+- Common Pile Project Gutenberg books and US Government Publishing Office documents: public domain in the US.
+- Common Voice English sentence-collector text: CC0 1.0.
+- tools/homograph_seed_en.tsv, homograph_seed_en_r3.tsv, homograph_seed_en_r4.tsv, data/en_homograph.tsv, data/en_classes.tsv: author-written.
+Sentences equal to, or sharing an 8-word window with, a sentence of the evaluation sets below or of tests/en_homograph_cases*.tsv were removed
+(train_homograph_clean.py --held).
+
+Labelling models (training time only, never shipped)
+- spaCy en_core_web_sm 3.7.1 (MIT; trained on OntoNotes 5 under licence to Explosion, ClearNLP conversion, WordNet 3.0): part-of-speech tags.
+- distilroberta-base (Apache-2.0): scores author-written substitutes of each sense (bass: guitar, drums / trout, salmon).
+
+Evaluation only, never trained on: Wikipedia Homograph Data (sentences CC BY-SA), LlamaHD (CC BY-NC 4.0), heteronym-bench (CC BY-SA 4.0),
+UD English-EWT (CC BY-SA 4.0), prosodic-abx (CC BY 4.0), English Prosody Dataset sentence lists (osf.io/pkrh8, no licence stated).
+
+Earlier optional model (round 3, never shipped, 162 words; the file still loads and then covers only its own words): training sources and licences
 
 Trainer: tools/train_homograph3.py (bag3 student), tools/homograph_pool.py, homograph_pool_merge.py, homograph_label3.py,
 homograph_agree.py, homograph_policy3.py, homograph_bag3_export.py; polyg2p commit recorded in the PR.
