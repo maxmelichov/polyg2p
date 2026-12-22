@@ -206,9 +206,9 @@ def main():
             if j != default[w] and j in byform[w]:
                 single[w] = j
 
-    # written by hand: the plural suffix, the particle, and the localizers 上 下 (the verbs are in the word lists)
-    default["哋"], default["囖"] = "dei6", "lo1"
-    single.update({"哋": "dei6", "囖": "lo1", "上": "soeng6", "下": "haa6"})
+    # written by hand: the plural suffix, one particle, 會 "can", and the localizers 上 下 (the verbs are in the word lists)
+    default["哋"], default["囖"], default["会"] = "dei6", "lo1", "wui5"
+    single.update({"哋": "dei6", "囖": "lo1", "会": "wui5", "上": "soeng6", "下": "haa6"})
 
     read = {w: c.most_common(1)[0][0] for w, c in words.items() if c and len(w) > 1}
 
