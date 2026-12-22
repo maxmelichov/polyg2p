@@ -1,0 +1,216 @@
+// Kashubian (Pomerania, Poland), literary spelling of 1996. The vowels are those of the central dialects the literary
+// language is built on.
+// Sources: Wikipedia "Kashubian language" (inventory after Breza & Treder 1981 and Makùrôt 2016) and "Kashubian
+// alphabet"; Omniglot (alphabet, numerals).
+// ô [ɞ], ë [ɜ], é [e], ó [o]; ò [wɛ] and ù [wu]; ó is [wo] after labials and velars; rz is the fricative trill [r̝] of
+// the norm (most speakers now merge it with ż), [ʂ] after a voiceless consonant.
+// What the spelling leaves open: the stress. It is free and partly mobile in the north and the centre and fixed on the
+// first syllable in the south; the file writes the southern, predictable one.
+name = Kashubian
+alias = csb-pl
+script = Latn
+gold = csb_latn_broad
+minus = minus
+range = do
+times = razë
+
+[classes]
+V = a ã ą e é ë i o ò ó ô u ù y ö ü
+D = b d ɡ v z ʒ d͡z d͡ʒ
+T = p t k f s ʃ t͡s t͡ʃ
+
+[pre]
+ś > s
+ć > c
+ź > z
+ę > ã
+v > w
+x > ks
+qu > kw
+
+[map]
+a > a
+ã > ã
+ą > ɔ̃
+au > aw / _({V}|#)
+aù > aw
+aù > awu / #(n|z)_    // naùka, naùczëcél: a prefix
+b > b
+c > t͡s
+ch > x
+cz > t͡ʃ
+d > d
+dz > d͡z
+dż > d͡ʒ
+e > ɛ
+eù > ɛw
+é > e
+ë > ɜ
+f > f
+g > ɡ
+h > x
+i > i
+i > j / {*}_{V}
+j > j
+k > k
+l > l
+ł > w
+m > m
+n > n
+ń > ɲ
+ni > ɲi
+ni > ɲ / _{V}
+o > ɔ
+ò > wɛ
+ó > o
+ó > wo / (p|b|f|m|k|g|h)_
+ô > ɞ
+ö > œ
+p > p
+q > k
+r > r
+rz > r̝
+rz > ʂ / (p|t|k|ch)_
+s > s
+sz > ʃ
+t > t
+u > u
+ù > wu
+ü > y
+w > v
+w > f / (p|t|k|ch|s|sz|c|cz|f)_ | (p|t|k)l_
+wò > wɛ          // the glide of ò ù ó replaces a [v] before it
+wù > wu
+wó > wo
+wò > fwɛ / (p|t|k|ch|s|sz|c|cz)_      // twòrzëc, swój: [f] after a voiceless consonant stays
+wù > fwu / (p|t|k|ch|s|sz|c|cz)_
+wó > fwo / (p|t|k|ch|s|sz|c|cz)_
+łó > wo
+y > i
+z > z
+ż > ʒ
+
+[post]
+{D} > {T} / {*}_#
+{D} << {T} / _(p|t|k|f|s|ʃ|t͡s|t͡ʃ|x)
+{T} << {D} / _(b|d|ɡ|z|ʒ|d͡z|d͡ʒ)
+n > ŋ / _(k|ɡ)
+
+[stress]
+initial
+
+[words]
+barzo bˈarzɔ      // r + z
+
+[clitics]
+a i ë ò w we z ze na do kù òd pò za przë sã mie ce mù
+
+[num]
+%main
+0: nul
+1: jeden
+2: dwa
+3: trzë
+4: sztërë
+5: piãc
+6: szesc
+7: sétmë
+8: òsmë
+9: dzewiãc
+10: dzesãc
+11: jednôsce
+12: dwanôsce
+13: trzënôsce
+14: sztërnôsce
+15: piãtnôsce
+16: szesnôsce
+17: sétmënôsce
+18: òsmënôsce
+19: dzewiãtnôsce
+20: dwadzesce[ >>]
+30: trzëdzescë[ >>]
+40: sztërdzescë[ >>]
+50: piãcdzesąt[ >>]
+60: szescdzesąt[ >>]
+70: sétmëdzesąt[ >>]
+80: òsmëdzesąt[ >>]
+90: dzewiãcdzesąt[ >>]
+100: sto[ >>]
+200: dwasta[ >>]
+300: trzësta[ >>]
+400: sztërësta[ >>]
+500: piãcset[ >>]
+600: szescset[ >>]
+700: sétmëset[ >>]
+800: òsmëset[ >>]
+900: dzewiãcset[ >>]
+1000: tësąc[ >>]
+2000: << <%thousands<[ >>]
+1000000: milión[ >>]
+2000000: << <%millions<[ >>]
+1000000000: miliard[ >>]
+2000000000: << miliardów[ >>]
+%thousands
+0: tësący
+2: tësące
+5: tësący
+20: >%thousands>
+100: >%thousands>
+%millions
+0: miliónów
+2: milionë
+5: miliónów
+20: >%millions>
+100: >%millions>
+
+[symbols]
+% = procent
+& = ë
++ = plus
+= = równo
+€ = eùro
+$ = dolar
+° = stopni
+
+[units]
+km = kilométer, kilométrów
+m = méter, métrów
+cm = centiméter, centimétrów
+mm = miliméter, milimétrów
+kg = kilogram, kilogramów
+g = gram, gramów
+l = liter, litrów
+
+[abbrev]
+dr = doktór
+prof = profesór
+np = na przëkłôd
+nr = nómer
+
+[letters]
+a = a
+b = be
+c = t͡se
+d = de
+e = ɛ
+f = ef
+g = ɡe
+h = xa
+i = i
+j = jɔt
+k = ka
+l = el
+m = em
+n = en
+o = ɔ
+p = pe
+q = ku
+r = er
+s = es
+t = te
+u = u
+v = faw
+w = wu
+x = iks
+y = iɡrɛk
+z = zɛt

@@ -1,0 +1,233 @@
+// Interlingua (IALA, 1951).
+// Sources: Wikipedia "Interlingua" (alphabet, pronunciation, stress), after Gode and Blair, Interlingua: A Grammar of the
+// International Language; the numerals are those of the grammar.
+// c before e i y [ts], ch [k] ([ʃ] in a few French words), g always [ɡ] but [ʒ] in -age and mangi-, j [ʒ], qu [kw] ([k] in que,
+// qui), t before i + vowel [ts], ph th rh [f t r], x [ks], s always [s], double consonants single. i and u before a vowel are
+// glides after the first syllable.
+// Stress: the vowel before the last consonant, a plural -s not counted; the syllable before in words in vowel + -le -ne -re and
+// in -ica -ico -ide -ido -ula -ulo (politica, fragile, seculo); on í in the learned endings -logia, -graphia, -metria ...
+name = Interlingua
+alias = ina
+script = Latn
+gold = ina_latn_broad
+decimal = comma
+minus = minus
+range = a
+times = vices
+
+[classes]
+V = a e i o u y í
+VP = a e i o u
+CP = b d ɡ v z ʒ p t k f s ʃ t͡s t͡ʃ m n ŋ l r j w h
+
+[pre]
+á > a
+é > e
+è > e
+ó > o
+ô > o
+ú > u
+ç > s
+ü > u
+ñ > ni
+ia > ía / (log|gog|graph|soph|nom|metr|path|arch|crat|scop|tom|urg|phon|gam)_# | (log|gog|graph|soph|nom|metr|path|arch|crat|scop|tom|urg|phon|gam)_s#
+garantia > garantía
+theoria > theoría
+energia > energía
+pharmacia > pharmacía
+duch > dush / #_
+
+[map]
+a > a
+ai > ai̯
+au > au̯
+age > aʒe / _# | _s#
+b > b
+bb > b
+c > k
+c > t͡s / _[eiyí]
+cc > k
+cc > kt͡s / _[eiy]
+ch > k
+d > d
+dd > d
+e > e
+ei > ei̯
+eu > eu̯
+f > f
+ff > f
+g > ɡ
+gg > ɡ
+gi > ʒi / man_{V}
+g > ʒ / oran_e
+h > h
+i > i
+i > j / {*}*{V}{*}*[bcdfghjklmnpqrstvxz]_{V}
+í > ˈi
+j > ʒ
+k > k
+kk > k
+l > l
+ll > l
+m > m
+mm > m
+n > n
+nn > n
+o > o
+oi > oi̯
+p > p
+pp > p
+ph > f
+qu > kw
+r > r
+rr > r
+rh > r
+s > s
+sh > ʃ
+ss > s
+t > t
+ti > tj / gyp_{V}
+t > t͡s / [aeioubcdfgklmnpqr]_i{V}
+tt > t
+th > t
+u > u
+u > w / {*}*{V}{*}*[bcdfghjklmnpqrstvxz]_{V}
+v > v
+w > w
+x > ks
+y > i
+y > j / _{V}
+z > z
+zz > z
+
+[post]
+n > ŋ / _(k|ɡ)
+
+[stress]
+penult / m_ka# | m_ko# | m_kas# | m_kos#      // amico, inimico
+// maniera; the present of verbs in -rar -rer, which looks like the future: prepara, considera
+penult / [ij]_ra#
+penult / des_ra# | sid_ra# | ret_ra# | m_ra# | sp_ra# | (kom|se|pre|re)p_ra# | kl_ra# | aɡ_ra# | t͡sel_ra# | tol_ra# | alt_ra# | lib_ra# | ɡen_ra# | sup_ra# | op_ra# | firm_ra# | av_ra# | sf_ra# | kol_ra#
+// future -ra and conditional -rea carry the stress (Wikipedia "Interlingua grammar"): essera, deberea
+final [a] / {VP}(i̯|u̯)?{CP}*[aei]r_#
+penult [e] / {VP}(i̯|u̯)?{CP}*[aei]r_a#
+antepenult / m_nʒia#
+// -ica -ico -ide -ido -ula -ulo, -Vle -Vne -Vre; plurals: homines, mobiles, but animales, errores (from animal, error)
+antepenult / _(i̯|u̯)?{CP}+i(ka|ko|de|do)s?# | _(i̯|u̯)?{CP}+u(la|lo)s?# | _(i̯|u̯)?{CP}+{VP}(le|ne|re)# | _(i̯|u̯)?{CP}+[ie](le|ne|re)s#
+// linea, area, oleo: the vowel before the last consonant
+antepenult / _(i̯|u̯)?{CP}+e[ao]s?#
+penult / _(i̯|u̯)?{CP}+ik# | _(i̯|u̯)?{CP}+[uea]m# | _(i̯|u̯)?{CP}*{VP}s# | _{VP}s#
+final / _{CP}+#
+penult
+
+[words]
+que ke
+qui ki
+anque ˈaŋke
+proque prˈoke
+perque pˈerke
+esque ˈeske
+chef ʃˈef
+chocolate ʃokolˈate
+ciao tʃˈao
+chile tʃˈile
+semper sˈemper
+super sˈuper
+inter ˈinter
+museo musˈeo
+idea idˈea
+camera kˈamera
+littera lˈitera
+puera pˈuera
+puero pˈuero
+pais paˈis
+paises paˈises
+ancora aŋkˈora
+kilometro kilˈometro
+
+[clitics]
+le un e o de a in con per pro ex que qui il io tu me te se nos vos su mi al del non es sub
+
+[num]
+%main
+0: zero
+1: un
+2: duo
+3: tres
+4: quatro
+5: cinque
+6: sex
+7: septe
+8: octo
+9: nove
+10: dece[ >>]
+20: vinti[ >>]
+30: trenta[ >>]
+40: quaranta[ >>]
+50: cinquanta[ >>]
+60: sexanta[ >>]
+70: septanta[ >>]
+80: octanta[ >>]
+90: novanta[ >>]
+100: cento[ >>]
+200: << centos[ >>]
+1000: mille[ >>]
+2000: << milles[ >>]
+1000000: un million[ >>]
+2000000: << milliones[ >>]
+1000000000: un milliardo[ >>]
+2000000000: << milliardos[ >>]
+
+[symbols]
+% = per cento
+& = e
++ = plus
+= = es equal a
+€ = euros
+$ = dollares
+£ = libras
+° = grados
+
+[abbrev]
+sr = senior
+sra = seniora
+dr = doctor
+etc = et cetera
+p.ex = per exemplo
+
+[units]
+km = kilometro, kilometros
+m = metro, metros
+cm = centimetro, centimetros
+mm = millimetro, millimetros
+kg = kilogramma, kilogrammas
+g = gramma, grammas
+l = litro, litros
+
+[letters]
+a = a
+b = be
+c = t͡se
+d = de
+e = e
+f = ef
+g = ɡe
+h = ha
+i = i
+j = ʒota
+k = ka
+l = el
+m = em
+n = en
+o = o
+p = pe
+q = ku
+r = er
+s = es
+t = te
+u = u
+v = ve
+w = duplove
+x = iks
+y = ipsilon
+z = zeta

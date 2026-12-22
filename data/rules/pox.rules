@@ -1,0 +1,93 @@
+// Polabian (Wendland, extinct in the 18th century), in the scholarly transcription of Polański and Sehnert (1967) that
+// dictionaries and Wiktionary use.
+// Sources: Wikipedia "Polabian language" (segments, theories of the accent), Wiktionary "About Polabian" (letters).
+// Reduced vowels ă [ɐ] and ĕ [ə]; å [ɒ], ė [e], ǫ ą nasal; an acute or caron on a consonant marks softness.
+// The accent is disputed (free, initial, or bound to the last full vowel); the file follows Trubetzkoy and Olesch: the last
+// vowel that is not reduced. Voiced consonants are kept at the end of a word, as in the transcription.
+// Numbers are left out: no attested system above 20 (30 is "half a pile", 60 "a pile").
+name = Polabian
+alias = pox-de
+script = Latn
+status = indicative
+gold = pox_latn_broad
+
+[classes]
+CO = b c d g h k l m n p r s t v x z
+SO = b́ ć ď ǵ x́ ḱ ľ ḿ ń ṕ ŕ ś ť v́ x́ ź
+
+[pre]
+̯ > 0        // the non-syllabic mark of i u
+χ > x
+ʒ > dz
+dź > dʒ́
+dʒ́ > dź
+w > v
+' > ’
+ʼ > ’
+{CO}’ > {SO}
+ǫ̇ > ǫ
+ch > x
+
+[map]
+a > a
+ă > ɐ
+å > ɒ
+ą > ã
+ai > ai̯
+au > au̯
+åi > ɒi̯
+åu > ɒu̯
+oi > ɔi̯
+üi > yi̯
+b > b
+b́ > bʲ
+c > t͡s
+ć > t͡sʲ
+č > t͡ʃ
+d > d
+ď > dʲ
+dz > d͡z
+dź > d͡zʲ
+e > ɛ
+ĕ > ə
+ė > e
+f > f
+g > ɡ
+ǵ > ɡʲ
+h > h
+i > i
+í > i
+j > j
+k > k
+ḱ > kʲ
+l > l
+ľ > lʲ
+m > m
+ḿ > mʲ
+n > n
+ń > nʲ
+o > ɔ
+ö > œ
+ǫ > ɔ̃
+p > p
+ṕ > pʲ
+r > r
+ŕ > rʲ
+s > s
+ś > sʲ
+š > ʃ
+t > t
+ť > tʲ
+u > u
+ü > y
+v > v
+v́ > vʲ
+x > x
+x́ > xʲ
+z > z
+ź > zʲ
+ž > ʒ
+
+[stress]
+last [a ã ɒ ɛ e i ɔ œ ɔ̃ u y]
+initial

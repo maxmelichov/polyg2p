@@ -1,0 +1,234 @@
+// Lower Sorbian (Lusatia, Brandenburg), the literary language.
+// Sources: Wikipedia "Lower Sorbian language" (phonology, stress, alphabet) and "Sorbian alphabet"; Omniglot (numerals).
+// ě [ɪ]; ó is a front or central vowel after labials and velars, [ɨ], [ɛ] or (school) [ʊ]: the file writes [ɨ],
+// and [ɛ] before j.
+// Consonants before i, ě, j are palatalized (written Cʲ); ł and w are [w], soft w is [vʲ]; w is silent at the start of a
+// word before a consonant and before o and u (not ó). š ž č are flat postalveolars, written ʃ ʒ tʃ.
+// Stress on the first syllable; international words in -ija have it on the syllable before (organizacija). Other loans
+// that keep a foreign stress (internat, september) are not marked in the spelling and get the initial one.
+name = Lower Sorbian
+alias = dsb-de
+script = Latn
+gold = dsb_latn_broad
+decimal = koma
+minus = minus
+range = do
+times = raz
+
+[classes]
+V = a e ě i o ó u y ä ö ü
+D = b bʲ d dʲ ɡ ɡʲ v vʲ z ʒ ʑ d͡z d͡ʒ d͡ʑ
+T = p pʲ t tʲ k kʲ f fʲ s ʃ ɕ t͡s t͡ʃ t͡ɕ
+PV = a ɛ ɪ i ɨ ɔ ʊ u
+PC = {D} {T} x h j l w m mʲ n ɲ ŋ r rʲ
+
+[pre]
+qu > kw
+x > ks
+ß > s
+rbsk > rsk          // serbski
+p > 0 / #_(t|c~h)   // ptašk, pcoła
+g > 0 / #_d         // gdy, gdyž
+
+[map]
+a > a
+ä > ɛ
+b > b
+bi > bʲi
+bě > bʲɪ
+bj > bʲ
+c > t͡s
+ć > t͡ɕ
+č > t͡ʃ
+ch > x
+chł > x / _[oóu]
+d > d
+di > dʲi
+dj > dʲ
+dz > d͡z
+dź > d͡ʑ
+dž > d͡ʒ
+e > ɛ
+ě > ɪ
+f > f
+fi > fʲi
+fj > fʲ
+g > ɡ
+gi > ɡʲi
+gě > ɡʲɪ
+gj > ɡʲ
+ge > ɡʲɛ
+h > h
+h > 0 / #_ow | {V}_# | _(b|c|d|g|k|l|ł|m|n|p|r|s|š|t|w|z|ž)
+i > i
+j > j
+k > k
+ki > kʲi
+kě > kʲɪ
+kj > kʲ
+ke > kʲɛ
+l > l
+lj > l
+ł > w
+ł > 0 / (p|b|t|d|k|g|s|z)_# | #(k|g)_u
+m > m
+mi > mʲi
+mě > mʲɪ
+mj > mʲ
+n > n
+ń > ɲ
+ni > ɲi
+ně > ɲɪ
+nj > ɲ
+o > ɔ
+ö > ɛ
+ó > ɨ
+ó > ɛ / _j          // mója, twój, wójca
+p > p
+pi > pʲi
+pě > pʲɪ
+pj > pʲ
+q > k
+r > r
+ŕ > rʲ
+ri > rʲi
+rě > rʲɪ
+rj > rʲ
+s > s
+š > ʃ
+šć > ɕt͡ɕ
+ś > ɕ
+t > t
+ti > tʲi
+tě > tʲɪ
+tj > tʲ
+tś > t͡ɕ
+tš > t͡ʃ
+u > u
+ü > i
+v > v
+w > w
+w > 0 / #_(o|u|b|c|č|ć|d|g|h|k|l|ł|m|n|p|r|s|š|ś|t|z|ž|ź)
+wi > vʲi
+wě > vʲɪ
+wj > vʲ
+y > ɨ
+z > z
+ž > ʒ
+ź > ʑ
+
+[post]
+{D} > {T} / {*}_#
+{D} << {T} / _(p|t|k|f|s|ʃ|ɕ|t͡s|t͡ʃ|t͡ɕ|x|pʲ|tʲ|kʲ|fʲ)
+{T} << {D} / _(b|d|ɡ|z|ʒ|ʑ|d͡z|d͡ʒ|d͡ʑ|bʲ|dʲ|ɡʲ)
+ʒ > ʑ / _d͡ʑ
+n > ŋ / _(k|ɡ|kʲ|ɡʲ)
+
+[stress]
+last / _{PC}+ija#
+initial
+
+[final]
+// four syllables and more: a secondary stress on the penult
+%{PV} > ˌ{PV} / #{PC}*ˈ{PV}{PC}*{PV}{*}*_{PC}*{PV}{PC}*#
+
+[clitics]
+a i w we z ze na do k ku wo pó za pśi se jo
+
+[num]
+%main
+0: nul
+1: jaden
+2: dwa
+3: tśi
+4: styri
+5: pěś
+6: šesć
+7: sedym
+8: wósym
+9: źewjeś
+10: źaseś
+11: jadnasćo
+12: dwanasćo
+13: tśinasćo
+14: styrnasćo
+15: pěśnasćo
+16: šesnasćo
+17: sedymnasćo
+18: wósymnasćo
+19: źewjeśnasćo
+20: [>>a]dwaźasća
+30: [>>a]tśiźasća
+40: [>>a]styrźasća
+50: [>>a]pěśźaset
+60: [>>a]šesćźaset
+70: [>>a]sedymźaset
+80: [>>a]wósymźaset
+90: [>>a]źewjeśźaset
+100: sto[ >>]
+200: dwěsćě[ >>]
+300: tśista[ >>]
+400: styrista[ >>]
+500: << stow[ >>]
+1000: tysac[ >>]
+2000: << tysac[ >>]
+1000000: milion[ >>]
+2000000: dwa miliona[ >>]
+3000000: << miliony[ >>]
+5000000: << milionow[ >>]
+1000000000: miliarda[ >>]
+2000000000: << miliardow[ >>]
+
+[symbols]
+% = procentow
+& = a
++ = plus
+€ = euro
+$ = dolar
+£ = punt
+° = stopnjow
+
+[units]
+km = kilometer, kilometrow
+m = meter, metrow
+cm = centimeter, centimetrow
+mm = milimeter, milimetrow
+kg = kilogram, kilogramow
+g = gram, gramow
+l = liter, litrow
+min = minuta, minutow
+°C = stopjeń Celsiusa, stopnjow Celsiusa
+
+[abbrev]
+dr = doktor
+prof = profesor
+atd = a tak dalej
+str = strona
+
+[letters]
+a = a
+b = bɛj
+c = t͡sɛj
+d = dɛj
+e = ɛj
+f = ɛf
+g = ɡɛj
+h = ha
+i = i
+j = jɔt
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = ɔ
+p = pɛj
+q = ku
+r = ɛr
+s = ɛs
+t = tɛj
+u = u
+v = faw
+w = wɛj
+x = iks
+y = ɨpsilɔn
+z = zɛt
