@@ -1955,7 +1955,9 @@ fn finish(mut segs: Vec<Seg>) -> Vec<Seg> {
             // following: must be a consonant then a vowel (not two consonants)
             let next_cons = !segs[i + 1].v;
             let next_next_vowel = i + 2 < n && (segs[i + 2].v || (matches!(segs[i + 2].ph, "j" | "w" | "y") && i + 3 < n && segs[i + 3].v));
-            if cons == 1 && prev_is_vowel && next_cons && next_next_vowel && !matches!(segs[i - 1].ph, "ɲ") {
+            // before a liquid + yod the e stays (chanterions, donneriez, atelier): no cluster C+ʁj / C+lj
+            let liquid_glide = matches!(segs[i + 1].ph, "ʁ" | "l") && i + 2 < n && segs[i + 2].ph == "j";
+            if cons == 1 && prev_is_vowel && next_cons && next_next_vowel && !liquid_glide && !matches!(segs[i - 1].ph, "ɲ") {
                 drop[i] = true;
             }
         }
