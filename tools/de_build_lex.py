@@ -279,6 +279,8 @@ def main():
             drop += 1
             continue
         w = respell(w, tr)
+        if "tz" in p and not re.search("[td]h?s", w):
+            p = p.replace("tz", "ts")  # Mütze, nutz: a scan error
         # unstressed final -or is oːɐ̯ today (Doktor, Motor)
         if w.endswith("or") and p.endswith("ɔɾ") and not p.endswith("ˈɔɾ"):
             p = p[:-2] + "oːɾ"
