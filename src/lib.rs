@@ -1490,7 +1490,7 @@ impl G2p {
                 Lang::Pt => pt::word(&lw),
                 Lang::Pl => pl::word(&lw),
                 Lang::Uk => uk::word(&lw),
-                Lang::Tr => tr::word(&lw),
+                Lang::Tr => tr::word_cased(&lw, w.starts_with(char::is_uppercase)),
                 Lang::Nl => nl::word(&lw),
                 Lang::Cs => cs::word(&lw),
                 Lang::El => el::word(&lw),
