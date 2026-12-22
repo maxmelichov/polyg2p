@@ -35,3 +35,5 @@
 2026-12-22	rue_cyrl_narrow words sha256%5==0	a9393a5c148be1fba83bade2fe8180ee7f2741b22dcc5f9c93046f7964f801d9	-	-	rule file rue: polyg2p broad acc 85.0% PER 4.1%; polyg2p lang acc 85.0% PER 4.1% (n 20)
 2026-12-22	orv_cyrl_broad words sha256%5==0	83fe1f5eb63402ca06c633c553d6dcfca4488e5ad8e5d0d5a65e5b35986d0982	-	-	rule file orv: polyg2p broad acc 95.2% PER 0.8%; polyg2p lang acc 95.2% PER 0.8% (n 126)
 2026-12-22	pox_latn_broad words sha256%5==0	139c01ee795ca5e686f81ec293190971b3490571f91eea731bf1418ff29b28a7	-	-	rule file pox: polyg2p broad acc 89.0% PER 2.4%; polyg2p lang acc 89.0% PER 2.4% (n 73)
+2026-12-22	ido_latn_broad words sha256%5==0	454ba95c9e07d98631a36ae7647d0343bad0c57946709b31b312ddb0d5b048a9	-	-	rule file io: polyg2p broad acc 86.7% PER 1.9%; polyg2p lang acc 99.6% PER 0.1%; espeak broad acc 87.3% PER 1.8%; espeak lang acc 97.8% PER 0.3% (n 1365)
+2026-12-22	ina_latn_broad words sha256%5==0	b552afb4170dd0c4a730769e8d482db7e34e7800d4d4e28e1d8b3624ca2cf3a8	-	-	rule file ia: polyg2p broad acc 81.4% PER 3.5%; polyg2p lang acc 95.3% PER 1.1%; espeak broad acc 72.1% PER 4.9%; espeak lang acc 86.0% PER 2.5% (n 86)

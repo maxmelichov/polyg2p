@@ -1,0 +1,147 @@
+// Ido, the international language of 1907.
+// Sources: Wikipedia "Ido" (phonology, orthography, accent after de Beaufront, Kompleta Gramatiko Detaloza di Ido).
+// One letter, one sound; c [ts], ch [tʃ], sh [ʃ], j [ʒ], y [j], qu [kw]. The norm leaves e and o open or close, x [ks] or
+// [ɡz], j [ʒ] or [dʒ] and qu [kw] or [kv] to the speaker; the file writes [e o ks ʒ kw].
+// Accent on the penult, on the last syllable of infinitives (-ar -ir -or); i and u before a vowel do not count as a syllable
+// (radio, familio, manuo) unless the word has no other vowel (dio).
+name = Ido
+alias = ido
+script = Latn
+gold = ido_latn_broad
+decimal = komo
+minus = minus
+range = til
+times = foye
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > a
+au > au̯
+b > b
+c > t͡s
+ch > t͡ʃ
+d > d
+e > e
+eu > eu̯
+f > f
+g > ɡ
+h > h
+i > i
+i > i̯ / _{V}
+i > i / #{C}*_{V}
+j > ʒ
+k > k
+l > l
+m > m
+n > n
+o > o
+p > p
+q > k
+qu > kw
+r > r
+s > s
+sh > ʃ
+t > t
+u > u
+u > u̯ / _{V}
+u > u / #{C}*_{V}
+v > v
+w > w
+x > ks
+y > j
+z > z
+
+[post]
+n > ŋ / _(k|ɡ)
+
+[stress]
+mono = yes
+final [a i o] / _r#
+penult
+
+[clitics]
+la di da a ad e ed o od en per por ke me vu tu il el ol ni li on ne ma
+
+[num]
+%main
+0: zero
+1: un
+2: du
+3: tri
+4: quar
+5: kin
+6: sis
+7: sep
+8: ok
+9: non
+10: dek[ e >>]
+20: <<adek[ e >>]
+100: cent[ e >>]
+200: <<acent[ e >>]
+1000: mil[ e >>]
+2000: <%mult<[ e >>]
+1000000: un miliono[ e >>]
+2000000: << milioni[ e >>]
+1000000000: un miliardo[ e >>]
+2000000000: << miliardi[ e >>]
+%mult
+2: =%main=amil
+10: =%main= mil
+
+[symbols]
+% = po cent
+& = e
++ = plus
+= = esas
+€ = euri
+$ = dolari
+£ = pundi
+° = gradi
+@ = ye
+
+[abbrev]
+sro = sioro
+siorino = siorino
+dro = doktoro
+ex = exemple
+edc = e cetere
+
+[units]
+km = kilometro, kilometri
+m = metro, metri
+cm = centimetro, centimetri
+mm = milimetro, milimetri
+kg = kilogramo, kilogrami
+g = gramo, grami
+l = litro, litri
+
+[letters]
+a = a
+b = be
+c = t͡se
+d = de
+e = e
+f = fe
+g = ɡe
+h = he
+i = i
+j = ʒe
+k = ke
+l = le
+m = me
+n = ne
+o = o
+p = pe
+q = kwe
+r = re
+s = se
+t = te
+u = u
+v = ve
+w = we
+x = kse
+y = je
+z = ze
