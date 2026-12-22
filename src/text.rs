@@ -217,7 +217,7 @@ pub fn minus_word(lang: crate::Lang) -> Option<&'static str> {
     use crate::Lang::*;
     Some(match lang.base() {
         En => "minus",
-        De | Sv | Da | Pl | Ro | Hr | Sl | Id | Lb | Af => "minus",
+        De | Sv | Da | Nb | Pl | Ro | Hr | Sl | Id | Lb | Af => "minus",
         Nl => "min",
         Ms => "negatif",
         Fr => "moins",
