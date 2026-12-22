@@ -760,7 +760,7 @@ def step_extra(d):
             L, v, s = parse(w)
             if not ok(L, v, s):
                 continue
-            if not verb and v[-1] in "aiuDK" and not (v[-1] == "K" and L[-1] not in "ةه"):
+            if not verb and L not in KEEP and v[-1] in "aiuDK" and not (v[-1] == "K" and L[-1] not in "ةه"):
                 v = v[:-1] + ["-"]
             if verb and v[-1] == "-" and L[-1] not in "اىوي":
                 v = v[:-1] + ["a"]
