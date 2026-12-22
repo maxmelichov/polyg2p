@@ -13,7 +13,9 @@ the traditional one (ẹgbàá 2000, ọ̀kẹ́ 20,000).
 ## Accuracy
 
 Gold: the English Wiktionary's Yoruba entries (kaikki.org extract, CC BY-SA, evaluation only), tone-marked headword
-against IPA, 4,724 rows. The WikiPron file has the same transcriptions but its headwords carry no tone marks, so tone cannot
+against IPA, 4,724 rows, `yo_gold.tsv` in the gold folder:
+`uv run tools/kaikki_gold.py kaikki.org-dictionary-Yoruba.jsonl yo_gold.tsv --all --drop 'ị|ụ|gh|gw'` (the extract of 2026-12-22 gives
+4,767 rows and the same dev score). The WikiPron file has the same transcriptions but its headwords carry no tone marks, so tone cannot
 be scored on it. Entries with the dialect letters `ị ụ gh gw` (Ekiti and others) are left out. Split by `sha256(word) % 5`.
 `lang` also folds the place of the syllabic nasal (the gold writes `ŋ` everywhere).
 

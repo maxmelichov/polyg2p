@@ -123,12 +123,15 @@ def main():
     head = open(rf, encoding="utf8").read() if os.path.exists(rf) else ""
     global TONE_LETTERS
     TONE_LETTERS = bool(re.search("[˥˦˧˨˩]", head))
-    files = a.gold or (re.search(r"^gold\s*=\s*(.+)$", head, re.M) or [None, ""])[1].split("//")[0].split()
+    named = (re.search(r"^gold\s*=\s*(.+)$", head, re.M) or [None, ""])[1].split("//")
+    files = a.gold or named[0].split()
     if not files:
         sys.exit("no gold: add `gold = xxx_latn_broad` to the header or pass --gold FILE")
     gold = collections.defaultdict(set)
     for f in files:
         f = f if os.path.exists(f) else os.path.join(SRC, f + ("" if f.endswith(".tsv") else ".tsv"))
+        if not os.path.exists(f):
+            sys.exit(f"no gold file {f}" + "".join(f": {n.strip()}" for n in named[1:]))
         for line in open(f, encoding="utf8"):
             c = line.rstrip("\n").split("\t")
             w = unicodedata.normalize("NFC", c[0]).strip()

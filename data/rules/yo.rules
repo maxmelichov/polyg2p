@@ -9,7 +9,7 @@
 name = Yoruba
 alias = yor yo-ng
 script = Latn
-gold = yor_latn_broad
+gold = yo_gold  // tone-marked headwords, made with tools/kaikki_gold.py (docs/results/yo.md); the WikiPron list has no tone marks
 decimal = ààmì
 minus = òdì
 range = sí
