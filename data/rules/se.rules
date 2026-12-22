@@ -1,0 +1,219 @@
+// Northern Sámi, Western Finnmark (Kautokeino) reading: ŋ and nj are both [ɲ] except before k/g, final -t is [ht].
+// Sources: descriptions of the phonology and orthography on Wikipedia ("Northern Sámi", after Sammallahti 1998,
+// Svonni, Baal & Odden & Rice 2012), CLDR rbnf (numbers, Unicode licence).
+// Not in the spelling: the third quantity of nasals, liquids and s (manˈnat / mannen), the vowel length left by
+// diphthong simplification (goarrut / gōrro). Both are guessed from the vowel of the next syllable.
+name = Northern Sámi
+alias = sme se-no se-fi se-se
+script = Latn
+gold = sme_latn_broad
+decimal = rihkku
+minus = eret
+
+[classes]
+// spelling
+v = a á e i o u y å ä ö ø æ
+c = b c č d đ f g h j k l m n ŋ p r s š t ŧ v w z ž x q ː
+// first members of a cluster that can be long, and what follows them in the third quantity
+Q = r l n m v đ s š k p t f i ŋ
+K = b d g p t k c č z ž f v s š l r n m j h đ ŋ nj lj bb dd gg bm dn dnj gŋ
+D = l r n m v s š đ
+R = r l n m v ð s ʃ k p t f j ŋ
+// phones
+N = a aː e eː i iː o oː u uː y yː ø øː æ æː ɔ ɔː
+G = e̯ a̯ ɑ̯ o̯
+C = p t k b d ɡ pʰ tʰ kʰ f v s ʃ h m n ɲ ŋ l ʎ r ð θ j ɟ t͡s t͡ʃ d͡z d͡ʒ l̥ m̥ n̥ r̥ j̥ ʎ̥ ɲ̥ w bː dː ɡː ɟː ʎː hː pː tː kː vː sː ʃː fː jː rː lː nː mː ŋː ðː
+
+[pre]
+// loans in -iiva, -iika, -iidna, -uvdna are stressed there
+ii > iiː / _[bdgtkvs]a | _dna
+v > vː / u_dna
+// third quantity: the first consonant of a cluster after the first vowel is long, unless the second part is a
+// doubled p t k c č v s l r n m (second quantity); stop + nasal (pm tn kŋ) and lj, nj are not such clusters
+{Q} > {Q}ː / #{c}*{v}+_{K}{v} | #{c}*{v}+{c}+{v}+{c}+{v}+_{K}{v}{c}?#
+rːr > rr
+lːl > ll
+nːn > nn
+mːm > mm
+vːv > vv
+đːđ > đđ
+sːs > ss
+šːš > šš
+kːk > kk
+pːp > pp
+tːt > tt
+fːf > ff
+ŋːŋ > ŋŋ
+pːm > pm
+tːn > tn
+kːŋ > kŋ
+lːj > lj
+nːj > nj
+// a doubled liquid, nasal or fricative before á is always in the third quantity
+{D} > {D}ː / #{c}*{v}+_{D}á
+
+[map]
+a > a
+á > aː
+b > p
+bb > bː b
+bb > p p / [lrvmŋnđ]ː?_ | {v}iː?_
+bm > bː m
+bm > p m / [lrvđ]ː?_ | {v}iː?_
+c > t͡s
+cc > t t͡s
+č > t͡ʃ
+čč > t t͡ʃ
+d > t
+d > ð / {v}{c}+{v}+_{v}{c}?#
+dd > dː d
+dd > t t / [lrvmŋnđ]ː?_ | {v}iː?_
+dn > dː n
+dn > t n / [lrvđ]ː?_ | {v}iː?_
+dnj > dː ɲ
+dnj > t ɲ / [lrvđ]ː?_ | {v}iː?_
+dj > ɟ ɟ
+ddj > ɟː ɟ
+đ > ð
+e > e
+ea > e a̯
+f > f
+g > k
+gg > ɡː ɡ
+gg > k k / [lrvmŋnđ]ː?_ | {v}iː?_
+gŋ > dː ɲ
+gŋ > t ɲ / [lrvđ]ː?_ | {v}iː?_
+h > h
+hkk > hː k
+hpp > hː p
+htt > hː t
+hcc > hː t͡s
+hčč > hː t͡ʃ
+hll > l̥ː l̥
+hmm > m̥ː m̥
+hnn > n̥ː n̥
+hrr > r̥ː r̥
+hjj > j̥ː j̥
+hj > j̥
+hl > l̥
+hm > m̥
+hn > n̥
+hnj > ɲ̥
+hr > r̥
+i > i
+i > j / {v}_
+ie > i e̯
+ii > i j
+iiː > i jː
+ij > i j
+j > j
+k > k
+k > kʰ / #_~[snlrj]
+kŋ > t ɲ
+l > l
+lj > ʎ ʎ / {v}_
+lj > ʎ
+llj > ʎː ʎ
+m > m
+n > n
+n > ŋ / _[kg]
+nj > ɲ
+nnj > ɲ ɲ
+ŋ > ɲ
+ŋ > ŋ / _[kg]
+ŋŋ > ŋ ɲ
+o > o
+oa > o ɑ̯
+p > p
+p > pʰ / #_~[snlr]
+q > k
+{Q}ː > {R}ː
+r > r
+s > s
+skk > s k
+spp > s p
+stt > s t
+š > ʃ
+t > t
+t > tʰ / #_~[s]
+tnj > t ɲ
+ŧ > θ
+u > u
+uo > u o̯
+v > v
+w > v
+x > k s
+y > y
+z > t͡s
+zz > dː d͡z
+ž > t͡ʃ
+žž > dː d͡ʒ
+å > o
+ä > æ
+æ > æ
+ö > ø
+ø > ø
+
+[post]
+t > ht / {N}{G}?_#
+// i and u are long in the second and fourth syllable
+i > iː / #{C}*{N}{G}?{C}*_~(j|e̯|o̯) | #{C}*{N}{G}?{C}*{N}{G}?{C}*{N}{G}?{C}*_~(j|e̯|o̯)
+u > uː / #{C}*{N}{G}?{C}*_~(j|e̯|o̯) | #{C}*{N}{G}?{C}*{N}{G}?{C}*{N}{G}?{C}*_~(j|e̯|o̯)
+// a word of one open syllable, or with one consonant, has a long vowel
+i > iː / #{C}*_[nt]?#
+u > uː / #{C}*_[nt]?#
+o > oː / #{C}*_[nt]?#
+// diphthong simplification leaves a long vowel: before e, o of the next syllable
+e > eː / #{C}*_~(j|jː){C}+[eo]
+o > oː / #{C}*_{C}+uj
+u > uː / #{C}*_{C}{C}+[eo]
+e > eː / {N}{G}?{C}+_h[pk]e | {N}{G}?{C}+_re(ht|n|h)?# | {N}{G}?{C}+_mij
+
+[stress]
+initial
+
+[final]
+{N} > ˌ{N} / ˈ{N}{G}?{C}*{N}{G}?{C}*_{G}?{C}*{N}
+
+[clitics]
+ja go ge gis ahte vai muhto dahje lea leat lean leai mun don son mii dii sii dat dan das
+
+[num]
+0: nolla
+1: okta
+2: guokte
+3: golbma
+4: njeallje
+5: vihtta
+6: guhtta
+7: čieža
+8: gávcci
+9: ovcci
+10: logi
+11: >>nuppe-lohkái
+20: <<-logi[->>]
+100: čuođi[->>]
+200: <<-čuođi[->>]
+1000: duhát[ >>]
+2000: <<-duhát[ >>]
+1000000: miljovdna[ >>]
+2000000: << miljovnna[ >>]
+1000000000: miljárda[ >>]
+2000000000: << miljárdda[ >>]
+
+[symbols]
+% = proseantta
+& = ja
++ = plus
+= = lea
+€ = euro
+$ = dollára
+£ = punda
+° = gráda
+
+[abbrev]
+jna = ja nu ain
+omd = ovdamearkka dihte
+jed = ja earáid
+nr = nummir
+dr = doavttir
