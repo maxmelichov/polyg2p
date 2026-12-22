@@ -462,6 +462,8 @@ fn title_like(lang: Lang, key: &str) -> bool {
         Lang::Id => matches!(key, "jl" | "jln" | "bpk" | "sdr" | "ir" | "drs" | "prof"),
         Lang::Nl => matches!(key, "dhr" | "mevr" | "dr" | "prof" | "mw"),
         Lang::Tr => matches!(key, "dr" | "prof" | "doç" | "cad" | "yrd" | "uzm" | "av"),
+        // every one-part abbreviation of these tables but the "and so on" ones is a title or stands before its word
+        Lang::Sw | Lang::Ha | Lang::Zu | Lang::Xh | Lang::Om => !matches!(key, "nk" | "sh" | "njl" | "njll" | "kkf") && !key.contains('.'),
         _ => false,
     }
 }

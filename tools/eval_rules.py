@@ -25,7 +25,9 @@ ROOT = os.path.dirname(HERE)
 SRC = os.environ.get("POLYG2P_SRC", os.path.join(ROOT, "sources"))
 CLI = os.environ.get("G2P_CLI", os.path.join(ROOT, "target", "release", "g2p"))
 RULES = os.environ.get("POLYG2P_RULES", os.path.join(ROOT, "data", "rules"))
-LIG = {"ʦ": "ts", "ʣ": "dz", "ʧ": "tʃ", "ʤ": "dʒ", "ʨ": "tɕ", "ʥ": "dʑ", "g": "ɡ", "ɫ": "ɫ", "ᵻ": "ɪ"}
+LIG = {"ʦ": "ts", "ʣ": "dz", "ʧ": "tʃ", "ʤ": "dʒ", "ʨ": "tɕ", "ʥ": "dʑ", "g": "ɡ", "ɫ": "ɫ", "ᵻ": "ɪ",
+       # prenasalised consonants: a raised nasal or a full one
+       "ᵐ": "m", "ⁿ": "n", "ᵑ": "ŋ", "ᶮ": "ɲ", "ᶯ": "ɳ", "ᶬ": "ɱ"}
 DROP = set("͜͡.‿ ˈˌ()[]/|ˑ̯̝̞̟̠̪̹̜̘̙̽̆̚˕˖̈̊̍")  # ties, stress, brackets, fine diacritics
 
 
