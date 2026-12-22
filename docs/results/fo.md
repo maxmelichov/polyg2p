@@ -27,7 +27,7 @@ espeak-ng lists a `fo` voice, but the packaged data (espeakng-loader) has no Far
 
 ## Known gaps
 
-* *Føroyar* is read `fœɹjaɹ`; it should have the long `føːɹjaɹ` (found after the test run, not changed).
+* *Føroyar* and *Føroya* have their own entries since the test look (dev unchanged; test not scored again).
 * Compounds whose parts are not in the lists lose the long vowel of *a i u* in the second part (*búskapur*, *biltúrur*).
 * Loans keep the native rules: stress on the first syllable, *a* `ɛaː` (*kanin, japanskur*).
 * The glide between *a* and *a* (*baða, dagar*) is not written; many speakers have `j` or `v`.
