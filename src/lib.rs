@@ -81,6 +81,9 @@ pub mod da;
 pub mod et;
 pub mod hr;
 pub mod lt;
+pub mod mk;
+pub mod stress;
+mod dates;
 pub mod lv;
 pub mod sk;
 pub mod sl;
@@ -146,7 +149,11 @@ pub enum Lang {
     Da,
     Et,
     Hr,
+    /// Serbian (Cyrillic or Latin) and Bosnian / Montenegrin: the `hr.rs` engine with their own number words
+    Sr,
+    Bs,
     Lt,
+    Mk,
     Lv,
     Sk,
     Sl,
@@ -300,7 +307,10 @@ impl Lang {
             "da" | "dan" => Some(Lang::Da),
             "et" | "est" => Some(Lang::Et),
             "hr" | "hrv" => Some(Lang::Hr),
+            "sr" | "srp" | "sr-latn" | "sr-cyrl" | "sr-rs" => Some(Lang::Sr),
+            "bs" | "bos" | "cnr" | "sr-me" | "sh" | "hbs" => Some(Lang::Bs),
             "lt" | "lit" => Some(Lang::Lt),
+            "mk" | "mkd" => Some(Lang::Mk),
             "lv" | "lav" => Some(Lang::Lv),
             "sk" | "slk" => Some(Lang::Sk),
             "sl" | "slv" => Some(Lang::Sl),
@@ -409,7 +419,7 @@ impl Lang {
     }
 
     /// Every language code the crate knows, in a stable order.
-    pub const ALL: &[Lang] = &[Lang::En, Lang::EnGb, Lang::EnAu, Lang::EnNz, Lang::EnIn, Lang::EnSc, Lang::EnIe, Lang::EnCa, Lang::Es, Lang::EsLa, Lang::It, Lang::De, Lang::Ru, Lang::Fr, Lang::Pt, Lang::Pl, Lang::Uk, Lang::Tr, Lang::Nl, Lang::Cs, Lang::El, Lang::Ro, Lang::Hu, Lang::Fi, Lang::Sv, Lang::Id, Lang::Ca, Lang::Ar, Lang::ArLev, Lang::ArLb, Lang::ArSy, Lang::ArJo, Lang::ArPs, Lang::ArPsRural, Lang::ArEg, Lang::ArSaid, Lang::ArGulf, Lang::ArNajd, Lang::ArHijz, Lang::ArBh, Lang::ArOm, Lang::ArBdw, Lang::ArIq, Lang::ArYe, Lang::ArSd, Lang::ArMa, Lang::ArDz, Lang::ArTn, Lang::ArLy, Lang::Am, Lang::Bg, Lang::Da, Lang::Et, Lang::Hr, Lang::Lt, Lang::Lv, Lang::Sk, Lang::Sl, Lang::Ti, Lang::Sw, Lang::Ha, Lang::Zu, Lang::Xh, Lang::Af, Lang::Rw, Lang::Sn, Lang::Om, Lang::Hi, Lang::Mr, Lang::Ne, Lang::Bn, Lang::Pa, Lang::Gu, Lang::Ta, Lang::Te, Lang::Kn, Lang::Ml, Lang::Si, Lang::Ko, Lang::Lb, Lang::Be, Lang::Mn, Lang::La, Lang::Eo, Lang::Ms, Lang::Tl, Lang::Sq, Lang::Az, Lang::Uz, Lang::Kk, Lang::Hy, Lang::Hyw, Lang::Ka, Lang::Vi, Lang::My, Lang::Km, Lang::Ja, Lang::Zh, Lang::ZhTw, Lang::Yue, Lang::Th, Lang::Lo];
+    pub const ALL: &[Lang] = &[Lang::En, Lang::EnGb, Lang::EnAu, Lang::EnNz, Lang::EnIn, Lang::EnSc, Lang::EnIe, Lang::EnCa, Lang::Es, Lang::EsLa, Lang::It, Lang::De, Lang::Ru, Lang::Fr, Lang::Pt, Lang::Pl, Lang::Uk, Lang::Tr, Lang::Nl, Lang::Cs, Lang::El, Lang::Ro, Lang::Hu, Lang::Fi, Lang::Sv, Lang::Id, Lang::Ca, Lang::Ar, Lang::ArLev, Lang::ArLb, Lang::ArSy, Lang::ArJo, Lang::ArPs, Lang::ArPsRural, Lang::ArEg, Lang::ArSaid, Lang::ArGulf, Lang::ArNajd, Lang::ArHijz, Lang::ArBh, Lang::ArOm, Lang::ArBdw, Lang::ArIq, Lang::ArYe, Lang::ArSd, Lang::ArMa, Lang::ArDz, Lang::ArTn, Lang::ArLy, Lang::Am, Lang::Bg, Lang::Da, Lang::Et, Lang::Hr, Lang::Sr, Lang::Bs, Lang::Lt, Lang::Mk, Lang::Lv, Lang::Sk, Lang::Sl, Lang::Ti, Lang::Sw, Lang::Ha, Lang::Zu, Lang::Xh, Lang::Af, Lang::Rw, Lang::Sn, Lang::Om, Lang::Hi, Lang::Mr, Lang::Ne, Lang::Bn, Lang::Pa, Lang::Gu, Lang::Ta, Lang::Te, Lang::Kn, Lang::Ml, Lang::Si, Lang::Ko, Lang::Lb, Lang::Be, Lang::Mn, Lang::La, Lang::Eo, Lang::Ms, Lang::Tl, Lang::Sq, Lang::Az, Lang::Uz, Lang::Kk, Lang::Hy, Lang::Hyw, Lang::Ka, Lang::Vi, Lang::My, Lang::Km, Lang::Ja, Lang::Zh, Lang::ZhTw, Lang::Yue, Lang::Th, Lang::Lo];
 
     pub fn code(self) -> &'static str {
         match self {
@@ -467,7 +477,10 @@ impl Lang {
             Lang::Da => "da",
             Lang::Et => "et",
             Lang::Hr => "hr",
+            Lang::Sr => "sr",
+            Lang::Bs => "bs",
             Lang::Lt => "lt",
+            Lang::Mk => "mk",
             Lang::Lv => "lv",
             Lang::Sk => "sk",
             Lang::Sl => "sl",
@@ -526,7 +539,7 @@ impl Lang {
 
     /// Languages whose own script is not Latin and that new text mixes with Latin words (see `push_word`).
     pub fn is_non_latin(self) -> bool {
-        self.is_indic() || matches!(self, Lang::Ko | Lang::My | Lang::Km | Lang::Ka | Lang::Hy | Lang::Hyw | Lang::Be | Lang::Kk | Lang::Mn | Lang::Am | Lang::Ti | Lang::Uk | Lang::El | Lang::Th | Lang::Lo) || self.ar_dialect().is_some() || self.rule_file().is_some_and(|e| e.script != "Latn")
+        self.is_indic() || matches!(self, Lang::Ko | Lang::My | Lang::Km | Lang::Ka | Lang::Hy | Lang::Hyw | Lang::Be | Lang::Kk | Lang::Mn | Lang::Am | Lang::Ti | Lang::Uk | Lang::El | Lang::Bg | Lang::Mk | Lang::Th | Lang::Lo) || self.ar_dialect().is_some() || self.rule_file().is_some_and(|e| e.script != "Latn")
     }
 
     /// A code with an optional private-use register subtag, Arabic dialects only: `ar-eg-x-casual`,
@@ -597,8 +610,9 @@ impl Lang {
             Lang::Bg => bg::IMPLEMENTED,
             Lang::Da => da::IMPLEMENTED,
             Lang::Et => et::IMPLEMENTED,
-            Lang::Hr => hr::IMPLEMENTED,
+            Lang::Hr | Lang::Sr | Lang::Bs => hr::IMPLEMENTED,
             Lang::Lt => lt::IMPLEMENTED,
+            Lang::Mk => mk::IMPLEMENTED,
             Lang::Lv => lv::IMPLEMENTED,
             Lang::Sk => sk::IMPLEMENTED,
             Lang::Sl => sl::IMPLEMENTED,
@@ -1062,7 +1076,7 @@ impl G2p {
             return self.russian().phonemize(&spell::spell_cyrillic_acronyms(text, lang));
         }
         let spelled;
-        let text = if lang == Lang::Uk {
+        let text = if matches!(lang, Lang::Uk | Lang::Bg | Lang::Mk | Lang::Sr | Lang::Bs) {
             spelled = spell::spell_cyrillic_acronyms(text, lang);
             spelled.as_str()
         } else {
@@ -1183,8 +1197,9 @@ impl G2p {
             Lang::Bg => bg::join(&mut outs),
             Lang::Da => da::join(&mut outs),
             Lang::Et => et::join(&mut outs),
-            Lang::Hr => hr::join(&mut outs),
+            Lang::Hr | Lang::Sr | Lang::Bs => hr::join(&mut outs),
             Lang::Lt => lt::join(&mut outs),
+            Lang::Mk => mk::join(&mut outs),
             Lang::Lv => lv::join(&mut outs),
             Lang::Sk => sk::join(&mut outs),
             Lang::Sl => sl::join(&mut outs),
@@ -1648,8 +1663,9 @@ impl G2p {
                 Lang::Bg => bg::word(&lw),
                 Lang::Da => da::word(&lw),
                 Lang::Et => et::word(&lw),
-                Lang::Hr => hr::word(&lw),
+                Lang::Hr | Lang::Sr | Lang::Bs => hr::word(&lw),
                 Lang::Lt => lt::word(&lw),
+                Lang::Mk => mk::word(&lw),
                 Lang::Lv => lv::word(&lw),
                 Lang::Sk => sk::word(&lw),
                 Lang::Sl => sl::word(&lw),
@@ -1794,7 +1810,7 @@ impl G2p {
         // letters of other Latin alphabets that this language's rules do not read keep their base letter
         let folded;
         let w = match lang.base() {
-            Lang::En | Lang::Ja | Lang::Zh | Lang::Yue | Lang::Ru | Lang::Uk | Lang::El | Lang::Ar | Lang::Bg => w,
+            Lang::En | Lang::Ja | Lang::Zh | Lang::Yue | Lang::Ru | Lang::Uk | Lang::El | Lang::Ar | Lang::Bg | Lang::Mk => w,
             l if l.is_non_latin() || !l.implemented() => w,
             // a lone letter the language has a name for (de ç, it ß, es ß) is spelled below, not folded
             _ if w.chars().count() == 1 && matches!(lang, Lang::Es | Lang::It | Lang::De | Lang::Pt | Lang::Fr) && spell::spell(w, lang).is_some_and(|s| !s.is_empty()) => w,
@@ -1891,8 +1907,11 @@ fn script_lang(w: &str) -> Option<Lang> {
     let mut found: Option<Lang> = None;
     for c in w.chars().filter(|c| c.is_alphabetic()) {
         let l = match c as u32 {
-            // Serbian/Macedonian and Tajik letters: no served reader
-            0x0400..=0x04FF if "ђћџљњјѓќѕӯҷҳӣЂЋЏЉЊЈЃЌЅӮҶҲӢ".contains(c) => return None,
+            // Tajik letters: no served reader
+            0x0400..=0x04FF if "ӯҷҳӣӮҶҲӢ".contains(c) => return None,
+            0x0400..=0x04FF if "ђћЂЋ".contains(c) => Lang::Sr,
+            0x0400..=0x04FF if "ѓќѕЃЌЅ".contains(c) => Lang::Mk,
+            0x0400..=0x04FF if "џљњјЏЉЊЈ".contains(c) => if matches!(found, Some(Lang::Mk)) { Lang::Mk } else { Lang::Sr },
             0x0400..=0x04FF if "әғқңұһӘҒҚҢҰҺ".contains(c) => Lang::Kk,
             0x0400..=0x04FF if "үөҮӨ".contains(c) => Lang::Mn,
             0x0400..=0x04FF if "ўЎ".contains(c) => Lang::Be,
@@ -1923,6 +1942,7 @@ fn script_lang(w: &str) -> Option<Lang> {
             // і alone is Ukrainian unless the word has a Kazakh or Belarusian letter
             Some(Lang::Ru) if script_of(l) == 1 => found = Some(l),
             Some(Lang::Uk) if matches!(l, Lang::Kk | Lang::Be) => found = Some(l),
+            Some(Lang::Sr) if l == Lang::Mk => found = Some(l),
             Some(f) if script_of(f) == 1 && script_of(l) == 1 => {}
             Some(f) if f != l => return None,
             _ => {}
@@ -1934,7 +1954,7 @@ fn script_lang(w: &str) -> Option<Lang> {
 /// The writing system a language is read from (languages sharing one never hand words to each other).
 fn script_of(l: Lang) -> u8 {
     match l {
-        Lang::Ru | Lang::Uk | Lang::Be | Lang::Kk | Lang::Mn | Lang::Bg => 1,
+        Lang::Ru | Lang::Uk | Lang::Be | Lang::Kk | Lang::Mn | Lang::Bg | Lang::Mk | Lang::Sr | Lang::Hr | Lang::Bs => 1,
         Lang::El => 2,
         Lang::Ko => 3,
         Lang::Ka => 4,
@@ -2091,6 +2111,7 @@ fn prep_capital(lang: Lang, w: &str) -> bool {
         Lang::Hu => w == "S",
         // sl `v`, `s`, `z`, `k`, `h`
         Lang::Sl => matches!(w, "V" | "S" | "Z" | "K" | "H"),
+        Lang::Hr | Lang::Sr | Lang::Bs => matches!(w, "S" | "K"),
         _ => false,
     }
 }

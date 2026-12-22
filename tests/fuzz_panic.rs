@@ -122,7 +122,7 @@ fn every_language_never_panics() {
             assert!(loaded, "POLYG2P_DATA is set but the {name} model did not load");
         }
     }
-    for l in ["en", "es", "es-la", "it", "de", "ru", "fr", "pt", "pl", "uk", "tr", "nl", "cs", "el", "ro", "hu", "fi", "sv", "id", "ca", "ar", "am", "ti", "bg", "da", "et", "hr", "lt", "lv", "sk", "sl", "en-gb", "en-au", "en-in", "sw", "ha", "zu", "xh", "af", "rw", "sn", "om", "hi", "mr", "ne", "bn", "pa", "gu", "ta", "te", "kn", "ml", "si", "ko", "lb", "be", "mn", "la", "eo", "ms", "tl", "sq", "az", "uz", "kk", "hy", "ka", "vi", "ja", "th", "lo"] {
+    for l in ["en", "es", "es-la", "it", "de", "ru", "fr", "pt", "pl", "uk", "tr", "nl", "cs", "el", "ro", "hu", "fi", "sv", "id", "ca", "ar", "am", "ti", "bg", "da", "et", "hr", "sr", "bs", "mk", "lt", "lv", "sk", "sl", "en-gb", "en-au", "en-in", "sw", "ha", "zu", "xh", "af", "rw", "sn", "om", "hi", "mr", "ne", "bn", "pa", "gu", "ta", "te", "kn", "ml", "si", "ko", "lb", "be", "mn", "la", "eo", "ms", "tl", "sq", "az", "uz", "kk", "hy", "ka", "vi", "ja", "th", "lo"] {
         let Some(lang) = Lang::parse(l) else { continue };
         if !lang.implemented() {
             continue;

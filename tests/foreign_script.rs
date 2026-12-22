@@ -5,7 +5,7 @@ use polyg2p::{G2p, Lang};
 #[test]
 fn other_script_words_are_read() {
     let g = G2p::new(std::env::var_os("POLYG2P_DATA").as_deref().map(std::path::Path::new));
-    for (l, w, by) in [(Lang::Pl, "Ελλάδα", Lang::El), (Lang::De, "서울", Lang::Ko), (Lang::Hi, "Київ", Lang::Uk), (Lang::Fr, "Қазақстан", Lang::Kk)] {
+    for (l, w, by) in [(Lang::Pl, "Ελλάδα", Lang::El), (Lang::De, "서울", Lang::Ko), (Lang::Hi, "Київ", Lang::Uk), (Lang::Fr, "Қазақстан", Lang::Kk), (Lang::De, "Ђорђевић", Lang::Sr), (Lang::En, "Ѓорѓи", Lang::Mk)] {
         let out = g.phonemize(w, l);
         assert!(!out.is_empty(), "{}: {w} dropped", l.code());
         assert_eq!(out, g.phonemize(w, by).trim_end_matches('.'), "{}: {w}", l.code());

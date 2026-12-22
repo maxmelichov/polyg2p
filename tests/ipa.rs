@@ -262,6 +262,9 @@ const SAMPLES: &[(&str, &str)] = &[
     ("yue", "你好，我今日去香港，25 個人。"),
     ("my", "မင်္ဂလာပါ မြန်မာနိုင်ငံ ၂၅"),
     ("km", "សួស្តី ខ្ញុំរៀនភាសាខ្មែរ ២៥"),
+    ("sr", "Добар дан, човек из Београда 25"),
+    ("bs", "Dobar dan, čovjek iz Sarajeva 25"),
+    ("mk", "Добар ден, човек од Скопје 25"),
 ];
 
 /// The left-hand sides of the `[map]` section of a rule file, as a text.
