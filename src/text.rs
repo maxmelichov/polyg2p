@@ -30,8 +30,11 @@ fn is_brahmic(c: char) -> bool {
 /// Word-character test with the position-dependent Indic rules: the signs `is_indic_mark` lists (virama, nukta) count
 /// inside a word that is already Brahmic, and a ZWJ/ZWNJ only when it sits between two Brahmic characters (or after a
 /// virama, Malayalam chillu). Everywhere else, and for every non-Indic language, it is the plain test.
-fn is_word_at(chars: &[char], i: usize, indic: bool) -> bool {
+fn is_word_at(chars: &[char], i: usize, indic: bool, index: bool) -> bool {
     let c = chars[i];
+    if index && i > 0 && is_index(c) {
+        return is_word_char(chars[i - 1]) || is_index(chars[i - 1]);
+    }
     if is_word_char(c) {
         return true;
     }
@@ -65,6 +68,10 @@ pub fn is_indic_mark(c: char) -> bool {
     matches!(c as u32, 0x093C | 0x094D | 0x09BC | 0x09CD | 0x0A3C | 0x0A4D | 0x0ABC | 0x0ACD | 0x0BCD | 0x0C4D | 0x0CBC | 0x0CCD | 0x0D4D | 0x0DCA | 0x200C | 0x200D)
 }
 
+fn is_index(c: char) -> bool {
+    matches!(c, '₀'..='₉' | 'ₓ')
+}
+
 fn is_word_char_or_mark(c: char) -> bool {
     is_word_char(c) || is_script_mark(c)
 }
@@ -93,6 +100,11 @@ pub fn tokenize_for(text: &str, indic: bool) -> Vec<Tok> {
 
 /// `tokenize_for`; `spaced` joins thousands written with a space (`10 000`). Finnish decides that itself (fi.rs).
 pub fn tokenize_full(text: &str, indic: bool, spaced: bool) -> Vec<Tok> {
+    tokenize_marks(text, indic, spaced, false)
+}
+
+/// `tokenize_full`; with `index` a subscript digit after a letter belongs to the word (PIE h₂, Sumerian e₂).
+pub fn tokenize_marks(text: &str, indic: bool, spaced: bool, index: bool) -> Vec<Tok> {
     let chars: Vec<char> = text.chars().collect();
     let mut out = Vec::new();
     let mut i = 0;
@@ -100,18 +112,18 @@ pub fn tokenize_full(text: &str, indic: bool, spaced: bool) -> Vec<Tok> {
         let c = chars[i];
         // a clitic written with a leading apostrophe ('s morgens, 't, 'em) stays one token
         let clitic = matches!(c, '\'' | '’')
-            && (i == 0 || !is_word_at(&chars, i - 1, indic))
+            && (i == 0 || !is_word_at(&chars, i - 1, indic, index))
             && i + 1 < chars.len()
-            && is_word_at(&chars, i + 1, indic)
-            && !(i + 2 < chars.len() && is_word_at(&chars, i + 2, indic) && i + 3 < chars.len() && is_word_at(&chars, i + 3, indic));
-        if is_word_at(&chars, i, indic) || clitic {
+            && is_word_at(&chars, i + 1, indic, index)
+            && !(i + 2 < chars.len() && is_word_at(&chars, i + 2, indic, index) && i + 3 < chars.len() && is_word_at(&chars, i + 3, indic, index));
+        if is_word_at(&chars, i, indic, index) || clitic {
             let start = i;
             i += 1;
             while i < chars.len() {
                 let d = chars[i];
-                if is_word_at(&chars, i, indic) {
+                if is_word_at(&chars, i, indic, index) {
                     i += 1;
-                } else if matches!(d, '\'' | '’' | '-' | '‐' | '·') && i + 1 < chars.len() && is_word_at(&chars, i + 1, indic) {
+                } else if matches!(d, '\'' | '’' | '-' | '‐' | '·') && i + 1 < chars.len() && is_word_at(&chars, i + 1, indic, index) {
                     i += 1;
                 } else {
                     break;
