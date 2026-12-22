@@ -7,7 +7,8 @@
 //! mobile. It comes from, in order: a built-in table of function words and
 //! numerals, a stress lexicon if the data directory has one (`uk_accents.lex`,
 //! built by the user with `tools/uk_build_lex.py`, or the pack `uk.lex`; neither is
-//! shipped), frequent words, ending statistics (`data/uk_suffix.tsv`), and finally
+//! shipped), frequent words, the accents of a public-domain dictionary
+//! (`data/uk_hrinchenko.tsv`), ending statistics (`data/uk_suffix.tsv`), and finally
 //! the penultimate syllable. `join` moves the stress of a pronoun after a
 //! preposition. A form for which `uk_accents.lex` lists several stresses (`води́` of
 //! the water, `во́ди` waters) is settled there too, by the context model
@@ -34,6 +35,11 @@ const HOMOGRAPH_TSV: &str = include_str!("../data/uk_homograph_fix.tsv");
 /// Frequent context-free forms whose stress the ending/stem statistics get wrong (stress from Wiktionary's accented forms,
 /// `tools/uk_exceptions.py`). The homograph pins above win over it.
 const EXCEPTIONS_TSV: &str = include_str!("../data/uk_stress_exceptions.tsv");
+/// Forms the statistics get wrong, with the accent printed in Hrinchenko's dictionary of 1907-1909 (public domain,
+/// `tools/uk_hrinchenko.py`). Every other table wins over it.
+const HRINCHENKO_TSV: &str = include_str!("../data/uk_hrinchenko.tsv");
+/// Frequent forms corrected by hand. Wins over the other tables.
+const HAND_TSV: &str = include_str!("../data/uk_stress_hand.tsv");
 
 pub const IMPLEMENTED: bool = true;
 pub const DECIMAL: &str = "кома";
@@ -235,8 +241,10 @@ fn res() -> &'static Res {
     RES.get_or_init(|| {
         let suffix = load_table(SUFFIX_TSV);
         let stem = load_table(STEM_TSV);
-        let mut fix = load_table(EXCEPTIONS_TSV);
-        fix.extend(load_table(HOMOGRAPH_TSV));
+        let mut fix = load_table(HRINCHENKO_TSV);
+        for t in [EXCEPTIONS_TSV, HOMOGRAPH_TSV, HAND_TSV] {
+            fix.extend(load_table(t));
+        }
         // neither is shipped: uk_accents.lex is built by the user, uk.lex is the CC BY-SA pack
         let lex = crate::data_dir()
             .and_then(|d| ["uk_accents.lex", "uk.lex"].map(|f| d.join(f)).into_iter().find(|p| p.exists()))
@@ -914,9 +922,9 @@ mod tests {
             ("сьогодні", "sʲohˈodʲɲiː"),
             ("ґанок", "ɡˈanok"),
             ("щастя", "ʃʧˈasʲtʲa"),
-            ("дзвінок", "ʣʲβˈiːnok"),
+            ("дзвінок", "ʣʲβiːnˈok"),
             ("джерело", "ʤɛrɛlˈo"),
-            ("бджола", "bʤˈola"),
+            ("бджола", "bʤolˈa"),
             ("життя", "ʒɪtʲtʲˈa"),
             ("знання", "znaɲɲˈa"),
             ("ательє", "at̪ɛʎjˈɛ"),
@@ -997,6 +1005,11 @@ mod tests {
             ("робить", "rˈobɪtʲ"),
             ("добра", "dˈobra"),
             ("затримка", "zat̪rˈɪmka"),
+            // uk_stress_hand.tsv over uk_stress_exceptions.tsv; uk_hrinchenko.tsv
+            ("гора", "horˈa"),
+            ("жінки", "ʒiːnkˈɪ"),
+            ("квиток", "kβɪt̪ˈok"),
+            ("помилка", "pˈomɪlka"),
         ] {
             assert_eq!(word(w), p, "{w}");
         }
