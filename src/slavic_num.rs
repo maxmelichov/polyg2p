@@ -833,7 +833,9 @@ impl Pass<'_> {
             } else if transparent(self.lang, w) {
                 i -= 1;
             } else {
-                return w;
+                // vitamín K 5: a letter name, not a preposition
+                let letter = self.t[i - 1].raw.chars().count() == 1 && self.t[i - 1].raw.starts_with(char::is_uppercase);
+                return if letter && !self.prev(i, 2).is_empty() { "" } else { w };
             }
         }
         ""
@@ -869,7 +871,12 @@ impl Pass<'_> {
             case = None;
         }
         // a dative or instrumental ending against a preposition of another case is not a counted noun (`с 5 сим`)
-        let pre = preposition(lang, gov).filter(|_| lang != Lang::Cs || gov != "se" || case.is_some() || (few && n < 5 && noun.ends_with(['y', 'i'])));
+        let mut pre = preposition(lang, gov);
+        // sl: 5 do 10 kilometrov (a range; but od 5 do 10)
+        if lang == Lang::Sl && gov == "do" && i >= 2 && self.is_num(i - 2) && self.prev(i, 3) != "od" {
+            pre = None;
+        }
+        let pre = pre.filter(|_| lang != Lang::Cs || gov != "se" || case.is_some() || (few && n < 5 && noun.ends_with(['y', 'i'])));
         if case == Some(D) && matches!(pre, Some(G | I)) {
             case = pre;
         }
@@ -1144,6 +1151,14 @@ impl Pass<'_> {
         if let Some(r) = self.date(i, n) {
             return Some(r);
         }
+        // pl: o godzinie 8.30
+        if lang == Lang::Pl && matches!(after, Some('.' | ':')) && digit(tok.e + 1) {
+            let m = self.t.get(i + 2)?;
+            if m.e - m.a == 2 && !self.c.get(m.e).is_some_and(|x| x.is_alphanumeric()) && matches!(self.prev(i, 1), "godzina" | "godzinie" | "godziny" | "godzinę") {
+                let h = ordinal(lang, n, self.hour(i, n)?)?;
+                return Some((if m.raw == "00" { h } else { format!("{h} {}", m.raw) }, m.e));
+            }
+        }
         if after.is_some_and(|x| x.is_alphanumeric() || matches!(x, '/' | ':' | '°' | '²' | '³' | '_')) || (matches!(after, Some('.' | ',')) && digit(tok.e + 1)) {
             return None;
         }
@@ -1185,7 +1200,7 @@ impl Pass<'_> {
             return Some((format!("{a}{sep}{b}"), m.e));
         }
         if self.latvian() {
-            return if crate::norm::unit_after(self.c, tok.e, lang, &tok.raw, tok.a).is_some() { None } else { self.read_lv(i, n) };
+            return self.read_lv(i, n);
         }
         let dotted = after == Some('.') && self.c.get(tok.e + 1) == Some(&' ') && self.t.get(i + 2).is_some_and(|t| t.k == K::Word && (t.raw.starts_with(char::is_lowercase) || self.months().contains(&t.s.as_str())));
         if matches!(lang, Lang::Cs | Lang::Sk | Lang::Sl) {
@@ -1247,21 +1262,14 @@ impl Pass<'_> {
             }
         }
         let (c, g) = self.agreement(i, n);
-        // до 5 км: the unit follows in the genitive plural; the other cases are left to the unit rule of norm.rs
-        if let Some((_, e)) = crate::norm::unit_after(self.c, tok.e, lang, &tok.raw, tok.a) {
-            if c != G {
-                return None;
-            }
-            let (w, _) = crate::norm::unit_after(self.c, tok.e, lang, "5", tok.a)?;
-            return Some((format!("{} {w}", card(lang, n, G, Gen::M)?), e));
-        }
         // 5 %
         let pc = if after == Some('%') { Some(tok.e + 1) } else if matches!(after, Some(' ' | '\u{a0}')) && self.c.get(tok.e + 1) == Some(&'%') { Some(tok.e + 2) } else { None };
         if let Some(e) = pc {
             let g = if matches!(lang, Lang::Cs | Lang::Sk) { Gen::T } else { Gen::M };
             return Some((format!("{} {}", card(lang, n, c, g)?, percent(lang, n, c)?), e));
         }
-        let bare_thousand = matches!(lang, Lang::Ru | Lang::Uk | Lang::Be) && (1001..2000).contains(&n);
+        let dash = |k: usize| matches!(self.punct(k), '-' | '–' | '—');
+        let bare_thousand = matches!(lang, Lang::Uk | Lang::Be) && (1001..2000).contains(&n) && !dash(i + 1) && !(i > 0 && dash(i - 1));
         if (c, g) == (N, Gen::M) && !bare_thousand {
             return None;
         }
@@ -1320,14 +1328,11 @@ impl Pass<'_> {
         }
         let next = self.word(i + 5);
         let (y, word) = match lang {
-            Lang::Ru => (ordinal(lang, y, Form::G)?, "года"),
-            Lang::Uk => (ordinal(lang, y, Form::G)?, "року"),
-            Lang::Be => (ordinal(lang, y, Form::G)?, "года"),
-            Lang::Pl => (ordinal(lang, y, Form::G)?, "roku"),
+            Lang::Ru | Lang::Uk | Lang::Be | Lang::Pl => (ordinal(lang, y, Form::G)?, ""),
             Lang::Lv => (ord_lv(y, "ais")?, "gads"),
             _ => (y.to_string(), ""),
         };
-        let has = matches!(next, "года" | "року" | "roku" | "год" | "gads" | "gada" | "г" | "р" | "r");
+        let has = matches!(next, "gads" | "gada");
         Some((format!("{day} {month} {y}{}", if has || word.is_empty() { String::new() } else { format!(" {word}") }), e))
     }
 
@@ -1704,6 +1709,23 @@ fn abbreviations(text: &str, lang: Lang) -> Option<String> {
         if t.a < at {
             continue;
         }
+        // 2 h: the unit in words, so that its gender reaches the number (dvě hodiny); decimals and ranges are read by norm.rs
+        if let K::Num(n) = t.k {
+            let (before, after) = (t.a.checked_sub(1).map(|k| c[k]), c.get(t.e).copied());
+            let joined = before.is_some_and(|x| x.is_alphanumeric() || !(x.is_whitespace() || matches!(x, '(' | '[' | '"' | '„' | '«' | '“' | '~' | '≈')));
+            if joined || (matches!(after, Some('.' | ',')) && c.get(t.e + 1).is_some_and(|x| x.is_ascii_digit())) {
+                continue;
+            }
+            let many = lang != Lang::Lv && n != 1 && preposition(lang, p.governor(i)) == Some(G);
+            let num = if many { "5".to_string() } else { n.to_string() };
+            if let Some((w, e)) = crate::norm::unit_after(&c, t.e, lang, &num, t.a) {
+                out.extend(&c[at..t.e]);
+                out.push(' ');
+                out.push_str(&w);
+                at = e;
+            }
+            continue;
+        }
         if t.k == K::Punct('№') && matches!(lang, Lang::Uk | Lang::Be) && p.t.get(i + 1).is_some_and(|x| matches!(x.k, K::Num(_))) {
             out.extend(&c[at..t.a]);
             out.push_str(if lang == Lang::Uk { "номер" } else { "нумар" });
@@ -1763,6 +1785,9 @@ fn abbreviations(text: &str, lang: Lang) -> Option<String> {
             (Lang::Ru, "года") if year && here => Some("году"),
             (Lang::Ru, "века") if century && here => Some("веке"),
             (Lang::Ru, "годах") if num.is_some() && !here && !matches!(gov, "о" | "об" | "при" | "на" | "по") => Some(if gen_prep { "годов" } else { "годы" }),
+            // o godz. 8
+            (Lang::Pl, "godzina") if p.is_num(i + 1) && matches!(p.prev(i, 1), "o" | "po") => Some("godzinie"),
+            (Lang::Pl, "godzina") if p.is_num(i + 1) && matches!(p.prev(i, 1), "od" | "do" | "około") => Some("godziny"),
             // 5 mln zł
             (Lang::Pl, "zł") if i > 0 && counting_word(p.word(i - 1)) || matches!(p.word(i.wrapping_sub(1)), "mln" | "mld" | "tys") => Some("złotych"),
             _ => None,
@@ -1778,7 +1803,7 @@ fn abbreviations(text: &str, lang: Lang) -> Option<String> {
             (Lang::Uk, "р") if year => if inside { "році" } else { "року" },
             (Lang::Uk, "рр") if num.is_some() => if inside { "роках" } else if gen_prep { "років" } else { "роки" },
             (Lang::Uk, "ст") if century => if inside { "столітті" } else { "століття" },
-            (Lang::Be, "г") if year => if inside { "годзе" } else { "года" },
+            (Lang::Be, "г") if year && num != Some(1000) => if inside { "годзе" } else { "года" },
             (Lang::Be, "гг") if num.is_some() => if inside { "гадах" } else if gen_prep { "гадоў" } else { "гады" },
             (Lang::Be, "ст") if century => if inside { "стагоддзі" } else { "стагоддзя" },
             (Lang::Be, "стст") if century => if inside { "стагоддзях" } else { "стагоддзяў" },
@@ -1865,7 +1890,7 @@ mod tests {
             ("5-летний", "пятилетний"),
             ("2-3 недели", "две-три недели"),
             ("от 5% до 10%", "от пяти процентов до десяти процентов"),
-            ("05.05.2020", "пятого мая две тысячи двадцатого года"),
+            ("05.05.2020", "пятого мая две тысячи двадцатого"),
             ("с 1941 по 1945", "с тысяча девятьсот сорок первого по тысяча девятьсот сорок пятый"),
             ("5 и 6 мая", "пятого и шестого мая"),
             // left to the other rules
@@ -1874,7 +1899,7 @@ mod tests {
             ("№ 5", "№ 5"),
             ("1939-1945", "1939-1945"),
             ("до 50 км/ч", "до пятидесяти километров в час"),
-            ("50 км", "50 км"),
+            ("50 км", "50 километров"),
             ("до 5 млн рублей", "до пяти миллионов рублей"),
             ("1,5 млн", "1,5 миллиона"),
             ("2 плюс 2", "2 плюс 2"),
@@ -1923,6 +1948,7 @@ mod tests {
             ("po 5 latach", "po pięciu latach"),
             ("o godzinie 17", "o godzinie siedemnastej"),
             ("do 10 cm", "do dziesięciu centymetrów"),
+            ("o godzina 8.30", "o godzinie ósmej 30"),
             ("2 tys. osób", "2 tysiące osób"),
             ("5 mln zł", "5 milionów złotych"),
             ("2 rzeczy", "dwie rzeczy"),
@@ -1935,6 +1961,8 @@ mod tests {
             ("narodil se 28. července", "narodil se dvacátého osmého července"),
             ("je mi 22 let", "je mi 22 let"),
             ("v r. 1945", "v roce 1945"),
+            ("2 h", "dvě hodiny"),
+            ("vitamín K 5", "vitamín K 5"),
         ]);
         check(Lang::Sk, &[
             ("2 ženy", "dve ženy"),

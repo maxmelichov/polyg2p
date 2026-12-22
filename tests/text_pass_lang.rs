@@ -41,7 +41,7 @@ fn l4_french_etc_and_cf() {
 
 #[test]
 fn l1_numeric_dates() {
-    assert_eq!(p("pl", "12.05.2020"), p("pl", "dwunastego maja dwa tysiące dwadzieścia"));
+    assert_eq!(p("pl", "12.05.2020"), p("pl", "dwunastego maja dwa tysiące dwudziestego"));
     assert_eq!(p("pl", "1.1.2020"), p("pl", "pierwszego stycznia 2020"));
     assert_eq!(p("nl", "12/03/2021"), p("nl", "12 maart 2021"));
     assert_eq!(p("sv", "1.1.2020"), p("sv", "1 januari 2020"));
