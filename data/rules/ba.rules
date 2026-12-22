@@ -1,0 +1,218 @@
+// Bashkir (standard), Cyrillic. Written from published descriptions: en.wikipedia.org/wiki/Bashkir_phonology and
+// en.wikipedia.org/wiki/Bashkir_language (Berta 1998 and the grammars cited there).
+// The spelling writes q ʁ θ ð h with their own letters. It does not show: the front or back reading of е ю я, w for в у ү,
+// the allophones after the vowel class (ɫ ʂ ʐ in back words), β between vowels, the stress (final).
+// The near-close vowels е ы о ө are written ɪ ɯ ʊ ʏ, the close ones и у ү as i u y.
+// Numbers: Unicode CLDR rbnf.
+name = Bashkir
+alias = bak ba-ru
+script = Cyrl
+gold = bak_cyrl_broad bak_cyrl_narrow
+decimal = бөтөн
+minus = минус
+
+[classes]
+BV = а о у ы ё
+FV = ә е и ө ү э
+L = а о у ы ё ә е и ө ү э ю я
+CC = б в г ғ д ж з ҙ й к ҡ л м н ң п р с ҫ т ф х һ ц ч ш щ ъ ь
+R = ц щ ё ф
+C = b w v ɡ ʁ d ð ʒ ʐ z j k q l ɫ m n ŋ p r s θ t f χ h t͡s t͡ɕ ʃ ʂ ɕː ʔ β
+BP = ɑ ʊ u ɯ o
+FP = æ ɪ i ʏ y e
+V = ɑ ʊ u ɯ o æ ɪ i ʏ y e
+
+[pre]
+// the Latin h typed for һ
+h > һ
+// the glide, also in дәғүә [dæʁwæ]; е after it has no j: кеүек [kɪwɪk]
+у > ў / {L}_
+ү > ў / {L}_ | {CC}_ә
+у > ў / н_ар
+е > йы / #_{CC}+{BV} | [аоуы]_ | #_{CC}+я
+е > йе / #_ | {L}_ | [ъь]_
+я > йә / [әеөүэ]_ | [әөү]{*}*и_ | #_{CC}+[әеөүи] | #_{CC}+ь
+я > йа
+ю > йү / [әеөүиэ]_ | #_{CC}+[әеөүи] | #_{CC}+ь
+ю > йу
+в > ў / _[ыәөү] | [әөү]_ | #_ә | #_аҡ
+
+[map]
+а > ɑ
+ә > æ
+б > b
+в > v
+г > ɡ
+ғ > ʁ
+д > d
+ҙ > ð
+е > ɪ
+е > e / {R}{*}*_ | _{*}*{R}
+ё > jo
+ж > ʒ
+з > z
+и > i
+й > j
+к > k
+ҡ > q
+л > l
+м > m
+н > n
+ң > ŋ
+о > ʊ
+// Russian loans
+о > o / {R}{*}*_ | _{*}*{R}
+ө > ʏ
+п > p
+р > r
+с > s
+ҫ > θ
+т > t
+у > u
+ү > y
+ў > w
+ф > f
+х > χ
+һ > h
+ц > t͡s
+ч > t͡ɕ
+ш > ʃ
+щ > ɕː
+ы > ɯ
+э > ɪ
+ъ > ʔ / _[әаи]
+ъ > 0
+ь > ʔ / _[ә]
+ь > 0
+
+[post]
+l > ɫ / {BP}_ | {BP}{C}_ | _{BP} | _{C}{BP}
+ʃ > ʂ / {BP}_ | #_{BP} | {C}_{BP}
+ʒ > ʐ / {BP}_ | #_{BP} | {C}_{BP}
+b > β / {V}_{V}
+// таңға [tɑŋɢɑ]
+ʁ > ɢ / ŋ_
+b > p / {*}_#
+d > t / {*}_#
+v > f / {*}_#
+
+[stress]
+mono = yes
+// before the question -мы/-ме, -мын/-мен after a consonant, and the negation in forms that cannot be anything else
+-2 / _~m{C}m(ɯ|ɪ)#
+-2 / _~m{C}m(ɯn|ɪn)#
+-2 / _{C}+(mɑj|mæj|mɑθ|mæθ)#
+-3 / _{C}*(mɑ|mæ)(nɯ|nɪ|nɯm|nɪm|nɯŋ|nɪŋ|nɯq|nɪk|ʁɑn|ɡæn)#
+-3 / _{*}*t͡sij(ɑ|æ)#
+final
+
+[words]
+// question words, first-syllable stress
+ҡайҙа qˈɑjðɑ
+ҡасан qˈɑsɑn
+ҡайһы qˈɑjhɯ
+нисек nˈisɪk
+ниндәй nˈindæj
+нимә nˈimæ
+ниңә nˈiŋæ
+ләкин lˈækin
+
+[clitics]
+да дә та тә ҙа ҙә ла лә ғына генә ҡына кенә уҡ үк мы ме бит һәм
+
+[num]
+%cardinal
+0: нуль
+1: бер
+2: ике
+3: өс
+4: дүрт
+5: биш
+6: алты
+7: ете
+8: һигеҙ
+9: туғыҙ
+10: ун[ >>]
+20: егерме[ >>]
+30: утыҙ[ >>]
+40: ҡырҡ[ >>]
+50: илле[ >>]
+60: алтмыш[ >>]
+70: етмеш[ >>]
+80: һикһән[ >>]
+90: туҡһан[ >>]
+100: йөҙ[ >>]
+200: << йөҙ[ >>]
+1000: мең[ >>]
+2000: << мең[ >>]
+1000000: << миллион[ >>]
+1000000000: << миллиард[ >>]
+1000000000000: << триллион[ >>]
+%ordinal
+0: нуленсе
+1: беренсе
+2: икенсе
+3: өсөнсө
+4: дүртенсе
+5: бишенсе
+6: алтынсы
+7: етенсе
+8: һигеҙенсе
+9: туғыҙынсы
+10: унынсы
+11: ун >>
+20: егерменсе
+21: егерме >>
+30: утыҙынсы
+31: утыҙ >>
+40: ҡырҡынсы
+41: ҡырҡ >>
+50: илленсе
+51: илле >>
+60: алтмышынсы
+61: алтмыш >>
+70: етмешенсе
+71: етмеш >>
+80: һикһәненсе
+81: һикһән >>
+90: туҡһанынсы
+91: туҡһан >>
+100: йөҙөнсө
+101: йөҙ >>
+200: <%cardinal< йөҙөнсө
+201: <%cardinal< йөҙ >>
+1000: меңенсе
+1001: мең >>
+2000: <%cardinal< меңенсе
+2001: <%cardinal< мең >>
+1000000: <%cardinal< миллионынсы
+1000001: <%cardinal< миллион >>
+1000000000: <%cardinal< миллиардынсы
+1000000001: <%cardinal< миллиард >>
+
+[symbols]
+% = процент
+& = һәм
++ = плюс
+= = тигеҙ
+€ = евро
+$ = доллар
+£ = фунт
+₽ = һум
+° = градус
+№ = номер
+
+[abbrev]
+б.э = беҙҙең эра
+һ.б = һәм башҡалар
+
+[units]
+км = километр
+м = метр
+см = сантиметр
+мм = миллиметр
+кг = килограмм
+г = грамм
+л = литр
+га = гектар
+т = тонна

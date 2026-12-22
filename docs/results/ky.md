@@ -1,0 +1,19 @@
+# Kyrgyz (`ky`)
+
+Rule file `data/rules/ky.rules`: standard (northern) Kyrgyz in Cyrillic. The spelling writes every vowel and its length;
+the file adds uvular `q ʁ` against `k ɡ` (by the next vowel, `k` kept in Russian loans), `d͡ʒ t͡ʃ`, final stress.
+Broad notation, `l` in all words (the velarised l of back words is not written).
+
+Gold: WikiPron `kir_cyrl_broad` (CC BY-SA, evaluation only), dev / test split of `tools/eval_rules.py`, 2026-12-22.
+
+| set | n | polyg2p broad acc / PER | polyg2p lang acc / PER | espeak-ng `ky` lang acc / PER |
+|---|---|---|---|---|
+| dev | 705 | 67.9% / 7.1% | 96.3% / 0.9% | 36.9% / 19.2% |
+| test | 162 | 67.3% / 8.1% | 94.4% / 1.4% | 30.9% / 21.2% |
+
+The fold (`tools/collapse_ky.py`) is one of marks: ɑ/a, ɫ/l, c/k, ɢ/ʁ, ɾ/r. The gold has no stress marks.
+
+Numbers, ordinals before a hyphen (`19-кылым`), units and symbols are read (cardinals: Unicode CLDR).
+
+Known gaps: Russian loans keep their stress in speech, the file gives them final stress except in -ция; unstressed personal
+endings and negation are not modelled; the lenition of б between vowels and other casual forms are not written.

@@ -1,0 +1,86 @@
+// Tatar in the Latin alphabet (Zamanälif, law of 2012; the ə of the Common Turkic alphabet for ä is read too).
+// The letters say what tt.rules has to infer from the Cyrillic: q ğ w and the vowels. Sources as in tt.rules.
+name = Tatar (Latin script)
+alias = tat-latn tt-latn-ru
+script = Latn
+status = indicative
+include = tt
+dotless_i = yes
+decimal = böten
+minus = minus
+
+[classes]
+LV = a ä ə e i ı o ö u ü é
+BC = a ı o u
+
+[pre]
+ə > ä
+
+[map]
+a > ɑ
+ä > æ
+b > b
+c > ʑ
+ç > ɕ
+d > d
+e > e
+é > e
+f > f
+g > ɡ
+ğ > ʁ
+h > h
+i > i
+ı > ɤ
+j > ʒ
+k > k
+l > l
+m > m
+n > n
+ñ > ŋ
+o > o
+ö > ɵ
+p > p
+q > q
+r > r
+s > s
+ş > ʃ
+t > t
+u > u
+u > w / {LV}_
+ü > y
+ü > w / {LV}_
+v > v
+w > w
+x > χ
+y > j
+z > z
+' > ʔ
+’ > ʔ
+
+[words]
+qayda qˈɑjdɑ
+qayçan qˈɑjɕɑn
+qaysı qˈɑjsɤ
+niçek nˈiɕek
+nindi nˈindi
+nigä nˈiɡæ
+närsä nˈærsæ
+ämma ˈæmmɑ
+läkin lˈækin
+aqça ɑqɕˈɑ
+baqça bɑqɕˈɑ
+barça bɑrɕˈɑ
+
+[clitics]
+da dä ta tä ğına genä qına kenä uq ük mı me bit häm
+
+[symbols]
+% = protsent
+& = häm
++ = plüs
+= = tigez
+€ = yevro
+$ = dollar
+£ = funt
+₽ = sum
+° = gradus

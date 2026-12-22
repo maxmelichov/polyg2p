@@ -1,0 +1,72 @@
+// Uyghur in the Latin alphabet ULY (Uyghur Latin Yëziqi, 2008). Same phonology as ug.rules;
+// letters: en.wikipedia.org/wiki/Uyghur_Latin_alphabet. The apostrophe parts ng gh sh ch zh and marks a glottal stop.
+name = Uyghur (Latin script)
+alias = uig-latn ug-latn-cn
+script = Latn
+include = ug
+decimal = pütün
+minus = minus
+
+[pre]
+’ > '
+ʼ > '
+// a glottal stop starts a word that has no other consonant; inside a word it is written (sa'et, she'ban, qur'an)
+0 > ʔ / #_{LV}
+' > ʔ / {LV}_ | {CL}_{LV}
+
+[classes]
+LV = a e ë é i o u ö ü
+CL = b p t j x d r z s f q k g l m n h w y
+
+[map]
+a > ɑ
+e > ɛ
+ë > e
+é > e
+b > b
+p > p
+t > t
+j > d͡ʒ
+ch > t͡ʃ
+c > k
+x > χ
+d > d
+r > r
+z > z
+zh > ʒ
+s > s
+sh > ʃ
+gh > ʁ
+f > f
+q > q
+k > k
+g > ɡ
+ng > ŋ
+l > l
+m > m
+n > n
+h > h
+o > o
+u > u
+ö > ø
+ü > y
+v > w
+w > w
+i > i
+y > j
+ʔ > ʔ
+' > 0
+
+[clitics]
+we bilen
+
+[symbols]
+% = pirsent
+& = we
++ = qoshu
+= = teng
+€ = yawro
+$ = dollar
+£ = fondistërling
+¥ = yüen
+° = gradus
