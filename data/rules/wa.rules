@@ -1,0 +1,263 @@
+// Walloon in the common spelling ("rifondou walon"), read in its unified, central way.
+// Sources: rifondou.walon.org (Les betchfessîs scrijhas; Li prononçaedje), Mahin (ed.), Ene bauke po tos les walons;
+// Francard, "Wallon" (Manuel des langues romanes); Wikipedia "Walloon language", "Walloon orthography"; Omniglot (numbers).
+// The common spelling is made to be read in each dialect; here xh sh are ʃ and jh ʒ (Liège has h), sch sk, å ɔː, ea ja,
+// oe wɛ, oi wa, ae ɛ, ô õ, én ẽ. Final consonants other than sounded k f l r are silent, the consonant before a final -e
+// loses its voice (djambe dʒãp). Stress is on the last sounded vowel.
+name = Walloon
+alias = wln wa-be
+script = Latn
+gold = wln_latn_broad
+decimal = virgule
+minus = moens
+
+[classes]
+V = a e i o u å à â é è ê ë î ô û ù ï ü y
+C = ǥ b c d f g h j k l m n p q r s t v w x z ç
+F = e i é è ê î y
+O = p b t d k ɡ f s ʃ t͡ʃ
+A = a å o u â ô û e é è ê î
+D = b d ɡ v z ʒ d͡ʒ
+T = p t k f s ʃ t͡ʃ
+
+[pre]
+' > 0
+l·l > l
+
+gu > ǥ / _{F}
+qu > k / _{F}
+
+[map]
+au > o
+aw > aw
+ǥ > ɡ
+ir > iːʀ / _#
+ire > iːʀ / _s?#
+our > uːʀ / _#
+oure > uːʀ / _s?#
+ur > yːʀ / _#
+ure > yːʀ / _s?#
+ier > jɛːʀ / {C}_#
+a > a
+à > a
+â > aː
+å > ɔː
+ae > ɛ
+ai > ɛː
+ai > ɛ / _t | _m | _l | _#
+aî > ɛː
+an > ã / _{C} | _#
+ann > ãn
+anm > ãm
+am > ã / _[bp]
+aen > ɛn / _{V}
+b > b
+bb > b
+c > k
+c > s / _{F}
+cc > k
+cc > ks / _{F}
+ck > k
+ch > ʃ
+ç > s
+d > d
+dd > d
+dj > d͡ʒ
+djh > ʒ
+e > ɛ
+e > 0 / ({C}|y)_# | ({C}|y)_s# | ({C}|y)_nt#
+é > e
+è > ɛ
+ê > ɛː
+ë > ɛ
+ea > ja / {C}_
+ea > a / [y]_
+eu > øː
+eû > øː
+eu > ø / k_ | dj_n
+en > ɛn / _{C}
+én > ẽ / _{C} | _#
+énn > ẽn
+énm > ẽm
+er > e / {C}_# | {C}_s# | {V}_#
+f > f
+ff > f
+g > ɡ
+g > ʒ / _{F}
+gn > ɲ
+h > h
+i > i
+i > j / _{A} | [aoåàâéèêô]_
+î > iː
+iy > ij / _e# | _es#
+îy > iːj / _e# | _es#
+in > in / _w
+in > ɛ̃ / _{C} | _#
+inn > ɛ̃n
+inm > ɛ̃m
+im > ɛ̃ / _[bp]
+ï > i
+j > ʒ
+jh > ʒ
+ijh > iːʒ
+ujh > yːʒ
+oujh > uːʒ
+k > k
+kk > k
+l > l
+ll > l
+m > m
+mm > m
+n > n
+nn > n
+o > ɔ
+ô > õ
+ô > oː / _[lpkfv] | _r[tm] | _#
+oi > wa
+oir > waːʀ
+oe > wɛ
+oe > øː / _#
+oen > wɛn / _{V}
+oenn > wɛ̃n
+on > ɔ̃ / _{C} | _#
+onn > ɔ̃n
+onm > ɔ̃m
+om > ɔ̃ / _[bp]
+ou > u
+oû > uː
+p > p
+pp > p
+ph > f
+q > k
+qu > kw
+r > ʀ
+rr > ʀ
+s > s
+s > z / {V}_{V}
+ss > s
+sh > ʃ
+sch > sk
+t > t
+tt > t
+tch > t͡ʃ
+th > t
+u > y
+û > yː
+ù > y
+un > œ̃ / _{C} | _#
+v > v
+w > w
+x > ks
+xh > ʃ
+y > j
+y > i / {C}_{C} | {C}_# | #_#
+yî > jiː
+z > z
+
+b > 0 / _s?#
+d > 0 / _s?#
+p > 0 / _s?#
+s > 0 / _#
+t > 0 / _s?#
+x > 0 / _#
+z > 0 / _#
+
+[post]
+{D} > {T} / _#
+{D} > {T} / _{T}
+{D} > {T} / {T}_#
+{D} > {T} / _{D}#
+nj > ɲ / _{V}
+
+[stress]
+final
+
+[words]
+et e
+ey ɛj
+eyet ejˈɛt
+les le
+des de
+mes me
+tes te
+ses se
+nos nɔ
+vos vɔ
+est ɛ
+a a
+on ɔ̃
+onk ˈɔ̃k
+c' s
+ç' s
+c'est sɛ
+c'esteut sɛstˈøː
+ene ɛn
+set sˈɛt
+
+[clitics]
+li l' les on ene des do del d' di a å al ås e ki k' et eyet ey po pa dins so ås i dj' vs' ès s' si nel ni n' c' ç' est sont mes tes ses mi ti nosse vosse avou ci ces
+
+[num]
+0: zero
+1: onk
+2: deus
+3: troes
+4: cwate
+5: cénk
+6: shijh
+7: set
+8: ût
+9: nouv
+10: dijh
+11: onze
+12: doze
+13: traze
+14: catoze
+15: cwénze
+16: saze
+17: dijh set
+18: dijh ût
+19: dijh nouv
+20: vint
+21: vint ey onk
+22: vint >>
+30: trinte
+31: trinte ey onk
+32: trinte >>
+40: cwarante
+41: cwarante ey onk
+42: cwarante >>
+50: cénkwante
+51: cénkwante ey onk
+52: cénkwante >>
+60: swessante
+61: swessante ey onk
+62: swessante >>
+70: septante
+71: septante ey onk
+72: septante >>
+80: ûtante
+81: ûtante ey onk
+82: ûtante >>
+90: nonante
+91: nonante ey onk
+92: nonante >>
+100: cint[ >>]
+200: << cint[ >>]
+1000: meye[ >>]
+2000: << meye[ >>]
+1000000: on milion[ >>]
+2000000: << milions[ >>]
+1000000000: on miliård[ >>]
+2000000000: << miliårds[ >>]
+
+[symbols]
+% = po cint
+& = eyet
++ = pus
+€ = uros
+$ = dolårs
+£ = lives
+@ = arobåsse
+° = degrés
+= = egal a
