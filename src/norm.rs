@@ -133,7 +133,7 @@ pub fn abbrev(lang: Lang, key: &str) -> Option<&'static str> {
             ("ang", "angående"), ("vedr", "vedrørende"), ("iht", "i henhold til"), ("ifm", "i forbindelse med"),
             ("ift", "i forhold til"), ("mtp", "med tanke på"), ("m.t.p", "med tanke på"), ("s.k", "såkalt"), ("tlf", "telefon"), ("adr", "adresse"),
             ("mnd", "måneder"), ("kr", "kroner"), ("mill", "millioner"), ("mrd", "milliarder"), ("sek", "sekunder"), ("st", "sankt"),
-            ("sml", "sammenlign"), ("div", "diverse"), ("resp", "respektive"), ("gj.sn", "gjennomsnittlig"), ("d.å", "dette år"),
+            ("sml", "sammenlign"), ("div", "diverse"), ("resp", "respektive"), ("gj.sn", "gjennomsnittlig"), ("d.å", "dette år"), ("art", "artikkel"),
         ],
         Lang::Ru => &[
             ("т.д", "так далее"), ("т.е", "то есть"), ("т.п", "тому подобное"), ("т.к", "так как"), ("др", "другие"),
