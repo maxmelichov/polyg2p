@@ -1,0 +1,15 @@
+# Kabyle (`kab`)
+
+Rule file `data/rules/kab.rules`: the Latin orthography of Mammeri, with the letters that people type for it (`ε σ γ ţ`). Single
+`b d g k t` are the spirants `β ð ʝ ç θ` except next to the consonants of the published table (`tamdint` θamdˈint); double ones are stops.
+Numbers are the everyday Arabic-derived ones (`tlata u ɛecrin`, `tseɛ meyya`), the words and `ticert`, `ɣef meyya` checked in Tatoeba sentences.
+
+Gold: Wiktionary, written by one template, phonemic (stops, no spirants). `tools/collapse_kab.py` folds spirants and unwritten emphasis.
+
+| 2026-12-22 | n | broad acc / PER | lang acc / PER |
+|---|---|---|---|
+| dev | 263 | 46.8% / 16.6% | 98.5% / 0.3% |
+| **test** (one look) | 60 | 48.3% / 16.0% | **98.3% / 0.4%** |
+
+The broad score is low on purpose: Kabyle speakers say the spirants. The gold comes from spelling rules too, so `lang` measures
+the reading of the letters, not speech. Not measured: stress (put on the last syllable), the spirants themselves, `n w` > bbʷ. No espeak voice.

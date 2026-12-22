@@ -1,0 +1,217 @@
+// Kabyle (Taqbaylit) in the Latin orthography of Mammeri. Sources: Wikipedia, Kabyle language (phoneme table, table of spirants and
+// stops, assimilation); Naït-Zerrad, Grammaire moderne du kabyle (2001), for the conventions of the spelling.
+// The spelling hides that single b d g k t are spirants (β ð ʝ ç θ) except next to certain consonants, and that double ones are stops.
+// Not predicted: emphasis that the spelling leaves unmarked (acar aʃarˤ), the affricate reading of tt in the west (ts),
+// n + w read as bbʷ between words. Stress on the last syllable is an assumption, not measured.
+name = Kabyle
+alias = kab taqbaylit
+script = Latn
+gold = wikt_kab
+decimal = ticert
+thousands = .
+
+[classes]
+V = a i u ə
+
+[pre]
+ε > ɛ
+σ > ɛ
+ԑ > ɛ
+γ > ɣ
+ğ > ǧ
+ț > ţ
+° > ʷ
+é > i
+è > i
+ï > i
+ô > u
+o > u
+
+[map]
+a > a
+i > i
+u > u
+e > ə
+b > β
+b > b / m-?_
+v > v
+c > ʃ
+č > t͡ʃ
+d > ð
+d > d / (l|n)-?_
+ḍ > ðˤ
+f > f
+g > ʝ
+g > ɡ / (b|j|r|z|ẓ|ɛ)_ | #n_e(b|ḥ|ẓw|dw)
+gʷ > ɡʷ
+ǧ > d͡ʒ
+h > h
+ḥ > ħ
+j > ʒ
+k > ç
+k > k / (f|b|s|ṣ|l|r|ṛ|n|ḥ|c|ɛ)_
+kʷ > kʷ
+l > l
+m > m
+n > n
+o > u
+p > p
+q > q
+r > r
+ṛ > rˤ
+s > s
+ṣ > sˤ
+t > θ
+t > t / (l|m|n)-?_
+ṭ > tˤ
+ţ > t͡s
+w > w
+x > χ
+y > j
+z > z
+ẓ > zˤ
+z̧ > d͡z
+ɣ > ʁ
+ɛ > ʕ
+ʷ > ʷ
+- > 0
+// a double letter is a long consonant, and a stop
+bb > bː
+cc > ʃː
+čč > t͡ʃː
+dd > dː
+ḍḍ > tˤː
+ff > fː
+gg > ɡː
+ǧǧ > d͡ʒː
+hh > hː
+ḥḥ > ħː
+jj > ʒː
+kk > kː
+ll > lː
+mm > mː
+nn > nː
+qq > qː
+rr > rː
+ṛṛ > rˤː
+ss > sː
+ṣṣ > sˤː
+tt > tː
+ṭṭ > tˤː
+ţţ > t͡sː
+vv > vː
+ww > wː
+xx > χː
+yy > jː
+zz > zː
+ẓẓ > zˤː
+ɣɣ > ʁː
+ɛɛ > ʕː
+pp > pː
+kkʷ > kʷː
+ggʷ > ɡʷː
+dt > tː
+ḍt > tː
+
+[stress]
+last
+
+[num]
+%n
+0: ilem
+1: yiwen
+2: sin
+3: tlata
+4: rebɛa
+5: xemsa
+6: setta
+7: sebɛa
+8: tmanya
+9: tesɛa
+10: ɛecṛa
+11: ḥdac
+12: tnac
+13: tleṭṭac
+14: rbeɛṭac
+15: xmesṭac
+16: seṭṭac
+17: sbeɛṭac
+18: tmenṭac
+19: tseɛṭac
+20: [>%u> u ]ɛecrin
+30: [>%u> u ]tlatin
+40: [>%u> u ]rebɛin
+50: [>%u> u ]xemsin
+60: [>%u> u ]settin
+70: [>%u> u ]sebɛin
+80: [>%u> u ]tmanyin
+90: [>%u> u ]tesɛin
+100: meyya[ u >%u>]
+200: mitin[ u >%u>]
+300: <%m< meyya[ u >%u>]
+1000: alef[ u >%u>]
+2000: alfin[ u >%u>]
+3000: <%m< alaf[ u >%u>]
+11000/1000: <%u< alef[ u >%u>]
+1000000: amelyun[ u >%u>]
+2000000: <%n< imelyunen[ u >%u>]
+%u
+0: ilem
+1: waḥed
+2: tnin
+3: tlata
+4: rebɛa
+5: xemsa
+6: setta
+7: sebɛa
+8: tmanya
+9: tesɛa
+10: ɛecṛa
+11: ḥdac
+12: tnac
+13: tleṭṭac
+14: rbeɛṭac
+15: xmesṭac
+16: seṭṭac
+17: sbeɛṭac
+18: tmenṭac
+19: tseɛṭac
+20: [>%u> u ]ɛecrin
+30: [>%u> u ]tlatin
+40: [>%u> u ]rebɛin
+50: [>%u> u ]xemsin
+60: [>%u> u ]settin
+70: [>%u> u ]sebɛin
+80: [>%u> u ]tmanyin
+90: [>%u> u ]tesɛin
+100: meyya[ u >%u>]
+200: mitin[ u >%u>]
+300: <%m< meyya[ u >%u>]
+1000: alef[ u >%u>]
+2000: alfin[ u >%u>]
+3000: <%m< alaf[ u >%u>]
+11000/1000: <%u< alef[ u >%u>]
+1000000: amelyun[ u >%u>]
+2000000: <%n< imelyunen[ u >%u>]
+%m
+0: ilem
+1: yiwen
+2: sin
+3: telt
+4: rebɛ
+5: xems
+6: sett
+7: sebɛ
+8: tmen
+9: tseɛ
+10: ɛecṛ
+
+[symbols]
+% = ɣef meyya
+& = d
++ = d
+€ = uṛu
+$ = idularen
+
+[clitics]
+n d s i di deg seg ɣer ɣef ur ad u ar
