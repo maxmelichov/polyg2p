@@ -148,8 +148,8 @@ def greedy(model, src, max_len=None):
     max_len = max_len or model.tgt_pos.num_embeddings
     mem, mask = model.encode(src)
     B = src.size(0)
-    ys = torch.full((B, 1), BOS, dtype=torch.long)
-    done = torch.zeros(B, dtype=torch.bool)
+    ys = torch.full((B, 1), BOS, dtype=torch.long, device=src.device)
+    done = torch.zeros(B, dtype=torch.bool, device=src.device)
     for _ in range(max_len - 1):
         logits = model.decode(ys, mem, mask)[:, -1]
         nxt = logits.argmax(-1)
@@ -174,7 +174,7 @@ def evaluate(model, rows, si, ti, it, n=3000):
         src = torch.zeros(len(chunk), S, dtype=torch.long)
         for j, w in enumerate(chunk):
             src[j, : len(w)] = torch.tensor([si.get(c, 3) for c in w])
-        out = greedy(model, src)
+        out = greedy(model, src.to(next(model.parameters()).device))
         for j, w in enumerate(chunk):
             s = ""
             for t in out[j].tolist():
@@ -188,7 +188,7 @@ def evaluate(model, rows, si, ti, it, n=3000):
 
 def export(model, si, to, path, cfg):
     """Flat little-endian f32 blob + JSON header (read by nn.rs)."""
-    sd = {k: v.detach().float().contiguous() for k, v in model.state_dict().items()}
+    sd = {k: v.detach().cpu().float().contiguous() for k, v in model.state_dict().items()}
     header = {"config": cfg, "src_vocab": si, "tgt_vocab": to, "tensors": []}
     off = 0
     blobs = []
@@ -217,6 +217,7 @@ def main():
     ap.add_argument("--bs", type=int, default=256)
     ap.add_argument("--test", type=float, default=0.05)
     ap.add_argument("--hours", type=float, default=99)
+    ap.add_argument("--device", default="cpu")
     a = ap.parse_args()
     torch.set_num_threads(int(os.environ.get("THREADS", "2")))
     random.seed(0)
@@ -233,7 +234,7 @@ def main():
     max_out = max(len(p) for _, p in rows) + 3
     cfg = dict(d=a.d, heads=4, layers=a.layers, ff=a.ff, max_in=max_in, max_out=max_out,
                n_in=len(si) + 4, n_out=len(to))
-    model = G2P(len(si) + 4, len(to), a.d, 4, a.layers, a.ff, max_in, max_out)
+    model = G2P(len(si) + 4, len(to), a.d, 4, a.layers, a.ff, max_in, max_out).to(a.device)
     nparam = sum(p.numel() for p in model.parameters())
     print(f"train {len(train)} test {len(test)} params {nparam/1e6:.2f}M cfg {cfg}", flush=True)
     opt = torch.optim.AdamW(model.parameters(), lr=1e-3, weight_decay=0.01)
@@ -245,6 +246,7 @@ def main():
     for ep in range(a.epochs):
         tot, n = 0.0, 0
         for src, tgt in batches(train, si, ti, a.bs):
+            src, tgt = src.to(a.device), tgt.to(a.device)
             logits = model(src, tgt[:, :-1])
             loss = F.cross_entropy(logits.reshape(-1, logits.size(-1)), tgt[:, 1:].reshape(-1),
                                    ignore_index=PAD, label_smoothing=0.05)

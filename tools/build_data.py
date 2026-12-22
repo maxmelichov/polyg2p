@@ -10,7 +10,7 @@ Steps (run from any working directory; intermediates go to --work):
   de  ipa-dict de (Wiktionary) -> espeak-style IPA -> de.lex
 
 The English OOV model is trained separately:
-    python tools/train_g2p.py WORK/en_train.tsv models/en --epochs 20 --d 128 --ff 384 --layers 3
+    python tools/train_g2p.py WORK/en_train.tsv models/en --epochs 14 --d 96 --ff 256 --layers 2 --bs 384 --test 0.02
     cp models/en/g2p.bin data-out/en.g2p
 Requires the release binaries: cargo build --release (g2p, build_lex).
 """
