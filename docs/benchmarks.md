@@ -49,7 +49,7 @@ language, 8.8 million sentences in all, so context rules, elision and sandhi
 count. Words are aligned one to one and compared after the same collapse.
 Where the two disagree, WikiPron decides who is right. Most differences are
 words WikiPron cannot settle, such as names, loanwords and notation; the last
-two columns count only the words it can. Measured on commit 4269d83; later
+two columns count only the words it can. Measured on 2026-11-03, commit 4269d83; later
 fixes reduced the right-hand column further on 200k-sentence samples.
 
 ```console
