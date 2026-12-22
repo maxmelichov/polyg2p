@@ -99,42 +99,24 @@ table above (word-by-word against espeak) was measured before the change.
 
 ## English specifics
 
-Words not in the dictionary, on 3,000 CMUdict words held out of model
-training, mostly names:
+Measured on 2026-12-22, details and development scores in [results/en.md](results/en.md). Each test set is a fifth of its
+source, cut by sha256 before scoring and scored once. None of these sets is in the repository or in any training data.
 
-| | exact | phoneme error rate |
-|---|---|---|
-| polyg2p, default model (`en.g2p`, 0.6M params) | **70.4%** | **7.3%** |
-| polyg2p, `POLYG2P_EN_MODEL=large` (1.2M params) | **74.6%** | **6.2%** |
-| espeak-ng | 64.2% | 8.7% |
+| test set | items | polyg2p | espeak-ng |
+|---|---|---|---|
+| heteronyms, Wikipedia Homograph Data | 3,173 | **95.2%** | 72.8% |
+| heteronyms, LlamaHD | 656 | **92.5%** | 67.7% |
+| heteronyms, heteronym-bench | 61 | **86.9%** | 49.2% |
+| heteronyms, UD English-EWT, 162 words | 218 | **95.4%** | 81.7% |
+| heteronyms, UD English-EWT, 151 more words | 55 | **96.4%** | 72.7% |
+| written forms (dates, money, times, ...), PolyNorm en-US | 106 | **85.8%** | 40.6% |
+| written forms, NeMo text normalization tests | 97 | **81.4%** | 30.9% |
 
-Homographs in context are scored on Google's Wikipedia Homograph Data
-(Gorman, Mazovetskiy and Nikolaev 2018): 162 homographs, 1,615 held-out
-sentences, one labelled word each. Each system phonemizes the whole sentence, the
-phonemes of the labelled word are matched to the nearest labelled pronunciation,
-and a tie counts as wrong (`tools/en_homograph_bench.py`; the corpus is not in
-this repository). Three of its 326 labels are corrected in the script (one
-typo, two verbs whose primary stress sits on the last syllable).
+Words outside the dictionary, 6,000 WikiPron words, mostly names (a development set): polyg2p 47.6% with 14.1% phone errors, espeak-ng
+45.5% with 13.8%. So the two are about level on unknown names.
 
-| held-out eval split | context rules | with `en_homograph.g2p` | same, silver-only | espeak-ng 1.51 | most frequent label |
-|---|---|---|---|---|---|
-| all, micro (n=1,615) | 71.3% | 91.7% | 81.8% | 72.9% | 84.0% |
-| all, macro | 71.3% | 91.8% | 81.8% | 73.0% | 84.1% |
-| 81 homographs the rules cover (n=813) | 89.3% | 93.2% | 86.8% | 79.6% | 82.7% |
-| 81 homographs the rules do not cover (n=802) | 53.1% | 90.1% | 76.7% | 66.2% | 85.4% |
-
-The model is optional (`en_homograph.g2p`, 3.9M parameters, 12 MB); without it the rules
-column is what polyg2p does. Only sentences with a covered word and at least three words
-pay for it, about 3 ms per occurrence single-threaded on a busy machine. NeMo evaluates on this same corpus and publishes no
-other heteronym set, so there is no separate NeMo number.
-
-The same systems on 181 author-written sentences over 51 homographs, built to
-defeat keyword rules (bare subjects, imperatives, misleading neighbours;
-`tests/en_homograph_cases.tsv`, written before any model output): rules 72.4%,
-model 86.2%, silver-only model 84.0%, espeak-ng 65.7%. The four sentences
-"Lead is a metal.", "He lead the sheep to the meadow.", "Lead can cause effects on
-your brain." and "I lead every group project at school." are all right with the
-model (rules: 1 of 4).
+The heteronym model (`en_homograph.g2p`, 2.1 MB, 313 words) is in the wheel. Without the file a heteronym keeps its dictionary
+reading.
 
 ## Speed
 

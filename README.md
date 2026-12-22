@@ -315,14 +315,24 @@ Raw text can go straight in:
 
 | File | Source | License | In the wheel | Without it |
 |---|---|---|---|---|
-| `en.lex` | CMUdict | BSD-style | yes | English needs it |
-| `en.g2p` | trained on CMUdict | BSD-style | yes | unknown words are spelled out |
+| `en.lex` | CMUdict; words it lacks from Moby Pronunciator and a hand-written list | BSD-style, public domain | yes | English needs it |
+| `en.g2p` | trained on `en.lex` | BSD-style, public domain | yes | unknown words are spelled out |
 | `en-large.g2p` | trained on CMUdict | BSD-style | no | `POLYG2P_EN_MODEL=large` uses it |
 | `ru_*.lex` | RUAccent dictionaries | Apache-2.0 | yes | stress falls back to suffix rules |
 | `da.lex` | NST pronunciation lexicon for Danish (Språkbanken, National Library of Norway), `tools/da_build_lex.py` | CC0 | yes | letter rules (no compound splitting) |
 | `ru-ctx.g2p` | distilled from RUAccent | Apache-2.0 | compiled in | |
-| `en_homograph.g2p` | trained on Wikipedia Homograph Data, Tatoeba, WordNet (see `LICENCE_NOTES.txt` beside it) | CC BY-SA text, CC BY, WordNet | no | English heteronyms (read, lead, wind, ...) keep their dictionary reading without it; `POLYG2P_EN_HOMOGRAPH=off` ignores the file |
+| `en_homograph.g2p` | trained on CC BY, CC0 and public-domain sentences ([sources](docs/en_homograph_licence_notes.txt)) | CC BY attribution in NOTICE | yes | English heteronyms (read, lead, wind, ...) keep their dictionary reading; `POLYG2P_EN_HOMOGRAPH=off` ignores the file |
 | `sv-nst.lex` | NST Pronunciation Lexicon for Swedish (Språkbanken, National Library of Norway), converted by `tools/sv_nst_lex.py`; names, acronyms and abbreviations left out | CC0 1.0 | yes | Swedish words outside the built-in tables go to the rules and the compound splitter |
+| `de-vietor.lex`, `de.l2s` | Viëtor, *Deutsches Aussprachewörterbuch* (1921), and letter-to-sound trees trained on it | CC0 | yes | German uses rules |
+| `nb.lex`, `nb.l2s` | NB Uttale, Språkbanken | CC0 | yes | Norwegian needs them |
+| `lb.lex`, `lb.l2s` | Lëtzebuerger Online Dictionnaire | CC0 | yes | Luxembourgish uses rules |
+| `af.lex`, `af.l2s` | NCHLT-inlang and Lwazi dictionaries | CC BY 3.0, CC BY 2.5 ZA | yes | Afrikaans uses rules |
+| `da.l2s` | letter-to-sound trees trained on the NST lexicon | CC0 | yes | letter rules |
+| `uk_accents.lex` | stress dictionary of ukrainian-word-stress (see its origin note in NOTICE) | MIT | yes | stress from endings and word starts |
+| `zh.lex` | Unihan, jieba, McBopomofo, AISHELL, THCHS-30, OpenCC | Unicode, MIT, Apache-2.0 | yes | Mandarin needs it |
+| `yue.lex` | rime-cantonese, HKCanCor, ToJyutping, Unihan, OpenCC | CC BY 4.0, BSD-2, Unicode, Apache-2.0 | yes | Cantonese needs it |
+| `fa.g2p` | trained on HomoRich-G2P-Persian | CC0 | yes | Persian vowels are not restored |
+| `ur.g2p`, `ur-read.tsv` | trained on Wikidata, IndicCorpV2, Common Voice and HomoRich text; own readings | CC0 | yes | Urdu vowels are not restored |
 | `de.lex` | ipa-dict, Wiktionary | CC BY-SA | no | German uses rules |
 | `it.lex`, `nl.lex`, `sv.lex`, `pt.lex` | WikiPron, Wiktionary (`it.lex` also from the stress-marked IPA in the kaikki.org extract, `tools/it_kaikki.py`) | CC BY-SA | no | rules only |
 | `uk.lex` | Wiktionary stress marks (kaikki.org extract, `tools/uk_kaikki.py`) + WikiPron | CC BY-SA 4.0 / GFDL | no | stress from endings and word starts |
@@ -353,8 +363,8 @@ that need packages declare them inline, so `uv run` installs them.
 
 ## Licensing
 
-The code is Apache-2.0. The bundled data is Apache-2.0, BSD-compatible or public domain (CC0: the NST
-Danish and Swedish lexicons `da.lex`, `sv-nst.lex`); the CMUdict and NST notices are in `NOTICE`.
+The code is Apache-2.0. The bundled data is Apache-2.0, MIT, BSD-style, CC BY or public domain (CC0); every source and its notice is
+in `NOTICE`, which ships with the wheel. CC BY data asks for attribution: keep `NOTICE` when you redistribute the package.
 
 The German, Italian, Ukrainian, Dutch, Swedish and Portuguese lexicons come
 from Wiktionary. Its share-alike license does not fit an Apache package, so
