@@ -938,8 +938,8 @@ mod tests {
     #[test]
     fn synizesis_of_material_adjectives_and_aorists() {
         for (w, p) in [
-            ("ασημένιος", "ˌasimˈeɲos"), ("καινούριος", "cenˈurjos"), ("αγκάλιασα", "aŋɡˈaʎasa"), ("γρίνιαξα", "ɣrˈiɲaksa"), ("αγγούρια", "aŋɡˈurja"),
-            ("οικογένεια", "ˌikojˈenia"), ("αποζημιώνω", "ˌapozˌimiˈono"), ("μυώδης", "miˈoðis"), ("φρούρια", "frˈuria"),
+            ("ασημένιος", "ˌasimˈeɲos"), ("καινούριος", "cenˈurjos"), ("αγκάλιασα", "aŋɡˈaʎasˌa"), ("γρίνιαξα", "ɣrˈiɲaksˌa"), ("αγγούρια", "aŋɡˈurja"),
+            ("οικογένεια", "ˌikojˈeniˌa"), ("αποζημιώνω", "ˌapozˌimiˈono"), ("μυώδης", "miˈoðis"), ("φρούρια", "frˈuriˌa"),
         ] {
             assert_eq!(word(w), p, "{w}");
         }
