@@ -85,6 +85,105 @@ pub fn is_script_mark(c: char) -> bool {
     unicode_normalization::char::is_combining_mark(c)
 }
 
+/// The longest run of letters that is read as one word: the longest words on record (a Greek dish of Aristophanes, a
+/// Sanskrit compound) have fewer than 200 letters.
+const MAX_WORD: usize = 200;
+/// The longest whole number that is read as one: no language has a word for a larger scale (`num::parse`).
+const MAX_DIGITS: usize = 30;
+
+/// Is `c` a letter of a script that writes no spaces between words? Their engines find the words themselves.
+fn unspaced(c: char) -> bool {
+    matches!(c as u32, 0x0E00..=0x0EFF | 0x1000..=0x109F | 0x1780..=0x17FF | 0x1950..=0x19DF | 0x3040..=0x30FF | 0x31F0..=0x31FF | 0x3400..=0x9FFF | 0xAA60..=0xAA7F | 0xF900..=0xFAFF | 0x20000..=0x3FFFF)
+}
+
+/// Tokens no language can have are cut before anything reads them, so that the time of a text grows with its length:
+/// a run of more than `MAX_WORD` letters gets a space every `MAX_WORD` letters (after a hyphen when there is one, never
+/// before a mark), the digits of a whole number longer than `MAX_DIGITS` are written one by one, as they are read
+/// (after a decimal separator the first `MAX_DIGITS` stay with the number). Nothing is dropped.
+pub fn cap_tokens(text: &str) -> std::borrow::Cow<'_, str> {
+    let digit = |c: char| c.is_ascii_digit() || !c.is_ascii() && crate::native_digit(c).is_some();
+    let word = |c: char| !digit(c) && (is_word_char_or_mark(c) || matches!(c, '\u{200C}' | '\u{200D}')) && !unspaced(c);
+    let joiner = |c: char| matches!(c, '\'' | '’' | '-' | '‐' | '·');
+    let sep = |c: char| matches!(c, '.' | ',' | '\u{202F}' | '\u{00A0}' | '\'');
+    // nothing to do for nearly every text: no run without a space is that long
+    let (mut n, mut longest) = (0usize, 0usize);
+    for c in text.chars() {
+        n = if c == ' ' || c == '\n' || c == '\t' { 0 } else { n + 1 };
+        longest = longest.max(n);
+    }
+    if longest <= MAX_DIGITS {
+        return text.into();
+    }
+    let chars: Vec<char> = text.chars().collect();
+    let mut out = String::with_capacity(text.len() + text.len() / 8);
+    // letters of the word so far; characters of the number so far
+    let (mut run, mut num) = (0usize, 0usize);
+    let mut changed = false;
+    let mut i = 0;
+    while i < chars.len() {
+        let c = chars[i];
+        if digit(c) {
+            run = 0;
+            let e = i + chars[i..].iter().take_while(|&&c| digit(c)).count();
+            let fraction = i > 1 && sep(chars[i - 1]) && num <= MAX_DIGITS + 1 && num > 1;
+            let whole = if fraction { MAX_DIGITS } else { 0 };
+            if e - i > MAX_DIGITS {
+                for (k, &d) in chars[i..e].iter().enumerate() {
+                    if k >= whole.max(1) {
+                        out.push(' ');
+                    }
+                    out.push(d);
+                }
+                changed = true;
+                num = 0;
+            } else {
+                out.extend(&chars[i..e]);
+                num += e - i;
+            }
+            i = e;
+            continue;
+        }
+        if num > 0 && sep(c) && chars.get(i + 1).is_some_and(|&d| digit(d)) {
+            // 1,234,234, ... : a new number after so many groups
+            if num > MAX_WORD {
+                num = 0;
+                changed = true;
+                out.push(' ');
+            } else {
+                num += 1;
+                out.push(c);
+            }
+            i += 1;
+            continue;
+        }
+        num = 0;
+        if word(c) {
+            let whole = i > 0 && (is_script_mark(c) || is_mark(c) || is_indic_virama(chars[i - 1]) || matches!(c, '\u{200C}' | '\u{200D}') || chars[i - 1] == '\u{200D}');
+            if run >= MAX_WORD && !whole || run >= 2 * MAX_WORD {
+                out.push(' ');
+                run = 0;
+                changed = true;
+            }
+            run += 1;
+        } else if run > 0 && joiner(c) {
+            run += 1;
+            if run >= MAX_WORD * 3 / 4 && chars.get(i + 1).is_some_and(|&d| word(d)) {
+                out.push(c);
+                out.push(' ');
+                run = 0;
+                changed = true;
+                i += 1;
+                continue;
+            }
+        } else {
+            run = 0;
+        }
+        out.push(c);
+        i += 1;
+    }
+    if changed { out.into() } else { text.into() }
+}
+
 /// Split text into tokens. Apostrophes and hyphens stay inside words when they
 /// sit between letters (`don't`, `l'uomo`, `Baden-Württemberg`).
 pub fn tokenize(text: &str) -> Vec<Tok> {
@@ -234,6 +333,10 @@ fn spaced_groups(chars: &[char], start: usize, i: usize) -> bool {
     let mut j = i;
     while group(j) {
         j += 4;
+        // longer than any number that has a name
+        if j - start > MAX_DIGITS * 3 / 2 {
+            return false;
+        }
     }
     // another digit group after the last three-digit one breaks the pattern
     if chars.get(j) == Some(&' ') && chars.get(j + 1).is_some_and(|c| c.is_ascii_digit()) {
@@ -503,6 +606,24 @@ pub fn spell_symbols(text: &str, lang: crate::Lang) -> std::borrow::Cow<'_, str>
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn tokens_no_language_has_are_cut() {
+        assert_eq!(cap_tokens("a word, 1,250,000 and 3.14159265358979323846264338327950288"), "a word, 1,250,000 and 3.141592653589793238462643383279 5 0 2 8 8");
+        assert_eq!(cap_tokens(&"7".repeat(30)), "7".repeat(30));
+        assert_eq!(cap_tokens(&"7".repeat(31)), vec!["7"; 31].join(" "));
+        let long = "ab".repeat(1000);
+        let cut = cap_tokens(&long);
+        assert!(cut.split(' ').all(|w| (1..=MAX_WORD).contains(&w.chars().count())));
+        assert_eq!(cut.replace(' ', ""), long);
+        // not before a mark, after a hyphen when there is one, not in a script without spaces
+        assert!(cap_tokens(&"e\u{301}".repeat(1000)).split(' ').all(|w| w.starts_with('e')));
+        assert!(cap_tokens(&"high-speed-".repeat(100)).split(' ').all(|w| w.is_empty() || w.ends_with('-')));
+        let thai = "กรุงเทพ".repeat(200);
+        assert_eq!(cap_tokens(&thai), thai);
+        let groups = format!("1{}", ",234".repeat(500));
+        assert!(cap_tokens(&groups).split(' ').all(|w| w.len() <= MAX_WORD + 8));
+    }
 
     #[test]
     fn marks_and_joiners_stay_in_the_word() {

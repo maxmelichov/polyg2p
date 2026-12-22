@@ -2136,6 +2136,8 @@ pub fn diacritize(tg: &crate::tagger::Tagger, text: &str, d: Dialect) -> String 
     // tagger adds no marks to its bare letters, which are long-vowel letters or vowelless consonants there.
     let is_ar = |c: char| ('\u{0621}'..='\u{064A}').contains(&c) || "پڤچگ".contains(c);
     let mut written = vec![false; plain.len()];
+    // words the tagger has nothing to add to: digits read one by one, and runs of letters no word has
+    let mut settled = vec![false; plain.len()];
     let mut a = 0;
     while a < plain.len() {
         if !is_ar(plain[a]) {
@@ -2171,6 +2173,13 @@ pub fn diacritize(tg: &crate::tagger::Tagger, text: &str, d: Dialect) -> String 
         if marked > 0 && marked * 2 >= cons && !opt("nowritten") {
             written[a..b].fill(true);
         }
+        if b - a > 60 {
+            written[a..b].fill(true);
+            settled[a..b].fill(true);
+        } else if written[a] && b - a <= 7 {
+            let w: String = (a..b).flat_map(|k| std::iter::once(plain[k]).chain(given[k].chars())).collect();
+            settled[a..b].fill(text::is_digit_word(&w));
+        }
         a = b;
     }
     let citation = !plain.contains(&' ');
@@ -2195,8 +2204,12 @@ pub fn diacritize(tg: &crate::tagger::Tagger, text: &str, d: Dialect) -> String 
             }
         }
         let window: String = tag.into_iter().chain(plain[start..end].iter().copied()).collect();
-        let ids = tg.encode(&window);
-        let lg = tg.forward_dialect(&ids, &path);
+        // (a window of nothing else is not run: 50,000 digits are 50,000 words)
+        let lg = if end - start > max / 2 && (start..end).all(|k| settled[k] || !is_ar(plain[k])) {
+            crate::tagger::Logits::default()
+        } else {
+            tg.forward_dialect(&tg.encode(&window), &path)
+        };
         let off = usize::from(tag.is_some());
         let nv = tg.cfg.n_vow;
         for (k, &c) in plain[start..end].iter().enumerate() {

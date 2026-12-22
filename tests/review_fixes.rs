@@ -289,3 +289,11 @@ fn speaker_and_pause_tags_pass_through() {
     let o = g.phonemize("Hola [mundo árbol] y [2020].", polyg2p::Lang::parse("es").unwrap());
     assert!(!o.contains('['), "{o}");
 }
+
+/// Number words written for digits have one stress and do not grow together with a letter before them.
+#[test]
+fn russian_digits_after_a_letter() {
+    assert_eq!(p("ru", "формат А4"), p("ru", "формат А 4"));
+    assert!(p("ru", "3:1").contains("ɐdʲˈin"), "{}", p("ru", "3:1"));
+    assert!(p("ru", "21").starts_with("dvˈaʦːɨtʲ ɐdʲˈin"));
+}

@@ -413,6 +413,11 @@ impl Chinese {
             Some(Item::Latin(_)) => "A".into(),
             _ => "^".into(),
         };
+        // the last character of the clause that starts at each item
+        let mut last: Vec<Option<char>> = vec![None; items.len() + 1];
+        for i in (0..items.len()).rev() {
+            last[i] = if matches!(items[i], Item::Punct(_)) { None } else { last[i + 1].or_else(|| text(items.get(i)).chars().last()) };
+        }
         for i in 0..items.len() {
             let Item::Word(w) = &items[i] else { continue };
             let [c] = w.chars[..] else { continue };
@@ -432,7 +437,7 @@ impl Chinese {
             }
             left.truncate(2);
             left.reverse();
-            let right: Vec<char> = items[i + 1..].iter().take_while(clause).flat_map(|it| text(Some(it)).chars().collect::<Vec<_>>()).collect();
+            let right: Vec<char> = items[i + 1..].iter().take(12).take_while(clause).flat_map(|it| text(Some(it)).chars().collect::<Vec<_>>()).take(12).collect();
             let edge = |s: &[char]| if s.is_empty() { "^".to_string() } else { s.iter().collect() };
             let mut score: Vec<i32> = m.bias.iter().map(|b| b.1).collect();
             let mut near: Vec<char> = right.iter().skip(2).take(10).copied().collect();
@@ -446,7 +451,7 @@ impl Chinese {
                 format!("Q{}", edge(&left)),
                 format!("M{}", edge(&right[..right.len().min(2)])),
                 format!("B{p}|{n}"),
-                format!("Z{}", edge(&right[right.len().saturating_sub(1)..])),
+                format!("Z{}", last[i + 1].unwrap_or('^')),
             ];
             features.extend(near.iter().map(|c| format!("R{c}")));
             for f in features {

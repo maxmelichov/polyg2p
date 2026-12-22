@@ -93,6 +93,13 @@ pub fn write_out(rd: &Reader, text: &str) -> String {
         }
         word.clear();
     };
+    // a run of more letters than any word has is not run through the model: its letters stay as they are
+    let mut run_len = vec![0usize; plain.len()];
+    let mut k = 0;
+    for run in plain.chunk_by(|a, b| tg.letter_cons.contains_key(a) == tg.letter_cons.contains_key(b)) {
+        run_len[k..k + run.len()].fill(run.len());
+        k += run.len();
+    }
     let mut start = 0;
     while start < plain.len() {
         // a window is a sentence, as in training; a longer one ends at a comma, else at a space
@@ -106,8 +113,11 @@ pub fn write_out(rd: &Reader, text: &str) -> String {
                 end = sp + 1;
             }
         }
-        if !plain[start..end].iter().any(|c| tg.letter_cons.contains_key(c)) {
-            out.extend(&orig[start..end]);
+        if !(start..end).any(|k| tg.letter_cons.contains_key(&plain[k]) && run_len[k] <= 60) {
+            for k in start..end {
+                out.push(orig[k]);
+                out.push_str(&given[k]);
+            }
             start = end;
             continue;
         }

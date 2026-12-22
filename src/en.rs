@@ -285,6 +285,10 @@ impl English {
 
     /// `name`: the word is written with a capital (Bowness, Furness), so a 3-letter stem is not split off
     fn oov(&self, lw: &str, name: bool) -> String {
+        // no word has this many letters (a hash, an encoded file): letter names, not hundreds of runs of the model
+        if lw.len() > 100 && lw.chars().filter(char::is_ascii_alphabetic).count() > 100 {
+            return self.spell(lw);
+        }
         // the cache key keeps the two readings of a word apart when only the capital differs
         let key = if name { format!("^{lw}") } else { lw.to_string() };
         if let Some(p) = self.cache.lock().unwrap().get(&key) {

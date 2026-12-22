@@ -193,6 +193,11 @@ fn and(g: &[String], f: Form) -> String {
 }
 
 /// Digits read one by one.
+/// Is `w`, with its marks, a digit as `digits` writes it?
+pub(super) fn is_digit_word(w: &str) -> bool {
+    ONES_M.contains(&w) || ONES_C.contains(&w)
+}
+
 fn digits(s: &str, d: Dialect) -> String {
     let t = if d.colloquial() { &ONES_C } else { &ONES_M };
     s.bytes().filter(u8::is_ascii_digit).map(|b| t[(b - b'0') as usize]).collect::<Vec<_>>().join(" ")

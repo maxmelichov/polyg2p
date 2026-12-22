@@ -924,6 +924,8 @@ impl G2p {
 
     /// Phonemize running text. Bracketed tags (`[laughs]`, `[sighs]`) pass through unchanged.
     pub fn phonemize(&self, text: &str, lang: Lang) -> String {
+        // a token of thousands of letters or digits is read in pieces
+        let text = &*text::cap_tokens(text);
         // canonically equivalent spellings read the same: decomposed input (a + U+0308, й as и + U+0306,
         // kana with a separate voicing mark) is composed first, since the letter rules match composed letters
         if !unicode_normalization::is_nfc(text) {
@@ -1162,6 +1164,7 @@ impl G2p {
         if matches!(lang.base(), Lang::Ru) {
             return Vec::new();
         }
+        let text = &*text::cap_tokens(text);
         if !unicode_normalization::is_nfc(text) {
             use unicode_normalization::UnicodeNormalization;
             return self.phonemize_words(&text.nfc().collect::<String>(), lang);
@@ -1590,7 +1593,8 @@ impl G2p {
                 }
                 Tok::Num(n) => {
                     // look at the next word for context (years, units, currency suffixes)
-                    let next = toks[ti + 1..].iter().find_map(|t| match t {
+                    // (within a few tokens: a list of thousands of numbers has no next word)
+                    let next = toks[ti + 1..].iter().take(40).find_map(|t| match t {
                         Tok::Word(w) => Some(w.as_str()),
                         Tok::Sym(_) | Tok::Punct(_) => Some(""),
                         _ => None,

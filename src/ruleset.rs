@@ -116,7 +116,8 @@ enum El {
     Unit(U, Req),
     /// one member of a class, a unit sequence each, longest first; the second field is the member's place in the
     /// definition
-    Class(Vec<(Vec<U>, usize)>, Req),
+    /// (the third: the first and the last unit of each member, so that a long list is searched without opening every one)
+    Class(Vec<(Vec<U>, usize)>, Req, [Vec<U>; 2]),
     AnyUnit(Req),
     /// {letter} (a letter or a mark on one), {digit}, {space}: for `[text]`
     Kind(char),
@@ -328,7 +329,9 @@ impl Parser {
     fn class_el(&mut self, members: Vec<String>, phon: bool, req: Req) -> El {
         let mut m: Vec<(Vec<U>, usize)> = members.iter().enumerate().map(|(i, s)| (self.lits(s, phon), i)).collect();
         m.sort_by_key(|(v, _)| std::cmp::Reverse(v.len()));
-        El::Class(m, req)
+        let edge = |f: fn(&[U]) -> Option<&U>| m.iter().map(|(v, _)| f(v).copied().unwrap_or(U::MAX)).collect();
+        let edges = [edge(<[U]>::first), edge(<[U]>::last)];
+        El::Class(m, req, edges)
     }
 
     /// Parse one side of a context, or the left side of a rule.
@@ -546,7 +549,7 @@ impl Parser {
             None => vec![],
         };
         // sizes of the classes on the left, for the classes on the right
-        let sizes: Vec<usize> = lhs.iter().filter_map(|e| if let El::Class(m, _) = e { Some(m.len()) } else { None }).collect();
+        let sizes: Vec<usize> = lhs.iter().filter_map(|e| if let El::Class(m, ..) = e { Some(m.len()) } else { None }).collect();
         let mut out = Vec::new();
         if rhs != "0" {
             let cs: Vec<char> = rhs.chars().collect();
@@ -897,7 +900,7 @@ impl Rules {
             for e in &rule.lhs {
                 match e {
                     El::Unit(u, _) => drop(r.known.insert(*u)),
-                    El::Class(m, _) => r.known.extend(m.iter().flat_map(|(v, _)| v)),
+                    El::Class(m, ..) => r.known.extend(m.iter().flat_map(|(v, _)| v)),
                     _ => {}
                 }
             }
@@ -905,7 +908,7 @@ impl Rules {
         for (i, rule) in r.map.iter().enumerate() {
             let firsts: Vec<U> = match &rule.lhs[0] {
                 El::Unit(u, _) => vec![*u],
-                El::Class(m, _) => {
+                El::Class(m, ..) => {
                     let mut f: Vec<U> = m.iter().filter_map(|(v, _)| v.first().copied()).collect();
                     f.sort();
                     f.dedup();
@@ -1412,8 +1415,10 @@ fn walk_on(els: &[El], after: Option<&After>, w: &[Seg], pos: usize, dir: i8, ca
             })?;
             return walk_on(rest, after, w, step(pos, 1), dir, caps);
         }
-        El::Class(m, r) => {
-            for (seq, place) in m {
+        El::Class(m, r, edges) => {
+            let edge = next(pos)?.u;
+            for (k, _) in edges[usize::from(dir < 0)].iter().enumerate().filter(|(_, u)| **u == edge) {
+                let (seq, place) = &m[k];
                 let n = seq.len();
                 let span = if dir > 0 { w.get(pos..pos + n) } else { pos.checked_sub(n).map(|a| &w[a..pos]) };
                 let Some(span) = span else { continue };
@@ -1449,10 +1454,21 @@ fn walk_on(els: &[El], after: Option<&After>, w: &[Seg], pos: usize, dir: i8, ca
     walk_on(rest, after, w, pos, dir, caps)
 }
 
+/// Can `els` match from `pos`, by their first element alone? Most contexts fail there.
+fn may(els: &[El], w: &[Seg], pos: usize, dir: i8) -> bool {
+    let next = if dir > 0 { w.get(pos) } else { pos.checked_sub(1).map(|p| &w[p]) };
+    match els.first() {
+        Some(El::Unit(u, _)) => next.is_some_and(|s| s.u == *u),
+        Some(El::Class(_, _, edges)) => next.is_some_and(|s| edges[usize::from(dir < 0)].contains(&s.u)),
+        Some(El::Bound) => next.is_none(),
+        _ => true,
+    }
+}
+
 /// Does `r` match at `i`? Returns the end of the match.
 fn match_rule(r: &Rule, w: &[Seg], i: usize, caps: &mut Vec<usize>) -> Option<usize> {
     let e = walk(&r.lhs, w, i, 1, caps)?;
-    (r.ctx.is_empty() || r.ctx.iter().any(|(l, rt)| walk(l, w, i, -1, &mut Vec::new()).is_some() && walk(rt, w, e, 1, &mut Vec::new()).is_some())).then_some(e)
+    (r.ctx.is_empty() || r.ctx.iter().any(|(l, rt)| may(l, w, i, -1) && may(rt, w, e, 1) && walk(l, w, i, -1, &mut Vec::new()).is_some() && walk(rt, w, e, 1, &mut Vec::new()).is_some())).then_some(e)
 }
 
 /// Write the right side of `r` for the matched units `m`. The stress of `m` moves to the unit in the same place, or
@@ -1490,6 +1506,10 @@ fn emit(r: &Rule, m: &[Seg], caps: &[usize], out: &mut Vec<Seg>, rules: &Rules) 
 
 /// Apply a rewrite to the whole word; true when it changed something.
 fn apply(r: &Rule, w: &mut Vec<Seg>, rules: &Rules) -> bool {
+    // most rules rewrite a unit the word does not have
+    if let Some(El::Unit(u, _)) = r.lhs.first() && !w.iter().any(|s| s.u == *u) {
+        return false;
+    }
     let mut changed = false;
     let mut caps = Vec::new();
     match r.mode {

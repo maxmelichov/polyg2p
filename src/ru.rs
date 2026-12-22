@@ -1206,7 +1206,11 @@ fn number_repl(num: Num, frac: Option<Num>, frac_len: usize, nxt_w: &str) -> Str
     number_to_words(&num, fem).join(" ")
 }
 
-fn expand_numbers(text: &str) -> String {
+/// Stands before every word that a number is written out in: its stress is known, however many readings the spelling has.
+const FROM_DIGITS: char = '\u{E000}';
+
+/// Numbers written out; with `mark`, each of their words follows a `FROM_DIGITS`.
+fn expand_numbers(text: &str, mark: bool) -> String {
     let t: Vec<char> = text.chars().collect();
     // (\d+)\s*%  ->  digits + " " + процент(а/ов)
     let mut a: Vec<char> = Vec::with_capacity(t.len() + 16);
@@ -1246,7 +1250,8 @@ fn expand_numbers(text: &str) -> String {
         let st = i;
         let mut last = i;
         let mut j = i + 1;
-        while j < t.len() && (py_digit(t[j]).is_some() || t[j] == ' ' || t[j] == '\u{a0}') {
+        // (no number with a name is longer: a long list of numbers is not walked to its end from each of them)
+        while j < t.len() && j < st + 44 && (py_digit(t[j]).is_some() || t[j] == ' ' || t[j] == '\u{a0}') {
             if py_digit(t[j]).is_some() {
                 last = j;
             }
@@ -1282,7 +1287,12 @@ fn expand_numbers(text: &str) -> String {
             k += 1;
         }
         let nxt_w: String = t[ws..k].iter().flat_map(|c| c.to_lowercase()).collect();
-        out.push_str(&number_repl(num, frac, frac_len, &nxt_w));
+        let words = number_repl(num, frac, frac_len, &nxt_w);
+        if mark {
+            out.extend(words.split(' ').flat_map(|w| [" ", FROM_DIGITS.encode_utf8(&mut [0; 4]), w].map(String::from)));
+        } else {
+            out.push_str(&words);
+        }
         i = end;
     }
     out
@@ -1721,7 +1731,7 @@ impl Russian {
                 t = t.replace(*sign, &format!(" {word} "));
             }
         }
-        let t = expand_numbers(&t);
+        let t = expand_numbers(&t, true);
         t.replace('…', ".").replace('\u{301}', "")
     }
 
@@ -1853,6 +1863,7 @@ impl Russian {
                 before.next() == Some('-') && before.next().is_some_and(is_tok_cyr)
             })
             .collect();
+        let from_digits: Vec<bool> = raw.iter().map(|t| norm[..t.as_ptr() as usize - norm.as_ptr() as usize].ends_with(FROM_DIGITS)).collect();
         let words: Vec<String> = raw.into_iter().map(str::to_lowercase).collect();
         let n = words.len();
         let is_p: Vec<bool> = words.iter().map(|w| w.chars().next().is_some_and(is_keep_punct)).collect();
@@ -1906,11 +1917,15 @@ impl Russian {
                 }
             }
         }
+        // (the text around the word, well past what the student reads: a long text is not copied for every word)
+        let sc: Vec<char> = sentence.chars().collect();
         let marked_for = |k: usize| -> String {
-            let sc: Vec<char> = sentence.chars().collect();
+            const AROUND: usize = 2000;
             let a = offsets[k];
             let wl = words[k].chars().count();
-            let mut s: String = sc[..a].iter().collect();
+            let from = if a > AROUND { (a - AROUND..a).find(|&i| sc[i] == ' ').map_or(a, |i| i + 1) } else { 0 };
+            let sc = &sc[..(a + wl + AROUND).min(sc.len())];
+            let mut s: String = sc[from..a].iter().collect();
             s.push_str("<w>");
             s.push_str(&words[k]);
             s.push_str("</w>");
@@ -1950,8 +1965,12 @@ impl Russian {
             let prv = prev_w[i].map(|k| words[k].as_str());
             let marked = || marked_for(i);
             // Python builds the <w> sentence only for tokens that are (ё-)homographs themselves
-            let marked_opt: Option<&dyn Fn() -> String> = if self.hom.has(tok) || self.yo_hom.has(tok) { Some(&marked) } else { None };
+            let marked_opt: Option<&dyn Fn() -> String> = if !from_digits[i] && (self.hom.has(tok) || self.yo_hom.has(tok)) { Some(&marked) } else { None };
             let (mut acc, mut tier) = self.stress_word(tok, i, nxt, prv, yo.get(&i).copied(), models, marked_opt);
+            // the numeral 1, not the god Odin that the lexicon lists beside it
+            if from_digits[i] && tok == "один" {
+                (acc, tier) = (insert_plus(tok, vowel_offsets(tok)[1]), "dict");
+            }
             if tier == "ood" {
                 let vs = vowel_offsets(tok);
                 acc = match self.suffix_stress(tok) {
@@ -2273,12 +2292,12 @@ mod tests {
 
     #[test]
     fn numbers() {
-        assert_eq!(expand_numbers("9 мая"), "девятое мая");
-        assert_eq!(expand_numbers("2000 году"), "двухтысячном году");
-        assert_eq!(expand_numbers("21 книга"), "двадцать один книга"); // no gender guess from the next word
-        assert_eq!(expand_numbers("1 000 000"), "один миллион");
-        assert_eq!(expand_numbers("5%"), "пять процентов");
-        assert_eq!(expand_numbers("1,25"), "одна целая двадцать пять сотых");
+        assert_eq!(expand_numbers("9 мая", false), "девятое мая");
+        assert_eq!(expand_numbers("2000 году", false), "двухтысячном году");
+        assert_eq!(expand_numbers("21 книга", false), "двадцать один книга"); // no gender guess from the next word
+        assert_eq!(expand_numbers("1 000 000", false), "один миллион");
+        assert_eq!(expand_numbers("5%", false), "пять процентов");
+        assert_eq!(expand_numbers("1,25", false), "одна целая двадцать пять сотых");
     }
 
     #[test]
