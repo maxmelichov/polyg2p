@@ -23,3 +23,6 @@ espeak-ng has no voice for the language.
 
 * Pitch accent is not written.
 * Numbers are not read: no source for the compound numerals was found.
+
+Changed 2026-12-22 after the test score: stress is written: a long last vowel, else the vowel before the last. This fits all 234 dev words
+of the Wiktionary list. Segments are unchanged, so the scores above stand.

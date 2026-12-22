@@ -1,6 +1,6 @@
 // Afar (Qafar af; Ethiopia, Eritrea, Djibouti), Latin orthography (Qafar Feera).
 // Source: Wikipedia "Afar language" (consonant table, orthography).
-// Not in the spelling: the pitch accent. The narrow quality of the short vowels [ʌ ɪ ʊ ɛ ɔ] is not written.
+// The pitch accent is not in the spelling; it is written as stress by a rule of thumb, see [stress]. The narrow quality of the short vowels [ʌ ɪ ʊ ɛ ɔ] is not written.
 name = Afar
 alias = aar aa-et aa-dj
 script = Latn
@@ -67,7 +67,9 @@ xx > ɖː
 yy > jː
 
 [stress]
-none
+// the accented vowel: the last one, in words on -u (masculine nouns) the one before; from the dev part of the Wiktionary list (81%)
+-2 / _{*}*u#
+final
 
 [num]
 %spellout

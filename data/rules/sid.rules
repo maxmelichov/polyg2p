@@ -1,12 +1,13 @@
 // Sidaama (Sidaamu afoo, Ethiopia), Latin orthography of 1993.
 // The letter values were written first and then checked against Wikipedia "Sidama language" (consonants, vowels); no grammar was opened.
-// Not in the spelling: the pitch accent. Numbers are left out: no checked source for the compounds.
+// The accent is not in the spelling; it is regular and written as stress, see [stress]. Numbers are left out: no checked source for the compounds.
 name = Sidaama
 alias = sidamo sid-et
 script = Latn
 gold = sid_latn_broad
 
 [classes]
+LV = aː eː iː oː uː
 V = a e i o u
 C = b c d f g h j k l m n p q r s t v w x y z
 
@@ -84,7 +85,9 @@ yy > jː
 zz > zː
 
 [stress]
-none
+// a long last vowel, else the one before the last: all 234 words of the dev part of the Wiktionary list
+-1 {LV} / _#
+penult
 
 [letters]
 a = ei
