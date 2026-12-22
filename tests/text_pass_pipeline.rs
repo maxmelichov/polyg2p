@@ -148,5 +148,5 @@ fn p9_cli_bad_utf8_and_unknown_language() {
     assert_eq!(String::from_utf8_lossy(&o.stdout).lines().count(), 2);
     let o = Command::new(bin).arg("xx").stdin(Stdio::null()).output().unwrap();
     assert_eq!(o.status.code(), Some(2));
-    assert!(String::from_utf8_lossy(&o.stderr).contains("not implemented"));
+    assert!(String::from_utf8_lossy(&o.stderr).contains("usage"));
 }
