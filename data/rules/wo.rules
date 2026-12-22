@@ -1,5 +1,6 @@
 // Wolof (Senegal), Latin orthography of the CLAD decrees.
-// Sources: Torrence, The Clause Structure of Wolof (2013), ch. 1, and Wikipedia "Wolof language" (phonology, numerals).
+// Source: Wikipedia "Wolof language" (phonology, numerals).
+// (It cites Torrence, The Clause Structure of Wolof (2013), ch. 1, not consulted here.)
 // Final b j g are voiceless in speech; they are written as spelled. à is the long a of closed syllables (jàmm, làkk).
 name = Wolof
 alias = wol wo-sn

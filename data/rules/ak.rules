@@ -1,5 +1,6 @@
 // Akan (Asante and Akuapem Twi, Ghana), unified orthography of 1978.
-// Sources: Dolphyne, The Akan (Twi-Fante) Language (1988), and Wikipedia "Akan language" (consonants, orthography).
+// Source: Wikipedia "Akan language" (consonants, orthography).
+// (It cites Dolphyne, The Akan (Twi-Fante) Language (1988), not consulted here.)
 // Numbers: the table of omniglot.com (Twi); the words for the decimal point and minus from the Unicode CLDR (common/rbnf/ak.xml,
 // Unicode licence); ne "and" between the parts and mpem / ɔpepem as in the FLORES-200 sentences.
 // Not in the spelling: tone, and the tongue-root set of e o (e is [e ɪ], o is [o ʊ]); e o are written.

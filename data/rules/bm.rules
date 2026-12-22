@@ -1,5 +1,6 @@
 // Bambara (Bamanankan, Mali), official orthography.
-// Sources: Dumestre, Grammaire fondamentale du bambara (2003), and Wikipedia "Bambara language" (phonology).
+// Source: Wikipedia "Bambara language" (phonology).
+// (It cites Dumestre, Grammaire fondamentale du bambara (2003), not consulted here.)
 // Not in the spelling: tone. A vowel before n at the end of a syllable is nasal, the n itself is silent.
 name = Bambara
 alias = bam bm-ml

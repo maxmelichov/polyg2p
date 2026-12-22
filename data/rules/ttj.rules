@@ -1,5 +1,6 @@
 // Tooro (Rutooro, Uganda), standard orthography, shared with Nyoro.
-// Sources: Rubongoya, A Modern Runyoro-Rutooro Grammar (1999), and Wikipedia "Tooro language" (phonology).
+// Source: Wikipedia "Tooro language" (phonology).
+// (It cites Rubongoya, A Modern Runyoro-Rutooro Grammar (1999), not consulted here.)
 // The high tone of a word said alone falls on the penult and is written ˈ. It lengthens the vowel before a nasal + consonant
 // (omugˈoːŋɡo), but not after a consonant + glide (omwˈenda), and the first vowel of a two-syllable word that begins with it.
 name = Tooro

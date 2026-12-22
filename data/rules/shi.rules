@@ -1,5 +1,6 @@
 // Tashelhit (Tashlhiyt, southern Morocco), Latin Berber orthography. Text in Tifinagh is read by the file zgh/tzm.
-// Sources: Ridouane, "Tashlhiyt Berber", Journal of the IPA 44 (2014), and Wikipedia "Shilha language" (spelling).
+// Source: Wikipedia "Shilha language" (spelling).
+// (It cites Ridouane, "Tashlhiyt Berber", Journal of the IPA 44 (2014), not consulted here.)
 // No schwa is written: Tashelhit has words without any vowel (tftktstt). Stress is not marked, it is not distinctive.
 name = Tashelhit
 alias = tashelhit shilha shi-ma

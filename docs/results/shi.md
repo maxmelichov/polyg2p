@@ -19,4 +19,5 @@ espeak-ng has no voice for the language.
 
 * `r l` next to an emphatic are often emphatic too (`aḍar` [adˤarˤ]); this is not written.
 * Moroccan text in Arabic script is not covered; Tifinagh is read by `tzm`.
-* Number words come from Wiktionary's numeral entries and the grammars, not checked by a native speaker.
+* The simple number words come from Wiktionary and Wikipedia; how they are joined in compounds was written without a grammar at
+  hand and needs a native speaker's check.

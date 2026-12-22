@@ -23,4 +23,5 @@ no ejectives). With those folded for both, a sample of 1,497 dev words gives esp
 
 * `e o` stand for three vowels each (`ɪ e ɛ`, `ʊ o ɔ`); one value is written, as in the dictionary.
 * English names inside a sentence are read with the letters of the language.
-* Number words follow the grammars, not checked by a native speaker.
+* The simple number words come from Wiktionary and Wikipedia; how they are joined in compounds was written without a grammar at
+  hand and needs a native speaker's check.

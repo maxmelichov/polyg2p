@@ -1,5 +1,7 @@
 // Mauritian Creole (Kreol Morisien), spelling of 2011 (Lortograf Kreol Morisien).
-// Sources: Baker, Kreol: a description of Mauritian Creole (1972), and Wikipedia "Mauritian Creole". Numbers: omniglot.com.
+// Source: Wikipedia "Mauritian Creole".
+// (It cites Baker, Kreol: a description of Mauritian Creole (1972), not consulted here.)
+// Numbers: omniglot.com.
 // r is ʁ before a vowel; after a vowel it is not said and the vowel is long.
 name = Mauritian Creole
 alias = mfe-mu

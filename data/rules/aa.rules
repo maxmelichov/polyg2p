@@ -1,5 +1,6 @@
 // Afar (Qafar af; Ethiopia, Eritrea, Djibouti), Latin orthography (Qafar Feera).
-// Sources: Bliese, A Generative Grammar of Afar (1981), and Wikipedia "Afar language" (consonant table, orthography).
+// Source: Wikipedia "Afar language" (consonant table, orthography).
+// (It cites Bliese, A Generative Grammar of Afar (1981), not consulted here.)
 // Not in the spelling: the pitch accent. The narrow quality of the short vowels [ʌ ɪ ʊ ɛ ɔ] is not written.
 name = Afar
 alias = aar aa-et aa-dj

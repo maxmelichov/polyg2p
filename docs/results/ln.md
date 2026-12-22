@@ -19,4 +19,5 @@ espeak-ng has no voice for the language.
 
 * Tone.
 * French words and names inside a sentence are read with Lingala letters.
-* Number words follow the grammars, not checked by a native speaker.
+* The simple number words come from Wiktionary and Wikipedia; how they are joined in compounds was written without a grammar at
+  hand and needs a native speaker's check.

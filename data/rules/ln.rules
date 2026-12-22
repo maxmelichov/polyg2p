@@ -1,5 +1,6 @@
 // Lingala (Kinshasa and Brazzaville), standard orthography of 1976 (ɛ ɔ, tone marks) and the popular one without them.
-// Sources: Meeuwis, A Grammatical Overview of Lingala (2020), and Wikipedia "Lingala" (phonology, writing system).
+// Source: Wikipedia "Lingala" (phonology, writing system).
+// (It cites Meeuwis, A Grammatical Overview of Lingala (2020), not consulted here.)
 // A written tone mark is read (˥ high, ˥˩ falling, ˩˥ rising); an unmarked vowel gets no tone letter. e and o typed for ɛ and ɔ
 // stay e o, as in the speech of Kinshasa.
 name = Lingala

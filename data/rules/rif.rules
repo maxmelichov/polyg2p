@@ -1,5 +1,6 @@
 // Tarifit (Riffian), Nador area (Iqelɛiyen), Latin Berber orthography.
-// Sources: Mourigh and Kossmann, An Introduction to Tarifiyt Berber (2019), and Wikipedia "Tarifit" (vocalised r, spirants).
+// Source: Wikipedia "Tarifit" (vocalised r, spirants).
+// (It cites Mourigh and Kossmann, An Introduction to Tarifiyt Berber (2019), not consulted here.)
 // b d t ḍ are spirants unless long or after a nasal; r after a vowel is not a consonant but colours the vowel.
 // Not in the spelling: emphasis spreading over the word; it is written on the emphatic letter only.
 name = Tarifit

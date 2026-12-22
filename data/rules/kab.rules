@@ -1,5 +1,6 @@
 // Kabyle (Taqbaylit, Algeria), Latin orthography (Mammeri, 1967, INALCO).
-// Sources: Naït-Zerrad, Grammaire du berbère contemporain (kabyle) (1995), and Wikipedia "Kabyle language" (phonology).
+// Source: Wikipedia "Kabyle language" (phonology).
+// (It cites Naït-Zerrad, Grammaire du berbère contemporain (kabyle) (1995), not consulted here.)
 // Written broadly: the spirant b d t k g [β ð θ ç ʝ] of most dialects is not in the spelling and not written. Stress is not marked.
 name = Kabyle
 alias = kab-dz taqbaylit

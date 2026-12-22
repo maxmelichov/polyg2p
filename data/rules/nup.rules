@@ -1,5 +1,5 @@
 // Nupe (Nigeria), tone-marked orthography.
-// Sources: Smith, "Aspects of the Phonology of Nupe" (1967), and the Nupe letter table of Wikipedia "Nupe language".
+// Source: the Nupe letter table of Wikipedia "Nupe language".
 // Tone letters follow the vowel: ˥ high, ˩ low, ˧ no mark. Text typed without marks is read with mid tones: nothing is guessed.
 // Numbers are left out: no checked source.
 name = Nupe

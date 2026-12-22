@@ -18,4 +18,5 @@ espeak-ng has no voice for the language.
 ## Known gaps
 
 * Pitch accent; the breathy final vowels of verbs ([aˈbeʰ]).
-* Number words come from Wiktionary's numeral entries and the grammars, not checked by a native speaker.
+* The simple number words come from Wiktionary and Wikipedia; how they are joined in compounds was written without a grammar at
+  hand and needs a native speaker's check.

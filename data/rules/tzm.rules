@@ -1,5 +1,5 @@
 // Central Atlas Tamazight and Standard Moroccan Amazigh, Tifinagh (IRCAM).
-// Sources: Boukous, Phonologie de l'amazighe (2009), and Wikipedia "Neo-Tifinagh", "Central Atlas Tamazight" (letters, numerals).
+// Source: Wikipedia "Neo-Tifinagh", "Central Atlas Tamazight" (letters, numerals).
 // Written broadly: the spirant ⴱ ⴷ ⵜ ⴽ ⴳ and the schwas of Central Atlas speech are not in the spelling. Double letters are long.
 name = Tamazight
 alias = zgh tzm-ma zgh-ma ber

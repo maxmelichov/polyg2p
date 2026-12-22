@@ -1,5 +1,5 @@
 // Blin (Eritrea), Latin orthography of 1997.
-// Sources: Fallon, Blin orthography: a history and an assessment (2006), and Wikipedia "Blin language" (letter table).
+// Source: Wikipedia "Bilen language" (letter table).
 name = Blin
 alias = bilen byn-er
 script = Latn

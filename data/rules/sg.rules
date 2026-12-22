@@ -1,5 +1,6 @@
 // Sango (Central African Republic), official orthography of 1984.
-// Sources: Samarin, A Grammar of Sango (1967), and the orthography decree as described in Wikipedia "Sango language".
+// Source: the orthography decree as described in Wikipedia "Sango language".
+// (It cites Samarin, A Grammar of Sango (1967), not consulted here.)
 // Tone is in the spelling: no mark ˩ low, diaeresis ˧ mid, circumflex ˥ high. e and o stand for [e ɛ], [o ɔ]; ɛ ɔ are written.
 name = Sango
 alias = sag sg-cf

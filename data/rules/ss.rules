@@ -1,5 +1,6 @@
 // Swati (siSwati), standard orthography.
-// Sources: Ziervogel & Mabuza, A Grammar of the Swati Language (1976), and Wikipedia "Swazi language" (orthography table).
+// Source: Wikipedia "Swazi language" (orthography table).
+// (It cites Ziervogel & Mabuza, A Grammar of the Swati Language (1976), not consulted here.)
 // Not in the spelling: tone and breathy voice (all voiced obstruents are depressors). e and o are written ɛ ɔ.
 name = Swati
 alias = ssw ss-za ss-sz swazi

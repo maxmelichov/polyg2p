@@ -22,4 +22,5 @@ espeak-ng has no voice.
 * `e o` stand for three vowels each; one value is written.
 * `v` in loans is often said as `f`; it stays `v`.
 * English names inside a sentence are read with the letters of the language.
-* Number words follow the grammars, not checked by a native speaker.
+* The simple number words come from Wiktionary and Wikipedia; how they are joined in compounds was written without a grammar at
+  hand and needs a native speaker's check.

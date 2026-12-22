@@ -20,4 +20,5 @@ espeak-ng has no voice for the language.
 
 * French words are read with Wolof letters unless they are respelled.
 * Final `b j g` are written voiced; speech devoices them.
-* Number words follow the grammars, not checked by a native speaker.
+* The simple number words come from Wiktionary and Wikipedia; how they are joined in compounds was written without a grammar at
+  hand and needs a native speaker's check.

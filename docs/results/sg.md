@@ -19,4 +19,5 @@ espeak-ng has no voice for the language.
 
 * `e o` stand for two vowels each; half of the errors are `e` for `ɛ`, `o` for `ɔ`.
 * Text typed without the tone marks is read low throughout.
-* Number words come from Wiktionary's numeral entries and the grammars, not checked by a native speaker.
+* The simple number words come from Wiktionary and Wikipedia; how they are joined in compounds was written without a grammar at
+  hand and needs a native speaker's check.

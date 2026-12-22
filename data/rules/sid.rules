@@ -1,5 +1,6 @@
 // Sidaama (Sidaamu afoo, Ethiopia), Latin orthography of 1993.
-// Sources: Kawachi, A Grammar of Sidaama (2007), and the letter table of Wikipedia "Sidamo language".
+// Source: the letter table of Wikipedia "Sidama language".
+// (It cites Kawachi, A Grammar of Sidaama (2007), not consulted here.)
 // Not in the spelling: the pitch accent. Numbers are left out: no checked source for the compounds.
 name = Sidaama
 alias = sidamo sid-et

@@ -21,4 +21,4 @@ espeak-ng has no voice for the language.
 
 * Tone. An Ewe voice trained on this output has to learn tone from the audio.
 * The southern `tsi dzi si zi` [tʃi dʒi ʃi ʒi] is not written.
-* Number words follow the grammars, not checked by a native speaker.
+* Number words follow the Unicode CLDR rules, not checked by a native speaker.

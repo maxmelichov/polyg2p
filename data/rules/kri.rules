@@ -1,5 +1,7 @@
 // Krio (Sierra Leone), standard orthography of 1984.
-// Sources: Fyle and Jones, A Krio-English Dictionary (1980), and Wikipedia "Krio language". Numbers: omniglot.com.
+// Source: Wikipedia "Krio language".
+// (It cites Fyle and Jones, A Krio-English Dictionary (1980), not consulted here.)
+// Numbers: omniglot.com.
 // Not in the spelling: tone.
 name = Krio
 alias = kri-sl

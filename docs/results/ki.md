@@ -21,4 +21,5 @@ espeak-ng has no voice for the language.
 * Text typed without the tildes (`Gikuyu`) is read with `i u`.
 * `c` is `ʃ` or `tʃ` for some speakers.
 * The word for zero (`kĩbũgũ`) is uncertain.
-* Number words follow the grammars, not checked by a native speaker.
+* The simple number words come from Wiktionary and Wikipedia; how they are joined in compounds was written without a grammar at
+  hand and needs a native speaker's check.
