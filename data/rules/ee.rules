@@ -5,8 +5,10 @@
 name = Ewe
 alias = ewe ee-gh ee-tg
 script = Latn
+gold = wikt_ee
 decimal = kple kakɛ
 minus = ɖe eme
+range = vaseɖe
 thousands = ,
 unit_first = yes
 

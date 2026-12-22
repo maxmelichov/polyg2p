@@ -1,0 +1,164 @@
+// Tooro (Rutooro, Uganda), standard orthography, shared with Nyoro.
+// Sources: Rubongoya, A Modern Runyoro-Rutooro Grammar (1999), and Wikipedia "Tooro language" (phonology).
+// The high tone of a word said alone falls on the penult and is written ˈ. It lengthens the vowel before a nasal + consonant
+// (omugˈoːŋɡo), but not after a consonant + glide (omwˈenda), and the first vowel of a two-syllable word that begins with it.
+name = Tooro
+alias = rutooro ttj-ug
+script = Latn
+gold = wikt_ttj
+decimal = akatonyezi
+minus = ihaho
+thousands = ,
+unit_first = yes
+range = kuhika
+
+[classes]
+V = a e i o u
+W = aː eː iː oː uː
+C = b c d f g h j k l m n p q r s t v w x y z
+P = b β c d f ɡ h j k l m n ɲ ŋ p r ɾ s t v z t͡ʃ d͡ʒ
+
+[pre]
+[’ʼ‘`] > '
+ng' > ŋ
+// kw' and like elisions
+' > 0
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+b > β
+bb > b
+b > b / m_ | _b | b_
+c > t͡ʃ
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+gy > d͡ʒ
+h > h
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+n > ŋ / _[kg]
+ny > ɲ
+ŋ > ŋ
+p > p
+q > k
+r > ɾ
+rr > r
+s > s
+sh > ʃ
+t > t
+v > v
+w > w
+x > ks
+y > j
+z > z
+
+[post]
+m > m̩ / #_{P}
+n > n̩ / #_{P}
+ŋ > ŋ̩ / #_[kɡ]
+
+[stress]
+mono = no
+penult
+
+[final]
+ˈ{V} > ˈ{W} / #_(m|n|ŋ|ɲ){P} | {P}_(m|n|ŋ|ɲ){P}
+ˈ{V} > ˈ{W} / #_{P}{V}# | #_{P}(w|j){V}# | {P}(w|j)_{P}{V}#
+
+[num]
+%spellout
+0: zero
+1: emu
+2: ibiri
+3: isatu
+4: ina
+5: itaano
+6: mukaaga
+7: musanju
+8: munaana
+9: mwenda
+10: ikumi[ na >>]
+20: makumi abiri[ na >>]
+30: makumi asatu[ na >>]
+40: makumi ana[ na >>]
+50: makumi ataano[ na >>]
+60: nkaaga[ na >>]
+70: nsanju[ na >>]
+80: kinaana[ na >>]
+90: kyenda[ na >>]
+100: kikumi[ na >>]
+200: bikumi bibiri[ na >>]
+300: bikumi bisatu[ na >>]
+400: bikumi bina[ na >>]
+500: bikumi bitaano[ na >>]
+600: rukaaga[ na >>]
+700: rusanju[ na >>]
+800: runaana[ na >>]
+900: rwenda[ na >>]
+1000: rukumi[ na >>]
+2000: enkumi <<[ na >>]
+1000000: milioni emu[ na >>]
+2000000: milioni <<[ na >>]
+
+[symbols]
+% = ha kikumi
+$ = doora
+€ = yuro
+£ = paundi
+& = na
++ = na
+° = diguri
+= = nikyo
+
+[abbrev]
+dr = dokita
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt
+
+[units]
+km = kiromita
+m = mita
+cm = sentimita
+mm = mirimita
+kg = kiro
+km/h = kiromita omu saaha

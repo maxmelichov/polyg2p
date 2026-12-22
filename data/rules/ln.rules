@@ -5,9 +5,11 @@
 name = Lingala
 alias = lin ln-cd ln-cg
 script = Latn
+gold = wikt_ln
 status = indicative
 decimal = virgile
 minus = kolongola
+range = kino na
 thousands = .
 unit_first = yes
 

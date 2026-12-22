@@ -5,9 +5,11 @@
 name = Luganda
 alias = lug lg-ug ganda
 script = Latn
+gold = wikt_lg
 status = indicative
 decimal = akatonnyeze
 minus = ggyako
+range = okutuuka ku
 thousands = ,
 unit_first = yes
 

@@ -6,6 +6,7 @@ alias = ven ve-za tshivenda
 script = Latn
 decimal = phoindi
 minus = ṱusa
+range = u ya kha
 thousands = ,
 unit_first = yes
 

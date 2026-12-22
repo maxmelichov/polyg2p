@@ -5,6 +5,7 @@
 name = Somali
 alias = som so-so
 script = Latn
+gold = wikt_so
 decimal = dhibic
 minus = kalagoo
 thousands = ,

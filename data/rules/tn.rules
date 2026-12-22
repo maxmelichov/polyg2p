@@ -6,6 +6,7 @@ alias = tsn tn-za tn-bw
 script = Latn
 decimal = ntlha
 minus = tlosa
+range = go ya go
 thousands = ,
 unit_first = yes
 

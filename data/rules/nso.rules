@@ -6,6 +6,7 @@ alias = nso-za sepedi
 script = Latn
 decimal = ntlha
 minus = ntšha
+range = go ya go
 thousands = ,
 unit_first = yes
 

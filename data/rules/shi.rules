@@ -1,0 +1,180 @@
+// Tashelhit (Tashlhiyt, southern Morocco), Latin Berber orthography. Text in Tifinagh is read by the file zgh/tzm.
+// Sources: Ridouane, "Tashlhiyt Berber", Journal of the IPA 44 (2014), and Wikipedia "Shilha language" (spelling).
+// No schwa is written: Tashelhit has words without any vowel (tftktstt). Stress is not marked, it is not distinctive.
+name = Tashelhit
+alias = tashelhit shilha shi-ma
+script = Latn
+gold = shi_latn_broad
+decimal = tifrit
+minus = nnaqs
+
+[classes]
+V = a e i u
+
+[pre]
+ε > ɛ
+γ > ɣ
+
+[map]
+a > a
+e > ə
+i > i
+o > o
+u > u
+b > b
+c > ʃ
+č > t͡ʃ
+d > d
+ḍ > dˤ
+f > f
+g > ɡ
+gʷ > ɡʷ
+ǧ > d͡ʒ
+ɣ > ɣ
+h > h
+ḥ > ħ
+j > ʒ
+k > k
+kʷ > kʷ
+l > l
+ḷ > lˤ
+m > m
+n > n
+p > p
+q > q
+qʷ > qʷ
+r > r
+ṛ > rˤ
+s > s
+ṣ > sˤ
+t > t
+ṭ > tˤ
+v > v
+w > w
+x > χ
+xʷ > χʷ
+ɣʷ > ɣʷ
+y > j
+z > z
+ẓ > zˤ
+ɛ > ʕ
+ʷ > ʷ
+bb > bː
+cc > ʃː
+dd > dː
+ḍḍ > dˤː
+ff > fː
+gg > ɡː
+ɣɣ > ɣː
+hh > hː
+ḥḥ > ħː
+jj > ʒː
+kk > kː
+ll > lː
+ḷḷ > lˤː
+mm > mː
+nn > nː
+qq > qː
+rr > rː
+ṛṛ > rˤː
+ss > sː
+ṣṣ > sˤː
+tt > tː
+ṭṭ > tˤː
+ww > wː
+xx > χː
+yy > jː
+zz > zː
+ẓẓ > zˤː
+ɛɛ > ʕː
+
+ggʷ > ɡʷː
+kkʷ > kʷː
+qqʷ > qʷː
+xxʷ > χʷː
+// a long ḍ is ṭṭ
+ḍḍ > tˤː
+
+[stress]
+none
+
+[num]
+%spellout
+0: ṣifr
+1: yan
+2: sin
+3: kraḍ
+4: kkuẓ
+5: smmus
+6: sḍis
+7: sa
+8: tam
+9: tẓa
+10: mraw
+11: >> d mraw
+20: ɛcrin[ d >>]
+30: ɛcrin d mraw
+31: ɛcrin d >%spellout> d mraw
+40/20: <%spellout< idaw ɛcrin[ d >>]
+100: timiḍi[ d >>]
+200: <%f< tmaḍ[ d >>]
+1000: ifḍ[ d >>]
+2000: << ifḍn[ d >>]
+1000000: amlyun[ d >>]
+2000000: << imlyunn[ d >>]
+%f
+1: yat
+2: snat
+3: kraṭṭ
+4: kkuẓt
+5: smmust
+6: sḍist
+7: sat
+8: tamt
+9: tẓat
+
+[symbols]
+% = ɣ timiḍi
+$ = dular
+€ = uru
+£ = liṛa
+& = d
++ = d
+° = ddaraja
+= = iga
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = d͡ʒe
+h = aʃ
+i = i
+j = d͡ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd
+
+[units]
+km = kilumitr
+m = mitr
+cm = santimitr
+mm = milimitr
+kg = kilu
+km/h = kilumitr ɣ tasragt

@@ -6,6 +6,7 @@ alias = sot st-za st-ls
 script = Latn
 decimal = ntlha
 minus = ho tlosa
+range = ho isa ho
 thousands = ,
 unit_first = yes
 

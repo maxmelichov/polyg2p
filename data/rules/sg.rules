@@ -1,0 +1,147 @@
+// Sango (Central African Republic), official orthography of 1984.
+// Sources: Samarin, A Grammar of Sango (1967), and the orthography decree as described in Wikipedia "Sango language".
+// Tone is in the spelling: no mark ˩ low, diaeresis ˧ mid, circumflex ˥ high. e and o stand for [e ɛ], [o ɔ]; ɛ ɔ are written.
+name = Sango
+alias = sag sg-cf
+script = Latn
+gold = wikt_sg
+status = indicative
+decimal = virgile
+minus = zï
+
+[classes]
+V = a e i o u
+Q = a˥ a˧ a˩ e˥ e˧ e˩ i˥ i˧ i˩ o˥ o˧ o˩ u˥ u˧ u˩
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[pre]
+â > a1
+ê > e1
+î > i1
+ô > o1
+û > u1
+ä > a2
+ë > e2
+ï > i2
+ö > o2
+ü > u2
+à > a
+é > e
+è > e
+0 > 3 / {V}_~[12]
+// a nasal at the end of a syllable: nasal vowel
+n > ̃ / {V}[123]_# | {V}[123]_~(d|z|g|y|{V}){C}
+
+1̃ > ̃1
+2̃ > ̃2
+3̃ > ̃3
+
+[map]
+ã > ã
+ẽ > ɛ̃
+ĩ > ĩ
+õ > ɔ̃
+ũ > ũ
+1 > ˥
+2 > ˧
+3 > ˩
+a > a
+e > ɛ
+i > i
+o > ɔ
+u > u
+b > b
+c > k
+d > d
+f > f
+g > ɡ
+gb > ɡ͡b
+h > h
+j > ʒ
+k > k
+kp > k͡p
+l > l
+m > m
+n > n
+ng > ŋɡ
+ngb > ŋɡ͡b
+nd > nd
+nz > nz
+ny > ɲ
+p > p
+q > k
+r > r
+s > s
+t > t
+v > v
+w > w
+x > ks
+y > j
+z > z
+
+[stress]
+none
+
+[num]
+%spellout
+0: sioni
+1: ôko
+2: ûse
+3: otâ
+4: osiö
+5: okü
+6: omenë
+7: mbâsâmbâlâ
+8: miombe
+9: gümbâyä
+10: balë ôko[ na >>]
+20: balë <<[ na >>]
+100: ngbangbo ôko[ na >>]
+200: ngbangbo <<[ na >>]
+1000: sâki ôko[ na >>]
+2000: sâki <<[ na >>]
+1000000: kûtu ôko[ na >>]
+2000000: kûtu <<[ na >>]
+
+[symbols]
+% = na ndö ngbangbo
+$ = dolära
+€ = ëro
+£ = lîvre
+& = na
++ = na
+° = degere
+= = ayeke
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = d͡ʒe
+h = aʃ
+i = i
+j = d͡ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd
+
+[units]
+km = kilomêtere
+m = mêtere
+kg = kilo

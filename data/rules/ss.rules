@@ -6,6 +6,7 @@ alias = ssw ss-za ss-sz swazi
 script = Latn
 decimal = liphuzu
 minus = susa
+range = kuya ku
 thousands = ,
 unit_first = yes
 

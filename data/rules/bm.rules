@@ -1,0 +1,157 @@
+// Bambara (Bamanankan, Mali), official orthography.
+// Sources: Dumestre, Grammaire fondamentale du bambara (2003), and Wikipedia "Bambara language" (phonology).
+// Not in the spelling: tone. A vowel before n at the end of a syllable is nasal, the n itself is silent.
+name = Bambara
+alias = bam bm-ml
+script = Latn
+gold = wikt_bm
+status = indicative
+decimal = tomi
+minus = dɔgɔya
+
+[classes]
+V = a e ɛ i o ɔ u
+T = ã ẽ ɛ̃ ĩ õ ɔ̃ ũ
+TT = ãː ẽː ɛ̃ː ĩː õː ɔ̃ː ũː
+C = b c d f g h j k l m n ɲ ŋ p r s t v w y z
+
+[pre]
+ε > ɛ
+è > ɛ
+ò > ɔ
+[àá] > a
+é > e
+[ìí] > i
+ó > o
+[ùú] > u
+// French-based spelling of the vowel u
+ny > ɲ
+
+[map]
+a > a
+e > e
+ɛ > ɛ
+i > i
+o > o
+ɔ > ɔ
+u > u
+aa > aː
+ee > eː
+ɛɛ > ɛː
+ii > iː
+oo > oː
+ɔɔ > ɔː
+uu > uː
+an > ã / _# | _~(y|w){C}
+en > ẽ / _# | _~(y|w){C}
+ɛn > ɛ̃ / _# | _~(y|w){C}
+in > ĩ / _# | _~(y|w){C}
+on > õ / _# | _~(y|w){C}
+ɔn > ɔ̃ / _# | _~(y|w){C}
+un > ũ / _# | _~(y|w){C}
+b > b
+c > t͡ʃ
+d > d
+f > f
+g > ɡ
+gb > ɡ͡b
+h > h
+j > d͡ʒ
+k > k
+kh > x
+l > l
+m > m
+n > n
+n > ŋ / #_[kg]
+n > ɲ / #_[cj]
+ɲ > ɲ
+ŋ > ŋ
+p > p
+r > r
+s > s
+sh > ʃ
+t > t
+v > v
+w > w
+y > j
+z > z
+q > k
+x > ks
+
+[post]
+// a nasal at the start of the word before a consonant is a syllable of its own
+m > m̩ / #_[bpfv]
+n > n̩ / #_[tdsz]
+ŋ > ŋ̩ / #_[kɡ]
+ɲ > ɲ̩ / #_(t͡ʃ|d͡ʒ)
+
+[stress]
+none
+
+[num]
+%spellout
+0: fu
+1: kelen
+2: fila
+3: saba
+4: naani
+5: duuru
+6: wɔɔrɔ
+7: wolonwula
+8: segin
+9: kɔnɔntɔn
+10: tan[ ni >>]
+20: mugan[ ni >>]
+30: bi <<[ ni >>]
+100: kɛmɛ[ ni >>]
+200: kɛmɛ <<[ ni >>]
+1000: waa kelen[ ni >>]
+2000: waa <<[ ni >>]
+1000000: miliyɔn kelen[ ni >>]
+2000000: miliyɔn <<[ ni >>]
+
+[symbols]
+% = kɛmɛ kɔnɔ
+$ = dolari
+€ = ero
+£ = livri
+& = ni
++ = ni
+° = degere
+= = ye
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = d͡ʒe
+h = aʃ
+i = i
+j = d͡ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd
+
+[units]
+km = kilomɛtɛrɛ
+m = mɛtɛrɛ
+cm = santimɛtɛrɛ
+mm = milimɛtɛrɛ
+kg = kilo
+km/h = kilomɛtɛrɛ lɛrɛ kɔnɔ

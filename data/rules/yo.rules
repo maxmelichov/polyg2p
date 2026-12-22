@@ -9,6 +9,8 @@ script = Latn
 gold = yor_latn_broad
 decimal = ààmì
 minus = òdì
+range = sí
+unit_first = yes
 thousands = ,
 
 [classes]
@@ -248,3 +250,11 @@ w = dɔ˥biju˩
 x = ɛ˥ksi˩
 y = wa˥i˩
 z = se˥di˩
+
+[units]
+km = kìlómítà
+m = mítà
+cm = sẹ̀ntímítà
+mm = mìlímítà
+kg = kílógíráàmù
+km/h = kìlómítà ní wákàtí kan

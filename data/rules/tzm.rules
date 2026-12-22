@@ -1,0 +1,171 @@
+// Central Atlas Tamazight and Standard Moroccan Amazigh, Tifinagh (IRCAM).
+// Sources: Boukous, Phonologie de l'amazighe (2009), and Wikipedia "Neo-Tifinagh", "Central Atlas Tamazight" (letters, numerals).
+// Written broadly: the spirant ⴱ ⴷ ⵜ ⴽ ⴳ and the schwas of Central Atlas speech are not in the spelling. Double letters are long.
+name = Tamazight
+alias = zgh tzm-ma zgh-ma ber
+script = Tfng
+gold = tzm_tfng_broad
+decimal = ⵜⵉⵙⴳⵔⵜ
+minus = ⴽⴽⵙ
+
+[map]
+ⴰ > a
+ⴻ > ə
+ⵉ > i
+ⵓ > u
+ⵯ > ʷ
+// letters of the northern spirants
+ⴸ > ð
+ⴲ > β
+ⵝ > θ
+ⴱ > b
+ⴳ > ɡ
+ⴷ > d
+ⴹ > dˤ
+ⴼ > f
+ⴽ > k
+ⵀ > h
+ⵃ > ħ
+ⵄ > ʕ
+ⵅ > χ
+ⵇ > q
+ⵊ > ʒ
+ⵍ > l
+ⵎ > m
+ⵏ > n
+ⵔ > r
+ⵕ > rˤ
+ⵖ > ɣ
+ⵙ > s
+ⵚ > sˤ
+ⵛ > ʃ
+ⵜ > t
+ⵟ > tˤ
+ⵡ > w
+ⵢ > j
+ⵣ > z
+ⵥ > zˤ
+ⵞ > t͡ʃ
+ⴶ > d͡ʒ
+ⵒ > p
+ⵠ > v
+ⴱⴱ > bː
+ⴳⴳ > ɡː
+ⴷⴷ > dː
+ⴹⴹ > dˤː
+ⴼⴼ > fː
+ⴽⴽ > kː
+ⵀⵀ > hː
+ⵃⵃ > ħː
+ⵄⵄ > ʕː
+ⵅⵅ > χː
+ⵇⵇ > qː
+ⵊⵊ > ʒː
+ⵍⵍ > lː
+ⵎⵎ > mː
+ⵏⵏ > nː
+ⵔⵔ > rː
+ⵕⵕ > rˤː
+ⵖⵖ > ɣː
+ⵙⵙ > sː
+ⵚⵚ > sˤː
+ⵛⵛ > ʃː
+ⵜⵜ > tː
+ⵟⵟ > tˤː
+ⵡⵡ > wː
+ⵢⵢ > jː
+ⵣⵣ > zː
+ⵥⵥ > zˤː
+ⵞⵞ > t͡ʃː
+ⴶⴶ > d͡ʒː
+ⵒⵒ > pː
+ⵠⵠ > vː
+ⴳⴳⵯ > ɡʷː
+ⴽⴽⵯ > kʷː
+
+[stress]
+none
+
+[num]
+%spellout
+0: ⴰⵎⵢⴰ
+1: ⵢⵓⵏ
+2: ⵙⵉⵏ
+3: ⴽⵔⴰⴹ
+4: ⴽⴽⵓⵥ
+5: ⵙⵎⵎⵓⵙ
+6: ⵙⴹⵉⵙ
+7: ⵙⴰ
+8: ⵜⴰⵎ
+9: ⵜⵥⴰ
+10: ⵎⵔⴰⵡ
+11: >> ⴷ ⵎⵔⴰⵡ
+20: ⵙⵉⵎⵔⴰⵡ[ ⴷ >>]
+30: ⴽⵔⴰⵎⵔⴰⵡ[ ⴷ >>]
+40: ⴽⴽⵓⵥⵎⵔⴰⵡ[ ⴷ >>]
+50: ⵙⵎⵎⵓⵙⵎⵔⴰⵡ[ ⴷ >>]
+60: ⵙⴹⵉⵙⵎⵔⴰⵡ[ ⴷ >>]
+70: ⵙⴰⵎⵔⴰⵡ[ ⴷ >>]
+80: ⵜⴰⵎⵎⵔⴰⵡ[ ⴷ >>]
+90: ⵜⵥⴰⵎⵔⴰⵡ[ ⴷ >>]
+100: ⵜⵉⵎⵉⴹⵉ[ ⴷ >>]
+200: <%f< ⵜⵎⴰⴹ[ ⴷ >>]
+1000: ⵉⴼⴹ[ ⴷ >>]
+2000: << ⵉⴼⴹⵏ[ ⴷ >>]
+1000000: ⴰⵎⵍⵢⵓⵏ[ ⴷ >>]
+2000000: << ⵉⵎⵍⵢⴰⵏ[ ⴷ >>]
+%f
+1: ⵢⴰⵜ
+2: ⵙⵏⴰⵜ
+3: ⴽⵔⴰⵟⵟ
+4: ⴽⴽⵓⵥⵜ
+5: ⵙⵎⵎⵓⵙⵜ
+6: ⵙⴹⵉⵙⵜ
+7: ⵙⴰⵜ
+8: ⵜⴰⵎⵜ
+9: ⵜⵥⴰⵜ
+
+[symbols]
+% = ⵖ ⵜⵉⵎⵉⴹⵉ
+$ = ⴷⵓⵍⴰⵔ
+€ = ⵓⵔⵓ
+£ = ⵍⵉⵔⴰ
+& = ⴷ
++ = ⴷ
+° = ⵜⴰⴼⵙⵏⴰ
+= = ⵉⴳⴰ
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = d͡ʒe
+h = aʃ
+i = i
+j = d͡ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd
+
+[units]
+km = ⵉⴽⵉⵍⵓⵎⵉⵜⵔⵏ
+m = ⵉⵎⵉⵜⵔⵏ
+cm = ⵉⵙⴰⵏⵜⵉⵎⵉⵜⵔⵏ
+mm = ⵉⵎⵉⵍⵉⵎⵉⵜⵔⵏ
+kg = ⵉⴽⵉⵍⵓⴳⵔⴰⵎⵏ

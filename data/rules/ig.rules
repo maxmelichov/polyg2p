@@ -5,9 +5,11 @@
 name = Igbo
 alias = ibo ig-ng
 script = Latn
+gold = wikt_ig
 status = indicative
 decimal = ntụpọ
 minus = mwepu
+range = ruo
 thousands = ,
 unit_first = yes
 

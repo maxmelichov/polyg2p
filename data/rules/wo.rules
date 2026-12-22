@@ -5,8 +5,10 @@ name = Wolof
 alias = wol wo-sn
 status = indicative
 script = Latn
+gold = wikt_wo
 decimal = poñ
 minus = wàññi
+range = ba
 thousands = .
 
 [classes]

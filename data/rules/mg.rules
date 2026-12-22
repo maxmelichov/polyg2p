@@ -5,9 +5,10 @@
 name = Malagasy
 alias = mlg plt mg-mg
 script = Latn
-gold = mlg_latn_broad
+gold = wikt_mg
 decimal = faingo
 minus = miiba
+range = hatramin'ny
 
 [classes]
 V = a e i o u y à è ì ò ù ỳ â ê î ô á é í ó ú

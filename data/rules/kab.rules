@@ -1,0 +1,208 @@
+// Kabyle (Taqbaylit, Algeria), Latin orthography (Mammeri, 1967, INALCO).
+// Sources: Naït-Zerrad, Grammaire du berbère contemporain (kabyle) (1995), and Wikipedia "Kabyle language" (phonology).
+// Written broadly: the spirant b d t k g [β ð θ ç ʝ] of most dialects is not in the spelling and not written. Stress is not marked.
+name = Kabyle
+alias = kab-dz taqbaylit
+script = Latn
+gold = wikt_kab
+decimal = tafrayt
+minus = nnaqes
+
+[classes]
+V = a e i u
+
+[pre]
+ε > ɛ
+γ > ɣ
+
+[map]
+a > a
+e > ə
+i > i
+o > u
+u > u
+b > b
+bʷ > bʷ
+c > ʃ
+č > t͡ʃ
+d > d
+ḍ > dˤ
+f > f
+g > ɡ
+gʷ > ɡʷ
+ǧ > d͡ʒ
+ɣ > ʁ
+ɣʷ > ʁʷ
+h > h
+ḥ > ħ
+j > ʒ
+k > k
+kʷ > kʷ
+l > l
+ḷ > lˤ
+m > m
+n > n
+p > p
+q > q
+qʷ > qʷ
+r > r
+ṛ > rˤ
+s > s
+ṣ > sˤ
+t > t
+ṭ > tˤ
+[ţț] > t͡s
+v > v
+w > w
+x > χ
+xʷ > χʷ
+y > j
+z > z
+ẓ > zˤ
+ɛ > ʕ
+ʷ > ʷ
+ggʷ > ɡʷː
+kkʷ > kʷː
+qqʷ > qʷː
+xxʷ > χʷː
+bb > bː
+cc > ʃː
+čč > t͡ʃː
+dd > dː
+ḍḍ > dˤː
+ff > fː
+gg > ɡː
+ǧǧ > d͡ʒː
+ɣɣ > ʁː
+hh > hː
+ḥḥ > ħː
+jj > ʒː
+kk > kː
+ll > lː
+ḷḷ > lˤː
+mm > mː
+nn > nː
+qq > qː
+rr > rː
+ṛṛ > rˤː
+ss > sː
+ṣṣ > sˤː
+tt > tː
+ṭṭ > tˤː
+ţţ > t͡sː
+ww > wː
+xx > χː
+yy > jː
+zz > zː
+ẓẓ > zˤː
+ɛɛ > ʕː
+
+[stress]
+none
+
+[num]
+// the counting numbers of everyday speech (from 3 on Arabic)
+%spellout
+0: ilem
+1: yiwen
+2: sin
+3: tlata
+4: rebɛa
+5: xemsa
+6: setta
+7: sebɛa
+8: tmanya
+9: tesɛa
+10: ɛecra
+11: ḥdac
+12: tnac
+13: tleṭṭac
+14: ṛbeɛṭac
+15: xmesṭac
+16: seṭṭac
+17: sbeɛṭac
+18: tmenṭac
+19: tseɛṭac
+20: ɛecrin
+21: >%u> u ɛecrin
+30: tlatin
+31: >%u> u tlatin
+40: rebɛin
+41: >%u> u rebɛin
+50: xemsin
+51: >%u> u xemsin
+60: settin
+61: >%u> u settin
+70: sebɛin
+71: >%u> u sebɛin
+80: tmanyin
+81: >%u> u tmanyin
+90: tesɛin
+91: >%u> u tesɛin
+100: meyya[ u >>]
+200: mitin[ u >>]
+300: <%h< meyya[ u >>]
+1000: alef[ u >>]
+2000: alfin[ u >>]
+3000: << alaf[ u >>]
+11000/1000: << alef[ u >>]
+1000000: melyun[ u >>]
+2000000: << imelyan[ u >>]
+%u
+1: waḥed
+2: tnin
+3: =%spellout=
+%h
+3: telt
+4: rebɛ
+5: xems
+6: sett
+7: sebɛ
+8: tmen
+9: tesɛ
+
+[symbols]
+% = di lmeyya
+$ = dular
+€ = uru
+£ = lira
+& = d
++ = d
+° = ddegri
+= = d
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = d͡ʒe
+h = aʃ
+i = i
+j = d͡ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd
+
+[units]
+km = n ikilumitren
+m = n lmitrat
+cm = n isantimitren
+mm = n imilimitren
+kg = n ikilugramen
+km/h = n ikilumitren i usrag
