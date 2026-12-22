@@ -249,6 +249,7 @@ pub fn minus_word(lang: crate::Lang) -> Option<&'static str> {
         Te => "మైనస్",
         Kn => "ಮೈನಸ್",
         Ml => "മൈനസ്",
+        Si => "ඍණ",
         Vi => "âm",
         Ko => "마이너스",
         Sw => "hasi",
