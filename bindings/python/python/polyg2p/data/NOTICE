@@ -19,6 +19,15 @@ da.lex (Danish lexicon)
     the National Library of Norway (https://www.nb.no/sprakbanken/en/resource-catalogue/oai-nb-no-sbr-26/),
     licence "CC Zero (public domain)". SAMPA converted to IPA by tools/da_build_lex.py.
 
+data/bn.ltag, data/ne.ltag, data/si.ltag (Bengali, Nepali and Sinhala letter taggers, compiled into the library)
+    Trained by src/bin/lettag_train.rs on, and carrying the readings of some words from, the pronunciation
+    dictionaries of Google's language-resources (https://github.com/google/language-resources, bn/data/lexicon.tsv,
+    ne/data/lexicon.tsv, si/data/lexicon.tsv):
+    Copyright 2015, 2016, 2017, 2018 Google Inc. All Rights Reserved.
+    Licensed under the Creative Commons Attribution 4.0 International License
+    (https://creativecommons.org/licenses/by/4.0/). Changes made: transcriptions converted to polyg2p's symbols,
+    the notation normalised (tools/google_lex.py), four fifths of the words used, the rest held out for testing.
+
 en.lex (English lexicon) and en.g2p (English out-of-vocabulary model)
     Derived from the CMU Pronouncing Dictionary:
     Copyright (C) 1993-2015 Carnegie Mellon University. All rights reserved.
