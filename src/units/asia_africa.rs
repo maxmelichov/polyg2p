@@ -44,6 +44,11 @@ pub(super) fn lang(l: Lang) -> Option<&'static UnitLang> {
         Lang::Sw => &SW,
         Lang::Ha => &HA,
         Lang::Om => &OM,
+        Lang::Zu => &ZU,
+        Lang::Xh => &XH,
+        Lang::Rw => &RW,
+        Lang::Sn => &SN,
+        Lang::Ti => &TI,
         _ => return None,
     })
 }
@@ -669,6 +674,9 @@ const AM: UnitLang = UnitLang {
         "cm=ሴንቲ ሜትር",
         "ሴሜ=ሴንቲ ሜትር",
         "mm=ሚሊ ሜትር",
+        "ሚሜ=ሚሊ ሜትር",
+        "km/h=ኪሎ ሜትር በሰዓት",
+        "ኪሜ/ሰ=ኪሎ ሜትር በሰዓት",
         "kg=ኪሎ ግራም",
         "ኪግ=ኪሎ ግራም",
         "g=ግራም",
@@ -716,6 +724,7 @@ const AM: UnitLang = UnitLang {
 /// no range word (`kilomita tano hadi kumi` has the unit in front of both numbers).
 const SW: UnitLang = UnitLang {
     units: &[
+        "km/h=kilomita kwa saa",
         "km=kilomita",
         "m=mita",
         "cm=sentimita",
@@ -750,6 +759,7 @@ const SW: UnitLang = UnitLang {
 /// (`kilomita biyar zuwa goma`).
 const HA: UnitLang = UnitLang {
     units: &[
+        "km/h=kilomita a awa",
         "km=kilomita",
         "m=mita",
         "cm=santimita",
@@ -780,12 +790,125 @@ const OM: UnitLang = UnitLang {
     units: &[
         "km=kiiloomeetira",
         "m=meetira",
+        "cm=seentimeetira",
+        "mm=miiliimeetira",
+        "kg=kiiloogiraama",
+        "km/h=kiiloomeetira sa'aatiitti",
         "l=liitira",
         "L=liitira",
         "min=daqiiqaa",
         "ha=hektaara",
     ],
     range: "hanga",
+    times: "",
+    form: invariant,
+};
+
+/// Zulu, Xhosa, Kinyarwanda, Shona (unit first): the plural noun before the counting form of the number; the class
+/// concord on the numeral (`amakhilomitha amahlanu`) is not written.
+const ZU: UnitLang = UnitLang {
+    units: &[
+        "km/h=amakhilomitha ngehora",
+        "km=amakhilomitha",
+        "m=amamitha",
+        "cm=amasentimitha",
+        "mm=amamilimitha",
+        "kg=amakhilogremu",
+        "g=amagremu",
+        "l=amalitha",
+        "L=amalitha",
+        "h=amahora",
+        "min=imizuzu",
+        "s=imizuzwana",
+        "km²=amakhilomitha skwele",
+        "m²=amamitha skwele",
+    ],
+    range: "kuya ku",
+    times: "",
+    form: invariant,
+};
+
+const XH: UnitLang = UnitLang {
+    units: &[
+        "km/h=iikhilomitha ngeyure",
+        "km=iikhilomitha",
+        "m=iimitha",
+        "cm=iisentimitha",
+        "mm=iimilimitha",
+        "kg=iikhilogram",
+        "g=iigram",
+        "l=iilitha",
+        "L=iilitha",
+        "h=iiyure",
+        "min=imizuzu",
+        "s=imizuzwana",
+    ],
+    range: "ukuya ku",
+    times: "",
+    form: invariant,
+};
+
+const RW: UnitLang = UnitLang {
+    units: &[
+        "km/h=kilometero ku isaha",
+        "km=kilometero",
+        "m=metero",
+        "cm=santimetero",
+        "mm=milimetero",
+        "kg=ibiro",
+        "g=garama",
+        "l=litiro",
+        "L=litiro",
+        "h=amasaha",
+        "min=iminota",
+        "s=amasegonda",
+    ],
+    range: "kugeza kuri",
+    times: "",
+    form: invariant,
+};
+
+const SN: UnitLang = UnitLang {
+    units: &[
+        "km/h=makiromita paawa",
+        "km=makiromita",
+        "m=mamita",
+        "cm=masendimita",
+        "mm=mamirimita",
+        "kg=makirogiramu",
+        "h=maawa",
+        "min=maminitsi",
+        "s=masekonzi",
+    ],
+    range: "kusvika",
+    times: "",
+    form: invariant,
+};
+
+/// Tigrinya: the number first, as in Amharic.
+const TI: UnitLang = UnitLang {
+    units: &[
+        "km/h=ኪሎ ሜተር ኣብ ሰዓት",
+        "km=ኪሎ ሜተር",
+        "ኪሜ=ኪሎ ሜተር",
+        "m=ሜተር",
+        "cm=ሰንቲ ሜተር",
+        "ሴሜ=ሰንቲ ሜተር",
+        "mm=ሚሊ ሜተር",
+        "ሚሜ=ሚሊ ሜተር",
+        "kg=ኪሎ ግራም",
+        "ኪግ=ኪሎ ግራም",
+        "g=ግራም",
+        "l=ሊትሮ",
+        "L=ሊትሮ",
+        "h=ሰዓት",
+        "min=ደቒቕ",
+        "s=ካልኢት",
+        "m²=ትርብዒት ሜተር",
+        "km²=ትርብዒት ኪሎ ሜተር",
+        "°C=ዲግሪ ሰንቲግሬድ",
+    ],
+    range: "",
     times: "",
     form: invariant,
 };

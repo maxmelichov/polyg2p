@@ -274,6 +274,8 @@ pub fn minus_word(lang: crate::Lang) -> Option<&'static str> {
         Vi => "âm",
         Ko => "마이너스",
         Sw => "hasi",
+        // the loan is what a reader meets in these languages; dropping the sign would change the number
+        Ha | Zu | Xh | Rw | Sn | Om => "minus",
         _ if lang.ar_dialect().is_some() => crate::ar::minus_word(lang.ar_dialect().unwrap_or(crate::ar::Dialect::Msa)),
         _ => return None,
     })

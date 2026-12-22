@@ -10,7 +10,7 @@
 use crate::Out;
 
 pub const IMPLEMENTED: bool = true;
-pub const DECIMAL: &str = "gutyo";
+pub const DECIMAL: &str = "n'ibice";
 pub const LETTERS: Option<&[&str; 26]> = Some(&[
     "e", "bi", "si", "di", "i", "ef", "ʤi", "eʧ", "ai", "ʤe", "ke", "el", "em", "en", "o", "pi", "kiju", "a", "es", "ti", "ju", "vi", "dabuliju", "eks", "wai", "zed",
 ]);

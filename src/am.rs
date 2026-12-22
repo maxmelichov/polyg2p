@@ -954,15 +954,20 @@ const SPOKEN: &[char] = &['%', '$', '€', '£', '₪', '¥', '₽', '&', '+', '
 /// * Anything else is a space: hyphens and dashes, slashes, other scripts,
 ///   Ethiopic numerals.
 pub fn marks(text: &str) -> String {
-    marks_with(text, true)
+    marks_with(text, true, abbreviations())
 }
 
-/// [`marks`] without the Amharic numeral and abbreviation readings (Tigrinya shares the punctuation pass).
+/// [`marks`] without the Amharic numeral and abbreviation readings.
 pub fn marks_plain(text: &str) -> String {
-    marks_with(text, false)
+    marks_with(text, false, &[])
 }
 
-fn marks_with(text: &str, read: bool) -> String {
+/// [`marks_plain`] with another abbreviation list (Tigrinya shares the punctuation pass).
+pub fn marks_abbr(text: &str, abbr: &'static [(Vec<char>, String)]) -> String {
+    marks_with(text, false, abbr)
+}
+
+fn marks_with(text: &str, read: bool, abbr: &'static [(Vec<char>, String)]) -> String {
     let src: Vec<char> = text.chars().collect();
     let mut s = String::with_capacity(text.len() + 16);
     let mut i = 0;
@@ -976,7 +981,7 @@ fn marks_with(text: &str, read: bool) -> String {
             i += n;
             continue;
         }
-        if let Some((n, exp)) = abbr_at(&src, i).filter(|_| read) {
+        if let Some((n, exp)) = abbr_at(&src, i, abbr) {
             s.push(' ');
             s.push_str(exp);
             s.push(' ');
@@ -989,6 +994,9 @@ fn marks_with(text: &str, read: bool) -> String {
                 i += 1;
             }
             s.push_str(". ");
+        } else if c == '፡' && s.ends_with(|d: char| d.is_ascii_digit()) && src.get(i..i + 2).is_some_and(|d| d.iter().all(char::is_ascii_digit)) {
+            // a clock time typed with the Ethiopic word space: 10፡30
+            s.push(':');
         } else if c == '፡' && src.get(i) == Some(&'-') {
             i += 1;
             s.push_str(": ");
@@ -1048,16 +1056,19 @@ static ABBR: std::sync::OnceLock<Vec<(Vec<char>, String)>> = std::sync::OnceLock
 
 /// The closed abbreviation list (`am_abbr.tsv`), longest key first.
 fn abbreviations() -> &'static Vec<(Vec<char>, String)> {
-    ABBR.get_or_init(|| {
-        let mut v: Vec<(Vec<char>, String)> = include_str!("am_abbr.tsv")
-            .lines()
-            .filter(|l| !l.starts_with('#') && !l.trim().is_empty())
-            .filter_map(|l| l.split_once('\t'))
-            .map(|(k, e)| (k.chars().collect(), e.to_string()))
-            .collect();
-        v.sort_by(|a, b| b.0.len().cmp(&a.0.len()));
-        v
-    })
+    ABBR.get_or_init(|| parse_abbr(include_str!("am_abbr.tsv")))
+}
+
+/// `key<TAB>reading` lines, longest key first.
+pub fn parse_abbr(t: &str) -> Vec<(Vec<char>, String)> {
+    let mut v: Vec<(Vec<char>, String)> = t
+        .lines()
+        .filter(|l| !l.starts_with('#') && !l.trim().is_empty())
+        .filter_map(|l| l.split_once('\t'))
+        .map(|(k, e)| (k.chars().collect(), e.to_string()))
+        .collect();
+    v.sort_by(|a, b| b.0.len().cmp(&a.0.len()));
+    v
 }
 
 /// An abbreviation of the closed list that starts at `src[i]`: its length in `src` and its reading.
@@ -1065,7 +1076,7 @@ fn abbreviations() -> &'static Vec<(Vec<char>, String)> {
 /// separator that follows a letter) and must end it: a key whose last segment is a whole word
 /// (`ት/ቤት`) may take letters after it (`ት/ቤቱ`). The dot after a dotted abbreviation (`ዓ.ም.`)
 /// belongs to it.
-fn abbr_at(src: &[char], i: usize) -> Option<(usize, &'static str)> {
+fn abbr_at(src: &[char], i: usize, list: &'static [(Vec<char>, String)]) -> Option<(usize, &'static str)> {
     if !in_run(src[i]) {
         return None;
     }
@@ -1075,7 +1086,7 @@ fn abbr_at(src: &[char], i: usize) -> Option<(usize, &'static str)> {
             return None;
         }
     }
-    'next: for (key, exp) in abbreviations() {
+    'next: for (key, exp) in list {
         let mut j = i;
         for &k in key {
             let ok = if k == '/' { matches!(src.get(j), Some('.' | '/')) } else { src.get(j) == Some(&k) };
