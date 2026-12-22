@@ -1,0 +1,258 @@
+// Ecclesiastical (church) Latin in the Roman pronunciation. The classical one is `la`.
+// Sources: Liber Usualis (1961), "The Pronunciation of Liturgical Latin"; De Angelis, The Correct Pronunciation of Latin
+// according to Roman Usage (1937); Allen & Greenough, New Latin Grammar, §§ 11-12 (quantity and accent); Wikipedia
+// "Ecclesiastical Latin", "Latin phonology and orthography".
+// ae oe are e; c and g are tʃ dʒ before e i y ae oe, sc ʃ, gn ɲ, ti + vowel tsi, x ks (exV eɡz, exce ekʃe), h silent (mihi,
+// nihil k), s between vowels is z. e o are open under stress.
+// Stress: the penult if heavy, else the antepenult. With macrons (ā) or accents (á, ǽ) in the text it is exact. Plain text
+// does not show the length of an open penult; it is taken from the ending (-atus -orum -abat -are long; -icus -idus -ibus
+// -ilis short), so verbs in -ēre and -īre, and words like amicus, need the lists or the macron.
+name = Ecclesiastical Latin
+alias = lat-eccl la-va la-x-eccl
+script = Latn
+gold = lat_latn_eccl_narrow
+decimal = comma
+minus = minus
+
+[classes]
+C = b c d f g h j k l m n p q r s t v w x z
+V = a e i o u y ā ē ī ō ū ȳ ă ĕ ĭ ŏ ŭ á é í ó ú ý æ œ ǽ ë ï ö ü ǣ
+F = e i y ē ī ȳ é í ý æ œ ǽ ĕ ĭ ë ï ǣ
+W = a e i o u aː eː iː oː uː ɛː
+B = aː eː iː oː uː
+K = p pː b bː t tː d dː k kː ɡ ɡː kʷ ɡʷ f fː v vː s sː ʃ ʃː z t͡s d͡z d͡zː t͡ʃ t͡ʃː d͡ʒ d͡ʒː m mː n nː ŋ ɲ ɲː l lː r rː j jː
+M = p b t d k ɡ f
+D = pː bː tː dː kː ɡː fː vː sː ʃː d͡zː t͡ʃː d͡ʒː mː nː ɲː lː rː jː ks ɡz
+
+[pre]
+ā̆ > ā
+ē̆ > ē
+ī̆ > ī
+ō̆ > ō
+ū̆ > ū
+ael > a.el / (sr|ph|ch|an)_
+aer > a.er / #_#
+poet > po.et
+poem > po.em
+ae > æ
+āe > ǣ
+oe > œ
+aë > a.e
+oë > o.e
+ë > e
+ï > .i
+ü > u
+ph > f
+ö > o
+rrh > rr
+rh > r
+thi > t.i / _{V}
+th > t
+ch > k
+nihil > nikil
+mihī > mikī / #_#
+mihi > miki / #_#
+annihil > annikil
+
+[map]
+a > a
+ā > aː
+ă > a
+á > ˈa
+æ > ɛː
+ǣ > ɛː
+ǽ > ˈɛː
+e > e
+ē > eː
+ĕ > e
+é > ˈe
+i > i
+ī > iː
+ĭ > i
+í > ˈi
+o > o
+ō > oː
+ŏ > o
+ó > ˈo
+œ > ɛː
+u > u
+ū > uː
+ŭ > u
+ú > ˈu
+y > i
+ȳ > iː
+ý > ˈi
+. > 0
+au > au̯
+eu > eu̯ / #_ | #n_ | #s_ | #h_ | #r_m | #l_
+i > j / #_{V} | #(ad|ab|ob|sub|con|in|dis|per|inter)_([auūāúáo]|ect|ēc)
+i > jː / [aeoāēōæœéóá]_{V} | (c|h|ph)u_us
+b > b
+bb > bː
+c > k
+c > t͡ʃ / _{F}
+cc > kː
+cc > t͡ʃː / _{F}
+d > d
+dd > dː
+f > f
+ff > fː
+g > ɡ
+g > d͡ʒ / _{F}
+gg > ɡː
+gg > d͡ʒː / _{F}
+gn > ɲ / #_ | {C}_
+gn > ɲː
+gu > ɡʷ / n_{V}
+h > 0
+j > j
+j > jː / {V}_{V}
+k > k
+kk > kː
+l > l
+ll > lː
+m > m
+mm > mː
+n > n
+nn > nː
+p > p
+pp > pː
+qu > kʷ
+q > k
+r > r
+rr > rː
+s > s
+s > z / {V}_{V} | {V}_[bdgmnvlr] | #tr(a|ā)n_[bdgmvlr] | #_[bdgmvln]
+su > sw / _(ēt|et|āv|av|ād|ad|āv|ēs|esc)
+ss > sː
+sc > ʃ / #_{F} | {C}_{F}
+sc > ʃː / _{F}
+t > t
+tt > tː
+ti > t͡si / [nrlpc]_{V}
+ti > tt͡si / {V}_{V}
+v > v
+vv > vː
+w > w
+x > ks
+x > ɡz / #e_{V} | #e_h
+xc > kʃ / _{F}
+xs > kss
+z > d͡z / #_ | {C}_
+z > d͡zː
+
+[post]
+n > ŋ / _(k|ɡ|kʷ|ɡʷ)
+
+[stress]
+-2 (aː|eː|iː|oː|uː|ɛː)
+-2 / _(w|u̯|{D}|ks|ɡz|tt͡s)
+-2 / _{K}{K}{K}
+-2 / _{K}s | _s{K} | _n{K} | _m{K} | _ŋ{K} | _l{K} | _r{K} | _{M}{M} | _{K}[mnv] | _kʃ
+antepenult / _{*}*{B} | {B}{*}*_                 // a macron elsewhere in the word: the open penult is short
+antepenult / k_rpor | t_mpor | p_ktor | #m_mor | #n_mor | #l_tor | #_rbor | #r_bor | #f_mor | m_rmor | #_kwor | #fr_ɡor
+antepenult / b_rbar | k_zar | #_lar | p_rpur | s_lfur | m_rmur | f_lɡur | ɡ_tːur | s_par | k_mpar | #m_nak | t_rtar | d_lmat
+antepenult / _min | #_zin | _d͡ʒin | f_ʃːin | m_kin | kr_stin | #pr_stin | _mpet | v_d͡ʒet | #_nim | m_ks | #_dam | #_brah | i_ton
+-2 a / _[trmnvlbz] | _t͡ʃ
+-2 e / _b | _mus# | _mur# | _tis# | _tur# | _runt# | _v | _n[uaoi] | _nem# | _l[ai]s?# | _lam# | _t([aou]|ɛː)
+-2 i / tr_(k|t͡ʃ) | (fel|rad|fen|erv)_t͡ʃ | (#am|#inim|pud|mend)_(k|t͡ʃ) | (ant|#in|obl)_kʷ | (ened|aled|#prɛːd)_(k|t͡ʃ) | skr_b
+-2 i / (ent|iv|vir|uer|ost|erv|en)_l | _z
+-2 i / _v | _n[uaoi]~s | _r[ei] | _ba | _nus# | _num# | _nam# | _nas# | _nos# | _narum# | _norum#
+-2 o / _r | _n | _z | _v | _t[eiu]
+-2 e / (#ab|vid|ten|dot͡ʃ|tim|#mon|#man|#jat͡ʃ|ɡau̯d|plat͡ʃ|tat͡ʃ|val|mov|sed|spond|pl|del|fl|mizer|deb|lit͡ʃ|ard|splend|pɛːnit)_re#
+-2 i / (au̯d|ven|serv|fin|dorm)_t(e|o|is|ur)# | (au̯d|serv|fin|dorm)_mus#
+-2 u / _[rtnzk] | _t͡ʃ
+antepenult
+
+[final]
+ˈe > ˈɛ
+ˈeː > ˈɛ
+ˈɛː > ˈɛ
+ˈo > ˈɔ
+ˈoː > ˈɔ
+ɛː > e
+jː > j
+
+aː > a
+eː > e
+iː > i
+oː > o
+uː > u
+kʷ > kw
+ɡʷ > ɡw
+
+[words]
+maria marˈia
+mariam marˈiam
+mariae marˈie
+mihi mˈiki
+mihī mˈiki
+nihil nˈikil
+nihilum nˈikilum
+nihilo nˈikilo
+nihilō nˈikilo
+annihilo anːˈikilo
+cui kˈuj
+huic ˈujk
+
+[clitics]
+et in ad a ab ex e de cum per pro si ut ne sed aut vel non ac atque te me se
+
+[num]
+0: nulla
+1: unus
+2: duo
+3: tres
+4: quattuor
+5: quinque
+6: sex
+7: septem
+8: octo
+9: novem
+10: decem
+11: undecim
+12: duodecim
+13: tredecim
+14: quattuordecim
+15: quindecim
+16: sedecim
+17: septendecim
+18: duodevigintī
+19: undevigintī
+20: vigintī[ >>]
+30: trīgintā[ >>]
+40: quadrāgintā[ >>]
+50: quīnquāgintā[ >>]
+60: sexāgintā[ >>]
+70: septuāgintā[ >>]
+80: octōgintā[ >>]
+90: nōnāgintā[ >>]
+100: centum[ >>]
+200: ducentī[ >>]
+300: trecentī[ >>]
+400: quadringentī[ >>]
+500: quīngentī[ >>]
+600: sescentī[ >>]
+700: septingentī[ >>]
+800: octingentī[ >>]
+900: nōngentī[ >>]
+1000: mille[ >>]
+2000: << mīlia[ >>]
+1000000: unus miliō[ >>]
+2000000: << miliōnēs[ >>]
+
+[symbols]
+% = per centum
+& = et
++ = plus
+€ = eurō
+$ = dollariī
+£ = librae
+@ = ad
+° = gradūs
+= = aequat
+
+[abbrev]
+s = sanctus
+d = dominus
+etc = et cetera
