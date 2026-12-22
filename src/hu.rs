@@ -585,8 +585,8 @@ const SUFFIXES: &[&str] = &[
 
 /// Sentence pass: a hyphenated suffix after a number or acronym is glued to it
 /// without its own stress (espeak: `nɛɟvɛnɲoltsbˌɑn`). Between two words without a
-/// pause only the voicing of obstruents carries over, as inside a word (Siptár &
-/// Törkenczy 2000, ch. 7: hat gép `hɑd ɡeːp`, víz kell `viːs kɛll`); espeak leaves
+/// pause only the voicing of obstruents carries over, as inside a word (hat gép
+/// `hɑd ɡeːp`, víz kell `viːs kɛll`; general knowledge of the language, no gold scores it); espeak leaves
 /// every word alone.
 pub fn join(outs: &mut [Out]) {
     const NUMBER_ENDS: &[&str] = &[
@@ -762,7 +762,7 @@ pub fn symbol(c: char) -> Option<&'static str> {
 mod tests {
     use super::{cardinal, word};
 
-    /// Voicing across the word boundary (Siptár & Törkenczy 2000).
+    /// Voicing across the word boundary.
     #[test]
     fn voicing_between_words() {
         let say = |t: &str| {

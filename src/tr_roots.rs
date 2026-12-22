@@ -8,7 +8,7 @@
 
 #[rustfmt::skip]
 pub const ROOTS: &[&str] = &[
-    // adverbs, conjunctions, question and place words (Göksel & Kerslake 2005, §4.3)
+    // adverbs, conjunctions, question and place words
     "'şimdi", "'belki", "'yarın", "'ancak", "'ba:zen", "'bazı", "'lütfen", "'za:ten", "muh'temelen", "'na:diren", "'hangi", "'hani=", "'nasıl", "'ni:çin", "'niye", "'neden",
     "ne'dense", "'neredeyse", "'nere", "'ora", "'bura", "'şura", "'henüz", "'hâlâ", "'eyvallah", "a'çıkçası", "'doğrusu", "kı'sacası", "'çabucak", "olarak", "'nerde", "'nerden", "'orda", "'ordan", "'burda", "'burdan", "'şurda", "'şurdan", "'fakat", "'acaba", "'ama", "'sanki", "'keşke", "'asla",
     "'evet", "'hayır", "'haydi", "'hadi", "'aynen", "'cidden", "'kasten", "'resmen", "'şahsen", "'aslen", "'fiilen", "ta'ma:men", "a:'niden", "'derhal", "'herhalde", "'yine", "'gene",
@@ -32,7 +32,7 @@ pub const ROOTS: &[&str] = &[
     "bale'rina", "kra'liçe", "impara'toriçe", "'prenses", "'mola", "'palto", "a'ğustos", "ey'lül", "'mayıs", "'mart", "a'cente", "şam'panya", "kan'guru", "pa'nama", "sa'fari", "'ateşe", "ka'rate", "ka'fetarya",
     // names of days with a pre-stressing compound
     "cu'martesi", "pa'zartesi", "çar'şamba", "per'şembe",
-    // countries, regions, cities (Sezer 1981: the penult, or a heavy antepenult before a light one)
+    // countries, regions, cities (Sezer's rule: the penult, or a heavy antepenult before a light one)
     "'ankara", "is'tanbul", "'izmir", "'bursa", "'konya", "a'dana", "'mersin", "an'talya", "'trabzon", "'erzurum", "di'yarbakır", "es'kişehir", "ga'ziantep", "'kayseri", "'sivas", "e'dirne", "'bodrum", "a'lanya",
     "'marmara", "ma'latya", "ma'nisa", "'muğla", "ya'lova", "'yozgat", "zon'guldak", "te'kirdağ", "'tunceli", "'şırnak", "'siirt", "'sinop", "sa'karya", "'rize", "os'ma:niye", "'niğde", "'nevşehir", "'mardin",
     "kü'tahya", "ko'caeli", "kır'klareli", "kas'tamonu", "ka'rabük", "kahra'manmaraş", "'ısparta", "'ığdır", "'hatay", "gi'resun", "er'zincan", "e'lazığ", "'düzce", "de'nizli", "'çorum", "'çankırı", "ça'nakkale",
@@ -83,7 +83,7 @@ pub const ROOTS: &[&str] = &[
     "yega:ne", "zaa:f", "za:hiri:", "za:bıta", "za:bit", "bela:gat", "bi:çare", "bi:taraf", "ca:zibe", "ca:nip", "ceza:i:", "ciha:d", "cüzda:n", "da:im", "deru:n", "divi:t", "edebi:", "edi:p",
     "emla:k", "eza:", "ezeli:", "fera:h", "fera:gat", "fa:tiha", "fila:n", "ga:lip", "ga:vur", "hama:m", "haya:", "hika:ye", "hi:le", "hila:l", "hima:ye", "hisa:r", "hita:be", "kabaha:t", "ka:mil", "kıra:at",
     "kıya:m", "kürsi:", "la:dini:", "la:netli", "lüzu:m",
-    // compounds: the last syllable of the first member (Kabak & Vogel 2001)
+    // compounds: the last syllable of the first member
     "'gökyüzü", "'yeryüzü", "de'nizaltı", "bi'linçaltı", "'yeraltı", "'gözaltı", "ola'ğanüstü", "do'ğaüstü", "in'sanüstü", "a'yaküstü", "'suçüstü", "ak'şamüstü", "'dizüstü", "ya'sadışı", "'yurtdışı", "'yurtiçi",
     "'yılbaşı", "'binbaşı", "'yüzbaşı", "'onbaşı", "e'lebaşı", "ulus'lararası", "millet'lerarası", "şehir'lerarası", "ha'nımefendi", "be'yefendi", "bü'yükbaba", "bü'yükanne", "kah'verengi", "de'likanlı", "bir'denbire", "'gözyaşı",
     "a'yakkabı", "hava'alanı", "kı'zılderili", "kap'lumbağa", "'rastgele", "i'pucu", "'başbakan", "'başkent", "cum'hurbaşkanı", "'eşcinsel", "'içgüdü", "'önyargı", "a'naokulu", "'ilkokul", "or'taokul", "'önsöz", "a'tasözü", "'başparmak", "ka'rabiber",

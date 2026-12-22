@@ -12,7 +12,7 @@
 //!   at the end of a loan word (клуб `klup`), с and з before ш are `ʃ` (басшы `bɑʃʃə`). `з ж` stay voiced at the end of
 //!   a word. The nasal and sibilant rules also apply before a particle ([`join`]).
 //!
-//! Stress: the last syllable (Balakayev 1962, Muhamedowa 2015); not the person endings of the predicate, the
+//! Stress: the last syllable (the traditional description, reported by McCollum & Chen, who measure little of it); not the person endings of the predicate, the
 //! negation -ма/-ме (the syllable before it is stressed), -ша/-ше and -дай/-дей. The question particles, да/де and мен carry no
 //! stress of their own. Russian loans without a Kazakh ending keep the stress of their suffix (экономика, революция, капитализм).
 //!

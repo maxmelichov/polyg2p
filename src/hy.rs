@@ -11,8 +11,8 @@
 //! (վեցերորդ vˈetsʰeɹortʰ) and a short list of adverbs and names. `ˌ` stands on every odd syllable (1st, 3rd, ...) up to
 //! but not including the penultimate.
 //!
-//! Schwa: Armenian writes no vowel in most consonant clusters. The insertion follows the syllable template of
-//! Dolatian (2023) and the JIPA illustration (Seyfarth, Dolatian et al. 2023), an onset of one consonant (plus j) and a
+//! Schwa: Armenian writes no vowel in most consonant clusters. The insertion follows a syllable template
+//! worked out on Wiktionary's transcriptions (development split): an onset of one consonant (plus j) and a
 //! coda of falling sonority: գրտնակ ɡərtnˈak, պղնձարջասպ pəʀəndz-, ակնկալիք akənkalˈikʰ, համր hˈaməɹ, սառն sˈarən. A
 //! sibilant before a stop needs none at the start of a word (ստանալ), nor do the clusters of recent loans (պրոտոն,
 //! Ֆրանսիա). A root that begins with a schwa keeps it in a compound (լուսանկար lusanəkˈar).
@@ -272,7 +272,7 @@ pub fn word(lw: &str) -> String {
     read(lw, false)
 }
 
-/// Western Armenian (Beirut standard; Seyfarth, Dolatian et al. 2023): the two-way stop contrast.
+/// Western Armenian (Beirut standard, as in Wiktionary's Western transcriptions): the two-way stop contrast.
 pub fn word_western(lw: &str) -> String {
     read(lw, true)
 }
@@ -316,6 +316,11 @@ fn classical(src: &mut Vec<char>) {
                 i += 1;
             }
             ('ե', Some('ա')) if i > 0 && !vowel(s.get(i - 1)) => src.push('յ'),
+            // արուեստ arvest, ծնուիլ dzənvil
+            ('ո', Some('ւ')) if i > 0 && !vowel(s.get(i - 1)) && matches!(s.get(i + 2), Some('ե' | 'է' | 'ի')) => {
+                src.push('վ');
+                i += 1;
+            }
             ('ո', Some('յ')) if s.get(i + 2).is_some() && !vowel(s.get(i + 2)) => {
                 src.extend(['ո', 'ւ']);
             }
@@ -606,6 +611,18 @@ pub fn symbol(c: char) -> Option<&'static str> {
 #[cfg(test)]
 mod tests {
     use super::{cardinal, word};
+
+    #[test]
+    fn western() {
+        for (w, p) in [
+            ("տուն", "dˈun"), ("պատ", "bˈad"), ("բառ", "pʰˈaɹ"), ("գիր", "kʰˈir"), ("ջուր", "tʃʰˈur"), ("կենդանի", "ɡˌentʰanˈi"),
+            ("գրություն", "kʰəɹutʰˈʏn"), ("եղբայր", "jeχbˈaɪr"), ("հայ", "hˈaɪ"),
+            // classical spelling
+            ("լեզուն", "lezˈun"), ("արուեստ", "arvˈesd"), ("դիւրին", "tʰʏɹˈin"), ("երեկոյ", "jˌeɹeɡˈo"), ("յառաջ", "haɹˈatʃʰ"),
+        ] {
+            assert_eq!(super::word_western(w), p, "{w}");
+        }
+    }
 
     #[test]
     fn letters_and_stress() {

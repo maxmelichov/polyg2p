@@ -1,6 +1,6 @@
 """Broad-phone collapse for Mongolian, Khalkha (used by eval_acc.py).
 
-The gold mixes two transcriptions: hand-written Ulaanbaatar entries after Svantesson et al. 2005 (short vowels after the
+The gold mixes two transcriptions: hand-written Ulaanbaatar entries (short vowels after the
 first syllable are ə and predictable, final ones not said, long ones written without a mark) and the output of a
 Wiktionary template that spells every written vowel out. What the two share is scored: the consonants and the vowel of the
 first syllable with its length. The vowels of the later syllables are dropped on both sides: the long ones are copied from

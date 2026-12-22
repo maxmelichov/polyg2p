@@ -6,7 +6,7 @@
 //!   vowel (restoran, but baleriin bɑlerˈiːn, operatsioon) or a loan ending such as -ell -ett -ent -ism, told apart from
 //!   compounds by a list of native second members (ülikool, raudtee);
 //! * l n s t are palatalised (`ʲ`) after a short stressed vowel when they begin a geminate or a cluster before i or j
-//!   (kotti kˈotʲːi, palki pˈɑlʲki, tantsi tˈɑnʲtsi: Asu & Teras 2009, JIPA 39); in the nominative of such nouns, where the
+//!   (kotti kˈotʲːi, palki pˈɑlʲki, tantsi tˈɑnʲtsi); in the nominative of such nouns, where the
 //!   i is gone, only for the listed ones (kott, kass, palk);
 //! * `õ ä ö ü` are `ɤ æ ø y`, `a` is `ɑ`; a doubled vowel is long (`ː`);
 //! * a doubled consonant is long (`ː`), `pp tt kk` likewise: the third (overlong) degree is not

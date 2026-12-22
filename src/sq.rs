@@ -5,7 +5,7 @@
 //! `q` `tɕ`, `gj` `dʑ` (the Wiktionary data has `c ɟ`), `ɛ` for e, `ɔ` for o, dark `ɫ` for `ll`,
 //! `ɾ` for r and `r` for `rr` (espeak writes `r` for both; the flap is kept apart here), `ʌ` for a stressed ë and `ə` otherwise.
 //!
-//! Stress stays on the last syllable of the stem (Newmark, Hubbard & Prifti 1982; Trommer & Grimm 2004): a final
+//! Stress stays on the last syllable of the stem (general knowledge, checked against Wiktionary's stress marks): a final
 //! closed syllable is stressed, a final vowel and the inflectional endings are not, a syllable in ë never is unless the
 //! word has no other vowel. Three short lists hold the words that depart from this. `ˌ` stands on every odd syllable at
 //! least two before the stressed one.
@@ -46,8 +46,8 @@ const PENULT_O: &[&str] = &["foto", "piano", "banjo", "zero", "kilo", "euro", "m
 ///
 /// Albanian stress falls on the last syllable of the stem: a closed final syllable with a full vowel is stressed,
 /// an open one (the case, number and person endings `-a -e -i -u -ë`) and every syllable in `ë` is not, and the
-/// inflectional endings `-et -at -it -in -ut -un -es -esh -ur` keep the stress of the stem (Newmark, Hubbard & Prifti
-/// 1982; Trommer & Grimm 2004). The groups `ua ue ye ie` before the end of the word are stressed on their first vowel.
+/// inflectional endings `-et -at -it -in -ut -un -es -esh -ur` keep the stress of the stem.
+/// The groups `ua ue ye ie` before the end of the word are stressed on their first vowel.
 fn stress_index(lw: &str, v: &[(usize, char)], s: &[char]) -> usize {
     let n = v.len();
     if n <= 1 {

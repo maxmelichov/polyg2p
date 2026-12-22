@@ -7,8 +7,8 @@
 //! unevenly, `o` `ɑ`, `i` `y` and leaves an `S` for sh in some words (`chiroyli` tSyɾˈɑjɫy).
 //! Text in the Cyrillic alphabet (still in wide use) is first transliterated to the Latin one by the official
 //! letter correspondence ([`cyrillic_to_latin`]).
-//! Stress is the last syllable, as in espeak, but the negative -ma puts it on the syllable before (Bokhari 2014, ConCALL
-//! proceedings: bormadi bˈɒrmadi), the question particle -mi stays outside it, and a short list of adverbs, pronouns and
+//! Stress is the last syllable, as in espeak, but the negative -ma puts it on the syllable before (bormadi
+//! bˈɒrmadi; general knowledge of the language, no source was opened), the question particle -mi stays outside it, and a short list of adverbs, pronouns and
 //! loans has its own (bugun bˈuɡun, ertaga ertˈaɡa). The gold has too few such words to score this.
 
 use crate::Out;

@@ -1,8 +1,7 @@
 //! Mongolian grapheme-to-phoneme: Khalkha, Cyrillic script, to IPA. Rules only.
 //!
-//! espeak-ng has no Mongolian voice, so there is no notation to copy: standard IPA, following the analysis of
-//! Svantesson, Tsendina, Karlsson & Franzén, "The Phonology of Mongolian" (2005) as the Ulaanbaatar entries of
-//! Wiktionary transcribe it. The obstruent contrast is aspiration, not voicing: `б д` are `p t`, `п т к` `pʰ tʰ kʰ`,
+//! espeak-ng has no Mongolian voice, so there is no notation to copy: standard IPA, with the symbols and
+//! the vowel reduction of Wiktionary's hand-written Ulaanbaatar entries. The obstruent contrast is aspiration, not voicing: `б д` are `p t`, `п т к` `pʰ tʰ kʰ`,
 //! `ч` `tɕʰ`, `ж` `tɕ`, `ц` `tsʰ`, `з` `ts`, `ш` `ɕ`, `л` `ɮ`, `р` `r`, `х` `x`, `в` `w`; `г` is uvular `ɢ` before a
 //! back vowel and `ɡ` elsewhere; `н` is `ŋ` at the end of a word and before a velar, `m` before a labial.
 //!
@@ -17,7 +16,7 @@
 //! Loans (к ф щ, or front and back vowels in one word) keep full vowels, and the stress of the Russian word when a
 //! Russian dictionary has it.
 //!
-//! Stress (Walker 1997): the last long vowel that is not in the final syllable, else a long final one, else the first
+//! Stress (general knowledge, checked against the marks of those entries): the last long vowel that is not in the final syllable, else a long final one, else the first
 //! syllable.
 //!
 //! Not modelled: the raising of э to i in the speech of Ulaanbaatar, umlaut before a palatalised consonant, devoicing.

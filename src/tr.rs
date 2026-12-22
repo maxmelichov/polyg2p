@@ -11,8 +11,8 @@
 //!   `g` is palatal `ɟ` next to front vowels (espeak writes `k` plain).
 //! * `ğ` lengthens a preceding back vowel (`dağ` → `dˈaː`, `ağa` → `aː`),
 //!   is `j` after `e`/`i`, and `ɯɯ` after `ı` (espeak prints a long `ɯ` that way).
-//! * Stress is marked right before the vowel (`kitˈap`). As in Inkelas & Orgun (2003, *Phonology* 20) every
-//!   candidate is collected and the leftmost wins; without one the last syllable is stressed:
+//! * Stress is marked right before the vowel (`kitˈap`). Every candidate is collected and the leftmost wins (the
+//!   method of the MIT package turkce-vurgu, whose README credits it to Oflazer & Inkelas); without one the last syllable is stressed:
 //!   a root with a stress of its own (`tr_roots.rs`: `loˈkanta`, `ˈankaɾa`), which it keeps before every suffix;
 //!   the syllable before an unstressable suffix (negative `-ma`, copular `-dır -(y)dı -(y)sa -(y)mış`, person
 //!   endings, `-ken`, `-(y)la`, `-ca`); the first syllable of `-ıyor -arak -ınca`. The aorist negative keeps the
@@ -220,7 +220,7 @@ fn vowels(s: &str) -> usize {
     s.chars().filter(|&c| is_vowel(c)).count()
 }
 
-/// Sezer's rule for place names and foreign names (Sezer 1981): the penult, or the antepenult when it is heavy and the
+/// Sezer's rule for place names and foreign names (as stated in the turkce-vurgu README): the penult, or the antepenult when it is heavy and the
 /// penult is light (kaliˈforniya, avustˈralya, suˈriye). Vowel index from the first.
 fn sezer(w: &str) -> usize {
     let c: Vec<char> = w.chars().collect();
@@ -840,7 +840,7 @@ mod tests {
         }
     }
 
-    /// Stress examples of Inkelas & Orgun 2003, Göksel & Kerslake 2005 and Sezer 1981.
+    /// Stress examples from the literature list of turkce-vurgu (tests/literatur.tsv, MIT).
     #[test]
     fn stress_of_the_literature() {
         for (w, p) in [
