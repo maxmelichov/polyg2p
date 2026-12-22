@@ -5,15 +5,18 @@ espeak-ng voice.
 
 * Tones are written as in our Punjabi: a tone letter right after the vowel. `घ झ ढ ध भ` at the beginning of a word are
   `k tʃ ʈ t p` with a low tone (`घर kə˩ɾ`), elsewhere `ɡ dʒ ɖ d b` with a high tone on the vowel before (`दुद्ध dʊ˥dd`).
-* `ह` after a vowel, `ह्` and the apostrophe are a high tone (`बीह् biː˥`, `पं'जी pə˥ndʒiː`); `ह` after an initial consonant
-  is a low tone (`ज्हार dʒaː˩ɾ`).
+* `ह` before a vowel is no consonant but a low tone on it (`हत्थ ə˩ttʰ`, `पहाड़ pəˈaː˩ɽ`, `ज्हार dʒaː˩ɾ`); after a vowel, `ह्` and the
+  apostrophe are a high tone (`बीह् biː˥`, `पं'जी pə˥ndʒiː`).
 * The inherent vowel `ə` is dropped as in Hindi; `ऐ औ` = `ɛː ɔː`.
 
 The tones of the numerals agree with U. S. Bahri's transcriptions (in E. Chan, "Numeral Systems of the World's
 Languages"): `trí`, `bíí` high, `jàr` low.
 
-Sources: Gupta's and Ghai's grammars, Wikipedia on the tones and their spelling. Number words: AI4Bharat
-indic-numtowords (MIT).
+Sources: en.wikipedia.org Dogri_language (read 2026-12-22): sounds, and the tones with their spelling. The loss of
+the inherent vowel and the stress follow Hindi and are not from a source. Number words: AI4Bharat indic-numtowords
+(MIT); their tones agree with U. S. Bahri in E. Chan, "Numeral Systems of the World's Languages". Symbols: Unicode
+CLDR; decimal, minus, % and ° are the Hindi words of Unicode CLDR.
 
-Known gaps: `घ झ ढ ध भ` before a stressed vowel in the middle of a word have a low tone after them in speech, the file
-always writes the high tone before them. Not checked by a native speaker.
+Known gaps: `घ झ ढ ध भ ढ़` between a short and a long vowel give the low tone (`पढ़ाई pəɽˈaː˩iː`) unless the long vowel ends the
+word (`पढ़ी pˈə˥ɽiː`); the article gives the first half of that rule, the exception is an assumption after Punjabi. Not checked by
+a native speaker.
