@@ -21,7 +21,7 @@ DEST = os.path.join(ROOT, "bindings", "python", "python", "polyg2p", "data")
 
 # file -> licence of its source
 ALLOW = {
-    "en.lex": "CMUdict (BSD-style)",
+    "en.lex": "CMUdict (BSD-style) + Moby Pronunciator (public domain) + tools/en_new.tsv",
     "en.g2p": "trained on CMUdict (BSD-style)",
     "ru_accents.lex": "RUAccent dictionaries (Apache-2.0)",
     "ru_homographs.lex": "RUAccent dictionaries (Apache-2.0)",

@@ -37,6 +37,10 @@ en.lex (English lexicon) and en.g2p (English out-of-vocabulary model)
     LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
     CONSEQUENTIAL DAMAGES ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE.
 
+    Words the CMU dictionary does not list are added from the Moby Pronunciator II by Grady Ward (public domain;
+    Project Gutenberg ebook 3205, https://www.gutenberg.org/ebooks/3205), converted by tools/en_moby.py, and from
+    tools/en_new.tsv (newer words and names, written by the polyg2p authors).
+
 data/en_gb_lex.tsv (Southern British forms of about 1,000 words)
     Derived from Britfone 3.0.1 (https://github.com/JoseLlarena/Britfone), which is
     distributed under the following licence:
