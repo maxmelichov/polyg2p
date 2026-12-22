@@ -4,8 +4,8 @@
 // the end and ñ are ŋ (also before p and b). The accents show the stress; without one it is the penult, or the last
 // syllable of a word in a consonant or eu. Doubled consonants only show a short stressed vowel but are kept long.
 // Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Ligurian" (Sivero), and the
-// Wiktionary entries (ùnze, trézze, chìnze, dîsètte), in the grafia ofiçiâ; 2000 is doî mîa (Chan: doemila), milioìn,
-// miliardi as in the FLORES-200 sentences.
+// Wiktionary entries (ùnze, trézze, chìnze, dîsètte), in the grafia ofiçiâ; 2000 is doemîa (Chan doemila, doemia in
+// the Ligurian Wikipedia), milioìn, miliardi as in the FLORES-200 sentences.
 name = Ligurian
 alias = lij-it genoese
 script = Latn
@@ -219,7 +219,8 @@ o a i e l' d' n' de da do a-o in into con pe che se me te ghe ne ò un uña
 300: trexénto[ >>]
 400: << çénto[ >>]
 1000: mìlle[ >>]
-2000: << mîa[ >>]
+2000: doemîa[ >>]
+3000: << mîa[ >>]
 1000000: un milión[ >>]
 2000000: << milioìn[ >>]
 1000000000: un miliàrdo[ >>]
