@@ -27,6 +27,64 @@ fn indian_grouping(lang: Lang) -> bool {
     )
 }
 
+/// A number with two or more separators of one kind between groups of three digits is grouped by them, whatever the
+/// language uses: `1,250,000` and `1.250.000` are the same number everywhere, never a decimal. Written here with the
+/// separators of `lang` (`1,250,000.50` in German text: `1.250.000,50`), which every number reader knows.
+pub fn own_groups(text: &str, lang: Lang) -> std::borrow::Cow<'_, str> {
+    let digit = |c: char| c.is_ascii_digit() || !c.is_ascii() && crate::native_digit(c).is_some();
+    if !text.contains([',', '.']) || !text.contains(digit) {
+        return text.into();
+    }
+    let comma = comma_thousands(lang) || matches!(lang, Lang::Ja | Lang::Zh | Lang::ZhTw | Lang::Yue) || lang.base() == Lang::En;
+    // (ru.rs groups by spaces only)
+    let (thou, dec) = if comma { (',', '.') } else if lang == Lang::Ru { ('\u{A0}', ',') } else { ('.', ',') };
+    let c: Vec<char> = text.chars().collect();
+    let run = |i: usize| c.get(i..).map_or(0, |r| r.iter().take_while(|&&x| digit(x)).count());
+    let mut out: Option<Vec<char>> = None;
+    let mut i = 0;
+    while i < c.len() {
+        let n = run(i);
+        if n == 0 {
+            i += 1;
+            continue;
+        }
+        let (start, mut e) = (i, i + n);
+        // the whole number, to go on after it
+        let end = {
+            let mut k = e;
+            while matches!(c.get(k), Some(',' | '.')) && run(k + 1) > 0 {
+                k += 1 + run(k + 1);
+            }
+            k
+        };
+        i = end;
+        let sep = c.get(e).copied().unwrap_or(' ');
+        if n > 3 || c[start] == '0' || !matches!(sep, ',' | '.') || start > 0 && (c[start - 1].is_alphanumeric() || c[start - 1] == '/') {
+            continue;
+        }
+        let mut groups = 0;
+        while c.get(e) == Some(&sep) && run(e + 1) == 3 {
+            e += 4;
+            groups += 1;
+        }
+        let fraction = e < end && c[e] != sep && e + 1 + run(e + 1) == end;
+        let small = |k: usize| c[k..k + 3].iter().filter_map(|&d| d.to_digit(10)).fold(0, |a, d| a * 10 + d) <= 255;
+        let address = sep == '.' && groups == 3 && n == 3 && (0..4).all(|g| small(start + 4 * g));
+        if sep == thou || groups < 2 || !(e == end || fraction) || address {
+            continue;
+        }
+        let o = out.get_or_insert_with(|| c.clone());
+        for (k, x) in o[start..end].iter_mut().enumerate() {
+            if *x == sep {
+                *x = thou;
+            } else if fraction && start + k == e {
+                *x = dec;
+            }
+        }
+    }
+    out.map_or(text.into(), |o| o.into_iter().collect::<String>().into())
+}
+
 /// Languages added after the original set: they read a decimal fraction digit by digit.
 fn digitwise_fraction(lang: Lang) -> bool {
     matches!(
@@ -941,6 +999,19 @@ mod tests {
 
     /// No number of up to 40 digits may panic in any language (fr, uk, tr, ro
     /// and id used to index past their scale tables).
+    #[test]
+    fn two_separators_of_a_kind_group() {
+        for (l, a, b) in [
+            (Lang::De, "1,250,000 und 1,250", "1.250.000 und 1,250"),
+            (Lang::De, "1,250,000.50", "1.250.000,50"),
+            (Lang::En, "1.250.000 or 1.250.000,5", "1,250,000 or 1,250,000.5"),
+            (Lang::En, "1.250 1.25.000 192.168.100.200 v1.250.000", "1.250 1.25.000 192.168.100.200 v1.250.000"),
+            (Lang::Hi, "१.२५०.०००", "१,२५०,०००"),
+        ] {
+            assert_eq!(own_groups(a, l), b);
+        }
+    }
+
     #[test]
     fn long_numbers_do_not_panic() {
         let langs = [

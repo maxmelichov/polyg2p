@@ -926,6 +926,7 @@ impl G2p {
     pub fn phonemize(&self, text: &str, lang: Lang) -> String {
         // a token of thousands of letters or digits is read in pieces
         let text = &*text::cap_tokens(text);
+        let text = &*num::own_groups(text, lang);
         // canonically equivalent spellings read the same: decomposed input (a + U+0308, й as и + U+0306,
         // kana with a separate voicing mark) is composed first, since the letter rules match composed letters
         if !unicode_normalization::is_nfc(text) {
@@ -1165,6 +1166,7 @@ impl G2p {
             return Vec::new();
         }
         let text = &*text::cap_tokens(text);
+        let text = &*num::own_groups(text, lang);
         if !unicode_normalization::is_nfc(text) {
             use unicode_normalization::UnicodeNormalization;
             return self.phonemize_words(&text.nfc().collect::<String>(), lang);

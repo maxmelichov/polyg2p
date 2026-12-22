@@ -297,3 +297,18 @@ fn russian_digits_after_a_letter() {
     assert!(p("ru", "3:1").contains("ɐdʲˈin"), "{}", p("ru", "3:1"));
     assert!(p("ru", "21").starts_with("dvˈaʦːɨtʲ ɐdʲˈin"));
 }
+
+/// Two or more separators of a kind between groups of three are thousands in every language; one follows the file.
+#[test]
+fn grouped_numbers_in_every_language() {
+    let g = G2p::new(None);
+    let mut langs: Vec<Lang> = Lang::ALL.iter().copied().filter(|l| l.implemented()).collect();
+    langs.extend(polyg2p::ruleset::all().iter().filter_map(|e| Lang::parse(e.code)));
+    for l in langs {
+        let want = g.phonemize("1250000", l);
+        for t in ["1,250,000", "1.250.000"] {
+            assert_eq!(g.phonemize(t, l), want, "{} {t}", l.code());
+        }
+    }
+    assert_eq!(p("cy", "£1,250,000"), p("cy", "£1250000"));
+}
