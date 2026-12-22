@@ -1670,7 +1670,8 @@ impl G2p {
         }
         // a Latin-script word inside text of a non-Latin-script language (iPhone, KBS): the English engine reads it,
         // and the language's letter names (else English's) spell it when English has nothing
-        if lang.is_non_latin() && is_latin_word(w) && !(matches!(lang, Lang::Uk | Lang::El) && w.chars().count() == 1) {
+        let own = lang.rule_file().is_some_and(|e| e.rules().reads(w));
+        if !own && lang.is_non_latin() && is_latin_word(w) && !(matches!(lang, Lang::Uk | Lang::El) && w.chars().count() == 1) {
             let ph = self.english().word(w, outs);
             let ph = if ph.trim().is_empty() { spell::spell(w, lang).or_else(|| spell::spell(w, Lang::Es)).unwrap_or_default() } else { ph };
             outs.push(Out { ph, punct: String::new(), pause_after: false, src: w.to_lowercase(), cap: w.chars().next().is_some_and(char::is_uppercase) });
@@ -1679,7 +1680,7 @@ impl G2p {
         // a word written wholly in another script that a served language reads (a Cyrillic or Greek name in
         // Latin-script text, Hangul in Hindi text) is read by that language instead of being dropped
         // (a lone letter is a symbol or a label there: 2π, α β γ, γ rays)
-        if let Some(other) = script_lang(w).filter(|&o| o.implemented() && script_of(o) != script_of(lang.base()) && w.chars().filter(|c| c.is_alphabetic()).count() > 1) {
+        if let Some(other) = script_lang(w).filter(|&o| !own && o.implemented() && script_of(o) != script_of(lang.base()) && w.chars().filter(|c| c.is_alphabetic()).count() > 1) {
             {
                 let mut sub = Vec::new();
                 self.push_word(&mut sub, w, other);

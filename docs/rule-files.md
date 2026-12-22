@@ -31,7 +31,9 @@ keeps its number), `apostrophe = ʻ` (every kind of quote mark next to a letter 
 word or phrase; `ʼ always`: also in such a pair), `spelling_of = az` (a second script of a
 language the package reads, in Rust or by a rule file: only `[pre]` is needed, it writes the word in the other
 language's spelling, and that language reads the whole text with its numbers, stress and symbols), `jamo = yes` (Hangul syllables are split into letters), `ties = yes` (keep tie bars in the output), `include = xx` (start from another
-file: its rewrites run first, its `[map]` rules lose against this file's, single entries here replace its entries).
+file: its rewrites run first, its `[map]` rules lose against this file's, single entries here replace its entries; the other file may have an
+`include` itself). A word in another script is read by the file when its rules cover all its letters, else by that
+script's language.
 
 **`[classes]`** `V = a e i o u`. Members are separated by spaces and may be longer than one letter; `{FV}` inside a
 definition inserts another class.
@@ -83,7 +85,7 @@ before the number, `range` = the word between the numbers of `5–10 km`, `times
 | `#` | word boundary (contexts) |
 | `{NAME}` | a member of a class; on the right side the member in the same place of that class: `{D} > {T} / _#`, `{V} > {V}ː / _{C}{V}`. `{NAME:2}` picks by the second class of the left side |
 | `[abc]` | one of these letters / phones |
-| `(ch\|x\|{V})` | one of these sequences |
+| `(ch\|x\|{V})` | one of these sequences (plain ones, or a whole class) |
 | `{*}` | anything (one unit) |
 | `x?` `x*` `x+` | optional, repeated (contexts) |
 | `~x` | not x here; takes no room (contexts): `n > ŋ / _~{V}` |
