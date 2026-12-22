@@ -1,0 +1,132 @@
+// Meadow Mari (Eastern Mari literary language), Cyrillic. ы is the reduced vowel [ə], в is [β], р a tap.
+// Stress: the last full vowel, but a final е о ӧ (from a reduced vowel) does not count; words with reduced vowels only have
+// it on the first syllable. д г after a vowel are fricatives [ð ɣ] in careful native speech; plain stops are written.
+// Sources: Wikipedia "Mari language", "Meadow Mari language" (after Riese, Bradley, Guseva; Alhoniemi), Wiktionary
+// number list, Chan, Numeral Systems (number words).
+// gold for the evaluation: IPA of the English Wiktionary, not in the WikiPron set (see docs/results/mhr.md).
+name = Meadow Mari
+alias = chm
+script = Cyrl
+decimal = запятой
+minus = минус
+
+[classes]
+v = а е ё и о ӧ у ӱ ы э ю я
+s = ю я ь ё
+F = ɑ e i o ø u y
+P = p t k s ʃ t͡ɕ t͡s f x ɕ
+B = b d ɡ z ʒ
+T = p t k s ʃ
+
+[map]
+а > ɑ
+б > b
+в > β
+г > ɡ
+д > d
+дд > dː
+е > e
+е > j e / #_ | {v}_ | [ъь]_
+ё > o
+ё > j o / #_ | {v}_ | [ъьб]_
+ж > ʒ
+з > z
+и > i
+й > j
+к > k
+кк > kː
+л > l
+л > ʎ / _{s}
+лл > lː
+м > m
+мм > mː
+н > n
+н > ɲ / _{s}
+н > ɲ / _ч
+нн > nː
+ҥ > ŋ
+о > o
+ӧ > ø
+п > p
+пп > pː
+р > ɾ
+с > s
+сс > sː
+т > t
+т > tʲ / _ь
+тт > tː
+у > u
+ӱ > y
+ф > f
+х > x
+ц > t͡s
+ч > t͡ɕ
+ш > ʃ
+шш > ʃː
+щ > ɕ
+ъ > 0
+ы > ə
+ь > 0
+э > e
+ю > u
+ю > j u / #_ | {v}_ | [ъь]_
+я > ɑ
+я > j ɑ / #_ | {v}_ | [ъь]_
+
+[post]
+b > p / _#
+d > t / _#
+ɡ > k / _#
+{B} << {T} / _{P}
+e > e̞ / _#
+o > o̞ / _#
+ø > ø̞ / _#
+
+[stress]
+last {F}
+initial
+
+[final]
+e̞ > e
+o̞ > o
+ø̞ > ø
+
+[clitics]
+влак да ден дене деч дек гыч гай
+
+[num]
+0: ноль
+1: ик
+2: кок
+3: кум
+4: ныл
+5: вич
+6: куд
+7: шым
+8: кандаш
+9: индеш
+10: лу
+11: лат>>
+20: коло[ >>]
+30: кумло[ >>]
+40: нылле[ >>]
+50: витле[ >>]
+60: кудло[ >>]
+70: шымле[ >>]
+80: кандашле[ >>]
+90: индешле[ >>]
+100: шӱдӧ[ >>]
+200: <<шӱдӧ[ >>]
+1000: тӱжем[ >>]
+2000: << тӱжем[ >>]
+1000000: миллион[ >>]
+2000000: << миллион[ >>]
+1000000000: миллиард[ >>]
+2000000000: << миллиард[ >>]
+
+[symbols]
+% = процент
+& = да
++ = плюс
+€ = евро
+$ = доллар
