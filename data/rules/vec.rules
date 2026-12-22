@@ -1,0 +1,190 @@
+// Venetian, the central and lagoon speech, in the spelling with x or z for z and ł for the weak l (Grafia Veneta Unitaria, DECA).
+// Sources: Zamboni, Veneto (1975); Regione del Veneto, Grafia Veneta Unitaria (1995); Academia de ła Bona Creansa, Grafia ofiçial;
+// Wikipedia "Venetian language"; CLDR rbnf vec (Unicode licence) and Omniglot for the number words.
+// x z are z, ç s ss s, c+e,i t͡ʃ, g+e,i d͡ʒ, j j, gn ɲ, no long consonants; n in the coda is ŋ. ł is silent next to e, i, else a short e̯.
+// Stress: penult after a vowel, last after a consonant, else the accent. è ò are open; unmarked stressed e o are closed except as in [final].
+name = Venetian
+alias = vec-it
+script = Latn
+gold = vec_latn_broad wikt_vec
+decimal = vìrgoła
+minus = manca
+
+[classes]
+V = a e i o u à è é ì ò ó ù ł
+C = b c ç d f g h j k l m n p q r s t v x z
+F = e i è é ì
+K = p b t d k ɡ f v s z ʃ ʒ t͡s d͡z t͡ʃ d͡ʒ m n ŋ ɲ l r ɾ j w
+
+[map]
+a > a
+à > ˈa
+b > b
+bb > b
+c > k
+cc > k
+c > t͡ʃ / _{F} | _#
+cc > t͡ʃ / _{F}
+ci > t͡ʃ / _[aouàòóù]
+cci > t͡ʃ / _[aouàòóù]
+ch > k
+cch > k
+ç > s
+çi > sj / _[aoàòó]
+d > d
+dd > d
+e > e
+è > ˈɛ
+é > ˈe
+f > f
+ff > f
+g > ɡ
+gg > ɡ
+g > d͡ʒ / _{F}
+gg > d͡ʒ / _{F}
+gi > d͡ʒ / _[aouàòóù]
+ggi > d͡ʒ / _[aouàòóù]
+gh > ɡ
+gn > ɲ
+gni > ɲ / _[aouàòóù]
+gli > j / _[aouàòóù]
+h > 0
+i > i
+i > j / {C}_[aeoàèéòó] | [aeou]_{V}
+ì > ˈi
+j > j
+k > k
+l > l
+ll > l
+ł > e̯
+ł > 0 / _[eièéì] | [eièéì]_
+m > m
+mm > m
+n > n
+nn > n
+o > o
+ò > ˈɔ
+ó > ˈo
+p > p
+pp > p
+q > k
+qu > kw
+r > r
+rr > r
+s > s
+s > z / _[bdglmnrv]
+ss > s
+s-c > st͡ʃ
+sc > st͡ʃ / _{F}
+sci > st͡ʃ / _[aouàòóù]
+t > t
+tt > t
+u > u
+u > w / [cg]_[aeioàèéìòó]
+ù > ˈu
+v > v
+vv > v
+w > v
+x > z
+xe > ˈze / #_#
+y > i
+z > z
+zz > t͡s
+zh > s
+' > 0
+
+[post]
+n > ŋ / _# | _{K}
+m > ŋ / _#
+
+[stress]
+-1 / _{K}+#
+-1 / _[jw]#
+penult
+
+[final]
+ˈe > ˈɛ / _[ao]# | _[jrl][aoei]# | _ŋt[aoei]# | #{K}{K}_ŋ#      // sorełe, fero, vento, tren
+ˈo > ˈɔ / _r[aoei]# | _t͡ʃ[aoei]# | _to# | _[dn]j[ao]# | _{K}ik
+
+[words]
+e e
+el el
+i i
+la la
+ła e̯a
+łe e
+ło e̯o
+li li
+no nˈɔ
+xe zˈe
+ze zˈe
+mi mˈi
+ti tˈi
+nialtri njˈaltri
+cuando kwˈando
+cosa kˈɔsa
+
+[clitics]
+el la ła łe ło i int inte int' ze un na uno una de del deła dei a al ała in co con par da che se me te ghe ve ne so to e o su ga xe
+
+[num]
+0: zero
+1: uno
+2: do
+3: tre
+4: cuatro
+5: sincue
+6: sìe
+7: sete
+8: oto
+9: nove
+10: dieze
+11: ùndeze
+12: dódeze
+13: trèdeze
+14: cuatòrdeze
+15: cuìndeze
+16: sédeze
+17: disete
+18: dizdoto
+19: diznove
+20: vinti
+21: vintiuno
+22: vinti>>
+30: trenta
+31: trentauno
+32: trenta>>
+40: cuaranta
+41: cuarantauno
+42: cuaranta>>
+50: sincuanta
+51: sincuantauno
+52: sincuanta>>
+60: sesanta
+61: sesantauno
+62: sesanta>>
+70: setanta
+71: setantauno
+72: setanta>>
+80: otanta
+81: otantauno
+82: otanta>>
+90: novanta
+91: novantauno
+92: novanta>>
+100: sento[ >>]
+200: <<zento[ >>]
+400: <<sento[ >>]
+1000: miłe[ >>]
+2000: << miła[ >>]
+1000000: un miłion[ >>]
+2000000: << miłioni[ >>]
+1000000000: un miliardo[ >>]
+2000000000: << miliardi[ >>]
+
+[symbols]
+% = par sento
+& = e
++ = pi
+€ = euro
+$ = dołari
