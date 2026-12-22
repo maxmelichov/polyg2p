@@ -1,0 +1,184 @@
+// Nogai (literary), Cyrillic. Written from published descriptions:
+// en.wikipedia.org/wiki/Nogai_language (phoneme tables, letters; къ гъ were taken out of the alphabet in 1944).
+// The spelling does not show: к г are uvular q ʁ in back-vowel words; в is w in native words (сув suw), v at the start of
+// loans; е is je at the start and after a vowel. Stress: last syllable.
+name = Nogai
+alias = nogay nog-ru
+script = Cyrl
+status = unmeasured
+minus = минус
+
+[classes]
+BV = а о у ы я ё ю
+FV = е и э ә ө ү
+L = а о у ы я ё ю е и э ә ө ү
+CC = б в г д ж з й к л м н ң п р с т ф х ц ч ш щ
+V = ɑ æ e i o ø u y ɯ
+
+[text]
+// 3-ши, 21-ншы: the short spelling of the ordinal ending
+0 > н / {digit}-_ш(и|ы)~{letter}
+
+[pre]
+// the number is read as an ordinal, its ending is not read twice
+нши > 0 / #_#
+ншы > 0 / #_#
+// the letter pairs as one sign, so that the back vowels а о у are only those of back words
+аь > ә
+оь > ө
+уь > ү
+нъ > ң
+къ > қ
+гъ > ғ
+ю > йү / _{CC}+{FV} | {FV}_ | #_к#
+ё > йо
+ю > йу
+я > йа
+
+[map]
+а > ɑ
+ә > æ
+б > b
+в > w
+в > v / #_
+г > ɡ / _{CC}*{FV}
+г > ʁ / _{CC}*{BV} | {BV}{CC}*_
+г > ɡ
+ғ > ʁ
+д > d
+е > e
+е > je / #_ | {L}_ | ъ_ | ь_
+ж > ʒ
+з > z
+и > i
+й > j
+к > k / _{CC}*{FV}
+к > q / _{CC}*{BV} | {BV}{CC}*_
+к > k
+қ > q
+л > l
+м > m
+н > n
+ң > ŋ
+о > o
+ө > ø
+п > p
+р > r
+с > s
+т > t
+у > u
+ү > y
+ф > f
+х > χ
+ц > t͡s
+ч > t͡ʃ
+ш > ʃ
+щ > ʃ
+ъ > 0
+ы > ɯ
+ь > 0
+э > e
+
+[words]
+килограмм kiloɡrˈɑm
+грамм ɡrˈɑm
+плюс plʲˈus
+евро jevrˈo
+юз jˈyz
+
+[stress]
+mono = yes
+final
+
+[clitics]
+да де та те эм ман мен бан бен пан пен бу ол не
+
+[symbols]
+% = процент
+& = эм
++ = плюс
+€ = евро
+$ = доллар
+₽ = маьнет
+° = градус
+№ = номер
+
+[units]
+км = километр
+м = метр
+см = сантиметр
+мм = миллиметр
+кг = килограмм
+г = грамм
+л = литр
+га = гектар
+
+[num]
+%cardinal
+0: ноль
+1: бир
+2: эки
+3: уьш
+4: доьрт
+5: бес
+6: алты
+7: йети
+8: сегиз
+9: тогыз
+10: он[ >>]
+20: йырма[ >>]
+30: отыз[ >>]
+40: кырк[ >>]
+50: элли[ >>]
+60: алпыс[ >>]
+70: йетпис[ >>]
+80: сексен[ >>]
+90: токсан[ >>]
+100: юз[ >>]
+200: << юз[ >>]
+1000: мынъ[ >>]
+2000: << мынъ[ >>]
+1000000: << миллион[ >>]
+1000000000: << миллиард[ >>]
+1000000000000: << триллион[ >>]
+%ordinal
+0: нолинши
+1: биринши
+2: экинши
+3: уьшинши
+4: доьртинши
+5: бесинши
+6: алтыншы
+7: йетинши
+8: сегизинши
+9: тогызыншы
+10: оныншы
+11: он >>
+20: йырманшы
+21: йырма >>
+30: отызыншы
+31: отыз >>
+40: кыркыншы
+41: кырк >>
+50: эллинши
+51: элли >>
+60: алпысыншы
+61: алпыс >>
+70: йетписинши
+71: йетпис >>
+80: сексенинши
+81: сексен >>
+90: токсаныншы
+91: токсан >>
+100: юзинши
+101: юз >>
+200: <%cardinal< юзинши
+201: <%cardinal< юз >>
+1000: мынъыншы
+1001: мынъ >>
+2000: <%cardinal< мынъыншы
+2001: <%cardinal< мынъ >>
+1000000: <%cardinal< миллионыншы
+1000001: <%cardinal< миллион >>
+1000000000: <%cardinal< миллиардыншы
+1000000001: <%cardinal< миллиард >>

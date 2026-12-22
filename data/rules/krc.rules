@@ -1,0 +1,187 @@
+// Karachay-Balkar, Cyrillic: the Karachay spelling (дж, нъ) and the Balkar one (ж, нг). Written from published descriptions:
+// en.wikipedia.org/wiki/Karachay-Balkar_language (phoneme tables, notes on the letters).
+// The spelling does not show: ё ю at the start and after a consonant are the front vowels ø y (юч yt͡ʃ, ёгюз øɡyz), я after one
+// is æ, elsewhere jo ju ja (loans with an initial ю are read y too); у beside another
+// vowel is the consonant w (тау tɑw, суу suw), which some books write ў or у́; the Karachay final б is p (болуб bolup).
+// Balkar ж is read ʒ, Karachay дж d͡ʒ. Stress: last syllable.
+name = Karachay-Balkar
+alias = karachay balkar krc-ru
+script = Cyrl
+status = unmeasured
+minus = минус
+
+[classes]
+L = а е ё и о у ы э ю я ә
+F = е и э ё ю
+CC = б в г д ж з й к л м н п р с т ф х ц ч ш щ
+V = ɑ æ e i o ø u y ɯ
+
+[text]
+// 3-чю, 21-чи: the short spelling of the ordinal ending
+0 > н / {digit}-_ч(и|ы|у|ю)~{letter}
+
+[pre]
+// the palochka and hard signs of other keyboards
+’ > ъ
+// 3-нчю: the number is read as an ordinal, its ending is not read twice
+нчи > 0 / #_#
+нчы > 0 / #_#
+нчу > 0 / #_#
+нчю > 0 / #_#
+
+[map]
+а > ɑ
+б > b
+в > v
+г > ɡ
+гъ > ʁ
+д > d
+дж > d͡ʒ
+е > e
+е > je / #_ | {L}_ | ъ_ | ь_
+ё > ø
+ё > jo / {L}_ | ъ_ | ь_
+ж > ʒ
+з > z
+и > i
+й > j
+к > k
+къ > q
+л > l
+м > m
+н > n
+нг > ŋ
+нъ > ŋ
+о > o
+п > p
+р > r
+с > s
+т > t
+у > u
+у́ > w
+ў > w
+ӱ > w
+ф > f
+х > χ
+ц > t͡s
+ч > t͡ʃ
+ш > ʃ
+щ > ʃ
+ъ > 0
+ы > ɯ
+ь > 0
+э > e
+ю > y
+ю > jy / {F}_
+ю > ju / {L}_ | ъ_ | ь_
+я > æ
+я > jɑ / #_ | {L}_ | ъ_ | ь_
+
+[post]
+// у after a vowel, one after the other: джууукъ d͡ʒuwuq; and before one at the start: уа wɑ
+u >> w / {V}_
+u > w / #_{V}
+b > p / _#
+
+[stress]
+mono = yes
+final
+
+[words]
+килограмм kiloɡrˈɑm
+грамм ɡrˈɑm
+плюс plʲˈus
+евро jevrˈo
+
+[clitics]
+да де бла эм бу ол не уа
+
+[symbols]
+% = процент
+& = бла
++ = плюс
+€ = евро
+$ = доллар
+₽ = сом
+° = градус
+№ = номер
+
+[units]
+км = километр
+м = метр
+см = сантиметр
+мм = миллиметр
+кг = килограмм
+г = грамм
+л = литр
+га = гектар
+
+[num]
+%cardinal
+0: ноль
+1: бир
+2: эки
+3: юч
+4: тёрт
+5: беш
+6: алты
+7: джети
+8: сегиз
+9: тогъуз
+10: он[ >>]
+20: джыйырма[ >>]
+30: отуз[ >>]
+40: къыркъ[ >>]
+50: элли[ >>]
+60: алтмыш[ >>]
+70: джетмиш[ >>]
+80: сексен[ >>]
+90: токъсан[ >>]
+100: джюз[ >>]
+200: << джюз[ >>]
+1000: минг[ >>]
+2000: << минг[ >>]
+1000000: << миллион[ >>]
+1000000000: << миллиард[ >>]
+1000000000000: << триллион[ >>]
+%ordinal
+0: нолинчи
+1: биринчи
+2: экинчи
+3: ючюнчю
+4: тёртюнчю
+5: бешинчи
+6: алтынчы
+7: джетинчи
+8: сегизинчи
+9: тогъузунчу
+10: онунчу
+11: он >>
+20: джыйырманчы
+21: джыйырма >>
+30: отузунчу
+31: отуз >>
+40: къыркъынчы
+41: къыркъ >>
+50: эллинчи
+51: элли >>
+60: алтмышынчы
+61: алтмыш >>
+70: джетмишинчи
+71: джетмиш >>
+80: сексенинчи
+81: сексен >>
+90: токъсанынчы
+91: токъсан >>
+100: джюзюнчю
+101: джюз >>
+200: <%cardinal< джюзюнчю
+201: <%cardinal< джюз >>
+1000: мингинчи
+1001: минг >>
+2000: <%cardinal< мингинчи
+2001: <%cardinal< минг >>
+1000000: <%cardinal< миллионунчу
+1000001: <%cardinal< миллион >>
+1000000000: <%cardinal< миллиардынчы
+1000000001: <%cardinal< миллиард >>
