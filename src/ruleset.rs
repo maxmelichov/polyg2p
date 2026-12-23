@@ -175,6 +175,8 @@ pub struct Rules {
     jamo: bool,
     /// `spelling_of = az`: `[pre]` writes the word in the spelling of this language, which reads the text
     pub spelling_of: Option<&'static str>,
+    /// `reader = fa`: the reading model of this language is used, and `<code>-read.tsv` changes the words it wrote (reader.rs)
+    pub reader: Option<&'static str>,
     words: HashMap<String, Vec<Seg>>,
     clitics: HashSet<String>,
     num: HashMap<&'static str, Vec<NumRule>>,
@@ -748,6 +750,7 @@ impl Rules {
                                 "range" => range = if included && !range.is_empty() { range } else { v },
                                 "times" => times = if included && !times.is_empty() { times } else { v },
                                 "spelling_of" => p.r.spelling_of = Some(v),
+                                "reader" => p.r.reader = Some(v),
                                 "jamo" => p.r.jamo = v == "yes",
                                 "dotless_i" => p.r.dotless_i = v == "yes",
                                 _ => return Err(format!("unknown key {k}")),
@@ -1719,7 +1722,7 @@ mod tests {
             assert!(crate::Lang::parse(e.code).is_some_and(|l| l.code() == e.code), "{}: the code belongs to another language", e.code);
             // (not every language has a word for 0; `g2p rules-check` lists those without)
             // Where the sources stop short, the file says nothing: 300 to 999 in Chuukese and Selayarese, Bhili above 100, Secoya above 20,
-            // Blackfoot from 3000, Chibcha from 400, Tumzabt from 10,000; Nimadi has no number words at all.
+            // Blackfoot from 3000, Chibcha from 400, Tumzabt from 10,000, Na'vi from 32,768; Nimadi has no number words at all.
             let stop = |n: u128| match e.code {
                 "chk" | "sly" => n % 1000 >= 300 || n >= 10_000,
                 "bhb" => n > 100,
@@ -1727,6 +1730,7 @@ mod tests {
                 "bla" => n >= 3000,
                 "chb" => n >= 400,
                 "mzb" => n >= 10_000,
+                "art-x-navi" => n >= 32_768,
                 "noe" => true,
                 _ => false,
             };

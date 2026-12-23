@@ -2,7 +2,9 @@
 // Sources: Wikipedia "Na'vi grammar" (letters with their sounds, both spellings, diphthongs); numbers from Wikibooks "Na'vi/Numbers".
 // px tx kx ejectives, ts [ts], ng [ŋ], ' [ʔ], ä [æ], ì [ɪ], e [ɛ], rr ll syllabic, r [ɾ], y [j]. The spelling with c g x for ts ng is not read.
 // The stress is distinctive (túte, tuté) and normally not written: only a written acute gives a stress mark.
-// The numbers are octal: 8 vol, 64 zam, 512 vozam, 4096 zazam.
+// The numbers are octal: 8 vol, 64 zam, 512 vozam, 4096 zazam. The rest is joined to zam, vozam and zazam, which lose their m before it except
+// before -aw (zamaw, zamun, zavolaw, mezavolaw): W. Annis, "Horen Lì'fyayä leNa'vi", 4.1.3. P. Frommer's list of the powers of eight (letter
+// quoted on forum.learnnavi.org, 2010) ends with zazam as well: numbers from 32,768 on have no word and are not read.
 name = Na'vi
 alias = navi
 script = Latn
@@ -78,27 +80,59 @@ none
 49/48: puvo>%one>
 56: kívol
 57/56: kivo>%one>
-64/64: zam[ >>]
-128/64: <%mul<zam[ >>]
-512/512: vózam[ >>]
-1024/512: <%pre<vozam[ >>]
-4096/4096: zazam[ >>]
-8192/4096: <%pre<zazam[ >>]
-%mul
-2: mé
-3: pxé
-4: tsî
+64: zam
+65/64: za>%rest>
+128: mézam
+129/64: meza>%rest>
+192: pxézam
+193/64: pxeza>%rest>
+256: tsîzam
+257/64: tsìza>%rest>
+320: mŕrzam
+321/64: mrrza>%rest>
+384: púzam
+385/64: puza>%rest>
+448: kízam
+449/64: kiza>%rest>
+512: vózam
+513/512: voza>%rest>
+1024: mevozam
+1025/512: mevoza>%rest>
+1536: pxevozam
+1537/512: pxevoza>%rest>
+2048: tsìvozam
+2049/512: tsìvoza>%rest>
+2560: mrrvozam
+2561/512: mrrvoza>%rest>
+3072: puvozam
+3073/512: puvoza>%rest>
+3584: kivozam
+3585/512: kivoza>%rest>
+4096: zazam
+4097/4096: zaza>%rest>
+8192: mezazam
+8193/4096: mezaza>%rest>
+12288: pxezazam
+12289/4096: pxezaza>%rest>
+16384: tsìzazam
+16385/4096: tsìzaza>%rest>
+20480: mrrzazam
+20481/4096: mrrzaza>%rest>
+24576: puzazam
+24577/4096: puzaza>%rest>
+28672: kizazam
+28673/4096: kizaza>%rest>
+32768: ;
+// what follows za-: the short forms with the stress, 8 and more as they are
+%rest
+1: máw
+2: mún
+3: péy
+4: sîng
 5: mŕr
-6: pú
-7: kí
-%pre
-1: ʼaw
-2: me
-3: pxe
-4: tsì
-5: mrr
-6: pu
-7: ki
+6: fú
+7: hín
+8: =%main=
 %one
 0: l
 1: láw

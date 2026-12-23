@@ -116,5 +116,5 @@ fn rulers_wars_and_lists() {
 #[test]
 fn an_ending_joins_a_spelled_acronym() {
     assert_eq!(p("hr", "BDP-a"), "bˌɛdˌɛpˈɛa");
-    assert_eq!(p("hr", "SAD-a"), "sˈada");
+    assert_eq!(p("hr", "SAD-a"), "ˌɛsˌadˈɛa");
 }

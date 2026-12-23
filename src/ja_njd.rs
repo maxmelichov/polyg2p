@@ -1180,7 +1180,7 @@ impl Njd {
         }
     }
 
-    /// Two readings the dictionary's costs get wrong in running text: 何 before の だ です とか でも なら is ナン (何の ナンノ),
+    /// Two readings the dictionary's costs get wrong in running text: 何 before の な だ です とか でも なら is ナン (何の ナンノ),
     /// and 他の is ホカノ.
     pub fn fix_readings(&mut self) {
         // は は は at the start is laughter, not the particle
@@ -1194,7 +1194,7 @@ impl Njd {
             let next = self.next(i).map(|x| self.s(x).to_string()).unwrap_or_default();
             let pron = self.nodes[i].pron().to_string();
             let new = match (self.s(i), pron.as_str(), next.as_str()) {
-                ("何", "ナニ", "の" | "だ" | "だっ" | "だろ" | "です" | "でしょ" | "とか" | "でも" | "なら") => Some(("ナン", 1)),
+                ("何", "ナニ", "の" | "な" | "だ" | "だっ" | "だろ" | "です" | "でしょ" | "とか" | "でも" | "なら") => Some(("ナン", 1)),
                 ("他", "タ", "の") => Some(("ホカ", 0)),
                 _ => None,
             };

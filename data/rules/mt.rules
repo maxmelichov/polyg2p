@@ -99,7 +99,9 @@ uʼ > u
 
 [post]
 // għi, għu: ɛj, ɔw; the ending -għu aw (jistgħu jɪstaw; aw or ow in Wikipedia "Maltese language", Phonology)
-ʕu > aw / {V}{C}*_ʃ?#
+// (W: the w of that ending, which has no stress: jistgħu jˈɪstaw, Wiktionary)
+ʕu > aW / {V}{C}*_#
+ʕu > aw / {V}{C}*_ʃ#
 ɛʕɪ > ɛː
 ʕɪj > ɛjj
 ʕɪ > ɛj
@@ -144,6 +146,7 @@ a > ˈaː / {V}{C}+(u|ɪ|ɔ|ɛ){C}+_[rt]# | ɔ{C}_[rt]# | u{C}+_[bdfɡlmnprst]# 
 penult
 
 [final]
+W > w
 // a long vowel is stressed or short
 %{SL} > {S}
 %ɪː > ɪ

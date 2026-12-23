@@ -1,0 +1,370 @@
+// Pashto (ps), the southwestern (Kandahar) standard, whose consonants the script writes apart: ښ ʂ, ږ ʐ, څ t͡s, ځ d͡z (x ɡ s z in
+// the northeast). Sources: A. B. David, Descriptive Grammar of Pashto and its Dialects (2014) and J. Elfenbein, "Pashto Phonology" in
+// A. S. Kaye, Phonologies of Asia and Africa (1997), both as given in Wikipedia "Pashto phonology", "Pashto alphabet", "Pashto grammar";
+// the transcriptions of the Open Pashto-English Dictionary (Milanova, Bradley & Kreidl 2025, CC BY 4.0).
+// The script leaves a ə and often i u out, does not show the stress, and و ي ی ه stand for several sounds. The file reads the *sounded
+// spelling* that the reading model (ps.g2p, src/reader.rs) writes: one letter for one sound
+//   ٲ ɑ  ې e  ێ i  ۆ o  ۇ u  و w  ي j  ه h  ٮ silent, the unwritten vowels as marks  َ a  ٙ ə  ِ i  ُ u,  ٗ after a vowel: stressed.
+// A text with the marks written by its author is read too; bare text without the model is guessed.
+// No long consonants (Elfenbein p. 737); n is ŋ before k ɡ. Numbers: the dictionary and Wikipedia "Pashto grammar"; او joins what is under a
+// hundred (سل او درې), H. Penzl, A Grammar of Pashto (1955), as coded in the numerals of the Grammatical Framework.
+name = Pashto
+alias = pus pbt ps-af ps-pk
+script = Arab
+// ۱۴م: the ordinal
+suffix = joined م مه مې مو
+gold = pus_arab_broad
+// (the reference mixes dialects and transcribers)
+status = indicative
+decimal = ٮَشٲرێيَٗ
+minus = مَنفێٗ
+times = زَٗرب
+over = تَقسێٗم
+range = تٙر
+
+[classes]
+A = َ ٙ ِ ُ ٲ ې ێ ۆ ۇ
+K = ب پ ت ټ ث ج ځ چ څ ح خ د ډ ذ ر ړ ز ژ ږ س ش ښ ص ض ط ظ ع غ ف ق ک ګ ل م ن ڼ
+V = a ɑ ə e i o u
+C = p b t d ʈ ɖ k ɡ q t͡s d͡z t͡ʃ d͡ʒ f s z ʃ ʒ ʂ ʐ x ɣ h m n ɳ ŋ l r ɽ j w
+
+[text]
+// ه with the hamza of the Peshawar spelling
+هٔ > ۀ
+// digits first, so that the ending of an ordinal on them is seen (۱۴م)
+۰ > \0
+٠ > \0
+۱ > 1
+١ > 1
+۲ > 2
+٢ > 2
+۳ > 3
+٣ > 3
+۴ > 4
+٤ > 4
+۵ > 5
+٥ > 5
+۶ > 6
+٦ > 6
+۷ > 7
+٧ > 7
+۸ > 8
+٨ > 8
+۹ > 9
+٩ > 9
+
+// 400،000: the Arabic comma before three digits groups them (the Latin one follows docs/number-separators.md)
+[،٬] > 0 / {digit}_{digit}{digit}{digit}~{digit}
+// کوم is kum (which) before its noun, kawə́m (I do) at the end of a clause, where the verb stands
+کوم > کَوٙٗم / {letter}{space}_{space}*(#|[.۔!،؛])
+// ۱م: the first is a word of its own
+1م > لومړی / (#|~{digit})_(#|~{letter})
+1م[هې] > لومړۍ / (#|~{digit})_(#|~{letter})
+// ۱۹۷۹م: a year, read by src/short.rs; the ZWNJ keeps the ending from the number
+0 > ‌ / (#|~{digit}{*})1[123456789]{digit}{digit}_م(#|~{letter})
+
+[pre]
+// the reading model writes the -an of تقریباً, whose mark the author wrote
+ً > 0 / َن_ | َٗن_
+ٲً > ً
+// a mark of the author and the reading of the letter after it (زْدَه, کُور, سِين, پْلَو): one vowel
+[َٙ] > 0 / [َٙ]_
+ُ[ۆۇ] > ۇ
+ِ[ێې] > ێ
+َ[ۆۇ]ٗ > َٗو
+َ[ۆۇ] > َو
+َێٗ > َٗي
+َێ > َي
+// ordinals written with digits (۱۴م, ۲مه): dwahə́m, dreyə́m, nəhə́m, calorə́m
+ٗ > هٙٗ / #دوَ_م[هېو]?#
+ٗ > يٙٗ / #درې_م[هېو]?# | (َويٲ|َتيٲ|نِوێ)_م[هېو]?#
+ٗهَ > هٙٗ / #نٙ_م[هېو]?#
+0 > ٙٗ / (څَلۆٗر|شپَٗږ|[لړ]َٗ?س|شٙٗل|وِٗشت|دېٗرش|څَلوېٗښت|پِنځۆٗس|سٙٗل|زٙٗر|لَٗک|مِليۇٗن|مِليٲٗرد|يَٗو)_م[هېو]?#
+// (sawə́m, zərə́m, lakə́m after a number)
+َ > ٙٗ / #(سَٗ[وڤ]|زٙٗر|لَٗک|مِليۇٗن|مِليٲٗرد)_م[هېو]?#
+(ى|ے) > ی
+ك > ک
+(گ|ڰ) > ګ
+(ہ|ة|ۃ) > ه
+‌ > 0
+ـ > 0
+ّ > 0
+ْ > 0
+
+[map]
+ب > b
+پ > p
+ت > t
+ټ > ʈ
+ث > s
+ج > d͡ʒ
+ځ > d͡z
+چ > t͡ʃ
+څ > t͡s
+ح > h
+خ > x
+د > d
+ډ > ɖ
+ذ > z
+ر > r
+ړ > ɽ
+ز > z
+ژ > ʒ
+ږ > ʐ
+س > s
+ش > ʃ
+ښ > ʂ
+ص > s
+ض > z
+ط > t
+ظ > z
+ع > 0
+غ > ɣ
+ف > f
+ق > q
+ک > k
+ګ > ɡ
+ل > l
+م > m
+ن > n
+ں > n
+ڤ > w
+ڼ > ɳ
+ه > h
+ء > 0
+أ > 0
+ؤ > 0
+ٮ > 0
+// the sounded spelling
+ٲ > ɑ
+ٲٗ > ˈɑ
+آ > ɑ
+آٗ > ˈɑ
+َ > a
+َٗ > ˈa
+ٙ > ə
+ٙٗ > ˈə
+ِ > i
+ِٗ > ˈi
+ُ > u
+ُٗ > ˈu
+ې > e
+ېٗ > ˈe
+ێ > i
+ێٗ > ˈi
+ۆ > o
+ۆٗ > ˈo
+ۇ > u
+ۇٗ > ˈu
+ي > j
+و > w
+ً > an
+اً > an
+// bare spelling
+ا > ɑ
+ا > 0 / #_[َُِٙ] | #_[ويېیۆۇێ]
+ا > a / #_{K}
+ه > a / {K}_#
+ۀ > ə
+و > o / {K}_{K} | {K}_# | #ا_
+ي > i / {K}_{K} | {K}_# | #ا_
+ی > i / {K}_{K} | #ا_
+ی > aj / {K}_#
+ی > j
+ۍ > əj
+ئ > 0
+ئ > əj / {K}_#
+
+[post]
+n > ŋ / _k | _ɡ
+
+[stress]
+// unmarked words: the last syllable when it is closed or ends in ɑ, else the one before it (Tegey & Robson 1996, p. 25)
+final / _{C}+#
+final ɑ / _#
+penult
+
+[clitics]
+دٙ
+پٙ
+لٙ
+تٙر
+پٙر
+بې
+بٙ
+کې
+کێ
+کښې
+نَ
+مٙ
+مې
+مێ
+دې
+دێ
+مۆ
+يې
+تٙ
+زٙ
+ٮَو
+کَ
+چې
+چێ
+خۆ
+نۆ
+يٲ
+هَم
+هٙم
+دَي
+دَ
+يٙم
+يۇ
+يٙي
+يٲست
+وَ
+وۇ
+وێ
+وُ
+وٙم
+وې
+شٙم
+شې
+شێ
+شۇ
+شٙي
+شَ
+شوٙم
+شوَ
+شوې
+شوٙل
+کړٙم
+کړې
+کړێ
+کړۇ
+کړٙي
+کړَ
+کٙړ
+کړٙل
+
+[num]
+%cardinal
+0: صِفر
+1: يَٗو
+2: دوَٗ
+3: درېٗ
+4: څَلۆٗر
+5: پِنځٙٗ
+6: شپَٗږ
+7: ۆوٙٗ
+8: ٮَتٙٗ
+9: نٙٗهَ
+10: لَٗس
+11: يَوۆٗلَس
+12: دوۆٗلَس
+13: ديٲٗرلَس
+14: څوٲٗرلَس
+15: پِنځٙٗلَس
+16: شپٲٗړَس
+17: ۆوٙٗلَس
+18: ٮَتٙٗلَس
+19: نۇٗلَس
+20: شٙٗل
+21: يَووِٗشت
+22: دوَوِٗشت
+23: دٙروِٗشت
+24: څَلېروِٗشت
+25: پِنځٙوِٗشت
+26: شپَږوِٗشت
+27: ۆوٙوِٗشت
+28: ٮَتٙوِٗشت
+29: نٙوِٗشت
+30: دېٗرش
+31: >%unit>دېٗرش
+40: څَلوېٗښت
+41: >%unit>څَلوېٗښت
+50: پِنځۆٗس
+51: >%unit>پِنځۆٗس
+60: شپېتٙٗ
+61: >%unit>شپېتٙٗ
+70: ٮَويٲٗ
+71: >%unit>ٮَويٲٗ
+80: ٮَتيٲٗ
+81: >%unit>ٮَتيٲٗ
+90: نِوێٗ
+91: >%unit>نِوێٗ
+100: سٙٗل[ ٮَو >>]
+200: << سَٗوَ[ ٮَو >>]
+1000: زٙٗر[ >%tail>]
+2000: << زٙٗرَ[ >%tail>]
+100000: يَٗو لَٗک[ >%tail>]
+200000: << لَٗکَ[ >%tail>]
+1000000: يَٗو مِليۇٗن[ >%tail>]
+2000000: << مِليۇٗنَ[ >%tail>]
+1000000000: يَٗو مِليٲٗرد[ >%tail>]
+2000000000: << مِليٲٗردَ[ >%tail>]
+%tail
+0: ٮَو =%cardinal=
+100: =%cardinal=
+%unit
+0:
+1: يَو
+2: دۇ
+3: درێ
+4: څَلۆر
+5: پِنځٙ
+6: شپَږ
+7: ۆوٙ
+8: ٮَتٙ
+9: نٙ
+
+[symbols]
+% = فێصَٗد
+& = ٮَو
++ = جَٗمَ
+= = مُسٲوێٗ
+° = دَرجېٗ
+$ = ډٲلَٗر
+€ = يۇرۆٗ
+@ = ٮېٗټ
+
+[letters]
+a = ˈe
+b = bˈi
+c = sˈi
+d = ɖˈi
+e = ˈi
+f = ˈef
+g = d͡ʒˈi
+h = ˈet͡ʃ
+i = ˈɑj
+j = d͡ʒˈe
+k = kˈe
+l = ˈel
+m = ˈem
+n = ˈen
+o = ˈo
+p = pˈi
+q = kjˈu
+r = ˈɑr
+s = ˈes
+t = ʈˈi
+u = jˈu
+v = wˈi
+w = ɖˈabalju
+x = ˈeks
+y = wˈɑj
+z = zˈeɖ
+
+[units]
+// words: Unicode CLDR, common/main (Unicode-3.0); after a number the counted form in -a (David 2014), also where CLDR has an English -s
+km = کيلومتر, کيلومتره
+m = متر, متره
+cm = سنتي متر, سنتي متره
+mm = ملي متر, ملي متره
+kg = کيلو ګرام, کيلو ګرامه
+g = ګرام, ګرامه
+mg = ملي ګرام, ملي ګرامه
+l = ليټر, ليټره
+ml = ملي ليټر, ملي ليټره
+m² = مربع متر, مربع متره
+km² = مربع کيلو متر, مربع کيلو متره
+km/h = کيلو متر في ساعت

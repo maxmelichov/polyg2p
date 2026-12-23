@@ -75,3 +75,7 @@ standard references for the language and are covered by `numbers` unit tests; a 
 Native-script digits are converted to ASCII digits before tokenizing, and the sentence-final danda is read as a full stop.
 
 `LETTERS` holds the English letter names as read in running text (ए बी सी style, spelled in the language's script and phonemized by its own rules), for acronyms.
+
+## 2026-12-23
+
+- `1995पर्यंत`, `1995पासून`, `नंतर`, `पूर्वी` join the number like the other endings; `मधील` stays a word of its own (`5मधील` is पाच मधील).

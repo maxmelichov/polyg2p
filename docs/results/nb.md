@@ -50,3 +50,7 @@ There is no "before": the language is new. Without the files the letter rules re
 ## 2026-12-23
 
 *etc.* is *et cetera* (was read as a word `ɛtk`); *NSA-mannen* spells the acronym.
+
+## More readings (2026-12-23)
+
+- `New York`, `New Zealand` begin with `njˈʉː` (Store norske leksikon, New York).

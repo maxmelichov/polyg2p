@@ -69,3 +69,7 @@ a verb in one written vowel + յ keeps the j (ծնայ).
 
 The ordinal ending after a grouped number (`1 000-րդ`) is read with the whole number (հազարերորդ), an ending after a closing quotation mark (`«...ներ»-ն`)
 with the quoted word, and a Roman numeral before դար as an ordinal. Ordinal ending -րդ: Unicode CLDR `common/main/hy.xml`.
+
+## 2026-12-23
+
+- `արբանյակ` keeps its b (Wiktionary, Eastern Armenian /ɑɾbɑˈnjɑk/); the roots of `արբել` have pʰ.

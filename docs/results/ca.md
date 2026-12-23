@@ -170,3 +170,7 @@ covers the common exceptions to the ending statistics.
   Universitat de Barcelona, Llibre d'estil, "Lectura de les xifres romanes". `l'11`, `d'11`, `l'FBI` keep the elided article.
   A capital I between names or words in capitals (`JOAN I MARIA`) is the word *i*, so `JAUME I EL CONQUERIDOR` loses its numeral.
 - No year-specific number reading.
+
+## 2026-12-23
+
+- `l'1,5%`, `d'1,5`: the article joins the whole number, the decimals follow (`luŋ kˈomə sˈiŋ`).

@@ -29,3 +29,7 @@ The gold mixes Lengadocian, Provençal, Gascon and Limousin entries, and writes 
 * The present in *-an -on -en* (*parlan, prenon*) looks like nouns with a silent n and gets final stress.
 * Provençal, Gascon and Limousin readings are not offered; *h* of Gascon words is silent.
 * Number words follow the Lengadocian standard (*setanta, ochanta, nonanta*); no public rule set to check them against.
+
+## 2026-12-23
+
+- `tavan` (horsefly) has a silent n and final stress, `tabˈa`; it is no verb form in -avan.

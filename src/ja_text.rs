@@ -239,7 +239,11 @@ fn kana(text: Cow<'_, str>) -> Cow<'_, str> {
 
 /// The text with the written forms above spelled so that the dictionary reads them. Unchanged text is returned as given.
 pub fn normalize(text: &str) -> Cow<'_, str> {
-    let text = kana(compat(text));
+    let mut text = kana(compat(text));
+    // the dictionary has 停める but not 停まる
+    if ["停まら", "停まり", "停まる", "停まれ", "停まろ", "停まっ"].iter().any(|w| text.contains(w)) {
+        text = Cow::Owned("らりるれろっ".chars().fold(text.into_owned(), |t, k| t.replace(&format!("停ま{k}"), &format!("止ま{k}"))));
+    }
     // every form has a digit
     if !text.chars().any(|c| digit(c).is_some()) {
         return text;
@@ -370,12 +374,13 @@ mod tests {
             ("10-20人", "10から20人"),
             ("いすゞとこゝろ", "いすずとこころ"),
             ("ゎたし", "わたし"),
+            ("駅に停まる", "駅に止まる"),
             ("イトゥナㇷ゚", "イトゥナプ"),
         ] {
             assert_eq!(normalize(a), b, "{a}");
         }
         // telephone numbers, model numbers, scores, words with letters and digits stay
-        for t in ["03-1234-5678", "090-1234-5678", "A4サイズ", "iPhone15", "MP3", "3月1日", "5G", "2-1で勝った", "100-0001", "16:9", "ver1.2.3"] {
+        for t in ["バス停まで", "03-1234-5678", "090-1234-5678", "A4サイズ", "iPhone15", "MP3", "3月1日", "5G", "2-1で勝った", "100-0001", "16:9", "ver1.2.3"] {
             assert_eq!(normalize(t), t, "{t}");
         }
     }

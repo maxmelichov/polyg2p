@@ -74,6 +74,10 @@ const PREFIXES: &[&str] = &["ne", "pa", "sa", "no", "pie", "aiz", "uz", "iz", "a
 /// Latin months in `-bris`).
 fn loan_shape(c: &[char]) -> bool {
     let w: String = c.iter().collect();
+    // plain loans without such a mark: krona, simbols (Wiktionary krōna, simbɔls); not kronis (uo)
+    if w.starts_with("simbol") || w.strip_prefix("kron").is_some_and(|e| ["a", "as", "ai", "u", "ā", "ām", "ās"].contains(&e)) {
+        return true;
+    }
     if c.iter().any(|x| matches!(x, 'f' | 'h' | 'x' | 'w' | 'y' | 'q')) {
         return true;
     }

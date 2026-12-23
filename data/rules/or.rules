@@ -71,6 +71,10 @@ U = k ɡ t͡ʃ d͡ʒ ʈ ɖ t d p b
 ଯ > jɔ / ୍_~{S}
 ଯ > j / ୍_
 ବ > w / ଦ୍_{S}
+// the ବ under a consonant is w, the letter ୱ of the newer spelling (ସ୍ବାଧୀନ as ସ୍ୱାଧୀନ, ବିଶ୍ବ as ବିଶ୍ୱ; en.wikipedia.org Odia_script: both sounds had
+// the one letter ବ); after ମ ର ଲ ବ it is b (କିମ୍ବା, ପୂର୍ବ)
+ବ > w / [ଶଷସତଥଧନକଜହ]୍_{S}
+ବ > wɔ / [ଶଷସତଥଧନକଜହ]୍_~{S}
 // the letter by itself carries ɔ
 {C} > {P}
 {C} > {P}ɔ / _~{S}

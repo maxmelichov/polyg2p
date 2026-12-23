@@ -103,9 +103,9 @@ polyg2p reads more than 900 languages and scripts in three groups.
 
 **Built in.** 75 languages have their own Rust module. The table scores 65 of them.
 
-**Rule files.** 889 more languages and scripts are plain-text files in `data/rules/` that anyone can read and correct
+**Rule files.** 899 more languages and scripts are plain-text files in `data/rules/` that anyone can read and correct
 ([format](docs/rule-files.md)). [docs/languages.md](docs/languages.md) lists every one with its score: 187 are measured on at
-least 50 test words, 232 have only a small or mixed reference, and 470 have none, so nobody has checked them.
+least 50 test words, 233 have only a small or mixed reference, and 479 have none, so nobody has checked them.
 
 **Without a comparable word score.** These are scored in other ways on their own pages: [Japanese](docs/results/ja.md) `ja`,
 [Thai](docs/results/th.md) `th`, [Lao](docs/results/lo.md) `lo`, [Burmese](docs/results/my.md) `my`, [Khmer](docs/results/km.md) `km`,
@@ -361,7 +361,10 @@ Raw text can go straight in:
 | `zh.lex` | Unihan, jieba, McBopomofo, AISHELL, THCHS-30, OpenCC | Unicode, MIT, Apache-2.0 | yes | Mandarin needs it |
 | `yue.lex` | rime-cantonese, HKCanCor, ToJyutping, Unihan, OpenCC | CC BY 4.0, BSD-2, Unicode, Apache-2.0 | yes | Cantonese needs it |
 | `fa.g2p` | trained on HomoRich-G2P-Persian | CC0 | yes | Persian vowels are not restored |
+| `fa-read.tsv` | HomoRich-G2P-Persian (`tools/fa_read_words.py`) | CC0 | yes | some Persian words that stand alone are misread |
+| `prs-read.tsv` | HomoRich-G2P-Persian, Tajik words of HPLT 2.0 (`tools/tg_words.py`; its CC0 covers the packaging), `ur-read.tsv` (`tools/prs_words.py`); Dari also needs `fa.g2p` | CC0 | yes | Dari has the vowels of Tehran |
 | `ur.g2p`, `ur-read.tsv` | trained on Wikidata, IndicCorpV2, Common Voice and HomoRich text; own readings | CC0 | yes | Urdu vowels are not restored |
+| `ps.g2p`, `ps-read.tsv` | trained on, and with readings from, the Open Pashto-English Dictionary (Milanova, Bradley, Kreidl) | CC BY 4.0, CC0 | yes | Pashto vowels are not restored |
 | `de.lex` | ipa-dict, Wiktionary | CC BY-SA | no | German uses rules |
 | `it.lex`, `nl.lex`, `sv.lex`, `pt.lex` | WikiPron, Wiktionary (`it.lex` also from the stress-marked IPA in the kaikki.org extract, `tools/it_kaikki.py`) | CC BY-SA | no | rules only |
 | `uk.lex` | Wiktionary stress marks (kaikki.org extract, `tools/uk_kaikki.py`) + WikiPron | CC BY-SA 4.0 / GFDL | no | stress from endings and word starts |

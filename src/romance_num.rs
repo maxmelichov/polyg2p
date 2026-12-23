@@ -141,9 +141,17 @@ fn ro_reading(chars: &[char], i: usize, e: usize, prev: &str, v: u32, roman: boo
 }
 
 /// The number at `i..e` as words, when an elided article is written against it and the first word starts with a vowel.
-fn elided(chars: &[char], i: usize, e: usize, v: u32, lang: Lang) -> Option<String> {
+fn elided(chars: &[char], i: usize, e: usize, v: u32, lang: Lang) -> Option<(String, usize)> {
     let art = i >= 2 && matches!(chars[i - 1], '\'' | '’') && chars[i - 2].is_alphabetic();
-    // a decimal, a time, a date, a range: left to the number reader
+    // l'1,5%, l'8,25%: the whole number joins the article, the decimals follow
+    let k = e + 1 + chars[(e + 1).min(chars.len())..].iter().take_while(|c| c.is_ascii_digit()).count();
+    let decimals: String = chars.get(e + 1..k).unwrap_or(&[]).iter().collect();
+    if art && chars.get(e) == Some(&',') && matches!(decimals.len(), 1 | 2) && !decimals.starts_with('0') && !chars.get(k).is_some_and(|c| c.is_alphanumeric() || matches!(c, ',' | '.' | '/')) {
+        let whole = elided(&[&chars[..e], &[' ']].concat(), i, e, v, lang)?.0;
+        let part = crate::num::cardinal(decimals.parse().ok()?, lang).join(" ");
+        return Some((format!("{whole} {} {part}", if lang == Lang::It { "virgola" } else { "coma" }), k));
+    }
+    // a time, a date, a range, a grouped number: left to the number reader
     let more = matches!(chars.get(e), Some(',' | '.' | ':' | '/' | '-' | '–')) && chars.get(e + 1).is_some_and(|c| c.is_ascii_digit());
     if !art || more || chars.get(e).is_some_and(|c| c.is_alphabetic()) {
         return None;
@@ -153,7 +161,7 @@ fn elided(chars: &[char], i: usize, e: usize, v: u32, lang: Lang) -> Option<Stri
         Lang::Ca => crate::ca::cardinal(v.into()),
         _ => return None,
     };
-    words[0].starts_with(['a', 'e', 'i', 'o', 'u']).then(|| words.join(" "))
+    words[0].starts_with(['a', 'e', 'i', 'o', 'u']).then(|| (words.join(" "), e))
 }
 
 pub(crate) fn pass(text: &str, lang: Lang) -> Option<String> {
@@ -205,7 +213,7 @@ pub(crate) fn pass(text: &str, lang: Lang) -> Option<String> {
             changed = true;
             continue;
         }
-        match reading.or_else(|| v.and_then(|v| elided(&chars, i, e, v, lang)).filter(|_| !roman).map(|w| (w, e))) {
+        match reading.or_else(|| v.and_then(|v| elided(&chars, i, e, v, lang)).filter(|_| !roman)) {
             Some((w, end)) => {
                 out.push_str(&w);
                 i = end;
@@ -244,11 +252,13 @@ mod tests {
             (Lang::Ro, "clasa a V-a, a 3-a, a 12-a, a 30-a", "clasa a cincea, a treia, a douăsprezecea, a treizecea"),
             (Lang::Ro, "a 8-a zi, a 28-a", "a ópta zi, a douăzeci și ópta"),
             (Lang::Ro, "al 18 lea, XX leagă", "al optsprezecelea, douăzeci leagă"),
+            (Lang::It, "l'8,5%, l'1,75", "l'otto virgola cinque%, l'uno virgola settantacinque"),
+            (Lang::Ca, "l'1,5%", "l'un coma cinc%"),
             (Lang::Ro, "Carol I, secolul XIX", "Carol întâi, secolul nouăsprezece"),
         ] {
             assert_eq!(pass(a, lang).as_deref(), Some(b));
         }
-        for (lang, a) in [(Lang::Ca, "2a3, 10 anys, vitamina I"), (Lang::Ca, "5t, 2r, HIV"), (Lang::Ca, "JOAN I MARIA, PAU I LLIBERTAT, PART I TOT, Joan I Maria"), (Lang::It, "l'8,5%, l'8-10, l'90, 80%"), (Lang::Ro, "25-29, 1-a, I-a, TVI")] {
+        for (lang, a) in [(Lang::Ca, "2a3, 10 anys, vitamina I"), (Lang::Ca, "5t, 2r, HIV"), (Lang::Ca, "JOAN I MARIA, PAU I LLIBERTAT, PART I TOT, Joan I Maria"), (Lang::It, "l'8-10, l'90, 80%"), (Lang::Ro, "25-29, 1-a, I-a, TVI")] {
             assert_eq!(pass(a, lang), None);
         }
     }

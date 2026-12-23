@@ -29,3 +29,7 @@ Changed 2026-12-23:
   Arabic loans; the page above gives no rule for Russian ones, so that these signs also hold for them is an extension. Dev unchanged. Loans without such a sign (космос, структура, Португалия) are still read with `q ʁ`.
 * `км²` is чарчы километр (Unicode CLDR `common/main/ky.xml`); `1767-ж.` is the ordinal with жылы, whatever word follows;
   a Roman numeral before кылым is an ordinal.
+
+## 2026-12-23
+
+- `1995` is бир миң тогуз жүз …, `1000` alone миң; ordinals too (Unicode CLDR, number spelling: `1000: миң; 1001: << миң`).

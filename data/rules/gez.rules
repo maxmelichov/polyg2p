@@ -5,7 +5,8 @@
 // between the second and third of three consonants; two consonants may end a word (ልብ lɨbb is not known to be long).
 // Consonant length is not written and not predicted. Stress on the last syllable but one.
 // Numbers: the Wiktionary number module and the Wiktionary entries (አሐዱ, ክልኤቱ … ዐሠርቱ, ዕሥራ, ስሳ 60, ምእት 100); thousands
-// as tens of hundreds, as in the numeral signs ፲፻. From 10,000 on the digits are read.
+// as tens of hundreds and from 10,000 on with እልፍ (100,000 ዐሠርቱ እልፍ, 1,000,000 ምእት እልፍ), 1,100 as eleven hundreds: A. Dillmann, Ethiopic
+// Grammar (transl. Crichton, 1907), §158.
 name = Ge'ez
 alias = gez geez
 script = Ethi
@@ -390,9 +391,9 @@ penult
 90: ተስዓ[ ወ>>]
 100: ምእት[ ወ>>]
 200: << ምእት[ ወ>>]
-1000: ዐሠርቱ ምእት[ ወ>>]
-2000/100: << ምእት[ ወ>>]
-10000: =%none=
+1000/100: << ምእት[ ወ>>]
+10000: እልፍ[ ወ>>]
+20000/10000: << እልፍ[ ወ>>]
 
 [clitics]
 ወ ለ በ ዘ

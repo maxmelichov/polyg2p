@@ -71,3 +71,7 @@ Accented forms, WikiPron `hbs_latn_broad` / `hbs_cyrl_broad` and ParlaSpeech are
 - Pitch accent and vowel length are not written.
 - Voicing that the spelling leaves out (`iz kuće`, `kanadski`) and voicing across words are left as spelled.
 - An ordinal takes its gender from the ending of the next noun; an unlisted noun can get the wrong ending.
+
+## 2026-12-23
+
+- `SAD`, `SAD-a` are said by letters (pravopis.hr, Pokrate; the same for Bosnian and Serbian, `НСА` too). `24-časovni` is one word with the linking o.

@@ -1,0 +1,112 @@
+// Lawangan (East Barito, southern Borneo), Indonesian-like spelling.
+// Source: "Struktur Bahasa Lawangan" (Pusat Pembinaan dan Pengembangan Bahasa, 1985): chapter 3 (sounds, how they are written, where they stand)
+// and section 4.1 (number words: sewalas, duwa walas, tolu puluh opat, duweq jatus onum, limeq ribu duweq jatus).
+// The vowels are i ɛ ə a ɔ u. e is written for ə and ɛ: é (the accent of Indonesian spelling) is ɛ; a plain e is ə, but ɛ at the end of a word, where ə does not
+// stand. The glottal stop is an apostrophe or q. ay ey oy uy aw ew, also written ai ei oi ui au ou eu, are diphthongs at the end of a word.
+// The book has stress only for two like vowels in a row (jáa), so none is written.
+name = Lawangan
+alias = luangan lbx-id
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+C = b c d f g h j k l m n p q r s t v w x y z ʼ
+
+[map]
+a > a
+e > ə
+e > ɛ / _(#|-)
+é > ɛ
+è > ɛ
+ê > ə
+i > i
+i > j / [aeéou]_(#|-)
+o > ɔ
+u > u
+u > w / [aeéo]_(#|-)
+b > b
+c > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+kh > x
+l > l
+m > m
+n > n
+n > ŋ / _k
+n > ɲ / _[cj]
+ng > ŋ
+ngg > ŋ ɡ
+ny > ɲ
+p > p
+q > ʔ
+r > r
+s > s
+sy > ʃ
+t > t
+v > f
+w > w
+x > k s
+y > j
+z > z
+ʼ > ʔ
+- > 0
+
+[stress]
+none
+
+[num]
+%spellout
+1: éray
+2: duweq
+3: toluq
+4: opat
+5: limeq
+6: onum
+7: turu
+8: walo
+9: siyé
+10: sepuluh
+11: sewalas
+12: duwa walas
+13: >> walas
+20: <%m< puluh[ >>]
+100: <%m< jatus[ >>]
+1000: seribu[ >>]
+2000: <%m< ribu[ >>]
+%m
+0: =%spellout=
+3: tolu
+4: =%spellout=
+
+[letters]
+a = a
+b = be
+c = t͡ʃe
+d = de
+e = e
+f = ef
+g = ɡe
+h = ha
+i = i
+j = d͡ʒe
+k = ka
+l = el
+m = em
+n = en
+o = o
+p = pe
+q = ki
+r = er
+s = es
+t = te
+u = u
+v = fe
+w = we
+x = eks
+y = je
+z = zet

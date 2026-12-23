@@ -109,3 +109,7 @@ rules can reach.
 ## 2026-12-23
 
 *sh* before a consonant and at the ends of a word is `ʃ` (*Bishkek, dashboard, squashbaan*): no Dutch compound puts s and h together there. *NSA-baas* spells the acronym.
+
+## More readings (2026-12-23)
+
+- `20e`, `21e`, `3e`: the short ordinal ending is read for every number, twintigste, eenentwintigste, derde (Nederlandse Taalunie, quoted in nl.wikipedia.org Rangtelwoord: `1e, 2e, 19e, 20e, 69e`). `XXe eeuw` is `20e eeuw`.

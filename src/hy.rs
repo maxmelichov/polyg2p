@@ -351,7 +351,8 @@ fn read(lw: &str, west: bool) -> String {
             };
         }
     }
-    for (root, by) in ASPIRATED.iter().filter(|_| !west) {
+    // արբանյակ keeps its b (Wiktionary, Eastern Armenian [ɑɾbɑnˈjɑk]); արբել, արբունք do not
+    for (root, by) in ASPIRATED.iter().filter(|(root, _)| !west && !(*root == "^արբ" && w.starts_with("արբան"))) {
         let was = src.clone();
         respell(&mut src, root, by);
         if surname {

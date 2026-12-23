@@ -100,8 +100,10 @@ om	{d} {m} {y}	Amajjii|Guraandhala|Bitootessa|Eebila|Caamsaa|Waxabajjii|Adooless
 or	{d} {m} {y}	ଜାନୁଆରୀ|ଫେବୃଆରୀ|ମାର୍ଚ୍ଚ|ଅପ୍ରେଲ|ମଇ|ଜୁନ|ଜୁଲାଇ|ଅଗଷ୍ଟ|ସେପ୍ଟେମ୍ବର|ଅକ୍ଟୋବର|ନଭେମ୍ବର|ଡିସେମ୍ବର
 pa	{d} {m} {y}	ਜਨਵਰੀ|ਫ਼ਰਵਰੀ|ਮਾਰਚ|ਅਪ੍ਰੈਲ|ਮਈ|ਜੂਨ|ਜੁਲਾਈ|ਅਗਸਤ|ਸਤੰਬਰ|ਅਕਤੂਬਰ|ਨਵੰਬਰ|ਦਸੰਬਰ
 pap	{d} {m} {y}	Yanüari|Febrüari|Mart|Aprel|Mei|Yüni|Yüli|Ougùstùs|Sèptèmber|Òktober|Novèmber|Desèmber
+pbu	{d} {m} {y}	جنوري|فبروري|مارچ|اپریل|مۍ|جون|جولای|اګست|سېپتمبر|اکتوبر|نومبر|دسمبر
 pl	{d}.{n}.{y}	
 pms	{d} {m} {y}	gené|fërvé|mars|avril|magg|giugn|lugn|agost|stèmber|utuber|novèmber|dzèmber
+ps	{d} {m} {y}	جنوري|فبروري|مارچ|اپریل|مۍ|جون|جولای|اګست|سېپتمبر|اکتوبر|نومبر|دسمبر
 qu	{d} {m} {y}	Enero|Febrero|Marzo|Abril|Mayo|Junio|Julio|Agosto|Setiembre|Octubre|Noviembre|Diciembre
 quc	{d} {m} {y}	Nabʼe ikʼ|Ukabʼ ikʼ|Urox ikʼ|Ukaj ikʼ|Uroʼ ikʼ|Uwaq ikʼ|Uwuq ikʼ|Uwajxaq ikʼ|Ubʼelej ikʼ|Ulajuj ikʼ|Rujulaʼj ikʼ|Rukabʼlaʼj ikʼ
 raj	{d} {m} {y}	जनवरी|फरवरी|मार्च|अप्रैल|मई|जून|जुलाई|अगस्त|सितम्बर|अक्टूबर|नवंबर|दिसंबर

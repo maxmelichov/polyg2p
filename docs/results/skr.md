@@ -4,13 +4,14 @@ Rules in `data/rules/skr.rules` on the common part in `hnd.rules`: Perso-Arabic 
 doubled after a stressed short vowel, stress by weight. Written vowel signs are read; in bare text a missing vowel is `ə` and `ی و` get their most
 frequent value. Numbers 0 to 99 from a list, then `سو ہزار لکھ کروڑ`.
 
-**Score.** Reference: Wiktionary (WikiPron `skr_arab_broad`, evaluation only), development part, 248 words: **53.6%** of the words, 13.0% phone errors with the
-folds of `tools/collapse_skr.py` (notation of dentals, length of a, v / ʋ, nasal before a stop); 29.8% without them. The rules were written looking at this part.
+**Score.** Reference: Wiktionary (WikiPron `skr_arab_broad`, evaluation only), development part, 248 words: **57.7%** of the words, 11.9% phone errors with the
+folds of `tools/collapse_skr.py` (notation of dentals, length of a, v / ʋ, nasal before a stop); 33.5% without them. The rules were written looking at this part.
 
 Sources: Wikipedia "Saraiki alphabet", "Saraiki language" (after C. Shackle); English Wiktionary, number list for Saraiki.
 
 ## Known gaps
 
+* No openly licensed text or word list with the vowel signs was found (searched 2026-12-23): the lexemes of Wikidata (CC0) have about ninety entries, most of them bare.
 * `ɪ` and `ʊ` that are not written are read `ə`: more than half of the phone errors. `ی` as iː eː ɛː and `و` as oː uː are guessed.
 * Doubling of l, n and r is not in the script and not written. The spelling of the decimal word is Urdu.
 

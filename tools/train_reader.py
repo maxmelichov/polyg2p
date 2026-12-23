@@ -130,6 +130,9 @@ def main():
     ap.add_argument("--layers", type=int, default=6)
     ap.add_argument("--ff", type=int, default=576)
     ap.add_argument("--max-len", type=int, default=256)
+    ap.add_argument("--ema", type=float, default=0.0, help="evaluate and write the running average of the weights (0.998), not the last ones")
+    ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--drop", type=float, default=0.1)
     ap.add_argument("--tokens", type=int, default=16384)
     ap.add_argument("--lr", type=float, default=1.5e-3)
     ap.add_argument("--dev-n", type=int, default=4000)
@@ -139,8 +142,8 @@ def main():
     ap.add_argument("--fp16", action="store_true", help="half precision on the GPU (a fixed loss scale)")
     ap.add_argument("--min-label", type=float, default=0.0004, help="readings of a letter rarer than this are dropped with their rows")
     a = ap.parse_args()
-    rng = random.Random(0)
-    torch.manual_seed(0)
+    rng = random.Random(a.seed)
+    torch.manual_seed(a.seed)
     os.makedirs(a.outdir, exist_ok=True)
     cnt = collections.defaultdict(collections.Counter)
     seen_v = set()
@@ -190,7 +193,7 @@ def main():
     for ch in letters:
         mask[vocab[ch], lc[ch]] = False
     mask[[i for i in range(len(vocab) + 2) if mask[i].all()]] = False
-    device = "mps" if torch.backends.mps.is_available() else "cpu"
+    device = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
     mask = mask.to(device)
     isl = set(letters)
 
@@ -208,7 +211,7 @@ def main():
         return [torch.tensor(x) for x in (ids, yc, yv, yg)]
 
     cfg = dict(d=a.d, heads=a.heads, layers=a.layers, ff=a.ff, max_len=a.max_len, n_vocab=len(vocab) + 2, n_cons=len(cons), n_vow=len(vow))
-    model = Reader(cfg["n_vocab"], len(cons), len(vow), a.d, a.heads, a.layers, a.ff, a.max_len).to(device)
+    model = Reader(cfg["n_vocab"], len(cons), len(vow), a.d, a.heads, a.layers, a.ff, a.max_len, a.drop).to(device)
     if a.init:
         old = {k: v.float() for k, v in torch.load(a.init, map_location="cpu", weights_only=True).items()}
         have = 1 + max(int(k.split(".")[1]) for k in old if k.startswith("enc."))
@@ -222,6 +225,7 @@ def main():
             new[f"enc.{at[int(q[1])]}.{q[2]}" if q[0] == "enc" else k] = v
         model.load_state_dict(new)
     print(f"train {len(train)} dev {len(dev)} vocab {len(vocab)} cons {cons} vow {vow} params {sum(p.numel() for p in model.parameters())/1e6:.2f}M {device}", flush=True)
+    avg = {k: v.detach().clone() for k, v in model.state_dict().items()} if a.ema else None
     opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=0.01, betas=(0.9, 0.98))
     per = sum(min(len(r[0]), a.max_len) for r in train) / a.tokens * 1.03
     t0 = time.time()
@@ -231,6 +235,9 @@ def main():
     @torch.no_grad()
     def evaluate(tag):
         nonlocal best
+        if avg:
+            last = {k: v.detach().clone() for k, v in model.state_dict().items()}
+            model.load_state_dict(avg)
         model.eval()
         ok = n = wok = wn = 0
         for ids, yc, yv, yg in batches(dev, enc, a.max_len, a.tokens, rng, False):
@@ -256,6 +263,8 @@ def main():
             for int8 in (False, True):
                 head = {"magic": "G2PT", "config": cfg, "vocab": vocab, "cons_vocab": cons, "vow_vocab": vow, "letter_cons": lc, "tensors": []}
                 write_g2pt(model.state_dict(), head, os.path.join(a.outdir, a.name + ("-int8" if int8 else "") + ".g2p"), int8)
+        if avg:
+            model.load_state_dict(last)
 
     total = int(per * a.epochs)
     done = False
@@ -285,6 +294,10 @@ def main():
             gn = nn.utils.clip_grad_norm_(model.parameters(), 1.0)
             if torch.isfinite(gn):
                 opt.step()
+                if avg:
+                    keep = min(a.ema, (step + 1) / (step + 10))
+                    for name, v in model.state_dict().items():
+                        avg[name].lerp_(v, 1 - keep)
             step += 1
             if step % 200 == 0 and device == "mps":
                 torch.mps.empty_cache()

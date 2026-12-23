@@ -27,7 +27,11 @@ Words out of context (Tehran entries of WikiPron, `tools/collapse_fa.py`):
 | dev | 6 911 | 70.4% | 6.4% | 88.8% of 4 423 | 71.0% / 6.3% / 10.9% |
 | test | 1 801 | 70.0% | 6.6% | 88.8% of 1 122 | **72.0%** / 6.1% / 12.1% |
 
-espeak-ng is a little better on single dictionary words; the model is better on running text, where the ezafe and the homographs count.
+With the list of words that stand alone (`fa-read.tsv`, 9,615 words the model misreads out of context, `tools/fa_read_words.py`, from the same CC0 data; 2026-12-23) the dev words are **74.6%** / 5.5% / stress 90.5%.
+The past of "to go" is raft- (رفتم raftam) in sentences too: the data write about half of رفتم, رفتیم, رفتید with o (roft-, "swept"), and the model learned both.
+مرداد, the month, is now mordād and not mardād also in a date in digits (Wikipedia "Mordad"). The test words were not scored again: the test row is without the list.
+
+Without it espeak-ng is a little better on single dictionary words; the model is better on running text, where the ezafe and the homographs count.
 The stress row counts misread words too; on the dev words with the right phones 97% are right. In 68 of the 913 dev homographs the marked
 reading is not in the gold sentence itself, so 100% cannot be reached.
 

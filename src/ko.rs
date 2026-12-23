@@ -1044,6 +1044,29 @@ pub fn prenormalize(text: &str) -> String {
                 }
             }
             let (int, dec, mut j) = number(&c, i).unwrap_or_default();
+            // 3rd 앨범, 21st: an English ordinal is an English word and goes to the English engine like the others in Latin letters
+            if dec.is_empty() && int.len() <= 4 && !at(j + 2).is_ascii_alphanumeric() {
+                let v: u128 = int.parse().unwrap_or(0);
+                let suffix = match (v % 10, v % 100) {
+                    (1, x) if x != 11 => ['s', 't'],
+                    (2, x) if x != 12 => ['n', 'd'],
+                    (3, x) if x != 13 => ['r', 'd'],
+                    _ => ['t', 'h'],
+                };
+                if v > 0 && [at(j).to_ascii_lowercase(), at(j + 1).to_ascii_lowercase()] == suffix {
+                    let mut w = crate::num::cardinal(v, crate::Lang::En);
+                    crate::num::en_ordinal(&mut w);
+                    if !prev.is_whitespace() && decompose(prev).is_some() {
+                        out.push(' ');
+                    }
+                    out.push_str(&w.join(" "));
+                    if is_h(j + 2) {
+                        out.push(' ');
+                    }
+                    i = j + 2;
+                    continue;
+                }
+            }
             let ordinal = prev == '제';
             // minus sign before a number that follows a space or starts the text
             if out.ends_with(['-', '−']) && (i < 2 || matches!(c[i - 2], ' ' | '(')) {
@@ -1317,6 +1340,9 @@ mod tests {
             ("KBS와", "케이비에스와"),
             ("iPhone과", "아이폰과"),
             ("Berlin에서", "Berlin 에서"),
+            ("3rd 앨범", "third 앨범"),
+            ("21st와 12TH", "twenty first 와 twelfth"),
+            ("3nd", "삼nd"),
         ] {
             assert_eq!(prenormalize(a), b, "{a}");
         }

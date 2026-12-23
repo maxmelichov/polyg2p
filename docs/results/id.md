@@ -107,3 +107,7 @@ is right about three times out of four.
   Indonesian letter values, like espeak.
 - Stress on `-nya`/`-lah` forms follows the whole word (`rumˈahɲa`), as
   espeak does; some speakers keep the stem stress.
+
+## 2026-12-23
+
+- `abad XX` abad kedua puluh, `Perang Dunia II` Perang Dunia Kedua, I is pertama (id.wikipedia.org Angka_Romawi). Rulers keep the number names.

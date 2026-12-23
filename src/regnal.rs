@@ -2,8 +2,11 @@
 //! of the name, and before a noun phrase (`II. svetovna vojna`, `I. svjetskog rata`, `II wojna światowa`). For the Slavic
 //! languages and Hungarian, which read them as ordinals; centuries are read by `dates.rs` and `slavic_num.rs`.
 
+//! Swedish says `Gustav den tredje` (Swedish Wikipedia, "Regentnummer", "Romerska siffror"). Turkish writes the ordinal with its
+//! period before the name or the noun: `II. Ahmet`, `XX. yüzyıl` (Turkish Wikipedia, "Roma rakamları"). Dutch `XXe eeuw` is `20e eeuw`.
+
 use crate::slavic_num::{ordinal, Form};
-use crate::{bg, hr, hu, mk, Lang};
+use crate::{bg, hr, hu, mk, norm, Lang};
 
 /// Stems of rulers' names per language, lower case (Serbian and Macedonian in Latin letters); a name is a stem and at most four letters.
 fn names(lang: Lang) -> &'static [&'static str] {
@@ -18,6 +21,11 @@ fn names(lang: Lang) -> &'static [&'static str] {
             "луи", "людовик", "карл", "петър", "александ", "борис", "симеон", "иван", "павел", "йоан", "никола", "фердинанд", "хенри", "фридрих", "вилхелм", "филип", "джордж",
             "едуард", "константин", "бенедикт", "пий", "григори", "климент", "лъв", "мехмед", "мурад", "селим", "сюлейман", "наполеон", "рамзес", "леополд", "рудолф", "франц",
             "йосиф", "максимилиан", "асен", "калоян", "густав", "кристиан", "птолемей", "виктор",
+        ],
+        Lang::Sv => &[
+            "gustav", "gustaf", "karl", "carl", "oscar", "oskar", "erik", "kristian", "christian", "johan", "ludvig", "henrik", "georg", "edvard", "filip", "vilhelm", "fredrik", "leopold",
+            "napoleon", "nikolaj", "alexander", "peter", "paulus", "pius", "benedictus", "leo", "harald", "olav", "olof", "magnus", "birger", "ramses", "ptolemaios", "jakob", "rudolf",
+            "ferdinand", "frans", "josef", "otto", "konstantin", "clemens", "gregorius", "urban", "innocentius", "mehmet", "murad", "selim", "albert",
         ],
         Lang::Cs => &[
             "ludv", "karel", "karl", "petr", "pav", "jan", "alexand", "mikul", "václav", "vladislav", "ladislav", "zikmund", "ferdinand", "rudolf", "matyáš", "josef", "františ",
@@ -69,6 +77,7 @@ fn women(lang: Lang) -> &'static [&'static str] {
         Lang::Uk => &["катерин", "єлизавет", "марі", "клеопатр", "маргарит"],
         Lang::Be => &["кацярын", "лізавет", "марыі", "марыя", "клеапатр"],
         Lang::Pl => &["elżbiet", "katarzyn", "mari", "kleopatr", "małgorzat"],
+        Lang::Sv => &["elisabet", "elizabet", "margaret", "margrethe", "katarin", "mari", "kleopatr"],
         _ => &[],
     }
 }
@@ -124,6 +133,15 @@ fn after_name(lang: Lang, w: &str, fem: bool, n: u64) -> Option<String> {
         Lang::Pl if fem => if ends(&["ą"]) { If } else if ends(&["y", "i"]) { Gf } else if ends(&["e"]) { Lf } else if ends(&["ę"]) { Af } else { Nf },
         Lang::Pl => if ends(&["owi", "emu"]) { D } else if ends(&["em", "ym"]) { I } else if ends(&["a", "ego"]) { G } else if ends(&["ie", "u", "rze", "le"]) { L } else { Nm },
         Lang::Hu => return hu::ordinal(n as u128).map(|v| v.concat()),
+        // den förste, den andre of a king, den första, den andra of a queen
+        Lang::Sv => {
+            let o = match n {
+                1 if !fem => "förste".to_string(),
+                2 if !fem => "andre".to_string(),
+                _ => norm::ord_small(lang, n as u32, false, false)?,
+            };
+            return Some(format!("den {o}"));
+        }
         _ => return None,
     };
     ordinal(lang, n, form)
@@ -152,7 +170,7 @@ fn before_war(lang: Lang, w: &str, n: u64) -> Option<String> {
 /// inflect); `None` when there are none.
 pub fn pass(text: &str, lang: Lang) -> Option<String> {
     let dotted = matches!(lang, Lang::Cs | Lang::Sk | Lang::Sl | Lang::Hr | Lang::Sr | Lang::Bs | Lang::Hu);
-    if !(dotted || matches!(lang, Lang::Bg | Lang::Mk | Lang::Uk | Lang::Be | Lang::Pl | Lang::Ru)) || !text.contains(['I', 'V', 'X', 'І', 'Х']) {
+    if !(dotted || matches!(lang, Lang::Bg | Lang::Mk | Lang::Uk | Lang::Be | Lang::Pl | Lang::Ru | Lang::Sv | Lang::Tr | Lang::Nl)) || !text.contains(['I', 'V', 'X', 'І', 'Х']) {
         return None;
     }
     let c: Vec<char> = text.chars().collect();
@@ -174,6 +192,12 @@ pub fn pass(text: &str, lang: Lang) -> Option<String> {
         let first = c[..i].iter().rev().find(|x| !x.is_whitespace()).is_none_or(|x| matches!(x, '.' | '!' | '?' | ':' | '„' | '"' | '«' | '“' | '('));
         let free = (i == 0 || !(c[i - 1].is_ascii_digit() || matches!(c[i - 1], '-' | '.' | '\'' | '’' | '/' | '&')))
             && !c.get(e).is_some_and(|x| x.is_ascii_digit() || matches!(x, '-' | '\'' | '’' | '/' | '&'));
+        // nl de XIXe eeuw
+        if lang == Lang::Nl && let Some(n) = w.strip_suffix("ste").or(w.strip_suffix('e')).and_then(value).filter(|_| free && c[e..].starts_with(&[' ', 'e', 'e', 'u', 'w'])) {
+            out.push_str(&format!("{n}e"));
+            (i, changed) = (e, true);
+            continue;
+        }
         let found = value(&w).filter(|_| free).and_then(|n| {
             let adjacent = prev_end != usize::MAX && i == prev_end + 1 && matches!(c[prev_end], ' ' | '\u{a0}');
             let capital = adjacent && prev.starts_with(char::is_uppercase);
@@ -184,6 +208,14 @@ pub fn pass(text: &str, lang: Lang) -> Option<String> {
             let next: String = if matches!(c.get(s - 1), Some(' ' | '\u{a0}')) { c.get(s..k).unwrap_or(&[]).iter().collect() } else { String::new() };
             let lower = next.starts_with(char::is_lowercase);
             let letter = e - i == 1;
+            if lang == Lang::Nl {
+                return None;
+            }
+            if lang == Lang::Tr {
+                // `V. Hugo` is an initial, `V. Murat` a sultan; I is no initial (those are written İ.)
+                let initial = letter && w != "I" && !lower && !["murat", "murad", "mehmet", "mehmed", "karl", "charles", "george", "henry", "philip"].contains(&next.to_lowercase().as_str());
+                return (dot && next.chars().count() > 1 && !initial).then(|| norm::tr_ordinal(n as u32)).flatten().map(|o| (o, e + 1));
+            }
             if lang == Lang::Hu {
                 let name = next.starts_with(char::is_uppercase) && is(names(lang), &next.to_lowercase());
                 let word = lower && next.chars().count() > 2 && !(letter && capital && !prev_first);
@@ -253,6 +285,11 @@ mod tests {
             (Lang::Hu, "a XVI. Lajost és a II. világháború", "a tizenhatodik Lajost és a második világháború"),
             (Lang::Hu, "Lásd a II. A könyv", "Lásd a II. A könyv"),
             (Lang::Hr, "vitamin X. A", "vitamin X. A"),
+            (Lang::Sv, "Gustav III, Karl XVI Gustaf och Margareta I", "Gustav den tredje, Karl den sextonde Gustaf och Margareta den första"),
+            (Lang::Sv, "Apollo XI", "Apollo XI"),
+            (Lang::Tr, "XIX. yüzyıl, II. Abdülhamit ve I. Dünya Savaşı", "on dokuzuncu yüzyıl, ikinci Abdülhamit ve birinci Dünya Savaşı"),
+            (Lang::Tr, "V. Hugo, vitamin X.", "V. Hugo, vitamin X."),
+            (Lang::Nl, "de XIXe eeuw", "de 19e eeuw"),
         ] {
             assert_eq!(pass(a, l).as_deref().unwrap_or(a), b, "{a}");
         }

@@ -48,3 +48,7 @@ standard references for the language and are covered by `numbers` unit tests; a 
 Native-script digits are converted to ASCII digits before tokenizing, and the sentence-final danda is read as a full stop.
 
 `LETTERS` holds the English letter names as read in running text (ए बी सी style, spelled in the language's script and phonemized by its own rules), for acronyms.
+
+## 2026-12-23
+
+- Endings after digits join the number word: `5-வது`, `5 ஆம்`, `1995-இல்`, `10-ம்`, also after a grouped number (`1,000-வது` ஆயிரத்தாவது; ordinals of the Unicode CLDR).

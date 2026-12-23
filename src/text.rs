@@ -97,6 +97,79 @@ pub(crate) fn unspaced(c: char) -> bool {
     matches!(c as u32, 0x0E00..=0x0EFF | 0x1000..=0x109F | 0x1780..=0x17FF | 0x1950..=0x19DF | 0x3040..=0x30FF | 0x31F0..=0x31FF | 0x3400..=0x9FFF | 0xAA60..=0xAA7F | 0xF900..=0xFAFF | 0x20000..=0x3FFFF)
 }
 
+/// The character references of HTML as the characters they stand for: `Tom &amp; Jerry`, `isn&apos;t`, `it&#39;s`, `d&#x27;or`. One layer,
+/// as a browser reads it: `&amp;lt;` is the text `&lt;`.
+pub fn entities(text: &str) -> std::borrow::Cow<'_, str> {
+    if !text.contains('&') || !text.contains(';') {
+        return text.into();
+    }
+    let mut out = String::with_capacity(text.len());
+    let mut rest = text;
+    while let Some(i) = rest.find('&') {
+        out.push_str(&rest[..i]);
+        rest = &rest[i..];
+        // the longest is `&#x10FFFF;`
+        let name = rest.as_bytes()[1..].iter().take(9).position(|&b| b == b';').map(|k| &rest[1..k + 1]);
+        let c = name.and_then(|n| match n {
+            "amp" => Some('&'),
+            "apos" => Some('\''),
+            "quot" => Some('"'),
+            "lt" => Some('<'),
+            "gt" => Some('>'),
+            "nbsp" => Some('\u{a0}'),
+            "ndash" => Some('–'),
+            "mdash" => Some('—'),
+            "rsquo" => Some('’'),
+            "lsquo" => Some('‘'),
+            "ldquo" => Some('“'),
+            "rdquo" => Some('”'),
+            "hellip" => Some('…'),
+            _ if n.len() > 4 && n.is_ascii() && !n.starts_with('#') => {
+                // eacute, Ouml, ccedil: the letter and its mark
+                let (letter, mark) = n.split_at(1);
+                let m = match mark {
+                    "acute" => '\u{301}',
+                    "grave" => '\u{300}',
+                    "circ" => '\u{302}',
+                    "uml" => '\u{308}',
+                    "tilde" => '\u{303}',
+                    "cedil" => '\u{327}',
+                    "caron" => '\u{30c}',
+                    _ => return None,
+                };
+                // `&xacute;` is no letter with a mark
+                let pair = format!("{letter}{m}");
+                let one = crate::chars::nfc(&pair);
+                let mut cs = one.chars();
+                cs.next().filter(|c| cs.next().is_none() && c.is_alphabetic())
+            }
+            _ => {
+                let d = n.strip_prefix('#')?;
+                let v = match d.strip_prefix(['x', 'X']) {
+                    Some(h) => u32::from_str_radix(h, 16).ok()?,
+                    None => d.parse().ok()?,
+                };
+                char::from_u32(v).filter(|c| !c.is_control())
+            }
+        });
+        match (c, name) {
+            (Some(c), Some(n)) => {
+                out.push(c);
+                rest = &rest[n.len() + 2..];
+            }
+            _ => {
+                out.push('&');
+                rest = &rest[1..];
+            }
+        }
+    }
+    out.push_str(rest);
+    if out == text {
+        return text.into();
+    }
+    out.into()
+}
+
 /// Tokens no language can have are cut before anything reads them, so that the time of a text grows with its length:
 /// a run of more than `MAX_WORD` letters gets a space every `MAX_WORD` letters (after a hyphen when there is one, never
 /// before a mark), the digits of a whole number longer than `MAX_DIGITS` are written one by one, as they are read

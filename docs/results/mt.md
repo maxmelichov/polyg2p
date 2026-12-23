@@ -32,3 +32,7 @@ There is no fold for transcriber differences, both scores of `eval_rules.py` are
 
 Known gaps: length in Italian loans and in `-aC` finals (about two thirds of the errors), `z` as `d͡z` outside `-izza-`, English and
 Italian names.
+
+## 2026-12-23
+
+- The ending -għu has no stress: `jistgħu jˈɪstaw`, `jaqtgħu jˈaʔtaw` (Wiktionary /ˈjɪs.taw/).

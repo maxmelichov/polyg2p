@@ -122,6 +122,9 @@ pub fn abbrev(lang: Lang, key: &str) -> Option<&'static str> {
             ("bl", "bladsy"), ("d.w.s", "dit wil sê"), ("m.a.w", "met ander woorde"),
             ("a.g.v", "as gevolg van"), ("i.p.v", "in plaas van"),
             ("n.c", "na Christus"), ("v.c", "voor Christus"), ("etc", "et cetera"),
+            // the list of the Afrikaans Wikipedia, "Afkorting"
+            ("a.s", "aanstaande"), ("jl", "jongslede"), ("e.a", "en ander"), ("e.d", "en dergelike"), ("e.d.m", "en dergelike meer"),
+            ("afd", "afdeling"), ("afb", "afbeelding"), ("fig", "figuur"),
         ],
         // the Luxembourgish Wikipedia, "Ofkierzung"
         Lang::Lb => &[
@@ -1211,7 +1214,94 @@ fn suffix_ordinal(lang: Lang, n: u32, sfx: &str) -> Option<String> {
     Some(if head > 0 { format!("{head} {word}") } else { word })
 }
 
-fn ord_small(lang: Lang, n: u32, fem: bool, apocope: bool) -> Option<String> {
+/// Spanish, Portuguese and Italian ordinals from 11 to 9999, the forms of the Unicode CLDR (common/rbnf es, pt, it); undécimo and
+/// duodécimo are those of the dictionary of the Academy (Wikcionario).
+fn ord_large(lang: Lang, n: u32, fem: bool, apocope: bool) -> Option<String> {
+    if !(11..10_000).contains(&n) {
+        return None;
+    }
+    if lang == Lang::It {
+        let mut w = crate::num::cardinal(n as u128, lang).concat().replace('é', "e");
+        // ventitré, ventisei keep their vowel: ventitreesimo, ventiseiesimo; duemila: duemillesimo
+        if let Some(h) = w.strip_suffix("mila") {
+            w = format!("{h}mille");
+        }
+        if !(n % 10 == 3 && n % 100 != 13 || n % 10 == 6 && n % 100 != 16) {
+            w.pop();
+        }
+        return Some(format!("{w}esim{}", if fem { 'a' } else { 'o' }));
+    }
+    let es = lang == Lang::Es;
+    let tens = if es {
+        ["", "décimo", "vigésimo", "trigésimo", "cuadragésimo", "quincuagésimo", "sexagésimo", "septuagésimo", "octogésimo", "nonagésimo"]
+    } else {
+        ["", "décimo", "vigésimo", "trigésimo", "quadragésimo", "quinquagésimo", "sexagésimo", "septuagésimo", "octogésimo", "nonagésimo"]
+    };
+    let hundreds = if es {
+        ["", "centésimo", "ducentésimo", "tricentésimo", "cuadringentésimo", "quingentésimo", "sexcentésimo", "septingentésimo", "octingentésimo", "noningentésimo"]
+    } else {
+        ["", "centésimo", "ducentésimo", "tricentésimo", "quadringentésimo", "quingentésimo", "sexcentésimo", "septingentésimo", "octingentésimo", "noningentésimo"]
+    };
+    // cuatro milésima: the number of the thousands has no gender
+    let thousands = if n >= 2000 { crate::num::cardinal((n / 1000) as u128, lang) } else { Vec::new() };
+    let mut words: Vec<String> = Vec::new();
+    if n >= 1000 {
+        words.push("milésimo".into());
+    }
+    words.push(hundreds[(n / 100 % 10) as usize].into());
+    match n % 100 {
+        11 if es => words.push("undécimo".into()),
+        12 if es => words.push("duodécimo".into()),
+        18 if es => words.push("decimoctavo".into()),
+        r @ 13..=19 if es => words.push(format!("decimo{}", ord_small(lang, r - 10, false, apocope)?)),
+        r => {
+            words.push(tens[(r / 10) as usize].into());
+            if r % 10 > 0 {
+                words.push(ord_small(lang, r % 10, false, apocope)?);
+            }
+        }
+    }
+    let gender = |w: String| if fem && w.ends_with('o') { format!("{}a", &w[..w.len() - 1]) } else { w };
+    Some(thousands.into_iter().chain(words.into_iter().filter(|w| !w.is_empty()).map(gender)).collect::<Vec<_>>().join(" "))
+}
+
+/// Nouns counted with an ordinal that may stand without an article (`en 15º lugar`, `11º ano`, `3° piano`).
+fn ordinal_noun(lang: Lang, w: &str) -> bool {
+    match lang {
+        Lang::Es => matches!(w, "aniversario" | "lugar" | "puesto" | "piso" | "grado" | "curso" | "siglo" | "capítulo" | "congreso" | "festival"),
+        Lang::Pt => matches!(w, "aniversário" | "lugar" | "andar" | "ano" | "século" | "dia" | "mês" | "período" | "capítulo" | "colocado" | "congresso" | "festival"),
+        _ => is_month(Lang::It, w) || matches!(w, "piano" | "posto" | "secolo" | "giorno" | "anno" | "anniversario" | "classificato" | "classificata" | "capitolo" | "turno"),
+    }
+}
+
+/// Is a number above ten with a bare º (`50º`, its digits from `i`, the sign at `k`) an ordinal? The sign is typed for degrees too (`un giro
+/// de 180º`, `a 30º de temperatura`), and degrees are plural: it is an ordinal after a singular article or determiner (`el 50º aniversario`,
+/// `seu 1000º selo`), before a noun that is counted that way, and before a name (`15º Congresso`).
+fn bare_ordinal(lang: Lang, chars: &[char], i: usize, k: usize) -> bool {
+    let next = word_after(chars, k + 1).0;
+    let low = next.to_lowercase();
+    // 38º C, 45º N, 40º Celsius, 30º Norte
+    if next.chars().count() == 1 && next.chars().all(char::is_uppercase)
+        || matches!(low.as_str(), "celsius" | "fahrenheit" | "centígrados" | "centigradi" | "norte" | "sur" | "sul" | "este" | "leste" | "oeste" | "nord" | "sud" | "est" | "ovest")
+    {
+        return false;
+    }
+    let before = word_before(chars, i);
+    let determiner = match lang {
+        Lang::Es => matches!(before.as_str(), "el" | "del" | "al" | "un" | "su" | "mi" | "tu" | "nuestro" | "este" | "ese" | "aquel" | "cada"),
+        Lang::Pt => matches!(before.as_str(), "o" | "do" | "ao" | "no" | "pelo" | "um" | "num" | "seu" | "meu" | "nosso" | "este" | "esse" | "deste" | "neste" | "cada"),
+        // l'80º anniversario
+        _ => {
+            i > 0 && matches!(chars[i - 1], '\'' | '’')
+                || matches!(before.as_str(), "il" | "lo" | "del" | "dello" | "al" | "allo" | "nel" | "nello" | "dal" | "dallo" | "sul" | "un" | "suo" | "mio" | "nostro" | "questo" | "ogni")
+        }
+    };
+    let mut c = next.chars();
+    let name = c.next().is_some_and(char::is_uppercase) && c.next().is_some_and(char::is_lowercase);
+    determiner || name || ordinal_noun(lang, &low)
+}
+
+pub(crate) fn ord_small(lang: Lang, n: u32, fem: bool, apocope: bool) -> Option<String> {
     let t: &[&str] = match lang {
         Lang::Es => &["primero", "segundo", "tercero", "cuarto", "quinto", "sexto", "séptimo", "octavo", "noveno", "décimo"],
         Lang::It => &["primo", "secondo", "terzo", "quarto", "quinto", "sesto", "settimo", "ottavo", "nono", "decimo"],
@@ -1245,7 +1335,7 @@ pub fn da_ordinal(n: u32) -> Option<String> {
     }
 }
 
-fn tr_ordinal(n: u32) -> Option<String> {
+pub(crate) fn tr_ordinal(n: u32) -> Option<String> {
     let units = ["", "birinci", "ikinci", "üçüncü", "dördüncü", "beşinci", "altıncı", "yedinci", "sekizinci", "dokuzuncu"];
     let tens_c = ["", "on", "yirmi", "otuz", "kırk", "elli", "altmış", "yetmiş", "seksen", "doksan"];
     let tens_o = ["", "onuncu", "yirminci", "otuzuncu", "kırkıncı", "ellinci", "altmışıncı", "yetmişinci", "sekseninci", "doksanıncı"];
@@ -2129,8 +2219,12 @@ fn numeric_pass(text: &str, lang: Lang) -> Option<String> {
             }
         }
         // ordinals
-        let nn: Option<u32> = if e == e1 { d1.parse().ok() } else { None };
-        if let Some(v) = nn.filter(|_| e1 - i <= 3) {
+        // es, pt, it: 1.000º, 1000º too; fr 1000e
+        let grouped = matches!(base, Lang::Es | Lang::Pt | Lang::It) && e == e1 + 4 && chars[e1] == '.' && chars[i] != '0' && e1 - i <= 3;
+        let nn: Option<u32> = if grouped { num.replace('.', "").parse().ok() } else if e == e1 { d1.parse().ok() } else { None };
+        let long = grouped || matches!(base, Lang::Es | Lang::Pt | Lang::It | Lang::Fr) && e1 - i == 4;
+        if let Some(v) = nn.filter(|_| e1 - i <= 3 || long) {
+            let e1 = if grouped { e } else { e1 };
             let rest = &chars[e1..];
             let sfx = |s: &str| rest.starts_with(&s.chars().collect::<Vec<_>>()) && !rest.get(s.chars().count()).is_some_and(|c| c.is_alphanumeric());
             let mut rep: Option<(String, usize)> = None;
@@ -2150,7 +2244,8 @@ fn numeric_pass(text: &str, lang: Lang) -> Option<String> {
                 Lang::Nl | Lang::Af => {
                     for s in ["ste", "de", "e"] {
                         if sfx(s) {
-                            let ok = base == Lang::Af || match s { "ste" => v >= 8, "de" => v >= 3, _ => v <= 19 && v != 3 };
+                            // 1e, 2e, 19e, 20e, 69e (Nederlandse Taalunie, quoted in nl.wikipedia.org Rangtelwoord)
+                            let ok = base == Lang::Af || match s { "ste" => v >= 8, "de" => v >= 3, _ => true };
                             if ok {
                                 rep = if base == Lang::Af { af_ordinal(v) } else { nl_ordinal(v) }.map(|w| (w, e1 + s.len()));
                                 break;
@@ -2178,7 +2273,7 @@ fn numeric_pass(text: &str, lang: Lang) -> Option<String> {
                         let bare_degree = base == Lang::It && *s == "°" && sfx(s) && {
                             let (w, _) = word_after(&chars, e1 + 1);
                             let w = w.to_lowercase();
-                            !(is_month(Lang::It, &w) || matches!(w.as_str(), "piano" | "posto" | "secolo" | "giorno" | "anno" | "classificato" | "classificata" | "capitolo" | "turno"))
+                            !ordinal_noun(Lang::It, &w)
                         };
                         if !degree_unit && !bare_degree && sfx(s) && !(*s == "°" && rest.get(1).is_some_and(|c| matches!(c, 'C' | 'F'))) {
                             // apocope (tercer) only before a masculine noun; at a clause end it is `tercero`
@@ -2186,7 +2281,10 @@ fn numeric_pass(text: &str, lang: Lang) -> Option<String> {
                                 let w = word_after(&chars, e1 + s.chars().count()).0.to_lowercase();
                                 w.is_empty() || matches!(w.as_str(), "de" | "del" | "en" | "y" | "e" | "o" | "u" | "a" | "al" | "el" | "la" | "los" | "las" | "que" | "con" | "por" | "para" | "sin" | "es" | "fue")
                             });
-                            rep = ord_small(base, v, *f, ap).map(|w| (w, e1 + s.chars().count()));
+                            if *s == "º" && v > 10 && !bare_ordinal(base, &chars, i, e1) {
+                                break;
+                            }
+                            rep = ord_small(base, v, *f, ap).or_else(|| ord_large(base, v, *f, ap)).map(|w| (w, e1 + s.chars().count()));
                             break;
                         }
                     }

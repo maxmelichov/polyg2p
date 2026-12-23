@@ -11,6 +11,7 @@ Sources: Wikipedia "Gawri language"; numeralbank/channumerals "Kalami (Bashkarik
 
 ## Known gaps
 
+* No openly licensed text with the vowel signs was found (searched 2026-12-23): the Gawri magazine corpus is CC BY-NC, Baart's word list and texts have no licence.
 * Usual text has neither vowel signs nor tone marks: its short vowels are a default and no tone comes out, and iː i eː e or oː o uː u are not told apart. The tone marks were never run on real text: none with full signs was at hand.
 * The rest after 100 and 1000 stands without a joining word: no source for one. No words for %, & and the decimal point.
 

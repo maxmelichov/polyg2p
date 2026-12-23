@@ -174,3 +174,7 @@ diacritics on the vowels).
 ## 2026-12-23
 
 *sh* at the start or the end of a name and before a consonant is `ʃ` (*Shri, Bush, Bishkeks*); *NSA-chefen* and *FN-hus* spell the acronym, and the second member has the weaker stress.
+
+## More readings (2026-12-23)
+
+- A Roman numeral after a ruler's name is an ordinal with the article: `Gustav III` den tredje, `Karl XII` den tolfte (sv.wikipedia.org Regentnummer).

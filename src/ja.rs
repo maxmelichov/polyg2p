@@ -193,6 +193,17 @@ fn geminate_ipa(next: Option<&Mora>) -> String {
     }
 }
 
+/// The pronunciation field of a dictionary entry, empty for an unknown word.
+fn pron(f: &str) -> String {
+    f.split(',').nth(8).map(|p| p.replace(':', "")).unwrap_or_default()
+}
+
+/// What follows 日本 in names that are officially ニッポン (the articles of the Japanese Wikipedia give the reading).
+const NIPPON: &[&str] = &["放送協会", "郵便", "郵政", "郵船", "維新の会", "製鉄", "社会党"];
+
+/// Nouns of an action with which 人 is ジン: not who does it, but who belongs to that world (Nomura 1977: 読書人).
+const JIN: &[&str] = &["生活", "組織", "読書", "放送", "報道", "出版", "教育", "経営", "研究", "創作", "表現", "旅行", "帰化", "渡来"];
+
 impl Japanese {
     /// Opens the dictionary in `dir` (`sys.dic`, `unk.dic`, `matrix.bin`, `char.bin`). The error names
     /// the directory or the files that are missing, or the file that is not a valid dictionary and why.
@@ -233,7 +244,76 @@ impl Japanese {
     fn read(&self, t: &str) -> Vec<Morph> {
         let mut morphs = self.mecab.parse(t);
         self.split_hane(&mut morphs);
-        let Some(poly) = &self.poly else { return morphs };
+        self.choose_readings(t, &mut morphs);
+        for m in morphs.iter_mut() {
+            match m.surface.as_str() {
+                "日本" if NIPPON.iter().any(|n| t[m.begin..].strip_prefix("日本").is_some_and(|r| r.starts_with(n))) => self.set_reading(m, "ニッポン"),
+                // the cost of ニッポン is the lower one, but speakers say ニホン in all but a few percent of the cases
+                "日本" if self.poly.is_none() => self.set_reading(m, "ニホン"),
+                "日本人" => self.set_reading(m, "ニホンジン"),
+                _ => {}
+            }
+        }
+        self.fix_suffixes(&mut morphs);
+        morphs
+    }
+
+    /// Gives a word the most frequent dictionary entry with this pronunciation, of its own part of speech if there is one.
+    fn set_reading(&self, m: &mut Morph, reading: &str) {
+        let kind = |f: &str| f.split(',').take(2).map(str::to_string).collect::<Vec<_>>();
+        let own = kind(&m.feature);
+        if let Some((f, _)) = self.mecab.entries(&m.surface).into_iter().filter(|(f, _)| pron(f) == reading).min_by_key(|(f, c)| (kind(f) != own, *c)) {
+            m.feature = f;
+        }
+    }
+
+    /// Suffixes whose reading follows from the word before them. 人 is ニン after the noun of an action (相続人, 受取人) and ジン after
+    /// the noun of a quality (自由人) or of a field (`JIN`); 山 after a foreign name is サン; 中 after a place is ジュー; 角形
+    /// after a number カッケー.
+    fn fix_suffixes(&self, morphs: &mut Vec<Morph>) {
+        // 四角形 シカッケー is one word, also written with a digit or after と
+        for i in (1..morphs.len()).rev() {
+            if morphs[i].surface == "角形" && matches!(morphs[i - 1].surface.as_str(), "四" | "４") && (i < 2 || !morphs[i - 2].feature.starts_with("名詞,数")) {
+                if let Some((f, _)) = self.mecab.entries("四角形").into_iter().min_by_key(|e| e.1) {
+                    let begin = morphs[i - 1].begin;
+                    morphs.splice(i - 1..=i, [Morph { surface: "四角形".into(), begin, feature: f }]);
+                }
+            }
+        }
+        let action = |p: &Morph| p.surface == "受取" || p.feature.starts_with("名詞,サ変接続") && !JIN.contains(&p.surface.as_str());
+        // the dictionary has ハチカッケー; はっかっけい in 精選版 日本国語大辞典
+        for m in morphs.iter_mut().filter(|m| m.surface == "八角形") {
+            m.feature = m.feature.replace("ハチカ", "ハッカ");
+        }
+        for i in 1..morphs.len() {
+            let (before, m) = morphs.split_at_mut(i);
+            let (p, m) = (&before[i - 1], &mut m[0]);
+            let reading = match m.surface.as_str() {
+                "人" if action(p) => "ニン",
+                "人払い" if action(p) => {
+                    m.feature = m.feature.replace("ヒト", "ニン");
+                    continue;
+                }
+                "人" if JIN.contains(&p.surface.as_str()) || p.feature.starts_with("名詞,形容動詞語幹") => "ジン",
+                "山" if p.surface.chars().count() > 1 && p.surface.chars().all(|c| matches!(c, 'ァ'..='ヶ' | 'ー' | '・')) && (p.feature.starts_with("名詞,固有名詞") || pron(&p.feature).is_empty()) => "サン",
+                "中" if p.feature.starts_with("名詞,固有名詞,地域") => "ジュー",
+                "角形" if p.feature.starts_with("名詞,数") => {
+                    // the dictionary has it only in whole words, 五角形 ゴカッケー
+                    let mut f: Vec<&str> = m.feature.split(',').collect();
+                    if f.len() > 9 {
+                        (f[2], f[7], f[8], f[9]) = ("助数詞", "カクケイ", "カッケー", "1/4");
+                        m.feature = f.join(",");
+                    }
+                    continue;
+                }
+                _ => continue,
+            };
+            self.set_reading(m, reading);
+        }
+    }
+
+    fn choose_readings(&self, t: &str, morphs: &mut [Morph]) {
+        let Some(poly) = &self.poly else { return };
         // numbers and the counters after them have their own rules
         let numeral = |c: char| "一二三四五六七八九十百千万億兆〇何数幾０１２３４５６７８９".contains(c);
         let targets: Vec<usize> = (0..morphs.len())
@@ -243,7 +323,7 @@ impl Japanese {
             })
             .collect();
         if targets.is_empty() {
-            return morphs;
+            return;
         }
         // the model reads ASCII letters and digits, the dictionary full-width ones
         let chars: Vec<char> = t.chars().map(narrow).collect();
@@ -258,7 +338,6 @@ impl Japanese {
         let ask: Vec<Target> = at.iter().map(|(n, w)| Target { start: *n, len: w.chars().count(), word: w }).collect();
         for (&i, r) in targets.iter().zip(poly.readings(&chars, &ask)) {
             let m = &mut morphs[i];
-            let pron = |f: &str| f.split(',').nth(8).map(|p| p.replace(':', "")).unwrap_or_default();
             let mut pos = m.feature.split(',');
             let pos = match (pos.next(), pos.next()) {
                 (_, Some(g @ ("接尾" | "非自立" | "固有名詞"))) => g,
@@ -266,14 +345,8 @@ impl Japanese {
                 _ => "",
             };
             let Some(reading) = poly.choose(&r, &pron(&m.feature), pos) else { continue };
-            // of the entries with that reading, the one with the same part of speech, else the most frequent
-            let kind = |f: &str| f.split(',').take(2).map(str::to_string).collect::<Vec<_>>();
-            let own = kind(&m.feature);
-            if let Some((f, _)) = self.mecab.entries(&m.surface).into_iter().filter(|(f, _)| pron(f) == reading).min_by_key(|(f, c)| (kind(f) != own, *c)) {
-                m.feature = f;
-            }
+            self.set_reading(m, reading);
         }
-        morphs
     }
 
     /// 今日はね、: right after a noun and with nothing that belongs to it はね is not 羽 or 跳ね but は and ね.

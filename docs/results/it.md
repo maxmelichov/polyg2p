@@ -48,3 +48,7 @@ The third person plural in *-sero* (rimˈasero, distrˈussero) and of *-izzare* 
 third syllable from the end (Wikipedia "Italian conjugation": *dissero*, *che amassero* aˈmassero; en.wiktionary *èstero*). `l'80%`,
 `dell'11` and `dell'FBI` keep the elided article and join it to the number or the first letter name (`lotːˈanta`, `dellˌɛffebˌiˈi`); in capitals
 only before a consonant, *UE* and *IA* (`L'FBI`, `L'UE`), since `L'ALTRO`, `D'UN` are words.
+
+## 2026-12-23
+
+- Ordinals above ten: `il 50º` cinquantesimo, `il 1.000º` millesimo (Unicode CLDR, number spelling); without an article, a counted noun or a name (`un angolo di 90º`) the sign is that of degrees. `l'1,5%`, `l'8,25%`: the article joins the whole number, the decimals follow.

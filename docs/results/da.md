@@ -89,3 +89,7 @@ lexicon.
 * *og* `ʌ`, *også* `ˈʌsə`, the first forms of Wiktionary; NST has the full `ʌw`.
 * *etc.* is *et cetera*; *NSA-manden* spells the acronym.
 * WikiPron `dan_latn_narrow`, 5,711 words with sha256 % 5 != 0, `tools/collapse_da.py`: 853 right before, 882 after.
+
+## More readings (2026-12-23)
+
+- `USA` is said by letters (`ˌuˌɛsˈa`; Danish Wiktionary).

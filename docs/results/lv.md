@@ -53,3 +53,7 @@ scoring; test was scored once.
 * *ck* of names is `k` (*Blacks*), but *Trockis* keeps `tsk`.
 * *u. c.* un citi, *u. tml., utml.* un tamlīdzīgi (tezaurs.lv); *NSA-na* spells the acronym.
 * Open: *joga, Koreja, remonts* keep `uo`; no source for the vowel was found. *Roma* has `uo` in Wiktionary.
+
+## More readings (2026-12-23)
+
+- `krona`, `simbols` have o, not uo (Wiktionary krōːna, simbɔls). `joga`, `Koreja`, `remonts` still have uo: no source opened writes the vowel.

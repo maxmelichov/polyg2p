@@ -13,6 +13,10 @@
 //! the model. With a third column the second one stops before the last letter: in a sentence that letter and what follows
 //! it (the ezafe of Persian) are the model's, a word on its own ends as the third column says. A fourth column, `1`, marks
 //! a reading that only holds for a word on its own.
+//!
+//! A variety of such a language (`reader = fa` in its rule file: Dari) uses the model and the list of that language. Its own list
+//! has the sounded spelling they wrote and the one of the variety, so homographs stay the model's, and غ keeps its letter. A
+//! word in plain letters in it (names) is read as listed whatever the model wrote.
 
 use crate::tagger::Tagger;
 use std::{collections::HashMap, path::Path};
@@ -20,6 +24,8 @@ use std::{collections::HashMap, path::Path};
 pub struct Reader {
     tg: Tagger,
     words: HashMap<Box<str>, Entry>,
+    /// a variety: from the sounded spelling of the model's language to its own
+    respell: Option<HashMap<Box<str>, Box<str>>>,
 }
 
 /// A word of the list: its spelling up to the last letter, the last letter (`None`: the spelling is whole), and whether
@@ -32,18 +38,57 @@ fn entry(line: &str) -> Option<(Box<str>, Entry)> {
 }
 
 impl Reader {
-    pub fn open(model: &Path, words: Option<&Path>) -> Option<Reader> {
-        let list = words.and_then(|p| std::fs::read_to_string(p).ok()).unwrap_or_default();
-        Some(Reader { tg: Tagger::open(model).ok()?, words: list.lines().filter_map(entry).collect() })
+    pub fn open(model: &Path, words: Option<&Path>, respell: Option<&Path>) -> Option<Reader> {
+        let read = |p: &Path| std::fs::read_to_string(p).ok();
+        let list = words.and_then(read).unwrap_or_default();
+        let respell = respell.and_then(read).map(|t| t.lines().filter_map(|l| l.split_once('\t')).map(|(a, b)| (a.into(), b.into())).collect());
+        Some(Reader { tg: Tagger::open(model).ok()?, words: list.lines().filter_map(entry).collect(), respell })
+    }
+
+    /// The end of `out`, a word as the model's language reads it, in the reading of the variety. The ezafe is not part of the listed words.
+    fn respell(&self, word: &str, out: &mut String, from: usize) {
+        let Some(list) = &self.respell else { return };
+        let w = &out[from..];
+        // a listed word in plain letters takes the model's ezafe; the vowel of a silent ه (ٮِ) is not one
+        let plain = list.get(word).map(|n| {
+            let ezafe = if w.ends_with("يِ") {
+                "يِ"
+            } else if w.ends_with('\u{0650}') && !w.ends_with("ٮ\u{0650}") && !n.ends_with('\u{0650}') {
+                "\u{0650}"
+            } else {
+                ""
+            };
+            format!("{n}{ezafe}")
+        });
+        let new = plain.or_else(|| list.get(w).map(|n| n.to_string())).or_else(|| ["يِ", "\u{0650}"].iter().find_map(|z| list.get(w.strip_suffix(z)?).map(|n| format!("{n}{z}"))));
+        if let Some(n) = new {
+            out.truncate(from);
+            out.push_str(&n);
+        }
     }
 }
 
 const SHADDA: char = '\u{0651}';
+/// The stress sign in the sounded spelling of Pashto (data/rules/ps.rules).
+const STRESS: char = '\u{0657}';
+/// The silent letter of that spelling.
+const SILENT: char = '\u{066E}';
 const ZWNJ: char = '\u{200C}';
 
 /// A vowel or doubling mark an author may have written.
 fn is_mark(c: char) -> bool {
-    matches!(c as u32, 0x064B..=0x0652 | 0x0656..=0x0658 | 0x0670)
+    matches!(c as u32, 0x064B..=0x0652 | 0x0656..=0x0659 | 0x0670)
+}
+
+/// The word with ي for every ی but the last letter, and ګ for گ; `None` when it has neither.
+fn respell(word: &str) -> Option<String> {
+    let last = word.char_indices().next_back()?.0;
+    let out: String = word.char_indices().map(|(i, c)| match c {
+        'ی' if i < last => 'ي',
+        'گ' => 'ګ',
+        _ => c,
+    }).collect();
+    (out != word).then_some(out)
 }
 
 /// Letter variants of the Arabic keyboard, in the form the model knows.
@@ -76,7 +121,14 @@ pub fn write_out(rd: &Reader, text: &str) -> String {
         match c {
             '\u{0640}' => {}
             _ if is_mark(c) && !plain.is_empty() => given.last_mut().unwrap().push(c),
-            // ۀ is ه and the ezafe: ه‌ی
+            // ۀ and هٔ are ه and the ezafe: ه‌ی
+            '\u{0654}' if !tg.knows('\u{06C0}') && plain.last() == Some(&'\u{0647}') => {
+                for x in [ZWNJ, '\u{06CC}'] {
+                    plain.push(x);
+                    orig.push(x);
+                    given.push(String::new());
+                }
+            }
             '\u{06C0}' if !tg.knows(c) && tg.knows('\u{0647}') => {
                 for x in ['\u{0647}', ZWNJ, '\u{06CC}'] {
                     plain.push(x);
@@ -91,6 +143,17 @@ pub fn write_out(rd: &Reader, text: &str) -> String {
             }
         }
     }
+    // a word that is in the sounded spelling already (Pashto: number words, with the stress sign, or the silent ٮ of the
+    // unstressed ٮَو, both of which no author writes) is not read again
+    let mut written = vec![false; plain.len()];
+    if tg.vow_vocab.iter().any(|v| v.contains(STRESS)) {
+        let mut k = 0;
+        for run in plain.chunk_by(|a, b| a.is_alphabetic() && b.is_alphabetic()) {
+            let on = run.contains(&SILENT) || given[k..k + run.len()].iter().any(|g| g.contains(STRESS));
+            written[k..k + run.len()].fill(on);
+            k += run.len();
+        }
+    }
     let mut out = String::with_capacity(text.len() * 2);
     // Short windows: the Persian model reads worse far into one. A word after 30 characters is
     // read as at the start of the window in 92% of the cases, after 75 in 73%, after 90 in 47%, after 105 in 19% (the vowels
@@ -103,7 +166,9 @@ pub fn write_out(rd: &Reader, text: &str) -> String {
     let (mut word, mut from, mut tail, mut marked) = (String::new(), 0, 0, false);
     let alone = plain.split(|c| !tg.letter_cons.contains_key(c)).filter(|w| !w.is_empty()).count() == 1;
     let close = |word: &mut String, from: usize, tail: usize, marked: bool, out: &mut String| {
-        match rd.words.get(word.as_str()).filter(|e| !marked && (alone || !e.2)) {
+        // (Pashto: ي and ګ are also typed ی and گ)
+        let typed = || rd.words.get(respell(word)?.as_str());
+        match rd.words.get(word.as_str()).or_else(typed).filter(|e| !marked && (alone || !e.2)) {
             Some((s, None, _)) => {
                 out.truncate(from);
                 out.push_str(s);
@@ -115,6 +180,9 @@ pub fn write_out(rd: &Reader, text: &str) -> String {
                 out.push_str(&end);
             }
             None => {}
+        }
+        if !word.is_empty() {
+            rd.respell(word, out, from);
         }
         word.clear();
     };
@@ -149,7 +217,7 @@ pub fn write_out(rd: &Reader, text: &str) -> String {
         let lg = tg.forward(&tg.encode(&plain[start..end].iter().collect::<String>()));
         for (k, &c) in plain[start..end].iter().enumerate() {
             let g = &given[start + k];
-            let Some(legal) = tg.letter_cons.get(&c).filter(|_| k < lg.len) else {
+            let Some(legal) = tg.letter_cons.get(&c).filter(|_| k < lg.len && !written[start + k]) else {
                 close(&mut word, from, tail, marked, &mut out);
                 joined = c == ZWNJ;
                 out.push(orig[start + k]);
@@ -163,7 +231,7 @@ pub fn write_out(rd: &Reader, text: &str) -> String {
             word.push(c);
             marked |= !g.is_empty();
             let cons = argmax(&lg.cons[k * nc..(k + 1) * nc], &mut legal.iter().copied()).and_then(|j| tg.cons_vocab.get(j)).map_or("=", String::as_str);
-            if cons == "=" {
+            if cons == "=" || rd.respell.is_some() && c == 'غ' {
                 out.push(c);
             } else {
                 out.push_str(cons);
@@ -212,7 +280,23 @@ mod tests {
         b.extend((head.len() as u32).to_le_bytes());
         b.extend(head.as_bytes());
         b.extend(w.iter().flat_map(|x| x.to_le_bytes()));
-        Reader { tg: Tagger::from_bytes(&b).unwrap(), words: ["بوب\tX", "وبب\tY\tZ", "ببب\tY\tZ\t1"].into_iter().filter_map(entry).collect() }
+        Reader { tg: Tagger::from_bytes(&b).unwrap(), words: ["بوب\tX", "وبب\tY\tZ", "ببب\tY\tZ\t1"].into_iter().filter_map(entry).collect(), respell: None }
+    }
+
+    #[test]
+    fn respells_what_the_model_wrote() {
+        let list = |x: &[(&str, &str)]| Some(x.iter().map(|(a, b)| ((*a).into(), (*b).into())).collect());
+        let t = Reader { respell: list(&[("ب\u{064E}ۇ\u{064E}", "X"), ("ی\u{064E}", "Y")]), ..tiny() };
+        // the key is the sounded form, also after a ZWNJ; other words stay
+        assert_eq!(write_out(&t, "بو بب ی\u{200C}بو"), "X ب\u{064E}ب\u{064E} Y\u{200C}X");
+        // a word in plain letters
+        assert_eq!(write_out(&Reader { respell: list(&[("بب", "Z")]), ..tiny() }, "بب"), "Z");
+        // with the ezafe of the model; a word in silent ه ends in that vowel itself
+        assert_eq!(write_out(&Reader { respell: list(&[("ب", "Z")]), ..tiny() }, "ب\u{0650}"), "Z\u{0650}");
+        assert_eq!(write_out(&Reader { respell: list(&[("ب", "Zٮ\u{0650}")]), ..tiny() }, "ب\u{0650}"), "Zٮ\u{0650}");
+        // after the list of the model's language; with the ezafe
+        assert_eq!(write_out(&Reader { respell: list(&[("X", "Z")]), ..tiny() }, "بوب"), "Z");
+        assert_eq!(write_out(&Reader { respell: list(&[("ب", "Z")]), ..tiny() }, "ب\u{0650}"), "Z\u{0650}");
     }
 
     #[test]

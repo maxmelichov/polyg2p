@@ -26,3 +26,7 @@ Gold: WikiPron `nno_latn_broad`, split by `sha256(word) % 5` (bucket 0 = test). 
   readings nobody would use when reading Nynorsk aloud.
 * Vowel length and stress inside compounds are guessed from the letters.
 * Long o as [uː] or [oː], short o as [ɔ] or [ʊ], and stress in loans outside the listed endings are lexical.
+
+## 2026-12-23
+
+- `New York` is `njˈʉː jˈɔrk` (Store norske leksikon, New York).

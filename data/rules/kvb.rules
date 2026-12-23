@@ -1,0 +1,107 @@
+// Kubu (Orang Rimba, Suku Anak Dalam; Jambi, Sumatra), the Indonesian spelling of the dictionary of the language office.
+// Source: Kantor Bahasa Provinsi Jambi, "Kamus Melayu Jambi Dialek Suku Anak Dalam-Indonesia" (2021): front matter (spelling, the three sounds
+// of e, r said like gh) and its number words (sikuk, duo, tigo, nom, sebelai, seratui).
+// e is written for ə, ɛ and e; the dictionary marks them ê è é in slashes. ê stands for most e outside the last syllable, è for most in it, and that is
+// what is written here; an author's ê è é is followed. ou, oi, ui, iy are said as written. Stress: the dictionary says nothing, so none is written.
+name = Kubu
+alias = orang-rimba anak-dalam kvb-id
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+C = b c d f g h j k l m n p q r s t v w x y z ʼ
+
+[map]
+a > a
+e > ə
+e > ɛ / _{C}*(#|-)
+ê > ə
+è > ɛ
+é > e
+i > i
+i > j / [aou]_(#|-)
+o > o
+u > u
+u > w / [aou]_{C}*(#|-)
+b > b
+c > t͡ʃ
+d > d
+f > f
+g > ɡ
+gh > ɣ
+h > h
+j > d͡ʒ
+k > k
+kh > x
+l > l
+m > m
+n > n
+n > ŋ / _k
+n > ɲ / _[cj]
+ng > ŋ
+ngg > ŋ ɡ
+ny > ɲ
+p > p
+q > k
+r > ɣ
+s > s
+sy > ʃ
+t > t
+v > f
+w > w
+x > k s
+y > j
+z > z
+ʼ > ʔ
+- > 0
+
+[stress]
+none
+
+[num]
+1: sikuk
+2: duo
+3: tigo
+4: empat
+5: lima
+6: nom
+7: tujuh
+8: delapan
+9: sembilan
+10: sepulu
+11: sebelai
+12: >> belai
+20: << pulu[ >>]
+100: seratui[ >>]
+200: << ratui[ >>]
+1000: seribu[ >>]
+2000: << ribu[ >>]
+
+[letters]
+a = a
+b = be
+c = t͡ʃe
+d = de
+e = e
+f = ef
+g = ɡe
+h = ha
+i = i
+j = d͡ʒe
+k = ka
+l = el
+m = em
+n = en
+o = o
+p = pe
+q = ki
+r = eɣ
+s = es
+t = te
+u = u
+v = fe
+w = we
+x = eks
+y = je
+z = zet

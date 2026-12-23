@@ -99,3 +99,7 @@ case 12 of 33 (6, 11). Long vowels of Arabic and Persian loans are written in op
 false length on 86 of 9 819 (before 48); on test 112 of 289 (before 47), false 20 of 2 417 (before 17).
 
 **The gain in stress is mostly the root list, and the list was completed on dev**: on test the types gain only 0.3 points.
+
+## 2026-12-23
+
+- An acronym with an ending keeps its letter names (`ABD'nin`, `TBMM'de`; TDK, Kısaltmalar), one read as a word stays a word (`NATO'nun`). Roman numerals are ordinals: `XIX. yüzyıl`, `II. Abdülhamit`, `I. Dünya Savaşı` (tr.wikipedia.org Roma_rakamları).

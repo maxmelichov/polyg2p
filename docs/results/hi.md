@@ -72,3 +72,7 @@ standard references for the language and are covered by `numbers` unit tests; a 
 Native-script digits are converted to ASCII digits before tokenizing, and the sentence-final danda is read as a full stop.
 
 `LETTERS` holds the English letter names as read in running text (ए बी सी style, spelled in the language's script and phonemized by its own rules), for acronyms.
+
+## 2026-12-23
+
+- `1995में` is said like `1995 में`: the case word stays a word of its own and the year is said in hundreds (Punjabi `1995ਵਿੱਚ` too).

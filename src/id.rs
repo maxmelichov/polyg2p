@@ -217,7 +217,12 @@ pub fn prenormalize(text: &str, ms: bool) -> Option<String> {
             let context = matches!(before.as_str(), "dunia" | "abad" | "bab" | "jilid" | "ke" | "kelas" | "bagian" | "bahagian" | "pasal" | "tahap" | "seri" | "babak" | "semester" | "triwulan");
             if context && !at(j).is_alphanumeric() {
                 if let Some(n) = crate::vi::roman(&c[i..j].iter().collect::<String>()) {
-                    out.push_str(&n.to_string());
+                    // abad XX: abad kedua puluh, Perang Dunia II: Perang Dunia Kedua (Indonesian Wikipedia, "Angka Romawi")
+                    if !ms && matches!(before.as_str(), "dunia" | "abad") {
+                        out.push_str(&if n == 1 { "pertama".to_string() } else { format!("ke{}", cardinal(n as u128).join(" ")) });
+                    } else {
+                        out.push_str(&n.to_string());
+                    }
                     i = j;
                     continue;
                 }
@@ -1071,7 +1076,7 @@ mod tests {
             ("Rp 2,5 juta", false, "2,5 juta rupiah"),
             ("US$100", false, "100 dolar Amerika"),
             ("buku2 dan anak2nya", false, "buku-buku dan anak-anaknya"),
-            ("Perang Dunia II", false, "Perang Dunia 2"),
+            ("Perang Dunia II", false, "Perang Dunia kedua"),
             ("25°C", false, "25 derajat Celsius"),
             ("1/2, 3/4", false, "setengah, 3 per 4"),
             ("5-10 orang", false, "5 sampai 10 orang"),

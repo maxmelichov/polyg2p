@@ -34,7 +34,7 @@ fn capitalize(s: &str) -> String {
 /// An all-capital token said as letter names. Besides the shared rule, German spells three-letter acronyms
 /// ending in two consonants (ARD, ABS, ADS), which the shared rule reads as a syllable,
 pub fn spelled_acronym(w: &str) -> bool {
-    if crate::spell::is_acronym(w) {
+    if crate::spell::is_spelled(w, crate::Lang::De) {
         return true;
     }
     let c: Vec<char> = w.chars().collect();

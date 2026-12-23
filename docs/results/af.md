@@ -63,3 +63,4 @@ consonant (not in native compounds such as `moedertaal`, `binnekant`). `cardinal
   read so; Wiktionary). Before, the letters were read as a word.
 * Ordinals in digits: *4de* vierde, *1ste* eerste, *21ste* een en twintigste (number list of Wiktionary); before, *de* was read as a word.
 * *sh* of names is `ʃ` at the ends of a word and before a consonant (*Bush, Show, Bishkek*); *huishoudelik* keeps s + h. *NSA-hoof* spells the acronym.
+* Abbreviations of the list of af.wikipedia.org Afkorting: `a.s. jl. e.a. e.d. e.d.m. afd. afb. fig.`

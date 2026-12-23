@@ -30,7 +30,8 @@ type for a letter: replaced next to a letter when no digit is beside them, befor
 keeps its number), `apostrophe = ʻ` (every kind of quote mark next to a letter is this letter, except a pair around a
 word or phrase; `ʼ always`: also in such a pair), `spelling_of = az` (a second script of a
 language the package reads, in Rust or by a rule file: only `[pre]` is needed, it writes the word in the other
-language's spelling, and that language reads the whole text with its numbers, stress and symbols), `roman = yes` (capitals I V X of two letters and more are a cardinal number: `século XVIII`), `jamo = yes` (Hangul syllables are split into letters), `ties = yes` (keep tie bars in the output), `include = xx` (start from another
+language's spelling, and that language reads the whole text with its numbers, stress and symbols), `reader = fa` (a variety whose script leaves vowels out: the reading model of that language, `fa.g2p` with `fa-read.tsv`, writes the text in its sounded
+spelling, `<code>-read.tsv` gives the words of the variety, sounded spelling and new spelling or plain word and new spelling, and the rules of this file read the result), `roman = yes` (capitals I V X of two letters and more are a cardinal number: `século XVIII`), `jamo = yes` (Hangul syllables are split into letters), `ties = yes` (keep tie bars in the output), `include = xx` (start from another
 file: its rewrites run first, its `[map]` rules lose against this file's, single entries here replace its entries; the other file may have an
 `include` itself). A word in another script is read by the file when its rules cover all its letters, else by that
 script's language.
@@ -102,8 +103,9 @@ left, each match seeing the changes made so far (harmony, schwa deletion).
 
 ## Scripts that leave vowels out
 
-Persian and Urdu do not write short vowels. For such a language the rule file reads a *sounded spelling*, one letter for one sound,
+Persian, Urdu and Pashto do not write short vowels. For such a language the rule file reads a *sounded spelling*, one letter for one sound,
 and `src/reader.rs` writes it: `<code>.g2p` in the data folder is a character tagger over the sentence (`tools/train_reader.py`; the
 strings of its classes are set by `tools/reader_names.py`), `<code>-read.tsv` (word, tab, sounded spelling) an optional list of words
 with one reading. Both are found by name; no Rust is needed for a new language. Number words, symbols and `[clitics]` are written in the
-sounded spelling. Marks of the author win over the model. See `data/rules/fa.rules`, `data/rules/ur.rules`.
+sounded spelling. Marks of the author win over the model. See `data/rules/fa.rules`, `data/rules/ur.rules`, `data/rules/ps.rules` (which has
+the stress in the sounded spelling as well).

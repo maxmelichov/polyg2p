@@ -61,6 +61,8 @@ ayie > ɛː i̯
 aie > ɛː i̯
 aa > ɛː
 aa > aː / _r{C}
+// jaagh has /eːa/ in the table
+aa > ɛː a / _ğ
 aaie > ɛː i̯
 aai > ɛː i̯
 ae > ɛː
@@ -71,6 +73,9 @@ ah > aː / #{C}*_#
 ai > ɛː
 aiğ > ɛː i̯ / _#
 aih > ɛː i̯
+// maidjey, aile in the table
+ai > aː / _dj
+ai > a i̯ / #_l#
 aiy > ɛː
 aue > ɛː u̯
 au > a u̯
@@ -96,7 +101,7 @@ eea > i ə̯
 eei > iː
 eey > iː
 ei > e
-ei > eː / _[nr] | _l{E}
+ei > eː / _[nr] | _l{E} | _ʃ
 eih > ə i̯
 eiğ > ə i̯ / _#
 eiy > ə i̯
@@ -106,7 +111,7 @@ eu > e u̯
 eu > uː / _r
 ey > əː
 ey > eː / #{C}+_#
-ey > ə / {V}{C}+_
+ey > ə / ({V}|[āēīōū]){C}+_
 ey > ə / {V}{C}+_[nrs]
 // i
 i > i

@@ -72,3 +72,7 @@ and ç before k as `ʃ` (`seçki`), on which the norms are silent.
 ## Ordinals (2026-12-23)
 
 `1978-ci`, `24-cü` are ordinals (...səkkizinci, dördüncü), and so is a Roman numeral before əsr: Unicode CLDR `common/rbnf/az.xml`.
+
+## 2026-12-23
+
+- An acronym with an ending keeps its letter names (`BMT-nin`), one read as a word stays a word (`NATO-nun`).

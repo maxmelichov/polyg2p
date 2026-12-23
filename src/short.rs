@@ -81,6 +81,7 @@ const MONEY: &[(&str, &str, &str)] = &[
     ("ur", "Rs", "روپے"),
     ("ur", "₨", "روپے"),
     ("ur", "₹", "روپے"),
+    ("ps", "؋", "افغانۍ"),
 ];
 
 /// The languages that say the percent word first; `{}` is the number.
@@ -99,16 +100,20 @@ const PERCENT: &[(&str, &str)] = &[
 /// Endings that Indian languages write straight after digits and say as one word with the number.
 const JOINED: &[(&str, &[&str])] = &[
     ("hi", &["वाँ", "वां", "वीं", "वें", "वा", "वी", "वे"]),
-    ("mr", &["वा", "वी", "वे", "व्या", "वं", "च्या", "चा", "ची", "चे", "मध्ये", "ला", "ने"]),
-    ("ne", &["औं", "औँ"]),
+    ("mr", &["वा", "वी", "वे", "व्या", "वं", "च्या", "चा", "ची", "चे", "मध्ये", "ला", "ने", "पासून", "पर्यंत", "नंतर", "पूर्वी"]),
+    ("ne", &["औं", "औँ", "मा", "को", "का", "की", "ले", "देखि", "सम्म", "लाई"]),
     ("bn", &["টি", "টা", "জন", "খানা", "তম", "ই", "এর", "র", "টায়", "টার", "টে", "শে", "লা", "রা", "ঠা", "এ"]),
     ("pa", &["ਵਾਂ", "ਵੀਂ", "ਵੇਂ"]),
     ("gu", &["મો", "મી", "મું", "મા", "માં", "ના", "ની", "નો", "નું", "ને", "થી"]),
     ("as", &["ৰ", "ত", "ক", "লৈ", "ৰে", "ৰপৰা"]),
-    ("ta", &["இல்", "ல்", "களில்", "களின்", "க்கு", "க்குள்", "ன்", "லிருந்து"]),
+    ("ta", &["ம்", "இல்", "ல்", "இலிருந்து", "இன்", "களில்", "களின்", "க்கு", "க்குள்", "ன்", "லிருந்து"]),
     ("te", &["లో", "న", "కి", "కు", "లలో", "ల", "కే"]),
     ("kn", &["ರಲ್ಲಿ", "ರ", "ಕ್ಕೆ", "ರಿಂದ", "ರವರೆಗೆ"]),
 ];
+
+/// Endings that these languages also write after a hyphen (ta `1995-இல்`, bn `১৯৭১-এর`) or, for the ordinal, a space (ta `1995 ஆம் ஆண்டு`,
+/// kn `1,000 ನೇ`).
+const SPACED: &[(&str, &[&str])] = &[("ta", &["ஆம்", "ஆவது", "வது"]), ("kn", &["ನೇ", "ನೆಯ"])];
 
 /// Ordinals that are words of their own: (language, number, ending, word).
 const OWN: &[(&str, u32, &str, &str)] = &[
@@ -132,13 +137,15 @@ const OWN: &[(&str, u32, &str, &str)] = &[
 /// words after the year that show it is one).
 const HUNDREDS: &[(&str, &str, &[&str])] = &[
     ("hi", " सौ", &["में", "को", "की", "के", "का", "से", "तक", "और", "ई", "ईस्वी", "तथा", "एवं"]),
-    ("mr", "शे", &["मध्ये", "साली", "च्या", "चा", "ची", "चे", "पासून", "पर्यंत", "ते", "रोजी", "आणि", "व", "पूर्वी", "नंतर"]),
-    ("ne", " सय", &["मा", "को", "का", "की", "देखि", "सम्म", "र"]),
+    ("mr", "शे", &["मध्ये", "साली", "च्या", "चा", "ची", "चे", "पासून", "पर्यंत", "ते", "रोजी", "आणि", "व", "पूर्वी", "नंतर", "मधील"]),
+    ("ne", " सय", &["मा", "को", "का", "की", "देखि", "सम्म", "लाई", "ले", "र"]),
     ("bn", " শো", &["সালে", "সালের", "সাল", "থেকে", "পর্যন্ত", "এর", "ও", "এবং", "খ্রিস্টাব্দে", "খ্রিস্টাব্দ"]),
     ("pa", " ਸੌ", &["ਵਿੱਚ", "ਵਿਚ", "ਨੂੰ", "ਦੇ", "ਦੀ", "ਦਾ", "ਤੋਂ", "ਤੱਕ", "ਅਤੇ"]),
     ("gu", "સો", &["માં", "ના", "ની", "નો", "નું", "થી", "સુધી", "અને"]),
     // (sɔː in the spelling of the reading model, src/reader.rs)
     ("ur", " سْۏ", &["میں", "کو", "کی", "کے", "کا", "سے", "تک", "اور", "ء"]),
+    // (sáwa in the sounded spelling; ڤ is no letter of the model)
+    ("ps", " سَٗڤَ", &["کال", "کالونو", "کې", "کښې", "کي", "د", "او", "څخه", "نه", "پورې", "م", "میلادي", "میلادی", "ميلادي", "زېږدیز", "لمریز"]),
 ];
 
 /// Japanese readings of unit and currency signs after a number.
@@ -285,10 +292,35 @@ impl Pass<'_> {
         }
         // whole numbers from here on
         let plain: String = n.chars().filter_map(|c| if c.is_ascii_digit() { Some(c) } else { crate::native_digit(c) }).collect();
-        if plain.chars().count() != e - i {
+        // 1,000ನೇ: a number with its groups set off by commas
+        let groups: Vec<&str> = n.split(',').collect();
+        let grouped = matches!(self.lang.code(), "ta" | "te" | "kn" | "hi" | "mr" | "ne" | "bn" | "pa" | "gu")
+            && groups.len() > 1
+            && groups[0].chars().count() <= 3
+            && groups.last().is_some_and(|g| g.chars().count() == 3)
+            && groups[1..groups.len() - 1].iter().all(|g| matches!(g.chars().count(), 2 | 3))
+            && !n.contains('.');
+        if plain.chars().count() != e - i && !grouped {
             return None;
         }
         let v: u32 = plain.parse().ok()?;
+        if let Some(y) = self.pashto_era(v, i, e) {
+            return Some(y);
+        }
+        // the ending after a hyphen or a space
+        let mut start = e;
+        if !self.letter(e) && self.letter(e + 1) {
+            let mut w = e + 1;
+            while self.letter(w) {
+                w += 1;
+            }
+            let x = self.text(e + 1, w);
+            let list = |t: &[(&str, &[&str])]| table(t, self.code).is_some_and(|t| t.contains(&x.as_str()));
+            if matches!(self.at(e), '-' | '‑' | '‐') && (list(JOINED) || list(SPACED)) || self.sp(e) && list(SPACED) {
+                start = e + 1;
+            }
+        }
+        let e = start;
         if self.letter(e) {
             let mut w = e;
             while self.letter(w) {
@@ -299,15 +331,29 @@ impl Pass<'_> {
                 return Some((o.3.to_string(), w));
             }
             // 1978ء: the sign of the Christian era, which is not read
-            if self.code == "ur" && end == "ء" {
+            if self.code == "ur" && end == "ء" && v >= 1100 {
                 return self.hundreds(v, i, w, &end).map(|y| (y, w));
             }
             let c = self.word(v);
             // மூன்று + ஆவது: மூன்றாவது; రెండు + వ: రెండవ; ಎರಡು + ನೇ: ಎರಡನೇ; മൂന്ന് + ാം: മൂന്നാം
             let cut = |a: &str, x: &str| Some((format!("{}{x}", c.strip_suffix(a).unwrap_or(&c)), w));
             match (self.code, end.as_str()) {
-                ("ta", "வது" | "ஆவது") => return cut("ு", "ாவது"),
-                ("ta", "ஆம்" | "ம்") => return cut("ு", "ாம்"),
+                // ஆயிரம்: ஆயிரத்தாவது, ஆயிரத்தில்; கோடி: கோடியாவது, கோடியில்
+                ("ta", x @ ("வது" | "ஆவது" | "ஆம்" | "ம்" | "இல்" | "ல்" | "இலிருந்து" | "லிருந்து" | "இன்" | "ன்")) => {
+                    let ending = match x {
+                        "வது" | "ஆவது" => "ாவது",
+                        "ஆம்" | "ம்" => "ாம்",
+                        "இல்" | "ல்" => "ில்",
+                        "இன்" | "ன்" => "ின்",
+                        _ => "ிலிருந்து",
+                    };
+                    let stem = match (c.strip_suffix('ு'), c.strip_suffix("ம்")) {
+                        (Some(s), _) => s.to_string(),
+                        (_, Some(s)) => format!("{s}த்த"),
+                        _ => format!("{c}ய"),
+                    };
+                    return Some((format!("{stem}{ending}"), w));
+                }
                 ("te", "వ") => return if c.ends_with('ై') { Some((format!("{}య్యవ", &c[..c.len() - 'ై'.len_utf8()]), w)) } else if c.ends_with('ి') { cut("ి", "వ") } else { cut("ు", "వ") },
                 ("kn", "ನೇ" | "ನೆಯ") => return cut("ು", &end),
                 // ಐದು + ರ: ಐದರ, ಐದು + ರಲ್ಲಿ: ಐದರಲ್ಲಿ; ಸಾವಿರ + ರಲ್ಲಿ: ಸಾವಿರದಲ್ಲಿ (the oblique stem of ಸಾವಿರದ in kn.rs)
@@ -329,11 +375,32 @@ impl Pass<'_> {
             }
             if table(JOINED, self.code).is_some_and(|t| t.contains(&end.as_str())) {
                 // (the number may be a year)
-                return Some((format!("{}{end}", self.hundreds(v, i, w, &end).unwrap_or(c)), w));
+                return Some((format!("{}{end}", self.hundreds(v, i, w, &end).filter(|_| !grouped).unwrap_or(c)), w));
             }
+            // hi 1995में, mr 2020मधील: the case word stays a word of its own
+            return self.hundreds(v, i, w, &end).filter(|_| !grouped).map(|y| (format!("{y} {end}"), w));
+        }
+        if grouped { None } else { self.hundreds(v, i, e, "").map(|w| (w, e)) }
+    }
+
+    /// ۱۹۷۹م, ۱۹۷۹ م: a Pashto year with the sign of its era. م is said as the ending of the ordinal (نولس سوه نهه اويايم کال),
+    /// ز and ل (the Christian and the solar year) are not read.
+    fn pashto_era(&self, v: u32, i: usize, e: usize) -> Option<(String, usize)> {
+        let s = e + usize::from(self.sp(e) || self.at(e) == '\u{200c}');
+        // (۲۰۱۸ زکال: the word for year is often typed against the sign)
+        let kal = !self.letter(s + 4) && self.starts(s + 1, "کال").is_some();
+        if self.code != "ps" || !(1100..2100).contains(&v) || self.letter(s + 1) && !kal || !matches!(self.at(s), 'م' | 'ز' | 'ل') {
             return None;
         }
-        self.hundreds(v, i, e, "").map(|w| (w, e))
+        let mut year = self.hundreds(v, i, s + 1, "م").unwrap_or_else(|| v.to_string());
+        if self.at(s) == 'م' {
+            year.push('م');
+            year = self.lang.rule_file().and_then(|f| f.rules().ordinals(&year)).unwrap_or(year);
+        }
+        if kal {
+            year.push(' ');
+        }
+        Some((year, s + 1))
     }
 
     /// 1998: उन्नीस सौ अट्ठानवे, where the text shows that the number is a year: after the name of a month, before a
@@ -363,11 +430,11 @@ impl Pass<'_> {
             self.text(k, b)
         };
         let month = !before.is_empty() && crate::days::any_month(self.lang, &before);
-        if !(month || cues.contains(&after.as_str()) || cues.contains(&joined) || matches!(before.as_str(), "सन्" | "सन" | "वर्ष" | "سال" | "سنہ")) {
+        if !(month || cues.contains(&after.as_str()) || cues.contains(&joined) || matches!(before.as_str(), "सन्" | "सन" | "वर्ष" | "سال" | "سنہ" | "کال")) {
             return None;
         }
         let rest = v % 100;
-        if self.code == "ur" {
+        if matches!(self.code, "ur" | "ps") {
             // the number words of the rule file are in the spelling of the reading model, which must not read them again
             return Some(if rest == 0 { format!("{}{hundred}", v / 100) } else { format!("{}{hundred} {rest}", v / 100) });
         }
@@ -399,7 +466,7 @@ impl Pass<'_> {
 /// The text with these in words; `None` when there are none.
 pub fn pass(text: &str, lang: Lang) -> Option<String> {
     let lang = if lang == Lang::ZhTw { lang } else { lang.base() };
-    let code = if lang.ar_dialect().is_some() { "ar" } else { lang.code() };
+    let code = if lang.ar_dialect().is_some() { "ar" } else if lang.code() == "pbu" { "ps" } else { lang.code() };
     let digits = text.bytes().any(|b| b.is_ascii_digit()) || !text.is_ascii() && text.chars().any(|c| !c.is_ascii() && crate::native_digit(c).is_some());
     let any = table(ANY, code);
     if !digits && any.is_none_or(|t| !t.iter().any(|(k, _)| text.contains(k))) && !(lang == Lang::De && text.contains("str.")) {

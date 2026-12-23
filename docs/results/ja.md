@@ -13,10 +13,14 @@ gives the reason).
    place values, decimal points, rendaku of counters, days of the month, people), accent phrase
    boundaries (18 part-of-speech rules) and accent combination inside a phrase (the dictionary's
    `F1-F5`, `C1-C5`, `P1/P2/P6/P14` rules, number accents).
-4. Two passes that are not in Open JTalk (2026-12-22). `fix_readings`: 何 before の だ です とか でも なら is ナン, 他の is ホカノ.
+4. Two passes that are not in Open JTalk (2026-12-22). `fix_readings`: 何 before の な だ です とか でも なら is ナン, 他の is ホカノ.
    `join_accent_phrases`: する after a noun (終了した), an auxiliary verb after て (探していた), の こと ため まま とき after a
    verb or adjective, という, による, なくなる continue the phrase before them; the joined phrase keeps its accent, and an
    unaccented one takes the accent of the added word.
+   Suffixes (`fix_suffixes` in `src/ja.rs`): 人 is ニン after the noun of an action (相続人, 受取人; also 受取人払い) and ジン after the noun of a quality
+   (自由人), as Nomura (1977) found for Sino-Japanese words, in the papers on 〜人 of Osaka Ohtani University; ジン stays where the noun is a field and not a role (読書人 in the same papers; 放送人, 報道人, 出版人, 教育人, 生活人, 組織人 ...). 山 after a foreign name is サン (アララト山 アララトさん, as the
+   Japanese Wikipedia gives the names of mountains abroad); 中 after a place is ジュー (日本中 にほんじゅう, JMdict); 角形 after a number is カッケー (3角形 as 三角形), with ロッ ハッ ジュッ ヒャッ before it as before the counters in k (6角形 as 六角形 ロッカッケー; 八角形 is はっかっけい in the 精選版 日本国語大辞典, not the ハチカッケー of the dictionary file). 停まる is read as 止まる.
+   日本 is ニホン when no model chooses: speakers say ニッポン in about 5% of the cases (Maekawa 2006); compounds the dictionary has (日本銀行) keep theirs, and names that are officially ニッポン (日本放送協会, 日本郵便, 日本維新の会) have it.
 5. Accent phrases as Open JTalk's label stage builds them, written as IPA.
 
 Not ported: vowel devoicing marks (`njd_set_unvoiced_vowel`). A word that Open JTalk would chain
@@ -81,4 +85,6 @@ Only sentences whose morae equal the label's are scored for accent.
 | whole sentence exact | 5.5% | 11.4% | 6.2% | **11.5%** |
 
 The nucleus share is taken over more phrases after the change (the joined ones now match), so the two columns do not
-compare the same phrases. The JVS kana benchmark was not run again after the two reading rules.
+compare the same phrases. 
+
+The rules of step 4 for suffixes, 日本, 角形, 停まる and 何な (2026-12-23) on the odd lines of the JVS kana benchmark (1st, 3rd, ...: 1,500 sentences, the half looked at): CER 1.00% before, 0.91% after; with a model of readings (`ja-poly.g2p` in the format of `src/ja_reader.rs`) 0.86% before, 0.82% after. On the other 1,500, read once at the end: 0.82% before, **0.74%** after; with the model 0.69% and 0.68%.

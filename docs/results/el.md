@@ -120,3 +120,7 @@ or more syllables whose entry marks it. Where this section and the text above di
 
 New: synizesis in the adjectives in -ένιος, in καινούριος, in -ούρια and in the aorists in -ιαξα -λιασα -νιασα; hiatus in ζημιώνω and μυώδης.
 A written second accent before a clitic was already read; an unwritten one is marked ˌ.
+
+## 2026-12-23
+
+- Hiatus in `βοήθεια προσπάθεια συνήθεια αντιπάθεια` ([voíθia], [prospáθia], [siníθia]) and in `ημερήσιος γνήσιος ηλίθιος άθλιος αρμόδιος εμβόλια`; a glide in `ντόπιος ξύπνιος σάπιος` ([ksípɲos]) and in `αλήθεια`: Dictionary of Standard Modern Greek (Triantafyllidis), for `αρμόδιος` Wiktionary.

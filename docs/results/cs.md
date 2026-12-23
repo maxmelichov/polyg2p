@@ -122,3 +122,7 @@ scoring; test was scored once. The ending table was learned without the test sen
 |---|---|---|---|---|---|
 | spelled-out numerals | dev | 1 484 | 71.8 % | **93.5 %** | 55.5 % |
 | spelled-out numerals | test | 391 | 72.9 % | **93.9 %** | 59.9 % |
+
+## 2026-12-23
+
+- `USA` is said by letters (`ˌuːˌesˈaː`; Czech Wiktionary).

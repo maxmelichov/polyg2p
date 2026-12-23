@@ -58,6 +58,10 @@ pub fn word(w: &str) -> String {
     if c == "kr" {
         return "krˈuːnər".into();
     }
+    // New York, New Zealand: nju (Store norske leksikon, "New York")
+    if c == "new" {
+        return "njˈʉː".into();
+    }
     let r = reader();
     // the spelling as it is first (allé, fòr are listed so), then without its accents
     if let Some(p) = r.lex.as_ref().and_then(|l| l.get(&c)) {

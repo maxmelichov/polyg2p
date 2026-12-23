@@ -3,7 +3,7 @@
 Rule file `data/rules/gez.rules`, generated letter table plus syllable rules; no change to the engine was needed. Reading: the old
 consonants that the Tigrinya-speaking churches keep (`ħ ʕ x`), the merged sibilants of the church (`ሠ` s, `ፀ` sʼ), first order
 `ɐ`, fourth `a`. Whether a sixth-order letter has `ɨ` follows from the syllables. Ethiopic numerals (`፳፭`, `፲፱፻፹፬`) are read sign by sign,
-which is how they are said; other numbers go up to 9,999. Letter values written from general knowledge, no source
+which is how they are said; other numbers are read up to 9,999,999,999. Letter values written from general knowledge, no source
 opened.
 
 Gold: the romanized headwords of the kaikki.org extract (504 words, scholars' transcription with `ə` written), turned into IPA letter by
@@ -17,5 +17,6 @@ letter, so it measures the placement of `ɨ`, not the sound values.
 `lang` folds long consonants, which fidel does not write. Stress (last syllable but one) is not measured. No espeak voice.
 
 Numbers: the Wiktionary number module and the Wiktionary entries (አሐዱ, ክልኤቱ … ዐሠርቱ, ዕሥራ, ስሳ 60, ምእት 100); thousands as tens of hundreds, as
-in the numeral signs ፲፻. From 10,000 on the digits are read.
+in the numeral signs ፲፻. From 10,000 on with እልፍ `ʔˈɨlf` (100,000 ዐሠርቱ እልፍ,
+1,000,000 ምእት እልፍ), 1,100 as eleven hundreds: A. Dillmann, Ethiopic Grammar (1907), §158.
 

@@ -148,3 +148,15 @@ fn greek_learned_adjectives_and_the_nouns_beside_them() {
     assert_eq!(p("δημόσια, νότια"), "ðimˈosia, nˈotia");
     assert_eq!(p("δημοσιά, νοτιάς"), "ðˌimosc\u{327}ˈa, notc\u{327}ˈas");
 }
+
+/// High and formerly unread numbers of small languages; the sources are named in the rule files.
+#[test]
+fn numbers_against_their_sources() {
+    same("gez", &[("1100", "ዐሠርቱ ወአሐዱ ምእት"), ("10000", "እልፍ"), ("100000", "ዐሠርቱ እልፍ"), ("1000000", "ምእት እልፍ")]);
+    same("cop", &[("51", "ⲧⲉⲟⲩⲓ ⲟⲩⲁⲓ"), ("60", "ⲥⲉ"), ("70", "ϣ̀ⲃⲉ"), ("80", "ϧⲁⲙⲛⲉ"), ("90", "ⲡⲓⲥⲧⲉⲟⲩⲓ"), ("2000", "ϣⲟ ⲥ̀ⲛⲁⲩ"), ("1000000", "ϣⲟ ⲛ̀ϣⲟ")]);
+    same("car", &[("200", "ainapatoro karìna"), ("380", "atonèpu karìna itùponaka okupàen karìna"), ("160000", "karìna karìna karìna karìna")]);
+    same("hai", &[("90", "tláalaay tláahl sg̱wáansang gúu"), ("1030", "táawsan ʼwáag tláalaay hlg̱únahl"), ("30000", "táawsan tláalaay hlg̱únahl")]);
+    same("art-x-navi", &[("65", "zamáw"), ("66", "zamún"), ("137", "mezavoláw")]);
+    // no word above 4096
+    assert_eq!(G2p::new(None).phonemize("32768", Lang::parse("art-x-navi").unwrap()), "");
+}

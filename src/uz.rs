@@ -74,11 +74,16 @@ pub fn word(lw: &str) -> String {
             ('c', Some('h')) => ("tʃ", 2),
             // ng + gʻ (toʻngʻiz): n and gʻ; ng before a vowel is ŋɡ (menga), elsewhere ŋ (tong)
             ('n', Some('g')) if s.get(i + 2).is_some_and(|&a| is_apostrophe(a)) => ("n", 1),
-            ('n', Some('g')) if s.get(i + 2).is_some_and(|&a| "aeiouyoʻ".contains(a)) => ("ŋɡ", 2),
+            ('n', Some('g')) if s.get(i + 2).is_some_and(|&a| "aeiouyoʻö".contains(a)) => ("ŋɡ", 2),
             ('n', Some('g')) => ("ŋ", 2),
             ('o', Some(a)) if is_apostrophe(a) => ("o", 2),
             ('g', Some(a)) if is_apostrophe(a) => ("ʁ", 2),
             (a, _) if is_apostrophe(a) => ("ʔ", 1),
+            // the alphabet of 2026 (in force from April 2027): ş ç ğ ö for sh ch gʻ oʻ
+            ('ş', _) => ("ʃ", 1),
+            ('ç', _) => ("tʃ", 1),
+            ('ğ', _) => ("ʁ", 1),
+            ('ö', _) => ("o", 1),
             ('a', _) => ("a", 1),
             ('b', _) => ("b", 1),
             ('c', _) => ("ts", 1),
@@ -154,7 +159,8 @@ pub fn cardinal(n: u128) -> Vec<String> {
     let mut out = vec![];
     for (v, name) in [(n / 1_000_000_000, "milliard"), ((n / 1_000_000) % 1000, "million"), ((n / 1000) % 1000, "ming")] {
         if v > 0 {
-            if !(name == "ming" && v == 1) {
+            // bir ming yetti yuz sakson besh, but ming alone (spelling rules of 1995, rule 62; 1000 by itself as the CLDR has it for Kyrgyz)
+            if !(name == "ming" && v == 1 && (n / 1_000_000 > 0 || n % 1000 == 0)) {
                 below_1000(v, &mut out, true);
             }
             out.push(name.into());

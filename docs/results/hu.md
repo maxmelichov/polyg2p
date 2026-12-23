@@ -140,3 +140,7 @@ or more syllables whose entry marks it. Where this section and the text above di
 
 New: voicing assimilation between two words without a pause (hat gép hˈɑd ɡˈeːp, víz kell vˈiːs kˈɛll, egy ház ˈɛcː hˈaːz); v does not trigger it.
 No gold here scores running text and espeak does not do it, so it is unmeasured; single words are unchanged.
+
+## 2026-12-23
+
+- An acronym with an ending keeps its letter names (`NSA-nak`, `EU-ban`); `ENSZ-nek` is a word.

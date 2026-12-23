@@ -68,5 +68,6 @@ espeak's inventory: `ɐ ʌ ɯ ɛ e o u i`, `ɕ`, `dʑ`, onset `ɾ` / final `ɫ`,
   (`-성 -권 -법 -증 -점`, `길 거리 소리 집`, `역 용 염 잎`); rare compounds of the Standard Dictionary are the largest
   remaining group (`적성병`, `잣엿`).
 * Homographs are not told apart: 잠자리 (bed 잠짜리 / dragonfly 잠자리), 고가, 인적.
+* English ordinals in Korean text (`3rd`, `21st`) are read in English; `세 번째` is as common a reading, and no norm was found.
 * Counter choice is by the counter alone: `번`, `대`, `장` with two readings follow short context lists.
 * Running text has no gold here; sentence-level errors (phrase breaks that block the sound changes) are not measured.

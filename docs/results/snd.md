@@ -14,6 +14,14 @@ marks are read, and Devanagari has all vowels.
 
 Sources: Wikipedia "Sindhi language", "Sindhi transliteration"; r12a.github.io Sindhi orthography notes; E. Chan and UniNum (numerals); CLDR.
 
+Some forms of "to be" and "to do" (`هئا hʊaː`, `هوندو huːndoː`, `ڪيو kəjoː`) come from the vowelled lexemes of Wikidata (CC0). `ڪيو` is
+there as ڪَيو twice and ڪِيو once, `منهن` as مُنهِن (so too in منهن جو) and مُنهُن: the file has kəjoː and mũhɪ̃. `ڪئي` (ڪِئِي there, against ڪَيا ڪَيو; also "several") is left to the rules.
+
+**A vowelled source for a reading model** (searched 2026-12-23): Wikidata has the vowel signs and the Devanagari spelling for about 700 written forms of 258 lexemes
+(CC0), which is reliable but small. The mined part of Aksharantar (AI4Bharat, CC0; 37 000 words with a roman spelling) agrees with Wikidata in only 38 of the 72
+places where Wikidata writes a short vowel (81 shared words). A model trained on both, stopped after 25 of 40 rounds when it no longer improved and tried without a list of
+frequent words, scored below the rules (50.8% against 58.5%) and is not used. The Dakshina part is CC BY-SA.
+
 Known gaps: no reading model for the vowels (as Urdu has); no stress; ان ين ون at the end are nasal only by rule; numbers 21 to 99
 have the spelling of UniNum with the vowels of the words around them; the decimal word is not from a source.
 

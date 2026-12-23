@@ -474,7 +474,9 @@ fn tag(segs: &mut [Seg], from: usize, pos: usize) {
 /// Λεξικό της κοινής νεοελληνικής, Ίδρυμα Τριανταφυλλίδη).
 const LEARNED_IOS: &[&str] = &[
     "σπανι", "δημοσι", "νοτι", "αιωνι", "τεραστι", "παγκοσμι", "πλουσι", "ουρανι", "ετησι", "αιφνιδι", "εξαισι", "εναντι", "παραλι", "επιτοπι", "τιμι",
-    "υπερποντι", "εκουσι", "ακουσι", "ωκεανι",
+    "υπερποντι", "εκουσι", "ακουσι", "ωκεανι", "αρμοδι", "ημερησι", "γνησι", "ηλιθι", "αθλι",
+    // the plural of the neuter: εμβόλια as εμβόλιο [emvólio]
+    "εμβολι",
 ];
 
 /// Context rules: αυ/ευ voicing, σ voicing, palatalization, synizesis.
@@ -599,12 +601,13 @@ fn resolve(segs: &mut Vec<Seg>, ls: &[L]) {
         } else if rcluster {
             false // Σεπτέμβριος, Μάρτιος
         } else if ei {
-            matches!(last, 'ð' | 'θ') // άδεια, αλήθεια; but τέλεια, συνέπεια, οικογένεια
+            // άδεια, αλήθεια; but τέλεια, συνέπεια, οικογένεια, and βοήθεια [voíθia], προσπάθεια [prospáθia], συνήθεια [siníθia] (the same dictionary)
+            last == 'ð' || last == 'θ' && lw.starts_with("αληθ")
         } else if oi {
             matches!(last, 'p' | 't' | 'm') // κάποια, τέτοια, όποιο, όμοια; but έννοια, Εύβοια, παράνοια
         } else if matches!(next_ph, "o" | "u") {
             // γαλάζιο, ήλιος, γέλιο, μπάνιο; but κύριος, σχέδιο, στάδιο, Ιούνιος
-            matches!(last, 'z') || ["ηλι", "γελι", "μπανι", "δικι"].iter().any(|p| lw.starts_with(p) && lw.chars().count() <= p.chars().count() + 3)
+            matches!(last, 'z') || ["ηλι", "γελι", "μπανι", "δικι", "ντοπι", "ξυπνι", "σαπι"].iter().any(|p| lw.starts_with(p) && lw.chars().count() <= p.chars().count() + 3)
         } else if last == 'r' {
             // ψάρια, ζευγάρια, αγόρια glide; learned εκατομμύρια, κύρια, εργαστήρια keep the hiatus
             k >= 2 && matches!(segs[k - 2].ph, "a" | "o" | "e" | "u") && segs[k - 2].acc && !lw.starts_with("φρουρ")

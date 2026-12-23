@@ -131,6 +131,27 @@ pub fn is_acronym(w: &str) -> bool {
     false
 }
 
+/// Acronyms that could be read as words but are said letter by letter, per language (the capitals SAD are no word, OMS is not `om`).
+/// de: Duden ([uːʔɛsˈʔaː], [aːʔoːˈkaː], [iːʔoːˈkaː]); fr: Wiktionnaire (OMS o.ɛm.ɛs, OCDE ɔ.se.de.ø, IRM i.ɛ.ʁɛm ...); es: Fundéu
+/// (las ONG, /las oenejés/); pt: Wiktionary (OMS, Brazil); cs, da: the Czech and the Danish Wiktionary; hr: pravopis.hr, "Pokrate".
+fn said_by_letter(w: &str, lang: Lang) -> bool {
+    let list: &[&str] = match lang {
+        Lang::De => &["USA", "AOK", "IOK"],
+        Lang::Fr => &["OMS", "ONG", "OCDE", "IRM", "ENS", "ISS", "ARN", "UMP", "AOC", "IUT", "AMP"],
+        Lang::Es | Lang::EsLa => &["ONG"],
+        Lang::Pt => &["OMS"],
+        Lang::Cs | Lang::Da => &["USA"],
+        Lang::Hr | Lang::Bs | Lang::Sr => &["SAD"],
+        _ => &[],
+    };
+    list.contains(&w)
+}
+
+/// Is `w` spelled out in `lang`?
+pub fn is_spelled(w: &str, lang: Lang) -> bool {
+    is_acronym(w) || said_by_letter(w, lang)
+}
+
 /// A short symbol written in mixed case with no vowel letter (pH, dB): it cannot be read as a word of any
 /// language, so it is spelled.
 pub fn is_mixed_case_symbol(w: &str) -> bool {
@@ -199,7 +220,8 @@ pub fn cyrillic_acronym(w: &str, lang: Lang, shouted: bool) -> Option<String> {
             Lang::Mk if w == "МТ" => return Some("е́м те́".into()),
             Lang::Bg => matches!(w, "ЕС" | "ВМРО"),
             Lang::Mk => matches!(w, "ЕУ" | "ВМРО" | "ОН" | "ООН"),
-            _ => matches!(w, "ЕУ" | "УН" | "САД" | "ОУН"),
+            // НСА like NSA in Latin letters
+            _ => matches!(w, "ЕУ" | "УН" | "САД" | "ОУН" | "НСА"),
         };
         if !listed && letters.iter().any(|c| "АЕИОУЪЮЯ".contains(*c)) {
             return None;

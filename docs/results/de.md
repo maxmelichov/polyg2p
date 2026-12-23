@@ -43,3 +43,7 @@ No test split was scored for German.
   another length than WikiPron, mostly loans and transcription habits (`kurz` `ʊɐ`).
 - Single letters before a hyphen are not read as letter names (`T-Shirt`, `S-Bahn`), as before.
 - Some misplaced rows are likely still there. The filter finds those that contradict the spelling, not a wrong length or stress.
+
+## 2026-12-23
+
+- `USA`, `AOK`, `IOK` are said by letters, also in compounds (`USA-Reise`; Duden [uːʔɛsˈʔaː]).

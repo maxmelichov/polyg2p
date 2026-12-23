@@ -45,3 +45,7 @@ Native-script digits are converted to ASCII digits before tokenizing, and the se
 
 The ordinal ending written after a space (`15 ನೇ`) is read with the numeral, as `15ನೇ` is (2026-12-23). So are ರ and ರಲ್ಲಿ after a space. Before
 the case endings ರ, ರಲ್ಲಿ, ರಿಂದ, ರವರೆಗೆ, ಕ್ಕೆ the final u of the numeral drops (`5ರ` ಐದರ, `2010 ರಲ್ಲಿ` ...ಹತ್ತರಲ್ಲಿ) and ಸಾವಿರ, ಲಕ್ಷ take ದ, as in their genitive ಸಾವಿರದ (`2000ರಲ್ಲಿ` ಎರಡು ಸಾವಿರದಲ್ಲಿ).
+
+## 2026-12-23
+
+- `1,000 ನೇ`: the ordinal ending joins a grouped number, with or without a space.

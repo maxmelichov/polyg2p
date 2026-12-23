@@ -772,6 +772,11 @@ fn mid_word_quote(text: &str) -> String {
 /// wording `phonemize` reads. Text the pass changes may come back with single spaces where the
 /// input had runs of them; text it does not change is returned as given.
 pub fn text_pass(text: &str, lang: Lang) -> String {
+    written(&text::entities(text), lang)
+}
+
+/// `text_pass` of a text whose character references are read.
+fn written(text: &str, lang: Lang) -> String {
     if let Some(v) = match lang {
         Lang::Zh => Some(zh_text::Variety::Zh),
         Lang::ZhTw => Some(zh_text::Variety::Tw),
@@ -866,8 +871,18 @@ impl G2p {
 
     /// The reading model of a rule-file language, if its file is in the data directory.
     fn reader(&self, lang: Lang) -> Option<std::sync::Arc<reader::Reader>> {
-        let code = lang.rule_file()?.code;
-        self.readers.lock().unwrap().entry(lang).or_insert_with(|| self.file(&format!("{code}.g2p")).and_then(|p| reader::Reader::open(&p, self.file(&format!("{code}-read.tsv")).as_deref())).map(std::sync::Arc::new)).clone()
+        let e = lang.rule_file()?;
+        let mut readers = self.readers.lock().unwrap();
+        if let Some(r) = readers.get(&lang) {
+            return r.clone();
+        }
+        // `reader = fa`: that language's model, in the respelling of this one's list
+        let of = e.rules().reader;
+        let list = |code: &str| self.file(&format!("{code}-read.tsv"));
+        let model = self.file(&format!("{}.g2p", of.unwrap_or(e.code)));
+        let r = model.and_then(|p| reader::Reader::open(&p, list(of.unwrap_or(e.code)).as_deref(), of.and_then(|_| list(e.code)).as_deref())).map(std::sync::Arc::new);
+        readers.insert(lang, r.clone());
+        r
     }
 
     /// Install the per-word Arabic dialect lexicon of the data pack (`ar-lex.tsv`), once.
@@ -967,11 +982,16 @@ impl G2p {
     pub fn phonemize(&self, text: &str, lang: Lang) -> String {
         // a token of thousands of letters or digits is read in pieces
         let text = &*text::cap_tokens(text);
+        self.phonemize_decoded(&text::entities(text), lang)
+    }
+
+    /// `phonemize` of a text whose character references are read (once: `&amp;lt;` is `&lt;`).
+    fn phonemize_decoded(&self, text: &str, lang: Lang) -> String {
         let text = &*num::own_groups(text, lang);
         // canonically equivalent spellings read the same: decomposed input (a + U+0308, й as и + U+0306,
         // kana with a separate voicing mark) is composed first, since the letter rules match composed letters
         if let std::borrow::Cow::Owned(t) = chars::nfc(text) {
-            return self.phonemize(&t, lang);
+            return self.phonemize_decoded(&t, lang);
         }
         // a rule file may rewrite the raw text: characters typed for a letter (Adyghe к1э for кӏэ), `[text]` rules
         if let Some(e) = lang.rule_file() {
@@ -982,7 +1002,7 @@ impl G2p {
                 Some(l) => {
                     // its own [units] first: the other alphabet's symbols (км) are not known to that language
                     let units = r.measures.as_ref().and_then(|_| norm::prenormalize(&text, lang));
-                    self.phonemize(&r.respell(units.as_deref().unwrap_or(&text)), l)
+                    self.phonemize_decoded(&r.respell(units.as_deref().unwrap_or(&text)), l)
                 }
                 None => self.phonemize_text(&text, lang),
             };
@@ -999,8 +1019,8 @@ impl G2p {
         }
         if matches!(lang, Lang::Zh | Lang::ZhTw | Lang::Yue) {
             // whole sentences: words, readings, tone sandhi (zh.rs, yue.rs). Empty without the lexicon (`missing_data`)
-            let en = |s: &str| self.phonemize(s, Lang::En);
-            let text = text_pass(text, lang);
+            let en = |s: &str| self.phonemize_decoded(s, Lang::En);
+            let text = written(text, lang);
             return match lang {
                 Lang::Yue => self.cantonese_status().map_or(String::new(), |y| y.phonemize(&text, &en)),
                 _ => self.mandarin_status().map_or(String::new(), |z| z.phonemize(&text, lang == Lang::ZhTw, &en)),
@@ -1062,7 +1082,7 @@ impl G2p {
                 let run = if latin { flat(j.phonemize(seg)) } else { String::new() };
                 if latin && !by_digit && seg.split(|c: char| !c.is_alphabetic()).any(|w| spelled(w, &run)) {
                     let p = j.phonemize(&pending);
-                    let mut en = self.phonemize(seg, Lang::En).trim().to_string();
+                    let mut en = self.phonemize_decoded(seg, Lang::En).trim().to_string();
                     if let Some((_, next)) = runs.get(k + 1) {
                         let close: usize = next.chars().take_while(|&c| closing(c)).map(char::len_utf8).sum();
                         let lead: String = next[close..].chars().take_while(|&c| mark(c).is_some()).collect();
@@ -1260,10 +1280,9 @@ impl G2p {
             return Vec::new();
         }
         let text = &*text::cap_tokens(text);
-        let text = &*num::own_groups(text, lang);
-        if let std::borrow::Cow::Owned(t) = chars::nfc(text) {
-            return self.phonemize_words(&t, lang);
-        }
+        let text = text::entities(text);
+        let text = chars::nfc(&text);
+        let text = &*num::own_groups(&text, lang);
         let typed = lang.rule_file().map(|e| e.rules().retype(text));
         let text = typed.as_deref().unwrap_or(text);
         let outs = || self.plain_outs(text, lang.base(), lang.accent());
@@ -2239,7 +2258,9 @@ impl G2p {
         if matches!(lang, Lang::Fr | Lang::It | Lang::Ca) {
             if let Some((pre, rest)) = w.split_once('\'') {
                 let consonants = rest.bytes().take_while(|c| !b"AEIOU".contains(c)).count();
-                let word = lang != Lang::Fr && (rest == "OK" || pre.ends_with(char::is_uppercase) && (consonants == 0 && !matches!(rest, "UE" | "IA") || rest.starts_with('H') && consonants == 1));
+                // fr L'OR, D'UN in capitals: the words of two letters (L'UE, L'IA are none)
+                let word = lang == Lang::Fr && pre.ends_with(char::is_uppercase) && matches!(rest, "UN" | "OR" | "ON" | "AN" | "EN" | "OS")
+                    || lang != Lang::Fr && (rest == "OK" || pre.ends_with(char::is_uppercase) && (consonants == 0 && !matches!(rest, "UE" | "IA") || rest.starts_with('H') && consonants == 1));
                 let pre_ph = match (lang, pre) {
                     (_, "l" | "L") => Some("l"),
                     (_, "d" | "D") => Some("d"),
@@ -2249,7 +2270,7 @@ impl G2p {
                     (Lang::It, "dell" | "all" | "dall" | "nell" | "Dell" | "All" | "Dall" | "Nell") => lw.split('\'').next(),
                     _ => None,
                 };
-                if let (Some(pre_ph), true) = (pre_ph, !word && spell::is_acronym(rest)) {
+                if let (Some(pre_ph), true) = (pre_ph, !word && spell::is_spelled(rest, lang)) {
                     if let Some(sp) = spell::spell(rest, lang) {
                         if sp.chars().find(|&c| c != 'ˌ' && c != 'ˈ').is_some_and(|c| "aeiouyɛɔøœəɑɪʊ".contains(c)) {
                             outs.push(Out { ph: format!("{pre_ph}{sp}"), punct: String::new(), pause_after: false, src: lw, cap: false });
@@ -2259,13 +2280,25 @@ impl G2p {
                 }
             }
         }
+        // the plural or the genitive of an acronym that could be read as a word: es ONGs, da USAs
+        if matches!(lang, Lang::Es | Lang::EsLa | Lang::Pt | Lang::PtPt | Lang::Da | Lang::Nb | Lang::Sv) && w.len() <= 5 {
+            if let Some(ph) = w.strip_suffix('s').filter(|h| h.len() > 1 && spell::is_spelled(h, lang)).and_then(|h| spell::spell(h, lang)) {
+                outs.push(Out { ph: format!("{ph}{}", if matches!(lang, Lang::Pt | Lang::PtPt) && pt::is_european() { "ʃ" } else { "s" }), punct: String::new(), pause_after: false, src: lw, cap: true });
+                return;
+            }
+        }
         if let Some(ph) = self.acronym_inside(w, lang, outs) {
             outs.push(Out { ph, punct: String::new(), pause_after: false, src: lw, cap: false });
             return;
         }
-        // hr NPWS-om, BDP-a, sl BDP-ja, pl PKB-u: the letter names, then the ending
-        if matches!(lang, Lang::Hr | Lang::Sr | Lang::Bs | Lang::Sl | Lang::Pl) {
-            if let Some((head, end)) = w.split_once('-').filter(|(h, e)| spell::is_acronym(h) && (1..=4).contains(&e.chars().count()) && e.chars().all(char::is_lowercase)) {
+        // hu: ENSZ and KRESZ are words (Wiktionary [ɛns], [krɛs]); sz is one consonant
+        let word_sz = lang == Lang::Hu && matches!(w.split('-').next(), Some("ENSZ" | "KRESZ"));
+        // hr NPWS-om, BDP-a, sl BDP-ja, pl PKB-u, hu EU-ban, az BMT-nin: the letter names, then the ending. tr ABD'nin, TDK'den: the
+        // ending follows the name of the last letter (Türk Dil Kurumu, "Kısaltmalar"); NATO'dan is a word
+        if matches!(lang, Lang::Hr | Lang::Sr | Lang::Bs | Lang::Sl | Lang::Pl | Lang::Hu | Lang::Az | Lang::Tr) {
+            let most = if matches!(lang, Lang::Hu | Lang::Az | Lang::Tr) { 6 } else { 4 };
+            let marks: &[char] = if lang == Lang::Tr { &['\'', '’', '-'] } else { &['-'] };
+            if let Some((head, end)) = w.split_once(marks).filter(|(h, e)| !word_sz && spell::is_spelled(h, lang) && (1..=most).contains(&e.chars().count()) && e.chars().all(char::is_lowercase)) {
                 if let Some(ph) = spell::spell(head, lang) {
                     let mut tail: Vec<Out> = Vec::new();
                     self.push_word(&mut tail, end, lang);
@@ -2275,9 +2308,7 @@ impl G2p {
                 }
             }
         }
-        // hu: ENSZ and KRESZ are words (Wiktionary [ɛns], [krɛs]); sz is one consonant
-        let word_sz = lang == Lang::Hu && matches!(w, "ENSZ" | "KRESZ");
-        if lang != Lang::En && !word_sz && (spell::is_acronym(w) || single_letter || spell::is_mixed_case_symbol(w) || lang == Lang::De && de::spelled_acronym(w)) {
+        if lang != Lang::En && !word_sz && (spell::is_spelled(w, lang) || single_letter || spell::is_mixed_case_symbol(w) || lang == Lang::De && de::spelled_acronym(w)) {
             if let Some(ph) = spell::spell(w, lang) {
                 outs.push(Out { ph, punct: String::new(), pause_after: false, src: lw, cap: w.chars().next().is_some_and(char::is_uppercase) });
                 return;
@@ -2490,9 +2521,9 @@ fn script_reader(id: u8, w: &str) -> Option<Lang> {
             Some(if w.contains(kana) { Lang::Ja } else { Lang::Zh })
         }
         17 => {
-            // letters that only one of the languages has: Urdu, Uyghur, Sorani Kurdish, Persian
+            // letters that only one of the languages has: Pashto, Urdu, Uyghur, Sorani Kurdish, Persian
             let has = |s: &str| w.chars().any(|c| s.contains(c));
-            let code = if has("ٹڈڑںےۓۂ") { "ur" } else if has("ۇۈۋېڭ") { "ug" } else if has("ێۆڕڵڤ") { "ckb" } else if has("پچژگکی") { "fa" } else { "ar" };
+            let code = if has("ټډړږښڼځڅۍ") { "ps" } else if has("ٹڈڑںےۓۂ") { "ur" } else if has("ۇۈۋېڭ") { "ug" } else if has("ێۆڕڵڤ") { "ckb" } else if has("پچژگکی") { "fa" } else { "ar" };
             Lang::parse(code)
         }
         30.. => OTHER_SCRIPTS.get(id as usize - 30).and_then(|x| Lang::parse(x.3)),

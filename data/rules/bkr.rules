@@ -1,0 +1,106 @@
+// Bakumpai (Barito, southern Borneo), the Indonesian-like spelling of the dictionary of the language office.
+// Sources: Pusat Pembinaan dan Pengembangan Bahasa, "Kamus Bakumpai-Indonesia" (1985), introduction: every letter with its phoneme and a word (four
+// vowels a i u e; ng, ny, c, j; diphthongs ai au eu ei ui). Number words: J. Meyers in E. Chan, "Numeral Systems of the World's Languages"
+// (Numeralbank copy), "Bakumpai", in this spelling (ije due telu epat lime uju and hanya also in the dictionary).
+// e is e, o stands in borrowed words. The dictionary says nothing of stress and none is written.
+name = Bakumpai
+alias = bekumpai bkr-id
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+C = b c d f g h j k l m n p q r s t v w x y z ʼ
+
+[map]
+a > a
+e > e
+é > e
+i > i
+o > o
+u > u
+ai > a j / _# | _-
+au > a w / _# | _-
+ei > e j / _# | _-
+eu > e w / _# | _-
+ui > u j / _# | _-
+b > b
+c > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+kh > x
+l > l
+m > m
+n > n
+n > ŋ / _k
+n > ɲ / _[cj]
+ng > ŋ
+ngg > ŋ ɡ
+ny > ɲ
+p > p
+q > k
+r > r
+s > s
+sy > ʃ
+t > t
+v > f
+w > w
+x > k s
+y > j
+z > z
+ʼ > ʔ
+- > 0
+
+[stress]
+none
+
+[num]
+1: ije
+2: due
+3: telu
+4: epat
+5: lime
+6: jahawen
+7: uju
+8: hanya
+9: jalatien
+10: sapuluh
+11: sebelas
+12: >> belas
+20: << puluh[ >>]
+100: saratus[ >>]
+200: << ratus[ >>]
+1000: saribu[ >>]
+2000: << ribu[ >>]
+
+[letters]
+a = a
+b = be
+c = t͡ʃe
+d = de
+e = e
+f = ef
+g = ɡe
+h = ha
+i = i
+j = d͡ʒe
+k = ka
+l = el
+m = em
+n = en
+o = o
+p = pe
+q = ki
+r = er
+s = es
+t = te
+u = u
+v = fe
+w = we
+x = eks
+y = je
+z = zet

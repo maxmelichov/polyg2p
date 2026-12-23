@@ -7,7 +7,7 @@ language. A single one follows the convention of the file: where the thousands s
 1,250 is a thousand two hundred and fifty and 1.250 a decimal; where it is the point it is the other way round. 1,5 and 1.5 are
 decimals everywhere.
 
-519 files take the comma, 364 the point (or a space). Source: the number symbols of the Unicode CLDR (decimal sign point: comma
+521 files take the comma, 372 the point (or a space). Source: the number symbols of the Unicode CLDR (decimal sign point: comma
 file). Where CLDR has no data for the language it is the CLDR locale of its country, in the language most text is written in
 there; a language that is no longer spoken takes the comma. The last column has the thousands and the decimal sign of the CLDR
 locale. A second script of a language (`spelling_of`) is read by that language and is not listed.
@@ -16,6 +16,7 @@ locale. A second script of a language (`spelling_of`) is read by that language a
 |---|---|---|---|---|
 | aa | Afar | comma | ET: CLDR `am` | comma / point |
 | ab | Abkhaz | point | CLDR `ab` | space / comma |
+| abl | Lampung Nyo | point | ID: CLDR `id` | point / comma |
 | abq | Abaza | point | RU: CLDR `ru` | space / comma |
 | abs | Ambonese Malay | point | ID: CLDR `id` | point / comma |
 | ace | Acehnese | point | ID: CLDR `id` | point / comma |
@@ -98,6 +99,7 @@ locale. A second script of a language (`spelling_of`) is read by that language a
 | bjn | Banjarese | point | ID: CLDR `id` | point / comma |
 | bjt | Balanta-Ganja | point | SN: CLDR `fr_SN` | space / comma |
 | bkm | Kom | point | CM: CLDR `fr_CM` | space / comma |
+| bkr | Bakumpai | point | ID: CLDR `id` | point / comma |
 | bla | Blackfoot | comma | CA: CLDR `en_CA` | comma / point |
 | blk | Pa'O | comma | MM: CLDR `my` | comma / point |
 | blo | Anii | point | CLDR `blo` | space / comma |
@@ -258,6 +260,7 @@ locale. A second script of a language (`spelling_of`) is read by that language a
 | gag | Gagauz | point | MD: CLDR `ro_MD` | point / comma |
 | gay | Gayo | point | ID: CLDR `id` | point / comma |
 | gbm | Garhwali | comma | IN: CLDR `en_IN` | comma / point |
+| gcf | Guadeloupean Creole | point | GP: CLDR `fr_GP` | space / comma |
 | gcr | Guianese Creole | point | GF: CLDR `fr_GF` | space / comma |
 | gd | Scottish Gaelic | comma | CLDR `gd` | comma / point |
 | gej | Gen | point | TG: CLDR `fr_TG` | space / comma |
@@ -347,6 +350,7 @@ locale. A second script of a language (`spelling_of`) is read by that language a
 | izh | Ingrian | point | RU: CLDR `ru` | space / comma |
 | jac | Popti' | comma | GT: CLDR `es_GT` | comma / point |
 | jam | Jamaican Creole | comma | JM: CLDR `en_JM` | comma / point |
+| jax | Jambi Malay | point | ID: CLDR `id` | point / comma |
 | jbo | Lojban | comma | as CLDR `en` | comma / point |
 | jii | Jiiddu | comma | SO: CLDR `so` | comma / point |
 | jiv | Shuar | point | EC: CLDR `es_EC` | point / comma |
@@ -392,6 +396,7 @@ locale. A second script of a language (`spelling_of`) is read by that language a
 | klj | Khalaj | comma | IR: CLDR `fa` | comma / point |
 | kln | Kalenjin | comma | KE: CLDR `en_KE` | comma / point |
 | kmb | Kimbundu | point | AO: CLDR `pt_AO` | space / comma |
+| knc | Kanuri | comma | NG: CLDR `en_NG` | comma / point |
 | knf | Mankanya | point | GW: CLDR `pt_GW` | space / comma |
 | knj | Akatek | comma | GT: CLDR `es_GT` | comma / point |
 | koi | Komi-Permyak | point | RU: CLDR `ru` | space / comma |
@@ -421,6 +426,7 @@ locale. A second script of a language (`spelling_of`) is read by that language a
 | kum | Kumyk | point | RU: CLDR `ru` | space / comma |
 | kus | Kusaal | comma | GH: CLDR `en_GH` | comma / point |
 | kv | Komi-Zyrian | point | RU: CLDR `ru` | space / comma |
+| kvb | Kubu | point | ID: CLDR `id` | point / comma |
 | kvr | Kerinci | point | ID: CLDR `id` | point / comma |
 | kwi | Awa Pit | point | CO: CLDR `es_CO` | point / comma |
 | kwk | Kwak'wala | comma | CA: CLDR `en_CA` | comma / point |
@@ -434,6 +440,7 @@ locale. A second script of a language (`spelling_of`) is read by that language a
 | laj | Lango | comma | UG: CLDR `en_UG` | comma / point |
 | lbe | Lak | point | RU: CLDR `ru` | space / comma |
 | lbw | Tolaki | point | ID: CLDR `id` | point / comma |
+| lbx | Lawangan | point | ID: CLDR `id` | point / comma |
 | lcp | Western Lawa | comma | CN: CLDR `zh` | comma / point |
 | leb | Lala-Bisa | comma | ZM: CLDR `en_ZM` | comma / point |
 | lep | Lepcha | comma | IN: CLDR `en_IN` | comma / point |
@@ -608,6 +615,7 @@ locale. A second script of a language (`spelling_of`) is read by that language a
 | pap | Papiamento | point | CW: CLDR `nl_CW` | point / comma |
 | pau | Palauan | comma | PW: CLDR `en_PW` | comma / point |
 | pbb | Nasa Yuwe | point | CO: CLDR `es_CO` | point / comma |
+| pbu | Northern Pashto | point | AF: CLDR `ps` | point / comma |
 | pbv | Pnar | comma | IN: CLDR `en_IN` | comma / point |
 | pcc | Bouyei | comma | CN: CLDR `zh` | comma / point |
 | pcd | Picard | point | FR: CLDR `fr` | space / comma |
@@ -637,6 +645,8 @@ locale. A second script of a language (`spelling_of`) is read by that language a
 | ppl | Nawat (Pipil) | comma | SV: CLDR `es_SV` | comma / point |
 | pqm | Maliseet-Passamaquoddy | comma | CA: CLDR `en_CA` | comma / point |
 | prg | Prussian | point | CLDR `prg` | space / comma |
+| prs | Dari | comma | CLDR `fa_AF` | comma / point |
+| ps | Pashto | point | CLDR `ps` | point / comma |
 | pta | Paĩ Tavyterã | point | PY: CLDR `es_PY` | point / comma |
 | puu | Punu | point | GA: CLDR `fr_GA` | space / comma |
 | pwn | Paiwan | comma | TW: CLDR `zh_Hant` | comma / point |

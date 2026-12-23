@@ -4,10 +4,12 @@ Rules in `data/rules/sco.rules` for the literary spelling, old and new kind (`gu
 `puir` peːr, `law` lɔː), length after the Scottish Vowel Length Rule, silent d t in `-nd -ld -ct`. Numbers as in `fower hunder an fowerty fower`. Stress: the
 root, mostly the first syllable, not on `a- be- de- re- pre- pro- for- the-`, before `-tion`.
 
-**Score.** Reference: Wiktionary (WikiPron `sco_latn_broad`, evaluation only), development part, 673 words: **67.0%** of the words, 10.2% phone errors with the
-folds of `tools/collapse_sco.py` (dialect values of a, aw, ui; length; ç / x); 46.7% and 17.6% without them. The rules were written looking at this part.
+**Score.** Reference: Wiktionary (WikiPron `sco_latn_broad`, evaluation only), development part, 673 words: **69.2%** of the words, 9.7% phone errors with the
+folds of `tools/collapse_sco.py` (dialect values of a, aw, ui; length; ç / x); 47.1% and 17.3% without them. The rules were written looking at this part.
 
-Sources: Wikipedia "Modern Scots", "Phonological history of Scots"; scots-online.org "Numbers", "Pronunciation" (word stress); C. Young, "Scots Learners' Grammar".
+-ei at the end is `aɪ` (threi, the Southern spelling); the second part of `aff-`, `up-` (`uphaud` ʌphɔːd, not `upper`) and of the pronouns in `-sel`, `-sels` keeps its vowel.
+
+Sources: Wikipedia "Southern Scots", "Modern Scots", "Phonological history of Scots"; scots-online.org "Numbers", "Pronunciation" (word stress); C. Young, "Scots Learners' Grammar".
 
 ## Known gaps
 

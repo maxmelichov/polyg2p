@@ -3,6 +3,7 @@
 // Sources: Wikipedia "Modern Scots" (letters, digraphs, silent letters), "Phonological history of Scots" (Aitken's 19 vowels,
 // the Scottish Vowel Length Rule: long before r v ð z ʒ and at the end of a word);
 // scots-online.org, "Numbers", "Pronunciation" (word stress), and C. Young, "Scots Learners' Grammar" (number words, fower hunner an fowertie fower).
+// -ei at the end is the əi of the Southern dialects (threi, trei: Wikipedia "Southern Scots").
 // Stress: on the root, usually the first syllable; many Romance words keep their own (scots-online.org). So not on the prefixes a- be- de- re-
 // pre- pro- for- the-, whose vowel is ə, and before -tion, -sion as in English.
 name = Scots
@@ -47,6 +48,9 @@ some > s ə m / {V}{C}_# | {V}{C}{C}_# | {V}{D}_#
 somely > s ə m l i
 // vowel 17, 4, 12
 a > a
+// aff- and up- before a second part; not upp- (upper, uppermaist), and -ward is an ending
+a > a / #upw_r[dt]
+a > ⱥ / #(aff[bcghkmpstw]|up[bcghkmstw])[hrltc]?[hrl]?_{C}
 a > ɔː / #tw_# | #wh_# | #aw_# | #sn_# | #_# | #[bcfghsw]_'
 a > e / _{C}le# | _{C}re#
 a > e / #_gent | #_cres?#
@@ -74,6 +78,7 @@ aw > a w / _a | _[ei]{C}
 // vowel 16, 2, 3
 e > ɛ
 e > 0 / {C}y_#
+e > ⱸ / #(aff[bcghkmpstw]|up[bcghkmstw])[hrltc]?[hrl]?_{C} | #(ma|mei|my|her|him|his|im|um|yer|your|oor|wir|thaim|thair|ther|it|its|hit|thy|ain)s_l(l|s)?#
 e > i / #y_#
 e > i / #{C}_# | #{D}_# | #{C}{C}_#
 e > ɛ / #(b|d|r|pr)_{O}(et|er|en|el|ie|y|ae|in|it|il|ey|on|al|is|us)# | #r_dd | #[bdr]_{C}{C}
@@ -91,6 +96,7 @@ ea > ɛ / _r{C}
 ee > i
 eo > i
 ei > i
+ei > ɘ i̯ / {C}_#
 eu > j u
 ew > j u
 ey > ɘ i̯
@@ -109,6 +115,7 @@ i > 0 / [tcs]_on# | [tcs]_ons# | [tcs]_al#
 io > j ɔ / [ln]_n
 // vowel 18, 5
 o > ɔ
+o > ⱺ / #(aff|up)c_me#
 o > o / _{C}e# | _{C}es# | _{C}ed# | _{D}e# | _#
 o > ə / [st]i_n
 o > ə / #pr_{O}(ai|ee|ei|oo|ou|ea|aw) | #pr_{O}[aou]{C}e(d|s)?# | #pr_(vide|tect) | #f_r(gie|giv|git|get|gat|got|by|bid|bad|leet|fo|sak)
@@ -187,6 +194,7 @@ nger > ŋ ə r
 nk > ŋ k
 p > p
 ph > f
+ph > p h / #u_
 pp > p
 p > 0 / m_t
 pt > p / {V}_#
@@ -201,6 +209,7 @@ s > s
 // hoose, moose, loose, hoosie against choose, roose
 s > z / #(ch|r|bl)(oo|ou)_e
 s > s / #{C}*(oo|ou)_(e|es|ie|ies)# | #h(oo|ou)_e
+s > s / #(ma|mei|my|thy)_els?#
 s > z / {V}_{V} | [bdglmnrvw]_# | {V}{V}_#
 s > s / #{*}_{V}
 s > z / #i_# | #hi_# | #wa_# | #ha_# | #he_# | #a_#
@@ -244,7 +253,7 @@ i > iː / {P}_[rvðzʒ]# | #_[rvðzʒ]#
 u > uː / _[rvðzʒ]# | #{P}_# | #{P}{P}_#
 e > eː / _[rvðzʒ] | #{P}_# | #{P}{P}_# | #_#
 o > oː / _[rvðzʒ] | #{P}_# | #{P}{P}_#
-ɘ i̯ > a ɪ̯ / _[rvðzʒ] | _#
+ɘ i̯ > a ɪ̯ / _[rvðzʒ] | _# | #[mθ]_sⱸl
 i > iː / #{P}_# | #{P}{P}_#
 
 [stress]
@@ -256,11 +265,16 @@ first
 [final]
 // the first half of the diphthong of five, my, bide
 ɘ > ə
+// the second part of aff- and up- and of the reflexive pronouns (imsel, thersel) keeps its vowel: it is the root, which has the stress, and sel
+// is a word of its own (scots-online.org "Pronunciation", "Reflexive pronouns"): signs that [final] turns back
 // vowels without stress: a o e are ə, before the r l n of the next syllable too; i is ɪ
 %ɔ > ə / _{P}
 %a > ə / _{P}
 %ɛ > ə / _{P}
 %ʌ > ə / _{P}
+ⱥ > a
+ⱸ > ɛ
+ⱺ > ʌ
 
 [clitics]
 the a an o o' tae an' and

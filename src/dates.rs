@@ -212,7 +212,7 @@ fn hbs(t: &Text, i: usize, e: usize, n: u128, lang: Lang) -> Found {
     if n > 0 && e2 > e + hyphen {
         let suf = latin(&t.c[e + hyphen..e2].iter().collect::<String>());
         // 11-godišnji, 4-godišnjeg: one word with the linking o, jedanaestogodišnji, četverogodišnjeg (pravopis.hr 5.4.1)
-        if hyphen == 1 && n < 200 && ["godišnj", "dnevn", "satn", "minutn", "sekundn", "mjesečn", "mesečn", "metarsk", "postotn", "karatn"].iter().any(|s| suf.starts_with(s)) {
+        if hyphen == 1 && n < 200 && ["godišnj", "dnevn", "satn", "časovn", "minutn", "sekundn", "mjesečn", "mesečn", "metarsk", "postotn", "karatn"].iter().any(|s| suf.starts_with(s)) {
             let mut w = match lang {
                 Lang::Sr => hr::cardinal_sr(n),
                 Lang::Bs => hr::cardinal_bs(n),

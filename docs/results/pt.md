@@ -140,3 +140,8 @@ Roughly in order of frequency:
 * `data/pt_open.tsv` — ending statistics for stressed e/o (derived counts, no
   pronunciations), built by `tools/pt_open.py`.
 * `tools/collapse_pt.py` — broad-phone collapse used by `eval_acc.py`.
+
+## 2026-12-23
+
+- Ordinals above ten: `o 50º` quinquagésimo, `seu 1.000º` milésimo (Unicode CLDR, number spelling). A bare º above ten is an ordinal after a singular article or determiner, before a noun counted that way (*lugar, andar, ano*) or a name; elsewhere (`giro de 180º`, `38º`) it is the sign of degrees and the number stays a cardinal.
+- `OMS` is said by letters, in pt-PT too (Wiktionary has the reading for Brazil). The plural of a spelled acronym ends in s, in pt-PT ʃ (`CDs`).
