@@ -2,10 +2,11 @@
 // Source: Wikipedia "Kenyang language" (every sound with its letter; allophones).
 // ʉ is ɯ. A vowel next to a nasal consonant is nasal; ɛ is ə in a syllable closed by a consonant at the end of the word (inside a word the
 // spelling does not show the syllable); final p t k are unreleased; m before f is ɱ.
-// A written tone mark is read (˥ acute, ˩ grave, ˥˩ circumflex, ˩˥ caron, ˧ macron); nothing is guessed.
+// T. E. Mbuagbaw, Kenyang Lexicon (SKL and CABTAL, Yaounde 1998), introduction (archive.org, rosettaproject_ken_ortho-1, _phon-1, _number-1): since the
+// spelling of 1990 the high tone is marked and the low tone, the more frequent one, is not. So a vowel without a mark is ˩; the other marks
+// are read as they stand (˥ acute, ˩ grave, ˥˩ circumflex, ˩˥ caron, ˧ macron). The spelling does not mark the falling tone after a high one either.
 // Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Kenyang": by twenties, with a word for 15. 400 is his bɛsa ɛsa; the
-// other hundreds are the twenties of the system; 3000 and up follow 2000.
-// No source at hand gives the million: 1,000,000 is read as a thousand thousands.
+// other hundreds are the twenties of the system; 3000 and up follow 2000. 50 to 90, 200 to 500 and nká-nká, a million, are in the Lexicon.
 name = Kenyang
 alias = ken-cm
 script = Latn
@@ -156,6 +157,17 @@ u3u3 > uu3
 u2u2 > uu2
 u1u > uu5 / _~[12345]
 u3u > uu3 / _~[12345]
+// a vowel without a mark is low; the first letter of a long vowel carries no mark of its own
+a > a3 / _~([12345]|a)
+e > e3 / _~([12345]|e)
+ɛ > ɛ3 / _~([12345]|ɛ)
+ə > ə3 / _~([12345]|ə)
+i > i3 / _~([12345]|i)
+ɨ > ɨ3 / _~([12345]|ɨ)
+ʉ > ʉ3 / _~([12345]|ʉ)
+o > o3 / _~([12345]|o)
+ɔ > ɔ3 / _~([12345]|ɔ)
+u > u3 / _~([12345]|u)
 
 [map]
 1 > ˥
@@ -239,6 +251,8 @@ none
 800/400: bɛ̀sà bɛ̀sà bɛ́pây[ ǹsɛ̀m >%e>]
 1000: ǹká[ ǹsɛ̀m >%e>]
 2000: ǹká <%k<[ ǹsɛ̀m >%e>]
+1000000: ǹká-ǹká[ ǹsɛ̀m >%e>]
+2000000: ǹká-ǹká <%k<[ ǹsɛ̀m >%e>]
 %n
 1: àmɔ̀t
 2: =%spellout=

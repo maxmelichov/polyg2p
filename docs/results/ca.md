@@ -174,3 +174,4 @@ covers the common exceptions to the ending statistics.
 ## 2026-12-23
 
 - `l'1,5%`, `d'1,5`: the article joins the whole number, the decimals follow (`luŋ kˈomə sˈiŋ`).
+* ONG is spelled, OMS is a word with open o. Source: ésAdir (esadir.cat, entries ONG and OMS).

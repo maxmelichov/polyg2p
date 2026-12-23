@@ -7,7 +7,7 @@ language. A single one follows the convention of the file: where the thousands s
 1,250 is a thousand two hundred and fifty and 1.250 a decimal; where it is the point it is the other way round. 1,5 and 1.5 are
 decimals everywhere.
 
-521 files take the comma, 372 the point (or a space). Source: the number symbols of the Unicode CLDR (decimal sign point: comma
+532 files take the comma, 377 the point (or a space). Source: the number symbols of the Unicode CLDR (decimal sign point: comma
 file). Where CLDR has no data for the language it is the CLDR locale of its country, in the language most text is written in
 there; a language that is no longer spoken takes the comma. The last column has the thousands and the decimal sign of the CLDR
 locale. A second script of a language (`spelling_of`) is read by that language and is not listed.
@@ -32,6 +32,7 @@ locale. A second script of a language (`spelling_of`) is read by that language a
 | agu | Awakateko | comma | GT: CLDR `es_GT` | comma / point |
 | agx | Aghul | point | RU: CLDR `ru` | space / comma |
 | aii | Assyrian Neo-Aramaic | comma | CLDR `syr` | comma / point |
+| ain | Ainu | comma | JP: CLDR `ja` | comma / point |
 | ajg | Aja | point | BJ: CLDR `fr_BJ` | space / comma |
 | ak | Akan | comma | CLDR `ak` | comma / point |
 | akk | Akkadian | comma | no longer spoken |  |
@@ -127,6 +128,7 @@ locale. A second script of a language (`spelling_of`) is read by that language a
 | bxk | Bukusu | comma | KE: CLDR `en_KE` | comma / point |
 | byn | Blin | comma | ER: CLDR `ti` | comma / point |
 | byv | Medumba | point | CM: CLDR `fr_CM` | space / comma |
+| bza | Bandi | comma | LR: CLDR `en_LR` | comma / point |
 | bze | Jenaama Bozo | point | ML: CLDR `fr_ML` | space / comma |
 | bzj | Belize Kriol | comma | BZ: CLDR `en_BZ` | comma / point |
 | caa | Ch'orti' | comma | GT: CLDR `es_GT` | comma / point |
@@ -181,7 +183,6 @@ locale. A second script of a language (`spelling_of`) is read by that language a
 | crh | Crimean Tatar | point | UA: CLDR `uk` | space / comma |
 | cri | Sãotomense | point | ST: CLDR `pt_ST` | space / comma |
 | crk | Plains Cree | comma | CLDR `csw` | comma / point |
-| crl | Northern East Cree | comma | CA: CLDR `en_CA` | comma / point |
 | crs | Seychelles Creole | point | SC: CLDR `fr_SC` | space / comma |
 | crx | Carrier | comma | CA: CLDR `en_CA` | comma / point |
 | csb | Kashubian | point | PL: CLDR `pl` | space / comma |
@@ -194,6 +195,7 @@ locale. A second script of a language (`spelling_of`) is read by that language a
 | dak | Dakota | comma | US: CLDR `en_US` | comma / point |
 | dar | Dargwa | point | RU: CLDR `ru` | space / comma |
 | dav | Taita | comma | KE: CLDR `en_KE` | comma / point |
+| dcc | Deccani | comma | IN: CLDR `en_IN` | comma / point |
 | ddn | Dendi | point | BJ: CLDR `fr_BJ` | space / comma |
 | ddo | Tsez | point | RU: CLDR `ru` | space / comma |
 | dga | Dagaare | comma | GH: CLDR `en_GH` | comma / point |
@@ -245,6 +247,7 @@ locale. A second script of a language (`spelling_of`) is read by that language a
 | fon | Fon | point | BJ: CLDR `fr_BJ` | space / comma |
 | fpe | Pichi | point | GQ: CLDR `es_GQ` | point / comma |
 | fro | Old French | comma | no longer spoken |  |
+| frp-orb | Arpitan (ORB spelling) | point | FR: CLDR `fr` | space / comma |
 | frp | Arpitan | point | FR: CLDR `fr` | space / comma |
 | frr-mooring | North Frisian (Mooring) | point | CLDR `frr` | point / comma |
 | frr-sylt | North Frisian (Sylt) | point | CLDR `frr` | point / comma |
@@ -296,6 +299,7 @@ locale. A second script of a language (`spelling_of`) is read by that language a
 | gur | Farefare | comma | GH: CLDR `en_GH` | comma / point |
 | guu | Yanomamö | point | VE: CLDR `es_VE` | point / comma |
 | guw | Gun | point | BJ: CLDR `fr_BJ` | space / comma |
+| gux | Gourmanchéma | point | BF: CLDR `fr_BF` | space / comma |
 | guz | Gusii | comma | KE: CLDR `en_KE` | comma / point |
 | gva | Guaná | point | PY: CLDR `es_PY` | point / comma |
 | gvr | Gurung | comma | NP: CLDR `ne` | comma / point |
@@ -496,6 +500,7 @@ locale. A second script of a language (`spelling_of`) is read by that language a
 | mch | Ye'kwana | point | VE: CLDR `es_VE` | point / comma |
 | mdf | Moksha | point | RU: CLDR `ru` | space / comma |
 | mdh | Maguindanaon | comma | PH: CLDR `en_PH` | comma / point |
+| mdr | Mandar | point | ID: CLDR `id` | point / comma |
 | men | Mende | comma | SL: CLDR `en_SL` | comma / point |
 | mer | Meru | comma | KE: CLDR `en_KE` | comma / point |
 | mev | Mano | comma | LR: CLDR `en_LR` | comma / point |
@@ -534,7 +539,9 @@ locale. A second script of a language (`spelling_of`) is read by that language a
 | mtr | Mewari | comma | IN: CLDR `en_IN` | comma / point |
 | mua | Mundang | point | CLDR `mua` | point / comma |
 | mus | Muscogee | comma | US: CLDR `en_US` | comma / point |
+| mvi | Miyako | comma | JP: CLDR `ja` | comma / point |
 | mwl | Mirandese | point | PT: CLDR `pt_PT` | space / comma |
+| mwv | Mentawai | point | ID: CLDR `id` | point / comma |
 | mww | White Hmong | comma | US: CLDR `en_US` | comma / point |
 | mxc | Manyika | comma | ZW: CLDR `en_ZW` | comma / point |
 | mxv | Metlatónoc Mixtec | comma | MX: CLDR `es_MX` | comma / point |
@@ -692,6 +699,8 @@ locale. A second script of a language (`spelling_of`) is read by that language a
 | run | Rundi | point | CLDR `rn` | point / comma |
 | rup | Aromanian | point | RO: CLDR `ro` | point / comma |
 | rut | Rutul | point | RU: CLDR `ru` | space / comma |
+| rys | Yaeyama | comma | JP: CLDR `ja` | comma / point |
+| ryu | Okinawan | comma | JP: CLDR `ja` | comma / point |
 | sa | Sanskrit | comma | CLDR `sa` | comma / point |
 | saf | Safaliba | comma | GH: CLDR `en_GH` | comma / point |
 | sah | Yakut | point | CLDR `sah` | space / comma |
@@ -740,6 +749,7 @@ locale. A second script of a language (`spelling_of`) is read by that language a
 | snn | Siona | point | CO: CLDR `es_CO` | point / comma |
 | so | Somali | comma | CLDR `so` | comma / point |
 | sog | Sogdian | comma | no longer spoken |  |
+| sou | Southern Thai | comma | TH: CLDR `th` | comma / point |
 | spn | Sanapaná | point | PY: CLDR `es_PY` | point / comma |
 | srn | Sranan Tongo | point | SR: CLDR `nl_SR` | point / comma |
 | srq | Sirionó | point | BO: CLDR `es_BO` | point / comma |
@@ -802,6 +812,7 @@ locale. A second script of a language (`spelling_of`) is read by that language a
 | tpi | Tok Pisin | comma | PG: CLDR `en_PG` | comma / point |
 | tpw | Old Tupi | comma | no longer spoken |  |
 | trk-pro | Proto-Turkic | comma | no longer spoken |  |
+| trn | Trinitario | point | BO: CLDR `es_BO` | point / comma |
 | tru | Turoyo | point | TR: CLDR `tr` | point / comma |
 | trv | Seediq | comma | TW: CLDR `zh_Hant` | comma / point |
 | ts | Tsonga | point | CLDR `ts` | space / comma |
@@ -861,12 +872,14 @@ locale. A second script of a language (`spelling_of`) is read by that language a
 | wls | Wallisian | point | WF: CLDR `fr_WF` | space / comma |
 | wni | Ndzwani Comorian | point | KM: CLDR `fr_KM` | space / comma |
 | wo | Wolof | point | CLDR `wo` | point / comma |
+| wuu | Wu | comma | CN: CLDR `zh` | comma / point |
 | wwa | Waama | point | BJ: CLDR `fr_BJ` | space / comma |
 | xal | Kalmyk | point | RU: CLDR `ru` | space / comma |
 | xav | Xavante | point | BR: CLDR `pt_BR` | point / comma |
 | xbc | Bactrian | comma | no longer spoken |  |
 | xcl | Classical Armenian | comma | no longer spoken |  |
 | xdq | Kaitag | point | RU: CLDR `ru` | space / comma |
+| xin | Xinka | comma | GT: CLDR `es_GT` | comma / point |
 | xkz | Kurtöp | comma | BT: CLDR `en_BT` | comma / point |
 | xlc | Lycian | comma | no longer spoken |  |
 | xld | Lydian | comma | no longer spoken |  |
@@ -876,9 +889,11 @@ locale. A second script of a language (`spelling_of`) is read by that language a
 | xog | Soga | comma | UG: CLDR `en_UG` | comma / point |
 | xsl | Slavey | comma | CA: CLDR `en_CA` | comma / point |
 | xsm | Kasem | comma | GH: CLDR `en_GH` | comma / point |
+| xsr | Sherpa | comma | NP: CLDR `ne` | comma / point |
 | xtg | Gaulish | comma | no longer spoken |  |
 | xto | Tocharian A | comma | no longer spoken |  |
 | xty | Yoloxóchitl Mixtec | comma | MX: CLDR `es_MX` | comma / point |
+| xug | Kunigami | comma | JP: CLDR `ja` | comma / point |
 | xum | Umbrian | comma | no longer spoken |  |
 | yad | Yagua | comma | PE: CLDR `es_PE` | comma / point |
 | yao | Yao | point | MZ: CLDR `pt_MZ` | space / comma |
@@ -889,6 +904,7 @@ locale. A second script of a language (`spelling_of`) is read by that language a
 | ykg | Tundra Yukaghir | point | RU: CLDR `ru` | space / comma |
 | ymm | Maay | comma | SO: CLDR `so` | comma / point |
 | yo | Yoruba | comma | CLDR `yo` | comma / point |
+| yoi | Yonaguni | comma | JP: CLDR `ja` | comma / point |
 | yrk | Tundra Nenets | point | RU: CLDR `ru` | space / comma |
 | yrl | Nheengatu | point | CLDR `yrl` | point / comma |
 | yua | Yucatec Maya | comma | MX: CLDR `es_MX` | comma / point |

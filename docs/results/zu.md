@@ -50,3 +50,9 @@ Zulu syllables are open, (N)C(w)V (Wikipedia "Zulu language", Phonotactics), so 
 clicks: `Arctic` `ˈarktik`, `Iraq` `ˈirak`. In such names `ck` and a doubled consonant are one consonant (`Auckland`, `uMiller`), `y` with no vowel
 behind it is `i` (`Gypsy`), and `k` before a consonant is `k`. A `k` that comes from `c` or `ck` joins no digraph
 (`Clinton` `klˈinton`, `Auckland` `aˈukland`): loanwords have a plain `k` (same page, note 2). `cc` is `k`, `ks` before `e i y` (`Mecca` `mˈeka`). An acronym after a prefix is spelled: `i-NHK`, `iMS`, `Super-G`.
+
+## 2026-12-23: sources in the language itself
+
+A prefix joined to digits is one word: `angama-40` angamashumi amane, `ngele-11` ngeleshumi nanye, `we-1945` wenkulungwane ..., `ngu-30` ngamashumi amathathu; `R50` amarandi angamashumi amahlanu;
+abbreviations `Mnz. Nksz. Slz. Dkt.` and others: Umkhandlu WesiZulu KaZwelonke, "Ukuvamisa imithetho yokubhala nobhalomagama lwesiZulu", 2021, rules 6.1 and 19; number forms from the Department of Basic
+Education's isiZulu mathematics books, grades 2 and 3. The council writes Nks. for Nkosana; nkosazana is kept here. Dates (`ziyi-10 kuNhlolanja`) are not special. WikiPron development words unchanged (94.41%).

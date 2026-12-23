@@ -6,11 +6,13 @@
 // numbers https://en.wikipedia.org/wiki/Tibetan_numerals. The order from 10 000 on (ཁྲི་གཉིས) and the words for the decimal point,
 // the minus sign and the symbols come from no source that was opened and need a native check.
 // Notation: tones after the syllable: ˥˥ and ˩˨, before a lost or glottal stop or s ˥˨ and ˩˧˨; ʔ for final ག.
-// Not shown by the spelling: where a word ends. "In polysyllabic words, tone mainly distinguishes meaning in the first syllable"
-// (Lhasa_Tibetan#Phonology). The rest was read off the development part of the WikiPron list: a syllable after the first is
-// high (138 of 155 low ones), a falling tone stays only on the last syllable (82 of 101), a low stop after the first syllable has
-// no aspiration. This is applied to two syllables that stand alone between spaces or shads and before the nominal
-// endings; elsewhere each syllable is read by itself. Vowel harmony is not there.
+// Words of two syllables: Kuo-ming Sung and Lha Byams Rgyal, "Colloquial Lhasa Tibetan" (draft), lesson 4, "Beyond the Syllable",
+// https://www.lawrence.edu/fast/sungk/Lhasa_L4new-2010.pdf (copy on web.archive.org): the first syllable has a level tone, high or low as it is
+// spelled, the second a high one, level or falling; the second loses its aspiration. The same: Shirai Satoko on the -b- between two
+// syllables in Lhasa (Kyoto University repository 2433/88011), and "Central Tibetan (Lhasa)", Journal of the IPA. The numbers 11 14 15 19 40 with the
+// consonants heard between their syllables are from these three; 50 is made as 40.
+// Not shown by the spelling: where a word ends. Two syllables between case particles, shads or spaces are taken for a word, four for two
+// words. The rising tone of a long second syllable after a low one, vowel harmony and most nasals between syllables are not there.
 name = Tibetan
 alias = bod tib bo-cn
 script = Tibt
@@ -33,13 +35,24 @@ P = གཅ གཉ གཏ གད གན གཙ གཞ གཟ གཡ གཤ གས
 // low register by itself, and low also after a silent letter
 LO = ག ང ཇ ཉ ད ན བ མ ཛ ཝ ཞ ཟ འ ཡ ར ལ
 VL = ག ཇ ད བ ཛ ཞ ཟ
+// aspirates and the plain letters of the same place
+AS = ཁ ཆ ཐ ཕ ཚ
+PL = ཀ ཅ ཏ པ ཙ
 V = A ི ུ ེ ོ
+// case particles and conjunctions, which stand outside the word before them; the same before the end of the syllable
+PT = གི ཀྱི གྱི གིས ཀྱིས གྱིས ལ ནས ལས དང དུ ཏུ ཀྱང ཡང ནི
+PE = གི་ ཀྱི་ གྱི་ གིས་ ཀྱིས་ གྱིས་ ལ་ ནས་ ལས་ དང་ དུ་ ཏུ་ ཀྱང་ ཡང་ ནི་ གི། ཀྱི། གྱི། གིས། ཀྱིས། གྱིས། ལ། ནས། ལས། དང། དུ། ཏུ། ཀྱང། ཡང། ནི།
 // how a syllable can end
 E = a i u e o aː iː uː yː eː øː oː ɛː ĩ ỹ ẽ ø̃ ɛ̃ ŋ m p ʔ
 
 [text]
-// Two syllables that stand alone, and a syllable with the nominal ending པ པོ བ བོ མོ, are one word: the tsheg between them becomes the sign ༷
-་ > ༷ / (#|།|༑|{space}){letter}+_{letter}+་?(#|།|༑|{space})
+// the nasal of འདུག is heard after མི (Sung and Lha Byams Rgyal, 4.3.3)
+མི་འདུག > མིན༷འདུག / ~{letter}_~{letter}
+// Two syllables that stand alone, or between case particles, shads and spaces, are one word, and four are two words of two; so is a
+// syllable with the nominal ending པ པོ བ བོ མོ. The tsheg inside a word becomes the sign ༷
+་ > ༷ / (#|།|༑|{space}|་{PT}་|འི་){letter}+~(་{PT})_~{PE}{letter}+་?(#|།|༑|{space}|་{PT}(་|།|༑|{space}|#))
+་ > ༷ / (#|།|༑|{space}|་{PT}་|འི་){letter}+~(་{PT})_~{PE}{letter}+་~{PE}{letter}+་~{PE}{letter}+་?(#|།|༑|{space}|་{PT}(་|།|༑|{space}|#))
+་ > ༷ / (#|།|༑|{space}|་{PT}་|འི་){letter}+(་|༷){letter}+་{letter}+~(་{PT})_~{PE}{letter}+་?(#|།|༑|{space}|་{PT}(་|།|༑|{space}|#))
 ་ > ༷ / {letter}_(པ|པོ|བ|བོ|མོ)(འི|ར|ས)?(་|།|༑|{space}|#)
 
 [pre]
@@ -99,6 +112,8 @@ A > 0 / _[ིེོུ]
 // inside a word a syllable after the first is high, and a low stop there has no aspiration (X)
 0 > HX / ༷_{VL}
 0 > H / ༷_~[HL]
+// the aspirates lose their aspiration there as well (ཁ་ཆུ kʰa˥˥tɕu˥˥)
+{AS} > {PL} / ༷HX?_
 0 > H / #_ལྷ
 0 > L / #_{LO}
 0 > L / #_X{VL}
@@ -263,22 +278,25 @@ none
 7: བདུན
 8: བརྒྱད
 9: དགུ
-10: བཅུ[ >>]
-15: བཅོ >>
-16: བཅུ >>
-18: བཅོ >>
-19: བཅུ >>
-20: ཉི ཤུ[ རྩ >>]
-30: སུམ ཅུ[ སོ >>]
-40: བཞི བཅུ[ ཞེ >>]
-50: ལྔ བཅུ[ ང >>]
-60: དྲུག ཅུ[ རེ >>]
-70: བདུན ཅུ[ དོན >>]
-80: བརྒྱད ཅུ[ གྱ >>]
-90: དགུ བཅུ[ གོ >>]
+10: བཅུ
+11: བཅུག༷གཅིག
+12: བཅུ༷>>
+14: བཅུབ༷བཞི
+15: བཅོན༷ལྔ
+16: བཅུ༷>>
+18: བཅོ༷>>
+19: བཅུར༷དགུ
+20: ཉི༷ཤུ[ རྩ༷>>]
+30: སུམ༷ཅུ[ སོ༷>>]
+40: བཞིབ༷བཅུ[ ཞེ༷>>]
+50: ལྔབ༷བཅུ[ ང༷>>]
+60: དྲུག༷ཅུ[ རེ༷>>]
+70: བདུན༷ཅུ[ དོན༷>>]
+80: བརྒྱད༷ཅུ[ གྱ༷>>]
+90: དགུ༷བཅུ[ གོ༷>>]
 100: བརྒྱ[ དང >>]
-200: <%times< བརྒྱ[ དང >>]
-1000: <%times< སྟོང[ >>]
+200: <%times<༷བརྒྱ[ དང >>]
+1000: <%times<༷སྟོང[ >>]
 10000: ཁྲི <<[ >>]
 100000: འབུམ <<[ >>]
 1000000: ས ཡ <<[ >>]

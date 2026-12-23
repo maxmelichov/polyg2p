@@ -33,7 +33,7 @@ fn place(off: u32) -> Option<&'static str> {
         0x15..=0x18 => "ŋ",
         0x1A..=0x1D => "ɲ",
         0x1F..=0x22 => "ɳ",
-        0x24..=0x27 => "n",
+        0x24..=0x27 | 0x29 => "n",
         0x2A..=0x2D => "m",
         _ => return None,
     })

@@ -1,5 +1,6 @@
 // Javanese in Latin letters (spelling of 1973 and later), the Surakarta/Yogyakarta standard.
 // Sources: Wikipedia "Javanese language" (phonology, stress) and "Javanese orthography" (letters and their names);
+// Balai Bahasa Yogyakarta, "Pedoman Umum Ejaan Bahasa Jawa Huruf Latin yang Disempurnakan" (2011): dates, abbreviations, Roman numbers.
 // Google language-resources jv/data/lexicon.tsv (CC BY 4.0) as the development list and for the exceptions below.
 // What the spelling does not show: plain e is ə (é and è are written in careful text only); a at the end of a word, and
 // in the open syllable before such an a, is ɔ; o is ɔ in closed syllables and before i, u; a final k is a glottal stop.
@@ -11,6 +12,8 @@ script = Latn
 decimal = koma
 minus = min
 dot = titik
+range = nganti
+roman = yes
 
 [classes]
 V = a e i o u é è ê ĕ å
@@ -764,8 +767,10 @@ $ = dolar
 
 [abbrev]
 lsp = lan sapanunggalané
-dr = dokter
+dr = dhokter
 prof = profésor
+upm = upama
+bp = bapak
 no = nomer
 km = kilomèter
 

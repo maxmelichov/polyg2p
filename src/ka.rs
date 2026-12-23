@@ -140,11 +140,28 @@ fn below_1000(n: u128, out: &mut Vec<String>, full: bool) {
 }
 
 /// A numeral with a case ending or postposition written after its digits: the nominative ი drops before the ending (`40-მა`
-/// ორმოცმა, `20-ით` ოცით), and stays before -დან and -ვე; the ა of რვა and ცხრა drops before a vowel (`8-ის` რვის).
+/// ორმოცმა, `20-ით` ოცით), and stays before -დან and the particles; the ა of რვა and ცხრა drops before a vowel (`8-ის` რვის).
+/// A particle stands after the case or the postposition (`2-მაც` ორმაც, `2-ღა` ორიღა), and an ordinal has its ე before them
+/// (`25-ეში` ოცდამეხუთეში): T. Burchuladze, norms of Georgian, ice.tsu.ge, 2019.
 pub fn with_ending(n: u128, x: &str) -> Option<String> {
-    const ENDINGS: &[&str] = &["მა", "მ", "ს", "ის", "ით", "ად", "ში", "ზე", "თან", "სთან", "ისთვის", "იდან", "დან", "მდე", "ამდე", "ვე", "იანი", "იანები", "იანების", "იანებში", "იან", "ი"];
+    const ENDINGS: &[&str] = &["მა", "მ", "ს", "ის", "ით", "ად", "ში", "ზე", "თან", "სთან", "ისთვის", "ისათვის", "ისკენ", "ისაკენ", "ისგან", "ისაგან", "სავით", "იდან", "დან", "მდე", "ამდე", "ვე", "იანი", "იანები", "იანების", "იანებში", "იან", "ი"];
     if x == "ე" {
         return ordinal(n); // 21-ე, 42-ე
+    }
+    let particle = ["ც", "აც", "ღა", "ვე"].into_iter().find(|p| x.strip_suffix(p).is_some_and(|c| ENDINGS.contains(&c) || c.is_empty() && *p != "აც" || c.starts_with('ე')));
+    let case = particle.and_then(|p| x.strip_suffix(p)).unwrap_or(x);
+    if let Some(c) = case.strip_prefix('ე') {
+        return ["", "მ", "ს", "ში", "ზე", "სთან"].contains(&c).then(|| ordinal(n)).flatten().map(|o| format!("{o}{}", &x['ე'.len_utf8()..]));
+    }
+    // -ვე and -ოდე are part of the stem and stand before the case: 3-ვემ სამივემ
+    let on_stem = ["ვე", "ოდე"].iter().any(|p| x.strip_prefix(p).is_some_and(|c| ["", "მ", "ს", "სი", "თი", "დ"].contains(&c)));
+    if case.is_empty() || on_stem {
+        return Some(format!("{}{x}", cardinal(n).join(" ")));
+    }
+    if let Some(p) = particle {
+        // რვამაც: the ergative of a stem in a vowel is -მ
+        let w = with_ending(n, case)?;
+        return Some(if case == "მა" && w.ends_with('მ') { w + "აც" } else { w + p });
     }
     if !ENDINGS.contains(&x) {
         return None;
@@ -155,7 +172,6 @@ pub fn with_ending(n: u128, x: &str) -> Option<String> {
     v.push(match (stem, x) {
         (Some(_), "დან") => format!("{last}დან"),
         (None, "დან") => format!("{}იდან", last.strip_suffix('ა')?),
-        (_, "ვე") => format!("{last}ვე"),
         (Some(s), "მდე") => format!("{s}ამდე"),
         (Some(s), "მ") => format!("{s}მა"),
         (Some(s), x) => format!("{s}{x}"),
@@ -166,6 +182,22 @@ pub fn with_ending(n: u128, x: &str) -> Option<String> {
         (None, x) => format!("{last}{x}"),
     });
     Some(v.join(" "))
+}
+
+/// An ordinal with a case ending, a postposition or a particle: მეხუთეში, მერვესთან, მეასისათვის.
+pub fn ordinal_with_ending(n: u128, x: &str) -> Option<String> {
+    let case = ["ც", "ღა", "ვე"].iter().find_map(|p| x.strip_suffix(p)).unwrap_or(x);
+    let case = case.strip_suffix("ისა").map_or(case.to_string(), |c| format!("{c}ის"));
+    if x.is_empty() || !["", "მ", "ს", "ის", "ით", "ად", "ში", "ზე", "თან", "სთან", "ისთვის", "ისათვის", "ისკენ", "ისაკენ", "ისგან", "ისაგან", "იდან", "მდე"].contains(&case.as_str()) {
+        return None;
+    }
+    let o = ordinal(n)?;
+    Some(match o.strip_suffix('ი') {
+        Some(stem) if x == "მ" => format!("{stem}მა"),
+        Some(stem) if !case.is_empty() => format!("{stem}{x}"),
+        None if x.starts_with(['ი', 'ა']) => format!("{}{x}", o.strip_suffix('ე')?),
+        _ => o + x,
+    })
 }
 
 /// The ordinal: მე-...-ე around the last part of the numeral (მეხუთე, მეოცე, ოცდამეერთე, ას მეერთე); the first is პირველი.
@@ -224,6 +256,17 @@ pub fn symbol(c: char) -> Option<&'static str> {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn numerals_with_endings() {
+        for (n, x, w) in [
+            (25, "ისათვის", "ოცდახუთისათვის"), (38, "ისკენ", "ოცდათვრამეტისკენ"), (9, "სავით", "ცხრასავით"), (5, "ამდე", "ხუთამდე"), (8, "მდე", "რვამდე"), (8, "იდან", "რვიდან"),
+            (2, "ვე", "ორივე"), (3, "ვემ", "სამივემ"), (2, "ოდე", "ორიოდე"), (2, "ც", "ორიც"), (2, "მაც", "ორმაც"), (8, "მაც", "რვამაც"), (2, "საც", "ორსაც"), (2, "ისთვისაც", "ორისთვისაც"), (2, "სღა", "ორსღა"),
+            (25, "ეში", "ოცდამეხუთეში"), (43, "ესთან", "ორმოცდამესამესთან"), (22, "ეღა", "ოცდამეორეღა"), (22, "ში", "ოცდაორში"),
+        ] {
+            assert_eq!(super::with_ending(n, x).as_deref(), Some(w), "{n}-{x}");
+        }
+    }
+
     use super::{cardinal, word};
 
     #[test]

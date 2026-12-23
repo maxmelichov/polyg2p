@@ -17,3 +17,9 @@ Sources: Wikipedia "Southern Scots", "Modern Scots", "Phonological history of Sc
 * Words with English spelling are read by the Scots rules. Hyphenated words are read as one word. No word for %.
 
 **Test.** Words with sha256 % 5 = 0 were kept apart and scored once (2026-12-22): **60.4%** of 192 words, 13.8% phone errors (without the folds of `tools/collapse_sco.py`: 36.5%).
+
+## Sources in Scots (2026-12-23)
+
+The Spelling Guide of the Online Scots Dictionary (scots-online.org) and Scots Wikipedia "Scots leid" give: *dule, bure, hure* `u`; *ay* "yes" `əi`; *mind, kind* with the vowel
+of *wynd*, not of *find*; *t* silent after *ch* and *s* before *-en, -le* (*fochten, listen, thristle*); D. Purves, "The Spelling of Scots", has the same `ou` sound in *dule, bure, snuve*.
+*y* before *-in* is the `i` of *cairy* (*cairyin*). *eneuch*, *allou* have the stress on the second syllable. Development words: 69.2% -> 69.5%, PER 9.7% -> 9.5%.

@@ -36,3 +36,7 @@ Italian names.
 ## 2026-12-23
 
 - The ending -għu has no stress: `jistgħu jˈɪstaw`, `jaqtgħu jˈaʔtaw` (Wiktionary /ˈjɪs.taw/).
+- Checked against the Academy's "Tagħrif fuq il-Kitba Maltija", revised (Akkademja tal-Malti, in Maltese), rules 35 to 37,
+  https://akkademjatalmalti.org/wp-content/uploads/2015/05/taghrif_rivedut1.pdf : `għi` is said ei or ai, `għu` ou or eu, and the Academy says so
+  of the ending too (`belgħu`, `tiegħu`, `semgħu`), where we write `aw`; a long `u` before `h ħ għ q` is said uo. No rule was changed: the gold has
+  `aw`, and six rules for long `-aC` finals did not raise the development score.

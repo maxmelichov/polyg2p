@@ -64,3 +64,8 @@ consonant (not in native compounds such as `moedertaal`, `binnekant`). `cardinal
 * Ordinals in digits: *4de* vierde, *1ste* eerste, *21ste* een en twintigste (number list of Wiktionary); before, *de* was read as a word.
 * *sh* of names is `ʃ` at the ends of a word and before a consonant (*Bush, Show, Bishkek*); *huishoudelik* keeps s + h. *NSA-hoof* spells the acronym.
 * Abbreviations of the list of af.wikipedia.org Afkorting: `a.s. jl. e.a. e.d. e.d.m. afd. afb. fig.`
+
+## 2026-12-23: sources in the language itself
+
+Abbreviations `n.v.t. vm. nm. genl.` (Afrikaans Wiktionary and Wikipedia), and `R50`, `R3,5 miljoen`: rand after the
+number. WikiPron development words unchanged.

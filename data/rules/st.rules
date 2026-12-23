@@ -27,6 +27,11 @@ u > u
 // the circumflex of schoolbooks marks the open vowels
 ê > ɛ
 ô > ɔ
+// mid vowel raising before a syllable with i or u and before the -ng of the locative: tshehisa, diphoofolong (Wikipedia "Sotho phonology")
+e > e / _{C}*[iu] | _ng#
+o > o / _{C}*[iu] | _ng#
+ê > e / _{C}*[iu] | _ng#
+ô > o / _{C}*[iu] | _ng#
 b > b
 bj > bʒ
 d > d
@@ -190,3 +195,7 @@ cm = disenthimitara
 mm = dimilimitara
 kg = dikilograma
 km/h = dikilomitara ka hora
+// km² m² cm²: Department of Basic Education, mathematics glossary, "area" (lwimilinks.sadilar.org)
+km² = khilomitara ya sekwere
+m² = metara ya sekwere
+cm² = sentimitara ya sekwere

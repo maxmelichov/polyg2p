@@ -43,6 +43,14 @@ M ец1 ък1
 N еств1 ств0 Илищ Ищ
 F ат1 ит1 от1 ут1 мат1
 F Ачк вк0 тк0 нк0 шк0 чк0 дк0 бк0 лк0 рк0 ичк1 щин1 ниц1 иц1
+# stressed suffixes, Patseva 2024 (monograph, slav.uni-sofia.bg), tables 11-18: miyach, dobryak, leyar,
+# hranilishte, sedalishte, mrasotiya, mehandzhiya, zanayatchiya, maystorlak, zhenitba
+M Яч Як Яц Яр лЪк лЪц
+0 Илище Илището Алище Алището Алища Алищата
+Fj отИ джИ чИ
+F Итб
+# technik, gimnastik, analitik, sklerotik: the person of -tika, -ika
+M атИк отИк итИк астИк ехнИк ^химИк ^физИк
 # adjectives: the vowel before -n-, -sk-
 AP лн0 рн0 вн0 дн0 тн0 жн0 шн0 чн0 сн0 зн0 мн0 пн0 бн0 гн0 нн0 йн0
 AP ск0 ческ1 еск1 ов1 ев1 ив0 ав1 ит0 им0 телн1 ствен1 ичк1 ишк1 ешк1

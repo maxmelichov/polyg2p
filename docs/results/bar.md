@@ -15,3 +15,8 @@ Sources: Bavarian Wikipedia "Boarische Umschrift"; German Wikipedia "Bairisch"; 
 * No joining word in 101 to 199; Million, Komma and null are the Standard German words.
 
 **Test.** Words with sha256 % 5 = 0 were kept apart and scored once (2026-12-22): **70.8%** of 284 words, 8.3% phone errors (without the folds of `tools/collapse_bar.py`: 12.7%).
+
+## b between vowels (2026-12-23)
+
+*b* between vowels and before the *l r* of the next syllable is `β`, the open variant that is the normal case (R. Schikowski, "Die Phonologie des Westmittelbairischen", LMU
+München 2009, 3.1: *aber*); *w* is a different sound there. The word list has a stop in 12 such rows and `β ʋ v` in 17. Development words: 74.8%, unchanged, PER 6.7%.

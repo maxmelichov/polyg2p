@@ -331,6 +331,10 @@ fn classical(src: &mut Vec<char>) {
     }
 }
 
+/// First members of compounds, with the linking ա.
+#[rustfmt::skip]
+const FIRST_MEMBERS: &[&str] = &["ամենա", "բազմա", "կիսա", "նորա", "մեծա", "միա", "հնա", "ինքնա", "բարձրա", "ցածրա", "երկարա", "լայնա", "արագա", "դժվարա", "բարդա", "հակա", "համա", "արտա", "ենթա"];
+
 fn read(lw: &str, west: bool) -> String {
     let mut src: Vec<char> = lw.chars().flat_map(|c| c.to_lowercase()).filter(|&c| base(c).is_some() || c == 'և').collect();
     if west {
@@ -412,6 +416,11 @@ fn read(lw: &str, west: bool) -> String {
             }
             // ի before a vowel: a glide after a consonant, i + glide in the first syllable; -իա stays two syllables
             // (nor do -իերեն, -իորեն and -իություն: բոսնիերեն bosnieɹˈen)
+            // a second member keeps its je, vo after the linking vowel: ամենաերկար, ամենաորակյալ (Y. Avetisyan, YSU Bulletin, Philology 2016/3)
+            'ե' | 'ո' if !west && i >= 3 && FIRST_MEMBERS.iter().any(|f| f.chars().count() == i && w.starts_with(f)) => {
+                ph.push((if c == 'ե' { "j" } else { "v" }, i));
+                if c == 'ե' { "e" } else { "o" }
+            }
             'ի' if next.is_some_and(|c| is_vowel_letter(c) && c != 'ի')
                 && !(i + 2 == n && next == Some('ա'))
                 && !["երեն", "որեն", "ություն"].iter().any(|t| w.char_indices().nth(i + 1).is_some_and(|(b, _)| w[b..].starts_with(t))) =>

@@ -170,6 +170,8 @@ pub fn word(lw: &str) -> String {
         match (before, c, *p) {
             ('ය', 'ි', "") => s.push('i'),
             ('ව', 'ු', "") => s.push('u'),
+            // ඃ has no vowel of its own after a vowel sign (දුඃඛ)
+            (b, 'ඃ', _) if sign(b).is_some() => s.push('h'),
             (_, 'ෛ' | 'ෞ' | 'ඓ' | 'ඖ', _) => s.push_str(&p.replace('j', "i").replace('ʋ', "u")),
             _ => s.push_str(p),
         }
@@ -269,6 +271,7 @@ mod tests {
     fn rules() {
         for (w, e) in [
             ("කන", "kˈɐnə"),
+            ("දුඃඛ", "dˈuhkə"),
             ("කුරුල්ලා", "kˈurulːaː"),
             ("අප්පා", "ˈɐpːaː"),
             ("ඉස්සර", "ˈisːərə"),

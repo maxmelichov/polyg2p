@@ -52,3 +52,9 @@ benchmark files.
 ## 2026-12-23
 
 *ck* of names is `k` at the end of a word and before a consonant (*Blacks, Rock*); *Trockis* keeps `tsk`. An acronym with an ending is spelled out (*NSA-us*).
+
+## Numerals of rulers and centuries
+
+`Vilhelmas II` is antrasis, `II pasaulinis karas` antrasis, `III dalis` trečioji, `II skyrius` antras (`src/rulers.rs`). Sources: Roman numerals give the order and
+take no ending (III dalis is 3-ioji dalis), the municipal number memo at https://www.visaginas.lt/lt/doclib/maqe8mmljnesj7zxty1vh7qmpb53rxfz; lt.wikipedia.org "Antrasis
+pasaulinis karas". The definite form after a ruler's name follows that of the war; no source opened states it for names.

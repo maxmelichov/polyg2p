@@ -21,7 +21,8 @@ Thanamteun and Solnit have o and ɔ, which is followed here.
 * Inferred, no source word: `ွပ်` ɔp (as `ွမ်`), `ွုံ` ɯŋ (as `ုံ` oŋ), and `ည်`, which stands only in words in Burmese spelling (`ပြည်`), read as `ဉ်`.
 * `ဆွဥ်` hair and `စွဥ်း` straight have ɔn in Thanamteun, `နွမ်` smell əm: the spelling does not show it. `ွန်` and `ွင်` are left as wan, waŋ (no example in both
   lists; `မောက်အွန်` coconut in the Wiktionary beside mɔk ʔun in Thanamteun speaks for un).
-* The tone table is that of the southern dialect. Tones of syllables with a final stop, and `ꩻ` as the northern form of `ႋ`, are inferred.
+* The tone table is that of the southern dialect. Which signs write the two tones of syllables with a final stop, and `ꩻ` as the northern form of `ႋ`, are inferred; that there are two, high and low, in
+  both dialects is confirmed (S. Jitwiriyanont, Chulalongkorn thesis, abstract in Thai).
 * `-တ်ႋ` is read ʔ with the high tone after the proposal's numerals (လိတ်ႋ leʔ˧˥); 8 and 9 have the low tone there and are listed as words. Without `ႋ` a final
   တ် is t, as in Solnit's northern numerals. No source shows a southern final က် or ပ် with `ႋ`.
 * The three southern letters that are not in Unicode yet are not read. The spelling of the number words from 10 is ours. No zero, no word for

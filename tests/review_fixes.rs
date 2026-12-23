@@ -32,7 +32,7 @@ fn uzbek_apostrophes() {
 
 #[test]
 fn hausa_initial_apostrophe_y() {
-    assert_eq!(p("ha", "'yan"), "ʔjan");
+    assert_eq!(p("ha", "'yan"), "ʔjaŋ");
     assert_eq!(p("ha", "'yar"), "ʔjaɽ");
 }
 
@@ -193,7 +193,8 @@ fn bengali_final_vowel_ra_zwj_and_initial_kkha() {
     assert_eq!(p("bn", "ব্যাংক"), "bˈæŋk");
     assert_eq!(p("bn", "র\u{200d}্যাব"), "ɾˈæb");
     assert_eq!(p("bn", "ক্ষমা"), "kʰˈɔma");
-    assert_eq!(p("bn", "বক্ষ"), "bˈɔkkʰo");
+    // o before ক্ষ (docs/results/bn.md, 2026-12-23)
+    assert_eq!(p("bn", "বক্ষ"), "bˈokkʰo");
 }
 
 #[test]

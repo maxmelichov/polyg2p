@@ -71,6 +71,8 @@ v > v
 w > w
 x > ks
 y > j
+// French Wikipedia "Moré" (phonology after Nikièma): y is [ɲ] before a nasal vowel (yẽ, yĩnga)
+y > ɲ / _[ãẽĩõũ] | _(ɩ̃|ʋ̃)
 z > z
 bb > bː
 dd > dː

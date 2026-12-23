@@ -21,3 +21,6 @@ not change (dev 93.7% before and after). espeak-ng has no Zhuang voice.
 * `n g`, `n d`, `n y` inside a word can be cut in two ways (`denyingj`).
 * Numbers above twelve are read digit by digit: no source for the larger numerals was opened. No word for `%`, `+`, `=` or
   the decimal separator, which are not read.
+
+2026-12-23: 维基百科 壮语 (https://zh.wikipedia.org/zh-cn/壮语, table of loan tones) puts loans from Southwestern Mandarin into the classes 阴平 h, 阳平 z, 上声 j, 去声 without a letter
+(the first tone). This agrees with reading the unmarked syllables of loans with the first tone, as here, against the ˧˥ of the word list. No Chinese page on numerals above twelve was found.

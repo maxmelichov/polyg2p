@@ -6,10 +6,11 @@ Rules in `data/rules/mah.rules`: the new spelling (ļ m̧ ņ n̄ o̧, also ḷ �
 **Score.** WikiPron `mah_latn_narrow`, development part (747 words): 84.5%, 4.4% phone errors with `tools/collapse_mah.py`, 42.7% and 16.4% without. The
 folds are vowel length and the two mid heights, which the spelling does not show.
 
-Sources: Wikipedia "Marshallese language"; E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy).
+Sources: Wikipedia "Marshallese language"; number words and % after the Marshallese-English Dictionary (ling.lll.hawaii.edu/dicts/MOD).
 
 ## Known gaps
 
+* That dictionary gives a phonemic form for every headword, which decides vowel length and the two mid heights; it is not openly licensed.
 * Vowels that are long but written once are read short. No stress mark. The short vowels between consonants are not written.
 * The mission spelling does not separate l ļ, n ņ n̄, m m̧; those words get the light consonant.
 

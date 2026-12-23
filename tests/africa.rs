@@ -27,7 +27,7 @@ fn clock_with_the_ethiopic_word_space() {
 
 #[test]
 fn numbers() {
-    same(Lang::Rw, &[("9,000", "ibihumbi icyenda"), ("3.5", "gatatu n'ibice gatanu")]);
+    same(Lang::Rw, &[("9,000", "ibihumbi cyenda"), ("3.5", "gatatu n'ibice gatanu")]);
     same(Lang::Zu, &[("-5", "minus 5"), ("120 km/h", "amakhilomitha ngehora 120")]);
     same(Lang::Om, &[("-5", "minus 5")]);
 }

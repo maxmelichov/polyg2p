@@ -88,3 +88,16 @@ The nucleus share is taken over more phrases after the change (the joined ones n
 compare the same phrases. 
 
 The rules of step 4 for suffixes, 日本, 角形, 停まる and 何な (2026-12-23) on the odd lines of the JVS kana benchmark (1st, 3rd, ...: 1,500 sentences, the half looked at): CER 1.00% before, 0.91% after; with a model of readings (`ja-poly.g2p` in the format of `src/ja_reader.rs`) 0.86% before, 0.82% after. On the other 1,500, read once at the end: 0.82% before, **0.74%** after; with the model 0.69% and 0.68%.
+
+## Counters corrected (2026-12-23)
+
+Classes of Open JTalk that gave wrong forms, changed in `tools/ja_gen_tables.py` (`DROP`, `ADD`):
+
+| written | before | now | source |
+|---|---|---|---|
+| 3件, 1000件 | サンゲン センゲン | サンケン センケン | the readings さんけん of three example sentences (https://jisho.org/search/さんけん%20%23sentences, Jreibun); 三軒 stays サンゲン |
+| 1箱 | ヒトパコ | ヒトハコ | https://www.tkgje.jp (一箱: ひとはこ, ふたはこ, さんはこ) |
+| 1組 | イックミ | イチクミ | https://www.tkgje.jp (一組: the class いちくみ, a set ひとくみ; the set is not told apart) |
+| 8棟, 10棟 | ハッムネ ジュッムネ | ハチムネ ジュームネ | https://ja.wiktionary.org/wiki/棟 (むね); no geminate stands before ム |
+
+3羽 is サンワ or サンバ in the sources and was left. 一部屋 is read イチヘヤ (ヒトヘヤ expected); no source was opened.

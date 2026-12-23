@@ -23,7 +23,6 @@ espeak's symbols and stress; see the unit tests).
 
 ## Known gaps
 
-* No Russian-loan phonology (akanye, gemination loss, final reduced vowels): loans are read as written.
 * и is `ɪ` (the gold has no glide); the diphthong and the narrow vowel allophones are not written.
 * Stress rule is read off espeak's output on a sample, not from a source on Kazakh prosody.
 
@@ -47,9 +46,25 @@ espeak's notation was kept where the phonemic transcription of McCollum & Chen, 
 the glides of и у, voicing and place assimilation across suffixes, unstressed person endings, and the stress of Russian loans from the Russian
 dictionary of the data directory. The gold is small, narrow and mixed, with many Russian loans and names. `collapse_kk.py`
 folds more variants than before, so the WikiPron number of the older table is not comparable; with the new collapse the old engine scores
-66.2% / 52.0% (frequent words / all) and the new one 76.8% / 55.4% (espeak 76.0% / 53.1%).
+66.2% / 52.0% (frequent words / all) and the new one 76.8% / 55.4% (espeak 76.0% / 53.1%). Since 2026-12-23, with loans read as in Russian: 87.6% / 75.6%.
 
 ## Ordinals and square units (2026-12-23)
 
 `1000-шы`, `2-ші` are ordinals (мыңыншы, екінші), and so is a Roman numeral before ғасыр. `шаршы км` is read шаршы километр.
 Source: Unicode CLDR (`common/rbnf/kk.xml`, `common/main/kk.xml`).
+
+## 2026-12-23: Russian loans, abbreviations
+
+- A Russian loan is said as in Russian: `команда` kɑmˈɑndə, `коммунизм` kəmunˈizm (K. Küderinova, Baitursynuly Institute of Linguistics: "каманда", "камунизм" are the present norm;
+  tengrinews.kz/kazakhstan_news/kampiuter-emes-komputer-latyn-alipbiimen-birge-qazaqtyn-370875). Unstressed о а is `ɑ` at the start and before the stress, else `ə`; unstressed
+  е я is `ɪ`; a double consonant is one. A loan is known by its letters, its ending or the Russian dictionary of the data directory.
+- Unstressed: the plural person endings -амыз -ймыз -йсыз -сыңдар -сыздар, -дай after a stem of two syllables, and the request -шы (kk.wikipedia.org "Екпін").
+- Capitals without a vowel are read by their letters, the names in ы, but к г as кі гі: `ҚР` қы ры, `ЖШС` жы шы сы, `ҚҚС` қы қы сы; `БАҚ`, `СІМ` are words
+  (resmihat.kz, "Қысқартылған сөздерді қолдану"). It was `qɾ`.
+
+| WikiPron narrow + broad, dev (1,604 words) | words right |
+|---|---|
+| before | 63.5% |
+| after | 81.1% |
+
+The word list writes the same reduction, so it agrees with the source; most of the 19 words lost end in -тор, -ор.

@@ -138,6 +138,16 @@ last (ɛː|ɔː|aː|eː|iː|uː|yː)
 -1 øː / _#
 penult
 
+[final]
+// a stressed vowel before x in the last syllable but one is long (bixo, voxe): "a parma. Regole di lettura" (Le Mani, 1996), "di norma lunghe davanti a x"
+ˈa > ˈaː / _ʒ{V}#
+ˈe > ˈeː / _ʒ{V}#
+ˈi > ˈiː / _ʒ{V}#
+ˈu > ˈuː / _ʒ{V}#
+ˈy > ˈyː / _ʒ{V}#
+ˈø > ˈøː / _ʒ{V}#
+ˈɔ > ˈɔː / _ʒ{V}#
+
 [words]
 un yŋ
 unn-a ˈyŋa

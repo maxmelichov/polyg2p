@@ -10,4 +10,4 @@ French Wikipedia pairs the spellings: Kouadio = Kuajo, Adjoua = Ajua, m'tchouêh
 ## Known gaps
 
 * Tone is not written in common text; other older spellings are not covered.
-* No zero, decimal or `%` word.
+* No zero, decimal or `%` word. `akpingbingbin` 10⁹ is from French Wikipedia.

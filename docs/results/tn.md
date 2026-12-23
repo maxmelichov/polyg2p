@@ -30,3 +30,8 @@ vowel height ([ɪ ʊ] against our `ɛ ɔ`), tone, ejection, aspiration and the p
 
 * `e o` stand for three vowels each (`ɪ e ɛ`, `ʊ o ɔ`); one value is written, as in the dictionary.
 * English names inside a sentence are read with the letters of the language.
+
+## 2026-12-23: sources in the language itself
+
+In words of two syllables `e o` are closed before a last `i u` (`pedi`): SADiLaR African Language Grammar Portal, "Vowels". Not scored
+again: the word list was not at hand. `R50` is diranta, km² sekwere sa dikilometara (Department of Basic Education, mathematics glossary).

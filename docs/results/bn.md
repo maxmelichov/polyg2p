@@ -54,8 +54,8 @@ dental (`ɖ ʈ ɳ`), `æ/e`; it does NOT merge `ɔ` and `o`, so the vowel-harmon
 
 | set | word acc | PER |
 |---|---|---|
-| top 4 557 frequent gold words (wordfreq-weighted) | 86.8% | 4.7% |
-| all 6 520 gold words, uniform | 73.7% | 5.7% |
+| top 4 557 frequent gold words (wordfreq-weighted; 2026-12-23) | 86.7% | 4.7% |
+| all 6 520 gold words, uniform (2026-12-23) | 73.6% | 5.7% |
 | espeak-ng, frequent / all | 69.1% / 48.7% | 12.4% / 12.9% |
 
 The tagger does not train on this gold; the fallback rules and a few fixes were tuned on it.
@@ -85,3 +85,10 @@ Native-script digits are converted to ASCII digits before tokenizing, and the se
 ## 2026-12-23
 
 - `1971-এর`: a year with an ending is said in hundreds, as without one.
+- The first inherent vowel follows the school rules of Bangladesh and Tagore's essays "বাংলা উচ্চারণ": `o` before `ু ূ ৃ`, `ি`, a ya-phala, `ক্ষ`, `জ্ঞ`
+  (`পক্ষ pokkʰo`, `মধ্য moddʰo`), in the ra-phala stems (`শ্রম`) and in two-letter words before `ন ণ` (`বন`, `মন`); `ɔ` in the negative `অ-`, in the prefix `স-` and in loans.
+  `হ` before `ম ন ল` comes after it (`ব্রাহ্মণ bɾamhon`, `চিহ্ন ʧinho`), `ঃ` doubles the next consonant (`অতঃপর ɔtoppɔɾ`), `ক্ব` is `kk`, `বিদ্ব-` is `biddo-` with `dd`.
+  Sources, all in Bengali, read 2026-12-23: rabindra-rachanabali.nltr.org/print/6712 and /6690; the textbook chapter on sattacademy.com; a list of 50 words
+  at prothomalo.com/education/examination/8cw17zb2to.
+  654 of the 60 000 most frequent words change. Wiktionary, development part: Dhaka 61.9% -> 61.9%, phone errors 8.7% both; Rarh 64.0% -> 64.0%, 8.2% both. The Dhaka list has `mɔddʰo`
+  for `মধ্য`, against these sources, which are followed. The word lists of the 2026-12-22 table were not run again.

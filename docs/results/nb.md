@@ -54,3 +54,7 @@ There is no "before": the language is new. Without the files the letter rules re
 ## More readings (2026-12-23)
 
 - `New York`, `New Zealand` begin with `njˈʉː` (Store norske leksikon, New York).
+
+## Numerals of rulers and centuries
+
+`Harald V` and `Harald 5.` are den femte, `XX århundre` tjuende (`src/rulers.rs`). Source: https://snl.no/regentnummer.

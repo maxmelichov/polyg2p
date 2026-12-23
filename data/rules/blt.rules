@@ -4,6 +4,10 @@
 // tones and ʔ for a final k follow the transcriptions of Wiktionary, which name Gedney's description (in Hudak 2008) as their source.
 // Tones: low letters ˨, with the first mark ˦˥, with the second ˨˩; high letters ˥, ˦, ˧˩. Stopped syllables ˦˥ (low), ˦ (high).
 // Vowels are long at the end of a syllable; before a final only aː is.
+// Numbers: 1 to 9 and 100 in the Vietnamese Wiktionary (Tiếng Thái Đen); 1, 10, 20, 100 (with 1 behind it) to a million in "Bài 15 - Phép đếm",
+// tailingo.lichsuvanhoathai.com/skills-15.html (copy of 2024 in web.archive.org), which writes 1998 as thousand … nine … nine …, so the multiplier stands
+// first. No zero was found. The 1 of 11 and 21 is inferred: vi.wikipedia.org/wiki/Tiếng_Thái_Đen says that the numbers are in the main those of
+// Northeastern and Central Thai, which have et there.
 name = Tai Dam
 alias = tai-dam black-tai tai-viet
 script = Tavt
@@ -159,3 +163,31 @@ W > ʷ
 
 [stress]
 none
+
+[num]
+%main
+1: ꪙꪳ꪿ꪉ
+2: ꪎꪮꪉ
+3: ꪎꪱꪣ
+4: ꪎꪲ꪿
+5: ꪬ꫁ꪱ
+6: ꪶꪬꪀ
+7: ꪹꪊꪸꪒ
+8: ꪵꪜꪒ
+9: ꪹꪀ꫁ꪱ
+10: ꪎꪲꪚ[ >%%unit>]
+20: ꪏꪱꪫ[ >%%unit>]
+30: << ꪎꪲꪚ[ >%%unit>]
+100: ꪭ꫁ꪮꪥ ꪙꪳ꪿ꪉ[ >>]
+200: << ꪭ꫁ꪮꪥ[ >>]
+1000: ꪝꪽ ꪙꪳ꪿ꪉ[ >>]
+2000: << ꪝꪽ[ >>]
+10000: ꪢꪳ꪿ꪙ ꪙꪳ꪿ꪉ[ >>]
+20000: << ꪢꪳ꪿ꪙ[ >>]
+100000: ꪵꪎꪙ ꪙꪳ꪿ꪉ[ >>]
+200000: << ꪵꪎꪙ[ >>]
+1000000: ꪩ꫁ꪱꪙ ꪙꪳ꪿ꪉ[ >>]
+2000000: << ꪩ꫁ꪱꪙ[ >>]
+%%unit
+1: ꪹꪮꪸꪒ
+2: =%main=

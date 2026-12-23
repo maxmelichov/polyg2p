@@ -113,3 +113,8 @@ rules can reach.
 ## More readings (2026-12-23)
 
 - `20e`, `21e`, `3e`: the short ordinal ending is read for every number, twintigste, eenentwintigste, derde (Nederlandse Taalunie, quoted in nl.wikipedia.org Rangtelwoord: `1e, 2e, 19e, 20e, 69e`). `XXe eeuw` is `20e eeuw`.
+
+## Numerals of rulers and centuries
+
+`Willem II` is de tweede, `Lodewijk XIV` de veertiende; one letter with a period before a capital is an initial (`Karel V. Jansen`) (`src/rulers.rs`). Source:
+https://nl.wikipedia.org/wiki/Romeinse_cijfers.

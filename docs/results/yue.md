@@ -40,3 +40,5 @@ the same letters (1 3 6). espeak-ng's `yue` writes Jyutping letters with digits 
 * Changed tones outside the word list (條 tiu2, 位 wai2, 園 jyun2 as nouns), literary against spoken readings of single characters
   (行 hang4 / haang4, 重 cung5 / zung6), sentence particles whose tone carries the mood.
 * ToJyutping is better on the benchmark's spoken part (the table); not analysed further.
+* 2026-12-23: the examples of changed tones in 维基百科 香港粤语 (https://zh.wikipedia.org/zh-cn/香港粤语, section 变调: 樓 in 上樓, 錢 in 還錢, 會 in 開會, 鹿 in 長頸鹿, 璃 in 玻璃 ...):
+  34 of 37 have the changed tone here. The others are 陳伯 and 何伯 (the surname before 伯 rises) and 填鴨 (aap2 there, aap3 here); not changed, the dictionary is built from other lists.

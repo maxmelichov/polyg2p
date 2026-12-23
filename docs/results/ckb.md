@@ -24,3 +24,17 @@ The WikiPron gold mixes narrow and broad transcribers (`ɾ`/`r`, vowel qualities
 is the better test. espeak-ng has no Sorani voice.
 
 Known gaps: the short vowel in long clusters across a stem and its endings (نووسنەوە), stress is by rule and unmeasured.
+
+## 2026-12-23: a second word list for the unwritten i
+
+The Wergor word list (github.com/sinaahmadi/wergor, MIT) has the same Sorani text in Arabic letters and in Latin ones, which write the bizroke as `i`. Of its
+Arabic word forms 3,974 have a Latin form with the same other letters. They showed three gaps, now rules: -stan after a consonant (`کوردستان` kʊɾdəstˈaːn), the
+plural -n before the ending -awa (`دەخوێننەوە` daxweːnənawˈa), and a root with b f x and r after a prefix of the verb (`دەفرۆشێ` dafəɾoːʃˈeː).
+
+| set | before | after |
+|---|---|---|
+| Wergor, vowels of the word right (forms / running words) | 95.0% / 97.5% | 95.8% / 98.5% |
+| WikiPron dev, with the fold | 82.9% | 83.2% |
+| WikiPron dev, notation only | 67.3% | 67.4% |
+
+Left: a root cluster after a preverb (`دەرخستم` derxistim, `داخرا` daxira) and the passive of `گوتن` (`گوترا` gutra), where the rules say the opposite.

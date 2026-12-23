@@ -2,7 +2,10 @@
 // Sources: Wikipedia "Cassidy/JLU orthography" (letter table) and "Jamaican Patois"; APiCS Online, survey chapter "Jamaican" by
 // Farquharson (vowels ɪ ɛ a o ʊ iː aː uː ɪɛ aɪ oʊ ʊo, nasal vowels written -hn, ɹ); number words: English Wiktionary (Jamaican
 // Creole cardinal numbers), Wikivoyage "Jamaican Patois phrasebook" (how they are joined).
-// Stress: the sources say only that it depends on syllable weight, so none is written. Initial b d g are often implosive; not written.
+// The letters again in the handout "Spelling Jamaican the Jamaican way" of the Jamaican Language Unit (2001, mona.uwi.edu/dllp).
+// Stress: S. Gooden, "The Phonology and Phonetics of Jamaican Creole Reduplication" (Ohio State, 2003), chapter 5.2: the first heavy syllable
+// (long vowel, diphthong or closed: agaam, baabi, nigl.ekful), else the last but one (suˈmadi). Words marked otherwise in the lexicon (5 to 8 %:
+// uman, wikid), and the secondary stress two syllables away, are not written. Initial b d g are often implosive; not written.
 name = Jamaican Creole
 alias = patwa patois en-jm-patwa
 script = Latn
@@ -16,6 +19,11 @@ C = b c d f g h j k l m n p q r s t v w x y z
 VP = a aː ɛ i iː ɪ o u uː ʊ e ã ɛ̃ ĩ õ ʊ̃ ãː ɛ̃ː ĩː ũː õː ʌ ɔ
 O = p b t d k ɡ f v s z ʃ ʒ t͡ʃ d͡ʒ
 L = l n m
+SV = a ɛ i ɪ o u ʊ e ã ɛ̃ ĩ õ ʊ̃ ʌ ɔ
+LV = iː aː uː ãː ɛ̃ː ĩː ũː õː
+SN = m n ŋ l ɹ ɲ
+AC = p b t d k ɡ f v s z ʃ ʒ t͡ʃ d͡ʒ h m n ŋ l ɹ ɲ j w
+OC = p b t d k ɡ f v s z ʃ ʒ t͡ʃ d͡ʒ h m n
 
 [pre]
 [’ʼ] > '
@@ -35,7 +43,7 @@ o > o
 oo > uː
 ou > o ʊ̯
 ow > o ʊ̯ / _~{V}
-oy > a ɪ̯
+oy > a ɪ̯ / _~{V}
 u > ʊ
 uu > uː
 uo > ʊ̯ o
@@ -109,9 +117,18 @@ zh > ʒ
 // a word-final l m n after a consonant is a syllable (aptl, sopm, lisn)
 {L} > {L}̩ / {O}_# | {O}_{O}#
 l > l̩ / ŋɡ_#
+// a full stop marks a heavy syllable; it is taken away again below
+0 > . / {LV}_ | (ɪ̯|ʊ̯){SV}_ | {SV}(ɪ̯|ʊ̯)_ | {SV}_{AC}+# | {SV}_{SN}{AC} | {SV}_{O}{OC}
 
 [stress]
-none
+first / _(ɪ̯|ʊ̯)?.
+penult
+
+[final]
+. > 0
+
+[clitics]
+di a ina an fi mi yu im shi wi unu dem ar tu we se ef bot
 
 [num]
 0: zeero

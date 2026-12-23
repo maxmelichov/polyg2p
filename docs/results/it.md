@@ -52,3 +52,4 @@ only before a consonant, *UE* and *IA* (`L'FBI`, `L'UE`), since `L'ALTRO`, `D'UN
 ## 2026-12-23
 
 - Ordinals above ten: `il 50º` cinquantesimo, `il 1.000º` millesimo (Unicode CLDR, number spelling); without an article, a counted noun or a name (`un angolo di 90º`) the sign is that of degrees. `l'1,5%`, `l'8,25%`: the article joins the whole number, the decimals follow.
+* OMS, ONG are spelled; INPS, CISL, ASL, FIAT, INAIL are words, CGIL `ʧˌiʤˌiˈɛlle`. Source: Olivetti, dizionario-italiano.it (entries OMS, ONG, INPS ...).

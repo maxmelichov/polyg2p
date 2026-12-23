@@ -125,6 +125,8 @@ pub fn abbrev(lang: Lang, key: &str) -> Option<&'static str> {
             // the list of the Afrikaans Wikipedia, "Afkorting"
             ("a.s", "aanstaande"), ("jl", "jongslede"), ("e.a", "en ander"), ("e.d", "en dergelike"), ("e.d.m", "en dergelike meer"),
             ("afd", "afdeling"), ("afb", "afbeelding"), ("fig", "figuur"),
+            // the Afrikaans Wiktionary; genl.: Wikipedia, as above
+            ("n.v.t", "nie van toepassing"), ("vm", "voormiddag"), ("nm", "namiddag"), ("genl", "generaal"),
         ],
         // the Luxembourgish Wikipedia, "Ofkierzung"
         Lang::Lb => &[
@@ -277,7 +279,7 @@ pub fn is_title(lang: Lang, key: &str) -> bool {
         Lang::Bg | Lang::Mk => matches!(key, "ул" | "бул" | "гр" | "проф" | "доц" | "акад" | "инж" | "св"),
         Lang::Hr | Lang::Sr | Lang::Bs => matches!(crate::dates::latin(key).as_str(), "dr" | "prof" | "mr" | "gosp" | "sv" | "ul" | "ing" | "inž"),
         Lang::Lt => matches!(key, "dr" | "prof" | "doc" | "šv" | "kun"),
-        Lang::Af => matches!(key, "dr" | "mnr" | "mev"),
+        Lang::Af => matches!(key, "dr" | "mnr" | "mev" | "genl"),
         _ => key == "dr",
     }
 }
@@ -1348,7 +1350,7 @@ pub(crate) fn tr_ordinal(n: u32) -> Option<String> {
     }
 }
 
-fn nl_ordinal(n: u32) -> Option<String> {
+pub(crate) fn nl_ordinal(n: u32) -> Option<String> {
     let c = |n: u32| crate::num::cardinal(n as u128, Lang::Nl).join("").replace('+', "");
     Some(match n {
         1 => "eerste".into(),
@@ -2462,6 +2464,7 @@ fn bare_abbrev(lang: Lang, tok: &str) -> Option<&'static str> {
         ],
         Lang::Uk => &[("д-р", "доктор"), ("р-н", "район"), ("б-р", "бульвар"), ("пр-т", "проспект"), ("ін-т", "інститут"), ("ун-т", "університет")],
         Lang::Be => &[("д-р", "доктар"), ("р-н", "раён"), ("ін-т", "інстытут"), ("ун-т", "універсітэт")],
+        Lang::Mn => &[("д-р", "доктор"), ("н-р", "нөхөр")],
         // written with a period (`abbrev`), without one, and in Bengali with a visarga
         Lang::Hi | Lang::Mr => &[("डॉ", "डॉक्टर")],
         Lang::Bn => &[("ডঃ", "ডক্টর"), ("ডাঃ", "ডাক্তার")],
@@ -2493,7 +2496,7 @@ fn bare_pass(text: &str, lang: Lang) -> Option<String> {
     if !text.contains(title) {
         return None;
     }
-    let hyphens = matches!(lang, Lang::Ru | Lang::Uk | Lang::Be);
+    let hyphens = matches!(lang, Lang::Ru | Lang::Uk | Lang::Be | Lang::Mn);
     let indic = matches!(lang, Lang::Hi | Lang::Mr | Lang::Bn);
     if !hyphens && !indic && !matches!(lang, Lang::Da | Lang::Sv | Lang::Cs | Lang::Sk | Lang::Ro | Lang::Hu | Lang::Et | Lang::Vi) || hyphens && !text.contains('-') {
         return None;
@@ -2545,6 +2548,26 @@ fn bare_pass(text: &str, lang: Lang) -> Option<String> {
     changed.then_some(out)
 }
 
+/// af `500 nm`: nanometer after a number that is no hour (8 nm., 8:30 nm. is namiddag); any white space between them.
+fn af_nanometres(text: &str) -> String {
+    let mut out = String::with_capacity(text.len() + 16);
+    let mut long = false;
+    for piece in text.split_inclusive(char::is_whitespace) {
+        let w = piece.trim_end();
+        if let Some(r) = w.strip_prefix("nm").filter(|r| long && !r.starts_with(char::is_alphanumeric)) {
+            out.push_str("nanometer");
+            out.push_str(r);
+            out.push_str(&piece[w.len()..]);
+        } else {
+            out.push_str(piece);
+        }
+        if !w.is_empty() {
+            long = w.replace(',', ".").parse::<f64>().is_ok_and(|n| n > 12.0 || n.fract() != 0.0);
+        }
+    }
+    out
+}
+
 /// The text pass: `None` when nothing changed.
 pub fn prenormalize(text: &str, lang: Lang) -> Option<String> {
     if lang == Lang::Ko {
@@ -2553,11 +2576,16 @@ pub fn prenormalize(text: &str, lang: Lang) -> Option<String> {
     // Roman numerals of rulers and world wars (Slavic languages, Hungarian)
     let others = crate::dates::and_others(text, lang);
     let ruled = crate::regnal::pass(others.as_deref().unwrap_or(text), lang).or(others);
+    let ruled = crate::rulers::pass(ruled.as_deref().unwrap_or(text), lang).or(ruled);
     let text = ruled.as_deref().unwrap_or(text);
     let mut cur: Option<String> = match lang {
         Lang::Id | Lang::Ms => crate::id::prenormalize(text, lang == Lang::Ms),
         Lang::Tl => crate::tl::prenormalize(text),
         Lang::De => crate::de_text::digit_strings(text),
+        Lang::Af if text.contains("nm") => {
+            let t = af_nanometres(text);
+            crate::dates::spell(&t, lang).or(Some(t))
+        }
         _ => crate::dates::spell(text, lang),
     };
     if abbrev_pass_lang(lang) {

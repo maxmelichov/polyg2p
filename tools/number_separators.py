@@ -26,7 +26,7 @@ INVENTED = {"io": "eo", "nov": "eo", "vo": "eo", "lfn": "eo", "jbo": "en", "tlh"
 # languages CLDR has under another code
 LOCALE = {"prs": "fa_AF"}
 # languages for which likelySubtags.xml has no country
-REGION = {"bxk": "KE", "hea": "CN", "emk": "GN", "jii": "SO", "nmy": "CN", "sjs": "MA", "zyb": "CN", "rmy": "RO", "pbu": "AF"}
+REGION = {"bxk": "KE", "hea": "CN", "emk": "GN", "jii": "SO", "nmy": "CN", "sjs": "MA", "zyb": "CN", "rmy": "RO", "pbu": "AF", "mvi": "JP", "rys": "JP", "xug": "JP", "yoi": "JP", "ryu": "JP", "ain": "JP", "wuu": "CN"}
 # the language most text of a country is written in, for the countries the rule files need
 COUNTRY = {
     "RU": "ru", "UA": "uk", "GE": "ka", "AZ": "az", "MD": "ro_MD", "RO": "ro", "RS": "sr", "PL": "pl", "LV": "lv", "LT": "lt", "HR": "hr",
@@ -42,7 +42,7 @@ COUNTRY = {
     "JE": "en_JE", "AT": "de_AT", "CH": "de_CH", "XK": "sq_XK", "GR": "el", "EE": "et", "KG": "ky", "KR": "ko", "PK": "en_PK", "TH": "th", "VN": "vi",
     "BN": "ms_BN", "AU": "en_AU", "PG": "en_PG", "SB": "en_SB", "VU": "en_VU", "MH": "en_MH", "LC": "en_LC", "JM": "en_JM", "GF": "fr_GF", "GP": "fr_GP", "SR": "nl_SR",
     "BZ": "en_BZ", "WF": "fr_WF", "LA": "lo", "GA": "fr_GA", "RE": "fr_RE", "AF": "ps",
-    "PY": "es_PY", "AR": "es_AR",
+    "PY": "es_PY", "AR": "es_AR", "JP": "ja",
     "PW": "en_PW", "CK": "en_CK", "TK": "en_TK", "TV": "en_TV", "WS": "en_WS", "TO": "en_TO", "PF": "fr_PF",
 }
 SPACE = {"٫": "momayyez", "٬": "Arabic comma", "\xa0": "space", " ": "space", "'": "apostrophe", "’": "apostrophe", ".": "point", ",": "comma"}

@@ -1,10 +1,9 @@
 // Innu (Innu-aimun, Montagnais; Quebec, Labrador) in the common spelling of 1989/1997: tsh = [t͡ʃ], ss = [s], s and sh = [ʃ], final raised u
 // (kᵘ, mᵘ) = rounding; macron or circumflex for the long vowels, which general writing leaves out.
-// Sources: Wikipedia "Innu language" (letters with IPA, voicing, vowels); French Wikipedia "Innu-aimun" (alphabet); innu-aimun.ca, "Guide to
-// Common Pronunciations" (Sheshatshiu: ai = [ei], a and i rounded before kᵘ mᵘ, final ku mu) and "Letters and Sounds: Vowels".
+// Sources: Wikipedia "Innu language" (letters with IPA, voicing, vowels; kᵘ also written ku); French Wikipedia "Innu-aimun" (alphabet).
 // a i u without a mark are read short, [ə ɪ ʊ], as a text without marks does not tell; e is always long. p t k tsh kᵘ are voiced between vowels.
 // Not written: loss of short vowels, sh as [h], nasal vowels before nish, l for n in the southern dialects. No source states the stress.
-// Numbers: innu-aimun.ca, Lesson 3 (one to ten) and Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Montagnais" (11 to
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Montagnais" (1 to
 // 2000, in IPA, spelled here with the letters above); 300 to 900 and 3000 on follow the pattern of 200 and 2000.
 name = Innu
 alias = innu-aimun montagnais ilnu
@@ -25,9 +24,8 @@ N = ə a e ɪ i ʊ o
 ē > e
 ê > e
 [ʼʻꞌ] > 0
-// a short a or i is rounded before a final kᵘ, mᵘ; a final ku is the same as kᵘ
+// a final ku is the same as kᵘ
 ku > kᵘ / _#
-[ai] > u / ~{V}_[km]ᵘ# | #_[km]ᵘ#
 
 [map]
 a > ə
@@ -37,7 +35,6 @@ i > ɪ
 î > i
 u > ʊ
 û > o
-ai > e j
 au > ə w / _~{V}
 âu > a w / _~{V}
 eu > e w / _~{V}
@@ -83,6 +80,11 @@ z > z
 
 [stress]
 none
+
+[words]
+// six and seven end in s in Chan's list
+kutuâsht kʊtwas
+nîshuâsht niʃwas
 
 [num]
 %card

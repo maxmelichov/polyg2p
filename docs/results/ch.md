@@ -3,6 +3,8 @@
 Rules in `data/rules/ch.rules`, Guam and Northern Marianas spellings. `a` is æ, `å` ɑ, `ch` t͡s, `y` d͡z, `gu`/`ku` before a vowel ɡʷ/kʷ, the
 apostrophe ʔ. Stress on the penult unless an accent is written. Numbers are the Spanish-based ones in daily use.
 
+The accented letters of the Guam spelling (`ǻ` too) carry the stress: *Utugrafihan CHamoru Guåhan*, 3rd edition 2026.
+
 Sources: Wikipedia "Chamorro language"; Omniglot, numbers in Chamorro.
 
 ## Scores

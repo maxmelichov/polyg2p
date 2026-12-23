@@ -3,7 +3,9 @@
 Rules in `data/rules/bcl.rules`, the Naga standard (h is kept; Legazpi drops it). Glottal stop before a first vowel, between vowels and
 for a hyphen before a vowel; `ly` is `ʎ`, `ts` `tʃ`, `dy` `dʒ` in loans. Native numbers with the linkers `-ng`, `na` and `may`.
 
-Sources: Wikipedia "Central Bikol"; omniglot.com numbers page (after Mintz 2004).
+Eleven frequent words follow the accents of the KWF guide (`bako` bakˈoʔ, `kundi`, `tano`, `ama`, `ina`, `luha`).
+
+Sources: KWF, "Giya sa Ortograpiyang Bikol" (2012, https://kwfwikaatkultura.ph/wp-content/uploads/2025/07/Bikol.pdf); Wikipedia "Central Bikol"; omniglot.com numbers page (after Mintz 2004).
 
 ## Scores
 
@@ -12,7 +14,7 @@ Sources: Wikipedia "Central Bikol"; omniglot.com numbers page (after Mintz 2004)
 
 | gold | split (words) | system | broad | lang |
 |---|---|---|---|---|
-| bcl_latn_broad | dev (3862) | polyg2p | 83.9% / 2.6% | 95.8% / 0.7% |
+| bcl_latn_broad | dev (3862), 2026-12-23 | polyg2p | 84.2% / 2.6% | 95.9% / 0.7% |
 | bcl_latn_broad | test (931) | polyg2p | 84.1% / 2.6% | 96.0% / 0.7% |
 
 ## Known gaps

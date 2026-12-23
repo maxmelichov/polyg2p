@@ -3,8 +3,8 @@
 Rule file `data/rules/dz.rules`: the spelling is parsed as in `bo.rules`, with the contracted endings of Dzongkha (བོདཔ,
 སེརཔོ, ཉིམ, ཐོཝ) and its own values; registers ˥ and ˩ after the syllable. Status: indicative (small gold).
 
-Numbers: Wikipedia "Dzongkha numerals" and the Wiktionary number module (བཅུ་ཐམ 10, གཅིག་བརྒྱ 100, གཅིག་ཁྲི 10⁴, གཅིག་འབུམ 10⁵); the linking
-words of 21 to 99 are those of bo.rules.
+Numbers: Wikipedia "Dzongkha numerals" and the Wiktionary number module (བཅུ་ཐམ 10, གཅིག་བརྒྱ 100, གཅིག་ཁྲི 10⁴, གཅིག་འབུམ 10⁵). 31 to 99
+are said without the ten, སོ་གཅིག 31, ཞེ་གཅིག 41, གོ་དགུ 99 ("Dzongkha textbook 3", lesson 51, https://tufs.repo.nii.ac.jp/record/53629; 2026-12-23).
 
 ## Accuracy (WikiPron `dzo_tibt_broad.tsv`)
 
@@ -17,8 +17,6 @@ words of 21 to 99 are those of bo.rules.
 
 ## Known gaps
 
-* The linking words of 21 to 99 and the order from 10 000 on need a native check.
 * A final ŋ or k that is lost in speech is written out, except in དང ཡང ནང; the gold has both.
 * The gold sets the register of a second syllable freely; here it follows the spelling.
-* The linking words of 21 to 99 and the order from 10 000 on are taken over from Tibetan and need a native check. No
-  symbols, no decimal word.
+* The order from 10 000 on needs a native check. No symbols, no decimal word.

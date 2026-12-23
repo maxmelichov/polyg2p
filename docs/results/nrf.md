@@ -14,3 +14,8 @@ Sources: Wikipedia "Jèrriais" and (fr) "Jersiais"; Office du Jèrriais, numbers
 * `en` is read `ɑ̃` against the vowel table of Wikipedia, which gives `ɛ̃` without a source. au and stress have no source either.
 
 **Test.** Words with sha256 % 5 = 0 were kept apart and scored once (2026-12-22): **25.0%** of 24 words, 25.5% phone errors (without the folds of `tools/collapse_nrf.py`: 25.0%).
+
+## 2026-12-23
+
+* *l'y*, final *-on* `ũ`, *x* `ks`, and the number forms (*souaixante, dgiêx-sé, siêx chents, dgiêx mille*). Sources: Société Jersiaise, "Prononciation" (in Jèrriais);
+  Office du Jèrriais, page on the numbers (jerriais.org.je/?p=3704).

@@ -44,3 +44,9 @@ from the third on, never on the last (3 syllables: 1st only, 4: 1st and 3rd, 5: 
 * 18 is თვრამეტი (it was read რვამეტი).
 
 Sources: the numerals page of the grammar at peacebridge.ge; Unicode CLDR `common/rbnf/ka.xml`.
+
+## 2026-12-23: postpositions and particles after digits
+
+T. Burchuladze, norms for numerals with postpositions and particles, Institute of Linguistics, Tbilisi (ice.tsu.ge/wp-content/uploads/2020/02/Burchuladze_T_Normebi-2_2019.pdf):
+`25-ისათვის` ოცდახუთისათვის, `38-ისკენ`, `9-სავით` ცხრასავით, `2-მაც` ორმაც, `2-ღა` ორიღა, `3-ვემ` სამივემ, `2-ოდე` ორიოდე; the ordinals `25-ეში` ოცდამეხუთეში, `43-ესთან`,
+`მე-100-ისათვის` მეასისათვის, `XXV-ში` ოცდამეხუთეში. The ending was read as a word of its own before.

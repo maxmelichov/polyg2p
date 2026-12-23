@@ -63,3 +63,20 @@ fn slovene_one_letter_prepositions_open_a_sentence_as_words() {
     // elsewhere a lone capital is the letter
     assert!(g.phonemize("vitamin D", l("sl")).trim_end_matches('.').ends_with("dˈɛ"), "{}", g.phonemize("vitamin D", l("sl")));
 }
+
+#[test]
+fn romance_acronyms() {
+    let g = G2p::new(None);
+    let same = |code: &str, list: &[(&str, &str)]| {
+        for (w, p) in list {
+            assert_eq!(g.phonemize(w, l(code)), *p, "{code} {w}");
+        }
+    };
+    // Olivetti, dizionario-italiano.it
+    same("it", &[("OMS", "ˌɔˌɛmmeˈɛsse"), ("ONG", "ˌɔˌɛnneʤˈi"), ("INPS", "ˈinps"), ("CGIL", "ʧˌiʤˌiˈɛlle"), ("FIAT", "fˈiat")]);
+    // ésAdir
+    same("ca", &[("ONG", "ˌoˌenəʒˈe"), ("OMS", "ˈɔms")]);
+    // DOOM 3: consonants are fe, le, me, ne, re, se inside an acronym
+    same("ro", &[("FMI", "fˌemˌeˈi"), ("SMS", "sˌemˌesˈe"), ("ONG", "ˌoˌenʤˈe"), ("PC", "pˌisˈi"), ("CV", "sˌivˈi"), ("F", "ˈef")]);
+    assert!(g.phonemize("CFR-ul", l("ro")).starts_with("ʧˌefˌerˈe"), "{}", g.phonemize("CFR-ul", l("ro")));
+}

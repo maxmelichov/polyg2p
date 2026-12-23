@@ -18,3 +18,7 @@ personal enclitics, the verb endings and the copula stay unstressed, `ме-` and
 
 Known gaps: Russian loans keep `ɔ` where many speakers have the Russian reduced `a` (компютер, ресторан); Russian loan
 stress is known only for a few endings; `-ат` "your" is read as the noun ending; acronyms are read as words.
+
+## 2026-12-23
+
+`оё`, `атто`, `оло` have first-syllable stress, like `аммо`, `вале`, `зеро` before (*Таджикский язык без репетитора*, "Ударение").

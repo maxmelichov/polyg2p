@@ -1,7 +1,9 @@
 // Tahitian (reo Tahiti), in the spelling of the Tahitian Academy (tārava and ʼeta).
 // Sources: Wikipedia "Tahitian language" (sounds and their variants, stress); omniglot.com, numbers in Tahitian.
-// f and v are bilabial after o and u, h is ʃ between i and o, u. Stress: a long last syllable, else a long third-last before
-// a light one, else the penult; a last vowel that repeats the one before a glottal stop does not count (ariʼi, tiaʼa).
+// Stress: Direction de la culture et du patrimoine, Polynésie française, "L'accent" (service-public.pf/dcp, in French, after T. Raʼapoto, Te
+// ʼarataʼi i te taiʼoraʼa, 1990): the last long vowel or diphthong (tāpōnē, ʼāpī, paraoa, teitei, fārerei, rūʼau), else the last but one
+// (metua); the ending -raʼa does not move it (pureraʼa). Wikipedia: a last vowel that repeats the one before a glottal stop does not count
+// (ariʼi, tiaʼa). f and v are bilabial after o and u, h is ʃ between i and o, u.
 name = Tahitian
 alias = tah ty-pf tahitian
 script = Latn
@@ -17,6 +19,8 @@ L = aː eː iː oː uː
 S = i̯ u̯ e̯ o̯
 N = a e i o u aː eː iː oː uː
 K = h k m n p r t v f ɸ β ʃ ʔ i̯ u̯ e̯ o̯
+// what may follow the last heavy syllable
+Z = a e i o u h k m n p r t v f ɸ β ʃ ʔ
 
 [map]
 a > a
@@ -78,10 +82,10 @@ z > t
 - > 0
 
 [stress]
-final {L}
-final / _{S}#
+last {L} / _{S}?{Z}*#
+last / _{S}
+-4 / _{K}*{N}{K}*raʔa#
 antepenult / _{K}*aʔa# | _{K}*eʔe# | _{K}*iʔi# | _{K}*oʔo# | _{K}*uʔu#
-antepenult {L} / _{K}?{N}{K}?{N}#
 penult
 
 [clitics]

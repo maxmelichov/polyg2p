@@ -1,7 +1,8 @@
 // Navajo (Diné bizaad) in the standard alphabet. An acute accent is high tone, an ogonek a nasal vowel, a doubled letter
 // a long vowel. Tones are Chao letters at the end of the syllable: high ˥, low ˩, falling ˥˩ (áa), rising ˩˥ (aá).
 // b d g j dz dl are voiceless unaspirated, t k ch ts tł aspirated. s, z, sh, zh before h and gh stay two sounds.
-// Letter values written from general knowledge, no source opened; checked against the dev part of nav_latn_broad.
+// Letter values: Spanish Wikipedia "Idioma navajo", section Escritura (letter table with IPA, tones), and Wikipedia "Navajo phonology"
+// (tone of n); checked against the dev part of nav_latn_broad. h is written h everywhere; both sources have x at the start of a word.
 // Numbers: languagesandnumbers.com (naadįįłaʼ 21, tádiin dóó baʼąą łaʼ 31, neeznádiin, mííl), checked against the
 // Wiktionary number module and Wikipedia "Navajo grammar", section Numerals.
 name = Navajo

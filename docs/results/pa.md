@@ -6,7 +6,7 @@ Rules only (`src/pa.rs` on `src/indic.rs`). Notation is espeak-ng's.
 
 * Tone is written with Chao letters (`˥ ˩`, ids 233-237 of the model vocabulary; checked against
   `CHAR_TO_ID`, and `fold.rs` leaves them alone). `ਘ ਝ ਢ ਧ ਭ` are voiceless unaspirated word-initially with
-  LOW `˩` on the next vowel (`ਘਾਤ kaː˩t`); medially they are plain voiced with HIGH `˥` on the vowel before
+  LOW `˩` on the next vowel (`ਘਾਤ kaː˩t`); medially they are plain voiced with HIGH `˥` on the vowel before (LOW on the stressed vowel if that comes after them, see below)
   (`ਸੋਧਣਾ soː˥dɳaː`); a medial / final `ਹ` and `੍ਹ` is silent with HIGH `˥` on the vowel before
   (`ਇਹ ɪ˥`, `ਕਾਹਵਾ kaː˥ʋaː`); an initial `ਹ` stays `ɦ`, no tone.
 * Notation: one contour, written right after the tone-bearing vowel. In the 263 tone-marked gold words the
@@ -19,6 +19,21 @@ Rules only (`src/pa.rs` on `src/indic.rs`). Notation is espeak-ng's.
   nasalise the vowel elsewhere; `ਁ` nasalises.
 * Schwa: final dropped, medial dropped left to right in VC_CV (never in the first syllable, never straight
   after a dropped one). Nukta letters `ਸ਼ ਖ਼ ਗ਼ ਜ਼ ਫ਼ ਲ਼ ੜ` = `ʃ x ɣ z f ɭ ɽ`. Stress on the first syllable.
+
+## 2026-12-23: the tone sits on the stressed syllable
+
+A voiced aspirate (or `੍ਹ`) before the stressed vowel leaves a low tone on that vowel, one after it a high tone on the vowel before: `ਸੁਧਾਰ sʊdˈaː˩ɾ`, `ਸੰਭਾਲ਼ səmbˈaː˩ɭ`,
+`ਭੁਗਤਾਨ pʊɡtˈaː˩n`, but `ਸਾਧੂ sˈaː˥duː`, `ਲਾਭ lˈaː˥b`. Source, in Punjabi: M. R. Bhardwaj and N. Singh, "ਪੰਜਾਬੀ ਬੋਲੀ ਦੇ ਕੁਦਰਤੀ ਸੁਰ ਤਾਲ" (punjabi-kavita.com, page 12).
+The place of the stress is inferred from its examples, it gives no rule: a last syllable with a long vowel and a consonant (`ਕਿਤਾਬ kɪtˈaːb`), a long second syllable after
+a light first one (`ਕਹਾਣੀ kəɦˈaːɳiː`), else the first. `੍ਹ` at the end leaves no schwa (`ਪੜ੍ਹ pˈə˥ɽ`); an addak before a vowel letter is silent (`ਗਵੱਈਆ`).
+
+| Wiktionary, development part, 1 079 words | before | after |
+|---|---|---|
+| tone dropped | 85.5% | 85.9% |
+| tone class and place counted | 81.5% | 81.7% |
+| the same, the 179 words with a tone mark | 57.0% | 58.7% |
+
+Known gap: compounds whose first part ends in the aspirate (`ਬੁੱਧਵਾਰ`, high tone in Wiktionary) get the low tone.
 
 ## 2026-12-22: vowels next to a lost ਹ
 
@@ -40,7 +55,7 @@ marks, and merges `ɑ/a/ä`, `ɪ/i`, `ʊ/u`, `ɦ/h`, gemination spelled `ː` or 
 
 | set | word acc | PER |
 |---|---|---|
-| all gold words, uniform | 85.6% | 4.0% |
+| all gold words, uniform (2026-12-23) | 86.0% | 4.0% |
 | espeak-ng (no Punjabi tone or devoicing rules) | 32.1% | 26.8% |
 
 Tone-aware scores (`PA_TONE=class`: tone class L/H counted at the vowel before it; `PA_TONE=strict`: exact

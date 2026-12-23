@@ -4,6 +4,9 @@
 // (300 to 900 by the pattern of doscientus; millonis, por cientu as in the Extremaduran Wikipedia).
 // h, j, g before e i and x are h. s, x and z at the end of a syllable are h (estal ehtˈal). c before e i, ç and z are θ, ll ʎ, y ʝ, ch t͡ʃ, v b.
 // The voiced ð and z that some places keep (hazel haˈðel) are left out: the usual spelling does not mark them and they are dying out.
+// aa, íi, úu at the end are said as one vowel, a little long (cansaa, tallúu), ii and uu without an accent are one syllable (especii, antiguu):
+// I. Carmona García, "Ortografía del extremeño" (Comisión de Lengua del OSCEC, 2017), paragraphs 57 and 68; the letter names are its paragraph 4.
+// That norm also has z for ð and one s between vowels for z; the texts at hand mix it with the Spanish use of z, so both stay voiceless.
 // Written as phonemes: b d ɡ also where they are spirants. Stress and accents as in Spanish.
 name = Extremaduran
 alias = ext-es estremenu
@@ -19,6 +22,13 @@ K = p t k b d ɡ f θ s h ʝ ʎ ɲ t͡ʃ m n ŋ l ɾ r w j
 
 [pre]
 ḥ > h
+aa > á / _#
+aa > á / _s#
+íi > í
+úu > ú
+áa > á
+ii > i
+uu > u
 
 [map]
 a > a
@@ -152,3 +162,32 @@ el la lu los las lus a al ala alas de del dela en ena enas enos nel i u que se m
 [symbols]
 % = por cientu
 & = i
+
+[letters]
+// k and w are not letters of the alphabet of the OSCEC; their names are the Spanish ones
+a = a
+b = be
+c = ke
+d = de
+e = e
+f = ˈefi
+g = ɡe
+h = ˈhat͡ʃi
+i = i
+j = ˈhota
+k = ka
+l = ˈeli
+m = ˈemi
+n = ˈeni
+o = o
+p = pe
+q = ku
+r = ˈeri
+s = ˈesi
+t = te
+u = u
+v = ˈubi
+w = ˈube dˈoble
+x = ˈekih
+y = ʝe
+z = ˈθeta

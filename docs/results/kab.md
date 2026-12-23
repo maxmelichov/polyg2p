@@ -18,3 +18,10 @@ the reading of the letters, not speech. Not measured: stress (put on the last sy
 Numbers: the Wiktionary number module (xmesṭac 15, tseɛṭac 19) and Chan's "Numeral Systems of the World's Languages" (Numeralbank copy),
 "Kabyle"; waḥed u ṛebɛin, tseɛ meyya as in the Tatoeba sentences.
 
+
+## 2026-12-23
+
+- `r` is `rˤ` in a word that has `ḍ ṣ ṭ ẓ` or `x ɣ q`, where the spelling leaves out the dot (`aḍar` aðˤˈarˤ, `aɣrum` aʁrˤˈum, `xrez` χrˤˈəz), and
+  `g` is a stop in `ngef` and `angaẓ`: Centre de Recherche Berbère (Inalco), "La notation usuelle du berbère",
+  https://www.centrederechercheberbere.fr/tl_files/doc-pdf/bac/bac_notation.pdf . Not scored: the gold is not in this tree; `lang` folds rˤ to r,
+  so only `broad` could move.

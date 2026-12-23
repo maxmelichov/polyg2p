@@ -14,7 +14,10 @@
 //! * `и` palatalises the consonant before it in a back-vowel word (зарим `tsɐrʲəm`), as `ь` does.
 //!
 //! Loans (к ф щ, or front and back vowels in one word) keep full vowels, and the stress of the Russian word when a
-//! Russian dictionary has it.
+//! Russian dictionary has it, also with a case ending or without the final а, я of the Russian word (программ, компани). The stressed
+//! vowel is long: the standard list of the State Language Council (2011) gives the pronunciations автобуус, вагоон, програамм,
+//! компаани, теэндер. The names of the letters, the abbreviations д-р and н-р, the range 10—20 төгрөг арав хорин төгрөг and the vowels
+//! lost before an ending (олон олноос) are those of the rules of spelling (Монгол хэлний зөв бичих дүрэм, §§ 1, 28, 32, 48, 61).
 //!
 //! Stress (general knowledge, checked against the marks of those entries): the last long vowel that is not in the final syllable, else a long final one, else the first
 //! syllable.
@@ -43,7 +46,13 @@ struct U {
 /// A word with the shape of a Russian loan: к ф щ, or front and back vowels together.
 pub fn loan_shape(w: &str) -> bool {
     let has = |set: &str| w.chars().any(|c| set.contains(c));
-    let geminate = ["цц", "пп", "тт", "кк", "логи", "авто"].iter().any(|g| w.contains(g));
+    // no word of Mongolian begins with р or with two consonants (радио is said араажав; руу is a particle, Лхагва has one sound), and
+    // е follows a consonant in loans only
+    let c: Vec<char> = w.chars().collect();
+    let cons = |k: usize| c.get(k).is_some_and(|c| c.is_alphabetic() && !is_vowel(*c) && !matches!(c, 'ь' | 'ъ' | 'й'));
+    let start = c.len() > 3 && !w.contains('-') && (c[0] == 'р' || c[0] == 'в' && w != "ваар" || cons(0) && cons(1) && !w.starts_with("лх") && c.iter().any(|c| is_vowel(*c)));
+    let e = (1..c.len()).any(|k| c[k] == 'е' && cons(k - 1));
+    let geminate = start || e || ["цц", "пп", "тт", "кк", "логи", "авто"].iter().any(|g| w.contains(g));
     geminate || has("кфщъ") && !w.contains("ъя") && !w.contains("ъё") || has("аоуё") && has("э") || has("аоу") && w.contains('е') && !has("өү") && !w.starts_with('е') && !w.contains("аев")
 }
 
@@ -61,6 +70,21 @@ fn coda(a: &str, b: &str) -> bool {
     }
 }
 
+/// The stressed vowel letter of a loan, by the Russian dictionary `stress`: of the word as it is, with the а or я that Mongolian leaves
+/// out (программ, студи), or without a case ending (автобусаар).
+pub fn loan_stress(lw: &str, stress: impl Fn(&str) -> Option<usize>) -> Option<usize> {
+    // автобуус, менежмеэнт: not as in Russian
+    if lw.starts_with("автобус") || lw.starts_with("менежмент") {
+        return Some(2);
+    }
+    let known = |w: &str| w.ends_with('и').then(|| stress(&format!("{w}я"))).flatten().or_else(|| ["", "а", "ия"].iter().find_map(|e| stress(&format!("{w}{e}"))));
+    known(lw).or_else(|| {
+        let mut e: Vec<&str> = ENDINGS.iter().chain(LOAN_ENDINGS).copied().filter(|e| e.chars().count() > 1 && lw.ends_with(e)).collect();
+        e.sort_by_key(|e| std::cmp::Reverse(e.len()));
+        e.into_iter().map(|e| &lw[..lw.len() - e.len()]).filter(|w| w.chars().count() >= 4).find_map(known)
+    })
+}
+
 pub fn word(lw: &str) -> String {
     word_with(lw, None)
 }
@@ -68,7 +92,7 @@ pub fn word(lw: &str) -> String {
 /// [`word`] with the stressed vowel letter (counted from the first) of a Russian loan.
 pub fn word_with(lw: &str, loan_stress: Option<usize>) -> String {
     let s: Vec<char> = lw.chars().flat_map(|c| c.to_lowercase()).filter(|c| c.is_alphabetic()).collect();
-    let loan = loan_stress.is_some() || loan_shape(&s.iter().collect::<String>());
+    let loan = loan_stress.is_some() || loan_shape(&lw.to_lowercase());
     let back = s.iter().any(|c| matches!(c, 'а' | 'о' | 'у' | 'я' | 'ё' | 'ы'));
     let mut u: Vec<U> = vec![];
     let push = |u: &mut Vec<U>, p: &str, nucleus: bool, long: bool, at: usize| u.push(U { s: p.into(), nucleus, long, at });
@@ -199,6 +223,20 @@ pub fn word_with(lw: &str, loan_stress: Option<usize>) -> String {
     if !loan {
         reduce(&mut u);
     }
+    // the stressed vowel of a loan is long: автобус автобуус, вагон вагоон, программ програамм
+    // (and that of one syllable: грамм граамм, стиль стииль; but бонд, блиц, жанр)
+    let mono = u.iter().filter(|x| x.nucleus).count() == 1;
+    if loan && (mono || loan_stress.is_some()) && !matches!(lw, "бонд" | "блиц" | "жанр") && s.len() > 2 && !s.contains(&'ъ') {
+        let k = if mono { 0 } else { loan_stress.unwrap_or(0) };
+        let letter = s.iter().enumerate().filter(|(_, c)| is_vowel(**c)).nth(k).map(|(i, _)| i);
+        if let Some(x) = u.iter_mut().find(|x| x.nucleus && !x.long && Some(x.at) == letter) {
+            // not before another vowel (вариант) or in a diphthong
+            if !s.get(x.at + 1).is_some_and(|c| is_vowel(*c)) {
+                x.s = quality(s[x.at], back).1.into();
+                x.long = true;
+            }
+        }
+    }
     let nuc: Vec<usize> = u.iter().enumerate().filter(|(_, x)| x.nucleus).map(|(k, _)| k).collect();
     let stressed_letter = loan_stress.and_then(|k| s.iter().enumerate().filter(|(_, c)| is_vowel(**c)).nth(k)).map(|(i, _)| i);
     let mark = match nuc.split_last() {
@@ -292,6 +330,52 @@ fn below_1000(n: u128, out: &mut Vec<String>, lead_one: bool, attr: bool) {
     }
 }
 
+/// Endings written after the digits (`7-ийн`, `80-аас`, `128-хан`, `14-нд`): they belong to the number itself.
+const ENDINGS: &[&str] = &[
+    "ийн", "ын", "ны", "ний", "ий", "ийг", "ыг", "аас", "ээс", "оос", "өөс", "наас", "нээс", "ноос", "нөөс", "аар", "ээр", "оор", "тай", "тэй", "той", "руу", "рүү",
+    "луу", "лүү", "хан", "хэн", "хон", "хөн", "аад", "ээд", "оод", "өөд", "нд", "ад", "эд", "од", "өд", "ийнх", "ынх", "аа", "ээ", "оо", "өө", "уул", "үүл",
+];
+/// Plural and other endings of loans.
+const LOAN_ENDINGS: &[&str] = &["ууд", "үүд", "уудын", "үүдийн", "уудыг", "үүдийг", "уудад", "үүдэд", "уудаас", "үүдээс", "нууд", "нуудын", "нуудыг", "нуудад", "нуудаас", "гүй"];
+
+/// The number with a case ending joined to its last word: 4-өөр дөрвөөр, 5-аас таваас, 7-оос долоогоос, 20-оос хориос. The short vowel
+/// before the last consonant and a short vowel at the end are lost before a long vowel; ь before it is и; a long vowel at the end takes г.
+pub fn with_ending(n: u128, ending: &str) -> Option<String> {
+    if !(ENDINGS.contains(&ending) || matches!(ending, "д" | "т" | "өөр")) || matches!(ending, "нд" | "өд" | "од" | "эд" | "ад") {
+        return None;
+    }
+    let mut v = cardinal(n);
+    let mut last: Vec<char> = v.pop()?.chars().collect();
+    let e: Vec<char> = ending.chars().collect();
+    let mut from = 0;
+    if is_vowel(e[0]) {
+        let k = last.len();
+        let vow = |w: &[char], i: usize| w.get(i).is_some_and(|c| is_vowel(*c));
+        if last[k - 1] == 'ь' {
+            last[k - 1] = 'и';
+            if e[0] == 'ы' {
+                last.push('й');
+                from = 1;
+            } else if e.len() > 1 && is_vowel(e[1]) {
+                from = 1;
+            }
+        } else if last[k - 1] == 'я' {
+            // ная + аас: наяас, one of the two vowels is in the я
+            if e.len() > 1 && e[0] == e[1] {
+                from = 1;
+            }
+        } else if vow(&last, k - 1) && k > 1 && vow(&last, k - 2) {
+            last.push('г');
+        } else if vow(&last, k - 1) {
+            last.pop();
+        } else if k >= 4 && vow(&last, k - 2) && !vow(&last, k - 3) && (0..k - 3).any(|i| vow(&last, i)) {
+            last.remove(k - 2);
+        }
+    }
+    v.push(last.iter().chain(&e[from..]).collect());
+    Some(v.join(" "))
+}
+
 /// A number written in digits directly before a noun takes the attributive form of its last word (`3 ном` -> гурван
 /// ном, `20 хүн` -> хорин хүн, `100 төгрөг` -> зуун төгрөг); нэг and хоёр do not change. Before a conjunction, a
 /// particle or an ordinal marker (`3 ба 4`, `3 дугаар`) the number stands alone.
@@ -299,11 +383,6 @@ pub fn before_noun(words: &mut [String], next: &str) {
     const ALONE: &[&str] = &[
         "ба", "болон", "буюу", "эсвэл", "бөгөөд", "нь", "бол", "юм", "байна", "байв", "байсан", "гэж", "гэсэн", "гэдэг", "дугаар", "дүгээр", "дахь", "дэх", "ч", "л", "хүртэл",
         "орчим", "гаруй", "шахам", "илүү", "дээр", "нэмэх", "хасах",
-    ];
-    // an ending written after the digits (`7-ийн`, `80-аас`, `128-хан`, `14-нд`) belongs to the number itself
-    const ENDINGS: &[&str] = &[
-        "ийн", "ын", "ны", "ний", "ий", "ийг", "ыг", "аас", "ээс", "оос", "өөс", "наас", "нээс", "ноос", "нөөс", "аар", "ээр", "оор", "тай", "тэй", "той", "руу", "рүү",
-        "луу", "лүү", "хан", "хэн", "хон", "хөн", "аад", "ээд", "оод", "өөд", "нд", "ад", "эд", "од", "өд", "ийнх", "ынх", "аа", "ээ", "оо", "өө", "уул", "үүл",
     ];
     let lower = next.to_lowercase();
     if ALONE.contains(&lower.as_str()) || ENDINGS.contains(&lower.as_str()) || next.chars().count() < 2 || !next.chars().all(|c| matches!(c, 'а'..='я' | 'А'..='Я' | 'ё' | 'Ё' | 'ө' | 'Ө' | 'ү' | 'Ү')) {
@@ -416,10 +495,17 @@ mod tests {
             ("Улаанбаатар", "ʊɮaːmpˈaːtʰər"),
             ("ес", "jˈɵs"),
             ("пицца", "pʰˈitsʰɐ"),
-            ("автобус", "ɐwtʰˈɔpʊs"),
+            ("автобус", "ɐwtʰɔpˈʊːs"),
         ] {
-            let k = if w == "автобус" { Some(1) } else { None };
+            let k = if w == "автобус" { Some(2) } else { None };
             assert_eq!(super::word_with(w, k), p, "{w}");
+        }
+    }
+
+    #[test]
+    fn endings_after_digits() {
+        for (n, e, w) in [(4, "өөр", "дөрвөөр"), (5, "аас", "таваас"), (3, "ын", "гурвын"), (7, "оос", "долоогоос"), (20, "оос", "хориос"), (1, "ээс", "нэгээс"), (1000, "аас", "мянгаас"), (12, "той", "арван хоёртой"), (90, "ээс", "ерээс"), (80, "аас", "наяас")] {
+            assert_eq!(super::with_ending(n, e).as_deref(), Some(w), "{n}-{e}");
         }
     }
 

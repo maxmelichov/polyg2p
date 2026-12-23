@@ -37,6 +37,8 @@ Development sets; "before" is the same engine with the full `da.lex` and no tree
 | NST words left out of the lexicon (`--held 20`) | 9,790 | 63.7% (PER 7.0%) | **85.5%** (PER 2.4%) | 3.5% (PER 40.0%) |
 | the same, exact | 9,790 | 38.3% | **72.7%** | |
 
+Measured again on 2026-12-23 after the later changes: 71.2% (PER 6.8%), frequency-weighted 90.0% (PER 6.4%).
+
 All 198,061 NST words were read with the old and the new files: one differs, `guðrún` (ð and ú are folded before the
 lookup). In 4,000 Tatoeba sentences 275 word types read differently, nearly all
 names, loans and compounds outside NST.
@@ -93,3 +95,8 @@ lexicon.
 ## More readings (2026-12-23)
 
 - `USA` is said by letters (`ˌuˌɛsˈa`; Danish Wiktionary).
+
+## Numerals of rulers and centuries
+
+`Christian IV` and `Christian 4.` are den fjerde, `XIX århundrede` nittende (`src/rulers.rs`). Sources: https://lex.dk/punktum (Margrethe 2. is an ordinal),
+https://da.wikipedia.org/wiki/Christian_4. ("Christian den Fjerde").

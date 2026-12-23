@@ -261,6 +261,18 @@ $ = डॉलर्स
 £ = पावंड्स
 ¥ = येन
 
+[abbrev]
+// Microsoft Konkani Style Guide (2017), 3.1.1 "Abbreviations"; its पा. (page) and से. (Celsius) could end a sentence and are left out
+डॉ = डॉक्टर
+प्रो = प्रोफसोर
+कं = कंपनी
+प्रा.लि = प्रायव्हेट लिमिटेड
+कि.मी = किलो मिटर
+कि.मि = किलो मिटर
+से.मि = सेंटि मिटर
+कि.ग्रा = किलोग्राम
+ग्रॅ = ग्राम
+
 [units]
 // words: Unicode CLDR, common/main (Unicode-3.0)
 km = किलोमीटर

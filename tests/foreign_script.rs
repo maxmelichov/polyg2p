@@ -11,7 +11,7 @@ fn other_script_words_are_read() {
         assert_eq!(out, g.phonemize(w, by).trim_end_matches('.'), "{}: {w}", l.code());
     }
     // same script: Kazakh reads its own Cyrillic, Marathi its own Devanagari
-    assert_eq!(g.phonemize("Москва", Lang::Kk), "moskvˈɑ");
+    assert_eq!(g.phonemize("Москва", Lang::Kk), "mɑskvˈɑ");
     assert_ne!(g.phonemize("भारत", Lang::Mr), g.phonemize("भारत", Lang::Hi).trim_end_matches('.').to_string() + "x");
     // no served reader: still nothing
     assert_eq!(g.phonemize("北京", Lang::De), "");

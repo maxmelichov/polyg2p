@@ -4,7 +4,8 @@
 // Sources: Wikipedia "Pha̍k-fa-sṳ" (letters, IPA, tone marks and their Sixian values), "Sixian dialect" (rimes, tones, tone sandhi);
 // Wiktionary for number words.
 // oa oe (koet, khoai) are the ua ue of the Sixian rimes: there is no rime with o before a or e.
-// Sandhi: inside a hyphenated word the dark level tone ˨˦ is low before ˨˦, ˥ and the high stopped tone.
+// Sandhi: inside a hyphenated word the dark level tone ˨˦ is low before ˨˦, ˥ and the high stopped tone, and the suffix é is low after ˧˩ and
+// the low stopped tone (臺灣四縣腔、海陸腔客家語的連讀變調, Ministry of Education Hakka dictionary, hakkadict.moe.edu.tw).
 name = Hakka
 alias = hak-latn kejia hakka-chinese pfs
 script = Latn
@@ -47,6 +48,8 @@ T = 1 2 3 4 5 7 8
 0 > 3 / {L}_(-|#)
 // sandhi
 1 > 5 / _-{L}+[138](-|#)
+// the suffix é is ˩ after ˧˩ and after the low stopped tone: piáng-é, thiet-é
+2 > 5 / [24]-e_(-|#)
 
 [map]
 - > 0

@@ -1,0 +1,128 @@
+// Gourmanchéma, Gulmancema (Burkina Faso, Niger, Benin, Togo).
+// Sources: Chanard, Systèmes alphabétiques des langues africaines (LLACAN 2006, after Hartell 1993), "gulmancema (gourma)" (every letter with its phoneme:
+// c t͡ʃ, j d͡ʒ, ñ ɲ, ŋm); Elhadji Yawale Amani and Wali, "Gulmancema au Niger", Akofena 2 (2023), p. 279-288 (five vowels, doubled = long, tilde = nasal, the diphthongs
+// ia ie ua uo oa eu ai, h); French Wikipedia "Gourmantché (langue)" (alphabet of Burkina Faso and Niger). All in French.
+// Tone is not in the spelling; a written mark is dropped.
+// Numbers: J.-C. Naba in Chan's "Numeral Systems of the World's Languages", "Gourmanchéma", without the tones; n joins the units to the tens. That it also joins what
+// follows a hundred or a thousand is taken from the tens. No word for zero or a million: 1,000,000 is read as a thousand thousands.
+// Letter names: French.
+name = Gourmanchéma
+alias = gulmancema gourmantche gurma gourma
+script = Latn
+status = unmeasured
+thousands = .
+
+[pre]
+[áàâǎā] > a
+[éèêěē] > e
+[íìîǐī] > i
+[óòôǒō] > o
+[úùûǔū] > u
+[ńǹ] > n
+[̀́̂̌̄] > 0
+ny > ñ
+
+[map]
+a > a
+aa > aː
+e > e
+ee > eː
+i > i
+ii > iː
+o > o
+oo > oː
+u > u
+uu > uː
+ã > ã
+ãã > ãː
+ãa > ãː
+ẽ > ẽ
+ẽẽ > ẽː
+ẽe > ẽː
+ĩ > ĩ
+ĩĩ > ĩː
+ĩi > ĩː
+õ > õ
+õõ > õː
+õo > õː
+ũ > ũ
+ũũ > ũː
+ũu > ũː
+b > b
+c > t͡ʃ
+d > d
+f > f
+g > ɡ
+gb > ɡ͡b
+h > h
+j > d͡ʒ
+k > k
+kp > k͡p
+l > l
+m > m
+n > n
+ñ > ɲ
+ŋ > ŋ
+ŋm > ŋ͡m
+p > p
+q > k
+r > r
+s > s
+t > t
+v > v
+w > w
+x > ks
+y > j
+z > z
+' > 0
+- > 0
+
+[stress]
+none
+
+[num]
+%card
+1: yendo
+2: lie
+3: ta
+4: na
+5: mu
+6: luoba
+7: lele
+8: nii
+9: yia
+10: piiga
+11: piig n >>
+20: pi<<[ n >>]
+100: kobga[ n >>]
+200: kobi <<[ n >>]
+1000: tudli[ n >>]
+2000: tuda <<[ n >>]
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = d͡ʒe
+h = aʃ
+i = i
+j = d͡ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

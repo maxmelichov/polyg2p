@@ -39,6 +39,12 @@ u > u
 // the circumflex of schoolbooks marks the open vowels
 ê > ɛ
 ô > ɔ
+// before a syllable with i or u, and before the -ng of the locative (from -ini), the mid vowels are raised: mosepedi, moloki, kerekeng,
+// phoofolong (Modiba, thesis in Sepedi, University of Limpopo 2024, 5.2.2.3, after Chokoe 2021)
+e > e / _{C}*[iu] | _ng#
+o > o / _{C}*[iu] | _ng#
+ê > e / _{C}*[iu] | _ng#
+ô > o / _{C}*[iu] | _ng#
 b > β
 b > b / m_
 bj > βʒ
@@ -181,3 +187,7 @@ cm = disentimitara
 mm = dimilimitara
 kg = dikilograma
 km/h = dikilomitara ka iri
+// km² m² cm²: Department of Basic Education, mathematics glossary, "area" (lwimilinks.sadilar.org)
+km² = dikilomitara sekwere
+m² = dimitara sekwere
+cm² = disentimitara sekwere

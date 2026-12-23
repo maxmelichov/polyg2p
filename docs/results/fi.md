@@ -303,3 +303,8 @@ geminate before), gemination removed 2,934, numbers and abbreviations 670
   ordinal agreement only for -ssa/-sta/-lla/-lta/-lle/-ksi and
   päivänä/kertana/vuonna; ordinals only below 1,000, case numerals only below
   10^9.
+
+## Numerals of rulers and centuries
+
+`Kaarle XII` is kahdestoista, `Kaarle XII:n` kahdennentoista, `II maailmansodan` toisen; `XX vuosisata` kahdeskymmenes (`src/rulers.rs`). Source: the numerals
+are ordinals, https://fi.wikipedia.org/wiki/Roomalaiset_numerot.

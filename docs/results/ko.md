@@ -69,5 +69,10 @@ espeak's inventory: `ɐ ʌ ɯ ɛ e o u i`, `ɕ`, `dʑ`, onset `ɾ` / final `ɫ`,
   remaining group (`적성병`, `잣엿`).
 * Homographs are not told apart: 잠자리 (bed 잠짜리 / dragonfly 잠자리), 고가, 인적.
 * English ordinals in Korean text (`3rd`, `21st`) are read in English; `세 번째` is as common a reading, and no norm was found.
+* Numerals before a counter follow 표준 발음법의 이해 of the National Institute of Korean Language (https://korean.go.kr/nkview/nknews/200408/73_5.html, 2026-12-23): 열 and 여덟 tense
+  the counter (`열 개` 열깨, `여덟 장` 여덜짱), ㄴ is inserted after 백 천 만 (`백여섯` 뱅녀섣, `만 여덟` 만녀덜), 스물 tenses 둘 셋 다섯. All 18 examples of that kind are now right (0 before);
+  백열, 천열 are left out because 백열 is also 白熱. The scores above do not change (the lists have hardly any such phrases).
+* `명` takes native numerals below 30 and Sino-Korean ones from 30 (`20명` 스무명, `60명` 육십명). The institute gives no fixed limit: small numbers are native, 오십 육십 칠십
+  Sino-Korean, hundreds always (answers 330709 and 335094, https://korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&qna_seq=335094). 30 to 49 are the uncertain part.
 * Counter choice is by the counter alone: `번`, `대`, `장` with two readings follow short context lists.
 * Running text has no gold here; sentence-level errors (phrase breaks that block the sound changes) are not measured.

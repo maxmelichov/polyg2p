@@ -10,6 +10,11 @@ files = [
 STR = r'"((?:[^"\\]|\\.)*)"'
 def unesc(s): return s.replace('\\"', '"').replace('\\\\', '\\')
 def rs(s): return '"' + s.replace('\\', '\\\\').replace('"', '\\"') + '"'
+# Counters whose class in Open JTalk gives a wrong form (sources in docs/results/ja.md): 三件 サンケン, not サンゲン; 八棟 ハチムネ, 十棟 ジュームネ, no
+# geminate before ム; 一箱 ヒトハコ, not ヒトパコ; 一組 イチクミ, not イックミ.
+CLASS = "njd_set_digit_rule_numerative_class"
+DROP = {"1H": ["棟"], "1G": ["棟", "組"], "2C": ["箱"], "2E": ["件"]}
+ADD = {"1I": ["組"], "2D": ["箱"]}
 out = ["// Generated from the UTF-8 rule headers of Open JTalk 1.11 (r9y9/open_jtalk), modified BSD licence:",
        "// Copyright (c) 2008-2016 Nagoya Institute of Technology, Department of Computer Science. See NOTICE.",
        "// Regenerate with tools/ja_gen_tables.py; do not edit by hand.", "#![allow(dead_code)]", ""]
@@ -33,6 +38,9 @@ for path, prefix, only in files:
             vals = ["" if x is None else x for x in items]
         else:
             vals = items[:items.index(None)] if None in items else items
+        if name.startswith(CLASS):
+            k = name[len(CLASS):].upper()
+            vals = [v for v in vals if v not in DROP.get(k, [])] + ADD.get(k, [])
         out.append(f"pub static {name.upper()}: &[&str] = &[" + ", ".join(rs(v) for v in vals) + "];")
     out.append("")
 open(OUT, "w", encoding="utf-8").write("\n".join(out))

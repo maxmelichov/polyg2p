@@ -4,6 +4,7 @@
 // are not standardised, so the output has none.
 // Notation: aw ɔ, final h ʔ (also in lh rh), ṭ t͡ɾ; hm hn hr hl ngh, which the page calls aspirated (ʰm), are written as voiceless m̥ n̥ r̥ l̥ ŋ̊.
 // h before l m n r inside a word begins the next syllable, except before the noun ending -na (ngaihna).
+// Zero and nuai, maktaduai, vaibelchhia: Tluanga in Science Vision 12 (2012), written in Mizo; 11 to 20 also in the Mizo Primer of CIIL and NCERT (2025).
 // Numbers: tens and units side by side as in the page's 11 and 19; the page has no example of a unit after hundreds or thousands.
 name = Mizo
 alias = mizo lushai lus-in duhlian
@@ -89,6 +90,7 @@ none
 
 [num]
 %cardinal
+0: zero;
 1: pakhat;
 2: pahnih;
 3: pathum;
@@ -105,9 +107,11 @@ none
 200: za<%%u<[ >>];
 1000: sang<%%u<[ >>];
 10000: sing<%%u<[ >>];
-100000: nuaih<%%u<[ >>];
-1000000: maktaduaih[ >>];
-2000000: maktaduaih <<[ >>];
+100000: nuai<%%u<[ >>];
+1000000: maktaduai[ >>];
+2000000: maktaduai <<[ >>];
+10000000: vaibelchhia[ >>];
+20000000: vaibelchhia <<[ >>];
 %%u
 1: khat;
 2: hnih;

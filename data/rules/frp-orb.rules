@@ -1,0 +1,198 @@
+// Arpitan (Francoprovençal) in the supradialectal spelling ORB (Orthographe de référence B), the one of the Arpitan Wikipedia. frp.rules reads
+// the phonetic spellings of Savoy and the Aosta Valley.
+// Sources, all in French: D. Stich, "O.R.B., l'orthographe de l'arpitan" (arpitania.eu, 2018: vowels long and short, nasals, consonants, silent
+// ends, stress); Wikiversité "Arpitan/Grammaire/ORB" (letters with IPA); Wikivoyage "Guide linguistique arpitan" (words and numbers with their
+// pronunciation).
+// The spelling stands for all dialects ("la lecture reste spécifique au dialecte local"). One value is taken for each letter, the first of the
+// Wikiversité table: ch t͡s and j, soft g d͡z (Vaud, Fribourg, Valais, Aosta; t͡ʃ, θ, ʃ elsewhere), cll gll fll with ʎ, gou before a vowel ɡw.
+// ch· j· g· of French loans are ʃ ʒ. Final consonants are silent, r of the infinitives too; ly at the end is j. Long: â ê ô.
+// Stress on the last syllable; on the one before in words in -e -a -o -es -os and in the verb ending -ont, but not in the future (-ront).
+name = Arpitan (ORB spelling)
+alias = arpitan-orb
+script = Latn
+status = unmeasured
+roman = yes
+
+[classes]
+V = a e i o u y à â á é è ê ë î ï ô ö ù û ü œ
+C = b c ç d f g h j k l m n p q r s t v w x z
+F = e i y é è ê ë î
+K = b d ɡ p t k f v s z ʃ ʒ m n ɲ ŋ l ʎ r j w ɥ t͡s d͡z h
+
+[pre]
+ch· > ʃ
+j· > ʒ
+g· > ʒ
+’ > '
+· > 0
+' > 0
+
+[map]
+a > a
+a > ˈa / _{C}+#
+à > a
+á > a
+â > ɑː
+an > ɑ̃ / _{C} | _#
+am > ɑ̃ / _[bp] | _s?#
+b > b
+b > 0 / m_s?#
+bb > b
+c > k
+c > s / _{F}
+c > 0 / _s?#
+cc > k
+cc > ks / _{F}
+ç > s
+ch > t͡s
+cll > kʎ
+d > d
+d > 0 / _s?#
+dd > d
+e > ə
+e > ə / _s#
+e > ˈə / _{C}+#
+é > e
+è > ɛ
+ê > ɛː
+ë > ə
+en > ɛ̃ / _{C} | _#
+em > ɛ̃ / _[bp]
+èn > ɛ̃ / _{C}
+èx > ɛɡz / #_{V}
+f > f
+f > 0 / _s?#
+ff > f
+fll > fʎ
+g > ɡ
+g > d͡z / _{F}
+g > 0 / _s?# | _ts?#
+gg > ɡ
+gll > ɡʎ
+gn > ɲ
+go > ɡw / _[eéèê]
+gou > ɡw / _{V}
+gu > ɡ / _{F}
+h > 0
+i > i
+i > j / _{V}
+î > i
+ï > i
+in > ɛ̃ / _{C} | _#
+im > ɛ̃ / _[bp]
+j > d͡z
+k > k
+l > l
+l > 0 / {V}_s?#
+ll > l
+ly > ʎ
+ly > j / _s?#
+m > m
+mm > m
+n > n
+n > 0 / r_s?#
+nn > n
+o > ɔ
+o > o / _s?#
+o > ˈɔ / _{C}+#
+ô > oː
+ö > ø
+on > ˈɔ̃ / _# | _{C}+#
+on > ɔ̃ / _{C}
+om > ɔ̃ / _[bp]
+ont > ɔ̃ / _#
+eront > ərˈɔ̃ / _#
+iront > irˈɔ̃ / _#
+aront > arˈɔ̃ / _#
+œ > œ
+ou > u
+ou > w / _{V}
+p > p
+p > 0 / _s?# | _ts?#
+pp > p
+ph > f
+q > k
+qu > k
+r > r
+r > 0 / [aié]_#
+rr > r
+s > s
+s > z / {V}_{V}
+s > 0 / _#
+ss > s
+t > t
+t > 0 / _s?#
+tt > t
+u > y
+û > y
+ü > y
+un > œ̃ / _{C} | _#
+v > v
+w > w
+x > ks
+x > 0 / _#
+y > j
+y > i / {C}_{C} | #_#
+z > z
+z > 0 / _#
+ʃ > ʃ
+ʒ > ʒ
+
+[post]
+n > ŋ / _[kɡ]
+
+[stress]
+penult / _{K}*(ə|a|o|ɔ̃)#
+last
+
+[words]
+et e
+est ɛ
+lo lo
+los lo
+de də
+que kə
+je d͡zə
+ne nə
+
+[clitics]
+lo la los l' les de d' des du u ux et a que qu' je j' ne n' por per en dens un una se sè
+
+[num]
+0: zérô
+1: yon
+2: doux
+3: três
+4: quatro
+5: cinq
+6: siéx
+7: sèpt
+8: huet
+9: nôf
+10: diéx
+11: onze
+12: doze
+13: trèze
+14: quatorze
+15: quinze
+16: sèze
+17: diéx-sèpt
+18: diéx-huet
+19: diéx-nôf
+20: vengt
+21: vengt-et->>
+30: trenta[->>]
+40: quaranta[->>]
+50: cinquanta[->>]
+60: sèssanta[->>]
+70: sèptanta[->>]
+80: huetanta[->>]
+90: nonanta[->>]
+100: cent[ >>]
+200: << cents[ >>]
+1000: mile[ >>]
+2000: << miles[ >>]
+1000000: yon milyon[ >>]
+2000000: << milyons[ >>]
+1000000000: yon milyârd[ >>]
+2000000000: << milyârds[ >>]

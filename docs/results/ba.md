@@ -15,4 +15,12 @@ Gold: WikiPron `bak_cyrl_broad` + `bak_cyrl_narrow` (CC BY-SA, evaluation only),
 The fold (`tools/collapse_ba.py`): ɑ/a, ɾ/r, ʲ ʰ, ү as ʏ or ɵ, и as e, double consonants. The gold has no stress marks.
 
 Known gaps: Russian loans are read with Bashkir vowels and final stress (`почтальон`, `мобиль`); compounds of a front and a back part.
-The stress exceptions follow the section on stress in Wikipedia "Tatar language" and are unmeasured.
+The stress exceptions are unmeasured.
+
+## 2026-12-23: stress
+
+Rules of М. Г. Усманова, *Грамматика башкирского языка* (2006), § 8 (altaica.ru), which replace the ones taken over from Tatar. Unstressed: the predicate endings
+-мын, -һың and -быҙ (`уҡыусымын` uqɯwsˈɯmɯn, `ҡунаҡбыҙ` qunˈɑqbɯð; after a vowel -быҙ is also "our" and stays stressed), -дыр and -лыр "probably" (`килгәндер`), -дай "like"
+(`һиндәй`). First syllable: the question words `нисә`, `күпме`, `ҡайһыһы`. Loans keep their stress: `химия`, `алгебра`, -ика. Not written: -лай and -тай, which are also
+the ends of verbs and stems (`эшләй`, `Ҡытай`), and the imperative of the second person (`һөйлә`), which looks like other forms.
+The gold has no stress marks: dev 88.1% before and after.

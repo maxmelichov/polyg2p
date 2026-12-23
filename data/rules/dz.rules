@@ -8,7 +8,8 @@
 // Notation: register after the syllable, ˥ high and ˩ low; the open vowel is a (the sources write ɑ).
 // Not shown by the spelling: where a word ends, and a final ŋ or k that is lost in speech; each syllable is read by itself.
 // Numbers: Wikipedia "Dzongkha numerals" and the Wiktionary number module (བཅུ་ཐམ 10, གཅིག་བརྒྱ 100, གཅིག་ཁྲི 10⁴,
-// གཅིག་འབུམ 10⁵); the linking words of 21 to 99 are those of bo.rules.
+// གཅིག་འབུམ 10⁵). 21 to 99: ཉི་ཤུ་རྩ་གཅིག, but སོ་གཅིག 31, ཞེ་གཅིག 41 ... གོ་གཅིག 91 without the ten: "Dzongkha textbook 3", lesson 51 (Tokyo
+// University of Foreign Studies 2019, https://tufs.repo.nii.ac.jp/record/53629), after a Bhutanese teacher.
 name = Dzongkha
 alias = dzo dz-bt
 script = Tibt
@@ -267,13 +268,20 @@ none
 18: བཅོ >>
 19: བཅུ >>
 20: ཉི ཤུ[ རྩ >>]
-30: སུམ ཅུ[ སོ >>]
-40: བཞི བཅུ[ ཞེ >>]
-50: ལྔ བཅུ[ ང >>]
-60: དྲུག ཅུ[ རེ >>]
-70: བདུན ཅུ[ དོན >>]
-80: བརྒྱད ཅུ[ གྱ >>]
-90: དགུ བཅུ[ གོ >>]
+30: སུམ ཅུ
+31: སོ >>
+40: བཞི བཅུ
+41: ཞེ >>
+50: ལྔ བཅུ
+51: ང >>
+60: དྲུག ཅུ
+61: རེ >>
+70: བདུན ཅུ
+71: དོན >>
+80: བརྒྱད ཅུ
+81: གྱ >>
+90: དགུ བཅུ
+91: གོ >>
 100: <%times< བརྒྱ[ དང >>]
 1000: <%times< སྟོང[ >>]
 10000: <%times< ཁྲི[ >>]

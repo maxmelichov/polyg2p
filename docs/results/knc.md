@@ -7,6 +7,8 @@ Rules in `data/rules/knc.rules`: Central Kanuri (Yerwa) in the Standard Kanuri O
 
 Sources: Hutchison, "Introduction to the Kanuri Language" (African Language Materials Archive); Wikipedia "Kanuri language"; Cyffer in Chan's numerals (Numeralbank copy).
 
+The coordinating `-a` doubles a consonant before it in speech (`maləm-a` `maləmma`): spelling rules of Niger (arrêté 0213, 1999), as given in ACL W12-1302, in French.
+
 ## Known gaps
 
 * The plural `-wa`, always written so, takes the sound of the consonant before it in speech (`baburwa` babərra); this is not done, nor other weakening of k and b that the spelling leaves out.

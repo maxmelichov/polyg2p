@@ -6,6 +6,7 @@
 
 pub mod de;
 mod de_text;
+pub mod eth_verbs;
 pub mod en;
 pub mod en_accent;
 pub mod en_text;
@@ -19,6 +20,7 @@ mod kernel;
 pub mod tagger;
 pub mod polyphone;
 mod regnal;
+mod rulers;
 pub mod it;
 pub mod ja;
 mod ja_dic;
@@ -1247,7 +1249,7 @@ impl G2p {
             });
         }
         let spelled;
-        let text = if matches!(lang, Lang::Uk | Lang::Be | Lang::Bg | Lang::Mk | Lang::Sr | Lang::Bs) {
+        let text = if matches!(lang, Lang::Uk | Lang::Be | Lang::Bg | Lang::Mk | Lang::Sr | Lang::Bs | Lang::Kk | Lang::Hy | Lang::Mn) {
             spelled = spell::spell_cyrillic_acronyms(text, lang);
             &*spelled
         } else {
@@ -2009,7 +2011,7 @@ impl G2p {
                 Lang::Si => si::word(&lw),
                 Lang::Lb => chars::foreign_sh(lb::word(&lw)),
                 Lang::Be => be::word(&lw),
-                Lang::Mn => mn::word_with(&lw, if mn::loan_shape(&lw) { self.russian().dictionary_stress(&lw) } else { None }),
+                Lang::Mn => mn::word_with(&lw, if mn::loan_shape(&lw) { mn::loan_stress(&lw, |w| self.russian().dictionary_stress(w)) } else { None }),
                 Lang::La => la::word(&lw),
                 Lang::Eo => eo::word(&lw),
                 Lang::Ms => ms::word(&lw),
@@ -2017,7 +2019,7 @@ impl G2p {
                 Lang::Sq => sq::word(&lw),
                 Lang::Az => az::word(&lw),
                 Lang::Uz => uz::word(&lw),
-                Lang::Kk => kk::word_with(&lw, if kk::loan_shape(&lw) { self.russian().dictionary_stress(&lw) } else { None }),
+                Lang::Kk => kk::word_with(&lw, kk::russian_stem(&lw, |w| self.russian().dictionary_stress(w))),
                 Lang::Hy => hy::word(&lw),
                 Lang::Hyw => hy::word_western(&lw),
                 Lang::Ka => ka::word(&lw),
@@ -2296,8 +2298,9 @@ impl G2p {
         let word_sz = lang == Lang::Hu && matches!(w.split('-').next(), Some("ENSZ" | "KRESZ"));
         // hr NPWS-om, BDP-a, sl BDP-ja, pl PKB-u, hu EU-ban, az BMT-nin: the letter names, then the ending. tr ABD'nin, TDK'den: the
         // ending follows the name of the last letter (Türk Dil Kurumu, "Kısaltmalar"); NATO'dan is a word
-        if matches!(lang, Lang::Hr | Lang::Sr | Lang::Bs | Lang::Sl | Lang::Pl | Lang::Hu | Lang::Az | Lang::Tr) {
-            let most = if matches!(lang, Lang::Hu | Lang::Az | Lang::Tr) { 6 } else { 4 };
+        // ro ONG-uri, CFR-ul (DOOM 3)
+        if matches!(lang, Lang::Hr | Lang::Sr | Lang::Bs | Lang::Sl | Lang::Pl | Lang::Hu | Lang::Az | Lang::Tr | Lang::Ro) {
+            let most = if matches!(lang, Lang::Hu | Lang::Az | Lang::Tr | Lang::Ro) { 6 } else { 4 };
             let marks: &[char] = if lang == Lang::Tr { &['\'', '’', '-'] } else { &['-'] };
             if let Some((head, end)) = w.split_once(marks).filter(|(h, e)| !word_sz && spell::is_spelled(h, lang) && (1..=most).contains(&e.chars().count()) && e.chars().all(char::is_lowercase)) {
                 if let Some(ph) = spell::spell(head, lang) {

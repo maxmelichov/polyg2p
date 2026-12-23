@@ -20,3 +20,8 @@ Sources: German Wikipedia "Dieth-Schreibung"; Wikipedia "Zürich German", "Swiss
 
 Words with the letter *à*, which belongs to the Alsatian spelling (Orthal; French Wikipedia "Orthal"), have `k` for *k ck*: *slowàkisch* `sloʋɑkiʃ`, *Màrkt* `mɑrkt`, *Kuràsch* `kurɑʃ`, *Dànk* `dɑŋk`.
 Alsatian has `k kʰ` and no `kx` (Wikipedia "Alsatian dialect", consonant table). Words without *à* keep the Zurich `kx`.
+
+## st after a consonant (2026-12-23)
+
+Alemannic Wikipedia "Züritüütsch" (Ortografii): *st, sp* are always *scht, schp*, also where the spelling keeps *st* in a compound. So *Bernstäi, Feststoff, Kunst* have `ʃt`. After a
+vowel *st* stays, since the ending *-t* of verbs (*blaast*, H. J. Zingg, "Bärndütsch schrybe") and foreign words are written the same. Development words unchanged.

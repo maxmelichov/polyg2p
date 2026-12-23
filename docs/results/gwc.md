@@ -6,6 +6,10 @@ Numbers are the vigesimal ones (`ɬaː teː biʃ` 23, `daːʃ teː dubiʃ` 50).
 
 Sources: Wikipedia "Gawri language"; numeralbank/channumerals "Kalami (Bashkarik)" (CC BY 4.0) for the numbers.
 
+`نڑ` is `ɳ`, and jazm (typed `ْ` or `ۡ`) on `و ی` makes the short `o e` (`ٹوْپ ʈop` against `ٹوپ ʈoːp`): Baart and Sagar, "The Gawri Language of Kalam and Dir Kohistan",
+fli-online.org/site/wp-content/uploads/2015/02/gawri_introduction.pdf, pages 9 and 10 (2026-12-23; development part 53.1% -> 53.1%, phone errors 15.6% -> 15.4%).
+It also gives `ی` without zer as `eː` in fully marked text and k ɡ ŋ as palatal before front vowels; neither is written: the usual unmarked text has `ی` for both, more often `iː`.
+
 **Score.** Development part of the WikiPron list (130 words, nearly all proper names without vowel signs): 53.1% with the folds of
 `tools/collapse_gwc.py` (tones taken off, ə = a), 1.5% without them.
 

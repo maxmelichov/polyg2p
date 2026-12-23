@@ -211,6 +211,8 @@ fn phrases_numbers_and_counters() {
         ("３月１日に２０人が来た？", "saŋ↓ɡatsɯ tsɯitatɕi↓ni nidʑɯː↓niŋɡa ki↓ta?"),
         ("１２３４５円です。", "itɕimaɴ↓ niseɴ↓ sam↓bʲakɯ jon↓dʑɯː ɡo↓endesɯ."),
         // the mark of a heavy syllable goes after its second mora; geminates and the moraic nasal assimilate
+        ("１箱", "c\u{327}ito↓hako"),
+        ("８棟", "hatɕi↓mɯne"),
         ("本を読んだ。", "hoɴ↓o jon↓da."),
         ("シューズを買った。", "ɕɯː↓zɯo katta."),
         ("学校に行った。", "ɡakkoːni itta."),

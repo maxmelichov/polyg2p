@@ -1,5 +1,6 @@
 // Marshallese (Kajin M̧ajeļ), the new spelling (ļ m̧ ņ n̄ o̧, also typed ḷ ṃ ṇ ñ ọ); the old mission spelling is read with the same letters.
-// Source: Wikipedia "Marshallese language" (sounds, spelling, assimilation, voicing, number words). The surface sounds are written, not the
+// Sources: Wikipedia "Marshallese language" (sounds, spelling, assimilation, voicing); number words and %: Marshallese-English Dictionary
+// (ling.lll.hawaii.edu/dicts/MOD), headwords and example sentences. The surface sounds are written, not the
 // abstract four vowels: b pˠ, p pʲ, j tʲ, t tˠ, d rʲ; stops are voiced between voiced sounds inside a word (j is zʲ), a doubled one is not.
 // The spelling does not tell the two mid heights apart (e ɛ, ō ɤ ʌ, o ɔ): one of each is written. The short vowels between consonants of different
 // places are not spelled and not written. No rule of word stress is given there, so none is written.
@@ -125,15 +126,20 @@ rˠ > n / _nˠ
 [stress]
 none
 
+[words]
+// n̄ is round in these two (jẹgʷẹwil, regʷewil in the dictionary), plain in the other tens
+jon̄oul tʲoŋʷoulʲ
+ron̄oul rʷoŋʷoulʲ
+
 [num]
-0: ejeļok
+0: ejjeļo̧k
 1: juon
 2: ruo
 3: jilu
 4: emān
 5: ļalem
 6: jiljino
-7: jimjuon
+7: jiljilimjuon
 8: ralitōk
 9: ratimjuon
 10: jon̄oul[ >>]
@@ -142,15 +148,18 @@ none
 40: en̄oul[ >>]
 50: lemn̄oul[ >>]
 60: jiljinon̄oul[ >>]
-70: jimjuonn̄oul[ >>]
+70: jiljilimjuonn̄oul[ >>]
 80: ralitōkn̄oul[ >>]
 90: ratimjuonn̄oul[ >>]
 100: jibukwi[ >>]
-200: rubukwi[ >>]
-300: << bukwi[ >>]
-1000: << taujin[ >>]
+200: rūbukwi[ >>]
+300: jilubukwi[ >>]
+400: eabukwi[ >>]
+500: << bukwi[ >>]
+1000: << to̧ujin[ >>]
 
 [symbols]
+% = bōjjāān
 & = im
 
 [letters]

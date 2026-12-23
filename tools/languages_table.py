@@ -10,18 +10,18 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs/languages.md"
-# development scores of 2026-12-22: code, score, score without the feature, why
+# development scores of 2026-12-22 (tk, bo 2026-12-23): code, score, score without the feature, why
 LIMITS = [
-    ("tk", "70.3", "94.2", "The spelling does not write vowel length. No open word list with Turkmen length was found."),
+    ("tk", "70.6", "94.2", "The spelling does not write vowel length. No open word list with Turkmen length was found."),
     ("osx", "81.0", "92.8", "The manuscripts do not write vowel length."),
     ("ur", "24.6", "66.1", "Short vowels are not written; the rule file is scored alone here. With the lexicon and the model of the package it is 71.2%."),
-    ("bo", "54.3", "76.8", "Tones: the reference leaves the tone of the last syllable out in many words, and the script does not show where a word ends."),
+    ("bo", "50.5", "71.9", "No aspiration is written in a second syllable, after the textbooks; the reference mostly has it. Tones: the reference leaves the tone of the last syllable out in many words, and the script does not show where a word ends."),
     ("nn", "61.0", "75.5", "Vowel length and silent d are only partly shown; the reference mixes dialects and transcribers."),
     ("enm", "58.0", "67.6", "Vowel length is not shown, nor whether a final e was spoken."),
     ("skr", "57.7", "", "Short vowels are not written, and there is no reading model as for Urdu."),
     ("snd", "58.5", "", "Short vowels are not written; most errors are ə for ɪ or ʊ."),
     ("mnw", "59.7", "", "The reference mixes transcribers and dialects; many words have two or more forms."),
-    ("sco", "69.2", "", "Scots has no standard spelling and the dialects differ."),
+    ("sco", "69.5", "", "Scots has no standard spelling and the dialects differ."),
     ("cor", "67.9", "", "The reference mixes the middle and the late variety without labels."),
     ("li", "59.5", "66.5", "Much of the reference is in a private spelling (s for z, uu for uː); the file follows the standard one."),
     ("fo", "64.1", "70.9", "Faroese has no spoken standard and the reference is small and mixed; most errors are in vowel length and in glides."),

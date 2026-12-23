@@ -13,7 +13,11 @@
 //!   also after `k g ƙ`: the palatalised velars are onsets, always before a vowel;
 //! * `ai`, `au` are written as the two vowels; a word that starts with a vowel starts with `ʔ`
 //!   (no Hausa word begins with a bare vowel);
-//! * no stress marks: Hausa has tone, not stress.
+//! * no stress marks: Hausa has tone, not stress;
+//! * `f` is the bilabial `ɸ` (`fy` `ɸʲ`); `n` is `ŋ` before a velar and at the end of a word, `ɲ` before `y`; a final `n` takes the
+//!   place of the next word (`gidan Bala` `ɡidam bala`, `ƙanen Gambo` `kʼaneŋ ɡambo`); the last vowel of a question is long
+//!   (`Bala ya gudu?` `ɡuduː`). Source: HAU 112, "Ilimin Kimiyyar Harshe II (Tsarin Sautin Hausa)", National Open University of
+//!   Nigeria, a phonology course written in Hausa (table of consonants, "Zaman surukuta", "Naso", "Tsawaita wasali").
 
 use crate::Out;
 
@@ -135,7 +139,14 @@ pub fn word(w: &str) -> String {
             'g' => push("ɡ", true),
             'x' => push("ks", false),
             'q' => push("kʼ", true),
-            'b' | 'd' | 'f' | 'h' | 'k' | 'l' | 'm' | 'n' | 'p' | 's' | 't' | 'v' | 'w' | 'z' => push(&c.to_string(), true),
+            'f' if nx == 'y' && is_v(at(i + 2)) => {
+                push("ɸʲ", true);
+                i += 1;
+            }
+            'f' => push("ɸ", true),
+            'n' if matches!(nx, 'k' | 'g' | 'ƙ' | 'q') || nx == '\0' && at(i.wrapping_sub(1)) != 'n' => push("ŋ", true),
+            'n' if nx == 'y' && is_v(at(i + 2)) => push("ɲ", true),
+            'b' | 'd' | 'h' | 'k' | 'l' | 'm' | 'n' | 'p' | 's' | 't' | 'v' | 'w' | 'z' => push(&c.to_string(), true),
             _ => {}
         }
         i += 1;
@@ -167,7 +178,27 @@ pub fn word(w: &str) -> String {
     r
 }
 
-pub fn join(_outs: &mut [Out]) {}
+/// Across words: a final `n` takes the place of the next consonant, and the last vowel before a question mark is long.
+pub fn join(outs: &mut [Out]) {
+    for i in 0..outs.len() {
+        if outs[i].ph.ends_with('ŋ') && !outs[i].pause_after {
+            let place = match outs.get(i + 1).and_then(|o| o.ph.chars().next()) {
+                Some('b' | 'ɓ' | 'm' | 'p' | 'ɸ') => 'm',
+                Some('j') => 'ɲ',
+                Some('t' | 'd' | 'ɗ' | 's' | 'z' | 'l' | 'n' | 'r' | 'ɽ' | 'ʃ') => 'n',
+                _ => 'ŋ',
+            };
+            outs[i].ph.pop();
+            outs[i].ph.push(place);
+        }
+        if outs[i].punct.contains('?') {
+            let mut c = outs[i].ph.chars().rev();
+            if c.next().is_some_and(is_v) && !c.next().is_some_and(is_v) {
+                outs[i].ph.push('ː');
+            }
+        }
+    }
+}
 
 const ONES: [&str; 10] = ["sifili", "ɗaya", "biyu", "uku", "huɗu", "biyar", "shida", "bakwai", "takwas", "tara"];
 const TENS: [&str; 10] = ["", "goma", "ashirin", "talatin", "arba'in", "hamsin", "sittin", "saba'in", "tamanin", "casa'in"];
@@ -294,6 +325,13 @@ mod tests {
             ("k'wai", "kʼʷai"),
             ("hajji", "hadʒːi"),
             ("labudda", "labudːa"),
+            ("nama", "nama"),
+            ("hanta", "hanta"),
+            ("hanya", "haɲja"),
+            ("hankaka", "haŋkaka"),
+            ("can", "tʃaŋ"),
+            ("fara", "ɸaɽa"),
+            ("fyaɗe", "ɸʲaɗe"),
         ] {
             assert_eq!(word(w), p, "{w}");
         }

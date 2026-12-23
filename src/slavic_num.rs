@@ -1702,7 +1702,7 @@ fn lv_ending(w: &str) -> Option<&'static str> {
     })
 }
 
-fn ord_lv(n: u64, end: &str) -> Option<String> {
+pub(crate) fn ord_lv(n: u64, end: &str) -> Option<String> {
     if n == 0 || n >= 3000 {
         return None;
     }

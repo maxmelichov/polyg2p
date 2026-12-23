@@ -5,6 +5,10 @@
 // the circumflex is a long vowel; ou before a vowel is w; C'C is a long consonant (pâl'la). r, d, p, s, t, x, z at the end are silent.
 // en is ɑ̃ here: the vowel table of the page (marked as unsourced there) gives ɛ̃, the word list ɑ̃. ein and ien are ɛ̃.
 // h is written both sounded and silent; silent here in histouaithe, heuthe, houme and before ui, sounded elsewhere.
+// Les Pages Jèrriaises, "La prononciâtion du Jèrriais" (in Jèrriais): l'y is l after a vowel (la Fanmil'ye) and y after a consonant (rîsibl'ye,
+// l'oncl'ye); final on is a slightly nasal ou (maîson, ouongnon); x is z in souaixante, x in Extchûthez-mé; î long, în long and nasal.
+// Office du Jèrriais, "Numbers in Jèrriais": the counting forms (ieune, sé, hui, neu), siêx and dgiêx before another number word, dgiêx-sept
+// with z and the stress on dgiêx.
 // Stress on the last syllable, as in French; no description of it was found.
 name = Jèrriais
 alias = nrf-je jerriais
@@ -95,6 +99,12 @@ j > ʒ
 k > k
 ck > k
 l > l
+l'y > l / {V}_
+l'y > j / {C}_
+l'ye > l / {V}_#
+l'ye > j / {C}_#
+l'yes > l / {V}_#
+l'yes > j / {C}_#
 l > 0 / _i[aoueéèêâôî] | _y{V}
 ll > l
 m > m
@@ -112,7 +122,8 @@ oeu > œ
 œu > ø
 œ > œ
 oi > wa
-on > õ / _{C} | _#
+on > ũ / _# | _s#
+on > õ / _{C}
 ôn > õː / _{C} | _#
 om > õ / _[bp]
 ou > u
@@ -145,6 +156,7 @@ un > ø̃ / _{C} | _#
 v > v
 w > w
 x > s
+x > ks / e_{C}
 x > z / {V}_{V}
 xi > ɡzi / #e_
 y > j
@@ -181,10 +193,13 @@ final
 [words]
 les lɛ
 des dɛ
-souaixante swɛsˈɑ̃t
+souaixante swɛzˈɑ̃t
+dgiêx-sé d͡ʒˈɛːzse
+dgiêx-hui d͡ʒˈɛːzɥi
+dgiêx-neu d͡ʒˈɛːznø
 mille mˈil
-million miljˈõ
-millions miljˈõ
+million miljˈũ
+millions miljˈũ
 
 [clitics]
 la lé l' les un eune dé d' du des au as à et i' il j' jé tu ou oulle nou n' né qu' qué qui à en dans par pouor sus
@@ -222,8 +237,14 @@ la lé l' les un eune dé d' du des au as à et i' il j' jé tu ou oulle nou n' 
 90: nénante[ >>]
 100: chent[ >>]
 200: << chents[ >>]
+600: siêx chents[ >>]
+700: << chents[ >>]
 1000: mille[ >>]
 2000: << mille[ >>]
+6000/1000: siêx mille[ >>]
+7000/1000: << mille[ >>]
+10000/1000: dgiêx mille[ >>]
+11000/1000: << mille[ >>]
 1000000: un million[ >>]
 2000000: << millions[ >>]
 

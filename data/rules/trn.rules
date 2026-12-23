@@ -1,0 +1,97 @@
+// Mojeño Trinitario (Bolivia, Beni) in the official alphabet of 1995/2003 (Guía del alfabeto mojeño trinitario).
+// Source: F. Rose, "Mojeño Trinitario", Journal of the International Phonetic Association 52 (2022), 562-580: a table of every sound with a
+// word in transcription and in the official spelling, the allophones, and a text in both. The list of letters also in the blog "Mi tierra
+// natal Trinidad Beni", "Idioma mojeño trinitario - el alfabeto" (in Spanish).
+// Two vowels never meet in a word: i or u between a consonant and a vowel is the palatal or labial colour of the consonant. ae is one vowel.
+// v is β, w is w; n takes the place of the next consonant; y after n is ɲ. A written accent is the stress. Without one no stress is written: it
+// depends on vowels that are no longer spoken. Vowels are dropped in the spelling as in speech.
+name = Trinitario
+alias = mojeno-trinitario mojeño-trinitario trinitario
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+V = a e i o u á é í ó ú
+
+[pre]
+(ꞌ|´|ʹ|ʻ) > ʼ
+// signs of other spellings, not in the official alphabet: the plain vowel
+ä > a
+ë > e
+è > e
+ï > i
+ö > o
+ü > u
+
+[map]
+a > a
+aa > aː
+ae > ə e̯
+aee > ə eː
+e > e
+ee > eː
+i > i
+ii > iː
+o > o
+oo > oː
+u > u
+uu > uː
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+i > j / [aeoáéó]_
+ch > t͡ʃ
+g > ç
+gi > çʲ / _{V}
+j > h
+ji > hʲ / _{V}
+ju > hʷ / _{V}
+k > k
+ki > kʲ / _{V}
+ku > kʷ / _{V}
+m > m
+mi > mʲ / _{V}
+mu > mʷ / _{V}
+n > m / _[pm]
+n > ŋ / _k
+n > ɲ / _(ch|ty|g)
+n > n
+ñ > ɲ
+p > p
+pi > pʲ / _{V}
+pu > pʷ / _{V}
+r > ɾ
+ri > ɾʲ / _{V}
+s > s
+si > sʲ / _{V}
+t > t
+ts > t͡s
+tsi > t͡sʲ / _{V}
+ty > c
+v > w / _w
+v > β
+vi > βʲ / _{V}
+w > w
+y > ɲ / n_
+y > j
+ʼy > ʔʲ
+ʼ > ʔ
+// letters of Spanish names
+b > b
+c > k
+c > s / _[ei]
+d > d
+f > f
+h > 0
+l > l
+q > k
+qu > k / _[ei]
+x > h
+z > s
+- > 0
+
+[stress]
+none

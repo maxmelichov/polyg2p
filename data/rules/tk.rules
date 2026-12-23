@@ -4,6 +4,8 @@
 // which is always long, and in üý iý; the uvular q ʁ of back words; the stress. Length is given to the suffixes and
 // loans where the shape tells it, and to a list of frequent stems with a Common Turkic long vowel; elsewhere it is
 // missing from the output.
+// The suffixes with a long vowel, and b between vowels, are those of H. Yıldırım, "Türkmen Türkçesinde
+// Okuyuş ve Söyleyiş Kuralları" (Akademik Dil ve Edebiyat Dergisi, 2024), dergipark.org.tr/tr/download/article-file/3756506.
 // dot: Unicode CLDR, common/annotations (Unicode License v3)
 name = Turkmen
 alias = tuk tk-tm
@@ -43,6 +45,14 @@ an > ān / m_# | st_{SF}*# | ý_#
 a > ā / {FV}{CC}+_{CC}+{SF}*#
 a > ā / [bjh]_n{SF}*#
 a > ā / h_na{SF}*#
+// suffixes: -lap, -waç, -baz, -dar, -zar, -zat, -stan, -nama, -zada, -hor, -ýança, -agada
+a > ā / {L}{CC}+l_p# | w_ç{SF}*# | b_z{SF}*# | {L}{CC}+z_[rt]{SF}*# | st_n{SF}*# | n_ma{SF}*# | z_da{SF}*#
+a > ā / {CC}d_r{SF}*#
+a > ā / ý_nça# | ynç_#
+o > ō / {L}{CC}*h_r{SF}*#
+a > ā / _gada(n)?# | _pdyr{*}*#
+// the vowel at the end of a noun is long before the possessive endings: almamyz [almaamyz]; not in ata, eje, kaka, aga, baba, mama, nor in -saňyz "if you"
+a > ā / {L}{CC}+_(myz|ňyz){SF}*#
 üý > ǖ
 iý > ī / _{CC}
 
@@ -91,6 +101,8 @@ z > ð
 [post]
 // initial back g is a stop
 ʁ > ɢ / #_ | [nŋ]_
+// b between voiced sounds inside a word is a fricative
+b > β / ({V}|[ɾlwjzðʁ])_{V}
 b > p / _#
 d > t / _#
 d͡ʒ > t͡ʃ / _#
@@ -105,6 +117,9 @@ final
 
 [words]
 on ˈoːn
+üçin yt͡ʃˈyːn
+bütin bytˈyːn
+gündiz ɡynnˈyːð
 barada bɑɾɑdˈɑ
 
 [clitics]

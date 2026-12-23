@@ -2,15 +2,15 @@
 //!
 //! Built on the Brahmic decoder (`indic.rs`). The Punjabi rules:
 //! * tones are written as Chao letters right after the tone-bearing vowel: the voiced aspirates
-//!   `ਘ ਝ ਢ ਧ ਭ` are voiceless unaspirated word-initially with a low tone `˩` on the next vowel
-//!   (`ਘਾਤ kaː˩t`), plain voiced elsewhere with a high tone `˥` on the vowel before (`ਸੋਧਣਾ soː˥dɳaː`),
-//!   and a medial or final `ਹ` is silent with a high tone on the vowel before (`ਇਹ ɪ˥`);
+//!   `ਘ ਝ ਢ ਧ ਭ` are voiceless unaspirated word-initially, plain voiced elsewhere. One that stands before the stressed
+//!   vowel leaves a low tone `˩` on it (`ਘਾਤ kaː˩t`, `ਸੁਧਾਰ sʊdˈaː˩ɾ`, `ਭੁਗਤਾਨ pʊɡtˈaː˩n`), one after it a high tone `˥` on the vowel
+//!   before (`ਸੋਧਣਾ soː˥dɳaː`), and a medial or final `ਹ` is silent with a high tone on the vowel before (`ਇਹ ɪ˥`);
 //! * `ੱ` (addak) lengthens the next consonant (`ਉੱਡਣਾ ʊɖːɳaː`); `ੰ` and `ਂ` are the homorganic nasal before a
 //!   stop and a nasalised vowel elsewhere; `ਁ` nasalises;
 //! * schwa: word-final dropped (kept after a conjunct, which Gurmukhi hardly writes), medial dropped left
 //!   to right in VC_CV (`ਖੁਸਰਾ`, `ਸਵਰਨ`), never in the first syllable and never straight after a dropped one;
 //! * a lost medial `ਹ` colours its vowel: `-ਹਿ` ɛː, `-ਹੁ` ɔː, `ਿਹ` eː, `ੁਹ` oː (`lower_before_h`); it is read before a long vowel;
-//! * nukta letters `ਸ਼ ਕ਼ ਖ਼ ਗ਼ ਜ਼ ਫ਼ ਲ਼ ੜ` are `ʃ q x ɣ z f ɭ ɽ`. Stress on the first syllable.
+//! * nukta letters `ਸ਼ ਕ਼ ਖ਼ ਗ਼ ਜ਼ ਫ਼ ਲ਼ ੜ` are `ʃ q x ɣ z f ɭ ɽ`. Stress by weight, else on the first syllable (`stressed`).
 
 use crate::hi::{nasal_of, place};
 use crate::indic::{self, U};
@@ -112,7 +112,8 @@ fn prep(w: &str) -> String {
     while i < cs.len() {
         match cs[i] {
             '\u{0A71}' => {
-                if let Some(&n) = cs.get(i + 1) {
+                // before a vowel letter it doubles nothing (ਗਵੱਈਆ)
+                if let Some(&n) = cs.get(i + 1).filter(|c| matches!(c, '\u{0A15}'..='\u{0A39}' | '\u{0A59}'..='\u{0A5E}')) {
                     out.push(n);
                     out.push('\u{0A4D}');
                 }
@@ -155,6 +156,27 @@ fn lower_before_h(u: Vec<U>) -> Vec<U> {
     out
 }
 
+/// The stressed nucleus: a last syllable with a long vowel and a consonant (ਕਿਤਾਬ, ਸੁਧਾਰ, ਭੁਗਤਾਨ, ਇਤਿਹਾਸ); after a light first
+/// syllable a last one closed by a nasal and a stop (ਨਿਹੰਗ) or a long second one that is not the last (ਕਹਾਣੀ); else the first.
+/// M. R. Bhardwaj and N. Singh, "ਪੰਜਾਬੀ ਬੋਲੀ ਦੇ ਕੁਦਰਤੀ ਸੁਰ ਤਾਲ", marks the stress of these words; it states no rule for others.
+fn stressed(u: &[U], nuclei: &[usize]) -> usize {
+    let long = |j: usize| matches!(u[j], U::V(v) if !matches!(v, 0x05 | 0x07 | 0x09 | 0x13F | 0x141));
+    let coda = |j: usize, end: usize| u[j + 1..end].iter().filter(|x| matches!(x, U::C { .. })).count();
+    let (first, last) = (nuclei[0], nuclei[nuclei.len() - 1]);
+    if nuclei.len() < 2 {
+        return first;
+    }
+    let light = !long(first) && coda(first, nuclei[1]) <= 1 && !u[first + 1..nuclei[1]].iter().any(|x| matches!(x, U::Anu | U::Vir));
+    let closed = coda(last, u.len()) > 0;
+    if closed && (long(last) || (light && nuclei.len() == 2 && u.get(last + 1) == Some(&U::Anu))) {
+        last
+    } else if light && nuclei.len() > 2 && long(nuclei[1]) {
+        nuclei[1]
+    } else {
+        first
+    }
+}
+
 pub fn word(lw: &str) -> String {
     let w = prep(lw);
     let mut u = indic::decode(&w, indic::GURU);
@@ -169,7 +191,8 @@ pub fn word(lw: &str) -> String {
     if n >= 2 && u[n - 1] == U::Inh && (0..n - 1).any(|j| nuc(&u, &keep, j)) {
         let i = n - 1;
         // a written conjunct keeps it; the addak copy (C virama C) is a long consonant, not a conjunct
-        let cluster = i >= 3 && u[i - 2] == U::Vir && u[i - 3] != u[i - 1];
+        // and ੍ਹ is only a tone (ਪੜ੍ਹ pə˥ɽ)
+        let cluster = i >= 3 && u[i - 2] == U::Vir && u[i - 3] != u[i - 1] && !matches!(u[i - 1], U::C { off: 0x39, .. });
         if !cluster && matches!(u[i - 1], U::C { .. }) {
             keep[i] = false;
         }
@@ -191,11 +214,16 @@ pub fn word(lw: &str) -> String {
             keep[i] = false;
         }
     }
+    let nuclei: Vec<usize> = (0..n).filter(|&j| nuc(&u, &keep, j)).collect();
+    if nuclei.is_empty() {
+        return String::new();
+    }
+    let main = stressed(&u, &nuclei);
     let mut out = String::new();
     let mut last_vowel = false; // the previous segment is a vowel
     let mut vend = 0usize; // byte offset in `out` just after the last vowel (tone and nasal marks go there)
-    let mut vstart: Option<usize> = None; // byte offset of the first vowel: espeak puts ˈ right before it
-    let mut pending_low = false; // a word-initial voiced aspirate: LOW tone on the next vowel
+    let mut vstart: Option<usize> = None; // byte offset of the stressed vowel: espeak puts ˈ right before it
+    let mut pending_low = false; // a voiced aspirate before the stressed vowel: LOW tone on that vowel
     let mut has_seg = false;
     let mut i = 0;
     // a nasal sign before a stop is a consonant; after a vowel before a non-stop it nasalises
@@ -212,7 +240,9 @@ pub fn word(lw: &str) -> String {
                     _ => false,
                 };
                 if *off == 0x39 && !*nukta && !read && ((has_seg && last_vowel) || (i >= 1 && u[i - 1] == U::Vir)) {
-                    if has_seg {
+                    if i < main && u[i - 1] == U::Vir {
+                        pending_low = true; // ਪੜ੍ਹਾਈ
+                    } else if has_seg {
                         out.insert_str(vend, HIGH);
                     }
                     i += 1;
@@ -220,7 +250,7 @@ pub fn word(lw: &str) -> String {
                 }
                 let ph = cons(*off, *nukta, !has_seg);
                 if !*nukta && matches!(*off, 0x18 | 0x1D | 0x22 | 0x27 | 0x2D) {
-                    if !has_seg {
+                    if i < main {
                         pending_low = true;
                     } else if vend > 0 {
                         out.insert_str(vend, HIGH);
@@ -240,22 +270,26 @@ pub fn word(lw: &str) -> String {
             }
             U::Inh => {
                 if keep[i] {
-                    vstart.get_or_insert(out.len());
+                    if i == main {
+                        vstart = Some(out.len());
+                    }
                     out.push('ə');
                     vend = out.len();
                     last_vowel = true;
-                    if pending_low {
+                    if pending_low && i == main {
                         out.push_str(LOW);
                         pending_low = false;
                     }
                 }
             }
             U::V(v) => {
-                vstart.get_or_insert(out.len());
+                if i == main {
+                    vstart = Some(out.len());
+                }
                 out.push_str(vowel(*v));
                 vend = out.len();
                 last_vowel = true;
-                if pending_low {
+                if pending_low && i == main {
                     out.push_str(LOW);
                     pending_low = false;
                 }
@@ -312,7 +346,18 @@ mod tests {
             ("ਸ਼ਹਿਰ", "ʃˈɛː˥ɾ"),
             ("ਬਹੁਤ", "bˈɔː˥t"),
             ("ਕਿਹੜਾ", "kˈeː˥ɽaː"),
-            ("ਬਿਹਾਰ", "bˈɪɦaːɾ"),
+            ("ਬਿਹਾਰ", "bɪɦˈaːɾ"),
+            // the stress and the tone it carries, as the source writes them: [ਜੁ↘ਜਾਰ] [ਸੁ↘ਦਾਰ] [ਸੰ↘ਬਾਲ਼] [ਪੁਗ↘ਤਾਨ] [ਤਿ↘ਆਨ], but [↗ਸਾਦੂ] [↗ਲਾਬ]
+            ("ਜੁਝਾਰ", "ʤʊʤˈaː˩ɾ"),
+            ("ਸੁਧਾਰ", "sʊdˈaː˩ɾ"),
+            ("ਸੰਭਾਲ਼", "səmbˈaː˩ɭ"),
+            ("ਭੁਗਤਾਨ", "pʊɡtˈaː˩n"),
+            ("ਧਿਆਨ", "tɪˈaː˩n"),
+            ("ਕਹਾਣੀ", "kəɦˈaːɳiː"),
+            ("ਕਿਤਾਬ", "kɪtˈaːb"),
+            ("ਸਾਧੂ", "sˈaː˥duː"),
+            ("ਲਾਭ", "lˈaː˥b"),
+            ("ਪੜ੍ਹ", "pˈə˥ɽ"),
             ("ਮੁਹੰਮਦ", "mˈʊɦəmməd"),
             ("ਉੱਡਣਾ", "ˈʊɖːɳaː"),
             ("ਹੈ", "ɦˈɛː"),

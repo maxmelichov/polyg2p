@@ -1,6 +1,6 @@
 // Low German (Low Saxon): Northern Low Saxon of Hamburg, Holstein and Bremen in the Sass spelling.
-// Letter values written from general knowledge, no source opened; checked against the dev part of
-// nds_latn_broad.
+// Letter values checked against the dev part of nds_latn_broad; long and short vowels, a and o before r, final -ee: SASS
+// Schreibregeln, Hochdeutsche Langfassung §§ 4-9 (sass-platt.de).
 // What the spelling does not show, and what this file does:
 // - a in an open syllable, aa and ah are [ɔː] (maken, Water), with [aː] in loans that end in -a and before stressed suffixes
 // - ee oo öö are written [eː oː øː] (many speakers have [ɛɪ ɔʊ ɔɪ])
@@ -43,6 +43,7 @@ a > a
 a > ɔː / _{C}(e|i|ə)
 a > aː / _{C}(a|o|u) | _#
 a > a / _(ch|sch|x){V}
+// § 9: a before r at the end is written o and is [oː] (gor, Johr)
 aa > ɔː
 ah > ɔː / _~{V}
 aah > ɔː / _~{V}
@@ -116,7 +117,7 @@ nk > ŋ k
 o > ɔ
 o > oː / _{C}{V} | _#
 o > ɔ / _(ch|sch|x){V}
-o > ɔː / _r#
+o > oː / _r#
 oo > oː
 oh > oː / _~{V}
 ooh > oː / _~{V}
@@ -188,6 +189,8 @@ r > ɐ̯ / {PV}_~{PV}
 -1 / ʃ_n#
 -2 eː / {PV}{*}*_rən#
 -1 eː / {PV}{*}*_ɐ̯(t|n|st)#
+// § 4: the ee at the end is stressed (Snackeree)
+-1 eː / {PV}{*}*_#
 2 / #(b|ɡ|f)ə(ɐ̯|r)?{*}*_
 2 / #fɐ{*}*_
 2 / #fə(ɐ̯|r){*}*_
@@ -221,6 +224,25 @@ ik ˈɪk
 op ɔp
 bi biː
 wat vˈat
+// § 5 II: the vowel of these is long though it is written once
+blot blˈoːt
+dal dˈɔːl
+mal mˈɔːl
+los lˈoːs
+ok ˈoːk
+us uːs
+ut uːt
+her hˈeːɐ̯
+all ˈɔːl
+// §§ 5, 9: in some words the short a and the r are one long front a
+arbeiden ˈaːbaɪ̯dən
+farv fˈaːf
+farven fˈaːvən
+garv ɡˈaːf
+kark kˈaːk
+karken kˈaːkən
+karv kˈaːf
+narv nˈaːf
 hebben hˈɛbən
 hett hˈɛt
 as as

@@ -6,6 +6,9 @@ the letter, the tone mark and the kind of syllable; no r and no clusters with r 
 **Score.** Reference: the Isan Phonetic Dictionary of the same project (Apache 2.0, evaluation only). Words with sha256 % 5 = 0 were kept apart. Development part, 3126 words in Thai
 letters: **73.8%** right with the tones, 84.8% without them; the 2099 words of one syllable: 82.1%. A variant given by the dictionary counts as right. No fold.
 
+The tones of stopped syllables with a tone mark (`เค้ก` ˦, `จ้ะ` ˧˩, `ค่ะ` ˧˥˨) follow the table of Khon Kaen Isan in Thai, thep.blogspot.com/2019/05/esaan-tones.html: six words of the development part
+more, none fewer, not in the figures above. The dictionary has ˨ in `ค่ะ น่ะ ล่ะ`.
+
 Sources: Isan Spelling Standard; Isan Phonetic Transcription Guidelines; Wikipedia "Isan language" (numbers, letters of the finals).
 
 ## Known gaps

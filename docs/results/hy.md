@@ -73,3 +73,15 @@ with the quoted word, and a Roman numeral before դար as an ordinal. Ordinal e
 ## 2026-12-23
 
 - `արբանյակ` keeps its b (Wiktionary, Eastern Armenian /ɑɾbɑˈnjɑk/); the roots of `արբել` have pʰ.
+
+## 2026-12-23: abbreviations, compounds
+
+Source: Y. Avetisyan, Bulletin of Yerevan University, Philology 2016/3, on the decisions of the language council
+(journals.ysu.am/index.php/bulletin-ysu-philology/article/download/6560).
+
+- Capitals read by letters have ə after each consonant: `ԱՄՆ` ˈamənə, `ԽՍՀՄ` χəsəhəm (no ə at the end), and by the same reading `ԵՄ` jemə, `ԵՊՀ` jepəhə. They were `ˈamən`, `jˈem`, `jˈeph`.
+  `ՄԱԿ`, `ՆԱՏՕ` stay words.
+- The second member of a compound keeps je and vo after the linking vowel: `ամենաերկար` amenajerkˈar, `ամենաորակյալ` amenavoɹakjˈal, `բազմաոճ` bazmavˈotʃ. A list of first members in `src/hy.rs`.
+- Not written: the weak glide of `գրեի` (greyi), `Անդրեաս`, which the author gives as one of two readings and most word lists leave out.
+
+WikiPron dev (14,236 words): 81.0% before and after.

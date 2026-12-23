@@ -20,8 +20,32 @@ pass are `am.rs`'s.
 5. Proclitics for the three stems kept from Amharic's `STEMS` list: `ን ብ ዝ ከ ዘ` (`ክልተ`, `ሽድሽተ`, `ኤርትራ`).
 6. ASCII digits are read as Tigrinya number words: the parts of a compound number each take the coordinating `-ን` (`ሱሳን ክልተን` 62, `ሽሕን ትሽዓተ ሚእትን ሰማንያን ሓደን` 1981), a one-part number none (`ዓሰርተ ሓሙሽተ` 15, `ክልተ ሽሕ` 2000); a decimal point is `ነጥቢ` and the digits after it are read one by one (`3.14` `ሰለስተ ነጥቢ ሓደ ኣርባዕተ`); the thousands separator is the comma (`25,000`), and a dot separates thousands only when there are two or more of them (`1.250.000`) or one before `000` (`5.000`), so `3.141` is a decimal; `%` `$` `€` `£` `°` are `ሚእታዊ ዶላር ዩሮ ፓውንድ ዲግሪ`. A proclitic written against the digits (`ብ13`) keeps its vowel (`bɨ`); the same letter after them (`5ን`) is the suffix and does not. Ethiopic numerals (`፭`, `፳፻፱`) are read as the numbers they stand for; other symbols are not read.
 
-Gemination is not written in fidel and is not predicted: no sourced Tigrinya table exists and none is guessed.
+Gemination is not written in fidel. It is predicted in verbs only (next section); in nouns it is missing.
 Spirantisation of `k`/`q` after a vowel is not written either and not predicted.
+
+## Long consonants in verbs
+
+The method is the one described in [am.md](am.md#long-consonants-in-verbs): `src/ti_verbs.tsv` lists about 540 roots with their type, and
+the forms as templates. Type A has a long middle consonant only in the present without an ending (`ይፈልጥ` jɨfɐlːɨtʼ, `ይፈልጡ` jɨfɐltʼu),
+type B in every form (`ቀጸለ` kʼɐsʼːɐlɐ, `ይቕጽሉ` jɨxʼɨsʼːɨlu). The spelling of the present shows the type (`ይፈልጥ`, `ይቕጽል`).
+
+* One spelling can be two verbs: `ሓለፈ` *passed* and *exceeded* (long `l`). A Tigrinya teacher's register of such pairs (Araya Kassa,
+  arayakt.wordpress.com, in Tigrinya) lists 51. A root found with both types gets a mark only in the forms that show the type.
+* `ኸ` and `ቐ` write a fricative, which is never long, so a reading that needs a long one is dropped.
+* Object endings are long after `-ɐ` (`ፈለጠኒ` fɐlɐtʼɐnːi) and short after a plural subject (`ይፈልጡኒ`).
+* The `ɨ` follows from the length: a long consonant has a vowel on both sides.
+
+Compared with HornMorpho 5.3.6 (Gasser, GPL; comparison only) on frequent words that it reads as verbs:
+
+| words | words with a mark: agree | words read as verbs, no mark: agree |
+|---|---|---|
+| used while the rules were corrected | 271 of 279 (97%) | 215 of 246 |
+| other words, compared once with the rules frozen | 152 of 158 (96%) | 99 of 129 |
+
+Most disagreements without a mark are type A forms such as `ገበረ` and `ሓለፈ`, for which HornMorpho lists only the type B verb, while the register
+above gives both. The object endings were added after this comparison and are not in it.
+
+Not covered: roots of four consonants, verbs that begin with a guttural in some forms, and nouns.
 
 ## Parity with the reference Python implementation, and the epenthesis fix
 

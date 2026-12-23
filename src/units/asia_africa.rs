@@ -903,8 +903,10 @@ const ZU: UnitLang = UnitLang {
         "h=amahora",
         "min=imizuzu",
         "s=imizuzwana",
-        "km²=amakhilomitha skwele",
-        "m²=amamitha skwele",
+        // Department of Basic Education, isiZulu mathematics glossary, "area": amaskwesentimetha, amaskwekhilomitha
+        "km²=amaskwekhilomitha",
+        "m²=amaskwemitha",
+        "cm²=amaskwesentimitha",
     ],
     range: "kuya ku",
     times: "",
@@ -925,6 +927,10 @@ const XH: UnitLang = UnitLang {
         "h=iiyure",
         "min=imizuzu",
         "s=imizuzwana",
+        // Department of Basic Education, mathematics glossary, "area": izikwere zeesentimitha, zeemitha, zeekhilomitha
+        "km²=izikwere zeekhilomitha",
+        "m²=izikwere zeemitha",
+        "cm²=izikwere zeesentimitha",
     ],
     range: "ukuya ku",
     times: "",

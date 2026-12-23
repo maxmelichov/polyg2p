@@ -14,10 +14,13 @@
 //!
 //! Stress: the last syllable (the traditional description, reported by McCollum & Chen, who measure little of it); not the person endings of the predicate, the
 //! negation -ма/-ме (the syllable before it is stressed), -ша/-ше and -дай/-дей. The question particles, да/де and мен carry no
-//! stress of their own. Russian loans without a Kazakh ending keep the stress of their suffix (экономика, революция, капитализм).
+//! stress of their own (kk.wikipedia.org "Екпін"). Russian loans without a Kazakh ending keep the stress of their suffix (экономика, революция, капитализм).
 //!
 //! Not written: labial harmony of ы і (optional and receding, McCollum & Chen p. 289), the diphthongal onset of о ө,
-//! spirantisation of қ к п between vowels, Russian vowel reduction in loans.
+//! spirantisation of қ к п between vowels.
+//!
+//! Russian loans are said as in Russian (команда "каманда", коммунизм "камунизм": K. Küderinova, Baitursynuly Institute of
+//! Linguistics, tengrinews.kz): an unstressed о а is ɑ at the start and before the stress, else ə, an unstressed е я is ɪ.
 
 use crate::Out;
 
@@ -53,19 +56,30 @@ const LOAN_ENDINGS: &[(&str, usize)] = &[
     ("ива", 2), ("она", 2), ("оза", 2), ("ата", 2), ("лка", 2), ("нка", 2), ("мма", 2), ("тка", 2),
 ];
 
+/// Kazakh endings that a loan may carry.
+#[rustfmt::skip]
+const ENDINGS: &[&str] = &[
+        "лар", "лер", "дар", "дер", "тар", "тер", "ның", "нің", "дың", "дің", "тың", "тің", "ға", "ге", "қа", "ке", "ны", "ні", "ды", "ді", "ты", "ті", "мен", "бен", "пен", "мын", "мін", "бын", "бін", "пын", "пін", "сың", "сің",
+        "дік", "тік", "лық", "лік", "дық", "тық", "ы", "і", "сы", "сі", "ым", "ім", "ың", "ің", "ымыз", "іміз",
+];
+
 /// A word with the shape of a Russian loan: letters, clusters or vowel sequences native words do not have. Native endings
 /// do not hide it (студентпін, туристердің).
 pub fn loan_shape(w: &str) -> bool {
-    #[rustfmt::skip]
-    const ENDINGS: &[&str] = &[
-        "лар", "лер", "дар", "дер", "тар", "тер", "ның", "нің", "дың", "дің", "тың", "тің", "ға", "ге", "қа", "ке", "ны", "ні", "ды", "ді", "ты", "ті", "мен", "бен", "пен", "мын", "мін", "бын", "бін", "пын", "пін", "сың", "сің",
-        "дік", "тік", "лық", "лік", "дық", "тық", "ы", "і", "сы", "сі", "ым", "ім", "ың", "ің", "ымыз", "іміз",
-    ];
     bare_loan_shape(w)
         || ENDINGS.iter().any(|e| {
             // only strong evidence counts after cutting: the stem must be long enough
             w.strip_suffix(e).is_some_and(|st| st.chars().filter(|&c| is_vowel_letter(c) || c == 'у').count() >= 2 && loan_shape(st))
         })
+}
+
+/// Letters native words do not have, a cluster at the start (призма) or a last р after a stop or с (министр), я ю after a consonant (вальс, люк),
+/// к before а о, where native words have қ (команда).
+fn strong_shape(s: &[char]) -> bool {
+    let vowel = |c: char| is_vowel_letter(c) || c == 'у';
+    !s.iter().any(|c| matches!(c, 'қ' | 'ғ' | 'ң' | 'ө' | 'ұ' | 'ү' | 'і' | 'ә' | 'һ'))
+        && (s.iter().any(|c| matches!(c, 'в' | 'ф' | 'ц' | 'щ' | 'ь' | 'ъ' | 'ё' | 'э')) || s.len() > 2 && !vowel(s[0]) && !vowel(s[1]) || s.windows(2).any(|p| !vowel(p[0]) && matches!(p[1], 'я' | 'ю') || p[0] == 'к' && matches!(p[1], 'а' | 'о'))
+            || matches!(s, [.., 'б' | 'г' | 'д' | 'к' | 'п' | 'с' | 'т', 'р']))
 }
 
 fn bare_loan_shape(w: &str) -> bool {
@@ -74,11 +88,7 @@ fn bare_loan_shape(w: &str) -> bool {
         return false;
     }
     let vowel = |c: char| is_vowel_letter(c) || c == 'у';
-    if s.iter().any(|c| matches!(c, 'в' | 'ф' | 'ц' | 'щ' | 'ь' | 'ъ' | 'ё' | 'э')) {
-        return true;
-    }
-    // a cluster at the start (призма), я ю after a consonant (вальс, люк)
-    if s.len() > 2 && !vowel(s[0]) && !vowel(s[1]) || s.windows(2).any(|p| !vowel(p[0]) && matches!(p[1], 'я' | 'ю')) {
+    if strong_shape(&s) {
         return true;
     }
     if s.contains(&'ы') {
@@ -88,7 +98,8 @@ fn bare_loan_shape(w: &str) -> bool {
     let v: Vec<char> = s.iter().copied().filter(|&c| vowel(c)).collect();
     v.iter().skip(1).any(|&c| c == 'о')
         || v.contains(&'е') && v.iter().any(|&c| matches!(c, 'а' | 'о'))
-        || v.len() >= 2 && ["изм", "ист", "ика", "ия", "тет", "нт", "ин", "ий", "ум", "ус", "ада", "ама", "ата"].iter().any(|e| w.ends_with(e))
+        || v.len() >= 2 && ["изм", "ист", "ика", "ия", "тет", "нт", "ин", "ий", "ум", "ус"].iter().any(|e| w.ends_with(e))
+        || v.len() >= 3 && ["ада", "ама", "ата"].iter().any(|e| w.ends_with(e))
 }
 
 /// Particles and conjunctions without a stress of their own.
@@ -121,7 +132,21 @@ fn unstressed_tail(w: &str, nuclei: usize) -> usize {
             }
         }
     }
-    // person endings of the predicate, -ша/-ше (in the manner of), -дай/-дей (like)
+    // the request -шы/-ші after the endings of the verb (айтыңқырашы, көрсеңші, барайықшы); alone it is also the agent (жазушы)
+    if strip(&["ыңызшы", "іңізші", "ңызшы", "ңізші", "йықшы", "йікші", "саңшы", "сеңші", "йыншы", "йінші"]).is_some() {
+        return 1.min(nuclei - 1);
+    }
+    // -дай/-дей (like): баладай, келгендей; not in қандай, жағдай
+    if ["дай", "дей", "тай", "тей"].iter().filter_map(|e| w.strip_suffix(e)).any(|st| st.chars().filter(|&c| is_vowel_letter(c) || c == 'у').count() >= 2) && !["қандай", "ондай", "ұндай"].iter().any(|e| w.ends_with(e)) {
+        return 1;
+    }
+    // the predicate in the plural: барамыз, жазбаймыз, келмейсіз; баламыз "our child" and its like are nouns
+    if w.strip_suffix("амыз").or_else(|| w.strip_suffix("еміз")).is_some_and(|st| !["бал", "ан", "қал", "дал", "ап", "ат", "аға", "ағ", "шеш", "мектеп"].contains(&st))
+        || ["ймыз", "йміз", "йсыз", "йсіз", "сыңдар", "сіңдер", "сыздар", "сіздер", "мыздар"].iter().filter_map(|e| w.strip_suffix(e)).any(|st| !st.is_empty())
+    {
+        return (if w.ends_with('з') { 1 } else { 2 }).min(nuclei - 1);
+    }
+    // person endings of the predicate, -ша/-ше (in the manner of)
     if strip(&["мын", "мін", "бын", "бін", "пын", "пін", "сың", "сің"]).is_some() || strip(&["қша", "кше", "ысша", "ісше"]).is_some() {
         return 1.min(nuclei - 1);
     }
@@ -132,11 +157,37 @@ pub fn word(lw: &str) -> String {
     word_with(lw, None)
 }
 
-/// [`word`] with the stressed vowel letter (counted from the first) of a Russian loan, when a Russian dictionary has it.
-pub fn word_with(lw: &str, loan_stress: Option<usize>) -> String {
+/// A Russian word by a Russian dictionary (`stress`: its stressed vowel letter, counted from the first), bare or before a Kazakh ending: the
+/// number of letters of the Russian word and its stress. Besides [`loan_shape`] a word of three and more vowels with и or у after a consonant
+/// that the dictionary has is one (аспирантура, пирамида, музыка).
+pub fn russian_stem(lw: &str, stress: impl Fn(&str) -> Option<usize>) -> Option<(usize, usize)> {
+    let vowels = |w: &str| w.chars().filter(|&c| is_vowel_letter(c) || c == 'у').count();
+    let known = |st: &str| {
+        let s: Vec<char> = st.chars().collect();
+        let kazakh = s.iter().any(|c| "қғңөұүіәһ".contains(*c));
+        let iu = s[..s.len().max(1) - 1].windows(2).any(|p| !is_vowel_letter(p[0]) && p[0] != 'у' && matches!(p[1], 'и' | 'у'));
+        // Kazakh names have the shape е - а too (Ерлан, Кентау)
+        let v: String = s.iter().filter(|&&c| is_vowel_letter(c) || c == 'у').collect();
+        let name = matches!(v.as_str(), "еа" | "еау") && !strong_shape(&s);
+        if !kazakh && !name && (loan_shape(st) || vowels(st) >= 3 && iu) { stress(st).filter(|&k| k < vowels(st)).map(|k| (s.len(), k)) } else { None }
+    };
+    // up to three endings: республика-лар-ы-ның
+    let mut stems = vec![lw];
+    for _ in 0..4 {
+        if let Some(found) = stems.iter().find_map(|st| known(st)) {
+            return Some(found);
+        }
+        stems = stems.iter().flat_map(|st| ENDINGS.iter().filter_map(|e| st.strip_suffix(e))).filter(|st| vowels(st) >= 2).collect();
+    }
+    None
+}
+
+/// [`word`] with the Russian word in it ([`russian_stem`]), when a Russian dictionary has it.
+pub fn word_with(lw: &str, russian: Option<(usize, usize)>) -> String {
     let src: Vec<char> = lw.chars().flat_map(|c| c.to_lowercase()).filter(|c| c.is_alphabetic()).collect();
     let w: String = src.iter().collect();
-    let loan = loan_stress.is_some() || loan_shape(&w);
+    let loan = russian.is_some() || loan_shape(&w);
+    let loan_stress = russian.filter(|r| r.0 == src.len()).map(|r| r.1);
     // the vowel that colours a consonant: the one right after it, else the nearest before, else the nearest after
     let front_at = |i: usize| -> bool {
         if let Some(b) = src.get(i + 1).and_then(|&c| backness(c)) {
@@ -225,17 +276,46 @@ pub fn word_with(lw: &str, loan_stress: Option<usize>) -> String {
     let nuclei: Vec<usize> = ph.iter().enumerate().filter(|(_, p)| is_vowel_ph(p)).map(|(i, _)| i).collect();
     let n = nuclei.len();
     let stressed_letter = loan_stress.and_then(|k| src.iter().enumerate().filter(|(_, c)| is_vowel_letter(**c) || **c == 'у').nth(k)).map(|(i, _)| i);
+    let ending = LOAN_ENDINGS.iter().find(|(e, k)| loan && w.ends_with(e) && *k <= n);
     let mark = if n == 0 || CLITICS.contains(&w.as_str()) {
         None
     } else if let Some(m) = stressed_letter.and_then(|l| nuclei.iter().copied().find(|&i| from[i] == l)) {
         Some(m)
-    } else if let Some(&(_, k)) = LOAN_ENDINGS.iter().find(|(e, k)| loan && w.ends_with(e) && *k <= n) {
+    } else if let Some(&(_, k)) = ending {
         Some(nuclei[n - k])
     } else {
         Some(nuclei[n - 1 - unstressed_tail(&w, n)])
     };
+    // the vowels of a loan as in Russian (каманда, камунизм)
+    let stem = russian.map_or(src.len(), |r| r.0);
+    let tonic = match russian {
+        Some((_, k)) => src.iter().enumerate().filter(|(_, c)| is_vowel_letter(**c) || **c == 'у').nth(k).map(|(i, _)| i),
+        // елорда, емхана and names such as Ерлан have the shape too, and keep their vowels
+        None if ending.is_some() || strong_shape(&src) => mark.map(|m| from[m]),
+        None => None,
+    };
+    if let (true, Some(t)) = (loan, tonic) {
+        let pretonic = src[..t].iter().rposition(|&c| is_vowel_letter(c) || c == 'у');
+        for (i, p) in ph.iter_mut().enumerate() {
+            let l = from[i];
+            if l == t || l >= stem {
+                continue;
+            }
+            *p = match (*p, src[l]) {
+                ("o" | "ɑ", 'о' | 'а') if l == 0 || Some(l) == pretonic || l > 0 && l < t && is_vowel_letter(src[l - 1]) => "ɑ",
+                ("o" | "ɑ", 'о' | 'а') => "ə",
+                ("a", 'я') if l > t => "ə",
+                ("e" | "a", 'е' | 'я') => "ɪ",
+                (p, _) => p,
+            };
+        }
+    }
     let mut out = String::new();
     for (i, p) in ph.iter().enumerate() {
+        // a double consonant of a loan is one (камунизм)
+        if i > 0 && loan && from[i] < stem && from[i] == from[i - 1] + 1 && src[from[i]] == src[from[i - 1]] && !is_vowel_ph(p) {
+            continue;
+        }
         if Some(i) == mark {
             out.push('ˈ');
         }
@@ -369,9 +449,9 @@ mod tests {
             ("келмейді", "kˈelmejdɪ"),
             ("студентпін", "studˈentpɪn"),
             ("қазақша", "qɑzˈɑqʃɑ"),
-            ("экономика", "ekonˈomikɑ"),
-            ("революция", "ɾevoljˈutsija"),
-            ("капитализм", "kɑpitɑlˈizm"),
+            ("экономика", "ekɑnˈomikə"),
+            ("революция", "ɾɪvɑljˈutsijə"),
+            ("капитализм", "kəpitɑlˈizm"),
             ("ма", "mɑ"),
         ] {
             assert_eq!(word(w), p, "{w}");

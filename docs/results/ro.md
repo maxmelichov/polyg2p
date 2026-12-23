@@ -149,3 +149,8 @@ Speed: 20k words in 0.04 s (CLI, single core).
 * English loans are read with Romanian letter values.
 * The `-ii` genitive/plural of `-ie` nouns with stressed `i` (`bucătării`) is
   only right for the suffixes in `ie_suffix_stressed` and the `-ării` ending.
+
+## 2026-12-23
+
+* In acronyms the consonants are *fe le me ne re se* (FMI `fˌemˌeˈi`, SMS, CFR); ONG `ˌoˌenʤˈe`, OMS, IMM spelled, PC `pˌisˈi`, CV `sˌivˈi`; endings after a hyphen are read
+  (*ONG-uri, CFR-ul*). Source: DOOM 3 on dexonline.ro (entries FMI [femei], SMS [semese], ONG [oenge] ...).

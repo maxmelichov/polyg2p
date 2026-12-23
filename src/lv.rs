@@ -67,6 +67,9 @@ const DIPH: &[&str] = &["ai", "au", "ei", "ie", "ui", "iu", "eu", "oi", "ou"];
 /// Prefixes after which a vowel-initial stem makes a hiatus in a native word (`neatkarīgs`, `pieaugt`, `jāatbild`).
 const PREFIXES: &[&str] = &["ne", "pa", "sa", "no", "pie", "aiz", "uz", "iz", "at", "ap", "pār", "jā", "ie"];
 
+/// Parts of international compounds inside a word.
+const LOAN_PARTS: &[&str] = &["skop", "drom", "olog", "oloģ", "katalog", "epilog", "nekrolog", "sport", "import", "eksport", "diplom", "ronom", "onom"];
+
 /// A loan-shaped word keeps `o`: Latvian `o` is the diphthong `uo` in native words and a plain vowel in loans.
 /// Loan marks: letters foreign to native vocabulary, a vowel hiatus (`radio`, `periods`, `okeāns`), an
 /// international prefix or stem (`trans- inter- auto- tele- pro(g|j|c|d|b|f)- eiro- termo- kilo- sport-`, `kom-`, `kon-` + consonant), and
@@ -77,6 +80,10 @@ fn loan_shape(c: &[char]) -> bool {
     // plain loans without such a mark: krona, simbols (Wiktionary krōna, simbɔls); not kronis (uo)
     if w.starts_with("simbol") || w.strip_prefix("kron").is_some_and(|e| ["a", "as", "ai", "u", "ā", "ām", "ās"].contains(&e)) {
         return true;
+    }
+    // native: kantoris, Madona, kopējs (but kopēt), projām
+    if w.starts_with("kantor") || w.starts_with("madon") && !w.contains("nn") || w.starts_with("projām") {
+        return false;
     }
     if c.iter().any(|x| matches!(x, 'f' | 'h' | 'x' | 'w' | 'y' | 'q')) {
         return true;
@@ -95,9 +102,12 @@ fn loan_shape(c: &[char]) -> bool {
     }
     let starts = [
         "trans", "inter", "auto", "tele", "elektr", "prog", "proj", "proc", "prod", "prob", "prof", "eiro", "termo", "kilo", "sport", "modern", "metod",
-        "mobil", "anatom", "oper",
+        "mobil", "anatom",
     ];
     if starts.iter().any(|p| w.starts_with(p))
+        || LOAN_PARTS.iter().any(|p| w.contains(p))
+        // or- before a consonant, op-, ob-: ordenis, orķestris, opera, optika, objekts
+        || c.len() > 3 && c[0] == 'o' && (matches!(c[1], 'p' | 'b') || c[1] == 'r' && !vowel(c[2]))
         || w.starts_with("kon") && c.get(3).is_some_and(|&x| !vowel(x))
         || w.starts_with("kom")
     {
@@ -130,6 +140,9 @@ fn loan_shape(c: &[char]) -> bool {
 /// have no `o` in the stem).
 fn et_loan(c: &[char]) -> bool {
     let w: String = c.iter().collect();
+    if ["kopējs", "kopēja", "kopējā", "kopējo", "kopējais", "kopējie", "kopējās", "kopējos", "kopējam", "kopējiem", "kopējām", "kantorī"].contains(&w.as_str()) {
+        return false;
+    }
     let ika = ["ika", "ikas", "iku", "ikā", "ikai", "ikām", "ikās"].iter().any(|e| w.ends_with(e) && w.len() > e.len() + 2);
     ((1..c.len()).any(|k| c[k - 1] == 'ē' && matches!(c[k], 't' | 'j' | 'š')) || w.contains("isk") || ika)
         && c.iter().enumerate().any(|(k, &x)| x == 'o' && !(k == 1 && c[0] == 'n') && !ending_o(c, k))
@@ -141,6 +154,28 @@ fn ending_o(c: &[char], k: usize) -> bool {
     let (before, after): (String, String) = (c[..k].iter().collect(), c[k + 1..].iter().collect());
     after.is_empty() && ["āk", "isk", "ēj", "īg", "āl", "īv", "oš", "uš", "am", "ām", "ēt", "āt", "īt"].iter().any(|e| before.ends_with(e))
         || before.ends_with('j') && (after == "t" || after == "ties" || after.starts_with('š'))
+}
+
+/// Is the `o` of a loan long? Before one consonant and a case ending it is, by the consonant (telefons, autors, dialogs,
+/// ekonoms), before `-ija` (harmonija, melodija, not kopija), `-isks -ika -iķis` (elektronisks, erotika, not tropisks) and at the
+/// end (radio). Short: doktors, humors, marmors, dons, gotika and the short `-droms -hroms -broms`.
+fn long_o(c: &[char], k: usize) -> bool {
+    let after: String = c[k + 1..].iter().collect();
+    let before: String = c[..k].iter().collect();
+    let Some(x) = after.chars().next() else { return c.len() > 3 };
+    let rest = &after[x.len_utf8()..];
+    let ending = ["s", "a", "u", "ā", "i", "ī", "as", "ai", "am", "ām", "ās", "us", "os", "iem", "e", "es", "ē", "ei", "ēm"].contains(&rest);
+    if ["dokt", "hum", "marm"].iter().any(|p| before.ends_with(p)) || ["d", "g", "p"].contains(&before.as_str()) && !after.starts_with('z') {
+        return false;
+    }
+    match x {
+        'n' | 'r' | 'z' | 'd' if ending => true,
+        'g' if ending => before.ends_with('l'),
+        'm' if ending => !["dr", "hr", "br"].iter().any(|p| before.ends_with(p)),
+        'n' | 'r' | 'z' | 'd' | 'm' | 'f' | 'l' | 'ģ' if rest.starts_with("ij") => true,
+        'n' | 'r' | 'd' | 'm' | 'f' | 't' => ["isk", "ik", "iķ"].iter().any(|p| rest.starts_with(p)),
+        _ => false,
+    }
 }
 
 pub fn word(w: &str) -> String {
@@ -180,7 +215,7 @@ pub fn word(w: &str) -> String {
                     segs.push(seg(if ch == 'ī' { "iː" } else { "i" }, K::V));
                 }
             }
-            'o' => segs.push(seg(if loan && !(et_only && i == 1 && c[0] == 'n') && !ending_o(&c, i) { "o" } else { "uo" }, K::V)),
+            'o' => segs.push(seg(if loan && !(et_only && i == 1 && c[0] == 'n') && !ending_o(&c, i) { if long_o(&c, i) { "oː" } else { "o" } } else { "uo" }, K::V)),
             'ō' => segs.push(seg("oː", K::V)),
             'u' | 'ū' => segs.push(seg(if ch == 'ū' { "uː" } else { "u" }, K::V)),
             'b' => segs.push(seg("b", K::Obs)),
@@ -381,11 +416,12 @@ mod tests {
         // o is uo in native words (also in the prefix no-) and o in loans, marked by hiatus, prefix or ending
         for (w, e) in [
             ("ozols", "ˈuozuols"), ("skolotājs", "skˈuoluotaːjs"), ("notika", "nˈuotika"), ("novērtēt", "nˈuovɛːrtɛːt"),
-            ("radio", "rˈadio"), ("autobuss", "ˈautobusː"), ("organizēt", "ˈorɡanizɛːt"), ("logika", "lˈoɡika"),
+            ("radio", "rˈadioː"), ("autobuss", "ˈautobusː"), ("organizēt", "ˈorɡanizɛːt"), ("logika", "lˈoɡika"),
             ("korespondents", "kˈorɛspondɛnʦ"), ("novembrī", "nˈovɛmbriː"), ("neatkarīgs", "nˈæatkariːks"),
             // native endings keep uo, also in loans; pērkons is native
             ("ārējo", "ˈaːræːjuo"), ("aktuālāko", "ˈaktuaːlaːkuo"), ("nekavējoties", "nˈækavæːjuoties"), ("pērkona", "pˈæːrkuona"),
-            ("dators", "dˈators"),
+            ("dators", "dˈatoːrs"), ("telefons", "tˈɛlɛfoːns"),
+            ("bioloģija", "bˈioloːɟija"), ("kantoris", "kˈantuoris"), ("doktors", "dˈoktors"), ("roka", "rˈuoka"),
         ] {
             assert_eq!(p(w), e, "{w}");
         }

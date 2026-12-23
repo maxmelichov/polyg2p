@@ -1,10 +1,17 @@
 // Sidaama (Sidaamu afoo, Ethiopia), Latin orthography of 1993.
 // The letter values were written first and then checked against Wikipedia "Sidama language" (consonants, vowels); no grammar was opened.
-// The accent is not in the spelling; it is regular and written as stress, see [stress]. Numbers are left out: no checked source for the compounds.
+// The accent is not in the spelling; it is regular and written as stress, see [stress].
+// Anbessa Teferra, "The Past and Present Orthographies of Sidaama", Ethiopian Journal of Languages and Literature XV, 2019, p. 47-49
+// (ejol.aau.edu.et): two apostrophes are the single glottal stop; dh inside a word is usually long, ny always, ch mostly, also where one is
+// written (badhe, ganya, dagucho). His single apostrophe for the long glottal stop and his long ph are not followed: the word list has both short.
+// Numbers: 1 to 29, the tens, 100, 200, 1000 from Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Sidamo" (Anbessa
+// Teferra); tonaa, lemiina, mitte and -nna "and" (saatenna lemiina settu) as in the Sidaamu Afoo pupil's book, grade 4 (sreb.gov.et). 31 to 99
+// by the pattern of 21 and 11, above 100 with -nna: not in these sources. They have no word for 0 and none for the million (kume kume).
 name = Sidaama
 alias = sidamo sid-et
 script = Latn
 thousands = ,
+apostrophe = ʼ
 gold = sid_latn_broad
 
 [classes]
@@ -12,8 +19,13 @@ LV = aː eː iː oː uː
 V = a e i o u
 C = b c d f g h j k l m n p q r s t v w x y z
 
+[text]
+’’ > ʼ / {letter}_{letter}
+'' > ʼ / {letter}_{letter}
+
 [pre]
 [’'ʼ‘`] > ʼ
+ʼʼ > ʼ
 
 [map]
 ʼ > ʔ
@@ -30,11 +42,13 @@ uu > uː
 b > b
 c > t͡ʃʼ
 ch > t͡ʃ
+ch > t͡ʃː / {V}_{V}
 chch > t͡ʃː
 cch > t͡ʃː
 cc > t͡ʃʼː
 d > d
 dh > ɗ
+dh > ɗː / {V}_{V}
 dhdh > ɗː
 ddh > ɗː
 f > f
@@ -47,6 +61,7 @@ l > l
 m > m
 n > n
 ny > ɲ
+ny > ɲː / {V}_{V}
 nyny > ɲː
 p > p
 ph > pʼ
@@ -89,6 +104,35 @@ zz > zː
 // a long last vowel, else the one before the last: all 234 words of the dev part of the Wiktionary list
 -1 {LV} / _#
 penult
+
+[num]
+1: mitte
+2: lame
+3: sase
+4: shoole
+5: onte
+6: lee
+7: lamala
+8: sette
+9: honse
+10: tonne
+11: tonaa >>
+20: lemoo
+21: lemiina >>
+30: sajjoo
+31: sajjiina >>
+40: shoylloo
+41: shoylliina >>
+50: ontaa[ >>]
+60: leyaa[ >>]
+70: lamalaa[ >>]
+80: settaa[ >>]
+90: honsaa[ >>]
+100: xibbee
+101: xibbenna >>
+200: << xibbe[nna >>]
+1000: kume[nna >>]
+2000: << kume[nna >>]
 
 [letters]
 a = ei

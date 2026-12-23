@@ -24,5 +24,6 @@ There is no collapse file; `lang` equals `broad`.
 ## Known gaps
 
 * Texts without ʻokina and kahakō lose the glottal stops and the long vowels.
+* The number words agree with the converter of the University of Hawaiʻi at Hilo (wehe.hilo.hawaii.edu/numbers.php).
 * Stress is not scored (the gold has none); secondary stress and the stress of long compounds are not marked.
 * `w` is always written w; many speakers have v between vowels.

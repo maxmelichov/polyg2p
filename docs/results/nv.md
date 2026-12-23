@@ -7,7 +7,8 @@ Notation (`tools/collapse_nv.py`): the gold writes tones as accents on the vowel
 Numbers to 999,999,999 after languagesandnumbers.com, checked against the Wiktionary number module and Wikipedia "Navajo
 grammar", section Numerals. No word for the decimal mark or for % was found.
 
-Letter values written from general knowledge, no source opened; checked against the dev part of nav_latn_broad.
+Letter values: Spanish Wikipedia, "Idioma navajo" (letter table with IPA), and Wikipedia, "Navajo phonology"; checked against the dev part of
+nav_latn_broad. Both write x for h at the start of a word, the word list h; h is kept.
 No espeak voice.
 
 ## Scores

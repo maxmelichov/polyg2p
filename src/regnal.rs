@@ -87,7 +87,7 @@ fn is(list: &[&str], w: &str) -> bool {
 }
 
 /// The value of a Roman numeral in I, V, X in its standard form, 1 to 39 (Cyrillic І and Х are typed for I and X).
-fn value(w: &str) -> Option<u64> {
+pub(crate) fn value(w: &str) -> Option<u64> {
     let t: String = w.chars().map(|c| match c { 'І' => 'I', 'Х' => 'X', c => c }).collect();
     (1..40u64).find(|&n| {
         let ones = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"][n as usize % 10];

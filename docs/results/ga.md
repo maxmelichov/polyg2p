@@ -42,3 +42,4 @@ frequent differences are Ulster *-ach* `ax` and short unstressed *á ó*, Connac
 * *aghaidh, haghaidh* `ai` (was `aiiː`); Wiktionary gives Connacht `ˈai(ə)`, Ulster `əi̯`.
 * Ordinals in digits, 1 to 20: *7ú* `ʃaxt̪ˠuː` (was the letter *ú* after the cardinal), words from the number list of Wiktionary.
 * *ck* in names is one `k`.
+* `km/h`, `km/u`: *ciliméadar san uair* (was the letters). Source: speed limit bye-laws of Dún Laoghaire-Rathdown County Council, 2017, in Irish.

@@ -21,8 +21,8 @@ spelled `ː` or doubled. It does NOT merge voicing or vowel length, so the voici
 
 | set | word acc | PER |
 |---|---|---|
-| top 5 427 frequent gold words (wordfreq-weighted) | 99.4% | 0.3% |
-| all 10 095 gold words, uniform | 98.1% | 0.3% |
+| top 5 427 frequent gold words (wordfreq-weighted) | 91.5% | 4.0% |
+| all 10 095 gold words, uniform | 83.1% | 4.2% |
 | espeak-ng, frequent / all | 54.3% / 45.5% | 11.8% / 11.7% |
 
 Rules tuned on this list (the `ச`, cluster and final-stop voicing choices were set by measuring); no held-out
@@ -35,7 +35,9 @@ loan-word `ட` (voiced word-initially in `டாக்டர்`), `ஸ ஷ ஹ
 
 The rules were written and tuned against the same Wiktionary list the scores above come from; there is no held-out
 split, so the numbers are optimistic and say how well the rules reproduce that list, not how they generalise.
-Stress is not in the gold and is unscored. Re-measured on 2026-12-04 after the changes below (`tools/eval_acc.py ta --all`).
+Stress is not in the gold and is unscored. Measured on 2026-12-23 (`tools/eval_acc.py ta --all`).
+On 2026-12-04 it was 99.4% and 98.1%: a
+single `ச` at the start and between vowels was then `tʃ`, as in the list; since 2026-12-22 it is `s`, as in standard spoken Tamil. With that one letter taken as equal the second row is 97.9%.
 
 `ˈ` is written before the first vowel (espeak placement).
 

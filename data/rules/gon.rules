@@ -1,14 +1,16 @@
-// Gondi (Koitur), central India, in Devanagari and in its own two scripts, Masaram Gondi and Gunjala Gondi.
+// Gondi (Koitur), central India, in Devanagari, in the Telugu script (Adilabad) and in its own two scripts, Masaram Gondi and Gunjala Gondi.
 // Sources: Wikipedia "Gondi language" (sounds, allophones, sample text in Devanagari); r12a.github.io, "Masaram Gondi" and "Gunjala Gondi"
 // orthography notes (letter values, loss of the inherent vowel); E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy; M.
 // Penny: the numbers of Adilabad and southern Gondi).
+// CIIL and NCERT, "Gondi-Telugu Primer" (2025): the Telugu letters used for Adilabad Gondi, with short and long e and o and a mark on every
+// consonant without a vowel; ఋ ఐ ఔ ఞ ఫ భ శ ష ళ ఱ only in words of other languages.
 // Gondi has no one written standard and its dialects differ (s is h or lost in the south). The letters have the values they have in
 // Devanagari: inherent a, long vowels where written, e and o long (their length is not in the spelling). The inherent vowel is not said at
 // the end of a word, except in Masaram Gondi, which writes a halanta there. Inside a word it is always said: Gondi texts write a virama.
 // n takes the place of the next stop, s is ʂ before ʈ, v is w before u and o. The two scripts are read by way of Devanagari ([pre]).
-// No stress is written: no source describes it. Texts in the Telugu script are not read by this file.
+// No stress is written: no source describes it.
 name = Gondi
-alias = gondi koitur gno ggo wsg esg gon-deva gon-gonm gon-gong
+alias = gondi koitur gno ggo wsg esg gon-deva gon-telu gon-gonm gon-gong
 script = Deva
 status = unmeasured
 thousands = ,
@@ -21,8 +23,11 @@ GG = 𑵠 𑵡 𑵢 𑵣 𑵤 𑵥 𑵧 𑵨 𑵪 𑵫 𑵬 𑵭 𑵮 𑵯 𑵰 
 GD = अ आ इ ई उ ऊ ए ऐ ओ औ य व ब भ म क ख त थ ल ग घ द ध न च छ ट ठ ळ ज झ ड ढ ङ प फ ह र स ा ि ी ु ू े ै ो ौ ं ः ्
 C = क ख ग घ ङ च छ ज झ ञ ट ठ ड ढ ण त थ द ध न प फ ब भ म य र ल व श ष स ह ळ ड़ ढ़ ज़ फ़
 P = k kʰ ɡ ɡʱ ŋ t͡ʃ t͡ʃʰ d͡ʒ d͡ʒʱ ɲ ʈ ʈʰ ɖ ɖʱ ɳ t tʰ d dʱ n p pʰ b bʱ m j ɾ l v s s s h l ɽ ɽ d͡ʒ pʰ
+TC = క ఖ గ ఘ ఙ చ ఛ జ ఝ ఞ ట ఠ డ ఢ ణ త థ ద ధ న ప ఫ బ భ మ య ర ఱ ల వ శ ష స హ ళ
+TP = k kʰ ɡ ɡʱ ŋ t͡ʃ t͡ʃʰ d͡ʒ d͡ʒʱ ɲ ʈ ʈʰ ɖ ɖʱ ɳ t tʰ d dʱ n p pʰ b bʱ m j ɾ ɾ l v s s s h l
+TS = ా ి ీ ు ూ ృ ె ే ై ొ ో ౌ ్
 S = ा ि ी ु ू ृ े ै ो ौ ॉ ॅ ् Q
-O = ʌ a aː i iː u uː eː oː æ ɔ
+O = ʌ a aː i iː u uː e eː o oː æ ɔ
 
 [text]
 [‌‍] > 0
@@ -89,6 +94,42 @@ Q > a
 ँ > ɲ / _[चछजझ]
 ँ > ɳ / _[टठडढ]
 ँ > m / _[पफबभम]
+// Telugu script: e and o are written short and long; a consonant without a vowel is marked, so the inherent a is always said
+అ > a
+ఆ > aː
+ఇ > i
+ఈ > iː
+ఉ > u
+ఊ > uː
+ఋ > ɾ u
+ఎ > e
+ఏ > eː
+ఐ > a i̯
+ఒ > o
+ఓ > oː
+ఔ > a u̯
+ా > aː
+ి > i
+ీ > iː
+ు > u
+ూ > uː
+ృ > ɾ u
+ె > e
+ే > eː
+ై > a i̯
+ొ > o
+ో > oː
+ౌ > a u̯
+్ > 0
+ః > h
+ం > m
+ఁ > m
+[ంఁ] > ŋ / _[కఖగఘ]
+[ంఁ] > ɲ / _[చఛజఝ]
+[ంఁ] > ɳ / _[టఠడఢ]
+[ంఁ] > n / _[తథదధనసయరలవశషహ]
+{TC} > {TP}
+{TC} > {TP} a / _~{TS}
 - > 0
 {C} > {P}
 {C} > {P} ʌ / _~{S}
@@ -101,7 +142,7 @@ n > ɲ / _(t͡ʃ|t͡ʃʰ|d͡ʒ|d͡ʒʱ)
 n > ɳ / _(ʈ|ʈʰ|ɖ|ɖʱ)
 n > ŋ / _(k|kʰ|ɡ|ɡʱ)
 s > ʂ / _(ʈ|ʈʰ)
-v > w / _(u|uː|oː|ɔ)
+v > w / _(u|uː|o|oː|ɔ)
 kk > kː
 ɡɡ > ɡː
 t͡ʃt͡ʃ > t͡ʃː

@@ -66,3 +66,5 @@ a858846a3a9682e0eb901e65da5b8b952c4223fc8fa6c9bc8572a5c62e4a5f21	tests/en_homogr
 478a6bf55fa95ef9200f52c6d486e67c8037c8167c07cab5cc8eabe2073d9b0f	tests/ti_cases.tsv	unit	2026-12-22	ti rule pins; two rows updated: words of another script are read
 c704b739988446ad853bf52940e08f040550dd5f2f351fac4e279b4455163e7e	tests/am_cases.tsv	dev	2026-12-19	rules tuned on this gold (fit); ጀመረ row: the second radical of a perfective 3sg triradical is now long
 b6938bca4cab5acf6d0fd6d57af55ed08e7641e7ed63893e07ee9075e512f270	tests/am_cases.tsv	dev	2026-12-22	rules tuned on this gold (fit); both changes of 2026-12-19 and 2026-12-22
+86c6ff820463236adaac3be297b844a76d67925a4dd35ef893195168af5186d8	tests/ti_cases.tsv	unit	2026-12-23	ti rule pins; one row updated: a type B verb has its long consonant (ኸተለ)
+7740b15f7efc7b22c15c7be103f95b21748b714929312acd084008566bd3f6b8	tests/am_cases.tsv	unit	2026-12-23	am rule pins; seven rows updated: long consonants of verbs (tests/eth_verbs.rs)

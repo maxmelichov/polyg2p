@@ -193,8 +193,10 @@ fn units(w: &[u8]) -> Vec<(String, bool)> {
 
 /// Titles and the like with a period, bare and with the noun prefix `u-`.
 pub const ABBREV: &[(&str, &str)] = &[
-    ("mnu", "mnumzane"), ("umnu", "umnumzane"), ("nks", "nkosazana"), ("unks", "unkosazana"), ("nkk", "nkosikazi"), ("unkk", "unkosikazi"),
-    ("dkt", "dokotela"), ("udkt", "udokotela"), ("njl", "njalonjalo"), ("njll", "njalonjalo"), ("isb", "isibonelo"),
+    ("mnu", "mnumzane"), ("umnu", "umnumzane"), ("mnz", "mnumzane"), ("umnz", "umnumzane"), ("nks", "nkosazana"), ("unks", "unkosazana"), ("nksz", "nkosazana"), ("unksz", "unkosazana"),
+    ("nkz", "nkosazane"), ("unkz", "unkosazane"), ("nkk", "nkosikazi"), ("unkk", "unkosikazi"), ("mfu", "mfundisi"), ("umfu", "umfundisi"), ("mfn", "mfundisi"), ("umfn", "umfundisi"),
+    ("slz", "solwazi"), ("uslz", "usolwazi"), ("dkt", "dokotela"), ("udkt", "udokotela"), ("njl", "njalonjalo"), ("njll", "njalonjalo"), ("isb", "isibonelo"),
+    ("bodkt", "bodokotela"), ("boslz", "bosolwazi"), ("makz", "makhosazane"), ("makk", "makhosikazi"), ("banu", "banumzane"), ("bafu", "bafundisi"),
 ];
 
 pub fn word(w: &str) -> String {
@@ -235,6 +237,99 @@ pub fn cardinal(n: u128) -> Vec<String> {
     let mut out = Vec::new();
     zu_number(n, &mut out);
     out
+}
+
+/// A noun prefix or concord written before digits and said as one word with the number: `amaphoyisa angama-40` angamashumi amane,
+/// `ngele-11` ngeleshumi nanye, `we-1945` wenkulungwane, `isifundo sesi-2` sesibili, `abayisi-7` abayisikhombisa (Umkhandlu WesiZulu
+/// KaZwelonke, Ukuvamisa imithetho yokubhala nobhalomagama lwesiZulu, 2021, Umthetho 6.1: "kushiwo ngalolo limi olubhaliwe").
+/// `None` where the prefix does not show the form (`ka-1994`, `eli-1`): prefix and number are then read as two words.
+pub fn prefixed(head: &str, n: u128) -> Option<String> {
+    let p = head.to_ascii_lowercase();
+    let mut w = cardinal(n);
+    if n == 0 || n >= 1_000_000_000 {
+        return None;
+    }
+    let first = if n < 10 { unit(&p, n as usize)? } else { ten_up(&p, &w[0])? };
+    w[0] = first;
+    Some(w.join(" "))
+}
+
+/// 10 and up: the prefix and the first noun of the number without its first vowel
+fn ten_up(p: &str, noun: &str) -> Option<String> {
+    let stem = &noun[1..];
+    let same = ["ma", "zi", "si"].iter().any(|x| p.ends_with(x) && stem.starts_with(x));
+    if same {
+        return Some(format!("{}{stem}", &p[..p.len() - 2]));
+    }
+    if p == "i" {
+        return Some(noun.to_string());
+    }
+    // the copula: ingamashumi, iyishumi
+    if let Some(h) = p.strip_suffix("ngu") {
+        return Some(if noun.starts_with('a') { format!("{h}ng{noun}") } else { format!("{h}yi{stem}") });
+    }
+    if noun.starts_with('a') {
+        return p.ends_with("ku").then(|| format!("{p}{stem}"));
+    }
+    if p == "a" || p.ends_with("zi") || p.ends_with("ba") {
+        return Some(format!("{p}yi{stem}"));
+    }
+    // the class of the number noun is not that of amashumi: eziyizinkulungwane
+    if let Some(h) = p.strip_suffix("ngama") {
+        return Some(format!("{h}yi{stem}"));
+    }
+    if let Some(h) = p.strip_suffix("ama") {
+        return Some(format!("{h}ayi{stem}"));
+    }
+    if p.ends_with("emi") {
+        return Some(format!("{}eyi{stem}", &p[..p.len() - 3]));
+    }
+    (p.ends_with("yi") || p.ends_with('e')).then(|| format!("{p}{stem}"))
+}
+
+fn unit(p: &str, n: usize) -> Option<String> {
+    // sithupha, sikhombisa, sishiyagalombili, sishiyagalolunye
+    let noun = if n >= 6 { &ABSTRACT[n][1..] } else { "" };
+    let stem = ["", "nye", "bili", "thathu", "ne", "hlanu"].get(n).copied().unwrap_or("");
+    let end = |x: &str| p.ends_with(x);
+    if matches!(p, "yoku" | "woku" | "loku" | "soku" | "zoku" | "boku") && n == 1 {
+        return Some(format!("{p}qala"));
+    }
+    if end("si") {
+        return match n {
+            1 => None,
+            2..=5 => Some(format!("{p}{stem}")),
+            _ => Some(format!("{}{noun}", &p[..p.len() - 2])),
+        };
+    }
+    if end("ku") {
+        return Some(if n < 6 { format!("{p}{stem}") } else { format!("{p}yi{noun}") });
+    }
+    if n == 1 {
+        return None;
+    }
+    if p == "a" {
+        return Some(C6[n].to_string());
+    }
+    if end("zi") {
+        return Some(match n {
+            2 => format!("{p}mbili"),
+            3 => format!("{p}ntathu"),
+            4 => format!("{p}ne"),
+            5 => format!("{p}nhlanu"),
+            _ => format!("{p}yi{noun}"),
+        });
+    }
+    if end("ba") {
+        return Some(if n < 6 { format!("{p}{stem}") } else { format!("{p}yi{noun}") });
+    }
+    if end("ma") {
+        return if n < 6 { Some(format!("{p}{stem}")) } else { p.strip_suffix("ama").map(|h| format!("{h}ayi{noun}")) };
+    }
+    if end("emi") {
+        return Some(if n < 6 { format!("{p}{stem}") } else { format!("{}eyi{noun}", &p[..p.len() - 3]) });
+    }
+    (end("yi") && n >= 6).then(|| format!("{p}{noun}"))
 }
 
 const ABSTRACT: [&str; 10] = ["", "kunye", "kubili", "kuthathu", "kune", "kuhlanu", "isithupha", "isikhombisa", "isishiyagalombili", "isishiyagalolunye"];
@@ -405,6 +500,17 @@ mod tests {
         ] {
             assert_eq!(word(w), p, "{w}");
         }
+    }
+
+    #[test]
+    fn prefix_and_number_are_one_word() {
+        for (p, n, w) in [
+            ("angama", 40, "angamashumi amane"), ("ngele", 11, "ngeleshumi nanye"), ("we", 1945, "wenkulungwane namakhulu ayisishiyagalolunye namashumi amane nanhlanu"),
+            ("wezi", 2005, "wezinkulungwane ezimbili nanhlanu"), ("sesi", 2, "sesibili"), ("abayisi", 7, "abayisikhombisa"), ("abayi", 10, "abayishumi"), ("ngu", 30, "ngamashumi amathathu"),
+        ] {
+            assert_eq!(prefixed(p, n).as_deref(), Some(w), "{p}-{n}");
+        }
+        assert_eq!(prefixed("ka", 1994), None);
     }
 
     #[test]

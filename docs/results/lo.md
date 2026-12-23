@@ -33,6 +33,8 @@ espeak-ng has no Lao voice.
 ## Known gaps
 
 * Segmentation is not measured: no segmented Lao text with a known licence was at hand.
+* `໊` is ˧˥ here, as in the word list (two loans). The Lao Wikipedia (ອັກສອນລາວ, table of tones) gives it the tone of `ຂ້າ` ˧˩ in open and nasal
+  syllables and ˧ in stopped ones; the mark is rare (16 words of the word list).
 * Loans keep a stop where speakers may say `s` (`ອີສເຕີ`).
 * `ຊມ` is both centimetre and hour in CLDR; it is read as centimetre.
 * Ranges (`5-10`) have no word for the hyphen.

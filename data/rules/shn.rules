@@ -6,8 +6,8 @@
 // The clusters ၵျ ၶျ သျ have the values of the English Wiktionary (Module:shn-pron).
 // Letters for Pali and foreign sounds (ၷ ၹ ၻ ၿ ႀ and others) have the values of the letter table of "Shan alphabet".
 // Numbers: P. Hopple in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy) for the words to 2000,
-// spelled as in the number list of the English Wiktionary (0 to 100) and its entries ႁဵင် 10³, မိုၼ်ႇ 10⁴, သႅၼ် 10⁵; no word for a million was found, it is
-// read as ten times 10⁵.
+// spelled as in the number list of the English Wiktionary (0 to 100) and its entries ႁဵင် 10³, မိုၼ်ႇ 10⁴, သႅၼ် 10⁵; လၢၼ်ႉ 10⁶ from the number table of
+// th.wikipedia.org/wiki/ภาษาไทใหญ่ (/la̰ːn/, ล้าน), used so in shn.wikipedia.org/wiki/လိၵ်ႈတႆး (4.7 လၢၼ်ႉ).
 name = Shan
 alias = shn-mm tai-yai
 script = Mymr
@@ -156,6 +156,7 @@ none
 2000: << ႁဵင်[ >>]
 10000: << မိုၼ်ႇ[ >>]
 100000: << သႅၼ်[ >>]
+1000000: << လၢၼ်ႉ[ >>]
 %%unit
 1: ဢဵတ်း
 2: =%main=

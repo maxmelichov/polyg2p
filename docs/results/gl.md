@@ -31,10 +31,12 @@ On dev 96.5% of the words are right when open and closed e/o count as the same; 
 
 ## Known gaps
 
-* e/o quality in words outside the ending rules, in verb forms (*bebe, come*), and before the stress, where the gold opens some
+* e/o quality in words outside the ending rules, and before the stress, where the gold opens some
   learned words (*equipo, organizar*).
 * x is `ʃ` between vowels; `ks` in the other words with ex-, in xc, xt and a few listed ones (*taxi, próximo, taxista*), so *asfixia, elixir* are wrong.
 
 ## 2026-12-23
 
 - `taxista prefixo sufixo paradoxo axioma marxismo xilófono plexo galaxia sintaxe boxeo saxofón saxón xerografía hexágono` have ks (marked [ks] in the dictionary of the Real Academia Galega); `xeroglífico, Xerome` keep ʃ.
+* The present of *-er* and *-ir* verbs opens e and o in *-es, -e, -en* (*bebe, come, dorme*); *querer, poder, esquecer* always. Source: Real Academia Galega / ILG,
+  "Normas ortográficas e morfolóxicas", 17.2.5. Dev 58.8 -> 58.7% broad, 86.8% unchanged.

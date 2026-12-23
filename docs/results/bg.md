@@ -38,8 +38,19 @@ and keeps vowel reduction and palatalisation.
 
 `18-и`, `5-а`, `4-о` take the bare ending; `Борис III`, `II световна война` are ordinals.
 
+## Stressed suffixes (2026-12-23)
+
+Stressed on the suffix: `-як -яч -яр -лък`, `-отия`, `-джия -чия`, `-илище -алище` (the vowel before л), `-тик -хник` of persons (`техник`). Source: Patseva 2024, monograph
+of Sofia University, tables 11 to 18,
+https://slav.uni-sofia.bg/wp-content/uploads/2024/12/2024_Patseva_monografia_Morfologichni_i_-prozodichni.pdf. On the 36,947
+WikiPron dev words (`tools/eval_rules.py bg`): 66.4% before, 66.5% after, 4.4% phone errors; unstressed `-як` and `-тик` (`лиляк`, `паяк`, `авиатик`) are lost. The accented list was not scored again.
+
 ## Known limits
 
 - Homographs (`пара` steam / coin, `вълна` wave / wool) take one reading; an accent typed in the text (`пара́`) is obeyed.
 - The numerals 1 and 2 before a unit are masculine, so feminine and neuter units are not in the table.
 - The first-person and short-article ending `ə` for stressed `-а` is known for a word list only (`SCHWA_A`).
+
+## Compounds with digits
+
+`30-годишна` is one word, тридесетгодишна. Source: https://bg.wikipedia.org/wiki/Тридесетгодишна_война; the other numbers and adjectives follow it, no rule was found.

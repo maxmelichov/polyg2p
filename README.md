@@ -103,9 +103,9 @@ polyg2p reads more than 900 languages and scripts in three groups.
 
 **Built in.** 75 languages have their own Rust module. The table scores 65 of them.
 
-**Rule files.** 899 more languages and scripts are plain-text files in `data/rules/` that anyone can read and correct
+**Rule files.** 915 more languages and scripts are plain-text files in `data/rules/` that anyone can read and correct
 ([format](docs/rule-files.md)). [docs/languages.md](docs/languages.md) lists every one with its score: 187 are measured on at
-least 50 test words, 233 have only a small or mixed reference, and 479 have none, so nobody has checked them.
+least 50 test words, 233 have only a small or mixed reference, and 495 have none, so nobody has checked them.
 
 **Without a comparable word score.** These are scored in other ways on their own pages: [Japanese](docs/results/ja.md) `ja`,
 [Thai](docs/results/th.md) `th`, [Lao](docs/results/lo.md) `lo`, [Burmese](docs/results/my.md) `my`, [Khmer](docs/results/km.md) `km`,
@@ -141,7 +141,7 @@ Percent of words read exactly like a Wiktionary pronunciation ([WikiPron](https:
 | [Dutch](docs/results/nl.md) | `nl` | **99.1%** | 96.8% | **82.5%** | 67.9% | 45,872 |  |
 | [Swedish](docs/results/sv.md) | `sv` | **98.7%** | 95.6% | **83.7%** | 58.5% | 5,082 |  |
 | [Norwegian Bokmål](docs/results/nb.md) | `nb` | **93.1%** | 69.4% | **84.2%** | 44.1% | 2,726 |  |
-| [Danish](docs/results/da.md) | `da` | **89.0%** | 47.2% | **68.5%** | 10.0% | 7,139 |  |
+| [Danish](docs/results/da.md) | `da` | **90.0%** | 47.2% | **71.2%** | 10.0% | 7,139 |  |
 | [Afrikaans](docs/results/af.md) | `af` |  |  | **86.0%** | 83.4% | 2,076 |  |
 | [Luxembourgish](docs/results/lb.md) | `lb` |  |  | **92.1%** | 69.8% | 3,893 |  |
 | [Catalan](docs/results/ca.md) | `ca` | **94.1%** | 93.2% | **95.8%** | 92.5% | 42,559 |  |
@@ -155,43 +155,43 @@ Percent of words read exactly like a Wiktionary pronunciation ([WikiPron](https:
 | [Polish](docs/results/pl.md) | `pl` | **99.8%** | 91.5% | **99.0%** | 97.5% | 148,992 |  |
 | [Czech](docs/results/cs.md) | `cs` | **99.9%** | 96.4% | **97.9%** | 94.2% | 64,350 |  |
 | [Slovak](docs/results/sk.md) | `sk` | **94.5%** | 70.4% | **94.0%** | 72.6% | 15,894 |  |
-| [Slovenian](docs/results/sl.md) | `sl` | **97.0%** | 85.7% | **97.0%** | 88.9% | 5,177 |  |
+| [Slovenian](docs/results/sl.md) | `sl` | **97.1%** | 85.7% | **97.4%** | 88.9% | 5,177 |  |
 | [Croatian](docs/results/hr.md) | `hr` | **98.9%** | 98.7% | **98.7%** | 96.9% | 26,486 |  |
 | [Serbian](docs/results/sr.md) | `sr` |  |  | **98.9%** | 97.0% | 23,501 |  |
 | Bosnian | `bs` | **98.9%** | 98.7% | **98.7%** | 96.9% | 26,486 |  |
 | [Macedonian](docs/results/mk.md) | `mk` | **99.7%** | 91.7% | **99.7%** | 94.6% | 63,024 |  |
-| [Bulgarian](docs/results/bg.md) | `bg` | **81.8%** | 76.9% | **83.9%** | 52.9% | 46,174 |  |
+| [Bulgarian](docs/results/bg.md) | `bg` | **81.8%** | 76.9% | **84.0%** | 52.9% | 46,174 |  |
 | [Lithuanian](docs/results/lt.md) | `lt` | **97.7%** | 78.3% | **92.9%** | 24.7% | 15,302 |  |
 | [Latvian](docs/results/lv.md) | `lv` | **95.1%** | 81.9% | **94.6%** | 73.9% | 1,657 |  |
-| [Estonian](docs/results/et.md) | `et` |  |  | **98.1%** | 24.1% | 2,773 |  |
+| [Estonian](docs/results/et.md) | `et` |  |  | **98.4%** | 24.2% | 2,773 |  |
 | [Finnish](docs/results/fi.md) | `fi` | 99.5% | 99.5% | **99.3%** | 99.2% | 168,814 |  |
 | [Hungarian](docs/results/hu.md) | `hu` | **99.8%** | 95.2% | **98.8%** | 91.3% | 64,286 |  |
 | [Turkish](docs/results/tr.md) | `tr` | 99.7% | 99.7% | **98.8%** | 98.7% | 11,582 |  |
-| [Azerbaijani](docs/results/az.md) | `az` |  |  | **94.4%** | 88.7% | 4,034 |  |
-| [Kazakh](docs/results/kk.md) | `kk` |  |  | **55.4%** | 53.1% | 1,736 |  |
+| [Azerbaijani](docs/results/az.md) | `az` |  |  | **93.7%** | 88.7% | 4,034 |  |
+| [Kazakh](docs/results/kk.md) | `kk` |  |  | **75.6%** | 53.1% | 1,736 |  |
 | [Uzbek](docs/results/uz.md) | `uz` |  |  | **96.1%** | 39.1% | 330 |  |
-| [Mongolian](docs/results/mn.md) | `mn` |  |  | **93.2%** |  | 3,528 |  |
+| [Mongolian](docs/results/mn.md) | `mn` |  |  | **91.6%** |  | 3,528 |  |
 | [Georgian](docs/results/ka.md) | `ka` |  |  | **99.9%** | 86.9% | 20,865 |  |
 | [Armenian](docs/results/hy.md) | `hy` |  |  | **95.6%** | 82.1% | 17,736 | `hyw` (Western) |
 | [Arabic (MSA)](docs/arabic.md) | `ar` | **93.0%** | 73.3% | **75.0%** | 42.4% | 14,272 | the dialects ([below](#arabic)) |
-| [Hindi](docs/results/hi.md) | `hi` | **99.4%** | 93.3% | **96.1%** | 73.6% | 30,377 |  |
-| [Marathi](docs/results/mr.md) | `mr` |  |  | **95.8%** | 69.1% | 4,268 |  |
+| [Hindi](docs/results/hi.md) | `hi` | **99.4%** | 93.3% | **96.3%** | 73.6% | 30,377 |  |
+| [Marathi](docs/results/mr.md) | `mr` |  |  | **95.9%** | 69.1% | 4,268 |  |
 | [Nepali](docs/results/ne.md) | `ne` |  |  | **76.7%** | 44.0% | 2,081 |  |
-| [Bengali](docs/results/bn.md) | `bn` | **86.8%** | 69.1% | **73.7%** | 48.7% | 6,520 |  |
-| [Punjabi](docs/results/pa.md) | `pa` |  |  | **85.6%** | 32.1% | 1,360 |  |
+| [Bengali](docs/results/bn.md) | `bn` | **86.7%** | 69.1% | **73.6%** | 48.7% | 6,520 |  |
+| [Punjabi](docs/results/pa.md) | `pa` |  |  | **86.0%** | 32.1% | 1,360 |  |
 | [Gujarati](docs/results/gu.md) | `gu` |  |  | **91.8%** | 65.8% | 4,086 |  |
-| [Tamil](docs/results/ta.md) | `ta` | **99.4%** | 54.3% | **98.1%** | 45.5% | 10,095 |  |
-| [Telugu](docs/results/te.md) | `te` |  |  | **99.0%** | 79.9% | 5,110 |  |
+| [Tamil](docs/results/ta.md) | `ta` | **91.5%** | 54.3% | **83.1%** | 45.5% | 10,095 |  |
+| [Telugu](docs/results/te.md) | `te` |  |  | **99.3%** | 79.9% | 5,110 |  |
 | [Kannada](docs/results/kn.md) | `kn` |  |  | **99.4%** | 62.8% | 1,707 |  |
-| [Malayalam](docs/results/ml.md) | `ml` |  |  | **87.4%** | 60.1% | 9,455 |  |
+| [Malayalam](docs/results/ml.md) | `ml` |  |  | **87.1%** | 60.1% | 9,455 |  |
 | [Sinhala](docs/results/si.md) | `si` |  |  | **88.1%** | 82.0% | 378 |  |
 | [Mandarin](docs/results/zh.md) | `zh` | **98.8%** |  | **94.9%** |  | 147,289 | `zh-tw` |
 | [Cantonese](docs/results/yue.md) | `yue` |  |  | **92.4%** | 78.8% | 106,231 |  |
 | [Korean](docs/results/ko.md) | `ko` | **99.3%** | 88.2% | **96.0%** | 59.1% | 30,421 |  |
 | [Vietnamese](docs/results/vi.md) | `vi` | **99.9%** | 74.5% | **96.6%** | 72.7% | 5,954 | `vi-vn-x-south`, `vi-vn-x-central` |
-| [Indonesian](docs/results/id.md) | `id` | **99.6%** | 88.4% | **91.6%** | 78.8% | 17,967 |  |
+| [Indonesian](docs/results/id.md) | `id` | **99.6%** | 88.4% | **91.7%** | 78.8% | 17,967 |  |
 | [Malay](docs/results/ms.md) | `ms` | **98.3%** | 95.5% | **91.2%** | 78.7% | 4,887 |  |
-| [Tagalog](docs/results/tl.md) | `tl` | **99.3%** |  | **93.6%** |  | 25,861 |  |
+| [Tagalog](docs/results/tl.md) | `tl` | **99.4%** |  | **94.4%** |  | 25,861 |  |
 | [Swahili](docs/results/sw.md) | `sw` |  |  | **97.7%** | 96.1% | 307 |  |
 | [Hausa](docs/results/ha.md) | `ha` |  |  | **99.1%** |  | 1,857 |  |
 | [Zulu](docs/results/zu.md) | `zu` |  |  | **99.4%** |  | 1,754 |  |
@@ -224,7 +224,8 @@ serves the dialect codes: `ar-lev` (Levantine), `ar-lb`, `ar-sy`, `ar-jo`, `ar-p
 standard language: on Levantine speech (SHAMS, development part) 18.4% of characters are wrong. The optional pack `ar-dialect.g2p` was
 trained on dialect text; [docs/arabic.md](docs/arabic.md) has its scores.
 
-Amharic and Tigrinya gemination is not written in the script and is not predicted. An optional word table (below, `docs/results/am.md`) adds the unwritten long consonants for the words it lists.
+Long consonants are not written in the Amharic and Tigrinya script. They are predicted for the forms of about 440 Amharic and 540 Tigrinya verb roots ([Amharic](docs/results/am.md), [Tigrinya](docs/results/ti.md));
+in nouns they are missing, except for the words of an optional Amharic table (below).
 
 [docs/benchmarks.md](docs/benchmarks.md) has every table: all gold words,
 8.8 million Tatoeba sentences, unknown English words, memory, and how the

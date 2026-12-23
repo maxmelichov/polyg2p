@@ -16,3 +16,8 @@ Sources: the institute's general table of alphabets; Wikipedia "Umbundu"; number
 `c` before another consonant or at the end of a word is `k` (`Crocodilo`, `Rick`), `ck` and a doubled consonant are one consonant, `ph` is `f`, `y` with no vowel
 behind it is `i`: the consonant table of Wikipedia "Umbundu" has no long consonants. `c` before a vowel stays `tʃ` also in Portuguese words
 (`América`), as nothing in the letters tells them apart. An acronym joined by a hyphen is spelled.
+
+## 2026-12-23: sources in the language itself
+
+A vowel, and `l v y h` between vowels, is nasal beside a nasal vowel or between a nasal consonant and `l h`: `okumola` `okumõlã` (Schadeberg, "Nasalization in Umbundu", 1982,
+hdl.handle.net/1887/8809). Portuguese names such as `Somália` get the nasal vowels too. Not measured. Portuguese and Umbundu searches found no usable source for the million.

@@ -220,6 +220,9 @@ X > 0
 // three; from the right (səmənd, məsəlmaːn, moːkləɳ)
 · << ə / _{K}# | _{K}{K} | _{K}· | #{K}_ | n{T}_
 · > 0
+// the infinitive in -ڻ ends in ʊ (ڪرڻ kərəɳʊ; Tokyo University of Foreign Studies, Sindhi grammar, chapter 11,
+// aa.tufs.ac.jp/~kmach/html/aa_sindhi/text_1/11_doushi_2.pdf)
+0 > ʊ / {O}{K}*{O}ɳ_#
 // ɪ before j after the first consonant (siːaːroː is sɪjaːroː)
 0 > ɪ / #{K}_j
 n > ŋ / _k | _kʰ | _ɡ | _ɡʱ

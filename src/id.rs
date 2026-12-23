@@ -215,10 +215,32 @@ pub fn prenormalize(text: &str, ms: bool) -> Option<String> {
                 j += 1;
             }
             let context = matches!(before.as_str(), "dunia" | "abad" | "bab" | "jilid" | "ke" | "kelas" | "bagian" | "bahagian" | "pasal" | "tahap" | "seri" | "babak" | "semester" | "triwulan");
-            if context && !at(j).is_alphanumeric() {
+            // Paus Yohanes Paulus II, Ratu Elizabeth II, Hamengkubuwono X: the number of a ruler is an ordinal
+            // (gramedia.com/literasi/angka-romawi); only after a title at most four words before, with capitalised words between them
+            let regnal = !ms && !context && {
+                // from the back, at most five words of the same clause
+                let mut words: Vec<&str> = Vec::new();
+                for w in out.split_whitespace().rev().take(5) {
+                    if w.ends_with(['.', ',', ';', ':']) {
+                        break;
+                    }
+                    words.push(w.trim_start_matches('('));
+                    if w.starts_with('(') {
+                        break;
+                    }
+                }
+                let name = words.first().is_some_and(|w| w.starts_with(|x: char| x.is_uppercase()));
+                let capitals = words.iter().take_while(|w| w.starts_with(|x: char| x.is_uppercase())).count();
+                name && words.iter().enumerate().any(|(k, w)| {
+                    let w = w.to_lowercase();
+                    (k > 0 && k <= capitals && ["paus", "raja", "ratu", "kaisar", "sultan", "tsar", "pangeran"].contains(&w.as_str()))
+                        || (k == 0 && ["hamengkubuwono", "hamengkubuwana", "pakubuwono", "pakubuwana", "mangkunegara", "mangkunegoro"].contains(&w.as_str()))
+                })
+            };
+            if (context || regnal) && !at(j).is_alphanumeric() {
                 if let Some(n) = crate::vi::roman(&c[i..j].iter().collect::<String>()) {
                     // abad XX: abad kedua puluh, Perang Dunia II: Perang Dunia Kedua (Indonesian Wikipedia, "Angka Romawi")
-                    if !ms && matches!(before.as_str(), "dunia" | "abad") {
+                    if regnal || !ms && matches!(before.as_str(), "dunia" | "abad") {
                         out.push_str(&if n == 1 { "pertama".to_string() } else { format!("ke{}", cardinal(n as u128).join(" ")) });
                     } else {
                         out.push_str(&n.to_string());
@@ -353,7 +375,7 @@ fn ascii_letters(w: &str) -> Vec<u8> {
         let m = match c {
             'a'..='z' => c as u8,
             'à' | 'á' | 'â' | 'ä' | 'ã' | 'å' => b'a',
-            'è' | 'é' | 'ê' | 'ë' => b'e',
+            'è' | 'é' | 'ê' | 'ë' | 'ĕ' => b'e',
             'ì' | 'í' | 'î' | 'ï' => b'i',
             'ò' | 'ó' | 'ô' | 'ö' | 'õ' => b'o',
             'ù' | 'ú' | 'û' | 'ü' => b'u',
@@ -400,7 +422,26 @@ pub fn word(w: &str) -> String {
     if nv(&lw) == 0 {
         return spell_consonants(&lw);
     }
-    let schwa = e_pattern(&spelled);
+    let mut schwa = e_pattern(&spelled);
+    // a written accent decides: ê pepet (EYD V, "Huruf Vokal": têras; KBBI pêpêt), ĕ pepet (Kamus Dewan), é è taling (PUEBI)
+    let marks: Vec<Option<bool>> = w
+        .chars()
+        .filter_map(|c| match c {
+            'e' => Some(None),
+            'ê' | 'ĕ' => Some(Some(true)),
+            'é' | 'è' => Some(Some(false)),
+            'ë' => Some(None),
+            _ => None,
+        })
+        .collect();
+    if marks.iter().any(Option::is_some) {
+        let es: Vec<usize> = (0..spelled.len()).filter(|&i| spelled[i] == b'e').collect();
+        for (&i, m) in es.iter().zip(&marks) {
+            if let (Some(m), Some(s)) = (m, schwa.get_mut(i)) {
+                *s = *m;
+            }
+        }
+    }
     let stress = if UNSTRESSED.contains(&s) {
         Stress::None
     } else if SECONDARY.contains(&s) {
@@ -1033,6 +1074,29 @@ mod tests {
             ("hobby", "hˈobi"),
         ] {
             assert_eq!(word(w), p, "{w}");
+        }
+    }
+
+    #[test]
+    fn written_e_accents() {
+        // EYD V: ê is ə; é and è are the two e sounds
+        for (w, p) in [("têras", "tərˈas"), ("sêrang", "sərˈaŋ"), ("sĕrang", "sərˈaŋ")] {
+            assert_eq!(word(w), p, "{w}");
+        }
+        assert_eq!(word("apél").replace('ɛ', "e"), "ˈapel");
+    }
+
+    #[test]
+    fn rulers() {
+        for (t, r) in [
+            ("Paus Yohanes Paulus II wafat", Some("Paus Yohanes Paulus kedua wafat")),
+            ("Ratu Elizabeth II", Some("Ratu Elizabeth kedua")),
+            ("Sultan Hamengkubuwono X", Some("Sultan Hamengkubuwono kesepuluh")),
+            ("Raja Karl I", Some("Raja Karl pertama")),
+            ("Bab II", Some("Bab 2")),
+            ("Pelabuhan Dumai II", None),
+        ] {
+            assert_eq!(super::prenormalize(t, false).as_deref(), r, "{t}");
         }
     }
 

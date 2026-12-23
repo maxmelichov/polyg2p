@@ -52,8 +52,19 @@ scoring; test was scored once.
   one *o* (sha256 % 5 != 0) the vowel is right in 147, before in 138.
 * *ck* of names is `k` (*Blacks*), but *Trockis* keeps `tsk`.
 * *u. c.* un citi, *u. tml., utml.* un tamlīdzīgi (tezaurs.lv); *NSA-na* spells the acronym.
-* Open: *joga, Koreja, remonts* keep `uo`; no source for the vowel was found. *Roma* has `uo` in Wiktionary.
+* *Roma* has `uo` in Wiktionary.
 
 ## More readings (2026-12-23)
 
-- `krona`, `simbols` have o, not uo (Wiktionary krōːna, simbɔls). `joga`, `Koreja`, `remonts` still have uo: no source opened writes the vowel.
+- `krona`, `simbols` have o, not uo (Wiktionary krōːna, simbɔls).
+
+## o in loans (2026-12-23)
+
+* The length is written now (`oː`): before one consonant and a case ending (*autors, dialogs, telefons*), before *-ija* (*harmonija*), *-isks -ika* (*erotika*).
+* WikiPron words with one *o* (sha256 % 5 != 0, 174): `uo` against `o` right in 149, with the length in 144. The table above folds both.
+* Open: loans without a mark of their own (*kino, joga, romāns, tomāts, despots, pols*) are read with `uo`; an openly licensed list of them would settle it.
+
+## Numerals of rulers and centuries
+
+`Pēteris I` is pirmais, `Pētera I` pirmā, `II Pasaules karš` otrais, `2. pasaules kara` otrā (`src/rulers.rs`). Source: https://lv.wikipedia.org/wiki/Pēteris_I
+("Pēteris Pirmais"), "Otrais pasaules karš".

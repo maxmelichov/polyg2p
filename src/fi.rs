@@ -2057,7 +2057,7 @@ fn numeral_piece(morphemes: &[String]) -> Piece {
 
 /// The case (and cardinal / ordinal reading) a written ending after a colon
 /// stands for: 5:n, 5:ssä, 5:een, 5:ttä; 5:s, 5:nnen, 5:nnessä.
-fn colon_case(e: &str) -> Option<(Case, bool)> {
+pub(crate) fn colon_case(e: &str) -> Option<(Case, bool)> {
     Some(match e {
         "n" => (Case::Gen, false),
         "ssa" | "ssä" => (Case::Ine, false),

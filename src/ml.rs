@@ -9,7 +9,8 @@
 //!   vowel sign `ൃ` stays voiceless (`അതൃപ്തി ˈɐtɾupti`); the au sign is written `ൗ` or `ൌ`;
 //! * `ം` is the homorganic nasal before a stop and `m` finally; `ന` is dental `n̪` before a dental stop, `ഴ` `ɻ`, `ള` `ɭ`, `റ` `r`, `ര` `ɾ`, `ഫ` `f`;
 //! * the kk of the verb endings `-ിക്കുക -ിക്കും -ിക്കുന്നു -യ്ക്കുക` is palatal, `kːj`;
-//! * stress on the first syllable (espeak writes secondary stress too; not written here).
+//! * `ന` is dental at the start of a word and doubled, alveolar elsewhere; `ത്` before a velar, a labial or `സ` is `l`; `ഃ` doubles the next consonant;
+//! * stress on the first syllable, on the second when only that one has a long vowel (secondary stress is not written).
 
 use crate::dravid::{self, Cfg};
 use crate::indic;
@@ -153,7 +154,7 @@ fn cons(off: u32) -> &'static str {
         0x15 => "k", 0x16 => "kʰ", 0x17 => "ɡ", 0x18 => "ɡʰ", 0x19 => "ŋ",
         0x1A => "c", 0x1B => "cʰ", 0x1C => "ɟ", 0x1D => "ɟʰ", 0x1E => "ɲ",
         0x1F => "ʈ", 0x20 => "ʈʰ", 0x21 => "ɖ", 0x22 => "ɖʰ", 0x23 => "ɳ",
-        0x24 => "t", 0x25 => "tʰ", 0x26 => "d", 0x27 => "dʰ", 0x28 | 0x29 => "n",
+        0x24 => "t", 0x25 => "tʰ", 0x26 => "d", 0x27 => "dʰ", 0x28 => "n", 0x29 => "N",
         0x2A => "p", 0x2B => "f", 0x2C => "b", 0x2D => "bʰ", 0x2E => "m",
         0x2F => "j", 0x30 => "ɾ", 0x31 => "r", 0x32 => "l", 0x33 => "ɭ", 0x34 => "ɻ", 0x35 => "ʋ",
         0x36 => "ʃ", 0x37 => "ʂ", 0x38 => "s", 0x39 => "h",
@@ -194,7 +195,61 @@ pub fn word(lw: &str) -> String {
             }
         }
     }
-    dravid::word(&lw, &CFG).replace("nt", "n̪t").replace("nd", "n̪d").replace("nr", "nd")
+    // ൎ (dot reph) is the older letter for ർ
+    let lw = lw.replace('\u{0D4E}', "\u{0D7C}");
+    let lw = visarga(&lw);
+    // ത് that opens a cluster is read l unless a vowel or a semivowel follows (ഉത്പത്തി, സത്കാരം are also spelled ഉൽപ്പത്തി, സൽക്കാരം);
+    // not before the nasals (ആത്മ, രത്നം) or another dental
+    let mut lw = lw;
+    for c in "കഖഗഘപഫബഭസശ".chars() {
+        lw = lw.replace(&format!("ത\u{0D4D}{c}"), &format!("ൽ{c}"));
+    }
+    // ന is dental at the start of a word, except before യ (നല്ല, but ന്യായം), and doubled; elsewhere alveolar (വനം, അവൻ).
+    // The doubled letter stands for the alveolar nn as well (എന്നെ, മിന്നൽ): the pronouns and three stems
+    let dental = lw.starts_with('ന') && !lw.starts_with("ന\u{0D4D}യ");
+    for (w, whole) in [("എന്നെ", true), ("നിന്നെ", true), ("ഉന്ന", false), ("മിന്നൽ", false), ("മിന്നുക", false), ("കന്നി", false)] {
+        if if whole { lw == w } else { lw.starts_with(w) } {
+            lw = lw.replacen("ന്ന", "ഩ്ഩ", 1);
+        }
+    }
+    let mut s = dravid::word(&lw, &CFG).replace('ˈ', "").replace("nt", "n̪t").replace("nd", "n̪d").replace("nr", "nd").replace("nː", "n̪ː");
+    if dental {
+        s = s.replacen('n', "n̪", 1);
+    }
+    stress(&s.replace('N', "n"))
+}
+
+/// ഃ inside a word doubles the consonant after it (ദുഃഖം dukkʰɐm, അന്തഃസത്ത sː) and does not voice it.
+fn visarga(w: &str) -> String {
+    let mut out = String::new();
+    let mut it = w.chars().peekable();
+    while let Some(c) = it.next() {
+        match (c, it.peek()) {
+            ('ഃ', Some(&n)) if ('ക'..='ഹ').contains(&n) => {
+                out.push(match n { 'ഖ' => 'ക', 'ഛ' => 'ച', 'ഠ' => 'ട', 'ഥ' => 'ത', x => x });
+                out.push('\u{0D4D}');
+            }
+            _ => out.push(c),
+        }
+    }
+    out
+}
+
+/// The first syllable is stressed, or the second when the vowel of the first is short and that of the second long (കാരം, but കരാർ).
+fn stress(s: &str) -> String {
+    let cs: Vec<(usize, char)> = s.char_indices().collect();
+    let vowel = |k: usize| cs.get(k).is_some_and(|x| "aeiouɐɨ".contains(x.1));
+    let long = |k: usize| cs.get(k + 1).is_some_and(|x| x.1 == 'ː');
+    let Some(a) = (0..cs.len()).find(|&k| vowel(k)) else { return s.to_string() };
+    let mut at = cs[a].0;
+    if !long(a) && !vowel(a + 1) {
+        if let Some(b) = (a + 1..cs.len()).find(|&k| vowel(k)) {
+            if long(b) {
+                at = cs[b].0;
+            }
+        }
+    }
+    format!("{}ˈ{}", &s[..at], &s[at..])
 }
 
 #[cfg(test)]
@@ -209,14 +264,14 @@ mod tests {
     fn rules() {
         for (w, e) in [
             ("എന്റെ", "ˈende"),
-            ("സന്തോഷം", "sˈɐn̪doːʂɐm"),
+            ("സന്തോഷം", "sɐn̪dˈoːʂɐm"),
             ("കാറ്റ്", "kˈaːtːɨ"),
             ("എന്ത്", "ˈen̪dɨ"),
             ("ഗ്രന്ഥം", "ɡɾˈɐn̪tʰɐm"),
             ("അവന്‍", "ˈɐʋɐn"), // legacy chillu: n + virama + ZWJ, no closing vowel
             ("അട്ടുക", "ˈɐʈːuɡɐ"),
             ("ചിരിക്കുക", "cˈiɾikːjuɡɐ"),
-            ("അടയ്ക്കുന്നു", "ˈɐɖɐkːjunːu"),
+            ("അടയ്ക്കുന്നു", "ˈɐɖɐkːjun̪ːu"),
             ("അടിക്കുറിപ്പ്", "ˈɐɖikːuripːɨ"),
             ("അങ്കം", "ˈɐŋɡɐm"),
             ("മുമ്പ്", "mˈumbɨ"),
@@ -237,6 +292,19 @@ mod tests {
             ("അതൃപ്തി", "ˈɐtɾupti"),
             ("കൗശലം", "kˈauʃɐlɐm"),
             ("പൗരൻ", "pˈauɾɐn"),
+            ("നമ്മൾ", "n̪ˈɐmːɐɭ"), // ന dental word-initially and doubled, not before യ
+            ("ന്യായം", "njˈaːjɐm"),
+            ("വന്നു", "ʋˈɐn̪ːu"),
+            ("എന്നെ", "ˈenːe"),
+            ("വനം", "ʋˈɐnɐm"),
+            ("ഉത്സവം", "ˈulsɐʋɐm"),
+            ("സത്കാരം", "sɐlkˈaːɾɐm"),
+            ("ആത്മാവ്", "ˈaːtmaːʋɨ"),
+            ("ദുഃഖം", "dˈukkʰɐm"),
+            ("അന്തഃപുരം", "ˈɐn̪dɐpːuɾɐm"),
+            ("പൎവ്വതം", "pˈɐɾʋːɐdɐm"),
+            ("കാരം", "kˈaːɾɐm"),
+            ("കരാർ", "kɐɾˈaːɾ"),
         ] {
             assert_eq!(p(w), e, "{w}");
         }

@@ -22,11 +22,24 @@ The one-syllable rows are part of the rows above.
 
 ## Known gaps
 
-* Most words are not read as words. The script marks syllables, not words, and the engine splits at the tsheg. Since 2026-12-22 two
-  syllables that stand alone, and a syllable with a nominal ending (པ པོ བ བོ མོ), are read as one word: only the first syllable keeps a low
-  tone, the falling tones are left to the last one, and a low stop inside has no aspiration. That brought the development part from 43.6%
-  to 54.3% (lang; PER in the table is from before). The test part was not scored again, so its 35.4% is the older file.
-  Longer words in running text would need word segmentation, and there is no vowel harmony.
-* 114 of the 456 development words still wrong differ only in the tone of the last syllable, which the reference leaves out there.
+* The script marks syllables, not words. Two syllables between case particles, shads or spaces are read as one word and four as two
+  (2026-12-23); longer words would need word segmentation, and there is no vowel harmony.
+* Many of the development words still wrong differ only in the tone of the last syllable, which the reference leaves out there.
 * The order of the number words from 10 000 on and the words for the decimal point, the minus sign and the symbols come
   from no source that was opened; a native speaker should check them.
+
+## 2026-12-23: words of two syllables
+
+The rules had been read off the word list; they are now those of a textbook with a Tibetan co-author (Sung and Lha Byams Rgyal, lesson 4, see the
+head of the rule file): level tone on the first syllable, high or falling on the second, no aspiration in the second (ཆུ་ཚོད tɕʰu˥˥tsøː˥˨). A Chinese
+summary says the same of phrases: 前无降调，后无低调, "no falling tone before, no low tone after" (blog.sina.com.cn/s/blog_4160338f010007t5.html).
+
+| Lhasa entries, development part (997) | word acc lang | PER lang |
+|---|---|---|
+| before | 54.4% | 14.3% |
+| four syllables as two words | 54.9% | 13.8% |
+| and no aspiration in the second syllable | 50.5% | 14.6% |
+
+With the tones left out of the comparison it is 71.9%, before 76.8%. The last step goes against the word list, which keeps the aspirate in 89 words and drops it in 32. All three descriptions drop it; the textbook calls
+the aspirated reading understood but "unnatural and unauthentic to native ears". In running text the rule also reaches any two syllables that the file takes for one word.
+Numbers are read as words, with the consonants heard between the syllables: 11 tɕuʔtɕiʔ, 14 tɕupɕi, 15 tɕø̃ŋa, 40 ɕiptɕu.

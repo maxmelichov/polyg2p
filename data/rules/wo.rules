@@ -1,6 +1,9 @@
 // Wolof (Senegal), Latin orthography of the CLAD decrees.
 // Source: Wikipedia "Wolof language" (phonology, numerals).
-// Final b j g are voiceless in speech; they are written as spelled. à is the long a of closed syllables (jàmm, làkk).
+// Decree 2005-992 of Senegal on the spelling of Wolof (Journal officiel 6280, 27 May 2006, in French): art. 5, the voiced stops are written
+// voiced at the end of a word and are voiceless there (fab [fap], soj [sɔc], néeg [neːk]), a doubled one stays; art. 11, after a closed first
+// vowel (i u é ó) every e and o of the word is closed (téere [teːre]) and only the first has the accent.
+// à is the long a of closed syllables (jàmm, làkk; Wikipedia); the decree calls it a more open a without a long counterpart.
 // Numbers: 1 to 100, 1000 and the powers of ten from UniNum, Google's table of number names (Ritchie et al. 2019,
 // Numeralbank copy); fanweer 30 as in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Wolof",
 // and in the FLORES-200 sentences; tus 0 from the Wiktionary number module. ak joins every part.
@@ -18,6 +21,13 @@ thousands = .
 V = a à ã e é ë i o ó u
 K = b d f g j k l m n p q r s t v w z
 C = b c d f g h j k l m n ñ ŋ p q r s t v w x y z
+E = e o
+F = é ó
+W = a aː ɛ ɛː e eː ə əː i iː o oː ɔ ɔː u uː
+
+[pre]
+// closed e o after a closed first vowel (art. 11); the parts of a compound with a hyphen are apart
+{E} > {F} / (#|-){C}*[iuéó]({C}|{V})*_
 
 [map]
 a > a
@@ -99,6 +109,12 @@ yy > jː
 // names: Perry
 y > i / {K}_#
 z > s
+
+[post]
+b > p / {W}_#
+d > t / {W}_#
+d͡ʒ > t͡ʃ / {W}_#
+ɡ > k / {W}_#
 
 [stress]
 mono = no

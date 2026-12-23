@@ -534,5 +534,7 @@ l = lítear
 ml = mhillilítear, millilítear
 m² = mhéadar cearnach, méadar cearnach
 km² = chiliméadar cearnach, ciliméadar cearnach
-km/h = km/u
+// km/u, in words: speed limit bye-laws of Dún Laoghaire-Rathdown County Council, 2017 (in Irish)
+km/h = chiliméadar san uair, ciliméadar san uair
+km/u = chiliméadar san uair, ciliméadar san uair
 °C = chéim Celsius, céim Celsius

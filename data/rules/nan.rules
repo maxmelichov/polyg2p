@@ -3,7 +3,7 @@
 // Sources: Wikipedia "Pe̍h-ōe-jī" (letters, IPA, tone marks), "Taiwanese Hokkien" (Taipei tone values, tone sandhi, sandhi before -á, the
 // neutral tone after --), "Hokkien numerals" (number words, IPA of eng); Wiktionary, transcriptions of Hokkien entries (ian iat with ɛ).
 // Syllables of a word are joined by hyphens: every syllable but the last takes its sandhi tone. Sandhi between separate words depends on the
-// phrase and is not modelled.
+// phrase; only the subject pronouns and kap, kah are modelled (駱嘉鵬, 台灣閩南語的連讀變調和語言節奏: 人稱代名詞做主語 and 連詞 before another word).
 // Numbers: colloquial words, with it and jī after ten; a number is read as one word, so its sandhi is that of a word.
 // o is the northern Taiwan [o]; the south says ɤ.
 name = Min Nan
@@ -14,6 +14,7 @@ status = unmeasured
 decimal = tiám
 
 [classes]
+PRO = goá góa guá lí i goán góan guán gún lán lín in Goá Góa Guá Lí I Goán Góan Guán Gún Lán Lín In
 V0 = a e i o u m n
 VA = á é í ó ú ḿ ń
 VG = à è ì ò ù m̀ ǹ
@@ -24,7 +25,7 @@ VL = a̍ e̍ i̍ o̍ u̍ m̍ n̍
 VB = ă ĕ ĭ ŏ ŭ m̆ n̆
 VD = a̋ e̋ i̋ ő ű m̋ n̋
 D = 1 2 3 4 5 7 8 9
-L = a e i o u ɔ b c g h j k l m n p s t ⁿ
+L = a e i o u ɔ b c g h j k l m n p s t x ⁿ
 V = a e i o u ɔ
 A = a e o ɔ
 N = ã ẽ õ ɔ̃
@@ -32,10 +33,13 @@ K = b g h j k l m n p s t
 T = 1 2 3 4 5 7 8 9 A B C D E F H
 
 [text]
+// a personal pronoun as the subject at the beginning of a clause, and kap, kah (and), have the sandhi tone: x is a syllable that is dropped later
+0 > x / #{PRO}_{space}{letter} | [.,?!;:]{space}{PRO}_{space}{letter} | {space}ka(p|h)_{space}{letter}
 // two hyphens: what follows has the neutral tone (q is no letter of the orthography)
 \-\- > -q / {letter}_{letter}
 
 [pre]
+x > -x / _#
 // tone marks become numbers
 {VA} > {V0}2
 {VG} > {V0}3
@@ -88,6 +92,7 @@ nn > ⁿ / {V}{D}_(h|-|#)
 4 > B / h_-{L} | hⁿ_-{L}
 8 > E / _-{L}
 4 > F / _-{L}
+-x{T}? > 0
 // nasal vowels: written with ⁿ, or after m n ng at the beginning of the syllable; the open vowel of a diphthong takes the mark
 0 > ⁿ / (#|-|q)(m|n|ng){V}+_(h|{T})
 {A} > {N} / _[iu]?h?ⁿ

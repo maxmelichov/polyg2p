@@ -26,10 +26,11 @@ The gold mixes Lengadocian, Provençal, Gascon and Limousin entries, and writes 
 
 ## Known gaps
 
-* The present in *-an -on -en* (*parlan, prenon*) looks like nouns with a silent n and gets final stress.
 * Provençal, Gascon and Limousin readings are not offered; *h* of Gascon words is silent.
 * Number words follow the Lengadocian standard (*setanta, ochanta, nonanta*); no public rule set to check them against.
 
 ## 2026-12-23
 
 - `tavan` (horsefly) has a silent n and final stress, `tabˈa`; it is no verb form in -avan.
+* The endings *-an -on -en* of verbs are unstressed with n said (*parlan* `pˈaɾlɔn`, *dison*); nouns and adjectives in *-an -on -en* keep final stress. Source: Occitan
+  Wikipedia, "Prononciacion de l'occitan" (accent rule b, *-an* atòna [ɔn]); which endings are verbs was checked on Loflòc (CC BY 4.0). Dev 49.0 / 13.1 -> 48.9% / 13.2% broad, 86.1% / 2.9% unchanged.

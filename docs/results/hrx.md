@@ -6,10 +6,14 @@ silent before most consonants, `ö ü` are e i. Numbers from 0 to millions (`fin
 **Score.** Reference: the English Wiktionary list (WikiPron `hrx_latn_broad`), development part only (words with sha256 % 5 = 0 kept apart, not scored yet): **74.5%** of 1631
 words, 6.9% phone errors with the folds of `tools/collapse_hrx.py`; 51.6% and 13.8% without them.
 
+Stressed `ea` is [eːɐ] (`Weat`, `mea`, `Tea`): Altenhofen and others, "Fundamentos para uma escrita do Hunsrückisch falado no Brasil", Contingentia 2 (2007),
+https://seer.ufrgs.br/index.php/contingentia/article/view/3867.
+
 Sources: Wiktionary "Appendix:Hunsrik pronunciation" and its number list; Wikipedia "Hunsrik", "Standard German phonology" (stress of prefixes).
 
 ## Known gaps
 
+* `oo` is read [oː], as in the word list (`Boot`, `Moos`); in the spelling of Altenhofen and others it is always the open [ɔː] (`Froo`, `Tooch`). The two spellings cannot be told apart by one word.
 * Stress and vowel length of loanwords (`Kabock`, `Politik`).
 * The Portuguese-based spelling (Wiesemann) is not read.
 

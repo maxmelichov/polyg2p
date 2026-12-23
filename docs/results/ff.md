@@ -3,6 +3,10 @@
 Rule file `data/rules/ff.rules`: Pulaar, Pular and Fulfulde in the Latin orthography. The spelling is phonemic: hooked letters are `ɓ ɗ ʔʲ`, doubled letters are long. In names `c` before a
 consonant or at the end is `k` (`Arctic`), and `y` after a consonant is `i` when no vowel follows (`Perry`, `Gypsy`).
 
+A word that is written with a vowel first begins with `ʔ` (`arde` `ʔarde`), and `nng nnj` are `ŋːɡ ɲːdʒ` (`janngude`). Source: decree 2005-988 on the spelling of
+Pulaar, articles 3 and 6 (Journal officiel du Sénégal 6280, 27 May 2006, in French: vie-publique.sn). This came after the score below, which was not run again; the
+word list writes the first `ʔ` only in part.
+
 ## Accuracy
 
 **Score.** Reference: the ASJP lists (Wichmann et al. 2022, CC BY 4.0; they tell only seven vowels apart and write no length, tone or

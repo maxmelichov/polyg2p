@@ -20,5 +20,5 @@ milioìn, miliardi as in the FLORES-200 sentences.
 
 ## Known gaps
 
-* Long vowels that the spelling does not mark (*voxe, bixo, luxe*) are short except in a few listed words.
+* Long vowels that the spelling does not mark are short, except before *x* in the last syllable but one (*bixo, voxe*; "a parma. Regole di lettura", Le Mani 1996). The same page has them long before *r* too; the word list does not (*América*), so r is left.
 * Texts in the Toso or Cornice spelling with fewer accents get the stress of the ofiçiâ rules.

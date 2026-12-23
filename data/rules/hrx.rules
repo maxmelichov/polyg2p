@@ -4,6 +4,8 @@
 // orthography), Wiktionary number list of Hunsrik; stress of prefixes and of the suffix -iere: Wikipedia "Standard German phonology".
 // b d g have no voice: p t k; p t k at the beginning before a vowel are pʰ tʰ kʰ; d between vowels is a tap; r is silent
 // before d l n s t z sch and a vowel ɐ at the end.
+// <ea> and the long u o before ch: Altenhofen and others, "Fundamentos para uma escrita do Hunsrückisch falado no Brasil", Contingentia 2 (2007)
+// (seer.ufrgs.br/index.php/contingentia/article/view/3867), which also gives <oo> the open [ɔː] (Froo); Boot, Moos of the other spelling have [oː].
 // What the spelling does not show: the stress and vowel length of loanwords (Medizin, Kanon).
 name = Hunsrik
 alias = riograndenser-hunsrückisch hunsriqueano
@@ -63,6 +65,7 @@ e > ɛ / _r{C} | _mm | _nn | _n{C} | _m{C} | _ŋ
 e > e / _{C}{C} | _χ | _ʃ
 e > e / _{C}#
 ee > eː
+ea > eː ɐ / #{C}+_
 eh > eː
 ë > e
 ëe > eː ə
@@ -185,6 +188,13 @@ first {FV}
 %iː > i
 %uː > u
 %oː > o
+
+[words]
+// long before ch, the article named above, section 5
+kuche kʰˈuːxə
+kuchel kʰˈuːxəl
+kluch klˈuːx
+vochel fˈoːxəl
 
 [clitics]
 de die das dass un in im em en der den dem is von fon met mit zu

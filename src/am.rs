@@ -528,26 +528,28 @@ pub struct Gem {
     table: Option<std::collections::HashMap<String, Vec<bool>>>,
     verbs: Option<Verbs>,
     suffixes: Option<Suffixes>,
+    /// the verb forms by root and type; always there unless the layer is switched off
+    roots: Option<&'static crate::eth_verbs::EthVerbs>,
 }
 
 impl Gem {
     pub fn load(data_dir: Option<&std::path::Path>) -> Self {
         if std::env::var_os("POLYG2P_AM_GEM").is_some_and(|v| v == "0") {
-            return Gem { table: None, verbs: None, suffixes: None };
+            return Gem { table: None, verbs: None, suffixes: None, roots: None };
         }
         let table = data_dir.and_then(|d| std::fs::read_to_string(d.join("am-gem.tsv")).ok()).map(|t| Self::parse_table(&t));
         let verbs = data_dir.and_then(|d| std::fs::read_to_string(d.join("am-verbs.tsv")).ok()).map(|t| Verbs::parse(&t));
         let suffixes = data_dir.and_then(|d| std::fs::read_to_string(d.join("am-suffix.tsv")).ok()).map(|t| Suffixes::parse(&t));
-        Gem { table, verbs, suffixes }
+        Gem { table, verbs, suffixes, roots: Some(crate::eth_verbs::EthVerbs::amharic()) }
     }
 
     pub fn from_table(table: Option<&str>) -> Self {
-        Gem { table: table.map(Self::parse_table), verbs: None, suffixes: None }
+        Gem { table: table.map(Self::parse_table), verbs: None, suffixes: None, roots: None }
     }
 
     /// The word table and the verb rules ([`Verbs`], `am-verbs.tsv`) given as text.
     pub fn from_packs(table: Option<&str>, verbs: Option<&str>) -> Self {
-        Gem { table: table.map(Self::parse_table), verbs: verbs.map(Verbs::parse), suffixes: None }
+        Gem { table: table.map(Self::parse_table), verbs: verbs.map(Verbs::parse), suffixes: None, roots: None }
     }
 
     /// Adds the suffix rules ([`Suffixes`], `am-suffix.tsv`) given as text.
@@ -577,7 +579,7 @@ impl Gem {
     }
 
     pub fn is_empty(&self) -> bool {
-        self.table.is_none() && self.verbs.is_none() && self.suffixes.is_none()
+        self.table.is_none() && self.verbs.is_none() && self.suffixes.is_none() && self.roots.is_none()
     }
 
     /// Flags (one per fidel letter) for every word; a word the table does not know has none.
@@ -591,9 +593,11 @@ impl Gem {
                 let mut f = match self.table.as_ref().and_then(|t| t.get(&key)) {
                     Some(f) => f.clone(),
                     None => {
-                        let mut f = self.verbs.as_ref().map(|v| v.flags(&key)).unwrap_or_else(|| vec![false; l.len()]);
+                        let kl: Vec<char> = key.chars().collect();
+                        let mut f = (self.roots.and_then(|r| r.marks(&kl)))
+                            .or_else(|| self.verbs.as_ref().map(|v| v.flags(&key)))
+                            .unwrap_or_else(|| vec![false; l.len()]);
                         if let Some(s) = &self.suffixes {
-                            let kl: Vec<char> = key.chars().collect();
                             for i in s.marks(&kl) {
                                 f[i] = true;
                             }

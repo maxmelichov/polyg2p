@@ -59,3 +59,7 @@ from general knowledge of the language; the gold has almost no such words, so th
 ## 2026-12-23
 
 - `1995` is bir ming to‘qqiz yuz …, `1000` alone ming (spelling rules of 1995, rule 62). The letters ş ç ğ ö of the alphabet of 2026 read as sh ch g‘ o‘ (en.wikipedia.org Uzbek_alphabet).
+
+## 2026-12-23
+
+`baʼzan`, `hamisha`, `Kobil`, `Halima` are stressed on the syllable before the last (uz.wikipedia.org "Urgʻu").

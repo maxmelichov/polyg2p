@@ -2,7 +2,7 @@
 // Sources: en.wikipedia.org Santali_language and Ol_Chiki_script (read 2026-12-22): letter values, checked final
 // stops, stress on the second syllable (loans, which the spelling does not mark, may differ). Number words:
 // AI4Bharat indic-numtowords (MIT); thousand and lakh as in E. Chan, "Numeral Systems of the World's Languages".
-// Symbols: Unicode CLDR; ᱟᱨ as in Wiktionary and Tatoeba.
+// Symbols: Unicode CLDR; per cent as in the text of sat.wikipedia.org (ᱡᱚᱫᱷᱯᱩᱨ); ᱟᱨ as in Wiktionary and Tatoeba.
 // An alphabet: every sound is written. ᱜ ᱫ ᱵ ᱡ are ɡ d b ɟ before a vowel and the checked stops kʼ tʼ pʼ cʼ at the end of a
 // word, before a hyphen (ᱼ) and before a voiceless consonant, unless ᱽ keeps them voiced; ᱷ is aspiration; ᱹ makes ᱟ ᱮ into ə ɛ; ᱸ nasal, ᱺ both.
 // Stress is on the second syllable.
@@ -82,6 +82,7 @@ initial
 
 [symbols]
 & = ᱟᱨ
+% = ᱥᱟᱭᱠᱚᱲᱟ
 ₹ = ᱴᱟᱠᱟ
 $ = ᱰᱚᱞᱟᱨ
 € = ᱭᱩᱨᱚ

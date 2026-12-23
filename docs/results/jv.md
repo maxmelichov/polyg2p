@@ -13,7 +13,9 @@ Borrowed words and names keep their last `a`, as in the lexicon: those with `f v
 dev words of the whole lexicon that end in `a` this is right in 3,579, before in 2,855. `c` at the end of a word or before a stop, a nasal or `s`, and `ck`, are
 `k` (names; no native word has them).
 
-Sources: Wikipedia "Javanese language", "Javanese orthography", "Javanese script"; Google language-resources `jv/data/lexicon.tsv`.
+`5-10 km` is read with `nganti`, `Bab II` and `abad XX` with the number words, `upm. dr.` in full.
+
+Sources: "Pedoman Umum Ejaan Bahasa Jawa Huruf Latin yang Disempurnakan" (Balai Bahasa Yogyakarta, 2011, https://archive.org/details/PUEBJ-2011: numbers, abbreviations); Wikipedia "Javanese language", "Javanese orthography", "Javanese script"; Google language-resources `jv/data/lexicon.tsv`.
 
 ## Scores
 

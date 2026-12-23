@@ -735,9 +735,14 @@ fn phrase(words: &[Vec<Syl>]) -> Vec<String> {
             if pl.co == ('ㄹ', '\0') && pl.ch != '를' {
                 let dependent = starts(&["것", "거야", "거예", "거에", "거라", "거니", "거고", "거면", "거지", "거다", "거든", "겁니", "수가", "수는", "수도", "수를", "수밖", "수록", "수조차", "수야", "수있", "수없", "줄은", "줄을", "줄도", "줄알", "줄모", "적에", "적이", "적의", "듯"])
                     || is(&["거", "게", "건", "건데", "걸", "수", "데", "데가", "데는", "데도", "데를", "줄", "적", "적도", "적은", "바", "바를", "바가", "바에", "바는", "바도", "게요", "걸요"]);
-                if dependent && p != "일" && p != "칠" && p != "팔" || adnominal_l(prev) {
+                // 열 and 여덟 tense the counter after them: 열 개 열깨, 여덟 장 여덜짱 (National Institute of Korean Language, 표준 발음법의 이해)
+                let counted = p.ends_with('열') && (p == "열" || NATIVE_TENS[1..].iter().any(|t| p.starts_with(t))) && NATIVE.contains(&s.as_str());
+                if dependent && p != "일" && p != "칠" && p != "팔" || adnominal_l(prev) || counted {
                     w[0].tense = true;
                 }
+            }
+            if pl.ch == '덟' && NATIVE.contains(&s.as_str()) {
+                w[0].tense = true;
             }
             // ㄴ insertion across words (Rule 29): 못 잊어, 할 일, 한 일, 스물 여섯, 옷 입다
             if w[0].on == 'ㅇ' {
@@ -746,6 +751,7 @@ fn phrase(words: &[Vec<Syl>]) -> Vec<String> {
                 w[0].insert = p == "못" && i_like
                     || work && matches!(pl.co, ('ㄴ', '\0') | ('ㄹ', '\0')) && "할한된될는은볼쓸슨런떤든른큰린운인난올갈".contains(pl.ch) && !(p == "한" && k == 0)
                     || matches!(p.as_str(), "열" | "스물" | "서른" | "마흔" | "쉰" | "예순" | "일흔" | "여든" | "아흔") && starts(&["여섯", "일곱", "여덟"])
+                    || matches!(p.as_str(), "백" | "천" | "만" | "억") && starts(&["여섯", "여덟", "여든", "열"]) && !starts(&["열차", "열기", "열심", "열매"])
                     || matches!(p.as_str(), "옷" | "잘") && starts(&["입"]);
             }
             // 안다 in a sentence is `knows` (알다), not `embraces` (안따)
@@ -1117,7 +1123,10 @@ pub fn prenormalize(text: &str) -> String {
                         "알" | "골" | "조각" => true,
                         "편" => !next_two.starts_with("편성"),
                         "개" => !["개월", "개년", "개국", "개소", "개사", "개교", "개조", "개항", "개구", "개시"].iter().any(|x| next_two.starts_with(x)),
-                        "명" | "건" | "권" => true,
+                        // small numbers of people are native, large ones Sino-Korean (오십 명, 육십 명): the answers of the National Institute
+                        // name no limit; read sentences have 삼십 명 and 사십 명
+                        "명" => n < 30,
+                        "건" | "권" => true,
                         _ => true,
                     }
                 });
@@ -1126,7 +1135,7 @@ pub fn prenormalize(text: &str) -> String {
                 let (b, _, e) = number(&c, j + 1).map(|(b, d, e)| (b, d, e)).unwrap_or_default();
                 let bn: u128 = b.parse().unwrap_or(0);
                 let tail = if at(e) == ' ' { e + 1 } else { e };
-                let nat = bn < 100 && bn > 0 && n.is_some_and(|n| n > 0 && n < 100)
+                let nat = bn < if chars_at(&c, tail, "명") { 30 } else { 100 } && bn > 0 && n.is_some_and(|n| n > 0 && n < 100)
                     && NATIVE.iter().any(|w| chars_at(&c, tail, w) && !matches!(*w, "대" | "번" | "시간" | "분의") && !["개월", "개년", "개국", "개소"].iter().any(|x| chars_at(&c, tail, x)));
                 out.push_str(&if nat { native(n.unwrap_or(0)) } else { read_number(&int, &dec) });
                 out.push_str(if nat { " 에서 " } else { "에서 " });
@@ -1326,12 +1335,27 @@ mod tests {
         }
     }
 
+    /// The examples of 표준 발음법의 이해, National Institute of Korean Language (korean.go.kr/nkview/nknews/200408/73_5.html).
+    #[test]
+    fn numerals_and_counters() {
+        use super::{phrase, syllables, Syl};
+        let say = |w: &str| {
+            let words: Vec<Vec<Syl>> = w.split(' ').map(syllables).collect();
+            phrase(&words).join(" ").replace(['ˈ', 'ˌ'], "")
+        };
+        for (w, p) in [("열 개", "jʌɫ k͈ɛ"), ("여덟 장", "jʌdʌɫ tɕ͈ɐŋ"), ("백여섯", "pɛŋnjʌsʌt"), ("스물둘", "sɯmuɫt͈uɫ"), ("스무 개", "sɯmu kɛ")] {
+            assert_eq!(say(w), p, "{w}");
+        }
+    }
+
     #[test]
     fn text_pass() {
         for (a, b) in [
             ("사과 3개", "사과 세개"),
             ("3학년 2반", "삼학년 이반"),
             ("20살", "스무살"),
+            ("20명", "스무명"),
+            ("60명", "육십명"),
             ("3:30", "세시 삼십분"),
             ("6월 10일", "유월 십일"),
             ("2024-03-05", "이천이십사년 삼월 오일"),

@@ -148,6 +148,8 @@ none
 2000: akpi <<[ nin >>]
 1000000: akpingbin[ nin >>]
 2000000: akpingbin <<[ nin >>]
+1000000000: akpingbingbin[ nin >>]
+2000000000: akpingbingbin <<[ nin >>]
 
 [symbols]
 & = nin

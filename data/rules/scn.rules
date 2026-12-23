@@ -1,6 +1,7 @@
 // Sicilian, a general western-central koine, in the spelling of the dictionaries and of Cademia Siciliana (ḍḍ or dd).
-// Letter values written from general knowledge, no description opened; checked against the dev part of scn_latn_broad and
-// scn_latn_narrow.
+// Letter values checked against the dev part of scn_latn_broad and scn_latn_narrow and against "Documento per l'Ortografia del Siciliano",
+// Cademia Siciliana 2024 (in Italian): b, soft g and z are always long, also where written single (avverbiu, adagiu); s is voiceless between
+// vowels. At the start of a word they are long too after a vowel; written short here, as the word lists do.
 // Five stressed vowels a ɛ i ɔ u; unstressed i u are phonetically ɪ ʊ. ḍḍ/dd is ɖː, tr ʈɽ, str ʂɽ, initial r and rr ʐ,
 // c before e i is ʃ between vowels and at the start, g before a o u is weak (ɣ) between vowels. The accent marks stress off the penult.
 // Numbers: UniNum, Google's table of number names (Ritchie et al. 2019, Numeralbank copy) and Chan's "Numeral Systems
@@ -29,6 +30,7 @@ a > a
 à > ˈa
 â > aː
 b > b
+b > bː / {V}_{V}
 bb > bː
 c > k
 cc > kː
@@ -59,8 +61,10 @@ g > ɡ
 g > ɣ / {V}_[aouàòùr]
 gg > ɡː
 g > d͡ʒ / _{F}
+g > d͡ʒː / {V}_{F}
 gg > d͡ʒː / _{F}
 gi > d͡ʒ / _{A}
+gi > d͡ʒː / {V}_{A}
 ggi > d͡ʒː / _{A}
 gh > ɡ
 ggh > ɡː
@@ -114,6 +118,7 @@ vv > vː
 w > w
 y > i
 z > t͡s
+z > t͡sː / {V}_{V}
 zz > t͡sː
 zi > t͡sj / _{A}
 zzi > t͡sːj / _{A}

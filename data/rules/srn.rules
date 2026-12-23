@@ -1,7 +1,9 @@
 // Sranan Tongo (Suriname), the official spelling of 1986; the letters of the Dutch-based spelling that are not in it are read too.
 // Sources: Wikipedia "Sranan Tongo phonology and orthography" (letter table, both spellings, geminates of m'ma, w'wiri);
 // APiCS Online, survey chapter "Sranan" by Winford and Plag (sounds, stress: a final syllable that ends in a nasal, else the penult);
-// Wikivoyage "Sranan phrasebook" (numbers).
+// Wikivoyage "Sranan phrasebook" (numbers); "Woordenlijst Sranan-Nederlands" (Stichting Volkslectuur Suriname, 1995, in Dutch;
+// dagenta.ivdnt.org), pages 36 and 37: ŋɡ in tinga, bongo, kanga, and the number words feifi, tin, feifitenti, dusun, miryun, noti.
+// The same pages say that a last n only makes the vowel nasal (man [mã]); it is kept as n here.
 // ng is ŋ everywhere (tongo toŋo). k g before e i are written k ɡ; many speakers have c ɟ or tʃ dʒ there. n at the end of a
 // word is often ŋ before a pause; it is written n, as in the spelling.
 name = Sranan Tongo
@@ -131,6 +133,11 @@ penult
 [clitics]
 a e o na den fu nanga mi yu wi un en di ma te ben sa
 
+[words]
+tinga tˈiŋɡa
+bongo bˈoŋɡo
+kanga kˈaŋɡa
+
 [num]
 0: noti
 1: wan
@@ -152,7 +159,7 @@ a e o na den fu nanga mi yu wi un en di ma te ben sa
 200: <<hondro[ nanga >>]
 1000: dusun[ nanga >>]
 2000: << dusun[ nanga >>]
-1000000: << milyun[ nanga >>]
+1000000: << miryun[ nanga >>]
 
 [symbols]
 & = nanga

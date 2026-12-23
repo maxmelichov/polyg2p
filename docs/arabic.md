@@ -98,7 +98,9 @@ Vowels by region:
   (kitaˈbiːn, istaˈkuːza); Upper Egypt keeps its own stress rule and its long vowels.
 - **Maghreb**: caseless MSA-like vowelling, then a vowel collapse from right to left. A short a / i in an
   open syllable is dropped and in a closed one becomes ə; long vowels, u, a word-initial vowel and the last
-  vowel are kept. The old diphthongs are ī ū in Morocco, Algeria and Tunisia (bīt, yūm). Tunis raises long ā
+  vowel are kept. The old diphthongs are ī ū in Morocco, Algeria and Tunisia (bīt, yūm), before a consonant in words of any
+  length (ʃkūn, kūzīna; French Wikipedia, "Arabe tunisien": /aw/ /aj/ > /uː/ /iː/). Morocco has g for ج in gləs, gəzzār, gəns
+  (`MOROCCO_G`; Arabic Wikipedia, "لهجة مغربية"), Tunis z next to another z (zūz, zazzār; "لهجة تونسية"). Tunis raises long ā
   to ē (bēb, klēm) unless an emphatic, r, q or ɣ stands next to it or x before it.
 - **Gulf, Iraq, Sudan**: the tagger's own setting for the region, then the rules. The Gulf, the Hijaz, Najd
   and Iraq break a word-final cluster of rising sonority with a vowel (ħukm → ħukum, ʕagl → ʕagil, ʃahr →
@@ -131,7 +133,7 @@ Outside the Levant the consonant columns, the word lists and the vowel passes fo
 descriptions of each variety's urban or dominant speech. Scores for the varieties that public sets cover are
 under Results; all of them are development scores.
 
-Numbers are read as words (Levantine forms in every dialect, MSA forms for `ar`), also written with
+Numbers are read as the words of the region (MSA forms for `ar`; the table below), also written with
 Arabic-Indic digits (٢٥). `src/ar_text.rs` writes them out before the tagger runs, where it can see what stands
 next to a number:
 
@@ -150,6 +152,19 @@ long vowel before it is short (fi l-bajt, ʔila l-madrasa). So do allaːh, alla�
 (huwa llaðiː, ħajθu staxdama). Pronouns, demonstratives and laːkin(na) are read from a table, also behind wa- fa- bi-
 li- ka- (wahaːðaː, liðaːlika). Before a pause the tagger's -un / -in, and -an on
 tāʾ marbūṭa, are not written (naðˤiːfa, not naðˤiːfatan).
+
+The number words of each region (`Count` in `src/ar_text.rs`):
+
+| Region | 2, 11, 13, 300 | Source |
+|---|---|---|
+| Levant | tnēn, ħdaʕʃ, tlaṭṭaʕʃ, tlātmiyye | Wikibooks, "Levantine Arabic/Numbers" |
+| Egypt, Sudan | itnēn, ħidāʃar, talattāʃar, tultumiyya | Lingualism, "Numbers in Egyptian Arabic"; eu.lisaanmasry.org, "Numbers"; Chan's Numeralbank, "Sudanese Arabic" |
+| Morocco | ʒūʒ (22 tnīn u ʕəʃrīn), ħḍāʃ, tləṭṭāʃ, təltmya | speakmoroccan.com, "Counting from 11 to 19"; Lingualism, "Numbers in Moroccan Arabic" |
+| Algeria | zūʒ, ħdāʃ, tləṭṭāʃ | Arabic Wikipedia, "لهجة جزائرية" |
+| Tunisia | zūz, ħdāʃ (ħdāʃən before a noun), tluṭṭāʃ, tlāθamya | Lingualism, "Numbers in Tunisian Arabic"; French Wikipedia, "Arabe tunisien" |
+| Gulf, Najd, Iraq | iθnēn, iħdaʕaʃ, θalattaʕaʃ, θalāθmiyya | playaling.com, "Arabic numbers"; dubaitravel.com, "الأرقام بالنطق الخليجي" |
+| Hijaz | itnēn, iħdaʕaʃ, talaṭṭaʕaʃ, tultumiyya | Wikipedia, "Hejazi Arabic" |
+| Yemen | iθnayn, ħidʕāʃ, θalāθʕāʃ | Chan's Numeralbank, "Yemen Arabic" (Sanaa) |
 
 ### Final vowels
 
@@ -395,6 +410,20 @@ collapse, the article vowel). The rows were scored with the older files:
 | polyg2p without a tagger file | 10.1% | 24.7% |
 | espeak-ng | 42.4% | 14.9% |
 
+### Dialects: WikiPron, development words
+
+Undiacritized headwords read with the packaged MSA tagger, which knows no dialect. Word accuracy / PER, before and after the change of
+2026-12-23 (number words, closed-class words, ī ū in the Maghreb, g in gləs):
+
+| Code | n | before | after |
+|---|---|---|---|
+| `ar-ma` | 1459 | 38.6% / 16.1% | 39.5% / 15.7% |
+| `ar-eg` | 457 | 54.5% / 14.9% | 55.6% / 14.4% |
+| `ar-ps` | 2009 | 49.0% / 12.9% | 49.1% / 12.8% |
+| `ar-lb` | 338 | 35.2% / 19.0% | 35.5% / 18.9% |
+
+The Gulf, Iraq, the Hijaz, Libya and `ar` did not move. There is no word list here for Algeria and Tunisia.
+
 ### Other dialects: arabic-dialects-gold20 (synthetic)
 
 [TigreGotico/arabic-dialects-gold20](https://huggingface.co/datasets/TigreGotico/arabic-dialects-gold20)
@@ -457,8 +486,9 @@ the learned word.
 - The packaged tagger is weaker on classical text than on modern text (the Fadel row under Results), and it knows no
   dialect: it gives the dialect codes MSA vowels, which cost about 6 points of SHAMS CER against a Levantine tagger.
 - Numbers: the gender of a counted noun comes from a list of the plurals that follow numbers most often, and from
-  -āt; an unlisted broken plural leaves the number in its free form. Outside the Levant the dialects say the Levantine
-  number words with their own consonants. A date with both parts up to 12 is read day first.
+  -āt; an unlisted broken plural leaves the number in its free form. Each region has its own number words, but for some
+  no source was found: 11 to 19 in Iraq (the Gulf words are said), the hundreds of Algeria (as in Morocco), Sudan and Yemen, and all
+  of Libya (the Levantine words). A date with both parts up to 12 is read day first.
 - Gulf k → tʃ and ج → j follow the lexicon, the tagger's reading and short word lists; Najdi affrication and the finer Maghrebi vowel loss are
   not modelled.
 - A single word is harder than a sentence: a citation form like أبرز can be a perfect (abraz) or an imperative

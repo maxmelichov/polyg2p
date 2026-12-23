@@ -49,6 +49,20 @@ i1i > ii1
 o1o > oo1
 u1u > uu1
 ə1ə > əə1
+// the coordinating -a (Abdu-a maləm-a "Abdou and the teacher") doubles a consonant before it in speech, not in the spelling: arrêté 0213 of Niger
+// (1999) on the spelling of Kanuri, as given in ACL W12-1302 (in French), 4.2.4
+b > bb / _-a#
+d > dd / _-a#
+f > ff / _-a#
+g > gg / _-a#
+k > kk / _-a#
+l > ll / _-a#
+m > mm / _-a#
+n > nn / _-a#
+r > rr / _-a#
+ɍ > ɍɍ / _-a#
+s > ss / _-a#
+t > tt / _-a#
 
 [map]
 1 > ˥

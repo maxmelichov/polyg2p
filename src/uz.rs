@@ -32,6 +32,8 @@ fn is_vowel_ph(p: &str) -> bool {
 const EARLY: &[(&str, usize)] = &[
     ("bugun", 1), ("ertaga", 1), ("avtobus", 1), ("ayniqsa", 1), ("hozir", 1), ("lekin", 1), ("ammo", 1), ("balki", 1), ("hamma", 1), ("hali", 1), ("nega", 1), ("qaysi", 1), ("asosan", 1), ("umuman", 1), ("qisman", 1), ("masalan", 2), ("albatta", 1), ("faqat", 1),
     ("doim", 1), ("doimo", 1),
+    // uz.wikipedia.org "Urgʻu"
+    ("baʻzan", 1), ("hamisha", 1), ("kobil", 1), ("halima", 1),
 ];
 
 /// Number of syllables at the end of the word that stand after the stressed one.

@@ -66,8 +66,7 @@ A suffix counts as one only when its vowels agree with the stem and it has the f
 before a word that begins with a vowel (3.10.3); the reading of a word does not look at its neighbour, so that is not written.
 WikiPron `aze_latn_narrow.tsv` (4,034 one-word headwords, `tools/collapse_az.py`, which folds most of these pairs): 77.2% before, 77.6% after.
 
-Not changed: the spoken forms of section 4 (`-dır` as `-dı`, `-lar` after n and s), q before a voiceless consonant (`nöqtə` nœɡtˈæ, norm [k]), nb and nm as `mb mm`,
-and ç before k as `ʃ` (`seçki`), on which the norms are silent.
+Not changed: the spoken forms of section 4 (`-dır` as `-dı`, `-lar` after n and s) and ç before k as `ʃ` (`seçki`), on which the norms are silent.
 
 ## Ordinals (2026-12-23)
 
@@ -76,3 +75,22 @@ and ç before k as `ʃ` (`seçki`), on which the norms are silent.
 ## 2026-12-23
 
 - An acronym with an ending keeps its letter names (`BMT-nin`), one read as a word stays a word (`NATO-nun`).
+
+## 2026-12-23: more of the norms
+
+"Azərbaycan dilinin orfoepiya normaları", Cabinet of Ministers, decision 175 of 18 June 2021 (nk.gov.az/uploads/doc/docs/old/39d505897d2486a4e586e85076392522.pdf). These points
+were left out above and are now written:
+
+| norm | reading | example |
+|---|---|---|
+| 2.3 | two equal vowels are one long vowel | `saat` sˈaːt |
+| 2.5.1 | a glide in ai ia iə əi io | `ailə` ajilˈæ |
+| 2.6 | unstressed o of Russian and European loans before the stress is a | `kollektiv` kallectˈiv, `kooperativ` kapeɾatˈiv |
+| 3.8 | n before b m is m | `dinməz` dimmˈæz, `sənbə` sæmbˈæ |
+| 3.9.1 | t of st xt ft şt is silent before a consonant suffix | `dostluq` dosɫˈux |
+| 3.11.5 | q before a voiceless consonant is k | `nöqtə` nœktˈæ |
+| 5.1 | abbreviations are read by the letter names | `ABŞ` ˌabˌeʃˈe |
+| 6.4 | unstressed: person endings after a tense, -dı -mış -sa after a tense, -casına, -gil, -kən | `gəlirik` ɟælˈiɾiç |
+
+Stress on the 77 examples of section 6.4: 36 right before, 75 after. The WikiPron dev words (3,418, strict fold) fall from 79.1% to 78.3%: its entries keep the spelled n in
+`görünmək`, the o in `voleybol` and no glide in `şair`, where the official norm says otherwise.

@@ -17,6 +17,8 @@ espeak-ng has no voice for the language.
 
 ## Known gaps
 
+* The SIL dictionary (webonary.org/sango, in French) says that `e o` are written for both `e ɛ` and `o ɔ`, `l r` change places, `nz` is also `ndʒ`, `z` also `ʒ dʒ`; no value is changed.
+* A revision that marks a run of equal tones with doubled letters (`tënë` > `tenne`) was proposed in 2019 and is not read.
 * `e o` stand for two vowels each; half of the errors are `e` for `ɛ`, `o` for `ɔ`.
 * Text typed without the tone marks is read low throughout.
 * The number words come from Wiktionary's numeral entries where it has them and from general knowledge elsewhere, the compounds

@@ -3,7 +3,7 @@
 Rules in `data/rules/snd.rules`: the Arabic script of 52 letters and, in the same file, the Devanagari spelling of India. Implosives,
 aspirates, ʂ, nasal vowels from ن.
 **The short vowels are a guess.** The Arabic script leaves out ə ɪ ʊ and does not tell iː from eː or oː from uː. The file puts ə where two
-consonants need a vowel, nothing at the end of a word, iː for ي and oː for و; about 55 frequent words are listed. Written
+consonants need a vowel, nothing at the end of a word (but ʊ in the infinitive), iː for ي and oː for و; about 55 frequent words are listed. Written
 marks are read, and Devanagari has all vowels.
 
 `جي` is `ʤeː`, the form of all oblique masculines and before `اندر`, `باري ۾` (only the feminine is jī); `ملڪ mʊlkʊ`, `هجڻ hʊʤəɳʊ`, `ڪڏهن kəɗəhɪ̃`, `جيڪڏهن`,
@@ -21,6 +21,11 @@ there as ڪَيو twice and ڪِيو once, `منهن` as مُنهِن (so too in
 (CC0), which is reliable but small. The mined part of Aksharantar (AI4Bharat, CC0; 37 000 words with a roman spelling) agrees with Wikidata in only 38 of the 72
 places where Wikidata writes a short vowel (81 shared words). A model trained on both, stopped after 25 of 40 rounds when it no longer improved and tried without a list of
 frequent words, scored below the rules (50.8% against 58.5%) and is not used. The Dakshina part is CC BY-SA.
+
+The infinitive ends in `ʊ`, which the script leaves out (`ڪرڻ kərəɳʊ`, `هلائڻ həlaːɪɳʊ`): Tokyo University of Foreign Studies, Sindhi grammar, 11.1 ("-aṇu or -iṇu",
+aa.tufs.ac.jp/~kmach/html/aa_sindhi/text_1/11_doushi_2.pdf). A noun in `əɳ` is read the same way. Development part: 32.2% -> 33.5%, phone errors 25.1% -> 23.8%; with the
+folds, which drop the final vowel, 58.5%, 13.6% as before. The other final vowels are ʊ in masculines and ə or ɪ in feminines (journal of the Sindhi Language Authority,
+journal.sindhila.org/sindhi/download.php?article=56, in Sindhi), so they need the gender of the word and are still not written.
 
 Known gaps: no reading model for the vowels (as Urdu has); no stress; ان ين ون at the end are nasal only by rule; numbers 21 to 99
 have the spelling of UniNum with the vowels of the words around them; the decimal word is not from a source.

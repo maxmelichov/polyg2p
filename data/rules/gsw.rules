@@ -201,7 +201,9 @@ rh > r
 s > s
 ss > s
 sp > ʃ p / _{V} | _[rl]
-st > ʃ t / #_ | #g_ | #b_ | #gə_ | #bə_ | #fər_ | #ər_ | #vor_ | #zue_ | #ab_ | #uf_ | #aa_ | #zrugg_
+// st and sp are always scht, schp, also where a compound is written with st: Bernstäi, Feststoff, Kunst (Alemannic Wikipedia "Züritüütsch", Ortografii);
+// after a vowel st is left, there it is mostly the ending -t of a verb (blaast) or a foreign word
+st > ʃ t / {C}_{V} | {C}_r{V} | [nrl]_# | #_ | #g_ | #b_ | #gə_ | #bə_ | #fər_ | #ər_ | #vor_ | #zue_ | #ab_ | #uf_ | #aa_ | #zrugg_
 ʃ > ʃ
 ʃʃ > ʃ
 t > t

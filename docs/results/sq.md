@@ -48,3 +48,8 @@ or more syllables whose entry marks it. Where this section and the text above di
 
 The stress rule is new: the last syllable of the stem, with the inflectional endings unstressed and short word lists for the exceptions
 (before: a placement read off espeak's output). What remains is lexical stress of loans and place names.
+
+## Numerals of rulers and centuries
+
+`Viktor Emanueli III` is i tretë, `Lufta II Botërore` e dytë, `shekullin XIX` e nëntëmbëdhjetë, `i 20-të` i njëzetë; ordinals up to 20 (`src/rulers.rs`). Sources:
+sq.wikipedia.org "Lufta e Dytë Botërore", "Gjuha shqipe" (shekullin e 19-të, shekullit të njëzetë). No source opened states the rule for names.

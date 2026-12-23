@@ -138,6 +138,9 @@ R = ɾ r l ɫ n m
 0 > ə / #{C}_~(w|j){C} | #{C}_(w|j){C}
 // 4. inside a word an obstruent and ɾ after a consonant, and k g d t before ɾ (دەکرێ dakəɾeː); tn, dn after a consonant
 0 > ə / {C}{O}_ɾ{P} | (k|ɡ|d|t)_(ɾ|r){P} | t_n{P} | {C}d_n{P} | {C}{O}_{O}{O}#
+// -stan after a consonant (کوردستان kʊɾdəstaːn), the plural -n before the ending -awa (دەخوێننەوە daxweːnənawa), a root with b f x and ɾ after
+// a prefix of the verb (دەفرۆشێ dafəɾoːʃeː): the Latin spelling of the Wergor word list (github.com/sinaahmadi/wergor, MIT)
+0 > ə / {C}_staːn | n_nawa | #(da|na|nada|daja){O}_(ɾ|r){P}
 
 [stress]
 mono = yes

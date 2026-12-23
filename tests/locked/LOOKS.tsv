@@ -455,3 +455,7 @@
 2026-12-23	msa_latn_broad whole list, test words included	-	-	-	ms: tools/eval_acc.py run once on all words by mistake after a rule change; only the totals were seen, nothing was changed after it
 2026-12-23	sco_latn_broad some lines of the whole list, test words possibly included	-	-	-	sco: lines with aff- and up- were printed from the undivided list while looking for a source; the rules changed after it follow the spelling
 2026-12-23	OPED headwords and forms, 7292 words with sha256 % 5 = 0	-	-	-	ps: 58.6% phones right, 53.2% with stress, PER 9.6; one look, before ps-read.tsv was built from all headwords
+2026-12-23	tl id ms word lists, whole lists with eval_acc.py --all, held-out words included	-	-	-	tl id ms: only totals were seen, no rule was changed from them; the scores in the pages are development words
+2026-12-23	te si ml word lists, whole lists with eval_acc.py --all, held-out words included	-	-	-	te 99.3% si 88.1% ml narrow 85.7% broad 87.1%: totals only; the rules follow the sources named in the pages
+2026-12-23	mn WikiPron list, all 3528 words	-	-	-	mn: 91.6%, PER 2.1%; the loan rule follows the published loan list, not this score
+2026-12-23	WikiPron lists of the built-in languages of docs/word_accuracy.tsv, all words	-	-	-	README table scored again (tools/readme_table.py --score, 37 languages); nothing was tuned on it

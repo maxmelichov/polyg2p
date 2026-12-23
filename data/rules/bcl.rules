@@ -1,5 +1,5 @@
 // Central Bikol (Bikol Naga, the standard).
-// Sources: Wikipedia "Central Bikol" (phonology, numerals); omniglot.com, numbers in Bikol (after Mintz 2004).
+// Sources: Komisyon sa Wikang Filipino, "Giya sa Ortograpiyang Bikol" (2012): letters, accents and the glottal stops of [words]; Wikipedia "Central Bikol" (phonology, numerals); omniglot.com, numbers in Bikol (after Mintz 2004).
 // What the spelling does not show: the stress and the glottal stop at the end of a word (written only with the accents of
 // careful texts), before a first vowel and between vowels. ty and ts of loans are t͡ʃ, dy is d͡ʒ, ly is ʎ, ny is n j.
 // h is kept (Naga); the Legazpi variety drops it.
@@ -151,6 +151,21 @@ kami kamˈi
 kamo kamˈo
 sinda sindˈa
 dakula dakˈulaʔ
+// words the guide writes with a circumflex or a grave accent: a glottal stop the plain spelling leaves out
+bako bakˈoʔ
+kundi kundˈiʔ
+tano tˈaʔno
+gurano ɡuɾˈaʔno
+kinaban kinˈaʔban
+ama ʔamˈaʔ
+ina ʔinˈaʔ
+hiro hiɾˈoʔ
+dugi duɡˈiʔ
+luha lˈuhaʔ
+muta mˈutaʔ
+mati mˈatiʔ
+kalo kˈaloʔ
+gawi ɡˈawiʔ
 km kilomˈetɾo
 kg kˈilo
 

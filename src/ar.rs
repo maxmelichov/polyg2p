@@ -538,6 +538,9 @@ const LEV_STOPS: &[&str] = &["اكثر", "مثل", "ثالث", "ثالثة"];
 /// The written demonstratives keep d in Damascus and Beirut (hāda).
 const LEV_DEMONSTRATIVES: &[&str] = &["هذا", "هذه", "هذي", "هذول", "هذاك", "هذيك", "هاذا", "هاذه", "هاذي", "هاذول"];
 const MAG_G: &[&str] = &["قال", "قالت", "قالو", "يقول", "تقول", "نقول", "قدام", "بقرة", "قنفود", "قمح", "قصير", "قصيرة"];
+/// Moroccan words with g for ج before a sibilant (gləs "sit", gəzzār "butcher": Wikipedia, "Moroccan Arabic"; گلس, گنس: Arabic
+/// Wikipedia, "لهجة مغربية"). A list, since learned words of the same shape keep ʒ (məʒlis, ʒism).
+const MOROCCO_G: &[&str] = &["جلس", "جلست", "جلسو", "يجلس", "تجلس", "نجلس", "يجلسو", "جالس", "جالسة", "جالسين", "جزار", "جزارة", "جنس"];
 /// ك read as tʃ (ts in Najd) in the Gulf and Iraq: a short list per variety; the rest keep k. (aku and māku
 /// never have it.)
 const K_TSH: &[(&str, &[&str])] = &[("IQ", &["كلب", "سمك", "ديك", "كذب"])];
@@ -570,7 +573,9 @@ impl Reflex {
         if qaf != "q" && reg != Register::Casual && ["قرأ", "قرؤ", "قرئ"].iter().any(|x| skel.contains(x)) && !opt("noqara") {
             qaf = "q";
         }
-        let jim = if matches!(d, Dialect::Gulf | Dialect::Bahraini) && has(GULF_J) { "j" } else { d.jim() };
+        // Tunis: ج is z in a word with ز (zazzār, zūz: Arabic Wikipedia, "لهجة تونسية"); not in the country's name
+        let zazzar = d == Dialect::Tunisian && skel.contains('ج') && skel.contains('ز') && !skel.contains("جزاير") && !skel.contains("جزائر");
+        let jim = if matches!(d, Dialect::Gulf | Dialect::Bahraini) && has(GULF_J) { "j" } else if zazzar { "z" } else if d == Dialect::Moroccan && has(MOROCCO_G) { "g" } else { d.jim() };
         // every form of the verb أخذ is an inherited word (byāxdu, axadit), not only the listed ones. Not the
         // learned مؤاخذة (also written مواخذة) and its verb (لا تواخذني); و at the start is "and" (w-axad)
         let axad = {
@@ -1533,6 +1538,8 @@ const COLLOQ_LEX: &[(&str, &str, &str)] = &[
     ("انتي", "colloquial", "i n t i"),
     ("انتو", "colloquial", "i n t u"),
     ("انتوا", "colloquial", "i n t u"),
+    // the relative (Wikipedia, "Levantine Arabic grammar"; Arabic Wikipedia, "لهجة تونسية": إلّي)
+    ("اللي", "colloquial", "i l l i"),
     // Levant
     ("هي", "LEV", "h i j j e"),
     ("هو", "LEV", "h u w w e"),
@@ -1547,6 +1554,11 @@ const COLLOQ_LEX: &[(&str, &str, &str)] = &[
     ("كانت", "LEV", "k aː n e t"),
     ("كانت", "ar-jo", "k aː n i t"),
     ("كانت", "ar-ps-rural", "k aː n i t"),
+    // (Wikipedia, "Levantine Arabic grammar"; lebanese-arabic.com, question words)
+    ("شو", "LEV", "ʃ uː"),
+    ("بدي", "LEV", "b i d d i"),
+    ("بكرا", "LEV", "b u k r a"),
+    ("كمان", "LEV", "k a m aː n"),
     // Egypt
     ("هي", "EG", "h i j j a"),
     ("هو", "EG", "h u w w a"),
@@ -1557,6 +1569,24 @@ const COLLOQ_LEX: &[(&str, &str, &str)] = &[
     ("كده", "EG", "k i d a"),
     ("مش", "colloquial", "m i ʃ"),
     ("عشان", "EG", "ʕ a ʃ aː n"),
+    // Cairo's adverbs and question words (elon.io, Egyptian Arabic, "Basic Time and Place Adverbs", "Questions",
+    // "Negation"; libretexts.org, "WH Question words in MSA and CA", for ēh; the last h is not heard, as in the Wiktionary transcriptions)
+    ("دلوقتي", "EG", "d i l w a ʔ t i"),
+    ("دلوقتي", "ar-said", "d i l w a g t i"),
+    ("النهارده", "EG", "i n n a h aː r d a"),
+    ("النهاردة", "EG", "i n n a h aː r d a"),
+    ("امبارح", "EG", "i m b aː r i ħ"),
+    ("بكرة", "EG", "b u k r a"),
+    ("بكره", "EG", "b u k r a"),
+    ("لسه", "EG", "l i s s a"),
+    ("هنا", "EG", "h i n a"),
+    ("هناك", "EG", "h i n aː k"),
+    ("بره", "EG", "b a r r a"),
+    ("جوه", "EG", "g u w w a"),
+    ("ايه", "EG", "eː"),
+    ("ليه", "EG", "l eː"),
+    ("امتى", "EG", "i m t a"),
+    ("مفيش", "EG", "m a f iː ʃ"),
     // Gulf and Iraq
     ("هي", "GULF", "h i j a"),
     ("هو", "GULF", "h u w a"),
@@ -1616,6 +1646,31 @@ const COLLOQ_LEX: &[(&str, &str, &str)] = &[
     ("بزاف", "ar-dz", "b z z aː f"),
     ("دابا", "ar-ma", "d aː b a"),
     ("برشا", "ar-tn", "b a r ʃ a"),
+    // industryarabic.com, "Moroccan Arabic"; Arabic Wikipedia, "لهجة جزائرية", "لهجة تونسية", "لهجة مغربية" (question words, pronouns, adverbs)
+    ("شكون", "ar-ma", "ʃ k uː n"),
+    ("شكون", "ar-dz", "ʃ k uː n"),
+    ("شكون", "ar-tn", "ʃ k uː n"),
+    ("شنو", "ar-ma", "ʃ n u"),
+    ("شحال", "ar-dz", "ʃ ħ aː l"),
+    ("شحال", "ar-ma", "ʃ ħ aː l"),
+    ("منين", "ar-dz", "m n iː n"),
+    ("منين", "ar-ma", "m n iː n"),
+    ("هنا", "ar-dz", "h n a"),
+    ("حنا", "ar-dz", "ħ n a"),
+    ("حنا", "ar-ma", "ħ n a"),
+    ("هما", "ar-dz", "h uː m a"),
+    ("هما", "ar-tn", "h uː m a"),
+    ("هوما", "ar-dz", "h uː m a"),
+    ("هوما", "ar-ma", "h uː m a"),
+    ("هوما", "ar-tn", "h uː m a"),
+    ("هو", "ar-tn", "h u w w a"),
+    ("هي", "ar-tn", "h i j j a"),
+    ("زوز", "ar-tn", "z uː z"),
+    ("بغيت", "ar-ma", "b ɣ iː t"),
+    ("وخا", "ar-ma", "w a x x a"),
+    ("واخا", "ar-ma", "w a x x a"),
+    ("غدا", "ar-ma", "ɣ d d a"),
+    ("هاد", "ar-ma", "h aː d"),
 ];
 
 fn lex_colloquial(w: &str, d: Dialect) -> Option<&'static str> {
@@ -1925,8 +1980,10 @@ fn segments_raw(w: &str, d: Dialect) -> Vec<String> {
                         continue;
                     }
                     // fatha + y before a consonant is ē (bēt, ṣēf); aw is ō in words of three letters (yōm, mōt, ṣōt) and stays in
-                    // longer ones (mawjūd: ō is less regular on dev)
-                    if (!u || i == start + 1 && i + 2 == n) && d.colloquial() && !d.keeps_diphthongs() && prev_v == "a" && bare_glide && next_cons {
+                    // longer ones (mawjūd: ō is less regular on dev); Morocco, Algeria and Tunisia have ū in all of them
+                    // (/aw/ /aj/ > /uː/ /iː/, the Hilali vowels: French Wikipedia, "Arabe tunisien")
+                    let hilali = matches!(d, Dialect::Moroccan | Dialect::Algerian | Dialect::Tunisian);
+                    if (!u || hilali || i == start + 1 && i + 2 == n) && d.colloquial() && !d.keeps_diphthongs() && prev_v == "a" && bare_glide && next_cons {
                         mid_vowel(&mut out);
                         i += 1;
                         continue;
@@ -2124,11 +2181,13 @@ pub fn word_in(lw: &str, d: Dialect) -> String {
     }
     // the article vowel is never stressed (the Maghreb article has none to skip), nor are ʕa- / ha- before it
     let l = letters(lw);
+    // illi 'that' is not the article and a word: ˈilli
+    let illi = d.colloquial() && l.iter().map(|x| x.c).collect::<String>() == "اللي";
     let skip = match contraction(&l).filter(|_| d.colloquial() && article(&l).is_none() && !opt("nocontraction")) {
         Some((pre, _)) => proclitics(&l, pre).iter().filter(|p| is_vowel(p)).count(),
         None => (article(&l).is_some() && !(d.colloquial() && d.article_vowel().is_empty())) as usize,
     };
-    stressed_from_in(&segments(lw, d), skip, d.region() == Region::Eg, d == Dialect::Saidi, d.region() == Region::Lev && !opt("nolevshort"))
+    stressed_from_in(&segments(lw, d), if illi { 0 } else { skip }, d.region() == Region::Eg, d == Dialect::Saidi, d.region() == Region::Lev && !opt("nolevshort"))
 }
 
 pub fn word(lw: &str) -> String {

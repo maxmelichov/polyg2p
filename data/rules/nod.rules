@@ -5,8 +5,8 @@
 // differ: ia ɯa ua stay, ᨿ ᨬ are ɲ, ᨨ ᨪ ᨫ s, ᩳ aw, ᩁ h (l or r in learned and borrowed words, which the letter does not show), and the tones. ᩀ has the tones of ᨯ ᨷ ᩋ (ᩀᩣ jaː˧).
 // Northern Thai in Thai letters has no settled spelling; Thai letters are read by the Thai engine.
 // Numbers: Pat and Ziggy Lew in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), to 2000, spelled as in the number list of the
-// English Wiktionary; no source for a word for
-// ten thousand was found, 10000 is read as ten thousands.
+// English Wiktionary; the words for 10⁴ 10⁵ 10⁶
+// from the Thai Wiktionary, entries หมื่น (ᩉ᩠ᨾᩨ᩵ᩁ /mɯːn˨˩/), ᩈᩯ᩠ᨶ and ล้าน (ᩃ᩶ᩣ᩠ᨶ).
 include = kkh
 name = Northern Thai
 alias = lanna kam-mueang
@@ -42,6 +42,10 @@ K > ˦˨ / {LC}{T}?{RH}*_
 L > ˨˦ / ({HC}|{MC}|H){T}?{RH}*_
 L > ˦˥ / {LC}{T}?{RH}*_
 
+[words]
+// ten thousand, with the final n written ᩁ
+ᩉ᩠ᨾᩨ᩵ᩁ mɯːn˨˩
+
 [num]
 %main
 1: ᨶᩧ᩠᩵ᨦ
@@ -60,6 +64,12 @@ L > ˦˥ / {LC}{T}?{RH}*_
 200: << ᩌᩬ᩠᩶ᨿ[ >>]
 1000: ᨻᩢ᩠ᨶ ᨶᩧ᩠᩵ᨦ[ >>]
 2000: << ᨻᩢ᩠ᨶ[ >>]
+10000: ᩉ᩠ᨾᩨ᩵ᩁ ᨶᩧ᩠᩵ᨦ[ >>]
+20000: << ᩉ᩠ᨾᩨ᩵ᩁ[ >>]
+100000: ᩈᩯ᩠ᨶ ᨶᩧ᩠᩵ᨦ[ >>]
+200000: << ᩈᩯ᩠ᨶ[ >>]
+1000000: ᩃ᩶ᩣ᩠ᨶ ᨶᩧ᩠᩵ᨦ[ >>]
+2000000: << ᩃ᩶ᩣ᩠ᨶ[ >>]
 %%unit
 1: ᩋᩮᩢ᩠ᨯ
 2: =%main=

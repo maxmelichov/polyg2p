@@ -1,6 +1,8 @@
 # Wolof (`wo`)
 
-Rule file `data/rules/wo.rules`: Wolof of Senegal, official Latin orthography. `e o` are `ɛ ɔ`, `é ó` `e o`, `ë` `ə`, doubled letters and `à` are long, `c j` `tʃ dʒ`. Stress is on the first syllable.
+Rule file `data/rules/wo.rules`: Wolof of Senegal, official Latin orthography. `e o` are `ɛ ɔ`, `é ó` `e o`, `ë` `ə`, doubled letters and `à` are long, `c j` `tʃ dʒ`. Final `b d j g` after
+a vowel are `p t tʃ k` (`fab` `fap`, `néeg` `neːk`), doubled ones stay; after `i u é ó` earlier in the word `e o` are closed (`téere` `teːre`). Source of both: decree
+2005-992, articles 5 and 11 (Journal officiel du Sénégal 6280, 27 May 2006, in French: vie-publique.sn). They came after the scores below, which were not run again. Stress is on the first syllable.
 
 French spellings are read too: `gn` is `ɲ` (`gno` = `ño`; not in `jàng-na`), `ou` is `u` (`souf` = `suuf`, without the length). Source:
 cours-langues-audio.com, Wolof lesson 86. In names `c` before a consonant is `k` and a final `y` after one is `i`.
@@ -30,4 +32,4 @@ espeak-ng has no voice for the language.
 
 * Compounds above 100 follow the pattern of the numbers below; not checked by a native speaker.
 * Other French words are read with Wolof letters unless they are respelled.
-* Final `b j g` are written voiced; speech devoices them.
+* `à` is long here (Wikipedia, r12a); the decree calls it a more open short `a` without a long partner.

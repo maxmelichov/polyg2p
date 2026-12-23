@@ -10,7 +10,9 @@ claimed until 1982, thereafter ... in the public domain"; Project Gutenberg 4007
 (`baynte uno`, `mil nuybe siyentos setentay otso`), as is common for counts over ten, years, money and large numbers.
 `ng` before `l` is ŋ (`kinahanglan`), before `r` and in a few Spanish words ŋɡ.
 
-Sources: Wikipedia "Cebuano language", "Cebuano numerals"; Wolff's dictionary, introduction sections 3 and 4.
+A grave accent before a consonant is stress (`lumàd`), a macron a long stressed vowel (`malā`).
+
+Sources: KWF, "Giya sa Ortograpiyang Sinugbuánong Binisayâ" (2022, https://kwfwikaatkultura.ph/wp-content/uploads/2024/03/Sebwano.pdf: accents, abbreviations); Wikipedia "Cebuano language", "Cebuano numerals"; Wolff's dictionary, introduction sections 3 and 4.
 
 ## Scores
 

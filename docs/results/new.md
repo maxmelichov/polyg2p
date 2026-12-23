@@ -18,7 +18,7 @@ source of their own: the Nepali words of Unicode CLDR.
 | dev | 328 | 98.8% | 0.3% |
 | **test** (one look) | 88 | **96.6%** | **1.2%** |
 
-espeak-ng has no Newar voice. Known gaps: Hindi and Nepali loans that drop the last `ə` (`भूगोल bʱuːɡol`); the multiples of
+espeak-ng has no Newar voice. Zero (`शून्य`), 100 (`सछि`), `दशमलव` and `प्रतिशत` as in the text of new.wikipedia.org. Known gaps: Hindi and Nepali loans that drop the last `ə` (`भूगोल bʱuːɡol`); the multiples of
 100 and 1000 beyond 200 and 2000 follow the pattern of these two and have not been checked by a native speaker.
 
 Scored once at commit c53cab5; changed since: words for symbols, decimal and minus that had been written

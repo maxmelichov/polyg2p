@@ -70,12 +70,21 @@ fn joined(c: &[char], i: usize, e: usize, lang: Lang) -> Option<(String, usize)>
     let hyphen = matches!(at(e), '-' | '‑' | '‐');
     let n: u128 = c[i..e].iter().filter(|c| c.is_ascii_digit()).collect::<String>().parse().ok()?;
     let (x, end) = if hyphen || matches!(at(e), ' ' | '\u{a0}') { word(e + 1) } else { word(e) };
+    // 10—20 төгрөг: арав хорин төгрөг, the first number as it stands alone
+    if lang == Lang::Mn && matches!(at(e), '-' | '–' | '—') && at(e + 1).is_ascii_digit() {
+        let f = (e + 1..c.len()).find(|&k| !c[k].is_ascii_digit()).unwrap_or(c.len());
+        let counted = matches!(at(f), ' ' | '\u{a0}') && at(f + 1).is_alphabetic();
+        let m: u128 = c[e + 1..f].iter().collect::<String>().parse().ok()?;
+        return (counted && n < m && e - i <= 4 && f - e <= 5).then(|| (mn::cardinal(n).join(" ") + " ", e + 1));
+    }
     if x.is_empty() {
         return None;
     }
     match lang {
         Lang::Ka if hyphen => ka::with_ending(n, &x).map(|w| (w, end)),
         Lang::Mn if hyphen && matches!(x.as_str(), "р" | "дугаар" | "дүгээр") => mn::ordinal(n).map(|w| (w, end)),
+        // 5-аас таваас, 4-өөр дөрвөөр
+        Lang::Mn if hyphen => mn::with_ending(n, &x).map(|w| (w, end)),
         // 1978-ci ilin, 24-cü pillədə
         Lang::Az if hyphen && matches!(x.as_str(), "ci" | "cı" | "cu" | "cü" | "nci" | "ncı" | "ncu" | "ncü") => az::ordinal(n).map(|w| (w, end)),
         Lang::Kk if hyphen && matches!(x.as_str(), "ші" | "шы" | "нші" | "ншы" | "інші" | "ыншы" | "сыншы") => days::kazakh(n).map(|w| (w, end)),
@@ -99,10 +108,21 @@ fn joined(c: &[char], i: usize, e: usize, lang: Lang) -> Option<(String, usize)>
 pub fn pass(text: &str, lang: Lang) -> Option<String> {
     let (words, form) = century(lang);
     let known = !words.is_empty() || matches!(lang, Lang::Ml | Lang::Kn | Lang::Te);
-    if !known || !text.contains(|c: char| c.is_ascii_digit() || matches!(c, 'I' | 'V' | 'X' | '»')) {
+    if !known || !text.contains(|c: char| c.is_ascii_digit() || matches!(c, 'I' | 'V' | 'X' | '»' | 'Х')) {
         return None;
     }
-    let c: Vec<char> = text.chars().collect();
+    let src: Vec<char> = text.chars().collect();
+    // ХХ зуун, ХІХ ғасыр: Cyrillic Х and І typed for the Roman numerals, a whole token of two letters or more
+    let mut c = src.clone();
+    if text.contains('Х') {
+        for t in c.split_mut(|x| !x.is_alphanumeric()) {
+            if t.len() > 1 && t.iter().all(|x| matches!(x, 'Х' | 'І' | 'I' | 'V' | 'X')) {
+                for x in t {
+                    *x = match *x { 'Х' => 'X', 'І' => 'I', x => x };
+                }
+            }
+        }
+    }
     let at = |k: usize| c.get(k).copied().unwrap_or(' ');
     let mut out = String::with_capacity(text.len() + 32);
     let (mut i, mut changed) = (0, false);
@@ -124,12 +144,15 @@ pub fn pass(text: &str, lang: Lang) -> Option<String> {
                     });
                 } else if lang == Lang::Te && (named || i > 2 && c[i - 1] == ' ' && !c[i - 2].is_ascii() && c[i - 2] != '।' && e - i > 1) {
                     found = Some((v.to_string(), e));
+                } else if lang == Lang::Ka && at(e) == '-' && ka::ordinal_with_ending(v as u128, &next).is_some() {
+                    // XXV-ში, გიორგი III-ისთვის
+                    found = ka::ordinal_with_ending(v as u128, &next).map(|w| (w, e + 1 + next.chars().count()));
                 } else if lang == Lang::Ka && named {
                     found = ka::ordinal(v as u128).map(|w| (w, e));
                 }
             }
             if found.is_none() {
-                out.extend(&c[i..e]);
+                out.extend(&src[i..e]);
                 i = e;
                 continue;
             }
@@ -144,9 +167,12 @@ pub fn pass(text: &str, lang: Lang) -> Option<String> {
             // მე-20: the ordinal prefix before the digits
             let prefix = lang == Lang::Ka && i >= 3 && c[i - 1] == '-' && c[i - 3..i - 1] == ['მ', 'ე'] && (i == 3 || !c[i - 4].is_alphabetic());
             if prefix {
-                if let Some(w) = c[i..e].iter().filter(|c| c.is_ascii_digit()).collect::<String>().parse().ok().and_then(ka::ordinal) {
+                if let Some(w) = c[i..e].iter().filter(|c| c.is_ascii_digit()).collect::<String>().parse().ok().and_then(|n| {
+                    let x: String = c[(e + 1).min(c.len())..].iter().take_while(|c| c.is_alphabetic()).collect();
+                    ka::ordinal_with_ending(n, &x).filter(|_| at(e) == '-').map(|w| (w, e + 1 + x.chars().count())).or_else(|| ka::ordinal(n).map(|w| (w, e)))
+                }) {
                     out.truncate(out.len() - "მე-".len());
-                    found = Some((w, e));
+                    found = Some(w);
                 }
             } else if free && !money {
                 found = joined(&c, i, e, lang);
@@ -174,7 +200,7 @@ pub fn pass(text: &str, lang: Lang) -> Option<String> {
                 changed = true;
             }
             None => {
-                out.push(c[i]);
+                out.push(src[i]);
                 i += 1;
             }
         }
@@ -205,6 +231,8 @@ mod tests {
             ("ka", "V საუკუნე", "მეხუთე საუკუნე"),
             ("ka", "მეფე ლუი XVI, დედოფალი", "მეფე ლუი მეთექვსმეტე, დედოფალი"),
             ("mn", "18-р зууны", "арван наймдугаар зууны"),
+            ("mn", "10-20 төгрөг, 15—20 хүн", "арав 20 төгрөг, арван тав 20 хүн"),
+            ("mn", "4-өөр, 5-аас", "дөрвөөр, таваас"),
             ("mn", "4-р сар", "дөрөвдүгээр сар"),
             ("mn", "XX зуун", "хорьдугаар зуун"),
             ("kk", "1000-шы маркасы", "мыңыншы маркасы"),
@@ -233,6 +261,9 @@ mod tests {
             ("ka", "19 500-ით", "ცხრამეტი ათას ხუთასით"),
             ("ka", "1 000 000-მა", "ერთი მილიონმა"),
             ("ka", "მე-1 000", "მეათასე"),
+            ("ka", "მე-8-სთან, მე-100-ისათვის", "მერვესთან, მეასისათვის"),
+            ("ka", "XXV-ში, ვახტანგ VI-მ, პეტრე I-ის", "ოცდამეხუთეში, ვახტანგ მეექვსემ, პეტრე პირველის"),
+            ("ka", "25-ეში, 2-მაც", "ოცდამეხუთეში, ორმაც"),
             ("az", "10 000-ci", "on mininci"),
             ("az", "1 400-cü", "min dörd yüzüncü"),
             ("kk", "1 000-шы", "мыңыншы"),

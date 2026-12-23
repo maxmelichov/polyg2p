@@ -203,6 +203,31 @@ among the unjudged: if its reading is `mərh`, the `-ህ` row is 92%.
   Symbols without a word here (`+ = @`, other currency signs) are skipped.
   Dates are not recognized: `12/03/2021` is read as three numbers.
 
+## Long consonants in verbs
+
+`src/eth_verbs.rs` with `src/am_verbs.tsv`, compiled in; about 440 roots. Which consonant of a verb is long depends on the type of the
+verb, and most forms do not show the type: `ይሰብራል` jɨsəbral, but `ይፈልጋል` jɨfəlːɨɡal. Other forms of the same root do: the infinitive is
+`መስበር` in type A and `መፈለግ` in type B.
+
+1. Every letter is split into consonant and vowel (as in FIDEL, Reda and Pinter, arXiv 2611.20216).
+2. Prefixes, endings and vowels are taken off, which leaves the root. A shorter root wins when it is attested and more frequent (the
+   condition of SPLINTER, arXiv 2503.14433), so `ተሰጠ` is `ሰጠ` with a prefix.
+3. The type of a root is read off the forms that show it, counted over running text.
+4. A template per type and tense marks the long consonants. A letter is marked only when every reading of the word marks it.
+5. The present ends in a long `l` (`እፈልጋለሁ` ɨfəlːɨɡalːəhu, `ይሰብራሉ` jɨsəbralːu), and `-አቸው` `-አችሁ` have a long `tʃ`.
+6. Words that only look like a verb are left alone: `ነገርን` *thing* (object) beside `ነገረ` *told*, `ሰላም`, `ቀናት`, `ወራት`.
+
+Scored on hand-marked conjugation tables (Armbruster, GFF Data Archive; evaluation only), one fifth of the roots held out and scored once:
+
+| roots | size | marks that are right | long consonants found |
+|---|---|---|---|
+| seen while the rules were written | 6,282 marks | 96.4% | 95% |
+| held out | 2,429 words | 94.8% | 98% |
+
+Steps 5 and 6 and the roots `ሰጠ ቀረ ለየ ፈጀ` came after the held-out score, from the grammars and a look at the 420 most frequent marked words, and are not in it. The
+earlier optional rules (`am-verbs.tsv`) find 27% of the long consonants with 92.5% right. The word table and the verb types are used
+in this order: `am-gem.tsv`, these rules, `am-verbs.tsv`, then the suffix rules on top. `POLYG2P_AM_GEM=0` switches all of them off.
+
 ## Optional gemination layer (`am-gem.tsv`)
 
 Off unless the table is present; without it the output is byte-identical to

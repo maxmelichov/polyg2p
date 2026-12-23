@@ -30,10 +30,11 @@ dev only.
 
 | split | words | polyg2p word acc | PER | espeak-ng 1.52 `th` word acc | PER |
 |---|---|---|---|---|---|
-| dev | 13 821 | 88.3% | 3.2% | 0.0% | 99.9% |
+| dev | 13 821 | 88.5% | 3.1% | 0.0% | 99.9% |
 | **test** (one run, 2026-12-22, commit 2b8b006) | 3 400 | **88.5%** | 3.2% | 0.0% | 99.0% |
 
-The code that reads words has not changed since that commit; numbers and unit names have. espeak's `th` voice does not read the
+The test line is from before 2026-12-23. Since then the last syllable of an English loan that has lost a voiceless stop or fricative in Thai has the high
+tone (`ไซต์ เมาส์ ฟอนต์ ลิงก์`, not `ปอนด์ เลนส์`): S. Saelee, Liberal Arts Journal 13(1), 2013, pp. 21-22 (so03.tci-thaijo.org/index.php/liberalarts/article/view/17142). espeak's `th` voice does not read the
 script (`คน` khˈa2n, `รัก` rmk): without tones, length, stress and glottal stops it has 0.8% of the dev words, polyg2p 94.2%.
 
 4.9% of the dev words and 4.2% of the test words are whole entries of the lexicon; dev words that are not score 88.3%, the

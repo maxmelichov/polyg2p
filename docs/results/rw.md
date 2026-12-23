@@ -15,3 +15,8 @@ Known limitation: the thousands multiplier and the added part are both joined wi
 `b` is `β` before a vowel except after `m` (`ejobundi`), and a vowel before a nasal + consonant is long unless it opens the word
 (`umuganga`). Both agree with the 12 Wiktionary rows, which were read while writing the rules, so they are no test. `9,000` is nine
 thousand, the decimal word is `n'ibice` (was `gutyo`, "thus"). Clock times, `-5`, `5–10 kg`, thousands and units (`5 km`, `120 km/h`) are read.
+
+## 2026-12-23: sources in the language itself
+
+Kinyarwanda course, elias.unix.fas.harvard.edu/node/1483: a numeral loses its first vowel right after a noun (`magana cyenda`, `ibihumbi munani`), `na` before a vowel is `n'` (`ijana n'umunani`), and the unit
+of the thousands agrees with ibihumbi (`ibihumbi cumi na bitanu` 15 000). The state schoolbook (REB, Ikinyarwanda S2, 9.3) confirms that vowel length and tone are not written; no rule there predicts them.

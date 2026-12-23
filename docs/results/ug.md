@@ -16,3 +16,6 @@ covered. The one fold is ف as `f` or `p`. The Latin file gives the same reading
 romanisations; the rest are affixes, letters and non-standard spellings.
 
 Known gaps: the back allophone of ى, devoiced vowels, lenition of k q in codas, dropped r l, non-final stress of long vowels.
+
+Connected speech (not written, the gold and this file give the careful reading): 龚雪芹, 维吾尔语语流音变探析 (https://pdf.hanspub.org/ml_2916907.pdf) has q as χ and ch as ʃ before a
+consonant (joχlaʃ, kɛʃlik), p k q voiced between vowels at an ending, r l n dropped at the end of a syllable (baʁan, qasa, barimɛ), all said to be features of speech and "often".

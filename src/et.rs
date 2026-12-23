@@ -277,31 +277,87 @@ pub fn symbol(c: char) -> Option<&'static str> {
 
 // ---- ordinals in running text ---------------------------------------------------------------------------------
 
-/// The case an ordinal takes before `w`: the year word in any of its cases, a month name in the adessive (`5. mail`).
-/// Estonian writes an ordinal as a number with a period; it agrees in case with the noun after it.
+/// The case of an ordinal. Estonian writes one as a number with a period or as a Roman numeral; it agrees in case with the noun after it, but
+/// stands in the genitive before a noun in -ni, -na, -ta, -ga (`8. märtsini` kaheksanda märtsini). Source: EKI, "Arvukirjutus".
 #[derive(Clone, Copy, PartialEq, Debug)]
 enum OrdCase {
     Nom,
-    Ade,
+    Gen,
+    Part,
+    Ill,
     Ine,
     Ela,
-    Ter,
+    All,
+    Ade,
+    Abl,
     Tra,
 }
 
-fn year_case(w: &str) -> Option<OrdCase> {
-    Some(match w {
-        "aasta" => OrdCase::Nom,
-        "aastal" => OrdCase::Ade,
-        "aastas" => OrdCase::Ine,
-        "aastast" => OrdCase::Ela,
-        "aastani" => OrdCase::Ter,
-        "aastaks" => OrdCase::Tra,
-        _ => return None,
+/// Nouns that ordinals stand before: nominative, genitive, partitive. Where two of them are the same the first one counts.
+const COUNTED: &[(&str, &str, &str)] = &[
+    ("aasta", "aasta", "aastat"),
+    ("sajand", "sajandi", "sajandit"),
+    ("kuupäev", "kuupäeva", "kuupäeva"),
+    ("aastapäev", "aastapäeva", "aastapäeva"),
+    ("sünnipäev", "sünnipäeva", "sünnipäeva"),
+    ("maailmasõda", "maailmasõja", "maailmasõda"),
+    ("klass", "klassi", "klassi"),
+    ("peatükk", "peatüki", "peatükki"),
+    ("paragrahv", "paragrahvi", "paragrahvi"),
+    ("jagu", "jao", "jagu"),
+    ("osa", "osa", "osa"),
+    ("koht", "koha", "kohta"),
+    ("lause", "lause", "lauset"),
+    ("jaanuar", "jaanuari", "jaanuari"),
+    ("veebruar", "veebruari", "veebruari"),
+    ("märts", "märtsi", "märtsi"),
+    ("aprill", "aprilli", "aprilli"),
+    ("mai", "mai", "maid"),
+    ("juuni", "juuni", "juunit"),
+    ("juuli", "juuli", "juulit"),
+    ("august", "augusti", "augustit"),
+    ("september", "septembri", "septembrit"),
+    ("oktoober", "oktoobri", "oktoobrit"),
+    ("november", "novembri", "novembrit"),
+    ("detsember", "detsembri", "detsembrit"),
+];
+
+/// The case an ordinal takes before `w`, one of `COUNTED` in any singular case.
+fn noun_case(w: &str) -> Option<OrdCase> {
+    COUNTED.iter().find_map(|&(nom, genitive, part)| {
+        if w == nom {
+            return Some(OrdCase::Nom);
+        }
+        if w == genitive {
+            return Some(OrdCase::Gen);
+        }
+        if w == part {
+            return Some(OrdCase::Part);
+        }
+        Some(match w.strip_prefix(genitive)? {
+            "sse" => OrdCase::Ill,
+            "s" => OrdCase::Ine,
+            "st" => OrdCase::Ela,
+            "le" => OrdCase::All,
+            "l" => OrdCase::Ade,
+            "lt" => OrdCase::Abl,
+            "ks" => OrdCase::Tra,
+            "ni" | "na" | "ta" | "ga" => OrdCase::Gen,
+            _ => return None,
+        })
     })
 }
 
-const MONTH_ADE: [&str; 12] = ["jaanuaril", "veebruaril", "märtsil", "aprillil", "mail", "juunil", "juulil", "augustil", "septembril", "oktoobril", "novembril", "detsembril"];
+/// `n` as an ordinal before the noun `w`; `None` when the noun is not one that is counted so.
+pub(crate) fn ordinal_before(n: u32, w: &str) -> Option<String> {
+    ordinal(n, noun_case(w)?)
+}
+
+/// `n` as an ordinal in the nominative: Karl XII, kaheteistkümnes.
+pub(crate) fn ordinal_nominative(n: u32) -> Option<String> {
+    ordinal(n, OrdCase::Nom)
+}
+
 const ORD_GEN: [&str; 9] = ["ühe", "kahe", "kolme", "nelja", "viie", "kuue", "seitsme", "kaheksa", "üheksa"];
 
 /// Genitive of a cardinal below 10000 (kahe tuhande üheksasaja kahekümne): the words before the last one of a compound
@@ -357,10 +413,16 @@ fn ord_word(low: u32, case: OrdCase) -> Option<String> {
     };
     let end = match case {
         OrdCase::Nom => return Some(nom),
-        OrdCase::Ade => "l",
+        // esimest, teist; the others kolmandat
+        OrdCase::Part if low <= 2 => return Some(if low == 1 { "esimest" } else { "teist" }.into()),
+        OrdCase::Gen => "",
+        OrdCase::Part => "t",
+        OrdCase::Ill => "sse",
         OrdCase::Ine => "s",
         OrdCase::Ela => "st",
-        OrdCase::Ter => "ni",
+        OrdCase::All => "le",
+        OrdCase::Ade => "l",
+        OrdCase::Abl => "lt",
         OrdCase::Tra => "ks",
     };
     Some(format!("{gn}{end}"))
@@ -387,9 +449,8 @@ fn ordinal(n: u32, case: OrdCase) -> Option<String> {
     Some(format!("{} {last}", gen_cardinal(n - low)?))
 }
 
-/// Text pass: an ordinal written `N.` before a lower-case word is read as an ordinal, in the case of the year word
-/// (`2005. aastal` kahe tuhande viiendal aastal) or of a month name in the adessive (`5. mail` viiendal mail), else in
-/// the nominative (`21. sajand`). A number with a period before a capital ends a sentence and stays.
+/// Text pass: an ordinal written `N.` before a lower-case word is read as an ordinal, in the case of the
+/// noun (`2005. aastal` kahe tuhande viiendal aastal, `5. mail` viiendal mail), else in the nominative (`21. sajand`). A number with a period before a capital ends a sentence and stays.
 pub fn ordinals(text: &str) -> Option<String> {
     if !text.contains(|c: char| c.is_ascii_digit()) {
         return None;
@@ -422,13 +483,8 @@ pub fn ordinals(text: &str) -> Option<String> {
             let raw: String = chars[s..we].iter().collect();
             let w = raw.to_lowercase();
             let v: u32 = chars[i..e].iter().collect::<String>().parse().unwrap_or(0);
-            let case = if let Some(c) = year_case(&w) {
-                Some(c)
-            } else if e - i <= 3 && raw.starts_with(char::is_lowercase) {
-                Some(if MONTH_ADE.contains(&w.as_str()) { OrdCase::Ade } else { OrdCase::Nom })
-            } else {
-                None
-            };
+            let lower = e - i <= 3 && raw.starts_with(char::is_lowercase);
+            let case = noun_case(&w).filter(|_| lower || w.starts_with("aasta")).or(lower.then_some(OrdCase::Nom));
             if let Some(o) = case.and_then(|c| ordinal(v, c)) {
                 out.push_str(&o);
                 i = e + 1;
@@ -452,6 +508,9 @@ mod tests {
         assert_eq!(t("1990. aasta"), "tuhande üheksasaja üheksakümnes aasta");
         assert_eq!(t("5. mail"), "viiendal mail");
         assert_eq!(t("21. sajand"), "kahekümne esimene sajand");
+        // the readings EKI gives
+        assert_eq!(t("16. lauset, 11. klassis, 10. kuupäevaks"), "kuueteistkümnendat lauset, üheteistkümnendas klassis, kümnendaks kuupäevaks");
+        assert_eq!(t("110. aastapäevast, 8. märtsini"), "saja kümnendast aastapäevast, kaheksanda märtsini");
         // a number closing a sentence and decimals stay
         assert_eq!(t("Neid oli 5. Siis"), "Neid oli 5. Siis");
         assert_eq!(t("5.3 meetrit"), "5.3 meetrit");

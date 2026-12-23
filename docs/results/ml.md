@@ -78,10 +78,25 @@ so the score on the broad list, used in the sections above, goes down without a 
 | WikiPron `mal_mlym_narrow.tsv` (1,234 words) | 33.8% | 79.7% |
 | WikiPron `mal_mlym_broad.tsv` (9,477 words) | 93.3% | 87.3% |
 
-Not followed: `ത്` read `l` before a labial, a velar or `s` (`ഉത്സവം ulsavam`), which the narrow list writes; Wiktionary's own module calls it
-free variation.
 
 ## Endings after digits (2026-12-23)
 
 An ending after a number joins the numeral, whose final ് gives way to a vowel: `7-മത്തെ` ഏഴാമത്തെ, `5-ാം` അഞ്ചാം, `15-ലെ` പതിനഞ്ചിലെ, `1767 ൽ` ...അറുപത്തിയേഴിൽ.
 Ordinals: Unicode CLDR `common/rbnf/ml.xml`; case endings: en.wikipedia.org/wiki/Malayalam_grammar (അത്, അതിൽ).
+
+## 2026-12-23: from Malayalam sources
+
+* `ന` is dental at the start of a word, except before യ (`നമ്മൾ n̪ɐmːɐɭ`, `ന്യായം njaːjɐm`), and alveolar between vowels, at the end and before `റ`
+  (ml.wikipedia.org/wiki/ന, after the encyclopaedia Sarvavijnanakosam and V. R. Prabodhachandran Nair; also Keralapanineeyam, chapter അക്ഷരമാല).
+  The doubled `ന്ന` stands for both; it is dental here (193 of 218 entries of the list where the place is marked), alveolar in എന്നെ, നിന്നെ, ഉന്ന-, മിന്നൽ, മിന്നുക, കന്നി.
+* `ത്` before a velar, a labial or a sibilant is `l` (`ഉത്സവം ulsɐʋɐm`): ml.wikipedia.org/wiki/ത, which gives the spellings ഉത്പത്തി - ഉൽപ്പത്തി, സത്കാരം - സൽക്കാരം.
+* `ഃ` doubles the next consonant (`ദുഃഖം dukkʰɐm`, `അന്തഃപുരം`); it made the stop after it voiced before. All but two entries of the list have it so.
+  ml.wikipedia.org/wiki/വിസർഗം says that the sound is not `h` there. `ൎ`, the older letter for `ർ`, was dropped (`പൎവ്വതം`).
+* Stress: on the second syllable when the first has a short vowel and the second a long one (`കരാർ kɐɾˈaːɾ`), else on the first (`കാരം`):
+  ml.wikipedia.org/wiki/മലയാളവർണ്ണവ്യവസ്ഥ after Mohanan. The page also cites a listening study (2011) that finds it always on the first.
+* The voicing after a nasal (section above) is stated by the same page.
+
+| list, `tools/collapse_ml.py` (folds the dental mark and stress) | before | after |
+|---|---|---|
+| narrow | 83.0% | 85.7% |
+| broad (writes `t` in `ഉത്സവം`) | 87.4% | 87.1% |

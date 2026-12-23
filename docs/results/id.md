@@ -15,7 +15,7 @@ sy, hiatus glides ija/uwa, n before palatal affricates, stress).
 | set | polyg2p word acc | polyg2p PER | espeak word acc | espeak PER |
 |---|---|---|---|---|
 | top 20k frequent words found in the gold, frequency-weighted (8 250 words) | **99.6%** | **0.5%** | 88.4% | 2.8% |
-| every gold word (`--all`), uniform weights | **91.6%** | **1.5%** | 78.8% | |
+| every gold word (`--all`), uniform weights (2026-12-23) | **91.7%** | **1.5%** | 78.8% | |
 
 2026-12-22: `--all` 90.6% -> 91.6% (273 words gained, 82 lost) by reading `e` as taling in learned words, recognised by their
 ending (`reduksi`, `turbulensi`, `degenerasi`, `stasioner`); `er` before a vowel stays schwa (`koperasi`). Development scores.
@@ -110,4 +110,6 @@ is right about three times out of four.
 
 ## 2026-12-23
 
-- `abad XX` abad kedua puluh, `Perang Dunia II` Perang Dunia Kedua, I is pertama (id.wikipedia.org Angka_Romawi). Rulers keep the number names.
+- `abad XX` abad kedua puluh, `Perang Dunia II` Perang Dunia Kedua, I is pertama (id.wikipedia.org Angka_Romawi). After a title (`Paus Yohanes Paulus II`, `Ratu Elizabeth II`) and in
+  `Hamengkubuwono X` the number is an ordinal too (https://www.gramedia.com/literasi/angka-romawi/).
+- `ê` and `ĕ` in the text are ə, `é è` the e sounds, whatever the word list says (EYD V, https://ejaan.kemendikdasmen.go.id/eyd/penggunaan-huruf/huruf-vokal/).

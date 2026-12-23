@@ -43,3 +43,11 @@ them beside `tʃ dʒ` and gives only Gaananci, in Ghana, as merging the two. The
 with `tʃ dʒ` and no longer does (99.1% before and after). `kky kkw` are long (`kyakkyawa` `kʲakʲːawa`). `k'y k'w` read as `ƙy ƙw`.
 In names `ck` is one `k` and a `y` between a consonant and anything but a vowel is `i`, also after `k g`, whose palatalised
 forms stand only before a vowel (`Rick`, `Perry`, `Kentucky` `kentuki`, `Egypt` `ʔeɡipt`).
+
+## 2026-12-23
+
+Read from a phonology course written in Hausa, "Tsarin Sautin Hausa" (HAU 112, National Open University of Nigeria, nou.edu.ng):
+`n` is `ŋ` before a velar and at the end of a word (`can` `tʃaŋ`), `ɲ` before `y` (`hanya` `haɲja`), and a final `n` takes the place of the next word (`gidan Bala` `ɡidam bala`);
+`f` is the bilabial `ɸ` (`fy` `ɸʲ`); the last vowel of a question is long (`Bala ya gudu?` `ɡuduː`). The course says too that everyday spelling shows neither tone nor length.
+`tools/collapse_ha.py` now folds `ŋ` before a velar or at the end and `ɲ` before `j` with `n`, and `ɸʲ` with `fj`, since the broad gold writes the phoneme. On the 1,464 development words of the broad list that gives
+99.0% before and after; without the new folds the same words fall from 98.8% to 92.3%. In the narrow list, which writes the sounds, all 51 development words with a final `n` have `ŋ`.

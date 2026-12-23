@@ -823,17 +823,40 @@ const LISTED: i32 = 4;
 const LEX: i32 = 3;
 const LEX_SYL: i32 = 4;
 
-/// Loans: a final -er syllable (`คอมพิวเตอร์`) and the -ium of element names (`โซเดียม`) fall.
+/// Loans: a final -er syllable (`คอมพิวเตอร์`) and the -ium of element names (`โซเดียม`) fall. A last syllable that has lost a
+/// voiceless stop or fricative in Thai has the high tone (`ไซต์`, `เมาส์`, `ฟอนต์`, `ลิงก์`; not `ปอนด์`, `เลนส์`), short before a nasal:
+/// S. Saelee, tones of English loanwords in Thai, Liberal Arts Journal 13(1), 2013, pp. 21-22.
 fn loan_tone(w: &str, y: &mut [Syl]) {
     let n = y.len();
-    if n < 2 {
+    if n == 0 {
         return;
     }
     let last = &mut y[n - 1];
     let er = last.v == OE && last.fin == '\0' && w.ends_with("อร์");
     let ium = last.v == IA && last.fin == 'm' && last.c2 == '\0' && last.tone == 0 && !["กระเทียม", "เท่าเทียม", "ธรรมเนียม", "ทัดเทียม"].iter().any(|x| w.ends_with(x));
-    if er && last.tone == 0 || ium {
+    if n > 1 && (er && last.tone == 0 || ium) {
         last.tone = 2;
+    }
+    if last.tone != 0 || w.contains('็') {
+        return;
+    }
+    let mut c = w.chars().rev();
+    if c.next() != Some('์') {
+        return;
+    }
+    let (lost, coda, before) = (c.next().unwrap_or(' '), c.next().unwrap_or(' '), c.next().unwrap_or(' '));
+    // ไ-, เ-า: a diphthong and one lost letter; -d and -z only in words of one syllable (not in มอนอกไซด์, ศิวิไลซ์)
+    let glide = (last.v == A && matches!(last.fin, 'j' | 'w') || last.v == I && last.fin == 'w' && lost == 'ต')
+        && (matches!(lost, 'ต' | 'ท' | 'ส' | 'ฟ') || n == 1 && matches!(lost, 'ด' | 'ซ'))
+        && w.contains(['ไ', 'เ', 'ิ'])
+        || n == 1 && last.v == AW && last.fin == 'j' && matches!(lost, 'ส' | 'ซ');
+    let nasal = matches!((coda, lost), ('น', 'ต' | 'ซ') | ('ง', 'ก' | 'ซ') | ('ม', 'ป')) && (matches!(last.v, E | AE) || last.v == I && before == 'ิ' && !w.ends_with("จินต์") || last.v == AW && lost == 'ต')
+        || (coda, lost) == ('น', 'ท') && matches!(last.v, E | AE);
+    if glide || nasal {
+        last.tone = 3;
+    }
+    if nasal {
+        last.long = false;
     }
 }
 /// One word: from the lexicon, else the cheapest mix of lexicon entries, listed words and single syllables.

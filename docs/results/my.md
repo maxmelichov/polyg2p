@@ -40,5 +40,6 @@ first syllable of `ရထား`. `ဒေသ` is dèθa̰, but θə in `ဒေ�
 ## Known gaps
 
 * Voicing is the largest error: whether a compound is close or open is lexical and not written (t/d, p/b, k/ɡ, s/z).
+  `ချိုင်း` and `တောကြောင်` with dʑ are from the Burmese Wikipedia, "မြန်မာစကားသံဖွဲ့ပုံ" (2026-12-23); the scores above did not move.
 * A Burmese word inside a text of another language is read without segmentation and loses its stacked letters.
 * A Zawgyi word that is also possible Unicode Burmese is taken as Unicode when it stands alone.

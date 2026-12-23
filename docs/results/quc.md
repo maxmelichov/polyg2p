@@ -22,6 +22,8 @@ Gold: quc_wikt. Word accuracy / phone error rate, split by sha256(word) % 5 (202
 
 `*_wikt` sets are transcriptions from the English Wiktionary (CC BY-SA, evaluation only, not in the repo).
 
+The relaxed vowels ä ë ï ö ü are ə ɛ ɪ ɔ ʊ (E. Wood, slides in Spanish, 2025, with spelling and IPA).
+
 ## Known gaps
 
 * The forms above 100 need a native speaker's check.

@@ -1,6 +1,8 @@
 // Gawri (Kalami, Bashkarik), Swat and Dir Kohistan, in its alphabet: the Urdu letters with ڄ څ ݭ ݪ, vowel signs and tone marks.
 // Sources: Wikipedia "Gawri language" (alphabet with values, digraphs, vowels, tones; after J. L. G. Baart). Numbers: numeralbank/
 // channumerals "Kalami (Bashkarik)" (J. L. G. Baart; CC BY 4.0), written with the letters of the alphabet.
+// Letter pair for ɳ, jazm for a short o e: J. L. G. Baart and M. Z. Sagar, "The Gawri Language of Kalam and Dir Kohistan",
+// fli-online.org/site/wp-content/uploads/2015/02/gawri_introduction.pdf (read 2026-12-23).
 // Tones where the text marks them: ٝ high ˥, ٛ high falling ˥˩, ٔ low falling ˧˩, ۧ low ˩, ٚ rising ˩˥; unmarked words are read without.
 // 0 is the Urdu word; how a rest is joined to 100 and 1000 is not in the source, the parts stand side by side.
 // The source gives palatal k ɡ ŋ next to front vowels, once before and once after them: not written.
@@ -95,7 +97,8 @@ C = b p t ʈ s d͡ʒ t͡ʃ ʈ͡ʂ t͡s h x d ɖ z ɾ ɽ ʒ ʃ ʂ ɣ f q k ɡ l �
 م > m
 ن > n
 ن > ɳ / _[ٹڈ]
-نڑ > ɽ
+// the letter pair of the retroflex nasal (Baart and Sagar, p. 10)
+نڑ > ɳ
 نگ > ŋ
 // the verb ending -ant
 نت > a n t / {K}_# | ھ_#
@@ -103,7 +106,8 @@ C = b p t ʈ s d͡ʒ t͡ʃ ʈ͡ʂ t͡s h x d ɖ z ɾ ɽ ʒ ʃ ʂ ɣ f q k ɡ l �
 و > oː
 و > w / #_ | _[اآَُِٞ] | ا_[اآَُِیر]
 و > oː / #ا_
-وۡ > o
+// jazm on و or ی marks the short o or e (Baart and Sagar, p. 9)
+و[ْۡ] > o
 ؤ > oː ˧˩
 ُؤ > uː ˧˩
 // but behind alif it is the consonant (the names گاؤری Gāwrī and وَاؤ wāʼō in the source)
@@ -118,11 +122,11 @@ C = b p t ʈ s d͡ʒ t͡ʃ ʈ͡ʂ t͡s h x d ɖ z ɾ ɽ ʒ ʃ ʂ ɣ f q k ɡ l �
 ی > iː / {K}_{K} | ھ_{K}
 ی > eː / #ا_
 ی > j / #_ | _[اآَُِٞ] | ا_
-یۡ > e
+ی[ْۡ] > e
 ِی > iː
 ے > eː
 ۓ > eː ˧˩
-ےۡ > e
+ے[ْۡ] > e
 ئ > j / ا_
 ئ > 0
 ئ > a j / {K}_#

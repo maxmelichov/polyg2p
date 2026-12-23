@@ -56,3 +56,27 @@ WikiPron with the new collapse: 95.0% / 89.5% (frequent words / all) before, 95.
 
 `18-р` is an ordinal (арван наймдугаар; -дүгээр after a word of front vowels), as is a Roman numeral before зуун: Unicode CLDR (`common/main/mn.xml`) writes the same month
 as `1-р сар` and нэгдүгээр сар. `км²` is квадрат километр (same file; километр квадрат is also said). `14 өөр` has the numeral before a noun (арван дөрвөн).
+
+## Loans, abbreviations and endings after digits (2026-12-23)
+
+From the official rules of spelling and the standard list of the State Language Council of 2011 (Монгол хэлний зөв бичих дүрэм,
+https://www.dusal.net/downloads/books/pdf/Mongol%20helnii%20durem.pdf; the same rules at https://www.monscript.mn/durem):
+
+* The stressed vowel of a loan is long (list 2.2, column Дуудлага: автобуус, вагоон, програамм, теэндер, дооллар). The stress comes from the Russian dictionary, now also
+  for words without the Russian ending (программ, студи) and with a Mongolian one (вагонууд); автобус and менежмент differ from Russian and are listed. бонд, блиц, жанр stay short.
+  A word is a loan also when it begins with р, в or two consonants, or has е after a consonant (the list has радио as араажав: no native word begins with р).
+* д-р доктор, н-р нөхөр (§ 48); 10-20 төгрөг арав хорин төгрөг (§ 61); № дугаар (§ 64); an acronym without vowels by the names of the letters (ХХК, § 1).
+  Acronyms with a vowel (АНУ, НҮБ, УИХ) stay words: no source on their reading was found.
+* An ending after digits is joined to the numeral, which loses its last short vowel (§ 28): 4-өөр дөрвөөр, 5-аас таваас. That the digit form is read so is an inference from the rule for words.
+* The reduced vowel ə is confirmed: https://www.orientalstudies.ru/rus/images/pdf/journals/b_bold_et_al_2016_18_urtnasan.pdf (12 speakers: а and о of the second syllable are
+  centralised), https://mongoliajol.info/index.php/MLLS/article/view/4932/4444 (a final reduced vowel is not heard, and comes back before an ending).
+
+| set | before | after |
+|---|---|---|
+| long vowels in the right syllable, 178 loans of the official list | 30 | **104** |
+| the same on the 22 loans of the narrow Wiktionary list that mark a half-long vowel | 0 | **18** |
+| WikiPron broad and narrow, all 3 528 words, word accuracy / PER | 93.2% / 1.7% | 91.6% / 2.1% |
+
+**The last score falls because of the choice of source**: the broad entries of Wiktionary are spelled out letter by letter by a template and have no length in loans (автобус once as
+`aftʰʊːs`, once as `aw̜tʰɔpʊs`); the official list and the narrow entries both have it.
+Most of the 74 others are loans that nothing in the spelling marks as such (азот, агроном, антен) and are still read as native words.

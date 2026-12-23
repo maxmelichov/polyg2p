@@ -1,10 +1,10 @@
 # Tahitian (`ty`)
 
 Rules in `data/rules/ty.rules`, for the spelling of the Tahitian Academy. `f`, `v` are ɸ, β after o and u, `h` is ʃ between i and o, u.
-Stress: a long last syllable, a long third-last before a light one, else the penult; a last vowel that repeats the one before the glottal
-stop does not count (`ariʼi`).
+Stress: the last long vowel or diphthong (`tāpōnē`, `paraoa`, `fārerei`), else the penult; `-raʼa` does not move it; a last vowel that
+repeats the one before the glottal stop does not count (`ariʼi`).
 
-Sources: Wikipedia "Tahitian language"; Omniglot, numbers in Tahitian.
+Sources: Direction de la culture et du patrimoine, "L'accent" (service-public.pf/dcp, in French; stress); Wikipedia "Tahitian language"; Omniglot, numbers in Tahitian.
 
 ## Scores
 

@@ -2,7 +2,7 @@
 // newer kind (guid, hoose / house, nicht, wrocht, -ie / -y). Values of Central Scots where dialects differ: guid ɡɪd, puir peːr, law lɔː.
 // Sources: Wikipedia "Modern Scots" (letters, digraphs, silent letters), "Phonological history of Scots" (Aitken's 19 vowels,
 // the Scottish Vowel Length Rule: long before r v ð z ʒ and at the end of a word);
-// scots-online.org, "Numbers", "Pronunciation" (word stress), and C. Young, "Scots Learners' Grammar" (number words, fower hunner an fowertie fower).
+// scots-online.org, "Numbers", "Pronunciation" (word stress), "Spelling Guide" (dule bure u, ay əi, silent t of fochten thristle), and C. Young, "Scots Learners' Grammar" (number words, fower hunner an fowertie fower).
 // -ei at the end is the əi of the Southern dialects (threi, trei: Wikipedia "Southern Scots").
 // Stress: on the root, usually the first syllable; many Romance words keep their own (scots-online.org). So not on the prefixes a- be- de- re-
 // pre- pro- for- the-, whose vowel is ə, and before -tion, -sion as in English.
@@ -56,6 +56,7 @@ a > e / _{C}le# | _{C}re#
 a > e / #_gent | #_cres?#
 // the prefix a-: one full syllable follows (again, aboot, abuin), not an ending
 a > ə / #_{O}{F}{C}+# | #_{O}{F}{C}+e# | #_{O}(ae|ai|aw|au|ee|ie|oo|ou|ow|ui|ye|y|a')#
+a > ə / #_ll(ou|oo|ow)
 a > ə / #_{O}{F}{C}{C}+(it|in|ed|ment)#
 ation > ˈe ʃ ə n
 ations > ˈe ʃ ə n z
@@ -68,6 +69,7 @@ aa > aː
 ai > e
 ai > ə / {V}{C}_n#
 ay > e
+ay > ɘ i̯ / #_#
 aye > ɘ i̯
 ayes > ɘ i̯ z
 au > ɔː
@@ -85,6 +87,7 @@ e > ɛ / #(b|d|r|pr)_{O}(et|er|en|el|ie|y|ae|in|it|il|ey|on|al|is|us)# | #r_dd |
 e > i / _{C}e# | _{C}es# | #p_ter
 e > ə / #b_{C}{V} | #b_(gr|tw|cl) | #(b|d|r|pr)_{O}({F}|y){C}*e?# | #(d|r|pr)_{O}(ee|ei|ai|oo|ou|ui|ie){*}+
 e > ə / #th_[gdnm](i|o|ae|ay) | #_l(ei|ee|ect)
+e > ɪ / #_neu
 e > 0 / #nin_t
 e > 0 / {V}{C}_# | {V}{C}_- | {V}{C}{C}_# | {V}{D}_# | {V}{C}{D}_# | {V}{C}{C}{C}_# | {V}{V}_#
 e > 0 / {V}{C}_s# | {V}{C}{C}_s# | {V}{V}_s#
@@ -106,6 +109,8 @@ ey > i / {V}{C}_# | {V}{C}{C}_# | {V}{C}{C}{C}_# | {V}{C}{C}{C}_#
 i > ɪ
 i > ɘ i̯ / #{C}_{C}le# | #{C}{C}_{C}le# | _{C}e# | _{C}es# | _{D}e# | _{C}ed# | _re{C}
 i > ɪ / _ve# | {V}{C}_{C}le# | {V}{C}_ce#
+// mind and kind do not rhyme with find, bind (spelling guide of scots-online.org)
+i > ɘ i̯ / #[km]_nd(s|it|in|er|ly)?#
 i > ɘ i̯ / #wh_les |#f_ve | #h_ve | #n_ne | #l_ve | #dr_ve | #str_ve | #thr_ve
 i > ɘ i̯ / #{C}_ld# | #{C}_gh# | _gh
 ie > i
@@ -132,6 +137,7 @@ owe > ʌ u̯ / _# | _s# | _d# | _r
 // vowel 19, 7, 6
 u > ʌ
 u > u / #j_{C}[ie]
+u > u / _re# | #[dm]_le# | #sm_le# | #sn_ve#
 u > j u / #_[ns]i | #t_be
 u > Y / _{C}e# | _{C}es# | _{C}ed#
 // an open first syllable in learned words: human, music; ruler
@@ -144,6 +150,7 @@ uy > ɘ i̯
 ue > u
 y > ɘ i̯
 y > i / {V}{C}_# | {V}{C}{C}_# | {V}{C}{C}{C}_# | {V}{D}_# | {V}{C}{D}_# | {V}{V}{C}_#
+y > i / #on_ | {V}{C}+_in#
 y > j / #_{V} | {V}_{V} | {C}_a | {C}_e{C} | {C}_ie{*}
 y > ɘ i̯ / #{C}_# | #{C}{C}_# | #{D}_#
 // consonants
@@ -220,9 +227,8 @@ sion > ʃ ə n
 ssion > ʃ ə n
 stle > s ə l
 t > t
-t > 0 / f_en#
 tt > t
-t > 0 / f_en#
+t > 0 / (f|ch|s)_ens?# | ch_nin | s_le#
 tch > t͡ʃ
 ct > k / {V}_#
 cht > x t
@@ -257,6 +263,7 @@ o > oː / _[rvðzʒ] | #{P}_# | #{P}{P}_#
 i > iː / #{P}_# | #{P}{P}_#
 
 [stress]
+last {FULL} / #ɪnj_x#
 last {FULL} / _{P}*ʃən#
 last {FULL} / _{P}*ʃənz#
 first {FULL}

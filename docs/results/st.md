@@ -26,3 +26,8 @@ espeak-ng has no voice.
 * `e o` stand for three vowels each; one value is written.
 * `v` in loans is often said as `f`; it stays `v`.
 * English names inside a sentence are read with the letters of the language.
+
+## 2026-12-23: sources in the language itself
+
+`e o` are closed before a syllable with `i u` and before final `-ng` (Wikipedia "Sotho phonology", vowel raising; Sesotho searches gave no source). Not scored
+again: the word list was not at hand. `R50` is diranta, km² khilomitara ya sekwere (Department of Basic Education, mathematics glossary).

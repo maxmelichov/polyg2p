@@ -1,5 +1,6 @@
 // Madurese (bhâsa Madhurâ), Sumenep standard, the 2008 spelling and older texts without â.
-// Sources: Wikipedia "Madurese language" (sounds, spelling, vowel raising); omniglot.com, numbers in Madurese.
+// Sources: "Pedoman Umum Ejaan Bahasa Madura yang Disempurnakan" (Balai Bahasa Surabaya, revised 2012: letters, a said â after voiced
+// consonants and a after voiceless ones and nasals, ʼ the glottal stop, 25 saghâmèʼ); Wikipedia "Madurese language" (sounds, spelling, vowel raising); omniglot.com, numbers in Madurese.
 // a and e have a high variant (ɤ, ɨ) after voiced and aspirated consonants, and after l, r, s, y, w that follow a high vowel; the file
 // applies this to a also when the text does not write â. bh dh ḍh jh gh are voiceless aspirated pʰ t̪ʰ ʈʰ cʰ kʰ; ṭ ḍ ṇ retroflex; ʼ the
 // glottal stop. The descriptions at hand do not give the stress; it is put on the penult.
@@ -128,6 +129,8 @@ kg kˈilo
 18: ballung bellâs
 19: sangang bellâs
 20: dupolo[ >>]
+25: saghâmèʼ
+26: dupolo[ >>]
 30: tello polo[ >>]
 40: paʼ polo[ >>]
 50: saèket[ >>]

@@ -5,6 +5,8 @@
 // Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "K'iche" (R. Barrett): the additive
 // count by twenties (juwinaq jun 21, kakʼal 40, jokʼal 100), -qʼobʼ 400, to 7,999; larger numbers are read digit by
 // digit.
+// The relaxed vowels ä ë ï ö ü are ə ɛ ɪ ɔ ʊ: E. Wood, slides on the K'iche' of Chichicastenango (CIOM-FILGUA 2025, in Spanish;
+// elizabethawood.github.io), examples in spelling and IPA (ixöq [iˈʃɔq], rïxqil [rɪʃˈqil]).
 name = K'iche'
 alias = quc-gt
 script = Latn
@@ -29,19 +31,19 @@ aa > aː
 á > ˈa
 e > e
 ee > eː
-ë > e
+ë > ɛ
 é > ˈe
 i > i
 ii > iː
-ï > i
+ï > ɪ
 í > ˈi
 o > o
 oo > oː
-ö > o
+ö > ɔ
 ó > ˈo
 u > u
 uu > uː
-ü > u
+ü > ʊ
 ú > ˈu
 b > ɓ
 bʼ > ɓ

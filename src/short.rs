@@ -32,6 +32,7 @@ const BEFORE: &[(&str, &[(&str, &str)])] = &[
     ("uk", &[("с.", "сторінка"), ("бл.", "близько"), ("Бл.", "близько"), ("кв.", "квартира"), ("гл.", "глава"), ("ст.", "стаття"), ("п.", "пункт")]),
     ("bg", &[("№", "номер"), ("с.", "страница")]),
     ("mk", &[("№", "број")]),
+    ("mn", &[("№", "дугаар")]),
     ("el", &[("σελ.", "σελίδα"), ("αρ.", "αριθμός"), ("αριθ.", "αριθμός"), ("κεφ.", "κεφάλαιο"), ("№", "αριθμός")]),
     ("tr", &[("No:", "numara"), ("no:", "numara"), ("№", "numara")]),
     ("vi", &[("tr.", "trang"), ("Tr.", "trang"), ("Q.", "quận"), ("P.", "phường"), ("№", "số")]),
@@ -84,6 +85,12 @@ const MONEY: &[(&str, &str, &str)] = &[
     ("ps", "؋", "افغانۍ"),
 ];
 
+/// `R50`, the rand of South Africa: the noun, and whether the number goes before it. The nouns: the mathematics workbooks of the
+/// Department of Basic Education in each language (sisebenzisa iirandi neesenti, re šomiša diranta le disente, dzirannda).
+const RAND: &[(&str, &str, bool)] = &[
+    ("zu", "amarandi", false), ("xh", "iirandi", false), ("nso", "diranta", false), ("st", "diranta", false), ("tn", "diranta", false), ("ve", "dzirannda", false), ("af", "rand", true),
+];
+
 /// The languages that say the percent word first; `{}` is the number.
 const PERCENT: &[(&str, &str)] = &[
     ("sw", "asilimia {}"),
@@ -94,6 +101,7 @@ const PERCENT: &[(&str, &str)] = &[
     ("si", "සියයට {}"),
     ("kn", "ಶೇಕಡಾ {}"),
     ("om", "dhibbantaa {}"),
+    ("sid", "xibbuyi {}"),
     ("ha", "kashi {} cikin ɗari"),
 ];
 
@@ -111,9 +119,9 @@ const JOINED: &[(&str, &[&str])] = &[
     ("kn", &["ರಲ್ಲಿ", "ರ", "ಕ್ಕೆ", "ರಿಂದ", "ರವರೆಗೆ"]),
 ];
 
-/// Endings that these languages also write after a hyphen (ta `1995-இல்`, bn `১৯৭১-এর`) or, for the ordinal, a space (ta `1995 ஆம் ஆண்டு`,
+/// Endings that these languages also write after a hyphen (ta `1995-இல்`, bn `১৯৭১-এর`) or, for the ordinal, a space (ta `1995 ஆம் ஆண்டு`, om `3 ffaa`,
 /// kn `1,000 ನೇ`).
-const SPACED: &[(&str, &[&str])] = &[("ta", &["ஆம்", "ஆவது", "வது"]), ("kn", &["ನೇ", "ನೆಯ"])];
+const SPACED: &[(&str, &[&str])] = &[("ta", &["ஆம்", "ஆவது", "வது"]), ("kn", &["ನೇ", "ನೆಯ"]), ("om", &["ffaa", "ffaan", "ffaatti"])];
 
 /// Ordinals that are words of their own: (language, number, ending, word).
 const OWN: &[(&str, u32, &str, &str)] = &[
@@ -210,6 +218,84 @@ impl Pass<'_> {
     }
     fn word(&self, n: u32) -> String {
         crate::num::cardinal(n as u128, self.lang).join(" ")
+    }
+
+    /// The whole number at `i`, with spaces between its groups of three (20 744); `None` for decimals.
+    fn whole(&self, i: usize) -> Option<(u128, usize)> {
+        let mut e = i;
+        while self.at(e).is_ascii_digit() {
+            e += 1;
+        }
+        let mut n = self.text(i, e);
+        let head = e - i;
+        while head <= 3 && n.len() < 9 && self.sp(e) && (1..=3).all(|k| self.at(e + k).is_ascii_digit()) && !self.at(e + 4).is_ascii_digit() {
+            n.push_str(&self.text(e + 1, e + 4));
+            e += 4;
+        }
+        if n.is_empty() || n.len() > 9 || self.at(e).is_alphanumeric() || matches!(self.at(e), '.' | ',' | ':' | '/' | '-') && digit(self.at(e + 1)) || self.at(e) == '%' {
+            return None;
+        }
+        Some((n.parse().ok()?, e))
+    }
+
+    /// Zulu and Xhosa write the noun prefix before digits, `amaphoyisa angama-40`, and read both as one word with the number,
+    /// angamashumi amane.
+    fn concord(&self, i: usize) -> Option<(String, usize)> {
+        let mut e = i;
+        while self.at(e).is_ascii_alphabetic() {
+            e += 1;
+        }
+        if !matches!(self.at(e), '-' | '‑' | '‐') || e - i > 12 {
+            return None;
+        }
+        let head = self.text(i, e);
+        let read = if self.code == "zu" { crate::zu::prefixed } else { crate::xh::prefixed };
+        // ngama-R50: ngamarandi angamashumi amahlanu
+        if self.at(e + 1) == 'R' && head.ends_with("ma") {
+            let (n, z) = self.whole(e + 2)?;
+            return Some((format!("{head}randi {}", self.counted(n)), z));
+        }
+        let (n, z) = self.whole(e + 1)?;
+        read(&head, n).map(|w| (w, z))
+    }
+
+    /// A number after amarandi: angamashumi amahlanu.
+    fn counted(&self, n: u128) -> String {
+        let read = if self.code == "zu" { crate::zu::prefixed } else { crate::xh::prefixed };
+        let first = crate::num::cardinal(n, self.lang).first().cloned().unwrap_or_default();
+        let head = if n < 10 { "ama" } else if first.starts_with("ama") { "angama" } else if self.code == "zu" { "ayi" } else { "ali" };
+        read(head, n).unwrap_or_else(|| n.to_string())
+    }
+
+    /// R50, R2 500, R3,5 miljoen.
+    fn rand(&self, i: usize) -> Option<(String, usize)> {
+        let (_, noun, after) = RAND.iter().find(|r| r.0 == self.code)?;
+        if self.at(i) != 'R' {
+            return None;
+        }
+        let k = i + 1 + usize::from(self.sp(i + 1));
+        if !digit(self.at(k)) {
+            return None;
+        }
+        if let Some((n, z)) = self.whole(k).filter(|_| !after) {
+            // (Unisa's Xhosa course counts with amarandi: Amarandi angamakhulu amabini)
+            return Some((if matches!(self.code, "zu" | "xh") { format!("amarandi {}", self.counted(n)) } else { format!("{noun} {}", self.text(k, z)) }, z));
+        }
+        if !after {
+            let z = self.number_end(k);
+            return Some((format!("{noun} {}", self.text(k, z)), z));
+        }
+        let mut z = self.whole(k).map_or_else(|| self.number_end(k), |w| w.1);
+        if self.letter(z) {
+            return None;
+        }
+        for scale in ["miljoen", "miljard", "biljoen", "duisend"] {
+            if let Some(e) = self.starts(z + 1, scale).filter(|&e| self.sp(z) && !self.letter(e)) {
+                z = e;
+                break;
+            }
+        }
+        Some((format!("{} {noun}", self.text(k, z)), z))
     }
 
     /// An abbreviation at `i`, at the start of a word.
@@ -354,6 +440,7 @@ impl Pass<'_> {
                     };
                     return Some((format!("{stem}{ending}"), w));
                 }
+                ("om", x) if x.starts_with("ffaa") => return Some((format!("{}{}", crate::om::ordinal(v as u128), &x[4..]), w)),
                 ("te", "వ") => return if c.ends_with('ై') { Some((format!("{}య్యవ", &c[..c.len() - 'ై'.len_utf8()]), w)) } else if c.ends_with('ి') { cut("ి", "వ") } else { cut("ు", "వ") },
                 ("kn", "ನೇ" | "ನೆಯ") => return cut("ು", &end),
                 // ಐದು + ರ: ಐದರ, ಐದು + ರಲ್ಲಿ: ಐದರಲ್ಲಿ; ಸಾವಿರ + ರಲ್ಲಿ: ಸಾವಿರದಲ್ಲಿ (the oblique stem of ಸಾವಿರದ in kn.rs)
@@ -494,7 +581,10 @@ pub fn pass(text: &str, lang: Lang) -> Option<String> {
                 continue;
             }
         } else if start && !x.is_whitespace() {
-            found = p.abbreviation(i);
+            found = p.abbreviation(i).or_else(|| p.rand(i));
+            if found.is_none() && matches!(code, "zu" | "xh") {
+                found = p.concord(i);
+            }
             // a sign before the amount: ৳499
             for m in &money {
                 if found.is_none() {

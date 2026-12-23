@@ -1,0 +1,105 @@
+// Mentawai, Sikakap (the general variety), spelled after the Indonesian model.
+// Sources: "Kamus Mentawai-Indonesia" (Pusat Pembinaan dan Pengembangan Bahasa, 1985), introduction, parts 2.1, 2.2, 3: letters, phonemes and words;
+// Arifin, Malano and Kasim, "Fonologi Bahasa Mentawai" (the same, 1992), 3.6, 3.7.2, 4.1: sounds in phonetic writing, diphthongs, stress.
+// The letter e stands for e (1992; the dictionary also has ə, not told apart in the spelling). k is k and ʔ: at the end of a word ʔ is much the commoner in
+// the transcribed words (maok maoʔ, but polak polak) and is written here, also in the first half of a doubled syllable (jokjok). ai ei oi au eu ou ui are
+// diphthongs. b and g between vowels vary with fricatives, which is not written, nor is the ʔ before a first vowel. Stress on the last syllable, a
+// second, weak one two before it. f kh q v x z are not in the language: Indonesian values. The books at hand give no complete set of number words.
+name = Mentawai
+alias = mentawai mwv-id
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+V = a e i o u á é í ó ú
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+
+a > a
+e > e
+i > i
+o > o
+u > u
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+b > b
+c > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+ny > ɲ
+p > p
+q > k
+r > r
+s > s
+t > t
+v > f
+w > w
+x > k s
+y > j
+z > z
+ʼ > ʔ
+- > 0
+kh > x
+k > ʔ / _# | _j | _b
+ai > a j / _{C} | _#
+ei > e j / _{C} | _#
+oi > o j / _{C} | _#
+au > a w / _{C} | _#
+eu > e w / _{C} | _#
+ou > o w / _{C} | _#
+ui > u j / _{C} | _#
+bb > bː
+dd > dː
+gg > ɡː
+kk > kː
+ll > lː
+mm > mː
+nn > nː
+pp > pː
+rr > rː
+ss > sː
+tt > tː
+
+[stress]
+final
+
+[letters]
+a = a
+b = be
+c = t͡ʃe
+d = de
+e = e
+f = ef
+g = ɡe
+h = ha
+i = i
+j = d͡ʒe
+k = ka
+l = el
+m = em
+n = en
+o = o
+p = pe
+q = ki
+r = er
+s = es
+t = te
+u = u
+v = fe
+w = we
+x = eks
+y = je
+z = zet

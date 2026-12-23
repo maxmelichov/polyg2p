@@ -2,7 +2,7 @@
 // Sources: Boarische Wikipedia "Wikipedia:Boarische Umschrift" (letter tables after L. Zehetner: å à è ò é ó, diphthongs, l turned into a vowel,
 // nasal vowels, consonants); German Wikipedia "Bairisch" (long vowel before one consonant letter, short before two; ch counts
 // as one before a vowel; p t k = b d g, k kept before a vowel only; gh = k; ch after i e; -er = a; ä ö ü; numerals); English Wikipedia "Bavarian language"
-// and "Viennese German" (l, fortis and lenis). Stress, the consonants before -n (haben = [haːbm̩]) and x/ç as in Standard
+// and "Viennese German" (l, fortis and lenis). R. Schikowski, "Die Phonologie des Westmittelbairischen" (LMU, b between vowels). Stress, the consonants before -n (haben = [haːbm̩]) and x/ç as in Standard
 // German (English Wikipedia "Standard German phonology").
 // b d g are voiceless [b̥ d̥ ɡ̊]; written b d ɡ. å is ɔ, a and à are both a (some regions have three a-sounds). ei is aɪ̯, au aʊ̯ (Vienna: æː ɒː).
 // Not in the spelling, not written: nasal vowels when the text has no ã ê î ô û; the open e of some words.
@@ -201,6 +201,8 @@ rr > ɐ̯ / {V}_({C}|#)
 b > b
 b > p / #_[sšfh]
 b > p / _[stš]
+// between vowels and before the l r of the next syllable the stop is open, the normal case (Schikowski)
+b > β / {V}_{V} | {V}_[lr]
 bb > p
 bh > p / #_
 c > k

@@ -40,3 +40,8 @@ WikiPron `mkd_cyrl_narrow` and the marked forms are Wiktionary data (CC BY-SA), 
 
 - Loans that keep a foreign stress and are not covered by a listed suffix get the regular syllable.
 - Accentual units of two words (`не знам`, `што правиш`) are not joined.
+
+## Compounds with digits
+
+`11-годишната` is one word, единаесетгодишната, stressed as one; also -дневен, -часовен, -месечен, -минутен, -метров, -процентен. 2 is left as it was. Source: the one-word
+spelling in https://mk.wikipedia.org/wiki/Триесетгодишна_војна; the other numbers and adjectives follow it, no rule was found.

@@ -1,4 +1,6 @@
 // Occitan in the classical (Alibert) spelling, read in the Lengadocian way, the base of the standard ("occitan larg").
+// Unmarked endings of the third person plural: the pages "Prononciacion de l'occitan" of the Occitan Wikipedia (accent rule b: parlan, dison;
+// -an unstressed is [ɔn], final n else silent); which endings are verbs and which are nouns was checked on Loflòc (CC BY 4.0, doi 10.5281/zenodo.10838802); no entry is taken from it.
 // Letter values written from general knowledge, no source opened; checked against the dev part of
 // oci_latn_broad and oci_latn_narrow.
 // o is /u/, ò /ɔ/, u /y/, v /b/, unstressed final a /ɔ/. Final n and the r of infinitives are silent, final groups are
@@ -47,7 +49,18 @@ a > ɔ / {W}{*}*_s#
 avan > ˈabɔn / {L}_#                    // 3rd person plural of verbs: the n is said (N: a sign for it)
 ián > jˈɔN / _#
 àn > ˈaN / _#
+isson > ˈisun / [nr]e_# | #?(n|p)a_#
+isson > iˈsu / [aeo]_#                      // peisson, boisson: a noun; the verbs in -eisson are below
+ïsson > ˈisun
 isson > ˈisun / {L}_#
+// Third person plural, present and subjunctive (parlan, dison, canten): the stress is on the syllable before and the n is said. Nouns and
+// adjectives in -an -en (occitan, tanben) are the ones listed, those in -on (nacion) all but the verb endings listed.
+an > ɔN / (studi|remedi|#fi|onfi|nvi|unci|onci|soci|lci|asmi|ambi|copi|#esp[iï]|vari|#[lt]i|abi|egi)_#
+an > an / ([cdgjklmnrstvx]i|#cat?al|#al|tanpl|#dem|#?endem|om|#um|h?um|occit|capit|polit|mit|solit|afric|meric|public|mexic|vatic|dominic|scriv|silv|tol[oz]|tolos|toloz|paï[sz]|ïs|dioces|parç|corç|cors|mej|ecr|rtul|montalb|montaub|#urb|ciutad|#castelh|perpinh|dragu?inh|e|#aug|#fai[sz]|cabestr|#gard|bertr|etiopi|norvegi|olimpi|cambotj|#norm|musulm|laved|gavaud|franc?isc|angl?ic|gal?lic|cort|autr|caim|barrac|ortol|sult|vulc|volc|org|hurac|oc[eè]|l[iu]b|#aran?|#ar|#ir|#jo|#mil|#cor|#cap[ei]l|#castel|certes|cortes|artes|gitan?|git|kist|nist|dist|#div|slog|germ|german|valenci|sevilh|tosc|padu|persi)_#
+an > ɔN / {W}{*}*_#
+on > uN / (nd|[tv]enh|[lnrtvm]en|di[sz]|met|bat|[eir]v|part|sort|sent|dorm|corr|romp|serv|lus|leg|#cre|culh|orn|erceb|receb|deceb|onceb|[tdpr]enj|onj|onh|clau[sz]|cre[sz]|dus|duz)_#
+en > en / (tanb|reb|aireb|#b|#terr|seren?|#ser|pr|(#|re|pre)con|ex[ae]m|tres|cink|#seis|#sies|#set|#och|#nov|#noun?|#des|#jov|onz|otz|etz|inz|#mil|#vint|#trent|kar?ant|inkant|issant|etant|chant|onant|#ag|#cost|#coss|#al|cent|mons|dolm|lum|#tr|((#|[^aeiou])(con|man|ob|re|apar|as?sos|entre|de|main)|tos)t|quatr|catorz|milion|miliard|germ|chant|(#|con|de|pre|pro|re|inter|sobre|sub|souv)v)_#
+en > eN / {W}{*}*_#
 â > a
 b > b
 c > k
@@ -176,6 +189,7 @@ qualqu'una kalkˈynɔ
 lo la los las un una de del dels al als en e o que se me te li lor nos vos i ne per amb a dins sus mon ma mos mas ton ta son sa ses ni
 
 [stress]
+penult / _N#
 -1 / _s?{K}+s?#
 -1 / {V}_#
 penult

@@ -263,6 +263,9 @@ Polyphone models (zh-poly.g2p, yue-poly.g2p, ja-poly.g2p; trained with tools/tra
     japanese-hubert-base-phoneme-ctc (Apache-2.0) over Common Voice ja recordings (CC0). Evaluation only (nothing
     shipped): JSUT basic5000 (CC BY-SA 4.0), ITA corpus (public domain), ROHAN4600 (CC0).
 
+am_verbs.tsv, ti_verbs.tsv (in src/): Apache-2.0. Root counts from surafelkindu/Amharic_corpus, BiniyamAjaw/amharic_dataset_v2 and
+    mewaeltsegay/TigrinyaLargeText (MIT, https://huggingface.co/datasets); no text included.
+
 ti (src/ti.rs): own rules, no data. Evaluation only (nothing of it is shipped): tests/ti_kaikki_dev.tsv and
     tests/ti_kaikki_test.tsv are derived from the Tigrinya entries of the English Wiktionary (CC BY-SA 4.0 / GFDL,
     kaikki.org extract: IPA, or the romanization read into IPA by tools/ti_eval.py); the fidel table was checked against

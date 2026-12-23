@@ -21,7 +21,7 @@ fn readings() {
         ("af", "afb. 3", "ˈɐfbiəldəŋ drˈi"),
         // words
         ("el", "βοήθεια αλήθεια ξύπνιος", "voˈiθia alˈiθc\u{327}a ksˈipɲos"), ("oc", "tavan", "tabˈa"), ("or", "ସ୍ବାଧୀନ ପୂର୍ବ", "swˈadʱinɔ pˈuɾbɔ"), ("gl", "taxista", "taksˈista"),
-        ("mt", "jistgħu", "jˈɪstaw"), ("nb", "New", "njˈʉː"), ("lv", "krona kronis", "krˈona krˈuonis"),
+        ("mt", "jistgħu", "jˈɪstaw"), ("nb", "New", "njˈʉː"), ("lv", "krona kronis", "krˈoːna krˈuonis"),
     ] {
         assert_eq!(g.phonemize(w, Lang::parse(l).unwrap()), e, "{l} {w}");
     }

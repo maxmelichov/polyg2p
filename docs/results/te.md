@@ -18,12 +18,13 @@ spellings, aspirate spelling, gemination spelled `ː` or doubled; it does NOT me
 
 | set | word acc | PER |
 |---|---|---|
-| all gold words, uniform | 99.0% | 0.2% |
+| all gold words, uniform (2026-12-23) | 99.3% | 0.1% |
 | espeak-ng | 79.9% | 3.6% |
 
 No Telugu frequency list in wordfreq. Rules tuned on this list (a few choices: `ర్ర`, `ళ్ల`, `ౘ`); no held-out
-split. Remaining misses are gold entries with a shortened vowel (`ఈసా`) and the `ౘ` letter read as `ts` in the gold
-(the rules read it `tʃ`).
+split. Remaining misses are gold entries with a shortened vowel (`ఈసా`). The letters `ౘ ౙ` are read ts, dz, as the
+gold does and te.wikipedia.org states (pages ౘ, ౙ). The same pages say that plain `చ జ` have these values too before a, u, o in words of
+Telugu origin (`చదువు`); the spelling does not show which words these are and the gold does not mark it, so they are read c, ɟ.
 
 ## Scores are in-sample
 

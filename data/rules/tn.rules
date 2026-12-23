@@ -27,6 +27,11 @@ u > u
 // the circumflex of schoolbooks marks the open vowels
 ê > ɛ
 ô > ɔ
+// no open vowel in the first syllable of a word of two syllables that ends in i or u (SADiLaR, African Language Grammar Portal, Setswana vowels)
+e > e / #{C}*_{C}*[iu]#
+o > o / #{C}*_{C}*[iu]#
+ê > e / #{C}*_{C}*[iu]#
+ô > o / #{C}*_{C}*[iu]#
 b > b
 d > d
 f > f
@@ -184,3 +189,7 @@ cm = disentimetara
 mm = dimilimetara
 kg = dikilogerama
 km/h = dikilometara ka ura
+// km² m² cm²: Department of Basic Education, mathematics glossary, "area" (lwimilinks.sadilar.org)
+km² = sekwere sa dikilometara
+m² = sekwere sa dimetara
+cm² = sekwere sa disentimetara

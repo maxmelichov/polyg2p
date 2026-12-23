@@ -1,6 +1,7 @@
 // Cebuano (Bisaya, Sugbuanon), the Cebu City standard.
 // Sources: Wikipedia "Cebuano language" (phonology, stress, numbers); J. U. Wolff, A Dictionary of Cebuano Visayan (1972,
 // in the public domain since 1982, Project Gutenberg 40074): its stress rules, and the stress and glottal stops of [words].
+// Komisyon sa Wikang Filipino, "Giya sa Ortograpiyang Sinugbuánong Binisayâ" (2022): accents, hyphen, letter names, abbreviations.
 // What the spelling does not show: the stress (acute accent in careful texts), the glottal stop at the end of a word
 // (circumflex or grave accent in careful texts), before a first vowel and between two vowels.
 // o/u and e/i are read as written; they vary freely between speakers.
@@ -14,10 +15,10 @@ thousands = ,
 minus = minus
 
 [classes]
-V = a e i o u á é í ó ú à è ì ò ù â ê î ô û
+V = a e i o u á é í ó ú à è ì ò ù â ê î ô û ā ē ī ō ū
 C = b c d f g h j k l m n ñ p q r s t v w x y z
 P = b d ɡ k l m n ŋ p ɾ s t h j w ʔ t͡s t͡ʃ d͡ʒ
-VP = a e i o u
+VP = a e i o u aː eː iː oː uː
 
 [map]
 a > a
@@ -42,6 +43,17 @@ u > u
 î > ˈi ʔ
 ô > ˈo ʔ
 û > ˈu ʔ
+// a grave accent on a closed syllable is the stress (lumàd, gubòt, putòs), a macron the long vowel of a shortened word (napū, pūng)
+à > ˈa / _{C}
+è > ˈe / _{C}
+ì > ˈi / _{C}
+ò > ˈo / _{C}
+ù > ˈu / _{C}
+ā > ˈaː
+ē > ˈeː
+ī > ˈiː
+ō > ˈoː
+ū > ˈuː
 b > b
 bb > b
 c > k
@@ -132,6 +144,11 @@ adia ʔadˈiʔa
 diria diɾˈiʔa
 km kilomˈetɾo
 kg kilˈo
+// accents of the KWF guide, 1.2
+sigo sˈiɡoʔ
+ligo lˈiɡoʔ
+tago tˈaɡoʔ
+haga haɡˈaʔ
 // stress and glottal stops from J. U. Wolff, A Dictionary of Cebuano Visayan (public domain)
 abilidad ʔabilidˈad
 abog ʔabˈoɡ
@@ -1964,6 +1981,8 @@ $ = dolyar
 dr = doktor
 dra = doktora
 gng = ginang
+gn = gining
+ubp = ug uban pa
 g = ginoo
 bb = binibini
 atb = ug uban pa

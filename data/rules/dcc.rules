@@ -1,0 +1,14 @@
+// Deccani, Dakhni (Hyderabad, Karnataka, Telangana, Andhra, Maharashtra): Urdu (ur) with ق x, the same as خ. Sources: Wikipedia "Deccani
+// language" (Phonology, after K. S. Mustafa 1985; Features, after D. J. Matthews 1976: "fully merged q with kh") and "Hyderabadi Urdu".
+// ai and au are open vowels as in the north and in Hyderabad; the southern dialects keep diphthongs. What is written differently (لوگاں,
+// جاکو, ادمی) is read as written. Number words are those of Urdu.
+include = ur
+reader = ur
+name = Deccani
+alias = dakhni dakhini deccani hyderabadi-urdu dcc-in
+script = Arab
+thousands = ,
+status = unmeasured
+
+[map]
+ق > x
