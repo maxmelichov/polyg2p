@@ -18,7 +18,7 @@ def arpa(s, word):
     for m in re.finditer(r"/([^/]*)/|(.)", s.replace("//Oi//", "/Oi/")):
         a, c = m.groups()
         if c in ("'", ","):
-            stress = "1" if c == "'" else "2"
+            stress = "1" if c == "'" or stress == "1" else "2"
             continue
         if a == "":
             continue
@@ -27,6 +27,11 @@ def arpa(s, word):
             return None
         for y in x.split():
             if y in VOWELS:
+                if a == "-":
+                    # the filler vowel of a syllabic l, n (pertinacity ,p/[@]/r't/-/n/&/s/I/t/i/): a stress written before it belongs to
+                    # the next vowel
+                    out.append("AH0")
+                    continue
                 if y == "UH" and out and out[-1][:2] == "AE":
                     out[-1] = "AW" + out[-1][2]
                     continue
@@ -40,6 +45,14 @@ def arpa(s, word):
                 if out and out[-1] == y:
                     continue
                 out.append(y)
+    if word.endswith("ish") and out[-2:] == ["S", "HH"]:
+        out[-2:] = ["SH"]  # youngish: a bare sh
+    if re.search(r"[^aeiou]ism$", word) and out[-2:] == ["Z", "M"] and out[-3] in ("IH0", "IH2"):
+        out[-3:] = ["IH2", "Z", "AH0", "M"]
+    if word.endswith("ical") and out[-3:] == ["K", "AH0", "L"] and out[-4] == "IY0":
+        out[-4] = "IH0"
+    if word.endswith("ology") and out[-2:] in (["JH", "IY0"], ["G", "IY0"]) and len(out) > 5:
+        out[-2] = "JH"
     v = [i for i, x in enumerate(out) if x[-1].isdigit()]
     if len(v) == 1:
         out[v[0]] = out[v[0]][:2] + "1"

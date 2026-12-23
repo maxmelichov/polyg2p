@@ -89,7 +89,7 @@ const UNITS: [(&str, &str, &str); 49] = [
     ("kcal", "kilocalorie", "kilocalories"), ("sqft", "square foot", "square feet"), ("psi", "pound per square inch", "pounds per square inch"), ("bn", "billion", "billion"),
 ];
 /// Short all-capital words that are read as words (the engine names the letters of the others).
-const CAPS_WORDS: &[&str] = &["RAM", "ROM", "PIN", "PINS", "SIM", "ZIP", "GIF", "CAD", "VIN", "SARS", "MERS", "LIDAR"];
+pub(crate) const CAPS_WORDS: &[&str] = &["PAC", "LAN", "MAC", "RAM", "ROM", "PIN", "PINS", "SIM", "ZIP", "GIF", "CAD", "VIN", "SARS", "MERS", "LIDAR"];
 
 /// `letters("FBI")`: the letters as full-width capitals, which the engine names one by one.
 fn letters(w: &str) -> String {
@@ -99,6 +99,33 @@ fn letters(w: &str) -> String {
 /// Is 3/4/2021 the third of April? In every English of ours but the American and the Canadian.
 pub fn day_first(accent: Option<crate::en_accent::Accent>) -> bool {
     accent.is_some_and(|a| a != crate::en_accent::Accent::Ca)
+}
+
+/// The mark that opens a quotation before a word of one or two letters ('No.', 'I know', 'We were') as ‘: the tokenizer would
+/// keep it as the apostrophe of a clitic ('em, 'n', 's). `None` when there is none.
+pub fn open_quotes(text: &str) -> Option<String> {
+    if !text.contains(['\'', '’']) {
+        return None;
+    }
+    const CLITIC: [&str; 12] = ["em", "n", "s", "d", "m", "re", "ve", "ll", "t", "im", "er", "un"];
+    let mut c: Vec<char> = text.chars().collect();
+    let mut changed = false;
+    for i in 0..c.len() {
+        if !matches!(c[i], '\'' | '’') || i > 0 && c[i - 1].is_alphanumeric() {
+            continue;
+        }
+        let w: String = c[i + 1..].iter().take(3).take_while(|x| x.is_alphabetic()).collect::<String>().to_lowercase();
+        // 'A' is for apple: a letter by its name (not the and of Rock 'N' Roll)
+        if w.len() == 1 && c[i + 1].is_ascii_uppercase() && c[i + 1] != 'N' && matches!(c.get(i + 2), Some('\'' | '’')) && !c.get(i + 3).is_some_and(|x| x.is_alphanumeric()) {
+            c[i + 1] = char::from_u32(c[i + 1] as u32 + 0xFEE0).unwrap_or(c[i + 1]);
+            c[i] = '‘';
+            changed = true;
+        } else if (1..=2).contains(&w.chars().count()) && !CLITIC.contains(&w.as_str()) {
+            c[i] = '‘';
+            changed = true;
+        }
+    }
+    changed.then(|| c.into_iter().collect())
 }
 
 /// Full-width capitals back to ASCII (text output).
@@ -277,6 +304,9 @@ fn worth_a_look(text: &str) -> bool {
                 cap = true;
                 continue;
             }
+            // takin'
+            b'\'' if i > 3 && b[i - 2..i] == *b"in" && !b.get(i + 1).is_some_and(u8::is_ascii_alphanumeric) => return true,
+            0xE2 if i > 3 && b[i - 2..i] == *b"in" && b[i..].starts_with("’".as_bytes()) => return true,
             // (the lead bytes of ° ² ³ ½ ×, Greek capitals, subscripts, arrows and math, music; not of é or ’)
             0xC2 | 0xCE | 0xCF | 0xEF => return true,
             0xE2 if b.get(i + 1).is_some_and(|&y| y != 0x80) => return true,
@@ -1473,6 +1503,9 @@ impl Scan<'_> {
             }
         }
         let w = self.str(i, e);
+        if matches!(nxt, '\'' | '’') && self.dropped_g(i, e, &w) {
+            return Some((format!("{w}ʼ"), e + 1));
+        }
         let caps = w.chars().all(|c| c.is_ascii_uppercase());
         if let Some(r) = self.month_first(i) {
             return Some(r);
@@ -1558,6 +1591,51 @@ impl Scan<'_> {
         None
     }
 
+    /// Does the apostrophe after the word stand for a g (takin', nothin')? The word with g is one, and the apostrophe does
+    /// not close a quotation ('Berlin' and 'Paris'). Quotation marks are looked for in the 200 characters on each side.
+    fn dropped_g(&self, i: usize, e: usize, w: &str) -> bool {
+        let lw = w.to_lowercase();
+        if w.len() < 4 || !lw.ends_with("in") || self.ch(e + 1).is_alphanumeric() || !(self.known)(&format!("{lw}g")) {
+            return false;
+        }
+        let opens = |k: usize| {
+            matches!(self.c[k], '\'' | '‘' | '`') && self.free(k) && self.ch(k + 1).is_alphabetic() && !matches!(self.str(k + 1, self.alpha(k + 1).min(k + 7)).to_lowercase().as_str(), "em" | "im" | "er" | "un" | "n" | "tis" | "twas" | "til" | "cause" | "cos" | "round" | "bout" | "e" | "ow" | "ome" | "ere")
+        };
+        let closes = |k: usize| matches!(self.c[k], '\'' | '’') && k > 0 && !self.ch(k + 1).is_alphanumeric();
+        // (not the apostrophe of the boys' room)
+        let ends = |k: usize| closes(k) && matches!(self.c[k - 1], '.' | ',' | '!' | '?' | ';' | ':' | '-' | '—' | '…');
+        let Some(open) = (i.saturating_sub(200)..i).rev().find(|&k| opens(k)) else { return true };
+        // 'nothin'': the second mark closes; ''Berlin'': both do
+        if matches!(self.ch(e + 1), '\'' | '’') {
+            return open == 0 || !matches!(self.c[open - 1], '\'' | '‘' | '`');
+        }
+        (open + 1..i).any(closes) || (e + 1..self.c.len().min(e + 200)).take_while(|&k| !opens(k)).any(ends)
+    }
+
+    /// US, IT, WHO as the words in capitals: beside another word in capitals (AND HEEDING IT, GIVE IT TO US) and not before a
+    /// noun (the NEW US policy), and WHO after a person (the man WHO came).
+    fn stressed_word(&self, i: usize, e: usize, w: &str) -> bool {
+        let short = |x: &str| crate::en::caps_word(&x.to_lowercase());
+        let caps = |x: &str| x.len() >= 2 && x.bytes().all(|c| c.is_ascii_uppercase());
+        let (p, s) = self.prev_raw(i);
+        let before = s < i && caps(&p) && !matches!(p.as_str(), "THE" | "NATO" | "NASA" | "COVID" | "OPEC" | "FIFA") && (short(&p) || p.len() >= 4 && (self.known)(&p.to_lowercase()));
+        let k = self.skip(e);
+        let next = self.str(k, self.alpha(k));
+        let open = next.is_empty() || matches!(next.to_lowercase().as_str(), "to" | "now" | "all" | "up" | "in" | "on" | "for" | "and" | "or" | "but" | "out" | "off" | "by" | "as" | "at" | "from" | "with" | "is" | "was" | "will" | "if" | "when");
+        if p == "the" || p == "The" {
+            return false;
+        }
+        match w {
+            "US" => before && (open || p == "LET"),
+            "IT" => before && open || matches!(next.as_str(), "IS" | "WAS" | "WILL" | "HAS" | "DOES" | "DID" | "CAN"),
+            "WHO" => {
+                before && (open || caps(&next)) || caps(&next) && short(&next)
+                    || matches!(p.to_lowercase().as_str(), "man" | "men" | "woman" | "women" | "person" | "someone" | "somebody" | "anyone" | "everyone" | "he" | "she" | "they" | "boy" | "girl" | "guy")
+            }
+            _ => false,
+        }
+    }
+
     /// Words written in capitals inside mixed-case text: acronyms spelled like a function word, Roman numerals, state codes.
     fn capitals(&self, i: usize, e: usize, w: &str) -> Option<(String, usize)> {
         let nxt = self.ch(e);
@@ -1593,6 +1671,9 @@ impl Scan<'_> {
         }
         let p = self.prev(i);
         let (hy, hn) = (i > 0 && self.c[i - 1] == '-', nxt == '-');
+        if matches!(w, "US" | "IT" | "WHO") && !hy && !hn && self.stressed_word(i, e, w) {
+            return Some((w.to_lowercase(), e));
+        }
         // acronyms that look like a function word
         if matches!(w, "US" | "IT" | "WHO") && !hy || w == "AM" && !matches!(p.as_str(), "i" | "who" | "what" | "where" | "how" | "why" | "and" | "not" | "so") || w == "PM" {
             return Some((letters(w), e));
@@ -1616,6 +1697,10 @@ impl Scan<'_> {
                 return None;
             }
             let heading = matches!(p.as_str(), "part" | "chapter" | "volume" | "book" | "section" | "title" | "article" | "appendix" | "psalm" | "act" | "canto" | "block" | "number" | "no");
+            // three letters with C, D or M are more often an acronym (CII, CID, MCI)
+            if w.len() == 3 && !heading && !matches!(p.as_str(), "letter" | "sonnet" | "hymn" | "page" | "year") && w.contains(['C', 'D', 'M']) {
+                return None;
+            }
             if heading && v > 39 || w.len() >= 3 && !NOT_ROMAN.contains(&w) && !matches!(self.prev_raw(i).0.as_str(), "Henry" | "Louis" | "Pius" | "Edward" | "George" | "Charles" | "John" | "Leo" | "Benedict" | "Gregory" | "Clement" | "Innocent" | "Alexander" | "Ptolemy" | "Ramses" | "William") {
                 // a monarch's number is an ordinal and stays with the Roman pass
                 return Some((if (1100..=2099).contains(&v) { year(&v.to_string()) } else { card(v as u128) }, e));

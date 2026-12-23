@@ -217,3 +217,28 @@ fn compounds_with_a_capital() {
     // Moby and Wiktionary have the h (ˈɡeɪtshɛd)
     assert_eq!(en(&g, "Gateshead"), "ɡˈeɪtshˌɛd");
 }
+
+/// Entries of the word list whose stress stood on the unwritten vowel before l or n, and other slips of it.
+#[test]
+fn repaired_entries() {
+    let g = engine();
+    for (w, want) in [
+        ("pertinacity", "pˌɜːɾɪnˈæsɪɾi"),
+        ("journalize", "ʤˈɜːnəlaɪz"),
+        ("youngish", "jˈʌŋɪʃ"),
+        ("socialism", "sˈoʊʃəlˌɪzəm"),
+        ("vitalism", "vˈaɪɾəlˌɪzəm"),
+        ("epistemological", "ɪpˌɪstəməlˈɑːʤɪkəl"),
+        ("hear", "hˈɪɹ"),
+        ("prerelease", "pɹˌiːɹɪlˈiːs"),
+        ("tearoom", "tˈiːɹˌuːm"),
+        ("catastrophic", "kˌæɾəstɹˈɑːfɪk"),
+        ("profit", "pɹˈɑːfɪt"),
+        ("offer", "ˈɔːfɚ"),
+        ("soft", "sˈɔːft"),
+        ("taupe", "tˈoʊp"),
+        ("snark", "snˈɑːɹk"),
+    ] {
+        assert_eq!(en(&g, w), want, "{w}");
+    }
+}

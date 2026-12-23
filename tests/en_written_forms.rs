@@ -49,6 +49,87 @@ fn acronyms_that_look_like_words_are_spelled() {
     assert!(g.phonemize("COVID-19", Lang::En).starts_with("kˈoʊvɪd"));
 }
 
+/// US, IT, WHO next to other words in capitals are the words, stressed; so is WHO after a person.
+#[test]
+fn stressed_words_in_capitals_are_words() {
+    same(&[
+        ("\"AND HEEDING IT!\" he cried.", "\"And heeding it!\" he cried."),
+        ("They said GIVE IT TO US and left.", "They said give it to us and left."),
+        ("He is the one WHO DID IT.", "He is the one who did it."),
+        ("The man WHO came late.", "The man who came late."),
+    ]);
+    let g = g2p();
+    for (a, b) in [("The US ARMY moved.", "The us army moved."), ("The IT DEPARTMENT is closed.", "The it department is closed."), ("We met WHO staff.", "We met who staff."), ("The NEW US policy.", "The new us policy."), ("A NATO US base.", "A NATO us base."), ("Those WHO officials left.", "Those who officials left."), ("NATO US and UK forces.", "NATO us and UK forces.")] {
+        assert_ne!(g.phonemize(a, Lang::En), g.phonemize(b, Lang::En), "{a}");
+    }
+}
+
+#[test]
+fn plurals_of_acronyms_keep_the_reading_of_the_acronym() {
+    let g = g2p();
+    for w in ["MP", "ATM", "API", "CFO", "MRI", "RV", "LED", "GPU", "MEP", "PIN", "GIF", "PAC"] {
+        let one = g.phonemize(w, Lang::En);
+        let many = g.phonemize(&format!("{w}s"), Lang::En);
+        assert!(many.starts_with(one.trim()) && many.trim().chars().count() == one.trim().chars().count() + 1, "{w}: {one} {many}");
+    }
+    same(&[("HIs hat HAs gone.", "His hat has gone."), ("YEs.", "Yes.")]);
+}
+
+/// Three letters with C, D or M are an acronym unless a heading word stands before them.
+#[test]
+fn short_numerals_with_c_d_m() {
+    same(&[("Chapter CII begins.", "Chapter one hundred two begins."), ("In the year MCM he left.", "In the year nineteen hundred he left."), ("Last year DC passed a law.", "Last year D.C. passed a law."), ("Super Bowl LII.", "Super Bowl fifty two.")]);
+    let g = g2p();
+    assert!(g.phonemize("The CII index rose.", Lang::En).contains("sˌiːˌaɪˈaɪ"));
+}
+
+#[test]
+fn dropped_g() {
+    let g = g2p();
+    for (w, want) in [("takin'", "tˈeɪkɪn"), ("sayin’", "sˈeɪɪn"), ("nothin'", "nˈʌθɪn")] {
+        assert_eq!(g.phonemize(&format!("He was {w} it."), Lang::En).split(' ').nth(2), Some(want), "{w}");
+    }
+    // after a clitic, and inside a quotation that ends later
+    for t in ["Give 'em hell, we're takin' it.", "'We were takin' it,' he said.", "He called it 'home' and was takin' it.", "In '99 he was takin' it.", "He said 'takin'' and left."] {
+        assert!(g.phonemize(t, Lang::En).contains("tˈeɪkɪn"), "{t}");
+    }
+    // the mark closes a quotation
+    for t in ["From 'Berlin' to 'Paris'.", "‘I am going to Berlin’ he said, ‘tomorrow.’", "I like 'Berlin'. It's the boys' favourite.", "He said ''Berlin'' and left."] {
+        assert!(g.phonemize(t, Lang::En).contains("bɚlˈɪn"), "{t}");
+    }
+}
+
+/// The search for quotation marks is bounded: ten times the text takes about ten times as long, not a hundred.
+#[test]
+fn dropped_g_is_linear() {
+    let g = g2p();
+    let time = |n: usize| {
+        let t = "He was takin' it and leavin' them. ".repeat(n);
+        (0..3).map(|_| { let s = std::time::Instant::now(); g.phonemize(&t, Lang::En); s.elapsed() }).min().unwrap()
+    };
+    let (one, ten) = (time(800), time(8000));
+    assert!(ten < one * 40, "{one:?} {ten:?}");
+}
+
+#[test]
+fn upset_before_a_noun() {
+    let g = g2p();
+    assert!(g.phonemize("It was an upset win for them.", Lang::En).contains("ˈʌpsˌɛt"));
+    assert!(g.phonemize("They do not upset winners like him.", Lang::En).contains("ʌpsˈɛt"));
+}
+
+#[test]
+fn a_quotation_that_opens_with_a_short_word() {
+    same(&[("'We were late,' he said.", "We were late, he said."), ("'No.'", "No."), ("'I know.'", "I know."), ("'I'm late.'", "I'm late."), ("the 'in' crowd", "the in crowd")]);
+    let g = g2p();
+    assert!(g.phonemize("'A' is for apple.", Lang::En).starts_with("ˈeɪ "));
+    assert!(g.phonemize("She got a 'D' in maths and an 'A' in art.", Lang::En).contains(" dˈiː "));
+    assert!(g.phonemize("Give 'em hell.", Lang::En).contains(" əm "));
+    for t in ["rock 'n' roll", "Rock 'N' Roll", "ROCK 'N' ROLL"] {
+        assert!(g.phonemize(t, Lang::En).contains(" ən "), "{t}");
+    }
+}
+
 #[test]
 fn capital_a_inside_a_sentence_is_the_letter() {
     let g = g2p();

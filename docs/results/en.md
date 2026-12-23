@@ -76,6 +76,22 @@ Development sets only; the test sets were not run again.
 What reads worse than Wiktionary now: productive re- before a stressed syllable has ᵻ (rebrand ɹᵻbɹˈænd), like rebuild in the lexicon and like
 espeak-ng; Wiktionary has iː.
 
+## Reading errors in books (2026-12-23)
+
+- A single quotation mark before a word of one or two letters ('No.', 'I know', 'We were') opens a quotation; it was kept as an apostrophe and
+  the word was spelled or misread. 'em, 'n' and the like stay clitics.
+- Plurals of acronyms read as the acronym and s (MPs, ATMs, LEDs). Three letters with C, D or M (CII, CID) are an acronym unless a heading
+  word stands before them (Chapter CII). US, IT and WHO beside another word in capitals are the words (AND HEEDING IT).
+- A dropped g (takin', nothin') reads like the word with g, with n.
+- Moby Pronunciator writes some stresses before the unwritten vowel of l or n (pertinacity, journalize): the stress goes to the next vowel.
+- The vowel of near is ɪɹ everywhere (hear, serious); CMUdict has both IY R and IH R for it. Words in -ism end in ɪzəm.
+- By hand: taupe, kine, snark, lamed, Jehu, authoress, perfect (also in `data/en_homograph.tsv`), epistemological, cerebrospinal, extralegally, iminourea. PAC, LAN and MAC
+  are words; "an upset win" has the noun. o before ph and before one f and a vowel is ɑː (catastrophic, profit), not the ɔː of off.
+
+| set | items | before | after |
+|---|---|---|---|
+| WikiPron US, the changed lexicon words it has (without the near vowel), development words, sounds without stress; ɑ and ɔ count as one | 184 | 113 right (PER 6.1%) | 122 right (PER 5.2%) |
+
 ## Earlier
 
 What changed on 2026-10-23 (`tools/en_convert.py`): CMUdict writes most

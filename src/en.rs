@@ -157,6 +157,19 @@ fn respell_cedilla_tilde(w: &str) -> String {
     out
 }
 
+/// iːɹ as ɪɹ, the way the lexicon writes the vowel of near and serious; not before a stressed vowel (rerun).
+fn near(p: String) -> String {
+    let mut out = String::with_capacity(p.len());
+    let mut rest = p.as_str();
+    while let Some(k) = rest.find("iːɹ") {
+        let after = &rest[k + "iːɹ".len()..];
+        out.push_str(&rest[..k]);
+        out.push_str(if after.starts_with(['ˈ', 'ˌ']) { "iːɹ" } else { "ɪɹ" });
+        rest = after;
+    }
+    out + rest
+}
+
 /// The ending a plural or possessive adds after this pronunciation.
 fn s_ending(p: &str) -> &'static str {
     match p.chars().last().unwrap_or(' ') {
@@ -278,8 +291,9 @@ const VOWEL_START: &str = "aeiouæɑɔəɛɜɪʊʌɚᵻɐ";
 
 /// A heteronym whose reading the words before it settle, whatever the heteronym model says: "long live the king",
 /// "they went live", "to wound" (the past of "wind" never follows "to" or a modal, but "was not wound" is one), "had better
-/// read" but "is better read than", "takes supplements". `prev` is the word before, `prev2` the one before that.
-fn fixed_reading(prev2: &str, prev: &str, w: &str) -> Option<&'static str> {
+/// read" but "is better read than", "takes supplements". `prev` is the word before, `prev2` the one before that,
+/// `next` the word after.
+fn fixed_reading(prev2: &str, prev: &str, w: &str, next: &str) -> Option<&'static str> {
     let base = |x: &str| {
         matches!(
             x,
@@ -305,6 +319,8 @@ fn fixed_reading(prev2: &str, prev: &str, w: &str) -> Option<&'static str> {
         {
             Some("sˈʌpləmənʦ")
         }
+        // the noun before a noun: an upset win
+        "upset" if matches!(prev, "a" | "an" | "the" | "another" | "big" | "major" | "huge" | "shock" | "stunning" | "first" | "his" | "her" | "their" | "its") && matches!(next, "win" | "wins" | "victory" | "victories" | "loss" | "defeat" | "bid" | "winner" | "winners") => Some("ˈʌpsˌɛt"),
         _ => None,
     }
 }
@@ -434,7 +450,7 @@ impl English {
             Some(m) if lw.chars().any(|c| c.is_alphabetic() && !is_latin(c)) && lw.chars().any(|c| c.is_ascii_alphabetic()) => {
                 m.predict(&lw.chars().filter(|&c| !c.is_alphabetic() || is_latin(c)).collect::<String>())
             }
-            Some(m) => m.predict(lw),
+            Some(m) => near(m.predict(lw)),
             None => self.spell(lw),
         });
         let mut c = self.cache.lock().unwrap();
@@ -668,6 +684,16 @@ impl English {
             }
             return self.word(&base, _prev);
         }
+        // the plural of an acronym: MPs, ATMs, LEDs as MP, ATM, LED and the ending (HAs, YEs are slips)
+        if let Some(base) = w.strip_suffix("'s").or_else(|| w.strip_suffix('s')).filter(|b| b.len() >= 2 && b.bytes().all(|c| c.is_ascii_uppercase()) && !caps_word(&w.to_lowercase())) {
+            let p = self.word(base, _prev);
+            return format!("{p}{}", s_ending(&p));
+        }
+        // takinʼ, nothinʼ (`en_text.rs` marks the dropped g): the reading with g, its last sound an n
+        if let Some(stem) = w.strip_suffix('ʼ') {
+            let p = self.word(&format!("{stem}g"), _prev);
+            return p.strip_suffix('ŋ').map_or_else(|| self.word(stem, _prev), |h| format!("{h}n"));
+        }
         let lw = w.to_lowercase();
         if let Some(f) = self.func.get(lw.as_str()) {
             return f.to_string();
@@ -677,7 +703,7 @@ impl English {
             let n = w.chars().filter(|c| c.is_alphabetic()).count();
             let known = self.lookup(&lw).is_some();
             let has_vowel = lw.chars().any(|c| "aeiouy".contains(c));
-            if n <= 3 && !caps_word(&lw) || !has_vowel || (!known && n <= 5) {
+            if n <= 3 && !caps_word(&lw) && !crate::en_text::CAPS_WORDS.contains(&w) || !has_vowel || (!known && n <= 5) {
                 return self.spell(w);
             }
         }
@@ -785,7 +811,8 @@ impl English {
                 if m.covers(&outs[k].src) {
                     let prev = if k > 0 && !outs[k - 1].pause_after { outs[k - 1].src.as_str() } else { "" };
                     let prev2 = if k > 1 && !prev.is_empty() && !outs[k - 2].pause_after { outs[k - 2].src.as_str() } else { "" };
-                    if let Some(p) = fixed_reading(prev2, prev, &outs[k].src).or_else(|| m.pick(u, at[k], cx, &mut seen)) {
+                    let next = if k + 1 < n && !outs[k].pause_after { outs[k + 1].src.as_str() } else { "" };
+                    if let Some(p) = fixed_reading(prev2, prev, &outs[k].src, next).or_else(|| m.pick(u, at[k], cx, &mut seen)) {
                         outs[k].ph = p.to_string();
                     }
                 } else if outs[k].src.contains('-') {

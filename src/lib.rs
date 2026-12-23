@@ -1470,6 +1470,7 @@ impl G2p {
             | Lang::Eo | Lang::Tl | Lang::Kk | Lang::Mn | Lang::Be | Lang::Lb => {
                 Some(chars::nfc(text))
             }
+            Lang::En => en_text::open_quotes(text).map(Into::into),
             Lang::Uz => Some(uz::prenormalize(text).into()),
             Lang::Hy | Lang::Hyw => Some(hy::prenormalize(text).into()),
             Lang::Vi => Some(vi::prenormalize(text).into()),

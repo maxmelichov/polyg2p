@@ -30,7 +30,7 @@ SIBILANT = ("S", "Z", "SH", "ZH", "CH", "JH")
 def align_vowels(word, ps):
     """Map each vowel phone index to its spelled vowel-letter group (by order), or
     None when the counts don't line up. A silent final e is dropped first."""
-    w = word.lower()
+    w = re.sub(r"sm(s?)$", r"sam\1", word.lower())  # the vowel of -ism is not written
     groups = [(m.start(), m.end()) for m in VG.finditer(w)]
     vph = [i for i, p in enumerate(ps) if is_vowel(p)]
     if len(groups) == len(vph) + 1 and w.endswith("e") and groups[-1][0] == len(w) - 1:
@@ -167,6 +167,8 @@ def arpa_to_espeak(phones, word=""):
                     v = "ᵻ"  # ɹᵻpˈɔːɹt, ɹᵻspˌɑːnsəbˈɪlɪɾi: pretonic re-/de-/pre-
                 elif s == 0 and i + 1 == n and lw.endswith("day") and len(lw) > 3:
                     v = "eɪ"  # fɹˈaɪdeɪ
+                elif s and nxt == "R" and not (i + 2 < n and ps[i + 2][-1] in "12") and not (i < 3 and re.match("(pre|re|de)r[aeiou]", lw)):
+                    v = "ɪ"  # hear, serious: CMUdict writes IY R and IH R for one vowel (not in rerun, prerelease, tearoom)
                 else:
                     v = "iː" if s else "i"
             elif base == "UW" and s == 0:
@@ -178,7 +180,7 @@ def arpa_to_espeak(phones, word=""):
             elif base == "AA" and s and i in spelled and (spelled[i][0] in ("au", "aw") or (spelled[i][0] == "a" and re.match(r"l(l(ing|ed|er|s|y|en)?$|[^aeiouylmfkv]|$)", spelled[i][4]))):
                 v = "ɔː"  # caused, falling, salt: espeak keeps the ɔː of au/aw/al spellings
             elif base == "AA" and s and i in spelled and spelled[i][0] == "o" and (
-                    nxt == "F" or (nxt in ("S", "NG", "G") and re.match(r"(ss|st|ng|g(?![lr]))([^aeiouy]|$|(ing|ed|es|er|y|ly|en)$)", spelled[i][4]))):
+                    nxt == "F" and re.match("f([^aeiouy]|$)", spelled[i][4]) or (nxt in ("S", "NG", "G") and re.match(r"(ss|st|ng|g(?![lr]))([^aeiouy]|$|(ing|ed|es|er|y|ly|en)$)", spelled[i][4]))):
                 v = "ɔː"  # cost, soft, off, long, dog: lot-cloth split as espeak writes it
             elif base == "AE" and s == 0 and i == 0 and nxt in ("D", "K") and i + 2 < n and not is_vowel(ps[i + 2]):
                 v = "ɐ"  # ɐdvˈaɪs, ɐksˈɛptᵻd
