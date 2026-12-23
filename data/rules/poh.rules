@@ -1,0 +1,154 @@
+// Poqomchi' (Guatemala, the Verapaces), the spelling of the Academia de Lenguas Mayas de Guatemala.
+// Sources: French Wikipedia "Poqomchi'" (letters with IPA) and Wikipedia "Poqomchiʼ language" (sounds and allophones); Bennett, "Mayan phonology" (Language and Linguistics Compass 10, 2016: example words
+// with IPA after Malchic Nicolás et al. 2000, aspiration, final stress in the K'ichean languages, glottal stop before a first vowel); numbers:
+// Yasugi (ed.), "Materiales de Lenguas Mayas de Guatemala" (2003), volume 3, item 546.
+// Stops are aspirated at the end of a word and before a consonant; r is a tap inside a word. Stress on the last syllable.
+// b' is [ɓ]; in the west it is a glottalized w, read only where it is written w' (also m'). The voiceless l after a glottal sound is left out.
+// Numbers: 1 to 20; all others are read digit by digit. Zero, per cent, units and letter names are the Spanish ones.
+name = Poqomchi'
+alias = pocomchi pokomchi poqomchii'
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+typed = 7:ʔ
+decimal = púnto
+thousands = ,
+minus = ménos
+
+[classes]
+V = a e i o u aː eː iː oː uː
+C = p t k kʲ q pʰ tʰ kʰ kʲʰ qʰ t͡s t͡ʃ t͡ɕ ʈ͡ʂ pʼ tʼ kʼ kʲʼ qʼ t͡sʼ t͡ʃʼ t͡ɕʼ ʈ͡ʂʼ ɓ ɗ ʛ b d f ɡ h s ʃ ɕ ʂ χ x ʕ m n ɲ ŋ l r ɾ w β v j l̥ r̥ ɾ̥ w̥ j̥
+P = p t k q
+PH = pʰ tʰ kʰ qʰ
+
+[pre]
+[ʔꞌ] > ʼ
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+b > b
+bʼ > ɓ
+c > k
+c > s / _[eiéí]
+ch > t͡ʃ
+chʼ > t͡ʃʼ
+d > d
+f > f
+g > ɡ
+h > h
+j > χ
+k > k
+kʼ > kʼ
+l > l
+m > m
+n > n
+ñ > ɲ
+p > p
+pʼ > pʼ
+q > q
+qu > k / _[ei]
+qʼ > qʼ
+r > r
+rr > r
+s > s
+t > t
+tʼ > tʼ
+tz > t͡s
+tzʼ > t͡sʼ
+v > b
+w > w
+x > ʃ
+y > j
+z > s
+ʼ > ʔ
+- > 0
+wʼ > wʼ
+mʼ > mʼ
+
+[post]
+r > ɾ / {V}_ | {C}_ | ʔ_
+{P} > {PH} / _# | _{C}
+0 > ʔ / #_{V}
+
+[stress]
+final
+
+[num]
+0: céro
+1: jenaj
+2: kiibʼ
+3: ixebʼ
+4: kijebʼ
+5: hoʼoobʼ
+6: waqiibʼ
+7: wuquubʼ
+8: waxaqiibʼ
+9: bʼelejeebʼ
+10: lajeebʼ
+11: junlaj
+12: kabʼlaj
+13: oxlaj
+14: kajlaj
+15: hoʼlajuuj
+16: waqlaj
+17: wuqlaj
+18: waxaqlaj
+19: bʼelejlaj
+20: juninaq
+21: =%none=
+
+[symbols]
+% = por ciénto
+€ = éuro
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = e
+f = efe
+g = xe
+h = at͡ʃe
+i = i
+j = xota
+k = ka
+l = ele
+m = eme
+n = ene
+o = o
+p = pe
+q = ku
+r = ere
+s = ese
+t = te
+u = u
+v = be
+w = doble u
+x = ekis
+y = je
+z = seta
+
+[units]
+// words: no source found for this language, borrowed: the Spanish words
+km = kilómetro
+m = métro
+cm = centímetro
+mm = milímetro
+kg = kílo
+g = grámo
+l = lítro

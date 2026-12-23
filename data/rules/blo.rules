@@ -1,0 +1,275 @@
+// Anii (Gisida; Benin, Togo), alphabet of the national languages of Benin (accepted for Anii in 2012).
+// Sources: SIL Bassila, "Écriture de la langue anii, tome 4: Guide d'orthographe" (2014): sound of every letter (ɖ is d; ǝ is ə or ɨ), 3.1.2.3 harmony of the class
+// markers (G8), 3.1.2.5 (G11 apǝl with ə), 4.2.1 circumflex; D. Morton, "[ATR] Harmony in an Eleven Vowel Language: The Case of Anii" (ACAL 42, 2012): ɨ only in words with
+// a ɛ ɪ ɔ ʊ, ə only in words with e i o u, prefixes take the harmony of the root next to them; Wikipedia "Anii language", French Wikipedia "Anii (langue)" and
+// "Alphabet des langues nationales (Bénin)" (c t͡ʃ, j d͡ʒ, sh ʃ, ɩ ɪ, tone marks).
+// The class markers ʊ- ga- gɩ- gʊ- bʊ- ba- ɩ- are always written with a ɩ ʊ and are ə i u before a stem with ǝ e i o u: ʊpi upi, bapi bəpi. An initial a- is always a in the guide.
+// ǝ is ɨ when the stem has one of a ɛ ɩ ɔ ʊ and no e i o u, else ə (ʊfǝlǝ ufələ, fǝtǝla fɨtɨla); a class marker or a- does not count.
+// The circumflex marks the verb of an unreal action and is said with a high tone; it is no falling tone.
+// Ordinary text marks few tones; a written mark is read, nothing is guessed.
+// No numbers: Chan's list has none between 100, 200 and 1000 and mixes two ways of counting.
+name = Anii
+alias = gisida giseda anii-bj
+script = Latn
+status = unmeasured
+thousands = .
+
+[classes]
+V = a e ɛ i o ɔ u ɩ ʊ ə Y
+T = 1 2 3 4 5
+C = b c d ɖ f g h j k l m n ŋ p r s t v w y z
+
+[pre]
+[’'‘`ʼ] > 0
+[ε] > ɛ
+[ͻᴐ] > ɔ
+[ǝә] > ə
+[ıɪ] > ɩ
+ʋ > ʊ
+đ > ɖ
+// tone marks: 1 acute, 2 macron, 3 grave, 4 caron, 5 falling (á à in a long vowel); the circumflex is a high tone
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+ń > n1
+ḿ > m1
+́ > 1
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+ǹ > n3
+̀ > 3
+ā > a2
+ē > e2
+ī > i2
+ō > o2
+ū > u2
+̄ > 2
+ǎ > a4
+ě > e4
+ǐ > i4
+ǒ > o4
+ǔ > u4
+ň > n4
+̌ > 4
+â > a1
+ê > e1
+î > i1
+ô > o1
+û > u1
+̂ > 1
+// vowels of the class markers are A I U until the harmony is known, an initial a- is O
+a > A / #(g|b|mb)_{T}*{C}+{V}
+ɩ > I / #g?_{T}*{C}+{V}
+ʊ > U / #(g|b|mb)?_{T}*{C}+{V}
+a > O / #_{T}*{C}+{V}
+// ǝ in words of the other harmony class
+ə > Y / [aɛɩɔʊ]{*}*_ | _{*}*[aɛɩɔʊ]
+Y > ə / [eiou]{*}*_ | _{*}*[eiou]
+A > ə / _{T}*{C}+[eiouə]
+I > i / _{T}*{C}+[eiouə]
+U > u / _{T}*{C}+[eiouə]
+A > a
+I > ɩ
+U > ʊ
+O > a
+// a long vowel carries its tone at the end
+a1a1 > aa1
+a2a2 > aa2
+a3a3 > aa3
+a1a3 > aa5
+a3a1 > aa4
+a1a > aa1 / _~{T}
+a2a > aa2 / _~{T}
+a3a > aa3 / _~{T}
+a4a > aa4 / _~{T}
+e1e1 > ee1
+e2e2 > ee2
+e3e3 > ee3
+e1e3 > ee5
+e3e1 > ee4
+e1e > ee1 / _~{T}
+e2e > ee2 / _~{T}
+e3e > ee3 / _~{T}
+e4e > ee4 / _~{T}
+ɛ1ɛ1 > ɛɛ1
+ɛ2ɛ2 > ɛɛ2
+ɛ3ɛ3 > ɛɛ3
+ɛ1ɛ3 > ɛɛ5
+ɛ3ɛ1 > ɛɛ4
+ɛ1ɛ > ɛɛ1 / _~{T}
+ɛ2ɛ > ɛɛ2 / _~{T}
+ɛ3ɛ > ɛɛ3 / _~{T}
+ɛ4ɛ > ɛɛ4 / _~{T}
+i1i1 > ii1
+i2i2 > ii2
+i3i3 > ii3
+i1i3 > ii5
+i3i1 > ii4
+i1i > ii1 / _~{T}
+i2i > ii2 / _~{T}
+i3i > ii3 / _~{T}
+i4i > ii4 / _~{T}
+o1o1 > oo1
+o2o2 > oo2
+o3o3 > oo3
+o1o3 > oo5
+o3o1 > oo4
+o1o > oo1 / _~{T}
+o2o > oo2 / _~{T}
+o3o > oo3 / _~{T}
+o4o > oo4 / _~{T}
+ɔ1ɔ1 > ɔɔ1
+ɔ2ɔ2 > ɔɔ2
+ɔ3ɔ3 > ɔɔ3
+ɔ1ɔ3 > ɔɔ5
+ɔ3ɔ1 > ɔɔ4
+ɔ1ɔ > ɔɔ1 / _~{T}
+ɔ2ɔ > ɔɔ2 / _~{T}
+ɔ3ɔ > ɔɔ3 / _~{T}
+ɔ4ɔ > ɔɔ4 / _~{T}
+u1u1 > uu1
+u2u2 > uu2
+u3u3 > uu3
+u1u3 > uu5
+u3u1 > uu4
+u1u > uu1 / _~{T}
+u2u > uu2 / _~{T}
+u3u > uu3 / _~{T}
+u4u > uu4 / _~{T}
+ɩ1ɩ1 > ɩɩ1
+ɩ2ɩ2 > ɩɩ2
+ɩ3ɩ3 > ɩɩ3
+ɩ1ɩ3 > ɩɩ5
+ɩ3ɩ1 > ɩɩ4
+ɩ1ɩ > ɩɩ1 / _~{T}
+ɩ2ɩ > ɩɩ2 / _~{T}
+ɩ3ɩ > ɩɩ3 / _~{T}
+ɩ4ɩ > ɩɩ4 / _~{T}
+ʊ1ʊ1 > ʊʊ1
+ʊ2ʊ2 > ʊʊ2
+ʊ3ʊ3 > ʊʊ3
+ʊ1ʊ3 > ʊʊ5
+ʊ3ʊ1 > ʊʊ4
+ʊ1ʊ > ʊʊ1 / _~{T}
+ʊ2ʊ > ʊʊ2 / _~{T}
+ʊ3ʊ > ʊʊ3 / _~{T}
+ʊ4ʊ > ʊʊ4 / _~{T}
+ə1ə1 > əə1
+ə2ə2 > əə2
+ə3ə3 > əə3
+ə1ə3 > əə5
+ə3ə1 > əə4
+ə1ə > əə1 / _~{T}
+ə2ə > əə2 / _~{T}
+ə3ə > əə3 / _~{T}
+ə4ə > əə4 / _~{T}
+Y1Y1 > YY1
+Y2Y2 > YY2
+Y3Y3 > YY3
+Y1Y3 > YY5
+Y3Y1 > YY4
+Y1Y > YY1 / _~{T}
+Y2Y > YY2 / _~{T}
+Y3Y > YY3 / _~{T}
+Y4Y > YY4 / _~{T}
+
+[map]
+1 > ˥
+2 > ˧
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+a > a
+aa > aː
+e > e
+ee > eː
+ɛ > ɛ
+ɛɛ > ɛː
+i > i
+ii > iː
+o > o
+oo > oː
+ɔ > ɔ
+ɔɔ > ɔː
+u > u
+uu > uː
+ɩ > ɪ
+ɩɩ > ɪː
+ʊ > ʊ
+ʊʊ > ʊː
+ə > ə
+əə > əː
+Y > ɨ
+YY > ɨː
+n > n̩ / _{T}
+m > m̩ / _{T}
+ŋ > ŋ̩ / _{T}
+n > ŋ / _k~p | _g~b
+b > b
+c > t͡ʃ
+d > d
+ɖ > d
+f > f
+g > ɡ
+gb > ɡ͡b
+h > h
+j > d͡ʒ
+k > k
+kp > k͡p
+l > l
+m > m
+n > n
+ny > ɲ
+ŋ > ŋ
+ŋm > ŋ͡m
+p > p
+q > k
+r > r
+s > s
+sh > ʃ
+t > t
+v > v
+w > w
+x > ks
+y > j
+z > z
+
+[stress]
+none
+
+[words]
+// ǝ is ɨ here (guide, table of the vowels); the spelling does not show it
+acǝ at͡ʃɨ
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

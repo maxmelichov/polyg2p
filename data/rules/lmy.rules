@@ -1,0 +1,144 @@
+// Lamboya (Laboya, West Sumba).
+// Sources: A. Verdizade, "Selected topics in the phonology and morphosyntax of Laboya" (Stockholm University, 2019): table 5 (letters and phonemes), 4.1-4.5 (vowel
+// length, diphthongs, stress, implosives, glottal stop), numerals in the text of 7.1.2; Wikipedia "Lamboya language".
+// Double consonants are single sounds after a short vowel; the stressed vowel is long in an open syllable before a single consonant and at the end of
+// a word of one syllable (tana ˈtaːna, tallu ˈtalu, ro ˈroː). The stress is on the first syllable of the stem: the second syllable of a longer word that begins with
+// the prefixes ka- ha- pa-, else the first. The preglottalization of implosives between vowels, the loss of final i u and the kˣ of k before back vowels are details of
+// careful or casual speech and not written.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Lamboya", with the implosives and the order (1985: rata ɓandiha ngahu poddopata kabullu
+// limma; 2013: ɗo rata kabullu tauɗa) of Verdizade's texts. duda (2 alone) is as Chan writes it. No zero and no million.
+name = Lamboya
+alias = laboya lmy-id
+script = Latn
+status = indicative
+gold = lmy_latn_narrow
+apostrophe = ʼ
+thousands = .
+
+[classes]
+V = a e i o u
+K = b ɓ t͡ʃ d ɗ f ɡ h ɟ ʄ k l m n ŋ ɲ p r s t w j v z ʔ
+G = bː ɓː t͡ʃː dː ɗː fː ɡː hː ɟː ʄː kː lː mː nː ŋː ɲː pː rː sː tː wː jː vː zː ʔː
+C = {K} {G} i̯ u̯
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+ai > ai̯ / _~[aeiou]
+au > au̯ / _~[aeiou]
+á > ˈaː
+é > ˈeː
+í > ˈiː
+ó > ˈoː
+ú > ˈuː
+b > b
+bb > bː
+ɓ > ɓ
+ɓɓ > ɓː
+c > t͡ʃ
+d > d
+dd > dː
+ɗ > ɗ
+ɗɗ > ɗː
+f > f
+g > ɡ
+gg > ɡː
+h > h
+hh > hː
+j > ɟ
+jj > ɟː
+ĵ > ʄ
+ĵĵ > ʄː
+k > k
+kk > kː
+l > l
+ll > lː
+m > m
+mm > mː
+n > n
+nn > nː
+ng > ŋ
+ngng > ŋː
+nng > ŋː
+ny > ɲ
+nny > ɲː
+p > p
+pp > pː
+q > k
+r > r
+rr > rː
+s > s
+ss > sː
+t > t
+tt > tː
+v > f
+w > w
+ww > wː
+x > ks
+y > j
+yy > jː
+z > s
+ʼ > ʔ
+- > 0
+
+[stress]
+2 / #[khp]a{C}_{C}+{V}
+initial
+
+[final]
+ˈ{V} > ˈ{V}ː / _{K}{V} | _#
+// the length of the consonant only showed that the vowel is short
+{G} > {K}
+
+[num]
+%card
+1: ɗihha
+2: duda
+3: tauɗa
+4: pata
+5: limma
+6: anni
+7: pittu
+8: poddopata
+9: ɓandiha
+10: kabullu[ >>]
+20: ɗo kabullu[ >>]
+30: tal kabullu[ >>]
+40: << kabullu[ >>]
+100: ngahu[ >>]
+200: ɗo ngahu[ >>]
+300: << ngahu[ >>]
+1000: rata[ >>]
+2000: ɗo rata[ >>]
+3000: << rata[ >>]
+
+[letters]
+a = a
+b = be
+c = t͡ʃe
+d = de
+e = e
+f = ef
+g = ɡe
+h = ha
+i = i
+j = d͡ʒe
+k = ka
+l = el
+m = em
+n = en
+o = o
+p = pe
+q = ki
+r = er
+s = es
+t = te
+u = u
+v = fe
+w = we
+x = eks
+y = je
+z = zet

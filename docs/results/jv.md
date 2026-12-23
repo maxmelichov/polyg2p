@@ -6,7 +6,12 @@ retroflex `ʈ ɖ` (`th dh`). The slack voice of `b d ɖ dʒ ɡ` is not marked. S
 penult is `ə`; Javanese stress is weak and not contrastive.
 
 The Latin spelling often leaves the accents of `é è` out; plain `e` is read `ə` except in a list of 540 frequent words from the
-Google lexicon (Apache 2.0, see NOTICE). The aksara file reads taling and pepet as written.
+Google lexicon (CC BY 4.0, see NOTICE). The aksara file reads taling and pepet as written.
+
+Borrowed words and names keep their last `a`, as in the lexicon: those with `f v z x q sh` (`Afrika`, `Florida`), those in `-ea -oa -era -ora
+-ema -oma -ola -ona -nnya` (`Korea`, `Roma`), and a list of countries and cities (`Amerika`, `Kanada`; the words of the test part are left out). On the final `a` of the 5,543
+dev words of the whole lexicon that end in `a` this is right in 3,579, before in 2,855. `c` at the end of a word or before a stop, a nasal or `s`, and `ck`, are
+`k` (names; no native word has them).
 
 Sources: Wikipedia "Javanese language", "Javanese orthography", "Javanese script"; Google language-resources `jv/data/lexicon.tsv`.
 
@@ -15,7 +20,8 @@ Sources: Wikipedia "Javanese language", "Javanese orthography", "Javanese script
 The Latin file is scored on the entries of the Google language-resources Javanese lexicon that occur in running Javanese text (jv Wikipedia, 8 times or more, lower case); the whole lexicon is mostly foreign names. The `[words]` table was made from the dev part of that lexicon, so its dev score is not a measure of the rules; the test words were left out of the table.
 
 `tools/eval_rules.py jv`, split by sha256 of the word, test scored once (2026-12-22). `broad` folds notation only, `lang` also the pairs of
-`tools/collapse_jv.py`; word accuracy / phone error rate.
+`tools/collapse_jv.py`; word accuracy / phone error rate. The two `jav_freq.tsv` rows are from before the rules for a last `a` in borrowed
+words and for `c`, `ck` above, and were not measured again.
 
 | gold | split (words) | system | broad | lang |
 |---|---|---|---|---|
@@ -28,4 +34,7 @@ The Latin file is scored on the entries of the Google language-resources Javanes
 
 * Aksara Jawa is written without spaces; a run of signs is read as one word (final `a` inside it stays `a`, one stress).
 * Plain `e` for `é/è` in words outside the list; Indonesian loans keep final `a`, native words have `ɔ` (`sasana`).
+* The rule for a last `a` after `e`, `o` and in `-era -ora -ema -oma -ola -ona` also takes native words that are not in the table: `rema`,
+  `lema`, `poma`, `rona`, `ndora`, and verbs in `-a` after `e`, `o` (`gawea`, `ngonoa`) end in `a`, while `lungaa` ends in `ɔ`. The spelling gives
+  no cue; the dev words of the lexicon in `-ea`, `-oa` are names and loans.
 * Medial `ʔ` for `k` before a suffix is by rule (`apike` ʔ); loans in `-an` keep `k`.

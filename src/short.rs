@@ -56,6 +56,7 @@ const ANY: &[(&str, &[(&str, &str)])] = &[
     ("de", &[("Z. B.", "Zum Beispiel"), ("Z.B.", "Zum Beispiel")]),
     ("fr", &[("bd ", "boulevard ")]),
     ("ru", &[("см.", "смотри"), ("См.", "смотри")]),
+    ("kk", &[("шаршы км", "шаршы километр"), ("шаршы м", "шаршы метр"), ("текше м", "текше метр")]),
     ("vi", &[("VD:", "ví dụ"), ("vd:", "ví dụ"), ("VD.", "ví dụ"), ("TP.HCM", "thành phố Hồ Chí Minh"), ("TP. HCM", "thành phố Hồ Chí Minh")]),
     ("sw", &[("K.m.", "kwa mfano"), ("k.m.", "kwa mfano")]),
 ];
@@ -102,7 +103,8 @@ const JOINED: &[(&str, &[&str])] = &[
     ("ne", &["औं", "औँ"]),
     ("bn", &["টি", "টা", "জন", "খানা", "তম", "ই", "এর", "র", "টায়", "টার", "টে", "শে", "লা", "রা", "ঠা", "এ"]),
     ("pa", &["ਵਾਂ", "ਵੀਂ", "ਵੇਂ"]),
-    ("gu", &["મો", "મી", "મું", "મા", "માં", "ના", "ની"]),
+    ("gu", &["મો", "મી", "મું", "મા", "માં", "ના", "ની", "નો", "નું", "ને", "થી"]),
+    ("as", &["ৰ", "ত", "ক", "লৈ", "ৰে", "ৰপৰা"]),
     ("ta", &["இல்", "ல்", "களில்", "களின்", "க்கு", "க்குள்", "ன்", "லிருந்து"]),
     ("te", &["లో", "న", "కి", "కు", "లలో", "ల", "కే"]),
     ("kn", &["ರಲ್ಲಿ", "ರ", "ಕ್ಕೆ", "ರಿಂದ", "ರವರೆಗೆ"]),
@@ -135,7 +137,8 @@ const HUNDREDS: &[(&str, &str, &[&str])] = &[
     ("bn", " শো", &["সালে", "সালের", "সাল", "থেকে", "পর্যন্ত", "এর", "ও", "এবং", "খ্রিস্টাব্দে", "খ্রিস্টাব্দ"]),
     ("pa", " ਸੌ", &["ਵਿੱਚ", "ਵਿਚ", "ਨੂੰ", "ਦੇ", "ਦੀ", "ਦਾ", "ਤੋਂ", "ਤੱਕ", "ਅਤੇ"]),
     ("gu", "સો", &["માં", "ના", "ની", "નો", "નું", "થી", "સુધી", "અને"]),
-    ("ur", " سو", &["میں", "کو", "کی", "کے", "کا", "سے", "تک", "اور", "ء"]),
+    // (sɔː in the spelling of the reading model, src/reader.rs)
+    ("ur", " سْۏ", &["میں", "کو", "کی", "کے", "کا", "سے", "تک", "اور", "ء"]),
 ];
 
 /// Japanese readings of unit and currency signs after a number.
@@ -295,6 +298,10 @@ impl Pass<'_> {
             if let Some(o) = OWN.iter().find(|o| o.0 == self.code && o.1 == v && o.2 == end) {
                 return Some((o.3.to_string(), w));
             }
+            // 1978ء: the sign of the Christian era, which is not read
+            if self.code == "ur" && end == "ء" {
+                return self.hundreds(v, i, w, &end).map(|y| (y, w));
+            }
             let c = self.word(v);
             // மூன்று + ஆவது: மூன்றாவது; రెండు + వ: రెండవ; ಎರಡು + ನೇ: ಎರಡನೇ; മൂന്ന് + ാം: മൂന്നാം
             let cut = |a: &str, x: &str| Some((format!("{}{x}", c.strip_suffix(a).unwrap_or(&c)), w));
@@ -303,6 +310,14 @@ impl Pass<'_> {
                 ("ta", "ஆம்" | "ம்") => return cut("ு", "ாம்"),
                 ("te", "వ") => return if c.ends_with('ై') { Some((format!("{}య్యవ", &c[..c.len() - 'ై'.len_utf8()]), w)) } else if c.ends_with('ి') { cut("ి", "వ") } else { cut("ు", "వ") },
                 ("kn", "ನೇ" | "ನೆಯ") => return cut("ು", &end),
+                // ಐದು + ರ: ಐದರ, ಐದು + ರಲ್ಲಿ: ಐದರಲ್ಲಿ; ಸಾವಿರ + ರಲ್ಲಿ: ಸಾವಿರದಲ್ಲಿ (the oblique stem of ಸಾವಿರದ in kn.rs)
+                ("kn", x) if x.starts_with('ರ') && (c.ends_with("ಸಾವಿರ") || c.ends_with("ಲಕ್ಷ")) && table(JOINED, "kn").is_some_and(|t| t.contains(&x)) => {
+                    return Some((format!("{c}ದ{}", &x['ರ'.len_utf8()..]), w));
+                }
+                ("kn", x) if c.ends_with('ು') && table(JOINED, "kn").is_some_and(|t| t.contains(&x)) => {
+                    let c = self.hundreds(v, i, w, &end).unwrap_or(c);
+                    return Some((format!("{}{end}", c.strip_suffix('ು').unwrap_or(&c)), w));
+                }
                 ("ml", "ാം") => return cut("്", "ാം"),
                 ("mr", "वा" | "वी" | "वे" | "व्या") if v > 10 => return Some((format!("{c}{}{end}", if c.ends_with(|x: char| matches!(x as u32, 0x0915..=0x0939)) && v >= 19 { "ा" } else { "" }), w)),
                 ("mr", "वा" | "वी" | "वे" | "व्या") => {
@@ -352,6 +367,10 @@ impl Pass<'_> {
             return None;
         }
         let rest = v % 100;
+        if self.code == "ur" {
+            // the number words of the rule file are in the spelling of the reading model, which must not read them again
+            return Some(if rest == 0 { format!("{}{hundred}", v / 100) } else { format!("{}{hundred} {rest}", v / 100) });
+        }
         let head = self.word(v / 100);
         Some(if rest == 0 { format!("{head}{hundred}") } else { format!("{head}{hundred} {}", self.word(rest)) })
     }

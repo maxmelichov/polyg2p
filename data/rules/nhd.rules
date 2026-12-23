@@ -1,0 +1,111 @@
+// Chiripá (Ava Guarani, Nhandewa; Paraguay, Brazil), the school alphabet of Paraguay (UNICEF and Ministry of Education, "Pueblo Ava Guaraní", 2022):
+// a ã ch e ẽ g g̃ i ĩ j k m mb n nd ng nt ñ o õ p r s t u ũ v y ỹ and the apostrophe. Its files print g̃ as ç (oeja açua = ag̃ua); the nasal sign
+// is typed as tilde, diaeresis or circumflex. The Brazilian spellings tx dj ts gw kw nh are read too.
+// Letter values: C. P. G. Costa, "Fonologia do Nhandewa-Guarani Paulista-Paranaense" (LIAMES 3, 2003) and Wikipedia "Ava Guarani dialect": ch t͡ʃ, s t͡s (s in
+// some words), j d͡ʒ before an oral and ɲ before a nasal vowel, e ɛ, o ɔ, g ɰ, ku kʷ and gu w before a vowel (ɡʷ in part of the speech),
+// v ʋ (w or v by area); g̃ ŋ from "Guarani alphabet". Costa finds h lost; the texts of Paraguay write it here and there, it is read h.
+// Stress on the last syllable (Costa), on a nasal vowel before a last i (mokõi, W. Dietrich in Chan's
+// "Numeral Systems of the World's Languages"); the acute of the texts marks another place ("Guarani alphabet"). Vowels before a nasal vowel and before m n ñ mb nd ng are
+// nasal (pytã, memby in Costa's list), and so is the vowel after m n ñ g̃ (Wikipedia: mb nd are [m n] before nasal vowels).
+// Only the words for one to four are recorded: digits are not read.
+name = Chiripá
+alias = chiripá chiripa ava-guarani nhandewa
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+V = a ɛ i ɔ u ɨ
+N = ã ɛ̃ ĩ ɔ̃ ũ ɨ̃
+M = m n ɲ ŋ ŋʷ
+C = b d ɡ ɡʷ p t k kʷ ʔ t͡s t͡ʃ d͡ʒ h ʋ ɰ w ɾ m n ɲ ŋ ŋʷ l f r s j
+
+[pre]
+(ꞌ|´) > ʼ
+[äâ] > ã
+[ëê] > ẽ
+[ïî] > ĩ
+[öô] > õ
+[üû] > ũ
+[ÿŷ] > ỹ
+ç > ŋ
+g̃ > ŋ
+
+[map]
+a > a
+á > ˈa
+ã > ã
+ch > t͡ʃ
+tx > t͡ʃ
+e > ɛ
+é > ˈɛ
+ẽ > ɛ̃
+g > ɰ
+gu > w / _[aeiyáéíýãẽĩỹ]
+gw > w
+ŋ > ŋ
+ŋu > ŋʷ / _[aeiyáéíýãẽĩỹ]
+h > h
+i > i
+í > ˈi
+ĩ > ĩ
+j > d͡ʒ
+j > ɲ / _[ãẽĩõũỹ]
+dj > d͡ʒ
+dj > ɲ / _[ãẽĩõũỹ]
+k > k
+ku > kʷ / _[aeiyáéíýãẽĩỹ]
+kw > kʷ
+m > m
+mb > mb
+n > n
+nd > nd
+ng > ŋɡ
+ngu > ŋɡʷ / _[aeiyáéíýãẽĩỹ]
+ngw > ŋɡʷ
+nh > ɲ
+nt > nt
+ñ > ɲ
+o > ɔ
+ó > ˈɔ
+õ > ɔ̃
+p > p
+r > ɾ
+s > t͡s
+ts > t͡s
+t > t
+u > u
+ú > ˈu
+ũ > ũ
+v > ʋ
+w > w
+y > ɨ
+ý > ˈɨ
+ỹ > ɨ̃
+ʼ > ʔ
+// letters of Spanish and Portuguese words
+b > b
+c > k
+c > s / _[ei]
+d > d
+f > f
+l > l
+ll > ʎ
+qu > k
+q > k
+rr > r
+x > t͡ʃ
+z > s
+
+[stress]
+// a written nasal vowel near the end carries it (mo'kõj), else the last vowel
+-1 {N}
+-2 {N}
+final
+
+[final]
+// m n ñ g̃ stand before nasal vowels only (mb nd ng before oral ones)
+{V} > {N} / {M}_
+ˈ{V} > ˈ{N} / {M}_
+// nasal vowels spread to the left, up to a stressed oral vowel
+%{V} << {N} / _{C}*{N} | _{M}

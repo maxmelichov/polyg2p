@@ -1,0 +1,51 @@
+// Mru (Mro; Bandarban, Chin State, Rakhine) in the Mro script (Krama) of Menlay Mro: an alphabet with a letter for each sound, consonants and vowels in line.
+// Source: https://en.wikipedia.org/wiki/Mru_script (letters with IPA, the two word letters), https://en.wikipedia.org/wiki/Mru_language (sounds).
+// Notation: 𖩋 (c ~ ts ~ tsʰ in the table) is t͡ɕ, the affricate of the chart of sounds; 𖩖 is ɛ (ɛ ~ ə), 𖩆 a. 𖩞 by itself is the word tek, 𖩜 by itself hai.
+// The script writes no tones, so the output has none. The sound ɤ of the chart has no letter in the table.
+// Mru in Latin letters is not read: no table of its letters was found.
+// No [num]: the number words are known only in transcriptions that differ from each other.
+name = Mru
+alias = mro-krama
+script = Mroo
+thousands = ,
+status = unmeasured
+
+[map]
+𖩙 > k
+𖩌 > k
+𖩈 > kʰ
+𖩁 > ŋ
+𖩋 > t͡ɕ
+𖩀 > t
+𖩞 > t
+𖩕 > tʰ
+𖩅 > d
+𖩏 > n
+𖩐 > p
+𖩇 > pʰ
+𖩄 > b
+𖩃 > m
+𖩎 > m
+𖩂 > j
+𖩓 > r
+𖩍 > l
+𖩚 > l
+𖩛 > l
+𖩔 > ʃ
+𖩉 > h
+𖩜 > h
+𖩒 > ʔ
+𖩆 > a
+𖩊 > i
+𖩑 > u
+𖩖 > ɛ
+𖩘 > e
+𖩗 > ɯ
+𖩝 > ɔ
+
+[stress]
+none
+
+[words]
+𖩞 tɛk
+𖩜 hai

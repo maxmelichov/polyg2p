@@ -13,11 +13,16 @@ glg_latn_narrow.
 Numbers: UniNum, Google's table of number names (Ritchie et al. 2019, Numeralbank copy) and Chan's "Numeral Systems of the World's
 Languages" (Numeralbank copy), "Galician" (X. L. Regueira).
 
+x is `ʃ` in *exemplo, exército, exercer, executar, exección, exector, exipcio, exiptólogo* and their families (so also *Exipto, exerzo*) and
+`ks` in *exame, exacto, existir, éxito, éxodo, exótico, exilio, execrar*: Dicionario de pronuncia da lingua galega (Instituto da Lingua Galega). Ordinals (*1.ª, 15.º*): Wiktionary, number module; a bare º above ten (*30º*) is a
+degree sign and the number stays a cardinal.
+Roman numerals of two letters and more are numbers.
+
 ## Score (WikiPron `glg_latn_broad` + `narrow`, `tools/eval_rules.py`; espeak-ng has no Galician voice)
 
 | split | words | broad acc / PER | lang acc / PER |
 |---|---|---|---|
-| dev | 8 533 | 58.7% / 8.8% | 86.7% / 2.2% |
+| dev | 8 533 | 58.8% / 8.7% | 86.7% / 2.2% |
 | test (once, 2026-12-22) | 2 148 | 58.7% / 8.5% | 85.9% / 2.3% |
 
 `tools/collapse_gl.py` folds the phonetic vowels of the narrow file (ɐ ʊ ɪ), spirants, glides, yeísmo (ɟ) and gheada (ħ).
@@ -28,4 +33,4 @@ On dev 96.5% of the words are right when open and closed e/o count as the same; 
 
 * e/o quality in words outside the ending rules, in verb forms (*bebe, come*), and before the stress, where the gold opens some
   learned words (*equipo, organizar*).
-* x is `ʃ` between vowels; `ks` in words with ex-, xc, xt and a few listed ones (*taxi, próximo*), so *xilófono, asfixia* are wrong.
+* x is `ʃ` between vowels; `ks` in the other words with ex-, in xc, xt and a few listed ones (*taxi, próximo*), so *xilófono, asfixia* are wrong.

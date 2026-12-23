@@ -1,0 +1,97 @@
+// Zou (Zo, Zoukam; Manipur, Chin State), the Latin alphabet of J. H. Cope.
+// Source: https://en.wikipedia.org/wiki/Zou_language (letters with IPA, consonant phonemes, numbers).
+// Values of the table: final h ʔ, u before a vowel w, the second part of a diphthong non-syllabic. hl is read ɬ (it is not in the table; so in the pronunciations of the English
+// Wiktionary). ch is t͡ʃ, as in the page's chart of phonemes (c in its table of letters). A vowel at the beginning of a word has ʔ. Tones and vowel length are not written in
+// ordinary text and not in the output; accents typed for them are ignored.
+// Numbers: the page (leh between tens and units, tul 1000, tulza 100 000, tultul a million); leh after hundreds and thousands is by the same pattern.
+name = Zou
+alias = zou zokam
+script = Latn
+thousands = ,
+status = indicative
+gold = zom_latn_narrow
+
+[classes]
+V = a e i o u
+N = b c d f g h j k l m n p r s t v w z
+
+[pre]
+[áàâāäǎȁ] > a
+[éèêēëěȅ] > e
+[íìîīïǐȉ] > i
+[óòôōöǒȍ] > o
+[úùûūüǔȕ] > u
+(̋|̏|̀|́|̂|̄|̌) > 0
+
+[map]
+a > a
+aw > ɔ
+e > e
+i > i
+o > o
+u > u
+u > w / {N}_[aeo] | #_[aeo]
+ai > ai̯
+ei > ei̯
+oi > oi̯
+ui > ui̯
+awi > ɔi̯
+au > au̯
+ou > ou̯
+eu > eu̯
+b > b
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > ʔ / {V}_(#|{N}) | w_(#|{N})
+h > h
+hl > ɬ
+j > d͡ʒ
+k > k
+kh > kʰ
+l > l
+m > m
+n > n
+ng > ŋ
+p > p
+ph > pʰ
+r > r
+s > s
+t > t
+th > tʰ
+v > v
+w > w
+y > j
+z > z
+c > k
+q > k
+x > ks
+('|’|ʼ|-) > 0
+
+[post]
+0 > ʔ / #_(a|ɔ|e|i|o|u)
+
+[stress]
+none
+
+[num]
+0: bem
+1: khat
+2: ni
+3: thum
+4: li
+5: nga
+6: guh
+7: sagi
+8: giet
+9: kuo
+10: sawm[ leh >>]
+20: sawm<<[ leh >>]
+100: za[ leh >>]
+200: za<<[ leh >>]
+1000: tul[ leh >>]
+2000/1000: tul<<[ leh >>]
+
+[symbols]
+& = leh

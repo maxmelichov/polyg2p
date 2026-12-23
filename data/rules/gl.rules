@@ -6,6 +6,8 @@
 // word where the class is regular in the dev words, and leaves the rest closed.
 // Numbers: UniNum, Google's table of number names (Ritchie et al. 2019, Numeralbank copy) and Chan's "Numeral Systems
 // of the World's Languages" (Numeralbank copy), "Galician" (X. L. Regueira).
+// The ordinals of 1.º 1.ª: Wiktionary, number module (standard forms). x in exemplo, exército, exipcio, executar and their
+// families is ʃ: Dicionario de pronuncia da lingua galega (Instituto da Lingua Galega).
 // dot: Unicode CLDR, common/annotations (Unicode License v3)
 name = Galician
 alias = glg gl-es
@@ -13,6 +15,7 @@ script = Latn
 gold = glg_latn_broad glg_latn_narrow
 decimal = coma
 minus = menos
+roman = yes
 dot = punto
 times = por
 over = entre
@@ -82,7 +85,8 @@ u > w / [aeioáéíó]_
 v > b
 w > w
 x > ʃ
-x > ks / _{C} | _# | #e_{V} | #he_a
+x > ʃ / #e_empl | #e_erc | #e_érc | #e_erz | #e_ip | #e_ecu | #e_ecú | #e_ecc | #e_ect
+x > ks / _{C} | _# | #e_{V} | #é_it | #é_od | #he_a
 y > i
 y > j / _{V} | {V}_
 z > θ
@@ -233,6 +237,48 @@ art = artigo
 2000000: << millóns[ >>]
 1000000000: mil millóns[ >>]
 2000000000: << mil millóns[ >>]
+%º:
+1: primeiro
+2: segundo
+3: terceiro
+4: cuarto
+5: quinto
+6: sexto
+7: sétimo
+8: oitavo
+9: noveno
+10: décimo
+11: décimo >>
+20: vixésimo[ >>]
+30: trixésimo[ >>]
+40: cuadraxésimo[ >>]
+50: quincuaxésimo[ >>]
+60: sesaxésimo[ >>]
+70: septuaxésimo[ >>]
+80: octoxésimo[ >>]
+90: nonaxésimo[ >>]
+100: =%main=
+%ª:
+1: primeira
+2: segunda
+3: terceira
+4: cuarta
+5: quinta
+6: sexta
+7: sétima
+8: oitava
+9: novena
+10: décima
+11: décima >>
+20: vixésima[ >>]
+30: trixésima[ >>]
+40: cuadraxésima[ >>]
+50: quincuaxésima[ >>]
+60: sesaxésima[ >>]
+70: septuaxésima[ >>]
+80: octoxésima[ >>]
+90: nonaxésima[ >>]
+100: =%main=
 
 [symbols]
 % = por cento

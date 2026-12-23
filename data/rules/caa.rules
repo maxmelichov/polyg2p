@@ -1,0 +1,152 @@
+// Ch'orti' (Guatemala, Honduras), the spelling of the Academia de Lenguas Mayas de Guatemala.
+// Sources: Wikipedia "Chʼortiʼ language" (letters with IPA); Hull, "A Dictionary of Ch'orti' Maya" (FAMSI 2005, user's guide: letters, j, n before b' p, final jn, no long vowels);
+// Bennett, "Mayan phonology" (Language and Linguistics Compass 10, 2016: final aspiration, glottal stop before a first vowel); numbers: Yasugi (ed.), "Materiales de Lenguas Mayas de Guatemala" (2003), volume 1, item 546.
+// j is [h] (Hull: glottal; Wikipedia: x ~ h). n is [m] before b' and p. The n of a final jn is hardly heard and dropped. Doubled vowels of older texts are read as one short
+// vowel: the language has no long ones. p t k are aspirated at the end of a word. No source for the place of the stress was found, so none is marked; a written accent is kept.
+// Numbers: 1 to 20, the bare forms (nouns take a classifier: inkojt, cha'te'); all others are read digit by digit. Zero, per cent, units and letter names are the Spanish ones.
+name = Ch'orti'
+alias = chortí ch'orti chorti'
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+typed = 7:ʔ
+decimal = púnto
+thousands = ,
+minus = ménos
+
+[classes]
+V = a e i o u aː eː iː oː uː
+C = p t k kʲ q pʰ tʰ kʰ kʲʰ qʰ t͡s t͡ʃ t͡ɕ ʈ͡ʂ pʼ tʼ kʼ kʲʼ qʼ t͡sʼ t͡ʃʼ t͡ɕʼ ʈ͡ʂʼ ɓ ɗ ʛ b d f ɡ h s ʃ ɕ ʂ χ x ʕ m n ɲ ŋ l r ɾ w β v j l̥ r̥ ɾ̥ w̥ j̥
+P = p t k q
+PH = pʰ tʰ kʰ qʰ
+
+[pre]
+[ʔꞌ] > ʼ
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+b > b
+bʼ > ɓ
+c > k
+c > s / _[eiéí]
+ch > t͡ʃ
+chʼ > t͡ʃʼ
+d > d
+f > f
+g > ɡ
+h > h
+j > h
+k > k
+kʼ > kʼ
+l > l
+m > m
+n > n
+ñ > ɲ
+p > p
+pʼ > pʼ
+q > q
+qu > k / _[ei]
+qʼ > qʼ
+r > r
+rr > r
+s > s
+t > t
+tʼ > tʼ
+tz > t͡s
+tzʼ > t͡sʼ
+v > b
+w > w
+x > ʃ
+y > j
+z > s
+ʼ > ʔ
+- > 0
+aa > a
+ee > e
+ii > i
+oo > o
+uu > u
+
+[post]
+n > m / _[ɓpb]
+n > 0 / h_#
+{P} > {PH} / _#
+0 > ʔ / #_{V}
+
+[stress]
+none
+
+[num]
+0: céro
+1: in
+2: chaʼ
+3: ux
+4: chan
+5: jo
+6: wak
+7: uk
+8: waxik
+9: bʼorom
+10: laʼin
+11: inlaʼin
+12: chaʼlaʼin
+13: uxlaʼin
+14: chanlaʼin
+15: joʼlaʼin
+16: wakʼlaʼin
+17: ukʼlaʼin
+18: waxiklaʼin
+19: bʼoromlaʼin
+20: inkʼar
+21: =%none=
+
+[symbols]
+% = por ciénto
+€ = éuro
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = e
+f = efe
+g = xe
+h = at͡ʃe
+i = i
+j = xota
+k = ka
+l = ele
+m = eme
+n = ene
+o = o
+p = pe
+q = ku
+r = ere
+s = ese
+t = te
+u = u
+v = be
+w = doble u
+x = ekis
+y = je
+z = seta
+
+[units]
+// words: no source found for this language, borrowed: the Spanish words
+km = kilómetro
+m = métro
+cm = centímetro
+mm = milímetro
+kg = kílo
+g = grámo
+l = lítro

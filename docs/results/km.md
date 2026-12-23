@@ -22,6 +22,11 @@ the last changes of notation.
 Word segmentation against the segmented sentences that come with the lexicon (2 906 sentences, the same source as the
 lexicon, so not independent): boundary precision 0.997, recall 0.903, F1 0.948; compounds are kept whole more often.
 
+## Text
+
+A thousands sign may be the point (CLDR) or the comma (glibc `km_KH`): `7.000` and `7,000`; `3,14` is a decimal. Unit symbols in Latin letters
+after a number (`5 km`) are the unit names of CLDR.
+
 ## Data and licence
 
 `data/km_lex.tsv`: 62 089 words, 2.24 MB (0.54 MB gzipped), from Google's language resources, Copyright 2018 Google Inc.,

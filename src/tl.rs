@@ -416,7 +416,34 @@ fn phones(s: &[char]) -> Vec<(&'static str, bool)> {
     ph
 }
 
+/// Foreign spellings of names, in the letters of the language: Enrique enrike, Ricky riki, Moll mol, Vanessa vanesa, Judith judit.
+fn respell(lw: &str) -> String {
+    let c: Vec<char> = lw.chars().collect();
+    let at = |k: usize| c.get(k).copied().unwrap_or(' ');
+    let vowel = |x: char| is_vowel(x);
+    let mut out = String::with_capacity(lw.len());
+    let mut i = 0;
+    while i < c.len() {
+        let (p, x, n) = (if i > 0 { c[i - 1] } else { ' ' }, c[i], at(i + 1));
+        let (skip, w) = match (x, n) {
+            ('q', 'u') if matches!(accent(at(i + 2)).0, 'e' | 'i') => (2, 'k'),
+            ('c', 'k') => (2, 'k'),
+            ('l', 'l') if i > 0 && !vowel(at(i + 2)) => (2, 'l'),
+            ('f' | 'n' | 'r' | 's' | 't' | 'z', _) if x == n && !(x == 'n' && at(i + 2) == 'g') => (2, x),
+            ('t', 'h') if !p.is_alphabetic() || !at(i + 2).is_alphabetic() => (2, 't'),
+            // y without a vowel beside it is the vowel i
+            ('y', _) if p.is_alphabetic() && !vowel(p) && !vowel(n) => (1, 'i'),
+            _ => (1, x),
+        };
+        out.push(w);
+        i += skip;
+    }
+    out
+}
+
 pub fn word(lw: &str) -> String {
+    let lw = respell(lw);
+    let lw = lw.as_str();
     if lw == "mga" {
         // mangá: the plural marker is read with its vowels
         return "maŋˈa".into();
@@ -804,6 +831,9 @@ mod tests {
             ("mga", "maŋˈa"),
             ("buhay", "bˈuhaj"),
             ("niño", "nˈiɲo"),
+            ("enrique", "ʔenɾˈike"),
+            ("moll", "mˈol"),
+            ("ricky", "ɾˈiki"),
         ] {
             assert_eq!(word(w), p, "{w}");
         }

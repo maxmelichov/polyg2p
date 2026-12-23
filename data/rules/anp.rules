@@ -1,0 +1,124 @@
+// Angika (Chhika-chhiki Boli of South Bhagalpur), eastern Bihar and Jharkhand, Devanagari.
+// Sources: G. A. Grierson, "Linguistic Survey of India" V, part 2 (1903), pages 21 to 24 (the values of the letters in Maithili, of which he counts
+// this speech) and 95 to 98 (what is different here, with a text in letters and in transliteration). From there: every o at the end of a word is said
+// like the o of "hot", a final short i is long, the sign above the line writes the vowel of "all", श and स are one sound, ai as in "might", au as in
+// "house", the inherent vowel is silent at the end of a word and hardly heard inside it.
+// ऽ behind a consonant is read like that sign: Angika Wikipedia writes the same endings with ऽ and with ो (केरऽ, केरो). ण as n, as in Maithili.
+// ष is s, for the same pages write भाषा and भासा; the Survey gives it as kh.
+// Numbers are not read: the list in E. Chan, "Numeral Systems of the World's Languages", stops at 30 and the tens. No source states the stress.
+name = Angika
+alias = angika anp-in
+script = Deva
+status = indicative  // checked on the first sentences of the text in the Survey
+thousands = ,
+
+[classes]
+C = क ख ग घ ङ च छ ज झ ञ ट ठ ड ढ ण त थ द ध न ऩ प फ ब भ म य र ऱ ल ळ व श ष स ह क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़
+P = k kʰ ɡ ɡʱ ŋ t͡ʃ t͡ʃʰ d͡ʒ d͡ʒʱ n ʈ ʈʰ ɖ ɖʱ n t tʰ d dʱ n n p pʰ b bʱ m j ɾ ɾ l ɭ ʋ s s s ɦ k kʰ ɡ d͡ʒ ɽ ɽʱ pʰ j
+// signs that take the place of the inherent vowel
+M = ा ि ी ु ू े ै ो ौ
+S = ा ि ी ु ू ृ ॄ े ै ो ौ ॅ ॉ ॆ ॊ ॏ ॖ ॗ ऺ ऻ ् ़
+O = ə aː ɪ iː ʊ uː eː ɛː oː əʊ̯ e o ɔː æː ɔ ɛ ɪ̯ ʊ̯ əɪ̯
+N = ə̃ ãː ɪ̃ ĩː ʊ̃ ũː ẽː ɛ̃ː õː əʊ̯̃ ẽ õ ɔ̃ː æ̃ː ɔ̃ ɛ̃ ɪ̯̃ ʊ̯̃ əɪ̯̃
+V = {O} {N}
+K = k kʰ ɡ ɡʱ ŋ t͡ʃ t͡ʃʰ d͡ʒ d͡ʒʱ n ʈ ʈʰ ɖ ɖʱ t tʰ d dʱ p pʰ b bʱ m j ɾ l ɭ ʋ s ɦ ɽ ɽʱ mʱ nʱ ɳʱ lʱ ɭʱ ʋʱ ɾʱ h ɳ
+// second consonants of the clusters that end a word
+E = k kʰ ɡ ɡʱ t͡ʃ t͡ʃʰ d͡ʒ d͡ʒʱ ʈ ʈʰ ɖ ɖʱ t tʰ d dʱ p pʰ b bʱ s
+H = kʰ ɡʱ t͡ʃʰ d͡ʒʱ ʈʰ ɖʱ tʰ dʱ pʰ bʱ
+U = k ɡ t͡ʃ d͡ʒ ʈ ɖ t d p b
+
+[text]
+// joiners; a colon typed for visarga
+[‌‍] > 0
+: > ः / {letter}_{letter}
+
+[pre]
+// a nukta typed after the vowel sign
+{M}़ > ़{M}
+ॐ > ओम
+ं॑ > ॑ं
+ँ॑ > ॑ँ
+
+[map]
+अ > ə
+आ > aː
+इ > ɪ
+ई > iː
+उ > ʊ
+ऊ > uː
+ए > eː
+ऐ > əɪ̯
+ओ > oː
+औ > əʊ̯
+ऋ > ɾɪ
+ऍ > æː
+ऑ > ɔː
+ऎ > e
+ऒ > o
+ॲ > æː
+इ > ɪ̯ / {C}_ | [अआाोे]_
+उ > ʊ̯ / {C}_ | [अआाोे]_
+इ > ɪ / {C}_[ँं]
+उ > ʊ / {C}_[ँं]
+ा > aː
+ि > ɪ
+ी > iː
+ु > ʊ
+ू > uː
+े > eː
+ै > əɪ̯
+ो > oː
+ौ > əʊ̯
+ृ > ɾɪ
+ॄ > ɾɪ
+ॅ > æː
+ॉ > ɔː
+ॆ > e
+ॊ > o
+् > 0
+ः > ɦ
+// duhkh is said dukh (page 22)
+ः > 0 / _{C}
+ँ > X
+// anusvara: the nasal of the next stop, else a nasal vowel
+ं > X
+ं > ŋ / _[कखगघङ]
+ं > n / _[चछजझतथदधन]
+ं > ɳ / _[टठडढण]
+ं > m / _[पफबभम]
+ञ > n / _्[चछजझ]
+क्ष > k s
+क्ष > k sə / _~{S}
+ज्ञ > ɡj
+ज्ञ > ɡjə / _~{S}
+// the vowel of "all"
+ऽ > ɔ
+॑ > ɔ
+ऽ > 0 / {M}_
+॑ > 0 / {M}_
+अॅ > ə
+ॅॆ > eː
+{C} > {P}
+{C} > {P} / _[ऽ॑]
+{C} > {P}ə / _~{S}
+
+[post]
+{O}X > {N}
+X > 0
+{H}{H} > {U}{H}
+t͡ʃt͡ʃʰ > tt͡ʃʰ
+t͡ʃt͡ʃ > tt͡ʃ
+d͡ʒd͡ʒ > dd͡ʒ
+d͡ʒd͡ʒʱ > dd͡ʒʱ
+// the inherent vowel: dropped at the end after one consonant, and after a cluster a syllable can end with (not
+// before y, r, v and nasals: सत्य, मित्र, जन्म keep it) ...
+ə > 0 / {V}{K}_#
+ə > 0 / {V}[nmŋɳɾlsʃkptʈdbɡ]{E}_# | {V}(nn|mm|ll|ɾm|lm|ɾn)_#
+// ... and inside the word between VC and CV, from the right
+ə << 0 / {V}{K}_{K}{V}
+// o and short i at the end of a word of more than one syllable
+oː > ɔ / {V}{K}_# | {V}{K}{K}_#
+ɪ > iː / {V}{K}_# | {V}{K}{K}_#
+
+[stress]
+none

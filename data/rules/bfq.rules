@@ -1,0 +1,87 @@
+// Badaga (Nilgiri hills, Tamil Nadu) in the Kannada script.
+// Sources: Wikipedia "Badaga language", section "Kannada script" (table of the letters with their sounds; ೞ for ɻ, ಀ for the nasal vowel) and
+// phonology; Wikipedia "Kannada script" (inherent vowel, halanta, anusvara for the nasal of the next consonant).
+// Letters of aspirates, which Badaga avoids, are read plain. The inherent vowel is always said unless there is a halanta.
+// What the spelling does not show: the retroflex vowels of older speakers. No stress is written: no source describes it.
+// The Tamil spelling, the more common one, is not read by this file: one letter stands for k and ɡ, ʈ and ɖ, t and d, p and b, and no
+// source says how to tell them apart.
+name = Badaga
+alias = badagu badugu bfq-knda
+script = Knda
+status = unmeasured
+thousands = ,
+
+[classes]
+C = ಕ ಖ ಗ ಘ ಙ ಚ ಛ ಜ ಝ ಞ ಟ ಠ ಡ ಢ ಣ ತ ಥ ದ ಧ ನ ಪ ಫ ಬ ಭ ಮ ಯ ರ ಱ ಲ ವ ಶ ಷ ಸ ಹ ಳ ೞ
+P = k k ɡ ɡ ŋ t͡ʃ t͡ʃ d͡ʒ d͡ʒ ɲ ʈ ʈ ɖ ɖ ɳ t t d d n p p b b m j r r l ʋ ʃ ʃ s h ɭ ɻ
+S = ಾ ಿ ೀ ು ೂ ೃ ೆ ೇ ೈ ೊ ೋ ೌ ್
+O = a aː e eː i iː o oː u uː
+N = ã ãː ẽ ẽː ĩ ĩː õ õː ũ ũː
+
+[text]
+[‌‍] > 0
+
+[map]
+ಅ > a
+ಆ > aː
+ಇ > i
+ಈ > iː
+ಉ > u
+ಊ > uː
+ಋ > r u
+ಎ > e
+ಏ > eː
+ಐ > a i̯
+ಒ > o
+ಓ > oː
+ಔ > a u̯
+ಾ > aː
+ಿ > i
+ೀ > iː
+ು > u
+ೂ > uː
+ೃ > r u
+ೆ > e
+ೇ > eː
+ೈ > a i̯
+ೊ > o
+ೋ > oː
+ೌ > a u̯
+್ > 0
+಼ > 0
+ಁ > X
+ಀ > X
+ಂ > m
+ಂ > ŋ / _[ಕಖಗಘ]
+ಂ > ɲ / _[ಚಛಜಝ]
+ಂ > ɳ / _[ಟಠಡಢ]
+ಂ > n / _[ತಥದಧನಸ]
+ಃ > h
+ಽ > 0
+{C} > {P}
+{C} > {P} a / _~{S}
+
+[post]
+{O}X > {N}
+X > m
+n > ɲ / _(t͡ʃ|d͡ʒ)
+kk > kː
+ɡɡ > ɡː
+t͡ʃt͡ʃ > t͡ʃː
+d͡ʒd͡ʒ > d͡ʒː
+ʈʈ > ʈː
+ɖɖ > ɖː
+ɳɳ > ɳː
+tt > tː
+dd > dː
+nn > nː
+pp > pː
+bb > bː
+mm > mː
+jj > jː
+ll > lː
+ɭɭ > ɭː
+ss > sː
+
+[stress]
+none

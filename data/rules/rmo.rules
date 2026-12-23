@@ -1,0 +1,124 @@
+// Sinte Romani (Sintitikes, Romanes of the Sinti; Manouche), in the academic roman spelling used for descriptions (č dž š x, ˆ for a long vowel); the
+// German-based letter groups sch tsch dsch ch are read too. There is no fixed spelling.
+// Sources: German Wikipedia "Sintitikes" (values of c č čh dž š x y and of the circumflex); Ch. Fennesz-Juhasz, D. Halwachs, M. Heinschink,
+// "Sprache und Musik der österreichischen Roma und Sinti" (Grazer Linguistische Studien 46, 1996), 2.3.1: voiceless final consonants, loss of
+// the final stress; N. Hodge, "Romani Orthographies" (2011): German-based spellings (sch = š, ch = x); Wikipedia "Sinte Romani" (words).
+// Numbers: D. Kenrick in E. Chan, "Numeral Systems of the World's Languages", in the academic spelling: biš-jek 21, biš te deš 30, paš šel 50
+// "half a hundred", duj biš 40, trin biš 60, štar biš 80. The list has none of 31-39, 41-49, 51-59, 61-79, 81-99: they are built like 21-30,
+// a unit without te (duj biš-jek), ten and more with te (trin biš te deš).
+// Stress: the source says only that the final stress was lost, so none is written. Not written, as the source has them side by side: p t k for ph th
+// kh, voiced for voiceless stops, -ap -af -au for -av.
+name = Sinte Romani
+alias = sinti sintitikes manouche manush sinte rmo-de rom-de
+script = Latn
+thousands = ,
+status = unmeasured  // no public word list with transcriptions
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+[âā] > aː
+[êē] > eː
+[îī] > iː
+[ôō] > oː
+[ûū] > uː
+á > a
+é > e
+í > i
+ó > o
+ú > u
+// German loans
+ä > ɛ
+ö > ø
+ü > y
+ß > s
+b > b
+c > t͡s
+č > t͡ʃ
+čh > t͡ʃ
+ch > x
+d > d
+dž > d͡ʒ
+dsch > d͡ʒ
+f > f
+g > ɡ
+h > h
+j > j
+k > k
+kh > kʰ
+l > l
+m > m
+n > n
+n > ŋ / _[kg]
+p > p
+ph > pʰ
+q > k
+r > r
+ř > r
+s > s
+š > ʃ
+sch > ʃ
+t > t
+th > tʰ
+ts > t͡s
+tsch > t͡ʃ
+v > v
+w > v
+x > x
+y > j
+z > z
+ž > ʒ
+bb > b
+dd > d
+ff > f
+gg > ɡ
+kk > k
+ll > l
+mm > m
+nn > n
+pp > p
+rr > r
+ss > s
+tt > t
+- > 0
+
+[post]
+// voiceless at the end of the word
+b > p / _#
+d > t / _#
+ɡ > k / _#
+v > f / _#
+z > s / _#
+ʒ > ʃ / _#
+d͡ʒ > t͡ʃ / _#
+
+[stress]
+none
+
+[num]
+1: jek
+2: duj
+3: trin
+4: štar
+5: panč
+6: šop
+7: efta
+8: oxto
+9: enja
+10: deš[-->>]
+20: biš[-->>]
+30/20: biš te >>
+40/20: << biš[-->>]
+50: paš šel
+51/20: << biš te >>
+60/20: << biš[-->>]
+70/20: << biš te >>
+80/20: << biš[-->>]
+90/20: << biš te >>
+100: šel[ >>]
+200: << šel[ >>]
+1000: tausento[ >>]
+2000: << tausenti[ >>]

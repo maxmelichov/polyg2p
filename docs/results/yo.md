@@ -4,7 +4,9 @@ Rule file `data/rules/yo.rules`: standard Yoruba (Nigeria) from the tone-marked 
 after the vowel, `˥ ˧ ˩` for high, mid and low; no stress. Nasal vowels come from a syllable-final `n` and from the
 nasal before the vowel (`mu` `mũ`, `na` `nã`); a syllabic nasal takes the place of the next consonant (`m̩ n̩ ŋ̩`).
 
-Text typed without tone marks or dots below is read as it stands (mid tones, plain `e o s`); nothing is restored.
+Text typed without tone marks or dots below is read as it stands (mid tones, plain `e o s`), with one exception: a final `en on` is `ɛ̃ ɔ̃`
+(`awon` `a˧wɔ̃˧`), since `e o` have no nasal counterpart (Wikipedia "Yoruba language"). `c`, which only names and loans have, is `k`, and `s`
+before `e i y`; `ch` stays `t͡ʃ`.
 
 Numbers: 0 to 100 from the Wiktionary number module and UniNum, Google's table of number names (Ritchie et al. 2019, Numeralbank copy)
 (àrúndínlọ́gbọ̀n 25, àádọ́rùn-ún 90); above 1000 the decimal count of the FLORES-200 sentences (ẹgbẹ̀rún mẹ́ta 3000, mílíọ̀nù mẹ́wàá), not

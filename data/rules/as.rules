@@ -127,7 +127,9 @@ ibɔ > ibɔ̆ / {K}_#
 ɔ > 0 / {V}{K}_# | [ɪ̯ʊ̯]{K}_# | {V}j_#
 ɔ̆ > ɔ
 // before the second part of numerals, days, place names, classifiers and adverbs in -কৈ
-ɔ > 0 / {V}{K}_(tʊ|bʊɹ|bilak|sɔllis|xɔttɔɹ|xɔstʰi|tɹis|baɹ|puɹ|koɪ̯)#
+ɔ > 0 / {V}{K}_(tʊ|bʊɹ|bilak|sɔllis|xɔttɔɹ|xɔstʰi|tɹis|baɹ|puɹ|koɪ̯)# | [ɪ̯ʊ̯]{K}_koɪ̯#
+// and before the plural endings, with their case endings (দেশসমূহত dɛxxomuɦɔt)
+ɔ > 0 / {V}{K}_(bʊɹ|bilak|xɔmuɦ|xɔkɔl)(#|ɔ{K}#|ɛ#|ɔloɪ̯#)
 // harmony
 ɔ << o / _{K}[iu] | _{K}[eo]{K}[iueo]
 ɛ << e / _{K}[iu] | _{K}[eo]{K}[iueo]

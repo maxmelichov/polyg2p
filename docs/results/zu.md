@@ -43,3 +43,10 @@ marks, `ɠ`/`k`, `ɦ`/`h`, `ɛ ɔ`/`e o`, the place of a nasal, the stop between
 | test, 3,084 words, scored once | 99.90%, PER 0.01% | 99.90%, PER 0.01% |
 
 `hh` is `ɦ` (`ihhashi`), was `h`. Clock times, `-5`, `5–10 kg`, thousands and units (`5 km`, `120 km/h`) are read; so are `Mnu. uMnu. Nks. Nkk. Dkt. njll.`.
+
+## 2026-12-23: foreign names and acronyms
+
+Zulu syllables are open, (N)C(w)V (Wikipedia "Zulu language", Phonotactics), so `c q x` before another consonant or at the end of a word are no
+clicks: `Arctic` `ˈarktik`, `Iraq` `ˈirak`. In such names `ck` and a doubled consonant are one consonant (`Auckland`, `uMiller`), `y` with no vowel
+behind it is `i` (`Gypsy`), and `k` before a consonant is `k`. A `k` that comes from `c` or `ck` joins no digraph
+(`Clinton` `klˈinton`, `Auckland` `aˈukland`): loanwords have a plain `k` (same page, note 2). `cc` is `k`, `ks` before `e i y` (`Mecca` `mˈeka`). An acronym after a prefix is spelled: `i-NHK`, `iMS`, `Super-G`.

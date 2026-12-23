@@ -452,6 +452,22 @@ const IRREGULAR: &str = "
 ဘယ်နှ bɛ̀ n̥ə
 ကျွန်နုပ် tɕə noʊʔ
 မိနစ် mḭ nɪʔ
+ရသည် ja̰ ðì
+ရတယ် ja̰ dɛ̀
+ရရှိ ja̰ ʃḭ
+ရယူ ja̰ jù
+ရအောင် ja̰ ʔàʊɴ
+ရလဒ် ja̰ laʔ
+ဒေသ dè θa̰
+ဒေသနာ dè θə nà
+ဒေသစာရီ dè ðə zà jì
+ပဒေသရာဇ် bə dè θə ɹɪʔ
+ဟတ်ဇ် haʔ
+တယ်ရာဘိုက် tɛ̀ ɹà baɪʔ
+အာရှ ʔà ʃa̰
+အာဖရိက ʔà pʰə ɹḭ ka̰
+အမေရိက ʔə mè ɹḭ ka̰
+အမေရိကန် ʔə mè ɹḭ kàɴ
 ";
 
 fn irregular() -> &'static std::collections::HashMap<&'static str, Vec<Syl>> {
@@ -645,9 +661,10 @@ fn particles() -> &'static std::collections::HashSet<&'static str> {
     S.get_or_init(|| PARTICLES.split_whitespace().collect())
 }
 
+/// The word list, without an entry that is the end of a word and the particle နှင့် (it cuts ဒေသနှင့် in the wrong place).
 fn words() -> &'static std::collections::HashSet<&'static str> {
     static S: std::sync::OnceLock<std::collections::HashSet<&'static str>> = std::sync::OnceLock::new();
-    S.get_or_init(|| include_str!("../data/my_words.txt").lines().chain(IRREGULAR.lines().filter_map(|l| l.split_once(' ').map(|x| x.0))).collect())
+    S.get_or_init(|| include_str!("../data/my_words.txt").lines().filter(|w| *w != "သနှင့်").chain(IRREGULAR.lines().filter_map(|l| l.split_once(' ').map(|x| x.0))).collect())
 }
 
 /// Splits a run of Burmese letters into words, a space between words and a `-` before a particle. The best split has
@@ -774,6 +791,10 @@ pub fn prenormalize(text: &str) -> String {
     for (i, &c) in chars.iter().enumerate() {
         let letter = matches!(c as u32, 0x1000..=0x103F | 0x104C..=0x109F | 0xAA60..=0xAA7F | 0xA9E0..=0xA9FE) && !matches!(c, '\u{1090}'..='\u{1099}');
         if letter {
+            // a sign that stands for a word is no ending of a Latin word before it (Google၏)
+            if run.is_empty() && matches!(c, '\u{104C}'..='\u{104F}') && i > 0 && chars[i - 1].is_alphabetic() {
+                out.push(' ');
+            }
             run.push(c);
             continue;
         }
@@ -1096,6 +1117,16 @@ mod tests {
             ("ထမင်း", "tʰəmɪɴ˥"), // reduced first syllable
             ("ဗုဒ္ဓ", "boʊʔda̰˥˧"),  // stacked letters
             ("ရန်ကုန်", "jaɴ˨ɡoʊɴ˨"),
+            ("သူ၏", "θu˨ʔḭ˥˧"), // the four signs that stand for words
+            ("၎င်းတို့", "ləɡaʊɴ˥do̰˥˧"),
+            ("ကျော်၍", "tɕɔ˨jwḛ˥˧"),
+            ("ပွဲများ၌", "pwɛ˥mja˥n̥aɪʔ"),
+            ("ရရှိ", "ja̰˥˧ʃḭ˥˧"), // ရ "get" is not reduced
+            ("သွားရသည်", "θwa˥ja̰˥˧ði˨"),
+            ("ဒေသနာ", "de˨θəna˨"), // the longer listed word wins
+            ("ဒေသစာရီ", "de˨ðəza˨ji˨"),
+            ("ဒေသနှင့်", "de˨θa̰˥˧n̥ɪ̰ɴ˥˧"),
+            ("အမေရိကန်", "ʔəme˨ɹḭ˥˧kaɴ˨"),
         ] {
             assert_eq!(read(w), p, "{w}");
         }

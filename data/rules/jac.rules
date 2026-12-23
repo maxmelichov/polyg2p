@@ -1,0 +1,115 @@
+// Popti' (Jakaltek; Guatemala, Mexico), the spelling of the Academia de Lenguas Mayas de Guatemala, with the letters of the other common spelling.
+// Sources: Wikipedia "Jakaltek language" (table letter = IPA for both spellings); stress: R. Bennett, "Mayan phonology" (2016) section 6.1, after Day 1973:
+// the last syllable of a word at the end of a phrase (inside a phrase it moves to the first; not done here).
+// x is ʂ, xh and ẍ ʃ, tx ʈʂ, nh, n̈ and ŋ are ŋ, j χ. b is ɓ with or without the apostrophe.
+// In the other spelling c/qu is k and k is q; c and qu are read so, but k is always read as in the Academy's spelling.
+// Numbers are left out: no source found.
+name = Popti'
+alias = jakaltek jacalteco poptí jac-gt
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+typed = 7:ʔ
+decimal = punto
+thousands = ,
+minus = menos
+
+[classes]
+V = a e i o u
+
+[pre]
+[ʔꞌ] > ʼ
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+b > ɓ
+bʼ > ɓ
+c > k
+cʼ > kʼ
+c > s / _[ei]
+ch > t͡ʃ
+chʼ > t͡ʃʼ
+d > d
+f > f
+g > ɡ
+h > h
+j > χ
+k > k
+kʼ > kʼ
+l > l
+m > m
+n > n
+nh > ŋ
+n̈ > ŋ
+ŋ > ŋ
+ñ > ɲ
+p > p
+pʼ > pʼ
+q > q
+qʼ > qʼ
+qu > k / _[ei]
+qʼu > kʼ / _[ei]
+r > r
+rr > r
+s > s
+t > t
+tʼ > tʼ
+tx > ʈ͡ʂ
+txʼ > ʈ͡ʂʼ
+tz > t͡s
+tzʼ > t͡sʼ
+v > b
+w > w
+x > ʂ
+xh > ʃ
+ẍ > ʃ
+y > j
+z > s
+ʼ > ʔ
+- > 0
+
+[stress]
+final
+
+[words]
+// Spanish words, stressed as in Spanish
+punto pˈunto
+menos mˈenos
+
+[letters]
+// the Spanish names of the letters
+a = a
+b = be
+c = se
+d = de
+e = e
+f = efe
+g = xe
+h = at͡ʃe
+i = i
+j = xota
+k = ka
+l = ele
+m = eme
+n = ene
+o = o
+p = pe
+q = ku
+r = ere
+s = ese
+t = te
+u = u
+v = be
+w = doble u
+x = ekis
+y = je
+z = seta

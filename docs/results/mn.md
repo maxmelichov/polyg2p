@@ -51,3 +51,8 @@ consonants and the first vowel with its length); `POLYG2P_MN_STRICT=1` keeps eve
 78 words that have one; the new rule is right on all 78, the old one on 68). The other entries mark the first syllable in about 90% of the
 words, long vowel or not. The engine follows the hand-written ones; a reader who trusts the others should take the first syllable instead.
 WikiPron with the new collapse: 95.0% / 89.5% (frequent words / all) before, 95.8% / 93.2% after. There is no espeak voice.
+
+## Ordinals and square units (2026-12-23)
+
+`18-р` is an ordinal (арван наймдугаар; -дүгээр after a word of front vowels), as is a Roman numeral before зуун: Unicode CLDR (`common/main/mn.xml`) writes the same month
+as `1-р сар` and нэгдүгээр сар. `км²` is квадрат километр (same file; километр квадрат is also said). `14 өөр` has the numeral before a noun (арван дөрвөн).

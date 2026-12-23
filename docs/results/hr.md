@@ -59,6 +59,13 @@ Accented forms, WikiPron `hbs_latn_broad` / `hbs_cyrl_broad` and ParlaSpeech are
 `a ɛ i o u`, `r̩`, `v x ts tʃ tɕ dʒ dʑ ʎ ɲ ŋ`. The stress mark is before the vowel. A long yat (`vrijeme`) is written `ijɛ` with the stress on
 `ɛ`; WikiPron writes `je`, which accounts for most remaining segment misses.
 
+## Written forms (2026-12-23; Croatian, Serbian, Bosnian)
+
+- `i dr.` is `i drugi` (Hrvatski pravopis 7.1), but the title before a capital or another title: `Ana i dr. Marić`, `Ana i dr. sc. Marić`.
+- `11-godišnji`, `24-satni`, `60-sekundni` are one word with the linking o: `jedanaestogodišnji`, `dvadesetčetverosatni` (Hrvatski pravopis 5.4.1).
+- Rulers and world wars: `Luja XVI` `Luja šesnaestog`, `I. svjetskog rata` `prvog svjetskog rata`; `u 3. godini` `trećoj`.
+- An ending after a hyphen joins the letter names: `BDP-a` be de pe-a.
+
 ## Known limits
 
 - Pitch accent and vowel length are not written.

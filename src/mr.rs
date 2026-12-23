@@ -3,7 +3,7 @@
 //! Shares the Brahmic decoder (`indic.rs`) and the segment / stress code of `hi.rs`. What is Marathi's own:
 //! * no vowel length in the output (`ा ि ी ु ू` are `a i u`), `ऐ औ` are `əi əu`, `ऋ` is `ɾu`, `ॲ` `æ`;
 //! * `च ज झ` are the affricates `ts dz` before a back vowel or a consonant and the palatals `c ɟ` before
-//!   `i e`; the gold (Wiktionary) varies by word here, so the choice is a rule, not a measurement;
+//!   `i e y`; the gold (Wiktionary) varies by word here, so the choice is a rule, not a measurement;
 //! * `ळ` is `ɭ`, `श` `ʃ`, `ष` `ʂ`, `ज्ञ` is `d͡ʑn`-like and written `ɟn`;
 //! * schwa deletion runs right to left: the final schwa goes, a medial one goes in VC_CV, never in the first
 //!   syllable and never before a conjunct (`गणपती ɡʌɳəpti`, `करपवणे kʌɾpəʋɳeː`);
@@ -98,6 +98,50 @@ fn front(p: &str) -> bool {
     p == "i" || p == "e" || p == "əi" || p == "æ"
 }
 
+/// न्ह म्ह ल्ह ऱ्ह व्ह are one consonant, an aspirated sonorant; र्ह is the cluster of Sanskrit words (अर्हता ʌɾʰəta).
+fn aspirated(a: &U, h: &U) -> bool {
+    matches!(a, U::C { off: 0x28 | 0x2E | 0x32 | 0x31 | 0x35, .. }) && matches!(h, U::C { off: 0x39, .. })
+}
+
+/// The endings -च्या (आमच्या amcja), -ल्या (आपल्या aplja) and the -ण्या- of the infinitive (करण्यास kəɾɳjas) are a palatal
+/// consonant and a vowel, so the schwa before them goes as before -चा -ला -णे. The bare -ण्या and
+/// -ण्यां- of nouns keep it (सारण्या, सारण्यांना), and so does कल्याण in compounds (लोककल्याण).
+fn inflection(r: &[U]) -> bool {
+    match r {
+        [U::C { off, .. }, U::Vir, U::C { off: 0x2F, .. }, U::V(v), rest @ ..] if indic::vowel_letter(*v) == 0x06 => match off {
+            0x1A => true,
+            0x32 => !matches!(rest, [U::C { off: 0x23, .. }, ..]),
+            0x23 => !rest.is_empty() && rest[0] != U::Anu,
+            _ => false,
+        },
+        _ => false,
+    }
+}
+
+/// Nouns whose own stem ends in -ण्य or -ल्य keep its schwa in every case form, like the bare word (अरण्य, अरण्यात əɾəɳjat).
+/// लावण्य is not here: लावण्यात is nearly always the infinitive of लावणे.
+const Y_STEMS: [&str; 12] =
+    ["पुतण्य", "चांदण्य", "अरण्य", "अभयारण्य", "दंडकारण्य", "अहल्य", "कौशल्य", "कैवल्य", "मांगल्य", "प्राबल्य", "दौर्बल्य", "वैफल्य"];
+
+/// `head` is the word up to the य of -ण्या or -ल्या.
+fn y_stem(head: &[U]) -> bool {
+    Y_STEMS.iter().any(|s| {
+        let mut p = indic::decode(s, indic::DEVA);
+        p.pop(); // the schwa of the य
+        head.ends_with(&p)
+    })
+}
+
+/// The ां of the plural before an ending is n: त्यांना tjanna, लोकांनी lokanni, वर्षांहून ʋəɾʂanhun, देशांमध्ये deʃanmədʰje.
+fn plural_oblique(lw: &str) -> bool {
+    lw.rsplit_once("ां").is_some_and(|(stem, e)| {
+        !stem.is_empty()
+            && (["ना", "नी", "नो"].contains(&e)
+                || ["नाही", "नाच", "नीही", "नीच", "वर", "हून", "शी", "सह", "मध", "साठी", "सारख", "समोर", "सोबत", "शिवाय", "विषयी", "विरुद्ध"]
+                    .iter().any(|b| e.starts_with(b)))
+    })
+}
+
 pub fn word(lw: &str) -> String {
     let mut u = indic::decode(lw, indic::DEVA);
     u.retain(|x| !matches!(x, U::Other(_)));
@@ -126,7 +170,7 @@ pub fn word(lw: &str) -> String {
         if !(0..i).any(|j| nuc(&u, &keep, j)) || !matches!(u[i - 1], U::C { .. }) {
             continue;
         }
-        if i >= 2 && u[i - 2] == U::Vir {
+        if i >= 2 && u[i - 2] == U::Vir && !(i >= 3 && aspirated(&u[i - 3], &u[i - 1])) {
             continue; // after a cluster, written or nasal + consonant, the schwa stays (अश्वमेध, आत्मघात, मांडणे maɳɖəɳe)
         }
         // -पणा makes nouns of any word: its own schwa stays, the stem's goes (दमटपणा dəməʈpəɳa, कमीपणा)
@@ -139,7 +183,11 @@ pub fn word(lw: &str) -> String {
             }
             keep[i] = false;
         }
+        if inflection(&u[i + 1..]) && !y_stem(&u[..i + 4]) {
+            keep[i] = false;
+        }
     }
+    let plural_at = plural_oblique(lw).then(|| u.iter().rposition(|x| *x == U::Anu)).flatten();
     // the vowel after each consonant decides the affricate
     let mut segs: Vec<Seg> = Vec::new();
     for i in 0..n {
@@ -147,7 +195,7 @@ pub fn word(lw: &str) -> String {
             U::C { off, nukta } => {
                 let mut ph = cons(*off, *nukta).to_string();
                 // sonorant + ह is an aspirated sonorant (आम्ही amʰi, उन्हाळा unʰaɭa)
-                if *off == 0x39 && i >= 2 && u[i - 1] == U::Vir && matches!(u[i - 2], U::C { off: 0x28 | 0x2E | 0x32 | 0x30 | 0x35, .. }) {
+                if *off == 0x39 && i >= 2 && u[i - 1] == U::Vir && matches!(u[i - 2], U::C { off: 0x28 | 0x2E | 0x32 | 0x30 | 0x31 | 0x35, .. }) {
                     if let Some(l) = segs.last_mut() {
                         l.ph.push('ʰ');
                     }
@@ -157,6 +205,8 @@ pub fn word(lw: &str) -> String {
                     let nxt = u[i + 1..].iter().find(|x| matches!(x, U::V(_) | U::Inh | U::C { .. }));
                     let fr = match nxt {
                         Some(U::V(v)) => front(vowel(*v)),
+                        // त्यांच्या tjancja, राज्य ɾaɟjə
+                        Some(U::C { off: 0x2F, .. }) => u[i + 1] == U::Vir,
                         _ => false,
                     };
                     if !fr {
@@ -180,13 +230,16 @@ pub fn word(lw: &str) -> String {
             }
             U::Anu | U::Cand => {
                 let nx = u[i + 1..].iter().find(|x| !matches!(x, U::Inh));
+                let oblique = u[i] == U::Anu && plural_at == Some(i);
                 let pl = match nx {
+                    _ if oblique => 4,
                     Some(U::C { off, .. }) if u[i] == U::Anu => place(*off),
                     _ => 0,
                 };
                 // before र व श ष स ह the anusvara is a nasalised u-glide (संस्कार sə̃uskaɾ, सिंह sĩuhə, मांस mãusə), before य an
                 // i-glide (संयम sə̃ijəm); before ल it is l
                 let glide = match nx {
+                    _ if oblique => "",
                     Some(U::C { off: 0x30 | 0x35..=0x39, .. }) if u[i] == U::Anu => "u",
                     Some(U::C { off: 0x2F, .. }) if u[i] == U::Anu => "i",
                     _ => "",
@@ -244,6 +297,29 @@ mod tests {
             ("पूर्णपणे", "pˈuɾɳəpəɳe"),
             ("पुठ्ठा", "pˈuʈʈʰa"),
             ("अख्खा", "ˈʌkkʰa"),
+            ("आपल्या", "ˈaplja"),
+            ("तुमच्याकडे", "tumcjˈakɖe"),
+            ("राज्य", "ɾˈaɟjə"),
+            ("करण्यासाठी", "kˈʌɾɳjasaʈʰi"),
+            ("पुतण्या", "putˈʌɳja"),
+            ("पुतण्याला", "putˈʌɳjala"),
+            ("अरण्यात", "əɾˈʌɳjat"),
+            ("अभयारण्यातल्या", "əbʰjaɾəɳjˈatlja"),
+            ("कौशल्याने", "kəuʃˈʌljane"),
+            ("लोककल्याण", "lokkˈʌljaɳ"),
+            ("अर्हता", "ˈʌɾʰəta"),
+            ("तऱ्हेने", "tˈʌɾʰene"),
+            ("दरम्यान", "dəɾˈʌmjan"),
+            ("नव्हते", "nˈʌʋʰte"),
+            ("म्हणणे", "mʰˈʌɳɳe"),
+            ("त्यांना", "tjˈanna"),
+            ("लोकांनी", "lokˈanni"),
+            ("वर्षांहून", "ʋəɾʂˈanhun"),
+            ("लोकांवरही", "lokanʋˈʌɾhi"),
+            ("लोकांशीही", "lokˈanʃihi"),
+            ("लोकांसमोर", "lokˈansmoɾ"),
+            ("लोकांशिवाय", "lokˈanʃiʋaj"),
+            ("मांस", "mˈa\u{0303}usə"),
         ] {
             assert_eq!(p(w), e, "{w}");
         }

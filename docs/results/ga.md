@@ -35,3 +35,10 @@ frequent differences are Ulster *-ach* `ax` and short unstressed *á ó*, Connac
 * Lenited initial l n (*mo leabhar*) is not told from the unlenited one; compounds written as one word (*cheolchoirm*) lose
   the full vowel of the second part.
 * Conditional *-adh* before a pronoun (`ətʲ ʃeː`) needs the next word.
+
+## 2026-12-23
+
+* Eclipsed *f* before a slender vowel: *bhfear* `vʲaɾˠ` (was `vʲhaɾˠ`: the *f* passed for the future ending).
+* *aghaidh, haghaidh* `ai` (was `aiiː`); Wiktionary gives Connacht `ˈai(ə)`, Ulster `əi̯`.
+* Ordinals in digits, 1 to 20: *7ú* `ʃaxt̪ˠuː` (was the letter *ú* after the cardinal), words from the number list of Wiktionary.
+* *ck* in names is one `k`.

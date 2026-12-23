@@ -37,3 +37,12 @@ is) it gets 45.3% / 12.6% on dev; it lengthens vowels as in the south and writes
 * Traditional numerals (*un ar ddeg, deuddeg, ugain*), used for the time and dates, are not chosen; feminine numbers
   before nouns need the noun.
 * Words in *si* + vowel are read `ʃ` (*siop, geisio*); learned words with `sj` (*Asia*) are not told apart.
+
+## 2026-12-23
+
+* *yw'n, yw'r* keep the vowel of *yw*: `ɨun` (was `əun`).
+* Ordinals in digits: *6ed* chweched, *11eg* unfed ar ddeg, *21ain* unfed ar hugain (1 to 31 and 100; words from the number list of Wiktionary);
+  before, the ending was read as a word after the cardinal.
+* *ayb.* is *ac yn y blaen*, as *ayyb.*; *ck* in names is one `k`.
+* Not written: the second vowel of *pobl* `pɔbɔl`, *ffenestr, metr* in spoken Welsh (Wikipedia "Welsh phonology", after Hannahs 2013). It is a tendency
+  of speech, and this file gives the formal reading.

@@ -64,3 +64,8 @@ On the entries tagged Western:
 
 There is no espeak voice for it. Numerals are read with the Eastern words. An initial յ is h (յառաջ), which is wrong in recent loans (յասաման);
 a verb in one written vowel + յ keeps the j (ծնայ).
+
+## Endings after digits and quotation marks (2026-12-23)
+
+The ordinal ending after a grouped number (`1 000-րդ`) is read with the whole number (հազարերորդ), an ending after a closing quotation mark (`«...ներ»-ն`)
+with the quoted word, and a Roman numeral before դար as an ordinal. Ordinal ending -րդ: Unicode CLDR `common/main/hy.xml`.

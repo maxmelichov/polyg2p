@@ -1,0 +1,239 @@
+// Southern Kisi (Kissi; Liberia, Sierra Leone) in the alphabet of the Kisi literacy committee of Liberia (African letters ɛ ɔ ŋ ɲ, digraphs gb kp).
+// Sources: Wikipedia "Kissi language" (consonants, vowels, tones) and French Wikipedia "Kissi (langue)" (the Liberian alphabet, after Childs 1995).
+// b d are the implosives [ɓ ɗ], c is [t͡ʃ], y [j]; mb nd ŋg nasal + voiced stop; doubled vowels are long. The value of j, [d͡ʒ], is known from [ɲɟ] only.
+// Tones are read where they are written (acute ˥, grave ˩, circumflex ˥˩, hacek ˩˥) and left out where they are not: everyday spelling omits them.
+// w as [v] before front vowels is optional in the source and not written. No stress is described.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Southern Kissi, Sierra Leone", with tones, spelled here with the letters
+// above. 300 and more and 3000 and more follow the pattern of 200 and 2000 with the counting form of the unit, which no source confirms.
+name = Southern Kisi
+alias = kissi-south kisi-south
+script = Latn
+thousands = ,
+status = unmeasured
+
+[classes]
+C = p t k ʔ m n ŋ ɲ ɓ b ɗ d ɡ ɡ͡b k͡p t͡ʃ d͡ʒ f v s z h l r w j x
+O = p t k ʔ m n ŋ ɲ ɓ b ɗ d ɡ ɡ͡b k͡p t͡ʃ d͡ʒ f v s z h l r x
+T = ˥˩ ˩˥ ˥ ˩
+
+[map]
+a > a
+aa > aː
+á > a˥
+áa > aː˥
+áá > aː˥
+áà > aː˥˩
+áâ > aː˥˥˩
+aá > aː˥
+à > a˩
+àa > aː˩
+àá > aː˩˥
+àà > aː˩
+àâ > aː˩˥˩
+aà > aː˩
+â > a˥˩
+âa > aː˥˩
+âá > aː˥˩˥
+âà > aː˥˩˩
+ââ > aː˥˩
+aâ > aː˥˩
+ǎ > a˩˥
+ǎa > aː˩˥
+e > e
+ee > eː
+é > e˥
+ée > eː˥
+éé > eː˥
+éè > eː˥˩
+éê > eː˥˥˩
+eé > eː˥
+è > e˩
+èe > eː˩
+èé > eː˩˥
+èè > eː˩
+èê > eː˩˥˩
+eè > eː˩
+ê > e˥˩
+êe > eː˥˩
+êé > eː˥˩˥
+êè > eː˥˩˩
+êê > eː˥˩
+eê > eː˥˩
+ě > e˩˥
+ěe > eː˩˥
+ɛ > ɛ
+ɛɛ > ɛː
+ɛ́ > ɛ˥
+ɛ́ɛ > ɛː˥
+ɛ́ɛ́ > ɛː˥
+ɛ́ɛ̀ > ɛː˥˩
+ɛ́ɛ̂ > ɛː˥˥˩
+ɛɛ́ > ɛː˥
+ɛ̀ > ɛ˩
+ɛ̀ɛ > ɛː˩
+ɛ̀ɛ́ > ɛː˩˥
+ɛ̀ɛ̀ > ɛː˩
+ɛ̀ɛ̂ > ɛː˩˥˩
+ɛɛ̀ > ɛː˩
+ɛ̂ > ɛ˥˩
+ɛ̂ɛ > ɛː˥˩
+ɛ̂ɛ́ > ɛː˥˩˥
+ɛ̂ɛ̀ > ɛː˥˩˩
+ɛ̂ɛ̂ > ɛː˥˩
+ɛɛ̂ > ɛː˥˩
+ɛ̌ > ɛ˩˥
+ɛ̌ɛ > ɛː˩˥
+i > i
+ii > iː
+í > i˥
+íi > iː˥
+íí > iː˥
+íì > iː˥˩
+íî > iː˥˥˩
+ií > iː˥
+ì > i˩
+ìi > iː˩
+ìí > iː˩˥
+ìì > iː˩
+ìî > iː˩˥˩
+iì > iː˩
+î > i˥˩
+îi > iː˥˩
+îí > iː˥˩˥
+îì > iː˥˩˩
+îî > iː˥˩
+iî > iː˥˩
+ǐ > i˩˥
+ǐi > iː˩˥
+o > o
+oo > oː
+ó > o˥
+óo > oː˥
+óó > oː˥
+óò > oː˥˩
+óô > oː˥˥˩
+oó > oː˥
+ò > o˩
+òo > oː˩
+òó > oː˩˥
+òò > oː˩
+òô > oː˩˥˩
+oò > oː˩
+ô > o˥˩
+ôo > oː˥˩
+ôó > oː˥˩˥
+ôò > oː˥˩˩
+ôô > oː˥˩
+oô > oː˥˩
+ǒ > o˩˥
+ǒo > oː˩˥
+ɔ > ɔ
+ɔɔ > ɔː
+ɔ́ > ɔ˥
+ɔ́ɔ > ɔː˥
+ɔ́ɔ́ > ɔː˥
+ɔ́ɔ̀ > ɔː˥˩
+ɔ́ɔ̂ > ɔː˥˥˩
+ɔɔ́ > ɔː˥
+ɔ̀ > ɔ˩
+ɔ̀ɔ > ɔː˩
+ɔ̀ɔ́ > ɔː˩˥
+ɔ̀ɔ̀ > ɔː˩
+ɔ̀ɔ̂ > ɔː˩˥˩
+ɔɔ̀ > ɔː˩
+ɔ̂ > ɔ˥˩
+ɔ̂ɔ > ɔː˥˩
+ɔ̂ɔ́ > ɔː˥˩˥
+ɔ̂ɔ̀ > ɔː˥˩˩
+ɔ̂ɔ̂ > ɔː˥˩
+ɔɔ̂ > ɔː˥˩
+ɔ̌ > ɔ˩˥
+ɔ̌ɔ > ɔː˩˥
+u > u
+uu > uː
+ú > u˥
+úu > uː˥
+úú > uː˥
+úù > uː˥˩
+úû > uː˥˥˩
+uú > uː˥
+ù > u˩
+ùu > uː˩
+ùú > uː˩˥
+ùù > uː˩
+ùû > uː˩˥˩
+uù > uː˩
+û > u˥˩
+ûu > uː˥˩
+ûú > uː˥˩˥
+ûù > uː˥˩˩
+ûû > uː˥˩
+uû > uː˥˩
+ǔ > u˩˥
+ǔu > uː˩˥
+b > ɓ
+mb > m b
+c > t͡ʃ
+ch > t͡ʃ
+d > ɗ
+nd > n d
+f > f
+g > ɡ
+gb > ɡ͡b
+h > h
+j > d͡ʒ
+k > k
+kp > k͡p
+l > l
+m > m
+n > n
+ng > ŋ
+ny > ɲ
+ŋ > ŋ
+ŋg > ŋ ɡ
+ɲ > ɲ
+p > p
+q > k
+r > r
+s > s
+t > t
+v > v
+w > w
+x > k s
+y > j
+z > z
+ʼ > ʔ
+- > 0
+
+[stress]
+none
+
+[final]
+// a consonant before j or w begins the next syllable
+{T}{C} > {C:2}{T:1} / _# | _{O}
+
+[num]
+1: pìlɛ̀ɛ́
+2: mùúŋ
+3: ŋgàá
+4: hìɔ́ɔ́lú
+5: ŋùɛ̀ɛ́nú
+6: ŋǒmpûm
+7: ŋǒmɛ́ú
+8: ŋǒmáá
+9: ŋǒmàhìɔ́ɔ́lú
+10: tɔ́[-á->%u>]
+20: bídìíŋ[-á->%u>]
+30: bélé-yáá[-á->%u>]
+40: bélé-<<[-á->%u>]
+100: kɛ̀mɛ̀[ >>]
+200: kɛ̀mɔ̀ɔ̀ lèdìíŋ[ >>]
+300: kɛ̀mɔ̀ɔ̀ <<[ >>]
+1000: wàá[ >>]
+2000: wàáláŋ lèdìíŋ[ >>]
+3000: wàáláŋ <<[ >>]
+%u
+1: pìlɛ̀ɛ́
+2: mùúŋ
+3: yàá
+4: =%main=

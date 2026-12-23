@@ -1,0 +1,237 @@
+// Punu, Yipunu (Gabon, Congo). There is no single standard: the scientific alphabet of the Gabonese languages (ɣ ꞵ ny, accents for tone), the Bible
+// of 1992 (g v for them) and the spelling of Mabik-ma-Kombil 2001 (g v ñ) are read together.
+// Sources: French Wikipedia "Punu (langue)" (the three alphabets and their relation); Wikipedia "Punu language" (phonology, word list).
+// g is ɣ and v is β, but ng is ŋɡ and mv ɱv. A written tone mark is read (˥ acute, ˩ grave, ˩˥ caron, ˥˩ circumflex);
+// Mabik-ma-Kombil's é è (vowel quality) cannot be told from them.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy) in the letters of the Bible and of the word list (bibeji, bine, biranu,
+// bisiamunu), without tones; 300 to 900 and 3000 and up follow 200 and 2000 with the stems of the tens. na joins the parts.
+// No source at hand gives the million: 1,000,000 is read as a thousand thousands.
+name = Punu
+alias = puu-ga yipunu ipunu
+script = Latn
+status = unmeasured
+thousands = .
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[pre]
+[’ʼ‘`] > '
+[ꞵβ] > v
+[ɣγ] > g
+[ə] > e
+ñ > ɲ
+̋ > 1
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+ḿ > m1
+ń > n1
+́ > 1
+ā > a2
+ē > e2
+ī > i2
+ō > o2
+ū > u2
+̄ > 2
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+ǹ > n3
+̀ > 3
+ǎ > a4
+ě > e4
+ǐ > i4
+ǒ > o4
+ǔ > u4
+ň > n4
+̌ > 4
+â > a5
+ê > e5
+î > i5
+ô > o5
+û > u5
+̂ > 5
+// the tones of the two halves of a long vowel are written as one: high + low is falling, low + high rising; a step to or from a mid tone keeps both letters
+a1a2 > aa12
+a2a3 > aa23
+a2a > aa2 / _~[12345]
+aa1 > aa4 / _~2
+a1a1 > aa1
+a1a3 > aa5
+a3a1 > aa4
+a3a3 > aa3
+a2a2 > aa2
+a1a > aa5 / _~[12345]
+a3a > aa3 / _~[12345]
+e1e2 > ee12
+e2e3 > ee23
+e2e > ee2 / _~[12345]
+ee1 > ee4 / _~2
+e1e1 > ee1
+e1e3 > ee5
+e3e1 > ee4
+e3e3 > ee3
+e2e2 > ee2
+e1e > ee5 / _~[12345]
+e3e > ee3 / _~[12345]
+i1i2 > ii12
+i2i3 > ii23
+i2i > ii2 / _~[12345]
+ii1 > ii4 / _~2
+i1i1 > ii1
+i1i3 > ii5
+i3i1 > ii4
+i3i3 > ii3
+i2i2 > ii2
+i1i > ii5 / _~[12345]
+i3i > ii3 / _~[12345]
+o1o2 > oo12
+o2o3 > oo23
+o2o > oo2 / _~[12345]
+oo1 > oo4 / _~2
+o1o1 > oo1
+o1o3 > oo5
+o3o1 > oo4
+o3o3 > oo3
+o2o2 > oo2
+o1o > oo5 / _~[12345]
+o3o > oo3 / _~[12345]
+u1u2 > uu12
+u2u3 > uu23
+u2u > uu2 / _~[12345]
+uu1 > uu4 / _~2
+u1u1 > uu1
+u1u3 > uu5
+u3u1 > uu4
+u3u3 > uu3
+u2u2 > uu2
+u1u > uu5 / _~[12345]
+u3u > uu3 / _~[12345]
+
+[map]
+1 > ˥
+2 > ˧
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+a > a
+aa > aː
+e > e
+ee > eː
+i > i
+ii > iː
+o > o
+oo > oː
+u > u
+uu > uː
+b > b
+c > k
+ch > ʃ
+d > d
+f > f
+g > ɣ
+h > h
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+ny > ɲ
+ɲ > ɲ
+ng > ŋɡ
+p > p
+r > r
+s > s
+t > t
+ts > t͡s
+v > β
+w > w
+y > j
+mb > mb
+mp > mp
+nd > nd
+nt > nt
+nk > ŋk
+nz > nz
+mf > ɱf
+mv > ɱv
+ŋ > ŋ
+q > k
+x > ks
+z > z
+n > ŋ / _[12345]?q
+' > 0
+
+[stress]
+none
+
+[num]
+%spellout
+1: imosi
+2: bibeji
+3: birieru
+4: bine
+5: biranu
+6: bisiamunu
+7: isambwali
+8: inane
+9: ifu
+10: digumi[ na >>]
+20: magumi <%ma<[ na >>]
+70: isambwali yi magumi[ na >>]
+80: inane yi magumi[ na >>]
+90: ifu yi magumi[ na >>]
+100: kame[ na >>]
+200: kame <%s<[ na >>]
+1000: tosini[ na >>]
+2000: tosini <%s<[ na >>]
+%ma
+2: mabeji
+3: marieru
+4: mane
+5: maranu
+6: masiamunu
+%s
+2: beji
+3: rieru
+4: ne
+5: ranu
+6: siamunu
+7: =%spellout=
+
+[symbols]
+& = na
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

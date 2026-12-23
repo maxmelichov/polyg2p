@@ -1,0 +1,114 @@
+// Araona (La Paz, Bolivia), the practical spelling, partly based on Spanish.
+// Sources: Wikipedia "Araona language" (table letter = IPA after Key et al. 1992); A. J. R. Tallman, "Graded constituency in the Araona (Takana) verb complex" (2024, zenodo.org):
+// letters sh, ch, dy and j, glottal stop, accent; numbers: C. Emkow in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy).
+// sh is ç, ch t͡ʃ, dy d͡ʒ, ts t͡s, kw kʷ, h and j h, y j. ' is the glottal stop; many texts leave a space for it (ni o 'tapir'), which cannot be read back.
+// y: Wikipedia has j, Tallman gives ɲ for this letter; ɲ is otherwise written n (Wikipedia) and is read n here. b and d may have a short m or n before them: not written.
+// The accent is on the second syllable by default (Tallman, after Pitman and Pitman 1976); the shift to the first in some forms is not in the spelling.
+// Numbers: hands and feet, from one to 20; 21 and more digit by digit. Zero is the Spanish cero.
+name = Araona
+alias = aro-bo
+script = Latn
+status = unmeasured
+
+[pre]
+[’ʼ‘`ʔꞌ] > '
+ā > á
+ē > é
+ī > í
+ō > ó
+
+[map]
+a > a
+aa > aː
+e > e
+i > i
+o > o
+u > o
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+b > b
+ch > t͡ʃ
+d > d
+dy > d͡ʒ
+h > h
+j > h
+k > k
+kw > kʷ
+l > l
+m > m
+n > n
+ñ > ɲ
+p > p
+s > s
+sh > ç
+t > t
+ts > t͡s
+w > w
+y > j
+z > z
+' > ʔ
+- > 0
+// letters of Spanish words
+c > k
+c > s / _[ei]
+f > f
+g > ɡ
+q > k
+qu > k / _[ei]
+r > r
+v > b
+x > ks
+
+[stress]
+2
+
+[words]
+// Spanish word
+sero sˈero
+
+[num]
+%card
+0: sero
+1: peaada
+2: betakata
+3: kimisha
+4: mipakata
+5: eme shokwe
+6/5: eme shokwe >> nae
+10: eme detse
+11/10: eme detse >> nae
+15: eme kimsha
+16/15: eme kimshakata >> nae
+20: eme mipakata
+21: =%none=
+
+[letters]
+// the Spanish names of the letters
+a = a
+b = be
+c = se
+d = de
+e = e
+f = efe
+g = xe
+h = at͡ʃe
+i = i
+j = xota
+k = ka
+l = ele
+m = eme
+n = ene
+o = o
+p = pe
+q = ku
+r = ere
+s = ese
+t = te
+u = u
+v = be
+w = doble u
+x = ekis
+y = je
+z = seta

@@ -38,3 +38,9 @@ Known limitation: the thousands multiplier and the added part are both joined wi
 No letter rule changed: the WikiPron development score is 97.7% before and after. On 4,522 Tatoeba sentences (CC BY) the
 output equals espeak-ng's `sw` voice in 97.0% of them once notation is folded; this shows agreement, not correctness.
 Clock times, `-5`, `5–10 kg`, thousands and units (`5 km`, `120 km/h`) are read; so are the abbreviations with a period (`Bw. Dkt. n.k. k.m. s.l.p.`), and a title drops its period before a name.
+
+## 2026-12-23: foreign names and acronyms
+
+The consonant table of Wikipedia "Swahili" has no long consonants and no `ph`: `ck` and a doubled consonant are one consonant (`Auckland` `aˈukland`,
+`Buffalo`; `mm nn` stay, `mmoja`), `ph` is `f`, `y` with no vowel behind it is `i`, `gh` at the end of a word is `ɡ` (`Pittsburgh`). An acronym joined by a
+hyphen is spelled: `US-China`.

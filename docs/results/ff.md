@@ -1,6 +1,7 @@
 # Fula (`ff`)
 
-Rule file `data/rules/ff.rules`: Pulaar, Pular and Fulfulde in the Latin orthography. The spelling is phonemic: hooked letters are `ɓ ɗ ʔʲ`, doubled letters are long.
+Rule file `data/rules/ff.rules`: Pulaar, Pular and Fulfulde in the Latin orthography. The spelling is phonemic: hooked letters are `ɓ ɗ ʔʲ`, doubled letters are long. In names `c` before a
+consonant or at the end is `k` (`Arctic`), and `y` after a consonant is `i` when no vowel follows (`Perry`, `Gypsy`).
 
 ## Accuracy
 
@@ -14,6 +15,7 @@ The rules follow the published letter table; the 997 FLORES-200 development sent
 
 ## Known gaps
 
+* The comma is the decimal sign (Unicode CLDR `ff`), so `7,000` in Nigerian text is read as a decimal.
 * Dialects differ in the values of `c j` ([tʃ dʒ] or [c ɟ]); `tʃ dʒ` are written.
 * Text in Adlam or Arabic script is not covered.
 * Number words follow omniglot.com (`nayi`, `cappanɗe`, `teemedere`) and the CLDR rules, which spell some of them differently.

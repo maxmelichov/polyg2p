@@ -6,7 +6,9 @@
 Notation: Chao letters after the syllable: no mark `˩˧` (high and mid class) or `˧˥` (low class), `່` `˧`, `້` `˥˨` (`˧˩` in the
 high class), stopped long `˧˩` / `˥˨`, stopped short `˧˥` / `˧`. ວ is `ʋ` before the vowel, ຍ `ɲ`, ຢ `j`, ຣ `l`.
 
-Text: Lao digits, numbers, units, months and symbols after CLDR, `ໆ`, clock times, `₭`. Latin words go to the English engine.
+Text: Lao digits, numbers, units, months and symbols after CLDR, `ໆ`, clock times, `₭`. Latin words go to the English engine, unit symbols after a number (`5 km`)
+are the unit names of CLDR. A thousands sign may be the point (CLDR) or the comma (glibc `lo_LA`): `7.000` and `7,000`; `3,14` is a decimal. The words on both
+sides of a hyphen are read.
 
 ## Data and licences
 

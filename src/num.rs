@@ -100,8 +100,8 @@ fn digitwise_fraction(lang: Lang) -> bool {
 /// en uses `,` for thousands and `.` for decimals; es/it/de the reverse. A single
 /// separator followed by exactly three digits is read as a thousands separator.
 fn parse(s: &str, lang: Lang) -> Option<(u128, Option<String>)> {
-    // Kinyarwanda text groups thousands with either sign: 24.000, 9,000
-    let rw_comma = lang == Lang::Rw && s.split(',').skip(1).all(|g| g.len() == 3) && s.contains(',') && !s.contains('.') && !s.starts_with('0');
+    // Kinyarwanda, Lao and Khmer text groups thousands with either sign: 24.000, 9,000
+    let rw_comma = matches!(lang, Lang::Rw | Lang::Lo | Lang::Km) && s.split(',').skip(1).all(|g| g.len() == 3) && s.contains(',') && !s.contains('.') && !s.starts_with('0');
     let (thou, dec) = if comma_thousands(lang) || rw_comma { (',', '.') } else { ('.', ',') };
     let mut int_part = String::new();
     let mut frac: Option<String> = None;

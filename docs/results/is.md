@@ -42,5 +42,12 @@ format was inspected, before the split was made; no rule was written from them.
 * Compounds whose members are not in the lists: the aspiration (`ullarpeysa`), the length and `f` / `v` go wrong.
 * Loans: `g` as `k` between vowels (`sígaretta`), aspirated stops inside a word (`Nepal`, `pólitík`), `ll` as `l`.
 * `kaffibolli` "cup" [tl] and `bolla` "bun" [l] share forms.
-* Years are read as plain numbers (1984: *þúsund níu hundruð*, not *nítján hundruð*).
 * Regional variants (northern aspiration, *hv* as `xʷ`) are not modelled.
+
+## 2026-12-23
+
+* 1100 to 1999 count the hundreds: 1995 *nítján hundruð níutíu og fimm*, before *þúsund níu hundruð ...* (Unicode CLDR, `%spellout-numbering-year`). A count
+  such as 1500 gets the same words.
+* *ð* stays between *r* and *l*: *verðlaun* `vɛrðløyːn`, *harðlega* (was `vɛrtløyːn`); it is lost only in *rðn* (*harðna*).
+* *-frjáls* starts a member of a compound: *tollfrjáls* with `f`, not `v`.
+* *o.fl.* is *og fleira* (Icelandic Wikipedia "Skammstöfun").

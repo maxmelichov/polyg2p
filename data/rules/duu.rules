@@ -1,0 +1,67 @@
+// Drung (Trung, Dulong; Gongshan, Yunnan), in the orthography of the Trung dictionary, which goes back to R. Morse's Rawang letters and the alphabet
+// of 1983: v is schwa, eu [ɯ], q the glottal stop, h [x], c [ts], ch [tɕ], sh [ɕ], j [ʑ], ny [ɲ], gy ky [ɟ c].
+// Sources: Trung Dictionary Committee, "Trung (Dulong) Dictionary" (webonary.org, 2016), page "Orthography" (v q h f, apostrophe between syllables, no
+// tone marks, nasals said as stops before a voiceless consonant though written as nasals); the values of the other letters from the pronunciations its
+// entries give. The table of the 1983 alphabet after He (1999), kushim-jiang.github.io "Latin (Part Three)", has the same letters.
+// Tones (55, 53, 31) are not written in this orthography and not marked here; tone figures behind a syllable are dropped. No stress.
+// The UN declaration in "Dulong" uses another spelling, with x v f behind a syllable as tone letters; no source explains it and it is not read here.
+name = Drung
+alias = trung dulong derung duu-latn
+script = Latn
+thousands = ,
+status = indicative  // checked on the pronunciations of the dictionary, which are not in the evaluation folder
+apostrophe = ʼ
+
+[classes]
+V = a e i o u v
+T = p t k ts tɕ s ɕ x f c
+
+[map]
+a > ɑ
+b > b
+c > ts
+ch > tɕ
+d > d
+e > ɛ
+ei > ə i
+eu > ɯ
+f > f
+g > ɡ
+gy > ɟ
+gu > ɡʷ / _[aeiv]
+h > x
+hy > xʲ
+i > i
+j > ʑ
+k > k
+ky > c
+ku > kʷ / _[aeiv]
+l > l
+m > m
+n > n
+ng > ŋ
+ny > ɲ / _{V}
+o > ɔ
+p > p
+q > ʔ
+r > r
+s > s
+sh > ɕ
+t > t
+u > u
+v > ə
+w > w
+y > j
+z > z
+ʼ > ·
+[123456789¹²³⁴⁵] > 0
+
+[post]
+// the nasals become stops before a voiceless consonant of the word
+m > p / _·?{T}
+n > t / _·?{T}
+ŋ > k / _·?{T}
+· > 0
+
+[stress]
+none

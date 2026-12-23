@@ -206,7 +206,6 @@ fn roman(s: &str) -> Option<u32> {
 
 #[derive(Clone, Copy, PartialEq, Debug)]
 enum Kind {
-    Number,
     Time,
     Money,
     Percent,

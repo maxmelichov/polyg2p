@@ -1,0 +1,77 @@
+// West Albay Bikol (Polangui and Balugo, Albay), in the practical orthography of N. Borja.
+// Source: N. Borja, "Diaspora Documentation of West Albay Bikol" (CUNY Graduate Center, 2024), section 3.1 (tables of consonants and vowels with their
+// letters, the changes ts, siy, diy, ai, au) and table 3.3: the letters have their IPA values except y [j], ng [ŋ], j [dʒ] and the acute, a long vowel.
+// The spelling "resembles that of Filipino", so ’ and ʔ are the glottal stop, r is a tap, and the letters c ñ of loans are read as there.
+// ɨ is written ɨ. Not written and not marked: the high vowels lowered at the end of a word in fast speech beyond the o already in the spelling, and the
+// fused vowels of casual speech (kaɨn as [kəɨn] or [kɨːn]). The source puts the prominence on the last syllable only at the level of the phrase, so no
+// stress is written.
+name = West Albay Bikol
+alias = polangui balugo fbl-ph
+script = Latn
+status = unmeasured  // no public word list with transcriptions
+apostrophe = ʼ
+thousands = ,
+
+[classes]
+V = a e i o u ɨ á é í ó ú ɨ́
+C = b c d f g h j k l m n ñ ŋ p q r s t v w x y z ʔ ʼ
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+ɨ > ɨ
+á > aː
+é > eː
+í > iː
+ó > oː
+ú > uː
+ɨ́ > ɨː
+// a before i, u of the same syllable
+ai > e j / _{C}
+ay > e j / _{C}
+au > o w / _{C}
+aw > o w / _{C}
+b > b
+c > k
+c > s / _[eiéí]
+ch > t͡ʃ
+d > d
+diy > d͡ʒ j / _{V}
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+ñ > ɲ
+ŋ > ŋ
+p > p
+q > k
+qu > k / _[eiéí]
+r > ɾ
+rr > ɾ
+s > s
+siy > ʃ j / _{V}
+sh > ʃ
+t > t
+ts > t͡ʃ
+v > v
+w > w
+x > k s
+y > j
+z > z
+ʔ > ʔ
+ʼ > ʔ
+- > 0
+
+[stress]
+none
+
+[words]
+mga maŋa

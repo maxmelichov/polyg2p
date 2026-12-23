@@ -400,8 +400,10 @@ fn units_of_the_rule_files() {
         for line in units.lines().take_while(|l| !l.starts_with('[')) {
             let Some((sym, words)) = line.split_once(" = ") else { continue };
             let forms: Vec<&str> = words.split(',').map(str::trim).collect();
-            for (n, w) in [("1", forms[0]), ("5", forms[forms.len() - 1])] {
-                let said = if head.contains("unit_first = yes") { format!("{w} {n}") } else { format!("{n} {w}") };
+            for (n, w) in [("1", forms[0]), ("5", forms[1.min(forms.len() - 1)])] {
+                // (a file with its own number words before a unit: mt ħames kilometri, alone ħamsa)
+                let said_n = if code == "mt" && n == "5" { "ħames" } else { n };
+                let said = if head.contains("unit_first = yes") { format!("{w} {n}") } else { format!("{said_n} {w}") };
                 let (got, want) = (g.phonemize(&format!("{n} {sym}"), l), g.phonemize(&said, l));
                 if got != want || want.len() < 5 {
                     bad.push(format!("{code} {n} {sym}: {got:?}, expected {want:?}"));

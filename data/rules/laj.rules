@@ -1,0 +1,143 @@
+// Lango (Lëblaŋo; northern Uganda) in the spelling of the schools: c = [t͡ʃ], j = [d͡ʒ] (alveolo-palatal, [tɕ dʑ]), ŋ = [ŋ] (typed ng),
+// ny = [ɲ], r = the tap [ɾ], double letters long.
+// The alphabet writes the two tongue root sets: plain e i o u are the advanced [e i o u], ë ï ö ü the retracted [ɛ ɪ ɔ ʊ]; a is a.
+// Sources: Ministry of Education, Uganda, "P1 Lëblaŋo Teacher's Guide" (2014, Wikimedia Commons: the letter chart with a word for each letter, and
+// 280 pages in this spelling); A. Kaplan, "Vowel harmony in Lango" (2008) and M. Noonan's number words (both with Noonan's vowels); Wikipedia "Lango language
+// (Uganda)" (sounds, long vowels). The chart gives words, not phonetic signs: the values of the dotted letters are read off the 40 words that agree in both
+// (lëb tongue lɛ́b, dëk stew dɛ̀k, öt house ɔ̀t, jö people jɔ̀, lïm visit lɪ̀m, pï for pɪ́, amük shoe amʊ́k; wot son wót, gwok dog gwók, buk book búk).
+// Text without any dots (older print) gets the advanced vowels throughout. Not in the spelling: tone, and the advanced ə beside a.
+// Not written: the spirants [ɸ ɾ̥ s x] that stand beside plain p t c k.
+// Numbers: Noonan gives 1 to 30, the tens (pyèr, with his advanced e: pyer here), 100, 200, 1000, 2000. How parts above 99 are joined is not given, here they just follow each other; no word for a
+// million was found.
+name = Lango
+alias = lango-ug leblango laj-ug
+script = Latn
+status = unmeasured
+thousands = ,
+apostrophe = ʼ always
+
+[classes]
+V = a e i o u ë ï ö ü
+
+[pre]
+[’ʼ‘`ꞌ] > '
+ng' > ŋ
+[áàâ] > a
+[éèê] > e
+[íìî] > i
+[óòô] > o
+[úùû] > u
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+ə > ə
+ɛ > ɛ
+ɔ > ɔ
+ɪ > ɪ
+ʊ > ʊ
+ë > ɛ
+ï > ɪ
+ö > ɔ
+ü > ʊ
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+ëë > ɛː
+ïï > ɪː
+öö > ɔː
+üü > ʊː
+b > b
+bb > bː
+c > t͡ʃ
+cc > tt͡ʃ
+d > d
+dd > dː
+g > ɡ
+gg > ɡː
+j > d͡ʒ
+jj > dd͡ʒ
+k > k
+kk > kː
+l > l
+ll > lː
+m > m
+mm > mː
+n > n
+nn > nː
+n > ŋ / _k
+ng > ŋ
+ngg > ŋɡ
+ŋ > ŋ
+ŋŋ > ŋː
+ny > ɲ
+nyny > ɲː
+p > p
+pp > pː
+r > ɾ
+t > t
+tt > tː
+w > w
+y > j
+// letters of foreign names
+f > f
+h > h
+q > k
+s > s
+v > v
+x > ks
+z > z
+' > 0
+- > 0
+
+[stress]
+none
+
+[num]
+%card
+1: acël
+2: aryö
+3: adek
+4: aŋwën
+5: abic
+6: abicël
+7: abiryö
+8: aboro
+9: aboŋwën
+10: apar[ wie >>]
+20: pyer <<[ wie >>]
+100: mia <<[ >>]
+1000: tutumia <<[ >>]
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

@@ -1,0 +1,122 @@
+// Gurung (Tamu Kyi; Gandaki, Nepal), Devanagari.
+// Sources: W. W. Glover, J. R. Glover, D. B. Gurung, "Gurung-Nepali-English Dictionary" (Pacific Linguistics C-51, 1977), Introduction, 1. Orthography (a transliteration of the
+// Devanagari spelling with the sounds of the Ghachok dialect); https://en.wikipedia.org/wiki/Gurung_language (sounds).
+// ह behind a consonant is the breathiness of the syllable (प्हि), and so is the h of भ द्ध घ ज्झ: both are written here on the vowel (pi̤ bi̤); ह before a vowel at the beginning of a word is h
+// (loan words), between vowels silent; ह्र ह्व at the beginning are breathy too. ऽ keeps the vowel of the letter before it.
+// Breathiness goes with the low tones; the high tone, an apostrophe in the dictionary, is not written in ordinary text and not in the output.
+// Notation: अ and the vowel in a letter ʌ, आ aː (at the end of a word the two do not contrast); च छ ज are t͡s t͡sʰ d͡z, and s and these are t͡ʃ t͡ʃʰ d͡ʒ ʃ before y i e. ख्ल्य is the ɬ
+// of Ghachok, spelled so for its sound. श ष are s in speech. i u have one length. The vowel in the letter is dropped at the end of a word (ह्रोन), not after a group of
+// consonants, as in Nepali.
+// Numbers: W. Glover in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Western Gurung", spelled by the dictionary's rules: 11 to 19 and the thousand are
+// Nepali; the list ends at 2000 (हजार before the number). से between tens and units is in the list; after hundreds and thousands,
+// and 300 to 900 with ब्रा like 200, are by the same pattern.
+name = Gurung
+alias = gurung tamu-kyi
+script = Deva
+thousands = ,
+status = unmeasured
+
+[classes]
+C = क ख ग घ ङ च छ ज झ ञ ट ठ ड ढ ण त थ द ध न प फ ब भ म य र ल ळ व श ष स ह ड़ ढ़
+P = k kʰ ɡ ɡH ŋ t͡s t͡sʰ d͡z d͡zH n ʈ ʈʰ ɖ ɖH n t tʰ d dH n p pʰ b bH m j r l l w s s s H r r
+M = ा ि ी ु ू े ै ो ौ
+S = {M} ृ ॅ ॉ ् ़
+K = k kʰ ɡ ŋ t͡s t͡sʰ d͡z n ʈ ʈʰ ɖ t tʰ d p pʰ b m j r l w s
+O = ʌ a aː i u e o
+N = ʌ̃ ã ãː ĩ ũ ẽ õ
+B = ʌ̤ a̤ a̤ː i̤ ṳ e̤ o̤
+BN = ʌ̤̃ ã̤ ã̤ː ĩ̤ ṳ̃ ẽ̤ õ̤
+Z = t͡s t͡sʰ d͡z s
+Zh = t͡ʃ t͡ʃʰ d͡ʒ ʃ
+
+[text]
+[‌‍] > 0
+
+[pre]
+{M}़ > ़{M}
+
+[map]
+अ > ʌ
+आ > aː
+इ > i
+ई > i
+उ > u
+ऊ > u
+ऋ > ri
+ए > e
+ऐ > ʌi̯
+ओ > o
+औ > ʌu̯
+ा > aː
+ि > i
+ी > i
+ु > u
+ू > u
+ृ > ri
+े > e
+ै > ʌi̯
+ो > o
+ौ > ʌu̯
+् > 0
+़ > 0
+ः > ː
+ऽ > Y
+ँ > X
+ं > X
+ं > ŋ / _[कखगघङ]
+ं > n / _[चछजझतथदधनटठडढण]
+ं > m / _[पफबभम]
+ख्ल्य > ɬj
+ख्ल्य > ɬjA / _~{S}
+{C} > {P}
+{C} > {P}A / _~{S}
+
+[post]
+A > 0 / ({O}|A|X|ː){K}H?_#
+A > ʌ
+Y > 0
+{Z} > {Zh} / _H?[jie]
+// a word that begins with h
+H > h / #_{O}
+H > 0 / {O}_{O}
+// breathiness moves over r l w j to the vowel
+{O} > {B} / H[rlwj]*_
+H > 0
+{B}X > {BN}
+{O}X > {N}
+X > 0
+
+[num]
+%main
+1: घ्रिँ
+2: ङ्हिँ
+3: सोँ
+4: प्ल्हिँ
+5: ङ्हँ
+6: ट्हु
+7: ङिँ
+8: प्र्हेँ
+9: कुँ
+10: च्युँ
+11: एघारऽ
+12: बारऽ
+13: तेरऽ
+14: चौदऽ
+15: पन्द्र
+16: सोरऽ
+17: सथरऽ
+18: अठारऽ
+19: उन्नाइस
+20: ङ्हिस्यु[ से >>]
+30: सोँज्युँ[ से >>]
+40: प्ल्हिज्युँ[ से >>]
+50: ङ्हज्युँ[ से >>]
+60: ट्हुज्युँ[ से >>]
+70: ङिँज्यु[ से >>]
+80: प्रेँज्यु[ से >>]
+90: कुँज्युँ[ से >>]
+100: प्र्हाँ[ से >>]
+200: ङ्हिब्रा[ से >>]
+300: <<ब्रा[ से >>]
+1000: हजार[ से >>]
+2000/1000: हजार <<[ से >>]

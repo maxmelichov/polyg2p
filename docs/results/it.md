@@ -41,3 +41,10 @@ en.wiktionary lists trovati first as the imperative "find yourself" (ˈtrɔvati)
 the first entry. An entry glossed as a second-person singular imperative, alone or with a clitic, now decides only when the word has
 no other reading (trovati, lasciati, preparati, abituati, stivali, servili). Word table: averla (the verb, not the bird), messe,
 ponga, pongo, gregge, greggi, amatori, avevate, desidero.
+
+## Verb endings, elided articles (2026-12-23)
+
+The third person plural in *-sero* (rimˈasero, distrˈussero) and of *-izzare* (organˈizzano), and *estero -a -i -e*, are stressed on the
+third syllable from the end (Wikipedia "Italian conjugation": *dissero*, *che amassero* aˈmassero; en.wiktionary *èstero*). `l'80%`,
+`dell'11` and `dell'FBI` keep the elided article and join it to the number or the first letter name (`lotːˈanta`, `dellˌɛffebˌiˈi`); in capitals
+only before a consonant, *UE* and *IA* (`L'FBI`, `L'UE`), since `L'ALTRO`, `D'UN` are words.

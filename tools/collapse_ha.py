@@ -16,6 +16,8 @@ def collapse(s):
     # drop every combining mark (tone, creak, tilde, syllabic ...) but keep r + tilde as r
     s = "".join(ch for ch in s if not unicodedata.combining(ch))
     s = unicodedata.normalize("NFC", s)
+    # the gold writes the palatalised velars ky gy ƙy as c ɟ cʼ; they are not the affricates tʃ dʒ
+    s = s.replace("c", "kʲ").replace("ɟ", "ɡʲ")
     for a, b in [("ddʒ", "dʒ"), ("ttʃ", "tʃ"), ("tts", "ts")]:
         s = s.replace(a, b)
     for a, b in PAIRS:

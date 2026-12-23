@@ -1,0 +1,270 @@
+// Akoose, Bakossi (South West Cameroon), the orthography of Hedinger's dictionary (ch, ʼ, accents for tone).
+// Sources: Wikipedia "Manenguba languages" (Akoose: sounds, letters, tones, after R. Hedinger 2016); French Wikipedia "Akoose" (alphabet).
+// b is ɓ except before i u w, also after m; ch is t͡ʃ (in texts of the 1980s written j, which is read d͡ʒ here); nz is one of the old nj.
+// A high tone has the acute, a low one no mark; written marks are read (˥ acute, ˧ macron = lowered high, ˩˥ caron, ˥˩ circumflex).
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Akoose"; 300 to 900 and 3000 and up follow 200 and 2000. ne joins.
+// No source at hand gives the million: 1,000,000 is read as a thousand thousands.
+name = Akoose
+alias = bss-cm bakossi akɔɔse
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+V = a e ɛ ə i o ɔ u
+C = b c d f g h j k l m n p q r s t v w x y z ŋ
+
+[pre]
+[ε] > ɛ
+[ͻᴐ] > ɔ
+[ǝ] > ə
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+ḿ > m1
+ń > n1
+́ > 1
+ā > a2
+ē > e2
+ī > i2
+ō > o2
+ū > u2
+̄ > 2
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+ǹ > n3
+̀ > 3
+ǎ > a4
+ě > e4
+ǐ > i4
+ǒ > o4
+ǔ > u4
+ň > n4
+̌ > 4
+â > a5
+ê > e5
+î > i5
+ô > o5
+û > u5
+̂ > 5
+// the tones of the two halves of a long vowel are written as one: high + low is falling, low + high rising; a step to or from a mid tone keeps both letters
+a1a2 > aa12
+a2a3 > aa23
+a2a > aa2 / _~[12345]
+aa1 > aa4 / _~2
+a1a1 > aa1
+a1a3 > aa5
+a3a1 > aa4
+a3a3 > aa3
+a2a2 > aa2
+a1a > aa5 / _~[12345]
+a3a > aa3 / _~[12345]
+e1e2 > ee12
+e2e3 > ee23
+e2e > ee2 / _~[12345]
+ee1 > ee4 / _~2
+e1e1 > ee1
+e1e3 > ee5
+e3e1 > ee4
+e3e3 > ee3
+e2e2 > ee2
+e1e > ee5 / _~[12345]
+e3e > ee3 / _~[12345]
+ɛ1ɛ2 > ɛɛ12
+ɛ2ɛ3 > ɛɛ23
+ɛ2ɛ > ɛɛ2 / _~[12345]
+ɛɛ1 > ɛɛ4 / _~2
+ɛ1ɛ1 > ɛɛ1
+ɛ1ɛ3 > ɛɛ5
+ɛ3ɛ1 > ɛɛ4
+ɛ3ɛ3 > ɛɛ3
+ɛ2ɛ2 > ɛɛ2
+ɛ1ɛ > ɛɛ5 / _~[12345]
+ɛ3ɛ > ɛɛ3 / _~[12345]
+ə1ə2 > əə12
+ə2ə3 > əə23
+ə2ə > əə2 / _~[12345]
+əə1 > əə4 / _~2
+ə1ə1 > əə1
+ə1ə3 > əə5
+ə3ə1 > əə4
+ə3ə3 > əə3
+ə2ə2 > əə2
+ə1ə > əə5 / _~[12345]
+ə3ə > əə3 / _~[12345]
+i1i2 > ii12
+i2i3 > ii23
+i2i > ii2 / _~[12345]
+ii1 > ii4 / _~2
+i1i1 > ii1
+i1i3 > ii5
+i3i1 > ii4
+i3i3 > ii3
+i2i2 > ii2
+i1i > ii5 / _~[12345]
+i3i > ii3 / _~[12345]
+o1o2 > oo12
+o2o3 > oo23
+o2o > oo2 / _~[12345]
+oo1 > oo4 / _~2
+o1o1 > oo1
+o1o3 > oo5
+o3o1 > oo4
+o3o3 > oo3
+o2o2 > oo2
+o1o > oo5 / _~[12345]
+o3o > oo3 / _~[12345]
+ɔ1ɔ2 > ɔɔ12
+ɔ2ɔ3 > ɔɔ23
+ɔ2ɔ > ɔɔ2 / _~[12345]
+ɔɔ1 > ɔɔ4 / _~2
+ɔ1ɔ1 > ɔɔ1
+ɔ1ɔ3 > ɔɔ5
+ɔ3ɔ1 > ɔɔ4
+ɔ3ɔ3 > ɔɔ3
+ɔ2ɔ2 > ɔɔ2
+ɔ1ɔ > ɔɔ5 / _~[12345]
+ɔ3ɔ > ɔɔ3 / _~[12345]
+u1u2 > uu12
+u2u3 > uu23
+u2u > uu2 / _~[12345]
+uu1 > uu4 / _~2
+u1u1 > uu1
+u1u3 > uu5
+u3u1 > uu4
+u3u3 > uu3
+u2u2 > uu2
+u1u > uu5 / _~[12345]
+u3u > uu3 / _~[12345]
+
+[map]
+1 > ˥
+2 > ˧
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+a > a
+aa > aː
+e > e
+ee > eː
+ɛ > ɛ
+ɛɛ > ɛː
+ə > ə
+əə > əː
+i > i
+ii > iː
+o > o
+oo > oː
+ɔ > ɔ
+ɔɔ > ɔː
+u > u
+uu > uː
+b > ɓ
+c > t͡ʃ
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+ny > ɲ
+ŋ > ŋ
+p > p
+r > r
+s > s
+t > t
+v > v
+w > w
+y > j
+z > z
+q > k
+x > ks
+nd > nd
+ng > ŋɡ
+ŋg > ŋɡ
+nz > nz
+ʼ > ʔ
+b > b / _[iuw]
+nch > ɲt͡ʃ
+n > ŋ / _[12345]?[kq]
+m > ɱ / _[12345]?[fv]
+
+[stress]
+none
+
+[num]
+%spellout
+1: ehɔ́g
+2: éʼbɛ
+3: éʼláán
+4: éʼniin
+5: éʼtáan
+6: ntóób
+7: saámbɛ́
+8: waam
+9: abog
+10: dyôm[ ne >%be>]
+20: móobɛ[ ne >%be>]
+30: mô <%m<[ ne >%be>]
+100: mbwɔ́kɛl[ ne >%be>]
+200: mbwɔ́kɛl <%e<[ ne >%be>]
+1000: ekə́lé[ ne >%be>]
+2000: eʼkə́lé <<[ ne >%be>]
+%be
+1: nhɔ́g
+2: bébɛ
+3: béláán
+4: béniin
+5: bétáan
+6: =%spellout=
+%m
+3: méláán
+4: méniin
+5: métáan
+6: mé =%spellout=
+%e
+2: ébɛ
+3: éláán
+4: éniin
+5: étáan
+6: =%spellout=
+
+[symbols]
+& = ne
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

@@ -60,3 +60,8 @@ scoring; test was scored once. The ending table was learned without the test sen
 |---|---|---|---|---|---|
 | spelled-out numerals | dev | 663 | 64.9 % | **88.7 %** | 39.7 % |
 | spelled-out numerals | test | 177 | 70.1 % | **89.8 %** | 37.9 % |
+
+## Changes of 2026-12-23
+
+- An `f` voiced before an obstruent is `v`, not the glide of a written v: `Afganistan` ˈavɡanistan (Wiktionary avɡaɲistan).
+- `70-tych`, `1970-tych rokov` are `sedemdesiatych`; `Jozef II.` is an ordinal. `20-ročný`, `11ročná` are one word, `5minút` two.

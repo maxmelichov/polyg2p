@@ -434,6 +434,10 @@ fn segments(c: &[char]) -> Vec<Seg> {
 
 fn assimilate(segs: &mut Vec<Seg>) {
     let n = segs.len();
+    // Afganistan: f before a voiced obstruent is v, never the glide of a written v
+    for g in segs.iter_mut().filter(|g| g.ph == "f") {
+        g.joint = true;
+    }
     // regressive voicing, right to left; word-final obstruents devoice
     for i in (0..n).rev() {
         if segs[i].k != K::Obs {

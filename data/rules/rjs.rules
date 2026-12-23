@@ -1,0 +1,127 @@
+// Rajbanshi of Nepal (Jhapa and Morang), Devanagari, in the spelling agreed at the writers' workshops of 2005 and 2006.
+// Source: C. P. Wilde, "A Sketch of the Phonology and Grammar of Rājbanshi" (University of Helsinki, 2008, open access): table 4 (the letter of every
+// consonant), table 1 (आ is æ, अ ʌ), the spelling conventions (one short इ, vowel letters side by side for diphthongs, a dot below for aspirated म ऩ ङ ल ऱ),
+// 2.3.1 (ड ढ between vowels and at the end are the flap), 2.3.3 (n before retroflex letters), 2.5 (nasal vowels, stress "preliminary": first syllable).
+// From them: the inherent vowel is dropped at the end of a word (सरक sʌrʌk, 88 of the 93 example words that end in a letter without a sign; कल kʌlʌ
+// "banana", मट mʌtʌ, घन keep it and are not told apart by the spelling) and between VC and CV (गटलाए ɡʌʈlæe). A final ड is read as the noun classifier -ड
+// -ɖʌ, which keeps its vowel after every stem (बेटाड "the son", बाघड, जेइड; also before the ending -के); the few words in a bare final ड (गिड) get one too.
+// Numbers are not read: there is a list for Nepal up to 30, with the tens (E. Chan, "Numeral Systems of the World's Languages"), none from 31 to 99; the full
+// list of the South Asian Numeral Database is of an Indian dialect.
+name = Rajbanshi
+alias = rajbansi tajpuria rajbanshi-np rjs-np
+script = Deva
+status = unmeasured  // no public word list with transcriptions
+thousands = ,
+
+[classes]
+C = क ख ग घ ङ च छ ज झ ञ ट ठ ड ढ ण त थ द ध न प फ ब भ म य र ल ळ व श ष स ह ऩ ऱ म़ ल़ ङ़ क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़
+P = k kʰ ɡ ɡʱ ŋ t͡s t͡sʰ d͡z d͡zʱ n ʈ ʈʰ ɖ ɖʱ n t tʰ d dʱ n p pʰ b bʱ m j r l l w s s s h nʱ rʱ mʱ lʱ ŋʱ k kʰ ɡ d͡z ɽ ɽʱ pʰ j
+// vowel signs, then all signs that take the place of the inherent vowel
+M = ा ि ी ु ू े ै ो ौ
+S = ा ि ी ु ू ृ ॄ े ै ो ौ ॅ ॉ ॆ ॊ ॏ ॖ ॗ ऺ ऻ ् ़
+O = ʌ æ i u e o ɔ i̯ u̯ ɪ̯ ʊ̯
+N = ʌ̃ æ̃ ĩ ũ ẽ õ ɔ̃ ĩ̯ ũ̯ ɪ̯̃ ʊ̯̃
+V = {O} {N}
+K = k kʰ ɡ ɡʱ ŋ t͡s t͡sʰ d͡z d͡zʱ n ʈ ʈʰ ɖ ɖʱ t tʰ d dʱ p pʰ b bʱ m j r l w s h nʱ rʱ mʱ lʱ ŋʱ ɽ ɽʱ ɾʱ ɳ
+// second consonants of the clusters that end a word
+E = k kʰ ɡ ɡʱ t͡s t͡sʰ d͡z d͡zʱ ʈ ʈʰ ɖ ɖʱ t tʰ d dʱ p pʰ b bʱ s
+H = kʰ ɡʱ t͡sʰ d͡zʱ ʈʰ ɖʱ tʰ dʱ pʰ bʱ
+U = k ɡ t͡s d͡z ʈ ɖ t d p b
+
+[text]
+// joiners; a colon typed for visarga
+[‌‍] > 0
+: > ः / {letter}_{letter}
+
+[pre]
+// a nukta typed after the vowel sign
+{M}़ > ़{M}
+ॐ > ओम
+
+[map]
+अ > ʌ
+आ > æ
+इ > i
+ई > i
+उ > u
+ऊ > u
+ऋ > ri
+ए > e
+ऐ > ʌ i̯
+ओ > o
+औ > ʌ u̯
+ऍ > æ
+ऑ > ɔ
+ऎ > e
+ऒ > o
+ॲ > æ
+// a second vowel letter that glides
+इ > i̯ / {C}_ | [अआाोे]_
+उ > u̯ / {C}_ | [अआाोे]_
+इ > i / {C}_[ँं]
+उ > u / {C}_[ँं]
+ा > æ
+ि > i
+ी > i
+ु > u
+ू > u
+ृ > ri
+ॄ > ri
+े > e
+ै > ʌ i̯
+ो > o
+ौ > ʌ u̯
+ॅ > æ
+ॉ > ɔ
+ॆ > e
+ॊ > o
+् > 0
+ऽ > 0
+ः > h
+ँ > X
+// anusvara: the nasal of the next stop, else a nasal vowel
+ं > X
+ं > ŋ / _[कखगघङ]
+ं > n / _[चछजझतथदधन]
+ं > ɳ / _[टठडढण]
+ं > m / _[पफबभम]
+ञ > n / _्[चछजझ]
+क्ष > k s
+क्ष > k s ʌ / _~{S}
+ज्ञ > ɡ j
+ज्ञ > ɡ j ʌ / _~{S}
+// the classifier -ड keeps its vowel (Y holds it): the flap after a vowel, the stop after a glide or a consonant
+ड > ɖ ʌ Y / [इउ]_(#|के#)
+ड > ɽ ʌ Y / [अआएओािीुूेो]_(#|के#)
+ड > ɖ ʌ Y / ({C}|[ँं])_(#|के#)
+// elsewhere the flap between vowels
+ड > ɽ ʌ / [अआइउएओािीुूेो]_~{S}
+ढ > ɽʱ ʌ / [अआइउएओािीुूेो]_~{S}
+ड > ɽ / [अआइउएओािीुूेो]_{M}
+ढ > ɽʱ / [अआइउएओािीुूेो]_{M}
+{C} > {P}
+{C} > {P} ʌ / _~{S}
+
+[post]
+{O}X > {N}
+X > 0
+{H}{H} > {U}{H}
+t͡st͡sʰ > tt͡sʰ
+t͡st͡s > tt͡s
+d͡zd͡z > dd͡z
+d͡zd͡zʱ > dd͡zʱ
+// the inherent vowel: dropped at the end after one consonant, and after a cluster a syllable can end with (not before y, r, v
+// and nasals)
+ʌ > 0 / {V}{K}_#
+ʌ > 0 / {V}[nmŋɳrlsʃkptʈdbɡ]{E}_# | {V}(nn|mm|ll)_#
+// ... and inside the word between VC and CV, from the right
+ʌ << 0 / {V}{K}_{K}{V}
+Y > 0
+
+[stress]
+initial
+mono = no
+
+[symbols]
+// the Nepali word, Unicode CLDR
+% = प्रतिशत

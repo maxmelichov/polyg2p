@@ -1,6 +1,6 @@
 # polyg2p
 
-Grapheme-to-phoneme conversion for TTS in more than 700 languages, written in Rust.
+Grapheme-to-phoneme conversion for TTS in more than 900 languages and scripts, written in Rust.
 It writes espeak-ng's IPA notation, so models trained on espeak phonemes can switch without retraining.
 On the Wiktionary word lists used while its rules were written, it scores higher than espeak-ng in 58 of the 59 built-in languages with a
 comparable score and the same in Esperanto ([table and limits](#word-accuracy)); on single Persian words espeak-ng is ahead. On one core it is 1.2 to 5.6 times faster in 14 of the 18 languages timed. Apache-2.0, with no espeak code or data.
@@ -21,7 +21,7 @@ g2p("Всё хорошо, дверь закрыта.", "ru")
 
 - **Accurate.** Italian goes from 87.1% to 98.7% of frequent words against espeak-ng, Greek from 81.0% to 99.3%,
   Russian from 62.4% to 99.0%, Vietnamese from 74.5% to 99.9%. Every score has a page that says how it was measured.
-- **Broad.** More than 700 languages, with a status for each: measured, indicative or unmeasured.
+- **Broad.** More than 900 languages and scripts, with a status for each: measured, indicative or unmeasured.
 - **Context-aware.** Homographs are read from the sentence: *read*, *record*,
   *live*, Russian замо́к / за́мок and все / всё.
   Sandhi, elision and liaison apply across words.
@@ -99,13 +99,13 @@ let ipa = g2p.phonemize("Die Bundesregierung hat entschieden.", polyg2p::Lang::D
 
 ## Languages
 
-polyg2p reads more than 700 languages in three groups.
+polyg2p reads more than 900 languages and scripts in three groups.
 
 **Built in.** 75 languages have their own Rust module. The table scores 65 of them.
 
-**Rule files.** 715 more languages and scripts are plain-text files in `data/rules/` that anyone can read and correct
-([format](docs/rule-files.md)). [docs/languages.md](docs/languages.md) lists every one with its score: 188 are measured on at
-least 50 test words, 220 have only a small or mixed reference, and 307 have none, so nobody has checked them.
+**Rule files.** 889 more languages and scripts are plain-text files in `data/rules/` that anyone can read and correct
+([format](docs/rule-files.md)). [docs/languages.md](docs/languages.md) lists every one with its score: 187 are measured on at
+least 50 test words, 232 have only a small or mixed reference, and 470 have none, so nobody has checked them.
 
 **Without a comparable word score.** These are scored in other ways on their own pages: [Japanese](docs/results/ja.md) `ja`,
 [Thai](docs/results/th.md) `th`, [Lao](docs/results/lo.md) `lo`, [Burmese](docs/results/my.md) `my`, [Khmer](docs/results/km.md) `km`,
@@ -167,7 +167,7 @@ Percent of words read exactly like a Wiktionary pronunciation ([WikiPron](https:
 | [Finnish](docs/results/fi.md) | `fi` | 99.5% | 99.5% | **99.3%** | 99.2% | 168,814 |  |
 | [Hungarian](docs/results/hu.md) | `hu` | **99.8%** | 95.2% | **98.8%** | 91.3% | 64,286 |  |
 | [Turkish](docs/results/tr.md) | `tr` | 99.7% | 99.7% | **98.8%** | 98.7% | 11,582 |  |
-| [Azerbaijani](docs/results/az.md) | `az` |  |  | **94.0%** | 88.7% | 4,034 |  |
+| [Azerbaijani](docs/results/az.md) | `az` |  |  | **94.4%** | 88.7% | 4,034 |  |
 | [Kazakh](docs/results/kk.md) | `kk` |  |  | **55.4%** | 53.1% | 1,736 |  |
 | [Uzbek](docs/results/uz.md) | `uz` |  |  | **96.1%** | 39.1% | 330 |  |
 | [Mongolian](docs/results/mn.md) | `mn` |  |  | **93.2%** |  | 3,528 |  |
@@ -183,7 +183,7 @@ Percent of words read exactly like a Wiktionary pronunciation ([WikiPron](https:
 | [Tamil](docs/results/ta.md) | `ta` | **99.4%** | 54.3% | **98.1%** | 45.5% | 10,095 |  |
 | [Telugu](docs/results/te.md) | `te` |  |  | **99.0%** | 79.9% | 5,110 |  |
 | [Kannada](docs/results/kn.md) | `kn` |  |  | **99.4%** | 62.8% | 1,707 |  |
-| [Malayalam](docs/results/ml.md) | `ml` |  |  | **94.6%** | 60.1% | 9,455 |  |
+| [Malayalam](docs/results/ml.md) | `ml` |  |  | **87.4%** | 60.1% | 9,455 |  |
 | [Sinhala](docs/results/si.md) | `si` |  |  | **88.1%** | 82.0% | 378 |  |
 | [Mandarin](docs/results/zh.md) | `zh` | **98.8%** |  | **94.9%** |  | 147,289 | `zh-tw` |
 | [Cantonese](docs/results/yue.md) | `yue` |  |  | **92.4%** | 78.8% | 106,231 |  |
@@ -280,7 +280,7 @@ The flag has no effect on other architectures.
 
 Raw text can go straight in:
 
-- **Numbers** in most languages (144 rule files have no number words yet; [the page of the language](docs/languages.md) says so): cardinals, decimals, thousands separators (also written with spaces, `200 000`), a minus sign before a digit (about 50 languages), percent, and the currency signs `$ € £` with or without a space (`₹` in the Indic languages; `¥` only in some; `R$`, `Rp`; Arabic reads numbers and the percent sign, not yet the currency signs). Nine digits written `600 123 456` are read as a phone number, group by group. A number past a
+- **Numbers** in most languages (209 rule files have no number words yet; [the page of the language](docs/languages.md) says so): cardinals, decimals, thousands separators (also written with spaces, `200 000`), a minus sign before a digit (about 50 languages), percent, and the currency signs `$ € £` with or without a space (`₹` in the Indic languages; `¥` only in some; `R$`, `Rp`; Arabic reads numbers and the percent sign, not yet the currency signs). Nine digits written `600 123 456` are read as a phone number, group by group. A number past a
   language's largest scale word is read digit by digit. Native digits (`५`, `৫`, ...) are converted for the Indic
   languages only. zu, xh, rw, sn and om read 0 to 999,999,999 from hand-written grammar tables; their results pages
   list the uncertain forms.

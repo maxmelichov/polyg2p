@@ -24,3 +24,8 @@ espeak-ng has no voice.
 
 * `e o` stand for three vowels each; one value is written.
 * English names inside a sentence are read with the letters of the language.
+
+## 2026-12-23: foreign names
+
+A doubled consonant is one (`Philippines`, `Massif`), except `ll mm nn rr`, which Sepedi has itself (a syllabic consonant and a plain one); the consonant table of
+Wikipedia "Northern Sotho" has no long consonants. An acronym joined by a hyphen is spelled: `US-China`, `Super-G`.

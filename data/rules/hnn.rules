@@ -1,0 +1,174 @@
+// Hanunoo (Hanunóʼo Mangyan; Mindoro), Latin spelling and the Hanunoo script.
+// Sources: Wikipedia "Hanunoo language" (after Epo 2014: table of letters and sounds, diphthongs) and "Hanunoo script" (values of the signs, pamudpod); E. Chan,
+// "Numeral Systems of the World's Languages" (Numeralbank copy, Maligday, B. Lawaan and K. Titrud; number words).
+// The Latin spelling leaves the glottal stop out: it is added before a first vowel and between vowels, and is missing at the end of a word unless ʼ or ˀ is written. A macron is
+// a long vowel. In the script a sign has the vowel a unless it carries i, u or the pamudpod; texts without the pamudpod leave out the last
+// consonant of a syllable, and it cannot be read. The stress differs from word to word (the lists disagree) and is written only for an acute accent.
+name = Hanunoo
+alias = hanunoʼo hnn-ph
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+thousands = ,
+
+[classes]
+V = a e i o u á é í ó ú ā ē ī ō ū
+C = b c d f g h j k l m n ñ p q r s t v w x y z
+VP = a e i o u aː eː iː oː uː ə
+D = ᜲ ᜳ ᜴
+
+[text]
+᜵ > ,
+᜶ > .
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+ā > aː
+ī > iː
+ū > uː
+ay > a j / _# | _{C}
+aw > a w / _# | _{C}
+iw > i w / _# | _{C}
+uy > u j / _# | _{C}
+ˀ > ʔ
+ɂ > ʔ
+ʔ > ʔ
+b > b
+c > k
+c > s / _[eiéí]
+ch > t͡ʃ
+d > d
+dy > d͡ʒ
+f > p
+g > ɡ
+gu > ɡ / {C}_[eiéí] | #_[eiéí]
+h > h
+j > d͡ʒ
+k > k
+l > l
+ll > l j / {V}_{V}
+m > m
+n > n
+n > ŋ / _k
+ñ > ɲ
+ng > ŋ
+ngg > ŋ ɡ
+p > p
+q > ʔ
+qu > k / _[eiéí]
+r > r
+rr > r
+s > s
+sh > s
+t > t
+ts > t͡ʃ
+v > b
+w > w
+x > k s
+y > j
+z > s
+- > 0
+- > ʔ / {C}_{V}
+ʼ > ʔ
+ᜠ > a
+ᜡ > i
+ᜢ > u
+ᜲ > i
+ᜳ > u
+᜴ > 0
+ᜣ > k a
+ᜣ > k / _{D}
+ᜤ > ɡ a
+ᜤ > ɡ / _{D}
+ᜥ > ŋ a
+ᜥ > ŋ / _{D}
+ᜦ > t a
+ᜦ > t / _{D}
+ᜧ > d a
+ᜧ > d / _{D}
+ᜨ > n a
+ᜨ > n / _{D}
+ᜩ > p a
+ᜩ > p / _{D}
+ᜪ > b a
+ᜪ > b / _{D}
+ᜫ > m a
+ᜫ > m / _{D}
+ᜬ > j a
+ᜬ > j / _{D}
+ᜭ > r a
+ᜭ > r / _{D}
+ᜮ > l a
+ᜮ > l / _{D}
+ᜯ > w a
+ᜯ > w / _{D}
+ᜰ > s a
+ᜰ > s / _{D}
+ᜱ > h a
+ᜱ > h / _{D}
+
+[post]
+0 > ʔ / #_{VP} | {VP}_{VP}
+
+[stress]
+none
+
+[num]
+1: usa
+2: duwa
+3: tulu
+4: upat
+5: lima
+6: unum
+7: pitu
+8: walu
+9: siyam
+10: sampulu[ may >>]
+20: duwapulu[ may >>]
+30: tatlumpulu[ may >>]
+40: upatpulu[ may >>]
+50: limampulu[ may >>]
+60: unumpulu[ may >>]
+70: pitumpulu[ may >>]
+80: walumpulu[ may >>]
+90: siyampulu[ may >>]
+100: sang gatus[ may >>]
+200: << ka gatus[ may >>]
+1000: << ka libu[ may >>]
+
+[letters]
+a = ej
+b = bi
+c = si
+d = di
+e = i
+f = ef
+g = d͡ʒi
+h = ejt͡ʃ
+i = aj
+j = d͡ʒej
+k = kej
+l = el
+m = em
+n = en
+o = ow
+p = pi
+q = kju
+r = ar
+s = es
+t = ti
+u = ju
+v = vi
+w = dabolju
+x = eks
+y = waj
+z = zi

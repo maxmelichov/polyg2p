@@ -1,7 +1,7 @@
 //! Shared reading of the Telugu, Kannada and Malayalam scripts (pulli / virama written, inherent vowel
 //! pronounced). A language file supplies its tables and flags in a [`Cfg`]; this module does the rest:
 //! doubled consonants become one long consonant, `ం` is the homorganic nasal before a stop and `m` at
-//! the end, and (Malayalam only) stops voice between vowels (not in clusters).
+//! the end, and (Malayalam only) stops voice between vowels (not in clusters) and after the nasal of their place.
 
 use crate::indic::{self, U};
 
@@ -13,7 +13,7 @@ pub struct Cfg {
     pub cons: fn(u32) -> &'static str,
     /// Vowel by independent-letter offset or `0x100 + sign offset` (letters and signs both accepted).
     pub vowel: fn(u32) -> &'static str,
-    /// Malayalam: voice the stops between vowels.
+    /// Malayalam: voice the stops between vowels and after the nasal of their place.
     pub voicing: bool,
     /// What a word-final virama (chandrakkala) is read as; empty means silent.
     pub final_virama: &'static str,
@@ -102,10 +102,16 @@ pub fn word(lw: &str, cfg: &Cfg) -> String {
                 if cfg.voicing && is_stop {
                     // the vowel sign ൃ is read as a cluster (r + vowel): a stop before it stays voiceless (ആകൃതി)
                     let before_cluster = i + 2 < n && u[i + 1] == U::Vir && matches!(&u[i + 2], U::C { .. }) || u.get(i + 1) == Some(&U::V(0x143));
-                    // only between vowels: after a nasal or liquid the cluster stays voiceless (അങ്കം ɐŋkɐm, അകമ്പടി)
-                    // ണ്ട is the one voiced nasal cluster (അണ്ടി ɐɳɖi)
-                    let after_retroflex = i >= 2 && u[i - 1] == U::Vir && matches!(u[i - 2], U::C { off: 0x23, .. });
-                    let v = !before_cluster && (ctx == Ctx::Vowel || (after_retroflex && off == 0x1F));
+                    // between vowels (not in a cluster), and always after the nasal of the same place, written with
+                    // its letter or as the anusvara (അങ്കം ɐŋɡɐm, മുമ്പ് mumbɨ, സന്തോഷം n̪d, സമ്പ്രദായം sɐmbɾɐdaːjɐm);
+                    // not in ക്ഷ (ആകാംക്ഷ ŋkʂ), and not after എം, the name of the letter M (എംപി)
+                    let own_nasal = match (i.checked_sub(1).map(|k| &u[k]), i.checked_sub(2).map(|k| &u[k])) {
+                        _ if matches!((u.get(i + 1), u.get(i + 2)), (Some(U::Vir), Some(U::C { off: 0x37, .. }))) => false,
+                        (Some(U::Anu), before) => before != Some(&U::V(0x0E)),
+                        (Some(U::Vir), Some(U::C { off: n, .. })) => matches!((*n, off), (0x19, 0x15) | (0x1E, 0x1A) | (0x23, 0x1F) | (0x28, 0x24) | (0x2E, 0x2A)),
+                        _ => false,
+                    };
+                    let v = own_nasal || (!before_cluster && ctx == Ctx::Vowel);
                     out.push_str(if v { voiced(ph) } else { ph });
                 } else {
                     out.push_str(ph);

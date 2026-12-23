@@ -1,0 +1,147 @@
+// Vunjo (Kilimanjaro, Tanzania), a dialect of Central Kilimanjaro.
+// Source: Wikipedia "Central Kilimanjaro language" (the consonants of the Vunjo dialect with their letters, allophones, doubled vowels).
+// k ng gh l are palatal before i e (c, ɲɟ, ʝ, ʎ) like ky ngy ghy; w is β there; l is dark elsewhere. A nasal before a consonant at the start of a
+// word is a syllable. Not in the spelling: tone.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Vunjo"; 300 to 900 and 3000 and up follow 200 and 2000 with the forms
+// of the tens. na joins the parts.
+// No source at hand gives the million: 1,000,000 is read as a thousand thousands.
+name = Vunjo
+alias = vun-tz kivunjo
+script = Latn
+status = unmeasured
+thousands = ,
+
+[classes]
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[pre]
+[’ʼ‘`] > '
+
+[map]
+a > a
+aa > aː
+e > e
+ee > eː
+i > i
+ii > iː
+o > o
+oo > oː
+u > u
+uu > uː
+b > b
+c > t͡ʃ
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+gh > ɣ
+ghy > ʝ
+h > h
+j > d͡ʒ
+k > k
+ky > c
+l > ɫ
+lr > ɺ
+ly > lʲ
+m > m
+n > n
+ng' > ŋ
+ny > ɲ
+p > p
+pf > p͡f
+q > k
+r > r
+s > s
+sh > ʃ
+t > t
+ts > t͡s
+v > v
+w > w
+x > ks
+y > j
+z > z
+zr > ɹ
+mb > mb
+nd > nd
+ng > ŋɡ
+ngy > ɲɟ
+mv > mb͡v
+nz > nd͡z
+nj > nd͡ʒ
+k > c / _[ie]
+gh > ʝ / _[ie]
+l > ʎ / _[ie]
+w > β / _[ie]
+n > ŋ / _k
+mb > m̩b / #_
+nd > n̩d / #_
+ng > ɲ̩ɟ / #_[ie]
+ng > ŋ̩ɡ / #_
+ng > ɲɟ / _[ie]
+ngy > ɲ̩ɟ / #_
+mv > m̩b͡v / #_
+nz > n̩d͡z / #_
+nj > n̩d͡ʒ / #_
+m > m̩ / #_[bcdfghklmnprstvz]
+n > n̩ / #_[bcdfhlmnprstvz]
+n > ŋ̩ / #_k
+' > 0
+
+[stress]
+none
+
+[num]
+%spellout
+1: kyimwi
+2: shiwi
+3: shiraaru
+4: shina
+5: shitaanu
+6: shirandaru
+7: mfungare
+8: nyanya
+9: kenda
+10: ikumi[ na >>]
+20: makumi <%ga<[ na >>]
+100: igana[ na >>]
+200: magana <%ga<[ na >>]
+1000: kyiku kyimwi[ na >>]
+2000: shiku <<[ na >>]
+%ga
+2: gawi
+3: garaaru
+4: gaani
+5: gataanu
+6: garandaru
+7: =%spellout=
+
+[symbols]
+& = na
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

@@ -1,0 +1,132 @@
+// Lala-Bisa (Icilala, Icibisa; Zambia), the Zambian spelling with c, and the older one with ch and ŵ.
+// Sources: A. C. Madan, "Wisa Handbook" (1906): value of the letters (vowels as in Italian, a sound between w, b and v for which the dialect is called Wisa, Bisa or
+// Visa, ch, ng', the other consonants as in English, g always hard); E. Wendland and C. Grégoire in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Lala-Bisa": c in cimo, ŵ is ʋ, and one word
+// spelled -bili and -ŵili.
+// c is t͡ʃ: Wendland's cimo is Madan's chimo, with ch as in chin.
+// So b is ʋ, and b after m; ŵ is ʋ. Doubled vowels and ī ā are long. No source at hand has a statement on stress; tone is not written.
+// Numbers: Wendland's list of the Lala dialect: 1 to 100, 200 and 1000; mutanda where the list has mutanba beside mutanda; 300 to 900 with the forms of 200.
+// The list has one form for 1000, ikana limo, and none for 2000, 0 or the million. ikana limo has the agreement of ikumi, so 2000 and up are by pattern
+// "amakana abili", like amakumi abili (Bemba has ikana limo, amakana yabili).
+name = Lala-Bisa
+alias = leb-zm icilala icibisa ichilala ichibisa bisa biisa
+script = Latn
+status = unmeasured
+thousands = ,
+
+[pre]
+[’ʼ‘`] > '
+ng' > ŋ
+' > 0
+ŵ > ʋ
+ŵ > ʋ
+ā > aa
+ē > ee
+ī > ii
+ō > oo
+ū > uu
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+b > ʋ
+b > b / m_
+c > t͡ʃ
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+n > ŋ / _[kg]
+ny > ɲ
+ŋ > ŋ
+p > p
+q > k
+r > r
+s > s
+sh > ʃ
+t > t
+v > v
+w > w
+ʋ > ʋ
+x > ks
+y > j
+z > z
+
+[stress]
+none
+
+[num]
+%spellout
+1: cimo
+2: fibili
+3: fitatu
+4: fine
+5: fisano
+6: mutanda
+7: cinelubali
+8: cinekonsekonse
+9: pabula
+10: ikumi
+11: īkumi na >>
+20: amakumi <%ma<[ na >>]
+100: umwanda limo[ na >>]
+200: imyanda <%i<[ na >>]
+1000: ikana limo[ na >>]
+2000/1000: amakana <%ma<[ na >>]
+%ma
+2: abili
+3: atatu
+4: ane
+5: asano
+6: =%spellout=
+%i
+2: ibili
+3: itatu
+4: ine
+5: isano
+6: =%spellout=
+
+[symbols]
+& = na
++ = na
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

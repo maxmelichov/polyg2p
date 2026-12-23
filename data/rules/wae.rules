@@ -1,0 +1,150 @@
+// Walser German: the Titsch of Gressoney (Aosta valley) in the spelling of the Walser Kulturzentrum dictionary (1988, 1998) with the
+// additions of Gaeta, Saracco and Cioffi (2024).
+// Sources: C. Saracco, "Le varietà walser dell'Italia settentrionale: Gressoney e il titsch", Linguistik online 130 (2024), sections 3.1.1 to
+// 3.1.3 (letters, sounds, examples); C. Saracco, "Erstellung und Verwendung eines Grafiksystems für das Gressoneyer Titsch", Linguistik
+// online 137 (2025) (ò, ŝch, dŝch, ssch, cch, sp and st at the start).
+// é is ɪ and ò ʊ, both short; the other vowels are long in the first syllable when it is open; e is eː there and ɛ before two consonants.
+// A doubled consonant is long inside the word only. b d g are p t k at the end.
+// What the spelling does not show: vowel length in one closed syllable (bruch, groch), ch in loans (chappolò t͡ʃ, chänél ʃ). No stress is
+// marked: the sources give no rule. The other Walser spellings (Formazza tiir, Alagna, š č of Valais) are not read, but aa ee ii oo uu are long.
+name = Walser German
+alias = walser titsch greschoneytitsch
+script = Latn
+status = unmeasured
+
+[classes]
+V = a e i o u ä ö ü é è ò ó á í ú à y ə
+C = b c d f g h j k l m n p q r s t v w x z ʃ ʒ χ ŋ
+B = b d ɡ z ʒ
+P = p t k s ʃ
+
+[pre]
+[’'] > 0
+ŝch > ʒ
+ŝch > ʒ
+ssch > ʃʃ
+sch > ʃ
+cch > χχ
+chs > ks
+ch > χ
+ck > kk
+tz > zz
+ß > ss
+ph > f
+ng > ŋ / _# | _{C}
+nk > ŋk
+qu > kw
+// the plural ending -ene has weak vowels
+e > ə / {V}{C}+_ne#
+əne > ənə / _#
+
+[map]
+a > a
+a > aː / #{C}*_{C}{V}
+aa > aː
+á > a
+à > a
+ä > ɛ
+ä > ɛː / #{C}*_{C}{V}
+e > ɛ
+e > e / {V}{C}+_# | {V}{C}+_{C}#
+e > eː / #{C}*_{C}{V}
+ee > eː
+è > ɛ
+é > ɪ
+ə > ə
+i > i
+i > iː / #{C}*_{C}{V} | #{C}*_χ{V}
+ii > iː
+í > i
+o > ɔ
+o > oː / #{C}*_{C}{V}
+oo > oː
+ó > ʊ
+ò > ʊ
+ö > ø
+u > u
+u > uː / #{C}*_{C}{V}
+u > uː / #{C}*_e#
+uu > uː
+ú > u
+ü > y
+y > i
+ée > ɪ e̯
+ei > ɛ i̯
+ie > i e̯
+oa > ʊ a̯
+ou > ɔ u̯
+oi > ɔ i̯
+ue > u e̯
+au > a u̯
+ai > a i̯
+b > b
+bb > bː
+c > k
+d > d
+dd > dː
+dʒ > d͡ʒ
+f > f
+ff > fː
+ff > f / _#
+g > ɡ
+gg > ɡː
+h > h
+h > 0 / {V}_{C} | {V}_#
+j > j
+k > k
+kk > kː
+kk > k / _# | _{C}
+l > l
+ll > lː
+ll > l / _# | _{C}
+m > m
+mm > mː
+mm > m / _# | _{C}
+n > n
+nn > nː
+nn > n / _# | _{C}
+ŋ > ŋ
+ng > ŋ ɡ
+p > p
+pp > pː
+pp > p / _# | _{C}
+pf > p͡f
+ppf > p͡f
+q > k
+r > r
+rr > rː
+rr > r / _# | _{C}
+s > s
+s > z / #_{V} | {V}_{V} | #g_{V}
+ss > sː
+ss > s / _# | _{C}
+sp > ʃ p / #_
+st > ʃ t / #_
+ʃ > ʃ
+ŝ > ʃ
+ʃʃ > ʃː
+ʒ > ʒ
+t > t
+tt > tː
+tt > t / _# | _{C}
+tʃ > t͡ʃ
+v > f
+w > v
+x > k s
+z > t͡s
+zz > t t͡s
+zz > t͡s / _# | _{C} | #_
+// the ch of front and of back vowels, long when written cch
+χ > x
+χ > x / ue_
+χ > ç / (i|í|é|e|ä|ei|ie|ée)_ | #_(i|é|e|ä)
+χχ > xː
+χχ > çː / (i|é|e|ä|ei|ie|ée)_
+
+[post]
+{B} > {P} / _#
+
+[stress]
+none

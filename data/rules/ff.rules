@@ -13,6 +13,7 @@ gold = asjp_ff
 
 [classes]
 V = a e i o u
+K = b d f g j k l m n p q r s t v w x z
 C = b ɓ c d ɗ f g h j k l m n ŋ ɲ p q r s t v w x y ƴ z
 
 [pre]
@@ -38,6 +39,9 @@ b > b
 ɓ > ɓ
 c > t͡ʃ
 ch > t͡ʃ
+// names: no Fula word has c before another consonant or at the end
+c > k / _{K} | _#
+ck > k
 d > d
 ɗ > ɗ
 f > f
@@ -86,6 +90,8 @@ ss > sː
 tt > tː
 ww > wː
 yy > jː
+// names: Gypsy
+y > i / {K}_# | {K}_{K}
 
 [stress]
 none

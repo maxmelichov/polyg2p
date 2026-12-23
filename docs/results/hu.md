@@ -107,6 +107,11 @@ tengeralattjáró, titkosszolgálat*) or does more than we do (*éhség* →
 English words not in the table (*chat, spray, hacker, jackpot, ketchup*);
 and single letters/abbreviations with several readings (*q, mp, tsz, ui*).
 
+## Acronyms (2026-12-23)
+
+`sz` is one letter, *esz* (`MSZP`, `NSZK`: Wiktionary SZDSZ ɛzdeːjɛs, MSZP ɛmɛspeː); `ENSZ` and `KRESZ` are words (Wiktionary ɛns).
+`36-an` takes the ending -an; `XVI. Lajos` is an ordinal.
+
 ## Known gaps
 
 * No lexicon: unpredictable loanword pronunciation beyond the small table;

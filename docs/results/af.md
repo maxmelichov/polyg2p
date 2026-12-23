@@ -56,3 +56,10 @@ otherwise (`ɐ ɛ ə ɔ œ`); `i` is `ə` when closed. Digraphs and trigraphs as
 word and before a consonant (not after `r`). `'n` is `ə`. Stress: first syllable, after the unstressed prefixes
 (`be- ge- ver- her- ont- onge-`), and on the stressed loan suffixes `-eer -ering -iteit -ent -aal -ant -ier` after one
 consonant (not in native compounds such as `moedertaal`, `binnekant`). `cardinal`: `een en twintig`, `honderd en een`, `duisend`.
+
+## 2026-12-23
+
+* Abbreviations are read in full: *bv. ens. asb. bl. etc. mnr. mev. d.w.s. m.a.w. a.g.v. i.p.v. v.C. n.C.* (Afrikaans Wikipedia "Afkorting", which says they are always
+  read so; Wiktionary). Before, the letters were read as a word.
+* Ordinals in digits: *4de* vierde, *1ste* eerste, *21ste* een en twintigste (number list of Wiktionary); before, *de* was read as a word.
+* *sh* of names is `ʃ` at the ends of a word and before a consonant (*Bush, Show, Bishkek*); *huishoudelik* keeps s + h. *NSA-hoof* spells the acronym.

@@ -35,6 +35,10 @@ R = в ф ц щ ъ ь ё
 б > b
 в > v
 г > ɡ
+// borrowed words keep the velars k ɡ before back vowels (Kara 2003, p. 14): в ф ц shows the word is borrowed (for г
+// only at its start, вагон, фагот: later it may stand before the dative -га, Москвага, улицага, which keeps ʁ), and so does a
+// front vowel right before к г with a back vowel after them, which vowel harmony rules out (вагон, цыган; Америка, Арктика)
+г > ɡ / #{R}{BV}_{BV} | {FV}_{BV}
 г > ʁ / {BV}_~{L} | _{BV}
 г > ɡ / н_
 д > d
@@ -49,7 +53,7 @@ R = в ф ц щ ъ ь ё
 к > k
 // of the rules that fit the first one counts: the native suffix -лык; Russian loans; the rest by the next vowel
 к > q / [лдт]ы_# | [лдт]у_#
-к > k / {R}{*}*_ | _{*}*{R}
+к > k / {R}{*}*_ | _{*}*{R} | {FV}_{BV}
 к > q / _{BV} | {BV}_~{L} | {BV}{CC}_~{L}
 л > l
 м > m
@@ -190,6 +194,8 @@ $ = доллар
 б.а = башкача айтканда
 
 [units]
+km² = чарчы километр
+m² = чарчы метр
 km = километр
 m = метр
 cm = сантиметр
@@ -197,6 +203,8 @@ mm = миллиметр
 kg = килограмм
 g = грамм
 l = литр
+км² = чарчы километр
+м² = чарчы метр
 км = километр
 м = метр
 см = сантиметр

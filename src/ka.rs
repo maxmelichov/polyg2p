@@ -111,7 +111,7 @@ pub fn join(_outs: &mut [Out]) {}
 
 const ONES: [&str; 20] = [
     "ნული", "ერთი", "ორი", "სამი", "ოთხი", "ხუთი", "ექვსი", "შვიდი", "რვა", "ცხრა", "ათი", "თერთმეტი", "თორმეტი", "ცამეტი", "თოთხმეტი", "თხუთმეტი",
-    "თექვსმეტი", "ჩვიდმეტი", "რვამეტი", "ცხრამეტი",
+    "თექვსმეტი", "ჩვიდმეტი", "თვრამეტი", "ცხრამეტი",
 ];
 const TWENTIES: [(&str, &str); 4] = [("ოცი", "ოცდა"), ("ორმოცი", "ორმოცდა"), ("სამოცი", "სამოცდა"), ("ოთხმოცი", "ოთხმოცდა")];
 const HUNDREDS: [&str; 10] = ["", "ას", "ორას", "სამას", "ოთხას", "ხუთას", "ექვსას", "შვიდას", "რვაას", "ცხრაას"];
@@ -137,6 +137,47 @@ fn below_1000(n: u128, out: &mut Vec<String>, full: bool) {
     if r > 0 || (n == 0 && full) {
         out.push(below_100(r));
     }
+}
+
+/// A numeral with a case ending or postposition written after its digits: the nominative ი drops before the ending (`40-მა`
+/// ორმოცმა, `20-ით` ოცით), and stays before -დან and -ვე; the ა of რვა and ცხრა drops before a vowel (`8-ის` რვის).
+pub fn with_ending(n: u128, x: &str) -> Option<String> {
+    const ENDINGS: &[&str] = &["მა", "მ", "ს", "ის", "ით", "ად", "ში", "ზე", "თან", "სთან", "ისთვის", "იდან", "დან", "მდე", "ამდე", "ვე", "იანი", "იანები", "იანების", "იანებში", "იან", "ი"];
+    if x == "ე" {
+        return ordinal(n); // 21-ე, 42-ე
+    }
+    if !ENDINGS.contains(&x) {
+        return None;
+    }
+    let mut v = cardinal(n);
+    let last = v.pop()?;
+    let stem = last.strip_suffix('ი');
+    v.push(match (stem, x) {
+        (Some(_), "დან") => format!("{last}დან"),
+        (None, "დან") => format!("{}იდან", last.strip_suffix('ა')?),
+        (_, "ვე") => format!("{last}ვე"),
+        (Some(s), "მდე") => format!("{s}ამდე"),
+        (Some(s), "მ") => format!("{s}მა"),
+        (Some(s), x) => format!("{s}{x}"),
+        (None, "მა") => format!("{last}მ"),
+        (None, "ი") => last,
+        (None, "ამდე") => format!("{last}მდე"),
+        (None, x) if x.starts_with(['ი', 'ა']) => format!("{}{x}", last.strip_suffix('ა')?),
+        (None, x) => format!("{last}{x}"),
+    });
+    Some(v.join(" "))
+}
+
+/// The ordinal: მე-...-ე around the last part of the numeral (მეხუთე, მეოცე, ოცდამეერთე, ას მეერთე); the first is პირველი.
+pub fn ordinal(n: u128) -> Option<String> {
+    if n == 1 {
+        return Some("პირველი".into());
+    }
+    let mut v = cardinal(n);
+    let last = v.pop()?;
+    let (head, tail) = TWENTIES.iter().find_map(|(_, t)| last.strip_prefix(t).filter(|r| !r.is_empty()).map(|r| (*t, r))).unwrap_or(("", &last));
+    v.push(format!("{head}მე{}ე", tail.strip_suffix(['ი', 'ა'])?));
+    Some(v.join(" "))
 }
 
 pub fn cardinal(n: u128) -> Vec<String> {

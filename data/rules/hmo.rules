@@ -1,0 +1,132 @@
+// Hiri Motu (Police Motu; Papua New Guinea), the spelling of the Bible and of the dictionaries, which follows Motu.
+// Sources: Wikipedia "Hiri Motu" (sounds after Chatterton and Wurm & Harris, numbers) and "Motu language" (letters f, ḡ); T. E. Dutton and H. A. Brown, "Hiri Motu: The language itself"
+// (Pacific Linguistics C-40, 1977): vowels, vowel groups, stress; numbers: A. Taylor in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Motu".
+// ae, oe and ao of the Motu spelling sound as ai, oi and au (lao = lau), but not after the prefix ha- (haorea, haere). ḡ is g. l and r are heard for each other; each is read as written.
+// v is β, e and o are open. Stress: a word of two syllables whose second begins with a consonant has it on the first. In longer words it is not on the last
+// syllable but depends on the parts of the word, so it is left unmarked.
+// Numbers: words up to 99, the exact hundreds and thousands; how a rest is joined to hundreds is not in the sources: digit by digit. English numbers are more usual. Zero is the English word.
+name = Hiri Motu
+alias = ho hiri-motu police-motu hmo-pg
+script = Latn
+status = unmeasured
+thousands = ,
+
+[classes]
+V = a ɛ i ɔ u
+C = p b t d k ɡ m n β s h ɾ l w f
+
+[pre]
+[’ʼ‘`] > '
+ḡ > g
+
+[map]
+a > a
+e > ɛ
+i > i
+o > ɔ
+u > u
+ae > aɛ / #h_
+ao > aɔ / #h_
+ae > ai
+oe > ɔi
+ao > au
+b > b
+d > d
+f > f
+g > ɡ
+h > h
+k > k
+l > l
+m > m
+n > n
+p > p
+r > ɾ
+s > s
+t > t
+v > β
+w > w
+' > 0
+- > 0
+// letters of names from English
+c > k
+j > d͡ʒ
+q > k
+x > ks
+y > j
+z > z
+
+[stress]
+1 / #{C}*_{C}+{V}#
+none
+
+[words]
+// Dutton and Brown's exception
+medu mɛdˈu
+
+[num]
+%card
+0: zero
+1: ta
+2: rua
+3: toi
+4: hani
+5: ima
+6: tauratoi
+7: hitu
+8: taurahani
+9: taurahanita
+10: gwauta[ >>]
+20: ruahui[ >>]
+30: << ahui[ >>]
+100: sinahu ta
+101: =%none=
+200: sinahu rua
+201: =%none=
+300: sinahu toi
+301: =%none=
+400: sinahu hani
+401: =%none=
+500: sinahu ima
+501: =%none=
+600: sinahu tauratoi
+601: =%none=
+700: sinahu hitu
+701: =%none=
+800: sinahu taurahani
+801: =%none=
+900: sinahu taurahanita
+901: =%none=
+1000: daha <<[ >>]
+10000: =%none=
+
+[symbols]
+& = bona
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

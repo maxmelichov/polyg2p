@@ -91,7 +91,7 @@ fn cons(off: u32, nukta: bool) -> &'static str {
 fn vowel(v: u32) -> &'static str {
     match indic::vowel_letter(v) {
         0x05 => "ə", 0x06 => "a", 0x07 | 0x08 => "i", 0x09 | 0x0A => "u", 0x0B | 0x60 => "ɾu",
-        0x0D | 0x11 | 0x45 | 0x49 => "ɔ", 0x0E | 0x46 => "ɛ", 0x0F | 0x47 => "eː", 0x10 | 0x48 => "əi",
+        0x11 | 0x49 => "ɔ", 0x0D | 0x0E | 0x45 | 0x46 => "ɛ", 0x0F | 0x47 => "eː", 0x10 | 0x48 => "əi",
         0x12 | 0x13 | 0x4A | 0x4B => "oː", 0x14 => "əu",
         _ => "",
     }
@@ -99,6 +99,13 @@ fn vowel(v: u32) -> &'static str {
 
 /// Elements that open a new word inside a compound: their first schwa is not touched.
 const ELEMENTS: &[&str] = &["નગર", "ખબર", "પતિ", "ગણિત", "વતી", "કથા", "સભા", "પણું", "પણી", "મરો", "જગત"];
+
+/// The primary postpositions and the forms of the genitive, the longest first.
+const POSTPOSITIONS: &[&str] = &["માંથી", "માંના", "માંની", "માંનું", "માંનો", "માં", "થી", "ને", "ના", "ની", "નું", "નો", "નાં"];
+
+fn sonorant(off: u32) -> bool {
+    matches!(off, 0x2F | 0x30 | 0x35 | 0x2E | 0x32 | 0x28 | 0x23)
+}
 
 pub fn word(lw: &str) -> String {
     let mut u = indic::decode(lw, indic::GUJR);
@@ -113,10 +120,17 @@ pub fn word(lw: &str) -> String {
         let i = n - 1;
         // dropped after a conjunct too (અંક əŋk, અત્યંત ətjənt, અંતરિક્ષ əntrikʂ, માર્ગ maɾɡ, રક્ત ɾəkt), except
         // when the conjunct ends in a sonorant ય ર વ મ લ ન ણ: કાર્ય kaɾjə, ચક્ર cəkɾə, ધર્મ dʰəɾmə, લગ્ન ləɡnə
-        let son = |o: u32| matches!(o, 0x2F | 0x30 | 0x35 | 0x2E | 0x32 | 0x28 | 0x23);
-        let conj_son = i >= 3 && u[i - 2] == U::Vir && matches!(u[i - 1], U::C { off, nukta: false } if son(off));
+        let conj_son = i >= 3 && u[i - 2] == U::Vir && matches!(u[i - 1], U::C { off, nukta: false } if sonorant(off));
         if matches!(u[i - 1], U::C { .. }) && !conj_son {
             keep[i] = false;
+        }
+    }
+    // a postposition is written together with a whole word, whose last schwa is silent as in the word alone: ફિલ્ડમાં pʰilɖmã,
+    // વર્ષની ʋəɾʂni (after a sonorant it stays: રાજ્યના ɾaɟjəna)
+    let noun = ["કલ્પના", "પ્રાર્થના", "અર્ચના"].iter().any(|e| lw.ends_with(e));
+    if let Some(i) = POSTPOSITIONS.iter().filter_map(|p| lw.strip_suffix(p)).map(|s| indic::decode(s, indic::GUJR).len()).find(|&l| l > 3 && l < n && u[l - 1] == U::Inh && u[l - 3] == U::Vir) {
+        if !noun && !matches!(u[i - 2], U::C { off, nukta: false } if sonorant(off)) {
+            keep[i - 1] = false;
         }
     }
     let at = ELEMENTS.iter().find(|e| lw.ends_with(**e) && lw.len() > e.len() + 3).map(|e| n - indic::decode(e, indic::GUJR).len()).filter(|&a| u[a - 1] != U::Vir);
@@ -261,6 +275,13 @@ mod tests {
             ("લાકડી", "lˈakɽi"),
             ("પાંચ", "pˈãc"),
             ("શાંતિ", "ʃˈanti"),
+            ("ક્રૅશ", "kɾˈɛʃ"),
+            ("ઍપ", "ˈɛp"),
+            ("કૉલ", "kˈɔl"),
+            ("ફિલ્ડમાં", "pʰˈilɖma\u{303}"),
+            ("કલ્પના", "kˈʌlpəna"),
+            ("વર્ષની", "ʋˈʌɾʂni"),
+            ("રાજ્યના", "ɾˈaɟjəna"),
         ] {
             assert_eq!(p(w), e, "{w}");
         }

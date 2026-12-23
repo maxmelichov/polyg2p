@@ -23,6 +23,8 @@ fn persian() {
         ("قیمت آن ۱٬۲۵۰ تومان و ۳٫۵ دلار است.", "ɢejmˈate ˈɑn hezˈɑr o devˈist o panʤˈɑh tumˈɑn va sˈe momajjˈez pˈanʤ dolˈɑr ast."),
         ("۱۵٪", "pɑnzdˈah darsˈad"),
         ("گُل", "ɡˈol"),
+        ("۱۲/۵/۲۰۲۰", "davɑzdˈah mˈeh dˈo hezˈɑr o bˈist"),
+        ("۱۳۹۹/۰۵/۱۲", "davɑzdˈah mardˈɑd hezˈɑr o sisˈad o navˈad o nˈoh"),
     ] {
         assert_eq!(say(&g, "fa", t), want, "{t}");
     }
@@ -42,4 +44,13 @@ fn urdu() {
     ] {
         assert_eq!(say(&g, "ur", t), want, "{t}");
     }
+}
+
+/// The end of a long sentence keeps its vowels.
+#[test]
+fn persian_long_sentence() {
+    let g = engine();
+    let long = "این شهر قدیمی در کنار رودخانه ساخته شده است و مردم آن از سال‌ها پیش در بازار بزرگ کار می‌کنند و هر روز از کوه‌های اطراف به شهر می‌آیند";
+    let s = say(&g, "fa", long);
+    assert!(s.ends_with("be ʃˈahr mˈiɑjand") && s.contains("kˈɑr mˈikonand"), "{s}");
 }

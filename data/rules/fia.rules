@@ -1,0 +1,174 @@
+// Nobiin (Mahas-Fadicca Nubian; Egypt, Sudan), the alphabet of the Nubian Language Society (Old Nubian letters), with Kabbara's letters and the Latin notation of linguists.
+// There is no official spelling. Sources: French Wikipedia "Nobiin" (letters with IPA of the Nubian Language Society and of M. Khalil Kabbara, after Hāshim 2004 and Khalil 2018);
+// Wikipedia "Nobiin" (sounds, tones, Latin examples after R. Werner, Old Nubian letters); numbers: H.-C. Knöppler and R. Werner in Chan's "Numeral Systems of the World's
+// Languages" (Numeralbank copy).
+// ⲡ is b, ⳝ d͡ʒ and ϭ t͡ʃ (the sound chart has no ʒ or c), ⳣ w, ⲓ̈ j, ⳟ ŋ, ⳡ ɲ, ⲟⲩ u. A line over a vowel is length. Kabbara's ⲏ (iː or eː) is read eː, his ⲱ (w or oː) oː.
+// In Latin: doubled letters are long, acute high ˥, grave low ˩, circumflex falling, j d͡ʒ, y j, sh ʃ. The Nubian letters do not write tone. No stress mark: a tone language.
+// Numbers: Nobiin words up to 99, then exact hundreds and thousands (Arabic is usual from 30 on), others digit by digit. No word for 0: Arabic sifir.
+name = Nobiin
+alias = nòbíín mahas fadicca fia-eg fia-sd
+script = Copt
+thousands = ,
+status = unmeasured
+
+[pre]
+[’ʼ‘`] > '
+̅ > ̄
+͞ > ̄
+ⲟ̄ⲩ > ⲟⲩ̄
+// tone marks
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+â > a4
+ê > e4
+î > i4
+ô > o4
+û > u4
+́ > 1
+̀ > 3
+̂ > 4
+
+[map]
+ⲁ > a
+ⲁ̄ > aː
+ⲉ > e
+ⲉ̄ > eː
+ⲏ > eː
+ⲓ > i
+ⲓ̄ > iː
+ⲓ̈ > j
+ⲟ > o
+ⲟ̄ > oː
+ⲱ > oː
+ⲟⲩ > u
+ⲟⲩ̄ > uː
+ⲩ > u
+ⲃ > b
+ⲡ > b
+ϭ > t͡ʃ
+ⲇ > d
+ⲫ > f
+ⲅ > ɡ
+ϩ > h
+ⳝ > d͡ʒ
+ⲕ > k
+ⲗ > l
+ⲙ > m
+ⲛ > n
+ⳟ > ŋ
+ⳡ > ɲ
+ⲣ > r
+ⲥ > s
+ⲍ > z
+ϣ > ʃ
+ⲧ > t
+ⳣ > w
+ⲭ > x
+// Latin
+a > a
+aa > aː
+a1a1 > aː˥
+a3a3 > aː˩
+a1a3 > aː˥˩
+e > e
+ee > eː
+e1e1 > eː˥
+e3e3 > eː˩
+e1e3 > eː˥˩
+i > i
+ii > iː
+i1i1 > iː˥
+i3i3 > iː˩
+i1i3 > iː˥˩
+o > o
+oo > oː
+o1o1 > oː˥
+o3o3 > oː˩
+o1o3 > oː˥˩
+u > u
+uu > uː
+u1u1 > uː˥
+u3u3 > uː˩
+u1u3 > uː˥˩
+1 > ˥
+3 > ˩
+4 > ˥˩
+b > b
+c > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+ŋ > ŋ
+ɲ > ɲ
+p > p
+r > r
+s > s
+sh > ʃ
+š > ʃ
+t > t
+w > w
+y > j
+z > z
+' > 0
+- > 0
+
+[stress]
+none
+
+[num]
+%card
+0: sifir
+1: wéér
+2: úwwó
+3: túskó
+4: kémsó
+5: dìj
+6: górjó
+7: kòlòd
+8: ídwó
+9: òskòd
+10: dímé[ >>]
+20: áróó[ >>]
+30: túskóndí[ >>]
+40: kémsóndí[ >>]
+50: dìjóndí[ >>]
+60: górjóndí[ >>]
+70: kòlòdóndí[ >>]
+80: ídwóndí[ >>]
+90: òskòdóndí[ >>]
+100: ímíí
+101: =%none=
+200: ímíí úwwó
+201: =%none=
+300: ímíí túskó
+301: =%none=
+400: ímíí kémsó
+401: =%none=
+500: ímíí dìj
+501: =%none=
+600: ímíí górjó
+601: =%none=
+700: ímíí kòlòd
+701: =%none=
+800: ímíí ídwó
+801: =%none=
+900: ímíí òskòd
+901: =%none=
+1000: dùrèè
+1001: =%none=
+2000: dùrèè úwwó
+2001: =%none=

@@ -10,3 +10,9 @@ Sources: the institute's general table of alphabets; Wikipedia "Umbundu"; number
 
 * Nasal vowels are read only where the tilde is written; many texts leave it out. The circumflex is left out.
 * 300 to 500 follow the pattern of 200; `akwĩ` for the tens is the form of the Declaration, Chan has `ekwĩĩ`. No source at hand gives the million: 1,000,000 is read as a thousand thousands.
+
+## 2026-12-23: foreign names
+
+`c` before another consonant or at the end of a word is `k` (`Crocodilo`, `Rick`), `ck` and a doubled consonant are one consonant, `ph` is `f`, `y` with no vowel
+behind it is `i`: the consonant table of Wikipedia "Umbundu" has no long consonants. `c` before a vowel stays `tʃ` also in Portuguese words
+(`América`), as nothing in the letters tells them apart. An acronym joined by a hyphen is spelled.

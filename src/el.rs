@@ -470,6 +470,13 @@ fn tag(segs: &mut [Seg], from: usize, pos: usize) {
     }
 }
 
+/// Learned adjectives in -ιος: the feminine and the plural keep the hiatus of the masculine ([spánios], [δimósios], [nótios]:
+/// Λεξικό της κοινής νεοελληνικής, Ίδρυμα Τριανταφυλλίδη).
+const LEARNED_IOS: &[&str] = &[
+    "σπανι", "δημοσι", "νοτι", "αιωνι", "τεραστι", "παγκοσμι", "πλουσι", "ουρανι", "ετησι", "αιφνιδι", "εξαισι", "εναντι", "παραλι", "επιτοπι", "τιμι",
+    "υπερποντι", "εκουσι", "ακουσι", "ωκεανι",
+];
+
 /// Context rules: αυ/ευ voicing, σ voicing, palatalization, synizesis.
 fn resolve(segs: &mut Vec<Seg>, ls: &[L]) {
     let n = segs.len();
@@ -496,6 +503,8 @@ fn resolve(segs: &mut Vec<Seg>, ls: &[L]) {
         if front {
             segs[k].ph = match segs[k].ph {
                 "k" => "c",
+                "ɡ" => "ɟ",
+                "ŋɡ" => "ŋɟ",
                 "x" => "ç",
                 "ɣ" => "j",
                 other => other,
@@ -531,6 +540,8 @@ fn resolve(segs: &mut Vec<Seg>, ls: &[L]) {
         let accented_before = k >= 2 && segs[k - 2].acc;
         let glide = if lw.starts_with("δημιουργ") || after_iota.starts_with("οτητ") || lw.contains("ζημιω") || last == 'm' && s.ltr == 'υ' && next_ph == "o" {
             false // δημιουργία, ποιότητα, αρμοδιότητα, αποζημιώνω, μυώδης
+        } else if next_ph != "i" && !stressed_next && LEARNED_IOS.iter().any(|p| lw.strip_prefix(p).is_some_and(|e| matches!(e, "α" | "ασ" | "εσ"))) {
+            false // σπάνια, δημόσια as σπάνιος, δημόσιος; not the nouns νοτιά, δημοσιά
         } else if lw.starts_with("καινουρι") || lw.starts_with("καινουργι") || accented_before && segs[k - 2].ph == "e" && last == 'n' && s.ltr == 'ι' && !ei && fin && !["αρμενι", "σλοβενι", "ρουθενι"].iter().any(|p| lw.starts_with(p)) && matches!(next_ph, "o" | "u" | "a" | "e") {
             true // καινούριος; the adjectives of material: ασημένιος, πλατινένιος
         } else if accented_before && (after_iota.starts_with("αξ") || after_iota.starts_with("ασ") && matches!(last, 'l' | 'n')) {
@@ -576,7 +587,7 @@ fn resolve(segs: &mut Vec<Seg>, ls: &[L]) {
         } else if !fin {
             match last {
                 'ç' | 'x' => k == 1,              // χιόνι, χιούμορ
-                'ɡ' => !ei && s.ltr == 'ι',       // γκι + vowel is a palatal stop: γκιουβέτσι, καραγκιοζιλίκι (not αγγειο-, εγγυο-)
+                'ɡ' | 'ɟ' => !ei && s.ltr == 'ι',       // γκι + vowel is a palatal stop: γκιουβέτσι, καραγκιοζιλίκι (not αγγειο-, εγγυο-)
                 'l' => k == 1,                    // λιοντάρι
                 'm' => s.ltr == 'υ' && next_ph == "a" && !cluster, // μυαλό (not μυωπία, βαθμιαία)
                 'ð' => (k > 1 && next_ph == "a" && !(k == 2 && segs[0].ph == "i")) || (k == 1 && GLIDE_DIA.iter().any(|p| lw.starts_with(p))), // ενδιαφέρον, διαβάζω; not διαθέτω, ιδιαίτερα
@@ -625,10 +636,10 @@ fn resolve(segs: &mut Vec<Seg>, ls: &[L]) {
                 "r" => "rj",
                 "b" => "bj",
                 "d" => "dj",
-                "ɡ" => "ɡj",
+                "ɡ" | "ɟ" => "ɟ",
                 "mb" => "mbj",
                 "nd" => "ndj",
-                "ŋɡ" => "ŋɡj",
+                "ŋɡ" | "ŋɟ" => "ŋɟ",
                 "dz" => "dzj",
                 other => other,
             };
@@ -748,7 +759,7 @@ pub fn join(words: &mut [Out]) {
                 Some('c') => ("ŋ", Some(format!("ɟ{}", &rest[1..]))),
                 Some('b') => ("m", None),
                 Some('d') => ("n", None),
-                Some('ɡ') => ("ŋ", None),
+                Some('ɡ' | 'ɟ') => ("ŋ", None),
                 _ => ("n", None),
             };
             if let Some(r) = rep {
@@ -758,8 +769,7 @@ pub fn join(words: &mut [Out]) {
                 prev.ph = p;
                 let mut nph = String::with_capacity(cur.ph.len() + 2);
                 nph.push_str(marks);
-                // espeak has no ɟ: write ɡ before a front vowel too
-                nph.push_str(&r.replace('ɟ', "ɡ"));
+                nph.push_str(&r);
                 cur.ph = nph;
             } else if nasal != "n" {
                 let mut p: String = prev.ph.chars().collect();
@@ -960,7 +970,7 @@ mod tests {
             ("ντομάτα", "domˈata"),
             ("πέντε", "pˈende"),
             ("γκολ", "ɡˈol"),
-            ("άγγελος", "ˈaŋɡelˌos"),
+            ("άγγελος", "ˈaŋɟelˌos"),
             ("άγχος", "ˈaŋxos"),
             ("γιατί", "jatˈi"),
             ("γυναίκα", "jinˈeka"),
@@ -1010,7 +1020,12 @@ mod tests {
             ("συμπιέστε", "sˌimbiˈeste"),
             ("καταπιέστε", "kˌatapiˈeste"),
             ("αποσυμπιέστε", "ˌaposˌimbiˈeste"),
-            ("εγγυοδοσία", "ˌeŋɡiˌoðosˈia"),
+            ("ανάγκες", "anˈaŋɟes"),
+            ("αγγούρι", "aŋɡˈuri"),
+            ("γκισέ", "ɟisˈe"),
+            ("σπάνια", "spˈaniˌa"),
+            ("δημόσιας", "ðimˈosiˌas"),
+            ("εγγυοδοσία", "ˌeŋɟiˌoðosˈia"),
         ] {
             assert_eq!(word(w), p, "{w}");
         }

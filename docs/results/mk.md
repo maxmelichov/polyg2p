@@ -30,6 +30,12 @@ WikiPron `mkd_cyrl_narrow` and the marked forms are Wiktionary data (CC BY-SA), 
 
 `a e i o u`, `ə` for the apostrophe, `r̩`, `ɫ/l`, `ʎ ɲ ɟ c dz dʒ ŋ ɱ`.
 
+## Acronyms and Roman numerals (2026-12-23)
+
+- A consonant is named with a schwa (`МПЦ` mə pə tsə, `ДДВ`, `ОН` o nə); `СССР` ɛs ɛs ɛs ɛr and `МТ` ɛm tɛ keep full names
+  (Wikipedia, *Macedonian phonology*).
+- `Луј XVI`, `II светска војна` are read as ordinals.
+
 ## Known limits
 
 - Loans that keep a foreign stress and are not covered by a listed suffix get the regular syllable.

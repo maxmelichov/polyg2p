@@ -1,0 +1,156 @@
+// Q'anjob'al (Guatemala), the spelling of the Academia de Lenguas Mayas de Guatemala.
+// Sources: Wikipedia "Qʼanjobʼal language" (table letter = IPA, stress) and French Wikipedia "Q'anjob'al" (alphabet); the letter h: XPF Corpus, page kjb, after Lichtman et al. 2010; numbers: P. Mateo in Chan's "Numeral Systems of the
+// World's Languages" (Numeralbank copy).
+// x is ʂ, xh ʃ, tx ʈʂ, j x. Stress on the last syllable, as in a word alone or at the end of a phrase; inside a phrase it is on the first (not done here).
+// w is [w], for some speakers [v]. The letter h has no sound: it shows that a word begins with a vowel and not with the glottal stop.
+// Numbers: from 21 on towards the next score (jun skawinaq 21, lajonebʼ yoxkʼal 50); the forms of 41 to 99 follow those of 50, 70 and 90,
+// which the source marks as doubtful; it has lajonebʼ kanwinaq for 70, and the s of skanwinaq is built here after skawinaq. 101 and more, not in the source,
+// are read digit by digit, except 200 and the thousands. Zero is the Spanish cero.
+name = Q'anjob'al
+alias = qanjobal kanjobal q'anjob'al kjb-gt
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+typed = 7:ʔ
+decimal = punto
+thousands = ,
+minus = menos
+
+[classes]
+V = a e i o u
+
+[pre]
+[ʔꞌ] > ʼ
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+bʼ > ɓ
+b > b
+ch > t͡ʃ
+chʼ > t͡ʃʼ
+d > d
+h > 0
+j > x
+k > k
+kʼ > kʼ
+l > l
+m > m
+n > n
+p > p
+pʼ > ɓ
+q > q
+qʼ > qʼ
+r > ɾ
+s > s
+t > t
+tʼ > tʼ
+tx > ʈ͡ʂ
+txʼ > ʈ͡ʂʼ
+tz > t͡s
+tzʼ > t͡sʼ
+w > w
+x > ʂ
+xh > ʃ
+ẍ > ʃ
+y > j
+ʼ > ʔ
+- > 0
+// letters of Spanish words and of the older spellings
+c > k
+cʼ > kʼ
+c > s / _[ei]
+qu > k / _[ei]
+f > f
+g > ɡ
+ñ > ɲ
+rr > r
+v > b
+z > s
+
+[stress]
+final
+
+[words]
+// Spanish words, stressed as in Spanish
+sero sˈeɾo
+ciento sjˈento
+punto pˈunto
+menos mˈenos
+
+[symbols]
+% = por ciento
+
+[num]
+%card
+0: sero
+1: jun
+2: kabʼ
+3: oxebʼ
+4: kanebʼ
+5: oyebʼ
+6: waqebʼ
+7: uqebʼ
+8: waxaqebʼ
+9: bʼalonebʼ
+10: lajonebʼ
+11: uslukʼebʼ
+12: lajkawebʼ
+13: oxlajonebʼ
+14: kanlajonebʼ
+15: olajonebʼ
+16: waqlajonebʼ
+17: uqlajonebʼ
+18: waxaqlajonebʼ
+19: bʼalonlajonebʼ
+20: junkʼal
+21/20: >> skawinaq
+40: kawinaq
+41/20: >> yoxkʼal
+60: oxkʼal
+61/20: >> skanwinaq
+80: kanwinaq
+81/20: >> yokʼal
+100: okʼal
+101: =%none=
+200: lajonwinq
+201: =%none=
+1000: << mil[ >>]
+1000000: =%none=
+
+[letters]
+// the Spanish names of the letters
+a = a
+b = be
+c = se
+d = de
+e = e
+f = efe
+g = xe
+h = at͡ʃe
+i = i
+j = xota
+k = ka
+l = ele
+m = eme
+n = ene
+o = o
+p = pe
+q = ku
+r = ere
+s = ese
+t = te
+u = u
+v = be
+w = doble u
+x = ekis
+y = je
+z = seta

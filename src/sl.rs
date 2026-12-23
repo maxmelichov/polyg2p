@@ -354,7 +354,8 @@ fn render(c: &[char], clitic: bool) -> String {
             's' => ("s", K::Obs, 1),
             'š' => ("ʃ", K::Obs, 1),
             't' => ("t", K::Obs, 1),
-            'v' => if nx.is_none() || cons_next { ("u̯", K::Son, 1) } else { ("ʋ", K::Son, 1) },
+            // before the ə of a syllabic r it stands before a vowel: vrh ʋˈərx, vrt, čvrst
+            'v' => if nx.is_none() || cons_next && !syllabic_r(c, i + 1) { ("u̯", K::Son, 1) } else { ("ʋ", K::Son, 1) },
             'z' => ("z", K::Obs, 1),
             'ž' => ("ʒ", K::Obs, 1),
             'q' => ("k", K::Obs, 1),

@@ -69,8 +69,8 @@ const PREFIXES: &[&str] = &["ne", "pa", "sa", "no", "pie", "aiz", "uz", "iz", "a
 
 /// A loan-shaped word keeps `o`: Latvian `o` is the diphthong `uo` in native words and a plain vowel in loans.
 /// Loan marks: letters foreign to native vocabulary, a vowel hiatus (`radio`, `periods`, `okeāns`), an
-/// international prefix (`trans- inter- auto- tele- pro(g|j|c|d|b|f)-`, `kon-`/`kom-` + consonant), and
-/// international endings with their case forms (`-ors -ons -ija -ists -isms -ents -ments -āls -ūra`, the
+/// international prefix or stem (`trans- inter- auto- tele- pro(g|j|c|d|b|f)- eiro- termo- kilo- sport-`, `kom-`, `kon-` + consonant), and
+/// international endings with their case forms (`-ors -ons -ija -ists -isms -ents -ments -āls -ūra -metrs -tīvs`, the
 /// Latin months in `-bris`).
 fn loan_shape(c: &[char]) -> bool {
     let w: String = c.iter().collect();
@@ -89,14 +89,18 @@ fn loan_shape(c: &[char]) -> bool {
             return true;
         }
     }
-    let starts = ["trans", "inter", "auto", "tele", "elektr", "prog", "proj", "proc", "prod", "prob", "prof"];
+    let starts = [
+        "trans", "inter", "auto", "tele", "elektr", "prog", "proj", "proc", "prod", "prob", "prof", "eiro", "termo", "kilo", "sport", "modern", "metod",
+        "mobil", "anatom", "oper",
+    ];
     if starts.iter().any(|p| w.starts_with(p))
-        || ((w.starts_with("kon") || w.starts_with("kom")) && c.get(3).is_some_and(|&x| !vowel(x)))
+        || w.starts_with("kon") && c.get(3).is_some_and(|&x| !vowel(x))
+        || w.starts_with("kom")
     {
         return true;
     }
     // stems with their case endings
-    const STEMS: &[&str] = &["or", "on", "ij", "ist", "ism", "ent", "āl", "ūr", "br"];
+    const STEMS: &[&str] = &["or", "on", "ij", "ist", "ism", "ent", "āl", "ūr", "br", "metr", "tīv"];
     const ENDS: &[&str] = &["s", "a", "u", "ā", "i", "ī", "as", "ai", "am", "ām", "ās", "us", "iem", "is", "e", "es", "ē", "ei", "ēm", "ēs"];
     let stem_ok = |st: &str| {
         ENDS.iter().any(|e| {
@@ -107,7 +111,7 @@ fn loan_shape(c: &[char]) -> bool {
     // -ors -ons -ūra -āls need a second syllable before them (`kora`, `jūra`, `māls` are native-shaped)
     STEMS.iter().any(|st| match *st {
         "br" => stem_ok("br") && w.contains("mbr") || w.ends_with("obris") || w.ends_with("obra") || w.ends_with("obrī"),
-        "ist" | "ism" | "ent" | "ij" => stem_ok(st),
+        "ist" | "ism" | "ent" | "ij" | "metr" | "tīv" => stem_ok(st),
         // the nominative -ors -ons of two syllables is a loan too (`dators`, `motors`, `vagons`)
         "or" | "on" if w.ends_with(&format!("{st}s")) => true,
         // native nouns in -onis (pilsonis, ģerbonis)
@@ -176,6 +180,8 @@ pub fn word(w: &str) -> String {
             'ō' => segs.push(seg("oː", K::V)),
             'u' | 'ū' => segs.push(seg(if ch == 'ū' { "uː" } else { "u" }, K::V)),
             'b' => segs.push(seg("b", K::Obs)),
+            // ck in names (Blacks, Rock); Latvian -ck- before a vowel is c + k (Trockis)
+            'c' if nx == Some('k') && !c.get(i + 2).is_some_and(|&x| BACK.contains(x) || FRONT.contains(x)) => {}
             'c' => segs.push(seg("ts", K::Obs)),
             'č' => segs.push(seg("tʃ", K::Obs)),
             'd' => {

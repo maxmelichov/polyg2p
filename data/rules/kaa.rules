@@ -10,11 +10,17 @@ status = indicative
 decimal = pútin
 minus = minus
 
+[text]
+// 5-shi, 6-shı: the number is an ordinal, its ending is not read twice
+0 > n / {digit}-_sh(i|ı)~{letter}
+
 [classes]
 LL = a á e i ı í o ó u ú
 C = b d f ɡ ɣ h x ʒ k q l m n ŋ p r s ʃ t t͡s t͡ʃ v w j z
 
 [pre]
+nshi > 0 / #_#
+nshı > 0 / #_#
 // spellings of 1995-2009 with an apostrophe after the letter
 aʻ > á
 oʻ > ó

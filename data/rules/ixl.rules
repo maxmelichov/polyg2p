@@ -1,0 +1,161 @@
+// Ixil (Guatemala, Mexico), the spelling of the Academia de Lenguas Mayas de Guatemala; sounds of Nebaj.
+// Sources: Wikipedia "Ixil language" (letters with IPA, after Ayres, La gramática ixil, 1991); XPF Corpus, "Ixil" (letters of Chajul after Adell 2019, hyphen between two short vowels);
+// Ayres, La gramática ixil (1991), section 1-4B (stress in Nebaj); Bennett, "Mayan phonology" (Language and Linguistics Compass 10, 2016: example words with IPA, final aspiration, glottal stop before a first vowel);
+// numbers: Yasugi (ed.), "Materiales de Lenguas Mayas de Guatemala" (2003), volume 2, item 546 (Cotzal).
+// x is [ʂ], xh [ɕ], ch [t͡ɕ], tx [ʈʂ], j [χ], v [β] (it varies with [v] and [w]). tch tch' are letters of Chajul for a sound between tz and ch; read like ch. Two different vowels in a row
+// are two syllables. p t k q are aspirated at the end of a word.
+// Stress (Nebaj, Ayres 1-4B): the last vowel when the word ends in a consonant, a glottal stop or a long vowel; the last but one when it ends in a short vowel. A long vowel or glottal
+// stop earlier in the word does not attract it. Chajul has other rules, and a short phrase has one stress only; neither is read.
+// Numbers: 1 to 20 (o'va'l and the like are the counting forms); all others are read digit by digit. Zero, per cent, units and letter names are the Spanish ones.
+name = Ixil
+alias = ixhil nebaj-ixil chajul-ixil cotzal-ixil
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+typed = 7:ʔ
+decimal = púnto
+thousands = ,
+minus = ménos
+
+[classes]
+V = a e i o u aː eː iː oː uː
+C = p t k kʲ q pʰ tʰ kʰ kʲʰ qʰ t͡s t͡ʃ t͡ɕ ʈ͡ʂ pʼ tʼ kʼ kʲʼ qʼ t͡sʼ t͡ʃʼ t͡ɕʼ ʈ͡ʂʼ ɓ ɗ ʛ b d f ɡ h s ʃ ɕ ʂ χ x ʕ m n ɲ ŋ l r ɾ w β v j l̥ r̥ ɾ̥ w̥ j̥
+P = p t k q
+PH = pʰ tʰ kʰ qʰ
+L = aː eː iː oː uː
+
+[pre]
+[ʔꞌ] > ʼ
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+b > b
+bʼ > ɓ
+c > k
+c > s / _[eiéí]
+ch > t͡ɕ
+chʼ > t͡ɕʼ
+d > d
+f > f
+g > ɡ
+h > h
+j > χ
+k > k
+kʼ > kʼ
+l > l
+m > m
+n > n
+ñ > ɲ
+p > p
+pʼ > pʼ
+q > q
+qu > k / _[ei]
+qʼ > qʼ
+r > ɾ
+rr > r
+s > s
+t > t
+tʼ > tʼ
+tz > t͡s
+tzʼ > t͡sʼ
+v > β
+w > w
+x > ʂ
+y > j
+z > s
+ʼ > ʔ
+- > 0
+xh > ɕ
+tx > ʈ͡ʂ
+txʼ > ʈ͡ʂʼ
+tch > t͡ɕ
+tchʼ > t͡ɕʼ
+
+[post]
+{P} > {PH} / _#
+0 > ʔ / #_{V}
+
+[stress]
+final / _({C}|ʔ)+#
+final {L}
+penult
+
+[num]
+0: céro
+1: maʼl
+2: kaʼvaʼl
+3: oxvaʼl
+4: kaavaʼl
+5: oʼvaʼl
+6: vaajil
+7: jujlaal
+8: vaaxajil
+9: bʼeluval
+10: laval
+11: junlaval
+12: kaʼlaval
+13: oxlaval
+14: kaalaval
+15: oʼlaval
+16: vajlaval
+17: jujlaval
+18: vaaxajlaval
+19: bʼelalaval
+20: vinqil
+21: =%none=
+
+[symbols]
+% = por ciénto
+€ = éuro
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = e
+f = efe
+g = xe
+h = at͡ʃe
+i = i
+j = xota
+k = ka
+l = ele
+m = eme
+n = ene
+o = o
+p = pe
+q = ku
+r = ere
+s = ese
+t = te
+u = u
+v = be
+w = doble u
+x = ekis
+y = je
+z = seta
+
+[units]
+// words: no source found for this language, borrowed: the Spanish words
+km = kilómetro
+m = métro
+cm = centímetro
+mm = milímetro
+kg = kílo
+g = grámo
+l = lítro

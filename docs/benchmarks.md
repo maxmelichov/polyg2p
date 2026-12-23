@@ -71,7 +71,7 @@ only one notation writes out still counts as an error: Spanish ð for d, German 
 | Finnish | `fi` | 168,814 | 98.2% | 98.2% | 0.2% | 0.2% |
 | Hungarian | `hu` | 64,286 | **56.3%** | 52.6% | 8.4% | 9.3% |
 | Turkish | `tr` | 11,582 | **75.7%** | 70.7% | 4.5% | 5.9% |
-| Azerbaijani | `az` | 4,034 | **86.7%** | 82.1% | 2.4% | 3.4% |
+| Azerbaijani | `az` | 4,034 | **83.1%** | 82.1% | 3.1% | 3.4% |
 | Kazakh | `kk` | 1,736 | **40.4%** | 32.7% | 14.1% | 19.3% |
 | Uzbek | `uz` | 330 | **97.9%** | 27.9% | 0.6% | 24.2% |
 | Georgian | `ka` | 20,865 | **84.8%** | 75.2% | 2.1% | 3.6% |
@@ -86,7 +86,7 @@ only one notation writes out still counts as an error: Spanish ð for d, German 
 | Tamil | `ta` | 10,095 | **98.1%** | 76.7% | 0.3% | 4.0% |
 | Telugu | `te` | 5,110 | **98.1%** | 91.1% | 0.3% | 2.2% |
 | Kannada | `kn` | 1,707 | **98.4%** | 98.3% | 0.5% | 0.7% |
-| Malayalam | `ml` | 9,455 | **94.7%** | 38.7% | 0.9% | 13.6% |
+| Malayalam | `ml` | 9,455 | **87.8%** | 38.7% | 1.9% | 13.6% |
 | Sinhala | `si` | 378 | **45.5%** | 40.5% | 14.8% | 15.4% |
 | Cantonese | `yue` | 106,231 | **97.3%** | 13.8% | 0.6% | 37.6% |
 | Korean | `ko` | 30,421 | **55.2%** | 29.9% | 8.9% | 16.3% |

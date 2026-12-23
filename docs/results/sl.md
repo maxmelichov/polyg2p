@@ -63,3 +63,8 @@ scoring; test was scored once.
 |---|---|---|---|---|---|
 | spelled-out numerals | dev | 151 | 67.5 % | **92.0 %** | 60.9 % |
 | spelled-out numerals | test | 26 | 65.4 % | **84.6 %** | 53.9 % |
+
+## Changes of 2026-12-23
+
+- `v` before a syllabic r stands before its schwa and is `ʋ`: `vrh` ʋˈərx, `vrt`, `čvrst` (Wikipedia, *Slovene phonology*: vŕh [ˈʋə̂ɾx]).
+- `idr.` is `in drugi` (Slovenski pravopis); `15 tekem` is no longer taken for a dative; `Ludvik XVI.`, `II. svetovna vojna` are ordinals.

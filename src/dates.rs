@@ -144,6 +144,10 @@ fn bg_mk(t: &Text, i: usize, e: usize, n: u128, lang: Lang) -> Found {
         if suf == "те" {
             return Some((format!("{}те", cardinal(n, lang).join(" ")), e2));
         }
+        // bg: only the ending may be written (18-и век, 5-а)
+        if bulg && matches!(suf.as_str(), "и" | "а" | "о" | "ия" | "ият" | "ата" | "ото" | "ите") {
+            return Some((ord(n, &suf), e2));
+        }
         let end = suf.strip_prefix(['т', 'в', 'р', 'м']).filter(|s| matches!(*s, "и" | "а" | "о" | "ия" | "ият" | "ата" | "ото" | "ите" | "иот"));
         return end.map(|x| (ord(n, x), e2));
     }
@@ -167,7 +171,7 @@ fn cardinal(n: u128, lang: Lang) -> Vec<String> {
 }
 
 /// The ending of an ordinal from the noun after it.
-fn hr_ending(w: &str) -> &'static str {
+pub(crate) fn hr_ending(w: &str) -> &'static str {
     match w {
         "godine" | "god" | "g" => "e",
         "godini" => "oj",
@@ -176,6 +180,11 @@ fn hr_ending(w: &str) -> &'static str {
         "stoljeća" | "stoleća" | "veka" | "vijeka" | "mjesta" | "mesta" | "kola" | "polugodišta" | "tromjesečja" | "tromesečja" | "reda" | "dana" | "člana" | "članka"
         | "stavka" | "stava" | "razreda" | "izdanja" | "stupnja" | "stepena" => "og",
         "stoljeću" | "stoleću" | "veku" | "vijeku" | "mjestu" | "mestu" | "kolu" | "danu" | "razredu" | "redu" | "članu" | "članku" | "stupnju" | "stepenu" => "om",
+        // an adjective before the noun: svjetskog rata, svjetskom ratu, svjetske sile
+        _ if ["skog", "čkog", "škog", "nog", "skoga", "čkoga", "škoga"].iter().any(|e| w.ends_with(e)) => "og",
+        _ if ["skom", "čkom", "škom", "nom"].iter().any(|e| w.ends_with(e)) => "om",
+        _ if ["skoj", "čkoj", "škoj", "noj"].iter().any(|e| w.ends_with(e)) => "oj",
+        _ if ["skim", "čkim", "škim", "nim"].iter().any(|e| w.ends_with(e)) => "im",
         _ if w.ends_with('a') => "a",
         _ if w.ends_with('u') => "u",
         _ if w.ends_with('e') => "e",
@@ -202,6 +211,26 @@ fn hbs(t: &Text, i: usize, e: usize, n: u128, lang: Lang) -> Found {
     let e2 = t.letters(e + hyphen);
     if n > 0 && e2 > e + hyphen {
         let suf = latin(&t.c[e + hyphen..e2].iter().collect::<String>());
+        // 11-godišnji, 4-godišnjeg: one word with the linking o, jedanaestogodišnji, četverogodišnjeg (pravopis.hr 5.4.1)
+        if hyphen == 1 && n < 200 && ["godišnj", "dnevn", "satn", "minutn", "sekundn", "mjesečn", "mesečn", "metarsk", "postotn", "karatn"].iter().any(|s| suf.starts_with(s)) {
+            let mut w = match lang {
+                Lang::Sr => hr::cardinal_sr(n),
+                Lang::Bs => hr::cardinal_bs(n),
+                _ => hr::cardinal(n),
+            };
+            let last = w.pop()?;
+            w.push(match last.as_str() {
+                "jedan" => "jedno".into(),
+                "dva" => "dvo".into(),
+                "tri" => "tro".into(),
+                "četiri" => if lang == Lang::Sr { "četvoro" } else { "četvero" }.into(),
+                "sedam" => "sedmo".into(),
+                "osam" => "osmo".into(),
+                "sto" => last,
+                _ => format!("{last}o"),
+            });
+            return Some((format!("{}{suf}", w.concat()), e2));
+        }
         let end = suf.strip_prefix('t').unwrap_or(&suf);
         let known = matches!(end, "ih" | "im") || hyphen == 1 && (matches!(end, "og" | "oj" | "om") || end.len() < suf.len() && matches!(end, "i" | "a" | "o" | "e"));
         return known.then(|| (ord(n, end), e2));
@@ -343,6 +372,42 @@ fn century(t: &Text, w: &str, e: usize, lang: Lang) -> Found {
             (hr::ordinal(n, hr_ending(&ln), lang).join(" "), k)
         }
         _ => return None,
+    })
+}
+
+/// Croatian, Serbian, Bosnian `i dr.` at the end of a list: `i drugi`; before a capital or another title it is the title
+/// (`Ana i dr. Marić`, `Ana i dr. sc. Marić`).
+/// A title written without a period (`проф. др Марић`) is read out too.
+pub(crate) fn and_others(text: &str, lang: Lang) -> Option<String> {
+    if !matches!(lang, Lang::Hr | Lang::Sr | Lang::Bs) {
+        return None;
+    }
+    let mut out = String::new();
+    let mut at = 0;
+    for (k, m) in text.match_indices([' ', '\u{a0}']) {
+        let rest = &text[k + m.len()..];
+        // `др Марић`, `мр Ана`: the titles are written without a period
+        if let Some((short, tail)) = rest.split_once(' ').filter(|(s, t)| matches!(*s, "др" | "мр" | "dr" | "mr") && t.starts_with(char::is_uppercase)) {
+            out.push_str(&text[at..k + m.len()]);
+            out.push_str(if matches!(short, "др" | "dr") { "doktor" } else { "magistar" });
+            at = text.len() - tail.len() - 1;
+            continue;
+        }
+        let Some(tail) = rest.strip_prefix("i dr.").or_else(|| rest.strip_prefix("и др.")) else { continue };
+        let next = tail.trim_start();
+        // dr. sc., dr. med., dr. vet., dr. iur.
+        let title = next.split_once('.').is_some_and(|(w, _)| matches!(w, "sc" | "med" | "vet" | "iur" | "dent" | "phil" | "theol" | "techn" | "ing" | "сц" | "мед" | "вет" | "инж"));
+        if title || next.starts_with(char::is_uppercase) || tail.starts_with(|c: char| c.is_alphanumeric()) {
+            continue;
+        }
+        out.push_str(&text[at..k + m.len()]);
+        out.push_str(if rest.starts_with('i') { "i drugi" } else { "и други" });
+        // the period stays where it ends the sentence
+        at = text.len() - tail.len() - usize::from(next.is_empty());
+    }
+    (at > 0).then(|| {
+        out.push_str(&text[at..]);
+        out
     })
 }
 

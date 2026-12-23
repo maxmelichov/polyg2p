@@ -1,0 +1,80 @@
+// Paĩ Tavyterã (Paraguay), the school alphabet (UNICEF and Ministry of Education, "Pueblo Paĩ Tavyterã", 2022): a ã ch e ẽ h i ĩ j k l m mb n nd ng nt ñ o õ p
+// r s t u ũ v y ỹ and the apostrophe, the letters of Paraguayan Guarani; g and gu stand in its texts. The nasal sign is typed as tilde,
+// diaeresis or circumflex.
+// Letter values: Wikipedia "Pai Tavytera language" (sounds after C. M. Escobar-Imlach 2017) joined with "Guarani alphabet" (ch y v j ñ and the
+// apostrophe, the acute for stress). ch is ʃ, j ʝ, v ʋ, g ɡ; gu before another vowel is w. n is ŋ before k g. mb nd ng are written m b, n d, ŋ ɡ in the output.
+// The acute marks the stress. For words without it no source on this language gives the place: they get no mark (in Guarani it is the
+// last syllable). Nasal harmony is not shown: the opened sources do not describe its reach. No source for number words: digits are not read.
+name = Paĩ Tavyterã
+alias = pai-tavytera
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+
+[pre]
+(ꞌ|´) > ʼ
+[äâ] > ã
+[ëê] > ẽ
+[ïî] > ĩ
+[öô] > õ
+[üû] > ũ
+[ÿŷ] > ỹ
+g̃ > g
+
+[map]
+a > a
+á > ˈa
+ã > ã
+ch > ʃ
+e > e
+é > ˈe
+ẽ > ẽ
+g > ɡ
+gu > w / _[aeiyáéíýãẽĩỹ]
+h > h
+i > i
+í > ˈi
+ĩ > ĩ
+j > ʝ
+k > k
+l > l
+m > m
+mb > mb
+n > ŋ / _[kg]
+n > n
+nd > nd
+ng > ŋɡ
+ngu > ŋw / _[aeiyáéíýãẽĩỹ]
+nt > nt
+ñ > ɲ
+o > o
+ó > ˈo
+õ > õ
+p > p
+r > ɾ
+s > s
+t > t
+u > u
+ú > ˈu
+ũ > ũ
+v > ʋ
+w > w
+y > ɨ
+ý > ˈɨ
+ỹ > ɨ̃
+ʼ > ʔ
+// letters of Spanish words
+b > b
+c > k
+c > s / _[ei]
+d > d
+f > f
+ll > ʎ
+qu > k
+q > k
+rr > r
+x > ʃ
+z > s
+
+[stress]
+none

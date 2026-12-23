@@ -48,3 +48,8 @@ the glides of и у, voicing and place assimilation across suffixes, unstressed 
 dictionary of the data directory. The gold is small, narrow and mixed, with many Russian loans and names. `collapse_kk.py`
 folds more variants than before, so the WikiPron number of the older table is not comparable; with the new collapse the old engine scores
 66.2% / 52.0% (frequent words / all) and the new one 76.8% / 55.4% (espeak 76.0% / 53.1%).
+
+## Ordinals and square units (2026-12-23)
+
+`1000-шы`, `2-ші` are ordinals (мыңыншы, екінші), and so is a Roman numeral before ғасыр. `шаршы км` is read шаршы километр.
+Source: Unicode CLDR (`common/rbnf/kk.xml`, `common/main/kk.xml`).

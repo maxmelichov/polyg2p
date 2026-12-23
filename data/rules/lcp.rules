@@ -1,0 +1,159 @@
+// Western Lawa (Pa Pae and La-up, Mae Hong Son, Thailand), Thai letters in the spelling of the Royal Society of Thailand.
+// Sources: Thai Wikipedia "ภาษาเลอเวือะ", which gives the letter and vowel tables of the Society's manual with a sound and an example word for every sign, and the
+// sounds of the villages; Wikipedia "Lawa language" (data of Ratanakul and Sysamouth from Ban Pa Pae; stress on the last syllable).
+// บ ด are p t at the end of a syllable; a line under บ ด ฆ ฌ writes mb nd ŋɡ ɲɟ; ʼ before a sonorant ˀ, ฮ before it a voiceless one; a short vowel without a final
+// consonant ends in ʔ; vowel sequences are written with a hyphen (กา-ออ kaɔ̯). Vowel length does not contrast.
+// รฺ is ɣ (Pa Pae), ร is r (La-up), each as written. ฮม โฮม: the first consonant of ฮม stays behind the vowel sign, โฮม is hom.
+// The layout follows data/rules/lwl.rules; the presyllable and ɓ ɗ ʄ ɒ rules of the Eastern language are not used.
+// No numbers: Chan's list (Numeralbank copy) writes a vowel ʌ that the Society's spelling does not have.
+name = Western Lawa
+alias = la-up umpai pa-pae lcp-th
+script = Thai
+status = unmeasured
+thousands = ,
+
+[classes]
+// ฃ is no letter of Lawa: it stands here for the hyphen of vowel sequences; ʼ and ̱ belong to the consonant
+C = ก ค ฆ ง จ ช ซ ฌ ญ ด ต ท น บ ป พ ฟ ม ย ร ล ว ฮ อ ฃ B D G M N Ŋ Ñ L R J V Ẃ X Ɲ Ḿ Ń Ǵ Ĺ Ý
+F = เ แ โ ไ
+K = ก ค ต ท ป พ B G
+Q = ร ล
+S = ะ ั า ิ ี ึ ื ุ ู ็ ำ
+// finals
+E = ก ง จ ญ ด น บ ม ย ว ฮ
+// vowels, and the same as second part of a sequence
+N = i e ɛ a ɨ ə u o ɔ
+W = i̯ e̯ ɛ̯ a̯ ɨ̯ ə̯ u̯ o̯ ɔ̯
+
+[text]
+-อ > ฃ / {letter}_
+-แอ > แฃ / {letter}_
+-เอ > เฃ / {letter}_
+-โอ > โฃ / {letter}_
+
+[pre]
+[’'‘`] > ʼ
+์ > 0
+บ̱ > B
+ด̱ > D
+ฌ̱ > J
+ฌ > J
+ฆ̱ > G
+ฆ > G
+ʼญ > Ɲ
+ฮฺร > X
+ฮรฺ > X
+ʼรฺ > Ẃ
+รฺ > V
+ʼม > Ḿ
+ʼน > Ń
+ʼง > Ǵ
+ʼล > Ĺ
+ʼย > Ý
+ʼ > 0
+// voiceless sonorants at the beginning of a syllable
+ฮม > M / (#|ะ){F}?_~#
+ฮน > N / (#|ะ){F}?_~#
+ฮง > Ŋ / (#|ะ){F}?_~#
+ฮญ > Ñ / (#|ะ){F}?_~#
+ฮล > L / (#|ะ){F}?_~#
+ฮร > R / (#|ะ){F}?_~#
+// a vowel sign written first goes behind its consonant, and behind a cluster
+{F}{C} > {C:2}{F:1}
+// ย as second consonant only before a vowel sign
+{K}{F}ย > {K:1}ย{F:2} / _({S}|อ|ฃ)
+{K}{F}{Q} > {K:1}{Q:3}{F:2} / _({S}|อ|ฃ|{E}(#|{C}|{F}))
+
+[map]
+ก > k
+ค > kʰ
+G > ŋɡ
+ง > ŋ
+จ > c
+ช > cʰ
+ซ > s
+J > ɲɟ
+ญ > ɲ
+ด > d
+ด > t / {S}_~({S}|{F}|อ|ว{E}#) | [อเแโวฺ]_~({S}|{F}|อ) | เีย_
+D > nd
+ต > t
+ท > tʰ
+น > n
+บ > b
+บ > p / {S}_~({S}|{F}|อ|ว{E}#) | [อเแโวฺ]_~({S}|{F}|อ) | เีย_
+B > mb
+ป > p
+พ > pʰ
+ฟ > f
+ม > m
+ย > j
+ร > r
+ล > l
+ว > w
+// between consonants ว is the vowel ua
+ว > ua̯ / {C}_{E}~({S}|{F}|อ)
+ฮ > h
+M > m̥
+N > n̥
+Ŋ > ŋ̥
+Ñ > ɲ̥
+L > l̥
+R > r̥
+Ḿ > ˀm
+Ń > ˀn
+Ǵ > ˀŋ
+Ĺ > ˀl
+Ý > ˀj
+// รฺ is the ɣ of Pa Pae
+V > ɣ
+Ẃ > ˀɣ
+X > x
+Ɲ > ˀɲ
+ฃ > ˥
+// อ is a glottal stop before a vowel, else a vowel
+อ > ɔ
+อ > ʔ / _{S} | _{F} | _อ | _ว{C}
+ะ > aʔ
+ะ > a / _{C}
+ั > a
+า > a
+ำ > am
+ิ > i
+ี > i
+ึ > ɨ
+ื > ɨ
+ือ > ɨ
+ุ > u
+ู > u
+ิ > iʔ / _#
+ึ > ɨʔ / _#
+ุ > uʔ / _#
+เ > e
+เะ > eʔ
+แ > ɛ
+แะ > ɛʔ
+โ > o
+โะ > oʔ
+เาะ > ɔʔ
+เอ > ə
+เอะ > əʔ
+เิ > ə
+เีย > ia̯
+เียะ > ia̯ʔ
+เือ > ɨa̯
+เือะ > ɨa̯ʔ
+ัว > ua̯
+ัวะ > ua̯ʔ
+ไ > aj
+เา > aw
+ๆ > 0
+
+[post]
+// the second vowel of a sequence is not a syllable of its own
+˥{N} > {W}
+˥ > 0
+
+[stress]
+// the presyllable is weak, the last syllable strong
+final

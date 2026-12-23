@@ -1,0 +1,156 @@
+// Juǀʼhoan (South-Eastern ǃXun; Namibia, Botswana), in the spelling of 1994, which is in use in Namibia.
+// Source: Wikipedia "Juǀʼhoan language" (comparison table of the three spellings with IPA, sounds, epenthetic schwa); WikiPron, development part.
+// Clicks (K = ǀ ǁ ǃ ǂ): K plain, gK voiced, nK nasal, Kh ʰ, gKh voiced start + ʰ, nKh murmured nasal, Kʼ glottalised nasal ŋKˀ, Kʼh voiceless nasal
+// with aspiration ŋ̥Kʰ, Kx χ, Kk χʼ. A second letter shows the release of the other consonants too: tz t͡sʼ, tj t͡ʃʼ, tk tχʼ, kx k͡xʼ; dc ds dch have a
+// voiced start. c is ʃ, j ʒ, x χ.
+// Vowels: q pressed (ˤ), h breathy (a̤) and n nasal when no vowel follows, ʼ glottalised (aˀ). ang is the syllabic ŋ.
+// a is ə before e i after a click with uvular release (Kx, Kk) and after Kʼ (ǀʼae ǀʼəe): the source gives the rule for "a consonant with a back vowel
+// constraint" with these examples and no full list, so a stays a after the others.
+// The language has four tones, the table leaves them out; the accents of dictionaries are not explained in the source and are not read.
+// Forms of the spelling of 1975 that differ (ts’ kx’ ǃx’ ž š a̭ o̭) are read too. ty is not in the table; the word list has it as c and kʲ. | || and ! typed before a letter for ǀ ǁ ǃ are read as clicks.
+// Counting has words for one, two and three only, larger numbers are sums: digits are not read.
+name = Juǀʼhoan
+alias = ju-hoan juhoan juhoansi zhuhoasi
+script = Latn
+status = indicative
+gold = ktz_latn_broad
+apostrophe = ʼ always
+thousands = ,
+
+[classes]
+K = ǀ ǁ ǃ ǂ
+A = á é í ó ú à è ì ò ù
+B = a e i o u a e i o u
+V = a e i o u
+C = b c d f h j k l m p r s t w x z
+
+[text]
+\|\| > ǁ / _{letter}
+\|\| > ǁ / _[’'ʼ]
+ǀǀ > ǁ
+\| > ǀ / _{letter}
+\| > ǀ / _[’'ʼ]
+! > ǃ / _{letter}
+! > ǃ / _[’'ʼ]
+
+[pre]
+{A} > {B}
+ꞌ > ʼ
+// the spelling of 1975
+a̭ > aq
+o̭ > oq
+tšʼ > tj
+ž > j
+š > c
+ã > an
+õ > on
+
+[map]
+{K} > {K}
+g{K} > ɡ{K}
+{K}h > {K}ʰ
+g{K}h > ɡ{K}ʰ
+n{K} > ŋ{K}
+n{K}h > ŋ{K}ʱ
+{K}ʼ > ŋ{K}ˀ
+n{K}ʼ > ŋ{K}ˀ
+{K}ʼh > ŋ̥{K}ʰ
+n{K}ʼh > ŋ̥{K}ʰ
+{K}x > {K}χ
+g{K}x > ɡ{K}χ
+{K}xʼ > {K}χʼ
+g{K}xʼ > ɡ{K}χʼ
+{K}k > {K}χʼ
+g{K}k > ɡ{K}χʼ
+b > b
+bh > b͡pʰ
+c > ʃ
+d > d
+dh > d͡tʰ
+dx > d͡tχ
+dz > dz
+dzx > dt͡sχ
+ds > dt͡sʼ
+dsh > dt͡sʰ
+dc > dt͡ʃʼ
+dch > dt͡ʃʰ
+dj > d͡ʒ
+djx > dt͡ʃχ
+f > f
+g > ɡ
+gh > ɡ͡kʰ
+h > h
+j > ʒ
+k > k
+kh > kʰ
+kx > k͡xʼ
+kxʼ > k͡xʼ
+gkx > ɡk͡xʼ
+l > l
+m > m
+mh > m̤
+mq > m̰
+n > n
+ng > ŋ
+p > p
+ph > pʰ
+q > 0
+r > ɾ
+s > s
+t > t
+th > tʰ
+ts > t͡s
+tsh > t͡sʰ
+tz > t͡sʼ
+tsʼ > t͡sʼ
+dsʼ > dt͡sʼ
+txʼ > tχʼ
+tc > t͡ʃ
+tch > t͡ʃʰ
+tj > t͡ʃʼ
+tx > tχ
+tk > tχʼ
+tsx > t͡sχ
+tcx > t͡ʃχ
+ty > c
+w > w
+x > χ
+y > j
+z > z
+ʼ > ʔ
+a > a
+a > ə / ({K}x|{K}xʼ|{K}k|{K}ʼ)_[ei]
+e > e
+i > i
+o > o
+u > u
+ang > ŋ̩ / _# | _{C}
+an > ã / _# | _{C}
+en > ẽ / _# | _{C}
+in > ĩ / _# | _{C}
+on > õ / _# | _{C}
+un > ũ / _# | _{C}
+aq > aˤ
+oq > oˤ
+eq > eˤ
+uq > uˤ
+aqn > ãˤ / _# | _{C}
+oqn > õˤ / _# | _{C}
+ah > a̤ / _~{V}
+eh > e̤ / _~{V}
+ih > i̤ / _~{V}
+oh > o̤ / _~{V}
+uh > ṳ / _~{V}
+ahn > ã̤ / _# | _{C}
+ehn > ẽ̤ / _# | _{C}
+ihn > ĩ̤ / _# | _{C}
+ohn > õ̤ / _# | _{C}
+uhn > ṳ̃ / _# | _{C}
+aʼ > aˀ
+eʼ > eˀ
+iʼ > iˀ
+oʼ > oˀ
+uʼ > uˀ
+
+[stress]
+none

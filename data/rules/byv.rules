@@ -1,0 +1,199 @@
+// Medumba (Bangangté; West Cameroon), the orthography of 1985 (CEPOM).
+// Sources: Wikipedia "Medumba language" (alphabet with the value of each letter: e ɪ, h x, j ɟ, c t͡ʃ, gh ɣ, ny ɲ; table of the labialised and prenasal consonants;
+// tone marks), French Wikipedia "Medumba" (alphabet, tones).
+// u is u or ʊ and is written u. bw jw gw cw kw fw sw are one labialised sound; nw is ɲʷ in the table. Doubled vowels are long (general alphabet).
+// High tone is not marked in the orthography and gets no sign here; a written mark is read (˩ grave, ˩˥ caron, ˥˩ circumflex, ˥ acute, ˧ macron).
+// Numbers: K. Franich in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Medumba", in the letters of the orthography. The list has no link behind 100 and 1000: the parts follow each other.
+name = Medumba
+alias = byv-cm mə̀dʉ̂mbɑ̀ bangangte bangangté
+script = Latn
+status = unmeasured
+apostrophe = ʼ always
+
+[classes]
+V = a ɑ e ə ɛ i o ɔ u ʉ
+T = 1 2 3 4 5
+C = b c d f g h j k l m n ŋ p q r s t v w x y z
+
+[pre]
+[’'‘ꞌ`] > ʼ
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+ń > n1
+ḿ > m1
+́ > 1
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+ǹ > n3
+̀ > 3
+ā > a2
+ē > e2
+ī > i2
+ō > o2
+ū > u2
+̄ > 2
+ǎ > a4
+ě > e4
+ǐ > i4
+ǒ > o4
+ǔ > u4
+ň > n4
+̌ > 4
+â > a5
+ê > e5
+î > i5
+ô > o5
+û > u5
+̂ > 5
+// the mark of a long vowel stands on its first letter
+a{T}a > aa{T}
+ɑ{T}ɑ > ɑɑ{T}
+e{T}e > ee{T}
+ə{T}ə > əə{T}
+ɛ{T}ɛ > ɛɛ{T}
+i{T}i > ii{T}
+o{T}o > oo{T}
+ɔ{T}ɔ > ɔɔ{T}
+u{T}u > uu{T}
+ʉ{T}ʉ > ʉʉ{T}
+11 > 1
+33 > 3
+[α] > ɑ
+[ε] > ɛ
+[ǝ] > ə
+
+[map]
+1 > ˥
+2 > ˧
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+a > a
+ɑ > ɑ
+e > ɪ
+ə > ə
+ɛ > ɛ
+i > i
+o > o
+ɔ > ɔ
+u > u
+ʉ > ʉ
+aa > aː
+ɑɑ > ɑː
+ee > ɪː
+əə > əː
+ɛɛ > ɛː
+ii > iː
+oo > oː
+ɔɔ > ɔː
+uu > uː
+ʉʉ > ʉː
+ʼ > ʔ
+ʼ > 0 / #_
+b > b
+c > t͡ʃ
+d > d
+f > f
+g > ɡ
+gh > ɣ
+h > x
+j > ɟ
+k > k
+l > l
+m > m
+m > ɱ / _{T}*[fv]
+n > n
+n > ŋ / _{T}*[kg]
+n > ɲ / _{T}*j
+nw > ɲʷ
+ny > ɲ
+ŋ > ŋ
+p > p
+q > k
+r > r
+s > s
+sh > ʃ
+t > t
+ts > t͡s
+v > v
+w > w
+w > ʷ / [bcfgjkŋs]_{V} | ny_{V} | gh_{V} | sh_{V}
+x > ks
+y > j
+z > z
+
+[stress]
+none
+
+[num]
+%spellout
+1: ncʉ̀ʼ
+2: bɔ̂
+3: tát
+4: kwà
+5: tân
+6: ndɔ́ghə́
+7: sàmbɔ̂
+8: fúmə́
+9: bwə̀ʼə́
+10: ghám
+11: ncùp >%s> ghám
+20/10: ŋám <<
+21: ncùp >%s> ŋám bɔ̂
+30/10: ŋám <<
+31: ncùp >%s> ŋám tát
+40/10: ŋám <<
+41: ncùp >%s> ŋám kwà
+50/10: ŋám <<
+51: ncùp >%s> ŋám tân
+60/10: ŋám <<
+61: ncùp >%s> ŋám ndɔ́ghə́
+70/10: ŋám <<
+71: ncùp >%s> ŋám sàmbɔ̂
+80/10: ŋám <<
+81: ncùp >%s> ŋám fúmə́
+90/10: ŋám <<
+91: ncùp >%s> ŋám bwə̀ʼə́
+100: nkʉ́[ >>]
+200: nkʉ̀ <<[ >>]
+1000: ncáʼ mbʉ́m[ >>]
+2000/1000: ncáʼ <<[ >>]
+%s
+1: cʉ̀
+2: =%spellout=
+6: ndɔ́
+7: =%spellout=
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

@@ -6,10 +6,13 @@ one alveolar series for dentals and retroflexes, `চ ছ` = `s`, `জ য` = `z
 What the spelling does not show:
 
 * the inherent vowel `ɔ`: dropped at the end after one consonant (`অসম ɔxɔm`), kept after a cluster and in the future
-  ending `-িব` (`কৰিব koɹibɔ`), kept inside the word except before number, weekday and classifier second parts;
+  ending `-িব` (`কৰিব koɹibɔ`), kept inside the word except before number, weekday and classifier second
+  parts, the plural endings `-বোৰ -বিলাক -সমূহ -সকল` with or without a case ending (`দেশসমূহত dɛxxomuɦɔt`) and `-কৈ` (`আটাইতকৈ ataɪtkoɪ`);
+* the case endings `ৰ ত ক লৈ ৰে` straight after digits belong to the number (`২০১০ৰ` = `দুই হাজাৰ দহৰ`)
 * vowel harmony: `ɔ ɛ` are `o e` before a syllable with `i` or `u` (`কৰি koɹi`, `কৰে kɔɹɛ`), not across a cluster;
 * `C্য` after a vowel is long with an i glide (`অন্য ɔɪnnɔ`), `C্ব` is long (`বিশ্ব bissɔ`).
 
+Plural endings and `আটাইতকৈ`: en.wiktionary.org (-সমূহ, -সকল, -বিলাক are suffixes put after a whole word; read 2026-12-23).
 Sources: en.wikipedia.org Assamese_language (read 2026-12-22): letter values, vowel harmony, the loss of the final ɔ.
 What it does not give (conjuncts with ব and য, the values of য়, the stress) is general knowledge, checked only on
 the dev part of the gold. Number words: AI4Bharat indic-numtowords (MIT). Symbols: Unicode CLDR; টকা and ঋণাত্মক as

@@ -1,0 +1,143 @@
+// Tumzabt (Mozabite; M'zab, Algeria) in the Berber Latin alphabet; Arabic and Tifinagh letters are not read.
+// Sources: Wikipedia "Mozabite language" (it names the Berber Latin alphabet as a script of the language) and "Berber Latin alphabet" (letters with IPA for
+// Northern Berber; it does not speak of Mozabite). The words of Chan's list, in IPA, confirm c = [ʃ], the dotted letters, e = [ə] and long doubled letters
+// for Mozabite; ḍ is the stop [dˤ] there, not the [ðˤ] of the general table. No page with all its sounds was found, so its own allophones are not here.
+// c = [ʃ], j = [ʒ], č ǧ affricates, ɣ = [ɣ], x = [χ], ɛ = [ʕ], a dot = pharyngealized; a doubled letter is long. e is the schwa. t d b k g are plain stops, as
+// in the number words of Chan's list. No source states the stress: none is written.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Tumzabt", in IPA, spelled here with the letters above; 300 to 900 and the
+// thousands follow the pattern of 200, 400, 800 and 2000. From 10,000 on nothing is said: no source has these numbers.
+name = Tumzabt
+alias = mozabite tumzabt-berber
+script = Latn
+status = unmeasured
+
+[pre]
+γ > ɣ
+ε > ɛ
+ż > ẓ
+š > c
+ž > j
+ʕ > ɛ
+ḫ > x
+[ᵒ°] > ʷ
+[ʼ\-_] > 0
+
+[map]
+a > a
+e > ə
+i > i
+u > u
+o > u
+b > b
+bb > bː
+č > t͡ʃ
+čč > t͡ʃː
+d > d
+dd > dː
+ḍ > dˤ
+ḍḍ > dˤː
+f > f
+ff > fː
+g > ɡ
+gg > ɡː
+ǧ > d͡ʒ
+ǧǧ > d͡ʒː
+ɣ > ɣ
+ɣɣ > ɣː
+h > h
+hh > hː
+ḥ > ħ
+ḥḥ > ħː
+j > ʒ
+jj > ʒː
+k > k
+kk > kː
+l > l
+ll > lː
+m > m
+mm > mː
+n > n
+nn > nː
+p > p
+pp > pː
+q > q
+qq > qː
+r > r
+rr > rː
+ṛ > rˤ
+ṛṛ > rˤː
+s > s
+ss > sː
+ṣ > sˤ
+ṣṣ > sˤː
+t > t
+tt > tː
+ṭ > tˤ
+ṭṭ > tˤː
+v > v
+vv > vː
+w > w
+ww > wː
+x > χ
+xx > χː
+y > j
+yy > jː
+z > z
+zz > zː
+ẓ > zˤ
+ẓẓ > zˤː
+ɛ > ʕ
+ɛɛ > ʕː
+c > ʃ
+cc > ʃː
+ʷ > ʷ
+kʷ > kʷ
+kkʷ > kʷː
+gʷ > ɡʷ
+ggʷ > ɡʷː
+ɣʷ > ɣʷ
+xʷ > χʷ
+qʷ > qʷ
+
+[stress]
+none
+
+[num]
+%card
+1: iggen
+2: senn
+3: caṛeḍ
+4: ekkʷeẓ
+5: semmes
+6: ṣeṣṣ
+7: sa
+8: tam
+9: teṣṣ
+10: mṛaw[ d >%d>]
+20: sennet tmeṛwin[ d >%d>]
+30: caṛeṭṭ tmeṛwin[ d >%d>]
+40: <%f< tmeṛwin[ d >%d>]
+50: semmes tmeṛwin[ d >%d>]
+60: <%f< tmeṛwin[ d >%d>]
+100: twinest[ d >%d>]
+200: <%f< twinas[ d >%d>]
+1000: mṛawt twinas[ d >%d>]
+2000: <%f< tmeṛwin twinas[ d >%d>]
+10000: 0
+%f
+2: sennet
+3: caṛeṭṭ
+4: ekkʷeẓt
+5: semset
+6: ṣeṣṣet
+7: sat
+8: tamet
+9: teṣṣet
+// one is yiggen after d
+%d
+1: yiggen
+2: =%card=
+
+[symbols]
+& = d
++ = d

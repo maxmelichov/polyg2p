@@ -3,6 +3,8 @@
 // oci_latn_broad and oci_latn_narrow.
 // o is /u/, ò /ɔ/, u /y/, v /b/, unstressed final a /ɔ/. Final n and the r of infinitives are silent, final groups are
 // reduced (nt > n, lh > l, nh > n), final stops are voiceless. Written as phonemes: b d ɡ also where they are spirants.
+// Verb forms of the third person plural (parlavan paɾˈlabɔn, parlarián paɾlaˈɾjɔn, bastisson basˈtisun) and the stress: Wikipedia
+// "Occitan conjugation" (column Lengadocian), "Occitan phonology". Letter names: Wikipedia "Occitan alphabet".
 // Numbers: the Wiktionary translations of the English number words (0 to 20, the tens, cent, mila, milion, miliard)
 // and Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Languedocien"; vint e cinc, trenta-sèt,
 // miliards as in the FLORES-200 sentences and in Tatoeba.
@@ -12,15 +14,18 @@ script = Latn
 gold = oci_latn_broad oci_latn_narrow
 decimal = virgula
 minus = mens
+roman = yes
 
 [classes]
 V = a e i o u y ɔ ɛ
 W = a e i o u à á è é í ì ò ó ú ù ï ü
+L = b c d f g ɡ h j k l m n p q r s t v z
 K = d͡ʒ ɹ n̪ j w t͡ʃ t͡s b d f ɡ k l ʎ m n ŋ ɲ p ɾ r t z ʃ
 F = e i è é í ì ï
 
 [pre]
 h > 0 / #_
+qu' > k
 qü > kw
 gü > ɡw
 qu > k / _{F}
@@ -39,6 +44,10 @@ a > ɔ / {W}{*}*_s#
 à > ˈa
 á > ˈɔ
 áu > ˈaw
+avan > ˈabɔn / {L}_#                    // 3rd person plural of verbs: the n is said (N: a sign for it)
+ián > jˈɔN / _#
+àn > ˈaN / _#
+isson > ˈisun / {L}_#
 â > a
 b > b
 c > k
@@ -176,6 +185,35 @@ penult
 ɹ > ɾ
 n > 0 / ˈ{V}_s?#
 n̪ > n
+N > n
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = e
+f = ˈɛfɔ
+g = d͡ʒe
+h = ˈat͡ʃɔ
+i = i
+j = d͡ʒi
+k = ka
+l = ˈɛlɔ
+m = ˈɛmɔ
+n = ˈɛnɔ
+o = u
+p = pe
+q = ky
+r = ˈɛrɔ
+s = ˈɛsɔ
+t = te
+u = y
+v = be
+w = be dˈublɔ
+x = ˈitsɔ
+y = i ɡɾˈɛɡɔ
+z = izˈɛdɔ
 
 [num]
 0: zèro

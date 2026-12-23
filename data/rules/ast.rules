@@ -4,13 +4,14 @@
 // Spelling and stress follow the sound closely. Written as phonemes: b d ɡ also where they are spirants; final n is ŋ.
 // ḷḷ is the "che vaqueira" of the west (t͡s), ḥ the aspirate of the east.
 // Numbers: the Wiktionary number module and Chan's "Numeral Systems of the World's Languages" (Numeralbank copy),
-// "Asturian"; miles de millones as in the FLORES-200 sentences.
+// "Asturian"; the ordinals of 1.º 1.ª also from the module; miles de millones as in the FLORES-200 sentences.
 name = Asturian
 alias = ast-es
 script = Latn
 gold = ast_latn_broad ast_latn_narrow
 decimal = coma
 minus = menos
+roman = yes
 
 [classes]
 V = a e i o u á é í ó ú ü ï
@@ -19,6 +20,7 @@ C = b c d f g h j k l m n ñ p q r s t v w x z ʎ ḷ ḥ
 K = p t k b d ɡ f θ ʃ x h ʎ ʝ ɲ t͡ʃ t͡s m l ɾ r w j
 
 [pre]
+qu' > k
 gu > ɡ / _[eiéí]
 qu > k / _[eiéí]
 hue > güe / #_
@@ -49,8 +51,7 @@ h > 0
 i > i
 i > j / _{A} | _ú | [aeoáéóú]_
 i > i̯ / u_
-iu > iw / _#
-iu > ju / {C}_{C}
+iu > ju / {C}_{C} | {C}_#               // cambiu, espaciu; fríu has the accent
 í > ˈi
 ï > i
 j > x
@@ -197,6 +198,64 @@ tel = teléfonu
 2000000: << millones[ >>]
 1000000000: mil millones[ >>]
 2000000000: << mil millones[ >>]
+%º:
+1: primeru
+2: segundu
+3: terceru
+4: cuartu
+5: quintu
+6: sestu
+7: séptimu
+8: octavu
+9: novenu
+10: décimu
+11: decimoprimeru
+12: decimosegundu
+13: decimoterceru
+14: decimocuartu
+15: decimoquintu
+16: decimosestu
+17: decimoséptimu
+18: decimoctavu
+19: decimonovenu
+20: ventésimu[ >>]
+30: trentésimu[ >>]
+40: cuarentenu[ >>]
+50: cincuentenu[ >>]
+60: sesentenu[ >>]
+70: setentenu[ >>]
+80: ochentenu[ >>]
+90: noventenu[ >>]
+100: =%main=
+%ª:
+1: primera
+2: segunda
+3: tercera
+4: cuarta
+5: quinta
+6: sesta
+7: séptima
+8: octava
+9: novena
+10: décima
+11: decimoprimera
+12: decimosegunda
+13: decimotercera
+14: decimocuarta
+15: decimoquinta
+16: decimosesta
+17: decimoséptima
+18: decimoctava
+19: decimonovena
+20: ventésima[ >>]
+30: trentésima[ >>]
+40: cuarentena[ >>]
+50: cincuentena[ >>]
+60: sesentena[ >>]
+70: setentena[ >>]
+80: ochentena[ >>]
+90: noventena[ >>]
+100: =%main=
 
 [symbols]
 % = per cientu

@@ -1,0 +1,113 @@
+// Kochila Tharu (Saptariya, Morangiya; eastern Nepal), Devanagari.
+// Source: M. K. Chaudhary, "Language of Saptariya Tharu" (Researcher I(II), 2013, nepjol.info): 29 consonants (c ch j jh affricates, T Th D Dh against t th
+// d dh, r a trill, w y) and the vowels i e ə a u o with nasal vowels, no length; its words kaam "work", gaam "village", jar "fever", hamar "my" for the
+// lost final vowel, okrasab "their" beside okar "his" for the one lost inside a word.
+// The affricates are given as t͡ʃ d͡ʒ. The source romanizes औ as au or ou and has no value for ऐ: əu əi here. ण ञ श ष, letters of loans, are n n s s.
+// No list of the number words found: numbers are not read. No stress stated.
+name = Kochila Tharu
+alias = saptariya-tharu saptari-tharu morangiya morangia thq-np
+script = Deva
+status = unmeasured  // no public word list with transcriptions
+thousands = ,
+
+[classes]
+C = क ख ग घ ङ च छ ज झ ञ ट ठ ड ढ ण त थ द ध न प फ ब भ म य र ल ळ व श ष स ह क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़
+P = k kʰ ɡ ɡʱ ŋ t͡ʃ t͡ʃʰ d͡ʒ d͡ʒʱ n ʈ ʈʰ ɖ ɖʱ n t tʰ d dʱ n p pʰ b bʱ m j r l l w s s s h k kʰ ɡ d͡ʒ ɖ ɖʱ pʰ j
+// vowel signs, then all signs that take the place of the inherent vowel
+M = ा ि ी ु ू े ै ो ौ
+S = ा ि ी ु ू ृ ॄ े ै ो ौ ॅ ॉ ॆ ॊ ॏ ॖ ॗ ऺ ऻ ् ़
+O = ə a i u e o æ ɔ i̯ u̯ ɪ̯ ʊ̯
+N = ə̃ ã ĩ ũ ẽ õ æ̃ ɔ̃ ĩ̯ ũ̯ ɪ̯̃ ʊ̯̃
+V = {O} {N}
+K = k kʰ ɡ ɡʱ ŋ t͡ʃ t͡ʃʰ d͡ʒ d͡ʒʱ n ʈ ʈʰ ɖ ɖʱ t tʰ d dʱ p pʰ b bʱ m j r l w s h mʱ nʱ lʱ rʱ ɾʱ ɳ
+// second consonants of the clusters that end a word
+E = k kʰ ɡ ɡʱ t͡ʃ t͡ʃʰ d͡ʒ d͡ʒʱ ʈ ʈʰ ɖ ɖʱ t tʰ d dʱ p pʰ b bʱ s
+H = kʰ ɡʱ t͡ʃʰ d͡ʒʱ ʈʰ ɖʱ tʰ dʱ pʰ bʱ
+U = k ɡ t͡ʃ d͡ʒ ʈ ɖ t d p b
+
+[text]
+// joiners; a colon typed for visarga
+[‌‍] > 0
+: > ः / {letter}_{letter}
+
+[pre]
+// a nukta typed after the vowel sign
+{M}़ > ़{M}
+ॐ > ओम
+
+[map]
+अ > ə
+आ > a
+इ > i
+ई > i
+उ > u
+ऊ > u
+ऋ > ri
+ए > e
+ऐ > ə i̯
+ओ > o
+औ > ə u̯
+ऍ > æ
+ऑ > ɔ
+ऎ > e
+ऒ > o
+ॲ > æ
+// a second vowel letter that glides
+इ > i̯ / {C}_ | [अआाोे]_
+उ > u̯ / {C}_ | [अआाोे]_
+इ > i / {C}_[ँं]
+उ > u / {C}_[ँं]
+ा > a
+ि > i
+ी > i
+ु > u
+ू > u
+ृ > ri
+ॄ > ri
+े > e
+ै > ə i̯
+ो > o
+ौ > ə u̯
+ॅ > æ
+ॉ > ɔ
+ॆ > e
+ॊ > o
+् > 0
+ऽ > 0
+ः > h
+ँ > X
+// anusvara: the nasal of the next stop, else a nasal vowel
+ं > X
+ं > ŋ / _[कखगघङ]
+ं > n / _[चछजझतथदधन]
+ं > ɳ / _[टठडढण]
+ं > m / _[पफबभम]
+ञ > n / _्[चछजझ]
+क्ष > k s
+क्ष > k s ə / _~{S}
+ज्ञ > ɡ j
+ज्ञ > ɡ j ə / _~{S}
+{C} > {P}
+{C} > {P} ə / _~{S}
+
+[post]
+{O}X > {N}
+X > 0
+{H}{H} > {U}{H}
+t͡ʃt͡ʃʰ > tt͡ʃʰ
+t͡ʃt͡ʃ > tt͡ʃ
+d͡ʒd͡ʒ > dd͡ʒ
+d͡ʒd͡ʒʱ > dd͡ʒʱ
+// the inherent vowel: dropped at the end after one consonant, and after a cluster a syllable can end with (not before y, r, v
+// and nasals)
+ə > 0 / {V}{K}_#
+ə > 0 / {V}[nmŋɳrlsʃkptʈdbɡ]{E}_# | {V}(nn|mm|ll)_#
+// ... and inside the word between VC and CV, from the right
+ə << 0 / {V}{K}_{K}{V}
+
+[stress]
+none
+
+[symbols]
+// the Nepali word, Unicode CLDR
+% = प्रतिशत

@@ -46,3 +46,7 @@ There is no "before": the language is new. Without the files the letter rules re
 * Compounds of a rare first member may stress the wrong part (`abborbråte`).
 * The article and the numeral `en` are one unstressed reading; fractions (`1/2`) are read as two numbers.
 * Nynorsk is not covered.
+
+## 2026-12-23
+
+*etc.* is *et cetera* (was read as a word `ɛtk`); *NSA-mannen* spells the acronym.

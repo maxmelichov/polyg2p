@@ -46,3 +46,8 @@ list for lb), so the number is over a mostly rare-word, loan-heavy gold; read it
   `-ieren` French loans (read letter by letter), prefix stress (`be- ge- ver-`), stress on loans beyond the
   suffixes above.
 * Compounds are read as one word (no secondary stress, no devoicing at the seam).
+
+## 2026-12-23
+
+* The article *d'* is `t` before a voiceless obstruent: *d'Kräiz* `tkʀæːɪts`, *d'Land* `dlɑnt` (Gilles & Trouvain 2013, in Wikipedia "Luxembourgish phonology").
+* *z. B., asw., d. h., a. d. R., ë. a., etc.* are read in full (Luxembourgish Wikipedia "Ofkierzung"); *NSA-Mann* and *EU-Länner* spell the acronym, also after the article (*D'EU*, *D'KI-Fuerschung*).

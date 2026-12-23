@@ -2,7 +2,10 @@
 
 Rule file `data/rules/ckb.rules`: Kurdish Arabic alphabet. The only vowel the script leaves out, the short i (bizroke, `ə` here), is
 put where the consonants need it (`[post]`: sonority of the coda, no initial clusters but `Cw Cj`, the subjunctive `بـ` in compound
-verbs). `و`, `ی` are vowel or glide by their neighbours; initial `ر` is the trill. Numbers, symbols, Arabic digits.
+verbs). `و`, `ی` are vowel or glide by their neighbours; initial `ر` is the trill. Numbers, symbols, Arabic digits. An ending
+typed on digits is part of the number word (`5ی` peːnʤiː, `2008دا`); the endings are listed in the rule file (S. Ahmadi, *A Formal
+Description of Sorani Kurdish Morphology*, 2021), any other word typed on digits stays a word (`5دۆلار`). The ordinal is `-am`, after
+a vowel `-ham` (`18ەم` haʒdaham; Omniglot, "Numbers in Kurdish (Soranî)").
 Sources: Thackston *Sorani Kurdish*, McCarus 2009, Mahmudi & Veisi 2020 (syllable structure).
 
 | gold, words sha256 % 5 | n | word acc | PER |

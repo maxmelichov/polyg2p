@@ -1,0 +1,120 @@
+// Wallisian (Fakaʻuvea, East Uvean).
+// Sources: A. Livingston, "East Uvean: A condensed grammar" (University of Washington, 2016): sounds, stress on the penultimate mora, spelling, numerals (table 11);
+// Wikipedia "Wallisian language" and French Wikipedia "Wallisien" (alphabet, macron, acute accent for the definitive stress), French Wikipedia "Futunien" (circumflex
+// for the macron). g is ŋ, the apostrophe ʔ, the macron a long vowel. Every vowel is a mora: a long last vowel has the stress, else the one before the last.
+// Length and the glottal stop are often left out in writing; what is not written is not guessed. Letters of foreign names are read with the
+// nearest sound of the language.
+// Numbers: mā stands before the units only (1111 afe teau hogofulu mā tahi).
+name = Wallisian
+alias = fakauvea fakaʻuvea east-uvean wls-wf
+script = Latn
+status = unmeasured
+apostrophe = ʻ
+thousands = .
+
+[classes]
+L = aː eː iː oː uː
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+ā > aː
+ē > eː
+ī > iː
+ō > oː
+ū > uː
+// the circumflex is used for the macron on French keyboards
+â > aː
+ê > eː
+î > iː
+ô > oː
+û > uː
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+f > f
+g > ŋ
+h > h
+k > k
+l > l
+m > m
+n > n
+p > p
+s > s
+t > t
+v > v
+ʻ > ʔ
+// foreign names
+b > p
+c > k
+d > t
+j > s
+q > k
+r > l
+w > v
+x > k
+y > i
+z > s
+- > 0
+
+[stress]
+final {L}
+penult
+
+[num]
+%card
+0: selo
+1: tahi
+2: lua
+3: tolu
+4: fā
+5: nima
+6: ono
+7: fitu
+8: valu
+9: hiva
+10: hogofulu[ >%r>]
+20: ʻuafulu[ >%r>]
+30: <<gofulu[ >%r>]
+100: teau[ >%r>]
+200: <<geau[ >%r>]
+1000: afe[ >%r>]
+2000: << afe[ >%r>]
+1000000: miliona[ >%r>]
+2000000: << miliona[ >%r>]
+%r
+1: mā =%card=
+10: =%card=
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

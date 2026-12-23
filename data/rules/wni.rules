@@ -1,0 +1,106 @@
+// Ndzwani Comorian (Shindzuani, Anjouan), the Latin spelling of Ahmed-Chamanga's dictionary.
+// Sources: English Wiktionary, "Ndzwani Comorian entry guidelines" (value of each letter: j ʒ, â ã, î ɛ̃, ɓ ɗ, dh ð, th θ, n is ŋ before g);
+// Wikipedia "Comorian languages" (letters and digraphs c t͡ʃ, dj d͡ʒ, dr ɖ, dz, gh ɣ, pv β, tr ʈ, ts; consonant table with x; stress mostly on the penult).
+// e o are said more open before a syllable with a; the sources do not make a rule of it, they are written e o. v is β for part of the speakers. ch is ʃ, as in
+// the older French spelling. b d without the hook are read as written.
+// Numbers are left out: the lists at hand mix the forms of the islands.
+name = Ndzwani Comorian
+alias = shindzuani shindzwani shinzwani ndzwani anjouanais wni-km
+script = Latn
+status = unmeasured
+
+[pre]
+[’ʼ‘`] > '
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+â > ã
+ȃ > ã
+ã > ã
+ê > ɛ̃
+î > ɛ̃
+ĩ > ɛ̃
+ô > õ
+õ > õ
+û > ũ
+ũ > ũ
+b > b
+ɓ > ɓ
+c > t͡ʃ
+ch > ʃ
+d > d
+dh > ð
+dj > d͡ʒ
+dr > ɖ
+dz > d͡z
+ɗ > ɗ
+f > f
+g > ɡ
+gh > ɣ
+h > h
+j > ʒ
+k > k
+kh > x
+l > l
+m > m
+n > n
+n > ŋ / _[kg]
+n > ɲ / _dj | _c
+ny > ɲ
+p > p
+pv > β
+q > k
+r > r
+s > s
+sh > ʃ
+t > t
+th > θ
+tr > ʈ
+ts > t͡s
+v > v
+w > w
+x > ks
+y > j
+z > z
+' > ʔ / [aeiou]_[aeiou]
+' > 0
+
+[stress]
+mono = no
+penult
+
+[symbols]
+& = na
++ = na
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

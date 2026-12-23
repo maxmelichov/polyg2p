@@ -1,0 +1,121 @@
+// Lillooet (St̓át̓imcets; British Columbia), the practical orthography of J. van Eijk used in the schools: 7 is ʔ, c x are x χ, t̓ is t͡ɬʼ, ao v o ii the
+// retracted vowels, a line below for the retracted consonants, a comma above for the ejectives and the glottalised resonants.
+// Source: https://en.wikipedia.org/wiki/Lillooet_language (table phoneme - orthography, phonetic values of the vowels, consonant chart).
+// Notation: vowels as in that table, by their usual phonetic value: i e, u o, e ə, a ɛ, ii ɛ, o ɔ, v ʌ, ao a. ts is t͡ʃ and s ʃ (the language has no
+// [s]); ṯs̱ s̱ are t͡ʂ ʂ, ḻ ɫ, r ɰ, g ʕ. The changes of vowels next to other consonants, which the page gives only as ranges, are not written.
+// The phonetic alphabet of the linguistic books gives c x and x̌ other values and is not read here.
+// Stress: only the written accent; the page has no rule for words without one.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Lillooet" (M. D. Kinkade, J. van Eijk), in this orthography; tens and
+// hundreds are "two of ten", 1000 is ten of hundred, 2000 twenty of hundred by the same pattern; wi "and" after hundreds is by the pattern of 11 to 99.
+name = Lillooet
+alias = lillooet statimcets
+script = Latn
+thousands = ,
+status = unmeasured
+apostrophe = ʼ always
+typed = 7:ʔ
+
+[pre]
+(̓|̕|ꞌ) > ʼ
+// the minus sign below for the line below; ḻ ṯ are one character
+l̠ > ḻ
+t̠ > ṯ
+̠ > ̱
+// the comma typed before or after the line or the w
+̱ʼ > ʼ̱
+wʼ > ʼw / [kqcxg]_
+ṉ > n
+// accent on the second letter of a double vowel
+aó > áo
+ií > íi
+
+[map]
+a > ɛ
+á > ˈɛ
+ao > a
+áo > ˈa
+e > ə
+é > ˈə
+i > e
+í > ˈe
+ii > ɛ
+íi > ˈɛ
+o > ɔ
+ó > ˈɔ
+u > o
+ú > ˈo
+v > ʌ
+v́ > ˈʌ
+p > p
+pʼ > pʼ
+t > t
+tʼ > t͡ɬʼ
+ts > t͡ʃ
+ṯs̱ > t͡ʂ
+// only in ṯs̱; without a rule of its own the letter would lose its line before the rules run
+ṯ > t
+tsʼ > t͡sʼ
+tʼs > t͡sʼ
+k > k
+kʼ > kʼ
+kw > kʷ
+kʼw > kʷʼ
+q > q
+qʼ > q͡χʼ
+qw > qʷ
+qʼw > q͡χʷʼ
+ʔ > ʔ
+s > ʃ
+s̱ > ʂ
+c > x
+cw > xʷ
+x > χ
+xw > χʷ
+lh > ɬ
+m > m
+mʼ > mˀ
+n > n
+nʼ > nˀ
+z > z
+zʼ > zˀ
+l > l
+lʼ > lˀ
+ḻ > ɫ
+lʼ̱ > ɫˀ
+ḻʼ > ɫˀ
+r > ɰ
+rʼ > ɰˀ
+g > ʕ
+gʼ > ʕˀ
+gw > ʕʷ
+gʼw > ʕʷˀ
+h > h
+y > j
+yʼ > jˀ
+w > w
+wʼ > wˀ
+// foreign letters
+b > b
+d > d
+f > f
+j > d͡ʒ
+(ʼ|-) > 0
+
+[stress]
+none
+
+[num]
+%main
+1: pálaʔ
+2: án̓was
+3: kalhás
+4: xwʔútsin
+5: tsílkst
+6: t̓áq̓em̓st
+7: tsúlhakaʔ
+8: pálʔupst
+9: q̓em̓pálmen
+10: q̓ém̓p[ wi >>]
+20: << kw sq̓ém̓ps[ wi >>]
+100: xetspqíqin̓kst[ wi >>]
+200/100: << kw xetspqíqin̓ksts[ wi >>]

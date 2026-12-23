@@ -218,6 +218,8 @@ fn render(c: &[char], nu: &[(usize, usize)], a: &Accent) -> String {
             ('d', Some('z')) => ("dz", true, 2),
             ('s', Some('h')) => ("ʃ", true, 2),
             ('b', _) => ("b", true, 1),
+            // ck in names (Blacks, Rock); before a vowel it is c + k (Trockis)
+            ('c', Some('k')) if c.get(i + 2).is_none_or(|x| !"aąeęėiįyouųū".contains(*x)) => ("k", true, 2),
             ('c', _) => ("ts", true, 1),
             ('č', _) => ("tʃ", true, 1),
             ('d', _) => ("d", true, 1),

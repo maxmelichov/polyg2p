@@ -10,11 +10,15 @@ Numbers: the Wiktionary translations of the English number words (0 to 20, the t
 Systems of the World's Languages" (Numeralbank copy), "Languedocien"; vint e cinc, trenta-sèt, miliards as in the FLORES-200 sentences and
 in Tatoeba.
 
+Verbs: *-avan* `ˈabɔn`, *-ián* `jˈɔn`, *-àn* `ˈan`, *-isson* `ˈisun` with the n said and the stress of the paradigms in Wikipedia
+"Occitan conjugation", column Lengadocian (*parlavan* paɾˈlaβɔn, *parlarián* paɾlaˈɾjɔn, *bastisson* basˈtisun). *qu'* before a
+vowel is `k`. Letter names for acronyms: Wikipedia "Occitan alphabet". Roman numerals of two letters and more are numbers.
+
 ## Score (WikiPron `oci_latn_broad` + `narrow`; espeak-ng has no Occitan voice)
 
 | split | words | broad acc / PER | lang acc / PER |
 |---|---|---|---|
-| dev | 832 | 49.0% / 13.2% | 86.1% / 3.0% |
+| dev | 832 | 49.0% / 13.1% | 86.1% / 2.9% |
 | test (once, 2026-12-22) | 192 | 45.8% / 12.9% | 81.2% / 4.1% |
 
 The gold mixes Lengadocian, Provençal, Gascon and Limousin entries, and writes the final *-a* as ɔ, o or ɒ and the single r as
@@ -22,6 +26,6 @@ The gold mixes Lengadocian, Provençal, Gascon and Limousin entries, and writes 
 
 ## Known gaps
 
-* Verb forms in *-an -on -en* (*parlan, prenon*) look like nouns with a silent n and get final stress.
+* The present in *-an -on -en* (*parlan, prenon*) looks like nouns with a silent n and gets final stress.
 * Provençal, Gascon and Limousin readings are not offered; *h* of Gascon words is silent.
 * Number words follow the Lengadocian standard (*setanta, ochanta, nonanta*); no public rule set to check them against.

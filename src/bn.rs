@@ -189,8 +189,8 @@ fn letters(w: &str) -> (Vec<char>, Vec<bool>) {
 }
 
 /// Native stems whose স is ʃ. The source writes s in some of their most frequent words (সময়, সে, সদস্য, সমস্যা) and ʃ in
-/// nearly all their relatives (সম-: 362 of 379), as Wiktionary does everywhere; s stays in loans (সিস্টেম, সালফার).
-const NATIVE_S: [&str; 18] = ["সম", "সং", "সন্ধ", "সন্ত", "সন্দ", "সত", "সব", "সর্ব", "সকাল", "সকল", "সদর", "সদস্য", "সঙ্গ", "সাধ", "সাথ", "সুন্দ", "সূর্য", "সেখান"];
+/// nearly all their relatives (সম-: 362 of 379; সরকারী but সরকার, সরকারি), as Wiktionary does everywhere; s stays in loans (সিস্টেম, সালফার).
+const NATIVE_S: [&str; 19] = ["সম", "সরকার", "সং", "সন্ধ", "সন্ত", "সন্দ", "সত", "সব", "সর্ব", "সকাল", "সকল", "সদর", "সদস্য", "সঙ্গ", "সাধ", "সাথ", "সুন্দ", "সূর্য", "সেখান"];
 
 /// Frequent words the source reads against the standard pronunciation, or by the rarer of two readings (হলে "if it is",
 /// not "in the hall").
@@ -532,7 +532,7 @@ mod tests {
             ("দেয়", "dˈej"),
             ("প্রিয়", "pɾˈio"),
             ("অ্যাপ", "ˈæp"),("আগ", "ˈaɡ"), ("ছিল", "ʧʰˈilo"), ("করতে", "kˈoɾte"), ("এই", "ˈej"), ("ব্যবহার", "bˈæbohaɾ"), ("নিয়ে", "nˈie"), ("পাওয়া", "pˈawa"),
-            ("আরও", "ˈaɾo"), ("হয়তো", "hˈojto"), ("বিশ্ব", "bˈiʃʃo"), ("দ্বারা", "dˈaɾa"), ("সর্ব", "ʃˈɔɾbo"), ("গরম", "ɡˈɔɾom"), ("অটল", "ˈɔʈol")] {
+            ("আরও", "ˈaɾo"), ("হয়তো", "hˈojto"), ("বিশ্ব", "bˈiʃʃo"), ("দ্বারা", "dˈaɾa"), ("সর্ব", "ʃˈɔɾbo"), ("গরম", "ɡˈɔɾom"), ("সরকারী", "ʃˈoɾkaɾi"), ("অটল", "ˈɔʈol")] {
             assert_eq!(p(w), e, "{w}");
         }
     }

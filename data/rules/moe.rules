@@ -1,0 +1,115 @@
+// Innu (Innu-aimun, Montagnais; Quebec, Labrador) in the common spelling of 1989/1997: tsh = [t͡ʃ], ss = [s], s and sh = [ʃ], final raised u
+// (kᵘ, mᵘ) = rounding; macron or circumflex for the long vowels, which general writing leaves out.
+// Sources: Wikipedia "Innu language" (letters with IPA, voicing, vowels); French Wikipedia "Innu-aimun" (alphabet); innu-aimun.ca, "Guide to
+// Common Pronunciations" (Sheshatshiu: ai = [ei], a and i rounded before kᵘ mᵘ, final ku mu) and "Letters and Sounds: Vowels".
+// a i u without a mark are read short, [ə ɪ ʊ], as a text without marks does not tell; e is always long. p t k tsh kᵘ are voiced between vowels.
+// Not written: loss of short vowels, sh as [h], nasal vowels before nish, l for n in the southern dialects. No source states the stress.
+// Numbers: innu-aimun.ca, Lesson 3 (one to ten) and Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Montagnais" (11 to
+// 2000, in IPA, spelled here with the letters above); 300 to 900 and 3000 on follow the pattern of 200 and 2000.
+name = Innu
+alias = innu-aimun montagnais ilnu
+script = Latn
+thousands = ,
+status = unmeasured
+
+[classes]
+V = a â e i î u û
+P = p t k t͡ʃ kʷ
+B = b d ɡ d͡ʒ ɡʷ
+N = ə a e ɪ i ʊ o
+
+[pre]
+ā > â
+ī > î
+ū > û
+ē > e
+ê > e
+[ʼʻꞌ] > 0
+// a short a or i is rounded before a final kᵘ, mᵘ; a final ku is the same as kᵘ
+ku > kᵘ / _#
+[ai] > u / ~{V}_[km]ᵘ# | #_[km]ᵘ#
+
+[map]
+a > ə
+â > a
+e > e
+i > ɪ
+î > i
+u > ʊ
+û > o
+ai > e j
+au > ə w / _~{V}
+âu > a w / _~{V}
+eu > e w / _~{V}
+iu > ɪ w / _~{V}
+îu > i w / _~{V}
+// next to a vowel i and u are glides
+i > j / _{V} | [aâeîû]_
+u > w / _[aâeiî] | {V}_
+kᵘ > kʷ
+ku > kʷ / _[aâeiî]
+mᵘ > m
+ᵘ > ʷ
+b > b
+c > k
+d > d
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+nn > n
+o > o
+p > p
+q > k
+r > r
+s > ʃ
+sh > ʃ
+ss > s
+t > t
+tsh > t͡ʃ
+v > v
+w > w
+x > k s
+y > j
+z > z
+- > 0
+
+[post]
+{P} > {B} / {N}_{N}
+
+[stress]
+none
+
+[num]
+%card
+1: peikᵘ
+2: nîshᵘ
+3: nishtᵘ
+4: neu
+5: patetât
+6: kutuâsht
+7: nîshuâsht
+8: nishuâush
+9: peikushteu
+10: kutunnu
+11: peikunnu ashu >>
+20: nîshunnu[ ashu >>]
+30: nishtunnu[ ashu >>]
+40: neunnu[ ashu >>]
+50: patetâtatunnu[ ashu >>]
+60: kutuâshtatunnu[ ashu >>]
+70: nîshuâshtatunnu[ ashu >>]
+80: nishuâushtatunnu[ ashu >>]
+90: peikushteutatunnu[ ashu >>]
+100: peikumitashumitannu[ ashu >>]
+200: nîshumitashumitannu[ ashu >>]
+300: nishtumitashumitannu[ ashu >>]
+400: <<mitashumitannu[ ashu >>]
+1000: peikutshemitashumitannu[ ashu >>]
+2000: nîshutshemitashumitannu[ ashu >>]
+3000: nishtutshemitashumitannu[ ashu >>]
+4000: <<tshemitashumitannu[ ashu >>]

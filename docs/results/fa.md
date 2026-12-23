@@ -39,5 +39,11 @@ reading is not in the gold sentence itself, so 100% cannot be reached.
 
 Symbols: `ɑ a e o i u`, `ɢ` for ق and غ (one sound in Tehran), `ow` as `o` like espeak-ng.
 
+Windows: the model reads worse far into a window. A word after 75 characters was read as
+at the start of the window in 73% of the cases, after 90 in 47%, after 105 in 19%, with its vowels lost (`می‌کنند` miknnd). The model now
+reads at most 80 characters at a time, cut at a comma or a space.
+
+Dates in Persian digits are read (`۱۲/۵/۲۰۲۰`); a Persian year has the months of the Persian calendar (`۱۳۹۹/۰۵/۱۲` 12 mordād).
+
 Known gaps: the ezafe before an adjective that could also be a predicate, rare words and names, verbs with a detached prefix, colloquial
 spelling. About half of the training sentences are machine-written (GPT-4o, by the dataset's own account), with the vowels of its authors.

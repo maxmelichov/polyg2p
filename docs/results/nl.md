@@ -105,3 +105,7 @@ rules can reach.
   default are plausible but untested against data.
 * Ordinal suffixes written as digits + e (21e) are not handled (that lives in `num.rs`).
 * `join` is a no-op: no cross-word assimilation (e.g. "het boek" → hə(d)buk).
+
+## 2026-12-23
+
+*sh* before a consonant and at the ends of a word is `ʃ` (*Bishkek, dashboard, squashbaan*): no Dutch compound puts s and h together there. *NSA-baas* spells the acronym.

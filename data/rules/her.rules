@@ -1,0 +1,137 @@
+// Herero, Otjiherero (Namibia, Botswana), standard orthography.
+// Sources: G. Viehe, "Grammatik des Otjiherero" (1897, § 1-10: s and z are the th of English think and thou, tj the ch of child, ndj the j of John,
+// nj Portuguese nh, the dental letters); Wikipedia "Herero language" (phonology); French Wikipedia "Héréro (langue)" (today's alphabet: ṱ ḓ ṋ).
+// f and l are in loanwords only; s in a loanword is read θ too. The dental letters are often typed without the mark: then they are read t d n.
+// Viehe § 10: the word stress is not fixed (mostly on the root): none is written. Not in the spelling: tone.
+// Numbers: Viehe § 34-35 (table of the class forms, hundreds after nomasere, tens after nomirongo) and Chan's "Numeral Systems of the World's Languages".
+// No source at hand gives the million: 1,000,000 is read as a thousand thousands.
+name = Herero
+alias = her-na hz-na otjiherero hz
+script = Latn
+status = unmeasured
+thousands = ,
+
+[classes]
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[pre]
+[’ʼ‘`] > '
+
+[map]
+a > a
+aa > aː
+e > ɛ
+ee > ɛː
+i > i
+ii > iː
+o > ɔ
+oo > ɔː
+u > u
+uu > uː
+b > b
+c > k
+ch > t͡ʃ
+d > d
+ḓ > d̪
+f > f
+g > ɡ
+h > h
+j > j
+k > k
+l > l
+m > m
+n > n
+ṋ > n̪
+nj > ɲ
+ny > ɲ
+ng > ŋɡ
+p > p
+q > k
+r > ɾ
+s > θ
+t > t
+ṱ > t̪
+tj > t͡ʃ
+ndj > nd͡ʒ
+v > v
+w > w
+x > ks
+y > j
+z > ð
+mb > mb
+nd > nd
+nḓ > n̪d̪
+ṋḓ > n̪d̪
+n > ŋ / _[kq]
+m > ɱ / _[fv]
+' > 0
+
+[stress]
+none
+
+[num]
+%spellout
+1: imwe
+2: imbari
+3: indatu
+4: ine
+5: indano
+6: hamboumwe
+7: hambombari
+8: hambondatu
+9: muvyu
+10: omurongo[ >%n>]
+20: omirongo <%vi<[ >%n>]
+100: esere[ >%n>]
+200: omasere <%ye<[ >%n>]
+1000: eyovi[ >%n>]
+2000: omayovi <%ye<[ >%n>]
+%n
+1: na =%spellout=
+10: nomurongo[ >%n>]
+20: nomirongo <%vi<[ >%n>]
+100: na esere[ >%n>]
+200: nomasere <%ye<[ >%n>]
+%vi
+2: vivari
+3: vitatu
+4: vine
+5: vitano
+6: =%spellout=
+%ye
+2: yevari
+3: yetatu
+4: yane
+5: yetano
+6: =%spellout=
+
+[symbols]
+& = na
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

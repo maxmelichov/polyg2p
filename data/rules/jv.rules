@@ -1,6 +1,6 @@
 // Javanese in Latin letters (spelling of 1973 and later), the Surakarta/Yogyakarta standard.
 // Sources: Wikipedia "Javanese language" (phonology, stress) and "Javanese orthography" (letters and their names);
-// Google language-resources jv/data/lexicon.tsv (Apache 2.0) as the development list and for the exceptions below.
+// Google language-resources jv/data/lexicon.tsv (CC BY 4.0) as the development list and for the exceptions below.
 // What the spelling does not show: plain e is ə (é and è are written in careful text only); a at the end of a word, and
 // in the open syllable before such an a, is ɔ; o is ɔ in closed syllables and before i, u; a final k is a glottal stop.
 // b d dh g j are written as plain voiced stops (their slack voice is not marked), t and d are dental.
@@ -18,11 +18,18 @@ C = b c d f g h j k l m n p q r s t v w x y z ś
 // what may stand between two open syllables: one sound, or a stop with its nasal, and a glide or liquid after it
 ON = b c d dh g h j k l m n ny ng p r s t th w y mb mp nd ndh nt nth nc nj ngg ngk ngs nk ś ngś
 G = r l y w
+// the letters of loans, and all letters
+LO = f v z x q sh
+LT = a b c d e é è ê ĕ f g h i j k l m n o p q r s t u v w x y z
+EO = e é è o
 
 [map]
 a > a
 // loans: -ia (Indonesia), Indonesian -nya
 a > a / [iu]_# | [aeiouéè]ny_# | #_#
+// borrowed words and names keep a: those with a letter that only loans have (Afrika, Florida, visa), and those in -ea, -oa, -era,
+// -ora, -ema, -oma, -ola, -ona, -nnya (Korea, Roma, Barcelona), where the native words are the few of [words]
+a > a / #{LT}*{LO}{LT}*_# | #{LT}*{LO}{LT}*_{ON}a# | #{LT}*{LO}{LT}*_{ON}{G}a# | {EO}_# | {LT}{LT}{EO}r_# | {EO}m_# | ol_# | on_# | nny_#
 a > ɔ / _# | _{ON}a# | _{ON}{G}a#
 å > ɔ
 â > a
@@ -30,6 +37,9 @@ b > b
 b > p / _#
 c > t͡ʃ
 ch > t͡ʃ
+// a native c stands before a vowel, l, r, w or y only; the others are names (Rockhampton, Mac)
+c > k / _[bcdfgjkmnpqstvz] | {LT}_#
+ck > k
 d > d
 d > t / _#
 dh > ɖ
@@ -109,7 +119,37 @@ kg kilˈoɡram
 cm sɛntimˈɛtər
 rp rupˈiah
 // Frequent words whose e, o or a the rules misread, or that keep a final k: from the Javanese pronunciation lexicon of
-// Google language-resources (https://github.com/google/language-resources, Apache 2.0; see NOTICE)
+// Google language-resources (https://github.com/google/language-resources, CC BY 4.0; see NOTICE)
+// names whose last a stays a (the lexicon), and native words in -era, -ona, -ora, -oma
+amerika amerˈika
+amérika amerˈika
+antartika antartˈika
+antarktika antarktˈika
+aruba arˈuba
+bahama bahˈama
+barbuda barbˈuda
+bermuda bərmˈuda
+botswana bɔtswˈana
+burkina burkˈina
+ghana ɡˈana
+grenada ɡrenˈada
+guatemala ɡuatəmˈala
+kanada kanˈada
+kuba kˈuba
+malta mˈalta
+manila manˈila
+palestina palestˈina
+rwanda rwˈanda
+sahara sahˈara
+sumatra sumˈatra
+ukraina ukraˈina
+bandera bandˈerɔ
+drona drˈonɔ
+gendera ɡəndˈerɔ
+kuwera kuwˈerɔ
+lentera ləntˈerɔ
+samudera samudərˈɔ
+soma sˈomɔ
 Gorontalo ɡorontˈalo
 Jenewa d͡ʒənˈewa
 Karbala karbˈala

@@ -39,6 +39,13 @@ Google verbaliser cardinals, test: 91.4% -> 94.8% of 58; the rest are other acce
 
 Weak: loans and names outside the dictionary; the Wiktionary list agrees with the dictionary on only about 74% of the words they share.
 
+## 2026-12-23: क्षि
+
+`क्षि` is `kʦʰi` (`दक्षिण dʌkʦʰiɳ`, `रक्षित ɾʌkʦit`); the glide of `क्ष` is read before other vowels (`कक्षा`). Source: Wiktionary (`दक्षिण dʌt̚t͡sʰiɽ̃`; four of five
+such words have no glide), read 2026-12-23. The dictionary writes both (28 of its 44 development words with the glide), so the rule costs 28 of
+38 837 development words there (99.0% -> 98.9%); the test figure above is from before the rule and was not scored again.
+A final `य` after a vowel keeps its schwa (`समय sʌməjə`): the dictionary writes it in nearly all such words, Wiktionary does not (`समय sʌmʌe̯`).
+
 ## Accuracy vs Wiktionary (WikiPron `nep_deva_narrow.tsv`, 2 081 words after the letters-only filter)
 
 The only Nepali list is narrow, so `tools/collapse_ne.py` drops breathy-voice, release, glide and centring

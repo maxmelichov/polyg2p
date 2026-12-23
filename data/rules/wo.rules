@@ -16,6 +16,7 @@ thousands = .
 
 [classes]
 V = a à ã e é ë i o ó u
+K = b d f g j k l m n p q r s t v w z
 C = b c d f g h j k l m n ñ ŋ p q r s t v w x y z
 
 [map]
@@ -46,6 +47,9 @@ bb > bː
 c > t͡ʃ
 cc > t͡ʃː
 ch > ʃ
+// names: no Wolof word has c before another consonant
+c > k / _{K}
+ck > k
 d > d
 dd > dː
 f > f
@@ -64,6 +68,10 @@ mm > mː
 n > n
 nn > nː
 n > n / _ch
+// French spellings, common outside the official orthography: gno = ño, souf = suuf (cours-langues-audio.com, Wolof lesson 86);
+// not in jàng-na
+gn > ɲ / ~n_
+ou > u
 n > ɲ / _[cj]
 n > ŋ / _[kgq]
 ñ > ɲ
@@ -88,6 +96,8 @@ x > x
 xx > xː
 y > j
 yy > jː
+// names: Perry
+y > i / {K}_#
 z > s
 
 [stress]

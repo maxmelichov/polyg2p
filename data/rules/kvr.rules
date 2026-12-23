@@ -1,0 +1,114 @@
+// Kerinci (basê Kinci; Jambi, Sumatra), the Sungai Penuh dialect in the spelling of A. Hakim Usman's dictionary.
+// Source: id.wikipedia "Bahasa Kerinci" (after Usman, Kamus Umum Kerinci-Indonesia, 1985: list of letters and sounds, diphthongs); Wikipedia "Kerinci language"
+// (sounds of the dialects).
+// ê ə, ò ɔ, k at the end of a syllable ʔ. e is e and ɛ, which the spelling does not separate: it is read e. Many texts write e for ə and o for ɔ too, and
+// are then read e, o. The diphthongs ei òi ai eu ou au are those of an open last syllable and of one with a last h, k (ʔ) or ng; before another consonant
+// two vowels are two syllables (laain).
+// The vowels of the last syllable differ from village to village: texts of the other dialects are read letter by letter.
+// Number words: the table of Wikipedia "Kerinci language" (1 to 11, tens, hundreds, thousands, million), whose spelling has w for u in awh, ewh; 12 to 19 with bloih as in sabloih, and the unit
+// after the ten without a link, after E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy, Ernanda). No word for zero. No description of the stress was found: none is written.
+name = Kerinci
+alias = kerintji kinci kvr-id
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+V = a e i o u ê ò é è
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > a
+e > e
+ê > ə
+é > e
+è > ɛ
+i > i
+i > j / [aeoò]_# | [aeoò]_[hk]# | [aeoò]_ng#
+o > o
+ò > ɔ
+u > u
+u > w / [aeo]_# | [aeo]_[hk]# | [aeo]_ng#
+b > b
+c > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+k > ʔ / _# | {V}_{C}
+kh > x
+l > l
+m > m
+n > n
+n > ɲ / _c | _j
+n > ŋ / _k
+ng > ŋ
+ngg > ŋ ɡ
+ny > ɲ
+p > p
+q > k
+r > r
+s > s
+sy > ʃ
+t > t
+v > v
+w > w
+x > k s
+y > j
+z > z
+ʼ > ʔ
+- > 0
+
+[stress]
+none
+
+[num]
+1: sataw
+2: duwo
+3: tigo
+4: mpak
+5: limo
+6: nan
+7: tujeuh
+8: lapan
+9: sambilan
+10: sapulawh
+11: sabloih
+12: >> bloih
+20: << pulawh[ >>]
+100: saratewh[ >>]
+200: << ratewh[ >>]
+1000: saribu[ >>]
+2000: << ribu[ >>]
+1000000: sajuta[ >>]
+2000000: << juta[ >>]
+
+[letters]
+a = a
+b = be
+c = t͡ʃe
+d = de
+e = e
+f = ef
+g = ɡe
+h = ha
+i = i
+j = d͡ʒe
+k = ka
+l = el
+m = em
+n = en
+o = o
+p = pe
+q = ki
+r = er
+s = es
+t = te
+u = u
+v = fe
+w = we
+x = eks
+y = je
+z = zet

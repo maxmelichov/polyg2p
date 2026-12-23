@@ -81,3 +81,11 @@ ordinals up to 100 (`24. december` fireogtyvende, `100. gang` hundrede), `d.` be
 
 Not modelled: weak forms of function words in running speech, stød in derived and inflected words outside the
 lexicon.
+
+## 2026-12-23
+
+* The short front vowels after *r* are lowered: /ɛ/ `a` (*ret* `ʁad`, *frem* `fʁamˀ`), /e/ `ɛ` (*ringer* `ʁɛŋɐ`); not before the r-vowel. Wikipedia "Danish
+  phonology" (after Grønnum 2005, Basbøll 2005); NST writes the vowel without it, so the "exact" figures against NST above are those of the version before.
+* *og* `ʌ`, *også* `ˈʌsə`, the first forms of Wiktionary; NST has the full `ʌw`.
+* *etc.* is *et cetera*; *NSA-manden* spells the acronym.
+* WikiPron `dan_latn_narrow`, 5,711 words with sha256 % 5 != 0, `tools/collapse_da.py`: 853 right before, 882 after.

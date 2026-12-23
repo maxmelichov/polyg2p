@@ -1,0 +1,156 @@
+// Tektiteko or Teko (Guatemala, Mexico), the spelling of the Academia de Lenguas Mayas de Guatemala; sounds of Tectitán.
+// Sources: Wikipedia "Tektitek language" (letters with IPA); Bennett, "Mayan phonology" (Language and Linguistics Compass 10, 2016: example words with IPA after Pérez Vail 2007, stress, aspiration, glottal stop
+// before a first vowel, how long vowels are written); numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Tektiteco", spelled with these letters.
+// x is [ʂ], xh [ɕ], ch [t͡ɕ], tx [ʈʂ], nh [ŋ], ky [kʲ]; q' is implosive. w is [v] (it varies with [ʋ]). Stops are aspirated at the end of a word and before a consonant.
+// Stress on the last syllable. The spelling does not write vowel length, except that a'a before a consonant is one long vowel with a glottal stop in it: [aʔaː]. The tones that begin to
+// grow around the glottal stop are left out.
+// Numbers: 1 to 10, 15 and 20; all others are read digit by digit. Zero, per cent, units and letter names are the Spanish ones.
+name = Tektiteko
+alias = tectiteco teko tektitek
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+typed = 7:ʔ
+decimal = púnto
+thousands = ,
+minus = ménos
+
+[classes]
+V = a e i o u aː eː iː oː uː
+C = p t k kʲ q pʰ tʰ kʰ kʲʰ qʰ t͡s t͡ʃ t͡ɕ ʈ͡ʂ pʼ tʼ kʼ kʲʼ qʼ t͡sʼ t͡ʃʼ t͡ɕʼ ʈ͡ʂʼ ɓ ɗ ʛ b d f ɡ h s ʃ ɕ ʂ χ x ʕ m n ɲ ŋ l r ɾ w β v j l̥ r̥ ɾ̥ w̥ j̥
+P = p t k q
+PH = pʰ tʰ kʰ qʰ
+
+[pre]
+[ʔꞌ] > ʼ
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+b > b
+bʼ > ɓ
+c > k
+c > s / _[eiéí]
+ch > t͡ɕ
+chʼ > t͡ɕʼ
+d > d
+f > f
+g > ɡ
+h > h
+j > χ
+k > k
+kʼ > kʼ
+l > l
+m > m
+n > n
+ñ > ɲ
+p > p
+pʼ > pʼ
+q > q
+qu > k / _[ei]
+qʼ > ʛ
+r > ɾ
+rr > r
+s > s
+t > t
+tʼ > tʼ
+tz > t͡s
+tzʼ > t͡sʼ
+v > b
+w > v
+x > ʂ
+y > j
+z > s
+ʼ > ʔ
+- > 0
+xh > ɕ
+tx > ʈ͡ʂ
+txʼ > ʈ͡ʂʼ
+ky > kʲ
+kyʼ > kʲʼ
+nh > ŋ
+
+[post]
+{P} > {PH} / _# | _{C}
+a > aː / aʔ_({C}|#)
+e > eː / eʔ_({C}|#)
+i > iː / iʔ_({C}|#)
+o > oː / oʔ_({C}|#)
+u > uː / uʔ_({C}|#)
+0 > ʔ / #_{V}
+
+[stress]
+final
+
+[num]
+0: céro
+1: juun
+2: kaabʼeʼ
+3: ox
+4: kaj
+5: jwebʼ
+6: waqaq
+7: wuq
+8: wajxaq
+9: bʼeljuj
+10: lajuj
+11: =%none=
+15: jwebʼ lajuj
+16: =%none=
+20: winqiʼ
+21: =%none=
+
+[symbols]
+% = por ciénto
+€ = éuro
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = e
+f = efe
+g = xe
+h = at͡ʃe
+i = i
+j = xota
+k = ka
+l = ele
+m = eme
+n = ene
+o = o
+p = pe
+q = ku
+r = ere
+s = ese
+t = te
+u = u
+v = be
+w = doble u
+x = ekis
+y = je
+z = seta
+
+[units]
+// words: no source found for this language, borrowed: the Spanish words
+km = kilómetro
+m = métro
+cm = centímetro
+mm = milímetro
+kg = kílo
+g = grámo
+l = lítro

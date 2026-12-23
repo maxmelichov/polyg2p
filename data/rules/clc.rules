@@ -1,0 +1,129 @@
+// Tsilhqot'in (Chilcotin; British Columbia) in the practical spelling: ŝ ẑ dẑ tŝ tŝ' are the pharyngealized series, gg q q' x r the uvular one,
+// lh = [ɬ], wh = [xʷ]; i u a are the tense vowels [i u æ], ɨ o e the lax ones [ɪ ʊ ɛ].
+// Source: Wikipedia "Tsilhqotʼin language" (letters with IPA; nasal vowels, laxing before h, vowel flattening, all with examples).
+// b d g j dz dl gg gw ggw are plain, p t k ch ts tl q kw qw aspirated, a letter + ' ejective.
+// Flattening ([post]): all vowels before a pharyngealized consonant and the vowel right before a uvular are lowered (i e, ɪ, u o, ʊ ɔ, ɛ ə, æ a), and so is
+// the vowel right after both kinds; after the pharyngealized ones also the vowel of the next syllable when the first is lax and no [s z ts k w] stands
+// between. An i after such a consonant glides in from schwa, written [əi].
+// The language has a high and a low tone; the source does not say how the spelling shows them: an accent mark is accepted and not read.
+// ŵ, seen in one word, has no value in the source and is read as w. No [num]: no source with the number words was found.
+name = Chilcotin
+alias = tsilhqotin tsilhqutin
+script = Latn
+thousands = ,
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+V = i ɪ u ʊ æ ɛ
+L = ɪ ʊ ɛ
+LF = ɪ ɔ ə
+S = t͡sˤ t͡sˤʰ t͡sˤʼ sˤ zˤ
+Q = q qʰ qʼ χ ʁ qʷ qʷʰ qʷʼ χʷ ʁʷ
+N = p pʰ m t tʰ tʼ n t͡ɬ t͡ɬʰ t͡ɬʼ ɬ l t͡ʃ t͡ʃʰ t͡ʃʼ ʃ j ʔ h
+O = s z ɬ l sˤ zˤ ʃ j χ xʷ χʷ ʁ w
+
+[pre]
+[ʔɂꞌ] > ʼ
+í > i
+á > a
+é > e
+ó > o
+ú > u
+[ɨ́] > ɨ
+ŵ > w
+ł > lh
+
+[map]
+a > æ
+e > ɛ
+i > i
+ɨ > ɪ
+o > ʊ
+u > u
+m > m
+n > n
+b > p
+c > k
+p > pʰ
+d > t
+t > tʰ
+tʼ > tʼ
+dz > t͡s
+ts > t͡sʰ
+tsʼ > t͡sʼ
+dl > t͡ɬ
+tl > t͡ɬʰ
+tlʼ > t͡ɬʼ
+dẑ > t͡sˤ
+tŝ > t͡sˤʰ
+tŝʼ > t͡sˤʼ
+j > t͡ʃ
+ch > t͡ʃʰ
+chʼ > t͡ʃʼ
+g > k
+k > kʰ
+kʼ > kʼ
+gw > kʷ
+kw > kʷʰ
+kwʼ > kʷʼ
+gg > q
+q > qʰ
+qʼ > qʼ
+ggw > qʷ
+qw > qʷʰ
+qwʼ > qʷʼ
+f > f
+v > v
+s > s
+lh > ɬ
+ŝ > sˤ
+sh > ʃ
+wh > xʷ
+x > χ
+xw > χʷ
+h > h
+z > z
+l > l
+ẑ > zˤ
+y > j
+w > w
+r > ʁ
+rw > ʁʷ
+ʼ > ʔ
+- > 0
+
+[post]
+// tense vowels are lax before a final h
+i > ɪ / _h#
+u > ʊ / _h#
+æ > ɛ / _h#
+// after a pharyngealized consonant: a lax vowel, then the next one
+i > ə i / {S}{L}{N}+_
+{L} > {LF} / {S}{L}{N}+_
+u > o / {S}{L}{N}+_
+æ > a / {S}{L}{N}+_
+// before a flat consonant
+i > e / _{*}*{S} | _{Q}
+u > o / _{*}*{S} | _{Q}
+æ > a / _{*}*{S} | _{Q}
+{L} > {LF} / _{*}*{S} | _{Q}
+// right after one
+i > ə i / ({S}|{Q})_
+u > o / ({S}|{Q})_
+æ > a / ({S}|{Q})_
+{L} > {LF} / ({S}|{Q})_
+// vowel + n before a continuant of the same syllable
+i n > ĩ / _{O}(#|{N}|{S}|{Q})
+ɪ n > ɪ̃ / _{O}(#|{N}|{S}|{Q})
+u n > ũ / _{O}(#|{N}|{S}|{Q})
+ʊ n > ʊ̃ / _{O}(#|{N}|{S}|{Q})
+æ n > æ̃ / _{O}(#|{N}|{S}|{Q})
+ɛ n > ɛ̃ / _{O}(#|{N}|{S}|{Q})
+e n > ẽ / _{O}(#|{N}|{S}|{Q})
+o n > õ / _{O}(#|{N}|{S}|{Q})
+a n > ã / _{O}(#|{N}|{S}|{Q})
+ə n > ə̃ / _{O}(#|{N}|{S}|{Q})
+
+[stress]
+none

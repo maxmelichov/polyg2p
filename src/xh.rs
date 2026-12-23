@@ -171,7 +171,7 @@ fn units(w: &[u8]) -> Vec<(String, bool)> {
                 push("ŋɡ", false);
                 i += 1;
             }
-            b'n' if a == b'k' => push("ŋ", false),
+            b'n' if matches!(a, b'k' | b'K') => push("ŋ", false),
             b'n' if (a == b't' || a == b'd') && b == b'y' || a == b'j' => push("ɲ", false),
             b'n' if a == b't' && b == b's' && d == b'h' => push("ɲ", false),
             b'n' if a == b'z' => push("nd", false),
@@ -190,7 +190,7 @@ fn units(w: &[u8]) -> Vec<(String, bool)> {
                 let after_m = i > 0 && w[i - 1] == b'm' && !(i == 2 && w[0] == b'u');
                 push(if after_m { "b" } else { "ɓ" }, false);
             }
-            b'k' => push("k", false),
+            b'k' | b'K' => push("k", false),
             b'j' => push("dʒ", false),
             b'g' => push("ɡ", false),
             b'y' => push("j", false),
@@ -221,7 +221,7 @@ pub fn word(w: &str) -> String {
     if lw.is_empty() {
         return String::new();
     }
-    let us = units(&lw);
+    let us = units(&crate::zu::foreign_letters(&lw));
     let nuclei: Vec<usize> = us.iter().enumerate().filter(|(_, u)| u.1).map(|(i, _)| i).collect();
     let mut out = String::new();
     let pen = if nuclei.len() >= 2 { Some(nuclei[nuclei.len() - 2]) } else { None };
@@ -437,6 +437,12 @@ mod tests {
             ("nje", "ɲdʒe"),
             ("isixeko", "isiǁˈeko"),
             ("utshaba", "utʃʰˈaɓa"),
+            ("utywala", "ucwˈala"),
+            ("ummandla", "ummˈandɮa"),
+            // names
+            ("antarctic", "antˈarktik"),
+            ("auckland", "aˈukland"),
+            ("cherry", "ǀʰˈeri"),
             ("intshukumo", "iɲtʃukˈumo"),
             ("iibhodi", "iːbˈodi"),
             ("inyhweba", "iɲ\u{325}wˈeɓa"),

@@ -73,7 +73,7 @@ n > ŋ / _[kgqx] | _c~[eihéí]
 nn > n
 ñ > ɲ
 ng > ŋ
-ng > ŋ ɡ / _[rl]
+ng > ŋ ɡ / _r | #i_l | #ini_l
 ngg > ŋ ɡ
 o > w / a_#
 p > p
@@ -1075,6 +1075,7 @@ mipadayag mipadajˈaɡ
 mipakita mipakˈitaʔ
 mipalit mipalˈit
 mipaubos mipaʔubˈos
+minglanilla miŋɡlanˈilja
 mipauli mipaʔˈuliʔ
 mipili mipˈiliʔ
 mirabilis miɾabilˈis
@@ -1896,6 +1897,7 @@ yuta jˈutaʔ
 // end of table
 
 [num]
+// native words to ten, the Spanish-derived ones above it and in large numbers (Wikipedia "Cebuano numerals", "Cebuano language")
 0: sero
 1: usa
 2: duha
@@ -1906,22 +1908,46 @@ yuta jˈutaʔ
 7: pito
 8: walo
 9: siyam
-10: napulo[ ug >>]
-20: kaluhaan[ ug >>]
-30: katloan[ ug >>]
-40: kap-atan[ ug >>]
-50: kalim-an[ ug >>]
-60: kan-uman[ ug >>]
-70: kapitoan[ ug >>]
-80: kawaloan[ ug >>]
-90: kasiyaman[ ug >>]
-100: << ka gatos[ >%rest>]
-1000: << ka libo[ >%rest>]
-1000000: << ka milyon[ >%rest>]
-1000000000: << ka bilyon[ >%rest>]
-%rest
-0: ug =%main=
-10: =%main=
+10: napulo
+11: =%spanish=
+1000000: << ka milyon[ >%spanish>]
+1000000000: << ka bilyon[ >%spanish>]
+%spanish
+0: sero
+1: uno
+2: dos
+3: tres
+4: kwatro
+5: singko
+6: says
+7: siyete
+8: otso
+9: nuybe
+10: diyés
+11: onse
+12: dose
+13: trese
+14: katorse
+15: kinse
+16: disisáys
+17: disisiyéte
+18: disiyótso
+19: disinuybe
+20: baynte[ >>]
+30: traynta[y >>]
+40: kwarenta[y >>]
+50: singkwenta[y >>]
+60: sesenta[y >>]
+70: setenta[y >>]
+80: otsenta[y >>]
+90: nobenta[y >>]
+100: siyén
+101: siyento >>
+200: << siyentos[ >>]
+500: kinyentos[ >>]
+600: << siyentos[ >>]
+1000: mil[ >>]
+2000: << mil[ >>]
 
 [symbols]
 % = porsiyento

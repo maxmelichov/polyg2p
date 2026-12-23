@@ -9,11 +9,14 @@ ast_latn_narrow.
 Numbers: the Wiktionary number module and Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Asturian"; miles de
 millones as in the FLORES-200 sentences.
 
+Final unaccented *-iu* is `ju` (*cambiu, espaciu*; *fríu* carries an accent), as the gold has it in *espaciu, edificiu, craniu*.
+Ordinals (*1.ª, 15.º*) are from the same Wiktionary module, a bare º above ten (*30º*) is a degree sign and leaves the cardinal; Roman numerals of two letters and more are numbers.
+
 ## Score (WikiPron `ast_latn_broad` + `narrow`; espeak-ng has no Asturian voice)
 
 | split | words | broad acc / PER | lang acc / PER |
 |---|---|---|---|
-| dev | 3349 | 77.4% / 3.6% | 99.0% / 0.2% |
+| dev | 3349 | 79.2% / 3.1% | 99.0% / 0.2% |
 | test (once, 2026-12-22) | 822 | 75.1% / 3.8% | 99.1% / 0.1% |
 
 The narrow file marks spirants, nasalised vowels and dental stops; `tools/collapse_ast.py` folds those allophones and the place of a nasal.

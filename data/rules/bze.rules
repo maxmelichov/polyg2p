@@ -1,0 +1,151 @@
+// Jenaama Bozo (Mali), also Sorogaama; the Bozo alphabet of the DNAFLA (Mali).
+// Sources: Wikipedia "Bozo language" (alphabet of the DNAFLA 1993, doubled vowels long, vowel + n nasal); Heath, "A Grammar of Jenaama-Sorogaama of Djenné" (2022), 3.2 and 3.3 (sounds:
+// c affricated, j = [ɟ], r a tap, nasals before stops), 4.6 (numbers); numbers also: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Jenaama Bozo".
+// n after a vowel makes it nasal at the end of a word and before y w f s h l r; before a stop it stays a nasal in the place of the stop. x is not among the sounds Heath gives for
+// Djenné; as in the other languages of Mali it is read [x].
+// The tones are not in the alphabet; marks of linguistic texts are dropped, nothing is guessed. There is no word stress (Heath 3.1.2).
+// Numbers: Heath's forms for Djenné in this alphabet, without tones; fifty is 40 + 10, seventy 60 + 10, eighty "the Bambara hundred". No word for zero was found. Letter
+// names are the French ones, as in bm.rules.
+name = Jenaama Bozo
+alias = bozo jenaama sorogama sorogaama bozo-jenaama
+script = Latn
+status = unmeasured
+
+[pre]
+ε > ɛ
+[áàâǎā] > a
+[éèêě] > e
+[íìîǐ] > i
+[óòôǒ] > o
+[úùûǔ] > u
+[́̀̂̌̄] > 0
+ny > ɲ / #_
+
+[map]
+a > a
+aa > aː
+e > e
+ee > eː
+ɛ > ɛ
+ɛɛ > ɛː
+i > i
+ii > iː
+o > o
+oo > oː
+ɔ > ɔ
+ɔɔ > ɔː
+u > u
+uu > uː
+b > b
+c > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+j > ɟ
+k > k
+l > l
+ll > lː
+m > m
+an > ã / _(#|[ywfshlrx]|-[ywfshlrx])
+aan > ãː / _(#|[ywfshlrx]|-[ywfshlrx])
+en > ẽ / _(#|[ywfshlrx]|-[ywfshlrx])
+een > ẽː / _(#|[ywfshlrx]|-[ywfshlrx])
+ɛn > ɛ̃ / _(#|[ywfshlrx]|-[ywfshlrx])
+ɛɛn > ɛ̃ː / _(#|[ywfshlrx]|-[ywfshlrx])
+in > ĩ / _(#|[ywfshlrx]|-[ywfshlrx])
+iin > ĩː / _(#|[ywfshlrx]|-[ywfshlrx])
+on > õ / _(#|[ywfshlrx]|-[ywfshlrx])
+oon > õː / _(#|[ywfshlrx]|-[ywfshlrx])
+ɔn > ɔ̃ / _(#|[ywfshlrx]|-[ywfshlrx])
+ɔɔn > ɔ̃ː / _(#|[ywfshlrx]|-[ywfshlrx])
+un > ũ / _(#|[ywfshlrx]|-[ywfshlrx])
+uun > ũː / _(#|[ywfshlrx]|-[ywfshlrx])
+n > m / _([pb]|-[pb])
+n > ŋ / _([kg]|-[kg])
+n > ɲ / _([cj]|-[cj])
+n > n
+nn > nː
+ɲ > ɲ
+ŋ > ŋ
+p > p
+r > ɾ
+s > s
+t > t
+v > v
+w > w
+x > x
+y > j
+z > z
+- > 0
+' > 0
+
+[stress]
+none
+
+[num]
+%card
+1: sanna
+2: pende
+3: sigen
+4: natan
+5: kuwɔn
+6: tuumi
+7: yiyeni
+8: segi
+9: kapi
+10: cɛmi
+11/10: cɛmɛɛ->%unit>
+20: tampende
+21/10: tampenee->%unit>
+30: tansigen
+31/10: tansigee->%unit>
+40: dɛbɛ
+41/10: dɛbɛɛ->%unit>
+50: dɛbɛɛ-cɛmi
+51/10: dɛbɛɛ-cɛmɛɛ->%unit>
+60: taanumasigen
+61/10: taanumasigeen->%unit>
+70: taanumasigeen-cɛmi
+71/10: taanumasigeen-cɛmɛɛ->%unit>
+80: bambara yoro
+81/10: bambara yoroyen->%unit>
+90: bambara yoroyen-cɛmi
+91/10: bambara yoroyen-cɛmɛɛ->%unit>
+100: yoro[ en >%unit>]
+200: yoro <<[ en >%unit>]
+1000: musu[ en >%unit>]
+2000: musu <<[ en >%unit>]
+1000000: milyon[ en >%unit>]
+2000000: milyon <<[ en >%unit>]
+%unit
+1: koon
+2: =%card=
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

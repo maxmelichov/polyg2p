@@ -20,3 +20,12 @@ endings and negation are not modelled; the lenition of б between vowels and oth
 
 Changed 2026-12-22 after the test score, for a defect seen in running text: к before a second consonant at the start of a word (only in Russian
 loans: класс, кран) is [k], not [q]; dev unchanged.
+
+Changed 2026-12-23:
+
+* Borrowed words keep the velars `k ɡ` before back vowels (Kara 2003, p. 14, cited in en.wikipedia.org/wiki/Kyrgyz_phonology). Two signs of a borrowed word were
+  added: a front vowel right before к г with a back vowel after them, which vowel harmony rules out (Америка, Арктика, республика), and for г also a
+  first letter в ф ц (вагон, цыган); later in the word that letter may stand before the native dative -га, which keeps `ʁ` (Москвага, улицага). Kara speaks of Persian and
+  Arabic loans; the page above gives no rule for Russian ones, so that these signs also hold for them is an extension. Dev unchanged. Loans without such a sign (космос, структура, Португалия) are still read with `q ʁ`.
+* `км²` is чарчы километр (Unicode CLDR `common/main/ky.xml`); `1767-ж.` is the ordinal with жылы, whatever word follows;
+  a Roman numeral before кылым is an ordinal.

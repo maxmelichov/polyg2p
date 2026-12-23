@@ -12,7 +12,7 @@
 //! * a doubled consonant is long (`ː`), `pp tt kk` likewise: the third (overlong) degree is not
 //!   written in the orthography and is not marked;
 //! * `b d g` are the unaspirated lenis stops, written `b d ɡ` as spelled; `p t k` are written `p t k`;
-//! * `ng` is `ŋk`, `nk` is `ŋk`, `š ž` are `ʃ ʒ`, `h` is `h`, `j` is `j`, `v` is `v`;
+//! * `ng` is `ŋɡ` (panga pɑŋɡɑ, Wikipedia "Estonian phonology"), `nk` is `ŋk`, `š ž` are `ʃ ʒ`, `h` is `h`, `j` is `j`, `v` is `v`;
 //! * loan letters `c q w x z f` are mapped to `k k v ks s f`.
 //! Quantity degree 3 is not in the spelling (kooli is both the genitive with degree 2 and the partitive with degree 3) and
 //! is left unmarked.
@@ -76,6 +76,8 @@ const CASES: &[&str] = &["", "d", "l", "lt", "le", "s", "st", "sse", "ga", "ks",
 
 /// Byte offset where the stressed syllable's vowel starts: the first vowel, or a later one in a loan.
 fn stress_at(lw: &str) -> usize {
+    // seitsekümmend: a compound, not a loan in -end
+    let lw = lw.strip_suffix("kümmend").filter(|h| !h.is_empty()).unwrap_or(lw);
     let c: Vec<(usize, char)> = lw.char_indices().collect();
     let v = |i: usize| c.get(i).is_some_and(|x| vowel(x.1).is_some());
     let first = (0..c.len()).find(|&i| v(i)).unwrap_or(0);
@@ -180,7 +182,7 @@ pub fn word(w: &str) -> String {
         if let Some(ph) = cons(ch) {
             let dbl = c.get(i + 1) == Some(&ch) && !matches!(ch, 'h' | 'j' | 'v');
             if ch == 'n' && c.get(i + 1) == Some(&'g') {
-                out.push_str("ŋk");
+                out.push_str("ŋɡ");
                 i += 2;
                 continue;
             }
@@ -465,7 +467,7 @@ mod tests {
     fn rules() {
         for (w, e) in [
             ("kool", "kˈoːl"), ("maa", "mˈɑː"), ("kapp", "kˈɑpː"), ("õde", "ˈɤde"), ("jäätis", "jˈæːtis"), ("tütar", "tˈytɑr"),
-            ("linn", "lˈinː"), ("hing", "hˈiŋk"), ("tänav", "tˈænɑv"), ("ülikool", "ˈylikoːl"), ("šokolaad", "ʃˈokolɑːd"),
+            ("linn", "lˈinː"), ("hing", "hˈiŋɡ"), ("pank", "pˈɑŋk"), ("seitsekümmend", "sˈeitsekymːend"), ("tänav", "tˈænɑv"), ("ülikool", "ˈylikoːl"), ("šokolaad", "ʃˈokolɑːd"),
             ("ja", "jɑ"), ("tere", "tˈere"),
         ] {
             assert_eq!(p(w), e, "{w}");
@@ -476,7 +478,7 @@ mod tests {
     fn loan_stress_and_palatalisation() {
         for (w, e) in [
             ("baleriin", "bɑlerˈiːn"), ("operatsioon", "operɑtsiˈoːn"), ("hotell", "hotˈelː"), ("devalveerima", "devɑlvˈeːrimɑ"), ("raudtee", "rˈɑudteː"), ("keskkool", "kˈeskːoːl"),
-            ("restoran", "rˈestorɑn"), ("tegemist", "tˈeɡemist"), ("kotti", "kˈotʲːi"), ("palk", "pˈɑlʲk"), ("tantsima", "tˈɑnʲtsimɑ"), ("kasti", "kˈɑsʲti"), ("hani", "hˈɑni"), ("ringi", "rˈiŋki"),
+            ("restoran", "rˈestorɑn"), ("tegemist", "tˈeɡemist"), ("kotti", "kˈotʲːi"), ("palk", "pˈɑlʲk"), ("tantsima", "tˈɑnʲtsimɑ"), ("kasti", "kˈɑsʲti"), ("hani", "hˈɑni"), ("ringi", "rˈiŋɡi"),
         ] {
             assert_eq!(super::word(w), e, "{w}");
         }

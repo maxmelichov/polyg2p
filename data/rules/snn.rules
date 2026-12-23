@@ -1,0 +1,139 @@
+// Siona of Ecuador (Baicoca), the spelling of O. and M. Johnson (SIL), in use in the communities.
+// Sources: M. Bruil, "Clause-typing and evidentiality in Ecuadorian Siona" (Leiden, 2014), chapter 3: sounds and their variants, 3.6 nasal harmony, 3.7 with table 3.14
+// (sound, letter); M. Bruil and J. Stewart, "Phonetics and phonology of nasality in Ecuadorian Siona" (Phonological Data & Analysis 4.3, 2022, CC BY), note 6: ju = hʷ, underline = nasal.
+// b d g gü and ts are the creaky p̰ t̰ k̰ k̰ʷ s̰; b is β and r (the d of the middle of a word) ɾ between vowels; ts is s inside a word. c qu = k, qü = kʷ, gu before e i ë = g, cu gu gü before
+// another vowel = kʷ k̰ʷ, hu = w, j = h, y = j and ñ its nasal form, ë = ɨ, ' = ʔ.
+// Nasal vowels are underlined, not after m n ñ; nasality goes on over w y j ' to the next vowels, and back to a vowel in the same syllable.
+// An h that is not written stands before a voiceless consonant after a first syllable with one short vowel (beto behto, yequë jehkɨ; Bruil 3.4.2.3): stems with a long vowel,
+// which the spelling does not show either (ñato ɲãːto), get it wrongly.
+// Stress: Bruil finds no evidence for stress or tone. Numbers are left out: Wheeler gives 1 to 4 only, for Colombia.
+name = Siona
+alias = baicoca ecuadorian-siona siona-ec
+script = Latn
+status = unmeasured
+
+[classes]
+V = a e i o u ë
+W = a e i ë
+VO = a e i o u ɨ
+VN = ã ẽ ĩ õ ũ ɨ̃
+K = p t k kʷ t͡ʃ s
+O = p pʰ t k kʷ t͡ʃ s p̰ t̰ k̰ k̰ʷ s̰ β ɾ h hʷ w j m n ɲ ʔ l f
+
+[pre]
+[’‘ʼʻ´`ꞌ] > '
+{V}̨ > {V}̱
+ą > a̱
+ę > e̱
+į > i̱
+ǫ > o̱
+ų > u̱
+ã > a̱
+ẽ > e̱
+ĩ > i̱
+õ > o̱
+ũ > u̱
+á > a
+é > e
+í > i
+ó > o
+ú > u
+à > a
+ü > u / {V}_
+[̠̲] > ̱
+ä > ë
+'' > '
+// gu̱i in some texts for gui̱
+gu̱i > gui̱
+gu̱e > gue̱
+gu̱ë > guë̱
+
+[map]
+a > a
+i > i
+u > u
+ë > ɨ
+a̱ > ã
+i̱ > ĩ
+u̱ > ũ
+ë̱ > ɨ̃
+m > m
+n > n
+ñ > ɲ
+h > h
+hu > w / _[aeioë]
+' > ʔ
+// letters of Spanish names
+f > f
+l > l
+z > s
+x > ks
+// letters of the language
+e > e
+o > o
+e̱ > ẽ
+o̱ > õ
+p > p
+t > t
+k > k
+c > k
+qu > k
+qü > kʷ
+cu > kʷ / _{W}
+ku > kʷ / _{W}
+ch > t͡ʃ
+b > p̰ / #_
+b > β
+d > t̰
+r > ɾ
+g > k̰
+gu > k̰ / _[eië]
+gu > k̰ʷ / _[ao]
+gü > k̰ʷ
+s > s
+ts > s̰ / #_
+ts > s
+ju > hʷ / _{W}
+j > h
+y > j
+v > β
+w > w
+
+[post]
+{VO} > {VN} / [nɲm]_
+j > ɲ / _{VN}
+{VO} >> {VN} / {VN}(w|j|ɲ|h|ʔ)?_
+{VO} > {VN} / _{VN}
+j > ɲ / _{VN}
+0 > h / #({O})?({VO}|{VN})_{K}({VO}|{VN})
+
+[stress]
+none
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = e
+f = efe
+g = xe
+h = at͡ʃe
+i = i
+j = xota
+k = ka
+l = ele
+m = eme
+n = ene
+o = o
+p = pe
+q = ku
+r = ere
+s = ese
+t = te
+u = u
+v = ube
+w = doble be
+x = ekis
+y = je
+z = seta

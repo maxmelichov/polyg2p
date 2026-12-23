@@ -152,12 +152,16 @@ const CODAS: &[&str] = &[
 /// Spell `w` letter by letter: secondary stress on each letter, primary on the last.
 pub fn spell(w: &str, lang: Lang) -> Option<String> {
     let table = names(lang)?;
-    let letters: Vec<&str> = w
+    // hu: sz is one letter, named esz (MSZP, NSZK)
+    let hu_sz = lang == Lang::Hu && w.to_ascii_lowercase().contains("sz");
+    let digraph = if hu_sz { w.to_ascii_lowercase().replace("sz", "ſ") } else { String::new() };
+    let letters: Vec<&str> = (if hu_sz { digraph.as_str() } else { w })
         .chars()
         .filter(|c| c.is_alphabetic())
         .filter_map(|c| match c.to_lowercase().next().unwrap_or(c) {
             'ñ' => Some("eɲe"),
             'ç' => Some(match lang { Lang::Fr => "sesedij", _ => "sedilja" }),
+            'ſ' if hu_sz => Some("ɛss"),
             'ß' => Some("ɛstsɛt"),
             c if c.is_ascii_alphabetic() => Some(table[(c as u8 - b'a') as usize]),
             _ => None,
@@ -166,6 +170,11 @@ pub fn spell(w: &str, lang: Lang) -> Option<String> {
     let mut out = String::new();
     for (k, &name) in letters.iter().enumerate() {
         let mark = if k + 1 == letters.len() { "ˈ" } else { "ˌ" };
+        if name.contains('ˈ') {
+            // a name of two syllables and more marks its own stress (ast `ˈefe`)
+            out.push_str(&name.replace('ˈ', mark));
+            continue;
+        }
         let pos = name.find(|c: char| V.contains(c)).unwrap_or(0);
         out.push_str(&name[..pos]);
         out.push_str(mark);
@@ -185,14 +194,21 @@ pub fn cyrillic_acronym(w: &str, lang: Lang, shouted: bool) -> Option<String> {
     }
     if matches!(lang, Lang::Bg | Lang::Mk | Lang::Sr | Lang::Bs) {
         let listed = match lang {
+            // lexicalized with full letter names (Wikipedia, Macedonian phonology)
+            Lang::Mk if w == "СССР" => return Some("е́с е́с е́с е́р".into()),
+            Lang::Mk if w == "МТ" => return Some("е́м те́".into()),
             Lang::Bg => matches!(w, "ЕС" | "ВМРО"),
-            Lang::Mk => matches!(w, "ЕУ" | "ВМРО"),
+            Lang::Mk => matches!(w, "ЕУ" | "ВМРО" | "ОН" | "ООН"),
             _ => matches!(w, "ЕУ" | "УН" | "САД" | "ОУН"),
         };
         if !listed && letters.iter().any(|c| "АЕИОУЪЮЯ".contains(*c)) {
             return None;
         }
         return Some(letters.iter().map(|&c| balkan_letter(c, lang)).collect::<Option<Vec<_>>>()?.join(" "));
+    }
+    // be: only the vowelless ones (СССР); ЗША is a word [ʂːa] (Wiktionary)
+    if lang == Lang::Be {
+        return letters.iter().map(|&c| be_letter(c)).collect::<Option<Vec<_>>>().map(|v| v.join(" "));
     }
     let vowels = if uk { "АЕЄИІЇОУЮЯ" } else { "АЕЁИОУЫЭЮЯ" };
     let vowel = |c: &char| vowels.contains(*c);
@@ -214,6 +230,16 @@ pub fn cyrillic_acronym(w: &str, lang: Lang, shouted: bool) -> Option<String> {
 /// The accent keeps those spelled like a clitic (`се`, `не`) stressed.
 fn balkan_letter(c: char, lang: Lang) -> Option<&'static str> {
     let sr = matches!(lang, Lang::Sr | Lang::Bs);
+    // the Macedonian consonants are named with a schwa: ДДВ дъ дъ въ, ОН о нъ (Wiktionary)
+    if lang == Lang::Mk {
+        return Some(match c {
+            'А' => "а́", 'Е' => "е́", 'И' => "и́", 'О' => "о́", 'У' => "у́",
+            'Б' => "бъ́", 'В' => "въ́", 'Г' => "гъ́", 'Д' => "дъ́", 'Ѓ' => "ѓъ́", 'Ж' => "жъ́", 'З' => "зъ́", 'Ѕ' => "ѕъ́", 'Ј' => "јъ́", 'К' => "къ́", 'Л' => "лъ́",
+            'Љ' => "љъ́", 'М' => "мъ́", 'Н' => "нъ́", 'Њ' => "њъ́", 'П' => "пъ́", 'Р' => "ръ́", 'С' => "съ́", 'Т' => "тъ́", 'Ќ' => "ќъ́", 'Ф' => "фъ́", 'Х' => "хъ́",
+            'Ц' => "цъ́", 'Ч' => "чъ́", 'Џ' => "џъ́", 'Ш' => "шъ́",
+            _ => return None,
+        });
+    }
     Some(match c {
         'А' => "а́", 'Б' => "бе́", 'В' => "ве́", 'Г' => "ге́", 'Д' => "де́", 'Е' => "е́", 'Ж' => "же́", 'З' => "зе́", 'И' => "и́", 'К' => "ка́",
         'Л' => if sr { "ел" } else { "ле́" }, 'М' => if sr { "ем" } else { "ме́" }, 'Н' => if sr { "ен" } else { "не́" }, 'О' => "о́", 'П' => "пе́",
@@ -221,8 +247,16 @@ fn balkan_letter(c: char, lang: Lang) -> Option<&'static str> {
         'Х' => "ха́", 'Ц' => "це́", 'Ч' => "че́", 'Ш' => if sr { "еш" } else { "ше́" },
         'Й' if lang == Lang::Bg => "йе́", 'Щ' if lang == Lang::Bg => "ще́", 'Ъ' if lang == Lang::Bg => "ъ́", 'Ю' if lang == Lang::Bg => "ю́",
         'Я' if lang == Lang::Bg => "я́",
-        'Ј' => "је́", 'Љ' => "ље́", 'Њ' => "ње́", 'Џ' => "џе́", 'Ђ' if sr => "ђе́", 'Ћ' if sr => "ће́", 'Ѓ' if !sr => "ѓе́", 'Ќ' if !sr => "ќе́",
-        'Ѕ' if !sr => "ѕе́",
+        'Ј' => "је́", 'Љ' => "ље́", 'Њ' => "ње́", 'Џ' => "џе́", 'Ђ' if sr => "ђе́", 'Ћ' if sr => "ће́",
+        _ => return None,
+    })
+}
+
+/// Names of the Belarusian consonants (бэ, вэ, ... эл, эм); `None` for a vowel.
+fn be_letter(c: char) -> Option<&'static str> {
+    Some(match c {
+        'Б' => "бэ", 'В' => "вэ", 'Г' => "гэ", 'Д' => "дэ", 'Ж' => "жэ", 'З' => "зэ", 'К' => "ка", 'Л' => "эл", 'М' => "эм", 'Н' => "эн", 'П' => "пэ", 'Р' => "эр",
+        'С' => "эс", 'Т' => "тэ", 'Ф' => "эф", 'Х' => "ха", 'Ц' => "цэ", 'Ч' => "чэ", 'Ш' => "ша",
         _ => return None,
     })
 }
@@ -266,11 +300,20 @@ pub fn spell_cyrillic_acronyms(text: &str, lang: Lang) -> std::borrow::Cow<'_, s
         }
         let w: String = chars[st..i].iter().collect();
         let joined = |k: Option<&char>| k.is_some_and(|c| matches!(c, '-' | '\'' | '’' | '‐' | '_'));
-        let spelled = if w.chars().all(|c| c.is_uppercase()) && !joined(st.checked_sub(1).and_then(|k| chars.get(k))) && !joined(chars.get(i)) {
+        // СБУ-шник is left alone, a case ending after the hyphen (НПВС-ом, МВР-то) is not
+        let ending = lang != Lang::Ru && chars.get(i) == Some(&'-') && {
+            let n = chars[i + 1..].iter().take_while(|c| c.is_alphabetic()).count();
+            (1..=3).contains(&n) && chars[i + 1..i + 1 + n].iter().all(|c| c.is_lowercase()) && !joined(chars.get(i + 1 + n))
+        };
+        let spelled = if w.chars().all(|c| c.is_uppercase()) && !joined(st.checked_sub(1).and_then(|k| chars.get(k))) && (ending || !joined(chars.get(i))) {
             cyrillic_acronym(&w, lang, shouted)
         } else {
             None
         };
+        if ending && spelled.is_some() {
+            // the ending joins the last letter name
+            i += 1;
+        }
         out.push_str(&spelled.unwrap_or(w));
     }
     out.into()

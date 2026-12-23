@@ -9,6 +9,13 @@
 //! unstressable suffix (negative -ma, copula -dır, -ca, -la, the person ending -san), the loan endings -iya, -ika, -tor
 //! and the surnames in -ov(a) -yev(a).
 //!
+//! At the end of a word or of a stem before a consonant suffix (the orthoepy norms of 2021, 3.6, 3.10-3.12):
+//! * the k of a native word of two or more syllables is the voiceless `ç` (`çörək` tʃœɾˈæç, `birlikdə` biɾliçdˈæ; not `tək`, nor loans);
+//! * b c d g are voiceless, but for the words of one syllable with one final consonant (`cavab` dʒavˈap, `kəndlər` cæntlˈæɾ; `ad` ˈad);
+//! * q is `x` after a back vowel (`almaq`), `k` after a front vowel or a consonant and in -loq (`müttəfiq`, `şərq`, `filoloq`: loans).
+//!
+//! The yy of the endings -iyyat, -iyyət, -iyyə is one `j`; qq is `kɡ` (`doqquz` dokɡˈuz).
+//!
 //! Differences from espeak, on purpose: a q at the end of a stem is `x` (`almaq` aɫmˈax, `balıqçı` baɫɯxtʃˈɯ; espeak `ɡ` before a suffix), n is `ŋ` before a velar (`bank`); ğ is `ɣ` between vowels (espeak drops it and lengthens the
 //! vowel: ağac `ˈaːdʒ`; the Wiktionary data and the spelling keep a consonant), and a `k` is `c`
 //! only next to a front vowel (espeak writes `c` for any intervocalic k and `ç` for a final one).
@@ -54,8 +61,42 @@ const SUFFIXES: &[&str] = &[
     "mız", "miz", "muz", "müz", "ımız", "imiz", "umuz", "ümüz", "lı", "li", "lu", "lü", "sız", "siz", "suz", "süz", "lıq", "lik", "luq", "lük", "çı", "çi", "çu", "çü", "ca", "cə", "la", "lə", "yla", "ylə", "dır", "dir", "dur", "dür", "sa", "sə", "kı", "ki", "dakı", "dəki", "dı", "di", "du", "dü", "am", "əm", "yam", "yəm", "san", "sən", "ıq", "ik",
 ];
 
+/// Is `rest` a chain of suffixes, each of which `fits` after what stands before it (the part of `rest` already read, the suffix)?
+fn suffixes(rest: &str, fits: impl Fn(&str, &str) -> bool) -> bool {
+    if rest.is_empty() {
+        return true;
+    }
+    let mut ends = vec![false; rest.len() + 1];
+    ends[0] = true;
+    for p in 0..rest.len() {
+        if ends[p] {
+            for s in SUFFIXES.iter().filter(|s| rest[p..].starts_with(**s) && fits(&rest[..p], s)) {
+                ends[p + s.len()] = true;
+            }
+        }
+    }
+    ends[rest.len()]
+}
+
 fn chain(rest: &str) -> bool {
-    rest.is_empty() || SUFFIXES.iter().any(|s| rest.strip_prefix(s).is_some_and(chain))
+    suffixes(rest, |_, _| true)
+}
+
+/// The same after a stem, with vowel harmony and the forms that the sound before asks for: `kənd` + li, not `respub` + li + ka.
+fn chain_after(stem: &[char], rest: &str) -> bool {
+    let round = |c: char| matches!(c, 'o' | 'ö' | 'u' | 'ü');
+    suffixes(rest, |read, s| {
+        let mut before = read.chars().rev().chain(stem.iter().rev().copied());
+        let Some(last) = before.next() else { return false };
+        let vowel = if is_vowel(last) { Some(last) } else { before.find(|&c| is_vowel(c)) };
+        let first = s.chars().next().unwrap_or(' ');
+        let after_vowel = matches!(first, 'm' | 'n' | 'y') || matches!(s, "sı" | "si" | "su" | "sü");
+        let joins = if is_vowel(last) { !is_vowel(first) } else { !after_vowel };
+        joins && match (vowel, s.chars().find(|&c| is_vowel(c))) {
+            (Some(v), Some(x)) => s == "ki" || is_front(v) == is_front(x) && (matches!(x, 'a' | 'ə') || round(v) == round(x)),
+            _ => true,
+        }
+    })
 }
 
 fn vowels(s: &str) -> usize {
@@ -149,8 +190,37 @@ fn stress_index(w: &str) -> usize {
     at.into_iter().min().unwrap_or(nv.saturating_sub(1))
 }
 
+/// Borrowed words whose final k stays a stop although their vowels agree: şərik (orthoepy norms 3.12.6), two words of the roots of şərik and mübarək,
+/// European words and (`-`) endings. Those in which a back vowel and a front one meet (mübarək, tədarük, malik, katolik, Mozambik) need no list.
+#[rustfmt::skip]
+const K_STOP: &[&str] = &[
+    "şərik", "müştərək", "təbrik", "lirik", "bişkek", "-fizik", "-linik", "-şevik", "-xnik", "-tnik", "-knik", "-trik", "-mik", "-fik", "etik", "-tetik", "-netik", "-metik", "-oetik", "-getik", "-letik", "-litik", "-ritik", "-stik", "-ntik", "-ptik",
+];
+
+/// Is the word up to its k a loan by its vowels or by `K_STOP`?
+fn borrowed_k(stem: &[char]) -> bool {
+    let mut v = stem.iter().rev().filter(|&&c| is_vowel(c));
+    if let (Some(&b), Some(&a)) = (v.next(), v.next()) {
+        if is_front(a) != is_front(b) {
+            return true;
+        }
+    }
+    let w: String = stem.iter().collect();
+    K_STOP.iter().any(|k| k.strip_prefix('-').map_or(w == *k, |e| w.ends_with(e)))
+}
+
 pub fn word(lw: &str) -> String {
     let s: Vec<char> = lw.chars().collect();
+    // d + a suffix in d (kənddə, mövcuddur); a dd before ı i u ü may be the long consonant of sərhəddi
+    let own_d = |i: usize| s[i] == 'd' && (matches!(s.get(i + 2), Some('a' | 'ə')) || s.get(i + 3) == Some(&'r'));
+    // the consonant at i closes the word, or the stem before a suffix that begins with a consonant
+    let closes = |i: usize| -> bool {
+        // no chain of suffixes is longer than this; the bound keeps a run of letters without spaces linear
+        s.len() - i <= 24 && s.get(i + 1).is_none_or(|&c| !is_vowel(c) && (c != s[i] || own_d(i))) && chain_after(&s[..=i], &s[i + 1..].iter().collect::<String>())
+    };
+    let stem_vowels = |i: usize| s[..i].iter().filter(|&&c| is_vowel(c)).take(2).count();
+    // b c d g are voiceless there, but not in a word of one syllable with one final consonant (ad, qab)
+    let devoiced = |i: usize| closes(i) && (stem_vowels(i) == 2 || stem_vowels(i) == 1 && !is_vowel(s[i - 1]) && s[i - 1] != s[i]);
     // nearest vowel's frontness around a consonant
     let front_at = |i: usize| -> bool {
         if let Some(&v) = s[i + 1..].iter().find(|&&c| is_vowel(c)) {
@@ -170,17 +240,26 @@ pub fn word(lw: &str) -> String {
             'ö' => "œ",
             'u' => "u",
             'ü' => "y",
+            'b' if devoiced(i) => "p",
             'b' => "b",
+            'c' if devoiced(i) => "tʃ",
             'c' => "dʒ",
             'ç' => "tʃ",
+            'd' if devoiced(i) => "t",
             'd' => "d",
             'f' => "f",
+            'g' if devoiced(i) => if front_at(i) { "c" } else { "k" },
             'g' => if front_at(i) { "ɟ" } else { "ɡ" },
             'ğ' => "ɣ",
             'h' => "h",
             'x' => "x",
             'j' => "ʒ",
+            'k' if i > 0 && matches!(s[i - 1], 'e' | 'ə' | 'i' | 'ö' | 'ü') && stem_vowels(i) == 2 && closes(i) && !borrowed_k(&s[..=i]) => "ç",
             'k' => if front_at(i) { "c" } else { "k" },
+            // the q of loans at the end: after a front vowel or a consonant (müttəfiq, şərq, haqq), -loq; not in təqdim, iqlim, where the root goes on
+            'q' if s.get(i + 1) == Some(&'q') && i + 2 == s.len() => "",
+            'q' if s.get(i + 1) == Some(&'q') => "k",
+            'q' if i > 0 && closes(i) && (i + 1 == s.len() || !is_vowel(s[i - 1]) || s[i - 1] == 'o' || stem_vowels(i) == 2) && (!matches!(s[i - 1], 'a' | 'ı' | 'o' | 'u') || s[..i].ends_with(&['l', 'o'])) => "k",
             // q at the end of a word or of a stem in -aq -ıq -uq is x (almaq aɫmˈax, balıqçı); elsewhere ɡ (nöqtə, proqram)
             'q' if i + 1 == s.len() => "x",
             'q' if i > 1 && matches!(s[i - 1], 'a' | 'ı' | 'u') && !is_vowel(s[i + 1]) && !matches!(s[i + 1], 'r' | 'q') => "x",
@@ -195,6 +274,7 @@ pub fn word(lw: &str) -> String {
             'ş' => "ʃ",
             't' => "t",
             'v' => "v",
+            'y' if i > 1 && s[i - 1] == 'i' && s.get(i + 1) == Some(&'y') && matches!(s.get(i + 2), Some('a' | 'ə')) && !lw.starts_with("niyyət") => "",
             'y' => "j",
             'z' => "z",
             'w' => "v",
@@ -236,6 +316,19 @@ fn below_1000(n: u128, out: &mut Vec<String>, one: bool) {
     if u > 0 {
         out.push(ONES[u].into());
     }
+}
+
+/// The ordinal: -(ı)ncı after the last vowel of the numeral (beşinci, altıncı, onuncu, üçüncü); dörd gives dördüncü.
+pub fn ordinal(n: u128) -> Option<String> {
+    let s = cardinal(n).join(" ");
+    let v = match s.chars().rev().find(|c| "aıoueəiöü".contains(*c))? {
+        'a' | 'ı' => 'ı',
+        'o' | 'u' => 'u',
+        'ö' | 'ü' => 'ü',
+        _ => 'i',
+    };
+    let link = if s.ends_with(|c| "aıoueəiöü".contains(c)) { String::new() } else { v.to_string() };
+    Some(format!("{s}{link}nc{v}"))
 }
 
 pub fn cardinal(n: u128) -> Vec<String> {
@@ -283,15 +376,57 @@ mod tests {
     fn letters_and_stress() {
         for (w, p) in [
             ("salam", "saɫˈam"),
-            ("kitab", "citˈab"),
+            ("kitab", "citˈap"),
             ("yaxşı", "jaxʃˈɯ"),
             ("çox", "tʃˈox"),
             ("gözəl", "ɟœzˈæl"),
-            ("məktəb", "mæctˈæb"),
+            ("məktəb", "mæctˈæp"),
             ("şəhər", "ʃæhˈæɾ"),
             ("dəniz", "dænˈiz"),
-            ("böyük", "bœjˈyc"),
-            ("ağac", "aɣˈadʒ"),
+            ("böyük", "bœjˈyç"),
+            ("birlikdə", "biɾliçdˈæ"),
+            ("böyüklər", "bœjyçlˈæɾ"),
+            ("tək", "tˈæc"),
+            ("şərik", "ʃæɾˈic"),
+            ("ağac", "aɣˈatʃ"),
+            ("ağacdan", "aɣatʃdˈan"),
+            ("ağacı", "aɣadʒˈɯ"),
+            ("cavab", "dʒavˈap"),
+            ("kəndlər", "cæntlˈæɾ"),
+            ("rəng", "ɾˈænc"),
+            ("kəndli", "cæntlˈi"),
+            ("kənddə", "cæntdˈæ"),
+            ("mövcuddur", "mœvdʒˈutduɾ"),
+            ("addan", "addˈan"),
+            ("respublika", "ɾespˈublika"),
+            ("respublikası", "ɾespublikasˈɯ"),
+            ("təqdim", "tæɡdˈim"),
+            ("iqlim", "iɡlˈim"),
+            ("loqman", "ɫoɡmˈan"),
+            ("siqnalı", "siɡnaɫˈɯ"),
+            ("məqsədi", "mæɡsædˈi"),
+            ("üfüqdən", "yfykdˈæn"),
+            ("fizik", "fizˈic"),
+            ("malik", "malˈic"),
+            ("akademik", "akademˈic"),
+            ("katolik", "katolˈic"),
+            ("bitik", "bitˈiç"),
+            ("yetik", "jetˈiç"),
+            ("estetik", "estetˈic"),
+            ("gəlirik", "ɟæliɾˈiç"),
+            ("ad", "ˈad"),
+            ("adlar", "adɫˈaɾ"),
+            ("addım", "addˈɯm"),
+            ("qab", "ɡˈab"),
+            ("doqquz", "dokɡˈuz"),
+            ("haqq", "hˈak"),
+            ("haqqında", "hakɡɯndˈa"),
+            ("müttəfiq", "myttæfˈik"),
+            ("filoloq", "fiɫˈoɫok"),
+            ("şərqdə", "ʃæɾkdˈæ"),
+            ("əhəmiyyət", "æhæmijˈæt"),
+            ("ədəbiyyatı", "ædæbijatˈɯ"),
+            ("niyyət", "nijjˈæt"),
             ("qız", "ɡˈɯz"),
             ("almaq", "aɫmˈax"),
         ] {
@@ -303,7 +438,7 @@ mod tests {
     fn stress_exceptions() {
         for (w, p) in [
             ("almaniya", "aɫmˈanija"), ("ekologiyanın", "ekoɫˈoɟijanɯn"), ("məmmədova", "mæmmˈædova"), ("istəmir", "istˈæmiɾ"), ("yazıram", "jazɯɾˈam"), ("almancaya", "aɫmandʒajˈa"), ("almanca", "aɫmˈandʒa"),
-            ("harada", "hˈaɾada"), ("fransada", "fɾˈansada"), ("yoxdur", "jˈoxduɾ"), ("tezliklə", "tezlˈiclæ"), ("balıqçı", "baɫɯxtʃˈɯ"), ("bank", "bˈaŋk"), ("nöqtə", "nœɡtˈæ"),
+            ("harada", "hˈaɾada"), ("fransada", "fɾˈansada"), ("yoxdur", "jˈoxduɾ"), ("tezliklə", "tezlˈiçlæ"), ("balıqçı", "baɫɯxtʃˈɯ"), ("bank", "bˈaŋk"), ("nöqtə", "nœɡtˈæ"),
         ] {
             assert_eq!(word(w), p, "{w}");
         }

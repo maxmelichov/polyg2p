@@ -1,0 +1,131 @@
+// Okanagan (Nsyilxcn; British Columbia, Washington), the alphabet of the Paul Creek Language Association, also with ɬ for ł and x̣ for x̌ and the ɣ of the
+// Westbank alphabet. A comma above marks the ejectives and the glottalised resonants, ʷ rounding.
+// Source: https://en.wikipedia.org/wiki/Okanagan_language (alphabet with IPA, consonant chart, vowels, stress).
+// Notation: values of the table of letters: c t͡ʃ (t͡s ~ t͡ʃ in the chart), c̓ t͡sʼ. s is s, also said ʃ. ḥ is in the Westbank alphabet without a value on
+// the page and has no rule: it loses its dot and is read h.
+// Stress: the written accent. The page: only i a u can have it; so a word with one of them and no accent has it there. Longer words without an
+// accent get no mark.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Okanagan", the forms of A. Mattina. ɬ joins the parts. The list has 100, 200,
+// 1000 (10 x 100) and 2000 (20 x 100); 300 to 900 are built here from the first parts of 30 to 90 in the same way.
+name = Okanagan
+alias = okanagan nsyilxcen nsyilxcn syilx colville
+script = Latn
+thousands = ,
+status = unmeasured
+apostrophe = ʼ always
+
+[classes]
+F = i a u
+C = p t t͡ʃ t͡s k kʷ q qʷ ʔ pʼ tʼ t͡ɬʼ t͡sʼ t͡ʃʼ kʼ kʷʼ qʼ qʷʼ ɬ s ʃ x xʷ χ χʷ h m n l j ɣ w ʕ ʕʷ mˀ nˀ lˀ jˀ wˀ ɣˀ ʕˀ ʕʷˀ r rˀ ə o
+
+[pre]
+(̓|̕|ꞌ) > ʼ
+ǝ > ə
+ł > ɬ
+λ > ƛ
+x̣ > x̌
+ʷʼ > ʼʷ
+
+[map]
+à > ˌa
+ì > ˌi
+ù > ˌu
+a > a
+á > ˈa
+i > i
+í > ˈi
+u > u
+ú > ˈu
+o > o
+ó > ˈo
+ə > ə
+ə́ > ˈə
+c > t͡ʃ
+č > t͡ʃ
+cʼ > t͡sʼ
+čʼ > t͡ʃʼ
+h > h
+k > k
+kʼ > kʼ
+kʷ > kʷ
+kʼʷ > kʷʼ
+l > l
+lʼ > lˀ
+ɬ > ɬ
+ƛ > t͡ɬʼ
+ƛʼ > t͡ɬʼ
+m > m
+mʼ > mˀ
+n > n
+nʼ > nˀ
+p > p
+pʼ > pʼ
+q > q
+qʼ > qʼ
+qʷ > qʷ
+qʼʷ > qʷʼ
+r > r
+rʼ > rˀ
+s > s
+š > ʃ
+t > t
+tʼ > tʼ
+w > w
+wʼ > wˀ
+x > x
+xʷ > xʷ
+x̌ > χ
+x̌ʷ > χʷ
+y > j
+yʼ > jˀ
+ɣ > ɣ
+ɣʼ > ɣˀ
+ʔ > ʔ
+ʼ > ʔ
+ʕ > ʕ
+ʕʼ > ʕˀ
+ʕʷ > ʕʷ
+ʕʼʷ > ʕʷˀ
+- > 0
+
+[stress]
+first {F} / #{C}*_{C}*#
+none
+
+[num]
+%main
+1: náqs
+2: ʔasíl
+3: kaʔɬís
+4: mús
+5: cílkst
+6: t̓áq̓əmkst
+7: sísp̓əlk̓
+8: tímɬ
+9: x̌x̌n̓út
+10: ʔúpənkst
+11: ʔùpənkstɬ>>
+20: ʔasəlʔúpənkst
+21: ʔàsəlʔùpənkstɬ>>
+30: kàʔɬəlʔúpənkst[ɬ>>]
+40: məsɬʔúpənkst[ɬ>>]
+50: cəlklʔúpənkst[ɬ>>]
+60: t̓áq̓mkɬʔupənkst[ɬ>>]
+70: səsp̓əlk̓ɬʔúpənkst[ɬ>>]
+80: təmɬʔúpənkst[ɬ>>]
+90: x̌əx̌n̓ɬʔúpənkst[ɬ>>]
+100: x̌əcəcíkst[ ɬ>>]
+200/100: <%c<x̌əcəcíkst[ ɬ>>]
+%c
+2: ʔàsəl
+3: kàʔɬəl
+4: məsɬ
+5: cəlkl
+6: t̓aq̓mkɬ
+7: səsp̓əlk̓ɬ
+8: təmɬ
+9: x̌əx̌n̓ɬ
+10: ʔùpənkstɬ
+11: =%main=ɬ
+20: ʔàsəlʔùpənkstɬ
+21: =%main=ɬ

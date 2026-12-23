@@ -170,3 +170,7 @@ diacritics on the vowels).
 - `eval_acc.py --data` passes the directory to the CLI, but this module
   reads `sv.lex` from the `POLYG2P_DATA` environment variable (the module
   contract has no data-dir parameter for rule-based languages).
+
+## 2026-12-23
+
+*sh* at the start or the end of a name and before a consonant is `ʃ` (*Shri, Bush, Bishkeks*); *NSA-chefen* and *FN-hus* spell the acronym, and the second member has the weaker stress.

@@ -1,0 +1,97 @@
+// Garo (A·chikku; Meghalaya, Assam, Bangladesh), the Latin alphabet with the raka · (glottal stop).
+// Sources: https://en.wikipedia.org/wiki/Garo_language (consonants, raka, i as i and ɯ, aspiration, s before front vowels, r in clusters);
+// Garo Primer of CIIL and NCERT (Mysuru 2024), which prints ɨ where i has its second value (kɨl, gɨtchak, chɨng·a, sogɨn) and has the numbers 1 to 20.
+// i is ɯ in a syllable closed by a consonant other than ·, else i. The spelling does not show where a verb stem ends: mina is read with i, the primer has
+// mɨna (mɨn-a).
+// Notation: p t k at the beginning of a word are pʰ tʰ kʰ, as the page says of every such word; r is ɾ, r after a consonant; no tones, no stress in the
+// sources.
+// Numbers: the primer; 21 to 2000 R. Burling in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy). hajal multiplies the number behind it.
+name = Garo
+alias = garo achikku
+script = Latn
+thousands = ,
+status = unmeasured
+
+[classes]
+V = a e i o u ɨ
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[text]
+[·•‧∙] > ʔ / {letter}_
+['’ʼ] > ʔ / {letter}_{letter}
+
+[pre]
+// a consonant with r or l begins the next syllable
+i > I / _{C}[rl]{V}
+i > ɨ / _{C}({C}|ʔ|#)
+i > ɨ / _ng({C}|ʔ|#)
+// ch and ng are one consonant
+ɨ > i / _ch{V}
+ɨ > i / _ng{V}
+I > i
+
+[map]
+a > a
+e > e
+i > i
+ɨ > ɯ
+o > o
+u > u
+ai > ai̯
+oi > oi̯
+ui > ui̯
+b > b
+ch > t͡ɕ
+tch > tt͡ɕ
+d > d
+g > ɡ
+h > h
+j > d͡ʑ
+k > kʰ / #_
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+p > pʰ / #_
+p > p
+r > ɾ
+r > r / [bdgkpst]_
+s > ɕ / _[ei]
+s > s
+t > tʰ / #_
+t > t
+w > w
+ʔ > ʔ
+// letters of loan words
+c > k
+f > f
+q > k
+v > v
+x > ks
+y > j
+z > z
+- > 0
+
+[stress]
+none
+
+[num]
+%main
+1: sa
+2: gni
+3: gittam
+4: bri
+5: bonga
+6: dok
+7: sni
+8: chet
+9: sku
+10: chikking
+// ʔ for the raka: [text], which reads ·, does not see number words
+11: chiʔ>>
+20: kolgrik[ >>]
+30: kolatchi[ >>]
+40: sot<<[ >>]
+100: ritcha<<[ >>]
+1000: hajal <<[ >>]

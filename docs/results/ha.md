@@ -25,7 +25,7 @@ the gold; we write `tsʼ`).
 
 ## Rules
 
-`sh ts c j r r̃ y` -> `ʃ tsʼ tʃ dʒ ɽ r j`; `ky gy ƙy` -> `tʃ dʒ tʃʼ`; `kw gw ƙw` -> `kʷ ɡʷ kʼʷ`; `ƴ` -> `ʔj`; a word-initial
+`sh ts c j r r̃ y` -> `ʃ tsʼ tʃ dʒ ɽ r j`; `ky gy ƙy` -> `kʲ ɡʲ kʲʼ`; `kw gw ƙw` -> `kʷ ɡʷ kʼʷ`; `ƴ` -> `ʔj`; a word-initial
 vowel gets `ʔ`; `ai au` stay two letters. `cardinal` writes `goma sha ɗaya`, `ashirin da biyu`, `ɗari biyu`, `dubu ɗaya`.
 
 ## Known gap
@@ -37,3 +37,9 @@ keeps it for short clitics), so write `ƴar` / `ƴa`. Inside a word the apostrop
 
 No letter rule changed: 99.1% before and after on the WikiPron development words. Clock times, `-5`, `5–10 kg`, thousands and units (`5 km`, `120 km/h`) are read; so are `Alh. Mal. Dr. Prof. d.s.`.
 Tone and vowel length are still not written: the only lists that have them are CC BY-SA.
+
+`ky gy ƙy` are now the palatalised velars `kʲ ɡʲ kʲʼ` (`kyau` `kʲau`, `ƙyama` `kʲʼama`), before `tʃ dʒ tʃʼ`: Wikipedia "Hausa language" lists
+them beside `tʃ dʒ` and gives only Gaananci, in Ghana, as merging the two. The gold writes them `c ɟ cʼ`; `tools/collapse_ha.py` folded that
+with `tʃ dʒ` and no longer does (99.1% before and after). `kky kkw` are long (`kyakkyawa` `kʲakʲːawa`). `k'y k'w` read as `ƙy ƙw`.
+In names `ck` is one `k` and a `y` between a consonant and anything but a vowel is `i`, also after `k g`, whose palatalised
+forms stand only before a vowel (`Rick`, `Perry`, `Kentucky` `kentuki`, `Egypt` `ʔeɡipt`).

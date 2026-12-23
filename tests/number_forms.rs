@@ -93,3 +93,58 @@ fn german_decades() {
 fn dutch_mixed_fractions() {
     same("nl", &[("3½ uur", "drie en een half uur"), ("¾ liter", "driekwart liter")]);
 }
+
+#[test]
+fn case_endings_after_digits_gujarati() {
+    same("gu", &[("2010નો", "બે હજાર દસનો"), ("5થી", "પાંચથી")]);
+}
+
+#[test]
+fn case_endings_after_digits_assamese() {
+    same("as", &[("২০১০ৰ", "দুই হাজাৰ দহৰ"), ("৫ত", "পাঁচত"), ("১০টা", "দহ টা")]);
+}
+
+/// The number words of Urdu are in the spelling of its reading model and must not be read twice.
+#[test]
+fn urdu_years_in_hundreds() {
+    let g = G2p::new(None);
+    for (t, e) in [("1967 کے", "ʊnnˈiːs sˈɔː sˈʌɽsəʈʰ"), ("1978ء", "ʊnnˈiːs sˈɔː əʈʰˈʌttəɾ"), ("1200 کے", "bˈaːɾaː sˈɔː")] {
+        let out = g.phonemize(t, Lang::parse("ur").unwrap());
+        assert!(out.starts_with(e), "{t}: {out}");
+    }
+}
+
+#[test]
+fn roman_numerals_of_rulers_and_wars() {
+    same("cs", &[
+        ("král Ludvík XVI., královna", "král Ludvík šestnáctý, královna"),
+        ("za Karla IV. byl", "za Karla čtvrtého byl"),
+        ("II. světová válka", "druhá světová válka"),
+        ("11letá dívka", "jedenáctiletá dívka"),
+        ("5minut, 7bodů, 10procent", "5 minut, 7 bodů, 10 procent"),
+    ]);
+    same("sk", &[("Jozef II., cisár", "Jozef druhý, cisár"), ("v 70-tych rokoch", "v sedemdesiatych rokoch"), ("11ročná", "jedenásťročná"), ("20-ročný", "dvadsaťročný"), ("100-tych", "stotych"), ("5minút, 10metrov", "5 minút, 10 metrov")]);
+    same("hu", &[("XVI. Lajost", "tizenhatodik Lajost"), ("36-an", "harminchatan")]);
+    same("pl", &[("II wojna światowa", "druga wojna światowa"), ("Ludwik XVI", "Ludwik szesnasty")]);
+    same("uk", &[("Петра I", "Петра першого"), ("II світова війна", "друга світова війна")]);
+    same("be", &[("Людовік XVI", "Людовік шаснаццаты"), ("СССР", "эс эс эс эр")]);
+    same("ru", &[("II мировая война", "вторая мировая война")]);
+}
+
+#[test]
+fn acronyms_with_sz_and_a_dropped_t() {
+    let g = G2p::new(None);
+    let p = |l: &str, t: &str| g.phonemize(t, Lang::parse(l).unwrap());
+    assert_eq!(p("hu", "ENSZ"), "ˈɛns");
+    assert_eq!(p("hu", "MSZP"), "ˌɛmmˌɛsspˈeː");
+    assert_eq!(p("sk", "Afganistan"), "ˈavɡanistan");
+    assert_eq!(p("uk", "студентський"), "st̪udˈɛɲsʲkɪj");
+}
+
+#[test]
+fn greek_learned_adjectives_and_the_nouns_beside_them() {
+    let g = G2p::new(None);
+    let p = |t: &str| g.phonemize(t, Lang::parse("el").unwrap());
+    assert_eq!(p("δημόσια, νότια"), "ðimˈosia, nˈotia");
+    assert_eq!(p("δημοσιά, νοτιάς"), "ðˌimosc\u{327}ˈa, notc\u{327}ˈas");
+}

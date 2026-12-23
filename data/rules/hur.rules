@@ -1,0 +1,150 @@
+// Halkomelem (British Columbia), the Americanist letters of the Musqueam (hən̓q̓əmin̓əm̓) and Tsawwassen: a comma above for the ejectives and the
+// glottalised resonants, ʷ for rounding, ː (typed ꞉ : or ·) for length.
+// Source: https://en.wikipedia.org/wiki/Halkomelem (phoneme charts, stress, writing system, comparison of the alphabets).
+// The spellings of the Stó꞉lō (a = e, e = ə, o = a) and of the Cowichan (u = ə, hw, tth) give the same letters other values and are not read here.
+// Notation: a letter is the phoneme of the charts; e is between ɛ and æ in speech. Glottalised resonants are mˀ nˀ lˀ jˀ wˀ.
+// Stress: the written accent, else the first full vowel, else the first ə (the page: "usually"; there are exceptions).
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Halkomelem", the Cowichan list of M. D. Kinkade and D. Gerdts in
+// these letters (no Musqueam list was found); 11 to 19 with full accents. It ends at 1000; from 2000 the hundreds are counted (20 x 100), as in the
+// Upriver list there; ʔiʔ after hundreds is by the pattern of 11 to 99.
+name = Halkomelem
+alias = halkomelem musqueam
+script = Latn
+thousands = ,
+status = unmeasured
+apostrophe = ʼ always
+
+[classes]
+F = a e i o u aː eː iː oː uː
+
+[text]
+[꞉·] > ː / {letter}_
+: > ː / [aeiouáéíóú]_{letter}
+
+[pre]
+(̓|̕|ꞌ) > ʼ
+ǝ > ə
+ᶿʼ > ʼᶿ
+// the comma typed after the θ
+tθʼ > tʼᶿ
+θʼ > tʼᶿ
+tᶿ > tθ
+tʼθ > tʼᶿ
+χ > x̌
+x̣ > x̌
+ł > ɬ
+λ > ƛ
+ʷʼ > ʼʷ
+
+[map]
+a > a
+á > ˈa
+à > ˌa
+aː > aː
+áː > ˈaː
+àː > ˌaː
+e > e
+é > ˈe
+è > ˌe
+eː > eː
+éː > ˈeː
+èː > ˌeː
+i > i
+í > ˈi
+ì > ˌi
+iː > iː
+íː > ˈiː
+ìː > ˌiː
+o > o
+ó > ˈo
+ò > ˌo
+oː > oː
+óː > ˈoː
+òː > ˌoː
+u > u
+ú > ˈu
+ù > ˌu
+uː > uː
+úː > ˈuː
+ùː > ˌuː
+ə > ə
+ə́ > ˈə
+ə̀ > ˌə
+p > p
+pʼ > pʼ
+b > b
+t > t
+tʼ > tʼ
+tθ > t͡θ
+tʼᶿ > t͡θʼ
+d > d
+c > t͡s
+cʼ > t͡sʼ
+č > t͡ʃ
+čʼ > t͡ʃʼ
+ƛ > t͡ɬʼ
+ƛʼ > t͡ɬʼ
+j > d͡ʒ
+ǰ > d͡ʒ
+k > k
+kʼ > kʼ
+kʷ > kʷ
+kʼʷ > kʷʼ
+q > q
+qʼ > qʼ
+qʷ > qʷ
+qʼʷ > qʷʼ
+ʔ > ʔ
+ʼ > ʔ
+f > f
+θ > θ
+s > s
+ɬ > ɬ
+š > ʃ
+x > x
+xʷ > xʷ
+x̌ > χ
+x̌ʷ > χʷ
+h > h
+m > m
+mʼ > mˀ
+n > n
+nʼ > nˀ
+l > l
+lʼ > lˀ
+y > j
+yʼ > jˀ
+r > ɣ
+w > w
+wʼ > wˀ
+- > 0
+
+[stress]
+first {F}
+initial
+
+[num]
+%main
+1: nə́c̓aʔ
+2: yəséʔlə
+3: ɬíxʷ
+4: x̌áʔaθən
+5: ɬq̓écəs
+6: t̓x̌ə́m
+7: t̓ᶿáʔkʷəs
+8: téʔcəs
+// long vowels with ː: [text], which reads · as length, does not see number words
+9: túːxʷ
+10: ʔápən[ ʔiʔ k̓ʷ >>]
+20: c̓k̓ʷə́s[ ʔiʔ >>]
+30: ɬqʷəɬšéʔ[ ʔiʔ >>]
+40: x̌àθənɬšéʔ[ ʔiʔ >>]
+50: ɬq̓ə̀cəɬšéʔ[ ʔiʔ >>]
+60: t̓x̌ə̀məɬšéʔ[ ʔiʔ >>]
+70: t̓ᶿàʔkʷɬšéʔ[ ʔiʔ >>]
+80: tèʔcəɬšéʔ[ ʔiʔ >>]
+90: tùːxʷəɬšéʔ[ ʔiʔ >>]
+100: néc̓əwəc[ ʔiʔ >>]
+200: << néc̓əwəc[ ʔiʔ >>]
+1000/100: ʔápənnəc[ ʔiʔ >>]
+1100/100: << néc̓əwəc[ ʔiʔ >>]

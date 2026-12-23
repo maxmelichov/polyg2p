@@ -21,6 +21,19 @@ NL = c d g h j k l n q r s t x z
 
 [pre]
 [’ʼ‘`] > '
+// names and loans: ck and a doubled consonant are one consonant
+ck > k
+bb > b
+dd > d
+ff > f
+gg > g
+kk > k
+ll > l
+pp > p
+rr > r
+ss > s
+tt > t
+zz > z
 
 [map]
 a > a
@@ -31,6 +44,7 @@ u > u
 b > ɓ
 b > b / m_ | _z | _v
 c > k
+c > s / _[eiy]
 ch > t͡ʃ
 tch > t͡ʃʰ
 ntch > nt͡ʃʰ

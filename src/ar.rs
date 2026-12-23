@@ -1710,6 +1710,15 @@ fn segments_raw(w: &str, d: Dialect) -> Vec<String> {
     if l.len() > 3 && l[0].c == 'أ' && l[1].c == 'ل' && l[1].bare() && l[2].has(SHADDA) && !matches!(l[2].c, 'ا' | 'و' | 'ي' | 'ى') {
         l.remove(1);
     }
+    // the final -iyy of MSA is -i in the dialects (maṣri, saʕūdi, nabi); the feminine keeps -iyya
+    if let [.., _, b, y] = &mut l[..] {
+        if d.colloquial() && y.c == 'ي' && y.marks == [SHADDA] && b.vowel().is_none_or(|v| v == "i") && !opt("nisbaiyy") {
+            y.marks.clear();
+            if b.vowel().is_none() {
+                b.marks.push(KASRA);
+            }
+        }
+    }
     let n = l.len();
     let base: String = l.iter().map(|x| x.c).collect();
     let r = Reflex::new(d, &base);
@@ -1797,7 +1806,9 @@ fn segments_raw(w: &str, d: Dialect) -> Vec<String> {
                 continue;
             }
             'ى' => {
-                if prev_v == "a" {
+                if l[i].has(TAN_F) {
+                    out.push("an".into());
+                } else if prev_v == "a" {
                     *out.last_mut().unwrap() = "aː".into();
                 } else if !is_vowel(prev_v) {
                     out.push("aː".into());
@@ -1913,8 +1924,9 @@ fn segments_raw(w: &str, d: Dialect) -> Vec<String> {
                         i += 1;
                         continue;
                     }
-                    // fatha + y before a consonant is ē (bēt, ṣēf); aw stays (mawjūd: ō is less regular on dev)
-                    if !u && d.colloquial() && !d.keeps_diphthongs() && prev_v == "a" && bare_glide && next_cons {
+                    // fatha + y before a consonant is ē (bēt, ṣēf); aw is ō in words of three letters (yōm, mōt, ṣōt) and stays in
+                    // longer ones (mawjūd: ō is less regular on dev)
+                    if (!u || i == start + 1 && i + 2 == n) && d.colloquial() && !d.keeps_diphthongs() && prev_v == "a" && bare_glide && next_cons {
                         mid_vowel(&mut out);
                         i += 1;
                         continue;
@@ -2254,13 +2266,20 @@ pub fn diacritize(tg: &crate::tagger::Tagger, text: &str, d: Dialect) -> String 
         plain.push(c);
         given.push(String::new());
     }
+    let is_ar = |c: char| ('\u{0621}'..='\u{064A}').contains(&c) || "پڤچگ".contains(c);
+    // the -an typed on the silent alif (شكراً, عفواً) belongs to the letter before it (شكرًا, عفوًا)
+    for k in 1..plain.len() {
+        if matches!(plain[k], 'ا' | 'ى') && given[k].contains(TAN_F) && is_ar(plain[k - 1]) && given[k - 1].chars().all(|m| m == SHADDA) {
+            given[k] = given[k].replace(TAN_F, "");
+            given[k - 1].push(TAN_F);
+        }
+    }
     // The tagger reads sentences of at most about 190 characters: past that its positions carry nothing
     // and a longer window loses most
     // of its marks. So windows are at most WINDOW characters, cut after sentence punctuation in their
     // second half when there is one, else at a space.
     // A word the writer vowelled (marks on at least half of its consonant letters) is read as written: the
     // tagger adds no marks to its bare letters, which are long-vowel letters or vowelless consonants there.
-    let is_ar = |c: char| ('\u{0621}'..='\u{064A}').contains(&c) || "پڤچگ".contains(c);
     let mut written = vec![false; plain.len()];
     // words the tagger has nothing to add to: digits read one by one, and runs of letters no word has
     let mut settled = vec![false; plain.len()];
@@ -2292,7 +2311,9 @@ pub fn diacritize(tg: &crate::tagger::Tagger, text: &str, d: Dialect) -> String 
         }
         // the last letter does not count: its mark is a case or pronoun vowel the writer added to an otherwise
         // bare word (يدكِ كتبَ), and a vowelled word leaves it bare (pausal)
-        let e = if opt("written1") { b } else { b - 1 };
+        // (the same holds for the -an before a silent alif: جدًا, أولًا)
+        let an = |k: usize| k > a && matches!(plain[k], 'ا' | 'ى') && given[k - 1].contains(TAN_F);
+        let e = if opt("written1") { b } else { b - 1 - usize::from(an(b - 1)) };
         let cons = (a..e).filter(|&k| !matches!(plain[k], 'ا' | 'و' | 'ي' | 'ى' | 'ة' | 'آ')).count();
         // (a shadda alone is not vowelling: مرّة حتّى still need their vowels)
         let marked = (a..e).filter(|&k| !matches!(plain[k], 'ا' | 'و' | 'ي' | 'ى' | 'ة' | 'آ') && given[k].chars().any(|m| m != SHADDA)).count();
@@ -2309,11 +2330,13 @@ pub fn diacritize(tg: &crate::tagger::Tagger, text: &str, d: Dialect) -> String 
         a = b;
     }
     let citation = !plain.contains(&' ');
-    if citation && endings && d == Dialect::Msa && given.iter().all(String::is_empty) {
-        // a particle on its own gives the tagger nothing to choose by (من is min, man or mann)
+    if citation && endings && d == Dialect::Msa && given.iter().all(|g| g.chars().all(|m| m == TAN_F)) {
+        // a particle on its own gives the tagger nothing to choose by (من is min, man or mann); written with -an it is
+        // one only if that has it (جدًا, not أمًا)
+        let bare = given.iter().all(String::is_empty);
         let w: String = plain.iter().copied().filter(|&c| is_ar(c)).collect();
-        if let Some(v) = PARTICLES.iter().find(|v| v.chars().filter(|&c| !is_mark(c)).eq(w.chars())) {
-            return text.replacen(&w, v, 1);
+        if let Some(v) = PARTICLES.iter().find(|v| v.chars().filter(|&c| !is_mark(c)).eq(w.chars()) && (bare || v.contains(TAN_F))) {
+            return plain.iter().collect::<String>().replacen(&w, v, 1);
         }
     }
     const WINDOW: usize = 180;
@@ -2367,6 +2390,11 @@ pub fn diacritize(tg: &crate::tagger::Tagger, text: &str, d: Dialect) -> String 
             // word is vowelled
             let shadda_only = !g.is_empty() && g.chars().all(|m| m == SHADDA) && !opt("written1");
             if !g.is_empty() {
+                // the letter before a silent alif written with nothing but -an may still be double (جدًا)
+                let tan_only = g.chars().eq([TAN_F]) && matches!(plain.get(start + k - off + 1), Some('ا' | 'ى'));
+                if tan_only && k < lg.len && !written[start + k - off] && lg.stress[k * 2 + 1] > lg.stress[k * 2] {
+                    out.push(SHADDA);
+                }
                 out.push_str(g);
                 if !shadda_only {
                     continue;

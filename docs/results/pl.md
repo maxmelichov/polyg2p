@@ -87,6 +87,10 @@ café, pub*) and single-letter tokens (*y, ż, ś*). Native Polish vocabulary is
 covered; the only native-word misses come from gold entries that look wrong
 (*nóg* → `nɔk`, *niezwykłe* → `wɛ`).
 
+## Roman numerals (2026-12-23)
+
+`Ludwik XVI`, `Jana Pawła II`, `II wojna światowa` are ordinals; `PKB-u` is the letter names with the ending.
+
 ## Known gaps
 
 * No lexicon: unpredictable loanword pronunciation beyond the small table.

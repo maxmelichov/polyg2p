@@ -48,3 +48,7 @@ benchmark files.
 
 - Homographs by stress (`namo`, `šakos`, `dienos`) are not disambiguated.
 - The numerals 1 and 2 before a unit are masculine, so feminine units are not in the table.
+
+## 2026-12-23
+
+*ck* of names is `k` at the end of a word and before a consonant (*Blacks, Rock*); *Trockis* keeps `tsk`. An acronym with an ending is spelled out (*NSA-us*).

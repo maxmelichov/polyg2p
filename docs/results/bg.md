@@ -34,6 +34,10 @@ The accented forms and WikiPron `bul_cyrl_narrow` are Wiktionary data (CC BY-SA)
 `a/ɐ ə e i o u`, `ɫ/l`, `ɲ`, `ʲ`; the stressed ending of `чета, четат, града, градът` is `ə`. `tools/collapse_bg.py` merges o/ɔ, e/ɛ, l/ɫ
 and keeps vowel reduction and palatalisation.
 
+## Ordinals (2026-12-23)
+
+`18-и`, `5-а`, `4-о` take the bare ending; `Борис III`, `II световна война` are ordinals.
+
 ## Known limits
 
 - Homographs (`пара` steam / coin, `вълна` wave / wool) take one reading; an accent typed in the text (`пара́`) is obeyed.

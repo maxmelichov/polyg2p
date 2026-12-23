@@ -10,6 +10,14 @@ of 21 to 99 in their independent form (`sitta u ħamsin`) and `u` only before th
 plain ones. Obstruents agree in voice with the last one of the cluster and are voiceless at the end of a word, across the
 hyphen of the article too (`it-tbatija`).
 
+Before a unit the number has its form before a noun and the noun is singular from 11 on, except after 102 to 110: `mitt metru`, `tliet mitt
+metru`, `ħames kilometri`, `ħdax-il kilometru`, `mija u ħames kilometri` (R. Fabri, "The syntax of numerals in Maltese", 1994, table 3; "Grammatical
+agreement in Maltese", ex. 8). So also before `elf` and `miljun` (`tliet mitt elf`). `-il` has no stress. Before a written noun the number keeps its independent form (`108 dixxijiet`).
+
+The ending `-għu` is `aw` (`jistgħu`, `setgħu`), in the stem `għu` is `ɔw`. Both are current (Wikipedia "Maltese language", Phonology;
+Wiktionary "jistgħu" lists both); that the ending has one and the stem the other is our choice, no source states it. `għi` is `ɛj`
+everywhere (`erbgħin` ɛrbɛjn, the first form in Wiktionary; ɛrbajn is current too).
+
 Vowel length and stress are not written. They are predicted from the shape of the word (final `-iC -uC` long and stressed,
 closed final syllables stressed, open penults of `a i o u` long, the Italian endings `-iku -iċi -logu -grafu` stressed on the third
 syllable from the end). The gold has length but no stress marks, so the stress itself is not measured.

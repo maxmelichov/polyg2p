@@ -302,7 +302,7 @@ pub fn before_noun(words: &mut [String], next: &str) {
     ];
     // an ending written after the digits (`7-ийн`, `80-аас`, `128-хан`, `14-нд`) belongs to the number itself
     const ENDINGS: &[&str] = &[
-        "ийн", "ын", "ны", "ний", "ий", "ийг", "ыг", "аас", "ээс", "оос", "өөс", "наас", "нээс", "ноос", "нөөс", "аар", "ээр", "оор", "өөр", "тай", "тэй", "той", "руу", "рүү",
+        "ийн", "ын", "ны", "ний", "ий", "ийг", "ыг", "аас", "ээс", "оос", "өөс", "наас", "нээс", "ноос", "нөөс", "аар", "ээр", "оор", "тай", "тэй", "той", "руу", "рүү",
         "луу", "лүү", "хан", "хэн", "хон", "хөн", "аад", "ээд", "оод", "өөд", "нд", "ад", "эд", "од", "өд", "ийнх", "ынх", "аа", "ээ", "оо", "өө", "уул", "үүл",
     ];
     let lower = next.to_lowercase();
@@ -332,6 +332,15 @@ pub fn before_noun(words: &mut [String], next: &str) {
         _ => return,
     };
     *last = attr.to_string();
+}
+
+/// The ordinal: the numeral with -дугаар, or -дүгээр after a word of front vowels (арван наймдугаар, дөрөвдүгээр).
+pub fn ordinal(n: u128) -> Option<String> {
+    let mut v = cardinal(n);
+    let last = v.pop()?;
+    let front = last.contains(['э', 'ө', 'ү', 'е']);
+    v.push(format!("{last}{}", if front { "дүгээр" } else { "дугаар" }));
+    Some(v.join(" "))
 }
 
 pub fn cardinal(n: u128) -> Vec<String> {

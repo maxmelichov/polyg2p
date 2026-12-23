@@ -577,7 +577,7 @@ fn voice_final(ph: &mut String, next: &str) {
 /// 25-től, BKV-nál); the tokenizer hands them over as separate words.
 const SUFFIXES: &[&str] = &[
     "ban", "ben", "ba", "be", "ból", "ből", "nak", "nek", "ra", "re", "ról", "ről", "tól", "től", "hoz", "hez",
-    "höz", "ig", "on", "en", "ön", "án", "én", "at", "et", "ot", "öt", "val", "vel", "as", "es", "os", "ös", "ás",
+    "höz", "ig", "an", "on", "en", "ön", "án", "én", "at", "et", "ot", "öt", "val", "vel", "as", "es", "os", "ös", "ás",
     "és", "ig", "kor", "nál", "nél", "ként", "szor", "szer", "ször", "tel", "mal", "mel", "gyel", "ttel", "ssal",
     "ssel", "cal", "cel", "ikén", "ike", "iki", "ei", "ai", "i", "ét", "át", "ért", "ik", "edik", "adik", "odik",
     "ödik", "es", "ös", "os", "as", "ának", "ének", "ára", "ére", "ában", "ében", "ából", "éből",

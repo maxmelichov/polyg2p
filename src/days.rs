@@ -225,7 +225,7 @@ fn luxembourgish(n: u32, next: &str) -> Option<String> {
 }
 
 /// бірінші, жиырма бесінші
-fn kazakh(n: u128) -> Option<String> {
+pub(crate) fn kazakh(n: u128) -> Option<String> {
     let v = num::cardinal(n, Lang::Kk);
     let known = v.last().is_some_and(|w| !matches!(w.as_str(), "миллион" | "миллиард"));
     known.then(|| last(v, |w| match w {
@@ -397,6 +397,43 @@ fn pattern(lang: Lang) -> Option<(&'static str, &'static str)> {
     table.get(if lang == Lang::Hyw { "hy" } else { lang.code() }).copied()
 }
 
+/// Dates in the digits of another script (۱۲/۵/۲۰۲۰, ५-३-२०२४) with ASCII digits, as the passes look for them.
+pub fn native_dates(text: &str) -> Option<String> {
+    if text.is_ascii() || !text.chars().any(|c| crate::native_digit(c).is_some()) {
+        return None;
+    }
+    let c: Vec<char> = text.chars().collect();
+    let digits = |i: usize| i + c[i.min(c.len())..].iter().take_while(|&&x| crate::native_digit(x).is_some()).count();
+    let (mut out, mut i, mut changed) = (String::with_capacity(text.len()), 0, false);
+    while i < c.len() {
+        let e = digits(i);
+        if e == i {
+            out.push(c[i]);
+            i += 1;
+            continue;
+        }
+        // the whole group with its separators
+        let (mut ends, mut k) = (vec![e - i], e);
+        while c.get(k).is_some_and(|s| matches!(s, '/' | '.' | '-')) && digits(k + 1) > k + 1 {
+            let n = digits(k + 1);
+            ends.push(n - k - 1);
+            k = n;
+        }
+        let date = matches!(ends[..], [4, 1..=2, 1..=2] | [1..=2, 1..=2, 4]) && (ends[0] == 4 || ends[2] == 4) && c[e] == c[e + 1 + ends[1]];
+        if date {
+            out.extend(c[i..k].iter().map(|&x| crate::native_digit(x).unwrap_or(x)));
+            changed = true;
+        } else {
+            out.extend(&c[i..k]);
+        }
+        i = k;
+    }
+    changed.then_some(out)
+}
+
+/// The months of the Persian calendar (Unicode CLDR, Unicode licence).
+const FA_MONTHS: &str = "فروردین|اردیبهشت|خرداد|تیر|مرداد|شهریور|مهر|آبان|آذر|دی|بهمن|اسفند";
+
 /// `3/11/2024`, `3.11.2024`, `2024-11-03` written out, for the languages with a pattern.
 fn digit_dates(text: &str, lang: Lang) -> Option<String> {
     let b = text.as_bytes();
@@ -447,6 +484,8 @@ fn digit_dates(text: &str, lang: Lang) -> Option<String> {
             if own || !(1000..=2999).contains(&y) || !(1..=31).contains(&d) || !(1..=12).contains(&m) {
                 return None;
             }
+            // a Persian year (1403) has Persian months
+            let months = if lang.code() == "fa" && (1200..1500).contains(&y) { FA_MONTHS } else { months };
             let name = months.split('|').nth(m as usize - 1).unwrap_or("");
             // 2024-03-12: the reader of such a date wants two digits
             let two = |v: u128| if pat == "{y}-{n}-{d}" { format!("{v:02}") } else { v.to_string() };

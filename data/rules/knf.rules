@@ -1,0 +1,141 @@
+// Mankanya, Mankaañ (Senegal, Guinea-Bissau), the Senegalese orthography.
+// Sources: Senegal, decree 2005-984 on the spelling of Mankaañ (letters; ŧ the interdental fricative, ţ ş the retroflex stop and fricative; ë central; doubled
+// vowels long; plain u is the lax, ú the tense vowel); Wikipedia "Mankanya language" (phonology, after T. Gaved 2020).
+// h is the velar fricative x (the only back fricative of the phonology). ţ ş are also typed ț ș. Wikipedia: the stress is on the first syllable of
+// the root, which the spelling does not show: none is written.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), a list from Guinea-Bissau, put in this spelling; në joins the ones to 10,
+// ŋi to the higher parts (300 and up and mixed hundreds on this model).
+// No source at hand gives the million: 1,000,000 is read as a thousand thousands.
+name = Mankanya
+alias = knf-sn knf-gw mankaañ mancagne
+script = Latn
+status = unmeasured
+thousands = .
+
+[classes]
+C = b c d f g h j k l m n p q r s t v w x y z ñ ŋ ţ ş ŧ
+
+[pre]
+[’ʼ‘`] > '
+ț > ţ
+ș > ş
+t[̧̦] > ţ
+s[̧̦] > ş
+á > a
+é > e
+í > i
+ó > o
+ú > U
+
+[map]
+U > u
+Uu > uː
+a > a
+aa > aː
+e > e
+ee > eː
+i > i
+ii > iː
+o > o
+oo > oː
+u > ʊ
+uu > ʊː
+ë > ə
+b > b
+c > c
+d > d
+f > f
+g > ɡ
+h > x
+j > ɟ
+k > k
+l > l
+m > m
+n > n
+ñ > ɲ
+ŋ > ŋ
+p > p
+q > k
+r > r
+s > s
+ş > ʂ
+t > t
+ţ > ʈ
+ŧ > θ
+v > v
+w > w
+x > ks
+y > j
+z > z
+ng > ŋɡ
+nk > ŋk
+nj > ɲɟ
+nc > ɲc
+nţ > ɳʈ
+nş > ɳʂ
+m > ɱ / _f
+' > 0
+
+[stress]
+none
+
+[num]
+%spellout
+1: ulolen
+2: ŋëtep
+3: ŋëwajent
+4: ŋëbakër
+5: kañen
+6: pajë
+7: nawuloŋ
+8: bakreŋ
+9: kañeŋkaloŋ
+10: iñen
+11: iñen nau lolen
+12: iñen në >>
+20: iñen <%t<[ ŋi >%n>]
+100: iñen week[ ŋi >%n>]
+200: iñen week ŋë yas <<[ ŋi >%n>]
+1000: oŋkont[ ŋi >%n>]
+2000: oŋkont <<[ ŋi >%n>]
+%n
+1: lolen
+2: ŋëtep
+3: mu wajent
+4: në =%spellout=
+10: =%spellout=
+%t
+2: =%spellout=
+6: mpajë
+7: =%spellout=
+
+[symbols]
+& = në
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

@@ -14,6 +14,29 @@ decimal = pointe
 thousands = ,
 minus = míneas
 
+[text]
+// ordinals in digits (7ú seachtú; Wiktionary, number list of Irish)
+1ú > aonú / ~{digit}_~{letter}
+2ú > dara / ~{digit}_~{letter}
+3ú > tríú / ~{digit}_~{letter}
+4ú > ceathrú / ~{digit}_~{letter}
+5ú > cúigiú / ~{digit}_~{letter}
+6ú > séú / ~{digit}_~{letter}
+7ú > seachtú / ~{digit}_~{letter}
+8ú > ochtú / ~{digit}_~{letter}
+9ú > naoú / ~{digit}_~{letter}
+10ú > deichiú / ~{digit}_~{letter}
+11ú > aonú\-déag / ~{digit}_~{letter}
+12ú > dóú\-déag / ~{digit}_~{letter}
+13ú > tríú\-déag / ~{digit}_~{letter}
+14ú > ceathrú\-déag / ~{digit}_~{letter}
+15ú > cúigiú\-déag / ~{digit}_~{letter}
+16ú > séú\-déag / ~{digit}_~{letter}
+17ú > seachtú\-déag / ~{digit}_~{letter}
+18ú > ochtú\-déag / ~{digit}_~{letter}
+19ú > naoú\-déag / ~{digit}_~{letter}
+20ú > fichiú / ~{digit}_~{letter}
+
 [classes]
 // broad consonant letters, and the letters that stand for the slender ones
 C = b c d f g h l m n p r s t v
@@ -26,10 +49,14 @@ K = bˠ bʲ k c d̪ˠ dʲ fˠ fʲ ɡ ɟ h lˠ lʲ l̪ˠ l̠ʲ l̪ˠː l̠ʲː m�
 [pre]
 ' > 0
 ’ > 0
+// ck in names is one k
+ck > k
+// eclipsed f is bh; written so at once, or its f passes for the future ending below (bhfear, bhfad)
+bhf > bh / #_
 // ae is [eː] between broad consonants
 ae > æ
 // aon, haon "one" have [eː], the other words in ao [iː]
-aon > æn / #h?_#
+aon > æn / #h?_ú?#
 // tabhair "give" has [uː]
 abha > ú / #(t|th|dt)_
 umhacht > úcht
@@ -50,6 +77,8 @@ amh > α / #{W}*_
 eamh > eα / #{W}*_
 o(bh|dh|gh) > α / #{W}*_
 u(bh|mh) > ú / #{W}*_{W} | #{W}*_[aáio]
+// aghaidh, haghaidh: one diphthong (Wiktionary: Connacht ˈai(ə), Ulster əi̯)
+agh(aiдх|aiгх) > β / #{W}*_#
 adh > β / #{W}*_{W} | #{W}*_[aáio]
 agh > β / #{W}*_{W} | #{W}*_[aáio]
 (ai|oi|ei)(дх|гх) > β / #{W}*_

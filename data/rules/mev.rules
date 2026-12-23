@@ -1,0 +1,171 @@
+// Mano (Guinea, Liberia). There is no single norm: the spelling of Khachaturyan's grammar (Guinea) and that of the Liberian New Testament are both read.
+// Source: Khachaturyan, "Grammaire du mano" (Mandenkan 54, 2015): sounds, 1.2.4 (final ŋ), 1.3 (tones), 1.4 (both spellings), table 2.4 (numbers). Also French Wikipedia "Mano (langue)"
+// and Wikipedia "Mano language" (sounds, a Liberian text); numbers also: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Mann (Mano)".
+// Tones: acute high ˥, macron or no mark mid ˧, grave low ˩; every vowel and every ŋ that closes a syllable has its own. In Liberia mid is the vowel without a mark, so a text typed without
+// any marks is read mid throughout: nothing is guessed. Two vowels in a row are two vowels, each with its tone; the grammar has no long vowels.
+// Nasal vowels are written with a tilde under (Guinea) or over (Liberia) the letter. ŋ that closes a syllable is said as a nasal vowel: [ĩ] after i e ɛ, [ũ] after the others, just
+// what Liberia writes. As a word of its own (I, my) it is read [ŋ]; in speech it takes the place of the next consonant. kp gb are double stops, kw gw ŋw labialized; ɓ is implosive.
+// l between vowels is also said [r]; not applied. No stress is marked: the grammar describes none.
+// Numbers: as in the table of the grammar. A million is read as a thousand thousands. No word for zero was found. Letter names are the French ones.
+name = Mano
+alias = máá mawe
+script = Latn
+thousands = ,
+status = unmeasured
+
+[classes]
+V = a e ɛ i o ɔ u ã ẽ ɛ̃ ĩ õ ɔ̃ ũ
+C = b ɓ d f g h j k l m n ɲ ŋ p r s t v w y z
+T = ˥ ˧ ˩
+
+[pre]
+ε > ɛ
+ƃ > ɓ
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+ā > a2
+ē > e2
+ī > i2
+ō > o2
+ū > u2
+â > a13
+ê > e13
+î > i13
+ô > o13
+û > u13
+ǎ > a31
+ě > e31
+ǐ > i31
+ǒ > o31
+ǔ > u31
+́ > 1
+̀ > 3
+̄ > 2
+̂ > 13
+̌ > 31
+ã > aN
+ẽ > eN
+ĩ > iN
+õ > oN
+ũ > uN
+ḛ > eN
+ḭ > iN
+ṵ > uN
+̃ > N
+̰ > N
+1N > N1
+2N > N2
+3N > N3
+
+[map]
+1 > ˥
+2 > ˧
+3 > ˩
+a > a
+e > e
+ɛ > ɛ
+i > i
+o > o
+ɔ > ɔ
+u > u
+aN > ã
+eN > ẽ
+ɛN > ɛ̃
+iN > ĩ
+oN > õ
+ɔN > ɔ̃
+uN > ũ
+b > b
+ɓ > ɓ
+c > k
+d > d
+f > f
+g > ɡ
+gb > ɡ͡b
+gw > ɡʷ
+h > h
+j > d͡ʒ
+k > k
+kp > k͡p
+kw > kʷ
+l > l
+m > m
+n > n
+ɲ > ɲ
+ŋ > ĩ / ([ieɛ]|[ieɛ]N|[ieɛ][123]|[ieɛ]N[123])_(#|[123]|{C}|-)
+ŋ > ũ / ([aoɔu]|[aoɔu]N|[aoɔu][123]|[aoɔu]N[123])_(#|[123]|{C}|-)
+ŋ > ŋ
+ŋw > ŋʷ
+p > p
+r > r
+s > s
+t > t
+v > v
+w > w
+y > j
+z > z
+- > 0
+' > 0
+
+[post]
+0 > ˧ / {V}_~{T}
+
+[stress]
+none
+
+[num]
+%card
+1: dōó
+2: pèèlɛ̄
+3: yààkā
+4: yììsɛ̄
+5: sɔ́ɔ́lī
+6: sáládō
+7: sálápèèlɛ̄
+8: sálákā
+9: sɛ́lɛ́sɛ̀
+10: vṵ̀ <<[ wɛ́lɛ́ >>]
+100: ŋwū <<[ >%rest>]
+1000: wáá <<[ >%large>]
+%rest
+1: wɛ́lɛ́ =%card=
+10: là =%card=
+%large
+1: =%rest=
+100: là =%card=
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

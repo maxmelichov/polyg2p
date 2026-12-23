@@ -10,6 +10,7 @@ What decides, in this order:
 4. INVENTED: constructed languages without a country.
 A file whose decimal sign is a point takes 1,250 as a thousand (`thousands = ,`), one whose decimal sign is a comma does not.
 """
+import functools
 import glob
 import os
 import re
@@ -17,13 +18,13 @@ import sys
 import xml.etree.ElementTree as ET
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DEAD = """ae akk ang arc cel-pro bnt-pro cmg cop dlm dum egy emy enm ett fro gem-pro gez gmh gml gmq-pro gmy goh got grc grc-byz
+DEAD = """ae akk ang arc cel-pro bnt-pro cmg cop dlm dum ecy egy emy enm ett fro gem-pro gez gmh gml gmq-pro gmy goh got grc grc-byz
 grc-koine grc-koine4 hit ine-pro itc-ola kaw la-eccl map-pro nci non non-runr ofs ojp okm orv osc osp osx pal peo pgd pox poz-pro
 sem-pro sga mga sla-pro wlm sog sux syc tpw trk-pro txb uby urj-fin-pro urj-pro xbc xcl xlc xld xlu xtg xto xum zlw-opl""".split()
 # constructed languages: the locale whose writing their grammars and texts follow
 INVENTED = {"io": "eo", "nov": "eo", "vo": "eo", "lfn": "eo", "jbo": "en", "tlh": "en", "qya": "en", "sjn": "en", "art-x-navi": "en", "avk": "fr", "isv": "pl"}
 # languages for which likelySubtags.xml has no country
-REGION = {"bxk": "KE", "hea": "CN", "emk": "GN", "jii": "SO", "nmy": "CN", "sjs": "MA", "zyb": "CN"}
+REGION = {"bxk": "KE", "hea": "CN", "emk": "GN", "jii": "SO", "nmy": "CN", "sjs": "MA", "zyb": "CN", "rmy": "RO"}
 # the language most text of a country is written in, for the countries the rule files need
 COUNTRY = {
     "RU": "ru", "UA": "uk", "GE": "ka", "AZ": "az", "MD": "ro_MD", "RO": "ro", "RS": "sr", "PL": "pl", "LV": "lv", "LT": "lt", "HR": "hr",
@@ -38,10 +39,11 @@ COUNTRY = {
     "KM": "fr_KM", "YT": "fr_YT", "SC": "fr_SC", "GQ": "es_GQ", "AO": "pt_AO", "MZ": "pt_MZ", "ST": "pt_ST", "GW": "pt_GW", "PT": "pt_PT", "IM": "en_IM",
     "JE": "en_JE", "AT": "de_AT", "CH": "de_CH", "XK": "sq_XK", "GR": "el", "EE": "et", "KG": "ky", "KR": "ko", "PK": "en_PK", "TH": "th", "VN": "vi",
     "BN": "ms_BN", "AU": "en_AU", "PG": "en_PG", "SB": "en_SB", "VU": "en_VU", "MH": "en_MH", "LC": "en_LC", "JM": "en_JM", "GF": "fr_GF", "SR": "nl_SR",
+    "BZ": "en_BZ", "WF": "fr_WF", "LA": "lo", "GA": "fr_GA", "RE": "fr_RE", "AF": "ps",
     "PY": "es_PY", "AR": "es_AR",
     "PW": "en_PW", "CK": "en_CK", "TK": "en_TK", "TV": "en_TV", "WS": "en_WS", "TO": "en_TO", "PF": "fr_PF",
 }
-SPACE = {"\xa0": "space", " ": "space", "'": "apostrophe", "’": "apostrophe", ".": "point", ",": "comma"}
+SPACE = {"٫": "momayyez", "٬": "Arabic comma", "\xa0": "space", " ": "space", "'": "apostrophe", "’": "apostrophe", ".": "point", ",": "comma"}
 
 
 def main():
@@ -54,6 +56,7 @@ def main():
     likely = {x.get("from"): x.get("to") for x in ET.parse(f"{cldr}/supplemental/likelySubtags.xml").getroot().iter("likelySubtag")}
     checked = set(re.findall(r"^(\w+) *;", open(f"{cldr}/properties/coverageLevels.txt").read(), re.M))
 
+    @functools.cache
     def stated(loc, tag):
         s = ET.parse(f"{cldr}/main/{loc}.xml").getroot().find(f"numbers/symbols[@numberSystem='latn']/{tag}")
         return s.text if s is not None and s.text != "↑↑↑" else None

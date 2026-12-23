@@ -1,0 +1,105 @@
+// Xavante (A'uwẽ; Mato Grosso, Brazil), both spellings: the one of Hall, McLeod and Mitchell (Bible) and the Salesian one of Lachnitt.
+// Sources: E. V. R. Marques, "Empréstimos linguísticos do português na língua xavante" (Humanidades & Inovação 10/15, 2023), tables 1 and 2: letter = phoneme for both spellings;
+// Wikipedia "Xavante language": sounds and variants after McLeod 1974.
+// The spellings differ in three sounds: â or ö is ə, s or ts s, z or dz z; y (ɨ) is in the first only. é is ɛ, e e, o ɔ, ô o, ' ʔ, nh ɲ.
+// p and t are aspirated before a vowel or r. ẽ and õ are ɛ̃ and ɔ̃ (McLeod). s and z are also heard as tʃ, ts and dʒ, dz, by free variation: not written.
+// Vowel length is not in the spelling. No stress mark: no rule found.
+// Numbers are left out: above two or three Portuguese is used.
+name = Xavante
+alias = xavánte chavante shavante a'uwẽ akwe-xavante xav-br
+script = Latn
+status = unmeasured
+
+[classes]
+V = a ã e é ẽ i ĩ o ô õ ö â u y r ɛ ɔ
+
+[pre]
+[’ʼ‘`ʔꞌ] > '
+// ĩ with a line below marks 'my' against 'his', the sound is the same
+̱ > 0
+̲ > 0
+
+[map]
+a > a
+ã > ã
+á > a
+â > ə
+ö > ə
+ë > ə
+e > e
+ê > e
+é > ɛ
+ẽ > ɛ̃
+i > i
+í > i
+ĩ > ĩ
+o > ɔ
+ó > ɔ
+ô > o
+õ > ɔ̃
+u > u
+ú > u
+ũ > ũ
+y > ɨ
+b > b
+d > d
+dz > z
+h > h
+m > m
+n > n
+nh > ɲ
+p > p
+p > pʰ / _{V}
+r > ɾ
+s > s
+t > t
+t > tʰ / _{V}
+ts > s
+w > w
+z > z
+' > ʔ
+- > 0
+// letters of Portuguese names
+c > k
+c > s / _[ei]
+ç > s
+f > f
+g > ɡ
+j > ʒ
+k > k
+l > l
+q > k
+v > v
+x > ʃ
+
+[stress]
+none
+
+[letters]
+// the Portuguese names of the letters
+a = a
+b = be
+c = se
+d = de
+e = ɛ
+f = ɛfi
+g = ʒe
+h = aɡa
+i = i
+j = ʒɔta
+k = ka
+l = ɛli
+m = emi
+n = eni
+o = ɔ
+p = pe
+q = ke
+r = ɛxi
+s = ɛsi
+t = te
+u = u
+v = ve
+w = dabliu
+x = ʃis
+y = ipsilõ
+z = ze

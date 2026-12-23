@@ -1,0 +1,171 @@
+// Tsakonian, in the Greek alphabet: the digraph spelling (σχ τσχ τθ κχ πφ, νν λλ) and the signs of Th. Costakis (σ̌ σ̓ τ̔ κ̔ π̔ ν̇ λ̣).
+// Sources: Wikipedia "Tsakonian Greek": the table of the two ways of writing with their IPA, the sounds, a song and many words with
+// IPA; the letter list of the Tsakonian test Wikipedia (γγ μμ ππ and ȣ for ου). The other letters have the Modern Greek values,
+// "traditionally, Tsakonian used the standard Greek alphabet".
+// From them: κ κχ χ γ are c cʰ ç ʝ before e and i; single ν λ are ɲ ʎ before i, νν λλ are n l; unstressed ι between a consonant and a
+// vowel is the glide, taken up by c ʝ ç ɲ ʎ (κιουρέ cuˈre, λιούκο ˈʎuko); μπ ντ γκ are b d ɡ, with the nasal inside a word.
+// τζ is t͡ɕ (πουλάτζι, both dialects), ντζ nd͡z, ρζ ʒ. The stress is the written accent.
+// The song has t͡ɕ for τσ before e and i, the word lists of the same page have t͡s (τσερέ tseˈre): t͡s is given.
+name = Tsakonian
+alias = tsaconian tsakonika tsd-grek tsd-gr
+script = Grek
+status = unmeasured  // no public word list with transcriptions
+
+[classes]
+V = α ε η ι ο υ ω ά έ ή ί ό ύ ώ ϊ ϋ ΐ ΰ
+// front vowels in the spelling
+F = ε η ι υ έ ή ί ύ αι αί ει εί οι οί ϊ ΐ
+I = η ι υ ή ί ύ ει εί οι οί ϊ ΐ
+D = β γ δ ζ λ μ ν ρ
+C = β γ δ ζ θ κ λ μ ν ξ π ρ σ τ φ χ ψ S T K P N L Z J
+
+[pre]
+// breathings, grave and circumflex, iota subscript of the older spelling
+[ἀἁὰἂἃ] > α
+[ἄἅᾶἆἇ] > ά
+[ἐἑὲ] > ε
+[ἔἕ] > έ
+[ἠἡὴ] > η
+[ἤἥῆἦἧῃῇ] > ή
+[ἰἱὶ] > ι
+[ἴἵῖἶἷ] > ί
+[ὀὁὸ] > ο
+[ὄὅ] > ό
+[ὐὑὺ] > υ
+[ὔὕῦὖὗ] > ύ
+[ὠὡὼ] > ω
+[ὤὥῶὦὧῳῷ] > ώ
+ȣ́ > ού
+ȣ > ου
+[ϐ] > β
+ς > σ
+// the signs of Costakis; the breathing is also typed as a comma above
+ῥ > ρ
+τσ̌ > J
+τσ̑ > J
+σ̓ > J
+σ̒ > J
+σ̌ > S
+σ̑ > S
+ζ̌ > Z
+τ̔ > T
+τ̒ > T
+κ̔ > K
+κ̒ > K
+π̔ > P
+π̒ > P
+ν̇ > N
+λ̣ > L
+λ̇ > L
+γ̇ > γ
+μ̇ > μ
+// the digraphs
+τσχ > J
+σχ > S
+τθ > T
+κχ > K
+πφ > P
+νν > N
+λλ > L
+ββ > β
+κκ > κ
+μμ > μ
+ππ > π
+ρρ > ρ
+σσ > σ
+ττ > τ
+[’ʼ'᾿´] > 0
+
+[map]
+α > a
+ά > ˈa
+ε > e
+έ > ˈe
+η > i
+ή > ˈi
+ι > i
+ί > ˈi
+ϊ > i
+ΐ > ˈi
+ο > o
+ό > ˈo
+υ > i
+ύ > ˈi
+ϋ > i
+ΰ > ˈi
+ω > o
+ώ > ˈo
+αι > e
+αί > ˈe
+ει > i
+εί > ˈi
+οι > i
+οί > ˈi
+υι > i
+υί > ˈi
+ου > u
+ού > ˈu
+αυ > a f
+αύ > ˈa f
+ευ > e f
+εύ > ˈe f
+αυ > a v / _{V} | _{D}
+αύ > ˈa v / _{V} | _{D}
+ευ > e v / _{V} | _{D}
+εύ > ˈe v / _{V} | _{D}
+// glides: unstressed ι and ου between a consonant and a vowel
+ι > 0 / [κKγχνλζJS]_{V}
+ι > j / {C}_{V}
+ου > w / {C}_{V}
+β > v
+γ > ɣ
+γ > ʝ / _{F}
+γκ > ŋ ɡ
+γκ > ɡ / #_
+γκ > ɲ ɟ / _{F}
+γγ > ŋ ɡ
+γγ > ɲ ɟ / _{F}
+γχ > ŋ x
+δ > ð
+ζ > z
+ζ > ʒ / ρ_
+Z > ʒ
+θ > θ
+κ > k
+κ > c / _{F}
+K > kʰ
+K > cʰ / _{F}
+λ > l
+λ > ʎ / _{I}
+L > l
+μ > m
+μπ > m b
+μπ > b / #_
+ν > n
+ν > ɲ / _{I}
+N > n
+ντ > n d
+ντ > d / #_
+ντζ > n d͡z
+ξ > k s
+π > p
+P > pʰ
+ρ > r
+ρ > 0 / _ζ
+σ > s
+S > ʃ
+τ > t
+T > tʰ
+τσ > t͡s
+τζ > t͡ɕ
+τζ̌ > t͡ɕ
+τζι > t͡ɕ / _{V}
+J > t͡ʃ
+φ > f
+χ > x
+χ > ç / _{F}
+ψ > p s
+- > 0
+
+[symbols]
+& = τσαι

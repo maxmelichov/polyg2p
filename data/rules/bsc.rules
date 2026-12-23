@@ -1,0 +1,147 @@
+// Bassari, Oniyan (Senegal, Guinea), the Senegalese orthography.
+// Sources: Senegal, decree 2005-987 on the spelling of Oniyan (letters; ŝ the hushing fricative; ĥ ŵ ŷ nasalised h w y; é ó are the closed vowels, e o the open
+// ones; ë central; m before b and n before d j g prenasalise); French Wikipedia "Bassari (langue)" (alphabets of Senegal and Guinea).
+// French Wikipedia, after a guide of 2003, has the acute on the open vowels instead: the decree is later and is followed.
+// h̃ w̃ ỹ are read as ĥ ŵ ŷ. c and j are the palatal stops c ɟ, as in Chan's list; ƴ is ʔʲ (the value of the letter in Wikipedia "General
+// Alphabet of Cameroon Languages"). No stress is described.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Oniyan (Bassari)", in this spelling: fives inside the tens; 300 and up
+// follow 200. gë joins the parts.
+// No source at hand gives the million: 1,000,000 is read as a thousand thousands.
+name = Bassari
+alias = bsc-sn oniyan onyan
+script = Latn
+status = unmeasured
+thousands = .
+
+[classes]
+C = b c d f g h j k l m n p q r s t v w x y z ɓ ɗ ƴ ñ ŋ ŝ
+
+[pre]
+[’ʼ‘`] > '
+s[̂] > ŝ
+h[̃̂] > ĥ
+w[̃̂] > ŵ
+y[̃̂] > ŷ
+ỹ > ŷ
+é > E
+ó > O
+á > a
+í > i
+ú > u
+
+[map]
+E > e
+Ee > eː
+O > o
+Oo > oː
+a > a
+aa > aː
+e > ɛ
+ee > ɛː
+i > i
+ii > iː
+o > ɔ
+oo > ɔː
+u > u
+uu > uː
+ë > ə
+b > b
+ɓ > ɓ
+c > c
+d > d
+ɗ > ɗ
+f > f
+g > ɡ
+h > h
+ĥ > h̃
+j > ɟ
+k > k
+l > l
+m > m
+n > n
+ñ > ɲ
+ŋ > ŋ
+p > p
+q > k
+r > r
+s > s
+ŝ > ʃ
+t > t
+v > v
+w > w
+ŵ > w̃
+x > x
+y > j
+ŷ > j̃
+ƴ > ʔʲ
+z > z
+ng > ŋɡ
+nj > ɲɟ
+n > ŋ / _k
+' > 0
+
+[stress]
+none
+
+[num]
+%spellout
+1: imat
+2: ɓëki
+3: ɓëtas
+4: ɓënax
+5: ɓënjo
+6: ɓënjongimat
+7: ɓënjongëɓëki
+8: ɓënjongëɓëtas
+9: ɓënjongëɓënax
+10: epëxw[ >%g>]
+20: alapem[ >%g>]
+30: ofëxw <%o<[ >%g>]
+100: keme[ >%g>]
+200: okeme <%o<[ >%g>]
+1000: wëli[ >%g>]
+2000: owëli <%o<[ >%g>]
+%g
+1: gimat
+2: gë =%spellout=
+%o
+2: oki
+3: osas
+4: onax
+5: oco
+6: ocongeɓat
+7: ocongoki
+8: ocongosas
+9: ocongonax
+10: =%spellout=
+
+[symbols]
+& = gë
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

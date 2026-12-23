@@ -79,8 +79,10 @@ ii > iː
 oo > oː
 ɔɔ > ɔː
 uu > uː
+ou > u
 {NV} > {NP} / _{T}*n# | _{T}*n{K} | _{T}*nN
 aa > ãː / _n# | _n{K} | _nN
+ou > ũ / _{T}*n# | _{T}*n{K} | _{T}*nN
 n > 0 / {V}{T}*_# | {V}{T}*_{K} | {V}{T}*_N
 N > n
 n > ŋ̩ / #_[kg]
@@ -89,6 +91,9 @@ m > m̩ / #_{K} | _{T}
 m > m
 n > n
 ny > ɲ
+ɲ > ɲ
+// a nasal takes the place of the velar after it: nyanngo
+n > ŋ / n_[kg]
 b > b
 c > c
 d > d
@@ -97,6 +102,9 @@ g > ɡ
 gb > ɡ͡b
 h > h
 j > ɟ
+// French spelling of names: Adjoua = Ajua, m'tchouêh = mɔcuɛ (French Wikipedia)
+dj > ɟ
+tch > c
 k > k
 kp > k͡p
 l > l

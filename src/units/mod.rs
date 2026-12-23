@@ -60,6 +60,16 @@ pub fn one_many(num: &str, forms: usize) -> usize {
     usize::from(num != "1").min(forms.saturating_sub(1))
 }
 
+/// The forms of a rule file. Form 0 after `1`; form 1 after every other number, or, when a third form is given, after 2 to 10
+/// and numbers over 100 that end in 02 to 10 (and decimals); form 2 after the rest (mt `5 kilometri`, `105 kilometri`, `11-il kilometru`).
+pub fn counted(num: &str, forms: usize) -> usize {
+    let few = |n: u128| n == 0 || (2..=10).contains(&(n % 100));
+    if forms > 2 && num != "1" && num.parse().is_ok_and(|n| !few(n)) {
+        return 2;
+    }
+    one_many(num, forms)
+}
+
 /// Always form 0 (languages where the noun does not change after a number).
 pub fn invariant(_num: &str, _forms: usize) -> usize {
     0

@@ -1,0 +1,108 @@
+// New Prussian: Old Prussian (Baltic) in the spelling of its revival, built on the Third Catechism.
+// Sources: M. Klussis, dictionary of revived Prussian (2005/2006), "Structure of the dictionary" (accent: a doubled consonant after a short
+// accented vowel, a macron on an accented long vowel or on the accented part of a diphthong) and the notes at the head of each letter (ḑ ģ ķ ņ ŗ ț
+// palatal, š "sch"); Lithuanian Wikipedia "Prūsų kalba" (the alphabet with IPA: c, š, w = v); Wikibooks "Prussian/Pronunciation" (ā ē ī ū, š, j, c);
+// Wikipedia "Old Prussian language" (sounds after Schmalstieg); Unicode CLDR, prg.xml (the letters ā ḑ ē ģ ī ķ ņ ō ŗ š ț ū ž).
+// A doubled consonant is one consonant. A word with neither macron nor doubled consonant has no stress mark: its spelling does not show the place.
+// ļ, in no source's alphabet, is read like the other letters with a comma. Not written: the palatal consonants before e and i, the open e and the a
+// near o after labials and velars. Klussis calls w a bilabial resonant; v here follows the alphabet table.
+// Not read: the spellings of the old texts (Elbing vocabulary, catechisms: sch, ij, ck), which follow German and differ from writer to writer.
+name = Prussian
+alias = old-prussian prussian prusiskan prūsiskan
+script = Latn
+status = unmeasured
+
+[classes]
+CC = bb cc dd ff gg hh jj kk ll mm nn pp rr ss tt vv ww zz šš žž
+
+[pre]
+â > ā
+ê > ē
+î > ī
+ô > ō
+û > ū
+[șş] > š
+ţ > ț
+sch > š
+
+[map]
+a > a
+a > ˈa / _{CC}
+ā > ˈaː
+ai > a i̯
+aī > ˈa i̯
+āi > ˈaː i̯
+au > a u̯
+aū > ˈa u̯
+āu > ˈaː u̯
+b > b
+c > t͡s
+d > d
+ḑ > dʲ
+e > e
+e > ˈe / _{CC}
+ē > ˈeː
+ei > e i̯
+eī > ˈe i̯
+ēi > ˈeː i̯
+eu > e u̯
+f > f
+g > ɡ
+ģ > ɡʲ
+h > h
+i > i
+i > ˈi / _{CC}
+ī > ˈiː
+j > j
+k > k
+ķ > kʲ
+l > l
+ļ > lʲ
+m > m
+n > n
+ņ > nʲ
+o > o
+o > ˈo / _{CC}
+ō > ˈoː
+p > p
+q > k
+r > r
+ŗ > rʲ
+s > s
+š > ʃ
+t > t
+ț > tʲ
+u > u
+u > ˈu / _{CC}
+ū > ˈuː
+ui > u i̯
+v > v
+w > v
+x > k s
+y > i
+z > z
+ž > ʒ
+// doubled after a short stressed vowel
+bb > b
+cc > t͡s
+dd > d
+ff > f
+gg > ɡ
+hh > h
+jj > j
+kk > k
+ll > l
+mm > m
+nn > n
+pp > p
+rr > r
+ss > s
+tt > t
+vv > v
+ww > v
+zz > z
+šš > ʃ
+žž > ʒ
+
+[stress]
+none

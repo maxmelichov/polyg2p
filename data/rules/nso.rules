@@ -17,6 +17,19 @@ unit_first = yes
 V = a e i o u ê ô
 C = b d f g h j k l m n p r s š t v w y z c q x
 
+[pre]
+// names: a doubled consonant is one (ll mm nn rr are Sepedi: a syllabic consonant and a plain one)
+bb > b
+cc > c
+dd > d
+ff > f
+gg > g
+kk > k
+pp > p
+ss > s
+tt > t
+zz > z
+
 [map]
 a > a
 e > ɛ

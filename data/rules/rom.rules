@@ -1,0 +1,21 @@
+// Romani (the macrolanguage), for text that does not say which dialect it is: the standard of the International Romani Union (ć ćh ś ź ʒ, q θ ç, ǎ ě ǐ ǒ ǔ)
+// and the academic roman spelling (č čh š ž dž, x). Both are read by the rules of Vlax Romani, rmy.
+// Sources: en.wikipedia.org Romani_alphabets (letters and sounds of both, ü ö = y ø in the standard, the forms ly ny ty dy of the 1971 congress and of Lovari) and
+// Romani_language (stress on the last syllable in the conservative dialects), read 2026-12-22; Y. Matras, "Romani" (Encyclopedia of Language
+// and Linguistics).
+// Dialects differ in the second r (rr: rː ɽ ɻ x ʀ; here ʀ), in čh dž (t͡ʃʰ d͡ʒ or ɕ ʑ) and in ǎ (ja or a): one reading of each is given.
+// The numbers are those of rmy. English-based spelling (ch for č) is not covered: ch is x.
+name = Romani
+alias = romany romanes romani-chib
+script = Latn
+include = rmy
+gold = rom_latn_broad
+status = indicative
+
+[map]
+ly > ʎ
+ny > ɲ
+ü > y
+ö > ø
+// before a velar the nasal is velar
+n > ŋ / _[gkq]

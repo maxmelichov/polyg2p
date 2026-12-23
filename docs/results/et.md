@@ -1,7 +1,7 @@
 # Estonian (`et`)
 
 Rules only (`src/et.rs`, no lexicon, no model). Stress on the first syllable but for loans; a doubled vowel
-or consonant is `ː`; `õ ä ö ü` = `ɤ æ ø y`; `ng` and `nk` = `ŋk` / `ŋ`.
+or consonant is `ː`; `õ ä ö ü` = `ɤ æ ø y`; `ng` = `ŋɡ`, `nk` = `ŋk`.
 An ordinal written `N.` before a lower-case word is read as an ordinal in the case of the year word or month
 name after it (`2005. aastal` *kahe tuhande viiendal aastal*, `5. mail` *viiendal mail*), else in the nominative.
 
@@ -62,3 +62,11 @@ the figures are 87.8% before, 97.4% after, espeak-ng 96.5%. If the first accent 
 (right on 276, before 465).
 
 Degree 3 stays unmarked: the spelling does not show it (kooli is the genitive in degree 2 and the partitive in degree 3).
+
+## 2026-12-23
+
+* *ng* is `ŋɡ` like every other *g*: *panga* `pɑŋɡɑ`, *pank* `pɑŋk` (Wikipedia "Estonian phonology": *panga* [pɑŋɡ̊ɑ]); before, the two were one.
+  `tools/collapse_et.py` no longer folds *nk* with *ng*.
+* *seitsekümmend, kolmkümmend* have the stress of a compound, on the first member; they were read as loans in *-end*.
+* An acronym with an ending is spelled out: *NSA-na* `ˌenˌesˈɑːnɑ`.
+* *sh* of names is `ʃ` at the ends of a word and before a consonant (*Shri, Bush, Bishkek*); between vowels it stays s + h, as in compounds.

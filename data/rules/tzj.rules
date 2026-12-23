@@ -1,0 +1,163 @@
+// Tz'utujil (Guatemala), the spelling of the Academia de Lenguas Mayas de Guatemala.
+// Sources: Wikipedia "Tzʼutujil language" (letters with IPA, vowel qualities, allophones and stress, after Dayley, Tzutujil Grammar, 1985); Bennett, "Mayan phonology" (Language and Linguistics Compass 10, 2016:
+// devoiced finals, stress); numbers: Yasugi (ed.), "Materiales de Lenguas Mayas de Guatemala" (2003), volume 4, item 546.
+// Short vowels are [ɐ ɛ ɪ ɔ ʊ]; ee oo are open before a glottal stop. b' t' are implosive before a vowel, ejective elsewhere (q' may be either there; written qʼ here).
+// Stops are aspirated at the end of a word and before a consonant; r l w y are voiceless there. w is [β] before e i. j is [h] before two consonants or a last one.
+// k is palatal before i. Stress on the last syllable (an adjective suffix that is not stressed cannot be seen in the spelling). A word of one syllable that begins with a vowel
+// gets [ʔ]; in longer words it is optional and left out.
+// Numbers: 1 to 20; all others are read digit by digit. Zero, per cent, units and letter names are the Spanish ones.
+name = Tz'utujil
+alias = tzutujil tz'utujiil zutuhil
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+typed = 7:ʔ
+decimal = púnto
+thousands = ,
+minus = ménos
+
+[classes]
+V = ɐ ɛ ɪ ɔ ʊ aː eː iː oː uː ɛː ɔː
+C = p t k kʲ q pʰ tʰ kʰ kʲʰ qʰ t͡s t͡ʃ t͡ɕ ʈ͡ʂ pʼ tʼ kʼ kʲʼ qʼ t͡sʼ t͡ʃʼ t͡ɕʼ ʈ͡ʂʼ ɓ ɗ ʛ b d f ɡ h s ʃ ɕ ʂ χ x ʕ m n ɲ ŋ l r ɾ w β v j l̥ r̥ ɾ̥ w̥ j̥
+P = p t k q
+PH = pʰ tʰ kʰ qʰ
+S = l w j r
+SH = l̥ w̥ j̥ r̥
+
+[pre]
+[ʔꞌ] > ʼ
+
+[map]
+a > ɐ
+e > ɛ
+i > ɪ
+o > ɔ
+u > ʊ
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+á > ˈɐ
+é > ˈɛ
+í > ˈɪ
+ó > ˈɔ
+ú > ˈʊ
+b > b
+bʼ > ɓ
+c > k
+c > s / _[eiéí]
+ch > t͡ʃ
+chʼ > t͡ʃʼ
+d > d
+f > f
+g > ɡ
+h > h
+j > χ
+k > k
+kʼ > kʼ
+l > l
+m > m
+n > n
+ñ > ɲ
+p > p
+pʼ > pʼ
+q > q
+qu > k / _[ei]
+qʼ > qʼ
+r > r
+rr > r
+s > s
+t > t
+tʼ > tʼ
+tz > t͡s
+tzʼ > t͡sʼ
+v > b
+w > w
+x > ʃ
+y > j
+z > s
+ʼ > ʔ
+- > 0
+
+[post]
+ɓ > pʼ / _# | _{C} | _ʔ
+tʼ > ɗ / _{V}
+eː > ɛː / _ʔ
+oː > ɔː / _ʔ
+w > β / _(ɛ|ɪ|eː|iː|ɛː)
+χ > h / _{C}{C} | _{C}#
+k > kʲ / _(ɪ|iː)
+kʼ > kʲʼ / _(ɪ|iː)
+{P} > {PH} / _# | _{C}
+{S} > {SH} / _# | _{C}
+0 > ʔ / #_{V}{C}*# | #_{V}ʔ{C}*#
+
+[stress]
+final
+
+[num]
+0: céro
+1: juun
+2: kaʼiʼ
+3: oxiʼ
+4: kajiʼ
+5: joʼooʼ
+6: waqiiʼ
+7: wuquuʼ
+8: wajxaqiiʼ
+9: bʼelejeeʼ
+10: lajuuj
+11: julajuuj
+12: kabʼilajuuj
+13: oxlajuuj
+14: kajlajuuj
+15: woʼlajuuj
+16: waqlajuuj
+17: wuqlajuuj
+18: waxaqlajuuj
+19: bʼelejlajuuj
+20: juwinaq
+21: =%none=
+
+[symbols]
+% = por ciénto
+€ = éuro
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = e
+f = efe
+g = xe
+h = at͡ʃe
+i = i
+j = xota
+k = ka
+l = ele
+m = eme
+n = ene
+o = o
+p = pe
+q = ku
+r = ere
+s = ese
+t = te
+u = u
+v = be
+w = doble u
+x = ekis
+y = je
+z = seta
+
+[units]
+// words: no source found for this language, borrowed: the Spanish words
+km = kilómetro
+m = métro
+cm = centímetro
+mm = milímetro
+kg = kílo
+g = grámo
+l = lítro

@@ -1,0 +1,166 @@
+// Ulwa (Southern Sumu; Karawala, Nicaragua), the spelling of the Ulwa Language Committee.
+// Sources: Wikipedia "Sumo languages" (sounds, voiceless nasals and liquids); stress: M. Walther, "One-Level Prosodic Morphology" (1999, arXiv cs/9911011) section 5.1, after
+// McCarthy and Prince, Sproat and Green 1999: the first syllable if it is heavy (closed, or with a long vowel or diphthong), else the second; numbers: K. Hale in Chan's
+// "Numeral Systems of the World's Languages" (Numeralbank copy), "Sumu", the forms of the southern dialect where it has two.
+// A vowel with a circumflex (or a doubled one) is long. h after m n ng l r, or after the u of a diphthong, and before a consonant or the end of a word is no sound of its
+// own but makes the sound voiceless (tulh, pâuh). au and ai end in w and j.
+// Green reports exceptions to the stress rule; the spelling does not show them.
+// Numbers: by twenties with five (ting askau as 6). The source has 16 to 19 in a northern form only (with the Miskito word for ten): digit by digit.
+// minit, which joins the parts of 21 to 99, is also given for the northern dialect only. No word for 0: Spanish sero.
+name = Ulwa
+alias = ulua sumu-ulwa ulw-ni
+script = Latn
+status = indicative
+gold = ulw_latn_broad
+decimal = punto
+thousands = ,
+
+[classes]
+V = a i u e o
+L = aː iː uː eː oː
+C = p t k b d ɡ m n ŋ m̥ n̥ ŋ̊ s h r l r̥ l̥ w j w̥ f v x t͡ʃ
+
+[pre]
+[’ʼ‘`] > '
+aa > â
+ii > î
+uu > û
+ā > â
+ī > î
+ū > û
+
+[map]
+a > a
+i > i
+u > u
+â > aː
+î > iː
+û > uː
+á > a
+í > i
+ú > u
+ai > aj
+ui > uj
+au > aw
+âi > aːj
+âu > aːw
+auh > aw̥ / _(#|[bcdfgklmnprstwy])
+âuh > aːw̥ / _(#|[bcdfgklmnprstwy])
+b > b
+d > d
+h > h
+k > k
+l > l
+lh > l̥ / _(#|[bcdfgkmnpstwy])
+m > m
+mh > m̥ / _(#|[bcdfgklnpstwy])
+n > n
+nh > n̥ / _(#|[bcdfgklmpstwy])
+ng > ŋ
+ngh > ŋ̊ / _(#|[bcdfgklmnpstwy])
+p > p
+r > r
+rh > r̥ / _(#|[bcdfgklmnpstwy])
+s > s
+t > t
+w > w
+y > j
+' > 0
+- > 0
+// letters of Spanish words
+c > k
+c > s / _[ei]
+ch > t͡ʃ
+e > e
+f > f
+g > ɡ
+j > h
+ñ > nj
+o > o
+q > k
+qu > k / _[ei]
+v > b
+x > ks
+z > s
+
+[stress]
+1 {L}
+1 / _{C}{C}
+1 / _{C}#
+2
+
+[num]
+%card
+0: sero
+1: aslah
+2: bû
+3: bas
+4: arungka
+5: singka
+6: ting askau as
+7: ting askau bû
+8: ting askau bas
+9: ting askau arungka
+10: salap
+11/10: salap kalniku >%on>
+16: =%none=
+20/20: muih as luih[ minit >%on>]
+30: muih as luih minit kau salap
+31/20: muih as luih minit >%on>
+40/20: muih as luih bû[ minit >%on>]
+50: muih as luih bû minit kau salap
+51/20: muih as luih bû minit >%on>
+60/20: muih as luih bas[ minit >%on>]
+70: muih as luih bas minit kau salap
+71/20: muih as luih bas minit >%on>
+80/20: muih as luih arungka[ minit >%on>]
+90: muih as luih arungka minit kau salap
+91/20: muih as luih arungka minit >%on>
+100: panka as
+101: =%none=
+200: panka bû
+201: =%none=
+1000: tawsin as
+1001: =%none=
+// after the tens
+%on
+1: as
+2: =%card=
+
+[words]
+// Spanish words, stressed as in Spanish
+sero sˈero
+siento sjˈento
+punto pˈunto
+
+[symbols]
+% = por siento
+
+[letters]
+// the Spanish names of the letters
+a = a
+b = be
+c = se
+d = de
+e = e
+f = efe
+g = he
+h = at͡ʃe
+i = i
+j = hota
+k = ka
+l = ele
+m = eme
+n = ene
+o = o
+p = pe
+q = ku
+r = ere
+s = ese
+t = te
+u = u
+v = be
+w = doble u
+x = ekis
+y = je
+z = seta

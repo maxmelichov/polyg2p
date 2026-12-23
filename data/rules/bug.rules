@@ -13,7 +13,7 @@ decimal = koma
 minus = kurang
 
 [classes]
-V = a e i o u ā ē ī ō ū á é í ó ú
+V = a e ѐ i o u ā ē ī ō ū á é í ó ú
 C = b c d f g h j k l m n ñ p q r s t v w x y z
 L = aː eː iː oː uː
 S = i̯ u̯ e̯ o̯
@@ -26,6 +26,8 @@ a > a
 e > ə
 é > e
 è > e
+// the Cyrillic letter that looks like è, typed for it (carѐpa, pancѐ)
+ѐ > e
 i > i
 o > o
 u > u

@@ -1,0 +1,102 @@
+// Kaitag (Dagestan), Cyrillic.
+// Source: Wikipedia "Kaitag language" (alphabet with IPA after Temirbulatova 2006, sounds, word list with transcription).
+// Plain stops and affricates are aspirated, doubled ones long (fortis), those with ӏ ejective; хъ is qʰ, къ qː, кь qʼ, гъ ʁ, гь h, хь ç, ъ ʔ. в after a consonant is
+// rounding (чӏве t͡ʃʷʼɛ), else β. аӏ is æ. The palochka is accepted as Ӏ ӏ, Latin I i l, |, and 1.
+// No stress mark: the source says nothing on it. Numbers are left out: the source has one to five only.
+name = Kaitag
+alias = kaytak kaidak haidak xdq-ru
+script = Cyrl
+status = unmeasured
+typed = 1:ӏ |:ӏ
+
+[classes]
+VL = а е ё и о у ы э ю я
+// Latin letters typed for Cyrillic ones
+HL = a e o p c x y k m h
+HC = а е о р с х у к м н
+
+[pre]
+[iіlı|1ǀӀ] > ӏ
+{HL} > {HC}
+́ > 0
+
+[map]
+а > ɑ
+аӏ > æ
+б > b
+в > β
+г > ɡ
+гв > ɡʷ
+гъ > ʁ
+гъв > ʁʷ
+гь > h
+гьв > hʷ
+д > d
+е > ɛ
+ж > ʒ
+жв > ʒʷ
+з > z
+и > ɪ
+й > j
+к > kʰ
+кв > kʷʰ
+кк > kː
+ккв > kʷː
+кӏ > kʼ
+кӏв > kʷʼ
+хъ > qʰ
+хъв > qʷʰ
+къ > qː
+къв > qʷː
+кь > qʼ
+кьв > qʷʼ
+л > l
+м > m
+н > n
+п > pʰ
+пп > pː
+пӏ > pʼ
+р > r
+с > s
+сс > sː
+т > tʰ
+тт > tː
+тӏ > tʼ
+у > u
+х > χ
+хв > χʷ
+хх > χː
+ххв > χʷː
+хь > ç
+хьв > çʷ
+ххь > çː
+ххьв > çʷː
+ц > t͡sʰ
+цц > t͡sː
+цӏ > t͡sʼ
+ч > t͡ʃʰ
+чв > t͡ʃʷʰ
+чч > t͡ʃː
+ччв > t͡ʃʷː
+чӏ > t͡ʃʼ
+чӏв > t͡ʃʷʼ
+ш > ʃ
+шв > ʃʷ
+шш > ʃː
+шшв > ʃʷː
+ъ > ʔ
+- > 0
+// letters of Russian words
+ё > jo
+о > o
+ф > f
+щ > ʃː
+ы > ɪ
+ь > 0
+э > ɛ
+ю > ju
+я > jɑ
+ӏ > 0
+
+[stress]
+none

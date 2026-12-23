@@ -11,6 +11,12 @@
 // ကုတ်ႋ kòʔ). They have the high tone in 4 5 7 and the low one in 8 9, which the spelling does not show: high is the rule here, 8 and 9 are in [words].
 // Notation: အွု ɯ, အွို ɤ, အွော် ə, အဲုင် ai, ဲ ɛ, ာ် au; ဝ် behind ို is not read. A bare consonant before another syllable is the
 // weak syllable ə without a tone (ပအိုဝ် pəʔo). စ ဆ are c cʰ. i and u before a final stay i and u (northern lít, kút 4, 9).
+// ွ before a killed consonant, ုံ ွံ and the finals စ် ဉ် ယ်: the spellings of the LDTC word list (Univ. of Hawai'i) beside the same words in
+// O. Thanamteun, "A phonological study of Pa-O (Taungthu)" (Mahidol 2000, appendix): လုံး loŋ stone, အုံ ʔoŋ live, သွံ som three, လစ် lit four,
+// သွစ် sɔt eight, ဆွတ် cʰut bone, ကွတ် kut nine, ဟွဥ် hən hear, ငွဥ် ŋən neck, မဲဥ် min name, မဲဥ်း mɛn true. ဆွဥ် is cʰɔn there. ယ် is ɛ (လယ် lehh,
+// ကွယ် kweh). No final ɲ: the finals are p t k ʔ m n ŋ. တွမ်ႏ and, with (the spelling of the English Wiktionary) is tɔm there, သွမ်း green sɔm.
+// ွိ before a final is ɯ: နွိတ်ꩻ seven, nɨt in the English Wiktionary, nʉt in Thanamteun (LDTC writes it နွတ်: in [words]).
+// Inferred, without a source word: ွပ် ɔp (as ွမ်), ွုံ ɯŋ (as ုံ oŋ), ည် read as ဉ် (seen in words in Burmese spelling only, ပြည်).
 // Numbers: D. Solnit in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), for the system to 2000; 1 to 9 in the
 // southern spelling of the proposal, with ွ and nothing for its sign that is not in Unicode yet (7, 8), the others spelled by the letter values.
 name = Pa'O
@@ -28,6 +34,8 @@ VO = a i u ɯ o ɤ ɛ e ɔ ə
 
 [pre]
 ါ > ာ
+// the double s of Pali words
+ဿ > သ
 း် > ်း
 င်္ > င်
 // the stacked l of kl- pl-
@@ -93,6 +101,7 @@ FD > DF
 အ > Q
 // a final stop has Z, any other final G in the place of its tone
 က် > kZ
+စ် > tZ
 ဂ် > kZ
 တ် > tZ
 ဒ် > tZ
@@ -102,8 +111,8 @@ FD > DF
 န် > nG
 ဏ် > nG
 မ် > mG
-ဉ် > ɲG
-ည် > ɲG
+ဉ် > nG
+ည် > nG
 ဝ် > wG
 ယ် > jG
 ျ > j
@@ -114,7 +123,12 @@ FD > DF
 {C}် > 0
 Y > l
 A > aS
+A > i / _(စ|ဉ|ည)်
 A > a / _{C}်
+Aယ် > ɛG
+ွA > u / _(တ|ဒ)်
+ွA > ɔ / _(စ|ပ|ဗ|မ)်
+ွA > ə / _(ဉ|ည)်
 A > ə / _{C}
 AF > aSF
 AH > aGH
@@ -123,6 +137,7 @@ AN > aGN
 ာ် > auG
 ိ > iS
 ိ > i / _{C}်
+ွိ > ɯ / _{C}်
 ီ > iG
 ု > uS
 ု > u / _{C}်
@@ -150,6 +165,10 @@ AN > aGN
 ွော > ə / _{C}်
 ံ > amG
 Aံ > amG
+ုံ > oŋG
+ွုံ > ɯŋG
+ွံ > omG
+ွAံ > omG
 F > F
 K > K
 H > H
@@ -193,6 +212,8 @@ none
 // 8 and 9 of the proposal, low tone
 သောတ်ႋ sɔʔ˨˩
 ကုတ်ႋ koʔ˨˩
+// seven in the spelling of the LDTC list
+နွတ် nɯt˧˥
 
 [num]
 %main

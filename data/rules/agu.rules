@@ -1,0 +1,156 @@
+// Awakateko (Guatemala, Aguacatán), the spelling of the Academia de Lenguas Mayas de Guatemala.
+// Sources: Wikipedia "Awakatek language" (letters with IPA) and Spanish Wikipedia "Idioma aguacateco" (numbers); Bennett, "Mayan phonology" (Language and Linguistics Compass 10, 2016: example words with IPA after
+// Velásquez Mendoza 2001, final aspiration, glottal stop before a first vowel); numbers also: Yasugi (ed.), "Materiales de Lenguas Mayas de Guatemala" (2003),
+// volume 2, item 546.
+// x is [ʂ], xh [ʃ], tx [ʈʂ], ky [kʲ]. j: Wikipedia has a uvular or glottal sound (its editions differ), Bennett [x]; read [χ] as in Mam. p t k q are aspirated at the end of a word.
+// Stress is not marked: no source at hand states the rule for Awakateko (Bennett gives it for Mam and only points to other work for this language).
+// Numbers: 1 to 20; all others are read digit by digit. Zero, per cent, units and letter names are the Spanish ones.
+name = Awakateko
+alias = aguacateco awakatek qa'yol
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+typed = 7:ʔ
+decimal = púnto
+thousands = ,
+minus = ménos
+
+[classes]
+V = a e i o u aː eː iː oː uː
+C = p t k kʲ q pʰ tʰ kʰ kʲʰ qʰ t͡s t͡ʃ t͡ɕ ʈ͡ʂ pʼ tʼ kʼ kʲʼ qʼ t͡sʼ t͡ʃʼ t͡ɕʼ ʈ͡ʂʼ ɓ ɗ ʛ b d f ɡ h s ʃ ɕ ʂ χ x ʕ m n ɲ ŋ l r ɾ w β v j l̥ r̥ ɾ̥ w̥ j̥
+P = p t k q
+PH = pʰ tʰ kʰ qʰ
+
+[pre]
+[ʔꞌ] > ʼ
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+b > b
+bʼ > ɓ
+c > k
+c > s / _[eiéí]
+ch > t͡ʃ
+chʼ > t͡ʃʼ
+d > d
+f > f
+g > ɡ
+h > h
+j > χ
+k > k
+kʼ > kʼ
+l > l
+m > m
+n > n
+ñ > ɲ
+p > p
+pʼ > pʼ
+q > q
+qu > k / _[ei]
+qʼ > qʼ
+r > r
+rr > r
+s > s
+t > t
+tʼ > tʼ
+tz > t͡s
+tzʼ > t͡sʼ
+v > b
+w > w
+x > ʂ
+y > j
+z > s
+ʼ > ʔ
+- > 0
+xh > ʃ
+tx > ʈ͡ʂ
+txʼ > ʈ͡ʂʼ
+ky > kʲ
+kyʼ > kʲʼ
+
+[post]
+{P} > {PH} / _#
+0 > ʔ / #_{V}
+
+[stress]
+none
+
+[num]
+0: céro
+1: jun
+2: kobʼ
+3: ox
+4: kyaj
+5: oʼ
+6: qaq
+7: juq
+8: wajxaq
+9: bʼeluj
+10: lajuj
+11: junlaj
+12: kobʼlaj
+13: oxlaj
+14: kyajlaj
+15: oʼlaj
+16: waqlaj
+17: juqlaj
+18: wajxaqlaj
+19: bʼelujlaj
+20: junaq
+21: =%none=
+
+[symbols]
+% = por ciénto
+€ = éuro
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = e
+f = efe
+g = xe
+h = at͡ʃe
+i = i
+j = xota
+k = ka
+l = ele
+m = eme
+n = ene
+o = o
+p = pe
+q = ku
+r = ere
+s = ese
+t = te
+u = u
+v = be
+w = doble u
+x = ekis
+y = je
+z = seta
+
+[units]
+// words: no source found for this language, borrowed: the Spanish words
+km = kilómetro
+m = métro
+cm = centímetro
+mm = milímetro
+kg = kílo
+g = grámo
+l = lítro

@@ -1,0 +1,140 @@
+// Weenhayek (Wichí Lhamtés Nocten; Tarija, Bolivia, and the north of Salta, Argentina) in the spelling of K. Claesson used in Bolivia.
+// Sources: J.-Å. Alvarsson, "Etnografía ʼweenhayek" vol. 2 and 10 (Uppsala, open on DiVA: "Algunas observaciones sobre la ortografía y la pronunciación", the
+// value of every letter and the stress); Wikipedia "Wichí Lhamtés Nocten" (sounds after Claesson 1994); A. Nikulin and J. Carol, "Historical Phonology of
+// Mataguayan" (2024, open: ʼWeenhayek forms in IPA, q as [k] after e i at the end of a syllable).
+// a is the front, à the back open vowel [ɑ]; j is [x], jw [xʷ], kw [kʷ], ky [kʲ], q the uvular stop, y [j]. h after a stop is aspiration, after l m n w y it makes
+// them voiceless (lh [ɬ]). ' after a stop makes it an ejective (Alvarsson hears p' t' as implosives, the phonologists as ejectives), elsewhere it is [ʔ].
+// Double vowels are long. The vowel before the last consonant has the stress, and ' counts as a consonant; a written accent goes before this
+// (on a double vowel it stands on the first letter: íihi).
+// Numbers: left out. The old words for one to five are known only in part in this spelling (nitàkw two); above them Spanish words are used.
+name = Weenhayek
+alias = weenhayek nocten noctenes wichi-nocten wichi-lhamtes-nocten
+script = Latn
+status = unmeasured
+apostrophe = ʼ always
+decimal = coma
+
+[classes]
+V = a à e i o u aa àà ee ii oo uu á é í ó ú
+P = a ɑ e i o u aː ɑː eː iː oː uː
+C = p t k q ʔ s x h l ɬ m n w j
+
+[pre]
+ꞌ > ʼ
+[âäå] > à
+ì > i
+î > i
+ù > u
+è > e
+ò > o
+
+[map]
+a > a
+à > ɑ
+e > e
+i > i
+o > o
+u > u
+aa > aː
+àà > ɑː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+áa > ˈaː
+ée > ˈeː
+íi > ˈiː
+óo > ˈoː
+úu > ˈuː
+p > p
+ph > pʰ
+pʼ > pʼ
+t > t
+th > tʰ
+tʼ > tʼ
+ts > t͡s
+tsh > t͡sʰ
+tsʼ > t͡sʼ
+k > k
+kh > kʰ
+kʼ > kʼ
+kw > kʷ
+kwh > kʷʰ
+kwʼ > kʷʼ
+ky > kʲ
+kyh > kʲʰ
+kyʼ > kʲʼ
+q > q
+q > k / [ei]_(#|p|t|k|q|s|j|l|m|n|w|y|ʼ)
+qh > qʰ
+qʼ > qʼ
+s > s
+j > x
+jw > xʷ
+h > h
+l > l
+lh > ɬ
+m > m
+mh > m̥
+n > n
+nh > n̥
+w > w
+wh > w̥
+y > j
+yh > j̥
+ʼ > ʔ
+- > 0
+// letters of Spanish words
+b > b
+c > k
+c > s / _[ei]
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+ñ > ɲ
+r > ɾ
+rr > r
+v > b
+x > ks
+z > s
+
+[stress]
+final / _{*}+#
+penult
+
+[symbols]
+% = por ciento
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = e
+f = efe
+g = xe
+h = at͡ʃe
+i = i
+j = xota
+k = ka
+l = ele
+m = eme
+n = ene
+o = o
+p = pe
+q = ku
+r = ere
+s = ese
+t = te
+u = u
+v = be
+w = doble u
+x = ekis
+y = je
+z = seta

@@ -1,0 +1,86 @@
+// Sunuwar (Sunwar, Koĩts; Nepal, Sikkim), Devanagari and the Sunuwar script (Jenticha).
+// Sources: https://en.wikipedia.org/wiki/Sunwar_language (Devanagari letters with IPA, sounds), https://en.wikipedia.org/wiki/Sunuwar_script (letters with IPA and Devanagari).
+// Notation: अ and the vowel in a consonant letter ə, आ aː, च t͡ʃ, ज d͡ʒ, अ् ʔ, व्ह ह्व ɦ, ँ a nasal vowel. व is w, as in the chart of sounds (the table of letters has v).
+// ई ऊ are not in the table: ऊ is the long u of the page's vowels, ई is i, for they have no long i. Aspirates of Nepali words as in the chart of sounds.
+// The vowel in the letter is dropped at the end of a word (कोइँच koĩts in the page) and kept elsewhere. In the Sunuwar script it is read where a consonant stands before another
+// consonant without a virama; older texts of that script, which wrote every vowel, are not told apart. The sign ◌̭ under a
+// consonant is r behind it (brese in the head of the page). No stress and no tone in the sources.
+// No [num]: the two lists in Chan's "Numeral Systems of the World's Languages" differ in most forms above ten, and Nepali numbers are used there.
+name = Sunuwar
+alias = sunwar koits
+script = Deva
+thousands = ,
+status = unmeasured
+
+[classes]
+C = क ख ग घ ङ च छ ज झ ञ ट ठ ड ढ ण त थ द ध न प फ ब भ म य र ल ळ व श ष स ह ड़ ढ़ 𑯆 𑯛 𑯊 𑯚 𑯌 𑯝 𑯏 𑯞 𑯟 𑯗 𑯁 𑯘 𑯀 𑯍 𑯉 𑯙 𑯎 𑯕 𑯇 𑯔 𑯄 𑯐 𑯓 𑯒 𑯜 𑯋
+P = k kʰ ɡ ɡʱ ŋ t͡ʃ t͡ʃʰ d͡ʒ d͡ʒʱ n ʈ ʈʰ ɖ ɖʱ n t tʰ d dʱ n p pʰ b bʱ m j r l l w ʃ ʃ s h r r k kʰ ɡ ŋ t͡ʃ t͡ʃʰ d͡ʒ ʈ ʈʰ ɖ t tʰ d n p pʰ b ɓ m j r l w s ʃ h
+M = ा ि ी ु ू े ै ो ौ
+S = {M} ृ ॅ ॉ ् ़ 𑯈 𑯖 𑯃 𑯅 𑯂 𑯑 ̭ ̐ ̣ ̱
+K = k kʰ ɡ ɡʱ ŋ t͡ʃ t͡ʃʰ d͡ʒ d͡ʒʱ n ʈ ʈʰ ɖ ɖʱ t tʰ d dʱ p pʰ b bʱ m j r l w ʃ s h ɓ ʔ
+O = ə a aː i iː u uː e o
+N = ə̃ ã ãː ĩ ĩː ũ ũː ẽ õ
+
+[text]
+[‌‍] > 0
+
+[pre]
+{M}़ > ़{M}
+
+[map]
+अ > ə
+अ् > ʔ
+आ > aː
+इ > i
+ई > i
+उ > u
+ऊ > uː
+ऋ > ri
+ए > e
+ऐ > ai̯
+ओ > o
+औ > au̯
+ा > aː
+ि > i
+ी > i
+ु > u
+ू > uː
+ृ > ri
+े > e
+ै > ai̯
+ो > o
+ौ > au̯
+् > 0
+़ > 0
+ः > ː
+ऽ > 0
+ँ > X
+ं > X
+ं > ŋ / _[कखगघङ]
+ं > n / _[चछजझतथदधनटठडढण]
+ं > m / _[पफबभम]
+व्ह > ɦ
+व्ह > ɦA / _~{S}
+ह्व > ɦ
+ह्व > ɦA / _~{S}
+𑯈 > ə
+𑯖 > a
+𑯃 > i
+𑯅 > u
+𑯂 > e
+𑯑 > o
+𑯠 > ʔ
+̐ > X
+{C}̭ > {P}r
+{C}̭ > {P}rA / _~{S}
+{C} > {P}
+{C} > {P}A / _~{S}
+
+[post]
+A > 0 / ({O}|A|X|ː){K}_#
+A > ə
+{O}X > {N}
+X > 0
+
+[stress]
+none

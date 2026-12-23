@@ -1,0 +1,159 @@
+// Rotuman (Fäeag Rotuạm, Fiji), spelling of C. M. Churchward.
+// Sources: Wikipedia "Rotuman language" (value of every letter, vowels before a high vowel, complete and incomplete phase, stress); Ministry for Pacific
+// Peoples (New Zealand), "Fäeag Rotuạm: Educational Resource" (2022) and "A primer on reading and speaking the Rotuman language" (2024): letters ä å ḁ ö ü with
+// English examples, long vowels with a macron, long and short forms of words, numbers.
+// g is ŋ, j t͡ʃ, ạ (ḁ) ɔ, ä and ȧ (å) æ, ö ø, ü y. e and o are ɛ ɔ, but e o when the next syllable has i or u.
+// Stress: the penultimate vowel, or a long last vowel. A word that ends in a consonant is a short (incomplete) form, made after the stress was placed: it
+// keeps the stress on its last syllable, and i e / u o before a lower vowel are j / w there (Rotuạm from Rotuma).
+// The quality that e and o have in the short form of a word that lost its i or u (fol from folu) is not visible in the spelling.
+// Numbers: the booklet to 99 (short forms after ma "and"); Chan's "Numeral Systems of the World's Languages" (Numeralbank copy) for 100, 200, 2000. No million.
+name = Rotuman
+alias = rotunan faeag-rotuma rtm-fj
+script = Latn
+status = unmeasured
+apostrophe = ʻ
+thousands = ,
+
+[classes]
+V = a e i o u ä ö ü ạ ā ē ī ō ū
+P = f ŋ h t͡ʃ k l m n p r s t v ʔ
+C = f g h j k l m n p r s t v ʻ
+L = aː eː iː oː uː ɛː ɔː æː øː yː
+
+[pre]
+̣ > Q
+̥ > Q
+̇ > W
+̊ > W
+aQ > ạ
+aW > ȧ
+ḁ > ạ
+å > ȧ
+ȧ > ä
+// diacritics put on a letter with a macron
+āQ > ạː
+āW > äː
+̄ > ː
+
+[map]
+a > a
+ạ > ɔ
+ä > æ
+e > ɛ
+e > e / _{C}*[iuüīū]
+i > i
+i > j / {C}_[eaạoä]{C}#
+e > j / {V}_[aạ]{C}#
+o > ɔ
+o > o / _{C}*[iuüīū]
+o > w / {C}_[aạ]{C}#
+ö > ø
+u > u
+u > w / {C}_[eaạoä]{C}#
+ü > y
+ā > aː
+ē > ɛː
+ē > eː / _{C}*[iuüīū]
+ī > iː
+ō > ɔː
+ō > oː / _{C}*[iuüīū]
+ū > uː
+ạː > ɔː
+äː > æː
+f > f
+g > ŋ
+h > h
+j > t͡ʃ
+k > k
+l > l
+m > m
+n > n
+p > p
+r > r
+s > s
+t > t
+v > v
+ʻ > ʔ
+// foreign names
+b > p
+c > k
+d > t
+q > k
+w > v
+x > ks
+y > j
+z > s
+- > 0
+
+[stress]
+final {L}
+final / _{P}#
+penult
+
+[num]
+%card
+0: ʻō
+1: tā
+2: rua
+3: folu
+4: häke
+5: lima
+6: ono
+7: hifu
+8: vạlu
+9: siva
+10: saghulu
+11: saghul ma >%u>
+20: ruạghulu
+21/20: ruạghul ma >%u>
+30: folaghul[ ma >%u>]
+40: häkaghul[ ma >%u>]
+50: limaghul[ ma >%u>]
+60: onaghul[ ma >%u>]
+70: hifaghul[ ma >%u>]
+80: vạlạghul[ ma >%u>]
+90: sivaghul[ ma >%u>]
+100: tarau[ ma >%u>]
+200: tarau <<[ ma >%u>]
+1000: äfe[ ma >%u>]
+2000: äfe <<[ ma >%u>]
+%u
+1: tā
+2: ruạ
+3: fol
+4: häk
+5: liạm
+6: on
+7: hif
+8: vạl
+9: siạv
+10: saghul
+11: =%card=
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = ar
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabliu
+x = ɛks
+y = wai
+z = zɛd

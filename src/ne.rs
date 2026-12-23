@@ -131,6 +131,8 @@ fn read_stem(lw: &str) -> String {
             _ => s.push_str(p),
         }
     }
+    // क्षि is kʦʰi (दक्षिण), with the glide of क्ष only before other vowels (कक्षा)
+    let s = s.replace("sʰji", "sʰi").replace("ktsji", "ktsi");
     let mut segs: Vec<Seg> = Vec::new();
     for c in lettag::doubled_aspirates(&s).chars() {
         if "aeiouə".contains(c) {
@@ -319,6 +321,11 @@ mod tests {
             ("अगस्त", "əɡˈʌst"),
             ("नेपाल", "nˈepal"),
             ("अठ्ठाइस", "ˈʌʈʈʰais"),
+            ("समय", "sˈʌməjə"),
+            ("मुख्य", "mˈukʰjə"),
+            ("दक्षिण", "dˈʌkʦʰiɳ"),
+            ("रक्षित", "ɾˈʌkʦit"),
+            ("कक्षा", "kˈʌkʦʰja"),
         ] {
             assert_eq!(p(w), e, "{w}");
         }

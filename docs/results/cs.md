@@ -98,7 +98,8 @@ of the remainder is deliberate (see below).
   Czech letter values.
 - `sh` is always `zh`; speakers from Bohemia say `sx` in some words
   (shoda, shodit).
-- Roman numerals are read only before a century word (`XX. století`).
+- Roman numerals are read before a noun (`XX. století`, `II. světová válka`) and after the names of rulers in the list of
+  `src/regnal.rs` (`Ludvík XVI.`, `Karla IV.`); `11letá` is `jedenáctiletá`, `5minut` two words.
 - Secondary stress inside merged preposition units is not recomputed.
 - `eval_acc.py` maps `cs` to `ces_latn_broad.tsv`; the gold shipped in
   `sources/` is `ces_latn_narrow.tsv` (the evaluation above used a symlink

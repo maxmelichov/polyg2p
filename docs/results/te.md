@@ -42,3 +42,5 @@ standard references for the language and are covered by `numbers` unit tests; a 
 Native-script digits are converted to ASCII digits before tokenizing, and the sentence-final danda is read as a full stop.
 
 `LETTERS` holds the English letter names as read in running text (ए बी सी style, spelled in the language's script and phonemized by its own rules), for acronyms.
+
+A Roman numeral of two letters or more after a name is read as a number (`లూయిస్ XVI`, 2026-12-23).

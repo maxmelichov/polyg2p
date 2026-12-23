@@ -1,0 +1,201 @@
+// Chuj (Guatemala, Mexico), the spelling of the Academia de Lenguas Mayas de Guatemala.
+// Sources: Wikipedia "Chuj language" (table letter = IPA after the ALMG grammar of 2007 and Hopkins); N. A. Hopkins, "A Dictionary of the Chuj (Mayan) Language" (2012,
+// famsi.org; San Mateo Ixtatán): numbers.
+// nh is ŋ, x ʃ, j χ. The letter h is silent: it only shows that a word begins with a vowel and not with the glottal stop (honh 'we', ʼonh 'avocado').
+// The older spelling of the Bible (c and qu for k, c' and q'u for kʼ, d' for tʼ, n̈ for ŋ, v for w) is accepted; v is w in Spanish names too. No stress mark: the sources give no rule.
+// Numbers: Hopkins counts towards the next score (jun xchawinak 21, jun yoxwinak 41, howinak 100, jun swak winak 101, jun kʼal 400, wajxake mil 8000).
+// 381 to 399 and 401 to 999 are not in the source: digit by digit. Zero is the Spanish cero.
+name = Chuj
+alias = chuj cac-gt
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+typed = 7:ʔ
+decimal = punto
+thousands = ,
+minus = menos
+
+[classes]
+V = a e i o u
+
+[pre]
+[ʔꞌ] > ʼ
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+bʼ > ɓ
+b > b
+ch > t͡ʃ
+chʼ > t͡ʃʼ
+d > d
+dʼ > tʼ
+h > 0
+j > χ
+k > k
+kʼ > kʼ
+l > l
+m > m
+n > n
+nh > ŋ
+n̈ > ŋ
+p > p
+pʼ > ɓ
+q > k
+r > r
+s > s
+t > t
+tʼ > tʼ
+tz > t͡s
+tzʼ > t͡sʼ
+w > w
+x > ʃ
+y > j
+ʼ > ʔ
+- > 0
+// letters of Spanish words and of the older spellings
+c > k
+cʼ > kʼ
+c > s / _[ei]
+qu > k / _[ei]
+qʼu > kʼ / _[ei]
+f > f
+g > ɡ
+ñ > ɲ
+rr > r
+v > w
+z > s
+
+[stress]
+none
+
+[words]
+// Spanish word
+ciento sjento
+
+[symbols]
+% = por ciento
+
+[num]
+%card
+0: sero
+1: juʼun
+2: chaʼabʼ
+3: ʼoxeʼ
+4: chanheʼ
+5: hoyeʼ
+6: wakeʼ
+7: hukeʼ
+8: wajxakeʼ
+9: bʼalunheʼ
+10: lajunheʼ
+11: huxlucheʼ
+12: lajchaweʼ
+13: ʼoxlajunheʼ
+14: chanhlajunheʼ
+15: holajunheʼ
+16: waklajunheʼ
+17: huklajunheʼ
+18: wajxaklajunheʼ
+19: bʼalunhlajunheʼ
+20: junak
+21/20: >%on> xchawinak
+40: cha winak
+41/20: >%on> yoxwinak
+60: ʼox winak
+61/20: >%on> xchanhwinak
+80: chanh winak
+81/20: >%on> yowinak
+100: howinak
+101/20: >%on> swak winak
+120: wak winak
+121/20: >%on> yukwinak
+140: hukwinak
+141/20: >%on> swajxak winak
+160: wajxak winak
+161/20: >%on> sbʼalunh winak
+180: bʼalunh winak
+181/20: >%on> slajunhwinak
+200: lajunh winak
+201/20: >%on> yuxluchwinak
+220: huxluch winak
+221/20: >%on> slajchawwinak
+240: lajchaw winak
+241/20: >%on> yoxlajunhwinak
+260: ʼoxlajunh winak
+261/20: >%on> xchanhlajunh winak
+280: chanhlajunh winak
+281/20: >%on> yolajunhwinak
+300: holajunh winak
+301/20: >%on> swaklajunh winak
+320: waklajunh winak
+321/20: >%on> yuklajunhwinak
+340: huklajunh winak
+341/20: >%on> swajxaklajunh winak
+360: wajxaklajunh winak
+361/20: >%on> sbʼalunhlajunh winak
+380: bʼalunhlajunh winak
+381: =%none=
+400: jun kʼal
+401: =%none=
+1000: <%on< mil[ >>]
+1000000: =%none=
+// before the score, and before mil
+%on
+1: jun
+2: chabʼ
+3: ʼoxe
+4: chanhe
+5: hoye
+6: wake
+7: huke
+8: wajxake
+9: bʼalunhe
+10: lajunhe
+11: huxluche
+12: lajchawe
+13: ʼoxlajunhe
+14: chanhlajunhe
+15: holajunhe
+16: waklajunhe
+17: huklajunhe
+18: wajxaklajunhe
+19: bʼalunhlajunhe
+20: =%card=
+
+[letters]
+// the Spanish names of the letters
+a = a
+b = be
+c = se
+d = de
+e = e
+f = efe
+g = xe
+h = at͡ʃe
+i = i
+j = xota
+k = ka
+l = ele
+m = eme
+n = ene
+o = o
+p = pe
+q = ku
+r = ere
+s = ese
+t = te
+u = u
+v = be
+w = doble u
+x = ekis
+y = je
+z = seta

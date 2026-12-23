@@ -14,7 +14,7 @@ fn sentences() {
     let p = |t: &str| g.phonemize(t, Lang::Da);
     assert_eq!(p("jeg spiser hjemme i dag"), "jˈɑj sbˈiːsɐ jˈɛmə ˈi dˈaːˀ");
     assert_eq!(p("hun fortalte en historie"), "hˈun fɒtˈalˀdə ˈen hisdˈoɐ̯ˀjə");
-    assert_eq!(p("det er rigtig godt"), "dˈe ˈɛɐ̯ ʁˈeɡdi ɡˈʌd");
+    assert_eq!(p("det er rigtig godt"), "dˈe ˈɛɐ̯ ʁˈɛɡdi ɡˈʌd");
 }
 
 #[test]

@@ -649,10 +649,34 @@ fn cons_plain(c: char) -> &'static str {
     }
 }
 
+/// The front vowels after ʁ, which NST writes without the lowering: /ɛ/ is `a` (ret `ʁad`, frem `fʁamˀ`), /e/ is `ɛ` (ring `ʁɛŋˀ`; the long one stays, tre `tʁeːˀ`),
+/// but not before the r-vowel (Wikipedia "Danish phonology", after Grønnum 2005 and Basbøll 2005).
+fn lower_after_r(p: String) -> String {
+    if !p.contains('ʁ') {
+        return p;
+    }
+    let c: Vec<char> = p.chars().collect();
+    let mut out = String::with_capacity(p.len());
+    for (i, &ch) in c.iter().enumerate() {
+        let before = c[..i].iter().rev().find(|x| !matches!(x, 'ˈ' | 'ˌ'));
+        let r_next = c.get(i + 1) == Some(&'ɐ');
+        out.push(match ch {
+            'ɛ' if before == Some(&'ʁ') && !r_next && c.get(i + 1) != Some(&'ː') => 'a',
+            'e' if before == Some(&'ʁ') && !r_next && c.get(i + 1) != Some(&'ː') => 'ɛ',
+            _ => ch,
+        });
+    }
+    out
+}
+
 pub fn word(w: &str) -> String {
+    lower_after_r(full(w))
+}
+
+fn full(w: &str) -> String {
     let lw = w.to_lowercase();
     if lw.contains('-') {
-        let parts: Vec<String> = lw.split('-').filter(|p| !p.is_empty()).map(word).filter(|p| !p.is_empty()).collect();
+        let parts: Vec<String> = lw.split('-').filter(|p| !p.is_empty()).map(full).filter(|p| !p.is_empty()).collect();
         return parts.iter().enumerate().map(|(k, p)| if k == 0 { p.clone() } else { p.replace('ˈ', "ˌ") }).collect();
     }
     let c: Vec<char> = lw.chars().filter(|c| c.is_alphabetic()).collect();
@@ -660,6 +684,12 @@ pub fn word(w: &str) -> String {
         return String::new();
     }
     let plain: String = c.iter().collect();
+    // the everyday forms (Wiktionary: og ʌ, også ˈʌsə); NST lists the full ʌw
+    match plain.as_str() {
+        "og" => return "ˈʌ".into(),
+        "også" => return "ˈʌsə".into(),
+        _ => {}
+    }
     if let Some(p) = lookup(&plain) {
         return p;
     }

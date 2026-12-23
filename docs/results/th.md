@@ -17,7 +17,7 @@ the English engine.
 | file | size | what | licence |
 |---|---|---|---|
 | `data/th_words.txt` | 704 KB, 30 790 words | words and costs for the segmenter, from PyThaiNLP `words_th.txt` and `tnc_freq.txt` | CC0 1.0 |
-| `data/th_lex.tsv` | 58 KB, 1 237 entries | irregular words and word parts, respelled in regular Thai spelling | own work |
+| `data/th_lex.tsv` | 58 KB, 1 239 entries | irregular words and word parts, respelled in regular Thai spelling | own work |
 
 The respellings were written by the authors, choosing words by corpus frequency and by the errors on the dev split; the
 Wiktionary dev words and the respelling column of Thai_W2P were used to find and check them. Thai_W2P states no source, so
@@ -50,6 +50,8 @@ Segmentation (sentences split by the same hash, test scored once):
 | | test | 4 307 | 90.4% | 77.6% | 0.25% |
 
 The references split compounds that the word list keeps whole, which does not change the reading; words that cross a gold word do.
+
+Both words around a hyphen are read (`ไทย-ลาว`), and unit symbols in Latin letters after a number (`5 km`) are the unit names of CLDR.
 
 ## Known gaps
 

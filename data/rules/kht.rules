@@ -1,0 +1,147 @@
+// Khamti (Khamti Shan; Myanmar and India), the Khamti form of the Myanmar script in the revised spelling of 2006 with tone signs.
+// Sources: D. Inglis, "Myanmar-based Khamti Shan Orthography" (JSEALS 10.1, 2017; letters, vowels and tones with example words); Wikipedia "Khamti language"
+// (letters for Pali and foreign sounds, tone signs by code point); B. Mitchell, "Notes on Khamti" (Unicode L2/20-162, variants of letters).
+// A syllable is a consonant, at most one medial, a vowel sign (none = a), a final written with ် and a tone sign.
+// Tones: ႇ and (checked syllables) ႉ ˨˩, ႛ ˧˦, ႈ ˦˨, း ˥˧, none ˥, ႚ ˦ (short open syllables). Texts in the older spelling write no tones: they
+// get the level tone everywhere. A bare consonant without tone sign is a weak syllable and gets no tone. e ɛ o ɔ ɤ stand in open syllables only and are long (Inglis). ိူ is ɯ before a final, ɤː with ဝ်.
+// c is [c] or [tʃ] by dialect: c. ꩰ (say the syllable twice) is not carried out. Three logograms have the values of the Wikipedia table.
+// The number words are recorded only in a transcription whose tones do not match the signs: digits are not read.
+name = Khamti
+alias = khamti khamti-shan tai-khamti
+script = Mymr
+thousands = ,
+status = unmeasured
+
+[classes]
+C = က ၵ ခ ꩠ ဂ ၷ ꧠ ဃ င ꩡ ꩢ ꧡ ꩣ ꩤ ꧢ ꩥ ၺ ည ꩦ ꩧ ꩨ ꩩ ၼ ꧣ တ ထ ႀ ၻ ဒ ꩪ ဓ ꩫ န ပ ၸ ဖ ၿ ဗ ၹ ꧤ ဘ မ ယ ရ ꩳ ꩺ လ ဝ ꩬ သ ꩭ ဟ ႁ ꩮ ꩯ ၾ ꩲ ꩱ ဢ အ
+M = ျ ြ
+V = ၢ ႃ ိ ီ ု ူ ေ ႄ ႅ ဲ ွ ႂ် ꩴ ꩵ ꩶ
+F = ်
+T = ႇ ႉ ႛ ႈ း ႚ ႊ
+// tone after a syllable that writes none
+R = 1
+
+[pre]
+[︀​‌‍] > 0
+ꩰ > 0
+ာ > ႃ
+ါ > ႃ
+ၢ် > ၢ
+[ႆႝ] > ဲ
+္ > ်
+ံ > မ်
+ဝ်ႂ > ႂဝ်
+// orders of typing
+ႃေ > ေႃ
+ူိ > ိူ
+ုိ > ို
+ူေ > ေူ
+ဲၢ > ၢဲ
+ဲွ > ွဲ
+// inherent vowel: no vowel sign and no final sign after the consonant and its medial
+0 > a / (#|{T}|{F}|{V}|{C}){C}_({C}|{T}|ဲ|#) | {C}{M}_({C}|{T}|ဲ|#)
+// level tone where no tone is written, at the end of a syllable; a bare consonant (the weak first syllable of ဢမဲႚ amai⁴ in Inglis) gets none
+0 > 1 / ({V}|aဲ|{F})_(#|{C}~{F})
+
+[map]
+က > k
+ၵ > kʰ
+ခ > kʰ
+ꩠ > ɡ
+ဂ > ɡʰ
+ၷ > ɡʰ
+ꧠ > ɡʰ
+ဃ > ɡʰ
+င > ŋ
+ꩡ > c
+ꩢ > cʰ
+ꧡ > cʰ
+ꩣ > ɟ
+ꩤ > ɟʰ
+ꧢ > ɟʰ
+ꩥ > ɲ
+ၺ > ɲ
+ည > ɲ
+ꩦ > ʈ
+ꩧ > ʈʰ
+ꩨ > ɖ
+ꩩ > ɖʰ
+ၼ > ɳ
+ꧣ > ɳ
+တ > t
+ထ > tʰ
+ႀ > tʰ
+ၻ > d
+ဒ > d
+ꩪ > dʰ
+ဓ > dʰ
+ꩫ > n
+န > n
+ပ > p
+ၸ > pʰ
+ဖ > pʰ
+ၿ > b
+ဗ > b
+ၹ > bʰ
+ꧤ > bʰ
+ဘ > bʰ
+မ > m
+ယ > j
+ရ > ɹ
+ꩳ > ɹ
+ꩺ > ɹ
+လ > l
+ဝ > w
+ꩬ > s
+သ > s
+ꩭ > h
+ဟ > h
+ႁ > h
+ꩮ > ɭ
+ꩯ > f
+ၾ > f
+ꩲ > z
+ꩱ > x
+ဢ > ʔ
+အ > ʔ
+ျ > j
+ြ > r
+် > 0
+a > a
+aဲ > aj
+ၢ > aː
+ႃ > aː
+ၢဲ > aːj
+ိ > i
+ီ > iː
+ု > u
+ူ > uː
+ူဝ် > oː
+ေ > eː
+ေူ > uj
+ႄ > ɛː
+ႅ > ia
+ျႃ > iaː
+ေႃ > ɔː
+ွ > ua
+ွႃ > uaː
+ွဲ > uaj
+ို > ɯ
+ိုဝ် > ɯː
+ိူ > ɯ
+ိူဝ် > ɤː
+ႂ် > aɯ
+ꩴ > oaj
+ꩵ > ʔn
+ꩶ > hm
+1 > ˥
+ႇ > ˨˩
+ႉ > ˨˩
+ႛ > ˧˦
+ႈ > ˦˨
+း > ˥˧
+ႚ > ˦
+ႊ > ˥
+
+[stress]
+none

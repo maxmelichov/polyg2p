@@ -44,3 +44,12 @@ scoring; test was scored once.
 |---|---|---|---|---|---|
 | spelled-out numerals | dev | 370 | 51.4 % | **86.8 %** | 48.6 % |
 | spelled-out numerals | test | 92 | 47.8 % | **82.6 %** | 45.6 % |
+
+## 2026-12-23
+
+* More loan stems with `o`: *kom-, sport-, metod-, modern-, mobil-, oper-, anatom-, eiro-, kilo-, termo-* and the endings *-metrs, -tīvs* (*Eiropa* `ɛiropa`, *komentārs*,
+  *termometrs*). Wikipedia "Latvian phonology": /ɔ/ is found only in loans; WikiPron has `ɔ` in *Eiropa, komats, moderns, sportisks, termometrs*. In the 175 WikiPron words with
+  one *o* (sha256 % 5 != 0) the vowel is right in 147, before in 138.
+* *ck* of names is `k` (*Blacks*), but *Trockis* keeps `tsk`.
+* *u. c.* un citi, *u. tml., utml.* un tamlīdzīgi (tezaurs.lv); *NSA-na* spells the acronym.
+* Open: *joga, Koreja, remonts* keep `uo`; no source for the vowel was found. *Roma* has `uo` in Wiktionary.

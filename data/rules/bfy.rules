@@ -1,0 +1,113 @@
+// Bagheli (Baghelkhand: Rewa, Satna, Sidhi, Shahdol), Devanagari.
+// Sources: en.wikipedia.org Bagheli_language (read 2026-12-22): sounds (t͡ɕ d͡ʑ, ʂ ɕ, ɳ ɲ, ʋ, ɾ ɽ, long and short vowels, ɛ ɔ), the name बघेली bəɡʱeːliː; the Bagheli
+// list of the Linguistic Survey of India (CC BY 4.0, github.com/lexibank/lsi) for the inherent vowel: lost at the end (das "10", kūkur "dog"), very
+// short or lost inside a word between VC and CV (barᵃdā "bull", bokᵃrā "goat").
+// The page has no diphthongs: ऐ औ are read as its ɛ ɔ (the Survey writes ai au). No list of the number words from 11 up found: numbers are not read.
+// No stress stated.
+name = Bagheli
+alias = baghelkhandi bagheli-in riwai bfy-in
+script = Deva
+status = unmeasured  // no public word list with transcriptions
+thousands = ,
+
+[classes]
+C = क ख ग घ ङ च छ ज झ ञ ट ठ ड ढ ण त थ द ध न प फ ब भ म य र ल ळ व श ष स ह क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़
+P = k kʰ ɡ ɡʱ ŋ t͡ɕ t͡ɕʰ d͡ʑ d͡ʑʱ ɲ ʈ ʈʰ ɖ ɖʱ ɳ t tʰ d dʱ n p pʰ b bʱ m j ɾ l l ʋ ɕ ʂ s h k kʰ ɡ d͡ʑ ɽ ɽʱ pʰ j
+// vowel signs, then all signs that take the place of the inherent vowel
+M = ा ि ी ु ू े ै ो ौ
+S = ा ि ी ु ू ृ ॄ े ै ो ौ ॅ ॉ ॆ ॊ ॏ ॖ ॗ ऺ ऻ ् ़
+O = ə aː ɪ iː ʊ uː eː oː ɛ ɔ i̯ u̯ ɪ̯ ʊ̯
+N = ə̃ ãː ɪ̃ ĩː ʊ̃ ũː ẽː õː ɛ̃ ɔ̃ ĩ̯ ũ̯ ɪ̯̃ ʊ̯̃
+V = {O} {N}
+K = k kʰ ɡ ɡʱ ŋ t͡ɕ t͡ɕʰ d͡ʑ d͡ʑʱ ɲ ʈ ʈʰ ɖ ɖʱ ɳ t tʰ d dʱ n p pʰ b bʱ m j ɾ l ʋ ɕ ʂ s h ɽ ɽʱ mʱ nʱ lʱ rʱ ɾʱ
+// second consonants of the clusters that end a word
+E = k kʰ ɡ ɡʱ t͡ɕ t͡ɕʰ d͡ʑ d͡ʑʱ ʈ ʈʰ ɖ ɖʱ t tʰ d dʱ p pʰ b bʱ ɕ ʂ s
+H = kʰ ɡʱ t͡ɕʰ d͡ʑʱ ʈʰ ɖʱ tʰ dʱ pʰ bʱ
+U = k ɡ t͡ɕ d͡ʑ ʈ ɖ t d p b
+
+[text]
+// joiners; a colon typed for visarga
+[‌‍] > 0
+: > ः / {letter}_{letter}
+
+[pre]
+// a nukta typed after the vowel sign
+{M}़ > ़{M}
+ॐ > ओम
+
+[map]
+अ > ə
+आ > aː
+इ > ɪ
+ई > iː
+उ > ʊ
+ऊ > uː
+ऋ > ɾɪ
+ए > eː
+ऐ > ɛ
+ओ > oː
+औ > ɔ
+ऍ > ɛ
+ऑ > ɔ
+ऎ > eː
+ऒ > oː
+ॲ > ɛ
+// a second vowel letter that glides
+इ > ɪ̯ / {C}_ | [अआाोे]_
+उ > ʊ̯ / {C}_ | [अआाोे]_
+इ > ɪ / {C}_[ँं]
+उ > ʊ / {C}_[ँं]
+ा > aː
+ि > ɪ
+ी > iː
+ु > ʊ
+ू > uː
+ृ > ɾɪ
+ॄ > ɾɪ
+े > eː
+ै > ɛ
+ो > oː
+ौ > ɔ
+ॅ > ɛ
+ॉ > ɔ
+ॆ > eː
+ॊ > oː
+् > 0
+ऽ > 0
+ः > h
+ँ > X
+// anusvara: the nasal of the next stop, else a nasal vowel
+ं > X
+ं > ŋ / _[कखगघङ]
+ं > n / _[चछजझतथदधन]
+ं > ɳ / _[टठडढण]
+ं > m / _[पफबभम]
+ञ > n / _्[चछजझ]
+क्ष > k ʂ
+क्ष > k ʂ ə / _~{S}
+ज्ञ > ɡ j
+ज्ञ > ɡ j ə / _~{S}
+{C} > {P}
+{C} > {P} ə / _~{S}
+
+[post]
+{O}X > {N}
+X > 0
+{H}{H} > {U}{H}
+t͡ɕt͡ɕʰ > tt͡ɕʰ
+t͡ɕt͡ɕ > tt͡ɕ
+d͡ʑd͡ʑ > dd͡ʑ
+d͡ʑd͡ʑʱ > dd͡ʑʱ
+// the inherent vowel: dropped at the end after one consonant, and after a cluster a syllable can end with (not before y, r, v
+// and nasals)
+ə > 0 / {V}{K}_#
+ə > 0 / {V}[nmŋɳɾlsʃkptʈdbɡ]{E}_# | {V}(nn|mm|ll)_#
+// ... and inside the word between VC and CV, from the right
+ə << 0 / {V}{K}_{K}{V}
+
+[stress]
+none
+
+[symbols]
+// the Hindi word, Unicode CLDR
+% = प्रतिशत

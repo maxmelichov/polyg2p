@@ -1,0 +1,139 @@
+// Noon (Senegal, around Thiès), the Latin orthography of the decree of 2005: an acute accent on é í ó ú and the dieresis of ë mark the +ATR vowels.
+// Sources: Wikipedia "Noon language" (vowels and consonants with their letters, orthography) and French Wikipedia "Noon (langue)".
+// Vowels without a mark are [ɛ ɪ ɔ ʊ a]; doubled ones are long and only the first letter carries the mark. mb nd ñj ŋg are nasal + voiced stop;
+// ɓ ɗ ƴ implosives. A vowel at the start of a word has a glottal stop that is not written. No source states the stress: none is written.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Noon", in IPA, spelled here with the letters above.
+// Letter names are the French ones, as in wo.rules.
+name = Noon
+alias = serer-noon
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+V = a e ë é i í o ó u ú
+
+[map]
+a > a
+aa > aː
+e > ɛ
+ee > ɛː
+é > e
+ée > eː
+éé > eː
+ë > ə
+ëe > əː
+ëë > əː
+i > ɪ
+ii > ɪː
+í > i
+íi > iː
+íí > iː
+o > ɔ
+oo > ɔː
+ó > o
+óo > oː
+óó > oː
+u > ʊ
+uu > ʊː
+ú > u
+úu > uː
+úú > uː
+b > b
+ɓ > ɓ
+c > c
+d > d
+ɗ > ɗ
+f > f
+g > ɡ
+h > h
+j > ɟ
+k > k
+l > l
+m > m
+n > n
+ng > ŋ ɡ
+nj > ɲ ɟ
+ñ > ɲ
+ŋ > ŋ
+p > p
+q > k
+r > r
+s > s
+t > t
+v > v
+w > w
+x > x
+y > j
+ƴ > ʄ
+z > z
+ʼ > ʔ
+ɓɓ > ɓː
+cc > cː
+ff > fː
+hh > hː
+kk > kː
+ll > lː
+mm > mː
+nn > nː
+pp > pː
+ss > sː
+tt > tː
+ww > wː
+yy > jː
+- > 0
+
+[post]
+0 > ʔ / #_(a|ɛ|e|ə|ɪ|i|ɔ|o|ʊ|u|aː|ɛː|eː|əː|ɪː|iː|ɔː|oː|ʊː|uː)
+
+[stress]
+none
+
+[num]
+1: wíinoo
+2: kanak
+3: kaahay
+4: nikiis
+5: yëtúus
+6: yitniinoo
+7: yitnakanak
+8: yitnakaahay
+9: yitnanikiis
+10: daaŋkah[ na >>]
+20: daaŋkah <<[ na >>]
+100: téeméeʼ[ na >>]
+200: téeméeʼ <<[ na >>]
+1000: júnní[ na >>]
+2000: júnní <<[ na >>]
+
+[symbols]
+& = na
++ = na
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = d͡ʒe
+h = aʃ
+i = i
+j = d͡ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

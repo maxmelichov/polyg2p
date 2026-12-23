@@ -129,6 +129,9 @@ and was removed: `lucra` is read as the articulated noun (`lˈukra`) and `vorbi`
   `douăzeci și cinci de mii`, `un milion`, `trei milioane`), decimal `virgulă`,
   symbols (`%` → `la sută`, `€` → `euro`, `=` → `egal`), letter names for
   acronyms (`CFR` → `ʧˌeˌefˈer`) and for vowel-less tokens.
+* Ordinals in digits or Roman numerals (`al XVI-lea`, `a 8-a` ˈopta, `al 18 lea`, `clasa a V-a`, `Carol I` → `întâi`); a Roman numeral alone is the
+  cardinal (`secolul XIX`). Forms and stress (first syllable in 11 to 19, *douăzecilea* on the *e* of -zeci): Wikipedia
+  "Romanian numbers".
 
 Speed: 20k words in 0.04 s (CLI, single core).
 
@@ -138,6 +141,7 @@ Speed: 20k words in 0.04 s (CLI, single core).
   nouns (`lucra`), `-i`-final infinitives vs plurals (`vorbi`) are decided by
   the `a` marker in `join` only; `-ea` verbs/nouns, `-er`/`-or`/`-ol` nouns and
   proper names rely on the exception list.
+* `opta` written as a word is read as the verb (`pot opta` optˈa), also where it is the ordinal (`a opta oară`).
 * Hiatus vs glide for `ia ie io iu` inside words is decided by the preceding
   consonant class, not lexically (`diavol`, `ziar`, `societate` get a hiatus,
   as the gold wants; labial-initial `pia- fie- via-` are always glided, so

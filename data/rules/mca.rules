@@ -1,0 +1,119 @@
+// Maká (Paraguay), the community alphabet as given by Tacconi and Taqalakui.
+// Sources: Tacconi and Taqalakui, "Maká: Pa' ɫawjayax naats'ajkinak, La chicha de maíz fermentado" (Revista Linguística 15, Rio de Janeiro 2019: the letters with their
+// phonemes, a text in this spelling); Wikipedia "Maká language" (after Gerzenstein 1995: ejectives, ɬ, y before i); numbers: Chan's "Numeral Systems of the World's
+// Languages" (Numeralbank copy), "Maka", the forms as the community spelling is printed there.
+// j is [x], x is [χ], ɫ (also ł) is the voiceless l [ɬ], y is [j] and [ç] before i. Consonant + ' is an ejective, else ' is [ʔ]. Doubled vowels are read as one long
+// vowel; the sources write them but do not say how they sound.
+// The palatal variants of k and x before e are free and left out. Several spellings exist; one that writes x for [x] cannot be told from this one.
+// No source for the stress was found, so none is marked. Numbers: 1 to 10; higher ones are Spanish loans in the language, here all others are read digit by digit. Zero, per cent
+// and letter names are the Spanish ones.
+name = Maká
+alias = maka towolhi enimaga
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+decimal = coma
+minus = menos
+
+[pre]
+ꞌ > ʼ
+[łɬ] > ɫ
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+b > b
+c > k
+c > s / _[eiéí]
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+j > x
+k > k
+kʼ > kʼ
+l > l
+ɫ > ɬ
+m > m
+n > n
+ñ > ɲ
+p > p
+pʼ > pʼ
+q > q
+qʼ > qʼ
+r > r
+s > s
+t > t
+tʼ > tʼ
+ts > t͡s
+tsʼ > t͡sʼ
+v > b
+w > w
+x > χ
+y > ç / _i
+y > j
+z > s
+ʼ > ʔ
+- > 0
+
+[stress]
+none
+
+[num]
+0: cero
+1: ewiʼɫ
+2: weʼtsjuk
+3: wetshetkʼwiɫ
+4: ikwetjuʼɫ
+5: leelij
+6: ewiʼɫ tatsai
+7: weʼtsjuk tatsai
+8: wetshetkʼewiʼɫ tatsai
+9: ikwetjuɫ tatsai
+10: wek inyaqsi
+11: =%none=
+
+[symbols]
+% = por ciento
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = e
+f = efe
+g = xe
+h = at͡ʃe
+i = i
+j = xota
+k = ka
+l = ele
+m = eme
+n = ene
+o = o
+p = pe
+q = ku
+r = ere
+s = ese
+t = te
+u = u
+v = be
+w = doble u
+x = ekis
+y = je
+z = seta

@@ -14,34 +14,25 @@ use std::sync::OnceLock;
 use unicode_normalization::UnicodeNormalization;
 
 include!(concat!(env!("OUT_DIR"), "/rules_list.rs"));
+include!("rule_head.rs");
 
 /// One rule-file language: its header, and its compiled rules once they are needed.
 pub struct Entry {
     pub code: &'static str,
     pub name: &'static str,
-    pub aliases: Vec<&'static str>,
+    pub aliases: &'static [&'static str],
     /// ISO 15924 code of the script (`Latn` when the header has none)
     pub script: &'static str,
     src: &'static str,
     rules: OnceLock<Rules>,
 }
 
+/// Code, name, aliases, script and text of a rule file.
+type File = (&'static str, &'static str, &'static [&'static str], &'static str, &'static str);
+
 impl Entry {
-    fn new(file_code: &'static str, src: &'static str) -> Entry {
-        let head = |key: &str| {
-            src.lines().map(strip_comment).take_while(|l| !l.starts_with('[')).find_map(|l| {
-                let (k, v) = l.split_once('=')?;
-                (k.trim() == key).then(|| v.trim())
-            })
-        };
-        Entry {
-            code: file_code,
-            name: head("name").unwrap_or(file_code),
-            aliases: head("alias").unwrap_or("").split_whitespace().collect(),
-            script: head("script").unwrap_or("Latn"),
-            src,
-            rules: OnceLock::new(),
-        }
+    fn new((code, name, aliases, script, src): File) -> Entry {
+        Entry { code, name, aliases, script, src, rules: OnceLock::new() }
     }
 
     /// The compiled rules. A line the parser rejects is skipped here; `check` reports it.
@@ -55,32 +46,28 @@ impl Entry {
     }
 }
 
-/// Code and text of every rule file: the built-in ones, replaced or joined by those of `POLYG2P_RULES`.
-fn all_sources() -> &'static [(&'static str, &'static str)] {
-    static SRC: OnceLock<Vec<(&'static str, &'static str)>> = OnceLock::new();
-    SRC.get_or_init(|| {
-        let mut v: Vec<(&'static str, &'static str)> = FILES.to_vec();
+/// Every rule-file language, ordered by code: the built-in files, whose headers build.rs has read, replaced or joined by those of
+/// `POLYG2P_RULES`.
+pub fn all() -> &'static [Entry] {
+    static ALL: OnceLock<Vec<Entry>> = OnceLock::new();
+    ALL.get_or_init(|| {
+        let mut v: Vec<Entry> = FILES.iter().map(|&f| Entry::new(f)).collect();
         if let Some(dir) = std::env::var_os("POLYG2P_RULES").filter(|d| !d.is_empty()) {
             for f in std::fs::read_dir(&dir).into_iter().flatten().flatten().map(|e| e.path()) {
                 if f.extension().is_some_and(|x| x == "rules") {
                     if let (Some(code), Ok(text)) = (f.file_stem().and_then(|s| s.to_str()), std::fs::read_to_string(&f)) {
                         let code: &'static str = Box::leak(code.to_string().into_boxed_str());
                         let text: &'static str = Box::leak(text.into_boxed_str());
-                        v.retain(|(c, _)| *c != code);
-                        v.push((code, text));
+                        let aliases: Vec<&str> = header(text, "alias").unwrap_or("").split_whitespace().collect();
+                        v.retain(|e| e.code != code);
+                        v.push(Entry::new((code, header(text, "name").unwrap_or(code), aliases.leak(), header(text, "script").unwrap_or("Latn"), text)));
                     }
                 }
             }
         }
-        v.sort_by_key(|(c, _)| *c);
+        v.sort_by_key(|e| e.code);
         v
     })
-}
-
-/// Every rule-file language, ordered by code.
-pub fn all() -> &'static [Entry] {
-    static ALL: OnceLock<Vec<Entry>> = OnceLock::new();
-    ALL.get_or_init(|| all_sources().iter().map(|&(c, s)| Entry::new(c, s)).collect())
 }
 
 /// The index in [`all`] of a code or alias (lower case).
@@ -203,6 +190,10 @@ pub struct Rules {
     today: &'static str,
     /// letters after digits are an ending of the number word
     suffix: bool,
+    /// the endings `suffix = joined` is for; any short one when none is named
+    endings: Vec<&'static str>,
+    /// `roman = yes`: capitals I V X of two letters and more are a number (gl `século XVIII`)
+    roman: bool,
     /// `[units]`, in the form of `units.rs`
     pub measures: Option<crate::units::UnitLang>,
     pub unit_first: bool,
@@ -217,13 +208,6 @@ struct NumRule {
     base: u128,
     radix: u128,
     text: &'static str,
-}
-
-/// `//` starts a comment at the beginning of a line or after white space.
-fn strip_comment(l: &str) -> &str {
-    let l = l.trim_start_matches('\u{FEFF}');
-    let cut = l.match_indices("//").find(|(i, _)| *i == 0 || l[..*i].ends_with(char::is_whitespace)).map(|(i, _)| i);
-    l[..cut.unwrap_or(l.len())].trim()
 }
 
 fn is_combining(c: char) -> bool {
@@ -658,7 +642,7 @@ impl Rules {
                 errs.push(format!("include: more than 5 files, or a circle at {code}"));
                 break;
             }
-            let text = all_sources().iter().find(|(c, _)| *c == code).map(|(_, s)| *s);
+            let text = all().iter().find(|e| e.code == code).map(|e| e.src);
             match text {
                 Some(s) => files.push(s.lines().map(strip_comment).enumerate().map(|(i, l)| (i + 1, l)).filter(|(_, l)| !l.is_empty()).collect()),
                 None => {
@@ -734,7 +718,12 @@ impl Rules {
                                 "over" => p.r.over = if included && !p.r.over.is_empty() { p.r.over } else { v },
                                 "months" => p.r.months = v,
                                 "today" => p.r.today = v,
-                                "suffix" => p.r.suffix = v == "joined",
+                                "suffix" => {
+                                    let mut w = v.split_whitespace();
+                                    p.r.suffix = w.next() == Some("joined");
+                                    p.r.endings = w.collect();
+                                }
+                                "roman" => p.r.roman = v == "yes",
                                 "minus" => p.r.minus = p.r.minus.filter(|_| included).or(Some(v)),
                                 "thousands" => p.r.comma_thousands = *thousands.get_or_insert(v == ","),
                                 "ties" => p.r.keep_ties = v == "yes",
@@ -851,7 +840,7 @@ impl Rules {
                             }
                         }
                         "units" => {
-                            // `km = kilometre, kilometres` (after 1, after other numbers), kept as units.rs writes it
+                            // `km = kilometre, kilometres` (after 1, after other numbers; a third form: see `units::counted`), kept as units.rs writes it
                             let (k, v) = kv()?;
                             if k.is_empty() || v.is_empty() {
                                 return Err("expected UNIT = words[, words after other numbers than 1]".into());
@@ -905,7 +894,7 @@ impl Rules {
             }
         }
         if !units.is_empty() || !range.is_empty() || !times.is_empty() {
-            p.r.measures = Some(crate::units::UnitLang { units: Vec::leak(units), range, times, form: crate::units::one_many });
+            p.r.measures = Some(crate::units::UnitLang { units: Vec::leak(units), range, times, form: crate::units::counted });
         }
         for v in p.r.num.values_mut() {
             v.sort_by_key(|r| r.base);
@@ -1108,12 +1097,18 @@ impl Rules {
 
     /// The characters of `typed` that stand for a letter, as that letter: next to a letter and not next to a digit
     /// (Adyghe к1э is кӏэ, `1 кэ`, `21-рэ` and `2011гъ` keep their numbers).
-    pub fn retype<'t>(&self, text: &'t str) -> std::borrow::Cow<'t, str> {
+    pub fn retype<'t>(&self, original: &'t str) -> std::borrow::Cow<'t, str> {
+        let text = original;
         let quote = |c: char| matches!(c, '\'' | '’' | '‘' | '`' | '´' | 'ʻ' | 'ʼ' | 'ʾ' | 'ʿ' | '′');
         let quotes = self.apostrophe.is_some() && text.contains(quote);
-        let ordinals = self.reads_ordinals() && text.contains(|c: char| c.is_ascii_digit());
+        let ordinals = self.reads_ordinals() && text.contains(|c: char| c.is_numeric());
+        let romans = if self.roman { roman_numbers(text) } else { None };
+        let text = romans.as_deref().unwrap_or(text);
         if self.text.is_empty() && !quotes && !ordinals && (self.typed.is_empty() || !text.contains(|c| self.typed.iter().any(|(a, _)| *a == c))) {
-            return text.into();
+            return match romans {
+                Some(s) => s.into(),
+                None => original.into(),
+            };
         }
         let mut cs: Vec<char> = text.chars().collect();
         if !self.text.is_empty() {
@@ -1199,7 +1194,8 @@ impl Rules {
     /// `19-кылым`: a whole number joined by a hyphen to a word of three letters or more is an ordinal (`%ordinal` of
     /// `[num]`); shorter tails are case endings (`5-ке`). `1. maí`: the day before one of the `months` is a `%day`, or a
     /// `%today` after one of the words of `today`.
-    /// With `suffix = joined` an ending typed against the digits is part of the number word (eu `5ean` bostean).
+    /// With `suffix = joined` an ending typed against the digits is part of the number word (eu `5ean` bostean);
+    /// `suffix = joined ەم دا` names the endings, where a word may also be typed against the digits (ckb `5دۆلار`).
     pub fn ordinals(&self, text: &str) -> Option<String> {
         if !self.reads_ordinals() {
             return None;
@@ -1222,12 +1218,23 @@ impl Rules {
                 let end = s + cs[s..].iter().take_while(|c| c.is_alphabetic()).count();
                 let w: String = cs[s..end].iter().collect();
                 let unit = self.measures.as_ref().is_some_and(|m| m.units.iter().any(|u| u.split('=').next() == Some(w.as_str()))) || matches!(w.as_str(), "x" | "h");
-                (end > s && !unit && w.chars().all(char::is_lowercase) && w.chars().count() <= 7).then_some((w, end))
+                (end > s && !unit && !w.chars().any(char::is_uppercase) && if self.endings.is_empty() { w.chars().count() <= 7 } else { self.endings.contains(&w.as_str()) }).then_some((w, end))
             } else {
                 None
             };
             let digits: String = cs[i..e].iter().collect();
+            // 9.º posto, 15ª vez: the ordinal of that gender; a bare º above ten is a degree sign (30º), as in Spanish
+            let sign = e + usize::from(cs.get(e) == Some(&'.'));
+            let gender = match cs.get(sign) {
+                Some('º') => "%º",
+                Some('ª') => "%ª",
+                _ => "",
+            };
             match digits.parse::<u128>() {
+                Ok(n) if own && n > 0 && self.num.contains_key(gender) && (n <= 10 || sign > e || gender == "%ª") && !cs.get(sign + 1).is_some_and(|c| c.is_alphanumeric()) => {
+                    out.push_str(&self.number(gender, n).join(" "));
+                    i = sign + 1;
+                }
                 Ok(n) if days && own && (1..=31).contains(&n) && cs.get(e) == Some(&'.') && cs.get(e + 1) == Some(&' ') && {
                     let w: String = cs[e + 2..].iter().take_while(|c| c.is_alphabetic()).flat_map(|c| c.to_lowercase()).collect();
                     self.months.split_whitespace().any(|m| m == w)
@@ -1257,7 +1264,7 @@ impl Rules {
     }
 
     fn reads_ordinals(&self) -> bool {
-        self.suffix || self.num.contains_key("%ordinal") || self.num.contains_key("%day")
+        self.suffix || ["%ordinal", "%day", "%º", "%ª"].iter().any(|k| self.num.contains_key(k))
     }
 
     /// The word for a point that is no decimal separator: `dot = `, else the decimal word of a language that writes a point there.
@@ -1273,6 +1280,11 @@ impl Rules {
     /// Gothic in transliteration) is not handed to the language of that script.
     pub fn reads(&self, w: &str) -> bool {
         self.lower(w).nfc().filter(|c| c.is_alphabetic()).all(|c| self.known.contains(&(c as u32)))
+    }
+
+    /// Does the file read the character `c` (letters and signs)?
+    pub fn knows(&self, c: char) -> bool {
+        self.known.contains(&(c as u32))
     }
 
     /// Is `lw` a word of the file's own lists (a one-letter preposition is not a letter name)?
@@ -1303,6 +1315,12 @@ impl Rules {
     /// The words of a cardinal number; digit by digit above the largest rule, none without a `[num]` section.
     pub fn cardinal(&self, n: u128) -> Vec<String> {
         self.number(self.num_main, n)
+    }
+
+    /// The words of a whole number before a unit, when the file has a set `%counted` for them (mt `100 m` mitt metru);
+    /// a number with a zero in front is read digit by digit.
+    pub fn counted(&self, num: &str) -> Option<String> {
+        (self.num.contains_key("%counted") && !(num.len() > 1 && num.starts_with('0'))).then(|| num.parse().ok()).flatten().map(|n| self.number("%counted", n).join(" "))
     }
 
     fn number(&self, set: &str, n: u128) -> Vec<String> {
@@ -1648,6 +1666,27 @@ pub fn punct(text: &str, comma: bool) -> std::borrow::Cow<'_, str> {
     if text.chars().any(|c| to(c).is_some()) { text.chars().map(|c| to(c).unwrap_or(c)).collect::<String>().into() } else { text.into() }
 }
 
+/// The text with its Roman numerals from II to XXXIX as digits: capitals I V X, two and more, in the usual form.
+fn roman_numbers(text: &str) -> Option<String> {
+    let mut out = String::new();
+    let mut from = 0;
+    for w in text.split(|c: char| !c.is_alphanumeric()) {
+        if w.len() < 2 || !w.bytes().all(|b| matches!(b, b'I' | b'V' | b'X')) {
+            continue;
+        }
+        let tens = w.bytes().take_while(|&b| b == b'X').count();
+        let Some(ones) = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"].iter().position(|o| *o == &w[tens..]) else { continue };
+        if tens > 3 {
+            continue;
+        }
+        let at = w.as_ptr() as usize - text.as_ptr() as usize;
+        out.push_str(&text[from..at]);
+        out.push_str(&(tens * 10 + ones).to_string());
+        from = at + w.len();
+    }
+    (from > 0).then(|| out + &text[from..])
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -1679,9 +1718,18 @@ mod tests {
             }
             assert!(crate::Lang::parse(e.code).is_some_and(|l| l.code() == e.code), "{}: the code belongs to another language", e.code);
             // (not every language has a word for 0; `g2p rules-check` lists those without)
-            // The sources stop short in three languages: Chuukese has no words for 300 to 999, Secoya none above 20, Nimadi none. They say
-            // nothing there.
-            let stop = |n: u128| (e.code == "chk" && n % 1000 >= 300) || (e.code == "sey" && n > 20) || e.code == "noe";
+            // Where the sources stop short, the file says nothing: 300 to 999 in Chuukese and Selayarese, Bhili above 100, Secoya above 20,
+            // Blackfoot from 3000, Chibcha from 400, Tumzabt from 10,000; Nimadi has no number words at all.
+            let stop = |n: u128| match e.code {
+                "chk" | "sly" => n % 1000 >= 300 || n >= 10_000,
+                "bhb" => n > 100,
+                "sey" => n > 20,
+                "bla" => n >= 3000,
+                "chb" => n >= 400,
+                "mzb" => n >= 10_000,
+                "noe" => true,
+                _ => false,
+            };
             for n in [1, 7, 10, 11, 19, 20, 21, 42, 99, 100, 101, 110, 200, 999, 1000, 1001, 2024, 10_000, 123_456, 1_000_000] {
                 assert!(stop(n) || !e.rules().has_numbers() || !e.rules().cardinal(n).is_empty(), "{} {n}", e.code);
             }
@@ -1726,6 +1774,53 @@ mod tests {
         let r = rules("range = to\n[map]\na > a\n[units]\nkm = kilo, kilos\n[num]\n1: one\n5: five\n%ordinal:\n5: fifth\n");
         assert_eq!(r.measures.as_ref().map(|m| (m.units[0], m.range)), Some(("km=kilo,kilos", "to")));
         for (a, b) in [("5-year", "fifth year"), ("5-ke 5-5 1.5-year x5-year", "5-ke 5-5 1.5-year x5-year"), ("5 km", "5 km")] {
+            assert_eq!(r.retype(a), b);
+        }
+    }
+
+    #[test]
+    fn counted_numbers_before_units() {
+        for (a, b) in [
+            ("100 m", "mˈɪt mˈɛːtru"),
+            ("5 km", "ħˈamɛs kɪlˈɔːmɛtrɪ"),
+            ("11 km", "ħdˈaːʃɪl kɪlˈɔːmɛtru"),
+            ("105 km", "mˈiːja u ħˈamɛs kɪlˈɔːmɛtrɪ"),
+            ("300 km", "tlˈɪːt mˈɪt kɪlˈɔːmɛtru"),
+            ("1,500 m", "ˈɛlf ħˈamɛs mˈɪt mˈɛːtru"),
+            ("350 m", "tlˈɪːt mˈiːja u ħamsˈiːn mˈɛːtru"),
+            ("300", "tlˈɪːt mˈiːja"),
+            ("007 m", "zˈɛrɔ zˈɛrɔ sˈɛba mˈɛːtrɪ"),
+            ("100", "mˈiːja"),
+        ] {
+            assert_eq!(crate::G2p::new(None).phonemize(a, crate::Lang::parse("mt").unwrap()), b, "{a}");
+        }
+    }
+
+    #[test]
+    fn sorani_endings_on_digits() {
+        let read = |t: &str| crate::G2p::new(None).phonemize(t, crate::Lang::parse("ckb").unwrap());
+        assert_eq!((read("18ەم"), read("5ی")), ("haʒdahˈam".into(), "peːnʤˈiː".into()));
+        for (a, b) in [
+            ("1991ـەوە", "1991ەوە"),
+            ("٥ي", "5ی"),
+            ("7ڕۆژ", "7 ڕۆژ"),
+            ("5دۆلار", "5 دۆلار"),
+            ("3ملیۆن", "3 ملیۆن"),
+        ] {
+            assert_eq!(read(a), read(b), "{a}");
+        }
+    }
+
+    #[test]
+    fn roman_numerals_and_gendered_ordinals() {
+        let r = rules("roman = yes\n[map]\na > a\n[num]\n1: un\n5: cinco\n%º:\n1: primeiro\n5: quinto\n15: décimo quinto\n%ª:\n1: primeira\n5: quinta\n15: décima quinta\n");
+        for (a, b) in [
+            ("século XVIII, Luís XIV", "século 18, Luís 14"),
+            ("X V IIII XM XIX. XXXX", "X V IIII XM 19. XXXX"),
+            ("5.º posto, 5ª vez", "quinto posto, quinta vez"),
+            ("15 x5º 5.ªa 0º", "15 x5º 5.ªa 0º"),
+            ("15º 15.º 15ª", "15º décimo quinto décima quinta"),
+        ] {
             assert_eq!(r.retype(a), b);
         }
     }

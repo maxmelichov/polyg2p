@@ -1,0 +1,82 @@
+// Saurashtra (Sourashtra), the language of the Saurashtrians of Madurai and Tamil Nadu, in the Saurashtra script, and in Devanagari letter for letter.
+// Sources: en.wikipedia.org Saurashtra_script (read 2026-12-22) and the Unicode names (e, ee, ai, o, oo, au): every letter and sign, the hāra ꢴ that aspirates m n r l v, the virama that
+// is written wherever a consonant has no vowel, the name of the language in both scripts; Saurashtra_language: sounds, the inherent vowel [a]; the word lists
+// of the UCLA Phonetics Lab Archive (Madurai, 1984): c j are t͡ʃ d͡ʒ (cekki "to cut", dʒendʒam "holy thread"), final m (lubhim, thɑm).
+// From them: the inherent vowel is always read. ś ṣ are ʃ, the one such sound of the table; ñ ṅ are the nasals before their own series. The anusvara is the
+// nasal of the next stop, else m. The t͡s d͡z of the table have no letter of their own and are not read.
+// Not read: the Tamil script with raised figures, the Telugu script. No stress stated. Numbers are not read: the one list (E. Chan, "Numeral Systems of the
+// World's Languages") is in a rough romanization that does not tell long vowels or t from ṭ (saadu is both 7 and 60).
+name = Saurashtra
+alias = sourashtra saurashtri saz-saur saz-in
+script = Saur
+status = unmeasured  // no public word list with transcriptions
+thousands = ,
+
+[classes]
+C = ꢒ ꢓ ꢔ ꢕ ꢖ ꢗ ꢘ ꢙ ꢚ ꢛ ꢜ ꢝ ꢞ ꢟ ꢠ ꢡ ꢢ ꢣ ꢤ ꢥ ꢦ ꢧ ꢨ ꢩ ꢪ ꢫ ꢬ ꢭ ꢮ ꢯ ꢰ ꢱ ꢲ ꢳ
+P = k kʰ ɡ ɡʱ ŋ t͡ʃ t͡ʃʰ d͡ʒ d͡ʒʱ ɲ ʈ ʈʰ ɖ ɖʱ ɳ t tʰ d dʱ n p pʰ b bʱ m j r l ʋ ʃ ʃ s h ɭ
+// the same letters in Devanagari
+DC = क ख ग घ ङ च छ ज झ ञ ट ठ ड ढ ण त थ द ध न प फ ब भ म य र ल व श ष स ह ळ
+DV = अ आ इ ई उ ऊ ऋ ॠ ऌ ॡ ऎ ए ऐ ऒ ओ औ
+SV = ꢂ ꢃ ꢄ ꢅ ꢆ ꢇ ꢈ ꢉ ꢊ ꢋ ꢌ ꢍ ꢎ ꢏ ꢐ ꢑ
+DM = ा ि ी ु ू ृ ॄ ॢ ॣ ॆ े ै ॊ ो ौ ् ं ः
+SM = ꢵ ꢶ ꢷ ꢸ ꢹ ꢺ ꢻ ꢼ ꢽ ꢾ ꢿ ꣀ ꣁ ꣂ ꣃ ꣄ ꢀ ꢁ
+// signs that take the place of the inherent vowel
+S = ꢵ ꢶ ꢷ ꢸ ꢹ ꢺ ꢻ ꢼ ꢽ ꢾ ꢿ ꣀ ꣁ ꣂ ꣃ ꣄ ꢴ
+
+[text]
+// joiners
+[‌‍] > 0
+
+[pre]
+{DC} > {C}
+{DV} > {SV}
+{DM} > {SM}
+
+[map]
+ꢂ > a
+ꢃ > aː
+ꢄ > i
+ꢅ > iː
+ꢆ > u
+ꢇ > uː
+ꢈ > r u
+ꢉ > r uː
+ꢊ > l u
+ꢋ > l uː
+ꢌ > e
+ꢍ > eː
+ꢎ > a i̯
+ꢏ > o
+ꢐ > oː
+ꢑ > a u̯
+ꢵ > aː
+ꢶ > i
+ꢷ > iː
+ꢸ > u
+ꢹ > uː
+ꢺ > r u
+ꢻ > r uː
+ꢼ > l u
+ꢽ > l uː
+ꢾ > e
+ꢿ > eː
+ꣀ > a i̯
+ꣁ > o
+ꣂ > oː
+ꣃ > a u̯
+꣄ > 0
+ꢁ > h
+ꢀ > m
+ꢀ > ŋ / _[ꢒꢓꢔꢕ]
+ꢀ > n / _[ꢗꢘꢙꢚꢡꢢꢣꢤ]
+ꢀ > ɳ / _[ꢜꢝꢞꢟ]
+ꢛ > n / _꣄[ꢗꢘꢙꢚ]
+{C} > {P}
+{C} > {P} a / _~{S}
+// the hāra: the vowel sign stands on it
+ꢴ > ʱ
+ꢴ > ʱ a / _~{S}
+
+[stress]
+none

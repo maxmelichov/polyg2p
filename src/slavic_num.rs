@@ -36,7 +36,7 @@ enum Gen {
 /// Form of an ordinal: nominative m / n / f, genitive and dative (m, n), accusative f, instrumental and locative (m, n),
 /// genitive / locative / instrumental f, plural nominative and genitive. Index into the ending tables.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
-enum Form {
+pub(crate) enum Form {
     Nm,
     Nn,
     Nf,
@@ -558,7 +558,7 @@ fn ord_end(lang: Lang, class: usize, o: Form) -> &'static str {
 }
 
 /// The ordinal of n: the last component inflects, in pl cs sk the tens before it too; what stands before is a cardinal.
-fn ordinal(lang: Lang, n: u64, o: Form) -> Option<String> {
+pub(crate) fn ordinal(lang: Lang, n: u64, o: Form) -> Option<String> {
     if n == 0 || n >= 10_000 || (matches!(lang, Lang::Cs | Lang::Sk | Lang::Sl) && n > 100) {
         return None;
     }
@@ -670,6 +670,10 @@ fn ending_case(lang: Lang, w: &str) -> Option<Case> {
     }
     // кілограм, програм: no dative
     if matches!(lang, Lang::Uk | Lang::Be) && w.ends_with("грам") {
+        return None;
+    }
+    // sl genitive plurals with a fill vowel: 15 tekem, 3 pisem
+    if lang == Lang::Sl && matches!(w, "tekem" | "pisem" | "potem") {
         return None;
     }
     let ends = |e: &[&str]| e.iter().any(|x| w.ends_with(x));
@@ -1158,6 +1162,11 @@ impl Pass<'_> {
         if matches!(after, Some('-' | '‑')) && self.c.get(tok.e + 1).is_some_and(|x| x.is_alphabetic()) {
             return self.suffixed(i, n);
         }
+        // cs 11letá, 20stupňový: an adjective is written without a hyphen; 5minut is two words
+        if matches!(lang, Lang::Cs | Lang::Sk) && after.is_some_and(|x| x.is_lowercase()) {
+            let w = self.t.get(i + 1).filter(|t| t.k == K::Word && number_adjective(&t.s, lang))?;
+            return Some((format!("{}{}", compound(lang, n)?, w.raw), w.e));
+        }
         // -5, or the second half of 1939-1945: the first number answers for both
         if matches!(before, Some('-' | '–' | '—')) {
             return None;
@@ -1408,6 +1417,24 @@ impl Pass<'_> {
                 return Some((ordinal(lang, n, o)?, w.e));
             }
         }
+        // sk 70-tych, 1970-tych rokov: the ordinal of the tens
+        if lang == Lang::Sk && n % 10 == 0 {
+            use Form::*;
+            let o = match s {
+                "tych" => Some(Pg),
+                "te" => Some(Pn),
+                "ty" => Some(Nm),
+                "tom" => Some(L),
+                "teho" => Some(G),
+                "ta" => Some(Nf),
+                _ => None,
+            };
+            // 20-ročný and 100-tych (no ordinal) go on to the compounds
+            if let Some(o) = o.and_then(|o| ordinal(lang, if n > 100 { n % 100 } else { n }, o)) {
+                let head = if n > 100 { format!("{} ", n - n % 100) } else { String::new() };
+                return Some((format!("{head}{o}"), w.e));
+            }
+        }
         // the second part of a compound: at least three letters, lower case, not a second number word
         if w.raw.chars().count() < 3 || !w.raw.starts_with(char::is_lowercase) || n > 999 {
             return None;
@@ -1521,6 +1548,19 @@ fn percent(lang: Lang, n: u64, c: Case) -> Option<&'static str> {
         },
         _ => count(lang, n, f[0], f[1], f[2]),
     })
+}
+
+/// cs, sk: an adjective that makes one word with the number before it (letý, minutový, percentného), not the noun
+/// (let, minut, percent).
+fn number_adjective(w: &str, lang: Lang) -> bool {
+    const STEMS: [&str; 29] = [
+        "let", "ročn", "denn", "dňov", "týdenn", "týždenn", "týždňov", "měsíčn", "mesačn", "hodinov", "minutov", "minútov", "sekundov", "procentn", "percentn", "stupňov", "patrov", "poschodov",
+        "členn", "místn", "miestn", "bodov", "násobn", "metrov", "kilometrov", "kilogramov", "litrov", "strann", "stranov",
+    ];
+    const LONG: [&str; 19] = ["ý", "á", "é", "ú", "í", "ou", "ého", "ému", "ým", "ém", "ých", "ými", "ej", "om", "ího", "ímu", "ím", "ích", "ími"];
+    // sk: short after a long syllable (trojmiestne); cs lety, letu are nouns
+    const SHORT: [&str; 8] = ["y", "a", "e", "u", "eho", "emu", "ych", "ymi"];
+    STEMS.iter().any(|s| w.strip_prefix(s).is_some_and(|e| LONG.contains(&e) || lang == Lang::Sk && SHORT.contains(&e)))
 }
 
 /// First part of a compound adjective or noun: пяти(летний), dwudziesto(letni), pěti(letý).
@@ -1849,8 +1889,9 @@ fn abbreviations(text: &str, lang: Lang) -> Option<String> {
             (Lang::Be, "напр") => "напрыклад",
             (Lang::Be, "інш") => "іншыя",
             // і г. д., і т. п.
-            (Lang::Be, a @ ("г" | "т")) if p.prev(i, 1) == "і" && p.word(i + 2) == (if a == "г" { "д" } else { "п" }) && p.punct(i + 3) == '.' => {
-                last = i + 3;
+            (Lang::Be, a @ ("г" | "т")) if p.prev(i, 1) == "і" && dot && p.word(i + 2) == (if a == "г" { "д" } else { "п" }) => {
+                // the closing dot is often left out before a bracket: і г.д)
+                last = if p.punct(i + 3) == '.' { i + 3 } else { i + 2 };
                 if a == "г" { "гэтак далей" } else { "таму падобнае" }
             }
             (Lang::Cs | Lang::Sk, "r") if p.t.get(i + 2).is_some_and(|x| matches!(x.k, K::Num(1000..2200))) => {

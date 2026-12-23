@@ -35,6 +35,34 @@ fn click(c: u8) -> Option<&'static str> {
     }
 }
 
+/// Letters of foreign names that no Zulu, Xhosa or Shona word has (their syllables are open: consonant, `w`, vowel): `ck` and a doubled
+/// consonant are one consonant; `c q x` before another consonant or at the end of the word are no clicks (`Arctic`, `Iraq`); `y` after a
+/// consonant with no vowel behind it is `i` (`Gypsy`). `cc` is `k`, `ks` before `e i y` (`Mecca`, `Access`).
+/// The new `k` is written `K`: it is a sound of its own and joins no digraph (`Clinton` has no `kl`, `Croatia` no Xhosa `kr`).
+pub(crate) fn foreign_letters(w: &[u8]) -> Vec<u8> {
+    let cons = |c: u8| c.is_ascii_lowercase() && !is_v(c);
+    let mut o: Vec<u8> = Vec::with_capacity(w.len());
+    for (i, &c) in w.iter().enumerate() {
+        let a = w.get(i + 1).copied().unwrap_or(0);
+        let before = if i > 0 { w[i - 1] } else { 0 };
+        let closed = i > 0 && a == 0 || cons(a) && !matches!(a, b'h' | b'w' | b'y');
+        match c {
+            b'c' if a == b'k' => {}
+            b'c' if a == b'c' => o.push(b'K'),
+            b'c' if before == b'c' && matches!(a, b'e' | b'i' | b'y') => o.push(b's'),
+            b'c' if before == b'c' => {}
+            b'h' if before == b'c' && i > 1 && w[i - 2] == b'c' => {}
+            b'k' if before == b'c' && closed => o.push(b'K'),
+            b'b' | b'd' | b'f' | b'g' | b'k' | b'l' | b'p' | b'r' | b's' | b't' | b'z' if a == c => {}
+            b'c' | b'q' if closed => o.push(b'K'),
+            b'x' if closed => o.extend(b"ks"),
+            b'y' if cons(before) && (a == 0 || cons(a) && !matches!(a, b'h' | b'w')) => o.push(b'i'),
+            _ => o.push(c),
+        }
+    }
+    o
+}
+
 /// (text, is nucleus)
 fn units(w: &[u8]) -> Vec<(String, bool)> {
     let n = w.len();
@@ -128,7 +156,7 @@ fn units(w: &[u8]) -> Vec<(String, bool)> {
                 push("ŋɡ", false);
                 i += 1;
             }
-            b'n' if a == b'k' => push("ŋ", false),
+            b'n' if matches!(a, b'k' | b'K') => push("ŋ", false),
             b'n' if a == b'j' || (a == b't' && b == b's' && d == b'h') => push("ɲ", false),
             b'n' => push("n", false),
             b'm' => {
@@ -146,9 +174,12 @@ fn units(w: &[u8]) -> Vec<(String, bool)> {
                 push(if after_m { "b" } else { "ɓ" }, false);
             }
             b'k' => {
+                // k after n, and at the end of a syllable (names only)
                 let after_n = i > 0 && w[i - 1] == b'n';
-                push(if after_n { "k" } else { "ɠ" }, false);
+                let closed = a == 0 || !is_v(a) && !matches!(a, b'w' | b'y');
+                push(if after_n || closed { "k" } else { "ɠ" }, false);
             }
+            b'K' => push("k", false),
             b'j' => push("dʒ", false),
             b'g' => push("ɡ", false),
             b'y' => push("j", false),
@@ -174,7 +205,7 @@ pub fn word(w: &str) -> String {
     if lw.is_empty() {
         return String::new();
     }
-    let us = units(&lw);
+    let us = units(&foreign_letters(&lw));
     let nuclei: Vec<usize> = us.iter().enumerate().filter(|(_, u)| u.1).map(|(i, _)| i).collect();
     let mut out = String::new();
     let pen = if nuclei.len() >= 2 { Some(nuclei[nuclei.len() - 2]) } else { None };
@@ -359,6 +390,18 @@ mod tests {
             ("ubuthuntu", "uɓutʰˈuntu"),
             ("ihhashi", "iɦˈaʃi"),
             ("iklabishi", "ikxaɓˈiʃi"),
+            // names
+            ("arctic", "ˈarktik"),
+            ("auckland", "aˈukland"),
+            ("clinton", "klˈinton"),
+            ("croatia", "kroatˈia"),
+            ("mecca", "mˈeka"),
+            ("access", "ˈakses"),
+            ("zucchini", "zukˈini"),
+            ("ukristu", "ukrˈistu"),
+            ("iraq", "ˈirak"),
+            ("miller", "mˈiler"),
+            ("gypsy", "ɡˈipsi"),
         ] {
             assert_eq!(word(w), p, "{w}");
         }

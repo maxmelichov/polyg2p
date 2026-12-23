@@ -154,7 +154,8 @@ data/dates.txt, data/ko_hanja.txt, and the month, weekday, currency and sign nam
     https://www.unicode.org/license.txt, copyright Unicode, Inc. Some sign names and the grouping of telephone numbers and Hindi
     years follow NeMo-text-processing (https://github.com/NVIDIA/NeMo-text-processing, Apache-2.0).
 
-data/rules/*.rules, the [units] sections marked "Unicode CLDR", and the Armenian, Georgian and Indic unit symbols of src/units
+data/rules/*.rules, the [units] sections marked "Unicode CLDR", the Armenian, Georgian and Indic unit symbols
+and the Thai, Lao, Khmer and Burmese unit names of src/units
     Unit names and symbols from the Unicode Common Locale Data Repository (https://github.com/unicode-org/cldr, common/main;
     Unicode License v3, https://www.unicode.org/license.txt, copyright Unicode, Inc.), written by tools/cldr_units.py. The
     thousands signs of the rule files (tools/number_separators.py) follow the number symbols of the same files.
@@ -380,7 +381,8 @@ sv-nst.lex - Swedish pronunciation lexicon, in the wheel: converted by tools/sv_
 data/rules/jv.rules holds readings of about 540 frequent words taken from the Javanese pronunciation lexicon,
     data/rules/su.rules of about 150 taken from the Sundanese one, of
     Google language-resources (https://github.com/google/language-resources, jv/data/lexicon.tsv, su/data/lexicon.tsv),
-    Copyright Google Inc., Apache License 2.0; the notation was changed and the stress added.
+    Copyright Google Inc.; the Javanese one under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), the Sundanese one
+    under the Apache License 2.0 of the repository; the notation was changed and the stress added.
 
 data/rules/pam.rules, data/rules/cbk.rules hold the stress of about 530 Kapampangan and 100 Chavacano words, taken from
     the accent marks in sentences of Tatoeba (https://tatoeba.org), CC BY 2.0 FR: the accent of each word form was

@@ -1,0 +1,128 @@
+// Waigali (Nuristani Kalasha, Kalasha-ala; Afghanistan), in the Latin transcription of A. Degener's grammar, the one of its Wiktionary entries.
+// There is no everyday spelling with a described alphabet; the Arabic script is not read.
+// Sources: Wikipedia "Nuristani Kalasha language" (sounds, ɳ and w next to vowels, numbers); numeralbank/channumerals "Waigali" (A. Degener;
+// CC BY 4.0: the same number words in the transcription and in IPA, so č t͡ʃ, š ʃ, ṣ ʂ, ṭ ʈ, ü y, ā aː, õ õ); WikiPron, development part (ć t͡s, c̣ ʈ͡ʂ, ř ɹ, ň).
+// A dot below is retroflex, a macron long, a tilde nasal. ä æ, ö ø, ü y, ë ə. v is β, w w, ř ɹ, ň ɳ, between vowels and at the end ɽ̃.
+// Stress is not described in the sources: none. Counting is by twenties up to 400 (20 x 20), azār is 1000 (400 in the older use).
+name = Waigali
+alias = waigeli kalasha-ala nisei-ala kalasa-ala
+script = Latn
+status = indicative
+gold = wbk_latn_broad
+
+[classes]
+V = a e i o u ä ö ü ë ā ē ī ō ū ǟ ȫ ǖ ã ẽ ĩ õ ũ ä̃ ü̃ ā̃ ē̃ ī̃ ō̃ ū̃
+
+[map]
+a > a
+ā > aː
+ã > ã
+ā̃ > ãː
+ä > æ
+ǟ > æː
+ä̃ > æ̃
+e > e
+ē > eː
+ẽ > ẽ
+ē̃ > ẽː
+ë > ə
+i > i
+ī > iː
+ĩ > ĩ
+ī̃ > ĩː
+o > o
+ō > oː
+õ > õ
+ō̃ > õː
+ö > ø
+ȫ > øː
+u > u
+ū > uː
+ũ > ũ
+ū̃ > ũː
+ü > y
+ǖ > yː
+ü̃ > ỹ
+b > b
+c > t͡s
+ć > t͡s
+č > t͡ʃ
+c̣ > ʈ͡ʂ
+č̣ > ʈ͡ʂ
+d > d
+ḍ > ɖ
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+ǰ > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+ṇ > ɳ
+ṇ > ɽ̃ / {V}_{V}
+ň > ɳ
+ň > ɽ̃ / {V}_{V} | {V}_# | [vw]_
+ṅ > ŋ
+ŋ > ŋ
+p > p
+q > q
+r > ɾ
+ř > ɹ
+ṛ > ɽ
+s > s
+š > ʃ
+ṣ > ʂ
+ṣ̌ > ʂ
+t > t
+ṭ > ʈ
+v > β
+w > w
+x > x
+ɣ > ɣ
+y > j
+z > z
+ž > ʒ
+ẓ > ʐ
+ẓ̌ > ʐ
+' > ʔ
+ʼ > ʔ
+
+[stress]
+none
+
+[num]
+%cardinal
+1: ew
+2: dü
+3: tre
+4: čatā
+5: ponč
+6: ṣu
+7: sot
+8: oṣṭ
+9: nu
+10: doš
+11: yāš
+12: bāš
+13: trõš
+14: čadiš
+15: pačiš
+16: ṣẽš
+17: satāš
+18: ṣṭaš
+19: ẽši
+20/20: wiši
+21/20: wiše >>
+40/20: << wiši
+41/20: << wiše >%rest>
+400/400: wiši wiši
+401/400: wiši wiši >>
+800/400: << wiši wiši[ >>]
+1000: azār[ >>]
+2000: << azār[ >>]
+%rest
+0: =%cardinal=
+10: doši
+11: =%cardinal=

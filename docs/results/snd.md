@@ -6,8 +6,11 @@ aspirates, ʂ, nasal vowels from ن.
 consonants need a vowel, nothing at the end of a word, iː for ي and oː for و; about 55 frequent words are listed. Written
 marks are read, and Devanagari has all vowels.
 
+`جي` is `ʤeː`, the form of all oblique masculines and before `اندر`, `باري ۾` (only the feminine is jī); `ملڪ mʊlkʊ`, `هجڻ hʊʤəɳʊ`, `ڪڏهن kəɗəhɪ̃`, `جيڪڏهن`,
+`اهي ɪheː` are in the word list (Wiktionary, Wikipedia "Sindhi language", read 2026-12-23; `ڪڏهن جڏهن تڏهن` from jekaḏahĩ).
+
 **Score.** Reference: WikiPron `snd_arab_narrow` and `snd_arab_broad` (CC BY-SA, evaluation only). Development part, 472 words:
-32.0%, 25.2% phone errors; with the folds of `tools/collapse_snd.py` (notation, final short vowel) 58.1%, 13.8%. Most errors are ə for ɪ or ʊ.
+32.2%, 25.1% phone errors; with the folds of `tools/collapse_snd.py` (notation, final short vowel) 58.5%, 13.6%. Most errors are ə for ɪ or ʊ.
 
 Sources: Wikipedia "Sindhi language", "Sindhi transliteration"; r12a.github.io Sindhi orthography notes; E. Chan and UniNum (numerals); CLDR.
 

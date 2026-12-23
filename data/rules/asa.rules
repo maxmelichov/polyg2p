@@ -1,0 +1,139 @@
+// Asu or Pare (Chasu, Tanzania), the Latin spelling (close to that of Swahili) and the one with th dh for s z.
+// Sources: E. Kotz, "Grammatik des Chasu" (1909): alphabet with the value of each letter, p t k aspirated after a nasal, two like vowels are one long
+// vowel, stress mostly on the last syllable but one, numbers; Wikipedia "Pare language" (phonemes from Kagaya 1989: x ɣ, prenasal stops, syllabic m, tone).
+// ch sh are written t͡ʃ ʃ as Kotz has them (t͡ɕ ɕ in Kagaya). gh kh are the ɣ x of the table; Kotz has no letter of his own for them. Part of the speakers say
+// θ ð for s z and then write th dh. ng' is ŋ. Two tones, not written.
+// Numbers: Kotz, and the list for Asu in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy): ighana, kiku; the forms with s.
+// No word for 0 and for the million in the sources; a million is a thousand thousands.
+name = Asu
+alias = asa-tz chasu casu kipare pare
+script = Latn
+status = unmeasured
+thousands = ,
+
+[classes]
+C = c d f g h j k l m n ŋ q r s t v x z
+
+[pre]
+[’ʼ‘`] > '
+ng' > ŋ
+' > 0
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+b > b
+c > t͡ʃ
+ch > t͡ʃ
+d > d
+dh > ð
+f > f
+g > ɡ
+gh > ɣ
+h > h
+j > d͡ʒ
+k > k
+k > kʰ / n_
+kh > x
+kh > kʰ / n_
+l > l
+m > m
+m > m̩ / #_{C}
+n > n
+n > n̩ / #_n
+n > ŋ / _[kg]
+ny > ɲ
+ŋ > ŋ
+p > p
+p > pʰ / m_
+ph > pʰ
+q > k
+r > r
+s > s
+sh > ʃ
+t > t
+t > tʰ / n_
+th > θ
+v > v
+w > w
+x > ks
+y > j
+z > z
+
+[stress]
+mono = no
+penult
+
+[num]
+%spellout
+1: mwe
+2: mbiri
+3: ntatu
+4: nne
+5: sano
+6: mtandatu
+7: mfungate
+8: mnane
+9: kenda
+10: ikumi[ na >>]
+20: mirongo miri[ na >>]
+30: mirongo mitatu[ na >>]
+40: mirongo mine[ na >>]
+50: mirongo misano[ na >>]
+60/10: mirongo <<[ na >>]
+100: ighana[ na >>]
+200: maghana <%ma<[ na >>]
+1000: kiku[ na >>]
+2000/1000: viku <%vi<[ na >>]
+%ma
+2: meri
+3: matatu
+4: mane
+5: masano
+6: =%spellout=
+%vi
+2: viri
+3: vitatu
+4: vine
+5: visano
+6: =%spellout=
+
+[symbols]
+& = na
++ = na
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

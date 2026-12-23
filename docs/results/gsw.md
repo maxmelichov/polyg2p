@@ -11,7 +11,12 @@ Sources: German Wikipedia "Dieth-Schreibung"; Wikipedia "Zürich German", "Swiss
 ## Known gaps
 
 * The spelling is free in practice; long vowels written with one letter are read short.
-* Bern, Basel, Valais and Alsace differ (l as u, kh, no ü); their letters are read, with Zurich values.
+* Bern, Basel, Valais and Alsace differ (l as u, kh, no ü); their letters are read, with Zurich values (but see *k* in Alsatian below).
 * `ei` is ei; for writers who follow Standard German it is æi.
 
 **Test.** Words with sha256 % 5 = 0 were kept apart and scored once (2026-12-22): **72.3%** of 94 words, 6.8% phone errors (without the folds of `tools/collapse_gsw.py`: 47.9%).
+
+## 2026-12-23
+
+Words with the letter *à*, which belongs to the Alsatian spelling (Orthal; French Wikipedia "Orthal"), have `k` for *k ck*: *slowàkisch* `sloʋɑkiʃ`, *Màrkt* `mɑrkt`, *Kuràsch* `kurɑʃ`, *Dànk* `dɑŋk`.
+Alsatian has `k kʰ` and no `kx` (Wikipedia "Alsatian dialect", consonant table). Words without *à* keep the Zurich `kx`.

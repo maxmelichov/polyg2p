@@ -1,0 +1,163 @@
+// Balanta-Ganja (Balant; Senegal), the Latin alphabet of the decree of 2005: an acute accent on one vowel marks the +ATR vowels of the whole word.
+// Sources: D. Creissels and S. Biaye, "Le balant ganja" (2016: sounds, sandhi of consonants, examples in the official alphabet, numerals); Wikipedia
+// "Balanta languages" (letters with IPA).
+// Vowels are [a ɛ ɪ ɔ ʊ], in a word with an accent [a e i o u]; doubled ones are long. ŧ = [θ], j = [ɟ]; mb nd nt nj ŋg ŋgb and nasal + f ŧ s are prenasalized.
+// b g before a voiceless consonant are voiceless; bb gg jj fb fh bh gh gj are long voiceless stops or [fː]; f ŧ s are voiced before d, nasals, l r w y
+// and after a nasal of their own. The two tones are not in the spelling and are not guessed. No stress is described.
+// Numbers: the counting forms of Creissels and Biaye, spelled in the official alphabet; the multiplier of a hundred or a thousand has g-.
+// Letter names are the French ones, as in wo.rules.
+name = Balanta-Ganja
+alias = balant balante ganja fganja
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+V = a e i o u é í ó ú
+A = é í ó ú
+
+[pre]
+á > a
+e > é / {A}{*}*_ | _{*}*{A}
+i > í / {A}{*}*_ | _{*}*{A}
+o > ó / {A}{*}*_ | _{*}*{A}
+u > ú / {A}{*}*_ | _{*}*{A}
+
+[map]
+a > a
+aa > aː
+e > ɛ
+ee > ɛː
+é > e
+éé > eː
+i > ɪ
+ii > ɪː
+í > i
+íí > iː
+o > ɔ
+oo > ɔː
+ó > o
+óó > oː
+u > ʊ
+uu > ʊː
+ú > u
+úú > uː
+b > p / _[tsŧfgjh]
+b > b
+bb > pː
+bh > pː
+fb > pː
+ɓ > ɓ
+c > c
+d > d
+f > v / _[dlrwynmñŋ]
+f > f
+ff > fː
+fh > fː
+g > k / _[tsŧfbjh]
+g > ɡ
+gb > ɡ͡b
+gg > kː
+gh > kː
+gj > cː
+ggb > k͡pː
+bgb > k͡pː
+bg > p k
+bj > p c
+h > h
+j > ɟ
+jj > cː
+k > k
+l > l
+ll > lː
+m > m
+mf > m v
+n > n
+nŧ > n ð
+ns > n z
+nj > ɲ ɟ
+ng > ŋ ɡ
+ñ > ɲ
+ŋ > ŋ
+p > p
+q > k
+r > r
+s > z / _[dlrwynmñŋ]
+s > s
+t > t
+ŧ > ð / _[dlrwynmñŋ]
+ŧ > θ
+v > v
+w > w
+x > k s
+y > j
+z > z
+ʼ > ʔ
+- > 0
+
+[stress]
+none
+
+[num]
+%card
+1: boodibo
+2: siibi
+3: yaabí
+4: talla
+5: jiif
+6: faaj
+7: faajiŋgooda
+8: tahtalla
+9: jíntalla
+10: jímmin[ ŋgi >>]
+20: ñjímmin sibi[ ŋgi >>]
+30: ñjímmin habí[ ŋgi >>]
+40: ñjímmin talla[ ŋgi >>]
+50: ñjímmin jiif[ ŋgi >>]
+60: ñjímmin <<[ ŋgi >>]
+100: geme[ ŋgi >>]
+200: ggeme <%g<[ ŋgi >>]
+1000: wílí[ ŋgi >>]
+2000: gwílí <%g<[ ŋgi >>]
+%g
+2: gsibi
+3: ghabí
+4: gtalla
+5: gjiif
+6: =%card=
+8: gtahtalla
+9: gjíntalla
+10: gjímmin[ ŋgi >%card>]
+20: =%card=
+
+[symbols]
+& = ŋgi
++ = ŋgi
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = d͡ʒe
+h = aʃ
+i = i
+j = d͡ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

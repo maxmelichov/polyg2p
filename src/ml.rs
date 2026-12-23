@@ -1,8 +1,8 @@
 //! Malayalam grapheme-to-phoneme rules in espeak-ng notation, rules only.
 //!
 //! The shared Dravidian reader (`dravid.rs`) over the Malayalam tables, with stop voicing switched on: the stops
-//! `ക ച ട ത പ` are voiceless word-initially, doubled and in clusters (`അങ്കം ɐŋkɐm`), and voiced between vowels
-//! (`അട്ടുക ɐʈːuɡɐ`, `ആചരിക്കുക aːɟɐɾikːuɡɐ`). Also:
+//! `ക ച ട ത പ` are voiceless word-initially, doubled and in clusters, and voiced between vowels
+//! (`അട്ടുക ɐʈːuɡɐ`, `ആചരിക്കുക aːɟɐɾikːuɡɐ`) and after the nasal of their place (`അങ്കം ɐŋɡɐm`, `മുമ്പ് mumbɨ`). Also:
 //! * the inherent vowel `ɐ` is always read; a word-final chandrakkala `്` is the closing vowel `ɨ`
 //!   (`കടുപ്പ് kɐɖupːɨ`), the chillu letters `ൺ ൻ ർ ൽ ൾ ൿ` are bare consonants;
 //! * `റ്റ` after a vowel is the geminate stop `tː` (`കാറ്റ് kaːtːɨ`), after a consonant the stop `t` (`ലിസ്റ്റ് lˈistɨ`); a stop before the
@@ -106,6 +106,30 @@ fn words(n: u128, out: &mut Vec<String>) {
     }
 }
 
+/// A numeral with an ending written after its digits: a final ് gives way to the vowel of the ending (`15-ലെ` പതിനഞ്ചിലെ,
+/// `5-ാം` അഞ്ചാം, `7-മത്തെ` ഏഴാമത്തെ), a final ം becomes ത്ത (`1000-ലെ` ആയിരത്തിലെ).
+pub fn with_ending(n: u128, x: &str) -> Option<String> {
+    let mut v = cardinal(n);
+    let last = v.pop()?;
+    let (ordinal, tail) = match x {
+        "ാം" | "ആം" | "ം" => (true, "ം"),
+        "ാമത്തെ" | "ആമത്തെ" | "മത്തെ" => (true, "മത്തെ"),
+        "ാമത്" | "ആമത്" | "മത്" => (true, "മത്"),
+        "ലെ" | "ൽ" | "ന്" | "ന്റെ" | "നും" | "ലും" | "ലേക്ക്" | "നെ" | "ലാണ്" | "നാണ്" => (false, x),
+        "ഇൽ" => (false, "ൽ"),
+        "ഇലെ" => (false, "ലെ"),
+        _ => return None,
+    };
+    let stem = match (last.strip_suffix('\u{0D4D}'), last.strip_suffix('\u{0D02}')) {
+        (Some(s), _) => s.to_string(),
+        (_, Some(s)) if ordinal => s.to_string(),
+        (_, Some(s)) => format!("{s}ത്ത"),
+        _ => return None,
+    };
+    v.push(format!("{stem}{}{tail}", if ordinal { 'ാ' } else { 'ി' }));
+    Some(v.join(" "))
+}
+
 /// Spoken symbols (% $ € £ & + @ ° =); the amount comes first, the unit word after it.
 pub fn symbol(c: char) -> Option<&'static str> {
     Some(match c {
@@ -149,10 +173,10 @@ fn vowel(v: u32) -> &'static str {
 const CFG: Cfg = Cfg { base: indic::MLYM, inh: "ɐ", cons, vowel, voicing: true, final_virama: "ɨ", anu_m: false };
 
 pub fn word(lw: &str) -> String {
-    // ന before a dental stop is dental (അന്താക്ഷരി ɐn̪t̪aːkʂɐɾi)
+    // ന before a dental stop is dental (അന്താക്ഷരി ɐn̪daːkʂɐɾi)
     // ന്റ is the alveolar nasal + alveolar stop nd (എന്റെ ˈende), as in the standard descriptions of Malayalam
-    // phonology and Wiktionary's ml-IPA; the ന + virama + റ cluster reads "nr" here. Stops after a nasal stay voiceless (സന്തോഷം sɐn̪t̪oːʂɐm):
-    // Malayalam contrasts ന്ത with ന്ദ.
+    // phonology and Wiktionary's ml-IPA; the ന + virama + റ cluster reads "nr" here. The plain stops voice after the nasal of
+    // their place, as between vowels (സന്തോഷം sɐn̪doːʂɐm); the aspirates keep their letter (ഗ്രന്ഥം ɡɾɐn̪tʰɐm).
     // റ്റ is the alveolar stop: geminate tː after a vowel (കാറ്റ് kaːtːɨ, പറ്റി pɐtːi), plain t after a consonant
     // (സ്റ്റ st, ക്റ്റ kt: loans); both are read through ത, which this table also writes t.
     let lw = lw.replace("\u{0D4D}\u{0D31}\u{0D4D}\u{0D31}", "\u{0D4D}\u{0D24}").replace("\u{0D31}\u{0D4D}\u{0D31}", "\u{0D24}\u{0D4D}\u{0D24}");
@@ -185,21 +209,28 @@ mod tests {
     fn rules() {
         for (w, e) in [
             ("എന്റെ", "ˈende"),
-            ("സന്തോഷം", "sˈɐn̪toːʂɐm"),
+            ("സന്തോഷം", "sˈɐn̪doːʂɐm"),
             ("കാറ്റ്", "kˈaːtːɨ"),
-            ("എന്ത്", "ˈen̪tɨ"),
+            ("എന്ത്", "ˈen̪dɨ"),
             ("ഗ്രന്ഥം", "ɡɾˈɐn̪tʰɐm"),
             ("അവന്‍", "ˈɐʋɐn"), // legacy chillu: n + virama + ZWJ, no closing vowel
             ("അട്ടുക", "ˈɐʈːuɡɐ"),
             ("ചിരിക്കുക", "cˈiɾikːjuɡɐ"),
             ("അടയ്ക്കുന്നു", "ˈɐɖɐkːjunːu"),
             ("അടിക്കുറിപ്പ്", "ˈɐɖikːuripːɨ"),
-            ("അങ്കം", "ˈɐŋkɐm"),
+            ("അങ്കം", "ˈɐŋɡɐm"),
+            ("മുമ്പ്", "mˈumbɨ"),
+            ("അഞ്ച്", "ˈɐɲɟɨ"),
+            ("സമ്പ്രദായം", "sˈɐmbɾɐdaːjɐm"),
+            ("കടുംകൈ", "kˈɐɖuŋɡai"),
+            ("ആകാംക്ഷ", "ˈaːɡaːŋkʂɐ"),
+            ("സംക്ഷിപ്തം", "sˈɐŋkʂiptɐm"),
+            ("എംപി", "ˈempi"),
             ("കടുപ്പ്", "kˈɐɖupːɨ"),
             ("ആചരിക്കുക", "ˈaːɟɐɾikːjuɡɐ"),
-            ("അടിയന്തര", "ˈɐɖijɐn̪tɐɾɐ"),
+            ("അടിയന്തര", "ˈɐɖijɐn̪dɐɾɐ"),
             ("അണ്ടി", "ˈɐɳɖi"),
-            ("ഉണക്കമുന്തിരി", "ˈuɳɐkːɐmun̪tiɾi"),
+            ("ഉണക്കമുന്തിരി", "ˈuɳɐkːɐmun̪diɾi"),
             ("അവൻ", "ˈɐʋɐn"),
             ("ലിസ്റ്റ്", "lˈistɨ"),
             ("ഡോക്റ്റർ", "ɖˈoːktɐɾ"),

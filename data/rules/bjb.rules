@@ -1,0 +1,115 @@
+// Barngarla (Parnkalla; Eyre Peninsula, South Australia), the spelling of the language revival (Zuckermann).
+// Source: Wikipedia "Barngarla language" (alphabet with IPA after Zuckermann 2019 and Clendon 2015, spelling of consonant groups, stress).
+// oo is u; dh nh lh dental, dy ny ly palatal, rd rn rl retroflex; r ɾ, rr r, rh ɻ. In a group of two consonants of the same place the mark is written once:
+// dnh is d̪n̪, dny ɟɲ, rdn ɖɳ, ndy ɲɟ, rnd ɳɖ. Stress on the first syllable.
+// A stop may be heard before m n l in the second syllable; this is not written. The spelling of Schürmann (1844) is not read.
+// Numbers are left out: no source found.
+name = Barngarla
+alias = parnkalla bungala bjb-au
+script = Latn
+status = indicative
+gold = bjb_latn_broad
+thousands = ,
+
+[classes]
+V = a e i o u
+
+[pre]
+[’ʼ‘`] > '
+// marks of short vowels and of stress in word lists
+̆ > 0
+́ > 0
+ă > a
+ĭ > i
+ŭ > u
+á > a
+í > i
+ú > u
+
+[map]
+a > a
+aa > aː
+ai > ai
+aw > aw
+i > i
+ii > iː
+oo > u
+u > u
+b > b
+d > d
+dh > d̪
+d > d̪ / _(nh|lh)
+dy > ɟ
+d > ɟ / _(ny|ly)
+rd > ɖ
+d > ɖ / (rn|rl)_
+g > ɡ
+m > m
+n > n
+nh > n̪
+n > n̪ / _dh
+ny > ɲ
+n > ɲ / _dy
+ng > ŋ
+rn > ɳ
+n > ɳ / rd_
+l > l
+lh > l̪
+ly > ʎ
+rl > ɭ
+l > ɭ / rd_
+r > ɾ
+rr > r
+rrr > r
+rh > ɻ
+w > w
+y > j
+' > 0
+- > 0
+// letters of names from English
+c > k
+e > e
+f > f
+h > h
+j > d͡ʒ
+k > k
+o > o
+p > p
+q > k
+s > s
+t > t
+v > v
+x > ks
+z > z
+
+[stress]
+initial
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

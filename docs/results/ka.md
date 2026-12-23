@@ -35,3 +35,12 @@ from the third on, never on the last (3 syllables: 1st only, 4: 1st and 3rd, 5: 
 * The ten gold words that disagree are `ბ გ დ` as lone letters (letter names), loans (`ტუალეტი`) and
   consonant clusters the gold writes with an epenthetic vowel (`ლგბტ`, `ჩრდილოეთი`).
 * Palatalised/uvular nuances, the labialised consonants before ვ and harmonic clusters are not written.
+
+## Endings and ordinals after digits (2026-12-23)
+
+* A case ending after a hyphen joins the numeral, whose nominative ი drops: `36-მა` ოცდათექვსმეტმა, `40-მა` ორმოცმა, `20-ით` ოცით; რვა and ცხრა lose their
+  vowel before a vowel (`8-ის` რვის). Only the last part of the numeral takes the ending.
+* `მე-15` and `21-ე` are ordinals (მეთხუთმეტე, ოცდამეერთე), and so is a Roman numeral before საუკუნე or after a name (`ლუი XVI` ლუი მეთექვსმეტე).
+* 18 is თვრამეტი (it was read რვამეტი).
+
+Sources: the numerals page of the grammar at peacebridge.ge; Unicode CLDR `common/rbnf/ka.xml`.

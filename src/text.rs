@@ -17,8 +17,9 @@ pub enum Tok {
 
 pub const KEPT_PUNCT: &[char] = &['.', ',', '!', '?', ':', ';'];
 
+/// The four Myanmar signs that stand for words (၌ ၍ ၎ ၏) are punctuation in Unicode, and letters here.
 fn is_word_char(c: char) -> bool {
-    crate::chars::letter(c) || is_mark(c)
+    crate::chars::letter(c) || is_mark(c) || matches!(c, '\u{104C}'..='\u{104F}')
 }
 
 /// Brahmic and Sinhala blocks (Devanagari .. Sinhala, Malayalam included): the scripts whose words contain viramas

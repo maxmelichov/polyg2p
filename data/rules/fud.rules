@@ -1,0 +1,107 @@
+// East Futunan (Fakafutuna, Futuna and Alofi), spelling of C. Moyse-Faurie, used in schools.
+// Sources: Wikipedia "Futunan language" and French Wikipedia "Futunien" (sounds, g is ŋ, the apostrophe ʔ, the macron or a circumflex a long vowel; "La
+// numération en futunien"); Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "East Futuna" (C. Moyse-Faurie), for 11 to 200.
+// No source at hand states where the stress is: none is written. Length and the glottal stop are often left out in writing; what is not
+// written is not guessed. Letters of foreign names are read as the loans of French Wikipedia (b p, d t, g k, r l, j s, w u).
+// Numbers: the general counting with kau-; tupu before the units. Other classifiers (tino- for people, fua- for fruit) are not
+// used. No source for zero and the million, nor for what joins the parts of 110 or 1100 (they stand side by side here).
+name = East Futunan
+alias = fakafutuna futunian futunan fud-wf
+script = Latn
+status = unmeasured
+apostrophe = ʻ
+thousands = .
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+ā > aː
+ē > eː
+ī > iː
+ō > oː
+ū > uː
+// the circumflex is used for the macron on French keyboards
+â > aː
+ê > eː
+î > iː
+ô > oː
+û > uː
+f > f
+g > ŋ
+h > h
+k > k
+l > l
+m > m
+n > n
+p > p
+s > s
+t > t
+v > v
+ʻ > ʔ
+// foreign names
+b > p
+c > k
+d > t
+j > s
+q > k
+r > l
+w > u
+x > k
+y > i
+z > s
+- > 0
+
+[stress]
+none
+
+[num]
+%card
+1: tasi
+2: lua
+3: tolu
+4: fā
+5: lima
+6: ono
+7: fitu
+8: valu
+9: iva
+10: kauagafulu[ >%r>]
+20: kau<<[ >%r>]
+100: kaulelau[ >%r>]
+200: kaulelau <<[ >%r>]
+1000: afe[ >%r>]
+2000: << afe[ >%r>]
+%r
+1: tupu =%card=
+10: =%card=
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

@@ -6,9 +6,11 @@ texts are read: `á` stress, `â` stress and final `ʔ`, `à` final `ʔ`. Withou
 syllable of loans in `-yon`, `-l`, `-r`, else on the penult.
 
 Stress and final glottal stops of 1,760 frequent words come from J. U. Wolff, *A Dictionary of Cebuano Visayan* (1972; "copyright is
-claimed until 1982, thereafter ... in the public domain"; Project Gutenberg 40074). Numbers are the native ones (`kaluhaan ug usa`).
+claimed until 1982, thereafter ... in the public domain"; Project Gutenberg 40074). Numbers are native to ten and Spanish-derived above it
+(`baynte uno`, `mil nuybe siyentos setentay otso`), as is common for counts over ten, years, money and large numbers.
+`ng` before `l` is ŋ (`kinahanglan`), before `r` and in a few Spanish words ŋɡ.
 
-Sources: Wikipedia "Cebuano language"; Wolff's dictionary, introduction sections 3 and 4.
+Sources: Wikipedia "Cebuano language", "Cebuano numerals"; Wolff's dictionary, introduction sections 3 and 4.
 
 ## Scores
 
@@ -17,7 +19,7 @@ Sources: Wikipedia "Cebuano language"; Wolff's dictionary, introduction sections
 
 | gold | split (words) | system | broad | lang |
 |---|---|---|---|---|
-| ceb_latn_broad | dev (3108) | polyg2p | 87.4% / 2.7% | 88.9% / 2.4% |
+| ceb_latn_broad | dev (3108) | polyg2p | 87.5% / 2.6% | 89.1% / 2.4% |
 | ceb_latn_broad | test (787) | polyg2p | 85.6% / 3.2% | 87.0% / 2.9% |
 
 ## Known gaps
@@ -25,4 +27,6 @@ Sources: Wikipedia "Cebuano language"; Wolff's dictionary, introduction sections
 * Stress is not scored: the gold has none. Words outside the table are guessed (in Wolff's word forms 44% of the open penults
   leave the stress to the last syllable).
 * Final `ʔ` of words outside the table is not written; most remaining phone errors are this.
-* Spanish and English names (`j`, `ia`, `ao`) are read by simple rules; amounts are read with native numbers, Spanish ones are also used.
+* Spanish and English names (`j`, `ia`, `ao`) are read by simple rules; native numbers above ten (`kaluhaan ug usa`) are
+  also used, and in `ika-20` they are the rule; digits are read with the Spanish ones there too.
+* From a million on, the count of millions is native and the rest Spanish-derived (`usa ka milyon singko`).

@@ -13,10 +13,35 @@ script = Latn
 status = unmeasured
 thousands = ,
 
+[classes]
+K = b c d f g h j k l m n p q r s t v x z
+
 [pre]
 [’ʼ‘`] > '
 ng' > ŋ
 ' > 0
+// foreign names (syllables of the language are open): ck, ph, a doubled consonant
+ck > k
+cch > k
+cc > ks / _[eiy]
+cc > k
+// c in sc xc before e i y is not heard (science, excel)
+sc > s / _[eiy]
+xc > x / _[eiy]
+ph > f
+bb > b
+dd > d
+ff > f
+gg > g
+kk > k
+ll > l
+pp > p
+rr > r
+ss > s
+tt > t
+zz > z
+// y with no vowel behind it is a vowel
+y > i / {K}_{K} | {K}_#
 
 [map]
 a > a
@@ -38,7 +63,9 @@ uu > uː
 ûû > oː
 üü > oː
 b > b
-c > t͡ʃ
+// c without h is no letter of the language: foreign names
+c > k
+c > s / _[eiy]
 ch > t͡ʃ
 d > d
 g > ɡ

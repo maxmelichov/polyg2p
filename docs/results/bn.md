@@ -45,6 +45,8 @@ test: 95.6% -> 100.0% of 45.
 
 Weak: `ɔ / o` in learned words, `s / ʃ` in loans and names, `এ` as `e` or `æ` in words outside the dictionary.
 
+`সরকারী` is read with `ʃ` like `সরকার` and `সরকারি` (Wiktionary `সরকার ʃɔɾkaɾ`); the source had `s` in this spelling only.
+
 ## Accuracy vs Wiktionary (WikiPron `ben_beng_rarh_broad.tsv`, the Rarh standard)
 
 `tools/collapse_bn.py` merges glide marks, gemination (doubled and `ː` alike), `ɾ r ɹ ɽ`, retroflex vs

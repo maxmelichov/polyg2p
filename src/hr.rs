@@ -339,7 +339,8 @@ pub fn ordinal(n: u128, end: &str, lang: crate::Lang) -> Vec<String> {
     }
     .to_string();
     let end = match end.strip_prefix('o') {
-        Some(r) if stem.ends_with('ć') => format!("e{r}"),
+        // trećeg, trećem, treće; the feminine keeps its o (trećoj)
+        Some(r) if stem.ends_with('ć') && r != "j" => format!("e{r}"),
         _ => end.to_string(),
     };
     *l = format!("{stem}{end}");

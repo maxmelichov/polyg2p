@@ -15,6 +15,7 @@ thousands = .
 [classes]
 V = a e i o u ã ẽ ĩ õ ũ
 C = b c d f g h j k l m n ñ p q r s t v w x y z
+K = b c d f g h j k l m n p q r s t v x z
 
 [pre]
 [’ʼ‘`] > '
@@ -47,6 +48,23 @@ C = b c d f g h j k l m n ñ p q r s t v w x y z
 u > w / _[aeoãẽõ] | _i~[aeou]
 i > y / _[aeouãẽõũ]
 ' > 0
+// foreign names (syllables of the language are open): ck, ph, a doubled consonant, c before a consonant or at the end of the word
+ck > k
+ph > f
+bb > b
+dd > d
+ff > f
+gg > g
+kk > k
+ll > l
+pp > p
+rr > r
+ss > s
+tt > t
+zz > z
+c > k / _[bdfgjklmnpqrstvxz] | ~#_#
+// y with no vowel behind it is a vowel
+y > i / {K}_{K} | {K}_#
 
 [map]
 1 > ˥

@@ -30,7 +30,7 @@ type for a letter: replaced next to a letter when no digit is beside them, befor
 keeps its number), `apostrophe = ʻ` (every kind of quote mark next to a letter is this letter, except a pair around a
 word or phrase; `ʼ always`: also in such a pair), `spelling_of = az` (a second script of a
 language the package reads, in Rust or by a rule file: only `[pre]` is needed, it writes the word in the other
-language's spelling, and that language reads the whole text with its numbers, stress and symbols), `jamo = yes` (Hangul syllables are split into letters), `ties = yes` (keep tie bars in the output), `include = xx` (start from another
+language's spelling, and that language reads the whole text with its numbers, stress and symbols), `roman = yes` (capitals I V X of two letters and more are a cardinal number: `século XVIII`), `jamo = yes` (Hangul syllables are split into letters), `ties = yes` (keep tie bars in the output), `include = xx` (start from another
 file: its rewrites run first, its `[map]` rules lose against this file's, single entries here replace its entries; the other file may have an
 `include` itself). A word in another script is read by the file when its rules cover all its letters, else by that
 script's language.
@@ -67,11 +67,12 @@ before the vowel, as espeak writes it. A tone language or one without word stres
 the remainder, `<%set<` `>%set>` `=%set=` by another rule set, `[...]` only when there is a remainder. `%name` on a line
 of its own starts a set; the first set is the cardinal. The CLDR data (Unicode licence) has these rules for many
 languages (common/rbnf); its arrows `←← →→` are accepted. A set named `%ordinal` reads a number joined to a word by a
-hyphen (ky `19-кылым`, not `5-ке`). Write every number word so that `[map]` reads it.
+hyphen (ky `19-кылым`, not `5-ке`), sets named `%º` and `%ª` a number with that sign (gl `9.º posto`, `15ª vez`; a bare º only up to ten, `30º` is a temperature). Write every number word so that `[map]` reads it.
 
 **`[symbols]`** `% = per cent`, also `& + @ ° = $ € £ ¥`. **`[abbrev]`** `dr = doctor` (read when a period follows).
 **`[units]`** `km = kilometre, kilometres` (read directly after a number: the form after 1, then the form after any other
-number; one form if the noun does not change), also `km/h`, `°C`, `m²`; `tools/cldr_units.py` writes the section from the Unicode CLDR. Header keys: `unit_first = yes` when the unit is said
+number; one form if the noun does not change; with a third form the second is for 2 to 10 and 102 to 110, the third for the rest. A set
+`%counted` in `[num]` has the number words that stand before a unit: mt `mitt metru`, but `mija` alone), also `km/h`, `°C`, `m²`; `tools/cldr_units.py` writes the section from the Unicode CLDR. Header keys: `unit_first = yes` when the unit is said
 before the number, `range` = the word between the numbers of `5–10 km`, `times` = the word for `×`.
 **`[letters]`** names of a to z in IPA (all 26) for acronyms. A capital one-letter word that is in `[words]` or
 `[clitics]` is read as the word.

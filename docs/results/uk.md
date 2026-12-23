@@ -170,6 +170,11 @@ devoices before voiceless consonants and word-finally (все `fsˈɛ`, вовк
 soft consonants (життя `ʒˈɪt̪t̪ja`, кінця `kˈiːntsja`), writes шв/хв as `ɬβ`/`ɣβ`,
 and reads numbers wrongly (1000000 → "один тисяча").
 
+## т between н and с (2026-12-23)
+
+`-нтськ-` and `-нтств-` lose the т: студентський st̪udˈɛɲsʲkɪj, агентство (Wiktionary: гігантський, абонентський with nʲsʲk). `-ндськ-` keeps its дз.
+`Петра I`, `II світова війна` are ordinals.
+
 ## Known gaps
 
 - Stress of out-of-table words with mobile stress (oblique cases, perfective

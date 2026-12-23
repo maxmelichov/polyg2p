@@ -1,0 +1,126 @@
+// Koyraboro Senni Songhay (Gao, Mali), the Latin alphabet of the DNAFLA.
+// Source: https://en.wikipedia.org/wiki/Koyraboro_Senni (alphabet with IPA, consonants, long vowels).
+// Notation: a vowel written twice is long; a tilde (used in texts) is nasal; double consonants are long; š ž are written where s z are palatalised, so s and z stay s z before e i. n before k g and y is
+// n as written (ŋ and ɲ have their letters; ny is n and the ending -yan: danyan). No tone and no stress in the source.
+// Numbers: M. and T. Liebrecht (SIL) in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Gao Songhai", to 2000. The list has nothing between
+// hundreds and the rest: nda "and", the usual linking word of texts, is put there as in the close relative Zarma. zember zember for a million.
+name = Koyraboro Senni
+alias = koroboro-senni gao-senni
+script = Latn
+thousands = .
+status = unmeasured
+
+[pre]
+[áàâ] > a
+[éèê] > e
+[íìî] > i
+[óòô] > o
+[úùû] > u
+sh > š
+
+[map]
+a > a
+aa > aː
+e > e
+ee > eː
+i > i
+ii > iː
+o > o
+oo > oː
+u > u
+uu > uː
+ã > ã
+ẽ > ẽ
+ĩ > ĩ
+õ > õ
+ũ > ũ
+ãa > ãː
+ẽe > ẽː
+ĩi > ĩː
+õo > õː
+ũu > ũː
+b > b
+c > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+ɲ > ɲ
+ŋ > ŋ
+p > p
+r > r
+s > s
+š > ʃ
+t > t
+w > w
+y > j
+z > z
+ž > ʒ
+bb > bː
+dd > dː
+ff > fː
+gg > ɡː
+kk > kː
+ll > lː
+mm > mː
+nn > nː
+ŋŋ > ŋː
+pp > pː
+rr > rː
+ss > sː
+tt > tː
+ww > wː
+yy > jː
+zz > zː
+// foreign names
+q > k
+v > v
+x > ks
+(’|'|ʼ|-) > 0
+
+[stress]
+none
+
+[num]
+%main
+1: affoo
+2: ihinka
+3: ihinza
+4: itaaci
+5: igguu
+6: idduu
+7: iyye
+8: iyaaha
+9: iyagga
+10: iwoy[ cindi >%u>]
+20: waranka[ cindi >%u>]
+30: waranza[ cindi >%u>]
+40: woytaaci[ cindi >%u>]
+50: woygu[ cindi >%u>]
+60: woydu[ cindi >%u>]
+70: woyye[ cindi >%u>]
+80: woyyaaha[ cindi >%u>]
+90: woyyagga[ cindi >%u>]
+100: zaŋgu[ nda >>]
+200: zaŋgu <%u<[ nda >>]
+1000: zember[ nda >>]
+2000/1000: zember <%u<[ nda >>]
+%u
+1: foo
+2: hinka
+3: hinza
+4: taaci
+5: guu
+6: duu
+7: iyye
+8: yaaha
+9: yagga
+10: =%main=
+
+[symbols]
+& = nda

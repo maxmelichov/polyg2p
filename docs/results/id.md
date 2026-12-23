@@ -35,7 +35,8 @@ is right about three times out of four.
   symbols; `ç` is what espeak writes for sy), `y` -> `j`, `q` -> `k`,
   `x` -> `ks`, `v f z` kept (`vˈidɛo`, `zˈaman`), `sh ch th dh bh gh ph`
   -> `ç tʃ t d b ɡ f` (loans and old spelling: Yudhoyono, Thamrin, Soekarno
-  with `oe` -> `u`), doubled consonants -> one (`ˈalah`), `nny` keeps
+  with `oe` -> `u`), `c` before a stop, a nasal or `s`, and `ck` -> `k` (names: Auckland, Rockhampton; EYD V,
+  "Serapan Umum", rule 11: English c before a consonant is k; `cr cl` stay `tʃ`), doubled consonants -> one (`ˈalah`), `nny` keeps
   the n (`laɪnɲa`). Final k stays `k` (espeak); the gold's `ʔ` is folded.
 - **Vowels**: `ai au` -> `aɪ aʊ` (one syllable, as espeak counts them;
   `oi` is two), other sequences are hiatus (`dˈia`, `kəluˈarɡa`, `sˈaat`),

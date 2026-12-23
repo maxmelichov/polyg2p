@@ -93,6 +93,8 @@ const FIXED: &[(&str, &str)] = &[
     ("etc", "ettʃˈeteɾa"), ("nr", "numˈərul"), ("str", "strˈada"), ("dl", "dˈomnul"), ("dna", "dˈɔamna"),
     ("dnei", "dˈɔamneɪ"), ("km", "kilomˈetri"), ("kg", "kiloɡrˈame"), ("art", "artˈikolul"), ("tel", "telefˈon"),
     ("ok", "okˈeɪ"), ("ora", "ˈoɾa"),
+    // the ordinal of `a 8-a` as the number reader writes it; `opta` is the verb, optˈa
+    ("ópta", "ˈopta"),
     ("sunt", "sˈunt"), ("sînt", "sˈɨnt"), ("suntem", "sˈuntem"), ("sunteți", "sˈuntetsʲʲ"), ("aici", "aˈitʃʲ"),
     ("aidoma", "aˈidoma"), ("ioana", "iˈɔana"), ("ioan", "iˈɔan"), ("ion", "iˈon"), ("ionuț", "ionˈuts"),
     ("ionescu", "ionˈesku"), ("ionel", "ionˈel"), ("iov", "iˈov"), ("înainte", "ˌɨnaˈinte"), ("înaintea", "ˌɨnaˈintea"), ("uita", "uɪtˈa"), ("uită", "ˈuɪtə"),
@@ -134,7 +136,7 @@ const STRESS: &[&str] = &[
     "tInerii", "tInere", "sUferă", "zgOmot", "zgOmote", "lIngură", "mĂtură", "pĂcură", "pUlbere", "pUlberea",
     "pUlberi", "Aripă", "Aripa", "Aripi", "mObilă", "mObila", "mObile", "sIlabă", "sIlaba", "sIlabe",
     "pEștera", "pEșteri", "cUmpăna", "cUmpene", "lEbăda", "lEbede", "pĂsări", "vEsel", "vEseli",
-    "Optulea", "pAtrulea", "cIncilea", "Șaselea", "Șaptelea", "nOuălea", "zEcelea", "sUtelea", "mIilea",
+    "Optulea", "pAtrulea", "cIncilea", "Șaselea", "Șaptelea", "nOuălea", "zEcelea", "sUtelea", "sUtălea", "mIilea",
     "cafeA", "cureA", "măseA", "nuiA", "perdeA", "podeA", "șoseA", "rețeA", "cafeneA", "basmA", "vopseA",
     "pijamA", "canapeA", "aveA", "puteA", "vedeA", "păreA", "plăceA", "cădeA", "ședeA", "tăceA", "zăceA",
     "prevedeA", "revedeA", "dureA", "încăpeA", "apăreA", "dispăreA", "veneA", "vorbeA", "trăiA", "scriA",
@@ -285,6 +287,7 @@ fn norm(w: &str) -> String {
             'ţ' => 'ț',
             'y' => 'i',
             'ã' => 'ă',
+            'ó' => 'o',
             _ => c,
         })
         .collect()
@@ -838,7 +841,11 @@ fn stress_letter(w: &[char], segs: &[Seg]) -> usize {
         // genitive of an -ie noun: as the noun
         return as_word(2, "e");
     }
-    if ends("sprezece") {
+    // al șaisprezecelea, a unsprezecea: as the cardinal; al douăzecilea: the i of -zeci is a syllable of its own
+    if ends("zecilea") {
+        return n - 6;
+    }
+    if ends("sprezece") || ends("sprezecelea") || ends("sprezecea") {
         return nuc[0];
     }
     if INFINITIVES_I.contains(&s.as_str()) || ends("î") {

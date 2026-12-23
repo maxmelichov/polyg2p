@@ -1005,6 +1005,10 @@ fn tidy(w: &str) -> String {
 }
 
 pub fn word(lw: &str) -> String {
+    // a hyphen joins two words (ไทย-ลาว), each read by itself
+    if lw.contains(['-', '‐', '·', '\'', '’']) {
+        return lw.split(['-', '‐', '·', '\'', '’']).map(word).filter(|x| !x.is_empty()).collect::<Vec<_>>().join(" ");
+    }
     let mut o = String::new();
     let ws = segment(lw);
     // words that stand alone far more often than before a learned second element

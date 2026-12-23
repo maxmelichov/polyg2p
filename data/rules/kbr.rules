@@ -1,0 +1,124 @@
+// Kafa (Kafi Noonoo, Ethiopia) in the Latin orthography of the schools: double letters are long, c ph x q are the ejectives t͡ʃʼ pʼ tʼ kʼ,
+// ch is t͡ʃ, ʼ the glottal stop, e o are ɛ ɔ; ny zh ts only in borrowed words.
+// Sources: K. Leikola, "Talking Manjo" (University of Helsinki 2014), Table 1: the letters of Kafa beside the IPA (after Theil 2007 and Bender 2000);
+// "Morphology based spell checker for Kafi Noonoo" (Addis Ababa University thesis: the letters, which consonants are doubled, number words, Annex A);
+// Wikipedia "Kafa language" (r is a tap). Number words also: K. Meshesha, S. Cheru and R. Cremer in Chan's "Numeral Systems of the World's Languages"
+// (Numeralbank copy), whose long consonants are written here (Annex A has aabo, uuchoo for aabboo, uuchchoo).
+// Not in the spelling: the tones (high and low), so none is written. Textbooks do not all spell alike (Leikola).
+// Numbers: attested are 0 to 30, the tens, 100, 200, 1000, 2000, 3000 and 4000 (gutte, keejje, awudde before ballo and humo). The same ending on 5 to 9, and
+// putting the parts above 30 one after the other, are carried on from there.
+name = Kafa
+alias = kaffa kafi-noonoo kafinoonoo
+script = Latn
+thousands = ,
+status = unmeasured
+apostrophe = ʼ
+
+[map]
+a > a
+e > ɛ
+i > i
+o > ɔ
+u > u
+aa > aː
+ee > ɛː
+ii > iː
+oo > ɔː
+uu > uː
+ʼ > ʔ
+b > b
+bb > bː
+c > t͡ʃʼ
+cc > t͡ʃʼː
+d > d
+dd > dː
+f > f
+ff > fː
+g > ɡ
+gg > ɡː
+h > h
+hh > hː
+j > d͡ʒ
+jj > d͡ʒː
+k > k
+kk > kː
+l > l
+ll > lː
+m > m
+mm > mː
+n > n
+nn > nː
+p > p
+pp > pː
+q > kʼ
+qq > kʼː
+r > ɾ
+rr > ɾː
+s > s
+ss > sː
+t > t
+tt > tː
+w > w
+ww > wː
+x > tʼ
+xx > tʼː
+y > j
+yy > jː
+z > z
+zz > zː
+ch > t͡ʃ
+chch > t͡ʃː
+cch > t͡ʃː
+ph > pʼ
+phph > pʼː
+pph > pʼː
+sh > ʃ
+shsh > ʃː
+ssh > ʃː
+v > v
+// in borrowed words
+ny > ɲ
+zh > ʒ
+ts > t͡sʼ
+
+[stress]
+none
+
+[num]
+%card
+0: hulloo
+1: ikkoo
+2: guttoo
+3: keemo
+4: awuddoo
+5: uuchchoo
+6: shirittoo
+7: shabaattoo
+8: shimittoo
+9: yiixiyoo
+10: aashiroo
+11: aaraa >>
+20: hiyoo
+21: hiyaa >>
+30: shaashoo[ >>]
+40: aabboo[ >>]
+50: aachchoo[ >>]
+60: shichchoo[ >>]
+70: shaboo[ >>]
+80: shinnoo[ >>]
+90: yixanoo[ >>]
+100: ballo[ >>]
+200: <%attr< ballo[ >>]
+1000: humo[ >>]
+2000: <%attr< humo[ >>]
+%attr
+1: ikke
+2: gutte
+3: keejje
+4: awudde
+5: uuchche
+6: shiritte
+7: shabaatte
+8: shimitte
+9: yiixiye
+10: =%card=

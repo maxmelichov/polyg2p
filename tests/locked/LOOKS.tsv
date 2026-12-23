@@ -440,3 +440,16 @@
 2026-12-22	snd_arab_narrow+snd_arab_broad words sha256%5==0	058195dcd2edcbc486325f710b593ea4320685315d5a302fc1dd04c9c47c9d61	-	-	rule file snd: polyg2p broad acc 34.8% PER 27.6%; polyg2p lang acc 63.4% PER 13.0% (n 112)
 2026-12-22	urk_thai_broad words sha256%5==0	a8c63d9bd14b4f6335c831e8435f068382b2c3fdb9ad9fbb679dea8e65dd17ad	-	-	rule file urk: polyg2p broad acc 89.6% PER 4.1%; polyg2p lang acc 99.3% PER 0.2% (n 135)
 2026-12-22	sga_latn_broad+sga_latn_narrow words sha256%5==0	53f8a8fd2f11e5bd032098f56a1bea1560aa073ac25c264805f73d3a9ea3eefd	-	-	rule file sga: polyg2p broad acc 70.5% PER 8.5%; polyg2p lang acc 73.8% PER 6.6% (n 709)
+2026-12-23	chb_latn_broad words sha256%5==0	abe5eeb8c4769df94aa11bc04e8a5f1f5001c7fc265c6fbadffaa2f14006a1cb	-	-	rule file chb: polyg2p broad acc 89.5% PER 2.9%; polyg2p lang acc 89.5% PER 2.9% (n 19)
+2026-12-23	pbv_latn_broad words sha256%5==0	709a9ee610f3ebc0dcfc68b0afc1c667b36ce637f3080cb8004d013b42ef3703	-	-	rule file pbv: polyg2p broad acc 100.0% PER 0.0%; polyg2p lang acc 100.0% PER 0.0% (n 18)
+2026-12-23	ulw_latn_broad words sha256%5==0	3750da424efa15f9d25f3142abcb624fdf3cea0d505ff33598797804e9780892	-	-	rule file ulw: polyg2p broad acc 100.0% PER 0.0%; polyg2p lang acc 100.0% PER 0.0% (n 23)
+2026-12-23	lmy_latn_narrow words sha256%5==0	5edaa6c4f222615ccbf94f3d148c31304b1ed426eea8505b603ba7051256212f	-	-	rule file lmy: polyg2p broad acc 71.0% PER 6.6%; polyg2p lang acc 87.1% PER 2.6% (n 31)
+2026-12-23	ktz_latn_broad words sha256%5==0	f20ba0ce5c59f4ed2e64d8856e3acecfb3e00469e5f624f776e540a91d4bb7d9	-	-	rule file ktz: polyg2p broad acc 64.3% PER 31.5%; polyg2p lang acc 92.9% PER 12.2% (n 28)
+2026-12-23	wbk_latn_broad words sha256%5==0	89a77ed21bf5617c9124ef4e08e9bde66e8ec5b95e275bd229e97506ac6cae8f	-	-	rule file wbk: polyg2p broad acc 87.5% PER 4.0%; polyg2p lang acc 90.6% PER 2.0% (n 32)
+2026-12-23	bjb_latn_broad words sha256%5==0	38d1ef51f62691ef251472dd67c23a08f83a44f604b5f6a6856b3b6b45be1096	-	-	rule file bjb: polyg2p broad acc 69.2% PER 7.0%; polyg2p lang acc 96.2% PER 0.7% (n 26)
+2026-12-23	rom_latn_broad words sha256%5==0	1acacc2f3996f31d2da90dd46e643f0939f855ce3f2325b9dede81e2ffc4ecad	-	-	rule file rom: polyg2p broad acc 80.0% PER 15.4%; polyg2p lang acc 88.6% PER 10.1% (n 35)
+2026-12-23	pjt_latn_narrow words sha256%5==0	c62ecea2450cfbb9b355c4ba4d217c70a45ec276693abc7ea4a4b269626af04f	-	-	rule file pjt: polyg2p broad acc 100.0% PER 0.0%; polyg2p lang acc 100.0% PER 0.0% (n 26)
+2026-12-23	zom_latn_narrow words sha256%5==0	75edbcc2782a09dc6439c0db791e179ccd264f55949a8ca23a8f84500a774cea	-	-	rule file zom: polyg2p broad acc 0.0% PER 36.7%; polyg2p lang acc 100.0% PER 0.0% (n 25)
+2026-12-23	tgl_latn_broad whole list, test words included	-	-	-	tl: tools/eval_acc.py run once on all words by mistake after a rule change; only the totals were seen, nothing was changed after it
+2026-12-23	ind_latn_broad whole list, test words included	-	-	-	id: tools/eval_acc.py run once on all words by mistake after a rule change; only the totals were seen, nothing was changed after it
+2026-12-23	msa_latn_broad whole list, test words included	-	-	-	ms: tools/eval_acc.py run once on all words by mistake after a rule change; only the totals were seen, nothing was changed after it

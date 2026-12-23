@@ -3,7 +3,9 @@
 Rules (`src/tl.rs`) and a compiled-in stress list (`data/tl_stress.tsv`). The spelling is phonemic apart from the stress and
 the word-final glottal stop, which it does not write. Letters: a glottal stop word-initially before a vowel, after a hyphen
 or apostrophe and between two vowels (`paalam` paʔˈalam, `tao` tˈaʔo, `mag-aral`); `ng` `ŋ`, `ñ` `ɲ`, `r` `ɾ`, `y` `j`, `n` before
-`k g` `ŋ`, `mga` maŋˈa, loan letters `c ch ll sh ts f j q v x z` by their Spanish/English values.
+`k g` `ŋ`, `mga` maŋˈa, loan letters `c ch ll sh ts f j q v x z` by their Spanish/English values. In names `que qui` is `ke ki`, `ck` `k`, `ll` at the end or
+before a consonant `l`, doubled `f n r s t z` one sound, `th` at the start or end `t`, and `y` with no vowel beside it `i` (`Enrique`, `Ricky`,
+`Moll`), as in the Wiktionary transcriptions.
 
 Stress and final glottal stop come from (1) about 8,650 words and roots of two public-domain dictionaries (Bloomfield 1917,
 Calderon 1915) and the authors' own list; (2) the affixes: prefixes, infixes and reduplication keep the root's stress,
@@ -23,7 +25,8 @@ the gold's `iya`/`uwa` -> `ia`/`ua` glide dropping is folded, stress is not in t
 | top 20k frequent words found in the gold (8 353, frequency-weighted; `wordfreq` maps `tl` to `fil`) | **99.3%** | 1.5% |
 | every gold word (`--all`, 25 861, uniform) | **93.6%** | 1.4% |
 
-2026-12-22; before that date 98.8% and 92.3%.
+2026-12-22; before that date 98.8% and 92.3%. The spelling of names came after this table: 19,442 -> 19,558
+of the 20,770 development words (sha256 % 5 not 0) are right.
 
 ## Stress and the final glottal stop (2026-12-22)
 

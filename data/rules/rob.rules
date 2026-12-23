@@ -1,0 +1,93 @@
+// Tae' (Luwu, South Sulawesi).
+// Source: Wikipedia and id.wikipedia "Taeʼ language" (after Garim, Garing and Ridwan, Struktur fonologi, morfologi dan sintaksis Bahasa Tae', 2019: table of
+// sounds with their letters; the words of the dialect table).
+// ʼ is ʔ, c and j are the palatal stops c, ɟ, y is j. A double consonant letter is read as a long consonant.
+// No description of the word stress was found: none is written. No number words were found.
+name = Tae'
+alias = taeʼ rob-id
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+b > b
+bb > bː
+c > c
+cc > cː
+d > d
+dd > dː
+g > ɡ
+gg > ɡː
+j > ɟ
+jj > ɟː
+k > k
+kk > kː
+l > l
+ll > lː
+m > m
+mm > mː
+n > n
+n > ɲ / _c | _j
+n > ŋ / _k
+nn > nː
+ng > ŋ
+ngg > ŋ ɡ
+ngng > ŋː
+ny > ɲ
+p > p
+pp > pː
+r > r
+rr > rː
+s > s
+ss > sː
+t > t
+tt > tː
+w > w
+y > j
+ʼ > ʔ
+// letters of names and loans
+f > f
+h > h
+kh > x
+q > k
+sy > ʃ
+v > w
+x > k s
+z > z
+- > 0
+
+[stress]
+none
+
+[letters]
+a = a
+b = be
+c = t͡ʃe
+d = de
+e = e
+f = ef
+g = ɡe
+h = ha
+i = i
+j = d͡ʒe
+k = ka
+l = el
+m = em
+n = en
+o = o
+p = pe
+q = ki
+r = er
+s = es
+t = te
+u = u
+v = fe
+w = we
+x = eks
+y = je
+z = zet

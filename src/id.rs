@@ -778,6 +778,13 @@ fn realize(w: &[u8], schwa: &[bool], stress: Stress) -> String {
                 }
                 ph.push(c("b"));
             }
+            // c before a stop, a nasal or s is k: names only (Auckland, Rockhampton); cr, cl are tʃ (kinclong)
+            b'c' if matches!(nx, b'b' | b'c' | b'd' | b'f' | b'g' | b'j' | b'k' | b'm' | b'n' | b'p' | b'q' | b's' | b't' | b'v' | b'z') && w.iter().any(|&x| is_vowel(x)) => {
+                if nx == b'k' {
+                    i += 1;
+                }
+                ph.push(c("k"));
+            }
             b'c' => {
                 if nx == b'h' {
                     i += 1; // ch: English loans (chat) and old spelling
@@ -1006,6 +1013,9 @@ mod tests {
             ("video", "vidˈɛo"),
             ("film", "fˈilm"),
             ("quran", "kˈuran"),
+            ("auckland", "ˈaʊkland"),
+            ("rockhampton", "rokhˈampton"),
+            ("kinclong", "kˈintʃloŋ"),
             ("mary", "mˈari"),
             ("tommy", "tˈomi"),
             ("monkey", "mˈonkɛj"),

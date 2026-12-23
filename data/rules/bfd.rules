@@ -1,0 +1,197 @@
+// Bafut (Bufe; North West Cameroon), the orthography on the general alphabet.
+// Sources: P. N. Tamanji, "A descriptive grammar of Bafut" (manuscript of the Afranaph Project, chapter 1: consonant and vowel charts, r only between vowels, ʔ, long vowels,
+// syllabic nasals, two tones); Wikipedia "Bafut language" (alphabet with gh, ŋy, ts, ʼ), French Wikipedia "Bafut (langue)" (doubled vowels long),
+// "General Alphabet of Cameroon Languages" (value of the letters).
+// The alphabet has fewer letters than Tamanji has sounds: j is read d͡ʒ (his ʒ and d͡ʒ), s and ts are read s t͡s (also where he has ʃ and t͡ʃ), kh k͡x. ŋy and ny
+// are his one palatal nasal ɲ; no source at hand says so of ŋy in words.
+// A written tone mark is read (˥ acute, ˩ grave, ˧ macron, contours); a syllable without a mark gets no sign.
+// Numbers: J. Mfonyam in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Bafut", in the orthography; ŋ̀kâm, a million, from Tamanji. The list has no link behind 100 and 1000:
+// the parts follow each other; hundreds and thousands from 3 on follow the pattern of 200 and 2000.
+name = Bafut
+alias = bfd-cm bufe bɨfɨɨ̀
+script = Latn
+status = unmeasured
+apostrophe = ʼ always
+
+[classes]
+V = a e ə ɛ i ɨ o ɔ u
+T = 1 2 3 4 5
+C = b c d f g h j k l m n ŋ p q r s t v w x y z
+
+[pre]
+[’'‘ꞌ`] > ʼ
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+ń > n1
+ḿ > m1
+́ > 1
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+ǹ > n3
+̀ > 3
+ā > a2
+ē > e2
+ī > i2
+ō > o2
+ū > u2
+̄ > 2
+ǎ > a4
+ě > e4
+ǐ > i4
+ǒ > o4
+ǔ > u4
+ň > n4
+̌ > 4
+â > a5
+ê > e5
+î > i5
+ô > o5
+û > u5
+̂ > 5
+// the mark of a long vowel stands on its first letter
+a{T}a > aa{T}
+e{T}e > ee{T}
+ə{T}ə > əə{T}
+ɛ{T}ɛ > ɛɛ{T}
+i{T}i > ii{T}
+ɨ{T}ɨ > ɨɨ{T}
+o{T}o > oo{T}
+ɔ{T}ɔ > ɔɔ{T}
+u{T}u > uu{T}
+11 > 1
+33 > 3
+[ε] > ɛ
+[ǝ] > ə
+
+[map]
+1 > ˥
+2 > ˧
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+a > a
+e > e
+ə > ə
+ɛ > ɛ
+i > i
+ɨ > ɨ
+o > o
+ɔ > ɔ
+u > u
+aa > aː
+ee > eː
+əə > əː
+ɛɛ > ɛː
+ii > iː
+ɨɨ > ɨː
+oo > oː
+ɔɔ > ɔː
+uu > uː
+ʼ > ʔ
+ʼ > 0 / #_
+b > b
+c > t͡ʃ
+d > d
+dz > d͡z
+f > f
+g > ɡ
+gh > ɣ
+h > h
+j > d͡ʒ
+k > k
+kh > k͡x
+l > l
+m > m
+m > ɱ / _{T}*[fv]
+n > n
+n > ŋ / _{T}*[kg]
+ny > ɲ
+ŋ > ŋ
+ŋy > ɲ
+p > p
+q > k
+r > r
+s > s
+sh > ʃ
+t > t
+ts > t͡s
+v > v
+w > w
+x > ks
+y > j
+z > z
+
+[stress]
+none
+
+[num]
+%spellout
+1: mɔʼɔ̂
+2: baa
+3: tarə
+4: kwà
+5: ǹtaà
+6: ntoʼo
+7: sàmbà
+8: fwamə
+9: kwalɛ̀ʼɛ
+10: tàghûm
+11: >%s>
+20: mɨ̀ghum mi mbaa[ >%s>]
+30: mɨ̀ghum mi ntarə[ >%s>]
+40: mɨ̀ghum mi nɨ̀kwà[ >%s>]
+50: mɨ̀ghum mi ǹtaà[ >%s>]
+60: mɨ̀ghum mi ntoʼo[ >%s>]
+70: mɨ̀ghum mi sàmbà[ >%s>]
+80: mɨ̀ghum mi nɨ̀fwaa[ >%s>]
+90: mɨ̀ghum mi nɨ̀bùʼû[ >%s>]
+100: ŋ̀khɨ̀[ >>]
+200: ŋ̀khɨ̀ ji <<[ >>]
+1000: ǹtsùʼù[ >>]
+2000/1000: ǹtsùʼù ji <<[ >>]
+1000000: ŋ̀kâm[ >>]
+2000000: ŋ̀kâm ji <<[ >>]
+%s
+1: ǹtsò mɔʼɔ̂
+2: ǹtsò baa
+3: ǹtsò tarə
+4: ǹtsò nɨ̀kwà
+5: ǹtsò ǹtaà
+6: ǹtsò ǹtoʼo
+7: ǹtsò sàmbaa
+8: ǹtsò nɨ̀fwaa
+9: ǹtsò bùʼû
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

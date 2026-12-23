@@ -12,9 +12,10 @@ const COMPOSED: u8 = 4;
 /// Unchanged by NFD, and no combining mark.
 const PLAIN: u8 = 8;
 
-static TABLE: OnceLock<Box<[u8]>> = OnceLock::new();
+/// Blocks of 256 characters, each filled when a text first has one of them: the whole table takes about a millisecond.
+static TABLE: [OnceLock<[u8; 256]>; END >> 8] = [const { OnceLock::new() }; END >> 8];
 
-fn build() -> Box<[u8]> {
+fn build(block: usize) -> [u8; 256] {
     use unicode_normalization::char::{canonical_combining_class, decompose_canonical};
     let composed = |c: char| canonical_combining_class(c) == 0 && unicode_normalization::is_nfc_quick(std::iter::once(c)) == unicode_normalization::IsNormalized::Yes;
     let plain = |c: char| {
@@ -22,14 +23,34 @@ fn build() -> Box<[u8]> {
         decompose_canonical(c, |d| one += if d == c { 1 } else { 2 });
         one == 1 && canonical_combining_class(c) == 0
     };
-    (0..END as u32)
-        .map(|u| char::from_u32(u).map_or(0, |c| c.is_alphabetic() as u8 * LETTER | c.is_numeric() as u8 * NUMBER | composed(c) as u8 * COMPOSED | plain(c) as u8 * PLAIN))
-        .collect()
+    std::array::from_fn(|i| {
+        char::from_u32((block << 8 | i) as u32).map_or(0, |c| c.is_alphabetic() as u8 * LETTER | c.is_numeric() as u8 * NUMBER | composed(c) as u8 * COMPOSED | plain(c) as u8 * PLAIN)
+    })
+}
+
+/// `sh` of names (Bush, Shyam, Bishkek) is one sound where no compound can put s and h together: at the beginning and the
+/// end of a word and before a consonant.
+pub fn foreign_sh(p: String) -> String {
+    if !p.contains("sh") {
+        return p;
+    }
+    let vowel = |c: char| "aɑɐeɛəɜiɪoɔuʊʉɵyʏøœæɤʌˈˌː".contains(c);
+    let mut out = String::with_capacity(p.len());
+    let mut rest = p.as_str();
+    while let Some(k) = rest.find("sh") {
+        let after = &rest[k + 2..];
+        let start = k == 0 && out.is_empty();
+        out.push_str(&rest[..k]);
+        out.push_str(if start || !after.starts_with(vowel) { "ʃ" } else { "sh" });
+        rest = after;
+    }
+    out + rest
 }
 
 #[inline]
 fn class(c: char) -> Option<u8> {
-    TABLE.get_or_init(build).get(c as usize).copied()
+    let c = c as usize;
+    TABLE.get(c >> 8).map(|b| b.get_or_init(|| build(c >> 8))[c & 255])
 }
 
 /// `char::is_alphabetic`.

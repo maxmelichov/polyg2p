@@ -1,0 +1,114 @@
+// Nsenga (ciNsenga; Zambia, Mozambique, Zimbabwe), the spelling with c for t͡ʃ, ch for its aspirate and ŵ.
+// Source: the grammar sketch of ciNsenga in the Afranaph Project (28 consonants, 5 vowels, table "Orthographic conventions": c t͡ʃ, ch t͡ʃʰ, sh ʃ, zh ʒ, j d͡ʒ,
+// ny ɲ, n'y ɳ, ng' ŋ, ŵ ʋ, y j, ph th kh, e ɛ, o ɔ; the penultimate vowel is lengthened; tone).
+// The vowel before the last syllable is lengthened, which is not written here; no statement on stress. ng is ŋɡ.
+// A written high or falling tone is read (˥ ˥˩); a syllable without a mark is low by the source, but most texts write no tone, so it gets no sign.
+// Without the circumflex (Senga, cisenga) w is w. Numbers are left out: the source at hand gives bare stems (-mozi, -wili) that need the prefix of a noun.
+name = Nsenga
+alias = nse-zm nse-mz cinsenga chinsenga
+script = Latn
+status = unmeasured
+thousands = ,
+
+[pre]
+[’ʼ‘`] > '
+n'y > ɳ
+ng' > ŋ
+' > 0
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+́ > 1
+à > a
+è > e
+ì > i
+ò > o
+ù > u
+̀ > 0
+â > a5
+ê > e5
+î > i5
+ô > o5
+û > u5
+// the circumflex of w is no tone
+ŵ > ʋ
+ŵ > ʋ
+̂ > 5
+
+[map]
+1 > ˥
+5 > ˥˩
+a > a
+e > ɛ
+i > i
+o > ɔ
+u > u
+b > b
+c > t͡ʃ
+ch > t͡ʃʰ
+d > d
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+kh > kʰ
+l > l
+m > m
+n > n
+n > ŋ / _[kg]
+ny > ɲ
+ɳ > ɳ
+ŋ > ŋ
+p > p
+ph > pʰ
+q > k
+r > r
+s > s
+sh > ʃ
+t > t
+th > tʰ
+v > v
+w > w
+ʋ > ʋ
+x > ks
+y > j
+z > z
+zh > ʒ
+
+[stress]
+none
+
+[symbols]
+& = na
++ = na
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

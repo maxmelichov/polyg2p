@@ -7,10 +7,13 @@ vowel, `ɨ` for the closing chandrakkala, `c ɟ`, `ɾ r`, `ɻ ɭ ɳ`, `ʈ ɖ`).
 
 * The inherent vowel `ɐ` is always read; a word-final `്` is `ɨ` (`കടുപ്പ് kɐɖupːɨ`); chillu letters
   `ൺ ൻ ർ ൽ ൾ ൿ` are bare consonants.
-* The stops `ക ച ട ത പ` voice between vowels (`അട്ടുക ɐʈːuɡɐ`, `ആചരിക്കുക`), and stay voiceless word-initially, when
-  doubled and in clusters (`അങ്കം ɐŋkɐm`); `ണ്ട` is the one voiced cluster (`അണ്ടി ɐɳɖi`).
+* The stops `ക ച ട ത പ` voice between vowels (`അട്ടുക ɐʈːuɡɐ`, `ആചരിക്കുക`) and after the nasal of their place
+  (`അങ്കം ɐŋɡɐm`, `അഞ്ച് ɐɲɟɨ`, `അണ്ടി ɐɳɖi`, `എന്ത് en̪dɨ`, `മുമ്പ് mumbɨ`, `സമ്പ്രദായം sɐmbɾɐdaːjɐm`; also after the
+  anusvara, `കടുംകൈ kɐɖuŋɡai`), and stay voiceless word-initially, when doubled and in other clusters. See the last section.
 * `ം` is homorganic before a stop and `m` finally; `ന` is dental `n̪` before a dental stop; `ഴ ɻ`, `ള ɭ`,
   `റ r`, `ര ɾ`, `ഫ f`; stress on the first syllable.
+
+The two tables that follow were measured before the change of 2026-12-23 (last sections). The same list now gives 87.4% and 1.9% PER.
 
 ## 2026-12-22: palatal kk
 
@@ -46,9 +49,6 @@ Stress is not in the gold and is unscored. Re-measured on 2026-12-04 after the c
 Changes: a legacy chillu (consonant + chandrakkala + ZWJ, `അവന്‍`) at word end is a bare consonant like `ൻ` and adds no closing vowel;
 `ന്റ` is `ndr` (`എന്റെ`); `ˈ` is written before the first vowel.
 
-`ന്ത` is voiced `n̪d̪` (`എന്ത് en̪dɨ`, `പന്ത്`, `സന്തോഷം sɐn̪doːʂɐm`), as spoken: the dental stop voices after the
-dental nasal, like `ന്റ` `nd`. The reference list scored on this page writes it voiceless, so those words now count as errors on that
-list. `മ്പ ങ്ക ഞ്ച` and the aspirate `ന്ഥ` stay voiceless (`കമ്പനി kɐmpɐni`).
 `റ്റ` after a vowel is the geminate alveolar stop `tː` (`കാറ്റ് kaːtːɨ`, `പറ്റി pɐtːi`), not `rː`.
 
 ## Numbers and symbols
@@ -60,3 +60,28 @@ standard references for the language and are covered by `numbers` unit tests; a 
 Native-script digits are converted to ASCII digits before tokenizing, and the sentence-final danda is read as a full stop.
 
 `LETTERS` holds the English letter names as read in running text (ए बी सी style, spelled in the language's script and phonemized by its own rules), for acronyms.
+
+## 2026-12-23: stops after a nasal are voiced
+
+"All non-geminated voiceless stops and affricate become voiced intervocalically and after a nasal as in Tamil" (Wikipedia,
+"Malayalam phonology", after Jiang 2010 and Krishnamurti 2003). The rules had the first half only, with `ണ്ട` as the one
+nasal cluster; now `ങ്ക ഞ്ച ണ്ട ന്ത മ്പ` and `ം` + stop are all voiced. The aspirates keep their letter (`ഗ്രന്ഥം ɡɾɐn̪tʰɐm`), and so
+does a stop after a chillu `ൻ` of another place (`വൻകുടൽ`), the `ക` of `ക്ഷ` (`ആകാംക്ഷ aːɡaːŋkʂɐ`: neither list has a word with a nasal before it) and a stop after
+`എം`, the English name of the letter M (`എംപി empi`).
+
+The two Wiktionary lists disagree here because they are two levels of the same entries: the broad one is phonemic and writes `ŋk mp ɲtʃ n̪t̪`,
+the narrow one writes `ŋɡ mb ɲdʒ n̪d̪` in all of its words (`ങ്ക` 118, `ഞ്ച` 90, `ന്ത` 181, `മ്പ` 191). The reading follows the narrow one,
+so the score on the broad list, used in the sections above, goes down without a word being read worse:
+
+| list, `tools/collapse_ml.py` | before | after |
+|---|---|---|
+| WikiPron `mal_mlym_narrow.tsv` (1,234 words) | 33.8% | 79.7% |
+| WikiPron `mal_mlym_broad.tsv` (9,477 words) | 93.3% | 87.3% |
+
+Not followed: `ത്` read `l` before a labial, a velar or `s` (`ഉത്സവം ulsavam`), which the narrow list writes; Wiktionary's own module calls it
+free variation.
+
+## Endings after digits (2026-12-23)
+
+An ending after a number joins the numeral, whose final ് gives way to a vowel: `7-മത്തെ` ഏഴാമത്തെ, `5-ാം` അഞ്ചാം, `15-ലെ` പതിനഞ്ചിലെ, `1767 ൽ` ...അറുപത്തിയേഴിൽ.
+Ordinals: Unicode CLDR `common/rbnf/ml.xml`; case endings: en.wikipedia.org/wiki/Malayalam_grammar (അത്, അതിൽ).

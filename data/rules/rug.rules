@@ -1,0 +1,114 @@
+// Roviana (New Georgia, Solomon Islands).
+// Sources: Wikipedia "Roviana language" (table of letters and sounds, allophones, stress); E. Chan, "Numeral Systems of the World's Languages"
+// (Numeralbank copy, J. Mudge, SIL; number words); Austronesian Basic Vocabulary Database, Roviana list
+// (six is onomo; Chan has vonomo, with a v where he writes β for the letter v in other words).
+// b d q are the prenasalized stops mb nd ŋɡ, v is β, g is ɣ, ng is ŋ (ɲ before i and e), h is voiced between vowels.
+// Stress: the first syllable of a root of two; longer roots have two stresses, on the first and the second syllable, and the file writes only the first.
+// Prefixes, reduplications and the two halves of a compound have stresses of their own, which the spelling does not show. Articles and prepositions have none.
+name = Roviana
+alias = rug-sb
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+thousands = ,
+
+[classes]
+V = a e i o u
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+b > m b
+d > n d
+q > ŋ ɡ
+p > p
+t > t
+k > k
+v > β
+z > z
+g > ɣ
+s > s
+h > h
+h > ɦ / {V}_{V}
+m > m
+n > n
+ng > ŋ
+ng > ɲ / _[ie]
+ŋ > ŋ
+ŋ > ɲ / _[ie]
+r > r
+l > l
+// letters of names and loans
+c > k
+ch > t͡ʃ
+f > f
+j > d͡ʒ
+w > w
+x > k s
+y > j
+ʼ > 0
+- > 0
+
+[stress]
+initial
+
+[clitics]
+sa na se e si ri pa
+
+[num]
+// 31 to 99 and the numbers over 100 put the unit after the ten without a link and with the short eke, rua, as 11 to 29 do (inferred: over 30 Chan has only the round numbers).
+1: keke
+2: karua
+3: ngeta
+4: made
+5: lima
+6: onomo
+7: zuapa
+8: vesu
+9: sia
+10: manege puta
+11: manege >%u>
+20: hiokona puta
+21: hiokona >%u>
+30: tolo ngavulu[ >%u>]
+40: << ngavulu[ >%u>]
+100: << gogoto[ >%u>]
+1000: << tina[ >%u>]
+%u
+1: eke
+2: rua
+3: =%main=
+
+[symbols]
+& = me
+
+[letters]
+a = ej
+b = bi
+c = si
+d = di
+e = i
+f = ef
+g = d͡ʒi
+h = ejt͡ʃ
+i = aj
+j = d͡ʒej
+k = kej
+l = el
+m = em
+n = en
+o = ow
+p = pi
+q = kju
+r = ar
+s = es
+t = ti
+u = ju
+v = vi
+w = dabolju
+x = eks
+y = waj
+z = zi

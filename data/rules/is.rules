@@ -54,7 +54,7 @@ einhv > einkv
 0 > · / ·{P1}_{L}{L}{L} | ·upp_{C}
 0 > · / {V}{C}*_{H1}{END}?s?· | ·{P2}_{H2}{END}?s?·
 0 > · / {V}{L}*_(þ|h)
-0 > · / {V}{C}*_(leg|laus|sem|skap|dóm|rík|ferð|semd)({END})# | _tíu#
+0 > · / {V}{C}*_(leg|laus|sem|skap|dóm|rík|ferð|semd)({END})# | {V}{C}*_frjáls({END})?# | _tíu#
 // stems in f and kv- stand at the beginning of a member
 0 > · / {V}{C}*_{F} | [nmlðgkst]_(far|för|for)
 hö·fund > höfund
@@ -81,7 +81,7 @@ ll > λ / {LL}_{V} | {LL}_j | ·{C}*(ba|gri|tri|nú|pú|ra|kna)_# | bo_[au] | mi
 z > s
 w > v
 b > 0 / m_[dst]
-ð > 0 / r_[ln]
+ð > 0 / r_n
 f > 0 / _l[dt] | l_[dtn] | r_[ðlnt] | r_st
 fn > m / _[dt]
 g > 0 / _l[dt] | _gl[dt] | l_[dtn] | r_[ðntl]
@@ -333,6 +333,8 @@ með mɛːð
 100: hundrað[ >%and>]
 200: <%n< hundruð[ >%and>]
 1000: þúsund[ >%and>]
+// years count the hundreds: nítján hundruð níutíu og fimm (CLDR, spellout-numbering-year); 2000 is tvö þúsund again
+1100/100: <%m< hundruð[ >%and>]
 2000: <%n< þúsund[ >%and>]
 1000000: ein milljón[ >%and>]
 2000000: <%f< milljónir[ >%and>]
@@ -459,6 +461,7 @@ bls = blaðsíða
 u.þ.b = um það bil
 f.kr = fyrir krist
 e.kr = eftir krist
+o.fl = og fleira
 
 [letters]
 a = auː

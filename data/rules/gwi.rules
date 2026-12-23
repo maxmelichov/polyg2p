@@ -1,0 +1,179 @@
+// Gwich'in (Yukon, Northwest Territories, Alaska) in the modern spelling (after R. Mueller): ogonek = nasal vowel, grave accent = low tone, high
+// tone is not marked; a doubled vowel is long.
+// Sources: Wikipedia "Gwichʼin language" (letters with IPA, short vowels [ə ɛ ɪ ɔ ʊ], syllable-final consonants, sample words) and French
+// Wikipedia "Gwich'in (langue)" (letters after Peter 1993).
+// b d g j dz dl ddh dr gw are plain, p t k ch ts tl tth tr kw aspirated, a letter + ' ejective, nd nj nasal + voiced stop. k and t at the end of a
+// syllable are plain, as in the sample words. Tones are Chao letters at the end of the syllable. No stress is described.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), the first Canadian list, in the spelling given there; 200 is
+// written there with a doubled last word, which would be 2000, and follows 100 here; 2001 and more follow the pattern.
+name = Gwich'in
+alias = gwichin kutchin dinju-zhuh-kyuu
+script = Latn
+thousands = ,
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+V = a e i o u ą ę į ǫ ų à è ì ò ù
+C = p t k ʔ m n b d f v tʰ pʰ kʰ tʼ kʼ kʷ kʷʰ kʷʼ t͡s t͡sʰ t͡sʼ t͡ʃ t͡ʃʰ t͡ʃʼ d͡ʒ t͡ɬ t͡ɬʰ t͡ɬʼ t͡θ t͡θʰ t͡θʼ ʈ͡ʂ ʈ͡ʂʰ ʈ͡ʂʼ θ ð s z ʃ ʒ ʂ ʐ ɬ l ɣ ɣʷ x xʷ h j w ɻ ɻ̥ n̥
+O = p t k ʔ m n b d f v tʰ pʰ kʰ tʼ kʼ kʷ kʷʰ kʷʼ t͡s t͡sʰ t͡sʼ t͡ʃ t͡ʃʰ t͡ʃʼ d͡ʒ t͡ɬ t͡ɬʰ t͡ɬʼ t͡θ t͡θʰ t͡θʼ ʈ͡ʂ ʈ͡ʂʰ ʈ͡ʂʼ θ ð s z ʃ ʒ ʂ ʐ ɬ l ɣ ɣʷ x xʷ h ɻ ɻ̥ n̥
+T = ˥˩ ˩˥ ˥ ˩
+
+[pre]
+[ʔɂꞌ] > ʼ
+ı̨ > į
+ı̀ > ì
+ı́ > í
+ı > i
+
+[map]
+a > ə˥
+à > ə˩
+aa > aː˥
+àà > aː˩
+aà > aː˥˩
+àa > aː˩˥
+ą > ə̃˥
+ą̀ > ə̃˩
+ąą > ãː˥
+ą̀ą̀ > ãː˩
+ąą̀ > ãː˥˩
+ą̀ą > ãː˩˥
+e > ɛ˥
+è > ɛ˩
+ee > eː˥
+èè > eː˩
+eè > eː˥˩
+èe > eː˩˥
+ę > ɛ̃˥
+ę̀ > ɛ̃˩
+ęę > ẽː˥
+ę̀ę̀ > ẽː˩
+ęę̀ > ẽː˥˩
+ę̀ę > ẽː˩˥
+i > ɪ˥
+ì > ɪ˩
+ii > iː˥
+ìì > iː˩
+iì > iː˥˩
+ìi > iː˩˥
+į > ɪ̃˥
+į̀ > ɪ̃˩
+įį > ĩː˥
+į̀į̀ > ĩː˩
+įį̀ > ĩː˥˩
+į̀į > ĩː˩˥
+o > ɔ˥
+ò > ɔ˩
+oo > oː˥
+òò > oː˩
+oò > oː˥˩
+òo > oː˩˥
+ǫ > ɔ̃˥
+ǫ̀ > ɔ̃˩
+ǫǫ > õː˥
+ǫ̀ǫ̀ > õː˩
+ǫǫ̀ > õː˥˩
+ǫ̀ǫ > õː˩˥
+u > ʊ˥
+ù > ʊ˩
+uu > uː˥
+ùù > uː˩
+uù > uː˥˩
+ùu > uː˩˥
+ų > ʊ̃˥
+ų̀ > ʊ̃˩
+ųų > ũː˥
+ų̀ų̀ > ũː˩
+ųų̀ > ũː˥˩
+ų̀ų > ũː˩˥
+b > p
+ch > t͡ʃʰ
+chʼ > t͡ʃʼ
+c > kʰ
+d > t
+nd > n d
+ddh > t͡θ
+dh > ð
+dl > t͡ɬ
+dr > ʈ͡ʂ
+dz > t͡s
+f > f
+g > k
+gh > ɣ
+ghw > ɣʷ
+gw > kʷ
+h > h
+j > t͡ʃ
+nj > n d͡ʒ
+k > k / _# | _~({V}|h|w|ʼ|y)
+k > kʰ
+kh > x
+khw > xʷ
+kʼ > kʼ
+kw > kʷʰ
+kwʼ > kʷʼ
+l > l
+ł > ɬ
+m > m
+n > n
+nh > n̥
+ng > n k
+p > pʰ
+q > kʰ
+r > ɻ
+rh > ɻ̥
+s > s
+sh > ʃ
+shr > ʂ
+t > t / _#
+t > tʰ
+tʼ > tʼ
+th > θ
+tl > t͡ɬʰ
+tlʼ > t͡ɬʼ
+tł > t͡ɬʰ
+tłʼ > t͡ɬʼ
+tr > ʈ͡ʂʰ
+trʼ > ʈ͡ʂʼ
+ts > t͡sʰ
+tsʼ > t͡sʼ
+tth > t͡θʰ
+tthʼ > t͡θʼ
+v > v
+w > w
+x > x
+y > j
+z > z
+zh > ʒ
+zhr > ʐ
+ʼ > ʔ
+- > 0
+
+[stress]
+none
+
+[final]
+// a consonant before j or w begins the next syllable
+{T}{C} > {C:2}{T:1} / _# | _{O}
+
+[num]
+%card
+1: ihłak
+2: neekaii
+3: tik
+4: daang
+5: ihłogwinlìʼ
+6: nihkʼiitik
+7: itsʼteechʼìʼ neekaii
+8: nihkʼiidaang
+9: vanchòh nàkʼoh zhàk dhitinh
+10: ihłok gwijùutin[ tsʼàt >>]
+20: neekok gwijùutin[ tsʼàt >>]
+30: <%x< gwijùutin[ tsʼàt >>]
+100: << gwijùutin jùutin[ tsʼàt >>]
+1000: << gwijùutin jùutin jùutin[ tsʼàt >>]
+%x
+3: =%card=
+7: itsʼteechʼìʼ
+8: =%card=

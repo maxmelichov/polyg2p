@@ -654,6 +654,11 @@ fn assimilate(lw: &str, segs: &mut Vec<Seg>) {
             // дч → джч, дш → джш
             ("d", "ʧ" | "ʃ") => segs[i].p = "ʤ",
             // тс → ц (-ться, братський), тц → цц; дс → дзс, дц → дзц
+            // нтськ → нськ (студентський, гігантський), нтств → нств (агентство); ндськ keeps its дзс
+            ("t", "s") if i > 0 && segs[i - 1].p == "n" && segs.get(i + 2).is_some_and(|x| matches!(x.p, "k" | "t")) => {
+                segs.remove(i);
+                continue;
+            }
             ("t", "s") => {
                 segs[i].p = "ts";
                 segs[i].long = bsoft && segs[i].soft;

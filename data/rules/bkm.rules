@@ -1,0 +1,184 @@
+// Kom (Itaŋikom, Cameroon), spelling of the Kom Language Development Committee (29 letters).
+// Sources: G. Shultz, "Kom Language Grammar Sketch, Part 1" (SIL Cameroon, 1997): sounds, tones, what ae oe ue ’ and yn stand for, a nasal takes the
+// place of the next consonant, numbers (chart 12); Wikipedia "Kom language (Cameroon)": the IPA value of every letter; French Wikipedia
+// "Kom (langue des Grassfields)" (tone marks).
+// Only the low (grave, ˩) and the high-low tone (circumflex, ˥˩) are written; the vowels without a mark are high or mid and stay without a mark.
+// yn at the end of a syllable is ɲ (woyn, wayn). Vowels are lower in closed syllables, by how much is not said; not written here.
+// Numbers: Shultz; tens before units, as in "mɨvɨm ɨ̀n bò njvàsɨ̀ tal"; one is nò’ in counting, mò’ after njvà ì and nɨ̀. Hundreds from 300 and the thousands follow his 200, 300, 900 and 2000;
+// no source gives the million.
+name = Kom
+alias = itangikom itaŋikom kom-cm
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+V = a e i ɨ o u æ œ ʉ
+T = 1 2 3 4 5
+C = b c d f g h j k l m n ŋ p r s t v w y z
+
+[pre]
+[’'‘`] > ʼ
+[ε] > ɛ
+[ͻᴐ] > ɔ
+[ǝә] > ə
+[ıɩ] > ɨ
+// tone marks: 1 acute, 2 macron, 3 grave, 4 caron, 5 circumflex
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+ń > n1
+ḿ > m1
+́ > 1
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+ǹ > n3
+̀ > 3
+ā > a2
+ē > e2
+ī > i2
+ō > o2
+ū > u2
+̄ > 2
+ǎ > a4
+ě > e4
+ǐ > i4
+ǒ > o4
+ǔ > u4
+ň > n4
+̌ > 4
+â > a5
+ê > e5
+î > i5
+ô > o5
+û > u5
+̂ > 5
+
+[map]
+1 > ˥
+2 > ˧
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+a > a
+e > e
+i > i
+ɨ > ɨ
+o > o
+u > u
+æ > æ
+œ > œ
+ʉ > ʉ
+// ae oe ue are one vowel; the tone mark stands on the first letter
+ae > æ
+a3e > æ˩
+a5e > æ˥˩
+oe > œ
+o3e > œ˩
+o5e > œ˥˩
+ue > ʉ
+u3e > ʉ˩
+u5e > ʉ˥˩
+// final ɲ is written yn
+yn > ɲ / {V}{T}*_
+ŋ > ŋ
+n > ŋ / _k | _g
+n > ɲ / _[cj]
+n > m / _[bp]
+n > ɱ / _[fv]
+m > ɱ / _[fv]
+b > b
+c > c
+ch > c
+d > d
+f > f
+g > ɡ
+gb > ɡ͡b
+gh > ɣ
+h > h
+j > ɟ
+k > k
+kp > k͡p
+l > l
+m > m
+n > n
+ny > ɲ
+ŋ > ŋ
+p > p
+q > k
+r > r
+s > s
+sh > ʃ
+t > t
+v > v
+w > w
+x > x
+y > j
+z > z
+ʼ > ʔ
+gh > ɣ
+
+[stress]
+none
+
+[num]
+%spellout
+1: nò’
+2: bò
+3: tal
+4: kàe
+5: tâyn
+6: ntufa
+7: nsombô
+8: nfama
+9: bulamò’
+10: ivɨm
+11: njvà ì mò’
+12: njvàsɨ̀ >%spellout>
+20: mɨvɨm ɨ̀n <<[ >%t>]
+100: ɨvɨ[ nɨ̀ >%r>]
+200: ighɨ i <<[ nɨ̀ >%r>]
+1000: nkam[ nɨ̀ >%r>]
+2000: nkamsɨ sɨ̀ <<[ nɨ̀ >%r>]
+%t
+1: njvà ì mò’
+2: njvàsɨ̀ =%spellout=
+%r
+1: mò’
+2: =%spellout=
+
+[symbols]
+& = nɨ̀
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = ar
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabliu
+x = ɛks
+y = wai
+z = zɛd

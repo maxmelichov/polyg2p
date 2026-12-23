@@ -73,9 +73,10 @@ Where usage is mixed, the MSA consonant is the default and short word lists in `
   Iraq; in the Levant d or ð; d in Morocco; z in Egypt and Sudan.
 
 Where the column says e, tāʾ marbūṭa is still -a after emphatics, gutturals and r; outside the Levant it is -a
-after every consonant. The colloquial codes also apply: ay → ē before a consonant (bēt), kasra + يْ /
+after every consonant. The colloquial codes also apply: ay → ē before a consonant (bēt), aw → ō in words of
+three letters (yōm, mōt; ū in Morocco, Algeria and Tunisia; Wikipedia "Varieties of Arabic", "Levantine Arabic phonology", "Egyptian Arabic phonology"), kasra + يْ /
 damma + وْ → ē / ō, no word-initial glottal stop (except ʾinnu), final long vowels shortened in words of more
-than one syllable, the article vowel dropped after a vowel (fi l-bēt), short fi- before pronouns, and -an on
+than one syllable, the ending -iyy of MSA read -i (maṣri, tūnsi; Wikipedia "Egyptian Arabic", "Tunisian Arabic", "Levantine Arabic"), the article vowel dropped after a vowel (fi l-bēt), short fi- before pronouns, and -an on
 a list of adverbs (ṭabʿan, masalan). The contractions with the article are read as such: ʕa-l- (ʕala + il-:
 عالبيت ʕa-l-bēt, عالسوق ʕa-s-sūʔ) and the demonstrative ha-l- (هالبيت ha-l-bēt), also behind b- l- w- f-
 (بهالشكل bi-ha-ʃ-ʃakil), with a short a, the usual assimilation and the stress on the noun; a lam with a vowel

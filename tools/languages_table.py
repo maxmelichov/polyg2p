@@ -39,7 +39,7 @@ ESPEAK = ROOT / "docs/espeak_folded.tsv"
 def header(p):
     s = p.read_text(encoding="utf-8")
     s = s[: s.find("\n[")] if "\n[" in s else s
-    return {m[1]: m[2].split("//")[0].strip() for m in re.finditer(r"^(\w+)\s*=\s*(.+)$", s, re.M)}
+    return {m[1]: m[2].split("//")[0].strip() for m in re.finditer(r"^(\w+)[ \t]*=[ \t]*(.*)$", s, re.M)}
 
 
 def looks():

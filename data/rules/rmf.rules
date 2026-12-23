@@ -1,0 +1,121 @@
+// Finnish Romani (Kalo), in the spelling of the 1971 orthography committee, used in Finland since: long vowels doubled as in Finnish, tš dž ȟ,
+// ph th kh.
+// Sources: K. Granqvist, "Suomen romanikieli" (Kielikello, 2001): tš dž = t͡ʃ d͡ʒ, ȟ = x, aa ii long, stress on the first syllable;
+// K. Granqvist, "Finnish Romani phonology and dialect geography" (SKY Journal of Linguistics 15, 2002): n before velars, ng, long consonants,
+// stress; Wikipedia "Finnish Romani language" (sounds) and "Romani alphabets" (letters). Numbers: Granqvist in E. Chan, "Numeral Systems
+// of the World's Languages", put into this spelling.
+// From them: a is ɑ, v ʋ; ng is ŋɡ at the end of a word and before a consonant, ŋ between vowels. The letters of loans, c q w x z å, have no
+// stated value; they are read as in Finnish. Not written: b d g without voice, h for x or kh, v as u after a vowel, all "often" in speech.
+// The daily style builds most numbers by paraphrase (Kielikello); the full forms are given. 31 to 99 join with ta like 21 to 29.
+name = Finnish Romani
+alias = kalo kaalo kaale finnish-kalo rmf-fi rom-fi
+script = Latn
+status = unmeasured  // no public word list with transcriptions
+
+[classes]
+V = a e i o u y å ä ö
+
+[pre]
+å > oo
+
+[map]
+a > ɑ
+aa > ɑː
+e > e
+ee > eː
+i > i
+ii > iː
+o > o
+oo > oː
+u > u
+uu > uː
+y > y
+yy > yː
+ä > æ
+ää > æː
+ö > ø
+öö > øː
+b > b
+c > k
+c > s / _[eiyäö]
+d > d
+dž > d͡ʒ
+f > f
+g > ɡ
+h > h
+ȟ > x
+ȟȟ > xː
+j > j
+k > k
+kh > kʰ
+l > l
+m > m
+n > n
+n > ŋ / _[kg]
+ng > ŋ ɡ
+ng > ŋ / _{V}
+p > p
+ph > pʰ
+q > k
+r > r
+s > s
+š > ʃ
+t > t
+th > tʰ
+tš > t͡ʃ
+v > ʋ
+w > ʋ
+x > k s
+z > t s
+ž > ʒ
+// doubled consonants are long
+bb > bː
+dd > dː
+ff > fː
+gg > ɡː
+jj > jː
+kk > kː
+ll > lː
+mm > mː
+nn > nː
+pp > pː
+rr > rː
+ss > sː
+tt > tː
+vv > ʋː
+kkh > k kʰ
+pph > p pʰ
+tth > t tʰ
+ttš > t t͡ʃ
+ddž > d d͡ʒ
+- > 0
+
+[stress]
+initial
+
+[num]
+1: iek
+2: dui
+3: triin
+4: staar
+5: pangȟ
+6: ȟou
+7: efta
+8: oȟta
+9: enja
+10: deȟ[ o >>]
+20: biȟ[ ta >>]
+30: triijana[ ta >>]
+40: starvardeȟ[ ta >>]
+50: pangȟvardeȟ[ ta >>]
+60: ȟovardeȟ[ ta >>]
+70: eftavardeȟ[ ta >>]
+80: oȟtavardeȟ[ ta >>]
+90: enjavardeȟ[ ta >>]
+100: ȟeel[ >>]
+200: << ȟeel[ >>]
+1000: aadur[ >>]
+2000: << aadur[ >>]
+
+[symbols]
+& = ta

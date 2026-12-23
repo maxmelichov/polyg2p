@@ -81,3 +81,7 @@ scoring; test was scored once. The ending table was learned without the test sen
 |---|---|---|---|---|---|
 | spelled-out numerals | dev | 4 000 | 70.3 % | **91.5 %** | 60.4 % |
 | spelled-out numerals | test | 1 000 | 71.3 % | **89.7 %** | 60.3 % |
+
+## Acronyms and Roman numerals (2026-12-23)
+
+An acronym with no vowel is spelled (`СССР`, `НПК`); `ЗША` stays a word (Wiktionary ʂːa). `Людовік XVI` is an ordinal. `і г.д` is read without its last period too.

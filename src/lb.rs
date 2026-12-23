@@ -91,7 +91,10 @@ pub fn word(lw: &str) -> String {
     if let Some((a, b)) = w.split_once('\'') {
         // the clitic d' (d'Kand), z' s' t' written on their word; an apostrophe elsewhere is not a sound
         return if b.chars().any(char::is_alphabetic) && a.chars().count() == 1 {
-            format!("{}{}", if a == "z" { "ts" } else { a }, word(b))
+            let p = word(b);
+            // the article takes the voice of the obstruent after it: d'Land dlɑnt, d'Kräiz tkʀæːɪts (Gilles & Trouvain 2013)
+            let a = if a == "d" && p.trim_start_matches(['ˈ', 'ˌ']).starts_with(['p', 't', 'k', 'f', 's', 'ʃ']) { "t" } else { a };
+            format!("{}{p}", if a == "z" { "ts" } else { a })
         } else {
             word(&format!("{a}{b}"))
         };

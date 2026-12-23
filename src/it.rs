@@ -596,7 +596,9 @@ const SDRUCCIOLE: &[&str] = &[
     "esima", "esimi", "esime", "agine", "agini", "igine", "igini", "udine", "udini", "logo", "loga", "logi",
     "loghe", "grafo", "grafa", "grafi", "grafe", "fono", "fona", "foni", "metro", "metri", "ico", "ica",
     "ici", "iche", "fugo", "fuga", "colo", "cola", "coli", "cole", "avano", "evano", "ivano", "ebbero",
-    "arono", "erono", "irono", "assero", "essero", "issero", "gliere",
+    "arono", "erono", "irono", "sero", "gliere",
+    // third person plural of -izzare (organizzano)
+    "izzano",
 ];
 /// Common proparoxytone words not covered by an ending rule (hand-written).
 const SDRUCCIOLE_WORDS: &[&str] = &[
@@ -620,7 +622,7 @@ const SDRUCCIOLE_WORDS: &[&str] = &[
     "aspettano", "cercano", "trovano", "portano", "chiamano", "lasciano", "prendono", "vendono", "credono",
     "scrivono", "leggono", "vivono", "dormono", "partono", "sentono", "aprono", "offrono", "seguono",
     "vengono", "tengono", "dicono", "fanno", "vanno", "sanno", "conoscono", "mettono", "chiedono", "perdono",
-    "erano", "furono", "ebbero", "dissero", "fecero", "vennero", "presero", "misero", "videro", "vollero",
+    "erano", "furono", "ebbero", "fecero", "vennero", "videro", "vollero", "estero", "estera", "esteri", "estere",
     "sabato", "domenica", "lunedì", "medico", "medici", "tecnico", "tecnici", "subito", "abito", "abiti",
     "merito", "debito", "spirito", "limite", "limiti", "ospite", "ospiti", "giovane", "giovani", "ordine",
     "ordini", "immagine", "immagini", "origine", "margine", "termine", "termini", "polvere", "cenere",

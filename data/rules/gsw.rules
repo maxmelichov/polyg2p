@@ -33,6 +33,9 @@ ck > kk
 tz > zz
 ß > ss
 qu > kw
+// à is a letter of the Alsatian spelling (Orthal), and Alsatian has no kx: k, here q, after qu > kw (Wikipedia, "Alsatian dialect")
+k > q / à{*}*_ | _{*}*à
+qq > q
 // unstressed prefixes
 ver > fər / #_~(#|s#){C}?{V}
 ver > fər / #_{KO}{V}
@@ -172,6 +175,7 @@ k > k͡x
 kk > k͡x
 gχ > k͡x
 kh > kʰ
+qh > kʰ
 l > l
 ll > l
 əl > ə l
@@ -180,6 +184,7 @@ mm > m
 n > n
 nn > n
 n > ŋ / _k
+n > ŋ / _q
 ng > ŋ
 nng > ŋ ɡ
 ngg > ŋ k

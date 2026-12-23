@@ -1,0 +1,121 @@
+// Naxi (Western Naxi, Lijiang, Yunnan), the Latin alphabet of 1957. The letter behind the syllable is the tone: l ˥, none ˧, q ˩, f ˩˥.
+// Source: https://en.wikipedia.org/wiki/Naxi_language (consonants and vowels with their letters, tones).
+// The table has three series of stops: b pʰ-less p, p pʰ, bb b, and the prenasalised nb nd nz nr nj mg, written here as nasal and stop. i u iu before another vowel are the
+// glides j w ɥ of the table; ni before a vowel is ɲ. v is v before a vowel, else the syllabic v̩. er is əɹ.
+// The letters of the palatal stops and of r (vibrant) are open in the table ("?") and not read apart from g k gg r.
+// q l f: the tone at the end of a word, before a consonant letter, and q also before a e o u; before another vowel they begin the next syllable.
+// Notation: the low tone is "low level or falling" in the page: ˩.
+// Numbers: the system of Sun Hongkai's list in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), spelled by the table; the list ends at 2000, higher
+// thousands go on in the same way (a word for 10 000 is not in it).
+name = Naxi
+alias = nakhi naqxi
+script = Latn
+thousands = ,
+status = unmeasured
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+O = i y e a ɑ ə o ɯ u v̩ ɹ
+
+[pre]
+(’|'|ʼ) > 0
+// v without a vowel behind it is the vowel
+v > Y / {C}_~{V} | #_~{V}
+// er, unless r begins the next syllable
+er > eR / _~({V}|h{V})
+// tone letters
+l > L / ({V}|Y|R)_(#|-|{C})
+q > Q / ({V}|Y|R)_(#|-|{C}|[aeou])
+f > F / ({V}|Y|R)_(#|-|{C})
+
+[map]
+a > ɑ
+ai > a
+e > ə
+ee > ɯ
+ei > e
+eR > əɹ
+i > i
+i > j / _[aeou]
+iu > y
+iu > ɥ / _[aeo]
+o > o
+u > u
+u > w / _[aeio]
+Y > v̩
+b > p
+p > pʰ
+bb > b
+nb > mb
+m > m
+f > f
+v > v
+d > t
+t > tʰ
+dd > d
+nd > nd
+n > n
+ni > ɲ / _[aeo]
+ni > ɲi
+niu > ɲy
+l > l
+z > t͡s
+c > t͡sʰ
+zz > d͡z
+nz > nd͡z
+s > s
+ss > z
+zh > t͡ʂ
+ch > t͡ʂʰ
+rh > d͡ʐ
+nr > nd͡ʐ
+sh > ʂ
+r > ʐ
+j > t͡ɕ
+q > t͡ɕʰ
+jj > d͡ʑ
+nj > nd͡ʑ
+x > ɕ
+y > ʑ
+g > k
+k > kʰ
+gg > ɡ
+mg > ŋɡ
+ng > ŋ
+h > x
+w > ɣ
+L > ˥
+Q > ˩
+F > ˩˥
+- > 0
+
+[post]
+// a syllable without a tone letter
+0 > ˧ / {O}_~({O}|˥|˩)
+
+[stress]
+none
+
+[num]
+%main
+1: ddeeq
+2: niq
+3: seeq
+4: lu
+5: ua
+6: chual
+7: sherl
+8: hol
+9: mgv
+10: ceiq[ >%u>]
+20: ni zerq[ >>]
+30: << zerq[ >>]
+100: xi[ >>]
+200: << xi[ >>]
+1000: dvq[ >>]
+2000/1000: << dvq[ >>]
+%u
+1: ddeeq
+2: nif
+3: =%main=
