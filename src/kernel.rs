@@ -680,7 +680,16 @@ pub fn scale(y: &mut [f32], f: f32) {
 /// Layer normalization of one row; the largest magnitude of the result.
 pub fn norm(x: &[f32], gain: &[f32], bias: &[f32], y: &mut [f32]) -> f32 {
     let d = x.len();
-    assert!(d % 16 == 0 && gain.len() == d && bias.len() == d && y.len() == d);
+    assert!(gain.len() == d && bias.len() == d && y.len() == d);
+    if d % 16 != 0 {
+        // (only tiny models: every released one has a width that 16 divides)
+        let mean = x.iter().sum::<f32>() / d as f32;
+        let inv = 1.0 / (x.iter().map(|v| (v - mean) * (v - mean)).sum::<f32>() / d as f32 + 1e-5).sqrt();
+        for (i, y) in y.iter_mut().enumerate() {
+            *y = (x[i] - mean) * inv * gain[i] + bias[i];
+        }
+        return y.iter().fold(0.0, |m, v| m.max(v.abs()));
+    }
     // SAFETY: four slices of `d` values, `d` a multiple of 16
     unsafe {
         let p = x.as_ptr();

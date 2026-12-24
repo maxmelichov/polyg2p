@@ -82,6 +82,11 @@ impl Place<'_> {
         let w: Vec<char> = self.c[..self.i].iter().rev().skip_while(|c| matches!(c, ' ' | ',')).take_while(|c| c.is_alphabetic()).copied().collect();
         w.len() > 1 && w.last().is_some_and(|c| c.is_uppercase())
     }
+    /// in Köln, bei Wien: the name before is a place.
+    fn in_place(&self) -> bool {
+        let t: String = self.c[self.i.saturating_sub(60)..self.i].iter().collect();
+        matches!(t.split_whitespace().rev().nth(1), Some("in" | "bei" | "nahe" | "aus"))
+    }
     /// J. S. Bach
     fn after_initial(&self) -> bool {
         let mut t = self.c[..self.i].iter().rev().skip_while(|c| **c == ' ');
@@ -462,7 +467,7 @@ pub(crate) fn read(lang: Lang, key: &str, c: &[char], i: usize, after: usize) ->
         (Lang::De, "str") if p.before() == Some('-') => some("Straße"),
         (Lang::De, "pl") if upper && p.digit_next() && prev.chars().count() > 3 => some("Platz"),
         // Müller, geb. Schmidt; in Köln geb. Seine Mutter is the end of a sentence; geb. 1950 is in the table
-        (Lang::De, "geb") if name && (matches!(p.before(), Some(',' | '(')) || p.after_name() && !matches!(small.as_str(), "Er" | "Sie" | "Es" | "Der" | "Die" | "Das" | "Sein" | "Seine" | "Ihr" | "Ihre" | "Ein" | "Eine" | "In" | "Im" | "Am" | "Nach" | "Dort" | "Als" | "Mit" | "Wir" | "Ich")) && !(1..=12).any(|m| crate::norm::month_name(Lang::De, m) == Some(small.as_str())) => some("geborene"),
+        (Lang::De, "geb") if name && (matches!(p.before(), Some(',' | '(')) || p.after_name() && !p.in_place() && !matches!(small.as_str(), "Er" | "Sie" | "Es" | "Der" | "Die" | "Das" | "Sein" | "Seine" | "Ihr" | "Ihre" | "Ein" | "Eine" | "In" | "Im" | "Am" | "Nach" | "Dort" | "Als" | "Mit" | "Wir" | "Ich")) && !(1..=12).any(|m| crate::norm::month_name(Lang::De, m) == Some(small.as_str())) => some("geborene"),
         (Lang::Nl, "st") if upper && (name || c.get(after) == Some(&'-')) => some("sint"),
         // de H. Maria; H. Jansen is a person
         (Lang::Nl, "h") if upper && name && matches!(prev, "de" | "den" | "der") => some("heilige"),
@@ -529,7 +534,7 @@ pub(crate) fn read(lang: Lang, key: &str, c: &[char], i: usize, after: usize) ->
         // в пос. Мирный, оз. Байкал, р. Волга (5 р. is money), на ст. Лесная
         (Lang::Ru, "пос") if name => some("посёлок"),
         (Lang::Ru, "оз") if name => some("озеро"),
-        (Lang::Ru, "р") if name && !upper => river(prev).map(String::from),
+        (Lang::Ru, "р") if name && !upper => river(prev).map(|w| if matches!(prev, "в" | "на") && small.ends_with(['у', 'ю']) { "реку" } else { w }.into()),
         (Lang::Ru, "ст") if name && !upper && matches!(prev, "на" | "до" | "от" | "из" | "со" | "у") => some("станция"),
         (Lang::Ru, "корп") if p.digit_next() => some("корпус"),
         // корп. 2, стр. 1

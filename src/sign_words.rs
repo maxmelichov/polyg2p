@@ -2340,9 +2340,9 @@ impl<'a> Pass<'a> {
         let sure = SECRETS.contains(&w.as_str()) && !(w == "parola" && self.lang.base() == Lang::It);
         // code 1234 is; code 100 times, accès 300 places are counts
         let colon = self.back(l) == ':';
-        let code = (CODES.contains(&w.as_str()) || w.chars().count() > 5 && w.ends_with("code")) && (colon || !self.at(self.skip(e)).is_alphanumeric() || [IS, AFTER].iter().any(|l| l.contains(&self.after(e).to_lowercase().as_str()))) || colon && ACCESS.contains(&w.as_str());
+        let code = (CODES.contains(&w.as_str()) || w.chars().count() > 5 && w.ends_with("code")) && (colon || !self.at(self.skip(e)).is_alphanumeric() || IS.contains(&self.after(e).to_lowercase().as_str()) || AFTER.contains(&self.after(e).to_lowercase().as_str()) && !self.dig(self.skip(self.word_end(self.skip(e))))) || colon && ACCESS.contains(&w.as_str());
         let year = e - i == 4 && matches!(self.text(i, i + 2).as_str(), "19" | "20") && self.back(l) != ':';
-        if a == l || !(sure || code && !year) {
+        if a == l || !(sure || code && !year) || year && YEAR.iter().any(|y| self.after(e).to_lowercase().starts_with(y)) {
             return None;
         }
         let next = self.after(e);
@@ -2698,6 +2698,8 @@ const SECRETS: &[&str] = &[
 const CODES: &[&str] = &["code", "codes", "código", "clave", "codi", "codice", "cod", "kode", "kod", "kód", "koda", "koodi", "kood", "kodas", "kods", "код", "кода", "कोड", "الرمز", "رمز", "kodi"];
 /// The word between a word for a code and its figures: your code is 4821.
 const IS: &[&str] = &["is", "est", "es", "ist", "è", "é", "este", "to", "je", "är", "er", "on", "jest", "lautet", "zní", "brzmi"];
+/// The word for a year after its number: hasło 2024 roku.
+const YEAR: &[&str] = &["rok", "год", "рік", "рок", "yıl", "jahr", "évi"];
 /// What may also follow the figures of a code, which a counted thing does not.
 const AFTER: &[&str] = &["was", "war", "était", "era", "fue", "foi", "был", "jsou", "sind", "are", "and", "und", "y", "e", "i", "и", "or", "ou", "oder", "o"];
 /// The end of code d'accès, código de acceso.
