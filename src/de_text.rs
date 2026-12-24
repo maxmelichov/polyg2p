@@ -1,6 +1,8 @@
 //! German digit strings that are not quantities, before the numbers of a text are read: telephone numbers
 //! (`Tel. 089 1234567`, `089/1234-567`, `+49 89 1234567`) and postcodes (`80336 München`) are said digit by digit.
 
+use crate::cursor::Cursor;
+
 const DIGITS: [&str; 10] = ["null", "eins", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun"];
 
 /// Towns of more than 100,000 people and others that the endings below do not cover.
@@ -27,16 +29,10 @@ fn say(digits: &str) -> String {
 }
 
 struct Text<'a> {
-    c: &'a [char],
+    c: Cursor<'a>,
 }
 
 impl Text<'_> {
-    fn at(&self, i: usize) -> char {
-        self.c.get(i).copied().unwrap_or('\n')
-    }
-    fn run(&self, i: usize) -> usize {
-        i + self.c.get(i..).map_or(0, |r| r.iter().take_while(|c| c.is_ascii_digit()).count())
-    }
     fn word(&self, i: usize) -> String {
         self.c.get(i..).into_iter().flatten().take_while(|c| c.is_alphabetic()).collect()
     }
@@ -63,31 +59,31 @@ impl Text<'_> {
     /// A telephone number at `i`, with the label or by its shape: a country code (`+49 89 ...`) or an area code with its
     /// 0 and a second group (`089 1234567`, `0800 330 1000`).
     fn phone(&self, i: usize) -> Option<(String, usize)> {
-        let plus = self.at(i) == '+';
+        let plus = self.c.at(i) == '+';
         let mut k = i + usize::from(plus);
         let mut groups: Vec<String> = Vec::new();
         let mut end = k;
         loop {
-            let open = self.at(k) == '(';
+            let open = self.c.at(k) == '(';
             let a = k + usize::from(open);
-            let e = self.run(a);
+            let e = self.c.run(a);
             let total: usize = groups.iter().map(String::len).sum();
-            if e == a || total + (e - a) > 15 || open && self.at(e) != ')' {
+            if e == a || total + (e - a) > 15 || open && self.c.at(e) != ')' {
                 break;
             }
             groups.push(self.c[a..e].iter().collect());
             end = e + usize::from(open);
             // one separator, with a space on either side or none: `089 / 12 34-0`
             k = end;
-            k += usize::from(matches!(self.at(k), ' ' | '\u{a0}'));
-            if matches!(self.at(k), '/' | '-' | '–') || self.at(k) == '.' && k == end {
+            k += usize::from(matches!(self.c.at(k), ' ' | '\u{a0}'));
+            if matches!(self.c.at(k), '/' | '-' | '–') || self.c.at(k) == '.' && k == end {
                 k += 1;
-                k += usize::from(self.at(k) == ' ' && self.at(k - 1) != '.');
+                k += usize::from(self.c.at(k) == ' ' && self.c.at(k - 1) != '.');
             }
         }
         let (first, total) = (groups.first()?, groups.iter().map(String::len).sum::<usize>());
-        let after = self.at(end);
-        if after.is_alphanumeric() || matches!(after, ',' | '.' | ':' | '/' | '-') && self.at(end + 1).is_ascii_digit() || matches!(after, '%' | '€' | '°') {
+        let after = self.c.at(end);
+        if after.is_alphanumeric() || matches!(after, ',' | '.' | ':' | '/' | '-') && self.c.at(end + 1).is_ascii_digit() || matches!(after, '%' | '€' | '°') {
             return None;
         }
         let ok = match self.label(i) {
@@ -102,8 +98,8 @@ impl Text<'_> {
 
     /// Five digits and a town: after `D-` or a house number and a comma or line break any capitalised word will do.
     fn postcode(&self, i: usize) -> Option<(String, usize)> {
-        let e = self.run(i);
-        if e - i != 5 || !matches!(self.at(e), ' ' | '\u{a0}') {
+        let e = self.c.run(i);
+        if e - i != 5 || !matches!(self.c.at(e), ' ' | '\u{a0}') {
             return None;
         }
         let w = self.word(e + 1);
@@ -116,7 +112,7 @@ impl Text<'_> {
                 k > 0 && self.c[k - 1].is_ascii_digit()
             })
         };
-        let round = self.at(e - 1) == '0' && self.at(e - 2) == '0';
+        let round = self.c.at(e - 1) == '0' && self.c.at(e - 2) == '0';
         let ok = country && w.starts_with(char::is_uppercase) || (house || !round) && town(&w);
         ok.then(|| (say(&self.c[i..e].iter().collect::<String>()), e))
     }
@@ -128,7 +124,7 @@ pub fn digit_strings(text: &str) -> Option<String> {
         return None;
     }
     let c: Vec<char> = text.chars().collect();
-    let t = Text { c: &c };
+    let t = Text { c: Cursor(&c) };
     let (mut out, mut i, mut changed) = (String::with_capacity(text.len() + 32), 0, false);
     while i < c.len() {
         let before = i.checked_sub(1).map_or(' ', |k| c[k]);
@@ -145,7 +141,7 @@ pub fn digit_strings(text: &str) -> Option<String> {
             out.push_str(&w);
             (i, changed) = (e, true);
         } else if c[i].is_ascii_digit() {
-            let e = t.run(i);
+            let e = t.c.run(i);
             out.extend(&c[i..e]);
             i = e;
         } else {

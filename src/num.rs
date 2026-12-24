@@ -36,7 +36,7 @@ fn indian_grouping(lang: Lang) -> bool {
 /// language uses: `1,250,000` and `1.250.000` are the same number everywhere, never a decimal. Written here with the
 /// separators of `lang` (`1,250,000.50` in German text: `1.250.000,50`), which every number reader knows.
 pub fn own_groups(text: &str, lang: Lang) -> std::borrow::Cow<'_, str> {
-    let digit = |c: char| c.is_ascii_digit() || !c.is_ascii() && crate::native_digit(c).is_some();
+    use crate::cursor::digit;
     // (American Spanish: es_text.rs, which knows the format of the country)
     if !text.contains(digit) || !text.contains([',', '.']) || matches!(lang, Lang::EsLa | Lang::EsIn(_)) {
         return text.into();

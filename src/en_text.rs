@@ -6,10 +6,11 @@
 //! does not recognise is copied, and the later passes (`norm.rs`, `text.rs`, `num.rs`) read it as before. Everything is
 //! decided by the shape of the form and its neighbours. Letters to be named one by one are written as full-width capitals
 //! (`ＦＢＩ`), which the English engine spells (`en.rs`) and which [`plain_letters`] turns back for text output.
+use crate::cursor::Cursor;
 use crate::Lang;
 use crate::num::{cardinal, en_ordinal};
 
-const MONTHS: [&str; 12] = [
+pub(crate) const MONTHS: [&str; 12] = [
     "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December",
 ];
 const MONTH_ABBR: [(&str, usize); 13] = [
@@ -273,7 +274,7 @@ enum Kind {
 }
 
 struct Scan<'a> {
-    c: Vec<char>,
+    c: Cursor<'a>,
     day_first: bool,
     /// no lower-case letter in the text: capitals say nothing
     shouting: bool,
@@ -297,7 +298,7 @@ pub fn rewrite(text: &str, day_first: bool, known: &dyn Fn(&str) -> bool) -> Opt
     let c: Vec<char> = text.chars().collect();
     let shouting = !c.iter().any(|x| x.is_lowercase());
     let headline = shouting && text.split_whitespace().filter(|w| w.len() > 1 && w.starts_with(char::is_alphabetic)).count() >= 4;
-    let s = Scan { c, day_first, shouting, headline, known, run: Default::default(), millions: Default::default(), length: Default::default() };
+    let s = Scan { c: Cursor(&c), day_first, shouting, headline, known, run: Default::default(), millions: Default::default(), length: Default::default() };
     let n = s.c.len();
     let (mut out, mut i, mut changed) = (String::with_capacity(text.len() * 2), 0usize, false);
     while i < n {
@@ -357,26 +358,14 @@ fn worth_a_look(text: &str) -> bool {
 }
 
 impl Scan<'_> {
+    /// `\0` past the end: `ends_sentence` runs over line breaks.
     fn ch(&self, i: usize) -> char {
         self.c.get(i).copied().unwrap_or('\0')
-    }
-
-    fn is_digit(&self, i: usize) -> bool {
-        self.ch(i).is_ascii_digit()
     }
 
     /// `i` starts a word (nothing alphanumeric is glued before it).
     fn free(&self, i: usize) -> bool {
         i == 0 || !self.c[i - 1].is_alphanumeric()
-    }
-
-    /// The end of the run of digits at `i`.
-    fn run(&self, i: usize) -> usize {
-        let mut e = i;
-        while self.is_digit(e) {
-            e += 1;
-        }
-        e
     }
 
     fn alpha(&self, i: usize) -> usize {
@@ -394,13 +383,6 @@ impl Scan<'_> {
     /// The end of a word at `e`: no letter or digit follows.
     fn stop(&self, e: usize) -> bool {
         !self.ch(e).is_alphanumeric() || matches!(self.ch(e), '²' | '³')
-    }
-
-    fn skip(&self, mut i: usize) -> usize {
-        while matches!(self.ch(i), ' ' | '\u{a0}' | '\u{202f}') {
-            i += 1;
-        }
-        i
     }
 
     /// The word before `i` (lower case), over spaces and an opening bracket; empty after other punctuation.
@@ -459,13 +441,13 @@ impl Scan<'_> {
 
     /// `, 2021` or ` 2021` after a day: the year's digits stay for the number pass.
     fn year_at(&self, e: usize) -> Option<(String, usize)> {
-        let mut k = self.skip(e);
+        let mut k = self.c.skip(e);
         let comma = self.ch(k) == ',';
         if comma {
-            k = self.skip(k + 1);
+            k = self.c.skip(k + 1);
         }
-        let y = self.run(k);
-        let ok = y - k == 4 && matches!(self.ch(k), '1' | '2') && self.stop(y) && !(matches!(self.ch(y), ',' | '.' | '-' | '/' | ':') && self.is_digit(y + 1));
+        let y = self.c.run(k);
+        let ok = y - k == 4 && matches!(self.ch(k), '1' | '2') && self.stop(y) && !(matches!(self.ch(y), ',' | '.' | '-' | '/' | ':') && self.c.dig(y + 1));
         ok.then(|| (year(&self.str(k, y)), y))
     }
 
@@ -493,13 +475,13 @@ impl Scan<'_> {
                 let e = self.handle_end(i + 1);
                 Some((format!("at {}", self.pieces(&self.str(i + 1, e), true)), e))
             }
-            '.' if self.is_digit(i + 1) && self.free(i) && !(i > 0 && matches!(self.c[i - 1], '.' | ')' | ']' | '\'' | '’' | '"' | '”')) => {
-                let e = self.run(i + 1);
+            '.' if self.c.dig(i + 1) && self.free(i) && !(i > 0 && matches!(self.c[i - 1], '.' | ')' | ']' | '\'' | '’' | '"' | '”')) => {
+                let e = self.c.run(i + 1);
                 self.stop(e).then(|| (format!("point {}", digits(&self.str(i + 1, e))), e))
             }
-            '\'' | '’' | '‘' if self.is_digit(i + 1) && self.free(i) => {
+            '\'' | '’' | '‘' if self.c.dig(i + 1) && self.free(i) => {
                 // '80s, '95
-                let e = self.run(i + 1);
+                let e = self.c.run(i + 1);
                 if e - i != 3 {
                     return None;
                 }
@@ -509,9 +491,9 @@ impl Scan<'_> {
                 }
                 self.stop(e).then(|| (pair(&d), e))
             }
-            '(' if self.is_digit(i + 1) => self.phone(i),
-            '+' if self.is_digit(i + 1) && self.free(i) => self.phone(i).or_else(|| Some(("plus ".into(), i + 1))),
-            '~' if self.is_digit(i + 1) => Some(("about ".into(), i + 1)),
+            '(' if self.c.dig(i + 1) => self.phone(i),
+            '+' if self.c.dig(i + 1) && self.free(i) => self.phone(i).or_else(|| Some(("plus ".into(), i + 1))),
+            '~' if self.c.dig(i + 1) => Some(("about ".into(), i + 1)),
             '√' => Some(("square root of ".into(), i + 1)),
             '÷' => Some((" divided by ".into(), i + 1)),
             '±' => Some((" plus or minus ".into(), i + 1)),
@@ -523,8 +505,8 @@ impl Scan<'_> {
             'Δ' | '∆' if !self.ch(i + 1).is_alphabetic() || self.ch(i + 1).is_ascii_alphabetic() => Some(("delta ".into(), i + 1)),
             'π' if self.stop(i + 1) => Some((" pi ".into(), i + 1)),
             '<' | '>' if self.math_side(i) => Some((if c == '<' { " less than ".into() } else { " greater than ".into() }, i + 1)),
-            '*' if i > 0 && self.is_digit(i - 1) && self.is_digit(i + 1) => Some((" times ".into(), i + 1)),
-            '²' | '³' if i > 0 && (matches!(self.c[i - 1], ')' | 'π') || self.is_digit(i - 1) || self.lone_letter(i - 1)) => Some((if c == '²' { " squared".into() } else { " cubed".into() }, i + 1)),
+            '*' if i > 0 && self.c.dig(i - 1) && self.c.dig(i + 1) => Some((" times ".into(), i + 1)),
+            '²' | '³' if i > 0 && (matches!(self.c[i - 1], ')' | 'π') || self.c.dig(i - 1) || self.lone_letter(i - 1)) => Some((if c == '²' { " squared".into() } else { " cubed".into() }, i + 1)),
             '♯' | '♭' if i > 0 && self.c[i - 1].is_ascii_alphabetic() => Some((if c == '♯' { " sharp ".into() } else { " flat ".into() }, i + 1)),
             '♩' if self.ch(i + 1) == '=' => Some(("quarter note equals ".into(), i + 2)),
             _ => MONEY.iter().any(|m| m.0.starts_with(c)).then(|| self.money(i)).flatten(),
@@ -537,27 +519,24 @@ impl Scan<'_> {
         while a > 0 && self.c[a - 1] == ' ' {
             a -= 1;
         }
-        let b = self.skip(i + 1);
-        a > 0 && (self.is_digit(a - 1) || self.lone_letter(a - 1)) && (self.is_digit(b) || self.ch(b).is_ascii_alphabetic() && self.stop(b + 1))
+        let b = self.c.skip(i + 1);
+        a > 0 && (self.c.dig(a - 1) || self.lone_letter(a - 1)) && (self.c.dig(b) || self.ch(b).is_ascii_alphabetic() && self.stop(b + 1))
     }
 
     /// A letter standing alone (x², a² + b²); the m of `5 m²` and `kg/m³` belongs to a unit.
     fn lone_letter(&self, i: usize) -> bool {
         let unit = matches!(self.ch(i), 'm' | 's') && i > 0 && {
-            let mut k = i;
-            while k > 0 && matches!(self.c[k - 1], ' ' | '\u{a0}' | '\u{202f}') {
-                k -= 1;
-            }
-            k > 0 && (self.is_digit(k - 1) || self.c[k - 1] == '/')
+            let k = self.c.trim(i);
+            k > 0 && (self.c.dig(k - 1) || self.c[k - 1] == '/')
         };
-        self.ch(i).is_ascii_alphabetic() && (self.free(i) || self.is_digit(i - 1)) && !unit
+        self.ch(i).is_ascii_alphabetic() && (self.free(i) || self.c.dig(i - 1)) && !unit
     }
 
     /// Joins `A-B`, `A - B`, `A–B` when the same kind of form stands on both sides: `A to B`.
     fn range(&self, kind: Kind, a: String, e: usize) -> Option<(String, usize)> {
-        let k = self.skip(e);
+        let k = self.c.skip(e);
         if matches!(self.ch(k), '-' | '–' | '—') {
-            let (sp, b) = (k > e, self.skip(k + 1));
+            let (sp, b) = (k > e, self.c.skip(k + 1));
             if (b > k + 1) == sp {
                 if let Some((k2, w, e2)) = self.item(b) {
                     if k2 == kind {
@@ -585,7 +564,7 @@ impl Scan<'_> {
 
     fn decade(&self, i: usize) -> Option<(String, usize)> {
         let i = if matches!(self.ch(i), '\'' | '’') { i + 1 } else { i };
-        let e = self.run(i);
+        let e = self.c.run(i);
         let s = if matches!(self.ch(e), '\'' | '’') { e + 1 } else { e };
         if !matches!(e - i, 2 | 4) || self.ch(s) != 's' || !self.stop(s + 1) || self.ch(e - 1) != '0' {
             return None;
@@ -610,20 +589,20 @@ impl Scan<'_> {
 
     /// Integer digits (commas dropped), fraction digits, end.
     fn parts(&self, i: usize) -> Option<(String, String, usize)> {
-        let mut e = self.run(i);
+        let mut e = self.c.run(i);
         if e == i || e - i > 30 {
             return None;
         }
         let mut int = self.str(i, e);
         if int.len() <= 3 {
-            while self.ch(e) == ',' && self.run(e + 1) == e + 4 {
+            while self.ch(e) == ',' && self.c.run(e + 1) == e + 4 {
                 int.push_str(&self.str(e + 1, e + 4));
                 e += 4;
             }
         }
         let mut frac = String::new();
-        if self.ch(e) == '.' && self.is_digit(e + 1) {
-            let f = self.run(e + 1);
+        if self.ch(e) == '.' && self.c.dig(e + 1) {
+            let f = self.c.run(e + 1);
             frac = self.str(e + 1, f);
             e = f;
         }
@@ -632,7 +611,7 @@ impl Scan<'_> {
 
     /// am / pm after a time: the letters, and the end.
     fn ampm(&self, e: usize) -> Option<(String, usize)> {
-        let k = self.skip(e);
+        let k = self.c.skip(e);
         let p = self.ch(k).to_ascii_lowercase();
         if !matches!(p, 'a' | 'p') || k > e + 2 {
             return None;
@@ -669,7 +648,7 @@ impl Scan<'_> {
 
     /// `7 AM`, `5:30`, `10:05 p.m.`, `19:00`, `2:15:30`. A plain `h:mm` below 13:00 is left to the number pass unless `am`/`pm` follows.
     fn time(&self, i: usize) -> Option<(String, usize)> {
-        let e = self.run(i);
+        let e = self.c.run(i);
         if e == i || e - i > 2 {
             return None;
         }
@@ -677,12 +656,12 @@ impl Scan<'_> {
         if h > 24 {
             return None;
         }
-        if matches!(self.ch(e), ':' | '.') && self.run(e + 1) == e + 3 {
+        if matches!(self.ch(e), ':' | '.') && self.c.run(e + 1) == e + 3 {
             let (m, me) = (self.str(e + 1, e + 3), e + 3);
             if m.as_str() > "59" {
                 return None;
             }
-            if self.ch(e) == ':' && self.ch(me) == ':' && self.run(me + 1) == me + 3 {
+            if self.ch(e) == ':' && self.ch(me) == ':' && self.c.run(me + 1) == me + 3 {
                 let (s, se) = (self.str(me + 1, me + 3), me + 3);
                 if s.as_str() > "59" || !self.stop(se) {
                     return None;
@@ -701,7 +680,7 @@ impl Scan<'_> {
             if let Some((l, end)) = self.ampm(me) {
                 return Some((format!("{}{mm} {l}", card(h)), end));
             }
-            if self.ch(e) != ':' || !self.stop(me) || matches!(self.ch(me), ':' | '/') || self.ch(me) == '.' && self.is_digit(me + 1) {
+            if self.ch(e) != ':' || !self.stop(me) || matches!(self.ch(me), ':' | '/') || self.ch(me) == '.' && self.c.dig(me + 1) {
                 return None;
             }
             let t = match (h, m.as_str()) {
@@ -723,13 +702,13 @@ impl Scan<'_> {
     fn sign(&self, i: usize) -> Option<&'static (&'static str, &'static str, &'static str, &'static str, &'static str)> {
         MONEY.iter().find(|m| {
             let k = i + m.0.chars().count();
-            m.0.chars().enumerate().all(|(j, x)| self.ch(i + j) == x) && (self.is_digit(k) || self.ch(k) == '.' && self.is_digit(k + 1) || self.ch(k) == ' ' && self.is_digit(k + 1) && (m.0.len() > 1))
+            m.0.chars().enumerate().all(|(j, x)| self.ch(i + j) == x) && (self.c.dig(k) || self.ch(k) == '.' && self.c.dig(k + 1) || self.ch(k) == ' ' && self.c.dig(k + 1) && (m.0.len() > 1))
         })
     }
 
     /// The magnitude word or letter after an amount: (word, end).
     fn magnitude(&self, e: usize) -> Option<(&'static str, usize)> {
-        let k = self.skip(e);
+        let k = self.c.skip(e);
         let a = self.alpha(k);
         if a == k || !self.stop(a) || k > e + 1 {
             return None;
@@ -753,13 +732,13 @@ impl Scan<'_> {
     /// An amount of money: `$5.50`, `€3 million`, `US$2bn`, `$20/mo`.
     fn amount(&self, i: usize) -> Option<(String, usize)> {
         let s = self.sign(i)?;
-        let k = self.skip(i + s.0.chars().count());
-        let (int, frac, e) = if self.ch(k) == '.' { (String::new(), self.str(k + 1, self.run(k + 1)), self.run(k + 1)) } else { self.parts(k)? };
+        let k = self.c.skip(i + s.0.chars().count());
+        let (int, frac, e) = if self.ch(k) == '.' { (String::new(), self.str(k + 1, self.c.run(k + 1)), self.c.run(k + 1)) } else { self.parts(k)? };
         let n: u128 = if int.is_empty() { 0 } else { int.parse().ok()? };
         let point = |n: u128| if frac.is_empty() { card(n) } else if int.is_empty() { format!("point {}", digits(&frac)) } else { format!("{} point {}", card(n), digits(&frac)) };
         // `a $20 bill`, `a $5 million deal`: the unit is singular in front of its noun
         let noun = |e: usize| {
-            let k = self.skip(e);
+            let k = self.c.skip(e);
             let a = self.alpha(k);
             matches!(self.prev(i).as_str(), "a" | "an" | "per" | "every" | "the" | "this" | "that" | "another" | "his" | "her" | "its" | "their" | "our" | "my") && k == e + 1 && a > k + 2 && self.c[k].is_lowercase()
                 && !matches!(self.str(k, a).as_str(), "and" | "for" | "from" | "per" | "each" | "with" | "but" | "when" | "than" | "that" | "which" | "while" | "into" | "was" | "were" | "has" | "had" | "are" | "will" | "would" | "can" | "more" | "less" | "every" | "over" | "after" | "before" | "she" | "they" | "you" | "who" | "she's" | "during" | "because" | "until" | "through" | "between" | "about" | "above" | "below" | "under")
@@ -803,11 +782,11 @@ impl Scan<'_> {
     fn money(&self, i: usize) -> Option<(String, usize)> {
         let (a, e) = self.amount(i)?;
         // `$250-300 million`, `$5-10`: the sign holds for both numbers
-        let k = self.skip(e);
-        if matches!(self.ch(k), '-' | '–' | '—') && k == e && self.is_digit(k + 1) {
+        let k = self.c.skip(e);
+        if matches!(self.ch(k), '-' | '–' | '—') && k == e && self.c.dig(k + 1) {
             let s = self.sign(i)?;
             let (n2, e2) = self.number(k + 1)?;
-            let (int, frac, e1) = self.parts(self.skip(i + s.0.chars().count()))?;
+            let (int, frac, e1) = self.parts(self.c.skip(i + s.0.chars().count()))?;
             if e1 == e && self.stop(e2) || self.magnitude(e2).is_some() {
                 let first = if frac.is_empty() { card(int.parse().ok()?) } else { format!("{} point {}", card(int.parse().ok()?), digits(&frac)) };
                 let (m, e2) = self.magnitude(e2).map_or((String::new(), e2), |(m, x)| (format!(" {m}"), x));
@@ -826,7 +805,7 @@ impl Scan<'_> {
         loop {
             let open = self.ch(k) == '(';
             let a = if open { k + 1 } else { k };
-            let e = self.run(a);
+            let e = self.c.run(a);
             if e == a || open && self.ch(e) != ')' {
                 break;
             }
@@ -836,10 +815,10 @@ impl Scan<'_> {
             if open && self.ch(s) == ' ' {
                 s += 1;
             }
-            if matches!(self.ch(s), '-' | '.' | ' ' | '–' | '\u{2011}') && (self.is_digit(s + 1) || self.ch(s + 1) == '(') {
+            if matches!(self.ch(s), '-' | '.' | ' ' | '–' | '\u{2011}') && (self.c.dig(s + 1) || self.ch(s + 1) == '(') {
                 seps.push(self.ch(s));
                 k = s + 1;
-            } else if open && self.is_digit(s) || self.ch(s) == '(' {
+            } else if open && self.c.dig(s) || self.ch(s) == '(' {
                 k = s;
             } else {
                 break;
@@ -848,7 +827,7 @@ impl Scan<'_> {
                 return None;
             }
         }
-        if !self.stop(end) || matches!(self.ch(end), '%' | '°') || matches!(self.ch(end), ':' | '/' | ',') && self.is_digit(end + 1) {
+        if !self.stop(end) || matches!(self.ch(end), '%' | '°') || matches!(self.ch(end), ':' | '/' | ',') && self.c.dig(end + 1) {
             return None;
         }
         let lens: Vec<usize> = groups.iter().map(String::len).collect();
@@ -877,7 +856,7 @@ impl Scan<'_> {
     fn code_digits(&self, i: usize) -> Option<(String, usize)> {
         let (mut groups, mut k, mut small) = (Vec::new(), i, String::new());
         let end = loop {
-            let e = self.run(k);
+            let e = self.c.run(k);
             if e == k {
                 if self.ch(k) == 'X' && self.stop(k + 1) && groups.len() >= 3 {
                     groups.push(letters("X"));
@@ -887,7 +866,7 @@ impl Scan<'_> {
             }
             groups.push(digits(&self.str(k, e)));
             small.push(if e - k <= 2 && (e - k == 1 || self.ch(k) != '0') { 's' } else { 'l' });
-            if self.ch(e) == '-' && (self.is_digit(e + 1) || self.ch(e + 1) == 'X') {
+            if self.ch(e) == '-' && (self.c.dig(e + 1) || self.ch(e + 1) == 'X') {
                 k = e + 1;
             } else {
                 break e;
@@ -906,7 +885,7 @@ impl Scan<'_> {
 
     /// Digits that are a name, not a count: a card or account ending, a PIN, a room (two oh five), `7890-XYZ`, a chassis number.
     fn label(&self, i: usize) -> Option<(String, usize)> {
-        let e = self.run(i);
+        let e = self.c.run(i);
         let mut a = e;
         while self.ch(a).is_ascii_alphanumeric() || self.ch(a) == '-' && self.ch(a + 1).is_ascii_alphanumeric() {
             a += 1;
@@ -938,13 +917,13 @@ impl Scan<'_> {
             return Some((format!("{} {}", paired(&self.str(i, e)), letters(&self.ch(e + 1).to_string())), e + 3));
         }
         let num = self.str(i, e);
-        let whole = self.stop(e) && !(matches!(self.ch(e), '.' | ',' | ':' | '/') && self.is_digit(e + 1));
+        let whole = self.stop(e) && !(matches!(self.ch(e), '.' | ',' | ':' | '/') && self.c.dig(e + 1));
         if !whole {
             return None;
         }
         // the part before a hyphen: Case No. 99-12345, P/N 7890-12
-        if self.ch(e) == '-' && self.is_digit(e + 1) {
-            let b = self.run(e + 1);
+        if self.ch(e) == '-' && self.c.dig(e + 1) {
+            let b = self.c.run(e + 1);
             let dot = s > 0 && matches!(p.as_str(), "") || matches!(p.as_str(), "n" | "no" | "number");
             return (self.stop(b) && self.ch(b) != '-' && (dot && (e - i >= 4 || b - e > 4) || b - e > e - i + 3)).then(|| (format!("{}, {}", digits(&num), digits(&self.str(e + 1, b))), b));
         }
@@ -957,18 +936,18 @@ impl Scan<'_> {
 
     /// Dates written in digits: `2024-12-31`, `11/30/2021`, `8-15-2023`, `15.01.2020`, `1/1/22`.
     fn numeric_date(&self, i: usize) -> Option<(String, usize)> {
-        let e1 = self.run(i);
+        let e1 = self.c.run(i);
         let sep = self.ch(e1);
         if !matches!(sep, '-' | '/' | '.') {
             return None;
         }
-        let e2 = self.run(e1 + 1);
+        let e2 = self.c.run(e1 + 1);
         if e2 == e1 + 1 || self.ch(e2) != sep {
             return None;
         }
-        let e3 = self.run(e2 + 1);
-        let glued = matches!(self.ch(e3), '-' | '/' | '.' | ':' | ',') && self.is_digit(e3 + 1);
-        if e3 == e2 + 1 || !self.stop(e3) && !(self.ch(e3) == 'T' && self.is_digit(e3 + 1)) || glued {
+        let e3 = self.c.run(e2 + 1);
+        let glued = matches!(self.ch(e3), '-' | '/' | '.' | ':' | ',') && self.c.dig(e3 + 1);
+        if e3 == e2 + 1 || !self.stop(e3) && !(self.ch(e3) == 'T' && self.c.dig(e3 + 1)) || glued {
             return None;
         }
         let (a, b, y) = (self.str(i, e1), self.str(e1 + 1, e2), self.str(e2 + 1, e3));
@@ -987,7 +966,7 @@ impl Scan<'_> {
         let day_first = self.day_first || sep == '.' || na > 12;
         let (d, m) = if day_first && nb <= 12 { (na, nb) } else { (nb, na) };
         let w = if d == na && d > 12 && !self.day_first {
-            Scan { c: Vec::new(), day_first: true, shouting: false, headline: false, known: self.known, run: Default::default(), millions: Default::default(), length: Default::default() }.date_words(d, m, &y)?
+            Scan { c: Cursor(&[]), day_first: true, shouting: false, headline: false, known: self.known, run: Default::default(), millions: Default::default(), length: Default::default() }.date_words(d, m, &y)?
         } else {
             self.date_words(d, m, &y)?
         };
@@ -996,11 +975,11 @@ impl Scan<'_> {
 
     /// `3/4`, `1 1/2`, `11/30` after a word that takes a date, `24/7`.
     fn slash(&self, i: usize) -> Option<(String, usize)> {
-        let e1 = self.run(i);
+        let e1 = self.c.run(i);
         // a whole number and a fraction: one and a half (In 2019 1/3 of the people: a year is no whole part)
-        if self.ch(e1) == ' ' && self.is_digit(e1 + 1) && !(e1 - i == 4 && matches!(self.ch(i), '1' | '2')) {
-            let a = self.run(e1 + 1);
-            let b = self.run(a + 1);
+        if self.ch(e1) == ' ' && self.c.dig(e1 + 1) && !(e1 - i == 4 && matches!(self.ch(i), '1' | '2')) {
+            let a = self.c.run(e1 + 1);
+            let b = self.c.run(a + 1);
             if self.ch(a) == '/' && b > a + 1 && b - a <= 3 && self.stop(b) && self.ch(b) != '/' {
                 let (n, d): (u128, u128) = (self.str(e1 + 1, a).parse().ok()?, self.str(a + 1, b).parse().ok()?);
                 if n > 0 && n < d {
@@ -1016,8 +995,8 @@ impl Scan<'_> {
             return None;
         }
         let b0 = if spaced { s + 2 } else { s + 1 };
-        let mut e2 = self.run(b0);
-        if e2 == b0 || self.ch(e2) == '/' || matches!(self.ch(e2), '.' | ',' | '-') && self.is_digit(e2 + 1) {
+        let mut e2 = self.c.run(b0);
+        if e2 == b0 || self.ch(e2) == '/' || matches!(self.ch(e2), '.' | ',' | '-') && self.c.dig(e2 + 1) {
             return None;
         }
         let (sa, sb) = (self.str(i, e1), self.str(b0, e2));
@@ -1046,7 +1025,7 @@ impl Scan<'_> {
             // 2019/20, 2019/2020: a season, read as two numbers
             return (matches!(&sa[..2], "19" | "20")).then(|| (format!("{} {}", year(&sa), if sb.len() == 4 { year(&sb) } else { pair(&sb) }), e2));
         }
-        let next = { let k = self.skip(e2); self.str(k, self.alpha(k)).to_lowercase() };
+        let next = { let k = self.c.skip(e2); self.str(k, self.alpha(k)).to_lowercase() };
         if a == b || matches!(next.as_str(), "time" | "meter" | "metre" | "signature") {
             return Some((format!("{} {}", card(a), card(b)), e2));
         }
@@ -1060,9 +1039,9 @@ impl Scan<'_> {
     fn dotted(&self, i: usize) -> Option<(String, usize)> {
         let (mut groups, mut k) = (Vec::new(), i);
         let end = loop {
-            let e = self.run(k);
+            let e = self.c.run(k);
             groups.push(self.str(k, e));
-            if self.ch(e) == '.' && self.is_digit(e + 1) {
+            if self.ch(e) == '.' && self.c.dig(e + 1) {
                 k = e + 1;
             } else {
                 break e;
@@ -1093,7 +1072,7 @@ impl Scan<'_> {
         let one = w == "one";
         let mut t = format!("{w} {}", if one { "degree" } else { "degrees" });
         for (marks, name) in [(['′', '\'', '’'], "minute"), (['″', '"', '”'], "second")] {
-            let k = self.skip(e);
+            let k = self.c.skip(e);
             if let Some((m, me)) = self.number(k) {
                 if marks.contains(&self.ch(me)) {
                     t = format!("{t} {m} {name}{}", if m == "one" { "" } else { "s" });
@@ -1101,7 +1080,7 @@ impl Scan<'_> {
                 }
             }
         }
-        let k = self.skip(e);
+        let k = self.c.skip(e);
         let dir = match self.ch(k) {
             'N' => "north",
             'S' => "south",
@@ -1114,12 +1093,12 @@ impl Scan<'_> {
 
     /// `20-27 February 2020`: the twentieth to the twenty seventh of February.
     fn day_range(&self, i: usize) -> Option<(String, usize)> {
-        let e = self.run(i);
-        if e - i > 2 || !matches!(self.ch(e), '-' | '–') || !self.is_digit(e + 1) {
+        let e = self.c.run(i);
+        if e - i > 2 || !matches!(self.ch(e), '-' | '–') || !self.c.dig(e + 1) {
             return None;
         }
         let d: u32 = self.str(i, e).parse().ok()?;
-        let b = self.run(e + 1);
+        let b = self.c.run(e + 1);
         if !(1..=31).contains(&d) || b - e > 3 || self.ch(b) != ' ' || self.month(b + 1).is_none() {
             return None;
         }
@@ -1131,12 +1110,12 @@ impl Scan<'_> {
     /// Psalm 119:105, Genesis 1:1-3: the numbers of the chapter and the verse after the name of a book of the Bible; after a name that is
     /// also a word or a person only with a sign that a book is meant.
     fn verse(&self, i: usize) -> Option<(String, usize)> {
-        let (e, (book, b)) = (self.run(i), self.prev_raw(i));
+        let (e, (book, b)) = (self.c.run(i), self.prev_raw(i));
         let sure = BOOKS.contains(&book.as_str());
         if self.ch(e) != ':' || self.ch(e + 1) == '0' || !sure && !BOOKS_AND_NAMES.contains(&book.as_str()) {
             return None;
         }
-        let e2 = self.run(e + 1);
+        let e2 = self.c.run(e + 1);
         if !sure {
             // 1 Kings, Second Samuel, the Book of Job, (Mark 4:2), John 3:5-7, in Job 1:2; not Kings 4:2 was the score
             let before = self.prev(b);
@@ -1144,19 +1123,19 @@ impl Scan<'_> {
             let of = before == "of" && matches!(self.prev(self.prev_raw(b).1).as_str(), "book" | "gospel" | "letter" | "epistle" | "chapter");
             let cited = matches!(before.as_str(), "in" | "see" | "read" | "cf" | "and" | "quotes" | "from" | "to" | "verse" | "scripture" | "gospel");
             let paren = b > 0 && self.c[b - 1] == '(' && matches!(self.ch(e2), ')' | ',' | ';' | '-' | '–');
-            let range = matches!(self.ch(e2), '-' | '–') && self.is_digit(e2 + 1);
-            let k = self.skip(e2);
+            let range = matches!(self.ch(e2), '-' | '–') && self.c.dig(e2 + 1);
+            let k = self.c.skip(e2);
             let says = matches!(self.str(k, self.alpha(k)).as_str(), "says" | "reads" | "tells" | "teaches" | "states");
             if !(numbered || of || paren || range || says || cited && book != "Kings") {
                 return None;
             }
         }
-        if e - i > 3 || !(1..=3).contains(&(e2 - e - 1)) || !self.stop(e2) || matches!(self.ch(e2), ':' | '/' | '.') && self.is_digit(e2 + 1) {
+        if e - i > 3 || !(1..=3).contains(&(e2 - e - 1)) || !self.stop(e2) || matches!(self.ch(e2), ':' | '/' | '.') && self.c.dig(e2 + 1) {
             return None;
         }
         let n = |a: usize, b: usize| Some(card(self.str(a, b).parse().ok()?));
         let said = format!("{} {}", n(i, e)?, n(e + 1, e2)?);
-        let z = self.run(e2 + 1);
+        let z = self.c.run(e2 + 1);
         if matches!(self.ch(e2), '-' | '–') && (1..=3).contains(&(z - e2 - 1)) && self.stop(z) && self.ch(z) != ':' {
             return Some((format!("{said} to {}", n(e2 + 1, z)?), z));
         }
@@ -1176,8 +1155,8 @@ impl Scan<'_> {
         if self.ch(i + 1) != ' ' || i > 0 && self.c[i - 1].is_alphanumeric() || !TWO.contains(&self.str(i + 2, e).as_str()) {
             return None;
         }
-        let v = self.run(e + 1);
-        let cited = self.ch(e) == ' ' && v > e + 1 && self.ch(v) == ':' && self.is_digit(v + 1);
+        let v = self.c.run(e + 1);
+        let cited = self.ch(e) == ' ' && v > e + 1 && self.ch(v) == ':' && self.c.dig(v + 1);
         let (of, at) = self.prev_raw(i);
         let book = of == "of" && matches!(self.prev(at).as_str(), "book" | "books");
         (cited || book).then(|| (n.to_string(), i + 1))
@@ -1185,7 +1164,7 @@ impl Scan<'_> {
 
     fn at_digit(&self, i: usize) -> Option<(String, usize)> {
         // inside a longer number (`1.234`, `12:30`): the start has been handled
-        if i > 1 && matches!(self.c[i - 1], '.' | ',' | ':' | '/') && self.is_digit(i - 2) {
+        if i > 1 && matches!(self.c[i - 1], '.' | ',' | ':' | '/') && self.c.dig(i - 2) {
             return None;
         }
         if let Some(r) = self.numeric_date(i).or_else(|| self.phone(i)).or_else(|| self.code_digits(i)).or_else(|| self.label(i)).or_else(|| self.dotted(i)).or_else(|| self.degrees(i)) {
@@ -1204,8 +1183,8 @@ impl Scan<'_> {
         let (int, frac, e) = self.parts(i)?;
         let nxt = self.ch(e);
         // 6'2"
-        if matches!(nxt, '\'' | '′') && self.is_digit(e + 1) && int.len() == 1 && frac.is_empty() {
-            let k = self.run(e + 1);
+        if matches!(nxt, '\'' | '′') && self.c.dig(e + 1) && int.len() == 1 && frac.is_empty() {
+            let k = self.c.run(e + 1);
             if matches!(self.ch(k), '"' | '″' | '”') && k - e <= 3 {
                 return Some((format!("{} foot {}", card(int.parse().ok()?), card(self.str(e + 1, k).parse().ok()?)), k + 1));
             }
@@ -1215,7 +1194,7 @@ impl Scan<'_> {
             return Some((ord(int.parse().ok()?), e + 2));
         }
         // a ratio: 4:3, 1.5:1, 2:8 (two digits after the colon are a clock time)
-        if nxt == ':' && self.is_digit(e + 1) {
+        if nxt == ':' && self.c.dig(e + 1) {
             let (w2, e2) = self.number(e + 1)?;
             if self.stop(e2) && self.ch(e2) != ':' && (e2 - e == 2 || !frac.is_empty() || int.len() > 2) {
                 return Some((format!("{} to {w2}", self.number(i)?.0), e2));
@@ -1223,7 +1202,7 @@ impl Scan<'_> {
         }
         // Boeing 737-800, a 787-9; pages 727-729 are a range
         if nxt == '-' && frac.is_empty() && int.len() == 3 && int.starts_with('7') && int.ends_with('7') {
-            let (z, prev) = (self.run(e + 1), self.prev(i));
+            let (z, prev) = (self.c.run(e + 1), self.prev(i));
             let model = self.str(e + 1, z);
             let plane = !matches!(prev.as_str(), "pages" | "page" | "pp" | "p" | "lines" | "line" | "rooms" | "numbers" | "nos" | "between" | "from" | "verses" | "items");
             if plane && self.stop(z) && (model.len() == 1 || model.len() == 3 && model.ends_with("00")) {
@@ -1231,17 +1210,17 @@ impl Scan<'_> {
             }
         }
         // a - b = c, and scores and ranges: 3-1, 10-15, 10 - 15
-        let k = self.skip(e);
+        let k = self.c.skip(e);
         let sp = k > e;
         if matches!(self.ch(k), '-' | '–' | '—') {
-            let b = self.skip(k + 1);
-            if self.is_digit(b) && !(self.ch(k) == '—' && sp) {
+            let b = self.c.skip(k + 1);
+            if self.c.dig(b) && !(self.ch(k) == '—' && sp) {
                 let (_, _, e2) = self.parts(b)?;
-                let eq = self.ch(self.skip(e2)) == '=';
+                let eq = self.ch(self.c.skip(e2)) == '=';
                 if eq {
                     return Some((format!("{} minus", self.number(i)?.0), b));
                 }
-                if (b > k + 1) == sp && !(self.ch(e2) == '-' && self.is_digit(e2 + 1)) && !matches!(self.ch(e2), '/') {
+                if (b > k + 1) == sp && !(self.ch(e2) == '-' && self.c.dig(e2 + 1)) && !matches!(self.ch(e2), '/') {
                     // years and units keep their digits for the later passes
                     let two = self.str(b, e2);
                     if int.len() == 4 && matches!(&int[..2], "18" | "19" | "20") && two.len() == 2 && !sp {
@@ -1259,9 +1238,9 @@ impl Scan<'_> {
         }
         // 1.2 USD, 500 million EUR
         {
-            let (mut k, mut m) = (self.skip(e), "");
+            let (mut k, mut m) = (self.c.skip(e), "");
             if let Some((w, me)) = self.magnitude(e) {
-                (k, m) = (self.skip(me), w);
+                (k, m) = (self.c.skip(me), w);
             }
             let a = self.alpha(k);
             if a == k + 3 && self.stop(a) && k <= e + 10 {
@@ -1271,15 +1250,15 @@ impl Scan<'_> {
                 }
             }
             // 25 x 7 m
-            if self.ch(e) == ' ' && matches!(self.ch(e + 1), 'x' | 'X') && self.ch(e + 2) == ' ' && self.is_digit(e + 3) {
+            if self.ch(e) == ' ' && matches!(self.ch(e + 1), 'x' | 'X') && self.ch(e + 2) == ' ' && self.c.dig(e + 3) {
                 return Some((format!("{} by ", self.str(i, e)), e + 3));
             }
         }
         // 1.5x, 2x faster; 747s; 10^6
-        let k2 = self.skip(e + 1);
+        let k2 = self.c.skip(e + 1);
         let times = |w: &str| matches!(w, "faster" | "slower" | "more" | "less" | "higher" | "lower" | "larger" | "bigger" | "smaller" | "better" | "cheaper" | "longer" | "the" | "as" | "speed" | "return" | "returns" | "growth" | "increase")
             || matches!(self.prev(i).as_str(), "rose" | "up" | "by" | "grew" | "nearly" | "almost" | "than" | "roughly" | "increased");
-        if nxt == 'x' && self.stop(e + 1) && !(self.ch(e + 1) == ' ' && self.is_digit(e + 2)) && times(&self.str(k2, self.alpha(k2))) {
+        if nxt == 'x' && self.stop(e + 1) && !(self.ch(e + 1) == ' ' && self.c.dig(e + 2)) && times(&self.str(k2, self.alpha(k2))) {
             return Some((format!("{} times", self.number(i)?.0), e + 1));
         }
         if nxt == 's' && self.stop(e + 1) && frac.is_empty() && int.len() == 3 && !int.starts_with('0') {
@@ -1287,8 +1266,8 @@ impl Scan<'_> {
             let (h, l) = w.rsplit_once(' ')?;
             return Some((format!("{h} {}", if l.ends_with('x') { format!("{l}es") } else { plural(l) }), e + 1));
         }
-        if nxt == '^' && self.is_digit(e + 1) {
-            let x = self.run(e + 1);
+        if nxt == '^' && self.c.dig(e + 1) {
+            let x = self.c.run(e + 1);
             let p = self.str(e + 1, x);
             let how = match p.as_str() {
                 "2" => "squared".to_string(),
@@ -1303,18 +1282,18 @@ impl Scan<'_> {
             return Some((format!("{}ers", w.strip_suffix('e').unwrap_or(&w)), e + 3));
         }
         // 6ft 2in: the in is no preposition
-        let ft = self.skip(e);
+        let ft = self.c.skip(e);
         if frac.is_empty() && self.str(ft, ft + 2) == "ft" {
-            let k = self.skip(ft + 2);
-            let (b, inch) = (self.run(k), self.skip(self.run(k)));
-            if b > k && b - k <= 2 && self.str(inch, inch + 2) == "in" && self.stop(inch + 2) && (inch == b || !self.ch(self.skip(inch + 2)).is_alphanumeric()) {
+            let k = self.c.skip(ft + 2);
+            let (b, inch) = (self.c.run(k), self.c.skip(self.c.run(k)));
+            if b > k && b - k <= 2 && self.str(inch, inch + 2) == "in" && self.stop(inch + 2) && (inch == b || !self.ch(self.c.skip(inch + 2)).is_alphanumeric()) {
                 let (f, n) = (card(int.parse().ok()?), self.str(k, b));
                 return Some((format!("{f} {} {} {}", if int == "1" { "foot" } else { "feet" }, card(n.parse().ok()?), if n == "1" { "inch" } else { "inches" }), inch + 2));
             }
         }
         // the 400m hurdles, 5m deep; 10m people
         if nxt == 'm' && self.stop(e + 1) && !(i > 0 && matches!(self.c[i - 1], '$' | '€' | '£' | '¥')) {
-            let k = if self.ch(e + 1) == '-' { e + 2 } else { self.skip(e + 1) };
+            let k = if self.ch(e + 1) == '-' { e + 2 } else { self.c.skip(e + 1) };
             // `between 5m and 10m people`, `sales rose to 5m`; ran 100m in 9.58 seconds: the line says what the m is, else it is a letter
             let one = int == "1" && frac.is_empty();
             let metres = || if self.millions() { "million" } else if !self.length() { "" } else if one { "meter" } else { "meters" };
@@ -1326,7 +1305,7 @@ impl Scan<'_> {
                 // ran 100m in 9.58 seconds, the pool is 50m; not 5m 30s
                 "in" | "from" | "and" | "to" | "at" | "before" | "after" | "behind" | "or" => metres(),
                 // (5m², 5m/s: norm.rs)
-                "" if !self.is_digit(k) && !self.ch(k).is_alphabetic() && !matches!(self.ch(e + 1), '²' | '³' | '/' | '·') => metres(),
+                "" if !self.c.dig(k) && !self.ch(k).is_alphabetic() && !matches!(self.ch(e + 1), '²' | '³' | '/' | '·') => metres(),
                 _ => "",
             };
             if !u.is_empty() {
@@ -1342,7 +1321,7 @@ impl Scan<'_> {
     }
 
     fn unit(&self, i: usize, e: usize, int: &str, frac: &str) -> Option<(String, usize)> {
-        let k = self.skip(e);
+        let k = self.c.skip(e);
         if k > e + 1 {
             return None;
         }
@@ -1362,7 +1341,7 @@ impl Scan<'_> {
         }
         // 1,850 sq. ft.
         if w == "sq" && self.ch(a) == '.' {
-            let u = self.skip(a + 1);
+            let u = self.c.skip(a + 1);
             let z = self.alpha(u);
             let name = match self.str(u, z).as_str() {
                 "ft" => "square feet",
@@ -1379,7 +1358,7 @@ impl Scan<'_> {
             return None;
         }
         if matches!(w.as_str(), "million" | "billion" | "thousand" | "trillion" | "hundred") {
-            let k2 = self.skip(a);
+            let k2 = self.c.skip(a);
             let a2 = { let mut x = self.alpha(k2); while matches!(self.ch(x), '²' | '³') { x += 1 } x };
             let s = self.str(k2, a2);
             if k2 == a + 1 && self.stop(a2) && s.len() >= 2 {
@@ -1405,13 +1384,13 @@ impl Scan<'_> {
 
     /// `15 August`, `3rd July 1995`: the fifteenth of August.
     fn day_month(&self, i: usize) -> Option<(String, usize)> {
-        let e = self.run(i);
+        let e = self.c.run(i);
         if e - i > 2 {
             return None;
         }
         let d: u32 = self.str(i, e).parse().ok()?;
         let e = if matches!(self.str(e, e + 2).to_lowercase().as_str(), "st" | "nd" | "rd" | "th") { e + 2 } else { e };
-        let k = self.skip(e);
+        let k = self.c.skip(e);
         if !(1..=31).contains(&d) || k == e || k > e + 1 || self.ch(k).is_whitespace() {
             return None;
         }
@@ -1426,7 +1405,7 @@ impl Scan<'_> {
 
     /// A house number, a street name in capitals and a street word: `123 Main St`, `1211 E Arques Ave`, `55 Cedar Drive`.
     fn address(&self, i: usize) -> Option<(String, usize)> {
-        let e = self.run(i);
+        let e = self.c.run(i);
         let num = self.str(i, e);
         if e - i > 5 || self.ch(e) != ' ' || num.starts_with('0') {
             return None;
@@ -1487,7 +1466,7 @@ impl Scan<'_> {
         if !self.free(i) {
             return None;
         }
-        let d = self.run(i + 1);
+        let d = self.c.run(i + 1);
         if d > i + 1 && self.stop(d) {
             return Some(("number ".into(), i + 1));
         }
@@ -1744,7 +1723,7 @@ impl Scan<'_> {
             }
         }
         // A4, A-1, a16z: the letter, not the article
-        if w.eq_ignore_ascii_case("a") && (self.is_digit(e) || caps && nxt == '-' && self.is_digit(e + 1)) {
+        if w.eq_ignore_ascii_case("a") && (self.c.dig(e) || caps && nxt == '-' && self.c.dig(e + 1)) {
             return Some((letters("A"), e));
         }
         if self.headline && (2..=3).contains(&w.len()) && self.stop(e) && nxt != '-' && nxt != '&' && !(nxt == '.' && self.ch(e + 1).is_alphabetic()) && (self.known)(&w.to_lowercase()) {
@@ -1755,7 +1734,7 @@ impl Scan<'_> {
             match (w.as_str(), self.ch(e + 1), self.ch(e + 2)) {
                 ("w", 'o', x) if !x.is_alphanumeric() => return Some(("without".into(), e + 2)),
                 ("b", 'c', x) if !x.is_alphanumeric() => return Some(("because".into(), e + 2)),
-                ("w", x, _) if x == ' ' || x.is_ascii_lowercase() && self.alpha(e + 1) > e + 2 => return Some(("with ".into(), self.skip(e + 1))),
+                ("w", x, _) if x == ' ' || x.is_ascii_lowercase() && self.alpha(e + 1) > e + 2 => return Some(("with ".into(), self.c.skip(e + 1))),
                 _ => {}
             }
         }
@@ -1770,21 +1749,21 @@ impl Scan<'_> {
         let (m, e) = self.month(i)?;
         let name = MONTHS[m - 1];
         let full = self.str(i, e).eq_ignore_ascii_case(name);
-        let k = if self.ch(e) == '-' && self.is_digit(e + 1) { e + 1 } else { self.skip(e) };
-        let d = self.run(k);
+        let k = if self.ch(e) == '-' && self.c.dig(e + 1) { e + 1 } else { self.c.skip(e) };
+        let d = self.c.run(k);
         if d > k && d - k <= 2 && k > e {
             let day: u32 = self.str(k, d).parse().ok()?;
             let d = if matches!(self.str(d, d + 2).to_lowercase().as_str(), "st" | "nd" | "rd" | "th") { d + 2 } else { d };
-            let more = matches!(self.ch(d), ':' | '/' | '%' | '.') && self.is_digit(d + 1) || self.ch(d) == '%' || self.ch(d) == ',' && self.run(d + 1) == d + 4 && false;
+            let more = matches!(self.ch(d), ':' | '/' | '%' | '.') && self.c.dig(d + 1) || self.ch(d) == '%' || self.ch(d) == ',' && self.c.run(d + 1) == d + 4 && false;
             // `in June 20 percent of ...`, `May 5 million`: a count, not a day
-            let nk = self.skip(d);
+            let nk = self.c.skip(d);
             let count = matches!(self.str(nk, self.alpha(nk)).as_str(), "percent" | "million" | "billion" | "thousand" | "hundred" | "people" | "years" | "days" | "months" | "hours" | "minutes" | "men" | "women");
             if (1..=31).contains(&day) && self.stop(d) && !more && !count {
                 let mut w = format!("{name} {}", ord(day as u128));
                 let mut end = d;
                 // June 5-10
                 if matches!(self.ch(d), '-' | '–') {
-                    let d2 = self.run(d + 1);
+                    let d2 = self.c.run(d + 1);
                     if d2 > d + 1 && d2 - d <= 3 && self.stop(d2) {
                         w = format!("{w} to {}", ord(self.str(d + 1, d2).parse().ok()?));
                         end = d2;
@@ -1838,7 +1817,7 @@ impl Scan<'_> {
         let caps = |x: &str| x.len() >= 2 && x.bytes().all(|c| c.is_ascii_uppercase());
         let (p, s) = self.prev_raw(i);
         let before = s < i && caps(&p) && !matches!(p.as_str(), "THE" | "NATO" | "NASA" | "COVID" | "OPEC" | "FIFA") && (short(&p) || p.len() >= 4 && (self.known)(&p.to_lowercase()));
-        let k = self.skip(e);
+        let k = self.c.skip(e);
         let next = self.str(k, self.alpha(k));
         let open = next.is_empty() || matches!(next.to_lowercase().as_str(), "to" | "now" | "all" | "up" | "in" | "on" | "for" | "and" | "or" | "but" | "out" | "off" | "by" | "as" | "at" | "from" | "with" | "is" | "was" | "will" | "if" | "when");
         if p == "the" || p == "The" {
@@ -1875,13 +1854,13 @@ impl Scan<'_> {
                     k -= 1;
                 }
                 let comma = k > 0 && self.c[k - 1] == ',' && k < i;
-                let z = self.skip(e);
-                let zip = self.run(z) - z == 5 && z > e && self.stop(self.run(z));
-                let zipc = self.ch(e) == ',' && self.run(self.skip(e + 1)) - self.skip(e + 1) == 5;
+                let z = self.c.skip(e);
+                let zip = self.c.run(z) - z == 5 && z > e && self.stop(self.c.run(z));
+                let zipc = self.ch(e) == ',' && self.c.run(self.c.skip(e + 1)) - self.c.skip(e + 1) == 5;
                 let after_cap = k > 1 && comma && self.prev_raw(k - 1).0.starts_with(char::is_uppercase);
                 if after_cap && (zip || zipc || !matches!(w, "OR" | "IN" | "OK" | "HI" | "ME" | "MD" | "DC")) && (zip || zipc || matches!(self.ch(e), '.' | ',' | ';' | ')' | '\0' | '\n')) {
                     if zip || zipc {
-                        let z = if zip { z } else { self.skip(e + 1) };
+                        let z = if zip { z } else { self.c.skip(e + 1) };
                         return Some((format!("{} {}", spell_loose(name), digits(&self.str(z, z + 5))), z + 5));
                     }
                     return Some((spell_loose(name), e));
@@ -1907,7 +1886,7 @@ impl Scan<'_> {
         // Roman numerals of three letters and more, and any after a heading word (Part XL)
         if w.len() >= 2 && !hy && nxt != '&' && w.chars().all(|c| "IVXLCDM".contains(c)) {
             let v = roman(w)?;
-            let k = self.skip(e);
+            let k = self.c.skip(e);
             let next = self.str(k, self.alpha(k)).to_lowercase();
             if matches!(next.as_str(), "century" | "centuries" | "dynasty" | "corps" | "legion" | "olympiad" | "amendment") {
                 return Some((format!("{}{}", if matches!(p.as_str(), "the" | "a" | "early" | "late" | "th") { "" } else { "the " }, ord(v as u128)), e));
@@ -1941,7 +1920,7 @@ impl Scan<'_> {
                 return Some((format!("{} {v}", letters(h)), end));
             }
         }
-        if s.chars().any(|c| c.is_ascii_lowercase()) || !s.chars().any(|c| c.is_ascii_digit()) || !self.stop(e) || matches!(self.ch(e), '.' | ':') && self.is_digit(e + 1) {
+        if s.chars().any(|c| c.is_ascii_lowercase()) || !s.chars().any(|c| c.is_ascii_digit()) || !self.stop(e) || matches!(self.ch(e), '.' | ':') && self.c.dig(e + 1) {
             return None;
         }
         let groups: Vec<&str> = s.split('-').collect();
@@ -2112,16 +2091,16 @@ impl Scan<'_> {
 
     /// `v3.1.4`, `v2`, `version 1.0.7-rc1`.
     fn version(&self, i: usize, e: usize, w: &str) -> Option<(String, usize)> {
-        if !matches!(w, "v" | "V" | "ver") || !self.is_digit(e) {
+        if !matches!(w, "v" | "V" | "ver") || !self.c.dig(e) {
             return None;
         }
         let (n, end) = self.dotted(e).or_else(|| self.number(e))?;
         let _ = i;
         let t = self.alpha(end + 1);
-        if self.ch(end) == '-' && t > end + 1 && t - end <= 6 && self.stop(self.run(t)) {
+        if self.ch(end) == '-' && t > end + 1 && t - end <= 6 && self.stop(self.c.run(t)) {
             let tag = self.str(end + 1, t);
             let tag = if tag.len() <= 2 { letters(&tag) } else { tag };
-            return Some((format!("version {n} {tag} {}", self.str(t, self.run(t))), self.run(t)));
+            return Some((format!("version {n} {tag} {}", self.str(t, self.c.run(t))), self.c.run(t)));
         }
         self.stop(end).then(|| (format!("version {n}"), end))
     }
@@ -2133,7 +2112,7 @@ impl Scan<'_> {
         let lw = w.to_lowercase();
         let dot = self.ch(e) == '.';
         let after = if dot { e + 1 } else { e };
-        let k = self.skip(after);
+        let k = self.c.skip(after);
         let cap = self.c[i].is_uppercase();
         let end = if dot && self.ends_sentence(after) { e } else { after };
         let (p, ps) = self.prev_raw(i);
@@ -2141,8 +2120,8 @@ impl Scan<'_> {
         // Fri., Nov. 10
         if cap && (dot || self.ch(e) == ',' || self.ch(k) == '(') || cap && self.month(k).is_some() && k > e {
             if let Some((_, day)) = WEEKDAY.iter().find(|d| d.0 == lw) {
-                let q = self.skip(if matches!(self.ch(after), ',' | '(') { after + 1 } else { after });
-                if self.month(q).is_some() || self.is_digit(q) || self.ch(k) == '(' && self.is_digit(k + 1) {
+                let q = self.c.skip(if matches!(self.ch(after), ',' | '(') { after + 1 } else { after });
+                if self.month(q).is_some() || self.c.dig(q) || self.ch(k) == '(' && self.c.dig(k + 1) {
                     return Some((day.to_string(), end));
                 }
             }
@@ -2160,7 +2139,7 @@ impl Scan<'_> {
             }
         }
         // c. 1850
-        if w == "c" && dot && self.is_digit(k) && self.run(k) - k >= 3 {
+        if w == "c" && dot && self.c.dig(k) && self.c.run(k) - k >= 3 {
             return Some(("circa".into(), after));
         }
         // on Elm St. near the river, Shore Dr. in the north: the period is the abbreviation's
@@ -2185,9 +2164,9 @@ impl Scan<'_> {
             return ABBR.iter().find(|a| a.0 == lw).map(|a| (a.1.to_string(), e));
         }
         let (_, full, need) = ABBR.iter().find(|a| a.0 == lw)?;
-        let num = self.is_digit(k) && k <= after + 1;
+        let num = self.c.dig(k) && k <= after + 1;
         let ok = match need {
-            '.' => dot && !(w == "ed" || w == "Ed" || lw == "max" && cap) && !(lw == "min" && self.is_digit(i.saturating_sub(2))),
+            '.' => dot && !(w == "ed" || w == "Ed" || lw == "max" && cap) && !(lw == "min" && self.c.dig(i.saturating_sub(2))),
             // a period is required, except for the words that are nothing else
             'n' => num && (dot || matches!(lw.as_str(), "vol" | "bldg" | "rm" | "apt" | "ste" | "pp")) && !(lw == "no" && !cap && !dot) && !(lw == "p" && self.shouting),
             'C' => dot && cap && self.ch(k).is_uppercase() && k == after + 1 && self.ch(k + 1).is_lowercase() && !self.ends_sentence(after),

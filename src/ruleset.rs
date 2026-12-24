@@ -2241,17 +2241,13 @@ fn roman_numbers(text: &str) -> Option<String> {
         if w.len() < 2 || !w.bytes().all(|b| matches!(b, b'I' | b'V' | b'X')) {
             continue;
         }
-        let tens = w.bytes().take_while(|&b| b == b'X').count();
-        let Some(ones) = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"].iter().position(|o| *o == &w[tens..]) else { continue };
-        if tens > 3 {
-            continue;
-        }
+        let Some(n) = crate::regnal::value(w) else { continue };
         let at = w.as_ptr() as usize - text.as_ptr() as usize;
         if w == "VI" && crate::norm::word_in_capitals(&text[..at], w, &text[at + w.len()..]) {
             continue;
         }
         out.push_str(&text[from..at]);
-        out.push_str(&(tens * 10 + ones).to_string());
+        out.push_str(&n.to_string());
         from = at + w.len();
     }
     (from > 0).then(|| out + &text[from..])

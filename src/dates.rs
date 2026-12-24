@@ -3,6 +3,8 @@
 //! година`, `5. svibnja 2021.` -> `petog svibnja dvije tisuće dvadeset prve`, `2021 m.` -> `... pirmaisiais metais`.
 //! Roman numerals count before a century word (`XX век`, `XIX. stoljeće`, `XX a.`). Any other number is left alone.
 
+use crate::cursor::Cursor;
+use crate::num::cardinal;
 use crate::{bg, hr, lt, mk, Lang};
 
 const BG_MONTHS: [&str; 12] =
@@ -34,43 +36,30 @@ pub(crate) fn latin(w: &str) -> String {
 }
 
 struct Text<'a> {
-    c: &'a [char],
+    c: Cursor<'a>,
 }
 
 impl Text<'_> {
-    fn at(&self, i: usize) -> char {
-        self.c.get(i).copied().unwrap_or(' ')
-    }
-
-    /// End of the run of letters from `i`.
-    fn letters(&self, i: usize) -> usize {
-        (i..self.c.len()).find(|&k| !self.c[k].is_alphabetic()).unwrap_or(self.c.len().max(i))
-    }
-
-    fn digits(&self, i: usize) -> usize {
-        (i..self.c.len()).find(|&k| !self.c[k].is_ascii_digit()).unwrap_or(self.c.len().max(i))
-    }
-
     /// The word after one space (or none) at `i`: its start, end and text.
     fn word(&self, i: usize) -> Option<(usize, usize, String)> {
-        let s = if matches!(self.at(i), ' ' | '\u{a0}') { i + 1 } else { i };
-        let e = self.letters(s);
-        (e > s).then(|| (s, e, self.c[s..e].iter().collect()))
+        let s = if matches!(self.c.at(i), ' ' | '\u{a0}') { i + 1 } else { i };
+        let e = self.c.letters(s);
+        (e > s).then(|| (s, e, self.c.text(s, e)))
     }
 
     /// A number of 1-4 digits after one space, with no letter or digit joined to it.
     fn number(&self, i: usize) -> Option<(usize, u128)> {
-        let s = if matches!(self.at(i), ' ' | '\u{a0}') { i + 1 } else { return None };
-        let e = self.digits(s);
-        if e == s || e - s > 4 || self.at(e).is_alphanumeric() {
+        let s = if matches!(self.c.at(i), ' ' | '\u{a0}') { i + 1 } else { return None };
+        let e = self.c.run(s);
+        if e == s || e - s > 4 || self.c.at(e).is_alphanumeric() {
             return None;
         }
-        Some((e, self.c[s..e].iter().collect::<String>().parse().ok()?))
+        Some((e, self.c.text(s, e).parse().ok()?))
     }
 
     /// Past the period of an abbreviation at `i`; the period stays (is returned) when it also ends the sentence.
     fn stop(&self, i: usize) -> (usize, &'static str) {
-        if self.at(i) != '.' {
+        if self.c.at(i) != '.' {
             return (i, "");
         }
         let next = self.c[i + 1..].iter().find(|c| !c.is_whitespace() && !matches!(c, '"' | '“' | '„' | '«' | '»' | ')'));
@@ -79,10 +68,7 @@ impl Text<'_> {
 }
 
 fn roman(w: &str) -> Option<u128> {
-    let v = |c| Some(match c { 'I' => 1, 'V' => 5, 'X' => 10, 'L' => 50, _ => return None });
-    let n: Vec<u128> = w.chars().map(v).collect::<Option<_>>()?;
-    let s = n.iter().enumerate().fold(0i64, |s, (i, &x)| if n.get(i + 1).is_some_and(|&y| y > x) { s - x as i64 } else { s + x as i64 });
-    (1..=40).contains(&s).then_some(s as u128)
+    crate::vi::roman(w).filter(|n| (1..=40).contains(n)).map(u128::from)
 }
 
 /// The spelled text and the position after what it replaces.
@@ -93,23 +79,23 @@ fn numeric_date(t: &Text, i: usize) -> Option<(u128, usize, u128, usize)> {
     let mut k = i;
     let mut v = [0u128; 3];
     for (j, max) in [2, 2, 4].into_iter().enumerate() {
-        let e = t.digits(k);
+        let e = t.c.run(k);
         if e == k || e - k > max || j == 2 && e - k != 4 {
             return None;
         }
-        v[j] = t.c[k..e].iter().collect::<String>().parse().ok()?;
+        v[j] = t.c.text(k, e).parse().ok()?;
         k = e;
         if j < 2 {
-            if t.at(k) != '.' {
+            if t.c.at(k) != '.' {
                 return None;
             }
             k += 1;
-            if t.at(k) == ' ' {
+            if t.c.at(k) == ' ' {
                 k += 1;
             }
         }
     }
-    let ok = (1..=31).contains(&v[0]) && (1..=12).contains(&v[1]) && !t.at(k).is_alphanumeric();
+    let ok = (1..=31).contains(&v[0]) && (1..=12).contains(&v[1]) && !t.c.at(k).is_alphanumeric();
     ok.then(|| (v[0], v[1] as usize - 1, v[2], k))
 }
 
@@ -138,9 +124,9 @@ fn bg_mk(t: &Text, i: usize, e: usize, n: u128, lang: Lang) -> Found {
         return Some((format!("{} {} {y}", ord(d, "и"), months[m]), k));
     }
     // 5-ти, 20-та, 7-мо, 3-те
-    if t.at(e) == '-' && n > 0 {
-        let e2 = t.letters(e + 1);
-        let suf: String = t.c[e + 1..e2].iter().collect();
+    if t.c.at(e) == '-' && n > 0 {
+        let e2 = t.c.letters(e + 1);
+        let suf: String = t.c.text(e + 1, e2);
         if suf == "те" {
             return Some((format!("{}те", cardinal(n, lang).join(" ")), e2));
         }
@@ -164,10 +150,6 @@ fn bg_mk(t: &Text, i: usize, e: usize, n: u128, lang: Lang) -> Found {
         }
     }
     if n > 0 { year(n, e, false) } else { None }
-}
-
-fn cardinal(n: u128, lang: Lang) -> Vec<String> {
-    crate::num::cardinal(n, lang)
 }
 
 /// The ending of an ordinal from the noun after it.
@@ -207,10 +189,10 @@ fn hbs(t: &Text, i: usize, e: usize, n: u128, lang: Lang) -> Found {
         return Some((format!("{} {mon} {y}", ord(d, "og")), k));
     }
     // 1950-ih, 1950ih, 5-ti, 12-og
-    let hyphen = usize::from(t.at(e) == '-');
-    let e2 = t.letters(e + hyphen);
+    let hyphen = usize::from(t.c.at(e) == '-');
+    let e2 = t.c.letters(e + hyphen);
     if n > 0 && e2 > e + hyphen {
-        let suf = latin(&t.c[e + hyphen..e2].iter().collect::<String>());
+        let suf = latin(&t.c.text(e + hyphen, e2));
         // 11-godišnji, 4-godišnjeg: one word with the linking o, jedanaestogodišnji, četverogodišnjeg (pravopis.hr 5.4.1)
         if hyphen == 1 && n < 200 && ["godišnj", "dnevn", "satn", "časovn", "minutn", "sekundn", "mjesečn", "mesečn", "metarsk", "postotn", "karatn"].iter().any(|s| suf.starts_with(s)) {
             let mut w = match lang {
@@ -235,20 +217,20 @@ fn hbs(t: &Text, i: usize, e: usize, n: u128, lang: Lang) -> Found {
         let known = matches!(end, "ih" | "im") || hyphen == 1 && (matches!(end, "og" | "oj" | "om") || end.len() < suf.len() && matches!(end, "i" | "a" | "o" | "e"));
         return known.then(|| (ord(n, end), e2));
     }
-    if t.at(e) != '.' || n == 0 {
+    if t.c.at(e) != '.' || n == 0 {
         // 2021 godine, without the period
         let (_, _, w) = t.word(e).filter(|_| e - i == 4)?;
         return matches!(latin(&w).as_str(), "godine" | "godini" | "godinu").then(|| (ord(n, hr_ending(&latin(&w))), e));
     }
     // `1945., rat je`: the period belongs to the year
-    if e - i == 4 && matches!(t.at(e + 1), ',' | ';' | ')') && (1000..2200).contains(&n) {
+    if e - i == 4 && matches!(t.c.at(e + 1), ',' | ';' | ')') && (1000..2200).contains(&n) {
         return Some((ord(n, "e"), e + 1));
     }
     let (s, e2, w) = t.word(e + 1).filter(|(s, _, _)| *s == e + 2)?;
     let lw = latin(&w);
     if n <= 31 && is_month(&lw) {
         // danas je prvi svibnja, but došao je prvog svibnja
-        let before = latin(&t.c[i.saturating_sub(14)..i].iter().collect::<String>());
+        let before = latin(&t.c.text(i.saturating_sub(14), i));
         let mut b = before.split(|c: char| !c.is_alphabetic()).filter(|w| !w.is_empty()).rev().skip_while(|w| matches!(*w, "je" | "bio" | "bit" | "će"));
         let named = b.next().is_some_and(|w| matches!(w, "danas" | "sutra" | "jučer" | "juče" | "prekosutra"));
         let head = format!("{} {w}", ord(n, if named { "i" } else { "og" }));
@@ -286,17 +268,17 @@ fn lithuanian(t: &Text, i: usize, e: usize, n: u128) -> Found {
         }
     };
     // 2021-05-05
-    if e - i == 4 && t.at(e) == '-' && t.digits(e + 1) == e + 3 && t.at(e + 3) == '-' && t.digits(e + 4) == e + 6 {
-        let num = |a: usize| t.c[a..a + 2].iter().collect::<String>().parse::<u128>().ok();
+    if e - i == 4 && t.c.at(e) == '-' && t.c.run(e + 1) == e + 3 && t.c.at(e + 3) == '-' && t.c.run(e + 4) == e + 6 {
+        let num = |a: usize| t.c.text(a, a + 2).parse::<u128>().ok();
         let (m, d) = (num(e + 1)?, num(e + 4)?);
         if (1..=12).contains(&m) && (1..=31).contains(&d) {
             return Some((format!("{} metų {} {} dieną", ord(n, "ųjų")?, LT_MONTHS[m as usize - 1], ord(d, "ą")?), e + 6));
         }
     }
     // 1-ąją, 21-asis, 3-ioji
-    if t.at(e) == '-' {
-        let e2 = t.letters(e + 1);
-        let end: String = t.c[e + 1..e2].iter().collect();
+    if t.c.at(e) == '-' {
+        let e2 = t.c.letters(e + 1);
+        let end: String = t.c.text(e + 1, e2);
         let end = if n % 10 == 3 { end.strip_prefix('i').unwrap_or(&end) } else { &end };
         let known = ["asis", "oji", "ojo", "osios", "ąją", "ojoje", "ajam", "ajai", "uoju", "ajame", "ieji", "uosius", "ąsias", "ųjų", "iesiems", "osioms", "aisiais", "osiomis", "uosiuose", "osiose", "ąjį"];
         return if known.contains(&end) { Some((ord(n, end)?, e2)) } else { None };
@@ -305,7 +287,7 @@ fn lithuanian(t: &Text, i: usize, e: usize, n: u128) -> Found {
     if e - i == 4 {
         let (end, noun, k, dot) = match w.as_str() {
             // `1000 m.` are metres
-            "m" if t.at(e2) == '.' && n > 1000 => {
+            "m" if t.c.at(e2) == '.' && n > 1000 => {
                 let (e3, dot) = t.stop(e2);
                 match t.word(e3).filter(|(_, _, w)| month(w)) {
                     Some(_) => ("ųjų", " metų", e3, ""),
@@ -320,11 +302,11 @@ fn lithuanian(t: &Text, i: usize, e: usize, n: u128) -> Found {
         return Some((format!("{}{noun}{dot}", ord(n, end)?), k));
     }
     // the number before `d.` belongs to a month before it
-    if matches!(w.as_str(), "d" | "dieną" | "dienos") && (1..=31).contains(&n) && i > 1 && t.at(i - 1) == ' ' {
-        let s = (0..i - 1).rev().find(|&k| !t.c[k].is_alphabetic()).map_or(0, |k| k + 1);
-        if month(&t.c[s..i - 1].iter().collect::<String>()) {
+    if matches!(w.as_str(), "d" | "dieną" | "dienos") && (1..=31).contains(&n) && i > 1 && t.c.at(i - 1) == ' ' {
+        let s = t.c.letters_start(i - 1);
+        if month(&t.c.text(s, i - 1)) {
             // šiandien yra gegužės pirma diena
-            let before: String = t.c[s.saturating_sub(6)..s].iter().collect();
+            let before: String = t.c.text(s.saturating_sub(6), s);
             if before.ends_with("yra ") || before.ends_with("buvo ") {
                 let (k, dot) = if w == "d" { t.stop(e2) } else { (e2, "") };
                 return Some((format!("{} diena{dot}", ord(n, "a")?), k));
@@ -337,7 +319,7 @@ fn lithuanian(t: &Text, i: usize, e: usize, n: u128) -> Found {
 
 fn century(t: &Text, w: &str, e: usize, lang: Lang) -> Found {
     let n = roman(w)?;
-    let k = if t.at(e) == '.' { e + 1 } else { e };
+    let k = if t.c.at(e) == '.' { e + 1 } else { e };
     let (s, e2, next) = t.word(k)?;
     if s == k {
         return None;
@@ -359,7 +341,7 @@ fn century(t: &Text, w: &str, e: usize, lang: Lang) -> Found {
             _ => return None,
         },
         Lang::Lt => match next.as_str() {
-            "a" if t.at(e2) == '.' => {
+            "a" if t.c.at(e2) == '.' => {
                 let (e3, dot) = t.stop(e2);
                 (format!("{} amžiaus{dot}", lt::ordinal(n, "o")?.join(" ")), e3)
             }
@@ -427,18 +409,18 @@ pub fn spell(text: &str, lang: Lang) -> Option<String> {
         return None;
     }
     let c: Vec<char> = text.chars().collect();
-    let t = Text { c: &c };
+    let t = Text { c: Cursor(&c) };
     let mut out = String::with_capacity(text.len() + 32);
     let (mut i, mut changed) = (0, false);
     while i < c.len() {
         let joined = i > 0 && (c[i - 1].is_alphanumeric() || matches!(c[i - 1], '.' | ',' | ':' | '/' | '-' | '–') && i > 1 && c[i - 2].is_ascii_digit());
         let (e, found) = if c[i].is_ascii_digit() {
-            let e = t.digits(i);
-            let n = (e - i <= 4 && !joined).then(|| c[i..e].iter().collect::<String>().parse().ok()).flatten();
+            let e = t.c.run(i);
+            let n = (e - i <= 4 && !joined).then(|| t.c.text(i, e).parse().ok()).flatten();
             (e, n.and_then(|n| f(&t, i, e, n)))
         } else if c[i].is_alphabetic() {
-            let e = t.letters(i);
-            (e, (!joined).then(|| century(&t, &c[i..e].iter().collect::<String>(), e, lang)).flatten())
+            let e = t.c.letters(i);
+            (e, (!joined).then(|| century(&t, &t.c.text(i, e), e, lang)).flatten())
         } else {
             (i + 1, None)
         };

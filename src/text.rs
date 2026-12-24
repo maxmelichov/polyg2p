@@ -189,7 +189,7 @@ pub fn entities(text: &str) -> std::borrow::Cow<'_, str> {
 /// before a mark), the digits of a whole number longer than `MAX_DIGITS` are written one by one, as they are read
 /// (after a decimal separator the first `MAX_DIGITS` stay with the number). Nothing is dropped.
 pub fn cap_tokens(text: &str) -> std::borrow::Cow<'_, str> {
-    let digit = |c: char| c.is_ascii_digit() || !c.is_ascii() && crate::native_digit(c).is_some();
+    use crate::cursor::digit;
     let word = |c: char| !digit(c) && (is_word_char_or_mark(c) || matches!(c, '\u{200C}' | '\u{200D}')) && !unspaced(c);
     let joiner = |c: char| matches!(c, '\'' | '’' | '-' | '‐' | '·');
     let sep = |c: char| matches!(c, '.' | ',' | '\u{202F}' | '\u{00A0}' | '\'');

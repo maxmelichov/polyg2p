@@ -1,6 +1,7 @@
 //! Ordinary messy text made plain before any language reads it: HTML tags, characters that only have another look (ﬁ, Ａ, 𝐁, ㎏, ②, ₂),
 //! apostrophes typed as other signs, brackets inside a word, a minus sign before an amount, line breaks.
 
+use crate::cursor::Cursor;
 use crate::Lang;
 use crate::text::is_script_mark;
 use std::borrow::Cow;
@@ -616,9 +617,7 @@ fn minus(text: &str, lang: Lang) -> Option<String> {
     let word = own.or_else(|| crate::text::minus_word(lang))?;
     let han = matches!(lang, Lang::Zh | Lang::ZhTw | Lang::Yue | Lang::Gan | Lang::Hsn | Lang::Cjy | Lang::Ja);
     let c: Vec<char> = text.chars().collect();
-    let at = |i: usize| c.get(i).copied().unwrap_or('\0');
-    let digit = |i: usize| at(i).is_ascii_digit() || !at(i).is_ascii() && crate::native_digit(at(i)).is_some();
-    let space = |i: usize| matches!(at(i), ' ' | '\u{a0}' | '\u{202f}');
+    let t = Cursor(&c);
     // nothing but a space, a bracket or a quote before it, and no number (`10 -5 %` is a range)
     let free = |i: usize| {
         i == 0 || {
@@ -629,17 +628,17 @@ fn minus(text: &str, lang: Lang) -> Option<String> {
     };
     // the end of `$`, `US$`, `R$`
     let amount = |i: usize| {
-        let l = (i..i + 2).take_while(|&k| at(k).is_ascii_uppercase()).count();
+        let l = (i..i + 2).take_while(|&k| t.at(k).is_ascii_uppercase()).count();
         let k = i + l;
         let known = l == 0 || matches!(c[i..k].iter().collect::<String>().as_str(), "US" | "R" | "C" | "CA" | "A" | "AU" | "NZ" | "HK" | "S");
-        (known && money(at(k)) && (l == 0 || at(k) == '$')).then_some(k + 1)
+        (known && money(t.at(k)) && (l == 0 || t.at(k) == '$')).then_some(k + 1)
     };
     let percent = |i: usize| {
         let mut k = i;
-        while digit(k) || matches!(at(k), '.' | ',') && digit(k + 1) {
+        while t.digit(k) || matches!(t.at(k), '.' | ',') && t.digit(k + 1) {
             k += 1;
         }
-        k > i && at(k + usize::from(space(k))) == '%'
+        k > i && t.at(k + usize::from(t.sp(k))) == '%'
     };
     let mut out = String::with_capacity(text.len() + 8);
     let (mut i, mut changed) = (0, false);
@@ -661,15 +660,15 @@ fn minus(text: &str, lang: Lang) -> Option<String> {
             i += 1;
             continue;
         }
-        if sign(c[i]) && (amount(i + 1).is_some() || digit(i + 1)) && free(i) {
-            let sum = amount(i + 1).is_some_and(|e| digit(e) || space(e) && digit(e + 1));
+        if sign(c[i]) && (amount(i + 1).is_some() || t.digit(i + 1)) && free(i) {
+            let sum = amount(i + 1).is_some_and(|e| t.digit(e) || t.sp(e) && t.digit(e + 1));
             // (the number passes of these read `-20%`)
-            if sum || own.is_none() && digit(i + 1) && percent(i + 1) {
+            if sum || own.is_none() && t.digit(i + 1) && percent(i + 1) {
                 put(&mut out);
                 i += 1;
                 continue;
             }
-        } else if let Some(e) = amount(i).filter(|&e| sign(at(e)) && digit(e + 1)) && free(i) {
+        } else if let Some(e) = amount(i).filter(|&e| sign(t.at(e)) && t.digit(e + 1)) && free(i) {
             put(&mut out);
             out.extend(&c[i..e]);
             i = e + 1;

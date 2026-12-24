@@ -107,3 +107,4 @@ a8a02c657faeb0084f18b85724dcfdc968e291e20aea9351d66dd924cb975131	tests/ordinary_
 a756d0bcd027389a9f425fd045073a193c0dce252466d17f913a74ea19ed87d7	tests/ordinary_lines.tsv	unit	2026-12-24	counts after code, access and extension
 0e4b5786e604a301a5ad22af4fff3ce42633284cecd5a1e98fa9f33a7a4f2881	tests/ordinary_lines.tsv	unit	2026-12-24	years after password, codes 100 and 200, rivers with their case
 3c26a6fe8f3568d77e0cd217153afcb4e3ab168d1878d714598a312cb3fc596e	tests/ordinary_lines.tsv	unit	2026-12-24	numbers with both separators
+c9970a1e3038879fd02cccba941f8a04ff9e5d723687bdbcdc19ef3ebb66daf7	tests/ordinary_lines.tsv	unit	2026-12-24	standard Roman numerals, a day at the end

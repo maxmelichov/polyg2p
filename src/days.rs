@@ -5,37 +5,17 @@
 //! Sources: the ordinals of Unicode CLDR (common/rbnf: de kk lb sv; Unicode License v3); Wiktionary, "Estonian ordinal numbers",
 //! "Uzbek ordinal numbers", "Armenian ordinal numbers"; Wikipedia, "Estonian grammar" (genitive in -nda).
 
+use crate::cursor::Cursor;
+use crate::norm::months;
 use crate::{num, Lang};
 
 struct T<'a> {
-    c: &'a [char],
+    c: Cursor<'a>,
 }
 
 impl T<'_> {
-    fn at(&self, i: usize) -> char {
-        self.c.get(i).copied().unwrap_or(' ')
-    }
-
-    fn digits(&self, i: usize) -> usize {
-        (i..self.c.len()).find(|&k| !self.c[k].is_ascii_digit()).unwrap_or(self.c.len().max(i))
-    }
-
-    fn s(&self, a: usize, b: usize) -> String {
-        self.c.get(a..b).map_or(String::new(), |c| c.iter().collect())
-    }
-
     fn n(&self, a: usize, b: usize) -> u128 {
-        self.s(a, b).parse().unwrap_or(0)
-    }
-
-    fn space(&self, i: usize) -> usize {
-        if matches!(self.at(i), ' ' | '\u{a0}' | '\u{202f}') { i + 1 } else { i }
-    }
-
-    /// The word that starts at `i`, with its end.
-    fn word(&self, i: usize) -> (String, usize) {
-        let e = (i..self.c.len()).find(|&k| !self.c[k].is_alphabetic()).unwrap_or(self.c.len());
-        (self.s(i, e), e)
+        self.c.text(a, b).parse().unwrap_or(0)
     }
 
     /// The words before `i` in the same sentence, the nearest first, in lower case; "," for a comma and the like.
@@ -48,7 +28,7 @@ impl T<'_> {
                 k -= 1;
             } else if c.is_alphanumeric() {
                 let a = (0..k).rev().find(|&j| !self.c[j].is_alphanumeric()).map_or(0, |j| j + 1);
-                v.push(self.s(a, k).to_lowercase());
+                v.push(self.c.text(a, k).to_lowercase());
                 k = a;
             } else if c == ',' {
                 v.push(",".into());
@@ -70,25 +50,25 @@ fn last(mut v: Vec<String>, f: impl Fn(&str) -> String) -> String {
 
 /// A date written in digits, `21.5.` or `21. 5. 2024`: day, month, the start of the year (or the end), the end.
 fn numeric(t: &T, i: usize) -> Option<(u32, usize, usize, usize)> {
-    let e = t.digits(i);
-    if e - i > 2 || t.at(e) != '.' {
+    let e = t.c.run(i);
+    if e - i > 2 || t.c.at(e) != '.' {
         return None;
     }
-    let m = t.space(e + 1);
-    let me = t.digits(m);
-    if me == m || me - m > 2 || t.at(me) != '.' {
+    let m = t.c.skip_one(e + 1);
+    let me = t.c.run(m);
+    if me == m || me - m > 2 || t.c.at(me) != '.' {
         return None;
     }
-    let y = t.space(me + 1);
-    let ye = t.digits(y);
+    let y = t.c.skip_one(me + 1);
+    let ye = t.c.run(y);
     let (d, mo) = (t.n(i, e) as u32, t.n(m, me) as usize);
     if !(1..=31).contains(&d) || !(1..=12).contains(&mo) {
         return None;
     }
-    let free = |k: usize| !(t.at(k).is_alphanumeric() || matches!(t.at(k), '.' | ',' | '/' | '-' | ':') && t.at(k + 1).is_ascii_digit());
+    let free = |k: usize| !(t.c.at(k).is_alphanumeric() || matches!(t.c.at(k), '.' | ',' | '/' | '-' | ':') && t.c.at(k + 1).is_ascii_digit());
     match ye - y {
         // (with spaces the period may end a sentence: 3. 5. Danach)
-        0 if m == e + 1 && !t.at(me + 1).is_alphanumeric() => Some((d, mo, me + 1, me + 1)),
+        0 if m == e + 1 && !t.c.at(me + 1).is_alphanumeric() => Some((d, mo, me + 1, me + 1)),
         4 if free(ye) => Some((d, mo, y, ye)),
         // 3.11.24
         2 if m == e + 1 && y == me + 1 && free(ye) => Some((d, mo, y, ye)),
@@ -96,13 +76,9 @@ fn numeric(t: &T, i: usize) -> Option<(u32, usize, usize, usize)> {
     }
 }
 
-const DE: [&str; 12] = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
 const ET: [&str; 12] = ["jaanuar", "veebruar", "märts", "aprill", "mai", "juuni", "juuli", "august", "september", "oktoober", "november", "detsember"];
 const LB: [&str; 12] = ["Januar", "Februar", "Mäerz", "Abrëll", "Mee", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
-const SV: [&str; 12] = ["januari", "februari", "mars", "april", "maj", "juni", "juli", "augusti", "september", "oktober", "november", "december"];
 const KK: [&str; 12] = ["қаңтар", "ақпан", "наурыз", "сәуір", "мамыр", "маусым", "шілде", "тамыз", "қыркүйек", "қазан", "қараша", "желтоқсан"];
-const RO: [&str; 12] = ["ianuarie", "februarie", "martie", "aprilie", "mai", "iunie", "iulie", "august", "septembrie", "octombrie", "noiembrie", "decembrie"];
-const EL: [&str; 12] = ["Ιανουαρίου", "Φεβρουαρίου", "Μαρτίου", "Απριλίου", "Μαΐου", "Ιουνίου", "Ιουλίου", "Αυγούστου", "Σεπτεμβρίου", "Οκτωβρίου", "Νοεμβρίου", "Δεκεμβρίου"];
 const KA: [&str; 12] = ["იანვარ", "თებერვალ", "მარტ", "აპრილ", "მაის", "ივნის", "ივლის", "აგვისტო", "სექტემბერ", "ოქტომბერ", "ნოემბერ", "დეკემბერ"];
 const CA: [&str; 12] = ["gener", "febrer", "març", "abril", "maig", "juny", "juliol", "agost", "setembre", "octubre", "novembre", "desembre"];
 
@@ -124,7 +100,7 @@ fn de_ending(t: &T, i: usize) -> &'static str {
 
 fn german(t: &T, i: usize, e: usize) -> Option<(String, usize)> {
     let n = t.n(i, e) as u32;
-    if t.at(e) != '.' || !(1..=31).contains(&n) {
+    if t.c.at(e) != '.' || !(1..=31).contains(&n) {
         return None;
     }
     let ord = |end: &str| format!("{}{}", crate::norm::de_ord_word(n, false), &end[1..]);
@@ -132,29 +108,29 @@ fn german(t: &T, i: usize, e: usize) -> Option<(String, usize)> {
         let end = de_ending(t, i);
         if y < ye {
             // (the number pass reads the day itself as -en)
-            return (end != "en" || t.at(e + 1) == ' ').then(|| (format!("{} {} ", ord(end), DE[m - 1]), y));
+            return (end != "en" || t.c.at(e + 1) == ' ').then(|| (format!("{} {} ", ord(end), months(Lang::De)[m - 1]), y));
         }
         // 12.3.; / der 3.5. ist: a period that ends no sentence shows a date; so does the article
-        let next = t.at(t.space(y));
-        let date = matches!(t.at(y), ',' | ';' | ':' | ')') || t.at(y) == ' ' && next.is_lowercase();
+        let next = t.c.at(t.c.skip_one(y));
+        let date = matches!(t.c.at(y), ',' | ';' | ':' | ')') || t.c.at(y) == ' ' && next.is_lowercase();
         let der = t.before(i, 1).first().is_some_and(|w| w == "der");
         // (after am, vom, zum … the number pass has it)
-        return (der || date && end == "er").then(|| (format!("{} {}{}", ord(end), DE[m - 1], if date || t.at(y).is_alphanumeric() { "" } else { "." }), y));
+        return (der || date && end == "er").then(|| (format!("{} {}{}", ord(end), months(Lang::De)[m - 1], if date || t.c.at(y).is_alphanumeric() { "" } else { "." }), y));
     }
-    let w = t.space(e + 1);
-    let (month, _) = t.word(w);
-    if w > e + 1 && DE.iter().any(|m| *m == month) || matches!(month.as_str(), "Jänner" | "Feber") {
+    let w = t.c.skip_one(e + 1);
+    let (month, _) = t.c.word(w);
+    if w > e + 1 && months(Lang::De).contains(&month.as_str()) || matches!(month.as_str(), "Jänner" | "Feber") {
         let end = de_ending(t, i);
         return (end != "en").then(|| (ord(end), e + 1));
     }
     // am 5. / vom 1. at the end of the sentence
-    let closing = t.at(e + 1) == ' ' && t.at(e + 2).is_uppercase() || e + 1 >= t.c.len();
+    let closing = t.c.at(e + 1) == ' ' && t.c.at(e + 2).is_uppercase() || e + 1 >= t.c.len();
     (closing && t.before(i, 1).first().is_some_and(|p| matches!(p.as_str(), "am" | "vom" | "zum")) && !is_noun_after(t, e + 2)).then(|| (format!("{}.", ord("en")), e + 1))
 }
 
 /// A German noun may follow the ordinal (am 5. Tag), a sentence opens with one of these words.
 fn is_noun_after(t: &T, i: usize) -> bool {
-    let (w, _) = t.word(i);
+    let (w, _) = t.c.word(i);
     !w.is_empty() && !matches!(w.as_str(), "Das" | "Die" | "Der" | "Es" | "Er" | "Sie" | "Wir" | "Ich" | "Dann" | "Und" | "Aber" | "Ihr" | "Du" | "Man" | "Wenn" | "Doch" | "Also" | "Danach" | "Bis" | "Am" | "Im" | "In")
 }
 
@@ -245,8 +221,8 @@ pub(crate) fn uzbek(n: u128) -> String {
 }
 
 fn armenian(t: &T, i: usize, e: usize, lang: Lang) -> Option<(String, usize)> {
-    let s = if matches!(t.at(e), '-' | '֊' | '‑') { e + 1 } else { e };
-    let (x, end) = t.word(s);
+    let s = if matches!(t.c.at(e), '-' | '֊' | '‑') { e + 1 } else { e };
+    let (x, end) = t.c.word(s);
     if x.is_empty() || !x.chars().all(|c| matches!(c, 'ա'..='և')) || s == e && !x.starts_with("րդ") {
         return None;
     }
@@ -300,29 +276,29 @@ const LB_START: &[&str] = &[
 fn one(t: &T, i: usize, e: usize, lang: Lang) -> Option<(String, usize)> {
     let n = t.n(i, e);
     let day = e - i <= 2 && (1..=31).contains(&n);
-    let w = t.space(e);
+    let w = t.c.skip_one(e);
     match lang {
         Lang::De => german(t, i, e),
         Lang::Sv if day => {
-            let (m, _) = t.word(w);
-            let end = t.at(e) == ' ' && matches!(t.at(e + 1), '–' | '-') || !matches!(t.at(e), ' ' | '-' | '–' | '/' | ':' | ',') && !t.at(e).is_alphanumeric() && !t.at(e + 1).is_ascii_digit();
-            let named = w > e && SV.contains(&m.to_lowercase().as_str());
+            let (m, _) = t.c.word(w);
+            let end = e == t.c.len() || (t.c.at(e) == ' ' && matches!(t.c.at(e + 1), '–' | '-') || !matches!(t.c.at(e), ' ' | '-' | '–' | '/' | ':' | ',') && !t.c.at(e).is_alphanumeric() && !t.c.dig(e + 1));
+            let named = w > e && months(lang).contains(&m.to_lowercase().as_str());
             (named || end && t.before(i, 1).first().is_some_and(|p| p == "den")).then(|| swedish(n as u32)).flatten().map(|o| (o, e))
         }
-        Lang::Et if day && t.at(e) == '.' => {
+        Lang::Et if day && t.c.at(e) == '.' => {
             if let Some((d, m, y, ye)) = numeric(t, i).filter(|x| x.2 < x.3) {
-                return Some((format!("{} {} {}", estonian(d, None)?, ET[m - 1], t.s(y, ye)), ye));
+                return Some((format!("{} {} {}", estonian(d, None)?, ET[m - 1], t.c.text(y, ye)), ye));
             }
-            let (m, _) = t.word(t.space(e + 1));
+            let (m, _) = t.c.word(t.c.skip_one(e + 1));
             Some((estonian(n as u32, estonian_case(&m)?)?, e + 1))
         }
-        Lang::Lb if day && t.at(e) == '.' => {
+        Lang::Lb if day && t.c.at(e) == '.' => {
             if let Some((d, m, y, ye)) = numeric(t, i).filter(|x| x.2 < x.3) {
-                return Some((format!("{} {} {}", luxembourgish(d, LB[m - 1])?, LB[m - 1], t.s(y, ye)), ye));
+                return Some((format!("{} {} {}", luxembourgish(d, LB[m - 1])?, LB[m - 1], t.c.text(y, ye)), ye));
             }
-            let (m, _) = t.word(t.space(e + 1));
+            let (m, _) = t.c.word(t.c.skip_one(e + 1));
             // am 21. Joerhonnert, um 1. Stack: after an article in the dative the ordinal stands before a noun
-            let article = t.at(e + 1) == ' ' && t.before(i, 1).first().is_some_and(|p| matches!(p.as_str(), "am" | "dem" | "vum" | "um" | "zum" | "beim"));
+            let article = t.c.at(e + 1) == ' ' && t.before(i, 1).first().is_some_and(|p| matches!(p.as_str(), "am" | "dem" | "vum" | "um" | "zum" | "beim"));
             // but `um 3. Hie war frou`: a new sentence begins, the full stop stays; um before a number is mostly a clock time
             let noun = m.chars().count() > 2 && m.starts_with(char::is_uppercase) && !LB_START.contains(&m.as_str());
             let noun = noun && (!t.before(i, 1).first().is_some_and(|p| p == "um") || matches!(m.as_str(), "Stack" | "Dag" | "Joresdag" | "Gebuertsdag" | "Kilometer"));
@@ -332,41 +308,41 @@ fn one(t: &T, i: usize, e: usize, lang: Lang) -> Option<(String, usize)> {
             if let Some((d, m, y, ye)) = numeric(t, i).filter(|x| x.2 + 4 == x.3) {
                 return Some((format!("{} {} {}", kazakh(d as u128)?, KK[m - 1], kazakh(t.n(y, ye))?), ye));
             }
-            let s = if t.at(e) == '-' { e + 1 } else { w };
-            let (x, _) = t.word(s);
+            let s = if t.c.at(e) == '-' { e + 1 } else { w };
+            let (x, _) = t.c.word(s);
             let x = x.to_lowercase();
             let month = day && s > e && KK.iter().any(|m| x.starts_with(m));
             // 1991 жылы, 1991-жылы; 1000 жыл is a thousand years
             let year = s > e && e - i == 4 && (1000..=2100).contains(&n) && x.starts_with("жыл") && x != "жыл";
             // 5-сынып; the short tails are endings (5-тен, 2-ші)
-            let class = t.at(e) == '-' && x.chars().count() >= 4 && !x.starts_with("інші") && !x.starts_with("ыншы");
+            let class = t.c.at(e) == '-' && x.chars().count() >= 4 && !x.starts_with("інші") && !x.starts_with("ыншы");
             (month || year || class).then(|| kazakh(n)).flatten().map(|o| (o + " ", s))
         }
-        Lang::Uz if t.at(e) == '-' => {
-            let (x, _) = t.word(e + 1);
+        Lang::Uz if t.c.at(e) == '-' => {
+            let (x, _) = t.c.word(e + 1);
             let x = x.to_lowercase();
             let ending = matches!(x.as_str(), "dan" | "ning" | "tasi" | "dagi" | "gacha" | "lar" | "lari" | "inchi" | "nchi" | "lik");
             (x.chars().count() >= 3 && !ending).then(|| (uzbek(n) + " ", e + 1))
         }
         Lang::Hy | Lang::Hyw => armenian(t, i, e, lang),
-        Lang::Eo if t.at(e) == '-' => {
-            let (x, end) = t.word(e + 1);
+        Lang::Eo if t.c.at(e) == '-' => {
+            let (x, end) = t.c.word(e + 1);
             matches!(x.as_str(), "a" | "aj" | "an" | "ajn" | "e" | "o" | "oj" | "on" | "ojn").then(|| (last(num::cardinal(n, lang), |w| format!("{w}{x}")), end))
         }
         // only the first of the month is an ordinal
         _ if n == 1 && e == i + 1 && w > e => {
-            let (m, me) = t.word(w);
+            let (m, me) = t.c.word(w);
             let m = m.to_lowercase();
             let named = |v: &[&str]| v.iter().any(|x| x.to_lowercase() == m);
-            let of = |ms: &[&str]| m == "de" && ms.contains(&t.word(t.space(me)).0.to_lowercase().as_str());
+            let of = |ms: &[&str]| m == "de" && ms.contains(&t.c.word(t.c.skip_one(me)).0.to_lowercase().as_str());
             let word = match lang {
                 Lang::Fr if month(Lang::Fr, &m) => "premier",
                 Lang::It if month(Lang::It, &m) => "primo",
-                Lang::Es | Lang::EsLa | Lang::EsIn(_) if m == "de" && month(Lang::Es, &t.word(t.space(me)).0) => "primero",
-                Lang::Pt | Lang::PtPt if m == "de" && month(Lang::Pt, &t.word(t.space(me)).0) => "primeiro",
+                Lang::Es | Lang::EsLa | Lang::EsIn(_) if m == "de" && month(Lang::Es, &t.c.word(t.c.skip_one(me)).0) => "primero",
+                Lang::Pt | Lang::PtPt if m == "de" && month(Lang::Pt, &t.c.word(t.c.skip_one(me)).0) => "primeiro",
                 Lang::Ca if of(&CA) => "u",
-                Lang::Ro if named(&RO) => "întâi",
-                Lang::El if named(&EL) => "πρώτη",
+                Lang::Ro if named(months(lang)) => "întâi",
+                Lang::El if named(months(lang)) => "πρώτη",
                 Lang::Ka if KA.iter().any(|x| m.starts_with(x)) => {
                     if m.ends_with('ს') && !m.ends_with("ის") || m == "მაისს" || m.ends_with("ამდე") { "პირველ" } else { "პირველი" }
                 }
@@ -491,11 +467,11 @@ fn digit_dates(text: &str, lang: Lang) -> Option<String> {
     }
     let (pat, months) = pattern(lang)?;
     let c: Vec<char> = text.chars().collect();
-    let t = T { c: &c };
+    let t = T { c: Cursor(&c) };
     let mut out = String::with_capacity(text.len() + 32);
     let (mut i, mut changed) = (0, false);
     while i < c.len() {
-        let e = t.digits(i);
+        let e = t.c.run(i);
         if e == i {
             out.push(c[i]);
             i += 1;
@@ -506,10 +482,10 @@ fn digit_dates(text: &str, lang: Lang) -> Option<String> {
             || matches!(lang, Lang::Zu | Lang::Xh) && i > 1 && c[i - 1] == '-' && c[i - 2].is_ascii_lowercase();
         let found = (|| {
             let s = c.get(e).copied().filter(|&s| free && sep(s))?;
-            let e2 = t.digits(e + 1);
-            let e3 = if t.at(e2) == s { t.digits(e2 + 1) } else { return None };
-            let tail = t.at(e3);
-            if tail.is_ascii_alphanumeric() || (sep(tail) || matches!(tail, ',' | ':')) && t.at(e3 + 1).is_ascii_digit() {
+            let e2 = t.c.run(e + 1);
+            let e3 = if t.c.at(e2) == s { t.c.run(e2 + 1) } else { return None };
+            let tail = t.c.at(e3);
+            if tail.is_ascii_alphanumeric() || (sep(tail) || matches!(tail, ',' | ':')) && t.c.at(e3 + 1).is_ascii_digit() {
                 return None;
             }
             let (l, n) = ([e - i, e2 - e - 1, e3 - e2 - 1], [t.n(i, e), t.n(e + 1, e2), t.n(e2 + 1, e3)]);
@@ -561,10 +537,10 @@ fn digit_dates(text: &str, lang: Lang) -> Option<String> {
             None => {
                 // the whole group, so that nothing starts inside it
                 let mut k = e;
-                while sep(t.at(k)) && t.at(k + 1).is_ascii_digit() {
-                    k = t.digits(k + 1);
+                while sep(t.c.at(k)) && t.c.at(k + 1).is_ascii_digit() {
+                    k = t.c.run(k + 1);
                 }
-                out.push_str(&t.s(i, k));
+                out.push_str(&t.c.text(i, k));
                 i = k;
             }
         }
@@ -584,11 +560,11 @@ fn full_years(text: &str, lang: Lang) -> Option<String> {
         return None;
     }
     let c: Vec<char> = text.chars().collect();
-    let t = T { c: &c };
+    let t = T { c: Cursor(&c) };
     let mut out = String::with_capacity(text.len() + 8);
     let mut i = 0;
     while i < c.len() {
-        let e = t.digits(i);
+        let e = t.c.run(i);
         if e == i {
             out.push(c[i]);
             i += 1;
@@ -596,15 +572,15 @@ fn full_years(text: &str, lang: Lang) -> Option<String> {
         }
         let free = i == 0 || !(c[i - 1].is_alphanumeric() || matches!(c[i - 1], '.' | ',' | '/' | '-' | ':'));
         // (10.10.10 Uhr is a time)
-        match numeric(&t, i).filter(|d| free && d.3 == d.2 + 2 && !(lang == Lang::De && t.word(t.space(d.3)).0 == "Uhr")) {
+        match numeric(&t, i).filter(|d| free && d.3 == d.2 + 2 && !(lang == Lang::De && t.c.word(t.c.skip_one(d.3)).0 == "Uhr")) {
             Some((_, _, y, ye)) => {
-                out.push_str(&t.s(i, y));
+                out.push_str(&t.c.text(i, y));
                 out.push_str(if t.n(y, ye) < 50 { "20" } else { "19" });
-                out.push_str(&t.s(y, ye));
+                out.push_str(&t.c.text(y, ye));
                 i = ye;
             }
             None => {
-                out.push_str(&t.s(i, e));
+                out.push_str(&t.c.text(i, e));
                 i = e;
             }
         }
@@ -621,7 +597,7 @@ fn spell(text: &str, lang: Lang) -> Option<String> {
         return None;
     }
     let c: Vec<char> = text.chars().collect();
-    let t = T { c: &c };
+    let t = T { c: Cursor(&c) };
     let mut out = String::with_capacity(text.len() + 32);
     let (mut i, mut changed) = (0, false);
     while i < c.len() {
@@ -630,7 +606,7 @@ fn spell(text: &str, lang: Lang) -> Option<String> {
             i += 1;
             continue;
         }
-        let e = t.digits(i);
+        let e = t.c.run(i);
         let joined = i > 0 && (c[i - 1].is_alphanumeric() || matches!(c[i - 1], '.' | ',' | ':' | '/' | '-' | '–' | '+' | '_' | '#') && i > 1 && !c[i - 2].is_whitespace());
         // (2 000 1 mai)
         let spaced = i > 1 && c[i - 1] == ' ' && c[i - 2].is_ascii_digit();

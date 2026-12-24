@@ -22,6 +22,7 @@ mod dense;
 mod kernel;
 pub mod tagger;
 pub mod polyphone;
+mod cursor;
 mod per;
 mod money_once;
 mod prices;
@@ -3199,9 +3200,8 @@ fn ordinal_tokens(lang: Lang, n: &str, toks: &[Tok], ti: usize, out: &mut Vec<St
                 return false;
             }
             let r = if lang == Lang::Cs {
-                const GEN: [&str; 12] = ["ledna", "února", "března", "dubna", "května", "června", "července", "srpna", "září", "října", "listopadu", "prosince"];
                 // no gender / locative guess from the noun or the word before it: the masculine ordinal, genitive only before a month name
-                cs::ordinal(v, GEN.contains(&w))
+                cs::ordinal(v, norm::months(lang).contains(&w))
             } else {
                 hu::ordinal(v)
             };

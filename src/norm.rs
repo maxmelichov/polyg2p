@@ -441,26 +441,23 @@ pub fn is_title(lang: Lang, key: &str) -> bool {
     }
 }
 
+/// The months in the languages whose dates are read by an engine of their own.
+const MONTHS: &[(Lang, [&str; 12])] = &[
+    (Lang::En, ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"]),
+    (Lang::De, ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"]),
+    (Lang::Es, ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]),
+    (Lang::It, ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"]),
+    (Lang::Pt, ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"]),
+    (Lang::Fr, ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]),
+];
+
 pub fn month_name(lang: Lang, m: u32) -> Option<&'static str> {
-    const EN: [&str; 12] = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
-    const DE: [&str; 12] = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
-    const ES: [&str; 12] = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
-    const IT: [&str; 12] = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
-    const PT: [&str; 12] = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
-    const FR: [&str; 12] = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
-    if !(1..=12).contains(&m) {
-        return None;
-    }
-    let t = match lang {
-        Lang::En => &EN,
-        Lang::De => &DE,
-        Lang::Es => &ES,
-        Lang::It => &IT,
-        Lang::Pt => &PT,
-        Lang::Fr => &FR,
-        _ => return None,
-    };
-    Some(t[m as usize - 1])
+    MONTHS.iter().find(|x| x.0 == lang)?.1.get((m as usize).checked_sub(1)?).copied()
+}
+
+/// The months as a date names them; none for a language without a row.
+pub(crate) fn months(lang: Lang) -> &'static [&'static str] {
+    MONTHS.iter().chain(MON_NOM).find(|x| x.0 == lang).map_or(&[], |x| &x.1)
 }
 
 /// Is `w` a month name of `lang` (lower case)?
@@ -729,7 +726,6 @@ pub(crate) fn month_in_dates(lang: Lang, w: &str) -> bool {
 
 fn is_month_any(w: &str) -> bool {
     MON_NOM.iter().any(|(_, t)| t.iter().any(|m| m.to_lowercase() == w))
-        || ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"].contains(&w)
 }
 
 /// Abbreviations that are also ordinary words: expanded only before a number (`рис. 5`, `old. 12`).
@@ -1729,7 +1725,7 @@ pub(crate) fn ord_small(lang: Lang, n: u32, fem: bool, apocope: bool) -> Option<
         Lang::It => &["primo", "secondo", "terzo", "quarto", "quinto", "sesto", "settimo", "ottavo", "nono", "decimo"],
         Lang::Pt => &["primeiro", "segundo", "terceiro", "quarto", "quinto", "sexto", "sétimo", "oitavo", "nono", "décimo"],
         Lang::Da => &["første", "anden", "tredje", "fjerde", "femte", "sjette", "syvende", "ottende", "niende", "tiende", "ellevte", "tolvte", "trettende", "fjortende", "femtende", "sekstende", "syttende", "attende", "nittende", "tyvende"],
-        Lang::Sv => &["första", "andra", "tredje", "fjärde", "femte", "sjätte", "sjunde", "åttonde", "nionde", "tionde", "elfte", "tolfte", "trettonde", "fjortonde", "femtonde", "sextonde", "sjuttonde", "artonde", "nittonde", "tjugonde"],
+        Lang::Sv => return crate::days::swedish(n).filter(|_| n <= 20),
         _ => return None,
     };
     let w = *t.get((n as usize).checked_sub(1)?)?;
@@ -1759,12 +1755,11 @@ pub fn da_ordinal(n: u32) -> Option<String> {
 
 pub(crate) fn tr_ordinal(n: u32) -> Option<String> {
     let units = ["", "birinci", "ikinci", "üçüncü", "dördüncü", "beşinci", "altıncı", "yedinci", "sekizinci", "dokuzuncu"];
-    let tens_c = ["", "on", "yirmi", "otuz", "kırk", "elli", "altmış", "yetmiş", "seksen", "doksan"];
     let tens_o = ["", "onuncu", "yirminci", "otuzuncu", "kırkıncı", "ellinci", "altmışıncı", "yetmişinci", "sekseninci", "doksanıncı"];
     match n {
         1..=9 => Some(units[n as usize].into()),
         10..=99 if n % 10 == 0 => Some(tens_o[(n / 10) as usize].into()),
-        10..=99 => Some(format!("{} {}", tens_c[(n / 10) as usize], units[(n % 10) as usize])),
+        10..=99 => Some(format!("{} {}", crate::tr::TENS[(n / 10) as usize], units[(n % 10) as usize])),
         100 => Some("yüzüncü".into()),
         _ => None,
     }
@@ -2577,7 +2572,7 @@ fn numeric_pass(text: &str, lang: Lang) -> Option<String> {
                     let t = match base {
                         Lang::De => Some(format!("{d}.{m}.{d1}")),
                         Lang::Es | Lang::It | Lang::Pt | Lang::Fr => Some(format!("{d}/{m}/{d1}")),
-                        Lang::En => Some(format!("{} {d}, {d1}", ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][m as usize - 1])),
+                        Lang::En => Some(format!("{} {d}, {d1}", crate::en_text::MONTHS[m as usize - 1])),
                         _ => date_text(base, d, m, &d1),
                     };
                     if let Some(t) = t {

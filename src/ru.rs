@@ -1028,8 +1028,6 @@ const GOD_CASE: &[(&str, &str)] = &[
     ("год", "nom"), ("года", "gen"), ("году", "prep"), ("годом", "ins"),
     ("годов", "gen"), ("годах", "prep"), ("годам", "dat"), ("годами", "ins"),
 ];
-const MONTHS_GEN: &[&str] =
-    &["августа", "апреля", "декабря", "июля", "июня", "марта", "мая", "ноября", "октября", "сентября", "февраля", "января"];
 const SIGNS: &[(char, &str)] = &[
     ('$', "долларов"), ('€', "евро"), ('₽', "рублей"), ('£', "фунтов"), ('₪', "шекелей"),
     ('№', "номер"), ('&', "и"), ('+', "плюс"), ('=', "равно"), ('°', "градусов"),
@@ -1200,7 +1198,7 @@ fn number_repl(num: Num, frac: Option<Num>, frac_len: usize, nxt_w: &str) -> Str
     {
         return ordinal(number_to_words(&num, false), case);
     }
-    if MONTHS_GEN.contains(&nxt_w) && num.in_range(1, 31) {
+    if crate::norm::months(crate::Lang::Ru).contains(&nxt_w) && num.in_range(1, 31) {
         return ordinal(number_to_words(&num, false), "neut");
     }
     // no gender guess from the ending of the next word: the masculine / default form

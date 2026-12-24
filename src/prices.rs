@@ -2,6 +2,7 @@
 //! trois euros cinquante, tre euro e cinquanta, drie euro vijftig; `1 249,90 kr` tusen to hundre og førtini kroner og nitti øre;
 //! `12,99 zł` dwanaście złotych dziewięćdziesiąt dziewięć groszy. The pass moves the sign and leaves the numbers to their readers.
 
+use crate::cursor::Cursor;
 use crate::Lang;
 
 /// How a language joins the hundredths: the word between, and the hundredth of the euro and dollar and of its own money (empty: not said).
@@ -44,32 +45,27 @@ pub fn pass(text: &str, lang: Lang) -> Option<String> {
     }
     let say = say(lang)?;
     let c: Vec<char> = text.chars().collect();
-    let at = |i: usize| c.get(i).copied().unwrap_or('\n');
-    let dig = |i: usize| at(i).is_ascii_digit();
-    let sp = |i: usize| matches!(at(i), ' ' | '\u{a0}' | '\u{202f}');
+    let t = Cursor(&c);
     // the sign that starts at `i`, and its end
     let sign = |i: usize| -> Option<(String, usize)> {
-        if matches!(at(i), '€' | '$') {
-            return Some((at(i).to_string(), i + 1));
+        if matches!(t.at(i), '€' | '$') {
+            return Some((t.at(i).to_string(), i + 1));
         }
-        say.own.iter().find(|s| s.chars().enumerate().all(|(k, x)| at(i + k) == x)).map(|s| (s.to_string(), i + s.chars().count())).filter(|(_, e)| !at(*e).is_alphabetic())
+        say.own.iter().find_map(|s| Some((s.to_string(), t.starts(i, s)?))).filter(|(_, e)| !t.at(*e).is_alphabetic())
     };
     let mut out = String::with_capacity(text.len() + 16);
     let (mut i, mut done) = (0, 0);
     while i < c.len() {
-        if !dig(i) || i > 0 && (c[i - 1].is_ascii_digit() || matches!(c[i - 1], '.' | ',' | ':' | '/')) {
+        if !t.dig(i) || i > 0 && (c[i - 1].is_ascii_digit() || matches!(c[i - 1], '.' | ',' | ':' | '/')) {
             i += 1;
             continue;
         }
         // 1 249,90; 1.249,90; 1249,90
-        let mut e = i;
-        while dig(e) {
-            e += 1;
-        }
-        while e - i <= 11 && (sp(e) || at(e) == '.') && (1..4).all(|k| dig(e + k)) && !dig(e + 4) {
+        let mut e = t.run(i);
+        while e - i <= 11 && (t.sp(e) || t.at(e) == '.') && (1..4).all(|k| t.dig(e + k)) && !t.dig(e + 4) {
             e += 4;
         }
-        let cents = at(e) == ',' && dig(e + 1) && dig(e + 2) && !dig(e + 3) && !(matches!(at(e + 3), '.' | ',') && dig(e + 4));
+        let cents = t.at(e) == ',' && t.dig(e + 1) && t.dig(e + 2) && !t.dig(e + 3) && !(matches!(t.at(e + 3), '.' | ',') && t.dig(e + 4));
         let next = e.max(i + 1);
         if !cents {
             i = next;
@@ -77,16 +73,16 @@ pub fn pass(text: &str, lang: Lang) -> Option<String> {
         }
         let end = e + 3;
         // the sign before the amount, else after it
-        let p = i - usize::from(i > 0 && sp(i - 1));
+        let p = i - usize::from(i > 0 && t.sp(i - 1));
         let before = say.own.iter().copied().chain(["€", "$"]).find(|s| {
             let n = s.chars().count();
             p >= n && s.chars().enumerate().all(|(k, x)| c[p - n + k] == x) && !(p > n && c[p - n - 1].is_alphanumeric())
         });
-        let word: String = c[(end + usize::from(sp(end))).min(c.len())..].iter().take_while(|x| x.is_alphabetic()).collect::<String>().to_lowercase();
+        let word = t.word(t.skip_one(end)).0.to_lowercase();
         let scale = ["mi", "mld", "mrd", "bil", "tys", "tus", "dui", "duis", "tausend"].iter().any(|s| word.starts_with(s));
         let (from, unit, to) = match before {
-            Some(s) if p - s.chars().count() >= done && !scale && !matches!(at(end), '-' | '–') => (p - s.chars().count(), s.to_string(), end),
-            _ => match sign(end + usize::from(sp(end))) {
+            Some(s) if p - s.chars().count() >= done && !scale && !matches!(t.at(end), '-' | '–') => (p - s.chars().count(), s.to_string(), end),
+            _ => match sign(t.skip_one(end)) {
                 Some((s, to)) => (i, s, to),
                 None => {
                     i = end;
@@ -95,8 +91,8 @@ pub fn pass(text: &str, lang: Lang) -> Option<String> {
             },
         };
         // 3,50–4,50 €: a range has its sign once; 3,50 €/kg
-        let range = from > 0 && matches!(c[from - 1], '-' | '–') && from > 1 && !sp(from - 2) || from > 2 && matches!(c[from - 2], '–' | '-') && c[from - 3].is_ascii_digit();
-        if range || at(to).is_alphanumeric() || matches!(at(to), '/' | '-' | '–') {
+        let range = from > 0 && matches!(c[from - 1], '-' | '–') && from > 1 && !t.sp(from - 2) || from > 2 && matches!(c[from - 2], '–' | '-') && c[from - 3].is_ascii_digit();
+        if range || t.at(to).is_alphanumeric() || matches!(t.at(to), '/' | '-' | '–') {
             i = end;
             continue;
         }
@@ -105,7 +101,7 @@ pub fn pass(text: &str, lang: Lang) -> Option<String> {
         let small = form(if matches!(unit.as_str(), "€" | "$") { say.cent } else { say.small }, m);
         // the reader of the sign knows `kr` with its period in Danish
         let unit = if lang.base() == Lang::Da && unit.starts_with("kr") { if whole == "1" { "krone" } else { "kroner" } } else { unit.trim_end_matches('.') };
-        let stop = if at(to - 1) == '.' && !c[to..].iter().any(|x| !x.is_whitespace()) { "." } else { "" };
+        let stop = if t.at(to - 1) == '.' && !c[to..].iter().any(|x| !x.is_whitespace()) { "." } else { "" };
         out.extend(&c[done..from]);
         let amount = if unit == "R" { format!("R{whole}") } else { format!("{whole} {unit}") };
         out.push_str(&match (whole.as_str(), m) {
@@ -177,8 +173,8 @@ pub fn endings(text: &str, lang: Lang) -> Option<String> {
         return None;
     }
     let c: Vec<char> = text.chars().collect();
-    let at = |i: usize| c.get(i).copied().unwrap_or('\n');
-    let joint = |i: usize| if lang == Lang::Fi { at(i) == ':' } else { matches!(at(i), '-' | '‑' | '֊') };
+    let t = Cursor(&c);
+    let joint = |i: usize| if lang == Lang::Fi { t.at(i) == ':' } else { matches!(t.at(i), '-' | '‑' | '֊') };
     // the ending at `i`: a run of letters
     let ending = |i: usize| -> Option<(String, usize)> {
         let e = (i..c.len()).find(|&k| !c[k].is_alphabetic()).unwrap_or(c.len());
@@ -196,9 +192,9 @@ pub fn endings(text: &str, lang: Lang) -> Option<String> {
                 return Some((format!("{}{}", if b == i { " " } else { "" }, inflected(lang, w, &x)?), e));
             }
             // before it: $25-ად
-            let s = i + 1 + usize::from(at(i + 1) == ' ');
-            let e = (s..c.len()).find(|&k| !(c[k].is_ascii_digit() || matches!(c[k], '.' | ',' | ' ' | '\u{a0}') && at(k + 1).is_ascii_digit())).unwrap_or(c.len());
-            if c[i] == '%' || e == s || !at(s).is_ascii_digit() || !joint(e) {
+            let s = i + 1 + usize::from(t.at(i + 1) == ' ');
+            let e = (s..c.len()).find(|&k| !(c[k].is_ascii_digit() || matches!(c[k], '.' | ',' | ' ' | '\u{a0}') && t.at(k + 1).is_ascii_digit())).unwrap_or(c.len());
+            if c[i] == '%' || e == s || !t.at(s).is_ascii_digit() || !joint(e) {
                 return None;
             }
             let (x, z) = ending(e + 1)?;
