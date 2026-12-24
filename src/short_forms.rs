@@ -10,6 +10,7 @@
 //! those pages do not have: fr imp. ét., es pl. gta. urb. Ilmo. ud. Pº, it gen. col. P.za, nl gen. -str. -pl., sv S:t tr., da Sct. tv. th., hr cca d.o.o.,
 //! uk св. пл. просп., ro șos. B-dul, tr Sk. Bulv. and the like.
 
+use crate::cursor::Cursor;
 use crate::Lang;
 
 /// The languages whose tables are read word by word (lib.rs); of the text pass they take only the rules of this file.
@@ -67,11 +68,7 @@ impl Place<'_> {
         while k > 0 && self.c[k - 1] == ' ' {
             k -= 1;
         }
-        let e = k;
-        while k > 0 && self.c[k - 1].is_alphabetic() {
-            k -= 1;
-        }
-        self.c[k..e].iter().flat_map(|c| c.to_lowercase()).collect()
+        self.c[Cursor(self.c).letters_start(k)..k].iter().flat_map(|c| c.to_lowercase()).collect()
     }
     /// The last sign before that is no space.
     fn before(&self) -> Option<char> {
@@ -545,7 +542,7 @@ pub(crate) fn read(lang: Lang, key: &str, c: &[char], i: usize, after: usize) ->
         // a Kossuth Lajos u. mellett
         (Lang::Hu, "u") if !upper && !name && {
             let k = c[..i].iter().rposition(|c| *c != ' ').unwrap_or(0);
-            let s = c[..=k].iter().rposition(|c| !c.is_alphabetic()).map_or(0, |s| s + 1);
+            let s = Cursor(c).letters_start(k + 1);
             c.get(s).is_some_and(|c| c.is_uppercase()) && k > s
         } => some("utca"),
         // 25. o.; 3. o. is also a class of a school

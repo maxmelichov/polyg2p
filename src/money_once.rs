@@ -11,6 +11,7 @@
 //!
 //! The codes are those of ISO 4217; the names of the other signs are the ones each language reads them with (num.rs).
 
+use crate::cursor::Cursor;
 use crate::{counted, es_text, num, Lang};
 use std::borrow::Cow;
 use std::collections::HashMap;
@@ -164,35 +165,28 @@ fn named(w: &str, name: char, lang: Lang) -> bool {
 }
 
 struct Text<'a> {
-    c: &'a [char],
+    c: Cursor<'a>,
     lang: Lang,
 }
 
 impl Text<'_> {
-    fn at(&self, i: usize) -> char {
-        self.c.get(i).copied().unwrap_or('\n')
-    }
-    fn skip(&self, i: usize) -> usize {
-        i + usize::from(matches!(self.at(i), ' ' | '\u{a0}' | '\u{202f}'))
-    }
     fn sign(&self, i: usize) -> Option<(&'static str, &'static [&'static str], char, usize)> {
-        let whole = |s: &str, e: usize| !s.ends_with(char::is_alphabetic) || !self.at(e).is_alphanumeric() || self.at(e) >= '\u{0E00}';
-        let hit = |s: &str| s.chars().enumerate().all(|(k, x)| self.at(i + k) == x) && whole(s, i + s.chars().count());
-        SIGNS.iter().find(|x| hit(x.0)).map(|&(s, codes, name)| (s, codes, name, i + s.chars().count()))
+        let whole = |s: &str, e: usize| !s.ends_with(char::is_alphabetic) || !self.c.at(e).is_alphanumeric() || self.c.at(e) >= '\u{0E00}';
+        SIGNS.iter().find_map(|&(s, codes, name)| Some((s, codes, name, self.c.starts(i, s).filter(|&e| whole(s, e))?)))
     }
     /// The word at `i`. A word in Latin letters ends before letters of Thai, Chinese, Japanese or Korean (USDです, USD입니다).
     fn word(&self, i: usize) -> (String, usize) {
-        let latin = self.at(i).is_ascii();
+        let latin = self.c.at(i).is_ascii();
         let e = (i..self.c.len()).find(|&k| latin && self.c[k] >= '\u{0E00}' || !(self.c[k].is_alphanumeric() || crate::text::is_script_mark(self.c[k]))).unwrap_or(self.c.len()).max(i);
-        (self.c.get(i..e).unwrap_or(&[]).iter().collect(), e)
+        (self.c.text(i, e), e)
     }
     /// The end of the number at `i` (1,200.50, 1 200, 5-10), and whether it has cents.
     fn number(&self, i: usize) -> (usize, bool) {
-        let digits = |k: usize| (k..self.c.len()).take_while(|&j| self.c[j].is_ascii_digit()).count();
-        let (mut e, mut cents) = (i + digits(i), false);
+        let digits = |k: usize| self.c.run(k) - k;
+        let (mut e, mut cents) = (self.c.run(i), false);
         loop {
             let n = digits(e + 1);
-            match self.at(e) {
+            match self.c.at(e) {
                 '.' | ',' if n > 0 => cents = n != 3,
                 '-' | '–' if n > 0 => cents = false,
                 ' ' | '\u{a0}' | '\u{202f}' if n == 3 => {}
@@ -206,50 +200,50 @@ impl Text<'_> {
         let (e, cents) = self.number(i);
         // 5万ドル, 5 만 달러
         if chinese(self.lang) || matches!(self.lang, Lang::Ja | Lang::Ko) {
-            let s = self.skip(e);
+            let s = self.c.skip_one(e);
             let z = (s..self.c.len()).find(|&k| !matches!(self.c[k], '千' | '万' | '萬' | '億' | '亿' | '兆' | '만' | '억' | '조')).unwrap_or(self.c.len());
             return if z > s { (z, false) } else { (e, cents) };
         }
-        let (w, z) = self.word(self.skip(e));
+        let (w, z) = self.word(self.c.skip_one(e));
         let english = self.lang == Lang::En && matches!(w.as_str(), "thousand" | "million" | "billion" | "trillion");
         if z > e && (english || num::scale_word(self.lang, &w).is_some()) { (z, false) } else { (e, cents) }
     }
 
     /// The amount at `i` with its money said once, and its end.
     fn read(&self, i: usize) -> Option<(String, usize)> {
-        let text = |a: usize, b: usize| self.c[a..b].iter().collect::<String>();
+        let text = |a: usize, b: usize| self.c.text(a, b);
         // $100 or 100 $: the amount, the whole and the sign
-        let ((a, b, cents), z, (sign, codes, name)) = if self.at(i).is_ascii_digit() {
+        let ((a, b, cents), z, (sign, codes, name)) = if self.c.at(i).is_ascii_digit() {
             let (b, cents) = self.amount(i);
-            let (s, codes, name, z) = self.sign(self.skip(b))?;
+            let (s, codes, name, z) = self.sign(self.c.skip_one(b))?;
             ((i, b, cents), z, (s, codes, name))
         } else {
             let (s, codes, name, e) = self.sign(i)?;
-            let a = self.skip(e);
+            let a = self.c.skip_one(e);
             // 5 kr 500: the sign belongs to the first number
-            let before = i.checked_sub(1).map(|k| if self.at(k) == ' ' { k.wrapping_sub(1) } else { k });
-            if !self.at(a).is_ascii_digit() || name == 'z' || name == 'k' && before.is_some_and(|k| self.at(k).is_ascii_digit()) {
+            let before = i.checked_sub(1).map(|k| if self.c.at(k) == ' ' { k.wrapping_sub(1) } else { k });
+            if !self.c.at(a).is_ascii_digit() || name == 'z' || name == 'k' && before.is_some_and(|k| self.c.at(k).is_ascii_digit()) {
                 return None;
             }
             let (b, cents) = self.amount(a);
             ((a, b, cents), b, (s, codes, name))
         };
-        let (w, e) = self.word(self.skip(z));
+        let (w, e) = self.word(self.c.skip_one(z));
         // 5 A$ 20: the sign belongs to the second number. 50 Ft. Lauderdale
-        if w.starts_with(|c: char| c.is_ascii_digit()) || sign == "Ft" && (self.lang.base() == Lang::En || self.at(z) == '.' && !w.is_empty() || self.at(z) == '.' && z + 1 < self.c.len()) {
+        if w.starts_with(|c: char| c.is_ascii_digit()) || sign == "Ft" && (self.lang.base() == Lang::En || self.c.at(z) == '.' && !w.is_empty() || self.c.at(z) == '.' && z + 1 < self.c.len()) {
             return None;
         }
         // $100ドル, $100 달러입니다: the name as it is written
         if let Some(x) = JOINED.iter().find(|x| (x.0 == self.lang || x.0 == self.lang.base()) && x.1 == name) {
-            let s = self.skip(z);
-            if x.2.iter().any(|n| n.chars().enumerate().all(|(k, c)| self.at(s + k) == c)) {
+            let s = self.c.skip_one(z);
+            if x.2.iter().any(|n| self.c.starts(s, n).is_some()) {
                 return Some((text(a, b), s));
             }
         }
         // the amount with the name of the currency
         let named_so = |code: &str| {
             let n = self.number(a).0;
-            let s = self.skip(n);
+            let s = self.c.skip_one(n);
             with_name(&text(a, b), (b > n).then(|| text(s, b)).as_deref(), self.lang, code)
         };
         let is_code = w.len() == 3 && w.bytes().all(|x| x.is_ascii_uppercase());
@@ -264,7 +258,7 @@ impl Text<'_> {
         }
         // kr 500, kr 500,-
         if name == 'k' && a > i && !is_code && known(sign, name, self.lang) {
-            let dash = usize::from(self.at(b) == ',' && matches!(self.at(b + 1), '-' | '–') && !self.at(b + 2).is_alphanumeric()) * 2;
+            let dash = usize::from(self.c.at(b) == ',' && matches!(self.c.at(b + 1), '-' | '–') && !self.c.at(b + 2).is_alphanumeric()) * 2;
             return Some((format!("{} kr", text(a, b)), b + dash));
         }
         // US$ 100 is $ 100 where the readers know the sign alone
@@ -276,7 +270,7 @@ impl Text<'_> {
         }
         let bare = (text(a, b), b);
         // the amount with its sign, without what follows; without the sign, before what follows
-        let (keep, drop) = ((text(i, z), e), (format!("{} ", bare.0), self.skip(z)));
+        let (keep, drop) = ((text(i, z), e), (format!("{} ", bare.0), self.c.skip_one(z)));
         if is_code {
             let w = w.as_str();
             let home = es_text::home_code(self.lang).filter(|_| sign == "$");
@@ -312,7 +306,7 @@ pub fn pass(text: Cow<'_, str>, lang: Lang) -> Cow<'_, str> {
         return text;
     }
     let c: Vec<char> = text.chars().collect();
-    let t = Text { c: &c, lang };
+    let t = Text { c: Cursor(&c), lang };
     let mut out = String::with_capacity(text.len());
     let (mut i, mut changed) = (0, false);
     while i < c.len() {

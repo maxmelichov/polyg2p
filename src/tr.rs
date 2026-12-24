@@ -674,7 +674,7 @@ fn realize(chars: &[char], stress: Stress, long: &[bool]) -> String {
 pub fn join(_outs: &mut [Out]) {}
 
 const ONES: [&str; 10] = ["sıfır", "bir", "iki", "üç", "dört", "beş", "altı", "yedi", "sekiz", "dokuz"];
-const TENS: [&str; 10] = ["", "on", "yirmi", "otuz", "kırk", "elli", "altmış", "yetmiş", "seksen", "doksan"];
+pub(crate) const TENS: [&str; 10] = ["", "on", "yirmi", "otuz", "kırk", "elli", "altmış", "yetmiş", "seksen", "doksan"];
 
 fn below_1000(n: u128, out: &mut Vec<String>) {
     let h = n / 100;

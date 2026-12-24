@@ -9,6 +9,7 @@
 use std::collections::HashMap;
 use std::sync::OnceLock;
 
+use crate::cursor::Cursor;
 use crate::{num, Lang};
 
 struct Row {
@@ -152,24 +153,21 @@ pub(crate) fn pass(text: &str, lang: Lang) -> Option<String> {
         return None;
     }
     let c: Vec<char> = text.chars().collect();
-    let at = |i: usize| c.get(i).copied().unwrap_or('\n');
-    let dig = |i: usize| at(i).is_ascii_digit();
-    let sp = |i: usize| matches!(at(i), ' ' | '\u{a0}' | '\u{202f}');
-    let sign = |i: usize| rows.iter().map(|r| (r, i + r.sign.chars().count())).find(|(r, _)| r.sign.chars().enumerate().all(|(k, x)| at(i + k) == x));
+    let t = Cursor(&c);
+    let sign = |i: usize| rows.iter().find_map(|r| Some((r, t.starts(i, r.sign)?)));
     // the end of the number at `i`
     let number = |i: usize| {
         let (mut e, mut blanks) = (i, 0);
-        while dig(e) || matches!(at(e), '.' | ',') && dig(e + 1) || sp(e) && e - i <= 3 + 4 * blanks && (1..4).all(|k| dig(e + k)) && !dig(e + 4) {
-            blanks += usize::from(sp(e));
+        while t.dig(e) || matches!(t.at(e), '.' | ',') && t.dig(e + 1) || t.sp(e) && e - i <= 3 + 4 * blanks && (1..4).all(|k| t.dig(e + k)) && !t.dig(e + 4) {
+            blanks += usize::from(t.sp(e));
             e += 1;
         }
         e
     };
     // the word before the number
     let governor = |a: usize| -> String {
-        let e = c[..a].iter().rposition(|x| !matches!(x, ' ' | '\u{a0}' | '\u{202f}')).map_or(0, |k| k + 1);
-        let s = c[..e].iter().rposition(|x| !x.is_alphabetic()).map_or(0, |k| k + 1);
-        c[s..e].iter().flat_map(|x| x.to_lowercase()).collect()
+        let e = t.trim(a);
+        c[t.letters_start(e)..e].iter().flat_map(|x| x.to_lowercase()).collect()
     };
     let noun = |r: &Row, a: usize, e: usize| -> Option<String> {
         let n: String = c[a..e].iter().filter(|x| !x.is_whitespace()).collect();
@@ -198,15 +196,14 @@ pub(crate) fn pass(text: &str, lang: Lang) -> Option<String> {
     while i < c.len() {
         let before = if i == 0 { ' ' } else { c[i - 1] };
         // €5, € 1.250: the sign of money first
-        if !dig(i) && matches!(at(i), '€' | '$' | '£' | '₽') && !before.is_alphanumeric() && !(i > 1 && sp(i - 1) && c[i - 2].is_ascii_digit()) {
-            let a = i + 1 + usize::from(sp(i + 1));
-            if let Some((r, _)) = sign(i).filter(|_| dig(a)) {
+        if !t.dig(i) && matches!(t.at(i), '€' | '$' | '£' | '₽') && !before.is_alphanumeric() && !(i > 1 && t.sp(i - 1) && c[i - 2].is_ascii_digit()) {
+            let a = t.skip_one(i + 1);
+            if let Some((r, _)) = sign(i).filter(|_| t.dig(a)) {
                 let e = number(a);
-                let after = at(e + usize::from(sp(e)));
+                let after = t.at(t.skip_one(e));
                 // € 3 Mio., €3bn, €5-10, €5 €: read elsewhere
-                let word: String = c[(e + 1).min(c.len())..].iter().take_while(|x| x.is_alphabetic()).collect();
-                let scaled = sp(e) && num::scale_word(lang, &word).is_some();
-                if !scaled && !at(e).is_alphabetic() && !matches!(at(e), '-' | '–' | '/' | '%') && !matches!(after, '€' | '$' | '£') && let Some(w) = noun(r, a, e) {
+                let scaled = t.sp(e) && num::scale_word(lang, &t.word(e + 1).0).is_some();
+                if !scaled && !t.at(e).is_alphabetic() && !matches!(t.at(e), '-' | '–' | '/' | '%') && !matches!(after, '€' | '$' | '£') && let Some(w) = noun(r, a, e) {
                     out.extend(&c[a..e]);
                     out.push(' ');
                     out.push_str(&w);
@@ -215,22 +212,22 @@ pub(crate) fn pass(text: &str, lang: Lang) -> Option<String> {
                 }
             }
         }
-        if !dig(i) || before.is_alphanumeric() || matches!(before, '.' | ',' | ':' | '/' | '$' | '€' | '£') {
+        if !t.dig(i) || before.is_alphanumeric() || matches!(before, '.' | ',' | ':' | '/' | '$' | '€' | '£') {
             out.push(c[i]);
             i += 1;
             continue;
         }
         let e = number(i);
         out.extend(&c[i..e]);
-        let s = e + usize::from(sp(e));
+        let s = t.skip_one(e);
         let found = sign(s).filter(|&(r, z)| {
             let letters = r.sign.chars().any(char::is_alphabetic);
             // 5 t., 5 %-os, 25 %:n, 5 €/kg
-            let end = !at(z).is_alphanumeric() && !(matches!(at(z), '-' | '‑' | ':' | '/' | '\'' | '’') && at(z + 1).is_alphanumeric()) && !(at(z) == '/' || at(z) == '²' || at(z) == '³');
+            let end = !t.at(z).is_alphanumeric() && !(matches!(t.at(z), '-' | '‑' | ':' | '/' | '\'' | '’') && t.at(z + 1).is_alphanumeric()) && !(t.at(z) == '/' || t.at(z) == '²' || t.at(z) == '³');
             // a letter with a stop: the abbreviation of another word (5 t. tomes, 5 h. house) unless the text ends
-            let stop = letters && r.sign.chars().count() == 1 && at(z) == '.' && c[(z + 1).min(c.len())..].iter().any(|x| x.is_alphanumeric());
+            let stop = letters && r.sign.chars().count() == 1 && t.at(z) == '.' && c[(z + 1).min(c.len())..].iter().any(|x| x.is_alphanumeric());
             // 5° C is Celsius; 1° maggio, 3° piano are ordinals (norm.rs)
-            let w: String = c[(z + usize::from(sp(z))).min(c.len())..].iter().take_while(|x| x.is_alphabetic()).collect();
+            let (w, _) = t.word(t.skip_one(z));
             let other = r.sign == "°" && (matches!(w.as_str(), "C" | "F") || lang.base() == Lang::It && crate::norm::ordinal_noun(Lang::It, &w.to_lowercase()));
             end && !stop && !other
         });
@@ -240,11 +237,11 @@ pub(crate) fn pass(text: &str, lang: Lang) -> Option<String> {
                 out.push_str(&w);
                 changed = true;
                 // the stop of kr., лв., val. is the sentence's only at its end
-                let mark = matches!(r.sign, "kr" | "лв" | "val" | "min" | "мин" | "gr" | "ч") && at(z) == '.';
+                let mark = matches!(r.sign, "kr" | "лв" | "val" | "min" | "мин" | "gr" | "ч") && t.at(z) == '.';
                 let more = c[(z + 1).min(c.len())..].iter().find(|x| !x.is_whitespace()).is_some_and(|x| !x.is_uppercase());
                 i = z + usize::from(mark && more);
                 // 5€ und
-                if at(i).is_alphanumeric() {
+                if t.at(i).is_alphanumeric() {
                     out.push(' ');
                 }
             }

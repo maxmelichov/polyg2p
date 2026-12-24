@@ -8,6 +8,7 @@
 //! * `a. C.`, `d. C.` without a number before them, `México D.F.`
 //! * The gender of numerals: una mujer, veintiuna personas, doscientas casas, quinientas mil personas (es.wikipedia, the same page).
 
+use crate::cursor::Cursor;
 use crate::{norm, Lang};
 
 /// A Spanish-speaking country: its code, whether the point is the decimal sign, and the code of the peso `$` stands for (empty: the dollar).
@@ -94,8 +95,8 @@ pub fn home_code(lang: Lang) -> Option<&'static str> {
     Some(COUNTRIES[k as usize].money).filter(|m| !m.is_empty())
 }
 
-struct Text {
-    c: Vec<char>,
+struct Text<'a> {
+    c: Cursor<'a>,
 }
 
 /// A number as it is written: its digits, and the digits after the decimal sign.
@@ -107,55 +108,39 @@ struct Number {
     foreign: bool,
 }
 
-impl Text {
-    fn at(&self, i: usize) -> char {
-        self.c.get(i).copied().unwrap_or('\n')
-    }
-    fn digit(&self, i: usize) -> bool {
-        self.at(i).is_ascii_digit()
-    }
-    fn space(&self, i: usize) -> bool {
-        matches!(self.at(i), ' ' | '\u{a0}' | '\u{202f}')
-    }
-    fn starts(&self, i: usize, s: &str) -> Option<usize> {
-        let n = s.chars().count();
-        s.chars().enumerate().all(|(k, x)| self.at(i + k) == x).then_some(i + n)
-    }
+impl Text<'_> {
     /// The word at `i`, in small letters, and its end.
     fn word(&self, i: usize) -> (String, usize) {
-        let e = (i..self.c.len()).find(|&k| !self.c[k].is_alphabetic()).unwrap_or(self.c.len()).max(i);
-        (self.c.get(i..e).unwrap_or(&[]).iter().flat_map(|c| c.to_lowercase()).collect(), e)
+        let (w, e) = self.c.word(i);
+        (w.chars().flat_map(char::to_lowercase).collect(), e)
     }
     /// The period of an abbreviation that ends at `e` also ends the text.
     fn stop(&self, e: usize) -> &'static str {
-        if self.at(e - 1) == '.' && (e..self.c.len()).all(|k| self.at(k).is_whitespace()) { "." } else { "" }
-    }
-    fn skip_space(&self, i: usize) -> usize {
-        i + usize::from(self.space(i))
+        if self.c.at(e - 1) == '.' && (e..self.c.len()).all(|k| self.c.at(k).is_whitespace()) { "." } else { "" }
     }
 
     /// The number that starts at `i`; `None` when its signs make no number (dates, versions, addresses).
     fn number(&self, i: usize) -> Option<Number> {
-        let run = |k: usize| (k..self.c.len()).take_while(|&j| self.digit(j)).count();
-        let text = |a: usize, b: usize| self.c[a..b].iter().collect::<String>();
-        let mut e = i + run(i);
+        let run = |k: usize| self.c.run(k) - k;
+        let text = |a: usize, b: usize| self.c.text(a, b);
+        let mut e = self.c.run(i);
         let mut parts = vec![text(i, e)];
         let mut signs = Vec::new();
-        while matches!(self.at(e), '.' | ',') && self.digit(e + 1) {
-            signs.push(self.at(e));
+        while matches!(self.c.at(e), '.' | ',') && self.c.dig(e + 1) {
+            signs.push(self.c.at(e));
             let n = run(e + 1);
             parts.push(text(e + 1, e + 1 + n));
             e += 1 + n;
         }
         if signs.is_empty() {
             // 233 909, 59 960 000 000
-            while parts[0].len() <= 3 && self.space(e) && run(e + 1) == 3 {
+            while parts[0].len() <= 3 && self.c.sp(e) && run(e + 1) == 3 {
                 parts.push(text(e + 1, e + 4));
                 e += 4;
             }
             // a decimal part after groups set off by spaces
             let mut frac = String::new();
-            if parts.len() > 1 && matches!(self.at(e), '.' | ',') && self.digit(e + 1) {
+            if parts.len() > 1 && matches!(self.c.at(e), '.' | ',') && self.c.dig(e + 1) {
                 let n = run(e + 1);
                 frac = text(e + 1, e + 1 + n);
                 e += 1 + n;
@@ -185,7 +170,7 @@ impl Text {
 
     /// A scale word after the number (`3,5 millones`) and where it ends.
     fn scale(&self, i: usize) -> Option<(String, usize)> {
-        let s = self.skip_space(i);
+        let s = self.c.skip_one(i);
         let (w, e) = self.word(s);
         (s > i && matches!(w.as_str(), "mil" | "millón" | "millones" | "billón" | "billones")).then_some((w, e))
     }
@@ -193,15 +178,15 @@ impl Text {
     /// The name of the money at `i` and where its sign ends. `after`: the sign follows the number.
     fn money(&self, i: usize, after: bool) -> Option<(&'static str, usize)> {
         let own = here().into_iter().flat_map(|c| OWN.iter().filter(|o| o.0 == c.code).map(|o| (o.1, o.2)));
-        let hit = MONEY.iter().copied().chain(own).find_map(|(s, w)| self.starts(i, s).map(|e| (w, e))).filter(|&(_, e)| !self.at(e).is_alphabetic());
+        let hit = MONEY.iter().copied().chain(own).find_map(|(s, w)| self.c.starts(i, s).map(|e| (w, e))).filter(|&(_, e)| !self.c.at(e).is_alphabetic());
         // the sign alone is left to the reader all languages share, unless the country has its own money
         let sign = || {
             let c = here()?;
             let w = if c.money.is_empty() { "dólar|dólares" } else { "peso|pesos" };
-            (self.at(i) == '$').then_some((w, i + 1))
+            (self.c.at(i) == '$').then_some((w, i + 1))
         };
         // S/ is a slash after a number (5 S/N)
-        hit.filter(|_| !(after && self.at(i) == 'S')).or_else(sign)
+        hit.filter(|_| !(after && self.c.at(i) == 'S')).or_else(sign)
     }
 
     /// The amount `n` with its money, in the order it is said: `1.200 pesos con 50 centavos`, `3,5 millones de dólares`.
@@ -239,13 +224,13 @@ impl Text {
 
     /// The reading of what starts at `i`, a place where a word or a number can start, and where it ends.
     fn read(&self, i: usize) -> Option<(String, usize)> {
-        let c = self.at(i);
+        let c = self.c.at(i);
         if c.is_ascii_digit() {
             return self.read_number(i);
         }
-        if let Some((name, e)) = matches!(c, 'A'..='Z' | '$').then(|| self.money(i, false)).flatten().or_else(|| self.starts(i, "$").map(|e| ("", e))) {
-            let k = self.skip_space(e);
-            if self.digit(k) {
+        if let Some((name, e)) = matches!(c, 'A'..='Z' | '$').then(|| self.money(i, false)).flatten().or_else(|| self.c.starts(i, "$").map(|e| ("", e))) {
+            let k = self.c.skip_one(e);
+            if self.c.dig(k) {
                 let n = self.number(k)?;
                 // COP 26 is a conference
                 if name.starts_with("peso colombiano") && n.int.len() < 3 {
@@ -253,11 +238,11 @@ impl Text {
                 }
                 let (scale, end) = self.scale(n.end).map_or((None, n.end), |(s, e)| (Some(s), e));
                 // $50.000 pesos, $5M, $5-10
-                let (next, _) = self.word(self.skip_space(end));
-                if self.at(end).is_alphanumeric() || matches!(self.at(end), '-' | '–' | '/') && self.digit(end + 1) {
+                let (next, _) = self.word(self.c.skip_one(end));
+                if self.c.at(end).is_alphanumeric() || matches!(self.c.at(end), '-' | '–' | '/') && self.c.dig(end + 1) {
                     return None;
                 }
-                if money_word(&next) || scale.is_some() && next == "de" && money_word(&self.word(self.word(self.skip_space(end)).1 + 1).0) {
+                if money_word(&next) || scale.is_some() && next == "de" && money_word(&self.word(self.word(self.c.skip_one(end)).1 + 1).0) {
                     return Some((self.written(k, &n), n.end));
                 }
                 if name.is_empty() {
@@ -268,30 +253,29 @@ impl Text {
         }
         match c {
             // a. C., a.C., a. de C., d. C., a. J. C.
-            'a' | 'd' if self.at(i + 1) == '.' => {
-                let mut k = self.skip_space(i + 2);
-                if let Some(e) = self.starts(k, "de ") {
+            'a' | 'd' if self.c.at(i + 1) == '.' => {
+                let mut k = self.c.skip_one(i + 2);
+                if let Some(e) = self.c.starts(k, "de ") {
                     k = e;
                 }
-                let jesus = self.starts(k, "J.").map(|e| self.skip_space(e));
-                let e = self.starts(jesus.unwrap_or(k), "C")?;
-                if self.at(e).is_alphanumeric() {
+                let jesus = self.c.starts(k, "J.").map(|e| self.c.skip_one(e));
+                let e = self.c.starts(jesus.unwrap_or(k), "C")?;
+                if self.c.at(e).is_alphanumeric() {
                     return None;
                 }
                 let words = format!("{} de {}", if c == 'a' { "antes" } else { "después" }, if jesus.is_some() { "Jesucristo" } else { "Cristo" });
-                let end = e + usize::from(self.at(e) == '.');
+                let end = e + usize::from(self.c.at(e) == '.');
                 // the period also ends the sentence
-                let stop = end > e && (end..self.c.len()).find(|&k| !self.at(k).is_whitespace()).is_none_or(|k| end < k && self.at(k).is_uppercase());
+                let stop = end > e && (end..self.c.len()).find(|&k| !self.c.at(k).is_whitespace()).is_none_or(|k| end < k && self.c.at(k).is_uppercase());
                 Some((format!("{words}{}", if stop { "." } else { "" }), end))
             }
             'D' => {
-                let e = self.starts(i, "D.F.").or_else(|| self.starts(i, "D. F."))?;
+                let e = self.c.starts(i, "D.F.").or_else(|| self.c.starts(i, "D. F."))?;
                 let mut b = i;
-                while b > 0 && matches!(self.at(b - 1), ' ' | '\u{a0}' | ',') {
+                while b > 0 && matches!(self.c.at(b - 1), ' ' | '\u{a0}' | ',') {
                     b -= 1;
                 }
-                let s = (0..b).rev().take_while(|&k| self.at(k).is_alphabetic()).last().unwrap_or(b);
-                let before = self.word(s).0;
+                let before = self.word(self.c.letters_start(b)).0;
                 matches!(before.as_str(), "méxico" | "mexico" | "el" | "del" | "al").then(|| (format!("Distrito Federal{}", self.stop(e)), e))
             }
             _ => None,
@@ -299,9 +283,9 @@ impl Text {
     }
 
     fn read_number(&self, i: usize) -> Option<(String, usize)> {
-        let e = (i..self.c.len()).find(|&k| !self.digit(k)).unwrap_or(self.c.len());
+        let e = (i..self.c.len()).find(|&k| !self.c.dig(k)).unwrap_or(self.c.len());
         // 3er, 1ro, 2da, 10ma, 1ros
-        if e - i <= 3 && self.at(e).is_ascii_lowercase() && self.at(e + 1).is_ascii_lowercase() {
+        if e - i <= 3 && self.c.at(e).is_ascii_lowercase() && self.c.at(e + 1).is_ascii_lowercase() {
             let (w, end) = self.word(e);
             let v: u32 = self.c[i..e].iter().collect::<String>().parse().ok()?;
             let (sfx, plural) = w.strip_suffix('s').map_or((w.as_str(), false), |x| (x, true));
@@ -313,7 +297,7 @@ impl Text {
                 9 => matches!(sfx, "no" | "na"),
                 _ => matches!(sfx, "mo" | "ma"),
             } || matches!(v, 11 | 12) && matches!(sfx, "mo" | "ma" | "vo" | "va");
-            if v == 0 || !fits || self.at(end).is_ascii_digit() {
+            if v == 0 || !fits || self.c.at(end).is_ascii_digit() {
                 return None;
             }
             let fem = sfx.ends_with('a');
@@ -326,14 +310,14 @@ impl Text {
         let n = self.number(i)?;
         let scale = self.scale(n.end);
         let (s, end) = scale.as_ref().map_or((None, n.end), |(s, e)| (Some(s.as_str()), *e));
-        if let Some((name, e)) = self.money(self.skip_space(end), true) {
+        if let Some((name, e)) = self.money(self.c.skip_one(end), true) {
             // 5 US$ 20 is a list; $ after a number before another number belongs to that one
-            if !self.digit(self.skip_space(e)) && !self.at(e).is_alphanumeric() {
+            if !self.c.dig(self.c.skip_one(e)) && !self.c.at(e).is_alphanumeric() {
                 return Some((self.amount(i, &n, s, name) + self.stop(e), e));
             }
         }
         // 200 mil personas: doscientas mil
-        if s == Some("mil") && n.frac.is_empty() && matches!(n.int.parse::<u32>(), Ok(200..=999)) && feminine_plural(&self.word(self.skip_space(end)).0) {
+        if s == Some("mil") && n.frac.is_empty() && matches!(n.int.parse::<u32>(), Ok(200..=999)) && feminine_plural(&self.word(self.c.skip_one(end)).0) {
             return Some((format!("{}.000", n.int), end));
         }
         Some((self.written(i, &n), n.end)).filter(|_| n.foreign)
@@ -350,7 +334,8 @@ pub fn pass(text: &str) -> Option<String> {
     if !text.contains(|c: char| c.is_ascii_digit() || matches!(c, 'C' | 'D')) {
         return None;
     }
-    let t = Text { c: text.chars().collect() };
+    let c: Vec<char> = text.chars().collect();
+    let t = Text { c: Cursor(&c) };
     let mut out = String::with_capacity(text.len() + 16);
     let (mut i, mut changed) = (0, false);
     while i < t.c.len() {

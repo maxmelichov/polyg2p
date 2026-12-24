@@ -12,6 +12,7 @@
 use std::collections::HashMap;
 use std::sync::OnceLock;
 
+use crate::cursor::Cursor;
 use crate::Lang;
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -954,7 +955,7 @@ fn be_nominative(w: &str) -> String {
 
 struct Pass<'a> {
     lang: Lang,
-    c: &'a [char],
+    c: Cursor<'a>,
     t: Vec<Tok>,
 }
 
@@ -1204,13 +1205,10 @@ impl Pass<'_> {
 
     // ----- months, years, centuries -------------------------------------------------------------------------------
 
-    fn months(&self) -> &'static [&'static str; 12] {
+    fn months(&self) -> &'static [&'static str] {
         match self.lang {
-            Lang::Ru => &["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"],
-            Lang::Uk => &["січня", "лютого", "березня", "квітня", "травня", "червня", "липня", "серпня", "вересня", "жовтня", "листопада", "грудня"],
+            Lang::Ru | Lang::Uk | Lang::Pl | Lang::Cs => crate::norm::months(self.lang),
             Lang::Be => &["студзеня", "лютага", "сакавіка", "красавіка", "мая", "чэрвеня", "ліпеня", "жніўня", "верасня", "кастрычніка", "лістапада", "снежня"],
-            Lang::Pl => &["stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca", "lipca", "sierpnia", "września", "października", "listopada", "grudnia"],
-            Lang::Cs => &["ledna", "února", "března", "dubna", "května", "června", "července", "srpna", "září", "října", "listopadu", "prosince"],
             Lang::Sk => &["januára", "februára", "marca", "apríla", "mája", "júna", "júla", "augusta", "septembra", "októbra", "novembra", "decembra"],
             Lang::Sl => &["januarja", "februarja", "marca", "aprila", "maja", "junija", "julija", "avgusta", "septembra", "oktobra", "novembra", "decembra"],
             _ => &["janvāris", "februāris", "marts", "aprīlis", "maijs", "jūnijs", "jūlijs", "augusts", "septembris", "oktobris", "novembris", "decembris"],
@@ -1382,7 +1380,6 @@ impl Pass<'_> {
         let K::Num(n) = tok.k else { return self.roman(i) };
         let before = tok.a.checked_sub(1).map(|k| self.c[k]);
         let after = self.c.get(tok.e).copied();
-        let digit = |k: usize| self.c.get(k).is_some_and(|x| x.is_ascii_digit());
         if before.is_some_and(|x| x.is_alphanumeric() || matches!(x, '№' | '#' | '§' | '+' | '*' | '/' | ':' | '=' | '.' | ',' | '−' | '$' | '€' | '£' | '_' | '@')) || n == u64::MAX {
             return None;
         }
@@ -1403,7 +1400,7 @@ impl Pass<'_> {
             return Some(r);
         }
         // pl: o godzinie 8.30
-        if lang == Lang::Pl && matches!(after, Some('.' | ':')) && digit(tok.e + 1) {
+        if lang == Lang::Pl && matches!(after, Some('.' | ':')) && self.c.dig(tok.e + 1) {
             let m = self.t.get(i + 2)?;
             if m.e - m.a == 2 && !self.c.get(m.e).is_some_and(|x| x.is_alphanumeric()) && matches!(self.prev(i, 1), "godzina" | "godzinie" | "godziny" | "godzinę") {
                 let h = ordinal(lang, n, self.hour(i, n)?)?;
@@ -1427,14 +1424,14 @@ impl Pass<'_> {
                 return Some((if m.raw == "00" { h } else { format!("{h} {}", m.raw) }, m.e));
             }
         }
-        if lang == Lang::Ru && after == Some(',') && digit(tok.e + 1) {
+        if lang == Lang::Ru && after == Some(',') && self.c.dig(tok.e + 1) {
             return self.decimal(i, n);
         }
-        if after.is_some_and(|x| x.is_alphanumeric() || matches!(x, '/' | ':' | '°' | '²' | '³' | '_')) || (matches!(after, Some('.' | ',')) && digit(tok.e + 1)) {
+        if after.is_some_and(|x| x.is_alphanumeric() || matches!(x, '/' | ':' | '°' | '²' | '³' | '_')) || (matches!(after, Some('.' | ',')) && self.c.dig(tok.e + 1)) {
             return None;
         }
         // 2-3 дня: both numbers in one go
-        if matches!(after, Some('-' | '–' | '—')) && digit(tok.e + 1) {
+        if matches!(after, Some('-' | '–' | '—')) && self.c.dig(tok.e + 1) {
             let m = self.t.get(i + 2)?;
             let K::Num(n2) = m.k else { return None };
             let end = self.c.get(m.e).copied();
@@ -1448,7 +1445,7 @@ impl Pass<'_> {
             if let Some(o) = years && (1000..2200).contains(&n) && (1000..2200).contains(&n2) {
                 return Some((format!("{} {}", ordinal(lang, n, o)?, ordinal(lang, n2, o)?), m.e));
             }
-            if n >= n2 || n2 >= 1000 || end.is_some_and(|x| x.is_alphanumeric() || matches!(x, '-' | '–' | '/' | ':' | '%')) || (matches!(end, Some('.' | ',')) && digit(m.e + 1)) {
+            if n >= n2 || n2 >= 1000 || end.is_some_and(|x| x.is_alphanumeric() || matches!(x, '-' | '–' | '/' | ':' | '%')) || (matches!(end, Some('.' | ',')) && self.c.dig(m.e + 1)) {
                 return None;
             }
             if self.latvian() {
@@ -1456,11 +1453,11 @@ impl Pass<'_> {
             }
             let (c, g) = self.agreement(i, n);
             let (c2, g2) = self.agreement(i + 2, n2);
-            if let Some((_, e)) = crate::norm::unit_after(self.c, m.e, lang, &m.raw, m.a) {
+            if let Some((_, e)) = crate::norm::unit_after(&self.c, m.e, lang, &m.raw, m.a) {
                 if c != G {
                     return None;
                 }
-                let (w, _) = crate::norm::unit_after(self.c, m.e, lang, "5", m.a)?;
+                let (w, _) = crate::norm::unit_after(&self.c, m.e, lang, "5", m.a)?;
                 return Some((format!("{} {} {w}", card(lang, n, G, Gen::M)?, card(lang, n2, G, Gen::M)?), e));
             }
             if (c, g) == (N, Gen::M) && (c2, g2) == (N, Gen::M) {
@@ -1484,7 +1481,7 @@ impl Pass<'_> {
                 let o = self.dotted_form(i, self.word(k), self.word(k + 1))?;
                 return Some((ordinal(lang, n, o)?, tok.e + 1));
             }
-            if after == Some('.') && !digit(tok.e + 1) && self.t.get(i + 2).is_some() && self.t[i + 2].raw.starts_with(char::is_lowercase) {
+            if after == Some('.') && !self.c.dig(tok.e + 1) && self.t.get(i + 2).is_some() && self.t[i + 2].raw.starts_with(char::is_lowercase) {
                 return None;
             }
         } else {
@@ -1704,16 +1701,15 @@ impl Pass<'_> {
     fn decimal(&self, i: usize, n: u64) -> Option<(String, usize)> {
         let part = self.t.get(i + 2)?;
         let K::Num(f) = part.k else { return None };
-        let digit = |k: usize| self.c.get(k).is_some_and(|x| x.is_ascii_digit());
         let end = self.c.get(part.e).copied();
-        if part.raw.len() > 3 || end.is_some_and(char::is_alphanumeric) || matches!(end, Some(',' | '.' | '-' | '–' | '—' | ':' | '/')) && digit(part.e + 1) {
+        if part.raw.len() > 3 || end.is_some_and(char::is_alphanumeric) || matches!(end, Some(',' | '.' | '-' | '–' | '—' | ':' | '/')) && self.c.dig(part.e + 1) {
             return None;
         }
         // (one form for 3: 2 is `две` before some units)
         let (unit, e) = match end {
             Some('%') => ("процента".to_string(), part.e + 1),
             Some(' ' | '\u{a0}') if self.c.get(part.e + 1) == Some(&'%') => ("процента".to_string(), part.e + 2),
-            _ => crate::norm::unit_after(self.c, part.e, self.lang, "3", self.t[i].a).unwrap_or((String::new(), part.e)),
+            _ => crate::norm::unit_after(&self.c, part.e, self.lang, "3", self.t[i].a).unwrap_or((String::new(), part.e)),
         };
         let gov = self.governor(i);
         let next = self.t.iter().skip(i).find(|x| x.a >= e).map_or("", |x| x.s.as_str());
@@ -1819,13 +1815,7 @@ fn value(raw: &str) -> Option<u32> {
     if raw.is_empty() || !raw.chars().all(|c| matches!(c, 'I' | 'V' | 'X' | 'І' | 'Х')) {
         return None;
     }
-    let v = |c| match c {
-        'I' | 'І' => 1,
-        'V' => 5,
-        _ => 10,
-    };
-    let c: Vec<u32> = raw.chars().map(v).collect();
-    Some(c.iter().enumerate().fold(0i32, |s, (k, &x)| if c.get(k + 1).is_some_and(|&y| y > x) { s - x as i32 } else { s + x as i32 }) as u32)
+    crate::vi::roman(&raw.replace('І', "I").replace('Х', "X"))
 }
 
 /// The counted `percent` in the case of the number.
@@ -2090,7 +2080,7 @@ const COUNTED: &[(Lang, &[&str], [&str; 4])] = &[
 /// out in the case of the sentence. The others are expanded in `norm.rs`.
 fn abbreviations(text: &str, lang: Lang) -> Option<String> {
     let c: Vec<char> = text.chars().collect();
-    let p = Pass { lang, c: &c, t: tokenize(&c) };
+    let p = Pass { lang, c: Cursor(&c), t: tokenize(&c) };
     let mut out = String::with_capacity(text.len() + 32);
     let mut at = 0;
     for i in 0..p.t.len() {
@@ -2365,7 +2355,7 @@ pub fn pass(text: &str, lang: Lang) -> Option<String> {
     let expanded = abbreviations(text, lang);
     let text = expanded.as_deref().unwrap_or(text);
     let c: Vec<char> = text.chars().collect();
-    let p = Pass { lang, c: &c, t: tokenize(&c) };
+    let p = Pass { lang, c: Cursor(&c), t: tokenize(&c) };
     let mut out = String::with_capacity(text.len() * 2);
     let (mut at, mut changed) = (0, expanded.is_some());
     for i in 0..p.t.len() {

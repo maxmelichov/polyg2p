@@ -16,6 +16,7 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 
+use crate::cursor::{digit, letter, value, Cursor};
 use crate::Lang;
 
 #[derive(Clone, Copy, PartialEq)]
@@ -162,7 +163,7 @@ const SHORT: &[&str] = &["000", "110", "111", "112", "113", "118", "119", "911",
 
 /// Is the number of the groups `g`, which ends at `end`, a telephone number after a word for the telephone? With at least five digits
 /// (six without a colon; four with a nought before them), unless it is a price or an amount: `Telefon: 12 500 kr`. `Telefon: 112` is short.
-pub(crate) fn telephone(c: &[char], lang: Lang, g: &[String], end: usize, colon: bool, plus: bool) -> bool {
+pub(crate) fn telephone(c: Cursor, lang: Lang, g: &[String], end: usize, colon: bool, plus: bool) -> bool {
     let total: usize = g.iter().map(String::len).sum();
     let nought = g[0].starts_with('0');
     let thousands = g.len() > 1 && g[0].len() <= 3 && g[1..].iter().all(|x| x.len() == 3);
@@ -174,10 +175,10 @@ pub(crate) fn telephone(c: &[char], lang: Lang, g: &[String], end: usize, colon:
     if plus || nought || total > 6 && !thousands {
         return true;
     }
-    let k = end + usize::from(matches!(c.get(end), Some(' ' | '\u{a0}' | '\u{202f}')));
-    let w: String = c[k.min(c.len())..].iter().take_while(|&&x| x.is_alphabetic() || crate::text::is_script_mark(x)).collect();
+    let k = c.skip_one(end);
+    let w = c.text(k, c.word_end(k));
     // (one letter may be a word: ru с 9 до 18, г. Москва)
-    w.chars().count() < 2 || !(crate::per::money(lang, &w) || crate::num::scale_word(lang, &w).is_some() || crate::norm::unit_after(c, end, lang, "2", end).is_some())
+    w.chars().count() < 2 || !(crate::per::money(lang, &w) || crate::num::scale_word(lang, &w).is_some() || crate::norm::unit_after(&c, end, lang, "2", end).is_some())
 }
 
 /// Words before the number of a version, a chapter, a table: there the point is a point in every language.
@@ -207,7 +208,7 @@ fn country_code(d: &str) -> Option<usize> {
 }
 
 struct Pass<'a> {
-    c: &'a [char],
+    c: Cursor<'a>,
     lang: Lang,
     say: Option<&'static Say>,
     /// the last sum that was looked at: the text is tried from each of its numbers
@@ -234,23 +235,12 @@ fn joined(ws: Vec<String>) -> String {
 }
 
 impl Pass<'_> {
-    fn at(&self, i: usize) -> char {
-        self.c.get(i).copied().unwrap_or('\n')
-    }
-    fn back(&self, i: usize) -> char {
-        i.checked_sub(1).map_or('\n', |k| self.c[k])
-    }
-    fn dig(&self, i: usize) -> bool {
-        self.c.get(i).is_some_and(|&c| value(c).is_some())
-    }
+    /// The end of the figures at `i`, of any script.
     fn run(&self, i: usize) -> usize {
-        i + self.c.get(i..).map_or(0, |r| r.iter().take_while(|&&c| value(c).is_some()).count())
+        i + self.c.get(i..).map_or(0, |r| r.iter().take_while(|&&c| digit(c)).count())
     }
     fn digits(&self, a: usize, b: usize) -> String {
         self.c[a..b].iter().filter_map(|&c| value(c)).collect()
-    }
-    fn sp(&self, i: usize) -> bool {
-        matches!(self.at(i), ' ' | '\u{a0}' | '\u{202f}')
     }
 
     fn han(&self) -> bool {
@@ -343,14 +333,13 @@ impl Pass<'_> {
     /// The word before `i` in small letters, and whether a period or a colon stands between them.
     fn word_before(&self, i: usize) -> (String, bool, usize) {
         let mut k = i;
-        while k > 0 && (self.sp(k - 1) || matches!(self.c[k - 1], '(' | '+')) {
+        while k > 0 && (self.c.sp(k - 1) || matches!(self.c[k - 1], '(' | '+')) {
             k -= 1;
         }
         let mark = k > 0 && matches!(self.c[k - 1], '.' | ':' | '：');
-        while k > 0 && (self.sp(k - 1) || matches!(self.c[k - 1], '.' | ':' | '：')) {
+        while k > 0 && (self.c.sp(k - 1) || matches!(self.c[k - 1], '.' | ':' | '：')) {
             k -= 1;
         }
-        let letter = |c: char| c.is_alphabetic() || crate::text::is_script_mark(c);
         let from = (0..k).rev().take(24).take_while(|&j| letter(self.c[j])).last().unwrap_or(k);
         (self.c[from..k].iter().flat_map(|c| c.to_lowercase()).collect(), mark, from)
     }
@@ -371,8 +360,8 @@ impl Pass<'_> {
 
     /// Does the text at `i` go on as something that is counted or priced?
     fn quantity_after(&self, i: usize) -> bool {
-        let k = i + usize::from(self.sp(i));
-        matches!(self.at(k), '%' | '°' | '€' | '$' | '£' | '¥' | '₽' | '₹' | '₺' | '₴' | '₩' | '฿' | '₫' | '₪' | '×' | '₱' | '₸' | '₮' | '৳')
+        let k = i + usize::from(self.c.sp(i));
+        matches!(self.c.at(k), '%' | '°' | '€' | '$' | '£' | '¥' | '₽' | '₹' | '₺' | '₴' | '₩' | '฿' | '₫' | '₪' | '×' | '₱' | '₸' | '₮' | '৳')
     }
 
     fn date(g: &[String]) -> bool {
@@ -386,16 +375,16 @@ impl Pass<'_> {
     }
 
     fn phone(&self, i: usize) -> Option<(String, usize)> {
-        let plus = self.at(i) == '+';
+        let plus = self.c.at(i) == '+';
         let mut k = i + usize::from(plus);
         let mut g: Vec<String> = Vec::new();
         let mut seps = String::new();
         let (mut end, mut open1) = (k, false);
         loop {
-            let open = self.at(k) == '(';
+            let open = self.c.at(k) == '(';
             let a = k + usize::from(open);
             let e = self.run(a);
-            if e == a || open && self.at(e) != ')' {
+            if e == a || open && self.c.at(e) != ')' {
                 break;
             }
             if g.iter().map(String::len).sum::<usize>() + (e - a) > 15 {
@@ -406,15 +395,15 @@ impl Pass<'_> {
             g.push(self.digits(a, e));
             end = e + usize::from(open);
             k = end;
-            let sp = self.sp(k);
+            let sp = self.c.sp(k);
             k += usize::from(sp);
-            let mark = match self.at(k) {
+            let mark = match self.c.at(k) {
                 m @ ('-' | '–' | '\u{2011}' | '/') => Some(m),
                 '.' if !sp => Some('.'),
                 _ => None,
             };
             if let Some(m) = mark {
-                k += 1 + usize::from(sp && self.sp(k + 1));
+                k += 1 + usize::from(sp && self.c.sp(k + 1));
                 seps.push(if m == '/' || m == '.' { m } else { '-' });
             } else {
                 seps.push(' ');
@@ -424,12 +413,12 @@ impl Pass<'_> {
         seps.truncate(seps.chars().take(g.len() - 1).map(char::len_utf8).sum());
         let lens: Vec<usize> = g.iter().map(String::len).collect();
         let total: usize = lens.iter().sum();
-        let after = self.at(end);
-        if after.is_alphabetic() || matches!(after, ',' | '.' | ':' | '/' | '-') && self.dig(end + 1) || self.quantity_after(end) {
+        let after = self.c.at(end);
+        if after.is_alphabetic() || matches!(after, ',' | '.' | ':' | '/' | '-') && self.c.digit(end + 1) || self.quantity_after(end) {
             return None;
         }
         // the tail of a number or of a list
-        let tail = i >= 2 && self.sp(i - 1) && value(self.c[i - 2]).is_some();
+        let tail = i >= 2 && self.c.sp(i - 1) && digit(self.c[i - 2]);
         let all = |s: char| seps.chars().all(|c| c == s);
         let thousands = g.len() > 1 && (1..=3).contains(&lens[0]) && lens[1..].iter().all(|&n| n == 3) && (all(' ') || all('.'));
         let date = Self::date(&g);
@@ -447,7 +436,7 @@ impl Pass<'_> {
                 return self.lang == Lang::Fr && first.len() == 10 && first.starts_with('0');
             }
             // 8 (495) 123-45-67
-            let ru = g.len() >= 3 && matches!(first.as_str(), "8" | "1" | "0") && self.at(i + 1 + usize::from(self.sp(i + 1))) == '(' && (8..=12).contains(&total);
+            let ru = g.len() >= 3 && matches!(first.as_str(), "8" | "1" | "0") && self.c.at(i + 1 + usize::from(self.c.sp(i + 1))) == '(' && (8..=12).contains(&total);
             if open1 {
                 let year = first.len() == 4 && !first.starts_with('0');
                 return !year && first.len() <= 5 && lens[1] >= 2 && (if first.starts_with('0') { 7 } else { 8 }..=13).contains(&total);
@@ -527,12 +516,12 @@ impl Pass<'_> {
             }
             None => self.dot(),
         };
-        if w.is_empty() || !self.sp(to) || minor.len() > 2 || dot.is_empty() {
+        if w.is_empty() || !self.c.sp(to) || minor.len() > 2 || dot.is_empty() {
             return false;
         }
-        let k = end + usize::from(self.sp(end));
+        let k = end + usize::from(self.c.sp(end));
         let next: String = self.c[k.min(self.c.len())..].iter().take_while(|c| c.is_alphabetic()).collect();
-        if next.chars().count() > 1 && (crate::per::money(self.lang, &next) || crate::num::scale_word(self.lang, &next).is_some()) || crate::norm::unit_after(self.c, end, self.lang, "2", i).is_some() {
+        if next.chars().count() > 1 && (crate::per::money(self.lang, &next) || crate::num::scale_word(self.lang, &next).is_some()) || crate::norm::unit_after(&self.c, end, self.lang, "2", i).is_some() {
             return false;
         }
         if SOFTWARE.contains(&w.as_str()) {
@@ -544,7 +533,7 @@ impl Pass<'_> {
             return false;
         }
         // Magnus 3.5, Nepo 2.5: points of a match
-        let half = |k: usize| self.dig(k) && matches!(self.at(k + 1), '.' | ',') && self.at(k + 2) == '5' && !self.dig(k + 3);
+        let half = |k: usize| self.c.digit(k) && matches!(self.c.at(k + 1), '.' | ',') && self.c.at(k + 2) == '5' && !self.c.digit(k + 3);
         if minor == "5" && (i.saturating_sub(60)..self.c.len().min(i + 60)).any(|k| k != i && half(k)) {
             return false;
         }
@@ -572,15 +561,15 @@ impl Pass<'_> {
                 return None;
             }
             g.push(self.digits(k, e));
-            if self.at(e) == '.' && self.dig(e + 1) { k = e + 1 } else { break e };
+            if self.c.at(e) == '.' && self.c.digit(e + 1) { k = e + 1 } else { break e };
         };
-        if g.len() < 2 || matches!(self.at(end), ',' | ':' | '/' | '%') && self.dig(end + 1) || self.quantity_after(end) {
+        if g.len() < 2 || matches!(self.c.at(end), ',' | ':' | '/' | '%') && self.c.digit(end + 1) || self.quantity_after(end) {
             return None;
         }
-        let glued = matches!(self.back(i), 'v' | 'V');
+        let glued = matches!(self.c.back(i), 'v' | 'V');
         let v = |s: &str| s.parse::<u32>().unwrap_or(999);
         // `12.34.;`: a period before another mark ends no sentence (12.3.; is a day)
-        let trail = self.at(end) == '.' && matches!(self.at(end + 1), ',' | ';' | ':' | ')') && !(g.len() == 2 && (1..=31).contains(&v(&g[0])) && (1..=12).contains(&v(&g[1])));
+        let trail = self.c.at(end) == '.' && matches!(self.c.at(end + 1), ',' | ';' | ':' | ')') && !(g.len() == 2 && (1..=31).contains(&v(&g[0])) && (1..=12).contains(&v(&g[1])));
         let (word, mark, _) = self.word_before(i);
         // Update 1.2.24 is a version; Update: 1.2.24 may be a day
         let numbered = glued || g.len() == 2 && !mark && self.version_of(i, &g[1], end) || trail || NUMBERED.contains(&word.as_str()) || g.len() == 3 && !mark && matches!(word.as_str(), "update" | "release");
@@ -596,7 +585,7 @@ impl Pass<'_> {
         let dot = self.dot();
         let words: Vec<String> = g.iter().map(|x| if x.len() > 3 || x.len() > 1 && x.starts_with('0') { self.each(x) } else if self.lang == Lang::De && x == "1" { "eins".into() } else { self.number(x) }).collect();
         // Server 3 192.168.0.1: a group of three digits after a number and a space would be a thousand; `pass` puts a comma for the space
-        let apart = if words[0].len() == 3 && value(words[0].chars().next()?).is_some() && self.back(i) == ' ' && i > 1 && value(self.c[i - 2]).is_some() { " " } else { "" };
+        let apart = if words[0].len() == 3 && digit(words[0].chars().next()?) && self.c.back(i) == ' ' && i > 1 && digit(self.c[i - 2]) { " " } else { "" };
         // (de: eins Punkt fünf, though ein Punkt)
         Some((apart.to_string() + &words.join(&if self.lang == Lang::Ja { "点".to_string() } else if dot.is_empty() { " ".to_string() } else { format!(" {dot} ") }), end + usize::from(trail)))
     }
@@ -624,9 +613,9 @@ impl Pass<'_> {
         if e == i {
             return None;
         }
-        let e = if matches!(self.at(e), '.' | ',') && self.dig(e + 1) { self.run(e + 1) } else { e };
-        let next = self.at(e);
-        (!(next.is_alphanumeric() && !matches!(next, 'x' | 'X' | 'х')) && !(matches!(next, '.' | ',' | '/') && self.dig(e + 1))).then_some(e)
+        let e = if matches!(self.c.at(e), '.' | ',') && self.c.digit(e + 1) { self.run(e + 1) } else { e };
+        let next = self.c.at(e);
+        (!(next.is_alphanumeric() && !matches!(next, 'x' | 'X' | 'х')) && !(matches!(next, '.' | ',' | '/') && self.c.digit(e + 1))).then_some(e)
     }
 
     /// The numbers and operators from the number at `i` on, and which of the numbers that is.
@@ -638,9 +627,9 @@ impl Pass<'_> {
         let mut ops: Vec<(Op, bool)> = Vec::new();
         loop {
             let e = nums.last()?.1;
-            let sp = self.sp(e);
+            let sp = self.c.sp(e);
             let o = e + usize::from(sp);
-            let op = match self.at(o) {
+            let op = match self.c.at(o) {
                 '+' => Op::Plus,
                 '\u{2212}' => Op::Minus,
                 '-' | '–' => Op::Hyphen,
@@ -652,9 +641,9 @@ impl Pass<'_> {
                 '=' => Op::Equal,
                 _ => break,
             };
-            let a = o + 1 + usize::from(sp && self.sp(o + 1));
+            let a = o + 1 + usize::from(sp && self.c.sp(o + 1));
             // (`3 -4`, `3 x4`: not a sum) 0x10 is a hexadecimal number
-            if sp != self.sp(o + 1) || !self.dig(a) || matches!(self.at(o), 'x' | 'X') && !sp && self.digits(nums.last()?.0, e) == "0" {
+            if sp != self.c.sp(o + 1) || !self.c.digit(a) || matches!(self.c.at(o), 'x' | 'X') && !sp && self.digits(nums.last()?.0, e) == "0" {
                 break;
             }
             let Some(e2) = self.operand(a) else { break };
@@ -676,7 +665,7 @@ impl Pass<'_> {
         let (nums, ops) = (&ch.nums[from..], &ch.ops[from..]);
         // `= ?` after the last number
         let last = nums.last()?.1;
-        let open = self.at(last + usize::from(self.sp(last))) == '=';
+        let open = self.c.at(last + usize::from(self.c.sp(last))) == '=';
         let equal = open || ch.equal > from;
         // two signs that these languages have no symbol word for: Unicode CLDR (common/annotations)
         let (plus, equals) = match self.lang {
@@ -688,25 +677,25 @@ impl Pass<'_> {
         if ch.other <= from && equals.is_empty() {
             return None;
         }
-        let after_equal = (0..i).rev().find(|&k| !self.sp(k)).is_some_and(|k| self.c[k] == '=');
+        let after_equal = (0..i).rev().find(|&k| !self.c.sp(k)).is_some_and(|k| self.c[k] == '=');
         let equal = equal || after_equal;
         let sure = equal || ch.sure > from;
         // nothing but the sum between two stops
         let bare = || {
-            let b = (0..i).rev().find(|&k| !self.sp(k)).map(|k| self.c[k]);
+            let b = (0..i).rev().find(|&k| !self.c.sp(k)).map(|k| self.c[k]);
             let mut k = last;
-            while self.sp(k) {
+            while self.c.sp(k) {
                 k += 1;
             }
-            b.is_none_or(|c| matches!(c, '.' | '!' | '?' | ';' | '\n' | '(')) && (k >= self.c.len() || matches!(self.at(k), '.' | ',' | '!' | '?' | ';' | '\n' | ')'))
+            b.is_none_or(|c| matches!(c, '.' | '!' | '?' | ';' | '\n' | '(')) && (k >= self.c.len() || matches!(self.c.at(k), '.' | ',' | '!' | '?' | ';' | '\n' | ')'))
         };
         let val = |k: usize| self.digits(nums[k].0, self.run(nums[k].0)).parse::<u128>().unwrap_or(0);
         let mut out = String::new();
         let mut changed = false;
         // the last number may have a unit, which reads digits
         let unit = {
-            let k = last + usize::from(self.sp(last));
-            self.at(k).is_alphabetic() || matches!(self.at(k), '%' | '°') || self.quantity_after(last)
+            let k = last + usize::from(self.c.sp(last));
+            self.c.at(k).is_alphabetic() || matches!(self.c.at(k), '%' | '°') || self.quantity_after(last)
         };
         let words = |k: usize, op: Option<Op>| -> String {
             let (a, b) = nums[k];
@@ -724,7 +713,7 @@ impl Pass<'_> {
                 Op::Minus => minus.as_str(),
                 Op::Hyphen if sure || sp && two && bare() && val(k) > val(k + 1) => minus.as_str(),
                 // a size (`3 x 4 m`) has the word of the unit tables
-                Op::Times if !sure && sp && self.lang == Lang::En && self.at(nums[k].1 + 1) != '×' => "",
+                Op::Times if !sure && sp && self.lang == Lang::En && self.c.at(nums[k].1 + 1) != '×' => "",
                 Op::Times if !sure && sp => Some(crate::units::lang(self.lang).map_or("", |u| u.times)).filter(|w| !w.is_empty()).unwrap_or(times.as_str()),
                 Op::Times if sure => times.as_str(),
                 Op::Over => over.as_str(),
@@ -794,7 +783,7 @@ impl Pass<'_> {
     /// `host.com`.
     fn address(&self, i: usize) -> Option<(String, usize)> {
         let word = self.c[i..].iter().take_while(|c| c.is_ascii_alphanumeric()).count();
-        if !matches!(self.at(i + word), '.' | '-' | '_' | '@' | ':' | '+') {
+        if !matches!(self.c.at(i + word), '.' | '-' | '_' | '@' | ':' | '+') {
             return None;
         }
         let part = |c: char| c.is_ascii_alphanumeric() || matches!(c, '.' | '-' | '_' | '@' | '/' | ':' | '%' | '+' | '~' | '?' | '=' | '&' | '#');
@@ -815,7 +804,7 @@ impl Pass<'_> {
         let labels = name.split('.').all(|l| !l.is_empty()) && name.contains('.');
         let web = !scheme.is_empty() || host.to_ascii_lowercase().starts_with("www.") || crate::TLD.contains(&tld.to_ascii_lowercase().as_str()) && name.bytes().any(|b| b.is_ascii_lowercase());
         // a lone file or product name (`setup.exe`, `Node.js`) is an address of two parts; `U.S.` and `3.pdf` are not
-        if !labels || !tld.bytes().all(|b| b.is_ascii_alphabetic()) || tld.len() < 2 || !(mail || web) || mail && host.starts_with('@') || self.at(e).is_alphanumeric() {
+        if !labels || !tld.bytes().all(|b| b.is_ascii_alphabetic()) || tld.len() < 2 || !(mail || web) || mail && host.starts_with('@') || self.c.at(e).is_alphanumeric() {
             return None;
         }
         // the period after an abbreviation or a sentence that lost its space: `Ende.It`
@@ -914,63 +903,58 @@ pub(crate) fn sign_name(lang: Lang, k: usize) -> &'static str {
     }
 }
 
-/// The digit a character stands for, in any script.
-fn value(c: char) -> Option<char> {
-    if c.is_ascii_digit() { Some(c) } else if c.is_ascii() { None } else { crate::native_digit(c) }
-}
-
 /// The text with these numbers and signs in words; `None` when there are none.
 pub fn pass(text: &str, lang: Lang) -> Option<String> {
     let b = text.as_bytes();
-    let digit = b.iter().any(|x| x.is_ascii_digit()) || !text.is_ascii() && text.chars().any(|c| !c.is_ascii() && crate::native_digit(c).is_some());
-    let p = Pass { c: &[], lang: if lang == Lang::ZhTw { lang } else { lang.base() }, say: entry(lang), chain: RefCell::new(None) };
+    let digits = b.iter().any(|x| x.is_ascii_digit()) || !text.is_ascii() && text.chars().any(|c| !c.is_ascii() && crate::native_digit(c).is_some());
+    let p = Pass { c: Cursor(&[]), lang: if lang == Lang::ZhTw { lang } else { lang.base() }, say: entry(lang), chain: RefCell::new(None) };
     // (these read their own versions and addresses)
     let en = lang.base() == Lang::En || p.han();
     // a sign between two letters or digits, or before one: an address, a hashtag
     let web = !en && b.windows(2).any(|w| matches!(w[0], b'.' | b'@' | b'#' | b'/') && (w[1].is_ascii_alphanumeric() || w[0] == b'#' && w[1] >= 0x80 || w[0] == b'/' && w[1] == b'/'));
-    if !digit && !web {
+    if !digits && !web {
         return None;
     }
     let c: Vec<char> = text.chars().collect();
-    let p = Pass { c: &c, ..p };
+    let p = Pass { c: Cursor(&c), ..p };
     let mut out = String::with_capacity(text.len() + 32);
     let (mut i, mut changed) = (0, false);
     while i < c.len() {
         let x = c[i];
-        let prev = p.back(i);
-        let found = if value(x).is_some() || matches!(x, '+' | '(') && (p.dig(i + 1) || p.at(i + 1) == '(') {
-            if !digit {
+        let prev = p.c.back(i);
+        let found = if digit(x) || matches!(x, '+' | '(') && (p.c.digit(i + 1) || p.c.at(i + 1) == '(') {
+            if !digits {
                 None
             } else {
-                let glued = matches!(prev, 'v' | 'V') && !p.back(i.max(1) - 1).is_alphanumeric();
+                let glued = matches!(prev, 'v' | 'V') && !p.c.back(i.max(1) - 1).is_alphanumeric();
                 let joined = matches!(prev, '.' | ',' | '/' | ':' | '-' | '–' | '€' | '$' | '£' | '#' | '_' | '@') && i > 1 && (c[i - 2].is_alphanumeric() || matches!(prev, '€' | '$' | '£' | '#'));
                 // (letters of a script without spaces may stand before a number)
                 let letter = prev.is_alphanumeric() && !(crate::text::unspaced(prev) || (0xAC00..=0xD7A3).contains(&(prev as u32)));
                 if !letter && !joined || glued {
                     let own_phone = matches!(p.lang, Lang::En | Lang::De);
                     let n = (!own_phone && !glued).then(|| p.phone(i)).flatten();
-                    let n = n.or_else(|| (!en && value(x).is_some()).then(|| p.dotted(i)).flatten());
-                    n.or_else(|| (value(x).is_some() && !glued).then(|| p.sum(i)).flatten())
+                    let n = n.or_else(|| (!en && digit(x)).then(|| p.dotted(i)).flatten());
+                    n.or_else(|| (digit(x) && !glued).then(|| p.sum(i)).flatten())
                 } else {
                     None
                 }
             }
-        } else if x == 'º' && value(prev).is_some() | (prev == ' ' && i > 1 && value(c[i - 2]).is_some()) && matches!(p.at(i + 1), 'C' | 'F') && !p.at(i + 2).is_alphanumeric() {
+        } else if x == 'º' && digit(prev) | (prev == ' ' && i > 1 && digit(c[i - 2])) && matches!(p.c.at(i + 1), 'C' | 'F') && !p.c.at(i + 2).is_alphanumeric() {
             // 100ºC typed with the ordinal sign
-            Some((format!("°{}", p.at(i + 1)), i + 2))
-        } else if x == 'º' && (value(prev).is_some() || prev == ' ') && p.at(i + 1) == ' ' && matches!(p.at(i + 2), 'C' | 'F') && !p.at(i + 3).is_alphanumeric() && {
+            Some((format!("°{}", p.c.at(i + 1)), i + 2))
+        } else if x == 'º' && (digit(prev) || prev == ' ') && p.c.at(i + 1) == ' ' && matches!(p.c.at(i + 2), 'C' | 'F') && !p.c.at(i + 3).is_alphanumeric() && {
             let k = if prev == ' ' { i - 1 } else { i };
             let a = c[..k].iter().rposition(|x| !x.is_ascii_digit()).map_or(0, |a| a + 1);
             let decimal = a > 1 && matches!(c[a - 1], ',' | '.') && c[a - 2].is_ascii_digit();
-            a < k && (decimal || !crate::norm::ordinal_letter(&c, a, k, p.at(i + 2)))
+            a < k && (decimal || !crate::norm::ordinal_letter(&c, a, k, p.c.at(i + 2)))
         } {
             // 38º C, but 2º C is a school class
-            Some((format!("°{}", p.at(i + 2)), i + 3))
-        } else if x == 'º' && value(prev).is_some() && !p.at(i + 1).is_alphanumeric() && matches!(p.lang.code(), "es" | "pt" | "it" | "ca" | "fr" | "gl" | "ast") {
+            Some((format!("°{}", p.c.at(i + 2)), i + 3))
+        } else if x == 'º' && digit(prev) && !p.c.at(i + 1).is_alphanumeric() && matches!(p.lang.code(), "es" | "pt" | "it" | "ca" | "fr" | "gl" | "ast") {
             let a = c[..i].iter().rposition(|x| !x.is_ascii_digit()).map_or(0, |a| a + 1);
             let n = c[a..i].iter().collect::<String>().parse::<u32>().unwrap_or(0);
             let decimal = a > 1 && c[a - 1] == ',' && c[a - 2].is_ascii_digit();
-            let class = p.at(i + 1) == ' ' && p.at(i + 2).is_uppercase() && !p.at(i + 3).is_alphanumeric() && !decimal && crate::norm::ordinal_letter(&c, a, i, p.at(i + 2));
+            let class = p.c.at(i + 1) == ' ' && p.c.at(i + 2).is_uppercase() && !p.c.at(i + 3).is_alphanumeric() && !decimal && crate::norm::ordinal_letter(&c, a, i, p.c.at(i + 2));
             match p.lang.code() {
                 // 3º B: a school class, as 3r B and 3e B
                 "ca" if class => Some((["è", "r", "n", "r", "t"].get(n as usize).unwrap_or(&"è").to_string(), i + 1)),
@@ -983,7 +967,7 @@ pub fn pass(text: &str, lang: Lang) -> Option<String> {
             }
         } else if web && x.is_ascii_alphabetic() && !(prev.is_alphanumeric() || matches!(prev, '.' | '@' | '-' | '_' | '/')) {
             p.address(i)
-        } else if web && x == '#' && !p.sign(HASH).is_empty() && p.at(i + 1).is_alphabetic() && !(prev.is_alphanumeric() || prev == '&' || prev == '#') {
+        } else if web && x == '#' && !p.sign(HASH).is_empty() && p.c.at(i + 1).is_alphabetic() && !(prev.is_alphanumeric() || prev == '&' || prev == '#') {
             Some((format!("{} ", p.sign(HASH)), i + 1))
         } else {
             None
@@ -999,12 +983,12 @@ pub fn pass(text: &str, lang: Lang) -> Option<String> {
                     out.push(',');
                 }
                 out.push_str(&w);
-                if apart && p.at(e).is_alphanumeric() && !w.ends_with(' ') {
+                if apart && p.c.at(e).is_alphanumeric() && !w.ends_with(' ') {
                     out.push(' ');
                 }
                 (i, changed) = (e, true);
             }
-            None if value(x).is_some() => {
+            None if digit(x) => {
                 // the whole number, so that nothing starts inside it
                 let e = p.run(i);
                 out.extend(&c[i..e]);

@@ -13,6 +13,7 @@
 use std::sync::OnceLock;
 
 use crate::stress::Accents;
+use crate::cursor::Cursor;
 use crate::Out;
 
 pub const IMPLEMENTED: bool = true;
@@ -382,10 +383,9 @@ pub(crate) fn bosnian_text(text: &str) -> Option<String> {
     let src = text;
     let text = &*text.replace("с\u{301}", "ś").replace("з\u{301}", "ź").replace("С\u{301}", "Ś").replace("З\u{301}", "Ź");
     let c: Vec<char> = text.chars().collect();
-    let at = |i: usize| c.get(i).copied().unwrap_or('\n');
-    let dig = |i: usize| at(i).is_ascii_digit();
-    let gap = |i: usize| i + usize::from(matches!(at(i), ' ' | '\u{a0}'));
-    let word = |i: usize| -> String { c.get(i..).unwrap_or(&[]).iter().take_while(|c| c.is_alphabetic()).collect() };
+    let t = Cursor(&c);
+    let gap = |i: usize| i + usize::from(matches!(t.at(i), ' ' | '\u{a0}'));
+    let word = |i: usize| t.word(i).0;
     let mark = |i: usize| match word(i).as_str() {
         "KM" | "КМ" => Some(i + 2),
         "BAM" => Some(i + 3),
@@ -394,7 +394,7 @@ pub(crate) fn bosnian_text(text: &str) -> Option<String> {
     // the end of the number at i: 1.250,75; 1 250
     let number = |i: usize| {
         let mut e = i;
-        while dig(e) || matches!(at(e), '.' | ',') && dig(e + 1) || matches!(at(e), ' ' | '\u{a0}') && (e - i <= 3 || c[i..e].contains(&' ')) && (1..4).all(|k| dig(e + k)) && !dig(e + 4) {
+        while t.dig(e) || matches!(t.at(e), '.' | ',') && t.dig(e + 1) || matches!(t.at(e), ' ' | '\u{a0}') && (e - i <= 3 || c[i..e].contains(&' ')) && (1..4).all(|k| t.dig(e + k)) && !t.dig(e + 4) {
             e += 1;
         }
         e
@@ -417,7 +417,7 @@ pub(crate) fn bosnian_text(text: &str) -> Option<String> {
                 out.push_str(if n == 3 { "BiH" } else { "FBiH" });
                 i += n;
                 // БиХ-а: the ending in the letters of its acronym
-                let end = if at(i) == '-' { word(i + 1) } else { String::new() };
+                let end = if t.at(i) == '-' { word(i + 1) } else { String::new() };
                 if (1..=3).contains(&end.chars().count()) {
                     out.push('-');
                     out.push_str(&crate::dates::latin(&end));
@@ -426,7 +426,7 @@ pub(crate) fn bosnian_text(text: &str) -> Option<String> {
                 continue;
             }
             // KM 20
-            if let Some(e) = mark(i).map(gap).filter(|&e| dig(e) && !(i > 1 && c[i - 1] == ' ' && c[i - 2].is_ascii_digit())) {
+            if let Some(e) = mark(i).map(gap).filter(|&e| t.dig(e) && !(i > 1 && c[i - 1] == ' ' && c[i - 2].is_ascii_digit())) {
                 let end = number(e);
                 let n: Option<u128> = c[e..end].iter().collect::<String>().parse().ok();
                 out.extend(&c[e..end]);
@@ -439,7 +439,7 @@ pub(crate) fn bosnian_text(text: &str) -> Option<String> {
             i += n;
             continue;
         }
-        if !start || !dig(i) {
+        if !start || !t.dig(i) {
             out.push(c[i]);
             i += 1;
             continue;
@@ -449,7 +449,7 @@ pub(crate) fn bosnian_text(text: &str) -> Option<String> {
         let (int, frac) = written.split_once(',').unwrap_or((&written, ""));
         let n: Option<u128> = int.chars().filter(char::is_ascii_digit).collect::<String>().parse().ok().filter(|_| !frac.contains(['.', ',']));
         // 1 €
-        if let (Some(n), true, '€') = (n, frac.is_empty(), at(gap(e))) {
+        if let (Some(n), true, '€') = (n, frac.is_empty(), t.at(gap(e))) {
             if form(n) == 0 {
                 out.push_str(&format!("{written} euro"));
                 i = gap(e) + 1;
@@ -461,7 +461,7 @@ pub(crate) fn bosnian_text(text: &str) -> Option<String> {
         let mut k = gap(e);
         if scaled {
             k += scale.chars().count();
-            k = gap(k + usize::from(at(k) == '.'));
+            k = gap(k + usize::from(t.at(k) == '.'));
         }
         let Some((end, n)) = mark(k).zip(n) else {
             out.push_str(&written);

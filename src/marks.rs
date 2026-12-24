@@ -8,6 +8,7 @@
 //! isiqingatha, theluthi, robo, កន្លះ, ခွဲ (facts, no text copied); weekday names and their short forms: Unicode CLDR
 //! (common/main, Unicode-3.0).
 
+use crate::cursor::Cursor;
 use crate::Lang;
 
 /// The words of the common fractions of a language.
@@ -263,35 +264,14 @@ pub(crate) fn reads_week(lang: Lang) -> bool {
 }
 
 struct Pass<'a> {
-    c: &'a [char],
+    c: Cursor<'a>,
     lang: Lang,
 }
 
 impl Pass<'_> {
-    fn at(&self, i: usize) -> char {
-        self.c.get(i).copied().unwrap_or('\n')
-    }
-    fn back(&self, i: usize) -> char {
-        i.checked_sub(1).map_or('\n', |k| self.c[k])
-    }
-    fn dig(&self, i: usize) -> bool {
-        self.at(i).is_ascii_digit()
-    }
-    fn run(&self, i: usize) -> usize {
-        i + self.c.get(i..).map_or(0, |r| r.iter().take_while(|c| c.is_ascii_digit()).count())
-    }
-    fn sp(&self, i: usize) -> bool {
-        matches!(self.at(i), ' ' | '\u{a0}' | '\u{202f}')
-    }
-    fn text(&self, a: usize, b: usize) -> String {
-        self.c[a..b].iter().collect()
-    }
     /// Four digits that are a year.
     fn year(&self, a: usize, b: usize) -> bool {
-        b == a + 4 && matches!(self.at(a), '1' | '2')
-    }
-    fn word_end(&self, i: usize) -> usize {
-        i + self.c.get(i..).map_or(0, |r| r.iter().take_while(|&&c| c.is_alphabetic() || crate::text::is_script_mark(c)).count())
+        b == a + 4 && matches!(self.c.at(a), '1' | '2')
     }
 
     /// Is `w` a measure: a word of the unit table, or one of kitchen and clock?
@@ -303,15 +283,15 @@ impl Pass<'_> {
 
     /// A common fraction at `i`: which one and where it ends.
     fn fraction(&self, i: usize) -> Option<(usize, usize)> {
-        if let Some((_, k)) = VULGAR.iter().find(|(c, _)| *c == self.at(i)) {
+        if let Some((_, k)) = VULGAR.iter().find(|(c, _)| *c == self.c.at(i)) {
             return Some((*k, i + 1));
         }
-        if !self.dig(i) || self.dig(i + 1) || !matches!(self.at(i + 1), '/' | '⁄') || !self.dig(i + 2) || self.dig(i + 3) || matches!(self.at(i + 3), '/' | '⁄') {
+        if !self.c.dig(i) || self.c.dig(i + 1) || !matches!(self.c.at(i + 1), '/' | '⁄') || !self.c.dig(i + 2) || self.c.dig(i + 3) || matches!(self.c.at(i + 3), '/' | '⁄') {
             return None;
         }
-        let t: String = [self.at(i), '/', self.at(i + 2)].iter().collect();
+        let t: String = [self.c.at(i), '/', self.c.at(i + 2)].iter().collect();
         // 1/2-3: something else
-        if matches!(self.at(i + 3), '-' | '–') && self.dig(i + 4) || matches!(self.at(i + 3), '.' | ',') && self.dig(i + 4) {
+        if matches!(self.c.at(i + 3), '-' | '–') && self.c.dig(i + 4) || matches!(self.c.at(i + 3), '.' | ',') && self.c.dig(i + 4) {
             return None;
         }
         SLASHED.iter().position(|s| *s == t).map(|k| (k, i + 3))
@@ -323,14 +303,14 @@ impl Pass<'_> {
         let (whole, at) = match self.fraction(i) {
             Some(_) => (None, i),
             None => {
-                let e = self.run(i);
+                let e = self.c.run(i);
                 // (In 2019 1/3 of the people: a year is no whole part)
                 if e == i || e - i > 4 || self.year(i, e) {
                     return None;
                 }
-                let k = e + usize::from(self.sp(e));
+                let k = e + usize::from(self.c.sp(e));
                 // (`3 1/2`: a whole number and a fraction; `31/2` is not)
-                if k == e && self.dig(k) {
+                if k == e && self.c.dig(k) {
                     return None;
                 }
                 (Some((i, e)), k)
@@ -338,13 +318,13 @@ impl Pass<'_> {
         };
         let (which, end) = self.fraction(at)?;
         // English, German, ... read a fraction that stands alone themselves
-        let next = end + usize::from(self.sp(end));
-        let word = self.text(next, self.word_end(next));
-        if end < self.c.len() && self.at(end).is_alphanumeric() && !crate::text::unspaced(self.at(end)) && VULGAR.iter().all(|(c, _)| *c != self.at(at)) {
+        let next = end + usize::from(self.c.sp(end));
+        let word = self.c.text(next, self.c.word_end(next));
+        if end < self.c.len() && self.c.at(end).is_alphanumeric() && !crate::text::unspaced(self.c.at(end)) && VULGAR.iter().all(|(c, _)| *c != self.c.at(at)) {
             return None;
         }
         // den 3/4 2025: a date
-        if whole.is_none() && matches!(self.lang, Lang::Sv | Lang::Da | Lang::Nb) && self.run(next) == next + 4 && self.dig(next) {
+        if whole.is_none() && matches!(self.lang, Lang::Sv | Lang::Da | Lang::Nb) && self.c.run(next) == next + 4 && self.c.dig(next) {
             return None;
         }
         // a day of the month: ngày 1/2, tanggal 1/2, día 1/2
@@ -357,14 +337,14 @@ impl Pass<'_> {
             None if matches!(self.lang, Lang::De | Lang::Fr | Lang::Es | Lang::It | Lang::Pt | Lang::Ca | Lang::Ro | Lang::En | Lang::Nl | Lang::Sv | Lang::Da | Lang::Nb | Lang::Af | Lang::Lb) => "1",
             None => "0.5",
         };
-        let unit = crate::norm::unit_after(self.c, end, self.lang, num, i).map(|(w, e)| (w.strip_prefix('*').map_or(w.clone(), |p| p.split_once([' ', '\'']).map_or(p, |x| x.1).to_string()), e));
+        let unit = crate::norm::unit_after(&self.c, end, self.lang, num, i).map(|(w, e)| (w.strip_prefix('*').map_or(w.clone(), |p| p.split_once([' ', '\'']).map_or(p, |x| x.1).to_string()), e));
         // den 3/4, d. 3/4, lördag 3/4, 1/2 kl 10: a day and a month; den 1/2 liter is a half
         if whole.is_none() && matches!(self.lang, Lang::Sv | Lang::Da | Lang::Nb) {
             let b = self.before(i);
             // the unit in words: den 1/2 liter; den 1/4 som återstår
             let measure = self.measure(&word) || matches!(word.as_str(), "som" | "av" | "af");
             let weekday = || WEEKS.iter().find(|x| x.lang == self.lang).is_some_and(|x| x.from.iter().any(|d| b.starts_with(d)));
-            let d = || self.sp(i.max(1) - 1) && self.back(i - 1) == '.' && matches!(self.back(i.max(2) - 2), 'd' | 'D') && !self.back(i.max(3) - 3).is_alphanumeric();
+            let d = || self.c.sp(i.max(1) - 1) && self.c.back(i - 1) == '.' && matches!(self.c.back(i.max(2) - 2), 'd' | 'D') && !self.c.back(i.max(3) - 3).is_alphanumeric();
             if matches!(word.as_str(), "kl" | "klokken" | "klokka" | "klockan") || unit.is_none() && !measure && (b == "den" || d() || weekday()) {
                 return None;
             }
@@ -395,12 +375,12 @@ impl Pass<'_> {
             }
             // alone, the languages with a reader of fractions keep it: un medio, um meio
             if w.is_empty() || which == 0 && noun.is_empty() && matches!(self.lang, Lang::Es | Lang::It | Lang::Pt | Lang::Pl | Lang::Cs | Lang::Uk | Lang::El) {
-                return VULGAR.iter().any(|(c, _)| *c == self.at(at)).then(|| (SLASHED[which].to_string(), end));
+                return VULGAR.iter().any(|(c, _)| *c == self.c.at(at)).then(|| (SLASHED[which].to_string(), end));
             }
             let w = if which == 0 && noun.is_empty() { w.strip_suffix(" de").unwrap_or(w) } else { w };
             return Some(tail(w.to_string()));
         };
-        let d = self.text(a, b);
+        let d = self.c.text(a, b);
         let n: u32 = d.parse().ok()?;
         if which != 0 {
             let q = |s: &str, n: u32| Some(format!("{s} {n}"));
@@ -474,11 +454,11 @@ impl Pass<'_> {
             if p.lang == Lang::Ar {
                 // ساعة ونصف; the dialects have their own word
                 let half = if self.lang == Lang::Ar { half.to_string() } else { format!(" و{}", crate::text::fraction_words(self.lang, 1, 2).unwrap_or("نِصْف")) };
-                let e = unit.as_ref().map_or(self.word_end(next), |u| u.1);
-                return Some((if n == 1 { format!("{}{half}", self.text(next, e)) } else { format!("{w}{}{half}", self.text(end, e)) }, e));
+                let e = unit.as_ref().map_or(self.c.word_end(next), |u| u.1);
+                return Some((if n == 1 { format!("{}{half}", self.c.text(next, e)) } else { format!("{w}{}{half}", self.c.text(end, e)) }, e));
             }
-            let e = unit.as_ref().map_or(self.word_end(next), |u| u.1);
-            return Some((format!("{w}{}{half}", self.text(end, e)), e));
+            let e = unit.as_ref().map_or(self.c.word_end(next), |u| u.1);
+            return Some((format!("{w}{}{half}", self.c.text(end, e)), e));
         }
         Some(tail(ways.replace("{}", &w)))
     }
@@ -489,33 +469,26 @@ impl Pass<'_> {
 
     /// The word before `i`, small letters.
     fn before(&self, i: usize) -> String {
-        let mut e = i;
-        while e > 0 && self.sp(e - 1) {
-            e -= 1;
-        }
-        let mut a = e;
-        while a > 0 && self.c[a - 1].is_alphabetic() {
-            a -= 1;
-        }
-        self.text(a, e).to_lowercase()
+        let e = self.c.trim(i);
+        self.c.text(self.c.letters_start(e), e).to_lowercase()
     }
 
     /// The end of a clock time at `i`: `9:00`, `9h`, `9h30`, `9.00`.
     fn clock(&self, i: usize) -> Option<(usize, char)> {
-        let e = self.run(i);
-        let sep = self.at(e);
-        if e == i || e - i > 2 || self.text(i, e).parse::<u32>().ok()? > 24 || !matches!(sep, ':' | '.' | 'h') {
+        let e = self.c.run(i);
+        let sep = self.c.at(e);
+        if e == i || e - i > 2 || self.c.text(i, e).parse::<u32>().ok()? > 24 || !matches!(sep, ':' | '.' | 'h') {
             return None;
         }
-        let f = self.run(e + 1);
-        let ok = f == e + 3 && self.at(e + 1) < '6' || f == e + 1 && sep == 'h';
-        (ok && !self.at(f).is_alphanumeric() && !(matches!(self.at(f), ':' | '.' | ',') && self.dig(f + 1))).then_some((f, sep))
+        let f = self.c.run(e + 1);
+        let ok = f == e + 3 && self.c.at(e + 1) < '6' || f == e + 1 && sep == 'h';
+        (ok && !self.c.at(f).is_alphanumeric() && !(matches!(self.c.at(f), ':' | '.' | ',') && self.c.dig(f + 1))).then_some((f, sep))
     }
 
     fn dash(&self, i: usize) -> Option<usize> {
-        let sp = self.sp(i);
+        let sp = self.c.sp(i);
         let k = i + usize::from(sp);
-        (matches!(self.at(k), '-' | '–' | '—') && sp == self.sp(k + 1)).then_some(k + 1 + usize::from(sp))
+        (matches!(self.c.at(k), '-' | '–' | '—') && sp == self.c.sp(k + 1)).then_some(k + 1 + usize::from(sp))
     }
 
     /// `2-3 Tage`, `9:00-17:00`, `3:1`, `3-1`.
@@ -524,42 +497,42 @@ impl Pass<'_> {
             if let Some(s2) = self.dash(e) {
                 if let Some((e2, sep2)) = self.clock(s2) {
                     let r = crate::units::lang(self.lang).map_or("", |u| u.range);
-                    if sep == sep2 && !r.is_empty() && !r.starts_with('-') && self.lang != Lang::En && !(sep == '.' && self.text(i, e).len() < 4 && self.before(i).is_empty()) {
+                    if sep == sep2 && !r.is_empty() && !r.starts_with('-') && self.lang != Lang::En && !(sep == '.' && self.c.text(i, e).len() < 4 && self.before(i).is_empty()) {
                         let od = if self.lang == Lang::Pl && self.before(i) != "od" { "od " } else { "" };
-                        return Some((format!("{od}{} {r} {}", self.text(i, e), self.text(s2, e2)), e2));
+                        return Some((format!("{od}{} {r} {}", self.c.text(i, e), self.c.text(s2, e2)), e2));
                     }
                 }
             }
         }
-        let e = self.run(i);
-        if e - i > 3 || e - i > 1 && self.at(i) == '0' {
+        let e = self.c.run(i);
+        if e - i > 3 || e - i > 1 && self.c.at(i) == '0' {
             return None;
         }
-        let a: u32 = self.text(i, e).parse().ok()?;
+        let a: u32 = self.c.text(i, e).parse().ok()?;
         let (w, hyphen) = score(self.lang);
-        if self.at(e) == ':' && self.dig(e + 1) && !w.is_empty() {
-            let e2 = self.run(e + 1);
-            let free = !(self.at(e2).is_alphanumeric() && !crate::text::unspaced(self.at(e2))) && !(matches!(self.at(e2), ':' | '.' | ',' | '/') && self.dig(e2 + 1));
+        if self.c.at(e) == ':' && self.c.dig(e + 1) && !w.is_empty() {
+            let e2 = self.c.run(e + 1);
+            let free = !(self.c.at(e2).is_alphanumeric() && !crate::text::unspaced(self.c.at(e2))) && !(matches!(self.c.at(e2), ':' | '.' | ',' | '/') && self.c.dig(e2 + 1));
             // `3:15` is a time
             if e2 == e + 2 && free {
                 let sp = if self.lang == Lang::Ja { "" } else { " " };
-                return Some((format!("{a}{sp}{w}{sp}{}", self.text(e + 1, e2)), e2));
+                return Some((format!("{a}{sp}{w}{sp}{}", self.c.text(e + 1, e2)), e2));
             }
             return None;
         }
         let s2 = self.dash(e)?;
-        let e2 = self.run(s2);
-        if e2 == s2 || e2 - s2 > 3 || e2 - s2 > 1 && self.at(s2) == '0' || self.at(e2).is_alphanumeric() || matches!(self.at(e2), '-' | '–' | '/' | ':' | '°' | '€' | '$') || matches!(self.at(e2), '.' | ',') && self.dig(e2 + 1) {
+        let e2 = self.c.run(s2);
+        if e2 == s2 || e2 - s2 > 3 || e2 - s2 > 1 && self.c.at(s2) == '0' || self.c.at(e2).is_alphanumeric() || matches!(self.c.at(e2), '-' | '–' | '/' | ':' | '°' | '€' | '$') || matches!(self.c.at(e2), '.' | ',') && self.c.dig(e2 + 1) {
             return None;
         }
         // 50–60 % (elsewhere read with its sign in num.rs)
-        let percent = self.at(e2 + usize::from(self.sp(e2))) == '%';
+        let percent = self.c.at(e2 + usize::from(self.c.sp(e2))) == '%';
         if percent && !matches!(self.lang, Lang::De | Lang::Sv | Lang::Da | Lang::Nb) {
             return None;
         }
-        let b: u32 = self.text(s2, e2).parse().ok()?;
-        let n = e2 + usize::from(self.sp(e2));
-        let noun = self.text(n, self.word_end(n)).to_lowercase();
+        let b: u32 = self.c.text(s2, e2).parse().ok()?;
+        let n = e2 + usize::from(self.c.sp(e2));
+        let noun = self.c.text(n, self.c.word_end(n)).to_lowercase();
         let counted = percent || n > e2 && !noun.is_empty() && !NOT_COUNTED.contains(&noun.as_str());
         let r = range(self.lang);
         if a < b && counted && !r.is_empty() && !(self.lang == Lang::It && b == a + 1) {
@@ -569,7 +542,7 @@ impl Pass<'_> {
             }
             return Some((format!("{a} {r} {b}"), e2));
         }
-        if hyphen && !counted && !self.sp(e) && a < 100 && b < 100 && (noun.is_empty() || !w.is_empty()) {
+        if hyphen && !counted && !self.c.sp(e) && a < 100 && b < 100 && (noun.is_empty() || !w.is_empty()) {
             return Some((format!("{a} {w} {b}"), e2));
         }
         None
@@ -580,31 +553,31 @@ impl Pass<'_> {
         let w = WEEKS.iter().find(|w| w.lang == self.lang)?;
         let day = |i: usize| -> Option<(usize, usize)> {
             // (no name in the table is longer; a line of a script without spaces is one word)
-            let mut e = i + self.c.get(i..).map_or(0, |r| r.iter().take(16).take_while(|&&c| c.is_alphabetic() || crate::text::is_script_mark(c)).count());
-            if self.lang == Lang::Vi && self.dig(e) {
+            let mut e = i + self.c.get(i..).map_or(0, |r| r.iter().take(16).take_while(|&&c| crate::cursor::letter(c)).count());
+            if self.lang == Lang::Vi && self.c.dig(e) {
                 e += 1;
             }
-            let t = self.text(i, e).to_lowercase();
+            let t = self.c.text(i, e).to_lowercase();
             // (German Mo, never the word so or do)
-            if t.is_empty() || matches!(self.lang, Lang::De | Lang::Nl | Lang::En | Lang::Id | Lang::Vi) && t.chars().count() <= 3 && self.lang != Lang::Nl && !self.at(i).is_uppercase() {
+            if t.is_empty() || matches!(self.lang, Lang::De | Lang::Nl | Lang::En | Lang::Id | Lang::Vi) && t.chars().count() <= 3 && self.lang != Lang::Nl && !self.c.at(i).is_uppercase() {
                 return None;
             }
             w.short.iter().position(|s| s.split('|').any(|x| x == t)).map(|k| (k, e))
         };
         let (a, e) = day(i)?;
-        let dot = self.at(e) == '.';
+        let dot = self.c.at(e) == '.';
         let k = e + usize::from(dot);
         let s2 = if matches!(self.lang, Lang::Ko | Lang::Ja) {
-            matches!(self.at(k), '-' | '–' | '~' | '～' | '〜').then_some(k + 1)?
+            matches!(self.c.at(k), '-' | '–' | '~' | '～' | '〜').then_some(k + 1)?
         } else {
             self.dash(k)?
         };
         let (b, e2) = day(s2)?;
-        if a == b || self.at(e2).is_alphanumeric() && !matches!(self.lang, Lang::Ja | Lang::Ko) {
+        if a == b || self.c.at(e2).is_alphanumeric() && !matches!(self.lang, Lang::Ja | Lang::Ko) {
             return None;
         }
         // the period of the abbreviation, unless it also ends the sentence
-        let end = e2 + usize::from(dot && self.at(e2) == '.' && !(e2 + 1 >= self.c.len() || self.at(e2 + 1) == '\n' || self.sp(e2 + 1) && self.at(e2 + 2).is_uppercase()));
+        let end = e2 + usize::from(dot && self.c.at(e2) == '.' && !(e2 + 1 >= self.c.len() || self.c.at(e2 + 1) == '\n' || self.c.sp(e2 + 1) && self.c.at(e2 + 2).is_uppercase()));
         let to = w.to.as_ref().unwrap_or(&w.from)[b];
         let from = w.from[a];
         let [pre, mid] = w.words;
@@ -638,17 +611,17 @@ pub fn pass(text: &str, lang: Lang) -> Option<String> {
         return None;
     }
     let c: Vec<char> = text.chars().collect();
-    let p = Pass { c: &c, lang: if lang == Lang::ZhTw { lang } else { lang.base() } };
+    let p = Pass { c: Cursor(&c), lang: if lang == Lang::ZhTw { lang } else { lang.base() } };
     let mut out = String::with_capacity(text.len() + 32);
     let (mut i, mut changed) = (0, false);
     while i < c.len() {
         let x = c[i];
-        let prev = p.back(i);
+        let prev = p.c.back(i);
         let free = !(prev.is_alphanumeric() && !(crate::text::unspaced(prev) || ('가'..='힣').contains(&prev)))
             && !(matches!(prev, '.' | ',' | '/' | ':' | '-' | '–' | '_' | '#' | '@' | '€' | '$' | '£' | '+') && i > 1 && (c[i - 2].is_alphanumeric() || matches!(prev, '€' | '$' | '£')));
         let found = if x.is_ascii_digit() || VULGAR.iter().any(|(v, _)| *v == x) {
             // (the tail of a number written with spaces)
-            let tail = i > 1 && p.sp(i - 1) && c[i - 2].is_ascii_digit() && !(i > 4 && p.year(i - 5, i - 1) && c[i - 5..i - 1].iter().all(char::is_ascii_digit) && !p.back(i - 5).is_alphanumeric() && p.fraction(i).is_some());
+            let tail = i > 1 && p.c.sp(i - 1) && c[i - 2].is_ascii_digit() && !(i > 4 && p.year(i - 5, i - 1) && c[i - 5..i - 1].iter().all(char::is_ascii_digit) && !p.c.back(i - 5).is_alphanumeric() && p.fraction(i).is_some());
             if free && !tail { p.mixed(i).or_else(|| x.is_ascii_digit().then(|| p.between(i)).flatten()) } else { None }
         } else if days && free && x.is_alphabetic() {
             p.weekdays(i)
@@ -667,14 +640,14 @@ pub fn pass(text: &str, lang: Lang) -> Option<String> {
                 }
             }
             out.push_str(&w);
-            if p.at(e).is_alphanumeric() && !crate::text::unspaced(p.at(e)) {
+            if p.c.at(e).is_alphanumeric() && !crate::text::unspaced(p.c.at(e)) {
                 out.push(' ');
             }
             (i, changed) = (e, true);
             continue;
         }
         // whole numbers and words, so that nothing starts inside them
-        let e = if x.is_ascii_digit() { p.run(i) } else if x.is_alphabetic() && !crate::text::unspaced(x) { p.word_end(i) } else { i + 1 };
+        let e = if x.is_ascii_digit() { p.c.run(i) } else if x.is_alphabetic() && !crate::text::unspaced(x) { p.c.word_end(i) } else { i + 1 };
         out.extend(&c[i..e.max(i + 1)]);
         i = e.max(i + 1);
     }

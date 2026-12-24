@@ -7,12 +7,13 @@
 //! kambarių); pl, pl.wikipedia.org, Kropka (lata 20. "lata dwudzieste", t. 16. "tom szesnasty"); tr, tr.wikipedia.org, Kesme işareti; fi, the
 //! sources of fi.rs.
 
+use crate::cursor::Cursor;
 use crate::fi::Case;
 use crate::slavic_num::Form;
 use crate::{num, Lang};
 
 struct At<'a> {
-    c: &'a [char],
+    c: Cursor<'a>,
     /// the number
     e: usize,
     n: u128,
@@ -21,25 +22,15 @@ struct At<'a> {
 }
 
 impl At<'_> {
-    fn ch(&self, i: usize) -> char {
-        self.c.get(i).copied().unwrap_or(' ')
-    }
-
-    /// The word that starts at `i` and its end.
-    fn word(&self, i: usize) -> (String, usize) {
-        let e = (i..self.c.len()).find(|&k| !self.c[k].is_alphabetic()).unwrap_or(self.c.len());
-        (self.c[i.min(e)..e].iter().collect(), e)
-    }
-
     /// The ending behind a hyphen or an apostrophe.
     fn ending(&self) -> Option<(String, usize)> {
-        let (w, e) = matches!(self.ch(self.e), '-' | '‑' | '–' | '\'' | '’').then(|| self.word(self.e + 1))?;
-        (!w.is_empty() && w.chars().all(char::is_lowercase) && self.ch(e) != '-').then_some((w, e))
+        let (w, e) = matches!(self.c.at(self.e), '-' | '‑' | '–' | '\'' | '’').then(|| self.c.word(self.e + 1))?;
+        (!w.is_empty() && w.chars().all(char::is_lowercase) && self.c.at(e) != '-').then_some((w, e))
     }
 
     /// The noun behind one space.
     fn noun(&self) -> Option<String> {
-        let (w, _) = matches!(self.ch(self.e), ' ' | '\u{a0}' | '\u{202f}').then(|| self.word(self.e + 1))?;
+        let (w, _) = self.c.sp(self.e).then(|| self.c.word(self.e + 1))?;
         (!w.is_empty()).then_some(w)
     }
 }
@@ -68,9 +59,8 @@ pub(crate) fn pass(text: &str, lang: Lang) -> Option<String> {
         let n = c[i..e].iter().collect::<String>().parse::<u128>().ok().filter(|_| c[i] != '0');
         let said = n.filter(|_| free && !open).and_then(|n| {
             let end = c[..i].iter().rposition(|x| !x.is_whitespace()).map_or(0, |k| k + 1);
-            let start = c[..end].iter().rposition(|x| !x.is_alphabetic()).map_or(0, |k| k + 1);
-            let prev = c[start..end].iter().collect::<String>().to_lowercase();
-            let x = At { c: &c, e, n, prev };
+            let c = Cursor(&c);
+            let x = At { c, e, n, prev: c.text(c.letters_start(end), end).to_lowercase() };
             match lang {
                 Lang::Hu => hu(&x),
                 Lang::Fi => fi(&x),
@@ -110,9 +100,8 @@ fn hu(x: &At) -> Said {
         "ban", "ben", "ra", "re", "tól", "től", "ból", "ből", "ról", "ről", "nál", "nél", "hoz", "hez", "höz", "nak", "nek", "ig", "ért", "kor", "ként", "szor", "szer", "ször", "féle",
         "tal", "tel", "szal", "zal", "zel", "cal", "cel", "mal", "mel", "rel", "gyel", "nal", "nel", "val", "vel",
     ];
-    const MONTHS: &[&str] = &["január", "február", "március", "április", "május", "június", "július", "augusztus", "szeptember", "október", "november", "december"];
     let (end, e) = x.ending()?;
-    if MONTHS.contains(&x.prev.as_str()) {
+    if crate::norm::months(Lang::Hu).contains(&x.prev.as_str()) {
         return None;
     }
     let adjective = ["as", "es", "os", "ös"].iter().find_map(|a| end.strip_prefix(a)).is_some_and(|r| {
@@ -257,11 +246,11 @@ fn lt(x: &At) -> Said {
 
 /// 20. rocznica, w 3. rozdziale: an ordinal in the form of the noun behind it; `lata 90.`, `w latach 50.`
 fn pl(x: &At) -> Said {
-    if x.ch(x.e) != '.' {
+    if x.c.at(x.e) != '.' {
         return None;
     }
     let after = x.e + 1;
-    let (noun, _) = if x.ch(after) == ' ' { x.word(after + 1) } else { (String::new(), 0) };
+    let (noun, _) = if x.c.at(after) == ' ' { x.c.word(after + 1) } else { (String::new(), 0) };
     if x.n % 10 == 0 && (10..100).contains(&x.n) {
         let end = match x.prev.as_str() {
             "lata" => Some("e"),
@@ -306,7 +295,7 @@ fn pl(x: &At) -> Said {
 
 /// 6'da, 1913’te, 4'e: the ending belongs to the last number word, written without an apostrophe.
 fn tr(x: &At) -> Said {
-    let (end, e) = x.ending().filter(|(w, _)| x.ch(x.e) != '-' && w.chars().count() <= 9)?;
+    let (end, e) = x.ending().filter(|(w, _)| x.c.at(x.e) != '-' && w.chars().count() <= 9)?;
     let mut w = cardinal(x.n, Lang::Tr);
     let last = w.last_mut()?;
     if last == "dört" && end.starts_with(['a', 'e', 'ı', 'i', 'o', 'ö', 'u', 'ü']) {

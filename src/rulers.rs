@@ -9,8 +9,9 @@
 //! lt.wikipedia.org "Antrasis pasaulinis karas"; sq.wikipedia.org "Lufta e Dytë Botërore", "Gjuha shqipe" (shekullin e 19-të); mk.wikipedia.org
 //! "Триесетгодишна војна", bg.wikipedia.org "Тридесетгодишна война".
 
+use crate::cursor::Cursor;
 use crate::fi::Case;
-use crate::{bg, et, fi, lt, mk, nb, norm, slavic_num, Lang};
+use crate::{bg, et, fi, lt, mk, nb, norm, regnal, slavic_num, Lang};
 
 /// Stems of rulers' names, lower case; a name is a stem and at most four letters.
 fn names(lang: Lang) -> &'static [&'static str] {
@@ -240,17 +241,6 @@ fn compound(lang: Lang, n: u32, tail: &str) -> Option<String> {
     Some(format!("{}{tail}", v.join(" ")))
 }
 
-/// The value of a Roman numeral in I, V, X in its standard form, 1 to 39.
-fn value(w: &str) -> Option<u32> {
-    if w.is_empty() || !w.bytes().all(|b| matches!(b, b'I' | b'V' | b'X')) {
-        return None;
-    }
-    (1..40u32).find(|&n| {
-        let ones = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"][n as usize % 10];
-        w.strip_suffix(ones).is_some_and(|x| x.len() as u32 == n / 10 && x.bytes().all(|b| b == b'X'))
-    })
-}
-
 /// `text` with those numerals as words; `None` when there are none.
 pub fn pass(text: &str, lang: Lang) -> Option<String> {
     let compounds = matches!(lang, Lang::Mk | Lang::Bg);
@@ -258,13 +248,7 @@ pub fn pass(text: &str, lang: Lang) -> Option<String> {
         return None;
     }
     let c: Vec<char> = text.chars().collect();
-    let at = |i: usize| c.get(i).copied().unwrap_or('\n');
-    // the word at `s` and its end
-    let word = |s: usize| {
-        let s = s.min(c.len());
-        let e = (s..c.len()).find(|&k| !c[k].is_alphabetic()).unwrap_or(c.len());
-        (c[s..e].iter().collect::<String>(), e)
-    };
+    let r = Cursor(&c);
     let mut out = String::with_capacity(text.len() + 24);
     let (mut i, mut changed) = (0, false);
     let (mut prev, mut prev_end) = (String::new(), usize::MAX);
@@ -278,17 +262,17 @@ pub fn pass(text: &str, lang: Lang) -> Option<String> {
         let w: String = c[i..e].iter().collect();
         let free = i == 0 || !matches!(c[i - 1], '-' | '–' | '.' | ',' | '\'' | '’' | '/' | '&' | ':');
         let digits = w.len() <= 3 && w.bytes().all(|b| b.is_ascii_digit());
-        let n = if digits { w.parse().ok() } else { value(&w) };
+        let n = if digits { w.parse().ok() } else { regnal::value(&w).filter(|_| w.is_ascii()).map(|n| n as u32) };
         let found = n.filter(|_| free).and_then(|n: u32| {
             if compounds {
-                return (digits && at(e) == '-').then(|| word(e + 1)).and_then(|(t, k)| Some((compound(lang, n, &t)?, k)));
+                return (digits && r.at(e) == '-').then(|| r.word(e + 1)).and_then(|(t, k)| Some((compound(lang, n, &t)?, k)));
             }
             let adjacent = prev_end != usize::MAX && i == prev_end + 1 && matches!(c[prev_end], ' ' | '\u{a0}');
             let before = if adjacent { prev.to_lowercase() } else { String::new() };
-            let dot = at(e) == '.';
+            let dot = r.at(e) == '.';
             let s = e + 1 + usize::from(dot);
-            let (next, k) = if matches!(at(s - 1), ' ' | '\u{a0}') { word(s) } else { (String::new(), s) };
-            let after = if at(k) == ' ' { word(k + 1).0.to_lowercase() } else { String::new() };
+            let (next, k) = if matches!(r.at(s - 1), ' ' | '\u{a0}') { r.word(s) } else { (String::new(), s) };
+            let after = if r.at(k) == ' ' { r.word(k + 1).0.to_lowercase() } else { String::new() };
             let (low, capital) = (next.to_lowercase(), next.starts_with(char::is_uppercase));
             // the digits of a Danish or Norwegian king have a period of their own: Christian 4., Harald 5.
             let nordic = matches!(lang, Lang::Da | Lang::Nb);
@@ -310,20 +294,20 @@ pub fn pass(text: &str, lang: Lang) -> Option<String> {
                     return None;
                 }
                 // Kaarle XII:n
-                if lang == Lang::Fi && at(e) == ':' {
-                    let (end, k) = word(e + 1);
+                if lang == Lang::Fi && r.at(e) == ':' {
+                    let (end, k) = r.word(e + 1);
                     return Some((fi::ordinal(n as u128, fi::colon_case(&end)?.0)?, k));
                 }
-                if matches!(at(e), '-' | '\'' | '’' | ':') {
+                if matches!(r.at(e), '-' | '\'' | '’' | ':') {
                     return None;
                 }
-                let own = digits && (next.starts_with(char::is_lowercase) || is_name(lang, &low) || matches!(at(e + 1), ',' | ';' | ':' | ')'));
+                let own = digits && (next.starts_with(char::is_lowercase) || is_name(lang, &low) || matches!(r.at(e + 1), ',' | ';' | ':' | ')'));
                 return Some((after_name(lang, &before, n)?, e + usize::from(own)));
             }
             if lang == Lang::Sq {
                 // i 20-të
-                if digits && at(e) == '-' && matches!(before.as_str(), "i" | "e" | "të" | "së") {
-                    let (t, k) = word(e + 1);
+                if digits && r.at(e) == '-' && matches!(before.as_str(), "i" | "e" | "të" | "së") {
+                    let (t, k) = r.word(e + 1);
                     return if t == "të" { Some((sq_ordinal(n)?, k)) } else { None };
                 }
                 let war = matches!(before.as_str(), "lufta" | "luftës" | "luftën") && low == "botërore";
@@ -331,7 +315,7 @@ pub fn pass(text: &str, lang: Lang) -> Option<String> {
                 // kapitulli III, pjesa II; any other name: Gjergji III, Skënderbeu II (one letter may be an initial, or the first of an acronym)
                 let chapter = ["kapitull", "vëllim", "artikull", "qark"].iter().any(|s| before.starts_with(s));
                 let part = matches!(before.as_str(), "pjesa" | "pjesën" | "pjesës" | "faza" | "liga" | "dega");
-                let name = adjacent && prev.starts_with(char::is_uppercase) && prev.chars().any(char::is_lowercase) && w.len() > 1 && !at(e).is_alphanumeric() && !matches!(at(e), '-' | '\'' | '’');
+                let name = adjacent && prev.starts_with(char::is_uppercase) && prev.chars().any(char::is_lowercase) && w.len() > 1 && !r.at(e).is_alphanumeric() && !matches!(r.at(e), '-' | '\'' | '’');
                 let fem = war || part || name && before.ends_with(['a', 'e']);
                 return if !digits && (war || century || chapter || part || name) { Some((format!("{} {}", sq_article(&before, fem), sq_ordinal(n)?), e)) } else { None };
             }

@@ -8,6 +8,7 @@
 //! grammar of NeMo-text-processing (Apache-2.0). The written abbreviations are those of the school grammars and the
 //! orthographic dictionaries of each language (facts).
 
+use crate::cursor::{digit, value, Cursor};
 use crate::Lang;
 
 /// An abbreviation before a number: (language, as written, the word).
@@ -207,7 +208,7 @@ const AR: &[(&str, &str)] = &[
 const ZH: &[(&str, &str)] = &[("m", "米"), ("g", "克"), ("L", "升"), ("l", "升")];
 
 struct Pass<'a> {
-    c: &'a [char],
+    c: Cursor<'a>,
     lang: Lang,
     code: &'static str,
 }
@@ -222,21 +223,11 @@ pub(crate) fn knows(lang: Lang, key: &str) -> bool {
     [table(BEFORE, code), table(ANY, code)].into_iter().flatten().flatten().any(|(k, _)| *k == key) || MONEY.iter().any(|(l, k, _)| *l == code && *k == key)
 }
 
-fn digit(c: char) -> bool {
-    c.is_ascii_digit() || !c.is_ascii() && crate::native_digit(c).is_some()
-}
-
 impl Pass<'_> {
-    fn at(&self, i: usize) -> char {
-        self.c.get(i).copied().unwrap_or('\n')
-    }
-    fn sp(&self, i: usize) -> bool {
-        matches!(self.at(i), ' ' | '\u{a0}' | '\u{202f}')
-    }
     fn starts(&self, i: usize, s: &str) -> Option<usize> {
         let mut k = i;
         for x in s.chars() {
-            if self.at(k) != x && !(x == ' ' && self.sp(k)) {
+            if self.c.at(k) != x && !(x == ' ' && self.c.sp(k)) {
                 return None;
             }
             k += 1;
@@ -244,16 +235,16 @@ impl Pass<'_> {
         Some(k)
     }
     fn letter(&self, i: usize) -> bool {
-        let c = self.at(i);
+        let c = self.c.at(i);
         c.is_alphabetic() || crate::text::is_script_mark(c) || c == '\u{200d}'
     }
     fn number_end(&self, i: usize) -> usize {
         let mut e = i;
         loop {
-            while digit(self.at(e)) {
+            while digit(self.c.at(e)) {
                 e += 1;
             }
-            if e > i && matches!(self.at(e), '.' | ',' | '٫' | '٬') && digit(self.at(e + 1)) { e += 1 } else { return e }
+            if e > i && matches!(self.c.at(e), '.' | ',' | '٫' | '٬') && digit(self.c.at(e + 1)) { e += 1 } else { return e }
         }
     }
     /// The end of the word at `i`.
@@ -268,24 +259,21 @@ impl Pass<'_> {
     fn amount_end(&self, e: usize) -> usize {
         let scale = |k: usize| {
             let w = self.word_end(k + 1);
-            (self.sp(k) && w > k + 1 && crate::num::scale_word(self.lang, &self.text(k + 1, w)).is_some()).then_some(w)
+            (self.c.sp(k) && w > k + 1 && crate::num::scale_word(self.lang, &self.c.text(k + 1, w)).is_some()).then_some(w)
         };
         let mut end = e;
         for _ in 0..4 {
-            let figures = if end > e && self.sp(end) { self.number_end(end + 1) } else { end };
+            let figures = if end > e && self.c.sp(end) { self.number_end(end + 1) } else { end };
             let Some(w) = scale(end).or_else(|| scale(figures)) else { break };
             end = w;
         }
         end
     }
-    fn text(&self, a: usize, b: usize) -> String {
-        self.c.get(a..b).unwrap_or_default().iter().collect()
-    }
     /// The word before the space before `i`, in lower case.
     fn before(&self, i: usize) -> String {
-        let e = if i > 0 && self.sp(i - 1) { i - 1 } else { i };
+        let e = if i > 0 && self.c.sp(i - 1) { i - 1 } else { i };
         let a = (0..e).rev().take(24).take_while(|&k| self.letter(k)).last().unwrap_or(e);
-        self.text(a, e).to_lowercase()
+        self.c.text(a, e).to_lowercase()
     }
     fn word(&self, n: u32) -> String {
         crate::num::cardinal(n as u128, self.lang).join(" ")
@@ -294,16 +282,16 @@ impl Pass<'_> {
     /// The whole number at `i`, with spaces between its groups of three (20 744); `None` for decimals.
     fn whole(&self, i: usize) -> Option<(u128, usize)> {
         let mut e = i;
-        while self.at(e).is_ascii_digit() {
+        while self.c.at(e).is_ascii_digit() {
             e += 1;
         }
-        let mut n = self.text(i, e);
+        let mut n = self.c.text(i, e);
         let head = e - i;
-        while head <= 3 && n.len() < 9 && self.sp(e) && (1..=3).all(|k| self.at(e + k).is_ascii_digit()) && !self.at(e + 4).is_ascii_digit() {
-            n.push_str(&self.text(e + 1, e + 4));
+        while head <= 3 && n.len() < 9 && self.c.sp(e) && (1..=3).all(|k| self.c.at(e + k).is_ascii_digit()) && !self.c.at(e + 4).is_ascii_digit() {
+            n.push_str(&self.c.text(e + 1, e + 4));
             e += 4;
         }
-        if n.is_empty() || n.len() > 9 || self.at(e).is_alphanumeric() || matches!(self.at(e), '.' | ',' | ':' | '/' | '-') && digit(self.at(e + 1)) || self.at(e) == '%' {
+        if n.is_empty() || n.len() > 9 || self.c.at(e).is_alphanumeric() || matches!(self.c.at(e), '.' | ',' | ':' | '/' | '-') && digit(self.c.at(e + 1)) || self.c.at(e) == '%' {
             return None;
         }
         Some((n.parse().ok()?, e))
@@ -313,16 +301,16 @@ impl Pass<'_> {
     /// angamashumi amane.
     fn concord(&self, i: usize) -> Option<(String, usize)> {
         let mut e = i;
-        while self.at(e).is_ascii_alphabetic() {
+        while self.c.at(e).is_ascii_alphabetic() {
             e += 1;
         }
-        if !matches!(self.at(e), '-' | '‑' | '‐') || e - i > 12 {
+        if !matches!(self.c.at(e), '-' | '‑' | '‐') || e - i > 12 {
             return None;
         }
-        let head = self.text(i, e);
+        let head = self.c.text(i, e);
         let read = if self.code == "zu" { crate::zu::prefixed } else { crate::xh::prefixed };
         // ngama-R50: ngamarandi angamashumi amahlanu
-        if self.at(e + 1) == 'R' && head.ends_with("ma") {
+        if self.c.at(e + 1) == 'R' && head.ends_with("ma") {
             let (n, z) = self.whole(e + 2)?;
             return Some((format!("{head}randi {}", self.counted(n)), z));
         }
@@ -341,18 +329,18 @@ impl Pass<'_> {
     /// R50, R2 500, R3,5 miljoen.
     fn rand(&self, i: usize) -> Option<(String, usize)> {
         let (_, noun, after) = RAND.iter().find(|r| r.0 == self.code)?;
-        if !(self.at(i) == 'R' && self.code != "ha" || self.code == "ha" && matches!(self.at(i), 'N' | '₦')) {
+        if !(self.c.at(i) == 'R' && self.code != "ha" || self.code == "ha" && matches!(self.c.at(i), 'N' | '₦')) {
             return None;
         }
-        let k = i + 1 + usize::from(self.at(i) != 'N' && self.sp(i + 1));
-        if !digit(self.at(k)) {
+        let k = i + 1 + usize::from(self.c.at(i) != 'N' && self.c.sp(i + 1));
+        if !digit(self.c.at(k)) {
             return None;
         }
         if self.code == "ha" {
             let z = self.number_end(k);
-            let n = self.text(k, z);
+            let n = self.c.text(k, z);
             // N350m, N2.5bn: naira miliyan 350
-            let scale = match self.text(z, self.word_end(z)).as_str() {
+            let scale = match self.c.text(z, self.word_end(z)).as_str() {
                 "" => "",
                 "m" | "M" => "miliyan ",
                 "b" | "B" | "bn" => "biliyan ",
@@ -360,30 +348,30 @@ impl Pass<'_> {
                 _ => return None,
             };
             // (N95 is a mask)
-            if self.at(i) == 'N' && scale.is_empty() && n.len() < 3 {
+            if self.c.at(i) == 'N' && scale.is_empty() && n.len() < 3 {
                 return None;
             }
             return Some((format!("{noun} {scale}{n}"), self.word_end(z)));
         }
         if let Some((n, z)) = self.whole(k).filter(|_| !after) {
             // (Unisa's Xhosa course counts with amarandi: Amarandi angamakhulu amabini)
-            return Some((if matches!(self.code, "zu" | "xh") { format!("amarandi {}", self.counted(n)) } else { format!("{noun} {}", self.text(k, z)) }, z));
+            return Some((if matches!(self.code, "zu" | "xh") { format!("amarandi {}", self.counted(n)) } else { format!("{noun} {}", self.c.text(k, z)) }, z));
         }
         if !after {
             let z = self.number_end(k);
-            return Some((format!("{noun} {}", self.text(k, z)), z));
+            return Some((format!("{noun} {}", self.c.text(k, z)), z));
         }
         let mut z = self.whole(k).map_or_else(|| self.number_end(k), |w| w.1);
         if self.letter(z) {
             return None;
         }
         for scale in ["miljoen", "miljard", "biljoen", "duisend"] {
-            if let Some(e) = self.starts(z + 1, scale).filter(|&e| self.sp(z) && !self.letter(e)) {
+            if let Some(e) = self.starts(z + 1, scale).filter(|&e| self.c.sp(z) && !self.letter(e)) {
                 z = e;
                 break;
             }
         }
-        Some((format!("{} {noun}", self.text(k, z)), z))
+        Some((format!("{} {noun}", self.c.text(k, z)), z))
     }
 
     /// An abbreviation at `i`, at the start of a word.
@@ -391,40 +379,40 @@ impl Pass<'_> {
         for (key, w) in table(ANY, self.code).unwrap_or(&[]) {
             if let Some(e) = self.starts(i, key) {
                 // 5 см.: centimetres
-                if *key == "см." && (i > 0 && digit(self.c[i - 1]) || i > 1 && self.sp(i - 1) && digit(self.c[i - 2])) {
+                if *key == "см." && (i > 0 && digit(self.c[i - 1]) || i > 1 && self.c.sp(i - 1) && digit(self.c[i - 2])) {
                     continue;
                 }
                 // несколько см. ниже: centimetres; подробнее см. ниже: see
                 if *key == "см." && MANY_CM.contains(&self.before(i).as_str()) {
-                    return Some(("сантиметров".into(), if self.sp(e) && self.at(e + 1).is_lowercase() { e } else { e - 1 }));
+                    return Some(("сантиметров".into(), if self.c.sp(e) && self.c.at(e + 1).is_lowercase() { e } else { e - 1 }));
                 }
-                let name = !key.ends_with(' ') || self.at(e).is_uppercase();
-                if name && !self.at(e).is_alphanumeric() || key.ends_with(' ') && name {
+                let name = !key.ends_with(' ') || self.c.at(e).is_uppercase();
+                if name && !self.c.at(e).is_alphanumeric() || key.ends_with(' ') && name {
                     // (the period of an abbreviation at the end is also the end of the sentence)
-                    return Some((w.to_string(), e - usize::from(key.ends_with('.') && self.at(e) == '\n')));
+                    return Some((w.to_string(), e - usize::from(key.ends_with('.') && self.c.at(e) == '\n')));
                 }
             }
         }
         // ca s. XXI: segle
-        if self.code == "ca" && self.at(i) == 's' && self.at(i + 1) == '.' && self.sp(i + 2) && matches!(self.at(i + 3), 'I' | 'V' | 'X') {
-            let e = (i + 3..).find(|&k| !matches!(self.at(k), 'I' | 'V' | 'X')).unwrap_or(i);
-            if !self.at(e).is_alphanumeric() {
+        if self.code == "ca" && self.c.at(i) == 's' && self.c.at(i + 1) == '.' && self.c.sp(i + 2) && matches!(self.c.at(i + 3), 'I' | 'V' | 'X') {
+            let e = (i + 3..).find(|&k| !matches!(self.c.at(k), 'I' | 'V' | 'X')).unwrap_or(i);
+            if !self.c.at(e).is_alphanumeric() {
                 return Some(("segle ".into(), i + 3));
             }
         }
         for (key, w) in table(BEFORE, self.code).unwrap_or(&[]) {
             if let Some(e) = self.starts(i, key) {
-                let k = e + usize::from(self.sp(e));
+                let k = e + usize::from(self.c.sp(e));
                 // a key without a mark needs its space (Nr 5, not a code Nr5); initials (S. 5th Avenue) have no number after
                 let mark = key.ends_with(['.', ':', '№', 'º', '°']);
                 // Johann S. 45 Jahre alt: the initial of a name
                 let aged = self.lang == Lang::De && *key == "S." && {
                     let y = self.number_end(k);
-                    self.sp(y) && matches!(self.text(y + 1, self.word_end(y + 1)).as_str(), "Jahre" | "Jahren")
+                    self.c.sp(y) && matches!(self.c.text(y + 1, self.word_end(y + 1)).as_str(), "Jahre" | "Jahren")
                 };
-                if digit(self.at(k)) && (mark || k > e) && !aged {
+                if digit(self.c.at(k)) && (mark || k > e) && !aged {
                     if self.lang == Lang::Ru {
-                        return Some((format!("{} ", crate::ru_case::agree(w.to_string(), self.c, i, e)), k));
+                        return Some((format!("{} ", crate::ru_case::agree(w.to_string(), &self.c, i, e)), k));
                     }
                     return Some((format!("{w} "), k));
                 }
@@ -437,17 +425,17 @@ impl Pass<'_> {
     fn number(&self, i: usize) -> Option<(String, usize)> {
         let mut e = self.number_end(i);
         // mk 14:30 ч.: the sign of the hour stands after the minutes
-        if self.code == "mk" && self.at(e) == ':' && digit(self.at(e + 1)) && digit(self.at(e + 2)) {
+        if self.code == "mk" && self.c.at(e) == ':' && digit(self.c.at(e + 1)) && digit(self.c.at(e + 2)) {
             e += 3;
         }
-        let n = self.text(i, e);
-        let k = e + usize::from(self.sp(e));
-        let free = |k: usize| !self.at(k).is_alphanumeric();
-        if self.at(k) == '%' && free(k + 1) {
+        let n = self.c.text(i, e);
+        let k = e + usize::from(self.c.sp(e));
+        let free = |k: usize| !self.c.at(k).is_alphanumeric();
+        if self.c.at(k) == '%' && free(k + 1) {
             if let Some(p) = table(PERCENT, self.code) {
                 // one sign for a range is said once
-                let range = i > 1 && matches!(self.at(i - 1), '-' | '–') && digit(self.at(i - 2));
-                if !range && !(i > 0 && self.at(i - 1) == '%') {
+                let range = i > 1 && matches!(self.c.at(i - 1), '-' | '–') && digit(self.c.at(i - 2));
+                if !range && !(i > 0 && self.c.at(i - 1) == '%') {
                     return Some((p.replace("{}", &n), k + 1));
                 }
             }
@@ -458,7 +446,7 @@ impl Pass<'_> {
         for (sign, w) in table(AFTER, self.code).unwrap_or(&[]) {
             if let Some(e2) = self.starts(k, sign).filter(|&x| free(x)) {
                 // the period stays where the sentence ends
-                let stop = sign.ends_with('.') && (self.at(e2) == '\n' || self.sp(e2) && self.at(e2 + 1).is_uppercase() && self.code != "ka");
+                let stop = sign.ends_with('.') && (self.c.at(e2) == '\n' || self.c.sp(e2) && self.c.at(e2 + 1).is_uppercase() && self.code != "ka");
                 // mk 5 години, but 2021 година
                 let many = self.code == "mk" && *sign == "год." && n.len() < 4 && (!n.ends_with('1') || n.ends_with("11"));
                 return Some((format!("{n} {}", if many { "години" } else { w }), e2 - usize::from(stop)));
@@ -468,8 +456,8 @@ impl Pass<'_> {
         for (l, sign, w) in MONEY {
             if *l == self.code {
                 let z = *amount.get_or_insert_with(|| self.amount_end(e));
-                if let Some(e2) = self.starts(z + usize::from(self.sp(z)), sign).filter(|&x| free(x)) {
-                    return Some((format!("{} {w}", self.text(i, z)), e2));
+                if let Some(e2) = self.starts(z + usize::from(self.c.sp(z)), sign).filter(|&x| free(x)) {
+                    return Some((format!("{} {w}", self.c.text(i, z)), e2));
                 }
             }
         }
@@ -481,7 +469,7 @@ impl Pass<'_> {
         };
         for (s, w) in symbols {
             if let Some(e2) = self.starts(k, s) {
-                let c = self.at(e2);
+                let c = self.c.at(e2);
                 if !(c.is_alphanumeric() && (c.is_ascii() || self.lang.ar_dialect().is_some()) || matches!(c, '/' | '²' | '³')) {
                     let sp = if self.lang.ar_dialect().is_some() { " " } else { "" };
                     return Some((format!("{n}{sp}{w}"), e2));
@@ -491,10 +479,10 @@ impl Pass<'_> {
         if self.lang == Lang::Ja {
             return self.japanese_clock(i);
         }
-        if self.code == "sw" && self.at(e) == ':' && i >= 4 && self.text(i - 4, i).eq_ignore_ascii_case("saa ") {
+        if self.code == "sw" && self.c.at(e) == ':' && i >= 4 && self.c.text(i - 4, i).eq_ignore_ascii_case("saa ") {
             // saa saba na dakika arobaini na tano
             let m = self.number_end(e + 1);
-            let (h, mm) = (n.parse::<u32>().ok()?, self.text(e + 1, m).parse::<u32>().ok()?);
+            let (h, mm) = (n.parse::<u32>().ok()?, self.c.text(e + 1, m).parse::<u32>().ok()?);
             if h <= 24 && m == e + 3 && mm < 60 && mm > 0 && free(m) {
                 return Some((format!("{h} na dakika {mm}"), m));
             }
@@ -502,7 +490,7 @@ impl Pass<'_> {
         // 3.5ஐ, 3.5ಕ್ಕಿಂತ, 3.5ൽ: the ending belongs to the last figure
         if let (Lang::Ta | Lang::Kn | Lang::Ml, Some((int, part)), true) = (self.lang, n.split_once('.'), self.letter(e)) {
             let w = (e..self.c.len()).find(|&k| !self.letter(k)).unwrap_or(self.c.len());
-            let end = self.text(e, w);
+            let end = self.c.text(e, w);
             let (last, point) = (part.chars().last()?.to_digit(10)?, match self.lang { Lang::Ta => crate::ta::DECIMAL, Lang::Kn => crate::kn::DECIMAL, _ => crate::ml::DECIMAL });
             let joined = if self.lang == Lang::Ml { crate::ml::with_ending(last.into(), &end) } else if table(JOINED, self.code).is_some_and(|t| t.contains(&end.as_str())) { pass(&format!("{last}{end}"), self.lang) } else { None };
             if let (Some(joined), Ok(int)) = (joined, int.parse::<u32>()) {
@@ -513,7 +501,7 @@ impl Pass<'_> {
             }
         }
         // whole numbers from here on
-        let plain: String = n.chars().filter_map(|c| if c.is_ascii_digit() { Some(c) } else { crate::native_digit(c) }).collect();
+        let plain: String = n.chars().filter_map(value).collect();
         // 1,000ನೇ: a number with its groups set off by commas
         let groups: Vec<&str> = n.split(',').collect();
         let grouped = matches!(self.lang.code(), "ta" | "te" | "kn" | "hi" | "mr" | "ne" | "bn" | "pa" | "gu")
@@ -536,9 +524,9 @@ impl Pass<'_> {
             while self.letter(w) {
                 w += 1;
             }
-            let x = self.text(e + 1, w);
+            let x = self.c.text(e + 1, w);
             let list = |t: &[(&str, &[&str])]| table(t, self.code).is_some_and(|t| t.contains(&x.as_str()));
-            if matches!(self.at(e), '-' | '‑' | '‐') && (list(JOINED) || list(SPACED)) || self.sp(e) && list(SPACED) {
+            if matches!(self.c.at(e), '-' | '‑' | '‐') && (list(JOINED) || list(SPACED)) || self.c.sp(e) && list(SPACED) {
                 start = e + 1;
             }
         }
@@ -548,7 +536,7 @@ impl Pass<'_> {
             while self.letter(w) {
                 w += 1;
             }
-            let end = self.text(e, w);
+            let end = self.c.text(e, w);
             if let Some(o) = OWN.iter().find(|o| o.0 == self.code && o.1 == v && o.2 == end) {
                 return Some((o.3.to_string(), w));
             }
@@ -617,14 +605,14 @@ impl Pass<'_> {
     /// ۱۹۷۹م, ۱۹۷۹ م: a Pashto year with the sign of its era. م is said as the ending of the ordinal (نولس سوه نهه اويايم کال),
     /// ز and ل (the Christian and the solar year) are not read.
     fn pashto_era(&self, v: u32, i: usize, e: usize) -> Option<(String, usize)> {
-        let s = e + usize::from(self.sp(e) || self.at(e) == '\u{200c}');
+        let s = e + usize::from(self.c.sp(e) || self.c.at(e) == '\u{200c}');
         // (۲۰۱۸ زکال: the word for year is often typed against the sign)
         let kal = !self.letter(s + 4) && self.starts(s + 1, "کال").is_some();
-        if self.code != "ps" || !(1100..2100).contains(&v) || self.letter(s + 1) && !kal || !matches!(self.at(s), 'م' | 'ز' | 'ل') {
+        if self.code != "ps" || !(1100..2100).contains(&v) || self.letter(s + 1) && !kal || !matches!(self.c.at(s), 'م' | 'ز' | 'ل') {
             return None;
         }
         let mut year = self.hundreds(v, i, s + 1, "م").unwrap_or_else(|| v.to_string());
-        if self.at(s) == 'م' {
+        if self.c.at(s) == 'م' {
             year.push('م');
             year = self.lang.rule_file().and_then(|f| f.rules().ordinals(&year)).unwrap_or(year);
         }
@@ -638,27 +626,27 @@ impl Pass<'_> {
     /// case word.
     fn hundreds(&self, v: u32, i: usize, e: usize, joined: &str) -> Option<String> {
         let (_, hundred, cues) = HUNDREDS.iter().find(|h| h.0 == self.code)?;
-        if !(1100..2000).contains(&v) || matches!(self.at(e), ',' | '.' | '/' | '-') && digit(self.at(e + 1)) {
+        if !(1100..2000).contains(&v) || matches!(self.c.at(e), ',' | '.' | '/' | '-') && digit(self.c.at(e + 1)) {
             return None;
         }
         let before = {
             let mut k = i;
-            while k > 0 && (self.sp(k - 1) || self.at(k - 1) == ',') {
+            while k > 0 && (self.c.sp(k - 1) || self.c.at(k - 1) == ',') {
                 k -= 1;
             }
             let mut a = k;
             while a > 0 && self.letter(a - 1) {
                 a -= 1;
             }
-            self.text(a, k)
+            self.c.text(a, k)
         };
         let after = {
-            let k = e + usize::from(self.at(e) == '-') + usize::from(self.sp(e));
+            let k = e + usize::from(self.c.at(e) == '-') + usize::from(self.c.sp(e));
             let mut b = k;
             while self.letter(b) {
                 b += 1;
             }
-            self.text(k, b)
+            self.c.text(k, b)
         };
         let month = !before.is_empty() && crate::days::any_month(self.lang, &before);
         if !(month || cues.contains(&after.as_str()) || cues.contains(&joined) || matches!(before.as_str(), "सन्" | "सन" | "वर्ष" | "سال" | "سنہ" | "کال")) {
@@ -678,14 +666,14 @@ impl Pass<'_> {
         let one = |i: usize| -> Option<(String, usize)> {
             let h = self.number_end(i);
             let m = self.number_end(h + 1);
-            let (a, b) = (self.text(i, h).parse::<u32>().ok()?, self.text(h + 1, m.max(h + 1)).parse::<u32>().ok()?);
-            if self.at(h) != ':' || h - i > 2 || m != h + 3 || a > 24 || b > 59 || self.at(m) == ':' {
+            let (a, b) = (self.c.text(i, h).parse::<u32>().ok()?, self.c.text(h + 1, m.max(h + 1)).parse::<u32>().ok()?);
+            if self.c.at(h) != ':' || h - i > 2 || m != h + 3 || a > 24 || b > 59 || self.c.at(m) == ':' {
                 return None;
             }
             Some((if b == 0 { format!("{a}時") } else { format!("{a}時{b}分") }, m))
         };
         let (t, e) = one(i)?;
-        if matches!(self.at(e), '-' | '–' | '~' | '～' | '〜') {
+        if matches!(self.c.at(e), '-' | '–' | '~' | '～' | '〜') {
             if let Some((u, e2)) = one(e + 1) {
                 return Some((format!("{t}から{u}"), e2));
             }
@@ -704,7 +692,7 @@ pub fn pass(text: &str, lang: Lang) -> Option<String> {
         return None;
     }
     let c: Vec<char> = text.chars().collect();
-    let p = Pass { c: &c, lang, code };
+    let p = Pass { c: Cursor(&c), lang, code };
     let money: Vec<&(&str, &str, &str)> = MONEY.iter().filter(|m| m.0 == code).collect();
     let mut out = String::with_capacity(text.len() + 16);
     let (mut i, mut changed) = (0, false);
@@ -732,16 +720,16 @@ pub fn pass(text: &str, lang: Lang) -> Option<String> {
             // a sign before the amount: ৳499
             for m in &money {
                 if found.is_none() {
-                    if let Some(k) = p.starts(i, m.1).map(|k| k + usize::from(p.sp(k))).filter(|&k| digit(p.at(k))) {
+                    if let Some(k) = p.starts(i, m.1).map(|k| k + usize::from(p.c.sp(k))).filter(|&k| digit(p.c.at(k))) {
                         let e = p.amount_end(p.number_end(k));
-                        found = Some((format!("{} {}", p.text(k, e), m.2), e));
+                        found = Some((format!("{} {}", p.c.text(k, e), m.2), e));
                         // रु १० लाखको: १० लाख रुपैयाँको
-                        if code == "ne" && p.sp(e) {
+                        if code == "ne" && p.c.sp(e) {
                             let z = p.word_end(e + 1);
-                            let w = p.text(e + 1, z);
+                            let w = p.c.text(e + 1, z);
                             let split = table(JOINED, code).unwrap_or(&[]).iter().find_map(|x| w.strip_suffix(x).filter(|s| crate::num::scale_word(lang, s).is_some()).map(|s| (s, *x)));
                             if let Some((scale, ending)) = split {
-                                found = Some((format!("{} {scale} {}{ending}", p.text(k, e), m.2), z));
+                                found = Some((format!("{} {scale} {}{ending}", p.c.text(k, e), m.2), z));
                             }
                         }
                     }
@@ -750,17 +738,17 @@ pub fn pass(text: &str, lang: Lang) -> Option<String> {
         }
         if let Some((w, e)) = found {
             out.push_str(&w);
-            if p.at(e).is_alphanumeric() && !w.ends_with(' ') && !crate::text::unspaced(p.at(e)) {
+            if p.c.at(e).is_alphanumeric() && !w.ends_with(' ') && !crate::text::unspaced(p.c.at(e)) {
                 out.push(' ');
             }
             (i, changed) = (e, true);
             continue;
         }
         // Hauptstr. 5: the street
-        if lang == Lang::De && x == 's' && prev.is_lowercase() && p.starts(i, "str.").is_some_and(|e| p.sp(e) || e >= c.len()) {
+        if lang == Lang::De && x == 's' && prev.is_lowercase() && p.starts(i, "str.").is_some_and(|e| p.c.sp(e) || e >= c.len()) {
             let e = i + 4;
             out.push_str("straße");
-            if e >= c.len() || p.at(e + 1).is_uppercase() {
+            if e >= c.len() || p.c.at(e + 1).is_uppercase() {
                 out.push('.');
             }
             (i, changed) = (e, true);

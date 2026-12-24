@@ -5,6 +5,7 @@
 //! have themselves (km/h, l/100 km) stay with them, and so does every slash that does not stand between an amount or a sign of money and
 //! a unit: 1/2, and/or, dates, paths, addresses, м/ж.
 
+use crate::cursor::{digit, space, Cursor};
 use crate::Lang;
 use std::collections::HashMap;
 use std::sync::OnceLock;
@@ -65,31 +66,19 @@ enum Left {
 }
 
 struct Pass<'a> {
-    c: &'a [char],
+    c: Cursor<'a>,
     lang: Lang,
 }
 
 impl Pass<'_> {
-    fn at(&self, i: usize) -> char {
-        self.c.get(i).copied().unwrap_or('\n')
-    }
-    fn text(&self, a: usize, b: usize) -> String {
-        self.c[a..b.min(self.c.len())].iter().collect()
-    }
-    fn sp(c: char) -> bool {
-        matches!(c, ' ' | '\u{a0}' | '\u{202f}')
-    }
-    fn digit(c: char) -> bool {
-        c.is_ascii_digit() || !c.is_ascii() && crate::native_digit(c).is_some()
-    }
     fn letter(c: char) -> bool {
-        !Self::digit(c) && (c.is_alphabetic() || crate::text::is_script_mark(c))
+        !digit(c) && crate::cursor::letter(c)
     }
 
     /// Where the number that ends at `e` begins, with its groups, decimals and the other end of a range; `None` when it is part of
     /// something else (A5, 3/4, 10:30).
     fn number(&self, e: usize) -> Option<usize> {
-        let d = |k: usize| k > 0 && Self::digit(self.c[k - 1]);
+        let d = |k: usize| k > 0 && digit(self.c[k - 1]);
         let mut a = e;
         while d(a) {
             a -= 1;
@@ -98,7 +87,7 @@ impl Pass<'_> {
                 if a > 1 && matches!(self.c[a - 1], '.' | ',' | '٫' | '٬' | '-' | '–') && d(a - 1) {
                     a -= 1;
                 // 1 200
-                } else if a > 1 && Self::sp(self.c[a - 1]) && d(a - 1) && (a..a + 3).all(|k| Self::digit(self.at(k))) && !Self::digit(self.at(a + 3)) {
+                } else if a > 1 && space(self.c[a - 1]) && d(a - 1) && (a..a + 3).all(|k| digit(self.c.at(k))) && !digit(self.c.at(a + 3)) {
                     a -= 1;
                 } else {
                     break;
@@ -111,24 +100,24 @@ impl Pass<'_> {
 
     /// The amount before the slash at `e`: where it begins, and its unit.
     fn amount(&self, e: usize) -> Option<(usize, Left, usize)> {
-        let skip = |k: usize| k - usize::from(k > 0 && Self::sp(self.c[k - 1]));
+        let skip = |k: usize| k - usize::from(k > 0 && space(self.c[k - 1]));
         let sign = |c: char| crate::num::is_currency(c) || matches!(c, '₺' | '₫' | '₦' | '₭' | '₼' | '₾' | '֏' | '฿' | '៛' | '؋');
         // $5/kg, US$5/kg, Rs 50/kg
-        if e > 0 && Self::digit(self.c[e - 1]) {
-            let a = self.number(e).or_else(|| (0..e).rev().find(|&k| !Self::digit(self.c[k]) && !matches!(self.c[k], '.' | ',')).filter(|&k| sign(self.c[k]) || self.c[k].is_alphabetic()).map(|k| k + 1))?;
+        if e > 0 && digit(self.c[e - 1]) {
+            let a = self.number(e).or_else(|| (0..e).rev().find(|&k| !digit(self.c[k]) && !matches!(self.c[k], '.' | ',')).filter(|&k| sign(self.c[k]) || self.c[k].is_alphabetic()).map(|k| k + 1))?;
             let z = skip(a);
             let mut s = z;
             while s > 0 && (Self::letter(self.c[s - 1]) || sign(self.c[s - 1]) || self.c[s - 1] == '.' && s > 1 && Self::letter(self.c[s - 2])) {
                 s -= 1;
             }
-            let w = self.text(s, z);
+            let w = self.c.text(s, z);
             let known = w.ends_with(sign) || money(self.lang, &w) && !matches!(w.as_str(), "c" | "p" | "р" | "gr" | "ct" | "din");
             return known.then_some((s, Left::Money, z));
         }
         // 500円/kg, 五元/公斤: the number may be in characters already
         const EAST: &[&str] = &["円", "元", "块", "塊", "圓", "ユーロ", "ドル", "ポンド", "ウォン", "英镑", "英鎊"];
         if let Some(n) = EAST.iter().map(|w| (w, w.chars().count())).find(|(w, n)| e > *n && w.chars().eq(self.c[e - n..e].iter().copied())).map(|x| x.1) {
-            let figure = |c: char| Self::digit(c) || matches!(c, '.' | ',' | '〇' | '零' | '一' | '二' | '三' | '四' | '五' | '六' | '七' | '八' | '九' | '十' | '百' | '千' | '万' | '萬' | '亿' | '億' | '两' | '兩' | '点' | '點');
+            let figure = |c: char| digit(c) || matches!(c, '.' | ',' | '〇' | '零' | '一' | '二' | '三' | '四' | '五' | '六' | '七' | '八' | '九' | '十' | '百' | '千' | '万' | '萬' | '亿' | '億' | '两' | '兩' | '点' | '點');
             let k = e - n - usize::from(matches!(self.c[e - n - 1], '欧' | '歐' | '美'));
             let a = (0..k).rev().take_while(|&k| figure(self.c[k])).last()?;
             return Some((a, Left::Money, k));
@@ -139,21 +128,21 @@ impl Pass<'_> {
             s -= 1;
         }
         // m2 and m3 end in a digit
-        let w = self.text(s, e);
+        let w = self.c.text(s, e);
         if w.is_empty() {
             return None;
         }
         let money = money(self.lang, &w) || w.ends_with(sign);
         let n = skip(s);
         // 5 Mio. €, 3 млн руб.
-        if money && n < s && n > 0 && !Self::digit(self.c[n - 1]) {
+        if money && n < s && n > 0 && !digit(self.c[n - 1]) {
             let a = (0..n).rev().take_while(|&k| Self::letter(self.c[k]) || self.c[k] == '.').last().unwrap_or(n);
-            let big = self.text(a, n);
+            let big = self.c.text(a, n);
             if a < n && crate::num::scale_word(self.lang, big.trim_end_matches('.')).is_some() && let Some(b) = self.number(skip(a)) {
                 return Some((b, Left::Money, s));
             }
         }
-        if n > 0 && Self::digit(self.c[n - 1]) && let Some(a) = self.number(n) {
+        if n > 0 && digit(self.c[n - 1]) && let Some(a) = self.number(n) {
             let units = crate::units::lang(self.lang).map_or(&[][..], |u| u.units);
             let left = if money {
                 Left::Money
@@ -180,13 +169,13 @@ impl Pass<'_> {
                 if best.is_some_and(|b| b.0 >= n) || s[0] == '#' {
                     continue;
                 }
-                let same = |k: usize| self.at(i + k) == s[k] || n > 1 && self.at(i + k).to_lowercase().eq(s[k].to_lowercase());
+                let same = |k: usize| self.c.at(i + k) == s[k] || n > 1 && self.c.at(i + k).to_lowercase().eq(s[k].to_lowercase());
                 if !(0..n).all(same) {
                     continue;
                 }
-                let next = self.at(i + n);
+                let next = self.c.at(i + n);
                 let glued = !s[n - 1].is_ascii() && crate::text::unspaced(next) || self.lang == Lang::Ko && s[n - 1].is_ascii() && !next.is_ascii();
-                if (Self::letter(next) || Self::digit(next)) && !glued || matches!(next, '²' | '³' | '_' | '@' | '\\' | '=') || matches!(next, '.' | '-' | ':') && s[n - 1] != '.' && self.at(i + n + 1).is_alphanumeric() {
+                if (Self::letter(next) || digit(next)) && !glued || matches!(next, '²' | '³' | '_' | '@' | '\\' | '=') || matches!(next, '.' | '-' | ':') && s[n - 1] != '.' && self.c.at(i + n + 1).is_alphanumeric() {
                     continue;
                 }
                 // 5 Kinder/m is no measure
@@ -201,13 +190,13 @@ impl Pass<'_> {
 
     /// The words for the slash at `i` and what follows it, and where that ends.
     fn per(&self, i: usize, rows: &'static [Row], left: Left) -> Option<(String, usize)> {
-        let j = i + 1 + usize::from(i > 0 && Self::sp(self.c[i - 1]) && Self::sp(self.at(i + 1)));
+        let j = i + 1 + usize::from(i > 0 && space(self.c[i - 1]) && self.c.sp(i + 1));
         let k = usize::from(left == Left::Money);
-        if Self::digit(self.at(j)) {
-            let e = (j..self.c.len()).find(|&k| !Self::digit(self.c[k])).unwrap_or(self.c.len());
-            let u = e + usize::from(Self::sp(self.at(e)));
+        if digit(self.c.at(j)) {
+            let e = (j..self.c.len()).find(|&k| !digit(self.c[k])).unwrap_or(self.c.len());
+            let u = e + usize::from(self.c.sp(e));
             let (z, r) = self.unit(u, rows, left)?;
-            let n = self.text(j, e);
+            let n = self.c.text(j, e);
             // (180 cm/75 kg, 500 g/1 lb: two measures of one thing)
             let measure = r.symbols.iter().any(|s| matches!(s[..], ['g' | 'l'] | ['m', 'l'] | ['k', 'm']));
             if n.starts_with('0') || left == Left::Word || left != Left::Money && !(measure && n == "100") {
@@ -219,7 +208,7 @@ impl Pass<'_> {
                 return Some((r.words[k].to_string(), z));
             }
             let any = rows.iter().find(|r| r.symbols[0] == ['#'])?;
-            return Some((any.words[k].replace('#', &format!("{n} {}", self.text(u, z))), z));
+            return Some((any.words[k].replace('#', &format!("{n} {}", self.c.text(u, z))), z));
         }
         let (z, r) = self.unit(j, rows, left)?;
         Some((r.words[k].to_string(), z))
@@ -241,13 +230,13 @@ impl Pass<'_> {
 
     /// The compound is in the unit tables: km/h, l/100 km. (Every language that is built in reads km/h somewhere.)
     fn own(&self, unit: usize, slash: usize, end: usize) -> bool {
-        let u: String = self.c[unit..end].iter().filter(|c| !Self::sp(**c)).collect();
+        let u: String = self.c[unit..end].iter().filter(|c| !space(**c)).collect();
         let u = u.trim_end_matches('.');
         let has = |s: &str| u == s.replace(' ', "");
         if matches!(u, "km/h" | "км/ч" | "км/год" | "км/г") && self.lang.rule_file().is_none() {
             return true;
         }
-        !Self::sp(self.at(slash - 1)) && (crate::counted::has(self.lang, u) || crate::units::lang(self.lang).is_some_and(|t| t.units.iter().any(|x| x.split_once('=').is_some_and(|x| x.0.contains('/') && has(x.0)))))
+        !self.c.sp(slash - 1) && (crate::counted::has(self.lang, u) || crate::units::lang(self.lang).is_some_and(|t| t.units.iter().any(|x| x.split_once('=').is_some_and(|x| x.0.contains('/') && has(x.0)))))
     }
 }
 
@@ -257,7 +246,7 @@ pub fn pass(text: &str, lang: Lang) -> Option<String> {
     }
     let rows = rows(lang)?;
     let c: Vec<char> = text.chars().collect();
-    let p = Pass { c: &c, lang };
+    let p = Pass { c: Cursor(&c), lang };
     let mut out = String::with_capacity(text.len() + 32);
     let mut done = 0;
     // of the last one: where its amount begins in `out`, and what it is
@@ -268,7 +257,7 @@ pub fn pass(text: &str, lang: Lang) -> Option<String> {
             i += 1;
             continue;
         }
-        let e = i - usize::from(i > done && Pass::sp(c[i - 1]));
+        let e = i - usize::from(i > done && space(c[i - 1]));
         // 5 mg/kg/Tag
         let chain = last.filter(|_| done == i && done > 0);
         let found = match chain {
@@ -283,15 +272,15 @@ pub fn pass(text: &str, lang: Lang) -> Option<String> {
             }),
         };
         // w/o, m/w/d, 5 g/l/x
-        let Some((a, left, words, z, unit)) = found.filter(|f| p.at(f.3) != '/' || p.per(f.3, rows, f.1).is_some()) else {
+        let Some((a, left, words, z, unit)) = found.filter(|f| p.c.at(f.3) != '/' || p.per(f.3, rows, f.1).is_some()) else {
             i += 1;
             continue;
         };
         if chain.is_none() {
             // a unit of one letter is read at the end of a clause: 5 g pro Tag is in words before the word follows it
-            let n = unit - usize::from(unit > 0 && Pass::sp(c[unit - 1]));
+            let n = unit - usize::from(unit > 0 && space(c[unit - 1]));
             let from = p.number(n).unwrap_or(n);
-            let one = (left == Left::Unit && e == unit + 1 && !crate::units::unit_first(lang)).then(|| crate::norm::unit_after(&c[..e], n, lang, &p.text(from, n), from)).flatten().filter(|w| !w.0.contains(['{', '*']));
+            let one = (left == Left::Unit && e == unit + 1 && !crate::units::unit_first(lang)).then(|| crate::norm::unit_after(&c[..e], n, lang, &p.c.text(from, n), from)).flatten().filter(|w| !w.0.contains(['{', '*']));
             if let Some((w, _)) = one {
                 out.extend(&c[done..n]);
                 out.push(' ');
@@ -312,7 +301,7 @@ pub fn pass(text: &str, lang: Lang) -> Option<String> {
         }
         // the period of the abbreviation ends the sentence too
         let next = c[z..].iter().find(|x| !x.is_whitespace());
-        if c[z - 1] == '.' && (next.is_none() || p.at(z) == '\n' || lang.base() != Lang::De && Pass::sp(p.at(z)) && next.is_some_and(|x| x.is_uppercase())) {
+        if c[z - 1] == '.' && (next.is_none() || p.c.at(z) == '\n' || lang.base() != Lang::De && p.c.sp(z) && next.is_some_and(|x| x.is_uppercase())) {
             out.push('.');
         }
         last = Some((a, left));

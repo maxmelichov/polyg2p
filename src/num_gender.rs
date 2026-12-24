@@ -5,6 +5,7 @@
 //! noun takes the count form in -а after 2 (два стола), the plural in -и is feminine. mk pt ro: a decision list over endings, `data/num_gender.tsv`
 //! (tools/num_gender.py); a word the list does not cover leaves the number as it is. Checked on the pairs "two + noun" of the Tatoeba sentences (CC BY).
 
+use crate::cursor::Cursor;
 use crate::counted::written;
 use crate::slavic_num::{fem_accusative, known_class, noun_class};
 use crate::{num, Lang};
@@ -54,7 +55,7 @@ fn stem(w: &str) -> bool {
 }
 
 fn ro_month(w: &str) -> bool {
-    matches!(w, "ianuarie" | "februarie" | "martie" | "aprilie" | "mai" | "iunie" | "iulie" | "august" | "septembrie" | "octombrie" | "noiembrie" | "decembrie")
+    crate::norm::months(Lang::Ro).contains(&w)
 }
 
 /// The gender the noun asks of 1 (`one`) or 2.
@@ -127,7 +128,7 @@ fn gender(lang: Lang, w: &str, one: bool) -> Option<G> {
         Lang::Pt | Lang::Ro => {
             // (pt: a counted noun after two or more is a plural in -s)
             // ro doisprezece martie, doisprezece lei; a neuter noun has the masculine one: douăzeci și unu de grade
-            if lang == Lang::Ro && (matches!(w, "lei" | "ianuarie" | "februarie" | "martie" | "aprilie" | "mai" | "iunie" | "iulie" | "august" | "septembrie" | "octombrie" | "noiembrie" | "decembrie") || one && matches!(w, "grade" | "minute" | "grame" | "kilograme" | "miligrame" | "micrograme" | "hectare" | "procente" | "puncte" | "locuri" | "exemplare")) {
+            if lang == Lang::Ro && (w == "lei" || ro_month(w) || one && matches!(w, "grade" | "minute" | "grame" | "kilograme" | "miligrame" | "micrograme" | "hectare" | "procente" | "puncte" | "locuri" | "exemplare")) {
                 Some(G::M)
             } else if n < 3 || lang == Lang::Pt && !one && !w.ends_with('s') || lang == Lang::Pt && ends(&["grama", "gramas"]) || lang == Lang::Pt && matches!(w, "mas" | "mil" | "para" | "uma" | "era" | "cada") {
                 None
@@ -226,8 +227,8 @@ pub fn pass(text: &str, lang: Lang) -> Option<String> {
     }
     let lang = if lang == Lang::PtPt { Lang::Pt } else { lang };
     let c: Vec<char> = text.chars().collect();
-    let at = |i: usize| c.get(i).copied().unwrap_or('\n');
-    let word = |i: usize| -> String { c[i.min(c.len())..].iter().take_while(|x| x.is_alphabetic()).collect() };
+    let t = Cursor(&c);
+    let word = |i: usize| t.word(i).0;
     let mut out = String::with_capacity(text.len() + 16);
     let (mut i, mut changed) = (0, false);
     while i < c.len() {
@@ -236,31 +237,24 @@ pub fn pass(text: &str, lang: Lang) -> Option<String> {
             i += 1;
             continue;
         }
-        let mut e = i;
-        while at(e).is_ascii_digit() {
-            e += 1;
-        }
+        let mut e = t.run(i);
         // 1.250 pessoas
-        while e - i <= 11 && matches!(lang, Lang::Pt | Lang::Ro | Lang::Bs | Lang::Hr | Lang::Sr | Lang::Lt) && at(e) == '.' && (1..4).all(|k| at(e + k).is_ascii_digit()) && !at(e + 4).is_ascii_digit() {
+        while e - i <= 11 && matches!(lang, Lang::Pt | Lang::Ro | Lang::Bs | Lang::Hr | Lang::Sr | Lang::Lt) && t.at(e) == '.' && (1..4).all(|k| t.dig(e + k)) && !t.dig(e + 4) {
             e += 4;
         }
         let before = if i == 0 { ' ' } else { c[i - 1] };
-        let free = matches!(before, ' ' | '(' | '"' | '«' | '„' | '“' | '\u{a0}' | '\n' | '¿') && at(e) == ' ' && at(e + 1).is_alphabetic();
+        let free = matches!(before, ' ' | '(' | '"' | '«' | '„' | '“' | '\u{a0}' | '\n' | '¿') && t.at(e) == ' ' && t.at(e + 1).is_alphabetic();
         let digits: String = c[i..e].iter().filter(|x| x.is_ascii_digit()).collect();
         // not after another number (20 000 1 ...), a label or a sign
         let mut b = i;
         while b > 0 && matches!(c[b - 1], ' ' | '\u{a0}') {
             b -= 1;
         }
-        let mut a = b;
-        while a > 0 && c[a - 1].is_alphabetic() {
-            a -= 1;
-        }
-        let prev: String = c[a..b].iter().collect::<String>().to_lowercase();
+        let a = t.letters_start(b);
+        let prev = t.text(a, b).to_lowercase();
         let prev2: String = {
             let z = c[..a].iter().rposition(|x| !matches!(x, ' ' | '\u{a0}')).map_or(0, |k| k + 1);
-            let y = c[..z].iter().rposition(|x| !x.is_alphabetic()).map_or(0, |k| k + 1);
-            c[y..z].iter().collect::<String>().to_lowercase()
+            t.text(t.letters_start(z), z).to_lowercase()
         };
         let clear = free && digits.len() <= 6 && !digits.starts_with('0') && !(b > 0 && (c[b - 1].is_ascii_digit() || matches!(c[b - 1], '$' | '€' | '£' | '№' | '-' | '−' | '+'))) && !label(&prev, &prev2)
             // episodul 21: a noun with its article and the number after it
@@ -306,7 +300,7 @@ pub fn pass(text: &str, lang: Lang) -> Option<String> {
             // ro: from twenty on a plural noun is joined with de: douăzeci și două de case, 200 de lei
             let de = if lang == Lang::Ro && w.ends_with(['i', 'e']) && !ro_month(&w) && (w == "lei" || written(lang, &w, false).is_some() || matches!(known_class(lang, &w), Some('f' | '-'))) && n >= 20 && (n % 100 == 0 || n % 100 > 19) && !joined { " de" } else { "" };
             // (quilowatt-hora is one noun)
-            if at(e + 1 + w.chars().count()) == '-' && !joined {
+            if t.at(e + 1 + w.chars().count()) == '-' && !joined {
                 let whole: String = c[e + 1..].iter().take_while(|x| x.is_alphabetic() || **x == '-').collect();
                 if written(lang, &whole, one).is_some() {
                     w = whole;

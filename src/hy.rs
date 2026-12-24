@@ -22,6 +22,7 @@
 //! vˈartʰ), with the exceptions listed. ղ is χ before a voiceless consonant, վ is f there (Մովսես mofsˈes).
 //! ի before a vowel is `j` after the first syllable (ֆրանսիացի fɹansjatsʰˈi), a vowel in it (միակ miˈak) and in final -իա.
 
+use crate::cursor::Cursor;
 use crate::Out;
 
 pub const IMPLEMENTED: bool = true;
@@ -724,9 +725,9 @@ const WESTERN_TITLES: &[(&str, &str)] = &[("Պրն", "Պարոն"), ("պրն", "
 /// Western Armenian: units after a number and titles before a name written out, before the passes all languages share.
 pub(crate) fn western_text(text: &str) -> Option<String> {
     let c: Vec<char> = text.chars().collect();
-    let at = |i: usize| c.get(i).copied().unwrap_or('\n');
-    let word = |i: usize| -> String { c.get(i..).unwrap_or(&[]).iter().take_while(|c| c.is_alphabetic()).collect() };
-    let dot = |i: usize| matches!(at(i), '.' | '\u{2024}');
+    let t = Cursor(&c);
+    let word = |i: usize| t.word(i).0;
+    let dot = |i: usize| matches!(t.at(i), '.' | '\u{2024}');
     let mut out = String::with_capacity(text.len() + 16);
     let (mut i, mut changed) = (0, false);
     while i < c.len() {
@@ -741,13 +742,13 @@ pub(crate) fn western_text(text: &str) -> Option<String> {
             // 5 քմ, 10 քմ², 20 քառ. քմ.; մ.թ. after a year is no metre
             let counted = i - b <= 1 && b > 0 && c[b - 1].is_ascii_digit();
             let square = counted && w == "քառ" && dot(i + 3);
-            let u = if square { i + 4 + usize::from(at(i + 4) == ' ') } else { i };
+            let u = if square { i + 4 + usize::from(t.at(i + 4) == ' ') } else { i };
             let symbol = if square { word(u) } else { w.clone() };
             if let Some((s, name)) = WESTERN_UNITS.iter().find(|(s, _)| counted && *s == symbol) {
                 let mut e = u + s.chars().count();
-                let power = matches!(at(e), '²' | '³').then(|| at(e));
+                let power = matches!(t.at(e), '²' | '³').then(|| t.at(e));
                 e += usize::from(power.is_some());
-                let abbreviated = dot(e) && !(at(e + 1).is_alphabetic());
+                let abbreviated = dot(e) && !(t.at(e + 1).is_alphabetic());
                 if abbreviated || !dot(e) {
                     if i == b {
                         out.push(' ');
@@ -755,7 +756,7 @@ pub(crate) fn western_text(text: &str) -> Option<String> {
                     out.push_str(if square || power == Some('²') { "քառակուսի " } else if power.is_some() { "խորանարդ " } else { "" });
                     out.push_str(name);
                     // քմ-ը: քիլոմեթրը
-                    let end = if at(e) == '-' { word(e + 1) } else { String::new() };
+                    let end = if t.at(e) == '-' { word(e + 1) } else { String::new() };
                     if (1..=3).contains(&end.chars().count()) {
                         out.push_str(&end);
                         e += 1 + end.chars().count();
@@ -769,7 +770,7 @@ pub(crate) fn western_text(text: &str) -> Option<String> {
                     continue;
                 }
             }
-            if let Some((_, name)) = WESTERN_TITLES.iter().find(|(s, _)| *s == w && dot(i + n) && at(i + n + 1) == ' ' && at(i + n + 2).is_uppercase()) {
+            if let Some((_, name)) = WESTERN_TITLES.iter().find(|(s, _)| *s == w && dot(i + n) && t.at(i + n + 1) == ' ' && t.at(i + n + 2).is_uppercase()) {
                 out.push_str(name);
                 i += n + 1;
                 changed = true;
