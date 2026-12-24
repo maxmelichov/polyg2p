@@ -1673,3 +1673,8 @@ count, code or abbreviation	en	The codes 100 and 200 are reserved.	The codes one
 count, code or abbreviation	en	The code 4821 and the key.	The code four eight two one and the key.
 count, code or abbreviation	ru	Река впадает в р. Волгу.	Река впадает в реку Волгу.
 count, code or abbreviation	ru	Дом стоит на р. Волге.	Дом стоит на реке Волге.
+number with both separators	de	Das kostet $1,234.50.	Das kostet eintausendzweihundertvierunddreißig Dollar fünfzig.
+number with both separators	fr	Cela coûte $1,234.50.	Cela coûte mille-deux-cent-trente-quatre dollars cinquante.
+number with both separators	pl	To kosztuje $1,234.50.	To kosztuje tysiąc dwieście trzydzieści cztery dolary pięćdziesiąt centów.
+number with both separators	pt	Custa $1,234.50.	Custa mil duzentos e trinta e quatro vírgula cinquenta dólares.
+number with both separators	en	It costs 1.234,50 €.	It costs one thousand two hundred thirty-four point five zero euros.

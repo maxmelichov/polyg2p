@@ -32,7 +32,7 @@ fn indian_grouping(lang: Lang) -> bool {
     )
 }
 
-/// A number with two or more separators of one kind between groups of three digits is grouped by them, whatever the
+/// A number with two or more separators of one kind between groups of three digits, or one and then the other kind (`1,234.50`), is grouped by them, whatever the
 /// language uses: `1,250,000` and `1.250.000` are the same number everywhere, never a decimal. Written here with the
 /// separators of `lang` (`1,250,000.50` in German text: `1.250.000,50`), which every number reader knows.
 pub fn own_groups(text: &str, lang: Lang) -> std::borrow::Cow<'_, str> {
@@ -76,7 +76,8 @@ pub fn own_groups(text: &str, lang: Lang) -> std::borrow::Cow<'_, str> {
         let fraction = e < end && c[e] != sep && e + 1 + run(e + 1) == end;
         let small = |k: usize| c[k..k + 3].iter().filter_map(|&d| d.to_digit(10)).fold(0, |a, d| a * 10 + d) <= 255;
         let address = sep == '.' && groups == 3 && n == 3 && (0..4).all(|g| small(start + 4 * g));
-        if sep == thou || groups < 2 || !(e == end || fraction) || address {
+        // (1,234.50 has one group: a comma before a point can only be this, a point before a comma nearly always)
+        if sep == thou || groups == 0 || groups == 1 && !fraction || !(e == end || fraction) || address {
             continue;
         }
         let o = out.get_or_insert_with(|| c.clone());
@@ -1258,6 +1259,8 @@ mod tests {
         for (l, a, b) in [
             (Lang::De, "1,250,000 und 1,250", "1.250.000 und 1,250"),
             (Lang::De, "1,250,000.50", "1.250.000,50"),
+            (Lang::De, "$1,234.50 1,234 1.234,50 1,23.4", "$1.234,50 1,234 1.234,50 1,23.4"),
+            (Lang::En, "1.234,50 1.234 1.2,5", "1,234.50 1.234 1.2,5"),
             (Lang::En, "1.250.000 or 1.250.000,5", "1,250,000 or 1,250,000.5"),
             (Lang::En, "1.250 1.25.000 192.168.100.200 v1.250.000", "1.250 1.25.000 192.168.100.200 v1.250.000"),
             (Lang::Hi, "१.२५०.०००", "१,२५०,०००"),
