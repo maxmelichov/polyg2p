@@ -1,0 +1,93 @@
+// Cavineña (Beni and Pando, Bolivia) in the spelling of the texts (c qu cu hu) and in that of the grammar (k kw w): ty = [c], dy = [ɟ], ch = [t͡ɕ], sh = [ɕ], ts, j = [h],
+// r = the lateral flap [ɺ], ll (ry) = [ʎ], ny ñ = [ɲ], u = [ʊ]; w (hu) = [β] before i and e.
+// The spelling hides: the two sounds of w. Stress is not described in the sources read: no mark.
+// Sources: es.wikipedia "Idioma cavineño" (letters and sounds after Guillaume 2012); fr.wikipedia "Cavineña" (the same, [β]).
+// Numbers: Numeralbank copy of Chan's "Numeral Systems of the World's Languages", "Cavineña" (1 to 30, the
+// tens; 3 to 6 and 10 are from Aymara); from 100 on Spanish
+// (https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Cavinena.htm: cien and mil there, and Spanish numbers now more in use than the native ones). Zero is Spanish.
+name = Cavineña
+alias = cavineno cavinena cav-bo
+script = Latn
+thousands = .
+numbers = es-419
+status = unmeasured
+
+[classes]
+v = a e i o u á é í ó ú
+
+[map]
+a > a
+á > a
+e > e
+é > e
+i > i
+í > i
+o > o
+ó > o
+u > ʊ
+ú > ʊ
+b > b
+c > k
+c > s / _[eiéí]
+cu > kʷ / _[aeiáéí]
+ch > t͡ɕ
+d > d
+dy > ɟ
+f > f
+g > ɡ
+gu > ɡ / _[eiéí]
+h > 0
+hu > β / _[eiéí]
+hu > w / _{v}
+j > h
+k > k
+kw > kʷ
+l > l
+ll > ʎ
+m > m
+n > n
+n > ŋ / _[kgq] | _c~[heiéí]
+ny > ɲ
+ñ > ɲ
+p > p
+qu > k / _[eiéí]
+q > k
+r > ɺ
+rr > r
+ry > ʎ
+s > s
+sh > ɕ
+t > t
+ts > t͡s
+ty > c
+v > b
+w > w
+w > β / _[eiéí]
+x > ks
+y > j
+z > s
+' > 0
+- > 0
+
+[stress]
+none
+
+[words]
+// Spanish "and"
+y i
+
+[num]
+%card
+1: peadya
+2: beta
+3: quimisha
+4: pushi
+5: pishica
+6: shucuta
+7: pacarucu
+8: quimisapacarucu
+9: puscurucu
+10: tunca
+11: peadya tunca >> earacana
+20: << tunca[ >> earacana]
+100: =%none=

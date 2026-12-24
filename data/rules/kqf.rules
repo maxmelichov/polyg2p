@@ -1,0 +1,85 @@
+// Kakabai (Milne Bay Province, Papua New Guinea), the spelling of the New Testament.
+// Source: Wikipedia "Kakabai language" (sounds with their letters, allophones, stress).
+// ḡ is ɣ, before e and i ʝ. pw bw mw kw gw are rounded consonants. l is ɺ, ɾ or l by dialect. Stress: on the last syllable but one, "usually"; exceptions are not written.
+// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Kakabai
+alias = kakabai igora
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z ḡ
+
+[map]
+a > a
+à > a
+e > e
+i > i
+o > o
+u > u
+b > b
+bw > bʷ
+d > d
+f > f
+g > ɡ
+gw > ɡʷ
+ḡ > ɣ
+ḡ > ʝ / _[ei]
+k > k
+kw > kʷ
+l > l
+m > m
+mw > mʷ
+n > n
+p > p
+pw > pʷ
+s > s
+t > t
+v > v
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+c > k
+h > h
+j > d͡ʒ
+q > k
+r > ɾ
+x > ks
+z > z
+
+[stress]
+mono = no
+penult
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

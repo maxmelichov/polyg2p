@@ -1,0 +1,97 @@
+// Suau (Milne Bay Province, Papua New Guinea), the spelling of the Bible.
+// Sources: Wikipedia "Suau language" (sounds p t k ʔ b d ɡ m n s h l w j, five vowels; l is freely ɾ, w can be v or β); A. Healey and A. J. Taylor, "Writing New Guinea languages: alphabets and orthographies" (Pacific Linguistics C-40, 1977)
+// (in Suau y is written e at the start of a word and between vowels; y and w between vowels are often left out);
+// R. E. Cooper, "Coastal Suau: a preliminary study of internal relationships" (Pacific Linguistics C-29, 1975: l and r, v and w do not contrast; the glottal stop; words in m get a written u or o);
+// E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Suau" (R. and M. Cooper: number words).
+// e before a vowel is j at the start of a word and after a vowel (eaubada, oea). r and l are kept apart as they are written. Stress is not described there: none is marked.
+// Numbers count fives and men: 20 "one man is dead", 100 "five men are dead"; 40 to 80 and 120 to 380 are built in the same way.
+// The glottal stops of 1 and 2 and the y of 3 are those of the list; the Bible writes esega, labui, haiona.
+name = Suau
+alias = suau
+script = Latn
+status = unmeasured
+numbers = tpi
+thousands = ,
+apostrophe = ʻ always
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > a
+e > e
+e > j / #_{V}
+e > j / {V}_{V}
+i > i
+o > o
+u > u
+b > b
+d > d
+g > ɡ
+h > h
+k > k
+l > l
+m > m
+n > n
+p > p
+r > ɾ
+s > s
+t > t
+v > β
+w > w
+y > j
+ʻ > ʔ
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+j > d͡ʒ
+q > k
+x > ks
+z > z
+
+[stress]
+none
+
+[num]
+%card
+0: siro
+1: ʻesega
+2: labuʻi
+3: haiyona
+4: hasi
+5/5: haligigi[ >>]
+10: saudoudoi[ >>]
+20/20: tau esega ie mate[ >>]
+40/20: tatao << se mate[ >>]
+400: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

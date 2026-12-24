@@ -1,0 +1,34 @@
+# type	input	expected text	source
+# spaces between the words are not significant
+1	−12 °C	ដក ដប់ ពីរ អង្សាសេ	kmwiki "ដកក្រោមសូន្យ -៤៣អង្សាសេ"; program
+1	≥ 18	ធំជាង ឬ ស្មើ ដប់ ប្រាំបី	CLDR annotation
+1	< 10	តិចជាង ដប់	CLDR annotation
+1	#7	លេខ ប្រាំពីរ	kmwiki "ផ្លូវជាតិលេខ១"
+1	5 ‰	ប្រាំ ភាគពាន់	CLDR annotation
+1	5 °F	ប្រាំ អង្សាហ្វារិនហៃ	CLDR units km
+2	23/09	ថ្ងៃទី ម្ភៃ បី ខែ កញ្ញា	CLDR dates km
+2	2026-12-01	ថ្ងៃទី មួយ ខែ ធ្នូ ឆ្នាំ ពីរ ពាន់ ម្ភៃ ប្រាំមួយ	CLDR dates km
+2	15/09/2026	ថ្ងៃទី ដប់ ប្រាំ ខែ កញ្ញា ឆ្នាំ ពីរ ពាន់ ម្ភៃ ប្រាំមួយ	CLDR dates km
+2	01/07-30/09	ថ្ងៃទី មួយ ខែ កក្កដា ដល់ ថ្ងៃទី សាមសិប ខែ កញ្ញា	kmwiki "១៨៦៣ ដល់ ១៩៥៣"; CLDR dates km
+3	19:30	ម៉ោង ដប់ ប្រាំបួន សាមសិប នាទី	kmwiki "ម៉ោង ៧:០០ នាទី"
+3	8:00	ម៉ោង ប្រាំបី	kmwiki "ម៉ោង ៨ព្រឹក"
+3	15:00-18:00	ម៉ោង ដប់ ប្រាំ ដល់ ម៉ោង ដប់ ប្រាំបី	kmwiki "១៨៦៣ ដល់ ១៩៥៣"; kmwiki "ម៉ោង ៨ព្រឹក"
+4	v2.4.1	v ពីរ ចុច បួន ចុច មួយ	program
+4	3,5	បី ក្បៀស ប្រាំ	program
+4	3.10.2	បី ចុច ដប់ ចុច ពីរ	program
+5	12-18	ដប់ ពីរ ដល់ ដប់ ប្រាំបី	kmwiki "១៨៦៣ ដល់ ១៩៥៣"
+5	3 m × 4 m	បី ម៉ែត្រ គុណ បួន ម៉ែត្រ	program; CLDR units (metre)
+6	B12	B ដប់ ពីរ	number words of the program; letters stay
+6	AB-0471-Z	AB សូន្យ បួន ប្រាំពីរ មួយ Z	a group that begins with zero digit by digit; hyphen silent
+7	07700 900123	សូន្យ ប្រាំពីរ ប្រាំពីរ សូន្យ សូន្យ ប្រាំបួន សូន្យ សូន្យ មួយ ពីរ បី	digit by digit; digit words of the program
+7	020 7946 0018	សូន្យ ពីរ សូន្យ ប្រាំពីរ ប្រាំបួន បួន ប្រាំមួយ សូន្យ សូន្យ មួយ ប្រាំបី	digit by digit; digit words of the program
+8	deploy.sh	deploy ចុច SH	program
+8	name@site.co.uk	name អេត site ចុច co ចុច uk	program
+9	€3.5bn	បី ក្បៀស ប្រាំ ប៊ីលាន អឺរ៉ូ	CLDR numbers km (long); CLDR currencies (euro)
+9	$1.5M	មួយ ក្បៀស ប្រាំ លាន ដុល្លារ	CLDR numbers km (long); currency word of the program
+9	½	កន្លះ	program
+10	មុន គ.ស.	មុនគ្រិស្តសករាជ	CLDR eras, units km
+10	គ.ស.	គ្រិស្តសករាជ	CLDR eras, units km
+10	ចន្ទ 8:00	ច័ន្ទ ម៉ោង ប្រាំបី	CLDR dates km; kmwiki "ម៉ោង ៨ព្រឹក"
+11	5 គីឡូម៉ែត្រ	ប្រាំ គីឡូម៉ែត្រ	CLDR units (long)
+11	ទី 5	ទី ប្រាំ	CLDR ordinals km

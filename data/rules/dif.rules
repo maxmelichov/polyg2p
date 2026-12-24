@@ -1,0 +1,98 @@
+// Dieri (Diyari; Lake Eyre, South Australia), the modern spelling of 2013 and, as far as it can be told, the mission spelling of the Bible of 1897.
+// Sources: P. Austin, "Spelling" (dieriyawarra.wordpress.com/spelling): the letters one by one; stress on the first vowel of the word; P. Austin, "Mission spelling" (diyari.org): tj is ty,
+// nj is ny, j is y; Wikipedia "Diyari language" (table of sounds).
+// r is a short flap, rr a rolled r, the glide is written with a line below: ṟ (texts without the line do not show it). l and n may have a d before them, written or not.
+// The mission spelling mixes p b, t d, k g, o u, i e and does not tell the r-sounds, the dental and the retroflex sounds apart: they are read as the plain letters.
+// Numbers: no source with number words was opened; digits are read in English, the language of the schools.
+name = Dieri
+alias = diyari
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-au
+
+[pre]
+[’ʼ‘`ʻꞌ] > '
+r[̱̲] > ṟ
+
+[map]
+a > a
+i > i
+u > u
+p > p
+b > b
+t > t
+d > d
+th > t̪
+rt > ʈ
+rd > ɖ
+ty > c
+tj > c
+k > k
+g > ɡ
+m > m
+n > n
+nh > n̪
+rn > ɳ
+ny > ɲ
+nj > ɲ
+ng > ŋ
+l > l
+lh > l̪
+rl > ɭ
+ly > ʎ
+dnh > d̪ n̪
+dlh > d̪ l̪
+rdn > ɖ ɳ
+rdl > ɖ ɭ
+r > ɾ
+rr > r
+ṟ > ɻ
+w > w
+y > j
+j > j
+' > 0
+- > 0
+// letters of names from English
+c > k
+e > e
+f > f
+h > h
+o > o
+q > k
+s > s
+v > v
+x > k s
+z > z
+
+[stress]
+initial
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

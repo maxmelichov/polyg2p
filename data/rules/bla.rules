@@ -1,0 +1,169 @@
+// Blackfoot (Siksiká, Blackfoot Confederacy; Alberta, Montana) in the standard alphabet of 1975 (Frantz): doubled letters are long, an acute accent is
+// high pitch, ' is the glottal stop, ts and ks are affricates, h is [x].
+// Source: Wikipedia "Blackfoot language" (letters and digraphs with IPA, allophones of the vowels and of h, diphthongs, voiceless final vowels).
+// Every word has at least one high vowel, which stands for the stress here; when a word has more than one the first is kept.
+// a o are [ʌ ʊ] before a long consonant, i [ɪ] in a closed syllable, h [ç] after i and [h] at the start of a word; the last vowel of a word is
+// voiceless when it is not high. ai = [ɛ] before a long consonant, [aj] before i and the glottal stop, else [ej] (values of the Blackfoot Reserve; on
+// the Blood Reserve [æ]); ao = [aw] before the glottal stop, else [ɔ]; oi = [y] before a long consonant, else [oj].
+// Not written: k as a palatal after i. Syllabics are not read.
+// Numbers: the Wiktionary number module and Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Blackfoot" (D. Frantz; 30 to 2000).
+// No source has 300 to 900: they are built like 200, with the prefixes of the Wiktionary module and the i that joins them in 200 and in the tens. From
+// 3000 on no words are known. The joints above a hundred are in no source either: the parts are put side by side.
+// 0 and the numbers above 2,999 are read in English; this is our choice, no source for the language says so.
+name = Blackfoot
+alias = siksika siksikai-powahsin kainai piikani
+script = Latn
+thousands = ,
+numbers = en-ca
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+V = a ʌ ɛ ɪ i o ʊ ɔ y e aː iː oː
+C = p t k m n s t͡s k͡s x ç h ʔ w j pː tː kː mː nː sː t͡sː k͡sː
+D = pp tt kk mm nn ss tss kss
+
+[pre]
+ā > aa
+ī > ii
+ō > oo
+
+[map]
+a > a
+a > ʌ / _{D}
+á > ˈa
+á > ˈʌ / _{D}
+aa > aː
+áá > ˈaː
+áa > ˈaː
+aá > ˈaː
+i > i
+í > ˈi
+ii > iː
+íí > ˈiː
+íi > ˈiː
+ií > ˈiː
+o > o
+o > ʊ / _{D}
+ó > ˈo
+ó > ˈʊ / _{D}
+oo > oː
+óó > ˈoː
+óo > ˈoː
+oó > ˈoː
+ai > ɛ / _{D}
+ai > a j / _[iíʼ]
+ai > e j
+ái > ˈɛ / _{D}
+ái > ˈa j / _[iíʼ]
+ái > ˈe j
+aí > ˈɛ / _{D}
+aí > ˈa j / _[iíʼ]
+aí > ˈe j
+áí > ˈɛ / _{D}
+áí > ˈa j / _[iíʼ]
+áí > ˈe j
+ao > a w / _ʼ
+ao > ɔ
+áo > ˈa w / _ʼ
+áo > ˈɔ
+aó > ˈa w / _ʼ
+aó > ˈɔ
+áó > ˈa w / _ʼ
+áó > ˈɔ
+oi > y / _{D}
+oi > o j
+ói > ˈy / _{D}
+ói > ˈo j
+oí > ˈy / _{D}
+oí > ˈo j
+óí > ˈy / _{D}
+óí > ˈo j
+p > p
+pp > pː
+t > t
+tt > tː
+ts > t͡s
+tss > t͡sː
+k > k
+kk > kː
+ks > k͡s
+kss > k͡sː
+m > m
+mm > mː
+n > n
+nn > nː
+s > s
+ss > sː
+h > x
+h > h / #_
+w > w
+y > j
+ʼ > ʔ
+- > 0
+b > p
+d > t
+g > k
+l > l
+r > r
+e > e
+u > u
+
+[post]
+x > ç / [iɪ]_ | iː_
+i > ɪ / _{C}{C} | _{C}# | _(pː|tː|kː|mː|nː|sː|t͡sː|k͡sː)
+
+[stress]
+keep = first
+none
+
+[final]
+%(a|aː) > ḁ / {V}{*}*_#
+%(i|iː) > i̥ / {V}{*}*_#
+%(o|oː) > o̥ / {V}{*}*_#
+
+[num]
+%card
+1: niʼtókska
+2: náátoʼka
+3: niiwókska
+4: niisó
+5: nisitó
+6: náao
+7: ihkitsíka
+8: náániso
+9: piihkssó
+10: kiipó
+11: kiipó >%t>
+20: náátsippo[ >%t>]
+30: nííppo[ >%t>]
+40: niisíppo[ >%t>]
+50: nisitsíppo[ >%t>]
+60: náaippo[ >%t>]
+70: ihkitsíkippo[ >%t>]
+80: náánisippo[ >%t>]
+90: piihkssíppo[ >%t>]
+100: kiipíppo[ >>]
+200: náátsikiipíppo[ >>]
+300: <%p<kiipíppo[ >>]
+1000: ómahksikiikipíppo[ >>]
+2000: náátoʼkamahksikiipíppo[ >>]
+3000: ;
+%p
+3: nii
+4: niisi
+5: nisitsi
+6: náa
+7: ihkitsíki
+8: naanisi
+9: piihkssí
+%t
+1: niiʼtsikópotto
+2: náátsikopotto
+3: niiyíkopotto
+4: niisíkopotto
+5: nisitsíkopotto
+6: náaikopotto
+7: ihkitsíkiikopotto
+8: náánisiikopotto
+9: piihkssííkopotto

@@ -1,0 +1,136 @@
+// Urak Lawoi' (southern Thailand), Thai letters.
+// Sources: Thai Wikipedia "ภาษาอูรักลาโวยจ" (consonant and vowel tables of the Mahidol University spelling, with older variants); Wikipedia "Urak
+// Lawoi' language" (letters, final c and s said jʔ and jh, h after front vowels, stress); D. W. Hogan, "Urak Lawoi': basic structures and a
+// dictionary" (Pacific Linguistics C-109, 1988: Thai spelling, stress, numerals). Numbers are written by the same tables.
+// ฺ under ก and ย makes ɡ and ɟ. ด บ at the end of a syllable are t p. A short vowel sign without a final consonant ends in ʔ. o is not written
+// before a last consonant. Stress is on the penult, on the last syllable when the penult has ə.
+// 0 is read in Thai; this is our choice, no source for the language says so.
+name = Urak Lawoi'
+alias = uraklawoi urak-lawoi urk-th
+script = Thai
+thousands = ,
+numbers = th
+gold = urk_thai_broad
+
+[classes]
+// G ɡ, J ɟ, Q final c, Z final s, L final l of Phuket, U the vowel ua, I the vowel ia
+C = ก ค ง จ ช ซ ญ ด ต ท น บ ป พ ฟ ม ย ร ล ว ฮ อ G J Q Z L
+// written before the consonant they follow in speech
+F = เ แ โ ไ ใ
+// all but อ
+B = ก ค ง จ ช ซ ญ ด ต ท น บ ป พ ฟ ม ย ร ล ว ฮ G J
+// first consonants of a cluster, and the second ones
+K = ก ค จ ช ต ท บ ป พ ม ซ ฮ G J
+R = ร ล ว
+// vowel signs after the consonant
+S = ะ ั า ิ ี ื ุ ู I
+
+[pre]
+[่้๊๋็] > 0
+กฺ > G
+ฆ > G
+ยฺ > J
+ฌ > J
+ยจ > Q / _~({S}|อ)
+ยฮ > Z / _~({S}|อ)
+ยํ > L
+จ > Q / {S}_~({S}|อ)
+// a vowel sign written first goes behind its consonant, and behind a cluster
+{F}{C} > {C:2}{F:1}
+{K}{F}{R} > {K:1}{R:3}{F:2} / _({S}|อ|{C}(#|-|{C}))
+เีย > I
+// ว between consonants is the vowel ua
+ว > U / (#|-|{C}){C}_{C}~({S}|{F}|อ)
+// the unwritten o before a last consonant
+0 > โ / ({B}|#อ|-อ)_[กงดนบมยลQZL](#|-)
+
+[map]
+ก > k
+G > ɡ
+ค > kʰ
+ง > ŋ
+จ > c
+ช > cʰ
+ซ > s
+ญ > ɲ
+ด > d
+ด > t / _(#|-) | {S}_{C}~({R}({S}|{F}|อ)) | [เแโอU]_{C}~({R}({S}|{F}|อ))
+ต > t
+ท > tʰ
+น > n
+บ > b
+บ > p / _(#|-) | {S}_{C}~({R}({S}|{F}|อ)) | [เแโอU]_{C}~({R}({S}|{F}|อ))
+ป > p
+พ > pʰ
+ฟ > f
+ม > m
+ย > j
+J > ɟ
+ร > r
+ล > l
+L > l
+ว > w
+ฮ > h
+Q > j ʔ
+Z > j h
+Z > h / [ิีเแ]_
+// อ is a glottal stop before a vowel, a vowel after a consonant
+อ > ɔ
+อ > ʔ / #_ | -_ | _{S} | _{F} | _อ | _U
+U > u a̯
+ะ > a ʔ
+ะ > a / _ฮ
+ั > a
+า > a
+ิ > i ʔ
+ิ > i / _{C}(#|-|{C})
+ี > i
+ื > ə
+ือ > ə
+ุ > u ʔ
+ุ > u / _{C}(#|-|{C})
+ู > u
+เ > e
+เะ > e ʔ
+เะ > e / _ฮ
+แ > ɛ
+แะ > ɛ ʔ
+แะ > ɛ / _ฮ
+โ > o
+โะ > o ʔ
+โะ > o / _ฮ
+เาะ > ɔ ʔ
+เาะ > ɔ / _ฮ
+เอ > ə
+เิ > ə
+เา > a w
+I > i a̯
+ัว > u a̯
+ัวะ > u a̯ ʔ
+ไ > a j
+ใ > a j
+ำ > a m
+- > 0
+
+[stress]
+penult [aeiouɔɛ]
+final
+
+[num]
+1: ซา
+2: ดูวา
+3: ตีกฺา
+4: ปัยจ
+5: ลีมา
+6: นัม
+7: ตูโยฺะฮ
+8: ลาปัด
+9: เซอมีลัด
+10: เซอปูโละฮ
+11: เซอเบอลัยฮ
+12: >> เบอลัยฮ
+20: << ปูโละฮ[ >>]
+100: เซอราตุยฮ[ >>]
+200: << ราตุยฮ[ >>]
+1000: เซอรีบู[ >>]
+2000: << รีบู[ >>]

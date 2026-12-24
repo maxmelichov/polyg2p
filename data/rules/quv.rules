@@ -1,0 +1,200 @@
+// Sakapulteko (Guatemala, Sacapulas), the spelling of the Academia de Lenguas Mayas de Guatemala.
+// Sources: Wikipedia "Sakapultek language" (sounds and allophones); Bennett, "Mayan phonology" (Language and Linguistics Compass 10, 2016: example words with IPA after DuBois 1981 and Mó Isém 2007,
+// final stress, glottal stop before a first vowel); Yasugi (ed.), "Materiales de Lenguas Mayas de Guatemala" (2003), volume 4 (letters of the 1987 alphabet, texts);
+// the Academy's grammar (final stress).
+// j is [x], ky is [kʲ], r is a tap. Stops are aspirated at the end of a syllable (read as: at the end of a word or before a consonant). Long vowels also occur without stress. Stress on the last syllable.
+// Numbers: Academia de Lenguas Mayas de Guatemala, Gramática Normativa Tujaal (2026), sections 3.22.1 and 3.22.2 (almg.org.gt/gramatica): 1 to 20, the twenties to 380, the four-hundreds to 7,600, 8000,
+// the rest after them (juk'aal juun 21, ka'q'o' lujk'aal 1000); zero: Gramática Pedagógica Tujaal (2025), chapter XI. 8,001 to 15,999 are not listed there, they are formed by the same rule; from
+// 16,000 on in Spanish (our choice). In speech Spanish numbers are also used (jun syeento 100, miil 1000: Chan's "Numeral Systems of the World's Languages").
+// Per cent, units and letter names are the Spanish ones.
+name = Sakapulteko
+alias = sacapulteco sakapultek
+script = Latn
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ
+typed = 7:ʔ
+decimal = púnto
+thousands = ,
+minus = ménos
+
+[classes]
+V = a e i o u aː eː iː oː uː
+C = p t k kʲ q pʰ tʰ kʰ kʲʰ qʰ t͡s t͡ʃ t͡ɕ ʈ͡ʂ pʼ tʼ kʼ kʲʼ qʼ t͡sʼ t͡ʃʼ t͡ɕʼ ʈ͡ʂʼ ɓ ɗ ʛ b d f ɡ h s ʃ ɕ ʂ χ x ʕ m n ɲ ŋ l r ɾ w β v j l̥ r̥ ɾ̥ w̥ j̥
+P = p t k q
+PH = pʰ tʰ kʰ qʰ
+
+[pre]
+[ʔꞌ] > ʼ
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+b > b
+bʼ > ɓ
+c > k
+c > s / _[eiéí]
+ch > t͡ʃ
+chʼ > t͡ʃʼ
+d > d
+f > f
+g > ɡ
+h > h
+j > x
+k > k
+kʼ > kʼ
+l > l
+m > m
+n > n
+ñ > ɲ
+p > p
+pʼ > pʼ
+q > q
+qu > k / _[ei]
+qʼ > qʼ
+r > ɾ
+rr > ɾ
+s > s
+t > t
+tʼ > tʼ
+tz > t͡s
+tzʼ > t͡sʼ
+v > b
+w > w
+x > ʃ
+y > j
+z > s
+ʼ > ʔ
+- > 0
+ky > kʲ
+kyʼ > kʲʼ
+nh > ŋ
+
+[post]
+{P} > {PH} / _# | _{C}
+0 > ʔ / #_{V}
+
+[stress]
+final
+
+[words]
+// Spanish "and"
+y i
+syeento sjˈeːnto
+
+[num]
+0: majbʼal
+1: juun
+2: kiʼabʼ
+3: ixebʼ
+4: kijabʼ
+5: joʼoobʼ
+6: wajqiibʼ
+7: wuquubʼ
+8: wajxaqiibʼ
+9: bʼelejeebʼ
+10: lujuuj
+11: julujuuj
+12: kabʼlujuuj
+13: axlujuuj
+14: kajlujuuj
+15: joʼlujuuj
+16: waqlujuuj
+17: wuqlujuuj
+18: wajxaqlujuuj
+19: bʼelejlujuuj
+20/20: jukʼaal[ >>]
+40/20: kaʼkʼaal[ >>]
+60/20: axkʼaal[ >>]
+80/20: kajkʼaal[ >>]
+100/20: joʼkʼaal[ >>]
+120/20: waqkʼaal[ >>]
+140/20: wuqkʼaal[ >>]
+160/20: wajxaqkʼaal[ >>]
+180/20: bʼelejkʼaal[ >>]
+200/20: lujkʼaal[ >>]
+220/20: julujkʼaal[ >>]
+240/20: kabʼlujkʼaal[ >>]
+260/20: axlujkʼaal[ >>]
+280/20: kajlujkʼaal[ >>]
+300/20: joʼlujkʼaal[ >>]
+320/20: waqlujkʼaal[ >>]
+340/20: wuqlujkʼaal[ >>]
+360/20: wajxaqlujkʼaal[ >>]
+380/20: bʼelejlujkʼaal[ >>]
+400/400: juqʼoʼ[ >>]
+800/400: kaʼqʼoʼ[ >>]
+1200/400: axqʼoʼ[ >>]
+1600/400: kajqʼoʼ[ >>]
+2000/400: joʼqʼoʼ[ >>]
+2400/400: waqqʼoʼ[ >>]
+2800/400: wuqqʼoʼ[ >>]
+3200/400: wajxaqqʼoʼ[ >>]
+3600/400: bʼelejqʼoʼ[ >>]
+4000/400: lujqʼoʼ[ >>]
+4400/400: julujqʼoʼ[ >>]
+4800/400: kabʼlujqʼoʼ[ >>]
+5200/400: axlujqʼoʼ[ >>]
+5600/400: kajlujqʼoʼ[ >>]
+6000/400: joʼlujqʼoʼ[ >>]
+6400/400: waqlujqʼoʼ[ >>]
+6800/400: wuqlujqʼoʼ[ >>]
+7200/400: wajxaqlujqʼoʼ[ >>]
+7600/400: bʼelejlujqʼoʼ[ >>]
+8000/8000: juchuuy[ >>]
+16000: =%none=
+
+[symbols]
+% = por ciénto
+€ = éuro
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = e
+f = efe
+g = xe
+h = at͡ʃe
+i = i
+j = xota
+k = ka
+l = ele
+m = eme
+n = ene
+o = o
+p = pe
+q = ku
+r = ere
+s = ese
+t = te
+u = u
+v = be
+w = doble u
+x = ekis
+y = je
+z = seta
+
+[units]
+// words: no source found for this language, borrowed: the Spanish words
+km = kilómetro
+m = métro
+cm = centímetro
+mm = milímetro
+kg = kílo
+g = grámo
+l = lítro

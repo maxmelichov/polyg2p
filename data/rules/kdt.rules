@@ -1,0 +1,198 @@
+// Kuy (Kui, Suay; Kuy Kuy of Samrong Thap, Surin, Thailand), Thai letters.
+// Source: B. M. Johnston, "Kuy", in W. A. Smalley (ed.), Phonemes and Orthography: Language Planning in Ten Minority Languages of Thailand (Pacific Linguistics
+// C-43, 1976): the table "Spelling Kuy with Thai characters", the list of clusters, the syllable types and a transcribed text. The spelling was used for
+// the New Testament, primers and hymns.
+// The sign ่ marks the low register, a breathy vowel, written with ̤ here; k c t p before one are ข ฉ ถ ผ. บ ด are p t at the end of a syllable, ห้ is ʔ after a long
+// vowel, a short vowel without a final consonant ends in ʔ except the a of a presyllable. An unwritten vowel is o. แ–ิ แ–อ are ʌː, –อา ɑː, ัอ ɑ.
+// Short e ɛ and short ə ʌ are one vowel each (written ɛ ʌ here, as there). The weak presyllable is never stressed: the stress is on the last syllable.
+// The ʔ before nasals, the light breath of p t c k before breathy vowels and the glide before final c ɲ are predictable there and not written.
+// Spellings of Laos (Lao letters) and Cambodia (Khmer letters) are not covered.
+// Numbers: Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Kuy" (F. van der Haak): the Kuy words are 1 to 13, 20 and 100 to 2000 (ruʌj
+// and pa̤n from Thai); it says that 14 to 19, 21 to 29 and 30 to 90 are the Thai numerals: written here as the Thai words with the letters of this
+// spelling, so without the Thai tones. 0 and the words above a thousand are the Thai ones too.
+name = Kuy
+alias = suay kuay kdt-th
+script = Thai
+status = unmeasured
+thousands = ,
+
+[classes]
+C = ก ข ค ง จ ฉ ช ซ ญ ฏ ฎ ด ต ถ ท น บ ป ผ พ ฟ ม ย ร ล ว ฮ อ H
+D = ก ค ง จ ช ซ ญ ฏ ด ต ท น บ ป พ ฟ ม ย ร ล ฮ H
+// written before the consonant they follow in speech
+F = เ แ โ ไ
+// first and second consonants of the clusters
+K = บ ป ผ พ ก ข ค ต ถ ท ม
+Q = ร ล
+// after ม
+J = บ ป ผ พ ล ร
+// after น
+L = ด ต ถ ท ล น ซ
+// after ญ
+M = ฏ ฎ จ ฉ ช
+// after ง
+O = ก ข ค อ ฮ ว
+// after ฮ
+P = ม น ญ ล ว ย
+// vowel signs after the consonant
+S = ะ ั า ิ ี ึ ื ุ ู ็ ำ
+N = i ɨ u e ɛ ə ʌ o ɔ a ɑ iː ɨː uː eː ɛː əː ʌː oː ɔː aː ɑː
+U = i̤ ɨ̤ ṳ e̤ ɛ̤ ə̤ ʌ̤ o̤ ɔ̤ a̤ ɑ̤ i̤ː ɨ̤ː ṳː e̤ː ɛ̤ː ə̤ː ʌ̤ː o̤ː ɔ̤ː a̤ː ɑ̤ː
+
+[pre]
+ใ > ไ
+เเ > แ
+ํา > ำ
+์ > 0
+ห้ > H
+้อ > ็อ
+ัอ > ็อ
+ั่อ > ็่อ
+้่อ > ็่อ
+้ > 0
+// the register sign stands before the vowel signs
+{S}่ > ่{S:1}
+// a vowel sign written first goes behind its consonant, and behind a cluster when the next sign shows that this is one
+{F}{C} > {C:2}{F:1}
+ม{F}{J} > ม{J:2}{F:1} / _(่|{S}|อ|{C}(#|{C}|{F}|่|{S}))
+น{F}{L} > น{L:2}{F:1} / _(่|{S}|อ|{C}(#|{C}|{F}|่|{S}))
+ญ{F}{M} > ญ{M:2}{F:1} / _(่|{S}|อ|{C}(#|{C}|{F}|่|{S}))
+ง{F}{O} > ง{O:2}{F:1} / _(่|{S}|อ|{C}(#|{C}|{F}|่|{S}))
+ฮ{F}{P} > ฮ{P:2}{F:1} / _(่|{S}|อ|{C}(#|{C}|{F}|่|{S}))
+{K}{F}{Q} > {K:1}{Q:3}{F:2} / _(่|{S}|อ|{C}(#|{C}|{F}))
+{F}่ > ่{F:1}
+// a consonant followed by another at the end of a word: unwritten o
+0 > โ็ / (#|{C}|ะ){D}_{D}#
+0 > โ็ / {C}่_{D}#
+
+[map]
+ก > k
+ข > k
+ค > kʰ
+ง > ŋ
+จ > c
+ฉ > c
+ช > cʰ
+ซ > s
+ญ > ɲ
+ฏ > ɟ
+ฎ > ɟ
+ด > d
+ด > t / ({S}|[อเแโว])_~({S}|{F}|อ|่|{Q}) | เีย_
+ต > t
+ถ > t
+ท > tʰ
+น > n
+บ > b
+บ > p / ({S}|[อเแโว])_~({S}|{F}|อ|่|{Q}) | เีย_
+ป > p
+ผ > p
+พ > pʰ
+ฟ > f
+ม > m
+ย > j
+ร > r
+ล > l
+ว > w
+// between consonants ว is the vowel ua
+ว > ua̯ / ({C}|่)_{C}~({S}|{F}|อ|่)
+ฮ > h
+H > ʔ
+่ > ̤
+// อ is a glottal stop at the beginning of a syllable, else a vowel
+อ > ɔː
+อ > ʔ / #_ | ะ_ | ง_[ะัิีึืุูำ็่เแโ]
+อา > ɑː / ({C}|่)_
+็อ > ɑ
+ะ > aʔ
+ะ > a / _{C}
+ั > a
+า > aː
+ำ > am
+ิ > i
+ี > iː
+ึ > ɨ
+ื > ɨː
+ือ > ɨː
+ุ > u
+ู > uː
+ิ > iʔ / _#
+ึ > ɨʔ / _#
+ุ > uʔ / _#
+เ > eː
+แ > ɛː
+แะ > ɛʔ
+แ็ > ɛ
+// not in the table: the short e of Thai spelling, for Thai words
+เ็ > e
+โ > oː
+โะ > oʔ
+โ็ > o
+เาะ > ɔʔ
+แาะ > ɑʔ
+เอ > əː
+เย > əːj
+เิ > əː
+เอะ > ʌʔ
+เ็ย > ʌj
+เ็อ > ʌ
+แอ > ʌː
+แย > ʌːj
+แิ > ʌː
+เา > aw
+เีย > ia̯
+เียะ > ia̯ʔ
+ัว > ua̯
+ัวะ > ua̯ʔ
+ไ > aj
+ๆ > 0
+
+[post]
+̤{N} > {U}
+
+[stress]
+final
+
+[words]
+ก็ kɔ
+
+[num]
+%main
+0: ซูน
+1: มูย
+2: อะเบีย
+3: ไป
+4: อะปอน
+5: อะแซิง
+6: ตะผั่ด
+7: ตะโผ่ล
+8: ตะข่วล
+9: ตะแข่็ฮ
+10: ญจิด
+11: ญจิด เต็อง มูย
+12: ญจิด เต็อง อะเบีย
+13: ญจิด เต็อง ไป
+14: =%thai=
+20: เฉี่ยว
+21: =%thai=
+100: << รวย[ >>]
+1000: << ผั่น[ >>]
+10000: << มืน[ >>]
+100000: << แซน[ >>]
+1000000: << ลาน[ >>]
+%thai
+1: นึง
+2: ซอง
+3: ซาม
+4: ซี
+5: ฮา
+6: ฮก
+7: เจ็ด
+8: แปด
+9: เกา
+10: ซิบ[ >%unit>]
+20: ยีซิบ[ >%unit>]
+30: << ซิบ[ >%unit>]
+%unit
+1: เอ็ด
+2: =%thai=

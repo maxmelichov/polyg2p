@@ -3,7 +3,7 @@
 Rules in `data/rules/fj.rules`, the standard based on Bau. `b d q dr` are prenasalised (mb nd ŋɡ ɳɖ), `c` is ð, `g` ŋ, `v` β; `ti`, `di` are t͡ʃi, nd͡ʒi.
 Stress on a long last vowel or a last diphthong, else on the penult.
 
-Sources: Wikipedia "Fijian language"; Omniglot, numbers in Fijian.
+Sources: Wikipedia "Fijian language"; numbers: Wiktionary, number list for Fijian; E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy).
 
 ## Scores
 
@@ -19,4 +19,7 @@ Indicative only: under 50 Wiktionary entries.
 
 ## Known gaps
 
-* Vowel length is phonemic but not written in ordinary texts, so it is missing, and with it the stress on long last vowels.
+* Vowel length is phonemic but not written in ordinary texts. 51 words have it from the Austronesian Comparative Dictionary and the Austronesian Basic Vocabulary Database (CC BY 4.0) (`tools/polynesian_marks.py`), in a text without any such mark only: `gā` "only", `cā`,
+  `kākana`, `kemunī`, `lomālagi`; 41 of 2,063 words of the Universal Declaration of Human Rights change. Elsewhere it is missing, and with it the stress on long last vowels. `oqo` "this", `koya`,
+  `voleka` stand with and without a long vowel in those lists and stay short. Of the gold two words change, `ga` now as in Wiktionary (ŋaː), `kemuni` with a long
+  last vowel that Wiktionary does not have; the score is the same.

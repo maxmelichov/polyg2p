@@ -1,0 +1,159 @@
+// Lama (Lamba; Kara, Togo; Benin).
+// Source, read 2026-12-24: https://fsi-languages.yojik.eu/languages/PeaceCorps/Lamba/lamba2010.pdf (Peace Corps Togo, 2010): every letter with its sound and key words, numbers. It says that ɖ and r may stand for each other.
+// https://en.wikipedia.org/wiki/Lama_language names the sounds: ɪ ʊ for ɩ ʋ, ɨ, ə, long vowels, which are written with two letters. The same alphabet: https://fr.wikipedia.org/wiki/Lama_(langue). b g v z stand in loans only.
+// Tone (high, low) is written in a few words that differ in nothing else; ´ and ` are read. Nasal vowels have no sign.
+// Numbers: the first source, 1 to 20, and hundreds and thousands where it counts money. 30 to 90: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Lama.htm. The hundreds and thousands between those of the source are built like them: our guess. From 10,001 on only round thousands have words here.
+// No word for zero was found. 0 is read in French; this is our choice, no source for the language says so.
+name = Lama
+alias = lamba-togo losso-lamba lamba-las
+script = Latn
+numbers = fr
+status = unmeasured
+thousands = .
+
+[map]
+a > a
+e > e
+ɛ > ɛ
+i > i
+ɩ > ɪ
+ɪ > ɪ
+ɨ > ɨ
+o > o
+ɔ > ɔ
+u > u
+ʋ > ʊ
+ʊ > ʊ
+υ > ʊ
+ǝ > ə
+ə > ə
+aa > aː
+ee > eː
+ɛɛ > ɛː
+ii > iː
+ɩɩ > ɪː
+ɪɪ > ɪː
+ɨɨ > ɨː
+oo > oː
+ɔɔ > ɔː
+uu > uː
+ʋʋ > ʊː
+ʊʊ > ʊː
+υυ > ʊː
+ǝǝ > əː
+əə > əː
+á > a˥
+à > a˩
+áa > aː˥
+àa > aː˩
+é > e˥
+è > e˩
+ée > eː˥
+èe > eː˩
+ɛ́ > ɛ˥
+ɛ̀ > ɛ˩
+ɛ́ɛ > ɛː˥
+ɛ̀ɛ > ɛː˩
+í > i˥
+ì > i˩
+íi > iː˥
+ìi > iː˩
+ɩ́ > ɪ˥
+ɩ̀ > ɪ˩
+ɩ́ɩ > ɪː˥
+ɩ̀ɩ > ɪː˩
+ɪ́ > ɪ˥
+ɪ̀ > ɪ˩
+ɪ́ɪ > ɪː˥
+ɪ̀ɪ > ɪː˩
+ɨ́ > ɨ˥
+ɨ̀ > ɨ˩
+ɨ́ɨ > ɨː˥
+ɨ̀ɨ > ɨː˩
+ó > o˥
+ò > o˩
+óo > oː˥
+òo > oː˩
+ɔ́ > ɔ˥
+ɔ̀ > ɔ˩
+ɔ́ɔ > ɔː˥
+ɔ̀ɔ > ɔː˩
+ú > u˥
+ù > u˩
+úu > uː˥
+ùu > uː˩
+ʋ́ > ʊ˥
+ʋ̀ > ʊ˩
+ʋ́ʋ > ʊː˥
+ʋ̀ʋ > ʊː˩
+ʊ́ > ʊ˥
+ʊ̀ > ʊ˩
+ʊ́ʊ > ʊː˥
+ʊ̀ʊ > ʊː˩
+ύ > ʊ˥
+ὺ > ʊ˩
+ύυ > ʊː˥
+ὺυ > ʊː˩
+ǝ́ > ə˥
+ǝ̀ > ə˩
+ǝ́ǝ > əː˥
+ǝ̀ǝ > əː˩
+ə́ > ə˥
+ə̀ > ə˩
+ə́ə > əː˥
+ə̀ə > əː˩
+b > b
+c > t͡ʃ
+d > d
+ɖ > ɖ
+f > f
+g > ɡ
+h > h
+k > k
+kp > k͡p
+l > l
+m > m
+n > n
+ñ > ɲ
+ŋ > ŋ
+p > p
+r > r
+s > s
+t > t
+v > v
+w > w
+y > j
+z > z
+
+[stress]
+none
+
+[num]
+%spellout
+1: kʋɖǝm
+2: naʋl
+3: naʋtɨsɨ
+4: ŋnaʋsa
+5: naʋna
+6: lǝɖǝ
+7: nasǝŋnaʋtɨsɨ
+8: nasǝŋnaʋsa
+9: nakʋ
+10: hiu[ na >>]
+20/10: hin <%m<[ na >>]
+70: hin lǝɖǝ nɩsɨ nɩtɨsɨ[ na >>]
+80: hin lǝɖǝ nɩsɨ nɩsa[ na >>]
+90: hin nakʋ[ na >>]
+100: alǝfa[ na >>]
+200/100: alǝfa <<[ na >>]
+1000: kʋtʋkʋ[ na >>]
+2000/1000: kʋtʋkʋŋ <%m<[ na >>]
+10001: =%none=
+11000/1000: kʋtʋkʋŋ <<
+1000000: =%none=
+%m
+2: nɩl
+3: nɩtɨsɨ
+4: nnɩsa
+5: nɩna
+6: =%spellout=

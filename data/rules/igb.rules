@@ -1,0 +1,130 @@
+// Ebira (Kogi, Nigeria), the standard spelling with dots.
+// Source, read 2026-12-23: R. L. Hartell (ed.), Alphabets of Africa (1993), page "Ebira", kept by the Rosetta Project, https://archive.org/details/rosettaproject_igb_ortho-1: every letter with its sound. ẹ ọ ị ụ are ɛ ɔ ɪ ʊ, ch t͡ʃ, j d͡ʒ, ny ɲ, ng ŋ. s z before i may be ʃ ʒ (https://en.wikipedia.org/wiki/ISO_639:igb): not shown. Doubled vowels are long.
+// Tone marks are "only used in certain cases to remove ambiguity"; they are dropped.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Ebira.htm (D. Moomo), in IPA there, without tones here: 1 to 30, the tens, 100, 200, 400, 1000, 2000, in fives and twenties. 41 to 49 and the other numbers between the tens are built like 21 and 11: our guess. From 101 on only 200, 400, 1000 and 2000 have
+// words here; all others are read in English.
+// No word for zero was found. 0 is read in English; this is our choice, no source for the language says so.
+name = Ebira
+alias = igbira egbira ebira-okene
+script = Latn
+numbers = en-gb
+status = unmeasured
+thousands = ,
+
+[pre]
+ẹ[́̀̄̂̈] > ẹ
+ọ[́̀̄̂̈] > ọ
+ị[́̀̄̂̈] > ị
+ụ[́̀̄̂̈] > ụ
+[áàâǎāă] > a
+[éèêěē] > e
+[íìîǐī] > i
+[óòôǒō] > o
+[úùûǔū] > u
+[́̀̄̂̌] > 0
+[’ʻ‘ꞌ`´'] > 0
+
+[map]
+a > a
+aa > aː
+b > b
+ch > t͡ʃ
+d > d
+e > e
+ee > eː
+ẹ > ɛ
+ẹẹ > ɛː
+g > ɡ
+h > h
+i > i
+ii > iː
+ị > ɪ
+ịị > ɪː
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+ny > ɲ
+ng > ŋ
+o > o
+oo > oː
+ọ > ɔ
+ọọ > ɔː
+p > p
+r > ɾ
+s > s
+t > t
+u > u
+uu > uː
+ụ > ʊ
+ụụ > ʊː
+v > v
+w > w
+y > j
+z > z
+f > f
+sh > ʃ
+
+[stress]
+none
+
+[num]
+%spellout
+1: ọọnyị
+2: ẹẹva
+3: ẹẹta
+4: ẹẹna
+5: ẹẹhị
+6: hịnọnyị
+7: hịmba
+8: hịnta
+9: hịnna
+10: ẹẹwụ
+11: ẹwụrọnya
+12: ẹwụrẹva
+13: ẹwụrẹta
+14: ẹwụrẹna
+15: ẹwụrị
+16: ẹwụrịhịnọnyị
+17: ẹwụrịhịmba
+18: ẹwụrịhịnta
+19: ẹwụrịhịnna
+20/20: oohu[>%r>]
+40: ẹbẹẹva[>%r>]
+50: ẹvarẹwụ[>%t>]
+60: ẹbẹẹta[>%r>]
+70: ẹtarẹwụ[>%t>]
+80: ẹbẹẹna[>%r>]
+90: ẹnarẹwụ[>%t>]
+100: ẹchẹhị
+101: =%none=
+200: ịrẹka
+201: =%none=
+400: akava
+401: =%none=
+1000: akahị
+1001: =%none=
+2000: akawụ
+2001: =%none=
+%r
+1: rọnya
+2: rẹẹva
+3: rẹẹta
+4: rẹẹna
+5: rẹẹhị
+6: rịhịnọnyị
+7: rịhịmba
+8: rịhịnta
+9: rịhịnna
+10: rẹẹwụ[>%t>]
+%t
+1: rọnya
+2: rẹva
+3: rẹta
+4: rẹna
+5: rị
+6: rịhịnọnyị
+7: rịhịmba
+8: rịhịnta
+9: rịhịnna

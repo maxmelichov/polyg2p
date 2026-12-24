@@ -1,0 +1,106 @@
+// Borong or Kosorong (Morobe Province, Papua New Guinea), the spelling of the Bible books.
+// Sources: XPF Corpus, "Borong" (table of letters and sounds after Olkkonen 2000 and 2001, allophones); Wikipedia "Borong language" (the same sounds); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Borong" (S. Olkkonen: number words in IPA).
+// q is k͡p (qaa "without", k͡paa in the numeral list), j d͡z, z t͡s, y j. p t k are aspirated at the start of a syllable. n before a velar is ŋ. A doubled vowel is long. Stress is not described in the sources opened: none is marked.
+name = Borong
+alias = borong kosorong
+script = Latn
+status = unmeasured
+numbers = tpi
+thousands = ,
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n ŋ p q r s t v w x y z
+
+[map]
+a > a
+aa > aː
+e > e
+ee > eː
+i > i
+ii > iː
+o > o
+oo > oː
+u > u
+uu > uː
+b > b
+d > d
+f > f
+g > ɡ
+gb > ɡ͡b
+h > h
+j > d͡z
+k > k
+k > kʰ / _{V}
+l > l
+m > m
+n > n
+ŋ > ŋ
+p > p
+p > pʰ / _{V}
+q > k͡p
+r > r
+s > s
+t > t
+t > tʰ / _{V}
+w > w
+y > j
+z > t͡s
+- > 0
+// letters that occur only in names and loanwords
+c > k
+v > v
+x > ks
+
+[stress]
+none
+
+[num]
+%card
+0: siro
+1: motooŋgo
+2: woi
+3: karooŋ
+4: woiwoi
+5: boro moŋ
+6: boro moŋ teegeŋ motooŋgo
+7: boro moŋ teegeŋ woi
+8: boro moŋ teegeŋ karooŋ
+9: boro moŋ teegeŋ woiwoi
+10: boro woi
+11: boro woi kananoŋ >>
+15: boro woi kana moŋ
+16: boro woi kana moŋ teegeŋ motooŋgo
+17: boro woi kana moŋ teegeŋ woi
+18: boro woi kana moŋ teegeŋ karooŋ
+19: boro woi kana moŋ teegeŋ woiwoi
+20: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

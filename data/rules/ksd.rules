@@ -1,0 +1,139 @@
+// Kuanua or Tolai, tinata tuna (East New Britain, Papua New Guinea), the spelling of the Bible.
+// Sources: "Tolai Language Course" (Summer Institute of Linguistics; Rosetta Project pages, archive.org: each letter, vowels, stress); Wikipedia "Tolai language" (consonants m n ŋ p t k b d ɡ β s r l w);
+// E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Kuanua" (number words in IPA: vinun, urua, lavurua).
+// v is β, ng ŋ, r a tap, i before a vowel at the start of a word j. Vowels: i is ɪ before k g ng and between a stop and a nasal; e is ɛ before a nasal and before a stop at the end of a word;
+// u is u at the start of a word and next to a vowel, ʊ elsewhere; o is ɔ before a nasal at the end of a word; a is ʌ at the end of a word after a nasal. au can sound ɔ (kaum).
+// Stress "usually occurs on the second syllable"; words made of one syllable said twice (bobo, gege) have it on the first; the article a and the future a have none.
+// Numbers with ma "and", as the Bible has them (lavutul na mar ma a ivat na vinun).
+name = Kuanua (Tolai)
+alias = tolai kuanua tinata-tuna
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+O = a e i o u ɪ ɛ ʊ ɔ ʌ
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > a
+a > ʌ / [mn]_#
+a > ʌ / ng_#
+e > e
+e > ɛ / _[mn]
+e > ɛ / _[ptk]#
+i > i
+i > ɪ / _[kg]
+i > ɪ / _ng
+i > ɪ / [ptkbdg]_[mn]
+i > j / #_{V}
+o > o
+o > ɔ / _(m|n|ng)#
+u > ʊ
+u > u / #_
+u > u / {V}_
+u > u / _{V}
+b > b
+d > d
+g > ɡ
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+p > p
+r > ɾ
+s > s
+t > t
+v > β
+w > w
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+h > h
+j > d͡ʒ
+q > k
+x > ks
+y > j
+z > z
+
+[post]
+i > i̯ / [ao]_
+u > u̯ / a_
+
+[stress]
+1 / #b_b{O}#
+1 / #β_β{O}#
+1 / #d_d{O}#
+1 / #ɡ_ɡ{O}#
+1 / #k_k{O}#
+1 / #l_l{O}#
+1 / #m_m{O}#
+1 / #n_n{O}#
+1 / #ŋ_ŋ{O}#
+1 / #p_p{O}#
+1 / #ɾ_ɾ{O}#
+1 / #t_t{O}#
+1 / #s_s{O}#
+2
+mono = no
+
+[clitics]
+a ra
+
+[num]
+%card
+0: siro
+1: tikai
+2: a urua
+3: a utul
+4: a ivat
+5: a ilima
+6: laptikai
+7: a lavurua
+8: a lavutul
+9: a lavuvat
+10: a vinun[ ma >>]
+20: a ura vinun[ ma >>]
+30: << na vinun[ ma >>]
+100: tika na mar[ ma >>]
+200: a ura mar[ ma >>]
+300: << na mar[ ma >>]
+1000: tika na arip[ ma >>]
+2000: a ura arip[ ma >>]
+3000: << na arip[ ma >>]
+
+[symbols]
+& = ma
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

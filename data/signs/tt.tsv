@@ -1,0 +1,18 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+eq	тигез		data/rules/tt.rules
+plus	плюс		data/rules/tt.rules
+minus	минус		data/rules/tt.rules
+hash	номер		data/rules/tt.rules
+percent	процент		data/rules/tt.rules
+deg	градус		data/rules/tt.rules
+amp	һәм		CLDR 50 common/main/tt.xml; data/rules/tt.rules
+decimal	бөтен		data/rules/tt.rules
+date_order	dmy		CLDR 50 common/main/tt.xml
+date_form	{d} {month}[ {year} ел]		data/dates.txt
+months	гыйнвар;февраль;март;апрель;май;июнь;июль;август;сентябрь;октябрь;ноябрь;декабрь		CLDR 50 common/main/tt.xml
+weekdays	дүш=дүшәмбе;сиш=сишәмбе;чәр=чәршәмбе;пәнҗ=пәнҗешәмбе;җом=җомга;шим=шимбә;якш=якшәмбе		CLDR 50 common/main/tt.xml
+abbr	б.э.к.=безнең эрага кадәр	eras	CLDR 50 common/main/tt.xml
+million_abbr	bn=миллиард;млрд=миллиард;M=миллион;млн=миллион		CLDR 50 common/main/tt.xml
+usd	доллар		data/rules/tt.rules
+eur	евро		CLDR 50 common/main/tt.xml; data/rules/tt.rules
+gbp	фунт	CLDR: фунт стерлинг	data/rules/tt.rules

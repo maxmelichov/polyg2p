@@ -1,0 +1,168 @@
+// San Juan Atzingo Popoloca (Ngigua; Puebla, Mexico) in the spelling of the dictionary (c qu) and of newer texts (k): j = [h], h = [ʔ] before a consonant and between
+// vowels, ' after a consonant makes it an ejective, j after p t ts ch chr k is aspiration, jm jn = voiceless [m̥ n̥]; x = [ʃ], xr = [ʂ], chr = [t͡ʂ], d = [ð],
+// v = [w], n at the end of a syllable = a nasal vowel. Tone: á the highest, a̱ the lowest, à falls from the highest to the lowest; the two middle tones have no mark (no sign).
+// n before a stop belongs to it (nt nk nch), as such words begin syllables; the n of a nasal vowel in that place is therefore read as [n].
+// The spelling hides: the difference between the two middle tones; o is [u] in diphthongs and after t k ch chr xr; stress, which is contrastive, is not written: no mark.
+// Sources: J. Austin and others, "Diccionario popoloca de San Juan Atzingo, Puebla" (1995; in Spanish: alphabet, h and ', x, tones, number words 1 to 100);
+// Wikipedia "Southern Popoloca language" (letters with sounds, aspirates, ejectives, nasal vowels); A. Kalstrom and E. Pike, "Stress in the phonological system
+// of Eastern Popoloca" (stress, tones).
+// Numbers by twenties as in the dictionary, which gives 1 to 20 and every fifth number to 100: the others are built the same way. Above 100 in Spanish,
+// 1000 is there. The dictionary says that above 12 Spanish is usual. Zero is Spanish.
+name = San Juan Atzingo Popoloca
+alias = popoloca-atzingo poe-mx ngigua
+script = Latn
+thousands = ,
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+v = a e i o u á é í ó ú à è ì ò ù a̱ e̱ i̱ o̱ u̱
+K = b f h j l m n ñ r s x y v w z d
+O = p t k t͡s t͡ʃ t͡ʂ
+P = pʼ tʼ kʼ t͡sʼ t͡ʃʼ t͡ʂʼ
+
+[pre]
+[ꞌʔ‘´] > ʼ
+̲ > ̱
+
+[map]
+a > a
+an > ã / _# | _{K} | _ʼ~{v}
+á > a˥
+án > ã˥ / _# | _{K} | _ʼ~{v}
+à > a˥˩
+àn > ã˥˩ / _# | _{K} | _ʼ~{v}
+a̱ > a˩
+a̱n > ã˩ / _# | _{K} | _ʼ~{v}
+e > e
+en > ẽ / _# | _{K} | _ʼ~{v}
+é > e˥
+én > ẽ˥ / _# | _{K} | _ʼ~{v}
+è > e˥˩
+èn > ẽ˥˩ / _# | _{K} | _ʼ~{v}
+e̱ > e˩
+e̱n > ẽ˩ / _# | _{K} | _ʼ~{v}
+i > i
+in > ĩ / _# | _{K} | _ʼ~{v}
+í > i˥
+ín > ĩ˥ / _# | _{K} | _ʼ~{v}
+ì > i˥˩
+ìn > ĩ˥˩ / _# | _{K} | _ʼ~{v}
+i̱ > i˩
+i̱n > ĩ˩ / _# | _{K} | _ʼ~{v}
+o > o
+on > õ / _# | _{K} | _ʼ~{v}
+ó > o˥
+ón > õ˥ / _# | _{K} | _ʼ~{v}
+ò > o˥˩
+òn > õ˥˩ / _# | _{K} | _ʼ~{v}
+o̱ > o˩
+o̱n > õ˩ / _# | _{K} | _ʼ~{v}
+u > u
+un > ũ / _# | _{K} | _ʼ~{v}
+ú > u˥
+ún > ũ˥ / _# | _{K} | _ʼ~{v}
+ù > u˥˩
+ùn > ũ˥˩ / _# | _{K} | _ʼ~{v}
+u̱ > u˩
+u̱n > ũ˩ / _# | _{K} | _ʼ~{v}
+b > b
+c > k
+c > s / _[eiéí] | _e̱ | _i̱
+ch > t͡ʃ
+chj > t͡ʃʰ
+chr > t͡ʂ
+chrj > t͡ʂʰ
+d > ð
+d > d / n_
+f > f
+g > ɡ
+gu > ɡ / _[eiéí]
+h > ʔ
+j > h
+jm > m̥
+jn > n̥
+k > k
+kj > kʰ
+cj > kʰ
+l > l
+ll > j
+m > m
+n > n
+n > ŋ / _[kgq] | _c~h
+ñ > ɲ
+p > p
+pj > pʰ
+qu > k / _[eiéí] | _e̱ | _i̱
+q > k
+r > ɾ
+rr > r
+s > s
+t > t
+tj > tʰ
+ts > t͡s
+tsj > t͡sʰ
+v > w
+w > w
+x > ʃ
+xr > ʂ
+y > j
+z > s
+ʼ > ʔ
+- > 0
+
+[post]
+{O}ʔ > {P}
+
+[stress]
+none
+
+[words]
+// Spanish "and"
+y i
+
+[num]
+%card
+0: cero
+1: ijnco
+2: iyó
+3: iní
+4: noó
+5: inʼó
+6: injon
+7: yato
+8: ijní
+9: ina
+10: ite
+11: te>%b>
+20: icán
+21: cán>%b>
+30: cáncote
+31: cáncote>%b>
+40: yócán
+41: yócán>%b>
+50: yócáncote
+51: yócáncote>%b>
+60: nícán
+61: nícán>%b>
+70: nícáncote
+71: nícáncote>%b>
+80: noócán
+81: noócán>%b>
+90: noócáncote
+91: noócáncote>%b>
+100: nʼócán
+101: =%none=
+1000: jnco no
+1001: =%none=
+%b
+1: jnco
+2: yó
+3: ní
+4: noó
+5: nʼó
+6: njon
+7: yato
+8: jní
+9: na

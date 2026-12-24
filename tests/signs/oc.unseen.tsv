@@ -1,0 +1,6 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/oc.tsv)
+1	Lo 45 % de la gent	Lo quaranta cinc per cent de la gent	rows percent
+2	Lo 02/07	Lo dos de julhet	rows date_form months
+3	A 16:00	A setze oras	rows time_full
+4	Fa 7,2 m.	Fa sèt virgula dos mètres.	rows decimal
+11	Demòra 2 oras.	Demòra doas oras.	rows time_full

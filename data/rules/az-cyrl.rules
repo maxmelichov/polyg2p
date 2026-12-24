@@ -3,8 +3,9 @@
 name = Azerbaijani (Cyrillic)
 alias = aze-cyrl
 script = Cyrl
-status = unmeasured
+status = indicative
 spelling_of = az
+gold = pairs_az-cyrl // tools/pairs_gold.py
 
 [pre]
 ю > yü / _[бвгғджзјйкҝлмнпрстфхһчҹш](е|ә|и|ө|ү)
@@ -49,3 +50,20 @@ spelling_of = az
 щ > ş
 ъ > 0
 ь > 0
+
+[units]
+// words: the Azerbaijani words (Wiktionary, the same translations) in Cyrillic letters
+km = километр
+км = километр
+m = метр
+м = метр
+cm = сантиметр
+см = сантиметр
+mm = миллиметр
+мм = миллиметр
+kg = килограм
+кг = килограм
+g = грам
+г = грам
+l = литр
+л = литр

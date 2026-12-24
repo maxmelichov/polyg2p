@@ -1,0 +1,55 @@
+# bg: how signs, dates, times, versions, ranges and codes are said. key, words, note, source. CLDR = Unicode CLDR (Unicode License v3).
+pm	плюс-минус		CLDR annotations/bg.xml
+ge	по-голямо или равно на	number unchanged	CLDR annotations/bg.xml; bg.wikipedia.org, Таблица на математически символи
+le	по-малко или равно на	number unchanged	CLDR annotations/bg.xml; bg.wikipedia.org, Таблица на математически символи
+gt	по-голямо от	number unchanged	CLDR annotations/bg.xml
+lt	по-малко от	number unchanged	CLDR annotations/bg.xml
+ne	не е равно на	CLDR не равно; the source reads = as е равно на	CLDR annotations/bg.xml; bg.wikipedia.org, Умножение
+approx	приблизително	adverb	CLDR annotations/bg.xml; bg.wikipedia.org, Таблица на математически символи
+times	по	пет по четири; which is understood (три пъти по четири) but not the reading of the sign	bg.wikipedia.org, Умножение (5 · 4 чете се 5 по 4)
+times_dim	на	два метра на един метър; not found in an opened source, по is the sourced reading of the sign	ordinary usage
+div	делено на		bg.wikipedia.org, Деление (чете се 20 делено на 4)
+eq	е равно на	or just е	bg.wikipedia.org, Умножение; bg.wikipedia.org, Деление
+plus	плюс		CLDR annotations/bg.xml
+minus	минус		CLDR annotations/bg.xml; CLDR rbnf/bg.xml
+hash	номер	before a number; the bare sign is диез (CLDR знак диез)	bg.wikipedia.org, Номер (знак)
+percent	процент|процента	one|other; not in --text	CLDR main/bg.xml units
+permille	промил|промила	one|other	CLDR main/bg.xml units
+degc	градус Целзий|градуса Целзий	one|other	CLDR main/bg.xml units
+degf	градус по Фаренхайт|градуса по Фаренхайт	one|other	CLDR main/bg.xml units
+deg	градус|градуса	one|other	CLDR main/bg.xml units
+at	кльомба	also маймунско а	CLDR annotations/bg.xml
+amp	и	the sign itself is амперсанд	CLDR annotations/bg.xml
+slash	наклонена черта		CLDR annotations/bg.xml
+underscore	долна черта		CLDR annotations/bg.xml
+dot	точка		CLDR annotations/bg.xml
+dash	-	silent in codes and telephone numbers	-
+colon_scale	към	number unchanged (едно към петдесет хиляди)	bg.wikipedia.org, Съотношение (3:4 чете се 3 към 4); bg.wikipedia.org, Мащаб
+colon_score	на	две на едно. As a ratio: към	ordinary usage
+ratio_cue	мащаб;мащаба;мащабът;съотношение;съотношението;съотношения;пропорция;формат;отношение		bg.wikipedia.org, Мащаб; bg.wikipedia.org, Съотношение
+range	от … до	numbers unchanged (от дванадесет до осемнадесет)	bg.wikipedia.org, Десетична бройна система (от 0 до 9)
+range_cue	страници;страниците;стр;глави;редове;точки;номера;места;години;годините		ordinary usage
+range_date	от … до	от първи юли до тридесети септември	bg.wikipedia.org, Десетична бройна система (от 0 до 9); CLDR main/bg.xml dates
+sq2	квадратен метър|квадратни метра	one|other	CLDR main/bg.xml units
+cube	кубически метър|кубически метра	one|other; also correct Bulgarian	CLDR main/bg.xml units
+decimal	цяло и	три цяло и пет	CLDR rbnf/bg.xml
+thousands	space	U+00A0	CLDR main/bg.xml numbers
+months	януари;февруари;март;април;май;юни;юли;август;септември;октомври;ноември;декември	one form	CLDR main/bg.xml dates
+weekdays	пн=понеделник;вт=вторник;ср=сряда;чт=четвъртък;пт=петък;сб=събота;нд=неделя		CLDR main/bg.xml dates
+date_order	dmy	d.MM.yy	CLDR main/bg.xml dates
+date_form	{day_ord} {month}[ {year} година]	day = ordinal masculine indefinite (двадесет и трети), year = ordinal feminine (две хиляди двадесет и шеста); 23.09. and 23/09 are not	CLDR main/bg.xml dates
+date_cue	на;от;до;към;след;преди;от дата	also a weekday before it	ordinary usage
+time_full	{h} часа	CLDR names the clock седем часът, the definite form; in a time of day часа (в седем часа); 1:00 is един часа	CLDR annotations/bg.xml; CLDR main/bg.xml dates
+time_form	{h} и {m}	CLDR joins with и (седем и половина); full form деветнадесет часа и тридесет минути	CLDR annotations/bg.xml; CLDR main/bg.xml units
+time_zero	нула часа и {m} минути	minutes: минута|минути	CLDR main/bg.xml units
+time_cue	в;във;от;до;след;преди;около;към	CLDR pattern `{1} в {0} ч.`	CLDR main/bg.xml dates
+hour_word	ч;час;часа;часът		CLDR main/bg.xml dates
+duration_form	{m} минута|минути {s} секунда|секунди	one|other; feminine: две минути	CLDR main/bg.xml units
+half	половин	половина when it stands alone	CLDR rbnf/bg.xml
+quarter	една четвърт		CLDR rbnf/bg.xml
+threequarter	три четвърти		CLDR rbnf/bg.xml
+number_abbr	№=номер;№№=номера		bg.wikipedia.org, Номер (знак)
+abbr	пр.н.е.=преди новата ера;пр.Хр.=преди Христа;сл.Хр.=след Христа;н.е.=новата ера;стр.=страница;с.=страница;г.=година;т.е.=тоест;и т.н.=и така нататък;напр.=например;д-р=доктор;проф.=професор;ул.=улица;pH=пе ха	с. only before a number (с. Баня is село); the era from CLDR, the others are the common orthographic ones	CLDR main/bg.xml dates
+million_abbr	M=милион|милиона;bn=милиард|милиарда;млн.=милион|милиона;млрд.=милиард|милиарда;хил.=хиляда|хиляди	one|other; the currency word follows	CLDR main/bg.xml numbers
+ext_said	unknown	no source	-
+section	параграф	the word for § before a number	CLDR annotations bg

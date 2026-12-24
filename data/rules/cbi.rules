@@ -1,11 +1,17 @@
 // Cha'palaa (Cayapa, Ecuador) in the community spelling: four vowels a e i u, doubled long, ' = glottal stop, j = [χ], ty dy =
 // [tʲ dʲ], ll = [ʎ], ts, hu = [w], c qu g gu as in Spanish. Stress is not described in the sources used and is not marked.
-// Sources: Wikipedia "Chaʼpalaa language" (inventory and alphabet). No [num]: no checked list of number words.
+// Sources: Wikipedia "Chaʼpalaa language" (inventory and alphabet). Spanish Wikipedia "Idioma cha'palaachi" (alphabet).
+// Numbers: Chan's "Numeral Systems of the World's Languages", "Chachi" (two lists with IPA that agree), written in this spelling: hand counting to 29, then tens with
+// chunga and hundreds with patsaʼ from Quichua (man- and pai- before them), mil from Spanish. 300 to 900 follow 200. Before chunga five is man-, as one is before patsaʼ: 500, 5000 and
+// five million have the full word manda, so that they differ from 100 and a million; no source gives them. Zero is the Spanish word.
 name = Cha'palaa
 alias = chapalaa cayapa chachi
 script = Latn
-status = unmeasured
+status = indicative
 apostrophe = ʼ
+decimal = cóma
+minus = ménos
+gold = johansson_cbi // tools/cldf_gold.py
 
 [classes]
 V = a e i u aː eː iː uː
@@ -46,6 +52,7 @@ l > l
 ll > ʎ
 m > m
 n > n
+n > n / _ch | _c[ei]
 n > ŋ / _[kcgq]
 ñ > ɲ
 p > p
@@ -67,3 +74,49 @@ z > s
 
 [stress]
 none
+
+[words]
+cóma kˈoma
+ménos mˈenos
+pór poɾ
+ciénto sjˈento
+
+[num]
+%card
+0: sero
+1: main
+2: pallu
+3: pema
+4: taapallu
+5: manda
+6: mandishmallu
+7: mandishpallu
+8: mandishpema
+9: mandishtaapallu
+10: paitya[ >>]
+20: manchaʼlura[ >>]
+30: <%mul< chunga[ >>]
+100: mambatsaʼ[ >>]
+200: <%big< patsaʼ[ >>]
+1000: mil[ >>]
+2000: <%big< mil[ >>]
+1000000: man millon[ >>]
+2000000: <%big< millon[ >>]
+%mul
+1: man
+2: pai
+3: pen
+4: taapai
+5: man
+6: mandishmai
+7: mandishpai
+8: mandishpen
+9: mandishtaapai
+10: =%card=
+%big
+1: =%mul=
+5: manda
+6: =%mul=
+
+[symbols]
+% = pór ciénto

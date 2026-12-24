@@ -1,0 +1,297 @@
+// Kako, Mkako (East Cameroon), the two standard alphabets (east, west), both of the general alphabet of the Cameroonian languages.
+// Sources: Wikipedia "Kako language" (letters; the cedilla under a vowel = nasal; tone mostly not written); Wikipedia and French Wikipedia "General Alphabet of
+// Cameroon Languages" (the sound of each letter); PHOIBLE inventories "Kako" (kp gb ŋgb, nasal a ɛ i ɔ u); Chan's note: y = j, j = d͡ʒ.
+// A written tone mark is read (˥ acute, ˩ grave, ˥˩ circumflex, ˩˥ caron); nothing is guessed.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Kako", without tones: 6 to 9 are 5 + 1 to 4, 60 to 90 are 50 + 10 to 40;
+// 300 and up follow 200. jɔ joins the parts.
+// No source at hand gives the million: 1,000,000 is read as a thousand thousands.
+// 0 is read in French; this is our choice, no source for the language says so.
+name = Kako
+alias = kkj-cm mkako kakɔ
+script = Latn
+status = unmeasured
+thousands = .
+numbers = fr
+
+[classes]
+V = a e ɛ i o ɔ u
+C = b c d f g h j k l m n p q r s t v w x y z ɓ ɗ ŋ
+
+[pre]
+[’ʼ‘`ꞌ] > '
+[ε] > ɛ
+[ͻᴐ] > ɔ
+[ǝ] > ə
+ȩ > eN
+a̧ > aN
+ȩ > eN
+ɛ̧ > ɛN
+i̧ > iN
+o̧ > oN
+ɔ̧ > ɔN
+u̧ > uN
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+ḿ > m1
+ń > n1
+́ > 1
+ā > a2
+ē > e2
+ī > i2
+ō > o2
+ū > u2
+̄ > 2
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+ǹ > n3
+̀ > 3
+ǎ > a4
+ě > e4
+ǐ > i4
+ǒ > o4
+ǔ > u4
+ň > n4
+̌ > 4
+â > a5
+ê > e5
+î > i5
+ô > o5
+û > u5
+̂ > 5
+// the tones of the two halves of a long vowel are written as one: high + low is falling, low + high rising; a step to or from a mid tone keeps both letters
+a1a2 > aa12
+a2a3 > aa23
+a2a > aa2 / _~[12345]
+aa1 > aa4 / _~2
+a1a1 > aa1
+a1a3 > aa5
+a3a1 > aa4
+a3a3 > aa3
+a2a2 > aa2
+a1a > aa5 / _~[12345]
+a3a > aa3 / _~[12345]
+e1e2 > ee12
+e2e3 > ee23
+e2e > ee2 / _~[12345]
+ee1 > ee4 / _~2
+e1e1 > ee1
+e1e3 > ee5
+e3e1 > ee4
+e3e3 > ee3
+e2e2 > ee2
+e1e > ee5 / _~[12345]
+e3e > ee3 / _~[12345]
+ɛ1ɛ2 > ɛɛ12
+ɛ2ɛ3 > ɛɛ23
+ɛ2ɛ > ɛɛ2 / _~[12345]
+ɛɛ1 > ɛɛ4 / _~2
+ɛ1ɛ1 > ɛɛ1
+ɛ1ɛ3 > ɛɛ5
+ɛ3ɛ1 > ɛɛ4
+ɛ3ɛ3 > ɛɛ3
+ɛ2ɛ2 > ɛɛ2
+ɛ1ɛ > ɛɛ5 / _~[12345]
+ɛ3ɛ > ɛɛ3 / _~[12345]
+i1i2 > ii12
+i2i3 > ii23
+i2i > ii2 / _~[12345]
+ii1 > ii4 / _~2
+i1i1 > ii1
+i1i3 > ii5
+i3i1 > ii4
+i3i3 > ii3
+i2i2 > ii2
+i1i > ii5 / _~[12345]
+i3i > ii3 / _~[12345]
+o1o2 > oo12
+o2o3 > oo23
+o2o > oo2 / _~[12345]
+oo1 > oo4 / _~2
+o1o1 > oo1
+o1o3 > oo5
+o3o1 > oo4
+o3o3 > oo3
+o2o2 > oo2
+o1o > oo5 / _~[12345]
+o3o > oo3 / _~[12345]
+ɔ1ɔ2 > ɔɔ12
+ɔ2ɔ3 > ɔɔ23
+ɔ2ɔ > ɔɔ2 / _~[12345]
+ɔɔ1 > ɔɔ4 / _~2
+ɔ1ɔ1 > ɔɔ1
+ɔ1ɔ3 > ɔɔ5
+ɔ3ɔ1 > ɔɔ4
+ɔ3ɔ3 > ɔɔ3
+ɔ2ɔ2 > ɔɔ2
+ɔ1ɔ > ɔɔ5 / _~[12345]
+ɔ3ɔ > ɔɔ3 / _~[12345]
+u1u2 > uu12
+u2u3 > uu23
+u2u > uu2 / _~[12345]
+uu1 > uu4 / _~2
+u1u1 > uu1
+u1u3 > uu5
+u3u1 > uu4
+u3u3 > uu3
+u2u2 > uu2
+u1u > uu5 / _~[12345]
+u3u > uu3 / _~[12345]
+
+[map]
+1 > ˥
+2 > ˧
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+a > a
+aa > aː
+e > e
+ee > eː
+ɛ > ɛ
+ɛɛ > ɛː
+i > i
+ii > iː
+o > o
+oo > oː
+ɔ > ɔ
+ɔɔ > ɔː
+u > u
+uu > uː
+aN > ã
+aNa > ãː
+aNaN > ãː
+eN > ẽ
+eNe > ẽː
+eNeN > ẽː
+ɛN > ɛ̃
+ɛNɛ > ɛ̃ː
+ɛNɛN > ɛ̃ː
+iN > ĩ
+iNi > ĩː
+iNiN > ĩː
+oN > õ
+oNo > õː
+oNoN > õː
+ɔN > ɔ̃
+ɔNɔ > ɔ̃ː
+ɔNɔN > ɔ̃ː
+uN > ũ
+uNu > ũː
+uNuN > ũː
+b > b
+ɓ > ɓ
+c > t͡ʃ
+d > d
+ɗ > ɗ
+f > f
+g > ɡ
+gb > ɡ͡b
+h > h
+j > d͡ʒ
+k > k
+kp > k͡p
+l > l
+m > m
+n > n
+ny > ɲ
+ŋ > ŋ
+p > p
+r > r
+s > s
+t > t
+v > v
+w > w
+y > j
+mb > mb
+nd > nd
+nj > ɲd͡ʒ
+ng > ŋɡ
+ŋg > ŋɡ
+ŋgb > ŋɡ͡b
+ngb > ŋɡ͡b
+mgb > mɡ͡b
+q > k
+x > ks
+z > z
+m > ɱ / _[12345]?[fv]
+n > ŋ / _[12345]?[kq]
+' > 0
+
+[stress]
+none
+
+[num]
+%spellout
+1: wɛtɛ
+2: yiɓa
+3: yitati
+4: yini
+5: yitan
+6/5: tan jɔ >%s>
+10: kamɔ[ jɔ >%s>]
+20: kamɔ ɓa
+21: kaaɓa jɔ >%c>
+30: kamɔ tati[ jɔ >%s>]
+40: kamɔ ni[ jɔ >%s>]
+50: kamɔ tan[ jɔ >%s>]
+60/50: kamɔ tan jɔ >%k>
+100: gɔmay[ jɔ >>]
+200: gɔmay <<[ jɔ >>]
+1000: tɔmay[ jɔ >>]
+2000: tɔmay <<[ jɔ >>]
+%s
+1: wɛtɛ
+2: yiɓa
+3: tati
+4: yini
+5: tan
+6/5: tan jɔ >>
+%c
+1: wɛtɛ
+2: yiɓa
+3: tati
+4: yini
+5: yitan
+6: =%s=
+%k
+10: kamɔ wɛtɛ[ jɔ >%s>]
+20: kamɔ yiɓa[ jɔ >%s>]
+30: kamɔ tati[ jɔ >%s>]
+40: kamɔ yini[ jɔ >%s>]
+
+[symbols]
+& = jɔ
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

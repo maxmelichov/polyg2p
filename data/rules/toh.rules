@@ -1,0 +1,112 @@
+// Gitonga (Inhambane, Mozambique), the harmonised spelling, dialect gya Khogani.
+// Source, read 2026-12-23: A. Ngunga, O. Faquir, Padronização da Ortografia de Línguas Moçambicanas (2012), https://www.letras.ufmg.br/laliafro/PDF/Ngunga,%20Armindo%20Padronizacao%20ortografica%20-%203nd%20correcao.pdf, chapter 2.13: a description of the sound of every letter. b d are the implosives, bh dh the plain stops, g ɣ against gh ɡ, vb β, v the approximant ʋ against vh v, hw the voiced h, a tilde nasality, h behind p t k pf ts is breath.
+// e o are half open when the next syllable has a, as the chapter says of "an open vowel"; half closed elsewhere. ng is read ŋɡ, d after n and b after m plain: our reading. Tone is not written.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Gitonga.htm (J. Henriques), in this spelling there: 1 to 59, 100, 200, 1000, 2000. The list has the same words for 60 to 90 as for 6 to 9; these and all numbers built with them are read in Portuguese.
+// No word for zero was found. 0 is read in Portuguese; this is our choice, no source for the language says so.
+name = Gitonga
+alias = inhambane-tonga
+script = Latn
+numbers = pt-pt
+status = unmeasured
+thousands = .
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p r s t v w x y z
+
+[pre]
+[áà] > a
+[éè] > e
+[íì] > i
+[óò] > o
+[úù] > u
+[’ʼ‘ʻꞌ`´] > '
+e > ɛ / _{C}a | _{C}{C}a | _{C}{C}{C}a | _{C}{C}{C}{C}a
+o > ɔ / _{C}a | _{C}{C}a | _{C}{C}{C}a | _{C}{C}{C}{C}a
+
+[map]
+a > a
+ã > ã
+ẽ > ẽ
+ĩ > ĩ
+õ > õ
+ũ > ũ
+b > ɓ
+bh > b
+bv > b͡v
+c > t͡ʃ
+d > ɗ
+dh > d
+dz > d͡z
+e > e
+f > f
+g > ɣ
+gh > ɡ
+h > h
+hw > ɦ
+i > i
+k > k
+kh > kʰ
+l > l
+m > m
+mb > mb
+n > n
+ndz > nd͡z
+ndr > ndr
+ny > ɲ
+n' > ŋ
+ng' > ŋ
+ng > ŋɡ
+o > o
+p > p
+ph > pʰ
+pf > p͡f
+pfh > p͡fʰ
+r > r
+s > s
+t > t
+th > tʰ
+ts > t͡s
+tsh > t͡sʰ
+u > u
+v > ʋ
+vb > β
+vh > v
+w > w
+y > j
+z > z
+j > d͡ʒ
+x > ʃ
+ɛ > ɛ
+ɔ > ɔ
+d > d / n_
+n > ŋ / _k
+
+[stress]
+none
+
+[num]
+%spellout
+1: mweyo
+2: mbili
+3: tharu
+4: dzina
+5: livbandre
+6: livbandre ni mweyo
+7: livbandre ni mbili
+8: livbandre ni tharu
+9: livbandre ni dzina
+10: likhumi[ ni >>]
+20: makhumi mavili[ ni >>]
+30: makume manharhu tharu[ ni >>]
+40: makume wa mamune dzina[ ni >>]
+50: makume wa makume livbandre[ ni >>]
+60: =%none=
+100: lizana
+101: =%none=
+200: mazana mavili
+201: =%none=
+1000: ligidi
+1001: =%none=
+2000: magidi mavili
+2001: =%none=

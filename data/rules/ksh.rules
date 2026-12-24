@@ -1,0 +1,301 @@
+// Kölsch, the dialect of the city of Cologne, in the spelling of the Akademie för uns kölsche Sproch: near to Standard German,
+// g is kept but said j, long vowels are doubled where Standard German has a short one. The spellings of the Ripuarian Wikipedia
+// (j for g, f for v, ë, doubled ß and s) are read too.
+// Sources: Akademie för uns kölsche Sproch, "Die zehn wichtigsten Aussprache- / Schreibregeln" (Regeln_01.pdf: g, final
+// consonants, doubling), Wikipedia "Colognian phonology" and "Help:IPA/Colognian" (phonemes, examples), German Wikipedia "Kölsche
+// Sprache" (sounds against Standard German). Numbers: J. Mattissen in E. Chan, Numeral systems of the world.
+// g: j at the beginning of a syllable (god, Jäger), ʁ after a stressed a o u au (Mage, Auge), at the end ɕ after front
+// vowels and l r (Wäg), x after a o u (Woog). gg dd bb are plain stops, voiceless at the end (Zigg, Badd).
+// What the spelling does not show: short closed e o ö against open ones (Botz with o, Kopp with ɔ; open here), long open ɔː
+// against oː (Ovend with ɔː; oː here), and the two tone accents.
+name = Kölsch
+alias = koelsch colognian ripuarian
+script = Latn
+status = unmeasured
+
+[classes]
+V = a e i o u y ä ö ü ë ə é è ê ô â û î ò å
+C = b c d f g h j k l m n p q r s t v w x z χ ʃ ß
+F = e i ä ö ü y ë ə é è ê î
+B = a o u â ô û ò å
+KO = {C} bl br dr fl fr gl gr jl jr kl kn kr pl pr tr ʃl ʃm ʃn ʃp ʃt ʃr ʃw sp st zw kw
+FV = a aː ɛ ɛː e eː i iː ɪ ɔ ɔː o oː ø øː œ œː u uː ʊ y yː ʏ
+
+[pre]
+[’'] > 0
+sch > ʃ
+tsch > tʃ
+sh > ʃ
+ch > χ
+ck > kk
+tz > zz
+ßß > ß
+dt > tt
+ph > f
+qu > kw
+v > f / #_ | _#
+ver > fɐ / #_
+fer > fɐ / #_{KO}{V}
+ver > fɐ / #_{KO}{V}
+be > bə / #_{KO}{V}
+ge > gə / #_{KO}{V}
+je > gə / #_{KO}{V}{C}
+e > ə / {V}{C}+_# | {V}{C}+_(n|l|s|t|m|r|ns|rs|ls|nt|nd|lt|rt|ter|le|re|ne|de|te|je|ge)# | {V}{C}+_[lrn]{V}
+e > ə / {V}[iu]_[nrstl]*# | {V}{V}_# | {V}h_[nrst]*#
+
+[map]
+// long: doubled, with h, or before one consonant and a vowel; also before one final consonant (Wod, Woog)
+a > a
+a > aː / _{C}{V} | {C}_~[χʃ]{C}#
+aa > aː
+ah > aː
+ä > ɛ
+ä > ɛː / _{C}{V} | {C}_~[χʃ]{C}#
+ää > ɛː
+äh > ɛː
+e > ɛ
+e > eː / _{C}{V} | _#
+ee > eː
+eh > eː
+i > ɪ
+i > iː / _{C}{V} | _#
+i > i / {V}{C}+_{C}#
+ie > iː
+ii > iː
+ih > iː
+ieh > iː
+o > ɔ
+o > oː / _{C}{V} | {C}_~[χʃ]{C}# | _#
+oo > oː
+oh > oː
+ooh > oː
+ö > œ
+ö > øː / _{C}{V} | {C}_~[χʃ]{C}# | _#
+öö > øː
+öh > øː
+u > ʊ
+u > uː / _{C}{V} | {C}_~[χʃ]{C}# | _#
+uu > uː
+uh > uː
+ü > ʏ
+ü > yː / _{C}{V} | {C}_~[χʃ]{C}# | _#
+üü > yː
+üh > yː
+ë > ɛ
+ëë > ɛː
+é > eː
+è > ɛ
+ê > ɛː
+â > aː
+ô > oː
+û > uː
+î > iː
+ò > ɔ
+å > ɔː
+y > ɪ
+y > j / #_{V}
+ə > ə
+// closed only before ʃ χ and a double consonant: short
+a > a / _[χʃ]
+ä > ɛ / _[χʃ]
+e > ɛ / _[χʃ]
+i > ɪ / _[χʃ]
+o > ɔ / _[χʃ]
+ö > œ / _[χʃ]
+u > ʊ / _[χʃ]
+ü > ʏ / _[χʃ]
+ei > ɛ ɪ̯
+eij > ɛ ɪ̯
+ëij > ɛ ɪ̯
+äij > ɛ ɪ̯
+ey > ɛ ɪ̯
+äi > ɛ ɪ̯
+ai > a ɪ̯
+au > o ʊ̯
+ou > o ʊ̯
+ouw > o ʊ̯
+auw > o ʊ̯
+eu > œ ʏ̯
+äu > œ ʏ̯
+öü > œ ʏ̯
+oi > ɔ ɪ̯
+// consonants
+b > b
+b > p / _# | _[stfʃ]
+bb > b
+bb > p / _# | _[stfʃ]
+c > k
+c > t͡s / _[eiäöü]
+d > d
+d > t / _# | _[stfʃ]
+dd > d
+dd > t / _# | _[stfʃ]
+f > f
+ff > f
+g > j
+g > ʁ / {B}_{V}
+g > ɕ / {F}_# | [lr]_# | {F}_{C} | [lr]_{C}
+g > x / {B}_# | {B}_{C}
+g > j / {V}_[lr]{V}
+gg > ɡ
+gg > k / _# | _[stfʃ]
+h > h
+h > 0 / {V}_{C} | {V}_# | {V}_ə | [rtk]_
+j > j
+jj > ʝ
+k > k
+kk > k
+kw > k v
+l > l
+ll > l
+m > m
+mm > m
+n > n
+n > ŋ / _k
+nn > n
+ng > ŋ
+nng > ŋ
+nj > n j
+p > p
+pp > p
+r > ʁ
+r > ɐ̯ / {V}h?_{C} | {V}h?_#
+rr > ʁ
+rr > ɐ̯ / {V}_# | {V}_{C}
+rh > ʁ
+ər > ɐ / _# | _{C}
+ɐ > ɐ
+s > s
+s > z / #_{V} | {V}_{V} | [lrmn]_{V} | ng_{V}
+ss > s
+ß > s
+ʃ > ʃ
+ʃʃ > ʃ
+sp > ʃ p / #_
+st > ʃ t / #_
+t > t
+tt > t
+th > t
+tʃ > t͡ʃ
+v > v
+v > f / _# | _{C}
+vv > v
+w > v
+ww > v
+x > k s
+z > t͡s
+zz > t͡s
+χ > x
+χ > ɕ / {F}_ | [eäëö][uü]_ | {C}_
+χχ > x
+χs > k s
+
+[stress]
+first {FV}
+
+[clitics]
+de der dä die dat dem en et un ene enen e em am zo vun ich ech do hä sei mer ehr ov us
+
+[words]
+// short closed vowels and short words with one final consonant, as the sources give them
+op op
+öm øm
+lovve lˈovə
+wat vat
+dat dat
+met mɛt
+av af
+en ɛn
+et ət
+de də
+e ə
+sin zɪn
+han han
+un ʊn
+ich ɪɕ
+ech ɛɕ
+bes bɛs
+es ɛs
+don don
+// no source at hand for the sound of the word: spelled so on the Wikipedia in this dialect, stress and long o as in Standard German
+million mɪljˈoːn
+millione mɪljˈoːnə
+
+[num]
+%m
+0: null
+1: ein
+2: zwei
+3: drei
+4: veer
+5: fünnəf
+6: sechs
+7: sibbe
+8: aach
+9: nüng
+10: zehn
+11: elləf
+12: zwölləf
+13: drücksehn
+14: veezehn
+15: fuffzehn
+16: sechsehn
+17: sibbənzehn
+18: aachzehn
+19: nüngßehn
+20: [>%u>]zwanzig
+30: [>%u>]drickßig
+40: [>%u>]veezig
+50: [>%u>]fuffzig
+60: [>%u>]seckßig
+70: [>%u>]sibbənzig
+80: [>%u>]aachzig
+90: [>%u>]nüngßig
+100: hundert[ >>]
+200: << hundert[ >>]
+1000: dausend[ >>]
+2000: << dausend[ >>]
+1000000: ein million[ >>]
+2000000: << millione[ >>]
+%u
+1: einunn
+2: zweiunn
+3: dreiunn
+4: veerunn
+5: fünnəvən
+6: sechsən
+7: sibbənən
+8: aachunn
+9: nüngən
+
+[symbols]
+& = un
+
+// the letter names of German in the sounds of the dialect
+[letters]
+a = aː
+b = beː
+c = t͡seː
+d = deː
+e = eː
+f = ɛf
+g = jeː
+h = haː
+i = iː
+j = jɔt
+k = kaː
+l = ɛl
+m = ɛm
+n = ɛn
+o = oː
+p = peː
+q = kuː
+r = ɛɐ̯
+s = ɛs
+t = teː
+u = uː
+v = faʊ̯
+w = veː
+x = ɪks
+y = ʏpsilɔn
+z = t͡sɛt

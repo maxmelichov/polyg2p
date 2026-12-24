@@ -1,7 +1,7 @@
 // Limburgish. The Veldeke spelling (2003) with the values of central and eastern Limburg; the letters of the
-// Krefeld / Rhenish spelling that much of the gold uses (sch, ï, ë, ǫ, e̩) are read too.
-// Letter values written from general knowledge, no source opened; checked against the dev part of
-// lim_latn_broad.
+// Krefeld / Rhenish spelling that much of the gold uses (sch, ï, ë, ǫ, e̩) are read too; a word with one of them has the German values of u and s.
+// Letter values: the table of the spelling in Dutch Wikipedia "Spelling 2003 voor de Limburgse dialecten" (e is æ, è is ɛ, uë yːə,
+// uè yɛ), checked against the dev part of lim_latn_broad.
 // What the spelling does not show, and what this file does:
 // - the two tone accents (stoottoon, sleeptoon) are not written in the spelling and not given
 // - dialects differ; one value per spelling is given (ie [iː], oe [uː], ao [ɔː], ae [æː], äö [œː])
@@ -16,9 +16,13 @@ decimal = komma
 minus = min
 
 [classes]
-V = a e i o u y ä ö ü á é í ó ú à è ò â ê ô ë ï ə ǫ ą å
+V = a e i o u y ä ö ü á é í ó ú à è ò â ê ô ë ï ə ǫ ą å ŭ
 FV = a e i o u y ä ö ü á é í ó ú à è ò â ê ô ë ï ǫ ą å
 C = b c d f g h j k l m n p q r s t v w x z
+L = a b c d e f g h i j k l m n o p q r s t u v w x y z ä ö ü á é í ó ú à è ò â ê ô ë ï ə ǫ ą å ŭ
+// letters and groups of the Rhenish spelling only; the Veldeke spelling has no doubled consonant before another one or at the end
+RH = sch ü ǫ ə ɀ éë öë aë aï éï eï öü äü boë coë doë foë goë hoë joë koë loë moë noë poë roë soë toë voë woë
+DC = b c d f g h k l m n p r s t v w z
 CC = bb dd ff gg kk ll mm nn pp ss tt zz rr
 ON = {C} bl br dr fl fr gl gr kl kn kr kw pl pr sj sl sm sn sp st tr tw vl vr zw sch schl schm schn schp scht schr schw
 PV = a aː ɑ ɑː æ æː ɛ ɛː e eː ə i iː ɪ o oː ɔ ɔː u uː y yː ʏ ø øː œ œː
@@ -33,20 +37,28 @@ e\̩ > ə
 ẹ > e
 ạ > a
 ọ > o
-ṣ > s
+ṣ > ɀ
 c\͜h > g
 ą\̈ > ä
 tion > sjoon
+// a word in the Rhenish spelling (Ж marks it): u is [u], s before a vowel [z], schw [ʒw]
+0 > Ж / #_{L}*{RH} | #_{L}*{CC}{DC} | #_{L}*{CC}#
+u > ŭ / #Ж{L}*_
+s > z / #Ж{V}_{V} | #Ж{L}*{V}_{V} | #Ж_{V} | #Ж{L}*[nlr]_{V}
+schw > zjw / #Ж{L}*_
+Ж > 0
+ɀ > z
 tsch > tsj
 // prefixes and unstressed endings with schwa
 e > ə / #(b|g)_{ON}{V} | #v_r{C} | #v_r{V} | #t_r~{CC}{ON}{V}
-e > ə / {V}{C}+_# | {V}{C}+_(n|r|l|m|s|t|ns|rs|ls|ch|ge|k|kt|lt|rt|nt|nd|ntj|rt|st|nt|k|g|ge|ge|gte|nd)#
-e > ə / {FV}{C}+_({C}|sj|tj){V} | {FV}{C}+_[rlnm](k|t|d|sj|tj){V} | {FV}{C}+_sk{V}
+e > ə / {V}{C}+_# | {V}{C}+_(ch|p|f|n|r|l|m|s|t|ns|rs|ls|ch|ge|k|kt|lt|rt|nt|nd|ntj|rt|st|nt|k|g|ge|ge|gte|nd|rd)#
+e > ə / {FV}{C}+_({C}|sj|tj){V} | {FV}{C}+_[rlnm](k|t|d|sj|tj){V} | {FV}{C}+_sk{V} | {FV}{C}+_[rl]{C}+{V}
 i > ə / {V}{C}+_(g|ge|gt)# | {V}{C}*l_(k|ke|kste)#
 
 [map]
 a > a
-a > aː / _{C}{V}
+a > a / _{C}[aouáàóòäöéèŭ] | _{C}(ee|ie|iè|ell#|ett#|ess#) | _{C}[aeiouə]{C}eer
+a > aː / _{C}{V} | #{C}*_#
 a > a / _(ch|sj){V}
 aa > aː
 aai > aːi̯
@@ -84,8 +96,9 @@ d > d
 dd > d
 dt > t
 dj > ɟ
-e > ɛ
-e > eː / _{C}{V}
+e > æ
+e > e / _{C}[aouáàóòäöéèŭ] | _{C}(ee|ie|iè|ell#|ett#|ess#) | _{C}[aeiouə]{C}eer
+e > eː / _{C}{V} | #{C}*_#
 e > e / _n[kg]
 e > ɛ / _(ch|sj){V}
 ə > ə
@@ -98,6 +111,7 @@ eu > øː
 eue > øː ə
 eë > eə̯
 é > e
+é > eː / _#
 éë > eə̯
 éï > ei̯
 è > ɛ
@@ -114,7 +128,8 @@ gk > ɡ
 h > h
 h > 0 / {V}_{C} | {V}_#
 i > ɪ
-i > iː / _{C}{V}
+i > i / _{C}[aouáàóòäöéèŭ] | _{C}(ee|ie|iè|ell#|ett#|ess#) | _{C}[aeiouə]{C}eer
+i > iː / _{C}{V} | #{C}*_#
 ie > iː
 iee > iː ə
 iej > i j
@@ -138,7 +153,8 @@ ng > ŋ
 ngk > ŋ k
 nk > ŋ k
 o > ɔ
-o > oː / _{C}{V}
+o > o / _{C}[aouáàóòäöéèŭ] | _{C}(ee|ie|iè|ell#|ett#|ess#) | _{C}[aeiouə]{C}eer
+o > oː / _{C}{V} | _#
 o > ɔ / _(ch|sj){V}
 oa > ɔː
 oe > uː
@@ -186,11 +202,26 @@ ts > t͡s
 tsj > t͡ʃ
 th > t
 u > ʏ
-u > yː / _{C}{V}
+u > u / _{C}[aouáàóòäöéèŭ] | _{C}(ee|ie|iè|ell#|ett#|ess#) | _{C}[aeiouə]{C}eer
+u > yː / _{C}{V} | #{C}*_#
 ui > œy̯
 uu > yː
-uuë > uə̯
-uë > uə̯
+ŭ > u
+ŭ > u / _{C}[aouáàóòäöéèŭ] | _{C}(ee|ie)
+ŭ > uː / _{C}{V} | #{C}*_#
+ŭŭ > uː
+ŭŭë > uə̯
+ŭë > uə̯
+oeŭ > uː ŭ
+aŭ > au̯
+oŭ > ɔu̯
+äŭ > œy̯
+öŭ > øy̯
+eŭ > øː
+ŭi > œy̯
+uuë > yə̯
+uë > yːə̯
+uè > yɛ
 ü > y
 üü > yː
 üë > yə̯
@@ -211,13 +242,14 @@ zj > ʒ
 // ch is [ç] after front vowels and consonants
 x > ç / {FR}_
 // berg, wölf, kerk
-0 > ə / [lʁ]_(k|p|f|m|x|ç)# | [lʁ]_(k|p|f|m|ɣ|ʝ|v)ə | (æ|ɛ|e|a|ɔ|o|œ|ø|ɪ|ʏ)[lʁ]_[mv]#
+0 > ə / [lʁ]_(k|p|f|m|x|ç)# | [lʁ]_(k|p|f)s(#|k) | (æ|ɛ|e|a|ɔ|o|œ|ø|ɪ|ʏ|u|y)[lʁ]_(k|p|f|m|ɣ|ʝ|v)ə | (æ|ɛ|e|a|ɔ|o|œ|ø|ɪ|ʏ)[lʁ]_[mv]#
 n > ŋ / _k
 
 [stress]
 -1 / ʃ_n#
--1 / {PV}{*}*[ztnlʁ]_(ʁ|l|n|t|f)#
+-1 (a|aː|ɑ|ɑː|æ|æː|ɛ|ɛː|e|eː|i|iː|ɪ|o|oː|ɔ|ɔː|u|uː|y|yː|ʏ|ø|øː|œ|œː) / {PV}{*}*[ztnlʁ]_(ʁ|l|n|t|f)#
 2 / #(b|ɣ|ʝ|t|v)ə(ʁ|l)?{*}*_
+first (a|aː|ɑ|ɑː|æ|æː|ɛ|ɛː|e|eː|i|iː|ɪ|o|oː|ɔ|ɔː|u|uː|y|yː|ʏ|ø|øː|œ|œː)
 initial
 
 [words]
@@ -294,7 +326,7 @@ de d'n 't t 'n n het en in is van vaan mit mèt op zich tot bie veur nao aan oet
 200: << hónderd[ >>]
 1000: doezend[ >>]
 2000: << doezend[ >>]
-1000000: << miljoon[ >>]
+1000000: << miljoen[ >>]
 1000000000: << miljaar[ >>]
 
 [symbols]
@@ -308,3 +340,12 @@ $ = dollar
 [abbrev]
 dr = dokter
 nr = nómmer
+
+[units]
+// words: Wiktionary (en, fr, ru), the translations of kilogram, kilometre, centimetre, metre, gram, litre
+km = kilomaeter
+m = maeter
+cm = centimeter
+kg = kilogram
+g = gram
+l = liter

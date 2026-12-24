@@ -1,0 +1,163 @@
+// Ronga (Xirhonga, Mozambique), orthography of 1989/2008; ṅ ŝ ẑ of the older mission spelling are read too.
+// Sources: A. Ngunga and O. Faquir, Padronização da Ortografia de Línguas Moçambicanas (2012), chapter 2.17 (letters, digraphs,
+// examples); Wikipedia "Ronga language" (consonants, letter values).
+// rh is the voiced retroflex affricate, as dr; trh its voiceless aspirated partner. Aspiration is written with h.
+// Not in the spelling: tone (the norm marks it only on pairs of words, à low and á high: rhangà, rhàngà; a written mark is read). The penult is lengthened; it gets the stress mark.
+// Numbers: no Ronga list was found; digits are read in Portuguese, the language of the schools of Mozambique: our choice.
+name = Ronga
+alias = rng-mz xirhonga xironga
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+decimal = vírgula
+numbers = pt-pt
+minus = ménos
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[pre]
+ã > a
+õ > o
+[’ʼ‘ʻꞌ`´] > '
+á > a1
+à > a3
+â > a5
+é > e1
+è > e3
+ê > e5
+í > i1
+ì > i3
+î > i5
+ó > o1
+ò > o3
+ô > o5
+ú > u1
+ù > u3
+û > u5
+́ > 1
+̀ > 3
+̂ > 5
+ṅ > n'
+ŝ > sv
+ẑ > zv
+
+[map]
+1 > ˥
+3 > ˩
+5 > ˥˩
+a > a
+e > e
+i > i
+o > o
+u > u
+// only in ideophones: vatigee
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+b > b
+b' > ɓ
+bh > bʱ
+bv > b͡v
+bz > b͡ʐ
+c > t͡ʃ
+ch > t͡ʃʰ
+d > d
+d' > ɗ
+dh > dʱ
+dl > dɮ
+dr > d͡ʐ
+dz > d͡z
+f > f
+g > ɡ
+gh > ɡʱ
+gq > ɡǃ
+h > h
+hl > ɬ
+j > d͡ʒ
+k > k
+kh > kʰ
+l > l
+lh > ʎ
+m > m
+mh > mʱ
+n > n
+n > ŋ / _[kg]
+n' > ŋ
+n'q > ŋǃ
+nh > nʱ
+nhl > nɬ
+ny > ɲ
+p > p
+ph > pʰ
+pf > p͡f
+pfh > p͡fʰ
+ps > p͡ʂ
+q > ǃ
+qh > ǃʰ
+r > r
+rh > d͡ʐ
+s > s
+sv > ʂ
+t > t
+th > tʰ
+tl > tɬ
+tlh > tɬʰ
+tr > t͡ʂ
+trh > t͡ʂʰ
+ts > t͡s
+tsh > t͡sʰ
+v > ʋ
+vh > v
+w > w
+x > ʃ
+xj > ʒ
+y > j
+z > z
+zv > ʐ
+
+[stress]
+mono = no
+penult
+
+[words]
+// Portuguese signs, as in Portugal and Africa
+cénto sˈẽtu
+vírgula vˈiɾɡulɐ
+ménos mˈenuʃ
+pôr puɾ
+
+[symbols]
+% = pôr cénto
+
+[letters]
+// the names of the letters are the consonant + e
+a = a
+b = be
+c = t͡ʃe
+d = de
+e = e
+f = fe
+g = ɡe
+h = he
+i = i
+j = d͡ʒe
+k = ke
+l = le
+m = me
+n = ne
+o = o
+p = pe
+q = ǃe
+r = re
+s = se
+t = te
+u = u
+v = ʋe
+w = we
+x = ʃe
+y = je
+z = ze

@@ -21,6 +21,8 @@ dropped) and folds c/k, ɓ/b, ɨ/y, tʰ vs t̪.
 | top 20k frequent words found in the gold (4 207, frequency-weighted) | **99.9%** | 0.5% | 74.5% | 6.5% |
 | every gold entry without a space (`--all`, 5 954, uniform) | **96.6%** | 2.2% | 72.7% | |
 
+The rules were tuned on this list, so both scores are in-sample.
+
 2026-12-22; before that date 99.4% and 92.3%. The gain is loanwords, which are now cut into Vietnamese syllables with
 tones, and `ưu ươu` read `iw iəw` as in Hanoi (espeak and the gold agree for `ưu`).
 
@@ -46,6 +48,8 @@ i ê; `anh ach` an at̪ (Hue anh ɛɲ), `inh ich` yn yt̪; `ông ong` əwŋ awŋ
 * No tone sandhi and no sentence-level reduction beyond the 40 function syllables.
 * Loanwords and names follow general rules (a stop closes a syllable with sắc, l closes as n, r before a consonant is
   silent) and a list of about 80 respellings (`facebook` phây búc); other English names are read by their letters.
+* A Vietnamese word written without its diacritics (`Nguyen`, `Truong`) is read as the spelling with one vowel marked
+  that makes it a syllable (Nguyên, Trương), before the loanword rules.
 * Acronyms are spelled except for the list in `src/norm.rs`; the gold expands many of them.
 * The gold's Hanoi allophones (`w ŋ͡m`, `k͡p`, palatal glides) are not written, as in espeak.
 * Numbers in the regional variants use the Northern words (`nghìn`, `mốt`), not Southern `ngàn`.

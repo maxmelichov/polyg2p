@@ -1,0 +1,10 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/gsw.tsv; number words: data/rules/gsw.rules)
+1	25%	foifezwänzg prozänt	rows percent
+1	8%	acht prozänt	rows percent
+1	3 & 5	drü und foif	rows amp
+4	3.5	drü komma foif	rows decimal
+4	12.7	zwölf komma sibe	rows decimal
+9	5M	foif Millioone	rows million_abbr
+9	3bn	drü Milliarde	rows million_abbr
+9	5 €	foif Euro	rows eur
+9	20 €	zwänzg Euro	rows eur

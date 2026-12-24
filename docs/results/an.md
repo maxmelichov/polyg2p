@@ -3,8 +3,8 @@
 Rule file `data/rules/an.rules`: general pronunciation; the spellings of 1987 (Uesca), 2010 (Academia) and 2023 are all read. Phonemes:
 `b d ɡ` also where they are spirants (espeak-ng writes `β ð ɣ`), `ix` after a vowel is `ʃ`, the final *r* of infinitives is kept, *-nt* is `n`.
 
-Sources: Wikipedia "Aragonese language" (orthography table), Omniglot (number words; forms vary by valley, quatre, dotze, ueitanta are
-used here).
+Sources: Wikipedia "Aragonese language" (orthography table), Wiktionary, number list for Aragonese, and Aragonese Wikipedia (number
+words; forms vary by valley, quatre, dotze, decisiete, ueitanta are used here).
 
 Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Aragonese", and the Wiktionary entries; the forms vary by
 valley (quatre / quatro, ueito / ueit).

@@ -1,0 +1,16 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+eq	дең		data/rules/tyv.rules
+plus	плюс		data/rules/tyv.rules
+minus	минус		data/rules/tyv.rules
+hash	номер		data/rules/tyv.rules
+percent	хуу		data/rules/tyv.rules
+deg	градус		data/rules/tyv.rules
+amp	болгаш		data/rules/tyv.rules
+decimal	бүдүн		data/rules/tyv.rules
+date_order	ymd	from the long pattern	CLDR 50 common/main/tyv.xml
+date_form	[{year} чыл ]{month} {d}	CLDR writes чыл (year) as ч	corrected: order and endings; CLDR 50 common/main/tyv.xml
+months	январь;февраль;март;апрель;май;июнь;июль;август;сентябрь;октябрь;ноябрь;декабрь		data/dates.txt, from main
+weekdays	ПН=Понедельник;ВТ=Вторник;СР=Среда;ЧТ=Четверг;ПТ=Пятница;СБ=Суббота;УХ=Улуг-хүн		CLDR 50 common/main/tyv.xml
+usd	доллар		data/rules/tyv.rules
+eur	евро		data/rules/tyv.rules
+gbp	фунт		data/rules/tyv.rules

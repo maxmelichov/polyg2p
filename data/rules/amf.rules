@@ -1,10 +1,14 @@
 // Hamer (Hamer-Banna, southern Ethiopia), Latin orthography with an acute for the high tone.
-// Source: Wikipedia "Hamer language".
+// Source: Wikipedia "Hamer language". Numbers: S. Petrollino in E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy, "Banna"), in the same
+// orthography: by twenties, 20 is "one complete man" (éedi kála kaisá), apó joins the rest. The list has 1 to 30, the tens to 100, 200, 1000, 2000. The others
+// follow its pattern (200 is éedi táɓi kaisá, 20 x 10); the rest after a thousand is put behind it without a joining word, which no source gives. No word for 0.
 // An acute marks the high tone (˥); text without it is read without tone. A word that begins with a vowel begins with ʔ.
+// 0 is read in Amharic; this is our choice, no source for the language says so.
 name = Hamer
 alias = hamar amf-et
 script = Latn
 thousands = ,
+numbers = am
 gold = wikt_amf
 
 [classes]
@@ -207,6 +211,20 @@ zz > zː
 
 [stress]
 none
+
+[num]
+1: kála
+2: lamá
+3: makkán
+4: oidí
+5: dung
+6: lax
+7: toɓɓá
+8: lankái
+9: sal
+10: táɓi[ >>]
+20/20: éedi << kaisá[ apó >>]
+1000: shi <<[ >>]
 
 [letters]
 a = ei

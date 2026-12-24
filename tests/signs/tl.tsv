@@ -1,0 +1,31 @@
+# type	input	expected text	source
+# 10: fewer than two confirmed forms (see data/signs)
+1	−12 °C	minus labindalawang digri Selsiyus	src/codes.rs of the program; CLDR has bawas for the subtraction; tlwiki "negatibong"; program
+1	≥ 18	labingwalo o higit pa	tlwiki "25 o higit pang"; CLDR annotation
+1	< 10	mas mababa sa sampu	CLDR annotation
+1	#7	bilang pito	tlwiki "Proklamasyon bilang 109"
+1	5 ‰	lima sa bawat isang libo	tlwiki "9.70 bawat isang libo"
+1	5 °F	limang digri Farenhayt	program
+2	Date: 9/23	Date: ika-dalawampu't tatlo ng Setyembre	tlwiki "ika-23 ng Enero 1945"
+2	2026-12-01	ika-isa ng Disyembre dalawang libo't dalawampu't anim	tlwiki "ika-23 ng Enero 1945"
+2	2026/9/5	ika-lima ng Setyembre dalawang libo't dalawampu't anim	tlwiki "ika-23 ng Enero 1945"
+3	1:25	ala una bente singko	program
+3	8:00	alas otso	ordinary form of the language (Spanish hours)
+4	v2.4.1	v dalawa tuldok apat tuldok isa	program
+4	3.5	tatlo punto lima	program
+4	3.10.2	tatlo tuldok sampu tuldok dalawa	program
+5	12-18	labindalawa hanggang labingwalo	tlwiki "1965 hanggang 1986"
+5	3 m × 4 m	tatlong metro beses apat na metro	program; CLDR units (metre)
+6	B12	B labindalawa	number words of the program; letters stay
+6	AB-0471-Z	AB sero apat pito isa Z	a group that begins with zero digit by digit; hyphen silent
+7	07700 900123	sero pito pito sero sero siyam sero sero isa dalawa tatlo	digit by digit; digit words of the program
+7	020 7946 0018	sero dalawa sero pito siyam apat anim sero sero isa walo	digit by digit; digit words of the program
+8	deploy.sh	deploy tuldok SH	program
+8	/var/log/app	slash var slash log slash app	CLDR annotation
+8	report_final.pdf	report underscore final tuldok pdf	program
+9	€3.5bn	tatlo punto limang bilyong euro	tlwiki "1.5 milyong dolyar", "28 bilyong dolyar"
+9	$1.5M	isa punto limang milyong dolyar	tlwiki "1.5 milyong dolyar", "28 bilyong dolyar"
+9	½	kalahati	program
+10	Blg. 5	bilang lima	tlwiki "Batas Republika Blg. 409"
+11	5 metro	limang metro	CLDR units fil
+11	4 na metro	apat na metro	CLDR units fil

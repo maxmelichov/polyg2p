@@ -1,0 +1,125 @@
+// Huli (Hela Province, Papua New Guinea), the received spelling of W. M. Rule (1954), used in schools and in the New Testament.
+// Sources: G. C. J. Lomas, "The Huli language of Papua New Guinea" (thesis, Macquarie University, 1988, 3.12 "Orthography": table of letters and phonemes, and how the received spelling
+// differs: y for j, a line under a nasal vowel, an acute accent for a falling and a grave for a rising tone); Wikipedia "Huli language" (the sounds in IPA, allophones).
+// n before g is ŋ, so ng is always ŋɡ; mb nd are mb nd. l is ɭ, y ʝ. a is æ before r and y. d is devoiced at the start of a word, and palatal between i and a final a.
+// Tone is read only where an accent is written. Stress is not described in the pages read: none is marked.
+// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Huli
+alias = huli
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n ŋ p q r s t v w x y z
+
+[pre]
+// other signs for the line under a nasal vowel, which stands before the accent
+̠ > ̱
+̲ > ̱
+
+[map]
+a > ɑ
+a > æ / _[ry]
+a̱ > ɑ̃
+e > e
+e̱ > ẽ
+i > i
+i̱ > ĩ
+o > o
+o̱ > õ
+u > u
+u̱ > ũ
+á > ɑ˥˩
+á̱ > ɑ̃˥˩
+à > ɑ˩˥
+à̱ > ɑ̃˩˥
+é > e˥˩
+é̱ > ẽ˥˩
+è > e˩˥
+è̱ > ẽ˩˥
+í > i˥˩
+í̱ > ĩ˥˩
+ì > i˩˥
+ì̱ > ĩ˩˥
+ó > o˥˩
+ó̱ > õ˥˩
+ò > o˩˥
+ò̱ > õ˩˥
+ú > u˥˩
+ú̱ > ũ˥˩
+ù > u˩˥
+ù̱ > ũ˩˥
+b > b
+bw > bʷ
+d > d
+d > d̥ / #_
+d > dʲ / i_a#
+nd > nd
+dw > dʷ
+g > ɡ
+gw > ɡʷ
+ng > ŋɡ
+ngw > ŋɡʷ
+h > h
+hw > hʷ
+k > k
+kw > kʷ
+l > ɭ
+lw > ɭʷ
+m > m
+mb > mb
+mw > mʷ
+n > n
+nw > nʷ
+p > p
+pw > pʷ
+r > r
+s > s
+t > t
+tw > tʷ
+w > w
+y > ʝ
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+j > d͡ʒ
+q > k
+v > v
+x > ks
+z > z
+
+[stress]
+none
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

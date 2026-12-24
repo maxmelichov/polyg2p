@@ -13,6 +13,7 @@
 name = Middle Korean
 script = Hang
 thousands = ,
+numbers = ko
 jamo = yes
 gold = okm_hang_broad wikt_okm
 

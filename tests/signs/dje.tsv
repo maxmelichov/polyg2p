@@ -1,0 +1,4 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/dje.tsv; number words: data/rules/dje.rules)
+1	3 & 5	ihinza nda igu	rows amp
+9	5 €	igu Eero	rows eur
+9	20 €	waranka Eero	rows eur

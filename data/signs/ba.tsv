@@ -1,0 +1,36 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+pm	плюс минус		CLDR 50 common/annotations/ba.xml
+ge	ҙурыраҡ йәки тигеҙ		CLDR 50 common/annotations/ba.xml
+le	бәләкәйерәк йәки тигеҙ		CLDR 50 common/annotations/ba.xml
+gt	күберәк		CLDR 50 common/annotations/ba.xml
+lt	әҙерәк		CLDR 50 common/annotations/ba.xml
+ne	тигеҙ түгел		CLDR 50 common/annotations/ba.xml
+approx	яҡынса	before a number; CLDR тигеҙ тиерлек names the sign	ordinary usage
+times	ҡабатлау	name of the operation	CLDR 50 common/annotations/ba.xml
+div	бүлеү	name of the operation	CLDR 50 common/annotations/ba.xml
+eq	тигеҙ		CLDR 50 common/annotations/ba.xml; data/rules/ba.rules
+plus	плюс		CLDR 50 common/annotations/ba.xml; data/rules/ba.rules
+minus	минус		CLDR 50 common/annotations/ba.xml; data/rules/ba.rules
+hash	номер		CLDR 50 common/annotations/ba.xml; data/rules/ba.rules
+percent	процент		CLDR 50 common/main/ba.xml; data/rules/ba.rules
+permille	промилле		CLDR 50 common/main/ba.xml
+degc	Цельсий градусы		CLDR 50 common/main/ba.xml
+degf	Фаренгейт градусы		CLDR 50 common/main/ba.xml
+deg	градус		CLDR 50 common/main/ba.xml; data/rules/ba.rules
+at	эт		CLDR 50 common/annotations/ba.xml
+amp	һәм		CLDR 50 common/main/ba.xml; data/rules/ba.rules
+slash	ҡыя һыҙыҡ		CLDR 50 common/annotations/ba.xml
+underscore	аҫҡы һыҙыҡ		CLDR 50 common/annotations/ba.xml
+dot	нөктә		CLDR 50 common/annotations/ba.xml
+sq2	квадрат метр		CLDR 50 common/main/ba.xml
+cube	куб метр		CLDR 50 common/main/ba.xml
+decimal	бөтөн		data/rules/ba.rules
+date_order	dmy		CLDR 50 common/main/ba.xml
+date_form	{d} {month}[ {year} йыл]		data/dates.txt
+months	ғинуар;февраль;март;апрель;май;июнь;июль;август;сентябрь;октябрь;ноябрь;декабрь		CLDR 50 common/main/ba.xml
+weekdays	дүш|дш=дүшәмбе;шиш|шш=шишәмбе;шар|шр=шаршамбы;кес|кс=кесаҙна;йом|йм=йома;шәм|шб=шәмбе;йәк|йш=йәкшәмбе		CLDR 50 common/main/ba.xml
+abbr	б.э.т.=беҙҙең эраға тиклем;б.э.=беҙҙең эра	eras	CLDR 50 common/main/ba.xml
+million_abbr	bn=миллиард;млрд=миллиард;M=миллион;млн=миллион		CLDR 50 common/main/ba.xml
+usd	доллар		data/rules/ba.rules
+eur	евро		CLDR 50 common/main/ba.xml; data/rules/ba.rules
+gbp	фунт	CLDR: Британия фунт стерлингы	data/rules/ba.rules

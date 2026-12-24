@@ -1,0 +1,15 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+eq	ugual a		data/rules/pms.rules
+plus	pì		data/rules/pms.rules
+minus	men		data/rules/pms.rules
+percent	për sent		data/rules/pms.rules
+deg	grad		data/rules/pms.rules
+at	ciòcciola		data/rules/pms.rules
+amp	e		data/rules/pms.rules
+decimal	vìrgola		data/rules/pms.rules
+thousands	.		CLDR 50 common/main/pms.xml
+date_form	{d} {month}[ {year}]		data/dates.txt
+months	gené;fërvé;mars;avril;magg;giugn;lugn;agost;stèmber;utuber;novèmber;dzèmber		CLDR 50 common/main/pms.xml
+usd	dòlar		data/rules/pms.rules
+eur	euro		data/rules/pms.rules
+gbp	lire		data/rules/pms.rules

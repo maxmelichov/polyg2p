@@ -20,7 +20,8 @@ fn long_flags(g: &am::Gem, w: &str) -> Vec<bool> {
 fn no_pack_is_the_plain_reading() {
     let plain = G2p::new(None);
     let none = with(None, None);
-    for s in ["ሰበረ ተሰበረ ይሰበራል ሰበረች።", "ምሽት አምስት ሀብታምነት።"] {
+    // verb forms are left out: the built-in verb types read them (tests/eth_verbs.rs)
+    for s in ["ምሽት አምስት ሀብታምነት።"] {
         assert_eq!(plain.phonemize(s, Lang::Am), none.phonemize(s, Lang::Am));
     }
 }

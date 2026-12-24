@@ -1,0 +1,158 @@
+// Dza (Jenjo; Nigeria), Latin orthography proposed in 2008.
+// Source, read 2026-12-23: https://en.wikipedia.org/wiki/Dza_language, "Orthography": a sound and an example for every letter. w and y behind a consonant are ʷ and ʲ, ky gy c ɟ, hm hw hy hyw the
+// voiceless m̥ ʍ j̥ ɥ̥, yw ɥ; n before w at the start of a word is ŋ. A tilde is nasality.
+// The spelling does not tell: b and d may be ɓ ɗ, every vowel may be breathy, and tone (three levels and two contours) is not written: b d, plain vowels, no tone here.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Dza-Jenjo.htm, in the orthography: 1 to 19 by fives, then by twenties, 31, 35, 36, 100, 200, 1000, 2000. The hundreds
+// from 300 (after 2000 = hundred kya twenty) and what follows a hundred with ji are our guess. From 3,000 on numbers are read in English.
+// No word for zero was found.
+// 0 is read in English; this is our choice, no source for the language says so.
+name = Dza
+alias = jenjo janjo
+script = Latn
+numbers = en-gb
+status = unmeasured
+thousands = ,
+
+[classes]
+V = a ɔ e ɛ ə i ɨ o u
+T = 1 2 3 4 5
+C = p b t d k g s z ch j ts dz sh n ny ng kp gb l m f
+
+[pre]
+[’ʼ‘`] > '
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+ń > n1
+ḿ > m1
+́ > 1
+ā > a2
+ē > e2
+ī > i2
+ō > o2
+ū > u2
+̄ > 2
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+ǹ > n3
+̀ > 3
+ǎ > a4
+ě > e4
+ǐ > i4
+ǒ > o4
+ǔ > u4
+ň > n4
+̌ > 4
+â > a5
+ê > e5
+î > i5
+ô > o5
+û > u5
+̂ > 5
+ǝ > ə
+
+[map]
+1 > ˥
+2 > ˧
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+a > a
+ɔ > ɔ
+e > e
+ɛ > ɛ
+ə > ə
+i > i
+ɨ > ɨ
+o > o
+u > u
+ã > ã
+ɔ̃ > ɔ̃
+ɛ̃ > ɛ̃
+ə̃ > ə̃
+ĩ > ĩ
+ɨ̃ > ɨ̃
+ũ > ũ
+b > b
+ɓ > ɓ
+ch > t͡ʃ
+d > d
+ɗ > ɗ
+dz > d͡z
+f > f
+g > ɡ
+gb > ɡ͡b
+gy > ɟ
+h > h
+hm > m̥
+hw > ʍ
+hy > j̥
+hyw > ɥ̥
+j > d͡ʒ
+k > k
+kp > k͡p
+ky > c
+l > l
+m > m
+n > n
+ng > ŋ
+ny > ɲ
+p > p
+r > r
+s > s
+sh > ʃ
+t > t
+ts > t͡s
+v > v
+w > w
+y > j
+yw > ɥ
+z > z
+zh > ʒ
+w > ʷ / {C}_
+y > ʲ / [pbfm]_ | sh_
+n > ŋ / #_w
+
+[stress]
+none
+
+[num]
+%spellout
+1: tsɨng
+2: bwəng
+3: bwatə
+4: bwanyə
+5: bwahmə
+6: hwĩtsɨng
+7: hwĩyung
+8: hwĩtə
+9: hwĩnyə
+10: bwahywə[ ji >>]
+15: bwali
+16/5: bwali ji >%r>
+20: ngwutsɨng
+21/20: ngwutsɨng ji >%q>
+40/40: ngwuyung[ ji >%q>]
+60/60: ngwutə[ ji >%q>]
+80/80: ngwunyə[ ji >%q>]
+100: ngwuhmə[ ji >>]
+200: ngwuhywə[ ji >>]
+300: ngwuhmə kya <<[ ji >>]
+1000: ngwufe[ ji >>]
+2000: ngwuhmə kya ngwutsɨng[ ji >>]
+3000: =%none=
+%r
+1: tsɨng
+2: yung
+3: tə
+4: nyə
+%q
+1: =%spellout=
+10: hywə[ kya >%spellout>]
+15: li
+16/5: li kya >%r>

@@ -1,0 +1,114 @@
+// Motu (Central Province, Papua New Guinea), the spelling of the Bible; not Hiri Motu.
+// Sources: A. J. Taylor, "Syntax and phonology of Motu (Papua): a transformational approach" (thesis, Australian National University, 1970, chapter 6: phonemes, orthography, diphthongs, stress);
+// Wikipedia "Motu language" (the same consonants, letter ḡ); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Motu" (A. Taylor: number words).
+// ḡ is the velar fricative ɣ (handwriting often has a plain g for it), r a tap, kw and gw rounded. A vowel after a lower one, and e after o, is the second half of a diphthong: ai ae au ao ei eu oi oe ou.
+// Stress: on the diphthong, the first one when there are two; without one on the last vowel but one.
+// Numbers as the Bible has them (hari ahui, imahui; dikoana before units after a hundred: sinahu-taurahani dikoana hitu 807, but sinahu-taurahani-ta 900).
+name = Motu
+alias = motu pure-motu true-motu
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g ḡ h j k l m n p q r s t v w x y z
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+b > b
+d > d
+g > ɡ
+ḡ > ɣ
+gw > ɡʷ
+h > h
+k > k
+kw > kʷ
+l > l
+m > m
+n > n
+p > p
+r > ɾ
+s > s
+t > t
+v > v
+w > w
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+j > d͡ʒ
+q > k
+x > ks
+y > j
+z > z
+
+[post]
+i > i̯ / [aeo]_
+u > u̯ / [aeo]_
+e > e̯ / [ao]_
+o > o̯ / a_
+
+[stress]
+mono = no
+first / _(i̯|u̯|e̯|o̯)
+penult
+
+[num]
+%card
+0: siro
+1: ta
+2: rua
+3: toi
+4: hani
+5: ima
+6: tauratoi
+7: hitu
+8: taurahani
+9: taurahani ta
+10: gwauta[ >>]
+20: ruahui[ >>]
+30: toi ahui[ >>]
+40: hari ahui[ >>]
+50: imahui[ >>]
+60: << ahui[ >>]
+100: sinahu <<[ >%d>]
+1000: daha <<[ >%d>]
+100001: =%none=
+%d
+1: dikoana =%card=
+10: =%card=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

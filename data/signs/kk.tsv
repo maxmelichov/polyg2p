@@ -1,0 +1,54 @@
+# kk: how signs, dates, times, versions, ranges and codes are said. key, words, note, source. CLDR = Unicode CLDR (Unicode License v3).
+pm	плюс-минус		CLDR annotations/kk.xml
+ge	{} санынан үлкен немесе оған тең	a саны b санынан үлкен немесе оған тең	kk.wikipedia.org, Теңсіздіктер
+le	{} санынан кіші немесе оған тең	as ge	kk.wikipedia.org, Теңсіздіктер
+gt	{} санынан артық	a саны b санынан артық	kk.wikipedia.org, Теңсіздіктер
+lt	{} санынан кіші	a саны b санынан кіші	kk.wikipedia.org, Теңсіздіктер
+ne	тең емес	dative of the number before it (b санына тең емес)	CLDR annotations/kk.xml; kk.wikipedia.org, Теңсіздіктер
+approx	шамамен	not found in an opened source; CLDR тең дерлік between two numbers	CLDR annotations/kk.xml
+times	көбейту	CLDR көбейту белгісі	CLDR annotations/kk.xml
+times_dim	unknown	no source	-
+div	бөлу	CLDR бөлу белгісі	CLDR annotations/kk.xml
+eq	тең	dative of the number before it in a sentence	CLDR annotations/kk.xml; kk.wikipedia.org, Теңсіздіктер
+plus	қосу	CLDR қосу таңбасы; плюс as in плюс-минус is met too	CLDR annotations/kk.xml
+minus	минус	CLDR rule	CLDR rbnf/kk.xml
+hash	нөмір	the bare sign is тор белгісі; reading before a number not found in an opened source	CLDR annotations/kk.xml
+percent	пайыз	does not change; right in phonemes	CLDR main/kk.xml units
+permille	промилле	does not change	CLDR main/kk.xml units
+degc	Цельсий градусы	does not change	CLDR main/kk.xml units
+degf	Фаренгейт градусы	does not change	CLDR main/kk.xml units
+deg	градус	CLDR has no form for the angle; the symbol is дәреже	CLDR annotations/kk.xml
+at	айқұлақ	CLDR айқұлақ белгісі	CLDR annotations/kk.xml; kk.wikipedia.org, Айқұлақ таңбасы
+amp	және	right in phonemes; the sign itself is амперсанд	ordinary usage
+slash	қиғаш сызық		CLDR annotations/kk.xml; kk.wikipedia.org, Қиғаш сызық
+underscore	төмен сызық		CLDR annotations/kk.xml
+dot	нүкте		CLDR annotations/kk.xml
+dash	-	silent in codes and telephone numbers	-
+colon_scale	unknown	no source	-
+colon_score	-	two numbers, the sign is not said	-
+ratio_cue	масштаб;масштабы;масштабта;қатынас;қатынасы		kk.wikipedia.org, Масштаб
+range	{}-дан {}-ға дейін	ablative and dative + дейін, by vowel harmony (тоғыздан беске дейін)	kk.wiktionary.org, дейін
+range_cue	бет;беттер;бап;тармақ;жылдар;жас		ordinary usage
+range_date	{}-дан {}-ға дейін	as range	kk.wiktionary.org, дейін
+sq2	шаршы метр		CLDR main/kk.xml units
+cube	текше метр		CLDR main/kk.xml units
+decimal	бүтін	CLDR reads the place too (үш бүтін оннан бес); the program leaves the place out	CLDR rbnf/kk.xml
+thousands	space	U+00A0	CLDR main/kk.xml numbers
+months	қаңтар;ақпан;наурыз;сәуір;мамыр;маусым;шілде;тамыз;қыркүйек;қазан;қараша;желтоқсан	one form	CLDR main/kk.xml dates
+weekdays	дс=дүйсенбі;сс=сейсенбі;ср=сәрсенбі;бс=бейсенбі;жм=жұма;сб=сенбі;жс=жексенбі		CLDR main/kk.xml dates
+date_order	dmy	dd.MM.yy; in words the year comes first (y ж. d MMMM)	CLDR main/kk.xml dates
+date_form	[{year} жыл ]{day_ord} {month}	CLDR order; day and year = ordinals (жиырма үшінші қыркүйек, жиырма алтыншы жыл). The program puts the year last without жыл; 23.09. is not read as a date	CLDR main/kk.xml dates
+date_cue	-	suffixes and words after the date	-
+time_full	сағат {h}	сағат жеті	CLDR annotations/kk.xml
+time_form	{h} {m}	as the program does; CLDR 7:30 = жеті жарым	CLDR annotations/kk.xml
+time_zero	нөл {m}	not found in an opened source	ordinary usage
+time_cue	сағат	suffix after the time	kk.wiktionary.org, дейін (сағат тоғыздан)
+hour_word	-	the word stands before the time: see time_cue	CLDR main/kk.xml units
+duration_form	{m} минут {s} секунд	no plural after numbers	CLDR main/kk.xml units
+half	жарты	жарым after a number	CLDR rbnf/kk.xml
+quarter	төрттен бір		CLDR rbnf/kk.xml
+threequarter	төрттен үш		CLDR rbnf/kk.xml
+number_abbr	№=нөмір	not found in an opened source	ordinary usage
+abbr	б.з.д.=біздің заманымызға дейін;б.з.=біздің заманымыз;ж.=жыл;т.б.=тағы басқа;pH=пэ аш	the eras from CLDR, the others are the common orthographic ones	CLDR main/kk.xml dates
+million_abbr	M=миллион;bn=миллиард;млн=миллион;млрд=миллиард	does not change	CLDR main/kk.xml numbers
+ext_said	unknown	no source	-

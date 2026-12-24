@@ -1,7 +1,7 @@
 // North Frisian of the islands Föhr and Amrum (Fering-Öömrang), the dialect group most texts are written in today.
 // The mainland dialect is in frr-mooring.rules, the dialect of Sylt in frr-sylt.rules.
-// Letter values written from general knowledge, no source opened; checked against the dev part of
-// frr_latn_narrow and wikt_frr.
+// Sources: German Wikipedia "Öömrang" (spelling, length by doubling, palatal dj nj sj tj, s), English Wikipedia "North Frisian language" (sounds and
+// diphthongs by dialect: øi only on Föhr); checked against the dev part of frr_latn_narrow and wikt_frr.
 // The spelling shows vowel length (double letters are long, single letters always short, also in open syllables), ia ua are
 // [iɐ̯ uɐ̯], tj dj nj lj are palatal. What it does not show and this file does: g is [x] or [ç] at the end of a syllable, r is
 // [ɐ̯] after a vowel and [x] before t k p; s between vowels is [z].
@@ -10,7 +10,8 @@
 name = North Frisian
 alias = fering oomrang
 script = Latn
-gold = frr_latn_narrow wikt_frr  // three dialects mixed; the published scores use the rows tagged with the dialect
+gold = frr_latn_narrow wikt_frr
+// three dialects mixed; the published scores use the rows tagged with the dialect
 status = indicative
 minus = minus
 
@@ -101,7 +102,7 @@ ooi > oː ɪ̯
 ou > ɔ ʊ̯
 ö > œ
 öö > øː
-öi > ɔ ɪ̯
+öi > ø ɪ̯
 p > p
 pp > p
 ph > f
@@ -200,3 +201,13 @@ $ = dollar
 
 [abbrev]
 usw. = an so widjer
+
+[units]
+// words: Wiktionary, the translation of millimetre (North Frisian milimeeter); the other metric words after it
+km = kilomeeter
+m = meeter
+cm = sentimeeter
+mm = milimeeter
+kg = kilogram
+g = gram
+l = liiter

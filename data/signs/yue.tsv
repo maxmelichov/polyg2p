@@ -1,0 +1,19 @@
+# Cantonese (yue): only what is missing or wrong today; every other key is read well by the text pass (src/zh_text.rs): ± ≥ ≤ < > ≠ ≈ × ÷ = + − % ‰ °C °F m² m³, times, dates with a year. ge le gt lt: the formal 大於等於, 小於等於, 大於, 小於 of the program are right; CLDR has the spoken 大過, 小過. partial. CLDR = CLDR 48 yue.xml; zhwiki = the Chinese Wikipedia articles named.
+times_dim	乘		CLDR annotation 乘號
+hash	井號	after a number 號	CLDR annotation
+at	at		zhwiki @: 而在香港與澳門則直接稱英文「at」
+amp	同埋		CLDR annotation
+slash	斜線		CLDR annotation
+underscore	底線		CLDR annotation
+dot	點	v2.4.1 has a stray stop after the first number	program (二點四點一)
+dash	-	silent	
+colon_scale	比	after 比例尺 the sign is left; 1:25 alone is read as a time	program (3:2 = 三比二)
+colon_score	比	3-2 獲勝 is read with 到	program
+range	{}至{}	right too	CLDR dates yue ({0}至{1})
+date_order	mdy	with a year first: ymd. 23/09, 7/1-9/30 are read as fractions	CLDR dates yue
+date_form	[{year}年]{month}{d}日		CLDR dates yue
+months	一月;二月;三月;四月;五月;六月;七月;八月;九月;十月;十一月;十二月		CLDR dates yue
+million_abbr	bn=十億;M=百萬	the number itself changes: 3.5bn = 三十五億, 1.5M = 一百五十萬	arithmetic; CLDR numbers yue (萬, 億)
+ext_said	unknown	by letters	
+ratio_cue	比例尺;比例;比分;比		ordinary words of the language
+range_cue	第	before the first number	program

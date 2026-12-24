@@ -45,14 +45,20 @@ fn nuclei(c: &[char]) -> Vec<usize> {
     (0..c.len()).filter(|&i| nucleus(c, i)).collect()
 }
 
+pub(crate) fn title(lw: &str) -> Option<&'static str> {
+    Some(match lw {
+        "д-р" => "доктор",
+        "м-р" => "магистер",
+        "г-дин" => "господин",
+        "г-ѓа" => "госпоѓа",
+        _ => return None,
+    })
+}
+
 pub fn word(w: &str) -> String {
     let lw = w.to_lowercase();
-    match lw.as_str() {
-        "д-р" => return word("доктор"),
-        "м-р" => return word("магистер"),
-        "г-дин" => return word("господин"),
-        "г-ѓа" => return word("госпоѓа"),
-        _ => {}
+    if let Some(full) = title(&lw) {
+        return word(full);
     }
     if lw.contains('-') {
         return lw.split('-').filter(|p| !p.is_empty()).map(word).filter(|p| !p.is_empty()).collect::<Vec<_>>().join("");

@@ -33,7 +33,7 @@ def run(name, e):
     print(f"{name}: {acc:.4f} (n {len(e.row)})", flush=True)
     return lg
 e, _ = S.cases(os.path.join(HERE, "..", "tests", "en_homograph_dev.tsv"), table, a.data); run("dev_hard", e)
-e, _ = S.cases("/mnt/data30/g2p_eval_1128/r2/sets/dev_ewt.tsv", table, a.data); run("dev_ewt", e)
+e, _ = S.cases(os.environ.get("G2P_DEV_EWT", "eval/dev_ewt.tsv"), table, a.data); run("dev_ewt", e)
 for c in a.cases:
     e, _ = S.cases(c, table, a.data); run(os.path.basename(c).split(".")[0], e)
 if a.heldout:

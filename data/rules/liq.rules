@@ -1,0 +1,129 @@
+// Libido (Libixxiso, Mareko; Ethiopia) in the Latin orthography.
+// Sources, read 2026-12-23: https://en.wikipedia.org/wiki/Libido_language and https://ru.wikipedia.org/wiki/Либидо_(язык): the alphabet with a sound for every letter;
+// c x q ph are the ejectives t͡ʃʼ tʼ kʼ pʼ. The pages say nothing of length: doubled letters are read long as in Hadiyya, the nearest relative (some call Libido a dialect of it), and as the
+// number words have it (sooro 4, tommo 10). p, v, ny and zh are not in the alphabet; in names they are read p v ɲ ʒ.
+// Not in the spelling: the pitch accent.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Libido.htm (J. Crass), in IPA there, spelled with the alphabet here: 1 to 30, the tens, 100, 200, 1000, 2000.
+// 31 to 99 drop -ta as 21 to 29 do (lamiyeeta 20, lamiyeemato 21). Above 100 the parts are set side by side, and 300 and more have the counting word: our guess.
+// No word for zero was found.
+// 0 is read in Amharic; this is our choice, no source for the language says so.
+name = Libido
+alias = mareko mareqo libixxiso
+script = Latn
+numbers = am
+status = unmeasured
+thousands = ,
+apostrophe = ʼ
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[map]
+ʼ > ʔ
+ʼʼ > ʔː
+a > a
+aa > aː
+e > e
+ee > eː
+i > i
+ii > iː
+o > o
+oo > oː
+u > u
+uu > uː
+b > b
+bb > bː
+c > t͡ʃʼ
+cc > t͡ʃʼː
+d > d
+dd > dː
+f > f
+ff > fː
+g > ɡ
+gg > ɡː
+h > h
+hh > hː
+j > d͡ʒ
+jj > d͡ʒː
+k > k
+kk > kː
+l > l
+ll > lː
+m > m
+mm > mː
+n > n
+nn > nː
+p > p
+pp > pː
+q > kʼ
+qq > kʼː
+r > r
+rr > rː
+s > s
+ss > sː
+t > t
+tt > tː
+v > v
+vv > vː
+w > w
+ww > wː
+x > tʼ
+xx > tʼː
+y > j
+yy > jː
+z > z
+zz > zː
+ch > t͡ʃ
+chch > t͡ʃː
+cch > t͡ʃː
+ny > ɲ
+nyny > ɲː
+nny > ɲː
+ph > pʼ
+phph > pʼː
+pph > pʼː
+sh > ʃ
+shsh > ʃː
+ssh > ʃː
+zh > ʒ
+zhzh > ʒː
+zzh > ʒː
+
+[stress]
+none
+
+[num]
+1: mato
+2: lamo
+3: saso
+4: sooro
+5: ʼonto
+6: leho
+7: lamara
+8: sadeento
+9: honso
+10: tommo[>>]
+20: lamiyeeta
+21: lamiyee>>
+30: sadeta
+31: sade>>
+40: sooraayeta
+41: sooraaye>>
+50: ʼontaayeta
+51: ʼontaaye>>
+60: lehaayeta
+61: lehaaye>>
+70: lamaraayeta
+71: lamaraaye>>
+80: sadeentaayeta
+81: sadeentaaye>>
+90: honsaayeta
+91: honsaaye>>
+100: xibbeta[ >>]
+200: lamxibbeta[ >>]
+300: << xibbeta[ >>]
+1000: kuma[ >>]
+2000: lamkuma[ >>]
+3000: << kuma[ >>]

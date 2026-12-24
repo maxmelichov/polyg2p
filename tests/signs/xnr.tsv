@@ -1,0 +1,9 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/xnr.tsv; number words: data/rules/xnr.rules)
+1	3 & 5	त्रै कने पंज	rows amp
+2	15/03/2026	पंदरा मार्च दो ज्हार छब्बी	rows date_order date_form months
+2	Date: 25/12	Date: पंजी दिसंबर	rows date_order date_form months
+2	18/01	ठारा जनवरी	rows date_order date_form months
+2	20/07/1998	बीह् जुलाई इक ज्हार नौ सौ ठानुए	rows date_order date_form months
+9	3bn	त्रै अरब	rows million_abbr
+9	5 €	पंज यूरो	rows eur
+9	8 €	अठ यूरो	rows eur

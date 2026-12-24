@@ -1,0 +1,32 @@
+# type	input	expected text	source
+# 3: fewer than two confirmed forms (see data/signs)
+1	−12 °C	માઇનસ બાર ડિગ્રી સેલ્સિયસ	program
+1	≥ 18	અઢાર કે તેથી વધુ	guwiki "૩૦ કે તેથી પણ વધારે"; CLDR annotation
+1	< 10	દસથી ઓછા	CLDR annotation -થી નાનું; guwiki "૩ અથવા તેનાથી ઓછી"
+1	#7	નંબર સાત	guwiki "હેલ્પલાઈન નંબર ૧૯૫૦"
+1	5 ‰	દર હજારે પાંચ	guwiki "દર હજારે 6.37નો"
+1	5 °F	પાંચ ડિગ્રી ફેરનહીટ	CLDR units gu
+2	23/09	ત્રેવીસ સપ્ટેમ્બર	CLDR dates gu
+2	2026-12-01	એક ડિસેમ્બર બે હજાર છવ્વીસ	CLDR dates gu
+2	15/09/2026	પંદર સપ્ટેમ્બર બે હજાર છવ્વીસ	CLDR dates gu
+2	01/07-30/09	એક જુલાઈ થી ત્રીસ સપ્ટેમ્બર	guwiki "૧૯૫૨ થી ૧૯૫૭"; CLDR dates gu
+4	v2.4.1	v બે ડોટ ચાર ડોટ એક	program
+4	3.5	ત્રણ દશાંશ પાંચ	program
+4	3.10.2	ત્રણ ડોટ દસ ડોટ બે	program
+5	12-18	બાર થી અઢાર	guwiki "૧૯૫૨ થી ૧૯૫૭"
+5	3 m × 4 m	ત્રણ મીટર ગુણ્યા ચાર મીટર	program; CLDR units (metre)
+6	B12	B બાર	number words of the program; letters stay
+6	AB-0471-Z	AB શૂન્ય ચાર સાત એક Z	a group that begins with zero digit by digit; hyphen silent
+7	07700 900123	શૂન્ય સાત સાત શૂન્ય શૂન્ય નવ શૂન્ય શૂન્ય એક બે ત્રણ	digit by digit; digit words of the program
+7	020 7946 0018	શૂન્ય બે શૂન્ય સાત નવ ચાર છ શૂન્ય શૂન્ય એક આઠ	digit by digit; digit words of the program
+8	deploy.sh	deploy ડોટ SH	program
+8	/var/log/app	સ્લેશ var સ્લેશ log સ્લેશ app	CLDR annotation
+8	report_final.pdf	report અંડરસ્કોર final ડોટ pdf	program
+9	€3.5bn	ત્રણ દશાંશ પાંચ અબજ યુરો	CLDR numbers gu (long); CLDR currencies (euro)
+9	¾	ત્રણ ચતુર્થાંશ	program
+10	નં. 5	નંબર પાંચ	guwiki "નંબર ૧૯૫૦"
+10	ઈ.સ.પૂર્વે	ઈસવીસન પૂર્વે	CLDR eras, units, currencies gu
+10	કિ.મી.	કિલોમીટર	CLDR eras, units, currencies gu
+10	રૂ.	રૂપિયા	CLDR eras, units, currencies gu
+11	5 કિલોમીટર	પાંચ કિલોમીટર	CLDR units (long)
+11	5મો	પાંચમો	CLDR ordinals gu

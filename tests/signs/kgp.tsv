@@ -1,0 +1,15 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/kgp.tsv; number words: data/rules/kgp.rules)
+1	25%	vínte êe cínco pôr cénto	rows percent
+1	8%	óito pôr cénto	rows percent
+1	−12 °C	ménos dóze grav Celsius	rows minus degc
+1	3 & 5	tãgtũ kar cínco	rows amp
+4	3,5	tãgtũ vírgula cínco	rows decimal
+4	12,7	dóze vírgula séte	rows decimal
+9	5M	cínco milhão ag	rows million_abbr
+9	3bn	tãgtũ bilhão ag	rows million_abbr
+9	5 €	cínco Evoro ag	rows eur
+9	20 €	vínte Evoro ag	rows eur
+10	50 C.j.	cinquénta Cristo jo	rows abbr
+10	100 C.kk.	cém Cristo kar kỹ	rows abbr
+11	5 m²	cínco mẽturo pénogno ag	rows sq2
+11	3 m²	tãgtũ mẽturo pénogno ag	rows sq2

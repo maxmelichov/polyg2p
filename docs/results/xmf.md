@@ -7,7 +7,8 @@ gold list).
 Not written: stress, weak as in Georgian: third syllable from the end, in shorter words the first. All 19 dev words that mark it
 agree. Numerals are the native ones (base 20), 1000 ვითოში as in the Mingrelian Wikipedia.
 
-Sources: Wikipedia "Mingrelian language", Russian "Мегрельский язык"; numerals: Omniglot, E. Chan's survey.
+Sources: Wikipedia "Mingrelian language", Russian "Мегрельский язык"; numerals: E. Chan's survey (Numeralbank copy), Wikipedia "Laz
+grammar" (table with Mingrelian), Mingrelian Wikipedia (0, 1000, a million).
 
 Gold: `wikt_xmf` (Wiktionary, evaluation only), split by sha256(word) % 5; test scored once, 2026-12-22. No espeak-ng voice.
 

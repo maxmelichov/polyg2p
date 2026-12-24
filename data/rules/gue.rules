@@ -1,0 +1,88 @@
+// Gurindji (Kalkaringi and Daguragu, Northern Territory).
+// Sources: N. Thieberger, "Paper and talk" (Canberra 1995), chapter on spelling, page 108: chart of the Gurindji letters by place and manner (p t rt j k, m n rn ny ng,
+// l rl ly, rr, w r y, a i u), and page 112 (aa as in father, rr a trilled r, r with the tongue tip turned back); Wikipedia "Gurindji language" (table of sounds after
+// Meakins and McConvell 2021: long and short a i u; stress on the first syllable, stops without a contrast of voice).
+// The stops are voiced in most places; they are written voiceless. rr is a flap or a trill: r. The colours of a i u beside palatals and lips are not written.
+// Numbers are read in English: one, two and three only have words, larger numbers are said in English.
+name = Gurindji
+alias = gurindji
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-au
+
+[pre]
+[’ʼ‘`ʻꞌ] > '
+
+[map]
+a > a
+aa > aː
+i > i
+ii > iː
+u > u
+uu > uː
+p > p
+t > t
+rt > ʈ
+j > c
+k > k
+m > m
+n > n
+rn > ɳ
+ny > ɲ
+ng > ŋ
+l > l
+rl > ɭ
+ly > ʎ
+rr > r
+r > ɻ
+w > w
+y > j
+' > 0
+- > 0
+// letters of names from English
+b > b
+c > k
+d > d
+e > e
+f > f
+g > ɡ
+h > h
+o > o
+q > k
+s > s
+v > v
+x > k s
+z > z
+
+[stress]
+initial
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

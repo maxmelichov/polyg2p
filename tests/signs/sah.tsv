@@ -1,0 +1,12 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/sah.tsv; number words: data/rules/sah.rules)
+1	7 + 8 = 15	сэттэ плюс аҕыс тэҥ уон биэс	rows plus eq
+1	25%	сүүрбэ биэс бырыһыан	rows percent
+1	50%	биэс уон бырыһыан	rows percent
+1	−12 °C	минус уон икки Сиэлсий кыраадыһа	rows minus degc
+1	3 & 5	үс уонна биэс	rows amp
+4	3,5	үс бүтүн биэс	rows decimal
+4	12,7	уон икки бүтүн сэттэ	rows decimal
+9	5M	биэс мөлүйүөн	rows million_abbr
+9	3bn	үс миллиард	rows million_abbr
+9	5 €	биэс евро	rows eur
+9	20 €	сүүрбэ евро	rows eur

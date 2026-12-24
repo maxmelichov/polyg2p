@@ -1,0 +1,175 @@
+// Dinka (Thuɔŋjäŋ, South Sudan), the standard spelling of all dialects.
+// Sources: Wikipedia "Dinka alphabet" (letters and their values) and "Dinka language" (sounds, voice quality, length, tone); P. A. Nebel, "Dinka Grammar"
+// (Rek-Malual, 1948): vowels, dentals, i and u in diphthongs.
+// dh th nh are dental; two dots are breathy voice (a̤). Doubled vowels are long; the third length has no spelling of its own and is not told apart.
+// i and u between a consonant and another vowel are the glides j w, as in the numbers of Chan's list (diäk 3, ŋuan 4, thiäär 10).
+// Tone is not written. There is no stress mark: roots have one syllable.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Padang" and "Agaar Dinka", in the spelling of Dinka Wikipedia.
+// ka before the number of hundreds and thousands. From a million on in English. Zero is the English word.
+name = Dinka
+alias = dinka thuongjang dip dik diw dib dks din-ss
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-gb
+
+[classes]
+V = a e i o u ɛ ɔ ä ë ï ö ü ɛ̈ ɔ̈
+E = a e o ɛ ɔ ä ë ö ɛ̈ ɔ̈
+C = b c d dh f g ɣ h j k l m n nh ny ŋ p r s t th w y
+
+[pre]
+[’ʼ‘`ʔ] > '
+[áàâ] > a
+[éèê] > e
+[íìî] > i
+[óòô] > o
+[úùû] > u
+ng > ŋ / _(#|{C})
+
+[map]
+a > a
+aa > aː
+aaa > aː
+ä > a̤
+ää > a̤ː
+äää > a̤ː
+äa > a̤ː
+aä > a̤ː
+e > e
+ee > eː
+eee > eː
+ë > e̤
+ëë > e̤ː
+ëëë > e̤ː
+ëe > e̤ː
+eë > e̤ː
+i > i
+ii > iː
+iii > iː
+ï > i̤
+ïï > i̤ː
+ïïï > i̤ː
+ïi > i̤ː
+iï > i̤ː
+o > o
+oo > oː
+ooo > oː
+ö > o̤
+öö > o̤ː
+ööö > o̤ː
+öo > o̤ː
+oö > o̤ː
+u > u
+uu > uː
+uuu > uː
+ü > ṳ
+üü > ṳː
+üüü > ṳː
+üu > ṳː
+uü > ṳː
+ɛ > ɛ
+ɛɛ > ɛː
+ɛɛɛ > ɛː
+ɛ̈ > ɛ̤
+ɛ̈ɛ̈ > ɛ̤ː
+ɛ̈ɛ̈ɛ̈ > ɛ̤ː
+ɛ̈ɛ > ɛ̤ː
+ɛɛ̈ > ɛ̤ː
+ɔ > ɔ
+ɔɔ > ɔː
+ɔɔɔ > ɔː
+ɔ̈ > ɔ̤
+ɔ̈ɔ̈ > ɔ̤ː
+ɔ̈ɔ̈ɔ̈ > ɔ̤ː
+ɔ̈ɔ > ɔ̤ː
+ɔɔ̈ > ɔ̤ː
+i > j / {C}_{E}
+ï > j / {C}_{E}
+u > w / {C}_{E}
+b > b
+c > c
+d > d
+dh > d̪
+f > f
+g > ɡ
+ɣ > ɣ
+h > h
+j > ɟ
+k > k
+l > l
+m > m
+n > n
+nh > n̪
+ny > ɲ
+ŋ > ŋ
+p > p
+q > k
+r > ɾ
+s > s
+t > t
+th > t̪
+v > v
+w > w
+x > ks
+y > j
+z > z
+' > 0
+- > 0
+
+[stress]
+none
+
+[symbols]
+& = ku
++ = ku
+
+[num]
+%card
+0: zero
+1: tök
+2: rou
+3: diäk
+4: ŋuan
+5: dhic
+6: dhetem
+7: dhorou
+8: bɛ̈t
+9: dhoŋuan
+10: thiäär[ ku >>]
+20: thiärou[ ku >>]
+30: thiär<<[ ku >>]
+100: buɔɔt[ ku >>]
+200: buɔɔt ka<<[ ku >>]
+1000: agum[ ku >>]
+2000: aguum ka<<[ ku >>]
+1000000: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

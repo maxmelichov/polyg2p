@@ -1,0 +1,94 @@
+// Dari (prs), the Persian of Afghanistan, standard of Kabul. Sources: C. Miller, "Variation in Persian Vowel
+// Systems", Orientalia Suecana 61 (2012), section 3 and table 7; Wikipedia "Dari" (Phonology, after Baker, JIPA 46/2; Differences
+// between Iranian and Afghan Persian). Number words and به: as Tajik writes them (ба, як, шаш, ҳафдаҳ).
+// The Persian reading model (fa.g2p) writes the sounded spelling of data/rules/fa.rules; prs-read.tsv changes the vowels of words
+// that Kabul reads otherwise than Tehran and writes ے ē, ۏ ō (tools/prs_words.py). What this file changes for every word:
+// final ه a, not e; short i ʊ; ay aw; w for v; ق q and غ ɣ apart; the verb's mē-, namē-, -ēm, -ēd.
+name = Dari
+alias = fa-af dari
+include = fa
+reader = fa
+script = Arab
+thousands = ,
+status = unmeasured
+
+[pre]
+// به "to" is ba; the final ه of other words is a, except in که چه سه and their compounds
+بِٮ > بَٮ / #_#
+ِٮ > ٮِ / _#
+{K}ٮِ > {K}Eٮ / #_# | #(بَل|ءېن|آن|هَر|چُنٲن|چُنٲن|هَمچُنٲن|ءَگَر)_#
+ٮِ > َٮ / _(#|·|ي|ء)
+ِٮ > َٮ / _(هٲ|·|ء|ي|ت|م|ش)
+E > ِ
+// the verb: mē-, namē-, the endings -ēm -ēd
+ې > ے / #م_· | #نِم_· | #[مب]_#
+نِ > نَ / #_مے
+ې > ے / ·_[مد]#
+// īy before a vowel: ریال riyāl
+0 > ي / ې_[ٲۇۆۏ]
+// ow is aw; in دو تو and after خ it is u
+// رادیو rādiyō
+ۆ > ۏ / [ېي]_#
+ۆ > ُ / #[دت]_# | خ_ | #ء?_#
+ۆ > َڤ
+
+[map]
+ے > eː
+ۏ > oː
+ق > q
+غ > ɣ
+
+[clitics]
+بَٮ
+
+[final]
+e > ɪ
+o > ʊ
+i > iː / _~j
+u > uː
+ɑ > ɑː
+v > w
+
+[num]
+0: صِفر
+1: يَک
+2: دُ
+3: سِٮ
+4: چَهٲر
+5: پَنج
+6: شَش
+7: هَفت
+8: هَشت
+9: نُه
+10: دَه
+11: يٲزدَه
+12: دُڤٲزدَه
+13: سےزدَه
+14: چَهٲردَه
+15: پٲنزدَه
+16: شٲنزدَه
+17: هَفدَه
+18: هَژدَه
+19: نۇزدَه
+20: بېست[ ۆ >>]
+30: سې[ ۆ >>]
+40: چِهِل[ ۆ >>]
+50: پَنجٲه[ ۆ >>]
+60: شَصت[ ۆ >>]
+70: هَفتٲد[ ۆ >>]
+80: هَشتٲد[ ۆ >>]
+90: نَڤَد[ ۆ >>]
+100: صَد[ ۆ >>]
+200: دُصَد[ ۆ >>]
+300: سےصَد[ ۆ >>]
+400: چَهٲرصَد[ ۆ >>]
+500: پٲنصَد[ ۆ >>]
+600: شَشصَد[ ۆ >>]
+700: هَفتصَد[ ۆ >>]
+800: هَشتصَد[ ۆ >>]
+900: نُهصَد[ ۆ >>]
+1000: هَزٲر[ ۆ >>]
+2000: << هَزٲر[ ۆ >>]
+1000000: << مېليۇن[ ۆ >>]
+1000000000: << مېليٲرد[ ۆ >>]
+1000000000000: << تِرېليۇن[ ۆ >>]

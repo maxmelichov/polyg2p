@@ -1,0 +1,57 @@
+# Occitan (oc): signs, dates, times, codes and file names as they are spoken.
+# The CLDR has no sign names for Occitan and few pages in Occitan spell signs out, so many rows are unknown.
+key	words	note	source
+pm	unknown	mai o mens would be the word by word form, no page found	-
+ge	unknown	no page found	-
+le	unknown	no page found	-
+gt	unknown	no page found	-
+lt	unknown	no page found	-
+ne	unknown	no page found	-
+approx	unknown	no page found	-
+times	unknown	no page found	-
+times_dim	unknown	no page found	-
+div	unknown	no page found	-
+eq	egala		ordinary usage
+plus	mai		ordinary usage
+minus	mens		ordinary usage
+hash	unknown	numèro is the noun, no page found that reads the sign so	-
+percent	per cent	after the number	CLDR units oc has the odd pattern de cent
+permille	unknown	CLDR units oc has only de mila	-
+degc	gra Celsius|grases Celsius	one|other, after the number	CLDR units oc; oc.wikipedia Gra Celsius
+degf	gra Fahrenheit|grases Fahrenheit	one|other, after the number	CLDR units oc
+deg	gra|grases	one|other, after the number	CLDR units oc
+at	arròba		oc.wikipedia Arròba
+amp	e		ordinary usage
+slash	unknown	barra is the noun, no page found	-
+underscore	unknown	no page found	-
+dot	unknown	punt is the noun, no page found that reads a file name	-
+dash	-	silent in codes	
+colon_scale	unknown	no page found	-
+colon_score	unknown	no page found	-
+range	unknown	no page found	-
+range_date	unknown	no page found	-
+range_cue	unknown	needs range first	-
+ratio_cue	escala		ordinary vocabulary
+sq2	mètre cairat|mètres cairats	one|other; the one form from power2	CLDR units oc
+cube	mètre cubic|mètres cubics	one|other; the one form from power3	CLDR units oc
+decimal	virgula		CLDR numbers oc
+thousands	space		CLDR numbers oc
+date_order	dmy		CLDR dates oc (dd/MM)
+date_form	{d} {month}[ de {year}]	the preposition is in the row months; doubtful: de before the year	CLDR dates oc (d MMMM)
+day_one	unknown	primièr de genièr expected, no page found	-
+months	de genièr;de febrièr;de març;d'abril;de mai;de junh;de julhet;d'agost;de setembre;d'octòbre;de novembre;de decembre		CLDR dates oc
+weekdays	dl=diluns;dm=dimars;dc=dimècres;dj=dijòus;dv=divendres;ds=dissabte;dg=dimenge		CLDR dates oc
+date_cue	lo;del;al		ordinary vocabulary
+time_full	{h} oras	feminine: una ora, doas oras	CLDR units oc; oc.wikipedia Ora (quantas oras son)
+time_form	{h} oras {m}	doubtful: CLDR writes 19h30, the reading was not found	CLDR dates oc (h between hours and minutes)
+time_zero	unknown	no page found	-
+time_cue	a		ordinary vocabulary
+hour_word	h;oras	stands between hours and minutes: 19h30	CLDR dates oc (time separator h); oc.wikipedia Ora
+duration_form	{m} minutas {s} segondas	one: minuta, segonda	CLDR units oc
+half	unknown	no page found	-
+quarter	unknown	quart occurs in the time (del quart)	-
+threequarter	unknown	no page found	-
+number_abbr	unknown	no page found	-
+abbr	sr=sénher;sra=sénhera;dr=doctor;etc=etcetèra		ordinary usage
+million_abbr	unknown	milion, miliard are the nouns, no short forms found	-
+ext_said	unknown	no page found	-

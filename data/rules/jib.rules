@@ -1,0 +1,142 @@
+// Jibu (Taraba State, Nigeria), present orthography.
+// Source: Wikipedia "Jibu language", after Bradley, Jibu Narrative Discourse Structure (1971): letters of the present and the older system with their sounds, and Psalm 100
+// in spelling and IPA.
+// Nasalization, rounding and palatalization belong to the syllable: w and y after the consonant are ʷ ʲ, nn at the end of a syllable is a nasal vowel (myann mʲã,
+// jonn ʒõ), a single n is n. sh ʃ, j ʒ, ng ŋ, r ɾ, 'd ɗ (words from Hausa), mp m͡p at the beginning.
+// Hidden: vowels. Nine vowels are written with three letters: a is a æ ɛ e ɔ, i is i or ɨ, o is o (u stands in borrowed words). Each letter is read with its most frequent
+// sound: in the transcribed psalm a is [a] in 65 of 72 cases, i is [i] in 63 of 75. No source gives a rule for the others.
+// Tone: high á ˥ and low à ˩ are written and read; the base tone and in present texts the lowered mid tone are not written.
+// Numbers: Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Jibu": by twenties; dari 100 and dubu 1000 from Hausa.
+// 0 is read in English; this is our choice, no source for the language says so.
+name = Jibu
+alias = jib-ng
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-gb
+
+[classes]
+V = a i o u e
+C = b c d f g h j k l m n p r s t v w y z ŋ ɗ
+
+[pre]
+[’ʼ‘`ꞌ] > '
+'d > ɗ
+' > 0
+[ǝ] > ə
+á > a1
+í > i1
+ó > o1
+ú > u1
+é > e1
+ḿ > m1
+ń > n1
+́ > 1
+à > a3
+ì > i3
+ò > o3
+ù > u3
+è > e3
+ǹ > n3
+̀ > 3
+// nn at the end of a syllable: N is the sign of the nasal vowel; before w it is n + nʷ
+nn > N / {V}[13]?_(#|[bcdfghjklmnprstvzɗ])
+1N > N1
+3N > N3
+
+[map]
+1 > ˥
+3 > ˩
+a > a
+e > e
+i > i
+o > o
+u > u
+N > ̃
+b > b
+c > t͡ʃ
+ch > t͡ʃ
+d > d
+ɗ > ɗ
+f > f
+g > ɡ
+h > h
+j > ʒ
+k > k
+l > l
+m > m
+mp > m͡p / #_
+n > n
+ng > ŋ
+ŋ > ŋ
+nnw > nnʷ / _{V}
+p > p
+r > ɾ
+s > s
+sh > ʃ
+t > t
+v > v
+w > w
+y > j
+z > z
+w > ʷ / {C}_{V}
+y > ʲ / {C}_{V}
+// letters of foreign names only
+q > k
+x > ks
+
+[stress]
+none
+
+[clitics]
+// words of one consonant: a capital at the start of a sentence is the word, not the name of the letter
+n
+
+[num]
+%card
+1: zyun;
+2: pyànà;
+3: sàra;
+4: yina;
+5: swana;
+6: sùnjin;
+7: sùmpyànn;
+8: awùyin;
+9: ajunndúbi;
+10: dwib[ agban >>];
+20/20: dìzyun[ agban >>];
+40/20: dì<<[ agban >>];
+100: dari zyun[ agban >>];
+200: dari <<[ agban >>];
+1000: dubu zyun[ agban >>];
+2000: dubu <<[ agban >>];
+1000000: dubu dubu[ agban >>];
+2000000: dubu dubu <<[ agban >>];
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

@@ -1,0 +1,160 @@
+// Gilaki, western (Rasht) sounds, in the spelling of the Gilaki Wikipedia and of the magazine and site Varg: every vowel but ə has a letter.
+// Sources: "Khat o lat" at v6rg.com (M. Musavi and Varg: the letters أ a, ئ e, ؤ o, ۊ u, ي i, ى y, the sign ٚ or ˇ for ə, and the rule that
+// two consonants side by side have an unwritten ə between them as a default); Wikipedia "Gilaki language" (sounds) and the Persian page
+// of the same name (vowel table, words in both dialects). Numbers: numeralbank/channumerals "Gilaki" (A. Esmailpour; CC BY 4.0).
+// ا آ are ɑ, final ه is ə, و is v (u between consonants, as in words left in the Persian spelling). Stress on the last syllable is taken
+// from the number words of the source (jazˈdə, hafˈtɑd); the particle ٚ (genitive) has none.
+name = Gilaki
+alias = gilaki glk-ir gilki
+script = Arab
+thousands = ,
+status = unmeasured
+
+[classes]
+K = ب پ ت ث ج چ ح خ د ذ ڌ ر ز ژ س ش ص ض ط ظ ع غ ف ق ڤ ک گ ل م ن ه و ٿ
+V = a e i o u ɑ ə y œ
+C = b p t s d͡ʒ t͡ʃ h x d z r ʒ ʃ ʔ ɣ f v k ɡ l m n ŋ j
+
+[pre]
+ك > ک
+(ة|ۀ) > ه
+ۋ > Ü
+ˇ > ٚ
+ٰ > أ
+ـ > 0
+‌ > 0
+َ > أ
+ِ > ئ
+ُ > ؤ
+ّ > 0
+ْ > X
+أأ > أ
+
+[map]
+ا > ɑ
+آ > ɑ
+أ > a
+ئ > e
+ؤ > o
+ۊ > u
+ؤؤ > o
+أؤ > a o
+// alef that only carries the vowel letter behind it
+ا > 0 / #_[ۊؤئأيیÜ]
+اي > i / #_
+ای > i / #_
+اى > i / #_
+Ü > y
+ئؤ > œ
+ٚ > ə
+ي > i
+ی > i
+ى > i
+ي > j / #_[اآأئؤۊٚ] | [اآأئؤۊ]_ | #_{K}
+ی > j / #_[اآأئؤۊٚ] | [اآأئؤۊ]_ | #_{K}
+ى > j / #_ | [اآأئؤۊيی]_ | _[اآأئؤۊيیÜه]
+يه > i j ə / _#
+یه > i j ə / _#
+ي > i j / {K}_[اآأئؤۊ]
+ی > i j / {K}_[اآأئؤۊ]
+ب > b
+پ > p
+ت > t
+ٿ > t
+ث > s
+ج > d͡ʒ
+چ > t͡ʃ
+ح > h
+خ > x
+د > d
+ذ > z
+ڌ > d
+ر > r
+ز > z
+ژ > ʒ
+س > s
+ش > ʃ
+ص > s
+ض > z
+ط > t
+ظ > z
+ع > ʔ
+ع > 0 / #_[اأئؤۊيی] | _#
+ع > a / #_{K}
+غ > ɣ
+ق > ɣ
+ف > f
+ڤ > v
+و > v
+و > u / {K}_{K} | {K}_#
+ک > k
+گ > ɡ
+ل > l
+م > m
+ن > n
+ه > h
+ه > ə / {K}_# | [ئيیؤۊ]_#
+ء > 0
+X > X
+
+[post]
+n > ŋ / _[kɡ]
+// ə between consonants: after the first of the word, then wherever a third would follow, and before a last n m r l v
+// and after a stop or affricate, but not between two of the same
+0 >> ə / #{C}_{C} | {V}[ptkbdɡ]_{C}{V} | {V}{C}{C}_{C} | {V}{C}_[nmrlv]#
+pəp > pp
+tət > tt
+kək > kk
+dəd > dd
+X > 0
+
+[stress]
+mono = yes
+final
+
+[clitics]
+ٚ
+أ
+ه
+ؤ
+کي
+گه
+جه
+جي
+
+[num]
+%cardinal
+0: صیفر
+1: یٚک
+2: دؤ
+3: سه
+4: چهار
+5: پنج
+6: شيش
+7: هأفت
+8: هأشت
+9: نؤ
+10: دأ
+11: یازده
+12: دٚوازده
+13: سيزده
+14: چهارده
+15: پانزْده
+16: شأنزْده
+17: هيوده
+18: هيژده
+19: نۊزده
+20: بيست[ ٚ >>]
+30: سي[ ٚ >>]
+40: چئهئل[ ٚ >>]
+50: پنجا[ ٚ >>]
+60: شٚست[ ٚ >>]
+70: هأفتاد[ ٚ >>]
+80: هأشتاد[ ٚ >>]
+90: نٚوٚد[ ٚ >>]
+100: صٚد[ >>]
+200: دٚويست[ >>]
+300: << صٚد[ >>]
+1000: هيزار[ >>]
+2000: << هيزار[ >>]
+1000000: << ميليؤن[ >>]

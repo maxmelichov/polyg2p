@@ -1,0 +1,25 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/hsb.tsv; number words: data/rules/hsb.rules)
+1	7 + 8 = 15	sydom plus wosom je runja pjatnaće	rows plus eq
+1	25%	pjećadwaceći procentow	rows percent
+1	50%	pjećdźesat procentow	rows percent
+1	20 ± 3	dwaceći plus a minus tři	rows pm
+1	25 < 12	pjećadwaceći mjeńše hač dwanaće	rows lt
+1	25 > 5	pjećadwaceći wjetše hač pjeć	rows gt
+1	5 × 3	pjeć króć tři	rows times
+1	15 ÷ 3	pjatnaće přez tři	rows div
+1	#7	čisło sydom	rows hash
+1	3 & 5	tři a pjeć	rows amp
+4	3,5	tři koma pjeć	rows decimal
+4	12,7	dwanaće koma sydom	rows decimal
+5	12-18	dwanaće do wosomnaće	rows range
+5	3-5	tři do pjeć	rows range
+9	5M	pjeć milionow	rows million_abbr
+9	3bn	tři miliardy	rows million_abbr
+9	5 €	pjeć eurow	rows eur
+9	20 €	dwaceći eurow	rows eur
+10	50 př.Chr.n.	pjećdźesat před Chrystowym narodźenjom	rows abbr
+10	100 po Chr.n.	sto po Chrystowym narodźenju	rows abbr
+11	1 °C	jedyn stopjeń Celsiusa	rows degc
+11	5 °C	pjeć stopnjow Celsiusa	rows degc
+11	1°	jedyn stopjeń	rows deg
+11	5°	pjeć stopnjow	rows deg

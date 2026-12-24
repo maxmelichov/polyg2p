@@ -1,0 +1,13 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/no.tsv)
+1	Vekt ≤ 40 kg	Vekt mindre enn eller lik førti kilogram	rows le
+1	Stigningen er 25 ‰.	Stigningen er tjuefem promille.	rows permille
+2	Åpent 01.07.–30.09.	Åpent fra første juli til trettiende september.	rows range_date months
+3	Bussen kom klokka 00:15.	Bussen kom klokka null femten.	rows time_zero
+4	Steinen veier 3,5 kg.	Steinen veier tre komma fem kilogram.	rows decimal
+5	Kampen endte 3–2.	Kampen endte tre to.	rows colon_score
+6	Plass 14C	Plass fjorten C	rows dash
+7	Ordre 20261012-0417	Ordre to null to seks en null en to null fire en sju	digits one by one
+8	Se plan_ny.pdf i dag.	Se plan understrek ny punktum P D F i dag.	rows underscore dot
+9	Tilsett ¾ kopp.	Tilsett trekvart kopp.	rows threequarter
+10	Død i år 44 f.Kr. i Roma.	Død i år førtifire før Kristus i Roma.	rows abbr
+11	Den 1/5 og den 3/5	Den første mai og den tredje mai	rows date_form

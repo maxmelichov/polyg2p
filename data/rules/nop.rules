@@ -1,0 +1,102 @@
+// Numanggang (Boana, Morobe Province, Papua New Guinea), the spelling of the New Testament.
+// Sources: Wikipedia "Numanggang language" (after Hynum 2001: sounds, allophones, table of the spelling); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Numanggang" (D. Hynum).
+// p t k are aspirated before a vowel. kw gw are kʷ ɡʷ, e o a are ɛ ɔ ɑ, w is β before e and i, y j. The older letter ɋ was given up in 2002.
+// Stress is distinctive and not written: none is marked.
+// The numbers above 10 are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Numanggang
+alias = numanggang boana
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n ŋ p q r s t v w x y z
+
+[map]
+a > ɑ
+e > ɛ
+i > i
+o > ɔ
+u > u
+b > b
+d > d
+f > f
+g > ɡ
+gw > ɡʷ
+h > h
+k > k
+k > kʰ / _{V}
+kw > kʷ
+l > l
+m > m
+n > n
+ŋ > ŋ
+p > p
+p > pʰ / _{V}
+s > s
+t > t
+t > tʰ / _{V}
+w > w
+w > β / _[ei]
+y > j
+' > 0
+’ > 0
+ʼ > 0
+- > 0
+// letters that occur only in names and loanwords
+c > k
+j > d͡ʒ
+q > k
+r > ɾ
+v > v
+x > ks
+z > z
+
+[stress]
+none
+
+[num]
+%card
+0: siro
+1: kubugoŋ
+2: lufom
+3: lufomkulitniŋ
+4: lufolufom
+5: kohofukuŋ
+6: kohofukuŋ kubugoŋ
+7: kohofukuŋ lufom
+8: kohofukuŋ lufomkulitniŋ
+9: kohofukuŋ lufolufom
+10: kohoŋ wanaŋ
+11: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

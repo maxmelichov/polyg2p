@@ -1,0 +1,126 @@
+// Kirike (Okrika, Rivers State, Nigeria), Latin orthography.
+// Source, read 2026-12-23: https://en.wikipedia.org/wiki/Kalabari_language, the page of the group: table of the consonants and vowels of Ibani and Kirike with the letters (after Ngulube 2011), and both alphabets: ẹ ọ ị ụ are ɛ ɔ ɪ ʊ,
+// ḅ ḍ the implosives, kp gb kw gw k͡p ɡ͡b kʷ ɡʷ. In Kirike ny is j̃ and nw w̃; ñ is ŋ. gh and sh are no letters of Kirike; read ɣ ʃ in names.
+// Tone is not written in ordinary text and not shown. Nasal vowels are not marked in the alphabets.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Okrika.htm (E. E. Kari), in IPA there: 1 to 30, some tens, 100, 200, 400, 1000, 2000. A system of twenties: what is added stands before finji, what is taken
+// off before fa. 25 26 29 are broken there and built like 27. For 50 70 90 the list has words of another kind; they are built with finji here, like all the others that are not in
+// the list: our guess. The nasal vowels of 2 and 4 (màɪ̃ ineĩ) are written without a sign, as the page names no spelling for them.
+// finji stands once, at the end of the whole number: our reading.
+// No word for zero was found.
+// 0 is read in English; this is our choice, no source for the language says so.
+name = Kirike
+alias = okrika kirikeni okirika
+script = Latn
+numbers = en-gb
+status = unmeasured
+thousands = ,
+
+[classes]
+K = k g
+
+[pre]
+['’ʼ‘`] > 0
+n > ŋ / _{K}
+
+[map]
+a > a
+b > b
+ḅ > ɓ
+d > d
+ḍ > ɗ
+e > e
+ẹ > ɛ
+f > f
+g > ɡ
+gb > ɡ͡b
+gw > ɡʷ
+h > h
+i > i
+ị > ɪ
+j > d͡ʒ
+k > k
+kp > k͡p
+kw > kʷ
+l > l
+m > m
+n > n
+ny > j̃
+o > o
+ọ > ɔ
+p > p
+r > r
+s > s
+t > t
+u > u
+ụ > ʊ
+v > v
+w > w
+y > j
+z > z
+q > k
+x > ks
+ch > t͡ʃ
+sh > ʃ
+ŋ > ŋ
+nw > w̃
+ñ > ŋ
+gh > ɣ
+
+[stress]
+none
+
+[num]
+%spellout
+1: ngei
+2: maị
+3: tẹrẹ
+4: inei
+5: sọnọ
+6: sonio
+7: sọnọmẹ
+8: nine
+9: esenie
+10: oji
+11/10: oji >%e> finji
+15: jiee
+16: inei fa si
+17: tẹrẹ fa si
+18: maị fa si
+19: gbọriye fa si
+20: si
+21/20: si >%e> finji
+25: sọnọ fa soi
+26: inei fa soi
+27: tẹrẹ fa soi
+28: maị fa soi
+29: gbọriye fa soi
+30: soi
+31/30: soi >%in> finji
+40/20: mesi[ >%in> finji]
+60/20: tesi[ >%in> finji]
+80/20: ini sasi[ >%in> finji]
+100/100: sọnọ si[ >%in> finji]
+200/200: oji asi[ >%in> finji]
+400/400: ẹndẹ[ >%in> finji]
+800/400: <%m< ẹndẹ[ >%in> finji]
+%e
+1: gbọriye
+2: =%spellout=
+%m
+2: ma
+3: =%spellout=
+%in
+1: gbọriye
+2: =%spellout=
+11/10: oji >%e>
+15: =%spellout=
+21/20: si >%e>
+25: =%spellout=
+31/30: soi >%in>
+40/20: mesi[ >%in>]
+60/20: tesi[ >%in>]
+80/20: ini sasi[ >%in>]
+100/100: sọnọ si[ >%in>]
+200/200: oji asi[ >%in>]
+400/400: ẹndẹ[ >%in>]
+800/400: <%m< ẹndẹ[ >%in>]

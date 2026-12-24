@@ -1,0 +1,3 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/lkt.tsv; number words: data/rules/lkt.rules)
+2	08/05/2019	Wasútȟuŋ Wí záptaŋ kȟoktá núŋpa sáŋm akénapčiyuŋka	rows date_order date_form months
+2	10/12	Čhaŋwápe-kasná Wí akénuŋpa	rows date_order date_form months

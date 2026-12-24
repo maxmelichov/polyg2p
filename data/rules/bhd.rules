@@ -1,0 +1,109 @@
+// Bhadarwahi (Bhadarwah, Doda; Jammu), in Devanagari.
+// Sources: "Bhadarwahi: A Typological Sketch", Acta Linguistica Asiatica 5 (2015), pages 127 to 135 (vowels, consonants, the clusters ʈl ɖl, words); G. A. Grierson, "Linguistic Survey of India" IX part 4,
+// pages 881 to 883 (ts, tsʰ, z; dhl for bhr); "Numeral Systems of the World's Languages" (E. Chan), "Bhadrawahi" (2021): the numbers.
+// The letters with a dot are the ones of the books: च़ is t͡s, छ़ t͡sʰ (the sketch writes ç çʰ, the two others ts), ज़ z, झ़ zʱ. ट्ल ड्ल ढ्ल are the lateral affricates, ʈl ɖl ɖʱl.
+// ऐ is e (ज़ैस zes, तैसेरो tesero) and the last ए ओ of a word are short (केरो kero), as the sketch writes these words.
+// The letters not named here, the loss of the inherent vowel at the end and between VC and CV, and the way of writing it are those of raj.rules (as in Hindi).
+// The sketch says that stress is not a feature of the words.
+name = Bhadarwahi
+alias = bhaderwahi bhadrawahi
+script = Deva
+status = unmeasured
+include = raj
+thousands = ,
+numbers = hi
+
+[classes]
+// h stays after the inherent vowel, unlike in raj
+HL = ‡
+
+[map]
+श > ʃ
+श > ʃə / _~{S}
+ष > ʃ
+ष > ʃə / _~{S}
+ज़ > z
+ज़ > zə / _~{S}
+झ़ > zʱ
+झ़ > zʱə / _~{S}
+च़ > t͡s
+च़ > t͡sə / _~{S}
+छ़ > t͡sʰ
+छ़ > t͡sʰə / _~{S}
+ऐ > e
+ै > e
+औ > oː
+ौ > oː
+च्च़ > tt͡s
+च्च़ > tt͡sə / _~{S}
+च्छ़ > tt͡sʰ
+च्छ़ > tt͡sʰə / _~{S}
+च़्च़ > tt͡s
+च़्च़ > tt͡sə / _~{S}
+
+[post]
+eː > e / _#
+oː > o / _#
+t͡st͡s > tt͡s
+t͡st͡sʰ > tt͡sʰ
+// the vowel is lost around the sounds of the dotted letters too
+ə > 0 / {V}(z|zʱ|t͡s|t͡sʰ|ʃ)_# | {V}n(z|t͡s|t͡sʰ)_#
+ə << 0 / {V}(z|zʱ|t͡s|t͡sʰ|ʃ)_({K}|z|t͡s|t͡sʰ|ʃ){V}
+ə << 0 / {V}{K}_(z|zʱ|t͡s|t͡sʰ|ʃ){V}
+
+[stress]
+none
+
+[num]
+%main
+// zero is the Hindi word
+0: शून्य
+1: अक्क
+2: दूई
+3: ट्लाई
+4: च़ोर
+5: पंच़
+6: शा
+7: सत्त
+8: अट्ठ
+9: नव
+10: दश
+11: यारे
+12: बारे
+13: तेरे
+14: च़ोवदे
+15: परने
+16: शोड़े
+17: स्तारे
+18: अठारे
+19: उन्नी
+20: बी
+21: इक्कई
+22: बई
+23: ट्लेब्बई
+24: च़ोब्बई
+25: पंच़ई
+26: शब्बई
+27: सत्तई
+28: अट्ठई
+29: उनत्री
+30: ट्ली
+31: =%none=
+40: च़ाली
+41: =%none=
+50: पंज़ा
+51: =%none=
+60: शठ्ठ
+61: =%none=
+70: सत्तर
+71: =%none=
+80: एश्शी
+81: =%none=
+90: नेब्बी
+91: =%none=
+100: शव
+101: =%none=
+200: << शव
+201: =%none=
+1000: हज़ार
+1001: =%none=

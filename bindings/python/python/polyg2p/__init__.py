@@ -21,17 +21,19 @@ from __future__ import annotations
 import os
 import re
 import threading
+import warnings
 from pathlib import Path
 from typing import Callable, Optional
 
-from ._polyg2p import ALL_LANGS, CORE_LANGS, Engine
+from ._polyg2p import ALL_LANGS, CORE_LANGS, HTML_NAMES, Engine
 from .ipa import (
     IpaSymbol, ipa_decode, ipa_encode, ipa_normalize, ipa_parse, ipa_symbols, ipa_to_espeak_vocab, ipa_tokenize, ipa_unknown,
 )
+from .japanese import fetch_japanese
 from .vocab import unknown_symbols, VOCAB
 
 __all__ = [
-    "Phonemizer", "Engine", "unknown_symbols", "VOCAB", "SUPPORTED_LANGS", "default_data_dir",
+    "Phonemizer", "Engine", "unknown_symbols", "VOCAB", "SUPPORTED_LANGS", "default_data_dir", "fetch_japanese",
     "IpaSymbol", "ipa_symbols", "ipa_tokenize", "ipa_normalize", "ipa_to_espeak_vocab", "ipa_unknown", "ipa_parse", "ipa_encode", "ipa_decode",
 ]
 
@@ -55,7 +57,37 @@ _ALIASES = {
 }
 # language codes may carry a region: <en-gb>…</en-gb>, <es-419>…</es-419>
 _INLINE = re.compile(r"<(\w+(?:[-_]\w+)*)>(.*?)</\1>", re.DOTALL)
-_TAG = re.compile(r"</?\w+(?:[-_]\w+)*>")
+_TAG = re.compile(r"</?(\w+(?:[-_]\w+)*)>")
+_HTML = frozenset(HTML_NAMES)
+_HTML_TAG = re.compile(r"<(/?)(%s)(?=[\s/>])([^<>]*)>" % "|".join(sorted(_HTML)), re.IGNORECASE)
+# names of both kinds: tr is Turkish and a row of a table
+_BOTH = _HTML & frozenset(CORE_LANGS)
+
+
+def _is_html(text: str) -> bool:
+    """Are the tags of ``text`` that may be HTML (`<tr>`, `<li>`, `<br>`) HTML? They are, unless each is closed by its name, without an
+    attribute, and no other element of HTML stands in the text. The core has the same rule (``language_tags`` of clean.rs)."""
+    open_name = None
+    for m in _HTML_TAG.finditer(text):
+        close, name, rest = m[1], m[2].lower(), m[3]
+        if rest or name not in _BOTH or bool(close) != (open_name is not None) or close and name != open_name:
+            return True
+        open_name = None if close else name
+    return open_name is not None
+
+
+def _spans(text: str):
+    """The ``<xx>…</xx>`` spans that switch the language. HTML is left to the core."""
+    html = _is_html(text)
+    at = 0
+    while m := _INLINE.search(text, at):
+        name = m[1].lower()
+        # (Kabardian and Tatar are written in Cyrillic: <kbd>Ctrl</kbd> is a key)
+        if name in _HTML and (html or name not in _BOTH or name in ("kbd", "tt") and m[2].isascii()):
+            at = m.start() + 1
+            continue
+        yield m
+        at = m.end()
 
 
 def default_data_dir() -> Optional[Path]:
@@ -102,7 +134,7 @@ class Phonemizer:
     # ------------------------------------------------------------ API
     def phonemize_segment(self, text: str, lang: str) -> str:
         lang = norm_lang(lang)
-        text = _TAG.sub("", text).strip()
+        text = _TAG.sub(lambda m: m[0] if m[1].lower() in _HTML else "", text).strip()
         if not text:
             return ""
         if lang in _UNSUPPORTED:
@@ -110,6 +142,7 @@ class Phonemizer:
         if lang == "ru":
             return self._russian(text)
         if lang in CORE_LANGS:
+            self._name_unread([text], lang)
             return self.engine.phonemize(text, lang)
         raise ValueError(f"unsupported language: {lang} (supported: {', '.join(SUPPORTED_LANGS)})")
 
@@ -121,7 +154,7 @@ class Phonemizer:
         lang = norm_lang(lang)
         pieces: list[tuple[str, str]] = []
         last = 0
-        for m in _INLINE.finditer(text):
+        for m in _spans(text):
             if m.start() > last:
                 pieces.append((lang, text[last:m.start()]))
             pieces.append((norm_lang(m.group(1)), m.group(2)))
@@ -143,8 +176,19 @@ class Phonemizer:
         directory. Empty when that file is missing. No other language has a readings model."""
         return self.engine.readings(text, lang)
 
+    def unread(self, text: str, lang: str) -> str:
+        """Chinese characters of ``text`` that Hakka (``hak``) or Eastern Min (``cdo``) has no reading for; ``phonemize`` leaves them out."""
+        return self.engine.unread(text, norm_lang(lang))
+
+    def _name_unread(self, texts: list[str], lang: str) -> None:
+        if lang in ("hak", "cdo"):
+            left = "".join(dict.fromkeys("".join(self.engine.unread(t, lang) for t in texts)))
+            if left:
+                warnings.warn(f"characters without a reading in {lang}, left out: {left}", stacklevel=3)
+
     def phonemize_batch(self, texts: list[str], lang: str = "en") -> list[str]:
         lang = norm_lang(lang)
-        if lang in CORE_LANGS and not any(_INLINE.search(t) for t in texts):
+        if lang in CORE_LANGS and not any(next(_spans(t), None) for t in texts):
+            self._name_unread(texts, lang)
             return self.engine.phonemize_batch(texts, lang)
         return [self.phonemize(t, lang) for t in texts]

@@ -1,0 +1,24 @@
+# type, input, expected words, source
+1	3 · 4	tri puta četiri	bs.wikipedia.org, Množenje
+1	7 > 5	sedam veće od pet	CLDR annotations/bs.xml
+1	−12 °C	minus dvanaest stepeni Celzijusa	CLDR main/bs.xml units
+2	23. 9. 2026.	dvadeset trećeg septembra dvije hiljade dvadeset šeste	CLDR main/bs.xml dates
+2	sastanak 9. 10.	sastanak devetog oktobra	CLDR main/bs.xml dates
+3	u 7:30	u sedam i trideset	CLDR annotations/bs.xml
+3	u 3:00	u tri sata	CLDR annotations/bs.xml
+4	verzija 2.4.1	verzija dva tačka četiri tačka jedan	CLDR annotations/bs.xml
+4	25.000	dvadeset pet hiljada	CLDR main/bs.xml numbers
+5	3 : 2	tri dva	-
+5	strane od 12 do 18	strane od dvanaest do osamnaest	-
+6	B12	be dvanaest	letters by their names
+6	A4	a četiri	letters by their names
+7	0700	nula sedamsto	CLDR rbnf/bs.xml
+7	123 000	sto dvadeset tri hiljade	CLDR rbnf/bs.xml
+8	ana@posta.ba	ana et posta tačka be a	CLDR annotations/bs.xml
+8	/slike/ana	kosa crta slike kosa crta ana	CLDR annotations/bs.xml
+9	3 mlrd.	tri milijarde	CLDR main/bs.xml numbers
+9	5 mil.	pet miliona	CLDR main/bs.xml numbers
+10	50. p. n. e.	pedesete prije nove ere	CLDR main/bs.xml dates
+10	sri, 5. maja	srijeda, petog maja	CLDR main/bs.xml dates
+11	2 min	dvije minute	CLDR main/bs.xml units
+11	2 °C	dva stepena Celzijusa	CLDR main/bs.xml units

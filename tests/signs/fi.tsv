@@ -1,0 +1,26 @@
+# type, input, expected words, source
+1	5 ± 2	viisi plus miinus kaksi	CLDR annotations/fi.xml
+1	9 > 4	yhdeksän on suurempi kuin neljä	CLDR annotations/fi.xml
+1	35 %	kolmekymmentäviisi prosenttia	ordinary usage
+1	6 ‰	kuusi promillea	ordinary usage
+2	24.12.2014	kahdeskymmenesneljäs joulukuuta kaksituhattaneljätoista	CLDR main/fi.xml dates
+2	1.7.2026	ensimmäinen heinäkuuta kaksituhattakaksikymmentäkuusi	CLDR main/fi.xml dates
+3	klo 8.40	kello kahdeksan neljäkymmentä	ordinary usage
+3	klo 21.10	kello kaksikymmentäyksi kymmenen	ordinary usage
+3	48 min 12 s	neljäkymmentäkahdeksan minuuttia kaksitoista sekuntia	CLDR main/fi.xml units
+4	versio 2.4.1	versio kaksi piste neljä piste yksi	CLDR annotations/fi.xml
+4	12,6	kaksitoista pilkku kuusi	ordinary usage
+5	1:4	yhden suhde neljään	ordinary usage
+5	mittakaava 1:50 000	mittakaava yhden suhde viiteenkymmeneentuhanteen	ordinary usage
+6	B12	bee kaksitoista	CLDR rbnf/fi.xml; letters by their names
+6	KV-4471	koo vee neljätuhattaneljäsataaseitsemänkymmentäyksi	CLDR rbnf/fi.xml; letters by their names
+7	040 12	nolla neljä nolla yksi kaksi	CLDR rbnf/fi.xml; digits one by one, as the program does today
+7	09 410	nolla yhdeksän neljä yksi nolla	CLDR rbnf/fi.xml; digits one by one, as the program does today
+8	liisa.salo@posti.fi	liisa piste salo ät posti piste fi	ordinary usage
+8	/koti/kuva	kauttaviiva koti kauttaviiva kuva	CLDR annotations/fi.xml
+9	3 mrd.	kolme miljardia	CLDR main/fi.xml numbers
+9	1 milj.	yksi miljoona	CLDR main/fi.xml numbers
+10	50 eKr.	viisikymmentä ennen Kristuksen syntymää	CLDR main/fi.xml dates
+10	esim. 3	esimerkiksi kolme	ordinary usage
+11	1 %	yksi prosentti	ordinary usage
+11	3 m²	kolme neliömetriä	CLDR main/fi.xml units

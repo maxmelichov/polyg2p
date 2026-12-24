@@ -1,0 +1,154 @@
+// Chimborazo Highland Kichwa (Ecuador) in the unified spelling (Kichwa unificado), with the sounds of Chimborazo: ll is [ʒ], k is [x]
+// before a voiceless consonant, [ɣ] before a voiced one and [ɡ] after n, n is [ŋ] before k. No q, no e and o.
+// Sources: Wikipedia "Chimborazo Highland Quichua" (consonants, n, k), "Kichwa language" and es.wikipedia "Kichwa" (alphabet; one
+// sentence in the spelling of each dialect with its sounds: shamunka [ʃaˈmuŋɡa], punllalla [punˈʒaʒa]).
+// The unified spelling leaves out the aspirates of the central highlands (kari is [kʰaɾi]): written ph th kh are read as such, and a few common roots get
+// them from [pre]: L. Montaluisa, La estandarización ortográfica del quichua ecuatoriano (2019, dspace.ups.edu.ec, in Spanish), which also says that few roots have
+// them, nearly always at the start, and that p and k are voiced after a nasal everywhere, t only in some words and places (inti, yanta keep it
+// in Chimborazo). Not shown: ishkay said [ˈiʃki].
+// Numbers and stress on the penult: Numeralbank copy of Chan's "Numeral Systems of the World's Languages", "Quichua" (S. Floyd,
+// Highland Ecuador; Anonymous, Salasaca), in the unified spelling. A million and more: digit by digit. Zero is Spanish.
+name = Chimborazo Kichwa
+alias = qug-ec
+script = Latn
+status = unmeasured
+decimal = koma
+minus = minus
+
+[classes]
+V = a e i o u
+U = p t t͡s t͡ʃ s ʃ ɸ x h
+D = b d ɡ m n ɲ l ʒ z ɾ ʐ w j
+
+[pre]
+// roots with an aspirate, which the unified spelling leaves out
+panka > phanka / #_
+piña > phiña / #_
+puyu > phuyu / #_
+paki > phaki / #_
+puku > phuku / #_
+kari > khari / #_
+kaku > khaku / #_
+kiwa > khiwa / #_
+kuya > khuya / #_
+katu > khatu / #_
+kipa > khipa / #_
+kupa > khupa / #_
+tanka > thanka / #_
+tuka > thuka / #_
+uchupa > uchupha / #_
+// d after n: in most words of Chimborazo t stays
+tanta > tanda / #_
+
+[map]
+a > a
+á > ˈa
+b > b
+c > k
+c > s / _[ei]
+ch > t͡ʃ
+d > d
+e > e
+é > ˈe
+f > ɸ
+g > ɡ
+h > h
+i > i
+í > ˈi
+j > x
+k > k
+kh > kʰ
+l > l
+ll > ʒ
+m > m
+n > n
+ñ > ɲ
+o > o
+ó > ˈo
+p > p
+ph > pʰ
+q > k
+qu > k / _[eiéí]
+r > ɾ
+rr > ʐ
+s > s
+sh > ʃ
+t > t
+th > tʰ
+ts > t͡s
+u > u
+ú > ˈu
+ü > u
+v > b
+w > w
+x > ks
+y > j
+z > z
+zh > ʒ
+
+[post]
+k > ɡ / n_{V}
+p > b / [mn]_{V}
+k > x / _{U}
+k > ɣ / _{D}
+n > ŋ / _[kɡxɣ]
+n > m / _[pbm]
+
+[stress]
+penult
+initial
+
+[num]
+%card
+0: siru
+1: shuk
+2: ishkay
+3: kimsa
+4: chusku
+5: pichka
+6: sukta
+7: kanchis
+8: pusak
+9: iskun
+10: chunka[ >>]
+20: << chunka[ >>]
+100: patsak[ >>]
+200: << patsak[ >>]
+1000: waranka[ >>]
+2000: << waranka[ >>]
+1000000: =%none=
+
+[symbols]
+% = porsinto
++ = mas
+$ = dólar
+€ = euro
+° = grado
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = e
+f = ˈefe
+g = xe
+h = ˈat͡ʃe
+i = i
+j = ˈxota
+k = ka
+l = ˈele
+m = ˈeme
+n = ˈene
+o = o
+p = pe
+q = ku
+r = ˈere
+s = ˈese
+t = te
+u = u
+v = ˈuβe
+w = ˈdoβleβe
+x = ˈekis
+y = je
+z = ˈseta

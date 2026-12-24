@@ -1,0 +1,394 @@
+// Yemsa (Yem, Janjero; Ethiopia) in the Latin orthography.
+// Source: https://ru.wikipedia.org/wiki/Йемса, read 2026-12-23: the Latin alphabet with a sound for every letter, after The Oxford Handbook of Ethiopian
+// Languages (2023); long vowels are doubled; tone marks (á high, à low, ǎ rising, none for the middle tone).
+// chʼ kʼ pʼ rʼ sʼ tʼ are ejectives (rʼ is what the source gives), ʼy is ʔʲ, the apostrophe alone ʔ. ng is ŋ. A doubled consonant is long.
+// An unmarked vowel gets no tone sign: ordinary text may leave the marks out. No stress is marked.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Yemsa.htm (1 to 2000 in IPA, with tones that are not taken over); its short vowels
+// ɪ ʊ ɛ are written i u e, p t k with a breath p t k. No word for zero was found. Hundreds and thousands with a rest are said one after the other,
+// which no source shows.
+// The Ethiopic script (the published Bible texts are in it): the table of the same page has the orders u i a e o. The sixth order is i or no vowel, as the number words of the list are
+// spelled in a published text: እዝግን izgin 9, አሲር አስር asir 10, ትያ tiya 100, ሄፕ hep 2, ኬዝ kɛɛz 3, ኡች uuch 5; where it is no vowel, at the end of a word and between VC and CV, but not
+// behind ʔ and before j, is our own rule. The first order is not settled: e is given here, but the number words show the fifth order for a short ɛ (አሲሬ asirɛ), so a or a reduced vowel is as likely; a in አ and ሀ (አቼች acheech 4). ጘ, not in the table, is ŋ and ኘ ɲ, the common values.
+// This script shows neither long sounds nor tone.
+// 0 is read in Amharic; this is our choice, no source for the language says so.
+name = Yemsa
+alias = yem janjero yemma
+script = Latn
+numbers = am
+status = unmeasured
+thousands = ,
+apostrophe = ʼ
+
+[classes]
+K = h l m r s ʃ kʼ b t t͡ʃ n ɲ ʔ k w z j d d͡ʒ ɡ ŋ t͡ʃʼ pʼ sʼ f p tʼ
+KG = h l m r s ʃ kʼ b t t͡ʃ n ɲ k w z j d d͡ʒ ɡ ŋ t͡ʃʼ pʼ sʼ f p tʼ
+KJ = h l m r s ʃ kʼ b t t͡ʃ n ɲ ʔ k w z d d͡ʒ ɡ ŋ t͡ʃʼ pʼ sʼ f p tʼ
+V = a e i o u I
+
+[text]
+። > .
+፤ > ;
+፥ > ,
+፣ > ,
+፦ > :
+
+[pre]
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+ǎ > a5
+ě > e5
+ǐ > i5
+ǒ > o5
+ǔ > u5
+́ > 1
+̀ > 3
+̌ > 5
+// the mark on the first or second letter of a long vowel goes behind it
+a1a > aa1
+e1e > ee1
+i1i > ii1
+o1o > oo1
+u1u > uu1
+a3a > aa3
+e3e > ee3
+i3i > ii3
+o3o > oo3
+u3u > uu3
+a5a > aa5
+e5e > ee5
+i5i > ii5
+o5o > oo5
+u5u > uu5
+
+[map]
+1 > ˥
+3 > ˩
+5 > ˩˥
+a > a
+aa > aː
+b > b
+bb > bː
+ch > t͡ʃ
+cch > t͡ʃː
+chch > t͡ʃː
+chʼ > t͡ʃʼ
+cchʼ > t͡ʃʼː
+chʼchʼ > t͡ʃʼː
+d > d
+dd > dː
+e > e
+ee > eː
+f > f
+ff > fː
+g > ɡ
+gg > ɡː
+h > h
+i > i
+ii > iː
+j > d͡ʒ
+jj > d͡ʒː
+k > k
+kk > kː
+kʼ > kʼ
+kkʼ > kʼː
+kʼkʼ > kʼː
+l > l
+ll > lː
+m > m
+mm > mː
+n > n
+nn > nː
+ng > ŋ
+ny > ɲ
+nny > ɲː
+o > o
+oo > oː
+p > p
+pp > pː
+pʼ > pʼ
+ppʼ > pʼː
+r > r
+rr > rː
+rʼ > rʼ
+s > s
+ss > sː
+sʼ > sʼ
+ssʼ > sʼː
+sh > ʃ
+ssh > ʃː
+shsh > ʃː
+t > t
+tt > tː
+tʼ > tʼ
+ttʼ > tʼː
+tʼtʼ > tʼː
+u > u
+uu > uː
+w > w
+ww > wː
+y > j
+yy > jː
+ʼy > ʔʲ
+z > z
+zz > zː
+ʼ > ʔ
+
+// the Ethiopic script; I is the sixth order
+ሀ > ha
+ሁ > hu
+ሂ > hi
+ሃ > ha
+ሄ > he
+ህ > hI
+ሆ > ho
+ለ > le
+ሉ > lu
+ሊ > li
+ላ > la
+ሌ > le
+ል > lI
+ሎ > lo
+ሐ > ha
+ሑ > hu
+ሒ > hi
+ሓ > ha
+ሔ > he
+ሕ > hI
+ሖ > ho
+መ > me
+ሙ > mu
+ሚ > mi
+ማ > ma
+ሜ > me
+ም > mI
+ሞ > mo
+ሠ > se
+ሡ > su
+ሢ > si
+ሣ > sa
+ሤ > se
+ሥ > sI
+ሦ > so
+ረ > re
+ሩ > ru
+ሪ > ri
+ራ > ra
+ሬ > re
+ር > rI
+ሮ > ro
+ሰ > se
+ሱ > su
+ሲ > si
+ሳ > sa
+ሴ > se
+ስ > sI
+ሶ > so
+ሸ > ʃe
+ሹ > ʃu
+ሺ > ʃi
+ሻ > ʃa
+ሼ > ʃe
+ሽ > ʃI
+ሾ > ʃo
+ቀ > kʼe
+ቁ > kʼu
+ቂ > kʼi
+ቃ > kʼa
+ቄ > kʼe
+ቅ > kʼI
+ቆ > kʼo
+በ > be
+ቡ > bu
+ቢ > bi
+ባ > ba
+ቤ > be
+ብ > bI
+ቦ > bo
+ተ > te
+ቱ > tu
+ቲ > ti
+ታ > ta
+ቴ > te
+ት > tI
+ቶ > to
+ቸ > t͡ʃe
+ቹ > t͡ʃu
+ቺ > t͡ʃi
+ቻ > t͡ʃa
+ቼ > t͡ʃe
+ች > t͡ʃI
+ቾ > t͡ʃo
+ነ > ne
+ኑ > nu
+ኒ > ni
+ና > na
+ኔ > ne
+ን > nI
+ኖ > no
+ኘ > ɲe
+ኙ > ɲu
+ኚ > ɲi
+ኛ > ɲa
+ኜ > ɲe
+ኝ > ɲI
+ኞ > ɲo
+አ > ʔa
+ኡ > ʔu
+ኢ > ʔi
+ኣ > ʔa
+ኤ > ʔe
+እ > ʔI
+ኦ > ʔo
+ከ > ke
+ኩ > ku
+ኪ > ki
+ካ > ka
+ኬ > ke
+ክ > kI
+ኮ > ko
+ወ > we
+ዉ > wu
+ዊ > wi
+ዋ > wa
+ዌ > we
+ው > wI
+ዎ > wo
+ዐ > ʔa
+ዑ > ʔu
+ዒ > ʔi
+ዓ > ʔa
+ዔ > ʔe
+ዕ > ʔI
+ዖ > ʔo
+ዘ > ze
+ዙ > zu
+ዚ > zi
+ዛ > za
+ዜ > ze
+ዝ > zI
+ዞ > zo
+የ > je
+ዩ > ju
+ዪ > ji
+ያ > ja
+ዬ > je
+ይ > jI
+ዮ > jo
+ደ > de
+ዱ > du
+ዲ > di
+ዳ > da
+ዴ > de
+ድ > dI
+ዶ > do
+ጀ > d͡ʒe
+ጁ > d͡ʒu
+ጂ > d͡ʒi
+ጃ > d͡ʒa
+ጄ > d͡ʒe
+ጅ > d͡ʒI
+ጆ > d͡ʒo
+ገ > ɡe
+ጉ > ɡu
+ጊ > ɡi
+ጋ > ɡa
+ጌ > ɡe
+ግ > ɡI
+ጎ > ɡo
+ጘ > ŋe
+ጙ > ŋu
+ጚ > ŋi
+ጛ > ŋa
+ጜ > ŋe
+ጝ > ŋI
+ጞ > ŋo
+ጠ > tʼe
+ጡ > tʼu
+ጢ > tʼi
+ጣ > tʼa
+ጤ > tʼe
+ጥ > tʼI
+ጦ > tʼo
+ጨ > t͡ʃʼe
+ጩ > t͡ʃʼu
+ጪ > t͡ʃʼi
+ጫ > t͡ʃʼa
+ጬ > t͡ʃʼe
+ጭ > t͡ʃʼI
+ጮ > t͡ʃʼo
+ጰ > pʼe
+ጱ > pʼu
+ጲ > pʼi
+ጳ > pʼa
+ጴ > pʼe
+ጵ > pʼI
+ጶ > pʼo
+ጸ > sʼe
+ጹ > sʼu
+ጺ > sʼi
+ጻ > sʼa
+ጼ > sʼe
+ጽ > sʼI
+ጾ > sʼo
+ፀ > sʼe
+ፁ > sʼu
+ፂ > sʼi
+ፃ > sʼa
+ፄ > sʼe
+ፅ > sʼI
+ፆ > sʼo
+ፈ > fe
+ፉ > fu
+ፊ > fi
+ፋ > fa
+ፌ > fe
+ፍ > fI
+ፎ > fo
+ፐ > pe
+ፑ > pu
+ፒ > pi
+ፓ > pa
+ፔ > pe
+ፕ > pI
+ፖ > po
+
+[post]
+// the sixth order: i, or nothing at the end of a word and between VC and CV
+I > 0 / {V}{K}_#
+I > 0 / {V}{KG}_{KJ}{V}
+I > i
+
+[stress]
+none
+
+[num]
+%main
+1: isoon
+2: hep
+3: keez
+4: acheech
+5: uuch
+6: isiiun
+7: naafun
+8: nangriin
+9: izgin
+10: asir
+11: asire >%u>
+20: << asir
+21: << asire >%u>
+100: isa tiya[ >>]
+200: << tiya[ >>]
+1000: isa kuma[ >>]
+2000: << kuma[ >>]
+%u
+1: isse
+2: hepp
+3: =%main=

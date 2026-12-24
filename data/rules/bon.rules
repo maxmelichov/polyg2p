@@ -1,0 +1,85 @@
+// Bine (Western Province, Papua New Guinea), the spelling of the New Testament.
+// Sources: "Bine phonemes" (Workpapers in Papua New Guinea Languages 22, 1977; Rosetta Project, archive.org: table of phonemes, sounds and letters); Wikipedia "Bine language".
+// c is the glottal stop, j dʒ, ä æ, ng ŋ (the older of the two spellings in the table), r a flap; double vowels are long.
+// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Bine
+alias = bine
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a ä e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > a
+ä > æ
+e > e
+i > i
+o > o
+u > u
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+ää > æː
+b > b
+c > ʔ
+d > d
+g > ɡ
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+ŋ > ŋ
+p > p
+r > ɾ
+s > s
+t > t
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+f > f
+h > h
+q > k
+v > v
+x > ks
+z > z
+
+[stress]
+none
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

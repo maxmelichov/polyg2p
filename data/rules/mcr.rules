@@ -1,0 +1,90 @@
+// Menya (Menyamya, Morobe Province, Papua New Guinea), the spelling of C. Whitehead and of the New Testament.
+// Sources: C. Whitehead, "A reference grammar of Menya, an Angan language of Papua New Guinea" (thesis, University of Manitoba, 2004: 1.4 "Phonology and orthography", table of sounds and letters, and Appendix A);
+// C. Whitehead, "Tense, aspect, mood and modality: verbal morphology in Menya" (Pacific Linguistics A-73, 1991, Appendix A).
+// ä is ə, a ɑ, s t͡ʃ, q a uvular stop and between vowels ʁ, t between vowels ɾ. b d j g begin with a nasal, which is written inside a word only (mb nd nj ŋg); ŋq is ɴɢ.
+// Consonant clusters are said with a short vowel whose quality changes and which is not written: it is not added. The stress is not described: none is marked.
+// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Menya
+alias = menya menye menyama
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+apostrophe = ʼ
+
+[classes]
+V = a ä e i o u
+C = b c d f g h j k l m n p q r s t v w x y z ŋ
+
+[map]
+a > ɑ
+ä > ə
+e > e
+i > i
+o > o
+u > u
+b > mb
+mb > mb
+d > nd
+nd > nd
+j > nd͡ʑ
+nj > nd͡ʑ
+g > ŋɡ
+ŋg > ŋɡ
+ŋq > ɴɢ
+h > h
+k > k
+m > m
+n > n
+ny > ɲ
+ŋ > ŋ
+p > p
+q > q
+q > ʁ / {V}_{V}
+s > t͡ʃ
+t > t
+t > ɾ / {V}_{V}
+w > w
+y > j
+ʼ > 0
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+l > l
+r > ɾ
+v > v
+x > ks
+z > z
+
+[stress]
+none
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

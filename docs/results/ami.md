@@ -3,7 +3,7 @@
 Rules in `data/rules/ami.rules`, Central dialect, the official spelling of 2005. `'` is ʡ, `^` ʔ, `h` ʜ, `l` ɺ, `d` ð, `f` v between vowels and f at the
 edges of a word. Stress on the last syllable.
 
-Sources: Wikipedia "Amis language"; Omniglot, numbers in Amis; `so'ot`, `patek`, `mang` from the Amis Wikipedia.
+Sources: the official spelling system of 2005 (原住民族語言書寫系統); https://zh.wikipedia.org/wiki/阿美語音系; Wikipedia "Amis language"; `so'ot`, `patek`, `mang` from the Amis Wikipedia.
 
 ## Scores
 

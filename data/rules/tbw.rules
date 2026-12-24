@@ -1,0 +1,137 @@
+// Aborlan Tagbanwa (Palawan, Philippines), Latin spelling.
+// Sources: Wikipedia "Aborlan Tagbanwa language" (sounds; pronouns in the spelling); J. Hussey, "Noun phrase markers in Aborlan Tagbanwa" (Pacific Linguistics A-8, 1966;
+// sentences in the spelling); Wikipedia "Filipino orthography" (ng, hyphen); E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy, Peter Green, SIL).
+// Four vowels: a, i, u, and e for ɨ (aken, aten; the language has no e of its own). The spelling does not show the glottal stop at the end of a word; it is
+// added before a first vowel. No rule for the stress was found: none is written unless the text has an acute accent. The Tagbanwa script leaves the last consonant of a
+// syllable out and is not read.
+// 0 is read in Tagalog; this is our choice, no source for the language says so.
+name = Aborlan Tagbanwa
+alias = tagbanwa tbw-ph
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+thousands = ,
+numbers = tl
+
+[classes]
+V = a e i o u á é í ó ú
+C = b c d f g h j k l m n ñ p q r s t v w x y z
+VP = a i o u ɨ
+
+[pre]
+// the saltillo letter and the phonetic sign for the glottal stop
+[ꞌʔ] > ʼ
+
+[map]
+a > a
+e > ɨ
+i > i
+o > o
+u > u
+á > ˈa
+é > ˈɨ
+í > ˈi
+ó > ˈo
+ú > ˈu
+b > b
+c > k
+c > s / _[eiéí]
+ch > t͡ʃ
+d > d
+dy > d͡ʒ
+f > p
+g > ɡ
+gu > ɡ / {C}_[eiéí] | #_[eiéí]
+h > h
+j > d͡ʒ
+k > k
+l > l
+ll > l j / {V}_{V}
+m > m
+n > n
+n > ŋ / _k
+ñ > ɲ
+ng > ŋ
+ngg > ŋ ɡ
+p > p
+q > k
+qu > k / _[eiéí]
+r > ɾ
+rr > ɾ
+s > s
+sh > s
+t > t
+ts > t͡ʃ
+v > b
+w > w
+x > k s
+y > j
+z > s
+- > 0
+- > ʔ / {C}_{V}
+ʼ > ʔ
+
+[post]
+0 > ʔ / #_{VP}
+
+[stress]
+none
+
+[words]
+mga maŋa
+
+[num]
+// the link may (or baw) between the ten and the unit; 300 on follow 200 and 2000.
+1: esa
+2: dua
+3: tulu
+4: epat
+5: lima
+6: enem
+7: pitu
+8: walu
+9: siam
+10: sang puluʼ[ may >>]
+20: <%l< puluʼ[ may >>]
+100: sang gatus[ may >>]
+200: <%l< gatus[ may >>]
+1000: sang ribu[ may >>]
+2000: <%l< ribu[ may >>]
+%l
+2: duang
+3: tulung
+4: epat nga
+5: limang
+6: enem nga
+7: pitung
+8: walung
+9: siam nga
+10: =%main=
+
+[letters]
+a = ej
+b = bi
+c = si
+d = di
+e = i
+f = ef
+g = d͡ʒi
+h = ejt͡ʃ
+i = aj
+j = d͡ʒej
+k = kej
+l = el
+m = em
+n = en
+o = ow
+p = pi
+q = kju
+r = ar
+s = es
+t = ti
+u = ju
+v = vi
+w = dabolju
+x = eks
+y = waj
+z = zi

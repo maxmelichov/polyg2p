@@ -1,0 +1,13 @@
+# type	input	expected text	source
+1	5 ± 2	پانچ جمع منفی دو	CLDR annotation
+1	≤ 30	تیس سے کم یا مساوی	CLDR annotation
+1	> 10	دس سے بڑا	CLDR annotation
+2	31/12	اکتیس دسمبر	CLDR dates ur
+3	12:15	بارہ بج کر پندرہ منٹ	urwiki "4 بج کر 50 منٹ پر"
+4	25,000	پچیس ہزار	CLDR numbers ur; number words of the program
+5	3-2 سے جیتا	تین دو سے جیتا	no word: the two numbers
+6	E-30-B	E تیس B	number words of the program; hyphen silent
+7	020 881 4406	صفر دو صفر آٹھ آٹھ ایک چار چار صفر چھ	digit by digit; digit words of the program
+8	name@site.co.uk	name ایٹ site ڈاٹ co ڈاٹ uk	CLDR annotation; urwiki "بی بی سی ڈاٹ کام"
+9	½	آدھا	
+11	5واں	پانچواں	ordinary form of the language

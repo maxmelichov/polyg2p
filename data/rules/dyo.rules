@@ -1,0 +1,131 @@
+// Jola-Fonyi (Diola-Fogny, Kujamaat; Senegal, Gambia), the spelling of the Senegalese decree 2005-981.
+// Sources: Wikipedia "Jola-Fonyi language" (sounds, alphabet, the acute); Sapir's grammar of 1965 as adapted in "Phonetic Joola", University
+// of Virginia (vowel values); XPF corpus, "Jola-Fogny" (harmony, apostrophe); numbers: Chan's "Numeral Systems of the World's Languages".
+// An acute marks the tense (+ATR) vowel and makes all vowels of the word tense: i u e o a = [ɪ ʊ ɛ ɔ a], tense [i u e o ə].
+// The grave of some texts is read as the acute. Doubled vowels are long; an apostrophe parts two short ones.
+// No source says where the stress falls: none is written. Letter names are the French ones, as in wo.rules.
+// Numbers: 15 to 19 have a second form in use (uñen di futok); hundreds and thousands are joined with di like the smaller ones (not attested).
+// 0, 501 to 599, 5,001 to 5,999 and the numbers above 10,000 are read in French; this is our choice, no source for the language says so.
+name = Jola-Fonyi
+alias = jola diola joola diola-fogny
+script = Latn
+numbers = fr
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+P = a e i o u
+A = á é í ó ú
+
+[pre]
+à > á
+è > é
+ì > í
+ò > ó
+ù > ú
+ë > e
+{P} > {A} / {A}{*}*_ | _{*}*{A}
+
+[map]
+a > a
+e > ɛ
+i > ɪ
+o > ɔ
+u > ʊ
+á > ə
+é > e
+í > i
+ó > o
+ú > u
+aa > aː
+ee > ɛː
+ii > ɪː
+oo > ɔː
+uu > ʊː
+áá > əː
+éé > eː
+íí > iː
+óó > oː
+úú > uː
+b > b
+c > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+n > ɲ / _[cj]
+n > ŋ / _[kg]
+ñ > ɲ
+ŋ > ŋ
+p > p
+r > r
+s > s
+t > t
+w > w
+y > j
+mm > mː
+nn > nː
+ññ > ɲː
+ŋŋ > ŋː
+ʼ > 0
+- > 0
+
+[stress]
+none
+
+[num]
+1: yákon
+2: sigaba
+3: sifeegiir
+4: sibaakiir
+5/5: futok[ di >>]
+10: uñen[ di >>]
+15/15: butinken[ di >>]
+20/20: kabanan[ di >>]
+40/20: bukan <<[ di >>]
+100: ceeme[ di >>]
+200: ceeme <<[ di >>]
+501: =%none=
+600/100: ceeme <<[ di >>]
+1000: wili[ di >>]
+2000: siwili <<[ di >>]
+5001: =%none=
+6000/1000: siwili <<[ di >>]
+10001: =%none=
+
+[symbols]
+& = di
++ = di
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = d͡ʒe
+h = aʃ
+i = i
+j = d͡ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

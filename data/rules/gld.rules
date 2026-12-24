@@ -8,7 +8,15 @@ status = indicative
 decimal = запятай
 minus = минус
 
+[text]
+{HL} >> {HC} / {CYR}_
+{HL} << {HC} / _{CYR}
+
 [classes]
+// Latin letters typed inside Cyrillic words; a word all in Latin letters stays Latin
+HL = a e o p c x y k m t ë A E O P C X Y K M T H B Ë ā ō ŋ
+HC = а е о р с х у к м т ё А Е О Р С Х У К М Т Н В Ё а̄ о̄ ӈ
+CYR = а б в г д е ж з и й к л м н о п р с т у ф х ц ч ш щ ъ ы ь э ю я ё ӧ ӱ ҥ і ӥ ӝ ӟ ӵ ӈ ӄ ӓ ҍ ҏ ӊ ӎ ӆ ҋ һ ү ө А Б В Г Д Е Ж З И Й К Л М Н О П Р С Т У Ф Х Ц Ч Ш Щ Ъ Ы Ь Э Ю Я Ё Ӧ Ӱ Ҥ І Ӥ Ӝ Ӟ Ӵ Ӈ Ӄ Һ Ү Ө
 v = а о у ы и э е ё ю я ӣ ӯ
 s = и ӣ е ё ю я ь
 c = б в г д ж з й к л м н ӈ п р с т ф х ц ч ш щ ь
@@ -24,6 +32,7 @@ C = p b t d k ɡ m n ɲ ŋ w f s z ʃ ʒ h l r j t͡s t͡ʃ d͡ʒ
 а > a
 а̄ > aː
 ан > ã / _#
+а̄н > ãː / _#
 я > a
 я > j a / #_ | {v}_ | [ъь]_
 я̄ > aː
@@ -32,6 +41,7 @@ C = p b t d k ɡ m n ɲ ŋ w f s z ʃ ʒ h l r j t͡s t͡ʃ d͡ʒ
 о > o
 о̄ > oː
 он > õ / _#
+о̄н > õː / _#
 ё > o
 ё > j o / #_ | {v}_ | [ъь]_
 ёан > o ã / _#
@@ -39,6 +49,7 @@ C = p b t d k ɡ m n ɲ ŋ w f s z ʃ ʒ h l r j t͡s t͡ʃ d͡ʒ
 у > u
 ӯ > uː
 ун > ũ / _#
+ӯн > ũː / _#
 ю > u
 ю > j u / #_ | {v}_ | [ъь]_
 юн > j ũ / {v}_#
@@ -46,6 +57,7 @@ C = p b t d k ɡ m n ɲ ŋ w f s z ʃ ʒ h l r j t͡s t͡ʃ d͡ʒ
 э > ə
 э̄ > əː
 эн > ə̃ / _#
+э̄н > ə̃ː / _#
 е > ə
 е > j ə / #_ | {v}_ | [ъь]_
 ен > ə̃ / _#
@@ -54,6 +66,8 @@ C = p b t d k ɡ m n ɲ ŋ w f s z ʃ ʒ h l r j t͡s t͡ʃ d͡ʒ
 ӣ > iː
 ин > ɪ̃ / {A}({c}|{v})*_#
 ин > ĩ / _#
+ӣн > ĩː / _#
+я̄н > ãː / _#
 ы > i
 б > b
 в > w
@@ -123,3 +137,20 @@ none
 
 [symbols]
 + = плюс
+
+[units]
+// words: no source found for this language, borrowed: the Russian words, as is the practice in the country
+km = километр
+км = километр
+m = метр
+м = метр
+cm = сантиметр
+см = сантиметр
+mm = миллиметр
+мм = миллиметр
+kg = килограмм
+кг = килограмм
+g = грамм
+г = грамм
+l = литр
+л = литр

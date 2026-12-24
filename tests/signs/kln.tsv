@@ -1,0 +1,8 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/kln.tsv; number words: data/rules/kln.rules)
+1	3 & 5	somok ak muut	rows amp
+2	15/03/2026	taman ak muut Kiptaamo elepu aeng' ak tiptem ak lo	rows date_order date_form months
+2	Date: 25/12	Date: tiptem ak muut Kipsuunde nebo aeng’	rows date_order date_form months
+2	18/01	taman ak sisiit Mulgul	rows date_order date_form months
+2	20/07/1998	tiptem Ng’eiyeet elepu ak pokol sokool ak tamanwakik sokool ak sisiit	rows date_order date_form months
+9	5 €	muut Yuroit	rows eur
+9	20 €	tiptem Yuroit	rows eur

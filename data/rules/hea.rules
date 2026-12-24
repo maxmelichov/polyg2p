@@ -1,0 +1,147 @@
+// Hmu, Northern Qiandong Miao (Kaili, Guizhou, China) in the pinyin-based alphabet of 1956, made for the speech of Yanghao. A syllable
+// is a consonant, a vowel with or without n, ng, and a tone letter that is no sound: b ˧, x ˥, d ˧˥, l ˩ breathy, t ˦, s ˩˧
+// breathy, k ˥˧, f ˧˩; no letter is the neutral tone (nothing is written for it here).
+// Sources: https://en.wikipedia.org/wiki/Hmu_language (alphabet with sounds, consonant and vowel tables, tone table); https://zh.wikipedia.org/wiki/苗语黔东方言
+// (the same tables; a syllable without a consonant begins with ʔ, i after a consonant is its palatalization, no change of tone in compounds).
+// Notation: s is the s of the table there (the letter list has ʂ); breath is written on the tone. ni di ti li dli hli before another
+// vowel are one palatalized consonant; in after them is en.
+// Rhymes of Chinese loans that the page does not list (ao iao ee iee un ui) have the value of the listed spelling of the
+// same rhyme (au iau, e as /e/, uen, uei).
+// Numbers: https://github.com/numeralbank/channumerals, "Northern Qiandong Miao" (two word lists), written with the letters above; the
+// lists differ in the 1 of 11, 21 (qa˧, qe˥˧): the first is used. 20 has its own tone (ob jud), 1000 its own word for one (dib hsangb, ti˧ sʰaŋ˧; the other list has ti˨˩ sʰaŋ˦).
+// They end at 2000: 3000 to 999,999 follow the pattern of 2000. No word for a million is at hand: it is read as a thousand thousands. None for 0.
+// 0 is read in Mandarin; this is our choice, no source for the language says so.
+name = Northern Qiandong Miao
+alias = hmong-qiandong
+script = Latn
+thousands = ,
+numbers = zh
+status = unmeasured
+
+[classes]
+V = a e i o u
+W = a e o u
+P = n hn d t l dl hl
+
+[pre]
+b > B / ({V}|n|ng)_~{V}
+x > X / ({V}|n|ng)_~{V}
+d > D / ({V}|n|ng)_~{V}
+l > L / ({V}|n|ng)_~{V}
+t > T / ({V}|n|ng)_~{V}
+s > S / ({V}|n|ng)_~{V}
+k > K / ({V}|n|ng)_~{V}
+f > F / ({V}|n|ng)_~{V}
+
+[map]
+B > ˧
+X > ˥
+D > ˧˥
+L > ˩̤
+T > ˦
+S > ˩˧̤
+K > ˥˧
+F > ˧˩
+a > ɑ
+ai > ɛ
+au > ɑu
+ao > ɑu
+ang > ɑŋ
+an > ɑn
+e > ə
+ee > e
+ei > ei
+en > en
+eu > əu
+eng > əŋ
+i > i
+ia > iɑ
+iai > iɛ
+iang > iɑŋ
+iau > iɑu
+iao > iɑu
+ie > ie
+iee > ie
+ieu > iə
+io > io
+iong > ioŋ
+iu > iu
+in > in
+in > en / {P}_
+ing > iŋ
+o > o
+ong > oŋ
+u > u
+ua > uɑ
+uai > uɛ
+uang > uɑŋ
+ue > uɛ
+uei > uei
+ui > uei
+un > uen
+m > m
+hm > m̥ʰ
+n > n
+hn > n̥ʰ
+ni > nʲ / _{W}
+hni > n̥ʲʰ / _{W}
+ng > ŋ
+b > p
+p > pʰ
+d > t
+t > tʰ
+di > tʲ / _{W}
+ti > tʲʰ / _{W}
+g > k
+k > kʰ
+gh > q
+kh > qʰ
+z > t͡s
+c > t͡sʰ
+j > t͡ɕ
+q > t͡ɕʰ
+w > v
+r > z
+y > ʑ
+v > ɣ
+f > f
+s > s
+x > ɕ
+h > h
+hf > fʰ
+hs > sʰ
+hx > ɕʰ
+hv > xʰ
+dl > ɬ
+hl > ɬʰ
+dli > ɬʲ / _{W}
+hli > ɬʲʰ / _{W}
+l > l
+li > lʲ / _{W}
+
+[post]
+0 > ʔ / #_[ɑɛəeiou]
+
+[stress]
+none
+
+[num]
+%spellout
+1: ib
+2: ob
+3: bib
+4: dlob
+5: zab
+6: diut
+7: xongs
+8: yaf
+9: jex
+10: juf[ >%u>]
+20: ob jud[ >%u>]
+30: << juf[ >%u>]
+100: << bat[ >>]
+1000: dib hsangb[ >>]
+2000: << hsangb[ >>]
+%u
+1: ghab
+2: =%spellout=

@@ -1,0 +1,54 @@
+# ru: how signs, dates, times, versions, ranges and codes are said. key, words, note, source. CLDR = Unicode CLDR (Unicode License v3).
+pm	плюс-минус	number in the nominative after it	CLDR annotations/ru.xml; ru.wikipedia.org, Знак плюс-минус
+ge	больше или равно	больше + genitive, равно + dative: the number after it in the dative (восемнадцати)	CLDR annotations/ru.xml; ru.wikipedia.org, Неравенство (математика)
+le	меньше или равно	as ge	CLDR annotations/ru.xml; ru.wikipedia.org, Неравенство (математика)
+gt	больше	the number after it is genitive (пять больше трёх)	CLDR annotations/ru.xml; ru.wikipedia.org, Неравенство (математика)
+lt	меньше	the number after it is genitive (пять меньше семи)	CLDR annotations/ru.xml; ru.wikipedia.org, Неравенство (математика)
+ne	не равно	the number is dative in careful speech (не равно семи)	CLDR annotations/ru.xml; ru.wikipedia.org, Таблица математических символов
+approx	приблизительно	adverb, no case needed	CLDR annotations/ru.xml; ru.wikipedia.org, Таблица математических символов
+times	умножить на	number after it = accusative (шесть умножить на три)	ru.wikipedia.org, Умножение
+times_dim	на	two metres by one: number and unit after it in the accusative (два метра на один метр); Not found in an opened source	ordinary usage
+div	разделить на	accusative	ru.wikipedia.org, Таблица математических символов
+eq	равно	nominative as in the source (равно восемнадцать); dative also used	CLDR annotations/ru.xml; ru.wikipedia.org, Умножение
+plus	плюс		CLDR annotations/ru.xml
+minus	минус		CLDR annotations/ru.xml; CLDR rbnf/ru.xml
+hash	номер	before a number the sign stands for the word number; alone and on a telephone it is решётка (CLDR: знак решётки)	ru.wikipedia.org, Знак решётки
+percent	процент|процента|процентов|процента	one|few|many|other; other = after a decimal	CLDR main/ru.xml units
+permille	промилле	does not change	CLDR main/ru.xml units
+degc	градус Цельсия|градуса Цельсия|градусов Цельсия|градуса Цельсия	one|few|many|other	CLDR main/ru.xml units
+degf	градус Фаренгейта|градуса Фаренгейта|градусов Фаренгейта|градуса Фаренгейта	one|few|many|other	CLDR main/ru.xml units
+deg	градус|градуса|градусов|градуса	one|few|many|other	CLDR main/ru.xml units
+at	собака	in addresses; the everyday name	ru.wikipedia.org, @
+amp	и	the sign itself is called амперсанд	CLDR annotations/ru.xml; ru.wikipedia.org, Амперсанд
+slash	слеш	paths and web addresses. In house numbers it is дробь (дом восемь дробь один)	ru.wikipedia.org, Косая черта
+underscore	подчёркивание	CLDR name; нижнее подчёркивание is common in speech but not in an opened source	CLDR annotations/ru.xml; ru.wikipedia.org, Подчёркивание
+dot	точка		CLDR annotations/ru.xml
+dash	-	silent in codes and telephone numbers	-
+colon_scale	к	number after it is dative (один к двадцати пяти тысячам)	ru.wikipedia.org, Соотношение
+colon_score	-	scores are two numbers with nothing between (три два); As a ratio: к	-
+ratio_cue	масштаб;масштабе;масштаба;масштабом;соотношение;соотношении;соотношения;пропорция;пропорции;отношение;отношении		ru.wikipedia.org, Масштаб; ru.wikipedia.org, Соотношение
+range	от … до	both numbers genitive (от двенадцати до восемнадцати); do not use до alone after a nominative	ru.wikipedia.org, Календарная дата (от 1 до 9)
+range_cue	страницы;страницах;стр;главы;главах;строки;пункты;номера;места;годы	after них also с … по (с accusative after по)	ordinary usage
+range_date	с … по	first day genitive ordinal, second day neuter accusative ordinal = nominative (с первого июля по тридцатое сентября)	ordinary usage
+sq2	квадратный метр|квадратных метра|квадратных метров|квадратного метра	one|few|many|other	CLDR main/ru.xml units
+cube	кубический метр|кубических метра|кубических метров|кубического метра	one|few|many|other	CLDR main/ru.xml units
+decimal	целая|целых	три целых пять десятых: the program does this right; 1 and 21 take целая. CLDR also has the short form запятая	CLDR rbnf/ru.xml
+thousands	space	U+00A0 or a thin space; 25.000 is met too	CLDR main/ru.xml numbers
+months	января;февраля;марта;апреля;мая;июня;июля;августа;сентября;октября;ноября;декабря	genitive	CLDR main/ru.xml dates
+weekdays	пн=понедельник;вт=вторник;ср=среда;чт=четверг;пт=пятница;сб=суббота;вс=воскресенье		CLDR main/ru.xml dates
+date_order	dmy	dd.MM.y	CLDR main/ru.xml dates
+date_form	{day_ord} {month}[ {year} года]	day = ordinal in the genitive neuter (двадцать третьего), year = ordinal in the genitive (две тысячи двадцать шестого); As the subject of a sentence the day is nominative (двадцать третье); 23.09. and 23/09 are not	CLDR main/ru.xml dates
+date_cue	с;со;до;от;к;по;на	also a weekday before it; all but на, по and к take the genitive	ordinary usage
+time_full	{h} час|{h} часа|{h} часов|{h} часа	one|few|many|other of the hour: восемь часов, ноль часов	CLDR annotations/ru.xml; CLDR main/ru.xml units
+time_form	{h} {m}	short form; Full form from CLDR units: девятнадцать часов тридцать минут. Minutes 01 to 09 keep the zero (девятнадцать ноль пять)	CLDR main/ru.xml units
+time_zero	ноль часов {m} минута|ноль часов {m} минуты|ноль часов {m} минут|ноль часов {m} минуты	one|few|many|other of the minutes	CLDR main/ru.xml units
+time_cue	в;во;с;до;после;около;к;начало в	в before a time: CLDR pattern `{1} в {0}`. в keeps the nominative-like accusative; с, до, около and после need the genitive (до девятнадцати тридцати)	CLDR main/ru.xml dates
+hour_word	час;часа;часов;ч		CLDR main/ru.xml units
+duration_form	{m} минута|минуты|минут|минуты {s} секунда|секунды|секунд|секунды	feminine numbers: одна минута, две секунды; hours: час|часа|часов|часа	CLDR main/ru.xml units
+half	одна вторая	alone: половина	CLDR rbnf/ru.xml
+quarter	одна четвёртая		CLDR rbnf/ru.xml
+threequarter	три четвёртых		CLDR rbnf/ru.xml
+number_abbr	№=номер;№№=номера		ru.wikipedia.org, Знак номера
+abbr	до н. э.=до нашей эры;н. э.=нашей эры;г-н=господин;г-жа=госпожа;стр.=страница;с.=страница;т. е.=то есть;и т. д.=и так далее;и т. п.=и тому подобное;и др.=и другие;проф.=профессор;ул.=улица;pH=пэ аш	с. only before a number (с. 5; с. Ивановка is село); the era from CLDR; the others are the common orthographic ones and pH was not found in an opened source	CLDR main/ru.xml dates
+million_abbr	M=миллион|миллиона|миллионов|миллиона;bn=миллиард|миллиарда|миллиардов|миллиарда;млн=миллион|миллиона|миллионов|миллиона;млрд=миллиард|миллиарда|миллиардов|миллиарда;тыс.=тысяча|тысячи|тысяч|тысячи	one|few|many|other; after a decimal = other; the currency word follows in the genitive plural (миллиона долларов)	CLDR main/ru.xml numbers
+ext_said	unknown	no source; exe and com are said as words by many speakers	-

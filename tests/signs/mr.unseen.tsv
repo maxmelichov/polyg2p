@@ -1,0 +1,15 @@
+# type	input	expected text	source
+1	5 ± 2	पाच अधिक उणे दोन	CLDR annotation धन-ऋण; mrwiki "उणे १५३ अंश"
+1	≤ 30	तीस किंवा त्यापेक्षा कमी	mrwiki "१०० किंवा त्यापेक्षा अधिक"; CLDR annotation
+1	> 10	दहापेक्षा जास्त	mrwiki "१०,००० पेक्षा जास्त"
+2	31/12	एकतीस डिसेंबर	CLDR dates mr
+3	12:15	बारा वाजून पंधरा मिनिटे	mrwiki "१२ वाजून ४५ मिनिटा"
+4	25,000	पंचवीस हजार	CLDR numbers mr; number words of the program
+5	3-2 असा विजय	तीन दोन असा विजय	mrwiki "३-० असा दारुण पराभव"
+6	E-30-B	E तीस B	number words of the program; hyphen silent
+7	020 881 4406	शून्य दोन शून्य आठ आठ एक चार चार शून्य सहा	digit by digit; digit words of the program
+8	name@site.co.uk	name अ‍ॅट site डॉट co डॉट uk	program
+9	¾	पाऊण	program
+10	इ.स.	इसवी सन	CLDR eras, units, currencies mr
+10	क्र.	क्रमांक	CLDR eras, units, currencies mr
+11	5वा	पाचवा	CLDR ordinals mr

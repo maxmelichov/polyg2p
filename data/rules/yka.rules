@@ -1,0 +1,168 @@
+// Yakan (Basilan, Philippines), Latin spelling.
+// Sources: D. Behrens, Yakan-English Dictionary (2002) and S. Brainard and D. Behrens, A Grammar of Yakan (2002), spelling and sounds (archive.org, Rosetta Project, https://archive.org/details/rosettaproject_yka_phon-1 and rosettaproject_yka_ortho-1); E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Yakan".
+// The glottal stop is an apostrophe everywhere but at the start of a word, where it is added. A macron is a long vowel, a doubled consonant is long. d between vowels is ɾ.
+// Stress is always on the syllable before the last.
+// 0 is read in Tagalog; this is our choice, no source for the language says so.
+name = Yakan
+alias = yakan-basilan yka-ph
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+thousands = ,
+numbers = tl
+
+[classes]
+V = a e i o u á é í ó ú à è ì ò ù â ê î ô û ā ē ī ō ū ë
+C = b c d f g h j k l m n ñ p q r s t v w x y z
+VP = a ɛ i o u aː ɛː iː oː uː
+
+[pre]
+ꞌ > ʼ
+ˈ > ʼ
+
+[map]
+a > a
+e > ɛ
+i > i
+o > o
+u > u
+á > ˈa
+à > a ʔ
+â > ˈa ʔ
+é > ˈɛ
+è > ɛ ʔ
+ê > ˈɛ ʔ
+í > ˈi
+ì > i ʔ
+î > ˈi ʔ
+ó > ˈo
+ò > o ʔ
+ô > ˈo ʔ
+ú > ˈu
+ù > u ʔ
+û > ˈu ʔ
+ā > aː
+ē > ɛː
+ī > iː
+ō > oː
+ū > uː
+b > b
+d > d
+g > ɡ
+h > h
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+ngg > ŋ ɡ
+p > p
+r > ɾ
+s > s
+t > t
+w > w
+y > j
+bb > bː
+dd > dː
+gg > ɡː
+kk > kː
+ll > lː
+mm > mː
+nn > nː
+pp > pː
+rr > ɾː
+ss > sː
+tt > tː
+ww > wː
+yy > jː
+ngng > ŋː
+// letters of loans and names, as in Filipino
+c > k
+ch > t͡ʃ
+f > p
+j > d͡ʒ
+ñ > ɲ
+q > k
+v > b
+x > k s
+z > s
+ts > t͡ʃ
+c > s / _[eiéí]
+qu > k / _[eiéí]
+d > ɾ / {V}_{V}
+- > 0
+- > ʔ / {C}_{V}
+ʼ > ʔ
+ʼ > 0 / #_
+
+[post]
+0 > ʔ / #_{VP}
+
+[stress]
+mono = no
+penult
+final
+
+[num]
+1: issaʼ
+2: duwe
+3: tellu
+4: ampat
+5: lime
+6: ennem
+7: pituʼ
+8: waluʼ
+9: siyam
+10: sempūʼ
+11: sempuk>%u>
+20: duwempūʼ
+21/10: duwempuk>%u>
+30: tellumpūʼ
+31/10: tellumpuk>%u>
+40: ampatpūʼ
+41/10: ampatpuk>%u>
+50: limempūʼ
+51/10: limempuk>%u>
+60: ennempūʼ
+61/10: ennempuk>%u>
+70: pitumpūʼ
+71/10: pitumpuk>%u>
+80: walumpūʼ
+81/10: walumpuk>%u>
+90: siyampūʼ
+91/10: siyampuk>%u>
+100: da hatus[ >>]
+200: << hatus[ >>]
+1000: de ngibu[ >>]
+2000: << ngibu[ >>]
+%u
+1: dembuwaʼ
+2: =%main=
+
+[letters]
+a = ej
+b = bi
+c = si
+d = di
+e = i
+f = ef
+g = d͡ʒi
+h = ejt͡ʃ
+i = aj
+j = d͡ʒej
+k = kej
+l = el
+m = em
+n = en
+o = ow
+p = pi
+q = kju
+r = ar
+s = es
+t = ti
+u = ju
+v = vi
+w = dabolju
+x = eks
+y = waj
+z = zi

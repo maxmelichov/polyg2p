@@ -1,0 +1,87 @@
+// Gurr-goni (Maningrida, Arnhem Land, Australia).
+// Sources: Bininj Kunwok Regional Language Centre, "West Arnhem Land Languages: sounds and spelling systems" (bininjkunwok.org.au/pages/orthography): table letter = phoneme;
+// Centre for Australian Languages and Linguistics, "Maningrida languages: sounds, writing and spelling" (callprojects.org.au), chart; Wikipedia "Gurr-goni language" (vowels i ɛ a o u).
+// p t rt tj k are the strong (long) stops, b d rd dj g the weak ones; h is the glottal stop. No source states a rule for the stress.
+// Numbers: no source with number words was found; digits are read in English, the language of the schools.
+name = Gurr-goni
+alias = gurrgoni gungurrgoni
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-au
+
+[pre]
+[’ʼ‘`ʻꞌ] > '
+
+[map]
+a > a
+i > i
+u > u
+e > ɛ
+o > o
+b > b
+p > p
+d > d
+t > t
+rd > ɖ
+rt > ʈ
+dj > ɟ
+tj > c
+g > ɡ
+k > k
+h > ʔ
+nj > ɲ
+m > m
+n > n
+rn > ɳ
+ny > ɲ
+ng > ŋ
+l > l
+rl > ɭ
+rr > r
+r > ɻ
+w > w
+y > j
+' > 0
+- > 0
+// letters of names from English
+c > k
+f > f
+j > d͡ʒ
+q > k
+s > s
+v > v
+x > k s
+z > z
+
+[stress]
+none
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

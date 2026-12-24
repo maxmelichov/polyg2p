@@ -1,0 +1,20 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/br.tsv; number words: data/rules/br.rules)
+1	7 + 8 = 15	seizh ha eizh a zo par da pemzek	rows plus eq
+1	25%	pemp warn ugent dre gant	rows percent
+1	50%	hanter kant dre gant	rows percent
+1	5 × 3	pemp liesaat tri	rows times
+1	−12 °C	nemet daouzek derez Celsius	rows minus degc
+1	3 & 5	tri ha pemp	rows amp
+4	3,5	tri skej pemp	rows decimal
+4	12,7	daouzek skej seizh	rows decimal
+9	3bn	tri miliard	rows million_abbr
+9	5 €	pemp euro	rows eur
+9	8 €	eizh euro	rows eur
+10	50 a-raok J.K.	hanter kant a-raok Jezuz-Krist	rows abbr
+10	100 goude J.K.	kant goude Jezuz-Krist	rows abbr
+11	5 °C	pemp derez Celsius	rows degc
+11	20 °C	ugent derez Celsius	rows degc
+11	5°	pemp derez	rows deg
+11	20°	ugent derez	rows deg
+11	5 m²	pemp metr karrez	rows sq2
+11	20 m²	ugent metr karrez	rows sq2

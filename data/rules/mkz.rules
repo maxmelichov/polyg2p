@@ -1,0 +1,82 @@
+// Makasae (Baucau, Viqueque; East Timor), the Latin alphabet.
+// Source, read 2026-12-23: https://ru.wikipedia.org/wiki/Макасаи_(язык), "Письменность": a sound for every letter: o ɔ, r ɾ, g ɡ, ʼ ʔ; doubled letters are long vowels; in Portuguese words p, v, z, x ʃ, j ʒ, rr r, ll ʎ, ñ ɲ.
+// In the other alphabet of the page e i o u have a second, open value; not shown. c is c.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Makasae.htm (G. Hull), in IPA there, spelled with these letters here with ə for the vowel of the list that has no letter: 1 to 30, the tens, 100, 200, 1000, 2000.
+// What follows a hundred with resi is our guess.
+// No word for zero was found.
+// 0 is read in Portuguese; this is our choice, no source for the language says so.
+// The count follows the word for thousand, so 10,001 would sound like 11,000: above 10,000 only round thousands have words here, the others are read in Portuguese.
+name = Makasae
+alias = makasai makassai macassai
+script = Latn
+numbers = pt-pt
+status = unmeasured
+apostrophe = ʼ
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[pre]
+['’‘`ʼꞌ] > ʼ
+
+[map]
+a > a
+e > e
+i > i
+o > ɔ
+u > u
+b > b
+m > m
+w > w
+f > f
+t > t
+s > s
+l > l
+n > n
+r > ɾ
+d > d
+k > k
+g > ɡ
+ʼ > ʔ
+h > h
+p > p
+v > v
+z > z
+x > ʃ
+j > ʒ
+rr > r
+ll > ʎ
+ñ > ɲ
+c > c
+nh > ɲ
+lh > ʎ
+y > j
+ə > ə
+aa > aː
+ee > eː
+ii > iː
+oo > ɔː
+uu > uː
+
+[stress]
+none
+
+[num]
+%spellout
+1: u
+2: loləʼe
+3: lolitu
+4: loloha
+5: lima
+6: daho
+7: fitu
+8: afo
+9: siwa
+10: ruruu[ resi >>]
+20: ruru<<[ resi >>]
+100: rasa <<[ resi >>]
+1000: rihunu <<[ resi >>]
+10001: =%none=
+11000/1000: rihunu <<

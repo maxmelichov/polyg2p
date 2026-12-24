@@ -2,13 +2,16 @@
 // their place is taken by a high tone.
 // Sources: en.wikipedia.org Sylheti_language (read 2026-12-22): sounds, the lost aspirates and their high tone. It
 // also reports a newer analysis with three tones (low after an old initial aspirate), which is not used here. The
-// loss of the inherent vowel is checked only on the dev part of the gold. Number words: omniglot.com (0 to 50, tens,
-// 100 and up); 51 to 99, decimal, minus and most symbols are the Bengali words of Unicode CLDR in Sylheti letters,
-// not from a Sylheti source.
+// loss of the inherent vowel is checked only on the dev part of the gold. Number words: the Sylheti list of
+// UniNum (Ritchie et al. 2019, CC BY 4.0), put into Sylheti letters, compared with Wikivoyage, Sylheti phrasebook, and Wiktionary, number
+// list for Sylheti; decimal, minus and most symbols are the Bengali words of Unicode CLDR in Sylheti letters, not from a Sylheti source.
+// Bengali letters: https://bn.wikipedia.org/wiki/সিলেটি_ভাষা (the table of sounds has each letter in both scripts; today only Bengali letters are used for
+// writing; the pair ꠀꠔ at "gut", ‘ꠀꠔ át "hand"). স is ʃ as in its মানুস manuʃ, the sound s is written ছ.
 // Not written: the inherent vowel ɔ (dropped at the end after one consonant and between VC and CV) and the tone.
 name = Sylheti
-alias = sylheti syl-sylo
+alias = sylheti syl-sylo syl-beng
 script = Sylo
+apostrophe = ʼ
 gold = syl_sylo_broad
 decimal = ꠖꠡꠝꠤꠇ
 thousands = ,
@@ -25,6 +28,82 @@ K = x xʱ ɡ ɡʱ s sʱ z zʱ ʈ ʈʱ ɖ ɖʱ t tʱ d dʱ n ɸ ɸʱ b bʱ m ɾ l
 V = i e a ɔ u ə
 T = i e a ɔ u
 
+[pre]
+// Bengali letters, in which Sylheti is written today, into Syloti Nagri. য় before a vowel sign is only the hiatus, alone it is e; ওয়া is ꠅꠣ
+(‌|‍|ঁ|ঃ) > 0
+ড় > ꠠ
+ড় > ꠠ
+ঢ় > ꠠ
+ঢ় > ꠠ
+য় > য়
+ওয়া > ꠅꠣ
+য়া > ꠀ
+য়ি > ꠁ
+য়ী > ꠁ
+য়ু > ꠃ
+য়ূ > ꠃ
+য়ে > ꠄ
+য়ো > ꠅ
+য় > ꠄ
+ঙ্গ > ꠋꠉ
+(ঙ্|ঙ|ং) > ꠋ
+ৎ > ꠔ꠆
+্ > ꠆
+ক > ꠇ
+খ > ꠈ
+গ > ꠉ
+ঘ > ꠊ
+চ > ꠌ
+ছ > ꠍ
+জ > ꠎ
+ঝ > ꠏ
+ট > ꠐ
+ঠ > ꠑ
+ড > ꠒ
+ঢ > ꠓ
+ত > ꠔ
+থ > ꠕ
+দ > ꠖ
+ধ > ꠗ
+ন > ꠘ
+প > ꠙ
+ফ > ꠚ
+ব > ꠛ
+ভ > ꠜ
+ম > ꠝ
+র > ꠞ
+ল > ꠟ
+হ > ꠢ
+শ > ꠡ
+ণ > ꠘ
+ঞ > ꠘ
+য > ꠎ
+স > ꠡ
+ষ > ꠡ
+অ > ꠅ
+আ > ꠀ
+ই > ꠁ
+ঈ > ꠁ
+উ > ꠃ
+ঊ > ꠃ
+এ > ꠄ
+ও > ꠅ
+ঐ > ꠅꠁ
+ঔ > ꠅꠃ
+ঋ > ꠞꠤ
+া > ꠣ
+ি > ꠤ
+ী > ꠤ
+ু > ꠥ
+ূ > ꠥ
+ে > ꠦ
+ো > ꠧ
+ৈ > ꠂ
+ৌ > ꠧꠃ
+ৃ > ꠆ꠞꠤ
+// a quote mark before a vowel at the beginning is the high tone left by a lost h
+(‘|’|ʼ|') > ʼ
+
 [map]
 ꠀ > a
 ꠁ > i
@@ -33,6 +112,8 @@ T = i e a ɔ u
 ꠅ > ɔ
 ꠅ > u / ꠣ_#
 ꠣ > a
+ʼ > ʔ / #_
+ʼ > 0
 ꠤ > i
 ꠥ > u
 ꠦ > e
@@ -53,6 +134,8 @@ T = i e a ɔ u
 {C} > {P}ə / _~{S}
 
 [post]
+ʔ{T} > {T}˥
+ʔ > 0
 // the inherent vowel
 ə > 0 / {V}{K}_#
 ə >> 0 / {V}{K}_{K}{V}
@@ -82,94 +165,94 @@ initial
 11: ꠄꠉꠣꠞꠧ
 12: ꠛꠣꠞꠧ
 13: ꠔꠦꠞꠧ
-14: ꠌꠂꠖ꠆ꠖ
-15: ꠙꠘꠦꠞꠧ
-16: ꠡꠥꠟꠧ
-17: ꠡꠔꠦꠞꠧ
-18: ꠀꠑꠣꠞꠧ
-19: ꠃꠘꠤꠡ
-20: ꠇꠥꠠꠤ
-21: ꠄꠇꠥꠡ
+14: ꠌꠃꠖ꠆ꠖ
+15: ꠙꠘꠞ
+16: ꠡꠧꠟ꠆ꠟ
+17: ꠡꠔꠞꠧ
+18: ꠀꠐꠣꠞꠧ
+19: ꠃꠘ꠆ꠘꠤꠡ
+20: ꠛꠤꠡ
+21: ꠄꠇꠥꠁꠡ
 22: ꠛꠣꠁꠡ
 23: ꠔꠦꠁꠡ
 24: ꠌꠛ꠆ꠛꠤꠡ
 25: ꠙꠌꠤꠡ
 26: ꠍꠣꠛ꠆ꠛꠤꠡ
-27: ꠡꠣꠔꠣꠡ
-28: ꠀꠑꠣꠡ
+27: ꠡꠣꠔꠣꠁꠡ
+28: ꠀꠐꠣꠁꠡ
 29: ꠃꠘꠔꠤꠞꠤꠡ
 30: ꠔꠤꠞꠤꠡ
 31: ꠄꠇꠔꠤꠞꠤꠡ
-32: ꠛꠔ꠆ꠔꠤꠞꠤꠡ
-33: ꠔꠦꠔ꠆ꠔꠤꠞꠤꠡ
+32: ꠛꠔꠔꠤꠞꠤꠡ
+33: ꠔꠦꠔꠤꠞꠤꠡ
 34: ꠌꠃꠔꠤꠞꠤꠡ
 35: ꠙꠄꠔꠤꠞꠤꠡ
 36: ꠍꠄꠔꠤꠞꠤꠡ
-37: ꠡꠣꠔꠔꠤꠞꠤꠡ
+37: ꠡꠣꠄꠔꠤꠞꠤꠡ
 38: ꠀꠐꠔꠤꠞꠤꠡ
 39: ꠃꠘꠌꠟ꠆ꠟꠤꠡ
 40: ꠌꠟ꠆ꠟꠤꠡ
 41: ꠄꠇꠌꠟ꠆ꠟꠤꠡ
 42: ꠛꠤꠀꠟ꠆ꠟꠤꠡ
-43: ꠔꠤꠔꠣꠟ꠆ꠟꠤꠡ
-44: ꠌꠥꠀꠟ꠆ꠟꠤꠡ
-45: ꠙꠄꠔꠣꠟ꠆ꠟꠤꠡ
-46: ꠍꠄꠌꠟ꠆ꠟꠤꠡ
-47: ꠡꠣꠔꠌꠟ꠆ꠟꠤꠡ
-48: ꠀꠐꠌꠟ꠆ꠟꠤꠡ
-49: ꠃꠘꠙꠘ꠆ꠌꠣꠡ
-50: ꠙꠘ꠆ꠌꠣꠡ
-51: ꠄꠇꠣꠘ꠆ꠘ
+43: ꠔꠦꠀꠟ꠆ꠟꠤꠡ
+44: ꠌꠃꠌꠣꠟ꠆ꠟꠤꠡ
+45: ꠙꠣꠌ꠆ꠌꠣꠟ꠆ꠟꠤꠡ
+46: ꠍꠄꠌꠣꠟ꠆ꠟꠤꠡ
+47: ꠡꠣꠔꠌꠣꠟ꠆ꠟꠤꠡ
+48: ꠀꠐꠌꠣꠟ꠆ꠟꠤꠡ
+49: ꠃꠘꠙꠁꠘ꠆ꠌꠣꠡ
+50: ꠙꠁꠘ꠆ꠌꠣꠡ
+51: ꠄꠇ꠆ꠇꠣꠘ꠆ꠘ
 52: ꠛꠣꠀꠘ꠆ꠘ
-53: ꠔꠤꠙꠣꠘ꠆ꠘ
-54: ꠌꠥꠀꠘ꠆ꠘ
-55: ꠙꠘ꠆ꠌꠣꠘ꠆ꠘ
-56: ꠍꠣꠙꠣꠘ꠆ꠘ
+53: ꠔꠦꠙ꠆ꠙꠣꠘ꠆ꠘ
+54: ꠌꠃꠀꠘ꠆ꠘ
+55: ꠙꠌꠙꠣꠘ꠆ꠘ
+56: ꠍꠣꠙ꠆ꠙꠣꠘ꠆ꠘ
 57: ꠡꠣꠔꠣꠘ꠆ꠘ
 58: ꠀꠐꠣꠘ꠆ꠘ
 59: ꠃꠘꠡꠣꠁꠐ
-60: ꠡꠣꠁꠐ
+60: ꠡꠣꠐ
 61: ꠄꠇꠡꠐ꠆ꠐꠤ
 62: ꠛꠣꠡꠐ꠆ꠐꠤ
 63: ꠔꠦꠡꠐ꠆ꠐꠤ
 64: ꠌꠃꠡꠐ꠆ꠐꠤ
 65: ꠙꠄꠡꠐ꠆ꠐꠤ
-66: ꠍꠦꠡꠐ꠆ꠐꠤ
+66: ꠍꠄꠡꠐ꠆ꠐꠤ
 67: ꠡꠣꠔꠡꠐ꠆ꠐꠤ
 68: ꠀꠐꠡꠐ꠆ꠐꠤ
-69: ꠃꠘꠡꠔ꠆ꠔꠞ
-70: ꠡꠔ꠆ꠔꠞ
-71: ꠄꠇꠣꠔ꠆ꠔꠞ
-72: ꠛꠣꠢꠣꠔ꠆ꠔꠞ
-73: ꠔꠤꠀꠔ꠆ꠔꠞ
-74: ꠌꠥꠀꠔ꠆ꠔꠞ
-75: ꠙꠌꠣꠔ꠆ꠔꠞ
-76: ꠍꠤꠀꠔ꠆ꠔꠞ
-77: ꠡꠣꠔꠣꠔ꠆ꠔꠞ
-78: ꠀꠐꠣꠔ꠆ꠔꠞ
-79: ꠃꠘꠀꠡꠤ
+69: ꠃꠘꠡꠔ꠆ꠔꠁꠞ
+70: ꠡꠔ꠆ꠔꠁꠞ
+71: ꠄꠇꠔ꠆ꠔꠁꠞ
+72: ꠛꠣꠅꠔ꠆ꠔꠁꠞ
+73: ꠔꠦꠅꠔ꠆ꠔꠁꠞ
+74: ꠌꠃꠅꠔ꠆ꠔꠁꠞ
+75: ꠙꠌꠔ꠆ꠔꠁꠞ
+76: ꠍꠤꠅꠔ꠆ꠔꠁꠞ
+77: ꠡꠣꠔꠔ꠆ꠔꠁꠞ
+78: ꠀꠐꠔ꠆ꠔꠁꠞ
+79: ꠃꠘꠧꠀꠡꠤ
 80: ꠀꠡꠤ
 81: ꠄꠇꠣꠡꠤ
 82: ꠛꠤꠞꠣꠡꠤ
 83: ꠔꠤꠞꠣꠡꠤ
-84: ꠌꠥꠞꠣꠡꠤ
+84: ꠌꠃꠞꠣꠡꠤ
 85: ꠙꠌꠣꠡꠤ
 86: ꠍꠤꠀꠡꠤ
 87: ꠡꠣꠔꠣꠡꠤ
 88: ꠅꠡ꠆ꠐꠀꠡꠤ
 89: ꠃꠘꠘꠛ꠆ꠛꠁ
 90: ꠘꠛ꠆ꠛꠁ
-91: ꠄꠇꠣꠘꠛ꠆ꠛꠁ
-92: ꠛꠤꠞꠣꠘꠛ꠆ꠛꠁ
-93: ꠔꠤꠞꠣꠘꠛ꠆ꠛꠁ
-94: ꠌꠥꠞꠣꠘꠛ꠆ꠛꠁ
-95: ꠙꠌꠣꠘꠛ꠆ꠛꠁ
-96: ꠍꠤꠀꠘꠛ꠆ꠛꠁ
-97: ꠡꠣꠔꠣꠘꠛ꠆ꠛꠁ
-98: ꠀꠐꠣꠘꠛ꠆ꠛꠁ
-99: ꠘꠤꠞꠣꠘꠛ꠆ꠛꠁ
-100: <<ꠡ[ >>]
-1000: << ꠢꠣꠎꠣꠞ[ >>]
+91: ꠄꠇꠣꠘ꠆ꠘꠛ꠆ꠛꠁ
+92: ꠛꠤꠞꠣꠘ꠆ꠘꠛ꠆ꠛꠁ
+93: ꠔꠤꠞꠣꠘ꠆ꠘꠛ꠆ꠛꠁ
+94: ꠌꠃꠞꠣꠘ꠆ꠘꠛ꠆ꠛꠁ
+95: ꠙꠌꠣꠘ꠆ꠘꠛ꠆ꠛꠁ
+96: ꠍꠤꠀꠘ꠆ꠘꠛ꠆ꠛꠁ
+97: ꠡꠣꠔꠣꠘ꠆ꠘꠛ꠆ꠛꠁ
+98: ꠀꠐꠣꠘ꠆ꠘꠛ꠆ꠛꠁ
+99: ꠘꠤꠞꠣꠘ꠆ꠘꠛ꠆ꠛꠁ
+100: << ꠡꠧ[ >>]
+1000: << ꠀꠎꠣꠞ[ >>]
 100000: << ꠟꠣꠈ[ >>]
 10000000: << ꠇꠥꠐꠤ[ >>]
 

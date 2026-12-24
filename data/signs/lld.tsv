@@ -1,0 +1,12 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+amp	y		CLDR 50 common/main/lld.xml; data/rules/lld.rules
+thousands	.		CLDR 50 common/main/lld.xml
+date_order	dmy		CLDR 50 common/main/lld.xml
+date_form	{d} {month}[ {year}]		CLDR 50 common/main/lld.xml
+months	de jená;de forá;de merz;d’aurí;de ma;de jügn;de messé;d’aost;de setëmber;d’otober;de novëmber;de dezëmber		CLDR 50 common/main/lld.xml
+weekdays	lön=lönesc;mert=mertesc;merc=mercui;jöb=jöbia;vën=vëndres;sab=sabeda;dom=domënia		CLDR 50 common/main/lld.xml
+abbr	dan G.C.=dan Gejú Crist	eras	CLDR 50 common/main/lld.xml
+million_abbr	bn=miliard|miliarg;Mlg=miliard|miliarg;M=miliun|miliuns;Mln=miliun|miliuns	forms: one|other	CLDR 50 common/main/lld.xml
+usd	unknown	an abbreviation in it: dolar di USA|dolars di USA	CLDR 50 common/main/lld.xml
+eur	euro		CLDR 50 common/main/lld.xml
+gbp	sterlina britanica|sterlines britaniches	forms: one|other	CLDR 50 common/main/lld.xml

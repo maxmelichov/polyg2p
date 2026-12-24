@@ -1,0 +1,64 @@
+// Michoacán Nahuatl (coast of Michoacán, Mexico: Pómaro) in the older practical spelling, c qu = [k], cu = [kʷ] before a vowel, hu = [w], tz = [t͡s], x = [ʃ], j = [h]; the modern one with k kw w ts h
+// is read too (rules of nhe.rules). Where other varieties have tl this one has l (lacal). u is a vowel here too (unca, quijtuc).
+// A final c is a soft [h] (quilic [ˈkilih]). Stress on the last syllable but one; a written accent moves it. Not shown: the few words with d- from tla-.
+// The spelling hides most glottal stops; no source tells of long vowels here.
+// Sources: es.wikipedia "Náhuatl de Michoacán" (l for tl, final c), "Náhuatl" (table: phonemes and the letters of the five spellings); Wikipedia "Michoacán Nahuatl" (sounds of
+// Pómaro after W. Sischo, with [u]), "Nahuatl" (stress); INALI, "Alfabeto del idioma Nawatlahtolli" (poster in Spanish, one alphabet for every variety).
+// Numbers: as the New Testament in this language writes them in words (as Luke 13:4, 15:4, John 2:20, 5:5, 21:11, Acts 1:15, 7:14, 27:37, Revelation 13:18;
+// https://ebible.org/details.php?id=nclNT), put together by the same pattern. By twenties to 400 (macuilipuhuali, five twenties, 100; setzondi 400). It often
+// has the Spanish number with the native one after it in brackets. From 800 on only full thousands are native, with the Spanish mil. Zero is read in Spanish.
+name = Michoacán Nahuatl
+alias = ncl-mx
+script = Latn
+thousands = ,
+numbers = es-419
+status = unmeasured
+include = nhe
+
+[map]
+c > h / _#
+uc > uh / _#
+
+[words]
+// Spanish "and"
+y i
+
+[num]
+%card
+1: se
+2: ome
+3: ye
+4: nahui
+5: macuili
+6: chicuase
+7: chicome
+8: chicue
+9: chicnahui
+10: majlacli[>%h>]
+15/15: caxtuli[>%h>]
+20: sempuhuali
+21/20: sempuhuali>%r>
+40/20: ompuhuali[>%r>]
+60/20: <<puhuali[>%r>]
+400/400: setzondi[>>]
+800: =%none=
+1000: << mil
+1000000: =%none=
+%h
+1: huanse
+2: huanome
+3: huanye
+4: huanahui
+%r
+1: huanse
+2: huanome
+3: huanye
+4: huanahui
+5: huanmacuili
+6: huanchicuase
+7: huanchicome
+8: huanchicue
+9: huanchicnahui
+10: huanmajlacli
+11: majlacli>%h>
+15/15: caxtuli[>%h>]

@@ -1,0 +1,66 @@
+// Siberian Tatar (Tobol, Irtysh, Baraba; western Siberia), the Cyrillic alphabet with қ (or ҡ).
+// Sources, read 2026-12-23: https://en.wikipedia.org/wiki/Siberian_Tatar_language and https://fr.wikipedia.org/wiki/Tatar_de_Sibérie, "Alphabet": a sound for every letter. Where the two differ (ө œ or ɵ, ы ɤ or ɯ, ғ ɣ or ʁ, о ʊ or o) the vowel table is followed: ө ɵ, ы ɯ, о o; ғ ʁ.
+// у ү are w beside a vowel (уақыт waqɯt, күреү kyrew). б в г are b v ɡ; ц t͡s, ч t͡ʃ, щ ɕː. е is je only in Russian words, not told apart.
+// Stress is not given by the pages, none is written.
+// Numbers: no list was found: digits are read in Russian (our choice, no source for the language says so).
+name = Siberian Tatar
+alias = sibirtatar sebertatar tobol-tatar
+script = Cyrl
+numbers = ru
+status = unmeasured
+thousands = .
+
+[classes]
+V = а ә е и о ө ы э
+
+[pre]
+ҥ > ң
+у > W / {V}_ | _{V}
+ү > W / {V}_ | _{V}
+
+[map]
+а > a
+ә > æ
+б > b
+в > v
+г > ɡ
+ғ > ʁ
+д > d
+е > e
+ё > jo
+ж > ʒ
+з > z
+и > i
+й > j
+к > k
+қ > q
+ҡ > q
+л > l
+м > m
+н > n
+ң > ŋ
+о > o
+ө > ɵ
+п > p
+р > r
+с > s
+т > t
+у > u
+ү > y
+ф > f
+х > χ
+ц > t͡s
+ч > t͡ʃ
+ш > ʃ
+щ > ɕː
+ъ > 0
+ы > ɯ
+ь > ʲ
+э > e
+ю > ju
+я > ja
+һ > h
+W > w
+
+[stress]
+none

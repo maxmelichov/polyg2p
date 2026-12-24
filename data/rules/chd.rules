@@ -1,0 +1,134 @@
+// Highland Oaxaca Chontal (San José Chiltepec, San Lucas Ixcotepec; Mexico) in the practical spelling: ƚ = [ɬ], ƚ' = [t͡ɬʼ], f' ts' ch' and c' (qu') ejective,
+// other ' = [ʔ], jn = a voiceless nasal at the place of the next consonant, ju before a vowel = [ʍ], x = [ʃ], j = [h], c qu = [k].
+// hu before a vowel is read [w] as in Spanish spelling: the table of the source has the sound but not the letters.
+// Stress: written accents only. The rule for unmarked words was not found.
+// Sources: Wikipedia "Highland Oaxaca Chontal" (table of sounds and letters after Langdon 1996, ejectives, the voiceless nasal); Numeralbank copy of Chan's
+// "Numeral Systems of the World's Languages", "Chontal-Highland-Oaxaca" (V. Waterhouse: ' is both the glottal stop and the ejective; numbers by twenties to 100, 200, 1000, 2000,
+// put into the spelling of the texts). All other numbers are read in Spanish; zero is Spanish.
+name = Highland Oaxaca Chontal
+alias = chontal-oaxaca tequistlatec chd-mx
+script = Latn
+thousands = ,
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ always
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[classes]
+v = a e i o u á é í ó ú
+
+[pre]
+[ꞌʔ] > ʼ
+ł > ƚ
+qʼu > cʼ / _[eiéí]
+quʼ > cʼ / _[eiéí]
+
+[map]
+a > a
+á > ˈa
+e > e
+é > ˈe
+i > i
+í > ˈi
+o > o
+ó > ˈo
+u > u
+ú > ˈu
+b > b
+c > k
+c > s / _[eiéí]
+cʼ > kʼ
+ch > t͡ʃ
+chʼ > t͡ʃʼ
+d > d
+f > f
+fʼ > fʼ
+g > ɡ
+gu > ɡ / _[eiéí]
+gü > ɡw
+ü > w / _[aeioáéíó]
+ü > u
+h > 0
+hu > w / _{v}
+j > h
+jn > n̥
+jn > m̥ / _p
+jn > ŋ̊ / _[kcqg]
+jn > ɲ̊ / _y
+ju > ʍ / _[aeiáéí]
+k > k
+kʼ > kʼ
+l > l
+ll > lː
+ƚ > ɬ
+ƚʼ > t͡ɬʼ
+m > m
+n > n
+ñ > ɲ
+p > p
+qu > k / _[eiéí]
+q > k
+r > ɾ
+rr > r
+s > s
+t > t
+ts > t͡s
+tsʼ > t͡sʼ
+v > b
+w > w
+x > ʃ
+y > j
+z > s
+ʼ > ʔ
+- > 0
+
+[stress]
+none
+
+[words]
+// Spanish "and"
+y i
+
+[num]
+%card
+0: cero
+1: anuli
+2: oqueʼ
+3: afaneʼ
+4: amalpuʼ
+5: amaqueʼ
+6: acamchʼus
+7: acaychi
+8: apayco
+9: apella
+10: imbamaʼ
+11: imbamaj >%k>
+20: anuxans
+21/20: anuxans >%k>
+40/20: oquej nuxans[ >%k>]
+60/20: afanej nuxans[ >%k>]
+80/20: amalpuj nuxans[ >%k>]
+100: amagüej maxnu
+101: =%none=
+200: ogüej maxnu
+201: =%none=
+1000: imbamaj maxnu
+1001: =%none=
+2000: anuxans maxnu
+2001: =%none=
+%k
+1: nuli
+2: coqueʼ
+3: faneʼ
+4: malpuʼ
+5: maqueʼ
+6: camchʼus
+7: caychi
+8: payco
+9: pella
+10: quimbamaʼ
+11: quimbamaj >%k>

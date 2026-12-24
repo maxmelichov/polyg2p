@@ -1,0 +1,15 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/mfe.tsv; number words: data/rules/mfe.rules)
+1	7 + 8 = 15	set plis wit egal kinz	rows plus eq
+1	25%	vennsink poursan	rows percent
+1	50%	sinkant poursan	rows percent
+1	3 & 5	trwa ek sink	rows amp
+2	15/03/2026	kinz mars de mil vennsis	rows date_order date_form months
+2	Date: 25/12	Date: vennsink desam	rows date_order date_form months
+2	18/01	dizwit zanvie	rows date_order date_form months
+2	20/07/1998	vin zilye mil nef san katrovin dizwit	rows date_order date_form months
+4	3.5	trwa virgil sink	rows decimal
+4	12.7	douz virgil set	rows decimal
+9	5 €	sink ero	rows eur
+9	20 €	vin ero	rows eur
+10	50 av. Z-K	sinkant avan Zezi-Krist	rows abbr
+10	100 ap. Z-K	san apre Zezi-Krist	rows abbr

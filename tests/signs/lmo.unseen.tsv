@@ -1,0 +1,4 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/lmo.tsv; number words: data/rules/lmo.rules)
+1	50%	cinquanta per cent	rows percent
+4	8,3	vòtt virgola trii	rows decimal
+9	8 €	vòtt euro	rows eur

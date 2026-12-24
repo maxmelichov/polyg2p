@@ -1,0 +1,97 @@
+// Seychelles Creole (Kreol Seselwa) in the official spelling promoted by the Lenstiti Kreol.
+// Sources: APiCS Online, survey 56, "Seychelles Creole" (S. Michaelis, M. Rosalie: sound tables with spellings, vowel length, stress);
+// French Wikipedia "Créole seychellois" (letter table); Wikivoyage "Seychellois Creole phrasebook".
+// an en on are ã ɛ̃ ɔ̃ before a consonant or at the end, also when a second nasal follows (fanm fãm, nennen nɛ̃nɛ̃). r is ɣ before a vowel or a glide;
+// elsewhere it lengthens the vowel (tar taː, per pɛː, mor mɔː, four fuː); iy is iː. j is z, ch ʃ, ny ɲ (a nasal j in APiCS), ng at the end ŋ.
+// Stress is on the last syllable (APiCS).
+// poursan: verbatim reports of the National Assembly of Seychelles. No [num]: the open sources have only 1 to 10, 20, 50, 100, 200, 500.
+// Digits are read in French; this is our choice, no source for the language says so.
+name = Seychelles Creole
+alias = crs-sc seselwa
+script = Latn
+numbers = fr
+status = unmeasured
+
+[classes]
+V = a e i o u y w é è ò
+A = a e i o u é è ò
+C = b c d f g h j k l m n p q r s t v x z w y
+// not w y: r before a glide begins the syllable (drwa, marye)
+K = b c d f g h j k l m n p q r s t v x z
+
+[map]
+a > a
+b > b
+bb > b
+c > k
+c > s / _[eiy]
+ch > ʃ
+d > d
+dd > d
+e > e
+é > e
+è > ɛ
+ee > iː
+f > f
+g > ɡ
+h > h
+i > i
+í > i
+i > j / _{A}
+iy > iː / _{C} | _#
+iyr > iː / _{K} | _#
+ir > iː / _{K} | _#
+j > z
+k > k
+l > l
+ll > l
+m > m
+mm > m
+n > n
+nn > n
+nny > nɲ
+ny > ɲ
+ng > ŋ / _#
+o > o
+ò > ɔ
+ou > u
+our > uː / _{K} | _#
+p > p
+q > k
+qu > k
+r > ɣ
+r > 0 / _{K} | _#
+rr > ɣ
+ar > aː / _{K} | _#
+er > ɛː / _{K} | _#
+or > ɔː / _{K} | _#
+s > s
+ss > s
+sh > ʃ
+t > t
+u > y
+v > v
+w > w
+x > ks
+y > j
+y > i / {C}_{C} | {C}_#
+z > z
+' > 0
+an > ã / _{C} | _#
+en > ɛ̃ / _{C} | _#
+on > ɔ̃ / _{C} | _#
+
+[post]
+n > 0 / _ɲ
+n > ŋ / i_[ɡk]
+n > 0 / [ã]_~{*}ŋ
+
+[stress]
+final
+
+[clitics]
+mon ou i li nou zot son en bann sa ki dan pou lo ek e pe pa ti in si
+
+[symbols]
+% = poursan
+& = ek

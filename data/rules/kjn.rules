@@ -1,0 +1,92 @@
+// Kunjen (Uw Oykangand and Uw Olkola; Kowanyama, Cape York, Queensland).
+// Source: Wikipedia "Kunjen language" (table of sounds with the letters): bm dn dnh jny gng are nasals with a stop before them, th dh nh lh dental, ch j ny ly palatal,
+// rr a trill, r a retroflex glide, ð ɣ fricatives. No source states a rule for the stress.
+// Numbers: no source with number words was found; digits are read in English, the language of the schools.
+name = Kunjen
+alias = oykangand olkola uw-oykangand uw-olkola
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-au
+
+[pre]
+[’ʼ‘`ʻꞌ] > '
+
+[map]
+a > a
+i > i
+u > u
+e > e
+o > o
+p > p
+b > b
+t > t
+d > d
+th > t̪
+dh > d̪
+ch > c
+j > ɟ
+k > k
+g > ɡ
+m > m
+n > n
+nh > n̪
+ny > ɲ
+ng > ŋ
+bm > b m
+dn > d n
+dnh > d̪ n̪
+jny > ɟ ɲ
+gng > ɡ ŋ
+f > f
+ð > ð
+ɣ > ɣ
+l > l
+lh > l̪
+ly > ʎ
+rr > r
+r > ɻ
+w > w
+y > j
+' > 0
+- > 0
+// letters of names from English
+c > k
+h > h
+q > k
+s > s
+v > v
+x > k s
+z > z
+
+[stress]
+none
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

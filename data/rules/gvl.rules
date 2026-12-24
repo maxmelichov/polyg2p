@@ -1,0 +1,116 @@
+// Gulay (Chad), Latin alphabet.
+// Sources, read 2026-12-23: https://fr.wikipedia.org/wiki/Gulay, "Écriture": the letters; https://fr.wikipedia.org/wiki/Alphabet_national_du_Tchad: the sound of every letter of the national alphabet (2009), which the letters follow (c t͡ʃ, j d͡ʒ or ʄ, vb ⱱ, mb nd ng nj with a nasal in front).
+// ny is not in the national table (n̰ there); read ɲ. j is d͡ʒ here. Tone marks are read where they stand: acute high, macron mid, grave low, as in the number list. œ stands in the number list only.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Gulai.htm (D. Faris), spelled with these letters here: 1 to 30, the tens, 100, 200, 1000, 2000. gìdœ̀ after a hundred or thousand is our guess, made after the teens.
+// No word for zero was found.
+// 0 is read in French; this is our choice, no source for the language says so.
+// The count follows the word for thousand, so 10,001 would sound like 11,000: above 10,000 only round thousands have words here, the others are read in French.
+name = Gulay
+alias = gulei gulai
+script = Latn
+numbers = fr
+status = unmeasured
+thousands = .
+
+[map]
+a > a
+b > b
+ɓ > ɓ
+c > t͡ʃ
+d > d
+ɗ > ɗ
+e > e
+ɛ > ɛ
+ə > ə
+g > ɡ
+gb > ɡ͡b
+h > h
+i > i
+ɨ > ɨ
+j > d͡ʒ
+k > k
+l > l
+m > m
+mb > mb
+n > n
+nd > nd
+nj > nd͡ʒ
+ŋ > ŋ
+o > o
+ɔ > ɔ
+p > p
+r > r
+s > s
+t > t
+u > u
+v > v
+w > w
+y > j
+aa > aː
+ee > eː
+ɛɛ > ɛː
+əə > əː
+ii > iː
+ɨɨ > ɨː
+oo > oː
+ɔɔ > ɔː
+uu > uː
+ng > ŋɡ
+ny > ɲ
+vb > ⱱ
+œ > œ
+f > f
+z > z
+á > a˥
+ā > a˧
+à > a˩
+é > e˥
+ē > e˧
+è > e˩
+ɛ́ > ɛ˥
+ɛ̄ > ɛ˧
+ɛ̀ > ɛ˩
+ə́ > ə˥
+ə̄ > ə˧
+ə̀ > ə˩
+í > i˥
+ī > i˧
+ì > i˩
+ɨ́ > ɨ˥
+ɨ̄ > ɨ˧
+ɨ̀ > ɨ˩
+ó > o˥
+ō > o˧
+ò > o˩
+ɔ́ > ɔ˥
+ɔ̄ > ɔ˧
+ɔ̀ > ɔ˩
+ú > u˥
+ū > u˧
+ù > u˩
+œ́ > œ˥
+œ̄ > œ˧
+œ̀ > œ˩
+
+[stress]
+none
+
+[num]
+%spellout
+1: kérē
+2: jōó
+3: mùtœ́
+4: sɔ́
+5: mí
+6: mèhé
+7: sìrí
+8: sɔ́sɔ́
+9: jī kérē
+10: dɔ̀gə̀[ gìdœ̀ >>]
+20: kùtə̀ <<[ gìdœ̀ >>]
+100: ɓú[ gìdœ̀ >>]
+200: ɓú <<[ gìdœ̀ >>]
+1000: dūbə́[ gìdœ̀ >>]
+2000: dūbə́ <<[ gìdœ̀ >>]
+10001: =%none=
+11000/1000: dūbə́ <<

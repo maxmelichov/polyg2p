@@ -1,0 +1,282 @@
+// Papuan Malay (Indonesian Papua), Latin letters after the Indonesian model.
+// Sources: A. Kluge, "A grammar of Papuan Malay" (Language Science Press, 2017), 2.2-2.4 and 2.6: e is ɛ, o is ɔ, i and u in closed syllables ɪ ʊ, r between
+// vowels ɾ. Stress: 90% of the roots have it on the penult; of those with e in the penult 101 have it on the last syllable (enam, penu, empat, renda) and 61
+// on the penult (bebas, sentu, leher), which the spelling does not tell: the last syllable is taken, but not when it has an e as well; the words of the
+// book's appendix A that differ are listed in [words]. Chan's "Numeral Systems of the
+// World's Languages" (Numeralbank copy), "Papuan Malay" (A. Kluge): c is t͡ʃ, j is d͡ʒ, transcribed numerals.
+// 0 is read in Indonesian; this is our choice, no source for the language says so.
+name = Papuan Malay
+alias = irian-malay papua-malay pmy-id
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+decimal = koma // the Indonesian word
+numbers = id
+
+[classes]
+VP = a ɛ i ɔ u
+C = b c d f g h j k l m n p q r s t v w x y z
+P = p b t d k ɡ m n ŋ ɲ l s h f x ʃ z t͡ʃ d͡ʒ ʔ
+PC = p b t d k ɡ m n ŋ ɲ l r s h f x ʃ z t͡ʃ d͡ʒ ʔ w j
+
+[map]
+a > a
+e > ɛ
+é > ɛ
+è > ɛ
+i > i
+o > ɔ
+u > u
+b > b
+b > p / _#
+c > t͡ʃ
+d > d
+d > t / _#
+f > f
+g > ɡ
+g > k / _#
+h > h
+j > d͡ʒ
+k > k
+kh > x
+l > l
+m > m
+n > n
+n > ŋ / _k
+n > ɲ / _[cj]
+ng > ŋ
+ngg > ŋ ɡ
+ny > ɲ
+p > p
+q > k
+r > r
+s > s
+sy > ʃ
+t > t
+v > f
+w > w
+x > k s
+y > j
+z > z
+ʼ > ʔ
+- > 0
+i > j / [aou]_(#|-)
+u > w / a_(#|-)
+
+[post]
+r > ɾ / {VP}_{VP}
+i > ɪ / _{PC}(#|{P})
+u > ʊ / _{PC}(#|{P})
+
+[stress]
+// empat, penu; not leher
+final (a|i|u|ɔ|ɪ|ʊ) / ɛ{PC}+_{PC}*#
+penult
+
+// words of the book's lists A.1 to A.3 whose stress the rule misses; only the place of the stress is taken from there (CC BY 4.0, see NOTICE)
+[words]
+agenda aɡˈɛnda
+agraria aɡrˈaɾia
+alergi alˈɛrɡi
+ato atˈɔ
+batrey batrˈɛj
+bebas bˈɛbas
+beda bˈɛda
+belok bˈɛlɔk
+bencong bˈɛɲt͡ʃɔŋ
+bengkok bˈɛŋkɔk
+berkat bˈɛrkat
+besi bˈɛsi
+besok bˈɛsɔk
+biskwit bɪskwˈɪt
+bistir bɪstˈɪr
+boneka bɔnˈɛka
+brenti brˈɛnti
+cebo t͡ʃˈɛbɔ
+cerey t͡ʃɛɾˈɛj
+cetak t͡ʃˈɛtak
+demo dˈɛmɔ
+depang dˈɛpaŋ
+dewan dˈɛwan
+dokumen dɔkumˈɛn
+dominan dɔminˈan
+doseng dɔsˈɛŋ
+ekor ˈɛkɔr
+ekstra ˈɛkstra
+enak ˈɛnak
+erport ˈɛrpɔrt
+etnis ˈɛtnɪs
+fasilitas fasilitˈas
+fetsin fˈɛtsɪn
+fitamin fitamˈɪn
+gedi ɡˈɛdi
+gendong ɡˈɛndɔŋ
+gitar ɡitˈar
+gnemo ɡnˈɛmɔ
+greja ɡrˈɛd͡ʒa
+halal halˈal
+hebat hˈɛbat
+heking hˈɛkɪŋ
+hektar hˈɛktar
+hela hˈɛla
+hemat hˈɛmat
+honay hɔnˈaj
+honorer hɔnɔɾˈɛr
+hotel hɔtˈɛl
+iman imˈan
+insentif ɪnsˈɛntɪf
+insinyur ɪnsiɲˈʊr
+istimewa ɪstimˈɛwa
+jelek d͡ʒɛlˈɛk
+jendela d͡ʒɛndˈɛla
+jenggot d͡ʒˈɛŋɡɔt
+jerat d͡ʒɛɾˈat
+jeriken d͡ʒˈɛɾikɛn
+kakaw kakˈaw
+karna karnˈa
+kartapel kartapˈɛl
+kaset kasˈɛt
+kecap kˈɛt͡ʃap
+kelaleyang kɛlalˈɛjaŋ
+kera kɛɾˈa
+kewa kˈɛwa
+kilogram kilɔɡrˈam
+kitong kitˈɔŋ
+komandan kɔmandˈan
+kombong kɔmbˈɔŋ
+kontak kɔntˈak
+kontan kɔntˈan
+koreksi kɔɾˈɛksi
+koteka kɔtˈɛka
+kreta krˈɛta
+kudus kudˈʊs
+kumur kumˈʊr
+kuskus kʊskˈʊs
+lebar lˈɛbar
+lego lˈɛɡɔ
+lempar lˈɛmpar
+lewat lˈɛwat
+maaf maˈaf
+mayoritas majɔɾitˈas
+meja mˈɛd͡ʒa
+memang mˈɛmaŋ
+mengelu mɛŋˈɛlu
+merdeka mɛrdˈɛka
+mesti mˈɛsti
+meti mˈɛti
+mewa mˈɛwa
+minit minˈɪt
+model mɔdˈɛl
+nasional nasiɔnˈal
+nekat nˈɛkat
+otonom ɔtɔnˈɔm
+papeda papˈɛda
+pecis pˈɛt͡ʃɪs
+pena pˈɛna
+pendeta pɛndˈɛta
+persen pɛrsˈɛn
+pesta pˈɛsta
+petromaks pɛtrɔmˈaks
+pisikologi pisikɔlɔɡˈi
+presiden prɛsidˈɛn
+prioritas priɔɾitˈas
+proposal prɔpɔsˈal
+protes prɔtˈɛs
+referendum rɛfɛɾˈɛndʊm
+rela rˈɛla
+rengking rˈɛŋkɪŋ
+repot rˈɛpɔt
+republik rɛpʊblˈɪk
+sehat sˈɛhat
+seksi sˈɛksi
+semang sˈɛmaŋ
+sendok sˈɛndɔk
+sentu sˈɛntu
+senyor sˈɛɲɔr
+serang sɛɾˈaŋ
+serey sɛɾˈɛj
+serfis sˈɛrfɪs
+serius sɛɾiˈʊs
+setang sˈɛtaŋ
+sopir sɔpˈɪr
+sorenya sɔɾˈɛɲa
+sosial sɔsiˈal
+speda spˈɛda
+sperti spˈɛrti
+strategi stratˈɛɡi
+tabla tablˈa
+talenta talˈɛnta
+teko tˈɛkɔ
+telpon tˈɛlpɔn
+tembak tˈɛmbak
+tempo tˈɛmpɔ
+tenda tˈɛnda
+tengki tˈɛŋki
+tengok tˈɛŋɔk
+tenis tˈɛnɪs
+teologia tɛɔlˈɔɡia
+tepu tˈɛpu
+terendam tɛɾˈɛndam
+terlempar tɛrlˈɛmpar
+termos tˈɛrmɔs
+terpol tˈɛrpɔl
+tersera tɛrsɛɾˈa
+trening trˈɛnɪŋ
+unifersitas unifɛrsitˈas
+wewenang wɛwˈɛnaŋ
+
+[clitics]
+di deng yang pu ke
+
+[num]
+1: satu
+2: dua
+3: tiga
+4: empat
+5: lima
+6: enam
+7: tuju
+8: dlapang
+9: sembilang
+10: spulu
+11: seblas
+12: >> blas
+20: << pulu[ >>]
+100: sratus[ >>]
+200: << ratus[ >>]
+1000: sribu[ >>]
+2000: << ribu[ >>]
+// the Indonesian word
+1000000: satu juta[ >>]
+2000000: << juta[ >>]
+
+[symbols]
+& = deng
+
+[letters]
+a = a
+b = be
+c = t͡ʃe
+d = de
+e = e
+f = ef
+g = ɡe
+h = ha
+i = i
+j = d͡ʒe
+k = ka
+l = el
+m = em
+n = en
+o = o
+p = pe
+q = ki
+r = er
+s = es
+t = te
+u = u
+v = fe
+w = we
+x = eks
+y = je
+z = zet

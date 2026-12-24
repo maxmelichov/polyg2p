@@ -1,0 +1,5 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/st.tsv; number words: data/rules/st.rules)
+1	8%	robedi diphesente	rows percent
+4	8.3	robedi ntlha tharo	rows decimal
+5	20-25	mashome a mabedi ho isa ho mashome a mabedi a metso e mehlano	rows range
+9	8 €	robedi diuro	rows eur

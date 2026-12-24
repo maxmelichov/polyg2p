@@ -1,0 +1,76 @@
+// Negeri Sembilan Malay (Baso Nogoghi), Malaysia, in the spelling that writes the dialect as it sounds (gh, final o).
+// Sources: ms.wikipedia.org "Bahasa Melayu Negeri Sembilan" and en.wikipedia.org "Negeri Sembilan Malay": seven vowels with ɛ and ɔ, no ə (except Jelebu); gh is ɣ; the endings
+// -ɔ (apo), -ɔh (bunoh), -oŋ -ot (kampong, ghambot), -eŋ -et (anjeng, buket), -ɛh (boghèh), -ɛʔ (cepat, written -ek), final k is ʔ; o for the ə of standard Malay is ɔ.
+// No source opened describes the stress.
+// The spelling hides o against ɔ and e against ɛ; all of the dialect vowels in texts in standard spelling.
+// Digits are read in Malay; this is our choice, no source for the language says so.
+name = Negeri Sembilan Malay
+script = Latn
+thousands = ,
+numbers = ms
+status = unmeasured
+
+[classes]
+V = a e i o u ɛ ɔ
+C = p b t d k ɡ m n ŋ ɲ s h l w j ɣ ʔ d͡ʒ t͡ʃ r f z x v ʃ
+B = b c d f g h j k l m n p r s t v w y z
+
+[pre]
+[éèê] > e
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+ai > a j
+au > a w
+oi > o j
+ui > u j
+b > b
+c > t͡ʃ
+d > d
+g > ɡ
+gh > ɣ
+h > h
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+ngg > ŋ ɡ
+ny > ɲ
+p > p
+r > ɣ
+s > s
+t > t
+w > w
+y > j
+ʼ > ʔ
+// the diphthongs stand at the end of a word only
+ai > a i / _{B}
+au > a u / _{B}
+ui > u i / _{B}
+oi > o i / _{B}
+// r is not spoken at the end of a syllable
+r > 0 / _(#|{B})
+k > ʔ / _#
+// letters of names and loans, as in Indonesian
+f > f
+kh > x
+q > k
+sy > ʃ
+v > v
+z > z
+x > k s
+
+[post]
+// o and e are open, but close before the final consonants ŋ, t and ʔ (o only)
+o > ɔ / _~({C}#)
+o > ɔ / _h#
+e > ɛ / _{C}{V} | _{C}{C} | _[hʔ]#
+
+[stress]
+none

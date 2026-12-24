@@ -46,7 +46,7 @@ The output is consumed by TTS models trained on espeak-ng phonemes (NFD,
    with a `collapse(s)` that maps both outputs to a shared broad phone set so
    only real pronunciation differences count. The target: beat espeak's
    word accuracy on the 20k most frequent words, and never be far below it.
-4. `cargo test` must pass; add unit tests with ~20 words covering every rule.
+4. `cargo test --release` must pass; add unit tests with ~20 words covering every rule.
 5. Update the language table and results in `README.md`.
 
 Finnish departs from espeak's notation on purpose: long consonants are written
@@ -56,6 +56,32 @@ see `docs/results/fi.md`. Do this only for a measured reason and say so there.
 Keep stress conventions: primary `ˈ` before the stressed *syllable's onset
 consonant* the way espeak places it for that language (check its output; in
 most languages espeak puts `ˈ` before the vowel's onset, e.g. `kˈasa`).
+
+## Signs, dates, times, file names
+
+`data/signs/CODE.tsv` says how the language says `±`, `≥ 18`, `23/09`, `19:30`, `1:25.000`, `pages 12-18` or `plan.docx`: a key,
+its words, a note and the source, with tabs between them. A file is found by its name at the next build; `src/sign_words.rs` has
+the rules, which are the same for every language. `-` means that the language does not say the sign, `unknown` or no row that
+the text stays as it is. `|` separates plural forms, `;` the members of a list, `=` a short form and its words; `{}` is the place
+of a number, `…` stands between the two halves of `from … to`.
+
+| key | |
+|---|---|
+| `pm` `ge` `le` `gt` `lt` `ne` `approx` | ± ≥ ≤ > < ≠ ≈ before a number |
+| `times` `times_dim` `div` `eq` `plus` `minus` `minus_temp` | × (between two measures), ÷ = + −, − before a temperature |
+| `hash` `percent` `permille` `deg` `degc` `degf` `sq2` `cube` | # before a number; the others after one |
+| `at` `amp` `slash` `underscore` `dot` `dash` `ext_said` | file names, paths, addresses; endings that are said as a word |
+| `colon_scale` `ratio_cue` | 1:25.000; words that show that 16:9 is a ratio |
+| `range` `range_cue` `range_date` | 12-18; nouns before it; 01/07-30/09 |
+| `date_order` `date_form` `day_one` `months` `weekdays` `date_cue` | 23/09, 23.09.; short forms of the weekdays, Monday first |
+| `time_full` `time_form` `time_zero` `time_cue` `hour_word` | 7:00, 19:30, 00:15; words before and after a time |
+| `thousands` | the sign between groups of three digits |
+| `abbr` `number_abbr` | abbreviations; those that stand before a number |
+| `usd` `eur` `gbp` | $ € £ in a language of a rule file |
+
+A language of a rule file with `numbers = CODE` and no table of its own says these signs in the language of its numbers.
+`POLYG2P_SIGNS=DIR` reads the tables of a folder instead, to try one without a build. Lines for a test go to
+`tests/signs/CODE.tsv`: type, text, the text in words, source.
 
 ## Speed and dependencies
 

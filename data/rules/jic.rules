@@ -1,0 +1,101 @@
+// Tol (Jicaque; Montaña de la Flor, Honduras) in the spelling of the texts (Dennis): j after a stop = aspirated, ʼ after one = ejective: pj pʼ, tj tʼ, tsj tsʼ, cj cʼ
+// (before e i: quj q(u)ʼ); c qu = [k], n̈ = [ŋ], ü = [ɨ], v = [β], j = [h], ʼ = [ʔ] elsewhere.
+// ts is written [t͡s]; the source has the palatal [t͡ɕ] for this one affricate.
+// Stress: written accents only.
+// Sources: Wikipedia "Tol language" (alphabet; sounds after Fleming and Dennis 1977: one letter for each sound), fr.wikipedia "Jicaque de la Flor" (alphabet after
+// Dennis and Dennis 2001); D. Holt and D. Oltrogge in Numeralbank's copy of Chan's "Numeral Systems of the World's Languages", "Tol" (aspirated and glottalised stops).
+// b d f g h ll ñ r rr z are the letters of Spanish words.
+// Numbers: one to four are native, above that the speakers use Spanish: D. Holt in the same list (https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Tol.htm), put into this spelling.
+name = Tol
+alias = jicaque tol-hn
+script = Latn
+thousands = ,
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ always
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[pre]
+[ꞌʔ] > ʼ
+qju > cj / _[eiéí]
+quj > cj / _[eiéí]
+qʼu > cʼ / _[eiéí]
+quʼ > cʼ / _[eiéí]
+qu > k / _[eiéí]
+
+[map]
+a > a
+á > ˈa
+e > e
+é > ˈe
+i > i
+í > ˈi
+o > o
+ó > ˈo
+u > u
+ú > ˈu
+ü > ɨ
+ǘ > ˈɨ
+b > b
+c > k
+c > s / _[eiéí]
+cj > kʰ
+cʼ > kʼ
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+g > h / _[eiéí]
+gu > ɡ / _[eiéí]
+h > 0
+j > h
+k > k
+kj > kʰ
+kʼ > kʼ
+l > l
+ll > j
+m > m
+n > n
+n̈ > ŋ
+ñ > ɲ
+p > p
+pj > pʰ
+pʼ > pʼ
+q > k
+qj > kʰ
+qʼ > kʼ
+r > ɾ
+rr > r
+s > s
+t > t
+tj > tʰ
+tʼ > tʼ
+ts > t͡s
+tsj > t͡sʰ
+tsʼ > t͡sʼ
+v > β
+w > w
+x > ks
+y > j
+z > s
+ʼ > ʔ
+- > 0
+
+[stress]
+none
+
+[words]
+// Spanish "and"
+y i
+
+[num]
+%card
+1: pjaní
+2: mátʼe
+3: cóntʼe
+4: yurupjána
+5: =%none=

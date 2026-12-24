@@ -1,0 +1,193 @@
+// Bandi, Gbande (Liberia, Guinea).
+// Source: Hartell (ed.), Alphabets of Africa (UNESCO Dakar and SIL 1993), p. 192, "Bandi (Gbande)" (archive.org, rosettaproject_bza_ortho-1): every
+// letter with its phoneme, long vowels doubled, nasal vowels with a tilde, tones high ´, low `, falling ^. b is the implosive [ɓ].
+// A written tone mark is read (˥ ˩ ˥˩); a vowel without a mark gets no tone letter. The downstep sign ! is not read.
+// c j q r x z are not in the alphabet; they are read for names as in English.
+// Numbers: D. Mishchenko in Chan's "Numeral Systems of the World's Languages", "Bandi", without the final ŋ that he puts in brackets. That mahũ also joins what
+// follows a hundred or a thousand is taken from the tens. No word for zero or a million: 1,000,000 is read as a thousand thousands.
+// Letter names: English.
+// 0 is read in English; this is our choice, no source for the language says so.
+name = Bandi
+alias = gbande gbandi
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en
+
+[pre]
+ε > ɛ
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+â > a5
+ê > e5
+î > i5
+ô > o5
+û > u5
+́ > 1
+̀ > 3
+̂ > 5
+// the tones of the two halves of a long vowel are written as one
+a1a1 > aa1
+a1a3 > aa5
+a3a1 > aa4
+a3a3 > aa3
+e1e1 > ee1
+e1e3 > ee5
+e3e1 > ee4
+e3e3 > ee3
+ɛ1ɛ1 > ɛɛ1
+ɛ1ɛ3 > ɛɛ5
+ɛ3ɛ1 > ɛɛ4
+ɛ3ɛ3 > ɛɛ3
+i1i1 > ii1
+i1i3 > ii5
+i3i1 > ii4
+i3i3 > ii3
+o1o1 > oo1
+o1o3 > oo5
+o3o1 > oo4
+o3o3 > oo3
+ɔ1ɔ1 > ɔɔ1
+ɔ1ɔ3 > ɔɔ5
+ɔ3ɔ1 > ɔɔ4
+ɔ3ɔ3 > ɔɔ3
+u1u1 > uu1
+u1u3 > uu5
+u3u1 > uu4
+u3u3 > uu3
+
+[map]
+1 > ˥
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+a > a
+aa > aː
+e > e
+ee > eː
+ɛ > ɛ
+ɛɛ > ɛː
+i > i
+ii > iː
+o > o
+oo > oː
+ɔ > ɔ
+ɔɔ > ɔː
+u > u
+uu > uː
+ã > ã
+ãã > ãː
+ẽ > ẽ
+ẽẽ > ẽː
+ɛ̃ > ɛ̃
+ɛ̃ɛ̃ > ɛ̃ː
+ĩ > ĩ
+ĩĩ > ĩː
+õ > õ
+õõ > õː
+ɔ̃ > ɔ̃
+ɔ̃ɔ̃ > ɔ̃ː
+ũ > ũ
+ũũ > ũː
+b > ɓ
+c > k
+d > d
+f > f
+g > ɡ
+gb > ɡ͡b
+ɣ > ɣ
+h > h
+j > d͡ʒ
+k > k
+kp > k͡p
+l > l
+m > m
+mb > mb
+n > n
+nd > nd
+nj > nd͡ʒ
+ng > ŋɡ
+ŋ > ŋ
+p > p
+q > k
+r > r
+s > s
+t > t
+v > v
+w > w
+x > ks
+y > j
+z > z
+- > 0
+
+[stress]
+none
+
+[num]
+%card
+1: ìtá
+2: fèlé
+3: sàwá
+4: náánì
+5: ndɔ̀ɔ́lú
+6: ngɔ̀hítá
+7: ngɔ̀félà
+8: ngɔ̀hákpá
+9: tààwú
+10: pû[ màhũ >%add>]
+20: pù <%ten<[ màhũ >%add>]
+100: hɔndɔlɔ ngila[ màhũ >%add>]
+200: hɔndɔlɔ <%ten<[ màhũ >%add>]
+1000: tásuu ngila[ màhũ >%add>]
+2000: tásuu <%ten<[ màhũ >%add>]
+%add
+1: yílà
+2: =%card=
+5: lɔ̀ɔ́lú
+6: wɔ̀hítá
+7: wɔ̀félà
+8: wɔ̀hákpá
+9: =%card=
+%ten
+2: félé
+3: sáwá
+4: náání
+5: lɔ́ɔ́lú
+6: =%add=
+9: =%card=
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

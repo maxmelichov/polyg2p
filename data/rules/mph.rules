@@ -1,0 +1,85 @@
+// Mawng (Warruwi, Goulburn Islands, Northern Territory, Australia).
+// Sources: Mawng Ngaralk, "Mawng spelling" (R. Singer and Warruwi Community, mawngngaralk.org.au/mawng-spelling: table letter = IPA); Wikipedia "Mawng language".
+// g is ɣ, rr a tap, r an approximant, rd is not different from rt, tj not from j, q is the glottal stop. p t rt j k cover voiced and voiceless stops: they are
+// written voiceless. No source for the stress.
+// Numbers are read in English (our choice, no source for the language says so): only one and two have words, one agrees with its noun.
+name = Mawng
+alias = maung
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-au
+
+[pre]
+[’ʼ‘`ʻꞌ] > '
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+p > p
+t > t
+rt > ʈ
+rd > ʈ
+j > c
+tj > c
+k > k
+q > ʔ
+g > ɣ
+m > m
+n > n
+rn > ɳ
+ny > ɲ
+ng > ŋ
+l > l
+rl > ɭ
+rr > ɾ
+r > ɻ
+w > w
+y > j
+' > 0
+- > 0
+// letters of names from English
+b > b
+c > k
+d > d
+f > f
+h > h
+s > s
+v > v
+x > k s
+z > z
+
+[stress]
+none
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

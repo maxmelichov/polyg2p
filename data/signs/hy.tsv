@@ -1,0 +1,54 @@
+# hy: how signs, dates, times, versions, ranges and codes are said. key, words, note, source. CLDR = Unicode CLDR (Unicode License v3).
+pm	պլյուս-մինուս		CLDR annotations/hy.xml
+ge	մեծ է կամ հավասար	the symbol table has մեծ կամ հավասար է; ablative or dative of the number in a sentence	CLDR annotations/hy.xml; hy.wikipedia.org, Մաթեմատիկական նշաններ
+le	փոքր է կամ հավասար	the symbol table has փոքր կամ հավասար է	CLDR annotations/hy.xml; hy.wikipedia.org, Մաթեմատիկական նշաններ
+gt	մեծ է {}-ից	ablative: a-ն մեծ է b-ից	hy.wikipedia.org, Անհավասարություն
+lt	փոքր է {}-ից	ablative: b-ն փոքր է a-ից	hy.wikipedia.org, Անհավասարություն
+ne	հավասար չէ	dative of the number in a sentence	CLDR annotations/hy.xml
+approx	մոտավորապես	before a number	hy.wiktionary.org, մոտավորապես
+times	բազմապատկած	the number after it takes the instrumental: վեցը բազմապատկած երեքով հավասար է տասնութ; the program leaves it in the nominative (բազմապատկած չորս), which is WRONG. The other reading is անգամ with the nominative (վեց անգամ երեք)	hy.wikipedia.org, Բազմապատկում
+times_dim	unknown	no source	-
+div	բաժանած	dative of the number after it (բաժանած վեցի) by grammar; the program leaves the nominative. Reading not found in an opened source	CLDR annotations/hy.xml
+eq	հավասար է	number unchanged in the source (հավասար է տասնութ)	CLDR annotations/hy.xml; hy.wikipedia.org, Բազմապատկում
+plus	պլյուս	CLDR պլյուս նշան; also գումարած	CLDR annotations/hy.xml
+minus	մինուս	CLDR rule has հանած	CLDR annotations/hy.xml
+hash	համար	the bare sign is վանդականիշ; reading before a number not found in an opened source	CLDR annotations/hy.xml
+percent	տոկոս	does not change; right in phonemes	CLDR main/hy.xml units
+permille	պրոմիլ	does not change	CLDR main/hy.xml units
+degc	աստիճան ըստ Ցելսիուսի	the short form	CLDR main/hy.xml units
+degf	աստիճան ըստ Ֆարենհայթի	the short form	CLDR main/hy.xml units
+deg	աստիճան		CLDR main/hy.xml units
+at	ըթ	the source: the sign is read ըթ or շնիկ	hy.wikipedia.org, @; CLDR annotations/hy.xml
+amp	և	right in phonemes; the sign itself is ամպերսանդ	ordinary usage
+slash	շեղ	CLDR; in speech also թեք գիծ	CLDR annotations/hy.xml
+underscore	ընդգիծ		CLDR annotations/hy.xml
+dot	կետ	CLDR միջակետ	CLDR annotations/hy.xml
+dash	-	silent in codes and telephone numbers	-
+colon_scale	unknown	no source for a reading	-
+colon_score	-	two numbers, the sign is not said	-
+ratio_cue	մասշտաբ;մասշտաբը;մասշտաբով;հարաբերություն;հարաբերությունը		hy.wikipedia.org, Մասշտաբ; hy.wikipedia.org, Հարաբերություններ (մաթեմատիկա)
+range	{}-ից մինչև {}	ablative of the first number, the second unchanged (տասներկուսից մինչև տասնութ)	hy.wikipedia.org, Հաշվարկման տասական համակարգ (1-ից մինչև 1 000 000)
+range_cue	էջ;էջեր;գլուխ;հոդված;կետ;տարիներ;տարեկան		ordinary usage
+range_date	{}-ից մինչև {}	as range	hy.wikipedia.org, Հաշվարկման տասական համակարգ
+sq2	քառակուսի մետր		CLDR main/hy.xml units
+cube	խորանարդ մետր		CLDR main/hy.xml units
+decimal	ստորակետ	the comma; CLDR rbnf/hy.xml has the misprint ստորակել; ամբողջ (whole) is also met	hy.wiktionary.org, ստորակետ
+thousands	space	U+00A0	CLDR main/hy.xml numbers
+months	հունվարի;փետրվարի;մարտի;ապրիլի;մայիսի;հունիսի;հուլիսի;օգոստոսի;սեպտեմբերի;հոկտեմբերի;նոյեմբերի;դեկտեմբերի	genitive	CLDR main/hy.xml dates
+weekdays	երկ=երկուշաբթի;երք=երեքշաբթի;չրք=չորեքշաբթի;հնգ=հինգշաբթի;ուր=ուրբաթ;շբթ=շաբաթ;կիր=կիրակի		CLDR main/hy.xml dates
+date_order	dmy	dd.MM.yy; in words the year comes first	CLDR main/hy.xml dates
+date_form	[{year} թվականի ]{month} {d}	day = cardinal with the article (քսաներեքը) or dative -ին for on that day; 23.09. is not read as a date	CLDR main/hy.xml dates
+date_cue	-	suffixes on the day	-
+time_full	ժամը {h}	hour with the article: ժամը յոթը	CLDR annotations/hy.xml
+time_form	{h} {m}	as the program does; CLDR 7:30 = յոթն անց կես	CLDR annotations/hy.xml
+time_zero	զրո {m}	not found in an opened source	ordinary usage
+time_cue	ժամը;ժամ		CLDR annotations/hy.xml
+hour_word	-	the word stands before the time: see time_cue	CLDR annotations/hy.xml; CLDR main/hy.xml units
+duration_form	{m} րոպե {s} վայրկյան	no plural after numbers	CLDR main/hy.xml units
+half	կես		CLDR rbnf/hy.xml
+quarter	մեկ քառորդ		CLDR rbnf/hy.xml
+threequarter	երեք քառորդ		CLDR rbnf/hy.xml
+number_abbr	№=համար;N=համար	not found in an opened source	ordinary usage
+abbr	մ.թ.ա.=մեր թվարկությունից առաջ;մ.թ.=մեր թվարկության;թ.=թվական	CLDR also has Քրիստոսից առաջ for the era	CLDR main/hy.xml dates
+million_abbr	M=միլիոն;bn=միլիարդ;մլն=միլիոն;մլրդ=միլիարդ	does not change	CLDR main/hy.xml numbers
+ext_said	unknown	no source	-

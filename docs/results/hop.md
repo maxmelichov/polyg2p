@@ -8,7 +8,9 @@ Notation (`tools/collapse_hop.py`): q/k̠, ø/œ, tone.
 
 Numbers: 1 to 100 are the published forms; larger ones digit by digit, zero as "qa hìita" (nothing).
 
-Sources: Wikipedia (Hopi language), Omniglot and languagesandnumbers.com.
+The spelling of the printed Bible (`ṅ`, `k̇`, macrons) is read too; no key to it was found, its acute is taken as the stress.
+
+Sources: Wikipedia (Hopi language); P. D. Seaman in "Numeral Systems of the World's Languages" (Chan, Numeralbank copy).
 
 ## Scores
 

@@ -1,0 +1,130 @@
+// Ternate (Ternate and Halmahera, North Moluccas), Latin letters after the Indonesian model: c = [t͡ʃ], j = [d͡ʒ], ny = [ɲ], ng = [ŋ], y = [j],
+// r = the flap [ɾ]; a doubled last vowel is long and stressed.
+// Sources: F. S. Watuseke, "The Ternate language" (Pacific Linguistics A-73, 1991: letters, long vowels, numbers; note on the word stress by
+// the editor C. L. Voorhoeve); Wikipedia "Ternate language" (phonemes after Hayami-Allen 2001).
+// Stress: the last syllable but one; a written accent or a doubled last vowel moves it. Compounds with a one-syllable second part (dagimói)
+// have it at the end, which the spelling does not show. The glottal stop before a first vowel and between like vowels is not phonemic: left out.
+// Numbers: nyagimói se rimói 11, raturomdidi se rimói 201, calamói raturomtoha nyagirara se raha 1564; a million is the Indonesian juta (not in the
+// source).
+// 0 is read in Indonesian; this is our choice, no source for the language says so.
+name = Ternate
+alias = ternate tft-id
+script = Latn
+gold = tft_latn_broad tft_latn_narrow
+thousands = .
+numbers = id
+decimal = koma
+
+[classes]
+V = a e i o u
+
+[map]
+a > a
+e > e
+é > ˈe
+è > ˈe
+i > i
+o > o
+u > u
+á > ˈa
+í > ˈi
+ó > ˈo
+ú > ˈu
+aa > ˈaː / _#
+ee > ˈeː / _#
+ii > ˈiː / _#
+oo > ˈoː / _#
+uu > ˈuː / _#
+b > b
+c > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+n > ŋ / _k
+ng > ŋ
+ngg > ŋɡ
+ny > ɲ
+p > p
+r > ɾ
+s > s
+t > t
+w > w
+y > j
+// letters of loans and foreign names
+kh > h
+sy > s
+q > k
+v > f
+x > ks
+z > z
+' > 0
+- > 0
+
+[stress]
+penult
+
+[clitics]
+se
+ma
+ne
+
+[num]
+%card
+1: rimói
+2: romdidi
+3: raange
+4: raha
+5: romtoha
+6: rara
+7: tomdí
+8: tufkange
+9: sio
+10: nyagi<%u<[ se >>]
+100: ratu<%u<[ >%r>]
+1000: cala<%u<[ >%r>]
+10000/1000: cala<%u<[ se >>]
+1000000: juta <<[ >%r>]
+%u
+1: mói
+2: =%card=
+%r
+1: se =%card=
+10: =%card=
+
+[symbols]
+& = se
+
+[letters]
+// the Indonesian names of the letters
+a = a
+b = be
+c = t͡ʃe
+d = de
+e = e
+f = ef
+g = ɡe
+h = ha
+i = i
+j = d͡ʒe
+k = ka
+l = el
+m = em
+n = en
+o = o
+p = pe
+q = ki
+r = er
+s = es
+t = te
+u = u
+v = fe
+w = we
+x = eks
+y = je
+z = zet

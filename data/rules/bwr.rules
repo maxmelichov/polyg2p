@@ -1,0 +1,114 @@
+// Bura-Pabir (Borno, Adamawa; Nigeria), Latin orthography.
+// Source, read 2026-12-23: https://en.wikipedia.org/wiki/Bura_language: "Orthography": the spelling of the Bura-English Dictionary (2010) is "similar to that of Hausa" with ɓ ɗ ə ƙ, and tl ɬ, dl ɮ, gh ɣ; "Phonology": the sounds.
+// c t͡ʃ, j d͡ʒ, sh ʃ, y j are the values of Hausa; ts dz zh ny kh go by the sound table: t͡s d͡z ʒ ɲ x, our reading. ƙ is kʼ. The stops and fricatives behind a nasal are single sounds in the
+// table, nasal and consonant here. Tone is not written and not shown.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Bura.htm (M. A. Muazu and F. Balami): 1 to 30, the tens, 100, 200, 1000, 2000, the first list there, spelled with these
+// letters here without tone (9 with ð there, dl here). What follows a hundred with ka is our guess. No word for zero was found.
+// 0 is read in Hausa; this is our choice, no source for the language says so.
+// The count follows the word for thousand, so 20,001 would sound like 21,000: above 10,000 only round thousands have words here, the others are read in Hausa.
+name = Bura-Pabir
+alias = bura pabir babur bura-ng
+script = Latn
+numbers = ha
+status = unmeasured
+thousands = ,
+apostrophe = ʼ
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[classes]
+K = k g ƙ
+
+[pre]
+['’‘`] > ʼ
+ǝ > ə
+bʼ > ɓ
+dʼ > ɗ
+kʼ > ƙ
+gh > ɣ
+ng > ŋg
+n > ŋ / _{K} | _ɣ
+
+[map]
+a > a
+b > b
+ɓ > ɓ
+c > t͡ʃ
+ch > t͡ʃ
+d > d
+ɗ > ɗ
+dl > ɮ
+dz > d͡z
+e > e
+ə > ə
+f > f
+g > ɡ
+ɣ > ɣ
+h > h
+i > i
+j > d͡ʒ
+k > k
+ƙ > kʼ
+kh > x
+l > l
+m > m
+n > n
+ŋ > ŋ
+ny > ɲ
+o > o
+p > p
+q > k
+r > r
+s > s
+sh > ʃ
+t > t
+tl > ɬ
+ts > t͡s
+u > u
+v > v
+w > w
+x > ks
+y > j
+z > z
+zh > ʒ
+ʼ > ʔ
+
+[stress]
+none
+
+[num]
+%spellout
+1: ntang
+2: suɗa
+3: makər
+4: fwar
+5: ntifu
+6: nkwa
+7: murfa
+8: cisu
+9: umdla
+10: kuma
+11: kum ka ntank
+12: kumya >>
+16: kumya kwa
+17: kumya >>
+20: sur kumari[ ka >%e>]
+30: makumari[ ka >%e>]
+40: fur kumari[ ka >%e>]
+50: ntuf kumari[ ka >%e>]
+60: kwa kumari[ ka >%e>]
+70: murf kumari[ ka >%e>]
+80: cis kumari[ ka >%e>]
+90: umdla kumari[ ka >%e>]
+100: aru pal[ ka >%e>]
+200: aru <<[ ka >%e>]
+1000: dubu pal[ ka >%e>]
+2000: dubu <<[ ka >%e>]
+10001: =%none=
+11000/1000: dubu <<
+%e
+1: tank
+2: =%spellout=

@@ -1,0 +1,10 @@
+# type, input, expected words, source
+1	6 × 3 = 18	šesť krát tri rovná sa osemnásť	sk.wikipedia.org, Násobenie
+1	−12 °C	mínus dvanásť stupňov Celzia	CLDR main/sk.xml units
+2	od 01.07. do 30.09.	od prvého júla do tridsiateho septembra	CLDR main/sk.xml dates
+3	výsledok 48 min 12 s	výsledok štyridsaťosem minút dvanásť sekúnd	CLDR main/sk.xml units
+4	25 000	dvadsaťpäť tisíc	CLDR main/sk.xml numbers
+5	12 až 15 %	dvanásť až pätnásť percent	CLDR main/sk.xml units
+9	¾	tri štvrtiny	CLDR rbnf/sk.xml
+10	50 pred n. l.	päťdesiat pred naším letopočtom	CLDR main/sk.xml dates
+11	3 m²	tri metre štvorcové	CLDR main/sk.xml units

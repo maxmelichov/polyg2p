@@ -90,6 +90,15 @@ fn tagged(c: &[char], nu: &[(usize, usize)]) -> Accent {
     }
 }
 
+/// Is the word read alike whatever the tagger says? `code`: its stress code; `at`: its stress is written, or it has none.
+fn settled(c: &[char], nu: &[(usize, usize)], code: Option<&str>, at: bool) -> bool {
+    let code = code.filter(|v| v.starts_with(|d: char| d.is_ascii_digit()));
+    // one nucleus has the stress, and only a and e on their own have two lengths
+    let one = matches!(nu, [(s, e)] if e - s == 2 || !matches!(c[*s], 'a' | 'e'));
+    let o = nu.iter().filter(|n| c[n.0] == 'o').count();
+    (at || one || code.is_some()) && code.map_or(0, |v| v.chars().count().saturating_sub(2)) >= o
+}
+
 /// Replaces the tagger's reading with a stress code: `<nucleus><l|s>`, then optionally `l` or `s` for each `o`.
 fn apply_code(a: &mut Accent, code: &str, c: &[char], nu: &[(usize, usize)]) {
     let mut v = code.chars();
@@ -112,9 +121,18 @@ pub fn tagger_and_code(w: &str, code: &str) -> (String, String) {
 }
 
 pub fn word(w: &str) -> String {
+    read(w, true)
+}
+
+/// `word` with every stress and length the tagger decides left at the first nucleus, short: the same letters are read.
+pub fn untagged(w: &str) -> String {
+    read(w, false)
+}
+
+fn read(w: &str, tagger: bool) -> String {
     let lw = w.to_lowercase();
     if lw.contains('-') {
-        return lw.split('-').filter(|p| !p.is_empty()).map(word).filter(|p| !p.is_empty()).collect::<Vec<_>>().join("");
+        return lw.split('-').filter(|p| !p.is_empty()).map(|p| read(p, tagger)).filter(|p| !p.is_empty()).collect::<Vec<_>>().join("");
     }
     // written accents: grave is a short vowel, acute and tilde a long one
     use unicode_normalization::UnicodeNormalization;
@@ -133,13 +151,15 @@ pub fn word(w: &str) -> String {
     let nu = nuclei(&c);
     let plain: String = c.iter().collect();
     let mut a = Accent { at: None, long: false, short_o: vec![false; c.len()] };
+    let written = written.and_then(|(p, l)| Some((nu.iter().position(|n| (n.0..=n.1).contains(&p))?, l)));
     if !nu.is_empty() {
-        a = tagged(&c, &nu);
-        if let Some(code) = res().lex.as_ref().and_then(|l| l.get(&plain)) {
+        let code = res().lex.as_ref().and_then(|l| l.get(&plain));
+        a = if !tagger || settled(&c, &nu, code, written.is_some() || UNSTRESSED.contains(&plain.as_str())) { Accent { at: Some(0), ..a } } else { tagged(&c, &nu) };
+        if let Some(code) = code {
             apply_code(&mut a, code, &c, &nu);
         }
     }
-    if let Some((k, long)) = written.and_then(|(p, l)| Some((nu.iter().position(|n| (n.0..=n.1).contains(&p))?, l))) {
+    if let Some((k, long)) = written {
         a.at = Some(k);
         a.long = long;
     } else if UNSTRESSED.contains(&plain.as_str()) {
@@ -218,6 +238,8 @@ fn render(c: &[char], nu: &[(usize, usize)], a: &Accent) -> String {
             ('d', Some('z')) => ("dz", true, 2),
             ('s', Some('h')) => ("ʃ", true, 2),
             ('b', _) => ("b", true, 1),
+            // ck in names (Blacks, Rock); before a vowel it is c + k (Trockis)
+            ('c', Some('k')) if c.get(i + 2).is_none_or(|x| !"aąeęėiįyouųū".contains(*x)) => ("k", true, 2),
             ('c', _) => ("ts", true, 1),
             ('č', _) => ("tʃ", true, 1),
             ('d', _) => ("d", true, 1),
@@ -375,10 +397,34 @@ pub fn symbol(c: char) -> Option<&'static str> {
 
 #[cfg(test)]
 mod tests {
+    use super::*;
     use crate::{G2p, Lang};
 
     fn p(t: &str) -> String {
         G2p::new(None).phonemize(t, Lang::Lt)
+    }
+
+    /// Where the tagger is not asked, it would have changed nothing.
+    #[test]
+    fn settled_words_do_not_need_the_tagger() {
+        let mut asked = 0;
+        for w in ["o", "po", "nuo", "kad", "šis", "ką", "ne", "namas", "oras", "ponas", "vandenį", "mokykla", "kas", "bus", "gražus", "ledas"] {
+            let c: Vec<char> = w.chars().collect();
+            let (nu, code) = (nuclei(&c), res().lex.as_ref().and_then(|l| l.get(w)));
+            if !settled(&c, &nu, code, UNSTRESSED.contains(&w)) {
+                asked += 1;
+                continue;
+            }
+            let mut a = tagged(&c, &nu);
+            if let Some(code) = code {
+                apply_code(&mut a, code, &c, &nu);
+            }
+            if UNSTRESSED.contains(&w) {
+                a.at = None;
+            }
+            assert_eq!(render(&c, &nu, &a), word(w), "{w}");
+        }
+        assert!((1..16).contains(&asked), "{asked}");
     }
 
     #[test]

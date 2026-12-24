@@ -4,17 +4,24 @@
 // Numbers: 1 to 200, 1000 and 2000 from Chan's "Numeral Systems of the World's Languages" (Numeralbank copy),
 // "Tsonga" (S. J. Lee; D. Langa and M. Simbine: 6 to 9 are also said 5 + n in Mozambique); timiliyoni, tibiliyoni as
 // in the FLORES-200 sentences. The parts follow each other without a link.
+// The Mozambican norm (Xichangana; A. Ngunga and O. Faquir, Padronização da Ortografia de Línguas Moçambicanas, 2012, chapter 2.16) is read too: b' d' implosive, sv zv bz the
+// labio-alveolar (whistled) sounds, xj the voiced partner of x (xjaru "jug").
 name = Tsonga
 alias = tso ts-za shangaan
 script = Latn
 decimal = poyinti
+numbers = en-gb
 minus = susa
 range = ku ya eka
 unit_first = yes
+apostrophe = ʼ
 
 [classes]
 V = a e i o u
 C = b c d f g h j k l m n p q r s t v w x y z
+
+[pre]
+[’ʼ‘ʻꞌ`´] > '
 
 [map]
 a > a
@@ -23,6 +30,13 @@ i > i
 o > ɔ
 u > u
 b > b
+// the letters of the Mozambican norm
+b' > ɓ
+d' > ɗ
+bz > b͡ʐ
+sv > ʂ
+zv > ʐ
+n'q > ŋǃ
 bh > bʱ
 bv > b͡v
 by > bj
@@ -48,7 +62,6 @@ m > m
 mh > mʱ
 n > n
 n' > ŋ
-n’ > ŋ
 ng > ŋɡ
 ngh > ŋɡʱ
 nh > nʱ
@@ -76,7 +89,7 @@ v > β
 vh > v
 w > w
 x > ʃ
-xj > ʃ
+xj > ʒ
 y > j
 // the final y of names
 y > i / {C}_# | {C}_{C}

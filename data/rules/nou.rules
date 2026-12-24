@@ -1,0 +1,82 @@
+// Ewage or Notu (Oro Province, Papua New Guinea), the spelling of the New Testament.
+// Sources: Wikipedia "Ewage language" (after D. and M. Parrington 1994: consonants m n ɲ t k b d ɡ, ᵐb ⁿd ᵑɡ, dz ndz, ɸ s ɣ, ɾ w j, vowels i u ɛ ɔ a); J. Smallhorn, "The Binanderean languages of
+// Papua New Guinea" (Pacific Linguistics 625, 2011: ng is ŋ at the start of a word and ŋɡ inside it; w is β before i and e; the ɸ of these languages is spelled p or f).
+// p is ɸ; v, which stands mostly before e and i, is the same β as w there. j is dz. e and o are ɛ and ɔ.
+// g stands for both ɡ and ɣ of the phonology; the texts do not part them and it is read ɡ. Stress is not described in the sources opened.
+// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Ewage-Notu
+alias = ewage notu ewage-notu
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > a
+e > ɛ
+i > i
+o > ɔ
+u > u
+b > b
+d > d
+g > ɡ
+j > d͡z
+k > k
+m > m
+n > n
+ng > ŋ ɡ
+ng > ŋ / #_
+ny > ɲ
+p > ɸ
+r > ɾ
+s > s
+t > t
+v > β
+w > w
+w > β / _[ie]
+y > j
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+h > h
+l > l
+q > k
+x > ks
+z > z
+
+[stress]
+none
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

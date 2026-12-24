@@ -1,0 +1,264 @@
+// West Flemish (West-Vlams), the spelling of the West Flemish Wikipedia (Standoardvlams 1.3); older spellings with aa ij ae are read as in Dutch.
+// Sources: West Flemish Wikipedia "Wikipedia:SV V1.3" (every rule of that spelling with a description of the sound: oa ou uu y èi ei êe ôo
+// ôa sch, g ch said as h, h not said, -en written -n); English Wikipedia "West Flemish" (IPA: e æ, i ɛ, u ɐ, ou ʊ, ie iː, ij i, au ɔu,
+// eu ø, sch ʃh, g ch ɦ h, long n of weunn). What both leave open follows Dutch, as the spelling page says: open and closed
+// syllables, consonants, final b d v z = p t f s, stress on the root (English Wikipedia "Dutch phonology").
+// The towns differ, above all in êe ôo ôa, sch and the short vowels; one value is given for each spelling.
+// Numbers: the West Flemish Wikipedia's pages of the numbers 0 to 20, 30, 100, 1000 ("Elve is 't getal 11"), with vêertig 40 and tjestig 60 from its page on 1990; viftig, zeevntig
+// and neegntig are formed on viftiene, zeevntiene and neegntiene; tachntig 80 after tachntigste "80th" on its page 1993; units before tens (enentwientig).
+name = West Flemish
+alias = west-vlaams westvlaams vlaemsch
+script = Latn
+status = unmeasured  // no public word list with transcriptions
+
+[classes]
+V = a e i o u y é è ê ë í ï ó ô ö á à â ú û ü ə
+FV = a e i o u y é è ê ë í ï ó ô ö á à â ú û ü
+C = b c d f g h j k l m n p q r s t v w x z χ š ŋ
+// ch ng sch close the syllable
+LC = b c d f g h j k l m n p q r s t v w z
+ON = b d f g h j k l m n p r s t v w z š bl br dr dw fl fr gl gr kl kn kr kw pl pr sl sm sn sp st str spr spl tr tw vl vr wr zw šh šr
+PV = a aː ɑ æ ɛ ɛː e eː ə i iː ɪ o oː ɔ ɔː u ʊ y ɐ øː œ
+K = p b t d k f v s z ʃ ʒ h ɦ m n ŋ l r j w ɡ
+B = b d v z ɦ
+P = p t f s h
+VL = p t k f s ʃ h
+
+[pre]
+['’ʼ] > 0
+ssch > š
+sch > š / _({C}|#|e#|en#)
+sch > šh
+sj > š
+ch > χ
+ck > kk
+ng > ŋ
+nk > ŋk
+tie > sie / {V}{C}*_#
+// prefixes with an unstressed vowel
+e > ə / #(b|g)_{ON}~(e(n|r|l|s|t|m|ns|rs|ls)?#){FV} | #v_r{ON}~(e(n|r|l|s|t|m|ns|rs|ls)?#){FV} | #v_r{FV}
+// unstressed endings
+e > ə / {V}{C}+_# | {V}{C}+_(n|r|l|m|s|t|rs|ls|ns|re|le|ne|de|ste)# | #{C}?_#
+e > ə / {FV}{C}+_[rl]{V} | {FV}{C}+_[rln]({C}|tj){V} | (ei|ou|y|ie|oe|uu)_(r|n|rs|ns)?#
+// the diminutive -eke (huzeke), not -theke; wereld, weireld
+e > ə / {FV}{C}+~h_kəs?# | {FV}{C}*šh_kəs?# | {FV}r_ld
+i > ə / {V}{C}+_(ke?|ks|kste|kn|ge?|gn)# | {V}{C}*l_kk?{V}
+
+[map]
+a > ɑ
+a > aː / _{LC}{V} | _#
+á > aː
+à > ɑ
+â > aː
+aa > aː
+ae > aː
+aai > aːi̯
+oai > ɔːi̯
+ai > ɑi̯
+au > ɔu̯
+auw > ɔu̯
+auw > ɔu̯ w / _{V}
+e > æ
+e > eː / _{LC}{FV} | _{LC}ə | _#
+é > eː
+è > ɛ
+ê > j ɪ
+êe > j ɪ
+ee > eː
+eeu > eːu̯
+eeuw > eːu̯
+eeuw > eːu̯ w / _{V}
+êeuw > j ɪ u̯
+ë > ə
+ei > ɛi̯
+ei > ɛː / _r
+èi > ɛː
+eu > øː
+ey > ɛi̯
+ə > ə
+i > ɛ
+i > i / _{LC}{V} | _# | _{V} | {V}{C}*{C}_š(ə|n)?#
+í > i
+ï > i
+ie > iː
+ie > i / _ŋ
+ij > i
+o > ɔ
+o > oː / _{LC}{V} | _#
+ó > oː
+ô > w ɔ
+ôo > w ɔ
+oo > oː
+ooi > oːi̯
+oa > ɔː
+ôa > w ɔ
+oe > u
+oei > ui̯
+oi > ɔi̯
+ou > ʊ
+ouw > ɔu̯
+ouw > ɔu̯ w / _{V}
+ö > œ
+u > ɐ
+u > y / _{LC}{V} | _#
+ú > y
+û > y
+ü > y
+uu > y
+ui > y
+y > i
+b > b
+bb > b
+c > k
+c > s / _[eiy]
+χ > h
+χs > k s
+d > d
+dd > d
+dt > t
+f > f
+ff > f
+g > ɦ
+gg > ɦ
+gn > ɦ n
+h > 0
+χt > h t
+j > j
+k > k
+kk > k
+l > l
+ll > l
+m > m
+mm > m
+n > n
+nn > n
+nn > nː / _#
+ŋ > ŋ
+ŋk > ŋ k
+ŋg > ŋ
+p > p
+pp > p
+ph > f
+q > k
+qu > k w
+r > r
+rr > r
+s > s
+ss > s
+š > ʃ
+šh > ʃ h
+t > t
+tt > t
+th > t
+v > v
+vv > v
+w > w
+wr > v r / #_
+ww > w
+x > k s
+z > z
+zz > z
+zj > ʒ
+
+[post]
+{B} > {P} / _# | _{VL}
+// -n after a consonant is a syllable (bakkn), ŋ after k
+kn > k ŋ̩ / _#
+n > n̩ / {K}_#
+n > n / ({PV}|r|l|n)_#
+l > l̩ / {K}_#
+l > l / (r|l|w|j)_#
+æ > ə / und_rt#
+
+[stress]
+2 / #(b|ɦ)ə{ON}?{*}*_
+2 / #və(r){*}*_
+initial
+
+[words]
+et ət
+e ə
+de də
+ne nə
+me mə
+te tə
+ze zə
+je jə
+ge ɦə
+we wə
+en æn
+hoenderd ˈundərt
+miljoen mɛljˈun
+den dən
+nen nən
+
+[clitics]
+'t 'n 'k 's t n k s d an da dat by d'r in ip is it lik met mo moa noa of om on tout up va van vo voe wos zyn es
+
+[num]
+%main
+0: nul
+1: een
+2: twêe
+3: drie
+4: viere
+5: vuve
+6: zesse
+7: zeevne
+8: achte
+9: neegn
+10: tiene
+11: elve
+12: twolve
+13: dertiene
+14: veertiene
+15: viftiene
+16: zestiene
+17: zeevntiene
+18: achttiene
+19: neegntiene
+20: twientig
+21: >%en>twientig
+30: dertig
+31: >%en>dertig
+40: vêertig
+41: >%en>vêertig
+50: viftig
+51: >%en>viftig
+60: tjestig
+61: >%en>tjestig
+70: zeevntig
+71: >%en>zeevntig
+80: tachntig
+81: >%en>tachntig
+90: neegntig
+91: >%en>neegntig
+100: hoenderd[ >>]
+200: <%vor<hoenderd[ >>]
+1000: duusd[ >>]
+2000: <%vor< duusd[ >>]
+1000000: e miljoen[ >>]
+2000000: <%vor< miljoen[ >>]
+%vor
+1: een
+2: twêe
+3: drie
+4: vier
+5: vuuf
+6: zes
+7: zeevn
+8: acht
+9: neegn
+10: =%main=
+12: twolf
+13: =%main=
+%en
+1: eenën
+2: twêeën
+3: drieën
+4: vierën
+5: vuufën
+6: zesën
+7: zeevnën
+8: achtën
+9: neegnën

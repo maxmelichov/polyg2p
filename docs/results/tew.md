@@ -4,9 +4,10 @@ Rio Grande Tewa in the San Juan dictionary spelling: ay eː, ee iː, oe oː, ä 
 
 Notation (`tools/collapse_tew.py`): tone letters against accents only.
 
-No numbers: no checked list. Texts without accents are read with low tones throughout.
+Numbers: R. Speirs in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), to 100 (101 to 199 by the same pattern); above that digit by digit, 0 with the English word.
+The letters of the Bible text ˀ (glottal stop), ḏ (flap, after Speirs) and the hook ̖ of nasal vowels are read. Texts without accents are read with low tones throughout.
 
-Sources: Wikipedia (Tewa language).
+Sources: Wikipedia (Tewa language), Speirs's notes to the numeral list.
 
 ## Scores
 

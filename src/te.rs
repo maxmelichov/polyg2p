@@ -98,7 +98,9 @@ fn cons(off: u32) -> &'static str {
         0x15 => "k", 0x16 => "kʰ", 0x17 => "ɡ", 0x18 => "ɡʰ", 0x19 => "ŋ",
         0x1A => "c", 0x1B => "cʰ", 0x1C => "ɟ", 0x1D => "ɟʰ", 0x1E => "ɲ",
         0x1F => "ʈ", 0x20 => "ʈʰ", 0x21 => "ɖ", 0x22 => "ɖʰ", 0x23 => "ɳ",
-        0x24 => "t", 0x25 => "tʰ", 0x26 => "d", 0x27 => "dʰ", 0x28 | 0x29 => "n",
+        0x24 => "t", 0x25 => "tʰ", 0x26 => "d", 0x27 => "dʰ", 0x28 => "n",
+        // U+0C29 is unassigned: word() writes ౘ ౙ with it
+        0x29 => "t͡s",
         0x2A => "p", 0x2B => "pʰ", 0x2C => "b", 0x2D => "bʰ", 0x2E => "m",
         0x2F => "j", 0x30 => "ɾ", 0x31 => "r", 0x32 => "l", 0x33 => "ɭ", 0x34 => "ɻ", 0x35 => "ʋ",
         0x36 => "ʃ", 0x37 => "ʂ", 0x38 => "s", 0x39 => "h",
@@ -118,10 +120,22 @@ fn vowel(v: u32) -> &'static str {
 const CFG: Cfg = Cfg { base: indic::TELU, inh: "a", cons, vowel, voicing: false, final_virama: "", anu_m: false };
 
 pub fn word(lw: &str) -> String {
-    // ౘ ౙ (archaic ts / dz letters) read as చ జ
-    let w = lw.replace('ౘ', "చ").replace('ౙ', "జ");
+    // ౘ ౙ are the dental affricates; both are read as t͡s and the sounds of ౙ voiced afterwards
+    let w = lw.replace(['ౘ', 'ౙ'], "\u{0C29}");
     // ర్ర is the trill r (not a long flap), ళ్ల a long ɭ (the gold's reading)
-    dravid::word(&w, &CFG).replace("ɾː", "r").replace("ɭl", "ɭː")
+    let ph = dravid::word(&w, &CFG).replace("ɾː", "r").replace("ɭl", "ɭː");
+    if !lw.contains('ౙ') {
+        return ph;
+    }
+    // one sound for each letter, a doubled letter counting once
+    let single = lw.replace("ౘ్ౘ", "ౘ").replace("ౙ్ౙ", "ౙ");
+    let mut parts = ph.split("t͡s");
+    let mut out = parts.next().unwrap_or("").to_string();
+    for (c, p) in single.chars().filter(|c| matches!(c, 'ౘ' | 'ౙ')).zip(parts) {
+        out.push_str(if c == 'ౙ' { "d͡z" } else { "t͡s" });
+        out.push_str(p);
+    }
+    out
 }
 
 #[cfg(test)]
@@ -144,6 +158,8 @@ mod tests {
             ("గుర్రము", "ɡˈuramu"),
             ("కాళ్లు", "kˈaːɭːu"),
             ("ఎంత", "ˈenta"),
+            ("ఆలకింౘు", "ˈaːlakinʦu"),
+            ("ౙాబిల్లి", "ʣˈaːbilːi"),
         ] {
             assert_eq!(p(w), e, "{w}");
         }

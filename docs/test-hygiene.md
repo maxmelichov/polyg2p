@@ -9,3 +9,8 @@ Three roles per evaluation file: **train**, **dev** (look as often as needed), *
 * Agreement with another G2P is reported as "agreement with <name>", not as accuracy.
 * An erroneous manifest row is never edited or deleted (the append-only check would fail). Append a corrected row; the check treats a row whose path column is a path and whose hash column is 64 hex digits (swapped columns) as void. Done once: the two Slovenian stress rows of 9964467.
 * A pin for a removed rule is retired, not deleted: its file stays (hash unchanged) and gets a new manifest row whose note says RETIRED. Done for `tests/en_read_cases.tsv` when the English keyword rules were removed.
+* A list too small to keep words apart (fewer than about 25) is not split: the page says so and gives "k of n words", without a score in `docs/languages.md`.
+* Lists of 2026-12-22 (`tools/cldf_gold.py`, `wikt_appendix_gold.py`, `concept_gold.py`, `pairs_gold.py`): to learn the format of the sources, about a dozen rows of each were
+  printed before they were split, test words among them (NorthEuraLex vep sma smj smn; Johansson et al. ay cbi guc one pbb qui sux zun; IE-CoR bho cu mag
+  pal peo sog txb xcl xto; the first rows of tok). No rule was made from them. The Papiamento list was seen whole and has no held-out part.
+* `tools/compare_espeak.py` and `eval_rules.py --blind` read development words only.

@@ -1,0 +1,8 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/ee.tsv; number words: data/rules/ee.rules)
+1	8%	enyi le alafa me	rows percent
+2	08/05/2019	atɔ̃ deasiamime akpe eve kple wuiasieke	rows date_order date_form months
+2	10/12	wuieve kele	rows date_order date_form months
+4	8.3	enyi kple kakɛ etɔ̃	rows decimal
+5	20-25	blaeve vaseɖe blaeve vɔ atɔ̃	rows range
+9	12M	miliɔn wuieve	rows million_abbr
+9	8 €	enyi euro	rows eur

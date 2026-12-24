@@ -1,0 +1,110 @@
+// Aché (Guayaki, Paraguay), the school alphabet (UNICEF and Ministry of Education, "Pueblo Aché", 2022): a ã b ch d e ẽ f g i ĩ dj k ll m n o õ p r t u
+// w y and the apostrophe. The nasal sign is typed as tilde, diaeresis or circumflex.
+// Letter values: Wikipedia "Aché language" (table of sounds and letters after E.-M. Roessler 2008) and SAPhon "Aché": f ɸ, v β, ll j, dj d͡ʒ, ch t͡ʃ,
+// y ɨ, mb nd ndj ng prenasalised (written m b, n d in the output). Aché allows clusters (breke, krumi).
+// No source gives a stress rule, and transcribed words differ: none.
+// Numbers: Roessler in Chan's "Numeral Systems of the World's Languages": a system made for the schools, to 99, spelled as she gives it;
+// 0 is illã "there is none". From 100 on the Spanish words (borrowed).
+name = Aché
+alias = ache aché guayaki guayakí
+script = Latn
+status = unmeasured
+apostrophe = ʼ always
+decimal = cóma
+numbers = es-419
+minus = ménos
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[pre]
+(ꞌ|´) > ʼ
+[äâ] > ã
+[ëê] > ẽ
+[ïî] > ĩ
+[öô] > õ
+[üû] > ũ
+[ÿŷ] > ỹ
+á > a
+é > e
+í > i
+ó > o
+ú > u
+ý > y
+
+[map]
+a > a
+ã > ã
+b > b
+ch > t͡ʃ
+d > d
+dj > d͡ʒ
+e > e
+ẽ > ẽ
+f > ɸ
+g > ɡ
+ng > ŋɡ
+i > i
+ĩ > ĩ
+k > k
+ll > j
+m > m
+n > n
+ñ > ɲ
+o > o
+õ > õ
+p > p
+r > ɾ
+t > t
+u > u
+ũ > ũ
+v > β
+w > w
+y > ɨ
+ỹ > ɨ̃
+ʼ > ʔ
+// letters of Guarani and Spanish words
+c > k
+c > s / _[ei]
+h > h
+j > d͡ʒ
+l > l
+qu > k
+q > k
+rr > r
+s > s
+x > ʃ
+z > s
+
+[stress]
+none
+
+[words]
+// Spanish signs
+ý i
+ciénto sjˈento
+púnto pˈunto
+cóma kˈoma
+ménos mˈenos
+pór poɾ
+
+[num]
+%cardinal
+0: illã
+1: etakrã
+2: mirõ
+3: brewipychã
+4: chengypychã
+5: ipo
+6: wachapa
+7: djypetã
+8: chãtapa
+9: tõwachu
+10: etakrã tapa
+11: etakrã >>
+20: <<tapa[ >>]
+100: =%none=
+[symbols]
+% = pór ciénto

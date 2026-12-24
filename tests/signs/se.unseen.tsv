@@ -1,0 +1,8 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/se.tsv; number words: data/rules/se.rules)
+1	8%	gávcci proseantta	rows percent
+1	3 & 5	golbma ja vihtta	rows amp
+4	8,3	gávcci rihkku golbma	rows decimal
+9	12M	guoktenuppe-lohkái miljonat	rows million_abbr
+9	8 €	gávcci euro	rows eur
+10	25 o.Kr.	guokte-logi-vihtta ovdal Kristtusa	rows abbr
+11	20 m²	guokte-logi neliömehtera	rows sq2

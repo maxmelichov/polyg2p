@@ -1,0 +1,13 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+times	tayms		war.wikipedia.org, "Pagpilo-pilo": "Tayms"
+div	dibisyun	name of the operation	war.wikipedia.org, "Pagtunga-tunga"
+eq	katumbas han		data/rules/war.rules
+plus	dugangan hin		data/rules/war.rules
+minus	minus		data/rules/war.rules
+percent	porsyento		data/rules/war.rules
+deg	grado		data/rules/war.rules
+amp	ngan		data/rules/war.rules
+decimal	punto		data/rules/war.rules
+usd	dolyar		data/rules/war.rules
+eur	euro		data/rules/war.rules
+gbp	libra		data/rules/war.rules

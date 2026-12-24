@@ -1,0 +1,56 @@
+# Tamil (ta). `{}` = place of the number. CLDR = CLDR 48 ta.xml; tawiki = Tamil Wikipedia (first part of the dump 2026-12).
+pm	கூட்டல் கழித்தல்	names of the two operations	CLDR annotation
+ge	{}ஐ விட அதிகம் அல்லது சமம்	the ending ஐ joins the number: பத்தை, பதினெட்டை	CLDR annotation
+le	{}ஐ விடக் குறைவு அல்லது சமம்	the ending ஐ joins the number: பத்தை, பதினெட்டை	CLDR annotation
+gt	{}ஐ விட அதிகம்	the ending ஐ joins the number: பத்தை, பதினெட்டை	CLDR annotation இதைவிட அதிகமாக
+lt	{}ஐ விடக் குறைவு	the ending ஐ joins the number: பத்தை, பதினெட்டை	CLDR annotation இதைவிடக் குறைவாக
+ne	சமம் அல்ல		CLDR annotation
+approx	சுமார்	before the number	tawiki "சுமார் 55 மில்லியன்"
+times	பெருக்கல்	already so; the name of the operation	CLDR annotation
+times_dim	பெருக்கல்	doubtful: no example with a word found	CLDR annotation
+div	வகுத்தல்	already so; the name of the operation	CLDR annotation
+eq	சமம்		CLDR annotation
+plus	கூட்டல்		CLDR annotation
+minus	மைனஸ்	CLDR கழித்தல் is the subtraction	tawiki "மைனஸ் 80 செல்சியஸ்"
+minus_temp	மைனஸ் {}	extra key	tawiki "மைனஸ் 80 செல்சியஸ்"
+hash	எண்		tawiki "அறை எண் 305"
+percent	சதவீதம்		CLDR units
+permille	ஆயிரத்தில் {}	CLDR annotation ஆயிர வீதம்	tawiki "ஆயிரத்தில் ஒன்றுக்கும்"
+degc	டிகிரி செல்சியஸ்		CLDR units
+degf	டிகிரி ஃபாரன்ஹீட்		CLDR units
+deg	டிகிரி		CLDR annotation
+at	அட்		program
+amp	மற்றும்		program
+slash	சாய்கோடு	src/codes.rs has ஸ்லாஷ்	tawiki "சாய்கோடு (/)"; CLDR annotation
+underscore	அடிக்கோடு	in src/codes.rs already	tawiki "அடிக்கோடு (_)"
+dot	புள்ளி	in web addresses டாட்	program
+dot_web	டாட்	extra key	tawiki "வரலாறு டாட் காம்"
+dash	-	silent	
+colon_scale	unknown		
+colon_score	-	the two numbers alone; no source for a word	
+range	{} முதல் {} வரை		tawiki "985 முதல் 1070 வரை"
+range_date	{} முதல் {} வரை		tawiki "985 முதல் 1070 வரை"
+sq2	சதுர மீட்டர்		CLDR units
+cube	கன மீட்டர்		CLDR units
+decimal	புள்ளி		program
+thousands	,	groups 3-2-2	CLDR numbers ta
+date_order	dmy		CLDR dates ta
+date_form	{d} {month}[ {year}]	right with a year	CLDR dates ta
+months	ஜனவரி;பிப்ரவரி;மார்ச்;ஏப்ரல்;மே;ஜூன்;ஜூலை;ஆகஸ்ட்;செப்டம்பர்;அக்டோபர்;நவம்பர்;டிசம்பர்		CLDR dates ta
+weekdays	திங்=திங்கட்கிழமை;செவ்=செவ்வாய்க்கிழமை;புத=புதன்கிழமை;வியா=வியாழக்கிழமை;வெள்=வெள்ளிக்கிழமை;சனி=சனிக்கிழமை;ஞாயி=ஞாயிற்றுக்கிழமை	the short forms are CLDR's; CLDR's long names have no கிழமை	CLDR dates ta; tawiki "திங்கட்கிழமை", "செவ்வாய்க்கிழமை", "புதன்கிழமை", "வியாழக்கிழமை", "வெள்ளிக்கிழமை", "சனிக்கிழமை", "ஞாயிற்றுக்கிழமை"
+time_full	{h} மணி	before மணிக்கு the number alone	tawiki "21 மணி 36"
+time_form	{h} மணி {m} நிமிடம்	before மணிக்கு the two numbers alone	tawiki "21 மணி 36 நிமிடங்களின்"
+time_zero	unknown		
+hour_word	மணி;மணிக்கு		tawiki "9:30 மணிக்கு"
+duration_form	{h} மணிநேரம் {m} நிமிடம்|{h} மணிநேரம் {m} நிமிடங்கள்	one|other of the minutes	CLDR units ta
+half	அரை		program
+quarter	கால்		program
+threequarter	முக்கால்		program
+number_abbr	-	எண் is written in full	
+abbr	கி.மு.=கிறிஸ்துவுக்கு முன்;கி.பி.=கிறிஸ்துவுக்குப் பின்;கி.மீ.=கிலோமீட்டர்;ரூ.=ரூபாய்	Right: பக்.	CLDR eras ta (கிறிஸ்துவுக்கு முன்), units ta; the word for கி.பி.: tawiki "கிறிஸ்துவுக்குப் பின்"
+million_abbr	bn=பில்லியன்;M=மில்லியன்		CLDR numbers ta (long)
+ext_said	unknown		
+range_cue	பக்கம்;பக்கங்கள்;அத்தியாயம்;எண்		ordinary words of the language
+ratio_cue	விகிதம்;விகித		tawiki "விகித"
+date_cue	தேதி		ordinary word of the language
+time_cue	காலை;மாலை;இரவு;மதியம்		tawiki "காலை 9:30 மணிக்கு"

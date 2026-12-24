@@ -1,0 +1,18 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+times	immoltiplika	name of the operation	CLDR 50 common/annotations/mt.xml
+div	diviżjoni	name of the operation	CLDR 50 common/annotations/mt.xml
+eq	daqs		data/rules/mt.rules
+plus	plus		CLDR 50 common/annotations/mt.xml; data/rules/mt.rules
+minus	minus		CLDR 50 common/annotations/mt.xml; data/rules/mt.rules
+percent	fil-mija		data/rules/mt.rules
+deg	gradi		data/rules/mt.rules
+amp	u		CLDR 50 common/main/mt.xml; data/rules/mt.rules
+range	sa		data/rules/mt.rules
+decimal	punt		data/rules/mt.rules
+date_order	dmy		CLDR 50 common/main/mt.xml
+date_form	{d} ta’ {month}[ {year}]		data/dates.txt
+months	Jannar;Frar;Marzu;April;Mejju;Ġunju;Lulju;Awwissu;Settembru;Ottubru;Novembru;Diċembru		CLDR 50 common/main/mt.xml
+weekdays	Tne=It-Tnejn;Tli=It-Tlieta;Erb=L-Erbgħa;Ħam=Il-Ħamis;Ġim=Il-Ġimgħa;Sib=Is-Sibt;Ħad=Il-Ħadd		CLDR 50 common/main/mt.xml
+usd	dollaru		data/rules/mt.rules
+eur	ewro		CLDR 50 common/main/mt.xml; data/rules/mt.rules
+gbp	lira		data/rules/mt.rules

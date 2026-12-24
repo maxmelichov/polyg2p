@@ -6,7 +6,9 @@ Indicative only: 17 public words. Notation (`tools/collapse_arn.py`): exact vowe
 
 Numbers to 999,999,999 (decimal; mijon is a loan).
 
-Sources: Wikipedia (Mapudungun, vowels after Sadowsky et al. 2013), Omniglot number list.
+The stress rule is the same in F. Zúñiga, *Mapudungun. El habla mapuche* (2006, in Spanish).
+
+Sources: Wikipedia (Mapudungun, vowels after Sadowsky et al. 2013), Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), Wiktionary (mijon); the zero is the Spanish word.
 
 ## Scores
 

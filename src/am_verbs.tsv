@@ -1,0 +1,128 @@
+# Amharic verbs: which consonant is long. Written from the grammar of the verb types; the roots and their types are read off word forms.
+# T name, types, prefix set, slots (radical and vowel, _ none, ! long), endings
+P	Y	እስከእንዳት እስከእንዳይ እስከእንድት እስከእንድን እንደእንዳት እንደእንዳይ እንደእንድት እንደእንድን ስለእንዳት ስለእንዳይ ስለእንድት ስለእንድን እስከእንዲ እንደእንዲ ወደእንዳት ወደእንዳይ ወደእንድት ወደእንድን ለእንዳት ለእንዳይ ለእንድት ለእንድን ስለእንዲ በእንዳት በእንዳይ በእንድት በእንድን እስከላይ እስከልት እስከልን እስከምት እስከምን እስከሳይ እስከስት እስከስን እስከባይ እስከብት እስከብን እስከአት እስከአን እስከአይ እስከካይ እንደላይ እንደልት እንደልን እንደምት እንደምን እንደሳይ እንደስት እንደስን እንደባይ እንደብት እንደብን እንደአት እንደአን እንደአይ እንደካይ ከእንዳት ከእንዳይ ከእንድት ከእንድን ወደእንዲ የእንዳት የእንዳይ የእንድት የእንድን ለእንዲ ስለላይ ስለልት ስለልን ስለምት ስለምን ስለሳይ ስለስት ስለስን ስለባይ ስለብት ስለብን ስለአት ስለአን ስለአይ ስለካይ በእንዲ እስከሊ እስከል እስከሚ እስከም እስከሲ እስከስ እስከቢ እስከብ እስከት እስከን እስከእ እስከይ እንደሊ እንደል እንደሚ እንደም እንደሲ እንደስ እንደቢ እንደብ እንደት እንደን እንደእ እንደይ እንዳት እንዳይ እንድት እንድን ከእንዲ ወደላይ ወደልት ወደልን ወደምት ወደምን ወደሳይ ወደስት ወደስን ወደባይ ወደብት ወደብን ወደአት ወደአን ወደአይ ወደካይ የእንዲ ለላይ ለልት ለልን ለምት ለምን ለሳይ ለስት ለስን ለባይ ለብት ለብን ለአት ለአን ለአይ ለካይ ስለሊ ስለል ስለሚ ስለም ስለሲ ስለስ ስለቢ ስለብ ስለት ስለን ስለእ ስለይ በላይ በልት በልን በምት በምን በሳይ በስት በስን በባይ በብት በብን በአት በአን በአይ በካይ እንዲ ከላይ ከልት ከልን ከምት ከምን ከሳይ ከስት ከስን ከባይ ከብት ከብን ከአት ከአን ከአይ ከካይ ወደሊ ወደል ወደሚ ወደም ወደሲ ወደስ ወደቢ ወደብ ወደት ወደን ወደእ ወደይ የላይ የልት የልን የምት የምን የሳይ የስት የስን የባይ የብት የብን የአት የአን የአይ የካይ ለሊ ለል ለሚ ለም ለሲ ለስ ለቢ ለብ ለት ለን ለእ ለይ ላይ ልት ልን ምት ምን ሳይ ስት ስን በሊ በል በሚ በም በሲ በስ በቢ በብ በት በን በእ በይ ባይ ብት ብን አት አን አይ ከሊ ከል ከሚ ከም ከሲ ከስ ከቢ ከብ ከት ከን ከእ ከይ ካይ የሊ የል የሚ የም የሲ የስ የቢ የብ የት የን የእ የይ ሊ ል ሚ ም ሲ ስ ቢ ብ ት ን እ ይ
+P	A	እስከእንዲያ እስከእንዳታ እስከእንዳያ እስከእንድታ እስከእንድና እንደእንዲያ እንደእንዳታ እንደእንዳያ እንደእንድታ እንደእንድና ስለእንዲያ ስለእንዳታ ስለእንዳያ ስለእንድታ ስለእንድና ወደእንዲያ ወደእንዳታ ወደእንዳያ ወደእንድታ ወደእንድና ለእንዲያ ለእንዳታ ለእንዳያ ለእንድታ ለእንድና በእንዲያ በእንዳታ በእንዳያ በእንድታ በእንድና እስከሊያ እስከልታ እስከልና እስከሚያ እስከምታ እስከምና እስከሲያ እስከሳያ እስከስታ እስከስና እስከቢያ እስከብታ እስከብና እስከአታ እስከአና እስከአያ እንደሊያ እንደልታ እንደልና እንደሚያ እንደምታ እንደምና እንደሲያ እንደሳያ እንደስታ እንደስና እንደቢያ እንደብታ እንደብና እንደአታ እንደአና እንደአያ ከእንዲያ ከእንዳታ ከእንዳያ ከእንድታ ከእንድና የእንዲያ የእንዳታ የእንዳያ የእንድታ የእንድና ስለሊያ ስለልታ ስለልና ስለሚያ ስለምታ ስለምና ስለሲያ ስለሳያ ስለስታ ስለስና ስለቢያ ስለብታ ስለብና ስለአታ ስለአና ስለአያ እስከላ እስከማ እስከሳ እስከታ እስከና እስከአ እስከያ እንደላ እንደማ እንደሳ እንደታ እንደና እንደአ እንደያ እንዲያ እንዳታ እንዳያ እንድታ እንድና ወደሊያ ወደልታ ወደልና ወደሚያ ወደምታ ወደምና ወደሲያ ወደሳያ ወደስታ ወደስና ወደቢያ ወደብታ ወደብና ወደአታ ወደአና ወደአያ ለሊያ ለልታ ለልና ለሚያ ለምታ ለምና ለሲያ ለሳያ ለስታ ለስና ለቢያ ለብታ ለብና ለአታ ለአና ለአያ ስለላ ስለማ ስለሳ ስለታ ስለና ስለአ ስለያ በሊያ በልታ በልና በሚያ በምታ በምና በሲያ በሳያ በስታ በስና በቢያ በብታ በብና በአታ በአና በአያ ከሊያ ከልታ ከልና ከሚያ ከምታ ከምና ከሲያ ከሳያ ከስታ ከስና ከቢያ ከብታ ከብና ከአታ ከአና ከአያ ወደላ ወደማ ወደሳ ወደታ ወደና ወደአ ወደያ የሊያ የልታ የልና የሚያ የምታ የምና የሲያ የሳያ የስታ የስና የቢያ የብታ የብና የአታ የአና የአያ ለላ ለማ ለሳ ለታ ለና ለአ ለያ ሊያ ልታ ልና ሚያ ምታ ምና ሲያ ሳያ ስታ ስና በላ በማ በሳ በታ በና በአ በያ ቢያ ብታ ብና አታ አና አያ ከላ ከማ ከሳ ከታ ከና ከአ ከያ የላ የማ የሳ የታ የና የአ የያ ላ ማ ሳ ታ ና አ ያ
+P	P	እስከአል እስከያል እንደአል እንደያል ስለአል ስለያል እንዳል ወደአል ወደያል ለአል ለያል ስላል በአል በያል እስከ እንደ ከአል ከያል የአል የያል ላል ስለ በየ ባል አል እየ ካል ወደ ያል ለ በ ከ የ -
+P	N	እስከአለ እንደአለ ስለአለ ወደአለ ለአለ ስላለ በአለ እስከ እንደ ከአለ የአለ ላለ ስለ ባለ አለ ካለ ወደ ያለ ለ በ ከ የ -
+P	G	እስከ እንደ ስለ ወደ ለ በ ከ የ -
+E	P	ə: ə:ች _:ኩ _:ክ _:ህ _:ሽ _:ን u: _:ኩት _:ኩህ _:ኩሽ a:ችሁ
+E	G	o: a: ə:ው e: ə:ህ ə:ሽ ə:ን a:ችሁ wa:ል a:ለች ə:ዋል ə:ሃል ə:ሻል ə:ናል e:አለሁ e:ያለሁ a:ችኋል
+E	I	_: u: i: a:ል ə:ው a:ለ!ች a:ለ!ሁ a:ለ!ህ a:ለ!ሽ a:ለ!ን a:ሉ! a:ላ!ችሁ
+E	J	_: u: i:
+E	M	u: i:
+E	N	_: u: e: a:ቸው a:ችን a:ችሁ i:ያ wa:
+E	GB	o: ə:ው ə:ሽ ə:ን wa:ል a:ለች ə:ዋል ə:ሃል ə:ሻል ə:ናል e:አለሁ e:ያለሁ a:ችኋል
+E	PW	a: a:ች a:ሁ a:ህ a:ን a:ችሁ
+E	U	u:
+E	IW	a:ል a:ለ!ች a:ለ!ሁ a:ለ!ህ a:ለ!ሽ a:ለ!ን a:ሉ! a:ላ!ችሁ
+E	NW	a:ት a:ቱ a:ቷ a:ታቸው a:ቴ a:ታችን
+E	GT	o: a: ə:ው e: wa:ል ə:ዋል a:ለች ə:ናል
+E	A	i: i:ው i:ዎች i:ነት i:ያን
+E	ə	ə: ə:ች ə:ው ə:ኝ ə:ን ə:ህ ə:ሽ ə:ችው ə:ችኝ ə:ላቸው ə:ባቸው ə:በት ə:ለት u: u:ት u:ኝ u:ን a:ቸው a:ችሁ _:ሁ _:ህ _:ሽ _:ን _:ሁት _:ነው
+E	noun	u: u:ን _:ን _:ህ _:ሽ _:ህን _:ሽን u:ት
+E	nounə	u: u:ን _:ን _:ህ _:ሽ _:ህን _:ሽን u:ት ə:
+S	- ህ ህም ህስ ህና ህን ህንም ለት ለትም ለትስ ለትና ለትን ለትንም ላት ላትም ላትስ ላትና ላትን ላትንም ላቸው ላቸውም ላቸውስ ላቸውና ላቸውን ላቸውንም ልህ ልህም ልህስ ልህና ልህን ልህንም ልን ልንም ልንስ ልንና ልንን ልንንም ልኝ ልኝም ልኝስ ልኝና ልኝን ልኝንም ም ስ ሽ ሽም ሽስ ሽና ሽን ሽንም በት በትም በትስ በትና በትን በትንም ባት ባትም ባትስ ባትና ባትን ባትንም ባቸው ባቸውም ባቸውስ ባቸውና ባቸውን ባቸውንም ት ትም ትስ ትና ትን ትንም ቸው ቸውም ቸውስ ቸውና ቸውን ቸውንም ችሁ ችሁም ችሁስ ችሁና ችሁን ችሁንም ና ን ንም ንስ ንና ንን ንንም ኝ ኝም ኝስ ኝና ኝን ኝንም ዋ ዋም ዋስ ዋና ዋን ዋንም ው ውም ውስ ውና ውን ውንም
+L	a	ቸው ችሁ
+X	አስመራ በሉ በላቸው በላቸዉ ከነሱ ለነሱ የነሱ በነሱ እንደነሱ ስለነሱ ሰሙን በሰሙን ሰራሽ ለፋሽን ወጣት ረዳት
+T	perf	AB	P	1ə 2ə! 3	P
+T	perf_t	ABD	P	ተ 1ə 2ə! 3	P
+T	perf_a	A	P	አ 1ə 2ə! 3	P
+T	perf_as	AB	P	አ ስ 1ə 2ə! 3	P
+T	perf_ta	ABD	P	ተ 1a 2ə! 3	P
+T	perf_aa	ABD	P	አ 1a 2ə! 3	P
+T	ger	B	G	1ə 2_! 3	GB
+T	ger	A	G	1ə 2_ 3	G
+T	ger_t	B	G	ተ 1ə 2_! 3	G
+T	ger_t	A	G	ተ 1ə 2_ 3	G
+T	ger_as	ABD	G	አ ስ 1ə 2_! 3	G
+T	impf	B	Y	1ə 2_! 3	I
+T	impf	A	Y	1ə 2_ 3	I
+T	impf_as	ABD	A	ስ 1ə 2_! 3	I
+T	impf_a	A	A	1ə 2_ 3	I
+T	impf_t	ABD	Y	1ə! 2ə! 3	I
+T	impf_ta	ABD	Y	1a! 2ə! 3	I
+T	juss	A	Y	1_ 2ə 3	J
+T	juss_a	A	A	1_ 2_ 3	J
+T	inf	A	N	መ 1_ 2ə 3	N
+T	inf_t	AD	N	መ 1ə! 2ə 3	N
+T	inf	B	N	መ 1ə 2ə! 3	N
+T	inf_as	ABD	N	ማ ስ 1ə 2ə! 3	N
+T	inf_ta	ABD	N	መ 1a! 2ə 3	N
+T	inf_a	A	N	ማ 1_ 2ə 3	N
+T	ag	B	N	1ə 2a! 3	A
+T	ag	A	N	1ə 2a 3	A
+T	ag_t	B	N	ተ 1ə 2a! 3	A
+T	ag_t	A	N	ተ 1ə 2a 3	A
+T	ag_as	ABD	N	አ ስ 1ə 2a! 3	A
+T	ag_a	A	N	አ 1_ 2a 3	A
+T	perf	C	P	1a 2ə! 3	P
+T	perf_t	C	P	ተ 1a 2ə! 3	P
+T	perf_as	C	P	አ ስ 1a 2ə! 3	P
+T	ger	C	G	1a 2_ 3	G
+T	impf	C	Y	1a 2_! 3	I
+T	impf_t	C	Y	1a! 2ə! 3	I
+T	impf_as	C	A	ስ 1a 2_! 3	I
+T	perf	Q	P	1ə 2ə 3ə! 4	P
+T	perf_t	Q	P	ተ 1ə 2ə 3ə! 4	P
+T	perf_a	Q	P	አ 1ə 2ə 3ə! 4	P
+T	perf_as	Q	P	አ ስ 1ə 2ə 3ə! 4	P
+T	perf	RS	P	1ə 2a 3ə! 4	P
+T	perf_t	RS	P	ተ 1ə 2a 3ə! 4	P
+T	perf_a	R	P	አ 1ə! 2a 3ə! 4	P
+T	perf_a	S	P	አ 1ə 2a 3ə! 4	P
+T	perf_as	RS	P	አ ስ 1ə 2a 3ə! 4	P
+T	ger	Q	G	1ə 2_ 3_ 4	G
+T	ger	RS	G	1ə 2a 3_ 4	G
+T	ger_t	Q	G	ተ 1ə 2_ 3_ 4	G
+T	ger_t	RS	G	ተ 1ə 2a 3_ 4	G
+T	ger_a	Q	G	አ 1ə 2_ 3_ 4	G
+T	ger_a	RS	G	አ 1ə 2a 3_ 4	G
+T	ger_as	Q	G	አ ስ 1ə 2_ 3_ 4	G
+T	ger_as	RS	G	አ ስ 1ə 2a 3_ 4	G
+T	impf	Q	Y	1ə 2ə 3_! 4	I
+T	impf	RS	Y	1ə 2a 3_! 4	I
+T	impf_t	Q	Y	1ə! 2ə 3ə! 4	I
+T	impf_t	RS	Y	1ə! 2a 3ə! 4	I
+T	impf_a	Q	A	1ə 2ə 3_! 4	I
+T	impf_a	R	A	1ə! 2a 3_ 4	I
+T	impf_a	S	A	1ə 2a 3_! 4	I
+T	impf_as	Q	A	ስ 1ə 2ə 3_! 4	I
+T	impf_as	RS	A	ስ 1ə 2a 3_! 4	I
+T	perf	UW	P	1ə 2a!	PW
+T	perf_t	UW	P	ተ 1ə 2a!	PW
+T	perf_as	UW	P	አ ስ 1ə 2a!	PW
+T	perfu	UW	P	1ə 2u!	U
+T	perf_tu	UW	P	ተ 1ə 2u!	U
+T	perf_asu	UW	P	አ ስ 1ə 2u!	U
+T	ger	W	G	1ə 2_! ት	GT
+T	ger_t	W	G	ተ 1ə 2_! ት	GT
+T	ger_as	W	G	አ ስ 1ə 2_! ት	GT
+T	ger	U	G	1ə 2_ ት	GT
+T	ger_t	U	G	ተ 1ə 2_ ት	GT
+T	impf	W	Y	1ə 2a!	IW
+T	impf	U	Y	1ə 2a	IW
+T	impf_as	UW	A	ስ 1ə 2a!	IW
+T	inf	U	N	መ 1_ 2a	NW
+T	inf	W	N	መ 1ə 2a!	NW
+T	inf_t	U	N	መ 1ə! 2a	NW
+T	inf_as	UW	N	ማ ስ 1ə 2a!	NW
+T	perf	E	P	1ə 2ə!	ə
+T	perf_t	E	P	ተ 1ə 2ə!	ə
+T	perf_as	E	P	አ ስ 1ə 2ə!	ə
+T	noun	N	P	1ə 2ə 3	noun
+T	noun	O	P	1ə 2ə 3ə 4	nounə
+R	A	b.l.tʼ b.r.r d.f.kʼ d.f.n d.f.r d.f.tʼ d.k.m d.kʼ.kʼ d.l.b d.l.j d.m.kʼ d.m.tʼ d.n.kʼ d.r.d d.r.dʒ d.r.s d.r.ɡ d.ɡ.m f.dʒ.t f.kʼ.d f.l.j f.l.kʼ f.l.s f.l.tʼ f.n.w f.r.d f.r.tʼ f.s.s f.t.l f.tʼ.n f.tʼ.r f.tʼ.tʼ f.z.z k.b.d k.f.l k.r.m k.r.r k.s.s k.ʃ.f kʼ.b.l kʼ.b.r kʼ.b.tʼ kʼ.d.d kʼ.d.m kʼ.d.s kʼ.l.l kʼ.l.tʼ kʼ.m.s kʼ.m.tʼ kʼ.r.b kʼ.r.f kʼ.r.sʼ kʼ.r.t kʼ.s.f kʼ.s.m kʼ.t.l kʼ.tʼ.f kʼ.tʼ.n kʼ.tʼ.r kʼ.z.f l.f.s l.kʼ.kʼ l.tʼ.kʼ m.k.r m.r.r m.r.sʼ m.r.tʼ m.tʼ.kʼ n.d.d n.f.s n.f.ɡ n.k.r n.tʼ.kʼ n.ɡ.s r.f.d r.k.b r.k.l r.k.s r.kʼ.kʼ r.tʃʼ.t r.z.m r.ɡ.b r.ɡ.f r.ɡ.m r.ɡ.tʼ s.b.r s.d.d s.f.n s.k.r s.l.b s.m.r s.r.kʼ s.r.sʼ s.tʼ.m sʼ.b.j sʼ.d.kʼ sʼ.ɡ.m t.m.m t.m.ɲ t.r.f tʃʼ.m.kʼ tʼ.b.b tʼ.b.s tʼ.kʼ.s tʼ.l.f tʼ.l.kʼ tʼ.l.l tʼ.m.d tʼ.m.kʼ tʼ.r.b tʼ.r.ɡ tʼ.ɡ.b w.d.d w.d.kʼ w.d.m w.kʼ.s w.kʼ.tʼ w.l.b w.l.d w.l.kʼ w.r.d w.r.s w.s.d w.t.r w.tʼ.n w.ɡ.r w.ɡ.z z.k.r z.kʼ.tʼ z.l.f z.l.kʼ z.l.l z.m.m z.m.t z.n.b z.r.f z.ɡ.b ɡ.b.r ɡ.d.d ɡ.d.f ɡ.d.r ɡ.d.s ɡ.f.f ɡ.l.l ɡ.l.sʼ ɡ.l.tʃ ɡ.l.tʼ ɡ.n.n ɡ.n.tʼ ɡ.n.z ɡ.r.f ɡ.r.z ɡ.tʃʼ.t ɡ.tʼ.m ɡ.z.f ɡ.ɲ.t ʃ.k.m ʃ.n.f ʃ.t.t ʃ.ɡ.r ʒ.l.tʼ
+R	AN	d.r.kʼ f.r.s kʼ.l.m m.z.z n.ɡ.r z.f.n ɡ.d.l
+R	B	b.j.n d.b.r d.l.l d.n.s dʒ.m.r dʒ.ɡ.n f.l.ɡ f.r.m f.t.ʃ kʼ.l.d kʼ.n.s kʼ.s.r kʼ.sʼ.l kʼ.tʃʼ.tʃʼ kʼ.tʼ.l kʼ.w.tʼ l.ɡ.s sʼ.l.j sʼ.sʼ.t tʃʼ.b.tʼ tʃʼ.f.r tʃʼ.k.n tʃʼ.l.m tʃʼ.l.tʼ tʃʼ.m.r tʃʼ.r.s tʼ.j.kʼ w.r.f z.j.d z.m.r z.n.ɡ z.w.r ɡ.b.j ɡ.s.sʼ ʃ.f.t ʃ.k.f
+R	BN	d.w.l kʼ.m.r ɡ.d.b ʃ.kʼ.tʼ
+R	C	b.k.n b.r.k b.z.n d.s.s m.l.d m.r.k m.ɡ.d n.f.kʼ ɡ.b.z ɡ.l.b ɡ.r.d
+R	D	b.r.z d.b.kʼ d.l.z d.m.m d.m.r d.r.b d.ɡ.f d.ɡ.s f.r.dʒ f.sʼ.m f.tʼ.m f.w.s kʼ.j.r kʼ.j.s kʼ.j.tʼ kʼ.kʼ.l kʼ.n.tʃʼ m.l.s m.r.z r.ʃ.n s.r.z sʼ.n.s tʃ.k.l tʃ.ɡ.r tʃʼ.f.n tʃʼ.l.f tʃʼ.n.kʼ tʼ.b.kʼ tʼ.kʼ.m tʼ.r.z tʼ.ɡ.n w.k.l w.n.dʒ w.tʼ.r z.r.r z.r.z ʃ.l.m ʃ.m.n ʃ.w.d ʃ.ʃ.ɡ
+R	DN	w.s.n
+R	E	f.dʒ kʼ.r l.j s.tʼ
+R	Q	b.l.sʼ.ɡ b.r.b.r b.r.ɡ.ɡ b.s.b.s b.z.b.z d.b.d.b d.b.z.z d.f.r.s d.m.d.m d.m.s.s d.n.d.n d.n.z.z d.n.ɡ.ɡ d.r.d.r d.r.m.s f.b.r.k f.l.f.l f.l.s.f f.n.k.t f.n.tʼ.z f.r.tʼ.m f.r.tʼ.tʼ f.t.l.k k.s.k.s kʼ.l.b.s kʼ.r.kʼ.r kʼ.s.kʼ.s kʼ.tʼ.kʼ.tʼ l.b.l.b l.m.l.m m.l.m.l m.n.d.ɡ m.n.tʼ.r m.r.m.r m.s.k.r m.s.ɡ.n m.z.b.r m.z.ɡ.b s.j.tʼ.n s.l.tʼ.n s.n.z.r t.n.b.j t.n.t.n tʃ.n.k.r tʃʼ.b.tʃʼ.b tʃʼ.f.tʃʼ.f tʼ.m.tʼ.m tʼ.m.z.z tʼ.n.s.s w.l.w.l w.n.dʒ.l w.r.w.r w.z.w.z z.r.z.r z.r.ɡ.f ɡ.l.b.tʼ ɡ.m.ɡ.m ɡ.n.f.l ɡ.n.tʼ.l ɡ.n.z.b ɡ.r.s.s ɡ.s.ɡ.s ʃ.r.ʃ.r
+R	QO	m.s.r.t
+R	QSO	m.l.k.t
+R	R	b.t.t.n d.l.d.l d.ɡ.ɡ.m f.r.r.m f.r.r.s f.t.t.n k.f.f.l k.l.k.l k.n.n.b k.r.k.r kʼ.j.j.r kʼ.l.kʼ.l kʼ.tʼ.tʼ.l kʼ.z.kʼ.z l.m.m.d l.w.w.tʼ m.l.l.s m.s.s.l n.kʼ.n.kʼ n.ɡ.ɡ.r r.b.r.b r.ɡ.ɡ.tʼ s.b.b.r s.b.s.b t.b.b.r t.l.l.f t.m.m.n t.n.n.kʼ t.s.s.r t.w.w.kʼ tʃʼ.n.n.kʼ tʼ.r.tʼ.r w.d.d.r w.s.s.b z.w.w.r ɡ.l.ɡ.l ɡ.tʼ.tʼ.m ʃ.ɡ.ɡ.r
+R	S	b.r.k.t d.b.l.kʼ d.n.kʼ.f d.n.ɡ.tʼ f.n.kʼ.l k.n.w.n kʼ.b.tʼ.r s.n.b.t s.n.k.l tʃʼ.n.ɡ.f tʼ.kʼ.l.l tʼ.n.k.r tʼ.n.kʼ.kʼ w.z.ɡ.b ɡ.b.d.d
+R	U	b.kʼ b.l b.z d.f d.m f.l f.r f.t k.d kʼ.d kʼ.l kʼ.tʼ l.f m.r m.t m.tʼ n.d n.f n.k n.kʼ n.s n.z n.ɡ r.d r.s r.t r.ɡ s.f s.m s.r s.ɡ sʼ.d sʼ.n tʼ.b tʼ.f tʼ.n tʼ.r w.tʼ w.ɡ z.r z.ɡ ɡ.b ɡ.f ɡ.r ɡ.t ɡ.z
+R	W	kʼ.b kʼ.m l.k m.k tʼ.tʼ tʼ.ɡ

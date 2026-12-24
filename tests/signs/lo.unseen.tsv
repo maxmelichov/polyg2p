@@ -1,0 +1,14 @@
+# type	input	expected text	source
+1	5 ± 2	ຫ້າ ບວກ ລົບ ສອງ	CLDR annotation
+1	≤ 30	ນ້ອຍກວ່າ ຫຼື ເທົ່າກັບ ສາມສິບ	CLDR annotation
+1	> 10	ໃຫຍ່ກວ່າ ສິບ	CLDR annotation
+2	31/12	ສາມສິບ ເອັດ ທັນວາ	CLDR dates lo
+3	12:15	ສິບ ສອງ ໂມງ ສິບ ຫ້າ ນາທີ	lowiki "07 ໂມງ 30 ນາທີ"
+4	25.000	ສອງໝື່ນ ຫ້າພັນ	CLDR numbers lo; number words of the program
+5	1:25.000	ໜຶ່ງ ຕໍ່ ສອງໝື່ນ ຫ້າພັນ	CLDR units lo ຕໍ່ພັນ
+6	E-30-B	E ສາມສິບ B	number words of the program; hyphen silent
+7	020 881 4406	ສູນ ສອງ ສູນ ແປດ ແປດ ໜຶ່ງ ສີ່ ສີ່ ສູນ ຫົກ	digit by digit; digit words of the program
+8	report_final.pdf	report ຂີດກ້ອງ final ຈຸດ pdf	CLDR annotation; program
+9	½	ເຄິ່ງ	program
+10	ກ.ມ.	ກິໂລແມັດ	CLDR eras, units lo
+11	1 ຊົ່ວໂມງ	ໜຶ່ງ ຊົ່ວໂມງ	CLDR units (long)

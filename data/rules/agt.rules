@@ -1,0 +1,138 @@
+// Central Cagayan Agta (Cagayan, Philippines), Latin spelling.
+// Sources: R. Mayfield, Central Cagayan Agta Texts (1987), note on the sounds and the spelling (archive.org, Rosetta Project, https://archive.org/details/rosettaproject_agt_phon-1); E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Central Cagayan Agta" (transcribed).
+// Two letters for two open vowels: a is mid central (ə), ã low central (a). The glottal stop is a hyphen beside a consonant; two vowels in a row always have one between them, which is added.
+// Every r may also be said h; r is written here as ɾ. f v z are sounds of the language. Stress is not described.
+// 0 is read in Tagalog; this is our choice, no source for the language says so.
+name = Central Cagayan Agta
+alias = agta-central-cagayan agt-ph
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+thousands = ,
+numbers = tl
+
+[classes]
+V = a e i o u á é í ó ú à è ì ò ù â ê î ô û ā ē ī ō ū ë ã
+C = b c d f g h j k l m n ñ p q r s t v w x y z
+VP = ə e i o u
+
+[pre]
+ꞌ > ʼ
+
+[map]
+ã > a
+ā > a
+a > ə
+e > e
+i > i
+o > o
+u > u
+á > ˈə
+à > ə ʔ
+â > ˈə ʔ
+é > ˈe
+è > e ʔ
+ê > ˈe ʔ
+í > ˈi
+ì > i ʔ
+î > ˈi ʔ
+ó > ˈo
+ò > o ʔ
+ô > ˈo ʔ
+ú > ˈu
+ù > u ʔ
+û > ˈu ʔ
+b > b
+d > d
+h > h
+k > k
+l > l
+m > m
+n > n
+p > p
+s > s
+t > t
+w > w
+g > ɡ
+ng > ŋ
+ngg > ŋ ɡ
+r > ɾ
+y > j
+f > f
+v > v
+z > z
+// letters of loans and names, as in Filipino
+c > k
+ch > t͡ʃ
+j > d͡ʒ
+ñ > ɲ
+q > k
+x > k s
+ts > t͡ʃ
+sh > ʃ
+c > s / _[eiéí]
+qu > k / _[eiéí]
+- > 0
+- > ʔ / {C}_ | _{C}
+ʼ > ʔ
+ʼ > 0 / #_
+
+[post]
+0 > ʔ / {VP}_{VP}
+
+[stress]
+none
+
+[num]
+1: tãkday
+2: duwa
+3: tallu
+4: appãt
+5: lima
+6: annam
+7: pitu
+8: walu
+9: siyãm
+10: mafulu[ >>]
+20: dwãfulu[ >>]
+30: tallufulu[ >>]
+40: appãtafulu[ >>]
+50: limãfulu[ >>]
+60: annamfulu[ >>]
+70: pitufulu[ >>]
+80: walufulu[ >>]
+90: siyãmfulu[ >>]
+100: magatut[ >>]
+200: dwãgatut[ >>]
+300: <<gatut[ >>]
+1000: maribu[ >>]
+2000: dwãribu[ >>]
+3000: <<ribu[ >>]
+
+[letters]
+a = ej
+b = bi
+c = si
+d = di
+e = i
+f = ef
+g = d͡ʒi
+h = ejt͡ʃ
+i = aj
+j = d͡ʒej
+k = kej
+l = el
+m = em
+n = en
+o = ow
+p = pi
+q = kju
+r = ar
+s = es
+t = ti
+u = ju
+v = vi
+w = dabolju
+x = eks
+y = waj
+z = zi

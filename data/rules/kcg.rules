@@ -1,0 +1,181 @@
+// Tyap (Kataf, Nigeria), alphabet of the 1990s (ch) and of 2018 (c); the Mabatado dialect.
+// Sources: Wikipedia "Tyap language" (alphabet with letter values, consonants, vowels, numbers); Wikivoyage "Tyap phrasebook" (rounded and
+// palatalized consonants, long vowels, a̱ ə, i̱ ɨ, the acute for high tone).
+// Only the high tone is ever written; a written mark is read (˥), nothing is guessed. o may also be ɔ. No source speaks of a word stress.
+// Numbers: Wikipedia "Tyap language" (jhyiung sweang tsat nyaai tswuon after cyi and cyikwop, ma̱ng before every part). 0 is piit, "nothing".
+name = Tyap
+alias = kcg-ng katab kataf
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-gb
+
+[classes]
+V = a ə e i ɨ o u
+C = b c d f g h j k l m n p q r s t v x z
+
+[pre]
+[’ʼ‘`'] > 0
+// the line below is typed as a macron, a low line, a tilde or not joined
+[̲̰] > ̱
+ḭ > i̱
+ṵ > u̱
+á̱ > ə1
+í̱ > ɨ1
+ú̱ > u1
+a̱ > ə
+i̱ > ɨ
+u̱ > u
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+́ > 1
+[̀̄̇̌] > 0
+ȧ > a
+ǎ > a
+ý > y
+à > a
+ā > a
+è > e
+ē > e
+ì > i
+ò > o
+ù > u
+a1a > aa1
+e1e > ee1
+i1i > ii1
+o1o > oo1
+u1u > uu1
+ə1ə > əə1
+11 > 1
+
+[map]
+1 > ˥
+a > a
+ə > ə
+e > e
+i > i
+ɨ > ɨ
+o > o
+u > u
+aa > aː
+əə > əː
+ee > eː
+ii > iː
+ɨɨ > ɨː
+oo > oː
+uu > uː
+b > b
+c > t͡ʃ
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+gb > ɡ͡b
+gh > ɣ
+h > h
+hw > ʍ
+hy > ç
+j > d͡ʒ
+jh > ʒ
+k > k
+kh > x
+kp > k͡p
+l > l
+m > m
+n > n
+ng > ŋ
+ny > ɲ
+p > p
+r > r
+s > s
+sh > ʃ
+t > t
+tf > t͡f
+ts > t͡s
+v > v
+z > d͡z
+ngg > ŋɡ
+nw > ŋʷ / _{V}
+mm > mː
+nn > nː
+nng > ŋː
+q > k
+x > ks
+w > w
+y > j
+// w y after a consonant are its rounding and palatalization
+w > ʷ / {C}_{V} | {C}y_{V}
+y > ʲ / {C}_{V} | {C}_w
+yw > ɥ / #_{V} | {V}_{V}
+
+[stress]
+none
+
+[clitics]
+// words of one consonant: a capital at the start of a sentence is the word, not the name of the letter
+n
+
+[num]
+%spellout
+0: piit
+1: a̱nyiung
+2: a̱feang
+3: a̱tat
+4: a̱naai
+5: a̱fwuon
+6: a̱taa
+7: a̱natat
+8: a̱ni̱nai
+9: a̱kubunyiung
+10: swak[ ma̱ng >>]
+20: nswak <%n<[ ma̱ng >>]
+100: cyi <%e<[ ma̱ng >>]
+1000: cyikwop <%e<[ ma̱ng >>]
+%n
+1: =%spellout=
+2: nfeang
+3: ntat
+4: nnaai
+5: nfwuon
+6: =%spellout=
+%e
+1: jhyiung
+2: sweang
+3: tsat
+4: nyaai
+5: tswuon
+6: =%spellout=
+
+[symbols]
+& = ma̱ng
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

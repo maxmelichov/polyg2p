@@ -5,6 +5,7 @@
 // after a sonorant (аннепе anneˈbe). Words with б г д ж з ф ц щ о ё are Russian loans, read as written.
 // Stress: the last full vowel, else the first syllable (ӑ ӗ are reduced). Palatal consonants are written only where the
 // spelling has ь. Numbers: Unicode CLDR rbnf and the article above.
+// dot: Unicode CLDR, common/annotations (Unicode License v3)
 name = Chuvash
 alias = chv cv-ru
 script = Cyrl
@@ -12,6 +13,7 @@ gold = wikt_cv
 status = indicative
 decimal = пӗтӗм
 minus = минус
+dot = пӑнчӑ
 
 [classes]
 L = а ӑ е ё ӗ и о у ӳ ы э ю я
@@ -31,6 +33,12 @@ VS = а ӑ е ӗ и у ӳ ы э ю я в й л м н р ь
 мӗш > 0 / #_#
 
 [map]
+// words in -ика -ика- are Russian ones too (математика)
+т > t / _{*}*ик[ае]
+к > k / и_[ае]
+к > k / _{*}*ик[ае]
+п > p / _{*}*ик[ае]
+с > s / _{*}*ик[ае]
 // lenis between a vowel or sonorant and a vowel, in words with native letters only
 п > b / #{N}*{VS}_{L}{N}*#
 т > d / #{N}*{VS}_{L}{N}*#
@@ -53,6 +61,8 @@ VS = а ӑ е ӗ и у ӳ ы э ю я в й л м н р ь
 ж > ʒ
 з > z
 и > i
+// after ц as in Russian: операци [operɑt͡sɯ]
+и > ɯ / ц_
 й > j
 к > k
 л > l
@@ -79,15 +89,27 @@ VS = а ӑ е ӗ и у ӳ ы э ю я в й л м н р ь
 э > e
 ю > ju
 я > jɑ
+// after a consonant they mark it as palatal: ням [nʲɑm]
+ю > ʲu / [дзлнрстбпвмкгхф]_
+я > ʲɑ / [дзлнрстбпвмкгхф]_
 ҫ > ɕ
 ӗ > ɘ
 ӳ > y
 
 [post]
+// loans: араб [ɑrɑp], юбка [jupkɑ], and a short vowel in -изм
+0 > ə / [iɯ]z_m#
+b > p / {*}_# | _[ptksʃɕfx]
+d > t / {*}_# | _[ptksʃɕfx]
+ɡ > k / {*}_# | _[ptksʃɕfx]
+z > s / {*}_# | _[ptksʃɕfx]
+ʒ > ʃ / {*}_# | _[ptksʃɕfx]
 n > ŋ / _(k|ɡ)
 
 [stress]
 mono = yes
+// Russian loans in -ика
+-3 / _{*}*ikɑ#
 last [ɑeiɯuyo]
 initial
 
@@ -107,6 +129,13 @@ $ = доллар
 № = номер
 
 [units]
+km = километр
+m = метр
+cm = сантиметр
+mm = миллиметр
+kg = килограмм
+g = грамм
+l = литр
 км = километр
 м = метр
 см = сантиметр

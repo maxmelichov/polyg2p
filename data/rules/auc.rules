@@ -1,0 +1,135 @@
+// Waorani (Wao Terero, Huaorani; Ecuador) in the Spanish-like spelling with ñ, w, y and k.
+// Source: Wikipedia "Wao Terero" (sounds with their letters, syllable, stress); SAPhon, Berkeley, "Waorani" (sounds, after Saint and Pike 1962).
+// e is written for e and for æ, which the spelling does not tell apart: e is given. r is ɾ, ng ŋ, y j. ä ë ï ö are nasal vowels; most texts
+// leave the two dots out, and then only the vowel after a nasal consonant is known to be nasal. Syllables are (C)V, so y after a vowel at the
+// end of a syllable is the vowel i. Stress: the last syllable when it has two vowels (on the first of them), else the last but one.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Waorani" (C. Peeke): native words, counting hands and feet, up
+// to 20; the source says that Spanish numerals are used now, so from 21 on the Spanish words are given in the letters of the language.
+// 0 and the numbers above 20 are read in Spanish; this is our choice, no source for the language says so.
+name = Waorani
+alias = huaorani waodani terero
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+decimal = koma
+numbers = es-419
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n ñ p q r s t v w x z
+O = a e i o
+N = ã ẽ ĩ õ
+
+[pre]
+y > i / {V}_{C} | {V}_#
+
+[map]
+a > a
+e > e
+i > i
+o > o
+ä > ã
+ã > ã
+ë > ẽ
+ẽ > ẽ
+ï > ĩ
+ĩ > ĩ
+ö > õ
+õ > õ
+æ > æ
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+b > b
+d > d
+g > ɡ
+k > k
+m > m
+n > n
+n > ŋ / _k
+ng > ŋ
+ñ > ɲ
+p > p
+r > ɾ
+t > t
+w > w
+y > j
+ʼ > 0
+- > 0
+// Spanish names and loans
+u > u
+c > k
+c > s / _[eiéí]
+ch > t͡ʃ
+f > f
+h > 0
+j > h
+l > l
+q > k
+qu > k / _[eiéí]
+s > s
+v > b
+z > s
+// letters that occur only in names and loanwords
+x > ks
+
+[post]
+{O} > {N} / (m|n|ɲ|ŋ)_
+
+[stress]
+penult
+
+[words]
+// Spanish "and"
+y i
+
+[num]
+%main
+1: adoke
+2: mea
+3: mea go adoke
+4: mea go mea
+5: önompo ämapoke
+6: önompo ämapoke go adoke
+7: önompo ämapoke go mea
+8: önompo ämapoke go mea go adoke
+9: önompo ämapoke go mea go mea
+10: önompo tipampoga
+11: önompo tipampoga go >>
+15: önompo tipampoga go önowa ämapoke
+16: önompo tipampoga go önowa ämapoke go adoke
+17: önompo tipampoga go önowa ämapoke go mea
+18: önompo tipampoga go önowa ämapoke go mea go adoke
+19: önompo tipampoga go önowa ämapoke go mea go mea
+20: önompo tipampoga go önowa tipamwaa
+21: =%none=
+
+[letters]
+// the Spanish names of the letters
+a = a
+b = be
+c = se
+d = de
+e = e
+f = efe
+g = xe
+h = atʃe
+i = i
+j = xota
+k = ka
+l = ele
+m = eme
+n = ene
+o = o
+p = pe
+q = ku
+r = ere
+s = ese
+t = te
+u = u
+v = be
+w = doblebe
+x = ekis
+y = je
+z = seta

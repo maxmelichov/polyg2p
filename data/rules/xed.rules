@@ -1,0 +1,172 @@
+// Hdi (Hedi, Xədi; Nigeria, Cameroon).
+// Sources: Z. Frajzyngier and others, "Hdi dictionary", introduction (dictionaria.clld.org, CC BY 4.0: table of consonants and vowels with their letters: b d g, mb nd ng, ɓ ɗ, dz ts, gh a voiced velar
+// continuant [ɣ], zl [ɮ], ŋ, 5 vowels; n at the end of a word is ŋ); French Wikipedia "Alphabet général des langues camerounaises" (sl ɬ, where the
+// dictionary writes hl; ʼ a glottal stop); Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Hadi" (the sounds of h ɣ ɬ in the numbers).
+// h of the texts is the h of the numeral list (hìs 2), written x in the dictionary: read h. ts dz s z are palatal before a front vowel (rule 3 of the
+// dictionary: tsi [t͡ʃi]); the other rules of its introduction, f and v beside round vowels, are not written.
+// Two tones, high and low; the texts write only some high ones: an acute is read ˥, nothing is guessed.
+// Numbers: C. Langermann and Ndokobaï in the same list, in the spelling of the texts, without tones; the unit after a ten stands before mida "inside", one is ndeŋ there.
+// After a hundred or a thousand the rest is joined with pəɗu as after ten (not in the list).
+// 0 is read in English; this is our choice, no source for the language says so.
+name = Hdi
+alias = hedi hadi xədi
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+numbers = fr
+
+[classes]
+V = a e ə i o u
+T = 1 3 4 5
+
+[pre]
+[ǝә] > ə
+[’'‘ꞌ] > ʼ
+- > 0
+á > a1
+à > a3
+ǎ > a4
+â > a5
+é > e1
+è > e3
+ě > e4
+ê > e5
+í > i1
+ì > i3
+ǐ > i4
+î > i5
+ó > o1
+ò > o3
+ǒ > o4
+ô > o5
+ú > u1
+ù > u3
+ǔ > u4
+û > u5
+́ > 1
+̀ > 3
+̌ > 4
+̂ > 5
+// the marks of a long vowel stand on its first letter
+a{T}a > aa{T}
+e{T}e > ee{T}
+ə{T}ə > əə{T}
+i{T}i > ii{T}
+o{T}o > oo{T}
+u{T}u > uu{T}
+11 > 1
+33 > 3
+44 > 4
+55 > 5
+
+[map]
+1 > ˥
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+a > a
+aa > aː
+e > e
+ee > eː
+ə > ə
+əə > əː
+i > i
+ii > iː
+o > o
+oo > oː
+u > u
+uu > uː
+b > b
+ɓ > ɓ
+c > t͡ʃ
+d > d
+dz > d͡z
+ɗ > ɗ
+f > f
+g > ɡ
+gh > ɣ
+h > h
+hl > ɬ
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+n > ŋ / _[kg] | _#
+ny > ɲ
+ŋ > ŋ
+p > p
+q > k
+r > r
+s > s
+sh > ʃ
+sl > ɬ
+t > t
+ts > t͡s
+v > v
+w > w
+x > x
+y > j
+z > z
+zl > ɮ
+ʼ > ʔ
+
+[post]
+// palatal before a front vowel: tsi t͡ʃi
+t͡s > t͡ʃ / _[ie] | _(iː|eː)
+d͡z > d͡ʒ / _[ie] | _(iː|eː)
+s > ʃ / _[ie] | _(iː|eː)
+z > ʒ / _[ie] | _(iː|eː)
+
+[stress]
+none
+
+[num]
+%card
+1: tekw
+2: his
+3: həkən
+4: fwaɗ
+5: hutaf
+6: məkuʼ
+7: ndəfaŋ
+8: təghas
+9: təmbay
+10: ghwaŋ[ pəɗu >%u>]
+20: hisa mbəsak[ >%u> mida]
+30: << mbəsak[ >%u> mida]
+100: dərmək[ pəɗu >%u>]
+200: << dərmək[ pəɗu >%u>]
+1000: dəmbu[ pəɗu >%u>]
+2000: dəmbu <<[ pəɗu >%u>]
+%u
+1: ndeŋ
+2: =%card=
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

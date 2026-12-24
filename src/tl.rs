@@ -23,7 +23,8 @@ use std::collections::HashMap;
 use std::sync::OnceLock;
 
 pub const IMPLEMENTED: bool = true;
-pub const DECIMAL: &str = "kuwit";
+/// The decimal sign is the point (KWF Manwal sa Masinop na Pagsulat, 13.9: "puntong desimal").
+pub const DECIMAL: &str = "punto";
 /// Filipino letter names are the English ones (ey bi si di i ef dyi eyts ay dyey key el em en o pi kyu ar es ti yu vi dobolyu eks way zi).
 pub const LETTERS: Option<&[&str; 26]> = Some(&[
     "ei", "bi", "si", "di", "i", "ef", "ʤi", "eiʧ", "ai", "ʤei", "kei", "el", "em", "en", "o", "pi", "kju", "ar", "es", "ti", "ju", "vi",
@@ -416,7 +417,42 @@ fn phones(s: &[char]) -> Vec<(&'static str, bool)> {
     ph
 }
 
+/// Foreign spellings of names, in the letters of the language: Enrique enrike, Ricky riki, Moll mol, Vanessa vanesa, Judith judit.
+fn respell(lw: &str) -> String {
+    let c: Vec<char> = lw.chars().collect();
+    let at = |k: usize| c.get(k).copied().unwrap_or(' ');
+    let vowel = |x: char| is_vowel(x);
+    let mut out = String::with_capacity(lw.len());
+    let mut i = 0;
+    while i < c.len() {
+        let (p, x, n) = (if i > 0 { c[i - 1] } else { ' ' }, c[i], at(i + 1));
+        let (skip, w) = match (x, n) {
+            ('q', 'u') if matches!(accent(at(i + 2)).0, 'e' | 'i') => (2, 'k'),
+            ('c', 'k') => (2, 'k'),
+            // Aguilar, Benguet, Baguio: the u only keeps the g hard
+            ('g', 'u') if matches!(accent(at(i + 2)).0, 'e' | 'i') => {
+                // Benguet beŋɡet
+                if p == 'n' {
+                    out.push('g');
+                }
+                (2, 'g')
+            }
+            ('l', 'l') if i > 0 && !vowel(at(i + 2)) => (2, 'l'),
+            ('f' | 'n' | 'r' | 's' | 't' | 'z', _) if x == n && !(x == 'n' && at(i + 2) == 'g') => (2, x),
+            ('t', 'h') if !p.is_alphabetic() || !at(i + 2).is_alphabetic() => (2, 't'),
+            // y without a vowel beside it is the vowel i
+            ('y', _) if p.is_alphabetic() && !vowel(p) && !vowel(n) => (1, 'i'),
+            _ => (1, x),
+        };
+        out.push(w);
+        i += skip;
+    }
+    out
+}
+
 pub fn word(lw: &str) -> String {
+    let lw = respell(lw);
+    let lw = lw.as_str();
     if lw == "mga" {
         // mangá: the plural marker is read with its vowels
         return "maŋˈa".into();
@@ -550,7 +586,10 @@ fn below_1000(n: u128, out: &mut Vec<String>) {
 
 /// The numeral before a noun, with its linker: limang piso, apat na araw, dalawampung tao.
 fn counted(n: u128) -> String {
-    let w = cardinal(n).join(" ");
+    linker(cardinal(n).join(" "))
+}
+
+pub(crate) fn linker(w: String) -> String {
     if w.ends_with('n') {
         format!("{w}g")
     } else if w.ends_with(['a', 'e', 'i', 'o', 'u']) {
@@ -558,6 +597,28 @@ fn counted(n: u128) -> String {
     } else {
         format!("{w} na")
     }
+}
+
+/// `ika-8` ikawalo, `ika-16` ikalabing-anim, `ika-100` ikasandaan; `pang-20` pandalawampu (KWF Manwal sa Masinop na Pagsulat, 11.8, 13.5, 13.16).
+fn ordinal(prefix: &str, n: u128) -> String {
+    let (prefix, w) = match n {
+        2 => (prefix, "lawa".to_string()),
+        3 => (prefix, "tlo".to_string()),
+        100 => (prefix, "sandaan".to_string()),
+        1000 => (prefix, "sanlibo".to_string()),
+        _ => (prefix, cardinal(n).join(" ")),
+    };
+    if prefix.ends_with(['g', 'G']) {
+        let p = &prefix[..prefix.len() - 2];
+        return match w.chars().next() {
+            _ if n == 2 || n == 3 => format!("{prefix}a{w}"),
+            Some('a' | 'i') => format!("{prefix}-{w}"),
+            Some('p' | 'b') => format!("{p}m{w}"),
+            Some('w') => format!("{prefix}{w}"),
+            _ => format!("{p}n{w}"),
+        };
+    }
+    format!("{prefix}{w}")
 }
 
 /// The Spanish numerals of clock times and ages (alas tres, bente-uno anyos), 1 to 99.
@@ -576,6 +637,8 @@ fn spanish(n: u32) -> String {
     }
 }
 
+/// Words before a score written with a hyphen.
+const SCORE: &[&str] = &["iskor", "score", "nanalo", "panalo", "nagwagi", "natalo", "talo", "tinalo", "tabla", "natapos", "nagtapos"];
 /// Words that do not take a numeral before them: no linker after a number that one of these follows.
 const NO_LINK: &str = " ang ng sa at ay na pa lang lamang po ho nga ba din rin daw raw ni si nina sina kay kina mga ako ka ko mo siya niya kami tayo kayo sila nila natin namin ninyo o pero kung kaya para noong nang mula hanggang dahil bago habang per kada am pm ";
 
@@ -591,10 +654,22 @@ const UNITS: &[(&str, &str)] = &[
     ("ml", "mililitro"), ("°C", "digri Selsiyus"), ("°F", "digri Farenhayt"), ("m", "metro"), ("g", "gramo"), ("L", "litro"),
 ];
 
-/// Text pass: pesos, clock times, ages, the linker between a numeral and its noun, units, phone numbers, titles.
+/// `nu`, `nh` after an hour: ng umaga, ng hapon (KWF Manwal sa Masinop na Pagsulat, 13.20). `ng` (ng gabi) is written like the particle
+/// and is read so only before a punctuation mark.
+fn half_day(c: &[char]) -> Option<(usize, &'static str)> {
+    let end = !c.get(3).is_some_and(|x| x.is_alphanumeric());
+    match c {
+        [' ', 'n', 'u', ..] if end => Some((3, " ng umaga")),
+        [' ', 'n', 'h', ..] if end => Some((3, " ng hapon")),
+        [' ', 'n', 'g', '.' | ',' | ';' | ')', ..] | [' ', 'n', 'g'] => Some((3, " ng gabi")),
+        _ => None,
+    }
+}
+
+/// Text pass: ordinals, regnal numbers, pesos, clock times, ages, the linker between a numeral and its noun, units, phone numbers, titles.
 pub fn prenormalize(text: &str) -> Option<String> {
     let c: Vec<char> = text.chars().collect();
-    if !c.iter().any(|x| x.is_ascii_digit() || *x == '.') {
+    if !c.iter().any(|x| x.is_ascii_digit() || matches!(x, '.' | 'I' | 'V' | 'X')) && !text.contains("atbp") {
         return None;
     }
     let at = |k: usize| c.get(k).copied().unwrap_or(' ');
@@ -622,6 +697,47 @@ pub fn prenormalize(text: &str) -> Option<String> {
             out.push(c[i]);
             i += 1;
             continue;
+        }
+        // ika-8 ng umaga, ika-20 siglo, pang-20
+        if let Some(p) = ["ika-", "Ika-", "pang-", "Pang-"].iter().find(|p| starts(i, p)) {
+            let k = i + p.len();
+            let (n, e) = if dig(k) { int(k) } else { (0, k) };
+            // ika-7:00 nu
+            let e = if at(e) == ':' && at(e + 1) == '0' && at(e + 2) == '0' && !dig(e + 3) { e + 3 } else { e };
+            if n > 0 && !at(e).is_alphabetic() && !(matches!(at(e), ':' | '.' | ',' | '-') && dig(e + 1)) {
+                let w = ordinal(&p[..p.len() - 1], n);
+                let noun: String = c.iter().skip(e + 1).take_while(|x| x.is_alphabetic()).collect();
+                let joined = at(e) == ' ' && noun.chars().count() > 2 && noun.chars().all(|x| x.is_lowercase()) && !NO_LINK.contains(&format!(" {noun} "));
+                out.push_str(&if joined { linker(w) } else { w });
+                i = e;
+                if let Some((l, h)) = half_day(&c[i..]) {
+                    out.push_str(h);
+                    i += l;
+                }
+                continue;
+            }
+        }
+        // Haring Felipe II, Papa Benedict XVI: ordinals after a name; Kabanata IV: a number
+        if matches!(c[i], 'I' | 'V' | 'X') && i > 1 && prev == ' ' {
+            let w: String = c[i..].iter().take_while(|x| x.is_alphanumeric()).collect();
+            let before: String = c[..i - 1].iter().rev().take_while(|x| x.is_alphabetic()).collect::<Vec<_>>().into_iter().rev().collect();
+            let part = ["Kabanata", "Bahagi", "Aklat", "Tomo", "Yugto", "Talahanayan", "Blg", "Rehiyon"].contains(&before.as_str());
+            // a ruler: a known name, or any name straight after a title; Apollo XI is not
+            const NAMES: [&str; 40] = [
+                "Felipe", "Carlos", "Alfonso", "Fernando", "Juan", "Pablo", "Benedicto", "Benedict", "Pio", "Pius", "Leo", "Leon", "Gregorio", "Gregory", "Clemente", "Inocencio",
+                "Napoleon", "Elizabeth", "Isabel", "George", "Henry", "Edward", "Charles", "Louis", "Luis", "William", "Richard", "James", "Francisco", "Nicholas", "Alexander",
+                "Pedro", "Peter", "Paul", "Leopold", "Ramses", "Guillermo", "Enrique", "Eduardo", "Jose",
+            ];
+            let title = || {
+                let words: Vec<String> = c[..i - 1].split(|x| *x == ' ').rev().take(2).map(|w| w.iter().collect()).collect();
+                words.get(1).is_some_and(|t| ["Haring", "Reyna", "Papa", "Emperador", "Emperatris", "Tsar", "Sultan"].contains(&t.as_str())) && before.starts_with(char::is_uppercase)
+            };
+            let name = NAMES.contains(&before.as_str()) || title();
+            if let Some(n) = crate::regnal::value(&w).filter(|_| part || w.len() > 1 && (name || before == "siglo")) {
+                out.push_str(&if part { cardinal(n as u128).join(" ") } else { ordinal("ika", n as u128) });
+                i += w.len();
+                continue;
+            }
         }
         // ₱150.00, P1,500, Php 2,000
         if let Some(u) = ["₱", "Php", "PHP", "P"].iter().find(|u| starts(i, u)) {
@@ -668,7 +784,10 @@ pub fn prenormalize(text: &str) -> Option<String> {
             if at(j) == ':' && end(j + 1) == j + 3 && (1..=12).contains(&n) && at(j + 3) != ':' {
                 let m = (at(j + 1) as u32 - 48) * 10 + at(j + 2) as u32 - 48;
                 if m < 60 {
-                    if out.ends_with("alas-") || out.ends_with("Alas-") || out.ends_with("ala-") {
+                    if out.ends_with("ika-") || out.ends_with("Ika-") {
+                        out.truncate(out.len() - 4);
+                        out.push_str("alas ");
+                    } else if out.ends_with("alas-") || out.ends_with("Alas-") || out.ends_with("ala-") {
                         out.pop();
                         out.push(' ');
                     } else if !out.to_lowercase().ends_with("alas ") && !out.to_lowercase().ends_with("ala ") {
@@ -681,12 +800,51 @@ pub fn prenormalize(text: &str) -> Option<String> {
                         m => out.push_str(&format!(" {}", spanish(m))),
                     }
                     i = j + 3;
+                    if let Some((l, h)) = half_day(&c[i..]) {
+                        out.push_str(h);
+                        i += l;
+                        continue;
+                    }
                     let k = if at(i) == ' ' { i + 1 } else { i };
                     let half = ["AM", "am", "a.m.", "PM", "pm", "p.m."].iter().position(|w| starts(k, w) && !at(k + w.len()).is_alphanumeric());
                     if let Some(h) = half {
                         out.push_str(if h < 3 { " ng umaga" } else if n >= 6 && n < 12 { " ng gabi" } else { " ng hapon" });
                         i = k + if h % 3 == 2 { 4 } else { 2 };
                     }
+                    continue;
+                }
+            }
+            // 2004–2010, 5-10: the dash is hanggang
+            if matches!(at(e), '–' | '-') && dig(e + 1) && prev != '-' && prev != '.' && prev != ',' {
+                let (m, f) = int(e + 1);
+                let year = |x: u128| (1000..2100).contains(&x);
+                let plain = !matches!(at(f), '-' | '–' | '/') && !(matches!(at(f), '.' | ',' | ':') && dig(f + 1));
+                // nanalo sa iskor na 2-3: a score, unless something counted follows (5-10 minuto)
+                let next: String = c.iter().skip(f + 1).take_while(|x| x.is_alphabetic()).collect();
+                let counted = at(f) == ' ' && next.chars().count() > 1 && !NO_LINK.contains(&format!(" {next} "));
+                let score = at(e) == '-' && !counted && {
+                    let before: String = c[i.saturating_sub(40)..i].iter().collect::<String>().to_lowercase();
+                    before.split(|x: char| !x.is_alphabetic()).filter(|w| !w.is_empty()).rev().take(4).any(|w| SCORE.contains(&w))
+                };
+                if n < m && plain && !score && (at(e) == '–' || n < 100 && m < 100 || year(n) && year(m)) {
+                    out.push_str(&format!("{} hanggang ", cardinal(n).join(" ")));
+                    i = e + 1;
+                    continue;
+                }
+            }
+            if at(e) == '%' && n > 0 && prev != '.' && prev != ',' {
+                out.push_str(&format!("{} porsyento", counted(n)));
+                i = e + 1;
+                continue;
+            }
+            // 2.5 kg: dalawa punto limang kilo
+            if at(e) == '.' && dig(e + 1) && !matches!(prev, '.' | ',') {
+                let z = end(e + 1);
+                let k = if at(z) == ' ' { z + 1 } else { z };
+                if let Some((u, name)) = UNITS.iter().find(|(u, _)| z - e < 5 && starts(k, u) && !at(k + u.chars().count()).is_alphanumeric()) {
+                    let digits: Vec<String> = c[e + 1..z].iter().filter_map(|x| x.to_digit(10)).map(|d| cardinal(u128::from(d)).join(" ")).collect();
+                    out.push_str(&format!("{} {DECIMAL} {} {name}", cardinal(n).join(" "), linker(digits.join(" "))));
+                    i = k + u.chars().count();
                     continue;
                 }
             }
@@ -716,9 +874,18 @@ pub fn prenormalize(text: &str) -> Option<String> {
             i = e;
             continue;
         }
-        const TITLES: [(&str, &str); 9] = [
+        // the abbreviations of the Manwal: blg. 1, atbp.
+        if let Some((a, w)) = [("Blg.", "Bilang"), ("blg.", "bilang"), ("atbp", "at iba pa")].iter().find(|(a, _)| starts(i, a) && !at(i + a.len()).is_alphanumeric()) {
+            out.push_str(w);
+            i += a.len();
+            if *a == "atbp" && at(i) == '.' && at(i + 1) == ' ' && at(i + 2).is_lowercase() {
+                i += 1;
+            }
+            continue;
+        }
+        const TITLES: [(&str, &str); 10] = [
             ("Gng.", "Ginang"), ("G.", "Ginoong"), ("Bb.", "Binibining"), ("Dr.", "Doktor"), ("Dra.", "Doktora"), ("Atty.", "Atorni"), ("Sen.", "Senador"), ("Gov.", "Gobernador"),
-            ("Prop.", "Propesor"),
+            ("Prop.", "Propesor"), ("Prof.", "Propesor"),
         ];
         if let Some((t, w)) = TITLES.iter().find(|(t, _)| starts(i, t) && at(i + t.len()) == ' ' && at(i + t.len() + 1).is_uppercase()) {
             out.push_str(w);
@@ -804,6 +971,11 @@ mod tests {
             ("mga", "maŋˈa"),
             ("buhay", "bˈuhaj"),
             ("niño", "nˈiɲo"),
+            ("enrique", "ʔenɾˈike"),
+            ("moll", "mˈol"),
+            ("ricky", "ɾˈiki"),
+            ("aguila", "ʔˈaɡila"),
+            ("benguet", "beŋɡˈet"),
         ] {
             assert_eq!(word(w), p, "{w}");
         }
@@ -831,7 +1003,24 @@ mod tests {
             ("P1,500", "isang libo limang daang piso"),
             ("15 taon", "labinlimang taon"),
             ("4 na araw", "4 na araw"),
-            ("ika-3 na araw", "ika-3 na araw"),
+            ("ika-3 na araw", "ikatlo na araw"),
+            ("ika-8 ng umaga", "ikawalo ng umaga"),
+            ("ika-16 na siglo", "ikalabing-anim na siglo"),
+            ("ika-20 siglo", "ikadalawampung siglo"),
+            ("ika-100 anibersaryo", "ikasandaang anibersaryo"),
+            ("Ika-2 araw", "Ikalawang araw"),
+            ("pang-20 siya", "pandalawampu siya"),
+            ("ika-7:00 nu", "ikapito ng umaga"),
+            ("Haring Felipe II", "Haring Felipe ikalawa"),
+            ("Kabanata IV", "Kabanata apat"),
+            ("Haring Rama IX, Rehiyon IV, Apollo XI, World War II", "Haring Rama ikasiyam, Rehiyon apat, Apollo XI, World War II"),
+            ("Si Vicente V. Santos", "Si Vicente V. Santos"),
+            ("natapos sa 2-3", "natapos sa 2-3"),
+            ("nanalo sa iskor na 2-3 ang", "nanalo sa iskor na 2-3 ang"),
+            ("noong 1981–1985", "noong isang libo siyam na raan at walumpu't isa hanggang 1985"),
+            ("736-2519", "736-2519"),
+            ("5% na", "limang porsyento na"),
+            ("Batas Republika Blg. 9994", "Batas Republika Bilang 9994"),
             ("alas-3:30 ng hapon", "alas tres i medya ng hapon"),
             ("7:45 AM", "alas siyete kuwarenta i singko ng umaga"),
             ("5 km", "limang kilometro"),

@@ -1,0 +1,150 @@
+// Rejang (baso Jang, baso Hêjang), Lebong dialect, in Latin letters.
+// Sources: id.wikipedia "Bahasa Rejang" (letter values, diphthongs, dialects), Wikipedia "Rejang language" (sounds); R. McGinn, "What
+// the Rawas dialect reveals about the linguistic history of Rejang" (accent on the last syllabic vowel in every dialect; oa, əw are one
+// syllable); E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy; McGinn: numbers to 2000).
+// There is no official spelling. The file reads the usual one, of the Rejang articles on Wikipedia, where ê is ə; a text that writes ə as
+// a bare e is read with e. e stands for e and ɛ alike. k at the end of a word and ' between vowels are ʔ.
+// The second vowel of ia ua oa êa ea uo ie iu is not syllabic. mb nd nj ngg are single prenasalized sounds, written here as two.
+name = Rejang
+alias = rejang rej-id
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+decimal = koma
+
+[classes]
+V = a e i o u ê é è ə
+
+[pre]
+// other signs for ê; ɕ stands for it in some articles on Wikimedia Incubator
+[ɕəě] > ê
+
+[map]
+a > a
+e > e
+é > e
+è > ɛ
+ê > ə
+i > i
+o > o
+u > u
+b > b
+c > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+k > ʔ / {V}_# | {V}_-
+l > l
+m > m
+n > n
+n > ɲ / _[cj]
+n > ŋ / _k
+ng > ŋ
+ngg > ŋ ɡ
+ny > ɲ
+p > p
+q > k
+r > r
+s > s
+sy > ʃ
+t > t
+v > f
+w > w
+x > k s
+y > j
+z > z
+kh > x
+ʼ > ʔ
+- > 0
+ai > a j
+au > a w
+êi > ə j
+êu > ə w
+ei > e j
+eu > e w
+oi > o j
+ui > u j
+iu > i w
+ia > i a̯
+ua > u a̯
+oa > o a̯
+ea > e a̯
+êa > ə a̯
+uo > u o̯
+ie > i e̯
+oe > o e̯
+êe > ə e̯
+// a glide after two vowels (duai, jiai)
+uai > u a j
+iai > i a j
+oai > o a j
+uau > u a w
+iau > i a w
+
+[stress]
+final
+
+[num]
+0: nol
+1: do
+2: duai
+3: têlau
+4: pat
+5: lêmo
+6: num
+7: tujuak
+8: dêlapên
+9: sêmilên
+10: puluak
+11: sêbêlas
+12: >> bêlas
+20: << puluak[ >>]
+30: tiga puluak[ >>]
+40: << puluak[ >>]
+100: sotos[ >>]
+200: << sotos[ >>]
+1000: sêribau[ >>]
+2000: << ribau[ >>]
+1000000: sêjuta[ >>]
+2000000: << juta[ >>]
+
+[letters]
+a = a
+b = be
+c = t͡ʃe
+d = de
+e = e
+f = ef
+g = ɡe
+h = ha
+i = i
+j = d͡ʒe
+k = ka
+l = el
+m = em
+n = en
+o = o
+p = pe
+q = ki
+r = er
+s = es
+t = te
+u = u
+v = fe
+w = we
+x = eks
+y = je
+z = zet
+
+[units]
+// words: no source found for this language, borrowed: the Indonesian words (Unicode CLDR, id)
+km = kilometer
+m = meter
+cm = sentimeter
+mm = milimeter
+kg = kilogram
+g = gram
+l = liter

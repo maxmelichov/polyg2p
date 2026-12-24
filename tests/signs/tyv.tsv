@@ -1,0 +1,9 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/tyv.tsv; number words: data/rules/tyv.rules)
+1	7 + 8 = 15	чеди плюс сес дең он беш	rows plus eq
+1	25%	чээрби беш хуу	rows percent
+1	50%	бежен хуу	rows percent
+1	#7	номер чеди	rows hash
+4	3.5	үш бүдүн беш	rows decimal
+4	12.7	он ийи бүдүн чеди	rows decimal
+9	5 €	беш евро	rows eur
+9	20 €	чээрби евро	rows eur

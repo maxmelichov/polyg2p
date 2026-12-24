@@ -1,0 +1,2 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/kkj.tsv; number words: data/rules/kkj.rules)
+1	3 & 5	yitati jɔ yitan	rows amp

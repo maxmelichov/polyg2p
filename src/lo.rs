@@ -50,7 +50,7 @@ fn cons(c: char) -> Option<(&'static str, Class)> {
         'ຄ' | 'ຆ' => ("kʰ", Low),
         'ງ' => ("ŋ", Low),
         'ຈ' => ("tɕ", Mid),
-        'ສ' | 'ຨ' | 'ຩ' => ("s", High),
+        'ສ' | 'ຉ' | 'ຨ' | 'ຩ' => ("s", High),
         'ຊ' | 'ຌ' => ("s", Low),
         'ຍ' | 'ຎ' => ("ɲ", Low),
         'ດ' | 'ຑ' => ("d", Mid),
@@ -445,6 +445,10 @@ fn segment(run: &str) -> Vec<&str> {
 }
 
 pub fn word(lw: &str) -> String {
+    // a hyphen joins two words (ລາວ-ໄທ), each read by itself
+    if lw.contains(['-', '‐', '·', '\'', '’']) {
+        return lw.split(['-', '‐', '·', '\'', '’']).map(word).filter(|x| !x.is_empty()).collect::<Vec<_>>().join(" ");
+    }
     let run = clean(lw);
     let mut o = String::new();
     for w in segment(&run) {

@@ -12,7 +12,7 @@
 //! * a doubled consonant is long (`ː`), `pp tt kk` likewise: the third (overlong) degree is not
 //!   written in the orthography and is not marked;
 //! * `b d g` are the unaspirated lenis stops, written `b d ɡ` as spelled; `p t k` are written `p t k`;
-//! * `ng` is `ŋk`, `nk` is `ŋk`, `š ž` are `ʃ ʒ`, `h` is `h`, `j` is `j`, `v` is `v`;
+//! * `ng` is `ŋɡ` (panga pɑŋɡɑ, Wikipedia "Estonian phonology"), `nk` is `ŋk`, `š ž` are `ʃ ʒ`, `h` is `h`, `j` is `j`, `v` is `v`;
 //! * loan letters `c q w x z f` are mapped to `k k v ks s f`.
 //! Quantity degree 3 is not in the spelling (kooli is both the genitive with degree 2 and the partitive with degree 3) and
 //! is left unmarked.
@@ -76,6 +76,8 @@ const CASES: &[&str] = &["", "d", "l", "lt", "le", "s", "st", "sse", "ga", "ks",
 
 /// Byte offset where the stressed syllable's vowel starts: the first vowel, or a later one in a loan.
 fn stress_at(lw: &str) -> usize {
+    // seitsekümmend: a compound, not a loan in -end
+    let lw = lw.strip_suffix("kümmend").filter(|h| !h.is_empty()).unwrap_or(lw);
     let c: Vec<(usize, char)> = lw.char_indices().collect();
     let v = |i: usize| c.get(i).is_some_and(|x| vowel(x.1).is_some());
     let first = (0..c.len()).find(|&i| v(i)).unwrap_or(0);
@@ -180,7 +182,7 @@ pub fn word(w: &str) -> String {
         if let Some(ph) = cons(ch) {
             let dbl = c.get(i + 1) == Some(&ch) && !matches!(ch, 'h' | 'j' | 'v');
             if ch == 'n' && c.get(i + 1) == Some(&'g') {
-                out.push_str("ŋk");
+                out.push_str("ŋɡ");
                 i += 2;
                 continue;
             }
@@ -273,8 +275,247 @@ pub fn symbol(c: char) -> Option<&'static str> {
     })
 }
 
+// ---- ordinals in running text ---------------------------------------------------------------------------------
+
+/// The case of an ordinal. Estonian writes one as a number with a period or as a Roman numeral; it agrees in case with the noun after it, but
+/// stands in the genitive before a noun in -ni, -na, -ta, -ga (`8. märtsini` kaheksanda märtsini). Source: EKI, "Arvukirjutus".
+#[derive(Clone, Copy, PartialEq, Debug)]
+enum OrdCase {
+    Nom,
+    Gen,
+    Part,
+    Ill,
+    Ine,
+    Ela,
+    All,
+    Ade,
+    Abl,
+    Tra,
+}
+
+/// Nouns that ordinals stand before: nominative, genitive, partitive. Where two of them are the same the first one counts.
+const COUNTED: &[(&str, &str, &str)] = &[
+    ("aasta", "aasta", "aastat"),
+    ("sajand", "sajandi", "sajandit"),
+    ("kuupäev", "kuupäeva", "kuupäeva"),
+    ("aastapäev", "aastapäeva", "aastapäeva"),
+    ("sünnipäev", "sünnipäeva", "sünnipäeva"),
+    ("maailmasõda", "maailmasõja", "maailmasõda"),
+    ("klass", "klassi", "klassi"),
+    ("peatükk", "peatüki", "peatükki"),
+    ("paragrahv", "paragrahvi", "paragrahvi"),
+    ("jagu", "jao", "jagu"),
+    ("osa", "osa", "osa"),
+    ("koht", "koha", "kohta"),
+    ("lause", "lause", "lauset"),
+    ("jaanuar", "jaanuari", "jaanuari"),
+    ("veebruar", "veebruari", "veebruari"),
+    ("märts", "märtsi", "märtsi"),
+    ("aprill", "aprilli", "aprilli"),
+    ("mai", "mai", "maid"),
+    ("juuni", "juuni", "juunit"),
+    ("juuli", "juuli", "juulit"),
+    ("august", "augusti", "augustit"),
+    ("september", "septembri", "septembrit"),
+    ("oktoober", "oktoobri", "oktoobrit"),
+    ("november", "novembri", "novembrit"),
+    ("detsember", "detsembri", "detsembrit"),
+];
+
+/// The case an ordinal takes before `w`, one of `COUNTED` in any singular case.
+fn noun_case(w: &str) -> Option<OrdCase> {
+    COUNTED.iter().find_map(|&(nom, genitive, part)| {
+        if w == nom {
+            return Some(OrdCase::Nom);
+        }
+        if w == genitive {
+            return Some(OrdCase::Gen);
+        }
+        if w == part {
+            return Some(OrdCase::Part);
+        }
+        Some(match w.strip_prefix(genitive)? {
+            "sse" => OrdCase::Ill,
+            "s" => OrdCase::Ine,
+            "st" => OrdCase::Ela,
+            "le" => OrdCase::All,
+            "l" => OrdCase::Ade,
+            "lt" => OrdCase::Abl,
+            "ks" => OrdCase::Tra,
+            "ni" | "na" | "ta" | "ga" => OrdCase::Gen,
+            _ => return None,
+        })
+    })
+}
+
+/// `n` as an ordinal before the noun `w`; `None` when the noun is not one that is counted so.
+pub(crate) fn ordinal_before(n: u32, w: &str) -> Option<String> {
+    ordinal(n, noun_case(w)?)
+}
+
+/// `n` as an ordinal in the nominative: Karl XII, kaheteistkümnes.
+pub(crate) fn ordinal_nominative(n: u32) -> Option<String> {
+    ordinal(n, OrdCase::Nom)
+}
+
+const ORD_GEN: [&str; 9] = ["ühe", "kahe", "kolme", "nelja", "viie", "kuue", "seitsme", "kaheksa", "üheksa"];
+
+/// Genitive of a cardinal below 10000 (kahe tuhande üheksasaja kahekümne): the words before the last one of a compound
+/// ordinal are in the genitive (`kahe tuhande viies`).
+pub(crate) fn gen_cardinal(n: u32) -> Option<String> {
+    let mut parts: Vec<String> = Vec::new();
+    let (th, h, r) = (n / 1000, n / 100 % 10, n % 100);
+    match th {
+        0 => {}
+        1 => parts.push("tuhande".into()),
+        2..=9 => parts.push(format!("{} tuhande", ORD_GEN[th as usize - 1])),
+        _ => return None,
+    }
+    match h {
+        0 => {}
+        1 => parts.push("saja".into()),
+        _ => parts.push(format!("{}saja", ORD_GEN[h as usize - 1])),
+    }
+    match r {
+        0 => {}
+        1..=9 => parts.push(ORD_GEN[r as usize - 1].into()),
+        10 => parts.push("kümne".into()),
+        11..=19 => parts.push(format!("{}teistkümne", ORD_GEN[(r - 10) as usize - 1])),
+        _ => {
+            parts.push(format!("{}kümne", ORD_GEN[(r / 10) as usize - 1]));
+            if r % 10 != 0 {
+                parts.push(ORD_GEN[(r % 10) as usize - 1].into());
+            }
+        }
+    }
+    Some(parts.join(" "))
+}
+
+/// The last word of an ordinal (`low` is a unit, teen, round ten, hundred or thousand) in `case`.
+fn ord_word(low: u32, case: OrdCase) -> Option<String> {
+    const U: [&str; 9] = ["esimene", "teine", "kolmas", "neljas", "viies", "kuues", "seitsmes", "kaheksas", "üheksas"];
+    let nom: String = match low {
+        1..=9 => U[low as usize - 1].into(),
+        10 => "kümnes".into(),
+        11..=19 => format!("{}teistkümnes", ORD_GEN[(low - 10) as usize - 1]),
+        20..=90 if low % 10 == 0 => format!("{}kümnes", ORD_GEN[(low / 10) as usize - 1]),
+        100 => "sajas".into(),
+        200..=900 if low % 100 == 0 => format!("{}sajas", ORD_GEN[(low / 100) as usize - 1]),
+        1000 => "tuhandes".into(),
+        2000..=9000 if low % 1000 == 0 => format!("{}tuhandes", ORD_GEN[(low / 1000) as usize - 1]),
+        _ => return None,
+    };
+    // genitive stem: esimese, teise; else -s -> -nda (viies viienda, kolmas kolmanda)
+    let gn = match nom.as_str() {
+        "esimene" => "esimese".to_string(),
+        "teine" => "teise".to_string(),
+        s => format!("{}nda", s.strip_suffix('s')?),
+    };
+    let end = match case {
+        OrdCase::Nom => return Some(nom),
+        // esimest, teist; the others kolmandat
+        OrdCase::Part if low <= 2 => return Some(if low == 1 { "esimest" } else { "teist" }.into()),
+        OrdCase::Gen => "",
+        OrdCase::Part => "t",
+        OrdCase::Ill => "sse",
+        OrdCase::Ine => "s",
+        OrdCase::Ela => "st",
+        OrdCase::All => "le",
+        OrdCase::Ade => "l",
+        OrdCase::Abl => "lt",
+        OrdCase::Tra => "ks",
+    };
+    Some(format!("{gn}{end}"))
+}
+
+fn ordinal(n: u32, case: OrdCase) -> Option<String> {
+    if n == 0 || n > 9999 {
+        return None;
+    }
+    // the last word is the ordinal: the teens and round tens are one word
+    let low = if n % 100 != 0 && ((11..=19).contains(&(n % 100)) || n % 10 == 0) {
+        n % 100
+    } else if n % 10 != 0 {
+        n % 10
+    } else if n % 1000 != 0 {
+        n % 1000
+    } else {
+        n
+    };
+    let last = ord_word(low, case)?;
+    if n == low {
+        return Some(last);
+    }
+    Some(format!("{} {last}", gen_cardinal(n - low)?))
+}
+
+/// Text pass: an ordinal written `N.` before a lower-case word is read as an ordinal, in the case of the
+/// noun (`2005. aastal` kahe tuhande viiendal aastal, `5. mail` viiendal mail), else in the nominative (`21. sajand`). A number with a period before a capital ends a sentence and stays.
+pub fn ordinals(text: &str) -> Option<String> {
+    if !text.contains(|c: char| c.is_ascii_digit()) {
+        return None;
+    }
+    let chars: Vec<char> = text.chars().collect();
+    let n = chars.len();
+    let mut out = String::with_capacity(text.len() + 32);
+    let (mut i, mut changed) = (0usize, false);
+    while i < n {
+        let starts = chars[i].is_ascii_digit() && (i == 0 || !(chars[i - 1].is_alphanumeric() || matches!(chars[i - 1], '.' | ',' | ':' | '/' | '-' | '–')));
+        if !starts {
+            out.push(chars[i]);
+            i += 1;
+            continue;
+        }
+        let mut e = i;
+        while e < n && chars[e].is_ascii_digit() {
+            e += 1;
+        }
+        // the number stands alone with its period: `2005. ` (not 5.3, 5,5)
+        if e - i <= 4 && chars.get(e) == Some(&'.') && chars.get(e + 1) == Some(&' ') {
+            let mut s = e + 1;
+            while chars.get(s) == Some(&' ') {
+                s += 1;
+            }
+            let mut we = s;
+            while we < n && chars[we].is_alphabetic() {
+                we += 1;
+            }
+            let raw: String = chars[s..we].iter().collect();
+            let w = raw.to_lowercase();
+            let v: u32 = chars[i..e].iter().collect::<String>().parse().unwrap_or(0);
+            let lower = e - i <= 3 && raw.starts_with(char::is_lowercase);
+            let case = noun_case(&w).filter(|_| lower || w.starts_with("aasta")).or(lower.then_some(OrdCase::Nom));
+            if let Some(o) = case.and_then(|c| ordinal(v, c)) {
+                out.push_str(&o);
+                i = e + 1;
+                changed = true;
+                continue;
+            }
+        }
+        out.extend(&chars[i..e]);
+        i = e;
+    }
+    changed.then_some(out)
+}
+
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn ordinals_in_text() {
+        use super::ordinals;
+        let t = |s: &str| ordinals(s).unwrap_or_else(|| s.to_string());
+        assert_eq!(t("2005. aastal"), "kahe tuhande viiendal aastal");
+        assert_eq!(t("1990. aasta"), "tuhande üheksasaja üheksakümnes aasta");
+        assert_eq!(t("5. mail"), "viiendal mail");
+        assert_eq!(t("21. sajand"), "kahekümne esimene sajand");
+        // the readings EKI gives
+        assert_eq!(t("16. lauset, 11. klassis, 10. kuupäevaks"), "kuueteistkümnendat lauset, üheteistkümnendas klassis, kümnendaks kuupäevaks");
+        assert_eq!(t("110. aastapäevast, 8. märtsini"), "saja kümnendast aastapäevast, kaheksanda märtsini");
+        // a number closing a sentence and decimals stay
+        assert_eq!(t("Neid oli 5. Siis"), "Neid oli 5. Siis");
+        assert_eq!(t("5.3 meetrit"), "5.3 meetrit");
+    }
+
     use crate::{G2p, Lang};
 
     fn p(t: &str) -> String {
@@ -285,7 +526,7 @@ mod tests {
     fn rules() {
         for (w, e) in [
             ("kool", "kˈoːl"), ("maa", "mˈɑː"), ("kapp", "kˈɑpː"), ("õde", "ˈɤde"), ("jäätis", "jˈæːtis"), ("tütar", "tˈytɑr"),
-            ("linn", "lˈinː"), ("hing", "hˈiŋk"), ("tänav", "tˈænɑv"), ("ülikool", "ˈylikoːl"), ("šokolaad", "ʃˈokolɑːd"),
+            ("linn", "lˈinː"), ("hing", "hˈiŋɡ"), ("pank", "pˈɑŋk"), ("seitsekümmend", "sˈeitsekymːend"), ("tänav", "tˈænɑv"), ("ülikool", "ˈylikoːl"), ("šokolaad", "ʃˈokolɑːd"),
             ("ja", "jɑ"), ("tere", "tˈere"),
         ] {
             assert_eq!(p(w), e, "{w}");
@@ -296,7 +537,7 @@ mod tests {
     fn loan_stress_and_palatalisation() {
         for (w, e) in [
             ("baleriin", "bɑlerˈiːn"), ("operatsioon", "operɑtsiˈoːn"), ("hotell", "hotˈelː"), ("devalveerima", "devɑlvˈeːrimɑ"), ("raudtee", "rˈɑudteː"), ("keskkool", "kˈeskːoːl"),
-            ("restoran", "rˈestorɑn"), ("tegemist", "tˈeɡemist"), ("kotti", "kˈotʲːi"), ("palk", "pˈɑlʲk"), ("tantsima", "tˈɑnʲtsimɑ"), ("kasti", "kˈɑsʲti"), ("hani", "hˈɑni"), ("ringi", "rˈiŋki"),
+            ("restoran", "rˈestorɑn"), ("tegemist", "tˈeɡemist"), ("kotti", "kˈotʲːi"), ("palk", "pˈɑlʲk"), ("tantsima", "tˈɑnʲtsimɑ"), ("kasti", "kˈɑsʲti"), ("hani", "hˈɑni"), ("ringi", "rˈiŋɡi"),
         ] {
             assert_eq!(super::word(w), e, "{w}");
         }

@@ -1,0 +1,140 @@
+// Ignaciano (Moxo of San Ignacio; Beni, Bolivia) in the spelling of its dictionary: h = [ʔ], j = [h], c qu = [k], sh = [ʃ], ts = [t͡s], ch = [t͡ʃ], v = [β] before e and i and [w] before a and u,
+// r = the tap; l b d f g in Spanish words.
+// Stress: on the first syllable of a word of two, on the second of a longer one, else the accent is written. A vowel after a belongs to the same syllable; i u e before another vowel too.
+// Little is hidden by the spelling; h and j are lost in quick speech.
+// Sources: W. and R. Ott, "Diccionario ignaciano y castellano" (ILV 1983; in Spanish: "El alfabeto ignaciano", https://archive.org/details/rosettaproject_ign_ortho-1) and "Fonemas de la
+// lengua ignaciana" (1959; in Spanish: sounds, vowel groups, _phon-1).
+// Numbers: W. Ott in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy, "Ignaciano"): eta- api- mapa- with an ending for the kind of thing, Spanish from 4 on; the ending -na
+// of his "etana, apina sientu" is used for 1 to 3 (mapana is put together here, not in the source).
+name = Ignaciano
+alias = moxo-ignaciano ign-bo
+script = Latn
+thousands = .
+numbers = es-419
+status = unmeasured
+
+[classes]
+V = a e i u o
+N = a̯ e̯ i̯ u̯ o̯
+K = a̯ e̯ i̯ u̯ o̯ p t k b d ɡ f β s ʃ h ʔ t͡s t͡ʃ m n ɲ l ʎ ɾ r w j x
+
+[text]
+­ > 0 / {letter}_{letter}
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+b > b
+c > k
+c > s / _[eiéí]
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+gu > ɡ / _[eiéí]
+h > ʔ
+h > 0 / #_
+j > h
+k > k
+l > l
+ll > ʎ
+m > m
+n > n
+ñ > ɲ
+p > p
+qu > k / _[eiéí]
+q > k
+r > ɾ
+rr > r
+s > s
+sh > ʃ
+t > t
+ts > t͡s
+v > w
+v > β / _[eiéí]
+w > w
+x > ks
+y > j
+z > s
+' > 0
+’ > 0
+- > 0
+
+[post]
+{V} > {N} / (a|ˈa)_
+i > i̯ / _({V}|ˈa|ˈe|ˈo|ˈu)
+u > u̯ / _({V}|ˈa|ˈe|ˈi|ˈo)
+e > e̯ / _({V}|ˈa|ˈi|ˈo|ˈu)
+
+[stress]
+initial / #{K}*_{K}*{V}{K}*#
+2
+initial
+
+[words]
+// Spanish "and"
+y i
+
+[num]
+%main
+0: cero
+1: etana
+2: apina
+3: mapana
+4: =%es=
+100: etana sientu[ >>]
+200: << sientu[ >>]
+400: << sientu[ >>]
+1000: etana mili[ >>]
+2000: << mili[ >>]
+4000: << mili[ >>]
+1000000: =%es=
+%es
+0: céro
+1: úno
+2: dós
+3: trés
+4: cuátro
+5: cínco
+6: séis
+7: siéte
+8: ócho
+9: nuéve
+10: diéz
+11: ónce
+12: dóce
+13: tréce
+14: catórce
+15: quínce
+16: dieci>>
+20: véinte
+21: veinti>>
+30: tréinta[ i >>]
+40: cuarénta[ i >>]
+50: cincuénta[ i >>]
+60: sesénta[ i >>]
+70: seténta[ i >>]
+80: ochénta[ i >>]
+90: novénta[ i >>]
+100: cién
+101: ciénto >>
+200: dosciéntos[ >>]
+300: tresciéntos[ >>]
+400: cuatrociéntos[ >>]
+500: quiniéntos[ >>]
+600: seisciéntos[ >>]
+700: seteciéntos[ >>]
+800: ochociéntos[ >>]
+900: noveciéntos[ >>]
+1000: mil[ >>]
+2000: << mil[ >>]
+1000000: un millón[ >>]
+2000000: << millones[ >>]

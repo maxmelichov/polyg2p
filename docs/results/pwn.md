@@ -3,7 +3,7 @@
 Rules in `data/rules/pwn.rules`, Central dialect, the official spelling of 2005. `tj dj lj` are c ɟ ʎ, `dr` ɖ, `l` ɭ, `e` ə. Stress on the penult, on the last
 syllable when the penult is ə.
 
-Sources: Wikipedia "Paiwan language"; Omniglot, numbers in Paiwan.
+Sources: the official spelling system of 2005 (原住民族語言書寫系統); https://zh.wikipedia.org/wiki/排灣語音系; D. Ho, "Paiwan" (Comparative Austronesian Dictionary, 1995; stress); Wikipedia "Paiwan language"; E. Chan, "Numeral Systems of the World's Languages"; running text of the Paiwan Wikipedia for numbers.
 
 ## Scores
 
@@ -19,4 +19,5 @@ Indicative only: 19 Wiktionary entries.
 
 ## Known gaps
 
-* The stress rule is from general knowledge of the language, not from the pages above; a speaker should check it.
+* Stress on the penult is what the Chinese phonology page and Ho say, and it covers words with suffixes (*kemananga*); that it moves to the last syllable when the penult is ə is in neither and should be checked by a speaker.
+  A root of one syllable keeps its stress after a prefix or infix (*pakán*, *kinán*); the spelling does not show the parts, so these come out with stress on the penult.

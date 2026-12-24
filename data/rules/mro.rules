@@ -1,0 +1,76 @@
+// Mru (Mro; Bandarban, Chin State, Rakhine) in the Mro script (Krama) of Menlay Mro: an alphabet with a letter for each sound, consonants and vowels in line.
+// Source: https://en.wikipedia.org/wiki/Mru_script (letters with IPA, the two word letters), https://en.wikipedia.org/wiki/Mru_language (sounds).
+// Notation: 𖩋 (c ~ ts ~ tsʰ in the table) is t͡ɕ, the affricate of the chart of sounds; 𖩖 is ɛ (ɛ ~ ə), 𖩆 a. 𖩞 by itself is the word tek, 𖩜 by itself hai.
+// The script writes no tones, so the output has none. The sound ɤ of the chart has no letter in the table.
+// Mru in Latin letters is not read: no table of its letters was found.
+// Numbers: Mridul Sangma (Bangladesh) in E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Mru", the third of four lists, which
+// differ from each other in vowels; written with the letters below, ə as 𖩖. 21 to 99 after the pattern of 11 to 19 and 21 to 29; the hundreds from 200 on end in 𖩌𖩝𖩎𖩎𖩆 kɔmma, as his 200 and the 400 to 700 of M. Lefkowitz's list, the tens in 𖩌𖩝𖩎. No word for zero.
+// 0 is read in Bengali; this is our choice, no source for the language says so.
+name = Mru
+alias = mro-krama
+script = Mroo
+thousands = ,
+numbers = bn
+status = unmeasured
+
+[map]
+𖩙 > k
+𖩌 > k
+𖩈 > kʰ
+𖩁 > ŋ
+𖩋 > t͡ɕ
+𖩀 > t
+𖩞 > t
+𖩕 > tʰ
+𖩅 > d
+𖩏 > n
+𖩐 > p
+𖩇 > pʰ
+𖩄 > b
+𖩃 > m
+𖩎 > m
+𖩂 > j
+𖩓 > r
+𖩍 > l
+𖩚 > l
+𖩛 > l
+𖩔 > ʃ
+𖩉 > h
+𖩜 > h
+𖩒 > ʔ
+𖩆 > a
+𖩊 > i
+𖩑 > u
+𖩖 > ɛ
+𖩘 > e
+𖩗 > ɯ
+𖩝 > ɔ
+
+[stress]
+none
+
+[num]
+1: 𖩍𖩝𖩌
+2: 𖩐𖩓𖩖
+3: 𖩔𖩑𖩎
+4: 𖩀𖩊𖩍𖩊
+5: 𖩀𖩗𖩁𖩆
+6: 𖩀𖩖𖩓𖩑𖩌
+7: 𖩓𖩖𖩏𖩊𖩀
+8: 𖩓𖩊𖩆𖩀
+9: 𖩀𖩝𖩌𖩑
+10: 𖩉𖩖𖩎𖩗𖩀
+11: 𖩍𖩆𖩊 >>
+20: 𖩐𖩊𖩓𖩎𖩊[ 𖩍𖩆𖩊 >>]
+30: 𖩔𖩑𖩎𖩊[ 𖩍𖩆𖩊 >>]
+40: 𖩍𖩊𖩌𖩝𖩎[ 𖩍𖩆𖩊 >>]
+50: 𖩁𖩆𖩌𖩝𖩎[ 𖩍𖩆𖩊 >>]
+60: <<𖩌𖩝𖩎[ 𖩍𖩆𖩊 >>]
+100: 𖩆𖩌𖩝𖩎[ >>]
+200: <<𖩌𖩝𖩎𖩎𖩆[ >>]
+1000: 𖩆𖩕𖩝𖩁[ >>]
+2000: << 𖩆𖩕𖩝𖩁[ >>]
+
+[words]
+𖩞 tɛk
+𖩜 hai

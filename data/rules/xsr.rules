@@ -1,0 +1,153 @@
+// Sherpa (Nepal, Sikkim) in Devanagari, as its speakers print it: Nepali letter values, no fixed standard. Tones are not written and not added.
+// Sources: Lhakpa Doma Sherpa, Chhiri Tendi Sherpa and K.-H. Krämer, "Sherpa Conversation & Basic Words" (Kathmandu 2006; every word in
+// Devanagari and in a described Latin transcription: the letter values below, the numbers to 1000); T. Graves's grammar as in Wikipedia
+// "Sherpa language" (sounds: c ɟ for ky gy, voiceless l̥ ɾ̥, a and ʌ).
+// What the letters do beyond Nepali: ङ is ɲ before i and e, ŋ elsewhere; च छ are t͡ʃ before i and y, t͡s elsewhere; ज is z, ज्य ʒ; सि स्य are ʃ; ल्ह ह्र are
+// voiceless l and r; ट ठ ड are retroflex. The spelling does not part t͡ʃe from t͡se (चे), ze from ʒe (जे), si from ʃi (सि). The book hears फ as a
+// bilabial f; written pʰ here, as in the grammar. Length (ी ू) is a habit of Nepali spelling, not a sound.
+// The inherent vowel is lost at the end of a word after one consonant, but kept after two and after व; inside a word it is lost after ङ, and
+// after क ग ट ड न प म र in VC_CV.
+// 0 is read in Nepali; this is our choice, no source for the language says so.
+name = Sherpa
+alias = sherpa xsr-deva xsr-np
+script = Deva
+thousands = ,
+numbers = ne
+status = unmeasured
+
+[classes]
+C = क ख ग घ ङ च छ ज झ ञ ट ठ ड ढ ण त थ द ध न प फ ब भ म य र ल व श ष स ह ड़ ढ़
+P = k kʰ ɡ ɡʱ ŋ t͡s t͡sʰ z ʒ ɲ ʈ ʈʰ ɖ ɖʱ n t tʰ d dʱ n p pʰ b bʱ m j ɾ l w ʃ ʃ s h ɖ ɖʱ
+M = ा ि ी ु ू े ै ो ौ
+S = {M} ृ ॅ ॉ ् ़
+O = a i u e o ʌ
+N = ã ĩ ũ ẽ õ
+K = p t k c m n ŋ ɲ s ʃ l ɾ j h ʈ ɖ b d ɡ ɟ z ʒ pʰ tʰ kʰ cʰ t͡s t͡sʰ t͡ʃ t͡ʃʰ ʈʰ l̥ ɾ̥
+KW = {K} w
+KD = p k m n ɾ ʈ ɖ ɡ
+
+[text]
+[‌‍] > 0
+
+[map]
+अ > ʌ
+आ > a
+इ > i
+ई > i
+उ > u
+ऊ > u
+ऋ > ɾ i
+ए > e
+ऐ > ʌ i̯
+ओ > o
+औ > ʌ u̯
+ा > a
+ि > i
+ी > i
+ु > u
+ू > u
+ृ > ɾ i
+े > e
+ै > ʌ i̯
+ो > o
+ौ > ʌ u̯
+् > 0
+़ > 0
+ः > 0
+ऽ > 0
+ँ > X
+ं > X
+ं > ŋ / _[कखगघङ]
+ं > n / _[चछजझतथदधनटठडढण]
+ं > m / _[पफबभम]
+ङ > ɲ / _[िीे]
+ङ > ɲ / _्[िीेय]
+ङ्य > ɲ
+ङ्य > ɲ A / _~{S}
+ङे > ɲ / _य
+क्य > c
+क्य > c A / _~{S}
+ख्य > cʰ
+ख्य > cʰ A / _~{S}
+ग्य > ɟ
+ग्य > ɟ A / _~{S}
+ल्ह > l̥
+ल्ह > l̥ A / _~{S}
+ल्व > l o / _~{S}
+ह्र > ɾ̥
+ह्र > ɾ̥ A / _~{S}
+च > t͡ʃ / _[िी]
+छ > t͡ʃʰ / _[िी]
+च्य > t͡ʃ
+च्य > t͡ʃ A / _~{S}
+छ्य > t͡ʃʰ
+छ्य > t͡ʃʰ A / _~{S}
+ज्य > ʒ
+ज्य > ʒ A / _~{S}
+स > ʃ / _[िी]
+स्य > ʃ
+स्य > ʃ A / _~{S}
+{C} > {P}
+{C} > {P}A / _~{S}
+
+[post]
+j > 0 / ɲ_A
+A > 0 / ({O}|A)ŋ_~ŋ{KW}
+A > ʌ / {KW}{K}_# | w_#
+A > ʌ / [cɟʃʒ]_# | (t͡ʃ|t͡ʃʰ|cʰ|l̥|ɾ̥)_#
+A > ʌ / #{KW}_# | #_#
+A > 0 / _#
+A << 0 / ({O}|A){KD}_{KW}({O}|A)
+A > ʌ
+aX > ã
+[ʌ]X > ã
+iX > ĩ
+uX > ũ
+eX > ẽ
+oX > õ
+X > 0
+
+[stress]
+none
+
+[num]
+%main
+1: चिक
+2: ङि
+3: सुम
+4: ज्यि
+5: ङ
+6: ठुक
+7: दिन
+8: गे
+9: गु
+10: चिथम्बा
+11: च्युचिक
+12: चिर्ङि
+13: च्युप्सुम
+14: च्युप्ज्यि
+15: च्येङा
+16: च्युरुक
+17: च्युप्तिन
+18: च्यप्के
+19: च्युर्कु
+20: खल्ज्यिक[ तङ >>]
+30: खल्सुम[ तङ >>]
+40: खल्ज्यि[ तङ >>]
+50: खल्ङ[ तङ >>]
+60: खल्ठुक[ तङ >>]
+70: खल्दिन[ तङ >>]
+80: खल्गे[ तङ >>]
+90: खल्गु[ तङ >>]
+100: सइचिक[ तङ >>]
+200: सइङि[ तङ >>]
+300: सइसुम[ तङ >>]
+400: सइज्यि[ तङ >>]
+500: सइङ[ तङ >>]
+600: सइठुक[ तङ >>]
+700: सइदिन[ तङ >>]
+800: सइगे[ तङ >>]
+900: सइगु[ तङ >>]
+1000: हजारचिक[ तङ >>]
+// from here by the pattern of the hundreds, not from the book
+2000: हजार <<[ तङ >>]

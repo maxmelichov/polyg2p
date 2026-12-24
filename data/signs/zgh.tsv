@@ -1,0 +1,11 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+plus	ⴷ		data/rules/zgh.rules
+percent	ⴳ ⵜⵎⵉⴹⵉ		data/rules/zgh.rules
+amp	ⴷ		data/rules/zgh.rules
+date_order	dmy		CLDR 50 common/main/zgh.xml
+date_form	{d} {month}[ {year}]		data/dates.txt
+months	ⵉⵏⵏⴰⵢⵔ;ⴱⵕⴰⵢⵕ;ⵎⴰⵕⵚ;ⵉⴱⵔⵉⵔ;ⵎⴰⵢⵢⵓ;ⵢⵓⵏⵢⵓ;ⵢⵓⵍⵢⵓⵣ;ⵖⵓⵛⵜ;ⵛⵓⵜⴰⵏⴱⵉⵔ;ⴽⵜⵓⴱⵔ;ⵏⵓⵡⴰⵏⴱⵉⵔ;ⴷⵓⵊⴰⵏⴱⵉⵔ		CLDR 50 common/main/zgh.xml
+weekdays	ⴰⵢⵏ=ⴰⵢⵏⴰⵙ;ⴰⵙⵉ=ⴰⵙⵉⵏⴰⵙ;ⴰⴽⵕ=ⴰⴽⵕⴰⵙ;ⴰⴽⵡ=ⴰⴽⵡⴰⵙ;ⴰⵙⵉⵎ=ⴰⵙⵉⵎⵡⴰⵙ;ⴰⵙⵉⴹ=ⴰⵙⵉⴹⵢⴰⵙ;ⴰⵙⴰ=ⴰⵙⴰⵎⴰⵙ		CLDR 50 common/main/zgh.xml
+usd	ⵉⴷⵓⵍⴰⵕⵏ	CLDR: ⴰⴷⵓⵍⴰⵔ ⵏ ⵉⵡⵓⵏⴰⴽ ⵉⵎⵓⵏⵏ	data/rules/zgh.rules
+eur	ⵓⵕⵓ	CLDR: ⵓⵔⵓ	data/rules/zgh.rules
+gbp	ⴰⵊⵏⵉⵀ ⴰⵙⵜⵔⵍⵉⵏⵉ ⵏ ⵏⵏⴳⵍⵉⵣ		CLDR 50 common/main/zgh.xml

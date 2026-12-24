@@ -1,6 +1,8 @@
 // Udmurt, standard, Cyrillic. д т з с н л are palatal before е ё и ю я ь; ӥ and э are used after plain ones. ы is [ɯ],
 // ӧ [ɘ], э/е [ɛ]. Obstruents assimilate in voice to the next one, final stops are voiceless. Stress is on the last syllable;
-// imperatives (first syllable) are spelled like other forms and are not found.
+// imperatives (first syllable: кошке "go!", but "he goes" on the last) and verbs after the negative verb (ум мынэ) are spelled like other
+// forms and are not found (Алатырев, Краткий грамматический очерк удмуртского языка, § 13, § 50, www.philol.msu.ru/~otipl; Карпова 2014,
+// philology-journal.ru/article/phil20140627).
 // Sources: Wikipedia "Udmurt language" (after Winkler 2001), Wiktionary number list, Chan, Numeral Systems.
 // gold for the evaluation: IPA of the English Wiktionary, not in the WikiPron set (see docs/results/udm.md).
 name = Udmurt
@@ -9,7 +11,15 @@ gold = wikt_udm
 decimal = запятой
 minus = минус
 
+[text]
+{HL} >> {HC} / {CYR}_
+{HL} << {HC} / _{CYR}
+
 [classes]
+// Latin letters typed inside Cyrillic words; a word all in Latin letters stays Latin
+HL = a e o p c x y k m t ë A E O P C X Y K M T H B Ë ö Ö
+HC = а е о р с х у к м т ё А Е О Р С Х У К М Т Н В Ё ӧ Ӧ
+CYR = а б в г д е ж з и й к л м н о п р с т у ф х ц ч ш щ ъ ы ь э ю я ё ӧ ӱ ҥ і ӥ ӝ ӟ ӵ ӈ ӄ ӓ ҍ ҏ ӊ ӎ ӆ ҋ һ ү ө А Б В Г Д Е Ж З И Й К Л М Н О П Р С Т У Ф Х Ц Ч Ш Щ Ъ Ы Ь Э Ю Я Ё Ӧ Ӱ Ҥ І Ӥ Ӝ Ӟ Ӵ Ӈ Ӄ Һ Ү Ө
 v = а е ё и ӥ о ӧ ө у ы э ю я
 s = е ё и ю я ь
 P = p t k c s ɕ ʃ t͡ɕ t͡ʃ
@@ -103,6 +113,8 @@ d > t / _#
 {P} << {B} / _{B}
 
 [stress]
+// -быт "the whole ..." is never stressed (Карпова 2014): арбыт, толбыт
+-2 / _{*}*bɯt#
 final
 
 [words]
@@ -151,3 +163,20 @@ final
 + = плюс
 € = евро
 $ = доллар
+
+[units]
+// words: no source found for this language, borrowed: the Russian words, as is the practice in the country
+km = километр
+км = километр
+m = метр
+м = метр
+cm = сантиметр
+см = сантиметр
+mm = миллиметр
+мм = миллиметр
+kg = килограмм
+кг = килограмм
+g = грамм
+г = грамм
+l = литр
+л = литр

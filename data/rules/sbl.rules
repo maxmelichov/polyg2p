@@ -1,0 +1,163 @@
+// Botolan Sambal (Zambales, Philippines), Latin spelling.
+// Sources: E. Antworth, A Grammatical Sketch of Botolan Sambal (1979), the sounds (archive.org, Rosetta Project, https://archive.org/details/rosettaproject_sbl_phon-1); Wikipedia "Botolan language"; E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Botolan Sambal".
+// e is ɨ; o is the one back vowel, between u and o, written u here. The glottal stop is a hyphen inside a word, before a consonant too (m-ha), and a grave accent at the end;
+// before a first vowel it is not written and is added. A doubled vowel is long. Stress and length distinguish words and are not written.
+// 0 is read in Tagalog; this is our choice, no source for the language says so.
+name = Botolan Sambal
+alias = sambal-botolan zambal-botolan sbl-ph
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+thousands = ,
+numbers = tl
+
+[classes]
+V = a e i o u á é í ó ú à è ì ò ù â ê î ô û ā ē ī ō ū ë
+C = b c d f g h j k l m n ñ p q r s t v w x y z
+VP = a ɨ i u aː ɨː iː uː
+
+[pre]
+ꞌ > ʼ
+
+[map]
+a > a
+e > ɨ
+i > i
+o > u
+u > u
+á > ˈa
+à > a ʔ
+â > ˈa ʔ
+é > ˈɨ
+è > ɨ ʔ
+ê > ˈɨ ʔ
+í > ˈi
+ì > i ʔ
+î > ˈi ʔ
+ó > ˈu
+ò > u ʔ
+ô > ˈu ʔ
+ú > ˈu
+ù > u ʔ
+û > ˈu ʔ
+ā > aː
+ē > ɨː
+ī > iː
+ō > uː
+ū > uː
+b > b
+d > d
+g > ɡ
+h > h
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+ngg > ŋ ɡ
+p > p
+r > ɾ
+s > s
+t > t
+w > w
+y > j
+ny > ɲ
+ty > t͡ʃ
+ts > t͡ʃ
+dy > d͡ʒ
+sy > ʃ
+ly > l j
+// letters of loans and names, as in Filipino
+c > k
+ch > t͡ʃ
+f > p
+j > d͡ʒ
+ñ > ɲ
+q > k
+v > b
+x > k s
+z > s
+c > s / _[eiéí]
+qu > k / _[eiéí]
+- > ʔ / {C}_{C}
+aa > aː
+ii > iː
+oo > uː
+ee > ɨː
+- > 0
+- > ʔ / {C}_{V}
+- > ʔ / {V}_{C}
+- > ʔ / {V}_{V}
+ʼ > ʔ
+ʼ > 0 / #_
+
+[post]
+0 > ʔ / #_{VP}
+
+[stress]
+none
+
+[num]
+1: m-ha
+2: lowa
+3: tatlo
+4: apat
+5: lima
+6: anem
+7: pito
+8: walo
+9: siyam
+10: mapò
+11: labin>>
+17: labim>>
+19: labin>>
+20: lowampò[ boy >>]
+30: totlompò[ boy >>]
+40: apatapò[ boy >>]
+50: limampò[ boy >>]
+60: anemapò[ boy >>]
+70: pitompò[ boy >>]
+80: walompò[ boy >>]
+90: siyamapò[ boy >>]
+100: magatò[ boy >>]
+200: <%l<gatò[ boy >>]
+1000: malibo[ boy >>]
+2000: <%l<libo[ boy >>]
+%l
+2: lowang
+3: tatlong
+4: apat a 
+5: limang
+6: anem a 
+7: pitong
+8: walong
+9: siyam a 
+10: =%main=
+
+[letters]
+a = ej
+b = bi
+c = si
+d = di
+e = i
+f = ef
+g = d͡ʒi
+h = ejt͡ʃ
+i = aj
+j = d͡ʒej
+k = kej
+l = el
+m = em
+n = en
+o = ow
+p = pi
+q = kju
+r = ar
+s = es
+t = ti
+u = ju
+v = vi
+w = dabolju
+x = eks
+y = waj
+z = zi

@@ -3,7 +3,7 @@
 Rules in `data/rules/mak.rules`, Latin spelling with `ʼ` or a last `k` for the glottal stop. Double consonants are long, `c`, `j` are c, ɟ. Stress on the
 penult, on the third-last syllable of words with an echo syllable (`rántasaʼ`), or where an accent is written.
 
-Sources: Wikipedia "Makasar language" (after Jukes); Omniglot, numbers in Makassarese.
+Sources: Wikipedia "Makasar language" (after Jukes); numbers: Wiktionary, number list for Makasar; UniNum (Ritchie et al. 2019, CC BY 4.0) (zero, juta).
 
 ## Scores
 
@@ -17,5 +17,5 @@ Sources: Wikipedia "Makasar language" (after Jukes); Omniglot, numbers in Makass
 
 ## Known gaps
 
-* The WikiPron gold has no stress. Clitics that do not count for the stress (`-ki`, `-ku`, `-ta`) are not recognised.
+* The WikiPron gold has no stress. The possessive endings `-ku -ta -nu -na` count for the stress, as they are treated here. The person and aspect endings do not: the two-syllable ones (`-mako -pako -jako -makiʼ -pakiʼ -jakiʼ`) are recognised, not `-makang -pakang -jakang` and the forms with `-ka` (`-kakiʼ -kakang -kako`); the short ones (`-aʼ -ko -kiʼ -i -mo -pa -ja -mi -pi -ji`, the article `-a` after a vowel) look like the ends of plain words and are not.
 * The Lontara script is not covered.

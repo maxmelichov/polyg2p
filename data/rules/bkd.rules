@@ -1,0 +1,116 @@
+// Binukid (Bukidnon, Philippines), Latin spelling.
+// Sources: Binukid Dictionary (Studies in Philippine Linguistics 9.2, 1992), introduction (archive.org, Rosetta Project, https://archive.org/details/rosettaproject_bkd_phon-1); Wikipedia "Bukid language" (sounds, spelling).
+// e is ə (the central vowel). The glottal stop at the end of a syllable is a grave accent on the vowel (bakà, bàbà), after a consonant a hyphen; before a first vowel and between two vowels
+// it is not written and is added. Stress is on the syllable before the last; an acute accent marks another place.
+// Digits are read in Tagalog; this is our choice, no source for the language says so.
+name = Binukid
+alias = binukid-bukidnon manobo-bukidnon bkd-ph
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+thousands = ,
+numbers = tl
+
+[classes]
+V = a e i o u á é í ó ú à è ì ò ù â ê î ô û ā ē ī ō ū ë
+C = b c d f g h j k l m n ñ p q r s t v w x y z
+VP = a ə i o u
+
+[pre]
+ꞌ > ʼ
+
+[map]
+a > a
+e > ə
+i > i
+o > o
+u > u
+á > ˈa
+à > a ʔ
+â > ˈa ʔ
+é > ˈə
+è > ə ʔ
+ê > ˈə ʔ
+í > ˈi
+ì > i ʔ
+î > ˈi ʔ
+ó > ˈo
+ò > o ʔ
+ô > ˈo ʔ
+ú > ˈu
+ù > u ʔ
+û > ˈu ʔ
+b > b
+d > d
+g > ɡ
+h > h
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+ngg > ŋ ɡ
+p > p
+r > ɾ
+s > s
+t > t
+w > w
+y > j
+// letters of loans and names, as in Filipino
+c > k
+ch > t͡ʃ
+f > p
+j > d͡ʒ
+ñ > ɲ
+q > k
+v > b
+x > k s
+z > s
+ts > t͡ʃ
+c > s / _[eiéí]
+qu > k / _[eiéí]
+dios > d j o s
+- > 0
+- > ʔ / {C}_{V}
+ʼ > ʔ
+ʼ > 0 / #_
+
+[post]
+0 > ʔ / #_{VP}
+0 > ʔ / {VP}_{VP}
+
+[words]
+mga maŋa
+
+[stress]
+mono = no
+penult
+final
+
+[letters]
+a = ej
+b = bi
+c = si
+d = di
+e = i
+f = ef
+g = d͡ʒi
+h = ejt͡ʃ
+i = aj
+j = d͡ʒej
+k = kej
+l = el
+m = em
+n = en
+o = ow
+p = pi
+q = kju
+r = ar
+s = es
+t = ti
+u = ju
+v = vi
+w = dabolju
+x = eks
+y = waj
+z = zi

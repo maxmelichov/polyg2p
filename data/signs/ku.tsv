@@ -1,0 +1,20 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+eq	wekhev		data/rules/ku.rules
+plus	zêde		data/rules/ku.rules
+minus	kêm		data/rules/ku.rules
+percent	ji sedî {}		CLDR 50 common/main/ku.xml; data/rules/ku.rules
+deg	pile	CLDR: derece	data/rules/ku.rules
+at	et		data/rules/ku.rules
+amp	û		CLDR 50 common/main/ku.xml; data/rules/ku.rules
+sq2	metre kare		CLDR 50 common/main/ku.xml
+decimal	bîhnok		data/rules/ku.rules
+thousands	.		CLDR 50 common/main/ku.xml
+date_order	dmy		CLDR 50 common/main/ku.xml
+date_form	{d}ê {month}[a {year}an]	17ê gulana 1639an; without a year the month has -ê: 12ê îlonê	CLDR 50 common/main/ku.xml; ku.wikipedia.org, Kurdistan
+months	rêbendan;sibat;adar;nîsan;gulan;hezîran;tîrmeh;tebax;îlon;cotmeh;mijdar;berfanbar		CLDR 50 common/main/ku.xml
+weekdays	dş=duşem;sş=sêşem;çş=çarşem;pş=pêncşem;în=înî;şm=şemî;yş=yekşem		CLDR 50 common/main/ku.xml
+duration_form	{h} saet {m} deqîqe		CLDR 50 common/main/ku.xml
+million_abbr	bn=milyar;MR=milyar;M=milyon;MN=milyon		CLDR 50 common/main/ku.xml
+usd	dolar	CLDR: dolarê amerîkî|dolarên amerîkî	data/rules/ku.rules
+eur	ewro		CLDR 50 common/main/ku.xml; data/rules/ku.rules
+gbp	pawnd	CLDR: sterlînê brîtanî|sterlînên brîtanî	data/rules/ku.rules

@@ -1,0 +1,99 @@
+// Lacandon (Jach-t'aan; Chiapas, Mexico). Alphabet of its texts and descriptions: p t k, p' t' k' tz' ch' ejective, b [ɓ], tz [t͡s], ch [t͡ʃ], x [ʃ], j [h], ' [ʔ], w [ʋ], r the tap,
+// a e i o u, long when doubled, and ä [ə]. Printed texts of the south write ts, ʌ for ä, and c, qu, c', q'u for k and k': these follow the use of Spanish; ʌ is also the phonetic sign.
+// h is read [h] like j (texts of Najá).
+// The spelling hides much: the writers mostly leave vowel length out (R. Bruce says so of his), and with it the high and low tone that long vowels have in the south;
+// stress is on the first syllable of a word of two in the north and on the last in the south, so none is marked.
+// Sources: es.wikipedia "Idioma lacandón" (letters with sounds, r and l, tone, stress), Wikipedia "Lacandon language" (letters with sounds, ä); R. Bruce, "Textos y dibujos
+// lacandones de Najá" (1976; in Spanish: table of the alphabet, length left out, https://archive.org/details/rosettaproject_lac_phon-1).
+// Numbers: as the New Testament in this language writes them in words (as Matthew 14:17, 15:36, Luke 15:4, John 5:5, Galatians 1:18;
+// https://ebible.org/details.php?id=lacNT), put together by the same pattern. From three on it uses the Spanish words, as here.
+name = Lacandon
+alias = jach-taan lac-mx
+script = Latn
+thousands = ,
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ always
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[pre]
+[ꞌʔ'] > ʼ
+á > a
+é > e
+í > i
+ó > o
+ú > u
+ʌ > ä
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+ä > ə
+aa > aː
+ää > əː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+b > ɓ
+bʼ > ɓ
+c > k
+cʼ > kʼ
+c > s / _[ei]
+ch > t͡ʃ
+chʼ > t͡ʃʼ
+d > d
+f > f
+g > ɡ
+gu > ɡ / _[ei]
+h > h
+j > h
+k > k
+kʼ > kʼ
+l > l
+ll > j
+m > m
+n > n
+ñ > ɲ
+p > p
+pʼ > pʼ
+qu > k / _[eiä]
+qʼu > kʼ / _[eiä]
+q > k
+qʼ > kʼ
+r > ɾ
+rr > ɾ
+s > s
+t > t
+tʼ > tʼ
+ts > t͡s
+tsʼ > t͡sʼ
+tz > t͡s
+tzʼ > t͡sʼ
+v > b
+w > ʋ
+x > ʃ
+y > j
+z > s
+ʼ > ʔ
+- > 0
+
+[stress]
+none
+
+[words]
+// Spanish "and"
+y i
+
+[num]
+%card
+1: turi'
+2: ca'tur
+3: =%none=

@@ -1,0 +1,149 @@
+// Pular of the Fouta Djallon (Guinea, Guinea-Bissau, Mali), the Latin alphabet of 1989; the letters used before (bh dh dy gh nh ny ty yh) are read too.
+// Sources: Wikipedia "Guinean Pular" (both alphabets with the IPA value of every letter), French Wikipedia "Alphabet national guinéen" (letters, long vowels, the
+// two alphabets) and "Pular"; numbers: Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Pular, Guinea" (J. and K. Bettison).
+// ɠ (gh) is [q], ƴ (yh) the glottalized y. nb is the spelling of 1989 for mb. Length and doubling are written.
+// In the table the prenasalized consonants are one sound; here they are nasal + stop. j was a sound of its own, ʒ, before 1989: only the new value is read.
+// The French page lists an en in on un as nasal vowels; the English table does not, and texts write n where it is spoken: n is read.
+// Numbers: e joins the parts (source for the units). cappanɗe with 3 to 9; 1000 wuluure, plural guluuje.
+// 0 is read in French; this is our choice, no source for the language says so.
+name = Pular
+alias = pular futa-jalon ff-gn
+script = Latn
+status = unmeasured
+thousands = .
+numbers = fr
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z ŋ ƴ ɓ ɗ ɠ ɲ ʼ
+
+[pre]
+[’'‘ꞌ`ʻ] > ʼ
+ñ > ɲ
+ny > ɲ
+nh > ŋ
+bh > ɓ
+dh > ɗ
+gh > ɠ
+yh > ƴ
+ty > c
+dy > j
+nb > mb
+
+[map]
+bb > bː
+dd > dː
+ff > fː
+gg > ɡː
+hh > hː
+kk > kː
+ll > lː
+mm > mː
+nn > nː
+pp > pː
+rr > rː
+ss > sː
+tt > tː
+vv > vː
+ww > wː
+yy > jː
+ɓɓ > ɓː
+ɗɗ > ɗː
+ƴƴ > ʔʲː
+ɲɲ > ɲː
+cc > t͡ʃː
+jj > d͡ʒː
+n > ŋ / _[kgɠq]
+n > ɲ / _[cj]
+a > a
+aa > aː
+e > e
+ee > eː
+i > i
+ii > iː
+o > o
+oo > oː
+u > u
+uu > uː
+b > b
+d > d
+f > f
+g > ɡ
+h > h
+k > k
+l > l
+m > m
+n > n
+p > p
+r > r
+s > s
+t > t
+v > v
+w > w
+y > j
+z > z
+ɓ > ɓ
+ɗ > ɗ
+ɠ > q
+ƴ > ʔʲ
+c > t͡ʃ
+j > d͡ʒ
+ɲ > ɲ
+ŋ > ŋ
+ʼ > ʔ
+x > x
+q > q
+- > 0
+// letters of names
+
+[stress]
+none
+
+[num]
+1: goo
+2: ɗiɗi
+3: tati
+4: nay
+5: jowi
+6: jeego
+7: jeeɗiɗi
+8: jeetati
+9: jeenay
+10: sappo[ e >>]
+20: noogay[ e >>]
+30: cappanɗe <<[ e >>]
+100: teemedere[ e >>]
+200: teemeɗɗe <<[ e >>]
+1000: wuluure[ e >>]
+2000: guluuje <<[ e >>]
+
+[symbols]
+& = e
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

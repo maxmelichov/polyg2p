@@ -109,3 +109,38 @@ fn l7_clock_times() {
     // a price is not a time
     assert_eq!(p("nl", "Het kost 14.30 euro"), p("nl", "Het kost 14.30 euro"));
 }
+
+/// Spanish by country: the number format and `$` (Unicode CLDR), the agreement of the numeral, ordinals without the point.
+#[test]
+fn spanish_countries_and_agreement() {
+    for (l, a, b) in [
+        ("es", "1 mujer, 21 personas y 200 casas", "una mujer, veintiuna personas y doscientas casas"),
+        ("es", "200 grandes ciudades, 300 mejores amigos y 1 gran casa", "doscientas grandes ciudades, trescientos mejores amigos y una gran casa"),
+        ("es-mx", "200 principales empresas, 200 grandes", "doscientas principales empresas, doscientos grandes"),
+        ("es", "1.500 personas y 200 mil mujeres", "mil quinientas personas y doscientas mil mujeres"),
+        ("es", "el grupo 1 se fue, 1 libro", "el grupo uno se fue, un libro"),
+        ("es", "3er piso, 1er lugar, 2da parte, 4ta vez", "tercer piso, primer lugar, segunda parte, cuarta vez"),
+        ("es", "el siglo I a. C. y el 5 d. C.", "el siglo primero antes de Cristo y el 5 después de Cristo."),
+        ("es", "250 MXN y 0.500", "250 pesos mexicanos y cero coma cinco cero cero"),
+        ("es-419", "1,200.50", "mil doscientos punto cincuenta"),
+        ("es-mx", "$1,200.50 y 1,200 personas", "mil doscientos pesos con 50 centavos y mil doscientas personas"),
+        ("es-us", "$20 y 3.5", "20 dólares y tres punto cinco"),
+        ("es-ar", "$1.200 y 3,5", "mil doscientos pesos y tres coma cinco"),
+    ] {
+        assert_eq!(p(l, a), p(l, b), "{l}: {a}");
+    }
+    assert_eq!(p("es-mx", "excelente calle"), p("es-419", "excelente calle"));
+    assert_eq!(Lang::parse("es-mx").unwrap().code(), "es-mx");
+}
+
+/// `-latn` names the script of a language that is written in it; of an Arabic code it is Arabizi, of the others it is refused.
+#[test]
+fn latin_script_subtags() {
+    for (c, l) in [("sr-latn", Lang::Sr), ("sr-Latn-RS", Lang::Sr), ("uz-latn", Lang::Uz), ("az_Latn", Lang::Az), ("bs-latn", Lang::Bs)] {
+        assert_eq!(Lang::parse_script(c), Some((l, false)), "{c}");
+    }
+    assert_eq!(Lang::parse_script("ar-eg-latn"), Some((Lang::ArEg, true)));
+    for c in ["hi-latn", "ru-latn", "ja-latn", "xx-latn"] {
+        assert_eq!(Lang::parse_script(c), None, "{c}");
+    }
+}

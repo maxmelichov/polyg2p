@@ -1,0 +1,256 @@
+// Mam (Guatemala, Mexico), the spelling of the Academia de Lenguas Mayas de Guatemala; sounds of San Ildefonso Ixtahuacán.
+// Sources: Wikipedia "Mam language" (letters, sounds, stress after England, A Grammar of Mam, 1983); INALI, "Norma de escritura de la lengua Ta Yol Mam (mam)" (the Mexican
+// alphabet: ts ts' for the Guatemalan tz tz'; a glottal stop before every first vowel, not written; the hyphen writes it after a consonant, n-aq'na);
+// numbers: Academia de Lenguas Mayas de Guatemala, Gramática normativa del idioma Mam (almg.org.gt); zero: Spanish Wikipedia "Idioma mam".
+// x = [ʂ], xh and ẍ = [ʃ], tx = [ʈʂ], ky = [kʲ]; b' and q' are implosive. Short vowels are [ɪ ɛ a ɔ ʊ]. Stops and affricates are aspirated at the end of a word.
+// Stress: the long vowel (of two, the last: a choice of this file); else the vowel before the last glottal stop; else the vowel before the last
+// consonant. The source counts the last consonant of the root, which the spelling does not show, so a short suffix can attract the stress here.
+// Todos Santos has more sibilants than the letters x, xh and ch tell; they are not separated.
+// Numbers: Academia de Lenguas Mayas de Guatemala, Ajlab'il Tuj Qyol Mam, Numeración Maya Mam (almg.org.gt/vocabulario), a table of all numbers with the rest after the higher one: k'al 20 (of things; winaq of
+// persons and days), q'o' 400, ch'uy 8000, k'laj 160,000: oxk'al jwe' 65, wuqq'o' wuqk'al 2,940. The normative grammar counts by eighties as well (mutx' 80, jwe'mutx' 400), which is not used here.
+// From 3,200,000 on in Spanish (our choice). Per cent, units and letter names are the Spanish ones.
+name = Mam
+alias = mam-gt
+script = Latn
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ
+typed = 7:ʔ
+decimal = púnto
+thousands = ,
+minus = ménos
+
+[classes]
+L = aː eː iː oː uː
+V = a ɛ ɪ ɔ ʊ aː eː iː oː uː
+P = p t k kʲ q t͡s t͡ʃ ʈ͡ʂ
+PH = pʰ tʰ kʰ kʲʰ qʰ t͡sʰ t͡ʃʰ ʈ͡ʂʰ
+C = p t k kʲ q t͡s t͡ʃ ʈ͡ʂ pʰ tʰ kʰ kʲʰ qʰ t͡sʰ t͡ʃʰ ʈ͡ʂʰ tʼ kʼ kʲʼ ʛ ɓ t͡sʼ t͡ʃʼ ʈ͡ʂʼ b d f ɡ h s ʃ ʂ χ m n ɲ l r ɾ w j ʔ
+
+[pre]
+[ʔꞌ] > ʼ
+// a hyphen after a consonant and before a vowel is the glottal stop: n-aqʼna
+- > ʔ / [bcdfghjklmnpqrstwxyzẍ]_[aeiou]
+
+[map]
+a > a
+e > ɛ
+i > ɪ
+o > ɔ
+u > ʊ
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+á > ˈa
+é > ˈɛ
+í > ˈɪ
+ó > ˈɔ
+ú > ˈʊ
+b > b
+bʼ > ɓ
+c > k
+c > s / _[ei]
+ch > t͡ʃ
+chʼ > t͡ʃʼ
+d > d
+f > f
+g > ɡ
+h > h
+j > χ
+k > k
+kʼ > kʼ
+ky > kʲ
+kyʼ > kʲʼ
+l > l
+ll > j / _[aeiou]
+m > m
+n > n
+ñ > ɲ
+p > p
+pʼ > ɓ
+q > q
+qʼ > ʛ
+r > ɾ
+s > s
+t > t
+tʼ > tʼ
+tx > ʈ͡ʂ
+txʼ > ʈ͡ʂʼ
+tz > t͡s
+tzʼ > t͡sʼ
+ts > t͡s
+tsʼ > t͡sʼ
+v > b
+w > w
+x > ʂ
+xh > ʃ
+ẍ > ʃ
+y > j
+z > s
+ʼ > ʔ
+ʔ > ʔ
+- > 0
+
+[post]
+{P} > {PH} / _#
+0 > ʔ / #_{V}
+
+[stress]
+last {L}
+last {V} / _ʔ
+last {V} / _{C}
+final
+
+[words]
+// Spanish "and"
+y i
+// Spanish signs
+púnto pˈunto
+ménos mˈenos
+pór poɾ
+ciénto sjˈento
+
+[num]
+0: ojkʼa
+1: jun
+2: kabʼ
+3: ox
+4: kyaj
+5: jweʼ
+6: qaq
+7: wuq
+8: wajxaq
+9: bʼelaj
+10: laj
+11: junlaj
+12: kabʼlaj
+13: oxlaj
+14: kyajlaj
+15: jweʼlaj
+16: qaqlaj
+17: wuqlaj
+18: wajxaqlaj
+19: bʼelajlaj
+20/20: junkʼal[ >>]
+40/20: kabʼkʼal[ >>]
+60/20: oxkʼal[ >>]
+80/20: kyajkʼal[ >>]
+100/20: jweʼkʼal[ >>]
+120/20: qaqkʼal[ >>]
+140/20: wuqkʼal[ >>]
+160/20: wajxaqkʼal[ >>]
+180/20: bʼelajkʼal[ >>]
+200/20: lajkʼal[ >>]
+220/20: junlajkʼal[ >>]
+240/20: kabʼlajkʼal[ >>]
+260/20: oxlajkʼal[ >>]
+280/20: kyajlajkʼal[ >>]
+300/20: jweʼlajkʼal[ >>]
+320/20: qaqlajkʼal[ >>]
+340/20: wuqlajkʼal[ >>]
+360/20: wajxaqlajkʼal[ >>]
+380/20: bʼelajlajkʼal[ >>]
+400/400: junqʼoʼ[ >>]
+800/400: kabʼqʼoʼ[ >>]
+1200/400: oxqʼoʼ[ >>]
+1600/400: kyajqʼoʼ[ >>]
+2000/400: jweʼqʼoʼ[ >>]
+2400/400: qaqqʼoʼ[ >>]
+2800/400: wuqqʼoʼ[ >>]
+3200/400: wajxaqqʼoʼ[ >>]
+3600/400: bʼelajqʼoʼ[ >>]
+4000/400: lajqʼoʼ[ >>]
+4400/400: junlajqʼoʼ[ >>]
+4800/400: kabʼlajqʼoʼ[ >>]
+5200/400: oxlajqʼoʼ[ >>]
+5600/400: kyajlajqʼoʼ[ >>]
+6000/400: jweʼlajqʼoʼ[ >>]
+6400/400: qaqlajqʼoʼ[ >>]
+6800/400: wuqlajqʼoʼ[ >>]
+7200/400: wajxaqlajqʼoʼ[ >>]
+7600/400: bʼelajlajqʼoʼ[ >>]
+8000/8000: junchʼuy[ >>]
+16000/8000: kabʼchʼuy[ >>]
+24000/8000: oxchʼuy[ >>]
+32000/8000: kyajchʼuy[ >>]
+40000/8000: jweʼchʼuy[ >>]
+48000/8000: qaqchʼuy[ >>]
+56000/8000: wuqchʼuy[ >>]
+64000/8000: wajxaqchʼuy[ >>]
+72000/8000: bʼelajchʼuy[ >>]
+80000/8000: lajchʼuy[ >>]
+88000/8000: junlajchʼuy[ >>]
+96000/8000: kabʼlajchʼuy[ >>]
+104000/8000: oxlajchʼuy[ >>]
+112000/8000: kyajlajchʼuy[ >>]
+120000/8000: jweʼlajchʼuy[ >>]
+128000/8000: qaqlajchʼuy[ >>]
+136000/8000: wuqlajchʼuy[ >>]
+144000/8000: wajxaqlajchʼuy[ >>]
+152000/8000: bʼelajlajchʼuy[ >>]
+160000/160000: junkʼlaj[ >>]
+320000/160000: kabʼkʼlaj[ >>]
+480000/160000: oxkʼlaj[ >>]
+640000/160000: kyajkʼlaj[ >>]
+800000/160000: jweʼkʼlaj[ >>]
+960000/160000: qaqkʼlaj[ >>]
+1120000/160000: wuqkʼlaj[ >>]
+1280000/160000: wajxaqkʼlaj[ >>]
+1440000/160000: bʼelajkʼlaj[ >>]
+1600000/160000: lajkʼlaj[ >>]
+1760000/160000: junlajkʼlaj[ >>]
+1920000/160000: kabʼlajkʼlaj[ >>]
+2080000/160000: oxlajkʼlaj[ >>]
+2240000/160000: kyajlajkʼlaj[ >>]
+2400000/160000: jweʼlajkʼlaj[ >>]
+2560000/160000: qaqlajkʼlaj[ >>]
+2720000/160000: wuqlajkʼlaj[ >>]
+2880000/160000: wajxaqlajkʼlaj[ >>]
+3040000/160000: bʼelajlajkʼlaj[ >>]
+3200000: =%none=
+
+[symbols]
+% = pór ciénto
+& = bʼix
++ = bʼix
+€ = euro
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = e
+f = efe
+g = xe
+h = at͡ʃe
+i = i
+j = xota
+k = ka
+l = ele
+m = eme
+n = ene
+o = o
+p = pe
+q = ku
+r = ere
+s = ese
+t = te
+u = u
+v = be
+w = doble u
+x = ekis
+y = je
+z = seta
+
+[units]
+// words: no source found for this language, borrowed: the Spanish words
+km = kilómetro
+m = metro
+cm = centímetro
+mm = milímetro
+kg = kilo
+g = gramo
+l = litro

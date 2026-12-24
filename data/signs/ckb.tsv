@@ -1,0 +1,19 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+gt	گەورەترە لە		ckb.wikipedia.org, "نایەکسانی": "a گەورەترە لە b"
+lt	بچووکترە لە		ckb.wikipedia.org, "نایەکسانی": "a بچووکترە لە b"
+times	جار		ckb.wikipedia.org, "لێکدان": "زۆرتر دەخوێندرێتەوە: ٣ جار ٤"
+eq	یەکسانە		data/rules/ckb.rules
+plus	زێدە	٣ زێدە ٢; کۆ is the sum	ckb.wikipedia.org, کۆکردنەوە
+minus	سالب		data/rules/ckb.rules
+percent	لە سەدا {}		ckb.wikipedia.org, "سەدیچن": "لە سەدا ٤٥"
+deg	پلە		data/rules/ckb.rules
+at	ئات		data/rules/ckb.rules
+amp	و		data/rules/ckb.rules
+decimal	پۆینت		data/rules/ckb.rules
+date_order	dmy	from the long pattern	CLDR 50 common/main/ckb.xml
+date_form	{d}ی {month}[ی {year}]	the izafe ی joins day, month and year	CLDR 50 common/main/ckb.xml; ckb.wikipedia.org, the pages of the days
+months	کانوونی دووەم;شوبات;ئازار;نیسان;ئایار;حوزەیران;تەمووز;ئاب;ئەیلوول;تشرینی یەکەم;تشرینی دووەم;کانوونی یەکەم		corrected: misprint; CLDR 50 common/main/ckb.xml
+weekdays	٢ش=دووشەممە;٣ش=سێشەممە;٤ش=چوارشەممە;٥ش=پێنجشەممە;ھ=ھەینی;ش=شەممە;١ش=یەکشەممە		CLDR 50 common/main/ckb.xml
+usd	دۆلار		data/rules/ckb.rules
+eur	یۆرۆ		data/rules/ckb.rules
+gbp	پاوەند		data/rules/ckb.rules

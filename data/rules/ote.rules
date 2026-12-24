@@ -1,0 +1,182 @@
+// Mezquital Otomi (Hñähñu, Hidalgo, Mexico) in the spelling of the Academy and of the SIL dictionary: line below for e̱ o̱ u̱, ä for the nasal a.
+// Sources: INALI, "Norma de escritura de la lengua Hñähñu (otomí)" (letters with sounds, tones); L. Hernández Cruz, M. Victoria Torquemada and D. Sinclair Crawford, "Diccionario del hñähñu (otomí) del Valle del Mezquital" (SIL 2004),
+// chapter "La escritura del hñähñu" (letters, vowel tables, tone), §14 (accent), number words; Wikipedia "Otomi language" (other practical spellings);
+// CIESAS, "Cuaderno de trabajo para la lengua hñähñu" (ö ü ï ë kj of other towns); E. Espino Castaño in E. Chan, "Numeral Systems of the World's
+// Languages" (how numbers are joined).
+// e̱ is æ, o̱ ʌ, u̱ ɨ; ä ë ï ü are nasal. "With very few exceptions u is nasal" (dictionary), which the spelling does not show: u is read ũ. The nasal e
+// written e stays oral. ö (not in the Mezquital) is ɔ. th is θ, j x, x ʃ, zy ʒ, u before a vowel w (before i only when the i has an accent: huí).
+// ' after ch k t ts is an ejective, elsewhere ʔ where it is written. h before m n ñ u y stays h.
+// Tone: high, low and rising. The norm of INALI writes the rising tone with a doubled vowel (dooni flower, ˩˥) and the high one with an acute (rá, yá, ˥); the low
+// one is not written. Other texts mark no tone: no mark means that nothing is known.
+// Stress: the first syllable (of the root; of compounds the first root). The article and the particles of the verb have none.
+// Numbers count by twenties. The word ma joins the parts up to 99 in the sources; it is used above 100 too. 0 and the million are the Spanish words.
+name = Mezquital Otomi
+alias = otomi hñähñu hnahnu ote-mx
+script = Latn
+thousands = ,
+status = unmeasured
+apostrophe = ʼ always
+minus = ménos
+decimal = púnto
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[classes]
+V = a e i o æ ʌ ɨ ɔ u ã ẽ ĩ ũ õ
+C = p b t d k ɡ ʔ tʼ kʼ t͡s t͡sʼ t͡ʃ t͡ʃʼ f θ s z ʃ ʒ x h m n ɲ l ɾ r w j
+D = ˥
+
+[pre]
+[ꞌʔ] > ʼ
+̲ > ̱
+ʉ > u̱
+tz > ts
+tt > t
+
+[map]
+a > a
+aa > a˩˥
+ää > ã˩˥
+a̱ > a
+ä > ã
+e > e
+ee > e˩˥
+e̱ > æ
+ë > ẽ
+i > i
+ii > i˩˥
+i̱ > i
+ï > ĩ
+o > o
+oo > o˩˥
+o̱ > ʌ
+ö > ɔ
+u > ũ
+uu > ũ˩˥
+u̱ > ɨ
+ü > ũ
+á > a˥
+é > e˥
+è > e
+í > i˥
+ó > o˥
+ú > ũ˥
+u > w / _[aäeëoöáéó]
+uí > wi
+b > b
+ch > t͡ʃ
+chʼ > t͡ʃʼ
+d > d
+f > f
+g > ɡ
+h > h
+j > x
+k > k
+kʼ > kʼ
+kj > x
+l > l
+m > m
+n > n
+ñ > ɲ
+p > p
+r > ɾ
+s > s
+t > t
+tʼ > tʼ
+th > θ
+ts > t͡s
+tsʼ > t͡sʼ
+x > ʃ
+y > j
+z > z
+zy > ʒ
+ʼ > ʔ
+- > 0
+// loans
+c > k
+c > s / _[ei]
+ph > f
+qu > k / _[ei]
+q > k
+rr > r
+v > b
+w > w
+
+[stress]
+initial
+
+[words]
+// the two words with an oral u that the dictionary names
+dutu dˈutu
+zyuzyu ʒˈuʒu
+// Spanish signs
+púnto pˈunto
+ménos mˈenos
+pór poɾ
+ciénto sjˈento
+km kilˈometɾo
+kg kˈilo
+
+[clitics]
+ra rá ya yá ma ha di da bi ga gi ka
+
+[num]
+%card
+0: cero
+1: nʼa
+2: yoho
+3: hñu
+4: goho
+5: ku̱tʼa
+6: rʼato
+7: yoto
+8: hñäto
+9: gu̱to
+10: rʼe̱tʼa[ ma >>]
+20/20: nʼate[ ma >>]
+40/20: ñote[ ma >>]
+60/20: hñurʼate[ ma >>]
+80/20: gohorʼate[ ma >>]
+100: nʼanthebe[ ma >>]
+200: yonthebe[ ma >>]
+300: hñunthebe[ ma >>]
+400: <<nthebe[ ma >>]
+1000: nʼamʼo[ ma >>]
+2000: yomʼo[ ma >>]
+3000: << mʼo[ ma >>]
+1000000: nʼa millon[ ma >>]
+2000000: << millon[ ma >>]
+
+[symbols]
+% = pór ciénto
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = e
+f = ˈefe
+g = xe
+h = ˈat͡ʃe
+i = i
+j = xˈota
+k = ka
+l = ˈele
+m = ˈeme
+n = ˈene
+o = o
+p = pe
+q = ku
+r = ˈere
+s = ˈese
+t = te
+u = u
+v = be
+w = dˈoble u
+x = ˈekis
+y = je
+z = sˈeta

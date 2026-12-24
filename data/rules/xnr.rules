@@ -1,0 +1,153 @@
+// Kangri, Kangra valley, Himachal Pradesh, in Devanagari.
+// Sources: Wikipedia "Kangri language" (sounds, tone; after R. D. Eaton, Kangri in Context: An Areal Perspective, 2008); the note of
+// R. D. Eaton in numeralbank/channumerals "Kangri" (the three tones and their spelling).
+// Numbers: the same source (R. D. Eaton; S. R. Sharma; CC BY 4.0) to 30, the tens, 100, 1000. The compounds from 31 are the Dogri ones.
+// doi.rules (Dogri, the next relative) has the letters, the loss of the inherent vowel (so too in the Kangri list of the Linguistic Survey of India, github.com/lexibank/lsi: bakrā,
+// harnī, ādmī) and the stress, for which no Kangri source was found.
+// What is different here: घ झ ढ ध भ lose the breath but keep the voice, with a low rising tone on the next vowel at the beginning of a word
+// and a high falling one on the vowel before elsewhere. ह before a consonant or at the end, and ह़ after a vowel, is the high falling
+// tone, after a consonant the low rising one; at the beginning and between vowels it is ɦ (अहाँ əɦɑ̃ː). श ष are s, ऐ is æː.
+name = Kangri
+alias = kangri xnr-in kangra
+script = Deva
+thousands = ,
+status = unmeasured
+include = doi
+
+[classes]
+P = k kʰ ɡ ɡʱ ŋ t͡ʃ t͡ʃʰ d͡ʒ d͡ʒʱ ɲ ʈ ʈʰ ɖ ɖʱ ɳ t tʰ d dʱ n n p pʰ b bʱ m j ɾ ɾ l ɭ ʋ s s s ɦ k kʰ ɡ d͡ʒ ɽ ɽʱ f j ɡ d͡ʒ ɖ b
+// what is left of the voiced aspirates at the beginning of a word
+PT = ɡ d͡ʒ ɖ d b ɽ
+
+[map]
+ह़ > Q
+// the Dogri values of these letters are not stated for Kangri
+य > jə / #_~{S}
+य > j / #_
+व > ʋə / #_~{S}
+व > ʋ / #_
+क्ष > kʃə / _~{S}
+क्ष > kʃ
+ज्ञ > ɡjə / _~{S}
+ज्ञ > ɡj
+
+[post]
+ɦ > h / #_ | {V}_{V}
+
+[final]
+˥ > ˥˩
+˩ > ˩˥ / ~˥_
+h > ɦ
+ɛː > æː
+ɛ̃ː > æ̃ː
+aː > ɑː
+ãː > ɑ̃ː
+
+[num]
+// 31 to 39, 41 to 49 ... are the Dogri words of doi.rules
+0: सिफर
+1: इक
+2: दो
+3: त्रै
+4: चार
+5: पंज
+6: छे
+7: सत्त
+8: अठ
+9: नौ
+10: दस
+11: ग्यारा
+12: बारा
+13: तेह्रा
+14: चौदा
+15: पंदरा
+16: सोळा
+17: सतारा
+18: ठारा
+19: उन्नी
+20: बीह्
+21: इक्की
+22: बाई
+23: त्रेई
+24: चौबी
+25: पंजी
+26: छब्बी
+27: सताई
+28: ठाई
+29: उणत्ती
+30: तीह्
+31: कत्ती
+32: बत्ती
+33: तेत्ती
+34: चौत्ती
+35: पैंत्ती
+36: छित्ती
+37: सैंत्ती
+38: ठत्ती
+39: उनताली
+40: चाळी
+41: कताली
+42: बताली
+43: तरताली
+44: चरताली
+45: पंजताली
+46: छताली
+47: संताली
+48: अठताली
+49: नुंजा
+50: पंजाह्
+51: कुंजा
+52: बुंजा
+53: त्रुंजा
+54: चरुंजा
+55: पचुंजा
+56: छपुंजा
+57: सतुंजा
+58: ठुंजा
+59: नाह्ट
+60: सठ
+61: काह्ट
+62: बाह्ट
+63: त्रेह्ट
+64: चौंह्ट
+65: पैंह्ट
+66: छेआह्ट
+67: सताह्ट
+68: ठाह्ट
+69: न्हत्तर
+70: सह़तर
+71: क्हत्तर
+72: ब्हत्तर
+73: तर्हत्तर
+74: चौर्हत्तर
+75: पच्हत्तर
+76: छेहत्तर
+77: सत्हत्तर
+78: ठ्हत्तर
+79: नासी
+80: अस्सी
+81: कासी
+82: बासी
+83: तरासी
+84: चौरासी
+85: पचासी
+86: छेआसी
+87: सतासी
+88: ठासी
+89: नानुए
+90: नब्बैं
+91: कानुए
+92: बानुए
+93: त्रानुए
+94: चरानुए
+95: पचानुए
+96: छेआनुए
+97: सतानुए
+98: ठानुए
+99: नड़िनुए
+100: << सौ[ >>]
+1000: << ज्हार[ >>]
+100000: << लक्ख[ >>]
+10000000: << करोड़[ >>]
+1000000000: << अरब[ >>]
+100000000000: << खरब[ >>]

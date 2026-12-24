@@ -1,0 +1,118 @@
+// Tuyuca (Vaupés, Colombia; Rio Negro, Brazil).
+// Letters: ʉ = [ɨ], c qu = [k], j = [h], ñ = [ɲ], y = [j], r = [ɾ] after i e and a flap like l [ɺ] after a o u ʉ; e = [ɛ], [e] before g n m y w; tilde = nasal. m n ñ are b d y in nasal words: the vowel after them is nasal; g before a nasal vowel = [ŋ].
+// Stress: most words on the second syllable; the other places are written with an accent.
+// Sources: spelling page of "Sistemas fonológicos de idiomas colombianos" 3 (1976, https://archive.org/details/rosettaproject_tue_ortho-1) with the phonology (…_tue_phon-1).
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Tuyuca.htm: 1 to 5 and 10 are the ones in use (here with the ending for fingers); Spanish for the rest, as texts do.
+name = Tuyuca
+alias = tuyuka
+script = Latn
+thousands = .
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ always
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[classes]
+V = a ɛ i o u ɨ ã ɛ̃ ĩ õ ũ ɨ̃
+M = a ɛ i o u ɨ
+N = ã ɛ̃ ĩ õ ũ ɨ̃
+
+[pre]
+[ꞌʔ‘’'] > ʼ
+[ɨʉ] > ʉ
+
+[map]
+a > a
+á > ˈa
+ã > ã
+ã́ > ˈã
+e > ɛ
+é > ˈɛ
+ẽ > ɛ̃
+ẽ́ > ˈɛ̃
+i > i
+í > ˈi
+ĩ > ĩ
+ĩ́ > ˈĩ
+o > o
+ó > ˈo
+õ > õ
+ṍ > ˈõ
+u > u
+ú > ˈu
+ũ > ũ
+ṹ > ˈũ
+ʉ > ɨ
+ʉ́ > ˈɨ
+ʉ̃ > ɨ̃
+ʉ̃́ > ˈɨ̃
+p > p
+t > t
+c > k
+c > s / _[eiéí]
+k > k
+qu > k / _[eiéíẽĩ]
+g > ɡ
+gu > ɡ / _[eiéí]
+j > h
+w > w
+y > j
+m > m
+n > n
+ñ > ɲ
+b > b
+d > d
+s > s
+g > ŋ / _[ãẽĩõũ]
+g > ŋ / _ʉ̃
+r > ɾ
+r > ɺ / [aouʉáóúãõũ]_
+ʼ > 0
+- > 0
+// letters of Spanish names
+f > f
+h > 0
+l > l
+ll > j
+q > k
+v > b
+x > ks
+z > s
+â > a
+à > a
+ä > a
+ê > ɛ
+è > ɛ
+ô > o
+ò > o
+ö > o
+ü > u
+
+[post]
+{M} > {N} / [mnɲ]_
+ɛ > e / _[ɡŋnmɲjw]
+
+[stress]
+2
+
+[num]
+%card
+1: sicaga
+2: pʉaga
+3: itiaga
+4: bapáripa
+5: sicamojẽñepa
+10: pʉamojẽñepa
+[words]
+// Spanish "and"
+y i
+// Spanish words of the signs, American sounds; the letters es keep them apart from words of the language
+esciento sjˈento
+espor poɾ
+
+[symbols]
+% = espor esciento

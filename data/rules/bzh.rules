@@ -1,0 +1,144 @@
+// Mapos or Central Buang (Morobe Province, Papua New Guinea), the spelling of the New Testament.
+// Sources: XPF Corpus, "Mapos Buang" (after B. Hooley, 2006: letters and rules); Wikipedia "Mapos Buang language" (tables with the letters); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Buang (Mapos)" (B. Hooley, 2007; words put into the spelling, as in the texts).
+// b d g ġ j are prenasalised (mb nd ŋɡ ɴɢ ndʒ); ḳ is q, h ʁ, gg ɣ, s tʃ, v β, nġ ɴ, r ɽ; ë is e, ö ɔ, e ɛ. e is also the weak [ə] of unstressed syllables, not told apart in writing.
+// Double vowels are long. The star marks loanwords in the texts and is silent.
+name = Mapos Buang
+alias = mapos-buang central-buang
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e ë i o ö u
+C = b c d f g ġ h j k ḳ l m n p q r s t v w x y z
+
+[map]
+a > a
+e > ɛ
+ë > e
+i > i
+o > o
+ö > ɔ
+u > u
+aa > aː
+ee > ɛː
+ëë > eː
+ii > iː
+oo > oː
+öö > ɔː
+uu > uː
+b > mb
+d > nd
+g > ŋ ɡ
+gg > ɣ
+gw > ŋ ɡʷ
+ġ > ɴɢ
+h > ʁ
+j > n d͡ʒ
+k > k
+kw > kʷ
+ḳ > q
+l > l̪
+m > m
+n > n
+ng > ŋ
+ngw > ŋʷ
+nġ > ɴ
+ny > ɲ
+p > p
+r > ɽ
+s > t͡ʃ
+t > t
+v > β
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+q > k
+x > ks
+z > z
+
+[stress]
+none
+
+[num]
+%card
+0: siro
+1: ti
+2: luu
+3: löö
+4: lubeluu
+5: nemadvahi
+6: nemadvahi bevidek ti
+7: nemadvahi bevidek luu
+8: nemadvahi bevidek löö
+9: nemadvahi bevidek lubeluu
+10: nemadluho
+11: nemadluho bevidek ti
+12: nemadluho bevidek luu
+13: nemadluho bevidek löö
+14: nemadluho bevidek lubeluu
+15: nemadluho nemadvahi
+16: nemadluho nemadvahi bevidek ti
+17: nemadluho nemadvahi bevidek luu
+18: nemadluho nemadvahi bevidek löö
+19: nemadluho nemadvahi bevidek lubeluu
+20/20: mehödahis[ >%b>]
+40/20: mehödahis <<[ >%b>]
+100: mehödahis nemadvahi
+101: =%none=
+200: mehödahis nemadluho
+201: =%none=
+%b
+0: siro
+1: beti
+2: beluu
+3: belöö
+4: belubeluu
+5: benemadvahi
+6: benemadvahi bevidek ti
+7: benemadvahi bevidek luu
+8: benemadvahi bevidek löö
+9: benemadvahi bevidek lubeluu
+10: benemadluho
+11: benemadluho bevidek ti
+12: benemadluho bevidek luu
+13: benemadluho bevidek löö
+14: benemadluho bevidek lubeluu
+15: benemadluho nemadvahi
+16: benemadluho nemadvahi bevidek ti
+17: benemadluho nemadvahi bevidek luu
+18: benemadluho nemadvahi bevidek löö
+19: benemadluho nemadvahi bevidek lubeluu
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

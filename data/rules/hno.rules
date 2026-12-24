@@ -1,0 +1,72 @@
+// Hindko, northern (Hazara: Abbottabad, Mansehra), in the Perso-Arabic script.
+// Sources: Wikipedia "Hindko" (alphabet, consonants and vowels of Hazara Hindko, tone after E. Bashir and T. Conners), "Shahmukhi" (vowel
+// signs). The common part is in hnd.rules. No voiced aspirates: at the start of a word they are voiceless with the low rising tone ˩˧ on the
+// vowel, elsewhere plain with the high falling tone ˥˩ before them, as in hnd.rules. ɛː stands for the open vowel æː.
+// Numbers: Chan, Numeral Systems of the World's Languages, "Hindko, Northern" (J. Sodemann), with the same gaps as in hnd.rules.
+name = Northern Hindko
+alias = hazara-hindko
+script = Arab
+status = unmeasured  // no public word list with transcriptions
+decimal = اِعشَارِیَہ  // the Urdu word, no source for Hindko
+include = hnd
+thousands = ,
+numbers = ur
+
+[classes]
+H0 = bʱ dʱ ɖʱ d͡ʒʱ ɡʱ
+P0 = p t ʈ t͡ʃ k
+
+[post]
+{H0}{V} > {P0}{V}˩˧ / #_
+ʋ > v
+
+[num]
+%card
+0: صِفَر
+1: ہِک
+2: دو
+3: تْرَے
+4: چار
+5: پَنج
+6: چھے
+7: سَت
+8: اَٹھ
+9: نوں
+10: دَس
+11: یارَں
+12: بارَں
+13: تےراں
+14: چوداں
+15: پَندراں
+16: سولاں
+17: سَتَراں
+18: اَٹھاراں
+19: اُنِیں
+20: بِیں
+21: اِکِیں
+22: بائیں
+23: تْرَئیں
+24: چَوبِیں
+25: پَنجِیں
+26: چھَبِیں
+27: سَتائیں
+28: اَٹھائیں
+29: اُنَّتْرِیں
+30: تْرِیں
+31: =%none=
+40: چالِیں
+41: =%none=
+50: پَنجاہ
+51: =%none=
+60: سَٹھ
+61: =%none=
+70: سَتَر
+71: =%none=
+80: اَسِّی
+81: =%none=
+90: نَوَے
+91: =%none=
+100: سو[ >>]
+200: << سو[ >>]
+1000: << ہَزار[ >>]
+100000: =%none=

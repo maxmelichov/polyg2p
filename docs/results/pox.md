@@ -11,5 +11,5 @@ Sources: Wikipedia "Polabian language", Wiktionary "About Polabian" (letters).
 | test, scored once | 73 | 89.0% | 2.4% |
 
 Small gold, so indicative. Most differences are `aʏ` for a part of the words with au, not visible in the transcription.
-The accent is disputed; the last full vowel is stressed (Trubetzkoy, Olesch). Numbers are not read: the attested numerals
-have no regular system above 20. No espeak-ng voice.
+The accent is disputed; the last full vowel is stressed (Trubetzkoy, Olesch). The attested numerals
+(1 to 20, 40 to 90, 30 "half a pile", 100 "ten tens", 1000; English Wikipedia, after Lehr-Spławiński 1929) are read, all other numbers digit by digit; 0 is `nic`, "nothing", for want of a word. No espeak-ng voice.

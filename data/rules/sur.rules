@@ -1,0 +1,193 @@
+// Mwaghavul (Sura; Plateau State, Nigeria), present orthography.
+// Sources: Hartell, "Alphabets of Africa" (UNESCO, Dakar 1993), page 237, "Mwaghavul (Sura)": every phoneme with its letter, 31 letters
+// (https://archive.org/details/rosettaproject_sur_ortho-1); Wikipedia "Mwaghavul language" (consonants, the six vowels a e i ɨ o u).
+// ɓ ɗ implosive, c t͡ʃ, gh ɣ, sh ʃ, ng ŋ, ny ɲ, e ɛ; a doubled vowel is long. The one central vowel is ɨ: the alphabet of 1993 writes ɨ, the texts of today write ǝ.
+// ngh is n + gh, ngg is ŋɡ.
+// Hidden: tone; only a few words get a mark. It is read (á ˥, à ˩); a vowel without one gets no sign. No source speaks of a word stress.
+// Numbers: Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Mwaghavul (Mupun, Sura)", there with tones; kaapaat baa for the teens;
+// the tens are written in one word with laar (laarkun 30, laarfeer 40), kambil 100 as in Mwaghavul texts, dǝbu 1000.
+// 0 is read in English; this is our choice, no source for the language says so.
+name = Mwaghavul
+alias = sur-ng mwahavul maghavul
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-gb
+
+[classes]
+V = a e i ɨ o u
+
+[pre]
+[’ʼ‘`'ꞌ] > 0
+[ǝə] > ɨ
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+ḿ > m1
+ń > n1
+́ > 1
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+ǹ > n3
+̀ > 3
+â > a5
+ê > e5
+î > i5
+ô > o5
+û > u5
+̂ > 5
+ǎ > a4
+ě > e4
+ǐ > i4
+ǒ > o4
+ǔ > u4
+ň > n4
+̌ > 4
+ā > a2
+ē > e2
+ī > i2
+ō > o2
+ū > u2
+̄ > 2
+a1a1 > aa1
+a1a3 > aa13
+a3a1 > aa31
+a3a3 > aa3
+e1e1 > ee1
+e1e3 > ee13
+e3e1 > ee31
+e3e3 > ee3
+i1i1 > ii1
+i1i3 > ii13
+i3i1 > ii31
+i3i3 > ii3
+ɨ1ɨ1 > ɨɨ1
+ɨ1ɨ3 > ɨɨ13
+ɨ3ɨ1 > ɨɨ31
+ɨ3ɨ3 > ɨɨ3
+o1o1 > oo1
+o1o3 > oo13
+o3o1 > oo31
+o3o3 > oo3
+u1u1 > uu1
+u1u3 > uu13
+u3u1 > uu31
+u3u3 > uu3
+a1a > aa1
+a3a > aa3
+e1e > ee1
+e3e > ee3
+i1i > ii1
+i3i > ii3
+ɨ1ɨ > ɨɨ1
+ɨ3ɨ > ɨɨ3
+o1o > oo1
+o3o > oo3
+u1u > uu1
+u3u > uu3
+
+[map]
+1 > ˥
+2 > ˧
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+a > a
+e > ɛ
+i > i
+ɨ > ɨ
+o > o
+u > u
+aa > aː
+ee > ɛː
+ii > iː
+ɨɨ > ɨː
+oo > oː
+uu > uː
+p > p
+b > b
+ɓ > ɓ
+t > t
+d > d
+ɗ > ɗ
+c > t͡ʃ
+ch > t͡ʃ
+j > d͡ʒ
+k > k
+g > ɡ
+m > m
+n > n
+ny > ɲ
+ng > ŋ
+ngg > ŋɡ
+ngh > nɣ
+f > f
+v > v
+s > s
+z > z
+sh > ʃ
+gh > ɣ
+h > h
+l > l
+r > r
+w > w
+y > j
+// letters of foreign names only
+q > k
+x > ks
+
+[stress]
+none
+
+[num]
+1: mǝndong;
+2: vǝl;
+3: kun;
+4: feer;
+5: paat;
+6: peemee;
+7: povǝl;
+8: pokun;
+9: pofeer;
+10: kaapaat;
+11: kaapaat baa >>;
+20: laar<<[ >>];
+100: kambil[ baa >>];
+200: kambil <<[ baa >>];
+1000: dǝbu[ baa >>];
+2000: dǝbu <<[ baa >>];
+1000000: dǝbu dǝbu[ baa >>];
+2000000: dǝbu dǝbu <<[ baa >>];
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

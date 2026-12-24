@@ -1,0 +1,8 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+date_order	dmy		CLDR 50 common/main/cgg.xml
+date_form	{d} {month}[ {year}]		CLDR 50 common/main/cgg.xml
+months	Okwokubanza;Okwakabiri;Okwakashatu;Okwakana;Okwakataana;Okwamukaaga;Okwamushanju;Okwamunaana;Okwamwenda;Okwaikumi;Okwaikumi na kumwe;Okwaikumi na ibiri		CLDR 50 common/main/cgg.xml
+weekdays	ORK=Orwokubanza;OKB=Orwakabiri;OKS=Orwakashatu;OKN=Orwakana;OKT=Orwakataano;OMK=Orwamukaaga;SAN=Sande		CLDR 50 common/main/cgg.xml
+usd	Doora ya America		CLDR 50 common/main/cgg.xml
+eur	Yuro		CLDR 50 common/main/cgg.xml
+gbp	Paundi ya Bungyereza		CLDR 50 common/main/cgg.xml

@@ -1,9 +1,11 @@
-# Slovenian (`sl`), draft: stress gate not met
+# Slovenian (`sl`)
+
+The stress target is met only with the optional data pack; the rules alone do not reach it.
 
 Rules (`src/sl.rs`) plus an optional data pack built from Sloleks 3.0 (CLARIN.SI 11356/1745, CC BY-SA 4.0,
 manually checked part only): `sl.lex` (form -> finished IPA with stress, length and vowel quality), `sl.sfx`
 (ending -> stressed vowel from the end) and `sl.vq` (context -> vowel symbol). All three live in the data
-pack, not in `src/`. Without the pack the stress is on the penultimate vowel, every `e o` is open and nothing is
+pack, not in `src/`. Without the pack the stress is on the penultimate vowel (on the stem before `-ami -imi -ega` and `-nica`), every `e o` is open and nothing is
 long. The pitch accent is not written.
 
 ## Accuracy vs Wiktionary (WikiPron `slv_latn_broad.tsv`)
@@ -53,7 +55,7 @@ Sources: Sloleks 3.0 manual part (CLARIN.SI, CC BY-SA 4.0) for the pack; the pac
 ## Numbers in running text (2026-12-22)
 
 `src/slavic_num.rs` gives a number the case and gender of its sentence: `2 knjigi` dve knjigi, `5. maja` petega maja, `v 21. stoletju` v enaindvajsetem stoletju. Preposition, noun ending, month, year
-and century words decide; units, thousands and millions are written out before the number is read.
+and century words decide; units, thousands and millions are written out before the number is read. 1 is `en pes`, `v enem dnevu`, `eno mesto` by `data/one_forms.tsv` (Tatoeba, Common Voice; endings counted in Europarl); before an unknown word it is the counting word `ena`.
 
 Benchmark: Tatoeba and Common Voice sentences with spelled-out numerals, the numerals rewritten as digits; right = the digits are read exactly as
 the writer spelled them (for espeak-ng: as espeak-ng reads the spelled-out sentence). Cut by sha256 of the sentence before
@@ -63,3 +65,12 @@ scoring; test was scored once.
 |---|---|---|---|---|---|
 | spelled-out numerals | dev | 151 | 67.5 % | **92.0 %** | 60.9 % |
 | spelled-out numerals | test | 26 | 65.4 % | **84.6 %** | 53.9 % |
+
+## Changes of 2026-12-23
+
+- `v` before a syllabic r stands before its schwa and is `ʋ`: `vrh` ʋˈərx, `vrt`, `čvrst` (Wikipedia, *Slovene phonology*: vŕh [ˈʋə̂ɾx]).
+- `idr.` is `in drugi` (Slovenski pravopis); `15 tekem` is no longer taken for a dative; `Ludvik XVI.`, `II. svetovna vojna` are ordinals.
+
+## 2026-12-23: faults of the text pass
+
+`ol` before a consonant is ou̯ in the roots with an old syllabic l (volk, dolg, poln, solza, jabolko; en.wikipedia "Slovene phonology" states the change and that it is not predictable, so the roots are listed; the WikiPron list agrees with 38 of its 42 words of these roots, a count made on the whole list); °C is read; tel. pribl. t. j.; SŽ by letter names. spolni, spolnost have another root and keep the l. evro is masculine (en evro). min and kWh are read (dve minuti, ena kilovatna ura); 101 agrees too (sto en kilometer).

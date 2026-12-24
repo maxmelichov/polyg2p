@@ -1,0 +1,78 @@
+// Sursurunga (New Ireland, Papua New Guinea), the spelling of the New Testament.
+// Sources: D. and S. Hutchisson, "A preliminary phonology of Sursurunga" (1975, pages in the Rosetta Project: letters and sounds); Wikipedia "Sursurunga language" (sounds and letters, after the same and the dictionary of 2018).
+// á is ə, ng ŋ, o ɔ. t is dental. The stress is not described there: none is marked.
+// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Sursurunga
+alias = sursurunga
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a á e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > a
+á > ə
+e > e
+i > i
+o > ɔ
+u > u
+b > b
+d > d
+g > ɡ
+h > h
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+p > p
+r > r
+s > s
+t > t
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+j > d͡ʒ
+q > k
+v > v
+x > ks
+z > z
+
+[stress]
+none
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

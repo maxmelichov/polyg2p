@@ -62,3 +62,47 @@ a503bf668f375acb2b146533add2d4ed10c79168da825b5640dfa6922d8b93d9	tests/am_cases.
 07760fad8f1f83b7e1cd4deabf2571edb13c52caa4b750963fdd60686c49d0c5	tests/ti_cases.tsv	unit	2026-12-15	ti rule pins; Latin rows now use Cyrillic (Latin goes to the English engine)
 62b51d60fda78f58165e3cc66f5498fcd58974846d969fae574ae2585965b926	tests/ti_cases.tsv	unit	2026-12-18	ti rule pins; digits are read as number words, % as ሚእታዊ
 a858846a3a9682e0eb901e65da5b8b952c4223fc8fa6c9bc8572a5c62e4a5f21	tests/en_homograph_dev3.tsv	dev	2026-12-22	selection set for the round-4 noun / verb stress pairs
+4b346cdf47528a572da54692712dcf3bc43661a824a7796f07f394665060f320	tests/am_cases.tsv	dev	2026-12-22	rules tuned on this gold (fit); five rows updated: month names in dates, signs of a sum, words of another script are read
+478a6bf55fa95ef9200f52c6d486e67c8037c8167c07cab5cc8eabe2073d9b0f	tests/ti_cases.tsv	unit	2026-12-22	ti rule pins; two rows updated: words of another script are read
+c704b739988446ad853bf52940e08f040550dd5f2f351fac4e279b4455163e7e	tests/am_cases.tsv	dev	2026-12-19	rules tuned on this gold (fit); ጀመረ row: the second radical of a perfective 3sg triradical is now long
+b6938bca4cab5acf6d0fd6d57af55ed08e7641e7ed63893e07ee9075e512f270	tests/am_cases.tsv	dev	2026-12-22	rules tuned on this gold (fit); both changes of 2026-12-19 and 2026-12-22
+86c6ff820463236adaac3be297b844a76d67925a4dd35ef893195168af5186d8	tests/ti_cases.tsv	unit	2026-12-23	ti rule pins; one row updated: a type B verb has its long consonant (ኸተለ)
+7740b15f7efc7b22c15c7be103f95b21748b714929312acd084008566bd3f6b8	tests/am_cases.tsv	unit	2026-12-23	am rule pins; seven rows updated: long consonants of verbs (tests/eth_verbs.rs)
+7812b42758b84ce81e6672bebbe00f09a39668a368e05702b717210f0addba16	tests/en_accent_cases.tsv	unit	2026-12-23	cases written with the rules; en-sc rows updated: fern, fir, fur and north; one en-sc and one en-ca row added
+6dcb14d8a402b7a1950528c27a0ad6e277b03e8e5b51db6b1cc52dcc9b87dbc7	tests/hetero_fixture.tsv	unit	2026-12-23	regression pin refreshed: nl twee keeps its stress
+788f88e2983d6a92c7e4b0218234c8880314fd7bb1cb65b72f50288295c9d2d4	tests/am_cases.tsv	unit	2026-12-24	am rule pins; three rows updated: the minus sign is read, clock times count from six
+ad5b53f2a383b1f15400b52f06dc6900ee8fdf32592f808ca5b3d7d83d6f0094	tests/hetero_fixture.tsv	unit	2026-12-24	regression pin refreshed: it capitano is the noun, the verb needs the context model
+c3d0280065dc2567d5d96c393d67ee2eeef115833f2b9ce99e53f17bc3cf0bf5	tests/agreement.tsv	unit	2026-12-24	forms of numerals and the units, money signs and percents they count, by the CLDR and the grammar of each language
+6a1706e4114ff58e81935593e9699680c831fbcb0858a6fd0537012ee866bdc9	tests/agreement.tsv	unit	2026-12-24	km/h: be у гадзіну as be.wikipedia has it, uk за годину as in the CLDR
+84ade2942d269aa565095ca1d1eab44645279216673b7104a50f14f7e1b61a5a	tests/am_cases.tsv	unit	2026-12-24	am rule pins; the date with slashes has the month first
+50f314c5cd50818108e3a0cfb4ce9c4766ea6fec6851d6acd6bf9a1ce90063c2	tests/left_alone.tsv	unit	2026-12-24	ordinary lines that the rules of de nl af es must not change: output of the program, a guard against change
+5cf086c3cdcaa7a27af21c34276767e7d48938fd2cdf974dd0039c4117d6402e	tests/ordinary_lines.tsv	unit	2026-12-24	ordinary lines near the rules for numbers, signs and capitals, with their words
+9cd6ca51517692989ccc267ea4218011535b40a5d9f5ffd08e1f55a666ad80ec	tests/unit_nouns.tsv	unit	2026-12-24	gender of the unit nouns that the CLDR does not count
+b93f858b9350af0af12eef35a8070a797636e424a2b878ae713197c19d0f1dc4	tests/agreement.tsv	unit	2026-12-24	1 before a feminine noun in the accusative and the genitive
+269b6c29e08a61839c25c476ac7a8679b4b195361261ad15e7e382a8953ae845	tests/agreement_not.tsv	unit	2026-12-24	lines in which 1 is not a feminine accusative
+c794ce08b09a4653ec01f7f29b20bbae014d81dcc23d483f1d1c5b553fc2cdfa	tests/ordinary_lines.tsv	unit	2026-12-24	ordinary lines near the rules for numbers, signs and capitals, with their words; money said once, rulers and small words added
+70cf21fe95d81c65dc836164e6cbb90410da582752b6d6c063f8875cf94c0c22	tests/ordinary_lines.tsv	unit	2026-12-24	no silent sign, Thai ranges and Roman numerals in the words
+4f808d55526c290279a48b7e902bb3802d7b31eb1c1986b473cd86f9d9c03c06	tests/ordinary_lines.tsv	unit	2026-12-24	both sets of lines above in one file
+b0726275f9aac1caaaaafe09c858f34d779f2c6eca426a5564dd6fc215df4366	tests/agreement.tsv	unit	2026-12-24	1 before masculine and neuter nouns (cs sl), after v and na (cs sk pl sl), before neuters in -ę (pl)
+61a61d87a7fd1d8c448cf75c018559033ae037324eacbec9721bb62f0e3051b2	tests/ordinary_lines.tsv	unit	2026-12-24	1 before masculine and neuter nouns (cs sl pl sk), 3º B an ordinal (es pt it), no º left after a cardinal
+9a2d4d0d5d850e534b9a2a67e7769239c10164d00a01c9c4649e66fb9c91013d	tests/ordinary_lines.tsv	unit	2026-12-24	degrees of the weather (es pt it), 3º B in ca fr gl
+dcd0261e9d4ce007325e1ab3209a894a7788174ca4c7981281e8367081130289	tests/agreement.tsv	unit	2026-12-24	pl psów, kotów, modeli are no persons, szefów, przodków are
+5abdec8621d4c70b890b203f7e456236c704c3f35a09988da068a7bf6b52f042	tests/ordinary_lines.tsv	unit	2026-12-24	a place in a table (está 2º na tabela) beside degrees
+f235b4d0b4ba46ea80202e85110b3e00f4b8b9453328db313b58326e1cdd4972	tests/agreement.tsv	unit	2026-12-24	1 as a label: Kapitel 1 Seite 10
+378695d1110ca8110cfe79f60fea623a8d91ff921a21fbb46dd406b0e39a7913	tests/agreement.tsv	unit	2026-12-24	un livre, 1 squelette, 1 Vorsprung
+de5c0f41c214005ec9092831584fd93ab3cde3f96910e2b5ed41402523f18a76	tests/agreement.tsv	unit	2026-12-24	1 before written nouns after from and for
+d3c0f31fabef88c7de279e39efe97edcab8fd2e9816fd8492b9267b1fbbeef83	tests/ordinary_lines.tsv	unit	2026-12-24	all sets of lines above in one file
+f4787acbd33862be5f9155f0a3f5eb80b1d539bf256b63160dfb44f42ca851ef	tests/ordinary_lines.tsv	unit	2026-12-24	two Serbian lines in Cyrillic have their ordinal in Cyrillic
+24b8e41a72496d80df0481e0adef06a56e84ff4324381899362927f82b08b04e	tests/ordinary_lines.tsv	unit	2026-12-24	ordinary lines near the rules for numbers, signs and capitals, with their words; names of currencies written with letters, kr before the number
+c1bed93b5b534b0ba66fd9bc446186f0f40adaa4e5a09a2300998eb7be0a618a	tests/ordinary_lines.tsv	unit	2026-12-24	all sets of lines above in one file, with the names of money
+530f7105238ef111d80ea8e9d94698a14c1898f28ced1e5f28400496a989dce8	tests/agreement.tsv	unit	2026-12-24	1 in the genitive with words after the noun
+c1f82a7aeaa55910719b51642468c4daf46c017d1ae7d0c9d384a2bf15dd8241	tests/agreement.tsv	unit	2026-12-24	hr bs sr 1 in the genitive: od jednog eura
+6bc55aa365100e27f501803aa3721f3fdc21235425a22401dfb449a65aac9710	tests/ordinary_lines.tsv	unit	2026-12-24	Norwegian: millions of kroner
+d88aa8d1e7d17ca4f2f900c7f77cc1c96959dd2acc8d104015a09fea194d329e	tests/ordinary_lines.tsv	unit	2026-12-24	names before a time, words for down after a price
+b73424a50a57b0fc2beeb00e0f694c59a4b900759f5a7a723a25fac007e44f5d	tests/ordinary_lines.tsv	unit	2026-12-24	short forms before and after names, and the initials, units and words written like them
+2379c5407df5c93c8e2d8ec2478b6fafea95604ca2b7dd29894c9d85edcd4468	tests/ordinary_lines.tsv	unit	2026-12-24	abbreviations in words, with their capital
+5b440f1f024ea8ec5a03a1d30626078437270b2f5c0077f7063e3a08fbe1121e	tests/ordinary_lines.tsv	unit	2026-12-24	both sets of lines above in one file
+f482c83319bed763f0f581ab4ff02fbce8526aa4e7b4392a8a4617454b0cbd50	tests/ordinary_lines.tsv	unit	2026-12-24	short forms and abbreviations in words, with their capital
+a8a02c657faeb0084f18b85724dcfdc968e291e20aea9351d66dd924cb975131	tests/ordinary_lines.tsv	unit	2026-12-24	S. before the name of a saint and before a surname; two short forms at the end of a sentence
+a756d0bcd027389a9f425fd045073a193c0dce252466d17f913a74ea19ed87d7	tests/ordinary_lines.tsv	unit	2026-12-24	counts after code, access and extension
+0e4b5786e604a301a5ad22af4fff3ce42633284cecd5a1e98fa9f33a7a4f2881	tests/ordinary_lines.tsv	unit	2026-12-24	years after password, codes 100 and 200, rivers with their case

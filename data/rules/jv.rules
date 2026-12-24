@@ -1,14 +1,19 @@
 // Javanese in Latin letters (spelling of 1973 and later), the Surakarta/Yogyakarta standard.
 // Sources: Wikipedia "Javanese language" (phonology, stress) and "Javanese orthography" (letters and their names);
-// Google language-resources jv/data/lexicon.tsv (Apache 2.0) as the development list and for the exceptions below.
+// Balai Bahasa Yogyakarta, "Pedoman Umum Ejaan Bahasa Jawa Huruf Latin yang Disempurnakan" (2011): dates, abbreviations, Roman numbers.
+// Google language-resources jv/data/lexicon.tsv (CC BY 4.0) as the development list and for the exceptions below.
 // What the spelling does not show: plain e is ə (é and è are written in careful text only); a at the end of a word, and
 // in the open syllable before such an a, is ɔ; o is ɔ in closed syllables and before i, u; a final k is a glottal stop.
 // b d dh g j are written as plain voiced stops (their slack voice is not marked), t and d are dental.
+// dot: Unicode CLDR, common/annotations (Unicode License v3)
 name = Javanese
 alias = jav jw jv-id
 script = Latn
 decimal = koma
 minus = min
+dot = titik
+range = nganti
+roman = yes
 
 [classes]
 V = a e i o u é è ê ĕ å
@@ -16,11 +21,20 @@ C = b c d f g h j k l m n p q r s t v w x y z ś
 // what may stand between two open syllables: one sound, or a stop with its nasal, and a glide or liquid after it
 ON = b c d dh g h j k l m n ny ng p r s t th w y mb mp nd ndh nt nth nc nj ngg ngk ngs nk ś ngś
 G = r l y w
+NC = mb mp nd ndh nt nth nc nj ngg
+// the letters of loans, and all letters
+LO = f v z x q sh
+LT = a b c d e é è ê ĕ f g h i j k l m n o p q r s t u v w x y z
+EO = e é è o
+CO = p b t d ʈ ɖ k ɡ m n ɲ ŋ s h r l w j t͡ʃ d͡ʒ
 
 [map]
 a > a
 // loans: -ia (Indonesia), Indonesian -nya
 a > a / [iu]_# | [aeiouéè]ny_# | #_#
+// borrowed words and names keep a: those with a letter that only loans have (Afrika, Florida, visa), and those in -ea, -oa, -era,
+// -ora, -ema, -oma, -ola, -ona, -nnya (Korea, Roma, Barcelona), where the native words are the few of [words]
+a > a / {V}tik_# | id_# | #{LT}*{LO}{LT}*_# | #{LT}*{LO}{LT}*_{ON}a# | #{LT}*{LO}{LT}*_{ON}{G}a# | {EO}_# | {LT}{LT}{EO}r_# | {EO}m_# | ol_# | on_# | nny_#
 a > ɔ / _# | _{ON}a# | _{ON}{G}a#
 å > ɔ
 â > a
@@ -28,6 +42,9 @@ b > b
 b > p / _#
 c > t͡ʃ
 ch > t͡ʃ
+// a native c stands before a vowel, l, r, w or y only; the others are names (Rockhampton, Mac)
+c > k / _[bcdfgjkmnpqstvz] | {LT}_#
+ck > k
 d > d
 d > t / _#
 dh > ɖ
@@ -37,6 +54,8 @@ e > ɛ / _h#
 // at the start of a word e is e, but for these native beginnings
 e > ə / #_(ndh|ndi|nem|nom|mp|mb|ngg|mas|njing|nten|ncer|ling)
 e > e / #_
+// loans: -ens-, -ia (sensor, frekuensi, ensiklopedia)
+e > e / _ns | _~r{C}ia#
 é > e
 é > ɛ / _{C}# | _ng# | _{ON}è{C}#
 è > ɛ
@@ -56,15 +75,20 @@ l > l
 m > m
 n > n
 n > ɲ / _[cj]
+// the krama prefix dipun- keeps its n (dipunkersani, dipungelar)
+n > n / #dipu_k
+ng > n ɡ / #dipu_~[gk]
 n > ŋ / _k
 ng > ŋ
 ngg > ŋ ɡ
 ny > ɲ
 o > o
-// loans in -ologi, -onomi, -ografi
-o > o / _(log|nom|graf) | l_gi | n_mi
+// loans in -ologi, -onomi, -ografi, -ogram
+o > o / _(log|nom|graf|gram) | l_gi | n_mi
+// a nasal with its stop does not close the syllable, so o stays o, except before i, u and another o (kompa, ngombé; id.wikipedia.org "Bahasa Jawa", after Ogloblin 2005)
+o > o / _{NC}[aeéèê] | _{NC}[rlwy][aeéèê]
 o > ɔ / _{C}# | _(ng|th|dh)# | _{ON}[iu] | _{ON}o{C}# | _{ON}o(ng|th|dh)# | _{C}{C}
-o > ɔ / _{ON}an# | _{ON}[eé]#
+o > ɔ / _{ON}an# | _{ON}[eé]# | _kak(e|é|en|èn)#
 ò > ɔ
 ó > ɔ
 ô > o
@@ -86,6 +110,8 @@ x > s / #_
 y > j
 z > z
 ii > i
+// the prefix di- before i: two vowels (diiloni)
+ii > i i / #d_
 nn > n
 mm > m
 ss > s
@@ -93,6 +119,10 @@ tt > t
 ll > l
 pp > p
 ' > ʔ
+
+[post]
+// a is ɔ at the end and in an open syllable before it (jv.wikipedia.org "Basa Jawa"); r and h close the syllable: ꦄꦂꦪ arjɔ, ꦕꦃꦪ tʃahjɔ
+ɔ > a / _[rh]{CO}ɔ#
 
 [stress]
 penult [aeiouɔɛɪʊ]
@@ -102,12 +132,42 @@ final
 ing lan sing kang ingkang ka
 
 [words]
-km kilomˈɛtər
+km kilomˈetər
 kg kilˈoɡram
-cm sɛntimˈɛtər
+cm sentimˈetər
 rp rupˈiah
 // Frequent words whose e, o or a the rules misread, or that keep a final k: from the Javanese pronunciation lexicon of
-// Google language-resources (https://github.com/google/language-resources, Apache 2.0; see NOTICE)
+// Google language-resources (https://github.com/google/language-resources, CC BY 4.0; see NOTICE)
+// names whose last a stays a (the lexicon), and native words in -era, -ona, -ora, -oma
+amerika amerˈika
+amérika amerˈika
+antartika antartˈika
+antarktika antarktˈika
+aruba arˈuba
+bahama bahˈama
+barbuda barbˈuda
+bermuda bərmˈuda
+botswana bɔtswˈana
+burkina burkˈina
+ghana ɡˈana
+grenada ɡrenˈada
+guatemala ɡuatəmˈala
+kanada kanˈada
+kuba kˈuba
+malta mˈalta
+manila manˈila
+palestina palestˈina
+rwanda rwˈanda
+sahara sahˈara
+sumatra sumˈatra
+ukraina ukraˈina
+bandera bandˈerɔ
+drona drˈonɔ
+gendera ɡəndˈerɔ
+kuwera kuwˈerɔ
+lentera ləntˈerɔ
+samudera samudərˈɔ
+soma sˈomɔ
 Gorontalo ɡorontˈalo
 Jenewa d͡ʒənˈewa
 Karbala karbˈala
@@ -603,7 +663,7 @@ tipe tˈipə
 topeng tˈopeŋ
 tosan tˈosan
 trek trˈɛk
-tresna trˈesnɔ
+tresna trəsnˈɔ
 tropis trˈopɪs
 tumindaké tumindˈaʔe
 turnamen turnˈamɛn
@@ -629,7 +689,7 @@ vulkanik fulkˈanɪk
 wadya wˈadjɔ
 wadyabala wadjɔbˈɔlɔ
 warata warˈata
-warna wˈarna
+warna wˈarnɔ
 wataké watˈaʔe
 wateké watəkˈe
 wekdal wəʔdˈal
@@ -709,6 +769,19 @@ zona zˈona
 7: pitung
 8: wolung
 9: sangang
+// before a unit the last digit has the linker too (telung kilométer; Wedhawati et al. 2006 and Ogloblin 2005 in id.wikipedia.org "Bahasa Jawa", Numeralia)
+%counted
+0: =%link=
+10: =%main=
+30: <%link< puluh[ >>]
+50: sèket[ >>]
+60: sewidak[ >>]
+70: <%link< puluh[ >>]
+100: satus[ >>]
+200: <%link< atus[ >>]
+1000: sèwu[ >>]
+2000: <%link< èwu[ >>]
+10000: =%main=
 
 [symbols]
 % = persèn
@@ -722,8 +795,10 @@ $ = dolar
 
 [abbrev]
 lsp = lan sapanunggalané
-dr = dokter
+dr = dhokter
 prof = profésor
+upm = upama
+bp = bapak
 no = nomer
 km = kilomèter
 
@@ -757,16 +832,16 @@ z = zɛt
 
 [units]
 // words: Unicode CLDR, common/main (Unicode-3.0)
-km = kilometer
-m = meter
-cm = sentimeter
-mm = milimeter
+km = kilométer
+m = méter
+cm = séntiméter
+mm = miliméter
 kg = kilogram
 g = gram
 mg = miligram
-l = liter
-ml = mililiter
-m² = meter pesagi
-km² = kilometer pesagi
-km/h = kilometer saben jam
+l = litêr
+ml = mililitêr
+m² = méter pesagi
+km² = kilométer pesagi
+km/h = kilométer saben jam
 °C = derajat celsius

@@ -3,7 +3,9 @@
 // later syllables is a rounded reduced vowel [ɞ].
 // Stress on the first syllable, secondary on every later odd one (Rombandeeva 1989).
 // Sources: Wikipedia "Northern Mansi" (after Kálmán 1989, Honti 1998), Russian Wikipedia "Мансийский язык", Chan, Numeral
-// Systems (S. Pawlas; number words).
+// Systems (S. Pawlas; number words). 7 and 100 are the same word, са̄т; яныг "big" before 100 tells them apart (Chan, and Wikipedia:
+// 100 са̄т / яныгса̄т, 101 яныгса̄т аква). The file always reads 100 so. 201 is китса̄т аква, without яныг. From 91 to 99 the ten comes first,
+// without нупыл (Wikipedia after Rombandeeva 2017, p. 105).
 name = Northern Mansi
 alias = mns-nor
 script = Cyrl
@@ -136,8 +138,8 @@ initial
 80: нёлса̄т
 81: онтырса̄т нупыл >>
 90: онтырса̄т
-91: са̄т нупыл >>
-100: са̄т[ >>]
+91: онтырса̄т >>
+100: яныгса̄т[ >>]
 200: <%attr<-са̄т[ >>]
 1000: со̄тыр[ >>]
 2000: <%attr< со̄тыр[ >>]
@@ -150,3 +152,20 @@ initial
 
 [symbols]
 + = плюс
+
+[units]
+// words: no source found for this language, borrowed: the Russian words, as is the practice in the country
+km = километр
+км = километр
+m = метр
+м = метр
+cm = сантиметр
+см = сантиметр
+mm = миллиметр
+мм = миллиметр
+kg = килограмм
+кг = килограмм
+g = грамм
+г = грамм
+l = литр
+л = литр

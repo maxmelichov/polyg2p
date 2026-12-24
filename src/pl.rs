@@ -85,7 +85,10 @@ const RESPELL: &[(&str, &str)] = &[
     ("drive", "drajw"), ("pendrive", "pendrajw"), ("time", "tajm"), ("prime", "prajm"), ("line", "lajn"),
     ("wine", "łajn"), ("style", "stajl"), ("site", "sajt"), ("website", "łebsajt"), ("web", "łeb"),
     ("tweetować", "tłitować"), ("trio", "trijo"),
-    // abbreviations
+];
+
+/// Abbreviations read as words, also without their period.
+pub(crate) const ABBREV: &[(&str, &str)] = &[
     ("nr", "numer"), ("dr", "doktor"), ("dra", "doktora"), ("zł", "złoty"), ("wg", "według"), ("mgr", "magister"),
     ("mjr", "major"), ("bp", "biskup"), ("abp", "arcybiskup"), ("gr", "grosz"), ("ul", "ulica"), ("al", "aleja"),
     ("pl", "plac"), ("tel", "telefon"), ("godz", "godzina"), ("prof", "profesor"), ("św", "święty"),
@@ -214,7 +217,7 @@ pub fn word(w: &str) -> String {
     if let Some((_, ph)) = PHON.iter().find(|(k, _)| *k == lw) {
         return ph.to_string();
     }
-    if let Some((_, re)) = RESPELL.iter().find(|(k, _)| *k == lw) {
+    if let Some((_, re)) = RESPELL.iter().chain(ABBREV).find(|(k, _)| *k == lw) {
         if *re != lw {
             return re.split(' ').map(word).collect::<Vec<_>>().join(" ");
         }

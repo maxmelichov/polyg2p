@@ -1,0 +1,32 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+pm	جمع منفي		CLDR 50 common/annotations/ps.xml
+ge	لوی یا مساوي		CLDR 50 common/annotations/ps.xml
+le	لږ یا مساوي		CLDR 50 common/annotations/ps.xml
+ne	مساوي نه		CLDR 50 common/annotations/ps.xml
+approx	نږدې	before a number; CLDR نږدې مساوي names the sign	corrected: name of the sign; CLDR 50 common/annotations/ps.xml
+times	ضرب		CLDR 50 common/annotations/ps.xml
+div	تقسيم		CLDR 50 common/annotations/ps.xml
+eq	مساوي		CLDR 50 common/annotations/ps.xml
+plus	جمع		CLDR 50 common/annotations/ps.xml
+minus	منفي		CLDR 50 common/annotations/ps.xml
+hash	شمېره		CLDR 50 common/annotations/ps.xml
+percent	سلنه		CLDR 50 common/main/ps.xml
+permille	unknown	CLDR في ميل reads per mile	-
+degf	درجې فارنهايټ	name of the unit, no pattern	CLDR 50 common/main/ps.xml
+deg	درجې		CLDR 50 common/main/ps.xml
+at	unknown	name of the sign or unclear: په نښه	CLDR 50 common/annotations/ps.xml
+amp	او		CLDR 50 common/main/ps.xml
+slash	سلیش		CLDR 50 common/annotations/ps.xml
+underscore	ټیټه کرښه		CLDR 50 common/annotations/ps.xml
+dot	ډوټ		CLDR 50 common/annotations/ps.xml
+sq2	مربع متر|مربع متره	forms: one|other	CLDR 50 common/main/ps.xml
+cube	مکعب متر		CLDR 50 common/main/ps.xml
+thousands	.		CLDR 50 common/main/ps.xml
+date_order	dmy	CLDR has ymd in the short pattern and the day first in the long one	corrected: contradicts the date; CLDR 50 common/main/ps.xml
+date_form	{d} {month}[ {year}]		data/dates.txt
+months	جنوري;فبروري;مارچ;اپریل;مې;جون;جولای;اګست;سېپتمبر;اکتوبر;نومبر;دسمبر	May is مې, as in ps.wikipedia; CLDR has مۍ, another word; for the years of our era; 1200 to 1499 are years of the solar Hijri calendar and get its months (src/days.rs)	corrected: misprint; CLDR 50 common/main/ps.xml
+weekdays	دوشنبه=دوشنبه;سه شنبه=سه شنبه;چهارشنبه=چهارشنبه;پنج شنبه=پنج شنبه;جمعه=جمعه;اونۍ=اونۍ;یکشنبه=یکشنبه	no short forms: CLDR has single letters, and د is also the word of	corrected: short forms that are other words; CLDR 50 common/main/ps.xml
+million_abbr	bn=بیلیونه;B=بیلیونه		CLDR 50 common/main/ps.xml
+usd	ډالر|ډالره	forms: one|other; CLDR امريکايي ډالر	ps.wikipedia.org, running text
+eur	يورو	does not change	corrected: word after a number; CLDR 50 common/main/ps.xml
+gbp	پونډ|پونډه	forms: one|other; CLDR برتانوې پونډ (misspelt)	ordinary usage

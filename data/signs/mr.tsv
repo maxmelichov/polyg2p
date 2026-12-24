@@ -1,0 +1,54 @@
+# Marathi (mr). `{}` = place of the number. CLDR = CLDR 48 mr.xml; mrwiki = Marathi Wikipedia (first part of the dump 2026-12). "program" = the word the program says today; no other source read.
+pm	अधिक उणे	in school books; CLDR धन-ऋण (names of the signs)	CLDR annotation धन-ऋण; mrwiki "उणे १५३ अंश"
+ge	{} किंवा त्यापेक्षा अधिक	"… or more", after the number; CLDR गुरुत्तर किंवा बरोबर is written language	mrwiki "१०० किंवा त्यापेक्षा अधिक"
+le	{} किंवा त्यापेक्षा कमी	"… or less", made after ge; CLDR लघुत्तर किंवा बरोबर	mrwiki "१०० किंवा त्यापेक्षा अधिक"; CLDR annotation
+gt	{}पेक्षा जास्त	joined to the number	mrwiki "१०,००० पेक्षा जास्त"
+lt	{}पेक्षा कमी	joined to the number	mrwiki "१०,००० पेक्षा जास्त"; CLDR annotation लघुत्तर
+ne	बरोबर नाही		CLDR annotation
+approx	सुमारे	before the number	mrwiki "सुमारे १४ कोटी"
+times	गुणिले		program
+times_dim	गुणिले	no example with the word found: doubtful	program
+div	भागिले		program
+eq	बरोबर		program
+plus	प्लस		program
+minus	उणे		mrwiki "उणे ५० अंशा"
+hash	क्रमांक		mrwiki "क्रमांक १०"
+percent	टक्के		program
+permille	दर हजारी {}	CLDR पर मिले	mrwiki "दर हजारी ९४६"
+degc	अंश सेल्सिअस		program
+degf	अंश फॅरनहाईट		CLDR units mr
+deg	अंश		program
+at	अ‍ॅट		program
+amp	आणि		program
+slash	स्लॅश	CLDR विकल्पचिन्ह	program
+underscore	अंडरस्कोर	CLDR अधोरेखा	program
+dot	डॉट		program
+dash	-	silent	
+colon_scale	unknown		
+colon_score	-	the two numbers alone	mrwiki "३-० असा दारुण पराभव"
+range	{} ते {}		mrwiki "१९१५ ते १९२७"
+range_date	{} ते {}		mrwiki "१९१५ ते १९२७"
+sq2	चौरस मीटर		program
+cube	घन मीटर		program
+decimal	दशांश		program
+thousands	,		CLDR numbers mr
+date_order	dmy		CLDR dates mr
+date_form	{d} {month}[ {year}]		CLDR dates mr
+months	जानेवारी;फेब्रुवारी;मार्च;एप्रिल;मे;जून;जुलै;ऑगस्ट;सप्टेंबर;ऑक्टोबर;नोव्हेंबर;डिसेंबर		CLDR dates mr
+weekdays	सोम=सोमवार;मंगळ=मंगळवार;बुध=बुधवार;गुरु=गुरुवार;शुक्र=शुक्रवार;शनि=शनिवार;रवि=रविवार		CLDR dates mr
+time_full	{h} वाजता		ordinary word of the language
+time_form	{h} वाजून {m} मिनिटे		mrwiki "१२ वाजून ४५ मिनिटा"
+time_zero	unknown		
+hour_word	वाजता;वाजून		mrwiki "वाजता"
+duration_form	{h} तास {m} मिनिट|मिनिटे	one|other	CLDR units mr
+half	अर्धा		program
+quarter	पाव		program
+threequarter	पाऊण		program
+number_abbr	क्र.=क्रमांक		mrwiki "राष्ट्रीय महामार्ग क्र. ३"
+abbr	इ.स.पू.=इसवी सन पूर्व;इ.स.=इसवी सन;कि.मी.=किलोमीटर;रु.=रुपये;क्र.=क्रमांक		CLDR eras, units, currencies mr
+million_abbr	bn=अब्ज	M: ten lakhs, no single word; the number itself changes (1.5M = 15 lakhs)	CLDR numbers mr (long)
+ext_said	unknown		
+range_cue	पान;पाने;पृष्ठ;प्रकरण		ordinary word of the language
+ratio_cue	गुणोत्तर;प्रमाण		mrwiki "लिंग-गुणोत्तर"
+date_cue	दिनांक		mrwiki "दिनांक ६ जून"
+time_cue	सकाळी;दुपारी;संध्याकाळी;रात्री		ordinary word of the language

@@ -1,0 +1,4 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/mad.tsv; number words: data/rules/mad.rules)
+1	8%	balluʼ persèn	rows percent
+4	8,3	balluʼ koma telloʼ	rows decimal
+9	8 €	balluʼ èuro	rows eur

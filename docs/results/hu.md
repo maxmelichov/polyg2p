@@ -107,6 +107,11 @@ tengeralattjáró, titkosszolgálat*) or does more than we do (*éhség* →
 English words not in the table (*chat, spray, hacker, jackpot, ketchup*);
 and single letters/abbreviations with several readings (*q, mp, tsz, ui*).
 
+## Acronyms (2026-12-23)
+
+`sz` is one letter, *esz* (`MSZP`, `NSZK`: Wiktionary SZDSZ ɛzdeːjɛs, MSZP ɛmɛspeː); `ENSZ` and `KRESZ` are words (Wiktionary ɛns).
+`36-an` takes the ending -an; `XVI. Lajos` is an ordinal.
+
 ## Known gaps
 
 * No lexicon: unpredictable loanword pronunciation beyond the small table;
@@ -135,3 +140,11 @@ or more syllables whose entry marks it. Where this section and the text above di
 
 New: voicing assimilation between two words without a pause (hat gép hˈɑd ɡˈeːp, víz kell vˈiːs kˈɛll, egy ház ˈɛcː hˈaːz); v does not trigger it.
 No gold here scores running text and espeak does not do it, so it is unmeasured; single words are unchanged.
+
+## 2026-12-23
+
+- An acronym with an ending keeps its letter names (`NSA-nak`, `EU-ban`); `ENSZ-nek` is a word.
+
+## 2026-12-23: faults of the text pass
+
+A case ending after a currency sign or % joins the noun (`25 $-ért` huszonöt dollárért); its vowels are the ones the author wrote.

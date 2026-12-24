@@ -1,0 +1,86 @@
+// Binandere (Oro Province, Papua New Guinea), the spelling of the New Testament.
+// Sources: C. King, "Grammar and dictionary of the Binandere language" (page "The alphabet"; Rosetta Project, archive.org); J. Smallhorn, "The Binanderean languages of Papua New Guinea" (Pacific Linguistics 625: phonemes of Binandere); Wikipedia "Binandere language".
+// ng is ŋɡ ("finger"), nj ndʒ, r a flap, v and w both β. The mark on é (the ending -bé) is not explained in the sources and is not read.
+// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Binandere
+alias = binandere
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u á é í ó ú
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+á > a
+é > e
+í > i
+ó > o
+ú > u
+b > b
+mb > mb
+d > d
+nd > nd
+g > ɡ
+ng > ŋ ɡ
+j > d͡ʒ
+nj > n d͡ʒ
+k > k
+m > m
+n > n
+p > p
+r > ɾ
+s > s
+t > t
+v > β
+w > β
+y > j
+ǃ > 0
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+h > h
+l > l
+q > k
+x > ks
+z > z
+
+[stress]
+none
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

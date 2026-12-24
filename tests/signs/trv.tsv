@@ -1,0 +1,2 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/trv.tsv; number words: data/rules/trv.rules)
+1	3 & 5	tru ni rima	rows amp

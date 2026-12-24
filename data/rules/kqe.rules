@@ -1,0 +1,147 @@
+// Kalagan (Davao, Philippines), Latin spelling.
+// Sources: The phonemes of Kalagan (1958) (archive.org, Rosetta Project, https://archive.org/details/rosettaproject_kqe_ortho-1); Wikipedia "Kalagan language"; E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Kalagan".
+// e is ɨ and é e: the acute accent is a vowel letter, not stress. The glottal stop is a grave accent on the vowel before it (end of a word, before a consonant, between vowels) and a hyphen after a consonant.
+// Two vowels without a mark have no glottal stop. Before a first vowel it is not written and is added. No rule for the stress is given: none is written.
+// 0 is read in Tagalog; this is our choice, no source for the language says so.
+name = Kalagan
+alias = kalagan-davao kqe-ph
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+thousands = ,
+numbers = tl
+
+[classes]
+V = a e i o u á é í ó ú à è ì ò ù â ê î ô û ā ē ī ō ū ë
+C = b c d f g h j k l m n ñ p q r s t v w x y z
+VP = a ɨ i o u e
+
+[pre]
+ꞌ > ʼ
+
+[map]
+a > a
+e > ɨ
+i > i
+o > o
+u > u
+é > e
+á > ˈa
+à > a ʔ
+â > ˈa ʔ
+è > ɨ ʔ
+ê > ˈɨ ʔ
+í > ˈi
+ì > i ʔ
+î > ˈi ʔ
+ó > ˈo
+ò > o ʔ
+ô > ˈo ʔ
+ú > ˈu
+ù > u ʔ
+û > ˈu ʔ
+b > b
+d > d
+g > ɡ
+h > h
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+ngg > ŋ ɡ
+p > p
+r > ɾ
+s > s
+t > t
+w > w
+y > j
+// letters of loans and names, as in Filipino
+c > k
+ch > t͡ʃ
+f > p
+j > d͡ʒ
+ñ > ɲ
+q > k
+v > b
+x > k s
+z > s
+ts > t͡ʃ
+c > s / _[eiéí]
+qu > k / _[eiéí]
+- > 0
+- > ʔ / {C}_{V}
+- > ʔ / {V}_{V}
+ʼ > ʔ
+ʼ > 0 / #_
+
+[post]
+0 > ʔ / #_{VP}
+
+[words]
+mga maŋa
+
+[stress]
+none
+
+[num]
+1: isa
+2: dowa
+3: tolo
+4: opat
+5: lima
+6: unum
+7: pito
+8: walo
+9: siyam
+10: sampoo[ aw >>]
+20: kadowaan[ aw >>]
+30: katoloan[ aw >>]
+40: kaapatan[ aw >>]
+50: kalimaan[ aw >>]
+60: kaunuman[ aw >>]
+70: kapitoan[ aw >>]
+80: kawaloan[ aw >>]
+90: kasiyaman[ aw >>]
+100: sanggatos[ aw >>]
+200: <%l< gatos[ aw >>]
+1000: sang maan[ aw >>]
+2000: <%l< maan[ aw >>]
+%l
+2: dowang
+3: tolong
+4: opat
+5: limang
+6: unum
+7: pitong
+8: walong
+9: siyam
+10: =%main=
+
+[letters]
+a = ej
+b = bi
+c = si
+d = di
+e = i
+f = ef
+g = d͡ʒi
+h = ejt͡ʃ
+i = aj
+j = d͡ʒej
+k = kej
+l = el
+m = em
+n = en
+o = ow
+p = pi
+q = kju
+r = ar
+s = es
+t = ti
+u = ju
+v = vi
+w = dabolju
+x = eks
+y = waj
+z = zi

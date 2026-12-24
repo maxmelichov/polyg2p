@@ -1,0 +1,25 @@
+# Japanese (ja): only what is missing or wrong today; every other key is read well by the text pass (src/ja_text.rs). partial. {a} {b} = first and second number, `{}` = the number. CLDR = CLDR 48 ja.xml; jawiki = the Japanese Wikipedia articles named.
+pm	プラスマイナス		jawiki プラスマイナス記号 (数学ではこの記号は「プラスマイナス」と読む); CLDR annotation
+ge	{}以上	said after the number (≥ 18歳 = 18歳以上); as a sign: 大なりイコール	jawiki 不等号 (the reading set by the ministry of education); CLDR annotation 大なりイコール
+le	{}以下	said after the number; as a sign: 小なりイコール	jawiki 不等号; CLDR annotation 小なりイコール
+gt	{}より大きい	said after the number, the school reading (3は2より大きい); as a sign between two numbers: 大なり	jawiki 不等号 (the reading set by the ministry of education; 大なり); CLDR annotation 大なり
+lt	{}より小さい	said after the number, the school reading; as a sign between two numbers: 小なり	jawiki 不等号; CLDR annotation 小なり
+ne	等しくない	doubtful: jawiki 等号 has only the name 等号否定	jawiki 等号
+approx	約	before the number; the sign ≒ between numbers: ほぼ等しい	CLDR annotation ほぼ等しい
+eq	イコール	which is right too; the text form should have a word	jawiki 等号 (「イコール」と読むことが多い)
+hash	ナンバー	also シャープ and いげた	jawiki 番号記号
+permille	パーミル	the text keeps the sign	CLDR units; jawiki パーミル
+degf	華氏{}度		CLDR units
+slash	スラッシュ	right in addresses	CLDR annotation
+colon_scale	{b}分の{a}	1:25000 = 二万五千分の一	jawiki 縮尺
+colon_score	対	3-2で勝利 has no word	program (3:2 = 3対2)
+range	{}から{}	12-18 has no word	program
+date_order	mdy	with a year first: ymd. 23/09 is no Japanese date; 01/07-30/09 is read as fractions	CLDR dates ja
+duration_form	{h}時間{m}分		CLDR units ja (root)
+million_abbr	bn=十億;M=百万	the number itself changes: 3.5bn = 三十五億, 1.5M = 百五十万	arithmetic
+ext_said	exe=エグゼ	the others by letters	jawiki EXEフォーマット (エグゼフォーマット)
+abbr	BC=紀元前;p.=ページ;Ver.=バージョン	BC is read as letters, p. as the letter, Ver. as English "ver"	CLDR eras ja (紀元前)
+ratio_cue	縮尺;比率;比		jawiki 縮尺
+section	{}節	the word for § before a number	CLDR annotations ja
+times	掛ける	between the two numbers	CLDR annotations ja (×)
+plus	プラス	after the number too: 80+	CLDR annotations ja (プラス記号 is the name of the sign)

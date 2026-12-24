@@ -1,0 +1,111 @@
+// Abau (upper Sepik, Sandaun Province, Papua New Guinea), the spelling of the New Testament.
+// Sources: XPF Corpus (cohenpr-xpf.github.io), "Abau" (letters, sounds and allophones after Lock 2007 and 2011); D. A. Bailey, "The phonology of the Abau language" (1975, sounds, "Suggested orthography"), pages of the Rosetta Project (archive.org); Wikipedia "Abau language".
+// l at the start of a word, d before n and r elsewhere are one sound, ɾ. n before k is ŋ. h is ɸ at the end of a word, next to i and y and before a consonant, and a voiceless m or n before m or n.
+// Hyphens join the parts of a word. Stress is not described: none is marked.
+// From three on the numbers are phrases with several forms (hand, foot, navel); all numbers are read in Tok Pisin.
+name = Abau
+alias = abau
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+d > ɾ / _n
+d > d
+h > m̥ / _m
+h > n̥ / _n
+h > ɸ / _{C}
+h > ɸ / _#
+h > ɸ / [iy]_
+h > ɸ / _[iy]
+h > h
+k > k
+l > ɾ
+m > m
+n > n
+n > ŋ / _k
+p > p
+r > ɾ
+s > s
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+b > b
+c > k
+f > f
+g > ɡ
+j > d͡ʒ
+q > k
+t > t
+v > v
+x > ks
+z > z
+
+[stress]
+none
+
+[num]
+%card
+0: siro
+1: wan
+2: tu
+3: tri
+4: foa
+5: faiv
+6: sikis
+7: seven
+8: et
+9: nain
+10: ten
+11: wanpela ten >>
+20: tupela ten[ >>]
+30: tripela ten[ >>]
+40: fopela ten[ >>]
+50: faipela ten[ >>]
+60: sikispela ten[ >>]
+70: sevenpela ten[ >>]
+80: etpela ten[ >>]
+90: nainpela ten[ >>]
+100: << handet[ >>]
+1000: << tausen[ >>]
+1000000: << milien[ >>]
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

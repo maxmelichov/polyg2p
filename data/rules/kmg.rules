@@ -1,0 +1,113 @@
+// Kâte (Morobe Province, Papua New Guinea), the spelling of the church and the Bible.
+// Sources: Wikipedia "Kâte language" (sounds and letters after Pilhofer 1933, McElhanon 1974, Flierl and Strauss 1977: c = ʔ, q = k͡p, ɋ = ɡ͡b, z = t͡s, ʒ = d͡z,
+// â = ɔ, allophones of e and f); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Kâte" (K. McElhanon).
+// c is a glottal stop after a vowel. e is ɛ before z, r, c and the nasals. f is ɸ before i and e. Texts on the web write š for small ʒ (Ʒira, šira).
+// r is a tap; older books write it l. No source opened states the stress: none is marked.
+name = Kâte
+alias = kate kâte katedong
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a â e i o u
+C = b c d f g h j k l m n ŋ p q ɋ r s t w z ʒ
+
+[pre]
+[šž] > ʒ
+[ƣʠ] > ɋ
+
+[map]
+a > a
+â > ɔ
+á > a
+e > e
+e > ɛ / _[zrcmnŋ]
+i > i
+o > o
+u > u
+b > b
+c > ʔ
+d > d
+f > f
+f > ɸ / _[ie]
+g > ɡ
+h > h
+j > j
+k > k
+l > ɾ
+m > m
+n > n
+ŋ > ŋ
+p > p
+q > k͡p
+ɋ > ɡ͡b
+r > ɾ
+s > s
+t > t
+w > w
+z > t͡s
+ʒ > d͡z
+- > 0
+// letters that occur only in names and loanwords
+v > v
+x > ks
+y > j
+
+[stress]
+none
+
+[num]
+%card
+0: siro
+1: moc
+2: jajahec
+3: jahec â moc
+4: jahec â jahec
+5: me moc
+6: me moc â moc
+7: me moc â jahec
+8: me moc â jahec â moc
+9: me moc â jahec â jahec
+10: me jajahec
+11: me jajahec â moc
+12: me jajahec â jahec
+13: me jajahec â jahec â moc
+14: me jajahec â jahec â jahec
+15: me jajahec â kike moc
+16: me jajahec â kike moc â moc
+17: me jajahec â kike moc â jahec
+18: me jajahec â kike moc â jahec â moc
+19: me jajahec â kike moc â jahec â jahec
+20: ŋic moc
+21: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

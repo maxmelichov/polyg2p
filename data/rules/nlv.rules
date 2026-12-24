@@ -1,0 +1,78 @@
+// Orizaba Nahuatl (Veracruz, Mexico).
+// Source, read 2026-12-23: https://en.wikipedia.org/wiki/ISO_639:nlv: letters and sounds: ā ē ī ō long, kw kʷ, tl t͡ɬ, ts t͡s, ch t͡ʃ, x ʃ, g ɣ, h h, y j; n is ŋ before k. tz and ku before a vowel, the spelling of the Universidad Veracruzana (https://www.uv.mx/celulaode/alfabeto-nahuatl/tema2.html), are read too. b d f r j ll ñ in Spanish words are read as in Spanish, and so are c and qu, which the older spelling has for k and s; its hu before a vowel is read w: our reading. w is also β ɸ, not shown.
+// The stress is generally on the last syllable but one (Universidad Veracruzana, for Nahuatl of the state), else written.
+// No list of number words was found; digits are read in Spanish (our choice, no source for the language says so).
+name = Orizaba Nahuatl
+alias = nahuatl-orizaba orizaba
+script = Latn
+numbers = es-419
+status = unmeasured
+thousands = ,
+
+[pre]
+á > Á
+é > É
+í > Í
+ó > Ó
+ú > Ú
+ku > kw / _[aeiāēīÁÉÍ]
+ll > l
+[’ʻ‘ꞌ`´'] > 0
+
+[map]
+a > a
+ā > aː
+e > e
+ē > eː
+i > i
+ī > iː
+o > o
+ō > oː
+u > u
+ū > uː
+b > b
+c > k
+c > s / _[eiēīÉÍ]
+ch > t͡ʃ
+d > d
+f > f
+g > ɣ
+h > h
+j > x
+k > k
+kw > kʷ
+l > l
+m > m
+n > n
+ñ > ɲ
+p > p
+qu > k / _[eiēīÉÍ]
+q > k
+r > ɾ
+rr > r
+s > s
+t > t
+tl > t͡ɬ
+ts > t͡s
+tz > t͡s
+v > b
+w > w
+hu > w / _[aeiāēīÁÉÍ]
+x > ʃ
+y > j
+z > s
+Á > ˈa
+É > ˈe
+Í > ˈi
+Ó > ˈo
+Ú > ˈu
+
+[post]
+n > ŋ / _k
+
+[stress]
+penult
+[words]
+// Spanish "and"
+y i
+

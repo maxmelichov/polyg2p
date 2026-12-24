@@ -1,0 +1,199 @@
+// Ditammari (Benin, Togo), orthography with ɖ of the Beninese national alphabet.
+// Sources: Wikipedia "Tammari language" (alphabet, tone marks, phonemes and allophones after Zürcher 1983); Hartell (ed.), "Alphabets of Africa" (UNESCO 1993), page Ditammari (letters with sounds,
+// labialised and palatalised consonants).
+// t is aspirated before i and y; ɖ is the d of the older spelling, r its tap; n and m before a consonant at the beginning are syllables.
+// Texts mark only some tones; a written mark is read (˥ acute, ˩ grave), nothing is guessed.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Ditammari": the words of J. Rowe in the order of B. Reineke (ten nɛ unit).
+// From 10,000 on the number of thousands has no class prefix, as ten has none in Chan's other list ("hundreds ten" = 1000 beside "hundreds sī-two").
+// 0 is read in French; this is our choice, no source for the language says so.
+name = Ditammari
+alias = tammari tamberma otammari tbz-bj
+script = Latn
+numbers = fr
+status = unmeasured
+
+[classes]
+V = a e ɛ i o ɔ u
+T = 1 2 3 4 5
+C = b c d ɖ f g h k l m n ŋ p r s t v w y z
+W = p b t d ɖ c k f s m
+
+[pre]
+[ͻᴐ] > ɔ
+[εԑ] > ɛ
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+ń > n1
+ḿ > m1
+́ > 1
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+ǹ > n3
+̀ > 3
+ā > a2
+ē > e2
+ī > i2
+ō > o2
+ū > u2
+̄ > 2
+ǎ > a4
+ě > e4
+ǐ > i4
+ǒ > o4
+ǔ > u4
+̌ > 4
+â > a5
+ê > e5
+î > i5
+ô > o5
+û > u5
+̂ > 5
+[đð] > ɖ
+['’ʼ‘] > 0
+
+[map]
+1 > ˥
+2 > ˧
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+// a nasal before a consonant at the beginning of the word, or alone, is a syllable
+n > m̩ / #_p
+n > ŋ̩ / #_k | #_ŋ
+m > m̩ / #_{C} | #_# | _{T}
+n > n̩ / #_{C} | #_# | _{T}
+ny > ɲ / #_
+mw > mʷ / #_
+my > mʲ / #_
+nw > nʷ / #_
+// letters
+a > a
+aa > aː
+e > e
+ee > eː
+ɛ > ɛ
+ɛɛ > ɛː
+i > i
+ii > iː
+o > o
+oo > oː
+ɔ > ɔ
+ɔɔ > ɔː
+u > u
+uu > uː
+ã > ã
+ãa > ãː
+aã > ãː
+ãã > ãː
+ɛ̃ > ɛ̃
+ɛ̃ɛ > ɛ̃ː
+ɛɛ̃ > ɛ̃ː
+ɛ̃ɛ̃ > ɛ̃ː
+ĩ > ĩ
+ĩi > ĩː
+iĩ > ĩː
+ĩĩ > ĩː
+ɔ̃ > ɔ̃
+ɔ̃ɔ > ɔ̃ː
+ɔɔ̃ > ɔ̃ː
+ɔ̃ɔ̃ > ɔ̃ː
+ũ > ũ
+ũu > ũː
+uũ > ũː
+ũũ > ũː
+ẽ > ẽ
+õ > õ
+b > b
+c > t͡ʃ
+cy > t͡ʃ
+d > d
+ɖ > d
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+kp > k͡p
+l > l
+m > m
+n > n
+n > ŋ / _k
+ny > ɲ
+ŋ > ŋ
+ŋm > ŋ͡m
+p > p
+q > k
+r > ɾ
+s > s
+t > t
+t > tʰ / _i | _ĩ
+ty > tʰʲ
+v > v
+w > w
+w > ʷ / {W}_{V} | {W}_[ãĩũ]
+x > ks
+y > j
+y > ʲ / [pbdɖfsm]_
+z > z
+
+[stress]
+none
+
+[num]
+%card
+1: ɖenni
+2: ɖɛɛni
+3: taati
+4: naa
+5: numu
+6: kuɔ
+7: yiekɛ
+8: ni
+9: wɛi
+10: tɛpiitɛ[ nɛ >>]
+20: sipisiɖɛ[ nɛ >>]
+30: sipisi<<[ nɛ >>]
+100: ditusidi[ nɛ >>]
+200: yɛtusiɛ yɛɖɛɛ[ nɛ >>]
+300: yɛtusiɛ yɛ<<[ nɛ >>]
+1000: diyɔɔdi[ nɛ >>]
+2000: yɛyɔɔdɛ yɛɖɛɛ[ nɛ >>]
+3000: yɛyɔɔdɛ yɛ<<[ nɛ >>]
+10000/1000: yɛyɔɔdɛ <<[ nɛ >>]
+
+[symbols]
+& = nɛ
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

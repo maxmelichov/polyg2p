@@ -1,0 +1,99 @@
+// Yanyuwa (Borroloola, Gulf of Carpentaria, Australia).
+// Source: Wikipedia "Yanyuwa language" (table letter = IPA, seven places of articulation): yk nyk nyng are said further forward than k ngk ng, th nh lh are dental, j ny ly
+// behind the gums. The stops are voiced, also after a nasal of the same place. No source states a rule for the stress.
+// Numbers: J. Bradley in E. Chan, "Numeral Systems of the World's Languages": words for 1 to 4; the other digits are read in English.
+name = Yanyuwa
+alias = anyula yanyula
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-au
+
+[pre]
+[’ʼ‘`ʻꞌ] > '
+
+[map]
+a > a
+i > i
+u > u
+b > b
+d > d
+rd > ɖ
+th > d̪
+j > ɟ
+k > ɡ
+yk > ɡ̟
+m > m
+n > n
+rn > ɳ
+nh > n̪
+nth > n̪ d̪
+rnd > ɳ ɖ
+nj > ɲ ɟ
+ny > ɲ
+ng > ŋ
+ngk > ŋ ɡ
+nyng > ŋ̟
+nyk > ŋ̟ ɡ̟
+l > l
+rl > ɭ
+lh > l̪
+ly > ʎ
+rr > r
+r > ɻ
+w > w
+y > j
+' > 0
+- > 0
+// letters of names from English
+c > k
+e > e
+f > f
+g > ɡ
+h > h
+o > o
+p > p
+q > k
+s > s
+t > t
+v > v
+x > k s
+z > z
+
+[stress]
+none
+
+[num]
+%card
+1: arrkula
+2: kanymarda
+3: kanymardaarrkula
+4: kanymardakanymarda
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

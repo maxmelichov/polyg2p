@@ -1,0 +1,4 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/bez.tsv; number words: data/rules/bez.rules)
+2	05/08/2019	dzihaanu pa mwedzi gwa nane mbilima dzivili na nyikyumi na mugondza	rows date_order date_form months
+2	12/10	nyikyumi na dzivili pa mwedzi gwa kumi	rows date_order date_form months
+9	8 €	munaana Lupila lwa Yulo	rows eur

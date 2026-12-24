@@ -1,19 +1,33 @@
 // Uyghur in the Latin alphabet ULY (Uyghur Latin Yëziqi, 2008). Same phonology as ug.rules;
-// letters: en.wikipedia.org/wiki/Uyghur_Latin_alphabet. The apostrophe parts ng gh sh ch zh and marks a glottal stop.
+// letters: en.wikipedia.org/wiki/Uyghur_Latin_alphabet. The alphabet of 1964-1984 (ə ɵ ƣ ⱨ ⱪ ⱬ, q for ch, x for sh, h for x, e for ë) is read in
+// words that show one of its own letters; table in ru.wikipedia.org "Уйгурская письменность". The apostrophe parts ng gh sh ch zh and marks a glottal stop.
 name = Uyghur (Latin script)
 alias = uig-latn ug-latn-cn
 script = Latn
-status = unmeasured
+status = indicative
 include = ug
 decimal = pütün
 thousands = ,
 minus = minus
+gold = pairs_ug-latn // tools/pairs_gold.py
 
 [pre]
+q > ch / [əɵƣⱨⱪⱬ]{*}*_ | _{*}*[əɵƣⱨⱪⱬ]
+x > sh / [əɵƣⱨⱪⱬ]{*}*_ | _{*}*[əɵƣⱨⱪⱬ]
+h > x / [əɵƣⱨⱪⱬ]{*}*_ | _{*}*[əɵƣⱨⱪⱬ]
+e > ë / [əɵƣⱨⱪⱬ]{*}*_ | _{*}*[əɵƣⱨⱪⱬ]
+ə > e
+ɵ > ö
+ƣ > gh
+ⱨ > h
+ⱪ > q
+ⱬ > zh
 ’ > '
 ʼ > '
 // a glottal stop starts a word that has no other consonant; inside a word it is written (sa'et, she'ban, qur'an)
 0 > ʔ / #_{LV}
+// kö'ngül, si'ngil: before ng the apostrophe only says that n and g are one letter
+' > 0 / {LV}_ng
 ' > ʔ / {LV}_ | {CL}_{LV}
 
 [classes]
@@ -72,3 +86,12 @@ $ = dollar
 £ = fondistërling
 ¥ = yüen
 ° = gradus
+
+[units]
+// words: the words of ug.rules (Unicode CLDR) in Latin letters
+km = kilomëtir
+m = mëtir
+cm = santimëtir
+kg = kilogram
+g = gram
+l = litir

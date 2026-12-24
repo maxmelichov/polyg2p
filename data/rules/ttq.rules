@@ -1,0 +1,172 @@
+// Tawellemmet (Tamajaq of the Iwellemmeden; Niger, Mali), the Latin alphabet of Niger (decree 214-99 of 1999).
+// Sources: Wikipedia "Tawellemmet language" (the alphabet with the IPA value of every letter), French Wikipedia "Tawellemmet" (the decrees, the letters);
+// numbers: Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Tawallammat Tamajaq, Niger".
+// A circumflex marks the long vowels (â aː), ă is [ɐ], ǝ [ə]. A dot below marks an emphatic consonant. Doubled consonants are long.
+// ǧ is d͡ʒ, j ʒ, ǰ ɟ, ɣ ʁ, x x. Tamasheq of Mali has other values for a ă j x: tmh.rules.
+// The accent is not written and no source here gives its rule: none.
+// Numbers: the dot of the source stands for the emphasis of the whole word; it is written here where the alphabet has the letter (ṭ ṣ). d joins the
+// units before iyyan and ǝššin, else ǝd (source); that ǝd also joins the rest after a hundred is assumed.
+// 0 is read in French; this is our choice, no source for the language says so.
+name = Tawellemmet
+alias = tawallammat iwellemmeden
+script = Latn
+status = unmeasured
+thousands = .
+numbers = fr
+
+[classes]
+V = a ă e ə i o u
+C = b c d f g h j k l m n p q r s t v w x y z ŋ š ƴ ǧ ǰ ɓ ɗ ɣ ɲ ʼ ḍ ḷ ṣ ṭ ẓ
+
+[pre]
+[ǝә] > ə
+[’'‘ꞌ`ʻ] > ʼ
+ǎ > ă
+ӑ > ă
+γ > ɣ
+ž > j
+ǰ > ǰ
+
+[map]
+â > aː
+ê > eː
+î > iː
+ô > oː
+û > uː
+bb > bː
+dd > dː
+ff > fː
+gg > ɡː
+hh > hː
+kk > kː
+ll > lː
+mm > mː
+nn > nː
+pp > pː
+rr > rː
+ss > sː
+tt > tː
+vv > vː
+ww > wː
+yy > jː
+zz > zː
+ḍḍ > dˤː
+ṭṭ > tˤː
+ṣṣ > sˤː
+ẓẓ > zˤː
+ḷḷ > lˤː
+cc > cː
+ǧǧ > d͡ʒː
+jj > ʒː
+ǰǰ > ɟː
+ɣɣ > ʁː
+ŋŋ > ŋː
+qq > qː
+šš > ʃː
+xx > xː
+a > a
+ă > ɐ
+e > e
+ə > ə
+i > i
+o > o
+u > u
+b > b
+d > d
+f > f
+g > ɡ
+h > h
+k > k
+l > l
+m > m
+n > n
+p > p
+r > r
+s > s
+t > t
+v > v
+w > w
+y > j
+z > z
+ḍ > dˤ
+ṭ > tˤ
+ṣ > sˤ
+ẓ > zˤ
+ḷ > lˤ
+c > c
+ǧ > d͡ʒ
+j > ʒ
+ǰ > ɟ
+ɣ > ʁ
+ŋ > ŋ
+q > q
+š > ʃ
+x > x
+ʼ > ʔ
+- > 0
+// letters of names
+
+[stress]
+none
+
+[num]
+%card
+1: iyyan
+2: ǝššin
+3: karad
+4: ǝkkoz
+5: ṣǝmmos
+6: sǝdis
+7: ǝṣṣa
+8: ǝṭam
+9: ṭaza
+10: maraw[ >%d>]
+20: <%f< tǝmǝrwen[ >%d>]
+100: ṭemeday[ >%d>]
+200: <%f< ṭǝmad[ >%d>]
+1000: agim[ >%d>]
+2000: << gim[ >%d>]
+%d
+1: d =%card=
+3: ǝd =%card=
+%f
+2: ṣanatat
+3: karadat
+4: ǝkkozat
+5: ṣǝmmosat
+6: sǝdisat
+7: ǝṣṣayat
+8: ǝṭamat
+9: ṭazayat
+10: =%card=
+
+[symbols]
+& = ǝd
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

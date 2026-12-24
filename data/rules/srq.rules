@@ -1,0 +1,107 @@
+// Sirionó (Bolivia), the spelling of the Bible translators and of the Declaration of Human Rights: c qu for k, ch t͡ʃ, j h, y j, ñ or ny ɲ.
+// Sources: es.wikipedia.org/wiki/Idioma_sirionó (table of the sounds with their letters, after N. Dahl 2012; six vowels, each also nasal),
+// Wikipedia "Sirionó language" and the South American Phonological Inventory Database (Berkeley), "Sirionó" (after Gasparini 2012: b is β,
+// r ɾ, ki before a vowel kʲ).
+// A tilde is nasality, and so is a diaeresis (Dahl writes ä ë); only ï is ɨ: Dahl's ɨ "to say" and ukɨ "those" are ï and uquï in this spelling.
+// Plain i for ɨ, frequent in texts, is read i.
+// No stress mark: no source gives the rule.
+// Numbers: komii 1, nyeremo 2, nyeremo ño 3 (Dahl, in Spanish Wikipedia); above them Spanish numbers are used, which are read here.
+name = Sirionó
+alias = siriono mbia-chee
+script = Latn
+status = unmeasured
+decimal = cóma
+numbers = es-419
+minus = ménos
+
+[classes]
+V = a e i o u ã ẽ ĩ õ ũ ɨ
+
+[pre]
+í > i
+é > e
+á > a
+ó > o
+ú > u
+(à|â) > a
+(ì|î) > i
+ï > ɨ
+ä > ã
+ë > ẽ
+ö > õ
+ü > ũ
+
+[map]
+a > a
+ã > ã
+b > β
+mb > mb
+c > k
+c > s / _[eiẽĩ]
+ch > t͡ʃ
+cu > kw / _[aãeẽiĩoõɨ]
+d > d
+e > e
+ẽ > ẽ
+f > f
+g > ɡ
+gu > ɡ / _[eiẽĩɨ]
+h > h
+i > i
+ĩ > ĩ
+ɨ > ɨ
+ɨ̃ > ɨ̃
+j > h
+k > k
+ki > kʲ / _[aãoõuũ]
+l > l
+m > m
+n > n
+nd > nd
+ng > ŋɡ
+ngu > ŋɡ / _[eiẽĩɨ]
+ngui > ŋɡʲ / _[aãoõuũ]
+ny > ɲ
+ñ > ɲ
+o > o
+õ > õ
+p > p
+qu > k
+qui > kʲ / _[aãoõuũ]
+r > ɾ
+s > s
+sh > ʃ
+t > t
+u > u
+ũ > ũ
+v > β
+w > w
+x > ʃ
+y > j
+z > s
+ʼ > ʔ
+' > ʔ
+// letters that occur only in names and loanwords
+q > k
+
+[stress]
+none
+
+[words]
+// Spanish signs and "and"
+y i
+ciénto sjˈento
+púnto pˈunto
+cóma kˈoma
+ménos mˈenos
+pór poɾ
+km kilˈometɾo
+kg kˈilo
+
+[num]
+%main
+1: komii
+2: nyeremo
+3: nyeremo ño
+[symbols]
+% = pór ciénto

@@ -1,0 +1,199 @@
+// Sunuwar (Sunwar, Koĩts; Nepal, Sikkim), Devanagari and the Sunuwar script (Jenticha).
+// Sources: https://en.wikipedia.org/wiki/Sunwar_language (Devanagari letters with IPA, sounds), https://en.wikipedia.org/wiki/Sunuwar_script (letters with IPA and Devanagari).
+// Notation: अ and the vowel in a consonant letter ə, आ aː, च t͡ʃ, ज d͡ʒ, अ् ʔ, व्ह ह्व ɦ, ँ a nasal vowel. व is w, as in the chart of sounds (the table of letters has v).
+// ई ऊ are not in the table: ऊ is the long u of the page's vowels, ई is i, for they have no long i. Aspirates of Nepali words as in the chart of sounds.
+// The vowel in the letter is dropped at the end of a word (कोइँच koĩts in the page) and kept elsewhere. In the Sunuwar script it is read where a consonant stands before another
+// consonant without a virama; older texts of that script, which wrote every vowel, are not told apart. The sign ◌̭ under a
+// consonant is r behind it (brese in the head of the page). No stress and no tone in the sources.
+// Numbers: the South Asian Numeral Database (sand) has Sunuwar words for 1 to 3 and Nepali ones from 4 on; M. Schulze in E. Chan, "Numeral Systems of the World's
+// Languages", says the same of younger speakers. The older set by twenties (two lists there, which differ) is not used. Nepali words: Unicode CLDR.
+name = Sunuwar
+alias = sunwar koits
+script = Deva
+thousands = ,
+status = unmeasured
+
+[classes]
+C = क ख ग घ ङ च छ ज झ ञ ट ठ ड ढ ण त थ द ध न प फ ब भ म य र ल ळ व श ष स ह ड़ ढ़ 𑯆 𑯛 𑯊 𑯚 𑯌 𑯝 𑯏 𑯞 𑯟 𑯗 𑯁 𑯘 𑯀 𑯍 𑯉 𑯙 𑯎 𑯕 𑯇 𑯔 𑯄 𑯐 𑯓 𑯒 𑯜 𑯋
+P = k kʰ ɡ ɡʱ ŋ t͡ʃ t͡ʃʰ d͡ʒ d͡ʒʱ n ʈ ʈʰ ɖ ɖʱ n t tʰ d dʱ n p pʰ b bʱ m j r l l w ʃ ʃ s h r r k kʰ ɡ ŋ t͡ʃ t͡ʃʰ d͡ʒ ʈ ʈʰ ɖ t tʰ d n p pʰ b ɓ m j r l w s ʃ h
+M = ा ि ी ु ू े ै ो ौ
+S = {M} ृ ॅ ॉ ् ़ 𑯈 𑯖 𑯃 𑯅 𑯂 𑯑 ̭ ̐ ̣ ̱
+K = k kʰ ɡ ɡʱ ŋ t͡ʃ t͡ʃʰ d͡ʒ d͡ʒʱ n ʈ ʈʰ ɖ ɖʱ t tʰ d dʱ p pʰ b bʱ m j r l w ʃ s h ɓ ʔ
+O = ə a aː i iː u uː e o
+N = ə̃ ã ãː ĩ ĩː ũ ũː ẽ õ
+
+[text]
+[‌‍] > 0
+
+[pre]
+{M}़ > ़{M}
+
+[map]
+अ > ə
+अ् > ʔ
+आ > aː
+इ > i
+ई > i
+उ > u
+ऊ > uː
+ऋ > ri
+ए > e
+ऐ > ai̯
+ओ > o
+औ > au̯
+ा > aː
+ि > i
+ी > i
+ु > u
+ू > uː
+ृ > ri
+े > e
+ै > ai̯
+ो > o
+ौ > au̯
+् > 0
+़ > 0
+ः > ː
+ऽ > 0
+ँ > X
+ं > X
+ं > ŋ / _[कखगघङ]
+ं > n / _[चछजझतथदधनटठडढण]
+ं > m / _[पफबभम]
+व्ह > ɦ
+व्ह > ɦA / _~{S}
+ह्व > ɦ
+ह्व > ɦA / _~{S}
+𑯈 > ə
+𑯖 > a
+𑯃 > i
+𑯅 > u
+𑯂 > e
+𑯑 > o
+𑯠 > ʔ
+̐ > X
+{C}̭ > {P}r
+{C}̭ > {P}rA / _~{S}
+{C} > {P}
+{C} > {P}A / _~{S}
+
+[post]
+A > 0 / ({O}|A|X|ː){K}_#
+A > ə
+{O}X > {N}
+X > 0
+
+[stress]
+none
+
+[num]
+0: शुन्य
+1: का
+2: निअ्शि
+3: साँ
+4: चार
+5: पाँच
+6: छ
+7: सात
+8: आठ
+9: नौ
+10: दस
+11: एघार
+12: बाह्र
+13: तेह्र
+14: चौध
+15: पन्ध्र
+16: सोह्र
+17: सत्र
+18: अठार
+19: उन्नाइस
+20: बिस
+21: एक्काइस
+22: बाइस
+23: तेइस
+24: चौबिस
+25: पच्चिस
+26: छब्बिस
+27: सत्ताइस
+28: अट्ठाइस
+29: उनन्तिस
+30: तिस
+31: एकतिस
+32: बत्तिस
+33: तेत्तिस
+34: चौँतिस
+35: पैँतिस
+36: छत्तिस
+37: सैँतिस
+38: अठतिस
+39: उनन्चालिस
+40: चालिस
+41: एकचालिस
+42: बयालिस
+43: त्रिचालिस
+44: चवालिस
+45: पैँतालिस
+46: छयालिस
+47: सतचालिस
+48: अठचालिस
+49: उनन्चास
+50: पचास
+51: एकाउन्न
+52: बाउन्न
+53: त्रिपन्न
+54: चवन्न
+55: पचपन्न
+56: छपन्न
+57: सन्ताउन्न
+58: अन्ठाउन्न
+59: उनन्साठी
+60: साठी
+61: एकसट्ठी
+62: बयसट्ठी
+63: त्रिसट्ठी
+64: चौसट्ठी
+65: पैँसट्ठी
+66: छयसट्ठी
+67: सतसट्ठी
+68: अठसट्ठी
+69: उनन्सत्तरी
+70: सत्तरी
+71: एकहत्तर
+72: बहत्तर
+73: त्रिहत्तर
+74: चौहत्तर
+75: पचहत्तर
+76: छयहत्तर
+77: सतहत्तर
+78: अठहत्तर
+79: उनासी
+80: असी
+81: एकासी
+82: बयासी
+83: त्रियासी
+84: चौरासी
+85: पचासी
+86: छयासी
+87: सतासी
+88: अठासी
+89: उनान्नब्बे
+90: नब्बे
+91: एकानब्बे
+92: बयानब्बे
+93: त्रियानब्बे
+94: चौरानब्बे
+95: पन्चानब्बे
+96: छयानब्बे
+97: सन्तानब्बे
+98: अन्ठानब्बे
+99: उनान्सय
+100: <%n< सय[ >%n>]
+1000: <%n< हजार[ >%n>]
+100000: <%n< लाख[ >%n>]
+10000000: <%n< करोड[ >%n>]
+%n
+0: शुन्य
+1: एक
+2: दुई
+3: तिन
+4: =%main=

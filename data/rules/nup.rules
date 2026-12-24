@@ -1,11 +1,14 @@
 // Nupe (Nigeria), tone-marked orthography.
 // The letter values were written first and then checked against Wikipedia "Nupe language" (sounds with their letters); no grammar was opened.
 // Tone letters follow the vowel: ˥ high, ˩ low, ˧ no mark. Text typed without marks is read with mid tones: nothing is guessed.
-// Numbers are left out: no checked source.
+// Numbers: Chan, Numeral Systems of the World's Languages, "Nupe" (J. Kandybowicz, after N. V. Smith) and A. W. Banfield, J. L. Macintyre, A Grammar of
+// the Nupe Language (1915), ch. VI. A count by scores with subtraction (18 = 20 less 2, 180 = 200 less 20); the closing word yin is e after a.
+// From 300 on the Hausa words are read: Smith says that Hausa has taken over the higher numbers.
 name = Nupe
 alias = nup-ng
 script = Latn
 thousands = ,
+numbers = en-gb
 gold = nup_latn_broad
 
 [classes]
@@ -51,6 +54,8 @@ e > e
 i > i
 o > o
 u > u
+n > n / _y{V}
+{NV} > {NV} / _{T}*ny{V}
 {NV} > {NP} / _{T}*n# | _{T}*n{C} | [mn]_
 n > 0 / {NV}{T}*_# | {NV}{T}*_{C}
 // a nasal with a tone mark is a syllable of its own
@@ -80,6 +85,7 @@ t > t
 ts > t͡s
 v > v
 w > w
+w > w / {NV}{T}*n_{V}
 w > ʷ / {C}_{V}
 x > ks
 y > j
@@ -121,3 +127,78 @@ x = ɛks
 y = wai
 z = zɛt
 
+[num]
+%card
+0: sifiri
+1: niní
+2: gúbà
+3: gútá
+4: gúni
+5: gútsun
+6: gútswànyin
+7: gútwàbà
+8: gútotá
+9: gútwànni
+10: gúwo
+11: gúwo bè >%add>
+15: gwégì
+16/15: gwégì bè >%add>
+18: eshi din gúbà
+19: eshi din niní
+20/20: eshi[ bè >%add>]
+28: gbànwo din gúbà
+29: gbànwo din niní
+30/30: gbànwo[ bè >%add>]
+40/20: shibà[ bè >%add>]
+50/50: àráta[ bè >%add>]
+60/20: shitá[ bè >%add>]
+70/70: ádwáni[ bè >%add>]
+80/20: shini[ bè >%add>]
+100/20: shitsún[ bè >%add>]
+120/20: shitswànyin[ bè >%add>]
+140/20: shitwàbà[ bè >%add>]
+150: ogbogúni din gúwo
+151/20: shitwàbà bè >%add>
+160/20: ogbogúni[ bè >%add>]
+180/20: kpákó din eshi[ bè >%add>]
+190/190: kpákó din gúwo[ bè >%add>]
+200/200: kpákó[ bè >>]
+300: =%hausa=
+%add
+1: niní yin
+2: gúbà e
+3: gútá e
+4: gúni yin
+5: gútsun yin
+6: gútswànyin yin
+7: gútwàbà e
+8: gútotá e
+9: gútwànni yin
+10: gúwo e
+11: gúwo bè >>
+15: gwégì yin
+16/15: gwégì bè >>
+%hausa
+1: daya
+2: biyu
+3: uku
+4: hudu
+5: biyar
+6: shida
+7: bakwai
+8: takwas
+9: tara
+10: goma[ sha >>]
+20: ashirin[ da >>]
+30: talatin[ da >>]
+40: arbain[ da >>]
+50: hamsin[ da >>]
+60: sittin[ da >>]
+70: sabain[ da >>]
+80: tamanin[ da >>]
+90: casain[ da >>]
+100: dari[ da >>]
+200: dari <<[ da >>]
+1000: dubu[ da >>]
+2000: dubu <<[ da >>]
+1000000: miliyan <<[ da >>]

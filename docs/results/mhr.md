@@ -14,3 +14,7 @@ CC BY-SA, evaluation only, not in the repository), 755 words. `tools/collapse_mh
 
 The primary stress agrees with 90.9 % of the 559 dev words that mark it. Known gaps: the fricatives [ð ɣ] of native speech are
 written d ɡ; exceptions to the stress rule and Russian loans are not listed.
+
+Latin letters typed inside a Cyrillic word are read as the Cyrillic ones; a word all in Latin letters is read as Latin.
+
+A hyphenated word is read as its parts, each with a stress, except Йошкар-Ола.

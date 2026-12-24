@@ -1,0 +1,167 @@
+// Samburu (Kenya), the spelling of the Samburu Dictionary (SIL).
+// Sources: Wikipedia "Samburu language" (sounds after the same dictionary); D. L. Payne, "The Sounds of Maasai" (uoregon.edu): b d g j are
+// implosive in all Maa, also after a nasal, ng' ŋ, rr trilled, wu and yi strong w and y. Numbers: M. Dahlbacka in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy).
+// ng without the apostrophe is ŋɠ. The spelling does not show the tongue root or tone: e o i u are read as such. ɛ ɔ ɨ ʉ and tone marks of linguistic texts are read.
+// R. Vossen, "The Eastern Nilotes" (1982): r is a trill at the end of a word even where one r is written, n is m before p b.
+// No stress mark: a tone language. Numbers: up to 99, 100, 200, 1000 and 2000; others in Swahili. Zero is the Swahili sifuri.
+name = Samburu
+alias = sampur saq-ke
+script = Latn
+apostrophe = ʼ
+status = unmeasured
+thousands = ,
+numbers = sw
+
+[classes]
+V = a e i o u ɛ ɔ ɨ ʉ ɩ ʊ
+N = m n ŋ ɲ
+
+[pre]
+[’ʼ‘ʻꞌ`ʔ] > '
+ng' > ŋ
+n'g > ŋ
+// the apostrophe at the end of a word is lost as a quote mark
+ng > ŋ / _#
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+́ > 1
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+̀ > 3
+â > a4
+ê > e4
+î > i4
+ô > o4
+û > u4
+̂ > 4
+
+[map]
+a > a
+aa > aː
+e > e
+ee > eː
+i > i
+ii > iː
+o > o
+oo > oː
+u > u
+uu > uː
+ɛ > ɛ
+ɔ > ɔ
+ɨ > ɪ
+ɩ > ɪ
+ʉ > ʊ
+ʊ > ʊ
+1 > ˥
+3 > ˩
+4 > ˥˩
+b > ɓ
+ch > t͡ʃ
+c > t͡ʃ
+d > ɗ
+g > ɠ
+h > h
+j > ʄ
+k > k
+l > l
+m > m
+n > n
+n > ŋ / _[kg]
+n > m / _[pb]
+ng > ŋɠ
+ny > ɲ
+ŋ > ŋ
+p > p
+r > ɾ
+r > r / _#
+rr > r
+s > s
+sh > ʃ
+t > t
+w > w
+wu > wː / _{V}
+ww > wː
+y > j
+yi > jː / _{V}
+yy > jː
+' > ʔ
+' > 0 / _# | #_
+- > 0
+// letters of names
+f > f
+q > k
+v > v
+x > ks
+z > z
+
+[stress]
+none
+
+[symbols]
+& = o
++ = o
+
+[num]
+%card
+0: sifuri
+1: nabo
+2: are
+3: uni
+4: ongwan
+5: imjet
+6: ile
+7: sapa
+8: isjet
+9: saal
+10: tomon[ o >%o>]
+20: tikitam[ o >%o>]
+30: osom[ o >%o>]
+40: artam[ o >%o>]
+50: onom[ o >%o>]
+60: ntomoni <<[ o >%o>]
+100: ip nabo
+101: =%none=
+200: ip are
+201: =%none=
+1000: nkalup
+1001: =%none=
+2000: nkalupuni are
+2001: =%none=
+%o
+1: obo
+2: =%card=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

@@ -9,7 +9,8 @@
 name = Classical Mongolian
 script = Latn
 thousands = ,
-status = unmeasured
+numbers = mn
+status = indicative
 
 [text]
 // variation selectors and the vowel separator

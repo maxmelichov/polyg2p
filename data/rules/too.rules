@@ -1,0 +1,144 @@
+// Xicotepec Totonac (Puebla, Mexico) in the letters of its grammar.
+// c qu = [k], k = [q]; lh = [ɬ]; x = [ʃ]; tz = [t͡s]; hu = [w]; ' = [ʔ], not written at the beginning of a word; a line above = long vowel.
+// Hidden: the creaky voice of vowels, seen only where a ' follows.
+// Stress: the last syllable when it ends in a consonant other than ' or has a long vowel, else the last but one; exceptions carry the accent.
+// Source: A. A. Reid and others, "Gramática totonaca de Xicotepec de Juárez" (Instituto Lingüístico de Verano 1991; in Spanish: chapter 1 on the letters and the accent; the numerals).
+// Numerals: the same grammar, 1 to 100 by twenties; hundreds and thousands are Spanish there. Zero is Spanish.
+name = Xicotepec Totonac
+alias = totonaco-xicotepec too-mx
+script = Latn
+thousands = ,
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+K = p t k q ɬ ʃ s x m n l w j t͡s t͡ʃ ɾ r b d f ɡ
+L = aː eː iː oː uː
+v = a e i o u á é í ó ú ā ē ī ō ū
+
+[pre]
+[ꞌʔ‘’'] > ʼ
+
+[map]
+a > a
+ā > aː
+á > ˈa
+ā́ > ˈaː
+e > e
+ē > eː
+é > ˈe
+ḗ > ˈeː
+i > i
+ī > iː
+í > ˈi
+ī́ > ˈiː
+o > o
+ō > oː
+ó > ˈo
+ṓ > ˈoː
+u > u
+ū > uː
+ú > ˈu
+ū́ > ˈuː
+b > b
+c > k
+c > s / _[eiéí]
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+gu > ɡ / _[eiéí]
+j > x
+k > q
+l > l
+ll > j
+m > m
+n > n
+ñ > ɲ
+p > p
+qu > k / _[eiéí]
+q > k
+r > ɾ
+r > r / #_
+rr > r
+s > s
+t > t
+v > b
+w > w
+x > ʃ
+y > j
+z > s
+ʼ > ʔ
+- > 0
+h > 0
+u > w / [aā]_
+i > j / _[aeoáéó]
+hu > w / _{v}
+lh > ɬ
+tz > t͡s
+ts > t͡s
+
+[stress]
+-1 / _{K}+#
+-1 {L}
+-2
+
+[words]
+// Spanish "and"
+y i
+
+[num]
+%card
+0: cero
+1: lakatin
+2: lakatuʼ
+3: lakatuʼtun
+4: lakataʼtiʼ
+5: lakaquitzis
+6: lakachāxan
+7: lakatojon
+8: lakatzeyan
+9: lakanaʼjās
+10: lakacāuj[>%b>]
+20: lakapuʼxam
+21/20: puʼxama>%b>
+40/20: tuʼpuʼxam[a>%b>]
+60/20: tuʼtumpuʼxam[a>%b>]
+80/20: taʼtiʼpuʼxam[a>%b>]
+100: cien
+101/100: ciento >>
+200: <%c<ciéntos[ >>]
+500: quiniéntos[ >>]
+600/100: <%c<ciéntos[ >>]
+1000: mil[ >>]
+2000: <%e< mil[ >>]
+%b
+1: tin
+2: tuʼ
+3: tuʼtun
+4: taʼtiʼ
+5: quitzis
+6: chāxan
+7: tojon
+8: tzeyan
+9: naʼjās
+10: cāuj[>>]
+%c
+2: dos
+3: tres
+4: cuatro
+6: seis
+7: sete
+8: ocho
+9: nove
+%e
+2: dos
+3: tres
+4: cuatro
+5: cinco
+6: seis
+7: siete
+8: ocho
+9: nueve
+10: =%card=

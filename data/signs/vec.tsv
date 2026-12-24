@@ -1,0 +1,18 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+plus	pi		data/rules/vec.rules
+minus	manca		data/rules/vec.rules
+percent	par sento		data/rules/vec.rules
+amp	e		CLDR 50 common/main/vec.xml; data/rules/vec.rules
+sq2	metro cuadrà|metri cuadrài	forms: one|other	CLDR 50 common/main/vec.xml
+cube	metro cubo|metri cubi	forms: one|other	CLDR 50 common/main/vec.xml
+decimal	vìrgoła		data/rules/vec.rules
+date_order	dmy		CLDR 50 common/main/vec.xml
+date_form	{d} de {month}[ {year}]		vec.wikipedia.org, the pages of the days
+months	jenaro;febraro;marso;aprile;majo;jugno;lujo;agosto;setenbre;otobre;novenbre;dezenbre		CLDR 50 common/main/vec.xml
+weekdays	lun=luni;mar=marti;mer=mèrcore;zob=zoba;vèn=vènare;sab=sabo;dom=doménega		CLDR 50 common/main/vec.xml
+duration_form	{h} ore {m} menuti	hour forms: one|other ora|ore; minute forms: one|other menuto|menuti	CLDR 50 common/main/vec.xml
+abbr	v.C.=vanti Cristo;d.C.=daspò Cristo	eras	CLDR 50 common/main/vec.xml
+million_abbr	bn=miliardo|miliardi;mld=miliardo|miliardi;M=milion|milioni;mln=milion|milioni	forms: one|other	CLDR 50 common/main/vec.xml
+usd	dołaro|dołari	forms: one|other	corrected: word after a number; data/rules/vec.rules
+eur	euro		CLDR 50 common/main/vec.xml; data/rules/vec.rules
+gbp	sterlina ingleze|sterline inglezi	forms: one|other	CLDR 50 common/main/vec.xml

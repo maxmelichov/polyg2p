@@ -1,0 +1,2 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/tpi.tsv; number words: data/rules/tpi.rules)
+4	8.3	et poin tri	rows decimal

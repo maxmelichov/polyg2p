@@ -1,0 +1,151 @@
+// Luyia (Oluluyia, Luhya; Kenya), the common spelling of the central dialects (Wanga, Marama, Tsotso, Kisa). luy is the code of the whole group; Bukusu is bxk.rules, Saamia
+// lsm.rules.
+// Sources: E. Etakwa, M. Akidah, A. Mukhwana, "The Functions of Olutura Sounds" (Sch. J. Arts Humanit. Soc. Sci. 2018), appendix: letters with phonemes and words of a central
+// dialect (kh x, ts, sh, ch, ng', ny); it also states that Luyia spelling writes β as b or v; Wikipedia "Luhya language" (sounds of Wanga after Abdulmajid 2000; spelled words);
+// E. Kisembe, A linguistic analysis of Luyia varieties spoken in western Kenya (MA thesis, Memorial University 2005), appendix (Wanga words in phonetic letters);
+// the Luyia Book of Common Prayer (SPCK 1967, scan at mammana.org), read for the spelling: b, kh, ts, sh, ch, nj, ng', double vowels, no v.
+// b is β, but b after m (voiced stops are found only after a nasal); bh, proposed for β by CASAS 249 (2012), is read too. nj is ɲ + d͡ʒ as in the files of the
+// other Luyia languages; the two sources for the centre write ɲɟ. ng' is ŋ, ng ŋɡ. A double vowel is long. Tone is not in the spelling and is not written.
+// Numbers: 1 to 99 A. Violet in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Luyia", written there in phonetic letters; khataru 3 agrees with Kisembe's
+// Wanga list and the Prayer Book. emia, elifu: G. Wafula, same page (Saamia). How hundreds and thousands join the rest (nende) is by analogy; zero and the million are the English loans.
+name = Luyia
+alias = luhya oluluyia oluluhya luluhia luhia luy-ke lwg wanga oluwanga luwanga
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = sw
+
+[pre]
+[’ʼ‘`] > '
+ng' > ŋ
+' > 0
+// marks of the psalm chant and of tone
+[áàâ] > a
+[éèê] > e
+[íìî] > i
+[óòô] > o
+[úùû] > u
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+b > β
+bh > β
+b > b / m_
+c > t͡ʃ
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+kh > x
+l > l
+m > m
+mm > mː
+n > n
+nn > nː
+n > ŋ / _[kg]
+ny > ɲ
+ŋ > ŋ
+p > p
+r > r
+s > s
+sh > ʃ
+t > t
+ts > t͡s
+v > β
+w > w
+y > j
+z > z
+// foreign words
+q > k
+x > ks
+
+[post]
+n > ɲ / _(t͡ʃ|d͡ʒ)
+mː > m̩m / #_
+nː > n̩n / #_
+
+[stress]
+none
+
+[num]
+%spellout
+0: ziro
+1: ndala
+2: khabili
+3: khataru
+4: khane
+5: kharano
+6: khasasaba
+7: musafu
+8: munane
+9: shienda
+10: ekhumi
+11: ekhumi na >%tsi>
+16: ekhumi nende >>
+20: amakhumi <%ka<[ nende >>]
+100: emia ndala[ nende >>]
+200: emia <%tsi<[ nende >>]
+1000: elifu[ nende >>]
+2000: elifu <%tsi<[ nende >>]
+1000000: milioni ndala[ nende >>]
+2000000: milioni <%tsi<[ nende >>]
+%tsi
+1: ndala
+2: tsibili
+3: tsitaru
+4: tsine
+5: tsirano
+6: =%spellout=
+%ka
+2: kabili
+3: kataru
+4: kane
+5: karano
+6: kasasaba
+7: musafu
+8: munane
+9: shienda
+
+[symbols]
+& = nende
++ = nende
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

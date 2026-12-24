@@ -1,0 +1,198 @@
+// Mbuko (Cameroon).
+// Sources: French Wikipedia "Mbuko (langue)" (alphabet with its digraphs); French Wikipedia "Alphabet général des langues camerounaises" (value of every letter, tone marks);
+// numbers: Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Mbuko, Cameroun", spelled with these letters.
+// sl zl are ɬ ɮ, ʼ ʔ, œ œ, c j t͡ʃ d͡ʒ as in the General Alphabet (the number list hears ts dz: two, eight). ng is ŋɡ; gw kw hw mb nd nj ngw are read
+// letter by letter. Tone: a grave mark (low) is written on a few words.
+// Numbers: nga joins the units (source); that it also joins the rest after a hundred or a thousand is assumed.
+// 0 is read in French; this is our choice, no source for the language says so.
+name = Mbuko
+script = Latn
+status = unmeasured
+thousands = .
+numbers = fr
+apostrophe = ʼ
+
+[classes]
+V = a e ə i o œ u
+T = 1 3 5
+C = b c d f g h j k l m n p q r s t v w x y z ŋ ƴ ɓ ɗ ɲ ʼ
+
+[pre]
+[ǝә] > ə
+[’'‘ꞌ`ʻ] > ʼ
+// tone marks: 1 acute, 3 grave, 5 circumflex
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+ń > n1
+ḿ > m1
+́ > 1
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+ǹ > n3
+̀ > 3
+â > a5
+ê > e5
+î > i5
+ô > o5
+û > u5
+̂ > 5
+// a long vowel carries its tone at the end
+a1a1 > aa1
+a3a3 > aa3
+a5a5 > aa5
+a1a3 > aa5
+a3a1 > aa4
+a1a > aa1 / _~{T}
+a3a > aa3 / _~{T}
+a5a > aa5 / _~{T}
+e1e1 > ee1
+e3e3 > ee3
+e5e5 > ee5
+e1e3 > ee5
+e3e1 > ee4
+e1e > ee1 / _~{T}
+e3e > ee3 / _~{T}
+e5e > ee5 / _~{T}
+ə1ə1 > əə1
+ə3ə3 > əə3
+ə5ə5 > əə5
+ə1ə3 > əə5
+ə3ə1 > əə4
+ə1ə > əə1 / _~{T}
+ə3ə > əə3 / _~{T}
+ə5ə > əə5 / _~{T}
+i1i1 > ii1
+i3i3 > ii3
+i5i5 > ii5
+i1i3 > ii5
+i3i1 > ii4
+i1i > ii1 / _~{T}
+i3i > ii3 / _~{T}
+i5i > ii5 / _~{T}
+o1o1 > oo1
+o3o3 > oo3
+o5o5 > oo5
+o1o3 > oo5
+o3o1 > oo4
+o1o > oo1 / _~{T}
+o3o > oo3 / _~{T}
+o5o > oo5 / _~{T}
+œ1œ1 > œœ1
+œ3œ3 > œœ3
+œ5œ5 > œœ5
+œ1œ3 > œœ5
+œ3œ1 > œœ4
+œ1œ > œœ1 / _~{T}
+œ3œ > œœ3 / _~{T}
+œ5œ > œœ5 / _~{T}
+u1u1 > uu1
+u3u3 > uu3
+u5u5 > uu5
+u1u3 > uu5
+u3u1 > uu4
+u1u > uu1 / _~{T}
+u3u > uu3 / _~{T}
+u5u > uu5 / _~{T}
+
+[map]
+n > ŋ / _[kg]
+1 > ˥
+3 > ˩
+5 > ˥˩
+a > a
+aa > aː
+e > e
+ee > eː
+ə > ə
+əə > əː
+i > i
+ii > iː
+o > o
+oo > oː
+œ > œ
+œœ > œː
+u > u
+uu > uː
+b > b
+d > d
+f > f
+g > ɡ
+h > h
+k > k
+l > l
+m > m
+n > n
+p > p
+r > r
+s > s
+t > t
+v > v
+w > w
+y > j
+z > z
+ɓ > ɓ
+ɗ > ɗ
+c > t͡ʃ
+j > d͡ʒ
+sl > ɬ
+zl > ɮ
+ʼ > ʔ
+ŋ > ŋ
+- > 0
+// letters of names
+q > k
+x > k s
+
+[stress]
+none
+
+[num]
+1: kərtek
+2: cew
+3: maakan
+4: fuɗo
+5: ɗara
+6: mbərka
+7: cuwɓe
+8: jəmaakan
+9: dəsuɗo
+10: kuro[ nga >>]
+20: kwa kuro <<[ nga >>]
+100: səkat[ nga >>]
+200: səkat <<[ nga >>]
+1000: mbulo[ nga >>]
+2000: mbulo <<[ nga >>]
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

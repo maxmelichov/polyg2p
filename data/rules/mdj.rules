@@ -1,0 +1,132 @@
+// Mangbetu (Nemangbetu, Meje; DR Congo).
+// Source, read 2026-12-23: R. L. Hartell (ed.), Alphabets of Africa (1993), page "Mangbetu (Meje)", kept by the Rosetta Project, https://archive.org/details/rosettaproject_mdj_ortho-1: every letter with its sound. ɨ ʉ are ɪ ʊ, bh dh ɓ ɗ, vh the flap ⱱ, doubled vowels long; only high tone is written, so no sign is shown for the other. tr dr are the retroflex stops with r, ts and dj (dy) t͡ʃ d͡ʒ, as the table of sounds of
+// https://en.wikipedia.org/wiki/ISO_639:mdj has them. pw bw mbw, which are lip trills there, are read p b mb + w. N and K at the start of names and particles are n and k.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Mangbetu.htm (R. McKee, Meje dialect), in the letters of this page: 1 to 30, the tens, 100, 200, 1000, 2000. 300 and more and what follows a hundred are our guess.
+// No word for zero was found. 0 is read in French; this is our choice, no source for the language says so.
+// The count follows the word for thousand, so 10,001 would sound like 11,000: above 10,000 only round thousands have words here, the others are read in French.
+name = Mangbetu
+alias = nemangbetu meje kingbetu amangbetu
+script = Latn
+numbers = fr
+status = unmeasured
+thousands = .
+
+[pre]
+[’ʻ‘ꞌ`´'] > 0
+
+[map]
+a > a
+aa > aː
+e > e
+ee > eː
+i > i
+ii > iː
+o > o
+oo > oː
+u > u
+uu > uː
+ɛ > ɛ
+ɛɛ > ɛː
+ɔ > ɔ
+ɔɔ > ɔː
+ɨ > ɪ
+ɨɨ > ɪː
+ʉ > ʊ
+ʉʉ > ʊː
+b > b
+bh > ɓ
+d > d
+dh > ɗ
+dj > d͡ʒ
+dy > d͡ʒ
+dr > ɖr
+f > f
+g > ɡ
+gb > ɡ͡b
+h > h
+k > k
+kp > k͡p
+l > l
+m > m
+mb > mb
+n > n
+nd > nd
+ndj > nd͡ʒ
+ndr > nɖr
+ng > ŋɡ
+ngb > ŋɡ͡b
+nv > nv
+nz > nz
+ŋ > ŋ
+ny > ɲ
+p > p
+r > r
+s > s
+t > t
+tr > ʈr
+ts > t͡ʃ
+v > v
+vh > ⱱ
+w > w
+y > j
+z > z
+áa > aː˥
+áá > aː˥
+ée > eː˥
+éé > eː˥
+ɛ́ɛ > ɛː˥
+ɛ́ɛ́ > ɛː˥
+íi > iː˥
+íí > iː˥
+óo > oː˥
+óó > oː˥
+ɔ́ɔ > ɔː˥
+ɔ́ɔ́ > ɔː˥
+úu > uː˥
+úú > uː˥
+ɨ́ɨ > ɪː˥
+ɨ́ɨ́ > ɪː˥
+ʉ́ʉ > ʊː˥
+ʉ́ʉ́ > ʊː˥
+á > a˥
+é > e˥
+ɛ́ > ɛ˥
+í > i˥
+ɨ́ > ɪ˥
+ó > o˥
+ɔ́ > ɔ˥
+ú > u˥
+ʉ́ > ʊ˥
+
+[stress]
+none
+
+[num]
+%spellout
+1: kana
+2: sóóndrú
+3: sɔ́ta
+4: sɔ́sʉa
+5: sɔ́zɛrɛna
+6: tɛ́ngwɛkana
+7: tónóru
+8: bɔgɨna
+9: téndelégí
+10: tɛ́ɛ́vhɛ́
+11: tɛ́ɛ́vhɛ egí >%a>
+20: ɛtɛ́ɛ́vhɛ <%a<[ egí >%a>]
+100: nɛ́kámá kana[ egí >%a>]
+200: ɛ́káma <%a<[ egí >%a>]
+1000: nɛ́kútu kana[ egí >%a>]
+2000: ɛ́kútu <%a<[ egí >%a>]
+10001: =%none=
+11000/1000: ɛ́kútu <%a<
+%a
+1: kana
+2: sóóndrwé
+3: sɔ́ta
+4: sɔ́sʉa
+5: tɔ́zɛrɛna
+6: tɛ́ngwɛkana
+7: tónórwe
+8: =%spellout=

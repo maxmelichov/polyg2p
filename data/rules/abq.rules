@@ -1,9 +1,10 @@
 // Abaza, literary standard (Tapanta), Cyrillic orthography of 1938.
 // Sources: Wikipedia "Abaza language" (inventory and letter values) checked against the inventory of the Russian article (after
-// Lomtatidze, Shagirov); numbers: Omniglot (after the Russian-Abaza dictionary, 1956) and V. Chirikba in E. Chan's survey.
+// Lomtatidze, Shagirov); numbers: Wiktionary (1 to 20, 100, 1000) and V. Chirikba in E. Chan's survey (Numeralbank copy).
+// From 300 on only 1000 and 2000 have words.
 // Spelling: ъ marks uvulars, ь palatals, в after a consonant is the labialisation, ӏ ejectives and pharyngeals. The palochka is
 // accepted as Ӏ ӏ, Latin I i l, Ukrainian і, | and 1. Not shown by the spelling: stress.
-// The linking -и of compound hundreds and thousands (шви закӏы 101) follows the pattern of the twenties and of Abkhaz.
+// The linking -и of compound hundreds (шви закӏы 101) follows the pattern of the twenties and of Abkhaz.
 name = Abaza
 alias = abaza
 script = Cyrl
@@ -13,15 +14,19 @@ decimal = запятая
 minus = минус
 typed = 1:ӏ |:ӏ
 
+[text]
+{HL} >> {HC} / {CYR}_
+{HL} << {HC} / _{CYR}
+
 [classes]
 V = а е о ы и у э я ю ё
-// Latin lookalikes met inside Cyrillic words
-HL = a e o p c x y k m t h á é ó ý
-HC = а е о р с х у к м т н а е о у
+// Latin lookalikes met inside Cyrillic words; a word all in Latin letters stays Latin
+HL = a e o p c x y k m t h á é ó ý A E O P C X Y K M T H B
+HC = а е о р с х у к м т н а е о у А Е О Р С Х У К М Т Н В
+CYR = а б в г д е ж з и й к л м н о п р с т у ф х ц ч ш щ ъ ы ь э ю я ё ӏ і ӕ ә ӡ ҩ ҭ ҵ ҟ қ ӷ ӄ ԥ ҧ ҕ ҳ ҷ ҽ ҿ џ ҫ ҙ А Б В Г Д Е Ж З И Й К Л М Н О П Р С Т У Ф Х Ц Ч Ш Щ Ъ Ы Ь Э Ю Я Ё Ӏ І Ӕ Ә Ӡ Ҩ Ҭ Ҵ Ҟ Қ Ӷ Ӄ Ԥ Ҧ Ҕ Ҳ Ҷ Ҽ Ҿ Џ Ҫ Ҙ
 
 [pre]
 [iіlı|1ǀӀ] > ӏ
-{HL} > {HC}
 ́ > 0
 
 [map]
@@ -155,33 +160,31 @@ HC = а е о р с х у к м т н а е о у
 100: швкӏы
 101/100: шви >>
 200: гӏвышв[и >>]
-300: хышв[и >>]
-400: пщышв[и >>]
-500: хвышв[и >>]
-600: цышв[и >>]
-700: бжьшвы
-701/100: бжьшви >>
-800: агӏшвы
-801/100: агӏшви >>
-900: жвшвы
-901/100: жвшви >>
+300: =%none=
 1000: зкьы
-1001/1000: зкьи >>
-2000: гӏвынзыкь[и >>]
-3000: хынзыкь[и >>]
-4000: пщынзыкь[и >>]
-5000: хвынзыкь[и >>]
-6000: цынзыкь[и >>]
-7000: бжьнызыкь[и >>]
-8000: агӏнызыкь[и >>]
-9000: жвнызыкь[и >>]
-10000/1000: жванызыкь[и >>]
-11000/1000: << нызыкь[и >>]
-1000000: миллион[и >>]
-2000000: << миллион[и >>]
+1001: =%none=
+2000: гӏвынызкьы
+2001: =%none=
 
 [symbols]
 % = процент
 + = плюс
 € = евро
 $ = доллар
+
+[units]
+// words: no source found for this language, borrowed: the Russian words, as is the practice in the country
+km = километр
+км = километр
+m = метр
+м = метр
+cm = сантиметр
+см = сантиметр
+mm = миллиметр
+мм = миллиметр
+kg = килограмм
+кг = килограмм
+g = грамм
+г = грамм
+l = литр
+л = литр

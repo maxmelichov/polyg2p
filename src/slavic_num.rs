@@ -36,7 +36,7 @@ enum Gen {
 /// Form of an ordinal: nominative m / n / f, genitive and dative (m, n), accusative f, instrumental and locative (m, n),
 /// genitive / locative / instrumental f, plural nominative and genitive. Index into the ending tables.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
-enum Form {
+pub(crate) enum Form {
     Nm,
     Nn,
     Nf,
@@ -244,7 +244,8 @@ fn unit(lang: Lang, v: u64, c: Case, g: Gen) -> Option<String> {
                 if c == N && !p { n.to_string() } else { format!("{st}{}", if c == I { "oma" } else { "u" }) }
             }
             11..=19 => {
-                let st = ["jede", "dwa", "trzy", "czter", "pięt", "szes", "siedem", "osiem", "dziewięt"][v as usize - 11];
+                // dwanaście, dwunastu
+                let st = ["jede", if c == N && !p { "dwa" } else { "dwu" }, "trzy", "czter", "pięt", "szes", "siedem", "osiem", "dziewięt"][v as usize - 11];
                 format!("{st}{}", if c == N && !p { "naście" } else if c == I { "nastoma" } else { "nastu" })
             }
             20 => pick(if c == N && p { G } else { c }, ["dwadzieścia", "dwudziestu", "dwudziestu", "dwudziestoma", "dwudziestu"]),
@@ -420,6 +421,15 @@ fn card(lang: Lang, n: u64, c: Case, g: Gen) -> Option<String> {
     Some(out.join(" "))
 }
 
+/// The cardinal in the dative, after "greater than or equal to" (ru больше или равно восемнадцати).
+pub(crate) fn dative(lang: Lang, n: u64) -> Option<String> {
+    match lang {
+        Lang::Ru | Lang::Uk | Lang::Be if n == 0 => Some("нулю".into()),
+        Lang::Ru | Lang::Uk | Lang::Be => card(lang, n, D, Gen::M),
+        _ => None,
+    }
+}
+
 /// Ordinal stem of one component and its ending class: 0 hard, 1 the soft `third`, 2 `second` where it differs.
 fn ord_stem(lang: Lang, v: u64) -> Option<(String, usize)> {
     let t = |a: [&str; 19]| a[v as usize - 1].to_string();
@@ -558,7 +568,7 @@ fn ord_end(lang: Lang, class: usize, o: Form) -> &'static str {
 }
 
 /// The ordinal of n: the last component inflects, in pl cs sk the tens before it too; what stands before is a cardinal.
-fn ordinal(lang: Lang, n: u64, o: Form) -> Option<String> {
+pub(crate) fn ordinal(lang: Lang, n: u64, o: Form) -> Option<String> {
     if n == 0 || n >= 10_000 || (matches!(lang, Lang::Cs | Lang::Sk | Lang::Sl) && n > 100) {
         return None;
     }
@@ -672,6 +682,10 @@ fn ending_case(lang: Lang, w: &str) -> Option<Case> {
     if matches!(lang, Lang::Uk | Lang::Be) && w.ends_with("грам") {
         return None;
     }
+    // sl genitive plurals with a fill vowel: 15 tekem, 3 pisem
+    if lang == Lang::Sl && matches!(w, "tekem" | "pisem" | "potem") {
+        return None;
+    }
     let ends = |e: &[&str]| e.iter().any(|x| w.ends_with(x));
     // the stem itself ends in м: три кілограми (nominative; the instrumental is кілограмами), п'ять реклам (genitive)
     if matches!(lang, Lang::Ru | Lang::Uk | Lang::Be) && ends(&["реклам", "панорам", "драм", "плям", "пижам"]) {
@@ -698,10 +712,71 @@ fn ending_case(lang: Lang, w: &str) -> Option<Case> {
     } else if ends(i) {
         Some(I)
     } else if ends(d) {
-        Some(if lang == Lang::Sl && w.ends_with("ma") { I } else { D })
+        // (sl 2 grama is the nominative of a masculine noun in -m)
+        (lang != Lang::Sl || !w.ends_with("grama")).then_some(if lang == Lang::Sl && w.ends_with("ma") { I } else { D })
     } else {
         None
     }
+}
+
+/// The noun `one` that the program writes after a number ending in 1, in the case of the word before the number: od 1 złotego, від 1 гривні
+/// (`genitive`), за 1 гривню, za 1 korunu. `None` where the nominative stays.
+pub(crate) fn unit_after_word(lang: Lang, gov: &str, n: u64, one: &str, genitive: Option<&str>) -> Option<String> {
+    let single = match lang {
+        Lang::Ru | Lang::Uk | Lang::Be => n % 10 == 1 && n % 100 != 11,
+        Lang::Sl => n % 100 == 1,
+        Lang::Pl | Lang::Cs | Lang::Sk => n == 1,
+        _ => false,
+    };
+    if !single {
+        return None;
+    }
+    if preposition(lang, gov) == Some(G) {
+        return genitive.map(String::from);
+    }
+    if !matches!(gov, "за" | "через" | "праз" | "za" | "przez" | "přes" | "pro" | "cez" | "pre" | "čez" | "skozi") {
+        return None;
+    }
+    // миля в час, but not морская миля
+    let (noun, rest) = one.find(' ').map_or((one, ""), |k| one.split_at(k));
+    let feminine = |w: &str| crate::counted::known(lang, w, true) == Some('f') || w.rsplit_once('-').is_some_and(|x| crate::counted::known(lang, x.1, true) == Some('f'));
+    let second = rest.trim_start().split(' ').next().unwrap_or("");
+    // sl kilovatna ura
+    let second = if lang == Lang::Sl && second.ends_with('a') && feminine(second) && second.starts_with(char::is_lowercase) {
+        return Some(format!("{}o {}o", noun.strip_suffix('a')?, second.strip_suffix('a')?));
+    } else {
+        second
+    };
+    // (stopinja Celzija)
+    if !(second.chars().count() < 3 || second.starts_with(char::is_uppercase)) || !feminine(noun) {
+        return None;
+    }
+    if lang == Lang::Cs && let Some(st) = noun.strip_suffix("ie") {
+        return Some(format!("{st}ii{rest}"));
+    }
+    let (last, end) = match (lang, noun.chars().last()?) {
+        (_, 'а') => ('а', 'у'),
+        (_, 'я') => ('я', 'ю'),
+        (Lang::Pl, 'a') => ('a', 'ę'),
+        (Lang::Sl, 'a') => ('a', 'o'),
+        (_, 'a') => ('a', 'u'),
+        _ => return None,
+    };
+    Some(format!("{}{end}{rest}", noun.strip_suffix(last)?))
+}
+
+/// Does the word `gov` before a number take the genitive?
+pub(crate) fn takes_genitive(lang: Lang, gov: &str) -> bool {
+    preposition(lang, gov) == Some(G)
+}
+
+/// The gender of the nouns of [`COUNTED`] and of the Russian money of `norm.rs`, in every form.
+pub(crate) fn counted_gender(lang: Lang, w: &str) -> Option<char> {
+    if lang == Lang::Ru && matches!(w, "копейка" | "копейки" | "копейку") {
+        return Some('f');
+    }
+    let one = COUNTED.iter().find(|(l, _, f)| *l == lang && f.contains(&w))?.2[0];
+    Some(if one.ends_with(['а', 'я', 'a']) { 'f' } else { 'm' })
 }
 
 /// тысячи, miliony: a noun of its own that the next noun depends on.
@@ -725,7 +800,81 @@ fn adjective(lang: Lang, w: &str) -> bool {
 }
 
 /// Class of a plural noun from `data/num_gender.tsv` (longest ending; `^` whole word).
-fn noun_class(lang: Lang, w: &str) -> char {
+pub(crate) fn noun_class(lang: Lang, w: &str) -> char {
+    if let (Lang::Cs | Lang::Sk | Lang::Uk | Lang::Be | Lang::Pl, Some(g)) = (lang, crate::counted::known(lang, w, false)) {
+        // cs dvě eura, sk dve eurá: the neuter goes with the feminine
+        return if g == 'f' || g == 'n' && matches!(lang, Lang::Cs | Lang::Sk) { 'f' } else { '-' };
+    }
+    known_class(lang, w).unwrap_or('-')
+}
+
+/// `data/one_forms.tsv`: language, context and word or -ending, the form of 1 before it.
+fn one_forms() -> &'static HashMap<(Lang, &'static str, &'static str), &'static str> {
+    static T: OnceLock<HashMap<(Lang, &'static str, &'static str), &'static str>> = OnceLock::new();
+    T.get_or_init(|| {
+        let mut t = HashMap::new();
+        for l in include_str!("../data/one_forms.tsv").lines().filter(|l| !l.starts_with('#')) {
+            let f: Vec<&str> = l.split('\t').collect();
+            if let [lang, context, form, words] = f[..]
+                && let Some(lang) = Lang::parse(lang)
+            {
+                t.extend(words.split(' ').map(|w| ((lang, context, w), form)));
+            }
+        }
+        t
+    })
+}
+
+/// cs sk pl sl: the form of 1 before the noun or adjective `w` after the word `gov` (1 pes, v 1 domě, bez 1 ulice, 1 imię); `None` when
+/// the table does not know it.
+fn one_before(lang: Lang, gov: &str, w: &str) -> Option<&'static str> {
+    let open: &[&str] = match lang {
+        Lang::Cs => &["v", "ve", "na", "o", "po"],
+        Lang::Sk => &["v", "vo", "na", "o", "po"],
+        Lang::Pl => &["w", "we", "na", "o", "po"],
+        Lang::Sl => &["v", "na"],
+        _ => return None,
+    };
+    let context = match preposition(lang, gov) {
+        Some(L) => "L",
+        Some(G) => "G",
+        Some(_) => return None,
+        None if open.contains(&gov) => "L",
+        None => "-",
+    };
+    let t = one_forms();
+    t.get(&(lang, context, w)).copied().or_else(|| {
+        // the shortest ending, as the table lists them
+        w.char_indices().rev().take(5).filter(|&(i, _)| i > 0).find_map(|(i, _)| {
+            let ending = format!("-{}", &w[i..]);
+            t.get(&(lang, context, ending.as_str())).copied()
+        })
+    })
+}
+
+/// Is `w` the accusative singular of a feminine noun (книгу, godzinę, minutu)? `data/one_forms.tsv` has the words of running text;
+/// the nouns that the CLDR counts or the program writes are known by their nominative. hr and bs read the row of sr.
+pub(crate) fn fem_accusative(lang: Lang, w: &str) -> bool {
+    let (end, nominative) = match w.chars().last() {
+        Some('у') => ('у', 'а'),
+        Some('ю') => ('ю', 'я'),
+        Some('ę') => ('ę', 'a'),
+        Some('u') => ('u', 'a'),
+        Some('o') if lang == Lang::Sl => ('o', 'a'),
+        // kilokalorii
+        Some('i') if lang == Lang::Cs && w.ends_with("ii") => ('i', 'e'),
+        _ => return false,
+    };
+    let lang = if matches!(lang, Lang::Hr | Lang::Bs) { Lang::Sr } else { lang };
+    let nominative = format!("{}{nominative}", &w[..w.len() - end.len_utf8()]);
+    let own = |l| crate::counted::known(l, &nominative, true) == Some('f');
+    // the units of time of the CLDR, which has no genders for be
+    let time = lang == Lang::Be && matches!(w, "гадзіну" | "хвіліну" | "секунду");
+    time || one_forms().contains_key(&(lang, "*", w)) || own(lang) || lang == Lang::Sr && own(Lang::Hr)
+}
+
+/// The same, `None` when no row covers the word (mk pt ro have no default).
+pub(crate) fn known_class(lang: Lang, w: &str) -> Option<char> {
     static T: OnceLock<HashMap<(Lang, &'static str), char>> = OnceLock::new();
     let t = T.get_or_init(|| {
         include_str!("../data/num_gender.tsv")
@@ -741,10 +890,9 @@ fn noun_class(lang: Lang, w: &str) -> char {
     let mut s = whole.as_str();
     loop {
         if let Some(&c) = t.get(&(lang, s)) {
-            return c;
+            return Some(c);
         }
-        let Some(c) = s.chars().next() else { return '-' };
-        s = &s[c.len_utf8()..];
+        s = &s[s.chars().next()?.len_utf8()..];
     }
 }
 
@@ -837,6 +985,11 @@ impl Pass<'_> {
                 return "";
             }
             let w = self.prev(i, 1);
+            // między innymi 3 ministrów: the phrase governs nothing after it
+            if w == "innymi" && self.prev(i, 2) == "między" {
+                i -= 2;
+                continue;
+            }
             let listed = conjunction(self.lang, w) || matches!(self.punct(i - 1), ',' | '-' | '–');
             if listed && i >= 2 && self.is_num(i - 2) {
                 i -= 2;
@@ -879,10 +1032,25 @@ impl Pass<'_> {
         let (t, o) = (n % 100, n % 10);
         let few = (2..=4).contains(&o) && !(12..=14).contains(&t);
         let last = if few { o } else { 0 };
-        let mut case = ending_case(lang, n1).or_else(|| if adj { ending_case(lang, noun) } else { None });
+        // (sl 2 kilograma, 2 grama are no instrumentals)
+        let mut case = ending_case(lang, n1).filter(|_| lang != Lang::Sl || crate::counted::known(lang, n1, false).is_none()).or_else(|| if adj { ending_case(lang, noun) } else { None });
         // a singular noun after 1: only the preposition counts
         if n == 1 || (matches!(lang, Lang::Ru | Lang::Uk | Lang::Be) && o == 1 && t != 11) {
             case = None;
+        }
+        // с 21 рублём, с 1 комнатой: the instrumental; с 21 рубля is the genitive
+        let mut fem = false;
+        if lang == Lang::Ru && o == 1 && t != 11 && matches!(gov, "с" | "со") && noun.chars().count() > 3 {
+            let next = self.word(m + 1);
+            fem = noun.ends_with("ой") || noun.ends_with("ей") || noun.ends_with("ью");
+            let alone = next.is_empty() || conjunction(lang, next) || preposition(lang, next).is_some() || matches!(next, "в" | "на" | "за" | "по" | "под");
+            if ["ом", "ём", "ем", "ым", "им"].iter().any(|e| noun.ends_with(e)) || fem && alone {
+                case = Some(I);
+            }
+        }
+        // в 1 километре от
+        if lang == Lang::Ru && gov == "в" && matches!(noun, "километре" | "метре") {
+            case = Some(L);
         }
         // a dative or instrumental ending against a preposition of another case is not a counted noun (`с 5 сим`)
         let mut pre = preposition(lang, gov);
@@ -895,6 +1063,10 @@ impl Pass<'_> {
             case = pre;
         }
         let mut c = case.or(pre).unwrap_or(N);
+        // kwota 1 miliarda, v višini 1 milijarde: after one the form is the genitive singular
+        if c == N && n == 1 && COUNTED.iter().any(|(l, _, f)| *l == lang && f[3] == noun && f[0] != noun) {
+            c = G;
+        }
         // cs: an age or a year without its noun (v 18 jsem chtěl); hours up to twelve take the accusative (v 5)
         if lang == Lang::Cs && c == N && n > 12 && matches!(gov, "v" | "ve" | "po") && (n1.is_empty() || matches!(n1, "jsem" | "jsme" | "se" | "si" | "už" | "a" | "byl" | "byla" | "bude")) {
             c = L;
@@ -905,12 +1077,32 @@ impl Pass<'_> {
         }
         // киловатт-часа: the first half of a compound is no genitive
         let halved = self.punct(m + 1) == '-' && self.t.get(m).is_some_and(|t| t.e == self.t[m + 1].a);
-        if c == N && last > 0 && k == i + 1 && !halved && (n < 5 || !matches!(lang, Lang::Cs | Lang::Sk)) && (genitive_plural(lang, noun) || (lang == Lang::Pl && noun_class(lang, noun) == 'q' && !noun.is_empty())) {
+        // (sl 22 evrov: the numeral itself asks for the genitive)
+        if c == N && last > 0 && (lang != Lang::Sl || (2..=4).contains(&t)) && k == i + 1 && !halved && (n < 5 || !matches!(lang, Lang::Cs | Lang::Sk)) && (genitive_plural(lang, noun) || (lang == Lang::Pl && noun_class(lang, noun) == 'q' && !noun.is_empty())) {
             c = G;
         }
+        // 2 кіловат-години
+        let noun = if halved && !self.word(m + 2).is_empty() { self.word(m + 2) } else { noun };
         let mut g = Gen::M;
         if o == 1 && t != 11 && (n == 1 || matches!(lang, Lang::Ru | Lang::Uk | Lang::Be)) {
-            g = self.singular_gender(noun);
+            // (a noun the program writes: złotego, гривні, koruny)
+            // від 1 гривні у нас: the noun looks like an adjective, so the words before `m` are asked first
+            let known = if c == N { None } else { (k..m).map(|x| self.word(x)).chain([noun]).find_map(|w| crate::counted::known(lang, w, true).or_else(|| crate::counted::known(lang, w, false))) };
+            g = match c {
+                I if fem => Gen::F,
+                _ if known.is_some() => if known == Some('f') { Gen::F } else { Gen::M },
+                // (iz 1 ali 2, из 1 или 2: no noun)
+                G if conjunction(lang, noun) => Gen::M,
+                // с 21 рубля, к 21 рублю; с 1 книги, к 1 книге
+                G if matches!(lang, Lang::Ru | Lang::Uk | Lang::Be) => if noun.ends_with(['ы', 'и', 'і', 'ї']) { Gen::F } else { Gen::M },
+                // bez 1 książki, bez 1 knihy; pred 1 uro
+                // (od 1 psa: the genitive in -a is no feminine)
+                G if matches!(lang, Lang::Pl | Lang::Cs) => if noun.ends_with(if lang == Lang::Pl { &['y', 'i'][..] } else { &['y'][..] }) { Gen::F } else { Gen::M },
+                G if matches!(lang, Lang::Sk | Lang::Sl) => if noun.ends_with(['y', 'e', 'i']) { Gen::F } else { Gen::M },
+                I if lang == Lang::Sl && noun.ends_with('o') && preposition(lang, noun).is_none() => Gen::F,
+                D if lang == Lang::Ru => if noun.ends_with(['е', 'и']) { Gen::F } else { Gen::M },
+                _ => self.singular_gender(noun),
+            };
         } else if noun.chars().count() >= 3 && !conjunction(lang, noun) {
             let last_ch = noun.chars().last().unwrap_or(' ');
             g = match lang {
@@ -961,18 +1153,52 @@ impl Pass<'_> {
         (c, g)
     }
 
+    /// Is the noun after the number at `i` a feminine accusative, with up to two adjectives before it (1 минуту, 1 новую книгу)?
+    fn before_accusative(&self, i: usize) -> bool {
+        let k = self.after(i);
+        let adjective: &[&str] = match self.lang {
+            Lang::Ru | Lang::Be => &["ую", "юю"],
+            Lang::Uk => &["у", "ю"],
+            Lang::Pl => &["ą"],
+            Lang::Cs => &["ou"],
+            Lang::Sk => &["ú", "u"],
+            Lang::Sl => &["o"],
+            _ => &[],
+        };
+        // за 1 кіловат-годину
+        if self.punct(k + 1) == '-' && self.t.get(k).is_some_and(|t| t.e == self.t[k + 1].a) && fem_accusative(self.lang, self.word(k + 2)) {
+            return true;
+        }
+        for m in k..k + 3 {
+            if fem_accusative(self.lang, self.word(m)) {
+                return true;
+            }
+            if !adjective.iter().any(|e| self.word(m).ends_with(e)) {
+                return false;
+            }
+        }
+        false
+    }
+
     fn singular_gender(&self, noun: &str) -> Gen {
         let c = noun.chars().last().unwrap_or(' ');
         let f = match self.lang {
             Lang::Ru | Lang::Be => matches!(c, 'а' | 'я'),
             Lang::Uk => matches!(c, 'а' | 'я') && !noun.ends_with("ння") && !noun.ends_with("ття"),
-            _ => c == 'a',
+            _ => c == 'a' || noun == "kilokalorie",
         };
         let t = match self.lang {
             Lang::Ru | Lang::Be => matches!(c, 'о' | 'е' | 'ё'),
             Lang::Uk => matches!(c, 'о' | 'е') || noun.ends_with("ння") || noun.ends_with("ття"),
             _ => matches!(c, 'o' | 'e'),
         };
+        // (sl en evro, cs jeden kilojoule; not a feminine accusative)
+        match crate::counted::known(self.lang, noun, true) {
+            Some('m') => return Gen::M,
+            Some('f') if !matches!(c, 'у' | 'ю' | 'ę' | 'ą' | 'u' | 'o') => return Gen::F,
+            Some('n') => return Gen::T,
+            _ => {}
+        }
         if noun.chars().count() < 3 { Gen::M } else if f { Gen::F } else if t { Gen::T } else { Gen::M }
     }
 
@@ -1002,9 +1228,7 @@ impl Pass<'_> {
             (Lang::Uk, "сьогодні" | "завтра" | "вчора" | "це" | "було" | "по" | "на") => nom,
             (Lang::Be, "сёння" | "заўтра" | "учора" | "ўчора" | "гэта" | "па" | "на") => nom,
             (Lang::Pl, "jest" | "dziś" | "dzisiaj" | "jutro") => nom,
-            (Lang::Cs, "je" | "dnes" | "zítra" | "byl" | "bude") => nom,
-            (Lang::Sk, "je" | "dnes" | "zajtra" | "bol" | "bude") => nom,
-            (Lang::Sl, "je" | "danes" | "jutri" | "bil") => nom,
+            // (Czech, Slovak and Slovene name the date in the genitive too: dnes je prvního května)
             (Lang::Cs, "se") => G,
             (_, w) => match preposition(self.lang, w) {
                 Some(Case::D) => D,
@@ -1026,7 +1250,13 @@ impl Pass<'_> {
                 "году" | "веку" => (w == "году", if loc(&["к", "ко", "по"]) { D } else { L }),
                 "веке" => (false, L),
                 "годом" | "веком" => (w == "годом", I),
-                "веков" | "веках" => (false, Pg),
+                // each century is one: в девятнадцатом и двадцатом веках
+                "веков" => (false, G),
+                "веках" => (false, L),
+                "векам" => (false, D),
+                "веками" => (false, I),
+                // с 1941 по 1945 годы
+                "годы" if p == "по" => (true, Nm),
                 _ => return None,
             },
             Lang::Uk => match w {
@@ -1160,6 +1390,11 @@ impl Pass<'_> {
         if matches!(after, Some('-' | '‑')) && self.c.get(tok.e + 1).is_some_and(|x| x.is_alphabetic()) {
             return self.suffixed(i, n);
         }
+        // cs 11letá, 20stupňový: an adjective is written without a hyphen; 5minut is two words
+        if matches!(lang, Lang::Cs | Lang::Sk) && after.is_some_and(|x| x.is_lowercase()) {
+            let w = self.t.get(i + 1).filter(|t| t.k == K::Word && number_adjective(&t.s, lang))?;
+            return Some((format!("{}{}", compound(lang, n)?, w.raw), w.e));
+        }
         // -5, or the second half of 1939-1945: the first number answers for both
         if matches!(before, Some('-' | '–' | '—')) {
             return None;
@@ -1191,6 +1426,9 @@ impl Pass<'_> {
                 let h = ordinal(lang, n, form)?;
                 return Some((if m.raw == "00" { h } else { format!("{h} {}", m.raw) }, m.e));
             }
+        }
+        if lang == Lang::Ru && after == Some(',') && digit(tok.e + 1) {
+            return self.decimal(i, n);
         }
         if after.is_some_and(|x| x.is_alphanumeric() || matches!(x, '/' | ':' | '°' | '²' | '³' | '_')) || (matches!(after, Some('.' | ',')) && digit(tok.e + 1)) {
             return None;
@@ -1307,11 +1545,37 @@ impl Pass<'_> {
         }
         let dash = |k: usize| matches!(self.punct(k), '-' | '–' | '—');
         let bare_thousand = matches!(lang, Lang::Uk | Lang::Be) && (1001..2000).contains(&n) && !dash(i + 1) && !(i > 0 && dash(i - 1));
+        // через 1 минуту, за 21 минуту; pl cs sk have the singular only after 1 itself
+        let one = match lang {
+            Lang::Ru | Lang::Uk | Lang::Be => n % 10 == 1 && n % 100 != 11,
+            Lang::Sl => n % 100 == 1,
+            _ => n == 1,
+        };
+        // rozporządzenie numer 1 Rady, Глава 1 книга
+        if one && c == N && crate::num_gender::label(self.prev(i, 1), self.prev(i, 2)) {
+            return None;
+        }
+        if one && self.after(i) == i + 1 && let Some(f) = one_before(lang, self.governor(i), self.word(i + 1)) {
+            // sl 101: sto en
+            let w = card(lang, n, N, Gen::F)?;
+            return Some((format!("{}{f}", w.strip_suffix(if lang == Lang::Sl { "ena" } else { "jedna" })?), tok.e));
+        }
+        if one && c == N && self.before_accusative(i) {
+            let w = card(lang, n, N, Gen::F)?;
+            let (a, b) = match lang {
+                Lang::Pl => ("jedna", "jedną"),
+                Lang::Cs | Lang::Sk => ("jedna", "jednu"),
+                Lang::Sl => ("ena", "eno"),
+                Lang::Be => ("адна", "адну"),
+                _ => ("одна", "одну"),
+            };
+            return Some((format!("{}{b}", w.strip_suffix(a)?), tok.e));
+        }
         if (c, g) == (N, Gen::M) && !bare_thousand {
             return None;
         }
-        // 1 книгу: the accusative
-        if n % 10 == 1 && n % 100 != 11 && c == N && matches!(lang, Lang::Ru | Lang::Uk | Lang::Be) && self.word(self.after(i)).ends_with(['у', 'ю']) {
+        // 1 another word in -у: what it is is not known
+        if one && c == N && matches!(lang, Lang::Ru | Lang::Uk | Lang::Be) && self.word(self.after(i)).ends_with(['у', 'ю']) {
             return None;
         }
         Some((card(lang, n, c, g)?, tok.e))
@@ -1410,11 +1674,72 @@ impl Pass<'_> {
                 return Some((ordinal(lang, n, o)?, w.e));
             }
         }
+        // sk 70-tych, 1970-tych rokov: the ordinal of the tens
+        if lang == Lang::Sk && n % 10 == 0 {
+            use Form::*;
+            let o = match s {
+                "tych" => Some(Pg),
+                "te" => Some(Pn),
+                "ty" => Some(Nm),
+                "tom" => Some(L),
+                "teho" => Some(G),
+                "ta" => Some(Nf),
+                _ => None,
+            };
+            // 20-ročný and 100-tych (no ordinal) go on to the compounds
+            if let Some(o) = o.and_then(|o| ordinal(lang, if n > 100 { n % 100 } else { n }, o)) {
+                let head = if n > 100 { format!("{} ", n - n % 100) } else { String::new() };
+                return Some((format!("{head}{o}"), w.e));
+            }
+        }
         // the second part of a compound: at least three letters, lower case, not a second number word
         if w.raw.chars().count() < 3 || !w.raw.starts_with(char::is_lowercase) || n > 999 {
             return None;
         }
         Some((format!("{}{}", compound(lang, n)?, w.raw), w.e))
+    }
+
+    /// Russian `до 1,5`, `за 1,5 км`: a decimal fraction after a preposition. Every part of it inflects (ru.wikipedia, "Имя числительное в
+    /// русском языке"), its unit is in the genitive singular. In the nominative it stays in digits for `ru.rs`.
+    fn decimal(&self, i: usize, n: u64) -> Option<(String, usize)> {
+        let part = self.t.get(i + 2)?;
+        let K::Num(f) = part.k else { return None };
+        let digit = |k: usize| self.c.get(k).is_some_and(|x| x.is_ascii_digit());
+        let end = self.c.get(part.e).copied();
+        if part.raw.len() > 3 || end.is_some_and(char::is_alphanumeric) || matches!(end, Some(',' | '.' | '-' | '–' | '—' | ':' | '/')) && digit(part.e + 1) {
+            return None;
+        }
+        // (one form for 3: 2 is `две` before some units)
+        let (unit, e) = match end {
+            Some('%') => ("процента".to_string(), part.e + 1),
+            Some(' ' | '\u{a0}') if self.c.get(part.e + 1) == Some(&'%') => ("процента".to_string(), part.e + 2),
+            _ => crate::norm::unit_after(self.c, part.e, self.lang, "3", self.t[i].a).unwrap_or((String::new(), part.e)),
+        };
+        let gov = self.governor(i);
+        let next = self.t.iter().skip(i).find(|x| x.a >= e).map_or("", |x| x.s.as_str());
+        let case = if gov == "в" && away(next) { Some(L) } else { preposition(self.lang, gov) };
+        let one = |n: u64| n % 10 == 1 && n % 100 != 11;
+        let cardinal = |n: u64, c: Case| match n {
+            0 => Some(["ноль", "ноля", "нолю", "нолём", "ноле"][c as usize].to_string()),
+            _ => card(self.lang, n, c, Gen::F),
+        };
+        let place = ["десят", "сот", "тысячн"][part.raw.len() - 1];
+        let (whole, whole_end, fraction, end) = match case {
+            Some(c) if c != N => {
+                let plural = ["", "ых", "ым", "ыми", "ых"][c as usize];
+                // ноль целых: the genitive in every case
+                let ends = |n: u64| if one(n) { "ой" } else if n == 0 { "ых" } else { plural };
+                (cardinal(n, c)?, ends(n), cardinal(f, c)?, ends(f))
+            }
+            // the accusative differs in one only: за одну целую
+            None if matches!(gov, "в" | "во" | "на" | "за" | "через" | "про" | "под") && (one(n) || one(f)) => {
+                let accusative = |n: u64| cardinal(n, N).map(|w| w.strip_suffix("одна").map_or(w.clone(), |s| format!("{s}одну")));
+                (accusative(n)?, if one(n) { "ую" } else { "ых" }, accusative(f)?, if one(f) { "ую" } else { "ых" })
+            }
+            _ => return None,
+        };
+        let gap = if unit.is_empty() { "" } else { " " };
+        Some((format!("{whole} цел{whole_end} {fraction} {place}{end}{gap}{unit}"), e))
     }
 
     /// `XX века`, `21. století` in Roman numerals: the century.
@@ -1440,6 +1765,10 @@ impl Pass<'_> {
         if self.latvian() {
             return if w.starts_with("gadsimt") { Some((ord_lv(n, lv_ending(w)?)?, end)) } else { None };
         }
+        // с XV по XVII век, с XV до XVII вв.
+        if self.lang == Lang::Ru && n <= 30 && matches!(w, "по" | "до") && matches!(self.prev(i, 1), "с" | "со" | "от") && self.t.get(k + 1).is_some_and(|x| value(&x.raw).is_some()) && self.word(k + 2).starts_with("век") {
+            return Some((ordinal(self.lang, n, Form::G)?, end));
+        }
         let (year, o) = self.year_or_century(i, w)?;
         if year || n > 30 {
             return None;
@@ -1464,6 +1793,12 @@ impl Pass<'_> {
         }
         let k = self.after(i);
         let w = self.word(k);
+        // viena stunda, vienu stundu (a masculine genitive ends alike: only listed nouns)
+        if n % 10 == 1 && n % 100 != 11 && n < 1000 && known_class(self.lang, w) == Some('f') {
+            let one = if w.ends_with(['a', 'e']) { "viena" } else { "vienu" };
+            let head = if n > 1 { crate::lv::cardinal((n - 1) as u128).join(" ") + " " } else { String::new() };
+            return Some((head + one, t.e));
+        }
         let mut form = lv_plural(w);
         if form.is_none() && !w.is_empty() {
             // an adjective or `of the` between: the next word decides
@@ -1523,6 +1858,19 @@ fn percent(lang: Lang, n: u64, c: Case) -> Option<&'static str> {
         },
         _ => count(lang, n, f[0], f[1], f[2]),
     })
+}
+
+/// cs, sk: an adjective that makes one word with the number before it (letý, minutový, percentného), not the noun
+/// (let, minut, percent).
+fn number_adjective(w: &str, lang: Lang) -> bool {
+    const STEMS: [&str; 29] = [
+        "let", "ročn", "denn", "dňov", "týdenn", "týždenn", "týždňov", "měsíčn", "mesačn", "hodinov", "minutov", "minútov", "sekundov", "procentn", "percentn", "stupňov", "patrov", "poschodov",
+        "členn", "místn", "miestn", "bodov", "násobn", "metrov", "kilometrov", "kilogramov", "litrov", "strann", "stranov",
+    ];
+    const LONG: [&str; 19] = ["ý", "á", "é", "ú", "í", "ou", "ého", "ému", "ým", "ém", "ých", "ými", "ej", "om", "ího", "ímu", "ím", "ích", "ími"];
+    // sk: short after a long syllable (trojmiestne); cs lety, letu are nouns
+    const SHORT: [&str; 8] = ["y", "a", "e", "u", "eho", "emu", "ych", "ymi"];
+    STEMS.iter().any(|s| w.strip_prefix(s).is_some_and(|e| LONG.contains(&e) || lang == Lang::Sk && SHORT.contains(&e)))
 }
 
 /// First part of a compound adjective or noun: пяти(летний), dwudziesto(letni), pěti(letý).
@@ -1586,6 +1934,10 @@ const LV: [&str; 9] = ["vien", "div", "trīs", "četr", "piec", "seš", "septiņ
 
 /// The ending a numeral 1-9 takes from the plural noun after it (masculine -i -u -iem -us -os, feminine -as -ām -ās).
 fn lv_plural(w: &str) -> Option<&'static str> {
+    // 5 ± 2
+    if matches!(w, "plus" | "mīnus" | "reizes") {
+        return None;
+    }
     if w.chars().count() < 3 {
         return None;
     }
@@ -1664,7 +2016,7 @@ fn lv_ending(w: &str) -> Option<&'static str> {
     })
 }
 
-fn ord_lv(n: u64, end: &str) -> Option<String> {
+pub(crate) fn ord_lv(n: u64, end: &str) -> Option<String> {
     if n == 0 || n >= 3000 {
         return None;
     }
@@ -1753,9 +2105,26 @@ fn abbreviations(text: &str, lang: Lang) -> Option<String> {
             if joined || (matches!(after, Some('.' | ',')) && c.get(t.e + 1).is_some_and(|x| x.is_ascii_digit())) {
                 continue;
             }
-            let many = lang != Lang::Lv && n != 1 && preposition(lang, p.governor(i)) == Some(G);
+            let single = match lang {
+                Lang::Ru | Lang::Uk | Lang::Be => n % 10 == 1 && n % 100 != 11,
+                _ => n == 1,
+            };
+            let many = lang != Lang::Lv && !single && preposition(lang, p.governor(i)) == Some(G);
             let num = if many { "5".to_string() } else { n.to_string() };
-            if let Some((w, e)) = crate::norm::unit_after(&c, t.e, lang, &num, t.a) {
+            if let Some((mut w, e)) = crate::norm::unit_after(&c, t.e, lang, &num, t.a) {
+                let genitive = crate::norm::unit_after(&c, t.e, lang, "1,5", t.a).map(|x| x.0);
+                if let Some(s) = unit_after_word(lang, p.governor(i), n, &w, genitive.as_deref()) {
+                    w = s;
+                }
+                // к 5 км, при 5 °C, в 5 км от города: в пяти километрах
+                if lang == Lang::Ru {
+                    let gov = p.governor(i);
+                    let next = p.t.iter().skip(i).find(|x| x.a >= e).filter(|x| x.k == K::Word && c[e..x.a].iter().all(|c| c.is_whitespace())).map_or("", |x| x.s.as_str());
+                    let case = if gov == "в" && away(next) { Some(L) } else { preposition(lang, gov) };
+                    if let Some(s) = case.and_then(|k| unit_case(&crate::norm::unit_after(&c, t.e, lang, "5", t.a)?.0, count(lang, n, "1", "", "") == "1", k)) {
+                        w = s;
+                    }
+                }
                 out.extend(&c[at..t.e]);
                 out.push(' ');
                 out.push_str(&w);
@@ -1784,6 +2153,7 @@ fn abbreviations(text: &str, lang: Lang) -> Option<String> {
         let gen_prep = preposition(lang, gov) == Some(G);
         // last token of the abbreviation (its closing dot)
         let mut last = if dot { i + 1 } else { i };
+        let mut case = String::new();
         let counted = num.and_then(|n| {
             let key = |k: &&str| k.strip_suffix('.').map_or(**k == *t.s, |k| dot && k == t.s);
             let forms = COUNTED.iter().find(|(l, keys, _)| *l == lang && keys.iter().any(key)).map(|x| &x.2)?;
@@ -1802,6 +2172,9 @@ fn abbreviations(text: &str, lang: Lang) -> Option<String> {
                 forms[3]
             } else if gen_prep && !one && lang != Lang::Lv {
                 forms[2]
+            } else if let Some(w) = unit_after_word(lang, gov, n, forms[0], Some(forms[3])) {
+                case = w;
+                &case
             } else if lang == Lang::Sl && n % 100 == 2 {
                 match forms[0] {
                     "milijon" => "milijona",
@@ -1820,7 +2193,37 @@ fn abbreviations(text: &str, lang: Lang) -> Option<String> {
         let counted = counted.or_else(|| match (lang, t.s.as_str()) {
             // norm.rs writes г. в. гг. out in one form
             (Lang::Ru, "года") if year && here => Some("году"),
+            (Lang::Ru, "года") if year => match gov {
+                "к" | "ко" | "о" | "об" | "при" => Some("году"),
+                "по" | "на" | "за" | "через" | "про" => Some("год"),
+                "перед" | "между" | "над" => Some("годом"),
+                _ => None,
+            },
             (Lang::Ru, "века") if century && here => Some("веке"),
+            (Lang::Ru, "века") if century => match gov {
+                "к" | "ко" => Some("веку"),
+                "по" | "на" | "за" | "через" | "про" => Some("век"),
+                "перед" | "между" | "над" => Some("веком"),
+                _ => None,
+            },
+            // в XIX–XX вв., к XIX–XX вв., между XV и XVII вв., с XV по XVII вв.
+            (Lang::Ru, "веков") if century => {
+                let mut k = i - 1;
+                while k >= 2 && (conjunction(lang, p.word(k - 1)) || matches!(p.punct(k - 1), ',' | '-' | '–' | '—')) && (p.is_num(k - 2) || value(&p.t[k - 2].raw).is_some()) {
+                    k -= 2;
+                }
+                match p.prev(k, 1) {
+                    "в" | "во" | "о" | "об" | "при" => Some("веках"),
+                    "к" | "ко" => Some("векам"),
+                    "между" | "перед" | "над" => Some("веками"),
+                    "по" => Some("век"),
+                    // с XV до XVII вв.
+                    "до" | "от" | "с" if k == i - 1 => Some("века"),
+                    _ => None,
+                }
+            }
+            // с 1941 по 1945 гг.
+            (Lang::Ru, "годах") if year && gov == "по" => Some("годы"),
             (Lang::Ru, "годах") if num.is_some() && !here && !matches!(gov, "о" | "об" | "при" | "на" | "по") => Some(if gen_prep { "годов" } else { "годы" }),
             // o godz. 8
             (Lang::Pl, "godzina") if p.is_num(i + 1) && matches!(p.prev(i, 1), "o" | "po") => Some("godzinie"),
@@ -1851,8 +2254,9 @@ fn abbreviations(text: &str, lang: Lang) -> Option<String> {
             (Lang::Be, "напр") => "напрыклад",
             (Lang::Be, "інш") => "іншыя",
             // і г. д., і т. п.
-            (Lang::Be, a @ ("г" | "т")) if p.prev(i, 1) == "і" && p.word(i + 2) == (if a == "г" { "д" } else { "п" }) && p.punct(i + 3) == '.' => {
-                last = i + 3;
+            (Lang::Be, a @ ("г" | "т")) if p.prev(i, 1) == "і" && dot && p.word(i + 2) == (if a == "г" { "д" } else { "п" }) => {
+                // the closing dot is often left out before a bracket: і г.д)
+                last = if p.punct(i + 3) == '.' { i + 3 } else { i + 2 };
                 if a == "г" { "гэтак далей" } else { "таму падобнае" }
             }
             (Lang::Cs | Lang::Sk, "r") if p.t.get(i + 2).is_some_and(|x| matches!(x.k, K::Num(1000..2200))) => {
@@ -1876,9 +2280,86 @@ fn abbreviations(text: &str, lang: Lang) -> Option<String> {
     })
 }
 
+/// A Russian unit, given as after 5 (километров в час, градусов Цельсия), in the dative, instrumental or prepositional.
+fn unit_case(many: &str, one: bool, c: Case) -> Option<String> {
+    let (noun, rest) = many.find(' ').map_or((many, ""), |k| many.split_at(k));
+    let k = [D, I, L].iter().position(|x| *x == c)?;
+    let (stem, ends) = match noun.strip_suffix("ов") {
+        Some(s) => (s, ["у", "ом", "е"]),
+        None if matches!(noun, "минут" | "секунд" | "тонн") => (noun, ["е", "ой", "е"]),
+        None => return None,
+    };
+    Some(format!("{stem}{}{rest}", if one { ends[k] } else { ["ам", "ами", "ах"][k] }))
+}
+
+/// `в 5 км от города`: a distance, so в takes the prepositional.
+fn away(next: &str) -> bool {
+    matches!(next, "от" | "к" | "до") || ["южн", "северн", "западн", "восточн", "северо", "юго", "выше", "ниже"].iter().any(|s| next.starts_with(s))
+}
+
+/// The Russian cardinal in case `k` (nominative, genitive, dative, instrumental, prepositional).
+pub(crate) fn russian(n: u64, k: usize, feminine: bool) -> Option<String> {
+    card(Lang::Ru, n, [N, G, D, I, L][k], if feminine { Gen::F } else { Gen::M })
+}
+
+/// The case, as `russian` counts them, that a word before a number asks for; 0 also for the accusative.
+pub(crate) fn russian_government(w: &str) -> usize {
+    preposition(Lang::Ru, w).map_or(0, |c| c as usize)
+}
+
+/// Is there something for `pass` to read? A digit, a Roman numeral in a sentence that speaks of centuries, pl `zł`, or one of the
+/// Belarusian abbreviations `тыс.` `вул.` `напр.` `інш.` `г.` `т.`
+fn concerns(text: &str, lang: Lang) -> bool {
+    if text.bytes().any(|b| b.is_ascii_digit()) {
+        return true;
+    }
+    let roman = |c: char| matches!(c, 'I' | 'V' | 'X' | 'І' | 'Х');
+    // (the words of `year_or_century` and `abbreviations`)
+    let century = || {
+        let t: String = text.chars().filter(|&c| c != '\u{301}').flat_map(char::to_lowercase).collect();
+        let stems: &[&str] = match lang {
+            Lang::Ru => &["век"],
+            Lang::Uk => &["століт", "сторіч", "ст."],
+            Lang::Be => &["век", "вякоў", "стагоддз", "ст."],
+            Lang::Pl => &["wiek"],
+            Lang::Lv => &["gadsimt"],
+            _ => &["stol", "stor"],
+        };
+        stems.iter().any(|s| t.contains(s))
+    };
+    // in a word of numeral letters only; the letter before
+    let (mut numeral, mut before) = (false, ' ');
+    for (i, c) in text.char_indices() {
+        if c == '\u{301}' {
+            continue;
+        }
+        if lang == Lang::Be && c == '.' {
+            let word = text[..i].chars().rev().take_while(|&c| crate::chars::letter(c) || c == '\u{301}');
+            // backwards
+            let w: String = word.take(8).filter(|&c| c != '\u{301}').flat_map(char::to_lowercase).collect();
+            if matches!(w.as_str(), "сыт" | "лув" | "рпан" | "шні" | "г" | "т") {
+                return true;
+            }
+        }
+        if roman(c) {
+            numeral = numeral || !crate::chars::letter(before);
+        } else if numeral {
+            if !crate::chars::letter(c) {
+                return century();
+            }
+            numeral = false;
+        }
+        if lang == Lang::Pl && matches!(c, 'ł' | 'Ł') && matches!(before, 'z' | 'Z') {
+            return true;
+        }
+        before = c;
+    }
+    numeral && century()
+}
+
 /// The numbers of `text` that the sentence inflects, written out; `None` when there are none.
 pub fn pass(text: &str, lang: Lang) -> Option<String> {
-    if !matches!(lang, Lang::Ru | Lang::Uk | Lang::Be | Lang::Pl | Lang::Cs | Lang::Sk | Lang::Sl | Lang::Lv) || !text.contains(|c: char| c.is_ascii_digit() || matches!(c, 'I' | 'V' | 'X' | 'І' | 'Х' | '.')) {
+    if !matches!(lang, Lang::Ru | Lang::Uk | Lang::Be | Lang::Pl | Lang::Cs | Lang::Sk | Lang::Sl | Lang::Lv) || !concerns(text, lang) {
         return None;
     }
     let expanded = abbreviations(text, lang);
@@ -1943,6 +2424,9 @@ mod tests {
             ("2 плюс 2", "2 плюс 2"),
             ("в 2020 года.", "в две тысячи двадцатом году."),
             ("в 1941-1945 годах", "в тысяча девятьсот сорок первом тысяча девятьсот сорок пятом годах"),
+            ("с 1941 по 1945 годы", "с тысяча девятьсот сорок первого по тысяча девятьсот сорок пятый годы"),
+            ("с XV по XVII век", "с пятнадцатого по семнадцатый век"),
+            ("к XVI–XVII векам", "к шестнадцатому–семнадцатому векам"),
         ]);
     }
 
@@ -1985,6 +2469,7 @@ mod tests {
             ("2 kobiety", "dwie kobiety"),
             ("2 domy", "2 domy"),
             ("10 policjantów", "dziesięciu policjantów"),
+            ("między innymi 5 osób", "między innymi 5 osób"),
             ("5 maja", "piątego maja"),
             ("w 2020 roku", "w dwa tysiące dwudziestym roku"),
             ("w XXI wieku", "w dwudziestym pierwszym wieku"),

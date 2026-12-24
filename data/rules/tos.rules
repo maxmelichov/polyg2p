@@ -1,0 +1,111 @@
+// Highland Totonac (Sierra of Puebla, Mexico) in its two spellings, told apart word by word.
+// Norm of 2017, one alphabet for the seven varieties: k = [k], kg = [q], w, ts, j. Older spelling (the New Testament and the dictionary of the SIL): c qu = [k], k = [q],
+// hu = [w], tz. Both: lh = [ɬ], x = [ʃ], ch, tl, ' = [ʔ]. A word with c (not ch), qu, hu, tz or a line below is read in the older spelling; an older word with k and
+// none of these is misread.
+// The line below a vowel is length: the words that have it are those with a long vowel in the descriptions of the Zapotitlán variety (anko̱y, Aschmann a̰nqṵːy they go; ko̱lu, quːlúʔ old man;
+// mu̱xtu, mṵːʃtu drown), while short creaky vowels have none (skata, sqa̰ta̰ baby; quihui, kḭwḭ wood). Creaky voice is in neither spelling. The norm leaves length out.
+// j is [h] here ([x] in the norm's table, after the Papantla variety). m n p k as written: b and g of quick speech are not shown.
+// Stress: the accent is written on the last and the antepenultimate syllable; a word without one has it on the last but one.
+// Sources: "Norma de escritura de la lengua tutunakú (totonaco)" (INALI 2017; in Spanish: letters with phonemes, vowels, accents); fr.wikipedia "Totonaque de la
+// sierra" (sounds of Zapotitlán after Aschmann 1946); J. Tino Antonio, "Las vocales laringizadas y su manifestación
+// fonética en el totonaco de Olintla" (Lingüística Mexicana, Nueva Época II-1, 2020: words of Zapotitlán after Aschmann 1962, in IPA); es.wikipedia "Idioma totonaco" (tz ch y lh x of the older spelling). That k is [q] in the older one is
+// read from the norm's kg in the same words (kahuasa, kgawasa).
+// Numbers: as the New Testament in this language writes them in words (as Matthew 14:17, 15:36, Luke 2:37, John 21:11, Acts 27:37, Revelation 11:3, 13:18;
+// https://ebible.org/details.php?id=tosNT), put together by the same pattern. In the form with ak-, used for things not named; people and animals have other
+// first syllables (kalha-, tan-). Not all numbers below 100 are there: the others are formed like 12, 15, 18, 24, 30, 36, 46, 75 and 99. Ciento and mi̱lh are
+// Spanish. Zero is Spanish.
+name = Highland Totonac
+alias = sierra-totonac tos-mx
+script = Latn
+thousands = ,
+numbers = es-419
+status = unmeasured
+include = top
+
+[classes]
+O = ca co cu ci ce cá có cú cí cé qu hu tz a̱ e̱ i̱ o̱ u̱ á̱ é̱ í̱ ó̱ ú̱ cc cn cs ct cl cx cm
+
+[pre]
+̲ > ̱
+kg > ḳ
+k > ḳ / {O}{*}*_ | _{*}*{O}
+c- > c
+a̱ > aa
+e̱ > ee
+i̱ > ii
+o̱ > oo
+u̱ > uu
+á̱ > áa
+é̱ > ée
+í̱ > íi
+ó̱ > óo
+ú̱ > úu
+
+[map]
+ḳ > q
+j > h
+qu > k / _[eiéí]
+hu > w / _[aeioáéíó]
+u > w / _[aeoáéó]
+c > k
+
+[words]
+// Spanish "and" and "hundred"
+y i
+ciento sjˈento
+
+[num]
+%card
+1: aktum
+2: aktuy
+3: aktutu
+4: akta̱ti
+5: akquitzis
+6: akcha̱xan
+7: aktujun
+8: aktzayan
+9: aknaja̱tza
+10: akca̱hu
+11: akca̱huitu
+12: akcu̱>%u>
+20: akpuxam
+21/20: puxama>%u>
+40/20: ti̱puxam[a>%u>]
+60/20: tutumpuxam[a>%u>]
+80/20: ta̱ti̱puxam[a>%u>]
+100: aktum ciento[ >%r>]
+200: << ciento[ >%r>]
+1000: aktum mi̱lh[ >>]
+2000: << mi̱lh[ >>]
+1000000: =%none=
+%u
+1: tum
+2: tuy
+3: tutu
+4: ta̱ti
+5: quitzis
+6: cha̱xán
+7: tujun
+8: tzayan
+9: naja̱tza
+10: ca̱hu
+11: ca̱huitu
+12: cu̱>%u>
+%r
+1: a̱aktum
+2: a̱aktuy
+3: a̱aktutu
+4: a̱akta̱ti
+5: a̱akquitzis
+6: a̱akcha̱xan
+7: a̱aktujun
+8: a̱aktzayan
+9: a̱aknaja̱tza
+10: a̱akca̱hu
+11: a̱akca̱huitu
+12: a̱akcu̱>%u>
+20: a̱puxam
+21/20: a̱puxama>%u>
+40/20: a̱ti̱puxam[a>%u>]
+60/20: a̱tutumpuxam[a>%u>]
+80/20: a̱ta̱ti̱puxam[a>%u>]

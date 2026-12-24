@@ -2,7 +2,7 @@
 
 Rule file `data/rules/yux.rules`. Kolyma (Forest) Yukaghir, Cyrillic: ҕ [ʁ], ҥ [ŋ], х [q], б [w] between vowels, doubled vowels
 long, short и [ɪ]. A short open э or о after the first syllable is reduced to [ə], except in words of two short open syllables.
-Stress on the last heavy syllable, else on the second one; this rule comes from the reduction pattern, no source marks the stress.
+Stress on the last heavy syllable, else on the last one, also when that is a reduced ə (/ʃoroˈmə/ *шоромо*; Russian Wikipedia "Южноюкагирский язык", after Maslova).
 Sources: Wikipedia "Southern Yukaghir language" (after Maslova 2003), Chan, Numeral Systems (I. Nagasaki, 2019).
 Gold: WikiPron `yux_cyrl_narrow`; no language fold. espeak-ng has no Yukaghir voice.
 

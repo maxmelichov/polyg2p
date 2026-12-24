@@ -1,0 +1,109 @@
+// Ndjébbana (Maningrida, Northern Territory, Australia), the spelling of the Kunibídji people (G. McKay).
+// Sources: Batchelor Institute (CALL), "Maningrida languages: sounds, writing and spelling" (spelling charts): an accent marks the stressed vowel;
+// Bininj Kunwok Regional Language Centre, "West Arnhem Land Languages: sounds and spelling systems" (bininjkunwok.org.au/pages/orthography, table letter = phoneme);
+// Wikipedia "Ndjébbana language" (sounds: voiceless stops at the end of a word and before a stop, long stops, u at the end of a word).
+// The accent is the only sign of the stress: words without it get none. The weak forms of k and b between vowels are not written (w or nothing is spelled where they are lost).
+// Numbers are read in English (our choice, no source for the language says so): no source with number words was found.
+name = Ndjébbana
+alias = djeebbana ndjebbana kunibidji
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-au
+
+[classes]
+S = b d ɖ ɟ ɡ k p t ʈ c pː tː ʈː cː kː
+N = m n ɳ ɲ ŋ
+C = {S} {N} l ɭ r ɻ w j ʔ
+
+[pre]
+[’ʼ‘`ʻꞌ] > '
+
+[map]
+a > a
+e > ɛ
+i > i
+o > ɔ
+u > ʊ
+u > u / _#
+á > ˈa
+é > ˈɛ
+í > ˈi
+ó > ˈɔ
+ú > ˈʊ
+ú > ˈu / _#
+b > b
+bb > pː
+d > d
+dd > tː
+rd > ɖ
+rdd > ʈː
+dj > ɟ
+ddj > cː
+djdj > cː
+k > k
+kk > kː
+m > m
+n > n
+rn > ɳ
+nj > ɲ
+ng > ŋ
+l > l
+rl > ɭ
+rr > r
+r > ɻ
+w > w
+y > j
+' > 0
+- > 0
+// letters of names from English
+c > k
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+p > p
+q > k
+s > s
+t > t
+v > v
+x > k s
+z > z
+
+[post]
+b > p / _{S} | _#
+d > t / _{S} | _#
+ɖ > ʈ / _{S} | _#
+ɟ > c / _{S} | _#
+
+[stress]
+none
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

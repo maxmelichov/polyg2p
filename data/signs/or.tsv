@@ -1,0 +1,35 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+pm	ପ୍ଲସ୍ ବିଯୁକ୍ତ		CLDR 50 common/annotations/or.xml
+ge	ବଡ କିମ୍ବା ସମାନ		CLDR 50 common/annotations/or.xml
+le	କମ୍ କିମ୍ବା ସମାନ		CLDR 50 common/annotations/or.xml
+gt	{} ଠାରୁ ବଡ	ଠାରୁ follows the number compared with	corrected: place of the number; CLDR 50 common/annotations/or.xml
+lt	{} ଅପେକ୍ଷା କମ୍	ଅପେକ୍ଷା follows the number compared with	corrected: place of the number; CLDR 50 common/annotations/or.xml
+ne	ସମାନ ନୁହେଁ		CLDR 50 common/annotations/or.xml
+approx	ପ୍ରାୟ	before a number; CLDR ପ୍ରାୟତଃ ସମାନ names the sign	ordinary usage
+times	ଗୁଣନ	name of the operation	CLDR 50 common/annotations/or.xml
+div	ହରଣ	name of the operation	CLDR 50 common/annotations/or.xml
+eq	ସମାନ		CLDR 50 common/annotations/or.xml
+plus	ଯୁକ୍ତ		CLDR 50 common/annotations/or.xml
+minus	ଋଣ	CLDR: ବିଯୁକ୍ତ	data/rules/or.rules
+hash	ସଂଖ୍ୟା		CLDR 50 common/annotations/or.xml
+percent	ପ୍ରତିଶତ	after the number	or.wikipedia.org, running text
+permille	ପରମିଲ		CLDR 50 common/main/or.xml
+degc	ଡିଗ୍ରୀ ସେଲସିୟସ୍		CLDR 50 common/main/or.xml
+degf	ଡିଗ୍ରୀ ଫାରେନହାଇଟ୍		CLDR 50 common/main/or.xml
+deg	ଡିଗ୍ରୀ		CLDR 50 common/main/or.xml; data/rules/or.rules
+at	unknown	ସାଇନ୍ ଇନ୍ is 'sign in'	CLDR 50 common/annotations/or.xml
+amp	ଓ		CLDR 50 common/main/or.xml; data/rules/or.rules
+slash	ସ୍ଲାସ୍		CLDR 50 common/annotations/or.xml
+underscore	ନିମ୍ନ ରେଖା		CLDR 50 common/annotations/or.xml
+dot	ବିନ୍ଦୁ		CLDR 50 common/annotations/or.xml
+sq2	ବର୍ଗ ମିଟର୍		CLDR 50 common/main/or.xml
+cube	କ୍ୟୁବିକ୍ ମିଟର୍		CLDR 50 common/main/or.xml
+decimal	ଦଶମିକ		data/rules/or.rules
+date_order	dmy	CLDR has mdy	or.wikipedia.org, the pages of the days
+date_form	{d} {month}[ {year}]		data/dates.txt
+months	ଜାନୁଆରୀ;ଫେବୃଆରୀ;ମାର୍ଚ୍ଚ;ଅପ୍ରେଲ;ମଇ;ଜୁନ;ଜୁଲାଇ;ଅଗଷ୍ଟ;ସେପ୍ଟେମ୍ବର;ଅକ୍ଟୋବର;ନଭେମ୍ବର;ଡିସେମ୍ବର		CLDR 50 common/main/or.xml
+weekdays	ସୋମ=ସୋମବାର;ମଙ୍ଗଳ=ମଙ୍ଗଳବାର;ବୁଧ=ବୁଧବାର;ଗୁରୁ=ଗୁରୁବାର;ଶୁକ୍ର=ଶୁକ୍ରବାର;ଶନି=ଶନିବାର;ରବି=ରବିବାର		CLDR 50 common/main/or.xml
+million_abbr	bn=ଶହକୋଟି;ବି=ଶହକୋଟି		CLDR 50 common/main/or.xml
+usd	ଡଲାର୍	CLDR: ଯୁକ୍ତରାଷ୍ଟ୍ର ଡଲାର୍	data/rules/or.rules
+eur	ୟୁରୋ		CLDR 50 common/main/or.xml; data/rules/or.rules
+gbp	ପାଉଣ୍ଡ୍	CLDR: ବ୍ରିଟିଶ୍ ପାଉଣ୍ଡ୍	data/rules/or.rules

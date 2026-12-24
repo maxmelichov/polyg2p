@@ -1,0 +1,104 @@
+// Dimasa (Assam, India), the Latin spelling.
+// Source, read 2026-12-23: https://en.wikipedia.org/wiki/ISO_639:dis: letters and sounds: ph th kh aspirated, without release at the end of a syllable (plain p t k here); ng ŋ, h ɦ, y j, r ɾ, ə. sh ʃ (nishi) and j d͡ʒ are not in the table: our reading. An h at the end of a word (the number words) is silent: ɦ is not a sound of native words there. b d g z for ph th kh s in some words are not shown.
+// Tone is not written. The Bengali spelling of Cachar is not read.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Dimasa.htm (P. S. Misra; 60 and 70 as in the lists of M. Longmailai and A. Mishra on that page): 1 to 30, the tens, 100, 200, 1000, 2000. The others up to 9999 are built like these: our guess; larger ones are read in English.
+// No word for zero was found. 0 is read in English; this is our choice, no source for the language says so.
+name = Dimasa
+alias = dimasa-kachari hills-kachari
+script = Latn
+numbers = en-gb
+status = unmeasured
+thousands = ,
+
+[classes]
+CC = b d g k m n p s t z
+
+[pre]
+ä > ə
+[áàâǎāă] > a
+[éèêěē] > e
+[íìîǐī] > i
+[óòôǒō] > o
+[úùûǔū] > u
+[́̀̄̂̌] > 0
+ph > p / _# | _{CC}
+th > t / _# | _{CC}
+kh > k / _# | _{CC}
+[’ʻ‘ꞌ`´] > '
+
+[map]
+a > a
+aa > aː
+b > b
+c > t͡ʃ
+d > d
+e > e
+ə > ə
+f > f
+g > ɡ
+h > ɦ
+h > 0 / _#
+i > i
+j > d͡ʒ
+k > k
+kh > kʰ
+l > l
+m > m
+n > n
+ng > ŋ
+o > o
+p > p
+ph > pʰ
+r > ɾ
+s > s
+sh > ʃ
+t > t
+th > tʰ
+u > u
+v > v
+w > w
+y > j
+z > z
+' > 0
+
+[stress]
+none
+
+[num]
+%spellout
+1: masi
+2: magin
+3: matham
+4: mabri
+5: mabuah
+6: madoh
+7: masini
+8: mazai
+9: masukhu
+10: mazi
+11: mazise
+12: mazi>%d>
+20: makhon
+21: makhonse
+22: makhon'gin
+23: makhon>%d>
+30: mathimzi[ >>]
+40: bisagin[ >>]
+50: madan[ >>]
+60: bisatham
+61/60: bisatham >>
+80: bisabri
+81/80: bisabri >>
+100: raza<%d<[ >>]
+1000: rizing<%d<[ >>]
+10000: =%none=
+%d
+1: si
+2: gin
+3: tham
+4: bri
+5: buah
+6: doh
+7: sini
+8: zai
+9: sukhu

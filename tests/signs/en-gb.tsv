@@ -1,0 +1,29 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/en-gb.tsv)
+1	The length is 5 ± 2 metres.	The length is five plus or minus two metres.	rows pm
+1	Age ≥ 18 years	Age greater than or equal to eighteen years	rows ge
+1	The lake froze at −12 °C.	The lake froze at minus twelve degrees Celsius.	rows minus degc
+1	48 ÷ 6 = 8	forty-eight divided by six equals eight	rows div eq
+1	Room #7 is free.	Room number seven is free.	rows hash
+2	Hand it in by 23/09.	Hand it in by the twenty-third of September.	rows date_form months
+2	We meet on 31/12 in Leeds.	We meet on the thirty-first of December in Leeds.	rows date_form months
+2	Closed on 04/05.	Closed on the fourth of May.	rows date_order date_form
+3	It starts at 19:30.	It starts at nineteen thirty.	rows time_form
+3	The train leaves at 14:05.	The train leaves at fourteen oh five.	rows time_form
+3	The 15:00 service is late.	The fifteen hundred service is late.	rows time_full
+4	Version 3.10 is out.	Version three point ten is out.	the program says point in versions; rows dot
+4	The stone weighs 3.5 kg.	The stone weighs three point five kilograms.	rows decimal
+5	Read pages 12-18.	Read pages twelve to eighteen.	rows range
+5	A map at a scale of 1:25,000	A map at a scale of one to twenty-five thousand	rows colon_scale
+6	File CB-4471-Z	File C B four four seven one Z	digits one by one; in pairs is heard too
+6	Vitamin B12	Vitamin B twelve	rows dash
+7	Call 020 7946 0018.	Call zero two zero seven nine four six zero zero one eight.	digits one by one; oh for zero is right too
+7	Ring 07700 900123 now.	Ring zero seven seven zero zero nine zero zero one two three now.	digits one by one; oh for zero is right too
+8	Open notes.txt again.	Open notes dot TXT again.	rows dot
+8	Write to anna@example.co.uk.	Write to anna at example dot co dot U K.	rows at dot
+8	The path is /home/log.	The path is slash home slash log.	rows slash
+9	A bill of £3.5bn	A bill of three point five billion pounds	rows million_abbr decimal
+9	It cost €2m in all.	It cost two million euros in all.	rows million_abbr
+10	Mill Lane, No. 5	Mill Lane, number five	rows number_abbr
+10	Open Mon.-Fri.	Open Monday to Friday	rows weekdays range
+11	There is 1 m² left.	There is one square metre left.	rows sq2
+11	It is 1 °C outside.	It is one degree Celsius outside.	rows degc

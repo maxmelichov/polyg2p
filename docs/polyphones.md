@@ -73,6 +73,11 @@ Cantonese corpora: 38 % of sentences (12 % of polyphonic tokens).
 
 ### Japanese (`data/ja-poly.g2p`, 6.7 MB int8, in the repository)
 
+Two kinds of file exist. This one (header kind `polyphone`) serves `readings` for a text into which the caller has put its codes, as
+described below. The Japanese engine itself chooses readings with a file of the kind `ja-reader`, looked for as `ja-reader.g2p`; it is not in the
+repository or the wheel, and without it a word keeps the reading of the dictionary route. With such a file `readings` takes plain text.
+A `ja-reader.g2p` that does not load is an error that names it.
+
 Reads the heteronym tokens of the dictionary route (fugashi + UniDic): 38 surfaces account for 78 % of the dictionary
 route's heteronym errors on the JSUT basic5000 sentences (evaluation only), and the model covers 855 surfaces that
 have two or more candidate readings. The model is keyed by **one private-use code per surface**, not by character:

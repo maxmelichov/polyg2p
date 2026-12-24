@@ -1,0 +1,128 @@
+// Folopa or Podopa (Gulf and Southern Highlands Provinces, Papua New Guinea), the spelling of the New Testament.
+// Sources: Wikipedia "Folopa language" (after C. and N. Anderson 1994, 1995: phonemes, allophones, letters, tone); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Folopa" (number words).
+// e o are e o, é ó ɛ ɔ; a hook under a vowel makes it nasal, and vowels next to a nasal vowel or a nasal consonant are nasal too. wh is a voiceless w, r ɾ, l the flap ɺ.
+// p and f are one sound: f is ɸ at the start of a word. t is aspirated at the start of a word; b and d are p and t between vowels; aa is aʔa.
+// Tone (high, mid, low on the stressed syllable, usually the last) is not written and not added.
+name = Folopa
+alias = folopa podopa polopa
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e é i o ó u
+W = {V} H
+C = b c d f g h j k l m n p q r s t v w x y z
+O = ɑ e ɛ i o ɔ u
+N = ɑ̃ ẽ ɛ̃ ĩ õ ɔ̃ ũ
+
+[pre]
+ȩ > eH
+ę > eH
+ą > aH
+į > iH
+ǫ > oH
+ų > uH
+ȩ́ > éH
+ó̧ > óH
+eH́ > éH
+[̧̨] > H
+
+[map]
+a > ɑ
+e > e
+é > ɛ
+i > i
+o > o
+ó > ɔ
+u > u
+aH > ɑ̃
+eH > ẽ
+éH > ɛ̃
+iH > ĩ
+oH > õ
+óH > ɔ̃
+uH > ũ
+aa > ɑ ʔ ɑ
+aaH > ɑ̃ ʔ ɑ̃
+aHa > ɑ̃ ʔ ɑ̃
+b > b
+b > p / {W}_{V}
+d > d
+d > t / {W}_{V}
+f > ɸ
+h > h
+k > k
+l > ɺ
+m > m
+n > n
+p > p
+r > ɾ
+s > s
+t > t
+t > tʰ / #_
+w > w
+wh > ʍ
+y > j
+- > 0
+// letters that occur only in names and loanwords
+c > k
+g > ɡ
+j > d͡ʒ
+q > k
+v > v
+x > ks
+z > z
+
+[post]
+{O} > {N} / [mn]_ | _[mn]
+{O} >> {N} / {N}_ | {N}ʔ_
+{O} << {N} / _{N} | _ʔ{N}
+
+[stress]
+none
+
+[num]
+%card
+0: siro
+1: beta
+2: tamo
+3: sore
+4: douro
+5: naase beta
+6: me naase beta
+7: me naase tamo
+8: me naase sore
+9: me naase douro
+10: naase tamo
+11: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

@@ -1,0 +1,85 @@
+// Finongan (Morobe Province, Papua New Guinea), the spelling of the Bible texts.
+// Source: Wikipedia "Finongan language" (table of sounds, each with its letter).
+// c is ʔ, h ʁ, l a tap ɾ, kw one sound, e ɛ, o ɔ; double vowels are long. i before another i in the next syllable is ɪ.
+// Stress is not described there: none is marked. No number words were found.
+// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Finongan
+alias = finongan fingan
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > a
+aa > aː
+e > ɛ
+ee > ɛː
+i > i
+i > ɪ / _{C}+i
+ii > iː
+o > ɔ
+oo > ɔː
+u > u
+uu > uː
+b > b
+c > ʔ
+d > d
+f > f
+g > ɡ
+h > ʁ
+k > k
+kw > kʷ
+l > ɾ
+m > m
+n > n
+ng > ŋ
+p > p
+s > s
+t > t
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+j > d͡ʒ
+q > k
+r > ɾ
+v > v
+x > ks
+z > z
+
+[stress]
+none
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

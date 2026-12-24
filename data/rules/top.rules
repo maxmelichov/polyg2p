@@ -1,0 +1,181 @@
+// Papantla Totonac (Veracruz, Mexico), the practical alphabet of the schools (kg or q, tl, lh, ts, ch, x, j, ') .
+// Sources: C. García Ramos, "Manual de fonética totonaca" (Tajín, Papantla; values of all letters, stress, allophones); "Diccionario totonaco-español
+// español-totonaco" of the Papantla variety (balsas-nahuatl.org: the practical alphabet, stress marks, numerals).
+// kg = q; ' after a stop or affricate is its glottalised member (written here as an ejective), elsewhere a glottal stop; e and o are i and u beside q and are
+// written. A double vowel is long; length and glottalisation are often left out in print (the dictionary makes both optional) and cannot be restored.
+// Stress: the accent is written on the last and the antepenultimate syllable; a word without one has it on the penult.
+// n before p is [mb]: anpalá is said ambara (INALI, "Norma de Escritura de la Lengua Tutunakú", site.inali.gob.mx), and ku before a vowel is
+// the labialised velar (paxkua). k after n varies between k and ɡ and is written k. Most words with a final vowel close it with a glottal stop, which is not written.
+// Numbers: the dictionary, base twenty to 119, with akg-, the prefix for things in general. To 2399 the older count of the INALI norm, which writes its years so: 1983 tatitaman
+// akgtutu kitsispuxam a tatipuxama tutu (4 x 400, 3 x 100, a = and, 83), 2011 kitsistaman kawitu; tum taman 400 is in Spanish Wikipedia "Idioma totonaco", 800 and 1200
+// follow the pattern. From 2400 on milh, ciento, miyón, which the dictionary gives for today's use.
+// 0 is read in Spanish; this is our choice, no source for the language says so.
+name = Papantla Totonac
+alias = papantla-totonac lowland-totonac
+script = Latn
+thousands = ,
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+V = a e i o u á é í ó ú
+
+[pre]
+[’‘ʼʻ´`ꞌ] > '
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+u > w / k_[aeiáéí]
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+áa > ˈaː
+aá > ˈaː
+ée > ˈeː
+eé > ˈeː
+íi > ˈiː
+ií > ˈiː
+óo > ˈoː
+oó > ˈoː
+úu > ˈuː
+uú > ˈuː
+p > p
+p > b / [mn]_
+p' > pʼ
+t > t
+t' > tʼ
+k > k
+k' > kʼ
+kg > q
+kg' > qʼ
+q > q
+q' > qʼ
+ts > t͡s
+ts' > t͡sʼ
+tz > t͡s
+ch > t͡ʃ
+ch' > t͡ʃʼ
+tl > t͡ɬ
+tl' > t͡ɬʼ
+' > ʔ
+s > s
+x > ʃ
+lh > ɬ
+j > x
+m > m
+n > n
+n > ŋ / _k
+n > m / _p
+l > l
+w > w
+y > j
+r > ɾ
+rr > r
+// letters of Spanish loans and names
+b > b
+c > k
+c > s / _[eiéí]
+d > d
+f > f
+g > ɡ
+h > 0
+ñ > ɲ
+v > b
+z > s
+
+[stress]
+penult
+
+[words]
+// Spanish "and"
+y i
+
+[num]
+%main
+1: akg=%%unit=
+20: akgpuxám
+21/20: puxama>%%unit>
+40: tipuxám
+41/20: tipuxama>%%unit>
+60: tutumpuxám
+61/20: tutumpuxama>%%unit>
+80: tatipuxám
+81/20: tatipuxama>%%unit>
+100: kitsispuxám
+101/20: kitsispuxama>%%unit>
+120/100: kitsispuxám[ a >>]
+200: << kitsispuxám[ a >>]
+400/400: tum taman[ >%rest>]
+800/400: túy taman[ >%rest>]
+1200/400: <%%unit< taman[ >%rest>]
+2400/1000: << milh >%es>
+3000: << milh[ >%es>]
+1000000: << miyón[ >>]
+// after taman the units 1 to 19 have no akg- (kitsistaman kawitu)
+%rest
+1: =%%unit=
+20: =%main=
+%es
+1: =%main=
+120/100: << ciento[ >>]
+200: << ciento[ >>]
+%%unit
+1: túm
+2: túy
+3: tutu
+4: tati
+5: kitsis
+6: chaxán
+7: tujún
+8: tsayán
+9: najatsa
+10: káw
+11: kawitu
+12: kutúy
+13: kututu
+14: kutati
+15: kukitsis
+16: kuchaxán
+17: kutujún
+18: kutsayán
+19: kunajatsa
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = e
+f = efe
+g = xe
+h = at͡ʃe
+i = i
+j = xota
+k = ka
+l = ele
+m = eme
+n = ene
+o = o
+p = pe
+q = ku
+r = ere
+s = ese
+t = te
+u = u
+v = ube
+w = doble be
+x = ekis
+y = je
+z = seta

@@ -1,0 +1,177 @@
+// Nyakyusa (Kinyakyusa, Tanzania; Ngonde, Malawi), the spellings with seven vowels: ɨ ʉ (Bible translation), ị ụ (Teti magazine), í ú (Felberg's dictionary).
+// Sources: B. Persohn, The verb in Nyakyusa (Language Science Press 2017), 2.2 (vowels, consonants with their letters, prenasalised stops, syllabic
+// nasals, stress); German Wikipedia "Nyakyusa-Ngonde" (letters, the three alphabets); Wikipedia "Nyakyusa language" (alphabets).
+// b g are the approximants β ɰ, stops after a nasal; j is ɟ, after n d͡ʒ; e o are open; a double vowel is long, and so is a vowel before mb nd nj ng
+// (Persohn: regular and therefore not written). A nasal before a voiceless consonant or another nasal is a syllable of its own.
+// Not in the spelling: whether the nasal of mb nd ng is a syllable (umbelo 'wind'): it is read as part of the stop. Texts with five vowels
+// (the Swahili way) hide ɪ ʊ: their i u are read i u. The language has no tone. l may be ɾ after a front vowel; not written.
+// Numbers: M. Reimer in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Nyakyusa": 6 and 8 have their own words, 7 is
+// five and two, 9 five and four (one of two forms given); 100 and 1000 are Swahili words with Nyakyusa agreement, from 3 on by the pattern of 2.
+// Zero and the million are the Swahili words, which the source does not give.
+// From 10,001 on in Swahili, but for round millions: 10,005 and 15,000 would be the same words.
+name = Nyakyusa
+alias = kinyakyusa ikinyakyusa nyakyusa-ngonde ngonde nyy-tz nyy-mw
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = sw
+
+[classes]
+V = a e i o u ɨ ʉ
+C = b c d f g h j k l m n p r s t v w y z ŋ
+
+[pre]
+[’ʼ‘`] > '
+ị > ɨ
+í > ɨ
+ɪ > ɨ
+ụ > ʉ
+ú > ʉ
+ʊ > ʉ
+ng' > ŋ
+' > 0
+// a vowel before a prenasalised stop is long
+{V} > {V}{V} / ~{V}_(mb|nd|nj|ng) | #_(mb|nd|nj|ng)
+
+[map]
+a > a
+aa > aː
+e > ɛ
+ee > ɛː
+i > i
+ii > iː
+ɨ > ɪ
+ɨɨ > ɪː
+o > ɔ
+oo > ɔː
+u > u
+uu > uː
+ʉ > ʊ
+ʉʉ > ʊː
+b > β
+b > b / [mn]_
+ch > t͡ʃ
+c > t͡ʃ
+d > d
+f > f
+g > ɰ
+g > ɡ / [nŋ]_
+h > h
+j > ɟ
+j > d͡ʒ / n_
+k > k
+l > l
+m > m
+m > m̩ / _[pftskhnm]
+n > n
+n > ŋ / _g
+n > ŋ̩ / _[kh]
+n > n̩ / _[tsfplnm] | _ny
+ny > ɲ
+ŋ > ŋ
+p > p
+q > k
+r > ɾ
+s > s
+sh > ʃ
+t > t
+v > v
+w > w
+x > ks
+y > j
+z > z
+
+[stress]
+mono = no
+penult
+
+[words]
+mma ˈm̩ma
+somma sɔˈm̩ma
+
+[num]
+%spellout
+0: sifuri
+1: kamo
+2: tʉbɨlɨ
+3: tʉtatʉ
+4: tʉna
+5: tʉhaano
+6: ntandatʉ
+7: tʉhaano na tʉbɨlɨ
+8: lwele
+9: tʉhaano na tʉna
+10: kalongo[ na >>]
+20: amalongo <%ma<[ na >>]
+100: ɨmya jʉmo[ na >>]
+200: ɨmya <%i<[ na >>]
+1000: elufu jʉmo[ na >>]
+2000/1000: baelufu <%ba<[ na >>]
+10001: =%pure=
+1000000: milioni jʉmo[ na >>]
+2000000/1000000: milioni <<[ na >>]
+10000001: =%pure=
+%ma
+2: mabɨlɨ
+3: matatʉ
+4: mana
+5: mahaano
+6: ntandatʉ
+7: mahaano na mabɨlɨ
+8: lwele
+9: mahaano na mana
+%i
+2: ɨbɨlɨ
+3: ɨtatʉ
+4: ɨna
+5: ɨhaano
+6: ntandatʉ
+7: ɨhaano na ɨbɨlɨ
+8: lwele
+9: ɨhaano na ɨna
+%ba
+2: babɨlɨ
+3: batatʉ
+4: bana
+5: bahaano
+6: ntandatʉ
+7: bahaano na babɨlɨ
+8: lwele
+9: bahaano na bana
+10: kalongo
+%pure
+// in Swahili
+0: =%spellout=
+10: <%pure< >%pure>
+
+[symbols]
+& = na
++ = na
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

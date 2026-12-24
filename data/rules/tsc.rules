@@ -1,0 +1,118 @@
+// Tswa (Xitshwa, Citshwa; Inhambane, Gaza in Mozambique), the harmonised spelling of Mozambique and the alphabet of the Methodist mission.
+// Sources: A. Ngunga, O. Faquir, Padronização da Ortografia de Línguas Moçambicanas (2012), https://www.letras.ufmg.br/laliafro/PDF/Ngunga,%20Armindo%20Padronizacao%20ortografica%20-%203nd%20correcao.pdf, chapter 2.14, read 2026-12-24: a description of the sound of every
+// letter: b d plain and b' d' implosive, v ʋ and vh v, sv zv the "lip and alveolar" fricatives, written ʂ ʐ as in ts, bz ps b͡ʐ p͡ʂ their affricates, hl ɬ, lh ɮ, xj ʒ, n' ŋ; q gq n'q are clicks (the kind is not named, ǃ as in ts).
+// c and j are palatal stops there and t͡ʃ d͡ʒ in https://en.wikipedia.org/wiki/Tswa_language, "Alphabet", read 2026-12-23, which has the mission's ṅ ŋ, ŝ ʂ, ẑ ʐ: t͡ʃ d͡ʒ here. h after a stop aspirates it. e o stand for ɛ ɔ too: read e o.
+// A nasal vowel, m with a hyphen in the source, is not shown. High tone is not marked; grave and acute, for a few pairs of words, are read.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Tswa.htm (M. H. Orlando), the decimal series: 1 to 30, the tens, 100, 200, 1000, 2000. What follows a hundred with ni is our guess.
+// No word for zero was found.
+// 0 is read in Portuguese; this is our choice, no source for the language says so.
+// The count follows the word for thousand, so 100,001 would sound like 101,000: above 100,000 only round thousands have words here, the others are read in Portuguese.
+name = Tswa
+alias = xitswa citshwa tshwa
+script = Latn
+numbers = pt-pt
+status = unmeasured
+thousands = .
+apostrophe = ʼ
+
+[pre]
+['’‘`ʼꞌ] > ʼ
+
+[map]
+a > a
+b > b
+c > t͡ʃ
+d > d
+e > e
+f > f
+g > ɡ
+h > h
+i > i
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+ṅ > ŋ
+ng > ŋɡ
+nʼ > ŋ
+ŋ > ŋ
+o > o
+p > p
+r > r
+s > s
+ŝ > ʂ
+t > t
+u > u
+v > ʋ
+vh > v
+w > w
+x > ʃ
+y > j
+z > z
+ẑ > ʐ
+ph > pʰ
+th > tʰ
+kh > kʰ
+ch > t͡ʃʰ
+tsh > t͡sʰ
+ts > t͡s
+dz > d͡z
+hl > ɬ
+dl > d͡ɮ
+tl > t͡ɬ
+tlh > t͡ɬʰ
+ny > ɲ
+sv > ʂ
+zv > ʐ
+bz > b͡ʐ
+ps > p͡ʂ
+bv > b͡v
+pf > p͡f
+lh > ɮ
+xj > ʒ
+q > ǃ
+gq > ɡǃ
+nʼq > ŋǃ
+bʼ > ɓ
+dʼ > ɗ
+á > a˥
+à > a˩
+é > e˥
+è > e˩
+í > i˥
+ì > i˩
+ó > o˥
+ò > o˩
+ú > u˥
+ù > u˩
+bh > bʱ
+dh > dʱ
+rh > r
+nk > ŋk
+nkh > ŋkʰ
+
+[stress]
+none
+
+[num]
+1: nʼwe
+2: mbirhi
+3: nharhu
+4: mune
+5: ntlhanu
+6: tsevu
+7: nkombo
+8: nhungu
+9: kayi
+10: khume[ >>]
+20: makume <<[ >>]
+30: makume manharhu[ >>]
+40: << wa makume[ >>]
+60: makume <<[ >>]
+100: dzana[ ni >>]
+200: madzana <<[ ni >>]
+1000: gidi[ ni >>]
+2000: magidi <<[ ni >>]
+100001: =%none=
+101000/1000: magidi <<

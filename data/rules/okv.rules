@@ -1,0 +1,95 @@
+// Orokaiva (Oro Province, Papua New Guinea), the spelling of the New Testament.
+// Sources: Wikipedia "Orokaiva language" (consonants m n ŋ p t k b d ɡ d͡z s h, vowels, allophones); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy),
+// "Orokaiva" (B. Larsen, in the spelling).
+// v writes the β that b has between vowels, r the flap that d has inside a word; j is d͡z. The voiced stops are prenasalised after a nasal: mb nd ng nj.
+// ng is ŋɡ before a vowel. Nasals at the end of a word can turn into a nasal vowel; they are written as consonants. Stress is not described in the sources opened.
+name = Orokaiva
+alias = orokaiva
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+b > b
+d > d
+g > ɡ
+h > h
+j > d͡z
+k > k
+m > m
+n > n
+ng > ŋ ɡ
+ng > ŋ / _#
+n > ŋ / _k
+p > p
+r > ɾ
+s > s
+t > t
+v > β
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+l > l
+q > k
+w > w
+x > ks
+y > j
+z > z
+
+[stress]
+none
+
+[num]
+%card
+0: siro
+1: vahai
+2: heriso
+3: heriso nei vahai
+4: heriso nei heriso
+5: ingeni vahai
+6: ingeni vahai nei vahai
+7: ingeni vahai nei heriso
+8: ingeni vahai nei heriso nei vahai
+9: ingeni vahai nei heriso nei heriso
+10: ingeni heriso
+11: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

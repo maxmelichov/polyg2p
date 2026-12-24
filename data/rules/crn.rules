@@ -1,0 +1,122 @@
+// El Nayar Cora (Naayeri; Jesús María, Nayarit, Mexico) in the spelling of the texts and in the alphabet of INALI: ꞌ = [ʔ], ɨ = [ɨ], c qu = [k], hu = [w], tz (ts) = [t͡s], ch = [t͡ʃ],
+// x (sh) = [ʃ], ty = [tʲ], ny = [ɲ], v (b) = [β], j = [h], doubled vowels long. A p t c m with u before a, e or ɨ is one rounded consonant: japuan [hapʷan].
+// Stress: written accents only (an acute marks the stressed syllable, with a high falling tone); no mark on words without one.
+// The spelling hides: creaky vowels, the retroflex [ʂ] beside [ʃ], r as [ɽ], the tone of words without an accent.
+// Sources: Wikipedia "Cora language" (sounds of Jesús María after Valdovinos, plain and rounded consonants, the accent), fr.wikipedia "Cora (langue)" (the older alphabet and that of
+// INALI, "Naayeri siɨmuairi", sounds).
+// Numbers by twenties to 100, 200, 1000, 2000: E. Casad in Numeralbank copy of Chan's "Numeral Systems of the World's Languages",
+// "Cora", in this spelling; others in Spanish. Zero is Spanish.
+name = El Nayar Cora
+alias = cora-nayar naayeri crn-mx
+script = Latn
+thousands = ,
+numbers = es-419
+status = unmeasured
+apostrophe = ꞌ
+
+[classes]
+v = a e i o u ɨ á é í ó ú ɨ́
+
+[pre]
+[ʼʔ‘] > ꞌ
+hu > w / _{v}
+qu > k / _[eiéíɨ]
+
+[map]
+a > a
+á > ˈa
+à > a
+aa > aː
+áa > ˈaː
+aá > ˈaː
+e > e
+é > ˈe
+ee > eː
+ée > ˈeː
+i > i
+í > ˈi
+ii > iː
+íi > ˈiː
+ɨ > ɨ
+ɨ́ > ˈɨ
+ɨɨ > ɨː
+ɨ́ɨ > ˈɨː
+o > o
+ó > ˈo
+oo > oː
+óo > ˈoː
+u > u
+ú > ˈu
+uu > uː
+úu > ˈuː
+b > β
+c > k
+c > s / _[eiéí]
+cu > kʷ / _[aeáéɨ]
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+gu > ɡ / _[eiéí]
+h > h
+j > h
+k > k
+l > l
+ll > j
+m > m
+mu > mʷ / _[aeáéɨ]
+n > n
+ny > ɲ
+ñ > ɲ
+p > p
+pu > pʷ / _[aeáéɨ]
+q > k
+r > ɾ
+rr > r
+s > s
+sh > ʃ
+t > t
+tu > tʷ / _[aeáéɨ]
+ts > t͡s
+ty > tʲ
+tz > t͡s
+v > β
+w > w
+x > ʃ
+y > j
+z > s
+ꞌ > ʔ
+- > 0
+
+[stress]
+none
+
+[words]
+// Spanish "and"
+y i
+
+[num]
+%card
+0: cero
+1: seɨj
+2: huaꞌapua
+3: huaica
+4: muacua
+5: anxɨ́vi
+6: aráhsevi
+7: aráhuaꞌapua
+8: aráhuaica
+9: arámuacua
+10: tamuáamuataꞌa[ japuan >>]
+20/20: seité[ japuan >>]
+40/20: huaꞌapuaté[ japuan >>]
+60/20: huaicaté[ japuan >>]
+80/20: muacuaté[ japuan >>]
+100: anxɨté
+101: =%none=
+200: tamuáamuataꞌaté
+201: =%none=
+1000: seiviꞌiraꞌa
+1001: =%none=
+2000: huaꞌapuaviꞌiraꞌa
+2001: =%none=

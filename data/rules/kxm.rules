@@ -1,0 +1,168 @@
+// Northern Khmer (Surin Khmer, Thailand), Thai letters in the spelling of the Royal Society of Thailand.
+// Sources: Thai Wikipedia "ภาษาเขมรถิ่นไทย", which gives the letter and vowel tables of the Society's manual (2013): one value for every
+// letter, ด บ are t p at the end of a syllable, a short vowel without a final consonant ends in ʔ, the dot ฺ under the consonant or
+// under อ gives the vowels Thai does not have; English Wikipedia "Northern Khmer dialect" (consonants, vowels, r at the end of words).
+// No list gives a word for 0: it is the Thai one here (the Thai article: nearly all speakers are bilingual and the language takes many Thai words).
+// The short vowel heard in some clusters (kᵊmɛːr) is optional there and not written here. No stress is described.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Northern Khmer" (D. Thomas), written by the same tables.
+name = Northern Khmer
+alias = surin-khmer khmer-surin kxm-th
+script = Thai
+thousands = ,
+status = unmeasured
+
+[classes]
+C = ก ค ง จ ช ซ ญ ด ต ท น บ ป พ ฟ ม ย ร ล ว ฮ อ
+D = ก ค ง จ ช ซ ญ ด ต ท น บ ป พ ฟ ม ย ร ล ฮ
+// written before the consonant they follow in speech
+F = เ แ โ ไ
+// first consonants of a cluster, and the second ones
+K = ก ค จ ช ซ ต ท บ ป พ ฟ
+Q = ร ล ว
+// vowel signs after the consonant; ฺ belongs to the vowel
+S = ะ ั า ิ ี ึ ื ุ ู ็ ำ ฺ
+
+[pre]
+ใ > ไ
+เเ > แ
+ํา > ำ
+์ > 0
+// a vowel sign written first goes behind its consonant, and behind a cluster when the next sign shows that this is one
+{F}{C} > {C:2}{F:1}
+{K}{F}{Q} > {K:1}{Q:3}{F:2} / _({S}|อ|{C}(#|{C}|{F}))
+// a consonant followed by another at the end of a word: unwritten o
+0 > โ็ / (#|{C}){D}_{D}#
+
+[map]
+ก > k
+ค > kʰ
+ง > ŋ
+จ > c
+ช > cʰ
+ซ > s
+ญ > ɲ
+ด > d
+ด > t / {S}_~({S}|{F}|อ|ว{C}#) | [อเแโว]_~({S}|{F}|อ) | เีย_
+ต > t
+ท > tʰ
+น > n
+บ > b
+บ > p / {S}_~({S}|{F}|อ|ว{C}#) | [อเแโว]_~({S}|{F}|อ) | เีย_
+ป > p
+พ > pʰ
+ฟ > f
+ม > m
+ย > j
+ร > r
+ล > l
+ว > w
+// between consonants ว is the vowel uə
+ว > uːə / {C}_{C}~({S}|{F}|อ)
+็ว > uə / _{C}~({S}|{F}|อ)
+ฮ > h
+// อ is a glottal stop before a vowel, a vowel after a consonant
+อ > ɔː
+อ > ʔ / #_ | _{S} | _{F} | _อ | _ว{C}
+อฺ > ɒː
+อ็อ > ʔɔ
+อ็อฺ > ʔɒ
+็อ > ɔ
+็อฺ > ɒ
+ะ > aʔ
+ะ > a / _{C}
+ั > a
+า > aː
+ำ > am
+ิ > i
+ี > iː
+ึ > ɨ
+ื > ɨː
+ือ > ɨː
+ุ > u
+ู > uː
+ฺิ > ɪ
+ฺี > ɪː
+ฺึ > ɤ
+ฺื > ɤː
+ฺือ > ɤː
+ฺุ > ʊ
+ฺู > ʊː
+ิ > iʔ / _#
+ึ > ɨʔ / _#
+ุ > uʔ / _#
+ฺิ > ɪʔ / _#
+ฺึ > ɤʔ / _#
+ฺุ > ʊʔ / _#
+เ > eː
+เะ > eʔ
+เ็ > e
+แ > ɛː
+แะ > ɛʔ
+แ็ > ɛ
+โ > oː
+โะ > oʔ
+โ็ > o
+เาะ > ɔʔ
+เฺาะ > ɒʔ
+เาฺะ > ɒʔ
+เอ > əː
+เอะ > əʔ
+เิ > əː
+เิ็ > ə
+เ็ิ > ə
+เอฺ > ʌː
+เอฺะ > ʌʔ
+เฺิ > ʌː
+เฺิ็ > ʌ
+เา > aw
+เีย > iːə
+เียะ > iəʔ
+เี็ย > iə
+เ็ีย > iə
+เือ > ɨːə
+เือะ > ɨəʔ
+เื็อ > ɨə
+เ็ือ > ɨə
+ัว > uːə
+ัวะ > uəʔ
+ไ > aj
+ๆ > 0
+
+[stress]
+none
+
+[num]
+0: ซูน
+1: มฺูย
+2: ปีร
+3: แบ็ย
+4: บฺูน
+5: ปรำ
+6: ปรำ=%u=
+10: ด็อฺบ
+11: มะตน็อฺบ
+12: >%n> ตน็อฺบ
+20: มะพฺิย[ >>]
+30: ซามซเฺิ็บ[ >>]
+40: แซซเฺิ็บ[ >>]
+50: ฮาซเฺิ็บ[ >>]
+60: โฮ็กซเฺิ็บ[ >>]
+70: เจ็ดซเฺิ็บ[ >>]
+80: แปดซเฺิ็บ[ >>]
+90: เกาซเฺิ็บ[ >>]
+100: ร็วย[ >>]
+200: << ร็วย[ >>]
+1000: เปื็อน[ >>]
+2000: << เปื็อน[ >>]
+%n
+1: มฺูย
+2: ปีร
+3: แบ็ย
+4: บฺูน
+5: ปรำ
+6: ปรำ=%u=
+%u
+6: มฺูย
+7: ปิล
+8: แบ็ย
+9: บฺูน

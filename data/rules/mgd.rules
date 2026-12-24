@@ -1,0 +1,87 @@
+// Moru (Western Equatoria, South Sudan), the Latin alphabet; Miza dialect.
+// Source, read 2026-12-23: https://ru.wikipedia.org/wiki/Мору_(язык), "Письменность": a sound for every letter: ä ə, ʼb ɓ, ʼd ɗ, c t͡s, j d͡z, ṛ ɭ, tr tɾ, ʼw ʔw, ʼy ʔj, gb kp ɡ͡b k͡p, ny ɲ, ŋ. e i o u stand for two vowels each (e ɛ, i ɪ, o ɔ, u ʊ): the
+// first is read. dr is dɾ like tr, y j, w w, sounds the page leaves out. Tone is not written.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Moru.htm (M. J. Blackings), in IPA with tones there, spelled with these letters here: 1 to 30, the tens, 100, 200, 1000, 2000. What follows a hundred with
+// pa nga is our guess.
+// No word for zero was found.
+// 0 is read in English; this is our choice, no source for the language says so.
+// The count follows the word for thousand, so 10,001 would sound like 11,000: above 10,000 only round thousands have words here, the others are read in English.
+name = Moru
+alias = kala-moru miza moru-miza
+script = Latn
+numbers = en-gb
+status = unmeasured
+thousands = ,
+apostrophe = ʼ
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[pre]
+['’‘`ʼꞌ] > ʼ
+
+[map]
+a > a
+ä > ə
+b > b
+ʼb > ɓ
+c > t͡s
+d > d
+ʼd > ɗ
+e > e
+f > f
+g > ɡ
+gb > ɡ͡b
+i > i
+j > d͡z
+k > k
+kp > k͡p
+l > l
+m > m
+n > n
+ny > ɲ
+ŋ > ŋ
+ng > ŋɡ
+nj > nd͡z
+o > o
+p > p
+r > r
+ṛ > ɭ
+s > s
+t > t
+tr > tɾ
+dr > dɾ
+u > u
+v > v
+w > w
+ʼw > ʔw
+y > j
+ʼy > ʔj
+z > z
+h > h
+ʼ > ʔ
+
+[stress]
+none
+
+[num]
+%spellout
+1: alu
+2: ri
+3: na
+4: su
+5: nji
+6: nji dri alu
+7: nji dri ri
+8: nji dri na
+9: nji dri su
+10: ʼbute[ pa nga >>]
+20: ʼbute <<[ pa nga >>]
+100: kama alu[ pa nga >>]
+200: mia <<[ pa nga >>]
+1000: kutu alu[ pa nga >>]
+2000: kutu <<[ pa nga >>]
+10001: =%none=
+11000/1000: kutu <<

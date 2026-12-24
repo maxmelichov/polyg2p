@@ -1,0 +1,10 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/pcm.tsv; number words: data/rules/pcm.rules)
+1	8%	eit Pasẹnt	rows percent
+1	25 ≥ 18	twenti faiv bíg-pas ọ íkwọl eitin	rows ge
+1	25 ≤ 40	twenti faiv smọ́l-pas ọ íkwọl foti	rows le
+1	−12 °C	maínọs twef Digrís Sẹ́lsiọs	rows minus degc
+2	05/08/2019	faiv Ọgọst tu tausand naintin	rows date_order date_form months
+2	12/10	twef Ọktóba	rows date_order date_form months
+9	12M	twef Míliọn	rows million_abbr
+9	8 €	eit eúros	rows eur
+11	20 °C	twenti Digrís Sẹ́lsiọs	rows degc

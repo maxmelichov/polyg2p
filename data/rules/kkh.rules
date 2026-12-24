@@ -1,0 +1,315 @@
+// Khün (Tai Khün; Kengtung, Myanmar), the Tai Tham script.
+// Sources: R. W. Owen, "A Description and Linguistic Analysis of the Tai Khuen Writing System" (JSEALS 10.1, 2017): letters, classes, vowel signs, finals,
+// tone rules; Wikipedia "Tai Tham script" (all vowel spellings with their order in Unicode) and "Khün language" (tone contours after Owen 2012).
+// The tone follows from the class of the first consonant, the kind of syllable and the tone mark. The contours are those of Kengtung town, with five
+// tones (1 ˧˨˥, 2 ˧, 3 = 4 ˨, 5 ˧ˀ, 6 ˦˩). The old ia ɯa ua are eː ɤː oː (Owen). ᩕ makes k t p aspirated.
+// Text has no spaces between words and many texts put the subjoined final before the vowel sign, or ᩢ for the second tone mark: [pre] sorts each
+// syllable. A letter without any sign is the final of the syllable before it when that has a vowel and no final, else it has a; that is a guess in Pali words.
+// The glottal stop after a short open vowel is not written (Owen). ᪧ (say the word twice) is dropped.
+// Numbers: Phinnarat Akharawatthanakun in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), to 2000, in the spelling of the Tai Tham
+// number list of the English Wiktionary (Northern Thai); no source for a word for
+// ten thousand was found, 10000 is read as ten thousands.
+// 0 is read in Burmese; this is our choice, no source for the language says so.
+name = Khün
+alias = khuen tai-khuen
+script = Lana
+status = unmeasured
+thousands = ,
+numbers = my
+
+[classes]
+// high, middle and low consonants (Owen, table 12)
+HC = ᨠ ᨡ ᨢ ᨧ ᨨ ᨭ ᨮ ᨲ ᨳ ᨸ ᨹ ᨺ ᩆ ᩇ ᩈ ᩉ ᩀ
+MC = ᨯ ᨷ ᩋ
+LC = ᨣ ᨤ ᨥ ᨦ ᨩ ᨪ ᨫ ᨬ ᨰ ᨱ ᨴ ᨵ ᨶ ᨻ ᨼ ᨽ ᨾ ᨿ ᩁ ᩃ ᩅ ᩊ ᩌ
+C = {HC} {MC} {LC}
+// resonants that a leading ᩉ makes high
+N = ᨦ ᨬ ᨶ ᨾ ᨿ ᩁ ᩃ ᩅ
+// subjoined consonants; without ᩅ, which may be a medial
+S = ᩠ᨠ ᩠ᨡ ᩠ᨢ ᩠ᨣ ᩠ᨤ ᩠ᨥ ᩠ᨦ ᩠ᨧ ᩠ᨨ ᩠ᨩ ᩠ᨪ ᩠ᨫ ᩠ᨬ ᩠ᨭ ᩠ᨮ ᩠ᨯ ᩠ᨰ ᩠ᨱ ᩠ᨲ ᩠ᨳ ᩠ᨴ ᩠ᨵ ᩠ᨶ ᩠ᨷ ᩠ᨸ ᩠ᨹ ᩠ᨺ ᩠ᨻ ᩠ᨼ ᩠ᨽ ᩠ᨾ ᩠ᨿ ᩠ᩀ ᩠ᩁ ᩠ᩃ ᩠ᩅ ᩠ᩆ ᩠ᩇ ᩠ᩈ ᩠ᩉ ᩠ᩊ ᩠ᩋ ᩠ᩌ
+SX = ᩠ᨠ ᩠ᨡ ᩠ᨢ ᩠ᨣ ᩠ᨤ ᩠ᨥ ᩠ᨦ ᩠ᨧ ᩠ᨨ ᩠ᨩ ᩠ᨪ ᩠ᨫ ᩠ᨬ ᩠ᨭ ᩠ᨮ ᩠ᨯ ᩠ᨰ ᩠ᨱ ᩠ᨲ ᩠ᨳ ᩠ᨴ ᩠ᨵ ᩠ᨶ ᩠ᨷ ᩠ᨸ ᩠ᨹ ᩠ᨺ ᩠ᨻ ᩠ᨼ ᩠ᨽ ᩠ᨾ ᩠ᨿ ᩠ᩀ ᩠ᩁ ᩠ᩃ ᩠ᩆ ᩠ᩇ ᩠ᩈ ᩠ᩉ ᩠ᩊ ᩠ᩋ ᩠ᩌ
+// Pali clusters over a syllable boundary, and the same with the first letter as a final
+STK = ᨠ᩠ᨠ ᨣ᩠ᨣ ᨧ᩠ᨧ ᨩ᩠ᨩ ᨭ᩠ᨭ ᨯ᩠ᨯ ᨲ᩠ᨲ ᨴ᩠ᨴ ᨸ᩠ᨸ ᨷ᩠ᨷ ᨻ᩠ᨻ ᨶ᩠ᨶ ᨾ᩠ᨾ ᩃ᩠ᩃ ᩈ᩠ᩈ ᨿ᩠ᨿ ᨬ᩠ᨬ ᨠ᩠ᨡ ᨣ᩠ᨥ ᨧ᩠ᨨ ᨩ᩠ᨫ ᨭ᩠ᨮ ᨲ᩠ᨳ ᨴ᩠ᨵ ᨷ᩠ᨹ ᨸ᩠ᨹ ᨻ᩠ᨽ ᨦ᩠ᨠ ᨦ᩠ᨡ ᨦ᩠ᨣ ᨦ᩠ᨥ ᨬ᩠ᨧ ᨬ᩠ᨨ ᨬ᩠ᨩ ᨱ᩠ᨭ ᨱ᩠ᨮ ᨱ᩠ᨯ ᨶ᩠ᨲ ᨶ᩠ᨳ ᨶ᩠ᨴ ᨶ᩠ᨵ ᨾ᩠ᨷ ᨾ᩠ᨸ ᨾ᩠ᨹ ᨾ᩠ᨻ ᨾ᩠ᨽ ᩈ᩠ᨲ ᩈ᩠ᨳ
+STF = ᩠ᨠᨠ ᩠ᨣᨣ ᩠ᨧᨧ ᩠ᨩᨩ ᩠ᨭᨭ ᩠ᨯᨯ ᩠ᨲᨲ ᩠ᨴᨴ ᩠ᨸᨸ ᩠ᨷᨷ ᩠ᨻᨻ ᩠ᨶᨶ ᩠ᨾᨾ ᩠ᩃᩃ ᩠ᩈᩈ ᩠ᨿᨿ ᩠ᨬᨬ ᩠ᨠᨡ ᩠ᨣᨥ ᩠ᨧᨨ ᩠ᨩᨫ ᩠ᨭᨮ ᩠ᨲᨳ ᩠ᨴᨵ ᩠ᨷᨹ ᩠ᨸᨹ ᩠ᨻᨽ ᩠ᨦᨠ ᩠ᨦᨡ ᩠ᨦᨣ ᩠ᨦᨥ ᩠ᨬᨧ ᩠ᨬᨨ ᩠ᨬᨩ ᩠ᨱᨭ ᩠ᨱᨮ ᩠ᨱᨯ ᩠ᨶᨲ ᩠ᨶᨳ ᩠ᨶᨴ ᩠ᨶᨵ ᩠ᨾᨷ ᩠ᨾᨸ ᩠ᨾᨹ ᩠ᨾᨻ ᩠ᨾᨽ ᩠ᩈᨲ ᩠ᩈᨳ
+T = ᩵ ᩶ ᩷ ᩸ ᩹
+V = ᩡ ᩢ ᩣ ᩥ ᩦ ᩧ ᩨ ᩩ ᩪ ᩫ ᩬ ᩭ ᩮ ᩯ ᩰ ᩱ ᩳ ᩴ ᩘ
+MV = {V} {S} ᩕ ᩖ
+// signs of this file. vowels: A I U W (ɯ) E X (ɛ) O Q (ɔ) Y (ɤ), Z = long, D B G = ia ɯa ua, S = ᩳ; finals: 1 k 2 ŋ 3 t 4 n 5 p 6 m 7 j 8 w 9 ʔ;
+// H = after a resonant with leading ᩉ, M = medial w, R = medial r; J K L N P = tones
+SV = A I U W E X O Q Y
+VT = {SV} Z D B G S
+F = 1 2 3 4 5 6 7 8 9
+MK = {V} {S} {T} {VT} {F} H M R
+// what may stand between the first consonant with its tone mark and the end of the syllable
+// vowels after which a final may stand on the line
+BF = U UZ Q QZ B D G YZ MA MAZ MO MI MIZ ME MEZ MX MXZ HA HAZ HI HIZ HO HOZ HE HEZ HX HXZ HW HWZ
+RH = {VT} {F} R M
+
+[pre]
+[​‌‍] > 0
+// letters and signs with a second form
+ᩤ > ᩣ
+ᩲ > ᩱ
+ᩙ > ᩘ
+ᩛ > ᩠ᨻ
+ᩝ > ᩠ᨷ
+ᩞ > ᩠ᩈ
+ᪧ > 0
+ᩔ[᩼᩺] > ᩠ᩈ
+ᩔ > ᩈ᩠ᩈ
+ᨦ[᩼᩺] > ᨦ
+{C}᩠{C}[᩼᩺] > ᩠{C:1}
+᩠{C}[᩼᩺] > 0
+{C}[᩼᩺] > 0
+[᩼᩺] > 0
+{V}ᩖ > ᩖ{V}
+ᩮ{S}ᩢᩣ > {S}ᩮᩢᩣ
+ᩮ{S}ᩢᩢᩣ > {S}ᩮᩢᩢᩣ
+// the second tone mark has the shape of ᩢ and is often typed so: with another vowel it is the tone
+ᩓᩢ > ᩓ᩶
+ᩢ > ᩶ / ᩮᩢ_ᩣ | ᩢ_ | [ᩱᩣᩦᩪᩨᩳᩩ]_ | ᩫ_~ᩣ | [ᩱᩣᩦᩪᩨᩳᩩᩫ]{S}_ | ᩠ᩋ_ | ᩠ᩅ᩠ᨿ_ | ({C}|ᩕ|ᩖ)_ᩴ?ᩣ
+ᩓ > ᩃᩯ
+ᩐᩣ > ᩋᩮᩢᩣ
+ᩍ > ᩋᩥ
+ᩎ > ᩋᩦ
+ᩏ > ᩋᩩ
+ᩐ > ᩋᩪ
+ᩑ > ᩋᩮ
+ᩒ > ᩋᩰ
+ᩂ > ᩁᩧ
+ᩄ > ᩃᩧ
+// tone marks to the first consonant
+᩠{T}{C} > {T}᩠{C}
+{MV}{T} << {T:2}{MV:1}
+// orders of typing
+ᩴᩣ > ᩣᩴ
+ᩴ᩠ᨿ > ᩠ᨿᩴ
+// medial l is silent, after ᩉ it is a high l
+ᩉᩖ > ᩉ᩠ᩃ
+ᩉ{T}ᩖ > ᩉ{T}᩠ᩃ
+[ᩖᩗ] > 0
+ᩉᩮ᩠{N}[ᩥᩨ] > {N}Hᩮᩨ / _{C}~{MV}
+ᩉ{T}ᩮ᩠{N}[ᩥᩨ] > {N:2}H{T:1}ᩮᩨ / _{C}~{MV}
+// leading ᩉ, unless the second letter is the final of a syllable with ᩢ (ᩉ᩠ᨶᩢ for ᩉᩢ᩠ᨶ)
+ᩉ᩠{N} > {N}H / _~ᩢ | _ᩢ({S}|{C}~{MV})
+ᩉ{T}᩠{N} > {N:2}H{T:1} / _~ᩢ | _ᩢ({S}|{C}~{MV})
+᩠ᩃ > 0 / {C}_ᩣ | {C}{T}_ᩣ
+{STK} > {STF} / ({C}|{V}|H)_~ᩢ
+// vowels with subjoined letters
+᩠ᩋ > ᩬ
+᩠ᨿᩴ > D8
+᩠ᨿᩮᩡ > D9
+᩠ᨿᩮ > D
+ᩫ᩠ᩅ > G
+᩠ᩅᩫᩡ > G9
+᩠ᩅᩫ > G
+᩠ᩅ > G / ({C}|H|{T})_({S}|{C}~{MV})
+᩠ᨿ > D / ({C}|H|{T})_({S}|ᩢ?{C}~{MV})
+᩠ᩅ > M / ({C}|H|{T})_{V}
+ᩕ > R
+// finals typed before the vowel sign
+{SX}{V} >> {V:2}{SX:1}
+{SX}{V} >> {V:2}{SX:1}
+{SX}{V} >> {V:2}{SX:1}
+// vowel signs
+ᩮᩫ?ᩢᩣ > A8
+ᩮᩢᩣ > A8
+ᩮᩬᩥᩋᩡ > B9
+ᩮᩬᩨᩋᩡ > B9
+ᩮᩬᩥᩋ > B
+ᩮᩬᩨᩋ > B
+ᩮᩬᩥᩡ > Y9
+ᩮᩬᩥᩢ > B
+ᩮᩬᩨᩢ > B
+ᩮᩬᩥ > YZ / _~({S}|{C}~{MV})
+ᩮᩬᩥ > B
+ᩮᩬᩨ > B
+ᩮᩥᩢ > Y
+ᩮᩥ > YZ
+ᩮᩨ > YZ
+ᩮᩬᩡ > E9
+ᩮᩡ > E9
+ᩮᩢ > E
+ᩮᩣ > OZ
+ᩮ > EZ
+ᩯᩬᩡ > X9
+ᩯᩡ > X9
+ᩯᩢ > X
+ᩯ > XZ
+ᩰᩬᩡ > Q9
+ᩰᩡ > O9
+ᩰᩫ > OZ
+ᩰ > OZ
+ᩬᩴ > QZ
+ᩬᩢ > Q
+ᩬᩡ > Q9
+ᩬ > QZ
+ᩱ᩠ᨿ > A7
+ᩱ > A7
+ᩭ > QZ7
+ᩣᩴ > A6
+ᩣ > AZ
+ᩢ > A
+ᩥ > I
+ᩦ > IZ
+ᩧ > W
+ᩨ > WZ
+ᩩ > U
+ᩪ > UZ
+ᩫ > O
+ᩴ > 2 / [IU]_
+ᩴ > QZ / {C}{T}_ | H{T}_
+ᩘ > 2 / [IU]_
+[ᩴᩘ] > A2
+// ᩡ after the final shortens the vowel, alone it is a
+Z > 0 / _({S}|{C})ᩡ
+ᩡ > 0 / [AIUWEXOQYDBG]({S}|{C})_
+ᩡ > A9
+// finals: subjoined letters; a letter without any sign where the place below is taken (ᩩ ᩪ ᩬ, ia ɯa ua, a medial; Owen 6.2), or as the last of two at the end
+᩠[ᨠᨡᨢᨣᨤᨥ] > 1
+᩠ᨦ > 2
+᩠[ᨧᨨᨩᨪᨫᨭᨮᨯᨰᨲᨳᨴᨵᩆᩇᩈ] > 3
+᩠[ᨬᨱᨶᩁᩃᩊ] > 4
+᩠[ᨷᨸᨹᨺᨻᨼᨽ] > 5
+᩠ᨾ > 6
+᩠[ᨿᩀ] > 7
+᩠ᩅ > 8
+᩠{C} > 0
+[ᨠᨡᨢᨣᨤᨥ] > 1 / {BF}_~{MK} | {C}_#
+ᨦ > 2 / {BF}_~{MK} | {C}_#
+[ᨧᨨᨩᨪᨫᨭᨮᨯᨰᨲᨳᨴᨵᩆᩇᩈ] > 3 / {BF}_~{MK} | {C}_#
+[ᨬᨱᨶᩁᩃᩊ] > 4 / {BF}_~{MK} | {C}_#
+[ᨷᨸᨹᨺᨻᨼᨽ] > 5 / {BF}_~{MK} | {C}_#
+ᨾ > 6 / {BF}_~{MK} | {C}_#
+[ᨿᩀ] > 7 / {BF}_~{MK} | {C}_#
+ᩅ > 8 / {BF}_~{MK} | {C}_#
+77+ > 7
+ᩳ > S
+// a that no sign writes
+0 > A / ({C}|H|R|M|{T})_({C}|{F}|#)
+// two finals: the second begins nothing and is dropped
+{F} > 0 / {F}_
+// kind of syllable at its end: J live, K long and stopped, L short and stopped or open
+0 > J / {SV}[24678]_ | [ZDBG][24678]_ | [ZDBGS]_~{F}
+0 > K / [ZDBG][135]_
+0 > L / 9_ | {SV}[135]_ | {SV}_~({F}|Z)
+
+[map]
+ᨠ > k
+ᨠR > kʰ
+ᨡ > kʰ
+ᨢ > kʰ
+ᨣ > k
+ᨣR > kʰ
+ᨤ > kʰ
+ᨥ > kʰ
+ᨦ > ŋ
+ᨧ > t͡ɕ
+ᨨ > t͡ɕʰ
+ᨩ > t͡ɕ
+ᨪ > s
+ᨫ > t͡ɕʰ
+ᨬ > j
+ᨭ > t
+ᨮ > tʰ
+ᨯ > d
+ᨰ > tʰ
+ᨱ > n
+ᨲ > t
+ᨲR > tʰ
+ᨳ > tʰ
+ᨴ > t
+ᨴR > tʰ
+ᨵ > tʰ
+ᨶ > n
+ᨷ > b
+ᨷR > pʰ
+ᨸ > p
+ᨸR > pʰ
+ᨹ > pʰ
+ᨺ > f
+ᨻ > p
+ᨻR > pʰ
+ᨼ > f
+ᨽ > pʰ
+ᨾ > m
+ᨿ > j
+ᩀ > j
+ᩁ > r
+ᩃ > l
+ᩅ > w
+ᩆ > s
+ᩇ > s
+ᩈ > s
+ᩉ > h
+ᩊ > l
+ᩋ > ʔ
+ᩌ > h
+H > 0
+R > 0
+M > w
+{T} > 0
+A > a
+AZ > aː
+I > i
+IZ > iː
+U > u
+UZ > uː
+W > ɯ
+WZ > ɯː
+E > e
+EZ > eː
+X > ɛ
+XZ > ɛː
+O > o
+OZ > oː
+Q > ɔ
+QZ > ɔː
+Y > ɤ
+YZ > ɤː
+D > eː
+B > ɤː
+G > oː
+S > ɔː
+1 > k
+2 > ŋ
+3 > t
+4 > n
+5 > p
+6 > m
+7 > j
+8 > w
+9 > 0
+J > ˧˨˥ / ({HC}|H){RH}*_ | ᩸{RH}*_
+J > ˧ / ({MC}|{LC}){RH}*_ | ᩷{RH}*_
+J > ˨ / ᩵{RH}*_
+J > ˧ˀ / ({HC}|{MC}|H)᩶{RH}*_
+J > ˦˩ / {LC}᩶{RH}*_ | ᩹{RH}*_
+K > ˨
+L > ˧ / ({HC}|{MC}|H){T}?{RH}*_
+L > ˦˩ / {LC}{T}?{RH}*_
+
+[stress]
+none
+
+[num]
+%main
+1: ᨶᩧ᩠᩵ᨦ
+2: ᩈᩬᨦ
+3: ᩈᩣ᩠ᨾ
+4: ᩈᩦ᩵
+5: ᩉ᩶ᩣ
+6: ᩉᩫ᩠ᨠ
+7: ᨧᩮᩢ᩠ᨯ
+8: ᨸᩯ᩠ᨯ
+9: ᨠᩮᩢ᩶ᩣ
+10: ᩈᩥ᩠ᨷ[>%%unit>]
+20: ᨪᩣ᩠ᩅ[>%%unit>]
+30: <<ᩈᩥ᩠ᨷ[>%%unit>]
+100: ᩌᩬ᩠᩶ᨿ[ >%%unit>]
+200: << ᩌᩬ᩠᩶ᨿ[ >%%unit>]
+1000: ᨻᩢ᩠ᨶ ᨶᩧ᩠᩵ᨦ[ >%%unit>]
+2000: << ᨻᩢ᩠ᨶ[ >%%unit>]
+%%unit
+1: ᩋᩮᩢ᩠ᨯ
+2: =%main=

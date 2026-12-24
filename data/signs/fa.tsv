@@ -1,0 +1,56 @@
+# Persian (fa). `{}` = place of the number. CLDR = CLDR 48 fa.xml; fawiki = Persian Wikipedia (first part of the dump 2026-12). Ordinary spelling without vowel marks.
+pm	به‌اضافه منها	CLDR annotation	CLDR annotation به‌اضافه-منها
+ge	بزرگتر یا مساوی		fawiki "بیشتر یا مساوی ۳۵", "بزرگتر مساوی ۶٫۵٪"; CLDR annotation
+le	کوچکتر یا مساوی		fawiki "کوچکتر یا مساوی ۳۰"; CLDR annotation
+gt	بزرگتر از	with quantities بیشتر از	CLDR annotation
+lt	کوچکتر از	with quantities کمتر از	CLDR annotation
+ne	نامساوی	annotation	CLDR annotation
+approx	حدود	before the number; also تقریباً	fawiki "حدود ۱۰۰ مقاله"
+times	ضرب در		program; CLDR annotation
+times_dim	در		fawiki "متر در ۲"
+div	تقسیم بر		program; CLDR annotation
+eq	مساوی		CLDR annotation
+plus	به‌علاوه		CLDR annotation
+minus	منفی		fawiki "منفی ۲۳ درجه سانتی‌گراد"
+minus_temp	منفی {}	extra key; "درجه زیر صفر" after the number is also said	fawiki "منفی ۲۳ درجه", "درجه زیر صفر"
+hash	شماره		fawiki "شماره ۶۳"
+percent	درصد		CLDR units
+permille	در هزار		CLDR annotation
+degc	درجهٔ سلسیوس	سانتی‌گراد is said more in weather reports	CLDR units
+degf	درجهٔ فارنهایت		CLDR units
+deg	درجه		CLDR annotation
+at	ات		CLDR annotation علامت اَت
+amp	و		CLDR annotation
+slash	اسلش	CLDR نشان ممیز	fawiki "اسلش دات"
+underscore	زیرخط	CLDR خط زیرین	fawiki "زیرخط"
+dot	نقطه	in web addresses دات	CLDR annotation
+dot_web	دات	extra key	fawiki "ازبکستان دات کام"
+dash	-	silent	
+colon_scale	به		fawiki "نسبت ۱ به"
+colon_score	بر	also for 3-2 after a word for a match	fawiki "۴ بر ۱"
+range	{} تا {}		fawiki "۱٬۰۰۰ تا ۳٬۰۰۰ مقاله"
+range_date	{} تا {}		fawiki "بین ۵۸۵ تا ۶۱۵"
+sq2	متر مربع		CLDR units
+cube	متر مکعب		CLDR units
+decimal	ممیز		program
+thousands	٬	with ASCII digits ","	CLDR numbers fa
+date_order	ymd	without a year CLDR has M/d; 23/09 can only be day and month	CLDR dates fa: y/M/d
+date_form	{d} {month}[ {year}]	right with a year, with the ezafe	CLDR dates fa: d LLLL y
+months	ژانویه;فوریه;مارس;آوریل;مه;ژوئن;ژوئیه;اوت;سپتامبر;اکتبر;نوامبر;دسامبر	Gregorian months; 1200 to 1499 are years of the solar Hijri calendar and get its months (src/days.rs)	CLDR dates fa
+weekdays	-	no short forms	CLDR dates fa
+time_full	ساعت {h}		fawiki "ساعت ۸ بامداد"
+time_form	ساعت {h} و {m} دقیقه		fawiki "دقیقه بامداد"
+time_zero	unknown		
+hour_word	-	ساعت stands before the time	
+duration_form	{h} ساعت و {m} دقیقه		CLDR units fa
+half	نیم	no source read	
+quarter	یک چهارم		fawiki "یک چهارم"
+threequarter	سه چهارم		fawiki "سه چهارم"
+number_abbr	-	شماره is written in full	
+abbr	ق.م.=قبل از میلاد;م.=میلادی	م. only after a year: before it, it is the word for died	CLDR eras fa
+million_abbr	bn=میلیارد;M=میلیون		CLDR numbers fa (long)
+ext_said	unknown		
+range_cue	صفحه;صفحات;فصل;شماره		ordinary words of the language
+ratio_cue	نسبت;مقیاس		fawiki "نسبت", "مقیاس"
+date_cue	تاریخ;روز		ordinary words of the language
+time_cue	ساعت		fawiki "ساعت ۸ بامداد"

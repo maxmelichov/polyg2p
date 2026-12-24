@@ -3,15 +3,18 @@
 // ejective. ts ch k kw are aspirated, p t (also written b d) are not. k (ky) is palatal [cʰ] before i e a (Newman), also
 // in the few loans with [kʰa] (melika), which the spelling does not tell apart. A word that starts with a vowel has a glottal
 // stop. Stress on the first syllable.
-// Sources: Wikipedia "Zuni language", "Zuni phonology" (after Newman 1965, Walker 1972). Number words: Omniglot, with the
-// b d g of that list; 21 to 99 with units, and everything between 100 and
+// Sources: Wikipedia "Zuni language", "Zuni phonology" (after Newman 1965, Walker 1972). Number words: B. and C. Murray in E. Chan, "Numeral
+// Systems of the World's Languages" (Numeralbank copy), with the b d g of Wiktionary; 21 to 99 with units, and everything between 100 and
 // 999,999 but 100 and 1000 themselves, extend the pattern of 11 to 19 and 20 to 90 and are not attested. No word for zero.
+// 0 is read in English; this is our choice, no source for the language says so.
 name = Zuni
 script = Latn
 thousands = ,
-status = unmeasured
+numbers = en
+status = indicative
 apostrophe = ʼ
 typed = 7:ʔ
+gold = johansson_zun // tools/cldf_gold.py
 
 [classes]
 V = a e i o u aː eː iː oː uː
@@ -72,7 +75,14 @@ chʼ > t͡ʃʼ
 kʼ > kʼ
 kʼ > cʼ / _[iea]
 kʼy > cʼ
-kkʼy > cʼ
+// long ejectives: a doubled letter is a long consonant (Wikipedia "Zuni phonology": all consonants occur long)
+kkʼy > cːʼ
+kkʼ > kːʼ
+kkʼ > cːʼ / _[iea]
+kkʼw > kʷːʼ
+ttʼ > tːʼ
+ttsʼ > t͡sːʼ
+cchʼ > t͡ʃːʼ
 kyʼ > cʼ
 kʼw > kʷʼ
 kwʼ > kʷʼ
@@ -169,7 +179,6 @@ initial
 901: denalekkʼyaʼm asi asdemłan >%add> yałdoʼ
 1000: dapnimde miːł[ >>]
 2000: <%add< miːł[ >>]
-1000000: =%none=
 %add
 1: doba
 2: kwili

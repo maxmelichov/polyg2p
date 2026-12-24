@@ -1,0 +1,35 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+pm	móide lúide		CLDR 50 common/annotations/ga.xml
+ge	níos mó ná nó cothrom le		CLDR 50 common/annotations/ga.xml
+le	níos lú ná nó cothrom le		CLDR 50 common/annotations/ga.xml
+gt	níos mó ná		CLDR 50 common/annotations/ga.xml
+lt	níos lú ná		CLDR 50 common/annotations/ga.xml
+ne	unknown	míchothrom is 'uneven'	CLDR 50 common/annotations/ga.xml
+approx	timpeall	before a number; CLDR beagnach cothrom le names the sign	ordinary usage
+times	faoi	a trí faoina ceathair: faoi + the article in full; CLDR iolrú is the operation	ordinary usage
+div	roinnte ar	CLDR roinnt is the operation	ordinary usage
+eq	cothrom le		CLDR 50 common/annotations/ga.xml; data/rules/ga.rules
+plus	móide		CLDR 50 common/annotations/ga.xml; data/rules/ga.rules
+minus	míneas	CLDR: lúide	data/rules/ga.rules
+hash	uimhir		CLDR 50 common/annotations/ga.xml
+percent	faoin gcéad		CLDR 50 common/main/ga.xml; data/rules/ga.rules
+permille	faoin míle		CLDR 50 common/main/ga.xml
+degc	chéim Celsius|chéim Celsius|chéim Celsius|gcéim Celsius|céim Celsius	forms: one|two|few|many|other	CLDR 50 common/main/ga.xml
+degf	chéim Fahrenheit|chéim Fahrenheit|chéim Fahrenheit|gcéim Fahrenheit|céim Fahrenheit	forms: one|two|few|many|other	CLDR 50 common/main/ga.xml
+deg	céim		CLDR 50 common/annotations/ga.xml; data/rules/ga.rules
+at	ag		data/rules/ga.rules
+amp	agus		CLDR 50 common/main/ga.xml; data/rules/ga.rules
+slash	slais		CLDR 50 common/annotations/ga.xml
+underscore	folíne		CLDR 50 common/annotations/ga.xml
+dot	ponc		CLDR 50 common/annotations/ga.xml
+sq2	mhéadar cearnach|mhéadar chearnacha|mhéadar chearnacha|méadar chearnacha|méadar cearnach	forms: one|two|few|many|other	CLDR 50 common/main/ga.xml
+cube	mhéadar ciúbach|mhéadar chiúbacha|mhéadar chiúbacha|méadar chiúbacha|méadar ciúbach	forms: one|two|few|many|other	CLDR 50 common/main/ga.xml
+decimal	pointe		data/rules/ga.rules
+date_order	dmy		CLDR 50 common/main/ga.xml
+date_form	{d} {month}[ {year}]		data/dates.txt
+months	Eanáir;Feabhra;Márta;Aibreán;Bealtaine;Meitheamh;Iúil;Lúnasa;Meán Fómhair;Deireadh Fómhair;Samhain;Nollaig		CLDR 50 common/main/ga.xml
+weekdays	Luan|Lu=Dé Luain;Máirt|Má=Dé Máirt;Céad|Cé=Dé Céadaoin;Déar=Déardaoin;Aoine|Ao=Dé hAoine;Sath|Sa=Dé Sathairn;Domh|Do=Dé Domhnaigh	Dé is no short form: it stands before every day name	corrected: short forms that are other words; CLDR 50 common/main/ga.xml
+million_abbr	bn=bhilliún|bhilliún|bhilliún|mbilliún|billiún;B=bhilliún|bhilliún|bhilliún|mbilliún|billiún;M=mhilliún|mhilliún|mhilliún|milliún|milliún	forms: one|two|few|many|other	CLDR 50 common/main/ga.xml
+usd	dollar		data/rules/ga.rules
+eur	euro		CLDR 50 common/main/ga.xml; data/rules/ga.rules
+gbp	punt	CLDR: phunt steirling|phunt steirling|phunt steirling|bpunt steirling|punt steirling	data/rules/ga.rules

@@ -1,0 +1,146 @@
+// Bukawa (Huon Gulf, Morobe Province, Papua New Guinea), the spelling of the New Testament.
+// Sources: W. Eckermann, "A descriptive grammar of the Bukawa language of the Morobe Province of Papua New Guinea" (Pacific Linguistics 585, 2007, chapter 2: table of letters and sounds, allophones, tone,
+// stress; 3.6.1: numbers); Wikipedia "Bukawa language".
+// c is ʔ, ê ô are ɪ ʊ, ö ø, lh wh yh the voiceless l w j. p t k are aspirated, p not at the end of a word nor after a nasal. o is ɔ, and o at the end of a word. b d g k m p before w are rounded.
+// Tone, high and low, is written only to tell a few words apart: ´ high, ` low.
+// Stress: last syllable; the ending -ŋga leaves it in place.
+name = Bukawa
+alias = bukawa bukawac bugawac kawac
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e ê i o ô ö u
+C = b c d f g h j k l m n ŋ p q r s t v w x y z
+
+[map]
+a > a
+e > e
+ê > ɪ
+i > i
+o > ɔ
+o > o / _#
+ô > ʊ
+ö > ø
+u > u
+á > a˥
+à > a˩
+é > e˥
+è > e˩
+ế > ɪ˥
+ề > ɪ˩
+í > i˥
+ì > i˩
+ó > ɔ˥
+ò > ɔ˩
+ố > ʊ˥
+ồ > ʊ˩
+ö́ > ø˥
+ö̀ > ø˩
+ú > u˥
+ù > u˩
+b > b
+bw > bʷ
+c > ʔ
+d > d
+dw > dʷ
+g > ɡ
+gw > ɡʷ
+h > h
+k > kʰ
+k > k / ŋ_
+kw > kʷ
+l > l
+lh > l̥
+m > m
+mw > mʷ
+n > n
+ŋ > ŋ
+p > pʰ
+p > p / _#
+p > p / m_
+pw > pʷ
+r > ɾ
+s > s
+t > tʰ
+t > t / n_
+w > w
+wh > w̥
+y > j
+yh > j̥
+// the ending -ŋga does not take the stress; ɐ marks it until [final]
+-ŋga > ŋɡɐ / _#
+- > 0
+// letters that occur only in names and loanwords
+f > f
+j > d͡ʒ
+q > k
+v > v
+x > ks
+z > z
+
+[stress]
+mono = no
+-2 / _{*}*ɐ#
+final
+
+[final]
+ɐ > a
+
+[num]
+%card
+0: siro
+1: tigeŋ
+2: lu
+3: tö
+4: hale
+5: amaŋdaŋ
+6: amaŋdaŋ ŋandôtigeŋ
+7: amaŋdaŋ ŋandôlu
+8: amaŋdaŋ ŋandôtö
+9: amaŋdaŋ ŋandôhale
+10: sahuc
+11: amaŋlu ŋandôtigeŋ
+12: amaŋlu ŋandôlu
+13: amaŋlu ŋandôtö
+14: amaŋlu ŋandôhale
+15: sahuc ŋalim
+16: sahuc ŋalim ŋandôtigeŋ
+17: sahuc ŋalim ŋandôlu
+18: sahuc ŋalim ŋandôtö
+19: sahuc ŋalim ŋandôhale
+20/20: ŋgac sambuc daŋ[ ma >>]
+40/20: ŋgac sambuc <<[ ma >>]
+100/20: ŋgac sambuc amaŋdaŋ[ ma >>]
+120: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

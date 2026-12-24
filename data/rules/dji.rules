@@ -1,0 +1,98 @@
+// Djinang and Wurlaki (Ramingining and Maningrida, Arnhem Land, Australia), in both spellings: ḏ ṯ ṉ ḻ ŋ as in the Yolŋu languages, and rd rt rn rl ng.
+// Sources: B. Waters, "A distinctive features approach to Djinang phonology" (1979; archive.org rosettaproject_dji_ortho-1, rosettaproject_dji_phon-1): letters by place,
+// rr is trilled; Centre for Australian Languages and Linguistics, "Maningrida languages: sounds, writing and spelling" (callprojects.org.au), charts "Maningrida style" and "Eastern style"; Bininj Kunwok Regional Language Centre, "West Arnhem Land Languages: sounds and spelling systems" (bininjkunwok.org.au/pages/orthography);
+// Wikipedia "Djinang language". Waters counts three vowels, i a u; e and o are written in the Maningrida style only.
+// No source states a rule for the stress. The point keeps two letters apart (n.g is n and g).
+// Numbers: no source with number words was found; digits are read in English, the language of the schools.
+name = Djinang
+alias = wurlaki wulaki djinaŋ
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+thousands = ,
+numbers = en-au
+
+[text]
+\. > - / {letter}n_g{letter}
+
+[pre]
+[’ʼ‘`ʻꞌ] > '
+[̠̲] > ̱
+
+[map]
+a > a
+i > i
+u > u
+e > ɛ
+o > ɔ
+b > b
+p > p
+d > d
+t > t
+rd > ɖ
+rt > ʈ
+ḏ > ɖ
+ṯ > ʈ
+dj > ɟ
+tj > c
+ch > c
+j > ɟ
+g > ɡ
+k > k
+' > ʔ
+ṉ > ɳ
+ḻ > ɭ
+ŋ > ŋ
+m > m
+n > n
+rn > ɳ
+ny > ɲ
+ng > ŋ
+l > l
+rl > ɭ
+rr > r
+r > ɻ
+w > w
+y > j
+- > 0
+// letters of names from English
+c > k
+f > f
+h > h
+q > k
+s > s
+v > v
+x > k s
+z > z
+
+[stress]
+none
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

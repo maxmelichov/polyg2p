@@ -5,7 +5,7 @@ are `ɪ ʊ` before the last syllable. The stress of 521 word forms comes from ac
 other words get it on the last syllable after a closed penult, else on the penult. No glottal stop inside a word. The `c/qu` and `k`
 spellings are both read.
 
-Sources: Wikipedia "Kapampangan language"; omniglot.com numbers page; tatoeba.org.
+Sources: Komisyon sa Wikang Filipino, "Bayung Ortograpiyang Kapampangan" (accents, tens joined with `at`); Wikipedia "Kapampangan language"; H. Kitano in E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy); Wiktionary; UniNum (Ritchie et al. 2019, CC BY 4.0); Kapampangan Wikipedia (ampong, milyun); tatoeba.org.
 
 ## Scores
 

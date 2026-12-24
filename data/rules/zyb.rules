@@ -1,0 +1,89 @@
+// Yongbei Zhuang (Guangxi, China): the variety of Wuming, on which Standard Zhuang and its spelling of 1982 are based, so letters, tones and syllables
+// are those of za.rules (sources there). Source for the relation: Wikipedia "Standard Zhuang".
+// by gy my are pl kl ml in this group of dialects (byaij plaːi, gyae, myaiz), where the standard has pʲ kʲ mʲ: https://zh.wikipedia.org/wiki/邕北壮语 (after
+// Wei and Qin 2006). The page also says that ei ou have become ai au in some places, Wuming among them; the list of Sun below keeps them.
+// The sample text writes final consonants without tone letters now and then (loans from Chinese); they are read as za.rules does.
+// Numbers: Sun Hongkai, "Yongbei Zhuang", in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), to 2000, in the standard spelling;
+// fanh 10⁴ from the English Wiktionary.
+include = za
+name = Yongbei Zhuang
+alias = wuming-zhuang
+script = Latn
+status = unmeasured
+thousands = ,
+
+[map]
+by > pl
+gy > kl
+my > ml
+
+[num]
+%cardinal
+0: lingz;
+1: it;
+2: ngeih;
+3: sam;
+4: seiq;
+5: haj;
+6: roek;
+7: caet;
+8: bet;
+9: gouj;
+10: cib[>%%unit>];
+20: ngeihcib[>%%unit>];
+30: <<cib[>%%unit>];
+// the list has no number with a rest after a hundred or a thousand (in Zhuang bak haj alone can be 150): those are read digit by digit, as in za
+100: bak ndeu;
+101: =%none=;
+200: <%%two< bak;
+201: =%none=;
+300: <%%two< bak;
+301: =%none=;
+400: <%%two< bak;
+401: =%none=;
+500: <%%two< bak;
+501: =%none=;
+600: <%%two< bak;
+601: =%none=;
+700: <%%two< bak;
+701: =%none=;
+800: <%%two< bak;
+801: =%none=;
+900: <%%two< bak;
+901: =%none=;
+1000: cien ndeu;
+1001: =%none=;
+2000: <%%two< cien;
+2001: =%none=;
+3000: <%%two< cien;
+3001: =%none=;
+4000: <%%two< cien;
+4001: =%none=;
+5000: <%%two< cien;
+5001: =%none=;
+6000: <%%two< cien;
+6001: =%none=;
+7000: <%%two< cien;
+7001: =%none=;
+8000: <%%two< cien;
+8001: =%none=;
+9000: <%%two< cien;
+9001: =%none=;
+10000: fanh ndeu;
+10001: =%none=;
+%%unit>];
+20: ngeihcib[>%%unit>];
+30: <<cib[>%%unit>];
+100: bak ndeu[ >>];
+200: <%%two< bak[ >>];
+1000: cien ndeu[ >>];
+2000: <%%two< cien[ >>];
+10000: fanh ndeu[ >>];
+20000: <%%two< fanh[ >>];
+%%unit
+1: ''it;
+2: =%cardinal=;
+%%two
+1: =%cardinal=;
+2: song;
+3: =%cardinal=;

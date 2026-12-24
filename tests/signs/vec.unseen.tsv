@@ -1,0 +1,9 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/vec.tsv; number words: data/rules/vec.rules)
+1	50%	sincuanta par sento	rows percent
+2	05/08/2019	sincue agosto do miła diznove	rows date_order date_form months
+2	12/10	dódeze otobre	rows date_order date_form months
+4	8,3	oto vìrgoła tre	rows decimal
+9	12M	dódeze milioni	rows million_abbr
+9	8 €	oto euro	rows eur
+10	25 v.C.	vintisincue vanti Cristo	rows abbr
+11	3 m²	tre metri cuadrài	rows sq2

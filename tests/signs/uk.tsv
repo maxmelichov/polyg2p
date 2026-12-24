@@ -1,0 +1,29 @@
+# type, input, expected words, source
+1	5 ± 2	п'ять плюс-мінус два	CLDR annotations/uk.xml
+1	вік ≥ 18	вік більше або дорівнює вісімнадцяти	CLDR annotations/uk.xml
+1	20 : 5 = 4	двадцять поділити на п'ять дорівнює чотири	uk.wikipedia.org, Ділення
+1	5 ‰	п'ять проміле	CLDR main/uk.xml units
+2	23.09.2026	двадцять третього вересня дві тисячі двадцять шостого року	CLDR main/uk.xml dates
+2	зустріч 09.10.	зустріч дев'ятого жовтня	CLDR main/uk.xml dates
+2	2026-12-01	першого грудня дві тисячі двадцять шостого року	CLDR main/uk.xml dates
+3	о 7:00	о сьомій годині	CLDR annotations/uk.xml; CLDR main/uk.xml dates
+3	до 12:00	до дванадцятої години	CLDR annotations/uk.xml
+3	час 48 хв 12 с	час сорок вісім хвилин дванадцять секунд	CLDR main/uk.xml units
+4	версія 2.4.1	версія два крапка чотири крапка один	CLDR annotations/uk.xml
+4	3,5	три цілих п'ять десятих	CLDR rbnf/uk.xml
+4	3.0.0.4	три крапка нуль крапка нуль крапка чотири	CLDR annotations/uk.xml
+5	сторінки 12–18	сторінки від дванадцяти до вісімнадцяти	uk.wikipedia.org, Дата (від 1 до 9)
+5	масштаб 1:25 000	масштаб один до двадцяти п'яти тисяч	uk.wikipedia.org, Співвідношення
+6	КВ-4471	ка ве чотири тисячі чотириста сімдесят один	CLDR rbnf/uk.xml; letters by their names
+6	B12	бе дванадцять	CLDR rbnf/uk.xml; letters by their names
+7	88 410 227 3	вісімдесят вісім чотириста десять двісті двадцять сім три	CLDR rbnf/uk.xml
+7	044 279	нуль сорок чотири двісті сімдесят дев'ять	CLDR rbnf/uk.xml
+8	anna@poshta.ua	анна собачка пошта крапка юа	uk.wikipedia.org, @
+8	/дім/архів	скісна риска дім скісна риска архів	uk.wikipedia.org, Скісна риска
+9	3 млрд	три мільярди	CLDR main/uk.xml numbers
+9	5 млн	п'ять мільйонів	CLDR main/uk.xml numbers
+10	№ 5	номер п'ять	uk.wikipedia.org, Символ номера
+10	пт, 5 травня	п'ятниця, п'ятого травня	CLDR main/uk.xml dates
+11	1 %	один відсоток	CLDR main/uk.xml units
+11	2 %	два відсотки	CLDR main/uk.xml units
+11	3 м²	три квадратні метри	CLDR main/uk.xml units

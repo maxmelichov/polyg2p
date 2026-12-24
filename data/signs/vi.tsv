@@ -1,0 +1,55 @@
+# Vietnamese (vi). CLDR = CLDR 48 vi.xml; viwiki = Vietnamese Wikipedia (articles named, and the first part of the dump 2026-12).
+pm	cộng trừ		CLDR annotation dấu cộng trừ
+ge	lớn hơn hoặc bằng		viwiki Bất đẳng thức; CLDR annotation
+le	nhỏ hơn hoặc bằng		viwiki Bất đẳng thức; CLDR annotation
+gt	lớn hơn		viwiki Bất đẳng thức; CLDR annotation
+lt	nhỏ hơn		viwiki Bất đẳng thức; CLDR annotation
+ne	khác		CLDR annotation dấu khác; viwiki "không bằng"
+approx	khoảng	before a number; the sign ≈ between numbers: xấp xỉ (CLDR)	viwiki "khoảng 90%"
+times	nhân		CLDR annotation
+times_dim	nhân		CLDR annotation
+div	chia		CLDR annotation
+eq	bằng		CLDR annotation
+plus	cộng		CLDR annotation
+minus	âm		program; viwiki (số âm)
+hash	số		viwiki "số 240"
+percent	phần trăm		CLDR annotation
+permille	phần nghìn		CLDR annotation; viwiki "một phần nghìn"
+degc	độ C		CLDR units
+degf	độ F		CLDR units
+deg	độ		CLDR units
+at	a còng		CLDR annotation; viwiki A còng
+amp	và		CLDR annotation dấu và
+slash	gạch chéo	in src/codes.rs already; in a document number trên or xuyệt is heard (no source)	viwiki
+underscore	gạch dưới	in src/codes.rs already	CLDR annotation
+dot	chấm		CLDR annotation
+dash	-	silent	
+colon_scale	unknown	which is wrong	
+colon_score	-	the two numbers alone	viwiki "tỉ số 2-0" (no word written)
+range	{} đến {}		viwiki "từ 6 đến 16 tuổi"
+range_date	từ {} đến {}		viwiki
+sq2	mét vuông		CLDR units
+cube	mét khối		CLDR units
+decimal	phẩy		CLDR numbers vi: decimal ","
+thousands	.		CLDR numbers vi
+date_order	dmy		CLDR dates vi
+date_form	ngày {d} tháng {month}[ năm {year}]	months are numbers; right with a year	CLDR dates vi; viwiki "ngày 20 tháng 5"
+months	một;hai;ba;tư;năm;sáu;bảy;tám;chín;mười;mười một;mười hai	after the word tháng; April is tư	CLDR dates vi (tháng 1 …)
+weekdays	T2=thứ hai;T3=thứ ba;T4=thứ tư;T5=thứ năm;T6=thứ sáu;T7=thứ bảy;CN=chủ nhật		CLDR dates vi (Thứ Hai …, CN)
+time_full	{h} giờ		viwiki
+time_form	{h} giờ {m}	also with phút	viwiki "22 giờ 51 phút"
+time_zero	không giờ {m}		program
+hour_word	giờ		viwiki
+duration_form	{h} giờ {m} phút		viwiki
+half	một nửa		program
+quarter	một phần tư		program
+threequarter	ba phần tư		program
+number_abbr	-	số is written in full	
+abbr	-	TCN Q. P.	program
+million_abbr	bn=tỷ;M=triệu		CLDR numbers vi (long)
+ext_said	unknown		
+range_cue	trang;chương;số;điều		ordinary words of the language
+ratio_cue	tỷ lệ;tỉ lệ		viwiki "tỷ lệ 1:500.000"
+date_cue	ngày		viwiki
+time_cue	lúc		viwiki "lúc 22 giờ 51 phút"
+section	mục	the word for § before a number	CLDR annotations vi

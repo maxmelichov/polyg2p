@@ -1,0 +1,11 @@
+# type	input	expected text	source
+1	≥ 18	大於等於十八	CLDR annotation; program
+2	2026-09-23	二零二六年九月二十三日	CLDR dates zh_Hant
+3	0:15	零點十五分	program
+4	3.10.2	三點十點二	CLDR annotation 句點; program (二點四點一)
+5	3-2獲勝	三比二獲勝	program
+6	E-30-B	E 三十 B	number words of the program; hyphen silent
+7	020 881 4406	零二零 八八一 四四零六	digit by digit; digit words of the program
+8	name@site.co.uk	name 小老鼠 site 點 co 點 uk	zhwiki @: 在台灣普遍称之为「小老鼠」; CLDR annotation 句點; program (二點四點一)
+9	€3.5bn	三十五億歐元	arithmetic; CLDR currencies
+11	2小時	兩小時	program

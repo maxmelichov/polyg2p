@@ -1,0 +1,112 @@
+// Takuu (Mortlock Islands, Bougainville, Papua New Guinea), the spelling of the dictionary and the New Testament.
+// Sources: R. Moyle, "Takuu grammar and dictionary" (Pacific Linguistics 634, 2011: 1.1 spelling, 2.1 sounds and stress, 2.3.8 numerals); Wikipedia "Takuu language"; E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Takuu" (R. Moyle).
+// Double letters are long vowels and long consonants. At the start of a syllable u and i before a, and u before i, are w and j.
+// Stress: a long vowel at the end of a word, else the last vowel but one.
+// 0 and the numbers above 199 are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Takuu
+alias = takuu
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+L = aː eː iː oː uː
+
+[map]
+a > a
+aa > aː
+e > e
+ee > eː
+i > i
+ii > iː
+i > j / (#|{V})_a
+o > o
+oo > oː
+u > u
+uu > uː
+u > w / (#|{V})_[ai]
+f > f
+ff > fː
+h > h
+k > k
+kk > kː
+l > l
+ll > lː
+m > m
+mm > mː
+n > n
+nn > nː
+p > p
+pp > pː
+r > r
+s > s
+ss > sː
+t > t
+tt > tː
+v > v
+vv > vː
+- > 0
+// letters that occur only in names and loanwords
+b > b
+c > k
+d > d
+g > ɡ
+j > d͡ʒ
+q > k
+w > w
+x > ks
+y > j
+z > z
+
+[stress]
+mono = no
+final {L}
+penult
+
+[num]
+%card
+1: tasi
+2: rua
+3: toru
+4: haa
+5: rima
+6: ono
+7: hitu
+8: varu
+9: sivo
+10: sinahuru[ maa >>]
+20: mata<<[ maa >>]
+100: se lau[ maa >>]
+200: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

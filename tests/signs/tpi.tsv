@@ -1,0 +1,8 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/tpi.tsv; number words: data/rules/tpi.rules)
+1	3 & 5	tri na faiv	rows amp
+4	3.5	tri poin faiv	rows decimal
+4	12.7	wanpela ten tu poin seven	rows decimal
+1	12%	wanpela ten tu pesen	tpi.wikipedia.org, Papua Niugini
+1	5%	faiv pesen	rows percent
+1	#4	namba foa	rows hash
+2	16/09/1998	wanpela ten sikis Septemba wan tausen nain handet nainpela ten et	rows date_form months

@@ -1,0 +1,108 @@
+// Barok (New Ireland, Papua New Guinea), the spelling of J. Du's grammar (Usen dialect) and of the New Testament.
+// Source: J. Du, "Towards a Grammar of the Usen Dialect of the Barok language" (La Trobe University, 2010: 2.2 table of letters and sounds, 2.3 allophones, 2.9 stress, 4.7.1 numerals).
+// ö is ɔ, ng ŋ, x ɣ, v β (p between vowels), doubled vowels are long. k is aspirated at the end of a syllable. e is ɛ in a stressed closed syllable.
+// Stress: last syllable.
+name = Barok
+alias = barok usen
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o ö u
+C = b c d f g h j k l m n p q r s t v w x y z
+P = b d ɡ j k kʰ l m n ŋ p r s t β w ɣ f h z
+
+[map]
+a > a
+aa > aː
+e > e
+ee > eː
+i > i
+ii > iː
+o > o
+oo > oː
+ö > ɔ
+öö > ɔː
+u > u
+uu > uː
+b > b
+d > d
+g > ɡ
+j > j
+k > k
+k > kʰ / _(#|{C})
+l > l
+m > m
+n > n
+ng > ŋ
+p > p
+r > r
+s > s
+t > t
+v > β
+w > w
+x > ɣ
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+h > h
+q > k
+y > j
+z > z
+
+[stress]
+mono = no
+final
+
+[final]
+ˈe > ˈɛ / _{P}(#|{P})
+
+[num]
+%card
+0: siro
+1: öng
+2: ninöng
+3: narun
+4: niit
+5/5: pitnö[ ma >>]
+10: sangawun[ ma >>]
+20: << ne sangawun[ ma >>]
+100: öng a mar[ ma >>]
+200: << ne mar[ ma >>]
+1000: öng a arip[ ma >>]
+2000: << ne arip[ ma >>]
+
+[symbols]
+& = ma
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

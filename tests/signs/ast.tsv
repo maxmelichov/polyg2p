@@ -1,0 +1,23 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/ast.tsv; number words: data/rules/ast.rules)
+1	7 + 8 = 15	siete más ocho igual a quince	rows plus eq
+1	25%	venticinco per cientu	rows percent
+1	50%	cincuenta per cientu	rows percent
+1	−12 °C	menos doce graos Celsius	rows minus degc
+2	15/03/2026	quince de marzu de dos mil ventiséis	rows date_order date_form months
+2	Date: 25/12	Date: venticinco d’avientu	rows date_order date_form months
+2	18/01	dieciocho de xineru	rows date_order date_form months
+2	20/07/1998	venti de xunetu de mil novecientos noventa y ocho	rows date_order date_form months
+4	3,5	tres coma cinco	rows decimal
+4	12,7	doce coma siete	rows decimal
+9	5M	cinco millones	rows million_abbr
+9	12M	doce millones	rows million_abbr
+9	20 €	venti euros	rows eur
+9	8 €	ocho euros	rows eur
+10	50 e.C.	cincuenta enantes de Cristu	rows abbr
+10	100 d.C.	cien después de Cristu	rows abbr
+11	5 °C	cinco graos Celsius	rows degc
+11	3 °C	tres graos Celsius	rows degc
+11	5°	cinco graos	rows deg
+11	3°	tres graos	rows deg
+11	5 m²	cinco metros cuadraos	rows sq2
+11	3 m²	tres metros cuadraos	rows sq2

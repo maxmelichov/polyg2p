@@ -1,0 +1,222 @@
+// Itunyoso Triqui (San Martín Itunyoso; Oaxaca, Mexico) in the alphabet of its school booklet: h = [ʔ], j = [h], x = [ʃ], chr = [ʈ͡ʂ], cn = k let out through the nose ([kn] here), r as
+// in Spanish, b weak ([β]); a doubled letter at the start of a word is the long one (tt kk bb cch); a, i, u + n that closes the syllable are nasal vowels.
+// Tones, all written: á = high (the two highest), à = low (the two lowest), no mark = middle; two vowels are a gliding tone, not a long one: áa ˦˧, aa ˧˨, aà ˧˩, àa ˩˧.
+// The middle tone of a single vowel gets no sign, as printed texts leave marks out.
+// Printed texts have another spelling: ꞌ for the glottal stop, c qu for k, hu gü as in Spanish, a line below for the low tone, xx. No table of it was found; it is read by these values.
+// Sources: C. DiCanio, B. Martínez Cruz and W. Martínez Cruz, "Libreta pedagógica para la alfabetización, triqui de Itunyoso" (2019; in Spanish: letter by letter, tones);
+// Wikipedia "Trique languages" (sounds of Itunyoso), "Copala Triqui" (the line below).
+// Numbers: C. DiCanio in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy, "Itunyoso Triqui"), in IPA with tones, written back into this spelling (seven of the words
+// are in the booklet too); by twenties to 99. 200 and 2000 are put together here; zero is Spanish.
+name = Itunyoso Triqui
+alias = triqui-itunyoso trq-mx
+script = Latn
+thousands = ,
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ always
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[classes]
+V = a i u á í ú à ì ù
+
+[pre]
+[ꞌʔ'] > ʼ
+a̱ > à
+e̱ > è
+i̱ > ì
+o̱ > ò
+u̱ > ù
+ā > a
+ē > e
+ī > i
+ō > o
+ū > u
+n > N / {V}_# | {V}_j | {V}_h | {V}_ʼ | {V}_-
+n > N / {V}_[bcklmprstxy]
+
+[map]
+a > a
+á > a˦
+à > a˨
+aa > a˧˨
+áa > a˦˧
+aà > a˧˩
+àa > a˩˧
+áá > a˦
+àà > a˨
+aN > ã
+áN > ã˦
+àN > ã˨
+aaN > ã˧˨
+áaN > ã˦˧
+aàN > ã˧˩
+àaN > ã˩˧
+ááN > ã˦
+ààN > ã˨
+e > e
+é > e˦
+è > e˨
+ee > e˧˨
+ée > e˦˧
+eè > e˧˩
+èe > e˩˧
+éé > e˦
+èè > e˨
+i > i
+í > i˦
+ì > i˨
+ii > i˧˨
+íi > i˦˧
+iì > i˧˩
+ìi > i˩˧
+íí > i˦
+ìì > i˨
+iN > ĩ
+íN > ĩ˦
+ìN > ĩ˨
+iiN > ĩ˧˨
+íiN > ĩ˦˧
+iìN > ĩ˧˩
+ìiN > ĩ˩˧
+ííN > ĩ˦
+ììN > ĩ˨
+o > o
+ó > o˦
+ò > o˨
+oo > o˧˨
+óo > o˦˧
+oò > o˧˩
+òo > o˩˧
+óó > o˦
+òò > o˨
+u > u
+// ü has a value of its own too: a letter that is only known inside gü would be read as a plain u everywhere
+ü > u
+ú > u˦
+ù > u˨
+uu > u˧˨
+úu > u˦˧
+uù > u˧˩
+ùu > u˩˧
+úú > u˦
+ùù > u˨
+uN > ũ
+úN > ũ˦
+ùN > ũ˨
+uuN > ũ˧˨
+úuN > ũ˦˧
+uùN > ũ˧˩
+ùuN > ũ˩˧
+úúN > ũ˦
+ùùN > ũ˨
+b > β
+bb > βː
+c > k
+c > s / _[eiéíèì]
+ch > t͡ʃ
+cch > t͡ʃː
+chr > ʈ͡ʂ
+cchr > ʈ͡ʂː
+cn > kn
+cu > kw / _[aeiáéíàèì]
+d > d
+f > f
+g > ɡ
+gu > ɡ / _[eiéíèì]
+gu > ɡʷ / _[aáà]
+gü > ɡʷ
+h > ʔ
+hu > w / _[aeiáéíàèì]
+j > h
+k > k
+kk > kː
+kw > kʷ
+kkw > kʷː
+l > l
+ll > lː
+m > m
+mm > mː
+n > n
+nn > nː
+N > n
+nd > nd
+ng > ŋɡ
+ngu > ŋɡʷ / _[aáà]
+ngü > ŋɡʷ
+ngw > ŋɡʷ
+ñ > ɲ
+p > p
+q > k
+qu > k / _[eiéíèì]
+r > ɾ
+rr > r
+s > s
+t > t
+tt > tː
+ts > t͡s
+v > β
+w > w
+x > ʃ
+xx > ʃː
+y > j
+yy > jː
+z > s
+ʼ > ʔ
+- > 0
+
+[stress]
+none
+
+[words]
+// Spanish "and"
+y i
+herodes eɾodes
+hora oɾa
+
+[num]
+%main
+0: cero
+1: ngòoj
+2: bbìi
+3: bàhni
+4: kàhan
+5: ùhunj
+6: bàtanj
+7: cchìj
+8: ttùn
+9: ùn
+10: cchìh
+11: chàn
+12: chùbìj
+13: chàhnìj
+14: chìkàhanj
+15/15: chìnùh[ >%p>]
+20/20: kò[ >%p>]
+40/20: bbìj xia[ >%p>]
+60/20: bàhnij xia[ >%p>]
+80/20: kàhan xia[ >%p>]
+100: siéntúu[ >>]
+200: << siéntúu[ >>]
+1000: míi[ >>]
+2000: << míi[ >>]
+1000000: =%none=
+%p
+1: yàn
+2: bbìj
+3: bàhnij
+4: kàhanj
+5: ùnh
+6: bàtànj
+7: cchìj
+8: ttùn
+9: ùn
+10: cchìh
+11: chàn
+12: chùbìj
+13: chàhnìj
+14: chìkàhanj
+15: chìnùh[ >%p>]

@@ -1,11 +1,11 @@
 // Ladino (Judaeo-Spanish) in the Latin spelling of Aki Yerushalayim (1979), Istanbul reading. The older x (= ʃ) is read as well.
-// Letter values written from general knowledge, no description opened; checked against the dev part of lad_latn_broad and
+// Letter values checked with es.wikipedia.org "Idioma judeoespañol" (letter table of Aki Yerushalayim) and against the dev part of lad_latn_broad and
 // wikt_lad.
-// One letter one sound: k, s (never z), z, sh ʃ, j ʒ, dj d͡ʒ, ch t͡ʃ, ny ñ ɲ, y j, h ḥ x (Hebrew, Arabic; mute only in old spellings), v v, b b.
-// Stress is not written: penult after a vowel, n or s, else last; the past -o and the loans in -a from Turkish are not shown.
-// The Hebrew alphabet (Rashi, square letters) is not read.
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Ladino"; milyones as in the Tatoeba
-// sentences.
+// One letter one sound: k, s (never z), z, sh ʃ, j ʒ, dj d͡ʒ, ch t͡ʃ, ny ñ ɲ, y j, h ḥ x (mute only in old spellings), v v, b b.
+// Stress is not written: penult after a vowel, n or s, else last; last in nouns in -ion -yon -zon -son (nasion, razon, korason, milyon), not in verbs (kantaron); the past -o and the loans in -a from Turkish are not shown.
+// Only the Latin alphabet is read.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Ladino" (A. Quintana); milyones as in the Tatoeba
+// sentences. 300 to 900 and the i after a hundred or a thousand follow the pattern of the attested words; for 500 no source was found.
 name = Ladino
 alias = lad-latn judaeo-spanish
 script = Latn
@@ -91,11 +91,14 @@ n > m / _[pb]
 j > 0 / _j
 
 [stress]
+-1 o / (j|z|s|ɲ)_n#
 penult / _{K}+[aeiou][ns]?#
 penult / _[aeiou][ns]?#
 last
 
 [words]
+dia dˈia
+dias dˈias
 i i
 no nˈo
 o o
@@ -130,12 +133,15 @@ el la los las un una de del en kon por para i o ke se me te le les mos vos lo su
 13: tredje
 14: katorze
 15: kinze
-16: diezisesh
+16: dizisesh
 17: dizisiete
 18: diziocho
 19: dizimueve
 20: vente
-21: vente i >>
+21: venti>>
+22: ventidós
+23: ventitrés
+24: venti>>
 30: trenta
 31: trenta i >>
 40: kuarenta
@@ -171,3 +177,12 @@ el la los las un una de del en kon por para i o ke se me te le les mos vos lo su
 + = mas
 € = euro
 $ = dolar
+
+[units]
+// words: no source found for this language, borrowed: the Spanish words, spelled with s and k
+km = kilometro, kilometros
+m = metro, metros
+cm = sentimetro, sentimetros
+kg = kilo, kilos
+g = gramo, gramos
+l = litro, litros

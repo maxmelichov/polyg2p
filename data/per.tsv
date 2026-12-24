@@ -1,0 +1,2859 @@
+# What is said for the slash between an amount and the unit it is counted by (src/per.rs): language, symbols after the slash, words, words after money
+# where they are others; `{}` is the amount where it is not said first, `#` a number and its unit (300 kcal/100 g).
+# Written by tools/cldr_per.py from the Unicode CLDR, common/main (Unicode-3.0), and the words listed there.
+af	t,ton	per ton
+af	persoon	per persoon
+af	stuk	per stuk
+af	nag	per nag
+af	maand	per maand
+af	kg,kilogram	per kilogram
+af	g,gram	per gram
+af	mg,milligram	per milligram
+af	l,L,liter	per liter
+af	ml,mL,milliliter	per milliliter
+af	cl,cL,sentiliter	per sentiliter
+af	dl,dL,desiliter	per desiliter
+af	m²,m2	per vierkante meter
+af	cm²,cm2	per vierkante sentimeter
+af	km²,km2	per vierkante kilometer
+af	ha,hektaar	per hektaar
+af	m³,m3	per kubieke meter
+af	cm³,cm3	per kubieke sentimeter
+af	km,kilometer	per kilometer
+af	m,meter	per meter
+af	cm,sentimeter	per sentimeter
+af	h,uur	per uur
+af	min,min.,minuut	per minuut
+af	s,sekonde	per sekonde
+af	dag,dae	per dag
+af	week	per week
+af	md.	per maand
+af	kw.,kwe.,kwartaal	per kwartaal
+af	jaar	per jaar
+af	nagte	per nag
+af	#	per #
+ak	kg,kilograme	kilograme biara {}
+ak	g,grame	grame biara {}
+ak	km,kilomita	kilomita biara{}
+ak	m,mita	mita biara {}
+ak	cm,sɛntimita	sɛntimita biara {}
+ak	nnawɔtwe	nnawɔtwe biara {}
+ak	Bosome	bosome biara {}
+ak	mfeɛ	mfeɛ biara {}
+ak	anadwo	anadwo biara{}
+ar	#	لكل #
+ar	شخص,فرد	لكل شخص
+ar	قطعة	لكل قطعة
+ar	ليلة	في الليلة
+ar	كيلو	لكل كيلو
+ar	kg,كغ,كجم,كغم,كلغ,كيلوغرام	لكل كيلوغرام
+ar	g,غ,غم,جم,غرام	لكل غرام
+ar	mg,ملغ,ملجم,مغ,مغم,مليغرام	لكل مليغرام
+ar	l,L,ل,لتر	لكل لتر
+ar	ml,mL,مل,ملتر,مليلتر	لكل مليلتر
+ar	cl,cL,سنتيلتر	لكل سنتيلتر
+ar	dl,dL,ديسيلتر	لكل ديسيلتر
+ar	m²,m2,م²,م2	لكل متر مربع
+ar	cm²,cm2,سم²	لكل سنتيمتر مربع
+ar	km²,km2,كم²,كم2	لكل كيلومتر مربع
+ar	ha,هكتار	لكل هكتار
+ar	m³,m3,م³,م3	لكل متر مكعب
+ar	cm³,cm3,سم³	لكل سنتيمتر مكعب
+ar	km,كم,كيلومتر	لكل كيلومتر
+ar	m,م,متر	لكل متر
+ar	cm,سم,سنتيمتر	لكل سنتيمتر
+ar	h,س,ساعة	في الساعة
+ar	min,دقيقة	كل دقيقة
+ar	s,ث,ثانية	في الثانية
+ar	يوم	في اليوم
+ar	أسبوع,أسابيع	في الأسبوع
+ar	شهر	في الشهر
+ar	سنة	في السنة
+ar	ليالي	في الليلة
+as	kg,কিগ্ৰা,কিলোগ্ৰাম	প্ৰতি কিলোগ্ৰাম
+as	g,গ্ৰাঃ,গ্ৰাম	প্ৰতি গ্ৰাম
+as	mg,মিলিগ্ৰাম	প্ৰতি মিলিগ্ৰাম
+as	l,L,লিঃ,লিটাৰ	প্ৰতি লিটাৰ
+as	ml,mL,মিলিলিটাৰ	প্ৰতি মিলিলিটাৰ
+as	cl,cL,ছেণ্টিলিটাৰ	প্ৰতি ছেণ্টিলিটাৰ
+as	dl,dL,ডেচিলিটাৰ	প্ৰতি ডেচিলিটাৰ
+as	m²,m2	বৰ্গ মিটাৰ
+as	cm²,cm2	বৰ্গ ছেণ্টিমিটাৰ
+as	km²,km2	প্ৰতি বৰ্গ কিলোমিটাৰ
+as	m³,m3	প্ৰতি ঘন মিটাৰ
+as	cm³,cm3	প্ৰতি ঘন ছেণ্টিমিটাৰ
+as	km,কিলোমিটাৰ	প্ৰতি কিলোমিটাৰ
+as	m,মিঃ,মিটাৰ	প্ৰতি মিটাৰ
+as	cm,ছেণ্টিমিটাৰ	প্ৰতি ছেণ্টিমিটাৰ
+as	h,ঘণ্টা	প্ৰতি {} ঘণ্টা
+as	min,মিনিট	প্ৰতি {} মিনিট
+as	s,ছেকেণ্ড	প্ৰতি {} ছেকেণ্ড
+as	দিন	প্ৰতি দিন
+as	সপ্তাহ	প্ৰতি {} সপ্তাহ
+as	মাহ	প্ৰতি {} মাহ
+as	বছৰ	প্ৰতি {} বছৰ
+as	#	প্ৰতি #
+ast	kg,quilogramu	per quilogramu
+ast	g,gramu	per gramu
+ast	mg,miligramu	per miligramu
+ast	l,L,llitru	per llitru
+ast	ml,mL,milillitru	per milillitru
+ast	cl,cL,centillitru	per centillitru
+ast	dl,dL,decillitru	per decillitru
+ast	m²,m2	per metru cuadráu
+ast	cm²,cm2	per centímetru cuadráu
+ast	km²,km2	per quilómetru cuadráu
+ast	ha,hectárea	per hectárea
+ast	m³,m3	per metru cúbicu
+ast	cm³,cm3	per centímetru cúbicu
+ast	km,quilómetru	per quilómetru
+ast	m,metru	per metru
+ast	cm,centímetru	por centímetru
+ast	h,hr,hrs,hora	per hora
+ast	min,mins,minutu	per minutu
+ast	s,seg,segs,segundu	per segundu
+ast	día,díes	per día
+ast	sel,sels,selmana	per selmana
+ast	mes,meses	per mes
+ast	añ,añs,añu	per añu
+ast	#	per #
+ba	kg,кг,килограмм	килограммға
+ba	g,г,грамм	граммға
+ba	l,L,л,литр	литрға
+ba	m²,m2,м²,м2	квадрат метрға {}
+ba	cm²,cm2,см²,см2	квадрат сантиметрға {}
+ba	km²,km2,км²,км2	квадрат километрға {}
+ba	m³,m3,м³,м3	куб метрға
+ba	cm³,cm3,см³,см3	куб сантиметрға
+ba	km,км,километр	километрға {}
+ba	m,м,метр	метрға {}
+ba	ай	айына
+be	t,т,тона,тону	на тону	за тону
+be	чал.,чалавек,чалавека	на чалавека	за чалавека
+be	шт.,шт,штука,штуку	на штуку	за штуку
+be	ноч	за ноч
+be	kg,кг,кілаграм	за кілаграм
+be	g,г,грам	за грам
+be	mg,мг,міліграм	за міліграм
+be	l,L,л,літр	на літр	за літр
+be	ml,mL,мл,мілілітр	на мілілітр	за мілілітр
+be	cl,cL,сл,сантылітр	на сантылітр	за сантылітр
+be	dl,dL,дл,дэцылітр	на дэцылітр	за дэцылітр
+be	m²,m2,м²,м2	на квадратны метр	за квадратны метр
+be	cm²,cm2,см²,см2	на квадратны сантыметр	за квадратны сантыметр
+be	km²,km2,км²,км2	на квадратны кіламетр	за квадратны кіламетр
+be	ha,га,гектар	на гектар	за гектар
+be	m³,m3,м³,м3	на кубічны метр	за кубічны метр
+be	cm³,cm3,см³,см3	на кубічны сантыметр	за кубічны сантыметр
+be	km,км,кіламетр	на кіламетр	за кіламетр
+be	m,м,метр	на метр	за метр
+be	cm,см,сантыметр	на сантыметр	за сантыметр
+be	h,гадз,гадзіна	у гадзіну
+be	min,хв,хвіліна	у хвіліну
+be	s,с,секунда	у секунду
+be	сут,суткі	у суткі
+be	тыдз,тыдзень	у тыдзень
+be	мес.,месяц	у месяц
+be	кв.,квартал	у квартал
+be	год	у год
+be	ночы	за ноч
+be	#	за #
+bg	t,т,тон	на тон
+bg	човек	на човек
+bg	брой,бр.	за брой
+bg	нощ	на нощ
+bg	kg,кг,килограм	на килограм
+bg	g,г,грам	на грам
+bg	mg,мг,милиграм	на милиграм
+bg	l,L,л,литър	на литър
+bg	ml,mL,мл,милилитър	на милилитър
+bg	cl,cL,сл,сентилитър	на сентилитър
+bg	dl,dL,дл,децилитър	на децилитър
+bg	m²,m2,м²,м2	на квадратен метър
+bg	cm²,cm2,см²,см2	на квадратен сантиметър
+bg	km²,km2,км²,км2	на квадратен километър
+bg	ha,га,хектар	на хектар
+bg	m³,m3,м³,м3	на кубичен метър
+bg	cm³,cm3,см³,см3	на кубичен сантиметър
+bg	km,км,километър	на километър
+bg	m,м,метър	на метър
+bg	cm,см,сантиметър	на сантиметър
+bg	h,ч,час	за час
+bg	min,мин,минута	на минута
+bg	s,сек,с,секунда	за секунда
+bg	ден	на ден
+bg	седмица,седм.	на седмица
+bg	месец,мес.	на месец
+bg	тримес.,трим.,тримесечие	на тримесечие
+bg	год.,година	на година
+bg	нощи	на нощ
+bg	#	на #
+bgn	km,کیلومیتر	کیلومیترئ تا
+bgn	m,میتر	میترئ تا
+bgn	h,ساعت	ساعتئ تا
+bgn	min,دقیقه	دقیقه‌ای تا
+bgn	s,ث,ثانیه	ثانیه‌ای تا
+bgn	روچ	روچئ تا
+bgn	هفته‌گ	هفته‌گئ تا
+bgn	ماه	به ماه‌ای تا
+bgn	سال	سالئ تا
+blo	kg,kiloogram	kiloogram nɩ
+blo	g,gram	gram nɩ
+blo	l,L,litri	ɩlitri nɩ
+blo	m²,m2	mɛta bʊyɛ bʊyɛ nɩ
+blo	cm²,cm2	sɛntimɛta bʊyɛ bʊyɛ nɩ
+blo	km²,km2	kiloomɛta bʊyɛ bʊyɛ nɩ
+blo	m³,m3	ɩmɛta bʊyɛ bʊriu nɩ
+blo	cm³,cm3	ɩsɛntimɛta bʊye bʊriu nɩ
+blo	km,kiloomɛta	kiloomɛta nɩ
+blo	m,mɛta	mɛta nɩ
+blo	cm,sɛntimɛta	sɛntimɛta nɩ
+blo	h,gk,gkk,bkk,gakɔŋkɔŋɔ̀	gakɔŋkɔŋɔ̀ nɩ
+blo	min,gʊnaŋa,gŋ,aŋ	gʊnaŋa nɩ
+blo	s,gɩpi,gp,ɩp	gɩpi nɩ
+blo	ʊsh,ɩsh,ʊshilé	ʊshilé nɩ
+blo	bk,ɩbk,bɔkɔɩ	bɔkɔɩ nɩ
+blo	aŋɔrɔ,aŋr,ɩŋr	aŋɔrɔ nɩ
+blo	ɩŋɩ.,ɩŋɩ,ɩŋɔrɩriu	ɩŋɔrɩriu nɩ
+blo	gj.,bj.,gj,bj,gaja	gaja nɩ
+blo	gɩjibɔŋɔ,ɩjibɔŋɔ	gɩjibɔŋɔ nɩ
+bn	kg,কেজি,কিলোগ্রাম	প্রতি কিলোগ্রাম
+bn	g,গ্রাম,গ্রা:	প্রতি গ্রাম
+bn	mg,মিলিগ্রাম	প্রতি মিলিগ্রাম
+bn	l,L,লিটার	প্রতি লিটার
+bn	ml,mL,মিলিলিটার	প্রতি মিলিলিটার
+bn	cl,cL,সেন্টিলিটার	প্রতি সেন্টিলিটার
+bn	dl,dL,ডেসিলিটার	প্রতি ডেসিলিটার
+bn	m²,m2	প্রতি বর্গ মিটার
+bn	cm²,cm2	প্রতি বর্গ সেন্টিমিটার
+bn	km²,km2	প্রতি বর্গ কিলোমিটার
+bn	ha,হেক্টর	প্রতি হেক্টর
+bn	m³,m3	প্রতি কিউবিক মিটার
+bn	cm³,cm3	প্রতি কিউবিক সেন্টিমিটার
+bn	km,কিমি,কিলোমিটার	প্রতি কিলোমিটার
+bn	m,মি,মিটার	প্রতি মিটার
+bn	cm,সেমি,সেন্টিমিটার	প্রতি সেন্টিমিটার
+bn	h,ঘণ্টা,ঘ:,ঘঃ	প্রতি ঘণ্টা
+bn	#	প্রতি #
+br	kg,c'hilogramm	dre gilogramm
+br	g,gramm	dre cʼhramm
+br	mg,miligramm	dre miligramm
+br	l,L,litr	dre litr
+br	ml,mL,mililitr	dre mililitr
+br	cl,cL,santilitr	dre santilitr
+br	dl,dL,desilitr	dre desilitr
+br	m²,m2	dre vetr karrez
+br	cm²,cm2	dre santimetr karrez
+br	km²,km2	dre gilometr karrez
+br	ha,hektar	dre hektar
+br	m³,m3	dre vetr diñs
+br	cm³,cm3	dre santimetr diñs
+br	km,c'hilometr	dre gilometr
+br	m,metr	dre vetr
+br	cm,santimetr	dre santimetr
+br	h,eur	dre eur
+br	min,munut	dre vunut
+br	s,eilenn	dre eilenn
+br	deiz	dre zeiz
+br	sizh.,sizhun	dre sizhun
+br	miz	dre viz
+br	trim.,trimiziad	dre drimiziad
+br	bl.,bloaz	dre vloaz
+br	nozvezh,nozv.	dre nozvezh
+bs	kg,kilogram	po kilogramu
+bs	g,gram	po gramu
+bs	l,L,litar	po litru
+bs	m²,m2	po kvadratnom metru
+bs	cm²,cm2	po kvadratnom centimetru
+bs	km²,km2	po kvadratnom kilometru
+bs	m³,m3	po kubnom metru
+bs	cm³,cm3	po kubnom centimetru
+bs	km,kilometar	po kilometru
+bs	m,metar	po metru
+bs	cm,centimetar	po centimetru
+bs	h,sat	na sat
+bs	min,min.,minuta	po minuti
+bs	s,sek.,sekunda	po sekundi
+bs	dan,dana	dnevno
+bs	sedm.,sedmica	sedmično
+bs	mj.,mjesec	mjesečno
+bs	god.,godina	godišnje
+bs	noć,noći	po noći
+ca	t,tona	per tona
+ca	persona,pers.	per persona
+ca	unitat,u.	per unitat
+ca	kWh	per quilowatt hora
+ca	kg,quilogram	per quilogram
+ca	g,gram	per gram
+ca	mg,mil·ligram	per mil·ligram
+ca	l,L,litre	per litre
+ca	ml,mL,mil·lilitre	per mil·lilitre
+ca	cl,cL,centilitre	per centilitre
+ca	dl,dL,decilitre	per decilitre
+ca	m²,m2	per metre quadrat
+ca	cm²,cm2	per centímetre quadrat
+ca	km²,km2	per quilòmetre quadrat
+ca	ha,hectàrea	per hectàrea
+ca	m³,m3	per metre cúbic
+ca	cm³,cm3	per centímetre cúbic
+ca	km,quilòmetre	per quilòmetre
+ca	m,metre	per metre
+ca	cm,centímetre	per centímetre
+ca	h,hora	per hora
+ca	min,minut	per minut
+ca	s,segon	per segon
+ca	dia,dies	per dia
+ca	setm.,setmana	per setmana
+ca	mes	per mes
+ca	trim.,trimestre	per trimestre
+ca	any,anys	per any
+ca	nit,nits	per nit
+ca	#	per #
+ccp	kg,𑄇𑄬𑄎𑄨,𑄇𑄨𑄣𑄮𑄉𑄳𑄢𑄟𑄴	𑄛𑄳𑄢𑄧𑄖𑄨 𑄇𑄨𑄣𑄮𑄉𑄳𑄢𑄟𑄴
+ccp	g,𑄉𑄳𑄢𑄟𑄴	𑄛𑄳𑄢𑄧𑄖𑄨 𑄉𑄳𑄢𑄟𑄴
+ccp	mg,𑄟𑄨𑄣𑄨𑄉𑄳𑄢𑄟𑄴	𑄛𑄳𑄢𑄧𑄖𑄨 𑄟𑄨𑄣𑄨𑄉𑄳𑄢𑄟𑄴
+ccp	l,L,𑄣𑄨𑄑𑄢𑄴	𑄛𑄳𑄢𑄧𑄖𑄨 𑄣𑄨𑄑𑄢𑄴
+ccp	ml,mL,𑄟𑄨𑄣𑄨𑄣𑄨𑄑𑄢𑄴	𑄛𑄳𑄢𑄧𑄖𑄨 𑄟𑄨𑄣𑄨𑄣𑄨𑄑𑄢𑄴
+ccp	cl,cL,𑄥𑄬𑄚𑄴𑄑𑄨𑄣𑄨𑄑𑄢𑄴	𑄛𑄳𑄢𑄧𑄖𑄨 𑄥𑄬𑄚𑄴𑄑𑄨𑄣𑄨𑄑𑄢𑄴
+ccp	dl,dL,𑄓𑄬𑄥𑄨𑄣𑄨𑄑𑄢𑄴	𑄛𑄳𑄢𑄧𑄖𑄨 𑄓𑄬𑄥𑄨𑄣𑄨𑄑𑄢𑄴
+ccp	m²,m2	𑄛𑄳𑄢𑄧𑄖𑄨 𑄝𑄧𑄢𑄴𑄉𑄧 𑄟𑄨𑄑𑄢𑄬 {}
+ccp	cm²,cm2	𑄛𑄳𑄢𑄧𑄖𑄨 𑄝𑄧𑄢𑄴𑄉𑄧 𑄥𑄬𑄚𑄴𑄑𑄨𑄟𑄨𑄑𑄢𑄴
+ccp	km²,km2	𑄛𑄳𑄢𑄧𑄖𑄨 𑄝𑄧𑄢𑄴𑄉𑄧 𑄇𑄨𑄣𑄮𑄟𑄨𑄑𑄢𑄴𑄢𑄳𑄠 {}
+ccp	m³,m3	𑄛𑄳𑄢𑄧𑄖𑄨 𑄇𑄨𑄅𑄪𑄝𑄨𑄇𑄴 𑄟𑄨𑄑𑄢𑄴
+ccp	cm³,cm3	𑄛𑄳𑄢𑄧𑄖𑄨 𑄇𑄨𑄅𑄪𑄝𑄨𑄇𑄴 𑄥𑄬𑄚𑄴𑄑𑄨𑄟𑄨𑄑𑄢𑄴
+ccp	km,𑄇𑄨𑄟𑄨,𑄇𑄨𑄣𑄮𑄟𑄨𑄑𑄢𑄴	𑄛𑄳𑄢𑄧𑄖𑄨 𑄇𑄨𑄣𑄮𑄟𑄨𑄑𑄢𑄴
+ccp	m,𑄟𑄨,𑄟𑄨𑄑𑄢𑄴	𑄛𑄳𑄢𑄧𑄖𑄨 𑄟𑄨𑄑𑄢𑄴
+ccp	cm,𑄥𑄬𑄟𑄨,𑄥𑄬𑄚𑄴𑄑𑄨𑄟𑄨𑄑𑄢𑄴	𑄛𑄳𑄢𑄧𑄖𑄨 𑄥𑄬𑄚𑄴𑄑𑄨𑄟𑄨𑄑𑄢𑄴
+ccp	h,𑄊𑄧𑄚𑄴𑄑,𑄊𑄂,𑄊𑄧𑄚𑄴𑄘	𑄛𑄳𑄢𑄧𑄖𑄨 𑄊𑄧𑄚𑄴𑄘
+ccp	𑄘𑄨𑄚𑄴	𑄘𑄨𑄚𑄴 𑄟𑄉𑄬𑄚𑄬
+ccp	#	𑄛𑄳𑄢𑄧𑄖𑄨 #
+ce	cm,см,сантиметр	сантиметрехь
+ce	h,сахь.,сахьт	сахьтехь
+ce	min,мин,минот	минотехь
+ce	s,сек,с,секунд	секундехь
+ce	де	дийнахь
+ce	кӀир.,кӀ.,кӀира	кӀиранахь
+ce	бут.,бутт	баттахь
+ce	шо	шарахь
+ceb	kg	kada kilogramo
+ceb	g	kada gramo
+ceb	mg	kada ka milligram
+ceb	l,L	kada litro
+ceb	ml,mL	kada ka milliliter
+ceb	cl,cL	kada ka centiliter
+ceb	dl,dL	kada ka deciliter
+ceb	m²,m2	kada metro kwadrado
+ceb	cm²,cm2	kada sentimetro kwadrado
+ceb	km²,km2	kada kilometro kwadrado
+ceb	ha	kada ka ektarya
+ceb	m³,m3	kada cubic meter
+ceb	cm³,cm3	kada cubic centimeter
+ceb	km	kada kilometro
+ceb	m	kada metro
+ceb	cm	kada sentimetro
+ceb	h,oras	kada oras
+ceb	min,minuto	kada minuto
+ceb	s,segundo	kada segundo
+ceb	adlaw	kada adlaw
+ceb	semana	kada semana
+ceb	buwan	kada buwan
+ceb	tuig	kada tuig
+chr	kg	ᎠᎦᏴᎵ ᎤᏍᏗ ᎤᏓᎨᏒ ᎢᏳᏓᎵ
+chr	g	ᎤᏍᏗ ᎤᏓᎨᏒ ᎢᏳᏓᎵ
+chr	mg	ᎾᎿ ᏌᏉ ᎢᏯᎦᎨᎵᏁᎢ ᎤᏍᏗ ᎤᏓᎨᏒ
+chr	l,L,ᎢᏳᏆᏗᏅᏛ	ᎢᏳᏆᏗᏅᏛ ᎢᏳᏓᎵ
+chr	ml,mL	ᎾᎿ ᏌᏉ ᎢᏯᎦᎨᎵᏁᎢ ᎵᏔᎢ
+chr	cl,cL	ᎾᎿ ᎤᏍᏗ ᎵᏔᎢ
+chr	dl,dL	ᎾᎿ ᏌᏉ ᎢᏳᎾᏓᎢ ᏍᎪᎯ ᎢᏳᏆᏗᏅᏛ
+chr	m²,m2	ᏅᎩ ᏧᏅᏏᏱ ᎠᏟᎶᏍᏗ ᎢᏳᏓᎵ
+chr	cm²,cm2	ᏅᎩ ᎤᏍᏗ ᎠᏟᎶᏍᏗ ᎢᏳᏓᎵ
+chr	km²,km2	ᏅᎩ ᏧᏅᏏᏱ ᎠᎦᏴᎵ ᎠᏟᎶᏍᏗ ᎢᏳᏓᎵ
+chr	ha	ᎾᎿ ᎮᏔ ᏑᏟᎶᏛ
+chr	m³,m3	ᏅᎩ ᏧᏅᏏᏯ ᎠᏟᎶᏍᏗ ᎢᏳᏓᎵ
+chr	cm³,cm3	ᏅᎩ ᏧᏅᏏᏯ ᎤᏍᏗ ᎠᏟᎶᏍᏗ ᎢᏳᏓᎵ
+chr	km,ᎠᏗ	ᎠᎦᏴᎵ ᎠᏟᎶᏍᏗ ᎢᏳᏓᎵ
+chr	m,ᎠᏟ,ᎠᏟᎶᏍᏗ	ᎠᏟᎶᏍᏗ ᎢᏳᏓᎵ
+chr	cm,ᎢᏳ	ᎤᏍᏗ ᎠᏟᎶᏗ ᎢᏳᏓᎵ
+chr	h,Ꮡ,ᏑᏟ,ᏑᏟᎶᏓ	ᏑᏟᎶᏓ ᎢᏳᏓᎵ
+chr	min,ᎢᏯᏔ,ᎢᏯᏔᏬᏍᏔᏅ	ᎢᏯᏔᏬᏍᏔᏅ ᎢᏳᏓᎵ
+chr	s,ᎠᏎ,ᎠᏎᏢ,ᏗᏎᏢ	ᎠᏎᏢ ᎢᏳᏓᎵ
+chr	ᎢᎦ,ᏧᏒᎯᏓ	ᎢᎦ ᎢᏳᏓᎵ
+chr	ᏒᎾ,ᎢᏳᎾ,ᏒᎾᏙᏓᏆᏍᏗ	ᏒᎾᏙᏓᏆᏍᏗ ᎢᏳᏓᎵ
+chr	ᎧᎸᎢ,ᏗᎧᎸᎢ	ᎧᎸᎢ ᎢᏳᏓᎵ
+chr	ᎯᎸᏍᎩ,ᎩᏄᏘᏗ	ᎾᎿ ᎩᏄᏘᏗ
+chr	ᎤᏕ,ᏧᏕ,ᎤᏕᏘᏴᏌᏗᏒᎢ	ᎤᏕᏘᏴᏌᏗᏒᎢ ᎢᏳᏓᎵ
+cop	ⲛⲓⲉⲃⲇⲱⲙⲁⲥ	ⲕⲁⲧⲁ ⲉⲃⲇⲱⲙⲁⲥ
+cop	ϩⲁⲛⲣⲟⲙⲡⲓ	ⲕⲁⲧⲁ ⲣⲟⲙⲡⲓ
+cs	t,tuna,tunu	na tunu	za tunu
+cs	osoba,osobu,os.	na osobu	za osobu
+cs	kus,ks	na kus	za kus
+cs	noc	za noc
+cs	hod.,hod	za hodinu
+cs	měs.	za měsíc
+cs	kWh	na kilowatthodinu	za kilowatthodinu
+cs	kg,kilogram	na kilogram	za kilogram
+cs	g,gram	na gram	za gram
+cs	mg,miligram	na miligram	za miligram
+cs	l,L,litr	na litr	za litr
+cs	ml,mL,mililitr	na mililitr	za mililitr
+cs	cl,cL,centilitr	na centilitr	za centilitr
+cs	dl,dL,decilitr	na decilitr	za decilitr
+cs	m²,m2	na metr čtvereční	za metr čtvereční
+cs	cm²,cm2	na centimetr čtvereční	za centimetr čtvereční
+cs	km²,km2	na kilometr čtvereční	za kilometr čtvereční
+cs	ha,hektar	na hektar	za hektar
+cs	m³,m3	na metr krychlový	za metr krychlový
+cs	cm³,cm3	na centimetr krychlový	za centimetr krychlový
+cs	km,kilometr	na kilometr	za kilometr
+cs	m,metr	na metr	za metr
+cs	cm,centimetr	na centimetr	za centimetr
+cs	h,hodina,hodinu	za hodinu
+cs	min,minuta,minutu	za minutu
+cs	s,sekunda,sekundu	za sekundu
+cs	den,dnů	za den
+cs	týd.,týden	za týden
+cs	měsíc	za měsíc
+cs	čtvrtl.,kv.,čtvrtletí	za čtvrtletí
+cs	rok,let	za rok
+cs	nocí	za noc
+cs	#	na #	za #
+cy	kg,cilogram	y cilogram
+cy	g,gram	y gram
+cy	mg,miligram	y miligram
+cy	l,L,litr	y litr
+cy	ml,mL,mililitr	y mililitr
+cy	cl,cL,centilitr	y centilitr
+cy	dl,dL,decilitr	y decilitr
+cy	m²,m2	y metr sgwâr
+cy	cm²,cm2	y centimetr sgwâr
+cy	km²,km2	y cilometr sgwâr
+cy	ha,hectar	y hectar
+cy	m³,m3	y metr ciwbig
+cy	cm³,cm3	y centimetr ciwbig
+cy	km,cilometr	y cilometr
+cy	m,metr	y metr
+cy	cm,centimetr	y centimetr
+cy	h,a,awr	yr awr
+cy	min,mun,munud	y munud
+cy	s,eil,e,eiliad	yr eiliad
+cy	diwrnod	y diwrnod
+cy	ws,wythnos	yr wythnos
+cy	mis	y mis
+cy	bl,flwyddyn	y flwyddyn
+da	t.	per time
+da	ton	per ton
+da	person,pers.	per person
+da	stk.,stk,styk	per styk
+da	nat	per nat
+da	døgn	per døgn
+da	kWh	per kilowatt-time
+da	kg,kilogram	per kilogram
+da	g,gram	per gram
+da	mg,milligram	per milligram
+da	l,L,liter	per liter
+da	ml,mL,milliliter	per milliliter
+da	cl,cL,centiliter	per centiliter
+da	dl,dL,deciliter	per deciliter
+da	m²,m2,kvadratmeter	per kvadratmeter
+da	cm²,cm2,kvadratcentimeter	per kvadratcentimeter
+da	km²,km2,kvadratkilometer	per kvadratkilometer
+da	ha,hektar	per hektar
+da	m³,m3,kubikmeter	per kubikmeter
+da	cm³,cm3,kubikcentimeter	per kubikcentimeter
+da	km,kilometer	per kilometer
+da	m,meter	per meter
+da	cm,centimeter	per centimeter
+da	h,time	per time
+da	min,min.,minut	per minut
+da	s,sek.,sekund	per sekund
+da	dag,dage	per dag
+da	uge,uger	per uge
+da	md.,mdr.,måned	per måned
+da	kvt.,kvartal	per kvartal
+da	år	om året
+da	nætter	per nat
+da	#	per #
+de	t,Tonne	pro Tonne
+de	Nacht	pro Nacht
+de	Person,Pers.	pro Person
+de	Kopf	pro Kopf
+de	Stück,Stk.,Stk,St.	pro Stück
+de	qm	pro Quadratmeter
+de	Std.,Std	pro Stunde
+de	Min.	pro Minute
+de	Sek.	pro Sekunde
+de	Mt.	pro Monat
+de	kWh	pro Kilowattstunde
+de	kg,Kilogramm	pro Kilogramm
+de	g,Gramm	pro Gramm
+de	mg,Milligramm	pro Milligramm
+de	l,L,Liter	pro Liter
+de	ml,mL,Milliliter	pro Milliliter
+de	cl,cL,Zentiliter	pro Zentiliter
+de	dl,dL,Deziliter	pro Deziliter
+de	m²,m2,Quadratmeter	pro Quadratmeter
+de	cm²,cm2,Quadratzentimeter	pro Quadratzentimeter
+de	km²,km2,Quadratkilometer	pro Quadratkilometer
+de	ha,Hektar	pro Hektar
+de	m³,m3,Kubikmeter	pro Kubikmeter
+de	cm³,cm3,Kubikzentimeter	pro Kubikzentimeter
+de	km,Kilometer	pro Kilometer
+de	m,Meter	pro Meter
+de	cm,Zentimeter	pro Zentimeter
+de	h,Stunde	pro Stunde
+de	min,Minute	pro Minute
+de	s,Sekunde	pro Sekunde
+de	Tg.,Tag	pro Tag
+de	Wo.,Woche	pro Woche
+de	Mon.,Monat	pro Monat
+de	Quart.,Quartal	pro Quartal
+de	Jahr	pro Jahr
+de	Nächte	pro Nacht
+de	#	pro #
+dsb	kg,kilogram	na kilogram
+dsb	g,gram	na gram
+dsb	mg,miligram	na miligram
+dsb	l,L,liter	na liter
+dsb	ml,mL,mililiter	na mililiter
+dsb	cl,cL,centiliter	na centiliter
+dsb	dl,dL,deciliter	na deciliter
+dsb	m²,m2	na kwadratny meter
+dsb	cm²,cm2	na kwadratny centimeter
+dsb	km²,km2	na kwadratny kilometer
+dsb	ha,hektar	na hektar
+dsb	m³,m3	na kubikny meter
+dsb	cm³,cm3	na kubikny centimeter
+dsb	km,kilometer	na kilometer
+dsb	m,meter	na meter
+dsb	cm,centimeter	na centimeter
+dsb	h,góź.,góźina	na góźinu
+dsb	min,min.,minuta	za minutu
+dsb	s,sek.,sekunda	na sekundu
+dsb	dn.,źeń	wob źeń
+dsb	tyź.,tyźeń	wob tyźeń
+dsb	mjas.,mjasec	wob mjasec
+dsb	kwart.,kw.,kwartal	na kwartal
+dsb	lěto	wob lěto
+dsb	noc,nocow,pśenocowanje	na pśenocowanje
+dsb	#	na #
+el	t,τόνο	ανά τόνο
+el	άτομο	ανά άτομο
+el	τεμ.,τεμάχιο	ανά τεμάχιο
+el	βράδυ	ανά βράδυ
+el	ώρα	ανά ώρα
+el	λεπτό	ανά λεπτό
+el	kg,κιλό,κιλά,χιλιόγραμμο	ανά χιλιόγραμμο
+el	g,γρ.,γραμμάριο	ανά γραμμάριο
+el	mg,χιλιοστόγραμμο	ανά χιλιοστόγραμμο
+el	l,L,λ.,λίτ.,λίτρο	ανά λίτρο
+el	ml,mL,χιλιοστόλιτρο	ανά χιλιοστόλιτρο
+el	cl,cL,εκατοστόλιτρο	ανά εκατοστόλιτρο
+el	dl,dL,δεκατόλιτρο	ανά δεκατόλιτρο
+el	m²,m2,τ.μ.	ανά τετραγωνικό μέτρο
+el	cm²,cm2,τ.εκ.	ανά τετραγωνικό εκατοστό
+el	km²,km2,τ.χλμ.	ανά τετραγωνικό χιλιόμετρο
+el	ha,εκτ.,εκτάριο	ανά εκτάριο
+el	m³,m3	ανά κυβικό μέτρο
+el	cm³,cm3	ανά κυβικό εκατοστό
+el	km,χλμ.,χιλιόμετρο	ανά χιλιόμετρο
+el	m,μ.,μέτρο	ανά μέτρο
+el	cm,εκ.,εκατοστό	ανά εκατοστό
+el	h,ώ	ανά ώρα
+el	min	ανά λεπτό
+el	s,δευτ.,δ,δευτερόλεπτο	ανά δευτερόλεπτο
+el	ημ.,ημέρα,ημέρες	ανά ημέρα
+el	εβδ.,εβδομάδα	ανά εβδομάδα
+el	μήν.,μήνας,μήνα	ανά μήνα
+el	τέτ.,τέταρτο	ανά τέταρτο
+el	έτ.,έτος	ανά έτος
+el	νύχτ.,νύχτα	ανά νύχτα
+el	#	ανά #
+en	t,tonne	per tonne
+en	lb,pound	per pound
+en	oz,ounce	per ounce
+en	ft,foot	per foot
+en	sq ft,ft²,ft2	per square foot
+en	gal,gallon	per gallon
+en	mi,mile	per mile
+en	person	per person
+en	head	per head
+en	piece,pc	per piece
+en	mo,mo.	per month
+en	yr,yr.	per year
+en	hr,hr.	per hour
+en	wk,wk.	per week
+en	sq m	per square meter
+en	kg,kilogram	per kilogram
+en	g,gram	per gram
+en	mg,milligram	per milligram
+en	l,L,liter	per liter
+en	ml,mL,milliliter	per milliliter
+en	cl,cL,centiliter	per centiliter
+en	dl,dL,deciliter	per deciliter
+en	m²,m2	per square meter
+en	cm²,cm2	per square centimeter
+en	km²,km2	per square kilometer
+en	ha,hectare	per hectare
+en	m³,m3	per cubic meter
+en	cm³,cm3	per cubic centimeter
+en	km,kilometer	per kilometer
+en	m,meter	per meter
+en	cm,centimeter	per centimeter
+en	h,hour	per hour
+en	min,minute	per minute
+en	s,sec,second	per second
+en	day,days	per day
+en	wks,week	per week
+en	mth,mths,month	per month
+en	qtr,qtrs,quarter	per quarter
+en	yrs,year	per year
+en	night,nights	per night
+en	#	per #
+en-au	t,tonne	per tonne
+en-au	lb,pound	per pound
+en-au	oz,ounce	per ounce
+en-au	ft,foot	per foot
+en-au	sq ft,ft²,ft2	per square foot
+en-au	gal,gallon	per gallon
+en-au	mi,mile	per mile
+en-au	person	per person
+en-au	head	per head
+en-au	piece,pc	per piece
+en-au	mo,mo.	per month
+en-au	yr,yr.	per year
+en-au	hr,hr.	per hour
+en-au	wk,wk.	per week
+en-au	sq m	per square meter
+en-au	kg,kilogram	per kilogram
+en-au	g,gram	per gram
+en-au	mg,milligram	per milligram
+en-au	l,L,liter	per liter
+en-au	ml,mL,milliliter	per milliliter
+en-au	cl,cL,centiliter	per centiliter
+en-au	dl,dL,deciliter	per deciliter
+en-au	m²,m2	per square meter
+en-au	cm²,cm2	per square centimeter
+en-au	km²,km2	per square kilometer
+en-au	ha,hectare	per hectare
+en-au	m³,m3	per cubic meter
+en-au	cm³,cm3	per cubic centimeter
+en-au	km,kilometer	per kilometer
+en-au	m,meter	per meter
+en-au	cm,centimeter	per centimeter
+en-au	h,hour	per hour
+en-au	min,minute	per minute
+en-au	s,sec,second	per second
+en-au	day,days	per day
+en-au	wks,week	per week
+en-au	mth,mths,month	per month
+en-au	qtr,qtrs,quarter	per quarter
+en-au	yrs,year	per year
+en-au	night,nights	per night
+en-au	#	per #
+en-gb	t,tonne	per tonne
+en-gb	lb,pound	per pound
+en-gb	oz,ounce	per ounce
+en-gb	ft,foot	per foot
+en-gb	sq ft,ft²,ft2	per square foot
+en-gb	gal,gallon	per gallon
+en-gb	mi,mile	per mile
+en-gb	person	per person
+en-gb	head	per head
+en-gb	piece,pc	per piece
+en-gb	mo,mo.	per month
+en-gb	yr,yr.	per year
+en-gb	hr,hr.	per hour
+en-gb	wk,wk.	per week
+en-gb	sq m	per square meter
+en-gb	kg,kilogram	per kilogram
+en-gb	g,gram	per gram
+en-gb	mg,milligram	per milligram
+en-gb	l,L,liter	per liter
+en-gb	ml,mL,milliliter	per milliliter
+en-gb	cl,cL,centiliter	per centiliter
+en-gb	dl,dL,deciliter	per deciliter
+en-gb	m²,m2	per square meter
+en-gb	cm²,cm2	per square centimeter
+en-gb	km²,km2	per square kilometer
+en-gb	ha,hectare	per hectare
+en-gb	m³,m3	per cubic meter
+en-gb	cm³,cm3	per cubic centimeter
+en-gb	km,kilometer	per kilometer
+en-gb	m,meter	per meter
+en-gb	cm,centimeter	per centimeter
+en-gb	h,hour	per hour
+en-gb	min,minute	per minute
+en-gb	s,sec,second	per second
+en-gb	day,days	per day
+en-gb	wks,week	per week
+en-gb	mth,mths,month	per month
+en-gb	qtr,qtrs,quarter	per quarter
+en-gb	yrs,year	per year
+en-gb	night,nights	per night
+en-gb	#	per #
+es	t,tonelada	por tonelada
+es	persona,pers.	por persona
+es	unidad,ud.,ud,u.	por unidad
+es	kWh	por kilovatio hora
+es	kg,kilogramo	por kilogramo
+es	g,gramo	por gramo
+es	mg,miligramo	por miligramo
+es	l,L,litro	por litro
+es	ml,mL,mililitro	por mililitro
+es	cl,cL,centilitro	por centilitro
+es	dl,dL,decilitro	por decilitro
+es	m²,m2	por metro cuadrado
+es	cm²,cm2	por centímetro cuadrado
+es	km²,km2	por kilómetro cuadrado
+es	ha,hectárea	por hectárea
+es	m³,m3	por metro cúbico
+es	cm³,cm3	por centímetro cúbico
+es	km,kilómetro	por kilómetro
+es	m,metro	por metro
+es	cm,centímetro	por centímetro
+es	h,hora	por hora
+es	min,minuto	por minuto
+es	s,segundo	por segundo
+es	día	por día
+es	sem.,sem,semana	por semana
+es	mes	por mes
+es	trim.,trim,trimestre	por trimestre
+es	año	por año
+es	noche,noches	por noche
+es	#	por #
+et	tonn	tonni kohta
+et	mg	milligrammi kohta
+et	ml,mL	milliliitri kohta
+et	cl,cL	sentiliitri kohta
+et	dl,dL	detsiliitri kohta
+et	ha	hektari kohta
+et	kvartal	kvartali kohta
+et	inimene,in.	inimese kohta
+et	tk,tk.,tükk	tüki kohta
+et	öö	öö kohta
+et	kWh	kilovatt-tunni kohta
+et	100 g	saja grammi kohta
+et	100 ml	saja milliliitri kohta
+et	100 km	saja kilomeetri kohta
+et	kg,kilogramm	kilogrammi kohta
+et	g,gramm	grammi kohta
+et	milligramm	milligrammi kohta
+et	l,L,liiter	liitri kohta
+et	milliliiter	milliliitri kohta
+et	sentiliiter	sentiliitri kohta
+et	detsiliiter	detsiliitri kohta
+et	m²,m2,ruutmeeter	ruutmeetri kohta
+et	cm²,cm2,ruutsentimeeter	ruutsentimeetri kohta
+et	km²,km2,ruutkilomeeter	ruutkilomeetri kohta
+et	hektar	hektari kohta
+et	m³,m3,kuupmeeter	kuupmeetri kohta
+et	cm³,cm3,kuupsentimeeter	kuupsentimeetri kohta
+et	km,kilomeeter	kilomeetri kohta
+et	m,meeter	meetri kohta
+et	cm,sentimeeter	sentimeetri kohta
+et	h,tund	tunnis
+et	min,minut	minutis
+et	s,sek,sekund	sekundis
+et	ööp,päev,päeva,ööpäev	ööpäevas
+et	näd,nädal	nädalas
+et	kuu,kuud	kuus
+et	kv	kvartali kohta
+et	aasta	aastas
+et	ööd	öö kohta
+eu	kg,kilogramo	kilogramo bakoitzeko
+eu	g,gramo	gramo bakoitzeko
+eu	l,L,litro	litro bakoitzeko
+eu	m²,m2	metro karratu bakoitzeko
+eu	cm²,cm2	zentimetro karratu bakoitzeko
+eu	km²,km2	kilometro karratu bakoitzeko
+eu	m³,m3	metro kubiko bakoitzeko
+eu	cm³,cm3	zentimetro kubiko bakoitzeko
+eu	km,kilometro	kilometro bakoitzeko
+eu	m,metro	metro bakoitzeko
+eu	cm,zentimetro	zentimetro bakoitzeko
+eu	h,ordu	ordu bakoitzeko
+eu	min,minutu	minutu bakoitzeko
+eu	s,segundo	segundo bakoitzeko
+eu	egun,egunak	egun bakoitzeko
+eu	aste,asteak	aste bakoitzeko
+eu	hil,hilabete,hilabeteak	hilabete bakoitzeko
+eu	laurden,laur.	laurden bakoitzeko
+eu	urte,urteak	urte bakoitzeko
+eu	gau,gauak	gau bakoitzeko
+fa	kg,کیلوگرم	در کیلوگرم
+fa	g,گرم	در گرم
+fa	mg,میلی‌گرم	در میلی‌گرم
+fa	l,L,لیتر	در لیتر
+fa	ml,mL,میلی‌لیتر	در میلی‌لیتر
+fa	cl,cL,سانتی‌لیتر	در سانتی‌لیتر
+fa	dl,dL,دسی‌لیتر	در دسی‌لیتر
+fa	m²,m2	در متر مربع
+fa	cm²,cm2	در سانتی‌متر مربع
+fa	km²,km2	در کیلومتر مربع
+fa	ha,هکتار	در هکتار
+fa	m³,m3	در متر مکعب
+fa	cm³,cm3	در سانتی‌متر مکعب
+fa	km,کیلومتر	در کیلومتر
+fa	m,متر	در متر
+fa	cm,سانتی‌متر	در سانتی‌متر
+fa	h,ساعت	در ساعت
+fa	min,دقیقه	در دقیقه
+fa	s,ثانیه	در ثانیه
+fa	روز	در روز
+fa	هفته	در هفته
+fa	ماه	در ماه
+fa	سه‌ماه,سه‌ماهه	در سه‌ماه
+fa	سال	در سال
+fa	شب	در شب
+fa	#	در #
+fi	tonni	tonnia kohti
+fi	kg,kilo	kilogrammaa kohti
+fi	g	grammaa kohti
+fi	mg	milligrammaa kohti
+fi	l,L,litra	litraa kohti
+fi	ml,mL	millilitraa kohti
+fi	dl,dL	desilitraa kohti
+fi	m²,m2,neliö	neliömetriä kohti
+fi	km²,km2	neliökilometriä kohti
+fi	ha	hehtaaria kohti
+fi	m³,m3	kuutiometriä kohti
+fi	m	metriä kohti
+fi	km	kilometriä kohti
+fi	h,t,tunti	tunnissa
+fi	min	minuutissa
+fi	s	sekunnissa
+fi	pv,pv.,päivä,vrk	päivässä
+fi	vk,vko,viikko	viikossa
+fi	kk,kk.,kuukausi	kuukaudessa
+fi	v,v.,vuosi	vuodessa
+fi	yö	yössä
+fi	hlö,hlö.,henkilö	henkilöä kohti
+fi	kpl,kpl.,kappale	kappaletta kohti
+fi	kWh	kilowattituntia kohti
+fi	100 g	sataa grammaa kohti
+fi	100 ml	sataa millilitraa kohti
+fi	100 km	sataa kilometriä kohti
+fi	kilogramma	kilogrammaa kohti
+fi	gramma	grammaa kohti
+fi	milligramma	milligrammaa kohti
+fi	millilitra	millilitraa kohti
+fi	desilitra	desilitraa kohti
+fi	neliömetri	neliömetriä kohti
+fi	neliökilometri	neliökilometriä kohti
+fi	hehtaari	hehtaaria kohti
+fi	kuutiometri	kuutiometriä kohti
+fi	kilometri	kilometriä kohti
+fi	metri	metriä kohti
+fi	minuutti	minuutissa
+fi	sekunti	sekunnissa
+fi	yöt	yössä
+fo	kg,kilogramm	fyri hvørt kilogramm
+fo	g,gramm	fyri hvørt gramm
+fo	mg,milligramm	fyri hvørt milligramm
+fo	l,L,litur	fyri hvønn litur
+fo	ml,mL,millilitur	fyri hvønn millilitur
+fo	cl,cL,sentilitur	fyri hvønn sentilitur
+fo	dl,dL,desilitur	fyri hvønn desilitur
+fo	m²,m2,fermetur	fyri hvønn fermetur
+fo	cm²,cm2,fersentimetur	fyri hvønn fersentimetur
+fo	km²,km2,ferkilometur	fyri hvønn ferkilometur
+fo	ha,hektari	fyri hvønn hektari
+fo	m³,m3,kubikkmetur	fyri hvønn kubikkmetur
+fo	cm³,cm3,kubikksentimetur	fyri hvønn kubikksentimetur
+fo	km,kilometur	fyri hvønn kilometur
+fo	m,metur	fyri hvønn metur
+fo	cm,sentimetur	fyri hvønn sentimetur
+fo	h,tími	um tíman
+fo	min,min.,minuttur	um minuttin
+fo	s,sek.,sekund	um sekundi
+fo	dagur	um dagin
+fo	vi.,vika	um vikuna
+fo	mnð.,mánaður	um mánan
+fo	ár	um ári
+fo	#	fyri hvørt #
+fr	t,tonne	par tonne
+fr	personne,pers.	par personne
+fr	pièce	par pièce
+fr	hab.,habitant	par habitant
+fr	kWh	par kilowattheure
+fr	kg,kilogramme	par kilogramme
+fr	g,gramme	par gramme
+fr	mg,milligramme	par milligramme
+fr	l,L,litre	par litre
+fr	ml,mL,millilitre	par millilitre
+fr	cl,cL,centilitre	par centilitre
+fr	dl,dL,décilitre	par décilitre
+fr	m²,m2	par mètre carré
+fr	cm²,cm2	par centimètre carré
+fr	km²,km2	par kilomètre carré
+fr	ha,hectare	par hectare
+fr	m³,m3	par mètre cube
+fr	cm³,cm3	par centimètre cube
+fr	km,kilomètre	par kilomètre
+fr	m,mètre	par mètre
+fr	cm,centimètre	par centimètre
+fr	h,heure	par heure
+fr	min,minute	par minute
+fr	s,seconde	par seconde
+fr	j,jour	par jour
+fr	sem.,semaine	par semaine
+fr	mois	par mois
+fr	trim.,trimestre	par trimestre
+fr	an,ans	par an
+fr	nuit,nuits	par nuit
+fr	#	par #
+fy	kg,kilogram	per kilogram
+fy	g,gram	per gram
+fy	l,L,liter	per liter
+fy	m²,m2	per fjouwerkante meter
+fy	km²,km2	per fjouwerkante kilometer
+fy	ha,hektare	per hektare
+fy	km,kilometer	per kilometer
+fy	m,meter	per meter
+fy	cm,sm,sentimeter	per sentimeter
+fy	h,oere	per oere
+fy	min,minút	per minút
+fy	s,sek.,sekonde	per sekonde
+fy	dei,deien	per dei
+fy	wk,wkn,wike	per wike
+fy	mn,moanne	per moanne
+fy	jr,jier	per jier
+ga	kg,chileagram	sa chileagram
+ga	g,ghram	sa ghram
+ga	mg,mhilleagram	sa mhilleagram
+ga	l,L,lítear	sa lítear
+ga	ml,mL,mhillilítear	sa mhillilítear
+ga	cl,cL,cheintilítear	sa cheintilítear
+ga	dl,dL,deicilítear	sa deicilítear
+ga	m²,m2	sa mhéadar cearnach
+ga	cm²,cm2	sa cheintiméadar cearnach
+ga	km²,km2	sa chiliméadar cearnach
+ga	ha,heicteár	sa heicteár
+ga	m³,m3	sa mhéadar ciúbach
+ga	cm³,cm3	sa cheintiméadar ciúbach
+ga	km,chiliméadar	sa chiliméadar
+ga	m,mhéadar	sa mhéadar
+ga	cm,cheintiméadar	sa cheintiméadar
+ga	min,nóim	sa nóim
+ga	s,soic	sa soic
+ga	lá	sa lá
+ga	scht	sa scht
+ga	mí,mhí	sa mhí
+ga	ctú,cna,ceathrú	sa ceathrú
+ga	bl,bhliain	sa bhliain
+ga	oíche,oí	san oíche
+ga	#	sa #
+gd	kg,chileagram	sa chileagram
+gd	g,ghram	sa ghram
+gd	mg,mhiligram	sa mhiligram
+gd	l,L,liotair	san liotair
+gd	ml,mL,mhililiotair	san mhililiotair
+gd	cl,cL,cheudailiotair	san cheudailiotair
+gd	dl,dL,deicheamh-liotair	san deicheamh-liotair
+gd	m²,m2	sa mheatair cheàrnagach
+gd	cm²,cm2	sa cheudameatair cheàrnagach
+gd	km²,km2	sa chilemeatair cheàrnagach
+gd	m³,m3	sa mheatair chiùbach
+gd	cm³,cm3	sa cheudameatair chiùbach
+gd	km,chilemeatair	sa chilemeatair
+gd	m,mheatair	sa mheatair
+gd	cm,cheudameatair	sa cheudameatair
+gd	h,uair	san uair
+gd	min,mion,mhion,mhionaid	sa mhionaid
+gd	s,d,diog	san diog
+gd	là,latha	san latha
+gd	sn,shn,seachdain	san t-seachdain
+gd	mhìos,mìos	sa mhìos
+gd	bl,bhlia,blia,bhliadhna	sa bhliadhna
+gd	#	sa #
+gl	persoa	por persoa
+gl	unidade	por unidade
+gl	kg,quilogramo	por quilogramo
+gl	g,gramo	por gramo
+gl	mg,miligramo	por miligramo
+gl	l,L,litro	por litro
+gl	ml,mL,mililitro	por mililitro
+gl	cl,cL,centilitro	por centilitro
+gl	dl,dL,decilitro	por decilitro
+gl	m²,m2	por metro cadrado
+gl	cm²,cm2	por centímetro cadrado
+gl	km²,km2	por quilómetro cadrado
+gl	ha,hectárea	por hectárea
+gl	m³,m3	por metro cúbico
+gl	cm³,cm3	por centímetro cúbico
+gl	km,quilómetro	por quilómetro
+gl	m,metro	por metro
+gl	cm,centímetro	por centímetro
+gl	h,hora	por hora
+gl	min,minuto	por minuto
+gl	s,segundo	por segundo
+gl	día,días	por día
+gl	sem.,semana	por semana
+gl	mes,meses	por mes
+gl	trim.,tr.,trimestre	por trimestre
+gl	ano,anos	por ano
+gl	noite,noites	por noite
+gl	#	por #
+gu	kg,કિગ્રા,કિલોગ્રામ	પ્રતિ કિલોગ્રામ
+gu	g,ગ્રામ,ગ્રા	પ્રતિ ગ્રામ
+gu	mg,મિગ્રા,મિલિગ્રામ	પ્રતિ મિલિગ્રામ
+gu	l,L,લિ,લિટર	પ્રતિ લિટર
+gu	ml,mL,મિલિલીટર	પ્રતિ મિલિલીટર
+gu	cl,cL,સેન્ટિલીટર	પ્રતિ સેન્ટિલીટર
+gu	dl,dL,ડેસિલીટર	પ્રતિ ડેસિલીટર
+gu	m²,m2,ચો.મીટર	પ્રતિ ચોરસ મીટર
+gu	cm²,cm2,ચો.સેમી	પ્રતિ ચોરસ સેન્ટિમીટર
+gu	km²,km2,ચો.કિમી	પ્રતિ ચોરસ કિમી
+gu	ha,હેક્ટર	પ્રતિ હેક્ટર
+gu	m³,m3	પ્રતિ ઘન મીટર
+gu	cm³,cm3	પ્રતિ ઘન સેન્ટિમીટર
+gu	km,કિમી,કિલોમીટર	પ્રતિ કિલોમીટર
+gu	m,મી,મીટર	પ્રતિ મીટર
+gu	cm,સેમી,સેન્ટિમીટર	પ્રતિ સેન્ટિમીટર
+gu	h,કલાક,ક	પ્રતિ કલાક
+gu	min,મિનિટ	પ્રતિ મિનિટ
+gu	s,સેકંડ,સે	પ્રતિ સેકંડ
+gu	દિવસ	પ્રતિ દિવસ
+gu	અઠ.,અઠવાડિયું	પ્રતિ અઠવાડિયું
+gu	માસ,મહિનો,મહિના	પ્રતિ મહિનો
+gu	ત્રિ,ત્રિમાસિક	પ્રતિ ત્રિમાસિક
+gu	વર્ષ	પ્રતિ વર્ષ
+gu	#	પ્રતિ #
+ha	kg,kilogiram	a kilogiram
+ha	g,giram	a giram
+ha	mg,milligiram	a milligiram
+ha	l,L,lita	a lita
+ha	ml,mL,millimita	a millimita
+ha	cl,cL,sL,sentilita	a sentilita
+ha	dl,dL,desilita	a desilita
+ha	m²,m2	a sikwaya mita
+ha	cm²,cm2	a sikwaya sentimita
+ha	km²,km2	a sikwaya kilomita
+ha	ha,hk,hekta	a hekta
+ha	m³,m3	a kubic mita
+ha	cm³,cm3	a kubik sentimita
+ha	km,kilomita	a kilomita
+ha	m,mita	a mita
+ha	cm,sm,sentimita	a sentimita
+ha	h,saʼa,s,sa′a	a saʼa
+ha	min,mnt,minti	a minti
+ha	d,daƙiƙa	a daƙiƙa
+ha	rana,Rnk.	a rana
+ha	mk,mkn,mako	a mako
+ha	wat,wtnn,wata	a wata
+ha	kwt,kwtc,kwata	a kwata
+ha	shkr,shkru,shekara	a shekara
+ha	dare,darare	a dare
+hi	व्यक्ति	प्रति व्यक्ति
+hi	पीस	प्रति पीस
+hi	रात	प्रति रात
+hi	घंटा,घंटे	प्रति घंटा
+hi	माह	प्रति माह
+hi	किलो,किग्रा	प्रति किलोग्राम
+hi	kg,कि॰ग्रा॰,किलोग्राम	प्रति किलोग्राम
+hi	g,ग्रा॰,ग्रा,ग्राम	प्रति ग्राम
+hi	mg,मि॰ग्रा॰,मिग्रा,मिलीग्राम	प्रति मिलीग्राम
+hi	l,L,ली॰,ली,लीटर	प्रति लीटर
+hi	ml,mL,मिली,मिलीलीटर	प्रति मिलीलीटर
+hi	cl,cL,सें॰ली॰,सेंली,सेंटीलीटर	प्रति सेंटीलीटर
+hi	dl,dL,डे॰ली॰,डेली,डेसीलीटर	प्रति डेसीलीटर
+hi	m²,m2	प्रति वर्ग मीटर
+hi	cm²,cm2	प्रति वर्ग सेंटीमीटर
+hi	km²,km2	प्रति वर्ग किलोमीटर
+hi	ha,हे॰,हेक्टेयर	प्रति हेक्टेयर
+hi	m³,m3	प्रति घन मीटर
+hi	cm³,cm3	प्रति घन सेंटीमीटर
+hi	km,कि॰मी॰,किमी,किलोमीटर	प्रति किलोमीटर
+hi	m,मी,मीटर	प्रति मीटर
+hi	cm,सें॰मी॰,सेंमी,सेंटीमीटर	प्रति सेंटीमीटर
+hi	h,घं॰,घं	प्रति घंटा
+hi	min,मिनट	प्रति मिनट
+hi	s,से॰,से,सेकंड	प्रति सेकंड
+hi	दिन	प्रति दिन
+hi	सप्ताह	प्रति सप्ताह
+hi	महीना	प्रति माह
+hi	तिमा,तिमाही	प्रति तिमाही
+hi	वर्ष	प्रति वर्ष
+hi	रातें	प्रति रात
+hi	#	प्रति #
+hr	t,tona	po toni
+hr	kg	po kilogramu
+hr	g	po gramu
+hr	mg	po miligramu
+hr	l,L	po litri
+hr	ml,mL	po mililitru
+hr	dl,dL	po decilitru
+hr	m²,m2	po kvadratnom metru
+hr	km²,km2	po kvadratnom kilometru
+hr	ha	po hektaru
+hr	m³,m3	po kubnom metru
+hr	m	po metru
+hr	km	po kilometru
+hr	h,sat	na sat
+hr	min	u minuti
+hr	s	u sekundi
+hr	dan	na dan
+hr	tjedan	na tjedan
+hr	mjesec,mj.	na mjesec
+hr	godina,god.	na godinu
+hr	noć	po noći
+hr	noćenje	po noćenju
+hr	osoba,osobi,os.	po osobi
+hr	komad,kom.,kom	po komadu
+hr	#	na #
+hr	kilogram	po kilogramu
+hr	gram	po gramu
+hr	miligram	po miligramu
+hr	litra,litru	po litri
+hr	mililitar	po mililitru
+hr	decilitar	po decilitru
+hr	hektar	po hektaru
+hr	kilometar	po kilometru
+hr	metar	po metru
+hr	minuta,minutu	u minuti
+hr	sekunda,sekundu	u sekundi
+hr	dana	na dan
+hr	tj.	na tjedan
+hr	godinu	na godinu
+hr	noći	po noći
+hsb	kg,kilogram	na kilogram
+hsb	g,gram	na gram
+hsb	mg,miligram	na miligram
+hsb	l,L,liter	na liter
+hsb	ml,mL,mililiter	na mililiter
+hsb	cl,cL,centiliter	na centiliter
+hsb	dl,dL,deciliter	na deciliter
+hsb	m²,m2	na kwadratny meter
+hsb	cm²,cm2	na kwadratny centimeter
+hsb	km²,km2	na kwadratny kilometer
+hsb	ha,hektar	na hektar
+hsb	m³,m3	na kubikny meter
+hsb	cm³,cm3	na kubikny centimeter
+hsb	km,kilometer	na kilometer
+hsb	m,meter	na meter
+hsb	cm,centimeter	na centimeter
+hsb	h,hodź.,hodźina	na hodźinu
+hsb	min,min.,minuta	za minutu
+hsb	s,sek.,sekunda	na sekundu
+hsb	dź.,dn.,dźeń	wob dźeń
+hsb	tydź.,tydźeń	wob tydźeń
+hsb	měs.,měsac	wob měsac
+hsb	kwart.,kw.,kwartal	na kwartal
+hsb	lěto	wob lěto
+hsb	nóc,nocow,přenocowanje	na přenocowanje
+hsb	#	na #
+hu	#	per #
+hu	t,tonna	per tonna
+hu	fő	per fő
+hu	db	per darab
+hu	éj,éjszaka	per éjszaka
+hu	négyzetméter	per négyzetméter
+hu	kg,kilogramm,kilogrammot	per kilogramm
+hu	g,gramm,grammot	per gramm
+hu	mg,milligramm,milligrammot	per milligramm
+hu	l,L,liter,litert	per liter
+hu	ml,mL,milliliter,millilitert	per milliliter
+hu	cl,cL,centiliter,centilitert	per centiliter
+hu	dl,dL,deciliter,decilitert	per deciliter
+hu	m²,m2,négyzetmétert	per négyzetméter
+hu	cm²,cm2,négyzetcentiméter,négyzetcentimétert	per négyzetcentiméter
+hu	km²,km2,négyzetkilométer,négyzetkilométert	per négyzetkilométer
+hu	ha,hektár,hektárt	per hektár
+hu	m³,m3,köbméter,köbmétert	per köbméter
+hu	cm³,cm3,köbcentiméter,köbcentimétert	per köbcentiméter
+hu	km,kilométer,kilométert	per kilométer
+hu	m,méter,métert	per méter
+hu	cm,centiméter,centimétert	per centiméter
+hu	h,ó,óra,órát	per óra
+hu	min,perc,percet	per perc
+hu	s,mp,másodperc,másodpercet	per másodperc
+hu	nap,napot	per nap
+hu	hét,hetet	per hét
+hu	hó,hónap,hónapot	per hónap
+hu	n.év,negyedév,negyedévet	per negyedév
+hu	éjszakát	per éjszaka
+hy	kg,կգ,կիլոգրամ	կիլոգրամի վրա
+hy	g,գ,գրամ	գրամի վրա
+hy	l,L,լ,լիտր	լիտրի վրա
+hy	m²,m2,մ²	քառակուսի մետրի վրա
+hy	cm²,cm2,սմ²	քառակուսի սանտիմետրի վրա
+hy	km²,km2,կմ²	քառակուսի կիլոմետրի վրա
+hy	m³,m3,մ³	խորանարդ մետրի վրա
+hy	cm³,cm3,սմ³	խորանարդ սանտիմետրի վրա
+hy	km,կմ,կիլոմետր	կիլոմետրի վրա
+hy	m,մ,մետր	մետրի վրա
+hy	cm,սմ,սանտիմետր	սանտիմետրի վրա
+hy	h,ժ,ժամ	ժամում
+hy	min,րոպե	րոպեում
+hy	s,վրկ,վ,վայրկյան	վայրկյանում
+hy	օր	օրական {}
+hy	շաբ,շաբաթ	շաբաթական {}
+hy	ամս,ամիս	ամսական {}
+hy	տարի	տարեկան {}
+hy	գիշեր	գիշերը {}
+hyw	kg,կգ,կիլոգրամ	կիլոգրամի վրա
+hyw	g,գ,գրամ	գրամի վրա
+hyw	l,L,լ,լիտր	լիտրի վրա
+hyw	m²,m2,մ²	քառակուսի մետրի վրա
+hyw	cm²,cm2,սմ²	քառակուսի սանտիմետրի վրա
+hyw	km²,km2,կմ²	քառակուսի կիլոմետրի վրա
+hyw	m³,m3,մ³	խորանարդ մետրի վրա
+hyw	cm³,cm3,սմ³	խորանարդ սանտիմետրի վրա
+hyw	km,կմ,կիլոմետր	կիլոմետրի վրա
+hyw	m,մ,մետր	մետրի վրա
+hyw	cm,սմ,սանտիմետր	սանտիմետրի վրա
+hyw	h,ժ,ժամ	ժամում
+hyw	min,րոպե	րոպեում
+hyw	s,վրկ,վ,վայրկյան	վայրկյանում
+hyw	օր	օրական {}
+hyw	շաբ,շաբաթ	շաբաթական {}
+hyw	ամս,ամիս	ամսական {}
+hyw	տարի	տարեկան {}
+hyw	գիշեր	գիշերը {}
+ia	kg,kilogramma	per kilogramma
+ia	g,gramma	per gramma
+ia	mg,milligramma	per milligramma
+ia	l,L,litro	per litro
+ia	ml,mL,millilitro	per millilitro
+ia	cl,cL,centilitro	per centilitro
+ia	dl,dL,decilitro	per decilitro
+ia	m²,m2	per metro quadrate
+ia	cm²,cm2	per centimetro quadrate
+ia	km²,km2	per kilometro quadrate
+ia	ha,hectare	per hectare
+ia	m³,m3	per metro cubic
+ia	cm³,cm3	per centimetro cubic
+ia	km,kilometro	per kilometro
+ia	m,metro	per metro
+ia	cm,centimetro	per centimetro
+ia	h,hr,hora	per hora
+ia	min,minuta	per minuta
+ia	s,sec,secunda	per secunda
+ia	die,dies	per die
+ia	sept,septimana	per septimana
+ia	mense,menses	per mense
+ia	an,anno	per anno
+ia	#	per #
+id	t,ton	per ton
+id	orang	per orang
+id	buah,pcs	per buah
+id	malam	per malam
+id	kWh	per kilowatt-jam
+id	kg,kilogram	per kilogram
+id	g,gram	per gram
+id	mg,miligram	per miligram
+id	l,L,liter	per liter
+id	ml,mL,mililiter	per mililiter
+id	cl,cL,sentiliter	per sentiliter
+id	dl,dL,desiliter	per desiliter
+id	m²,m2	per meter persegi
+id	cm²,cm2	per sentimeter persegi
+id	km²,km2	per kilometer persegi
+id	ha,hektare	per hektare
+id	m³,m3	per meter kubik
+id	cm³,cm3	per sentimeter kubik
+id	km,kilometer	per kilometer
+id	m,meter	per meter
+id	cm,sentimeter	per sentimeter
+id	h,j,jam	per jam
+id	min,mnt,menit	per menit
+id	s,dtk,detik	per detik
+id	hr,hari	per hari
+id	mgg,minggu	per minggu
+id	bln,bulan	per bulan
+id	krt,kuartal	per kuartal
+id	thn,tahun	per tahun
+id	#	per #
+ig	kg,kilograms	kwa kilogram
+ig	g,gram	kwa gram
+ig	mg,milligrams	per milligrams
+ig	l,L,liter	kwa liter
+ig	ml,mL,milliliter	kwa milliliter
+ig	cl,cL,centiliter	kwa centiliter
+ig	dl,dL,deciliter	kwa deciliter
+ig	m²,m2	kwa square mita
+ig	cm²,cm2	kwa square centimita
+ig	km²,km2	per square kilomita
+ig	ha,hectare	kwa hectare
+ig	m³,m3	kwa cubic mita
+ig	cm³,cm3	kwa cubic centimita
+ig	km,kilomita	kwa kilomita
+ig	m,mita	kwa mita
+ig	cm,centimita	kwa centimita
+ig	h,awa	per Ọtụtụ awa
+ig	min,nkeji	kwa nkeji
+ig	s,sekọnd	kwa sekọnd
+ig	wks	kwa Izu
+ig	mths,Ọnwa	kwa Ọnwa
+ig	qtrs	per nkeji iri anọ
+ig	abali	kwa abali
+ig	#	kwa #
+is	kg,kílógramm	á kílógramm
+is	g,gramm	á gramm
+is	mg,milligramm	á milligramm
+is	l,L,lítri,lítra	á lítra
+is	ml,mL,millilítri,millilítra	á millilítra
+is	cl,cL,sentilítri,sentilítra	á sentilítra
+is	dl,dL,desilítri,desilítra	á desilítra
+is	m²,m2,fermetri,fermetra	á fermetra
+is	cm²,cm2,fersentimetri,fersentimetra	á fersentimetra
+is	km²,km2,ferkílómetri,ferkílómetra	á ferkílómetra
+is	ha,hektari,hektara	á hektara
+is	m³,m3,rúmmetri,rúmmetra	á rúmmetra
+is	cm³,cm3,rúmsentimetri,rúmsentimetra	á rúmsentimetra
+is	km,kílómetri,kílómetra	á kílómetra
+is	m,metri,metra	á metra
+is	cm,sentimetri,sentimetra	á sentimetra
+is	h,klst.,klukkustund	á klukkustund
+is	min,mín.,mínúta,mínútu	á mínútu
+is	s,sek.,sekúnda,sekúndu	á sekúndu
+is	dagur,dagar,dag	á dag
+is	vika,vikur,viku	á viku
+is	mán.,mánuður,mánuð	á mánuði
+is	ársfj.,ársfjórðungur,ársfjórðung	á ársfjórðungur
+is	ári,ár	á ári
+is	nótt,næt.,nætur	á nætur
+it	t,tonnellata	per tonnellata
+it	persona,pers.	a persona
+it	pezzo,pz.,pz	al pezzo
+it	kWh	per chilowattora
+it	kg,chilogrammo	per chilogrammo
+it	g,grammo	per grammo
+it	mg,milligrammo	per milligrammo
+it	l,L,litro	per litro
+it	ml,mL,millilitro	per millilitro
+it	cl,cL,centilitro	per centilitro
+it	dl,dL,decilitro	per decilitro
+it	m²,m2	per metro quadrato
+it	cm²,cm2	per centimetro quadrato
+it	km²,km2	per chilometro quadrato
+it	ha,ettaro	per ettaro
+it	m³,m3	per metro cubo
+it	cm³,cm3	per centimetro cubo
+it	km,chilometro	per chilometro
+it	m,metro	per metro
+it	cm,centimetro	per centimetro
+it	h,ora	all’ora
+it	min,minuto	al minuto
+it	s,secondo	al secondo
+it	giorno,giorni,gg	al giorno
+it	settimana,sett.	alla settimana
+it	mese,mesi	al mese
+it	trimestre,trim.	al trimestre
+it	anno,anni	all’anno
+it	notte,notti	a notte
+it	#	per #
+ja	t,トン	1トンあたり{}
+ja	kg	1キログラムあたり{}
+ja	g	1グラムあたり{}
+ja	mg	1ミリグラムあたり{}
+ja	l,L	1リットルあたり{}
+ja	ml,mL	1ミリリットルあたり{}
+ja	dl,dL	1デシリットルあたり{}
+ja	m²,m2,㎡	1平方メートルあたり{}
+ja	m³,m3	1立方メートルあたり{}
+ja	km²,km2	1平方キロメートルあたり{}
+ja	ha	1ヘクタールあたり{}
+ja	m	1メートルあたり{}
+ja	km	1キロメートルあたり{}
+ja	h,時間,時	1時間あたり{}
+ja	min,分	1分あたり{}
+ja	s,秒	1秒あたり{}
+ja	日	1日あたり{}
+ja	週	1週間あたり{}
+ja	月	1か月あたり{}
+ja	年	1年あたり{}
+ja	泊	1泊{}
+ja	人	1人あたり{}
+ja	個	1個あたり{}
+ja	kWh	1キロワット時あたり{}
+ja	#	#あたり{}
+ja	キログラム	1キログラムあたり{}
+ja	グラム	1グラムあたり{}
+ja	ミリグラム	1ミリグラムあたり{}
+ja	リットル	1リットルあたり{}
+ja	ミリリットル	1ミリリットルあたり{}
+ja	デシリットル	1デシリットルあたり{}
+ja	平方メートル	1平方メートルあたり{}
+ja	平方キロメートル	1平方キロメートルあたり{}
+ja	ヘクタール	1ヘクタールあたり{}
+ja	立方メートル	1立方メートルあたり{}
+ja	キロメートル	1キロメートルあたり{}
+ja	メートル	1メートルあたり{}
+ja	週間	1週間あたり{}
+ja	か月	1か月あたり{}
+jv	kg,kilogram	saben kilogram
+jv	g,gram	saben gram
+jv	mg,miligram	saben miligram
+jv	l,L,liter	saben liter
+jv	ml,mL,mililiter	saben mililiter
+jv	cl,cL,sentiliter	saben sentiliter
+jv	dl,dL,desiliter	saben desiliter
+jv	m²,m2	saben meter pesagi
+jv	cm²,cm2	saben sentimeter pesagi
+jv	km²,km2	saben kilometer pesagi
+jv	ha,hektar	saben hektar
+jv	m³,m3	saben meter kubik
+jv	cm³,cm3	saben sentimeter kubik
+jv	km,kilometer	saben kilometer
+jv	m,meter	saben meter
+jv	cm,sentimeter	saben sentimeter
+jv	h,jam,j	saben jam
+jv	min,mnt,menit	saben menit
+jv	s,dtk,detik	saben detik
+jv	dina	saben dina
+jv	peken	saben peken
+jv	sasi	saben sasi
+jv	seprapat	saben seprapat
+jv	taun	saben taun
+jv	wengi	saben wengi
+jv	#	saben #
+ka	kg,კგ,კილოგრამი	კილოგრამში
+ka	g,გ,გრამი	გრამში
+ka	l,L,ლ,ლიტრი	ლიტრში
+ka	m²,m2,მ²	კვადრატულ მეტრში
+ka	cm²,cm2,სმ²	კვადრატულ სანტიმეტრში
+ka	km²,km2,კმ²	კვადრატულ კილომეტრში
+ka	m³,m3,მ³	კუბურ მეტრში
+ka	cm³,cm3,სმ³	კუბურ სანტიმეტრში
+ka	km,კმ,კილომეტრი	კილომეტრში
+ka	m,მ,მეტრი	მეტრში
+ka	cm,სმ,სანტიმეტრი	სანტიმეტრში
+ka	h,სთ,საათი	საათში
+ka	min,წთ,წუთი	წუთში
+ka	s,წმ,წამი	წამში
+ka	დღე	დღეში
+ka	კვრ,კვირა	კვირაში
+ka	თვე	თვეში
+ka	წელი	წელში
+kea	kg,kilograma	pur kilograma
+kea	g,grama	pur grama
+kea	mg,miligrama	pur miligrama
+kea	l,L,litru	pur litru
+kea	ml,mL,mililitru	pur mililitru
+kea	cl,cL,sentilitru	pur sentilitru
+kea	dl,dL,desilitru	pur desilitru
+kea	m²,m2	pur metru kuadradu
+kea	cm²,cm2	pur sentímetru kuadradu
+kea	km²,km2	pur kilómetru kuadradu
+kea	ha,ektar	pur ektar
+kea	m³,m3	pur metru kúbiku
+kea	cm³,cm3	pur sentímetru kúbiku
+kea	km,kilómetru	pur kilómetru
+kea	m,metru	pur metru
+kea	cm,sentímetru	pur sentímetru
+kea	h,ora	pur ora
+kea	min,min.,minutu	pur minutu
+kea	s,sig.,sigundu	pur sigundu
+kea	dia	pur dia
+kea	sim.,simana	pur simana
+kea	mes	pur mes
+kea	anu	pur anu
+kea	#	pur #
+kek	h,hr	sut chi hoor
+kek	s,kkʼs,kk'sb'	sut chi kokʼ kʼasal
+kek	kutan,kutaneb'	sut chi kutan
+kek	pohebʼ	sut chi po
+kek	ch,chb',chihab'eb'	sut chi chihabʼ
+kek	qʼoqyin,q'oqyineb'	sut chi qʼoqyin
+kgp	kg,kirogrỹmỹ	kirogrỹmỹ ki
+kgp	g,grỹmỹ	grỹmỹ ki
+kgp	mg,mĩrigrỹmỹ	por mĩrigrỹmỹ
+kgp	l,L,r,ritru	ritru ki
+kgp	ml,mL,mĩriritru	por mĩriritru
+kgp	cl,cL,sẽntiritru	por sẽntiritru
+kgp	dl,dL,nesirituru	por nesirituru
+kgp	m²,m2	mẽturo pénogno ki
+kgp	cm²,cm2	sẽntimẽturo pénogno ki
+kgp	km²,km2	kiromẽturo pénogno ki
+kgp	ha,hegtar	por hegtar
+kgp	m³,m3	mẽturo kumiko ki
+kgp	cm³,cm3	sẽntimẽturo kumiko ki
+kgp	km,kiromẽturo	kiromẽturo ki
+kgp	m,mẽturo	mẽturo ki
+kgp	cm,sẽntimẽturo	sẽntimẽturo ki
+kgp	h,óra	óra {} ki
+kgp	min,mĩnũtu	mĩnũtu {} ki
+kgp	s,sig,sigũnu	sigũnu {} ki
+kgp	kurã	kurã {} ki
+kgp	sim.,simỹnỹ	simỹnỹ ki
+kgp	kysã	kysã {} ki
+kgp	prỹg	prỹg ki
+kk	h,сағ,сағат	сағатына {}
+kk	min,мин,минут	минутына {}
+kk	s,с,секунд	секундына {}
+kk	күн	күніне {}
+kk	ап.,апта	аптасына {}
+kk	ай	айына {}
+kk	жыл	жылына {}
+km	kg,គីឡូក្រាម	ក្នុងមួយគីឡូក្រាម
+km	g,ក្រាម	ក្នុងមួយក្រាម
+km	mg,មិល្លីក្រាម	ក្នុង មួយ មិល្លីក្រាម
+km	l,L,លីត្រ	ក្នុងមួយលីត្រ
+km	ml,mL,មិល្លីលីត្រ	ក្នុង មួយ មិល្លីលីត្រ
+km	cl,cL,សង់ទីលីត្រ	ក្នុង មួយ សង់ទីលីត្រ
+km	dl,dL,ដេស៊ីលីត្រ	ក្នុង មួយ ដេស៊ីលីត្រ
+km	m²,m2,ម².	ក្នុងមួយម៉ែត្រការ៉េ
+km	cm²,cm2,សង់ទីម៉ែត្រការ៉េ	ក្នុងមួយសង់ទីម៉ែត្រការ៉េ
+km	km²,km2,គ.ម².	ក្នុងមួយគីឡូម៉ែត្រ ការ៉េ
+km	ha,ហ.,ហិកតា	ក្នុង មួយ ហិកតា
+km	m³,m3,ម៉ែត្រគូប	ក្នុងមួយម៉ែត្រគូប
+km	cm³,cm3,សង់ទីម៉ែត្រគូប	ក្នុងមួយសង់ទីម៉ែត្រគូប
+km	km,គម,គីឡូម៉ែត្រ	ក្នុងមួយគីឡូម៉ែត្រ
+km	m,ម,ម៉ែត្រ	ក្នុងមួយម៉ែត្រ
+km	cm,សម,សង់ទីម៉ែត្រ	ក្នុងមួយសង់ទីម៉ែត្រ
+km	min,នាទី	ក្នុងមួយនាទី
+km	s,វិនាទី	ក្នុង មួយ វិនាទី
+km	ថ្ងៃ	ក្នុងមួយថ្ងៃ
+km	សប្តាហ៍,សប្ដាហ៍	ក្នុងមួយសប្តាហ៍
+km	ត្រី,ត្រីមាស	ក្នុង មួយ ត្រីមាស
+km	ឆ្នាំ	ក្នុងមួយឆ្នាំ
+km	យប់	ក្នុងមួយយប់
+kn	kg,ಕೆಜಿ,ಕಿಲೋಗ್ರಾಂ	ಪ್ರತಿ ಕಿಲೋಗ್ರಾಂಗೆ
+kn	g,ಗ್ರಾ,ಗ್ರಾಂ	ಪ್ರತಿ ಗ್ರಾಂಗೆ
+kn	mg,ಮಿ.ಗ್ರಾಂ	ಪ್ರತಿ ಮಿಲಿ ಗ್ರಾಂಗೆ
+kn	l,L,ಲೀ,ಲೀಟರ್,ಲೀಟರನ್ನು	ಪ್ರತಿ ಲೀಟರ್‌ಗೆ {}
+kn	m²,m2,ಮೀ²	ಚದರ ಮೀಟರ್‌ಗೆ {}
+kn	cm²,cm2,ಸೆಂ.ಮೀ²	ಪ್ರತಿ ಚದರ ಸೆಂಟಿಮೀಟರ್‌‌ಗೆ {}
+kn	km²,km2,ಕಿಮೀ²,ಚ.ಕಿಮೀ.	ಪ್ರತಿ ಚದರ ಕಿಲೋಮೀಟರ್‌ಗೆ {}
+kn	m³,m3,ಮೀ³	ಪ್ರತಿ ಘನ ಮೀಟರುಗಳಿಗೆ
+kn	cm³,cm3,ಸೆಮೀ³	ಪ್ರತಿ ಕ್ಯೂಬಿಕ್ ಸೆಂಟಿಮೀಟರ್‌ಗಳಿಗೆ {}
+kn	km,ಕಿ.ಮೀ,ಕಿಮೀ,ಕಿಲೋಮೀಟರ್	ಪ್ರತಿ ಕಿಲೋಮೀಟ‍ರ್‌ಗೆ {}
+kn	m,ಮೀ,ಮೀಟರ್,ಮೀಟರನ್ನು	ಪ್ರತಿ ಮೀಟರ್‌ಗೆ {}
+kn	cm,ಸೆಂಮೀ,ಸೆಮೀ,ಸೆಂಟಿಮೀಟರ್	ಪ್ರತಿ ಸೆಂಟಿಮೀಟರ್‌ಗೆ {}
+kn	h,ಗಂ,ಗಂಟೆ,ಗಂಟೆಯನ್ನು	ಪ್ರತಿ ಗಂಟೆಗೆ {}
+kn	min,ನಿಮಿ,ನಿಮಿಷ,ನಿಮಿಷವನ್ನು	ಪ್ರತಿ ನಿಮಿಷಕ್ಕೆ {}
+kn	s,ಸೆ,ಸೆಕೆಂ,ಸೆಕೆಂಡ್	ಪ್ರತಿ ಸೆಕೆಂಡ್‌ಗೆ {}
+kn	ದಿನ,ದಿನಗಳು,ದಿನವನ್ನು	ಪ್ರತಿ ದಿನಕ್ಕೆ
+kn	ವಾರ,ವಾರಗಳು,ವಾರವನ್ನು	ಪ್ರತಿ ವಾರಕ್ಕೆ
+kn	ತಿಂ.ಗಳು,ತಿಂಗಳು,ತಿಂಗಳನ್ನು	ಪ್ರತಿ ತಿಂಗಳಿಗೆ {}
+kn	ವರ್ಷ,ವರ್ಷಗಳು,ವರ್ಷವನ್ನು	ಪ್ರತಿ ವರ್ಷಕ್ಕೆ {}
+kn	ರಾತ್ರಿಗೆ,ರಾತ್ರಿಯು,ರಾತ್ರಿಗಳು,ರಾತ್ರಿ,ರಾತ್ರಿಯನ್ನು	ಪ್ರತಿ ರಾತ್ರಿಗೆ
+kn	#	ಪ್ರತಿ #
+ko	dl,dL	데시리터당 {}
+ko	t,톤	톤당 {}
+ko	kg	킬로그램당 {}
+ko	인,1인	1인당 {}
+ko	명	명당 {}
+ko	개	개당 {}
+ko	박	1박당 {}
+ko	월	한 달에 {}
+ko	일	하루에 {}
+ko	년	1년에 {}
+ko	kWh	킬로와트시당 {}
+ko	#	#당 {}
+ko	킬로그램	킬로그램당 {}
+ko	g,그램	그램당 {}
+ko	l,L,리터	리터당 {}
+ko	데시리터	데시리터당 {}
+ko	m²,m2,제곱미터	제곱미터당 {}
+ko	cm²,cm2,제곱센티미터	제곱센티미터당 {}
+ko	km²,km2,제곱킬로미터	제곱킬로미터당 {}
+ko	m³,m3,세제곱미터	세제곱미터당 {}
+ko	cm³,cm3,세제곱센티미터	세제곱센티미터당 {}
+ko	km,킬로미터	킬로미터당 {}
+ko	m,미터	미터당 {}
+ko	cm,센티미터	센티미터당 {}
+ko	h,시간	시간당 {}
+ko	개월	한 달에 {}
+kok	kg,किग्रा,किलोग्राम	दर किलोग्राम
+kok	g,ग्रा,ग्राम	दर ग्राम
+kok	mg,मिग्रा,मिलिग्राम	दर मिलिग्राम
+kok	ml,mL,मिलि,मिलिलिटर	दर मिलिलिटर
+kok	cl,cL,सेंटिलीटर	दर सेंटिलीटर
+kok	dl,dL,डेसिलीटर	दर डेसिलीटर
+kok	m²,m2,मी²	दर चौकोन मिटर {}
+kok	cm²,cm2,सेमी²	दर चौरस सेंटिमीटर {}
+kok	km²,km2,किमी²	दर चौकोन किलोमीटर {}
+kok	m³,m3,मी³	दर घन मीटर
+kok	cm³,cm3,सेमी³	दर घन सेंटिमीटर
+kok	km,किमी,किलोमीटर	दर किलोमीटर {}
+kok	m,मी,मीटर	दर मिटर {}
+kok	cm,सेमी,सेंटिमीटर	दर सेंटिमीटर {}
+kok	h,वर	दर वरा {}
+kok	min,मिनीट,मिन,मिण,मिणटां	दर मिनूट {}
+kok	s,से,सॅक,सॅकंड	दर सेकंद {}
+kok	दीस	दर दिसा {}
+kok	सप्तक,सप्त	दर सप्तकाक {}
+kok	म्ह,म्हयनो	दर म्हयनो {}
+kok	तिम्ह,तिम्हयनाळें	दर तिम्हयनाळें
+kok	वर्स,वर्सां	दर वर्स {}
+kok	रात,राती	दर रात {}
+ksh	kg,Kilogramm	pro Kilogramm
+ksh	g,Gramm	pro Gramm
+ksh	l,L,Liter	pro Liter
+ksh	m²,m2,Quadratmeter	pro Quadratmeter
+ksh	km²,km2,Quadratkilometer	pro Quadratkilometer
+ksh	ha,hektar	pro hektar
+ksh	km,Kilometer	pro Kilometer
+ksh	m,Meter	pro Meter
+ksh	cm,Zentimeter	pro Zentimeter
+ksh	h,Schtunde	pro Schtunde
+ksh	min,Menutte	pro Menutte
+ksh	s,Sekunde	pro Sekunde
+ksh	Dääsch	pro Dääsch
+ksh	Woche	pro Woche
+ksh	Mohnde	pro Mohnde
+ksh	Johre	pro Johre
+ku	m²,m2	serê metre kareyê
+ku	cm²,cm2	serê santîmetre kareyê
+ku	km²,km2	serê kîlometre kareyê
+ku	km,kîlometre	serê kîlometreyê
+ku	m,metre	serê metreyê
+ku	cm,santîmetre	serê santîmetreyê
+ky	kg,кг,килограмм	килограммына {}
+ky	g,г,гр,грамм	граммына {}
+ky	l,L,л,литр	литрине {}
+ky	m²,m2,м²,м2	чарчы метрине {}
+ky	cm²,cm2,см²,см2	чарчы сантиметрине {}
+ky	km²,km2,км²,км2	чарчы километрине {}
+ky	m³,m3,м³,м3	куб метрине {}
+ky	cm³,cm3,см³,см3	куб сантиметрине {}
+ky	km,км,километр	километрине {}
+ky	m,м,метр	метрине {}
+ky	cm,см,сантиметр	сантиметрине {}
+ky	h,ст,саат	саатына {}
+ky	min,мүн,мүнөт	мүнөтүнө {}
+ky	s,сек,секунд	секундуна {}
+ky	күн,кн	күнүнө {}
+ky	апт,ап,апта	аптасына {}
+ky	ай	айына {}
+ky	жыл	жылына {}
+lb	Dag	pro Dag
+lb	Mount	pro Mount
+lb	Joer	pro Joer
+lb	Persoun	pro Persoun
+lb	h,St.,st,Stonn	pro Stonn
+lb	s,Sek.,Sekonn	pro Sekonn
+lb	Mnt	pro Mount
+lij	neutte	pe neutte
+lld	m	al meter
+lo	kg,ກິໂລ,ກລ,ກິໂລກຣາມ	ຕໍ່ ກິໂລກຣາມ
+lo	g,ກຼ,ກຣາມ	ຕໍ່ ກຣາມ
+lo	mg,ມກ,ມິນລີກຣາມ	ຕໍ່ ມິນລີກຣາມ
+lo	l,L,ລິດ	ຕໍ່ ລິດ
+lo	ml,mL,ມິນລີລິດ	ຕໍ່ ມິນລີລິດ
+lo	cl,cL,ຊັງຕີລິດ	ຕໍ່ ຊັງຕີລິດ
+lo	dl,dL,ເດຊີລິດ	ຕໍ່ ເດຊີລິດ
+lo	m²,m2,ມ²,ຕາແມັດ	ຕໍ່ຕາແມັດ
+lo	cm²,cm2,ຊມ²,ຊັງຕີຕາແມັດ	ຕໍ່ຊັງຕີຕາແມັດ
+lo	km²,km2,ກມ²,ກິໂລຕາແມັດ	ຕໍ່ຕາກິໂລແມັດກ້ອນ
+lo	ha,ຮຕ.,ຮຕ,ເຮັກຕາ	ຕໍ່ ເຮັກຕາ
+lo	m³,m3,ມ³,ແມັດກ້ອນ	ຕໍ່ ແມັດກ້ອນ
+lo	cm³,cm3,ຊັງຕີແມັດກ້ອນ	ຕໍ່ ຊັງຕີແມັດກ້ອນ
+lo	km,ກມ,ກິໂລແມັດ	ຕໍ່ກິໂລແມັດ
+lo	m,ມ,ແມັດ	ຕໍ່ແມັດ
+lo	cm,ຊັງຕີແມັດ,ຊມ	ຕໍ່ຊັງຕີແມັດ
+lo	h,ຊົ່ວໂມງ	ຕໍ່ຊົ່ວໂມງ
+lo	min,ນາທີ,ນທ	ຕໍ່ນາທີ
+lo	s,ວິ,ວິນາທີ	ຕໍ່ວິນາທີ
+lo	ອາທິດ,ອທ.	ຕໍ່ອາທິດ
+lo	ເດືອນ	ຕໍ່ ເດືອນ
+lo	ໄຕມາດ	ຕໍ່ ໄຕມາດ
+lt	t,tona	tonai	už toną
+lt	kg	kilogramui	už kilogramą
+lt	g	gramui	už gramą
+lt	mg	miligramui
+lt	l,L	litre	už litrą
+lt	ml,mL	mililitre
+lt	dl,dL	decilitre
+lt	m²,m2	kvadratiniam metrui	už kvadratinį metrą
+lt	km²,km2	kvadratiniam kilometrui
+lt	ha	hektarui	už hektarą
+lt	m³,m3	kubiniame metre	už kubinį metrą
+lt	m	metrui	už metrą
+lt	km	kilometrui	už kilometrą
+lt	h,val.,val,valanda,valandą	per valandą
+lt	min,min.	per minutę
+lt	s,sek.	per sekundę
+lt	asm.,asmuo,asmeniui	asmeniui
+lt	žm.,žmogus,žmogui	žmogui
+lt	vnt.,vnt,vienetas	vienetui	už vienetą
+lt	naktis,naktį	per naktį	už naktį
+lt	kWh	kilovatvalandei	už kilovatvalandę
+lt	100 g	šimte gramų
+lt	100 ml	šimte mililitrų
+lt	100 km	šimtui kilometrų
+lt	kilogramas,kilogramą	kilogramui	už kilogramą
+lt	gramas,gramą	gramui	už gramą
+lt	miligramas,miligramą	miligramui
+lt	litras,litrą	litre	už litrą
+lt	mililitras,mililitrą	mililitre
+lt	decilitras,decilitrą	decilitre
+lt	hektaras,hektarą	hektarui	už hektarą
+lt	kilometras,kilometrą	kilometrui	už kilometrą
+lt	metras,metrą	metrui	už metrą
+lt	minutė,minutę	per minutę
+lt	sekundė,sekundę	per sekundę
+lt	diena,dieną	per dieną
+lt	sav.,savaitė,savaitę	per savaitę
+lt	mėn.,mėnuo,mėnesį	per mėnesį
+lt	metai,metus	per metus
+lt	nakt.	per naktį	už naktį
+lv	t,tonna,tonnu	uz tonnu	par tonnu
+lv	persona,pers.	uz personu	par personu
+lv	gab.,gab,gabals	uz gabalu	par gabalu
+lv	nakts	naktī	par nakti
+lv	kWh	uz kilovatstundu	par kilovatstundu
+lv	100 g	uz simts gramiem
+lv	100 ml	uz simts mililitriem
+lv	100 km	uz simts kilometriem
+lv	kg,kilograms,kilogramu	uz kilogramu	par kilogramu
+lv	g,grams,gramu	uz gramu	par gramu
+lv	mg,miligrams,miligramu	uz miligramu	par miligramu
+lv	l,L,litrs,litru	uz litru	par litru
+lv	ml,mL,mililitrs,mililitru	uz mililitru	par mililitru
+lv	cl,cL,centilitrs,centilitru	uz centilitru	par centilitru
+lv	dl,dL,decilitrs,decilitru	uz decilitru	par decilitru
+lv	m²,m2,kvadrātmetrs,kvadrātmetru	uz kvadrātmetru	par kvadrātmetru
+lv	cm²,cm2,kvadrātcentimetrs,kvadrātcentimetru	uz kvadrātcentimetru	par kvadrātcentimetru
+lv	km²,km2,kvadrātkilometrs,kvadrātkilometru	uz kvadrātkilometru	par kvadrātkilometru
+lv	ha,hektārs,hektāru	uz hektāru	par hektāru
+lv	m³,m3,kubikmetrs,kubikmetru	uz kubikmetru	par kubikmetru
+lv	cm³,cm3,kubikcentimetrs,kubikcentimetru	uz kubikcentimetru	par kubikcentimetru
+lv	km,kilometrs,kilometru	kilometrā	par kilometru
+lv	m,metrs,metru	metrā	par metru
+lv	cm,centimetrs,centimetru	centimetrā	par centimetru
+lv	h,st.,stunda,stundu	stundā
+lv	min,minūte,minūti	minūtē
+lv	s,sek.,sekunde,sekundi	sekundē
+lv	diena,dienu	dienā
+lv	ned.,nedēļa,nedēļu	nedēļā
+lv	mēn.,mēnesis,mēnesi	mēnesī
+lv	gads,gadu	gadā
+lv	naktis,nakti	naktī	par nakti
+mi	l,L,rita	ki te rita
+mi	ml,mL,ritamano	ki te ritamano
+mi	cl,cL,ritarau	ki te ritarau
+mi	m²,m2	ki te mita pūrua
+mi	cm²,cm2	ki te mitarau pūrua
+mi	km²,km2	ki te manomita pūrua
+mi	ha,heketea	ki te heketea
+mi	m³,m3	ki te mita pūtoru
+mi	cm³,cm3	ki te mitarau pūtoru
+mi	km,manomita	ki te manomita
+mi	m,mita	ki te mita
+mi	cm,mitarau	ki te mitarau
+mi	h,haora	i te haora
+mi	min,men,meneti	i te meneti
+mi	s,hēk,hēkona	i te hēkona
+mi	rā	i te rā
+mi	wiki	i te wiki
+mi	marama	i te marama
+mi	tau	i te tau
+mk	kg,кг,килограм	на килограм
+mk	g,г,грам	на грам
+mk	mg,мг,милиграм	на милиграм
+mk	l,L,л,литар	по литар
+mk	ml,mL,мл,милилитар	по милилитар
+mk	cl,cL,сл,центилитар	по центилитар
+mk	dl,dL,дл,децилитар	по децилитар
+mk	m²,m2,м²,м2	по квадратен метар
+mk	cm²,cm2,см²,см2	по квадратен сантиметар
+mk	km²,km2,км²,км2	по квадратен километар
+mk	ha,га,хектар	по хектар
+mk	m³,m3,м³,м3	на кубен метар
+mk	cm³,cm3,см³,см3	на кубен сантиметар
+mk	km,км,километар	на километар
+mk	m,м,метар	на метар
+mk	cm,см,сантиметар	на сантиметар
+mk	h,час	на час
+mk	min,мин.,минута	на минута
+mk	s,с,сек.,секунда	во секунда
+mk	ден,дена	дневно
+mk	сед.,седмица	седмично
+mk	мес.,месец	месечно
+mk	тримес.,тримесечје	на тримесечје
+mk	год.,година	годишно
+mk	ноќ,ноќи	на ноќ
+mk	#	на #
+mn	kg,кг,килограмм	килограмм тутамд {}
+mn	g,г,гр,грамм	грамм тутамд {}
+mn	l,L,л,литр	литр тутамд {}
+mn	m²,m2,м²,м2	квадрат метр тутамд {}
+mn	cm²,cm2,см²,см2	квадрат сантиметр тутамд {}
+mn	km²,km2,км²,км2	квадрат километр тутамд {}
+mn	m³,m3,м³,м3	куб метр тутамд {}
+mn	cm³,cm3,см³,см3,cм³	куб сантиметр тутамд {}
+mn	km,км,километр	километр тутамд {}
+mn	m,м,метр	метр тутамд {}
+mn	cm,см,сантиметр	сантиметр тутамд {}
+mr	kg,किग्रॅ,किलोग्रॅम,किलोग्रॅमला	दर किलोग्रॅम
+mr	g,ग्रॅ,ग्रॅम,ग्रॅमला	दर ग्रॅम
+mr	mg,मिग्रॅ,मिलिग्रॅम,मिलिग्रॅमला	दर मिलिग्रॅम
+mr	l,L,ली,लीटर,लीटरला	दर लीटर
+mr	ml,mL,मिली,मिलीलीटर,मिलीलीटरला	दर मिलीलीटर
+mr	cl,cL,सेंटीलीटर,सेंटीलीटरला	दर सेंटीलीटर
+mr	dl,dL,डेसीलीटर,डेसीलीटरला	दर डेसीलीटर
+mr	m²,m2,मी²	दर चौरस मीटर
+mr	cm²,cm2,सेंमी²	दर चौरस सेंटीमीटर
+mr	km²,km2,किमी²	पर चौरस किलोमीटर
+mr	ha,हेक्टर,हेक्टरला	दर हेक्टर
+mr	m³,m3,मी³	दर घन मीटर
+mr	cm³,cm3,सेंमी³	प्रति घन सेंटिमीटर
+mr	km,किमी,किलोमीटर,किलोमीटरला	दर किलोमीटर
+mr	m,मी,मीटर,मीटरला	दर मीटर
+mr	cm,सेंमी,सेंटीमीटर,सेंटीमीटरला	दर सेंटीमीटर
+mr	h,ता,तास,तासास	प्रति तास
+mr	min,मिनिट,मिनिटास	दर मिनिट
+mr	s,से,सेकंद,सेकंदास	प्रति सेकंद
+mr	दिवस,दिवसास	दर दिवशी
+mr	आठवडा,आठवड्यास	दर आठवडा
+mr	महिना,महिने,महिन्यास	दर महिना
+mr	तिमाही,तिमाहीस	दर तिमाही
+mr	वर्षी,वर्ष,वर्षे,वर्षास	दर वर्षी
+mr	रात्र,रात्री	प्रति रात्र
+mr	#	दर #
+mrh	h,d,dh,dawhzy	dawh kha lia {}
+mrh	min,mini,minizy	mini kha lia {}
+mrh	s,sekâzy	sekâ kha lia {}
+mrh	nohzy	noh kha lia {}
+mrh	ht,htzy,hâtazy	hâta kha lia {}
+mrh	thlzy,thlazy	thla kha lia {}
+mrh	kz,kôzy	kô kha lia {}
+mrh	zâ,zâzy	zâ kha lia {}
+ms	ton	setiap ton
+ms	orang	setiap orang
+ms	unit	setiap unit
+ms	malam	setiap malam
+ms	kg,kilogram	setiap kilogram
+ms	g,gram	setiap gram
+ms	mg,miligram	setiap miligram
+ms	l,L,liter	setiap liter
+ms	ml,mL,mililiter	setiap mililiter
+ms	cl,cL,sentiliter	setiap sentiliter
+ms	dl,dL,desiliter	setiap desiliter
+ms	m²,m2	setiap meter persegi
+ms	cm²,cm2	setiap sentimeter persegi
+ms	km²,km2	setiap kilometer persegi
+ms	ha,hektar	setiap hektar
+ms	m³,m3	setiap meter padu
+ms	cm³,cm3	setiap sentimeter padu
+ms	km,kilometer	setiap kilometer
+ms	m,meter	setiap meter
+ms	cm,sentimeter	setiap sentimeter
+ms	h,j,jam	sejam
+ms	min,minit	setiap minit
+ms	s,saat	sesaat
+ms	hari	setiap hari
+ms	mgu,minggu	setiap minggu
+ms	bln,bulan	setiap bulan
+ms	sk,suku	per suku
+ms	thn,tahun	setiap tahun
+ms	#	setiap #
+my	kg,ကီလိုဂရမ်	တစ်ကီလိုဂရမ်လျှင် {}
+my	g,ဂရမ်	တစ်ဂရမ်လျှင် {}
+my	l,L,လီတာ	တစ်လီတာလျှင် {}
+my	m²,m2,စတုရန်းမီတာ	တစ်စတုရန်းမီတာလျှင် {}
+my	cm²,cm2,စတုရန်းစင်တီမီတာ	တစ်စတုရန်းစင်တီမီတာလျှင် {}
+my	km²,km2,စတုရန်းကီလိုမီတာ	တစ်စတုရန်းကီလိုမီတာလျှင် {}
+my	m³,m3,ကုဗမီတာ	တစ်ကုဗမီတာလျှင် {}
+my	cm³,cm3,ကုဗစင်တီမီတာ	တစ်ကုဗစင်တီမီတာလျှင် {}
+my	km,ကီလိုမီတာ	တစ်ကီလိုမီတာလျှင် {}
+my	m,မီတာ	တစ်မီတာလျှင် {}
+my	cm,စင်တီမီတာ	တစ်စင်တီမီလာလျှင် {}
+my	h,နာရီ	တစ်နာရီလျှင် {}
+my	min,မိနစ်	တစ်မိနစ်လျှင် {}
+my	s,sec,စက္ကန့်	တစ်စက္ကန့်လျှင် {}
+my	ရက်	တစ်ရက်လျှင် {}
+my	ပတ်	တစ်ပတ်လျှင် {}
+my	နှစ်	တစ်နှစ်လျှင် {}
+nb	tonn	per tonn
+nb	person,pers.	per person
+nb	stk.,stk,stykk	per stykk
+nb	natt	per natt
+nb	dag	per dag
+nb	kWh	per kilowattime
+nb	kg,kilogram	per kilogram
+nb	g,gram	per gram
+nb	mg,milligram	per milligram
+nb	l,L,liter	per liter
+nb	ml,mL,milliliter	per milliliter
+nb	cl,cL,centiliter	per centiliter
+nb	dl,dL,desiliter	per desiliter
+nb	m²,m2,kvadratmeter	per kvadratmeter
+nb	cm²,cm2,kvadratcentimeter	per kvadratcentimeter
+nb	km²,km2,kvadratkilometer	per kvadratkilometer
+nb	ha,hektar	per hektar
+nb	m³,m3,kubikkmeter	per kubikkmeter
+nb	cm³,cm3,kubikkcentimeter	per kubikkcentimeter
+nb	km,kilometer	per kilometer
+nb	m,meter	per meter
+nb	cm,centimeter	per centimeter
+nb	h,time	per time
+nb	min,minutt	per minutt
+nb	s,sek,sekund	per sekund
+nb	døgn	per døgn
+nb	uke	per uke
+nb	md.,måned	per måned
+nb	kvt,kv,kvartal	per kvartal
+nb	år	per år
+nb	netter	per natt
+nb	#	per #
+ne	kg,किलो,किलोग्राम	प्रति किलोग्राम
+ne	g,ग्राम	प्रति ग्राम
+ne	mg,मिलिग्राम	प्रति मिलिग्राम
+ne	l,L,लि.,लिटर	प्रति लिटर
+ne	m²,m2,ब.मि.	प्रति वर्ग मिटर
+ne	cm²,cm2	प्रति वर्ग सेन्टिमिटर
+ne	km²,km2,ब.कि.मि.	प्रति वर्ग किलोमिटर
+ne	m³,m3	प्रति घन मिटर
+ne	cm³,cm3	प्रति घन सेन्टिमिटर
+ne	km,कि.मि.,किलोमिटर	प्रति किलोमिटर
+ne	cm,से.मि.,सेन्टिमिटर	प्रति सेन्टिमिटर
+ne	min,मिनेट	प्रति मिनेट
+ne	s,सेकेन्ड	प्रति सेकेन्ड
+ne	दिन	प्रति दिन
+ne	हप्ता	प्रति हप्ता
+ne	महिना	प्रति महिना
+ne	वर्ष	प्रति वर्ष
+ne	रात	प्रति रात
+ne	#	प्रति #
+nl	t,ton	per ton
+nl	persoon,pers.	per persoon
+nl	stuk,st.	per stuk
+nl	u,uur	per uur
+nl	kWh	per kilowattuur
+nl	kg,kilogram	per kilogram
+nl	g,gram	per gram
+nl	mg,milligram	per milligram
+nl	l,L,liter	per liter
+nl	ml,mL,milliliter	per milliliter
+nl	cl,cL,centiliter	per centiliter
+nl	dl,dL,deciliter	per deciliter
+nl	m²,m2	per vierkante meter
+nl	cm²,cm2	per vierkante centimeter
+nl	km²,km2	per vierkante kilometer
+nl	ha,hectare	per hectare
+nl	m³,m3	per kubieke meter
+nl	cm³,cm3	per kubieke centimeter
+nl	km,kilometer	per kilometer
+nl	m,meter	per meter
+nl	cm,centimeter	per centimeter
+nl	h	per uur
+nl	min,minuut	per minuut
+nl	s,sec,seconde	per seconde
+nl	dag,dagen	per dag
+nl	wk,wkn,week	per week
+nl	mnd,maand	per maand
+nl	kw.,kwart.,kwartaal	per kwartaal
+nl	jr,jaar	per jaar
+nl	nacht,nachten	per nacht
+nl	#	per #
+nn	tonn	per tonn
+nn	person,pers.	per person
+nn	stk.,stk,stykk	per stykk
+nn	natt	per natt
+nn	dag	per dag
+nn	kWh	per kilowattime
+nn	kg,kilogram	per kilogram
+nn	g,gram	per gram
+nn	mg,milligram	per milligram
+nn	l,L,liter	per liter
+nn	ml,mL,milliliter	per milliliter
+nn	cl,cL,centiliter	per centiliter
+nn	dl,dL,desiliter	per desiliter
+nn	m²,m2,kvadratmeter	per kvadratmeter
+nn	cm²,cm2,kvadratcentimeter	per kvadratcentimeter
+nn	km²,km2,kvadratkilometer	per kvadratkilometer
+nn	ha,hektar	per hektar
+nn	m³,m3,kubikkmeter	per kubikkmeter
+nn	cm³,cm3,kubikkcentimeter	per kubikkcentimeter
+nn	km,kilometer	per kilometer
+nn	m,meter	per meter
+nn	cm,centimeter	per centimeter
+nn	h,time	per time
+nn	min,minutt	per minutt
+nn	s,sekund	per sekund
+nn	døgn	per døgn
+nn	veke	per veke
+nn	md.,månad	per månad
+nn	kvt,kv,kvartal	per kvartal
+nn	år	per år
+nn	netter	per natt
+nn	#	per #
+nqo	h,ߕ,ߕߎ߬ߡߊ߬ߙߋ߲	ߕߎ߬ߡߊ߬ߙߋ߲ ߞߘߐ߫ {}
+nqo	min,ߡߌ߬ߛ,ߡߌ߬ߛߍ߲	ߡߌ߬ߛߍ߲ ߠߊ߫ {}
+nqo	ߞߎ߲߬ߢ,ߞߎ߲߬ߢߐ߮	ߞߎ߲߬ߢߐ߮ ߟߊ߫ {}
+nqo	ߞߊߙߏ	ߞߊߙߏ ߟߊ߫ {}
+nqo	ߛߊ߲߭	ߛߊ߲߭ ߠߊ߫ {}
+or	kg,କିଗ୍ରା,କିଲୋଗ୍ରାମ୍	ପ୍ରତି କିଲୋଗ୍ରାମ୍
+or	g,ଗ୍ରା,ଗ୍ରା.,ଗ୍ରାମ୍	ପ୍ରତି ଗ୍ରାମ୍
+or	mg,ମିଗ୍ରା,ମିଲିଗ୍ରାମ୍	ପ୍ରତି ମିଲିଗ୍ରାମ୍
+or	l,L,ଲି,ଲିଟର୍	ପ୍ରତି ଲିଟର୍
+or	ml,mL,ମିଲି,ମିଲିଲିଟର୍	ପ୍ରତି ମିଲିଲିଟର୍
+or	cl,cL,ସେଲି,ସେଣ୍ଟିଲିଟର୍	ପ୍ରତି ସେଣ୍ଟିଲିଟର୍
+or	dl,dL,ଡେଲି,ଡେସିଲିଟର୍	ପ୍ରତି ଡେସିଲିଟର୍
+or	m²,m2,ମି²,ବର୍ଗମି	ପ୍ରତି ବର୍ଗ ମିଟର୍
+or	cm²,cm2,ସେମି²,ବର୍ଗସେମି	ପ୍ରତି ବର୍ଗ ସେଣ୍ଟିମିଟର୍
+or	km²,km2,କିମି²,ବର୍ଗକିମି	ପ୍ରତି ବର୍ଗ କିଲୋମିଟର୍
+or	ha,ହେ,ହେକ୍ଟର୍	ପ୍ରତି ହେକ୍ଟର୍
+or	m³,m3,ମି³	ପ୍ରତି କ୍ୟୁବିକ୍ ମିଟର୍
+or	cm³,cm3,ସେମି³	ପ୍ରତି କ୍ୟୁବିକ୍ ସେଣ୍ଟିମିଟର୍
+or	km,କିମି,କିଲୋମିଟର୍	ପ୍ରତି କିଲୋମିଟର୍
+or	m,ମି,ମିଟର୍	ପ୍ରତି ମିଟର୍
+or	cm,ସେମି,ସେ.ମି.,ସେଣ୍ଟିମିଟର୍	ପ୍ରତି ସେଣ୍ଟିମିଟର୍
+or	h,ଘଣ୍ଟା	ଘଣ୍ଟା ପ୍ରତି {}
+or	min,ମିନିଟ୍‌	ମିନିଟ୍‌ ପ୍ରତି {}
+or	s,ସେକେଣ୍ଡ,ସେ,ସେକ୍	ପ୍ରତି ସେକେଣ୍ଡ
+or	ଦିନ	ଦିନକୁ {}
+or	ସପ୍ତାହ,ସପ୍	ସପ୍ତାହକୁ {}
+or	ମାସ	ମାସକୁ {}
+or	ବର୍ଷ	ପ୍ରତି ବର୍ଷ
+or	ରାତି	ପ୍ରତି ରାତି
+or	#	ପ୍ରତି #
+pa	kg,ਕਿ.ਗ੍ਰਾ.,ਕਿਲੋਗ੍ਰਾਮ	ਪ੍ਰਤੀ ਕਿਲੋਗ੍ਰਾਮ
+pa	g,ਗ੍ਰਾ.,ਗ੍ਰਾਮ	ਪ੍ਰਤੀ ਗ੍ਰਾਮ
+pa	mg,ਮਿ.ਗ੍ਰਾ.,ਮਿਲੀਗ੍ਰਾਮ	ਪ੍ਰਤੀ ਮਿਲੀਗ੍ਰਾਮ
+pa	l,L,ਲਿ.,ਲਿਟਰ	ਪ੍ਰਤਿ ਲਿਟਰ
+pa	ml,mL,ਮਿ.ਲਿ.,ਮਿਲੀਲਿਟਰ	ਪ੍ਰਤਿ ਮਿਲੀਲਿਟਰ
+pa	cl,cL,ਸੈਂ.ਲਿ.,ਸੈਂਟੀਲਿਟਰ	ਪ੍ਰਤਿ ਸੈਂਟੀਲਿਟਰ
+pa	dl,dL,ਡੈ.ਲਿ.,ਡੈਸੀਲਿਟਰ	ਪ੍ਰਤਿ ਡੈਸੀਲਿਟਰ
+pa	m²,m2,ਮੀ²	ਪ੍ਰਤਿ ਵਰਗ ਮੀਟਰ
+pa	cm²,cm2,ਸੈਮੀ²	ਪ੍ਰਤਿ ਵਰਗ ਸੈਂਟੀਮੀਟਰ
+pa	km²,km2,ਕਿਮੀ²	ਪ੍ਰਤਿ ਵਰਗ ਕਿਲੋਮੀਟਰ
+pa	ha,ਹੈਕਟ.,ਹੈਕਟੇਅਰ	ਪ੍ਰਤਿ ਹੈਕਟੇਅਰ
+pa	m³,m3,ਮੀ³	ਪ੍ਰਤਿ ਘਣ ਮੀਟਰ
+pa	cm³,cm3,ਸੈਮੀ³	ਪ੍ਰਤਿ ਘਣ ਸੈਂਟੀਮੀਟਰ
+pa	km,ਕਿ.ਮੀ.,ਕਿਲੋਮੀਟਰ	ਪ੍ਰਤਿ ਕਿਲੋਮੀਟਰ
+pa	m,ਮੀ.,ਮੀਟਰ	ਪ੍ਰਤਿ ਮੀਟਰ
+pa	cm,ਸੈਂ.ਮੀ.,ਸੈਂਟੀਮੀਟਰ	ਪ੍ਰਤਿ ਸੈਂਟੀਮੀਟਰ
+pa	h,ਘੰਟਾ,ਘੰਟੇ,ਘੰ	ਪ੍ਰਤਿ ਘੰਟਾ
+pa	min,ਮਿੰਟ	ਪ੍ਰਤਿ ਮਿੰਟ
+pa	s,ਸਕਿੰਟ,ਸਕਿੰ	ਪ੍ਰਤਿ ਸਕਿੰਟ
+pa	ਦਿਨ	ਪ੍ਰਤਿ ਦਿਨ
+pa	ਹਫ਼ਤਾ,ਹਫ਼ਤੇ	ਪ੍ਰਤਿ ਹਫ਼ਤਾ
+pa	ਮਹੀਨਾ,ਮਹੀਨੇ	ਪ੍ਰਤਿ ਮਹੀਨਾ
+pa	ਤਿਮਾਹੀ,ਤਿਮਾਹੀਆਂ	ਪ੍ਰਤੀ ਤਿਮਾਹੀਆਂ
+pa	ਸਾਲ	ਪ੍ਰਤਿ ਸਾਲ
+pa	ਰਾਤ,ਰਾਤਾਂ	ਪ੍ਰਤਿ ਰਾਤ
+pa	#	ਪ੍ਰਤੀ #
+pcm	kg,Kílógram	Fọ Ích Kílógram
+pcm	g,Gram	Fọ Ích Gram
+pcm	mg,Mílígram	Fọ Ích Mílígram
+pcm	l,L,Líta	Fọ Ích Líta
+pcm	ml,mL,Milílíta	Fọ Ích Milílíta
+pcm	cl,cL,sl,Sẹntílíta	Fọ Ích Sẹntílíta
+pcm	dl,dL,Dẹsílíta	Fọ Ích Dẹsílíta
+pcm	m²,m2	Fọ Ích Skwiá Míta
+pcm	cm²,cm2,sm²	Fọ Ích Skwiá Sẹntímíta
+pcm	km²,km2	Fọ Ích Skwiá Kilómíta
+pcm	ha,hẹ,Hẹ́kta	Fọ Ích Hẹ́kta
+pcm	m³,m3	Fọ Ích Kúbík Míta
+pcm	cm³,cm3,sm³	Fọ Ích Kúbík Sẹntímíta
+pcm	km,Kílómíta	Fọ Ích Kilómíta
+pcm	m,Míta	Fọ Ích Míta
+pcm	cm,sm,Sẹ́ntímíta	Fọ Ích Sẹ́ntímíta
+pcm	h,a,Áwa,Áwa-dẹm	Ích Áwa
+pcm	min,Mínit,Mínit-dẹm	Ích Mínit
+pcm	s,sẹ́k,Sẹ́kọn,Sẹ́kọn-dẹm	Ích Sẹ́kọn
+pcm	dè,dez,Dè	Ích Dè
+pcm	Wik,Wik-dẹm	Ích Wik
+pcm	Mt,Mọnt	Ích mọnt
+pcm	kw,kwt,kwtd,kwọ́ta	Fọ Ẹ́vri kwọ́ta
+pcm	Yiẹ,Yiẹ-dẹm	Ích yiẹ
+pcm	nait	Fọ Ẹ́vri nait
+pcm	#	Fọ Ích #
+pl	t,tona,tonę	na tonę	za tonę
+pl	osoba,osobę,os.,os	na osobę	za osobę
+pl	sztuka,sztukę,szt.,szt	na sztukę	za sztukę
+pl	dzień	na dzień	za dzień
+pl	noc	na noc	za noc
+pl	godz.,godz	na godzinę	za godzinę
+pl	kWh	na kilowatogodzinę	za kilowatogodzinę
+pl	kg,kilogram	na kilogram	za kilogram
+pl	g,gram	na gram	za gram
+pl	mg,miligram	na miligram	za miligram
+pl	l,L,litr	na litr	za litr
+pl	ml,mL,mililitr	na mililitr	za mililitr
+pl	cl,cL,centylitr	na centylitr	za centylitr
+pl	dl,dL,decylitr	na decylitr	za decylitr
+pl	m²,m2	na metr kwadratowy	za metr kwadratowy
+pl	cm²,cm2	na centymetr kwadratowy	za centymetr kwadratowy
+pl	km²,km2	na kilometr kwadratowy	za kilometr kwadratowy
+pl	ha,hektar	na hektar	za hektar
+pl	m³,m3	na metr sześcienny	za metr sześcienny
+pl	cm³,cm3	na centymetr sześcienny	za centymetr sześcienny
+pl	km,kilometr	na kilometr	za kilometr
+pl	m,metr	na metr	za metr
+pl	cm,centymetr	na centymetr	za centymetr
+pl	h,godzina,godzinę	na godzinę	za godzinę
+pl	min,minuta,minutę	na minutę	za minutę
+pl	s,sek.,sekunda,sekundę	na sekundę	za sekundę
+pl	dobę,dnia	na dzień	za dzień
+pl	tydz.,tyg.,tydzień	na tydzień	za tydzień
+pl	mies.,m-c,m-ca,miesiąc	na miesiąc	za miesiąc
+pl	kw.,kwartał	na kwartał	za kwartał
+pl	rok,roku	na rok	za rok
+pl	nocy	na noc	za noc
+pl	#	na #	za #
+ps	kg	في کيلو ګرام
+ps	g,ګرام	في ګرام
+ps	mg	في ملي ګرام
+ps	l,L,ليټر	في ليټر
+ps	ml,mL	في ملي ليټر
+ps	cl,cL	في سنټي ليټر
+ps	dl,dL	في ډيسي ليټر
+ps	m²,m2	في مربع متر
+ps	cm²,cm2	في مربع سنتي متر
+ps	km²,km2	في مربع کيلو متر
+ps	ha,هيکتر	في هيکتر
+ps	m³,m3	في مکعب متر
+ps	cm³,cm3	في مکعب سنتي متر
+ps	km,کيلومتر	هر کيلو ميتر
+ps	m,متر	هر متر
+ps	cm	هر سنتي متر
+ps	h,ساعت	په ساعت
+ps	min,دقیقه	په دقیقه کې
+ps	s,sec,ثانیه	هره ثانیه
+ps	ورځ,ورځې	په هره ورځ کې
+ps	wks,اونۍ	په هره اونۍ کې
+ps	کال,کالونه	په هر کال کې
+ps	#	في #
+pt	t,tonelada	por tonelada
+pt	pessoa	por pessoa
+pt	unidade,un.,un	por unidade
+pt	kWh	por quilowatt-hora
+pt	kg,quilograma	por quilograma
+pt	g,grama	por grama
+pt	mg,miligrama	por miligrama
+pt	l,L,litro	por litro
+pt	ml,mL,mililitro	por mililitro
+pt	cl,cL,centilitro	por centilitro
+pt	dl,dL,decilitro	por decilitro
+pt	m²,m2	por metro quadrado
+pt	cm²,cm2	por centímetro quadrado
+pt	km²,km2	por quilômetro quadrado
+pt	ha,hectare	por hectare
+pt	m³,m3	por metro cúbico
+pt	cm³,cm3	por centímetro cúbico
+pt	km,quilômetro	por quilômetro
+pt	m,metro	por metro
+pt	cm,centímetro	por centímetro
+pt	h,hora	por hora
+pt	min,minuto	por minuto
+pt	s,segundo	por segundo
+pt	dia,dias	por dia
+pt	sem.,semana	por semana
+pt	mês,meses	por mês
+pt	trim.,trimestre	por trimestre
+pt	ano,anos	por ano
+pt	noite,noites	por noite
+pt	#	por #
+pt-pt	t,tonelada	por tonelada
+pt-pt	pessoa	por pessoa
+pt-pt	unidade,un.,un	por unidade
+pt-pt	kWh	por quilowatt-hora
+pt-pt	kg,quilograma	por quilograma
+pt-pt	g,grama	por grama
+pt-pt	mg,miligrama	por miligrama
+pt-pt	l,L,litro	por litro
+pt-pt	ml,mL,mililitro	por mililitro
+pt-pt	cl,cL,centilitro	por centilitro
+pt-pt	dl,dL,decilitro	por decilitro
+pt-pt	m²,m2	por metro quadrado
+pt-pt	cm²,cm2	por centímetro quadrado
+pt-pt	km²,km2	por quilómetro quadrado
+pt-pt	ha,hectare	por hectare
+pt-pt	m³,m3	por metro cúbico
+pt-pt	cm³,cm3	por centímetro cúbico
+pt-pt	km,quilómetro	por quilómetro
+pt-pt	m,metro	por metro
+pt-pt	cm,centímetro	por centímetro
+pt-pt	h,hora	por hora
+pt-pt	min,minuto	por minuto
+pt-pt	s,segundo	por segundo
+pt-pt	dia,dias	por dia
+pt-pt	sem.,semana	por semana
+pt-pt	mês,meses	por mês
+pt-pt	trim.,trimestre	por trimestre
+pt-pt	ano,anos	por ano
+pt-pt	noite,noites	por noite
+pt-pt	#	por #
+qu	l,L,litro	sapa litro
+qu	ml,mL,mililitro	sapa mililitro
+qu	cl,cL,centilitro	sapa centilitro
+qu	dl,dL,decilitro	sapa decilitro
+qu	m²,m2	sapa metro cuadrado
+qu	cm²,cm2	sapa centímetro cuadrado
+qu	km²,km2	sapa kilómetro cuadrado
+qu	ha,hectárea	sapa hectárea
+qu	m³,m3	sapa metro cúbico
+qu	cm³,cm3	sapa centímetro cúbico
+qu	km,kilómetro	sapa kilómetro
+qu	m,metro	sapa metro
+qu	cm,centímetro	sapa centímetro
+qu	h,hora	sapa hora
+qu	min,minuto	por minuto
+qu	s,segundo	por segundo
+qu	punchaw	sapa punchaw
+qu	semana	por semana
+qu	killa	sapa killa
+qu	wata	sapa wata
+rm	kg,kilogram	per kilogram
+rm	g,gram	per gram
+rm	mg,milligram	per milligram
+rm	l,L,liter	per liter
+rm	ml,mL,milliliter	per milliliter
+rm	cl,cL,centiliter	per centiliter
+rm	dl,dL,deciliter	per deciliter
+rm	m²,m2	per meter quadrat
+rm	cm²,cm2	per centimeter quadrat
+rm	km²,km2	per kilometer quadrat
+rm	ha,hectara	per hectara
+rm	m³,m3	per meter cubic
+rm	cm³,cm3	per centimeter cubic
+rm	km,kilometer	per kilometer
+rm	m,meter	per meter
+rm	cm,centimeter	per centimeter
+rm	h,ura	per ura
+rm	min,minuta	per minuta
+rm	s,sec,secunda	per secunda
+rm	di,dis	per di
+rm	emna,emnas	per emna
+rm	mais	per mais
+rm	quart.,quartal	per quartal
+rm	onn,onns	per onn
+rm	notg,notgs	per notg
+rm	#	per #
+ro	t,tonă	pe tonă
+ro	persoană,pers.	pe persoană
+ro	bucată,buc.,buc	pe bucată
+ro	kWh	pe kilowatt-oră
+ro	kg,kilogram	per kilogram
+ro	g,gram	per gram
+ro	mg,miligram	per miligram
+ro	l,L,litru	pe litru
+ro	ml,mL,mililitru	pe mililitru
+ro	cl,cL,centilitru	pe centilitru
+ro	dl,dL,decilitru	pe decilitru
+ro	m²,m2	pe metru pătrat
+ro	cm²,cm2	pe centimetru pătrat
+ro	km²,km2	pe kilometru pătrat
+ro	ha,hectar	pe hectar
+ro	m³,m3	pe metru cub
+ro	cm³,cm3	pe centimetru cub
+ro	km,kilometru	pe kilometru
+ro	m,metru	pe metru
+ro	cm,centimetru	pe centimetru
+ro	h,oră,ore	pe oră
+ro	min,min.,minut	pe minut
+ro	s,secundă	pe secundă
+ro	zi,zile	pe zi
+ro	săpt.,săptămână	pe săptămână
+ro	lună,luni	pe lună
+ro	trim.,trimestru	pe trimestru
+ro	an,ani	pe an
+ro	#	per #
+ru	t,т,тонна,тонну	на тонну	за тонну
+ru	чел.,чел,человек,человека	на человека	за человека
+ru	шт.,шт,штука,штуку	на штуку	за штуку
+ru	ночь,ноч.	за ночь
+ru	сут.,сут,сутки	в сутки
+ru	кв.м,кв. м	на квадратный метр	за квадратный метр
+ru	час	в час
+ru	кВт·ч,кВтч	на киловатт-час	за киловатт-час
+ru	kg,кг,килограмм	на килограмм	за килограмм
+ru	g,г,грамм	на грамм	за грамм
+ru	mg,мг,миллиграмм	на миллиграмм	за миллиграмм
+ru	l,L,л,литр	на литр	за литр
+ru	ml,mL,мл,миллилитр	на миллилитр	за миллилитр
+ru	cl,cL,сл,сантилитр	на сантилитр	за сантилитр
+ru	dl,dL,дл,децилитр	на децилитр	за децилитр
+ru	m²,m2,м²,м2	на квадратный метр	за квадратный метр
+ru	cm²,cm2,см²,см2	на квадратный сантиметр	за квадратный сантиметр
+ru	km²,km2,км²,км2	на квадратный километр	за квадратный километр
+ru	ha,га,гектар	на гектар	за гектар
+ru	m³,m3,м³,м3	на кубический метр	за кубический метр
+ru	cm³,cm3,см³,см3	на кубический сантиметр	за кубический сантиметр
+ru	km,км,километр	на километр	за километр
+ru	m,м,метр	на метр	за метр
+ru	cm,см,сантиметр	на сантиметр	за сантиметр
+ru	h,ч	в час
+ru	min,мин,минута,минуту	в минуту
+ru	s,c,с,секунда,секунду	в секунду
+ru	дн.,день	в день
+ru	нед,нед.,неделя,неделю	в неделю
+ru	мес,мес.,месяц	в месяц
+ru	кварт,квартал	в квартал
+ru	год	в год
+ru	#	на #	за #
+sah	h,ч,чаас	чааска {}
+sah	min,мүн,мүнүүтэ	мүнүүтэҕэ {}
+sah	s,сөк,с,сөкүүндэ	сөкүүндэҕэ {}
+sah	нэд,нэд.,нэдиэлэ	нэдиэлэҕэ {}
+sah	ый	ыйга {}
+sah	сыл	сылга {}
+sc	kg,chilogrammu	pro chilogrammu
+sc	g,grammu	pro grammu
+sc	mg,milligrammu	pro milligrammu
+sc	l,L,litru	pro litru
+sc	ml,mL,millìlitru	pro millìlitru
+sc	cl,cL,tzentìlitru	pro tzentìlitru
+sc	dl,dL,detzìlitru	pro detzìlitru
+sc	m²,m2	pro metru cuadradu
+sc	cm²,cm2	pro tzentìmetru cuadradu
+sc	km²,km2	pro chilòmetru cuadradu
+sc	ha,ètaru	pro ètaru
+sc	m³,m3	pro metru cùbicu
+sc	cm³,cm3	pro tzentìmetru cùbicu
+sc	km,chilòmetru	pro chilòmetru
+sc	m,metru	pro metru
+sc	cm,tzentìmetru	pro tzentìmetru
+sc	h,ora,oras,o	a s’ora
+sc	min,minutu	a su minutu
+sc	s,seg,segundu	a su segundu
+sc	die,dies	a sa die
+sc	chida,ch.	a sa chida
+sc	mese,meses,me.	a su mese
+sc	crt,cuartu	a su cuartu
+sc	annu,annos,an.	a s’annu
+sc	note,notes	pro note
+sc	#	pro #
+se	kg,kilogram	juohke kilogram
+se	g,gram	juohke gram
+se	l,L,lihtar	juohke lihtar
+se	m²,m2,neliömehter	juohke neliömehter
+se	km²,km2,neliökilomehter	juohke neliökilomehter
+se	ha,hehtaari	juohke hehtaari
+se	km,kilomehter	juohke kilomehter
+se	m,mehter	juohke mehter
+se	cm,sentimehter	juohke sentimehter
+se	h,diibmu	juohke diibmu
+se	min,minuhta	juohke minuhta
+se	s,sekunda	juohke sekunda
+se	jándor	juohke jándor
+se	váhku	juohke váhku
+se	mán,mánotbadji	juohke mánotbadji
+se	jah,jahki	juohke jahki
+shn	kg,ၵၵ.,ၵီႇလူဝ်ႇၵရမ်ႇ	တေႃႇၵီႇလူဝ်ႇၵရမ်ႇ
+shn	g,ၵ.,ၵရမ်ႇ	တေႃႇၵရမ်ႇ
+shn	mg,မၵ.,မီႇလီႇၵရမ်ႇ	တေႃႇ မီႇလီႇၵရမ်ႇ
+shn	l,L,လ.,လီႇတႃႇ	တေႃႇ လီႇတႃႇ
+shn	ml,mL,မလ.,မီႇလီႇလီႇတႃႇ	တေႃႇ မီႇလီႇလီႇတႃႇ
+shn	cl,cL,သလ.,သႅၼ်ႇတီႇလီႇတႃႇ	တေႃႇ သႅၼ်ႇတီႇလီႇတႃႇ
+shn	dl,dL,တလ.,တႅတ်ႇသီႇလီႇတႃႇ	တေႃႇ တႅတ်ႇသီႇလီႇတႃႇ
+shn	m²,m2,မ.²,သီႇၸဵင်ႇၽဵင်ႇမီႇတႃႇ	တေႃႇ သီႇၸဵင်ႇၽဵင်ႇမီႇတႃႇ
+shn	cm²,cm2,သမ.²,သီႇၸဵင်ႇၽဵင်ႇသႅၼ်ႇတီႇမီႇတႃႇ	တေႃႇ သီႇၸဵင်ႇၽဵင်ႇသႅၼ်ႇတီႇမီႇတႃႇ
+shn	km²,km2,ၵမ.²,သီႇၸဵင်ႇၽဵင်ႇၵီႇလူဝ်ႇမီႇတႃႇ	တေႃႇ သီႇၸဵင်ႇၽဵင်ႇၵီႇလူဝ်ႇမီႇတႃႇ
+shn	ha,ႁႅၵ်ႇတႃႇ	တေႃႇ ႁႅၵ်ႇတႃႇ
+shn	m³,m3,မ.³,ၶိဝ်းပိၵ်ႉမီႇတႃႇ	တေႃႇ ၶိဝ်းပိၵ်ႉမီႇတႃႇ
+shn	cm³,cm3,သမ.³,ၶိဝ်းပိၵ်ႉသႅၼ်ႇတီႇမီႇတႃႇ	တေႃႇ ၶိဝ်းပိၵ်ႉသႅၼ်ႇတီႇမီႇတႃႇ
+shn	km,ၵမ.,ၵီႇလူဝ်ႇမီႇတႃႇ	တေႃႇ ၵီႇလူဝ်ႇမီႇတႃႇ
+shn	m,မ.,မ,မီႇတႃႇ	တေႃႇ မီႇတႃႇ
+shn	cm,သမ.,သႅၼ်ႇတီႇမီႇတႃႇ	တေႃႇ သႅၼ်ႇတီႇမီႇတႃႇ
+shn	min,မိၼိတ်ႉ	တေႃႇ မိၼိတ်ႉ
+shn	s,ၸႅၵ်ႉ,ၸႅၵ်ႉၵၢၼ်ႉ	တေႃႇ ၸႅၵ်ႉၵၢၼ်ႉ
+shn	ဝၼ်း	တေႃႇဝၼ်း
+shn	သၢမ်လိူၼ်ႁွပ်ႈ	တေႃႇ သၢမ်လိူၼ်ႁွပ်ႈ
+si	kg,කි.ග්‍රෑ.,කිග්‍රෑ,කිලෝග්‍රෑම්	කිලෝග්‍රෑමයට {}
+si	g,ග්‍රෑ.,ග්‍රෑ,ග්‍රෑම්	ග්‍රෑමයට {}
+si	l,L,ලී,ලීටර්	ලීටරයට {}
+si	m²,m2,ව.මී	වර්ග මීටරයට {}
+si	cm²,cm2,වසෙ	වර්ග සෙන්ටිමීටරයට {}
+si	m³,m3,මී³	ඝන මීටරට {}
+si	cm³,cm3,ඝසෙ	ඝන සෙන්ටිමීටරයට {}
+si	km,කි.මී,කිලෝමීටර්	කිලෝමීටරයට {}
+si	m,මී,මීටර්	මීටරයට {}
+si	cm,සෙ.මී,සෙන්ටිමීටර්	සෙන්ටිමීටරයට {}
+si	min,මිනි,මිනිත්තු	මිනිත්තුවට {}
+si	දින	දිනයට {}
+si	සති	සතියට {}
+si	මාස	මාසයට {}
+si	වසර	වසරට {}
+sk	t,tona,tonu	na tonu	za tonu
+sk	osoba,osobu,os.	na osobu	za osobu
+sk	kus,ks	na kus	za kus
+sk	noc	za noc
+sk	hod.,hod	za hodinu
+sk	mes.	za mesiac
+sk	kWh	na kilowatthodinu	za kilowatthodinu
+sk	kg,kilogram	na kilogram	za kilogram
+sk	g,gram	na gram	za gram
+sk	mg,miligram	na miligram	za miligram
+sk	l,L,liter	na liter	za liter
+sk	ml,mL,mililiter	na mililiter	za mililiter
+sk	cl,cL,centiliter	na centiliter	za centiliter
+sk	dl,dL,deciliter	na deciliter	za deciliter
+sk	m²,m2	na meter štvorcový	za meter štvorcový
+sk	cm²,cm2	na centimeter štvorcový	za centimeter štvorcový
+sk	km²,km2	na kilometer štvorcový	za kilometer štvorcový
+sk	ha,hektár	na hektár	za hektár
+sk	m³,m3	na kubický meter	za kubický meter
+sk	cm³,cm3	na kubický centimeter	za kubický centimeter
+sk	km,kilometer	na kilometer	za kilometer
+sk	m,meter	na meter	za meter
+sk	cm,centimeter	na centimeter	za centimeter
+sk	h,hodina,hodinu	za hodinu
+sk	min,minúta,minútu	za minútu
+sk	s,sekunda,sekundu	za sekundu
+sk	deň,dní	za deň
+sk	týž.,týždeň	za týždeň
+sk	mesiac	za mesiac
+sk	rok	za rok
+sk	nocí	za noc
+sk	#	na #	za #
+sl	t,tona,tono	na tono
+sl	oseba,osebo,os.	na osebo
+sl	kos	na kos
+sl	noč	na noč
+sl	dan	na dan
+sl	kg,kilogram	na kilogram
+sl	g,gram	na gram
+sl	mg,miligram	na miligram
+sl	l,L,liter	na liter
+sl	ml,mL,mililiter	na mililiter
+sl	cl,cL,centiliter	na centiliter
+sl	dl,dL,deciliter	na deciliter
+sl	m²,m2	na kvadratni meter
+sl	cm²,cm2	na kvadratni centimeter
+sl	km²,km2	na kvadratni kilometer
+sl	ha,hektar	na hektar
+sl	m³,m3	na kubični meter
+sl	cm³,cm3	na kubični centimeter
+sl	km,kilometer	na kilometer
+sl	m,meter	na meter
+sl	cm,centimeter	na centimeter
+sl	h,ura,uro	na uro
+sl	min,minuta,minuto	na minuto
+sl	s,sek.,sekunda,sekundo	na sekundo
+sl	dan.	na dan
+sl	teden	na teden
+sl	mesec	na mesec
+sl	leto	na leto
+sl	noči	na noč
+sl	#	na #
+so	g,garaam	garaamkiiba
+so	mg,miligaraam	kiiba miligaraam
+so	l,L,litar	litarkiiba
+so	ml,mL,mililitar	kiiba mililitar
+so	cl,cL,sL,sentilitar	kiiba sentilitar
+so	dl,dL,disilitar	kiiba disilitar
+so	m²,m2	jibaaran mitirkiiba
+so	cm²,cm2	jibaaran sentimitirkiiba
+so	km²,km2	jibaaran kiilomitirkiiba
+so	ha,hk,hektar	kiiba hektar
+so	m³,m3	mitirkii saddex jibaaranba
+so	cm³,cm3	sentimitirkii saddex jibaaranba
+so	km	kiilo mitirkiiba
+so	m,mitir	mitirkiiba
+so	cm,sentimitir	sentimitirkiiba
+so	h,scd,s,saacad	saacadiiba
+so	min,dqqd,daqiiqo,daqiiqad	daqiiqadiiba
+so	ilbrgba,ilbrqsi,il,ilbiriqsi	Ilbiriqsigiiba
+so	mt,mln,maalin	maalintiiba
+so	tdbdk,tdbd,tobaadkii,toddobaad	toddobaadkiiba
+so	bsh,bil,Bilo	bishiiba
+so	rubac,Rubucyo	kiiba Rubucyo
+so	sk,snd,Sannad	Sannadkiiba
+so	habeen,habeeno	halkii habeen
+sq	kg,kilogram	në kilogram
+sq	g,gram	në gram
+sq	mg,miligram	në miligram
+sq	l,L,litër	në litër
+sq	ml,mL,mililitër	në mililitër
+sq	cl,cL,centilitër	në centilitër
+sq	dl,dL,decilitër	në decilitër
+sq	m²,m2	në metër katror
+sq	cm²,cm2	në centimetër katror
+sq	km²,km2	për kilometër katror
+sq	ha,hektar	në hektar
+sq	m³,m3	në metër kub
+sq	cm³,cm3	në centimetër kub
+sq	km,kilometër	në kilometër
+sq	m,metër	në metër
+sq	cm,centimetër	në centimetër
+sq	h,orë	në orë
+sq	min,min.,minutë	në minutë
+sq	s,sek.,sekondë	në sekondë
+sq	ditë	në ditë
+sq	javë	në javë
+sq	muaj	në muaj
+sq	çer.,çerek,çerekë	në çerekë
+sq	vit,vjet	në vit
+sq	natë,net	në natë
+sr	kg,кг,килограм	по килограму
+sr	g,г,грам	по граму
+sr	l,L,л,литар	по литри
+sr	km²,km2,км²,км2	по квадратном километру
+sr	min,мин,минут	у минуту
+sr	нед.,недеља,недељу	недељно
+sr	мес.,месец	месечно
+sr	год,год.,година,годину	годишње
+sv	ton	per ton
+sv	person,pers.	per person
+sv	st.,st,styck	per styck
+sv	natt	per natt
+sv	dag	per dag
+sv	tim.,tim	per timme
+sv	kWh	per kilowattimme
+sv	kg,kilogram	per kilogram
+sv	g,gram	per gram
+sv	mg,milligram	per milligram
+sv	l,L,liter	per liter
+sv	ml,mL,milliliter	per milliliter
+sv	cl,cL,centiliter	per centiliter
+sv	dl,dL,deciliter	per deciliter
+sv	m²,m2,kvadratmeter	per kvadratmeter
+sv	cm²,cm2,kvadratcentimeter	per kvadratcentimeter
+sv	km²,km2,kvadratkilometer	per kvadratkilometer
+sv	ha,hektar	per hektar
+sv	m³,m3,kubikmeter	per kubikmeter
+sv	cm³,cm3,kubikcentimeter	per kubikcentimeter
+sv	km,kilometer	per kilometer
+sv	m,meter	per meter
+sv	cm,centimeter	per centimeter
+sv	h,timme	per timme
+sv	min,minut	per minut
+sv	s,sekund	per sekund
+sv	dygn	per dygn
+sv	vecka	per vecka
+sv	mån,månad	per månad
+sv	kv,kvartal	per kvartal
+sv	år	per år
+sv	nätter,ntt,nttr	per natt
+sv	#	per #
+sw	kg,kilogramu	kwa kila kilogramu
+sw	g,gramu	kwa kila gramu
+sw	mg,miligramu	kwa kila miligramu
+sw	l,L,lita	kwa kila lita
+sw	ml,mL,mililita	kwa kila mililita
+sw	cl,cL,sentilita	kwa kila sentilita
+sw	dl,dL,desilita	kwa kila desilita
+sw	m²,m2	kwa kila mita ya mraba
+sw	cm²,cm2	kwa kila sentimita ya mraba
+sw	km²,km2	kwa kila kilomita mraba
+sw	ha,hekta	kwa kila hekta
+sw	m³,m3	kwa kila mita ya ujazo
+sw	cm³,cm3	kwa kila sentimita ya ujazo
+sw	km,kilomita	kwa kila kilomita
+sw	m,mita	kwa kila mita
+sw	cm,sentimita	kwa kila sentimita
+sw	h,saa	kwa kila saa
+sw	min,dakika,dak	kwa kila dakika
+sw	s,sekunde,sek	kwa kila sekunde
+sw	siku	kwa kila siku
+sw	wiki	kwa kila wiki
+sw	mwezi,miezi	kwa kila mwezi
+sw	robo	kwa kila robo
+sw	mwaka,miaka	kwa kila mwaka
+sw	usiku	kila usiku
+sw	#	kwa kila #
+ta	ஆண்டு,ஆண்டு.,ஆண்டை	ஒரு வருடத்தில் {}
+te	l,L,లీ.,లీ,లీటరు	లీటరుకు {}
+te	m²,m2,మీ²	చదరపు మీటరుకు {}
+te	cm²,cm2,సెం.మీ²	చదరపు సెంటీమీటరుకు {}
+te	km²,km2,కి.మీ²	చదరపు కిలోమీటరుకు {}
+te	m³,m3,మీ³	క్యూబిక్ మీటరుకు {}
+te	cm³,cm3,సెం.మీ³	క్యూబిక్ సెంటీమీటరుకు {}
+te	km,కి.మీ.,కి.మీ,కిలోమీటరు	కిలోమీటరుకు {}
+te	m,మీ.,మీ,మీటరు	మీటరుకు {}
+te	cm,సెం.మీ.,సెం.మీ,సెంటీమీటరు	సెంటీమీటరుకు {}
+te	s,సె,సెక.,సెకను	సెకనుకు {}
+te	నెల	నెలకు {}
+te	సంవత్సరం	సంవత్సరానికి {}
+te	రాత్రి,రాత్రులు	ఒక రాత్రికి {}
+th	คน	ต่อคน
+th	ชิ้น	ต่อชิ้น
+th	กก.	ต่อกิโลกรัม
+th	ตร.ม.	ต่อตารางเมตร
+th	ชม.	ต่อชั่วโมง
+th	kg,กิโลกรัม	ต่อกิโลกรัม
+th	g,ก.,กรัม	ต่อกรัม
+th	l,L,ล.,ลิตร	ต่อลิตร
+th	m²,m2,ตารางเมตร	ต่อตารางเมตร
+th	cm²,cm2,ตร.ซม.,ตารางเซนติเมตร	ต่อตารางเซนติเมตร
+th	km²,km2,ตร.กม.,ตารางกิโลเมตร	ต่อตารางกิโลเมตร
+th	m³,m3,ลบ.ม.,ลูกบาศก์เมตร	ต่อลูกบาศก์เมตร
+th	cm³,cm3,ลบ.ซม.,ลูกบาศก์เซนติเมตร	ต่อลูกบาศก์เซนติเมตร
+th	km,กม.,กิโลเมตร	ต่อกิโลเมตร
+th	m,ม.,เมตร	ต่อเมตร
+th	cm,ซม.,เซนติเมตร	ต่อเซนติเมตร
+th	h,ชั่วโมง	ต่อชั่วโมง
+th	min,นาที	ต่อนาที
+th	s,วิ,วินาที	ต่อวินาที
+th	วัน	ต่อวัน
+th	สัปดาห์	ต่อสัปดาห์
+th	เดือน	ต่อเดือน
+ti	kg,ኪግ,ኪሎግራም	አብ ኪሎግራም
+ti	g,ግራም,ግ	አብ ግራም
+ti	mg,ሚግ	አብ ሚሊ ግራም
+ti	l,L,ሊ,ሊትሮ	ብሊትሮ
+ti	ml,mL,ሚሊ	አብ ሚሊ ሊትሮ
+ti	cl,cL,ሴሊ	አብ ሴንቲ ሊትሮ
+ti	dl,dL,ዴሊ	አብ ዴሲ ሊትሮ
+ti	cm²,cm2,ሴሜ²	ብካሬ ሴንቲሜትር
+ti	ha,ሄክ,ሄክታር	አብ ሄክታር
+ti	m³,m3,ሜ³	አብ ሜትር ኪዩብ
+ti	cm³,cm3,ሴሜ³	ብሴንቲሜትር ክዩብ
+ti	km,ኪሜ	አብ ኪሎ ሜትር
+ti	cm,ሴሜ,ሴንቲሜተር	አብ ሴንቲሜተር
+ti	h,ሰ,ሰዓ,ሰዓት	አብ ሰዓት
+ti	min,ደቒቓ	አብ ደቒቓ
+ti	s,ሴ,ሴኮንድ	አብ ሴኮንድ
+ti	መዓልቲ,መዓልታት	አብ መዓልቲ
+ti	ሰሙን,ሰሙ	አብ ሰሙን
+ti	ወርሒ	አብ ወርሒ
+ti	ዓመት,ዓመታት	አብ ዓመት
+ti	ለይቲ	አብ ለይቲ
+ti	#	አብ #
+to	kg,kk	he kilokalami
+to	g,k	he kalami
+to	mg,mk	ʻi he milikalami ʻe
+to	l,L	he lita
+to	ml,mL	ʻi he mililita ʻe
+to	cl,cL,sl	ʻi he senitilita ʻe
+to	dl,dL,tl	ʻi he tesilita ʻe
+to	m²,m2	he mita sikuea
+to	cm²,cm2,sm²	he senitimita sikuea
+to	km²,km2	ki he kilomita sikuea
+to	ha	ʻi he hekitale ʻe
+to	m³,m3	he mita kiupiki
+to	cm³,cm3,sm³	he senitimita kiupiki
+to	km	he kilomita
+to	m	he mita
+to	cm,sm	he senitimita
+to	h	ki he houa
+to	min	he miniti
+to	s	ki he sekoni
+to	ʻa	he ʻaho
+to	mā	he māhina
+to	kt	he kuata
+tr	t,ton	ton başına {}
+tr	kg,kilogram	kilogram başına {}
+tr	kilo	kilo başına {}
+tr	g,gr,gram	gram başına {}
+tr	l,L,lt,litre	litre başına {}
+tr	ml,mL	mililitre başına {}
+tr	dl,dL	desilitre başına {}
+tr	m²,m2,metrekare	metrekare başına {}
+tr	m³,m3,metreküp	metreküp başına {}
+tr	km²,km2	kilometrekare başına {}
+tr	ha	hektar başına {}
+tr	m,metre	metre başına {}
+tr	km,kilometre	kilometre başına {}
+tr	h,sa,sa.,saat	saatte {}
+tr	min,dk,dk.,dakika	dakikada {}
+tr	s,sn,sn.,saniye	saniyede {}
+tr	gün	günde {}
+tr	hafta	haftada {}
+tr	ay	ayda {}
+tr	yıl	yılda {}
+tr	gece	gecede {}
+tr	kişi	kişi başına {}
+tr	adet,ad.	adet başına {}
+tr	kWh	kilovatsaat başına {}
+tr	#	# başına {}
+tr	mililitre	mililitre başına {}
+tr	desilitre	desilitre başına {}
+tr	kilometrekare	kilometrekare başına {}
+tr	hektar	hektar başına {}
+tr	hf.	haftada {}
+uk	t,т,тонна,тонну	на тонну	за тонну
+uk	ос.,особа,особу	на особу	за особу
+uk	чол.,людину	на людину	за людину
+uk	шт.,шт,штука,штуку	на штуку	за штуку
+uk	ніч	за ніч
+uk	h,год,год.,година,годину	за годину
+uk	min,хв,хв.,хвилина,хвилину	за хвилину
+uk	s,с,секунда,секунду	за секунду
+uk	добу	на добу
+uk	кв.м,кв. м	на квадратний метр	за квадратний метр
+uk	кВт·год	на кіловат-годину	за кіловат-годину
+uk	kg,кг,кілограм	на кілограм	за кілограм
+uk	g,г,грам	на грам	за грам
+uk	mg,мг,міліграм	на міліграм	за міліграм
+uk	l,L,л,літр	на літр	за літр
+uk	ml,mL,мл,мілілітр	на мілілітр	за мілілітр
+uk	cl,cL,сл,сантилітр	на сантилітр	за сантилітр
+uk	dl,dL,дл,децилітр	на децилітр	за децилітр
+uk	m²,m2,м²,м2	на квадратний метр	за квадратний метр
+uk	cm²,cm2,см²,см2	на квадратний сантиметр	за квадратний сантиметр
+uk	km²,km2,км²,км2	на квадратний кілометр	за квадратний кілометр
+uk	ha,га,гектар	на гектар	за гектар
+uk	m³,m3,м³,м3	на кубічний метр	за кубічний метр
+uk	cm³,cm3,см³,см3	на кубічний сантиметр	за кубічний сантиметр
+uk	km,км,кілометр	на кілометр	за кілометр
+uk	m,м,метр	на метр	за метр
+uk	cm,см,сантиметр	на сантиметр	за сантиметр
+uk	дн,дн.,день	на день
+uk	тиж,тиж.,тиждень	на тиждень
+uk	міс,міс.,місяць	на місяць
+uk	кв,кв.,квартал	на квартал
+uk	рік	на рік
+uk	нч.,нч	за ніч
+uk	#	на #	за #
+ur	kg	فی کلو گرام
+ur	g,گرام	فی گرام
+ur	mg	فی ملی گرام
+ur	l,L,لیٹر	فی لیٹر
+ur	ml,mL	فی ملی لیٹر
+ur	cl,cL	فی سینٹی لیٹر
+ur	dl,dL	فی ڈیسی لیٹر
+ur	m²,m2	فی مربع میٹر
+ur	cm²,cm2	فی مربع سینٹی میٹر
+ur	km²,km2	فی مربع کلو میٹر
+ur	ha,ہیکٹر	فی ہیکٹر
+ur	m³,m3	فی کیوبک میٹر
+ur	cm³,cm3	فی کیوبک سینٹی میٹر
+ur	km	فی کلومیٹر
+ur	m,میٹر	فی میٹر
+ur	cm	فی سینٹی میٹر
+ur	h,گھنٹہ,گھنٹے	فی گھنٹہ
+ur	min,منٹ	فی منٹ
+ur	s,سیکنڈ	فی سیکنڈ
+ur	ہفتہ,ہفتے	فی ہفتہ
+ur	مہینہ,مہینے	فی ماہ
+ur	کوارٹر,کوارٹرز	فی کوارٹرز
+ur	سال	فی سال {}
+ur	رات,راتیں	فی رات
+ur	#	فی #
+uz	km²,km2	kvadrat kilometr
+vec	kg,kilogramo	par kilogramo
+vec	g,gramo	par gramo
+vec	mg,miligramo	par miligramo
+vec	l,L,litro	par litro
+vec	ml,mL,milìlitro	par milìlitro
+vec	cl,cL,sentìlitro	par sentìlitro
+vec	dl,dL,dezìlitro	par dezìlitro
+vec	m²,m2	par metro cuadrà
+vec	cm²,cm2	par sentìmetro cuadrà
+vec	km²,km2	par kilòmetro cuadrà
+vec	ha,ètaro	par ètaro
+vec	m³,m3	par metro cubo
+vec	cm³,cm3	par sentìmetro cubo
+vec	km,kilòmetro	par kilòmetro
+vec	m,metro	par metro
+vec	cm,sentìmetro	par sentìmetro
+vec	h,ora,ore,o	par ora
+vec	min,men,menuto	par menuto
+vec	s,seg,segondo	par segondo
+vec	dì	par dì
+vec	set,setemana	par setemana
+vec	meze,mezi	par meze
+vec	trim,trimestre	par trimestre
+vec	ano,ani	par ano
+vec	note,noti	par note
+vec	#	par #
+vi	tấn	trên tấn
+vi	kg	trên ki-lô-gam
+vi	g	trên gam
+vi	mg	trên mi-li-gam
+vi	l,L,lít	trên lít
+vi	ml,mL	trên mi-li-lít
+vi	dl,dL	trên đề-xi-lít
+vi	m²,m2	trên mét vuông
+vi	km²,km2	trên ki-lô-mét vuông
+vi	ha	trên héc-ta
+vi	m³,m3	trên mét khối
+vi	m	trên mét
+vi	km	trên ki-lô-mét
+vi	h,giờ	trên giờ
+vi	min,phút	trên phút
+vi	s,giây	trên giây
+vi	ngày	mỗi ngày
+vi	tuần	mỗi tuần
+vi	tháng	mỗi tháng
+vi	năm	mỗi năm
+vi	đêm	mỗi đêm
+vi	người	mỗi người
+vi	cái	mỗi cái
+vi	kWh	trên ki-lô-oát giờ
+vi	#	trên #
+vi	kilôgam	trên ki-lô-gam
+vi	gam	trên gam
+vi	miligam	trên mi-li-gam
+vi	mililít	trên mi-li-lít
+vi	đềxilít	trên đề-xi-lít
+vi	héc-ta	trên héc-ta
+vi	kilômét	trên ki-lô-mét
+vi	mét	trên mét
+vi	tiếng	trên giờ
+yo	ọd,ọ̀dún	lọ́dún
+yrl	kg,pusesawa	pusesawa rupi
+yrl	g,grama	grama rupi
+yrl	l,L,irerú-pukú	irerú-pukú rupi
+yrl	m²,m2	meturu kuadaradu rupi
+yrl	cm²,cm2	sẽtimeturu kuadaradu rupi
+yrl	km²,km2	apekatusawa kuadaradu rupi
+yrl	m³,m3	meturu kúbiku rupi
+yrl	cm³,cm3	sẽtimeturu kúbiku rupi
+yrl	km,apekatusawa	apekatusawa rupi
+yrl	m,meturu	meturu rupi
+yrl	cm,sẽtimeturu	sẽtimeturu rupi
+yrl	h,hura	hura rupi
+yrl	min,minutu	minutu rupi
+yrl	s,seg,segũdu	segũdu rupi
+yrl	ara,ara-ita	ara rupi
+yrl	sem.,sem,sẽmãna	sẽmãna rupi
+yrl	yasí,yasí-ita	yasí rupi
+yrl	akayú,akayú-ita	akayú rupi
+yue	ml,mL,毫升	每毫升{}
+yue	公噸,噸	每公噸{}
+yue	天,日	每天{}
+yue	週	每週{}
+yue	月	每月{}
+yue	年	每年{}
+yue	人	每人{}
+yue	件	每件{}
+yue	個	每個{}
+yue	晚	每晚{}
+yue	次	每次{}
+yue	kg,公斤	每公斤 {}
+yue	l,L,公升	每公升 {}
+yue	m²,m2,平方米	每平方米 {}
+yue	cm²,cm2,平方厘米	每平方厘米 {}
+yue	km²,km2,平方公里	每平方公里 {}
+yue	m³,m3,立方米	每立方米 {}
+yue	cm³,cm3,立方厘米	每立方厘米 {}
+yue	km,公里	每公里 {}
+yue	cm,厘米	每厘米 {}
+yue	h,小時	每小時 {}
+yue	min,分鐘	每分鐘 {}
+zh	公斤	每公斤{}
+zh	l,L,升	每升{}
+zh	ml,mL,毫升	每毫升{}
+zh	dl,dL,分升	每分升{}
+zh	m²,m2,㎡,平方米	每平方米{}
+zh	m³,m3,立方米	每立方米{}
+zh	km,公里	每公里{}
+zh	m,米	每米{}
+zh	ha,公顷	每公顷{}
+zh	t,吨	每吨{}
+zh	斤	每斤{}
+zh	h,小时	每小时{}
+zh	min,分钟	每分钟{}
+zh	天,日	每天{}
+zh	周	每周{}
+zh	月	每月{}
+zh	年	每年{}
+zh	人	每人{}
+zh	件	每件{}
+zh	个	每个{}
+zh	晚	每晚{}
+zh	次	每次{}
+zh	kg,千克	每千克{}
+zh-tw	ml,mL,毫升	每毫升{}
+zh-tw	公噸,噸	每公噸{}
+zh-tw	天,日	每天{}
+zh-tw	週	每週{}
+zh-tw	月	每月{}
+zh-tw	年	每年{}
+zh-tw	人	每人{}
+zh-tw	件	每件{}
+zh-tw	個	每個{}
+zh-tw	晚	每晚{}
+zh-tw	次	每次{}
+zh-tw	kg,公斤	每公斤 {}
+zh-tw	l,L,升,公升	每公升 {}
+zh-tw	m²,m2,平方公尺	每平方公尺 {}
+zh-tw	cm²,cm2,平分公分,平方公分	每平方公分 {}
+zh-tw	km²,km2,平方公里	每平方公里 {}
+zh-tw	m³,m3,立方公尺	每立方公尺 {}
+zh-tw	cm³,cm3,立方公分	每立方公分 {}
+zh-tw	km,公里	每公里 {}
+zh-tw	m,公尺	每公尺 {}
+zh-tw	cm,公分	每公分 {}
+zh-tw	h,小時	每小時 {}
+zh-tw	min,分鐘	每分鐘 {}
+zu	nyanga,izinyanga,inyanga	ngenyanga

@@ -1,0 +1,148 @@
+// Bushi (Kibushi, Shibushi; the Malagasy of Mayotte), the Latin orthography of 2006 / 2020 (ɓ ɗ n̈; ŋ in place of n̈ in some texts).
+// Sources: French Wikipedia "Shibushi" (alphabet of the Département de Mayotte of 2020 with the sound of each letter: bb is ɓ, dd ɗ, gn ŋ, j d͡z; ŝ ẑ ĵ of the
+// Malagasy-like spelling are ʃ ʒ d͡ʒ; the billion); Wikipedia "Bushi language" (letters, sounds, numbers); Wikipedia "Maore dialect" for the digraphs of the common alphabet of Mayotte
+// (dj d͡ʒ, dz d͡z, ts t͡s, tsh t͡ʃ, sh ʃ, dh ð, th θ, tr ʈ, dr ɖ); Wikipedia "Malagasy language" for the stress (penult, antepenult in words in
+// -ka -tra), which no source gives for Bushi itself. The informal French-like spelling is read too: tch t͡ʃ, ou u, ñ ŋ, final y i.
+// Numbers: the table of Wikipedia, spelled as in the numbered articles of the Universal Declaration of Human Rights (areki, aroi, tshuta,
+// fulu areki ambi, arompulu, telumpulu). Zero is the word of Maore, the neighbour language.
+name = Bushi
+alias = kibushi shibushi kibosy buc-yt
+script = Latn
+status = unmeasured
+decimal = virgule
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+K = p b t d k ɡ m n ŋ ɲ l r ɾ s h f x ʃ w j ʔ z ɟ t͡ʃ d͡ʒ t͡ɕ ħ ɣ q
+
+[pre]
+[’ʼ‘`] > '
+n̈ > ŋ
+ñ > ŋ
+gn > ŋ
+bb > ɓ
+dd > ɗ
+ŝ > sh
+[ẑž] > ʒ
+ĵ > dj
+// amin'ni: one n
+n'n > n
+n-n > n
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+à > ˈa
+è > ˈe
+ì > ˈi
+ò > ˈo
+ù > ˈu
+ô > o
+ã > ã
+ĩ > ĩ
+ẽ > ẽ
+õ > õ
+ũ > ũ
+b > b
+ɓ > ɓ
+c > k
+c > s / _[ei]
+ch > ʃ
+d > d
+ɗ > ɗ
+dh > ð
+dj > d͡ʒ
+dr > ɖ
+dz > d͡z
+f > f
+g > ɡ
+gh > ɣ
+h > h
+j > d͡z
+ʒ > ʒ
+k > k
+kh > x
+l > l
+m > m
+n > n
+n > ŋ / _[kg]
+n > ɲ / _dj | _tsh
+ny > ɲ
+ŋ > ŋ
+ou > u
+p > p
+q > k
+r > r
+s > s
+sh > ʃ
+t > t
+tch > t͡ʃ
+th > θ
+tr > ʈ
+ts > t͡s
+tsh > t͡ʃ
+v > v
+w > w
+x > k s
+y > j
+y > i / {C}_#
+z > z
+' > 0
+- > 0
+
+[stress]
+mono = no
+-3 / _{*}+(k|ʈ)a#
+penult
+
+[clitics]
+ni nin ki an a ndreka au ro
+
+[num]
+0: sifuri
+1: areki
+2: aroi
+3: telu
+4: efatra
+5: dimi
+6: tshuta
+7: fitu
+8: valu
+9: sivi
+10: fulu
+11: fulu >> ambi
+20: arompulu
+21: arompulu >> ambi
+30: telumpulu
+31: telumpulu >> ambi
+40: efa pulu
+41: efa pulu >> ambi
+50: << pulu
+51: << pulu >> ambi
+100: zatu[ >>]
+200: aron zatu[ >>]
+300: telon zatu[ >>]
+400: efan zatu[ >>]
+500: diman zatu[ >>]
+600: tshutan zatu[ >>]
+700: fiton zatu[ >>]
+800: valon zatu[ >>]
+900: sivin zatu[ >>]
+1000: arivu[ >>]
+2000: << arivu[ >>]
+10000: alina[ >>]
+20000: << alina[ >>]
+100000: hetsi[ >>]
+200000: << hetsi[ >>]
+1000000: tapitrisa[ >>]
+2000000: << tapitrisa[ >>]
+1000000000: miliara[ >>]
+2000000000: << miliara[ >>]
+
+[symbols]
+& = ndreka
+

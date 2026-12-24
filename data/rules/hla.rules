@@ -1,0 +1,105 @@
+// Halia (Buka and northern Bougainville, Papua New Guinea), the spelling of the New Testament and of the dictionary.
+// Sources: J. Allen, "Halia grammar" (1987, chapter 2: tables of sounds, allophones and letters) and J. Allen et al., "Halia language" (dictionary, 1982, chapter 4: alphabet), both as pages of the
+// Rosetta Project (archive.org); Wikipedia "Halia language"; E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Halia" (J. Allen).
+// ts is t͡ʃ, ng ŋ, e ɛ, ei au ou diphthongs; i and u before a vowel at the start of a syllable are j and w; ö is a close o.
+// i u o also stand for the open or long sounds ɪ ʊ ɔ aː oː, which the spelling does not tell apart. Stress is not described in the pages opened: none is marked.
+// 0 and the numbers above 299 are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Halia
+alias = halia hanahan
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o ö u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > a
+au > au̯
+e > ɛ
+ei > ei̯
+ei > ɛj / _{V}
+i > i
+i > j / (#|{V})_{V}
+o > o
+ou > ou̯
+ö > o
+u > u
+u > w / (#|{V})_{V}
+b > b
+g > ɡ
+h > h
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+p > p
+r > ɾ
+s > s
+t > t
+ts > t͡ʃ
+- > 0
+// letters that occur only in names and loanwords
+c > k
+d > d
+f > f
+j > d͡ʒ
+q > k
+v > v
+w > w
+x > ks
+y > j
+z > z
+
+[stress]
+none
+
+[num]
+%card
+1: toa
+2: huol
+3: topisa
+4: tohats
+5: tolima
+6: tunomo
+7: tohit
+8: toal
+9: tosie
+10: maloto[ na >>]
+20: huol a maloto[ na >>]
+30: << maloto[ na >>]
+100: toa osono[ na >>]
+200: huala osono[ na >>]
+300: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

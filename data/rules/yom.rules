@@ -1,0 +1,175 @@
+// Yombe (Kiyombe; Mayombe, both Congos and Cabinda), the spelling of today's texts (ph th kh, ꞌ) and that of the grammar below (p' t' k').
+// Sources: L. De Clercq, Grammaire du Kiyombe (1921), "Notions préliminaires" (every letter with its sound: e and o open,
+// p' t' k' aspirated, w a voiced bilabial fricative or, at the start of a word, the glide, pf and ts one sound, ṅ, vowel pairs) and "Les Numéraux";
+// French Wikipedia "Kikongo" (alphabet, ny, ng); J. A. Blanchon in Chan's "Numeral Systems of the World's Languages", "Yombe" (βwá, mwǎːlì, ŋkʰámə́).
+// w is β, but w in the prefix wu- at the start of a word; which other first w is the glide is not in the spelling.
+// ph th kh are the grammar's p' t' k'. The sign ꞌ of today's texts marks a vowel left out (ntimꞌandi) and is silent.
+// u and i before a vowel are the glides w j. Not in the spelling: tone (three heights), the length of the vowel after the stressed consonant,
+// the last vowel, which is murmured (ə for a in Blanchon), and stress: it stands on the first consonant of the root, so prefixes
+// would have to be known; none is written.
+// Numbers: the grammar's words, joined by buela 'add' as in its example of 345, thousands with the class words of Blanchon (bitatu); 700 up to 900 and
+// ten thousand on are what it calls European usage. 25,000 is makumuadi ma biveve buela biveve bitanu, with the noun said again
+// before the units, as in its 345 bindela: k'ama tatu bonga makumaya bindela buela bindela bitanu. 0 is the French word, the source has none.
+name = Yombe
+alias = kiyombe kiyoombi yom-cd yom-cg
+script = Latn
+status = unmeasured
+thousands = .
+numbers = fr
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p r s t v w y z ŋ
+
+[pre]
+['’ʻ‘ʼ] > '
+[áàâǎ] > a
+[éèêě] > e
+[íìîǐ] > i
+[óòôǒ] > o
+[úùûǔ] > u
+[̀́̂̌] > 0
+p' > ph
+t' > th
+k' > kh
+[ꞌ'] > 0
+[ṅŋ] > ŋ
+wu > Wu / #_
+u > W / {C}_[aeio] | #_[aeio]
+i > Y / {C}_[aeou] | #_[aeou]
+
+[map]
+a > a
+e > ɛ
+i > i
+o > ɔ
+u > u
+aa > aː
+ee > ɛː
+ii > iː
+oo > ɔː
+uu > uː
+W > w
+Y > j
+b > b
+c > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+kh > kʰ
+l > l
+m > m
+m > ɱ / _[fv]
+n > n
+n > ŋ / _[kg]
+ny > ɲ
+ŋ > ŋ
+p > p
+pf > p͡f
+ph > pʰ
+q > k
+r > ɾ
+s > s
+t > t
+th > tʰ
+ts > t͡s
+v > v
+w > β
+x > ks
+y > j
+z > z
+
+[stress]
+none
+
+[num]
+%main
+0: zelo
+1: mosi
+2: wadi
+3: tatu
+4: ya
+5: tanu
+6: sambanu
+7: tsambuadi
+8: dinana
+9: divua
+10: dikumi
+11: kumi >>
+20: makumuadi[ buela >>]
+30: makumatatu[ buela >>]
+40: makumaya[ buela >>]
+50: makumatanu[ buela >>]
+60: makumasambanu[ buela >>]
+70: lusambuadi[ buela >>]
+80: lunana[ buela >>]
+90: luvua[ buela >>]
+100: khama[ buela >>]
+200: khama <<[ buela >>]
+700: tsambuadi khama[ buela >>]
+800: nana di khama[ buela >>]
+900: vua di khama[ buela >>]
+1000: kiveve[ buela >>]
+2000/1000: biveve <%bi<[ buela >>]
+10000: kumi di biveve[ buela >>]
+20000/10000: <%ten< ma biveve[ buela >>]
+100000: khama biveve[ buela >>]
+200000/100000: <%hun< biveve[ buela >>]
+1000000: kulukusu[ buela >>]
+2000000/1000000: bikulukusu <%bi<[ buela >>]
+%bi
+2: biole
+3: bitatu
+4: biya
+5: bitanu
+6: bisambanu
+7: =%main=
+%ten
+2: makumuadi
+3: makumatatu
+4: makumaya
+5: makumatanu
+6: makumasambanu
+7: lusambuadi
+8: lunana
+9: luvua
+%hun
+2: khama wadi
+3: khama tatu
+4: khama ya
+5: khama tanu
+6: khama sambanu
+7: tsambuadi khama
+8: nana di khama
+9: vua di khama
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

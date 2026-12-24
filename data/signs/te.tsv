@@ -1,0 +1,54 @@
+# Telugu (te). `{}` = place of the number. CLDR = CLDR 48 te.xml; tewiki = Telugu Wikipedia (first part of the dump 2026-12). "program" = the word the program says today; no other source read.
+pm	కూడిక తీసివేత	names of the two operations	CLDR annotation
+ge	{} కంటే ఎక్కువ లేదా సమానం	said after the number	CLDR annotation దీని కంటే ఎక్కువ లేదా సమానం
+le	{} కంటే తక్కువ లేదా సమానం	said after the number	CLDR annotation దీని కంటే తక్కువ లేదా సమానం
+gt	{} కంటే ఎక్కువ	said after the number	CLDR annotation
+lt	{} కంటే తక్కువ	said after the number	tewiki "నీటి సాంద్రత కంటే తక్కువగా"; CLDR annotation
+ne	సమానం కాదు		CLDR annotation
+approx	సుమారు	before the number	tewiki "సుమారు 75 కోట్ల"
+times	ఇంటూ		program
+times_dim	ఇంటూ	no example with the word found: doubtful	program
+div	భాగించు		program
+eq	సమానం		program
+plus	ప్లస్		program
+minus	మైనస్		tewiki "మైనస్ 40 డిగ్రీల"
+hash	నంబర్		tewiki "నెంబర్ 28"; program (నం.)
+percent	శాతం		program
+permille	వెయ్యికి {}	the CLDR word పర్ మిల్లె is a transcription	tewiki "వెయ్యికి 18"
+degc	డిగ్రీల సెల్సియస్		program
+degf	డిగ్రీల ఫారెన్‌హీట్		CLDR units te
+deg	డిగ్రీలు	డిగ్రీల before సెల్సియస్, ఫారెన్‌హీట్	CLDR units te (angle); program
+at	ఎట్		program
+amp	మరియు		program
+slash	స్లాష్		CLDR annotation
+underscore	అండర్‌స్కోర్	CLDR దిగువ పంక్తి	program
+dot	డాట్		program
+dash	-	silent	
+colon_scale	unknown		
+colon_score	-	the two numbers alone, then తేడాతో	tewiki "58-24 తేడాతో"
+range	{} నుండి {} వరకు		tewiki "1901 నుండి 1981 వరకు"
+range_date	{} నుండి {} వరకు		tewiki "1901 నుండి 1981 వరకు"
+sq2	చదరపు మీటర్లు		program
+cube	ఘనపు మీటర్లు		program
+decimal	పాయింట్		program
+thousands	,		CLDR numbers te
+date_order	dmy		CLDR dates te
+date_form	{d} {month}[ {year}]		CLDR dates te
+months	జనవరి;ఫిబ్రవరి;మార్చి;ఏప్రిల్;మే;జూన్;జులై;ఆగస్టు;సెప్టెంబర్;అక్టోబర్;నవంబర్;డిసెంబర్		CLDR dates te
+weekdays	సోమ=సోమవారం;మంగళ=మంగళవారం;బుధ=బుధవారం;గురు=గురువారం;శుక్ర=శుక్రవారం;శని=శనివారం;ఆది=ఆదివారం		CLDR dates te
+time_full	{h} గంటలు		CLDR units te
+time_form	{h} గంటల {m} నిమిషాలు		tewiki "9గంటల 16 నిమిషాలకి"
+time_zero	unknown		
+hour_word	గంటలకు;గంటలు		tewiki "గంటలకు"
+duration_form	{h} గంటలు {m} నిమిషాలు	plural of the units	CLDR units te
+half	అర		program
+quarter	పావు		program
+threequarter	ముప్పావు		program
+number_abbr	నం.=నంబర్		program
+abbr	క్రీ.పూ.=క్రీస్తు పూర్వం;క్రీ.శ.=క్రీస్తు శకం;కి.మీ.=కిలోమీటర్లు;రూ.=రూపాయలు	Right: డా.	CLDR eras, units, currencies te
+million_abbr	bn=బిలియన్;M=మిలియన్		tewiki "బిలియన్ డాలర్లు", "మిలియన్ డాలర్లు"
+ext_said	unknown		
+range_cue	పేజీలు;పేజీ;అధ్యాయం		ordinary word of the language
+ratio_cue	నిష్పత్తి		tewiki "లింగ నిష్పత్తి"
+date_cue	తేదీ		ordinary word of the language
+time_cue	ఉదయం;సాయంత్రం;రాత్రి;మధ్యాహ్నం		tewiki "ఉదయం 9గంటల 16"

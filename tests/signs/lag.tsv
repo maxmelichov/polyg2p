@@ -1,0 +1,8 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/lag.tsv; number words: data/rules/lag.rules)
+1	3 & 5	itatʉ na isaano	rows amp
+2	15/03/2026	ikimi na isaano Kʉkeenda mayaanda yavɨɨrɨ na makimi yavɨɨrɨ na isasatʉ	rows date_order date_form months
+2	Date: 25/12	Date: makimi yavɨɨrɨ na isaano Kʉsasatʉ	rows date_order date_form months
+2	18/01	ikimi na inaane Kʉfúngatɨ	rows date_order date_form months
+2	20/07/1998	makimi yavɨɨrɨ Kʉmʉʉnchɨ iyaanda rimwɨ na magana keenda na makimi keenda na inaane	rows date_order date_form months
+9	5 €	isaano Yúuro	rows eur
+9	20 €	makimi yavɨɨrɨ Yúuro	rows eur

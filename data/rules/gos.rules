@@ -1,0 +1,201 @@
+// Gronings (Grunnegs), the Low Saxon of Groningen, in the spelling of Ter Laan and Reker, which follows Dutch.
+// Sources: University of Groningen, "Lerarenhandleiding Gronings" (the spelling follows the Dutch one, oe or uu as it is said); Wikipedia
+// "Gronings dialect" (consonants, vowels, diphthongs, oa ou ai, the ending -en, transcribed sentence, Lord's prayer), Wikipedia "Dutch
+// orthography" (open and closed syllables, doubling, oe ie eu ij, final b d g v z without voice).
+// The ending -en is a syllabic nasal of the place of the consonant before it, with a glottal stop for p t k (loopen loːʔm̩), a long n after n.
+// Low Saxon Wikipedia in Gronings, "Grunnegs (oetsproak)", "Diftongen in t Grönnegs", "Grunnegs (spèllen)" (the value of each vowel letter; r before a
+// consonant is silent; no apostrophe for letters lost at the start of a word); Dutch Wikibooks "Gronings", lessons 1 and 2 (z- at the start is s, numbers).
+// ee is eɪ̯ and oo oʊ̯, but ɪː and ɔː before r; eu øy̯, øː before r; aa æː; ai ɑi̯, ij æi̯; è ì ò are long. ou is ɔu̯ (younger speakers æu̯).
+// What the spelling does not show: the dialects differ (ui is said ai in town); p t k have a breath or friction after them, which is not written.
+// No stress is marked: the sources give no rule.
+// Numbers: the Wikibooks lesson, 1 to 20, the tens, honderd, doezend. The unit before the ten with en, and all above 1000, follow the pattern of Dutch;
+// nul 0 and miljoen are the Dutch words.
+name = Gronings
+alias = grunnegs groningen-low-saxon
+script = Latn
+status = unmeasured
+
+[classes]
+V = a e i o u y à è ì ò ó á é í ö ü ə
+W = a e i o u y à è ì ò ó á é í ö ü
+C = b c d f g h j k l m n p q r s t v w x z χ ŋ
+KO = {C} bl br dr fl fr gl gr kl kn kr pl pr sl sm sn sp st sw sχ sχr str spr spl tr tw dw wr vr vl
+B = b d v z ɣ
+P = p t f s χ
+
+[pre]
+[’'ʼ‘ʻꞌ`] > 0
+ô > ò
+ê > è
+sch > sχ
+ch > χ
+ck > kk
+ph > f
+dt > t / _#
+th > t
+// weak e: prefixes, endings
+e > ə / #(b|g|v)_{KO}{V} | #v_r{C}?{C}?{V}
+e > ə / {W}{C}+_# | {W}{C}+_(n|l|r|s|t|m|g|k|st|ns|ls|rs|nd|rd|lt|rt|rn|ln|lk|gs|ng)# | {W}{C}+_[lrngk]{C}?{V} | (ai|aai|ou|oai|ij|ooi)_(n|r|t|l|s|rn|ln)?# | {W}{C}+_n{C}
+lek > lək / {W}{C}+_ | {W}_#
+
+[map]
+// one vowel letter is long before one consonant and a vowel
+a > ɑ
+a > aː / _{C}{V} | _#
+aa > æː
+aai > ɒː i̯
+aauw > æː u̯
+ai > ɑ i̯
+au > ɔ u̯
+e > ɛ
+e > ɪː / _r{V}
+e > e ɪ̯ / _{C}{V}
+e > ə / #{C}_#
+ə > ə
+ee > e ɪ̯
+ee > ɪː / _r
+eeu > eː u̯
+ei > ɛ i̯
+eu > ø y̯
+eu > øː / _r
+i > ɪ
+i > iː / _{C}{V} | _#
+ie > i
+ieu > i u̯
+ij > æ i̯
+o > ɔ
+o > ɔː / _r{V}
+o > o ʊ̯ / _{C}{V} | _#
+oa > ɔː
+oai > ɔː i̯
+oe > u
+oei > u i̯
+oo > o ʊ̯
+oo > ɔː / _r
+ooi > oː i̯
+oi > ɔ i̯
+ou > ɔ u̯
+u > ʏ
+u > y / _{C}{V} | _#
+ui > œ y̯
+uu > y
+y > i
+à > ɑ
+á > aː
+è > ɛː
+é > e ɪ̯
+ì > ɪː
+í > i
+ò > ɒː
+ó > o ʊ̯
+ö > œ
+ö > øː / _{C}{V}
+öö > øː
+ü > ʏ
+b > b
+bb > b
+c > k
+c > s / _[eiy]
+χ > χ
+d > d
+dd > d
+f > f
+ff > f
+g > ɣ
+gg > ɣ
+h > ɦ
+j > j
+k > k
+kk > k
+l > l
+ll > l
+m > m
+mm > m
+n > n
+nn > n
+ng > ŋ
+nk > ŋ k
+p > p
+pp > p
+q > k
+qu > k ʋ
+// silent before a consonant, not before the -n of verbs (waarn)
+r > r / _n#
+r > 0 / {V}_{C} | ə_{C}
+r > r
+rr > r
+s > s
+ss > s
+t > t
+tt > t
+v > v
+w > ʋ
+x > k s
+z > s / #_
+z > z
+zz > z
+
+[post]
+// the ending -en
+pən > ʔ m̩ / _#
+tən > ʔ n̩ / _#
+kən > ʔ ŋ̩ / _#
+nən > nː / _#
+mən > mː / _#
+ŋən > ŋː / _#
+ən > m̩ / [bvf]_#
+ən > ŋ̩ / [ɣχ]_#
+ən > n̩ / _#
+// no voice at the end and before a voiceless consonant
+{B} > {P} / _#
+{B} > {P} / _[ptkfsχ]
+// w beside a round vowel
+ʋ > w / _[uyoɔøœʏ] | [uyoɔøœʏ]_
+
+[stress]
+none
+
+[words]
+de də
+n n̩
+t ət
+en ɛn
+
+[num]
+0: nul
+1: ain
+2: twij
+3: drij
+4: vaaier
+5: vief
+6: zes
+7: zeuven
+8: aacht
+9: negen
+10: tien
+11: elven
+12: twolven
+13: dartien
+14: vartien
+15: vieftien
+16: zestien
+17: zeuventien
+18: aachttien
+19: negentien
+20: [>> en ]twinteg
+30: [>> en ]darteg
+40: [>> en ]varteg
+50: [>> en ]viefteg
+60: [>> en ]zesteg
+70: [>> en ]zeuventeg
+80: [>> en ]taachteg
+90: [>> en ]negenteg
+100: honderd[ >>]
+200: << honderd[ >>]
+1000: doezend[ >>]
+2000: << doezend[ >>]
+1000000: << miljoen[ >>]
+
+[symbols]
+& = en
++ = en

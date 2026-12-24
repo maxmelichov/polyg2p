@@ -1,0 +1,10 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+plus	na		data/rules/kde.rules
+amp	na		data/rules/kde.rules
+date_order	dmy		CLDR 50 common/main/kde.xml
+date_form	{d} {month}[ {year}]		CLDR 50 common/main/kde.xml
+months	Mwedi Ntandi;Mwedi wa Pili;Mwedi wa Tatu;Mwedi wa Nchechi;Mwedi wa Nnyano;Mwedi wa Nnyano na Umo;Mwedi wa Nnyano na Mivili;Mwedi wa Nnyano na Mitatu;Mwedi wa Nnyano na Nchechi;Mwedi wa Nnyano na Nnyano;Mwedi wa Nnyano na Nnyano na Umo;Mwedi wa Nnyano na Nnyano na Mivili	CLDR cuts the last two short	corrected: misprint; CLDR 50 common/main/kde.xml
+weekdays	Ll3=Liduva lyatatu;Ll4=Liduva lyanchechi;Ll5=Liduva lyannyano;Ll6=Liduva lyannyano na linji;Ll7=Liduva lyannyano na mavili;Ll1=Liduva litandi;Ll2=Liduva lyapili		CLDR 50 common/main/kde.xml
+usd	Dola ya Marekani		CLDR 50 common/main/kde.xml
+eur	Yuro		CLDR 50 common/main/kde.xml
+gbp	Pauni ya Uingereza		CLDR 50 common/main/kde.xml

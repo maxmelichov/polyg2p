@@ -1,0 +1,80 @@
+// Anjam (Astrolabe Bay, Madang Province, Papua New Guinea), the spelling of the New Testament.
+// Sources: Wikipedia "Anjam language" (table of the 22 letters with their sounds); XPF Corpus, "Anjam" (the same table after Rucker 2000, allophones).
+// q is the uvular stop q, j dʑ, ñ ɲ, ŋ ŋ, y j. At the end of a word b is p and j is voiceless, tɕ. Stress is not described: none is marked.
+// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Anjam
+alias = anjam
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n ñ ŋ p q r s t v w x y z
+
+[map]
+a > ɑ
+e > e
+i > i
+o > o
+u > u
+b > b
+b > p / _#
+d > d
+g > ɡ
+j > d͡ʑ
+j > t͡ɕ / _#
+k > k
+l > l
+m > m
+n > n
+ñ > ɲ
+ŋ > ŋ
+p > p
+q > q
+r > r
+s > s
+t > t
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+h > h
+v > v
+x > ks
+z > z
+
+[stress]
+none
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

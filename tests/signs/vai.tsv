@@ -1,0 +1,7 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/vai.tsv; number words: data/rules/vai.rules)
+2	15/03/2026	ꕚꘋ ꖇꕱꖕ ꕾꖺ ꕚꖕꖬꘋ ꗱꕉ ꕉꗛ ꗞ ꕑꔕ ꕉꗛ ꗓꘋ ꗏꗒ	rows date_order date_form months
+2	Date: 25/12	Date: ꗞ ꕑꔕ ꕉꗛ ꖇꕱꖕ ꖨꖕ ꕪꕴ ꗏꖺꕮꕊ	rows date_order date_form months
+2	18/01	ꕚꘋ ꗓꘋ ꕢꕔ ꖨꖕ ꕪꕴ ꔞꔀꕮꕊ	rows date_order date_form months
+2	20/07/1998	ꗞ ꕑꔕ ꖱꕞꔤ ꕚꖕꖬꘋ ꕉꗛ ꖽꗒ ꗓꘋ ꕯꕉꕇ ꕉꗛ ꗞ ꕯꕉꕇ ꕑꔕ ꕉꗛ ꕚꘋ ꗓꘋ ꕢꕔ	rows date_order date_form months
+9	5 €	ꖇꕱꖕ ꖳꖄ	rows eur
+9	20 €	ꗞ ꕑꔕ ꖳꖄ	rows eur

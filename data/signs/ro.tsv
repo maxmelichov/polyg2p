@@ -1,0 +1,57 @@
+# Romanian (ro): signs, dates, times, codes and file names as they are spoken.
+key	words	note	source
+pm	plus minus		CLDR annotations ro (plus-minus)
+ge	mai mare sau egal cu		CLDR annotations ro
+le	mai mic sau egal cu		CLDR annotations ro
+gt	mai mare decât		CLDR annotations ro
+lt	mai mic decât		CLDR annotations ro
+ne	nu este egal cu	also diferit de	CLDR annotations ro (nu este egal)
+approx	aproximativ		CLDR annotations ro (aproximativ)
+times	ori		CLDR annotations ro (ori)
+times_dim	pe	doubtful: doi metri pe trei metri is the usual reading, no page found	ordinary usage
+div	împărțit la		CLDR annotations ro (împărți)
+eq	egal		CLDR annotations ro
+plus	plus		CLDR annotations ro
+minus	minus		CLDR annotations ro
+hash	numărul	before a number; before a word: hashtag	CLDR annotations ro has hashtag, diez; numărul is the word of nr.
+percent	la sută	after the number; also procente	ro.wikipedia Procent (citit patruzeci și cinci la sută); CLDR annotations ro
+permille	la mie	after the number; also promile	CLDR annotations ro (la mie)
+degc	grad Celsius|grade Celsius|de grade Celsius	one|few|other, after the number; de from 20 on	CLDR units ro
+degf	grad Fahrenheit|grade Fahrenheit|de grade Fahrenheit	one|few|other, after the number	CLDR units ro
+deg	grad|grade|de grade	one|few|other, after the number	CLDR units ro
+at	arond	also coadă de maimuță, at	CLDR annotations ro (a rond); ro.wikipedia @
+amp	și		CLDR annotations ro (și)
+slash	slash	also bară oblică	CLDR annotations ro (bară oblică, slash)
+underscore	underscore	also liniuță jos, linie de subliniere	CLDR annotations ro
+dot	punct		CLDR annotations ro
+dash	-	silent in codes; named cratimă or liniuță when an address or a file name is spelled out	CLDR annotations ro (cratimă, liniuță)
+colon_scale	la	doubtful: unu la douăzeci și cinci de mii is the usual reading, no page found	ordinary usage
+colon_score	la		ordinary usage
+range	până la	also de la … până la; between weekdays de luni până vineri; bare la is a score or a ratio	ordinary usage
+range_date	de la … până la	de la întâi iulie până la treizeci septembrie	CLDR dates ro, interval Md; ordinary grammar
+range_cue	pagina;paginile;pag.;capitolul;capitolele;rândul;rândurile;numărul;numerele;articolul;articolele;locul;locurile;volumul;volumele;săptămâna;săptămânile;anii;versetele	nouns that number things	ordinary usage
+ratio_cue	scara;scară;raport;raportul;proporție;format		ordinary usage
+sq2	metru pătrat|metri pătrați|de metri pătrați	one|few|other	CLDR units ro
+cube	metru cub|metri cubi|de metri cubi	one|few|other	CLDR units ro
+decimal	virgulă		CLDR numbers ro
+thousands	.	also a space	CLDR numbers ro
+date_order	dmy		CLDR dates ro (dd.MM)
+date_form	{d} {month}[ {year}]	written 23.09 or 23.09.2026	CLDR dates ro (d MMMM y)
+day_one	întâi	întâi ianuarie	ordinary grammar
+months	ianuarie;februarie;martie;aprilie;mai;iunie;iulie;august;septembrie;octombrie;noiembrie;decembrie		CLDR dates ro
+weekdays	lun|lu=luni;mar|ma=marți;mie|mi=miercuri;joi=joi;vin|vi=vineri;sâm|sâ=sâmbătă;dum|du=duminică		CLDR dates ro
+date_cue	de;din;în;pe;pe data de;până la;până pe;la data de;data		ordinary usage
+time_full	{h}	the word ora stands before the time: ora nouăsprezece; feminine for 2, 12, 22: ora două, ora douăsprezece, ora douăzeci și două; ora unu	ordinary grammar
+time_form	{h} și {m}	ora nouăsprezece și treizeci; also și treizeci de minute	ordinary usage
+time_zero	zero și {m}	doubtful: also zero zero și cincisprezece	ordinary usage
+time_cue	ora;orele;la ora;între orele		ordinary usage
+hour_word	h	rare; ora stands before the time, which may be written with a point: ora 19.30	ordinary usage
+duration_form	{m} de minute și {s} de secunde	one: minut, secundă; 2 to 19: minute, secunde without de; hours: oră, ore, de ore (feminine)	CLDR units ro; CLDR list patterns ro, unit
+half	jumătate	after a whole number: și jumătate	ordinary usage
+quarter	un sfert		ordinary usage
+threequarter	trei sferturi		ordinary usage
+number_abbr	nr.=numărul;Nr.=numărul;№=numărul	after a noun: strada Florilor numărul cinci	ordinary usage
+abbr	dl.=domnul;dna.=doamna;d-na=doamna;d-l=domnul;dr.=doctor;prof.=profesor;ing.=inginer;str.=strada;bd.=bulevardul;bl.=blocul;ap.=apartamentul;et.=etajul;jud.=județul;pag.=pagina;p.=pagina;art.=articolul;cap.=capitolul;vol.=volumul;tel.=telefon;etc.=et cetera;ex.=exemplu;de ex.=de exemplu;cca.=circa;aprox.=aproximativ;max.=maximum;min.=minimum;ș.a.=și altele;ș.a.m.d.=și așa mai departe;î.Hr.=înainte de Hristos;d.Hr.=după Hristos;î.e.n.=înaintea erei noastre;e.n.=era noastră	from ordinary knowledge except î.Hr., d.Hr., î.e.n., e.n., etc.: no Romanian list could be opened; pH by letters: pe haș	CLDR dates ro (î.Hr., d.Hr., î.e.n., e.n.); ro.wikipedia Abrevierile în limba română (ș.a.m.d.)
+million_abbr	mil.=milion|milioane|de milioane;mld.=miliard|miliarde|de miliarde;mld=miliard|miliarde|de miliarde;mil=milion|milioane|de milioane;M=milion|milioane|de milioane;bn=miliard|miliarde|de miliarde;k=mie|mii|de mii	one|few|other; de before the money name: trei virgulă cinci miliarde de euro	CLDR numbers ro, long compact forms
+ext_said	unknown	no page found that says which are read as words	-
+section	paragraf	the word for § before a number	CLDR annotations ro

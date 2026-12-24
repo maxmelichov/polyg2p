@@ -1,0 +1,8 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/xog.tsv; number words: data/rules/xog.rules)
+1	3 & 5	isatu na itaanu	rows amp
+2	15/03/2026	ikumi na itaanu Marisi nkumi ibiri na makumi abiri na mukaaga	rows date_order date_form months
+2	Date: 25/12	Date: makumi abiri na itaanu Desemba	rows date_order date_form months
+2	18/01	ikumi na munaana Janwaliyo	rows date_order date_form months
+2	20/07/1998	makumi abiri Julaayi lukumi na lwenda na kyenda na munaana	rows date_order date_form months
+9	5 €	itaanu Yuro	rows eur
+9	20 €	makumi abiri Yuro	rows eur

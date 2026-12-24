@@ -1,6 +1,7 @@
 // Ingush, literary standard, Cyrillic orthography.
 // Sources: Wikipedia "Ingush language" (after Nichols 2011) for the inventory, the letter table of the Chechen article for the
-// common letters; numbers: the article on numerals of the Ingush Wikipedia (146 цхьа бӏаьи шовзткъе ялх), checked with Omniglot.
+// common letters; numbers: the article on numerals of the Ingush Wikipedia (146 цхьа бӏаьи шовзткъе ялх), checked with the
+// Intercontinental Dictionary Series (ids.clld.org, CC BY 4.0, "Ingush").
 // Not shown by the spelling: vowel length, the diphthongs ie uo (written е о), the palatal kʲ ɡʲ, the ultra-short vowels.
 // The file writes short vowels, and ie uo at the end of words. The palochka is accepted as Ӏ ӏ, Latin I i l, Ukrainian і, | and 1.
 // Stress is on the first syllable.
@@ -166,3 +167,20 @@ initial
 + = плюс
 € = евро
 $ = доллар
+
+[units]
+// words: no source found for this language, borrowed: the Russian words, as is the practice in the country
+km = километр
+км = километр
+m = метр
+м = метр
+cm = сантиметр
+см = сантиметр
+mm = миллиметр
+мм = миллиметр
+kg = килограмм
+кг = килограмм
+g = грамм
+г = грамм
+l = литр
+л = литр

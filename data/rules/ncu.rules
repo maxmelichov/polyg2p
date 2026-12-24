@@ -1,0 +1,156 @@
+// Chumburung (Ghana), the spelling of the literature in print.
+// Sources: "Alphabets of Africa" (R. L. Hartell ed., UNESCO 1993), page Chumburung: every sound with its letter, e̱ ɪ and o̱ ʊ, ky t͡ʃ, gy d͡ʒ, g and
+// h in loans; numbers with their sounds: G. Hansford in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), written here
+// with the letters of the alphabet (e̱nyɔ, ŋnyɔ, kudu, aduna, ke̱- as in print).
+// The two sets of vowels (i e o u against e̱ ɛ o̱ ɔ) are all written, so vowel harmony needs no rule. A doubled vowel letter is long (list: ɪnuː).
+// A nasal at the beginning of the word before a consonant is a syllable (the list has ŋ̀kpɪ̀ŋ).
+// Not in the spelling: tone; the few words written with a mark (mò̱ his) are read with it. The sign ꞌ is no sound here: the sources do not name it.
+// No word for 0 and the million in the sources: a million is a thousand thousands.
+// 0 is read in English; this is our choice, no source for the language says so.
+name = Chumburung
+alias = nchumburu kyongborong nchimburu
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-gb
+
+[classes]
+V = a e ɛ i ɩ o ɔ u ʋ
+C = b d f g h k l m n ŋ p r s t v w y z
+T = 1 2 3 4 5
+
+[pre]
+[ͻᴐ] > ɔ
+[ꞌ’ʼ‘`'] > 0
+á > a1
+à > a3
+ā > a2
+ǎ > a4
+â > a5
+é > e1
+è > e3
+ē > e2
+ě > e4
+ê > e5
+í > i1
+ì > i3
+ī > i2
+ǐ > i4
+î > i5
+ó > o1
+ò > o3
+ō > o2
+ǒ > o4
+ô > o5
+ú > u1
+ù > u3
+ū > u2
+ǔ > u4
+û > u5
+ń > n1
+ḿ > m1
+ǹ > n3
+́ > 1
+̀ > 3
+̄ > 2
+̌ > 4
+̂ > 5
+e[1-5]?̱ > ɩ
+o[1-5]?̱ > ʋ
+
+[map]
+1 > ˥
+2 > ˧
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+- > 0
+a > a
+aa > aː
+e > e
+ee > eː
+ɩ > ɪ
+ɩɩ > ɪː
+ɛ > ɛ
+ɛɛ > ɛː
+i > i
+ii > iː
+o > o
+oo > oː
+ʋ > ʊ
+ʋʋ > ʊː
+ɔ > ɔ
+ɔɔ > ɔː
+u > u
+uu > uː
+m > m̩ / #_{C} | #_#
+n > n̩ / #_{C} | #_#
+ny > ɲ
+ŋ > ŋ̩ / #_{C}
+b > b
+d > d
+f > f
+g > ɡ
+gb > ɡ͡b
+h > h
+k > k
+kp > k͡p
+l > l
+m > m
+n > n
+ny > ɲ
+ŋ > ŋ
+p > p
+r > r
+s > s
+t > t
+w > w
+y > j
+ky > t͡ʃ
+gy > d͡ʒ
+v > v
+z > z
+
+[stress]
+none
+
+[num]
+%card
+1: kɔ
+2: e̱nyɔ
+3: e̱sa
+4: e̱na
+5: e̱nuu
+6: isiye
+7: isunoo
+8: iburuwa
+9: e̱kpanɔɔ
+10: kudu
+11: kudu >%a>
+20: adu<%b<[ na >%a>]
+100: ke̱rafa[ na >%n>]
+200: alafa <%a<[ na >%n>]
+1000: kakpe̱ŋ[ na >%n>]
+2000: ŋkpe̱ŋ <%m<[ na >%n>]
+%n
+1: =%a=
+10: =%card=
+%a
+1: kako̱
+2: a=%b=
+10: =%card=
+%b
+2: nyɔ
+3: sa
+4: na
+5: nuu
+6: siye
+7: sunoo
+8: buruwa
+9: kpanɔɔ
+%m
+2: ŋnyɔ
+3: =%a=
+
+[symbols]
+& = na

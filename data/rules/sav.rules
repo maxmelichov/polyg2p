@@ -1,0 +1,139 @@
+// Saafi-Saafi (Safen; Senegal), the Latin orthography of the decree of 2005.
+// Sources: J. Stanton, "A grammatical sketch of Saafi" (2011: sounds, stress); French Wikipedia "Saafi (langue)" (alphabet, long vowels, prenasalized
+// letters) and Wikipedia "Safen language" (alphabet). h is [ħ] in the sketch. Vowels are [a ɛ i ɔ u], doubled ones long.
+// mb nd ñj ng are nasal + voiced stop, ɓ ɗ ƴ implosives, ' the glottal stop; ng at the end of a word is read [ŋ].
+// Stress (Stanton): the last but one syllable; the last when it has a long vowel and the one before is light. A final consonant draws the stress in some
+// words of the source (inatang, mbamhuh, muumacem) and not in others (tufuk, ɓitiɓ, kanak); it calls this a tendency, and it is left out here.
+// Not written: aspiration of p t k c, lengthening of a stressed open vowel, loss of the vowel after the stress.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Saafi-Saafi", in IPA, spelled here with the letters above;
+// ndaŋkiaah and junii are stressed on the first syllable there. Letter names are the French ones, as in wo.rules.
+// 0 is read in French; this is our choice, no source for the language says so.
+name = Saafi-Saafi
+alias = saafi safen serer-safen
+script = Latn
+numbers = fr
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+S = a ɛ i ɔ u
+L = aː ɛː iː ɔː uː
+C = b ɓ c d ɗ f ɡ ħ ɟ k l m n ɲ ŋ p r s t w j ʄ ʔ v x z pː tː cː kː fː sː lː mː nː wː jː
+
+[pre]
+ꞌ > ʼ
+
+[map]
+a > a
+e > ɛ
+i > i
+o > ɔ
+u > u
+é > e
+ë > ə
+ó > o
+aa > aː
+ee > ɛː
+ii > iː
+oo > ɔː
+uu > uː
+b > b
+ɓ > ɓ
+c > c
+d > d
+ɗ > ɗ
+f > f
+g > ɡ
+h > ħ
+j > ɟ
+k > k
+l > l
+m > m
+n > n
+ng > ŋ / _#
+ng > ŋ ɡ
+nk > ŋ k
+nj > ɲ ɟ
+ñ > ɲ
+ŋ > ŋ
+p > p
+q > k
+r > r
+s > s
+t > t
+v > v
+w > w
+x > x
+y > j
+ƴ > ʄ
+z > z
+ʼ > ʔ
+cc > cː
+ff > fː
+kk > kː
+ll > lː
+mm > mː
+nn > nː
+pp > pː
+ss > sː
+tt > tː
+ww > wː
+yy > jː
+- > 0
+
+[stress]
+final {L} / {S}{C}*_{C}*#
+penult
+
+[clitics]
+na
+
+[words]
+ndaŋkiaah ndˈaŋkiaːħ
+junii ɟˈuniː
+
+[num]
+1: yiino
+2: kanak
+3: kaahay
+4: niikis
+5: yaatus
+6/5: yiis na >>
+10: ndaŋkiaah[ na >>]
+20: ndaŋkah <<[ na >>]
+100: teemeer[ na >>]
+200: teemeer <<[ na >>]
+1000: junii[ na >>]
+2000: junii <<[ na >>]
+
+[symbols]
+& = na
++ = na
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = d͡ʒe
+h = aʃ
+i = i
+j = d͡ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

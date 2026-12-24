@@ -1,7 +1,8 @@
 // Venetian, the central and lagoon speech, in the spelling with x or z for z and ł for the weak l (Grafia Veneta Unitaria, DECA).
-// Sources: Wikipedia "Venetian language" (phonology); CLDR rbnf vec (Unicode licence) and Omniglot for the number words.
+// Sources: Wikipedia "Venetian language" (phonology); CLDR rbnf vec (Unicode licence) for the number words.
 // x z are z, ç s ss s, c+e,i t͡ʃ, g+e,i d͡ʒ, j j, gn ɲ, no long consonants; n in the coda is ŋ. ł is silent next to e, i, else a short e̯.
-// Stress: penult after a vowel, last after a consonant, else the accent. è ò are open; unmarked stressed e o are closed except as in [final].
+// Stress: penult after a vowel, last after a consonant, else the accent. è ò are open and é ó closed (Grafia veneta unitaria, manual of the Regione del Veneto, 1995,
+// elgalepin.org/gvu, in Italian); that spelling writes every open e o with the accent, but most texts do not, so unmarked stressed e o are closed except as in [final].
 // Numbers: Unicode CLDR (common/rbnf/vec.xml) and UniNum, Google's table of number names (Ritchie et al. 2019,
 // Numeralbank copy); mijoni as in the FLORES-200 sentences.
 name = Venetian
@@ -37,7 +38,7 @@ d > d
 dd > d
 e > e
 è > ˈɛ
-é > ˈe
+é > ˈe̝
 f > f
 ff > f
 g > ɡ
@@ -66,7 +67,7 @@ n > n
 nn > n
 o > o
 ò > ˈɔ
-ó > ˈo
+ó > ˈo̝
 p > p
 pp > p
 q > k
@@ -98,15 +99,19 @@ zh > s
 [post]
 n > ŋ / _# | _{K}
 m > ŋ / _#
+ŋ > n / _j                                       // titanio
 
 [stress]
 -1 / _{K}+#
 -1 / _[jw]#
+antepenult / _{K}+ik[aoei]# | _{K}+it͡ʃi#                  // learned: periodico, publica
 penult
 
 [final]
-ˈe > ˈɛ / _[ao]# | _[jrl][aoei]# | _ŋt[aoei]# | #{K}{K}_ŋ#      // sorełe, fero, vento, tren
-ˈo > ˈɔ / _r[aoei]# | _t͡ʃ[aoei]# | _to# | _[dn]j[ao]# | _{K}ik
+ˈe > ˈɛ / _[aoe]# | _[sdnrl]j[ao]# | _[jrl][aoei]# | _ŋt[aoei]# | #{K}{K}_ŋ#      // sorełe, fero, vento, tren
+ˈo > ˈɔ / _r[aoei]# | _t͡ʃ[aoei]# | _to# | _[dn]j[ao]# | _{K}ik | _{K}it͡ʃi#
+e̝ > e      // written é ó: always closed
+o̝ > o
 
 [words]
 e e
@@ -131,7 +136,7 @@ el la ła łe ło i int inte int' ze un na uno una de del deła dei a al ała in
 
 [num]
 0: zero
-1: uno
+1: ùno
 2: do
 3: tre
 4: cuatro
@@ -179,8 +184,8 @@ el la ła łe ło i int inte int' ze un na uno una de del deła dei a al ała in
 400: <<sento[ >>]
 1000: miłe[ >>]
 2000: << miła[ >>]
-1000000: un miłion[ >>]
-2000000: << miłioni[ >>]
+1000000: un mijon[ >>]
+2000000: << mijoni[ >>]
 1000000000: un miliardo[ >>]
 2000000000: << miliardi[ >>]
 
@@ -192,6 +197,7 @@ el la ła łe ło i int inte int' ze un na uno una de del deła dei a al ała in
 $ = dołari
 
 [units]
+°C = grado Celsius, gradi Celsius
 // words: Unicode CLDR, common/main (Unicode-3.0)
 km = kilòmetro, kilòmetri
 m = metro, metri

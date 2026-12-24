@@ -37,5 +37,8 @@ def collapse(s):
     # word-final -ən may drop its n (WikiPron lists both); -en- before k/g assimilates
     s = re.sub(r"ə[nŋ]$", "ə", s)
     s = re.sub(r"ə[nŋ](?=[^aeiouyəɑɛɔʏɪœø])", "ə", s)
+    # v z ɣ after a voiceless obstruent are f s x (nl.wikipedia, "Assimilatie (taalkunde)"): uitvoer, opzet, zakgeld; the gold writes
+    # some of them with the voiced letter. There is no contrast there: no Dutch word has a voiced v z ɣ after p t k f s x
+    s = re.sub(r"(?<=[ptkfsx])[vzɣ]", lambda m: {"v": "f", "z": "s", "ɣ": "x"}[m[0]], s)
     s = re.sub(r"(.)\1", r"\1", s)  # degemination across morpheme boundaries
     return s

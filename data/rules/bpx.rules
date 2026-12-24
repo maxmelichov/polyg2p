@@ -1,0 +1,86 @@
+// Palya Bareli (Barwani, Khargone; Jalgaon, Dhule), in Devanagari.
+// Sources: "Numeral Systems of the World's Languages" (E. Chan), "Palya Bareli" (2015), the numbers in phonetic letters: short ʌ, long aː iː eː oː, t͡ʃ d͡ʒ, h where Hindi
+// has s (haːt seven, hoː hundred); G. A. Grierson, "Linguistic Survey of India" IX part 3 (1907): Barel is a Bhil dialect between Gujarati and Khandeshi.
+// ह़ in the books is this h from s (ह़रग heaven). A halanta marks many of the lost vowels (हीस्‌रोन, आय्‌ह); ई stands for both lengths of i.
+// The letters not named here, the loss of the inherent vowel at the end and between VC and CV, and the way of writing it are those of raj.rules (as in Hindi).
+// No source for the stress.
+name = Palya Bareli
+alias = palya-bareli
+script = Deva
+status = unmeasured
+include = raj
+thousands = ,
+numbers = hi
+
+[classes]
+// h stays after the inherent vowel, unlike in raj
+HL = ‡
+
+[map]
+ह़ > ɦ
+ह़ > ɦə / _~{S}
+
+[post]
+// जाय्‌न, आय्‌ह: no vowel after y and n or h at the end
+ə > 0 / {V}j[nɦ]_#
+ə > ʌ
+ə̃ > ʌ̃
+
+[stress]
+none
+
+[num]
+%main
+// zero is the Hindi word; the tens that end in -h and -hi are written as the source has them
+0: सुन्य
+1: एक
+2: बे
+3: तण
+4: चार
+5: पाच
+6: चोह
+7: हात
+8: आठ
+9: नोव
+10: दह
+11: ग्यारे
+12: बारे
+13: तेरे
+14: चोवदे
+15: पंद्रे
+16: दोव्वे
+17: हतरे
+18: अटारे
+19: ओगनाही
+20: वीह
+21: एकीस
+22: बावीस
+23: तेलीस
+24: चेवी
+25: पचीही
+26: छबीस
+27: हताबीस
+28: आटावीस
+29: एक कम तीस
+30: तीस
+31: =%none=
+40: चावी
+41: =%none=
+50: पचाह
+51: =%none=
+60: चाट
+61: =%none=
+70: हत्तर
+71: =%none=
+80: अस्सी
+81: =%none=
+90: दह कम हो
+91: =%none=
+100: << हो
+101: =%none=
+200: << हो
+201: =%none=
+1000: << हजार
+1001: =%none=
+2000: << हजार
+2001: =%none=

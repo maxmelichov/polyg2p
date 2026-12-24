@@ -1,0 +1,106 @@
+// Saliba (Sariba and Rogeia islands, Milne Bay Province, Papua New Guinea), the spelling of the New Testament.
+// Sources: Wikipedia "Saliba language (Papua New Guinea)" (table of sounds and letters, allophones, syllables, stress, after Margetts, Mosel and Oetzel); J. Hajek et al., "Saliba-Logea" (Journal of the International
+// Phonetic Association 2025: sounds with their spelling, stress); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Saliba" (R. Oetzel).
+// kw gw pw bw mw are one rounded consonant, y is j, an apostrophe ʔ.
+// Stress: last syllable but one; words of two syllables that end in m have it on the last one. It is light, and in long words uncertain.
+// 0 and the numbers above 99 are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Saliba
+alias = saliba logea
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+apostrophe = ʼ
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+K = b bʷ d ɡ ɡʷ h k kʷ l m mʷ n p pʷ s t w j ʔ r ɾ f v z
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+b > b
+bw > bʷ
+d > d
+g > ɡ
+gw > ɡʷ
+h > h
+k > k
+kw > kʷ
+l > l
+m > m
+mw > mʷ
+n > n
+p > p
+pw > pʷ
+s > s
+t > t
+w > w
+y > j
+ꞌ > ʔ
+ʼ > ʔ
+' > ʔ
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+j > d͡ʒ
+q > k
+r > ɾ
+v > v
+x > ks
+z > z
+
+[stress]
+mono = no
+-1 / #{K}*{V}{K}*_m#
+penult
+
+[num]
+%card
+1: kesega
+2: labui
+3: haiyona
+4: hasi
+5: haligigi
+6: haligigi kesega
+7: haligigi labui
+8: haligigi haiyona
+9: haligigi hasi
+10: saudoudoi[ >>]
+20/20: tau kesega ye mate[ >>]
+40/20: tatao << se mate[ >>]
+100: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

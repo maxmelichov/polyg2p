@@ -1,0 +1,93 @@
+// Nobonob or Garuh (Madang Province, Papua New Guinea), the spelling of the New Testament.
+// Sources: XPF Corpus, "Nobonob" (after U. Aeschliman 1992, organised phonology data: each letter, length, the glottal sound of q); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Nobonob" (U. and V. Aeschliman, 2011: consonant chart, words in IPA:
+// laippu, aɗit, ewam).
+// Four series of stops: p t k, long pː tː kː written p̱ ṯ ḵ, b d ɡ, and implosive ɓ ɗ ɠ written q ḏ g̱. q after a vowel or a nasal is ʔ. Vowels written twice are long; other pairs are two vowels.
+// Stress is not described in the sources opened.
+// Digits are read in Tok Pisin.
+name = Nobonob
+alias = nobonob garuh nobanob
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > a
+aa > aː
+e > e
+ee > eː
+i > i
+ii > iː
+o > o
+oo > oː
+u > u
+uu > uː
+b > b
+d > d
+g > ɡ
+h > h
+k > k
+l > l
+m > m
+n > n
+p > p
+t > t
+w > w
+y > j
+q > ɓ
+q > ʔ / {V}_
+q > ʔ / [mn]_
+p̱ > pː
+ṯ > tː
+ṯ > tː
+ḵ > kː
+ḵ > kː
+ḏ > ɗ
+ḏ > ɗ
+g̱ > ɠ
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+j > d͡ʒ
+r > ɾ
+s > s
+v > v
+x > ks
+z > z
+
+[stress]
+none
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

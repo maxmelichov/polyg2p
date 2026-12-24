@@ -1,0 +1,207 @@
+// Khasi (Meghalaya), standard spelling (Sohra dialect).
+// Sources: Wikipedia "Khasi language" (consonants and vowels with example words, alphabet with letter names, "Pronunciation" and "Digraphs":
+// h is ʔ at the end of a syllable, y is ɨ and a glottal stop before a vowel, ï is j, ie is e and e is ɛ, k p t b d j with h, the acute accent for
+// a long vowel); R. Rymbai and A. K. Rawat, "A preliminary study of Mnar" (Nepalese Linguistics 33, 2018): one voiceless series of final
+// stops, stress on the last syllable, unstressed presyllables, for the language family and a dialect of Khasi.
+// K. S. Nagaraja, P. Sidwell and S. Greenhill, "A Lexicostatistical Study of the Khasian Languages" (Mon-Khmer Studies 42, 2013), Khasi column:
+// vowels before final h and d, final palatals.
+// Vowel length is not written. Long are a at the end of a word and ï + a in an open syllable (sample text of Wikipedia) and every vowel before a
+// final d (mrad, sad, nud; bad "and" is short in the sample text, long in Nagaraja). Before a final h the sources disagree: long in the sound
+// table of Wikipedia (thah, ruh), short in its sample text (baroh), in Nagaraja (thah, wah, mluh) and in Chan (spah): short here. Before other
+// consonants it is a matter of the word (pan long, san short) and left short.
+// it and id after a vowel are the palatal stop c (laitluid lacloc in the sample text; Nagaraja: dait, ïaid, syaid, tuid with a palatal end).
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Khasi" (A. Daladier, M. Ferlus); Wikipedia for shilak 100,000,
+// shiklur 10,000,000 and shiarab 1,000,000,000, whose multiples are built here like those of hundred and thousand. No zero there.
+// Letters c f q v x z are not in the alphabet; their names here are the English ones.
+// 0 is read in English; this is our choice, no source for the language says so.
+name = Khasi
+alias = khasi kha-in
+script = Latn
+thousands = ,
+numbers = en-in
+status = unmeasured
+
+[classes]
+V = a e i o u á é í ó ú
+C = b c d f g h j k l m n ñ p q r s t v w x z ï y
+
+[pre]
+['’ʻ‘`ʼ] > 0
+
+[map]
+a > a
+a > aː / _d# | _# | ï_{C}+{V}
+aw > aːʊ̯ / _~{V}
+ai > aɪ̯
+au > aʊ̯
+á > aː
+e > ɛ
+e > ɛː / _d#
+ei > ɛɪ̯
+ew > ɛʊ̯ / _~{V}
+eu > ɛʊ̯
+é > ɛː
+ie > e
+ie > eː / _[dm]# | _[dm]{C} | _r
+iew > eʊ̯ / _~{V}
+íe > eː
+i > ɪ
+i > i / _# | _h# | _h{C}
+i > iː / _d#
+i > j / {C}_[aoáó] | #_a
+í > iː
+iu > u
+iu > o / _h
+o > ɔ
+o > ɔː / _d#
+oi > ɔɪ̯
+ow > ɔʊ̯ / _~{V}
+ou > ɔʊ̯
+ó > ɔː
+u > ʊ
+u > u / _# | _h# | _h{C}
+u > uː / _d#
+ui > ʊɪ̯
+ú > uː
+// final it, id after a vowel
+ait > ac / _~({V}|h)
+aid > aːc / _~({V}|h)
+eit > ɛc / _~({V}|h)
+eid > ɛːc / _~({V}|h)
+oit > ɔc / _~({V}|h)
+oid > ɔːc / _~({V}|h)
+uit > ʊc / _~({V}|h)
+uid > uːc / _~({V}|h)
+y > ɨ
+y > j / {V}_{V}
+y > ʔ / _{V}
+ï > j
+b > b
+b > p / {V}_# | {V}_{C}
+bh > bʱ
+d > d
+d > t / {V}_#
+dh > dʱ
+g > ɡ
+h > h
+h > ʔ / {V}_# | {V}_{C}
+j > dʒ
+j > c / {V}_#
+jh > dʒʱ
+k > k
+kh > kʰ
+l > l
+ll > lː
+m > m
+mm > m
+n > n
+nn > n
+ng > ŋ
+ñ > ɲ
+ñi > ɲ / _[ao]
+p > p
+pp > p
+ph > pʰ
+r > r
+rr > r
+s > s
+ss > s
+sh > ʃ
+t > t̪
+t > t / {V}_# | [iw]_#
+tt > t̪
+th > t̪ʰ
+w > w
+// letters of loans and foreign names
+c > k
+ch > tʃ
+f > f
+q > k
+v > v
+x > ks
+z > z
+
+[stress]
+final
+
+[words]
+// length and quality as given by Wikipedia (table and sample text)
+bad bˈat
+baroh baːrˈɔʔ
+laitluid laclˈoc
+jinglaitluid dʒɪŋlaclˈoc
+ud ˈoːt
+bor bˈɔːr
+ïor jˈɔːr
+shillong ʃɨlːˈɔːŋ
+bam bˈaːm
+pan pˈaːn
+// as in the number lists of Chan
+ar ˈaːr
+arphew aːrpʰˈɛʊ
+arspah aːrspˈaʔ
+hajar hadʒˈaːr
+shihajar ʃɪhadʒˈaːr
+phra pʰrˈa
+
+[clitics]
+u
+ka
+i
+ki
+
+[num]
+1: wei
+2: ar
+3: lai
+4: saw
+5: san
+6: hynriew
+7: hynñiew
+8: phra
+9: khyndai
+10: shiphew
+11: khat >>
+20: <<phew[ >>]
+100: shispah[ >>]
+200: <<spah[ >>]
+1000: shihajar[ >>]
+2000: << hajar[ >>]
+100000: shilak[ >>]
+200000: << lak[ >>]
+10000000: shiklur[ >>]
+20000000: << klur[ >>]
+1000000000: shiarab[ >>]
+2000000000: << arab[ >>]
+
+[symbols]
+& = bad
++ = bad
+
+[letters]
+a = a
+b = biː
+c = siː
+d = diː
+e = eː
+f = ɛf
+g = ɛɡ
+h = ɛʃ
+i = iː
+j = dʒeː
+k = keː
+l = ɛl
+m = ɛm
+n = ɛn
+o = oː
+p = piː
+q = kjuː
+r = aːr
+s = ɛs
+t = t̪iː
+u = uː
+v = viː
+w = dabljuː
+x = ɛks
+y = waɪ
+z = zɛd

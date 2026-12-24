@@ -1,0 +1,162 @@
+// Nivaclé (Paraguay, Argentina), both spellings in use: the Catholic one with ĉ ĵ and the Mennonite one without them.
+// Sources: Fabre, "Estudio gramatical de la lengua Nivacle" (2014), section 2.9 (table of phonemes and letters of both spellings), 2.2.2 (glottalized vowels), 2.8 (stress) and
+// 6.3 on (number words), 2.2.1.6 (closed diphthongs); Wikipedia "Nivaclé language" and the site of A. Gutiérrez, "Los sonidos y las letras nivaĉle" (DILA-CONICET): sounds, [q] [χ], ô = [ɑ]; numbers also:
+// Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Nivacle".
+// c (qu before e i) is [k], ĉ [q], cl and ĉl the stop with lateral release, j [x], ĵ [χ], lh [ɬ], ô [ɑ] (Fabre: rounded), v [β] (it varies with [ʋ w v]).
+// tsh is t + [ʃ]. A doubled vowel and a vowel with ' are the glottalized vowel, read as vowel + [ʔ], as it is said at the end and in slow speech; where two like vowels of two parts of
+// a word meet (manlhaaesh) this is wrong, and the spelling does not tell. i after a vowel closes the syllable (Fabre: jôjjiclai ends in [aj]), also after a glottalized vowel at the end of
+// a word (vooi; Fabre counts the root -ôôi as one syllable). Stress on the last syllable; the ending -c'oya has it on its first vowel.
+// Numbers: 1 to 10; from 11 on the Spanish words, as speakers do (L. Campbell in Chan's list). Zero, per cent, units and letter names are the Spanish ones.
+name = Nivaclé
+alias = nivacle nivaĉle chulupi chulupí ashluslay niwakle
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+decimal = cóma
+numbers = es-419
+minus = ménos
+
+[classes]
+V = a e i o u ɑ
+
+[pre]
+ꞌ > ʼ
+cʼoya > cʼóya / _#
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+ô > ɑ
+aa > aʔ
+ee > eʔ
+ii > iʔ
+oo > oʔ
+uu > uʔ
+ôô > ɑʔ
+aaʼ > aʔ
+eeʼ > eʔ
+iiʼ > iʔ
+ooʼ > oʔ
+uuʼ > uʔ
+ôôʼ > ɑʔ
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+b > b
+c > k
+cʼ > kʼ
+ch > t͡ʃ
+chʼ > t͡ʃʼ
+cl > k͡l
+ĉ > q
+ĉʼ > qʼ
+ĉl > k͡l
+d > d
+f > f
+g > ɡ
+h > h
+j > x
+ĵ > χ
+k > k
+kʼ > kʼ
+l > l
+lh > ɬ
+m > m
+n > n
+ñ > ɲ
+p > p
+pʼ > pʼ
+qu > k
+quʼ > kʼ
+r > r
+s > s
+sh > ʃ
+t > t
+tʼ > tʼ
+ts > t͡s
+tsʼ > t͡sʼ
+tsh > t ʃ
+v > β
+w > w
+x > x
+y > j
+z > s
+ʼ > ʔ
+- > 0
+
+[post]
+i > i̯ / {V}_# | {V}_~{V} | {V}ʔ_#
+
+[stress]
+final
+
+[words]
+// Spanish signs and "and"
+y i
+ciénto sjˈento
+púnto pˈunto
+cóma kˈoma
+ménos mˈenos
+pór poɾ
+// Spanish loans
+cero sˈero
+ciento sjˈento
+
+[num]
+1: veʼlha
+2: napuʼ
+3: puʼjaʼna
+4: yichatjulh
+5: veʼlha nôjesh
+6: veʼlha yama
+7: napuʼ yama
+8: puʼjaʼna yama
+9: yichatjulh yama
+10: napuʼ nôjeshchʼe
+11: =%none=
+
+[symbols]
+% = pór ciénto
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = e
+f = efe
+g = xe
+h = at͡ʃe
+i = i
+j = xota
+k = ka
+l = ele
+m = eme
+n = ene
+o = o
+p = pe
+q = ku
+r = ere
+s = ese
+t = te
+u = u
+v = be
+w = doble u
+x = ekis
+y = je
+z = seta
+
+[units]
+// words: no source found for this language, borrowed: the Spanish words
+km = kilómetro
+m = métro
+cm = centímetro
+mm = milímetro
+kg = kílo
+g = grámo
+l = lítro

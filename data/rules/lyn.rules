@@ -1,0 +1,120 @@
+// Luyana (Luyi, Louyi; Barotseland, Zambia), the spelling of the Bible texts, the writing of 2011 (n̄, sh, c).
+// Sources: E. Jacottet, Études sur les langues du Haut-Zambèze II (1901), Grammaire louyi, "Phonétique" (archive.org, rosettaproject_lyn_phon-1: letters, stress on the last
+// syllable but one, words of one syllable without stress; its letters sound as in his Grammaire soubiya of 1896, where each is described);
+// Wikipedia "Luyana language" (chart; o almost always open).
+// Jacottet's dj is j today, his n with a sign n̄ (ŋ), his ch or tj c: c is t͡ʃ by the place of the words, no page names the letter.
+// Voiced stops stand after nasals only in the old words. A double vowel of today's texts is read long; Jacottet has none. h r v z are in names and loans.
+// Not in the spelling: tone.
+// Numbers: Jacottet's words up to ten. 6 to 9 are his finger words: silela 'jump', yuleka 'point', then the two fingers and the one finger broken.
+// From 11 on numbers are read in English one by one: the grammar does not show how the parts are joined. 0 is the English word.
+name = Luyana
+alias = luyi louyi siluyana lyn-zm
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-gb
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n ñ p r s t v w x y z
+
+[pre]
+[áàâ] > a
+[éèê] > e
+[íìî] > i
+[óòô] > o
+[úùû] > u
+ŋ > ñ
+n̄ > ñ
+['’‘ʼ] > 0
+[̀́̂̄] > 0
+
+[map]
+a > a
+e > ɛ
+i > i
+o > ɔ
+u > u
+aa > aː
+ee > ɛː
+ii > iː
+oo > ɔː
+uu > uː
+b > b
+c > t͡ʃ
+ch > t͡ʃ
+d > d
+dj > d͡ʒ
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+n > ŋ / _[kg]
+ny > ɲ
+ñ > ŋ
+p > p
+q > k
+r > ɾ
+s > s
+sh > ʃ
+t > t
+tj > t͡ʃ
+v > v
+w > w
+x > ks
+y > j
+z > z
+
+[stress]
+penult
+mono = no
+
+[num]
+%spellout
+0: ziro
+1: mweya
+2: ili
+3: atu
+4: ne
+5: tanu
+6: silela
+7: yuleka
+8: minwe iili
+9: munwe mumweya
+10: likumi
+11: =%digits=
+%digits
+0: =%spellout=
+10: << >>
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

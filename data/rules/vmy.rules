@@ -1,0 +1,170 @@
+// Ayautla Mazatec (San Bartolomé Ayautla, Oaxaca, Mexico) in the common Mazatec norm: a e i o u, an en in on un = nasal vowels, f = [ɸ], j = [h],
+// x = [ʃ], ñ = [ɲ], ꞌ = [ʔ]; j after t ts ch k is aspiration; n before a stop belongs to it: nd, ng, nds = [nd͡z], nch = [nd͡ʒ] (but nchj = [nt͡ʃʰ]).
+// Tone: á high, a line below low, no mark = middle or not marked, no sign. Printed texts mark few tones.
+// The spelling hides: ꞌ after a consonant is a creaky vowel in most towns (here [ʔ] before the vowel); most tones.
+// n before a stop inside a word is read with the stop, as syllables are open; elsewhere at the end of a syllable it makes the vowel nasal.
+// Stress: not described, no mark.
+// Sources: INALI, "Xu̱ju̱n Kju̱a̱téxumare̱ Énná. Norma de escritura del idioma mazateco" (Mazatec and Spanish: tables 4 and 5, letters with their sounds; table 13 the letters of Ayautla,
+// the value of nch, tones, syllables).
+// Numbers: as the New Testament in this language writes them in words (as Matthew 14:17, 15:36, Luke 2:37, John 5:5, Acts 27:37, Revelation 11:3, 13:18, 7:4;
+// https://ebible.org/details.php?id=vmyNT), put together by the same pattern. Counts by tens to fifty, yachute, and on from there (yachute ko te 60, yachute
+// ko yachan ñajan 99); after a hundred fifty is masen, half. Sientu is Spanish. 21 to 23, 27 to 29, 31 to 33 and 35 are not there: formed like 25, 26, 34 and
+// 38. Zero is Spanish.
+name = Ayautla Mazatec
+alias = mazateco-ayautla vmy-mx
+script = Latn
+thousands = ,
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+v = a e i o u á é í ó ú à è ì ò ù a̱ e̱ i̱ o̱ u̱
+K = b f h j l m n ñ r s x y v w z
+
+[text]
+_ > 0 / {letter}_{letter}
+
+[pre]
+[ꞌʔ‘´] > ʼ
+̲ > ̱
+
+[map]
+a > a
+an > ã / _# | _{K} | _ʼ~{v}
+á > a˥
+án > ã˥ / _# | _{K} | _ʼ~{v}
+à > a˩
+àn > ã˩ / _# | _{K} | _ʼ~{v}
+a̱ > a˩
+a̱n > ã˩ / _# | _{K} | _ʼ~{v}
+e > e
+en > ẽ / _# | _{K} | _ʼ~{v}
+é > e˥
+én > ẽ˥ / _# | _{K} | _ʼ~{v}
+è > e˩
+èn > ẽ˩ / _# | _{K} | _ʼ~{v}
+e̱ > e˩
+e̱n > ẽ˩ / _# | _{K} | _ʼ~{v}
+i > i
+in > ĩ / _# | _{K} | _ʼ~{v}
+í > i˥
+ín > ĩ˥ / _# | _{K} | _ʼ~{v}
+ì > i˩
+ìn > ĩ˩ / _# | _{K} | _ʼ~{v}
+i̱ > i˩
+i̱n > ĩ˩ / _# | _{K} | _ʼ~{v}
+o > o
+on > õ / _# | _{K} | _ʼ~{v}
+ó > o˥
+ón > õ˥ / _# | _{K} | _ʼ~{v}
+ò > o˩
+òn > õ˩ / _# | _{K} | _ʼ~{v}
+o̱ > o˩
+o̱n > õ˩ / _# | _{K} | _ʼ~{v}
+u > u
+un > ũ / _# | _{K} | _ʼ~{v}
+ú > u˥
+ún > ũ˥ / _# | _{K} | _ʼ~{v}
+ù > u˩
+ùn > ũ˩ / _# | _{K} | _ʼ~{v}
+u̱ > u˩
+u̱n > ũ˩ / _# | _{K} | _ʼ~{v}
+b > b
+c > k
+c > s / _[eiéí]
+ch > t͡ʃ
+chj > t͡ʃʰ
+d > d
+f > ɸ
+g > ɡ
+gu > ɡ / _[eiéí] | _e̱ | _i̱
+h > 0
+j > h
+k > k
+kj > kʰ
+l > l
+ll > j
+m > m
+n > n
+n > ŋ / _[gkcq]~h
+ñ > ɲ
+ń > n˥
+ṉ > n˩
+p > p
+pj > pʰ
+qu > k / _[eiéí] | _e̱ | _i̱
+q > k
+r > ɾ
+rr > r
+s > s
+t > t
+tj > tʰ
+ts > t͡s
+tsj > t͡sʰ
+v > b
+w > w
+x > ʃ
+y > j
+z > s
+ʼ > ʔ
+- > 0
+ch > d͡ʒ / n_~j
+ds > d͡z
+dy > d͡ʒ
+
+[stress]
+none
+
+[words]
+// Spanish "and"
+y i
+
+[num]
+%card
+1: jngu
+2: jó
+3: ján
+4: ñujun
+5: ón
+6: jon
+7: yatu
+8: jin
+9: ñajan
+10: te
+11: tejngu
+12: tejó
+13: teján
+14: teñujun
+15: tjioꞌon
+16/15: tjioꞌon >>
+20: kan
+21: kanjngu
+22: kanjó
+23: kanján
+24: kañujun
+25: kanꞌón
+26: kanjon
+27: kanyatu
+28: kanjin
+29: kanñajan
+30: kate
+31: katejngu
+32: katejó
+33: kateján
+34: kateñujun
+35: kantjioꞌon
+36/35: kantjioꞌon >>
+40: yachan[ >>]
+50/50: yachute[ ko >>]
+100: jngu sientu[ >%r>]
+200/100: << sientu[ >%r>]
+1000: jngu mi[ ko >>]
+2000: << mi[ ko >>]
+1000000: =%none=
+// no ko before masen and yachute (153, 276, 666, 1260)
+%r
+1: ko =%card=
+50/50: masen[ ko >%card>]
+60: =%card=
+61/50: masen ko >%card>

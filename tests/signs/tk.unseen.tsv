@@ -1,0 +1,9 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/tk.tsv; number words: data/rules/tk.rules)
+1	8%	sekiz göterim	rows percent
+1	25 ≥ 18	ýigrimi bäş uludyr ýa-da deňdir on sekiz	rows ge
+1	25 ≤ 40	ýigrimi bäş kiçidir ýa-da deňdir kyrk	rows le
+1	−12 °C	minus on iki Selsiý gradusy	rows minus degc
+4	8,3	sekiz bitin üç	rows decimal
+9	12M	on iki million	rows million_abbr
+9	8 €	sekiz ýewro	rows eur
+10	25 B.e.öň	ýigrimi bäş Isadan öň	rows abbr

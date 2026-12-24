@@ -12,6 +12,9 @@ long и у; `tools/collapse_yrk.py` folds these two contrasts, the broad score d
 | dev | 223 | polyg2p | 69.5% | 7.7% | 96.4% | 0.7% |
 | test (one look) | 72 | polyg2p | 68.1% | 7.2% | 93.1% | 1.3% |
 
+Before a following word the single ʼ is [ŋ] when an obstruent follows and silent before a sonorant (Salminen, Burkova, in Russian Wikipedia
+"Ненецкий язык"); ˮ is always [ʔ]. Stress is free, more often on odd syllables, and can tell words apart (тэ́ва, тэва́).
+
 Known gaps: the reduced vowel and long и у (a dictionary would be needed; Salminen's morphological dictionary marks them),
 э between [ɤ] and [æ]. The header key
 `apostrophe = ʼ` (a word-final ’ is the glottal stop, not a closing quote) was added after the test look; the test was not scored

@@ -1,0 +1,132 @@
+// Matengo (Kimatengo, Tanzania), five vowel letters for seven vowels.
+// Sources: N. Yoneda, "Swahilization of Ethnic Languages in Tanzania: The Case of Matengo" (African Study Monographs 31, 2010; table of the vowels with their letters:
+// e is e or ɛ, o is o or ɔ, doubled letters are long); Wikipedia "Matengo language" (table of sounds after N. Yoneda 2026); numbers with their sounds:
+// N. Yoneda in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy): j d͡ʒ, n before h ŋ (nhanu).
+// Open and closed e o share a letter: the plain letter value is written, except in nsesi 4, where the list has ɛ. There is no official orthography; print often leaves
+// length out (ibeli beside ibeːli). Tone (the list marks high and falling) is not written. No stress in the sources.
+// Numbers: fives with na pala. The list ends at 100 and 1000: 200 to 900 and the higher thousands repeat its words with the numbers. No word for 0 and for the million.
+// 0 is read in Swahili; this is our choice, no source for the language says so.
+name = Matengo
+alias = kimatengo chimatengo mgv-tz
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = sw
+
+[classes]
+C = b d f g h j k l m n p r s t v z ɲ ŋ
+
+[pre]
+[’ʼ‘`] > '
+ng' > ŋ
+' > 0
+ny > ɲ
+
+[map]
+a > a
+aa > aː
+e > e
+ee > eː
+i > i
+ii > iː
+o > o
+oo > oː
+u > u
+uu > uː
+b > b
+d > d
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+n > ŋ / _h
+ɲ > ɲ
+ŋ > ŋ
+p > p
+s > s
+t > t
+w > w
+w > ʷ / {C}_
+y > j
+// foreign words and names
+c > t͡ʃ
+ch > t͡ʃ
+f > f
+q > k
+r > r
+sh > ʃ
+v > v
+x > ks
+z > z
+
+[post]
+n > ŋ / _[kɡ]
+n > ɲ / _d͡ʒ
+
+[stress]
+none
+
+[words]
+nsesi nsɛːsi
+
+[num]
+%spellout
+1: jiimu
+2: ibeeli
+3: itaatu
+4: nsesi
+5: nhaanu
+6: nhanu na luumu
+7: nhanu ni ibeeli
+8: nhanu ni itaatu
+9: nhanu na nsesi
+10: likomi liimu[ na pala >%b>]
+20: makomi gabeeli[ na pala >%b>]
+30: makomi gaitaatu[ na pala >%b>]
+40: makomi nsesi[ na pala >%b>]
+50: makomi nhaanu[ na pala >%b>]
+60: makomi nhanu na pala liimu[ na pala >%b>]
+70: makomi nhanu na pala gabeeli[ na pala >%b>]
+80: makomi nhanu na pala gataatu[ na pala >%b>]
+90: makomi nhanu na pala makomi nsesi[ na pala >%b>]
+100: limjangu liimu[ na pala >%b>]
+200/100: limjangu <<[ na pala >%b>]
+1000: elupu liimu[ na pala >%b>]
+2000/1000: elupu <<[ na pala >%b>]
+%b
+1: luumu
+2: =%spellout=
+
+[symbols]
+& = na
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

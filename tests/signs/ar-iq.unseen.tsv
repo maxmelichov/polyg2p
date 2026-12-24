@@ -1,0 +1,12 @@
+# type	input	expected text	source
+1	5 ± 2	خَمْسَة زَائِد أَوْ نَاقِص اِثْنَيْن	arwiki (Group theory article reads the formula: "سالب b زائد أو ناقص الجذر التربيعي"); CLDR annotation زائد-ناقص
+1	≤ 30	أَصْغَر مِنْ أَوْ يُسَاوِي ثَلَاثِين	arwiki متباينة "أصغر أو يساوي", "الأصغر من أو تساوي"; CLDR annotation أقل من أو يعادل
+1	> 10	أَكْبَر مِنْ عَشَرَة	arwiki متباينة; CLDR annotation
+2	31/12	وَاحِد وثَلَاثِين كَانُون الْأَوَّل	program; CLDR dates ar_IQ
+3	18:30	سِتَّة وْنُصّ	ordinary usage (twelve-hour clock)
+4	25,000	خَمْسَة وعِشْرِين أَلْف	CLDR numbers ar; number words of the program
+5	1:25,000	وَاحِد إِلَى خَمْسَة وعِشْرِين أَلْف	arwiki "بنسبة 2 إلى 1"
+6	E-30-B	E ثَلَاثِين B	number words of the program; hyphen silent
+7	020 881 4406	صِفْر اِثْنَيْن صِفْر ثَمَانْيَة ثَمَانْيَة وَاحِد أَرْبَعَة أَرْبَعَة صِفْر سِتَّة	digit by digit; digit words of the program
+8	name@site.co.uk	name آتْ site دُوت co دُوت uk	CLDR annotation علامة آت; arwiki "بي بي سي أرابك دوت كوم"
+9	1/4	رُبْع	arwiki

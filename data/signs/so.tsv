@@ -1,0 +1,57 @@
+# Somali (so). `{}` = place of the number. CLDR = CLDR 48 so.xml; sowiki = Somali Wikipedia (first part of the dump 2026-12). "program" = the word the program says today; no other source read.
+pm	balaas maynas		CLDR annotation
+ge	{} ama ka badan	"… or more", after the number; CLDR ka wayn ama leeg	CLDR annotation; sowiki "ka badan 500"
+le	{} ama ka yar	"… or less", after the number; CLDR ka yar ama la mid ah	sowiki "ama ka yar"
+gt	ka badan	CLDR ka wayn	sowiki "ka badan 500"; CLDR annotation
+lt	ka yar		CLDR annotation
+ne	aan la mid ahayn	annotation	CLDR annotation
+approx	qiyaastii	before the number	sowiki "qiyaastii boqolkiiba 50"
+times	unknown	CLDR isku dhufasho is the name of the operation	
+times_dim	unknown		
+div	unknown	CLDR qaybin is the name of the operation	
+eq	waa		program
+plus	lagu daray		program
+minus	maynas	which is the subtraction: doubtful which is said before a temperature	CLDR annotation balaas-maynas
+hash	lambarka		sowiki "lambarka 28"; CLDR afar-gees is the sign
+percent	boqolkiiba {}		program
+permille	{} baarmiil		CLDR units so
+degc	digrii Selsiyaas		CLDR units so
+degf	digrii Faahrenheyt		CLDR units so
+deg	digrii		CLDR units so
+at	unknown		
+amp	iyo		program
+slash	islaash		CLDR annotation
+underscore	xariiq hoose		CLDR annotation
+dot	dhibic		program
+dash	-	silent	
+colon_scale	unknown		
+colon_score	-	the two numbers alone, then ku	sowiki "1-0 ku garaacay"
+range	{} ilaa {}		sowiki "1332 ilaa 1406"
+range_date	{} ilaa {}		sowiki "1332 ilaa 1406"
+sq2	mitir jibaaran		CLDR units so
+cube	mitir saddex jibaaran		CLDR units so
+decimal	dhibic		program
+thousands	,		CLDR numbers so
+date_order	dmy	short dd/MM/yy	CLDR dates so
+date_form	{day_ord} {month}[ {year}]	26kii Juun 1960: the day as an ordinal; the file has no ordinals: the day is said as the plain number	so.wikipedia.org, running text
+months	Janaayo;Febraayo;Maarso;Abriil;Maajo;Juun;Luulyo;Agoosto;Sebtembar;Oktoobar;Nofeembar;Diseembar	Maajo, Agoosto and Nofeembar as in running text; CLDR has Maayo, Agosto, Noofeembar	so.wikipedia.org, running text; CLDR dates so
+weekdays	Isn=Isniin;Tldo=Talaado;Arbc=Arbaco;Khms=Khamiis;Jmc=Jimco;Sbti=Sabti;Axd=Axad		CLDR dates so
+time_full	unknown		
+time_form	unknown		
+time_zero	unknown		
+hour_word	unknown		
+duration_form	{h} saacadood iyo {m} daqiiqo		sowiki "8 saacadood iyo 24 daqiiqo"
+half	unknown	the word badh, nus or bar depends on the region	
+quarter	unknown		
+threequarter	unknown		
+number_abbr	-	lambar is written in full	
+abbr	-	BC, AD as in English; CLDR Ciise Hortii	
+million_abbr	bn=bilyan;M=milyan	a counted noun follows with oo: 3.5 milyan oo Yuuro	CLDR numbers so (long); sowiki "3.5 milyan oo Yuuro"
+ext_said	unknown		
+range_cue	bogga;bogagga;cutubka		ordinary word of the language
+ratio_cue	unknown		
+date_cue	unknown		
+time_cue	saacadda		ordinary word of the language
+usd	doolar	CLDR: doolarka Mareeykanka|doolarada Mareeykanka	data/rules/so.rules
+eur	yuuro	CLDR: yuuroo	data/rules/so.rules
+gbp	gini	CLDR: Bowndka Biritishka	data/rules/so.rules

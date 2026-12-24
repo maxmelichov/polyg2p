@@ -89,6 +89,8 @@ g = گرام
 t = توننا
 
 [num]
+// Source: Zhao Xiangru and Zhu Zhining (1985) in E. Chan, "Numeral Systems of the World's Languages", "Uighur" (1 to 2000); zero: English Wiktionary. The words from a million on are loans, the
+// ordinals are by rule.
 %cardinal
 0: نۆل
 1: بىر

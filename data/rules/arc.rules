@@ -1,6 +1,8 @@
-// Jewish Aramaic (Targum, Talmud, liturgy) in Hebrew letters WITH vowel points: the reading of the Tiberian signs, not the
-// Ashkenazi or Sephardi school pronunciations. Letter values written from general knowledge, no source
-// opened; checked against the dev part of the gold (kaikki.org extract). An unpointed word comes out as consonants.
+// Jewish Aramaic (Targum, Talmud, liturgy) in the square script WITH vowel points: the reading of the Tiberian signs, not the
+// Ashkenazi or Sephardi school pronunciations. Sources of the values: Wikipedia "Aramaic alphabet" (consonants, hard and soft
+// b g d k p t), "Tiberian vocalization" (vowel signs, dagesh, mappiq; the same signs in Biblical Aramaic), "Aramaic" (vowels: the long a is
+// [ɑ] or tends to [ɔ]). The qamats is ɑ here: the Tiberian table has ɔ, the word list writes ɑ in nine words of ten. The sheva is ə, [ă] in
+// the table. Checked against the dev part of the gold (kaikki.org extract). An unpointed word comes out as consonants.
 // b g d k p t without a dagesh are v ɣ ð x f θ, a dagesh after a vowel is a long consonant, the sheva is ə at the start of
 // a word, after another sheva and under a long consonant. Stress on the last syllable. Vowel length is not written.
 // Numbers: the Wiktionary number module for Aramaic and the Wiktionary entries (masculine forms; חְדַעְסַר 11,
@@ -10,6 +12,7 @@ alias = arc jpa tmr
 script = Hebr
 status = indicative
 thousands = ,
+numbers = ar
 
 [classes]
 VW = ֱ ֲ ֳ ִ ֵ ֶ ַ ָ ֹ ֺ ֻ ׇ
@@ -44,7 +47,7 @@ C = b d ɡ p t k q ʔ tˤ sˤ s z ʃ f v w j l m n r x ɣ θ ð h ʕ ħ
 {BG}ּ > {BH}
 {BG} > {BS}
 {BH} > {BG}
-{GM}ּ > {GM}{GM} / {VW}_{VX} | {VW}_וֹ | {VW}_ŭ | ִי_{VX} | ִי_וֹ | ִי_ֹו
+{GM}ּ > {GM}{GM} / {VW}_{VX} | {VW}_וֹ | {VW}_ŭ | ִי_{VX} | ִי_וֹ | ִי_ֹו | ִי_ŭ | ŭ_{VX} | ŭ_וֹ
 הּ > ĥ
 ּ > 0
 
@@ -86,7 +89,8 @@ C = b d ɡ p t k q ʔ tˤ sˤ s z ʃ f v w j l m n r x ɣ θ ð h ʕ ħ
 ṯ > θ
 ֱ > ɛ
 ֲ > a
-ֳ > o
+// the table: ɔ, very short
+ֳ > ɔ
 ִ > i
 ִי > i / _~{VX}
 ֵי > e / _~{VX}

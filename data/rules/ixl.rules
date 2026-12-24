@@ -1,0 +1,242 @@
+// Ixil (Guatemala, Mexico), the spelling of the Academia de Lenguas Mayas de Guatemala; sounds of Nebaj.
+// Sources: Wikipedia "Ixil language" (letters with IPA, after Ayres, La gramática ixil, 1991); XPF Corpus, "Ixil" (letters of Chajul after Adell 2019, hyphen between two short vowels);
+// Ayres, La gramática ixil (1991), section 1-4B (stress in Nebaj); Bennett, "Mayan phonology" (Language and Linguistics Compass 10, 2016: example words with IPA, final aspiration, glottal stop before a first vowel);
+// numbers and stress: Academia de Lenguas Mayas de Guatemala, Gramática normativa del idioma Ixil, sections 1.3 and 2.4.1 (almg.org.gt).
+// x is [ʂ], xh [ɕ], ch [t͡ɕ], tx [ʈʂ], j [χ], v [β] (it varies with [v] and [w]). tch tch' are letters of Chajul for a sound between tz and ch; read like ch. Two different vowels in a row
+// are two syllables. p t k q are aspirated at the end of a word.
+// Stress (Nebaj, Ayres 1-4B): the last vowel when the word ends in a consonant, a glottal stop or a long vowel; the last but one when it ends in a short vowel. A long vowel or glottal
+// stop earlier in the word does not attract it. Chajul has other rules, and a short phrase has one stress only; neither is read.
+// Numbers: the Nebaj column of the Academy, 1 to 1,520: the count goes towards the next twenty (uma'l itoxk'al 41), from 400 towards the next eighty (uma'l ivajmutx' 401); above that
+// the Spanish words (borrowed). Zero, per cent, units and letter names are the Spanish ones.
+name = Ixil
+alias = ixhil nebaj-ixil chajul-ixil cotzal-ixil
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+typed = 7:ʔ
+decimal = púnto
+thousands = ,
+numbers = es-419
+minus = ménos
+
+[classes]
+V = a e i o u aː eː iː oː uː
+C = p t k kʲ q pʰ tʰ kʰ kʲʰ qʰ t͡s t͡ʃ t͡ɕ ʈ͡ʂ pʼ tʼ kʼ kʲʼ qʼ t͡sʼ t͡ʃʼ t͡ɕʼ ʈ͡ʂʼ ɓ ɗ ʛ b d f ɡ h s ʃ ɕ ʂ χ x ʕ m n ɲ ŋ l r ɾ w β v j l̥ r̥ ɾ̥ w̥ j̥
+P = p t k q
+PH = pʰ tʰ kʰ qʰ
+L = aː eː iː oː uː
+
+[pre]
+[ʔꞌ] > ʼ
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+b > b
+bʼ > ɓ
+c > k
+c > s / _[eiéí]
+ch > t͡ɕ
+chʼ > t͡ɕʼ
+// older spelling: c, qu for k with the glottalized cʼ, qʼu, quʼ
+cʼ > kʼ
+qʼu > kʼ / _[ei]
+quʼ > kʼ / _[ei]
+d > d
+f > f
+g > ɡ
+h > h
+j > χ
+k > k
+kʼ > kʼ
+l > l
+m > m
+n > n
+ñ > ɲ
+p > p
+pʼ > pʼ
+q > q
+qu > k / _[ei]
+qʼ > qʼ
+r > ɾ
+rr > r
+s > s
+t > t
+tʼ > tʼ
+tz > t͡s
+tzʼ > t͡sʼ
+v > β
+w > w
+x > ʂ
+y > j
+z > s
+ʼ > ʔ
+- > 0
+xh > ɕ
+tx > ʈ͡ʂ
+txʼ > ʈ͡ʂʼ
+tch > t͡ɕ
+tchʼ > t͡ɕʼ
+
+[post]
+{P} > {PH} / _#
+0 > ʔ / #_{V}
+
+[stress]
+final / _({C}|ʔ)+#
+final {L}
+penult
+
+[words]
+// Spanish signs and "and"
+y i
+ciénto sjˈento
+púnto pˈunto
+cóma kˈoma
+ménos mˈenos
+pór poɾ
+
+[num]
+%card
+1: umaʼl
+2: kaʼvaʼl
+3: oxvaʼl
+4: kajvaʼl
+5: oʼvaʼl
+6: vaajil
+7: vujvaʼl
+8: vaaxajil
+9: bʼeluval
+10: laval
+11: junlaval
+12: kabʼlaval
+13: oxlaval
+14: kaalaval
+15: oʼlaval
+16: vajlaval
+17: vujlaval
+18: vaaxajlaval
+19: bʼelelaval
+20: viinqil
+21/20: vinaj >>
+40: kaʼviinqil
+41/20: >> itoxkʼal
+60: oxkʼalal
+61/20: >> imutxʼ
+80: mutxʼul
+81/20: >> itoʼkʼal
+100: oʼkʼalal
+101/20: >> ivajkʼal
+120: vajkʼalal
+121/20: >> ivujkʼal
+140: vujkʼalal
+141/20: >> ivaaxajkʼal
+160: vaaxajkʼalal
+161/20: >> ibʼelekʼal
+180: bʼelekʼalal
+181/20: >> ilaakʼal
+200: laakʼalal
+201/20: >> ijunlaakʼal
+220: junlaakʼalal
+221/20: >> ikabʼlaakʼal
+240: kabʼlaakʼalal
+241/20: >> itoxlaakʼal
+260: oxlaakʼalal
+261/20: >> ikaalaakʼal
+280: kaalaakʼalal
+281/20: >> itoʼlaakʼal
+300: oʼlaakʼalal
+301/20: >> ivajlaakʼal
+320: vajlaakʼalal
+321/20: >> ivujlaakʼal
+340: vujlaakʼalal
+341/20: >> ivaaxajlaakʼal
+360: vaaxajlaakʼalal
+361/20: >> ibʼelelaakʼal
+380: bʼelelaakʼalal
+381/80: >> itoʼmutxʼ
+400: oʼmutxʼul
+401/80: >> ivajmutxʼ
+480: vajmutxʼul
+481/80: >> ivujmutxʼ
+560: vujmutxʼul
+561/80: >> ivaaxajmutxʼ
+640: vaaxajmutxʼul
+641/80: >> ibʼelumutxʼ
+720: bʼelumutxʼul
+721/80: >> ilaamutxʼ
+800: laamutxʼul
+801/80: >> ijunlaamutxʼ
+880: junlaamutxʼul
+881/80: >> ikabʼlaamutxʼ
+960: kabʼlaamutxʼul
+961/80: >> itoxlaamutxʼ
+1040: oxlaamutxʼul
+1041/80: >> ikaalaamutxʼ
+1120: kaalaamutxʼul
+1121/80: >> itoʼlaamutxʼ
+1200: oʼlaamutxʼul
+1201/80: >> ivajlaamutxʼ
+1280: vajlaamutxʼul
+1281/80: >> ivujlaamutxʼ
+1360: vujlaamutxʼul
+1361/80: >> ivaaxajlaamutxʼ
+1440: vaaxajlaamutxʼul
+1441/80: >> ibʼelelaamutxʼ
+1520: bʼelelaamutxʼul
+1521: =%none=
+
+[symbols]
+% = pór ciénto
+€ = éuro
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = e
+f = efe
+g = xe
+h = at͡ʃe
+i = i
+j = xota
+k = ka
+l = ele
+m = eme
+n = ene
+o = o
+p = pe
+q = ku
+r = ere
+s = ese
+t = te
+u = u
+v = be
+w = doble u
+x = ekis
+y = je
+z = seta
+
+[units]
+// words: no source found for this language, borrowed: the Spanish words
+km = kilómetro
+m = métro
+cm = centímetro
+mm = milímetro
+kg = kílo
+g = grámo
+l = lítro

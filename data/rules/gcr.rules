@@ -1,0 +1,124 @@
+// Guianese Creole (Kriyòl gwiyanè) in the GEREC spelling used in the schools of French Guiana.
+// Sources: APiCS Online, survey 52, "Guyanais" (S. Pfänder: sound tables with spellings, stress); Wikipedia "French Guianese Creole"
+// (letters, examples with IPA); French Wikipedia "Créole guyanais" (r as in French); Ministry of Education, programme of Guianese Creole
+// for secondary schools, annexe 13 (ven, ventéyen, karann-senk).
+// an en on are ã ẽ õ before a consonant or at the end, also when a second nasal follows (lannen lãnẽ); before a vowel n is a consonant.
+// ou is u and w the glide; ch ʃ, j ʒ, tch and tj t͡ʃ, dj d͡ʒ, ny ɲ, ng ŋ at the end. r is ʁ and is kept, unlike in the Antilles.
+// Stress is on the last syllable (APiCS).
+// Numbers: number words found in the programme (roun, dé, trwa, onz, trèz, kenz, ven, ventéyen, dé mil) and in the Guianese Creole
+// Wikipedia (douz, katòrz, sèz, disèt, dizwit, trant-sis, karant-lwit, senkant, swasant-kat, dé san katréven senk, 38 milyon); diznèf,
+// 70 and 90 by the French pattern.
+name = Guianese Creole
+alias = gcr-gf
+script = Latn
+status = unmeasured
+
+[classes]
+V = a e i o u é è ò à y w
+C = b c d f g h j k l m n p q r s t v x z w y
+
+[map]
+a > a
+à > a
+b > b
+c > k
+c > s / _[eiéèy]
+ch > ʃ
+d > d
+dj > d͡ʒ
+e > e
+é > e
+è > ɛ
+ê > ɛ
+f > f
+g > ɡ
+h > h
+i > i
+j > ʒ
+k > k
+l > l
+ll > l
+m > m
+mm > m
+n > n
+nn > n
+nny > nɲ
+ny > ɲ
+gn > ɲ
+ng > ŋ / _#
+o > o
+ò > ɔ
+ô > o
+ou > u
+u > y
+p > p
+q > k
+qu > k
+r > ʁ
+rr > ʁ
+s > s
+ss > s
+t > t
+tch > t͡ʃ
+tj > t͡ʃ
+v > v
+w > w
+x > ks
+y > j
+y > i / {C}_{C} | {C}_#
+z > z
+' > 0
+an > ã / _{C} | _#
+en > ẽ / _{C} | _#
+on > õ / _{C} | _#
+
+[post]
+n > 0 / _ɲ
+
+[stress]
+final
+
+[clitics]
+mo to i l li nou zòt yé so a ya an di ka té ké pou ki épi é sa sé pa
+
+[num]
+0: zéro
+1: roun
+2: dé
+3: trwa
+4: kat
+5: senk
+6: sis
+7: sèt
+8: lwit
+9: nèf
+10: dis
+11: onz
+12: douz
+13: trèz
+14: katòrz
+15: kenz
+16: sèz
+17: disèt
+18: dizwit
+19: diznèf
+20: ven
+21: ventéyen
+22: ven >>
+30: trant[ >>]
+40: karant[ >>]
+50: senkant[ >>]
+60: swasant[ >>]
+70/60: swasant >>
+80: katréven[ >>]
+90/80: katréven >>
+100: san[ >>]
+200: << san[ >>]
+1000: mil[ >>]
+2000: << mil[ >>]
+1000000: roun milyon[ >>]
+2000000: << milyon[ >>]
+
+[symbols]
+% = poursan
+& = ké

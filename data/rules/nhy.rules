@@ -1,0 +1,39 @@
+// Northern Oaxaca Nahuatl (Teotitlán de Flores Magón; Oaxaca, Mexico) in the modern spelling: k, ku or kw = [kʷ], w, s, ts tz, x = [ʃ], ch, tl = [t͡ɬ], j or h = [h]; the older spelling with
+// c qu cu hu is read too (rules of nhe.rules). Stress on the last syllable but one; a written accent moves it (ijkuakón).
+// The spelling hides vowel length (macrons are read) and most glottal stops.
+// Sources: es.wikipedia "Náhuatl oaxaqueño" (the modern spelling, with a text), "Náhuatl" (table: phonemes and the letters of the five spellings); INALI, "Alfabeto del
+// idioma Nawatlahtolli" (poster in Spanish, one alphabet for every variety); Wikipedia "Nahuatl" (stress).
+// Numbers: as the New Testament in this language writes them in words (as Matthew 14:17, 15:36, Luke 2:37, John 5:5, Acts 27:37, Revelation 13:18;
+// https://ebible.org/details.php?id=nhyNT), put together by the same pattern. By twenties; siento and mil are Spanish. Zero is read in Spanish.
+name = Northern Oaxaca Nahuatl
+alias = nhy-mx
+script = Latn
+thousands = ,
+numbers = es-419
+status = unmeasured
+include = nhe
+
+[words]
+// Spanish "and"
+y i
+
+[num]
+%card
+1: se
+2: ome
+3: eyi
+4: nawi
+5: makuile
+6: chikuasen
+7: chikome
+8: chikueyi
+9: chiknawi
+10: majtlaktle[ iwan >>]
+15/15: kaxtole[ iwan >>]
+20/20: senpoale[ iwan >>]
+40/20: omenpoale[ iwan >>]
+60/20: eyinpoale[ iwan >>]
+80/20: nawinpoale[ iwan >>]
+100: << siento[ iwan >>]
+1000: << mil[ iwan >>]
+1000000: =%none=

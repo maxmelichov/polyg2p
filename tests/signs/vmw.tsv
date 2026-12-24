@@ -1,0 +1,6 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/vmw.tsv; number words: data/rules/vmw.rules)
+1	3 & 5	tthaaru ni thanu	rows amp
+4	3,5	tthaaru vírgula thanu	rows decimal
+4	12,7	nloko ni piili vírgula thanu ni piili	rows decimal
+5	12-18	nloko ni piili mpakha nloko ni thanu ni tthaaru	rows range
+5	3-5	tthaaru mpakha thanu	rows range

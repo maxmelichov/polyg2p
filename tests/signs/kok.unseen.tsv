@@ -1,0 +1,9 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/kok.tsv; number words: data/rules/kok.rules)
+1	8%	आठ टक्को	rows percent
+1	25 ≥ 18	पंचवीस यापरस व्हड वा समान अठरा	rows ge
+1	25 ≤ 40	पंचवीस यापरस ल्हान वा समान चाळीस	rows le
+1	−12 °C	उणे बारा अंश सेल्सियस	rows minus degc
+2	05/08/2019	पांच ऑगस्ट दोन हजार एकुणीस	rows date_order date_form months
+2	12/10	बारा ऑक्टोबर	rows date_order date_form months
+4	8.3	आठ दशांश तीन	rows decimal
+9	8 €	आठ युरोस	rows eur

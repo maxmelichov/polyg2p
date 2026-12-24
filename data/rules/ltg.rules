@@ -1,5 +1,5 @@
 // Latgalian (eastern Latvia), the 2007 orthography; central dialect.
-// Sources: Wikipedia "Latgalian phonology" and "Latgalian language" (after Nau 2011), alphabet table; Omniglot (numerals).
+// Sources: Wikipedia "Latgalian phonology" and "Latgalian language" (after Nau 2011), alphabet table; numerals: Wiktionary, Latgalian cardinal numbers (after Andronov 2008).
 // Consonants are palatalized before i ī e ē and through a cluster (written Cʲ), r is not; ļ ņ ķ ģ are always soft.
 // e is closed [ɛ] before a soft consonant and open [æ] elsewhere and at the end of a word; ie [iɛ], uo [uɔ], y [ɨ].
 // The infinitive ending -t is soft; -ns is [nt͡s], v before a consonant and at the end is [w].
@@ -79,6 +79,8 @@ y > ɨ
 yu > ɨu̯
 z > z
 ž > ʒ
+// letters that occur only in names and loanwords
+q > k
 
 [post]
 // open e: at the end, before a hard consonant that no front vowel follows, before a syllable with an open e
@@ -94,7 +96,8 @@ z > z
 t > tʲ / {*}_#
 {H} << {S} / _{S}
 // endings
-s > sʲ / (nʲ|lʲ|kʲ)i_#
+s > sʲ / (nʲ|lʲ|kʲ|r)i_#
+(t͡ʃ|d͡ʒ)s > t͡ʃʃ / _#     // nominative -čs, -džs
 s > t͡sʲ / nʲ_#
 ʃ > t͡ʃ / nʲ_#
 s > t͡s / n_#
@@ -123,7 +126,7 @@ i a ka par pa nu da ar iz pi ni kai
 
 [num]
 %main
-0: nuļ
+0: nulle
 1: vīns
 2: divi
 3: treis

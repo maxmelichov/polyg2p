@@ -1,0 +1,10 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+plus	plus		data/rules/smn.rules
+minus	miinus		data/rules/smn.rules
+date_order	dmy		CLDR 50 common/main/smn.xml
+date_form	{month} {day_ord}[ {year}]	the month first, the day as an ordinal (CLDR MMMM d. y); the file has no ordinals: the day is said as the plain number	corrected: order and endings; CLDR 50 common/main/smn.xml
+months	uđđâivemáánu;kuovâmáánu;njuhčâmáánu;cuáŋuimáánu;vyesimáánu;kesimáánu;syeinimáánu;porgemáánu;čohčâmáánu;roovvâdmáánu;skammâmáánu;juovlâmáánu		CLDR 50 common/main/smn.xml
+weekdays	vuo|vu=vuossaargâ;maj|ma=majebaargâ;kos|ko=koskoho;tuo|tu=tuorâstuv;vás|vá=vástuppeeivi;láv|lá=lávurduv;pas|pa=pasepeeivi		CLDR 50 common/main/smn.xml
+abbr	oKr.=Ovdil Kristus šoddâm;mKr.=maŋa Kristus šoddâm	eras	CLDR 50 common/main/smn.xml
+million_abbr	bn=miljard;M=miljovn		CLDR 50 common/main/smn.xml
+eur	euro		CLDR 50 common/main/smn.xml; data/rules/smn.rules

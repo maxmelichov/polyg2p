@@ -1,0 +1,54 @@
+# bs: how signs, dates, times, versions, ranges and codes are said. key, words, note, source. CLDR = Unicode CLDR (Unicode License v3).
+pm	plus-minus	the symbol table reads it plus ili minus	CLDR annotations/bs.xml; bs.wikipedia.org, Tabela matematičkih simbola
+ge	veće ili jednako	the table has je veće ili jednako sa, CLDR veće od ili jednako; number unchanged	bs.wikipedia.org, Tabela matematičkih simbola; CLDR annotations/bs.xml
+le	manje ili jednako	as ge	bs.wikipedia.org, Tabela matematičkih simbola; CLDR annotations/bs.xml
+gt	veće od	genitive after od, numbers from five up do not change	CLDR annotations/bs.xml; bs.wikipedia.org, Tabela matematičkih simbola
+lt	manje od	genitive after od	CLDR annotations/bs.xml; bs.wikipedia.org, Tabela matematičkih simbola
+ne	nije jednako	number unchanged	CLDR annotations/bs.xml; bs.wikipedia.org, Tabela matematičkih simbola
+approx	približno		CLDR annotations/bs.xml; bs.wikipedia.org, Tabela matematičkih simbola
+times	puta	3 · 4 is read tri puta četiri	bs.wikipedia.org, Množenje
+times_dim	puta	the reading of the sign, not found for sizes as such	bs.wikipedia.org, Množenje
+div	podijeljeno sa	number unchanged; kroz too	bs.wikipedia.org, Tabela matematičkih simbola; bs.wikipedia.org, Dijeljenje (matematika)
+eq	jednako		CLDR annotations/bs.xml; bs.wikipedia.org, Tabela matematičkih simbola
+plus	plus		CLDR annotations/bs.xml; bs.wikipedia.org, Tabela matematičkih simbola
+minus	minus		CLDR annotations/bs.xml; CLDR rbnf/bs.xml
+hash	broj	the bare sign is ljestve; reading before a number not found in an opened source	CLDR annotations/bs.xml
+percent	posto	does not change; CLDR counts it as procenat, procenta, procenata	bs.wikipedia.org (14 articles: posto 10, odsto 1)
+permille	promil|promila|promila	one|few|other	CLDR main/bs.xml units
+degc	stepen Celzijusa|stepena Celzijusa|stepeni Celzijusa	one|few|other	CLDR main/bs.xml units
+degf	stepen Farenhajta|stepena Farenhajta|stepeni Farenhajta	one|few|other	CLDR main/bs.xml units
+deg	stepen|stepena|stepeni	one|few|other	CLDR main/bs.xml units
+at	et	CLDR ludo a is the name of the sign; et not found in an opened source	CLDR annotations/bs.xml
+amp	i	right in phonemes	ordinary usage
+slash	kosa crta		CLDR annotations/bs.xml; bs.wikipedia.org, Kosa crta
+underscore	donja crta		CLDR annotations/bs.xml
+dot	tačka		CLDR annotations/bs.xml
+dash	-	silent in codes and telephone numbers	-
+colon_scale	prema	number unchanged; not found in an opened source	ordinary usage
+colon_score	-	two numbers, the sign is not said	-
+ratio_cue	razmjera;razmjeri;razmjere;omjer;omjeru;odnos		bs.wikipedia.org, Razmjera
+range	od … do	genitive after both, numbers from five up do not change. The words are those of the program (do between clock times), not found in an opened source	ordinary usage
+range_cue	strane;stranice;str;poglavlja;tačke;brojevi;godine;godina		ordinary usage
+range_date	od … do	genitive ordinals; not found in an opened source	CLDR main/bs.xml dates
+sq2	kvadratni metar|kvadratna metra|kvadratnih metara	one|few|other	CLDR main/bs.xml units
+cube	kubni metar|kubna metra|kubnih metara	one|few|other	CLDR main/bs.xml units
+decimal	zarez		CLDR rbnf/bs.xml
+thousands	.		CLDR main/bs.xml numbers
+months	januara;februara;marta;aprila;maja;juna;jula;augusta;septembra;oktobra;novembra;decembra	genitive after the genitive of the day; CLDR has only the nominative (juni, juli, august)	CLDR main/bs.xml dates
+weekdays	pon=ponedjeljak;uto=utorak;sri=srijeda;čet=četvrtak;pet=petak;sub=subota;ned=nedjelja	pet is also the number five	CLDR main/bs.xml dates
+date_order	dmy	d. M. y.	CLDR main/bs.xml dates
+date_form	{day_ord} {month}[ {year}]	day = ordinal genitive, year = ordinal feminine genitive (dvije hiljade dvadeset šeste); 23.09. is not read as a date	CLDR main/bs.xml dates
+date_cue	od;do;dana;poslije;prije;za	also a weekday before it	ordinary usage
+time_full	{h} sat|{h} sata|{h} sati	one|few|other: tri sata, sedam sati	CLDR annotations/bs.xml; CLDR main/bs.xml units
+time_form	{h} i {m}	CLDR reads 7:30 as sedam i trideset; without i as the program does is the short form	CLDR annotations/bs.xml
+time_zero	nula sati {m} minuta	minutes: minuta|minute|minuta	CLDR main/bs.xml units
+time_cue	u;od;do;poslije;prije;oko	CLDR pattern `{1} u {0}`	CLDR main/bs.xml dates
+hour_word	h;sat;sata;sati		CLDR main/bs.xml units
+duration_form	{m} minuta|minute|minuta {s} sekunda|sekunde|sekundi	one|few|other, both feminine: dvije minute	CLDR main/bs.xml units
+half	polovina	pola before a noun	CLDR rbnf/bs.xml
+quarter	četvrtina		CLDR rbnf/bs.xml
+threequarter	tri četvrtine		CLDR rbnf/bs.xml
+number_abbr	br.=broj;№=broj	not found in an opened source	ordinary usage
+abbr	p. n. e.=prije nove ere;n. e.=nove ere;str.=strana;npr.=na primjer;itd.=i tako dalje;tj.=to jest;dr.=doktor;prof.=profesor;ul.=ulica;god.=godine;pH=pe ha	the eras from CLDR, the others are the common orthographic ones	CLDR main/bs.xml dates
+million_abbr	M=milion|miliona|miliona;bn=milijarda|milijarde|milijardi;mil.=milion|miliona|miliona;mlrd.=milijarda|milijarde|milijardi	one|few|other	CLDR main/bs.xml numbers
+ext_said	unknown	no source	-

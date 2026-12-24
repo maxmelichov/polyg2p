@@ -1,0 +1,213 @@
+// Tzeltal (Bats'il k'op, Chiapas, Mexico), the common alphabet (ch, ch', j, ts, ts', x); tz and tz' are read like ts and ts'.
+// Sources: Spanish Wikipedia "Idioma tzeltal" (alphabet of 26 letters, sounds, number words); Wikipedia "Tzeltal language" (sounds and their
+// variants after Kaufman and Polian; stress); numbers also Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Bachajon Tzeltal".
+// INALI, "Norma de escritura de la Lengua Tseltal" (site.inali.gob.mx, 2021), sections 4 and 10, what is said but not written: a glottal stop before b
+// after a vowel (tsobol tso'bol) and before the first vowel of a word, m for n before b (manbil), x for the prefix s- in a word with ch or x (smoch xmoch).
+// The glottal stop it also hears before ejectives (ek') is part of these sounds and not written. j = [x], h = [h]. w is [β] before a consonant and at the end
+// of a word. Stress on the last syllable of the word; a written accent (Spanish loans) sets it, and the Spanish
+// words of this file are written with one (séro, púnto) so that they keep their own stress.
+// Length is debated and not in the spelling. Numbers: 1 to 100 count towards the next twenty (lajuneb xcha'winik 30); 61 to 79 and 81 to 99 follow the pattern of the
+// attested 21 to 59. 200, 400, 2000 and 8000 are known;
+// 101 to 399 are formed by the rule of the smaller ones, with the roots of the numbers and s- y- as set out in "Scholojibal k'op yu'un nopjun ta bats'il k'op Tseltal" (INALI
+// and SEP Chiapas 2013; in Tseltal; https://site.inali.gob.mx/pdf/gramatica_tseltal.pdf), pages 111 to 125: by twenties to 399, then by jbajkʼ. Others are read in Spanish (our choice). Zero is the Spanish cero. Letter names are the Spanish ones.
+name = Tzeltal
+alias = tseltal tzeltal bats'il-k'op
+script = Latn
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ
+typed = 7:ʔ
+decimal = púnto
+thousands = ,
+minus = ménos
+
+[classes]
+V = a e i o u
+VL = a e i o u á é í ó ú
+CL = b c d f g h j k l m n p q r s t w x y z ʼ
+C = b d f ɡ h j k kʼ l m n ɲ p pʼ r s ʃ t tʼ t͡ʃ t͡ʃʼ t͡s t͡sʼ x ʔ
+
+[text]
+// a loose acute accent typed for the apostrophe
+´ > ' / {letter}_
+´ > ' / _{letter}
+
+[pre]
+[ʔꞌ] > ʼ
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+b > b
+b > ʔ b / {VL}_
+bʼ > b
+c > k
+c > s / _[ei]
+ch > t͡ʃ
+chʼ > t͡ʃʼ
+d > d
+f > f
+g > ɡ
+h > h
+j > x
+k > k
+kʼ > kʼ
+l > l
+ll > j / _[aeiou]
+m > m
+n > n
+n > m / _b
+ñ > ɲ
+p > p
+pʼ > pʼ
+q > k
+qu > k / _[ei]
+r > r
+s > s
+// the prefix of the third person before a root with ch, ch' or x
+s > 0 / #_x
+s > ʃ / #_[bjklmnptwy]{*}*(ch|x) | #_ch | #_(ts|tz){*}*(ch|x)
+t > t
+tʼ > tʼ
+ts > t͡s
+tsʼ > t͡sʼ
+tz > t͡s
+tzʼ > t͡sʼ
+v > b
+w > w
+x > ʃ
+y > j
+z > s
+ʼ > ʔ
+- > 0
+- > ʔ / {CL}_{VL}
+
+[post]
+0 > ʔ / #_{V}
+w > β / _{C} | _#
+
+[stress]
+final
+
+[words]
+// Spanish "and"
+y i
+
+[num]
+0: séro
+1: jun
+2: cheb
+3: oxeb
+4: chaneb
+5: joʼeb
+6: wakeb
+7: jukeb
+8: waxakeb
+9: baluneb
+10: lajuneb
+11: bulucheb
+12: lajchayeb
+13: oxlajuneb
+14: chanlajuneb
+15: joʼlajuneb
+16: waklajuneb
+17: juklajuneb
+18: waxaklajuneb
+19: balunlajuneb
+20/20: jtab
+21/20: >> xchaʼwinik
+40/20: chaʼwinik
+41/20: >> yoxwinik
+60/20: oxwinik
+61/20: >> xchanwinik
+80/20: chanwinik
+81/20: >> yoʼwinik
+100: joʼwinik
+101/20: >> swakwinik
+120: wakwinik
+121/20: >> sjukwinik
+140: jukwinik
+141/20: >> swaxakwinik
+160: waxakwinik
+161/20: >> sbalunwinik
+180: balunwinik
+181/20: >> slajunwinik
+200: lajunwinik
+201/20: >> sbuluchwinik
+220: buluchwinik
+221/20: >> slajchaywinik
+240: lajchaywinik
+241/20: >> yoxlajunwinik
+260: oxlajunwinik
+261/20: >> xchanlajunwinik
+280: chanlajunwinik
+281/20: >> sjoʼlajunwinik
+300: joʼlajunwinik
+301/20: >> swaklajunwinik
+320: waklajunwinik
+321/20: >> sjuklajunwinik
+340: juklajunwinik
+341/20: >> swaxaklajunwinik
+360: waxaklajunwinik
+361/20: >> sbalunlajunwinik
+380: balunlajunwinik
+381/20: >> sbajkʼ
+400: jbajkʼ
+401: =%none=
+2000: joʼbajkʼ
+2001: =%none=
+8000: jpik
+8001: =%none=
+
+[symbols]
+% = por siénto
+& = sok
++ = sok
+€ = éuro
+$ = péso
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = e
+f = efe
+g = xe
+h = at͡ʃe
+i = i
+j = xota
+k = ka
+l = ele
+m = eme
+n = ene
+o = o
+p = pe
+q = ku
+r = ere
+s = ese
+t = te
+u = u
+v = be
+w = doble u
+x = ekis
+y = je
+z = seta
+
+[units]
+// words: no source found for this language, borrowed: the Spanish words
+km = kilómetro
+m = métro
+cm = centímetro
+mm = milímetro
+kg = kílo
+g = grámo
+l = lítro

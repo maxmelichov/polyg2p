@@ -1,0 +1,134 @@
+// Kyaka or Kyaka Enga (Enga and Western Highlands, Papua New Guinea), the spelling of the Baptist mission, the dictionary and the New Testament.
+// Source: N. and S. Draper, "Dictionary of Kyaka Enga, Papua New Guinea" (Pacific Linguistics 532, 2002, 2 "Orthography and phonological aspects", 4.4 "Traditional counting system").
+// b d g j are prenasalised: written b d g j at the start of a word, mb nd ng nj inside it. k is kʰ at the start and ɣ inside a word, l a lateral flap ɺ, r tɾ at the start and ɾ inside a
+// word. y after a consonant makes it palatal. a is ə and i ɪ inside a word, ua is ɨ. Doubled vowels are long.
+// Stress: "commonly" on the last syllable but one; there are exceptions, which the spelling does not show.
+name = Kyaka
+alias = kyaka kyaka-enga
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n ŋ p q r s t v w x y z
+A = a e i o u b c d f g h j k l m n ŋ p q r s t v w x y z
+
+[map]
+a > a
+a > ə / {A}_{A}
+aa > aː
+ae > ae
+ai > ai
+ao > ao
+au > au
+e > e
+ee > eː
+i > i
+i > ɪ / {A}_{A}
+ii > iː
+o > o
+oo > oː
+u > u
+uu > uː
+ua > ɨ
+b > mb
+mb > mb
+by > mbʲ
+mby > mbʲ
+d > nd
+nd > nd
+g > ŋɡ
+ng > ŋɡ
+gy > ŋɡʲ
+ngy > ŋɡʲ
+j > nd͡ʒ
+nj > nd͡ʒ
+k > ɣ
+k > kʰ / #_
+k > k / _#
+ky > ɣʲ
+ky > kʲ / #_
+l > ɺ
+ly > ɺʲ
+m > m
+my > mʲ
+n > n
+ny > ɲ
+ŋ > ŋ
+p > p
+py > pʲ
+r > ɾ
+r > tɾ / #_
+s > s
+t > t
+tr > tɾ
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+h > h
+q > k
+v > v
+x > ks
+z > z
+
+[stress]
+mono = no
+penult
+
+[num]
+%card
+0: siro
+1: mendaki
+2: lama
+3: rema
+4: kisima
+5: kingi paki
+6: pakina mange
+7: yanda ipingi
+8: akalisa mange lama
+9: akalisa mange mendaki
+10: akalisa
+11: akalisa ipisu mendaki
+12: akalisa ipisu lama
+13: akalisa ipisu rema
+14: akalisa ipisu kisima
+15: akalisa ipisu kingi paki
+16: =%none=
+100: andet
+101: =%none=
+1000: tausan
+1001: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

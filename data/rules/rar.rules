@@ -1,14 +1,16 @@
 // Cook Islands Māori (te reo Māori Kūki ʻĀirani), Rarotongan.
-// Sources: Wikipedia "Cook Islands Māori" (phonology, writing); omniglot.com, numbers in Rarotongan.
+// Sources: Wikipedia "Cook Islands Māori" (phonology, writing); S. Tanahashi in
+// E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy).
 // The spelling with macrons and the glottal stop (ʻ amata) is phonemic; everyday texts often leave both out.
 name = Cook Islands Māori
 alias = rarotongan rar-ck
 script = Latn
-status = unmeasured
+status = indicative
 apostrophe = ʻ
 decimal = poini
 thousands = ,
 minus = tango
+gold = walworth_rar
 
 [classes]
 V = a e i o u ā ē ī ō ū á é í ó ú
@@ -98,14 +100,14 @@ kg kˈiro
 7: ʻitu
 8: varu
 9: iva
-10: taʻi ngaʻuru[ mā >>]
-20: << ngaʻuru[ mā >>]
+10: taʻi ngaʻuru[ ma >>]
+20: << ngaʻuru[ ma >>]
 100: << ʻānere[ >%r>]
 1000: << tauatini[ >%r>]
-1000000: << mirioni[ >%r>]
+1000000: =%none=
 %r
-0: mā =%main=
-10: e =%main=
+0: ma =%main=
+10: =%main=
 
 [symbols]
 % = pasene

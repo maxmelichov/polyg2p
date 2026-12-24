@@ -1,0 +1,120 @@
+// Pitjantjatjara (Central Australia), the spelling with ṯ ṉ ḻ ṟ of South Australia and the Northern Territory.
+// Sources: Wikipedia "Pitjantjatjara dialect" (table letter = IPA, spelling variants); M. Tabain and A. Butcher, "Pitjantjatjara", Journal of the IPA 44 (2014): the first
+// syllable is marked by pitch and length, no secondary stress; awu and ayi are diphthongs, written also au and ai.
+// tj is c, ny ɲ, ly ʎ, ng ŋ; a letter with a line below is retroflex. r is r, at the start of a word ɻ; rr is r too. Vowels are ɪ ʊ ɐ, doubled ones long.
+// p t k are often voiced inside a word; this is not written. The spelling of Western Australia (rt rn rl for ṯ ṉ ḻ, r for ṟ) is not read: rt is r + t here.
+// Numbers: own words for one to three, compounds of them for 4 to 6 (Goddard's dictionary) and loans from English for 7 to 10, all in
+// Chan, "Numeral Systems of the World's Languages" (Numeralbank copy; H. Bowe). Above ten in English; 0 is the English word.
+name = Pitjantjatjara
+alias = pitjantjatjara pitjantjara pjt-au
+script = Latn
+status = indicative
+gold = pjt_latn_narrow
+numbers = en-au
+thousands = ,
+
+[pre]
+// the line below as a mark of its own
+t̲ > ṯ
+n̲ > ṉ
+l̲ > ḻ
+r̲ > ṟ
+ṯ > ṯ
+ṉ > ṉ
+ḻ > ḻ
+ṟ > ṟ
+a: > aa
+i: > ii
+u: > uu
+[’ʼ‘`] > '
+
+[map]
+a > ɐ
+aa > ɐː
+i > ɪ
+ii > ɪː
+u > ʊ
+uu > ʊː
+p > p
+t > t
+ṯ > ʈ
+tj > c
+k > k
+m > m
+n > n
+ṉ > ɳ
+ny > ɲ
+ng > ŋ
+l > l
+ḻ > ɭ
+ly > ʎ
+r > r
+r > ɻ / #_
+rr > r
+ṟ > ɻ
+w > w
+y > j
+' > 0
+- > 0
+// letters of names from English
+b > b
+c > k
+d > d
+e > e
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+o > o
+q > k
+s > s
+v > v
+x > ks
+z > z
+
+[stress]
+initial
+
+[num]
+%card
+0: zero
+1: kutju
+2: kutjara
+3: maṉkurpa
+4: kutjara-kutjara
+5: maṉkurpa-kutjara
+6: maṉkur-maṉkurpa
+7: tjapanpa
+8: aiti
+9: nainpa
+10: tiinpa
+11: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

@@ -1,0 +1,10 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+plus	ak		data/rules/kln.rules
+amp	ak		data/rules/kln.rules
+date_order	dmy		CLDR 50 common/main/kln.xml
+date_form	{d} {month}[ {year}]		CLDR 50 common/main/kln.xml
+months	Mulgul;Ng’atyaato;Kiptaamo;Iwootkuut;Mamuut;Paagi;Ng’eiyeet;Rooptui;Bureet;Epeeso;Kipsuunde ne taai;Kipsuunde nebo aeng’		CLDR 50 common/main/kln.xml
+weekdays	Kot=Kotaai;Koo=Koaeng’;Kos=Kosomok;Koa=Koang’wan;Kom=Komuut;Kol=Kolo;Kts=Kotisap		CLDR 50 common/main/kln.xml
+usd	Dolaitab ya Amareka		CLDR 50 common/main/kln.xml
+eur	Yuroit		CLDR 50 common/main/kln.xml
+gbp	pounditab Uingereza		CLDR 50 common/main/kln.xml

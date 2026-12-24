@@ -1,0 +1,11 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+plus	плюс		data/rules/bua.rules
+minus	минус		data/rules/bua.rules
+hash	номер		data/rules/bua.rules
+percent	процент		data/rules/bua.rules
+deg	градус		data/rules/bua.rules
+amp	ба		data/rules/bua.rules
+date_form	[{year} оной ]{month} {d}	the month first, in the genitive: гурбадугаар һарын 15	bxr.wikipedia.org, the pages of the days
+months	нэгэдүгээр һарын;хоёрдугаар һарын;гурбадугаар һарын;дүрбэдүгээр һарын;табадугаар һарын;зургадугаар һарын;долодугаар һарын;наймадугаар һарын;юһэдүгээр һарын;арбадугаар һарын;арбан нэгэдүгээр һарын;арбан хоёрдугаар һарын		corrected: genitive; CLDR 50 common/main/bua.xml
+usd	доллар		data/rules/bua.rules
+eur	евро		data/rules/bua.rules

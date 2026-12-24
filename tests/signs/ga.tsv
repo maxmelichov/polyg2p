@@ -1,0 +1,13 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/ga.tsv; number words: data/rules/ga.rules)
+1	7 + 8 = 15	a seacht móide a hocht cothrom le a cúig déag	rows plus eq
+1	25%	fiche a cúig faoin gcéad	rows percent
+1	50%	caoga faoin gcéad	rows percent
+1	20 ± 3	fiche móide lúide a trí	rows pm
+1	25 < 12	fiche a cúig níos lú ná a dó dhéag	rows lt
+1	25 > 5	fiche a cúig níos mó ná a cúig	rows gt
+1	5 × 3	a cúig faoi a trí	rows times
+1	15 ÷ 3	a cúig déag roinnte ar a trí	rows div
+1	#7	uimhir a seacht	rows hash
+1	3 & 5	a trí agus a cúig	rows amp
+4	3.5	a trí pointe a cúig	rows decimal
+4	12.7	a dó dhéag pointe a seacht	rows decimal

@@ -1,0 +1,84 @@
+// Lole (and Ba'a), centre of Rote, Indonesia.
+// Sources: O. Edwards, "Rote-Meto Comparative Dictionary" (ANU Press, 2021), chapters 1 and 2: b and d are the implosives ɓ ɗ, mb nd ŋɡ, ʔ, five vowels, a doubled vowel is one
+// long vowel (ɛː and ɔː), stress on the last vowel but one. "Numeral Systems of the World's Languages" (E. Chan; data J. Balukh): numbers in the spelling with sounds.
+// The spelling hides that b and d are implosive.
+// 0 and the numbers from a million are read in Indonesian; this is our choice, no source for the language says so.
+name = Lole
+script = Latn
+numbers = id
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+V = a e i o u ɛ ɔ ə
+L = aː eː iː oː uː ɛː ɔː
+C = p b t d k ɡ v f s z h x m n ŋ ɲ l r w j ʔ ɓ ɗ d͡ʒ t͡ʃ ʃ β
+
+[pre]
+ꞌ > ʼ
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+aa > aː
+ee > ɛː
+ii > iː
+oo > ɔː
+uu > uː
+ʼ > ʔ
+mb > mb
+nd > nd
+b > ɓ
+d > ɗ
+bʼ > ɓ
+dʼ > ɗ
+f > f
+h > h
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+ngg > ŋɡ
+p > p
+r > r
+s > s
+t > t
+// letters of names and loans, as in Indonesian
+c > t͡ʃ
+g > ɡ
+j > d͡ʒ
+kh > k
+ny > ɲ
+q > k
+sy > s
+v > f
+w > w
+x > k s
+y > j
+z > s
+
+[stress]
+// each vowel is a syllable; a long vowel counts as two
+last {L} / _{C}*#
+penult
+
+[num]
+// no word for 0 was found
+1: esa
+2: dua
+3: telu
+4: haa
+5: lima
+6: nee
+7: hitu
+8: falu
+9: sio
+10: sanahulu[ >>]
+20: << hulu[ >>]
+100: natun <<[ >>]
+1000: lifun <<[ >>]
+1000000: =%none=

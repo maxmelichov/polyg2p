@@ -1,0 +1,29 @@
+# type	input	expected text	source
+# spaces between the words are not significant
+1	≥ 18	十八以上	jawiki 不等号 (the reading set by the ministry of education); CLDR annotation 大なりイコール
+1	5 ± 2	五プラスマイナス二	jawiki プラスマイナス記号 (数学ではこの記号は「プラスマイナス」と読む); CLDR annotation
+1	#7	ナンバー七	jawiki 番号記号
+1	≤ 30	三十以下	jawiki 不等号; CLDR annotation 小なりイコール
+1	5 °F	華氏五度	CLDR units
+1	> 10	十より大きい	jawiki 不等号 (the reading set by the ministry of education; 大なり); CLDR annotation 大なり
+2	9/23	九月二十三日	CLDR dates ja; program
+2	2026-12-01	二千二十六年十二月一日	CLDR dates ja; program
+3	19:30	十九時三十分	CLDR dates ja
+3	14:00-16:00	十四時から十六時	CLDR dates ja; program
+4	25,000	二万五千	; number words of the program
+4	v2.4.1	v 二点四点一	program
+4	Ver. 3.10	バージョン 三点十	program
+5	12-18	十二から十八	program
+5	1:25,000	二万五千分の一	jawiki 縮尺
+6	B12	B十二	number words of the program; letters stay
+6	AB-0471-Z	AB 〇四七一 Z	a group that begins with zero digit by digit; hyphen silent
+7	07700 900123	〇七七〇〇 九〇〇一二三	digit by digit; digit words of the program
+7	020 7946 0018	〇二〇 七九四六 〇〇一八	digit by digit; digit words of the program
+8	deploy.sh	deploy ドット SH	program
+8	setup.exe	setup ドット エグゼ	jawiki EXEフォーマット
+9	1/4	四分の一	program
+9	¾	四分の三	program
+10	BC	紀元前	CLDR eras ja (紀元前)
+10	p.	ページ	CLDR eras ja (紀元前)
+11	5人	五人	program
+11	3本	三本	program (sound: sambon)

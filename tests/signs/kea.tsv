@@ -1,0 +1,13 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/kea.tsv; number words: data/rules/kea.rules)
+1	25%	vinti i sinku pursentu	rows percent
+1	8%	oitu pursentu	rows percent
+1	−12 °C	ménus dózi grau Celsius	rows minus degc
+1	3 & 5	tres i sinku	rows amp
+2	15/03/2026	kinzi di Marsu di dos mil i vinti i sais	rows date_order date_form months
+2	Date: 25/12	Date: vinti i sinku di Dizenbru	rows date_order date_form months
+2	18/01	dizoitu di Janeru	rows date_order date_form months
+2	20/07/1998	vinti di Julhu di mil i noviséntus i novénta i oitu	rows date_order date_form months
+4	3,5	tres vírgula sinku	rows decimal
+4	12,7	dózi vírgula séti	rows decimal
+9	5 €	sinku éuru	rows eur
+9	20 €	vinti éuru	rows eur

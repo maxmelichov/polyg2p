@@ -1,0 +1,6 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/sah.tsv; number words: data/rules/sah.rules)
+1	8%	аҕыс бырыһыан	rows percent
+1	#7	нүөмэр сэттэ	rows hash
+4	8,3	аҕыс бүтүн үс	rows decimal
+9	12M	уон икки мөлүйүөн	rows million_abbr
+9	8 €	аҕыс евро	rows eur

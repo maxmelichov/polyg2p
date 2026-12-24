@@ -1,8 +1,12 @@
 // Nawat (Pipil), El Salvador, in the spelling of the revival movement (IRIN: k, kw, w, tz, sh, ch, j = [h]); the older
-// c / qu, cu, hu, z are read too. Vowel length was lost or is not written. n at the end of a word is [ŋ].
-// Letter values written from general knowledge, no source opened; checked against the dev part of ppl_latn_broad. The
-// four vowels are a e i u; o of the older spelling is u. Penultimate stress. Numbers: the vigesimal school count exists
-// only up to 20 in general use; no [num] section.
+// c / qu, cu, hu, z are read too. Vowel length was lost or is not written.
+// Sources: A. R. King, "Nawat grammar" (IRIN, "Pronunciation and spelling" and the numerals); Spanish Wikipedia "Idioma náhuat" (letters with sounds
+// after Campbell 1985 and King 2011). n is [ŋ] at the end of a syllable and takes the place of a following consonant (senpa [sempa]); nh is
+// [ŋ] between vowels (kenha). The four vowels are a e i u; o of the older spelling is u. Stress on the last syllable but one; diminutives in -tzin
+// and -chin sometimes have it on the last. Between two vowels a weak y or w is often heard (kuat, nikpia); the spelling leaves it out and so do the rules.
+// k is [ɡ] or [ɣ] between vowels in Santo Domingo de Guzmán, less in other towns: read [k].
+// Numbers: the count of King's grammar, by fives and twenties up to 99 (yeshpual kashtul ume 77), and tzunti as 100, the value proposed for schools (it was 400).
+// Speakers use the higher ones little. Zero, thousand and million are Spanish words, not in the source.
 name = Nawat (Pipil)
 alias = pipil
 script = Latn
@@ -10,7 +14,8 @@ thousands = ,
 gold = ppl_latn_broad
 status = indicative
 apostrophe = ʼ
-minus = menos
+minus = ménos
+decimal = púnto
 
 [classes]
 V = a e i o u
@@ -45,6 +50,7 @@ l > l
 ll > j
 m > m
 n > n
+nh > ŋ / _[aeiuo]
 ñ > ɲ
 p > p
 qu > k / _{E}
@@ -63,8 +69,46 @@ y > j
 z > s
 
 [post]
-n > ŋ / _(k|kʷ|ɡ) | _#
+n > m / _(p|b|m)
+n > ŋ / _(k|kʷ|ɡ|h|w) | _#
 
 [stress]
 penult
 initial
+
+[words]
+séro sˈeɾo
+míl mˈil
+millón mijˈon
+menos mˈenos
+// Spanish signs
+púnto pˈunto
+ménos mˈenos
+pór poɾ
+ciénto sjˈento
+km kilˈometɾo
+kg kˈilo
+
+[num]
+0: séro
+1: se
+2: ume
+3: yey
+4: nawi
+5: makwil
+6: chikwasen
+7: chikume
+8: chikwey
+9: chiknawi
+10: majtakti[ >>]
+15/15: kashtul[ >>]
+20/20: senpual[ >>]
+40/20: unpual[ >>]
+60/20: yeshpual[ >>]
+80/20: nawpual[ >>]
+100: << tzunti[ >>]
+1000: << míl[ >>]
+1000000: << millón[ >>]
+
+[symbols]
+% = pór ciénto

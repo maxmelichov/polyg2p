@@ -9,7 +9,8 @@
 name = Sumerian
 script = Latn
 thousands = ,
-status = unmeasured
+status = indicative
+gold = johansson_sux // tools/cldf_gold.py
 
 [text]
 // determinatives {d} {ki}, sign names in brackets after a reading, editorial marks

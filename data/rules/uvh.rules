@@ -1,0 +1,100 @@
+// Uri (Morobe Province, Papua New Guinea), the spelling of the Scriptures.
+// Sources: Wikipedia "Uri language" (sounds, table of the orthography, stress, after T. Webb 1995); T. Webb, "Urii phonemes" (1974; Rosetta Project, archive.org: suggested orthography).
+// a is ə, aa the open long vowel; e and o are long (e is æ before a final ng); ii uu long. ' is a glottal stop, ng ŋ, y j; iy and uw at the start of a word are the two vowels iə, ue.
+// Stress: the first syllable with a long vowel, else the first syllable.
+// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Uri
+alias = uri-png urii erap
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+apostrophe = ʼ always
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z ' ’ ʼ ꞌ
+
+[map]
+a > ə
+aa > ɑː
+e > eː
+e > æ / _ng#
+i > i
+ii > iː
+o > oː
+u > u
+uu > uː
+b > b
+d > d
+f > f
+g > ɡ
+gg > ɡ
+gw > ɡʷ
+k > k
+kw > kʷ
+m > m
+n > n
+ng > ŋ
+ngg > ŋ ɡ
+p > p
+r > r
+s > s
+t > t
+w > w
+y > j
+iy > i / #_
+uw > u / #_
+' > ʔ
+’ > ʔ
+ʼ > ʔ
+ꞌ > ʔ
+- > 0
+// letters that occur only in names and loanwords
+c > k
+h > h
+j > d͡ʒ
+l > l
+q > k
+v > v
+x > ks
+z > z
+
+[stress]
+mono = no
+1 [ɑː eː iː oː uː]
+initial
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

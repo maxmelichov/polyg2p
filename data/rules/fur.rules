@@ -1,5 +1,8 @@
 // Friulian in the official spelling (Grafie uficial dal furlan, 1996/2002), the central common language.
-// Letter values written from general knowledge, no description opened; checked against the dev part of wikt_fur.
+// Sources: P. Roseano, "La pronuncia del friulano standard" (Ce Fastu? 86, 2010), section 3.3, the norm of X. Lamuela (1987) for the common language;
+// German Wikipedia "Furlanische Sprache" (table of the letters with IPA). Checked against the dev part of wikt_fur.
+// After that norm: r is the tap ɾ; a stressed vowel before a final r is long (cjar); i between a or o and a vowel is silent (ploie, fertaie); final çs ts
+// are t͡s; a voiceless stop before a voiced consonant is voiced (tecnic); n is ŋ before f v and at the end, ɲ before cj gj.
 // cj gj are the palatal stops c ɟ, ç c+e,i t͡ʃ, z d͡z at the start and t͡s after it, 's and s between vowels z, ss s, gn ɲ; the
 // circumflex is a long stressed vowel, the grave a short one. n is ŋ at the end. Stress: penult after a vowel (or vowel + s), else last.
 // The quality of stressed e and o is not written (è ò are open, long ê ô closed): open before a consonant group and in final syllables.
@@ -18,7 +21,7 @@ minus = mancul
 V = a e i o u à è ì ò ù â ê î ô û é ó
 C = b c ç d f g h j k l m n p q r s t v w x y z
 F = e i è é ê ì î
-K = p b t d k ɡ c ɟ f v s z ʃ ʒ t͡s d͡z t͡ʃ d͡ʒ m n ŋ ɲ l r j w
+K = p b t d k ɡ c ɟ f v s z ʃ ʒ t͡s d͡z t͡ʃ d͡ʒ m n ŋ ɲ l r ɾ j w
 
 [map]
 a > a
@@ -29,6 +32,8 @@ bb > b
 c > k
 c > t͡ʃ / _{F}
 ç > t͡ʃ
+çs > t͡s / _#
+ts > t͡s / _#
 ch > k
 cj > c
 cu > kw / _[aeoàèòâêôiîì]
@@ -47,6 +52,8 @@ gu > ɡw / _[aeoàèòâêô]
 h > 0
 i > i
 i > i / #{C}_e# | #{C}{C}_e# | #{C}{C}{C}_e#          // strie, vie
+i > 0 / [ao]_[ea]s?#
+i > 0 / [ao]_[aeo]
 i > j / {C}_[aeoàèòâêô] | [aeou]_
 ì > ˈi
 î > ˈiː
@@ -65,8 +72,8 @@ p > p
 pp > p
 q > k
 qu > kw
-r > r
-rr > r
+r > ɾ
+rr > ɾ
 s > s
 s > z / {V}_{V} | {V}_[bdglmnrv]
 ss > s
@@ -83,11 +90,14 @@ x > ks
 y > i
 z > t͡s
 z > d͡z / #_ | n_
-z > d͡ʒ / #_[ou]
 ' > 0
 
 [post]
-n > ŋ / _# | _[kɡ]
+n > ŋ / _# | _[kɡfv]
+n > ɲ / _[cɟ]
+p > b / _[bdɡvnm]
+t > d / _[bdɡvnm]
+k > ɡ / _[bdɡvnm]
 n > m / _[pb]
 
 [stress]
@@ -99,6 +109,12 @@ last
 ˈe > ˈɛ / _{K}# | _{K}{K} | _{K}je# | _le# | _ne# | _#
 ˈo > ˈɔ / _{K}# | _{K}{K} | _{K}je# | _#
 
+ˈa > ˈaː / _ɾ#
+ˈɛ > ˈɛː / _ɾ#
+ˈi > ˈiː / _ɾ#
+ˈɔ > ˈɔː / _ɾ#
+ˈu > ˈuː / _ɾ#
+
 [words]
 al al
 e e
@@ -109,8 +125,8 @@ une ˈune
 un un
 no nˈo
 jo jˈɔ
-libar lˈibar
-arbul ˈarbul
+libar lˈibaɾ
+arbul ˈaɾbul
 femine fˈɛmine
 mascul mˈaskul
 agnul ˈaɲul
@@ -118,6 +134,7 @@ popul pˈɔpul
 zovin d͡ʒˈɔviŋ
 ultin ˈultiŋ
 stomi stˈɔmi
+tecnic tˈɛɡnik
 
 [clitics]
 il la i lis un une di dal de des dai a al ae ai e o in tal te inte par cun che si mi ti se me ma
@@ -144,21 +161,30 @@ il la i lis un une di dal de des dai a al ae ai e o in tal te inte par cun che s
 18: disevot
 19: disenûf
 20: vincj
-21: vincje>>
+// -un after a vowel is a syllable of its own and has the stress
+21: vincjeùn
+22: vincje>>
 30: trente
-31: trente>>
+31: trenteùn
+32: trente>>
 40: cuarante
-41: cuarante>>
+41: cuaranteùn
+42: cuarante>>
 50: cincuante
-51: cincuante>>
+51: cincuanteùn
+52: cincuante>>
 60: sessante
-61: sessante>>
+61: sessanteùn
+62: sessante>>
 70: setante
-71: setante>>
+71: setanteùn
+72: setante>>
 80: otante
-81: otante>>
+81: otanteùn
+82: otante>>
 90: novante
-91: novante>>
+91: novanteùn
+92: novante>>
 100: cent
 101: cent e >>
 110: cent >>
@@ -183,3 +209,13 @@ il la i lis un une di dal de des dai a al ae ai e o in tal te inte par cun che s
 + = plui
 € = euros
 $ = dolars
+
+[units]
+// words: Wiktionary (en, fr, ru), the translations of kilogram, kilometre, centimetre, metre, gram, litre
+km = chilometri, chilometris
+m = metri, metris
+cm = centimetri, centimetris
+mm = milimetri, milimetris
+kg = chilo, chilos
+g = gram, grams
+l = litri, litris

@@ -20,7 +20,9 @@ zʲ > z / _(tʲ|dʲ)
 // s and n are hard at the start of a word, n also in the ending -ine
 sʲ > s / #_
 nʲ > n / #_~ɑ | i̯_e#
-r > rʲ / _[iæ]
+// t d l n r s are the soft consonants, before every front vowel (z is not one of them): ru.wikipedia.org "Ливвиковское наречие", after Zharinova 2012
+r > rʲ / _(i|e|y|æ|ø|iː|yː)
+zʲ > z
 
 [stress]
 initial

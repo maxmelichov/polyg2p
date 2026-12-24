@@ -7,8 +7,8 @@
 //! mobile. It comes from, in order: a built-in table of function words and
 //! numerals, a stress lexicon if the data directory has one (`uk_accents.lex`,
 //! built by the user with `tools/uk_build_lex.py`, or the pack `uk.lex`; neither is
-//! shipped), frequent words, the accents of a public-domain dictionary
-//! (`data/uk_hrinchenko.tsv`), ending statistics (`data/uk_suffix.tsv`), and finally
+//! shipped), frequent words, forms corrected by hand (`data/uk_stress_hand.tsv`), the
+//! accents of a public-domain dictionary (`data/uk_hrinchenko.tsv`), ending statistics (`data/uk_suffix.tsv`), and finally
 //! the penultimate syllable. `join` moves the stress of a pronoun after a
 //! preposition. A form for which `uk_accents.lex` lists several stresses (`води́` of
 //! the water, `во́ди` waters) is settled there too, by the context model
@@ -25,20 +25,16 @@ use std::collections::HashMap;
 use std::sync::OnceLock;
 
 use crate::lexicon::Lexicon;
+use crate::text::Tok;
+use crate::Lang;
 use crate::Out;
 
 const SUFFIX_TSV: &str = include_str!("../data/uk_suffix.tsv");
 const STEM_TSV: &str = include_str!("../data/uk_stem.tsv");
-/// Homographs whose lexicon pick is the oblique-case / infinitive reading (добрі, робить, господарі ...): pinned to the
-/// nominative / present reading. Consulted before the table and the lexicon.
-const HOMOGRAPH_TSV: &str = include_str!("../data/uk_homograph_fix.tsv");
-/// Frequent context-free forms whose stress the ending/stem statistics get wrong (stress from Wiktionary's accented forms,
-/// `tools/uk_exceptions.py`). The homograph pins above win over it.
-const EXCEPTIONS_TSV: &str = include_str!("../data/uk_stress_exceptions.tsv");
-/// Forms the statistics get wrong, with the accent printed in Hrinchenko's dictionary of 1907-1909 (public domain,
-/// `tools/uk_hrinchenko.py`). Every other table wins over it.
+/// Forms whose accent in Hrinchenko's dictionary of 1907-1909 (public domain, `tools/uk_hrinchenko.py`) differs from the
+/// statistics. The hand-written table wins over it, the lists `CLOSED` and `COMMON` over both.
 const HRINCHENKO_TSV: &str = include_str!("../data/uk_hrinchenko.tsv");
-/// Frequent forms corrected by hand. Wins over the other tables.
+/// Frequent forms corrected by hand.
 const HAND_TSV: &str = include_str!("../data/uk_stress_hand.tsv");
 
 pub const IMPLEMENTED: bool = true;
@@ -77,10 +73,10 @@ const CLOSED: &[(&str, u8)] = &[
     ("ніколи", 1), ("ніде", 0), ("ніяк", 0), ("нічого", 1), ("нікого", 1), ("нікому", 1), ("хтось", 0),
     ("щось", 0), ("десь", 0), ("колись", 0), ("якось", 0), ("хтозна", 1), ("абищо", 1),
     // adverbs, conjunctions, particles
-    ("також", 1), ("тепер", 0), ("тоді", 0), ("коли", 0), ("завжди", 0), ("зараз", 1), ("потім", 1),
+    ("також", 0), ("тепер", 0), ("тоді", 0), ("коли", 0), ("завжди", 0), ("зараз", 1), ("потім", 1),
     ("тільки", 1), ("лише", 0), ("тому", 0), ("чому", 0), ("щоби", 1), ("хоча", 0), ("хоч", 0), ("якщо", 0),
     ("якби", 0), ("навіть", 1), ("дуже", 1), ("майже", 1), ("вже", 0), ("уже", 0), ("однак", 0), ("проте", 0),
-    ("адже", 0), ("отже", 1), ("тобто", 1), ("також", 1), ("тут", 0), ("там", 0), ("туди", 0), ("сюди", 0),
+    ("адже", 0), ("отже", 1), ("тобто", 1), ("також", 0), ("тут", 0), ("там", 0), ("туди", 0), ("сюди", 0),
     ("звідки", 1), ("куди", 0), ("ніби", 1), ("наче", 1), ("нехай", 0), ("хай", 0), ("нема", 0), ("немає", 1),
     ("було", 0), ("була", 0), ("були", 0), ("буде", 1), ("буду", 1), ("будеш", 1), ("будуть", 1), ("будемо", 2),
     ("бути", 1), ("можна", 1), ("треба", 1), ("можу", 1), ("може", 1), ("можуть", 1), ("можеш", 1),
@@ -89,7 +85,7 @@ const CLOSED: &[(&str, u8)] = &[
     ("понад", 0), ("попри", 1), ("задля", 1), ("біля", 1), ("коло", 1), ("повз", 0), ("крізь", 0),
     ("щодо", 1), ("окрім", 0), ("крім", 0), ("завдяки", 0), ("близько", 1), ("навколо", 1), ("довкола", 1),
     ("разом", 1), ("знову", 1), ("знов", 0), ("часто", 1), ("іноді", 2), ("інколи", 2), ("досить", 1),
-    ("дуже", 1), ("багато", 1), ("мало", 1), ("трохи", 1), ("зовсім", 1), ("взагалі", 0), ("загалом", 1),
+    ("дуже", 1), ("багато", 1), ("мало", 1), ("трохи", 1), ("зовсім", 1), ("взагалі", 0), ("загалом", 0),
     ("особливо", 1), ("зокрема", 0), ("наприклад", 1), ("звичайно", 1), ("справді", 1), ("дійсно", 1),
     ("добре", 1), ("погано", 1), ("краще", 1), ("гірше", 1), ("більше", 1), ("менше", 1), ("більш", 0),
     ("менш", 0), ("найбільш", 0), ("сьогодні", 1), ("вчора", 1), ("учора", 1), ("завтра", 1), ("ранок", 1),
@@ -215,7 +211,7 @@ struct Res {
     suffix: HashMap<String, u8>,
     /// word start -> stress index from the start (stems with fixed stress)
     stem: HashMap<String, u8>,
-    /// homograph word -> stress index from the end
+    /// single forms (hand-written, Hrinchenko) -> stress index from the end
     fix: HashMap<String, u8>,
     lex: Option<Lexicon>,
     /// hashed i8 weights of the context model, 2^bits of them (`uk_ctx.bin` beside `uk_accents.lex`)
@@ -242,9 +238,7 @@ fn res() -> &'static Res {
         let suffix = load_table(SUFFIX_TSV);
         let stem = load_table(STEM_TSV);
         let mut fix = load_table(HRINCHENKO_TSV);
-        for t in [EXCEPTIONS_TSV, HOMOGRAPH_TSV, HAND_TSV] {
-            fix.extend(load_table(t));
-        }
+        fix.extend(load_table(HAND_TSV));
         // neither is shipped: uk_accents.lex is built by the user, uk.lex is the CC BY-SA pack
         let lex = crate::data_dir()
             .and_then(|d| ["uk_accents.lex", "uk.lex"].map(|f| d.join(f)).into_iter().find(|p| p.exists()))
@@ -265,25 +259,31 @@ fn is_cyr(c: char) -> bool {
     matches!(c, 'а'..='я' | 'і' | 'ї' | 'є' | 'ґ' | 'ё')
 }
 
-/// Stress as vowel index from the end for a word with `nv` vowel letters.
-fn stress_from_end(lw: &str, nv: usize) -> usize {
-    if nv <= 1 {
-        return 0;
-    }
+/// The stress of a word that one of the tables names, else `None`.
+fn table_stress(lw: &str, nv: usize) -> Option<usize> {
     let r = res();
     let listed = |t: &[(&str, u8)]| t.iter().find(|(w, _)| *w == lw).map(|&(_, st)| st as usize).filter(|&st| st < nv);
     if let Some(st) = listed(CLOSED) {
-        return st;
+        return Some(st);
     }
     if let Some(v) = r.lex.as_ref().and_then(|l| l.get(lw))
         && let Ok(st) = v.split(',').next().unwrap_or(v).parse::<usize>()
         && st < nv
     {
+        return Some(st);
+    }
+    listed(COMMON).or_else(|| r.fix.get(lw).map(|&st| st as usize).filter(|&st| st < nv))
+}
+
+/// Stress as vowel index from the end for a word with `nv` vowel letters.
+fn stress_from_end(lw: &str, nv: usize) -> usize {
+    if nv <= 1 {
+        return 0;
+    }
+    if let Some(st) = table_stress(lw, nv) {
         return st;
     }
-    if let Some(st) = r.fix.get(lw).map(|&st| st as usize).filter(|&st| st < nv).or_else(|| listed(COMMON)) {
-        return st;
-    }
+    let r = res();
     // reflexive verbs: the base verb's ending decides when the -ся form is unknown
     if let Some(base) = lw.strip_suffix("ся").or_else(|| lw.strip_suffix("сь")) {
         let bnv = base.chars().filter(|&c| is_vowel_letter(c)).count();
@@ -654,6 +654,11 @@ fn assimilate(lw: &str, segs: &mut Vec<Seg>) {
             // дч → джч, дш → джш
             ("d", "ʧ" | "ʃ") => segs[i].p = "ʤ",
             // тс → ц (-ться, братський), тц → цц; дс → дзс, дц → дзц
+            // нтськ → нськ (студентський, гігантський), нтств → нств (агентство); ндськ keeps its дзс
+            ("t", "s") if i > 0 && segs[i - 1].p == "n" && segs.get(i + 2).is_some_and(|x| matches!(x.p, "k" | "t")) => {
+                segs.remove(i);
+                continue;
+            }
             ("t", "s") => {
                 segs[i].p = "ts";
                 segs[i].long = bsoft && segs[i].soft;
@@ -757,6 +762,171 @@ fn score(w: &[u8], word: &str, ctx: &[String], st: usize, codes: &str) -> i32 {
     s
 }
 
+/// The stress of a noun after 2, 3, 4: that of its genitive singular (два ро́ки, дві жі́нки, три вікна́), which a feminine and a neuter
+/// noun share with the nominative singular (жі́нка, вікно́) and a masculine one with the dative in -у (ро́ку, столу́).
+/// Only a noun: the singular must be in the tables, else the word keeps its own stress (два завжди́ разом, обидва сиди́, три до́брими),
+/// because most words in -и that the tables do not know are imperatives, infinitives, adverbs and cases of adjectives. Adjectives, pronouns
+/// and participles in -і (два нові́ буди́нки) and the few nouns in -і are left alone; so are pasts and infinitives (були́, прийти́).
+/// `fem`: the number says the gender (дві, два), or it does not (три, чотири).
+fn counted_stress(w: &str, fem: Option<bool>) -> Option<usize> {
+    let nv = vowels(w);
+    if nv < 2 || w.chars().count() < 4 {
+        return None;
+    }
+    let last = w.chars().next_back()?;
+    let stem = &w[..w.len() - last.len_utf8()];
+    let singular = |end: &str| table_stress(&format!("{stem}{end}"), nv);
+    let verb = ["али", "или", "іли", "їли", "ули", "яли", "юли", "кли", "гли", "сли", "зли", "шли", "ати", "ити", "їти", "ути", "яти", "йти"];
+    match last {
+        'и' if matches!(w, "вони" | "коли" | "сюди" | "таки") || verb.iter().any(|e| w.ends_with(e)) => None,
+        'и' if fem == Some(true) => singular("а"),
+        'и' => singular("а").or_else(|| singular("у")),
+        'а' if w != "метра" => singular("о"),
+        'я' if !w.ends_with("ння") && !w.ends_with("ття") => singular("е"),
+        _ => None,
+    }
+}
+
+/// Whether the letter before a period at `i` is a word that ends the sentence, Ukrainian and Belarusian (`Я хотіла б.`, `Ну що ж. Ходімо.`),
+/// and not a letter that is named: an initial, a shortened word (`в. о. директора`, `б. 5`) or the sign of a list (`б. текст`).
+/// `пункт б.` is not told from the particle.
+pub fn word_at_end(toks: &[Tok], i: usize, lang: Lang) -> bool {
+    let words = match lang {
+        Lang::Uk => "бжйвзуіа",
+        Lang::Be => "бжйўвзуіа",
+        _ => return false,
+    };
+    let Some(Tok::Word(w)) = toks.get(i) else { return false };
+    // a word of more than one letter stands before it
+    let after_word = i >= 2 && toks[i - 1] == Tok::Sep && matches!(&toks[i - 2], Tok::Word(x) if x.chars().count() > 1);
+    // behind the period: nothing or a word, but no other single letter with a period; a number only after a particle (б. 5 is a house)
+    let mut rest = toks[i + 1..].iter().skip_while(|t| matches!(t, Tok::Punct(_) | Tok::Sep));
+    let ends = match rest.next() {
+        None => true,
+        Some(Tok::Word(x)) => !(x.chars().count() == 1 && rest.next() == Some(&Tok::Punct('.'))),
+        Some(Tok::Num(_)) => matches!(w.as_str(), "ж" | "й"),
+        _ => false,
+    };
+    words.contains(w.as_str()) && after_word && ends
+}
+
+/// A noun that the text writes short before a name: nominative, genitive, accusative, instrumental, prepositional.
+type Short = (&'static str, [&'static str; 5]);
+const SHORT_UK: &[Short] = &[
+    ("м", ["місто", "міста", "місто", "містом", "місті"]),
+    ("с", ["село", "села", "село", "селом", "селі"]),
+    ("р", ["річка", "річки", "річку", "річкою", "річці"]),
+    ("вул", ["вулиця", "вулиці", "вулицю", "вулицею", "вулиці"]),
+    ("обл", ["область", "області", "область", "областю", "області"]),
+    ("п", ["пан", "пана", "пана", "паном", "пана"]),
+];
+const SHORT_BE: &[Short] = &[
+    ("г", ["горад", "горада", "горад", "горадам", "горадзе"]),
+    ("в", ["вёска", "вёскі", "вёску", "вёскай", "вёсцы"]),
+    ("р", ["рака", "ракі", "раку", "ракой", "рацэ"]),
+    ("вул", ["вуліца", "вуліцы", "вуліцу", "вуліцай", "вуліцы"]),
+    ("вобл", ["вобласць", "вобласці", "вобласць", "вобласцю", "вобласці"]),
+    ("с", ["сяло", "сяла", "сяло", "сялом", "сяле"]),
+    ("п", ["пасёлак", "пасёлка", "пасёлак", "пасёлкам", "пасёлку"]),
+];
+
+/// A word before a short form that does not govern a genitive: verbs, adjectives in the nominative, adverbs and conjunctions, by their endings.
+/// (Of 41 nouns that stand there in 1,800 articles of the two Wikipedias it takes none for a verb.)
+fn no_noun(w: &str, lang: Lang) -> bool {
+    ["ся", "сь", "ть", "ати", "ити", "іти", "їти", "ути", "яти", "но", "то", "ав", "яв", "ив", "аў", "яў", "іў", "ыў", "ий", "ій", "ый", "ае", "ое", "не", "нє", "ше", "ке", "ве", "ге"].iter().any(|e| w.ends_with(e))
+        // the past, but not школа, джерело, жителі
+        || ["а", "о", "и", "і"].iter().any(|e| w.strip_suffix(e).is_some_and(|b| ["ал", "ул", "ил", "іл", "ял", "їл", "ыл", "шл", "гл", "кл"].iter().any(|x| b.ends_with(x))))
+        || lang == Lang::Be && w.ends_with("ць")
+        || matches!(w, "нині" | "тепер" | "зараз" | "потім" | "також" | "лише" | "тільки" | "саме" | "колись" | "цяпер" | "потым" | "таксама" | "толькі" | "калісьці" | "вызвалена" | "заснована")
+}
+
+/// Ukrainian and Belarusian: `у м. Київ, с. Петрівка` -> `у місті Київ, село Петрівка`; `None` when the text has nothing of the kind.
+/// Small letters only (М. Грушевський is an initial), before a word with a capital, and not after a number (5 м., 2020 р.). A preposition
+/// right before it gives the case, an adjective its own, a noun the genitive (жителі міста Києва); else it is the nominative; `обл.` takes the case of the adjective before it.
+pub fn places(text: &str, lang: Lang) -> Option<String> {
+    let table = if lang == Lang::Uk { SHORT_UK } else { SHORT_BE };
+    let c: Vec<char> = text.chars().collect();
+    let letter = |i: usize| c.get(i).is_some_and(|x| x.is_alphabetic() || matches!(x, '\'' | '’' | 'ʼ' | '-' | '\u{301}'));
+    let (mut out, mut at) = (String::new(), 0);
+    for i in 0..c.len() {
+        if c[i] != '.' || i == 0 || !letter(i - 1) {
+            continue;
+        }
+        let a = (0..i).rev().take_while(|&k| letter(k)).last().unwrap_or(i);
+        // (the longest one has four letters)
+        if a < at || i - a > 4 {
+            continue;
+        }
+        let key: String = c[a..i].iter().collect();
+        let Some((_, forms)) = table.iter().find(|(k, _)| *k == key) else { continue };
+        // the word before, and what stands right before the short form
+        let gap = (at..a).rev().take_while(|&k| c[k].is_whitespace()).count();
+        let end = a - gap;
+        let before = end.checked_sub(1).map(|k| c[k]);
+        let b = (0..end).rev().take_while(|&k| letter(k)).last().unwrap_or(end);
+        let word: String = c[b..end].iter().flat_map(|x| x.to_lowercase()).collect();
+        let region = key.ends_with("бл");
+        // the name: `м. Київ`, `м.Київ`, `м. «Київ»`
+        let n = (i + 1..c.len()).find(|&k| !c[k].is_whitespace() && !matches!(c[k], '«' | '"' | '„' | '“')).unwrap_or(c.len());
+        let e = (n..c.len()).find(|&k| !letter(k)).unwrap_or(c.len());
+        let name: String = c[n..e].iter().collect::<String>().to_lowercase();
+        let initial = e == n + 1;
+        if before.is_some_and(|x| x.is_numeric()) || before == Some('.') && end >= 2 && letter(end - 2) && (end < 3 || !letter(end - 3)) {
+            continue;
+        }
+        let ends = |s: &[&str]| s.iter().any(|x| name.ends_with(x));
+        let case = if region {
+            match () {
+                _ if word.ends_with("ою") => 3,
+                _ if ["ій", "ої", "ай", "ой"].iter().any(|x| word.ends_with(x)) => 1,
+                _ => 0,
+            }
+        } else {
+            if !c.get(n).is_some_and(|x| x.is_uppercase()) || initial && (key != "п" || c.get(e) != Some(&'.')) {
+                continue;
+            }
+            // у Полтаву, but у Луцьку, у Кривому Розі
+            // (a period only behind a word of more than three letters: с. Копище с. Тріскині is a list)
+            let starts = (0..b).rev().find(|&k| !c[k].is_whitespace()).is_none_or(|k| {
+                matches!(c[k], '!' | '?' | ':' | '(' | '[' | '=' | '*') || c[k] == '.' && k > 3 && (k - 4..k).all(letter)
+            });
+            let person = key == "п" && lang == Lang::Uk;
+            let towards = ends(&["у", "ю"]) && !ends(&["ську", "цьку", "ску", "цку", "ому", "аму"]);
+            match word.as_str() {
+                // rivers flow into it: впадає у р. Дніпро
+                "у" | "в" | "ў" if key == "р" => 2,
+                "у" | "в" | "ў" | "на" if !person && towards => 2,
+                "у" | "в" | "ў" | "на" | "по" | "па" | "о" | "об" | "аб" | "при" | "пры" => 4,
+                "з" | "із" | "зі" | "са" if ends(&["ом", "ем", "єм", "ою", "ею", "єю", "ам", "ай", "ой"]) || person => 3,
+                "з" | "із" | "зі" | "са" | "до" | "да" | "від" | "од" | "ад" | "біля" | "каля" | "коло" | "ля" | "для" | "без" | "після" | "пасля" | "поблизу" | "неподалік" | "навколо"
+                | "вакол" | "проти" | "супраць" | "крім" | "акрамя" | "щодо" | "серед" | "сярод" => 1,
+                "через" | "праз" | "про" | "пра" | "крізь" | "скрозь" => 2,
+                "над" | "під" | "пад" | "перед" | "перад" | "між" | "паміж" | "за" => 3,
+                _ if gap == 0 || person => 0,
+                x if x.ends_with("ому") => 4,
+                // Герб м. Києва, but видавництво Ранок м. Харків: a word with a capital counts only at the start of a sentence
+                x if x.chars().count() > 3 && (c[b].is_lowercase() || starts && c[b + 1].is_lowercase()) && !no_noun(x, lang) => 1,
+                _ => 0,
+            }
+        };
+        // пані Лісовська, без пані Лісовської; Іванова only where no preposition can make it the genitive of Іванов
+        let lady = key == "п" && lang == Lang::Uk && (ends(&["ська", "цька", "ської", "цької", "ською", "цькою"]) || case == 0 && ends(&["ова", "ева", "єва", "іна"]));
+        out.extend(&c[at..a]);
+        out.push_str(if lady { "пані" } else { forms[case] });
+        at = i + 1;
+        if region && (n == c.len() || c[n].is_uppercase()) {
+            // the period also ends the sentence
+            at = i;
+        } else if c.get(at).is_some_and(|x| x.is_alphanumeric() || matches!(x, '«' | '"' | '„' | '“')) {
+            out.push(' ');
+        }
+    }
+    (at > 0).then(|| {
+        out.extend(&c[at..]);
+        out
+    })
+}
+
 /// The last `n` characters.
 fn tail(w: &str, n: usize) -> &str {
     w.char_indices().rev().nth(n - 1).map_or(w, |(b, _)| &w[b..])
@@ -783,6 +953,21 @@ pub fn join(outs: &mut [Out]) {
         if i > 0 && RETRACTING.contains(&w.as_str()) && PREPOSITIONS.contains(&tok(at[i], -1)) {
             set(&mut outs[i], w, 1);
             continue;
+        }
+        // два ро́ки, дві жі́нки, три вікна́
+        let two = |x: &str| matches!(x, "два" | "дві" | "три" | "чотири" | "обидва" | "обидві");
+        let (p1, p2) = (tok(at[i], -1), tok(at[i], -2));
+        if two(p1) || two(p2) && p1.ends_with(['і', 'х']) && p1.chars().count() > 3 {
+            let number = if two(p1) { p1 } else { p2 };
+            let fem = match number {
+                "дві" | "обидві" => Some(true),
+                "два" | "обидва" => Some(false),
+                _ => None,
+            };
+            if let Some(st) = counted_stress(w, fem) {
+                set(&mut outs[i], w, st);
+                continue;
+            }
         }
         let Some(weights) = &res().ctx else { continue };
         let Some(r) = readings(w) else { continue };
@@ -970,11 +1155,82 @@ mod tests {
     }
 
     #[test]
-    fn wiktionary_stress_exceptions() {
-        // forms the ending statistics put on the penult; en.wiktionary stresses the last vowel (село́, душа́, кажу́, хіба́)
-        for (w, p) in [("село", "sɛlˈo"), ("душа", "duʃˈa"), ("кажу", "kaʒˈu"), ("хіба", "xiːbˈa"), ("нього", "ɲˈoho")] {
+    fn stress_of_single_forms() {
+        // forms the ending statistics put on the penult; Hrinchenko prints село́, душа́, кажу́, хіба́, зако́ну
+        for (w, p) in [
+            ("село", "sɛlˈo"),
+            ("душа", "duʃˈa"),
+            ("кажу", "kaʒˈu"),
+            ("хіба", "xiːbˈa"),
+            ("нього", "ɲˈoho"),
+            ("закону", "zakˈonu"),
+        ] {
             assert_eq!(word(w), p, "{w}");
         }
+    }
+
+    #[test]
+    fn short_place_names() {
+        use crate::Lang::{Be, Uk};
+        for (l, a, b) in [
+            (Uk, "Він живе у м. Київ, с. Петрівка, на р. Дніпро.", "Він живе у місті Київ, село Петрівка, на річці Дніпро."),
+            (Uk, "до м. Львова, через р. Дніпро, над р. Прут", "до міста Львова, через річку Дніпро, над річкою Прут"),
+            (Uk, "м.Київ, вул.Хрещатик", "місто Київ, вулиця Хрещатик"),
+            (Uk, "Їдемо у м. Полтаву, а не у м. Луцьку.", "Їдемо у місто Полтаву, а не у місті Луцьку."),
+            (Uk, "живе на вул. Лесі Українки", "живе на вулиці Лесі Українки"),
+            (Uk, "у Київській обл.", "у Київській області."),
+            (Uk, "Київська обл., за Одеською обл. і далі", "Київська область, за Одеською областю і далі"),
+            (Uk, "Жителі м. Києва, околиці с. Космач, школа м. Львова", "Жителі міста Києва, околиці села Космач, школа міста Львова"),
+            (Uk, "Герб м. Маскефа", "Герб міста Маскефа"),
+            (Uk, "Заснував м. Харків, та м. Горки, рідне с. Моринці", "Заснував місто Харків, та місто Горки, рідне село Моринці"),
+            (Uk, "с. Копище с. Тріскині с. Яринівка", "село Копище село Тріскині село Яринівка"),
+            (Uk, "джерело р. Стир, школи м. Рівне; тут була м. Кафа", "джерело річки Стир, школи міста Рівне; тут була місто Кафа"),
+            (Uk, "Впадає у р. Дніпро. Герб м. Львова, карти м. Одеса, назви вулиць м. Коростень", "Впадає у річку Дніпро. Герб міста Львова, карти міста Одеса, назви вулиць міста Коростень"),
+            (Uk, "у стародавньому м. Києві", "у стародавньому місті Києві"),
+            // п. Парычы is a settlement: all 3 examples in 850 articles of the Belarusian Wikipedia; in 950 of the Ukrainian there is none, there it
+            // is taken for the title of a person, пан, without a count
+            (Be, "Пераправа ў п. Парычы, герб г. Мінска, цяпер г. Светлагорск, знаходзіўся г. Казімір", "Пераправа ў пасёлку Парычы, герб горада Мінска, цяпер горад Светлагорск, знаходзіўся горад Казімір"),
+            (Uk, "п. Іваненко і п. Лісовська", "пан Іваненко і пані Лісовська"),
+            (Uk, "до п. Іваненка, з п. Коваленком", "до пана Іваненка, з паном Коваленком"),
+            (Be, "Ён жыве ў г. Мінск, в. Крэва, на р. Нёман.", "Ён жыве ў горадзе Мінск, вёска Крэва, на рацэ Нёман."),
+            (Be, "да г. Гродна, праз в. Крэва, у Мінскай вобл.", "да горада Гродна, праз вёску Крэва, у Мінскай вобласці."),
+        ] {
+            assert_eq!(super::places(a, l).as_deref(), Some(b), "{a}");
+        }
+        for (l, lines) in [
+            (Uk, "М. Грушевський | Т. Шевченко | С. Єфремов | Р. Іваничук | П. Тичина | В. Стус | М. С. Грушевський | Вірш М. Рильського. | Роман П. Мирного. | лист до М. Коцюбинського | Іван Р. Коваль |
+                Довжина 5 м. Далі ліс. | Він біг 100 м. Іван другий. | Час 12 с. Потім стоп. | У 2020 р. Дніпро замерз. | Від 1991 р. Україна вільна. | 24 серпня 1991 р. Верховна Рада | до 1917 р. Київ | і т. п. Київ теж. |
+                і т. д. Потім. | див. с. 5 | на с. 12 і далі | м. н. с. | ширина 3 м. | глибина р. | XIX ст. Європа | В. о. директора | в. о. ректора | ст. викладач | проф. Іваненко | акад. Патон | св. Миколай | ім. Шевченка |
+                10 тис. грн. Дякую. | Я хотіла б. Дякую. | Ну що ж. Ходімо. | Це дім. Київ далеко. | Ми йдемо в ліс. Сонце сідає. | Він сам. Ніхто не прийшов. | Це мис. Море тихе. | п. 5 договору | згідно з п. 3 | м. і с. | р. н. |
+                А. М. Іваненко | Марія С. | О. П. Довженко"),
+            (Be, "Г. Багдановіч | В. Быкаў | Р. Барадулін | П. Броўка | Я. Колас | М. Танк | Г. В. Каліноўскі | верш В. Быкава | да Г. Далідовіча | Іван Г. Коваль | У 2020 г. Мінск расце. | Ад 1991 г. Беларусь | да 1939 г. Вільня |
+                25 сакавіка 1918 г. Рада | і г. д. Потым. | і т. п. Мінск | XIX ст. Еўропа | гл. с. 5 | п. 5 дагавора | згодна з п. 3 | в. а. дырэктара | у 5 в. | 1990 г. н. | г. зн. так | Я хацеў бы. Дзякуй. | Ну што ж. Хадзем. |
+                Гэта дом. Мінск далёка. | Мы ў лесе. Сонца сядае. | Ён быў рад. Усе спяваюць. | Гэта рог. Там крама. | праф. Іваноў | акад. Карскі | св. Мікалай | імя Купалы | 5 м. Далей лес. | 12 с. Потым стоп. |
+                10 тыс. руб. Дзякуй. | Гэта год. Мінск | А. Г. Іваноў | Марыя В. | Р. Г. Шырма | г. і в."),
+        ] {
+            let mut n = 0;
+            for t in lines.split('|').map(str::trim) {
+                assert_eq!(super::places(t, l), None, "{t}");
+                n += 1;
+            }
+            assert!(n >= 40, "{n}");
+        }
+    }
+
+    #[test]
+    fn noun_after_two_three_four() {
+        let g = crate::G2p::new(None);
+        for (t, p) in [
+            ("два роки", "rˈokɪ"),
+            ("дві жінки", "ʒˈiːnkɪ"),
+            // the adjective keeps its own stress, and so do a verb and a pronoun
+            ("два нові", "noβˈiː"),
+            ("обидва були", "bulˈɪ"),
+            ("три вони", "βonˈɪ"),
+        ] {
+            assert_eq!(g.phonemize(t, crate::Lang::Uk).split(' ').next_back(), Some(p), "{t}");
+        }
+        assert!(g.phonemize("два нові будинки", crate::Lang::Uk).contains(" noβˈiː "));
     }
 
     #[test]
@@ -1005,11 +1261,11 @@ mod tests {
             ("робить", "rˈobɪtʲ"),
             ("добра", "dˈobra"),
             ("затримка", "zat̪rˈɪmka"),
-            // uk_stress_hand.tsv over uk_stress_exceptions.tsv; uk_hrinchenko.tsv
+            // uk_stress_hand.tsv over uk_hrinchenko.tsv
             ("гора", "horˈa"),
             ("жінки", "ʒiːnkˈɪ"),
             ("квиток", "kβɪt̪ˈok"),
-            ("помилка", "pˈomɪlka"),
+            ("помилка", "pomˈɪlka"),
         ] {
             assert_eq!(word(w), p, "{w}");
         }

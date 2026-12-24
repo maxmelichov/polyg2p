@@ -1,0 +1,79 @@
+// Kuku-Yalanji (Mossman to Cooktown, Queensland).
+// Sources: Wikipedia "Guugu Yalandji language" (table of sounds with the letters of the standard spelling); Wikipedia "Kuku Nyungkal dialect" (vowels as in father, pit, put; the stop
+// is written k there). Voice makes no difference: b d j are written voiced, g and k as they stand. rr is a trill, r a retroflex glide.
+// No source states a rule for the stress. Numbers: no source with number words was found; digits are read in English, the language of the schools.
+name = Kuku-Yalanji
+alias = gugu-yalandji kuku-nyungkal
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-au
+
+[pre]
+[’ʼ‘`ʻꞌ] > '
+
+[map]
+a > a
+i > i
+u > u
+b > b
+d > d
+j > ɟ
+g > ɡ
+k > k
+m > m
+n > n
+ny > ɲ
+ng > ŋ
+l > l
+rr > r
+r > ɻ
+w > w
+y > j
+' > 0
+- > 0
+// letters of names from English
+c > k
+e > e
+f > f
+h > h
+o > o
+p > p
+q > k
+s > s
+t > t
+v > v
+x > k s
+z > z
+
+[stress]
+none
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

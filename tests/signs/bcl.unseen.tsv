@@ -1,0 +1,5 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/bcl.tsv; number words: data/rules/bcl.rules)
+1	8%	walo porsyento	rows percent
+1	3 & 5	tulo asin lima	rows amp
+4	8.3	walo punto tulo	rows decimal
+9	8 €	walo euro	rows eur

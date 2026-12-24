@@ -1,0 +1,17 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/wo.tsv; number words: data/rules/wo.rules)
+1	7 + 8 = 15	juróom-ñaar ak juróom-ñett mooy fukk ak juróom	rows plus eq
+1	25%	ñaar-fukk ak juróom ci téeméer bu nekk	rows percent
+1	50%	juróom-fukk ci téeméer bu nekk	rows percent
+1	5 × 3	juróom fuul ñett	rows times
+1	15 ÷ 3	fukk ak juróom xaajale ñett	rows div
+1	3 & 5	ñett ak juróom	rows amp
+2	15/03/2026	fukk ak juróom Mars ñaari junni ak ñaar-fukk ak juróom-benn	rows date_order date_form months
+2	Date: 25/12	Date: ñaar-fukk ak juróom Desàmbar	rows date_order date_form months
+2	18/01	fukk ak juróom-ñett Samwiyee	rows date_order date_form months
+2	20/07/1998	ñaar-fukk Sulet junni ak juróom-ñeenti téeméer ak juróom-ñeent-fukk ak juróom-ñett	rows date_order date_form months
+4	3,5	ñett poñ juróom	rows decimal
+4	12,7	fukk ak ñaar poñ juróom-ñaar	rows decimal
+5	12-18	fukk ak ñaar ba fukk ak juróom-ñett	rows range
+5	3-5	ñett ba juróom	rows range
+9	5 €	juróom ëro	rows eur
+9	20 €	ñaar-fukk ëro	rows eur

@@ -1,0 +1,116 @@
+// Ejagham (Jagham, Ekoi; Nigeria, Cameroon), the Western alphabet of 1981.
+// Sources, read 2026-12-23: https://en.wikipedia.org/wiki/Ejagham_language: the alphabet and the sounds; https://fr.wikipedia.org/wiki/Alphabet_général_des_langues_camerounaises: the sound of the letters and the tone marks of that
+// system (gh ɣ, ʉ ʉ, ny ɲ; acute high, grave low, caron rising, circumflex falling). ch is t͡ʃ and bh β, the sounds of the article left without a letter.
+// The alphabet has e and o only, and the article gives the west ɛ ɔ and no e o: they are read ɛ ɔ. k at the end of a syllable may be q: not shown.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Ejagham.htm (J. Watters), in IPA there, spelled with these letters here: 1 to 30, the tens by twenties, 100, 200, 2000 (tósèn from English).
+// 120 to 399 go on by twenties, from 400 hóndrèd and from 1000 tósèn are used: our guess.
+// No word for zero was found.
+// 0 is read in English; this is our choice, no source for the language says so.
+// The count follows the word for thousand, so 20,001 would sound like 21,000: above 10,000 only round thousands have words here, the others are read in English.
+name = Ejagham
+alias = jagham ekoi
+script = Latn
+numbers = en-gb
+status = unmeasured
+thousands = ,
+
+[classes]
+V = a e ə i o u ʉ ɛ ɔ
+T = 1 3 4 5
+
+[pre]
+[’ʼ‘`] > '
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+ń > n1
+ḿ > m1
+́ > 1
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+ǹ > n3
+̀ > 3
+ǎ > a4
+ě > e4
+ǐ > i4
+ǒ > o4
+ǔ > u4
+ň > n4
+̌ > 4
+â > a5
+ê > e5
+î > i5
+ô > o5
+û > u5
+̂ > 5
+ǝ > ə
+' > 0
+
+[map]
+z > z
+1 > ˥
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+a > a
+b > b
+bh > β
+ch > t͡ʃ
+d > d
+e > ɛ
+ə > ə
+f > f
+g > ɡ
+gb > ɡ͡b
+gh > ɣ
+h > h
+i > i
+j > d͡ʒ
+k > k
+kp > k͡p
+l > l
+m > m
+n > n
+ny > ɲ
+ŋ > ŋ
+o > ɔ
+ɔ > ɔ
+ɛ > ɛ
+p > p
+r > ɾ
+s > s
+t > t
+u > u
+ʉ > ʉ
+w > w
+y > j
+n > ŋ / _{T}*[kg]
+
+[stress]
+none
+
+[num]
+1: yə́t
+2: ébháé
+3: ésá
+4: énî
+5: érôn
+6: èságàsá
+7: ènígìsá
+8: ènígànî
+9: érôn énî
+10: ófó[ nà >>]
+15: èkû
+16/5: èkû nà >>
+20: èsǎm
+21/20: èsǎm ǹjə̀m >>
+40/20: ǹsǎm <<[ ǹjə̀m >>]
+400/100: hóndrèd <<[ ǹjə̀m >>]
+1000: tósèn <<[ ǹjə̀m >>]
+10001: =%none=
+11000/1000: tósèn <<

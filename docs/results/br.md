@@ -24,3 +24,8 @@ Test = words with sha256 % 5 = 0, scored once. `lang` folds notation (`tools/col
 From sentences that were read, not from test items: 60 and 80 said alone have no *ha*; *oue* and a vowel after initial *y* are long
 before one voiced consonant; *ou* is `w` after a vowel only after *a e o*; the article and other small words have their own entries.
 Dev 68.0 → 68.5%. Test was not scored again.
+
+## 2026-12-23
+
+After *r l n z* a final *v* is a vowel of its own (*anv* `ɑːnɔ`, *marv* `mɑːrɔ`); *z* is silent in *nevez, bemdez, karantez, gwirionez, gwez, bleiz, moneiz, bezañ, kouezhañ, dezhañ*. Source: Wikipedia
+"Breton language", notes 15 and 16 to the table of letters; Breton Wikipedia "Kerneveg" (*z* from an old `ð` is not said). Development 68.5% → 68.9%; the third that was not looked at stays at 67.5%. Left: *où* as `u` or `ɔu`, `eː` or `ɛ`, and vowel length, which differ from entry to entry.

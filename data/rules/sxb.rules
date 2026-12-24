@@ -1,0 +1,130 @@
+// Suba (Olusuba; Kenya), the spelling of the Suba project.
+// Sources: "Okusoma Olusuba" (primer for readers of Dholuo, 4th ed. 2016, subalanguage.com): the alphabet with key words, the letters that it shares with Dholuo and the ones
+// Dholuo does not have (double vowels, rr, v, z, the nasal clusters); Wikipedia "Dholuo" for the letters of Dholuo, "Suba language" (numbers);
+// Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Suba-Bantu".
+// ch t͡ʃ, j d͡ʒ, ny ɲ, ng' ŋ, ng ŋɡ. Two like vowels are long. rr is written as a long r: the primer sets it apart from r but does not describe it. The sign * before a word in print is not read.
+// Tone (high and low) is not written. Wikipedia counts seven vowels, the spelling has five: open and closed e o are not told apart. No stress in the sources.
+// Numbers: hundreds and thousands from three up take the plain number, as the tens from 60 do. No word for 0 and for the million.
+// 0 is read in Swahili; this is our choice, no source for the language says so.
+name = Suba
+alias = olusuba lusuba sxb-ke
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = sw
+
+[text]
+\* > 0 / _{letter}
+
+[pre]
+[’ʼ‘`] > '
+ng' > ŋ
+' > 0
+ny > ɲ
+
+[map]
+a > a
+aa > aː
+e > e
+ee > eː
+i > i
+ii > iː
+o > o
+oo > oː
+u > u
+uu > uː
+b > b
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+ɲ > ɲ
+ŋ > ŋ
+p > p
+r > r
+rr > rː
+s > s
+t > t
+v > v
+w > w
+y > j
+z > z
+// foreign words and names
+c > t͡ʃ
+h > h
+q > k
+sh > ʃ
+th > t
+x > ks
+
+[post]
+n > ŋ / _[kɡ]
+n > ɲ / _(t͡ʃ|d͡ʒ)
+
+[stress]
+none
+
+[num]
+%spellout
+1: endala
+2: iwiri
+3: isatu
+4: ine
+5: itaanu
+6: mukaaga
+7: musamvu
+8: munaane
+9: kienda
+10: ikumi[ >%a>]
+20: amakumi awiri[ >%a>]
+30: amakumi asatu[ >%a>]
+40: amakumi ane[ >%a>]
+50: amakumi ataanu[ >%a>]
+60/10: amakumi <<[ >%a>]
+100: mia kilala[ >%a>]
+200: mia wiwiri[ >%a>]
+300/100: mia <<[ >%a>]
+1000: elifu kilala[ >%a>]
+2000: elifu wiwiri[ >%a>]
+3000/1000: elifu <<[ >%a>]
+%a
+1: ne endala
+2: ni =%spellout=
+9: na kienda
+10: ni =%spellout=
+
+[symbols]
+& = ni
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

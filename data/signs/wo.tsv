@@ -1,0 +1,19 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+times	fuul	name of the operation	CLDR 50 common/annotations/wo.xml
+div	xaajale	name of the operation	CLDR 50 common/annotations/wo.xml
+eq	mooy		data/rules/wo.rules
+plus	ak	CLDR: yokk	data/rules/wo.rules
+minus	wàññi	wàññi is 'take away'	data/rules/wo.rules
+percent	ci téeméer bu nekk		data/rules/wo.rules
+deg	degre		data/rules/wo.rules
+amp	ak		data/rules/wo.rules
+range	ba		data/rules/wo.rules
+decimal	unknown	the comma is the decimal mark (CLDR), poñ is the point; no source for the word	-
+thousands	.		CLDR 50 common/main/wo.xml
+date_order	dmy		CLDR 50 common/main/wo.xml
+date_form	{d} {month}[ {year}]		data/dates.txt
+months	Samwiyee;Fewriyee;Mars;Awril;Mee;Suwe;Sulet;Ut;Sàttumbar;Oktoobar;Nowàmbar;Desàmbar		CLDR 50 common/main/wo.xml
+weekdays	Alt=Altine;Tal=Talaata;Àla=Àlarba;Alx=Alxamis;Àjj=Àjjuma;Ase=Aseer;Dib=Dibéer		CLDR 50 common/main/wo.xml
+usd	dolaar		data/rules/wo.rules
+eur	ëro	CLDR: Euro	data/rules/wo.rules
+gbp	liiwar	CLDR: Pound yu Grànd Brëtaañ	data/rules/wo.rules

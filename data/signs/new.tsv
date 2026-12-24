@@ -1,0 +1,10 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+times	गुणन	name of the operation	new.wikipedia.org, "दुगंज्या"
+div	भाग	name of the operation	new.wikipedia.org, "ब्वथलेज्या"
+minus	ऋणात्मक		data/rules/new.rules
+percent	प्रतिशत		data/rules/new.rules
+deg	डिग्री		data/rules/new.rules
+decimal	दशमलव		data/rules/new.rules
+usd	डलर		data/rules/new.rules
+eur	युरो		data/rules/new.rules
+gbp	पाउण्ड		data/rules/new.rules

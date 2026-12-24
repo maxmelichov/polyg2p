@@ -1,0 +1,293 @@
+// Rakhine (Arakanese; Rakhine State, Myanmar), Burmese script. The spelling is the Burmese one, the sounds are not.
+// Sources: https://en.wikipedia.org/wiki/Rakhine_language (sounds; table of the differences from Burmese after Okell 1995; clusters
+// with ɹ; less voicing); https://en.wiktionary.org/wiki/Module:rki-pron (every initial and rhyme).
+// The two agree but for a few rhymes. Followed here: -an -am ɛɴ, -at -ap ɛʔ (Wiktionary; the page has aʔ in its examples and
+// lists ɛɴ ɛʔ among the Rakhine rhymes); -in ɪɴ, -un -uṃ ʊɴ (the page; Wiktionary eɪɴ oʊɴ).
+// ေ is i, -aññ e, -ay ဲ e, -ak ɔʔ, -aṅ ɔɴ, -ac aɪʔ, ြ ɹ, ရှ hɹ; i and u after a nasal are eɪɴ oʊɴ (နီ neɪɴ); ွား ɔ.
+// Notation as for Burmese: the tone behind the syllable, low ˨, high ˥, creaky ˥˧ with a creaky vowel; none before ʔ and on ə.
+// A bare consonant inside a word is ə (လခ ləkʰa̰), at its end a̰. Texts have no spaces between words: a particle inside a run
+// (က, မ) is read with ə too. No voicing between words is written; the page says it is rarer than in Burmese.
+// Numbers: M. Sangma in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), to a thousand; the words for ten
+// thousand to a million are the Burmese ones (Unicode CLDR), not confirmed for Rakhine.
+name = Rakhine
+alias = arakanese
+script = Mymr
+thousands = ,
+status = unmeasured
+
+[classes]
+C = က ခ ဂ ဃ င စ ဆ ဇ ဈ ဉ ည ဋ ဌ ဍ ဎ ဏ တ ထ ဒ ဓ န ပ ဖ ဗ ဘ မ ယ ရ လ ဝ သ ဟ ဠ အ
+M = ျ ြ ွ ှ
+CM = {C} {M}
+V = ာ ိ ီ ု ူ ေ ဲ ံ
+NAS = မ န င ည ဉ ဏ
+// vowels that can be creaky
+VO = a i u e ɛ ɔ o ɪ ʊ
+VC = a̰ ḭ ṵ ḛ ɛ̰ ɔ̰ o̰ ɪ̰ ʊ̰
+
+[pre]
+ါ > ာ
+ဿ > တ်သ
+// the dot (or the high sign) can be typed before the killer: it goes behind
+့် > ်K
+း် > ်H
+// stacked letters and kinzi: the upper one closes the syllable
+င်္ > င်
+္ > ်
+ဥ် > ဉ်
+ဣ > အိ
+ဤ > အီ
+ဥ > အု
+ဦ > အူ
+ဧ > အေ
+ဩ > အော
+ဪ > အော်
+၏ > အိ့
+၌ > နှိုက်
+၍ > ရွေ့
+// inherent vowel
+0 > A / {CM}_~({V}|{M}|်)
+// i and u after a nasal: the nasal is kept in the vowel
+(ီ|ေ) > I / {NAS}{M}*_~(ာ|်|{C}်)
+(ိ) > J / {NAS}{M}*_~(ု|ံ|်|{C}်)
+(ူ) > U / {NAS}{M}*_~(်|{C}်)
+(ု) > W / {NAS}{M}*_~(ံ|်|{C}်)
+// ွား, ဝါး
+ွာ > O / _း
+ဝာ > ဝO / _း
+// tones: H high, K creaky, L low
+း > H
+့ > K
+
+[map]
+က > k
+ခ > kʰ
+ဂ > ɡ
+ဃ > ɡ
+င > ŋ
+စ > s
+ဆ > sʰ
+ဇ > z
+ဈ > z
+ဉ > ɲ
+ည > ɲ
+ဋ > t
+ဌ > tʰ
+ဍ > d
+ဎ > d
+ဏ > n
+တ > t
+ထ > tʰ
+ဒ > d
+ဓ > d
+န > n
+ပ > p
+ဖ > pʰ
+ဗ > b
+ဘ > b
+မ > m
+ယ > j
+ရ > ɹ
+လ > l
+ဝ > w
+သ > θ
+ဟ > h
+ဠ > l
+အ > ʔ
+// a letter with the killer that no rhyme below takes is silent
+{C}် > 0
+ကျ > t͡ɕ
+ချ > t͡ɕʰ
+ဂျ > d͡ʑ
+ယျ > j
+လျ > j
+လျှ > ʃ
+သျှ > ʃ
+ယှ > ʃ
+ရှ > hɹ
+// ʃ, not hɹ, in eight
+ရှAစ် > ʃaɪʔ
+မှ > m̥
+နှ > n̥
+ဏှ > n̥
+ငှ > ŋ̥
+ညှ > ɲ̥
+ဉှ > ɲ̥
+လှ > l̥
+ဝှ > ʍ
+မျှ > m̥j
+မြှ > m̥ɹ
+မွှ > m̥w
+နွှ > n̥w
+လွှ > l̥w
+ရွှ > hɹw
+ငြှ > ŋ̥ɹ
+ျ > j
+ြ > ɹ
+ွ > w
+ှ > 0
+A > aK
+A > ə / _{C}
+A > aK / _{C}်
+AK > aK
+AH > aH
+O > ɔL
+OH > ɔH
+I > eɪɴL
+J > eɪɴK
+U > oʊɴL
+W > oʊɴK
+IH > eɪɴH
+IK > eɪɴK
+JK > eɪɴK
+UH > oʊɴH
+UK > oʊɴK
+WK > oʊɴK
+ာ > aL
+ိ > iK
+ီ > iL
+ု > uK
+ူ > uL
+ေ > iL
+ဲ > eH
+ော > ɔH
+ော် > ɔL
+ို > oL
+ံ > ɛɴL
+Aံ > ɛɴL
+ုံ > ʊɴL
+ိံ > ɪɴL
+ာH > aH
+ာဉ် > aɪɴL
+ာဉ်H > aɪɴH
+ာK > aK
+ီH > iH
+ီK > iK
+ိK > iK
+ိH > iH
+ုK > uK
+ုH > uH
+ူH > uH
+ူK > uK
+ေH > iH
+ေK > iK
+ဲK > eK
+ဲH > eH
+ောK > ɔK
+ောH > ɔH
+ော်K > ɔK
+ော်H > ɔH
+ိုH > oH
+ိုK > oK
+Aက် > ɔʔ
+Aင် > ɔɴL
+Aင်H > ɔɴH
+Aင်K > ɔɴK
+Aစ် > aɪʔ
+Aည် > eL
+Aည်H > eH
+Aည်K > eK
+Aဉ် > aɪɴL
+Aဉ်H > aɪɴH
+Aဉ်K > aɪɴK
+Aတ် > ɛʔ
+Aပ် > ɛʔ
+Aန် > ɛɴL
+Aန်H > ɛɴH
+Aန်K > ɛɴK
+Aမ် > ɛɴL
+Aမ်H > ɛɴH
+Aမ်K > ɛɴK
+Aဏ် > ɛɴL
+Aဏ်H > ɛɴH
+Aဏ်K > ɛɴK
+Aယ် > eL
+Aယ်H > eH
+Aယ်K > eK
+ိတ် > eɪʔ
+ိပ် > eɪʔ
+ိန် > ɪɴL
+ိန်H > ɪɴH
+ိန်K > ɪɴK
+ိမ် > ɪɴL
+ိမ်H > ɪɴH
+ိမ်K > ɪɴK
+ုတ် > oʊʔ
+ုပ် > oʊʔ
+ုန် > ʊɴL
+ုန်H > ʊɴH
+ုန်K > ʊɴK
+ုမ် > ʊɴL
+ုမ်H > ʊɴH
+ုမ်K > ʊɴK
+ောက် > aʊʔ
+ောင် > aʊɴL
+ောင်H > aʊɴH
+ောင်K > aʊɴK
+ိုက် > aɪʔ
+ိုင် > aɪɴL
+ိုင်H > aɪɴH
+ိုင်K > aɪɴK
+Aဇ် > aɪʔ
+Aဂ် > ɔʔ
+Aဒ် > ɛʔ
+Aဗ် > ɛʔ
+Aဋ် > ɛʔ
+Aဓ် > ɛʔ
+ုဒ် > oʊʔ
+ုဂ် > oʊʔ
+ုဏ် > ʊɴL
+ုဏ်H > ʊɴH
+ုဏ်K > ʊɴK
+ိဏ် > ɪɴL
+ိဏ်H > ɪɴH
+ိဏ်K > ɪɴK
+ိစ် > eɪʔ
+ံH > ɛɴH
+ံK > ɛɴK
+ုံH > ʊɴH
+ုံK > ʊɴK
+ိံH > ɪɴH
+ိံK > ɪɴK
+
+[post]
+L > ˨
+H > ˥
+{VO}K > {VC}˥˧
+{VO}ɴK > {VC}ɴ˥˧
+eɪɴK > eɪ̰ɴ˥˧
+K > ˥˧
+
+[stress]
+none
+
+[words]
+// the vowel stays i after the nasal (examples of the page)
+မြေ mɹi˨
+အမိ ʔəmḭ˥˧
+
+[num]
+%main
+0: သုည
+1: တစ်
+2: နှစ်
+3: သုံး
+4: လေး
+5: ငါး
+6: ခြောက်
+7: ခုနစ်
+8: ရှစ်
+9: ကိုး
+10: တဆယ်
+11: ဆယ့်>>
+20: <%m<ဆယ်
+21: <%m<ဆယ့်>>
+100: <%m<ရာ[>>]
+1000: <%m<ထောင်[>>]
+10000: <%m<သောင်း[>>]
+100000: <%m<သိန်း[>>]
+1000000: <%m<သန်း[>>]
+%m
+1: တ
+2: နှ
+3: =%main=

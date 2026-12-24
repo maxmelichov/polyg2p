@@ -1,0 +1,54 @@
+# sq: how signs, dates, times, versions, ranges and codes are said. key, words, note, source. CLDR = Unicode CLDR (Unicode License v3).
+pm	plus-minus		CLDR annotations/sq.xml
+ge	më e madhe ose baras me	CLDR më e madhe ose baras; number unchanged	CLDR annotations/sq.xml
+le	më e vogël ose baras me	CLDR më e vogël ose baras	CLDR annotations/sq.xml
+gt	më e madhe se	number unchanged	CLDR annotations/sq.xml
+lt	më e vogël se	number unchanged	CLDR annotations/sq.xml
+ne	jo baras me	CLDR jo baras	CLDR annotations/sq.xml
+approx	rreth	before a number; not found in an opened source, CLDR thuajse baras between two numbers	CLDR annotations/sq.xml
+times	herë	dy herë tre, tre herë katër	sq.wikipedia.org, Shumëzimi
+times_dim	herë	the reading of the sign, not found for sizes as such	sq.wikipedia.org, Shumëzimi
+div	pjesëtuar me	number unchanged	sq.wikipedia.org, Pjesëtimi; sq.wikipedia.org, Shumëzimi
+eq	është i barabartë me	CLDR baras	sq.wikipedia.org, Shumëzimi; CLDR annotations/sq.xml
+plus	plus		CLDR annotations/sq.xml
+minus	minus		CLDR annotations/sq.xml; CLDR rbnf/sq.xml
+hash	numri	the bare sign is thurje; reading before a number not found in an opened source	CLDR annotations/sq.xml
+percent	përqind	does not change; right in phonemes	CLDR main/sq.xml units
+permille	për mijë		CLDR annotations/sq.xml; CLDR main/sq.xml units
+degc	gradë Celsius	does not change	CLDR main/sq.xml units
+degf	gradë Farenhait	does not change	CLDR main/sq.xml units
+deg	gradë		CLDR main/sq.xml units
+at	et	CLDR shenja at; the spoken et was not found in an opened source	CLDR annotations/sq.xml
+amp	dhe	right in phonemes	CLDR annotations/sq.xml
+slash	vijë e pjerrët	CLDR fraksion; the source calls the division stroke vizë e pjerrët	sq.wikipedia.org, Pjesëtimi
+underscore	vijë e ulët		CLDR annotations/sq.xml
+dot	pikë		CLDR annotations/sq.xml
+dash	-	silent in codes and telephone numbers	-
+colon_scale	unknown	me or për, no source	-
+colon_score	me	tre me dy	ordinary usage
+ratio_cue	shkalla;shkallë;raporti;raport		sq.wikipedia.org, Përqindja
+range	deri në	number unchanged. The words are those the program puts between clock times, not found in an opened source	ordinary usage
+range_cue	faqe;faqet;fq;kapitujt;pikat;vitet;vjeç		ordinary usage
+range_date	nga … deri më	not found in an opened source	ordinary usage
+sq2	metër katror|metra katrorë	one|other; CLDR metra katrore, the program metra katrorë (masculine plural)	CLDR main/sq.xml units
+cube	metër kub|metra kub	one|other	CLDR main/sq.xml units
+decimal	presje		CLDR rbnf/sq.xml
+thousands	space	U+00A0	CLDR main/sq.xml numbers
+months	janar;shkurt;mars;prill;maj;qershor;korrik;gusht;shtator;tetor;nëntor;dhjetor	one form	CLDR main/sq.xml dates
+weekdays	hën=e hënë;mar=e martë;mër=e mërkurë;enj=e enjte;pre=e premte;sht=e shtunë;die=e diel		CLDR main/sq.xml dates
+date_order	dmy	d.M.yy	CLDR main/sq.xml dates
+date_form	{d} {month}[ {year}]	day and year = cardinals (njëzet e tre shtator); i parë is the ordinal; 23.09. is not read as a date	CLDR main/sq.xml dates
+date_cue	më;nga;deri më;prej;para;pas	also a weekday before it	ordinary usage
+time_full	ora {h}	ora shtatë	CLDR annotations/sq.xml
+time_form	{h} e {m}	CLDR 7:30 shtatë e gjysmë; the program leaves e out	CLDR annotations/sq.xml
+time_zero	zero e {m}	not found in an opened source	ordinary usage
+time_cue	ora;në;nga;deri në;orën		CLDR annotations/sq.xml
+hour_word	-	the word stands before the time: see time_cue	CLDR annotations/sq.xml
+duration_form	{m} minutë|minuta {s} sekondë|sekonda	one|other	CLDR main/sq.xml units
+half	gjysmë		CLDR rbnf/sq.xml
+quarter	një e katërta	çerek in the clock	CLDR rbnf/sq.xml
+threequarter	tre të katërtat		CLDR rbnf/sq.xml
+number_abbr	nr.=numri;№=numri	not found in an opened source	ordinary usage
+abbr	p.K.=para Krishtit;mb.K.=mbas Krishtit;p.e.s.=para erës sonë;e.s.=erës sonë;fq.=faqe;p.sh.=për shembull;etj.=e të tjera;d.m.th.=domethënë;dr.=doktor;prof.=profesor;pH=pë hë	the eras from CLDR, the others are the common orthographic ones; pH not in an opened source	CLDR main/sq.xml dates
+million_abbr	M=milion|milionë;bn=miliard|miliardë;mln=milion|milionë;mld=miliard|miliardë	one|other; CLDR compact has milion and miliard for both	CLDR main/sq.xml numbers; CLDR rbnf/sq.xml
+ext_said	unknown	no source	-

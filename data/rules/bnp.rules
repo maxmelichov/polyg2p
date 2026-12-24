@@ -1,0 +1,102 @@
+// Bola (Willaumez Peninsula, West New Britain, Papua New Guinea), the spelling of the Bible.
+// Sources: Wikipedia "Bola language (Austronesian)" (the sounds in IPA, allophones); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Bola" (B. Wiebe).
+// The table of sounds gives no letters. The alphabet of the Bible matches it one to one: v is β, h is ɣ (heard as h from younger speakers), ng is ŋ, the only sounds and letters left over; the rest
+// are the same letters. i before a vowel is j. t before i is already written s. b d g can sound prenasalised.
+// Stress is not described in the sources opened: none is marked.
+name = Bola
+alias = bola bakovi
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > ɑ
+e > ɛ
+i > i
+i > j / _[aeou]
+o > ɔ
+u > u
+b > b
+d > d
+g > ɡ
+h > ɣ
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+p > p
+r > r
+s > s
+t > t
+v > β
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+j > d͡ʒ
+q > k
+w > w
+x > ks
+y > j
+z > z
+
+[stress]
+none
+
+[num]
+%card
+0: siro
+1: taku
+2: rua
+3: tolu
+4: va
+5: lima
+6: polotara
+7: polorua
+8: polotolu
+9: polova
+10: ravulu[ taku polona i >>]
+20: ravulu <<[ taku polona i >>]
+100: ravulu ma murina balaka i taku
+101: =%none=
+200: ravulu ma murina balaka i rua
+201: =%none=
+1000: rangale
+1001: =%none=
+2000: rangale rua
+2001: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

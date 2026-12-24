@@ -1,0 +1,59 @@
+// Jamiltepec Mixtec (Tu'un Savi; coast of Oaxaca, Mexico) in the older spelling of its printed texts: c qu = [k], cu before a vowel = [kʷ], h = [ʔ] (vehe, tuhun = ve'e,
+// tu'un of the Academy), ch = [t͡ʃ], ty = [tʲ], and the letters of the Academy as in xtm.rules: x = [ʃ], j = [x], k, ', ɨ, n closing a syllable = nasal vowel.
+// Tone: acute = high, a line below = low, no mark = middle or not marked: no sign is given.
+// Sources: es.wikipedia "Idioma mixteco" (the older h, c and qu beside ' and k, tone marks); "Norma de escritura del Tu'un Savi (idioma mixteco)" (Ve'e Tu'un Savi and
+// INALI; in Spanish); O. Rueda Chaves, "La caracterización fonológica del grupo mixteco" (Cuadernos de Lingüística de El Colegio de México 8, 2021: [t͡ʃ], [tʲ], [ʃ] of
+// Jicaltepec, which SIL México files under this language).
+// Not shown: [t͡ʃ] said [ʃ], [tʲ] said [j] and voiced stops in quick speech (same article). Stress: no mark.
+// Numbers: as the New Testament in this language writes them in words (as Matthew 14:17, 15:36, Mark 5:13, Luke 2:37, John 21:11, Acts 27:37, Revelation
+// 13:18; 9 in Matthew 20:3; https://ebible.org/details.php?id=mxtNT), put together by the same pattern. One is noo, at the end of a larger number ɨɨ́n, with a
+// high tone where nine has none. Hundreds and thousands are Spanish loans, cientu there more often than ciento. Zero is Spanish.
+name = Jamiltepec Mixtec
+alias = jicaltepec-mixtec mxt-mx
+script = Latn
+thousands = ,
+numbers = es-419
+status = unmeasured
+include = xtm
+
+[map]
+// only in Spanish names
+z > s
+h > ʔ
+cu > kʷ / _{vu}
+ty > tʲ
+ndy > ndʲ
+nty > ntʲ
+nc > ŋk
+nqu > ŋk / _[eiéí]
+nch > nt͡ʃ
+
+[words]
+// Spanish "and"
+y i
+// the numeral with its tone mark
+ɨɨ́n ɨ̃ː˥
+
+[num]
+%card
+1: noo
+2: uvi
+3: uñi
+4: cumi
+5: ohon
+6: iñu
+7: ucha
+8: uña
+9: ɨɨn
+10: uchi[ >%u>]
+15/15: chahun[ >%u>]
+20/20: oco[ >%u>]
+40/20: << xico[ >%u>]
+100: noo cientu[ >%u>]
+200: << cientu[ >%u>]
+1000: noo mil[ >%u>]
+2000: << mil[ >%u>]
+1000000: =%none=
+%u
+1: ɨɨ́n
+2: =%card=

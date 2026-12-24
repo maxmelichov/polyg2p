@@ -1,0 +1,4 @@
+# type, input, expected words, source
+1	5 %	հինգ տոկոս	CLDR main/hy.xml units
+2	հոկտեմբերի 9	հոկտեմբերի իննը	CLDR main/hy.xml dates
+3	48 ր 12 վ	քառասունութ րոպե տասներկու վայրկյան	CLDR main/hy.xml units

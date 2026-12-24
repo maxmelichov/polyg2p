@@ -7,8 +7,9 @@
 name = Kazakh (Arabic)
 alias = kaz-arab kk-cn
 script = Arab
-status = unmeasured
+status = indicative
 spelling_of = kk
+gold = pairs_kk-arab // tools/pairs_gold.py
 
 [text]
 ، > ,
@@ -19,6 +20,8 @@ spelling_of = kk
 // letters of a word, and the same without the back consonants ق ع
 X = ц щ ә ө ү і ا ب ۆ گ ع د ە ج ز ي ك ق ل م ن ڭ و پ ر س ت ۋ ۇ ف ح خ ھ چ ش ى
 NQ = ц щ ә ө ү і ا ب ۆ گ د ە ج ز ي ك ل م ن ڭ و پ ر س ت ۋ ۇ ف ح خ ھ چ ش ى
+// a word with ا و ق ع after its ە is a loan or a compound (انتەننا): no hint on its first vowel. NB = letters without these
+NB = ц щ ә ө ү і ب گ د ە ج ز ي ك ل م ن ڭ پ ر س ت ۋ ۇ ح خ ھ چ ش ى
 NV = ц щ ي ۋ ب ۆ گ د ج ز ك ل م ن ڭ پ ر س ت ف ح خ ھ چ ش
 CC = ц щ ب ۆ گ ع د ج ز ك ق ل م ن ڭ پ ر س ت ف ح خ ھ چ ش
 VV = а ا ە و ۇ ى ә ө ү і
@@ -43,8 +46,8 @@ VV = а ا ە و ۇ ى ә ө ү і
 احمەت > ахмет
 راقمەت > рақмет
 ا > а / #{NV}*_{NQ}*[مبپ]ەن#
-ا > ә / #ٴ{NQ}*_{NQ}*# | #{NV}*_{NV}*ە | #{NV}*_{NV}*ى{NQ}*[ەگك] | #{NV}*_{NV}*[گك]ى
-و > ө / #ٴ{X}*_ | #{NV}*_{NV}*ە | #{NV}*[گك]{NV}*_{NV}*# | #{NV}*_{NV}*[گك]{NV}*#
+ا > ә / #ٴ{NQ}*_{NQ}*# | #{NV}*_{NV}*ە{NB}*# | #{NV}*_{NV}*ى{NQ}*[ەگك] | #{NV}*_{NV}*[گك]ى
+و > ө / #ٴ{X}*_ | #{NV}*_{NV}*ە{NB}*# | #{NV}*[گك]{NV}*_{NV}*# | #{NV}*_{NV}*[گك]{NV}*#
 و > ө / #{NV}*_{NV}*ى{NQ}*[ەگك] | #{NV}*_{NV}*[گك]ى | #{NV}*[گك]_{NV}*ى
 ۇ > ү / #ٴ{NQ}*_ | #{NQ}*_{NQ}*[ەگك] | [ەگك]{NQ}*_
 ى > і / #ٴ{X}*_ | #{NV}*_{NQ}*[ەگك] | #{NV}*[گك]{NV}*_
@@ -54,7 +57,9 @@ VV = а ا ە و ۇ ى ә ө ү і
 شش > щ
 تس > ц
 يا > ия / {CC}_
-يۋ > ию / {CC}_
+يۋ > ию / #{CC}_#
+يۋ > иу / {CC}_[مس]([ىە]|دى|دە|نى|تىڭ|نىڭ)?#
+يۋ > ю / {CC}_
 يا > я
 يۋ > ю
 ي > й / {VV}_ | #_{VV}
@@ -65,6 +70,7 @@ VV = а ا ە و ۇ ى ә ө ү і
 گ > г
 ع > ғ
 د > д
+ە > э / #_(كس|كز|لەكتر|لەمەنت|نەرگ|كران|تن|پ[يو]س|في|ۆول|كون) | #_{*}*(ف|تس) | #_{*}*يكا
 ە > е
 ج > ж
 ز > з
@@ -88,3 +94,13 @@ VV = а ا ە و ۇ ى ә ө ү і
 چ > ч
 ش > ш
 ى > ы
+
+[units]
+// words: Wiktionary (en, fr, ru), the translations of kilogram, kilometre, centimetre, metre, gram, litre, Kazakh, in Arabic letters
+km = كيلومەتر
+m = مەتر
+cm = سانتيمەتر
+mm = ميلليمەتر
+kg = كيلوگرامم
+g = گرامم
+l = ليتر

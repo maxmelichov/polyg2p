@@ -1,0 +1,164 @@
+// Seri (Cmiique Iitom; Sonora, Mexico) in the community alphabet: c, qu = [k], cö = [kʷ], h = [ʔ], j = [x], jö = [xʷ], l = [ɬ], ḻ = [l], x = [χ],
+// xö = [χʷ], z = [ʃ], f = [ɸ]; a doubled vowel is long.
+// Sources: Wikipedia "Seri language" (letters with IPA, m, stress) and Spanish Wikipedia "Idioma seri" (letters).
+// m after [k kʷ] is [w̃] and makes the next vowel nasal; before a consonant in an unstressed syllable it takes the place of that
+// consonant; this is written when another syllable of the word has the stress.
+// Stress: INALI, "Norma de escritura de la lengua Cmiique Iitom (seri)" (chapter 4): a written accent, else a long vowel (a vowel before ii: toii), else the last
+// syllable but one (tazo, cocazni; the norm writes the accent on a last syllable: icám). It allows exceptions; the articles quih, coi, zo have none. Lengthening after the stress and the glides before rounded
+// consonants are left out, as in the spelling.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Seri" (S. Marlett), in IPA, spelled here with the letters above. The
+// list has 1 to 30, the tens, 100, 200, 1000 and 2000; parts above a hundred are put side by side here.
+// There is no word for zero in the source: the Spanish one is read.
+name = Seri
+alias = cmiique-iitom kunkaak
+script = Latn
+status = unmeasured
+decimal = púnto
+thousands = ,
+numbers = es-419
+minus = ménos
+
+[classes]
+V = ɑ ɛ i o ɑː ɛː iː oː
+A = ɑ ɛ i o
+G = ɑː ɛː iː oː
+NG = ɑ̃ː ɛ̃ː ĩː õː
+NA = ɑ̃ ɛ̃ ĩ õ
+C = p t k kʷ ʔ m n ɸ s ʃ x xʷ χ χʷ ɬ l ɾ j w̃ b d ɡ β
+
+[pre]
+ü > u
+ḻ > L
+[\-ʼ] > 0
+
+[map]
+a > ɑ
+á > ˈɑ
+aa > ɑː
+áa > ˈɑː
+áá > ˈɑː
+e > ɛ
+é > ˈɛ
+ee > ɛː
+ée > ˈɛː
+éé > ˈɛː
+i > i
+í > ˈi
+ii > iː
+íi > ˈiː
+íí > ˈiː
+o > o
+ó > ˈo
+oo > oː
+óo > ˈoː
+óó > ˈoː
+u > u
+b > b
+c > k
+cö > kʷ
+qu > k
+q > k
+d > d
+f > ɸ
+g > ɡ
+h > ʔ
+j > x
+jö > xʷ
+k > k
+l > ɬ
+L > l
+m > m
+n > n
+ñ > n j
+p > p
+r > ɾ
+s > s
+t > t
+v > β
+w > w
+x > χ
+xö > χʷ
+y > j
+z > ʃ
+ö > ʷ
+
+[post]
+{G} > {NG} / (k|kʷ)m_
+{A} > {NA} / (k|kʷ)m_
+m > w̃ / (k|kʷ)_({V}|{NG}|{NA})
+
+[stress]
+first {A} / _iː
+first {G}
+first {NG}
+first {V} / _({V}|{NG}|{NA})
+penult
+
+[final]
+// only where another syllable is known to have the stress
+m > n / %{A}_[tsʃɬlnj]{*}*(ˈ{G}|ˈ{A}) | (ˈ{G}|ˈ{A}){*}*%{A}_[tsʃɬlnj]
+m > ŋ / %{A}_(k|kʷ|x|xʷ){*}*(ˈ{G}|ˈ{A}) | (ˈ{G}|ˈ{A}){*}*%{A}_(k|kʷ|x|xʷ)
+m > ɴ / %{A}_(χ|χʷ){*}*(ˈ{G}|ˈ{A}) | (ˈ{G}|ˈ{A}){*}*%{A}_(χ|χʷ)
+
+[words]
+// Spanish "and"
+y i
+// Spanish signs
+céro sˈeɾo
+púnto pˈunto
+ménos mˈenos
+pór poɾ
+ciénto sjˈento
+km kilˈometɾo
+kg kˈilo
+
+[clitics]
+quih coi zo
+
+[num]
+%card
+0: céro
+1: tazo
+2: coocj
+3: capxa
+4: czooxöc
+5: cooitom
+6: isnaap cazoj
+7: tomcoj cöquiih
+8: czooxolcam
+9: csooi chanl
+10: chanl
+11: thanl >%t> cöquiih
+20: ihanl <<
+21: ihanl <%t< >%t> cöquiih
+30/10: ihanl <<
+31/10: ihanl <%t< >%t> cöquiih
+40/10: ihanl <<
+41/10: ihanl <%t< >%t> cöquiih
+50/10: ihanl <<
+51/10: ihanl <%t< >%t> cöquiih
+60/10: ihanl <<
+61/10: ihanl <%t< >%t> cöquiih
+70/10: ihanl <<
+71/10: ihanl <%t< >%t> cöquiih
+80/10: ihanl <<
+81/10: ihanl <%t< >%t> cöquiih
+90/10: ihanl <<
+91/10: ihanl <%t< >%t> cöquiih
+100: ihanl chanl[ >>]
+200: ihanl ihanl <<[ >>]
+1000: ihanl ihanl chanl[ >>]
+2000: ihanl ihanl chanaloj quih <<[ >>]
+%t
+1: tazo
+2: toocj
+3: tapxa
+4: tzooxöc
+5: tooitom
+6: isnaap cazoj
+7: tomcoj cöquiih
+8: tzooxolcam
+9: csooi chanl
+
+[symbols]
+% = pór ciénto

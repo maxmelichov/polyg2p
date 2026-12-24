@@ -1,0 +1,111 @@
+// Fore (Eastern Highlands, Papua New Guinea), the spelling of G. Scott and of the New Testament.
+// Sources: G. Scott, "The Fore language of Papua New Guinea" (Pacific Linguistics B-47, 1978, pages in the Rosetta Project: the letters, b r g as the forms of p t k between vowels); Wikipedia "Fore language" (the sounds in IPA);
+// E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Fore" (number words).
+// b r g are written between vowels only: β ɾ ɣ or b l ɡ, here β ɾ ɣ. The apostrophe is the glottal stop, mp nt nk are one sound each, ae ai ao au diphthongs. t n s are dental.
+// Fore has a pitch accent on any number of syllables, which is not written: none is marked. Numbers up to twenty; the word for 0 is the Tok Pisin one.
+name = Fore
+alias = fore
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+apostrophe = ʼ
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z ʼ
+
+[map]
+a > a
+ae > ae̯
+ai > ai̯
+ao > ao̯
+au > au̯
+e > e
+i > i
+o > o
+u > u
+ʼ > ʔ
+b > β
+g > ɣ
+k > k
+m > m
+mp > mp
+n > n
+nk > ŋk
+nt > nt
+p > p
+r > ɾ
+s > s
+t > t
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+c > k
+d > d
+f > f
+h > h
+j > d͡ʒ
+l > l
+q > k
+v > v
+x > ks
+z > z
+
+[stress]
+none
+
+[num]
+%card
+0: siro
+1: kane
+2: tarawe
+3: kakagawe
+4: tarawatarawakine
+5: naya ka amune
+6: to naentisa ka umaemawe
+7: to naentisa tara umaemawe
+8: to naentisa kakaga umaemawe
+9: to naentisa tarawatarawaki umaemawe
+10: naya tara amune
+11: nagisarisa ka tumpaemawe
+12: nagisarisa tara tumpaemawe
+13: nagisarisa kakaga tumpaemawe
+14: nagisarisa tarawatarawaki tumpaemawe
+15: nagisarisa ka amu pumawe
+16: to nagisarisa ka umaemawe
+17: to nagisarisa tara umaemawe
+18: to nagisarisa kakaga umaemawe
+19: to nagisarisa tarawatarawaki umaemawe
+20: nagisa tara'mu naya tara'mu pumawe
+21: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

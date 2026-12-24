@@ -1,0 +1,154 @@
+// Ibaloi (Benguet, Philippines), Latin spelling of the 2016 guide.
+// Sources: Komisyon sa Wikang Filipino, Ortograpiya ni Ibaloy (2016, https://kwfwikaatkultura.ph/wp-content/uploads/2024/11/Ortograpiya_Ibaloy.pdf; letters, accents, numbers).
+// ë is ə, sh ʃ, ts t͡ʃ, kh an aspirated k. The glottal stop inside a word is a hyphen: tëg-in, ba-diw, and after a circumflex pâ-dok; the hyphen after the prefix i- before a consonant is silent.
+// Before a first vowel it is not written and is added. The acute accent marks stress on the syllable before the last; other stress is not written.
+// 0 is read in Tagalog; this is our choice, no source for the language says so.
+name = Ibaloi
+alias = ibaloy inibaloi inibaloy nabaloi ibl-ph
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+thousands = ,
+numbers = tl
+
+[classes]
+V = a e i o u á é í ó ú à è ì ò ù â ê î ô û ā ē ī ō ū ë
+C = b c d f g h j k l m n ñ p q r s t v w x y z
+VP = a e i o u ə
+
+[text]
+// other hyphens (U+2010, U+2011), as in the Bible text
+[‐‑] > -
+
+[pre]
+ꞌ > ʼ
+ё > ë
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+ë > ə
+á > ˈa
+à > a ʔ
+é > ˈe
+è > e ʔ
+í > ˈi
+ì > i ʔ
+ó > ˈo
+ò > o ʔ
+ú > ˈu
+ù > u ʔ
+b > b
+d > d
+g > ɡ
+h > h
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+ngg > ŋ ɡ
+p > p
+r > ɾ
+s > s
+t > t
+w > w
+y > j
+sh > ʃ
+ts > t͡ʃ
+kh > kʰ
+f > f
+v > v
+// letters of loans and names, as in Filipino
+c > k
+ch > t͡ʃ
+j > d͡ʒ
+ñ > ɲ
+q > k
+x > k s
+z > s
+c > s / _[eiéí]
+qu > k / _[eiéí]
+- > 0 / #i_{C}
+â > a ʔ
+ê > e ʔ
+î > i ʔ
+ô > o ʔ
+û > u ʔ
+â- > a ʔ
+ê- > e ʔ
+î- > i ʔ
+ô- > o ʔ
+û- > u ʔ
+ẃ > w
+- > 0
+- > ʔ / {C}_{V}
+- > ʔ / {V}_{C}
+- > ʔ / {V}_{V}
+ʼ > ʔ
+ʼ > 0 / #_
+
+[post]
+0 > ʔ / #_{VP}
+
+[stress]
+none
+
+[num]
+1: sakëy
+2: shuwa
+3: tëdo
+4: apat
+5: dima
+6: ënëm
+7: pito
+8: walo
+9: siyam
+10: sampulo[ tan >>]
+13: sampulo tan sawal na >>
+20: <%l< pulo[ tan >>]
+100: sandasos[ tan >>]
+200: <%l< dasos[ tan >>]
+1000: sandibo[ tan >>]
+2000: <%l< dibo[ tan >>]
+%l
+2: shuwën
+3: tëdon
+4: apatta
+5: dimën
+6: ënëmma
+7: piton
+8: walon
+9: siyamma
+10: =%main=
+
+[letters]
+a = ej
+b = bi
+c = si
+d = di
+e = i
+f = ef
+g = d͡ʒi
+h = ejt͡ʃ
+i = aj
+j = d͡ʒej
+k = kej
+l = el
+m = em
+n = en
+o = ow
+p = pi
+q = kju
+r = ar
+s = es
+t = ti
+u = ju
+v = vi
+w = dabolju
+x = eks
+y = waj
+z = zi

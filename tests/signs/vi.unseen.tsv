@@ -1,0 +1,15 @@
+# type	input	expected text	source
+1	5 ± 2	năm cộng trừ hai	CLDR annotation dấu cộng trừ
+1	≤ 30	nhỏ hơn hoặc bằng ba mươi	viwiki Bất đẳng thức; CLDR annotation
+1	> 10	lớn hơn mười	viwiki Bất đẳng thức; CLDR annotation
+2	31/12	ngày ba mươi mốt tháng mười hai	CLDR dates vi; viwiki "ngày 20 tháng 5"; CLDR dates vi (tháng 1 …)
+3	12:15	mười hai giờ mười lăm	viwiki "22 giờ 51 phút"
+4	25.000	hai mươi lăm nghìn	CLDR numbers vi; number words of the program
+5	thắng 3-2	thắng ba hai	viwiki "tỉ số 2-0" (no word written)
+6	E-30-B	E ba mươi B	number words of the program; hyphen silent
+7	020 881 4406	không hai không tám tám một bốn bốn không sáu	digit by digit; digit words of the program
+8	name@site.co.uk	name a còng site chấm co chấm uk	CLDR annotation; viwiki A còng; CLDR annotation
+9	1/4	một phần tư	program
+10	T4 8:00	thứ tư tám giờ	CLDR dates vi (Thứ Hai …, CN); viwiki
+10	TP. Huế	thành phố Huế	program
+11	25 tiếng	hai mươi lăm tiếng	program (lăm after a ten)

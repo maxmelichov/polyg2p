@@ -1,0 +1,138 @@
+// Kosraean (Kusaiean), the spelling of K. Lee's dictionary, in use in Kosrae with small changes (Kosrae for Kusaie since 1977).
+// Sources: Kee-dong Lee, "Kusaiean-English Dictionary" (University of Hawaii Press, 1976, open access), chapter 9 "Pronunciation guide" (all letter
+// values, w and o as signs of velarized and rounded consonants before e and ac) and its entries for the number words; Wikipedia "Kosraean language" (sr is ʂ,
+// oa); E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy, E. Odango; counting set, order of tens and units).
+// h and c after a vowel letter are not sounds: ah æ, ih ɨ, uh ʌ, oh ɔ, ac ɛ, uc ə. The spelling does not show the vowel length (Lee), so it is not written.
+// No description of the word stress was found: none is written.
+name = Kosraean
+alias = kusaiean kos-fm
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+thousands = ,
+numbers = en-us
+
+[classes]
+C = p m f l t n s r k g y
+
+[map]
+a > a
+ac > ɛ
+ah > æ
+e > e
+i > i
+ih > ɨ
+o > o
+oh > ɔ
+oa > ɒ ɑ
+oac > ʷ ɛ / {C}_
+oac > o ɛ
+oe > ʷ e / {C}_
+u > u
+uc > ə
+uh > ʌ
+aa > aː
+aac > ɛː
+ee > eː
+ii > iː
+iih > ɨː
+oo > oː
+ooh > ɔː
+uu > uː
+uuc > əː
+uuh > ʌː
+p > p
+m > m
+f > f
+l > l
+t > t
+n > n
+s > s
+r > r
+k > k
+ng > ŋ
+ngng > ŋː
+sr > ʂ
+w > ˠ / {C}_(e|ac)
+w > w
+y > j
+// letters of names and loans
+b > b
+c > k
+d > d
+g > ɡ
+h > h
+j > d͡ʒ
+q > k
+v > v
+x > k s
+z > z
+ʼ > 0
+- > 0
+
+[stress]
+none
+
+[num]
+// the forms of the dictionary; 40 after Chan (aŋːawl). A thousand is tausin with the numeral after it (tausin luo 2000).
+0: sero
+1: sie
+2: luo
+3: tolu
+4: ahkosr
+5: limekohsr
+6: onkohsr
+7: itkohsr
+8: oalkohsr
+9: yuh
+10: singuhul[ >>]
+20: longoul[ >>]
+30: tolngoul[ >>]
+40: angngaul[ >>]
+50: luhmngaul[ >>]
+60: ongoul[ >>]
+70: itnguhul[ >>]
+80: alnguhul[ >>]
+90: yuhnguhul[ >>]
+100: siofok[ >>]
+200: lofoko[ >>]
+300: tolfoko[ >>]
+400: ahngfoko[ >>]
+500: luhmfoko[ >>]
+600: onfoko[ >>]
+700: itfoko[ >>]
+800: alfoko[ >>]
+900: yuhfoko[ >>]
+1000: tausin se[ >>]
+2000: tausin <<[ >>]
+
+[symbols]
+& = ac
+
+[letters]
+a = ej
+b = bi
+c = si
+d = di
+e = i
+f = ef
+g = d͡ʒi
+h = ejt͡ʃ
+i = aj
+j = d͡ʒej
+k = kej
+l = el
+m = em
+n = en
+o = ow
+p = pi
+q = kju
+r = ar
+s = es
+t = ti
+u = ju
+v = vi
+w = dabolju
+x = eks
+y = waj
+z = zi

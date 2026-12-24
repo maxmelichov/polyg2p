@@ -1,0 +1,35 @@
+# type	input	expected text	source
+1	−12 °C	ማይነስ አሥራ ሁለት ዲግሪ ሴንቲግሬድ	CLDR annotations am: - ማይነስ; amwiki "25 ዲግሪ ሴንቲግሬድ"
+1	≥ 18	አሥራ ስምንት ወይም ከዚያ በላይ	amwiki: "16 እና ከዚያ በላይ", "ዜሮ ወይም ከዚያ በላይ"; CLDR annotations am (name)
+1	< 10	ከአሥር በታች	amwiki "ወይም ከዚያ በታች"; CLDR annotations am (name)
+1	#7	ቁጥር ሰባት	amwiki "አዋጅ ቁጥር 47/1975"
+1	5 °F	አምስት ዲግሪ ፋራናይት	amwiki "90 ዲግሪ ፋራናይት"
+1	> 10	ከአሥር በላይ	amwiki "ከ25 ዲግሪ ሴንቲግሬድ በላይ"; CLDR annotations am (name)
+2	23/09	ሴፕቴምበር ሃያ ሦስት ቀን	amwiki, running text (month, day, ቀን)
+2	2026-12-01	ዲሴምበር አንድ ቀን ሁለት ሺህ ሃያ ስድስት	amwiki, running text (month, day, ቀን)
+2	15/09/2026	ሴፕቴምበር አሥራ አምስት ቀን ሁለት ሺህ ሃያ ስድስት	amwiki, running text (month, day, ቀን)
+2	01/07-30/09	ከጁላይ አንድ ቀን እስከ ሴፕቴምበር ሠላሳ ቀን	amwiki, running text (month, day, ቀን)
+3	19:30	ከምሽቱ አንድ ሰዓት ተኩል	amwiki "ከጠዋቱ 3፡00", "ከቀኑ 9፡00", ተኩል; en.wikipedia, Date and time notation in Ethiopia
+3	8:00	ከጠዋቱ ሁለት ሰዓት	amwiki "ከጠዋቱ 3፡00", "ከቀኑ 9፡00", ተኩል; en.wikipedia, Date and time notation in Ethiopia
+3	15:00-18:00	ከቀኑ ዘጠኝ ሰዓት እስከ አሥራ ሁለት ሰዓት	amwiki "ከጠዋቱ 3፡00", "ከቀኑ 9፡00", ተኩል; en.wikipedia, Date and time notation in Ethiopia
+4	v2.4.1	v ሁለት ነጥብ አራት ነጥብ አንድ	CLDR annotations am
+4	3.5	ሦስት ነጥብ አምስት	CLDR annotations am
+4	3.10.2	ሦስት ነጥብ አሥር ነጥብ ሁለት	CLDR annotations am
+5	12-18	ከአሥራ ሁለት እስከ አሥራ ስምንት	amwiki "ከ4 እስከ 10", "ከ1955 እስከ 1972"
+5	3 m × 4 m	ሦስት ሜትር በአራት ሜትር	amwiki "18 በ12 በ12 ሜትር"; CLDR units (metre)
+5	በ3-2 አሸነፈ	በሦስት ለሁለት አሸነፈ	amwiki "5 ለ 0", "2 ለ 0"
+6	B12	B አሥራ ሁለት	number words of the program; letters stay
+6	AB-0471-Z	AB ዜሮ አራት ሰባት አንድ Z	a group that begins with zero digit by digit; hyphen silent
+7	07700 900123	ዜሮ ሰባት ሰባት ዜሮ ዜሮ ዘጠኝ ዜሮ ዜሮ አንድ ሁለት ሦስት	digit by digit; digit words of the program
+7	020 7946 0018	ዜሮ ሁለት ዜሮ ሰባት ዘጠኝ አራት ስድስት ዜሮ ዜሮ አንድ ስምንት	digit by digit; digit words of the program
+8	deploy.sh	deploy ነጥብ SH	CLDR annotations am
+8	/var/log/app	እዝባር var እዝባር log እዝባር app	CLDR annotations am
+8	report_final.pdf	report ዝቅተኛ መስመር final ነጥብ pdf	CLDR annotations am
+9	€3.5bn	ሦስት ነጥብ አምስት ቢሊዮን ዩሮ	CLDR numbers am (long); CLDR currencies (euro)
+9	$1.5M	አንድ ነጥብ አምስት ሚሊዮን ዶላር	CLDR numbers am (long); currency word of the program
+9	¾	ሦስት አራተኛ	amwiki አንድ አራተኛ
+9	½	ግማሽ	amwiki
+10	ቁ. 5	ቁጥር አምስት	src/am_abbr.tsv
+10	ማክሰ 8:00	ማክሰኞ ከጠዋቱ ሁለት ሰዓት	amwiki "ከጠዋቱ 3፡00", "ከቀኑ 9፡00", ተኩል; en.wikipedia, Date and time notation in Ethiopia
+11	1 ሰዓት	አንድ ሰዓት	CLDR units am (one)
+11	5 ሰዓቶች	አምስት ሰዓቶች	CLDR units am (other)

@@ -1,0 +1,14 @@
+# type	input	expected text	source
+1	5 ± 2	besh plyus-minus ikki	CLDR annotation plus-minus
+1	≤ 30	oʻttiz va undan kam	uzwiki "va undan kam"
+1	> 10	oʻndan ortiq	uzwiki "100 dan ortiq"
+2	31/12	oʻttiz birinchi dekabr	CLDR dates uz: d-MMMM, y; CLDR dates uz
+3	12:15	soat oʻn ikki oʻn besh	ordinary usage
+4	25 000	yigirma besh ming	CLDR numbers uz; number words of the program
+5	3-2 hisobida gʻalaba	uch ikki hisobida gʻalaba	uzwiki "1:0 hisobida"
+6	E-30-B	E oʻttiz B	number words of the program; hyphen silent
+7	020 881 4406	nol yigirma sakkiz yuz sakson bir qirq toʻrt nol olti	program (groups of two digits); no other source read
+8	name@site.co.uk	name et site nuqta co nuqta uk	program
+9	1/4	chorak	program
+10	km	kilometr	CLDR eras, units uz
+11	1 daqiqa	bir daqiqa	CLDR units (long)

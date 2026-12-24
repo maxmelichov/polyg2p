@@ -1,0 +1,116 @@
+// Borgu Fulfulde (Benin, Togo, Nigeria), the alphabet of the national languages of Benin.
+// Sources: French Wikipedia "Alphabet des langues nationales (Bénin)" (the alphabet of 2008 names Fulfulde; value of each letter: ɓ ɗ, ƴ a glottalised y, c t͡ʃ,
+// j d͡ʒ, ny ɲ, ŋ, ʼ a glottal stop; doubled vowels long); Wikipedia "Fula alphabets" (mb nd ng nj nasal + stop, doubled consonants long, sh ʃ).
+// ng is ŋɡ: ŋ alone is written ŋ (gooŋa). Fula has no tone.
+// No numbers: no source gives the number words of this dialect; digits are read in French (our choice, no source for the language says so).
+name = Borgu Fulfulde
+alias = borgu-fulfulde borgu-fula peul-borgou
+script = Latn
+numbers = fr
+status = unmeasured
+
+[classes]
+V = a e i o u
+
+[pre]
+[’ʼ‘`ꞌ] > '
+'y > ƴ
+- > 0
+ñ > ny
+ɲ > ny
+// the marks of a long vowel stand on its first letter
+
+[map]
+a > a
+aa > aː
+e > e
+ee > eː
+i > i
+ii > iː
+o > o
+oo > oː
+u > u
+uu > uː
+' > ʔ
+b > b
+ɓ > ɓ
+c > t͡ʃ
+d > d
+ɗ > ɗ
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+n > ŋ / _[kg]
+n > ɲ / _[cj]
+ny > ɲ
+ŋ > ŋ
+p > p
+q > k
+r > r
+s > s
+sh > ʃ
+t > t
+v > v
+w > w
+x > ks
+y > j
+ƴ > ʔʲ
+z > z
+bb > bː
+ɓɓ > ɓː
+cc > t͡ʃː
+dd > dː
+ɗɗ > ɗː
+ff > fː
+gg > ɡː
+jj > d͡ʒː
+kk > kː
+ll > lː
+mm > mː
+nn > nː
+nny > ɲː
+ŋŋ > ŋː
+pp > pː
+rr > rː
+ss > sː
+tt > tː
+ww > wː
+yy > jː
+ƴƴ > ʔʲː
+zz > zː
+
+[stress]
+none
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

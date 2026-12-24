@@ -1,0 +1,121 @@
+// Kwara'ae (Malaita, Solomon Islands), Latin spelling. The glottal stop is ꞌ (or an apostrophe); q in the spelling of Macdonald.
+// Letters and sounds: D. Macdonald, "A grammar sketch of Kwaraqae" (2011), table of phonetic, phonemic and orthographic forms quoted in Chan's
+// "Numeral Systems of the World's Languages" (github.com/numeralbank/channumerals, "Kwaraae"): e ɛ, o ɔ, kw gw ngw, ng ŋ, y j, r ɾ. f is not in that
+// table: Wikipedia "Kwaraʼae language" says that it is one phoneme with h and that many words are spoken with f. The writing decides here.
+// Not in the spelling: in normal speech the last vowel moves before the consonant or falls (words written in full are read in full).
+// No description of word stress was found, so none is written. Numbers: the same page of Chan, in the short forms of speech (akwal, teiq);
+// 1000 from the older list on that page (J. Heinz). Hundreds and thousands join with ma "and" as the tens do. Zero is Pijin siro.
+name = Kwara'ae
+alias = kwaraae kwaraqae fiu
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = pis
+apostrophe = ʼ
+
+[classes]
+V = a e i o u
+
+[pre]
+ꞌ > ʼ
+
+[map]
+a > a
+e > ɛ
+i > i
+o > ɔ
+u > u
+ʼ > ʔ
+q > ʔ
+b > b
+d > d
+f > f
+g > ɡ
+gw > ɡʷ
+h > h
+k > k
+kw > kʷ
+l > l
+m > m
+n > n
+ng > ŋ
+ngw > ŋʷ
+r > ɾ
+s > s
+t > t
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+c > k
+j > d͡ʒ
+p > p
+v > v
+x > k s
+z > z
+
+[stress]
+none
+
+[num]
+%card
+0: siro
+1: teiʼ ru
+2: ro
+3: ul
+4: hei
+5: liam
+6: oan
+7: hiu
+8: kwoal
+9: siok
+10: akwal
+11: akleiʼ ru ma >%u>
+20: <%t< akleiʼ ru[ ma >%u>]
+100: tal ngaeʼ ru[ ma >>]
+200: <%t< tal ngaeʼ ru[ ma >>]
+1000: tol ʼain ru[ ma >>]
+2000: <%t< tol ʼain ru[ ma >>]
+1000000: =%pure=
+%t
+1: teiʼ
+2: =%card=
+%u
+1: teiʼ ru
+2: =%card= ru
+// digit by digit
+%pure
+0: =%card=
+10: <%pure< >%pure>
+
+[symbols]
+& = ma
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

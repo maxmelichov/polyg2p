@@ -1,6 +1,7 @@
 // Chhattisgarhi, the speech of Raipur and Bilaspur, Devanagari.
-// Sources: en.wikipedia.org Chhattisgarhi_language (read 2026-12-22): sounds. The loss of vowels follows Hindi; that
-// and the stress are not from a source. Number words: D. Varghese and J. Leedurai in E. Chan, "Numeral Systems of
+// Sources: en.wikipedia.org Chhattisgarhi_language (read 2026-12-22): sounds. The loss of vowels is that of the
+// Chhattisgarhi list of the Linguistic Survey of India (CC BY 4.0, github.com/lexibank/lsi: bokᵃrā, gadᵃhā, mārᵃbē, a raised letter for a vowel hardly heard); the
+// stress is not from a source. Number words: D. Varghese and J. Leedurai in E. Chan, "Numeral Systems of
 // the World's Languages" (up to 30, the tens, 100, 1000; "similar to that of Hindi"); 0, 9, 14, 18 and 21 to 99 from
 // UniNum (Ritchie et al. 2019, Numeralbank copy). Decimal, minus and the symbols are the Hindi words of Unicode CLDR.
 // Not written: the dropped inherent vowels (as in Hindi). श ष are s, ण is n, ऐ औ are the diphthongs əɪ əʊ.
@@ -10,6 +11,7 @@ script = Deva
 status = unmeasured
 decimal = दशमलव
 thousands = ,
+numbers = hi
 minus = ऋण
 
 [classes]
@@ -56,10 +58,10 @@ U = k ɡ t͡ʃ d͡ʒ ʈ ɖ t d p b
 ऒ > o
 ॲ > ɛː
 ऽ > ː
-इ > ɪ̯ / {C}_ | [अआाोे]_
-उ > ʊ̯ / {C}_ | [अआाोे]_
 इ > ɪ / {C}_[ँं]
+इ > ɪ̯ / {C}_ | [अआाोे]_
 उ > ʊ / {C}_[ँं]
+उ > ʊ̯ / {C}_ | [अआाोे]_
 ा > aː
 ि > ɪ
 ी > iː
@@ -236,3 +238,13 @@ $ = डॉलर
 £ = पाउंड
 ¥ = येन
 ° = डिग्री
+
+[units]
+// words: no source found for this language, borrowed: the Hindi words (Unicode CLDR, hi)
+km = किलोमीटर
+m = मीटर
+cm = सेंटीमीटर
+mm = मिलीमीटर
+kg = किलोग्राम
+g = ग्राम
+l = लीटर

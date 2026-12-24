@@ -1,0 +1,346 @@
+// San Luis Temalacayuca Popoloca (Ngíwà; Puebla, Mexico) in the spelling of the grammar of its sounds, which printed texts share but for the signs of nasality and tone: tt = [tʲ] (palatal t),
+// ch = [t͡ʃ], chr = [ʈ͡ʂ], x = [ʃ], xr = [ʂ] (also a trill), j = [h], ' = [ʔ], y = [j], kw; o and u are one sound of the language, from [u] to [o], read as written.
+// After n: nd ndd ng ngw voiced; ts ch chr are voiced too though the letters stay; not before j: a stop + j is aspirated here (tj = [tʰ], nkj = [ŋkʰ]).
+// Nasal vowels: a hook (ą), or in printed texts an n that closes the syllable, since only ' y w can close one. ku before a vowel, the way of printed texts, is read as kw.
+// Three tones: á high, à or a line below low, no mark = middle, with no sign here but beside another tone in a long vowel. V' ends a syllable with no tone of its own.
+// Hidden by printed texts: most tones, and tt, which they write t. Stress falls on the syllable with the last mora but one; not marked.
+// Source: S. Nakamoto, "El hombre que resucitó a su esposa" (Tlalocan 21, 2017; in Spanish: "Esbozo fonológico", sounds with their letters; the text in this spelling).
+// Numbers: as the New Testament in this language writes them in words (as Matthew 14:17, 15:36, Luke 2:37, John 5:5, Acts 27:37, Revelation 11:3, 13:18;
+// https://ebible.org/details.php?id=pps), put together by the same pattern. 50 is yuukante in Luke 9:14 and John 8:57, elsewhere Spanish (cincuenta), as 99 is (noventa y nueve), which
+// is formed here like 84. 36 and 38 are also níi ite ko ... there, three tens and the unit. 13, 17 and 19 are formed like 14 and 18. Hundreds and thousands are Spanish. Zero is Spanish.
+name = San Luis Temalacayuca Popoloca
+alias = ngiwa-temalacayuca popoloca-temalacayuca pps-mx
+script = Latn
+thousands = ,
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ always
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[classes]
+V = a e i o u
+T = 1 4
+v = a e i o
+
+[pre]
+[ꞌʔ'] > ʼ
+á > a4
+à > a1
+ą > aN
+é > e4
+è > e1
+ę > eN
+í > i4
+ì > i1
+į > iN
+ó > o4
+ò > o1
+ǫ > oN
+ú > u4
+ù > u1
+ų > uN
+́ > 4
+̀ > 1
+̨ > N
+[̱̲̠] > 1
+4N > N4
+1N > N1
+n > N / {V}_# | {V}{T}_# | {V}_ʼ | {V}{T}_ʼ | {V}_-
+n > N / {V}_[bfhjlmnñprsvwxyz] | {V}{T}_[bfhjlmnñprsvwxyz]
+N1 > 1N
+N4 > 4N
+
+[map]
+a > a
+aa > aː
+aa1 > aː˧˩
+aa4 > aː˧˥
+a1 > a˩
+a1a > aː˩˧
+a1a1 > aː˩
+a1a4 > aː˩˥
+a4 > a˥
+a4a > aː˥˧
+a4a1 > aː˥˩
+a4a4 > aː˥
+aN > ã
+aaN > ãː
+aNaN > ãː
+aa1N > ãː˧˩
+aNa1N > ãː˧˩
+aa4N > ãː˧˥
+aNa4N > ãː˧˥
+a1N > ã˩
+a1aN > ãː˩˧
+a1NaN > ãː˩˧
+a1a1N > ãː˩
+a1Na1N > ãː˩
+a1a4N > ãː˩˥
+a1Na4N > ãː˩˥
+a4N > ã˥
+a4aN > ãː˥˧
+a4NaN > ãː˥˧
+a4a1N > ãː˥˩
+a4Na1N > ãː˥˩
+a4a4N > ãː˥
+a4Na4N > ãː˥
+e > e
+ee > eː
+ee1 > eː˧˩
+ee4 > eː˧˥
+e1 > e˩
+e1e > eː˩˧
+e1e1 > eː˩
+e1e4 > eː˩˥
+e4 > e˥
+e4e > eː˥˧
+e4e1 > eː˥˩
+e4e4 > eː˥
+eN > ẽ
+eeN > ẽː
+eNeN > ẽː
+ee1N > ẽː˧˩
+eNe1N > ẽː˧˩
+ee4N > ẽː˧˥
+eNe4N > ẽː˧˥
+e1N > ẽ˩
+e1eN > ẽː˩˧
+e1NeN > ẽː˩˧
+e1e1N > ẽː˩
+e1Ne1N > ẽː˩
+e1e4N > ẽː˩˥
+e1Ne4N > ẽː˩˥
+e4N > ẽ˥
+e4eN > ẽː˥˧
+e4NeN > ẽː˥˧
+e4e1N > ẽː˥˩
+e4Ne1N > ẽː˥˩
+e4e4N > ẽː˥
+e4Ne4N > ẽː˥
+i > i
+ii > iː
+ii1 > iː˧˩
+ii4 > iː˧˥
+i1 > i˩
+i1i > iː˩˧
+i1i1 > iː˩
+i1i4 > iː˩˥
+i4 > i˥
+i4i > iː˥˧
+i4i1 > iː˥˩
+i4i4 > iː˥
+iN > ĩ
+iiN > ĩː
+iNiN > ĩː
+ii1N > ĩː˧˩
+iNi1N > ĩː˧˩
+ii4N > ĩː˧˥
+iNi4N > ĩː˧˥
+i1N > ĩ˩
+i1iN > ĩː˩˧
+i1NiN > ĩː˩˧
+i1i1N > ĩː˩
+i1Ni1N > ĩː˩
+i1i4N > ĩː˩˥
+i1Ni4N > ĩː˩˥
+i4N > ĩ˥
+i4iN > ĩː˥˧
+i4NiN > ĩː˥˧
+i4i1N > ĩː˥˩
+i4Ni1N > ĩː˥˩
+i4i4N > ĩː˥
+i4Ni4N > ĩː˥
+o > o
+oo > oː
+oo1 > oː˧˩
+oo4 > oː˧˥
+o1 > o˩
+o1o > oː˩˧
+o1o1 > oː˩
+o1o4 > oː˩˥
+o4 > o˥
+o4o > oː˥˧
+o4o1 > oː˥˩
+o4o4 > oː˥
+oN > õ
+ooN > õː
+oNoN > õː
+oo1N > õː˧˩
+oNo1N > õː˧˩
+oo4N > õː˧˥
+oNo4N > õː˧˥
+o1N > õ˩
+o1oN > õː˩˧
+o1NoN > õː˩˧
+o1o1N > õː˩
+o1No1N > õː˩
+o1o4N > õː˩˥
+o1No4N > õː˩˥
+o4N > õ˥
+o4oN > õː˥˧
+o4NoN > õː˥˧
+o4o1N > õː˥˩
+o4No1N > õː˥˩
+o4o4N > õː˥
+o4No4N > õː˥
+u > u
+uu > uː
+uu1 > uː˧˩
+uu4 > uː˧˥
+u1 > u˩
+u1u > uː˩˧
+u1u1 > uː˩
+u1u4 > uː˩˥
+u4 > u˥
+u4u > uː˥˧
+u4u1 > uː˥˩
+u4u4 > uː˥
+uN > ũ
+uuN > ũː
+uNuN > ũː
+uu1N > ũː˧˩
+uNu1N > ũː˧˩
+uu4N > ũː˧˥
+uNu4N > ũː˧˥
+u1N > ũ˩
+u1uN > ũː˩˧
+u1NuN > ũː˩˧
+u1u1N > ũː˩
+u1Nu1N > ũː˩
+u1u4N > ũː˩˥
+u1Nu4N > ũː˩˥
+u4N > ũ˥
+u4uN > ũː˥˧
+u4NuN > ũː˥˧
+u4u1N > ũː˥˩
+u4Nu1N > ũː˥˩
+u4u4N > ũː˥
+u4Nu4N > ũː˥
+b > b
+c > k
+c > s / _[ei]
+ch > t͡ʃ
+chj > t͡ʃʰ
+chr > ʈ͡ʂ
+chrj > ʈ͡ʂʰ
+d > d
+f > f
+g > ɡ
+gu > ɡ / _[ei]
+h > 0
+j > h
+k > k
+kj > kʰ
+kw > kʷ
+ku > kʷ / _[aei]
+kwj > kʷʰ
+kju > kʷʰ / _[aei]
+l > l
+ll > j
+m > m
+n > n
+N > n
+nd > nd
+ndd > ndʲ
+ng > ŋɡ
+ngw > ŋɡʷ
+ngu > ŋɡʷ / _[aei]
+nk > ŋk
+nkj > ŋkʰ
+nkw > ŋkʷ
+nkwj > ŋkʷʰ
+ntj > ntʰ
+nttj > ntʲʰ
+nts > nd͡z
+ntsj > nt͡sʰ
+nch > nd͡ʒ
+nchj > nt͡ʃʰ
+nchr > nɖ͡ʐ
+nchrj > nʈ͡ʂʰ
+ñ > ɲ
+p > p
+q > k
+qu > k / _[ei]
+r > ɾ
+rr > r
+s > s
+t > t
+tj > tʰ
+tt > tʲ
+ttj > tʲʰ
+ts > t͡s
+tsj > t͡sʰ
+v > b
+w > w
+x > ʃ
+xr > ʂ
+y > j
+z > s
+ʼ > ʔ
+1 > ˩
+4 > ˥
+- > 0
+
+[stress]
+none
+
+[words]
+// Spanish "and" and "hundred"
+y i
+ciento sjento
+
+[num]
+%card
+1: naa
+2: yuu
+3: níi
+4: noó
+5: naꞌó
+6: ikjaon
+7: ya̱a̱to̱
+8: ijní
+9: na̱a̱
+10: ite
+11: tenaá
+12: teyuu
+13: teníi
+14: tenoó
+15: tenaꞌó
+16: tekjaon
+17: teya̱to̱
+18: tejní
+19: tena̱a̱
+20: ikán
+21/20: ikán ko >>
+24: ikán noó
+25/20: ikán ko >>
+30: ikánte
+31/20: ikán ko >>
+40/20: yuukan[ ko >%r>]
+50: yuukante
+51/20: yuukan ko >%r>
+60/20: níikán[ ko >%r>]
+80/20: noókán[ ko >%r>]
+100: naa ciento[ >%h>]
+200: << ciento[ >%h>]
+1000: naa mil[ ko >>]
+2000: << mil[ ko >>]
+1000000: =%none=
+%r
+1: =%card=
+10: te
+11: =%card=
+// after ciento no ko before a twenty with its own rest (276, 144,000)
+%h
+1: ko =%card=
+41: =%card=
+50: ko =%card=
+51: =%card=
+60: ko =%card=
+61: =%card=
+80: ko =%card=
+81: =%card=

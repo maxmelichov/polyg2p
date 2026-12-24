@@ -1,0 +1,158 @@
+// Siwu (Akpafu and Lolobi; Ghana), the established spelling.
+// Source: M. Dingemanse, "The Meaning and Use of Ideophones in Siwu" (2011, pure.mpg.de item 1005623), section 5.2: table 5.1 (consonants and their
+// letters), vowels, tones, assimilation; numbers: A. Ring in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), in letters.
+// ts dz are palatal stops with a certain friction, also written [t͡ʃ d͡ʒ]: read t͡ʃ d͡ʒ. ɖ is an apical d, not a retroflex; d stands after n and in loans.
+// ɣ is the approximant ʕ. n is ŋ͡m before kp gb, ŋ before k g. ƒ (ɸ) and z are letters of Ewe loans; v and h stand in loans and ideophones.
+// A nasal at the beginning of the word before a consonant is a syllable (ǹgu, with a tone of its own).
+// Not in the spelling: tone. Low `, high unmarked, extra high ´ in the source: written marks are read ˩ and ˥, nothing is written for the unmarked
+// tone, which could be high or a text without marks. w is sometimes written for ɣ before u (Ɔwu, Siwu): read w.
+// 90 and 80 have words of their own. No word for 0 and the million in the sources.
+// 0 and the numbers from a million on are read in English; this is our choice, no source for the language says so.
+name = Siwu
+alias = akpafu lolobi siwusi
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-gb
+
+[classes]
+V = a e ɛ i o ɔ u ã ẽ ɛ̃ ĩ õ ɔ̃ ũ
+C = b d ɖ f g ɣ h k l m n p r s t v w y z
+T = 1 2 3 4 5
+
+[pre]
+[ͻᴐ] > ɔ
+[’ʼ‘`'] > 0
+á > a1
+à > a3
+ā > a2
+ǎ > a4
+â > a5
+é > e1
+è > e3
+ē > e2
+ě > e4
+ê > e5
+í > i1
+ì > i3
+ī > i2
+ǐ > i4
+î > i5
+ó > o1
+ò > o3
+ō > o2
+ǒ > o4
+ô > o5
+ú > u1
+ù > u3
+ū > u2
+ǔ > u4
+û > u5
+ń > n1
+ḿ > m1
+ǹ > n3
+́ > 1
+̀ > 3
+̄ > 2
+̌ > 4
+̂ > 5
+
+[map]
+1 > ˥
+2 > ˧
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+- > 0
+a > a
+aa > aː
+ã > ã
+ãã > ãː
+e > e
+ee > eː
+ẽ > ẽ
+ɛ > ɛ
+ɛɛ > ɛː
+ɛ̃ > ɛ̃
+ɛ̃ɛ̃ > ɛ̃ː
+i > i
+ii > iː
+ĩ > ĩ
+ĩĩ > ĩː
+o > o
+oo > oː
+õ > õ
+ɔ > ɔ
+ɔɔ > ɔː
+ɔ̃ > ɔ̃
+ɔ̃ɔ̃ > ɔ̃ː
+u > u
+uu > uː
+ũ > ũ
+ũũ > ũː
+ny > ɲ
+n > ŋ͡m / _(kp|gb)
+n > ŋ̩ / #_[kg]
+n > ŋ / _[kg]
+n > n̩ / #_{C} | #_#
+m > m̩ / #_{C} | #_#
+b > b
+d > d
+f > f
+g > ɡ
+gb > ɡ͡b
+h > h
+k > k
+kp > k͡p
+l > l
+m > m
+n > n
+ny > ɲ
+ŋ > ŋ
+p > p
+r > r
+s > s
+t > t
+w > w
+y > j
+ɖ > d
+ts > t͡ʃ
+dz > d͡ʒ
+ɣ > ʕ
+v > v
+ƒ > ɸ
+z > z
+
+[stress]
+none
+
+[num]
+%card
+1: ɔwɛ̃
+2: inyɔ
+3: itɛ
+4: ina
+5: iru
+6: ikuɔ
+7: ikɔdzɛ
+8: farafana
+9: kaiwɛ̃
+10: iweo
+11: iweo >>
+20: si<%b<[ >>]
+80: fasinafasina[ >>]
+90: kasiwɛ̃[ >>]
+100: kulafa[ >>]
+200: alafa <%a<[ >>]
+1000: kakpi[ >>]
+2000: akpi <%a<[ >>]
+%a
+2: a=%b=
+8: =%card=
+%b
+2: nyɔ
+3: tɛ
+4: na
+5: ru
+6: kuɔ
+7: kɔdzɛ

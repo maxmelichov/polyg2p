@@ -171,7 +171,7 @@ fn units(w: &[u8]) -> Vec<(String, bool)> {
                 push("ŋɡ", false);
                 i += 1;
             }
-            b'n' if a == b'k' => push("ŋ", false),
+            b'n' if matches!(a, b'k' | b'K') => push("ŋ", false),
             b'n' if (a == b't' || a == b'd') && b == b'y' || a == b'j' => push("ɲ", false),
             b'n' if a == b't' && b == b's' && d == b'h' => push("ɲ", false),
             b'n' if a == b'z' => push("nd", false),
@@ -190,7 +190,7 @@ fn units(w: &[u8]) -> Vec<(String, bool)> {
                 let after_m = i > 0 && w[i - 1] == b'm' && !(i == 2 && w[0] == b'u');
                 push(if after_m { "b" } else { "ɓ" }, false);
             }
-            b'k' => push("k", false),
+            b'k' | b'K' => push("k", false),
             b'j' => push("dʒ", false),
             b'g' => push("ɡ", false),
             b'y' => push("j", false),
@@ -221,7 +221,7 @@ pub fn word(w: &str) -> String {
     if lw.is_empty() {
         return String::new();
     }
-    let us = units(&lw);
+    let us = units(&crate::zu::foreign_letters(&lw));
     let nuclei: Vec<usize> = us.iter().enumerate().filter(|(_, u)| u.1).map(|(i, _)| i).collect();
     let mut out = String::new();
     let pen = if nuclei.len() >= 2 { Some(nuclei[nuclei.len() - 2]) } else { None };
@@ -237,7 +237,7 @@ pub fn word(w: &str) -> String {
 pub fn join(_outs: &mut [Out]) {}
 
 /// Cardinals 0 to 999,999,999. Counting forms `kunye kubini kuthathu kune kuhlanu isithandathu isixhenxe isibhozo
-/// isithoba ishumi`; `ishumi elinanye` ... for 11 to 19 (relative concord + `na` + the unit noun); `amashumi` + class 6
+/// ithoba ishumi`; `ishumi elinanye` ... for 11 to 19 (relative concord + `na` + the unit noun); `amashumi` + class 6
 /// concord for the tens, `ikhulu`/`amakhulu`, `iwaka`/`amawaka`, `isigidi`/`izigidi`. The conjunction `na` coalesces
 /// with a vowel-initial word (`nesibini`, `namashumi`). Least certain: the stems of 5 to 9 as modifiers (`-thandathu`,
 /// `-xhenxe`, `-bhozo`, `-thoba`), and the linking `a-`/`eli-`/`esi-` + `na` before a unit after a ten or hundred.
@@ -253,13 +253,67 @@ pub fn cardinal(n: u128) -> Vec<String> {
     out
 }
 
-const ABSTRACT: [&str; 10] = ["", "kunye", "kubini", "kuthathu", "kune", "kuhlanu", "isithandathu", "isixhenxe", "isibhozo", "isithoba"];
+/// A noun prefix or concord written before digits and said as one word with the number: `amaqela ama-6` amathandathu, `imizuzu
+/// engama-60` engamashumi amathandathu, `iiyure ezili-9` ezilithoba, `yesi-2` yesibini. The prefix is written so that it agrees with
+/// the number word: ama-6, asi-7, asi-8, ali-9, ali-10 (Department of Basic Education, Izibalo ngesiXhosa, grades 2 and 3).
+/// `None` where the prefix does not show the form (`ka-1994`): prefix and number are then read as two words.
+pub fn prefixed(head: &str, n: u128) -> Option<String> {
+    if n == 0 || n >= 1_000_000_000 {
+        return None;
+    }
+    let p = head.to_ascii_lowercase();
+    let mut w = cardinal(n);
+    w[0] = if n < 10 { unit(&p, n as usize)? } else { ten_up(&p, &w[0])? };
+    Some(w.join(" "))
+}
+
+fn ten_up(p: &str, noun: &str) -> Option<String> {
+    let stem = &noun[1..];
+    if ["ma", "zi", "si"].iter().any(|x| p.ends_with(x) && stem.starts_with(x)) {
+        return Some(format!("{}{stem}", &p[..p.len() - 2]));
+    }
+    if p == "i" {
+        return Some(noun.to_string());
+    }
+    if noun.starts_with('a') {
+        return if let Some(h) = p.strip_suffix("ngu") { Some(format!("{h}ng{noun}")) } else { p.ends_with("ku").then(|| format!("{p}{stem}")) };
+    }
+    if let Some(h) = p.strip_suffix("ngama") {
+        return Some(format!("{h}li{stem}"));
+    }
+    if let Some(h) = p.strip_suffix("ama") {
+        return Some(format!("{h}ali{stem}"));
+    }
+    (p.ends_with("li") || p.ends_with('e') || p.ends_with("wi") || p.ends_with("yi")).then(|| format!("{p}{stem}"))
+}
+
+fn unit(p: &str, n: usize) -> Option<String> {
+    let stem = ["", "nye", "bini", "thathu", "ne", "hlanu", "thandathu", "xhenxe", "bhozo", "thoba"][n];
+    let end = |x: &str| p.ends_with(x);
+    if matches!(p, "yoku" | "woku" | "loku" | "soku" | "zoku" | "boku" | "lwoku") && n == 1 {
+        return Some(format!("{p}qala"));
+    }
+    if n == 1 {
+        return None;
+    }
+    if end("zi") && n < 7 {
+        return Some(format!("{p}{}", ["mbini", "ntathu", "ne", "ntlanu", "ntandathu"][n - 2]));
+    }
+    let fits = match n {
+        2..=6 => end("ma") || end("mi") || end("ba") || end("si"),
+        7 | 8 => end("si"),
+        _ => end("li") || end("si"),
+    };
+    fits.then(|| format!("{p}{stem}"))
+}
+
+const ABSTRACT: [&str; 10] = ["", "kunye", "kubini", "kuthathu", "kune", "kuhlanu", "isithandathu", "isixhenxe", "isibhozo", "ithoba"];
 /// the unit noun after `na`
-const AFTER_NA: [&str; 10] = ["", "nanye", "nesibini", "nesithathu", "nesine", "nesihlanu", "nesithandathu", "nesixhenxe", "nesibhozo", "nesithoba"];
+const AFTER_NA: [&str; 10] = ["", "nanye", "nesibini", "nesithathu", "nesine", "nesihlanu", "nesithandathu", "nesixhenxe", "nesibhozo", "nethoba"];
 /// class 6 concord
-const C6: [&str; 10] = ["", "linye", "amabini", "amathathu", "amane", "amahlanu", "amathandathu", "asixhenxe", "asibhozo", "asithoba"];
+const C6: [&str; 10] = ["", "linye", "amabini", "amathathu", "amane", "amahlanu", "amathandathu", "asixhenxe", "asibhozo", "alithoba"];
 /// class 8 / 10 concord
-const C10: [&str; 10] = ["", "linye", "zibini", "zintathu", "zine", "zihlanu", "zisithandathu", "zisixhenxe", "zisibhozo", "zisithoba"];
+const C10: [&str; 10] = ["", "linye", "zibini", "zintathu", "zine", "zihlanu", "zithandathu", "zisixhenxe", "zisibhozo", "zilithoba"];
 
 fn na_join(w: &str) -> String {
     let mut c = w.chars();
@@ -437,12 +491,26 @@ mod tests {
             ("nje", "ɲdʒe"),
             ("isixeko", "isiǁˈeko"),
             ("utshaba", "utʃʰˈaɓa"),
+            ("utywala", "ucwˈala"),
+            ("ummandla", "ummˈandɮa"),
+            // names
+            ("antarctic", "antˈarktik"),
+            ("auckland", "aˈukland"),
+            ("cherry", "ǀʰˈeri"),
             ("intshukumo", "iɲtʃukˈumo"),
             ("iibhodi", "iːbˈodi"),
             ("inyhweba", "iɲ\u{325}wˈeɓa"),
         ] {
             assert_eq!(word(w), p, "{w}");
         }
+    }
+
+    #[test]
+    fn prefix_and_number_are_one_word() {
+        for (p, n, w) in [("ama", 6, "amathandathu"), ("asi", 7, "asixhenxe"), ("ali", 9, "alithoba"), ("engama", 60, "engamashumi amathandathu"), ("ezili", 10, "ezilishumi"), ("yesi", 2, "yesibini")] {
+            assert_eq!(prefixed(p, n).as_deref(), Some(w), "{p}-{n}");
+        }
+        assert_eq!(prefixed("ka", 1994), None);
     }
 
     #[test]

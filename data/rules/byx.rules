@@ -1,0 +1,141 @@
+// Qaqet or Baining (Gazelle Peninsula, East New Britain, Papua New Guinea), the spelling of the New Testament.
+// Sources: Wikipedia "Qaqet language" (sounds with their letters, allophones, numerals, after B. Hellwig 2019 and M. Tabain and B. Hellwig 2022); J. and D. Parker, "A tentative phonology of Baining" (1974, pages in the Rosetta Project:
+// letters); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Qaqet" (D. Parker: number words from 21 to 29).
+// b d g begin with a nasal, p t k are voiced after a nasal. v is β, q ɣ and beside i ʝ, rl ɽ, e ə, ng ŋ, ny ɲ. i u are ɪ ʊ, before a vowel j w; ai au are the long vowels eː oː; a is ɑ before q and æ before ny.
+// The stress is not described there: none is marked. Numbers up to fifty and the full tens and hundred, others in Tok Pisin; the word for 0 is the Tok Pisin one.
+name = Qaqet
+alias = qaqet qaqet-baining baining kakat
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+apostrophe = ʼ
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > a
+a > ɑ / _q
+a > æ / _ny
+aa > aː
+ai > eː
+ai > aj / _[aeou]
+au > oː
+au > aw / _[aeio]
+e > ə
+i > ɪ
+i > j / _[aeou]
+ii > iː
+o > o
+u > ʊ
+u > w / _[aeio]
+uu > uː
+b > mb
+b > b / [mn]_
+d > nd
+d > d / [mn]_
+g > ŋɡ
+g > ɡ / [mn]_
+gg > ŋɡ
+k > k
+k > ɡ / (n|ng|ny|m)_
+kk > k
+l > l
+m > m
+mb > mb
+n > n
+nd > nd
+ny > ɲ
+ng > ŋ
+ngg > ŋɡ
+p > p
+p > b / (n|ng|ny|m)_
+q > ʝ / i_
+q > ʝ / _i
+q > ɣ
+r > r
+rl > ɽ
+s > s
+t > t
+t > d / (n|ng|ny|m)_
+v > β
+ʼ > 0
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+h > h
+j > d͡ʒ
+w > w
+x > ks
+y > j
+z > z
+
+[stress]
+none
+
+[num]
+%card
+0: siro
+1: qunaska
+2: qunasiam
+3: depguas
+4: rlatpes
+5: ngariqit
+6/5: ngariqit >%plus>
+10: malepka[ >%plus>]
+20: maleviam[ >%plus>]
+30: malev amadepguas[ >%plus>]
+40: malev amarlatpes[ >%plus>]
+50: malev amangariqit
+51: =%none=
+60: malev amangariqit ngenaqa
+61: =%none=
+70: malev amangariqit ngenaiam
+71: =%none=
+80: malev amangariqit ngenadepguas
+81: =%none=
+90: malev amangariqit ngenarlatpes
+91: =%none=
+100: malepka namamalep
+101: =%none=
+1000: ngerlnanngi
+1001: =%none=
+%plus
+1: ngenaqa
+2: ngenaiam
+3: ngenadepguas
+4: ngenarlatpes
+5: ngenangariqit
+6/5: ngenangariqit >%plus>
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

@@ -1,0 +1,116 @@
+// Central Tunebo (Uwa; Cubará, Colombia; Venezuela) in the spelling of the texts (Headland): h = [ʔ], j = [h], ch = [ç], c qu = [k], cu before a vowel = [kʷ],
+// w̃ = a nasal w that makes the vowels beside it nasal, doubled vowels long. The later spelling with k, kw, š or sh is read too.
+// Allophones of the source: r is [ɖ] at the start of a word and after n; t and s are retroflex before r; k is voiced at the end of a syllable before a voiced consonant.
+// Stress: a written accent, else the last syllable but one. A circumflex, or a doubled vowel, is the falling tone of words of two syllables; tone is not marked here.
+// Sources: es.wikipedia "Idioma uwa" (table of letters, allophones, syllables, stress and tone after P. and E. Headland), Wikipedia "Uwa language".
+// ch is [ʃ] on the English page. Numbers to 100: Numeralbank copy of Chan's "Numeral Systems of the World's Languages", "Tunebo-Central" (P. and E. Headland), in this
+// spelling (https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Tunebo-Central.htm); from 100 on speakers use Spanish. Zero is Spanish.
+name = Central Tunebo
+alias = tunebo u'wa
+script = Latn
+thousands = .
+numbers = es-419
+status = unmeasured
+
+[classes]
+v = a e i o u á é í ó ú â ê î ô û
+V = a e i o u aː eː iː oː uː
+N = ã ẽ ĩ õ ũ ãː ẽː ĩː õː ũː
+
+[pre]
+[ʼꞌʔ] > h
+ẃ̃ > w̃
+š > ch
+sh > ch
+
+[map]
+a > a
+á > ˈa
+â > ˈaː
+aa > aː
+áa > ˈaː
+aá > ˈaː
+e > e
+é > ˈe
+ê > ˈeː
+ee > eː
+i > i
+í > ˈi
+î > ˈiː
+ii > iː
+o > o
+ó > ˈo
+ô > ˈoː
+oo > oː
+u > u
+ú > ˈu
+û > ˈuː
+uu > uː
+b > b
+c > k
+c > s / _[eiéí]
+ch > ç
+cu > kʷ / _[aeiáéíâêî]
+d > d
+f > f
+g > ɡ
+gu > ɡ / _[eiéí]
+h > ʔ
+j > h
+k > k
+kw > kʷ
+l > l
+m > m
+n > n
+ñ > ɲ
+p > p
+qu > k / _[eiéíêî]
+q > k
+r > ɾ
+rr > r
+s > s
+t > t
+v > b
+w > w
+w̃ > w̃
+x > ks
+y > j
+z > s
+- > 0
+
+[post]
+{V} > {N} / _w̃ | w̃_
+t > ʈ / _ɾ
+s > ʂ / _ɾ
+k > ɡ / _(b|m|n|ɾ|w|w̃|j)
+ɾ > ɖ / #_ | n_
+
+[stress]
+penult
+
+[words]
+// Spanish "and"
+y i
+cucuí kukuˈi
+
+[num]
+%card
+1: ubisti
+2: bucáy
+3: bay
+4: bacáy
+5: esí
+6: teray
+7: cucuí
+8: abi
+9: estari
+10: ucasi[ cuitar >>]
+20: ucasi bucáy[ cuitar >>]
+30: ucasi bay[ cuitar >>]
+40: ucasi bacáy[ cuitar >>]
+50: ucasi esí[ cuitar >>]
+60: ucasi teray[ cuitar >>]
+70: ucasi cucuí[ cuitar >>]
+80: ucasi abi[ cuitar >>]
+90: ucasi estari[ cuitar >>]
+100: =%none=

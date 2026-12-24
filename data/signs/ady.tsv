@@ -1,0 +1,13 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+plus	плюс		data/rules/ady.rules
+minus	минус		data/rules/ady.rules
+hash	номер		data/rules/ady.rules
+percent	процент		data/rules/ady.rules
+deg	градус		data/rules/ady.rules
+amp	ыкӏи		data/rules/ady.rules
+decimal	запятэ		data/rules/ady.rules
+date_form	[{year}-рэ илъэсым ]{month} и {d}	гъэтхапэм и 23-м: the month in -м, then и and the day	ady.wikipedia.org, Адыгэ Республик
+months	щылэмазэм;мэзаем;гъэтхапэм;мэлылъфэгъум;жъоныгъуакӏэм;мэкъуогъум;бэдзэогъум;шышъхьэӏум;ӏоныгъум;чъэпыогъум;шэкӏогъум;тыгъэгъазэм		CLDR 50 common/main/ady.xml
+usd	доллар		data/rules/ady.rules
+eur	евро		data/rules/ady.rules
+gbp	фунт		data/rules/ady.rules

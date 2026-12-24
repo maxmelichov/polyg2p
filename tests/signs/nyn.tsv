@@ -1,0 +1,8 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/nyn.tsv; number words: data/rules/nyn.rules)
+1	3 & 5	ishatu na itaano	rows amp
+2	15/03/2026	ikumi n'itaano Okwakashatu enkumi ibiri na makumi abiri na mukaaga	rows date_order date_form months
+2	Date: 25/12	Date: makumi abiri n'itaano Okwaikumi na ibiri	rows date_order date_form months
+2	18/01	ikumi na munaana Okwokubanza	rows date_order date_form months
+2	20/07/1998	makumi abiri Okwamushanju rukumi na rwenda na kyenda na munaana	rows date_order date_form months
+9	5 €	itaano Yuro	rows eur
+9	20 €	makumi abiri Yuro	rows eur

@@ -1,0 +1,16 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/mi.tsv; number words: data/rules/mi.rules)
+1	7 + 8 = 15	whitu tāpiri waru rite tekau mā rima	rows plus eq
+1	25%	rua tekau mā rima ōrau	rows percent
+1	50%	rima tekau ōrau	rows percent
+1	5 × 3	rima whakarea toru	rows times
+1	3 & 5	toru me rima	rows amp
+2	15/03/2026	tekau mā rima Māehe rua mano e rua tekau mā ono	rows date_order date_form months
+2	Date: 25/12	Date: rua tekau mā rima Tīhema	rows date_order date_form months
+2	18/01	tekau mā waru Hānuere	rows date_order date_form months
+2	20/07/1998	rua tekau Hūrae kotahi mano iwa rau e iwa tekau mā waru	rows date_order date_form months
+4	3.5	toru ira rima	rows decimal
+4	12.7	tekau mā rua ira whitu	rows decimal
+5	12-18	tekau mā rua ki te tekau mā waru	rows range
+5	3-5	toru ki te rima	rows range
+9	5 €	rima euro	rows eur
+9	20 €	rua tekau euro	rows eur

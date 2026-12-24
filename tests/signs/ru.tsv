@@ -1,0 +1,29 @@
+# type, input, expected words, source
+1	5 ± 2	пять плюс-минус два	CLDR annotations/ru.xml
+1	возраст ≥ 18	возраст больше или равно восемнадцати	CLDR annotations/ru.xml
+1	7 ≠ 5	семь не равно пяти	CLDR annotations/ru.xml
+1	5 ‰	пять промилле	CLDR main/ru.xml units
+2	23.09.2026	двадцать третьего сентября две тысячи двадцать шестого года	CLDR main/ru.xml dates
+2	встреча 09.10.	встреча девятого октября	CLDR main/ru.xml dates
+2	2026-12-01	первого декабря две тысячи двадцать шестого года	CLDR main/ru.xml dates
+3	в 8:00	в восемь часов	CLDR annotations/ru.xml
+3	в 19:30	в девятнадцать тридцать	CLDR main/ru.xml units
+3	результат 48 мин 12 с	результат сорок восемь минут двенадцать секунд	CLDR main/ru.xml units
+4	версия v2.4.1	версия вэ два точка четыре точка один	CLDR annotations/ru.xml
+4	3,5	три целых пять десятых	CLDR rbnf/ru.xml
+4	3.0.0.4	три точка ноль точка ноль точка четыре	CLDR annotations/ru.xml
+5	от 12 до 18	от двенадцати до восемнадцати	CLDR rbnf/ru.xml
+5	масштаб 1:25 000	масштаб один к двадцати пяти тысячам	ru.wikipedia.org, Соотношение
+6	ГК-2026	гэ ка две тысячи двадцать шесть	CLDR rbnf/ru.xml; letters by their names
+6	B12	бэ двенадцать	CLDR rbnf/ru.xml; letters by their names
+7	020 7946 0018	ноль двадцать семьдесят девять сорок шесть ноль ноль восемнадцать	CLDR rbnf/ru.xml
+7	88 410 227 3	восемьдесят восемь четыреста десять двести двадцать семь три	CLDR rbnf/ru.xml
+8	anna@pochta.ru	анна собака почта точка ру	ru.wikipedia.org, @
+8	/дом/архив	слеш дом слеш архив	ru.wikipedia.org, Косая черта
+9	1,5 млн	одна целая пять десятых миллиона	CLDR main/ru.xml numbers
+9	3 млрд	три миллиарда	CLDR main/ru.xml numbers
+10	№ 5	номер пять	ru.wikipedia.org, Знак номера
+10	в пн, 5 мая	в понедельник, пятого мая	CLDR main/ru.xml dates
+11	1 %	один процент	CLDR main/ru.xml units
+11	2 %	два процента	CLDR main/ru.xml units
+11	3 м²	три квадратных метра	CLDR main/ru.xml units

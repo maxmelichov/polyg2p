@@ -1,0 +1,139 @@
+// Western Balochi, in the Latin alphabet of Modern Standard Balochi: á é i ó u are the long vowels, a e o the short ones, th dh rh the retroflex
+// consonants, sh ch zh kh gh, ń a nasal vowel.
+// Sources: C. Jahani, "A Grammar of Modern Standard Balochi" (Acta Universitatis Upsaliensis, 2019, open access): the letters with their sounds
+// (2.1.2, 2.2, 2.3), doubled consonants (table 5), stress on the last syllable (2.5), numbers (table 45), darsad for %. Wikipedia "Rakhshani dialect" (the eight
+// vowels of Western Balochi with their lengths).
+// Doubled digraphs lose the first h: ssh, cch, tth, ddh. f kh gh are found in loans. The case endings without stress and the clitics are not told apart.
+// Text in the Arabic script leaves the short vowels out and is not read by this file.
+name = Western Balochi
+alias = rakhshani bgn-latn
+script = Latn
+status = unmeasured
+
+[classes]
+V = a á à ā e é ē i í ī o ó ō u ú ū
+C = b c d f g h j k l m n ń p r s t w y z
+
+[pre]
+ssh > shsh
+cch > chch
+ddh > dhdh
+tth > thth
+zzh > zhzh
+rrh > rhrh
+kkh > khkh
+ggh > ghgh
+
+[map]
+a > a
+á > aː
+[āâà] > aː
+e > e
+é > eː
+[ēêè] > eː
+i > iː
+[íīî] > iː
+o > o
+ó > oː
+[ōôò] > oː
+u > uː
+[úūû] > uː
+aw > a u̯
+ay > a i̯
+aw > a w / _{V}
+ay > a j / _{V}
+b > b
+ch > t͡ʃ
+c > t͡ʃ
+d > d
+dh > ɖ
+f > f
+g > ɡ
+gh > ɣ
+h > h
+j > d͡ʒ
+k > k
+kh > x
+l > l
+m > m
+n > n
+n > ŋ / _[kg]
+ń > N
+p > p
+q > k
+r > ɾ
+rh > ɽ
+s > s
+sh > ʃ
+t > t
+th > ʈ
+v > w
+w > w
+x > x
+y > j
+z > z
+zh > ʒ
+
+[post]
+aN > ã
+aːN > ãː
+eN > ẽ
+eːN > ẽː
+iːN > ĩː
+oN > õ
+oːN > õː
+uːN > ũː
+N > n
+
+[stress]
+final
+
+[clitics]
+o
+pa
+cha
+ke
+yá
+na
+
+[num]
+%spellout
+0: sepr
+1: yak
+2: do
+3: say
+4: chár
+5: panch
+6: shash
+7: hapt
+8: hasht
+9: noh
+10: dah
+11: yázdah
+12: dwázdah
+13: sézdah
+14: chárdah
+15: pánzdah
+16: shánzdah
+17: habdah
+18: hazhdah
+19: nózdah
+20: bist[ o >>]
+30: si[ o >>]
+40: chel[ o >>]
+50: panjáh[ o >>]
+60: shast[ o >>]
+70: haptád[ o >>]
+80: hashtád[ o >>]
+90: nawad[ o >>]
+100: sad[ o >>]
+200: dosad[ o >>]
+300: sésad[ o >>]
+400: <<sad[ o >>]
+1000: hazár[ o >>]
+2000: << hazár[ o >>]
+100000: << lakk[ o >>]
+1000000: << milyun[ o >>]
+
+[symbols]
+% = darsad

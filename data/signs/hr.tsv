@@ -1,0 +1,55 @@
+# hr: how signs, dates, times, versions, ranges and codes are said. key, words, note, source. CLDR = Unicode CLDR (Unicode License v3).
+pm	plus minus	number in the nominative after it	CLDR annotations/hr.xml
+ge	veće ili jednako	number unchanged	CLDR annotations/hr.xml
+le	manje ili jednako	number unchanged	CLDR annotations/hr.xml
+gt	veće od	genitive after od, which shows only in 1 to 4 (veće od jednog, od dva)	CLDR annotations/hr.xml; hr.wikipedia.org, Nejednadžba
+lt	manje od	as gt	CLDR annotations/hr.xml; hr.wikipedia.org, Nejednadžba
+ne	različito od	genitive after od; CLDR gives the bare različito	CLDR annotations/hr.xml
+approx	približno	adverb, no case needed	CLDR annotations/hr.xml
+times	puta	nominative	hr.wikipedia.org, Množenje
+times_dim	puta	dva metra puta jedan metar; the reading of the sign, not found for sizes as such	hr.wikipedia.org, Množenje
+div	podijeljeno s	instrumental, numbers from five on do not change; sa before s, z, š, ž (podijeljeno sa šest)	hr.wikipedia.org, Dijeljenje
+eq	jednako	nominative	CLDR annotations/hr.xml; hr.wikipedia.org, Dijeljenje
+plus	plus		CLDR annotations/hr.xml
+minus	minus		CLDR annotations/hr.xml; CLDR rbnf/hr.xml
+hash	broj	before a number; the bare sign is ljestve (CLDR znak ljestve). Reading before a number not found in an opened source	ordinary usage
+percent	posto|posto|posto	one|few|other; does not change (45 % = četrdeset pet posto); not in --text	CLDR main/hr.xml units; hr.wikipedia.org, Postotak
+permille	promil|promila|promila	one|few|other	CLDR main/hr.xml units
+degc	Celzijev stupanj|Celzijeva stupnja|Celzijevih stupnjeva	one|few|other. The program puts the adjective after the noun; both orders are understood, CLDR has this one	CLDR main/hr.xml units
+degf	Fahrenheitov stupanj|Fahrenheitova stupnja|Fahrenheitovih stupnjeva	one|few|other	CLDR main/hr.xml units
+deg	stupanj|stupnja|stupnjeva	one|few|other	CLDR main/hr.xml units
+at	et	the source: most often read et, then pri and na	hr.wikipedia.org, Znak @; hr.wikipedia.org, E-adresa
+amp	i		ordinary usage
+slash	kosa crta		CLDR annotations/hr.xml
+underscore	donja crta		CLDR annotations/hr.xml
+dot	točka		CLDR annotations/hr.xml
+dash	-	silent in codes and telephone numbers	-
+colon_scale	prema	the language institute: the sign of a ratio is read prema (1 : 25 000 = jedan prema dvadeset pet tisuća). Dative, which numbers from five on do not show	hr.wikipedia.org, Omjer
+colon_score	prema	the same rule names a result (Rezultat je bio 1 : 2); in speech also with nothing between	ordinary usage
+ratio_cue	omjer;omjeru;omjera;mjerilo;mjerilu;mjerila;karta;rezultat;rezultatom;format		ordinary usage
+range	do	between the numbers, trideset do četrdeset pet minuta; the rule gives the sense od … do. do takes the genitive, which numbers from five on do not show	ordinary usage
+range_cue	stranica;stranice;stranicama;str;poglavlja;poglavljima;retci;brojevi;točke;mjesta;godine;godinama		ordinary usage
+range_date	od … do	both days genitive ordinals (od prvog srpnja do tridesetog rujna)	ordinary usage
+sq2	kvadratni metar|kvadratna metra|kvadratnih metara	one|few|other	CLDR main/hr.xml units
+cube	kubni metar|kubna metra|kubnih metara	one|few|other	CLDR main/hr.xml units
+decimal	zarez	tri zarez pet	CLDR rbnf/hr.xml
+thousands	.	the language institute writes a space, with a period allowed in finance	CLDR main/hr.xml numbers
+months	siječnja;veljače;ožujka;travnja;svibnja;lipnja;srpnja;kolovoza;rujna;listopada;studenoga;prosinca	genitive	CLDR main/hr.xml dates
+weekdays	pon=ponedjeljak;uto=utorak;sri=srijeda;čet=četvrtak;pet=petak;sub=subota;ned=nedjelja	pet is also the number five: only next to another weekday or a date	CLDR main/hr.xml dates
+date_order	dmy	dd. MM. y.	CLDR main/hr.xml dates
+date_form	{day_ord} {month}[ {year}]	day = ordinal in the genitive (dvadeset trećeg), year = ordinal in the genitive feminine (dvije tisuće dvadeset šeste); As a subject the day is nominative (dvadeset treći); 23.09. and 23/09 are not	CLDR main/hr.xml dates
+date_cue	od;do;dana;dan;na dan;u	also a weekday before it	ordinary usage
+time_full	{h} sat|{h} sata|{h} sati	one|few|other: sedam sati, dvadeset jedan sat; u sedam sati	CLDR annotations/hr.xml; CLDR main/hr.xml units
+time_form	{h} i {m}	CLDR reads the clock 7:30 as sedam i trideset; full form devetnaest sati i trideset minuta	CLDR annotations/hr.xml
+time_zero	nula sati i {m} minuta	minutes: minuta|minute|minuta	CLDR main/hr.xml units
+time_cue	u;od;do;poslije;prije;oko;nakon	CLDR pattern `{1} u {0}`	CLDR main/hr.xml dates
+hour_word	h;sati;sata;sat		CLDR main/hr.xml units
+duration_form	{m} minuta|minute|minuta {s} sekunda|sekunde|sekundi	one|few|other; feminine: dvije minute	CLDR main/hr.xml units
+half	pola		CLDR rbnf/hr.xml
+quarter	četvrtina		CLDR rbnf/hr.xml
+threequarter	tri četvrtine		CLDR rbnf/hr.xml
+number_abbr	br.=broj;№=broj		ordinary usage
+abbr	pr. Kr.=prije Krista;po. Kr.=poslije Krista;pr. n. e.=prije nove ere;n. e.=nove ere;str.=stranica;npr.=na primjer;itd.=i tako dalje;tj.=to jest;dr.=doktor;prof.=profesor;ul.=ulica;pH=pe ha	the era from CLDR, the others are the common orthographic ones	CLDR main/hr.xml dates
+million_abbr	M=milijun|milijuna|milijuna;bn=milijarda|milijarde|milijardi;mil.=milijun|milijuna|milijuna;mlrd.=milijarda|milijarde|milijardi;tis.=tisuća|tisuće|tisuća	one|few|other; the currency word follows in the genitive plural	CLDR main/hr.xml numbers
+ext_said	unknown	no source	-
+section	odjeljak	the word for § before a number	CLDR annotations hr

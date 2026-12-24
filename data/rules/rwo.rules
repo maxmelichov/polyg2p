@@ -1,0 +1,104 @@
+// Rawa (Finisterre range, Madang Province, Papua New Guinea), the spelling of the New Testament in the Karo dialect.
+// Sources: N. R. and D. F. Toland, "Reference grammar of the Karo/Rawa language" (1991, 1.2: letters, sounds, dialects, stress), pages of the Rosetta Project (archive.org); XPF Corpus (cohenpr-xpf.github.io),
+// "Rawa" (letters and sounds after the same and D. Toland 1992); Wikipedia "Rawa language"; E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Rawa" (N. R. Toland).
+// oo is ɔ, ng ŋ, mb nd ngg are prenasalised stops. b d g are voiced, as in Karo; in the Rawa dialect they are p t k and p t k are aspirated.
+// Stress is on the first or second syllable and has to be learnt with the word: none is marked.
+// 0 and the numbers above 20 are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Rawa
+alias = rawa
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > a
+e > e
+i > i
+o > o
+oo > ɔ
+u > u
+b > b
+d > d
+g > ɡ
+h > h
+k > k
+l > l
+m > m
+mb > mb
+n > n
+nd > nd
+ng > ŋ
+ngg > ŋɡ
+p > p
+r > r
+s > s
+t > t
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+j > d͡ʒ
+q > k
+v > v
+x > ks
+z > z
+
+[stress]
+none
+
+[num]
+%card
+1: gulanangge
+2: elaya
+3: kabusa
+4: namolaya
+5: kandegula
+6: kandegula gidembolo gulanangge
+7: kandegula gidembolo elaya
+8: kandegula gidembolo kabusa
+9: kandegula gidembolo namolaya
+10: kande elaya
+11: kande elaya gidembolo >>
+15: kande elaya kegidembolo
+16: kande elaya kegidembolo gulanangge
+17: kande elaya kegidembolo elaya
+18: kande elaya kegidembolo kabusa
+19: kande elaya kegidembolo namolaya
+20: onibiga
+21: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

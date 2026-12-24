@@ -1,0 +1,248 @@
+// Aghem (Wum, Cameroon), alphabet of the Aghem Language Development Committee (2010).
+// Sources: French Wikipedia "Aghem (langue)" (the letters and the tone marks, after the Committee's alphabet chart); D. Thormoset, "Phonological
+// Reconstruction and the Aghem Central Vowels" (SIL, 2008): sounds, gh is ɣ, ʉ ɨ are the close central vowels; Wikipedia "Aghem language"
+// (consonants) and "General Alphabet of Cameroon Languages" (value of ch j sh zh ny and the other letters, long vowels written double).
+// Tone marks: grave ˩, macron ˧, circumflex ˥˩, caron ˩˥; the high tone is the only one without a mark: a vowel without one is ˥ in a word that has marks, else it gets no sign.
+// ʉ is phonetically close to ɵ (Thormoset). uw is a letter of its own in the alphabet (aghuw "foot"), its exact value is not stated: read u + w.
+// ɔ stands for ɔ and ɒ. No numbers: the two lists in Chan's collection disagree and the Committee's spelling of them is not known.
+// Digits are read in English; this is our choice, no source for the language says so.
+name = Aghem
+alias = aghem-cm wum-aghem
+script = Latn
+numbers = en-gb
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+V = a e ɛ i ɨ o ɔ u ʉ
+T = 1 2 3 4 5
+C = b c d f g h j k l m n ŋ p r s t v w y z
+K = b c d f g h j k l m n ŋ p q r s t v w x y z ɓ ɗ ɖ ' ʼ
+
+[pre]
+[’'‘`] > ʼ
+[ε] > ɛ
+[ͻᴐ] > ɔ
+[ǝә] > ə
+[ıɩ] > ɨ
+// tone marks: 1 acute, 2 macron, 3 grave, 4 caron, 5 circumflex
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+ń > n1
+ḿ > m1
+́ > 1
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+ǹ > n3
+̀ > 3
+ā > a2
+ē > e2
+ī > i2
+ō > o2
+ū > u2
+̄ > 2
+ǎ > a4
+ě > e4
+ǐ > i4
+ǒ > o4
+ǔ > u4
+ň > n4
+̌ > 4
+â > a5
+ê > e5
+î > i5
+ô > o5
+û > u5
+̂ > 5
+// a long vowel carries its tone at the end
+a1a1 > aa1
+a2a2 > aa2
+a3a3 > aa3
+a1a3 > aa5
+a3a1 > aa4
+a1a > aa1 / _~{T}
+a2a > aa2 / _~{T}
+a3a > aa3 / _~{T}
+a4a > aa4 / _~{T}
+a5a > aa5 / _~{T}
+e1e1 > ee1
+e2e2 > ee2
+e3e3 > ee3
+e1e3 > ee5
+e3e1 > ee4
+e1e > ee1 / _~{T}
+e2e > ee2 / _~{T}
+e3e > ee3 / _~{T}
+e4e > ee4 / _~{T}
+e5e > ee5 / _~{T}
+ɛ1ɛ1 > ɛɛ1
+ɛ2ɛ2 > ɛɛ2
+ɛ3ɛ3 > ɛɛ3
+ɛ1ɛ3 > ɛɛ5
+ɛ3ɛ1 > ɛɛ4
+ɛ1ɛ > ɛɛ1 / _~{T}
+ɛ2ɛ > ɛɛ2 / _~{T}
+ɛ3ɛ > ɛɛ3 / _~{T}
+ɛ4ɛ > ɛɛ4 / _~{T}
+ɛ5ɛ > ɛɛ5 / _~{T}
+i1i1 > ii1
+i2i2 > ii2
+i3i3 > ii3
+i1i3 > ii5
+i3i1 > ii4
+i1i > ii1 / _~{T}
+i2i > ii2 / _~{T}
+i3i > ii3 / _~{T}
+i4i > ii4 / _~{T}
+i5i > ii5 / _~{T}
+ɨ1ɨ1 > ɨɨ1
+ɨ2ɨ2 > ɨɨ2
+ɨ3ɨ3 > ɨɨ3
+ɨ1ɨ3 > ɨɨ5
+ɨ3ɨ1 > ɨɨ4
+ɨ1ɨ > ɨɨ1 / _~{T}
+ɨ2ɨ > ɨɨ2 / _~{T}
+ɨ3ɨ > ɨɨ3 / _~{T}
+ɨ4ɨ > ɨɨ4 / _~{T}
+ɨ5ɨ > ɨɨ5 / _~{T}
+o1o1 > oo1
+o2o2 > oo2
+o3o3 > oo3
+o1o3 > oo5
+o3o1 > oo4
+o1o > oo1 / _~{T}
+o2o > oo2 / _~{T}
+o3o > oo3 / _~{T}
+o4o > oo4 / _~{T}
+o5o > oo5 / _~{T}
+ɔ1ɔ1 > ɔɔ1
+ɔ2ɔ2 > ɔɔ2
+ɔ3ɔ3 > ɔɔ3
+ɔ1ɔ3 > ɔɔ5
+ɔ3ɔ1 > ɔɔ4
+ɔ1ɔ > ɔɔ1 / _~{T}
+ɔ2ɔ > ɔɔ2 / _~{T}
+ɔ3ɔ > ɔɔ3 / _~{T}
+ɔ4ɔ > ɔɔ4 / _~{T}
+ɔ5ɔ > ɔɔ5 / _~{T}
+u1u1 > uu1
+u2u2 > uu2
+u3u3 > uu3
+u1u3 > uu5
+u3u1 > uu4
+u1u > uu1 / _~{T}
+u2u > uu2 / _~{T}
+u3u > uu3 / _~{T}
+u4u > uu4 / _~{T}
+u5u > uu5 / _~{T}
+ʉ1ʉ1 > ʉʉ1
+ʉ2ʉ2 > ʉʉ2
+ʉ3ʉ3 > ʉʉ3
+ʉ1ʉ3 > ʉʉ5
+ʉ3ʉ1 > ʉʉ4
+ʉ1ʉ > ʉʉ1 / _~{T}
+ʉ2ʉ > ʉʉ2 / _~{T}
+ʉ3ʉ > ʉʉ3 / _~{T}
+ʉ4ʉ > ʉʉ4 / _~{T}
+ʉ5ʉ > ʉʉ5 / _~{T}
+// a vowel without a mark in a word that has marks is high
+0 > 1 / [12345]{*}*{K}{V}+_~{V}~[12345] | (#|{K}){V}+_~{V}~[12345]{*}*[12345]
+
+[map]
+1 > ˥
+2 > ˧
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+a > a
+aa > aː
+e > e
+ee > eː
+ɛ > ɛ
+ɛɛ > ɛː
+i > i
+ii > iː
+ɨ > ɨ
+ɨɨ > ɨː
+o > o
+oo > oː
+ɔ > ɔ
+ɔɔ > ɔː
+u > u
+uu > uː
+ʉ > ʉ
+ʉʉ > ʉː
+n > ŋ / _k~p | _g~[hb]
+ŋ > ŋ
+b > b
+c > t͡ʃ
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+gb > ɡ͡b
+gh > ɣ
+h > h
+j > d͡ʒ
+k > k
+kp > k͡p
+l > l
+m > m
+n > n
+ny > ɲ
+ŋ > ŋ
+p > p
+q > k
+r > r
+s > s
+sh > ʃ
+t > t
+v > v
+w > w
+x > x
+y > j
+z > z
+ʼ > ʔ
+pf > p͡f
+bv > b͡v
+ts > t͡s
+dz > d͡z
+zh > ʒ
+ŋm > ŋ͡m
+
+[stress]
+none
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = ar
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabliu
+x = ɛks
+y = wai
+z = zɛd

@@ -1,0 +1,54 @@
+# Mongolian (mn). `{}` = place of the number. CLDR = CLDR 48 mn.xml; mnwiki = Mongolian Wikipedia (first part of the dump 2026-12). "program" = the word the program says today; no other source read.
+pm	нэмэх хасах		CLDR annotation
+ge	{} ба түүнээс дээш	"… and more", after the number; CLDR их буюу тэнцүү	mnwiki "65 ба түүнээс дээш"
+le	{} ба түүнээс доош	"… and less", after the number; CLDR бага буюу тэнцүү	CLDR annotation; mnwiki "65 ба түүнээс дээш"
+gt	unknown	the number takes a case ending before it (24 цагаас доош); CLDR их	
+lt	unknown	the number takes a case ending before it; CLDR бага	
+ne	тэнцүү биш		CLDR annotation
+approx	ойролцоогоор	before the number; орчим after it	mnwiki "ойролцоогоор МЭӨ 430-аас"
+times	үржих		program
+times_dim	үржих	no example with the word found: doubtful	program
+div	хуваах		program
+eq	тэнцүү		program
+plus	нэмэх		program
+minus	хасах		CLDR annotation нэмэх, хасах
+hash	дугаар		mnwiki "дугаар 4"
+percent	хувь		program
+permille	мянганы {} хувь		CLDR units mn
+degc	Цельсийн хэм		program
+degf	Фаренгейтын хэм		CLDR units mn
+deg	градус	an angle; the temperature is хэм	program; ordinary usage
+at	эт		program
+amp	ба		program
+slash	налуу зураас		CLDR annotation
+underscore	доогуур зураас		CLDR annotation
+dot	цэг		program
+dash	-	silent	
+colon_scale	unknown		
+colon_score	-	the two numbers alone; no source for a word	
+range	unknown	the first number takes the ending -аас, -ээс, -оос or -өөс by its vowels, then хүртэл after the second: 1-ээс 10 хүртэл; needs a rule, not a word	mnwiki "1-ээс 10 хүртэл"
+range_date	unknown	the first number takes the ending -аас, -ээс, -оос or -өөс by its vowels, then хүртэл after the second: 1-ээс 10 хүртэл; needs a rule, not a word	mnwiki "1-ээс 10 хүртэл"
+sq2	квадрат метр		program
+cube	куб метр		CLDR units mn
+decimal	цэг		program
+thousands	,		CLDR numbers mn
+date_order	ymd		CLDR dates mn
+date_form	[{year} оны ]{month}ын {d}	month + -ын	CLDR dates mn: y оны MMMMын d
+months	нэгдүгээр сар;хоёрдугаар сар;гуравдугаар сар;дөрөвдүгээр сар;тавдугаар сар;зургаадугаар сар;долоодугаар сар;наймдугаар сар;есдүгээр сар;аравдугаар сар;арван нэгдүгээр сар;арван хоёрдугаар сар		CLDR dates mn
+weekdays	Да=даваа;Мя=мягмар;Лх=лхагва;Пү=пүрэв;Ба=баасан;Бя=бямба;Ня=ням		CLDR dates mn
+time_full	{h} цаг		mnwiki "24 цагаас доош"
+time_form	{h} цаг {m} минут		CLDR units mn
+time_zero	unknown		
+hour_word	цаг;цагт		ordinary word of the language
+duration_form	unknown		
+half	хагас		program
+quarter	unknown		
+threequarter	дөрөвний гурав		program
+number_abbr	№=дугаар		mnwiki "дугаар 4"
+abbr	МЭӨ=манай эриний өмнөх;МЭ=манай эриний;км=километр;₮=төгрөг		CLDR eras, units, currencies mn
+million_abbr	bn=тэрбум;M=сая		CLDR numbers mn (long)
+ext_said	unknown		
+range_cue	хуудас;бүлэг		ordinary word of the language
+ratio_cue	харьцаа;харьцаатай;масштаб		mnwiki "1:2-ын харьцаатай"
+date_cue	-	the words сарын … өдөр follow the numbers	
+time_cue	өглөө;орой;шөнө		ordinary word of the language

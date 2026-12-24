@@ -1,0 +1,46 @@
+// Northern Tlaxiaco Mixtec (Sa'an Savi; San Juan Ñumí, Oaxaca, Mexico), the letters of the Mixtec Academy as in xtm.rules (one alphabet for all varieties): j = [x], x = [ʃ],
+// ꞌ = [ʔ], ñ, v, tn as two sounds, doubled vowels long, n closing a syllable = nasal vowel, nd one sound; ch, no letter of the norm but the one of the printed texts, as in Spanish.
+// Hidden by the spelling: the tones (high and low in the numerals). Printed texts leave them out; where they are written acute = high, a line below or a grave = low.
+// Sources: "Norma de escritura del Tuꞌun Savi (idioma mixteco)" (Ve'e Tuꞌun Savi and INALI; in Spanish: one table of letters with values for every variety).
+// Numbers: L. and P. Gittlen in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy, "Mixteco of N. Tlaxiaco"), in IPA with tones, which confirms j, x, ꞌ and the nasal
+// vowels; written here in the norm's letters with their tones, which alone keep 1 and 9 apart. Counts by twenties; 100, 1000, zero and the million are Spanish. 200 and 2000 are put
+// together here on the model of 1 to 9 before 20.
+name = Northern Tlaxiaco Mixtec
+alias = northern-tlaxiaco-mixtec xtn-mx
+script = Latn
+thousands = ,
+numbers = es-419
+status = unmeasured
+include = xtm
+
+[map]
+íín > ĩː˥
+íìn > ĩː˥˩ / _#
+úù > uː˥˩ / _#
+úùn > ũː˥˩ / _#
+
+[words]
+// Spanish "and"
+y i
+
+[num]
+%main
+0: cero
+1: íín
+2: úù
+3: únì
+4: kúùn
+5: úꞌùn
+6: íñù
+7: újà
+8: únà
+9: íìn
+10: úxì[ >>]
+15/15: xáꞌùn[ >>]
+20/20: ókò[ >>]
+40/20: << xíkò[ >>]
+100: sientu[ >>]
+200: << sientu[ >>]
+1000: mil[ >>]
+2000: << mil[ >>]
+1000000: =%none=

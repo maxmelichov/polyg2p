@@ -1,0 +1,56 @@
+# Swedish (sv): signs, dates, times, codes and file names as they are spoken.
+key	words	note	source
+pm	plus minus		CLDR annotations sv (plus-minus)
+ge	större än eller lika med		CLDR annotations sv
+le	mindre än eller lika med		CLDR annotations sv
+gt	större än		CLDR annotations sv
+lt	mindre än		CLDR annotations sv
+ne	inte lika med	also skilt från	CLDR annotations sv
+approx	ungefär	between two values: ungefär lika med	CLDR annotations sv (ungefär lika med)
+times	gånger		CLDR annotations sv; sv.wikipedia Multiplikationstecken (gångertecken)
+times_dim	gånger		sv.wikipedia Multiplikationstecken (5 meter × 3 meter, gångertecken)
+div	delat med	also dividerat med	CLDR annotations sv (dela)
+eq	lika med	also är lika med, är	CLDR annotations sv (lika med)
+plus	plus		CLDR annotations sv
+minus	minus		CLDR annotations sv
+hash	nummer	before a number; before a word: hashtagg	sv.wikipedia Nummertecken (#5 läses som nummer fem); CLDR annotations sv
+percent	procent	after the number	CLDR units sv
+permille	promille	after the number	CLDR units sv
+degc	grad Celsius|grader Celsius	one|other, after the number	CLDR units sv
+degf	grad Fahrenheit|grader Fahrenheit	one|other, after the number	CLDR units sv
+deg	grad|grader	one|other, after the number	CLDR units sv
+at	snabel-a	also at	CLDR annotations sv; sv.wikipedia Snabel-a
+amp	och		CLDR annotations sv (och)
+slash	snedstreck	also slash	CLDR annotations sv
+underscore	understreck		CLDR annotations sv; sv.wikipedia Understreck
+dot	punkt		CLDR annotations sv
+dash	-	silent in codes; named bindestreck when an address or a file name is spelled out	CLDR annotations sv (bindestreck)
+colon_scale	till	doubtful: ett till tjugofemtusen, no Swedish page found that spells a scale out	ordinary usage
+colon_score	-	a score has no word: tre två	-
+range	till	also till och med	sv.wikipedia Tankstreck (ersätter från … till eller endast till)
+range_date	från … till		sv.wikipedia Tankstreck; CLDR dates sv, interval Md
+range_cue	sida;sidan;sidor;sidorna;kapitel;kapitlen;rad;rader;raderna;nummer;artikel;artiklar;plats;platser;band;vecka;veckor;år;åren;vers;verser	nouns that number things	ordinary usage
+ratio_cue	skala;skalan;förhållande;förhållandet;format;bildformat		ordinary usage
+sq2	kvadratmeter	the same in singular and plural	CLDR units sv
+cube	kubikmeter	the same in singular and plural	CLDR units sv
+decimal	komma		CLDR numbers sv
+thousands	space		CLDR numbers sv
+date_order	dmy	written 23/9; 2026-12-05 is the standard form with a year	CLDR dates sv (d/M); sv.wikipedia Datum
+date_form	{day_ord} {month}[ {year}]	with the article: den tjugotredje september	CLDR dates sv (d MMMM y); sv.wikipedia Datum
+months	januari;februari;mars;april;maj;juni;juli;augusti;september;oktober;november;december		CLDR dates sv
+weekdays	mån|må=måndag;tis|ti=tisdag;ons|on=onsdag;tors|tor|to=torsdag;fre|fr=fredag;lör|lö=lördag;sön|sö=söndag		CLDR dates sv
+date_cue	den;till;från;från och med;fr.o.m.;till och med;t.o.m.;senast;sedan;före;efter		ordinary usage
+time_full	{h}	klockan nitton; the hour is neuter: ett, tjugoett	CLDR dates sv (HH:mm); ordinary usage
+time_form	{h} {m}	nitton trettio; 14.05 = fjorton noll fem	sv.wikipedia 24-timmarsklocka (noll fem fyrtiotre)
+time_zero	noll {m}	also noll noll femton	sv.wikipedia 24-timmarsklocka (inledande nollor uttalas)
+time_cue	kl;kl.;klockan	the time is written with a point or a colon: kl. 19.30	sv.wiktionary kl.
+hour_word	unknown	klockan stands before the time	-
+duration_form	{m} minuter {s} sekunder	one: minut, sekund; hours: timme, timmar	CLDR units sv
+half	en halv	after a whole number: och en halv; en och en halv	ordinary usage
+quarter	en fjärdedel		ordinary usage
+threequarter	tre fjärdedels	before a noun (tre fjärdedels kopp; en fjärdedels kopp); alone or with av: tre fjärdedelar	sv.wikipedia Deciliter (tre fjärdedels kaffekopp)
+number_abbr	nr=nummer;nr.=nummer;Nr=nummer;№=nummer		sv.wiktionary nr
+abbr	dr=doktor;prof.=professor;hr=herr;S:t=sankt;S:ta=sankta;s.=sidan;sid.=sidan;kap.=kapitel;avd.=avdelning;tel.=telefon;tfn=telefon;kl.=klockan;ca=cirka;t.ex.=till exempel;bl.a.=bland annat;o.s.v.=och så vidare;osv.=och så vidare;m.m.=med mera;etc.=etcetera;d.v.s.=det vill säga;dvs.=det vill säga;p.g.a.=på grund av;ang.=angående;ev.=eventuellt;inkl.=inklusive;exkl.=exklusive;jfr=jämför;resp.=respektive;f.d.=före detta;fr.o.m.=från och med;t.o.m.=till och med;max.=maximalt;min.=minimum;st=stycken;f.Kr.=före Kristus;e.Kr.=efter Kristus	max., min. and st: ordinary usage; pH by letters: pe hå	sv.wiktionary, the page of each short form; CLDR dates sv (f.Kr., e.Kr.)
+million_abbr	mn=miljon|miljoner;milj.=miljon|miljoner;mkr=miljoner kronor;mnkr=miljoner kronor;md=miljard|miljarder;mdr=miljard|miljarder;mdkr=miljarder kronor;M=miljon|miljoner;bn=miljard|miljarder;tkr=tusen kronor;k=tusen		sv.wiktionary mn, mdr, mkr; sv.wikipedia Lista över förkortningar (mnkr, Mkr); CLDR numbers sv
+ext_said	unknown	no page found that says which are read as words	-
+section	paragraf	the word for § before a number	CLDR annotations sv

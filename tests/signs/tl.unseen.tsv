@@ -1,0 +1,12 @@
+# type	input	expected text	source
+1	5 ± 2	lima dagdag bawas dalawa	CLDR annotation
+1	≤ 30	tatlumpu o mas mababa	CLDR annotation
+1	> 10	mahigit sa sampu	CLDR annotation
+2	12/31	ika-tatlumpu't isa ng Disyembre	tlwiki "ika-23 ng Enero 1945"
+4	25,000	dalawampu't limang libo	CLDR numbers fil; number words of the program
+5	nanalo 3-2	nanalo tatlo dalawa	no word: the two numbers
+6	E-30-B	E tatlumpu B	number words of the program; hyphen silent
+7	020 881 4406	sero dalawa sero walo walo isa apat apat sero anim	digit by digit; digit words of the program
+8	name@site.co.uk	name et site tuldok co tuldok uk	program
+9	¾	tatlong kapat	program
+11	ika-5	ikalima	CLDR ordinals fil

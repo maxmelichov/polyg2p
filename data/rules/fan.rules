@@ -1,0 +1,310 @@
+// Fang (Equatorial Guinea, Gabon, Cameroon), the unified alphabet of Equatorial Guinea: a b d dz e ɛ f g gb i k kp l m n ŋ ñ o ɔ p r s t ts u v w y z.
+// Sources: French Wikipedia "Fang (langue)" (the unified alphabet with a word for each letter, after ACTB & SIL 2007); Wikipedia "Fang language" (phonology).
+// Fang has no standard spelling. The digraphs of the other spellings in Gabon and Equatorial Guinea are read too (table in Wikipedia "Fang language"):
+// ch ts, dj dz, gn ñ, ng at the end of a word ŋ. Their vowels (é è ô, e = ə, o = ɔ) give the same letters other values and are not read here.
+// A vowel before ŋ or ñ is nasal. ə is read as well (general alphabet of the Cameroonian languages). A written tone mark is read (˥ acute, ˩ grave,
+// ˧ macron, ˩˥ caron, ˥˩ circumflex).
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Fang", second list; without tones, which he calls unchecked;
+// 300 to 900 and 3000 to 9000 follow 200 and 2000. a joins the parts, but not before 7, 8 and 9 (awom zangbwaa 17).
+// No source at hand gives the million.
+// 0 and the numbers from a million on are read in Spanish; this is our choice, no source for the language says so.
+name = Fang
+alias = fan-gq fang-gq
+script = Latn
+status = unmeasured
+thousands = .
+numbers = es
+
+[classes]
+V = a e ə ɛ i o ɔ u
+K = k g q
+
+[pre]
+[’ʼ‘`] > '
+ch > ts
+dj > dz
+gn > ñ
+ng > ŋ / _#
+[ε] > ɛ
+[ͻᴐ] > ɔ
+[ǝ] > ə
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+ḿ > m1
+ń > n1
+́ > 1
+ā > a2
+ē > e2
+ī > i2
+ō > o2
+ū > u2
+̄ > 2
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+ǹ > n3
+̀ > 3
+ǎ > a4
+ě > e4
+ǐ > i4
+ǒ > o4
+ǔ > u4
+ň > n4
+̌ > 4
+â > a5
+ê > e5
+î > i5
+ô > o5
+û > u5
+̂ > 5
+// the tones of the two halves of a long vowel are written as one: high + low is falling, low + high rising; a step to or from a mid tone keeps both letters
+a1a2 > aa12
+a2a3 > aa23
+a2a > aa2 / _~[12345]
+aa1 > aa4 / _~2
+a1a1 > aa1
+a1a3 > aa5
+a3a1 > aa4
+a3a3 > aa3
+a2a2 > aa2
+a1a > aa5 / _~[12345]
+a3a > aa3 / _~[12345]
+e1e2 > ee12
+e2e3 > ee23
+e2e > ee2 / _~[12345]
+ee1 > ee4 / _~2
+e1e1 > ee1
+e1e3 > ee5
+e3e1 > ee4
+e3e3 > ee3
+e2e2 > ee2
+e1e > ee5 / _~[12345]
+e3e > ee3 / _~[12345]
+ə1ə2 > əə12
+ə2ə3 > əə23
+ə2ə > əə2 / _~[12345]
+əə1 > əə4 / _~2
+ə1ə1 > əə1
+ə1ə3 > əə5
+ə3ə1 > əə4
+ə3ə3 > əə3
+ə2ə2 > əə2
+ə1ə > əə5 / _~[12345]
+ə3ə > əə3 / _~[12345]
+ɛ1ɛ2 > ɛɛ12
+ɛ2ɛ3 > ɛɛ23
+ɛ2ɛ > ɛɛ2 / _~[12345]
+ɛɛ1 > ɛɛ4 / _~2
+ɛ1ɛ1 > ɛɛ1
+ɛ1ɛ3 > ɛɛ5
+ɛ3ɛ1 > ɛɛ4
+ɛ3ɛ3 > ɛɛ3
+ɛ2ɛ2 > ɛɛ2
+ɛ1ɛ > ɛɛ5 / _~[12345]
+ɛ3ɛ > ɛɛ3 / _~[12345]
+i1i2 > ii12
+i2i3 > ii23
+i2i > ii2 / _~[12345]
+ii1 > ii4 / _~2
+i1i1 > ii1
+i1i3 > ii5
+i3i1 > ii4
+i3i3 > ii3
+i2i2 > ii2
+i1i > ii5 / _~[12345]
+i3i > ii3 / _~[12345]
+o1o2 > oo12
+o2o3 > oo23
+o2o > oo2 / _~[12345]
+oo1 > oo4 / _~2
+o1o1 > oo1
+o1o3 > oo5
+o3o1 > oo4
+o3o3 > oo3
+o2o2 > oo2
+o1o > oo5 / _~[12345]
+o3o > oo3 / _~[12345]
+ɔ1ɔ2 > ɔɔ12
+ɔ2ɔ3 > ɔɔ23
+ɔ2ɔ > ɔɔ2 / _~[12345]
+ɔɔ1 > ɔɔ4 / _~2
+ɔ1ɔ1 > ɔɔ1
+ɔ1ɔ3 > ɔɔ5
+ɔ3ɔ1 > ɔɔ4
+ɔ3ɔ3 > ɔɔ3
+ɔ2ɔ2 > ɔɔ2
+ɔ1ɔ > ɔɔ5 / _~[12345]
+ɔ3ɔ > ɔɔ3 / _~[12345]
+u1u2 > uu12
+u2u3 > uu23
+u2u > uu2 / _~[12345]
+uu1 > uu4 / _~2
+u1u1 > uu1
+u1u3 > uu5
+u3u1 > uu4
+u3u3 > uu3
+u2u2 > uu2
+u1u > uu5 / _~[12345]
+u3u > uu3 / _~[12345]
+
+[map]
+1 > ˥
+2 > ˧
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+a > a
+aa > aː
+e > e
+ee > eː
+ə > ə
+əə > əː
+ɛ > ɛ
+ɛɛ > ɛː
+i > i
+ii > iː
+o > o
+oo > oː
+ɔ > ɔ
+ɔɔ > ɔː
+u > u
+uu > uː
+b > b
+c > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+ŋ > ŋ
+ñ > ɲ
+ny > ɲ
+p > p
+r > ɾ
+s > s
+t > t
+v > v
+w > w
+y > j
+z > z
+q > k
+x > ks
+dz > d͡z
+ts > t͡s
+kp > k͡p
+gb > ɡ͡b
+mb > mb
+nd > nd
+ndz > nd͡z
+ng > ŋɡ
+ŋg > ŋɡ
+ngb > ŋɡ͡b
+ngy > ŋɡj
+m > ɱ / _[12345]?[fv]
+n > ŋ / _[12345]?[kq]
+a > ã / _[12345]?(ŋ~{K}|ñ|ny)
+aa > ãː / _[12345]?(ŋ~{K}|ñ|ny)
+e > ẽ / _[12345]?(ŋ~{K}|ñ|ny)
+ee > ẽː / _[12345]?(ŋ~{K}|ñ|ny)
+ə > ə̃ / _[12345]?(ŋ~{K}|ñ|ny)
+əə > ə̃ː / _[12345]?(ŋ~{K}|ñ|ny)
+ɛ > ɛ̃ / _[12345]?(ŋ~{K}|ñ|ny)
+ɛɛ > ɛ̃ː / _[12345]?(ŋ~{K}|ñ|ny)
+i > ĩ / _[12345]?(ŋ~{K}|ñ|ny)
+ii > ĩː / _[12345]?(ŋ~{K}|ñ|ny)
+o > õ / _[12345]?(ŋ~{K}|ñ|ny)
+oo > õː / _[12345]?(ŋ~{K}|ñ|ny)
+ɔ > ɔ̃ / _[12345]?(ŋ~{K}|ñ|ny)
+ɔɔ > ɔ̃ː / _[12345]?(ŋ~{K}|ñ|ny)
+u > ũ / _[12345]?(ŋ~{K}|ñ|ny)
+uu > ũː / _[12345]?(ŋ~{K}|ñ|ny)
+' > 0
+
+[stress]
+none
+
+[words]
+// Spanish "and"
+y i
+
+[num]
+%spellout
+1: fɔɔk
+2: bɛɛñ
+3: laa
+4: ñii
+5: taan
+6: saman
+7: zangbwaa
+8: mwɔm
+9: ebun
+10: awom[ >%a>]
+20: məwom <%m<[ >%a>]
+100: ntɛt[ a >>]
+200: mitɛt <%i<[ a >>]
+1000: tɔysini[ a >>]
+2000: tɔysini <%e<[ a >>]
+%a
+1: a =%spellout=
+7: =%spellout=
+%m
+2: məbɛɛñ
+3: məlaa
+4: məñii
+5: mətaan
+6: məsaman
+7: =%spellout=
+%i
+2: mibɛɛñ
+3: milaa
+4: miñii
+5: mitaan
+6: misaman
+7: =%spellout=
+%e
+2: ebɛɛñ
+3: elaa
+4: eñii
+5: etaan
+6: esaman
+7: =%spellout=
+
+[symbols]
+& = a
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

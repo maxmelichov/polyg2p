@@ -356,6 +356,10 @@ const RESPELL: &[(&str, &str)] = &[
     ("citroën", "sitroen"),
     ("bordeaux", "bordoo"),
     ("champagne", "šampanja"),
+    ("ruoan", "ruuan"),
+];
+/// Abbreviations that are read as words, also without their period.
+pub(crate) const WHOLE: &[(&str, &str)] = &[
     ("tri", "tohtori"),
     ("prof", "professori"),
     ("hra", "herra"),
@@ -375,7 +379,6 @@ const RESPELL: &[(&str, &str)] = &[
     ("ip", "iltapäivällä"),
     ("hki", "helsinki"),
     ("os", "osoite"),
-    ("ruoan", "ruuan"),
 ];
 /// Lower-case initialisms read letter by letter.
 const SPELLED: &[&str] = &[
@@ -1258,6 +1261,9 @@ fn enclitic_geminate(c: &[char]) -> Option<usize> {
 
 /// Phonemize one lower-case word (no sentence context).
 pub fn word(w: &str) -> String {
+    if let Some(m) = numeral_morphemes(&w.to_lowercase()) {
+        return morphemes_as_word(&m);
+    }
     merge_geminates(&word_inner(w))
 }
 
@@ -1314,7 +1320,7 @@ fn word_inner(w: &str) -> String {
     if !c.iter().any(|&x| x.is_alphabetic()) {
         return String::new();
     }
-    if let Some((_, r)) = RESPELL.iter().find(|(k, _)| *k == lw) {
+    if let Some((_, r)) = RESPELL.iter().chain(WHOLE).find(|(k, _)| *k == lw) {
         return r.split(' ').map(word).collect::<Vec<_>>().join(" ");
     }
     if let Some(r) = respell_inflected(&lw) {
@@ -2044,20 +2050,61 @@ pub fn ordinal(n: u128, case: Case) -> Option<String> {
     Some(ordinal_morphemes(n, case)?.concat())
 }
 
+/// The morphemes of an inflected or ordinal numeral written in letters (kahdeskymmenesviides, kuudenkymmenenviiden), which is read as the digits
+/// are. `None` for other words, for numerals of one morpheme and for the nominative (`numeral_parts`).
+fn numeral_morphemes(w: &str) -> Option<Vec<String>> {
+    if !["kymmen", "sada", "toista", "tuhan", "tuhat", "sata"].iter().any(|x| w.contains(x)) {
+        return None;
+    }
+    static FORMS: std::sync::OnceLock<Vec<String>> = std::sync::OnceLock::new();
+    let forms = FORMS.get_or_init(|| {
+        use Case::*;
+        let mut v = vec!["toista".to_string()];
+        for case in [Nom, Gen, Part, Ine, Ela, Ill, Ade, Abl, All, Ess, Tra] {
+            for n in CARD[1..].iter().chain(&ORD[1..]).chain([&TEN, &HUNDRED, &THOUSAND, &ORD_1, &ORD_2, &ORD_TEN, &ORD_HUNDRED]) {
+                v.push(inflect(n, case, false));
+                v.push(inflect(n, case, true));
+            }
+        }
+        v.sort_by(|a, b| b.len().cmp(&a.len()).then(a.cmp(b)));
+        v.dedup();
+        v
+    });
+    fn cut<'a>(w: &str, forms: &'a [String], out: &mut Vec<&'a String>) -> bool {
+        w.is_empty()
+            || forms.iter().filter(|f| w.starts_with(f.as_str())).any(|f| {
+                out.push(f);
+                cut(&w[f.len()..], forms, out) || {
+                    out.pop();
+                    false
+                }
+            })
+    }
+    let mut m = Vec::new();
+    if !cut(w, forms, &mut m) || m.len() < 2 || numeral_parts(&w.chars().collect::<Vec<_>>(), &mut Vec::new()) {
+        return None;
+    }
+    Some(m.into_iter().cloned().collect())
+}
+
 /// Phonemes of a numeral word given as morphemes: the stress pattern restarts
 /// at each one, as in the nominative (kˈaksɪkˌymmentævˌiːsɪ).
-fn numeral_piece(morphemes: &[String]) -> Piece {
+fn morphemes_as_word(morphemes: &[String]) -> String {
     let mut ph = String::new();
     for (k, m) in morphemes.iter().enumerate() {
         let p = word(m);
         ph.push_str(&if k == 0 { p } else { p.replace('ˈ', "ˌ") });
     }
-    Piece::Ph(merge_geminates(&assimilate_nasals(&ph)), morphemes.concat())
+    merge_geminates(&assimilate_nasals(&ph))
+}
+
+fn numeral_piece(morphemes: &[String]) -> Piece {
+    Piece::Ph(morphemes_as_word(morphemes), morphemes.concat())
 }
 
 /// The case (and cardinal / ordinal reading) a written ending after a colon
 /// stands for: 5:n, 5:ssä, 5:een, 5:ttä; 5:s, 5:nnen, 5:nnessä.
-fn colon_case(e: &str) -> Option<(Case, bool)> {
+pub(crate) fn colon_case(e: &str) -> Option<(Case, bool)> {
     Some(match e {
         "n" => (Case::Gen, false),
         "ssa" | "ssä" => (Case::Ine, false),
@@ -2118,6 +2165,10 @@ fn unit(w: &str, one: bool) -> Option<&'static str> {
         "MW" => ("megawatti", "megawattia"),
         "W" => ("watti", "wattia"),
         "GB" => ("gigatavu", "gigatavua"),
+        "kbit" => ("kilobitti", "kilobittiä"),
+        "Mbit" => ("megabitti", "megabittiä"),
+        "Gbit" => ("gigabitti", "gigabittiä"),
+        "mbar" => ("millibaari", "millibaaria"),
         "MB" => ("megatavu", "megatavua"),
         "mrd" => ("miljardi", "miljardia"),
         "milj" => ("miljoona", "miljoonaa"),
@@ -2577,6 +2628,16 @@ pub fn prenormalize(text: &str) -> Cow<'_, str> {
 #[cfg(test)]
 mod tests {
     use super::{cardinal, word};
+
+    #[test]
+    fn numerals_in_letters_are_cut() {
+        let cut = |w: &str| super::numeral_morphemes(w).map(|m| m.join("|"));
+        assert_eq!(cut("kahdeskymmenesviides").as_deref(), Some("kahdes|kymmenes|viides"));
+        assert_eq!(cut("kuudenkymmenenviiden").as_deref(), Some("kuuden|kymmenen|viiden"));
+        for w in ["satama", "toista", "kaksikymmentäviisi", "tuhansia", "kymmenen", "sadankuuma"] {
+            assert_eq!(cut(w), None, "{w}");
+        }
+    }
 
     #[test]
     fn basics() {

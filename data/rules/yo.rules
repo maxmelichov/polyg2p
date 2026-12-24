@@ -2,6 +2,8 @@
 // The letter values were written first and then checked against Wikipedia "Yoruba language" (phonology); no grammar was opened.
 // The spelling writes the three tones (acute high, grave low, unmarked mid) and vowel quality (dot below). Text typed
 // without marks is read with mid tones and plain e o s: nothing is guessed.
+// One exception: e and o have no nasal counterpart (same page), so a final en on typed without dots is ẹn ọn (awon = àwọn).
+// c is not a Yoruba letter: names keep its English value.
 // Tone letters follow the vowel: ˥ high, ˧ mid, ˩ low.
 // Numbers: 0 to 100 from the Wiktionary number module and UniNum, Google's table of number names (Ritchie et al.
 // 2019, Numeralbank copy) (àrúndínlọ́gbọ̀n 25, àádọ́rùn-ún 90); above 1000 the decimal count of the FLORES-200
@@ -15,6 +17,7 @@ minus = òdì
 range = sí
 unit_first = yes
 thousands = ,
+numbers = en-gb
 
 [classes]
 // plain vowel letters, then the same with acute, grave, macron; n is syllabic when it carries a tone mark
@@ -77,6 +80,10 @@ u > u
 {NM} > {NMP} / m_
 {NN} > {NNP} / n_
 n > 0 / {NV}{T}*_#  | {NV}{T}*_{C}
+// typed without the dot: awon, won, sugbon
+o > ɔ̃ / _{T}*n#
+e > ɛ̃ / _{T}*n#
+n > 0 / [eo]{T}*_#
 // syllabic nasals: with a tone mark, or before a consonant where no nasal vowel can be meant
 n > ŋ̩ / _{T}(g|k|p|w|h) | #_(g|k|p|w|h) | [eo]{T}*_(g|k|p|w|h)
 n > m̩ / _{T}(b|m|f) | #_(b|m|f) | [eo]{T}*_(b|m|f)
@@ -85,7 +92,10 @@ m > m̩ / _{T} | _{C}
 m > m
 n > n
 b > b
-c > t͡ʃ
+// America, Arctic; Cecilia
+c > k
+c > s / _[eiy]
+ck > k
 ch > t͡ʃ
 d > d
 f > f
@@ -217,8 +227,8 @@ $ = dọ́là
 £ = pọ́nùn
 & = àti
 + = pẹ̀lú
-° = ìwọ̀n
-= = dọ́gba
+° = dìgrí
+= = dọ́gba sí
 
 [abbrev]
 abbl = àti bẹ́ẹ̀ bẹ́ẹ̀ lọ

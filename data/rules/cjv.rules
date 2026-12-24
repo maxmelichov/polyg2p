@@ -1,0 +1,105 @@
+// Chuave (Simbu Province, Papua New Guinea), the spelling of the New Testament.
+// Sources: J. Swick, "Chuave Phonological Hierarchy" (Pacific Linguistics A-7, 1966: consonants t k b d g f s m n r w y, vowels i u e a o, allophones, syllables, stress); Wikipedia "Chuave
+// language"; E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Chuave" (R. Thurman: number words in the spelling).
+// n is ŋ before k and g, so ng is ŋɡ. A consonant and w before a vowel are one rounded consonant (dungwa). t and k are aspirated at the start of a word. Before n in a closed
+// syllable i u o a are ɪ ʊ ɔ ʌ. p is written in the texts beside b, which is the only labial stop of the phonology; it is read p.
+// Stress: every word has one or more stressed syllables in any place, and the spelling does not show them: none is marked.
+name = Chuave
+alias = chuave tjuave
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > a
+a > ʌ / _n(#|{C})
+e > e
+i > i
+i > ɪ / _n(#|{C})
+o > o
+o > ɔ / _n(#|{C})
+u > u
+u > ʊ / _n(#|{C})
+b > b
+bw > bʷ / _{V}
+d > d
+f > f
+fw > fʷ / _{V}
+g > ɡ
+gw > ɡʷ / _{V}
+k > k
+k > kʰ / #_
+kw > kʷ / _{V}
+m > m
+mw > mʷ / _{V}
+n > n
+n > ŋ / _[kg]
+p > p
+r > ɾ
+s > s
+t > t
+t > tʰ / #_
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+c > k
+h > h
+j > d͡ʒ
+l > l
+q > k
+v > v
+x > ks
+z > z
+
+[stress]
+none
+
+[num]
+%card
+0: siro
+1: towane
+2: suo
+3: suraiye
+4: suo te suo
+5: okonom koro muruo
+6: okonom koro towane
+7: okonom koro suo
+8: okonom koro suraiye
+9: okonom koro muruo koro suo te suo
+10: okonom koro koro
+11: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

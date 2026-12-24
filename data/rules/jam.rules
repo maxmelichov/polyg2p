@@ -1,0 +1,176 @@
+// Jamaican Creole (Patwa), the Cassidy-JLU spelling; common English-like spellings (cyaan, duppy, back) are read as far as rules can.
+// Sources: Wikipedia "Cassidy/JLU orthography" (letter table) and "Jamaican Patois"; APiCS Online, survey chapter "Jamaican" by
+// Farquharson (vowels ɪ ɛ a o ʊ iː aː uː ɪɛ aɪ oʊ ʊo, nasal vowels written -hn, ɹ); number words: English Wiktionary (Jamaican
+// Creole cardinal numbers), Wikivoyage "Jamaican Patois phrasebook" (how they are joined).
+// The letters again in the handout "Spelling Jamaican the Jamaican way" of the Jamaican Language Unit (2001, mona.uwi.edu/dllp).
+// Stress: S. Gooden, "The Phonology and Phonetics of Jamaican Creole Reduplication" (Ohio State, 2003), chapter 5.2: the first heavy syllable
+// (long vowel, diphthong or closed: agaam, baabi, nigl.ekful), else the last but one (suˈmadi). Words marked otherwise in the lexicon (5 to 8 %:
+// uman, wikid), and the secondary stress two syllables away, are not written. Initial b d g are often implosive; not written.
+name = Jamaican Creole
+alias = patwa patois en-jm-patwa
+script = Latn
+gold = jam_latn_broad
+thousands = ,
+decimal = paint  // the English word in this spelling, no source found
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+DC = bb dd ff gg mm nn pp ss tt
+VP = a aː ɛ i iː ɪ o u uː ʊ e ã ɛ̃ ĩ õ ʊ̃ ãː ɛ̃ː ĩː ũː õː ʌ ɔ
+O = p b t d k ɡ f v s z ʃ ʒ t͡ʃ d͡ʒ
+L = l n m
+SV = a ɛ i ɪ o u ʊ e ã ɛ̃ ĩ õ ʊ̃ ʌ ɔ
+LV = iː aː uː ãː ɛ̃ː ĩː ũː õː
+SN = m n ŋ l ɹ ɲ
+AC = p b t d k ɡ f v s z ʃ ʒ t͡ʃ d͡ʒ h m n ŋ l ɹ ɲ j w
+OC = p b t d k ɡ f v s z ʃ ʒ t͡ʃ d͡ʒ h m n
+
+[pre]
+[’ʼ] > '
+// English spellings, told by letter groups Cassidy-JLU does not have
+er > a / {V}{C}+_# | {V}{C}+_s#                       // higgler, trickster
+ie > y / {V}{C}+_#                                     // yardie
+le > l / {C}{C}_#                                      // likkle, miggle
+ea > ii / {C}_{C}                                      // peas
+qu > kw / _{V}
+
+[map]
+a > a
+aa > aː
+ai > a ɪ̯
+ay > a ɪ̯ / _~{V}
+aw > aː / _~{V}
+e > ɛ
+ee > iː
+i > ɪ
+ii > iː
+ie > ɪ̯ ɛ
+o > o
+o > a / _({DC}|ck|tch)                             // shotta, posse: the short o of English is a
+oo > uː
+ou > o ʊ̯
+ow > o ʊ̯ / _~{V}
+oy > a ɪ̯ / _~{V}
+u > ʊ
+u > ʌ / _({DC}|ck|tch|sh)                           // duppy, bruck
+uu > uː
+uo > ʊ̯ o
+ahn > ã
+aahn > ãː
+ehn > ɛ̃
+eehn > ɛ̃ː
+iehn > ɪ̯ ɛ̃
+ihn > ĩ
+iihn > ĩː
+ohn > õ
+uohn > ʊ̯ õ
+uhn > ʊ̃
+uuhn > ũː
+aihn > ã ɪ̯
+ouhn > õ ʊ̯
+ah > a / _#
+eh > ɛ / _#
+uh > ʌ / _#
+b > b
+bb > b
+c > k
+c > s / _[ei]
+ch > t͡ʃ
+ck > k
+d > d
+dd > d
+f > f
+ff > f
+g > ɡ
+gg > ɡ
+h > h
+j > d͡ʒ
+k > k
+kk > k
+l > l
+ll > l
+m > m
+mm > m
+n > n
+nn > n
+ng > ŋ
+ngg > ŋ ɡ
+nk > ŋ k
+ny > ɲ / #_{V}
+p > p
+pp > p
+ph > f
+q > k
+r > ɹ
+rr > ɹ
+s > s
+ss > s
+sh > ʃ
+t > t
+tt > t
+tch > t͡ʃ
+th > t
+v > v
+w > w
+x > k s
+y > j
+y > ɪ / {C}_# | {C}_{C}
+ey > ɪ / {C}_#
+z > z
+zh > ʒ
+' > 0
+- > 0
+
+[post]
+// a word-final l m n after a consonant is a syllable (aptl, sopm, lisn)
+{L} > {L}̩ / {O}_# | {O}_{O}#
+l > l̩ / ŋɡ_#
+// a full stop marks a heavy syllable; it is taken away again below
+0 > . / {LV}_ | (ɪ̯|ʊ̯){SV}_ | {SV}(ɪ̯|ʊ̯)_ | {SV}_{AC}+# | {SV}_{SN}{AC} | {SV}_{O}{OC}
+
+[stress]
+first / _(ɪ̯|ʊ̯)?.
+penult
+
+[final]
+. > 0
+
+[clitics]
+di a ina an fi mi yu im shi wi unu dem ar tu we se ef bot
+
+[num]
+0: zeero
+1: wan
+2: tuu
+3: chrii
+4: fuor
+5: faiv
+6: siks
+7: sebm
+8: iet
+9: nain
+10: ten
+11: lebm
+12: twelb
+13: tertiin
+14: fuotiin
+15: fiftiin
+16: sikstiin
+17: sebmtiin
+18: ietiin
+19: naintiin
+20: twenti[ >>]
+30: toti[ >>]
+40: faati[ >>]
+50: fifti[ >>]
+60: siksti[ >>]
+70: sebmti[ >>]
+80: ieti[ >>]
+90: nainti[ >>]
+100: << onjrid[ an >>]
+1000: << touzn[ >>]
+1000000: << milyan[ >>]
+
+[symbols]
+& = an

@@ -1,0 +1,98 @@
+// Koreguaje (Korebajʉ; Caquetá, Colombia) in the alphabet of the school books: ch = the voiced [d͡ʒ], c qu = [k], k = the aspirated [kʰ], t = [tʰ], ph = [pʰ], jm jn jñ =
+// voiceless [m̥ n̥ ɲ̥], j = [h], ' = [ʔ], ʉ (older ɨ, u with a line) = [ɨ], v = [β], tilde = nasal vowel; cu before a vowel = [kʷ].
+// Nasality is written once: from a tilde or m n ñ it runs on through the word until p t k r s (Young, Cook and Gralow), which is added here. It also runs back, but only inside a root (seme is all nasal,
+// see-mʉ has oral e): the spelling does not show the seam, so vowels before m n ñ stay as written. The spelling hides high and low tone.
+// Sources: F. Gralow, "Un bosquejo del idioma koreguaje" (1993; in Spanish: every letter); C. Young, D. Cook and F. Gralow, "Fonología del coreguaje" (1984; in Spanish:
+// sounds, tone, nasality); Wikipedia "Koreguaje language" (sounds, rounded consonants).
+// ju before a vowel may sound like the voiceless w ([ʍ]); it is read [hw]. r is a tap.
+// No [num]: the number words change with the class of the thing counted and Spanish ones are used; digits are read in Spanish.
+name = Koreguaje
+alias = coreguaje korebaju coe-co
+script = Latn
+thousands = .
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+V = a e i o u ɨ
+N = ã ẽ ĩ õ ũ ɨ̃
+H = m n ɲ m̥ n̥ ɲ̥
+T = h w β ʔ j d͡ʒ d͡ʒʷ
+v = a e i o u ʉ á é í ó ú ã ẽ ĩ õ ũ ʉ̃
+
+[pre]
+[ꞌʔ‘´] > ʼ
+ɨ > ʉ
+
+[map]
+a > a
+á > a
+ã > ã
+e > e
+é > e
+ẽ > ẽ
+i > i
+í > i
+ĩ > ĩ
+o > o
+ó > o
+õ > õ
+u > u
+u > w / {v}_{v}
+ú > u
+ũ > ũ
+ʉ > ɨ
+ʉ̃ > ɨ̃
+b > b
+c > k
+c > s / _[eiéíẽĩ]
+cu > kʷ / _{v}
+ch > d͡ʒ
+chu > d͡ʒʷ / _[aeiʉ]
+d > d
+f > f
+g > ɡ
+gu > ɡ / _[eiéí]
+h > 0
+j > h
+ju > hw / _[aeiʉ]
+jm > m̥
+jn > n̥
+jñ > ɲ̥
+k > kʰ
+ku > kʷʰ / _[aeiʉ]
+l > l
+ll > j
+m > m
+n > n
+ñ > ɲ
+p > p
+ph > pʰ
+qu > k / _[eiéíẽĩ]
+q > k
+r > ɾ
+ru > ɾʷ / _[aeiʉ]
+rr > r
+s > s
+su > sʷ / _[aeiʉ]
+t > tʰ
+tu > tʷʰ / _[aeiʉ]
+v > β
+w > w
+x > ks
+y > j
+z > s
+ʼ > ʔ
+- > 0
+
+[post]
+// nasality runs on to the end of the word; p t k r s stop it: jã'aja'ñe hãʔãhãʔɲẽ
+{V} >> {N} / {H}_ | {N}{T}*_
+
+[stress]
+none
+[words]
+// Spanish "and"
+y i
+

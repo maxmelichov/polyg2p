@@ -10,10 +10,13 @@
 //! kernel over per-token dynamically quantized activations (4× the MACs per
 //! instruction of f32 NEON); elsewhere they are dequantized at load.
 //!
-//! All other matrix products go through one cache-blocked `A·Bᵀ` kernel (4×4
-//! register tile, NEON on aarch64, portable fallback elsewhere), including
-//! attention, so one sentence costs about a millisecond single-threaded.
+//! All other matrix products, including attention, go through one cache-blocked kernel:
+//! `A·Bᵀ` with a 4×4 register tile of NEON on aarch64, `dense.rs` elsewhere.
 
+#[cfg(any(not(target_arch = "aarch64"), polyg2p_portable))]
+use crate::dense;
+#[cfg(all(target_arch = "aarch64", not(polyg2p_portable)))]
+use crate::kernel;
 use std::collections::HashMap;
 use std::io;
 use std::path::Path;
@@ -78,16 +81,12 @@ fn dot(a: &[f32], b: &[f32]) -> f32 {
 }
 
 /// 4 rows of A × 4 rows of B over `k` elements (k % 4 == 0): `out[r * 4 + c] = a[r] · b[c]`.
+#[cfg(all(target_arch = "aarch64", not(polyg2p_portable)))]
 #[inline(always)]
 fn tile4x4(a: [&[f32]; 4], b: [&[f32]; 4], k: usize) -> [f32; 16] {
-    #[cfg(all(target_arch = "aarch64", not(polyg2p_portable)))]
     // SAFETY: NEON is baseline on aarch64; every slice holds at least `k`
     // elements (k is a multiple of 4) and is only read.
-    unsafe {
-        tile4x4_neon(a, b, k)
-    }
-    #[cfg(any(not(target_arch = "aarch64"), polyg2p_portable))]
-    tile4x4_generic(a, b, k)
+    unsafe { tile4x4_neon(a, b, k) }
 }
 
 #[cfg(all(target_arch = "aarch64", not(polyg2p_portable)))]
@@ -139,35 +138,15 @@ unsafe fn tile4x4_neon(x: [&[f32]; 4], w: [&[f32]; 4], k: usize) -> [f32; 16] {
     }
 }
 
-#[cfg(any(not(target_arch = "aarch64"), polyg2p_portable))]
-#[inline(always)]
-fn tile4x4_generic(x: [&[f32]; 4], w: [&[f32]; 4], k: usize) -> [f32; 16] {
-    let mut a = [[0f32; 4]; 16];
-    let mut i = 0;
-    while i < k {
-        for j in 0..4 {
-            for r in 0..4 {
-                for c in 0..4 {
-                    a[r * 4 + c][j] += x[r][i + j] * w[c][i + j];
-                }
-            }
-        }
-        i += 4;
-    }
-    let mut out = [0f32; 16];
-    for j in 0..16 {
-        out[j] = a[j].iter().sum();
-    }
-    out
-}
-
 /// Rows of B kept hot in L1 per pass over A (16 rows × k ≤ 1024 × 4 B = 64 KB).
+#[cfg(all(target_arch = "aarch64", not(polyg2p_portable)))]
 const NB: usize = 16;
 
 /// `out[i, j] = a[i] · b[j] + bias[j]` for `m` rows of A and `n` rows of B of
 /// length `k`, with arbitrary row strides (`a[i]` starts at `i * sa`, etc.).
+#[cfg(all(target_arch = "aarch64", not(polyg2p_portable)))]
 #[allow(clippy::too_many_arguments)]
-fn matmul_abt(a: &[f32], sa: usize, b: &[f32], sb: usize, m: usize, n: usize, k: usize, bias: Option<&[f32]>, out: &mut [f32], so: usize) {
+pub(crate) fn matmul_abt(a: &[f32], sa: usize, b: &[f32], sb: usize, m: usize, n: usize, k: usize, bias: Option<&[f32]>, out: &mut [f32], so: usize) {
     let kmain = k - k % 4;
     let row_a = |i: usize| &a[i * sa..i * sa + k];
     let row_b = |j: usize| &b[j * sb..j * sb + k];
@@ -210,147 +189,160 @@ fn matmul_abt(a: &[f32], sa: usize, b: &[f32], sb: usize, m: usize, n: usize, k:
     }
 }
 
-// ------------------------------------------------------- int8 kernel (aarch64)
-
-/// `sdot acc, a, b`: four i32 lanes each accumulating a 4-byte dot product.
-/// Inline asm because the `vdotq_s32` intrinsic is not stable yet.
-#[cfg(target_arch = "aarch64")]
-#[inline(always)]
-unsafe fn sdot(acc: std::arch::aarch64::int32x4_t, a: std::arch::aarch64::int8x16_t, b: std::arch::aarch64::int8x16_t) -> std::arch::aarch64::int32x4_t {
-    let mut r = acc;
-    unsafe {
-        std::arch::asm!(".arch_extension dotprod", "sdot {0:v}.4s, {1:v}.16b, {2:v}.16b",
-            inout(vreg) r, in(vreg) a, in(vreg) b, options(pure, nomem, nostack));
-    }
-    r
+/// The same with `dense.rs`: the rows of B are packed first.
+#[cfg(any(not(target_arch = "aarch64"), polyg2p_portable))]
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn matmul_abt(a: &[f32], sa: usize, b: &[f32], sb: usize, m: usize, n: usize, k: usize, bias: Option<&[f32]>, out: &mut [f32], so: usize) {
+    WORK.with_borrow_mut(|Work { packed, inputs, .. }| {
+        packed.by_output(b, sb, k, n);
+        dense::product(a, sa, m, packed, bias, out, so, inputs);
+    })
 }
 
-/// 4 rows of A × 4 rows of B over `k` int8 elements (k % 16 == 0).
-#[cfg(target_arch = "aarch64")]
-#[inline(always)]
-unsafe fn tile4x4_q8(x: [&[i8]; 4], w: [&[i8]; 4], k: usize) -> [i32; 16] {
-    use std::arch::aarch64::*;
-    debug_assert!(k % 16 == 0 && x.iter().all(|s| s.len() >= k) && w.iter().all(|s| s.len() >= k));
-    unsafe {
-        let z = vdupq_n_s32(0);
-        let mut a = [z; 16];
-        let (x0, x1, x2, x3) = (x[0].as_ptr(), x[1].as_ptr(), x[2].as_ptr(), x[3].as_ptr());
-        let (w0, w1, w2, w3) = (w[0].as_ptr(), w[1].as_ptr(), w[2].as_ptr(), w[3].as_ptr());
-        let mut i = 0;
-        while i < k {
-            let p = [vld1q_s8(x0.add(i)), vld1q_s8(x1.add(i)), vld1q_s8(x2.add(i)), vld1q_s8(x3.add(i))];
-            let q = [vld1q_s8(w0.add(i)), vld1q_s8(w1.add(i)), vld1q_s8(w2.add(i)), vld1q_s8(w3.add(i))];
-            for r in 0..4 {
-                for c in 0..4 {
-                    a[r * 4 + c] = sdot(a[r * 4 + c], p[r], q[c]);
-                }
+/// `out[i, j] = sum over t of a[i, t] · b[t, j]`: `m` rows of A, `n` columns and `k` rows of B.
+#[allow(clippy::too_many_arguments)]
+fn matmul_ab(a: &[f32], sa: usize, b: &[f32], sb: usize, m: usize, n: usize, k: usize, out: &mut [f32], so: usize) {
+    #[cfg(all(target_arch = "aarch64", not(polyg2p_portable)))]
+    {
+        // B transposed, so it is a second A·Bᵀ
+        let mut t = vec![0f32; n * k];
+        for (i, row) in b.chunks(sb).take(k).enumerate() {
+            for j in 0..n {
+                t[j * k + i] = row[j];
             }
-            i += 16;
         }
-        let mut out = [0i32; 16];
-        for j in 0..16 {
-            out[j] = vaddvq_s32(a[j]);
-        }
-        out
+        matmul_abt(a, sa, &t, k, m, n, k, None, out, so);
     }
+    #[cfg(any(not(target_arch = "aarch64"), polyg2p_portable))]
+    WORK.with_borrow_mut(|Work { packed, inputs, .. }| {
+        packed.by_input(b, sb, k, n);
+        dense::product(a, sa, m, packed, None, out, so, inputs);
+    })
 }
 
-#[cfg(target_arch = "aarch64")]
-fn dot_q8(a: &[i8], b: &[i8]) -> i32 {
-    a.iter().zip(b).map(|(&x, &y)| x as i32 * y as i32).sum()
-}
-
-/// `out[r, c] = sx[r]·sw[c]·(xq[r] · wq[c]) + bias[c]` for `m` rows of `k` int8
-/// activations against `n` int8 weight rows (`k % 16 == 0`).
-#[cfg(target_arch = "aarch64")]
-fn matmul_q8(xq: &[i8], sx: &[f32], wq: &[i8], sw: &[f32], m: usize, n: usize, k: usize, bias: &[f32], out: &mut [f32]) {
-    let row_x = |i: usize| &xq[i * k..(i + 1) * k];
-    let row_w = |j: usize| &wq[j * k..(j + 1) * k];
-    let mut c0 = 0;
-    while c0 < n {
-        let c1 = (c0 + NB).min(n);
-        let mut r = 0;
-        while r + 4 <= m {
-            let xs = [row_x(r), row_x(r + 1), row_x(r + 2), row_x(r + 3)];
-            let mut c = c0;
-            while c + 4 <= c1 {
-                let ws = [row_w(c), row_w(c + 1), row_w(c + 2), row_w(c + 3)];
-                let s = unsafe { tile4x4_q8(xs, ws, k) };
-                for rr in 0..4 {
-                    for cc in 0..4 {
-                        out[(r + rr) * n + c + cc] = s[rr * 4 + cc] as f32 * sx[r + rr] * sw[c + cc] + bias[c + cc];
-                    }
-                }
-                c += 4;
-            }
-            while c < c1 {
-                for rr in 0..4 {
-                    out[(r + rr) * n + c] = dot_q8(xs[rr], row_w(c)) as f32 * sx[r + rr] * sw[c] + bias[c];
-                }
-                c += 1;
-            }
-            r += 4;
-        }
-        while r < m {
-            for c in c0..c1 {
-                out[r * n + c] = dot_q8(row_x(r), row_w(c)) as f32 * sx[r] * sw[c] + bias[c];
-            }
-            r += 1;
-        }
-        c0 = c1;
-    }
-}
-
-/// Symmetric per-row int8 quantization of `l` rows of `k` activations.
-#[cfg(target_arch = "aarch64")]
-fn quantize_rows(x: &[f32], l: usize, k: usize) -> (Vec<i8>, Vec<f32>) {
-    let mut q = vec![0i8; l * k];
-    let mut s = vec![0f32; l];
-    for r in 0..l {
-        let row = &x[r * k..(r + 1) * k];
-        let amax = row.iter().fold(0f32, |m, v| m.max(v.abs()));
-        let scale = if amax > 0.0 { amax / 127.0 } else { 1.0 };
-        s[r] = scale;
-        let inv = 1.0 / scale;
-        for (dst, v) in q[r * k..(r + 1) * k].iter_mut().zip(row) {
-            *dst = (v * inv).round().clamp(-127.0, 127.0) as i8;
-        }
-    }
-    (q, s)
-}
-
-/// Int8 weight rows with a scale per output row.
+/// Int8 weight rows with a scale per output row, as the file has them.
 struct Q8 {
-    w: Vec<i8>,
+    w: Vec<u8>,
     scale: Vec<f32>,
 }
+
+/// The working memory of the int8 encoder, kept per thread.
+#[cfg(all(target_arch = "aarch64", not(polyg2p_portable)))]
+#[derive(Default)]
+struct Work {
+    rows: kernel::Rows,
+    rows2: kernel::Rows,
+    sums: kernel::Sums,
+    /// queries and keys by column, values and attention output by row, scores, their column sums
+    q: kernel::Buf,
+    k: kernel::Buf,
+    v: kernel::Buf,
+    att: kernel::Buf,
+    sc: kernel::Buf,
+    sum: Vec<f32>,
+}
+
+/// The working memory of the float products, kept per thread.
+#[cfg(any(not(target_arch = "aarch64"), polyg2p_portable))]
+#[derive(Default)]
+struct Work {
+    /// the second factor of a product of two activations
+    packed: dense::Packed,
+    inputs: dense::Inputs,
+    rows: Vec<f32>,
+}
+
+thread_local!(static WORK: std::cell::RefCell<Work> = Default::default());
 
 /// Linear layer, weight in PyTorch layout `[out, in]`; `q` holds the int8
 /// weights when the layer runs the int8 kernel (then `w` is empty).
 pub(crate) struct Lin {
+    #[cfg(all(target_arch = "aarch64", not(polyg2p_portable)))]
     w: Vec<f32>,
-    q: Option<Q8>,
+    #[cfg(any(not(target_arch = "aarch64"), polyg2p_portable))]
+    w: dense::Packed,
+    #[cfg(all(target_arch = "aarch64", not(polyg2p_portable)))]
+    q: Option<kernel::Packed>,
     b: Vec<f32>,
     i: usize,
     o: usize,
 }
 
 impl Lin {
+    /// `w`: `[o, i]`; empty with `q`.
+    fn new(w: Vec<f32>, q: Option<Q8>, b: Vec<f32>, i: usize, o: usize) -> Lin {
+        #[cfg(all(target_arch = "aarch64", not(polyg2p_portable)))]
+        {
+            Lin { w, q: q.and_then(|q| kernel::kind().map(|k| kernel::Packed::new(k, &q.w, &q.scale, &b, o, i))), b, i, o }
+        }
+        #[cfg(any(not(target_arch = "aarch64"), polyg2p_portable))]
+        {
+            debug_assert!(q.is_none());
+            let mut packed = dense::Packed::default();
+            packed.by_output(&w, i, i, o);
+            Lin { w: packed, b, i, o }
+        }
+    }
+
     pub(crate) fn out_dim(&self) -> usize {
         self.o
+    }
+
+    /// (inputs, outputs)
+    pub(crate) fn dims(&self) -> (usize, usize) {
+        (self.i, self.o)
     }
 
     /// `y[l, o] = x[l, i] · Wᵀ + b` for `l` rows.
     pub(crate) fn apply(&self, x: &[f32], l: usize, y: &mut [f32]) {
         debug_assert_eq!(x.len(), l * self.i);
         debug_assert_eq!(y.len(), l * self.o);
-        #[cfg(target_arch = "aarch64")]
+        #[cfg(all(target_arch = "aarch64", not(polyg2p_portable)))]
         if let Some(q) = &self.q {
-            let (xq, sx) = quantize_rows(x, l, self.i);
-            matmul_q8(&xq, &sx, &q.w, &q.scale, l, self.o, self.i, &self.b, y);
-            return;
+            return WORK.with_borrow_mut(|Work { rows, sums, .. }| {
+                rows.pack_from(l, self.i, x, self.i);
+                sums.product(rows, q);
+                y.chunks_exact_mut(self.o).enumerate().for_each(|(r, y)| sums.set(r, rows, q, y));
+            });
         }
+        #[cfg(all(target_arch = "aarch64", not(polyg2p_portable)))]
         matmul_abt(x, self.i, &self.w, self.i, l, self.o, self.i, Some(&self.b), y, self.o);
+        #[cfg(any(not(target_arch = "aarch64"), polyg2p_portable))]
+        WORK.with_borrow_mut(|w| dense::product(x, self.i, l, &self.w, Some(&self.b), y, self.o, &mut w.inputs));
+    }
+}
+
+/// A table of rows read one at a time (embeddings), int8 with a scale per row or f32.
+pub(crate) struct Rows {
+    w: Vec<f32>,
+    q: Option<Q8>,
+    n: usize,
+    d: usize,
+}
+
+impl Rows {
+    /// (rows, columns)
+    pub(crate) fn dims(&self) -> (usize, usize) {
+        (self.n, self.d)
+    }
+
+    pub(crate) fn read(&self, i: usize, out: &mut [f32]) {
+        let r = i * self.d..(i + 1) * self.d;
+        match &self.q {
+            Some(q) => out.iter_mut().zip(&q.w[r]).for_each(|(o, &v)| *o = v as i8 as f32 * q.scale[i]),
+            None => out.copy_from_slice(&self.w[r]),
+        }
+    }
+
+    /// `x · row` for the rows `from..from + n`.
+    pub(crate) fn dots(&self, x: &[f32], from: usize, n: usize) -> Vec<f32> {
+        let mut row = vec![0.0; self.d];
+        (from..from + n)
+            .map(|i| {
+                self.read(i, &mut row);
+                dot(x, &row)
+            })
+            .collect()
     }
 }
 
@@ -361,6 +353,9 @@ struct Ln {
 
 impl Ln {
     fn apply(&self, x: &[f32], l: usize, d: usize, y: &mut [f32]) {
+        #[cfg(any(not(target_arch = "aarch64"), polyg2p_portable))]
+        WORK.with_borrow_mut(|w| dense::norm(&x[..l * d], &self.g, &self.b, &mut y[..l * d], &mut w.rows));
+        #[cfg(all(target_arch = "aarch64", not(polyg2p_portable)))]
         for p in 0..l {
             let xs = &x[p * d..(p + 1) * d];
             let mean = xs.iter().sum::<f32>() / d as f32;
@@ -420,8 +415,7 @@ type Tensors = HashMap<String, (Vec<usize>, Vec<f32>)>;
 fn int8_kernel() -> bool {
     #[cfg(all(target_arch = "aarch64", not(polyg2p_portable)))]
     {
-        !matches!(std::env::var("POLYG2P_INT8").as_deref(), Ok("0" | "off" | "false"))
-            && std::arch::is_aarch64_feature_detected!("dotprod")
+        kernel::kind().is_some()
     }
     #[cfg(any(not(target_arch = "aarch64"), polyg2p_portable))]
     {
@@ -475,11 +469,14 @@ pub(crate) fn load_g2pt(bytes: &[u8]) -> io::Result<(serde_json::Value, Bag)> {
             let scale = f32s(sm.offset, rows)?;
             let cols = n / rows;
             let raw = span(m.offset, n)?;
-            if use_q8 && m.shape.len() == 2 && cols % 16 == 0 {
-                q8.insert(m.name.clone(), Q8 { w: raw.iter().map(|&b| b as i8).collect(), scale });
+            if use_q8 && m.shape.len() == 2 && cols > 0 && cols % 16 == 0 {
+                q8.insert(m.name.clone(), Q8 { w: raw.to_vec(), scale });
                 t.insert(m.name.clone(), (m.shape.clone(), Vec::new()));
             } else {
-                let v: Vec<f32> = raw.iter().enumerate().map(|(i, &b)| (b as i8) as f32 * scale[i / cols]).collect();
+                let mut v = vec![0f32; n];
+                for ((v, raw), s) in v.chunks_exact_mut(cols.max(1)).zip(raw.chunks_exact(cols.max(1))).zip(&scale) {
+                    v.iter_mut().zip(raw).for_each(|(v, &b)| *v = b as i8 as f32 * s);
+                }
                 t.insert(m.name.clone(), (m.shape.clone(), v));
             }
         } else if !m.name.ends_with(".scale") {
@@ -500,13 +497,32 @@ impl Bag {
         Ok(self.take(name)?.1)
     }
 
+    /// A table read by rows; int8 tables stay int8 where the kernel runs.
+    pub(crate) fn rows(&mut self, name: &str) -> io::Result<Rows> {
+        let (s, w, q) = self.take(name)?;
+        if s.len() != 2 {
+            return Err(bad(&format!("bad shape for {name}")));
+        }
+        Ok(Rows { w, q, n: s[0], d: s[1] })
+    }
+
+    /// A linear layer that may have no offset.
+    pub(crate) fn lin_plain(&mut self, p: &str) -> io::Result<Lin> {
+        let bias = format!("{p}.bias");
+        if !self.t.contains_key(&bias) {
+            let o = self.t.get(&format!("{p}.weight")).and_then(|(s, _)| s.first().copied()).unwrap_or(0);
+            self.t.insert(bias, (vec![o], vec![0.0; o]));
+        }
+        self.lin(p)
+    }
+
     pub(crate) fn lin(&mut self, p: &str) -> io::Result<Lin> {
         let (s, w, q) = self.take(&format!("{p}.weight"))?;
         let (_, b, _) = self.take(&format!("{p}.bias"))?;
         if s.len() != 2 || b.len() != s[0] {
             return Err(bad(&format!("bad shape for {p}")));
         }
-        Ok(Lin { w, q, b, o: s[0], i: s[1] })
+        Ok(Lin::new(w, q, b, s[1], s[0]))
     }
 
     fn ln(&mut self, p: &str) -> io::Result<Ln> {
@@ -549,15 +565,19 @@ impl Encoder {
 
     /// The pos / norm / block tensors are as large as the config says (a corrupt file must not index out of range).
     fn sizes_ok(&self, cfg: &Cfg) -> bool {
+        self.fits(cfg.max_len, cfg.ff)
+    }
+
+    pub(crate) fn fits(&self, max_len: usize, ff: usize) -> bool {
         let d = self.d;
-        self.pos.len() >= cfg.max_len * d
+        self.pos.len() >= max_len * d
             && self.norm.g.len() == d
             && self.norm.b.len() == d
             && self.blocks.iter().all(|b| {
                 [&b.q, &b.k, &b.v, &b.o].iter().all(|l| l.i == d && l.o == d)
                     && b.ff1.i == d
-                    && b.ff1.o == cfg.ff
-                    && b.ff2.i == cfg.ff
+                    && b.ff1.o == ff
+                    && b.ff2.i == ff
                     && b.ff2.o == d
                     && b.ln1.g.len() == d
                     && b.ln1.b.len() == d
@@ -578,35 +598,54 @@ impl Encoder {
 
     /// The trunk over `l` rows (`x`: `[l, d]`, positions already added); returns the normalized `[l, d]`.
     pub(crate) fn run(&self, x: Vec<f32>, l: usize) -> Vec<f32> {
-        self.run_film(x, l, None)
+        self.run_at(x, l, None, None)
     }
 
-    /// `run` with feature-wise modulation after every block: `x = (1 + γ) ⊙ x + β`, where
-    /// `film[block]` holds `γ ‖ β` (`2d` values, the same for every position).
-    pub(crate) fn run_film(&self, mut x: Vec<f32>, l: usize, film: Option<&[Vec<f32>]>) -> Vec<f32> {
+    /// `run` with feature-wise modulation after every block, `x = (1 + γ) ⊙ x + β`, where `film[block]` holds `γ ‖ β`
+    /// (`2d` values, the same for every position). With `keep` the result has only the rows of those positions (ascending).
+    pub(crate) fn run_at(&self, x: Vec<f32>, l: usize, film: Option<&[Vec<f32>]>, keep: Option<&[usize]>) -> Vec<f32> {
+        assert!(keep.is_none_or(|k| !k.is_empty() && k.iter().all(|&p| p < l) && k.windows(2).all(|w| w[0] < w[1])));
+        #[cfg(all(target_arch = "aarch64", not(polyg2p_portable)))]
+        if let (Some(kind), Some(blocks)) = (kernel::kind(), self.q8_blocks()) {
+            return WORK.with_borrow_mut(|w| self.run_q8(kind, &blocks, x, l, film, keep, w));
+        }
+        self.run_f32(x, l, film, keep)
+    }
+
+    /// `run_at` on float weights: the last block computes the rows of `keep` only.
+    fn run_f32(&self, mut x: Vec<f32>, l: usize, film: Option<&[Vec<f32>]>, keep: Option<&[usize]>) -> Vec<f32> {
         let (d, heads, ff) = (self.d, self.heads, self.ff);
         let hd = d / heads;
         let scale = 1.0 / (hd as f32).sqrt();
+        // the wanted rows, moved to the front
+        let gather = |x: &mut [f32], keep: &[usize]| keep.iter().enumerate().for_each(|(r, &p)| x.copy_within(p * d..(p + 1) * d, r * d));
         let mut h = vec![0f32; l * d];
         let mut q = vec![0f32; l * d];
         let mut k = vec![0f32; l * d];
         let mut v = vec![0f32; l * d];
-        let mut vt = vec![0f32; hd * l];
         let mut sc = vec![0f32; l * l];
         let mut att = vec![0f32; l * d];
         let mut o = vec![0f32; l * d];
         let mut f1 = vec![0f32; l * ff];
+        // rows that are computed: all, or the wanted ones
+        let mut n = l;
         for (bi, b) in self.blocks.iter().enumerate() {
             b.ln1.apply(&x, l, d, &mut h);
-            b.q.apply(&h, l, &mut q);
             b.k.apply(&h, l, &mut k);
             b.v.apply(&h, l, &mut v);
-            for hh in 0..heads {
-                let hs = hh * hd;
+            // (not with the NEON tile, where the bits of a row depend on the rows beside it)
+            if let Some(keep) = keep.filter(|_| bi + 1 == self.blocks.len() && cfg!(any(not(target_arch = "aarch64"), polyg2p_portable))) {
+                gather(&mut h, keep);
+                gather(&mut x, keep);
+                n = keep.len();
+            }
+            let (x, h, q) = (&mut x[..n * d], &mut h[..n * d], &mut q[..n * d]);
+            let (sc, att, o, f1) = (&mut sc[..n * l], &mut att[..n * d], &mut o[..n * d], &mut f1[..n * ff]);
+            b.q.apply(h, n, q);
+            for hs in (0..d).step_by(hd) {
                 // scores = Q_h · K_hᵀ, softmax per row
-                matmul_abt(&q[hs..], d, &k[hs..], d, l, l, hd, None, &mut sc, l);
-                for p in 0..l {
-                    let row = &mut sc[p * l..(p + 1) * l];
+                matmul_abt(&q[hs..], d, &k[hs..], d, n, l, hd, None, sc, l);
+                for row in sc.chunks_exact_mut(l.max(1)) {
                     let mut mx = f32::MIN;
                     for s in row.iter_mut() {
                         *s *= scale;
@@ -620,25 +659,20 @@ impl Encoder {
                     let inv = 1.0 / sum;
                     row.iter_mut().for_each(|s| *s *= inv);
                 }
-                // att_h = P · V_h  (V_h transposed to [hd, l] so it is a second A·Bᵀ)
-                for t in 0..l {
-                    for j in 0..hd {
-                        vt[j * l + t] = v[t * d + hs + j];
-                    }
-                }
-                matmul_abt(&sc, l, &vt, l, l, hd, l, None, &mut att[hs..], d);
+                // att_h = P · V_h
+                matmul_ab(sc, l, &v[hs..], d, n, hd, l, &mut att[hs..], d);
             }
-            b.o.apply(&att, l, &mut o);
-            for (xi, oi) in x.iter_mut().zip(&o) {
+            b.o.apply(att, n, o);
+            for (xi, oi) in x.iter_mut().zip(&*o) {
                 *xi += oi;
             }
-            b.ln3.apply(&x, l, d, &mut h);
-            b.ff1.apply(&h, l, &mut f1);
+            b.ln3.apply(x, n, d, h);
+            b.ff1.apply(h, n, f1);
             for z in f1.iter_mut() {
                 *z = z.max(0.0);
             }
-            b.ff2.apply(&f1, l, &mut o);
-            for (xi, oi) in x.iter_mut().zip(&o) {
+            b.ff2.apply(f1, n, o);
+            for (xi, oi) in x.iter_mut().zip(&*o) {
                 *xi += oi;
             }
             if let Some(gb) = film.and_then(|f| f.get(bi)) {
@@ -650,7 +684,101 @@ impl Encoder {
                 }
             }
         }
-        self.norm.apply(&x, l, d, &mut h);
+        if let Some(keep) = keep.filter(|k| k.len() < n) {
+            gather(&mut x, keep);
+            n = keep.len();
+        }
+        h.truncate(n * d);
+        self.norm.apply(&x, n, d, &mut h);
+        h
+    }
+}
+
+/// The int8 layers of a block: q, k, v, o, ff1, ff2.
+#[cfg(all(target_arch = "aarch64", not(polyg2p_portable)))]
+type Q8Block<'a> = [&'a kernel::Packed; 6];
+
+#[cfg(all(target_arch = "aarch64", not(polyg2p_portable)))]
+impl Encoder {
+    /// The blocks, if every layer of the trunk has int8 weights of the sizes `run_q8` counts on.
+    fn q8_blocks(&self) -> Option<Vec<Q8Block<'_>>> {
+        let (d, ff) = (self.d, self.ff);
+        let lin = |l: &'_ Lin, i: usize, o: usize| l.i == i && l.o == o;
+        self.blocks
+            .iter()
+            .map(|b| {
+                let sizes = [&b.q, &b.k, &b.v, &b.o].iter().all(|l| lin(l, d, d)) && lin(&b.ff1, d, ff) && lin(&b.ff2, ff, d);
+                if !sizes {
+                    return None;
+                }
+                Some([b.q.q.as_ref()?, b.k.q.as_ref()?, b.v.q.as_ref()?, b.o.q.as_ref()?, b.ff1.q.as_ref()?, b.ff2.q.as_ref()?])
+            })
+            .collect()
+    }
+
+    /// `run_at` on int8 weights: the last block computes the rows of `keep` only.
+    #[allow(clippy::too_many_arguments)]
+    fn run_q8(&self, kind: kernel::Kind, blocks: &[Q8Block], mut x: Vec<f32>, l: usize, film: Option<&[Vec<f32>]>, keep: Option<&[usize]>, w: &mut Work) -> Vec<f32> {
+        let (d, heads, ff) = (self.d, self.heads, self.ff);
+        let hd = d / heads;
+        let scale = 1.0 / (hd as f32).sqrt();
+        let lp = l.next_multiple_of(16);
+        let Work { rows, rows2, sums, q, k, v, att, sc, sum } = w;
+        let (k, v) = (k.f32s(d * lp), v.f32s(lp * d));
+        sum.clear();
+        sum.resize(lp, 0.0);
+        for (bi, (b, [lq, lk, lv, lo, ff1, ff2])) in self.blocks.iter().zip(blocks).enumerate() {
+            let keep = keep.filter(|_| bi + 1 == blocks.len());
+            rows.pack(l, d, |r, y| kernel::norm(&x[r * d..(r + 1) * d], &b.ln1.g, &b.ln1.b, y));
+            sums.product(rows, lk);
+            sums.columns(rows, lk, k, lp);
+            sums.product(rows, lv);
+            v.chunks_exact_mut(d).take(l).enumerate().for_each(|(r, y)| sums.set(r, rows, lv, y));
+            // the rows that ask: all, or the wanted ones
+            let n = keep.map_or(l, <[usize]>::len);
+            let np = n.next_multiple_of(16);
+            if let Some(keep) = keep {
+                rows.pack(n, d, |r, y| kernel::norm(&x[keep[r] * d..(keep[r] + 1) * d], &b.ln1.g, &b.ln1.b, y));
+                for (r, &p) in keep.iter().enumerate() {
+                    x.copy_within(p * d..(p + 1) * d, r * d);
+                }
+                x.truncate(n * d);
+            }
+            let q = q.f32s(d * np);
+            sums.product(rows, lq);
+            sums.columns(rows, lq, q, np);
+            let att = att.f32s(np * d);
+            let sc = sc.f32s(lp * np);
+            for hs in (0..d).step_by(hd) {
+                // scores by key (rows) and query (columns), then the softmax over the keys
+                kernel::gemm(kind, &k[hs * lp..], lp, &q[hs * np..], np, hd, l, n, sc, np);
+                kernel::soft_columns(sc, l, n, np, scale, sum);
+                kernel::gemm(kind, sc, np, &v[hs..], d, l, n, hd, &mut att[hs..], d);
+                for p in 0..n {
+                    kernel::scale(&mut att[p * d + hs..p * d + hs + hd], 1.0 / sum[p]);
+                }
+            }
+            rows.pack_from(n, d, att, d);
+            sums.product(rows, lo);
+            x.chunks_exact_mut(d).enumerate().for_each(|(r, y)| sums.add(r, rows, lo, y));
+            rows.pack(n, d, |r, y| kernel::norm(&x[r * d..(r + 1) * d], &b.ln3.g, &b.ln3.b, y));
+            sums.product(rows, ff1);
+            rows2.pack(n, ff, |r, y| sums.relu(r, rows, ff1, y));
+            sums.product(rows2, ff2);
+            x.chunks_exact_mut(d).enumerate().for_each(|(r, y)| sums.add(r, rows2, ff2, y));
+            if let Some(gb) = film.and_then(|f| f.get(bi)) {
+                let (g, be) = gb.split_at(d);
+                for row in x.chunks_exact_mut(d) {
+                    for j in 0..d {
+                        row[j] = (1.0 + g[j]) * row[j] + be[j];
+                    }
+                }
+            }
+        }
+        let mut h = vec![0f32; x.len()];
+        for (x, h) in x.chunks_exact(d).zip(h.chunks_exact_mut(d)) {
+            kernel::norm(x, &self.norm.g, &self.norm.b, h);
+        }
         h
     }
 }
@@ -741,6 +869,15 @@ impl Tagger {
     /// know are skipped, so an unseen sub-dialect reads as its region. A model without FiLM ignores
     /// the path; an empty path on a FiLM model is the zero vector (no variety).
     pub fn forward_dialect(&self, ids: &[usize], path: &[&str]) -> Logits {
+        self.logits(ids, path, None)
+    }
+
+    /// `forward` for some positions only (ascending): row `k` of the logits belongs to position `keep[k]`.
+    pub fn forward_at(&self, ids: &[usize], keep: &[usize]) -> Logits {
+        self.logits(ids, &[], Some(keep))
+    }
+
+    fn logits(&self, ids: &[usize], path: &[&str], keep: Option<&[usize]>) -> Logits {
         let d = self.cfg.d;
         let l = ids.len();
         let mut x = vec![0f32; l * d];
@@ -765,7 +902,8 @@ impl Tagger {
                 })
                 .collect::<Vec<_>>()
         });
-        let h = self.enc.run_film(x, l, film.as_deref());
+        let h = self.enc.run_at(x, l, film.as_deref(), keep);
+        let l = keep.map_or(l, <[usize]>::len);
         let mut cons = vec![0f32; l * self.cfg.n_cons];
         let mut vow = vec![0f32; l * self.cfg.n_vow];
         let mut stress = vec![0f32; l * 2];
@@ -786,7 +924,7 @@ mod tests {
             let w: Vec<f32> = (0..i * o).map(|k| ((k * 7919) % 97) as f32 / 50.0 - 1.0).collect();
             let b: Vec<f32> = (0..o).map(|k| k as f32 / 10.0).collect();
             let x: Vec<f32> = (0..i * l).map(|k| ((k * 31) % 53) as f32 / 20.0 - 1.0).collect();
-            let lin = Lin { w: w.clone(), q: None, b: b.clone(), i, o };
+            let lin = Lin::new(w.clone(), None, b.clone(), i, o);
             let mut y = vec![0f32; l * o];
             lin.apply(&x, l, &mut y);
             for r in 0..l {
@@ -813,35 +951,6 @@ mod tests {
 #[cfg(test)]
 mod bench {
     use super::*;
-    #[cfg(target_arch = "aarch64")]
-    #[test]
-    fn int8_matmul_matches_f32() {
-        let (m, n, k) = (7, 13, 192);
-        let x: Vec<f32> = (0..m * k).map(|i| ((i * 37 % 101) as f32 / 50.0 - 1.0) * 3.0).collect();
-        let w: Vec<f32> = (0..n * k).map(|i| ((i * 53 % 97) as f32 / 48.0 - 1.0) * 0.1).collect();
-        let b: Vec<f32> = (0..n).map(|i| i as f32 * 0.01).collect();
-        // per-row weight quantization, as the exporter does
-        let mut wq = vec![0i8; n * k];
-        let mut sw = vec![0f32; n];
-        for j in 0..n {
-            let row = &w[j * k..(j + 1) * k];
-            let amax = row.iter().fold(0f32, |a, v| a.max(v.abs()));
-            sw[j] = amax / 127.0;
-            for (d, v) in wq[j * k..(j + 1) * k].iter_mut().zip(row) {
-                *d = (v / sw[j]).round() as i8;
-            }
-        }
-        let mut want = vec![0f32; m * n];
-        matmul_abt(&x, k, &w, k, m, n, k, Some(&b), &mut want, n);
-        let (xq, sx) = quantize_rows(&x, m, k);
-        let mut got = vec![0f32; m * n];
-        matmul_q8(&xq, &sx, &wq, &sw, m, n, k, &b, &mut got);
-        let scale = want.iter().fold(0f32, |a, v| a.max(v.abs()));
-        for (g, w) in got.iter().zip(&want) {
-            assert!((g - w).abs() < 0.02 * scale, "{g} vs {w}");
-        }
-    }
-
     #[test]
     #[ignore]
     fn kernel_gflops() {
@@ -849,7 +958,7 @@ mod bench {
             let w: Vec<f32> = (0..i * o).map(|k| ((k * 7919) % 97) as f32 / 50.0 - 1.0).collect();
             let b = vec![0f32; o];
             let x: Vec<f32> = (0..i * l).map(|k| ((k * 31) % 53) as f32 / 20.0 - 1.0).collect();
-            let lin = Lin { w, q: None, b, i, o };
+            let lin = Lin::new(w, None, b, i, o);
             let mut y = vec![0f32; l * o];
             let reps = 50;
             let t0 = std::time::Instant::now();
@@ -932,5 +1041,26 @@ mod film {
         assert_eq!(v(&["colloquial", "LEV", "ar-xx"]), v(&["colloquial", "LEV"]));
         // an unknown region reads as plain colloquial
         assert_eq!(v(&["colloquial", "EG", "ar-eg"]), v(&["colloquial"]));
+    }
+
+    /// The rows asked for are those of the full run, also with a variety. (Not with the NEON tile, where the bits of a row depend
+    /// on the rows beside it.)
+    #[cfg(any(not(target_arch = "aarch64"), polyg2p_portable))]
+    #[test]
+    fn some_rows_are_those_of_the_full_run() {
+        let tg = tiny();
+        let ids = [2usize, 1, 2, 0, 1, 2, 2];
+        for path in [&[][..], &["msa"], &["colloquial", "LEV"]] {
+            let full = tg.logits(&ids, path, None);
+            for keep in [&[0usize][..], &[6], &[3], &[0, 6], &[1, 2, 5], &[0, 1, 2, 3, 4, 5, 6]] {
+                let part = tg.logits(&ids, path, Some(keep));
+                assert_eq!(part.len, keep.len());
+                for (part, full) in [(&part.cons, &full.cons), (&part.vow, &full.vow), (&part.stress, &full.stress)] {
+                    let n = full.len() / ids.len();
+                    let want = keep.iter().flat_map(|&p| &full[p * n..(p + 1) * n]).map(|v| v.to_bits());
+                    assert!(part.iter().map(|v| v.to_bits()).eq(want), "{path:?} {keep:?}");
+                }
+            }
+        }
     }
 }

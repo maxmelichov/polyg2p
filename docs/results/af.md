@@ -53,4 +53,39 @@ real gain: **parity**, not an improvement. The remaining misses fall into groups
 Single vowel letters: open syllable (one consonant then a vowel) long (`a` `ɑː`, `e` `iə`, `o` `ʊə`, `u` `y`) when stressed, short
 otherwise (`ɐ ɛ ə ɔ œ`); `i` is `ə` when closed. Digraphs and trigraphs as listed in the module header (`eu ui ou ei ie oe`,
 `eeu ooi oei aai`, `eë ië oë oeë`). `g`/`ch` `x`, `v` `f`, `w` `v`, `sj` `ʃ`, `-tjie` `ki`, `ng` `ŋ`; `b d` become `p t` at the end of a
-word and before a consonant (not after `r`). `'n` is `ə`. `cardinal`: `een en twintig`, `honderd en een`, `duisend`.
+word and before a consonant (not after `r`). `'n` is `ə`. Stress: first syllable, after the unstressed prefixes
+(`be- ge- ver- her- ont- onge-`), and on the stressed loan suffixes `-eer -ering -iteit -ent -aal -ant -ier` after one
+consonant (not in native compounds such as `moedertaal`, `binnekant`). `cardinal`: `een en twintig`, `honderd en een`, `duisend`.
+
+## 2026-12-23
+
+* Abbreviations are read in full: *bv. ens. asb. bl. etc. mnr. mev. d.w.s. m.a.w. a.g.v. i.p.v. v.C. n.C.* (Afrikaans Wikipedia "Afkorting", which says they are always
+  read so; Wiktionary; d.w.s.: Afrikaans Wiktionary). Before, the letters were read as a word.
+* Ordinals in digits: *4de* vierde, *1ste* eerste, *21ste* een en twintigste (number list of Wiktionary); before, *de* was read as a word.
+* *sh* of names is `ʃ` at the ends of a word and before a consonant (*Bush, Show, Bishkek*); *huishoudelik* keeps s + h. *NSA-hoof* spells the acronym.
+* Abbreviations of the list of af.wikipedia.org Afkorting: `a.s. jl. e.a. e.d. e.d.m. afd. afb. fig.`
+
+## 2026-12-23: sources in the language itself
+
+Abbreviations `n.v.t. vm. nm. genl.` (Afrikaans Wiktionary and Wikipedia), and `R50`, `R3,5 miljoen`: rand after the
+number. WikiPron development words unchanged.
+
+## Stress of loans, voice at seams, letter names (2026-12-23)
+
+- The dictionaries have no stress, and the tool that places it puts most loans on the first syllable. A list of Romance and Greek endings now moves the mark: `Afrikaans`, `biblioteek`, `publikasie`, `polisie`, `politiek`,
+  `kultuur`, `direkteur`, `Januarie`, `ekonomie`, `museum`; adjectives in *-iese* have it on the syllable before (`ekonomiese`, `politiese`; not `presiese`, `verliese`, `adviese`). *on-* before *be- ver- ont- her-* and *mis-* before a verb leave it to the stem (`onbekend`, `misken`, `misverstaan`);
+  nouns and adjectives keep it on *mis-* (`misdryf`, `mistig`). A compound with a loan as its last part keeps the stress of the first part (`treinstasie`, `watertemperatuur`): by a list of about 50 such loans in `src/af.rs`. The vowels do not change.
+- *b d* before a voiceless consonant are `p t` (`aandklok`, `veldfliek`, `subsidie`).
+- *dj* at the start is `dʒ` (`djy`, `djou`), as *tj* is `tʃ`.
+- `tools/collapse_af.py` folds two spellings of the gold: `uə̯` with `ʊə̯` for *oo*, and `w` with `v` after `t k s d` (Wikipedia, "Afrikaans phonology").
+- Letters are said as *bee, see, dee, gee, jee, pee, tee, vee, wee* with the vowel of *ee*, `iə` (`P` `piə`, `V` `fiə`).
+
+Both parts are development figures: the second was not read, but every candidate rule was scored on it too.
+
+| Development words | before | scoring fold only | now |
+|---|---|---|---|
+| 1,360, errors read | 84.71 % | 85.00 % | 85.96 % |
+| 716, errors not read | 88.55 % | 89.11 % | 89.66 % |
+| all 2,076 | 86.03 % | 86.42 % | 87.24 % |
+
+The word list has no stress marks. Main stress against the marked words of English Wiktionary (1,256 words): 76.9 % to 80.5 % (817 read), 82.5 % to 82.9 % (439 not read): nearly all of the gain is on the words that were read.

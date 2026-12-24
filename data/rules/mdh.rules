@@ -1,7 +1,8 @@
 // Maguindanaon (Maguindanao), the variety of the published word lists (l kept, not r).
-// Sources: Wikipedia "Maguindanao language" (phonology, numerals); omniglot.com, numbers in Maguindanao.
+// Sources: Wikipedia "Maguindanao language" (phonology, numerals); B. Van Zante in E. Chan, "Numeral Systems of the World's
+// Languages" (Numeralbank copy); miliun: Wiktionary. 0 siru is the Spanish loan of the neighbours; no source was found for it.
 // What the spelling does not show: e is ə (e and o of loans are written i and u). Stress is on the penult, on the last
-// syllable when the penult is ə.
+// syllable when the penult is ə: an assumption, no source cited here has a rule (Van Zante's list has isˈa, duˈa, limˈa).
 name = Maguindanaon
 alias = maguindanao mdh-ph
 script = Latn
@@ -10,6 +11,7 @@ status = indicative
 apostrophe = ʼ
 decimal = puntu
 thousands = ,
+numbers = tl
 minus = minus
 
 [classes]
@@ -17,6 +19,10 @@ V = a e i o u á é í ó ú à è ì ò ù â ê î ô û
 C = b c d f g h j k l m n ñ p q r s t v w x y z
 P = b d ɡ k l m n ŋ ɲ p ɾ r s t h j w ʔ t͡s t͡ʃ d͡ʒ
 VP = a e ɛ i o u ə ɨ ɪ ʊ
+
+[pre]
+// the saltillo letter and the phonetic sign for the glottal stop
+[ꞌʔ] > ʼ
 
 [map]
 a > a
@@ -113,6 +119,7 @@ final
 su sa na a u i nu
 
 [words]
+mga maŋˈa
 km kilumˈitɾu
 kg kˈilu
 
@@ -128,12 +135,12 @@ kg kˈilu
 8: walu
 9: siaw
 10: sapulu[ enggu >>]
-20: << pulu[ enggu >>]
+20: << pulu[ >>]
 100: magatus[ enggu >>]
 200: << gatus[ enggu >>]
 1000: sangibu[ enggu >>]
 2000: << ngibu[ enggu >>]
-1000000: << milyun[ enggu >>]
+1000000: << miliun[ enggu >>]
 
 [symbols]
 % = pursintu
@@ -178,3 +185,14 @@ w = dobolju
 x = eks
 y = waj
 z = zi
+
+[units]
+// words: the words of Filipino (Unicode CLDR, fil) and Waray and Ilocano (Wiktionary, the translations of kilometre, centimetre, gram, litre)
+// the accent keeps the stress of the loan off the last syllable
+km = kilumítru
+m = mítru
+cm = sintimítru
+mm = milimítru
+kg = kilo
+g = gramo
+l = lítru

@@ -1,0 +1,13 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/gd.tsv; number words: data/rules/gd.rules)
+1	7 + 8 = 15	a seachd agus a h-ochd co-ionann ri a còig deug	rows plus eq
+1	25%	fichead 's a còig às a' cheud	rows percent
+1	50%	caogad às a' cheud	rows percent
+1	20 ± 3	fichead plus minus a trì	rows pm
+1	25 < 12	fichead 's a còig nas lugha na a dhà dheug	rows lt
+1	25 > 5	fichead 's a còig nas motha na a còig	rows gt
+1	5 × 3	a còig iomadaich a trì	rows times
+1	15 ÷ 3	a còig deug roinn a trì	rows div
+1	#7	àireamh a seachd	rows hash
+1	3 & 5	a trì agus a còig	rows amp
+4	3.5	a trì puing a còig	rows decimal
+4	12.7	a dhà dheug puing a seachd	rows decimal

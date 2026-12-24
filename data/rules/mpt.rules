@@ -1,0 +1,91 @@
+// Mian or Mianmin (Telefomin District, Sandaun Province, Papua New Guinea), the spelling of the New Testament.
+// Sources: Wikipedia "Mian language" (sounds with their letters, allophones, tones, after S. Fedden 2011); J. Smith and P. Weston, "Mianmin phonemes and tonemes" (1974, pages in the Rosetta Project: letters; tone is not to be written).
+// aa is the pharyngealised aˤ, e ɛ, ng ŋ. At the start of a word b g gw are mb ŋɡ ŋɡʷ, at its end b is p. o is ɔ before a voiceless stop or ŋ at the end of the syllable.
+// Mian has five tones, which the spelling leaves out, and no stress that tells words apart.
+// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Mian
+alias = mian mianmin
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > a
+aa > aˤ
+ai > ai̯
+au > au̯
+e > ɛ
+ei > ɛi̯
+i > i
+o > o
+o > ɔ / _([ptkb]|ng)(#|{C})
+ou > ou̯
+u > u
+b > b
+b > mb / #_
+b > p / _#
+d > d
+f > f
+g > ɡ
+g > ŋɡ / #_
+gw > ɡʷ
+gw > ŋɡʷ / #_
+h > h
+k > k
+kw > kʷ
+l > l
+m > m
+n > n
+ng > ŋ
+ngg > ŋɡ
+s > s
+t > t
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+c > k
+j > d͡ʒ
+p > p
+q > k
+r > ɾ
+v > v
+x > ks
+z > z
+
+[stress]
+none
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

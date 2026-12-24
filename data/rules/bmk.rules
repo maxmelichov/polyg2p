@@ -1,0 +1,97 @@
+// Ghayavi or Boianaki (Milne Bay Province, Papua New Guinea), the spelling of the New Testament.
+// Sources: E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Ghayavi" (R. Petersen and G. Lean: a table of the letters with their sounds in IPA, number words); Wikipedia "Ghayavi language" (sounds, stress).
+// gh is ɣ, gw kw are rounded, r is ɾ, y j. Stress: the last syllable but one, with a few exceptions that are not written.
+// Numbers up to ten and twenty, others in Tok Pisin; the word for 0 is the Tok Pisin one.
+name = Ghayavi
+alias = ghayavi boianaki
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > ɑ
+e > e
+i > i
+o > o
+u > u
+b > b
+d > d
+g > ɡ
+gh > ɣ
+gw > ɡʷ
+k > k
+kw > kʷ
+m > m
+n > n
+p > p
+r > ɾ
+s > s
+t > t
+v > v
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+h > h
+j > d͡ʒ
+l > l
+q > k
+x > ks
+z > z
+
+[stress]
+mono = no
+penult
+
+[num]
+%card
+0: siro
+1: sago
+2: ruwa
+3: aroba
+4: ruwa ma ruwa
+5: miikovi
+6: kumaneva sago
+7: kumaneva ruwa
+8: kumaneva aroba
+9: kumaneva ruwa ma ruwa
+10: ima ruwa
+11: =%none=
+20: koroto sago
+21: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

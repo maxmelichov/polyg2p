@@ -1,0 +1,104 @@
+// Tat of Azerbaijan (Muslim Tat), in the Latin alphabet of the 1990s, which is that of Azerbaijani.
+// Sources: Wikipedia "Tat language (Caucasus)" (sounds of the Apsheron dialect, k palatal before front vowels), "Tat alphabet" (the letters, table of
+// correspondence with the older alphabets), "Azerbaijani alphabet" (values of the letters: q ɡ, g ɟ, ğ ɣ, ə æ, ı ɯ).
+// The Cyrillic spelling of the Mountain Jews (Judeo-Tat, jdt) is another language here and is not read.
+// Numbers: numeralbank/channumerals "Tati" (W. Schulze; CC BY 4.0), a dialect with wæ(ki) for one, written with the letters of the alphabet and w:
+// tens by twenties from 60 (səbist, səbistdəh, çarbist). From 31 on the source has round numbers only: the unit is put after them.
+// The stress is not described in the sources: none.
+// 0 is read in Azerbaijani; this is our choice, no source for the language says so.
+name = Tat
+alias = muslim-tat caucasian-tat tati-azerbaijan
+script = Latn
+numbers = az
+status = unmeasured
+dotless_i = yes
+
+[classes]
+F = e ə i ö ü é
+
+[pre]
+ә > ə
+ǝ > ə
+i̇ > i
+
+[map]
+a > ɑ
+â > ɑ
+b > b
+c > d͡ʒ
+ç > t͡ʃ
+d > d
+e > e
+é > e
+ə > æ
+f > f
+g > ɟ
+ğ > ɣ
+h > h
+x > x
+ı > ɯ
+i > i
+î > i
+j > ʒ
+k > k
+k > c / _{F}
+q > ɡ
+l > l
+m > m
+n > n
+o > o
+ö > œ
+p > p
+r > r
+s > s
+ş > ʃ
+t > t
+u > u
+ü > y
+v > v
+w > w
+y > j
+z > z
+’ > 0
+' > 0
+
+[stress]
+none
+
+[num]
+1: wəki
+2: dü
+3: sə
+4: çar
+5: panc
+6: şəş
+7: həft
+8: həşt
+9: nüh
+10: dəh
+11: dəhwək
+12: dəh>>
+20: bist
+21: bistiwək
+22: bisti>>
+30: si
+31: si wək
+32: si >>
+40: çül
+41: çül wək
+42: çül >>
+50: pəncah
+51: pəncah wək
+52: pəncah >>
+60: səbist
+61: səbist wək
+62/60: səbist >>
+70/60: səbist>>
+80: çarbist
+81: çarbist wək
+82/80: çarbist >>
+90/80: çarbist>>
+100: sad[ >>]
+200: <<sad[ >>]
+1000: həzar[ >>]
+2000: <<həzar[ >>]

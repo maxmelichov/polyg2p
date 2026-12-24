@@ -1,0 +1,56 @@
+# Danish (da): signs, dates, times, codes and file names as they are spoken.
+key	words	note	source
+pm	plus minus		CLDR annotations da (plus/minus)
+ge	større end eller lig med	in a full sentence: er større end eller lig med	da.wikipedia Ulighed (matematik) (læses er større end eller lig med); CLDR annotations da
+le	mindre end eller lig med	in a full sentence: er mindre end eller lig med	da.wikipedia Ulighed (matematik); CLDR annotations da
+gt	større end		da.wikipedia Ulighed (matematik); CLDR annotations da
+lt	mindre end		da.wikipedia Ulighed (matematik); CLDR annotations da
+ne	ikke lig med		CLDR annotations da
+approx	cirka	also omtrent	CLDR annotations da (cirka, omtrent)
+times	gange		CLDR annotations da (gange)
+times_dim	gange		CLDR annotations da (gange)
+div	divideret med		CLDR annotations da (dividere)
+eq	lig med	also er lig med, er	CLDR annotations da
+plus	plus		CLDR annotations da
+minus	minus		CLDR annotations da
+hash	nummer	before a number; before a word: hashtag	CLDR annotations da (nummer, hashtag)
+percent	procent	after the number	CLDR units da
+permille	promille	after the number	CLDR units da
+degc	grad celsius|grader celsius	one|other, after the number	CLDR units da
+degf	grad fahrenheit|grader fahrenheit	one|other, after the number	CLDR units da
+deg	grad|grader	one|other, after the number	CLDR units da
+at	snabel-a		CLDR annotations da; da.wikipedia Snabel-a
+amp	og		CLDR annotations da (og)
+slash	skråstreg	also slash	CLDR annotations da
+underscore	underscore	also bundstreg, understreg	da.wikipedia Underscore
+dot	punktum		CLDR annotations da
+dash	-	silent in codes; named bindestreg when an address or a file name is spelled out	da.wikipedia Bindestreg
+colon_scale	til	1:X = en til X	da.wikipedia Målestoksforhold (1:X udtales en til X)
+colon_score	-	a score has no word: tre to	-
+range	til		da.wikipedia Tankestreg (i betydningen fra … til)
+range_date	fra … til		da.wikipedia Tankestreg; CLDR dates da, interval Md
+range_cue	side;siden;sider;siderne;kapitel;kapitler;linje;linjer;nummer;numre;artikel;artikler;plads;pladser;bind;uge;uger;år;årene;vers	nouns that number things	ordinary usage
+ratio_cue	målestok;målestoksforhold;forhold;forholdet;format		da.wikipedia Målestoksforhold
+sq2	kvadratmeter	the same in singular and plural	CLDR units da
+cube	kubikmeter	the same in singular and plural	CLDR units da
+decimal	komma		CLDR numbers da
+thousands	.	also a space	CLDR numbers da
+date_order	dmy		CLDR dates da (d.M)
+date_form	{day_ord} {month}[ {year}]	with the article: den treogtyvende september	CLDR dates da (d. MMMM y)
+months	januar;februar;marts;april;maj;juni;juli;august;september;oktober;november;december		CLDR dates da
+weekdays	man|ma=mandag;tirs|tir|ti=tirsdag;ons|on=onsdag;tors|tor|to=torsdag;fre|fr=fredag;lør|lø=lørdag;søn|sø=søndag		CLDR dates da
+date_cue	den;d.;til;fra;fra og med;til og med;senest;siden;inden;før;efter		ordinary usage
+time_full	{h}	klokken nitten; the hour is neuter: et, enogtyve	da.wikipedia Klokkeslæt (klokken fem)
+time_form	{h} {m}	nitten tredive; doubtful for minutes under ten: fjorten nul fem	ordinary usage
+time_zero	nul {m}	doubtful: also nul nul femten	ordinary usage
+time_cue	kl;kl.;klokken	the time is written with a point or a colon: kl. 19.30	da.wikipedia Klokkeslæt (kl. 5 = klokken fem)
+hour_word	unknown	klokken stands before the time	-
+duration_form	{m} minutter {s} sekunder	one: minut, sekund (neuter); hours: time, timer (common)	CLDR units da
+half	en halv	after a whole number: og en halv; halvanden for 1½	ordinary usage
+quarter	en kvart	before a noun (en kvart liter); alone or with af: en fjerdedel	da.wiktionary kvart
+threequarter	trekvart	before a noun (trekvart liter); alone or with af: tre fjerdedele	ordinary usage
+number_abbr	nr.=nummer;Nr.=nummer;№=nummer		ordinary usage; CLDR annotations da (nummer)
+abbr	dr.=doktor;prof.=professor;hr.=herr;Skt.=sankt;s.=side;kap.=kapitel;afd.=afdeling;tlf.=telefon;kl.=klokken;ca.=cirka;f.eks.=for eksempel;fx=for eksempel;bl.a.=blandt andet;osv.=og så videre;m.v.=med videre;mv.=med videre;m.m.=med mere;etc.=etcetera;dvs.=det vil sige;pga.=på grund af;vedr.=vedrørende;evt.=eventuelt;inkl.=inklusive;ekskl.=eksklusive;jf.=jævnfør;mht.=med hensyn til;pct.=procent;maks.=maksimum;min.=minimum;stk.=styk;f.Kr.=før Kristus;e.Kr.=efter Kristus	hr. before a name sounds like herr; pH by letters: pe hå; dr., prof., Skt., afd., maks., stk. are ordinary usage	da.wiktionary (s., ca., f.eks., fx, bl.a., osv., mv., etc., dvs., vedr., evt., inkl., tlf., jf., pct., mht.); CLDR dates da
+million_abbr	mio.=million|millioner;mio=million|millioner;mia.=milliard|milliarder;mia=milliard|milliarder;M=million|millioner;bn=milliard|milliarder;t.kr.=tusind kroner;k=tusind		CLDR numbers da, long and short compact forms (mio., mia.)
+ext_said	unknown	no page found that says which are read as words	-
+section	paragraf	the word for § before a number	CLDR annotations da

@@ -1,0 +1,118 @@
+// Mara (Lakher; Mizoram, Chin State), the Latin alphabet of R. A. Lorrain in its present form with â.
+// Sources: Laiu Fachhai, "Mara ṭawng" (Vanglaini, 18 May 2026: the 16 vowel signs beside English and Mizo words, three tones, final h the low tone);
+// F. W. Savidge, "A Grammar and Dictionary of the Lakher Language" (1908, archive.org: table of pronunciation); https://en.wikipedia.org/wiki/Mara_language
+// (consonants, vowels, zy = older zeu).
+// Vowels: a ʌ (sun), â ɑ (father), aw ɔ (awl), e ɛ (tell), i ɪ (sit), ô o, o ɒ (pot), ao u (too), ie i (pi); y is ø: it stands for Savidge's eu (French feu)
+// and is near "bay"; yu is "not far from Mizo o" and read o; its exact sound is open.
+// Notation: hm hn hr hl are m̥ n̥ r̥ l̥, ngh ŋ̊ (h behind ng: Savidge); s z before i are ɕ ʑ; final h is the tone ˩ behind the syllable (short vowel in Savidge). The other two tones are not
+// written. The alphabet has no j: ch is t͡ɕ. No stress in the sources.
+// Numbers: L. G. Löffler and Naw Veronica in Chan's "Numeral Systems of the World's Languages" (sâ- with the counting forms, hlei for 11 to 19, tens with sy); h where Naw
+// Veronica has the low tone, in 3, 4, 5 and 10. From 21: Savidge's system (tens with sy, older sheu, hundreds za, thousands sâ, nata between the parts).
+// 1 and 1000 are told apart by the tone only (Naw Veronica in Chan's lists: 1000 low), so 1000 is written sâh here.
+// 0 is read in English; this is our choice, no source for the language says so.
+name = Mara
+alias = lakher mara-chin
+script = Latn
+thousands = ,
+numbers = en-in
+status = unmeasured
+
+[classes]
+V = a â e i o ô u y
+C = b c d f g h j k l m n p r s t v w z
+
+[pre]
+ā > â
+ō > ô
+h > H / {V}_(#|[bcdfgjkpstvz]|-)
+h > H / aw_(#|[bcdfgjkpstvz]|-)
+// h before h or before l m n r with another consonant or h of its own
+h > H / ({V}|aw)_h
+
+[map]
+a > ʌ
+â > ɑ
+aw > ɔ
+âw > ɔ
+ao > u
+ai > ʌi̯
+âi > ɑi̯
+e > ɛ
+ei > ei̯
+i > ɪ
+ia > ia
+ie > i
+o > ɒ
+ô > o
+u > u
+ua > ua
+y > ø
+yu > o
+b > b
+ch > t͡ɕ
+chh > t͡ɕʰ
+d > d
+f > f
+h > h
+hl > l̥
+hm > m̥
+hn > n̥
+hr > r̥
+ngh > ŋ̊
+k > k
+kh > kʰ
+l > l
+m > m
+n > n
+ng > ŋ
+p > p
+ph > pʰ
+r > r
+s > s
+s > ɕ / _i
+t > t
+th > tʰ
+v > v
+z > z
+z > ʑ / _i
+H > ˩
+// foreign names
+c > k
+g > ɡ
+j > d͡ʑ
+q > k
+w > w
+x > ks
+('|’|ʼ|-) > 0
+
+[stress]
+none
+
+[num]
+%main
+1: sâkha
+2: sâno
+3: sâthôh
+4: sâpalih
+5: sâpangawh
+6: sâcharu
+7: sâsari
+8: sâcharie
+9: sâchaki
+10: sâhrawh
+11: sâhrawh hlei>%u>
+20: sy<%u<[ nata >>]
+100: za <%u<[ nata >>]
+1000/1000: sâh <%u<[ nata >>]
+%u
+1: kha
+2: no
+3: thôh
+4: palih
+5: pangawh
+6: charu
+7: sari
+8: charie
+9: chaki
+10: hrawh
+11: =%main=

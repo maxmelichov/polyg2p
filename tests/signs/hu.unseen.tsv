@@ -1,0 +1,7 @@
+# type, input, expected words, source
+1	7 ≠ 5	hét nem egyenlő öt	hu.wikipedia.org, Matematikai szimbólumok listája
+1	−12 °C	mínusz tizenkét Celsius-fok	CLDR main/hu.xml units
+2	március 4-től április 19-ig	március negyedikétől április tizenkilencedikéig	ordinary usage
+3	7:00	hét óra	CLDR annotations/hu.xml
+5	3 : 2	három kettő	-
+11	5°	öt fok	CLDR annotations/hu.xml

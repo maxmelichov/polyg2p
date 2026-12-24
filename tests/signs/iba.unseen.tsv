@@ -1,0 +1,4 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/iba.tsv; number words: data/rules/iba.rules)
+1	50%	lima puluh peratus	rows percent
+4	8.3	lapan titik tiga	rows decimal
+9	8 €	lapan euro	rows eur

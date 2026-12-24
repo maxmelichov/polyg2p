@@ -1,0 +1,177 @@
+// Louisiana Creole (Kouri-Vini) in the recent popular spelling with é è ê, sh, dj, æ, œ; c, q and x are not in its alphabet.
+// Sources: Wikipedia "Louisiana Creole" (letter table with IPA, digraphs, nasals, numbers); APiCS Online, survey 53, "Louisiana Creole"
+// (contextual nasalization); louisianacreoledictionary.com, lesson "Numbers" (tens and units side by side: 35 "trann-senk", 101 "san-en").
+// an am en em are ɑ̃, in im ɛ̃, on om ɔ̃, un um œ̃ before a consonant or at the end; before a vowel the n or m is a consonant.
+// A vowel before a doubled n is oral here except o, ò (ɔ̃n, ɑ̃n): the sources call that nasalization automatic and spell it both ways.
+// r is the tap ɾ. No stress description was found; final stress as in the other French-based creoles of the region.
+name = Louisiana Creole
+alias = lou-us kouri-vini
+script = Latn
+gold = lou_latn_broad
+thousands = ,
+
+[classes]
+V = a e i o u á à â é è ê í ì î ó ò ô û æ œ
+C = b c ç d f g h j k l ñ p q r s t v w x y z
+
+[map]
+a > a
+á > a
+à > a
+â > a
+æ > æ
+b > b
+bb > b
+c > k
+c > s / _[eiéèêíìî]
+ç > s
+ch > t͡ʃ
+tch > t͡ʃ
+d > d
+dj > d͡ʒ
+e > ə
+é > e
+è > ɛ
+ê > e
+f > f
+ff > f
+g > ɡ
+gn > ɲ
+h > h
+i > i
+í > i
+ì > ɪ
+î > i
+iy > ij
+j > ʒ
+k > k
+kk > k
+l > l
+ll > l
+m > m
+mm > m
+n > n
+nn > n
+ñ > ɲ
+o > o
+ó > o
+ò > ɔ
+ô > o
+œ > œ
+ou > u
+p > p
+pp > p
+q > k
+qu > k
+r > ɾ
+rr > ɾ
+s > s
+ss > s
+sh > ʃ
+t > t
+tt > t
+u > y
+û > y
+v > v
+w > w
+x > ks
+y > j
+z > z
+' > 0
+an > ɑ̃ / _{C} | _# | _m
+ân > ɑ̃ / _{C} | _#
+en > ɑ̃ / _{C} | _# | _m
+ên > ɑ̃ / _{C} | _#
+am > ɑ̃ / _[bp]
+em > ɑ̃ / _[bp]
+in > ɛ̃ / _{C} | _# | _m
+im > ɛ̃ / _[bp] | _#
+ìnn > ɪn
+on > ɔ̃ / _{C} | _# | _m
+onn > ɔ̃n
+om > ɔ̃ / _[bp]
+ònn > ɑ̃n
+un > œ̃ / _{C} | _#
+unn > œ̃n
+um > œ̃ / _[bp]
+ènn > ɛ̃n / #_#
+
+[stress]
+final
+
+[words]
+bonjou bɔ̃ʒˈu
+
+[clitics]
+mo to li nou vouzòt yé mô tô sô nô la le lê a é apé ap té sé sa ki ké dan pou si pa avèk
+
+[num]
+0: zéro
+1: un
+2: dé
+3: trwa
+4: kat
+5: sink
+6: sis
+7: sèt
+8: wit
+9: nèf
+10: dis
+11: onz
+12: douz
+13: trèz
+14: katòrz
+15: kinz
+16: sèz
+17: disèt
+18: dizwit
+19: diznèf
+20: vin[ in]
+22: vin >>
+30: trent[ in]
+32: trent >>
+40: karant[ in]
+42: karant >>
+50: sinkant[ in]
+52: sinkant >>
+60: swasant[ in]
+62: swasant >>
+70/60: swasant >>
+80: katrévin
+81: katrévin-in
+82/80: katrévin >>
+100: sen[ in]
+102: sen >>
+200: << sen[ >>]
+1000: mil[ >>]
+2000: << mil[ >>]
+1000000: un milyon[ >>]
+2000000: << milyon[ >>]
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = ɡe
+h = haʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛ̃m
+n = ɛ̃n
+o = o
+p = pe
+q = ky
+r = ɛɾ
+s = ɛs
+t = te
+u = y
+v = ve
+w = dubləvˈe
+x = iks
+y = iɡɾˈɛk
+z = zɛd

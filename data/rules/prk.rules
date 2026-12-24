@@ -1,0 +1,120 @@
+// Parauk Wa (Shan State in Myanmar, Yunnan) in the Wa Bible orthography, the base of the spelling of Wa State.
+// Source, read 2026-12-23: https://en.wikipedia.org/wiki/Wa_language, table "Wa Bible Orthography": a sound for every letter and group: b d j g are mb nd ɲɟ ŋɡ, with h breathy (bh dh jh gh); ph th ch kh aspirated; mh nh nyh ngh rh lh yh
+// breathy; v v, vh f vʱ; x ʔ; ee ɯ, eu ɤ, aw ɔ, ie ɛ; e is e or ei, o is o or ou, au is aɯ or au, ui is ui or ɯi: the first is given, au as aɯ beside ao au.
+// b d g at the end of a word (Cub, Vax beside Phuk) are p t k, which the page does not say: Wa has no nasal or voiced stop there. h at the end is h.
+// Wa has no tone; the breathy voice of the vowel is shown on the consonant as in the table.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Parauk.htm (Yan Qixiang), in IPA there, spelled with these letters here: 1 to 30, the tens, 100, 200, 1000, 2000. 31 to 99 as tens and
+// unit and what follows a hundred side by side are our guess. No word for zero was found.
+// 0 is read in Burmese; this is our choice, no source for the language says so.
+name = Wa
+alias = parauk wa-parauk va
+script = Latn
+numbers = my
+status = unmeasured
+thousands = ,
+
+[classes]
+V = a e i o u w
+
+[pre]
+['’ʼ‘`] > 0
+b > p / {V}_#
+d > t / {V}_#
+g > k / {V}_#
+j > c / {V}_#
+
+[map]
+p > p
+ph > pʰ
+t > t
+th > tʰ
+c > c
+ch > cʰ
+k > k
+kh > kʰ
+x > ʔ
+b > mb
+mb > mb
+bh > mbʱ
+d > nd
+nd > nd
+dh > ndʱ
+j > ɲɟ
+jh > ɲɟʱ
+g > ŋɡ
+gh > ŋɡʱ
+m > m
+mh > mʱ
+n > n
+nh > nʱ
+ny > ɲ
+nyh > ɲʱ
+ng > ŋ
+ngh > ŋʱ
+s > s
+h > h
+v > v
+vh > vʱ
+f > vʱ
+r > r
+rh > rʱ
+y > j
+yh > jʱ
+l > l
+lh > lʱ
+w > w
+z > z
+q > k
+i > i
+ee > ɯ
+u > u
+e > e
+eu > ɤ
+o > o
+ie > ɛ
+aw > ɔ
+a > a
+iu > iu
+eei > ɯi
+ui > ui
+wi > ui
+ia > ia
+eue > ɤi
+ua > ua
+wa > ua
+oi > oi
+oe > oi
+we > oi
+ai > ai
+au > aɯ
+ao > au
+iao > iau
+oai > uai
+
+[stress]
+none
+
+[num]
+%spellout
+1: tix
+2: ra
+3: loi
+4: pon
+5: phuan
+6: liah
+7: aliah
+8: daix
+9: dim
+10: kao[ >>]
+20: tix nga[ >>]
+30: sam sip[ >>]
+40: si sip[ >>]
+50: ha sip[ >>]
+60: rhok sip[ >>]
+70: ciat sip[ >>]
+80: piet sip[ >>]
+90: kau sip[ >>]
+100: tix yiah[ >>]
+200: << yiah[ >>]
+1000: tix rheng[ >>]
+2000: << rheng[ >>]

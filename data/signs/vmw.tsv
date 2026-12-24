@@ -1,0 +1,8 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+plus	ni		data/rules/vmw.rules
+amp	ni		data/rules/vmw.rules
+range	mpakha	pattern of intervals	CLDR 50 common/main/vmw.xml
+range_date	mpakha	pattern of intervals	CLDR 50 common/main/vmw.xml
+decimal	vírgula		data/rules/vmw.rules
+thousands	.		CLDR 50 common/main/vmw.xml
+months	janeiru;fevereiru;marsu;abril;maiu;junyu;julyu;agostu;setembru;outubru;novembru;dezembru		CLDR 50 common/main/vmw.xml

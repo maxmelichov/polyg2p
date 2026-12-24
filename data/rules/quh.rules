@@ -1,0 +1,95 @@
+// South Bolivian Quechua (Bolivia, north-west Argentina) in the official alphabet of 1984 with three vowels: j (or h) is [h], ch p t k q with h
+// aspirated and with ' ejective; the five-vowel spelling (e, o next to q) reads the same.
+// Sounds: the stops become fricatives at the end of a syllable (lliklla, llaqta, phuchka, thatki, llipt'a): k [x], q [χ], ch [ʃ], t [s], p [ɸ];
+// q is the voiced [ʁ] at the start of a syllable; i and u are open next to q, also with n r l ll between; m before ch is [n]; n is [ŋ] at the end of a word.
+// Stress on the last syllable but one; arí on the last.
+// Texts in the spelling from before 1984 (c and qu for [k], k for [q]: nokanchej, canqui) have a file of their own, quh-old.rules.
+// Sources: "Pautas para escribir el quechua normalizado" (PROEIB Andes, Cochabamba 2014: alphabet, vowels, each stop at the end of a syllable, m and n; in Spanish);
+// Wikipedia "South Bolivian Quechua" (sounds, [ʁ], n at the end, stress, after Bills 1969).
+// By region (same guide), not shown: final k and q said alike, p also as [h], ch as [s], r at the start of a word as [l]; the north of La Paz keeps the stops.
+// Numbers: Numeralbank copy of Chan's "Numeral Systems of the World's Languages", "Quechua-Bolivian" (M. Hurst), in the official spelling;
+// the million is the word of the Unicode CLDR for Quechua, zero the general Quechua word.
+name = South Bolivian Quechua
+alias = quh-bo qu-bo
+script = Latn
+status = unmeasured
+thousands = .
+numbers = es-419
+include = quy
+
+[classes]
+C = ɸ b d f ɡ h j k kʰ kʼ l ʎ m n ɲ ŋ ɴ p pʰ pʼ q qʰ qʼ χ ʁ ɾ r s ʃ t tʰ tʼ t͡ʃ t͡ʃʰ t͡ʃʼ w x
+
+[map]
+// the aspirates and ejectives
+ph > pʰ
+pʼ > pʼ
+th > tʰ
+tʼ > tʼ
+chh > t͡ʃʰ
+chʼ > t͡ʃʼ
+kh > kʰ
+kʼ > kʼ
+qh > qʰ
+qʼ > qʼ
+q > q
+j > h
+j > χ / [aeiou]_~[aeiouáéíóú]
+
+[post]
+q > χ / _{C} | _#
+k > x / _{C} | _#
+t͡ʃ > ʃ / {V}_{C} | {V}_#
+p > ɸ / {V}_{C}
+t > s / {V}_~[ɾl]{C}
+m > n / _(t͡ʃ|t͡ʃʰ|t͡ʃʼ)
+q > ʁ / _{V}
+
+[words]
+// Spanish "and"
+y i
+ari aɾˈi
+arí aɾˈi
+
+[num]
+%card
+0: chʼusaq
+1: juk
+2: iskay
+3: kinsa
+4: tawa
+5: phichqa
+6: suqta
+7: qanchis
+8: pusaq
+9: jisqʼun
+10: chunka[ >%with>]
+20: << chunka[ >%with>]
+100: pachak[ >%with>]
+200: << pachak[ >%with>]
+1000: waranqa[ >%with>]
+2000: << waranqa[ >%with>]
+1000000: juk junu[ >%with>]
+2000000: << junu[ >%with>]
+%with
+1: jukniyuq
+2: iskayniyuq
+3: kinsayuq
+4: tawayuq
+5: phichqayuq
+6: suqtayuq
+7: qanchisniyuq
+8: pusaqniyuq
+9: jisqʼunniyuq
+10: chunkayuq
+11: chunka >%with>
+20: <%card< chunkayuq
+21: <%card< chunka >%with>
+100: pachakniyuq
+101: pachak >%with>
+200: <%card< pachakniyuq
+201/100: <%card< pachak >%with>
+1000: waranqayuq
+1001: waranqa >%with>
+2000: <%card< waranqayuq
+2001/1000: <%card< waranqa >%with>

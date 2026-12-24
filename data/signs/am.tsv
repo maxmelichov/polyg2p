@@ -1,0 +1,56 @@
+# Amharic (am). `{}` = place of the number; a prefix stands directly before `{}`. Sources: CLDR 48 am.xml (annotations, main), Amharic Wikipedia (amwiki dump 2026-12), see each row.
+pm	መደመር መቀነስ	names of the two operations; CLDR annotation has the misspelt "መጨመር-መቀንስ"; no spoken example found: doubtful	CLDR annotations am: + መደመር, − መቀነስ
+ge	{} ወይም ከዚያ በላይ	said after the number; the name of the sign is "ይበልጣል ወይም እኩል ይሆናል"	amwiki: "16 እና ከዚያ በላይ", "ዜሮ ወይም ከዚያ በላይ"; CLDR annotations am (name)
+le	{} ወይም ከዚያ በታች	said after the number; the name of the sign is "ያንሳል ወይም እኩል ይሆናል"	amwiki "ወይም ከዚያ በታች"; CLDR annotations am (name)
+gt	ከ{} በላይ	name of the sign: የሚበልጥ	amwiki "ከ25 ዲግሪ ሴንቲግሬድ በላይ"; CLDR annotations am (name)
+lt	ከ{} በታች	name of the sign: የሚያንስ	amwiki "ወይም ከዚያ በታች"; CLDR annotations am (name)
+ne	እኩል አይደለም	annotation	CLDR annotations am
+approx	ወደ	before the number	amwiki "ወደ 100 ሜትር", "ወደ 37 ቀናት"
+times	ሲባዛ	already right	program; amwiki ማባዛት
+times_dim	በ{}	prefix of the second number	amwiki "18 በ12 በ12 ሜትር"
+div	ሲካፈል	already right	amwiki "ርዝመት ሲካፈል ለወርድ"
+eq	እኩል	already right	CLDR annotations am
+plus	ሲደመር	already right	amwiki "አንድ ሲደመር አንድ"
+minus	ማይነስ	before a number. In mathematics also ኔጌቲቭ ("አሉታዊ (ኔጌቲቭ) ቁጥሮች", amwiki)	CLDR annotations am: - ማይነስ
+minus_temp	ከዜሮ በታች {}	extra key: with ° °C °F: "ከዜሮ በታች አሥራ ሁለት ዲግሪ ሴንቲግሬድ"	amwiki "ከዜሮ በታች እስከ 25 ዲግሪ ሴንቲ ግሬድ"
+hash	ቁጥር		amwiki "አዋጅ ቁጥር 47/1975"
+percent	በመቶ	already right; ፐርሰንት is also said	amwiki "35 በመቶው"; CLDR units am ፐርሰንት
+permille	unknown	the CLDR word በማይል means "in a mile"	
+degc	ዲግሪ ሴንቲግሬድ	already right; CLDR has ዲግሪ ሴልሺየስ	amwiki "25 ዲግሪ ሴንቲግሬድ"
+degf	ዲግሪ ፋራናይት	already right	amwiki "90 ዲግሪ ፋራናይት"
+deg	ዲግሪ	already right	CLDR units am
+at	አት	the English word; CLDR has only "the @ sign" (የ@ ምልክት): doubtful	amwiki writes English "at" as አት
+amp	እና	already right	CLDR annotations am
+slash	እዝባር		CLDR annotations am
+underscore	ዝቅተኛ መስመር	annotation; no spoken example	CLDR annotations am
+dot	ነጥብ	already right	CLDR annotations am
+dot_web	ዶት	extra key: in web addresses	amwiki "ዲክሸነሪ ዶት ኮም"
+dash	-	silent	
+colon_scale	ለ{}		amwiki "2 ለ 3 የሆነ ምጥጥን"
+colon_score	ለ{}	also for 3-2 as a score	amwiki "5 ለ 0", "2 ለ 0"
+range	ከ{} እስከ {}		amwiki "ከ4 እስከ 10", "ከ1955 እስከ 1972"
+range_date	ከ{} እስከ {}		amwiki "ከ1955 እስከ 1972"
+sq2	ካሬ ሜትር	already right	CLDR units am; amwiki "ካሬ ኪ.ሜ."
+cube	ኪዩቢክ ሜትር	also attested once in amwiki	amwiki "74 ቢሊዮን ኪዩቢክ ሜትር"; CLDR units am ኪዩቢክ
+decimal	ነጥብ	already right	CLDR annotations am
+thousands	,		CLDR numbers am (root)
+date_order	dmy		CLDR dates am: Md d/M
+date_form	{month} {d} ቀን[ {year}]	the month first, then the day and ቀን; CLDR d MMMM y is the written pattern	amwiki, running text
+months	ጃንዋሪ;ፌብሩዋሪ;ማርች;ኤፕሪል;ሜይ;ጁን;ጁላይ;ኦገስት;ሴፕቴምበር;ኦክቶበር;ኖቬምበር;ዲሴምበር	Gregorian months	CLDR dates am
+weekdays	ሰኞ=ሰኞ;ማክሰ=ማክሰኞ;ረቡዕ=ረቡዕ;ሐሙስ=ሐሙስ;ዓርብ=ዓርብ;ቅዳሜ=ቅዳሜ;እሑድ=እሑድ	only Tuesday has a short form	CLDR dates am
+time_full	unknown	the hour is counted from six o'clock; the program shifts it (src/sign_words.rs, six_hour) where the time is certainly of the clock from midnight, so there is no pattern here: 8:00 ከጠዋቱ ሁለት ሰዓት	amwiki "ከጠዋቱ 3፡00", "ከቀኑ 9፡00", ተኩል; en.wikipedia, Date and time notation in Ethiopia
+time_form	unknown	the hour is counted from six o'clock; the program shifts it (src/sign_words.rs, six_hour) where the time is certainly of the clock from midnight, so there is no pattern here: 19:30 ከምሽቱ አንድ ሰዓት ተኩል	amwiki "ከጠዋቱ 3፡00", "ከቀኑ 9፡00", ተኩል; en.wikipedia, Date and time notation in Ethiopia; amwiki "አንድ ሰዓት ከ20 ደቂቃ"
+time_zero	unknown		
+hour_word	ሰዓት		amwiki
+duration_form	{h} ሰዓት ከ{m} ደቂቃ		amwiki "አንድ ሰዓት ከ20 ደቂቃ"
+half	ግማሽ	after a whole number: ተኩል ("ሁለት ክንድ ተኩል")	amwiki
+quarter	አንድ አራተኛ	also ሩብ	amwiki "አንድ አራተኛ የሚሆነው"
+threequarter	ሦስት አራተኛ	built like one quarter	amwiki አንድ አራተኛ
+number_abbr	ቁ.=ቁጥር	already right	src/am_abbr.tsv
+abbr	-	already right: the list of the program (ዓ.ም. ዶ/ር ወ/ሮ ት/ቤት …)	src/am_abbr.tsv
+million_abbr	bn=ቢሊዮን;M=ሚሊዮን	after the number	CLDR numbers am (long)
+ext_said	unknown		
+range_cue	ገጽ;ምዕራፍ;ቁጥር		ordinary words of the language
+ratio_cue	ምጥጥን;ሬሾ		amwiki "ምጥጥን", "ሬሾ"
+date_cue	-	the prepositions are prefixes	
+time_cue	ከጠዋቱ;ከቀኑ;ከምሽቱ;ከሌሊቱ	ሰዓት stands after the time: hour_word	amwiki "ከቀኑ 9፡00", "ከጠዋቱ 3፡00", "ከሌሊቱ 10፡00"

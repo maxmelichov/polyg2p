@@ -12,7 +12,7 @@ Rule files (`data/rules/grc*.rules`), polytonic spelling. Four periods, each a s
 All four also follow the lines that Wiktionary's [pronunciation module](https://en.wiktionary.org/wiki/Module:grc-pronunciation) writes for these periods. No grammar was
 opened. The Koine article already has fricatives for β γ in the popular speech of the 1st century AD; `grc-koine` keeps stops, as the module does.
 Numbers: [Appendix:Ancient Greek numerals](https://en.wiktionary.org/wiki/Appendix:Ancient_Greek_numerals), Attic forms in `grc`, τέσσαρα and τεσσαράκοντα in the later ones;
-zero is not read. The length of α ι υ in stems and endings was found on the development words and from general knowledge, not in a dictionary.
+zero is read in Modern Greek (our choice). The length of α ι υ in stems and endings was found on the development words and from general knowledge, not in a dictionary.
 
 A later pronunciation is Modern Greek (`el`). The Attic output has the pitch accent (`á` acute on a short vowel, `ǎː` on a
 long one, `âː` circumflex) together with the mark `ˈ`; the others have stress. A grave is `ˈ` without a pitch mark, and
@@ -43,8 +43,11 @@ espeak-ng writes no pitch, so its 0% on Attic is partly notation. Without pitch,
 ## Known gaps
 
 * α ι υ have no length in the spelling. The accent rules, the endings and about 50 stems give it (`χώρα` kʰˈɔ̌ːraː); the rest
-  is read short, which is wrong for about one word in fourteen. Text with macrons (ᾱ ῑ ῡ) is read as written.
+  is read short, which is wrong for about one word in fourteen. Text with macrons (ᾱ ῑ ῡ) is read as written; a breve is dropped and does not stop the rule for an ending.
 * Text without accents gets no accent at all.
 * Words are read one by one: no assimilation across words (τὸν βασιλέα is not tom b...).
 * The 4th century and later gold voices κ after γ but not π τ after a nasal; the files voice neither.
 * Attic φ θ χ after ἐκ and γ before μ follow the gold (kʰ, ŋ).
+
+Changed since: numbers written with letters are read as numbers when the mark `ʹ` stands after them (`κεʹ` 25, `͵αωκγʹ` 1823), after the Greek Wikipedia
+([Ελληνικό σύστημα αρίθμησης](https://el.wikipedia.org/wiki/Ελληνικό_σύστημα_αρίθμησης)). `τρία` has a short last vowel now. Dev is the same for all four files. There is no word for 0, it is read in Modern Greek.

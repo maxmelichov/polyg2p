@@ -10,6 +10,45 @@ gold = cym_latn_nw_broad
 decimal = pwynt
 thousands = ,
 minus = minws
+times = lluosi
+over = rhannu
+
+[text]
+// ordinals in digits (6ed chweched, 11eg unfed ar ddeg; Wiktionary, number list of Welsh)
+1af > cyntaf / ~{digit}_~{letter}
+2il > ail / ~{digit}_~{letter}
+3ydd > trydydd / ~{digit}_~{letter}
+4ydd > pedwerydd / ~{digit}_~{letter}
+5ed > pumed / ~{digit}_~{letter}
+6ed > chweched / ~{digit}_~{letter}
+7fed > seithfed / ~{digit}_~{letter}
+8fed > wythfed / ~{digit}_~{letter}
+9fed > nawfed / ~{digit}_~{letter}
+10fed > degfed / ~{digit}_~{letter}
+11eg > unfed\-ar\-ddeg / ~{digit}_~{letter}
+12fed > deuddegfed / ~{digit}_~{letter}
+13eg > trydydd\-ar\-ddeg / ~{digit}_~{letter}
+14eg > pedwerydd\-ar\-ddeg / ~{digit}_~{letter}
+15fed > pymthegfed / ~{digit}_~{letter}
+16eg > unfed\-ar\-bymtheg / ~{digit}_~{letter}
+17eg > ail\-ar\-bymtheg / ~{digit}_~{letter}
+18fed > deunawfed / ~{digit}_~{letter}
+19eg > pedwerydd\-ar\-bymtheg / ~{digit}_~{letter}
+20fed > ugeinfed / ~{digit}_~{letter}
+21ain > unfed\-ar\-hugain / ~{digit}_~{letter}
+22ain > ail\-ar\-hugain / ~{digit}_~{letter}
+23ain > trydydd\-ar\-hugain / ~{digit}_~{letter}
+24ain > pedwerydd\-ar\-hugain / ~{digit}_~{letter}
+25ain > pumed\-ar\-hugain / ~{digit}_~{letter}
+26ain > chweched\-ar\-hugain / ~{digit}_~{letter}
+27ain > seithfed\-ar\-hugain / ~{digit}_~{letter}
+28ain > wythfed\-ar\-hugain / ~{digit}_~{letter}
+29ain > nawfed\-ar\-hugain / ~{digit}_~{letter}
+30ain > degfed\-ar\-hugain / ~{digit}_~{letter}
+31ain > unfed\-ar\-ddeg\-ar\-hugain / ~{digit}_~{letter}
+100fed > canfed / ~{digit}_~{letter}
+3edd > trydedd / ~{digit}_~{letter}
+4edd > pedwaredd / ~{digit}_~{letter}
 
 [classes]
 V = a e i o u w y â ê î ô û ŵ ŷ á é í ó ú à è ì ò ù ẁ ä ë ï ö ü ɨ ʉ
@@ -25,10 +64,14 @@ K = b d ɡ p t k v f θ ð s z ʃ χ h l r ɬ r̥ m n ŋ m̥ n̥ ŋ̥ j w t͡ʃ 
 G = i̯ u̯ ɨ̯
 
 [pre]
+// yw'n, yw'r: the word before the apostrophe keeps its clear y
+y > ʉ / #_w['’]
 ' > 0
 ’ > 0
 ẃ > ŵ
 ẁ > w
+// ck in names is one k
+ck > k
 // wy is w + y (gwyn, arwyr, celwydd) or the diphthong ʊɨ̯ (mwyn, caredigrwydd); ω is the diphthong, ẇ the consonant
 gwybo > gʊbo
 gwyb > gẇyb
@@ -277,7 +320,8 @@ eisiau ˈei̯ʃaɨ̯
 7: saith
 8: wyth
 9: naw
-10: un deg[ >>]
+10: deg
+11: un deg >>
 20: dau ddeg[ >>]
 30: tri deg[ >>]
 40: pedwar deg[ >>]
@@ -334,6 +378,7 @@ $ = doler
 e.e = er enghraifft
 h.y = hynny yw
 ayyb = ac yn y blaen
+ayb = ac yn y blaen
 dr = doctor
 
 [letters]

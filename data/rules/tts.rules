@@ -1,0 +1,296 @@
+// Isan (Northeastern Thai), Thai letters in the spelling proposed for the language in 2024.
+// Sources: "Isan Spelling Standard" (SCB 10X and Khon Kaen University, October 2024, github.com/scb-10x/typhoon-isan): which letters are kept and how they are said,
+// the table of the six tones by class of the first letter, tone mark and kind of syllable; "Isan Phonetic Transcription Guidelines" (same project, March 2025): IPA
+// of every initial, vowel, final and tone (T1 ˨˦, T2 ˨˩, T3 ˧˥˨, T4 ˦, T5 ˨, T6 ˧˩, every written ๊ ˦˥), no clusters with r and l, final ล ร n, จ ช ซ ส t, ฟ p, a letter with ์ silent;
+// Wikipedia "Isan language" (letters of the finals, number words).
+// The proposal spells native words as they are said and keeps the Thai spelling of common and learned words. ช is s there (ช้าง is said ซ้าง), ฉ t͡ɕʰ as in the table of the guidelines, กว ขว คว before a are ua.
+// Thai is written without spaces between words: [pre] finds the syllables from the letters alone. After a vowel a letter without a sign is the final when an odd number of such
+// letters follows it up to the next vowel (กินคน), else it begins a syllable (มาคน); this fails in part of the learned words: those of the Thai word list are respelled first.
+// ย is ɲ in part of the words (the standard keeps the Thai letter, e.g. ย่าง "walk") and j here. ๆ (say it twice) is dropped. No stress is described.
+name = Isan
+alias = isan northeastern-thai isan-thai
+script = Thai
+// words are cut, and those of several syllables respelled, by the Thai word list (src/th.rs)
+lexicon = th
+status = unmeasured  // no list in the evaluation set; see docs/results/tts.md for a score on a public dictionary
+thousands = ,
+
+[classes]
+// high, middle and low letters, after letters with the same sound are joined
+HC = ข ฉ ถ ผ ฝ ส ห
+MC = ก จ ด ต บ ป อ
+LC = ค ง ช ซ ญ ท น พ ฟ ม ย ร ล ว ฮ
+C = {HC} {MC} {LC}
+// letters that can end a syllable, and the sign of the final each of them is
+E = ข ถ ผ ส ก จ ด ต บ ป ค ง ช ซ ญ ท น พ ฟ ม ย ล ว ร
+ED = 1 3 5 3 1 3 3 3 5 5 1 2 3 3 4 3 4 5 5 6 7 4 8 4
+// resonants; those that a high or middle letter without a vowel leads
+N = ง ญ น ม ย ร ล ว
+NL = ง น ม ร ล
+// first letters of clusters with a silent r or l, and the leading letters
+K = ก ข ค ป ผ พ บ ด ฟ
+LD = ส ฉ ข ถ ผ ต จ
+// vowel signs written before the first consonant; above, below and behind it
+F = เ แ โ ไ
+// the same behind their consonants (Lao letters as signs)
+FL = ເ ແ ໂ ໄ
+S = ะ ั า ิ ี ึ ื ุ ู ็ ำ
+T = ่ ้ ๊ ๋
+FS = {FL} {S}
+// signs of this file. vowels: A I U W (ɯ) E X (ɛ) O Q (ɔ) Y (ɤ), Z = long, D B G = ia ɯa ua; finals: 1 k 2 ŋ 3 t 4 n 5 p 6 m 7 j 8 w, 9 ʔ, V ʔ after an a that is not written;
+// M = w of a cluster; H = after a resonant that ห or another high letter makes high, P = made middle; J K L = place of the tone (live, long stopped, short stopped)
+SV = A I U W E X O Q Y
+VT = {SV} Z D B G
+NF = V 1 2 3 4 5 6 7 8 9
+MK = {FL} {S} {T} {VT} {NF} H P M
+RH = {VT} {NF} M {T}
+// left edge of a group of letters without signs
+B = {NF} I U W Z D B G
+
+[pre]
+สนทนา > สนทะนา / _~({S}|{T}|์)
+อดิเรก > อะดิเหรก / _~({S}|{T}|์)
+[​‌‍] > 0
+เเ > แ
+ใ > ไ
+ํา > ำ
+ํ{T}า > {T}ำ
+ฺ > 0
+[ๆฯ] > 0
+// silent letters
+[ทตด]ร์ > 0
+[กขคฆงจฉชซฌญฎฏฐฑฒณดตถทธนบปผฝพฟภมยรลวศษสหฬอฮ][ิุ]?์ > 0
+์ > 0
+// letters with the same sound and class
+ฃ > ข
+[ฅฆ] > ค
+ฌ > ช
+ฎ > ด
+ฏ > ต
+ฐ > ถ
+[ฑฒธ] > ท
+ณ > น
+ภ > พ
+[ศษ] > ส
+ฬ > ล
+ฤา > รื
+ฤ > รึ
+รร > ั / _{C}~({S}|{T}|อ)
+รร > ัน
+จริง > จิง
+ทร > ซ / _(าย|าบ|ุด|ั|ง)
+สร > ส / _({T}|[าะีิ]) | เ_
+ไทย > ไท
+[ทตชด]ร > ต / {S}_#
+// not ทร after these vowels: ยโสธร has a syllable ธร
+[ตช]ร > ต / {F}{C}_#
+ทท > ท / {S}_
+ต[ิุ] > ต / [าี]_#
+// อย with middle class in the four words that have it
+อย > ยP / _(่า|ู่|าก)
+// leading ห
+{F}ห{N} > {N:2}H{FL:1}
+ห{N} > {N}H / _({S}|{T}|อ|ว{C}|{C}~({S}|{T}))
+// r and l of a cluster are silent
+{F}{K}[รล] > {K:2}{FL:1} / _({S}|{T}|อ|{C}|#)
+{F}ตร > ต{FL}
+{K}[รล] > {K} / _({S}|{T}|อ|ว{C}|{C}~({S}|{T}))
+ตร > ต / _({S}|{T}|อ|ว{C}|{C}~({S}|{T}))
+// w in clusters: before a it is ua; ขวิด, คว้าง and ควี (ควีน) keep the cluster
+ขวิด > ขMิด / _~{S}
+คว้าง > คM้าง
+ควี > คMี / (#|~{F})_
+เกว > กເ / _ี
+{F}กว > กM{FL} / _({T}|{C}~({S}|{T}))
+{F}ขว > ขM{FL} / _({T}|{C}~({S}|{T}))
+{F}คว > คM{FL} / _({T}|{C}~({S}|{T}))
+กว่า > ก่G
+ขว[าั] > ขG
+ขว{T}[าั] > ข{T}G
+คว[าั] > คG
+คว{T}[าั] > ค{T}G
+กว[าั] > กG / (#|~{S}{C}|[ะำ])_
+กว{T}[าั] > ก{T}G / (#|~{S}{C}|[ะำ])_
+// a letter without a vowel that leads a resonant: its a is not written
+{F}{LD}{NL} > {LD:2}AV{NL:3}{FL:1} / _(อ|({C}{C})*{C}(#|{FL}|{C}({S}|{T})))
+ไ{LD}{N} > {LD:1}AV{N:2}ໄ / _(#|{FL}|{C}({S}|{T}))
+// vowel signs and tone marks to their place behind the consonants
+{F}{C} > {C:2}{FL:1}
+{FS}{T} << {T:2}{FS:1}
+// vowels
+ເ็ > E
+ເียะ > D9
+ເีย > D
+ເือะ > B9
+ເือ > B
+ເิ > YZ
+ເอะ > Y9
+ເอ > YZ / _~({S}|{T}|{FL})
+ເาะ > Q9
+ເา > A8
+ເะ > E9
+ເย > YZ7 / _~({S}|{T}|{FL}|{VT}|H|P|อ)
+ເ > EZ
+ແ็ > X
+ແะ > X9
+ແ > XZ
+ໂะ > O9
+ໂ > OZ
+ໄย > A7 / _~({S}|{T}|{FL}|{VT}|H|P|อ)
+ໄ > A7
+ัวะ > G9
+ัว > G
+ัย > A7
+ั > A
+ก็ > ก้QZ / _~อ
+็อ > Q
+ำ > A6
+ือ > WZ
+ื > WZ
+ี > IZ
+ู > UZ
+า > AZ
+ะ > A9
+ิ > I
+ึ > W
+ุ > U
+็ > Q
+อ > QZ / {C}{T}_~({MK}|อ) | [HP]_~({MK}|อ) | [HP]{T}_~({MK}|อ) | {C}_~({MK}|อ)
+ว > G / {C}{T}_{C}~{MK} | [HP]_{C}~{MK} | [HP]{T}_{C}~{MK} | {C}_{C}~{MK}
+0 > QZ / บ่_(#|{C}{MK})
+// finals. A letter with a tone mark or a leading ห and no vowel sign has o
+{T}{E} > {T:1}O{ED:2} / _~{MK}
+H{E} > HO{ED:1} / _~{MK}
+{E} > {ED} / [AEXQ]_~{MK}
+ง > 2 / [IUW]_~{MK}
+{E} > {ED} / [IUWZDBG]_({C}{C})*(#|{C}{MK})
+{C} > 0 / {NF}_#
+// groups of letters without signs: the first of an odd number has a, the others are pairs with o, ɔː before ร
+0 > AV / (#|{B}){C}_({C}{C})*(#|{C}{MK})
+{C}ร >> {C:1}QZ4 / (#|{B})_~{MK}
+{C}{E} >> {C:1}O{ED:2} / (#|{B})_~{MK}
+{N} > {N}H / {HC}AV_~[HP]
+{N} > {N}P / [จต]AV_~[HP]
+อAV{N} > อAV{N}P
+// kind of syllable at its end
+0 > 9 / {SV}_~({NF}|Z)
+0 > J / {SV}[24678]_ | [ZDBG][24678]_ | [ZDBG]_~{NF}
+0 > K / [ZDBG][135]_
+0 > L / [9V]_ | {SV}[135]_
+
+[map]
+ก > k
+ข > kʰ
+ค > kʰ
+ง > ŋ
+จ > t͡ɕ
+ฉ > t͡ɕʰ
+ช > s
+ซ > s
+ญ > ɲ
+ด > d
+ต > t
+ถ > tʰ
+ท > tʰ
+น > n
+บ > b
+ป > p
+ผ > pʰ
+พ > pʰ
+ฝ > f
+ฟ > f
+ม > m
+ย > j
+ร > l
+ล > l
+ว > w
+ส > s
+ห > h
+ฮ > h
+อ > ʔ
+H > 0
+P > 0
+M > w
+{T} > 0
+A > a
+AZ > aː
+I > i
+IZ > iː
+U > u
+UZ > uː
+W > ɯ
+WZ > ɯː
+E > e
+EZ > eː
+X > ɛ
+XZ > ɛː
+O > o
+OZ > oː
+Q > ɔ
+QZ > ɔː
+Y > ɤ
+YZ > ɤː
+D > ia
+B > ɯa
+G > ua
+1 > k
+2 > ŋ
+3 > t
+4 > n
+5 > p
+6 > m
+7 > j
+8 > w
+9 > ʔ
+V > ʔ
+J > ˦ / ่{RH}*_
+J > ˦˥ / ๊{RH}*_
+J > ˨˦ / ๋{RH}*_
+J > ˨ / ({HC}|H)M?้{RH}*_
+J > ˧˩ / ้{RH}*_
+J > ˨˦ / ({HC}|H){RH}*_
+J > ˨˩ / ({MC}|P){RH}*_
+J > ˧˥˨
+// marks on stopped syllables: Khon Kaen Isan, thep.blogspot.com/2019/05/esaan-tones.html
+K > ˦ / ่{RH}*_
+K > ˧˩ / ({MC}|P|{HC}|H)M?้{RH}*_
+K > ˦ / ้{RH}*_
+K > ˦˥ / ๊{RH}*_
+K > ˨ / ({HC}|{MC}|H|P){RH}*_
+K > ˧˩
+L > ˦ / ({MC}|P|{HC}|H)M?่{RH}*_
+L > ˧˥˨ / ่{RH}*_
+L > ˧˩ / ({MC}|P|{HC}|H)M?้{RH}*_
+L > ˦˥ / ๊{RH}*_
+L > ˨˦ / ({HC}|{MC}|H|P){RH}*_
+L > ˦
+
+[stress]
+none
+
+[num]
+%main
+0: ศูนย์
+1: หนึ่ง
+2: สอง
+3: สาม
+4: สี่
+5: ห้า
+6: หก
+7: เจ็ด
+8: แปด
+9: เก้า
+10: สิบ[>%%unit>]
+20: ซาว[>%%unit>]
+30: <<สิบ[>%%unit>]
+100: <<ฮ้อย[>%%unit>]
+1000: <<พัน[>>]
+10000: <<หมื่น[>>]
+100000: <<แสน[>>]
+1000000: <<ล้าน[>>]
+%%unit
+1: เอ็ด
+2: =%main=
+
+[symbols]
+% = เปอร์เซ็นต์

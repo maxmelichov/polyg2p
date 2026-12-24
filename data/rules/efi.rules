@@ -1,0 +1,188 @@
+// Efik (Nigeria), spellings of 1975 (ẹ ị ọ ụ n̄) and 2012 (ọ ñ, without ẹ ị ụ); ɛ ɔ ŋ of the older spelling are read too.
+// Source: Wikipedia "Efik language" (consonants, allophones, vowels, alphabet), French Wikipedia "Efik (langue)" (the four alphabets).
+// Tone marks are written to tell words apart only; a written mark is read (˥ high, ˧ mid, ˩ low, ˩˥ rising, ˥˩ falling), nothing is guessed.
+// e of the 2012 spelling stands for e and ɛ: e is written. ị ụ are the central ɨ ʉ; plain i u stay i u.
+// Numbers: the vigesimal system of Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Efik", without the tones.
+// 0 and the numbers from a million on are read in English; this is our choice, no source for the language says so.
+name = Efik
+alias = efi-ng
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-gb
+
+[classes]
+V = a e ẹ i ị o ọ u ụ
+T = 1 2 3 4 5
+C = b c d f g h j k l m n ŋ p q r s t v z
+
+[pre]
+e̩ > ẹ
+o̩ > ọ
+u̩ > ụ
+i̩ > ị
+[ɛε] > ẹ
+[ɔͻᴐ] > ọ
+// ŋ is typed n̄ ñ n̂
+n̄ > ŋ
+ñ > ŋ
+n̂ > ŋ
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+ń > n1
+ḿ > m1
+́ > 1
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+ǹ > n3
+̀ > 3
+ā > a2
+ē > e2
+ī > i2
+ō > o2
+ū > u2
+̄ > 2
+ǎ > a4
+ě > e4
+ǐ > i4
+ǒ > o4
+ǔ > u4
+ň > n4
+̌ > 4
+â > a5
+ê > e5
+ệ > ẹ5
+î > i5
+ô > o5
+ộ > ọ5
+û > u5
+̂ > 5
+['’ʼ] > 0
+
+[map]
+1 > ˥
+2 > ˧
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+a > a
+e > e
+ẹ > ɛ
+i > i
+ị > ɨ
+o > o
+ọ > ɔ
+u > u
+ụ > ʉ
+b > b
+// a final /b/ is a voiceless stop: kop
+b > p / _#
+c > k
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+gh > ɣ
+h > h
+j > d͡ʒ
+k > k
+kp > k͡p
+kw > kʷ
+l > l
+m > m
+n > n
+ŋ > ŋ
+// ng typed for n̄ at the end, nw for n̄w
+ng > ŋ / _#
+ŋw > ŋʷ
+nw > ŋʷ
+ny > ɲ
+// a nasal at the beginning before a consonant is a syllable
+m > m̩ / #_{C} | _{T}
+n > ŋ̩ / #_[kg]
+n > n̩ / #_{C} | _{T}
+ŋ > ŋ̩ / #_{C} | _{T}
+p > p
+q > k
+r > ɾ
+s > s
+t > t
+v > v
+w > w
+// w y after a consonant sound like u i
+w > u / [bdfst]_{V}
+x > ks
+y > j
+y > i / [bdfst]_{V}
+y > i / {C}_#
+z > z
+
+[stress]
+none
+
+[num]
+%spellout
+1: kiet
+2: iba
+3: ita
+4: inaŋ
+5: ition
+6: itiokiet
+7: itiaba
+8: itiaita
+9: usukkiet
+10: duop
+11: duopekiet
+12: duopeba
+13: duopeta
+14: duopenaŋ
+15: efit
+16: efitekiet
+17: efiteba
+18: efiteta
+19: efitenaŋ
+20/20: edip[ ye >>]
+40/20: aba[ ye >>]
+60/20: ata[ ye >>]
+80/20: anaŋ[ ye >>]
+100/100: ikie kiet[ ye >>]
+200/100: ikie <<[ ye >>]
+1000: tọsin kiet[ ye >>]
+2000/1000: tọsin <<[ ye >>]
+
+[symbols]
+& = ye
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

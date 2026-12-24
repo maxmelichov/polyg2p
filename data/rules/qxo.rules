@@ -1,0 +1,41 @@
+// Southern Conchucos Ancash Quechua (Peru) in the official alphabet: three vowels a i u, long ones doubled (or with a diaeresis), ch and ts two sounds, ll kept, ñ said [n].
+// q is a fricative, voiced at the start of a syllable and voiceless at its end; n closing a syllable is velar; r at the start of a word is the retroflex [ʐ]; a long
+// vowel at the end of a word takes the stress, else the last syllable but one.
+// Sources: es.wikipedia "Quechua ancashino" (alphabet with values, the sounds of the provinces: q in the Conchucos, ñ without its palatal part in the south, stress after
+// Parker), de.wikipedia "Ancash-Quechua". The rules of qxn.rules, the northern neighbour described on the same pages, are the base.
+// The older printed texts write g for q (noga, cagta), which the pages do not say: there g is read as the [ɡ] of Spanish words.
+// Numbers: as the New Testament in this language writes them in words (as Matthew 14:17, 15:36, Mark 5:13, Luke 15:4, Acts 27:37, Revelation 11:3, 13:18;
+// https://ebible.org/details.php?id=qxoNT), put together by the same pattern. Zero is Spanish.
+name = Southern Conchucos Quechua
+alias = qxo-pe
+script = Latn
+thousands = ,
+numbers = es-419
+status = unmeasured
+include = qxn
+
+[map]
+ñ > n
+
+[words]
+// Spanish "and"
+y i
+
+[num]
+%card
+1: juc
+2: ishcay
+3: quimsa
+4: chuscu
+5: pitsga
+6: jogta
+7: ganchis
+8: puwag
+9: isgun
+10: chunca[ >>]
+20: << chunca[ >>]
+100: pachac[ >>]
+200: << pachac[ >>]
+1000: waranga[ >>]
+2000: << waranga[ >>]
+1000000: =%none=

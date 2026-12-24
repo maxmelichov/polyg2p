@@ -1,0 +1,81 @@
+// Ao Naga (Nagaland, India), Chungli, the standard variety, in the Latin orthography of the Baptist mission. It writes
+// neither the tones nor the glottal stop, so the output has neither.
+// Sources: https://en.wikipedia.org/wiki/Chungli_Ao_language (the descriptions of Gowda, Bruhn and Temsunungsang);
+// the number lists of T. Temsunungsang and I. Imchen in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy),
+// which give the two central vowels of the spelling: e ə (asem asəm), ü ɯ (metsü mət͡sɯ).
+// Notation: b d g j and p t k ch are written apart in the spelling though they are one series each (voiced between voiced
+// sounds); the letter is followed. s is ʃ before i, o is ɔ beside a velar (Gowda), r is the tap ɾ.
+// Numbers: Imchen's list, written in the orthography (9 təku teku, 90 təkur tekur; Temsunungsang has túkú, túkə̀r for Mongsen). The hundreds and the thousand are followed by
+// their multiplier (nuklang ana 200).
+// 0 is read in English; this is our choice, no source for the language says so.
+name = Ao Naga
+alias = ao ao-naga chungli
+script = Latn
+thousands = ,
+numbers = en-in
+status = unmeasured
+
+[map]
+a > a
+e > ə
+i > i
+o > o
+o > ɔ / [kg]_ | _k | _g | _ng | ng_
+u > u
+ü > ɯ
+ai > ai
+au > au
+b > b
+c > t͡ʃ
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+p > p
+q > k
+r > ɾ
+s > s
+s > ʃ / _i
+sh > ʃ
+t > t
+ts > t͡s
+v > v
+w > w
+x > ks
+y > j
+z > z
+(’|') > 0
+
+[stress]
+none
+
+[num]
+%main
+1: ka
+2: ana
+3: asem
+4: pezü
+5: pungu
+6: trok
+7: tenet
+8: ti
+9: teku
+10: ter[ >>]
+20: metsü
+21: metsür >>
+30: semür[ >>]
+40: lir[ >>]
+50: tenem[ >>]
+60: rukür[ >>]
+70: netür[ >>]
+80: tir[ >>]
+90: tekur[ >>]
+100: nuklang <<[ >>]
+1000: merichang <<[ >>]

@@ -3,8 +3,11 @@
 // Stops and affricates are aspirated before a pause or consonant; that detail is left out.
 // Sources: Wikipedia "Kʼicheʼ language" (after Larsen 1988). Final stress.
 // Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "K'iche" (R. Barrett): the additive
-// count by twenties (juwinaq jun 21, kakʼal 40, jokʼal 100), -qʼobʼ 400, to 7,999; larger numbers are read digit by
-// digit.
+// count by twenties (juwinaq jun 21, jokʼal 100), -qʼobʼ 400, to 7,999; larger numbers are read digit by
+// digit. kawinaq 40, jumuchʼ 80 and lajkʼal 200 to bʼelejlajkʼal 380: Academia de Lenguas Mayas de Guatemala, Gramática normativa del
+// idioma K'iche', section 1.7.4 (almg.org.gt), which says that elders do not know k'al for 20, 40 and 80.
+// The relaxed vowels ä ë ï ö ü are ə ɛ ɪ ɔ ʊ: E. Wood, slides on the K'iche' of Chichicastenango (CIOM-FILGUA 2025, in Spanish;
+// elizabethawood.github.io), examples in spelling and IPA (ixöq [iˈʃɔq], rïxqil [rɪʃˈqil]).
 name = K'iche'
 alias = quc-gt
 script = Latn
@@ -29,19 +32,19 @@ aa > aː
 á > ˈa
 e > e
 ee > eː
-ë > e
+ë > ɛ
 é > ˈe
 i > i
 ii > iː
-ï > i
+ï > ɪ
 í > ˈi
 o > o
 oo > oː
-ö > o
+ö > ɔ
 ó > ˈo
 u > u
 uu > uː
-ü > u
+ü > ʊ
 ú > ˈu
 b > ɓ
 bʼ > ɓ
@@ -114,24 +117,24 @@ final
 18: wajxaqlajuj
 19: bʼelejlajuj
 20/20: juwinaq[ >>]
-40/20: kakʼal[ >>]
+40/20: kawinaq[ >>]
 60/20: oxkʼal[ >>]
-80/20: kajkʼal[ >>]
+80/20: jumuchʼ[ >>]
 100/20: jokʼal[ >>]
 120/20: waqkʼal[ >>]
 140/20: wuqkʼal[ >>]
 160/20: wajxaqkʼal[ >>]
 180/20: bʼelejkʼal[ >>]
-200/20: lajujkʼal[ >>]
+200/20: lajkʼal[ >>]
 220/20: julajujkʼal[ >>]
-240/20: kabʼlajujkʼal[ >>]
-260/20: oxlajujkʼal[ >>]
-280/20: kajlajujkʼal[ >>]
-300/20: joʼlajujkʼal[ >>]
-320/20: waqlajujkʼal[ >>]
-340/20: wuqlajujkʼal[ >>]
-360/20: wajxaqlajujkʼal[ >>]
-380/20: bʼelejlajujkʼal[ >>]
+240/20: kabʼlajkʼal[ >>]
+260/20: oxlajkʼal[ >>]
+280/20: kajlajkʼal[ >>]
+300/20: joʼlajkʼal[ >>]
+320/20: waqlajkʼal[ >>]
+340/20: wuqlajkʼal[ >>]
+360/20: wajxaqlajkʼal[ >>]
+380/20: bʼelejlajkʼal[ >>]
 400/400: juqʼobʼ[ >>]
 800/400: kaqʼobʼ[ >>]
 1200/400: oxqʼobʼ[ >>]
@@ -153,3 +156,12 @@ final
 7600/400: bʼelejlajujqʼobʼ[ >>]
 8000: =%none=
 
+[units]
+// words: no source found for this language, borrowed: the Spanish words
+km = kilómetro
+m = metro
+cm = centímetro
+mm = milímetro
+kg = kilo
+g = gramo
+l = litro

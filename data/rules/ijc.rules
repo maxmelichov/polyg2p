@@ -1,0 +1,141 @@
+// Izon (Ijaw; Bayelsa, Delta, Rivers in Nigeria), the usual spelling with ẹ ị ọ ụ.
+// Source, read 2026-12-23: https://ru.wikipedia.org/wiki/Изон, "Письменность": a sound for every letter: ẹ ɛ, ị ɪ, ọ ɔ, ụ ʊ, ng ŋ, kp k͡p, gb ɡ͡b, gh ɣ; long vowels are doubled, a vowel before n is nasal, the acute is the high tone, low tone is not
+// written. The letters of the Egbema dialect that do not clash are read too: ch t͡ʃ, gw ɡʷ, kw kʷ, nw nʷ, ny ɲ, sh ʃ, zh ʒ, n̄ ŋ, j d͡ʒ, grave ˩. ngh is ŋ (the page has no sound for it); caron ˩˥.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Izon.htm (G. P. Prezi, Kolokuma dialect), the decimal series in the spelling of the list: 1 to 30, the tens, 100, 200, 1000, 2000. What follows a hundred
+// is our guess.
+// No word for zero was found.
+// 0 is read in English; this is our choice, no source for the language says so.
+name = Izon
+alias = ijaw ijo izon-ijo kolokuma
+script = Latn
+numbers = en-gb
+status = unmeasured
+thousands = ,
+
+[classes]
+NV = a e ẹ i ị o ọ u ụ
+NP = ã ẽ ẹ̃ ĩ ị̃ õ ọ̃ ũ ụ̃
+NK = p b t d k f v s z l r h m n j ŋ
+TD = 1 2 3 4
+
+[pre]
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+́ > 1
+à > a2
+è > e2
+ì > i2
+ò > o2
+ù > u2
+̀ > 2
+â > a3
+ê > e3
+ệ > ẹ3
+î > i3
+ô > o3
+ộ > ọ3
+û > u3
+̂ > 3
+ǎ > a4
+ě > e4
+ǐ > i4
+ǒ > o4
+ǔ > u4
+̌ > 4
+
+{NV}{TD}n > {NP}{TD} / _# | _{NK}
+{NV}n > {NP} / _# | _{NK}
+
+[map]
+a > a
+e > e
+ẹ > ɛ
+i > i
+ị > ɪ
+o > o
+ọ > ɔ
+u > u
+ụ > ʊ
+p > p
+b > b
+t > t
+d > d
+k > k
+g > ɡ
+f > f
+v > v
+s > s
+z > z
+l > l
+w > w
+r > ɾ
+h > h
+y > j
+m > m
+n > n
+ng > ŋ
+ngh > ŋ
+ngb > ŋɡ͡b
+kp > k͡p
+gb > ɡ͡b
+gh > ɣ
+ch > t͡ʃ
+gw > ɡʷ
+kw > kʷ
+nw > nʷ
+ny > ɲ
+sh > ʃ
+zh > ʒ
+j > d͡ʒ
+ŋ > ŋ
+1 > ˥
+2 > ˩
+3 > ˥˩
+4 > ˩˥
+ã > ã
+ẽ > ẽ
+ẹ̃ > ɛ̃
+ĩ > ĩ
+ị̃ > ɪ̃
+õ > õ
+ọ̃ > ɔ̃
+ũ > ũ
+ụ̃ > ʊ̃
+aa > aː
+ee > eː
+ẹẹ > ɛː
+ii > iː
+ịị > ɪː
+oo > oː
+ọọ > ɔː
+uu > uː
+ụụ > ʊː
+
+[stress]
+none
+
+[num]
+%spellout
+1: kẹnị́
+2: mamụ́
+3: tǎrụ
+4: nóín
+5: sọ́nrọ́n
+6: sǒndie
+7: sọ́nọ́ma
+8: níngíni
+9: isé
+10: óí
+11: óí >> fị́nị́
+20: ma óí[ >> fị́nị́]
+30: tárá óí[ >> fị́nị́]
+40: << óí[ >> fị́nị́]
+100: ọdọ́zọ́[ >>]
+200: ma ọdọ́zọ́[ >>]
+300: << ọdọ́zọ́[ >>]
+1000: ọgị́zị́[ >>]
+2000: ma ọgị́zị́[ >>]
+3000: << ọgị́zị́[ >>]

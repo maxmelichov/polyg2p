@@ -1,0 +1,69 @@
+// Atikamekw (Quebec) in the standard spelling: c = [ʃ], tc = [t͡ʃ], i is also [j], kw = [kʷ]. Vowel length and the strong
+// consonants are not written in it: e is always long, a circumflex marks the other long vowels and a line below a strong consonant
+// where a text has them; without these marks the vowels are read short.
+// Sources: Wikipedia "Atikamekw language" (after Béland 1978) and French Wikipedia "Atikamekw (langue)"; languagegeek.com "Atikamekw"
+// (strong consonants, i as a consonant, e always long); native-languages.org, Atikamekw pronunciation guide (diphthongs, kw).
+// Not written: the nasal vowels after h, which only the last page names. No source states the stress: none is written.
+// No [num]: only one to five and a hundred were found in the sources that could be used.
+// Digits are read in French; this is our choice, no source for the language says so.
+name = Atikamekw
+alias = attikamek atikamekw-nehiromowin
+script = Latn
+thousands = ,
+numbers = fr
+status = unmeasured
+
+[classes]
+V = a â e ê i î o ô u
+
+[pre]
+s̀ > c
+š > c
+č > tc
+[̲̱] > ̱
+y > i
+
+[map]
+a > a
+â > aː
+e > eː
+ê > eː
+i > i
+î > iː
+o > o
+ô > oː
+u > o
+aa > aː
+ii > iː
+oo > oː
+// i next to a vowel
+i > j / {V}_
+i > j / #_{V}
+iw > i w
+p > p
+t > t
+k > k
+s > s
+c > ʃ
+tc > t͡ʃ
+p̱ > pː
+ṯ > tː
+ḵ > kː
+s̱ > sː
+c̱ > ʃː
+ṯc̱ > t͡ʃː
+kw > kʷ
+ḵw > kʷː
+m > m
+n > n
+r > ɾ
+l > l
+h > h
+w > w
+b > p
+d > t
+g > k
+- > 0
+
+[stress]
+none

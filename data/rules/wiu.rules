@@ -1,0 +1,83 @@
+// Wiru or Witu (Pangia, Southern Highlands, Papua New Guinea), the spelling of H. Kerr and of the Bible.
+// Sources: H. Kerr, "A preliminary statement of Witu grammar" (thesis, University of Hawaii, 1967: notes 4 and 5, the letters and their sounds, tone); Wikipedia "Wiru language" (the sounds in IPA, stress).
+// p t k are aspirated at the start of a word. t between vowels is d after i and before a or o, else ɾ. b d g begin with a nasal, l is ɭ. Stress: the first syllable. Tone, one of two on each word, is not written.
+// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Wiru
+alias = wiru witu
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+b > mb
+d > nd
+g > ŋɡ
+k > k
+k > kʰ / #_
+l > ɭ
+m > m
+n > n
+p > p
+p > pʰ / #_
+t > t
+t > tʰ / #_
+t > d / i_[ao]
+t > ɾ / {V}_{V}
+w > w
+y > j
+̱ > 0
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+h > h
+j > d͡ʒ
+q > k
+r > ɾ
+s > s
+v > v
+x > ks
+z > z
+
+[stress]
+mono = no
+initial
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

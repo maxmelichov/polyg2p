@@ -1,0 +1,193 @@
+// Mende (Sierra Leone), the Latin alphabet of the Ministry of Education (1980).
+// Sources: Wikipedia "Mende language" (alphabet, sounds, sample text); French Wikipedia "Mendé (langue)" (alphabet with mb nd ng nj); PHOIBLE inventory
+// 784; numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Mende", spelled as in the Universal Declaration (nu gbɔyɔngɔ,
+// puu mahu).
+// mb nd nj ng are nasal + voiced stop. The language also has a plain [ŋ]; the alphabet has no letter for it (some writers use ŋ), so a word with [ŋ] spelled
+// ng gets [ŋɡ] here. Doubled vowels are long. The tones are not in the spelling and not guessed.
+// Marked ones are read: ˥ acute, ˩ grave, ˥˩ circumflex, ˩˥ caron; the source of the numbers marks high tones only, so puú is a rise and
+// a mark on the first half of a long vowel a fall.
+// Numbers: forty is made like the attested sixty and eighty (nu sawa gbɔyɔngɔ 60); mahu after hundreds and thousands is not attested. No word for zero was found. Letter
+// names are the English ones, as in kri.rules.
+// 0 is read in English; this is our choice, no source for the language says so.
+name = Mende
+alias = mende-sl mɛnde
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-gb
+
+[pre]
+ε > ɛ
+á > a1
+à > a3
+â > a5
+ǎ > a4
+é > e1
+è > e3
+ê > e5
+ě > e4
+í > i1
+ì > i3
+î > i5
+ǐ > i4
+ó > o1
+ò > o3
+ô > o5
+ǒ > o4
+ú > u1
+ù > u3
+û > u5
+ǔ > u4
+́ > 1
+̀ > 3
+̂ > 5
+̌ > 4
+aa1 > aa4
+a1a > aa5 / _~[1345]
+a1a1 > aa1
+a1a3 > aa5
+a3a1 > aa4
+a3a3 > aa3
+ee1 > ee4
+e1e > ee5 / _~[1345]
+e1e1 > ee1
+e1e3 > ee5
+e3e1 > ee4
+e3e3 > ee3
+ɛɛ1 > ɛɛ4
+ɛ1ɛ > ɛɛ5 / _~[1345]
+ɛ1ɛ1 > ɛɛ1
+ɛ1ɛ3 > ɛɛ5
+ɛ3ɛ1 > ɛɛ4
+ɛ3ɛ3 > ɛɛ3
+ii1 > ii4
+i1i > ii5 / _~[1345]
+i1i1 > ii1
+i1i3 > ii5
+i3i1 > ii4
+i3i3 > ii3
+oo1 > oo4
+o1o > oo5 / _~[1345]
+o1o1 > oo1
+o1o3 > oo5
+o3o1 > oo4
+o3o3 > oo3
+ɔɔ1 > ɔɔ4
+ɔ1ɔ > ɔɔ5 / _~[1345]
+ɔ1ɔ1 > ɔɔ1
+ɔ1ɔ3 > ɔɔ5
+ɔ3ɔ1 > ɔɔ4
+ɔ3ɔ3 > ɔɔ3
+uu1 > uu4
+u1u > uu5 / _~[1345]
+u1u1 > uu1
+u1u3 > uu5
+u3u1 > uu4
+u3u3 > uu3
+
+[map]
+1 > ˥
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+a > a
+e > e
+ɛ > ɛ
+i > i
+o > o
+ɔ > ɔ
+u > u
+aa > aː
+ee > eː
+ɛɛ > ɛː
+ii > iː
+oo > oː
+ɔɔ > ɔː
+uu > uː
+b > b
+c > t͡ʃ
+d > d
+f > f
+g > ɡ
+gb > ɡ͡b
+h > h
+j > d͡ʒ
+k > k
+kp > k͡p
+l > l
+m > m
+n > n
+n > ŋ / _[gk]
+n > ɲ / _j
+n > m / _b
+ny > ɲ
+ŋ > ŋ
+p > p
+r > r
+s > s
+sh > ʃ
+t > t
+v > v
+w > w
+x > ks
+y > j
+z > z
+- > 0
+‐ > 0
+' > 0
+
+[stress]
+none
+
+[words]
+// pronouns and particles of one letter, also as capitals at the start of a sentence
+a a
+i i
+e e
+
+[num]
+%card
+1: yila
+2: fele
+3: sawa
+4: naani
+5: lɔɔlu
+6: wɔita
+7: wɔfila
+8: wayakpa
+9: taalu
+10: puu[ mahu >>]
+20/20: nu gbɔyɔngɔ[ mahu >>]
+40/20: nu fele gbɔyɔngɔ[ mahu >>]
+60/20: nu sawa gbɔyɔngɔ[ mahu >>]
+80/20: nu naani gbɔyɔngɔ[ mahu >>]
+100: hɔndɔ <<[ mahu >>]
+1000: tausiŋ <<[ mahu >>]
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

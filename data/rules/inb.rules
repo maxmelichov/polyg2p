@@ -1,0 +1,103 @@
+// Inga (Putumayo, Cauca and Nariño, Colombia).
+// Three vowels a i u (i u open to e o in some places); ch, ts, ñ; ll = [ʎ]; sh is [ʂ] before a u, [ʃ] before i, [ʒ] after n; j = [x]; g is [ɡ], before a voiceless consonant [x];
+// p before a voiceless consonant is [ɸ]. Today's texts write y and w beside a vowel as i u (taita, kaiarka): read [j w] here. The older letters c, qu = [k] and hu = [w] are read too.
+// Hidden: nothing that is known, but the seats differ: ll is an affricate in Nariño, sh is s in parts of the Sibundoy valley.
+// Stress: the last syllable but one; exceptions carry the accent.
+// Sources: D. Tandioy, S. Levinsohn and A. Maffla, "Diccionario inga del valle de Sibundoy" (1978; in Spanish: appendix on the letters) and the phonology of Inga in "Sistemas fonológicos de idiomas
+// colombianos"; es.wikipedia "Quichua inga" (in Spanish).
+// Numbers: as the New Testament in this language writes them in words (as Matthew 14:17, 15:36, Luke 2:37, John 5:5, 21:11, Acts 27:37, Revelation 13:18,
+// 11:3; https://ebible.org/details.php?id=inb), put together by the same pattern. Zero is read in Spanish.
+name = Inga
+alias = inga-kichwa inb-co
+script = Latn
+thousands = .
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ
+
+[text]
+[­] > 0
+
+[pre]
+[ꞌʔ‘’'] > ʼ
+
+[map]
+a > a
+á > ˈa
+e > e
+é > ˈe
+i > i
+i > j / _[aouáóú] | [aouáóú]_
+í > ˈi
+o > o
+ó > ˈo
+u > u
+u > w / [aá]_ | #_[aiáí]
+ú > ˈu
+ü > w
+g > ɡ
+g > x / _c | _k | _p | _q | _s | _t | _ch
+b > b
+c > k
+c > s / _[eiéí]
+ch > t͡ʃ
+d > d
+f > f
+gu > ɡ / _[eé]
+j > x
+k > k
+l > l
+ll > ʎ
+m > m
+n > n
+ñ > ɲ
+p > p
+p > ɸ / _c | _k | _q | _s | _t
+qu > k / _[eiéí]
+q > k
+r > ɾ
+rr > r
+s > s
+t > t
+v > b
+w > w
+x > ks
+y > j
+z > s
+ʼ > 0
+- > 0
+h > 0
+hu > w / _[aeiáéí]
+sh > ʂ
+sh > ʃ / _[ieíé]
+sh > ʒ / n_
+ts > t͡s
+
+[post]
+n > ŋ / _[kɡx]
+
+[stress]
+penult
+
+[words]
+// Spanish "and"
+y i
+
+[num]
+%card
+1: sug
+2: iskai
+3: kimsa
+4: chusku
+5: pichka
+6: sugta
+7: kanchis
+8: pusag
+9: iskun
+10: chunga[ >>]
+20: << chunga[ >>]
+100: patsa[ >>]
+200: << patsa[ >>]
+1000: waranga[ >>]
+2000: << waranga[ >>]
+1000000: =%none=

@@ -1,0 +1,118 @@
+// Bari (South Sudan, Uganda; also Kakwa, Kuku, Pöjulu), the spelling with ŋ, ö and 'b 'd 'y.
+// Sources: Wikipedia "Bari language" (alphabet, consonants after Spagnolo 1933); R. Vossen, "The Eastern Nilotes" (1982, Rosetta Project copy), Bari
+// phonology after Yokwe (ten vowels, final consonants); R. C. R. Owen, "Bari Grammar and Vocabulary" (1908): ö as in "murder".
+// 'b 'd 'y are implosive. ö is the raised, centralized partner of a: ə. The spelling does not tell the open from the close e i o u: they are read e i o u.
+// ny at the end of a word is n (Vossen). Tone is not written and not given; there is no stress mark.
+// Numbers: Owen, and Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Bari", for mia 100, alip 1000, alipan 2000 and more; the unit
+// joined with wod to a ten is sourced, wod after a hundred or a thousand is formed like it. Zero is the English word.
+name = Bari
+alias = bari kutuk-na-bari bfa-ss
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+thousands = ,
+numbers = en-gb
+
+[classes]
+V = a e i o ö u
+
+[pre]
+[ʔꞌ] > ʼ
+ʼŋ > ŋ
+// ng for ŋ where the letter is missing
+ng > ŋ / _(#|~{V})
+ỳ > y
+
+[map]
+a > a
+e > e
+i > i
+o > o
+ö > ə
+u > u
+b > b
+ʼb > ɓ
+c > t͡ʃ
+d > d
+ʼd > ɗ
+f > f
+g > ɡ
+h > h
+j > ɟ
+k > k
+l > l
+m > m
+n > n
+n > ŋ / _[kg]
+ny > ɲ
+ny > n / _#
+ŋ > ŋ
+p > p
+q > k
+r > r
+s > s
+t > t
+v > v
+w > w
+x > ks
+y > j
+ʼy > ʄ
+z > z
+ʼ > ʔ
+- > 0
+
+[stress]
+none
+
+[symbols]
+& = ko
++ = ko
+
+[num]
+%card
+0: zero
+1: geleŋ
+2: murek
+3: musala
+4: iŋwan
+5: mukanat
+6: buker
+7: buryo
+8: budök
+9: buŋwan
+10: puwök
+11: puök wod >>
+20: merya <<[ wod >>]
+100: mia <<[ wod >>]
+1000: alip <<[ wod >>]
+2000: alipan <<[ wod >>]
+1000000: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

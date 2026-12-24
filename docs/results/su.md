@@ -24,3 +24,12 @@ Scored on the entries of the Google language-resources Sundanese lexicon that oc
 * Words written without the accent of `é` that are not in the list are read with `ə`.
 * The glides `j w` after a high vowel (`miang` mijaŋ) and the glottal stop between equal vowels are not written, as in the lexicon.
 * Aksara Sunda (Unicode Sundanese block) is not read.
+
+## 2026-12-23
+
+* `n` before the suffix `-keun` is n (`ngajalankeun ŋad͡ʒalˈankɤn`; an order error had made it ŋ), `kk` is one k, as the other double letters (`nunjukkeun`).
+* Loans: `e` in `-ens-` and before a consonant and `-ia` (`sensor`, `indonesia`).
+
+Read off the dev part of the lexicon (Apache 2.0). On its entries that occur in 120 articles of the Sundanese Wikipedia and are not in `[words]`: 2,310 looked at 84.8% -> 85.8%, 1,190 not looked at 86.5% -> 86.6%; half of the rest is English.
+
+* *-isme* ends in `ə` (59 of 70 development words of the lexicon); at the start of a word *e* is `ə` before *mpl mpr mpu*, *nda nde ndu*, *ngg ngk* (*empuk, endah, enggon*), and `e` before the other *mp nd ng*, which are loans (*empati, endokrin*). These lines had never applied. All `e/ə` right in 7,363 of the 13,381 development words of the whole lexicon with an e, 7,325 before; the table above was not taken again.

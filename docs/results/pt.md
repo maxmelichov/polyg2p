@@ -140,3 +140,12 @@ Roughly in order of frequency:
 * `data/pt_open.tsv` — ending statistics for stressed e/o (derived counts, no
   pronunciations), built by `tools/pt_open.py`.
 * `tools/collapse_pt.py` — broad-phone collapse used by `eval_acc.py`.
+
+## 2026-12-23
+
+- Ordinals above ten: `o 50º` quinquagésimo, `seu 1.000º` milésimo (Unicode CLDR, number spelling). A bare º above ten is an ordinal after a singular article or determiner, before a noun counted that way (*lugar, andar, ano*) or a name; elsewhere (`giro de 180º`, `38º`) it is the sign of degrees and the number stays a cardinal.
+- `OMS` is said by letters, in pt-PT too (Wiktionary has the reading for Brazil). The plural of a spelled acronym ends in s, in pt-PT ʃ (`CDs`).
+
+## 2026-12-23: faults of the text pass
+
+`21º` is an ordinal also without its point; 1 and 2 agree with the noun (duas casas) by `data/num_gender.tsv` (nouns that the text shows with an article; before any other word the number stays as it is). With a bare º above twelve a number is an ordinal only where something says so: an article (`o 50º`), a noun counted that way (`21º batalhão`), a name, a place in a table (`Posição: 21º`), or a line with nothing else; `Fez 35º aqui` and `Virou 180º` are degrees, and so are small numbers beside words of temperature. Nouns in -grama are masculine: dois quilogramas.

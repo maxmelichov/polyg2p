@@ -1,11 +1,13 @@
 // Faroese, the speech of Tórshavn and the central islands, in the reading of the dictionaries (-ur, -ir with full vowels).
-// Sources: Wikipedia "Faroese orthography", "Faroese phonology"; numbers: Omniglot.
+// Sources: Wikipedia "Faroese orthography", "Faroese phonology"; numbers: G. O. Hansson in E. Chan, "Numeral Systems of the World's
+// Languages" (Numeralbank copy), with the units first and the decimal tens; spelling: Wiktionary; millión, milliard: Faroese Wikipedia.
 // Every stressed vowel has a long and a short sound of its own (a: ɛaː / a, ó: ɔuː / œ), chosen by the consonants after
 // it. ð and g between vowels are glides j w v or nothing. p t k are aspirated at the beginning and after a breath in
 // pp tt kk; b d g are p t k without voice.
 // The spelling does not show the boundary inside a compound: the first section puts · before frequent second members
 // (H) and after prefixes and frequent first members (P), ¦ after prefixes with a short vowel. ь marks a long vowel.
 // Only a i u stand in unstressed syllables, so every other vowel is stressed at least a little and can be long.
+// dot: Unicode CLDR, common/annotations (Unicode License v3)
 name = Faroese
 alias = fao fo-fo
 script = Latn
@@ -13,6 +15,7 @@ gold = fao_latn_broad
 status = indicative
 decimal = komma
 minus = minus
+dot = punktum
 
 [classes]
 V = a á e i í o ó u ú y ý æ ø ö
@@ -21,28 +24,38 @@ C = b c d ð f g h j k l m n p q r s t v w z
 L = a á b c d ð e f g h i í j k l m n o ó p q r s t u ú v w x y ý z æ ø ö ь
 // before these letters g k sk are t͡ʃ t͡ʃʰ ʃ
 // compounds: second members, their endings, first members
+AV = á é í ó ú ý æ ø ei ey oy
 FV = á é í ó ú ý æ ø e o ei ey oy
-H = dag maður mann menn kon barn børn land lond hús bók skúl mál verk ferð fólk veg vág stað støð stov skip borg tíð kvøld nátt veður blað sjógv garð fjørð firð oyggj vík bygd dal fund ráð lag stjór mynd høvd song borð orð vin stól dýr fugl fisk hest kúgv bát mat kjøt breyð vatn mjólk røð rætt tal kenn før rit tøk sett set lønd frøð deild búð bank kort hátíð skap dóm leys sam laus rík tænast vitjan heim stein steyr leik reið kirkj dyr myr
+H = skift skil lit kyn mikil hug fluga bruni takk skurð boð hald gjald felag stav smið kirkju fyri dag maður mann menn kon barn børn land lond hús bók skúl mál verk ferð fólk veg vág stað støð stov skip borg tíð kvøld nátt veður blað sjógv garð fjørð firð oyggj vík bygd dal fund ráð lag stjór mynd høvd song borð orð vin stól dýr fugl fisk hest kúgv bát mat kjøt breyð vatn mjólk røð rætt tal kenn før rit tøk sett set lønd frøð deild búð bank kort hátíð skap dóm leys sam laus rík tænast vitjan heim stein steyr leik reið kirkj dyr myr
 END = a i u ar ir ur um in ið an ina una ini num nar nir na n ni ins s ans anna inum inar unum urin arin arnir arnar irnar unnar inum t ligur lig liga ligt ligir
 P = upp út inn fram frá eftir undir yvir móti saman sjálv stór smá høvuðs heim norð suður eystur vestur landa fólka barna kvinnu manna fiski skúla kirkju bóka eygna sunnu mána týs mikju hós fríggja leygar jóla summar vetrar heyst vár sjúkra trygdar mentunar tjóð
 
 [pre]
+é > e
+// g is silent in the neuter endings -igt -ligt -ugt and before -heit
+gt > tt / {V}{L}*[iu]_#
+g > 0 / {V}{L}*i_heit
 ' > 0
 ’ > 0
 ö > ø
 aður > avur / {V}{L}*[bdfghjklnprstv]_#
-0 > · / {V}{L}*{C}_{H}{END}?# | {V}{L}*{V}_{H}{END}?#
+0 > ¦ / #(av|um|sam|for)_[bdfghjklmprstv]{L}*{V}{L}*{V} | #mis_[bdfghjklmnprtv]{L}*{V}{L}*{V} | #al_[fhms]{L}*{V}{L}*{V}
+0 > · / {V}{L}*{C}_{H}{END}?# | {V}{L}*{V}_{H}{END}?# | #{C}*[áíóúý]_{H}{END}?#
 0 > · / #{P}_{L}{L}{L}{L} | #{P}_{L}*{FV}
-0 > · / #(for|fyri|við|til|van)_[bdfghjklmprstv]{L}*{V}{L}*{V}
-0 > ¦ / #(av|um|sam)_[bdfghjklmprstv]{L}*{V}{L}*{V} | #mis_[bdfghjklmnprtv]{L}*{V}{L}*{V} | #al_[fhms]{L}*{V}{L}*{V}
+0 > · / #(fyri|við|til|van)_[bdfghjklmprstv]{L}*{V}{L}*{V}
 // -ligur has a long vowel: vanligur
+0 > ¦ / {C}er_lig | #er_lig
 0 > · / {V}{L}*_lig(ur|ir|a|an|ar|um|u|t)#
 ·· > ·
 
 // ft is tt in eftir, aftur, aftan; Føroyar is føːɹjaɹ
-ft > tt / #e_i | #a_ur | #a_an#
+ft > tt / #e_i | #a_ur | #a_an# | #ly_a#
+// skt is st in longer words, kst in words of one syllable, st after r
+rskt > ʂt / _#
+skt > st / {V}{L}*{V}{L}*_#
+skt > kst / #{C}*{VV}[ln]?_#
 roy > rj / fø_a
-roy > ri / fø_sk
+roy > ri / fø_sk | fø_st
 // -oy "island" is [ɪ] and falls out before -ingur
 oying > ing / {V}{L}*_
 oy > i / {V}{L}*{C}_#
@@ -64,6 +77,7 @@ kk > ķ / _i
 [ðg] > j / [iíyý]_{V} | (ei|ey|oy)_{V} | [aáæeoø]_i
 [ðg] > w / [uúó]_{V}
 [ðg] > v / [aáæeoø]_u
+g > v / ø_a
 [ðg] > 0 / [aáæeoø]_a
 ð > v / [aáæeoø]·_u
 0 > j / [íý]_{V} | (ei|ey|oy)_{V}
@@ -83,7 +97,7 @@ ovn > oun
 // long: before one consonant and a vowel or the end, before p k b + l r, t r, k j, t j, s j
 0 > ь / #{C}*{VV}_{C}{V} | #{C}*{VV}_{C}# | #{C}*{VV}_# | #{C}*{VV}_a | #{C}*{VV}_{C}· | #{C}*{VV}_· | #{C}*{VV}_[pkb][lr] | #{C}*{VV}_tr | #{C}*{VV}_[kts]j | #{C}*{VV}_ðr | #{C}*{VV}_ð{C}
 0 > ь / ·{C}*{VV}_{C}{V} | ·{C}*{VV}_{C}# | ·{C}*{VV}_# | ·{C}*{VV}_a | ·{C}*{VV}_{C}· | ·{C}*{VV}_· | ·{C}*{VV}_[pkb][lr] | ·{C}*{VV}_tr | ·{C}*{VV}_[kts]j | ·{C}*{VV}_ð{C}
-0 > ь / {V}{L}*{FV}_{C}{V} | {V}{L}*{FV}_{C}# | {V}{L}*{FV}_{C}·
+0 > ь / {V}{L}*{AV}_# | {V}{L}*{AV}_· | {V}{L}*{AV}_{V} | {V}{L}*{AV}_[jwv]{V} | {V}{L}*{FV}_{C}{V} | {V}{L}*{FV}_{C}# | {V}{L}*{FV}_{C}·
 ьь > ь
 ð > 0
 
@@ -103,6 +117,7 @@ iь > iː
 í > ʊ͡i
 íь > ʊ͡iː
 o > ɔ
+oь > ɔ / {V}{L}*_n#
 oь > oː
 ó > œ
 óь > ɔ͡uː
@@ -162,7 +177,7 @@ kj > t͡ʃʰ / #_ | ·_
 kj > ʰ t͡ʃ / [aáæeoø]ь_
 kj > t͡ʃ
 kk > ʰ kː
-k > ʰ k / [aáæeoø]ь_{V} | {V}_[tn]
+k > ʰ k / [aáæeoø]ь_{V} | [aáæeoø]ь_# | {V}_[tn]
 kn > kʰ n / #_ | ·_
 l > l
 ll > t l
@@ -184,7 +199,7 @@ nkj > ɲ̥ t͡ʃ
 p > p
 p > pʰ / #_ | ·_
 pp > ʰ pː
-p > ʰ p / [aáæeoø]ь_{V} | {V}_[tn]
+p > ʰ p / [aáæeoø]ь_{V} | [aáæeoø]ь_# | {V}_[tn]
 qu > kʰ v
 r > ɹ
 r > ɹ̥ / _[pk]
@@ -194,8 +209,13 @@ rn > t n
 rn > n / {V}{L}*[aiu]_(ir|ar|a|um|unum)#
 rn > ɹ n / _ing | _d
 rs > ʂ
+rs > ɹ s / {V}{L}*[aiu]_{V}
+ʂ > ʂ
 rst > s t
 s > s
+// s is ʃ after í ý ei oy and before another consonant of the same part (Wikipedia "Faroese phonology": pískari)
+s > ʃ / (í|ý|ei|oy)_[pl]
+sk > ʃ k / (í|ý|ei|oy)_[aur]
 ss > sː
 sj > ʃ
 skj > ʃ
@@ -211,7 +231,7 @@ tj > t͡ʃʰ / #_ | ·_
 tj > ʰ t͡ʃ / [aáæeoø]ь_
 tj > t͡ʃ
 tt > ʰ tː
-t > ʰ t / [aáæeoø]ь_{V} | {V}_[nl]
+t > ʰ t / [aáæeoø]ь_{V} | [aáæeoø]ь_# | {V}_[nl]
 v > v
 v > f / _[ptks]
 w > w
@@ -228,6 +248,9 @@ initial
 og at í á av um ein eitt tann tað hann hon eg tú vit tit teir tær tey er var sum ið til við fyri ikki sær seg sín men
 
 [words]
+// the number one: [num] writes eiin eiitt so that it keeps its stress; ein eitt are also the article, which has none ([clitics])
+eiin ˈa͡iːn
+eiitt ˈa͡iʰtː
 føroyar føːɹjaɹ
 føroya føːɹja
 og ɔ
@@ -253,7 +276,7 @@ mær mɛ͡aːɹ
 [num]
 %m
 0: null
-1: ein
+1: eiin
 2: tveir
 3: tríggir
 4: fýra
@@ -267,7 +290,7 @@ mær mɛ͡aːɹ
 12: tólv
 13: trettan
 14: fjúrtan
-15: fímtan
+15: fimtan
 16: sekstan
 17: seytjan
 18: átjan
@@ -290,12 +313,12 @@ mær mɛ͡aːɹ
 91: >> og níti
 100: <%n< hundrað[ og >>]
 1000: <%n< túsund[ og >>]
-1000000: ein millión[ og >>]
+1000000: eiin millión[ og >>]
 2000000: <%f< milliónir[ og >>]
-1000000000: ein milliard[ og >>]
+1000000000: eiin milliard[ og >>]
 2000000000: <%f< milliardir[ og >>]
 %n
-1: eitt
+1: eiitt
 2: tvey
 3: trý
 4: =%m=

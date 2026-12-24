@@ -1,0 +1,89 @@
+// Tiwi (Bathurst and Melville Islands, Northern Territory, Australia).
+// Sources: J. Lee, "Tiwi - English dictionary" (1993; archive.org rosettaproject_tiw_ortho-1): the alphabet with English examples; C. Osborne, "The Tiwi language" (1974;
+// rosettaproject_tiw_phon-1): rr an alveolar flap, r a retroflex glide, g a velar fricative; Wikipedia "Tiwi language" (table of sounds with the letters); J. Lee in E. Chan, "Numeral Systems of the World's Languages".
+// j is t͡ʃ, as in the transcriptions of J. Lee; older speakers have a fronted t before a and o, and a fronted n for ny. nj stands for nyj. pw kw mw ngw are one sound each.
+// The stress of the examples in Osborne is on the last syllable but one, but no source states a rule: none is written. Short vowels in unstressed syllables are often ə.
+// Numbers: the words for 1 to 10 change with the gender of the noun and with the generation (kiringarra was 5 and is now 6), and there is none for 0: digits are read in English, the language of the schools.
+name = Tiwi
+alias = tunuvivi
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-au
+
+[pre]
+[’ʼ‘`ʻꞌ] > '
+
+[map]
+a > a
+i > i
+u > u
+o > ɔ
+p > p
+pw > pʷ
+mw > mʷ
+t > t
+rt > ʈ
+j > t͡ʃ
+nj > ɲ t͡ʃ
+k > k
+kw > kʷ
+ngw > ŋʷ
+g > ɣ
+m > m
+n > n
+rn > ɳ
+ny > ɲ
+ng > ŋ
+l > l
+rl > ɭ
+rr > ɾ
+r > ɻ
+w > w
+y > j
+' > 0
+- > 0
+// letters of names from English
+b > b
+c > k
+d > d
+e > e
+f > f
+h > h
+q > k
+s > s
+v > v
+x > k s
+z > z
+
+[stress]
+none
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

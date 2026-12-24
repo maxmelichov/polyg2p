@@ -6,7 +6,9 @@ Notation (`tools/collapse_chr.py`): length, tone, nasality of final vowels, h, a
 
 Numbers: Unicode CLDR rbnf (Unicode licence).
 
-Sources: Wikipedia (Cherokee language, after Uchihara 2016 and Montgomery-Anderson 2015). The espeak voice reads the syllabary letters by other names, none of its words match.
+Marks below a letter are read (after the scores below): macron = the vowel is dropped (`ᎣᎦ̱ᎳᎰᎹ` oɡlahoma), dot = the other series, two dots = both. `Ꮝ` before a syllable with s is silent (`ᏍᏏᏉᏯ`).
+
+Sources: Wikipedia (Cherokee language, after Uchihara 2016 and Montgomery-Anderson 2015). R. Ishida, "Cherokee orthography notes" (r12a.github.io). The espeak voice reads the syllabary letters by other names, none of its words match.
 
 ## Scores
 
@@ -18,3 +20,5 @@ Gold: chr_cher_broad. Word accuracy / phone error rate, split by sha256(word) % 
 | dev | 140 | espeak | 0.0% / 102.9% | 0.0% / 102.7% |
 | test | 33 | polyg2p | 36.4% / 49.0% | 78.8% / 7.5% |
 | test | 33 | espeak | 0.0% / 100.0% | 0.0% / 100.0% |
+
+2026-12-23: `tools/collapse_chr.py` left tone letters (˨˧), `⁽ʰ⁾` and a `y` for j in the gold as errors; the syllabary writes neither tone nor aspiration. With them folded, 92.9% of the 140 development words (83.6% before; the rules did not change).

@@ -1,0 +1,218 @@
+// Cornish in the Standard Written Form (SWF), with the values that the standard gives for Revived Middle Cornish: u is ʏ yː,
+// eu œ øː, gh x, a a. The variant spellings of Revived Late Cornish (oa, ei, bm, dn, j) and the traditional graphs (wh, c, x, qw)
+// are read too.
+// Sources: Wikipedia "Standard Written Form" (tables of letters, vowel length, s and z), "Cornish phonology" (stress).
+// Length: only stressed words of one syllable have a long vowel, before one consonant, at the end and before st sk sp;
+// in longer words the stressed vowel is short, as most speakers have it.
+// Numbers: Wiktionary, number list of Cornish; by twenties, the smaller number first: onan warn ugens, onan ha dew ugens.
+// Two to four thousand (diw vil, teyr mil, peder mil): the feminine numbers of K. George's list in E. Chan, Numeral systems of the world.
+name = Cornish
+alias = kw cor-gb
+script = Latn
+gold = cor_latn_broad cor_latn_narrow
+thousands = ,
+
+[classes]
+V = a e i o u y â ê î ô û à è ì ò ù ë ÿ ŷ é
+C = b c d f g h j k l m n p q r s t v w x z
+SV = a ɛ i ɔ ʏ ɪ œ u
+LV = aː ɛː iː ɔː yː ɪː øː uː
+K = p b t d k ɡ f v s z ʃ θ ð x h ʍ m n ŋ l r w j t͡ʃ d͡ʒ
+SO = l r m n
+
+[pre]
+’ > '
+' > 0
+wh > hw
+qw > kw
+q > k
+
+[map]
+a > a
+e > ɛ
+i > i
+o > ɔ
+u > ʏ
+y > ɪ
+eu > œ
+oa > ɒː
+oo > oː
+ou > u
+aw > a ʊ̯
+ay > a ɪ̯
+ei > ə ɪ̯
+ew > ɛ ʊ̯
+ey > ɛ ɪ̯
+iw > i ʊ̯
+ow > ɔ ʊ̯
+oy > ɔ ɪ̯
+uw > ʏ ʊ̯
+yw > ɪ ʊ̯
+// w and y between two vowels belong to the second one: lowen, dewi
+aw > a w / _~(y{V}){V}
+ew > ɛ w / _~(y{V}){V}
+iw > i w / _~(y{V}){V}
+yw > ɪ w / _~(y{V}){V}
+ow > ɔ w / _~(y{V}){V}
+// y before a vowel is the consonant
+y > j / _{V}
+yw > j ʊ / #_{C}
+// letters of the dictionaries: length and quality marked
+â > aː
+ê > ɛː
+î > iː
+ô > ɔː
+û > uː
+à > a
+è > ɛ
+ì > ɪ
+ò > ɔ
+ù > ʊ
+é > ɛ
+ë > ɪː
+ÿ > ɪː
+ŷ > iː
+// consonants
+b > b
+bb > bː
+bm > mː
+c > s
+c > k / _[aoulrtk] | _#
+cch > t͡ʃ
+ch > t͡ʃ
+ck > kː
+cy > s j / _{V}
+d > d
+dd > dː
+dh > ð
+dn > nː / {V}_# | #u_ | #pe_
+f > f
+ff > fː
+g > ɡ
+gg > ɡː
+gh > x
+ggh > x
+h > h
+hw > ʍ
+j > d͡ʒ
+jj > d͡ʒ
+k > k
+kk > kː
+l > l
+ll > lː
+m > m
+mm > mː
+n > n
+n > ŋ / _[kg]
+nn > nː
+p > p
+pp > pː
+r > r
+rr > rː
+// final s, and s between a vowel or l m n r and a vowel, is z; s at the beginning is s
+s > s
+s > z / {V}_# | {SO}_# | {V}_{V} | {SO}_{V} | w_{V} | {V}_{SO} | {V}_w
+sh > ʃ
+ss > sː
+ssh > ʃ
+t > t
+tt > tː
+th > θ
+tth > θ
+v > v
+w > w
+x > k s
+z > z
+zz > z
+
+[stress]
+penult
+
+[final]
+// eu and u lose their rounding and length without the stress; long in words of one syllable
+ˈ{SV} > ˈ{LV} / #{K}*_{K}?# | #{K}*_s[tkp]#
+ˈɔː > ˈɔ / #{K}*_[ʊ̯ɪ̯]#
+%œ > ɛ
+// a doubled consonant only shows the short vowel
+bː > b
+dː > d
+fː > f
+ɡː > ɡ
+kː > k
+lː > l
+mː > m
+nː > n
+pː > p
+rː > r
+tː > t
+sː > s
+
+[clitics]
+an a ha hag yn dhe re war gans ow y hy aga agan agas o yw yma na ny ni my ty
+
+[words]
+// weak forms of particles
+an an
+a a
+dhe ðə
+dha ða
+ow ɔʊ
+y ɪ
+hy hi
+ny nɪ
+war war
+heb hˈɛb
+yn ɪn
+ha ha
+yw ɪʊ
+o ɔ
+
+[num]
+%m
+0: mann
+1: onan
+2: dew
+3: tri
+4: peswar
+5: pymp
+6: hwegh
+7: seyth
+8: eth
+9: naw
+10: deg
+11: unnek
+12: dewdhek
+13: tredhek
+14: peswardhek
+15: pymthek
+16: hwetek
+17: seytek
+18: etek
+19: nownsek
+20: ugens
+21/20: >> warn ugens
+40: dew ugens
+41/20: >> ha dew ugens
+50: hanterkans
+51/20: >> ha dew ugens
+60: tri ugens
+61/20: >> ha tri ugens
+80: peswar ugens
+81/20: >> ha peswar ugens
+100: kans[ >>]
+200: <%c< kans[ >>]
+1000: mil[ >>]
+// mil is feminine
+2000: diw vil[ >>]
+3000: teyr mil[ >>]
+4000: peder mil[ >>]
+5000: <%c< mil[ >>]
+1000000: milvil[ >>]
+2000000: <%c< milvil[ >>]
+1000000000: bilvil[ >>]
+2000000000: <%c< bilvil[ >>]
+%c
+0: =%m=
+
+[symbols]
+& = ha

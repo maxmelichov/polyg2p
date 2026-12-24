@@ -1,0 +1,8 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/kxv.tsv; number words: data/rules/kxv.rules)
+1	3 & 5	ତୀନି ଅଡ଼େ ପା଼ସା	rows amp
+2	15/03/2026	ପନ୍ଦ୍ର ପାଗୁଣି ଲେଞ୍ଜୁ ରୀ ମା଼ନା କ଼ଡ଼େ ସ଼	rows date_order date_form months
+2	Date: 25/12	Date: କ଼ଡ଼େ ପା଼ସା ପାଣ୍ଡେ ଲେଞ୍ଜୁ	rows date_order date_form months
+2	18/01	ଅଟ୍ର ପୁସୁ ଲେଞ୍ଜୁ	rows date_order date_form months
+2	20/07/1998	କ଼ଡ଼େ ଆସାଡ଼ି ଲେଞ୍ଜୁ ର଼ ମା଼ନା ରୀ କ଼ଡ଼ି ନ଼ କ଼ଡ଼ି ଅଟ୍ର	rows date_order date_form months
+9	5 €	ପା଼ସା ୟୁରସ୍	rows eur
+9	20 €	କ଼ଡ଼େ ୟୁରସ୍	rows eur

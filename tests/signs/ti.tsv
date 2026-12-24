@@ -1,0 +1,34 @@
+# type	input	expected text	source
+1	−12 °C	ኣሉታ ዓሰርተ ክልተ ዲግሪ ሴንቲግሬድ	GT section 2.1: negative numbers are prefixed with ኣሉታ; CLDR units ti
+1	≥ 18	ዓሰርተ ሸሞንተ ወይ ንላዕሊ	CLDR annotations ti (name); tiwiki "ካብ 1,2 ሜ. ንላዕሊ"
+1	< 10	ካብ ዓሰርተ ንታሕቲ	tiwiki "ካብ ዘሮ ንታሕቲ"
+1	#7	ቁጽሪ ሸውዓተ	tiwiki "ቤት ምኽሪ … ቁጽሪ 321"
+1	5 °F	ሓሙሽተ ዲግሪ ፋረንሃይት	CLDR units ti
+1	> 10	ካብ ዓሰርተ ንላዕሊ	tiwiki "ካብ ፩፭°C ንላዕሊ"
+2	23/09	መስከረም ዕስራን ሰለስተን	GT 3.4 "ታሕሳስ ዕስራን ሓሙሽተን"; CLDR long date MMMM d, y; GT table 2; CLDR dates ti
+2	2026-12-01	ታሕሳስ ሓደ ክልተ ሽሕን ዕስራን ሽድሽተን	GT 3.4 "ታሕሳስ ዕስራን ሓሙሽተን"; CLDR long date MMMM d, y; GT table 2; CLDR dates ti
+2	15/09/2026	መስከረም ዓሰርተ ሓሙሽተ ክልተ ሽሕን ዕስራን ሽድሽተን	GT 3.4 "ታሕሳስ ዕስራን ሓሙሽተን"; CLDR long date MMMM d, y; GT table 2; CLDR dates ti
+2	01/07-30/09	ካብ ሓምለ ሓደ ክሳብ መስከረም ሰላሳ	tiwiki "ካብ 2011 ክሳብ 2014"; GT table 2; CLDR dates ti
+3	19:30	ሰዓት ሓደን ሰላሳን	en.wikipedia, Date and time notation in Ethiopia
+3	8:00	ሰዓት ክልተ	en.wikipedia, Date and time notation in Ethiopia
+3	15:00-18:00	ካብ ሰዓት ትሽዓተ ክሳብ ሰዓት ዓሰርተ ክልተ	en.wikipedia, Date and time notation in Ethiopia
+4	v2.4.1	v ክልተ ነጥቢ ኣርባዕተ ነጥቢ ሓደ	GT 2.1 (decimals)
+4	3.5	ሰለስተ ነጥቢ ሓሙሽተ	GT 2.1
+4	3.10.2	ሰለስተ ነጥቢ ዓሰርተ ነጥቢ ክልተ	GT 2.1 (decimals)
+5	12-18	ካብ ዓሰርተ ክልተ ክሳብ ዓሰርተ ሸሞንተ	tiwiki "ካብ 17 ክሳዕ 50 ዓመት", "ካብ 2011 ክሳብ 2014"
+5	3 m × 4 m	ሰለስተ ሜተር ብኣርባዕተ ሜተር	tiwiki "4ብ2"; CLDR units (metre)
+6	B12	B ዓሰርተ ክልተ	number words of the program; letters stay
+6	AB-0471-Z	AB ዜሮ ኣርባዕተ ሸውዓተ ሓደ Z	a group that begins with zero digit by digit; hyphen silent
+7	07700 900123	ዜሮ ሸውዓተ ሸውዓተ ዜሮ ዜሮ ትሽዓተ ዜሮ ዜሮ ሓደ ክልተ ሰለስተ	digit by digit; digit words of the program
+7	020 7946 0018	ዜሮ ክልተ ዜሮ ሸውዓተ ትሽዓተ ኣርባዕተ ሽድሽተ ዜሮ ዜሮ ሓደ ሸሞንተ	digit by digit; digit words of the program
+8	deploy.sh	deploy ነጥቢ SH	GT 2.1 (decimals)
+8	/var/log/app	ስላሽ var ስላሽ log ስላሽ app	CLDR annotations ti
+8	report_final.pdf	report ታሕተዋይ መስመር final ነጥቢ pdf	CLDR annotations ti; GT 2.1 (decimals)
+9	€3.5bn	ሰለስተ ነጥቢ ሓሙሽተ ቢልዮን ዩሮ	CLDR numbers ti (long); GT table 1; CLDR currencies (euro)
+9	$1.5M	ሓደ ነጥቢ ሓሙሽተ ሚልዮን ዶላር	CLDR numbers ti (long); GT table 1; currency word of the program
+9	½	ፍርቂ	tiwiki "ፍርቂ ስዓት"
+10	ሰኑ 8:00	ሰኑይ ሰዓት ክልተ	en.wikipedia, Date and time notation in Ethiopia
+10	ሰሉ 8:00	ሰሉስ ሰዓት ክልተ	en.wikipedia, Date and time notation in Ethiopia
+10	ሓሙ 8:00	ሓሙስ ሰዓት ክልተ	en.wikipedia, Date and time notation in Ethiopia
+11	5 ሰዓታት	ሓሙሽተ ሰዓታት	CLDR units ti (other)
+11	1 ሰዓት	ሓደ ሰዓት	CLDR units ti (one)

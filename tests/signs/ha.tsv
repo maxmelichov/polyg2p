@@ -1,0 +1,32 @@
+# type	input	expected text	source
+1	−12 °C	digiri Selsiyas minus goma sha biyu	program
+1	≥ 18	goma sha takwas ko fiye	hawiki "20 ko fiye"
+1	#7	lamba bakwai	hawiki "lamba 3"
+1	5 ‰	biyar cikin dubu	hawiki "cikin dubu goma"
+1	> 10	fiye da goma	hawiki "fiye da 400"; CLDR annotation
+2	23/09	ashirin da uku ga watan Satumba	hawiki "Ranar 11 ga watan Fabrairu"; CLDR dates ha
+2	2026-12-01	ɗaya ga watan Disamba dubu biyu da ashirin da shida	hawiki "Ranar 11 ga watan Fabrairu"; CLDR dates ha
+2	15/09/2026	goma sha biyar ga watan Satumba dubu biyu da ashirin da shida	hawiki "Ranar 11 ga watan Fabrairu"; CLDR dates ha
+2	01/07-30/09	daga ɗaya ga watan Yuli zuwa talatin ga watan Satumba	hawiki "daga 1988 zuwa 1990"; CLDR dates ha
+3	19:30	ƙarfe goma sha tara da minti talatin	hawiki "karfe takwas na safe"; CLDR units ha (minti)
+3	8:00	ƙarfe takwas	hawiki "karfe takwas na safe"
+3	15:00-18:00	daga ƙarfe goma sha biyar zuwa ƙarfe goma sha takwas	hawiki "daga 1988 zuwa 1990"; hawiki "karfe takwas na safe"
+4	v2.4.1	v biyu ɗigo huɗu ɗigo ɗaya	program
+4	3.5	uku ɗigo biyar	hawiki "dala miliyan"; CLDR numbers ha (long); CLDR annotation ha
+4	3.10.2	uku ɗigo goma ɗigo biyu	program
+5	12-18	daga goma sha biyu zuwa goma sha takwas	hawiki "daga 1988 zuwa 1990"
+5	3 m × 4 m	mita uku sau mita huɗu	program; CLDR units (metre)
+6	B12	B goma sha biyu	number words of the program; letters stay
+6	AB-0471-Z	AB sifili huɗu bakwai ɗaya Z	a group that begins with zero digit by digit; hyphen silent
+7	07700 900123	sifili bakwai bakwai sifili sifili tara sifili sifili ɗaya biyu uku	digit by digit; digit words of the program
+7	020 7946 0018	sifili biyu sifili bakwai tara huɗu shida sifili sifili ɗaya takwas	digit by digit; digit words of the program
+8	deploy.sh	deploy ɗigo SH	program
+8	/var/log/app	karan-tsaye var karan-tsaye log karan-tsaye app	CLDR annotation
+8	report_final.pdf	report layi ƙarami final ɗigo pdf	CLDR annotation; program
+9	€3.5bn	yuro biliyan uku ɗigo biyar	hawiki "dala miliyan"; CLDR numbers ha (long); CLDR annotation ha
+9	$1.5M	dala miliyan ɗaya ɗigo biyar	hawiki "dala miliyan"; CLDR numbers ha (long); CLDR annotation ha
+10	K.H.	kafin haihuwar annabi	CLDR eras ha; hawiki "kafin haihuwar"
+10	Lit 8:00	Litinin ƙarfe takwas	CLDR dates ha; hawiki "karfe takwas na safe"
+10	Lar 8:00	Laraba ƙarfe takwas	CLDR dates ha; hawiki "karfe takwas na safe"
+11	kilomita 5	kilomita biyar	CLDR units (long)
+11	na 5	na biyar	CLDR ordinals ha

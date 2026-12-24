@@ -1,0 +1,5 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/brx.tsv; number words: data/rules/brx.rules)
+2	05/08/2019	बा आगष्ट रोजानै जिगु	rows date_order date_form months
+2	12/10	जिनै अक्ट’बर	rows date_order date_form months
+9	8 €	दाइन इउरʼ	rows eur
+10	25 बि.सि.	नैजिबा ख्राइष्तनि सिगां	rows abbr

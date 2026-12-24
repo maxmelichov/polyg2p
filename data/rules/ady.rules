@@ -1,7 +1,7 @@
 // Adyghe / West Circassian, literary standard (Temirgoy, Adygea), Cyrillic orthography of 1938.
 // Sources: Wikipedia "Adyghe phonology", "Adyghe alphabet" (orthography rules), "Adyghe grammar" (numbers), Help:IPA/Adyghe;
 // Applebaum & Gordon 2013, A comparative phonetic study of the Circassian languages (BLS 37); Moroz 2019, syllable
-// structure of Adyghe (Voprosy Jazykoznanija 2019/2); numbers also Blyagoz 1999 (Omniglot) and languagesandnumbers.com.
+// structure of Adyghe (Voprosy Jazykoznanija 2019/2); 11 to 19 also Russian Wikipedia "Адыгейский язык", миллион the Adyghe Wikipedia.
 // Spelling: ъ ь у ӏ are parts of digraphs and trigraphs; ы is not written after у, й and labialised consonants; о у е и
 // stand for w/j + vowel at the start of a syllable and for vowel + w/j after a consonant.
 // The palochka is accepted as Ӏ ӏ, Latin I i l, Ukrainian і, | and 1.
@@ -15,6 +15,8 @@ minus = минус
 typed = 1:ӏ |:ӏ
 
 [text]
+{HL} >> {HC} / {CYR}_
+{HL} << {HC} / _{CYR}
 // a number of two or more digits already carries the suffix -рэ in its words: 1990-рэ
 \-рэ > 0 / {digit}[123456789]_ | {digit}{digit}{digit}_
 
@@ -31,14 +33,14 @@ V = a ə aː i e u o
 LO = в ю ё ль рь нь ть сь дь ия ие ио иа ео йо кэ ка ки ке кы кт кс кл кр кк км ск ств стр кол ком
 LO2 = бо ло мо но ро фо
 
-// Latin lookalikes met inside Cyrillic words (r is typed for г: адыrэ)
-HL = a e o p c x y r k m t h
-HC = а е о р с х у г к м т н
+// Latin lookalikes met inside Cyrillic words; a word all in Latin letters stays Latin (r is typed for г: адыrэ)
+HL = a e o p c x y r k m t h A E O P C X Y K M T H B
+HC = а е о р с х у г к м т н А Е О Р С Х У К М Т Н В
+CYR = а б в г д е ж з и й к л м н о п р с т у ф х ц ч ш щ ъ ы ь э ю я ё ӏ і ӕ ә ӡ ҩ ҭ ҵ ҟ қ ӷ ӄ ԥ ҧ ҕ ҳ ҷ ҽ ҿ џ ҫ ҙ А Б В Г Д Е Ж З И Й К Л М Н О П Р С Т У Ф Х Ц Ч Ш Щ Ъ Ы Ь Э Ю Я Ё Ӏ І Ӕ Ә Ӡ Ҩ Ҭ Ҵ Ҟ Қ Ӷ Ӄ Ԥ Ҧ Ҕ Ҳ Ҷ Ҽ Ҿ Џ Ҫ Ҙ
 
 [pre]
 // every way to type the palochka
 [iіlı|1ǀӀ] > ӏ
-{HL} > {HC}
 // ¤ at the start of the word: a Russian loan, whose е о у и are plain vowels
 0 > ¤ / #_{*}*{LO} | #_{*}+{LO2}~(къ|гъ|жъ|шъ) | #_{*}+(ент|ист|тет|дент|зор|логи) | #_газ
 ё > йо
@@ -238,8 +240,7 @@ HC = а е о р с х у г к м т н
 2000/1000: мин<%mul<[<%link< >%re>]
 1000000: миллион[рэ >%re>]
 2000000/1000000: миллион<%mul<[<%link< >%re>]
-1000000000: миллиард[рэ >%re>]
-2000000000/1000000000: миллиард<%mul<[<%link< >%re>]
+1000000000: =%none=
 // every part of a compound number takes -рэ: тӏокӏырэ зырэ 21
 %re
 1: зырэ
@@ -341,3 +342,20 @@ $ = доллар
 £ = фунт
 ° = градус
 № = номер
+
+[units]
+// words: no source found for this language, borrowed: the Russian words, as is the practice in the country
+km = километр
+км = километр
+m = метр
+м = метр
+cm = сантиметр
+см = сантиметр
+mm = миллиметр
+мм = миллиметр
+kg = килограмм
+кг = килограмм
+g = грамм
+г = грамм
+l = литр
+л = литр

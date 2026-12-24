@@ -1,0 +1,105 @@
+// Awabakal (Lake Macquarie and Newcastle, New South Wales), the spelling of L. E. Threlkeld (1834) and of the edition of 1892.
+// Source: L. E. Threlkeld, "An Australian language", edited by J. Fraser (Sydney 1892; archive.org australianlangua00threrich): "Pronunciation and orthography" (letters with English
+// examples; the accent mark lengthens the vowel; words of two and three syllables are stressed on the first) and Fraser's notes on the vowels (ȧ a dull a, u̇ a short u, ġ = ng).
+// u without a mark is read u; Threlkeld says it short, as in bun, before a consonant that closes the syllable: only u̇ is read so here. ai au iu are diphthongs.
+// g and k, t and d change place in the source; they are read as written. The spelling of the present revival is not described here.
+// Numbers: the grammar has 1 to 4 (wakal, buloara, goro, wara) and nothing above; the other digits are read in English.
+name = Awabakal
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-au
+
+[classes]
+V = a aː ə e eː i iː o oː u uː ʌ
+C = b d ɡ k l m n ŋ p r t w j i̯ u̯ f h s v z d͡ʒ
+
+[pre]
+[’ʼ‘`ʻꞌ] > '
+ġ > ġ
+ȧ > ȧ
+ä > a
+ȯ > o
+
+[map]
+a > a
+á > aː
+ȧ > ə
+e > e
+é > eː
+i > i
+í > iː
+o > o
+ó > oː
+u > u
+ú > uː
+u̇ > ʌ
+ai > ai̯
+au > au̯
+iu > iu̯
+b > b
+d > d
+g > ɡ
+k > k
+l > l
+m > m
+n > n
+ġ > ŋ
+ng > ŋ
+p > p
+r > r
+t > t
+w > w
+y > j
+' > 0
+- > 0
+// letters of names from English
+c > k
+f > f
+h > h
+j > d͡ʒ
+q > k
+s > s
+v > v
+x > k s
+z > z
+
+[stress]
+first (aː|eː|iː|oː|uː)
+initial / #{C}*_{C}*({V}{C}*)?({V}{C}*)?#
+none
+
+[num]
+%card
+1: wakal
+2: buloara
+3: ġoro
+4: wara
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

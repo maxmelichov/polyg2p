@@ -1,0 +1,98 @@
+// Iu Mien (Mien, Yao; China, Vietnam, Laos, Thailand, United States) in the Iu Mien Unified Script of 1984.
+// Source, read 2026-12-23: https://en.wikipedia.org/wiki/Iu_Mien_language, "IMUS spelling-to-sound correspondences": a sound and an example for every initial, vowel and tone letter.
+// b d g z j are plain, p t k c q aspirated, mb nd nq nz nj voiced; hm hn hny hng hl voiceless. The last letter of a syllable is the tone: v ˦, h ˧˩, c ˨, x ˨˧, z ˨˧˨, none ˧; q before it is ʔ.
+// i and u before another vowel are on-glides, given as j and w here (Mao Zongwu's number words in Numeralbank have pjei, pwo, tɕwo); after y the i stays (yie jie).
+// Final p t k are unreleased. Syllables of a word are divided by a hyphen or an apostrophe (da'nyeic); inside a word written together only its last tone letter can be told from a consonant.
+// Values with two forms in the table: the first is taken for v and c, the second for z, which would be the same as x.
+// The dialect's ɛ is written e or ai and is not told apart.
+// Numbers: only a list in IPA of another dialect was found (Numeralbank, Iu-Mien), without the spelling: digits are read in Chinese (our choice, no source for the language says so).
+name = Iu Mien
+alias = mien iu-mienh yao-mien
+script = Latn
+numbers = zh
+status = unmeasured
+thousands = ,
+
+[classes]
+V = a e i o u
+E = a e i o u r m n g p t k q
+T = 1 2 3 4 5 6
+F = a e i o u r m n g p t k Q
+
+[pre]
+[’ʼ‘] > '
+v > 1 / {E}_(#|-|')
+h > 2 / {E}_(#|-|')
+c > 3 / {E}_(#|-|')
+x > 4 / {E}_(#|-|')
+z > 5 / {E}_(#|-|')
+q > Q / {V}_({T}|#|-|') | r_({T}|#|-|')
+0 > 6 / {F}_(#|-|')
+' > 0
+
+[map]
+1 > ˦
+2 > ˧˩
+3 > ˨
+4 > ˨˧
+5 > ˨˧˨
+6 > ˧
+Q > ʔ
+hm > m̥
+m > m
+hn > n̥
+n > n
+hny > ɲ̊
+ny > ɲ
+hng > ŋ̊
+ng > ŋ
+p > pʰ
+p > p̚ / {V}_{T} | r_{T}
+b > p
+mb > b
+t > tʰ
+t > t̚ / {V}_{T} | r_{T}
+d > t
+nd > d
+k > kʰ
+k > k̚ / {V}_{T} | r_{T}
+g > k
+nq > ɡ
+c > t͡sʰ
+z > t͡s
+nz > d͡z
+q > t͡ɕʰ
+j > t͡ɕ
+nj > d͡ʑ
+f > f
+s > s
+h > h
+y > j
+w > w
+hl > l̥
+l > l
+r > 0
+v > v
+a > ɐ
+aa > aː
+aai > aːɪ̯
+aau > aːʊ̯
+ae > æ
+ai > aɪ̯
+au > aʊ̯
+e > e
+ei > ɛɪ̯
+er > ɜ
+eu > ɜo̯
+i > i
+i > i / y_
+i > j / _{V}
+o > o
+oi > oɪ̯
+or > ɒ
+ou > əu̯
+u > u
+u > w / _{V}
+
+[stress]
+none

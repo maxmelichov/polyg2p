@@ -1,0 +1,116 @@
+// Piratapuyo, Waikhana (Vaupés, Colombia; Rio Negro, Brazil).
+// Letters: h = [ʔ] and j = [h], ʉ = [ɨ], c qu = [k], ñ = [ɲ], y = [j], r = [ɾ], between a back or central vowel and a front one [ɺ]; e = [ɛ], [e] before a vowel, k or g; tilde = nasal. m n ñ are b d y in nasal words: the vowel after them is nasal.
+// An accent is a high tone (shown ˥), written only to keep two words apart. Hidden: tone elsewhere.
+// Sources: spelling page and phonology of Piratapuyo in "Sistemas fonológicos de idiomas colombianos" (1973, https://archive.org/details/rosettaproject_pir_ortho-1 and …_pir_phon-1).
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Piratapuyo.htm: 1 to 4; from 5 on the words come from Portuguese or Spanish: Spanish here, as in the texts of Colombia.
+name = Piratapuyo
+alias = waikhana
+script = Latn
+thousands = .
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ always
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[classes]
+V = a ɛ i o u ɨ ã ɛ̃ ĩ õ ũ ɨ̃
+M = a ɛ i o u ɨ
+N = ã ɛ̃ ĩ õ ũ ɨ̃
+
+[pre]
+[ꞌʔ‘’'] > ʼ
+[ɨʉ] > ʉ
+
+[map]
+a > a
+á > a˥
+ã > ã
+ã́ > ã˥
+e > ɛ
+é > ɛ˥
+ẽ > ɛ̃
+ẽ́ > ɛ̃˥
+i > i
+í > i˥
+ĩ > ĩ
+ĩ́ > ĩ˥
+o > o
+ó > o˥
+õ > õ
+ṍ > õ˥
+u > u
+ú > u˥
+ũ > ũ
+ṹ > ũ˥
+ʉ > ɨ
+ʉ́ > ɨ˥
+ʉ̃ > ɨ̃
+ʉ̃́ > ɨ̃˥
+p > p
+t > t
+c > k
+c > s / _[eiéí]
+k > k
+qu > k / _[eiéíẽĩ]
+g > ɡ
+gu > ɡ / _[eiéí]
+j > h
+w > w
+y > j
+m > m
+n > n
+ñ > ɲ
+b > b
+d > d
+s > s
+g > ŋ / _[ãẽĩõũ]
+g > ŋ / _ʉ̃
+h > ʔ
+r > ɾ
+r > ɺ / [aouʉáóúãõũ]_[ieíéĩẽ]
+ʼ > 0
+- > 0
+// letters of Spanish names
+f > f
+l > l
+ll > j
+q > k
+v > b
+x > ks
+z > s
+â > a
+à > a
+ä > a
+ê > ɛ
+è > ɛ
+ô > o
+ò > o
+ö > o
+ü > u
+
+[post]
+{M} > {N} / [mnɲ]_
+ɛ > e / _({V}|k|ɡ)
+
+[stress]
+none
+
+[num]
+%card
+1: ʉ̃jcã
+2: pʉa
+3: ijtia
+4: pititia
+[words]
+// Spanish "and"
+y i
+// Spanish words of the signs, American sounds; the letters es keep them apart from words of the language
+esciento sjento
+espor poɾ
+
+[symbols]
+% = espor esciento

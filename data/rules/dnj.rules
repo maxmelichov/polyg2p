@@ -1,0 +1,356 @@
+// Dan (Yacouba, Gio; Côte d'Ivoire, Liberia). Mainly the new spelling of Eastern Dan (2014, adopted 2018), with tone marks on the
+// vowels; also the letters of the 1982 Eastern and Western alphabets (ë ö ü aɔ ɛa ng) and of Liberia (ɓ ɗ ə ɵ ɥ nw ny, tilde).
+// Sources: Wikipedia "Dan language" and "Dan (langue)" (four alphabets with IPA values, tone marks); V. Vydrin, "Eastern Dan"
+// (tone report, thot.huma-num.fr: consonants in nasal feet, l after t d s z, e o under the extra-high tone, spelling of tone).
+// Tones, five levels: a̋ ˥, á ˦, ā ˧, à ˨, ȁ ˩, â ˦˩. The letter keeps its own tone, a second vowel of the same foot without a mark
+// has the tone of the first. The Liberian spelling has three levels and leaves the mid tone unmarked, which stays unmarked here.
+// Vowel + n is a nasal vowel; it makes the whole foot nasal: bh m, dh n, y ɲ. l after t d is r, sl zl are ɬ ɮ.
+// e o with the extra-high tone are ɪ ʊ. bh dh are ɓ ɗ.
+// The spelling of 1982 writes tone with a sign before the word: ˮ ˥, ʼ ˦, ꞊ ˨, ˗ ˩ (French Wikipedia "Dan (langue)", for the East; "Signe égal": ꞊ is low). It stands
+// for the first syllable; a second sign behind the word is the end of a contour (French Wikipedia "Orthographe pratique des langues ivoiriennes", where no
+// sign is mid). A word without a sign gets no tone letter. The West uses ˗ ꞊ ʼ too; no source at hand gives their values there: they are read as in the East.
+// No text was at hand for a test beyond the example text of the report.
+// Letter names: French.
+// No [num]: the only list found (Flik and Bolli 1997) has other tone levels than the spelling.
+// Digits are read in French; this is our choice, no source for the language says so.
+name = Dan
+alias = yacouba gio dnj-ci dnj-lr
+status = unmeasured
+script = Latn
+numbers = fr
+
+[classes]
+W = a ɒ e ɛ æ i ɪ o ɔ ɤ ʌ u ɯ ʊ ə ɵ
+Z = ã ɒ̃ ẽ ɛ̃ æ̃ ĩ ɪ̃ õ ɔ̃ ɤ̃ ʌ̃ ũ ɯ̃ ʊ̃ ə̃ ɵ̃
+V = a ɒ e ɛ æ i ɪ o ɔ ɤ ʌ u ɯ ʊ ə ɵ ã ɒ̃ ẽ ɛ̃ æ̃ ĩ ɪ̃ õ ɔ̃ ɤ̃ ʌ̃ ũ ɯ̃ ʊ̃ ə̃ ɵ̃
+T = ˥ ˦ ˧ ˨ ˩ ˦˩
+K = b ɓ k d ɗ f ɡ ɡ͡b ɡʷ h d͡ʒ k͡p kʷ l m n ŋʷ ɲ ŋ p r s t v w x j z ɴ
+Q = a œ e ɛ æ i ɩ o ɔ ɤ ʌ u ɯ ə ɵ ɥ
+
+[text]
+// ǀ ǁ ǃ ǂ stand for the signs ˗ ꞊ ʼ ˮ
+[-˗‑] > ǀ / ~{letter}_{letter}
+[-˗‑] > ǀ / {letter}_~{letter}
+[=꞊] > ǁ / ~{letter}_{letter}
+[=꞊] > ǁ / {letter}_~{letter}
+ˮ > ǂ / ~{letter}_{letter}
+ˮ > ǂ / {letter}_~{letter}
+[ʼ'’] > ǃ / ~{letter}_{letter}
+[ʼ'’] > ǃ / {letter}_~{letter}
+[ʼ'’] > ǃ / {letter}_[-˗‑]
+
+[pre]
+aɔ > œ
+ɛa > æ
+bh > ɓ
+dh > ɗ
+ng > ŋ / _# | _[bcdfgklmnpstvwz]
+ny > ɲ
+
+[map]
+a > a
+ã > ã
+a̋ > a˥
+ã̋ > ã˥
+á > a˦
+ã́ > ã˦
+ā > a˧
+ã̄ > ã˧
+à > a˨
+ã̀ > ã˨
+ȁ > a˩
+ã̏ > ã˩
+â > a˦˩
+ã̂ > ã˦˩
+œ > ɒ
+œ̃ > ɒ̃
+œ̋ > ɒ˥
+œ́ > ɒ˦
+œ̄ > ɒ˧
+œ̀ > ɒ˨
+œ̏ > ɒ˩
+œ̂ > ɒ˦˩
+e > e
+ẽ > ẽ
+e̋ > e˥
+ẽ̋ > ẽ˥
+é > e˦
+ẽ́ > ẽ˦
+ē > e˧
+ẽ̄ > ẽ˧
+è > e˨
+ẽ̀ > ẽ˨
+ȅ > e˩
+ẽ̏ > ẽ˩
+ê > e˦˩
+ẽ̂ > ẽ˦˩
+ɛ > ɛ
+ɛ̃ > ɛ̃
+ɛ̋ > ɛ˥
+ɛ̃̋ > ɛ̃˥
+ɛ́ > ɛ˦
+ɛ̃́ > ɛ̃˦
+ɛ̄ > ɛ˧
+ɛ̃̄ > ɛ̃˧
+ɛ̀ > ɛ˨
+ɛ̃̀ > ɛ̃˨
+ɛ̏ > ɛ˩
+ɛ̃̏ > ɛ̃˩
+ɛ̂ > ɛ˦˩
+ɛ̃̂ > ɛ̃˦˩
+æ > æ
+æ̃ > æ̃
+æ̋ > æ˥
+ǽ > æ˦
+ǣ > æ˧
+æ̀ > æ˨
+æ̏ > æ˩
+æ̂ > æ˦˩
+i > i
+ĩ > ĩ
+i̋ > i˥
+ĩ̋ > ĩ˥
+í > i˦
+ĩ́ > ĩ˦
+ī > i˧
+ĩ̄ > ĩ˧
+ì > i˨
+ĩ̀ > ĩ˨
+ȉ > i˩
+ĩ̏ > ĩ˩
+î > i˦˩
+ĩ̂ > ĩ˦˩
+ɩ > ɪ
+ɩ̃ > ɪ̃
+ɩ̋ > ɪ˥
+ɩ́ > ɪ˦
+ɩ̄ > ɪ˧
+ɩ̀ > ɪ˨
+ɩ̏ > ɪ˩
+ɩ̂ > ɪ˦˩
+o > o
+õ > õ
+ő > o˥
+õ̋ > õ˥
+ó > o˦
+ṍ > õ˦
+ō > o˧
+ȭ > õ˧
+ò > o˨
+õ̀ > õ˨
+ȍ > o˩
+õ̏ > õ˩
+ô > o˦˩
+õ̂ > õ˦˩
+ɔ > ɔ
+ɔ̃ > ɔ̃
+ɔ̋ > ɔ˥
+ɔ̃̋ > ɔ̃˥
+ɔ́ > ɔ˦
+ɔ̃́ > ɔ̃˦
+ɔ̄ > ɔ˧
+ɔ̃̄ > ɔ̃˧
+ɔ̀ > ɔ˨
+ɔ̃̀ > ɔ̃˨
+ɔ̏ > ɔ˩
+ɔ̃̏ > ɔ̃˩
+ɔ̂ > ɔ˦˩
+ɔ̃̂ > ɔ̃˦˩
+ɤ > ɤ
+ɤ̃ > ɤ̃
+ɤ̋ > ɤ˥
+ɤ́ > ɤ˦
+ɤ̄ > ɤ˧
+ɤ̀ > ɤ˨
+ɤ̏ > ɤ˩
+ɤ̂ > ɤ˦˩
+ʌ > ʌ
+ʌ̃ > ʌ̃
+ʌ̋ > ʌ˥
+ʌ́ > ʌ˦
+ʌ̄ > ʌ˧
+ʌ̀ > ʌ˨
+ʌ̏ > ʌ˩
+ʌ̂ > ʌ˦˩
+u > u
+ũ > ũ
+ű > u˥
+ũ̋ > ũ˥
+ú > u˦
+ṹ > ũ˦
+ū > u˧
+ũ̄ > ũ˧
+ù > u˨
+ũ̀ > ũ˨
+ȕ > u˩
+ũ̏ > ũ˩
+û > u˦˩
+ũ̂ > ũ˦˩
+ɯ > ɯ
+ɯ̃ > ɯ̃
+ɯ̋ > ɯ˥
+ɯ́ > ɯ˦
+ɯ̄ > ɯ˧
+ɯ̀ > ɯ˨
+ɯ̏ > ɯ˩
+ɯ̂ > ɯ˦˩
+ʋ > ʊ
+ʋ̃ > ʊ̃
+ë > ʌ
+ë̃ > ʌ̃
+ö > ɤ
+ö̃ > ɤ̃
+ü > ɯ
+ü̃ > ɯ̃
+ʋ̈ > ɯ
+ʋ̈̃ > ɯ̃
+ə > ə
+ə̃ > ə̃
+ə̋ > ə˥
+ə̃̋ > ə̃˥
+ə́ > ə˦
+ə̃́ > ə̃˦
+ə̄ > ə˧
+ə̃̄ > ə̃˧
+ə̀ > ə˨
+ə̃̀ > ə̃˨
+ə̏ > ə˩
+ə̃̏ > ə̃˩
+ə̂ > ə˦˩
+ə̃̂ > ə̃˦˩
+ɵ > ɵ
+ɵ̃ > ɵ̃
+ɵ̋ > ɵ˥
+ɵ̃̋ > ɵ̃˥
+ɵ́ > ɵ˦
+ɵ̃́ > ɵ̃˦
+ɵ̄ > ɵ˧
+ɵ̃̄ > ɵ̃˧
+ɵ̀ > ɵ˨
+ɵ̃̀ > ɵ̃˨
+ɵ̏ > ɵ˩
+ɵ̃̏ > ɵ̃˩
+ɵ̂ > ɵ˦˩
+ɵ̃̂ > ɵ̃˦˩
+ɥ > ɯ
+ɥ̃ > ɯ̃
+ɥ̋ > ɯ˥
+ɥ́ > ɯ˦
+ɥ̄ > ɯ˧
+ɥ̀ > ɯ˨
+ɥ̏ > ɯ˩
+ɥ̂ > ɯ˦˩
+ŋ̋ > ŋ˥
+ŋ́ > ŋ˦
+ŋ̄ > ŋ˧
+ŋ̀ > ŋ˨
+ŋ̏ > ŋ˩
+ŋ̂ > ŋ˦˩
+n̋ > ŋ˥
+ń > ŋ˦
+n̄ > ŋ˧
+ǹ > ŋ˨
+n̏ > ŋ˩
+n̂ > ŋ˦˩
+n > ɴ / _# | _[bɓcdɗfghklmnŋɲpstvwyzrxǀǁǂǃ-]
+b > b
+ɓ > ɓ
+c > k
+d > d
+ɗ > ɗ
+f > f
+g > ɡ
+gb > ɡ͡b
+gw > ɡʷ
+h > h
+j > d͡ʒ
+k > k
+kp > k͡p
+kw > kʷ
+l > l
+m > m
+n > n
+nw > ŋʷ
+ɲ > ɲ
+ŋ > ŋ
+p > p
+r > r
+s > s
+t > t
+v > v
+w > w
+x > x
+y > j
+z > z
+ʼ > 0
+' > 0
+- > 0
+ǀ > ǀ
+ǁ > ǁ
+ǂ > ǂ
+ǃ > ǃ
+// letters that occur only in names and loanwords
+q > k
+
+[post]
+// signs of 1982: the one before the word is the tone of the first vowel, the one behind it the end of a contour
+{V} > {V}˩ / #ǀ{K}*_~{T}
+{V} > {V}˨ / #ǁ{K}*_~{T}
+{V} > {V}˦ / #ǃ{K}*_~{T}
+{V} > {V}˥ / #ǂ{K}*_~{T}
+{V} > {V}˧ / #{K}*_~{T}{V}*ɴ?[ǀǁǂ]#
+ǃ > ˦ / #[ǀǁǂ]{*}+_#
+ǀ > ˩ / {*}_#
+ǁ > ˨ / {*}_#
+ǂ > ˥ / {*}_#
+[ǀǁǂǃ] > 0
+ɴ > n / #_
+{W}{T}ɴ > {Z}{T}
+{W}ɴ > {Z}
+ɴ > n
+{W}{T} << {Z}{T} / _{Z}
+{W} << {Z} / _{Z}
+{V} >> {V}˥ / {V}˥_~{T}
+{V} >> {V}˦ / {V}˦_~{T}
+{V} >> {V}˧ / {V}˧_~{T}
+{V} >> {V}˨ / {V}˨_~{T}
+{V} >> {V}˩ / {V}˩_~{T}
+ɓ > m / _l?{Z}
+ɗ > n / _l?{Z}
+j > ɲ / _{Z}
+sl > ɬ
+zl > ɮ
+l > r / [td]_
+e > ɪ / _˥
+o > ʊ / _˥
+
+[stress]
+none
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

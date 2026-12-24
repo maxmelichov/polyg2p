@@ -1,0 +1,12 @@
+# type	input	expected text	source
+1	5 ± 2	тав нэмэх хасах хоёр	CLDR annotation
+1	5 ‰	мянганы таван хувь	CLDR units mn
+2	31/12	арван хоёрдугаар сарын гучин нэг	CLDR dates mn: y оны MMMMын d; CLDR dates mn
+3	12:15	арван хоёр цаг арван таван минут	CLDR units mn
+4	25 000	хорин таван мянга	CLDR numbers mn; number words of the program
+6	E-30-B	E гуч B	number words of the program; hyphen silent
+7	020 881 4406	тэг хорь найман зуун наян нэг дөчин дөрөв тэг зургаа	program (groups of two digits); no other source read
+8	name@site.co.uk	name эт site цэг co цэг uk	program
+9	¾	дөрөвний гурав	program
+10	МЭ	манай эриний	CLDR eras, units, currencies mn
+11	12 минут	арван хоёр минут	CLDR units (long)

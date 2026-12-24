@@ -1,0 +1,111 @@
+// Nagamese (Naga Pidgin), the common language of Nagaland, in Latin letters.
+// Sources: M. V. Sreedhar, "Standardized Grammar of Naga Pidgin" (Central Institute of Indian Languages, 1985): six vowels and 22 consonants with their
+// positional forms (pages 47 to 58), one row of t d, dental, and no ʈ ɖ; no tone and no nasal vowels; the number words (pages 91 to 94). Wikipedia "Nagamese
+// creole" (after Baishya 2003): the voiced aspirates of the south, bʱ dʱ dʒʱ ɡʱ.
+// Printed Nagamese writes ch for the c, kh ph th bh ... for the aspirates, sh for ʃ, ng for ŋ, y w after a vowel as i u. i and u are ɪ ʊ in closed syllables.
+// The language has a and ə, both written a: a is read a, only the ə is lost. aa is a too. f v z of foreign names have their English value.
+// No source for the stress.
+name = Nagamese
+alias = nagamese
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-in
+
+[classes]
+V = a e i o u
+K = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > a
+aa > a
+b > b
+bh > bʱ
+c > k
+c > s / _[eiy]
+ch > t͡ʃ
+chh > t͡ʃʰ
+tch > t͡ʃ
+d > d̪
+dh > d̪ʱ
+e > e
+ee > i
+f > f
+g > ɡ
+gh > ɡʱ
+h > h
+h > 0 / {V}_#
+i > i
+i > i̯ / [aeou]_
+j > d͡ʒ
+jh > d͡ʒʱ
+k > k
+kh > kʰ
+l > l
+m > m
+n > n
+ng > ŋ / _#
+ng > ŋ ɡ
+o > o
+oo > u
+p > p
+ph > pʰ
+q > k
+r > ɾ
+s > s
+sh > ʃ
+t > t̪
+th > t̪ʰ
+u > u
+u > u̯ / [aeo]_
+v > v
+w > w
+w > u̯ / {V}_{K} | {V}_#
+x > k s
+y > j
+y > i̯ / {V}_{K} | {V}_#
+y > i / {K}_#
+z > z
+
+[post]
+i > ɪ / _(b|bʱ|t͡ʃ|t͡ʃʰ|d̪|d̪ʱ|ɡ|ɡʱ|d͡ʒ|d͡ʒʱ|k|kʰ|l|m|n|ŋ|p|pʰ|ɾ|s|ʃ|t̪|t̪ʰ|f|v|z)#
+u > ʊ / _(b|bʱ|t͡ʃ|t͡ʃʰ|d̪|d̪ʱ|ɡ|ɡʱ|d͡ʒ|d͡ʒʱ|k|kʰ|l|m|n|ŋ|p|pʰ|ɾ|s|ʃ|t̪|t̪ʰ|f|v|z)#
+
+[stress]
+none
+
+[num]
+%main
+// zero is the English word, the source has none
+0: zero
+1: ek
+2: dui
+3: tini
+4: sari
+5: pas
+6: choi
+7: sat
+8: at
+9: naw
+10: dos
+11: egaro
+12: baro
+13: tero
+14: chawdo
+// fifteen is missing in the printed list
+15: =%none=
+16: hullo
+17: hutro
+18: ataro
+19: onnois
+20: bis[ >>]
+30: tris[ >>]
+40: cholis[ >>]
+50: ponchas[ >>]
+60: hathi[ >>]
+70: hotur[ >>]
+80: asi[ >>]
+90: noboi[ >>]
+100: <<so[ upor >>]
+// no word for a thousand in the source
+1000: =%none=

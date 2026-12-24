@@ -1,0 +1,34 @@
+# type	input	expected text	source
+1	−12 °C	माइनस बाह्र डिग्री सेल्सियस	newiki "माइनस १४"; program
+1	≥ 18	अठार भन्दा ठुलो वा बराबर	CLDR annotation
+1	< 10	दश भन्दा कम	CLDR annotation
+1	#7	नम्बर सात	newiki "वडा नम्बर ४"
+1	5 ‰	प्रति हजार पाँच	CLDR annotation; newiki "प्रति हजार ६४ जना"
+1	5 °F	पाँच डिग्री फरेनहाइट	CLDR units ne
+2	23/09	सेप्टेम्बर तेइस	CLDR dates ne (long); CLDR dates ne
+2	2026-12-01	दुई हजार छब्बीस डिसेम्बर एक	CLDR dates ne (long); CLDR dates ne
+2	15/09/2026	दुई हजार छब्बीस सेप्टेम्बर पन्ध्र	CLDR dates ne (long); CLDR dates ne
+2	01/07-30/09	जुलाई एक देखि सेप्टेम्बर तीस	newiki "२०५८ देखि २०६८ सम्म"; CLDR dates ne
+3	19:30	उन्नाइस बजेर तीस मिनेट	newiki "१२ बजेर १० मिनेट"
+3	8:00	आठ बजे	newiki "विहान ७ बजे"
+3	15:00-18:00	पन्ध्र बजे देखि अठार बजे	newiki "२०५८ देखि २०६८ सम्म"; newiki "विहान ७ बजे"
+4	v2.4.1	v दुई डट चार डट एक	program
+4	3.5	तीन दशमलव पाँच	program
+4	3.10.2	तीन डट दश डट दुई	program
+5	12-18	बाह्र देखि अठार	newiki "२०५८ देखि २०६८ सम्म"
+5	3 m × 4 m	तीन मिटर गुणा चार मिटर	program; CLDR units (metre)
+6	B12	B बाह्र	number words of the program; letters stay
+6	AB-0471-Z	AB शून्य चार सात एक Z	a group that begins with zero digit by digit; hyphen silent
+7	07700 900123	शून्य सात सात शून्य शून्य नौ शून्य शून्य एक दुई तीन	digit by digit; digit words of the program
+7	020 7946 0018	शून्य दुई शून्य सात नौ चार छ शून्य शून्य एक आठ	digit by digit; digit words of the program
+8	deploy.sh	deploy डट SH	program
+8	/var/log/app	स्ल्यास var स्ल्यास log स्ल्यास app	CLDR annotation
+8	report_final.pdf	report अन्डरस्कोर final डट pdf	program
+9	€3.5bn	तीन दशमलव पाँच अरब युरो	CLDR numbers ne (long); CLDR currencies (euro)
+9	¾	तीन चौथाई	program
+10	नं. 5	नम्बर पाँच	newiki "वडा नं. १२"
+10	ई.पू.	ईसा पूर्व	CLDR eras, units, currencies ne; वि.सं.: O
+10	कि.मी.	किलोमिटर	CLDR eras, units, currencies ne; वि.सं.: O
+10	रु.	रुपैयाँ	CLDR eras, units, currencies ne; वि.सं.: O
+11	5 किलोमिटर	पाँच किलोमिटर	CLDR units (long)
+11	5औं	पाँचौं	CLDR ordinals ne

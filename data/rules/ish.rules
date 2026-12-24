@@ -1,0 +1,133 @@
+// Esan (Edo State, Nigeria), Romanized Esan with ẹ ọ.
+// Source, read 2026-12-23: https://en.wikipedia.org/wiki/Esan_language: the alphabet of 25 letters and ten digraphs, a list without sounds, and a table of the consonants without letters;
+// the pairing is ours, one letter for every sound left: bh β, gh ɣ, kh x, sh ʃ, ny ɲ, kp k͡p, gb ɡ͡b, j d͡ʒ, y j. An h at the end of a noun (eranh, uwaebeh) marks the plural "without a change in pronunciation" and is silent. A word may end in n as a sign of the vowel (agbọn, eran): nasal vowel.
+// mh and nw have no sound of their own in the table: read m and ŋʷ. An apostrophe before a loan (’bazaar) is read i, as the page says. Tone is not written.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Esan.htm (E. Osiruemu), counting by twenties, the units first, in IPA there, spelled with these letters here: 1 to 30, the tens, 100, 200, 1000, 2000.
+// 31 to 39 and what follows a hundred with yan are our guess.
+// No word for zero was found.
+// 0 is read in English; this is our choice, no source for the language says so.
+// The unit stands before the ten, so 22,000 would sound like 2,020: above 10,000 numbers are read in English.
+name = Esan
+alias = ishan awain
+script = Latn
+numbers = en-gb
+status = unmeasured
+thousands = ,
+apostrophe = ʼ
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[classes]
+IV = a e ẹ i o ọ u
+NV = a e ẹ i o ọ u
+NP = ã ẽ ẹ̃ ĩ õ ọ̃ ũ
+NK = b d f g h j k l m n p r s t v z c
+TD = 1 2
+
+[pre]
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+́ > 1
+à > a2
+è > e2
+ì > i2
+ò > o2
+ù > u2
+̀ > 2
+['’‘`ʼꞌ] > ʼ
+ʼ > i / #_~{IV}
+ʼ > 0
+h > 0 / [aeẹioọun]_#
+{NV}{TD}n > {NP}{TD} / _# | _{NK}
+{NV}n > {NP} / _# | _{NK}
+
+[map]
+a > a
+b > b
+d > d
+e > e
+ẹ > ɛ
+f > f
+g > ɡ
+h > h
+i > i
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+o > o
+ọ > ɔ
+p > p
+r > r
+s > s
+t > t
+u > u
+v > v
+w > w
+y > j
+z > z
+bh > β
+gb > ɡ͡b
+gh > ɣ
+kh > x
+kp > k͡p
+kw > kʷ
+mh > m
+nw > ŋʷ
+ny > ɲ
+sh > ʃ
+c > t͡ʃ
+ch > t͡ʃ
+1 > ˥
+2 > ˩
+ã > ã
+ẽ > ẽ
+ẹ̃ > ɛ̃
+ĩ > ĩ
+õ > õ
+ọ̃ > ɔ̃
+ũ > ũ
+
+[stress]
+none
+
+[num]
+%spellout
+1: ọkpa
+2: eva
+3: ea
+4: enẹn
+5: isẹn
+6: ehan
+7: ihinlọn
+8: elẹnlẹn
+9: isinlin
+10: igbe
+11: ugbolọ
+12: igbeva
+13: igbelea
+14: igbenẹn
+15: >%e> nyan igbe
+20: uje
+21/20: >> nyan uje
+30: ọgban
+31: >%d> nyan ọgban
+40/20: [>> nyan ]egbọlọ eva
+60/20: [>> nyan ]egbọlọ ea
+80/20: [>> nyan ]egbọlọ enẹn
+100: egbọlọ isẹn[ nyan >>]
+200: iyisẹn <<[ nyan >>]
+1000: uli[ nyan >>]
+2000: uli <<[ nyan >>]
+10001: =%none=
+%e
+5: =%spellout=
+%d
+1: =%spellout=

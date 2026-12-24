@@ -1,0 +1,105 @@
+// Hote (Morobe Province, Papua New Guinea), the spelling of the New Testament.
+// Sources: Wikipedia "Hote language" (phonemes with allophones and many words, stress); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Hote" (G. Smith: number words in the spelling). The words of both, against the
+// texts (hadêŋ [xadeŋ] "to", ju "two", lijiŋ "sickness", anyô "man", doŋtom "one"), give the letters:
+// h is x at the start of a word and ɣ between vowels, v the bilabial β (ɸ at the end of a word), th θ at the start and ð between vowels, j d͡ʒ but ʒ before u, ŋ ŋ, y j.
+// ê ô are the higher e o, e o are ɛ ɔ; i and u are ɪ ʊ in closed syllables.
+// Stress: on the first syllable, in words of four syllables a second stress on the third; the source has occasional exceptions.
+// Numbers: people use the native words to five and Tok Pisin above, says the source.
+// 0 and the numbers above 5 are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Hote
+alias = hote malei
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a ê e i ô o u
+C = b c d f g h j k l m n ŋ p q r s t v w x y z
+K = p b t d k ɡ ɣ x s m n ŋ l β ɸ ð θ r ɾ f v w j d͡ʒ ʒ
+
+[map]
+a > a
+ê > e
+e > ɛ
+i > i
+ô > o
+o > ɔ
+u > u
+b > b
+d > d
+g > ɡ
+h > ɣ
+h > x / #_
+j > d͡ʒ
+j > ʒ / _u
+k > k
+l > l
+m > m
+n > n
+ŋ > ŋ
+p > p
+s > s
+t > t
+th > ð
+th > θ / #_
+v > β
+v > ɸ / _#
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+q > k
+r > ɾ
+x > ks
+z > z
+
+[post]
+i > ɪ / _{K}(#|{K})
+u > ʊ / _{K}(#|{K})
+
+[stress]
+initial
+
+[num]
+%card
+1: doŋtom
+2: ju
+3: lu
+4: ayova
+5: baheŋvi
+6: =%none=
+
+[symbols]
+& = ma
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

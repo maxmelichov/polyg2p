@@ -1,0 +1,136 @@
+// Gayo (basa Gayo; Aceh, Sumatra), the Indonesian-like Latin spelling with vowel accents.
+// Sources: Domenyk Eades, "A Grammar of Gayo" (Pacific Linguistics 567, 2005; sounds, final stress, spelling, numbers); Wikipedia "Gayo language" (table
+// of letters); id.wikipedia "Bahasa Gayo" (sentences with ë); E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy, D. Eades).
+// There is no official spelling (Eades 2.4). e without a mark is ə, é e, è ɛ, o ɔ, ô or ó o. Texts without the accents write e for ə, e and ɛ alike;
+// the "Kamus Budaya Gayo" of the Badan Bahasa (R. Bahry, 2018) gives the sound of every e of its headwords. Counted there: ə almost always before the last
+// syllable (eight in nine); in the last syllable never ə before k and ng and hardly before h (29 of 30 are e), nor after an a or o in the syllable before
+// (29 of 31 are e: pagé, onéng), else mostly ə. So a bare e is read; é in the first of two syllables with e (téléng, gégé) cannot be seen.
+// An a before a last ə is itself raised (Eades and Hajek, "Gayo", Journal of the IPA 36/1, 2006), which is why the second rule holds. ë is ə, as the sentences of id.wikipedia write it (ngë, kitë); Eades has ë only for an a that is raised in the syllable before the last.
+// Not written: length of an open last vowel, nasal vowels after a nasal, laxer i and u. Stress on the last syllable.
+// 0 is read in Indonesian; this is our choice, no source for the language says so.
+name = Gayo
+alias = gajo gay-id
+script = Latn
+numbers = id
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > a
+e > ə
+e > e / _(h|k|ng)# | [aoô]{C}+_# | [aoô]{C}+_{C}+#
+ë > ə
+ê > ə
+é > e
+è > ɛ
+i > i
+o > ɔ
+ò > ɔ
+ô > o
+ó > o
+ö > o
+u > u
+b > b
+c > t͡ʃ
+d > d
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+n > ŋ / _k
+n > ɲ / _c | _j
+ng > ŋ
+ngg > ŋ ɡ
+ny > ɲ
+p > p
+r > r
+s > s
+t > t
+w > w
+y > j
+ʼ > ʔ
+// letters of names and loans
+f > f
+kh > x
+q > k
+sy > ʃ
+v > f
+x > k s
+z > z
+- > 0
+
+[stress]
+final
+
+[clitics]
+ku i ni si
+
+[num]
+// The Gayo words up to nine, the Malay ones after that (Eades, Chan). No word for zero or the decimal sign was found.
+// Eades also lists laksa ten thousands and laksen hundred thousands, without an example; they are not used here.
+1: sara
+2: roa
+3: tulu
+4: opat
+5: lime
+6: onom
+7: pitu
+8: waloh
+9: siwah
+10: sepuluh
+11: sebelas
+12: >%m> belas
+20: <%m< puluh[ >%m>]
+100: seratus[ >%m>]
+200: <%m< ratus[ >%m>]
+1000: seribu[ >%m>]
+2000: <%m< ribu[ >%m>]
+1000000: sejuta[ >%m>]
+2000000: <%m< juta[ >%m>]
+%m
+1: satu
+2: due
+3: tige
+4: empat
+5: lime
+6: enam
+7: tujuh
+8: lapan
+9: semilen
+10: =%main=
+
+[symbols]
+
+[letters]
+a = a
+b = be
+c = t͡ʃe
+d = de
+e = e
+f = ef
+g = ɡe
+h = ha
+i = i
+j = d͡ʒe
+k = ka
+l = el
+m = em
+n = en
+o = o
+p = pe
+q = ki
+r = er
+s = es
+t = te
+u = u
+v = fe
+w = we
+x = eks
+y = je
+z = zet

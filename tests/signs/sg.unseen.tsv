@@ -1,0 +1,4 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/sg.tsv; number words: data/rules/sg.rules)
+1	8%	miombe na ndö ngbangbo	rows percent
+4	8,3	miombe virgile otâ	rows decimal
+9	8 €	miombe ëro	rows eur

@@ -1,0 +1,10 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+plus	o		data/rules/saq.rules
+amp	o		data/rules/saq.rules
+date_order	dmy		CLDR 50 common/main/saq.xml
+date_form	{d} {month}[ {year}]		CLDR 50 common/main/saq.xml
+months	Lapa le obo;Lapa le waare;Lapa le okuni;Lapa le ong’wan;Lapa le imet;Lapa le ile;Lapa le sapa;Lapa le isiet;Lapa le saal;Lapa le tomon;Lapa le tomon obo;Lapa le tomon waare		CLDR 50 common/main/saq.xml
+weekdays	Kun=Mderot ee kuni;Ong=Mderot ee ong’wan;Ine=Mderot ee inet;Ile=Mderot ee ile;Sap=Mderot ee sapa;Kwe=Mderot ee kwe;Are=Mderot ee are		CLDR 50 common/main/saq.xml
+usd	Dola eel Marekani		CLDR 50 common/main/saq.xml
+eur	Yuro		CLDR 50 common/main/saq.xml
+gbp	Njilingi eel Uingereza		CLDR 50 common/main/saq.xml

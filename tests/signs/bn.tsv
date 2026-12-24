@@ -1,0 +1,36 @@
+# type	input	expected text	source
+1	−12 °C	মাইনাস বারো ডিগ্রি সেলসিয়াস	bnwiki "মাইনাস ৬৯ দশমিক ৮ ডিগ্রি সেলসিয়াসে"; CLDR units; bnwiki
+1	≥ 18	আঠারো এর চেয়ে বড় বা সমান	bnwiki "-এর চেয়ে বড় বা সমান"; CLDR annotation
+1	< 10	দশ এর চেয়ে ছোট	bnwiki (as le); CLDR annotation তার চেয়ে কম
+1	#7	নম্বর সাত	program (নং); bnwiki "নম্বর"
+1	5 ‰	প্রতি হাজারে পাঁচ	bnwiki "হাজারে ৫৩ জন"
+1	5 °F	পাঁচ ডিগ্রি ফারেনহাইট	CLDR units; bnwiki
+2	23/09	তেইশে সেপ্টেম্বর	bnwiki "একুশে ফেব্রুয়ারি", "পয়লা মে", "পনেরোই আগস্ট"
+2	2026-12-01	পয়লা ডিসেম্বর দুই হাজার ছাব্বিশ	bnwiki "একুশে ফেব্রুয়ারি", "পয়লা মে", "পনেরোই আগস্ট"
+2	15/09/2026	পনেরোই সেপ্টেম্বর দুই হাজার ছাব্বিশ	bnwiki "একুশে ফেব্রুয়ারি", "পয়লা মে", "পনেরোই আগস্ট"
+2	01/07-30/09	পয়লা জুলাই থেকে ত্রিশে সেপ্টেম্বর	bnwiki "একুশে ফেব্রুয়ারি", "পয়লা মে", "পনেরোই আগস্ট"
+3	19:30	ঊনিশটা ত্রিশ মিনিট	bnwiki "টা ৩০ মিনিটে"
+3	8:00	আটটা	bnwiki "সকাল ৯টা"
+3	15:00-18:00	পনেরোটা থেকে আঠারোটা	bnwiki "২৮৫ থেকে ২৯৩টি"; bnwiki "সকাল ৯টা"
+4	v2.4.1	v দুই ডট চার ডট এক	bnwiki "ডট কম"
+4	3.5	তিন দশমিক পাঁচ	bnwiki "৬৯ দশমিক ৮"
+4	3.10.2	তিন ডট দশ ডট দুই	bnwiki "ডট কম"
+5	12-18	বারো থেকে আঠারো	bnwiki "২৮৫ থেকে ২৯৩টি"
+5	3 m × 4 m	তিন মিটার গুণ চার মিটার	CLDR annotation; CLDR units (metre)
+6	B12	B বারো	number words of the program; letters stay
+6	AB-0471-Z	AB শূন্য চার সাত এক Z	a group that begins with zero digit by digit; hyphen silent
+7	07700 900123	শূন্য সাত সাত শূন্য শূন্য নয় শূন্য শূন্য এক দুই তিন	digit by digit; digit words of the program
+7	020 7946 0018	শূন্য দুই শূন্য সাত নয় চার ছয় শূন্য শূন্য এক আট	digit by digit; digit words of the program
+8	deploy.sh	deploy ডট SH	bnwiki "ডট কম"
+8	/var/log/app	স্ল্যাশ var স্ল্যাশ log স্ল্যাশ app	CLDR annotation
+8	report_final.pdf	report আন্ডারস্কোর final ডট pdf	program; bnwiki "ডট কম"
+9	€3.5bn	তিন দশমিক পাঁচ বিলিয়ন ইউরো	bnwiki "বিলিয়ন মার্কিন ডলার", "মিলিয়ন মার্কিন ডলার"; CLDR currencies (euro)
+9	$1.5M	এক দশমিক পাঁচ মিলিয়ন ডলার	bnwiki "বিলিয়ন মার্কিন ডলার", "মিলিয়ন মার্কিন ডলার"; currency word of the program
+9	¾	তিন চতুর্থাংশ	program
+9	½	আধা	program
+10	নং 5	নম্বর পাঁচ	program
+10	খ্রি.পূ.	খ্রিস্টপূর্ব	CLDR eras bn; bnwiki "কিলোমিটার"
+10	কি.মি.	কিলোমিটার	CLDR eras bn; bnwiki "কিলোমিটার"
+10	মো.	মোহাম্মদ	CLDR eras bn; bnwiki "কিলোমিটার"
+11	5টি	পাঁচটি	program
+11	5ম	পঞ্চম	CLDR ordinals bn

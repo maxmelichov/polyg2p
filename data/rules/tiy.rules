@@ -1,0 +1,132 @@
+// Tiruray (Teduray; Maguindanao, Philippines), Latin spelling of present-day texts.
+// Sources: S. Schlegel, Tiruray-English Lexicon (1971), phonetic key (archive.org, Rosetta Project, https://archive.org/details/rosettaproject_tiy_phon-1); Wikipedia "Teduray language"; E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Tiruray" (transcribed).
+// é is ɨ and e is e, as the number words of the texts (sébaan, téléw) and of the transcription (səbaʔan, tələw) show; the lexicon of 1971 has the two letters the other way round.
+// f is ɸ. The glottal stop is not written; it is added before a first vowel and between two vowels, as no two vowels meet. Stress is on the syllable before the last ("penult or antepenult, except when the
+// vowels of those syllables are shortened, in which case on the ultima"); ɨ is short in an open syllable, so the last one is stressed after such a ɨ.
+// 0 is read in Tagalog; this is our choice, no source for the language says so.
+name = Tiruray
+alias = teduray tiruray-ph tiy-ph
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+thousands = ,
+numbers = tl
+
+[classes]
+V = a e i o u á é í ó ú à è ì ò ù â ê î ô û ā ē ī ō ū ë
+C = b c d f g h j k l m n ñ p q r s t v w x y z
+VP = a e i o u ɨ
+K = b d ɡ h k l m n ŋ p ɾ s t w j ɸ ʔ t͡ʃ d͡ʒ ɲ
+
+[pre]
+ꞌ > ʼ
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+é > ɨ
+á > ˈa
+à > a ʔ
+â > ˈa ʔ
+è > e ʔ
+ê > ˈe ʔ
+í > ˈi
+ì > i ʔ
+î > ˈi ʔ
+ó > ˈo
+ò > o ʔ
+ô > ˈo ʔ
+ú > ˈu
+ù > u ʔ
+û > ˈu ʔ
+b > b
+d > d
+g > ɡ
+h > h
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+ngg > ŋ ɡ
+p > p
+r > ɾ
+s > s
+t > t
+w > w
+y > j
+f > ɸ
+// letters of loans and names, as in Filipino
+c > k
+ch > t͡ʃ
+j > d͡ʒ
+ñ > ɲ
+q > k
+v > b
+x > k s
+z > s
+ts > t͡ʃ
+c > s / _[eiéí]
+qu > k / _[eiéí]
+- > 0
+- > ʔ / {C}_{V}
+ʼ > ʔ
+ʼ > 0 / #_
+
+[post]
+0 > ʔ / #_{VP}
+0 > ʔ / {VP}_{VP}
+
+[stress]
+mono = no
+penult [aeiou]
+penult ɨ / _{K}{K}
+final
+
+[num]
+1: sébaan
+2: réwo
+3: téléw
+4: fot
+5: limo
+6: ném
+7: fitéw
+8: waléw
+9: séyow
+10: folo[ bra >>]
+20: << folo[ bra >>]
+100: mératuh[ bra >>]
+200: << ratuh[ bra >>]
+1000: séngibu[ bra >>]
+2000: << ngibu[ bra >>]
+
+[letters]
+a = ej
+b = bi
+c = si
+d = di
+e = i
+f = ef
+g = d͡ʒi
+h = ejt͡ʃ
+i = aj
+j = d͡ʒej
+k = kej
+l = el
+m = em
+n = en
+o = ow
+p = pi
+q = kju
+r = ar
+s = es
+t = ti
+u = ju
+v = vi
+w = dabolju
+x = eks
+y = waj
+z = zi

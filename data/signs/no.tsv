@@ -1,0 +1,56 @@
+# Norwegian Bokmål (no): signs, dates, times, codes and file names as they are spoken. For Nynorsk see nn.
+key	words	note	source
+pm	pluss minus		CLDR annotations no (pluss/minus)
+ge	større enn eller lik	in a full sentence: er større enn eller lik	CLDR annotations no
+le	mindre enn eller lik	in a full sentence: er mindre enn eller lik	CLDR annotations no
+gt	større enn		CLDR annotations no
+lt	mindre enn		CLDR annotations no
+ne	ikke lik		CLDR annotations no (er ikke lik)
+approx	omtrent	also cirka, om lag	CLDR annotations no (tilnærmet lik); no.wiktionary ca. (cirka, omtrent)
+times	ganger		CLDR annotations no (gange, gangetegn)
+times_dim	ganger		CLDR annotations no (gangetegn)
+div	delt på		CLDR annotations no (dele)
+eq	er lik	also er	CLDR annotations no
+plus	pluss		CLDR annotations no
+minus	minus		CLDR annotations no
+hash	nummer	before a number; before a word: hashtagg	CLDR annotations no (nummertegn); no.wikipedia Nummertegn
+percent	prosent	after the number	CLDR units no
+permille	promille	after the number	CLDR units no
+degc	grad celsius|grader celsius	one|other, after the number	CLDR units no
+degf	grad fahrenheit|grader fahrenheit	one|other, after the number	CLDR units no
+deg	grad|grader	one|other, after the number	CLDR units no
+at	krøllalfa		CLDR annotations no; no.wikipedia Krøllalfa
+amp	og		CLDR annotations no (og)
+slash	skråstrek	also slash	CLDR annotations no; no.wikipedia Skråstrek
+underscore	understrek		CLDR annotations no
+dot	punktum	also punkt in versions	CLDR annotations no
+dash	-	silent in codes; named bindestrek when an address or a file name is spelled out	CLDR annotations no (bindestrek)
+colon_scale	til	doubtful: en til tjuefem tusen, no Norwegian page found that spells a scale out	ordinary usage
+colon_score	-	a score has no word: tre to	-
+range	til		no.wikipedia Tankestrek (fra … til)
+range_date	fra … til		CLDR dates no, interval Md
+range_cue	side;siden;sider;sidene;kapittel;kapitler;linje;linjer;nummer;numre;artikkel;artikler;plass;plasser;bind;uke;uker;år;årene;vers	nouns that number things	ordinary usage
+ratio_cue	målestokk;målestokken;forhold;forholdet;format		no.wikipedia Målestokk
+sq2	kvadratmeter	the same in singular and plural	CLDR units no
+cube	kubikkmeter	the same in singular and plural	CLDR units no
+decimal	komma		CLDR numbers no
+thousands	space		CLDR numbers no
+date_order	dmy	year-month-day only in technical use	CLDR dates no (d.M.)
+date_form	{day_ord} {month}[ {year}]	with the article: den tjuetredje september	CLDR dates no (d. MMMM y)
+months	januar;februar;mars;april;mai;juni;juli;august;september;oktober;november;desember		CLDR dates no
+weekdays	man|ma=mandag;tir|tirs|ti=tirsdag;ons|on=onsdag;tor|tors|to=torsdag;fre|fr=fredag;lør|lø=lørdag;søn|sø=søndag		CLDR dates no
+date_cue	den;til;fra;fra og med;til og med;innen;siden;før;etter		ordinary usage
+time_full	{h}	klokka nitten; the hour is neuter: ett, tjueen	ordinary usage
+time_form	{h} {m}	nitten tretti; 14.05 = fjorten null fem, doubtful	ordinary usage
+time_zero	null {m}	doubtful: also null null femten	ordinary usage
+time_cue	kl;kl.;klokka;klokken	the time is written with a point or a colon: kl. 13.00	ordinary usage
+hour_word	unknown	klokka stands before the time	-
+duration_form	{m} minutter og {s} sekunder	one: minutt, sekund (neuter); hours: time, timer; 15.46,6 with a point is minutes and seconds in sport	CLDR units no; CLDR list patterns no, unit
+half	en halv	after a whole number: og en halv; halvannen for 1½	ordinary usage
+quarter	en firedel	also en fjerdedel, kvart	ordinary usage
+threequarter	trekvart	before a noun (trekvart kopp); alone or with av: tre firedeler	Bokmålsordboka, trekvart (ordbokene.no)
+number_abbr	nr.=nummer;Nr.=nummer;№=nummer		ordinary usage
+abbr	dr.=doktor;prof.=professor;hr.=herr;St.=sankt;s.=side;kap.=kapittel;avd.=avdeling;tlf.=telefon;kl.=klokka;ca.=cirka;f.eks.=for eksempel;bl.a.=blant annet;osv.=og så videre;mv.=med videre;m.m.=med mer;mfl.=med flere;etc.=et cetera;dvs.=det vil si;pga.=på grunn av;ev.=eventuelt;evt.=eventuelt;inkl.=inklusive;ekskl.=eksklusive;jf.=jamfør;pst.=prosent;pkt.=punkt;maks.=maksimum;min.=minimum;stk.=stykker;f.Kr.=før Kristus;e.Kr.=etter Kristus	prof., tlf., m.m., min.: ordinary usage; pH by letters: pe hå	no.wiktionary; CLDR dates no (f.Kr., e.Kr.)
+million_abbr	mill.=million|millioner;mrd.=milliard|milliarder;mill=million|millioner;mrd=milliard|milliarder;M=million|millioner;bn=milliard|milliarder;k=tusen		CLDR numbers no
+ext_said	unknown	no page found that says which are read as words	-
+section	paragraf	the word for § before a number	CLDR annotations no

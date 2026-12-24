@@ -1,0 +1,94 @@
+// Dhuwal (Datiwuy, Dhuwaya, Djapu and other varieties; north-east Arnhem Land, Australia), the Yolŋu spelling.
+// Sources: Wikipedia "Dhuwal language" and "Yolŋu languages" (tables letter = IPA; the inventory is the same in all varieties; long vowels in the first syllable only);
+// Bininj Kunwok Regional Language Centre, "West Arnhem Land Languages: sounds and spelling systems" (bininjkunwok.org.au/pages/orthography): short and long vowels only
+// in stressed syllables.
+// e o ä are the long iː uː aː. A line below marks the retroflex ḏ ṯ ṉ ḻ; dh th nh are dental, dj tj ny palatal, ' the glottal stop, rr a tap or trill, r an approximant.
+// The velar nasal has its own letter ŋ: ng is n and g (nhangu is nhan-gu).
+// The stress is taken from the long vowel only: a word without one gets no mark.
+// Numbers are read in English (our choice, no source for the language says so): no source with number words was found.
+name = Dhuwal
+alias = dhuwaya djapu
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-au
+
+[pre]
+[’ʼ‘`ʻꞌ] > '
+[̠̲] > ̱
+
+[map]
+a > a
+ä > aː
+i > i
+e > iː
+u > u
+o > uː
+b > b
+p > p
+d > d
+t > t
+ḏ > ɖ
+ṯ > ʈ
+dh > d̪
+th > t̪
+dj > ɟ
+tj > c
+g > ɡ
+k > k
+' > ʔ
+m > m
+n > n
+ṉ > ɳ
+nh > n̪
+ny > ɲ
+ŋ > ŋ
+l > l
+ḻ > ɭ
+rr > r
+r > ɻ
+w > w
+y > j
+- > 0
+// letters of names from English
+c > k
+f > f
+h > h
+j > d͡ʒ
+q > k
+s > s
+v > v
+x > k s
+z > z
+
+[stress]
+none
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

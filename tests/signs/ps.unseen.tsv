@@ -1,0 +1,9 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/ps.tsv; number words: data/rules/ps.rules)
+1	8%	ٮَتٙٗ سلنه	rows percent
+1	25 ≥ 18	پِنځٙوِٗشت لوی یا مساوي ٮَتٙٗلَس	rows ge
+1	25 ≤ 40	پِنځٙوِٗشت لږ یا مساوي څَلوېٗښت	rows le
+1	#7	شمېره ۆوٙٗ	rows hash
+2	2019-08-05	پِنځٙٗ اګست دوَٗ زٙٗرَ ٮَو نۇٗلَس	rows date_order date_form months
+2	10/12	دوۆٗلَس اکتوبر	rows date_order date_form months
+9	20 €	شٙٗل يوروز	rows eur
+11	20 m²	شٙٗل مربع متره	rows sq2

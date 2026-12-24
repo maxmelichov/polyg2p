@@ -1,8 +1,9 @@
 // Mauritian Creole in the Lortograf Kreol Morisien (2011), one letter or digraph for one sound.
 // Letter values written from general knowledge, no description opened; checked against the dev part of mfe_latn_broad and
-// mfe_latn_narrow. Number words: Omniglot "Mauritian Creole".
+// mfe_latn_narrow. Number words: Wikipedia "Mauritian Creole" (1 to 30, the tens, 100, 1000, million);
+// 31 to 69 join like 21 to 29.
 // an on en in are nasal vowels before a consonant or at the end; a doubled n is an oral vowel + n. r is ʁ before a vowel and
-// lengthens the vowel before it elsewhere. ch j are tʃ dʒ. Stress is final.
+// lengthens the vowel before it elsewhere. t d before i j are t͡ɕ d͡ʑ (Wikipedia "Mauritian Creole"). ch j are tʃ dʒ. Stress is final.
 name = Mauritian Creole
 alias = mfe-mu morisien
 status = indicative
@@ -77,6 +78,8 @@ z > z
 ' > 0
 
 [post]
+t > t͡ɕ / _i | _j
+d > d͡ʑ / _i | _j
 e > ɛ / _ː
 eː > ɛː
 
@@ -115,7 +118,7 @@ mo to so nou zot li enn ek ki dan pou ar par lor la bann pa ti pe si me a
 19: diznef
 20: vin
 21: vinteenn
-22: vinn>>
+22: venn>>
 28: vintwit
 29: vintnef
 30: trant
@@ -160,3 +163,13 @@ $ = dolar
 @ = arobaz
 ° = degre
 = = egal
+
+[units]
+// words: no source found for this language, borrowed: the French words in the Kreol spelling
+km = kilomet
+m = met
+cm = santimet
+mm = milimet
+kg = kilo
+g = gram
+l = lit

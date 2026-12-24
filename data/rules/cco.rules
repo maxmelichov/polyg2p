@@ -1,0 +1,149 @@
+// Comaltepec Chinantec (Oaxaca, Mexico) in the SIL spelling: ds = [d͡z], j = [h] (before m n ñ ng l g: breath), ꞌ = [ʔ], ng = [ŋ], hu and ü = [w], c qu = [k],
+// ea = [æ], ø = [ʌ], ɨ, ʉ, a line below = nasal vowel, doubled vowels long.
+// The accent on a vowel is no tone and no word stress but the short, sharply falling ("ballistic") syllable: not shown.
+// Tone: low, middle, high and their glides, written after the syllable (ˉ ˊ ˋ ˜ ˆ ˇ). Which mark is which was not found: the marks are left out.
+// Sources: "A Chinantec fable" (J. L. Anderson, S.I.L.-Mexico Workpapers 9, 1987: letters with phonemes, tones); Wikipedia "Chinantecan languages", Comaltepec
+// (sounds after Anderson, Martínez and Pace 1990).
+// b d g are often said with a short nasal before them: not shown. Stress: no mark.
+// Numbers: as the New Testament in this language writes them in words (as Matthew 1:17, 4:2, Luke 3:23, 13:16, John 2:20, 5:5, Acts 27:28;
+// https://ebible.org/details.php?id=ccoNT), put together by the same pattern. The forms for things, not those for people. 11, 13, 16, 17, 19 and 21 to 29 as
+// J. L. Anderson has them in phonetic writing in Numeralbank's copy of Chan's "Numeral Systems of the World's Languages"
+// (https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Chinantec-Comaltepec.htm). From 60 on both use Spanish. Zero is read in Spanish.
+name = Comaltepec Chinantec
+alias = cco-mx
+script = Latn
+thousands = ,
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+v = a e i o ø ɨ ʉ á é í ó a̱ e̱ i̱ o̱
+
+[text]
+[ˉˊˋ˜ˆˇ] > 0
+
+[pre]
+[ꞌʔ‘] > ʼ
+̲ > ̱
+á > a
+é > e
+í > i
+ó > o
+ú > u
+ɨ́ > ɨ
+ʉ́ > ʉ
+ǿ > ø
+
+[map]
+a > a
+aa > aː
+a̱ > ã
+a̱a̱ > ãː
+e > e
+ee > eː
+e̱ > ẽ
+e̱e̱ > ẽː
+ea > æ
+eaa > æː
+ea̱ > æ̃
+e̱a̱ > æ̃
+i > i
+ii > iː
+i̱ > ĩ
+i̱i̱ > ĩː
+o > o
+oo > oː
+o̱ > õ
+o̱o̱ > õː
+u > u
+uu > uː
+u̱ > ũ
+u̱u̱ > ũː
+u > w / _{v}
+uu > uː
+ɨ > ɨ
+ɨɨ > ɨː
+ɨ̱ > ɨ̃
+ɨ̱ɨ̱ > ɨ̃ː
+ʉ > ʉ
+ʉʉ > ʉː
+ʉ̱ > ʉ̃
+ʉ̱ʉ̱ > ʉ̃ː
+ø > ʌ
+øø > ʌː
+ü > w
+b > b
+c > k
+c > s / _[ei] | _e̱ | _i̱
+ch > t͡ʃ
+d > d
+ds > d͡z
+f > f
+g > ɡ
+gu > ɡ / _[ei] | _e̱ | _i̱
+h > 0
+hu > w / _{v}
+j > h
+k > k
+l > l
+ll > j
+m > m
+n > n
+ng > ŋ
+ñ > ɲ
+p > p
+qu > k / _[ei] | _e̱ | _i̱
+q > k
+r > ɾ
+rr > r
+s > s
+t > t
+v > b
+w > w
+x > ʃ
+y > j
+z > s
+ʼ > ʔ
+
+[stress]
+none
+
+[words]
+// Spanish "and"
+y i
+
+[num]
+%card
+1: co̱o̱ˋ
+2: tú̱ˉ
+3: ꞌnɨˊ
+4: quiʉ̱́ˋ
+5: ꞌñiáˋ
+6: jñʉ́ʉˉ
+7: guiéˉ
+8: jñiáˉ
+9: ñʉ́ˉ
+10: guíˉ
+11: guico̱o̱ˋ
+12: guitu̱ˊ
+13: guiꞌnɨˊ
+14: guiquiʉ̱ˊ
+15: guiꞌñiáˋ
+16: guijñʉ́ʉˊ
+17: guiguiéˊ
+18: guijñiaˊ
+19: guiñʉ́ˊ
+20: guiéeˉ
+21: guieco̱o̱ˋ
+22: guietu̱ˊ
+23: guieꞌnɨˊ
+24: guiequiʉ̱ˊ
+25: guieꞌñiáˋ
+26: guiejñʉ́ʉˊ
+27: guieguiéˊ
+28: guiejñiaˊ
+29: guieñʉ́ˊ
+30: guiguiˊ[ dsíˋ >>]
+40/20: tu̱lóˉ[ dsíˋ >>]
+60: =%none=

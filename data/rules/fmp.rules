@@ -1,0 +1,236 @@
+// Fe'fe' (Nufi, Bafang; Cameroon), General Alphabet of Cameroon Languages.
+// Sources, read 2026-12-23: https://en.wikipedia.org/wiki/Fe'fe'_language: a sound for every letter, the consonants and vowels; https://fr.wikipedia.org/wiki/Fe'fe' has ɔ in the alphabet besides. The tone marks and the
+// aspirated ph th kh: https://fr.wikipedia.org/wiki/Alphabet_général_des_langues_camerounaises (acute high, macron mid, grave low, caron rising, circumflex falling). ẚ is the raised low tone, given as ˨.
+// A vowel without a mark is mid; it gets no tone letter. e stands for e and ɛ, o for o and ɔ (written ɔ by some): e o here. h is x.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Fefe.htm (list of 2012), in IPA there, spelled with the alphabet here: 1 to 30, the tens, 100, 200, 1000, 2000. How a hundred
+// and a thousand take the rest is not in the list: ncɔ̀ … mə̀ as with the tens, with one ncɔ̀ at the head of the number, is our guess.
+// No word for zero was found.
+// 0 is read in French; this is our choice, no source for the language says so.
+name = Fe'fe'
+alias = fefe nufi bafang feʼfeʼ
+script = Latn
+numbers = fr
+status = unmeasured
+apostrophe = ʼ always
+thousands = .
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[classes]
+V = a ɑ e ə i o ɔ u ʉ
+T = 1 2 3 4 5
+
+[pre]
+[’‘`'ꞌ] > ʼ
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+ń > n1
+ḿ > m1
+́ > 1
+ā > a2
+ē > e2
+ī > i2
+ō > o2
+ū > u2
+̄ > 2
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+ǹ > n3
+̀ > 3
+ǎ > a4
+ě > e4
+ǐ > i4
+ǒ > o4
+ǔ > u4
+ň > n4
+̌ > 4
+â > a5
+ê > e5
+î > i5
+ô > o5
+û > u5
+̂ > 5
+ẚ > a6
+α > ɑ
+ǝ > ə
+a1a1 > aa1
+a2a2 > aa2
+a3a3 > aa3
+ɑ1ɑ1 > ɑɑ1
+ɑ2ɑ2 > ɑɑ2
+ɑ3ɑ3 > ɑɑ3
+e1e1 > ee1
+e2e2 > ee2
+e3e3 > ee3
+ə1ə1 > əə1
+ə2ə2 > əə2
+ə3ə3 > əə3
+i1i1 > ii1
+i2i2 > ii2
+i3i3 > ii3
+o1o1 > oo1
+o2o2 > oo2
+o3o3 > oo3
+ɔ1ɔ1 > ɔɔ1
+ɔ2ɔ2 > ɔɔ2
+ɔ3ɔ3 > ɔɔ3
+u1u1 > uu1
+u2u2 > uu2
+u3u3 > uu3
+ʉ1ʉ1 > ʉʉ1
+ʉ2ʉ2 > ʉʉ2
+ʉ3ʉ3 > ʉʉ3
+
+[map]
+1 > ˥
+2 > ˧
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+a > a
+ɑ > ɑ
+b > b
+c > t͡ʃ
+d > d
+e > e
+ə > ə
+f > f
+g > ɡ
+gh > ɣ
+h > x
+i > i
+j > d͡ʒ
+k > k
+kh > kʰ
+l > l
+m > m
+n > n
+ŋ > ŋ
+o > o
+ɔ > ɔ
+p > p
+ph > pʰ
+s > s
+sh > ʃ
+t > t
+th > tʰ
+u > u
+ʉ > ɨ
+v > v
+w > w
+y > j
+z > z
+zh > ʒ
+ʼ > ʔ
+r > r
+aa > aː
+ɑɑ > ɑː
+ee > eː
+əə > əː
+ii > iː
+oo > oː
+ɔɔ > ɔː
+uu > uː
+ʉʉ > ɨː
+6 > ˨
+n > ŋ / _{T}*[kg]
+
+[stress]
+none
+
+[num]
+%spellout
+1: shʉʼ
+2: pʉ́ɑ́
+3: tāā
+4: kwɑ̀
+5: tíì
+6: ntɔ́hɔ́
+7: sə̀mbʉ́ɑ́
+8: hə̌
+9: vʉ̀ʼʉ̄
+10: ghǎm
+11: ncɔ̀ nshʉ̀ʼ mə̀ ghǎm
+12: ncɔ̀ >> mə̀ ghǎm
+20: mʉ̄mbʉ́ɑ́
+21: ncɔ̀ nshʉ̀ʼ mə̀ mʉ̄mbʉ́ɑ́
+22: ncɔ̀ >> mə̀ mʉ̄mbʉ́ɑ́
+30: mʉ̄ntāā
+31: ncɔ̀ nshʉ̀ʼ mə̀ mʉ̄ntāā
+32: ncɔ̀ >> mə̀ mʉ̄ntāā
+40: mʉ̄nkwɑ̀
+41: ncɔ̀ nshʉ̀ʼ mə̀ mʉ̄nkwɑ̀
+42: ncɔ̀ >> mə̀ mʉ̄nkwɑ̀
+50: mʉ̄ntíì
+51: ncɔ̀ nshʉ̀ʼ mə̀ mʉ̄ntíì
+52: ncɔ̀ >> mə̀ mʉ̄ntíì
+60: mʉ̄ntɔ̀hɔ́
+61: ncɔ̀ nshʉ̀ʼ mə̀ mʉ̄ntɔ̀hɔ́
+62: ncɔ̀ >> mə̀ mʉ̄ntɔ̀hɔ́
+70: mʉ̄sə̀mbʉ́ɑ́
+71: ncɔ̀ nshʉ̀ʼ mə̀ mʉ̄sə̀mbʉ́ɑ́
+72: ncɔ̀ >> mə̀ mʉ̄sə̀mbʉ́ɑ́
+80: mʉ̄hə̌
+81: ncɔ̀ nshʉ̀ʼ mə̀ mʉ̄hə̌
+82: ncɔ̀ >> mə̀ mʉ̄hə̌
+90: mʉ̄vʉ̀ʼʉ̄
+91: ncɔ̀ nshʉ̀ʼ mə̀ mʉ̄vʉ̀ʼʉ̄
+92: ncɔ̀ >> mə̀ mʉ̄vʉ̀ʼʉ̄
+100: ŋkhʉ̀
+101: ncɔ̀ >%rest> mə̀ ŋkhʉ̀
+200/100: [ncɔ̀ >%rest> mə̀ ]ŋkhʉ̀ <<
+1000: ncɑ̄ʼ mbǎm
+1001/1000: ncɔ̀ >%rest> mə̀ ncɑ̄ʼ mbǎm
+2000/1000: [ncɔ̀ >%rest> mə̀ ]ncɑ̄ʼ <<
+%rest
+1: nshʉ̀ʼ
+2: pʉ́ɑ́
+3: tāā
+4: kwɑ̀
+5: tíì
+6: ntɔ́hɔ́
+7: sə̀mbʉ́ɑ́
+8: hə̌
+9: vʉ̀ʼʉ̄
+10: ghǎm
+11: nshʉ̀ʼ mə̀ ghǎm
+12: >> mə̀ ghǎm
+20: mʉ̄mbʉ́ɑ́
+21: nshʉ̀ʼ mə̀ mʉ̄mbʉ́ɑ́
+22: >> mə̀ mʉ̄mbʉ́ɑ́
+30: mʉ̄ntāā
+31: nshʉ̀ʼ mə̀ mʉ̄ntāā
+32: >> mə̀ mʉ̄ntāā
+40: mʉ̄nkwɑ̀
+41: nshʉ̀ʼ mə̀ mʉ̄nkwɑ̀
+42: >> mə̀ mʉ̄nkwɑ̀
+50: mʉ̄ntíì
+51: nshʉ̀ʼ mə̀ mʉ̄ntíì
+52: >> mə̀ mʉ̄ntíì
+60: mʉ̄ntɔ̀hɔ́
+61: nshʉ̀ʼ mə̀ mʉ̄ntɔ̀hɔ́
+62: >> mə̀ mʉ̄ntɔ̀hɔ́
+70: mʉ̄sə̀mbʉ́ɑ́
+71: nshʉ̀ʼ mə̀ mʉ̄sə̀mbʉ́ɑ́
+72: >> mə̀ mʉ̄sə̀mbʉ́ɑ́
+80: mʉ̄hə̌
+81: nshʉ̀ʼ mə̀ mʉ̄hə̌
+82: >> mə̀ mʉ̄hə̌
+90: mʉ̄vʉ̀ʼʉ̄
+91: nshʉ̀ʼ mə̀ mʉ̄vʉ̀ʼʉ̄
+92: >> mə̀ mʉ̄vʉ̀ʼʉ̄
+100: ŋkhʉ̀
+101: >%rest> mə̀ ŋkhʉ̀
+200/100: [>%rest> mə̀ ]ŋkhʉ̀ <<
+1000: ncɑ̄ʼ mbǎm
+1001/1000: >%rest> mə̀ ncɑ̄ʼ mbǎm
+2000/1000: [>%rest> mə̀ ]ncɑ̄ʼ <<

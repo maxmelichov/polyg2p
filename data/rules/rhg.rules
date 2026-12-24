@@ -1,0 +1,220 @@
+// Rohingya, in the Latin alphabet Rohingyalish and in the Hanifi Rohingya script.
+// Sources: Wikipedia "Rohingya language" (sounds, letters and digraphs of the Latin alphabet, long vowels, accents), "Hanifi Rohingya script"
+// (letter table with Latin and IPA values, tone signs). The palatal stops of the letter tables are the affricates of the table of sounds.
+// https://zh.wikipedia.org/wiki/羅興亞語 has the same letters, but ts as ʈ, vh as v, and four tones on long vowels (aa aá áa áá).
+// The accent is a tone: á short high ˥, áa long falling ˥˩, aá long rising ˨˦. ñ makes the vowel before it nasal. o is ɔ, ou is o.
+// Numbers: Naw Veronica in E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Rohingya", written here by its transcription in the
+// letters of the Latin alphabet, a high syllable with the accent; its θ is t, as in tin 3. Between 31 and 99 it has the tens only: the others are read as
+// two digits. Lakh and more are read as thousands. No word for zero was found.
+// No stress mark is written: the sources call the accented vowel both high and stressed.
+// 0 is read in Burmese; this is our choice, no source for the language says so.
+name = Rohingya
+alias = ruaingga rohingya-latn rhg-rohg rhg-latn
+script = Latn
+thousands = ,
+numbers = my
+status = unmeasured  // no public word list with transcriptions
+
+[classes]
+V = a e i o u
+A = á é í ó ú
+P = a e i ɔ u
+N = ã ẽ ĩ ɔ̃ ũ
+G = b c d f g h j k l m n p r s t v w y z
+
+[pre]
+// Hanifi letters into the Latin alphabet; 𐴀 carries a vowel, before a consonant it is a, 𐴢 marks a missing vowel
+('|’|ʼ) > '
+𐴀 > 0 / _[𐴝𐴞𐴟𐴠𐴡𐴤𐴥𐴦]
+𐴀 > a
+𐴁 > b
+𐴂 > p
+𐴃 > t
+𐴄 > th
+𐴅 > j
+𐴆 > ch
+𐴇 > h
+𐴈 > kh
+𐴉 > f
+𐴊 > d
+𐴋 > dh
+𐴌 > r
+𐴍 > ç
+𐴎 > z
+𐴏 > s
+𐴐 > c
+𐴑 > k
+𐴒 > g
+𐴓 > l
+𐴔 > m
+𐴕 > n
+𐴖 > v
+// the second half of a diphthong
+𐴗 > W
+𐴘 > y
+𐴙 > Y
+𐴚 > ng
+𐴛 > ny
+𐴢 > 0
+𐴣 > ñ
+𐴝 > a
+𐴞 > i
+𐴟 > u
+𐴠 > e
+𐴡 > o
+// the vowel of a consonant that is written behind a tone sign, as in 𐴇𐴤𐴞
+𐴤{V} > {A}
+𐴥{V} > {A}{V}
+𐴦{V} > {V}{A}
+{V}𐴤 > {A}
+{V}𐴥 > {A}{V}
+{V}𐴦 > {V}{A}
+(𐴤|𐴥|𐴦) > 0
+{G}𐴧 > {G}{G}
+𐴧 > 0
+
+[map]
+{V} > {P}
+{A} > {P}˥
+{V}ñ > {N}
+{A}ñ > {N}˥
+aa > aː
+áá > aː˥
+áa > aː˥˩
+aá > aː˨˦
+aañ > ãː
+áañ > ãː˥˩
+aáñ > ãː˨˦
+ee > eː
+éé > eː˥
+ée > eː˥˩
+eé > eː˨˦
+eeñ > ẽː
+éeñ > ẽː˥˩
+eéñ > ẽː˨˦
+ii > iː
+íí > iː˥
+íi > iː˥˩
+ií > iː˨˦
+iiñ > ĩː
+íiñ > ĩː˥˩
+iíñ > ĩː˨˦
+oo > ɔː
+óó > ɔː˥
+óo > ɔː˥˩
+oó > ɔː˨˦
+ooñ > ɔ̃ː
+óoñ > ɔ̃ː˥˩
+oóñ > ɔ̃ː˨˦
+uu > uː
+úú > uː˥
+úu > uː˥˩
+uú > uː˨˦
+uuñ > ũː
+úuñ > ũː˥˩
+uúñ > ũː˨˦
+ou > o
+óu > o˥
+oou > oː
+óou > oː˥˩
+oóu > oː˨˦
+ouñ > õ
+óuñ > õ˥
+b > b
+c > ʃ
+ç > ɽ
+// signs of printed texts in another Latin spelling (the Genesis of Ethnos): š is c (ekšo 100), the letters with a dot below are the retroflex sounds
+š > ʃ
+ṛ > ɽ
+ṭ > ʈ
+ḍ > ɖ
+ã > ã
+ẽ > ẽ
+ĩ > ĩ
+õ > ɔ̃
+ũ > ũ
+ch > t͡ʃ
+d > d
+dh > ɖ
+dz > d
+f > f
+g > ɡ
+h > h
+h' > h
+j > d͡ʒ
+k > k
+kh > x
+l > l
+m > m
+n > n
+n > ɳ / _dh | _th
+ng > ŋ
+ny > ɲ
+p > p
+q > q
+r > ɾ
+s > s
+t > t
+th > ʈ
+ts > t
+v > v
+vh > v
+w > w
+W > u̯
+Y > i̯
+x > k s
+y > j
+z > z
+ñ > n / #_
+' > 0
+- > 0
+
+[stress]
+none
+
+[num]
+1: ék
+2: dui
+3: tin
+4: sair
+5: fañs
+6: so
+7: hát
+8: acto
+9: no
+10: douc
+11: egaro
+12: baro
+13: tero
+14: soddo
+15: fundoro
+16: cúlo
+17: háttoro
+18: actoro
+19: unnoc
+20: bic
+21: egoc
+22: bac
+23: tec
+24: cobic
+25: fococ
+26: cabic
+27: hátac
+28: arac
+29: untic
+30: tirec
+31: << >>
+40: caléc
+41: << >>
+50: funjác
+51: << >>
+60: hait
+61: << >>
+70: hóttó
+71: << >>
+80: ací
+81: << >>
+90: nóbbói
+91: << >>
+100: << cót[ >>]
+1000: << hazá[ >>]

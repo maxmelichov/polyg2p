@@ -1,5 +1,5 @@
 // Pangasinan (Salitan Pangasinan).
-// Sources: Wikipedia "Pangasinan language" (phonology, numbers); omniglot.com, numbers in Pangasinan.
+// Sources: Komisyon sa Wikang Filipino, "Ortograpiya na Salítan Pangasinan" (ë, accents); Wikipedia "Pangasinan language" (phonology, numbers); R. Barlaan in E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy; numbers and their stress), Wiktionary (numbers), UniNum (Ritchie et al. 2019, CC BY 4.0) (0 anggapo), Pangasinan Wikipedia (milyon).
 // What the spelling does not show: e is ɨ in native words and e in Spanish ones (told apart by the letters around it); the
 // stress. i and u before a vowel are glides. The glottal stop between two equal vowels is written, the automatic one before a
 // first vowel too.
@@ -11,13 +11,18 @@ status = indicative
 apostrophe = ʼ
 decimal = punto
 thousands = ,
+numbers = tl
 minus = minus
 
 [classes]
-V = a e i o u á é í ó ú à è ì ò ù â ê î ô û
+V = a e i o u ë á é í ó ú à è ì ò ù â ê î ô û
 C = b c d f g h j k l m n ñ p q r s t v w x y z
 P = b d ɡ k l m n ŋ ɲ p ɾ r s t h j w ʔ t͡s t͡ʃ d͡ʒ
 VP = a e ɛ i o u ə ɨ ɪ ʊ
+
+[pre]
+// the saltillo letter and the phonetic sign for the glottal stop
+[ꞌʔ] > ʼ
 
 [map]
 a > a
@@ -104,28 +109,45 @@ i > j / {C}_[aeouáéóú] | #_[aeouáéóú]
 u > w / {C}_[aeioáéíó] | #_[aeioáéíó]
 // Spanish loans: beside r, in ie, hue, in the endings -es, -ez, -el, -ento
 e > ɨ
-e > e / _n[tsd]~{V}{V} | _nas# | _la | r_ | _r | i_ | hu_ | _[sz]# | _[sz]_ | _l# | _nt[oi] | #_[sl] | _{V}
+// the national spelling (2015) writes the native vowel ë, "patëldëk"
+ë > ɨ
+ë́ > ˈɨ
+ë̂ > ˈɨ ʔ
+ë̀ > ɨ ʔ
+e > e / ë{*}*_ | _{*}*ë
 e > ɨ / #_ra | _l{V}{C} | l_g# | ri_[gk] | [aeiou]g_ | i_[wgbkt] | _nl
+e > e / _n[tsd]~{V}{V} | _nas# | _la | r_ | _r | i_ | hu_ | _[sz]# | _[sz]_ | _l# | _nt[oi] | _nte# | nt_# | #_[sl] | _{V}
 o > w / {V}_{V} | {C}_a
 o > w / a_[eiu]
 ts > t͡ʃ
 
 [post]
-0 > ʔ / #_{VP} | a_a | i_i | a_ɨ | e_e | o_o | a_i | a_u
+0 > ʔ / #_{VP} | a_a | i_i | ɨ_ɨ | a_ɨ | e_e | o_o | a_i | a_u
 
 [stress]
 final [o] / j_n#
+// eleven to nineteen, as the numerals of [words]
+final / #labin{*}+_
 penult
 
 [clitics]
 so say ed na tan ya a ta et
 
 [words]
+// the numerals have the stress on the last syllable (Barlaan)
+sakey sakˈɨj
+talo talˈo
+apat ʔapˈat
+lima limˈa
+anem ʔanˈɨm
+pito pitˈo
+walo walˈo
+samplo samplˈo
 km kilomˈetɾo
 kg kˈilo
 
 [num]
-0: sero
+0: anggapo
 1: sakey
 2: dua
 3: talo
@@ -203,3 +225,13 @@ w = dobolju
 x = eks
 y = waj
 z = zi
+
+[units]
+// words: the words of Filipino (Unicode CLDR, fil) and Waray and Ilocano (Wiktionary, the translations of kilometre, centimetre, gram, litre)
+km = kilométro
+m = métro
+cm = sentimétro
+mm = milimétro
+kg = kilo
+g = gramo
+l = litro

@@ -1,0 +1,124 @@
+// Carapana (Vaupés, Colombia; Brazil).
+// Letters: ʉ = [ɨ], c qu = [k], j = [h], ñ = [ɲ], y = [j], g before a nasal vowel = [ŋ]; r at the start of a word before an oral vowel and after a o u ʉ is a flap like l [ɺ], else [ɾ]; w before i e = [β]; e o are open; tilde = nasal; vowels after m n ñ are nasal.
+// Hidden: tone; an accent (shown ˥) is written only where nothing else tells two words apart.
+// Source: pronunciation key of the Carapana dictionary (2000): https://archive.org/details/rosettaproject_cbc_ortho-1; https://en.wikipedia.org/wiki/Carapana_language.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Carapana.htm: hands and feet to 20; Spanish above (texts have cuarenta).
+name = Carapana
+alias = karapana mextia
+script = Latn
+thousands = .
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ always
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[classes]
+V = a ɛ i ɔ u ɨ ã ɛ̃ ĩ ɔ̃ ũ ɨ̃
+M = a ɛ i ɔ u ɨ
+N = ã ɛ̃ ĩ ɔ̃ ũ ɨ̃
+
+[pre]
+[ꞌʔ‘’'] > ʼ
+[ɨʉ] > ʉ
+
+[map]
+a > a
+á > a˥
+ã > ã
+ã́ > ã˥
+e > ɛ
+é > ɛ˥
+ẽ > ɛ̃
+ẽ́ > ɛ̃˥
+i > i
+í > i˥
+ĩ > ĩ
+ĩ́ > ĩ˥
+o > ɔ
+ó > ɔ˥
+õ > ɔ̃
+ṍ > ɔ̃˥
+u > u
+ú > u˥
+ũ > ũ
+ṹ > ũ˥
+ʉ > ɨ
+ʉ́ > ɨ˥
+ʉ̃ > ɨ̃
+ʉ̃́ > ɨ̃˥
+p > p
+t > t
+c > k
+c > s / _[eiéí]
+k > k
+qu > k / _[eiéíẽĩ]
+g > ɡ
+gu > ɡ / _[eiéí]
+j > h
+w > w
+y > j
+m > m
+n > n
+ñ > ɲ
+b > b
+d > d
+s > s
+g > ŋ / _[ãẽĩõũ]
+g > ŋ / _ʉ̃
+w > β / _[ieíéĩẽ]
+r > ɾ
+r > ɺ / [aouʉáóú]_
+r > ɺ / #_[aeiouʉáéíóú]
+ʼ > 0
+- > 0
+// letters of Spanish names
+f > f
+h > 0
+l > l
+ll > j
+q > k
+v > b
+x > ks
+z > s
+â > a
+à > a
+ä > a
+ê > ɛ
+è > ɛ
+ô > ɔ
+ò > ɔ
+ö > ɔ
+ü > u
+
+[post]
+{M} > {N} / [mnɲ]_
+
+[stress]
+none
+
+[num]
+%card
+1: jĩcã
+2: pʉga
+3: itia
+4: baparicãnacã
+5: jĩcã wãmo cãrõ
+6/5: jĩcã wãmo cãnacã ape wãmo >> penirõ
+10: pʉga wãmo cãrõ
+11/10: pʉga wãmo cãnacã ape rupore >> penirõ
+15: pʉga wãmo cãnacã jĩcã rupore petirõ
+16/15: pʉga wãmo cãnacã jĩcã rupo peti rupore >> petirõ
+20: pʉga wãmo cãnacã pʉga rupo petirõ
+[words]
+// Spanish "and"
+y i
+// Spanish words of the signs, American sounds; the letters es keep them apart from words of the language
+esciento sjento
+espor poɾ
+
+[symbols]
+% = espor esciento

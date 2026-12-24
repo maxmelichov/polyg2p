@@ -1,0 +1,96 @@
+// Mangga Buang (Morobe Province, Papua New Guinea), the spelling of the New Testament.
+// Sources: J. Hooley, "Can verbs be cohesive? Serial verbs in Mangga Buang", in "Papers on six languages of Papua New Guinea" (Pacific Linguistics, 2010: the consonants and vowels, their letters); Wikipedia "Mangga Buang language" (phonemes).
+// v is β, h ʁ, and k g ng, unless rounded, are made at the uvula: q ɢ ɴ. b d j g are plain at the start of a word and written mb nd nj ngg inside it. l is a lateral or a flap.
+// There are five short vowels and seven long ones, written double; êê ôô are the raised ones beside ee oo.
+// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Mangga Buang
+alias = mangga-buang
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e ê i o ô u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > a
+e > e
+ê > e
+i > i
+o > o
+ô > o
+u > u
+aa > aː
+ee > ɛː
+êê > eː
+ii > iː
+oo > ɔː
+ôô > oː
+uu > uː
+b > b
+mb > mb
+d > d
+nd > nd
+g > ɢ
+gw > ɡʷ
+ngg > ɴɢ
+nggw > ŋɡʷ
+h > ʁ
+j > d͡ʒ
+nj > n d͡ʒ
+k > q
+kw > kʷ
+l > l
+m > m
+n > n
+ng > ɴ
+ngw > ŋʷ
+ny > ɲ
+p > p
+r > r
+s > s
+t > t
+v > β
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+q > k
+x > ks
+z > z
+
+[stress]
+none
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

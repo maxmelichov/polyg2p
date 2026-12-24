@@ -1,5 +1,6 @@
 // Old High German (East Franconian and Upper German of the 9th century, normalised or manuscript spelling).
-// Letter values written from general knowledge, no source opened; checked against the dev part of
+// Letter values compared with German Wikipedia "Althochdeutsche Sprache"; that page writes ei ou as [ɛɪ̯ ɔʊ̯], the word list ei̯ ou̯, which the file
+// keeps. The words with an unmarked long vowel are from general knowledge. Checked against the dev part of
 // goh_latn_broad and wikt_goh.
 // What the spelling does not show, and what this file does:
 // - length: editions mark it (ā â), manuscripts do not. Unmarked vowels are short, except in the monosyllables and

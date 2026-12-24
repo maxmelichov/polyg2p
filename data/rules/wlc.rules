@@ -1,0 +1,60 @@
+// Mwali Comorian (Shimwali, Mohéli), the Latin spelling shared by the Comorian languages.
+// Sources, read 2026-12-23: https://en.wikipedia.org/wiki/Comorian_languages and https://fr.wikipedia.org/wiki/Comorien: a sound for every letter and digraph; c t͡ʃ, dj d͡ʒ, j ʒ (the table gives j as d͡ʒ for Mayotte and Anjouan only and dj for d͡ʒ here; ʒ is the sound of the table left without a letter), pv β, dr ɖ, tr ʈ, gh ɣ, dh ð, th θ. vh and bv, written on Mayotte, are β too.
+// kh is x, a sound of the table without a letter of its own there. Stress on the last syllable but one ("strong preference").
+// Numbers: no list for Mohéli was found: digits are read in French (our choice, no source for the language says so).
+name = Mwali Comorian
+alias = shimwali mohelien comorien-mwali
+script = Latn
+numbers = fr
+status = unmeasured
+thousands = .
+
+[pre]
+[’ʼ‘`] > '
+
+[map]
+a > a
+ɓ > ɓ
+b > b
+c > t͡ʃ
+ɗ > ɗ
+d > d
+e > e
+f > f
+g > ɡ
+h > h
+i > i
+j > ʒ
+k > k
+l > l
+m > m
+n > n
+o > o
+p > p
+r > r
+s > s
+t > t
+u > u
+v > v
+w > w
+y > j
+z > z
+dh > ð
+dj > d͡ʒ
+dr > ɖ
+dz > d͡z
+gh > ɣ
+ny > ɲ
+sh > ʃ
+pv > β
+vh > β
+bv > β
+th > θ
+tr > ʈ
+ts > t͡s
+kh > x
+' > 0
+
+[stress]
+mono = no
+penult

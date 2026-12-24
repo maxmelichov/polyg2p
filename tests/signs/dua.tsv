@@ -1,0 +1,8 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/dua.tsv; number words: data/rules/dua.rules)
+1	3 & 5	ɓélálo na ɓétánu	rows amp
+2	15/03/2026	ɗôm na ɓétánu sɔŋɛ lokólí lóɓǎ na mwáɓā na mutóɓá	rows date_order date_form months
+2	Date: 25/12	Date: mwáɓā na ɓétánu eláŋgɛ́	rows date_order date_form months
+2	18/01	ɗôm na lɔmbi dimɔ́di	rows date_order date_form months
+2	20/07/1998	mwáɓā madiɓɛ́díɓɛ́ ikólí na ɓebwéa dibuá na mǔdibuá na lɔmbi	rows date_order date_form months
+10	50 ɓ.Ys	mwatánu ɓoso ɓwá yáɓe lá	rows abbr
+10	100 mb.Ys	eɓwéa mbúsa kwédi a Yés	rows abbr

@@ -1,0 +1,22 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/ak.tsv; number words: data/rules/ak.rules)
+1	7 + 8 = 15	nson ka ho nwɔtwe yɛ dunum	rows plus eq
+1	25%	ɔha nkyɛmu aduonu num	rows percent
+1	50%	ɔha nkyɛmu aduonum	rows percent
+1	20 ± 3	aduonu nkabom tefirimu mmiɛnsa	rows pm
+1	25 < 12	aduonu num sua sene dummienu	rows lt
+1	25 > 5	aduonu num so sene enum	rows gt
+1	5 × 3	enum mpɛn mmiɛnsa	rows times
+1	15 ÷ 3	dunum kyɛ mu mmiɛnsa	rows div
+1	3 & 5	mmiɛnsa ne enum	rows amp
+2	15/03/2026	dunum Ɔbɛnem mpem mmienu ne aduonu nsia	rows date_order date_form months
+2	Date: 25/12	Date: aduonu num Ɔpɛnimma	rows date_order date_form months
+2	18/01	dunwɔtwe Ɔpɛpɔn	rows date_order date_form months
+2	20/07/1998	aduonu Kutawonsa apem ne ahankron ne aduɔkron nwɔtwe	rows date_order date_form months
+4	3.5	mmiɛnsa pɔw enum	rows decimal
+4	12.7	dummienu pɔw nson	rows decimal
+5	12-18	dummienu kɔsi dunwɔtwe	rows range
+5	3-5	mmiɛnsa kɔsi enum	rows range
+9	5M	ɔpepem enum	rows million_abbr
+9	3bn	ɔpepepem mmiɛnsa	rows million_abbr
+9	5 €	enum yuro	rows eur
+9	20 €	aduonu yuro	rows eur

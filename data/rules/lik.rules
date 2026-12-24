@@ -1,0 +1,156 @@
+// Liko (Lika; Democratic Republic of the Congo).
+// Source: G. de Wit, "Liko phonology and grammar" (LOT 411, Utrecht 2015): consonants with the letters of the book (ɓ ɗ implosive, kp gb one sound,
+// mb nd ng ngb nv nz nasal + consonant, ny ɲ, y j), nine vowels i ɩ e ɛ a ɔ o ʊ u; no long vowels: two like vowels are two syllables. French Wikipedia "Lika (langue)" (alphabet).
+// The practical spelling writes ɨ ʉ for ɩ ʊ (maɗɨya, ɓʉgɨna) and bh dh for ɓ ɗ in older texts.
+// Tone (high, low) is written with an acute only where it tells words apart: a mark is read ˥, a grave ˩, haček ˩˥, circumflex ˥˩, nothing is guessed.
+// Numbers: the same book, numerals with 0 (pǎpuyí); 7 is six and one. 200 and up are formed as in the plural of ten (ɓa-): noun + unit; the book gives 100 and 1000 only.
+name = Liko
+alias = liko lika liko-bolika
+script = Latn
+status = unmeasured
+numbers = fr
+
+[classes]
+V = a e ɛ i ɨ o ɔ u ʉ
+T = 1 3 4 5
+
+[pre]
+[εԑ] > ɛ
+[ͻᴐↄ] > ɔ
+[ǝә] > ə
+ι > ɩ
+ʋ > ʊ
+ɩ > ɨ
+ɪ > ɨ
+ʊ > ʉ
+[’'ʼ‘ꞌ-] > 0
+bh > ɓ
+dh > ɗ
+á > a1
+à > a3
+ǎ > a4
+â > a5
+é > e1
+è > e3
+ě > e4
+ê > e5
+í > i1
+ì > i3
+ǐ > i4
+î > i5
+ó > o1
+ò > o3
+ǒ > o4
+ô > o5
+ú > u1
+ù > u3
+ǔ > u4
+û > u5
+ń > n1
+ǹ > n3
+ň > n4
+ḿ > m1
+́ > 1
+̀ > 3
+̌ > 4
+̂ > 5
+
+[map]
+1 > ˥
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+a > a
+e > e
+ɛ > ɛ
+i > i
+o > o
+ɔ > ɔ
+u > u
+ɨ > ɪ
+ʉ > ʊ
+b > b
+ɓ > ɓ
+c > t͡ʃ
+d > d
+ɗ > ɗ
+f > f
+g > ɡ
+gb > ɡ͡b
+h > h
+j > d͡ʒ
+k > k
+kp > k͡p
+l > l
+m > m
+n > n
+ng > ŋɡ
+ngb > ŋɡ͡b
+nv > ɱv
+n > ŋ / _k
+ny > ɲ
+ŋ > ŋ
+p > p
+q > k
+r > r
+s > s
+sh > ʃ
+t > t
+v > v
+w > w
+x > ks
+y > j
+z > z
+
+[stress]
+none
+
+[num]
+%card
+0: pǎpuyí
+1: límotí
+2: máɓǎ
+3: másáá
+4: mákwanganya
+5: kuɓúkúmutí
+6: maɗɨya
+7: maɗɨya na ɨká
+8: ɓʉgɨna
+9: kʉɓɔ́mʉ́
+10: tɛ́kɛ́ɓɛ́[ na >>]
+20: ɓatɛ́kɛ́ɓɛ́ ɓáɓǎ[ na >>]
+30: ɓatɛ́kɛ́ɓɛ́ ɓásáá[ na >>]
+40: ɓatɛ́kɛ́ɓɛ́ ɓákwanganya[ na >>]
+50: ɓatɛ́kɛ́ɓɛ́ <<[ na >>]
+100: mɨ́ya[ na >>]
+200: mɨ́ya <<[ na >>]
+1000: ɛ́lɔfʉ[ na >>]
+2000: ɛ́lɔfʉ <<[ na >>]
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

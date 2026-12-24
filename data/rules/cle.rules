@@ -1,0 +1,153 @@
+// Lealao Chinantec (San Juan Lealao, Oaxaca, Mexico), a language that writes its tones as raised digits after the syllable.
+// Letters as in Spanish (c qu = [k], ch, ñ) but: h = [ʔ]; j = [h], before l m n ñ ŋ the breath that makes them voiceless; ŋ = [ŋ] ; x = [ʃ]; ds = [d͡z]; dx = [d͡ʒ];
+// v = [v]; e is open [ɛ]; ɨ = [ɨ]; r is a single tap before u, else trilled. A doubled vowel is long; a line below = nasal, not written after m n ñ ŋ, where it is added here.
+// i and u before a vowel are glides.
+// Tones: 1 very high ˥, 2 high ˦, 3 middle ˧, 4 low ˩; 32 and 42 rise. The acute is the "ballistic" accent, a short syllable that falls away fast: not shown.
+// Sources: Oto-Manguean Inflectional Class Database (University of Surrey), "Lealao Chinantec", Orthography (letters of the dictionary with their sounds, tones 1 to 4, 32, 42);
+// J. E. Rupp and N. Rupp, "Diccionario chinanteco de San Juan Lealao, Oaxaca" (Instituto Lingüístico de Verano 1996; in Spanish: grammar, chapter 0, and the numerals,
+// 3.3); Numeralbank copy of Chan's "Numeral Systems of the World's Languages", "Chinantec-Lealao" (the numerals in the spelling and in IPA,
+// and a chart of the consonants with their letters: ch č, h ʔ, dx ĵ, x š; dsɨ³² is written [ʣɨ³²] there).
+// Numerals: the inanimate series; 90 and thousand are Spanish, 0 and the numbers from a million are read in Spanish, 60 to 89 are fifty and more, as the grammar has it.
+name = Lealao Chinantec
+alias = chinanteco-lealao cle-mx
+script = Latn
+numbers = es-419
+thousands = ,
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+K = b c h d g j l m n ñ ŋ p r s t v x y f z
+T = ꜗ ꜘ ꜙ ꜚ
+v = a e i o u ɨ a̱ e̱ i̱ o̱ u̱ ɨ̱
+M = m n ɲ ŋ m̥ n̥ ɲ̊ ŋ̊
+V = a ɛ i o u ɨ aː ɛː iː oː uː ɨː
+N = ã ɛ̃ ĩ õ ũ ɨ̃ ãː ɛ̃ː ĩː õː ũː ɨ̃ː
+
+[text]
+¹ > ꜗ
+² > ꜘ
+³ > ꜙ
+⁴ > ꜚ
+
+[pre]
+̲ > ̱
+á > a
+é > e
+í > i
+ó > o
+ú > u
+ɨ́ > ɨ
+
+[map]
+a > a
+aa > aː
+a̱ > ã
+a̱a̱ > ãː
+e > ɛ
+ee > ɛː
+e̱ > ɛ̃
+e̱e̱ > ɛ̃ː
+i > i
+ii > iː
+i̱ > ĩ
+i̱i̱ > ĩː
+o > o
+oo > oː
+o̱ > õ
+o̱o̱ > õː
+u > u
+uu > uː
+u̱ > ũ
+u̱u̱ > ũː
+ɨ > ɨ
+ɨɨ > ɨː
+ɨ̱ > ɨ̃
+ɨ̱ɨ̱ > ɨ̃ː
+i > j / {K}_[aeouɨ]
+u > w / {K}_[aeiɨ]
+ü > w
+b > b
+c > k
+c > s / _[ei]
+ch > t͡ʃ
+d > d
+ds > d͡z
+dx > d͡ʒ
+f > f
+g > ɡ
+gu > ɡ / _[ei]
+h > ʔ
+j > h
+jl > l̥
+jm > m̥
+jn > n̥
+jñ > ɲ̊
+jŋ > ŋ̊
+k > k
+l > l
+ll > j
+m > m
+n > n
+ñ > ɲ
+ŋ > ŋ
+p > p
+qu > k / _[eiɨ]
+q > k
+r > r
+r > ɾ / _u
+rr > r
+s > s
+t > t
+ts > t͡s
+v > v
+w > w
+x > ʃ
+y > j
+z > s
+ꜗ > ˥
+ꜘ > ˦
+ꜙ > ˧
+ꜚ > ˩
+ʼ > 0
+- > 0
+
+[post]
+{V} > {N} / {M}_ | {M}[jw]_
+
+[stress]
+none
+
+[words]
+// Spanish "and"
+y i
+
+[num]
+%card
+1: ca̱a̱ꜙ
+2: tu̱ꜚ
+3: nɨꜙ
+4: chiu̱ꜙ
+5: ñaꜙ
+6: jñuuꜙ
+7: dxiaaꜚ
+8: jñaꜚ
+9: ñuꜚ
+10: dxiaꜚ
+11: dxiaꜚchia̱a̱ꜙ
+12: dxiaꜚtiu̱ꜙ
+13: dxiaꜚnɨꜙ
+14: dxiaꜚchiu̱ꜙ
+15: dxiaꜚñaꜙ
+16: dxiaꜚjñuuꜙ
+17: dxiaꜚdxiaaꜙ
+18: dxiaꜚjñaꜙ
+19: dxiaꜚñuꜙ
+20: dxiaaꜙ[ >>]
+30: dxiaꜚdxiaꜙ[ dsɨꜙꜘ >>]
+40: tu̱ꜚlaaꜙ[ dsɨꜙꜘ >>]
+50/50: tu̱ꜚnaꜚdxiaꜙ[ dsɨꜙꜘ >>]
+90: noventa[ dsɨꜙꜘ >>]
+100: << ñaꜚlaaꜙ[ dsɨꜙꜘ >>]
+1000: << mil[ dsɨꜙꜘ >>]
+1000000: =%none=

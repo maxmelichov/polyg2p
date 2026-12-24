@@ -1,0 +1,10 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/sa.tsv; number words: data/rules/sa.rules)
+1	3 & 5	त्रीणि तथा पञ्च	rows amp
+2	15/03/2026	पञ्चदश मार्चमासः षड्विंशत्यधिक द्विसहस्रम्	rows date_order date_form months
+2	Date: 25/12	Date: पञ्चविंशतिः दिसंबरमासः	rows date_order date_form months
+2	18/01	अष्टादश जनवरीमासः	rows date_order date_form months
+2	20/07/1998	विंशतिः जुलाईमासः अष्टनवत्यधिक नवशताधिक सहस्रम्	rows date_order date_form months
+4	3.5	त्रीणि दशमलव पञ्च	rows decimal
+4	12.7	द्वादश दशमलव सप्त	rows decimal
+9	5 €	पञ्च यूरो	rows eur
+9	20 €	विंशतिः यूरो	rows eur

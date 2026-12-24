@@ -1,0 +1,174 @@
+// Sipakapense (Guatemala, San Marcos), the spelling of the Academia de Lenguas Mayas de Guatemala.
+// Sources: French Wikipedia "Sipakapense" (letters with IPA) and Wikipedia "Sipakapense language" (sounds); Bennett, "Mayan phonology" (Language and Linguistics Compass 10, 2016: example words
+// with IPA after Barrett 1999 and Tema Bautista 2005, final aspiration, voiceless finals, final stress in the K'ichean languages, glottal stop before a first vowel);
+// numbers: Academia de Lenguas Mayas de Guatemala, Gramática normativa del idioma Sipakapense, section 3.4.2 (almg.org.gt).
+// p t k q are aspirated at the end of a word and before a consonant (xtqpxoj [ʃtʰqʰpʰʃoχ]); w y l r are voiceless at the end of a word. Stress on the last syllable. The dropped vowels of this language are not written, so the clusters are read as they stand.
+// Numbers: 1 to 100, the rest after the twenty (juwinaq jun 21, kawinaq lajuj 50); above 100 the Spanish words, as speakers use them (Chan's "Numeral Systems of the World's Languages", "Sipakapenese").
+// Zero, per cent, units and letter names are the Spanish ones.
+name = Sipakapense
+alias = sipacapense sipakapa
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+typed = 7:ʔ
+decimal = púnto
+thousands = ,
+numbers = es-419
+minus = ménos
+
+[classes]
+V = a e i o u aː eː iː oː uː
+C = p t k kʲ q pʰ tʰ kʰ kʲʰ qʰ t͡s t͡ʃ t͡ɕ ʈ͡ʂ pʼ tʼ kʼ kʲʼ qʼ t͡sʼ t͡ʃʼ t͡ɕʼ ʈ͡ʂʼ ɓ ɗ ʛ b d f ɡ h s ʃ ɕ ʂ χ x ʕ m n ɲ ŋ l r ɾ w β v j l̥ r̥ ɾ̥ w̥ j̥
+P = p t k q
+PH = pʰ tʰ kʰ qʰ
+S = l r w j
+SH = l̥ r̥ w̥ j̥
+
+[pre]
+[ʔꞌ] > ʼ
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+b > b
+bʼ > ɓ
+c > k
+c > s / _[eiéí]
+ch > t͡ʃ
+chʼ > t͡ʃʼ
+d > d
+f > f
+g > ɡ
+h > h
+j > χ
+k > k
+kʼ > kʼ
+l > l
+m > m
+n > n
+ñ > ɲ
+p > p
+pʼ > pʼ
+q > q
+qu > k / _[ei]
+qʼ > qʼ
+r > r
+rr > r
+s > s
+t > t
+tʼ > tʼ
+tz > t͡s
+tzʼ > t͡sʼ
+v > b
+w > w
+x > ʃ
+y > j
+z > s
+ʼ > ʔ
+- > 0
+ky > kʲ
+kyʼ > kʲʼ
+
+[post]
+{P} > {PH} / _# | _{C}
+{S} > {SH} / _#
+0 > ʔ / #_{V}
+
+[stress]
+final
+
+[words]
+// Spanish signs and "and"
+y i
+ciénto sjˈento
+púnto pˈunto
+cóma kˈoma
+ménos mˈenos
+pór poɾ
+
+[num]
+%main
+1: jun
+2: kʼebʼ
+3: oxibʼ
+4: kjibʼ
+5: joʼobʼ
+6: waqibʼ
+7: wuqubʼ
+8: wajxaqibʼ
+9: bʼelejebʼ
+10: lajuuj
+11: julajuj
+12: kabʼlajuj
+13: oxlajuj
+14: kajlajuj
+15: joʼlajuj
+16: waqlajuj
+17: wuqlajuj
+18: wajxaqlajuj
+19: bʼelejlajuj
+20/20: juwinaq[ >%on>]
+40/20: kawinaq[ >%on>]
+60/20: oxkʼal[ >%on>]
+80/20: jun muchʼ[ >%on>]
+100: joʼkʼal
+101: =%none=
+%on
+1: =%main=
+10: lajuj
+11: =%main=
+
+[symbols]
+% = por ciénto
+€ = éuro
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = e
+f = efe
+g = xe
+h = at͡ʃe
+i = i
+j = xota
+k = ka
+l = ele
+m = eme
+n = ene
+o = o
+p = pe
+q = ku
+r = ere
+s = ese
+t = te
+u = u
+v = be
+w = doble u
+x = ekis
+y = je
+z = seta
+
+[units]
+// words: no source found for this language, borrowed: the Spanish words
+km = kilómetro
+m = métro
+cm = centímetro
+mm = milímetro
+kg = kílo
+g = grámo
+l = lítro

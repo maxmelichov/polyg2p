@@ -1,0 +1,82 @@
+// Dadibi (Karimui, Simbu Province, Papua New Guinea), the spelling of the Bible.
+// Sources: G. and G. MacDonald, "Dadibi phonology" (1974, pages in the Rosetta Project: table of sounds and letters); Wikipedia "Dadibi language" (the sounds in IPA, nasal vowels).
+// p t k are aspirated, b d g the same stops without breath and without voice at their base (voiced and weaker forms exist). A hook under a vowel, written where two words differ by it, is nasalisation.
+// Tone is a high and a low one, written in neither source text: none is marked.
+// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Dadibi
+alias = dadibi daribi karimui
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u ą ę į ǫ ų
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > a
+ą > ã
+e > e
+ę > ẽ
+i > i
+į > ĩ
+o > o
+ǫ > õ
+u > u
+ų > ũ
+b > p
+d > t
+g > k
+h > h
+k > kʰ
+l > l
+m > m
+n > n
+p > pʰ
+s > s
+t > tʰ
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+j > d͡ʒ
+q > k
+r > ɾ
+v > v
+x > ks
+z > z
+
+[stress]
+none
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

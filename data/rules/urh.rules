@@ -1,0 +1,148 @@
+// Urhobo (Delta State, Nigeria), the usual spelling with ẹ ọ.
+// Source, read 2026-12-23: https://ru.wikipedia.org/wiki/Урхобо_(язык), "Письменность": a sound for every letter and group: dj ʄ, ghw ɣʷ, hw hʷ, ph ɸ, rh another r (written r there with a mark), sh ʃ, vw β, ch t͡ʃ; a vowel before n is nasal; acute the high,
+// grave the low tone, the middle one without a mark, tilde a "drawn-out" tone, not shown. The caron of the number list is rising. r is ɾ and rh r here, after the two r of the number list. The dialects have ʒ in udje (number list), the page ʄ.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Urhobo.htm (R. Aziza), counting by twenties, in IPA there, spelled with these letters here: 1 to 30, the tens, 100, 200, 1000, 2000. 31 to 39 and what
+// follows a hundred with gbe are our guess.
+// No word for zero was found.
+// 0 is read in English; this is our choice, no source for the language says so.
+// The count follows the word for thousand, so 20,001 would sound like 21,000: above 10,000 only round thousands have words here, the others are read in English.
+name = Urhobo
+alias = sobo urhobo-isoko
+script = Latn
+numbers = en-gb
+status = unmeasured
+thousands = ,
+
+[classes]
+NV = a e ẹ i o ọ u
+NP = ą ę ɇ į ǫ ø ų // signs of this file for the nasal vowels
+NK = b d f g h j k l m n p r s t v z c
+TD = 1 2 3 4
+
+[pre]
+// a tilde is the drawn-out tone of the source, not a nasal vowel: no sign for it here
+ã > a
+ẽ > e
+ĩ > i
+õ > o
+ũ > u
+̃ > 0
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+́ > 1
+à > a2
+è > e2
+ì > i2
+ò > o2
+ù > u2
+̀ > 2
+â > a3
+ê > e3
+ệ > ẹ3
+î > i3
+ô > o3
+ộ > ọ3
+û > u3
+̂ > 3
+ǎ > a4
+ě > e4
+ǐ > i4
+ǒ > o4
+ǔ > u4
+̌ > 4
+
+{NV}{TD}n > {NP}{TD} / _# | _{NK}
+{NV}n > {NP} / _# | _{NK}
+
+[map]
+a > a
+b > b
+ch > t͡ʃ
+d > d
+dj > ʄ
+e > e
+ẹ > ɛ
+f > f
+g > ɡ
+gb > ɡ͡b
+gh > ɣ
+ghw > ɣʷ
+h > h
+hw > hʷ
+i > i
+j > d͡ʒ
+k > k
+kp > k͡p
+l > l
+m > m
+n > n
+o > o
+ọ > ɔ
+p > p
+ph > ɸ
+r > ɾ
+rh > r
+s > s
+sh > ʃ
+t > t
+u > u
+v > v
+vw > β
+w > w
+y > j
+z > z
+ny > ɲ
+c > t͡ʃ
+1 > ˥
+2 > ˩
+3 > ˥˩
+4 > ˩˥
+ą > ã
+ę > ẽ
+ɇ > ɛ̃
+į > ĩ
+ǫ > õ
+ø > ɔ̃
+ų > ũ
+
+[stress]
+none
+
+[num]
+%spellout
+1: ọ̀vò
+2: ǐvẹ̀
+3: ěrhà
+4: ẹ̌nè
+5: ǐyòrìn
+6: ěsán
+7: ǐghwrẹ́n
+8: ẹ̌réren
+9: ǐrhírin
+10: ǐhwè
+11: úhwọ̌vó
+12: íhwǐvẹ́
+13: íhwěrhá
+14: íhwěné
+15: íhwyǒrín
+16: íhwè gbe >%e>
+20/20: ùdjè[ gbe >>]
+30/20: ọ́gbàn[ gbe >%d>]
+40/20: ùdjúvẹ̀[ gbe >>]
+60/20: ùdjórhà[ gbe >>]
+80/20: ùdjọ́nè[ gbe >>]
+100: ùdjòrìn[ gbe >>]
+200/200: ùrí[ gbe >>]
+400/200: ùrí <<[ gbe >>]
+1000: ùryórìn[ gbe >>]
+2000: ùryórin <<[ gbe >>]
+10001: =%none=
+11000/1000: ùryórin <<
+%e
+6: =%spellout=
+%d
+10: =%spellout=
+11: >%spellout>

@@ -1,0 +1,279 @@
+// Intha (Inle Lake, Shan State, Myanmar), Burmese script.
+// Source: https://en.wikipedia.org/wiki/Intha-Danu_language, read 2026-12-23: Intha is written in the Burmese alphabet; a table of the written rhymes with
+// their Intha sounds; the list of the rhymes; the kept l (ပ္လ မ္လ); no voiced stops (ဗုဒ္ဓ poʊʔtʰa̰); သ is sʰ.
+// -aṅ and -yaṅ ɛɴ, -uiṅ -in -im eɪɴ, -ak aʔ, -at -ap ɛʔ, -aññ e (i after a palatal letter), -it -ip -uik aɪʔ. From the list of the rhymes, which has no other
+// place for them: -oṅ ɔɴ, -ok ɔʔ, -un -um oʊɴ, -ut -up oʊʔ; -an -am aɴ, -wan ʊɴ, -wat ʊʔ, -ac ɪʔ as in Burmese.
+// The letters ဂ ဇ ဒ ဗ are k s t p and ဃ ဈ ဓ ဘ kʰ sʰ tʰ pʰ: the source says there is no voicing and shows ဗ and ဓ; the others follow them.
+// What the page does not name as different has the Burmese value, as in data/rules/tvn.rules: other first letters, the tones.
+// Not in the spelling: which syllables are ə. A bare consonant inside a word is ə, at its end a̰.
+// Numbers: no Intha list was found. The Burmese words (Unicode CLDR) are read with these rhymes.
+name = Intha
+alias = inntha
+script = Mymr
+thousands = ,
+numbers = my
+status = unmeasured
+
+[classes]
+C = က ခ ဂ ဃ င စ ဆ ဇ ဈ ဉ ည ဋ ဌ ဍ ဎ ဏ တ ထ ဒ ဓ န ပ ဖ ဗ ဘ မ ယ ရ လ ဝ သ ဟ ဠ အ
+M = ျ ြ ွ ှ Q
+CM = {C} {M}
+V = ာ ိ ီ ု ူ ေ ဲ ံ
+// vowels that can be creaky
+VO = a i u e ɛ ɔ o ɪ ʊ
+VC = a̰ ḭ ṵ ḛ ɛ̰ ɔ̰ o̰ ɪ̰ ʊ̰
+
+[pre]
+ါ > ာ
+ဿ > တ်သ
+// the dot (or the high sign) can be typed before the killer: it goes behind
+့် > ်K
+း် > ်H
+// the old l behind a consonant, written with the stacking sign
+္လ > Q
+// both signs of the glide sound alike
+ြ > ျ
+// stacked letters and kinzi: the upper one closes the syllable
+င်္ > င်
+္ > ်
+ဥ် > ဉ်
+ဣ > အိ
+ဤ > အီ
+ဥ > အု
+ဦ > အူ
+ဧ > အေ
+ဩ > အော
+ဪ > အော်
+၏ > အိ့
+၌ > နှိုက်
+၍ > ရွေ့
+// inherent vowel
+0 > A / {CM}_~({V}|{M}|်)
+ွှ > ှွ
+// tones: H high, K creaky, L low
+း > H
+့ > K
+
+[map]
+က > k
+ခ > kʰ
+ဂ > k
+ဃ > kʰ
+င > ŋ
+စ > s
+ဆ > sʰ
+ဇ > s
+ဈ > sʰ
+ဉ > ɲ
+ည > ɲ
+ဋ > t
+ဌ > tʰ
+ဍ > t
+ဎ > tʰ
+ဏ > n
+တ > t
+ထ > tʰ
+ဒ > t
+ဓ > tʰ
+န > n
+ပ > p
+ဖ > pʰ
+ဗ > p
+ဘ > pʰ
+မ > m
+ယ > j
+ရ > j
+လ > l
+ဝ > w
+သ > sʰ
+ဟ > h
+ဠ > l
+အ > ʔ
+// a letter with the killer that no rhyme below takes is silent
+{C}် > 0
+ကျ > t͡ɕ
+ချ > t͡ɕʰ
+ဂျ > t͡ɕ
+ငျ > ɲ
+ငျှ > ɲ̥
+လျှ > ʃ
+သျှ > ʃ
+ယှ > ʃ
+ရှ > ʃ
+မှ > m̥
+နှ > n̥
+ဏှ > n̥
+ငှ > ŋ̥
+ညှ > ɲ̥
+ဉှ > ɲ̥
+လှ > l̥
+ဝှ > ʍ
+မျှ > m̥j
+ျ > j
+Q > l
+ွ > w
+ှ > 0
+A > aK
+A > ə / _{C}
+A > aK / _{C}်
+AK > aK
+AH > aH
+ာ > aL
+ာH > aH
+ာK > aK
+ိ > iK
+ိH > iH
+ိK > iK
+ီ > iL
+ီH > iH
+ီK > iK
+ု > uK
+ုH > uH
+ုK > uK
+ူ > uL
+ူH > uH
+ူK > uK
+ေ > eL
+ေH > eH
+ေK > eK
+ဲ > ɛH
+ဲH > ɛH
+ဲK > ɛK
+ော > ɔH
+ောH > ɔH
+ောK > ɔK
+ော် > ɔL
+ော်H > ɔH
+ော်K > ɔK
+ို > oL
+ိုH > oH
+ိုK > oK
+ံ > aɴL
+ံH > aɴH
+ံK > aɴK
+Aံ > aɴL
+AံH > aɴH
+AံK > aɴK
+Aန် > aɴL
+Aန်H > aɴH
+Aန်K > aɴK
+Aမ် > aɴL
+Aမ်H > aɴH
+Aမ်K > aɴK
+Aင် > ɛɴL
+Aင်H > ɛɴH
+Aင်K > ɛɴK
+Aဏ် > aɴL
+Aဏ်H > aɴH
+Aဏ်K > aɴK
+Aဉ် > ɪɴL
+Aဉ်H > ɪɴH
+Aဉ်K > ɪɴK
+ာဉ် > ɪɴL
+ာဉ်H > ɪɴH
+ာဉ်K > ɪɴK
+ိမ် > eɪɴL
+ိမ်H > eɪɴH
+ိမ်K > eɪɴK
+ိံ > eɪɴL
+ိံH > eɪɴH
+ိံK > eɪɴK
+ိန် > eɪɴL
+ိန်H > eɪɴH
+ိန်K > eɪɴK
+ိဏ် > eɪɴL
+ိဏ်H > eɪɴH
+ိဏ်K > eɪɴK
+ုန် > oʊɴL
+ုန်H > oʊɴH
+ုန်K > oʊɴK
+ုဏ် > oʊɴL
+ုဏ်H > oʊɴH
+ုဏ်K > oʊɴK
+ုမ် > oʊɴL
+ုမ်H > oʊɴH
+ုမ်K > oʊɴK
+ုံ > oʊɴL
+ုံH > oʊɴH
+ုံK > oʊɴK
+ွAန် > ʊɴL
+ွAန်H > ʊɴH
+ွAန်K > ʊɴK
+ွAမ် > ʊɴL
+ွAမ်H > ʊɴH
+ွAမ်K > ʊɴK
+ောင် > ɔɴL
+ောင်H > ɔɴH
+ောင်K > ɔɴK
+ိုင် > eɪɴL
+ိုင်H > eɪɴH
+ိုင်K > eɪɴK
+Aည် > eL
+Aည် > iL / ([ကခဂငလသ]ျှ?|[စဆဇဈဉညယ]|[ရယညဉ]ှ)_
+Aည်H > eH
+Aည်H > iH / ([ကခဂငလသ]ျှ?|[စဆဇဈဉညယ]|[ရယညဉ]ှ)_
+Aည်K > eK
+Aည်K > iK / ([ကခဂငလသ]ျှ?|[စဆဇဈဉညယ]|[ရယညဉ]ှ)_
+Aယ် > ɛL
+Aယ်H > ɛH
+Aယ်K > ɛK
+Aက် > aʔ
+Aတ် > ɛʔ
+Aပ် > ɛʔ
+Aဂ် > aʔ
+Aဒ် > ɛʔ
+Aဗ် > ɛʔ
+Aဋ် > ɛʔ
+Aဓ် > ɛʔ
+Aစ် > ɪʔ
+Aဇ် > ɪʔ
+ိတ် > aɪʔ
+ိပ် > aɪʔ
+ိစ် > iK
+ုတ် > oʊʔ
+ုဒ် > oʊʔ
+ုဂ် > oʊʔ
+ုက် > oʊʔ
+ုပ် > oʊʔ
+ွAတ် > ʊʔ
+ွAပ် > ʊʔ
+ောက် > ɔʔ
+ိုက် > aɪʔ
+
+[post]
+L > ˨
+H > ˥
+eɪɴK > ḛɪɴ˥˧
+oʊɴK > o̰ʊɴ˥˧
+{VO}K > {VC}˥˧
+{VO}ɴK > {VC}ɴ˥˧
+K > ˥˧
+
+[stress]
+none
+
+[num]
+%main
+0: သုည
+1: တစ်
+2: နှစ်
+3: သုံး
+4: လေး
+5: ငါး
+6: ခြောက်
+7: ခုနစ်
+8: ရှစ်
+9: ကိုး
+10: တဆယ်
+11: ဆယ့်>>
+20: <%m<ဆယ်
+21: <%m<ဆယ့်>>
+100: <%m<ရာ[>>]
+1000: <%m<ထောင်[>>]
+10000: <%m<သောင်း[>>]
+100000: <%m<သိန်း[>>]
+1000000: <%m<သန်း[>>]
+%m
+1: တ
+2: နှ
+3: =%main=

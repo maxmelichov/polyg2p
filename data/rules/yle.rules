@@ -1,0 +1,219 @@
+// Yélî Dnye or Yele (Rossel Island, Milne Bay Province, Papua New Guinea), the practical spelling.
+// Sources: J. Henderson, "Phonology and grammar of Yele, Papua New Guinea" (Pacific Linguistics B-112, 1995, chapter 1: every letter and letter group with its sound, nasal and long vowels, voicing, stress);
+// Wikipedia "Yele language" (S. Levinson 2022: the same consonants in IPA; there a is æ).
+// i î u, é ó, e ê o, á, a â are i ɨ u, e o, ɛ ə ɔ, æ, a ɑ; double letters are long; ꞉ before a vowel makes it nasal. After m n ń ng a short vowel is nasal at the end of the word or before another such nasal; i and u are not.
+// t is dental, d retroflex; p or m added to a letter means that the lips close at the same time (tp dp kp nm ngm); w rounds, y palatalises (ch, nj for t, nt). mb nt mt nd md nk mg are prenasalised, dn dm kn km released through the nose.
+// p, k and d are voiced (b ɡ ɽ) between vowels when one of the two is short. knî is a syllabic nasal.
+// Stress: first of two; of three the first, but the second when its vowel is more open or the word begins with a vowel; first of four.
+// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Yeli Dnye
+alias = yele yeli-dnye yelidnye yeletnye rossel
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[text]
+// the raised colon (or a plain one inside a word) becomes a letter, the sign of a nasal vowel
+꞉ > ː / _{letter}
+: > ː / {letter}_{letter}
+
+[classes]
+V = a â á e é ê i î o ó u
+C = b c d f g h j k l m n ń p q r s t v w x y z
+S = i ɨ u e o ɛ ə ɔ æ a ɑ
+A = i ɨ u e o ɛ ə ɔ æ a ɑ ĩ ɨ̃ ũ ẽ õ ɛ̃ ə̃ ɔ̃ æ̃ ã ɑ̃ ʉ iː ɨː uː eː oː ɛː əː ɔː æː aː ɑː ĩː ɨ̃ː ũː ẽː õː ɛ̃ː ə̃ː ɔ̃ː æ̃ː ãː ɑ̃ː ʉː
+K = b bʲ bʲʷ bʷ d d̪ d̪͡b d̪͡bʲ d͡ʒ f h j k kʲ kʷ k͡p k͡pʲ l lʲ l͡β l͡βʲ m mʲ mʲʷ mʷ n n̪ n̪͡m p pʲ pʲʷ pʷ r s t̪ t̪͡p t̪͡pʲ t͡ʃ w z ŋ ŋʷ ŋ̩ ŋ͡m ɖ ɖʲ ɖ͡b ɖ͡bʲ ɡ ɡʷ ɡ͡b ɡ͡bʲ ɣ ɳ ɳʲ ɳ͡m ɳ͡mʲ ɽ ʈ ʈʲ ʈ͡p ʈ͡pʲ β βʲ
+F = ɨ ɛ ə ɔ a ɑ æ
+G = ɨ̃ ɛ̃ ə̃ ɔ̃ ã ɑ̃ æ̃
+M = m mʷ mʲ mʲʷ n̪ n̪͡m ɳ ɳʲ ɳ͡m ɳ͡mʲ ŋ ŋʷ ŋ͡m
+Y = j bʲ bʲʷ d̪͡bʲ kʲ k͡pʲ lʲ l͡βʲ mʲ mʲʷ pʲ pʲʷ t̪͡pʲ ɖʲ ɖ͡bʲ ɡ͡bʲ ɳʲ ɳ͡mʲ ʈʲ ʈ͡pʲ βʲ
+Q = i ɨ u ʉ ĩ ɨ̃ ũ iː ɨː uː ʉː ĩː ɨ̃ː ũː
+R = e o ẽ õ eː oː ẽː õː
+T = ɛ ə ɔ ɛ̃ ə̃ ɔ̃ ɛː əː ɔː ɛ̃ː ə̃ː ɔ̃ː
+U = æ æ̃ æː æ̃ː
+W = e o ẽ õ ɛ ə ɔ ɛ̃ ə̃ ɔ̃ æ æ̃ a ɑ ã ɑ̃ eː oː ẽː õː ɛː əː ɔː ɛ̃ː ə̃ː ɔ̃ː æː æ̃ː aː ɑː ãː ɑ̃ː
+X = ɛ ə ɔ ɛ̃ ə̃ ɔ̃ æ æ̃ a ɑ ã ɑ̃ ɛː əː ɔː ɛ̃ː ə̃ː ɔ̃ː æː æ̃ː aː ɑː ãː ɑ̃ː
+Z = æ æ̃ a ɑ ã ɑ̃ æː æ̃ː aː ɑː ãː ɑ̃ː
+O = a ɑ ã ɑ̃ aː ɑː ãː ɑ̃ː
+
+[pre]
+ṉ > n
+m̱ > m
+ḻ > l
+
+[map]
+i > i
+ii > iː
+î > ɨ
+îî > ɨː
+u > u
+uu > uː
+é > e
+éé > eː
+ó > o
+óó > oː
+e > ɛ
+ee > ɛː
+ê > ə
+êê > əː
+o > ɔ
+oo > ɔː
+á > æ
+áá > æː
+a > a
+aa > aː
+â > ɑ
+ââ > ɑː
+ːi > ĩ
+ːii > ĩː
+ːî > ɨ̃
+ːîî > ɨ̃ː
+ːu > ũ
+ːuu > ũː
+ːé > ẽ
+ːéé > ẽː
+ːó > õ
+ːóó > õː
+ːe > ɛ̃
+ːee > ɛ̃ː
+ːê > ə̃
+ːêê > ə̃ː
+ːo > ɔ̃
+ːoo > ɔ̃ː
+ːá > æ̃
+ːáá > æ̃ː
+ːa > ã
+ːaa > ãː
+ːâ > ɑ̃
+ːââ > ɑ̃ː
+p > p
+pw > pʷ
+py > pʲ
+pyw > pʲʷ
+t > t̪
+ch > t͡ʃ
+tp > t̪͡p
+tpy > t̪͡pʲ
+d > ʈ
+dy > ʈʲ
+dp > ʈ͡p
+dpy > ʈ͡pʲ
+k > k
+kw > kʷ
+ky > kʲ
+kp > k͡p
+kpy > k͡pʲ
+mb > mb
+mbw > mbʷ
+mby > mbʲ
+mbyw > mbʲʷ
+nt > n̪d̪
+nj > nd͡ʒ
+mt > n̪d̪͡b
+mty > n̪d̪͡bʲ
+nd > ɳɖ
+ndy > ɳɖʲ
+md > ɳɖ͡b
+mdy > ɳɖ͡bʲ
+nk > ŋɡ
+nkw > ŋɡʷ
+mg > ŋɡ͡b
+mgy > ŋɡ͡bʲ
+dn > ʈɳ
+dny > ʈɳʲ
+dm > ʈ͡pɳ͡m
+dmy > ʈ͡pɳ͡mʲ
+kn > kŋ
+knw > kŋʷ
+knî > kŋ̩
+km > k͡pŋ͡m
+m > m
+mw > mʷ
+my > mʲ
+myw > mʲʷ
+ń > n̪
+ńm > n̪͡m
+n > ɳ
+ny > ɳʲ
+nm > ɳ͡m
+nmy > ɳ͡mʲ
+ng > ŋ
+ngw > ŋʷ
+ngm > ŋ͡m
+v > β
+vy > βʲ
+l > l
+ly > lʲ
+lv > l͡β
+lvy > l͡βʲ
+w > w
+y > j
+gh > ɣ
+y > i̯ / {V}_#
+y > i̯ / {V}_{C}
+gh > 0 / î_{V}
+ː > 0
+j > d͡ʒ
+h > h
+g > ɡ
+- > 0
+// letters that occur only in names and loanwords
+b > b
+c > k
+f > f
+q > k
+r > ɾ
+s > s
+x > ks
+z > z
+
+[post]
+{F} > {G} / (#|{A}){M}_#
+{F} > {G} / (#|{A}){M}_{M}
+u > ʉ / {Y}_
+uː > ʉː / {Y}_
+p > b / {S}_{A}
+p > b / {A}_{S}
+k > ɡ / {S}_{A}
+k > ɡ / {A}_{S}
+ʈ > ɽ / {S}_{A}
+ʈ > ɽ / {A}_{S}
+
+[stress]
+mono = no
+2 / #{A}{K}+_{K}*{A}{K}*#
+2 {W} / #{K}*{Q}{K}*_{K}*{A}{K}*#
+2 {X} / #{K}*{R}{K}*_{K}*{A}{K}*#
+2 {Z} / #{K}*{T}{K}*_{K}*{A}{K}*#
+2 {O} / #{K}*{U}{K}*_{K}*{A}{K}*#
+1
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

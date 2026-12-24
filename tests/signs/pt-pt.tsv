@@ -1,0 +1,31 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/pt-pt.tsv)
+1	A medida é de 5 ± 2 metros.	A medida é de cinco mais ou menos dois metros.	rows pm
+1	Idade ≥ 18 anos	Idade maior ou igual a dezoito anos	rows ge
+1	Hoje faz −12 °C na serra.	Hoje faz menos doze graus Celsius na serra.	rows minus degc
+1	48 ÷ 6 = 8	quarenta e oito dividido por seis igual a oito	rows div eq
+1	A sala #7 está livre.	A sala número sete está livre.	rows hash
+2	Entrega dia 23/09.	Entrega dia vinte e três de setembro.	rows date_form months
+2	Até ao dia 31/12 em Braga.	Até ao dia trinta e um de dezembro em Braga.	rows date_form months
+2	Assinado em 2026-12-05.	Assinado em cinco de dezembro de dois mil e vinte e seis.	rows date_form months
+3	Começa às 19:30.	Começa às dezanove e trinta.	rows time_form
+3	O comboio sai às 14h05.	O comboio sai às catorze e cinco.	rows time_form hour_word
+3	Aberto das 14:00 às 16:00.	Aberto das catorze às dezasseis horas.	rows time_full
+4	Saiu a versão 3.10.	Saiu a versão três ponto dez.	rows dot
+4	Instale v2.4.1 agora.	Instale v dois ponto quatro ponto um agora.	rows dot
+4	Vieram 25 000 pessoas.	Vieram vinte e cinco mil pessoas.	rows thousands
+5	Leia as páginas 12-18.	Leia as páginas doze a dezoito.	rows range
+5	Um mapa na escala 1:25.000	Um mapa na escala um para vinte e cinco mil	rows colon_scale
+5	A placa mede 2 m × 3 m.	A placa mede dois metros por três metros.	rows times_dim
+6	Processo AB-4471-Z	Processo á bê quatro quatro sete um zê	digits one by one
+6	Vitamina B12	Vitamina bê doze	rows dash
+7	Ligue para 020 7946 0018.	Ligue para zero dois zero sete nove quatro seis zero zero um oito.	digits one by one, as in src/codes.rs
+7	Tel. 21 123 45 67	Telefone dois um um dois três quatro cinco seis sete	rows abbr; digits one by one
+8	Abra notas.txt de novo.	Abra notas ponto tê xis tê de novo.	rows dot
+8	Escreva para ana@exemplo.com.	Escreva para ana arroba exemplo ponto com.	rows at dot
+8	O caminho é /casa/log.	O caminho é barra casa barra log.	rows slash
+9	Fatura de 3,5 mil M€ por ano.	Fatura de três vírgula cinco mil milhões de euros por ano.	rows million_abbr decimal
+9	Custou 2 M€ no total.	Custou dois milhões de euros no total.	rows million_abbr
+10	Rua Verde, nº 5	Rua Verde, número cinco	rows number_abbr
+10	Aberto seg.-sex.	Aberto segunda-feira a sexta-feira	rows weekdays range
+11	Só resta 1 m².	Só resta um metro quadrado.	rows sq2
+11	Faltam 22 horas.	Faltam vinte e duas horas.	rows time_full

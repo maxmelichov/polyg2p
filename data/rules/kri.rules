@@ -1,7 +1,8 @@
 // Krio (Sierra Leone), standard orthography of 1984.
 // The letter values were written first and then checked against Wikipedia "Krio language" (alphabet); no grammar was opened.
-// Numbers: omniglot.com.
-// Not in the spelling: tone.
+// Numbers: Wikivoyage, Krio phrasebook (1 to 11); Krio Language Manual (Peace Corps, 1985), dictionary part (13, 30, 50);
+// the Krio test Wikipedia (incubator.wikimedia.org, Wp/kri): 0, 12, 14 to 20, 40, 60, 70, ɔndrɛd, tawzin, milyɔn. 80 and 90 follow 60 and 70.
+// Not in the normal spelling: tone (acute, grave and circumflex, where someone writes them, after the same page).
 name = Krio
 alias = kri-sl
 script = Latn
@@ -16,7 +17,31 @@ range = to
 V = a e ɛ i o ɔ u
 C = b c d f g h j k l m n p r s t v w y z
 
+[pre]
+// tones are left out in normal use; marked they are ˥ (acute), ˩ (grave), ˥˩ (circumflex)
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+â > a5
+ê > e5
+î > i5
+ô > o5
+û > u5
+́ > 1
+̀ > 3
+̂ > 5
+
 [map]
+1 > ˥
+3 > ˩
+5 > ˥˩
 a > a
 e > e
 ɛ > ɛ
@@ -25,7 +50,13 @@ o > o
 ɔ > ɔ
 u > u
 ay > aj / _{C} | _#
+a1y > aj˥ / _{C} | _#
+a3y > aj˩ / _{C} | _#
+a5y > aj˥˩ / _{C} | _#
 aw > aw / _{C} | _#
+a1w > aw˥ / _{C} | _#
+a3w > aw˩ / _{C} | _#
+a5w > aw˥˩ / _{C} | _#
 ɔy > ɔj / _{C} | _#
 ai > aj / _#
 b > b
@@ -77,11 +108,11 @@ none
 11: ilɛvin
 12: twɛlv
 13: tɛtin
-14: fotin
-15: fiftin
+14: fɔtin
+15: fayvtin
 16: sikstin
-17: sɛvɛntin
-18: etin
+17: sɛvintin
+18: ettin
 19: nayntin
 20: twɛnti[ >>]
 30: tati[ >>]

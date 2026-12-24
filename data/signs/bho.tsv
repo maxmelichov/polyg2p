@@ -1,0 +1,11 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+minus	ऋण		data/rules/bho.rules
+percent	प्रतिशत		data/rules/bho.rules
+deg	डिग्री		data/rules/bho.rules
+amp	आ	और is Hindi	bh.wikipedia.org, running text
+decimal	दशमलव		data/rules/bho.rules
+date_form	{d} {month}[ {year}]		data/dates.txt
+months	जनवरी;फरवरी;मार्च;अप्रैल;मई;जून;जुलाई;अगस्त;सितम्बर;अक्टूबर;नवंबर;दिसंबर		CLDR 50 common/main/bho.xml
+usd	डॉलर		data/rules/bho.rules
+eur	यूरो		data/rules/bho.rules
+gbp	पाउंड		data/rules/bho.rules

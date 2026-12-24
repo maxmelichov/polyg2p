@@ -1,0 +1,132 @@
+// Iatmul (Sepik River, East Sepik Province, Papua New Guinea), the spelling of the New Testament.
+// Sources: Wikipedia "Iatmul language" (sounds with their letters, stress, after G. Jendraschek 2012); P. Staalsen, "The phonemes of Iatmul" (1966, Rosetta Project: allophones);
+// E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Iatmul" (G. Jendraschek: number words in IPA, written here in the spelling).
+// The New Testament writes ɨ where Jendraschek writes i'. b d g j always begin with a nasal: mb and b, nd and d, ng and g, nj and j are the same sounds. v is β, aa a long a. l may also be a flap.
+// Stress, first rule that fits: a long vowel; a closed syllable; the first syllable.
+// Numbers by fives and twenties up to 200 (people use Tok Pisin and English above five); the word for 0 is the Tok Pisin one.
+name = Iatmul
+alias = iatmul
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u ɨ
+C = b c d f g h j k l m n p q r s t v w x y z
+L = aː eː uː
+W = a e i o u ɨ
+K = p t k m n ŋ ɲ s β l ɾ f h t͡ʃ
+
+[map]
+a > a
+aa > aː
+e > e
+ee > eː
+i > i
+ɨ > ɨ
+o > o
+u > u
+uu > uː
+ai > ai̯
+aai > aːi̯
+au > au̯
+aau > aːu̯
+ei > ɛi̯
+ou > ou̯
+b > mb
+mb > mb
+d > nd
+nd > nd
+g > ŋɡ
+ng > ŋɡ
+j > nd͡ʒ
+nj > nd͡ʒ
+ch > t͡ʃ
+k > k
+kk > k
+l > l
+m > m
+n > n
+n > ŋ / _k
+ny > ɲ
+p > p
+pp > p
+s > s
+t > t
+tt > t
+v > β
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+h > h
+q > k
+r > ɾ
+x > ks
+z > z
+
+[stress]
+mono = no
+first {L}
+first {W} / _{K}({K}|#)
+initial
+
+[num]
+%card
+0: siro
+1: kɨta
+2: vɨlɨlɨk
+3: kuvul
+4: ainak
+5: tambanak
+6: silakɨta
+7: silavli
+8: silakuvul
+9: silaainak
+10: tambavli
+11: tambavli kyeli >%add>
+20/20: dumi<%mul<[ kyeli >%add>]
+200: dumitambavli
+201: =%none=
+%add
+1: kɨta
+2: vli
+3: =%card=
+11: tambavli kyeli >>
+%mul
+1: kɨta
+2: vli
+3: =%card=
+11: tambavli kyeli >%add>
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

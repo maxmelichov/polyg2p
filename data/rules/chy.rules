@@ -1,0 +1,104 @@
+// Cheyenne (Tsėhésenėstsestotse) in the modern alphabet, after Petter's. Tone: á é ó high, unmarked low, ā mid, â raised high (written as
+// high). A dot marks a voiceless vowel; it takes the h before the next consonant with it. The last vowel of a word is voiceless
+// even without the dot. e is mostly [ɪ].
+// Sources: Wikipedia "Cheyenne language" (after Leman 1979, 1981); cheyennelanguage.org, "History of the Cheyenne Alphabet";
+// native-languages.org, Cheyenne pronunciation guide (last vowel, voiceless vowel before h).
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Cheyenne" (W. and E. Leman, 1990), the forms used in
+// counting; above 100 speakers mostly use English, and the source is not sure of the words. Hundreds with tens and units are
+// put side by side here, and thousands above two follow its pattern. No word for zero is given.
+// 0 is read in English; this is our choice, no source for the language says so.
+name = Cheyenne
+alias = tsehesenestsestotse
+script = Latn
+thousands = ,
+numbers = en
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+V = ɪ o a
+C = p t k ʔ m n v s ʃ x h t͡s
+T = ˥ ˧ ˩
+L = a e o á é ó ā ē ō â ê ô
+M = ȧ ė ȯ
+
+[pre]
+[åä] > ȧ
+[ëẹ] > ė
+[öọ] > ȯ
+ạ > ȧ
+ꞌ > ʼ
+// the last vowel, when it is not the only one
+[aáāâ] > ȧ / ({L}|{M}){*}*~{L}_#
+[eéēê] > ė / ({L}|{M}){*}*~{L}_#
+[oóōô] > ȯ / ({L}|{M}){*}*~{L}_#
+h > 0 / {M}_[hkmnpstvšx]
+
+[map]
+a > a˩
+á > a˥
+ā > a˧
+â > a˥
+e > ɪ˩
+é > ɪ˥
+ē > ɪ˧
+ê > ɪ˥
+o > o˩
+ó > o˥
+ō > o˧
+ô > o˥
+ȧ > ḁ
+ė > ɪ̥
+ȯ > o̥
+h > h
+k > k
+m > m
+n > n
+p > p
+s > s
+š > ʃ
+t > t
+ts > t͡s
+v > v
+w > v
+x > x
+z > t͡s
+ʼ > ʔ
+- > 0
+
+[stress]
+none
+
+[num]
+%card
+1: nōʼka
+2: nexa
+3: naʼha
+4: neva
+5: nóhona
+6: naesóhtoha
+7: nésȯhtoha
+8: naʼnóhtoha
+9: sóohtoha
+10: mȧhtóhtoha
+11: mȧhtóhto hóhtȧh>%teen>
+20: nésóʼe[ hóhtȧh>%teen>]
+30: naʼnóʼe[ hóhtȧh>%teen>]
+40: névóʼe[ hóhtȧh>%teen>]
+50: nóhónóʼe[ hóhtȧh>%teen>]
+60: naesóhtȯhnóʼe[ hóhtȧh>%teen>]
+70: nésȯhtȯhnóʼe[ hóhtȧh>%teen>]
+80: naʼnóhtȯhnóʼe[ hóhtȧh>%teen>]
+90: sóohtȯhnóʼe[ hóhtȧh>%teen>]
+100: << mȧhtóhtȯhnóʼe[ >>]
+1000: << mȧhtóhtoha mȧhtóhtȯhnóʼe[ >>]
+%teen
+1: nóʼka
+2: nexa
+3: naʼha
+4: neva
+5: nóhona
+6: naesóhtoha
+7: nésȯhtoha
+8: naʼnóhtoha
+9: sóohtoha

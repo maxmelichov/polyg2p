@@ -1,0 +1,89 @@
+// Bagirmi Fulfulde (Chad, Central African Republic), the Latin alphabet of Chad (2009).
+// Source, read 2026-12-23: https://en.wikipedia.org/wiki/ISO_639:fui, a table of letters and sounds: c t͡ʃ (or ʃ), j d͡ʒ (or z), kh k (or x), n̰ ɲ, ŋ, ɓ ɗ, ƴ jˤ (read ʔʲ here as in the other Fula files: our choice), ’ ʔ; mb nd ng nj have a nasal before them; doubled vowels are long. ny and ñ are read as n̰.
+// The Arabic alphabet of Chad is not read. Doubled consonants are long, as in the other Fula files.
+// No list of number words was found; digits are read in French (our choice, no source for the language says so).
+name = Bagirmi Fulfulde
+alias = fulfulde-tchad baghirmi-fulfulde
+script = Latn
+numbers = fr
+status = unmeasured
+thousands = .
+apostrophe = ʼ
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[pre]
+[áàâǎāă] > a
+[éèêěē] > e
+[íìîǐī] > i
+[óòôǒō] > o
+[úùûǔū] > u
+[́̀̄̂̌] > 0
+[’ʻ‘ꞌ`´'] > ʼ
+
+[map]
+a > a
+aa > aː
+e > e
+ee > eː
+i > i
+ii > iː
+o > o
+oo > oː
+u > u
+uu > uː
+b > b
+bb > bː
+ɓ > ɓ
+ɓɓ > ɓː
+c > t͡ʃ
+cc > t͡ʃː
+d > d
+dd > dː
+ɗ > ɗ
+ɗɗ > ɗː
+f > f
+ff > fː
+g > ɡ
+gg > ɡː
+h > h
+j > d͡ʒ
+jj > d͡ʒː
+k > k
+kk > kː
+kh > k
+l > l
+ll > lː
+m > m
+mm > mː
+n > n
+nn > nː
+ng > ŋɡ
+nj > ɲd͡ʒ
+n̰ > ɲ
+ñ > ɲ
+ny > ɲ
+ŋ > ŋ
+p > p
+pp > pː
+r > r
+rr > rː
+s > s
+ss > sː
+sh > ʃ
+t > t
+tt > tː
+w > w
+ww > wː
+y > j
+yy > jː
+ƴ > ʔʲ
+v > v
+z > z
+ʼ > ʔ
+
+[stress]
+none

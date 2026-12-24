@@ -1,0 +1,123 @@
+// Wuvulu-Aua (Wuvulu and Aua Islands, Manus Province, Papua New Guinea), the spelling of the Gospel of Matthew.
+// Sources: Wikipedia "Wuvulu-Aua language" (after Hafford 2012 and 2015: ten consonants, long vowels, allophones); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Wuvulu" (J. Hafford: number words in IPA, which are spelled in the Gospel
+// with the same letters: hepalo, hefua, obao).
+// The apostrophe is the glottal stop. d (the form of l beside i and u) and g (a form of r) have letters of their own. s is the form of t before i. A doubled vowel is long. r is written r; many speakers say x.
+// Stress (Wikipedia, after Hafford 2015): the last syllable when it has a long vowel or a diphthong (marked on the first vowel of the pair), else the one before it.
+// The letters were matched with the sounds by us: no page with an alphabet was opened.
+name = Wuvulu-Aua
+alias = wuvulu-aua wuvulu
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+apostrophe = ʼ
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n ŋ p q r s t v w x y z
+LV = aː eː iː oː uː
+
+[map]
+a > a
+aa > aː
+e > e
+ee > eː
+i > i
+ii > iː
+o > o
+oo > oː
+u > u
+uu > uː
+b > b
+d > d
+f > f
+g > ɡ
+h > h
+l > l
+m > m
+n > n
+p > p
+r > r
+s > s
+t > t
+w > w
+ʼ > ʔ
+- > 0
+// letters that occur only in names and loanwords
+c > k
+j > d͡ʒ
+k > k
+q > k
+v > v
+x > ks
+y > j
+z > z
+
+[stress]
+mono = no
+final {LV}
+penult
+
+[num]
+%card
+0: siro
+1: hepalo
+2: guapalo
+3: odumanu
+4: obao
+5: aipani
+6: oloroa
+7: olorompalo
+8: fainaroa
+9: faimpalo
+10: hefua[ ma >>]
+20: enu paʼaniana[ ma >>]
+30: odufua paʼaniana[ ma >>]
+40: gunaroa paʼaniana[ ma >>]
+50: aipan paʼaniana[ ma >>]
+60: oloroa paʼaniana[ ma >>]
+70: oloroamfua paʼaniana[ ma >>]
+80: fainaroa paʼaniana[ ma >>]
+90: faimfua paʼaniana[ ma >>]
+100: hefa puʼu[ ma >>]
+200: enu puʼu[ ma >>]
+300: odufua puʼu[ ma >>]
+400: obao puʼu[ ma >>]
+500: aipani puʼu[ ma >>]
+600: oloroa puʼu[ ma >>]
+700: olorompalo puʼu[ ma >>]
+800: fainaroa puʼu[ ma >>]
+900: faimpalo puʼu[ ma >>]
+1000: hefa pufabaʼa
+1001: =%none=
+2000: enu pufabaʼa
+2001: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

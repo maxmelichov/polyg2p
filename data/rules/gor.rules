@@ -1,0 +1,118 @@
+// Gorontalo (bahasa Hulontalo; Sulawesi), Latin letters of the Gorontalo Wikipedia: ' for the glottal stop, w and y written between vowels.
+// Sources: Wikipedia "Gorontalo language" (sounds, stress, numerals 1 to 10); J. Noorduyn, "Sound changes in the Gorontalo language" (Pacific
+// Linguistics C-75, 1982: phonemes, long vowels, the two spellings, nt written for a voiced nd, no final consonants); Chan's "Numeral Systems of
+// the World's Languages" (Numeralbank copy), "Gorontalo" (H. Macoed), and ABVD (CC BY), "Gorontalo": numerals above ten
+// (20 to 40 without lo, 50 to 90 with it, as in Chan; ngolihu 1000 is the form of ABVD, Chan has nga-lihu). A million is read as a thousand thousands.
+// Double vowels are long. c and j (loans) are the palatal stops c and ɟ. Stress on the penult.
+// 0 is read in Indonesian; this is our choice, no source for the language says so.
+name = Gorontalo
+alias = hulontalo gorontalo-id
+script = Latn
+numbers = id
+status = unmeasured
+apostrophe = ʼ
+
+[pre]
+[áàâ] > a
+[éèê] > e
+[íìî] > i
+[óòô] > o
+[úùû] > u
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+b > b
+c > c
+d > d
+ḓ > d
+f > f
+g > ɡ
+h > h
+j > ɟ
+k > k
+l > l
+m > m
+n > n
+n > ŋ / _k
+n > ɲ / _[cj]
+ng > ŋ
+ngg > ŋ ɡ
+ny > ɲ
+nt > n d / _[aeiou]
+p > p
+q > ʔ
+r > r
+s > s
+sy > s
+t > t
+v > f
+w > w
+x > k s
+y > j
+z > z
+ʼ > ʔ
+- > 0
+
+[stress]
+penult
+
+[clitics]
+to lo ti te
+
+[num]
+1: tuwawu
+2: duluwo
+3: totolu
+4: wopato
+5: limo
+6: wolomo
+7: pitu
+8: walu
+9: tiyo
+10: mopulu[ wawu >>]
+20: << pulu[ wawu >>]
+50: << lo pulu[ wawu >>]
+100: mohetuto[ wawu >>]
+200: << hetuto[ wawu >>]
+1000: ngolihu[ wawu >>]
+2000: << lihu[ wawu >>]
+
+[symbols]
+& = wawu
+
+[letters]
+a = a
+b = be
+c = t͡ʃe
+d = de
+e = e
+f = ef
+g = ɡe
+h = ha
+i = i
+j = d͡ʒe
+k = ka
+l = el
+m = em
+n = en
+o = o
+p = pe
+q = ki
+r = er
+s = es
+t = te
+u = u
+v = fe
+w = we
+x = eks
+y = je
+z = zet

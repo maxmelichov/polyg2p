@@ -1,0 +1,94 @@
+// Me'phaa (Tlapanec) of Malinaltepec (Guerrero, Mexico), the practical spelling.
+// Source, read 2026-12-23: https://en.wikipedia.org/wiki/Tlapanec_language, "Consonants": the letters beside the sounds: ch t͡ʃ, dx d͡ʒ, x ʃ, j x, f ɸ, ñ ɲ, ŋ ŋ, ꞌ ʔ, ph th kh aspirated. x is more or less retroflex except before i.
+// The vowels are a e i o u; two like letters are a long vowel (the table has long vowels, the page does not show their spelling). A line under a vowel is the low tone (the name is written me̱ꞌpha̱a̱ and mè'phàà); a hook under it is read nasal.
+// Nasal vowels seem to be written with n; read as vowel and n. v c z qu h ts stand in Spanish words.
+// Numbers: https://es.wikipedia.org/wiki/Idioma_tlapaneco has 1 to 20, with a warning that the words are not spelled right; they are not used: digits are read in Spanish (our choice, no source for the language says so).
+name = Me'phaa of Malinaltepec
+alias = tlapaneco mephaa malinaltepec tlapanec
+script = Latn
+numbers = es-419
+status = unmeasured
+thousands = ,
+apostrophe = ʼ always
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[pre]
+['’‘`ʼꞌ] > ʼ
+
+[map]
+a > a
+b > b
+ch > t͡ʃ
+d > d
+dx > d͡ʒ
+e > e
+f > ɸ
+g > ɡ
+i > i
+j > x
+k > k
+kh > kʰ
+l > l
+m > m
+n > n
+ñ > ɲ
+ŋ > ŋ
+o > o
+p > p
+ph > pʰ
+r > r
+s > s
+t > t
+th > tʰ
+u > u
+w > w
+x > ʃ
+y > j
+ʼ > ʔ
+v > b
+c > k
+ts > t͡s
+z > s
+h > h
+qu > k
+aa > aː
+a̱ > a˩
+a̱a̱ > aː˩
+ee > eː
+e̱ > e˩
+e̱e̱ > eː˩
+ii > iː
+i̱ > i˩
+i̱i̱ > iː˩
+oo > oː
+o̱ > o˩
+o̱o̱ > oː˩
+uu > uː
+u̱ > u˩
+u̱u̱ > uː˩
+ą > ã
+ę > ẽ
+į > ĩ
+ǫ > õ
+ų > ũ
+á > a˥
+à > a˩
+é > e˥
+è > e˩
+í > i˥
+ì > i˩
+ó > o˥
+ò > o˩
+ú > u˥
+ù > u˩
+
+[stress]
+none
+[words]
+// Spanish "and"
+y i
+

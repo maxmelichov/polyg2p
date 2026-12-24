@@ -18,7 +18,10 @@ LV = a ä ə e i ı o ö u ü é
 BC = a ı o u
 
 [pre]
+// the alphabet of 1999 (ru.wikipedia.org "Татарская письменность")
 ə > ä
+ɵ > ö
+ꞑ > ñ
 
 [pre]
 nçe > 0 / #_#

@@ -1,0 +1,8 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+date_order	dmy		CLDR 50 common/main/agq.xml
+date_form	{d} {month}[ {year}]		CLDR 50 common/main/agq.xml
+months	ndzɔ̀ŋɔ̀nùm;ndzɔ̀ŋɔ̀kƗ̀zùʼ;ndzɔ̀ŋɔ̀tƗ̀dʉ̀ghà;ndzɔ̀ŋɔ̀tǎafʉ̄ghā;ndzɔ̀ŋèsèe;ndzɔ̀ŋɔ̀nzùghò;ndzɔ̀ŋɔ̀dùmlo;ndzɔ̀ŋɔ̀kwîfɔ̀e;ndzɔ̀ŋɔ̀tƗ̀fʉ̀ghàdzughù;ndzɔ̀ŋɔ̀ghǔuwelɔ̀m;ndzɔ̀ŋɔ̀chwaʼàkaa wo;ndzɔ̀ŋèfwòo		CLDR 50 common/main/agq.xml
+weekdays	kpa=tsuʼukpà;ghɔ=tsuʼughɔe;tɔm=tsuʼutɔ̀mlò;ume=tsuʼumè;ghɨ=tsuʼughɨ̂m;dzk=tsuʼndzɨkɔʼɔ;nts=tsuʼntsɨ		CLDR 50 common/main/agq.xml
+usd	unknown	an abbreviation in it: Dɔlà è US	CLDR 50 common/main/agq.xml
+eur	Yulù		CLDR 50 common/main/agq.xml
+gbp	Bɔ̀ŋ è Bèletì		CLDR 50 common/main/agq.xml

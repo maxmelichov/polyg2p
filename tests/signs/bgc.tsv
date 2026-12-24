@@ -1,0 +1,7 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/bgc.tsv; number words: data/rules/bgc.rules)
+1	25%	पच्चीस प्रतिशत	rows percent
+1	8%	आठ प्रतिशत	rows percent
+4	3.5	तीन दशमलव पाँच	rows decimal
+4	12.7	बारा दशमलव सात	rows decimal
+9	5 €	पाँच यूरो	rows eur
+9	20 €	बीस यूरो	rows eur

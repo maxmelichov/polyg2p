@@ -1,12 +1,12 @@
 # Isthmus Nahuatl (Mecayapan) (`nhx`)
 
-SIL spelling: an underlined vowel is long, ꞌ the glottal stop, j [h], old tl = t. Penultimate stress unless an accent is written; i before another vowel is a glide.
+SIL spelling: an underlined vowel is long, ꞌ the glottal stop, j [h], old tl = t. Stress on the last syllable but one, on the last in words that end in l or r, or on a written accent; i before another vowel is a glide.
 
 Notation: the gold leaves the place of n before k out (`tools/collapse_nhx.py`).
 
-No numbers: above the first few the variety uses Spanish ones.
+Numbers: 1 to 5 are native, from 6 on speakers use Spanish words (C. Hurst in Chan's list).
 
-Letter values written from general knowledge, no source opened; checked against the dev part of nhx_latn_broad.
+Sources: Wikipedia "Isthmus Nahuatl" (letters with sounds, stress); Spanish Wikipedia "Náhuatl del Istmo"; checked against the dev part of nhx_latn_broad.
 
 ## Scores
 

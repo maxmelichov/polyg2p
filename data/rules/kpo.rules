@@ -1,0 +1,165 @@
+// Ikposso (Akposso; Plateaux, Togo; Ghana).
+// Sources, read 2026-12-24: https://fsi-languages.yojik.eu/languages/PeaceCorps/Ikposso-Kposo/ikposso2010.pdf (Peace Corps Togo, 2010): the letters with their sounds and key words, dz the j of English, ts "ts or ch" by region, ´ and ` on vowels, numbers.
+// https://fr.wikipedia.org/wiki/Ikposso: the official alphabet, with ɩ ɪ, ʋ ʊ and ǝ, and d where the first source has ɖ; it writes no tone. ɖ is read d, the only sound of the kind in Wikipedia and in the number list (the course has "th in leather"). https://en.wikipedia.org/wiki/Kposo_language: t͡ʃ and d͡ʒ are the only affricates: ts is t͡ʃ here.
+// The first source writes i u for ɪ ʊ too: not shown. x is in its alphabet without a word on its sound: x is read.
+// Numbers: the first source, 1 to 102 and 122; 3000 is akpe ɛla there. 60 to 80, 1000, 2000 and 0 (àkpa): https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Ikposo.htm. What follows a hundred or a thousand goes with nu from ten on, as in 122: our guess. From 10,001 on only round thousands have words here.
+name = Ikposso
+alias = kposso akposso ikposo kposo akposo
+script = Latn
+numbers = fr
+status = unmeasured
+thousands = .
+
+[map]
+a > a
+e > e
+ɛ > ɛ
+i > i
+o > o
+ɔ > ɔ
+u > u
+ɩ > ɪ
+ɪ > ɪ
+ʋ > ʊ
+ʊ > ʊ
+ǝ > ə
+ə > ə
+aa > aː
+ee > eː
+ɛɛ > ɛː
+ii > iː
+oo > oː
+ɔɔ > ɔː
+uu > uː
+ɩɩ > ɪː
+ɪɪ > ɪː
+ʋʋ > ʊː
+ʊʊ > ʊː
+ǝǝ > əː
+əə > əː
+á > a˥
+à > a˩
+áa > aː˥
+àa > aː˩
+é > e˥
+è > e˩
+ée > eː˥
+èe > eː˩
+ɛ́ > ɛ˥
+ɛ̀ > ɛ˩
+ɛ́ɛ > ɛː˥
+ɛ̀ɛ > ɛː˩
+í > i˥
+ì > i˩
+íi > iː˥
+ìi > iː˩
+ó > o˥
+ò > o˩
+óo > oː˥
+òo > oː˩
+ɔ́ > ɔ˥
+ɔ̀ > ɔ˩
+ɔ́ɔ > ɔː˥
+ɔ̀ɔ > ɔː˩
+ú > u˥
+ù > u˩
+úu > uː˥
+ùu > uː˩
+ɩ́ > ɪ˥
+ɩ̀ > ɪ˩
+ɩ́ɩ > ɪː˥
+ɩ̀ɩ > ɪː˩
+ɪ́ > ɪ˥
+ɪ̀ > ɪ˩
+ɪ́ɪ > ɪː˥
+ɪ̀ɪ > ɪː˩
+ʋ́ > ʊ˥
+ʋ̀ > ʊ˩
+ʋ́ʋ > ʊː˥
+ʋ̀ʋ > ʊː˩
+ʊ́ > ʊ˥
+ʊ̀ > ʊ˩
+ʊ́ʊ > ʊː˥
+ʊ̀ʊ > ʊː˩
+ǝ́ > ə˥
+ǝ̀ > ə˩
+ǝ́ǝ > əː˥
+ǝ̀ǝ > əː˩
+ə́ > ə˥
+ə̀ > ə˩
+ə́ə > əː˥
+ə̀ə > əː˩
+b > b
+d > d
+ɖ > d
+đ > d
+dz > d͡ʒ
+f > f
+g > ɡ
+gb > ɡ͡b
+ɣ > ɣ
+h > h
+k > k
+kp > k͡p
+l > l
+m > m
+n > n
+ny > ɲ
+ŋ > ŋ
+p > p
+r > r
+s > s
+t > t
+ts > t͡ʃ
+v > v
+w > w
+x > x
+y > j
+z > z
+
+[stress]
+none
+
+[num]
+%spellout
+0: àkpa
+1: ɛɖi
+2: ɛfua
+3: ɛlá
+4: ɛná
+5: ɛtú
+6: ɛɣlú
+7: ɛɣluɖí
+8: ɛlɛ
+9: ɛlɛɖí
+10: ídzo[ >%n>]
+20/10: ílié <%t<[ >%n>]
+100: gbɔwà[ >%h>]
+200/100: gbɔwà <<[ >%h>]
+1000: akpé ɖigbó[ >%h>]
+2000/1000: akpé <<[ >%h>]
+10001: =%none=
+11000/1000: akpé <<
+1000000: =%none=
+%n
+1: nɛɖí
+2: nɛfua
+3: nɛlá
+4: nɛná
+5: nɛtú
+6: nɛɣlú
+7: nɛɣluɖí
+8: nɛlɛ
+9: nɛlɛɖí
+%h
+1: =%n=
+10: nu =%spellout=
+%t
+2: fua
+3: lá
+4: ná
+5: tú
+6: ɣlú
+7: ɣluɖí
+8: lɛ
+9: ɛlɛɖí

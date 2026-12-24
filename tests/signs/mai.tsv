@@ -1,0 +1,12 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/mai.tsv; number words: data/rules/mai.rules)
+1	25%	पच्चीस प्रतिशत	rows percent
+1	8%	आठ प्रतिशत	rows percent
+1	3 & 5	तीन आ पाँच	rows amp
+2	15/03/2026	पन्द्रह मार्च दू हजार छब्बीस	rows date_order date_form months
+2	Date: 25/12	Date: पच्चीस दिसंबर	rows date_order date_form months
+2	18/01	अठारह जनवरी	rows date_order date_form months
+2	20/07/1998	बीस जुलाई एक हजार नओ सए अण्ठानबे	rows date_order date_form months
+4	3.5	तीन दशमलव पाँच	rows decimal
+4	12.7	बारह दशमलव सात	rows decimal
+9	5 €	पाँच यूरो	rows eur
+9	20 €	बीस यूरो	rows eur

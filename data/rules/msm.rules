@@ -1,0 +1,148 @@
+// Agusan Manobo (Agusan, Mindanao, Philippines), Latin spelling.
+// Sources: Gelacio, Lee and Schumacher, Manobo Dictionary of Manobo as Spoken in the Agusan River Valley (2000), pronunciation and spelling (archive.org, Rosetta Project, https://archive.org/details/rosettaproject_msm_phon-1); Wikipedia "Agusan language"; E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Agusan Manobo" (transcribed).
+// o is ə, ae æ, ue y (a rounded front vowel), ey and iy long e and i, iy before a vowel i j. The glottal stop is a hyphen after a consonant and beside ae and ue, a grave accent at the end of a word;
+// before a first vowel and between two vowels it is not written and is added. Stress distinguishes words and is marked only in the dictionary: none is written.
+// 0 is read in Tagalog; this is our choice, no source for the language says so.
+name = Agusan Manobo
+alias = manobo-agusan msm-ph
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+thousands = ,
+numbers = tl
+
+[classes]
+V = a e i o u á é í ó ú à è ì ò ù â ê î ô û ā ē ī ō ū ë
+C = b c d f g h j k l m n ñ p q r s t v w x y z
+VP = a ɛ i ə u æ y eː iː
+
+[pre]
+ꞌ > ʼ
+
+[map]
+a > a
+e > ɛ
+i > i
+o > ə
+u > u
+ae > æ
+ue > y
+ey > eː
+iy > iː
+á > ˈa
+à > a ʔ
+â > ˈa ʔ
+é > ˈɛ
+è > ɛ ʔ
+ê > ˈɛ ʔ
+í > ˈi
+ì > i ʔ
+î > ˈi ʔ
+ó > ˈə
+ò > ə ʔ
+ô > ˈə ʔ
+ú > ˈu
+ù > u ʔ
+û > ˈu ʔ
+b > b
+d > d
+g > ɡ
+h > h
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+ngg > ŋ ɡ
+p > p
+r > ɾ
+s > s
+t > t
+w > w
+y > j
+// letters of loans and names, as in Filipino
+c > k
+ch > t͡ʃ
+f > p
+j > d͡ʒ
+ñ > ɲ
+q > k
+v > b
+x > k s
+z > s
+ts > t͡ʃ
+c > s / _[eiéí]
+qu > k / _[eiéí]
+ey > e j / _{V}
+iy > i j / _{V}
+- > 0
+- > ʔ / {C}_{V}
+- > ʔ / {V}_{V}
+ʼ > 0
+
+[post]
+0 > ʔ / #_{VP}
+0 > ʔ / {VP}_{VP}
+
+[stress]
+none
+
+[words]
+// the plural word: the short spelling of the menge (məŋə) of the sister languages
+mgo məŋə
+
+[num]
+1: isa
+2: duwa
+3: toyu
+4: upat
+5: lima
+6: onom
+7: pitu
+8: wayu
+9: siam
+10: sampuyu[ tag >>]
+20: kaewaan[ mey >>]
+30: katluan[ mey >>]
+40: kap-atan[ mey >>]
+50: kalim-an[ mey >>]
+60: kan-oman[ mey >>]
+70: kapituan[ mey >>]
+80: kawayuan[ mey >>]
+90: kasiaman[ mey >>]
+100: songo gatus[ mey >>]
+200: <%l< no gatus[ mey >>]
+1000: songo libu[ mey >>]
+2000: <%l< no libu[ mey >>]
+%l
+2: daduwa
+3: tatoyu
+4: =%main=
+
+[letters]
+a = ej
+b = bi
+c = si
+d = di
+e = i
+f = ef
+g = d͡ʒi
+h = ejt͡ʃ
+i = aj
+j = d͡ʒej
+k = kej
+l = el
+m = em
+n = en
+o = ow
+p = pi
+q = kju
+r = ar
+s = es
+t = ti
+u = ju
+v = vi
+w = dabolju
+x = eks
+y = waj
+z = zi

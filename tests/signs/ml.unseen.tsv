@@ -1,0 +1,12 @@
+# type	input	expected text	source
+1	5 ± 2	അഞ്ച് പ്ലസ് മൈനസ് രണ്ട്	CLDR annotation
+1	5 ‰	ആയിരം പ്രതി അഞ്ച്	CLDR annotation
+2	31/12	ഡിസംബർ മുപ്പത്തിയൊന്ന്	CLDR dates ml
+4	25,000	ഇരുപത്തിയഞ്ചായിരം	CLDR numbers ml; number words of the program
+5	3-2 ന് ജയിച്ചു	മൂന്ന് രണ്ടിന് ജയിച്ചു	no word: the two numbers
+6	E-30-B	E മുപ്പത് B	number words of the program; hyphen silent
+7	020 881 4406	പൂജ്യം രണ്ട് പൂജ്യം എട്ട് എട്ട് ഒന്ന് നാല് നാല് പൂജ്യം ആറ്	digit by digit; digit words of the program
+8	name@site.co.uk	name അറ്റ് site ഡോട്ട് co ഡോട്ട് uk	program
+9	1/4	കാൽ	program
+10	ബി.സി.	ബിസി	CLDR eras, units ml; ക്രി.മു.: mlwiki "3000 ക്രി.മു"
+11	1 മണിക്കൂർ	ഒരു മണിക്കൂർ	CLDR units (long); ഒരു before a noun

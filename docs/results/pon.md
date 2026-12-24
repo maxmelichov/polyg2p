@@ -3,7 +3,7 @@
 Rules in `data/rules/pon.rules`. `h` marks a long vowel, `oa` is ɔ, `d` t, `t` the laminal t̻, `s` sʲ, `pw` pʷ, `mw` mʷ. Glides that the spelling
 leaves out are added (`moul` mowul). Stress on a long or closed last syllable, else on the penult.
 
-Sources: Wikipedia "Pohnpeian language"; Omniglot, numbers in Pohnpeian.
+Sources: Wikipedia "Pohnpeian language"; Wiktionary, number list for Pohnpeian (to 999,999; from 1,000,000 on the digits are read).
 
 ## Scores
 
@@ -20,5 +20,5 @@ Gold: Wiktionary transcriptions.
 ## Known gaps
 
 * The spelling does not separate e and ɛ; the file writes ɛ.
-* Sandhi between words is not made. Hundreds are formed with the prefixes of the classifier table (`riepwiki`), thousands with a
-  separate numeral (`riau kid`); a native speaker should check numbers over 100.
+* Sandhi between words is not made. Hundreds are formed with the prefixes of the classifier table (`riepwiki`), thousands
+  likewise (`riekid`); a native speaker should check numbers over 100.

@@ -1,0 +1,134 @@
+// Subiya (Chikuhane, Ikuhane; Namibia, Botswana, Zambia), the spelling of the Bible texts and of Wikipedia's sample (vantu, chi-, ñ).
+// Sources: E. Jacottet, Études sur les langues du Haut-Zambèze I (1896), Grammaire soubiya, "Phonétique" (archive.org: every letter with its sound, stress on the
+// last vowel but one, stressed vowels long, words of one syllable without stress); Wikipedia "Kuhane language" (consonant and vowel charts, sample text);
+// Chan, "Numeral Systems of the World's Languages", "Subiya" (A. Chebanne, N. Ndana; R. Theil: numbers).
+// v is β: the spelling of today writes vovele, vantu where Jacottet has b and the numeral lists β (zòβérē); no page says so of the letter
+// itself, and the words with a true v (Jacottet's v) are not kept apart. dj of Jacottet is j today, his n with a sign ñ (ŋ); c is ch (cwale).
+// ch is t͡ʃ, sh ʃ, l between l and r (a flap in the chart; written l), e and o open, z after n close to dz (written z). A stressed vowel is long before one consonant
+// sound and a vowel. Not in the spelling: tone.
+// Numbers: Theil's and Chebanne's words up to 59; the sources have no 60 to 90, from 60 on they are read in English, the official language of Namibia (our choice).
+// Jacottet's older words for 6 to 9 ("broke one finger") are not used. 0 is the English word.
+name = Subiya
+alias = kuhane chikuhane subia ikuhane sbs-na
+script = Latn
+numbers = en-gb
+status = unmeasured
+thousands = ,
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n ñ p r s t v w x y z
+
+[pre]
+[áàâ] > a
+[éèê] > e
+[íìî] > i
+[óòô] > o
+[úùû] > u
+ŋ > ñ
+n̄ > ñ
+['’‘ʼ] > 0
+[̀́̂̄] > 0
+
+[map]
+a > a
+e > ɛ
+i > i
+o > ɔ
+u > u
+aa > aː
+ee > ɛː
+ii > iː
+oo > ɔː
+uu > uː
+b > b
+c > t͡ʃ
+ch > t͡ʃ
+d > d
+dj > d͡ʒ
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+l > l
+m > m
+m > ɱ / _[fv]
+n > n
+n > ŋ / _[kg]
+n > ɱ / _[fv]
+ny > ɲ
+ñ > ŋ
+p > p
+q > k
+r > ɾ
+s > s
+sh > ʃ
+t > t
+v > β
+w > w
+x > k s
+y > j
+z > z
+
+[stress]
+penult
+mono = no
+
+[final]
+ˈa > ˈaː / _~ː
+ˈɛ > ˈɛː / _~ː
+ˈi > ˈiː / _~ː
+ˈɔ > ˈɔː / _~ː
+ˈu > ˈuː / _~ː
+
+[num]
+%spellout
+0: ziro
+1: kamwina
+2: tovele
+3: totatwe
+4: tone
+5: keteeyanza
+6: keteeyanza ni kamwina
+7: keteeyanza ni tovele
+8: keteeyanza ni totatwe
+9: keteeyanza ni tone
+10: ikumi[ ni >>]
+20: makumi ovele[ ni >>]
+30: makumi otatwe[ ni >>]
+40: makumi one[ ni >>]
+50: makumi amaneyanza[ ni >>]
+60: =%none=
+
+[symbols]
+& = ni
++ = ni
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

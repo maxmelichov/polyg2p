@@ -1,0 +1,83 @@
+// Barwe (Cibalke; Manica and Tete, Mozambique), the harmonised spelling.
+// Source, read 2026-12-23: A. Ngunga, O. Faquir, Padronização da Ortografia de Línguas Moçambicanas (2012), https://www.letras.ufmg.br/laliafro/PDF/Ngunga,%20Armindo%20Padronizacao%20ortografica%20-%203nd%20correcao.pdf, chapter 2.9: a description of the sound of every letter. b d are the implosives, bh dh the plain stops; sv zv are "lip and alveolar" fricatives, written sɸ zβ as for Ndau, ps bz the affricates; h behind p t c k is breath; m' is a syllable of its own; stress on
+// the last syllable but one ("um acento que afecta regularmente a penúltima sílaba").
+// c and j are given as palatal stops and read t͡ʃ d͡ʒ as in Sena and Nyungwe. v and vh have the same description; both are v. nh is the "voiceless" nasal. b d after m n are plain, as in Ndau: our reading.
+// The source calls the language not tonal.
+// Numbers: no list was found; digits are read in Portuguese, the language of the schools of Mozambique (our choice, no source for the language says so).
+name = Barwe
+alias = cibalke balke barue chibarwe
+script = Latn
+numbers = pt-pt
+status = unmeasured
+thousands = .
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p r s t v w x y z
+
+[pre]
+[áà] > a
+[éè] > e
+[íì] > i
+[óò] > o
+[úù] > u
+[’ʼ‘ʻꞌ`´] > '
+
+[map]
+a > a
+b > ɓ
+bh > b
+bv > b͡v
+bz > bz
+c > t͡ʃ
+ch > t͡ʃʰ
+d > ɗ
+dh > d
+dy > ʄ
+dz > d͡z
+e > e
+f > f
+g > ɡ
+h > h
+i > i
+j > d͡ʒ
+k > k
+kh > kʰ
+l > l
+m > m
+mh > mʱ
+m' > m̩
+n > n
+nh > n̥
+ny > ɲ
+ng' > ŋ
+n' > ŋ
+o > o
+p > p
+ph > pʰ
+pf > p͡f
+ps > ps
+r > ɾ
+s > s
+sv > sɸ
+t > t
+th > tʰ
+ts > t͡s
+u > u
+v > v
+vh > v
+w > w
+x > ʃ
+sh > ʃ
+y > j
+z > z
+zh > ʒ
+zv > zβ
+ã > ã
+b > b / m_
+d > d / n_
+n > ŋ / _[kg]
+
+[stress]
+mono = no
+penult

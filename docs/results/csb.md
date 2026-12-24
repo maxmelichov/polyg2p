@@ -4,7 +4,8 @@ Rule file `data/rules/csb.rules`, no lexicon. Literary spelling. Notation: `ɞ` 
 for ó after a labial or velar, `r̝` for rz (`ʂ` after a voiceless consonant), `ʃ ʒ tʃ dʒ`, nasal `ã ɔ̃`; w is lost before
 the glide of ò ù ó (`wòda` `wˈɛda`). Voicing as in Polish.
 
-Sources: Wikipedia "Kashubian language" (after Breza & Treder 1981, Makùrôt 2016), "Kashubian alphabet"; Omniglot (numerals).
+Sources: Wikipedia "Kashubian language" (after Breza & Treder 1981, Makùrôt 2016), "Kashubian alphabet"; numerals: Jassem and Treder in
+Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), spelling as in the Kashubian Wikipedia.
 
 | WikiPron `csb_latn_broad`, uniform | n | word acc | PER |
 |---|---|---|---|

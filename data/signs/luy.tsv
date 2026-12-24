@@ -1,0 +1,10 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+plus	nende		data/rules/luy.rules
+amp	nende		data/rules/luy.rules
+date_order	dmy		CLDR 50 common/main/luy.xml
+date_form	{d} {month}[ {year}]		CLDR 50 common/main/luy.xml
+months	Januari;Februari;Machi;Aprili;Mei;Juni;Julai;Agosti;Septemba;Oktoba;Novemba;Desemba		CLDR 50 common/main/luy.xml
+weekdays	J3=Jumatatu;J4=Jumanne;J5=Jumatano;Al=Murwa wa Kanne;Ij=Murwa wa Katano;J1=Jumamosi;J2=Jumapiri		CLDR 50 common/main/luy.xml
+usd	Dola ya Marekani		CLDR 50 common/main/luy.xml
+eur	Yuro		CLDR 50 common/main/luy.xml
+gbp	Pauni ya Uingereza		CLDR 50 common/main/luy.xml

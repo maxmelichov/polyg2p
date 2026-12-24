@@ -9,3 +9,7 @@ dev 12 words 75.0% / 7.8% PER, test 3 words 66.7% / 12.5% PER, which decides not
 and about 90 Tatoeba sentences were read for dropped letters. espeak-ng has a `kaa` voice; it was not measured, because the packaged build lacks its dictionary.
 
 A native speaker should check the glides of word-initial e o ó in loans (evro, okean).
+
+`5-shi`, `6-shı` are ordinals whose ending is not read twice, and `XX ásir` has the ordinal (2026-12-23; the ordinals are the ones already in the rule file).
+
+2026-12-23, `kaa-cyrl`: the ending of an ordinal is not read twice (`5-ши` besinʃˈi), and е after ъ ь is je (`съезд`).

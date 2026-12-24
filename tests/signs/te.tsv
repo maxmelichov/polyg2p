@@ -1,0 +1,36 @@
+# type	input	expected text	source
+1	−12 °C	మైనస్ పన్నెండు డిగ్రీల సెల్సియస్	tewiki "మైనస్ 40 డిగ్రీల"; program
+1	≥ 18	పద్దెనిమిది కంటే ఎక్కువ లేదా సమానం	CLDR annotation దీని కంటే ఎక్కువ లేదా సమానం
+1	< 10	పది కంటే తక్కువ	tewiki "నీటి సాంద్రత కంటే తక్కువగా"; CLDR annotation
+1	#7	నంబర్ ఏడు	tewiki "నెంబర్ 28"; program (నం.)
+1	5 ‰	వెయ్యికి ఐదు	tewiki "వెయ్యికి 18"
+1	5 °F	ఐదు డిగ్రీల ఫారెన్‌హీట్	CLDR units te
+2	23/09	ఇరవై మూడు సెప్టెంబర్	CLDR dates te
+2	2026-12-01	ఒకటి డిసెంబర్ రెండు వేల ఇరవై ఆరు	CLDR dates te
+2	15/09/2026	పదిహేను సెప్టెంబర్ రెండు వేల ఇరవై ఆరు	CLDR dates te
+2	01/07-30/09	ఒకటి జులై నుండి ముప్పై సెప్టెంబర్ వరకు	tewiki "1901 నుండి 1981 వరకు"; CLDR dates te
+3	19:30	పంతొమ్మిది గంటల ముప్పై నిమిషాలు	tewiki "9గంటల 16 నిమిషాలకి"
+3	8:00	ఎనిమిది గంటలు	CLDR units te
+3	15:00-18:00	పదిహేను గంటల నుండి పద్దెనిమిది గంటల వరకు	tewiki "గంటల నుండి"
+4	v2.4.1	v రెండు డాట్ నాలుగు డాట్ ఒకటి	program
+4	3.5	మూడు పాయింట్ ఐదు	program
+4	3.10.2	మూడు డాట్ పది డాట్ రెండు	program
+5	12-18	పన్నెండు నుండి పద్దెనిమిది వరకు	tewiki "1901 నుండి 1981 వరకు"
+5	3 m × 4 m	మూడు మీటర్లు ఇంటూ నాలుగు మీటర్లు	program; CLDR units (metre)
+6	B12	B పన్నెండు	number words of the program; letters stay
+6	AB-0471-Z	AB సున్నా నాలుగు ఏడు ఒకటి Z	a group that begins with zero digit by digit; hyphen silent
+7	07700 900123	సున్నా ఏడు ఏడు సున్నా సున్నా తొమ్మిది సున్నా సున్నా ఒకటి రెండు మూడు	digit by digit; digit words of the program
+7	020 7946 0018	సున్నా రెండు సున్నా ఏడు తొమ్మిది నాలుగు ఆరు సున్నా సున్నా ఒకటి ఎనిమిది	digit by digit; digit words of the program
+8	deploy.sh	deploy డాట్ SH	program
+8	/var/log/app	స్లాష్ var స్లాష్ log స్లాష్ app	CLDR annotation
+8	report_final.pdf	report అండర్‌స్కోర్ final డాట్ pdf	program
+9	€3.5bn	మూడు పాయింట్ ఐదు బిలియన్ యూరోలు	CLDR numbers te (long); CLDR currencies (euro)
+9	$1.5M	ఒకటి పాయింట్ ఐదు మిలియన్ డాలర్లు	CLDR numbers te (long); currency word of the program
+9	¾	ముప్పావు	program
+9	½	అర	program
+10	నం. 5	నంబర్ ఐదు	program
+10	క్రీ.పూ.	క్రీస్తు పూర్వం	CLDR eras, units, currencies te
+10	కి.మీ.	కిలోమీటర్లు	CLDR eras, units, currencies te
+10	రూ.	రూపాయలు	CLDR eras, units, currencies te
+11	1 గంట	ఒక గంట	CLDR units (long)
+11	5 గంటలు	ఐదు గంటలు	CLDR units (long)

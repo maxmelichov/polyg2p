@@ -1,0 +1,116 @@
+// Guugu Yimidhirr (Hope Vale, Cape York, Queensland), the practical spelling with dh nh dy ny and double long vowels.
+// Source: J. Haviland, "Guugu Yimidhirr", in the "Handbook of Australian Languages", volume 1 (1979), sections 2.1 to 2.3: letters by place, rr a flap (seldom a trill), r a retroflex
+// glide, ngg = ŋɡ, n.g = nɡ; stress on the first syllable, or on a long vowel of the second one, and a weaker one on every second syllable from there; long vowels are always stressed;
+// short words of one syllable are not. His later papers write th for dh and j for dy; both are read.
+// Voice makes no difference; the stops are written voiced as spelt, though they are voiceless at the start of a word and after short vowels.
+// The old spelling of the mission (koko, jerba) does not show the dental and palatal sounds or the length and is not described here.
+// Numbers: 1 and 2 have words, the next word means "three or four": from 3 on digits are read in English.
+name = Guugu Yimidhirr
+alias = guugu-yimithirr koko-yimidir
+script = Latn
+numbers = en-au
+status = unmeasured
+thousands = ,
+
+[classes]
+S = a i u
+L = aː iː uː
+V = {S} {L} e o
+C = b d ɖ d̪ ɟ ɡ m n ɳ n̪ ɲ ŋ l ɾ ɻ w j p t k f h s v z d͡ʒ
+
+[text]
+// n.g is n and g, not ŋ
+\. > - / {letter}n_g{letter}
+
+[pre]
+[’ʼ‘`ʻꞌ] > '
+
+[map]
+a > a
+i > i
+u > u
+aa > aː
+ii > iː
+uu > uː
+b > b
+d > d
+rd > ɖ
+dh > d̪
+th > d̪
+dy > ɟ
+j > ɟ
+g > ɡ
+m > m
+n > n
+rn > ɳ
+nh > n̪
+ny > ɲ
+ng > ŋ
+rnd > ɳ ɖ
+l > l
+rr > ɾ
+r > ɻ
+w > w
+y > j
+' > 0
+- > 0
+// letters of names from English
+c > k
+e > e
+f > f
+h > h
+k > k
+o > o
+p > p
+q > k
+s > s
+t > t
+v > v
+x > k s
+z > z
+
+[stress]
+first {L} / #{C}*{S}{C}*_
+initial
+
+[final]
+{V} > ˌ{V} / #{C}*ˈ{V}{C}*{V}{C}*_ | #{C}*ˈ{V}{C}*{V}{C}*{V}{C}*{V}{C}*_ | #{C}*ˈ{V}{C}*{V}{C}*{V}{C}*{V}{C}*{V}{C}*{V}{C}*_ | #{C}*{V}{C}*ˈ{V}{C}*{V}{C}*_ | #{C}*{V}{C}*ˈ{V}{C}*{V}{C}*{V}{C}*{V}{C}*_
+{L} > ˌ{L} / #{C}*ˈ{L}{C}*_
+
+[num]
+%card
+1: nubuun
+2: gudhiirra
+3: =%none=
+
+[clitics]
+ga ba gu dyi
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

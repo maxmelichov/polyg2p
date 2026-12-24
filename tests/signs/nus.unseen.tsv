@@ -1,0 +1,2 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/nus.tsv; number words: data/rules/nus.rules)
+2	12/10	wa̱l rɛw Laath	rows date_order date_form months

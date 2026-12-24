@@ -1,0 +1,97 @@
+// Rawang (Mvtwang, the standard; Kachin State, Myanmar), the Latin alphabet of 1962/63: v ə, ø ɯ, q ʔ; b d j are p t t͡ʃ and p t ch pʰ tʰ t͡ʃʰ.
+// Source, read 2026-12-23: https://fr.wikipedia.org/wiki/Rawang, "Écriture": a sound for every letter, the tones (acute high falling, macron mid, grave low falling), ꞉ long, high tone in syllables that end in p t q k.
+// For g the page gives ɡ and k; ɡ here. The pitch signs are made from the words of the page. p t k at the end of a syllable are read without breath, our reading. The high tone of closed syllables is shown before q and at the end
+// of a word only, where the end of the syllable is sure.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Rawang-Matwang.htm (R. LaPolla), in IPA there, spelled with these letters here: 1 to 30, the tens, 100, 200, 1000, 2000. What follows a hundred side by side is our guess.
+// No word for zero was found.
+// 0 is read in Burmese; this is our choice, no source for the language says so.
+name = Rawang
+alias = rvwang mvtwang matwang
+script = Latn
+numbers = my
+status = unmeasured
+thousands = ,
+
+[classes]
+LV = a e i o ø u v
+KX = b c d g h j k m n p q s t z
+PV = ɑ e i o ɯ u ə
+PH = ɑ˥ e˥ i˥ o˥ ɯ˥ u˥ ə˥
+
+[map]
+a > ɑ
+b > p
+ch > t͡ʃʰ
+d > t
+e > e
+g > ɡ
+h > h
+i > i
+j > t͡ʃ
+k > kʰ
+l > l
+m > m
+n > n
+ng > ŋ
+ny > ɲ
+o > o
+ø > ɯ
+p > pʰ
+q > ʔ
+r > ɾ
+s > s
+sh > ʃ
+t > tʰ
+u > u
+v > ə
+w > w
+y > j
+z > z
+꞉ > ː
+ː > ː
+á > ɑ˥˧
+ā > ɑ˧
+à > ɑ˧˩
+é > e˥˧
+ē > e˧
+è > e˧˩
+í > i˥˧
+ī > i˧
+ì > i˧˩
+ó > o˥˧
+ō > o˧
+ò > o˧˩
+ǿ > ɯ˥˧
+ø̄ > ɯ˧
+ø̀ > ɯ˧˩
+ú > u˥˧
+ū > u˧
+ù > u˧˩
+v́ > ə˥˧
+v̄ > ə˧
+v̀ > ə˧˩
+p > p / _# | _{KX}
+t > t / _# | _{KX}
+k > k / _# | _{KX}
+
+[post]
+{PV} > {PH} / _ʔ | _p# | _t# | _k#
+
+[stress]
+none
+
+[num]
+%spellout
+1: tiq
+2: vní
+3: vshø̀m
+4: vbì
+5: pvngwà
+6: vchuq
+7: shvngøt
+8: vshat
+9: dvgø̀
+10: tiqsé[ >>]
+20: <<sé[ >>]
+100: <<yá[ >>]
+1000: <<kíng[ >>]

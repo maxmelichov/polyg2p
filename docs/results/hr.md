@@ -48,7 +48,8 @@ was not measured separately; the unweighted accented row, about 82%, is an upper
 WikiPron file under another split.
 
 The Serbian accented list is the Croatian one in Cyrillic, so its stress numbers are the same by construction; the speech sets are
-different recordings. Bosnian shares the rules and has not been scored on its own.
+different recordings. Bosnian shares the rules and has not been scored on its own: Wiktionary has one
+list for the three, and the README row of Croatian is that list.
 
 The first-syllable default alone gives 62.2% of the accented dev forms, 77.6% of the Croatian and 80.6% of the Serbian dev tokens; no
 rule can pass 96.4% (Croatian) and 97.6% (Serbian) of the dev tokens, because speakers differ on the same word.
@@ -59,8 +60,30 @@ Accented forms, WikiPron `hbs_latn_broad` / `hbs_cyrl_broad` and ParlaSpeech are
 `a ɛ i o u`, `r̩`, `v x ts tʃ tɕ dʒ dʑ ʎ ɲ ŋ`. The stress mark is before the vowel. A long yat (`vrijeme`) is written `ijɛ` with the stress on
 `ɛ`; WikiPron writes `je`, which accounts for most remaining segment misses.
 
+## Written forms (2026-12-23; Croatian, Serbian, Bosnian)
+
+- `i dr.` is `i drugi` (Hrvatski pravopis 7.1), but the title before a capital or another title: `Ana i dr. Marić`, `Ana i dr. sc. Marić`.
+- `11-godišnji`, `24-satni`, `60-sekundni` are one word with the linking o: `jedanaestogodišnji`, `dvadesetčetverosatni` (Hrvatski pravopis 5.4.1).
+- Rulers and world wars: `Luja XVI` `Luja šesnaestog`, `I. svjetskog rata` `prvog svjetskog rata`; `u 3. godini` `trećoj`.
+- An ending after a hyphen joins the letter names: `BDP-a` be de pe-a.
+
+## Bosnian (2026-12-23)
+
+- Money: `25,50 KM` is `dvadeset pet maraka i pedeset feninga`, `1 KM` `jedna marka`, `2 KM` `dvije marke` (names: Unicode CLDR `bs.xml`, bs.wikipedia "Konvertibilna
+  marka"); `€` is `euro` / `eura` and `%` `posto`: 14 articles of bs.wikipedia have eura 31 times and evra 3 times, posto 10 times and odsto once.
+- `BiH`, `FBiH`, Cyrillic `БиХ`: be i ha.
+- Montenegrin `с́ з́` (letter and acute) are `ś ź`.
+
 ## Known limits
 
 - Pitch accent and vowel length are not written.
 - Voicing that the spelling leaves out (`iz kuće`, `kanadski`) and voicing across words are left as spelled.
 - An ordinal takes its gender from the ending of the next noun; an unlisted noun can get the wrong ending.
+
+## 2026-12-23
+
+- `SAD`, `SAD-a` are said by letters (pravopis.hr, Pokrate; the same for Bosnian and Serbian, `НСА` too). `24-časovni` is one word with the linking o.
+
+## 2026-12-23: faults of the text pass
+
+1 and 2 agree with the noun (jedna knjiga, dvije žene; sr dve) by `data/num_gender.tsv`, 1 also with a feminine accusative (za jednu minutu, `data/one_forms.tsv`); gđa, gđica, `g.` before a name. Nouns that the list does not have leave 1 and 2 as they are; euro (sr evro) is masculine.

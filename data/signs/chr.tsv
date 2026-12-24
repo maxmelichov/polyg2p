@@ -1,0 +1,36 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+pm	ᎦᏟᏐᏗᏱ ᎠᏣᎴᏍᏗᏱ		CLDR 50 common/annotations/chr.xml
+ge	ᏭᏔᏅ ᎠᎴᏱᎩ ᎢᏧᎳᎭ		CLDR 50 common/annotations/chr.xml
+le	ᏩᎦᏲᏢ ᎠᎴᏱᎩ ᎢᏧᎳᎭ		CLDR 50 common/annotations/chr.xml
+gt	ᏭᏔᏅ		CLDR 50 common/annotations/chr.xml
+lt	ᏩᎦᏲᏢ		CLDR 50 common/annotations/chr.xml
+ne	Ꮭ ᎢᏧᎳ ᏱᎩ		CLDR 50 common/annotations/chr.xml
+approx	ᎢᏧᎳᏢ		CLDR 50 common/annotations/chr.xml
+times	ᎢᏳᏩᎪᏗ		CLDR 50 common/annotations/chr.xml
+div	ᎢᎦᏛ	name of the operation	CLDR 50 common/annotations/chr.xml
+eq	ᎢᏧᎳᎭ		CLDR 50 common/annotations/chr.xml
+plus	ᎦᏟᏐᏗᏱ		CLDR 50 common/annotations/chr.xml
+minus	unknown	name of the sign or unclear: ᎪᏣᎴᏍᏗᏱ ᎪᏪᎸ / ᎤᏓᎨᏓ ᎠᎦᏲᎶᏗᏍᎩ ᎤᏙᏪᎸ	CLDR 50 common/annotations/chr.xml
+hash	unknown	name of the sign or unclear: hash sign	CLDR 50 common/annotations/chr.xml
+percent	ᏓᎬᏩᎶᏛ		CLDR 50 common/main/chr.xml
+permille	ᏈᎻᎴ		CLDR 50 common/main/chr.xml
+degc	ᎢᎦᎢ ᎢᎦ ᎠᏤ ᎠᏟᎶᏍᏙᏗ|ᎢᎦᎢ ᎢᏗᎦᏘ ᎠᏤ ᎠᏟᎶᏍᏙᏗ	forms: one|other	CLDR 50 common/main/chr.xml
+degf	ᎢᎦᎢ ᎢᎦ ᏅᎦᏃᏋ ᎠᎴ ᏅᏴᏢ ᎠᏟᎶᏍᏙᏗ|ᎢᎦᎢ ᎢᏗᎦᏘ ᏅᎦᏃᏋ ᎠᎴ ᏅᏴᏢ ᎠᏟᎶᏍᏙᏗ	forms: one|other	CLDR 50 common/main/chr.xml
+deg	ᎢᎦᎢ ᎢᎦ|ᎢᎦᎢ ᎢᏗᎦᏘ	forms: one|other	CLDR 50 common/main/chr.xml
+at	unknown	name of the sign or unclear: at-sign	CLDR 50 common/annotations/chr.xml
+amp	ᎠᎴ		CLDR 50 common/main/chr.xml; data/rules/chr.rules
+slash	unknown	name of the sign or unclear: slash	CLDR 50 common/annotations/chr.xml
+underscore	ᎡᎳᏗ ᎠᏍᏓᏅᏅᎢ		CLDR 50 common/annotations/chr.xml
+dot	unknown	name of the sign or unclear: period	CLDR 50 common/annotations/chr.xml
+sq2	ᏅᎩ ᏧᏅᏏᏱ ᎠᏟᎶᏍᏗ|ᏅᎩ ᏧᏅᏏᏱ ᏗᏟᎶᏍᏗ	forms: one|other	CLDR 50 common/main/chr.xml
+cube	ᏅᎩ ᏧᏅᏏᏯ ᎠᏟᎶᏍᏗ|ᏅᎩ ᏧᏅᏏᏯ ᏗᏟᎶᏍᏗ	forms: one|other	CLDR 50 common/main/chr.xml
+decimal	ᎪᏍᏓᏱ		data/rules/chr.rules
+date_order	mdy		CLDR 50 common/main/chr.xml
+date_form	{month} {d}[ {year}]		corrected: order and endings; CLDR 50 common/main/chr.xml
+months	ᎤᏃᎸᏔᏅ;ᎧᎦᎵ;ᎠᏅᏱ;ᎧᏬᏂ;ᎠᏂᏍᎬᏘ;ᏕᎭᎷᏱ;ᎫᏰᏉᏂ;ᎦᎶᏂ;ᏚᎵᏍᏗ;ᏚᏂᏅᏗ;ᏅᏓᏕᏆ;ᎥᏍᎩᏱ		CLDR 50 common/main/chr.xml
+weekdays	ᏉᏅᎯ|ᏅᎯ=ᎤᎾᏙᏓᏉᏅᎯ;ᏔᎵᏁ|ᏔᎵ=ᏔᎵᏁᎢᎦ;ᏦᎢᏁ|ᏦᎢ=ᏦᎢᏁᎢᎦ;ᏅᎩᏁ|ᏅᎩ=ᏅᎩᏁᎢᎦ;ᏧᎾᎩ|ᏧᎾ=ᏧᎾᎩᎶᏍᏗ;ᏈᏕᎾ|ᏕᎾ=ᎤᎾᏙᏓᏈᏕᎾ;ᏆᏍᎬ|ᏍᎬ=ᎤᎾᏙᏓᏆᏍᎬ		CLDR 50 common/main/chr.xml
+duration_form	{h} ᎢᏳᏟᎶᏓ {m} ᎢᏯᏔᏬᏍᏔᏅ	hour forms: one|other ᏑᏟᎶᏓ|ᎢᏳᏟᎶᏓ	CLDR 50 common/main/chr.xml
+million_abbr	bn=ᎢᏯᏔᎳᏗᏅᏛ;B=ᎢᏯᏔᎳᏗᏅᏛ;M=ᎢᏳᏆᏗᏅᏛ		CLDR 50 common/main/chr.xml
+usd	unknown	an abbreviation in it: US ᎠᏕᎳ	CLDR 50 common/main/chr.xml
+eur	ᏳᎳᏛ ᎠᏕᎳ		CLDR 50 common/main/chr.xml
+gbp	ᎩᎵᏏᏲ ᎠᏕᎳ		CLDR 50 common/main/chr.xml

@@ -12,6 +12,11 @@ PAIRS = [
 ]
 
 
+def collapse_marks(s):
+    # the onglide of и after a uvular (ҡибла qɨ̯iblä), which one narrow transcriber writes
+    return re.sub("(ɨ\u032f\u035c?|[ɨi]\u0308?\u035c) ?(?=i)", "", s)
+
+
 def collapse(s):
     for x, y in PAIRS:
         s = s.replace(x, y)

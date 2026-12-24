@@ -1,0 +1,6 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/ce.tsv; number words: data/rules/ce.rules)
+1	50%	шовзткъе итт процент	rows percent
+4	8,3	бархӏ цӏоьмалг кхоъ	rows decimal
+9	12M	шийтта миллион	rows million_abbr
+9	8 €	бархӏ Еврош	rows eur
+10	25 в. э. тӀ. я	ткъе пхиъ Ӏийса пайхамар вина де кхачале	rows abbr

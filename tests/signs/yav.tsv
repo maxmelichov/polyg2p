@@ -1,0 +1,3 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/yav.tsv; number words: data/rules/yav.rules)
+9	5 €	mátàn olóo	rows eur
+9	20 €	nìtín olóo	rows eur

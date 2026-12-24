@@ -1,0 +1,107 @@
+// Yine (Piro; Urubamba and Madre de Dios, Peru) in the official alphabet of 2015 (a ch e g i j k l m n o p r s sh t ts u w x y): u = [ɨ], g = the nasal breath [h̃], j = [ç],
+// x = the palatal stop [c], ts, ch = [t͡ʃ], sh = [ʃ], doubled letters long. w = [β] before i and e; n = [ŋ] before k; r is a trill at the start of a word.
+// Consonants pile up freely (pnute, tsru) and are all said, with a very short neutral vowel between them, which is not shown.
+// Stress on the last syllable but one; a weaker one on the first is not shown.
+// The spelling hides: vowels after m n g are nasal.
+// Sources: Base de Datos de Pueblos Indígenas, Ministerio de Cultura del Perú, "Yine" (alphabet, RM 303-2015-MINEDU); E. Matteson, "Piro phonemes and morphology" (1954: which letter
+// stands for which sound, stress, clusters); Wikipedia "Yine language" (sounds, [ŋ], r). es.wikipedia "Idioma yine" has nothing on letters.
+// Numbers: number list of "Tokanchi gikshijikowaka-steno" (1986, Yine and Spanish: 1 to 11, the tens, 100, 101, 500, 1000); from 2000 the same pattern. Zero is Spanish.
+name = Yine
+alias = piro yine-piro pib-pe
+script = Latn
+thousands = ,
+numbers = es-419
+status = unmeasured
+
+[classes]
+v = a e i o u á é í ó ú
+
+[map]
+a > a
+aa > aː
+á > ˈa
+e > e
+ee > eː
+é > ˈe
+i > i
+ii > iː
+í > ˈi
+o > o
+oo > oː
+ó > ˈo
+u > ɨ
+uu > ɨː
+ú > ˈɨ
+b > b
+c > k
+c > s / _[eiéí]
+ch > t͡ʃ
+d > d
+f > f
+g > h̃
+h > 0
+j > ç
+k > k
+l > l
+ll > lː
+m > m
+mm > mː
+n > n
+n > ŋ / _k
+nn > nː
+ñ > ɲ
+p > p
+qu > k / _[eiéí]
+q > k
+r > ɾ
+r > r / #_
+rr > ɾː
+s > s
+sh > ʃ
+t > t
+ts > t͡s
+v > b
+w > w
+w > β / _[eiéí]
+ww > wː
+x > c
+y > j
+yy > jː
+z > s
+' > 0
+- > 0
+
+[stress]
+penult
+initial
+
+[words]
+// Spanish "and"
+y i
+
+[num]
+%card
+0: cero
+1: satupje
+2: gepi
+3: mapa
+4: gepkoxamkoje
+5: pamyo
+6: patsrujire
+7: payokgipre
+8: yokgipi
+9: mturuji
+10: pamole[ >>]
+20: gepimole[ >>]
+30: mapamole[ >>]
+40: gepkoxamkojmole[ >>]
+50: pamyomole[ >>]
+60: patsrujiremole[ >>]
+70: payokgipremole[ >>]
+80: yokgipimole[ >>]
+90: mturujimole[ >>]
+100: satpacha[ >>]
+200: << pacha[ >>]
+1000: satu waranka[ >>]
+2000: << waranka[ >>]
+1000000: =%none=

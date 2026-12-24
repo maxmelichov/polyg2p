@@ -1,0 +1,189 @@
+// Eastern Cham (Phan Rang Cham, Vietnam) in the Cham script (Akhar Thrah).
+// Sources: Wikipedia "Cham script" (consonants, inherent vowels, finals, names of the digits) and "Cham language"; R. Ishida, "Eastern Cham orthography notes" (r12a.github.io; vowel
+// signs and finals); M. Everson, "Proposal for encoding the Cham script" (ISO/IEC N3120, 2006, after Bùi Khánh Thế: ꨧ sounds as ꨔ tʰ, a last ꩀ is mostly the
+// glottal stop, ꨥ is also a final); E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy, Marc Brunelle; number words).
+// A letter has the vowel a, the plain nasals ꨊ ꨐ ꨗ ꨟ have ɨ. The series b d ɟ ɡ is written voiced: today it is p t c k with a low, breathy register on the vowel (Chan: twa 2),
+// which is not written. Colloquial speech drops the first syllable of many words (tajuh 7 is cuh); the file reads what is spelled. No stress.
+name = Eastern Cham
+alias = phan-rang-cham cjm-vn
+script = Cham
+status = unmeasured
+
+[classes]
+S = ꨩ ꨪ ꨫ ꨬ ꨭ ꨮ ꨯ ꨰ ꨱ ꨲ
+D = ꨩ ꨪ ꨫ ꨬ ꨭ ꨮ ꨯ ꨰ ꨱ ꨲ ꨳ ꨴ ꨵ ꨶ
+L = ꨀ ꨁ ꨂ ꨃ ꨄ ꨅ ꨆ ꨇ ꨈ ꨉ ꨊ ꨋ ꨌ ꨍ ꨎ ꨏ ꨐ ꨑ ꨒ ꨓ ꨔ ꨕ ꨖ ꨗ ꨘ ꨙ ꨚ ꨛ ꨜ ꨝ ꨞ ꨟ ꨠ ꨡ ꨢ ꨣ ꨤ ꨥ ꨦ ꨧ ꨨ ꨩ ꨪ ꨫ ꨬ ꨭ ꨮ ꨯ ꨰ ꨱ ꨲ ꨳ ꨴ ꨵ ꨶ
+
+[map]
+ꨀ > a
+ꨀ > 0 / _{D}
+ꨁ > i
+ꨂ > u
+ꨃ > ɛ
+ꨄ > a j
+ꨅ > o
+ꨆ > k a
+ꨆ > k / _{D}
+ꨇ > kʰ a
+ꨇ > kʰ / _{D}
+ꨈ > ɡ a
+ꨈ > ɡ / _{D}
+ꨉ > ɡʱ a
+ꨉ > ɡʱ / _{D}
+ꨋ > ŋ a
+ꨋ > ŋ / _{D}
+ꨌ > c a
+ꨌ > c / _{D}
+ꨍ > cʰ a
+ꨍ > cʰ / _{D}
+ꨎ > ɟ a
+ꨎ > ɟ / _{D}
+ꨏ > ɟʱ a
+ꨏ > ɟʱ / _{D}
+ꨑ > ɲ a
+ꨑ > ɲ / _{D}
+ꨒ > ʄ a
+ꨒ > ʄ / _{D}
+ꨓ > t a
+ꨓ > t / _{D}
+ꨔ > tʰ a
+ꨔ > tʰ / _{D}
+ꨕ > d a
+ꨕ > d / _{D}
+ꨖ > dʱ a
+ꨖ > dʱ / _{D}
+ꨘ > n a
+ꨘ > n / _{D}
+ꨙ > ɗ a
+ꨙ > ɗ / _{D}
+ꨚ > p a
+ꨚ > p / _{D}
+ꨛ > p a
+ꨛ > p / _{D}
+ꨜ > pʰ a
+ꨜ > pʰ / _{D}
+ꨝ > b a
+ꨝ > b / _{D}
+ꨞ > bʱ a
+ꨞ > bʱ / _{D}
+ꨠ > m a
+ꨠ > m / _{D}
+ꨡ > ɓ a
+ꨡ > ɓ / _{D}
+ꨢ > j a
+ꨢ > j / _{D}
+ꨣ > ɾ a
+ꨣ > ɾ / _{D}
+ꨤ > l a
+ꨤ > l / _{D}
+ꨥ > w a
+ꨥ > w / _{D} | {L}_#
+ꨦ > s a
+ꨦ > s / _{D}
+ꨧ > tʰ a
+ꨧ > tʰ / _{D}
+ꨨ > h a
+ꨨ > h / _{D}
+ꨊ > ŋ ɨ
+ꨊ > ŋ / _{D}
+ꨊꨩ > ŋ ɨː
+ꨐ > ɲ ɨ
+ꨐ > ɲ / _{D}
+ꨐꨩ > ɲ ɨː
+ꨗ > n ɨ
+ꨗ > n / _{D}
+ꨗꨩ > n ɨː
+ꨟ > m ɨ
+ꨟ > m / _{D}
+ꨟꨩ > m ɨː
+ꨳ > j a
+ꨳ > j / _{S}
+ꨴ > ɾ a
+ꨴ > ɾ / _{S}
+ꨵ > l a
+ꨵ > l / _{S}
+ꨶ > w a
+ꨶ > w / _{S}
+ꨩ > aː
+ꨩ > ː / [ꨁꨂꨃꨅ]_
+ꨪ > i
+ꨫ > iː
+ꨬ > e j
+ꨭ > u
+ꨭꨩ > uː
+ꨮ > ə
+ꨮꨩ > əː
+ꨮꨭ > a w
+ꨯ > o
+ꨯꨩ > oː
+ꨯꨮ > ɛ
+ꨯꨮꨩ > ɛː
+ꨯꨱ > ɔ
+ꨱ > əː
+ꨰ > a j
+ꨲ > ɨ
+ꨲꨩ > ɨː
+ꩀ > ʔ
+ꩁ > k
+ꩂ > ŋ
+ꩃ > ŋ
+ꩄ > c
+ꩅ > t
+ꩆ > n
+ꩇ > p
+ꩈ > j
+ꩉ > ɾ
+ꩊ > l
+ꩋ > s
+ꩌ > m
+ꩍ > h
+
+[stress]
+none
+
+[words]
+// 6: the spelling has nâ, Chan and the name of the digit (Wikipedia) have a
+ꨗꩌ nam
+
+[num]
+0: ꨔꨯꨱꩍ
+1: ꨧ
+2: ꨕꨶ
+3: ꨆꨵꨮꨭ
+4: ꨚꩀ
+5: ꨤꨪꨟ
+6: ꨗꩌ
+7: ꨓꨎꨭꩍ
+8: ꨕꨤꨚꩆ
+9: ꨧꨤꨚꩆ
+10: << ꨚꨵꨭꩍ[ >>]
+100: << ꨣꨓꨭꩍ[ >>]
+1000: << ꨣꨝꨮꨭ[ >>]
+
+[letters]
+a = ej
+b = bi
+c = si
+d = di
+e = i
+f = ef
+g = d͡ʒi
+h = ejt͡ʃ
+i = aj
+j = d͡ʒej
+k = kej
+l = el
+m = em
+n = en
+o = ow
+p = pi
+q = kju
+r = ar
+s = es
+t = ti
+u = ju
+v = vi
+w = dabolju
+x = eks
+y = waj
+z = zi

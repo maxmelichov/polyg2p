@@ -1,0 +1,96 @@
+// Xinka (Guatemala: Santa Rosa, Jutiapa, Jalapa) in the alphabet of the Xinka schools: 17 consonants, 6 vowels, long vowels written double.
+// Source: "Programa de Educación Bilingüe e Intercultural Xinka", Primer módulo (El Recuerdo - DIGEACE, 2017; zenodo.org/records/6806968,
+// in Spanish), pages 10 to 17 (table of sounds, a rule of pronunciation for every letter) and 26 to 28 (numbers).
+// Rules given there: k p t are g b d after m and n, k also before r; w is g before o and u; n is velar before k and at the end of a word;
+// a word never begins with a vowel but with a glottal stop, written or not. lh is a voiceless lateral fricative; the module hears "jl" at the
+// beginning and between vowels, the same sound is written here. No rule of stress is given: none is written.
+name = Xinka
+alias = xinca xinka
+script = Latn
+thousands = ,
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+V = a e i o u ü
+
+[pre]
+(ꞌ|´|ʹ|ʻ) > ʼ
+
+[map]
+a > a
+aa > aː
+e > e
+ee > eː
+i > i
+ii > iː
+o > o
+oo > oː
+u > u
+uu > uː
+ü > ɨ
+üü > ɨː
+ch > t͡ʃ
+h > h
+k > ɡ / [mn]_ | _r
+k > k
+kʼ > kʼ
+l > l
+lh > ɬ
+m > m
+n > ŋ / _k | _#
+n > n
+p > b / [mn]_
+p > p
+r > r
+s > s
+t > d / [mn]_
+t > t
+tzʼ > t͡sʼ
+tz > t͡s
+w > ɡ / _[ou]
+w > w
+x > ʃ
+y > j
+ʼ > ʔ
+// letters of Spanish names and older spellings
+á > a
+é > e
+í > i
+ó > o
+ú > u
+b > b
+c > k
+c > s / _[ei]
+d > d
+f > f
+g > ɡ
+j > h
+ñ > ɲ
+q > k
+v > b
+z > s
+- > 0
+
+[post]
+0 > ʔ / #_[aeiouɨ]
+0 > ʔ / #_(aː|eː|iː|oː|uː|ɨː)
+
+[stress]
+none
+
+[num]
+%card
+0: sero  // no word in the source, the Spanish one
+1: ʼikalh
+2: piʼ
+3: walh
+4: hiriya
+5: püh
+6: takalh
+7: pulhwa
+8: hürte
+9: hürsar
+10: pakin[->>]
+20: ʼikalh-hurak
+21: =%none=

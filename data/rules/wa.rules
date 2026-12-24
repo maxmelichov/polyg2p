@@ -1,5 +1,6 @@
 // Walloon in the common spelling ("rifondou walon"), read in its unified, central way.
-// Sources: Wikipedia "Walloon language" (phonology) and "Walloon orthography"; Omniglot (number words).
+// Sources: Wikipedia "Walloon language" (phonology) and "Walloon orthography"; Wiktionary (number words, common spelling),
+// E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy) (vint ey onk), Walloon Wikipedia (meye, miyon).
 // The common spelling is made to be read in each dialect; here xh sh are ʃ and jh ʒ (Liège has h), sch sk, å ɔː, ea ja,
 // oe wɛ, oi wa, ae ɛ, ô õ, én ẽ. Final consonants other than sounded k f l r are silent, the consonant before a final -e
 // loses its voice (djambe dʒãp). Stress is on the last sounded vowel.
@@ -90,7 +91,7 @@ i > j / _{A} | [aoåàâéèêô]_
 î > iː
 iy > ij / _e# | _es#
 îy > iːj / _e# | _es#
-in > in / _w
+in > in / #f_w
 in > ɛ̃ / _{C} | _#
 inn > ɛ̃n
 inm > ɛ̃m
@@ -205,17 +206,17 @@ li l' les on ene des do del d' di a å al ås e ki k' et eyet ey po pa dins so �
 6: shijh
 7: set
 8: ût
-9: nouv
+9: noûf
 10: dijh
 11: onze
 12: doze
 13: traze
-14: catoze
+14: catoize
 15: cwénze
 16: saze
-17: dijh set
-18: dijh ût
-19: dijh nouv
+17: di-set
+18: dijh-ût
+19: dijh-nouv
 20: vint
 21: vint ey onk
 22: vint >>
@@ -225,9 +226,9 @@ li l' les on ene des do del d' di a å al ås e ki k' et eyet ey po pa dins so �
 40: cwarante
 41: cwarante ey onk
 42: cwarante >>
-50: cénkwante
-51: cénkwante ey onk
-52: cénkwante >>
+50: céncwante
+51: céncwante ey onk
+52: céncwante >>
 60: swessante
 61: swessante ey onk
 62: swessante >>
@@ -244,10 +245,9 @@ li l' les on ene des do del d' di a å al ås e ki k' et eyet ey po pa dins so �
 200: << cint[ >>]
 1000: meye[ >>]
 2000: << meye[ >>]
-1000000: on milion[ >>]
-2000000: << milions[ >>]
-1000000000: on miliård[ >>]
-2000000000: << miliårds[ >>]
+1000000: on miyon[ >>]
+2000000: << miyons[ >>]
+1000000000: =%none=
 
 [symbols]
 % = po cint
@@ -259,3 +259,12 @@ $ = dolårs
 @ = arobåsse
 ° = degrés
 = = egal a
+
+[units]
+// words: Wiktionary, the translation of metre; the French words in the Walloon spelling
+km = kilomete, kilometes
+m = mete, metes
+cm = cintimete, cintimetes
+kg = kilo, kilos
+g = grame, grames
+l = lite, lites

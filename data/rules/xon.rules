@@ -1,0 +1,168 @@
+// Konkomba (Likpakpaln; Ghana, Togo), the spelling of the literature in print, Lichabol variety.
+// Sources: "Alphabets of Africa" (R. L. Hartell ed., UNESCO 1993), page Konkomba (every sound with its letter, doubled vowel letter = long);
+// Wikipedia "Konkomba language" (sounds, the alphabet, the h that tells two words apart); numbers: M. Steele in Chan's "Numeral Systems of the
+// World's Languages" (Numeralbank copy), written here with the letters of the alphabet: its nm is ŋm and its ky is ch (nmúu 5, líkyùr 1000;
+// a printed text has ŋichur ŋiŋmu for five thousand).
+// Short i u are ɪ ʊ, long ones iː uː (vowel table of the Wikipedia page).
+// h after a vowel and not before one is no sound: it marks a word that differs from another in tone only (upii woman, upiih sheep).
+// An n or m at the beginning of the word before a consonant is a syllable (the list has ńkúb with a tone on it).
+// Not in the spelling: tone (written marks are read), the vowel æ, l for r of some speakers, nasal vowels next to nasal consonants.
+// No word for 0 and the million in the sources: a million is a thousand thousands.
+// 0 is read in English; this is our choice, no source for the language says so.
+name = Konkomba
+alias = likpakpaln likpakpaanl kom-gh
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-gb
+
+[classes]
+V = a e i o ɔ u
+C = b c d f g h j k l m n ŋ p r s t v w y z
+T = 1 2 3 4 5
+
+[pre]
+[ͻᴐ] > ɔ
+á > a1
+à > a3
+ā > a2
+ǎ > a4
+â > a5
+é > e1
+è > e3
+ē > e2
+ě > e4
+ê > e5
+í > i1
+ì > i3
+ī > i2
+ǐ > i4
+î > i5
+ó > o1
+ò > o3
+ō > o2
+ǒ > o4
+ô > o5
+ú > u1
+ù > u3
+ū > u2
+ǔ > u4
+û > u5
+ń > n1
+ḿ > m1
+ǹ > n3
+́ > 1
+̀ > 3
+̄ > 2
+̌ > 4
+̂ > 5
+a1a1 > aa1
+a1a > aa1
+a2a2 > aa2
+a2a > aa2
+a3a3 > aa3
+a3a > aa3
+e1e1 > ee1
+e1e > ee1
+e2e2 > ee2
+e2e > ee2
+e3e3 > ee3
+e3e > ee3
+i1i1 > ii1
+i1i > ii1
+i2i2 > ii2
+i2i > ii2
+i3i3 > ii3
+i3i > ii3
+o1o1 > oo1
+o1o > oo1
+o2o2 > oo2
+o2o > oo2
+o3o3 > oo3
+o3o > oo3
+ɔ1ɔ1 > ɔɔ1
+ɔ1ɔ > ɔɔ1
+ɔ2ɔ2 > ɔɔ2
+ɔ2ɔ > ɔɔ2
+ɔ3ɔ3 > ɔɔ3
+ɔ3ɔ > ɔɔ3
+u1u1 > uu1
+u1u > uu1
+u2u2 > uu2
+u2u > uu2
+u3u3 > uu3
+u3u > uu3
+
+[map]
+1 > ˥
+2 > ˧
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+- > 0
+a > a
+aa > aː
+e > e
+ee > eː
+i > ɪ
+ii > iː
+o > o
+oo > oː
+ɔ > ɔ
+ɔɔ > ɔː
+u > ʊ
+uu > uː
+// h that is no sound
+h > 0 / {V}_~{V} | {V}{T}_~{V}
+m > m̩ / #_{C}
+n > n̩ / #_{C} | #_#
+b > b
+d > d
+f > f
+g > ɡ
+gb > ɡ͡b
+h > h
+k > k
+kp > k͡p
+l > l
+m > m
+n > n
+ny > ɲ
+ŋ > ŋ
+p > p
+r > r
+s > s
+t > t
+w > w
+y > j
+ch > t͡ʃ
+c > t͡ʃ
+j > d͡ʒ
+ŋm > ŋ͡m
+v > v
+z > z
+
+[stress]
+none
+
+[num]
+%card
+1: baa
+2: lee
+3: taa
+4: naa
+5: ŋmuu
+6: luub
+7: lile
+8: niin
+9: wee
+10: piik[ ni >>]
+20: pii<<[ ni >>]
+100: nkub[ ni >>]
+200: ikub i<<[ ni >>]
+1000: lichur[ ni >>]
+2000: ichur i<<[ ni >>]
+10000: ichur <<[ ni >>]
+
+[symbols]
+& = ni

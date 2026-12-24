@@ -1,6 +1,9 @@
-// Tsakhur, Cyrillic orthography of 1989 (Dagestan).
-// Sources: Wikipedia "Tsakhur language" (inventory after Schulze 1997), letter chart of Omniglot, the table of the Russian "Цахурская
-// письменность" (гӏ ɣ, къ ɢ); numbers: Omniglot (after Isaev 2004, Ibragimov 1990) and E. Chan, Numeral systems of the world.
+// Tsakhur, Cyrillic orthography of 1989 (Dagestan) and the Latin alphabet of Azerbaijan of 2015, letter by letter after the table in
+// ru.wikipedia.org "Цахурская письменность". Its ə ö ü ı' are the pharyngealised vowels.
+// Sources: Wikipedia "Tsakhur language" (inventory after Schulze 1997), the Intercontinental Dictionary Series (ids.clld.org, CC BY 4.0), "Tsakhur"
+// (letters beside sounds), the table of the Russian "Цахурская
+// письменность" (гӏ ɣ, къ ɢ); numbers: the same series (to 12, 15, 20, 100, 1000), R. Kim and S. Kodzasov in E. Chan, Numeral systems of the world; the joining
+// (хьебцӏале, ваӏшше): the numbers of the Tsakhur Genesis in Latin letters (ebible.org).
 // The palochka after a vowel is the pharyngealised vowel, a doubled vowel is long. The soft consonants (xʲeb, molʲ) are not shown by the
 // spelling and are written hard.
 // Stress is not written; it is put on the last syllable, its place in nouns (H. van der Hulst, Word accent systems in the languages of
@@ -13,8 +16,11 @@ status = unmeasured
 decimal = запятая
 minus = минус
 typed = 1:ӏ |:ӏ
+apostrophe = ʼ
+dotless_i = yes
 
 [classes]
+CY = а б в г д е ё ж з и й к л м н о п р с т у ф х ц ч ш щ ъ ы ь э ю я
 VL = а е ё и о у ы э ю я
 CL = б в г д ж з к л м н п р с т ф х ц ч ш щ ӏ ь ъ
 CW = ɡ ɢ ʁ k kː kʼ q qː qʼ χ x s t͡s t͡sʼ ʒ d͡ʒ t͡ʃ t͡ʃː t͡ʃʼ ʃ ʃː
@@ -25,8 +31,9 @@ HL = a e o p c x y k m t h á é ó ý
 HC = а е о р с х у к м т н а е о у
 
 [pre]
-[iіlı|1ǀӀ] > ӏ
-{HL} > {HC}
+// only inside words with a Cyrillic letter: the same signs are letters of the Latin alphabet
+[iіlı|1ǀӀ] > ӏ / {CY}{*}*_ | _{*}*{CY}
+{HL} > {HC} / {CY}{*}*_ | _{*}*{CY}
 ́ > 0
 
 [map]
@@ -108,6 +115,65 @@ HC = а е о р с х у к м т н а е о у
 ыӏ > ɨˤ
 оӏ > oˤ
 еӏ > eˤ
+// Latin alphabet of Azerbaijan (2015)
+a > a
+ə > aˤ
+b > b
+c > d͡ʒ
+ç > t͡ʃ
+çʼ > t͡ʃʼ
+çç > t͡ʃː
+d > d
+e > e
+f > f
+g > ɡ
+gʼ > ɢ
+gh > ɣ
+ğ > ʁ
+h > h
+x > χ
+xx > χː
+xh > x
+ı > ɨ
+ıʼ > ɨˤ
+i > i
+j > ʒ
+k > k
+kk > kː
+kʼ > kʼ
+q > q
+qʼ > qʼ
+l > l
+m > m
+n > n
+o > o
+ö > oˤ
+p > p
+pp > pː
+pʼ > pʼ
+r > r
+s > s
+ss > sː
+ş > ʃ
+şş > ʃː
+t > t
+tt > tː
+tʼ > tʼ
+ts > t͡s
+tts > t͡sː
+tsʼ > t͡sʼ
+u > u
+ü > uˤ
+v > w
+y > j
+z > z
+ʼ > ʔ
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+ıı > ɨː
 
 [post]
 // labialised consonants
@@ -116,9 +182,13 @@ HC = а е о р с х у к м т н а е о у
 [stress]
 final
 
+[words]
+// the Russian word for the decimal sign: я is ja here, not the front vowel
+запятая zapjatˈaja
+
 [num]
 %main
-0: нул
+0: сфыр
 1: са
 2: кьоӏд
 3: хьебыд
@@ -126,19 +196,19 @@ final
 5: хьод
 6: йихьыд
 7: йигӏыд
-8: молед
+8: молюд
 9: ючӏуӏд
 10: йицӏыд
 11: йицӏысад
 12: йицӏыкьваӏд
 13: йицӏыхьебад
-14: йицӏыёкьад
-15: йицӏыхьод
-16: йицӏыйихьад
-17: йицӏыйигӏад
-18: йицӏымолед
-19: йицӏыючӏаӏд
-20: къаад
+14: йицӏыёкьвод
+15: йицӏыхьвад
+16: йицӏыйихьыд
+17: йицӏыйигӏыд
+18: йицӏымолюд
+19: йицӏыючӏуӏд
+20: къад
 21/20: къайи >>
 30: хьебцӏал
 31/30: хьебцӏале >>
@@ -154,15 +224,33 @@ final
 81/80: молцӏале >>
 90: ючӏаӏл
 91/90: ючӏаӏле >>
-100: ваӏш[ >>]
-200: << ваӏш[ >>]
+100: ваӏш
+101/100: ваӏшше >>
+200: << ваӏш
+201/100: << ваӏшше >>
 1000: аазыр[ >>]
 2000: << аазыр[ >>]
-1000000: миллион[ >>]
-2000000: << миллион[ >>]
+1000000: =%none=
 
 [symbols]
 % = процент
 + = плюс
 € = евро
 $ = доллар
+
+[units]
+// words: the Azerbaijani words (Wiktionary, the same translations) in Cyrillic letters
+km = километр
+км = километр
+m = метр
+м = метр
+cm = сантиметр
+см = сантиметр
+mm = миллиметр
+мм = миллиметр
+kg = килограм
+кг = килограм
+g = грам
+г = грам
+l = литр
+л = литр

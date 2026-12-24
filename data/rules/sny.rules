@@ -1,0 +1,105 @@
+// Sanio or Saniyo-Hiyewe (East Sepik Province, Papua New Guinea), the spelling of the New Testament.
+// Sources: "Five Phonological Studies" (Workpapers in Papua New Guinea Languages 31, part on Saniyo Hiyewe, Summer Institute of Linguistics; Rosetta Project pages, archive.org: the letter of each sound, variants, stress);
+// Wikipedia "Sanio language" (the same letters; ʔ ', ɸ f, j y).
+// e is ɛ; o is o before p, m, w and at the end of a word, ɔ elsewhere; ai au ei oi ou are one syllable. The glottal stop stands only between vowels. r is a flap, l a free variant of it.
+// Stress after the source, which finds it in over four words of five: the first of the last three syllables (of two in a short word), but the next one when its vowel is stronger, in the order
+// double vowel, a, i, u, o, e; in a word of two syllables a does not win over i. The second stress of long words is not marked.
+// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Saniyo-Hiyewe
+alias = sanio saniyo hiyewe hiowe
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+apostrophe = ʻ
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+K = b d ɡ ɸ h k l m n p ɾ s t w j ʔ d͡ʒ v z ks
+O = ɑ ɛ e i o ɔ u
+G = i̯ u̯
+
+[map]
+a > ɑ
+ai > ɑ i̯
+au > ɑ u̯
+e > ɛ
+ei > e i̯
+i > i
+o > ɔ
+o > o / _[pmw]
+o > o / _#
+oi > ɔ i̯
+ou > ɔ u̯
+u > u
+f > ɸ
+h > h
+k > k
+l > l
+m > m
+n > n
+p > p
+r > ɾ
+s > s
+t > t
+w > w
+y > j
+ʻ > ʔ
+- > 0
+// letters that occur only in names and loanwords
+b > b
+c > k
+d > d
+g > ɡ
+j > d͡ʒ
+q > k
+v > v
+x > ks
+z > z
+
+[stress]
+mono = no
+-1 / #{K}*{O}{K}*_{G}#
+-1 ɑ / #{K}*[ɔoɛu]{K}*_
+-1 i / #{K}*[ɔoɛu]{K}*_
+-1 u / #{K}*[ɔoɛ]{K}*_
+-1 o / #{K}*ɛ{K}*_
+-1 / #{K}*_
+penult / #{K}*_{G}*{K}*{O}{G}*#
+-2 / {O}{K}*_{G}
+-2 ɑ / [iɔoɛu]{K}*_
+-2 i / [ɔoɛu]{K}*_
+-2 u / [ɔoɛ]{K}*_
+-2 ɔ / ɛ{K}*_
+-2 o / ɛ{K}*_
+antepenult
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

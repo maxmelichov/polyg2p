@@ -37,9 +37,84 @@ Development sets; "before" is the same engine with the full `da.lex` and no tree
 | NST words left out of the lexicon (`--held 20`) | 9,790 | 63.7% (PER 7.0%) | **85.5%** (PER 2.4%) | 3.5% (PER 40.0%) |
 | the same, exact | 9,790 | 38.3% | **72.7%** | |
 
+Measured again on 2026-12-23 after the later changes: 71.2% (PER 6.8%), frequency-weighted 90.0% (PER 6.4%). The next section has the newest figures.
+
 All 198,061 NST words were read with the old and the new files: one differs, `guðrún` (ð and ú are folded before the
 lookup). In 4,000 Tatoeba sentences 275 word types read differently, nearly all
 names, loans and compounds outside NST.
+
+## Vowels next to r, soft g, unstressed o; the scoring fold (2026-12-23)
+
+All figures here are development figures: words of WikiPron `dan_latn_narrow` with sha256 % 5 != 0. The errors of a third of them (1,900) were not read, but both parts were scored with every
+candidate, so the second column is no blind test. "old fold" is
+`tools/collapse_da.py` as it was, so its row shows the change of the readings alone; the new fold changes the measure, not the readings.
+
+| fold | 3,811 words read while working, before / after | 1,900 words put aside, before / after |
+|---|---|---|
+| old, without the new lines | 70.8% / **78.2%** (PER 6.9 / 5.2) | 71.3% / **76.6%** (PER 6.5 / 5.3) |
+| new | 78.3% / **87.0%** (PER 4.8 / 3.0) | 80.8% / **87.4%** (PER 4.3 / 2.9) |
+| new, with ɶ / œ and ʌ / ɒ / ɔ kept apart | 75.4% / **84.7%** (PER 5.4 / 3.5) | 77.5% / **85.1%** (PER 5.0 / 3.3) |
+| new, with a / æ / ɑ / ɐ kept apart too | 69.6% / **76.8%** (PER 6.9 / 5.2) | 70.9% / **76.9%** (PER 6.4 / 5.0) |
+
+So of the 87.4% on the words put aside, 10.8 points come from the new lines of the fold, and the readings themselves gained 5.3 points in the old measure and 6.6 in the new one.
+Frequency-weighted (new fold): 92.4% to 93.7% on the words read, 91.3% to 92.1% on those put aside.
+
+espeak-ng 1.52 on the 5,711 words: 10.2% with the old fold, 11.8% with the new one.
+
+What was wrong, by size, and what was done (`finish` in `src/da.rs`; words set right / made wrong on the 3,811 words that were read, then on the 1,900 that were not):
+
+| cause | done | read | put aside |
+|---|---|---|---|
+| /ɛ/ before r written ɛ | `æ` in *værk*, *stjerne*, *jordbær*; a long one stays (*vejr*, *kær*, *kærlig*, *svært*) | +110 -6 | +38 -3 |
+| /eː/ after r written eː | `ɛː` (*tre*, *grene*), `aː` for æ before soft d (*græde*) | +52 -1 | +27 -1 |
+| /ø/ after r written ø | `œ` (*rød*, *tryk*) | +49 -1 | +18 -0 |
+| unstressed o (and ov, oy) written ɐ, the symbol of -er | `ʌ` (*kontakt*, *frokost*, *virksomhed*, *orlov*) | +41 -0 | +28 -0 |
+| ø after r written ʌ, the vowel of *tøj* | `ɶ` (*grøn*, *drøv*) | +25 -0 | +4 -0 |
+| no j from soft g after a long vowel | `aːj ɛːj eːj` (*kage*, *læge*, *sag*), not in *dag* | +21 -1 | +13 -1 |
+| `tj` | `tɕ` (*tjene*) | +10 -0 | +0 -1 |
+| -rre with a long vowel; ɐ̯ before o; -eri with ə; -sinds-, *tusind* with e; be- inside a word with ə | short vowel + ɐ̯ (*herre*); `ʁ` (*erotik*); `ɐ` (*rytteri*); `ə`; `e` (*forberede*) | +21 -1 | +3 -0 |
+
+Added after a review, almost unseen by the usual score because the fold joins ɶ = œ and ʌ = ɒ = ɔ (words won / lost with those kept apart, on the words read; put aside 83.8% to 85.1%):
+
+* /œ/ before the r-vowel is `ɶ` (*gør*, *gøre*, *første*, *større*), row *gør* of the comparison table: +29 -18. The words lost are rows in the conventions that write œ there (Grønnum, Wikipedia).
+* *ov* is `ɒw` (*over*, *skov*, *orlov*): +35 -1. The tables have no row for it and give `ʌ` for the vowel of *måtte*; the list has ɒ in 41 of the 46 words
+  read where we had `ʌw`, and so has Wiktionary (*skov*, *dog*). *vogn* goes with them (Wiktionary `ˈʋɒwˀn`; the list has ɔ in its compounds). *vågen*, *vågne* have ɔː there, which NST
+  shortens: left as `ʌw`.
+* *og* inside a numeral has one form, the `ʌ` of the word (*fireogtyve* `fˈiːɐʌtˈyːvə`); NST has ʌw in most and ɐ in 22, 25, 75 and some ordinals.
+* *lov*, *loven*, *lovene* and compounds are the law (`lˈɒw`, Wiktionary), not forms of *love*, to promise; *love* itself stays the verb, though it is also the plural of the noun.
+  *vært*, the host, has the short vowel `æ`; the long one of the neuters in *-ært* comes with stød (*svært*).
+* *end* is `ɛn` (it had the vowel of *en*) and *siger* `ˈsiːɐ` (Wiktionary), *bær* `bæɐ̯`, the noun, not the imperative `bɛɐ̯ˀ` of *bære* (Help:IPA/Danish; the list has it otherwise, one word lost).
+* *er* is `æɐ̯`: Help:IPA/Danish writes it with the vowel of *bær*, which is `æ` in Basbøll and Den Danske Ordbog. The list writes `ɛɐ̯` and `ɛɒ̯̽` (the second in the narrow signs in which
+  *bær* has ɛ), so the word now counts as wrong. It is one word, but 8% of the running words read: the frequency-weighted figure on them falls from 93.7% to 85.4%. The figures of the table
+  above are without this change (with it 86.9% instead of 87.0% on the words read, the same on those put aside).
+* Not changed: *her* `heɐ̯ˀ` (the list has e and ɛ), *den* and *om* without stød (the unstressed forms; no source opened gives them a stød).
+
+Sources: the tables "Morphophoneme-phoneme-phone correspondence" and "Schwa-assimilation" of https://en.wikipedia.org/wiki/Danish_phonology (after Basbøll 2005 and
+Grønnum 2005) and "Comparison of transcription schemes" of https://en.wikipedia.org/wiki/Help:IPA/Danish, which sets the symbols of Basbøll, Den Danske Ordbog, Grønnum and
+others side by side. The vowels next to r have the values of Basbøll and Den Danske Ordbog; the symbols as a whole follow no single one of them (`tɕ` is Grønnum's, `ɐ` for -er is
+Basbøll's where the dictionary has ʌ, `aː` is Molbæk Hansen's). ʌ and ɐ in unstressed syllables are two symbols more than two sounds: the article calls them usually merged. The dictionary's own site does not allow automated reading and was not opened.
+
+The fold: the reference list mixes these conventions, sometimes within one word. One sound in two spellings by the tables: the marks on soft d, `tsʰ` for tˢ, `iːi` for iːə, `ɒ̯ ʌ̯` for the
+r-vowel, `ɪ̯ ʊ̯` for j w, `ɒ̽` for ʌ, `ʁæ` (Grønnum) for `ʁɛ`, `r` and devoiced `χ` for ʁ, final `ʌ` for -er.
+
+Lines that are a judgement, because the list's sign has more than one reading:
+
+* A syllabic consonant is schwa + consonant or consonant + schwa. After another consonant it is read əC (*gammel*, *hesten*); -Ce words written so (*ende*, *hende*, *bange*, *penge*)
+  are lost. `ll̩ ðð̩` are read lə, ðə (*lille*, *spidde*); *biddet*, *brødet* are lost. `ð̩ð̩` is -ede; *hovedet* is lost. After a vowel it is read lə, nə, ðə, mə (*side*, *time*): by the
+  spelling that is an even guess, *nået*, *troet*, *pigen* are lost. These lines together are the largest part of the new measure: without them 82.2% instead of 87.4% on the words put aside.
+* `m̩` after p b f v m and `ŋ̩` after k ɡ ŋ are ən (*hoppen*, *pakken*); *hjemme*, *penge* written so are lost.
+* `ʊ` after a long vowel is read və (*leve*); it is also the wə of *tåge*, *borge*, which is lost.
+
+Older joins that hide differences: ɐ = a (= æ = ɑ), so that -er equals -a (*tuber*, *tuba*); ɶ = œ; ʌ = ɒ = ɔ. The third and fourth rows above show what they are worth.
+
+Not folded: `e` for ɛ in some rows (38 words), medial `ʌ` for -er- (about 15), ð / d in -et (13), ʋ / w between vowels (11).
+
+Stød is not a large cause: in the words that agree otherwise it is the same in 96% (3,180 of 3,312, before the review). Stress is not marked in the list.
+
+Also: *cd*, *wc*, *dvd*, *sms* are read letter by letter (they came out as `kd`, `vk`); *time*, *timer* are hours, not the English word (NST has the English reading first).
+
+Left: English names and loans NST or the trees read as Danish (*tight*, *grape*), final `ɒ` of *lektor*, *censor* (`ɐ` in the list, eight words, no source),
+the stød and secondary stress of *tidlige*, *nødvendige* (NST has them in all such adjectives, the list in none of eight), words where the list has a second everyday form (*blev* `blewˀ`, *meget*).
 
 ## Word accuracy (2026-12-15)
 
@@ -81,3 +156,24 @@ ordinals up to 100 (`24. december` fireogtyvende, `100. gang` hundrede), `d.` be
 
 Not modelled: weak forms of function words in running speech, stød in derived and inflected words outside the
 lexicon.
+
+## 2026-12-23
+
+* The short front vowels after *r* are lowered: /ɛ/ `a` (*ret* `ʁad`, *frem* `fʁamˀ`), /e/ `ɛ` (*ringer* `ʁɛŋɐ`); not before the r-vowel (extended the same day, see above). Wikipedia "Danish
+  phonology" (after Grønnum 2005, Basbøll 2005); NST writes the vowel without it, so the "exact" figures against NST above are those of the version before.
+* *og* `ʌ`, *også* `ˈʌsə`, the first forms of Wiktionary; NST has the full `ʌw`.
+* *etc.* is *et cetera*; *NSA-manden* spells the acronym.
+* WikiPron `dan_latn_narrow`, 5,711 words with sha256 % 5 != 0, `tools/collapse_da.py`: 853 right before, 882 after.
+
+## More readings (2026-12-23)
+
+- `USA` is said by letters (`ˌuˌɛsˈa`; Danish Wiktionary).
+
+## Numerals of rulers and centuries
+
+`Christian IV` and `Christian 4.` are den fjerde, `XIX århundrede` nittende (`src/rulers.rs`). Sources: https://lex.dk/punktum (Margrethe 2. is an ordinal),
+https://da.wikipedia.org/wiki/Christian_4. ("Christian den Fjerde").
+
+## 2026-12-23: faults of the text pass
+
+frk. frøken; `3,50 kr.` with the coin apart. `kl` without its point is klokken before a number; `1/4 liter` is en kvart liter, `1/4 svarede` en fjerdedel.

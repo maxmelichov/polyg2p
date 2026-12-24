@@ -1,0 +1,135 @@
+// Mansaka (Davao de Oro, Philippines), Latin spelling.
+// Sources: G. and T. Svelmoe, Notes on Mansaka Grammar (1974), section on the sounds (archive.org, Rosetta Project, https://archive.org/details/rosettaproject_msk_phon-1); E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Mansaka" (transcribed).
+// Vowels a i o u; o and u are two letters and two sounds. The glottal stop is not written at all; the source says it is lost everywhere but before a pause, so none is added.
+// Short vowels, which distinguish a few words, are not written either. Stress is not described.
+// 0 is read in Tagalog; this is our choice, no source for the language says so.
+name = Mansaka
+alias = minansaka msk-ph
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+thousands = ,
+numbers = tl
+
+[classes]
+V = a e i o u á é í ó ú à è ì ò ù â ê î ô û ā ē ī ō ū ë ã
+C = b c d f g h j k l m n ñ p q r s t v w x y z
+VP = a e i o u
+
+[pre]
+ꞌ > ʼ
+
+[map]
+
+a > a
+e > e
+i > i
+o > o
+u > u
+á > ˈa
+à > a ʔ
+â > ˈa ʔ
+é > ˈe
+è > e ʔ
+ê > ˈe ʔ
+í > ˈi
+ì > i ʔ
+î > ˈi ʔ
+ó > ˈo
+ò > o ʔ
+ô > ˈo ʔ
+ú > ˈu
+ù > u ʔ
+û > ˈu ʔ
+b > b
+d > d
+h > h
+k > k
+l > l
+m > m
+n > n
+p > p
+s > s
+t > t
+w > w
+g > ɡ
+ng > ŋ
+ngg > ŋ ɡ
+r > ɾ
+y > j
+// letters of loans and names, as in Filipino
+c > k
+ch > t͡ʃ
+f > p
+j > d͡ʒ
+ñ > ɲ
+q > k
+v > b
+x > k s
+z > s
+ts > t͡ʃ
+sh > ʃ
+c > s / _[eiéí]
+qu > k / _[eiéí]
+- > 0
+- > ʔ / {C}_{V}
+ʼ > ʔ
+ʼ > 0 / #_
+
+[stress]
+none
+
+[num]
+1: isa
+2: dowa
+3: toro
+4: opat
+5: lima
+6: unum
+7: pito
+8: waro
+9: siyam
+10: samporo[ aw >>]
+20: karowaan[ aw >>]
+30: katlowan[ aw >>]
+40: kaopatan[ aw >>]
+50: karimaan[ aw >>]
+60: kaunuman[ aw >>]
+70: kapitowan[ aw >>]
+80: kawarowan[ aw >>]
+90: kasiyaman[ aw >>]
+100: sanggatos[ aw >>]
+200: <%n< gatos[ aw >>]
+1000: sang mararan[ aw >>]
+2000: <%n< mararan[ aw >>]
+%n
+2: dowang
+3: =%main=
+
+[letters]
+a = ej
+b = bi
+c = si
+d = di
+e = i
+f = ef
+g = d͡ʒi
+h = ejt͡ʃ
+i = aj
+j = d͡ʒej
+k = kej
+l = el
+m = em
+n = en
+o = ow
+p = pi
+q = kju
+r = ar
+s = es
+t = ti
+u = ju
+v = vi
+w = dabolju
+x = eks
+y = waj
+z = zi

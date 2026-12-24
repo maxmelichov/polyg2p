@@ -1,5 +1,6 @@
 // Iban (jaku Iban), Sarawak spelling.
-// Sources: Wikipedia "Iban language" (sounds, spelling); omniglot.com, numbers in Iban.
+// Sources: Wikipedia "Iban language" (sounds, spelling); E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Iban"; 0 is
+// the Malay word. From 1,000,000 on the digits are read.
 // ch is t͡ʃ, e is ə. The spelling does not write the glottal stop after a last vowel (mata, padi / akaʔ, anuʔ) and does not
 // separate e and ə. i and u before a last ng, k are said iə, uə. Stress on the penult.
 name = Iban
@@ -18,6 +19,10 @@ L = aː eː iː oː uː
 S = i̯ u̯ e̯ o̯
 N = a e i o u aː eː iː oː uː
 K = p b t d k ɡ m n ŋ ɲ l r s h f x ʃ w j ʔ z c ɟ t͡ʃ d͡ʒ mː nː ŋː ɲː pː tː cː kː sː lː rː
+
+[pre]
+// the saltillo letter and the phonetic sign for the glottal stop
+[ꞌʔ] > ʼ
 
 [map]
 
@@ -94,17 +99,14 @@ kg kˈilo
 200: << ratus[ >>]
 1000: seribu[ >>]
 2000: << ribu[ >>]
-1000000: sejuta[ >>]
-2000000: << juta[ >>]
-1000000000: sebilion[ >>]
-2000000000: << bilion[ >>]
+1000000: =%none=
 
 [symbols]
 % = peratus
 & = enggau
 + = tambah
 € = euro
-$ = ringgit
+$ = dolar
 
 [letters]
 a = a
@@ -133,3 +135,13 @@ w = we
 x = eks
 y = je
 z = zet
+
+[units]
+// words: no source found for this language, borrowed: the Indonesian (iba: Malay) words (Unicode CLDR, id and ms)
+km = kilometer
+m = meter
+cm = sentimeter
+mm = milimeter
+kg = kilogram
+g = gram
+l = liter

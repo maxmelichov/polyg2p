@@ -1,0 +1,145 @@
+// Algonquin (Anicinàbemowin; Quebec and Ontario, Canada), in the Cuoq spelling with or without marks of length; 8 and ȣ are read as w.
+// Sources: Wikipedia "Algonquin language" (tables letter = IPA, aspiration, nasal vowels, stress) and French Wikipedia "Algonquin" (letters, unaspirated stops);
+// "Numeral Systems of the World's Languages" (E. Chan), "Algonquin" (R. Spielmann 1994): the numbers.
+// tc is t͡ʃ, c ʃ, dj d͡ʒ, j ʒ; communities that write ch sh zh y are read as well (ch as t͡ʃ). A grave or acute accent or a doubled letter is a long vowel; the mark is
+// optional, and words without it are read short. p t k are aspirated except between vowels and after m n. A vowel is nasal before nd ndj ng nh nj nz; the n is not
+// said before z and j (kìgònz [kiːɡõːz]).
+// Old texts (Malhiot) write p t k tc s c for the voiced sounds too: this cannot be seen from the spelling.
+// Stress: feet from the left (weak + strong; a long vowel is a foot, a last weak syllable is strong); the main stress is on the third foot from the end.
+// 0 is read in English; this is our choice, no source for the language says so.
+name = Algonquin
+alias = anicinabemowin algonquin-ca
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-ca
+apostrophe = ʼ
+
+[classes]
+S = ʌ ɪ ʊ e
+L = aː iː oː eː
+NL = ãː ĩː õː ẽː
+NS = ʌ̃ ĩ õ ẽ
+V = {S} {L} {NS} {NL}
+C = b d ɡ d͡ʒ z ʒ p t k pʰ tʰ kʰ t͡ʃ s ʃ m n w j h ʔ f l ɾ v
+W = a à á e è é i ì í o ò ó u
+
+[text]
+[8ȣȢ] > w / {letter}_ | _{letter}
+
+[pre]
+[âā] > à
+[êē] > è
+[îī] > ì
+[ôō] > ò
+ï > i
+// i is the sound y next to a vowel at the start of a word and after a vowel
+ii > ì
+i > y / {W}_ | #_{W}
+
+[map]
+a > ʌ
+à > aː
+á > aː
+aa > aː
+e > e
+è > eː
+é > eː
+ee > eː
+i > ɪ
+ì > iː
+í > iː
+o > ʊ
+ò > oː
+ó > oː
+oo > oː
+u > ʊ
+b > b
+c > ʃ
+ch > t͡ʃ
+tc > t͡ʃ
+tch > t͡ʃ
+d > d
+dj > d͡ʒ
+g > ɡ
+h > h
+j > ʒ
+k > k
+m > m
+n > n
+p > p
+s > s
+sh > ʃ
+t > t
+w > w
+y > j
+z > z
+zh > ʒ
+ʼ > ʔ
+- > 0
+// letters of names
+f > f
+l > l
+q > k
+r > ɾ
+v > v
+x > k s
+
+[post]
+{L}n > {NL} / _[zʒh]
+{S}n > {NS} / _[zʒh]
+{L} > {NL} / _n(d|d͡ʒ|ɡ)
+{S} > {NS} / _n(d|d͡ʒ|ɡ)
+p > pʰ
+t > tʰ
+k > kʰ
+pʰ > p / {V}_[wj]?{V} | [mn]_
+tʰ > t / {V}_[wj]?{V} | [mn]_
+kʰ > k / {V}_[wj]?{V} | [mn]_
+
+[stress]
+none
+
+[final]
+%{L} > ˌ{L}
+%{NL} > ˌ{NL}
+%{V} > ˌ{V} / _{C}*#
+%{S} >> ˌ{S} / %{S}{C}*_ | %{NS}{C}*_
+%{NS} >> ˌ{NS} / %{S}{C}*_ | %{NS}{C}*_
+ˌ{V} > ˈ{V} / _{C}*%{V}?{C}*ˌ{V}{C}*%{V}?{C}*ˌ{V}{C}*%{V}?{C}*#
+ˌ{V} > ˈ{V} / #{C}*%{V}?{C}*_{C}*%{V}?{C}*#
+ˌ{V} > ˈ{V} / #{C}*%{V}?{C}*_{C}*%{V}?{C}*ˌ{V}{C}*%{V}?{C}*#
+
+[num]
+// no word for zero was found; the hundreds from 300 on are built like 200 and the tens
+%card
+1: pedjik
+2: nidjin
+3: nisin
+4: niwin
+5: nanan
+6: nigodwatcin
+7: nidjwatcin
+8: nianeniwin
+9: cagidatcin
+10: midatcin[ acitc >>]
+20: nidjidana[ acitc >>]
+30: <%times<midana[ acitc >>]
+60: <%times< midana[ acitc >>]
+100: midaso midana[ acitc >>]
+200: <%times< midaso midana[ acitc >>]
+1000: kitci midaso midana[ acitc >>]
+2000: << kitci midaso midana[ acitc >>]
+%times
+2: nidjo
+3: niso
+4: nio
+5: nano
+6: nigodwaso
+7: nidjwaso
+8: nianenio
+9: cagidaso
+
+[symbols]
+& = acitc
++ = acitc

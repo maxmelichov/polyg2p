@@ -1,0 +1,173 @@
+// Alacatlatzala Mixtec (Tuʼun Savi; Guerrero, Mexico) in the common Mixtec alphabet: ch = [t͡ʃ], x = [ʃ], ñ = [ɲ], ꞌ = [ʔ], ku before a vowel = [kʷ], nd = one consonant, n at the end
+// of a word or syllable = a nasal vowel; v = [w] before a, else [β]. Tone: á high, a̱ low, no mark = middle (no sign is given).
+// n before a stop belongs to the next syllable (nd ng nk), as syllables end only in a vowel or the glottal stop.
+// Vowels after m n ñ are always nasal, which is not written and is added here; the nasal runs over like vowels and ʔ between them (Zylstra: "throughout couplets").
+// The spelling hides: stress, on the first of the last two syllables of the stem, not counting the pronouns written on at the end, is not shown.
+// Sources: C. Zylstra, "Phonology and morphophonemics of the Mixtec of Alacatlatzala, Guerrero" (1980: sounds, tones, syllables, stress); INALI and Ve'e Tuʼun Savi, "Norma de escritura del Tuʼun Savi (idioma mixteco)" (in Spanish: letters with their phonemes for all varieties,
+// tones, nasal vowels); es.wikipedia "Lenguas mixtecas" (letters, line below for low tone).
+// Numbers: as the New Testament in this language writes them in words (as Matthew 14:17, 15:36, Mark 5:13, Luke 2:37, John 21:11, Acts 27:37, Revelation
+// 13:18; 9 in Matthew 20:3; https://ebible.org/details.php?id=mim), put together by the same pattern. Hundreds and thousands are Spanish loans. Zero is
+// Spanish.
+name = Alacatlatzala Mixtec
+alias = mixteco-alacatlatzala mim-mx
+script = Latn
+thousands = ,
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+v = a á a̱ e é e̱ i í i̱ o ó o̱ u ú u̱
+vu = a á a̱ e é e̱ i í i̱ o ó o̱
+K = b f h l m n ñ p r s v w x y z
+V = a e i o u aː eː iː oː uː
+N = ã ẽ ĩ õ ũ ãː ẽː ĩː õː ũː
+
+[text]
+[‑-] > 0 / {letter}_{letter}
+
+[pre]
+[ꞌʔ‘´] > ʼ
+̲ > ̱
+
+[map]
+a > a
+an > ã / _{K} | _# | _ʼ~{v}
+aa > aː
+aan > ãː / _{K} | _# | _ʼ~{v}
+á > a˥
+án > ã˥ / _{K} | _# | _ʼ~{v}
+áá > aː˥
+áán > ãː˥ / _{K} | _# | _ʼ~{v}
+a̱ > a˩
+a̱n > ã˩ / _{K} | _# | _ʼ~{v}
+a̱a̱ > aː˩
+a̱a̱n > ãː˩ / _{K} | _# | _ʼ~{v}
+e > e
+en > ẽ / _{K} | _# | _ʼ~{v}
+ee > eː
+een > ẽː / _{K} | _# | _ʼ~{v}
+é > e˥
+én > ẽ˥ / _{K} | _# | _ʼ~{v}
+éé > eː˥
+één > ẽː˥ / _{K} | _# | _ʼ~{v}
+e̱ > e˩
+e̱n > ẽ˩ / _{K} | _# | _ʼ~{v}
+e̱e̱ > eː˩
+e̱e̱n > ẽː˩ / _{K} | _# | _ʼ~{v}
+i > i
+in > ĩ / _{K} | _# | _ʼ~{v}
+ii > iː
+iin > ĩː / _{K} | _# | _ʼ~{v}
+í > i˥
+ín > ĩ˥ / _{K} | _# | _ʼ~{v}
+íí > iː˥
+íín > ĩː˥ / _{K} | _# | _ʼ~{v}
+i̱ > i˩
+i̱n > ĩ˩ / _{K} | _# | _ʼ~{v}
+i̱i̱ > iː˩
+i̱i̱n > ĩː˩ / _{K} | _# | _ʼ~{v}
+o > o
+on > õ / _{K} | _# | _ʼ~{v}
+oo > oː
+oon > õː / _{K} | _# | _ʼ~{v}
+ó > o˥
+ón > õ˥ / _{K} | _# | _ʼ~{v}
+óó > oː˥
+óón > õː˥ / _{K} | _# | _ʼ~{v}
+o̱ > o˩
+o̱n > õ˩ / _{K} | _# | _ʼ~{v}
+o̱o̱ > oː˩
+o̱o̱n > õː˩ / _{K} | _# | _ʼ~{v}
+u > u
+un > ũ / _{K} | _# | _ʼ~{v}
+uu > uː
+uun > ũː / _{K} | _# | _ʼ~{v}
+ú > u˥
+ún > ũ˥ / _{K} | _# | _ʼ~{v}
+úú > uː˥
+úún > ũː˥ / _{K} | _# | _ʼ~{v}
+u̱ > u˩
+u̱n > ũ˩ / _{K} | _# | _ʼ~{v}
+u̱u̱ > uː˩
+u̱u̱n > ũː˩ / _{K} | _# | _ʼ~{v}
+b > b
+c > k
+c > s / _[eiéíēī]
+ch > t͡ʃ
+cu > kʷ / _{vu}
+d > d
+f > f
+g > ɡ
+gu > ɡ / _[eiéíēī]
+h > h
+j > h
+k > k
+ku > kʷ / _{vu}
+l > l
+ll > j
+m > m
+n > n
+n > ŋ / _[gkq] | _c~h
+ñ > ɲ
+p > p
+qu > k / _[eiéíēī]
+q > k
+r > ɾ
+rr > r
+s > s
+t > t
+ts > t͡s
+v > β
+w > w
+x > ʃ
+y > j
+z > s
+ʼ > ʔ
+ʼ > 0 / #_
+ü > u
+v > w / _[aá] | _a̱
+
+[post]
+// a vowel after m n ñ is nasal
+{V} > {N} / [mnɲ]_
+// a nasal vowel makes a like vowel beside it nasal, also across ʔ: ñuʼu, kaʼan
+a >> ã / ã[˥˩]?ʔ?_
+e >> ẽ / ẽ[˥˩]?ʔ?_
+i >> ĩ / ĩ[˥˩]?ʔ?_
+o >> õ / õ[˥˩]?ʔ?_
+u >> ũ / ũ[˥˩]?ʔ?_
+a << ã / _[˥˩]?ʔ?ã
+e << ẽ / _[˥˩]?ʔ?ẽ
+i << ĩ / _[˥˩]?ʔ?ĩ
+o << õ / _[˥˩]?ʔ?õ
+u << ũ / _[˥˩]?ʔ?ũ
+
+[stress]
+none
+
+[words]
+// Spanish "and" and "hundred"
+y i
+ciento sjento
+
+[num]
+%card
+1: ñii
+2: o̱vi̱
+3: u̱ni̱
+4: ko̱mi̱
+5: o̱ꞌo̱n
+6: i̱ño̱
+7: u̱xa̱
+8: o̱na̱
+9: i̱i̱n
+10: u̱xu̱[ >>]
+15/15: xa̱ꞌo̱n[ >>]
+20/20: o̱ko̱[ >>]
+40/20: << si̱ko̱[ >>]
+100: ñii ciento[ >>]
+200: << ciento[ >>]
+1000: ñii mil[ >>]
+2000: << mil[ >>]
+1000000: =%none=

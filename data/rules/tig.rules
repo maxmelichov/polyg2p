@@ -1,16 +1,18 @@
-// Tigre in fidel. Letter values written from general knowledge, no source opened; checked against the dev part of the
+// Tigre in fidel. Sounds as in Wikipedia "Tigre language" (its a and long a are ɐ and a here); checked against the dev part of the
 // gold (kaikki.org extract); number words checked in Tatoeba sentences (CC BY). First order ɐ, fourth a.
 // The sixth order is a bare consonant or has ɨ, which the script does not show: ɨ opens a cluster at the start of a word, stands
 // between the second and third of three consonants and before a last consonant that is more sonorous than the one before it
 // (እግር ʔɨɡɨr, but ከልብ kɐlb). Consonant length is not written and not predicted. Stress on the last syllable but one.
 // Numbers: Wikipedia "Tigre language", section Numerals, and Chan's "Numeral Systems of the World's Languages"
 // (Numeralbank copy), "Tigre" (R. Hetzron); the spellings ዕስረ ወሐምስ, ምእት, አልፍ, ሚልዮን as in the Tatoeba sentences.
+// 0 is read in Tigrinya; this is our choice, no source for the language says so.
 name = Tigre
 alias = tig
 script = Ethi
 status = indicative
 decimal = ነጥብ
 thousands = ,
+numbers = ti
 apostrophe = ʼ
 
 [classes]

@@ -4,9 +4,9 @@ Wiesemann's spelling. á ʌ, é ɛ, ó ɔ, y ɨ, ỹ ʌ̃, g ŋ, s ʃ, f ɸ. Nas
 
 Notation (`tools/collapse_kgp.py`): quality of nasal vowels, nasal j, r, atonic e/o.
 
-No numbers: no list with a clear source.
+Numbers: own words for 0 to 3, above that Portuguese, as speakers use them (U. Wiesemann in Chan's "Numeral Systems of the World's Languages").
 
-Sources: Wikipedia (Kaingang language, vowels after Jolkesky 2009).
+Sources: Wikipedia (Kaingang language, vowels after Jolkesky 2009); Portuguese Wikipedia "Língua caingangue" (letter table after Wiesemann, numbers).
 
 ## Scores
 

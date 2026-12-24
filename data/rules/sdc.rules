@@ -1,0 +1,211 @@
+// Sassarese (sassaresu, turritanu) in the official spelling of the city of Sassari (2022); older spellings without its accents are read too.
+// Sources: Comune di Sassari, "Standard ortografico sassarese", table 6 (letters to phones and phonemes) and the notes on accents and z;
+// Italian Wikipedia "Lingua sassarese" (sounds of lth sth rth, lch sch rch). Numbers: the table of the standard.
+// l r s before th are the lateral fricative ɬ, before dh ɮ; lch rch sch are xx, lgh rgh sgh ɣɣ. z is ts at the start and after a consonant,
+// long dz between vowels, zz long ts. gn gl sc are long after a vowel. dd is written dd, the city pronunciation (ɖɖ in the province).
+// é ó are closed; è ò and a stressed e o without an accent are open (the rule of the standard). Written as phonemes: b d ɡ v also where they
+// are spirants between vowels. Stress: the written accent, else the penult.
+name = Sassarese
+alias = sdc-it turritano
+script = Latn
+gold = sdc_latn_broad
+decimal = vírghula
+
+[classes]
+V = a e i o u à è é ì í ò ó ù ú
+A = a e o u à è é ò ó ù ú
+C = b c d f g h j k l m n p q r s t v w x z
+F = e i è é ì í
+
+[pre]
+' > 0
+
+[map]
+a > a
+à > ˈa
+á > ˈa
+b > b
+c > k
+c > t͡ʃ / _{F}
+ci > t͡ʃ / _{A}
+cc > kk
+cc > tt͡ʃ / _{F}
+cci > tt͡ʃ / _{A}
+ch > k
+cch > kk
+chj > c
+cchj > cc
+ghj > ɟ
+gghj > ɟɟ
+d > d
+e > e
+è > ˈɛ
+é > ˈɘ
+f > f
+g > ɡ
+g > d͡ʒ / _{F}
+gi > d͡ʒ / _{A}
+gg > ɡɡ
+gg > dd͡ʒ / _{F}
+ggi > dd͡ʒ / _{A}
+gh > ɡ
+ggh > ɡɡ
+gn > ɲɲ / {V}_
+gn > ɲ
+gl > ʎʎ / {V}_i
+gl > ʎ / _i
+gli > ʎʎ / {V}_{A}
+gli > ʎ / _{A}
+h > 0
+i > i
+i > i / #{C}_{A}# | #{C}{C}_{A}#
+i > j / {C}_{A} | {V}_{V} | #_{A}
+ì > ˈi
+í > ˈi
+j > j
+k > k
+l > l
+lch > xx
+rch > xx
+sch > xx
+lgh > ɣɣ
+rgh > ɣɣ
+sgh > ɣɣ
+lth > ɬt
+rth > ɬt
+sth > ɬt
+ldh > ɮd
+rdh > ɮd
+sdh > ɮd
+m > m
+n > n
+o > o
+ò > ˈɔ
+ó > ˈɵ
+p > p
+q > k
+r > r
+s > s
+s > z / {V}_{V} | _[bdgmnvlr]
+ss > ss
+sc > ʃʃ / {V}_{F}
+sc > ʃ / _{F}
+sci > ʃʃ / {V}_{A}
+sci > ʃ / _{A}
+sg > ʒ / _{F}
+sgi > ʒ / _{A}
+t > t
+u > u
+u > w / q_ | g_{V}
+ù > ˈu
+ú > ˈu
+v > v
+w > w
+x > ks
+y > i
+z > t͡s
+z > dd͡z / {V}_{V}
+z > dd͡z / {V}_[rl]
+zz > tt͡s
+
+[post]
+n > ŋ / _[kɡ]
+
+[stress]
+penult
+
+[final]
+ˈe > ˈɛ
+ˈo > ˈɔ
+ɘ > e
+ɵ > o
+
+[words]
+// voiced z at the start, named as exceptions by the standard
+è ɛ
+zeru d͡zˈɛru
+zèru d͡zˈɛru
+zona d͡zˈɔna
+zàinu d͡zˈainu
+
+[clitics]
+lu la li l un una di da a in cun pa par e o chi mi ti si vi ni no se cumenti i
+
+[num]
+%card
+0: zèru
+1: unu
+2: dui
+3: tré
+4: quattru
+5: zincu
+6: séi
+7: setti
+8: óttu
+9: nóbi
+10: dézi
+11: òndizi
+12: dòdizi
+13: trédizi
+14: quattòrdhizi
+15: quíndizi
+16: sédizi
+17: dizassetti
+18: dizóttu
+19: dizannóbi
+20: vinti
+21: vintunu
+22: vinti>%u>
+28: vintóttu
+29: vinti>%u>
+30: trenta
+31: trentunu
+32: trenta>%u>
+38: trentóttu
+39: trenta>%u>
+40: quaranta
+41: quarantunu
+42: quaranta>%u>
+48: quarantóttu
+49: quaranta>%u>
+50: zinquanta
+51: zinquantunu
+52: zinquanta>%u>
+58: zinquantóttu
+59: zinquanta>%u>
+60: sessanta
+61: sessantunu
+62: sessanta>%u>
+68: sessantóttu
+69: sessanta>%u>
+70: settanta
+71: settantunu
+72: settanta>%u>
+78: settantóttu
+79: settanta>%u>
+80: ottanta
+81: ottantunu
+82: ottanta>%u>
+88: ottantóttu
+89: ottanta>%u>
+90: nobanta
+91: nobantunu
+92: nobanta>%u>
+98: nobantóttu
+99: nobanta>%u>
+100: zentu[ e >>]
+120: zentubinti
+121/100: zentu e >>
+200: <<zèntu[ e >>]
+1000: milli[ e >>]
+2000: <<míria[ e >>]
+1000000: un mirioni[ e >>]
+2000000: << mirioni[ e >>]
+%u
+0: =%card=
+3: ddré
+4: gguattru
+5: =%card=
+
+[symbols]
+& = e

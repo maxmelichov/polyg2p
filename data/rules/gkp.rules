@@ -1,0 +1,195 @@
+// Guinea Kpelle (Guerzé, Kpɛlɛwoo), the national alphabet of Guinea of 1989; the older letters è ë ö bh gh ny nh dy are read too.
+// Sources: French Wikipedia "Alphabet national guinéen" and "Kpelle (langue)" (old and new letters, nasal vowels, tone accents); PHOIBLE inventories 1514
+// (after Konoshenko 2009) and 754 (after Hartell 1993) for the sounds.
+// ɠ = [ɣ]: both inventories have [ɣ] and no implosive g. hw = [hʷ] (754; the other writes hv), nw = [ŋʷ]. j, the older dy, is [dʲ] (754; the other has [dz]).
+// A vowel with a tilde, or a vowel + n before a consonant or at the end of a word, is nasal. The three tones are left out of the usual spelling and not guessed;
+// written ones are read (French Wikipedia "Kpèllé (langue)": ˥ acute, ˩ grave, ˥˩ circumflex; mid without a mark), except è, the older letter for ɛ.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Guinea Kpelle", spelled as in the Universal Declaration (pou kɔu
+// hweelɛ); how hundreds and thousands join the rest (kɔu, like the smaller ones) is not attested; a million is read as a thousand thousands. No word for zero was found. Letter names are the French ones, as in wo.rules.
+// 0 is read in French; this is our choice, no source for the language says so.
+name = Guinea Kpelle
+alias = kpelle guerze guerzé kpɛlɛwoo
+script = Latn
+numbers = fr
+status = unmeasured
+
+[classes]
+// w is not in C: n + w is the letter nw (kɔnwɔ)
+C = b c d f g h j k l m n ɲ ŋ p r s t v x y z ɓ ɗ ɠ
+T = 1 3 5
+
+[pre]
+[ǝә] > ə
+ε > ɛ
+è > ɛ
+ë > ə
+ö > ɔ
+á > a1
+à > a3
+â > a5
+é > e1
+ê > e5
+í > i1
+ì > i3
+î > i5
+ó > o1
+ò > o3
+ô > o5
+ú > u1
+ù > u3
+û > u5
+́ > 1
+̀ > 3
+̂ > 5
+// the tone stands behind a long vowel and behind the n of a nasal one
+a{T}a > aa{T} / _~{T}
+e{T}e > ee{T} / _~{T}
+ɛ{T}ɛ > ɛɛ{T} / _~{T}
+ə{T}ə > əə{T} / _~{T}
+i{T}i > ii{T} / _~{T}
+o{T}o > oo{T} / _~{T}
+ɔ{T}ɔ > ɔɔ{T} / _~{T}
+u{T}u > uu{T} / _~{T}
+{T}n > n{T} / _{T}?# | _{T}?{C}
+bh > ɓ
+gh > ɠ
+nh > ŋ
+ny > ɲ / _[aeɛəioɔu]
+dy > j
+ɉ > j
+// hwweelɛ: a doubled letter of the text
+hww > hw
+
+[map]
+// one-character ũ õ with the acute
+ṹ > ũ˥
+ṍ > õ˥
+ṹũ > ũː˥
+1 > ˥
+3 > ˩
+5 > ˥˩
+a > a
+e > e
+ɛ > ɛ
+ə > ə
+i > i
+o > o
+ɔ > ɔ
+u > u
+aa > aː
+ee > eː
+ɛɛ > ɛː
+əə > əː
+ii > iː
+oo > oː
+ɔɔ > ɔː
+uu > uː
+an > ã / _{T}?# | _{T}?{C}
+aan > ãː / _{T}?# | _{T}?{C}
+en > ẽ / _{T}?# | _{T}?{C}
+een > ẽː / _{T}?# | _{T}?{C}
+ɛn > ɛ̃ / _{T}?# | _{T}?{C}
+ɛɛn > ɛ̃ː / _{T}?# | _{T}?{C}
+ən > ə̃ / _{T}?# | _{T}?{C}
+əən > ə̃ː / _{T}?# | _{T}?{C}
+in > ĩ / _{T}?# | _{T}?{C}
+iin > ĩː / _{T}?# | _{T}?{C}
+on > õ / _{T}?# | _{T}?{C}
+oon > õː / _{T}?# | _{T}?{C}
+ɔn > ɔ̃ / _{T}?# | _{T}?{C}
+ɔɔn > ɔ̃ː / _{T}?# | _{T}?{C}
+un > ũ / _{T}?# | _{T}?{C}
+uun > ũː / _{T}?# | _{T}?{C}
+ã > ã
+ẽ > ẽ
+ɛ̃ > ɛ̃
+ĩ > ĩ
+õ > õ
+ɔ̃ > ɔ̃
+ũ > ũ
+b > b
+ɓ > ɓ
+c > t͡ʃ
+d > d
+ɗ > ɗ
+f > f
+g > ɡ
+gb > ɡ͡b
+gw > ɡʷ
+ɠ > ɣ
+h > h
+hw > hʷ
+j > dʲ
+k > k
+kp > k͡p
+kw > kʷ
+l > l
+m > m
+n > n
+nw > ŋʷ / _[aeɛəioɔu]
+n > ŋ / #_g
+ɲ > ɲ
+ŋ > ŋ
+p > p
+r > r
+s > s
+t > t
+v > v
+w > w
+x > x
+y > j
+z > z
+- > 0
+' > 0
+
+[stress]
+none
+
+[num]
+%card
+1: taaŋ
+2: hweelɛ
+3: haaba
+4: naaŋ
+5: lɔɔli
+6: mɛi da
+7: mɛi hweelɛ
+8: mɛi haaba
+9: mɛi naaŋ
+10: pou[ kɔu >%unit>]
+20: pou <<[ kɔu >%unit>]
+100: nwuŋ tɔnɔ[ kɔu >>]
+200: nwuŋ <<[ kɔu >>]
+1000: waa tɔnɔ[ kɔu >>]
+2000: waa <<[ kɔu >>]
+%unit
+1: tanɔŋ
+2: =%card=
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = d͡ʒe
+h = aʃ
+i = i
+j = d͡ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

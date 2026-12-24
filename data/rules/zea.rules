@@ -1,0 +1,274 @@
+// Zeelandic (Zeêuws), the spelling of the "Zeêuwse Schriefwiezer" (Stichting Zuudwest 7), which most texts follow.
+// Sources: "Schriefwiezer" (uusvantzeeuws.nl, 2023) and "Zeeuwse spelling" (encyclopedievanzeeland.nl): what ae ao aa aè eê oô oa ì ù è à ò iee oee aeu g h
+// stand for; Zeelandic Wikipedia "Zeêuws" (chart of the short and long vowels: i y u ɪ ʏ ə ɔ æ ɑ, iː yː uː eː øː oː ɛː ɑː ɒː; weak g; au/ou ei ui);
+// English Wikipedia "Zeelandic" (eê ɪə, oô ʊə, ae ɛː, no h). The rest is spelled as Dutch, as the Schriefwiezer says: open and closed syllables,
+// final b d v z = p t f s, stress on the root (English Wikipedia "Dutch phonology").
+// g is a weak velar ɣ, between ɣ and h; h is silent and not written, so a written h (hemeênte, writers from Goeree) is ɦ.
+// Numbers: 1 to 10, 20, 30 in the English Wiktionary; vuuftig, tachtentig, negentig, onderd, duuzend in articles of Zeelandic Wikipedia (Tweêde Weareldoorlog, Zeêland,
+// Zeêuws, Schouwen-Duveland, België); zestig in the Schriefwiezer, which says that s is heard, so it is written with s below; Zeelandic Wikipedia also has zesteg. Zero is the Dutch word. No source has the others in one spelling: they are read digit by digit.
+name = Zeelandic
+alias = zeeuws
+script = Latn
+status = unmeasured  // no public word list with transcriptions
+
+[classes]
+V = a e i o u y é è ê ë í ì ï ó ò ô ö á à â ú ù û ü ə
+FV = a e i o u y é è ê ë í ì ï ó ò ô ö á à â ú ù û ü
+C = b c d f g h j k l m n p q r s t v w x z χ š ŋ
+// ch ng sch close the syllable
+LC = b c d f g h j k l m n p q r s t v w z
+ON = b d f g h j k l m n p r s t v w z š bl br dr dw fl fr gl gr kl kn kr kw pl pr sl sm sn sp st str spr spl tr tw vl vr wr zw sχ sχr
+PV = a aː ɑ ɑː æ ɛ ɛː e eː ə i iː ɪ ɪː ɪə̯ o oː ɔ ɔː ɒː u uː ʊ y yː ʏ øː œ
+K = p b t d k f v s z ʃ ʒ x ɣ ɦ m n ŋ l r j w ɡ
+B = b d v z ɣ
+P = p t f s x
+VL = p t k f s ʃ x
+
+[pre]
+['’ʼ`] > 0
+ch > χ
+isch > is / _(#|e#|en#)
+isχ > is / _(#|e#|en#)
+sj > š
+ck > kk
+ng > ŋ
+nk > ŋk
+tie > sie / {V}{C}*_#
+// prefixes with an unstressed vowel; e- of the participles (eweund, edae)
+e > ə / #(b|g|h)_{ON}~(e(n|r|l|s|t|m|ns|rs|ls)?#){FV} | #v_r{ON}~(e(n|r|l|s|t|m|ns|rs|ls)?#){FV} | #v_r{FV} | #_{ON}~(e~[uêi]){FV}{*}*(d|n|t|e|ae|aè)#
+// unstressed endings
+e > ə / {V}{C}+_# | {V}{C}+_(n|r|l|m|s|t|rs|ls|ns|re|le|ne|de|ste)# | #{C}?_#
+e > ə / {FV}{C}+_[rl]{V} | {FV}{C}+_[rln]({C}|tj){V} | (ei|ou|ie|oe|uu|eê|oô|ae|ao)_(r|n|rs|ns)?#
+e > ə / {FV}{C}+_(nis|lik)
+u > ə / {V}{C}+t_g#
+i > ə / {V}{C}+_(ke?|ks|kste|ge?|gen|gen)# | {V}{C}*l_kk?{V}
+
+[map]
+a > ɑ
+a > ɑː / _{LC}{V} | _#
+á > ɑː
+à > ɑ
+â > ɑː
+aa > ɑː
+aai > ɑːi̯
+ae > ɛː
+aei > ɛːi̯
+aeu > ɛːu̯
+aeuw > ɛːu̯
+aeuw > ɛːu̯ w / _{V}
+aè > ɪː
+ao > ɒː
+aoi > ɒːi̯
+ai > ɑi̯
+au > ɔu̯
+auw > ɔu̯
+auw > ɔu̯ w / _{V}
+e > æ
+e > eː / _{LC}{FV} | _{LC}ə | _#
+é > eː
+è > æ
+ê > ɪ ə̯
+êe > ɪ ə̯
+êê > ɪ ə̯
+eê > ɪ ə̯
+eêu > ɪ ə̯ u̯
+êeu > ɪ ə̯ u̯
+eêuw > ɪ ə̯ u̯
+êeuw > ɪ ə̯ u̯
+eêuw > ɪ ə̯ u̯ w / _{V}
+êeuw > ɪ ə̯ u̯ w / _{V}
+ee > eː
+eeu > eːu̯
+eeuw > eːu̯
+eeuw > eːu̯ w / _{V}
+ë > ə
+ei > ɛi̯
+eu > øː
+ə > ə
+i > ɪ
+i > i / _{LC}{V} | _# | _{V}
+í > i
+ì > ɪ
+ï > i
+ie > i
+iee > iː
+ieu > iu̯
+ieuw > iu̯
+ieuw > iu̯ w / _{V}
+ij > ɛi̯
+ij > ə / l_[kə]
+o > ɔ
+o > oː / _{LC}{V} | _#
+ó > oː
+ò > ɔ
+ô > ʊ ə̯
+ôo > ʊ ə̯
+ôô > ʊ ə̯
+oô > ʊ ə̯
+oôi > ʊ ə̯ i̯
+oo > oː
+ooi > oːi̯
+oa > ɔː
+oe > u
+oee > uː
+oei > ui̯
+oi > ɔi̯
+ou > ɔu̯
+ouw > ɔu̯
+ouw > ɔu̯ w / _{V}
+ö > œ
+u > ʏ
+u > y / _{LC}{V} | _#
+ú > y
+ù > ʏ
+û > y
+ü > y
+uu > y
+uui > yi̯
+ui > œy̯
+y > i
+b > b
+bb > b
+c > k
+c > s / _[eiy]
+χ > x
+χs > k s
+d > d
+dd > d
+dt > t
+f > f
+ff > f
+g > ɣ
+gg > ɣ
+h > ɦ
+h > 0 / {V}_({C}|#)
+j > j
+k > k
+kk > k
+l > l
+ll > l
+m > m
+mm > m
+n > n
+nn > n
+ŋ > ŋ
+ŋk > ŋ k
+ŋg > ŋ
+p > p
+pp > p
+ph > f
+q > k
+qu > k w
+r > r
+rr > r
+s > s
+ss > s
+š > ʃ
+t > t
+tt > t
+th > t
+v > v
+vv > v
+w > w
+wr > v r / #_
+ww > w
+x > k s
+z > z
+zz > z
+zj > ʒ
+
+[post]
+{B} > {P} / _# | _{VL}
+// -n after a consonant is a syllable (roepn), ŋ after k
+kn > k ŋ̩ / _#
+n > n̩ / {K}_#
+n > n / ({PV}|r|l|n)_#
+l > l̩ / {K}_#
+l > l / (r|l|w|j)_#
+
+[stress]
+2 / #(b|ɣ|ɦ)ə{*}*_
+2 / #və(r){*}*_
+2 / #ə{*}*_
+initial
+
+[words]
+et ət
+e ə
+de də
+me mə
+te tə
+ze zə
+je jə
+we wə
+en æn
+den dən
+d'n dən
+// the e of the last syllable is weak
+onderd ˈɔndərt
+duuzend dˈyzənt
+
+[clitics]
+'t 'n 'k 's t n k s m d een dat a an as at bie d'r daer da is in mee mae maer mie noe of oe om op toet uut va van vò vo wier mi is bin ei
+
+[num]
+0: nul
+1: eên
+2: tweê
+3: drie
+4: vier
+5: vuuf
+6: zes
+7: zeven
+8: acht
+9: negen
+10: tien
+11: =%none=
+20: twintig
+21: =%none=
+30: dertig
+31: =%none=
+50: vuuftig
+51: =%none=
+60: sestig
+61: =%none=
+80: tachtentig
+81: =%none=
+90: negentig
+91: =%none=
+100: onderd
+101: =%none=
+200/100: << onderd
+201: =%none=
+300/100: << onderd
+301: =%none=
+400/100: << onderd
+401: =%none=
+500/100: << onderd
+501: =%none=
+600/100: << onderd
+601: =%none=
+700/100: << onderd
+701: =%none=
+800/100: << onderd
+801: =%none=
+900/100: << onderd
+901: =%none=
+1000: duuzend
+1001: =%none=
+2000/1000: << duuzend
+2001: =%none=
+3000/1000: << duuzend
+3001: =%none=
+4000/1000: << duuzend
+4001: =%none=
+5000/1000: << duuzend
+5001: =%none=
+6000/1000: << duuzend
+6001: =%none=
+7000/1000: << duuzend
+7001: =%none=
+8000/1000: << duuzend
+8001: =%none=
+9000/1000: << duuzend
+9001: =%none=

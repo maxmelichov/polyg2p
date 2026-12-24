@@ -1,0 +1,196 @@
+// Yangben (Nuasue, Nukalonge; Cameroon), the spelling with seven vowel letters.
+// Sources: V. L. Boyd, "The phonological systems of the Mbam languages of Cameroon" (Leiden, 2015), 2.8 (18 consonants, nine vowels, of which the spelling writes
+// seven; vowels of the two sets i e o u and ɪ ɛ a ɔ ʊ do not mix in a root, and prefixes follow it; prenasal ⁿd ᵐb ᵑg; two tones); the alphabet of the Unicode CLDR;
+// Wikipedia "General Alphabet of Cameroon Languages" (c t͡ʃ, ny ɲ, ŋ, doubled vowels long, tone marks), for the letters that Boyd's table has no sound for (c v b d alone).
+// i u are read ɪ ʊ in a word with a ɛ ɔ and without e o, as Boyd's sets have it (kitɔŋ is kɪtɔŋ); mixed words keep i u.
+// A written tone mark is read (˥ acute, ˩ grave, ˧ macron); a syllable without a mark gets no sign. Vowels lost at the end of a phrase are not marked.
+// Numbers: V. L. Boyd in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Yangben": by twenties, with 10 and 15; the vowels ʊ ɪ written u i. Hundreds and thousands from 3 on follow the
+// pattern of 200 and 2000.
+// Zero: no word in the sources, the French one is read.
+name = Yangben
+alias = yav-cm nuasue nuasuɛ nukalonge
+script = Latn
+status = unmeasured
+numbers = fr
+
+[classes]
+V = a e ɛ i o ɔ u
+T = 1 2 3 4 5
+C = b c d f g h j k l m n ŋ p q r s t v w x y z
+W = i I u U
+
+[pre]
+[’ʼ‘ʻꞌ`´] > '
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+ń > n1
+ḿ > m1
+́ > 1
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+ǹ > n3
+̀ > 3
+ā > a2
+ē > e2
+ī > i2
+ō > o2
+ū > u2
+̄ > 2
+ǎ > a4
+ě > e4
+ǐ > i4
+ǒ > o4
+ǔ > u4
+ň > n4
+̌ > 4
+â > a5
+ê > e5
+î > i5
+ô > o5
+û > u5
+̂ > 5
+// the mark of a long vowel stands on its first letter
+a{T}a > aa{T}
+e{T}e > ee{T}
+ɛ{T}ɛ > ɛɛ{T}
+i{T}i > ii{T}
+o{T}o > oo{T}
+ɔ{T}ɔ > ɔɔ{T}
+u{T}u > uu{T}
+11 > 1
+33 > 3
+[ε] > ɛ
+i > I / [aɛɔ]{*}*_ | _{*}*[aɛɔ]
+u > U / [aɛɔ]{*}*_ | _{*}*[aɛɔ]
+I > i / [eo]{*}*_ | _{*}*[eo]
+U > u / [eo]{*}*_ | _{*}*[eo]
+
+[map]
+1 > ˥
+2 > ˧
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+a > a
+e > e
+ɛ > ɛ
+i > i
+o > o
+ɔ > ɔ
+u > u
+I > ɪ
+U > ʊ
+aa > aː
+ee > eː
+ɛɛ > ɛː
+ii > iː
+oo > oː
+ɔɔ > ɔː
+uu > uː
+II > ɪː
+UU > ʊː
+b > b
+c > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+l > l
+m > m
+m > ɱ / _{T}*[fv]
+n > n
+n > ŋ / _{T}*[kg]
+ny > ɲ
+ŋ > ŋ
+p > p
+q > k
+r > r
+s > s
+t > t
+v > v
+w > w
+x > ks
+y > j
+z > z
+' > 0
+
+[stress]
+none
+
+[words]
+zero zeʁˈo
+
+[num]
+%spellout
+0: zero
+1: pùmòm
+2: mándɛ̀
+3: matát
+4: ménì
+5: mátàn
+6: màtíndàt
+7: màtíndàt né mwè
+8: mánà-mànɛ́
+9: mánà-mànɛ́ né mwè
+10: mát[ >%n>]
+15/15: pùnyò[ >%n>]
+20/20: nìtín[ >%n>]
+40/20: ètín <%e<[ >%n>]
+100/100: àmbàk òmóm[ >%n>]
+200/100: ìmbàk íy<%a<[ >%n>]
+600/100: ìmbàk <<[ >%n>]
+1000: nùkɔ́n[ >%n>]
+2000/1000: nùkɔ́n nw<%a<[ >%n>]
+6000/1000: nùkɔ́n <<[ >%n>]
+1000000: =%none=
+%e
+2: àndɛ́
+3: àtát
+4: énì
+%a
+2: àndɛ́
+3: àtát
+4: énì
+5: àtàn
+%n
+1: nò pùmòm
+2: nà mándɛ̀
+3: nà matát
+4: nè ménì
+5: nà =%spellout=
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

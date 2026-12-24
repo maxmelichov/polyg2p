@@ -1,0 +1,147 @@
+// Patep (Mumeng group, Morobe Province, Papua New Guinea), the spelling of the New Testament.
+// Sources: K. Adams and L. Lauck, "A tentative phonemic statement of Patep" (1975; Rosetta Project, archive.org: table of phonemes, sounds and letters); "Dialect survey of the Mumeng dialect chain" (Pacific Linguistics A-63: ɨ, c, the
+// prenasalised stops); Wikipedia "Patep language"; E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Patep" (L. Vissering, 2005). b d g are mb nd ŋɡ (mp nt ŋk at the end of a word), v β, x ɣ, z ndz, c ʔ, ɨ a short ə, ng ŋ; ê ô are e o, e o are ɛ ɔ.
+// y or i after a consonant and before a vowel marks a palatal one, w or u a rounded one. Double vowels are long.
+name = Patep
+alias = patep mumeng-patep
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > a
+e > ɛ
+ê > e
+i > i
+o > ɔ
+ô > o
+u > u
+ɨ > ə
+aa > aː
+ee > ɛː
+êê > eː
+ii > iː
+oo > ɔː
+ôô > oː
+uu > uː
+b > mb
+b > mp / _#
+c > ʔ
+d > nd
+d > nt / _#
+g > ŋ ɡ
+g > ŋ k / _#
+h > h
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+ny > nʲ
+p > p
+s > s
+t > t
+v > β
+x > ɣ
+w > w
+y > j
+z > n d͡z
+py > pʲ
+pi > pʲ / _[aeouêôɨ]
+pw > pʷ
+pu > pʷ / _[aeiêôɨ]
+by > mbʲ
+bi > mbʲ / _[aeouêôɨ]
+bw > mbʷ
+bu > mbʷ / _[aeiêôɨ]
+ty > tʲ
+ti > tʲ / _[aeouêôɨ]
+dy > ndʲ
+di > ndʲ / _[aeouêôɨ]
+vy > βʲ
+vi > βʲ / _[aeouêôɨ]
+my > mʲ
+mi > mʲ / _[aeouêôɨ]
+mw > mʷ
+mu > mʷ / _[aeiêôɨ]
+ni > nʲ / _[aeouêôɨ]
+kw > kʷ
+ku > kʷ / _[aeiêôɨ]
+gw > ŋɡʷ
+gu > ŋɡʷ / _[aeiêôɨ]
+ngw > ŋʷ
+ngu > ŋʷ / _[aeiêôɨ]
+- > 0
+// letters that occur only in names and loanwords
+f > f
+j > d͡ʒ
+q > k
+r > ɾ
+
+[stress]
+none
+
+[num]
+%card
+0: siro
+1: ti
+2: yuu
+3: yon
+4: yuu dɨ yuu
+5: vɨgê vɨlu
+6: vɨgê vɨlu dɨ sec ti
+7: vɨgê vɨlu dɨ sec yuu
+8: vɨgê vɨlu dɨ sec yon
+9: vɨgê vɨlu dɨ sec yuu dɨ yuu
+10: vɨgê yuu
+11: vɨgê yuu dɨ tô mɨ la ti
+12: vɨgê yuu dɨ tô mɨ la yuu
+13: vɨgê yuu dɨ tô mɨ la yon
+14: vɨgê yuu dɨ tô mɨ la yuu dɨ yuu
+15: vɨgê yuu dɨ vɨxa vɨlu
+16: vɨgê yuu dɨ vɨxa vɨlu dɨ sec ti
+17: vɨgê yuu dɨ vɨxa vɨlu dɨ sec yuu
+18: vɨgê yuu dɨ vɨxa vɨlu dɨ sec yon
+19: vɨgê yuu dɨ vɨxa vɨlu dɨ sec yuu dɨ yuu
+20: kehe ti
+21: =%none=
+40: kehe yuu
+41: =%none=
+60: kehe yon
+61: =%none=
+100: kehe vɨgê vɨlu
+101: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

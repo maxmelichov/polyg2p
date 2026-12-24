@@ -1,0 +1,159 @@
+// Eastern and Central Arrernte (Alice Springs, Santa Teresa; Northern Territory, Australia), the modern spelling of the Institute for Aboriginal Development.
+// Sources: N. Broad in E. Chan, "Numeral Systems of the World's Languages", "Eastern Arrernte" (table of sounds and table of the letters; stress on the first vowel after a consonant);
+// N. Thieberger, "Paper and talk" (Canberra 1995), page 107 (chart of the letters); M. Turpin, "Have you ever wondered why Arrernte is spelt the way it is?" (Central Land Council):
+// we before a consonant sounds as oo in foot, u as or, the e at the end is a weak vowel; Wikipedia "Arrernte language" (nasals with a stop before them, voiced stops after nasals),
+// "Kaytetye language" (h is ɰ, e is schwa).
+// A w after a consonant is part of it (kw = kʷ); pm tn tnh rtn tny kng are nasals with a stop before them. The a at the start of a word is short and dull (ʌ in every transcription
+// of Broad and Turpin). ty is written c, much like English j. The Hermannsburg spelling of Western Arrarnta is another one and is not read by this file.
+// Numbers: 1 and 2 have words, "all other numbers are borrowed from English and pronounced as in English" (Broad).
+name = Eastern Arrernte
+alias = arrernte aranda
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-au
+
+[classes]
+S = p k c t̪ t ʈ pʷ kʷ cʷ t̪ʷ tʷ ʈʷ
+Z = b ɡ ɟ d̪ d ɖ bʷ ɡʷ ɟʷ d̪ʷ dʷ ɖʷ
+N = m ŋ ɲ n̪ n ɳ
+W = pʷ kʷ cʷ t̪ʷ tʷ ʈʷ mʷ ŋʷ ɲʷ n̪ʷ nʷ ɳʷ ʎʷ l̪ʷ lʷ ɭʷ ɻʷ rʷ jʷ w
+V = a ʌ ə i o ʊ
+C = {S} {Z} {N} {W} ʎ l̪ l ɭ ɻ r ɰ j b d ɡ f h v s z d͡ʒ e u
+
+[pre]
+[’ʼ‘`ʻꞌ] > '
+
+[map]
+a > ʌ / #_[bcdfghjklmnpqrstvwxyz]
+a > a
+e > ə
+i > i
+ey > i / _~[aeiu]
+u > ʊ / #_
+u > o
+p > p
+pw > pʷ
+k > k
+kw > kʷ
+ty > c
+tyw > cʷ
+tj > c
+tjw > cʷ
+th > t̪
+thw > t̪ʷ
+t > t
+tw > tʷ
+rt > ʈ
+rtw > ʈʷ
+m > m
+mw > mʷ
+ng > ŋ
+ngw > ŋʷ
+ny > ɲ
+nyw > ɲʷ
+nj > ɲ
+njw > ɲʷ
+nh > n̪
+nhw > n̪ʷ
+n > n
+nw > nʷ
+rn > ɳ
+rnw > ɳʷ
+pm > p m
+pmw > p mʷ
+kng > k ŋ
+kngw > k ŋʷ
+tny > c ɲ
+tnyw > c ɲʷ
+tnh > t̪ n̪
+tnhw > t̪ n̪ʷ
+thn > t̪ n̪
+thnw > t̪ n̪ʷ
+tn > t n
+tnw > t nʷ
+rtn > ʈ ɳ
+rtnw > ʈ ɳʷ
+ly > ʎ
+lyw > ʎʷ
+lj > ʎ
+ljw > ʎʷ
+lh > l̪
+lhw > l̪ʷ
+l > l
+lw > lʷ
+rl > ɭ
+rlw > ɭʷ
+r > ɻ
+rw > ɻʷ
+rr > r
+rrw > rʷ
+nth > n̪ t̪
+nthw > n̪ t̪ʷ
+nty > ɲ c
+ntyw > ɲ cʷ
+ntj > ɲ c
+ntjw > ɲ cʷ
+rnt > ɳ ʈ
+rntw > ɳ ʈʷ
+h > ɰ
+y > j
+yw > jʷ
+w > w
+' > 0
+- > 0
+// letters of names from English
+b > b
+c > k
+d > d
+f > f
+g > ɡ
+j > d͡ʒ
+o > o
+q > k
+s > s
+v > v
+x > k s
+z > z
+
+[post]
+// e after a rounded consonant and before another one
+ə > ʊ / {W}_{C}
+// a stop after a nasal is voiced
+{S} > {Z} / {N}_{V}
+
+[stress]
+first / {C}_
+
+[num]
+%card
+1: anyente
+2: atherre
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

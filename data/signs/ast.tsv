@@ -1,0 +1,24 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+eq	igual a		data/rules/ast.rules
+plus	más		data/rules/ast.rules
+minus	menos		data/rules/ast.rules
+percent	per cientu		data/rules/ast.rules
+degc	grau Celsius|graos Celsius	forms: one|other	CLDR 50 common/main/ast.xml
+degf	grau Fahrenheit|graos Fahrenheit	forms: one|other	CLDR 50 common/main/ast.xml
+deg	grau|graos	forms: one|other	CLDR 50 common/main/ast.xml; data/rules/ast.rules
+at	arroba		data/rules/ast.rules
+amp	y		CLDR 50 common/main/ast.xml; data/rules/ast.rules
+sq2	metru cuadráu|metros cuadraos	forms: one|other	CLDR 50 common/main/ast.xml
+cube	metru cúbicu|metros cúbicos	forms: one|other	CLDR 50 common/main/ast.xml
+decimal	coma		data/rules/ast.rules
+thousands	.		CLDR 50 common/main/ast.xml
+date_order	dmy		CLDR 50 common/main/ast.xml
+date_form	{d} {month}[ de {year}]		data/dates.txt
+months	de xineru;de febreru;de marzu;d’abril;de mayu;de xunu;de xunetu;d’agostu;de setiembre;d’ochobre;de payares;d’avientu		CLDR 50 common/main/ast.xml
+weekdays	llu|ll=llunes;mar|ma=martes;mié|mi=miércoles;xue|xu=xueves;vie|vi=vienres;sáb|sá=sábadu;dom|do=domingu		CLDR 50 common/main/ast.xml
+duration_form	{h} hores {m} minutos	hour forms: one|other hora|hores; minute forms: one|other minutu|minutos	CLDR 50 common/main/ast.xml
+abbr	e.C.=enantes de Cristu;d.C.=después de Cristu	eras	CLDR 50 common/main/ast.xml
+million_abbr	M=millón|millones	forms: one|other	CLDR 50 common/main/ast.xml
+usd	dólar|dólares	forms: one|other	corrected: word after a number; data/rules/ast.rules
+eur	euro|euros	forms: one|other	CLDR 50 common/main/ast.xml; data/rules/ast.rules
+gbp	llibra|llibres	forms: one|other	corrected: word after a number; data/rules/ast.rules

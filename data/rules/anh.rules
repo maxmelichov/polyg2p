@@ -1,0 +1,84 @@
+// Nend (Madang Province, Papua New Guinea), the spelling of the Bible translation.
+// Sources: Wikipedia "Nend language" (consonants p t tʃ dʒ k kʷ, ᵐb ⁿd ⁿz ⁿdʒ ᵑk ᵑɡ ᵑɡʷ, v s z h m n ŋ w l j; vowels i ɨ u e o a), in the letters of the same table.
+// mb nd nz nj ŋg are a nasal and a voiced sound, ch is t͡ʃ, j d͡ʒ, ŋ and ɨ as in IPA. ñ is not in the table; K. Harris, "Nend Grammar Essentials" (Rosetta Project pages, archive.org) has it as a letter of
+// its own among 24 consonants, without a value on the page opened; it is read ɲ, its value in other spellings of the country.
+// Stress is not described in the source.
+// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Nend
+alias = nend angaua
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i ɨ o u
+C = b c d f g h j k l m n ñ ŋ p q r s t v w x y z
+
+[map]
+a > a
+e > e
+i > i
+ɨ > ɨ
+o > o
+u > u
+b > b
+c > k
+ch > t͡ʃ
+d > d
+g > ɡ
+gw > ɡʷ
+h > h
+j > d͡ʒ
+k > k
+kw > kʷ
+l > l
+m > m
+n > n
+ñ > ɲ
+ŋ > ŋ
+p > p
+r > r
+s > s
+t > t
+v > v
+w > w
+y > j
+z > z
+- > 0
+// letters that occur only in names and loanwords
+f > f
+q > k
+x > ks
+
+[stress]
+none
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

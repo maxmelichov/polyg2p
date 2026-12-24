@@ -1,0 +1,151 @@
+// Amarakaeri (Arakmbut, a variety of Harakmbut; Peru), in the spelling of the dictionary, the New Testament and the school books of SIL: nasal
+// vowels underlined (a̱ e̱), hu for w, j for h, ' for the glottal stop. The letters of the official alphabet (ä ë ï ö ü, w, h, mb nd dn gn ng) are read too.
+// Sources: R. Tripp, "Diccionario Amarakaeri-Castellano" (SIL, Serie Lingüística Peruana 34, 1995), "Ortografía y guía de pronunciación" (page scanned
+// by the Rosetta Project, archive.org): b = mb; d = nd at the start of a syllable, dn at its end; g after an oral vowel gn, after a nasal vowel the n of
+// "pan" (ŋ); hu as in Huánuco; s before io = sh; t before i = ch; u unrounded, between i and u; double vowels are long; stress on the second last syllable.
+// A. Van Linden, "Harakmbut" (2023, HAL): the same variants of m n ŋ beside oral and nasal vowels, their phonetic values [dn] [ɡŋ] [nd] [mb], n
+// also [n] behind a nasal vowel, i beside a vowel a glide, silent there after t and s, e o open [ɛ ɔ]. H. Helberg, "Mbaisik" (1996), "Indicaciones sobre el alfabeto": h marks the edge
+// of a syllable, tt and kk are long.
+// A vowel behind m n ñ (huadakda mene) counts as nasal only where the spelling underlines it. The voicing of p t k between vowels is a tendency (Van Linden) and is not written.
+// Inflectional endings do not count for the stress; the spelling does not show them, so the rule of the dictionary (second last syllable) is used.
+// Numbers: 1 to 5 as in Chan's "Numeral Systems of the World's Languages" (A. Van Linden, R. Tripp; IPA in [words]); most speakers do not count further and use Spanish numbers above
+// five, so those are Spanish here. The hand and foot phrases up to 20 are left out.
+name = Amarakaeri
+alias = harakmbut arakmbut harakbut
+script = Latn
+thousands = ,
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ always
+decimal = púnto
+minus = ménos
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[classes]
+V = a e i o u ä ë ï ö ü á é í ó ú
+N = ä ë ï ö ü
+K = b c d f g h j k l m n ñ p q r s t v w x y z ʼ
+
+[pre]
+a̱ > ä
+e̱ > ë
+i̱ > ï
+o̱ > ö
+u̱ > ü
+y̱ > y
+̱ > 0
+ã > ä
+ẽ > ë
+ĩ > ï
+õ > ö
+ũ > ü
+nb > mb
+// d at the end of a syllable: D after an oral vowel, n after a nasal one
+nd > D / {V}_#
+dn > D
+d > n / {N}_(#|{K})
+d > D / {V}_(#|{K})
+gn > g
+g > ŋ / {N}_
+
+[map]
+a > a
+e > ɛ
+i > i
+i > i̯ / [aeoäëö]_(#|{K})
+i > j / _~i{V}
+o > ɔ
+u > ɨ
+// an accent, in Spanish names and number words
+á > ˈa
+é > ˈɛ
+í > ˈi
+ó > ˈɔ
+ú > ˈu
+ä > ã
+ë > ɛ̃
+ï > ĩ
+ö > ɔ̃
+ü > ɨ̃
+aa > aː
+ee > ɛː
+ii > iː
+oo > ɔː
+uu > ɨː
+ää > ãː
+ëë > ɛ̃ː
+ïï > ĩː
+öö > ɔ̃ː
+üü > ɨ̃ː
+ʼ > ʔ
+b > mb
+mb > mb
+c > k
+c > s / _[eiëï]
+ch > t͡ʃ
+d > nd
+nd > nd
+D > dn
+D > d / _d
+f > f
+g > ɡŋ / {V}_
+g > ŋ
+g > ɡ / #_
+ng > ŋ
+ŋ > ŋ
+h > h
+hu > w / _{V}
+j > h
+k > k
+l > l
+m > m
+n > n
+ñ > ɲ
+p > p
+q > k
+qu > k / _[ei]
+r > ɾ
+s > s
+s > ʃ / _i
+si > ʃ / _[aeouäëöü]
+sh > ʃ
+t > t
+t > t͡ʃ / _[iï]
+ti > t͡ʃ / _[aeouäëöü]
+v > b
+w > w
+x > ks
+y > j
+z > s
+
+[stress]
+penult
+
+[words]
+// Spanish "and"
+y i
+// Spanish signs
+ciénto sjˈento
+púnto pˈunto
+cóma kˈoma
+ménos mˈenos
+pór poɾ
+nógchinda nˈɔŋt͡ʃinda
+bótta mbˈɔtːaʔ
+bápa mbˈapaʔ
+wabáneg wambˈaʔnɛŋ
+
+[symbols]
+% = pór ciénto
+
+[num]
+%main
+1: nógchinda
+2: bótta
+3: bápa
+4: bótta bótta
+5: wabáneg

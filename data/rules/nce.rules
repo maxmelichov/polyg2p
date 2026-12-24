@@ -1,0 +1,90 @@
+// Yale or Yadë (Sandaun Province, Papua New Guinea), the spelling of the Bible texts.
+// Sources: Wikipedia "Yalë language" (table of sounds with their letters after A. Aannested 2020); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Yale" (C. Campbell: number words in IPA).
+// f is ɸ, j d͡ʑ, l a flap ɺ (the d of the language between vowels), ë ɛ against e, y j; dd is a trilled r. Stress is not described there: none is marked.
+// Numbers count fives and tens (tobali ita joa 6, tobali afë uë 50).
+name = Yale
+alias = yale yade nagatman nagatiman
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e ë i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > a
+e > e
+ë > ɛ
+i > i
+o > o
+u > u
+b > b
+d > d
+dd > r
+f > ɸ
+g > ɡ
+h > h
+j > d͡ʑ
+k > k
+l > ɺ
+m > m
+n > n
+p > p
+s > s
+t > t
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+c > k
+q > k
+r > ɾ
+v > v
+x > ks
+z > z
+
+[stress]
+none
+
+[num]
+%card
+0: siro
+1: joa
+2: telë
+3: aona
+4: nilina
+5/5: tobali[ ita >>]
+10: << afë uë[ ita >>]
+20: << afë uë[ ita >>]
+100: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

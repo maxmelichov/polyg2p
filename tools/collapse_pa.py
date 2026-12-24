@@ -1,7 +1,8 @@
 """Punjabi: map polyg2p / espeak / WikiPron (broad) output to one broad phone set.
 
-Dropped: tone letters (the gold marks tone, polyg2p cannot write it), the reduced final schwa (ə̆, ᵊ),
-length, centring marks. Merged: ɑ/a/ä, ɪ/i, ʊ/u, ɦ/h, gemination (ː or doubled), ʃ/ʒ is kept.
+Dropped: tone letters (kept as high / low with PA_TONE=class), the reduced final schwa (ə̆, ᵊ),
+length, centring marks. Merged: ɑ/a/ä, ɪ/i, ʊ/u, ɦ/h, gemination (ː or doubled), the nasal mark on a
+vowel right before a nasal consonant, the glide between i and a vowel; ʃ/ʒ is kept.
 """
 import os
 import re
@@ -60,4 +61,6 @@ def collapse(s):
         s = s.replace(a, b)
     s = s.replace("ː", "")
     s = re.sub(r"(.H?)\1", r"\1", s)
+    s = re.sub(r"N(?=[nm])", "", s)  # a vowel before a nasal consonant is nasal by itself: ãːn = aːn
+    s = re.sub(r"ij(?=[aeouə])", "i", s)  # the glide between i and a vowel
     return s

@@ -1,0 +1,6 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/ie.tsv; number words: data/rules/ie.rules)
+2	05/08/2019	quin august du mill decinin	rows date_order date_form months
+2	12/10	decidu octobre	rows date_order date_form months
+4	8,3	ott comma tri	rows decimal
+5	20-25	duant til duantquin	rows range
+10	25 a.C.	duantquin ante Crist	rows abbr

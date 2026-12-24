@@ -1,0 +1,13 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/tt.tsv; number words: data/rules/tt.rules)
+1	7 + 8 = 15	җиде плюс сигез тигез унбиш	rows plus eq
+1	25%	егерме биш процент	rows percent
+1	50%	илле процент	rows percent
+1	#7	номер җиде	rows hash
+4	3,5	өч бөтен биш	rows decimal
+4	12,7	унике бөтен җиде	rows decimal
+9	5M	биш миллион	rows million_abbr
+9	3bn	өч миллиард	rows million_abbr
+9	5 €	биш евро	rows eur
+9	20 €	егерме евро	rows eur
+10	50 б.э.к.	илле безнең эрага кадәр	rows abbr
+10	100 б.э.к.	йөз безнең эрага кадәр	rows abbr

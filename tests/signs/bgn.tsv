@@ -1,0 +1,3 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/bgn.tsv; number words: data/rules/bgn.rules)
+1	25%	bist o panch darsad	rows percent
+1	8%	hasht darsad	rows percent

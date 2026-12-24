@@ -1,0 +1,83 @@
+// Aneme Wake (Oro and Central Provinces, Papua New Guinea), the spelling of the New Testament.
+// Source: H. and N. Weimer's words in phonetic notation (1977, 1978) in the ASJP Database, "Aneme Wake", beside the same words in the texts: aweka woman, wake mouth, daiwere big, yaisina all, and oraʔara mountain,
+// inaʔa fire, daʔaba path, written oraara, inaa, daaba.
+// Two equal vowels in a row have a glottal stop between them, which is not written; different vowels in a row are read as they stand (uʔa louse is written ua). Other letters have the value of the word list.
+// Stress is not described there.
+// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Aneme Wake
+alias = aneme-wake abia
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+aa > a ʔ a
+ee > e ʔ e
+ii > i ʔ i
+oo > o ʔ o
+uu > u ʔ u
+a > a
+e > e
+i > i
+o > o
+u > u
+b > b
+d > d
+f > f
+g > ɡ
+k > k
+m > m
+n > n
+r > ɾ
+s > s
+t > t
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+c > k
+h > h
+j > d͡ʒ
+l > l
+p > p
+q > k
+v > v
+x > ks
+z > z
+
+[stress]
+none
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

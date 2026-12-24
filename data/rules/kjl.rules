@@ -1,0 +1,146 @@
+// Kham of western Parbate (Khamkura; Rukum and Rolpa, Nepal), Devanagari.
+// Sources, read 2026-12-23: https://en.wikipedia.org/wiki/Kham_language, "Writing": the sound of every consonant letter and every vowel sign of Parbate Kham, "Case": the endings
+// -rə -kə -lə -tə -sə, -kin -tin. C. P. Wilde, Gamale Kham Phonology Revisited, with Devanagari-based Orthography and Lexicon, JSEALS 9 (2016),
+// http://hdl.handle.net/1885/109195 (Gamale and, after Budhā Magar, Takale): the ending -də is written द; the nasal sign before ङ belongs to it.
+// आ ɐ, अ ə, इ़ y, उ़ ɯ, ए़ ø (the dot also under the sign), ः breathy voice of the vowel (V̤), ॽ ʔ, ँ ं nasal and long; ॰ · ॱ ऽ length. ट ठ ड ढ are t tʰ d d, स ष s, च छ ज t͡s t͡sʰ d͡z,
+// ज़ z, व़ ɥ. घ ध भ झ ढ: the vowel behind them is breathy.
+// The dot under another consonant is not in the tables. In the number words it goes with the breathy vowel: ऩेब्लो, nehblo "two" in Numeralbank; it is read so.
+// The vowel in the letter: inside a word it is always read, for the texts write the groups of consonants out. At the end of a word the spelling is not clear: the endings
+// -də -kə -rə -lə -tə -sə -wə, ज़ zə and ब bə keep it, nouns like छ्याम do not. So it is read after द क र ल त स व ज़ ब and not after the other letters. Wrong for
+// nouns in those letters.
+// Length of the vowels is not written in most words.
+// Numbers: in the Numeralbank list only 1, 2, 3 are Kham, the rest is Nepali in a rough transcription: digits are read in Nepali.
+name = Kham (Western Parbate)
+alias = kham-magar khamkura parbate-kham
+script = Deva
+numbers = ne
+status = unmeasured
+thousands = ,
+
+[classes]
+C = क ख ग घ ङ च छ ज झ ञ ट ठ ड ढ ण त थ द ध न प फ ब भ म य र ल ळ व श ष स ह
+P = k kʰ ɡ ɡH ŋ t͡s t͡sʰ d͡z d͡zH n t tʰ d dH n t tʰ d dH n p pʰ b bH m j ɾ l l w ç s s h
+S = ा ि ी ु ू ृ े ै ो ौ ् ॅ ॉ
+K = k kʰ ɡ ŋ t͡s t͡sʰ d͡z n t tʰ d p pʰ b m j ɾ l w s ç h z ɥ ɬ ʍ n̥ m̥
+F = kʰ ɡ ŋ t͡s t͡sʰ d͡z n tʰ p pʰ m j h ɥ ɬ ʍ n̥ m̥
+O = ə ɐ i u e o y ɯ ø iː uː
+B = ə̤ ɐ̤ i̤ ṳ e̤ o̤ y̤ ɯ̤ ø̤ i̤ː ṳː
+N = ə̃ː ɐ̃ː ĩː ũː ẽː õː ỹː ɯ̃ː ø̃ː ĩː ũː
+BN = ə̤̃ː ɐ̤̃ː ĩ̤ː ṳ̃ː ẽ̤ː õ̤ː ỹ̤ː ɯ̤̃ː ø̤̃ː ĩ̤ː ṳ̃ː
+SV = ə ɐ i u e o y ɯ ø
+SB = ə̤ ɐ̤ i̤ ṳ e̤ o̤ y̤ ɯ̤ ø̤
+LV = əː ɐː iː uː eː oː yː ɯː øː
+LB = ə̤ː ɐ̤ː i̤ː ṳː e̤ː o̤ː y̤ː ɯ̤ː ø̤ː
+
+[text]
+[‌‍] > 0
+// the editors' middle dot and the abbreviation sign mark a long vowel
+· > ॱ / {letter}_
+॰ > ॱ / {letter}_
+
+[pre]
+ऴ > ळ
+क़ > क
+ख़ > ख
+ग़ > ग
+ज़ > ज़
+ड़ > ड
+ढ़ > ढ
+फ़ > फ
+य़ > य़
+
+// over the headline the anusvara stands for the nasal sign
+ं > ँ / [िीेैोौएईऐओऔइ]_
+
+[map]
+अ > ə
+आ > ɐ
+इ > i
+ई > iː
+उ > u
+ऊ > uː
+ऋ > ɾi
+ए > e
+ऐ > əj
+ओ > o
+औ > əw
+ा > ɐ
+ि > i
+ी > iː
+ु > u
+ू > uː
+ृ > ɾi
+े > e
+ै > əj
+ो > o
+ौ > əw
+ॉ > o
+ॅ > e
+इ़ > y
+ई़ > y
+ि़ > y
+ी़ > y
+उ़ > ɯ
+ऊ़ > ɯ
+ु़ > ɯ
+ू़ > ɯ
+ए़ > ø
+े़ > ø
+् > 0
+़ > H
+़ > HA / _~{S}
+ः > H
+ॱ > L
+ऽ > L
+ॽ > ʔ
+ँ > X
+ं > X
+ं > ŋ / _[कखगघ]
+ं > n / _[चछजझतथदधनटठडढण]
+ं > m / _[पफबभम]
+ँ > 0 / _ङ
+ं > 0 / _ङ
+{C} > {P}
+{C} > {P}A / _~({S}|़)
+ज़ > z
+ज़ > zA / _~{S}
+झ़ > zH
+झ़ > zHA / _~{S}
+व़ > ɥ
+व़ > ɥA / _~{S}
+न्ह > n̥
+न्ह > n̥A / _~{S}
+म्ह > m̥
+म्ह > m̥A / _~{S}
+ह्ल > ɬ
+ह्ल > ɬA / _~{S}
+ह्व > ʍ
+ह्व > ʍA / _~{S}
+क्ष > t͡sʰ
+क्ष > t͡sʰA / _~{S}
+ज्ञ > ɡj
+ज्ञ > ɡjA / _~{S}
+ऩ > nH
+ऩ > nHA / _~{S}
+ऱ > ɾH
+ऱ > ɾHA / _~{S}
+
+[post]
+// the vowel in the last letter
+A > 0 / {O}[LXH]*{F}H?_#
+A > ə
+// breathiness goes to the vowel, over w j l ɾ and the other marks
+{O} > {B} / H[wjlɾ]*_
+{O} > {B} / _[XL]*H
+H > 0
+{SV}L > {LV}
+{SB}L > {LB}
+L > 0
+jX > Xj
+wX > Xw
+{B}X > {BN}
+{O}X > {N}
+X > 0
+
+[stress]
+none

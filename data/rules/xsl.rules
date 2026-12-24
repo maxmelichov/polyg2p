@@ -2,10 +2,12 @@
 // tthʼ, acute = high tone, ogonek = nasal, e [ɛ], ə [e]. Low tone is not written and marked ˩. l between vowels is [ɮ].
 // k g x gh are fronted before e and i in speech; that is left out.
 // Sources: Wikipedia "Slavey language". No [num]: no checked list of number words above ten.
+// Digits are read in English; this is our choice, no source for the language says so.
 name = Slavey
 alias = slavey den scs
 script = Latn
 thousands = ,
+numbers = en-ca
 gold = xsl_latn_narrow
 status = indicative
 apostrophe = ʼ
@@ -18,6 +20,7 @@ T = ˥˩ ˩˥ ˥ ˩
 
 [pre]
 [ɂꞌʼ] > ʼ
+ǝ > ə
 ʔ > ʼ
 ɂ > ʼ
 

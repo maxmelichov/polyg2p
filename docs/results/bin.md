@@ -18,4 +18,7 @@ espeak-ng has no voice for the language.
 ## Known gaps
 
 * Tone is not in the spelling and is not written.
-* Numbers are not read: no checked source for the compound numerals was found.
+* Numbers go by twenties, from "Numeral Systems of the World's Languages" (Chan, Numeralbank copy) and the article titles of the Edo Declaration of Human Rights. 101 to 199 and most numbers above 200 have
+  no source and are read in English. No Edo word for zero was found; the English word is used (`ziro`), so that 101, 110 and 1001 differ.
+
+101 to 199, 201 to 999, 1,001 to 1,999 and the numbers above 2,000 are read in English; this is our choice, no source for the language says so.

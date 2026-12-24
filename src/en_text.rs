@@ -65,6 +65,39 @@ const STATES: [(&str, &str); 51] = [
     ("OK", "Oklahoma"), ("OR", "Oregon"), ("PA", "Pennsylvania"), ("RI", "Rhode Island"), ("SC", "South Carolina"), ("SD", "South Dakota"), ("TN", "Tennessee"), ("TX", "Texas"),
     ("UT", "Utah"), ("VT", "Vermont"), ("VA", "Virginia"), ("WA", "Washington"), ("WV", "West Virginia"), ("WI", "Wisconsin"), ("WY", "Wyoming"),
 ];
+/// The states as newspapers write them after a town (Mayfield, Ky.) or a party (D-Calif.); N.Y. and the like are in [`STATES`].
+const STATE_ABBR: [(&str, &str); 33] = [
+    ("Ala", "AL"), ("Ariz", "AZ"), ("Ark", "AR"), ("Calif", "CA"), ("Colo", "CO"), ("Conn", "CT"), ("Del", "DE"), ("Fla", "FL"), ("Ga", "GA"), ("Ill", "IL"), ("Ind", "IN"), ("Kan", "KS"),
+    ("Ky", "KY"), ("La", "LA"), ("Mass", "MA"), ("Md", "MD"), ("Mich", "MI"), ("Minn", "MN"), ("Miss", "MS"), ("Mo", "MO"), ("Mont", "MT"), ("Neb", "NE"), ("Nev", "NV"), ("Okla", "OK"),
+    ("Ore", "OR"), ("Pa", "PA"), ("Tenn", "TN"), ("Tex", "TX"), ("Va", "VA"), ("Vt", "VT"), ("Wash", "WA"), ("Wis", "WI"), ("Wyo", "WY"),
+];
+/// Words of business beside which 5m is five million.
+const BUSINESS: &[&str] = &[
+    "sales", "revenue", "revenues", "profit", "profits", "loss", "losses", "cost", "costs", "budget", "turnover", "income", "earnings", "funding", "debt", "investment", "invested", "raised", "worth", "paid",
+    "price", "sold", "population", "viewers", "users", "audience", "subscribers", "customers", "shares", "exports", "imports", "tax", "spending", "salary", "bid", "deal", "fee",
+];
+/// Words of length and sport beside which 5m is five metres.
+const LENGTH: &[&str] = &[
+    "pool", "long", "length", "deep", "depth", "high", "height", "tall", "wide", "width", "distance", "diameter", "radius", "ran", "run", "runs", "running", "runner", "swim", "swam", "swimming", "jump", "jumped",
+    "jumps", "jumping", "race", "races", "sprint", "sprinter", "hurdles", "freestyle", "relay", "walk", "walked", "dive", "dived", "diving", "climb", "climbed", "fell", "straight", "away", "below", "above",
+    "underwater", "stood", "stands", "standing", "km", "cm", "mm", "metre", "metres", "meter", "meters", "kilometres", "kilometers", "stretch", "rope", "wall", "tower", "tree", "bridge", "boat", "ship", "wave", "waves", "snow", "elevation",
+    "altitude", "fence", "cable", "throw", "threw", "track", "seconds", "stadium", "visibility", "range", "within", "north", "south", "east", "west",
+];
+/// Books of the Bible whose names are nothing else.
+const BOOKS: &[&str] = &[
+    "Genesis", "Exodus", "Leviticus", "Deuteronomy", "Chronicles", "Nehemiah", "Psalm", "Psalms", "Proverbs", "Ecclesiastes", "Isaiah", "Lamentations", "Ezekiel", "Obadiah", "Habakkuk", "Zephaniah",
+    "Haggai", "Zechariah", "Malachi", "Corinthians", "Galatians", "Ephesians", "Philippians", "Colossians", "Thessalonians", "Philemon", "Hebrews", "Revelation", "Tobit", "Sirach", "Baruch", "Maccabees",
+];
+/// Books whose names are also words, people or teams.
+const BOOKS_AND_NAMES: &[&str] = &[
+    "Numbers", "Joshua", "Judges", "Ruth", "Samuel", "Kings", "Ezra", "Esther", "Job", "Jeremiah", "Daniel", "Hosea", "Joel", "Amos", "Jonah", "Micah", "Nahum", "Matthew", "Mark", "Luke", "John", "Acts",
+    "Romans", "Timothy", "Titus", "James", "Peter", "Jude", "Judith", "Wisdom",
+];
+/// What a number with an m in the news counts: 10m people.
+const COUNTED_IN_MILLIONS: &[&str] = &[
+    "people", "users", "viewers", "copies", "euros", "dollars", "pounds", "tonnes", "tons", "barrels", "followers", "subscribers", "jobs", "children", "visitors", "passengers", "customers", "homes",
+    "households", "views", "downloads", "doses", "shares", "refugees", "voters", "workers", "adults", "tourists", "patients", "years",
+];
 /// Top-level domains that mark a dotted run as a web address on their own.
 const TLD: [&str; 24] = [
     "com", "org", "net", "edu", "gov", "mil", "info", "biz", "io", "ai", "dev", "app", "tv", "co", "uk", "us", "ca", "au", "de", "fr", "eu", "ly", "gg", "xyz",
@@ -89,7 +122,7 @@ const UNITS: [(&str, &str, &str); 49] = [
     ("kcal", "kilocalorie", "kilocalories"), ("sqft", "square foot", "square feet"), ("psi", "pound per square inch", "pounds per square inch"), ("bn", "billion", "billion"),
 ];
 /// Short all-capital words that are read as words (the engine names the letters of the others).
-const CAPS_WORDS: &[&str] = &["RAM", "ROM", "PIN", "PINS", "SIM", "ZIP", "GIF", "CAD", "VIN", "SARS", "MERS", "LIDAR"];
+pub(crate) const CAPS_WORDS: &[&str] = &["PAC", "LAN", "MAC", "RAM", "ROM", "PIN", "PINS", "SIM", "ZIP", "GIF", "CAD", "VIN", "SARS", "MERS", "LIDAR"];
 
 /// `letters("FBI")`: the letters as full-width capitals, which the engine names one by one.
 fn letters(w: &str) -> String {
@@ -101,6 +134,33 @@ pub fn day_first(accent: Option<crate::en_accent::Accent>) -> bool {
     accent.is_some_and(|a| a != crate::en_accent::Accent::Ca)
 }
 
+/// The mark that opens a quotation before a word of one or two letters ('No.', 'I know', 'We were') as ‘: the tokenizer would
+/// keep it as the apostrophe of a clitic ('em, 'n', 's). `None` when there is none.
+pub fn open_quotes(text: &str) -> Option<String> {
+    if !text.contains(['\'', '’']) {
+        return None;
+    }
+    const CLITIC: [&str; 12] = ["em", "n", "s", "d", "m", "re", "ve", "ll", "t", "im", "er", "un"];
+    let mut c: Vec<char> = text.chars().collect();
+    let mut changed = false;
+    for i in 0..c.len() {
+        if !matches!(c[i], '\'' | '’') || i > 0 && c[i - 1].is_alphanumeric() {
+            continue;
+        }
+        let w: String = c[i + 1..].iter().take(3).take_while(|x| x.is_alphabetic()).collect::<String>().to_lowercase();
+        // 'A' is for apple: a letter by its name (not the and of Rock 'N' Roll)
+        if w.len() == 1 && c[i + 1].is_ascii_uppercase() && c[i + 1] != 'N' && matches!(c.get(i + 2), Some('\'' | '’')) && !c.get(i + 3).is_some_and(|x| x.is_alphanumeric()) {
+            c[i + 1] = char::from_u32(c[i + 1] as u32 + 0xFEE0).unwrap_or(c[i + 1]);
+            c[i] = '‘';
+            changed = true;
+        } else if (1..=2).contains(&w.chars().count()) && !CLITIC.contains(&w.as_str()) {
+            c[i] = '‘';
+            changed = true;
+        }
+    }
+    changed.then(|| c.into_iter().collect())
+}
+
 /// Full-width capitals back to ASCII (text output).
 pub fn plain_letters(s: &str) -> String {
     s.chars().map(|c| if ('\u{FF21}'..='\u{FF3A}').contains(&c) { char::from_u32(c as u32 - 0xFEE0).unwrap_or(c) } else { c }).collect()
@@ -110,7 +170,7 @@ fn card(n: u128) -> String {
     cardinal(n, Lang::En).join(" ")
 }
 
-fn ord(n: u128) -> String {
+pub(crate) fn ord(n: u128) -> String {
     let mut w = cardinal(n, Lang::En);
     en_ordinal(&mut w);
     w.join(" ")
@@ -206,7 +266,6 @@ fn roman(s: &str) -> Option<u32> {
 
 #[derive(Clone, Copy, PartialEq, Debug)]
 enum Kind {
-    Number,
     Time,
     Money,
     Percent,
@@ -221,6 +280,12 @@ struct Scan<'a> {
     /// a whole sentence in capitals: its short words are words, not acronyms
     headline: bool,
     known: &'a dyn Fn(&str) -> bool,
+    /// `millions`, once it has been asked for
+    millions: std::cell::Cell<Option<bool>>,
+    /// `length`, once it has been asked for
+    length: std::cell::Cell<Option<bool>>,
+    /// the last run without blanks `web` looked at: where it was entered, where it ends, and the end without the marks after it
+    run: std::cell::Cell<(usize, usize, usize)>,
 }
 
 /// The text with its written forms read out, or `None` when there is nothing to change. `known` says whether the lexicon
@@ -232,7 +297,7 @@ pub fn rewrite(text: &str, day_first: bool, known: &dyn Fn(&str) -> bool) -> Opt
     let c: Vec<char> = text.chars().collect();
     let shouting = !c.iter().any(|x| x.is_lowercase());
     let headline = shouting && text.split_whitespace().filter(|w| w.len() > 1 && w.starts_with(char::is_alphabetic)).count() >= 4;
-    let s = Scan { c, day_first, shouting, headline, known };
+    let s = Scan { c, day_first, shouting, headline, known, run: Default::default(), millions: Default::default(), length: Default::default() };
     let n = s.c.len();
     let (mut out, mut i, mut changed) = (String::with_capacity(text.len() * 2), 0usize, false);
     while i < n {
@@ -278,6 +343,9 @@ fn worth_a_look(text: &str) -> bool {
                 cap = true;
                 continue;
             }
+            // takin'
+            b'\'' if i > 3 && b[i - 2..i] == *b"in" && !b.get(i + 1).is_some_and(u8::is_ascii_alphanumeric) => return true,
+            0xE2 if i > 3 && b[i - 2..i] == *b"in" && b[i..].starts_with("’".as_bytes()) => return true,
             // (the lead bytes of ° ² ³ ½ ×, Greek capitals, subscripts, arrows and math, music; not of é or ’)
             0xC2 | 0xCE | 0xCF | 0xEF => return true,
             0xE2 if b.get(i + 1).is_some_and(|&y| y != 0x80) => return true,
@@ -722,7 +790,7 @@ impl Scan<'_> {
                 "lb" => "pound",
                 "gal" => "gallon",
                 "person" => "person",
-                _ => "",
+                x => ["barrel", "share", "ton", "tonne", "unit", "pound", "night", "head", "ounce", "gallon", "liter", "litre", "minute"].into_iter().find(|p| *p == x).unwrap_or(""),
             };
             if !per.is_empty() && self.stop(a) {
                 w = format!("{w} per {per}");
@@ -792,6 +860,8 @@ impl Scan<'_> {
             [3, 3, 4] => marks || said,
             [1, 3, 3, 4] => marks || plus || said,
             [3, 3, 4, 1..=5] => marks,
+            // the United Kingdom, Ireland, Australia: 020 7946 0958, 0161 496 0000, 07700 900123, 0412 345 678
+            [2..=5, ..] if groups[0].starts_with('0') && lens.len() >= 2 => (9..=11).contains(&total) && lens[1..].iter().all(|&n| n >= 3) && !seps.contains('.'),
             [3, 4] => seps == "-" && (groups[0] == "555" || said && p != "at" || p == "at" && groups[0] > groups[1]),
             [a, ..] if plus => *a <= 3 && (8..=15).contains(&total) || lens.len() == 1 && (10..=15).contains(&total),
             _ => false,
@@ -917,7 +987,7 @@ impl Scan<'_> {
         let day_first = self.day_first || sep == '.' || na > 12;
         let (d, m) = if day_first && nb <= 12 { (na, nb) } else { (nb, na) };
         let w = if d == na && d > 12 && !self.day_first {
-            Scan { c: Vec::new(), day_first: true, shouting: false, headline: false, known: self.known }.date_words(d, m, &y)?
+            Scan { c: Vec::new(), day_first: true, shouting: false, headline: false, known: self.known, run: Default::default(), millions: Default::default(), length: Default::default() }.date_words(d, m, &y)?
         } else {
             self.date_words(d, m, &y)?
         };
@@ -927,8 +997,8 @@ impl Scan<'_> {
     /// `3/4`, `1 1/2`, `11/30` after a word that takes a date, `24/7`.
     fn slash(&self, i: usize) -> Option<(String, usize)> {
         let e1 = self.run(i);
-        // a whole number and a fraction: one and a half
-        if self.ch(e1) == ' ' && self.is_digit(e1 + 1) {
+        // a whole number and a fraction: one and a half (In 2019 1/3 of the people: a year is no whole part)
+        if self.ch(e1) == ' ' && self.is_digit(e1 + 1) && !(e1 - i == 4 && matches!(self.ch(i), '1' | '2')) {
             let a = self.run(e1 + 1);
             let b = self.run(a + 1);
             if self.ch(a) == '/' && b > a + 1 && b - a <= 3 && self.stop(b) && self.ch(b) != '/' {
@@ -967,7 +1037,7 @@ impl Scan<'_> {
         // a month and a day: a zero in front, or a word that takes a date before it
         let (m, d) = if self.day_first { (b, a) } else { (a, b) };
         let p = self.prev(i);
-        let day = matches!(p.as_str(), "on" | "by" | "until" | "till" | "since" | "due" | "before" | "after" | "through" | "starting" | "dated" | "from")
+        let day = matches!(p.as_str(), "on" | "by" | "until" | "till" | "since" | "due" | "before" | "after" | "through" | "starting" | "dated" | "from" | "ends" | "ended" | "expires" | "expired" | "closes" | "opens" | "begins" | "starts")
             || WEEKDAY.iter().any(|(x, y)| *x == p || y.to_lowercase() == p);
         if (1..=12).contains(&m) && (1..=31).contains(&d) && sa.len() <= 2 && sb.len() <= 2 && (day || sa.starts_with('0') || sb.starts_with('0')) {
             return self.date_words(d as u32, m as u32, "").map(|w| (w, e2));
@@ -998,7 +1068,12 @@ impl Scan<'_> {
                 break e;
             }
         };
-        if groups.len() < 3 || groups.iter().any(|g| g.len() > 6) {
+        // version 3.10, v3.10: no decimal
+        let version = groups.len() == 2 && groups[1].len() == 2 && !groups[1].starts_with('0') && {
+            let p = self.prev(i);
+            matches!(p.as_str(), "python" | "android" | "ios" | "ubuntu") || crate::codes::NUMBERED.contains(&p.as_str())
+        };
+        if groups.len() < 3 && !version || groups.iter().any(|g| g.len() > 6) {
             return None;
         }
         if groups.len() == 4 && groups.iter().all(|g| g.len() <= 3) && groups.iter().any(|g| g.len() == 3) {
@@ -1053,12 +1128,70 @@ impl Scan<'_> {
         Some((format!("{the}{} to {w}", ord(d as u128)), end))
     }
 
+    /// Psalm 119:105, Genesis 1:1-3: the numbers of the chapter and the verse after the name of a book of the Bible; after a name that is
+    /// also a word or a person only with a sign that a book is meant.
+    fn verse(&self, i: usize) -> Option<(String, usize)> {
+        let (e, (book, b)) = (self.run(i), self.prev_raw(i));
+        let sure = BOOKS.contains(&book.as_str());
+        if self.ch(e) != ':' || self.ch(e + 1) == '0' || !sure && !BOOKS_AND_NAMES.contains(&book.as_str()) {
+            return None;
+        }
+        let e2 = self.run(e + 1);
+        if !sure {
+            // 1 Kings, Second Samuel, the Book of Job, (Mark 4:2), John 3:5-7, in Job 1:2; not Kings 4:2 was the score
+            let before = self.prev(b);
+            let numbered = matches!(before.as_str(), "1" | "2" | "3" | "first" | "second" | "third" | "i" | "ii" | "iii");
+            let of = before == "of" && matches!(self.prev(self.prev_raw(b).1).as_str(), "book" | "gospel" | "letter" | "epistle" | "chapter");
+            let cited = matches!(before.as_str(), "in" | "see" | "read" | "cf" | "and" | "quotes" | "from" | "to" | "verse" | "scripture" | "gospel");
+            let paren = b > 0 && self.c[b - 1] == '(' && matches!(self.ch(e2), ')' | ',' | ';' | '-' | '–');
+            let range = matches!(self.ch(e2), '-' | '–') && self.is_digit(e2 + 1);
+            let k = self.skip(e2);
+            let says = matches!(self.str(k, self.alpha(k)).as_str(), "says" | "reads" | "tells" | "teaches" | "states");
+            if !(numbered || of || paren || range || says || cited && book != "Kings") {
+                return None;
+            }
+        }
+        if e - i > 3 || !(1..=3).contains(&(e2 - e - 1)) || !self.stop(e2) || matches!(self.ch(e2), ':' | '/' | '.') && self.is_digit(e2 + 1) {
+            return None;
+        }
+        let n = |a: usize, b: usize| Some(card(self.str(a, b).parse().ok()?));
+        let said = format!("{} {}", n(i, e)?, n(e + 1, e2)?);
+        let z = self.run(e2 + 1);
+        if matches!(self.ch(e2), '-' | '–') && (1..=3).contains(&(z - e2 - 1)) && self.stop(z) && self.ch(z) != ':' {
+            return Some((format!("{said} to {}", n(e2 + 1, z)?), z));
+        }
+        Some((said, e2))
+    }
+
+    /// 1 Kings 3:5, the Book of 2 Samuel: First Kings, Second Samuel; not the 2 kings met.
+    fn numbered_book(&self, i: usize) -> Option<(String, usize)> {
+        const TWO: &[&str] = &["Samuel", "Kings", "Chronicles", "Corinthians", "Thessalonians", "Timothy", "Peter", "John", "Maccabees", "Esdras"];
+        let n = match self.ch(i) {
+            '1' => "First",
+            '2' => "Second",
+            '3' => "Third",
+            _ => return None,
+        };
+        let e = self.alpha(i + 2);
+        if self.ch(i + 1) != ' ' || i > 0 && self.c[i - 1].is_alphanumeric() || !TWO.contains(&self.str(i + 2, e).as_str()) {
+            return None;
+        }
+        let v = self.run(e + 1);
+        let cited = self.ch(e) == ' ' && v > e + 1 && self.ch(v) == ':' && self.is_digit(v + 1);
+        let (of, at) = self.prev_raw(i);
+        let book = of == "of" && matches!(self.prev(at).as_str(), "book" | "books");
+        (cited || book).then(|| (n.to_string(), i + 1))
+    }
+
     fn at_digit(&self, i: usize) -> Option<(String, usize)> {
         // inside a longer number (`1.234`, `12:30`): the start has been handled
         if i > 1 && matches!(self.c[i - 1], '.' | ',' | ':' | '/') && self.is_digit(i - 2) {
             return None;
         }
         if let Some(r) = self.numeric_date(i).or_else(|| self.phone(i)).or_else(|| self.code_digits(i)).or_else(|| self.label(i)).or_else(|| self.dotted(i)).or_else(|| self.degrees(i)) {
+            return Some(r);
+        }
+        if let Some(r) = self.verse(i).or_else(|| self.numbered_book(i)) {
             return Some(r);
         }
         if let Some((k, w, e)) = self.item(i) {
@@ -1086,6 +1219,15 @@ impl Scan<'_> {
             let (w2, e2) = self.number(e + 1)?;
             if self.stop(e2) && self.ch(e2) != ':' && (e2 - e == 2 || !frac.is_empty() || int.len() > 2) {
                 return Some((format!("{} to {w2}", self.number(i)?.0), e2));
+            }
+        }
+        // Boeing 737-800, a 787-9; pages 727-729 are a range
+        if nxt == '-' && frac.is_empty() && int.len() == 3 && int.starts_with('7') && int.ends_with('7') {
+            let (z, prev) = (self.run(e + 1), self.prev(i));
+            let model = self.str(e + 1, z);
+            let plane = !matches!(prev.as_str(), "pages" | "page" | "pp" | "p" | "lines" | "line" | "rooms" | "numbers" | "nos" | "between" | "from" | "verses" | "items");
+            if plane && self.stop(z) && (model.len() == 1 || model.len() == 3 && model.ends_with("00")) {
+                return Some((format!("{} {}", paired(&int), card(model.parse().ok()?)), z));
             }
         }
         // a - b = c, and scores and ranges: 3-1, 10-15, 10 - 15
@@ -1155,6 +1297,42 @@ impl Scan<'_> {
             };
             return self.stop(x).then(|| (format!("{} {how}", self.number(i).map_or(String::new(), |n| n.0)), x));
         }
+        // the 49ers
+        if frac.is_empty() && int.len() == 2 && self.str(e, e + 3) == "ers" && self.stop(e + 3) {
+            let w = card(int.parse().ok()?);
+            return Some((format!("{}ers", w.strip_suffix('e').unwrap_or(&w)), e + 3));
+        }
+        // 6ft 2in: the in is no preposition
+        let ft = self.skip(e);
+        if frac.is_empty() && self.str(ft, ft + 2) == "ft" {
+            let k = self.skip(ft + 2);
+            let (b, inch) = (self.run(k), self.skip(self.run(k)));
+            if b > k && b - k <= 2 && self.str(inch, inch + 2) == "in" && self.stop(inch + 2) && (inch == b || !self.ch(self.skip(inch + 2)).is_alphanumeric()) {
+                let (f, n) = (card(int.parse().ok()?), self.str(k, b));
+                return Some((format!("{f} {} {} {}", if int == "1" { "foot" } else { "feet" }, card(n.parse().ok()?), if n == "1" { "inch" } else { "inches" }), inch + 2));
+            }
+        }
+        // the 400m hurdles, 5m deep; 10m people
+        if nxt == 'm' && self.stop(e + 1) && !(i > 0 && matches!(self.c[i - 1], '$' | '€' | '£' | '¥')) {
+            let k = if self.ch(e + 1) == '-' { e + 2 } else { self.skip(e + 1) };
+            // `between 5m and 10m people`, `sales rose to 5m`; ran 100m in 9.58 seconds: the line says what the m is, else it is a letter
+            let one = int == "1" && frac.is_empty();
+            let metres = || if self.millions() { "million" } else if !self.length() { "" } else if one { "meter" } else { "meters" };
+            let u = match self.str(k, self.alpha(k)).as_str() {
+                "race" | "races" | "final" | "finals" | "semi" | "sprint" | "sprints" | "dash" | "hurdles" | "freestyle" | "butterfly" | "backstroke" | "breaststroke" | "relay" | "medley" | "run" | "swim"
+                | "steeplechase" | "champion" | "title" | "heats" | "individual" | "pool" | "radius" | "exclusion" | "platform" | "springboard" => "meter",
+                "deep" | "high" | "tall" | "long" | "wide" | "away" | "above" | "below" | "apart" | "underwater" | "north" | "south" | "east" | "west" => if self.ch(e + 1) == '-' { "meter" } else { "meters" },
+                x if COUNTED_IN_MILLIONS.contains(&x) => "million",
+                // ran 100m in 9.58 seconds, the pool is 50m; not 5m 30s
+                "in" | "from" | "and" | "to" | "at" | "before" | "after" | "behind" | "or" => metres(),
+                // (5m², 5m/s: norm.rs)
+                "" if !self.is_digit(k) && !self.ch(k).is_alphabetic() && !matches!(self.ch(e + 1), '²' | '³' | '/' | '·') => metres(),
+                _ => "",
+            };
+            if !u.is_empty() {
+                return Some((format!("{} {u}", self.number(i)?.0), e + 1));
+            }
+        }
         // 5M views, 2.5B people
         if matches!(nxt, 'M' | 'B') && self.stop(e + 1) && int.len() <= 3 && (!frac.is_empty() || self.ch(e + 1) == ' ' && self.ch(e + 2).is_ascii_lowercase()) {
             return Some((format!("{} {}", self.number(i)?.0, if nxt == 'M' { "million" } else { "billion" }), e + 1));
@@ -1181,6 +1359,21 @@ impl Scan<'_> {
             let a = self.alpha(k + 1);
             let u = crate::units::lang(Lang::En)?.units.iter().find_map(|l| l.split_once('=').filter(|(s, _)| *s == self.str(k + 1, a)).map(|(_, f)| f.split(',').next().unwrap_or("")))?;
             return Some((format!("{} per {u}", self.number(i)?.0), a));
+        }
+        // 1,850 sq. ft.
+        if w == "sq" && self.ch(a) == '.' {
+            let u = self.skip(a + 1);
+            let z = self.alpha(u);
+            let name = match self.str(u, z).as_str() {
+                "ft" => "square feet",
+                "in" => "square inches",
+                "yd" => "square yards",
+                "mi" => "square miles",
+                "km" => "square kilometers",
+                "m" => "square meters",
+                _ => return None,
+            };
+            return Some((format!("{} {name}", self.number(i)?.0), if self.ch(z) == '.' && !self.ends_sentence(z + 1) { z + 1 } else { z }));
         }
         if a == k || !self.stop(a) {
             return None;
@@ -1385,17 +1578,53 @@ impl Scan<'_> {
         parts.join(" ")
     }
 
+    /// Does the line have a sum of money or an amount in millions (`10m people`, 3 million, 2bn, 5M)?
+    fn millions(&self) -> bool {
+        self.millions.get().unwrap_or_else(|| {
+            let c = &self.c;
+            let found = (0..c.len()).any(|i| match c[i] {
+                '$' | '€' | '£' | '¥' => true,
+                'm' if i > 0 && c[i - 1].is_ascii_digit() && self.ch(i + 1) == ' ' => COUNTED_IN_MILLIONS.contains(&self.str(i + 2, self.alpha(i + 2)).as_str()),
+                'M' | 'b' if i > 0 && c[i - 1].is_ascii_digit() => matches!(self.str(i, self.alpha(i)).as_str(), "M" | "bn"),
+                x if x.is_alphabetic() && (i == 0 || !c[i - 1].is_alphanumeric()) && BUSINESS.contains(&self.str(i, self.alpha(i)).to_lowercase().as_str()) => true,
+                'm' | 'b' if i > 0 && c[i - 1] == ' ' => matches!(self.str(i, self.alpha(i)).as_str(), "million" | "millions" | "billion" | "billions"),
+                _ => false,
+            });
+            self.millions.set(Some(found));
+            found
+        })
+    }
+
+    /// Does the line speak of a length: `the pool is 50m`, `ran 100m in 9.58 seconds`, `about 1.8m tall`?
+    fn length(&self) -> bool {
+        self.length.get().unwrap_or_else(|| {
+            let c = &self.c;
+            let found = (0..c.len()).any(|i| c[i].is_alphabetic() && (i == 0 || !c[i - 1].is_alphanumeric()) && LENGTH.contains(&self.str(i, self.alpha(i)).to_lowercase().as_str()));
+            self.length.set(Some(found));
+            found
+        })
+    }
+
     /// A web or mail address at `i`: scheme, dotted names, path.
     fn web(&self, i: usize) -> Option<(String, usize)> {
-        let mut e = i;
-        while e < self.c.len() && !self.c[e].is_whitespace() && !matches!(self.c[e], '<' | '>' | '"' | '”' | '“' | '»') {
-            e += 1;
+        let (from, end, mut e) = self.run.get();
+        if !(from..end).contains(&i) {
+            let mut end = i;
+            while end < self.c.len() && !self.c[end].is_whitespace() && !matches!(self.c[end], '<' | '>' | '"' | '”' | '“' | '»') {
+                end += 1;
+            }
+            e = end;
+            while e > i && matches!(self.c[e - 1], '.' | ',' | ';' | ':' | '!' | '?' | ')' | ']' | '\'' | '’') {
+                e -= 1;
+            }
+            self.run.set((i, end, e));
         }
-        while e > i && matches!(self.c[e - 1], '.' | ',' | ';' | ':' | '!' | '?' | ')' | ']' | '\'' | '’') {
-            e -= 1;
+        let e = e.max(i);
+        if e - i > 400 {
+            return None;
         }
         let s = self.str(i, e);
-        if !s.is_ascii() || !s.contains(['.', '/']) || e - i > 400 {
+        if !s.is_ascii() || !s.contains(['.', '/']) {
             return None;
         }
         let scheme = s.find("://").filter(|&k| k <= 6 && s[..k].chars().all(|c| c.is_ascii_alphabetic()));
@@ -1472,7 +1701,27 @@ impl Scan<'_> {
             }
         }
         let w = self.str(i, e);
+        if matches!(nxt, '\'' | '’') && self.dropped_g(i, e, &w) {
+            return Some((format!("{w}ʼ"), e + 1));
+        }
         let caps = w.chars().all(|c| c.is_ascii_uppercase());
+        if nxt == '.' && self.c[i].is_uppercase() && i > 3 && self.c[i - 1] == ' ' && self.c[i - 2] == ',' && self.prev_raw(i - 2).0.starts_with(char::is_uppercase) {
+            if let Some((name, end)) = self.state(i) {
+                // Miss., Mo., Ill. are also a title, a name, a word: not before a name (Hello, Miss. Smith) and not after the first word (Yes, Ill.)
+                let other = ["Miss", "Mass", "Wash", "Ore", "Ind", "Ill", "Del", "Pa", "La", "Mo", "Ark", "Va", "Ga", "Ala"].contains(&w.as_str());
+                let (_, ps) = self.prev_raw(i - 2);
+                let opens = self.c[..ps].iter().rev().find(|c| !matches!(c, ' ' | '"' | '“' | '\'' | '‘' | '(')).is_none_or(|c| matches!(c, '.' | '!' | '?' | '\n'));
+                if !other || !opens && !(self.ch(end) == ' ' && self.ch(end + 1).is_uppercase()) {
+                    return Some((name.into(), end));
+                }
+            }
+        }
+        // D-N.Y., R-Texas
+        if matches!(w.as_str(), "D" | "R" | "I") && nxt == '-' {
+            if let Some((name, end)) = self.state(e + 1) {
+                return Some((format!("{} {name}", letters(&w)), end));
+            }
+        }
         if let Some(r) = self.month_first(i) {
             return Some(r);
         }
@@ -1493,6 +1742,10 @@ impl Scan<'_> {
             if let Some(r) = self.capitals(i, e, &w) {
                 return Some(r);
             }
+        }
+        // A4, A-1, a16z: the letter, not the article
+        if w.eq_ignore_ascii_case("a") && (self.is_digit(e) || caps && nxt == '-' && self.is_digit(e + 1)) {
+            return Some((letters("A"), e));
         }
         if self.headline && (2..=3).contains(&w.len()) && self.stop(e) && nxt != '-' && nxt != '&' && !(nxt == '.' && self.ch(e + 1).is_alphabetic()) && (self.known)(&w.to_lowercase()) {
             return Some((w.to_lowercase(), e));
@@ -1557,6 +1810,51 @@ impl Scan<'_> {
         None
     }
 
+    /// Does the apostrophe after the word stand for a g (takin', nothin')? The word with g is one, and the apostrophe does
+    /// not close a quotation ('Berlin' and 'Paris'). Quotation marks are looked for in the 200 characters on each side.
+    fn dropped_g(&self, i: usize, e: usize, w: &str) -> bool {
+        let lw = w.to_lowercase();
+        if w.len() < 4 || !lw.ends_with("in") || self.ch(e + 1).is_alphanumeric() || !(self.known)(&format!("{lw}g")) {
+            return false;
+        }
+        let opens = |k: usize| {
+            matches!(self.c[k], '\'' | '‘' | '`') && self.free(k) && self.ch(k + 1).is_alphabetic() && !matches!(self.str(k + 1, self.alpha(k + 1).min(k + 7)).to_lowercase().as_str(), "em" | "im" | "er" | "un" | "n" | "tis" | "twas" | "til" | "cause" | "cos" | "round" | "bout" | "e" | "ow" | "ome" | "ere")
+        };
+        let closes = |k: usize| matches!(self.c[k], '\'' | '’') && k > 0 && !self.ch(k + 1).is_alphanumeric();
+        // (not the apostrophe of the boys' room)
+        let ends = |k: usize| closes(k) && matches!(self.c[k - 1], '.' | ',' | '!' | '?' | ';' | ':' | '-' | '—' | '…');
+        let Some(open) = (i.saturating_sub(200)..i).rev().find(|&k| opens(k)) else { return true };
+        // 'nothin'': the second mark closes; ''Berlin'': both do
+        if matches!(self.ch(e + 1), '\'' | '’') {
+            return open == 0 || !matches!(self.c[open - 1], '\'' | '‘' | '`');
+        }
+        (open + 1..i).any(closes) || (e + 1..self.c.len().min(e + 200)).take_while(|&k| !opens(k)).any(ends)
+    }
+
+    /// US, IT, WHO as the words in capitals: beside another word in capitals (AND HEEDING IT, GIVE IT TO US) and not before a
+    /// noun (the NEW US policy), and WHO after a person (the man WHO came).
+    fn stressed_word(&self, i: usize, e: usize, w: &str) -> bool {
+        let short = |x: &str| crate::en::caps_word(&x.to_lowercase());
+        let caps = |x: &str| x.len() >= 2 && x.bytes().all(|c| c.is_ascii_uppercase());
+        let (p, s) = self.prev_raw(i);
+        let before = s < i && caps(&p) && !matches!(p.as_str(), "THE" | "NATO" | "NASA" | "COVID" | "OPEC" | "FIFA") && (short(&p) || p.len() >= 4 && (self.known)(&p.to_lowercase()));
+        let k = self.skip(e);
+        let next = self.str(k, self.alpha(k));
+        let open = next.is_empty() || matches!(next.to_lowercase().as_str(), "to" | "now" | "all" | "up" | "in" | "on" | "for" | "and" | "or" | "but" | "out" | "off" | "by" | "as" | "at" | "from" | "with" | "is" | "was" | "will" | "if" | "when");
+        if p == "the" || p == "The" {
+            return false;
+        }
+        match w {
+            "US" => before && (open || p == "LET"),
+            "IT" => before && open || matches!(next.as_str(), "IS" | "WAS" | "WILL" | "HAS" | "DOES" | "DID" | "CAN"),
+            "WHO" => {
+                before && (open || caps(&next)) || caps(&next) && short(&next)
+                    || matches!(p.to_lowercase().as_str(), "man" | "men" | "woman" | "women" | "person" | "someone" | "somebody" | "anyone" | "everyone" | "he" | "she" | "they" | "boy" | "girl" | "guy")
+            }
+            _ => false,
+        }
+    }
+
     /// Words written in capitals inside mixed-case text: acronyms spelled like a function word, Roman numerals, state codes.
     fn capitals(&self, i: usize, e: usize, w: &str) -> Option<(String, usize)> {
         let nxt = self.ch(e);
@@ -1592,6 +1890,9 @@ impl Scan<'_> {
         }
         let p = self.prev(i);
         let (hy, hn) = (i > 0 && self.c[i - 1] == '-', nxt == '-');
+        if matches!(w, "US" | "IT" | "WHO") && !hy && !hn && self.stressed_word(i, e, w) {
+            return Some((w.to_lowercase(), e));
+        }
         // acronyms that look like a function word
         if matches!(w, "US" | "IT" | "WHO") && !hy || w == "AM" && !matches!(p.as_str(), "i" | "who" | "what" | "where" | "how" | "why" | "and" | "not" | "so") || w == "PM" {
             return Some((letters(w), e));
@@ -1615,6 +1916,10 @@ impl Scan<'_> {
                 return None;
             }
             let heading = matches!(p.as_str(), "part" | "chapter" | "volume" | "book" | "section" | "title" | "article" | "appendix" | "psalm" | "act" | "canto" | "block" | "number" | "no");
+            // three letters with C, D or M are more often an acronym (CII, CID, MCI)
+            if w.len() == 3 && !heading && !matches!(p.as_str(), "letter" | "sonnet" | "hymn" | "page" | "year") && w.contains(['C', 'D', 'M']) {
+                return None;
+            }
             if heading && v > 39 || w.len() >= 3 && !NOT_ROMAN.contains(&w) && !matches!(self.prev_raw(i).0.as_str(), "Henry" | "Louis" | "Pius" | "Edward" | "George" | "Charles" | "John" | "Leo" | "Benedict" | "Gregory" | "Clement" | "Innocent" | "Alexander" | "Ptolemy" | "Ramses" | "William") {
                 // a monarch's number is an ordinal and stays with the Roman pass
                 return Some((if (1100..=2099).contains(&v) { year(&v.to_string()) } else { card(v as u128) }, e));
@@ -1787,6 +2092,24 @@ impl Scan<'_> {
         Some((letters(&l), end))
     }
 
+    /// `Ky.`, `N.Y.`, `W.Va.` after a town and a comma: the state, and the end of the abbreviation.
+    fn state(&self, i: usize) -> Option<(&'static str, usize)> {
+        let e = self.alpha(i);
+        if self.ch(e) != '.' {
+            return None;
+        }
+        let w = self.str(i, e);
+        let name = |code: &str| STATES.iter().find(|s| s.0 == code).map(|s| s.1);
+        let (code, end) = match STATE_ABBR.iter().find(|s| s.0 == w) {
+            Some(s) => (s.1.to_string(), e + 1),
+            None if self.str(i, i + 5) == "W.Va." => ("WV".into(), i + 5),
+            // (not M.D., M.A., P.A.)
+            None if ["N.H.", "N.J.", "N.M.", "N.Y.", "N.C.", "N.D.", "R.I.", "S.C.", "S.D."].contains(&self.str(i, i + 4).as_str()) && self.stop(i + 4) => (self.str(i, i + 4).replace('.', ""), i + 4),
+            None => return None,
+        };
+        Some((name(&code)?, if self.ends_sentence(end) { end - 1 } else { end }))
+    }
+
     /// `v3.1.4`, `v2`, `version 1.0.7-rc1`.
     fn version(&self, i: usize, e: usize, w: &str) -> Option<(String, usize)> {
         if !matches!(w, "v" | "V" | "ver") || !self.is_digit(e) {
@@ -1824,6 +2147,10 @@ impl Scan<'_> {
                 }
             }
         }
+        // Wed., Thurs. and Fri. (not the Sun.)
+        if cap && dot && matches!(lw.as_str(), "mon" | "tue" | "tues" | "wed" | "weds" | "thu" | "thur" | "thurs" | "fri") {
+            return WEEKDAY.iter().find(|d| d.0 == lw).map(|d| (d.1.to_string(), end));
+        }
         // Mon-Fri, Sat–Sun
         if cap && matches!(self.ch(e), '-' | '–') {
             let b = self.alpha(e + 1);
@@ -1836,9 +2163,9 @@ impl Scan<'_> {
         if w == "c" && dot && self.is_digit(k) && self.run(k) - k >= 3 {
             return Some(("circa".into(), after));
         }
-        // on Elm St. near the river: the period is the abbreviation's
-        if w == "St" && dot && p_cap && ps > 0 && self.ch(after) == ' ' && self.ch(k).is_lowercase() {
-            return Some(("Street".into(), after));
+        // on Elm St. near the river, Shore Dr. in the north: the period is the abbreviation's
+        if matches!(w, "St" | "Dr") && dot && p_cap && ps > 0 && self.ch(after) == ' ' && self.ch(k).is_lowercase() && !matches!(self.str(k, self.alpha(k)).as_str(), "van" | "von" | "de" | "del" | "della" | "di" | "da" | "la" | "le" | "el" | "al" | "bin") {
+            return Some((if w == "St" { "Street" } else { "Drive" }.into(), after));
         }
         // Smith v. Jones
         if w == "v" && dot && p_cap && self.ch(k).is_uppercase() {
@@ -1920,6 +2247,13 @@ mod tests {
         assert_eq!(r("open 24/7"), "open twenty four seven");
         assert_eq!(r("won 3-1."), "won 3 to 1.");
         assert_eq!(r("a ratio of 4:3"), "a ratio of four to three");
+        assert_eq!(r("Psalm 119:105 and 1 Corinthians 13:4-7"), "Psalm one hundred nineteen one hundred five and First Corinthians thirteen four to seven");
+        assert_eq!(r("Barcelona 3:2"), "Barcelona three to two");
+        assert_eq!(r("Job 12:05 is next. Kings 4:2 was the score."), "Job twelve oh five is next. Kings four to two was the score.");
+        assert_eq!(r("in Job 1:2, 1 Kings 4:2, the Book of Kings 4:2 (Mark 4:2) and John 3:5-7"), "in Job one two, First Kings four two, the Book of Kings four two (Mark four two) and John three five to seven");
+        assert_eq!(r("Sales rose to 5m."), "Sales rose to five million.");
+        assert_eq!(r("he ran 100m in 9.58 seconds"), "he ran one hundred meters in 9.58 seconds");
+        assert_eq!(r("from 3m to 5m."), "from 3m to 5m.");
         assert_eq!(r("1-2=5"), "one minus 2=5");
         assert_eq!(r("40.7128° N, 74.0060° W."), "forty point seven one two eight degrees north, seventy four point zero zero six zero degrees west.");
         assert_eq!(r("the 1960s-80s"), "the nineteen sixties to eighties");
@@ -1966,6 +2300,31 @@ mod tests {
         assert_eq!(r("10^6 and 2^3"), "ten to the sixth and two cubed");
         assert_eq!(r("6 ft. 2 in. tall"), "six feet two inches tall");
         assert_eq!(r("JOHN CAN NOT TRAVEL TO A CAT"), "JOHN CAN NOT TRAVEL TO A CAT");
+    }
+
+    #[test]
+    fn news_shorthand() {
+        assert_eq!(r("in Mayfield, Ky., on Friday"), "in Mayfield, Kentucky, on Friday");
+        assert_eq!(r("in Buffalo, N.Y., today"), "in Buffalo, New York, today");
+        assert_eq!(r("Schumer, D-N.Y., said"), "Schumer, D New York, said");
+        assert_eq!(r("John Smith, M.D., said"), "John Smith, MD, said");
+        assert_eq!(r("Wed., Thurs. and Fri. only"), "Wednesday, Thursday and Friday only");
+        assert_eq!(r("the 49ers and the 76ers"), "the forty niners and the seventy sixers");
+        assert_eq!(r("He is 6ft 2in and fast"), "He is six feet two inches and fast");
+        assert_eq!(r("the 400m hurdles"), "the four hundred meter hurdles");
+        assert_eq!(r("a 5m-high wall, 10m people"), "a five meter-high wall, ten million people");
+        assert_eq!(r("1,850 sq. ft. for sale"), "one thousand eight hundred fifty square feet for sale");
+        assert_eq!(r("a Boeing 737-800 and a 787-9"), "a Boeing seven thirty seven eight hundred and a seven eighty seven nine");
+        assert_eq!(r("pages 727-729 and 747-751"), "pages 727 to 729 and 747 to 751");
+        assert_eq!(r("Hello, Miss. Smith"), "Hello, Miss. Smith");
+        assert_eq!(r("Yes, Miss. Jones"), "Yes, Miss. Jones");
+        assert_eq!(r("born in Jackson, Miss., in May"), "born in Jackson, Mississippi, in May");
+        assert_eq!(r("the pool is 50m"), "the pool is fifty meters");
+        assert_eq!(r("between 5m and 10m people"), "between five million and ten million people");
+        assert_eq!(r("up from 3m to 5m users"), "up from three million to five million users");
+        assert_eq!(r("two 737-800 jets, its 787-9 fleet"), "two seven thirty seven eight hundred jets, its seven eighty seven nine fleet");
+        assert_eq!(r("on Lake Shore Dr. near us"), "on Lake Shore Drive near us");
+        assert_eq!(r("at $75/barrel"), "at seventy five dollars per barrel");
     }
 
     #[test]

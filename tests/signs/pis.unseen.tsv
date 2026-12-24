@@ -1,0 +1,2 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/pis.tsv; number words: data/rules/pis.rules)
+4	8.3	eit poen tri	rows decimal

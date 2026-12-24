@@ -1,0 +1,238 @@
+// Yagua (Nijyami niquejada, Peru and Colombia). The official alphabet has a b ch d e i ï j k m n ñ o p r s t u w y; the older books
+// write c and qu for k and v for w. ï is [ɨ], j is [h]; a line under a vowel makes it nasal, a doubled vowel
+// is long, an acute is high tone (˥ after the vowel; an unmarked vowel gets no tone letter, since most texts leave tone out).
+// A consonant with y before a vowel is palatalized: ty [tʲ], sy [ʃ], ny [ɲ]; y after a vowel is [j].
+// Sources: Wikipedia "Yagua language" (vowels, consonants, palatalization, nasal vowels), fr.wikipedia "Yagua (langue)" (the alphabet of
+// Resolución ministerial 536-2015-MINEDU), es.wikipedia "Idioma yagua" (names of animals in the older spelling) compared with the sounds
+// of the same words in the phonetic word list amazonianvoices.clld.org; J. Peña 2009, "A historical reconstruction of the Peba-Yaguan linguistic family" (tone).
+// The letters of the official alphabet are read off these comparisons. b and d are the nasals m n
+// before an oral vowel, [mb nd], and ry is [dʲ] (D. L. and T. E. Payne, "Yagua", Handbook of Amazonian Languages I, 1986, table of sounds and letters; Wikipedia).
+// Not shown: i u are often [ɪ ʊ], r is often retroflex.
+// Numbers: Numeralbank copy of Chan's "Numeral Systems of the World's Languages", "Yagua" (after Powlison 1958), counting things: 1 to
+// 100, 200, 1000 and 2000, and the other round hundreds and thousands to 9000 in the same way; how a rest is joined to them is not given: such
+// numbers are read digit by digit. Zero is the Spanish word.
+name = Yagua
+alias = yad-pe
+script = Latn
+status = unmeasured
+decimal = coma
+thousands = ,
+minus = menos
+
+[classes]
+V = a e i o u ï á é í ó ú ḯ
+
+[pre]
+// other marks used for the nasal vowels
+[̨̠] > ̱
+
+[map]
+a > a
+á > a˥
+aa > aː
+áá > aː˥
+áa > aː˥˩
+aá > aː˩˥
+a̱ > ã
+á̱ > ã˥
+a̱a̱ > ãː
+á̱á̱ > ãː˥
+á̱a̱ > ãː˥˩
+a̱á̱ > ãː˩˥
+e > e
+é > e˥
+ee > eː
+éé > eː˥
+ée > eː˥˩
+eé > eː˩˥
+e̱ > ẽ
+é̱ > ẽ˥
+e̱e̱ > ẽː
+é̱é̱ > ẽː˥
+é̱e̱ > ẽː˥˩
+e̱é̱ > ẽː˩˥
+i > i
+í > i˥
+ii > iː
+íí > iː˥
+íi > iː˥˩
+ií > iː˩˥
+i̱ > ĩ
+í̱ > ĩ˥
+i̱i̱ > ĩː
+í̱í̱ > ĩː˥
+í̱i̱ > ĩː˥˩
+i̱í̱ > ĩː˩˥
+o > ɔ
+ó > ɔ˥
+oo > ɔː
+óó > ɔː˥
+óo > ɔː˥˩
+oó > ɔː˩˥
+o̱ > ɔ̃
+ó̱ > ɔ̃˥
+o̱o̱ > ɔ̃ː
+ó̱ó̱ > ɔ̃ː˥
+ó̱o̱ > ɔ̃ː˥˩
+o̱ó̱ > ɔ̃ː˩˥
+u > u
+ú > u˥
+uu > uː
+úú > uː˥
+úu > uː˥˩
+uú > uː˩˥
+u̱ > ũ
+ú̱ > ũ˥
+u̱u̱ > ũː
+ú̱ú̱ > ũː˥
+ú̱u̱ > ũː˥˩
+u̱ú̱ > ũː˩˥
+ï > ɨ
+ḯ > ɨ˥
+ïï > ɨː
+ḯḯ > ɨː˥
+ḯï > ɨː˥˩
+ïḯ > ɨː˩˥
+ï̱ > ɨ̃
+ḯ̱ > ɨ̃˥
+ï̱ï̱ > ɨ̃ː
+ḯ̱ḯ̱ > ɨ̃ː˥
+ḯ̱ï̱ > ɨ̃ː˥˩
+ï̱ḯ̱ > ɨ̃ː˩˥
+b > m b
+by > m bʲ / _{V}
+c > k
+c > s / _[ei]
+ch > t͡ʃ
+cy > kʲ / _{V}
+d > n d
+dy > n dʲ / _{V}
+f > f
+g > ɡ
+j > h
+jy > hʲ / _{V}
+k > k
+ky > kʲ / _{V}
+l > l
+m > m
+my > mʲ / _{V}
+n > n
+n > ŋ / _[kc]~h
+ny > ɲ / _{V}
+ñ > ɲ
+p > p
+py > pʲ / _{V}
+qu > k / _[eiéíï]
+r > ɾ
+ry > dʲ / _{V}
+s > s
+sy > ʃ / _{V}
+t > t
+ty > tʲ / _{V}
+v > w
+vy > wʲ / _{V}
+w > w
+wy > wʲ / _{V}
+y > j
+z > s
+
+[stress]
+none
+
+[num]
+%card
+0: sero
+1: tárakí
+2: dárajúy
+3: múmurí
+4: dáryajúyu
+5: tádajyó
+6: tárakínijyátee
+7: dárajúnijyátee
+8: múmurínijyátee
+9: dáryajúyunijyátee
+10: vuyajúy
+11: >> ráncháju vuyajúy
+20: << vuyajúy
+21/10: >> ráncháju << vuyajúy
+30: << vuyajúy
+31/10: >> ráncháju << vuyajúy
+40: << vuyajúy
+41/10: >> ráncháju << vuyajúy
+50: << vuyajúy
+51/10: >> ráncháju << vuyajúy
+60: << vuyajúy
+61/10: >> ráncháju << vuyajúy
+70: << vuyajúy
+71/10: >> ráncháju << vuyajúy
+80: << vuyajúy
+81/10: >> ráncháju << vuyajúy
+90: << vuyajúy
+91/10: >> ráncháju << vuyajúy
+100/100: << pácha
+101: =%none=
+200/100: << pácha
+201: =%none=
+300/100: << pácha
+301: =%none=
+400/100: << pácha
+401: =%none=
+500/100: << pácha
+501: =%none=
+600/100: << pácha
+601: =%none=
+700/100: << pácha
+701: =%none=
+800/100: << pácha
+801: =%none=
+900/100: << pácha
+901: =%none=
+1000/1000: << waránka
+1001: =%none=
+2000/1000: << waránka
+2001: =%none=
+3000/1000: << waránka
+3001: =%none=
+4000/1000: << waránka
+4001: =%none=
+5000/1000: << waránka
+5001: =%none=
+6000/1000: << waránka
+6001: =%none=
+7000/1000: << waránka
+7001: =%none=
+8000/1000: << waránka
+8001: =%none=
+9000/1000: << waránka
+9001: =%none=
+
+[symbols]
+% = por ciento
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = e
+f = ˈefe
+g = xe
+h = ˈat͡ʃe
+i = i
+j = ˈxota
+k = ka
+l = ˈele
+m = ˈeme
+n = ˈene
+o = o
+p = pe
+q = ku
+r = ˈere
+s = ˈese
+t = te
+u = u
+v = ˈuβe
+w = ˈdoβleβe
+x = ˈekis
+y = je
+z = ˈseta

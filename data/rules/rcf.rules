@@ -1,0 +1,176 @@
+// Réunion Creole (kréol rénioné), in the phonetic spellings: graphie 77, KWZ (1983) and Tangol (2001: sh zh ë ï), which are close enough to be read together.
+// Sources: French Wikipedia "Créole réunionnais" (alphabet with IPA, reading notes, tables of consonants and vowels, number words); French
+// Wikiversity "Créole réunionnais/Grammaire/Phonétique". There is no single official spelling; texts written as French are not covered.
+// ë ɜ and ï ɨ are the central vowels that the source gives for French eu and u. sh zh are ʂ ʐ, the consonants between s and ʃ, z and ʒ.
+// o is close in an open syllable, open before a consonant that closes the syllable. r is ʁ before a vowel; elsewhere ɰ after a lengthened vowel.
+// an on in are nasal vowels, also before a doubled n and before m (atann ɑ̃n, tonm ɔ̃m), en only in ien. An e at the end after a consonant is not
+// spoken (lame, fine). c ch j q u x eu au occur in French words only. Not described: en before a consonant elsewhere (read ɛn). No stress rule was found in the sources: none is written.
+name = Réunion Creole
+alias = rcf-re reunionese reunionnais kreol-renione
+script = Latn
+status = unmeasured
+thousands = .
+
+[classes]
+V = a e i o u á à â é è ê ë î ï ô ö û ü y w
+C = b c ç d f g h j k l m n p q r s t v x z
+S = a e i o ɛ ɜ ɨ u ɔ
+
+[map]
+a > a
+à > a
+â > a
+ai > ɛ / _~[nm]
+au > o
+eau > o
+b > b
+bb > b
+c > k
+c > s / _[eiéèêëy]
+ç > s
+ch > ʃ
+d > d
+dd > d
+e > 0 / {V}{C}_# | {V}{C}{C}_# | {V}ÿ_#
+e > ɛ
+é > e
+è > ɛ
+ê > ɛ
+ë > ɜ
+eu > ɜ
+ën > ɛ̃ / _{C} | _#
+f > f
+ff > f
+g > ɡ
+gg > ɡ
+gn > ɲ
+h > 0
+i > i
+î > i
+ï > ɨ
+i > j / _[aeouéèêë]
+ien > jɛ̃ / _{C} | _#
+j > ʒ
+k > k
+kk > k
+l > l
+ll > l
+m > m
+mm > m
+n > n
+nn > n
+nÿ > j̃
+o > o
+ô > o
+ö > ɜ
+œ > ɜ
+o > ɔ / _{C}# | _{C}{C}
+oi > wa
+oin > wɛ̃ / _{C} | _#
+ou > u
+ou > w / _[aeiéèêë]
+p > p
+pp > p
+ph > f
+q > k
+qu > k
+r > ɰ
+r > ʁ / _{V}
+rr > ʁ
+s > s
+ss > s
+sh > ʂ
+t > t
+tt > t
+u > ɨ
+ü > ɨ
+û > ɨ
+ui > ɥi
+v > v
+w > w
+x > ks
+y > j
+y > i / {C}_# | {C}_{C}
+ÿ > j̃
+z > z
+zz > z
+zh > ʐ
+' > 0
+’ > 0
+an > ɑ̃ / _{C} | _#
+am > ɑ̃ / _[bp]
+ann > ɑ̃n
+anm > ɑ̃m
+on > ɔ̃ / _{C} | _#
+om > ɔ̃ / _[bp]
+onn > ɔ̃n
+onm > ɔ̃m
+in > ɛ̃ / _{C} | _#
+im > ɛ̃ / _[bp]
+inn > ɛ̃n
+inm > ɛ̃m
+anÿ > ɑ̃j̃
+onÿ > ɔ̃j̃
+inÿ > ɛ̃j̃
+
+[post]
+{S} > {S}ː / _ɰ
+
+[stress]
+none
+
+[num]
+0: zéro
+1: inn
+2: dë
+3: troi
+4: kat
+5: sink
+6: siss
+7: sett
+8: uit
+9: nëf
+10: diss
+11: onz
+12: douz
+13: trez
+14: katorz
+15: kinz
+16: sez
+17: disett
+18: dizuit
+19: diz nëf
+20: vin
+21: vint é ën
+22: vinn >>
+28: vint >>
+30: trant
+31: trant é ën
+32: trann >>
+38: trant >>
+40: karant
+41: karant é ën
+42: karann >>
+48: karant >>
+50: sinkant
+51: sinkant é ën
+52: sinkann >>
+58: sinkant >>
+60: soissant
+61: soissant é ën
+62: soissann >>
+68: soissant >>
+70/60: soissann >>
+71: soissant é onz
+72/60: soissann >>
+80: katrëvin
+81: katrëvin ën
+82/80: katrëvin >>
+100: san[ >>]
+200: << san[ >>]
+1000: mil[ >>]
+2000: << mil[ >>]
+1000000: in milion[ >>]
+2000000: << milion[ >>]
+1000000000: in miliar[ >>]
+2000000000: << miliar[ >>]

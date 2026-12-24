@@ -1,0 +1,177 @@
+// Mongo, Lomongo, Lonkundo (DR Congo), the spelling of the Mongo schools and dictionaries (ɛ ɔ, accents for tone).
+// Sources: A. De Rop, "Grammaire du lomongo" (1958: vowels with French key words, table of the consonants, tones, numerals p. 34-35) and
+// "Éléments de phonétique historique du lomongo" (1958: j the voiced affricate); Wikipedia "Mongo language".
+// ts and j are dental, alveolar or (before i e) postalveolar affricates: t͡s, d͡z. n before k and g is ŋ, ng' is ŋ.
+// A written tone mark is read (˥ acute, ˥˩ circumflex, ˩˥ caron); a low tone has no mark and gets no tone letter.
+// Numbers: De Rop (ntúkú 10, bonkámá 100, nkóto 1000, nkɛ́sí 10⁴, bɔkɔka 10⁵, joined by la). The million is ten times bɔkɔka.
+// 0 is read in French; this is our choice, no source for the language says so.
+name = Mongo
+alias = lol-cd nkundo lomongo lonkundo
+script = Latn
+status = unmeasured
+thousands = .
+numbers = fr
+
+[classes]
+V = a e ɛ i o ɔ u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[pre]
+[’ʼ‘`ꞌ] > '
+[ε] > ɛ
+[ͻᴐ] > ɔ
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+ḿ > m1
+ń > n1
+́ > 1
+ā > a2
+ē > e2
+ī > i2
+ō > o2
+ū > u2
+̄ > 2
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+ǹ > n3
+̀ > 3
+ǎ > a4
+ě > e4
+ǐ > i4
+ǒ > o4
+ǔ > u4
+ň > n4
+̌ > 4
+â > a5
+ê > e5
+î > i5
+ô > o5
+û > u5
+̂ > 5
+
+[map]
+1 > ˥
+2 > ˧
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+a > a
+e > e
+ɛ > ɛ
+i > i
+o > o
+ɔ > ɔ
+u > u
+b > b
+c > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+j > d͡z
+k > k
+l > l
+m > m
+n > n
+ng' > ŋ
+ŋ > ŋ
+ny > ɲ
+p > p
+r > r
+s > s
+t > t
+ts > t͡s
+v > v
+w > w
+y > j
+mb > mb
+mp > mp
+nd > nd
+nt > nt
+nk > ŋk
+ng > ŋɡ
+nts > nt͡s
+nj > nd͡z
+ns > ns
+q > k
+x > ks
+z > z
+m > ɱ / _[12345]?[fv]
+n > ŋ / _[12345]?[kq]
+' > 0
+
+[stress]
+none
+
+[num]
+%spellout
+1: ɔmɔ̂kɔ́
+2: báfé
+3: básáto
+4: bánɛi
+5: bátâno
+6: botóá
+7: nsaambo
+8: moambi
+9: iboá
+10: jóm[ la >>]
+20: ntúkú <%i<[ la >>]
+100: bonkámá[ la >>]
+200: benkámá <%be<[ la >>]
+1000: nkóto[ la >>]
+2000: nkóto <%i<[ la >>]
+10000: nkɛ́sí[ la >>]
+20000: nkɛ́sí <%i<[ la >>]
+100000: bɔkɔka[ la >>]
+200000: bɛkɔka <%be<[ la >>]
+%i
+1: ɛmɔ̂kɔ́
+2: ífé
+3: ísáto
+4: ínɛi
+5: ítâno
+6: =%spellout=
+%be
+1: bɔ́mɔ̂kɔ́
+2: béfé
+3: bésáto
+4: bɛ́nɛi
+5: bétâno
+6: =%spellout=
+
+[symbols]
+& = la
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

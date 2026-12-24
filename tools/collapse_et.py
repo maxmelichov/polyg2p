@@ -8,7 +8,6 @@ import re
 
 def collapse(s):
     s = s.replace("ˑ", "").replace("ʲ", "").replace("̥", "").replace("̊", "")
-    s = s.replace("ŋk", "ng")  # ng is [ŋk]: the gold writes it n g
     for a, b in [("ɡ", "g"), ("ŋ", "n"), ("ʒ", "ʃ"), ("z", "s"), ("ʋ", "v"), ("ɑ̯", "ɑ"), ("ó", "o")]:
         s = s.replace(a, b)
     # the gold writes quantity degrees 2/3 inconsistently (aabits, Eesti unmarked; maa, kapp marked): all length is dropped

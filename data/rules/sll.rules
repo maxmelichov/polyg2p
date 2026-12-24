@@ -1,0 +1,100 @@
+// Salt-Yui (Simbu Province, Papua New Guinea), the spelling of the New Testament.
+// Sources: Wikipedia "Salt-Yui language" (after B. Irwin: vowels as in father, peg, tin, more, put; r a flap between vowels, a voiceless trill at the end of a word; l a flap
+// between vowels; ng as in sing); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Salt-Yui" (number words in the spelling).
+// ɪ ʊ are inferred from the key words tin and put. kw gw ngw as rounded sounds are not in the source.
+// Tone and stress are not described in the sources opened. In a second person form ng can be n + g; this is not seen in the spelling.
+name = Salt-Yui
+alias = salt-yui yui-salt
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > ɑ
+e > ɛ
+i > ɪ
+o > ɔ
+u > ʊ
+b > b
+d > d
+g > ɡ
+gw > ɡʷ
+h > h
+k > k
+kw > kʷ
+l > l
+l > ɺ / {V}_{V}
+m > m
+n > n
+ng > ŋ
+ngw > ŋʷ
+n > ŋ / _k
+p > p
+r > r
+r > ɾ / {V}_{V}
+r > r̥ / _#
+s > s
+t > t
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+j > d͡ʒ
+q > k
+v > v
+x > ks
+z > z
+
+[stress]
+none
+
+[num]
+%card
+0: siro
+1: taniga
+2: sutani
+3: sui tai dire
+4: sui sui dire
+5: ana holulu
+6: ana hol pai muru hol pai taniga
+7: ana hol pai muru hol pai sutani
+8: ana hol pai muru hol pai sui tai dire
+9: ana hol pai muru hol pai sui sui
+10: ana holo holo
+11: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

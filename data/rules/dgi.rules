@@ -1,0 +1,190 @@
+// Northern Dagara (Dano; Burkina Faso), the spelling of the Sous-commission du dagara of 1998.
+// Sources, read 2026-12-23: https://en.wikipedia.org/wiki/Dagaare_language and https://fr.wikipedia.org/wiki/Dagaare: the alphabet of Burkina Faso, the table of sounds, the tone marks (acute ˥, grave ˩, none for the middle tone), the tilde for a nasal vowel.
+// ɩ ʋ are ɪ ʊ, c j t͡ɕ d͡ʑ, ŋm ŋ͡m, ʼh ʼl ˀh ˀl as in the table of sounds, ʼw ˀw after them; ɓ is ɓ and ƴ ˀj, the values these letters of the alphabet of
+// Burkina Faso have in https://en.wikipedia.org/wiki/Northern_Birifor_language ; the Dagara pages do not name them. A vowel written twice is long.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Dagaare-Northern.htm (C. Mills), counting by twenties: 1 to 30, the tens, 100, 200, 1000, 2000. 31 to 39 with two nɩ and what follows a hundred are
+// our guess.
+// No word for zero was found.
+// 0 is read in French; this is our choice, no source for the language says so.
+// The count follows the word for thousand, so 10,001 would sound like 11,000: above 10,000 only round thousands have words here, the others are read in French.
+name = Northern Dagara
+alias = dagara dagara-nord
+script = Latn
+numbers = fr
+status = unmeasured
+thousands = .
+apostrophe = ʼ
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[pre]
+['’‘`ʼꞌ] > ʼ
+
+[map]
+a > a
+b > b
+ɓ > ɓ
+c > t͡ɕ
+d > d
+e > e
+ɛ > ɛ
+f > f
+g > ɡ
+gb > ɡ͡b
+h > h
+ʼh > ˀh
+i > i
+ɩ > ɪ
+j > d͡ʑ
+k > k
+kp > k͡p
+l > l
+ʼl > ˀl
+m > m
+n > n
+ny > ɲ
+ŋ > ŋ
+ŋm > ŋ͡m
+o > o
+ɔ > ɔ
+p > p
+r > r
+s > s
+t > t
+u > u
+ʋ > ʊ
+v > v
+w > w
+ʼw > ˀw
+y > j
+ƴ > ˀj
+z > z
+ʼ > ʔ
+ã > ã
+ẽ > ẽ
+ĩ > ĩ
+õ > õ
+ũ > ũ
+ɛ̃ > ɛ̃
+ɔ̃ > ɔ̃
+ɩ̃ > ɪ̃
+ʋ̃ > ʊ̃
+á > a˥
+à > a˩
+é > e˥
+è > e˩
+ɛ́ > ɛ˥
+ɛ̀ > ɛ˩
+í > i˥
+ì > i˩
+ɩ́ > ɪ˥
+ɩ̀ > ɪ˩
+ó > o˥
+ò > o˩
+ɔ́ > ɔ˥
+ɔ̀ > ɔ˩
+ú > u˥
+ù > u˩
+ʋ́ > ʊ˥
+ʋ̀ > ʊ˩
+aa > aː
+áa > aː˥
+áá > aː˥
+àa > aː˩
+àà > aː˩
+ée > eː˥
+éé > eː˥
+èe > eː˩
+èè > eː˩
+ɛ́ɛ > ɛː˥
+ɛ́ɛ́ > ɛː˥
+ɛ̀ɛ > ɛː˩
+ɛ̀ɛ̀ > ɛː˩
+íi > iː˥
+íí > iː˥
+ìi > iː˩
+ìì > iː˩
+ɩ́ɩ > ɪː˥
+ɩ́ɩ́ > ɪː˥
+ɩ̀ɩ > ɪː˩
+ɩ̀ɩ̀ > ɪː˩
+óo > oː˥
+óó > oː˥
+òo > oː˩
+òò > oː˩
+ɔ́ɔ > ɔː˥
+ɔ́ɔ́ > ɔː˥
+ɔ̀ɔ > ɔː˩
+ɔ̀ɔ̀ > ɔː˩
+úu > uː˥
+úú > uː˥
+ùu > uː˩
+ùù > uː˩
+ʋ́ʋ > ʊː˥
+ʋ́ʋ́ > ʊː˥
+ʋ̀ʋ > ʊː˩
+ʋ̀ʋ̀ > ʊː˩
+ee > eː
+ɛɛ > ɛː
+ii > iː
+ɩɩ > ɪː
+oo > oː
+ɔɔ > ɔː
+uu > uː
+ʋʋ > ʊː
+ã́ > ã˥
+ã̀ > ã˩
+ẽ́ > ẽ˥
+ẽ̀ > ẽ˩
+ɛ̃́ > ɛ̃˥
+ɛ̃̀ > ɛ̃˩
+ĩ́ > ĩ˥
+ĩ̀ > ĩ˩
+ɩ̃́ > ɪ̃˥
+ɩ̃̀ > ɪ̃˩
+ṍ > õ˥
+õ̀ > õ˩
+ɔ̃́ > ɔ̃˥
+ɔ̃̀ > ɔ̃˩
+ṹ > ũ˥
+ũ̀ > ũ˩
+ʋ̃́ > ʊ̃˥
+ʋ̃̀ > ʊ̃˩
+ãa > ãː
+ẽe > ẽː
+ɛ̃ɛ > ɛ̃ː
+ĩi > ĩː
+ɩ̃ɩ > ɪ̃ː
+õo > õː
+ɔ̃ɔ > ɔ̃ː
+ũu > ũː
+ʋ̃ʋ > ʊ̃ː
+
+[stress]
+none
+
+[num]
+%spellout
+1: bõe
+2: ayi
+3: ata
+4: anaar
+5: anũu
+6: ayʋɔb
+7: ayɔpõe
+8: anĩi
+9: awaɩ
+10: pie[ nɩ >>]
+20/20: lɩzar[ ɩ >>]
+40/20: lɩza-ayɩ[ nɩ >>]
+60/20: lɩza-ata[ nɩ >>]
+80/20: lɩza-anaar[ nɩ >>]
+100: kɔba[ nɩ >>]
+200: kɔɔr <<[ nɩ >>]
+1000: tur[ nɩ >>]
+2000: tur <<[ nɩ >>]
+10001: =%none=
+11000/1000: tur <<

@@ -1,0 +1,103 @@
+// Rotokas (Bougainville, Papua New Guinea), Central dialect, the spelling of the New Testament and the dictionary.
+// Sources: I. and J. Firchow and D. Akoitai, "Vocabulary of Rotokas-Pidgin-English" (1973, page "Orthography", Rosetta Project); I. and J. Firchow, "An abbreviated phoneme inventory" (1969,
+// Rosetta Project); Wikipedia "Rotokas language" (letters, allophones, stress); XPF Corpus, "Rotokas"; E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Rotokas" (J. Mansen).
+// v is β, r ɾ; s, written only before i, is the form of t there, s (or t͡s). g is ɣ inside a word ("very soft"). Doubled vowels are long.
+// Stress: first syllable in words of two to four syllables, last but two in longer ones.
+name = Rotokas
+alias = rotokas
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+VP = a ɛ i o u aː ɛː iː oː uː e
+
+[map]
+a > a
+aa > aː
+e > ɛ
+ee > ɛː
+i > i
+ii > iː
+o > o
+oo > oː
+u > u
+uu > uː
+g > ɣ
+g > ɡ / #_
+k > k
+p > p
+r > ɾ
+s > s
+t > t
+v > β
+- > 0
+// letters that occur only in names and loanwords
+b > b
+c > k
+d > d
+f > f
+h > h
+j > d͡ʒ
+l > l
+m > m
+n > n
+q > k
+w > w
+x > ks
+y > j
+z > z
+
+[stress]
+mono = no
+antepenult / {VP}{*}*{VP}{*}*_
+initial
+
+[num]
+%card
+0: siro
+1: katai
+2: erao
+3: vopeva
+4: voresiura
+5: vovavae
+6: katai vatara
+7: erao vatara
+8: vopeva vatara
+9: voresiura vatara
+10: << tau[ >>]
+100: << vovoto[ >>]
+1000: << kuku[ >>]
+1000000: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

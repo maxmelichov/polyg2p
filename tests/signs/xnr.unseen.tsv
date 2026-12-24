@@ -1,0 +1,4 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/xnr.tsv; number words: data/rules/xnr.rules)
+2	05/08/2019	पंज अगस्त दो ज्हार उन्नी	rows date_order date_form months
+2	12/10	बारा अक्तूबर	rows date_order date_form months
+9	20 €	बीह् यूरो	rows eur

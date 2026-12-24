@@ -1,0 +1,4 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+amp	ha		data/rules/cor.rules
+months	mis Genver;mis Hwevrer;mis Meurth;mis Ebrel;mis Me;mis Metheven;mis Gortheren;mis Est;mis Gwynngala;mis Hedra;mis Du;mis Kevardhu		CLDR 50 common/main/kw.xml
+weekdays	Lun=dy Lun;Mth=dy Meurth;Mhr=dy Merher;Yow=dy Yow;Gwe=dy Gwener;Sad=dy Sadorn;Sul=dy Sul		CLDR 50 common/main/kw.xml

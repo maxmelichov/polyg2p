@@ -1,0 +1,56 @@
+# Luxembourgish (lb): signs, dates, times, codes and file names as they are spoken.
+# The CLDR has no sign names for Luxembourgish.
+key	words	note	source
+pm	plus minus	doubtful: the two words are in use, no page found for the sign	ordinary usage
+ge	unknown	no page found	-
+le	unknown	no page found	-
+gt	unknown	méi grouss wéi is the comparison, no page found for the sign	-
+lt	unknown	méi kleng wéi is the comparison, no page found for the sign	-
+ne	unknown	no page found	-
+approx	ongeféier	also ronn	ordinary vocabulary
+times	mol		lb.wikipedia Quadratmeter (1 Millimeter mol 1 Millimeter)
+times_dim	mol		lb.wikipedia Quadratmeter (1 Millimeter mol 1 Millimeter)
+div	gedeelt duerch		ordinary usage
+eq	gläich	also ass gläich	ordinary usage
+plus	plus		ordinary usage
+minus	minus		ordinary usage
+hash	Nummer	before a number; doubtful, before a word: Hashtag	the word of Nr.
+percent	Prozent	after the number	ordinary usage
+permille	Promill	after the number	ordinary usage
+degc	Grad Celsius	after the number, the same in singular and plural	CLDR units lb; lb.wikipedia Grad Celsius
+degf	Grad Fahrenheit	after the number	CLDR units lb
+deg	Grad	after the number	CLDR units lb
+at	at	sounds as in English	lb.wikipedia At-Zeechen
+amp	an		ordinary vocabulary
+slash	Schréiestréch		ordinary usage
+underscore	Ënnerstréch		ordinary usage
+dot	Punkt		lb.wikipedia Ofkierzung (Punkt)
+dash	-	silent in codes; named Bindestréch when an address or a file name is spelled out	-
+colon_scale	zu	doubtful: no page found that spells a scale out	ordinary usage
+colon_score	zu	doubtful: no page found	ordinary usage
+range	bis		ordinary usage
+range_date	vum … bis	doubtful: the ordinals after vum end in -en	CLDR dates lb, interval Md
+range_cue	Säit;Säiten;S.;Kapitel;Linn;Linnen;Nummer;Nummeren;Artikel;Plaz;Plazen;Band;Woch;Wochen;Joer	nouns that number things	ordinary usage
+ratio_cue	Moossstaf;Verhältnis;Format		ordinary usage
+sq2	Quadratmeter	the same in singular and plural	CLDR units lb
+cube	Kubikmeter	the same in singular and plural	CLDR units lb
+decimal	Komma		CLDR numbers lb
+thousands	.	also a space	CLDR numbers lb
+date_order	dmy		CLDR dates lb (d.M.)
+date_form	{day_ord} {month}[ {year}]	with the article: den dräianzwanzegsten September (masculine, ending -en after den, vum, bis); the ordinal in -en keeps its n only before a vowel, d, t, z, h, n (den drëtten Abrëll, den drëtte Mee)	CLDR dates lb (d. MMMM y); lb.wikipedia Lëtzebuergesch Sprooch (den 10. Mäerz)
+months	Januar;Februar;Mäerz;Abrëll;Mee;Juni;Juli;August;September;Oktober;November;Dezember		CLDR dates lb
+weekdays	Méi|Mé=Méindeg;Dën|Dë=Dënschdeg;Mët|Më=Mëttwoch;Don|Do=Donneschdeg;Fre|Fr=Freideg;Sam|Sa=Samschdeg;Son|So=Sonndeg		CLDR dates lb
+date_cue	den;de;vum;bis;zum;um;am;zënter;virum;nom		ordinary usage
+time_full	{h} Auer	Auer is feminine: eng Auer, zwou Auer	ordinary usage
+time_form	{h} Auer {m}	nonzéng Auer drësseg; the hour is feminine: eng, zwou	ordinary usage
+time_zero	null Auer {m}	doubtful	ordinary usage
+time_cue	um;géint		ordinary usage
+hour_word	Auer		ordinary usage
+duration_form	{m} Minutten {s} Sekonnen	one: Minutt, Sekonn; hours: Stonn, Stonnen	CLDR units lb
+half	hallef		ordinary usage
+quarter	e Véierel		ordinary usage
+threequarter	dräi Véierel		ordinary usage
+number_abbr	Nr.=Nummer;№=Nummer		ordinary usage
+abbr	Dr.=Dokter;Prof.=Professer;S.=Säit;Art.=Artikel;ca.=zirka;Jh.=Joerhonnert;allg.=allgemeng;wgl.=wannechgelift;asw.=a sou weider;z. B.=zum Beispill;v. Chr.=viru Christus;n. Chr.=no Christus	pH by letters: pe ha	lb.wikipedia Ofkierzung (S., Art., ca., Jh., allg., wgl., Dr.); CLDR dates lb (v. Chr., n. Chr.); Prof., asw., z. B. ordinary usage
+million_abbr	Mio.=Millioun|Milliounen;Mrd.=Milliard|Milliarden;Mio=Millioun|Milliounen;Mrd=Milliard|Milliarden;M=Millioun|Milliounen;bn=Milliard|Milliarden;k=Dausend		CLDR numbers lb, long and short compact forms
+ext_said	unknown	no page found	-

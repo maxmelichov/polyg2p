@@ -1,0 +1,110 @@
+// Guarayu (Gwarayu, Bolivia), official alphabet of 2003: a ä ch e ë gw i ï ɨ ɨ̈ k kw m mb n nd ng ñ o ö p r s t u ü v y ʼ. A diaeresis is
+// nasality. The older spelling with c qu gu cu is read too. Letter values: S. Danielsen, "Las ortografías del guarayu: historia y
+// actualidad" (2019, table 2; in Gwarayu Ñeʼësa 2, zenodo.org/records/3977669), Wikipedia "Guarayu language" and the South American
+// Phonological Inventory Database (Berkeley), "Guarayu".
+// s is [s], for some speakers [ts]. gw is ɡʷ. p t k beside a nasal vowel may be prenasalised: not shown.
+// + typed for ɨ (Danielsen, digital spelling) is read inside a word. Many texts type plain i for ɨ: read as i.
+// No stress mark: none of these sources gives a rule. Numbers: 1 to 10 after W. Dietrich in Chan's "Numeral Systems of the World's Languages"; the count ends there, and the Spanish words
+// follow (borrowed).
+name = Guarayu
+alias = gwarayu guarayo
+script = Latn
+status = unmeasured
+apostrophe = ʼ always
+typed = +:ɨ
+decimal = cóma
+numbers = es-419
+minus = ménos
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[pre]
+[ꞌʔ] > ʼ
+̃ > ̈
+í > i
+é > e
+á > a
+ó > o
+ú > u
+ẅ > w
+
+[map]
+a > a
+ä > ã
+b > β
+c > k
+c > s / _[ei]
+ch > t͡ʃ
+cu > kʷ / _[aäeëiïɨ]
+d > d
+e > e
+ë > ẽ
+f > f
+g > ɡ
+gu > ɡʷ / _[aäeëiïɨ]
+gw > ɡʷ
+h > h
+i > i
+ï > ĩ
+ɨ > ɨ
+ɨ̈ > ɨ̃
+j > h
+k > k
+kw > kʷ
+l > l
+m > m
+mb > mb
+n > n
+nd > nd
+ng > ŋɡ
+ngw > ŋɡʷ
+ngu > ŋɡʷ / _[aäeëiïɨ]
+ñ > ɲ
+o > o
+ö > õ
+p > p
+qu > k
+r > ɾ
+s > s
+t > t
+u > u
+ü > ũ
+v > β
+w > w
+x > ʃ
+y > j
+z > s
+ʼ > ʔ
+// letters that occur only in names and loanwords
+q > k
+
+[stress]
+none
+
+[words]
+// Spanish signs and "and"
+y i
+ciénto sjˈento
+púnto pˈunto
+cóma kˈoma
+ménos mˈenos
+pór poɾ
+
+[symbols]
+% = pór ciénto
+
+[num]
+%main
+1: ñepeʼï
+2: yunio
+3: mbotsapɨ
+4: irungatu
+5: opañandepo
+6: ñepeʼï ova
+7: yunio ova
+8: mbotsapɨ ova
+9: irungatu ova
+10: opa yande po yovaiʼve

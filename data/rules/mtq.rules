@@ -1,0 +1,184 @@
+// Muong (Mường, the Mường Bi variety of Hòa Bình), the spelling based on the Vietnamese alphabet (dictionary of Nguyễn Văn Khang et al. 2002,
+// provincial alphabet of 2016).
+// Sources: Wikipedia "Mường language" and Vietnamese Wikipedia "Tiếng Mường" (letters, consonants, vowels, the tone table: no mark 33, huyền 42,
+// hỏi 324, sắc 34, ngã 342 with a glottal stop); Wiktionary "Muong entry guidelines" (ɓ ɗ, palatal finals, tone marks against Vietnamese).
+// Every syllable is onset, w, vowel, final, tone; the tone letters stand at the end of the syllable. ơ â ư are written əː ə ɨ as for Vietnamese
+// (Wikipedia: ɤː ɤ ɯ). The nặng mark of other varieties is the sắc tone in Hòa Bình. The marks of the newspaper Hòa Bình điện tử (a̒, ê̠) are not read.
+// Number words: Wikipedia and E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Muong".
+// Thanh Hóa has an alphabet of its own (province decision 2677/QĐ-UBND, 24 August 2026): the same letters without w, vowels doubled before some finals
+// (aa ăă ââ êê ii ơơ uu ưư: one vowel, "to keep the Vietnamese reading away"), t'r for the cluster tr. Its seventh tone, the double acute (”), is not read.
+name = Muong
+alias = muong mường mtq-vn
+script = Latn
+gold = mtq_latn_broad
+status = indicative
+
+[classes]
+A0 = a ă â e ê i o ô ơ u ư y
+A2 = à ằ ầ è ề ì ò ồ ờ ù ừ ỳ
+A3 = ả ẳ ẩ ẻ ể ỉ ỏ ổ ở ủ ử ỷ
+A4 = á ắ ấ é ế í ó ố ớ ú ứ ý
+A5 = ã ẵ ẫ ẽ ễ ĩ õ ỗ ỡ ũ ữ ỹ
+A6 = ạ ặ ậ ẹ ệ ị ọ ộ ợ ụ ự ỵ
+V = a ă â e ê i o ô ơ u ư y
+D = 2 3 4 5
+T = 1 2 3 4 5
+C = b c d đ f g h j k l m n p q r s t v w x z
+X = a ă â e ê i o ô ơ u ư y b c d đ f g h j k l m n p q r s t v w x z
+
+[pre]
+{A2} > {A0}2
+{A3} > {A0}3
+{A4} > {A0}4
+{A5} > {A0}5
+{A6} > {A0}4
+// the tone goes to the end of the syllable; without a mark it is 1
+2{X} > {X}2
+3{X} > {X}3
+4{X} > {X}4
+5{X} > {X}5
+2{X} > {X}2
+3{X} > {X}3
+4{X} > {X}4
+5{X} > {X}5
+2{X} > {X}2
+3{X} > {X}3
+4{X} > {X}4
+5{X} > {X}5
+2{X} > {X}2
+3{X} > {X}3
+4{X} > {X}4
+5{X} > {X}5
+0 > 1 / {X}_(#|-)
+
+[map]
+1 > ˧
+2 > ˦˨
+3 > ˧˨˦
+4 > ˧˦
+5 > ˧˦˨ʔ
+- > 0
+// vowels
+a > aː
+a > a / _[uy](#|{T}) | _(ch|nh)
+aa > aː
+ă > a
+â > ə
+e > ɛ
+ee > ɛ
+ê > e
+êê > e
+i > i
+y > i
+o > ɔ
+oo > ɔ
+ăă > a
+ââ > ə
+ii > i
+ơơ > əː
+uu > u
+ưư > ɨ
+ô > o
+ôô > o
+ơ > əː
+u > u
+ư > ɨ
+ia > i ə
+iê > i ə
+yê > i ə
+ya > i ə
+ua > u ə
+uô > u ə
+ưa > ɨ ə
+ươ > ɨ ə
+// glides
+i > j / {V}_{T}
+i > 0 / {V}_(ch|nh)
+y > j / {V}_{T}
+u > w / {V}_{T}
+o > w / [ae]_{T}
+o > w / {C}_[aăe] | #_[aăe]
+u > w / {C}_[êyơâ] | #_[êyơâ]
+qu > k w
+uya > w i ə
+uyê > w i ə
+// onsets and finals
+b > ɓ
+c > k
+ch > c
+d > j
+đ > ɗ
+f > f
+g > ɡ
+gh > ɡ
+gi > j / _{V}
+h > h
+j > j
+k > k
+kh > kʰ
+l > l
+m > m
+n > n
+ng > ŋ
+ngh > ŋ
+nh > ɲ
+p > p
+ph > pʰ
+q > k
+r > r
+s > s
+t > t
+th > tʰ
+t'r > t r
+v > v
+w > w
+x > s
+z > z
+
+[stress]
+none
+
+[num]
+0: không
+1: môch
+2: hal
+3: pa
+4: pổn
+5: đăm
+6: khảu
+7: páy
+8: thảm
+9: chỉn
+10: mườl[ >>]
+20: << mườl[ >>]
+100: << tlăm[ >>]
+1000: << ngìn[ >>]
+1000000: << tliễu[ >>]
+
+[letters]
+a = aː
+b = ɓe
+c = se
+d = ze
+e = ɛ
+f = ɛp
+g = ɡe
+h = haːt
+i = i
+j = zi
+k = kaː
+l = ɛləː
+m = ɛməː
+n = ɛnəː
+o = ɔ
+p = pe
+q = kwi
+r = ɛrəː
+s = ɛtsi
+t = te
+u = u
+v = ve
+w = vekɛp
+x = itsi
+y = iɡəzaːj
+z = zɛt

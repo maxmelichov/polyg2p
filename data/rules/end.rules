@@ -1,0 +1,97 @@
+// Ende (Flores, Indonesia).
+// Source, read 2026-12-23: https://en.wikipedia.org/wiki/ISO_639:end: letters and sounds: é e, e ə, bh ɓ, dh ɗ, gh ɣ, rh ɹ, ng ŋ, ngg ŋɡ, ' ʔ.
+// No source says where the stress falls: none is shown.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Ende.htm (F. Wouk), in IPA there, spelled here: 1 to 30, the tens, 100, 200, 1000, 2000; 6 is "five one", 8 "two fours". The others are built the same way: our guess.
+// No word for zero was found. 0 is read in Indonesian; this is our choice, no source for the language says so.
+// The count follows the word for thousand, so 10,001 would sound like 11,000: above 10,000 only round thousands have words here, the others are read in Indonesian.
+name = Ende
+alias = ende-flores endeh
+script = Latn
+numbers = id
+status = unmeasured
+thousands = .
+apostrophe = ʼ
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[pre]
+è > é
+á > a
+í > i
+ó > o
+ú > u
+[’ʻ‘ꞌ`´'] > ʼ
+
+[map]
+a > a
+aa > aː
+b > b
+bh > ɓ
+c > t͡ʃ
+d > d
+dh > ɗ
+e > ə
+é > e
+f > f
+g > ɡ
+gh > ɣ
+h > h
+i > i
+ii > iː
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+o > o
+oo > oː
+p > p
+r > r
+rh > ɹ
+s > s
+t > t
+u > u
+uu > uː
+w > w
+y > j
+v > v
+z > z
+ʼ > ʔ
+
+[stress]
+none
+
+[num]
+%spellout
+1: sa'esa
+2: esa rua
+3: esa telu
+4: esa wutu
+5: esa lima
+6: esa lima esa
+7: esa lima rua
+8: esa rua mbutu
+9: esa tera esa
+10: sambulu[ >>]
+20: mbulu <%d<[ >>]
+100: sa ngasu[ >>]
+200: ngasu <%d<[ >>]
+1000: sa riwu[ >>]
+2000: riwu <%d<[ >>]
+10001: =%none=
+11000/1000: riwu <%d<
+1000000: =%none=
+%d
+2: rua
+3: telu
+4: wutu
+5: lima
+6: lima esa
+7: lima rua
+8: rua mbutu
+9: tera esa
+10: =%spellout=

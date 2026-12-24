@@ -1,0 +1,54 @@
+# Zulu (zu). `{}` = place of the number. CLDR = CLDR 48 zu.xml; zuwiki = Zulu Wikipedia (first part of the dump 2026-12). "program" = the word the program says today; no other source read.
+pm	hlanganisa susa	names of the two operations	CLDR annotation
+ge	okukhulu noma okulinganayo	from okukhulu kuno noma okulinganayo; the number must take a prefix: doubtful	CLDR annotation
+le	okuncane noma okulinganayo	the number must take a prefix: doubtful	CLDR annotation ncane kune noma ukulingana
+gt	unknown	the number must take a prefix after it; CLDR khulu kuno	
+lt	unknown	the number must take a prefix after it; CLDR ncane kune	
+ne	unknown	CLDR ngalingani	
+approx	cishe	before the number	zuwiki "cishe 800"
+times	ukuphindaphinda		program
+times_dim	ukuphindaphinda	no example with the word found: doubtful	program
+div	ukuhlukanisa		program
+eq	ulingana no		program
+plus	kanye no		program
+minus	minus		program
+hash	inombolo		zuwiki "nombolo 9"
+percent	unknown	amaphesenti before the number, which takes its concord (amaphesenti amahlanu, amaphesenti ayi-81)	zuwiki "amaphesenti angamashumi amathathu", "amaphesenti ayi-81"
+permille	unknown	CLDR writes permille	
+degc	amadigri Celsius		program; zuwiki "wama-Celsius"
+degf	amadigri Fahrenheit		program
+deg	amadigri		program
+at	at		program
+amp	futhi		program
+slash	isleshi		CLDR annotation
+underscore	umugqa ophansi		CLDR annotation
+dot	ichashazi		program
+dash	-	silent	
+colon_scale	unknown		
+colon_score	-	the two numbers alone; no source for a word	
+range	kusukela ku-{} kuya ku-{}	the number is spoken with a prefix: doubtful; wiki has kufikela ku-	zuwiki "kusukela u-2009 kufikela ku-2018"
+range_date	kusukela ku-{} kuya ku-{}	the number is spoken with a prefix: doubtful; wiki has kufikela ku-	zuwiki "kusukela u-2009 kufikela ku-2018"
+sq2	amaskwemitha {}		program
+cube	unknown		
+decimal	ikhefu		program
+thousands	,		CLDR numbers zu
+date_order	dmy	in South Africa the day stands first in figures; CLDR has M/d/yy	ordinary usage; zuwiki "ngomhla ka-25 ku-Februwari ngo-1955"
+date_form	unknown	mhla zinga(ma)- with the day, ku- joined to the month: mhla zingamashumi amabili nantathu kuSepthemba; the endings and prefixes need code	zuwiki "mhla zingama-24 kuSepthemba", "ngomhla zingama-23 kuNcwaba 1991"
+months	Januwari;Februwari;Mashi;Ephreli;Meyi;Juni;Julayi;Agasti;Septhemba;Okthoba;Novemba;Disemba		CLDR dates zu
+weekdays	Mso=UMsombuluko;Bil=ULwesibili;Tha=ULwesithathu;Sin=ULwesine;Hla=ULwesihlanu;Mgq=UMgqibelo;Son=ISonto		CLDR dates zu
+time_full	unknown		
+time_form	unknown		
+time_zero	unknown		
+hour_word	unknown		
+duration_form	{h} ihora|amahora {m} amaminithi	one|other	CLDR units zu
+half	uhhafu		program
+quarter	unknown		
+threequarter	unknown		
+number_abbr	-	inombolo is written in full	
+abbr	-	BC is written as in English	
+million_abbr	bn=isigidi sezigidi;M=isigidi	singular forms; the plural is izigidi	CLDR numbers zu (long); zuwiki "izigidi eziyi-2.5"
+ext_said	unknown		
+range_cue	amakhasi;ikhasi;isahluko		ordinary word of the language
+ratio_cue	isilinganiso		zuwiki "isilinganiso"
+date_cue	unknown		
+time_cue	ihora;ngo		CLDR units zu

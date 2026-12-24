@@ -1,0 +1,15 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/ku.tsv; number words: data/rules/ku.rules)
+1	7 + 8 = 15	heft zêde heşt wekhev panzdeh	rows plus eq
+1	25%	ji sedî bîst û pênc	rows percent
+1	50%	ji sedî pêncî	rows percent
+1	3 & 5	sê û pênc	rows amp
+2	15/03/2026	panzdehê adara du hezar û bîst û şeşan	rows date_order date_form months
+2	25/12	bîst û pêncê berfanbarê	rows date_order date_form months
+2	18/01	hijdehê rêbendanê	rows date_order date_form months
+2	20/07/1998	bîstê tîrmeha hezar û nehsed û nod û heştan	rows date_order date_form months
+4	3,5	sê bîhnok pênc	rows decimal
+4	12,7	dwanzdeh bîhnok heft	rows decimal
+9	5M	pênc milyon	rows million_abbr
+9	3bn	sê milyar	rows million_abbr
+9	5 €	pênc ewro	rows eur
+9	20 €	bîst ewro	rows eur

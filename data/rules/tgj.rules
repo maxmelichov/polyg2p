@@ -1,0 +1,85 @@
+// Tagin (Upper Subansiri, Arunachal Pradesh), in the Modified Roman Script of its school books and Bible.
+// Sources: livingdictionaries.app/tagin (about page, from a speaker's dictionary after the school book "Tagin Gaam Kitap"): v is the vowel ə and w the vowel ɨ;
+// "Numeral Systems of the World's Languages" (E. Chan), "Tagin" (R. Kumar 2010), numbers in phonetic letters, for ch ny ng j r (camɲi, ŋ, ɟ) and the vowels a e i o u;
+// Wikipedia "Tagin language": tone is absent or marginal.
+// A doubled vowel is long. ng is ŋ, and ng before k g stays ŋ with the stop after it. h is h. No source for the stress.
+name = Tagin
+alias = tagin tgj-in
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = hi
+
+[map]
+a > a
+aa > aː
+b > b
+c > t͡ʃ
+ch > t͡ʃ
+d > d
+e > e
+ee > eː
+f > pʰ
+g > ɡ
+h > h
+i > i
+ii > iː
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+ny > ɲ
+o > o
+oo > oː
+p > p
+q > k
+r > r
+s > s
+sh > ʃ
+t > t
+u > u
+uu > uː
+v > ə
+vv > əː
+w > ɨ
+ww > ɨː
+x > k s
+y > j
+z > d͡ʒ
+’ > 0
+' > 0
+
+[stress]
+none
+
+[num]
+%main
+// zero is the English word; the number for ten as the books have it (vring gola api 14)
+0: jero
+1: akin
+2: anyi
+3: om
+4: api
+5: angu
+6: ake
+7: kani
+8: pini
+9: kia
+10: vring[ gola >>]
+20/20: chamnyi[ gola >>]
+40: champi[ gola >>]
+50: chamngu[ gola >>]
+60: chamke[ gola >>]
+70: chamkani[ gola >>]
+80: champini[ gola >>]
+90: chamkia[ gola >>]
+100: lenggo
+101: =%none=
+200: lengnyi
+201: =%none=
+1000: ejer
+1001: =%none=
+2000: ejeranyi
+2001: =%none=

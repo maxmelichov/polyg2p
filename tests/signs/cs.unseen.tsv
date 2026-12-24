@@ -1,0 +1,6 @@
+# type, input, expected words, source
+1	−12 °C	mínus dvanáct stupňů Celsia	CLDR main/cs.xml units
+5	mapa v měřítku 1 : 50 000	mapa v měřítku jedna ku padesáti tisícům	cs.wikipedia.org, Poměr
+9	1/4	jedna čtvrtina	CLDR rbnf/cs.xml
+10	50 př. n. l.	padesát před naším letopočtem	CLDR main/cs.xml dates
+11	3 m²	tři metry čtvereční	CLDR main/cs.xml units

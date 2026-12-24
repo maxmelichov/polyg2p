@@ -1,0 +1,15 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/quc.tsv; number words: data/rules/quc.rules)
+1	25%	juwinaq jobʼ por ciento	rows percent
+1	8%	wajxaqibʼ por ciento	rows percent
+1	5 × 3	jobʼ k’iyarisanem oxibʼ	rows times
+1	15 ÷ 3	joʼlajuj jachanem oxibʼ	rows div
+2	15/03/2026	joʼlajuj Urox ikʼ joqʼobʼ juwinaq waqibʼ	rows date_order date_form months
+2	Date: 25/12	Date: juwinaq jobʼ Rukabʼlaʼj ikʼ	rows date_order date_form months
+2	18/01	wajxaqlajuj Nabʼe ikʼ	rows date_order date_form months
+2	20/07/1998	juwinaq Uwuq ikʼ kajqʼobʼ bʼelejlajkʼal wajxaqlajuj	rows date_order date_form months
+4	3.5	oxibʼ punto jobʼ	rows decimal
+4	12.7	kabʼlajuj punto wuqubʼ	rows decimal
+9	5M	jobʼ millón	rows million_abbr
+9	3bn	oxibʼ mil de millones	rows million_abbr
+9	5 €	jobʼ euro	rows eur
+9	20 €	juwinaq euro	rows eur

@@ -1,0 +1,4 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/khq.tsv; number words: data/rules/khq.rules)
+2	05/08/2019	guu Ut jember hinka nda woy cindi yagga	rows date_order date_form months
+2	12/10	woy cindi hinka Oktoobur	rows date_order date_form months
+9	8 €	yaaha Eero	rows eur

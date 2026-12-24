@@ -1,0 +1,124 @@
+// Pisaflores Tepehua (Veracruz, Mexico).
+// ' = [ʔ]; ch' k' p' t' ts' are ejectives; lh = [ɬ]; x = [ʃ]; ts = [t͡s]; j as in Spanish, written [h]; w; a doubled vowel is long; a line below = voiceless vowel.
+// Where Tlachichilco has q this variety has ' (the texts write that).
+// Hidden: long vowels, which the texts do not double; stress (the norm leaves it out as different from place to place): no mark.
+// Sources: INALI, "Norma de escritura de la lengua tepehua" (in Spanish: the letters of all three varieties); "Vocabulario tepehua-español-tepehua" (Academia Veracruzana de las Lenguas
+// Indígenas 2013; in Spanish: how each letter is said); Wikipedia "Pisaflores Tepehua" (sounds).
+// Numerals: Numeralbank copy of Chan's "Numeral Systems of the World's Languages", "Tepehua-Pisaflores", by twenties; the hundreds are Spanish there (from 300 on built on the Spanish
+// pattern), zero too.
+name = Pisaflores Tepehua
+alias = tepehua-pisaflores tpp-mx
+script = Latn
+thousands = ,
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+v = a e i o u
+
+[pre]
+[ꞌʔ‘’'] > ʼ
+̲ > ̱
+á > a
+é > e
+í > i
+ó > o
+ú > u
+
+[map]
+a > a
+aa > aː
+a̱ > ḁ
+e > e
+ee > eː
+e̱ > e̥
+i > i
+ii > iː
+i̱ > i̥
+o > o
+oo > oː
+o̱ > o̥
+u > u
+uu > uː
+u̱ > u̥
+u > w / [aei]_~{v} | k_[aei] | #_{v}
+b > b
+c > k
+c > s / _[eiéí]
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+gu > ɡ / _[eiéí]
+j > h
+k > k
+l > l
+ll > j
+m > m
+n > n
+ñ > ɲ
+p > p
+qu > k / _[ei]
+q > q
+r > ɾ
+rr > r
+s > s
+t > t
+v > b
+w > w
+x > ʃ
+y > j
+z > s
+ʼ > ʔ
+- > 0
+chʼ > t͡ʃʼ
+h > 0
+hu > w / _{v}
+kʼ > kʼ
+lh > ɬ
+pʼ > pʼ
+tʼ > tʼ
+ts > t͡s
+tz > t͡s
+tsʼ > t͡sʼ
+
+[stress]
+none
+
+[words]
+// Spanish "and"
+y i
+
+[num]
+%card
+0: cero
+1: tam
+2: tʼuy
+3: tʼutu
+4: tʼaatʼi
+5: kiis
+6: chaaxan
+7: tujun
+8: tsajin
+9: najaatsi
+10: kaw[ >>]
+20/20: pʼuuxam[ >>]
+40/20: tʼupʼuuxam[ >>]
+60/20: tʼutupʼuuxam[ >>]
+80/20: tʼaatʼipʼuuxam[ >>]
+100: sien
+101/100: siento >>
+200: <%c<sientos[ >>]
+500: kinientos[ >>]
+600/100: <%c<sientos[ >>]
+1000: mil[ >>]
+2000: << mil[ >>]
+%c
+2: do
+3: tre
+4: kwatro
+6: sei
+7: sete
+8: ocho
+9: nove

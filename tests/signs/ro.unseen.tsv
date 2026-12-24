@@ -1,0 +1,13 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/ro.tsv)
+1	Un colet ≤ 40 kg	Un colet mai mic sau egal cu patruzeci de kilograme	rows le
+1	Panta este de 25 ‰.	Panta este de douăzeci și cinci la mie.	rows permille
+2	Deschis 01/07-30/09	Deschis de la întâi iulie până la treizeci septembrie	rows range_date day_one months
+3	Deschis de la ora 14:00.	Deschis de la ora paisprezece.	rows time_full
+4	Piatra are 3,5 kg.	Piatra are trei virgulă cinci kilograme.	rows decimal
+5	Meciul s-a terminat 3-2.	Meciul s-a terminat trei la doi.	rows colon_score
+6	Locul 14C	Locul paisprezece ce	rows dash
+7	Comanda 20261012-0417	Comanda doi zero doi șase unu zero unu doi zero patru unu șapte	digits one by one
+8	Vedeți plan_nou.pdf azi.	Vedeți plan underscore nou punct pe de ef azi.	rows underscore dot
+9	Adăugați ¾ de cană.	Adăugați trei sferturi de cană.	rows threequarter
+10	A murit în 44 î.Hr. la Roma.	A murit în patruzeci și patru înainte de Hristos la Roma.	rows abbr
+11	Mai sunt 3 ore.	Mai sunt trei ore.	CLDR units ro (hour)

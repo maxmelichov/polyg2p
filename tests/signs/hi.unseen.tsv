@@ -1,0 +1,15 @@
+# type	input	expected text	source
+1	5 ± 2	पाँच प्लस माइनस दो	CLDR annotations hi (प्लस, माइनस चिह्न)
+1	≤ 30	तीस से कम या उसके बराबर	hiwiki "35% से कम या बराबर", "से कम या उसके बराबर"
+1	> 10	दस से अधिक	hiwiki; CLDR annotation
+2	31/12	इकतीस दिसंबर	CLDR dates hi
+3	12:15	बारह बजकर पंद्रह मिनट	hiwiki "रात 9 बजकर 30 मिनट पर"
+4	25,000	पच्चीस हज़ार	CLDR numbers hi; number words of the program
+5	1:25,000	एक अनुपात पच्चीस हज़ार	hiwiki
+6	E-30-B	E तीस B	number words of the program; hyphen silent
+7	020 881 4406	शून्य दो शून्य आठ आठ एक चार चार शून्य छह	digit by digit; digit words of the program
+8	name@site.co.uk	name ऐट site डॉट co डॉट uk	CLDR annotation; hiwiki "विकिपीडिया डॉट कॉम"
+9	1/4	एक चौथाई	program
+10	सं. 5	संख्या पाँच	hiwiki "संख्या", "क्रमांक"
+10	ई.पू.	ईसा पूर्व	CLDR eras hi (ईसा-पूर्व), units hi; hiwiki
+11	5वां	पाँचवां	CLDR ordinals hi

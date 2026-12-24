@@ -1,0 +1,138 @@
+// Cofán (A'ingae; Ecuador, Colombia) in the community's present spelling: ph th kh tsh chh aspirated, û = [ɨ], u = [o], ' = [ʔ], j = [h],
+// g between vowels = [ɰ], mb nd ndz ndy ng prenasalised (at the start of a word b d dz dy g), v = [ʋ]; a vowel with n before another consonant or at the end is nasal.
+// The older spelling of the printed texts (Borman), where u is [ɨ], is con-old.rules: one text is in one of the two.
+// Vowels are nasal next to a nasal consonant and before mb nd ng; nasality also passes ' and j. ae is [ai].
+// Stress: the syllable but one from the end; with a ' in the word, the syllable that holds the second mora before the '.
+// Sources: es.wikipedia "Idioma cofán" (table of both spellings with IPA, nasal vowels, stress after Dąbkowski 2020 with examples), Wikipedia "Cofán language".
+// Numbers to 99: Numeralbank copy of Chan's "Numeral Systems of the World's Languages", "Cofan" (R. Fischer, in IPA), put into the present spelling; from 100 on
+// Spanish is used (https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Cofan.htm).
+name = Cofán
+alias = cofan aingae a'ingae
+script = Latn
+thousands = .
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+v = a e i o u û á é í ó ú
+K = b c d f g h j k l m n p q r s t v x z ñ
+V = a e i o ɨ
+N = ã ẽ ĩ õ ɨ̃
+H = m n ɲ
+W = {V} {N}
+C = p t k pʰ tʰ kʰ t͡s t͡sʰ t͡ʃ t͡ʃʰ b d ɡ d͡z d͡ʒ f s ʃ h m n ɲ ŋ ɾ ʋ j ɰ l w
+
+[pre]
+[ꞌʔ‘] > ʼ
+- > 0
+
+[map]
+a > a
+á > ˈa
+ae > ai
+e > e
+é > ˈe
+i > i
+í > ˈi
+o > o
+ó > ˈo
+u > o
+ú > ˈo
+û > ɨ
+an > ãn / _[dgz] | _y
+en > ẽn / _[dgz] | _y
+in > ĩn / _[dgz] | _y
+on > õn / _[dgz] | _y
+un > õn / _[dgz] | _y
+ûn > ɨ̃n / _[dgz] | _y
+an > ã / _{K} | _# | _ʼ
+en > ẽ / _{K} | _# | _ʼ
+in > ĩ / _{K} | _# | _ʼ
+on > õ / _{K} | _# | _ʼ
+un > õ / _{K} | _# | _ʼ
+ûn > ɨ̃ / _{K} | _# | _ʼ
+b > b
+c > k
+c > s / _[eiéí]
+ch > t͡ʃ
+chh > t͡ʃʰ
+d > d
+dy > d͡ʒ
+dz > d͡z
+f > f
+g > ɰ / {v}_{v}
+g > ɡ
+h > 0
+j > h
+k > k
+kh > kʰ
+l > l
+m > m
+n > n
+ñ > ɲ
+p > p
+ph > pʰ
+qu > k
+q > k
+r > ɾ
+s > s
+sh > ʃ
+t > t
+th > tʰ
+ts > t͡s
+tsh > t͡sʰ
+v > ʋ
+w > w
+x > ks
+y > j
+z > d͡z
+ʼ > ʔ
+
+[post]
+n > ŋ / _ɡ
+{V} > {N} / _(mb|nd|nd͡z|nd͡ʒ|ŋɡ) | {H}_
+{V} >> {N} / {N}[ʔh]?_
+{V} << {N} / _[ʔh]?{N}
+
+[stress]
+last {W} / _{C}*{W}ʔ
+penult
+
+[words]
+// Spanish "and"
+y i
+
+[num]
+%card
+1: faeʼkhu
+2: khuangiʼkhu
+3: khuanifaeʼkhu
+4: khathufayiʼkhu
+5: faefayiʼkhu
+6: khafaiseyiʼkhu
+7: khafaiseyi khuangiʼkhu
+8: khafaiseyi khuanifaeʼkhu
+9: khafaiseyi khathufayiʼkhu
+10: tivepaʼkhu
+11: chunga >%b> paʼkhu
+20: tsûthepaʼkhu
+21: khuangiʼ chunga >%b> paʼkhu
+30: khuanifae chunga[ >%b> paʼkhu]
+40: khathufayi chunga[ >%b> paʼkhu]
+50: faefayiʼ chunga[ >%b> paʼkhu]
+60: khafaiseyi chunga[ >%b> paʼkhu]
+70: khafaiseyi khuangiʼkhu chunga[ >%b> paʼkhu]
+80: khafaiseyi khuani chunga[ >%b> paʼkhu]
+90: khafaiseyi khathufayiʼ chunga[ >%b> paʼkhu]
+100: =%none=
+%b
+1: faeʼkhu
+2: khuangi
+3: khuanifae
+4: khathufayi
+5: faefayiʼ
+6: khafaiseyi
+7: khafaiseyi khuangiʼ
+8: khafaiseyi khuanifaeʼ
+9: khafaiseyi khathufayiʼ

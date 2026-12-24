@@ -1,0 +1,13 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/ia.tsv; number words: data/rules/ia.rules)
+1	8%	octo per cento	rows percent
+1	15 ÷ 3	dece cinque division tres	rows div
+2	05/08/2019	cinque de augusto duo milles dece nove	rows date_order date_form months
+2	12/10	dece duo de octobre	rows date_order date_form months
+4	8,3	octo comma tres	rows decimal
+5	20-25	vinti a vinti cinque	rows range
+9	12M	dece duo milliones	rows million_abbr
+9	8 €	octo euros	rows eur
+10	25 a.Chr.	vinti cinque ante Christo	rows abbr
+11	3 °C	tres grados Celcius	rows degc
+11	3°	tres grados	rows deg
+11	3 m²	tres metros quadrate	rows sq2

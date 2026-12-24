@@ -1,0 +1,122 @@
+// Kara (New Ireland, Papua New Guinea), the spelling of the New Testament.
+// Sources: M. S. Dryer, "A grammatical description of Kara-Lemakot" (Asia-Pacific Linguistics, ANU, 2013, chapter 2: phonemes with their letters, vowels in open and closed syllables, stress);
+// Wikipedia "Kara language (Papua New Guinea)" (P. and V. Schlie 1993, 1996: the same table of letters, allophones, diphthongs); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Kara" (P. and G. Schlie: number words in IPA).
+// aa is ɑ, a ə. i and u are ɪ and ʊ in a closed syllable and i and u in an open one; ii and uu are i and u in closed syllables. e and o are ɛ and ɔ in closed syllables.
+// k is q, x ɣ (x at the start of a word before o or u, q before a consonant), f ɸ, v β, ng ŋ, the apostrophe ʔ. h and z are the western forms of f and s.
+// Stress: the last aa of the word; without aa the last closed syllable; else the first.
+name = Kara (Papua New Guinea)
+alias = kara lemakot kara-lemakot
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+apostrophe = ʻ always
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+K = p t q b d ɡ ɸ β s z ɣ x m n ŋ l ɾ w j ʔ h
+W = ɑ ə e i ɪ o u ʊ
+
+[pre]
+ꞌ > ʻ
+
+[map]
+a > ə
+aa > ɑ
+e > e
+i > ɪ
+ii > i
+o > o
+u > ʊ
+uu > u
+b > b
+d > d
+f > ɸ
+g > ɡ
+h > h
+k > q
+l > l
+m > m
+n > n
+ng > ŋ
+p > p
+r > ɾ
+s > s
+t > t
+v > β
+w > w
+x > ɣ
+x > x / #_[ou]
+x > q / _{C}
+y > j
+z > z
+ʻ > ʔ
+- > 0
+// letters that occur only in names and loanwords
+c > k
+j > d͡ʒ
+q > k
+
+[post]
+ɪ > i̯ / [ɑəeo]_~{W}
+ʊ > u̯ / [ɑəo]_~{W}
+ɪ > i / _~({K}{K}|{K}#)
+ʊ > u / _~({K}{K}|{K}#)
+e > ɛ / _({K}{K}|{K}#)
+o > ɔ / _({K}{K}|{K}#)
+
+[stress]
+mono = no
+last ɑ
+last / _(i̯|u̯)?({K}{K}|{K}#)
+initial
+
+[num]
+%card
+0: siro
+1: saxa
+2: taragua
+3: taratul
+4: talafat
+5: pama
+6: pisaxa
+7: pisiguak
+8: pisiktul
+9: pisikfat
+10: sangfilu
+11: sangfilu saxa pana >>
+20: sangfilu taragua[ pana >>]
+30: sangfilu talatul[ pana >>]
+40: sangfilu <<[ pana >>]
+100: sangfilu sangfilu
+101: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

@@ -1,0 +1,107 @@
+// Achagua (Meta, Colombia) in the practical spelling of its primers: rr = [ʒ], r = the tap, sh = [ʃ], ch = [t͡ʃ], j = [h] ([x] at the end of a syllable), ' = [ʔ], c and qu = [k],
+// b d implosive [ɓ ɗ], y = [j]; doubled vowels are long. A stressed vowel has an accent (a word can have up to three; the last is marked) and is longer, which is not shown.
+// Little is hidden by the spelling: short final vowels without stress are whispered, vowels around h or a nasal are nasal in some words; w can be [β] before i.
+// Sources: P. Wilson, "Una descripción preliminar de la gramática del achagua" (ILV 1992; in Spanish: 1.3.2 sounds and variants, 1.3.3 the spelling,
+// https://archive.org/details/rosettaproject_aca_phon-1 and _ortho-1); es.wikipedia "Idioma achagua" (l beside the tap).
+// Numbers: E. Buenaventura Vargas in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy, "Achagua"): 1 to 3 Achagua, the others Spanish, 4 to 10 in the form given there.
+// 0 and the numbers above 10 are read in Spanish; this is our choice, no source for the language says so.
+name = Achagua
+alias = achawa aca-co
+script = Latn
+thousands = .
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ always
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[classes]
+C = p t k ɓ ɗ ɸ s ʃ ʒ h t͡ʃ m n l ɾ w j
+
+[pre]
+[ꞌʔ'] > ʼ
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+aa > aː
+áa > ˈaː
+aá > ˈaː
+ee > eː
+ée > ˈeː
+eé > ˈeː
+ii > iː
+íi > ˈiː
+ií > ˈiː
+oo > oː
+óo > ˈoː
+oó > ˈoː
+uu > uː
+úu > ˈuː
+uú > ˈuː
+b > ɓ
+c > k
+c > s / _[eiéí]
+ch > t͡ʃ
+d > ɗ
+f > ɸ
+g > ɡ
+gu > ɡ / _[eiéí]
+h > 0
+j > h
+k > k
+l > l
+ll > j
+m > m
+n > n
+ñ > ɲ
+p > p
+qu > k / _[eiéí]
+q > k
+r > ɾ
+rr > ʒ
+s > s
+sh > ʃ
+t > t
+v > ɓ
+w > w
+x > ks
+y > j
+z > s
+ʼ > ʔ
+- > 0
+
+[post]
+h > x / _{C}
+
+[stress]
+none
+
+[words]
+// Spanish "and"
+y i
+
+[num]
+%main
+1: áabai
+2: cháamai
+3: matáli
+4: cuátru
+5: síincu
+6: sáis
+7: siéte
+8: ócho
+9: nuébe
+10: diési
+11: =%none=

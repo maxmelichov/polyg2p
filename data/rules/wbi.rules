@@ -1,0 +1,141 @@
+// Vwanji (Kivwanji, Tanzania), the alphabet with ɨ ʉ for the open ones of the close vowels.
+// Sources: "Ni rahisi kusoma Kivwanji" (language team of Mbeya and Iringa, 3rd ed. 2011; vwanjilanguage.com): the letters that are read as in Swahili, doubled
+// vowels for length, the letters Swahili does not have (ɨ ʉ, mh nh ng'h, '), v that has another sound than in Swahili; numbers with their sounds and the rule of
+// stress: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Wanji".
+// The list gives the sounds of the letters the booklet does not explain: ɨ ɪ, ʉ ʊ, v β, gh ɣ, j ɟ, consonant + w ʷ.
+// mh nh ng'h are read as a nasal and h, the sources do not say more. The apostrophe in n'dala, m'baha keeps the nasal apart from the consonant: a nasal syllable.
+// Stress on the antepenultimate mora (the list): on a long penult, else on the third syllable from the end. Tone is not written.
+// Texts printed in the older spelling write i u for ɨ ʉ as well; the difference is lost there. No word for 0 and for the million in the sources.
+// 0 is read in Swahili; this is our choice, no source for the language says so.
+name = Vwanji
+alias = kivwanji wanji kiwanji wbi-tz
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = sw
+
+[classes]
+C = b d f g h j k l m n p s t v w y ŋ ɲ G
+Q = aː eː iː oː uː ɪː ʊː
+
+[pre]
+[’ʼ‘`] > '
+ng' > ŋ
+m' > M
+n' > N
+' > 0
+ny > ɲ
+gh > G
+
+[map]
+a > a
+aa > aː
+e > e
+ee > eː
+i > i
+ii > iː
+ɨ > ɪ
+ɨɨ > ɪː
+o > o
+oo > oː
+u > u
+uu > uː
+ʉ > ʊ
+ʉʉ > ʊː
+b > b
+d > d
+f > f
+g > ɡ
+G > ɣ
+h > h
+j > ɟ
+k > k
+l > l
+m > m
+M > m̩
+n > n
+N > n̩
+ɲ > ɲ
+ŋ > ŋ
+p > p
+s > s
+t > t
+v > β
+w > w
+w > ʷ / {C}_
+y > j
+// foreign words and names
+c > t͡ʃ
+ch > t͡ʃ
+q > k
+r > r
+sh > ʃ
+x > ks
+z > z
+
+[post]
+n > ŋ / _[kɡ]
+n > ɲ / _ɟ
+
+[stress]
+mono = no
+penult {Q}
+penult / _{*}*{Q}#
+antepenult
+penult
+
+[clitics]
+// words of one consonant: a capital at the start of a sentence is the word, not the name of the letter
+n
+
+[num]
+%spellout
+1: kɨmo
+2: fivɨli
+3: fitatu
+4: fine
+5: fihaano
+6: ntaanda
+7: lekela lʉbale
+8: lekela kwooni
+9: budika lʉbale
+10: kɨjigho[ na >>]
+20: fɨjigho fivɨlɨ[ na >>]
+30/10: fɨjigho <<[ na >>]
+100: kɨlʉʉndo[ na >>]
+200: fɨlʉʉndo fivɨlɨ[ na >>]
+300/100: fɨlʉʉndo <<[ na >>]
+1000: mbilima[ na >>]
+2000: mbilima fivɨlɨ[ na >>]
+3000/1000: mbilima <<[ na >>]
+
+[symbols]
+& = na
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

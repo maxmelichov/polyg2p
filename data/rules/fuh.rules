@@ -1,0 +1,63 @@
+// Western Niger Fulfulde (Jelgooje, Liptako and the west of Niger; Niger, Burkina Faso, Benin).
+// Sources: Wikipedia "Fula alphabets" (the alphabets of Niger and Burkina Faso with IPA: ɓ ɗ ƴ, mb nd ng nj, ŋ, ny or ñ, c t͡ʃ, j d͡ʒ, ' a glottal stop,
+// doubled vowels long); Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Western Niger Fulfulde" (R. and P. Vallette, Jelgoore dialect:
+// "c = [tʃ], j = [dʒ], y = [j]", ɗ an implosive). The file starts from Fula (ff), which shares the spelling.
+// Numbers: the same list, in the letters of the alphabet: joy, jeegom, noogay, hemre 100, keme ɗiɗi 200, ujunere, ujunaaje ɗiɗi. No word for 0 or a million was found: 0 is read in French (our choice, no source for the language says so),
+// a million is a thousand thousands. This language has no tone.
+name = Western Niger Fulfulde
+alias = jelgoore jelgooje liptako
+script = Latn
+status = unmeasured
+include = ff
+thousands = .
+numbers = fr
+
+[stress]
+none
+
+[num]
+%spellout
+1: go'o
+2: ɗiɗi
+3: tati
+4: nay
+5: joy
+6: jeegom
+7: jeɗɗi
+8: jeetati
+9: jeenay
+10: sappo[ e >>]
+20: noogay[ e >>]
+30: cappanɗe <<[ e >>]
+100: hemre[ e >>]
+200: keme <<[ e >>]
+1000: ujunere[ e >>]
+2000: ujunaaje <<[ e >>]
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

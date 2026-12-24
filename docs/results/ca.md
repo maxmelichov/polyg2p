@@ -165,4 +165,17 @@ covers the common exceptions to the ending statistics.
 - Wiktionary quirks we do not imitate: plural `-dors` without the s
   (`ləkto`), `-eu` names (Andreu `e`, Mateu `e` but museu `ɛ`).
 - Dialects: Central only (no Valencian/Balearic mode).
-- No ordinals, Roman numerals, or year-specific number reading.
+- Ordinals (`7a`, `1r`, `2n`, `5è`) up to 99, central forms (Wiktionary number module). Roman numerals: ordinal before the noun
+  (`el V Congrés`) and below ten (`Joan Pau II`, `segle V`), cardinal from ten on (`Lluís XVI`, `segle XVIII`, `segle XXI` vint-i-u), as in
+  Universitat de Barcelona, Llibre d'estil, "Lectura de les xifres romanes". `l'11`, `d'11`, `l'FBI` keep the elided article.
+  A capital I between names or words in capitals (`JOAN I MARIA`) is the word *i*, so `JAUME I EL CONQUERIDOR` loses its numeral.
+- No year-specific number reading.
+
+## 2026-12-23
+
+- `l'1,5%`, `d'1,5`: the article joins the whole number, the decimals follow (`luŋ kˈomə sˈiŋ`).
+* ONG is spelled, OMS is a word with open o. Source: ésAdir (esadir.cat, entries ONG and OMS).
+
+## 2026-12-23: faults of the text pass
+
+srs. (Generalitat de Catalunya, "Abreviacions"), s. before a Roman numeral is segle, EUA is said by its letters.

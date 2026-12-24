@@ -1,0 +1,130 @@
+// Mizo (Lushai, Mizo ṭawng; Mizoram and neighbours), Latin orthography of Lorrain and Savidge.
+// Source: https://en.wikipedia.org/wiki/Mizo_language (letters with their IPA, diphthongs, tone marks, numbers).
+// The vowels with ˆ are long; the newer marks ´ ` ¨ are on long vowels too. The tones are not written in ordinary text and the marks for them
+// are not standardised, so the output has none.
+// Notation: aw ɔ, final h ʔ (also in lh rh), ṭ t͡ɾ; hm hn hr hl ngh, which the page calls aspirated (ʰm), are written as voiceless m̥ n̥ r̥ l̥ ŋ̊.
+// h before l m n r inside a word begins the next syllable, except before the noun ending -na (ngaihna).
+// Zero and nuai, maktaduai, vaibelchhia: Tluanga in Science Vision 12 (2012), written in Mizo; 11 to 20 also in E. Chan, "Numeral Systems of the World's Languages", "Mizo".
+// Numbers: tens and units side by side as in the page's 11 and 19; the page has no example of a unit after hundreds or thousands.
+name = Mizo
+alias = mizo lushai lus-in duhlian
+script = Latn
+thousands = ,
+status = unmeasured
+
+[classes]
+V = a e i o u
+N = a b c d e f g h i j k l m n o p r s t u v w y z
+
+[pre]
+[áàäâā] > aː
+[éèëêē] > eː
+[íìïîī] > iː
+[óòöôō] > oː
+[úùüûū] > uː
+[ạảǎăȧãą] > a
+[ẹẻěĕėẽę] > e
+[ịỉǐĭĩį] > i
+[ọỏǒŏ] > o
+[ụủǔŭůũų] > u
+aːw > awː
+ṭ > T
+ṭ > T
+h > H / {V}_na(#|te|ah|in|na) | {V}ː_na(#|te|ah|in|na) | [lr]_na(#|te|ah|in|na)
+
+[map]
+a > a
+aː > aː
+aw > ɔ
+awː > ɔː
+e > e
+eː > eː
+i > i
+iː > iː
+o > o
+oː > oː
+u > u
+uː > uː
+b > b
+c > t͡s
+ch > t͡s
+chh > t͡sʰ
+d > d
+f > f
+g > ɡ
+h > h
+h > ʔ / _#
+h > ʔ / _[bcdfghjkpstvz]
+H > ʔ
+hm > m̥
+hn > n̥
+hr > r̥
+hl > l̥
+hng > ŋ̊
+j > d͡ʒ
+k > k
+kh > kʰ
+l > l
+m > m
+n > n
+ng > ŋ
+ngh > ŋ̊ / #_
+p > p
+ph > pʰ
+r > r
+s > s
+t > t
+th > tʰ
+tl > t͡l
+thl > t͡lʰ
+T > t͡ɾ
+Th > t͡ɾʰ
+v > v
+w > w
+y > j
+z > z
+(’|') > 0
+// letters that occur only in names and loanwords
+q > k
+x > ks
+
+[stress]
+none
+
+[num]
+%cardinal
+0: zero;
+1: pakhat;
+2: pahnih;
+3: pathum;
+4: pali;
+5: panga;
+6: paruk;
+7: pasarih;
+8: pariat;
+9: pakua;
+10: sawm;
+11: sawmpa>%%u>;
+20: sawm<%%u<[ >>];
+100: za[ >>];
+200: za<%%u<[ >>];
+1000: sang<%%u<[ >>];
+10000: sing<%%u<[ >>];
+100000: nuai<%%u<[ >>];
+1000000: maktaduai[ >>];
+2000000: maktaduai <<[ >>];
+10000000: vaibelchhia[ >>];
+20000000: vaibelchhia <<[ >>];
+%%u
+1: khat;
+2: hnih;
+3: thum;
+4: li;
+5: nga;
+6: ruk;
+7: sarih;
+8: riat;
+9: kua;
+
+[symbols]
+& = leh

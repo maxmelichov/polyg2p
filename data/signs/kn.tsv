@@ -1,0 +1,54 @@
+# Kannada (kn). `{}` = place of the number. CLDR = CLDR 48 kn.xml; knwiki = Kannada Wikipedia (first part of the dump 2026-12). "program" = the word the program says today; no other source read.
+pm	ಪ್ಲಸ್ ಅಥವಾ ಮೈನಸ್	the words of the two signs	ordinary usage
+ge	{} ಅಥವಾ ಅದಕ್ಕಿಂತ ಹೆಚ್ಚು	"… or more", after the number; CLDR: ಇದಕ್ಕಿಂತ ಹೆಚ್ಚು ಅಥವಾ ಸಮಾನ	knwiki "10,000 ಅಥವಾ ಅದಕ್ಕಿಂತ ಹೆಚ್ಚು"
+le	{} ಅಥವಾ ಅದಕ್ಕಿಂತ ಕಡಿಮೆ	"… or less", after the number, made after ge with the CLDR word; doubtful	CLDR annotation ಕಡಿಮೆ ಅಥವಾ ಸಮಾನ
+gt	{}ಕ್ಕಿಂತ ಹೆಚ್ಚು	the ending is joined to the number	knwiki "10,000 ಕ್ಕಿಂತ ಹೆಚ್ಚು"; CLDR annotation
+lt	{}ಕ್ಕಿಂತ ಕಡಿಮೆ	the ending is joined to the number	CLDR annotation ಕಡಿಮೆ
+ne	ಸಮವಾಗಿಲ್ಲ	annotation	CLDR annotation
+approx	ಸುಮಾರು	before the number	knwiki "ಸುಮಾರು 52 ಸೆಕೆಂಡುಗಳು"
+times	ಗುಣಿಸು		program
+times_dim	ಗುಣಿಸು	no example with the word found: doubtful	program
+div	ಭಾಗಿಸು		program
+eq	ಸಮ		program
+plus	ಪ್ಲಸ್		program
+minus	ಮೈನಸ್		program
+hash	ನಂಬರ್		knwiki "ನಂಬರ್ 1"
+percent	ಶೇಕಡಾ {}		program
+permille	ಸಾವಿರಕ್ಕೆ {}	CLDR: ಪ್ರತಿ ಸಾವಿರಕ್ಕೆ	CLDR units kn
+degc	ಡಿಗ್ರಿ ಸೆಲ್ಸಿಯಸ್		program
+degf	ಡಿಗ್ರಿ ಫ್ಯಾರೆನ್‌ಹಿಟ್		CLDR units kn
+deg	ಡಿಗ್ರಿ		program
+at	ಅಟ್		program
+amp	ಮತ್ತು		program
+slash	ಸ್ಲ್ಯಾಶ್		CLDR annotation
+underscore	ಅಂಡರ್‌ಸ್ಕೋರ್	CLDR ಕೆಳ ಸಾಲು	program
+dot	ಡಾಟ್		program
+dash	-	silent	
+colon_scale	unknown		
+colon_score	-	the two numbers alone; no source for a word	
+range	{} ರಿಂದ {} ರವರೆಗೆ	both endings are joined to the numbers	knwiki "1399 ರಿಂದ 1947 ರವರೆಗೆ"
+range_date	{} ರಿಂದ {} ರವರೆಗೆ	both endings are joined to the numbers	knwiki "1399 ರಿಂದ 1947 ರವರೆಗೆ"
+sq2	ಚದರ ಮೀಟರ್		program
+cube	ಘನ ಮೀಟರ್		program
+decimal	ದಶಮಾಂಶ		program
+thousands	,		CLDR numbers kn
+date_order	dmy		CLDR dates kn
+date_form	{month} {d}[ {year}]	only the short figures have the day first	CLDR dates kn: MMMM d, y; knwiki, titles of the day articles
+months	ಜನವರಿ;ಫೆಬ್ರವರಿ;ಮಾರ್ಚ್;ಏಪ್ರಿಲ್;ಮೇ;ಜೂನ್;ಜುಲೈ;ಆಗಸ್ಟ್;ಸೆಪ್ಟೆಂಬರ್;ಅಕ್ಟೋಬರ್;ನವೆಂಬರ್;ಡಿಸೆಂಬರ್		CLDR dates kn
+weekdays	ಸೋಮ=ಸೋಮವಾರ;ಮಂಗಳ=ಮಂಗಳವಾರ;ಬುಧ=ಬುಧವಾರ;ಗುರು=ಗುರುವಾರ;ಶುಕ್ರ=ಶುಕ್ರವಾರ;ಶನಿ=ಶನಿವಾರ;ಭಾನು=ಭಾನುವಾರ		CLDR dates kn
+time_full	{h} ಗಂಟೆ		CLDR units kn
+time_form	{h} ಗಂಟೆ {m} ನಿಮಿಷ		knwiki "6 ಗಂಟೆ 24 ನಿಮಿಷ"
+time_zero	unknown		
+hour_word	ಗಂಟೆ;ಗಂಟೆಗೆ		knwiki "23:30 ಗಂಟೆಗೆ"
+duration_form	{h} ಗಂಟೆ|ಗಂಟೆಗಳು {m} ನಿಮಿಷ|ನಿಮಿಷಗಳು	one|other	CLDR units kn
+half	ಅರ್ಧ		program
+quarter	ಕಾಲು		program
+threequarter	ಮುಕ್ಕಾಲು		program
+number_abbr	ನಂ.=ನಂಬರ್		knwiki "ನಂಬರ್ 1"
+abbr	ಕ್ರಿ.ಪೂ.=ಕ್ರಿಸ್ತ ಪೂರ್ವ;ಕ್ರಿ.ಶ.=ಕ್ರಿಸ್ತ ಶಕ;ಕಿ.ಮೀ.=ಕಿಲೋಮೀಟರ್;ರೂ.=ರೂಪಾಯಿ		CLDR eras, units, currencies kn
+million_abbr	bn=ಬಿಲಿಯನ್;M=ಮಿಲಿಯನ್		CLDR numbers kn (long)
+ext_said	unknown		
+range_cue	ಪುಟ;ಪುಟಗಳು;ಅಧ್ಯಾಯ		ordinary word of the language
+ratio_cue	ಅನುಪಾತ		knwiki "ಲಿಂಗ ಅನುಪಾತ"
+date_cue	ದಿನಾಂಕ		ordinary word of the language
+time_cue	ಬೆಳಿಗ್ಗೆ;ಸಂಜೆ;ರಾತ್ರಿ;ಮಧ್ಯಾಹ್ನ		ordinary word of the language

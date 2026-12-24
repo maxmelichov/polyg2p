@@ -1,0 +1,28 @@
+# English: the signs that en_text.rs has no word for, and what the shared rules of src/sign_words.rs need.
+# key	words	note	source
+pm	plus or minus		CLDR annotations en
+ge	greater than or equal to		CLDR annotations en
+le	less than or equal to		CLDR annotations en
+gt	greater than		CLDR annotations en
+lt	less than		CLDR annotations en
+ne	not equal to		CLDR annotations en
+approx	approximately		CLDR annotations en
+times	times		CLDR annotations en
+times_dim	by		CLDR annotations en
+div	divided by		CLDR annotations en
+eq	equals		CLDR annotations en
+plus	plus		CLDR annotations en
+minus	minus		CLDR annotations en
+hash	number		CLDR annotations en
+permille	per mille		CLDR annotations en
+at	at		CLDR annotations en
+slash	slash		CLDR annotations en
+underscore	underscore		CLDR annotations en
+dot	dot		CLDR annotations en
+dash	-		not said in a file name
+colon_scale	to		CLDR annotations en
+range	to		CLDR annotations en
+range_date	to		CLDR annotations en
+date_order	mdy		CLDR dates en (Md M/d); a first number over 12 is the day
+ratio_cue	ratio;scale;aspect;odds		ordinary words
+date_cue	on;by;until;till;since;due;from;dated;before;after		ordinary words

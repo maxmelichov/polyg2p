@@ -14,6 +14,7 @@ decimal = virgile
 minus = kolongola
 range = kino na
 thousands = .
+numbers = fr
 unit_first = yes
 
 [classes]
@@ -43,6 +44,26 @@ C = b c d f g h j k l m n p q r s t v w x y z
 // French spellings of the popular orthography
 ï > i
 è > ɛ
+que > k / _#
+ques > k / _#
+qu > k
+ph > f
+th > t
+// names: ck and a doubled consonant are one consonant, y between consonants is a vowel
+ck > k
+bb > b
+dd > d
+ff > f
+gg > g
+kk > k
+ll > l
+mm > m
+nn > n
+pp > p
+rr > r
+tt > t
+zz > z
+y > i / {C}_{C}
 
 [map]
 1 > ˥

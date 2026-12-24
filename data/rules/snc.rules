@@ -1,0 +1,107 @@
+// Sinaugoro (Rigo district, Central Province, Papua New Guinea), the spelling of the New Testament.
+// Sources: G. Tauberschmidt, "A grammar of Sinaugoro" (Pacific Linguistics C-143, 1999, 1.2: letters, sounds, allophones, stress); XPF Corpus (cohenpr-xpf.github.io), "Sinaugoro"; Wikipedia "Sinaugoro language"; E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Sinaugoro" (the same author).
+// ḡ is ɣ, before e and i ʝ. i before a vowel at the start of a syllable is j. e o are ɛ ɔ under the stress and when the next syllable has a or o, else e o. kw gw ḡw are one rounded consonant.
+// Stress: first syllable (in longer words the last but one has a second, weaker stress).
+// Numbers to fifty are Sinaugoro; from 51 on they would not be clear (51 and 60 are the same words) and are read in Tok Pisin.
+// 0 and the numbers above 50 are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Sinaugoro
+alias = sinaugoro sinagoro
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+K = b d f ɡ ɡʷ ɣ ɣʷ ʝ k kʷ l m n r s t v h p w z j
+
+[map]
+a > a
+e > e
+i > i
+i > j / (#|-|{V})_{V}
+o > o
+u > u
+b > b
+d > d
+f > f
+g > ɡ
+gw > ɡʷ
+ḡ > ɣ
+ḡ > ʝ / _[ei]
+ḡw > ɣʷ
+k > k
+kw > kʷ
+l > l
+m > m
+n > n
+r > r
+s > s
+t > t
+v > v
+- > 0
+// letters that occur only in names and loanwords
+c > k
+h > h
+j > d͡ʒ
+p > p
+q > k
+w > w
+x > ks
+y > j
+z > z
+
+[stress]
+mono = no
+initial
+
+[final]
+ˈe > ˈɛ
+ˈo > ˈɔ
+e > ɛ / _{K}?[ao]
+o > ɔ / _{K}?[aoɔ]
+
+[num]
+%card
+1: sebona
+2: ruarua
+3: toitoi
+4: vasivasi
+5: imaima
+6: imaima sebona
+7: imaima ruarua
+8: imaima toitoi
+9: imaima vasivasi
+10: gabanana[ >>]
+20: gabana <<[ >>]
+51: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

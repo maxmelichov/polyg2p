@@ -1,0 +1,72 @@
+// Chácobo (Beni, Bolivia) in the SIL spelling: ë = [ɨ], h = [ʔ], j = [h], hu = [w], b = [β], c qu = [k], sh = [ʃ], x = [ʂ], ts, ch.
+// Sources: Wikipedia "Chácobo language" (sounds); Numeralbank copy of Chan's "Numeral Systems of the World's Languages", "Chácobo" (A. J. R. Tallman 2018, G. Prost 1991:
+// "one" and "two" in IPA, huësti and rabë of the texts, which give ë, hu, b). No page sets letters and sounds side by side: the other letters are paired with
+// the sounds by their Spanish values, x with [ʂ] as the last letter and the last sound left.
+// k between two ë said [ɣ] and the softer ch sh are not shown. The accent of the texts marks a high tone or stress, which one was not found: read as stress.
+// Numbers: one and two are native, there is no other number word in wide use; from three on they are read in Spanish, which is our choice (the same list,
+// https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Chacobo.htm).
+name = Chácobo
+alias = chacobo cao-bo
+script = Latn
+thousands = .
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ
+
+[map]
+a > a
+á > ˈa
+e > e
+é > ˈe
+ë > ɨ
+ë́ > ˈɨ
+i > i
+í > ˈi
+o > o
+ó > ˈo
+u > u
+ú > ˈu
+b > β
+c > k
+c > s / _[eiéí]
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > ʔ
+hu > w / _[aeëiáéí]
+j > h
+k > k
+l > l
+ll > j
+m > m
+n > n
+ñ > ɲ
+p > p
+qu > k / _[eëiéí]
+q > k
+r > ɽ
+rr > r
+s > s
+sh > ʃ
+t > t
+ts > t͡s
+v > β
+w > w
+x > ʂ
+y > j
+z > s
+ʼ > ʔ
+
+[stress]
+none
+
+[words]
+// Spanish "and"
+y i
+
+[num]
+%card
+1: huësti
+2: rabë
+3: =%none=

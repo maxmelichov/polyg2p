@@ -1,0 +1,318 @@
+// Bamum (Shüpamom, Shupamem; Cameroon), Latin spelling after the General Alphabet of Cameroon Languages (Matateyou 2002).
+// Sources: Wikipedia "Bamum language" (vowels and consonants with their letters, tone marks), French Wikipedia "Bamoun (langue)" (the alphabet);
+// numbers: Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Bamun" (A. L. Nchare), in IPA, spelled here with the letters above.
+// ü y, ʉ ɯ, ɓ β, j ʒ, gh ɣ, sh ʃ, ʼ ʔ; double vowels are long. mf mv are ɱf ɱv.
+// The French page calls the caron falling and the circumflex rising; the table of the English page and the General Alphabet have the usual values, used here.
+// Tone marks are read; a vowel without a mark gets none. The older missionary spelling (é for a closed e, ṅ) is another one and is not read rightly.
+// The Bamum script is not read.
+// Numbers: nshwə̀p í joins the units (source); that it also joins the rest after a hundred or a thousand is assumed, and 300 to 900 follow 200.
+// 0 is read in French; this is our choice, no source for the language says so.
+name = Bamum
+alias = bamoun bamun shupamem shupamom
+script = Latn
+status = unmeasured
+thousands = .
+numbers = fr
+apostrophe = ʼ
+
+[classes]
+V = a e ɛ ə i o ɔ u ü ʉ
+T = 1 2 3 4 5
+C = b c d f g h j k l m n p q r s t v w x y z ŋ ƴ ɓ ɗ ɲ ʼ
+
+[pre]
+[ͻᴐↄ] > ɔ
+[εԑ] > ɛ
+[ǝә] > ə
+[’'‘ꞌ`ʻ] > ʼ
+// tone marks: 1 acute, 2 macron, 3 grave, 4 caron, 5 circumflex
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+ǘ > ü1
+ń > n1
+ḿ > m1
+́ > 1
+ā > a2
+ē > e2
+ī > i2
+ō > o2
+ū > u2
+ǖ > ü2
+̄ > 2
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+ǜ > ü3
+ǹ > n3
+̀ > 3
+ǎ > a4
+ě > e4
+ǐ > i4
+ǒ > o4
+ǔ > u4
+ǚ > ü4
+ň > n4
+̌ > 4
+â > a5
+ê > e5
+î > i5
+ô > o5
+û > u5
+̂ > 5
+// a long vowel carries its tone at the end
+a1a1 > aa1
+a2a2 > aa2
+a3a3 > aa3
+a4a4 > aa4
+a5a5 > aa5
+a1a3 > aa5
+a3a1 > aa4
+a1a > aa1 / _~{T}
+a2a > aa2 / _~{T}
+a3a > aa3 / _~{T}
+a4a > aa4 / _~{T}
+a5a > aa5 / _~{T}
+e1e1 > ee1
+e2e2 > ee2
+e3e3 > ee3
+e4e4 > ee4
+e5e5 > ee5
+e1e3 > ee5
+e3e1 > ee4
+e1e > ee1 / _~{T}
+e2e > ee2 / _~{T}
+e3e > ee3 / _~{T}
+e4e > ee4 / _~{T}
+e5e > ee5 / _~{T}
+ɛ1ɛ1 > ɛɛ1
+ɛ2ɛ2 > ɛɛ2
+ɛ3ɛ3 > ɛɛ3
+ɛ4ɛ4 > ɛɛ4
+ɛ5ɛ5 > ɛɛ5
+ɛ1ɛ3 > ɛɛ5
+ɛ3ɛ1 > ɛɛ4
+ɛ1ɛ > ɛɛ1 / _~{T}
+ɛ2ɛ > ɛɛ2 / _~{T}
+ɛ3ɛ > ɛɛ3 / _~{T}
+ɛ4ɛ > ɛɛ4 / _~{T}
+ɛ5ɛ > ɛɛ5 / _~{T}
+ə1ə1 > əə1
+ə2ə2 > əə2
+ə3ə3 > əə3
+ə4ə4 > əə4
+ə5ə5 > əə5
+ə1ə3 > əə5
+ə3ə1 > əə4
+ə1ə > əə1 / _~{T}
+ə2ə > əə2 / _~{T}
+ə3ə > əə3 / _~{T}
+ə4ə > əə4 / _~{T}
+ə5ə > əə5 / _~{T}
+i1i1 > ii1
+i2i2 > ii2
+i3i3 > ii3
+i4i4 > ii4
+i5i5 > ii5
+i1i3 > ii5
+i3i1 > ii4
+i1i > ii1 / _~{T}
+i2i > ii2 / _~{T}
+i3i > ii3 / _~{T}
+i4i > ii4 / _~{T}
+i5i > ii5 / _~{T}
+o1o1 > oo1
+o2o2 > oo2
+o3o3 > oo3
+o4o4 > oo4
+o5o5 > oo5
+o1o3 > oo5
+o3o1 > oo4
+o1o > oo1 / _~{T}
+o2o > oo2 / _~{T}
+o3o > oo3 / _~{T}
+o4o > oo4 / _~{T}
+o5o > oo5 / _~{T}
+ɔ1ɔ1 > ɔɔ1
+ɔ2ɔ2 > ɔɔ2
+ɔ3ɔ3 > ɔɔ3
+ɔ4ɔ4 > ɔɔ4
+ɔ5ɔ5 > ɔɔ5
+ɔ1ɔ3 > ɔɔ5
+ɔ3ɔ1 > ɔɔ4
+ɔ1ɔ > ɔɔ1 / _~{T}
+ɔ2ɔ > ɔɔ2 / _~{T}
+ɔ3ɔ > ɔɔ3 / _~{T}
+ɔ4ɔ > ɔɔ4 / _~{T}
+ɔ5ɔ > ɔɔ5 / _~{T}
+u1u1 > uu1
+u2u2 > uu2
+u3u3 > uu3
+u4u4 > uu4
+u5u5 > uu5
+u1u3 > uu5
+u3u1 > uu4
+u1u > uu1 / _~{T}
+u2u > uu2 / _~{T}
+u3u > uu3 / _~{T}
+u4u > uu4 / _~{T}
+u5u > uu5 / _~{T}
+ü1ü1 > üü1
+ü2ü2 > üü2
+ü3ü3 > üü3
+ü4ü4 > üü4
+ü5ü5 > üü5
+ü1ü3 > üü5
+ü3ü1 > üü4
+ü1ü > üü1 / _~{T}
+ü2ü > üü2 / _~{T}
+ü3ü > üü3 / _~{T}
+ü4ü > üü4 / _~{T}
+ü5ü > üü5 / _~{T}
+ʉ1ʉ1 > ʉʉ1
+ʉ2ʉ2 > ʉʉ2
+ʉ3ʉ3 > ʉʉ3
+ʉ4ʉ4 > ʉʉ4
+ʉ5ʉ5 > ʉʉ5
+ʉ1ʉ3 > ʉʉ5
+ʉ3ʉ1 > ʉʉ4
+ʉ1ʉ > ʉʉ1 / _~{T}
+ʉ2ʉ > ʉʉ2 / _~{T}
+ʉ3ʉ > ʉʉ3 / _~{T}
+ʉ4ʉ > ʉʉ4 / _~{T}
+ʉ5ʉ > ʉʉ5 / _~{T}
+
+[map]
+nzh > ɲ ʒ
+zh > ʒ
+nsh > ɲ ʃ
+m > ɱ / _[fv]
+n > ŋ / _[kg]
+1 > ˥
+2 > ˧
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+a > a
+aa > aː
+e > e
+ee > eː
+ɛ > ɛ
+ɛɛ > ɛː
+ə > ə
+əə > əː
+i > i
+ii > iː
+o > o
+oo > oː
+ɔ > ɔ
+ɔɔ > ɔː
+u > u
+uu > uː
+ü > y
+üü > yː
+ʉ > ɯ
+ʉʉ > ɯː
+b > b
+d > d
+f > f
+g > ɡ
+h > h
+k > k
+l > l
+m > m
+n > n
+p > p
+r > r
+s > s
+t > t
+v > v
+w > w
+y > j
+z > z
+kp > k͡p
+gb > ɡ͡b
+ɓ > β
+gh > ɣ
+j > ʒ
+sh > ʃ
+ny > ɲ
+nj > n j
+ŋ > ŋ
+ŋm > ŋ͡m
+ʼ > ʔ
+- > 0
+// letters of names
+q > k
+x > k s
+c > k
+
+[stress]
+none
+
+[num]
+%card
+1: mòʼ
+2: mbàá
+3: =%u=
+10: ghə́m[ nshwə̀p í >%u>]
+20: <%t< ŋgə́m[ nshwə̀p í >%u>]
+100: ŋkʉ̀rì[ nshwə̀p í >%u>]
+200: <%t< ŋkʉ̀t[ nshwə̀p í >%u>]
+1000: ŋkàmì[ nshwə̀p í >%u>]
+2000: <%t< ŋkàm[ nshwə̀p í >%u>]
+1000000: ndì milion[ nshwə̀p í >%u>]
+2000000: <%t< milion[ nshwə̀p í >%u>]
+%u
+1: mòʼ
+2: pàá
+3: tɛ́t
+4: pkà
+5: tɛ̀n
+6: ntú
+7: sàmbà
+8: fámə́
+9: vǚʼ
+10: =%card=
+%t
+2: pɛ̌ʼ
+3: tɛ̌t
+4: pkà
+5: tɛ̀n
+6: ntú
+7: sàà
+8: fám
+9: vǚʼ
+10: =%card=
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

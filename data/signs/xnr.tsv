@@ -1,0 +1,10 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+amp	कने		CLDR 50 common/main/xnr.xml
+date_order	dmy		CLDR 50 common/main/xnr.xml
+date_form	{d} {month}[ {year}]		CLDR 50 common/main/xnr.xml
+months	जनवरी;फ़रवरी;मार्च;अप्रैल;मई;जून;जुलाई;अगस्त;सितंबर;अक्तूबर;नवंबर;दिसंबर		CLDR 50 common/main/xnr.xml
+weekdays	सो=सोआर;मं=मंगलवार;बु=बुधवार;वी=वीरवार;शु=शुक्करवार;श=शनिच्चरवार;त=तोआर		CLDR 50 common/main/xnr.xml
+million_abbr	bn=अरब;अ॰=अरब		CLDR 50 common/main/xnr.xml
+usd	यूएस दे डॉलर		CLDR 50 common/main/xnr.xml
+eur	यूरो		CLDR 50 common/main/xnr.xml
+gbp	ब्रिटिश पाउंड स्टर्लिंग		CLDR 50 common/main/xnr.xml

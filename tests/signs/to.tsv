@@ -1,0 +1,20 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/to.tsv; number words: data/rules/to.rules)
+1	7 + 8 = 15	fitu tānaki valu tatau mo e hongofulu mā nima	rows plus eq
+1	25%	peseti ʻe uofulu mā nima	rows percent
+1	50%	peseti ʻe nimangofulu	rows percent
+1	20 ± 3	uofulu tānaki kole tolu	rows pm
+1	25 < 12	uofulu mā nima siʻihifo hongofulu mā ua	rows lt
+1	25 > 5	uofulu mā nima lahihake nima	rows gt
+1	5 × 3	nima liunga tolu	rows times
+1	15 ÷ 3	hongofulu mā nima vahevahe tolu	rows div
+1	3 & 5	tolu mo e nima	rows amp
+2	15/03/2026	hongofulu mā nima Maʻasi ua afe uofulu mā ono	rows date_order date_form months
+2	Date: 25/12	Date: uofulu mā nima Tīsema	rows date_order date_form months
+2	18/01	hongofulu mā valu Sānuali	rows date_order date_form months
+2	20/07/1998	uofulu Siulai taha afe hiva ngeau hivangofulu mā valu	rows date_order date_form months
+4	3.5	tolu poini nima	rows decimal
+4	12.7	hongofulu mā ua poini fitu	rows decimal
+9	5M	nima miliona	rows million_abbr
+9	3bn	tolu piliona	rows million_abbr
+9	5 €	nima ʻeulo	rows eur
+9	20 €	uofulu ʻeulo	rows eur

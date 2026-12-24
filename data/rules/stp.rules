@@ -1,0 +1,123 @@
+// Southeastern Tepehuan (Oꞌdam; Santa María de Ocotán, Durango, Mexico) in the spelling of the schools: b = [β], bh = [b], d, dh = [d͡ʒ], g,
+// ꞌ = [ʔ], x = [ʃ], ch = [t͡ʃ], j = [h], ñ = [ɲ], lh = [ɮ] and y = [j]; vowels a ɇ = [ə] i ɨ o u, doubled ones long.
+// The palatal sounds that d t s n r have next to i (dh ch x ñ lh) are written. b at the end of a syllable is [ɸ].
+// Stress: the first heavy syllable (long vowel, two vowels, or closed), counted from the left; if the first is light, the second.
+// The spelling hides little: the breath after final p t k and the length of vowels in some words.
+// Sources: G. García Salido and others, "Gu juun na tañxim: 'el sapito que pide lluvia'", Tlalocan 20 (2015; in Spanish: each letter with its sound);
+// "Tepehuano del sureste", Archivo de lenguas indígenas de México 41 (El Colegio de México; in Spanish: sounds, final b, vowel ə, stress).
+// Numbers: Numeralbank copy of Chan's "Numeral Systems of the World's Languages", "Southeast Tepehuan" (T. and E. Willett), given in IPA, here in these letters:
+// 1 to 99 by twenties, 100, 200, 1000; for 50, 70, 90 the list only gives the second half, "and ten", so they follow 30. All others in Spanish. Zero is Spanish.
+name = Southeastern Tepehuan
+alias = odam o'dam tepehuano-sureste
+script = Latn
+thousands = ,
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+V = a e i o u ɨ ə aː eː iː oː uː ɨː əː
+L = aː eː iː oː uː ɨː əː
+S = a e i o u ɨ ə
+C = b β ɸ d d͡ʒ f ɡ ʔ s ʃ t͡ʃ h k l m n ɲ ɮ p r ɾ t w j
+
+[pre]
+[ꞌʔ] > ʼ
+
+[map]
+a > a
+aa > aː
+á > ˈa
+e > e
+é > ˈe
+ee > eː
+ɇ > ə
+ɇɇ > əː
+i > i
+í > ˈi
+ii > iː
+ɨ > ɨ
+ɨɨ > ɨː
+o > o
+ó > ˈo
+oo > oː
+u > u
+ú > ˈu
+uu > uː
+b > β
+bh > b
+c > k
+c > s / _[eiéí]
+ch > t͡ʃ
+d > d
+dh > d͡ʒ
+f > f
+g > ɡ
+gh > ɡ
+h > h
+j > h
+k > k
+l > l
+lh > ɮ
+m > m
+n > n
+ñ > ɲ
+p > p
+q > k
+qu > k / _[eiéí]
+r > ɾ
+r > r / #_
+rr > r
+s > s
+t > t
+v > β
+w > w
+x > ʃ
+y > j
+z > s
+ʼ > ʔ
+- > 0
+
+[post]
+β > ɸ / _{C} | _#
+
+[words]
+// Spanish "and"
+y i
+mambɨɨx mamˈbɨːʃ
+
+[clitics]
+jum xi jix
+
+[stress]
+1 {L}
+1 / _{S}
+1 / _{C}{C}
+1 / _{C}#
+2
+1
+
+[num]
+%card
+0: cero
+1: maaʼn
+2: gook
+3: baik
+4: maakob
+5: jix chamam
+6: xi jum maaʼn
+7: xi jum gook
+8: xi jum baik
+9: xi jum maakob
+10: mambɨɨx
+11: mambɨɨx daman >>
+20/20: maaʼn ooʼm[ daman >>]
+40/20: gook ooʼm[ daman >>]
+60/20: baik ooʼm[ daman >>]
+80/20: maakob ooʼm[ daman >>]
+100: jix chamam ooʼm
+101: =%none=
+200: gook jix chamam ooʼm
+201: =%none=
+1000: mambɨɨx jix chamam ooʼm
+1001: =%none=

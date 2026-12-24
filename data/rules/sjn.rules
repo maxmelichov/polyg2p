@@ -1,6 +1,6 @@
 // Sindarin (J. R. R. Tolkien) in Tolkien's Latin spelling.
 // Sources: Wikipedia "Sindarin" (consonants, spelling conventions, vowels, diphthongs, stress); numerals from
-// languagesandnumbers.com.
+// Wiktionary, number list for Sindarin.
 // c [k], ch [χ], dh [ð], th [θ], ph [f], f [v] at the end and before n, lh [ɬ], rh [r̥], hw [ʍ], y [ʏ yː], i [j] at the start before a vowel,
 // ng [ŋ] at the end, else [ŋɡ]. Circumflex and acute mark length. ll inside a word can be [ll] or [ɬ] (by etymology): written [ll].
 // Stress as in Latin: the penult if it is heavy, else the antepenult.
@@ -8,7 +8,8 @@ name = Sindarin
 alias = sindarin
 script = Latn
 thousands = ,
-status = unmeasured
+status = indicative
+gold = wikt_sjn
 
 [classes]
 V = a e i o u y á é í ó ú ý
@@ -92,42 +93,44 @@ i in a ar o na
 
 [num]
 %main
+// how the tens, hundreds and thousands join with smaller numbers is not in the source: those are read digit by digit
 0: lad
-1: mîn
+1: min
 2: tâd
 3: nêl
 4: canad
 5: leben
 6: eneg
 7: odog
-8: tolodh
+8: toloth
 9: neder
 10: pae
-11: minig
-12: uiug
-13: pae a nêl
-14: pae a canad
-15: pae a leben
-16: pae ar eneg
-17: pae ar odog
-18: pae a tolodh
-19: pae a neder
-20: taphae[ a >>]
-30: nelphae[ a >>]
-40: canaphae[ a >>]
-50: lephae[ a >>]
-60: enephae[ a >>]
-70: odophae[ a >>]
-80: tolophae[ a >>]
-90: nederphae[ a >>]
-100: haran[ >>]
-200: tacharan[ >>]
-300: nelcharan[ >>]
-400: canacharan[ >>]
-500: lefaran[ >>]
-600: enecharan[ >>]
-700: odocharan[ >>]
-800: tolocharan[ >>]
-900: nedercharan[ >>]
-1000: meneg[ >>]
-2000: << menig[ >>]
+11: minib
+12: ýneg
+13: paenel
+14: paegan
+15: paeleben
+16: paeneg
+17: paenodog
+18: paedolodh
+19: paeneder
+20: taphaen
+21: =%none=
+30: nelphaen
+31: =%none=
+40: caphaen
+41: =%none=
+50: lephaen
+51: =%none=
+60: enephaen
+61: =%none=
+70: odophaen
+71: =%none=
+80: tolophaen
+81: =%none=
+90: nederphaen
+91: =%none=
+100: haran
+101: =%none=
+1000: meneg
+1001: =%none=

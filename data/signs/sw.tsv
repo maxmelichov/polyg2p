@@ -1,0 +1,55 @@
+# Swahili (sw). `{}` = place of the number. CLDR = CLDR 48 sw.xml; swwiki = Swahili Wikipedia (first part of the dump 2026-12). "program" = the word the program says today; no other source read.
+pm	jumlisha toa	names of the two operations	CLDR annotation
+ge	zaidi ya au sawa na	CLDR zaidi ya au lingana; after a number "au zaidi"	CLDR annotation; swwiki "10 au zaidi"
+le	chini ya au sawa na	CLDR chini ya au lingana	CLDR annotation
+gt	zaidi ya		CLDR annotation; swwiki "zaidi ya 100"
+lt	chini ya		CLDR annotation; swwiki "chini ya 5"
+ne	hailingani	annotation	CLDR annotation
+approx	takriban	before the number	swwiki "takriban 35,000"
+times	mara		program
+times_dim	kwa		swwiki "kilomita 2 kwa 2", "mita 105 kwa 68"
+div	kugawanya kwa		program
+eq	sawa na		program
+plus	jumlisha		program
+minus	hasi		program
+hash	namba		swwiki "simu ya namba 556677"
+percent	asilimia {}		program
+permille	{} kwa kila elfu		swwiki "6.47 kwa kila elfu"
+degc	nyuzi za selsiasi {}		program
+degf	nyuzi za farenheiti {}	before the number	CLDR units sw
+deg	nyuzi {}	before the number	CLDR units sw
+at	at		program
+amp	na		program
+slash	mkwaju		CLDR annotation
+underscore	mstari wa chini		CLDR annotation
+dot	nukta		program
+dash	-	silent	
+colon_scale	kwa		swwiki "1 kwa 1000"
+colon_score	kwa		swwiki "bao]] 4 kwa 3"
+range	{} hadi {}		swwiki "miaka 2,000 hadi 4,000"
+range_date	kuanzia {} hadi {}		swwiki "kuanzia 1963 hadi 1973"
+sq2	mita za mraba {}		program
+cube	mita za ujazo {}		program
+decimal	nukta		program
+thousands	,		CLDR numbers sw
+date_order	dmy		CLDR dates sw
+date_form	tarehe {d} {month}[ {year}]		swwiki "tarehe 1 Mei 2025"
+months	Januari;Februari;Machi;Aprili;Mei;Juni;Julai;Agosti;Septemba;Oktoba;Novemba;Desemba		CLDR dates sw
+weekdays	-	no short forms	CLDR dates sw
+time_full	unknown	the hour is counted from six o'clock; the program shifts it (src/sign_words.rs, six_hour) where the time is certainly of the clock from midnight, so there is no pattern here: 8:00 saa mbili asubuhi	swwiki "saa sita mchana", "saa saba kamili hadi saa nane kamili mchana"; CLDR day periods sw; en.wikipedia, Swahili time
+time_form	unknown	the hour is counted from six o'clock; the program shifts it (src/sign_words.rs, six_hour) where the time is certainly of the clock from midnight, so there is no pattern here: 19:30 saa moja na nusu usiku	swwiki "saa sita mchana", "saa saba kamili hadi saa nane kamili mchana"; CLDR day periods sw; en.wikipedia, Swahili time
+time_zero	unknown		
+hour_word	-	saa stands before the time	
+duration_form	unknown		
+half	nusu		program
+quarter	robo		program
+threequarter	robo tatu		program
+number_abbr	Na.=namba		swwiki "kadi ya TANU Na. 1"
+abbr	KK=kabla ya Kristo;BK=baada ya Kristo;Na.=namba;k.m.=kwa mfano		CLDR eras sw; ordinary word of the language
+million_abbr	bn=bilioni {};M=milioni {}	before the number	CLDR numbers sw (long); swwiki "milioni 200"
+ext_said	unknown		
+range_cue	kurasa;ukurasa;sura;miaka		swwiki "miaka 2,000 hadi 4,000"
+ratio_cue	uwiano;kipimo;skeli		swwiki "uwiano"
+date_cue	tarehe		swwiki "tarehe 1 Mei"
+time_cue	saa		swwiki "saa 23:59"
+day_one	mosi	the first of a month: tarehe mosi	swwiki "Tarehe 1 Mei (pia huitwa Mei Mosi)"

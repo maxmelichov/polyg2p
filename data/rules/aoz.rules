@@ -1,0 +1,103 @@
+// Uab Meto (Dawan, Baikeno), West Timor and Oecusse.
+// Sources: O. Edwards, "Amarasi", Journal of the IPA 46 (2016): the letters have the values of Indonesian, the straight
+// apostrophe is ʔ; phonemes, raising of ɛ ɔ before a high vowel, glides, stress on the vowel before the last one. Wikipedia
+// "Uab Meto language": phonemes of the other dialects (l where Amarasi has r) and the numbers.
+// Two vowels in a row are two syllables, two equal ones a long vowel. Every word with an initial vowel gets a glottal
+// stop in all positions (O. Edwards, "Metathesis and unmetathesis in Amarasi", 2020, 3.3.6.2). Not written out: unreleased final stops, the lowered i, ɐ after the stress.
+name = Uab Meto
+alias = dawan meto
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+numbers = id
+
+[classes]
+C = p b t d k ɡ v f s h m n ŋ ɲ l r w j ʔ d͡ʒ t͡ʃ
+V = a ɛ i ɔ u e o
+L = aː ɛː iː ɔː uː eː oː
+
+[map]
+a > a
+aa > aː
+e > ɛ
+ee > ɛː
+é > e
+è > ɛ
+ê > ɛ
+i > i
+ii > iː
+o > ɔ
+oo > ɔː
+ó > o
+ò > ɔ
+ô > ɔ
+u > u
+uu > uː
+ʼ > ʔ
+b > b
+c > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+ny > ɲ
+p > p
+q > k
+r > r
+s > s
+t > t
+v > f
+w > w
+x > k s
+y > j
+z > s
+
+[post]
+// the open mid vowels are closed before a high vowel
+ɛ > e / _{C}*[iu]
+ɔ > o / _{C}*[iu]
+ɛː > eː / _{C}*[iu]
+ɔː > oː / _{C}*[iu]
+// a high second vowel before one more syllable is a glide: aika' ˈai̯kaʔ
+i > i̯ / [aɛɔeo]_{C}{V}{C}?#
+u > u̯ / [aɛɔeo]_{C}{V}{C}?#
+// no word begins with a vowel: a glottal stop is said before it
+0 > ʔ / #_{V} | #_{L}
+
+[stress]
+// a long vowel counts as two
+last {L} / _{C}*#
+penult
+
+[clitics]
+am au es et ma reʼ ii ee nok
+
+[num]
+0: nol
+1: meseʼ
+2: nua
+3: teun
+4: haa
+5: niim
+6: nee
+7: hiut
+8: faun
+9: sio
+10: boʼes[ am >>]
+20: boʼnua[m >>]
+30: boʼteun[ am >>]
+40: boʼhaa[m >>]
+50: boʼniim[ am >>]
+60: boʼnee[m >>]
+70: boʼhiut[ am >>]
+80: boʼfaun[ am >>]
+90: boʼsio[m >>]
+100: natun <<[ >>]
+1000: nifun <<[ >>]
+1000000: juta <<[ >>]

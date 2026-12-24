@@ -1,0 +1,304 @@
+// Ainu of Hokkaido in the three scripts it is written in: Latin (Akor Itak and its variants), katakana with the small finals, Cyrillic.
+// Sources, all in Japanese: Wikibooks アイヌ語 「文字と発音」 (letters of the three scripts, syllables, assimilation), 「アクセント」 (place of the
+// accent, exceptions, prefixes of person), 「数の数え方」 (numerals); Wiktionary 「付録:アイヌ語の発音表記」 (phonetic values, sandhi).
+// Accent: ˈ marks the high syllable. The first syllable when it is closed, else the second; the words of the source that keep it on an
+// open first syllable are written with an acute below. A written acute wins. A long vowel (Sakhalin) has it.
+name = Ainu
+alias = ain-latn ain-kana ain-cyrl aynu ainu
+script = Latn
+thousands = ,
+status = unmeasured
+
+[classes]
+V = a e i o u
+VA = á é í ó ú
+VM = ā ē ī ō ū
+VX = â ê î ô û
+VT = ä ë ï ö ü
+VU = à è ì ò ù
+VL = aː eː iː oː uː
+VV = a e i o u aː eː iː oː uː
+C = p t k t͡ʃ s ʃ h ç ɸ x m n ŋ ɾ j w ʔ f
+
+[text]
+// prefixes of person: e= ci= ku= en= un= belong to the word for the accent, a= i= eci= do not move it
+= > q / #a_{letter} | {space}a_{letter} | #i_{letter} | {space}i_{letter} | #eci_{letter} | {space}eci_{letter}
+= > 0 / {letter}_{letter}
+⹀ > 0 / {letter}_{letter}
+
+[pre]
+q > Q
+// katakana: イ and ウ after another vowel close the syllable like ィ and ゥ (the table of closed syllables has ィ/イ and ゥ/ウ), but not before a
+// syllable-final consonant (エウン e-un) and not in イェ ウェ ウォ ウィ
+イ > y / [アウエオカクケコガグゲゴサスセソタツテトダデドナヌネノハフヘホバブベボパプペポマムメモヤユヨラルレロワャュョヱヲ゚]_~[ㇰㇱㇲㇳㇷㇺㇴンㇻㇼㇽㇾㇿㇵㇶㇸㇹッェ]
+ウ > w / [アイエオカキケコガギゲゴサシセソタチテトダデドナニネノハヒヘホバビベボパピペポマミメモヤヨラリレロワャョヰヱヲ゚]_~[ㇰㇱㇲㇳㇷㇺㇴンㇻㇼㇽㇾㇿㇵㇶㇸㇹッェォィ]
+キャ > kya
+キュ > kyu
+キョ > kyo
+チャ > ca
+チュ > cu
+チェ > ce
+チョ > co
+シャ > sa
+シュ > su
+シェ > se
+ショ > so
+サ゚ > ca
+ス゚ > cu
+セ゚ > ce
+ソ゚ > co
+トゥ > tu
+ツ゚ > tu
+ト゚ > tu
+ツ > tu
+イェ > ye
+𛄡 > ye
+ウェ > we
+ウォ > wo
+ウィ > wi
+ヱ > we
+ヰ > wi
+ヲ > wo
+ア > a
+イ > i
+ウ > u
+エ > e
+オ > o
+カ > ka
+キ > ki
+ク > ku
+ケ > ke
+コ > ko
+ガ > ka
+ギ > ki
+グ > ku
+ゲ > ke
+ゴ > ko
+サ > sa
+シ > si
+ス > su
+セ > se
+ソ > so
+タ > ta
+チ > ci
+テ > te
+ト > to
+ダ > ta
+デ > te
+ド > to
+ナ > na
+ニ > ni
+ヌ > nu
+ネ > ne
+ノ > no
+ハ > ha
+ヒ > hi
+フ > hu
+ヘ > he
+ホ > ho
+パ > pa
+ピ > pi
+プ > pu
+ペ > pe
+ポ > po
+バ > pa
+ビ > pi
+ブ > pu
+ベ > pe
+ボ > po
+マ > ma
+ミ > mi
+ム > mu
+メ > me
+モ > mo
+ヤ > ya
+ユ > yu
+ヨ > yo
+ラ > ra
+リ > ri
+ル > ru
+レ > re
+ロ > ro
+ワ > wa
+ㇷ゚ > p
+ㇰ > k
+ㇳ > t
+ㇱ > s
+ㇲ > s
+[ㇵㇶㇷㇸㇹ] > x
+[ㇻㇼㇽㇾㇿ] > r
+ㇺ > m
+[ンㇴ] > n
+ィ > y
+ゥ > w
+ェ > e
+ォ > o
+ッ > k / _k
+ッ > p / _p
+ッ > s / _s
+ッ > t
+// Cyrillic
+я > ya
+ю > yu
+ё > yo
+а > a
+и > i
+[йј] > y
+у > u
+[ўв] > w
+[эе] > e
+о > o
+к > k
+г > k
+т > t
+д > t
+п > p
+б > p
+[хһ] > h
+р > r
+[сш] > s
+[чцџ] > c
+н > n
+м > m
+// Latin variants: ch j dz are c, sh š ṡ are s, j before or after a vowel in the j-spelling is y
+ch > c
+sh > s
+[šṡ] > s
+[čċç] > c
+dz > c
+v > w
+ŭ > w
+{VM} > {V}ː
+{VX} > {VA}ː
+{VT} > '{V}
+{VU} > {VA}
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+g > k
+d > t
+b > p
+z > c
+j > y
+// h closes a syllable only in Sakhalin, where it is x
+h > x / {V}_({C}|#)
+// words with the accent on an open first syllable
+i > í / #_ne#
+u > ú / #_sey#
+u > ú / #_na#
+a > á / #k_ni#
+u > ú / #k_suwep#
+u > ú / #k_re#
+e > é / #k_ra#
+i > í / #s_sam#
+i > í / #s_no#
+e > é / #s_sek#
+a > á / #c_pe#
+i > í / #c_po#
+o > ó / #c_ka#
+u > ú / #t_ki#
+e > é / #t_re#
+o > ó / #t_kap#
+o > ó / #t_pen#
+a > á / #p_se#
+e > é / #p_kanke#
+a > á / #h_po#
+u > ú / #h_ci#
+u > ú / #h_r[ae]#
+e > é / #r_ra#
+i > í / #n_sap#
+i > í / #n_na#
+u > ú / #n_man#
+i > í / #m_ci#
+i > í / #m_na#
+u > ú / #y_kar#
+u > ú / #y_po#
+
+[map]
+{VA}ː > ˈ{VL}
+{V}ː > {VL}
+{VA} > ˈ{V}
+{V} > {V}
+p > p
+t > t
+k > k
+c > t͡ʃ
+s > s
+h > h
+x > x
+r > ɾ
+m > m
+n > n
+y > j
+w > w
+f > f
+' > ʔ
+ʼ > ʔ
+’ > ʔ
+- > 0
+Q > Q
+
+[post]
+// sounds that meet at the seam of two syllables
+ɾ > n / _n
+ɾ > t / _t
+n > j / _[sj]
+s > ʃ / _(i|iː)
+s > ʃ / _(#|p|t|k|m|n|t͡ʃ|ɾ|h|ʔ)
+h > ç / _(i|iː)
+h > ɸ / _(u|uː)
+x > ç / (i|iː)_
+n > m / _p
+n > ŋ / _k
+
+[stress]
+keep = first
+// Q: after a prefix that does not count
+first / Q{C}*_{C}({C}|#)
+first / Q{C}*{VV}{C}?_
+first / Q{C}*_
+initial / #{C}*_{C}({C}|#)
+initial {VL}
+2
+initial
+
+[final]
+Q > 0
+0 > ʔ / #_ˈ{VV}
+0 > ʔ / #_{VL}
+// a glide after a vowel is the end of a diphthong
+j > ɪ / {VV}_~{VV}
+w > ʊ / {VV}_~{VV}
+
+[clitics]
+anak yakka hine
+
+[num]
+// counted by twenties, all added up (the second pattern of the source); 0 is oha 'empty', attested once as a numeral;
+// from 220 digit by digit, the systems for hundreds and thousands differ from place to place
+%main
+0: oha;
+1: siné;
+2: tú;
+3: ré;
+4: íne;
+5: asíkne;
+6: iwán;
+7: árwan;
+8: tupésan;
+9: sinépesan;
+10: wán;
+11: >> ikásma wán;
+20/20: [>> ikásma ]hótne;
+40/20: [>> ikásma ]tuhótne;
+60/20: [>> ikásma ]rehótne;
+80/20: [>> ikásma ]ínehotne;
+100/20: [>> ikásma ]asíknehotne;
+120/20: [>> ikásma ]iwánhotne;
+140/20: [>> ikásma ]árwanhotne;
+160/20: [>> ikásma ]túpesanhotne;
+180/20: [>> ikásma ]sinépesanhotne;
+200/20: [>> ikásma ]wánhotne;
+220: =%none=;

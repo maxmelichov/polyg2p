@@ -1,0 +1,92 @@
+// Ashéninka Perené (Peru) in the official alphabet of 2019 (a ch e g i j k m n ñ o p r s sh t th ts ty tz w y): ch = [t͡ʃ], ty = the palatalised [tʲ]. Hyphens inside a word are not said.
+// th is written in the texts, while the study of the Upper Perené has no [tʰ] of its own; it is read [tʰ], as the letter stands beside t in the alphabet.
+// Doubled vowels are long; py ky my ry wy = palatalised before a vowel; g = [ɰ], j = [h], tz = [t͡s] and ts = [t͡sʰ], th = [tʰ]. n is [ŋ] before k. v b (older texts) are read as w.
+// The spelling hides nothing of the consonants. Stress is not written; the sources read do not state its rule: no mark.
+// Sources: Base de Datos de Pueblos Indígenas, Ministerio de Cultura del Perú, "Asheninka" (alphabet, RM 199-2019-MINEDU), one for this and the
+// neighbouring varieties; es.wikipedia "Idioma ashéninka" (sounds of the Upper Perené after Mihas: [t͡ʃ] against [tʲ], no [tʰ], palatalised
+// consonants as two sounds, four vowels, length); tz ts th as in cpu.rules (the Pichis variety, after J. Payne).
+// u stands in Spanish names only and is read o.
+// Numbers: 1 to 3 native, from 4 on Spanish, as speakers count (school words for the higher ones differ from speaker to speaker): E. Mihas in Numeralbank's copy of Chan's "Numeral Systems of the World's Languages",
+// "Asheninka-Perene" (https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Asheninka-Perene.htm).
+name = Ashéninka Perené
+alias = asheninka-perene prq-pe
+script = Latn
+thousands = ,
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+v = a e i o u á é í ó
+
+[map]
+a > a
+aa > aː
+e > e
+ee > eː
+i > i
+ii > iː
+o > o
+oo > oː
+u > o
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈo
+b > b
+c > k
+c > s / _[ei]
+ch > t͡ʃ
+d > d
+f > f
+g > ɰ
+h > h
+j > h
+jy > hʲ / _{v}
+k > k
+ky > kʲ / _{v}
+l > l
+m > m
+my > mʲ / _{v}
+n > n
+ñ > ɲ
+p > p
+py > pʲ / _{v}
+qu > k / _[ei]
+q > k
+r > ɾ
+ry > ɾʲ / _{v}
+s > s
+sh > ʃ
+t > t
+th > tʰ
+ts > t͡sʰ
+ty > tʲ
+tz > t͡s
+v > w
+vy > βʲ / _{v}
+w > w
+wy > βʲ / _{v}
+x > ks
+y > j
+z > s
+ʼ > ʔ
+- > 0
+
+[post]
+n > ŋ / _k | _kʲ
+
+[stress]
+none
+
+[words]
+// Spanish "and"
+y i
+
+[num]
+%card
+1: aparoni
+2: apite
+3: mawa
+4: =%none=

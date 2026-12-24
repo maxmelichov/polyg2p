@@ -1,0 +1,10 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+plus	na		data/rules/ksb.rules
+amp	na		data/rules/ksb.rules
+date_order	dmy		CLDR 50 common/main/ksb.xml
+date_form	{d} {month}[ {year}]		CLDR 50 common/main/ksb.xml
+months	Januali;Febluali;Machi;Aplili;Mei;Juni;Julai;Agosti;Septemba;Oktoba;Novemba;Desemba		CLDR 50 common/main/ksb.xml
+weekdays	Jtt=Jumaatatu;Jmn=Jumaane;Jtn=Jumaatano;Alh=Alhamisi;Iju=Ijumaa;Jmo=Jumaamosi;Jpi=Jumaapii		CLDR 50 common/main/ksb.xml
+usd	dola ya Malekani		CLDR 50 common/main/ksb.xml
+eur	yulo		CLDR 50 common/main/ksb.xml
+gbp	pauni ya Uingeeza		CLDR 50 common/main/ksb.xml

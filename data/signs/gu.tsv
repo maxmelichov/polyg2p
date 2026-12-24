@@ -1,0 +1,54 @@
+# Gujarati (gu). `{}` = place of the number. CLDR = CLDR 48 gu.xml; guwiki = Gujarati Wikipedia (first part of the dump 2026-12). "program" = the word the program says today; no other source read.
+pm	વત્તા ઓછા		CLDR annotation
+ge	{} કે તેથી વધુ	"… or more", after the number; CLDR -થી મોટું કે બરાબર	guwiki "૩૦ કે તેથી પણ વધારે"; CLDR annotation
+le	{} કે તેથી ઓછા	"… or less", after the number; CLDR -થી નાનું કે બરાબર	guwiki "૩ અથવા તેનાથી ઓછી"; CLDR annotation
+gt	{}થી વધુ	joined to the number	guwiki "૨,૦૦૦થી વધુ"
+lt	{}થી ઓછા	joined to the number	CLDR annotation -થી નાનું; guwiki "૩ અથવા તેનાથી ઓછી"
+ne	બરાબર નહીં		CLDR annotation
+approx	લગભગ	before the number	guwiki "લગભગ ૪૦૦"
+times	ગુણ્યા		program
+times_dim	ગુણ્યા	no example with the word found: doubtful	program
+div	ભાગ્યા		program
+eq	બરાબર		program
+plus	પ્લસ		program
+minus	માઇનસ		program
+hash	નંબર		guwiki "હેલ્પલાઈન નંબર ૧૯૫૦"
+percent	ટકા		program
+permille	દર હજારે {}	CLDR પ્રતિ હજાર	guwiki "દર હજારે 6.37નો"
+degc	ડિગ્રી સેલ્સિયસ		program
+degf	ડિગ્રી ફેરનહીટ		CLDR units gu
+deg	ડિગ્રી		program
+at	એટ		program
+amp	અને		program
+slash	સ્લેશ		CLDR annotation
+underscore	અંડરસ્કોર	CLDR નીચે લીટી	program
+dot	ડોટ		program
+dash	-	silent	
+colon_scale	unknown		
+colon_score	-	the two numbers alone; no source for a word	
+range	{} થી {}		guwiki "૧૯૫૨ થી ૧૯૫૭"
+range_date	{} થી {}		guwiki "૧૯૫૨ થી ૧૯૫૭"
+sq2	ચોરસ મીટર		program
+cube	ઘન મીટર		program
+decimal	દશાંશ		program
+thousands	,		CLDR numbers gu
+date_order	dmy		CLDR dates gu
+date_form	{d} {month}[ {year}]		CLDR dates gu
+months	જાન્યુઆરી;ફેબ્રુઆરી;માર્ચ;એપ્રિલ;મે;જૂન;જુલાઈ;ઑગસ્ટ;સપ્ટેમ્બર;ઑક્ટોબર;નવેમ્બર;ડિસેમ્બર		CLDR dates gu
+weekdays	સોમ=સોમવાર;મંગળ=મંગળવાર;બુધ=બુધવાર;ગુરુ=ગુરુવાર;શુક્ર=શુક્રવાર;શનિ=શનિવાર;રવિ=રવિવાર		CLDR dates gu
+time_full	{h} વાગ્યે		guwiki "સવારે ૧૧ વાગ્યે"
+time_form	unknown	વાગીને with minutes not found	
+time_zero	unknown		
+hour_word	વાગ્યે		guwiki "19:11 વાગ્યે"
+duration_form	unknown		
+half	અડધો		program
+quarter	unknown		
+threequarter	ત્રણ ચતુર્થાંશ		program
+number_abbr	નં.=નંબર		guwiki "નંબર ૧૯૫૦"
+abbr	ઈ.સ.પૂર્વે=ઈસવીસન પૂર્વે;ઈ.સ.=ઈસવીસન;કિ.મી.=કિલોમીટર;રૂ.=રૂપિયા		CLDR eras, units, currencies gu
+million_abbr	bn=અબજ	M: ten lakhs, no single word; the number itself changes (1.5M = 15 lakhs)	CLDR numbers gu (long)
+ext_said	unknown		
+range_cue	પાના;પાનાં;પૃષ્ઠ;પ્રકરણ;ભાગ		guwiki "ભાગ ૧ થી ૮"
+ratio_cue	ગુણોત્તર;પ્રમાણ		guwiki "જાતિ ગુણોત્તર"
+date_cue	તારીખ		ordinary word of the language
+time_cue	સવારે;સાંજે;રાત્રે;બપોરે		guwiki "સવારે ૧૧ વાગ્યે"

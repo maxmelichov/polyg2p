@@ -13,5 +13,12 @@ voice.
 | dev | 674 | polyg2p | 91.1% | 1.8% | 91.1% | 1.8% |
 | test (one look) | 177 | polyg2p | 88.7% | 2.6% | 88.7% | 2.6% |
 
-Stress on dev: 99.8 % of 498 words. Numbers 21 to 99 are said "x towards the next ten"; the source shows it for 21 to 29, the file
-applies it to all tens. Texts without macrons are read with short vowels.
+Stress on dev: 99.8 % of 498 words. Texts without macrons are read with short vowels.
+
+Numbers 21 to 89 are said "x towards the next ten" (the examples of Wikipedia "Northern Mansi" go from 21 to 81); 91 to 99 are the ten and the unit
+without нупыл, онтырса̄т аква (the same page after Rombandeeva 2017, p. 105).
+
+7 and 100 are the same word, са̄т (Chan: "exactly the same numerals"). 100 is always read яныгса̄т, "big 100", so that 107 is яныгса̄т са̄т and 700
+са̄тса̄т. Wikipedia "Northern Mansi" has 100 са̄т / яныгса̄т, 101 яныгса̄т аква, 111 яныгса̄т аквхуйплов, and says that ма̄нь (small) and яныг (big)
+before 7 and 100 tell the two apart in one number or sentence. That part of the page has no citation of its own (Rombandeeva 2017 is cited next to
+it); Chan names the same word for the same purpose. Neither shows 107 or 700.

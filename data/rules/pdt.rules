@@ -1,0 +1,204 @@
+// Plautdietsch (Mennonite Low German) in the spelling of De Bibel (Ed Zacharias) and the near ones of Epp, Rempel and
+// Thiessen: kj or tj for c, gj or dj for ɟ, w for v, au for ɔ, ei for e, oa ua ia äa for the diphthongs.
+// Source: Wikipedia "Plautdietsch" (table of consonants with the spelling of De Bibel, table of vowels with example words,
+// table of the spellings of six writers, verbs: devoicing before -st and -t, numerals up to 1000).
+// ü is y, the vowel of the Old Colony and Bergthal groups, where it is written; u is u everywhere.
+// What the spelling does not show: s after a long vowel at the end (Hos z, Os s; written s here), the two values of ee (ɔɪ and
+// ʌɪ; ɔɪ here), oo as øː in the Old Colony (ɔʊ here), z at the beginning as ts with some speakers (s here). The source gives no
+// rule of stress, so none is marked.
+name = Plautdietsch
+alias = mennonite-low-german
+script = Latn
+thousands = ,
+status = unmeasured
+
+[classes]
+V = a e i o u ä ö ü ə
+C = b c d f g h j k l m n p q r s t v w x z ß χ ʃ ʒ ɲ ŋ ɟ ç
+KO = {C} bl br dr fl fr gl gr kl kn kr pl pr tr ʃl ʃm ʃn ʃp ʃt ʃr ʃw sp st spr str spl kjl kjr kjn tw dw
+B = b d ɡ v z ʒ ɟ ɣ
+P = p t k f s ʃ c x
+FV = a e ɛ i ɪ o oː ɔ u ʊ ʌ y ø ə
+
+[pre]
+’ > '
+// a stop before the vowel after a prefix: ve'achten
+e > ə / #[jbv]_'
+' > ʔ / ə_{V}
+' > 0
+sch > ʃ
+zh > ʒ
+jch > ç
+ch > χ
+ck > kk
+tz > zz
+ß > ss
+ph > f
+dt > tt
+// the prefixes je- be- ve- and the weak e of endings
+e > ə / #[jbv]_{KO}{V}
+e > ə / {V}{C}+_# | {V}{C}+_(n|l|r|s|t|m|d|st|nd|ns|ls|nt|ʃt|ʒd|sd|lt|ld|ln)# | {V}{C}+_[lrn]{C}?{V}
+// h after a vowel only shows length
+h > 0 / {V}_{C} | {V}_# | {V}_ə
+
+[map]
+// vowels
+a > a
+aa > a
+e > ɛ
+ə > ə
+i > ɪ
+ie > i
+iee > i ə̯
+iə > i ə̯
+iea > i a̯
+ia > i a̯
+// also long before one consonant at the end: Rot, Hos
+o > oː
+o > ʌ / _{C}{C} | _χ | _ʃ | _ng | _x
+u > u
+u > ʊ / _{C}{C} | _χ | _ʃ | _n#
+ä > e
+ee > ɔ ɪ̯
+ea > ɔ ɪ̯ a
+ei > e
+ai > a ɪ̯
+au > ɔ
+eu > ɔ ɪ̯
+oo > ɔ ʊ̯
+oa > o a̯
+ua > u ə̯ / _{C}
+ua > u a̯
+uu > u ə̯
+uo > o a̯
+äa > e a̯
+ü > y
+üa > y a̯
+üa > y ə̯ / _{C}
+ö > ø
+öa > ø a̯
+oi > ɔ ɪ̯
+oy > ɔ ɪ̯
+y > i
+y > j / #_
+// consonants
+ʔ > ʔ
+b > b
+bb > b
+c > k
+d > d
+dd > d
+dj > ɟ
+gj > ɟ
+f > f
+ff > f
+// between vowels and at the end a fricative: froagen, vondoag
+g > ɡ
+g > ɣ / {V}_{V} | {V}_#
+gg > ɡ
+h > h
+j > j
+k > k
+kk > k
+kj > c
+kkj > c
+tj > c
+ttj > c
+tʃ > t͡ʃ
+l > l
+ll > l
+m > m
+mm > m
+n > n
+nn > n
+nj > ɲ
+ng > ŋ
+nk > ŋ k
+nkj > ɲ c
+ntj > ɲ c
+p > p
+pp > p
+q > k
+qu > k v
+// a tap before a vowel, elsewhere ɹ
+r > ɾ
+r > ɹ / _{C} | _# | _ən#
+rr > ɾ
+rr > ɹ / _{C} | _#
+s > s
+s > z / #_{V} | {V}_{V} | [nrlm]_{V} | #[jbv]ə_{V}
+ss > s
+sp > ʃ p / #_ | #[jbv]ə_
+st > ʃ t / #_ | #[jbv]ə_
+ʃ > ʃ
+ʒ > ʒ
+t > t
+tt > t
+v > f
+w > v
+ww > v
+x > k s
+z > s / #_
+z > t͡s
+zz > t͡s
+ß > s
+// ç after front vowels and consonants, x after back ones
+χ > x
+χ > ç / [eiäüö]_ | äa_ | {C}_ | ia_
+ç > ç
+
+[post]
+{B} > {P} / _(t|s|s t|ʃ t)#
+
+[stress]
+none
+
+[words]
+de də
+en ɛn
+een ʌɪ̯n
+eent ʌɪ̯nt
+von fʌn
+vom fʌm
+om ʌm
+von't fʌnt
+
+[num]
+%m
+0: null
+1: eent
+2: =%u=
+20: [>%u> un ]twintich
+30: [>%u> un ]dartich
+40: [>%u> un ]vieetich
+50: [>%u> un ]feftich
+60: [>%u> un ]zastich
+70: [>%u> un ]zäwentich
+80: [>%u> un ]tachentich
+90: [>%u> un ]näajentich
+100: hundat[ >>]
+200: <%u< hundat[ >>]
+1000: dusend[ >>]
+2000: <%u< dusend[ >>]
+%u
+0: null
+1: een
+2: twee
+3: dree
+4: vea
+5: fief
+6: sas
+7: säwen
+8: acht
+9: näajen
+10: tieen
+11: alf
+12: twalf
+13: drettieen
+14: vieetieen
+15: feftieen
+16: sastieen
+17: säwentieen
+18: achttieen
+19: näajentieen
+20: =%m=

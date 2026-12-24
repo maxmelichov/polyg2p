@@ -1,0 +1,4 @@
+# type, input, expected words, source
+1	5 %	бес пайыз	CLDR main/kk.xml units
+2	1 желтоқсан	бірінші желтоқсан	CLDR main/kk.xml dates
+3	48 мин 12 с	қырық сегіз минут он екі секунд	CLDR main/kk.xml units

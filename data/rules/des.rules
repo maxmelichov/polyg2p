@@ -1,0 +1,121 @@
+// Desano (Vaupés, Colombia; Rio Negro, Brazil).
+// Letters: ʉ = [ɨ], c qu = [k], h = [ʔ], j = [h], ñ = [ɲ], y = [j], g before a nasal vowel = [ŋ]; r = [ɾ] after e i, a flap like l [ɺ] after a o u ʉ, close to [n] before a nasal vowel. Tilde = nasal; vowels after m n ñ are nasal.
+// An accent marks a syllable with stress and high tone (shown ˥); it is written only where two words differ, and on verbs stressed on the first syllable: "there are no rules that say where the accent goes".
+// Hidden: that accent in most words; nasality spreads from left to right and is written once.
+// Source: "Diccionario bilingüe desano" (2000), how the letters sound: https://archive.org/details/rosettaproject_des_ortho-1. The Brazilian spelling (k, ʼ, h) is read too where it does not clash.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Desano.htm, 1 to 10, h of the list written j; Spanish above.
+name = Desano
+alias = wira desana
+script = Latn
+thousands = .
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ always
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[classes]
+V = a e i o u ɨ ã ẽ ĩ õ ũ ɨ̃
+M = a e i o u ɨ
+N = ã ẽ ĩ õ ũ ɨ̃
+
+[pre]
+[ꞌʔ‘’'] > ʼ
+[ɨʉ] > ʉ
+
+[map]
+a > a
+á > a˥
+ã > ã
+ã́ > ã˥
+e > e
+é > e˥
+ẽ > ẽ
+ẽ́ > ẽ˥
+i > i
+í > i˥
+ĩ > ĩ
+ĩ́ > ĩ˥
+o > o
+ó > o˥
+õ > õ
+ṍ > õ˥
+u > u
+ú > u˥
+ũ > ũ
+ṹ > ũ˥
+ʉ > ɨ
+ʉ́ > ɨ˥
+ʉ̃ > ɨ̃
+ʉ̃́ > ɨ̃˥
+p > p
+t > t
+c > k
+c > s / _[eiéí]
+k > k
+qu > k / _[eiéíẽĩ]
+g > ɡ
+gu > ɡ / _[eiéí]
+j > h
+w > w
+y > j
+m > m
+n > n
+ñ > ɲ
+b > b
+d > d
+s > s
+g > ŋ / _[ãẽĩõũ]
+g > ŋ / _ʉ̃
+h > ʔ
+ʼ > ʔ
+r > ɾ
+r > ɺ / [aouʉáóúãõũ]_
+r > n / _[ãẽĩõũ]
+r > n / _ʉ̃
+- > 0
+// letters of Spanish names
+f > f
+l > l
+ll > j
+q > k
+v > b
+x > ks
+z > s
+â > a
+à > a
+ä > a
+ê > e
+è > e
+ô > o
+ò > o
+ö > o
+ü > u
+
+[post]
+{M} > {N} / [mnɲ]_
+
+[stress]
+none
+
+[num]
+%card
+1: yuju
+2: pẽrʉ̃
+3: ʉ̃rẽrʉ̃
+4: ajpicʉ̃rã
+5: yujuru mojõtõ
+6/5: yujuru mojõtõ >> niãrã
+10: pẽmojõtõ
+[words]
+// Spanish "and"
+y i
+// Spanish words of the signs, American sounds; the letters es keep them apart from words of the language
+esciento sjento
+espor poɾ
+
+[symbols]
+% = espor esciento

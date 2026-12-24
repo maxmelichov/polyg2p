@@ -1,10 +1,16 @@
 // Edo (Bini, Nigeria).
 // Source: Wikipedia "Edo language" (sounds, nasal vowels).
+// Numbers: E. Omoreghe and R. Schaefer in E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Edo"; the spelling and
+// 25 to 29 from the article titles of the Edo translation of the Declaration of Human Rights; units over the tens after 27, 35 and 45 on
+// edonaze.blogspot.com (ihinrọn yan ugie, isẹn yan ọgban, isẹn yan iyeva). By twenties; 101 to 199 and more than 200 have no source here (except
+// 1000, 2000) and are read in English. No Edo word for zero was found: the English one is said (ziro).
 // Not in the spelling: tone. A vowel before a syllable-final n and after m n is nasal.
+// 101 to 199, 201 to 999, 1,001 to 1,999 and the numbers above 2,000 are read in English; this is our choice, no source for the language says so.
 name = Edo
 alias = bini bin-ng
 script = Latn
 thousands = ,
+numbers = en-gb
 gold = wikt_bin
 status = indicative
 
@@ -74,6 +80,61 @@ x > ks
 
 [stress]
 none
+
+[num]
+%spellout
+0: ziro
+1: ọkpa
+2: eva
+3: eha
+4: enẹ
+5: isẹn
+6: ehan
+7: ihinrọn
+8: erẹnrẹn
+9: ihinrin
+10: igbe
+11: ọwọrọ
+12: iweva
+13: iweha
+14: iwenẹ
+15: ekesugie
+16: enẹirrọvbugie
+17: ehairrọvbugie
+18: evairrọvbugie
+19: ọkpairrọvbugie
+20: ugie
+21: >> yan ugie
+25: ekesọgban
+26: enẹirrọvbọgban
+27: ehairrọvbọgban
+28: evairrọvbọgban
+29: ọkpairrọvbọgban
+30: ọgban
+31: >> yan ọgban
+40: iyeva
+41: >> yan iyeva
+50: ekigbesiyeha
+51: >> yan ekigbesiyeha
+60: iyeha
+61: >> yan iyeha
+70: ekigbesiyenẹ
+71: >> yan ekigbesiyenẹ
+80: iyenẹ
+81: >> yan iyenẹ
+90: ekigbesiyisẹn
+91: >> yan ekigbesiyisẹn
+100: iyisẹn
+101: =%none=
+200: uri
+201: =%none=
+1000: arriaisẹn
+1001: =%none=
+2000: arriaisẹn vbihe eva
+2001: =%none=
+
+[symbols]
+& = kevbe
 
 [letters]
 a = ei

@@ -1,0 +1,157 @@
+// Malila (Shimalila, Tanzania), the alphabet with ɨ ʉ for the open ones of the close vowels.
+// Sources: "Ni rahisi kusoma Kimalila" (language team of Mbeya, 5th ed. 2018; malilalanguage.com): the letters that are read as in Swahili, doubled vowels for length, the
+// letters Swahili does not have (bh kh nh ɨ ʉ, mf mp nk ns nsh), tone and its sign; numbers with their sounds: Chan's "Numeral Systems of the World's
+// Languages" (Numeralbank copy), "Malila".
+// The list gives the sounds of the letters the booklet does not explain: bh β, kh kʰ, ɨ ɪ, ʉ ʊ; t is tʰ there. nh is read as a nasal and h, the sources do not say more.
+// Tone is written only on verbs of the far past (áteleshile): á is high. Elsewhere it is hidden, and it tells tenses apart (bhateleshile). No stress in the sources.
+// Numbers: 7 to 9 are 6 + 1, 2, 3; above 50 the list has the Swahili words. No word for 0 and for the million.
+// 0 is read in Swahili; this is our choice, no source for the language says so.
+name = Malila
+alias = shimalila kimalila ichimalila mgq-tz
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = sw
+
+[classes]
+C = b d f g h j k l m n p s t v w y z ŋ ɲ B K S
+
+[pre]
+[’ʼ‘`] > '
+ng' > ŋ
+' > 0
+ny > ɲ
+bh > B
+kh > K
+sh > S
+ɨ́ > ī
+ʉ́ > ū
+
+[map]
+a > a
+aa > aː
+á > a˥
+áa > aː˥
+e > e
+ee > eː
+é > e˥
+ée > eː˥
+i > i
+ii > iː
+í > i˥
+íi > iː˥
+ɨ > ɪ
+ɨɨ > ɪː
+ī > ɪ˥
+īɨ > ɪː˥
+o > o
+oo > oː
+ó > o˥
+óo > oː˥
+u > u
+uu > uː
+ú > u˥
+úu > uː˥
+ʉ > ʊ
+ʉʉ > ʊː
+ū > ʊ˥
+ūʉ > ʊː˥
+b > b
+B > β
+B > b / m_
+ch > t͡ʃ
+c > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+K > kʰ
+l > l
+m > m
+n > n
+nn > nː
+ɲ > ɲ
+ŋ > ŋ
+p > p
+s > s
+S > ʃ
+t > tʰ
+v > v
+w > w
+w > ʷ / {C}_
+y > j
+z > z
+// foreign words and names
+q > k
+r > r
+x > ks
+
+[post]
+n > ŋ / _(k|ɡ|kʰ)
+n > ɲ / _(t͡ʃ|d͡ʒ)
+
+[stress]
+none
+
+[num]
+%spellout
+1: yeekha
+2: zibhɨlɨ
+3: zitatʉ
+4: zinni
+5: zɨsaanʉ
+6: ʉmʉtaanda
+7: ʉmʉtaanda na yeekha
+8: ʉmʉtaanda na zibhɨlɨ
+9: ʉmʉtaanda na zitatʉ
+10: iishumi[ na >>]
+20: amashumi gabhɨlɨ[ na >>]
+30: amashumi gatatʉ[ na >>]
+40: amashumi ganni[ na >>]
+50: amashumi gasaanʉ[ na >>]
+60: amashumi sita[ na >>]
+70: amashumi saba[ na >>]
+80: amashumi naane[ na >>]
+90: amashumi tisa[ na >>]
+100/100: ɨmyaa <%h<[ na >>]
+1000/1000: ielufu <%h<[ na >>]
+%h
+1: =%spellout=
+6: sita
+7: saba
+8: naane
+9: tisa
+10: =%spellout=
+
+[symbols]
+& = na
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

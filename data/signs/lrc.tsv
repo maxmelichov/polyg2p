@@ -1,0 +1,4 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+months	unknown	CLDR: جانڤیە;فئڤریە;مارس;آڤریل;مئی;جوٙأن;جوٙلا;آگوست;سئپتامر;ئوکتوڤر;نوڤامر;دئسامر; a letter that the rule file does not read	CLDR 50 common/main/lrc.xml
+eur	یورو		CLDR 50 common/main/lrc.xml
+gbp	پوند بئریتانیا		CLDR 50 common/main/lrc.xml

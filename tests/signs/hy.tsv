@@ -1,0 +1,24 @@
+# type, input, expected words, source
+1	6 · 3 = 18	վեցը բազմապատկած երեքով հավասար է տասնութ	hy.wikipedia.org, Բազմապատկում
+1	5 ‰	հինգ պրոմիլ	CLDR main/hy.xml units
+1	−12 °C	մինուս տասներկու աստիճան ըստ Ցելսիուսի	CLDR main/hy.xml units
+2	2026 թ. սեպտեմբերի 23	երկու հազար քսանվեց թվականի սեպտեմբերի քսաներեքը	CLDR main/hy.xml dates
+2	դեկտեմբերի 1	դեկտեմբերի մեկը	CLDR main/hy.xml dates
+3	ժամը 7:00	ժամը յոթը	CLDR annotations/hy.xml
+3	ժամը 3:00	ժամը երեքը	CLDR annotations/hy.xml
+4	տարբերակ 2.4.1	տարբերակ երկու կետ չորս կետ մեկ	-
+4	25 000	քսանհինգ հազար	CLDR main/hy.xml numbers
+5	3 : 2	երեք երկու	-
+5	1-ից մինչև 10	մեկից մինչև տասը	hy.wikipedia.org, Հաշվարկման տասական համակարգ
+6	B12	բե տասներկու	letters by their names
+6	A4	ա չորս	letters by their names
+7	0700	զրո յոթ հարյուր	CLDR rbnf/hy.xml
+7	123 000	հարյուր քսաներեք հազար	CLDR rbnf/hy.xml
+8	/տուն/նկար	շեղ տուն շեղ նկար	CLDR annotations/hy.xml
+8	անի@փոստ.հայ	անի ըթ փոստ կետ հայ	hy.wikipedia.org, @
+9	3 մլրդ	երեք միլիարդ	CLDR main/hy.xml numbers
+9	¾	երեք քառորդ	CLDR rbnf/hy.xml
+10	մ.թ.ա. 50	մեր թվարկությունից առաջ հիսուն	CLDR main/hy.xml dates
+10	երկ, մայիսի 5	երկուշաբթի, մայիսի հինգը	CLDR main/hy.xml dates
+11	3 մ²	երեք քառակուսի մետր	CLDR main/hy.xml units
+11	5 մ³	հինգ խորանարդ մետր	CLDR main/hy.xml units

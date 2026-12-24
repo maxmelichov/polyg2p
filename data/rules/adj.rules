@@ -1,0 +1,149 @@
+// Adioukrou (Adjukru; Côte d'Ivoire).
+// Sources: R. L. Hartell (ed.), "Alphabets of Africa" (UNESCO and SIL, Dakar 1993), page "Adioukrou" (sound of each letter; ny ɲ, c t͡ʃ; low tone without a mark, only minimal pairs are marked); French Wikipedia "Adioukrou (langue)" (village
+// names in IPA: Akradio áklòdʒ, àɲébí); Wikipedia "Adjukru language" (j d͡ʒ, k͡p ɡ͡b); French Wikipedia "Orthographe pratique des langues ivoiriennes" (acute high, grave low, circumflex rising there, falling on the page of the book).
+// j is d͡ʒ; the book prints /dz/. The apostrophe marks a dropped vowel (dad'r) and is silent. Words without a vowel letter are written as they are spoken (likŋ, nyahn).
+// The circumflex is read as high-low, as in the page on this language.
+// Numbers: J. Cocora and J. Gnagne in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Adioukrou", in the spelling, without tones: by twenties up to 199, sakp for the hundreds from 200 on. 101 to 199 and 300 up
+// follow the pattern of the list.
+// 0 is read in French; this is our choice, no source for the language says so.
+name = Adioukrou
+alias = adioukrou adjukru adyukru
+script = Latn
+numbers = fr
+status = unmeasured
+
+[classes]
+V = a e ɛ i o ɔ u
+T = 1 3 4 5
+
+[pre]
+[εԑ] > ɛ
+[ͻᴐↄ] > ɔ
+[’'ʼ‘-] > 0
+á > a1
+à > a3
+ǎ > a4
+â > a5
+é > e1
+è > e3
+ě > e4
+ê > e5
+í > i1
+ì > i3
+ǐ > i4
+î > i5
+ó > o1
+ò > o3
+ǒ > o4
+ô > o5
+ú > u1
+ù > u3
+ǔ > u4
+û > u5
+ń > n1
+ǹ > n3
+ň > n4
+ḿ > m1
+́ > 1
+̀ > 3
+̌ > 4
+̂ > 5
+// the marks of a long vowel stand on its first letter
+a{T}a > aa{T}
+e{T}e > ee{T}
+ɛ{T}ɛ > ɛɛ{T}
+i{T}i > ii{T}
+o{T}o > oo{T}
+ɔ{T}ɔ > ɔɔ{T}
+u{T}u > uu{T}
+11 > 1
+33 > 3
+44 > 4
+55 > 5
+
+[map]
+1 > ˥
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+a > a
+e > e
+ɛ > ɛ
+i > i
+o > o
+ɔ > ɔ
+u > u
+b > b
+c > t͡ʃ
+d > d
+f > f
+g > ɡ
+gb > ɡ͡b
+h > h
+j > d͡ʒ
+k > k
+kp > k͡p
+l > l
+m > m
+n > n
+ny > ɲ
+ŋ > ŋ
+p > p
+q > k
+r > r
+s > s
+t > t
+v > v
+w > w
+x > ks
+y > j
+z > z
+
+[stress]
+none
+
+[num]
+%card
+1: nyam
+2: nyony
+3: nyahn
+4: yar
+5: yen
+6: nɔhn
+7: lɔbŋ
+8: niwn
+9: libarm
+10: lɛw[ >>]
+20/20: likŋ[ lele >>]
+40/20: ekŋ <<[ lele >>]
+200/100: sakp <<[ lele >>]
+1000: fandi[ lele >>]
+2000: fandi <<[ lele >>]
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

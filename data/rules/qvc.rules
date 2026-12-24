@@ -1,0 +1,68 @@
+// Cajamarca Quechua (Kashamarka runashimi, Peru): ch' is the retroflex affricate [ʈ͡ʂ] (tr in the 1976 dictionary), ch is [t͡ʃ];
+// p t k are voiced after a nasal, whether written mb nd ng (SIL) or np nt nk (the academy); old h is silent and not written, j is
+// only in loans. Three or five vowel letters: i and u open next to q.
+// Sources: es.wikipedia "Quechua de Cajamarca" (t͡ʃ and ʈ͡ʂ, s and ʃ, silent h, voicing after nasals), de.wikipedia
+// "Cajamarca-Quechua" (the spellings), es.wikipedia "Lenguas quechuas" (table of numerals: q is [χ] at the end of a syllable);
+// Wikipedia "Quechuan languages" (stress on the penult).
+// Numbers: the same table and this language's translation of the Universal Declaration of Human Rights (3 to 30 in words, with
+// -yuq / -niyuq after ten); 100 and 1000 are the common Quechua words, 100 with
+// the old retroflex that is kept here as in ch'unka; the suffix after them is by analogy. Zero is Spanish.
+name = Cajamarca Quechua
+alias = qvc-pe
+script = Latn
+thousands = ,
+status = unmeasured
+include = qvm
+
+[map]
+chʼ > ʈ͡ʂ
+j > x
+h > 0
+
+[post]
+// after a nasal
+p > b / m_
+t > d / [nm]_
+k > ɡ / [nŋ]_
+
+[num]
+%card
+0: siru
+1: suq
+2: ishkay
+3: kimsa
+4: chʼusku
+5: pichqa
+6: suqta
+7: qanchʼis
+8: pusaq
+9: isqun
+10: chʼunka[ >%with>]
+20: << chʼunka[ >%with>]
+100: pachʼak[ >%with>]
+200: << pachʼak[ >%with>]
+1000: waranqa[ >%with>]
+2000: << waranqa[ >%with>]
+1000000: =%none=
+%with
+1: suqniyuq
+2: ishkayniyuq
+3: kimsayuq
+4: chʼuskuyuq
+5: pichqayuq
+6: suqtayuq
+7: qanchʼisniyuq
+8: pusaqniyuq
+9: isqunniyuq
+10: chʼunkayuq
+11: chʼunka >%with>
+20: <%card< chʼunkayuq
+21: <%card< chʼunka >%with>
+100: pachʼakniyuq
+101: pachʼak >%with>
+200: <%card< pachʼakniyuq
+201/100: <%card< pachʼak >%with>
+1000: waranqayuq
+1001: waranqa >%with>
+2000: <%card< waranqayuq
+2001/1000: <%card< waranqa >%with>

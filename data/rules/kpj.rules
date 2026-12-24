@@ -1,0 +1,112 @@
+// Karajá, Iny rybè (Araguaia river, Brazil).
+// t = [ɗ], tx = [t͡ʃ], j = [d͡ʒ], x = [ʃ], r = [ɾ], y = [ɨ], à = [ə], e and è = [ɛ], ê = [e], o = [o], ò = [ɔ]; tilde = nasal, ỹ = [ə̃]; after m and n a vowel is nasal. s is [s], for many speakers [θ].
+// In the spelling of published texts e stands for the open vowel; the newer school spelling writes that è and has e for the close one.
+// Hidden: vowel harmony (o e become closer before i u); men and women speak different forms (k is dropped by men). Stress is not shown.
+// Sources: G. Fortune, "Gramática karajá" (1973, table of letters; https://www.etnolinguistica.org/biblio:fortune-1973-gramatica); M. Maia 2002 (nasal vowels). Numbers:
+// https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Karaja.htm, forms of men: hands and feet to 20; zero and the numbers above 20 are read in Portuguese (our choice, no source for the language says so).
+name = Karajá
+alias = karaja iny
+script = Latn
+thousands = .
+numbers = pt
+status = unmeasured
+apostrophe = ʼ always
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[classes]
+V = a ɛ e i ɨ ə o ɔ u
+
+[pre]
+[ꞌʔ‘’'] > ʼ
+
+[map]
+a > a
+à > ə
+e > ɛ
+è > ɛ
+ê > e
+i > i
+y > ɨ
+o > o
+ò > ɔ
+u > u
+ã > ã
+ẽ > ẽ
+ĩ > ĩ
+ỹ > ə̃
+õ > õ
+b > b
+d > d
+t > ɗ
+k > k
+tx > t͡ʃ
+j > d͡ʒ
+s > s
+x > ʃ
+l > l
+r > ɾ
+h > h
+w > w
+m > m
+n > n
+ʼ > 0
+- > 0
+// letters of Portuguese names
+c > k
+c > s / _[eiéíê]
+ç > s
+ch > ʃ
+f > f
+g > ɡ
+p > p
+q > k
+qu > k / _[eiéíê]
+v > v
+z > z
+á > a
+â > a
+ä > a
+é > ɛ
+í > i
+ó > o
+ô > o
+ö > o
+ú > u
+ũ > ũ
+ü > u
+
+[post]
+a > ã / [mn]_
+i > ĩ / [mn]_
+o > õ / [mn]_
+ɨ > ə̃ / [mn]_
+ə > ə̃ / [mn]_
+
+[stress]
+none
+
+[num]
+%card
+1: sohoji
+2: inatxi
+3: inataõ
+4: inaubiòwa
+5: iruyrè
+6/5: dèbòò >>
+10: dèbò ituè
+11/10: waò >>
+15: waiyrè
+16/15: waiyrèò >> reurò
+20: waituè
+21: =%none=
+[words]
+// Portuguese words of the signs, Brazilian sounds; the letters pt keep them apart from words of the language
+ptcento sẽtu
+ptpor poɾ
+
+[symbols]
+% = ptpor ptcento

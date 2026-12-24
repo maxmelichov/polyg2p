@@ -1,0 +1,5 @@
+# type, input, expected words, source
+1	2 × 2 = 4	dva puta dva jednako četiri	CLDR annotations/hr.xml; hr.wikipedia.org, Množenje
+1	−12 °C	minus dvanaest Celzijevih stupnjeva	CLDR main/hr.xml units
+9	¾	tri četvrtine	CLDR rbnf/hr.xml
+11	3 m²	tri kvadratna metra	CLDR main/hr.xml units

@@ -32,7 +32,7 @@ fn uzbek_apostrophes() {
 
 #[test]
 fn hausa_initial_apostrophe_y() {
-    assert_eq!(p("ha", "'yan"), "ʔjan");
+    assert_eq!(p("ha", "'yan"), "ʔjaŋ");
     assert_eq!(p("ha", "'yar"), "ʔjaɽ");
 }
 
@@ -53,7 +53,7 @@ fn vietnamese_level_tone_and_acronyms() {
     assert_eq!(p("vi", "xin chào các bạn"), "sˈi1n ʧˈaː2w kˌaːɜc bˈaː6n");
     assert_eq!(p("vi", "xin"), "sˈi7n");
     assert_eq!(p("vi", "quốc"), "kˈuəɜc");
-    assert_eq!(p("vi", "TP.HCM"), p("vi", "TPHCM"));
+    assert_eq!(p("vi", "TP.HCM"), p("vi", "thành phố Hồ Chí Minh"));
 }
 
 #[test]
@@ -155,6 +155,11 @@ fn albanian_and_luxembourgish_million_agreement() {
     assert_eq!(p("sq", "3000000000"), p("sq", "tre miliardë"));
     assert_eq!(p("sq", "1000000"), p("sq", "një milion"));
     assert_eq!(p("lb", "1000000"), p("lb", "eng Millioun"));
+    // an ordinal before any noun after am, vum, zum; a full stop before a new sentence stays
+    assert_eq!(p("lb", "am 21. Joerhonnert"), p("lb", "am eenanzwanzegste Joerhonnert"));
+    assert_eq!(p("lb", "um 1. Stack"), p("lb", "um éischte Stack"));
+    assert_eq!(p("lb", "Hien ass um 3. Hie war frou."), p("lb", "Hien ass um dräi. Hie war frou."));
+    assert_eq!(p("lb", "an d' Leit"), p("lb", "an d'Leit"));
     assert_eq!(p("lb", "2000000"), p("lb", "zwou Milliounen"));
     assert_eq!(p("lb", "3000000"), p("lb", "dräi Milliounen"));
 }
@@ -193,7 +198,8 @@ fn bengali_final_vowel_ra_zwj_and_initial_kkha() {
     assert_eq!(p("bn", "ব্যাংক"), "bˈæŋk");
     assert_eq!(p("bn", "র\u{200d}্যাব"), "ɾˈæb");
     assert_eq!(p("bn", "ক্ষমা"), "kʰˈɔma");
-    assert_eq!(p("bn", "বক্ষ"), "bˈɔkkʰo");
+    // o before ক্ষ (docs/results/bn.md, 2026-12-23)
+    assert_eq!(p("bn", "বক্ষ"), "bˈokkʰo");
 }
 
 #[test]
@@ -344,6 +350,8 @@ fn amounts_with_a_scale_word() {
         ("mr", "₹500", "पाचशे रुपये"),
         ("ne", "₹500", "पाँच सय रुपैयाँ"),
         ("bn", "₹500", "পাঁচ শো রুপি"),
+        ("bn", "৳১০ লাখ", "দশ লাখ টাকা"),
+        ("bn", "১০ লাখ ৳", "দশ লাখ টাকা"),
         ("gu", "₹500", "પાંચસો રૂપિયા"),
         ("ta", "₹500", "ஐந்நூறு ரூபாய்"),
         // the unit first, as the currency pattern of the CLDR has it
@@ -400,8 +408,16 @@ fn units_of_the_rule_files() {
         for line in units.lines().take_while(|l| !l.starts_with('[')) {
             let Some((sym, words)) = line.split_once(" = ") else { continue };
             let forms: Vec<&str> = words.split(',').map(str::trim).collect();
-            for (n, w) in [("1", forms[0]), ("5", forms[forms.len() - 1])] {
-                let said = if head.contains("unit_first = yes") { format!("{w} {n}") } else { format!("{n} {w}") };
+            for (n, w) in [("1", forms[0]), ("5", forms[1.min(forms.len() - 1)])] {
+                // (a file with its own number words before a unit: mt ħames kilometri, alone ħamsa; jv limang, alone lima; gd còig, alone a còig)
+                let said_n = match (code, n) {
+                    ("mt", "5") => "ħames",
+                    ("jv", "5") => "limang",
+                    ("gd", "1") => "aon",
+                    ("gd", "5") => "còig",
+                    _ => n,
+                };
+                let said = if head.contains("unit_first = yes") { format!("{w} {n}") } else { format!("{said_n} {w}") };
                 let (got, want) = (g.phonemize(&format!("{n} {sym}"), l), g.phonemize(&said, l));
                 if got != want || want.len() < 5 {
                     bad.push(format!("{code} {n} {sym}: {got:?}, expected {want:?}"));
@@ -437,5 +453,85 @@ fn georgian_and_armenian_unit_symbols() {
         ("gu", "3 કિગ્રા", "3 કિલોગ્રામ"),
     ] {
         assert_eq!(p(l, t), p(l, said), "{l} {t}");
+    }
+}
+
+#[test]
+fn latin_word_with_native_suffix_keeps_both() {
+    // Latin word + hyphen + native suffix (ka Google-ში)
+    let ka = p("ka", "Google-ში");
+    assert!(ka.starts_with(&p("ka", "Google")) && ka.ends_with(&p("ka", "ში")), "{ka}");
+}
+
+#[test]
+fn titles_before_a_name() {
+    assert_eq!(p("tl", "Si Prof. Santos."), p("tl", "Si Propesor Santos."));
+    assert_eq!(p("ms", "Prof. Ahmad pulang."), p("ms", "profesor Ahmad pulang."));
+    assert_eq!(p("id", "drg. Sari datang."), p("id", "dokter gigi Sari datang."));
+    assert_eq!(p("id", "Dra. Sari datang."), p("id", "doktoranda Sari datang."));
+}
+
+#[test]
+fn mixed_case_symbols_and_dotted_names() {
+    // pH is spelled, not read as a word
+    assert_eq!(p("pl", "pH"), p("pl", "PH"));
+    assert_eq!(p("uk", "pH 7"), p("uk", "пе аш 7"));
+    // a letter glued to 802.11 names the standard: no grams
+    for l in ["lv", "el"] {
+        assert!(!p(l, "802.11g").contains("ɡrˈami") && !p(l, "802.11g").contains("ɣramˈarja"), "{l}");
+    }
+    // a decimal written with a period keeps its unit
+    assert!(p("lv", "2.5g").contains("ɡrˈami"));
+}
+
+#[test]
+fn abbreviations_ru_lv_hr_et_lt() {
+    assert_eq!(p("ru", "до н. э. было"), p("ru", "до нашей эры было"));
+    assert_eq!(p("ru", "В 44 г. до н. э. Цезарь"), p("ru", "В сорок четвёртом году до нашей эры. Цезарь"));
+    assert_eq!(p("lv", "Sākums plkst. 10."), p("lv", "Sākums pulksten 10."));
+    assert_eq!(p("hr", "Debljina 5 mm."), p("hr", "Debljina 5 milimetara."));
+    assert_eq!(p("hr", "Oko 2 mm."), p("hr", "Oko 2 milimetra."));
+    assert_eq!(p("et", "Maja nr 5 ja nr. 7."), p("et", "Maja number 5 ja number 7."));
+    assert_eq!(p("lt", "2005 m. įvyko."), p("lt", "du tūkstančiai penktaisiais metais įvyko."));
+}
+
+#[test]
+fn small_romance_languages_and_creoles() {
+    for (l, w, ph) in [
+        ("gl", "présa", "pɾˈɛsa"),
+        ("gl", "polémico", "polˈɛmiko"),
+        ("gl", "significar", "siŋnifikˈaɾ"),
+        ("gl", "profesora", "pɾofesˈoɾa"),
+        ("gl", "soubera", "sowbˈɛɾa"),
+        ("gl", "riqueza", "rikˈeθa"),
+        ("gl", "hoteis", "otˈɛjs"),
+        ("scn", "agustu", "aˈustu"),
+        ("scn", "ortugrafìa", "ɔɾtuɣɾafˈia"),
+        ("nap", "mio", "mˈiə"),
+        ("nap", "uocchie", "wˈokːjə"),
+        ("nap", "vedere", "vəɾˈe"),
+        ("nap", "lengue", "lˈeŋɡwə"),
+        ("oc", "jorn", "ʤˈuɾ"),
+        ("oc", "còps", "kˈɔʦ"),
+        ("oc", "tanben", "tabˈe"),
+        ("lmo", "selezion", "selesjˈũː"),
+        ("lmo", "tavol", "tˈaːul"),
+        ("lmo", "ruvina", "ryˈiːna"),
+        ("vec", "periodico", "perjˈɔdiko"),
+        ("vec", "sorełe", "sorˈɛe"),
+        ("vec", "titanio", "titˈanjo"),
+        ("mfe", "zordi", "zoːdʑˈi"),
+        ("jam", "higgler", "hˈɪɡla"),
+        ("jam", "shotta", "ʃˈata"),
+        ("jam", "likkle", "lˈɪkl̩"),
+        ("fro", "damoisele", "damojzˈɛlə"),
+        ("fro", "mieudre", "mjˈɛwdɾə"),
+        ("fro", "asez", "asˈeʦ"),
+        ("nrf", "bieau", "bjˈo"),
+        ("nrf", "finir", "finˈi"),
+        ("pms", "tërdes", "tˈərdes"),
+        ("cbk", "pasao", "pasˈaw"),
+    ] {
+        assert_eq!(p(l, w), ph, "{l} {w}");
     }
 }

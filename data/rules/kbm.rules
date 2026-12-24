@@ -1,0 +1,94 @@
+// Iwal or Kaiwa (Morobe Province, Papua New Guinea), the spelling of the New Testament.
+// Sources: J. Bradshaw, "Iwal grammar essentials, with comparative notes" (Pacific Linguistics 514, 2001: table of the orthographic consonants, five vowels, v a voiced bilabial, h a voiceless uvular fricative, r a trill);
+// Wikipedia "Iwal language" (the same sounds in IPA, number words and their use).
+// v is β, h χ, ng ŋ, y j; mw bw kw gw and other clusters are read letter by letter. Stress is not described there: none is marked.
+// Numbers: one to five and ten in Iwal; the other ones "are most likely read in Tok Pisin", so they are Tok Pisin here.
+// 0, 6 to 9 and the numbers above 10 are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Iwal
+alias = iwal kaiwa 
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+b > b
+d > d
+g > ɡ
+h > χ
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+p > p
+r > r
+s > s
+t > t
+v > β
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+j > d͡ʒ
+q > k
+x > ks
+z > z
+
+[stress]
+none
+
+[words]
+// Tok Pisin "hundred", with its own h
+handet handet
+
+[num]
+%card
+1: dongke
+2: ailu
+3: aitol
+4: aivat
+5: bage tavlu
+6: =%none=
+10: bage isgabu
+11: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

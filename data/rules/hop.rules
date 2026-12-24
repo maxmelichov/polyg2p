@@ -3,8 +3,10 @@
 // vowels long, grave accent = falling tone (˥˩ after the syllable; level syllables get no mark). k before i and e is [c].
 // Stress: words of one or two vowels on the first; else on the first when it is long or followed by two consonants, and
 // on the second otherwise. A period or hyphen divides letters that are not a digraph.
-// Sources: Wikipedia "Hopi language" (k before front vowels after Jeanne 1978). Number words: Omniglot and
-// languagesandnumbers.com, up to 100; larger numbers digit by digit.
+// Sources: Wikipedia "Hopi language" (k before front vowels after Jeanne 1978). Number words: P. D. Seaman in E. Chan, "Numeral
+// Systems of the World's Languages" (Numeralbank copy), "Hopi", up to 100; larger numbers digit by digit.
+// The spelling of the printed Bible is read too: ṅ for ng, k̇ for ky (Nīk̇aṅw = niikyangw), a macron for a double vowel (nāp = naap). Its acute accent
+// is read as the stress, which is what the place of the mark suggests; no key to that spelling was found.
 name = Hopi
 script = Latn
 thousands = ,
@@ -21,8 +23,27 @@ U = a e i o ö u à è ì ò ö̀ ù
 
 [pre]
 [.·] > -
+[ṅñ] > ng
+k̇ > ky
+ā > aa
+ē > ee
+ī > ii
+ō > oo
+ȫ > öö
+ū > uu
+ǖ > uu
 
 [map]
+á > ˈa
+é > ˈɛ
+í > ˈi
+ó > ˈo
+ú > ˈɨ
+áa > ˈaː
+ée > ˈɛː
+íi > ˈiː
+óo > ˈoː
+úu > ˈɨː
 a > a
 e > ɛ
 i > i
@@ -95,6 +116,12 @@ z > s
 [final]
 {T}{C} > {C:2}{T:1} / _# | _{C}
 
+[words]
+// stressed on the first syllable against the rule (Wikipedia "Hopi language")
+sikisve sˈicisβɛ
+wehekna wˈɛhɛkna
+warikiwta wˈaʐiciwta
+
 [num]
 %card
 0: qa hìita
@@ -116,7 +143,7 @@ z > s
 70: tsangeʼsikiv pakwt[ niikyang >%obj> siikyaʼta]
 80: nanalsikiv pakwt[ niikyang >%obj> siikyaʼta]
 90: peveʼsikiv pakwt[ niikyang >%obj> siikyaʼta]
-100: palotsikiv pakwt
+100: pakotsikiv pakwt
 101: =%none=
 %obj
 1: suk

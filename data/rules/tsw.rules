@@ -1,0 +1,261 @@
+// Tsishingini (Kambari, Salka; Niger State, Nigeria), present orthography.
+// Sources: Hartell, "Alphabets of Africa" (UNESCO, Dakar 1993), "Kambari": every sound with its letter
+// (https://archive.org/details/rosettaproject_asg_ortho-1); Wikipedia "Shingini language" (Tsishingini and Cishingini are the two dialects of one language).
+// C. Hoffmann, "A word list of Central Kambari", Journal of West African Languages 2/2 (1965), 7-31 (Raba and Salka, in phonetic spelling;
+// https://journalofwestafricanlanguages.org).
+// ɓ ɗ implosive, ' ʔ, 'w 'y with a glottal stop, c t͡ʃ, ts t͡s, sh ʃ, kp gb; a doubled consonant is long, of a digraph the first letter is doubled (tts, ssh);
+// a doubled vowel is long; kw is rounded, ty ɗy ly ry ky gy are palatalized.
+// a̱: the texts of today write it where the alphabet of 1993 writes ə, in the same words (kuwa̱, die; ka̱ra̱, pass by), so it is ə.
+// Vn is a nasal vowel (1993). Read so at the end of a word and before ' w y h; before another consonant n keeps its sound, ŋ before k g, as in Hoffmann's words.
+// Hidden: 1. e and o are each two sounds, e ɛ and o ɔ; the alphabet of 1993 had letters for them, the texts of today have not. The open one is read: Hoffmann's words from
+// Raba and Salka are written with ɛ ɔ, and so are the numbers and most words of 1993. 2. ɨ has no letter now (tsupa, pay, was tsɨpa) and is read as written. 3. Tone; "the lexical function of tone is rather light",
+// high is marked in some grammatical forms. A mark is read. No source speaks of a word stress.
+// Numbers: Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Tsishingini", the present system (tens, and 40 as a unit), 1 to 199, spelled by the letters above.
+// 0 and the numbers above 199 are read in English; this is our choice, no source for the language says so.
+name = Tsishingini
+alias = tsw-ng salka
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-gb
+
+[classes]
+V = a ə e i ɨ o u ɛ ɔ
+
+[pre]
+[’ʼ‘`ꞌ] > '
+[ǝ] > ə
+[̠̲] > ̱
+ḏ > d
+á̱ > ə1
+à̱ > ə3
+a̱ > ə
+ẹ > ɛ
+ọ > ɔ
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+ḿ > m1
+ń > n1
+́ > 1
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+ǹ > n3
+̀ > 3
+a1a1 > aa1
+a1a3 > aa13
+a3a1 > aa31
+a3a3 > aa3
+ə1ə1 > əə1
+ə1ə3 > əə13
+ə3ə1 > əə31
+ə3ə3 > əə3
+e1e1 > ee1
+e1e3 > ee13
+e3e1 > ee31
+e3e3 > ee3
+i1i1 > ii1
+i1i3 > ii13
+i3i1 > ii31
+i3i3 > ii3
+ɨ1ɨ1 > ɨɨ1
+ɨ1ɨ3 > ɨɨ13
+ɨ3ɨ1 > ɨɨ31
+ɨ3ɨ3 > ɨɨ3
+o1o1 > oo1
+o1o3 > oo13
+o3o1 > oo31
+o3o3 > oo3
+u1u1 > uu1
+u1u3 > uu13
+u3u1 > uu31
+u3u3 > uu3
+ɛ1ɛ1 > ɛɛ1
+ɛ1ɛ3 > ɛɛ13
+ɛ3ɛ1 > ɛɛ31
+ɛ3ɛ3 > ɛɛ3
+ɔ1ɔ1 > ɔɔ1
+ɔ1ɔ3 > ɔɔ13
+ɔ3ɔ1 > ɔɔ31
+ɔ3ɔ3 > ɔɔ3
+a1a > aa1
+a3a > aa3
+ə1ə > əə1
+ə3ə > əə3
+e1e > ee1
+e3e > ee3
+i1i > ii1
+i3i > ii3
+ɨ1ɨ > ɨɨ1
+ɨ3ɨ > ɨɨ3
+o1o > oo1
+o3o > oo3
+u1u > uu1
+u3u > uu3
+ɛ1ɛ > ɛɛ1
+ɛ3ɛ > ɛɛ3
+ɔ1ɔ > ɔɔ1
+ɔ3ɔ > ɔɔ3
+n > N / {V}[13]*_(#|['wyh])
+1N > N1
+3N > N3
+
+[map]
+1 > ˥
+3 > ˩
+a > a
+aa > aː
+ə > ə
+əə > əː
+e > ɛ
+ee > ɛː
+i > i
+ii > iː
+ɨ > ɨ
+ɨɨ > ɨː
+o > ɔ
+oo > ɔː
+u > u
+uu > uː
+ɛ > ɛ
+ɛɛ > ɛː
+ɔ > ɔ
+ɔɔ > ɔː
+N > ̃
+' > ʔ
+' > 0 / #_~[wy]
+' > 0 / _#
+p > p
+b > b
+ɓ > ɓ
+t > t
+d > d
+ɗ > ɗ
+k > k
+g > ɡ
+m > m
+n > n
+f > f
+v > v
+s > s
+z > z
+l > l
+r > r
+w > w
+y > j
+h > h
+c > t͡ʃ
+j > d͡ʒ
+pp > pː
+bb > bː
+ɓɓ > ɓː
+tt > tː
+dd > dː
+ɗɗ > ɗː
+kk > kː
+gg > ɡː
+mm > mː
+nn > nː
+ff > fː
+vv > vː
+ss > sː
+zz > zː
+ll > lː
+rr > rː
+ww > wː
+yy > jː
+hh > hː
+cc > t͡ʃː
+jj > d͡ʒː
+tts > t͡sː
+tsts > t͡sː
+ssh > ʃː
+shsh > ʃː
+kkp > k͡pː
+ggb > ɡ͡bː
+n > ŋ / _[kg]
+ch > t͡ʃ
+kp > k͡p
+gb > ɡ͡b
+sh > ʃ
+ts > t͡s
+kw > kʷ
+kkw > kʷː
+y > ʲ / [tɗlrkg]_{V}
+// letters of foreign names only
+q > k
+x > ks
+
+[stress]
+none
+
+[clitics]
+// words of one consonant: a capital at the start of a sentence is the word, not the name of the letter
+m n
+
+[num]
+%card
+1: iyyan;
+2: ire;
+3: ta'atsu;
+4: na̱shin;
+5: taawun;
+6: ta̱a̱li;
+7: cindere;
+8: kunla̱;
+9: kucci;
+10: kuppa[ >%n>];
+20: uushin[ >%n>];
+30: mata'atsu[ >%n>];
+40/40: aamunga[ >%n>];
+80/40: aamungayere[ >%n>];
+100: aamungaton[ >%n>];
+// no word from 200 on, and none for 0: these are read in English
+200: ;
+%n
+1: nza̱tta̱;
+2: neyere;
+3: nazata'atsu;
+4: na̱za̱na̱shin;
+5: nazaton;
+6: na̱za̱ta̱a̱li;
+7: neyecindere;
+8: nkunla̱;
+9: nkucci;
+10: nkuppa[ >>];
+20: nuushin[ >>];
+30: mmata'atsu[ >>];
+40: =%card=;
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

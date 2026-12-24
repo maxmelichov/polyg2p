@@ -1,0 +1,5 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/lld.tsv; number words: data/rules/lld.rules)
+2	05/08/2019	cinch d’aost dui mila dejenü	rows date_order date_form months
+2	12/10	dodesc d’otober	rows date_order date_form months
+9	12M	dodesc miliuns	rows million_abbr
+9	8 €	ot euro	rows eur

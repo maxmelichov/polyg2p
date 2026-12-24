@@ -1,5 +1,5 @@
 // Lingua Franca Nova (Elefen; Boeree, 1998), Latin spelling.
-// Sources: Wikipedia "Lingua Franca Nova" (letters, semivowels, stress); numerals from languagesandnumbers.com.
+// Sources: Wikipedia "Lingua Franca Nova" (letters, semivowels, stress); numerals: the same article in Lingua Franca Nova.
 // One letter, one sound: c [k], j [ʒ], x [ʃ], n [ŋ] before c g. i u are glides at the start of a word before a vowel, between
 // vowels, in li ni between vowels, and u in cu gu before a vowel. k q w y stand in foreign names.
 // Stress on the vowel or diphthong before the last consonant, a plural -s -es not counted; without one, on the first vowel;
@@ -7,9 +7,10 @@
 name = Lingua Franca Nova
 alias = elefen lfn-latn
 script = Latn
-status = unmeasured
+status = indicative
 decimal = virgula
 minus = min
+gold = wikt_lfn
 
 [classes]
 V = a e i o u
@@ -100,6 +101,8 @@ la un de a en e o per par con sur se me tu el lo nos vos los no ia va ta ce ma s
 20: <<des[ >>]
 100: sento[ >>]
 200: <<sento[ >>]
+600: sesento[ >>]
+700: <<sento[ >>]
 1000: mil[ >>]
 2000: << mil[ >>]
 1000000: un milion[ >>]

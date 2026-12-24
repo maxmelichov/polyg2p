@@ -1,0 +1,68 @@
+// Yawa, island of Yapen, Papua, Indonesia.
+// Sources: A. van Schie, "The Papuan languages of Yapen Island: history and typology" (LOT 718, 2026), sections 2.3 and 3: values of the letters of the literacy spelling, g ɡw, j d͡ʒ, y j,
+// ng ŋ, ny ɲ, sy ʃ, v β, ui wi, e ɛ, o ɔ; no word stress. L. Jones, "Yawa phonology" (Pacific Linguistics A-74, 1986): the spelling as it was proposed. "Numeral Systems of the World's Languages" (E. Chan); data L. Jones: numbers.
+// The spelling hides β against w (the two merge), and ɟ against d͡ʒ.
+// 0 and the numbers above 399 are read in Indonesian; this is our choice, no source for the language says so.
+name = Yawa
+script = Latn
+numbers = id
+status = unmeasured
+
+[classes]
+B = p b t d k g m n r s v w y j h l
+
+[map]
+a > a
+b > b
+d > d
+e > ɛ
+i > i
+j > d͡ʒ
+k > k
+m > m
+n > n
+ng > ŋ
+ny > ɲ
+o > ɔ
+p > p
+r > r
+s > s
+sy > ʃ
+t > t
+u > u
+v > β
+w > w
+y > j
+g > ɡ w
+gw > ɡ w
+ui > w i
+// letters of names and loans, as in Indonesian
+c > t͡ʃ
+f > f
+h > h
+l > l
+q > k
+z > s
+x > k s
+
+[stress]
+none
+
+[num]
+// no word for 0 was found
+1: intabo
+2: jirum
+3: mandeij
+4: mambisy
+5: radani
+6: kaujentabo
+7: kaujiru
+8: kaumandeij
+9: kaimambisy
+10: abusyin[ eyane >>]
+20/20: vatan intabo[ eyane >>]
+40/20: vatane <<[ eyane >>]
+// 201 to 399: two hundred and the rest, or 220 (eleven twenties) would sound like 201
+200/200: vatane abusyin[ eyane >>]
+// from 400 on the pattern of the source, by twenties
+400: =%none=

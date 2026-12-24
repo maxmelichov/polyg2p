@@ -1,0 +1,102 @@
+// Muna (Southeast Sulawesi, Indonesia).
+// Source, read 2026-12-23: https://en.wikipedia.org/wiki/ISO_639:mnb: letters and sounds: dh d̪, bh ɓ, gh ʁ, w ʋ, ng ŋ; b p before u may be trilled, not shown; c j in loans; two like vowels are one long vowel.
+// Stress: "almost invariably penultimate" (R. van den Berg, Muna historical phonology, Nusa 33, 1991, https://www.bahasamuna.org/sites/www.bahasamuna.org/files/uploads/1991%20Muna%20Historical%20Phonology.pdf ); each vowel is a syllable of its own there, so a long vowel at the end of a word has the stress.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Muna.htm (R. van den Berg): 1 to 30, the tens, 100, 200, 1000, 2000. 300 to 900 and 3000 to 9000 are built with the forms of the tens: our guess. From 10,000 on numbers are read in Indonesian.
+// No word for zero was found. 0 is read in Indonesian; this is our choice, no source for the language says so.
+name = Muna
+alias = wuna muna-id
+script = Latn
+numbers = id
+status = unmeasured
+thousands = .
+
+[classes]
+L = aː eː iː oː uː
+
+[pre]
+[áàâǎāă] > a
+[éèêěē] > e
+[íìîǐī] > i
+[óòôǒō] > o
+[úùûǔū] > u
+[́̀̄̂̌] > 0
+n > ng / _k
+[’ʻ‘ꞌ`´'] > ʼ
+ʼ > 0
+
+[map]
+a > a
+aa > aː
+e > e
+ee > eː
+i > i
+ii > iː
+o > o
+oo > oː
+u > u
+uu > uː
+b > b
+bh > ɓ
+c > c
+d > d
+dh > d̪
+f > f
+g > ɡ
+gh > ʁ
+h > h
+j > ɟ
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+p > p
+r > r
+s > s
+t > t
+w > ʋ
+y > j
+v > v
+z > z
+
+[stress]
+final {L} / _#
+penult
+
+[num]
+%spellout
+1: ise
+2: dua
+3: tolu
+4: paa
+5: lima
+6: noo
+7: pitu
+8: walu
+9: siua
+10: ompulu[ >%u>]
+20: <%p<fulu[ >%u>]
+100: moghono[ >>]
+200: <%p<moghono[ >>]
+1000: seriwu[ >>]
+2000: <%p<riwu[ >>]
+10000: =%none=
+%u
+1: seise
+2: rudua
+3: totolu
+4: popaa
+5: didima
+6: nonoo
+7: pipitu
+8: oalu
+9: sisiua
+%p
+2: ra
+3: tolu
+4: fato
+5: lima
+6: nomo
+7: fitu
+8: alu
+9: siua

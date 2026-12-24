@@ -1,7 +1,8 @@
 // Tewa (Rio Grande) in the spelling of the San Juan Pueblo Tewa Dictionary (Martinez): ay = [eː], ee = [iː], oe = [oː],
 // ä = [æ], doubled vowels long, ph th kh = [f θ x], wh = [xʷ]. n at the end of a syllable is [ŋ] and carries the nasality of
 // the vowel, an underlined vowel is nasal. Acute = high, circumflex = falling, no mark = low tone.
-// Sources: Wikipedia "Tewa language". No [num]: no checked list of number words.
+// Sources: Wikipedia "Tewa language". Numbers: Chan, "Numeral Systems of the World's Languages" (Numeralbank copy),
+// "Tewa" (R. Speirs), to 100. Above 199 digit by digit; 0 is the English word, no Tewa one was found.
 name = Tewa
 alias = tewa
 script = Latn
@@ -19,7 +20,13 @@ A = á ä́ é í ó ú
 K = â ä̂ ê î ô û
 
 [pre]
-[ꞌʔ] > ʼ
+[ꞌʔˀ] > ʼ
+// d with a line below is the flap (R. Speirs in Chan's list); the texts write it, and ˀ for the glottal stop
+ḏ > r
+// the texts write the hook of a nasal vowel as ̖
+\̖ > ̱
+// a long nasal vowel with the line under both letters: one line is enough
+̱ > 0 / _[aeiouäáéíóúâêîôû]
 ̱ > n / _~[aeiouäáéíóúâêîôû]
 {P}{A} > {A}{P}
 à > a
@@ -127,3 +134,27 @@ none
 
 [final]
 {T}{C} > {C:2}{T:1} / _# | _{C}
+
+[num]
+%card
+0: zeeroe
+1: wîʼ
+2: wíye
+3: poeye
+4: yôenu
+5: pʼa̱a̱nú
+6: sí
+7: tsé
+8: khâave
+9: whä̱ä̱nu
+10: tä̱[ ri >>]
+20: wétä̱[ ri >>]
+30: poewintä̱[ ri >>]
+40: yóenä́ntä̱[ ri >>]
+50: pʼá̱a̱nä́ntä̱[ ri >>]
+60: séegíntä̱[ ri >>]
+70: tsáygíntä̱[ ri >>]
+80: kháavéntä̱[ ri >>]
+90: whä̱ä̱gintä̱[ ri >>]
+100: tä̱ä̱gintä̱[ ri >>]
+200: =%none=

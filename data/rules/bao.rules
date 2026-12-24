@@ -1,0 +1,123 @@
+// Waimaha, Northern Barasano (Vaupés, Colombia; Brazil).
+// Letters: ʉ = [ɨ], c qu = [k], j = [h], ñ = [ɲ], y = [j], r = [ɾ], after a o u ʉ a flap like l [ɺ]; tilde = nasal. m n ñ are b d y in nasal words: the vowel after them is nasal; g before a nasal vowel = [ŋ].
+// An accent marks high tone with stress (shown ˥); it is written only to keep words apart.
+// Hidden: tone and stress elsewhere; y goes from [j] to [d͡ʒ].
+// Sources: spelling page of "Sistemas fonológicos de idiomas colombianos" 3 (1976, https://archive.org/details/rosettaproject_bao_ortho-1) and phonology (…_bao_phon-1).
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Waimaha.htm: hands and feet to 20, not much used; Spanish above.
+name = Waimaha
+alias = waimaja bara
+script = Latn
+thousands = .
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ always
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[classes]
+V = a e i o u ɨ ã ẽ ĩ õ ũ ɨ̃
+M = a e i o u ɨ
+N = ã ẽ ĩ õ ũ ɨ̃
+
+[pre]
+[ꞌʔ‘’'] > ʼ
+[ɨʉ] > ʉ
+
+[map]
+a > a
+á > a˥
+ã > ã
+ã́ > ã˥
+e > e
+é > e˥
+ẽ > ẽ
+ẽ́ > ẽ˥
+i > i
+í > i˥
+ĩ > ĩ
+ĩ́ > ĩ˥
+o > o
+ó > o˥
+õ > õ
+ṍ > õ˥
+u > u
+ú > u˥
+ũ > ũ
+ṹ > ũ˥
+ʉ > ɨ
+ʉ́ > ɨ˥
+ʉ̃ > ɨ̃
+ʉ̃́ > ɨ̃˥
+p > p
+t > t
+c > k
+c > s / _[eiéí]
+k > k
+qu > k / _[eiéíẽĩ]
+g > ɡ
+gu > ɡ / _[eiéí]
+j > h
+w > w
+y > j
+m > m
+n > n
+ñ > ɲ
+b > b
+d > d
+s > s
+g > ŋ / _[ãẽĩõũ]
+g > ŋ / _ʉ̃
+r > ɾ
+r > ɺ / [aouʉáóúãõũ]_
+ʼ > 0
+- > 0
+// letters of Spanish names
+f > f
+h > 0
+l > l
+ll > j
+q > k
+v > b
+x > ks
+z > s
+â > a
+à > a
+ä > a
+ê > e
+è > e
+ô > o
+ò > o
+ö > o
+ü > u
+
+[post]
+{M} > {N} / [mnɲ]_
+
+[stress]
+none
+
+[num]
+%card
+1: jicaga
+2: pʉaga
+3: itĩaga
+4: bapari
+5: jicámocõro
+6/5: jicámocõro peti ape amo >> pedĩtuaro
+10: pʉamocõro
+11/10: pʉamocõro peti dʉpo >> pedĩtuaro
+15: pʉamocõro peti jica dʉpo petiro
+16/15: pʉamocõro peti jica dʉpo petiro ape dʉpo >> pedĩtuaro
+20: pʉamocõro peti pʉa dʉpo petiro
+[words]
+// Spanish "and"
+y i
+// Spanish words of the signs, American sounds; the letters es keep them apart from words of the language
+esciento sjento
+espor poɾ
+
+[symbols]
+% = espor esciento

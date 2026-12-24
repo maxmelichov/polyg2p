@@ -1,0 +1,127 @@
+// Belize Kriol, in the spelling of the Belize Kriol Project (1997, revised 2002).
+// Sources: K. Decker, "The Song of Kriol: A Grammar of the Kriol Language of Belize" (SIL, 2013): letter tables (charts 1 and 2),
+// nasal vowels written with hn, h silent at the end of a word, r an approximant; Wikipedia "Belizean Creole", orthography.
+// The number words are those of the Kriol New Testament (ebible.org), with ahn between the hundreds and the rest; thirteen,
+// seventeen and nineteen do not occur there and follow terti, sebm and nain; no word for zero was found.
+// Stress: "there does not appear to be any consistent pattern" (Decker 2.6.1), so none is written.
+// Not written: ky, gy before a in words spelled with plain k, g; the reduced vowels of speech closer to English.
+// 0 is read in English; this is our choice, no source for the language says so.
+name = Belize Kriol
+alias = belizean-creole belize-creole kriol-bz bzj-bz
+script = Latn
+status = unmeasured  // no public word list with transcriptions
+thousands = ,
+numbers = en-gb
+
+[classes]
+V = a e i o u
+P = ɑ ɑː e eː i iː o oː u uː i̯ u̯
+N = ɑ̃ ɑ̃ː ẽ ẽː ĩ ĩː õ õː ũ ũː ĩ̯ ũ̯
+
+[pre]
+[’ʼ‘] > '
+' > 0
+á > a
+é > e
+í > i
+ó > o
+ú > u
+
+[map]
+a > ɑ
+aa > ɑː
+ai > ɑ i̯
+ay > eː
+e > e
+ee > iː
+i > i
+o > o
+oa > oː
+oo > uː
+ou > o u̯
+ow > o u̯
+u > u
+// a written hn makes the vowel before it nasal; h after a vowel is not sounded
+hn > X / {V}_~{V} | [yw]_~{V}
+h > 0 / {V}_~{V} | [yw]_~{V}
+b > b
+bb > b
+c > k
+ch > t͡ʃ
+ck > k
+d > d
+dd > d
+f > f
+ff > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+l > l
+ll > l
+m > m
+mm > m
+n > n
+n > ŋ / _k
+ng > ŋ
+nn > n
+p > p
+pp > p
+q > k
+r > ɹ
+rr > ɹ
+s > s
+ss > s
+sh > ʃ
+t > t
+tt > t
+v > v
+w > w
+x > k s
+y > j
+z > z
+zh > ʒ
+- > 0
+
+[post]
+{P}X > {N}
+X > 0
+
+[stress]
+none
+
+[num]
+1: wan
+2: too
+3: chree
+4: foa
+5: faiv
+6: siks
+7: sebm
+8: ayt
+9: nain
+10: ten
+11: ilebm
+12: twelv
+13: terteen
+14: foateen
+15: fifteen
+16: siksteen
+17: sebmteen
+18: ayteen
+19: nainteen
+20: tweni[-->>]
+30: terti[-->>]
+40: faati[-->>]
+50: fifti[-->>]
+60: siksti[-->>]
+70: semti[-->>]
+80: ayti[-->>]
+90: nainti[-->>]
+100: << honjrid[ ahn >>]
+1000: << towzn[ >>]
+1000000: << milyan[ >>]
+
+[symbols]
+% = persent
+& = ahn

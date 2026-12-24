@@ -1,0 +1,203 @@
+// Gheg Albanian, the dialect of northern Albania, Kosovo and North Macedonia. It is written with the Albanian alphabet of 1908;
+// the circumflex (in some texts the tilde) marks the nasal vowels, which the standard language does not have.
+// Sources: Wikipedia "Albanian alphabet" and "Albanian language" (letters, sounds; "ë is lost at the end of the word", "the
+// stress is fixed mainly on the last syllable"), "Gheg Albanian" (nasal vowels, q gj as tʃ dʒ in the Northeast, œ);
+// lexilogos.com, Albanian keyboard (circumflex = nasal). Stress: the last syllable of the stem, not the inflected endings nor ë; the
+// endings and the exceptions are those of the package's standard Albanian (src/sq.rs), shortened.
+// Here q gj are the affricates of Kosovo; Shkodër has the palatal stops.
+// Long vowels: at the end of a word under stress and before a lost final ë (F. Ollomani, "E folmja e Lumës, pasuri e gegërishtes verilindore", eprints.unite.edu.mk/535, in Albanian);
+// where the acute is written, it marks a long vowel (rules of the Literary Commission of Shkodër, 1917, in A. Osmani's thesis on Gheg writers, University of Shkodër, in Albanian).
+// What the spelling does not show: other long vowels, nasal vowels in texts without the circumflex, stress of loans and of the
+// participles in -u -ue (me punu).
+// Numbers: the standard number words with the Gheg nji (one) and nândë (nine; Wikipedia "Gheg Albanian") in the compounds too: njizet is so
+// written in Gheg texts (Fishta), the other compounds follow it.
+name = Gheg Albanian
+alias = gheg sq-gheg
+script = Latn
+status = unmeasured
+decimal = presje
+
+[classes]
+V = a e i o u y ë â ê î ô û ŷ ã ẽ ĩ õ ũ œ
+C = b c ç d f g h j k l m n p q r s t v w x z
+K = b t͡s t͡ʃ d ð f ɡ h j k l ɫ m n ɲ ŋ p r ɾ s ʃ t θ v z ʒ d͡z d͡ʒ
+SV = a ɛ i ɔ u y ã ɛ̃ ĩ ɔ̃ ũ ỹ œ
+AV = a ɛ i ɔ u y ã ɛ̃ ĩ ɔ̃ ũ ỹ œ ə
+LV = aː ɛː iː ɔː uː yː ãː ɛ̃ː ĩː ɔ̃ː ũː ỹː œː
+
+[pre]
+[’'] > 0
+ä > a
+
+[map]
+a > a
+e > ɛ
+i > i
+o > ɔ
+u > u
+y > y
+ë > ə
+œ > œ
+ö > œ
+â > ã
+ê > ɛ̃
+î > ĩ
+ô > ɔ̃
+û > ũ
+ŷ > ỹ
+ã > ã
+ẽ > ɛ̃
+ĩ > ĩ
+õ > ɔ̃
+ũ > ũ
+// the acute of literary Gheg: a long vowel with the stress (puntorí)
+á > ˈaː
+é > ˈɛː
+í > ˈiː
+ó > ˈɔː
+ú > ˈuː
+ý > ˈyː
+b > b
+c > t͡s
+ç > t͡ʃ
+d > d
+dh > ð
+f > f
+g > ɡ
+gj > d͡ʒ
+h > h
+j > j
+k > k
+l > l
+ll > ɫ
+m > m
+n > n
+n > ŋ / _[kg]~j
+nj > ɲ
+p > p
+q > t͡ʃ
+r > ɾ
+rr > r
+s > s
+sh > ʃ
+t > t
+th > θ
+v > v
+w > v
+x > d͡z
+xh > d͡ʒ
+z > z
+zh > ʒ
+
+[stress]
+// ua ue ye, ie before ll: on the first of the two vowels (shkruaj, mësuesi, diell)
+last u / _[aɛ]{K}*{AV}?{K}*#
+last y / _ɛ{K}*{AV}?{K}*#
+last i / _ɛɫ{AV}?{K}*#
+// abstract nouns in -ni -ëri -ësi -uri -eri (Shqipni, dashni, bukuri), and learned ones in -logji -grafi -zofi -nomi -kraci -gori -stori
+-1 i / ({K}|ə)n_# | ə[ɾs]_# | {AV}{K}+{AV}{K}+s_# | {AV}{K}+[uɛ]ɾ_# | [ɔɾ]d͡ʒ_# | ɡɾaf_# | zɔf_# | nɔm_# | kɾat͡s_# | ɡɔɾ_# | stɔɾ_#
+// nouns that only look like an inflected form (qytet, universitet, pushtet, fakultet, kandidat, problem, sistem)
+-1 ɛ / {AV}{K}+it_t# | yt_t# | uʃt_t# | ult_t# | bl_m# | st_m# | kstɾ_m#
+-1 a / ult_t# | did_t# | ɔm_t#
+// inflected endings do not have the stress, nor has a syllable in ë or the -ur- of participles before them: njerëzit, vajzave, popullit
+last {SV} / _({K}+ə)*{K}+[aɛə]vɛt?#
+last {SV} / _{K}+uɫ([iɛ][tn]?)?#
+last u / [tɡsdn]_ɾ[aɛ]t?#
+last {SV} / _{K}+uɾ[aɛ]t?#
+last {SV} / _({K}+ə)*{K}*(ɛt|it|at|ut|ɛn|in|un|ɛs|ɛʃ|uɾ|ɛm)#
+last {SV} / _({K}+ə)*{K}*[aɛiu]#
+// ë has it only when the stem has no other vowel (njëra, nëse), and not before an ending in -u (dërgu)
+last ə / _{K}+(ɛt|it|at|ɛn|in|ɛs|ɛm|a|ɛ|i)#
+last {SV} / _({K}*ə)*{K}*#
+last {SV}
+first
+
+[final]
+// ë at the end is silent, but the stress stays, and the vowel before it is long (rrugë rˈuːɡ): sq.wikipedia.org "Gegërishtja", Zanoret hundore
+ˈ{SV} > ˈ{SV}ː / _{K}+ə#
+// most stressed vowels at the end of a word are long too (dre, bri, hato)
+ˈ{SV} > ˈ{SV}ː / _#
+ə > 0 / ({AV}|{LV}){K}*_#
+
+[clitics]
+e i t n m s të se me po ka a në ni nji u ju do per për nga qe që ma ta
+
+[words]
+// frequent words with the stress on the last vowel against the rules, and loans in -o with it before, as in src/sq.rs
+ai aˈi
+ata atˈa
+asnjë asɲˈə
+ndërsa ndəɾsˈa
+sepse sɛpsˈɛ
+vëlla vəɫˈaː
+atë atˈə
+këta kətˈa
+këtë kətˈə
+asgjë asd͡ʒˈə
+aty atˈy
+atje atjˈɛ
+këtu kətˈu
+ashtu aʃtˈu
+kështu kəʃtˈu
+diku dikˈu
+tani tanˈi
+tashti taʃtˈi
+kujdes kujdˈɛs
+liri liɾˈiː
+njeri ɲɛɾˈiː
+shtëpi ʃtəpˈiː
+zero zˈɛɾɔ
+foto fˈɔtɔ
+radio ɾˈadiɔ
+video vˈidɛɔ
+euro ˈɛuɾɔ
+njizet ɲizˈɛt
+njëzet ɲəzˈɛt
+dyzet dyzˈɛt
+
+[num]
+0: zero
+1: nji
+2: dy
+3: tre
+4: katër
+5: pesë
+6: gjashtë
+7: shtatë
+8: tetë
+9: nândë
+10: dhjetë
+11: njimbëdhjetë
+12: dymbëdhjetë
+13: trembëdhjetë
+14: katërmbëdhjetë
+15: pesëmbëdhjetë
+16: gjashtëmbëdhjetë
+17: shtatëmbëdhjetë
+18: tetëmbëdhjetë
+19: nândëmbëdhjetë
+20: njizet[ e >>]
+30: tridhjetë[ e >>]
+40: dyzet[ e >>]
+50: pesëdhjetë[ e >>]
+60: gjashtëdhjetë[ e >>]
+70: shtatëdhjetë[ e >>]
+80: tetëdhjetë[ e >>]
+90: nândëdhjetë[ e >>]
+100: njiqind[ e >>]
+200: dyqind[ e >>]
+300: treqind[ e >>]
+400: katërqind[ e >>]
+500: pesëqind[ e >>]
+600: gjashtëqind[ e >>]
+700: shtatëqind[ e >>]
+800: tetëqind[ e >>]
+900: nândëqind[ e >>]
+1000: << mijë[ e >>]
+1000000: << milion[ e >>]
+2000000: << milionë[ e >>]
+
+[symbols]
+% = përqind
+& = dhe
+

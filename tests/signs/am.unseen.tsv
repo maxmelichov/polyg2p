@@ -1,0 +1,12 @@
+# type	input	expected text	source
+1	5 ± 2	አምስት መደመር መቀነስ ሁለት	CLDR annotations am: + መደመር, − መቀነስ
+1	≤ 30	ሠላሳ ወይም ከዚያ በታች	amwiki "ወይም ከዚያ በታች"; CLDR annotations am (name)
+2	31/12	ዲሴምበር ሠላሳ አንድ ቀን	amwiki, running text (month, day, ቀን)
+3	12:15	አሥራ ሁለት ሰዓት ከአሥራ አምስት ደቂቃ	amwiki "አንድ ሰዓት ከ20 ደቂቃ"
+4	25,000	ሃያ አምስት ሺህ	CLDR numbers am (root); number words of the program
+5	1:25,000	አንድ ለሃያ አምስት ሺህ	amwiki "2 ለ 3 የሆነ ምጥጥን"
+6	E-30-B	E ሠላሳ B	number words of the program; hyphen silent
+7	020 881 4406	ዜሮ ሁለት ዜሮ ስምንት ስምንት አንድ አራት አራት ዜሮ ስድስት	digit by digit; digit words of the program
+8	name@site.co.uk	name አት site ዶት co ዶት uk	amwiki writes English "at" as አት; amwiki "ዲክሸነሪ ዶት ኮም"
+9	1/4	አንድ አራተኛ	amwiki "አንድ አራተኛ የሚሆነው"
+11	5ኛ	አምስተኛ	program

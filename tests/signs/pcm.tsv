@@ -1,0 +1,21 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/pcm.tsv; number words: data/rules/pcm.rules)
+1	7 + 8 = 15	seven plọs eit íkwọ́ls to fiftin	rows plus eq
+1	25%	twenti faiv Pasẹnt	rows percent
+1	50%	fifti Pasẹnt	rows percent
+1	20 ± 3	twenti plọs maínọs tri	rows pm
+1	25 < 12	twenti faiv smọ́l-pas twef	rows lt
+1	25 > 5	twenti faiv bíg-pas faiv	rows gt
+1	5 × 3	faiv taims tri	rows times
+1	15 ÷ 3	fiftin divaid tri	rows div
+1	#7	nọ́mba seven	rows hash
+1	3 & 5	tri an faiv	rows amp
+2	15/03/2026	fiftin Mach tu tausand twenti siks	rows date_order date_form months
+2	Date: 25/12	Date: twenti faiv Disẹ́mba	rows date_order date_form months
+2	18/01	eitin Jénúári	rows date_order date_form months
+2	20/07/1998	twenti Julai wan tausand nain hondred nainti eit	rows date_order date_form months
+9	5M	faiv Míliọn	rows million_abbr
+9	3bn	tri Bíliọn	rows million_abbr
+9	5 €	faiv yúro	rows eur
+9	20 €	twenti yúro	rows eur
+11	5 °C	faiv Digrís Sẹ́lsiọs	rows degc
+11	3 °C	tri Digrís Sẹ́lsiọs	rows degc

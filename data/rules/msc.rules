@@ -1,0 +1,30 @@
+// Sankaran Maninka (Guinea, around Faranah), the national alphabet of 1989 for Maninka.
+// Sources: French Wikipedia "Alphabet national guinéen" (the Maninka alphabet, long and nasal vowels), Wikipedia "Guinean languages alphabet" (letters with IPA)
+// and "Maninka language"; the letter values are in emk.rules. Numbers: Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Sankaran Maninka" (S. Faris), kelen as in texts.
+// The tones are not in the spelling and not guessed. ni joins the units (source); that it also joins the rest after a hundred is assumed.
+// 0 is read in French; this is our choice, no source for the language says so.
+name = Sankaran Maninka
+alias = sankaran maninka-sankaran
+include = emk
+script = Latn
+status = unmeasured
+thousands = .
+numbers = fr
+
+[num]
+1: kelen
+2: fila
+3: sawa
+4: naani
+5: loolu
+6: wɔɔrɔn
+7: wɔɔrɔnla
+8: sen
+9: konondo
+10: tan[ ni >>]
+20: muwan[ ni >>]
+30: bi <<[ ni >>]
+100: kɛmɛ[ ni >>]
+200: kɛmɛ <<[ ni >>]
+1000: wa[ ni >>]
+2000: wa <<[ ni >>]

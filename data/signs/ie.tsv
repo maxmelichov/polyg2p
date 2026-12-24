@@ -1,0 +1,10 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+amp	e		CLDR 50 common/main/ie.xml; data/rules/ie.rules
+range	til	pattern of intervals	CLDR 50 common/main/ie.xml
+range_date	til	pattern of intervals	CLDR 50 common/main/ie.xml
+decimal	comma		data/rules/ie.rules
+date_order	dmy		CLDR 50 common/main/ie.xml
+date_form	{d} {month}[ {year}]		data/dates.txt
+months	januar;februar;marte;april;may;junio;julí;august;septembre;octobre;novembre;decembre		CLDR 50 common/main/ie.xml
+weekdays	lun|Lu=lunedí;mar|Ma=mardí;mer|Me=mercurdí;jov|Jo=jovedí;ven|Ve=venerdí;sat|Sa=saturdí;sol|So=soledí		CLDR 50 common/main/ie.xml
+abbr	a.C.=ante Crist;e.C.=era Cristan	eras	CLDR 50 common/main/ie.xml

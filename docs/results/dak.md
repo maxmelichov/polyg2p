@@ -4,11 +4,10 @@ Santee-Sisseton and Yankton; built on `lkt.rules`, also reads Riggs' spelling (�
 
 Notation: as for Lakota.
 
-Letter values written from general knowledge on top of the Lakota file, no source on Dakota opened; checked against the dev part of
-dak_wikt. The test set is small (14 words).
+Letter values: Wikipedia "Dakota language" (table of the consonants), on top of the Lakota file; checked against the dev part of dak_wikt. The test set is small (14 words).
 
 Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Dakota" (A. R. Taylor), and the Wiktionary number module:
-aké- in the teens, sáŋm in 21 to 99 and after hundreds. From 1,000,000 on the digits are read.
+aké- in the teens, sáŋm in 21 to 99 and after hundreds. From 1,000,000 on numbers are read in English.
 
 ## Scores
 

@@ -1,0 +1,103 @@
+// Desia, Desiya, the Odia of Koraput and the common language of the hills of southern Odisha, in the Odia script.
+// Sources: Wikipedia "Odia script": the values of the letters, the sign ୍ for a consonant without a vowel; Wikipedia "Desia language": the sounds, no long
+// vowels, no aspirates, few ɳ, so the letters for them have the plain value.
+// ଅ is o: "An Adiwasi Oriya-Telugu-English Dictionary" (Central Institute of Indian Languages; archive.org dli.language.0087) has five vowels, with one o, and so has the list
+// of numbers; Wikipedia tells ɔ from o, the spelling does not. ä is written ଆ or ଏ. No source for the stress.
+name = Desia
+alias = desiya koraputia
+script = Orya
+status = unmeasured
+thousands = ,
+numbers = or
+
+[classes]
+C = କ ଖ ଗ ଘ ଙ ଚ ଛ ଜ ଝ ଞ ଟ ଠ ଡ ଢ ଣ ତ ଥ ଦ ଧ ନ ପ ଫ ବ ଭ ମ ଯ ୟ ର ଲ ଳ ଵ ୱ ଶ ଷ ସ ହ
+P = k k ɡ ɡ ŋ t͡ʃ t͡ʃ d͡ʒ d͡ʒ n ʈ ʈ ɖ ɖ ɳ t̪ t̪ d̪ d̪ n p p b b m d͡ʒ j ɾ l l w w s s s h
+// signs that take the place of the inherent vowel, which is written A here
+S = ା ି ୀ ୁ ୂ ୃ େ ୈ ୋ ୌ ୍
+O = a i u e o aː iː uː eː oː
+N = ã ĩ ũ ẽ õ ãː ĩː ũː ẽː õː
+
+[text]
+[‌‍] > 0
+
+[pre]
+ଡ଼ > ଡ଼
+ଢ଼ > ଢ଼
+0 > A / {C}_~[ାିୀୁୂୃେୈୋୌ଼୍]
+0 > A / {C}଼_~[ାିୀୁୂୃେୈୋୌ୍]
+
+[map]
+{C} > {P}
+A > o
+ଅ > o
+ଆ > a
+ା > a
+ଇ > i
+ି > i
+ଈ > i
+ୀ > i
+ଉ > u
+ୁ > u
+ଊ > u
+ୂ > u
+ଋ > ɾ u
+ୃ > ɾ u
+ଏ > e
+େ > e
+ଐ > o i
+ୈ > o i
+ଓ > o
+ୋ > o
+ଔ > o u
+ୌ > o u
+ଡ଼ > ɽ
+ଢ଼ > ɽ
+଼ > 0
+୍ > 0
+ଁ > X
+ଂ > ŋ
+ଂ > m / _[ପଫବଭମ]
+ଂ > n / _[ତଥଦଧନସ]
+ଂ > ɳ / _[ଟଠଡଢ]
+ଂ > n / _[ଚଛଜଝ]
+ଃ > ʔ
+- > 0
+
+[post]
+{O}X > {N}
+X > 0
+
+[stress]
+none
+
+[num]
+// "Numeral Systems of the World's Languages" (E. Chan, Max Planck Institute for Evolutionary Anthropology), "Desiya" (F. Rau 2018): counted by twenties
+// zero is the Odia word
+0: ଶୂନ
+1: ଏକ୍
+2: ଦୁଇ
+3: ତିନ୍
+4: ଚାର୍
+5: ପାଞ୍ଚ୍
+6: ଚ
+7: ସାତ୍
+8: ଆଟ୍
+9: ନ
+10: ଦସ୍
+11: ଏଗାର
+12: ବାର
+13: ତେର
+14: ଚଉଦ
+15: ପନ୍ଦ୍ର
+16: ସଲ
+17: ସତ୍ର
+18: ଅଟ୍ର
+19: ଅନିସ୍
+20/20: କଡେ[ >>]
+40/20: << କଡେ[ >>]
+100: ସଜେ[ >>]
+200: << ସ[ >>]
+1000: ଅଜାର୍[ >>]
+2000: << ଅଜାର୍[ >>]
+100000: << ଲାକ୍[ >>]

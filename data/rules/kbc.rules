@@ -1,0 +1,129 @@
+// Kadiwéu (Mato Grosso do Sul, Brazil), Guaicuruan.
+// ǥ = [ʁ] (a uvular stop between speakers), also typed g or ɡ with a stroke; g = [ɡ], k = [q], c = [k], q = [q], x = [t͡s], j = [d͡ʒ], w = [ʋ], y = [j]; four vowels a e i o; doubled letters are long, vowels are written double where they are stressed.
+// d between vowels = [ɾ], o after t d n l = [u] unless another vowel follows. Letters of the Portuguese article; the English one gives x = [t͡ʃ] and w = [w].
+// Hidden: the last syllable of a sentence loses its voice; stress has no simple rule in the sources and no mark is given.
+// Sources: https://pt.wikipedia.org/wiki/L%C3%ADngua_cadiu%C3%A9u (alphabet with sounds, length, numbers), https://en.wikipedia.org/wiki/Kadiw%C3%A9u_language. Numbers: also
+// https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Kadiweu.htm; the Portuguese article says Portuguese numbers are replacing them: used above 100.
+name = Kadiwéu
+alias = kadiweu caduveo cadiuéu
+script = Latn
+thousands = .
+numbers = pt
+status = unmeasured
+apostrophe = ʼ always
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[classes]
+V = a e i o aː eː iː oː u
+
+[pre]
+[ꞌʔ‘’'] > ʼ
+[gɡ]̶ > ǥ
+Ǥ > ǥ
+
+[map]
+a > a
+e > e
+i > i
+o > o
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+b > b
+bb > bː
+c > k
+cc > kː
+d > d
+dd > dː
+g > ɡ
+gg > ɡː
+ǥ > ʁ
+j > d͡ʒ
+k > q
+q > q
+l > l
+ll > lː
+m > m
+mm > mː
+n > n
+nn > nː
+p > p
+pp > pː
+t > t
+tt > tː
+w > ʋ
+u > u
+ɡ > ɡ
+x > t͡s
+y > j
+ʼ > 0
+- > 0
+// letters of Portuguese names
+ç > s
+f > f
+h > 0
+r > ɾ
+s > s
+v > v
+z > z
+á > a
+â > a
+à > a
+ã > ã
+ä > a
+é > e
+ê > e
+è > e
+í > i
+ĩ > ĩ
+ó > o
+ô > o
+ò > o
+õ > õ
+ö > o
+ú > u
+ũ > ũ
+ü > u
+
+[post]
+d > ɾ / {V}_{V}
+o > u / [tdɾnl]_~{V}
+
+[stress]
+none
+
+[num]
+%card
+1: onidateci
+2: itowataale
+3: itowataadǥi
+4: goatolo
+5: nigotino ǥobaǥadi
+6: dibatiogi ǥobaǥadi
+7: itowataa dibatiogi ǥobaǥadi
+8: oito
+9: noobi
+10: nigotini ǥobaǥatedi[ nǥigo >>]
+15: nigotino ǥodoǥonagi
+16/15: nigotino ǥodoǥonagi nǥigo >>
+20: onokoticǥo[ digo nǥigo >>]
+30: onokoticǥo digo nǥigo ǥobaǥatedi[ nǥigo >>]
+40: oko itowata modigotini[ nǥigo >>]
+50: oko itowata modigotini nǥigo ǥobaǥatedi[ nǥigo >>]
+60: oko itowatadǥidaǥa modigotini[ nǥigo >>]
+70: oko itowatadǥidaǥa modigotini nǥigo ǥobaǥatedi[ nǥigo >>]
+80: oko goatolo modigotini[ nǥigo >>]
+90: oko goatolo modigotini nǥigo ǥobaǥatedi[ nǥigo >>]
+100: taalia
+[words]
+// Portuguese words of the signs, Brazilian sounds; the letters pt keep them apart from words of the language
+ptcento sẽtu
+ptpor poɾ
+
+[symbols]
+% = ptpor ptcento

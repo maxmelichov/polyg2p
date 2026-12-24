@@ -1,0 +1,5 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/mgh.tsv; number words: data/rules/mgh.rules)
+2	15/03/2026	nikumi nimoca ni nthanu Mweri wo uneraru elufu piili ni makumi meeli ni isita	rows date_order date_form months
+2	Date: 25/12	Date: makumi meeli ni nthanu Mweri wo kumi na yel’li	rows date_order date_form months
+2	18/01	nikumi nimoca ni inane Mweri wo kwanza	rows date_order date_form months
+2	20/07/1998	makumi meeli Mweri wo saba elufu ni imiya itisa ni makumi tisa ni inane	rows date_order date_form months

@@ -1,0 +1,5 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/cop.tsv; number words: data/rules/cop.rules)
+2	08/05/2019	ⲁⲩⲅⲟⲩⲥⲧⲟⲥ ϯⲟⲩ ϣⲟ ⲥ̀ⲛⲁⲩ ⲙⲉⲧⲯⲓⲧ	rows date_order date_form months
+2	10/12	ⲟ̀ⲕⲧⲟⲙⲃⲣⲓⲟⲥ ⲙⲉⲧⲥ̀ⲛⲁⲩ	rows date_order date_form months
+4	8.3	ϣ̀ⲙⲏⲛ ⲫⲁϣⲓ ϣⲟⲙⲧ	rows decimal
+9	8 €	ϣ̀ⲙⲏⲛ ⲉⲩⲣⲟ	rows eur

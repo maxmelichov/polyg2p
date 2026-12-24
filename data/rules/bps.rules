@@ -1,0 +1,129 @@
+// Sarangani Blaan (Sarangani and South Cotabato, Philippines), Latin spelling.
+// Sources: Wikipedia in Tagalog, "Wikang Blaan" (https://tl.wikipedia.org/wiki/Wikang_Blaan: letters and vowels of the dialects); Sarangani Blaan phonology, summary (archive.org, Rosetta Project, https://archive.org/details/rosettaproject_bps_phon-1: stress on the last syllable of the root, d as ɾ between vowels, r in loans only); E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Sarangani Bilaan".
+// e is ə and é is ɛ: the accent is a vowel letter here, not stress (the Tulunan dialect has the two the other way round). The glottal stop is an apostrophe or a grave accent
+// (à = aʔ, ê = ɛʔ); before a first vowel and between two vowels it is not written and is added. Stress is on the last syllable of the root.
+// 0 is read in Tagalog; this is our choice, no source for the language says so.
+name = Sarangani Blaan
+alias = sarangani-bilaan bilaan-sarangani bps-ph
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+thousands = ,
+numbers = tl
+
+[classes]
+V = a e i o u á é í ó ú à è ì ò ù â ê î ô û ā ē ī ō ū ë
+C = b c d f g h j k l m n ñ p q r s t v w x y z
+VP = a ə i o u ɛ
+
+[pre]
+ꞌ > ʼ
+
+[map]
+a > a
+e > ə
+i > i
+o > o
+u > u
+é > ɛ
+ê > ɛ ʔ
+á > ˈa
+à > a ʔ
+â > ˈa ʔ
+è > ə ʔ
+í > ˈi
+ì > i ʔ
+î > ˈi ʔ
+ó > ˈo
+ò > o ʔ
+ô > ˈo ʔ
+ú > ˈu
+ù > u ʔ
+û > ˈu ʔ
+b > b
+d > d
+g > ɡ
+h > h
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+ngg > ŋ ɡ
+p > p
+r > ɾ
+s > s
+t > t
+w > w
+y > j
+f > f
+// letters of loans and names, as in Filipino
+c > k
+ch > t͡ʃ
+j > d͡ʒ
+ñ > ɲ
+q > k
+v > b
+x > k s
+z > s
+ts > t͡ʃ
+c > s / _[eiéí]
+qu > k / _[eiéí]
+d > ɾ / {V}_{V}
+- > 0
+- > ʔ / {C}_{V}
+ʼ > ʔ
+ʼ > 0 / #_
+
+[post]
+0 > ʔ / #_{VP}
+0 > ʔ / {VP}_{VP}
+
+[stress]
+mono = no
+final
+
+[num]
+1: satu
+2: lwe
+3: tlu
+4: fat
+5: lime
+6: nam
+7: fitu
+8: walu
+9: syew
+10: sfalò[ >>]
+20: << falò[ >>]
+100: mlatu[ >>]
+200: << latu[ >>]
+1000: mlibu[ >>]
+2000: << libu[ >>]
+
+[letters]
+a = ej
+b = bi
+c = si
+d = di
+e = i
+f = ef
+g = d͡ʒi
+h = ejt͡ʃ
+i = aj
+j = d͡ʒej
+k = kej
+l = el
+m = em
+n = en
+o = ow
+p = pi
+q = kju
+r = ar
+s = es
+t = ti
+u = ju
+v = vi
+w = dabolju
+x = eks
+y = waj
+z = zi

@@ -1,0 +1,5 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+months	Nawh;Hmypi;Pamih;Pachawh;Patô;Chhiepa;Khihpa;Thlazoh;Thlarâh;Phiata;Phiapi;Di		CLDR 50 common/main/mrh.xml
+weekdays	Hrt|Rt=Hriatuanoh;Hrh|Rh=Hriaheihnoh;Pak|Pa=Pakhynoh;Pob|Po=Pohbiehnoh;Chu|Ch=Chutyhnoh;Pach|Pch=Pachyhnoh;Kha|Kh=Khazohnoh		CLDR 50 common/main/mrh.xml
+duration_form	{h} dawhzy {m} minizy		CLDR 50 common/main/mrh.xml
+usd	unknown	an abbreviation in it: US dawlâzy	CLDR 50 common/main/mrh.xml

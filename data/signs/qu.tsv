@@ -1,0 +1,33 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+pm	yapana qichuna		CLDR 50 common/annotations/qu.xml
+ge	unknown	the CLDR name means like this	-
+le	unknown	the CLDR name means like this	-
+gt	unknown	the CLDR name means like this	-
+lt	unknown	the CLDR name means like this	-
+ne	unknown	ama kikinkaq is a prohibition	CLDR 50 common/annotations/qu.xml
+approx	unknown	kikinña is 'already the same'	CLDR 50 common/annotations/qu.xml
+times	mirachiy	name of the operation	CLDR 50 common/annotations/qu.xml
+div	rakiy	name of the operation	CLDR 50 common/annotations/qu.xml
+eq	kikin		CLDR 50 common/annotations/qu.xml
+plus	unknown	yapana is the name of the sign; the sum is said with the ending -wan	-
+minus	unknown	no source	-
+hash	yupay		CLDR 50 common/annotations/qu.xml
+percent	pachakchasqa		CLDR 50 common/annotations/qu.xml
+permille	sapa waranqa	CLDR also has sapa milla, per mile	corrected: per mile; CLDR 50 common/annotations/qu.xml
+deg	gradu		CLDR 50 common/annotations/qu.xml
+at	arroba		CLDR 50 common/annotations/qu.xml
+slash	unknown	name of the sign or unclear: raki sananpa	CLDR 50 common/annotations/qu.xml
+underscore	uran siqi		CLDR 50 common/annotations/qu.xml
+dot	chiku		CLDR 50 common/annotations/qu.xml
+sq2	metro cuadrado		CLDR 50 common/main/qu.xml
+cube	metro cúbico		CLDR 50 common/main/qu.xml
+decimal	koma		data/rules/qu.rules
+date_order	dmy		CLDR 50 common/main/qu.xml
+date_form	{d} {month}[ {year}]		data/dates.txt
+months	Enero;Febrero;Marzo;Abril;Mayo;Junio;Julio;Agosto;Setiembre;Octubre;Noviembre;Diciembre		CLDR 50 common/main/qu.xml
+weekdays	Lun=Lunes;Mar=Martes;Mié=Miércoles;Jue=Jueves;Vie=Viernes;Sab=Sábado;Dom=Domingo		CLDR 50 common/main/qu.xml
+duration_form	{h} hora {m} minuto		CLDR 50 common/main/qu.xml
+abbr	a.d.=ñawpa cristu;d.C.=chanta cristu	eras	CLDR 50 common/main/qu.xml
+usd	Dólar americano		CLDR 50 common/main/qu.xml
+eur	euro		CLDR 50 common/main/qu.xml
+gbp	Libra esterlina		CLDR 50 common/main/qu.xml

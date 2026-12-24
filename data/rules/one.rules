@@ -3,14 +3,15 @@
 // t k kw ts are voiced before a vowel, j, w, n, l and voiceless elsewhere; s is voiced between vowels; th and sh are two
 // sounds, t / s + h.
 // Sources: Wikipedia "Oneida language". The accent is written; without it the last syllable but one is stressed.
-// Numbers: languagesandnumbers.com and Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Oneida"
-// (C. Abbott), to 2000; thousands by the counting of nouns (tekanutó·tslake "two boxes"); from 1,000,000 on the
-// digits are read.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Oneida"
+// (C. Abbott), to 2000 (sknutó·tslat "one box", tekanutó·tslake "two boxes"). The rest after a hundred or a thousand follows it
+// as the units follow a ten; 0 "nothing" is ours; from 3000 on the digits are read.
 name = Oneida
 script = Latn
 thousands = ,
-status = unmeasured
+status = indicative
 apostrophe = ʼ
+gold = johansson_one // tools/cldf_gold.py
 
 [classes]
 V = a e i o u ʌ̃ ũ aː eː iː oː uː ʌ̃ː ũː
@@ -112,12 +113,14 @@ initial
 11: >%teen> yawʌ·lé
 20: tewáshʌ[ >>]
 30: << niwáshʌ[ >>]
-100: tewʌʼnyáwelu[ ok >>]
-200: << tewʌʼnyáwelu[ ok >>]
-1000: skanutó·tslat[ ok >>]
-2000: tekanutó·tslake[ ok >>]
-3000: << nikanutó·tslake[ ok >>]
-1000000: =%none=
+100: tewʌhnyáwelu[ >>]
+200: <%h< tewʌhnyáwelu[ >>]
+1000: sknutó·tslat[ >>]
+2000: tekanutó·tslake[ >>]
+3000: =%none=
+%h
+2: tékni
+3: =%card=
 %teen
 1: úskah
 2: tékni

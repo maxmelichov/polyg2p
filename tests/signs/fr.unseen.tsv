@@ -1,0 +1,13 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/fr.tsv)
+1	Poids ≤ 40 kg	Poids inférieur ou égal à quarante kilogrammes	rows le
+1	La pente est de 25 ‰.	La pente est de vingt-cinq pour mille.	rows permille
+2	Ouvert 01/07-30/09	Ouvert du premier juillet au trente septembre	rows range_date months
+3	Il est arrivé à 00:15.	Il est arrivé à minuit quinze.	rows time_zero
+4	La pierre pèse 3,5 kg.	La pierre pèse trois virgule cinq kilogrammes.	rows decimal
+5	Le match a fini 3-2.	Le match a fini trois à deux.	rows colon_score
+6	Siège 14C	Siège quatorze cé	rows dash
+7	Commande 20261012-0417	Commande deux zéro deux six un zéro un deux zéro quatre un sept	digits one by one
+8	Voyez plan_neuf.pdf demain.	Voyez plan tiret bas neuf point pé dé effe demain.	rows underscore dot
+9	Ajoutez ¾ de tasse.	Ajoutez trois quarts de tasse.	rows threequarter
+10	Mort en 44 av. J.-C. à Rome.	Mort en quarante-quatre avant Jésus-Christ à Rome.	rows abbr
+11	Départ à 21:00.	Départ à vingt et une heures.	rows time_full

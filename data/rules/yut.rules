@@ -1,0 +1,103 @@
+// Yopno or Yupna (Madang and Morobe Provinces, Papua New Guinea), the spelling of the New Testament.
+// Sources: Wikipedia "Yopno language" (consonants p t k b d ɡ s m n ŋ l j, words with ɨ and w); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Yopno" (W. Reed: number words with ɨ ŋ r).
+// ɨ and ŋ are as in IPA, y is j. w and r are written in the texts and in the words of the sources but are missing in the table; they are read w and ɾ. j is rare and has the value of the
+// Tok Pisin letter. Stress is not described in the sources opened.
+// 0 and the numbers above 20 are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Yopno
+alias = yopno yupna
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i ɨ o u
+C = b c d f g h j k l m n ŋ p q r s t v w x y z
+
+[map]
+a > a
+e > e
+i > i
+ɨ > ɨ
+o > o
+u > u
+b > b
+d > d
+g > ɡ
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+ŋ > ŋ
+p > p
+r > ɾ
+s > s
+t > t
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+h > h
+q > k
+v > v
+x > ks
+z > z
+
+[stress]
+none
+
+[num]
+%card
+1: kaloŋɨ
+2: bamorɨ
+3: kaplɨ
+4: embamot embamot
+5: kɨsit kɨnda
+6: kɨsit kɨnda kaloŋɨ
+7: kɨsit kɨnda bamorɨ
+8: kɨsit kɨnda kaplɨ
+9: kɨsit kɨnda embamot embamot
+10: kɨsit bamot
+11: kɨsit bamot kaloŋɨ
+12: kɨsit bamot bamorɨ
+13: kɨsit bamot kaplɨ
+14: kɨsit bamot embamot embamot
+15: kɨsit bamot kandap kɨnda
+16: kɨsit bamot kandap kɨnda kaloŋɨ
+17: kɨsit bamot kandap kɨnda bamorɨ
+18: kɨsit bamot kandap kɨnda kaplɨ
+19: kɨsit bamot kandap kɨnda embamot embamot
+20: amɨn oba
+21: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

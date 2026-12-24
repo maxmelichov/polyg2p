@@ -1,0 +1,89 @@
+// Meriam Mir (Murray Island and the eastern Torres Strait, Australia).
+// Source: Wikipedia "Meriam language" (tables letter = IPA). ì ù ò are the open vowels ɪ ʊ ɔ. r is a tap, an approximant next to a consonant.
+// e has the forms e and ɛ, a the forms a and ʌ (before the stress): they are written e and a. The stress is on the first or the second syllable and changes the
+// meaning (tábo snake, tabó neck); the spelling does not show it, so none is written unless the text has an accent.
+// Numbers are read in English (our choice, no source for the language says so): only one and two have words.
+name = Meriam Mir
+alias = meriam
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-au
+
+[classes]
+C = b d g k l m n p s t w y z
+
+[pre]
+[’ʼ‘`ʻꞌ] > '
+
+[map]
+a > a
+e > e
+i > i
+ì > ɪ
+o > o
+ò > ɔ
+u > u
+ù > ʊ
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+b > b
+d > d
+g > ɡ
+k > k
+l > l
+m > m
+n > n
+p > p
+r > ɾ
+r > ɹ / {C}_ | _{C}
+s > s
+t > t
+w > w
+y > j
+z > z
+' > 0
+- > 0
+// letters of names from English
+c > k
+f > f
+h > h
+j > d͡ʒ
+q > k
+v > v
+x > k s
+
+[stress]
+none
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

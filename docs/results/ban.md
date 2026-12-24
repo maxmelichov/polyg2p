@@ -20,5 +20,7 @@ Numbers: Wikipedia "Balinese numerals" (selikur 21, selae 25, seket 50, satak 20
 
 ## Known gaps
 
-* The prefixes `ma-`, `pa-`, `da-` are often said with ə (`taruna` təruna); the spelling does not show it.
+* The prefixes `ma-`, `pa-`, `da-` are often said with ə (`taruna` təruna); the spelling does not show it. Only `pang-`, `pany-`, `pam-`
+  before a vowel in words of three or more syllables are read so (`pangawak` pəŋawak).
+* Wikipedia (after Clynes 1995) gives a final `k` as a glottal stop in the lowland variety; the gold has k, which is kept.
 * Texts that write `e` for `é` get ə. The Balinese script is not covered.

@@ -1,0 +1,16 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+eq	mitovy amin'ny		data/rules/mg.rules
+plus	ampiana		data/rules/mg.rules
+minus	miiba		data/rules/mg.rules
+percent	isan-jato		data/rules/mg.rules
+deg	degre		data/rules/mg.rules
+amp	sy		data/rules/mg.rules
+range	hatramin'ny		data/rules/mg.rules
+decimal	faingo		data/rules/mg.rules
+date_order	dmy	from the long pattern	CLDR 50 common/main/mg.xml
+date_form	{d} {month}[ {year}]		data/dates.txt
+months	Janoary;Febroary;Martsa;Aprily;Mey;Jona;Jolay;Aogositra;Septambra;Oktobra;Novambra;Desambra		CLDR 50 common/main/mg.xml
+weekdays	Alats=Alatsinainy;Tal=Talata;Alar=Alarobia;Alak=Alakamisy;Zom=Zoma;Asab=Asabotsy;Alah=Alahady		CLDR 50 common/main/mg.xml
+usd	dolara	CLDR: Dolara amerikanina	data/rules/mg.rules
+eur	eoro		CLDR 50 common/main/mg.xml; data/rules/mg.rules
+gbp	livra	CLDR: livre sterling	data/rules/mg.rules

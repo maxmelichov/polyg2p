@@ -1,0 +1,55 @@
+# tr: how signs, dates, times, versions, ranges and codes are said. key, words, note, source. CLDR = Unicode CLDR (Unicode License v3).
+pm	artı eksi	CLDR writes artı-eksi	CLDR annotations/tr.xml; tr.wikipedia.org, Matematiksel sembollerin listesi
+ge	büyük eşit	stands between the numbers (x büyük eşit on sekiz); in a sentence the number takes a suffix (on sekize eşit veya ondan büyük)	CLDR annotations/tr.xml
+le	küçük eşit	as ge	CLDR annotations/tr.xml
+gt	büyüktür	between the numbers (beş büyüktür üç)	CLDR annotations/tr.xml
+lt	küçüktür	between the numbers	CLDR annotations/tr.xml
+ne	eşit değildir	between the numbers	CLDR annotations/tr.xml; tr.wikipedia.org, Matematiksel sembollerin listesi
+approx	yaklaşık	before the number	CLDR annotations/tr.xml; tr.wiktionary.org, yaklaşık
+times	çarpı	kere in counting; Named as the counterpart of bölü in the source, not as a reading	tr.wiktionary.org, bölü
+times_dim	çarpı	iki metre çarpı bir metre; not found in an opened source	ordinary usage
+div	bölü		tr.wikipedia.org, Matematiksel sembollerin listesi
+eq	eşittir		CLDR annotations/tr.xml
+plus	artı		CLDR annotations/tr.xml
+minus	eksi		CLDR annotations/tr.xml; CLDR rbnf/tr.xml
+hash	numara	yedi numara: number first; before the number the abbreviation No. is numara. CLDR names the sign sayı işareti, the telephone key is kare, in networks diyez. Reading not found in an opened source	ordinary usage
+percent	yüzde {}	the word stands before the number; --text leaves %5	CLDR main/tr.xml units
+permille	binde {}	the word stands before the number; the program puts it after (beş binde), which is WRONG	CLDR main/tr.xml units
+degc	santigrat derece	no plural after numbers	CLDR main/tr.xml units
+degf	fahrenhayt derece	no plural after numbers	CLDR main/tr.xml units
+deg	derece		CLDR main/tr.xml units
+at	et	CLDR names the sign kuyruklu a; et is what is said in addresses, not found in an opened source	CLDR annotations/tr.xml
+amp	ve	the sign itself is ampersan	CLDR annotations/tr.xml
+slash	eğik çizgi	in fractions bölü; the CLDR form is saatte otuz kilometre	CLDR annotations/tr.xml; CLDR main/tr.xml units
+underscore	alt çizgi		CLDR annotations/tr.xml
+dot	nokta		CLDR annotations/tr.xml
+dash	-	silent in codes and telephone numbers	-
+colon_scale	bölü	bir bölü elli bin: the scale is a fraction (bölme işareti); in a ratio 8:6 the source says sekize altı (dative on the first number)	tr.wikipedia.org, Oran
+colon_score	-	two numbers, the sign is not said	-
+ratio_cue	ölçek;ölçekli;ölçeği;oran;oranı;oranında;en boy oranı	in Turkish the noun mostly follows (1:50.000 ölçekli)	tr.wikipedia.org, Oran; tr.wikipedia.org, Çerçeve oranı
+range	ila	between the numbers, no suffix (on iki ila on sekiz); the other form is dative + kadar (on ikiden on sekize kadar). The program already says ila between clock times	tr.wiktionary.org, ila
+range_cue	sayfa;sayfalar;s;ss;bölüm;madde;yıl;yaş	the noun may follow (12-18 yaş)	ordinary usage
+range_date	ila	or from-suffix and dative (bir temmuzdan otuz eylüle kadar)	tr.wiktionary.org, ila; CLDR main/tr.xml dates
+sq2	metrekare		CLDR main/tr.xml units
+cube	metreküp		CLDR main/tr.xml units
+decimal	virgül	üç virgül beş; also on beş tam, onda iki	CLDR rbnf/tr.xml
+thousands	.		CLDR main/tr.xml numbers
+months	Ocak;Şubat;Mart;Nisan;Mayıs;Haziran;Temmuz;Ağustos;Eylül;Ekim;Kasım;Aralık	one form	CLDR main/tr.xml dates
+weekdays	Pzt=Pazartesi;Sal=Salı;Çar=Çarşamba;Per=Perşembe;Cum=Cuma;Cmt=Cumartesi;Paz=Pazar		CLDR main/tr.xml dates
+date_order	dmy	d.MM.y, also 18/11/1969	CLDR main/tr.xml dates
+date_form	{d} {month}[ {year}]	day and year are cardinals, the first too (bir Temmuz); 23.09. and 23/09 are not read as dates	CLDR main/tr.xml dates
+date_cue	-	Turkish puts suffixes and words after the date	-
+time_full	saat {h}	saat yedi	CLDR annotations/tr.xml
+time_form	{h} {m}	on yedi otuz; half in the 12-hour form is buçuk (yedi buçuk), other minutes geçe / kala (dokuzu beş geçe)	CLDR annotations/tr.xml
+time_zero	sıfır sıfır {m}	not found in an opened source	ordinary usage
+time_cue	saat;saati;saatleri	suffix after the time: 17.30’da	ordinary usage
+hour_word	sularında;civarında	saat stands before the time: see time_cue	ordinary usage
+duration_form	{m} dakika {s} saniye	no plural after numbers	CLDR main/tr.xml units
+half	yarım	alone or before a noun; buçuk after a whole number (iki buçuk)	CLDR rbnf/tr.xml
+quarter	çeyrek	dörtte bir in arithmetic	CLDR rbnf/tr.xml
+threequarter	dörtte üç		CLDR rbnf/tr.xml
+number_abbr	No.=numara;No=numara;nu.=numara;№=numara	No.: 217 in addresses	ordinary usage
+abbr	MÖ=milattan önce;MS=milattan sonra;İÖ=İsa’dan önce;İS=İsa’dan sonra;vb.=ve benzeri;vs.=vesaire;s.=sayfa;Dr.=doktor;Prof.=profesör;Sn.=sayın;Cad.=cadde;Sok.=sokak;Mah.=mahalle;örn.=örneğin;pH=pe ha	the eras from CLDR, the others are the common orthographic ones	CLDR main/tr.xml dates
+million_abbr	M=milyon;bn=milyar;mn=milyon;mr=milyar;mlr=milyar	no plural after numbers; the currency word follows	CLDR main/tr.xml numbers
+ext_said	unknown	no source	-
+section	paragraf	the word for § before a number	CLDR annotations tr

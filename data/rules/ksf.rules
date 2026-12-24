@@ -1,0 +1,287 @@
+// Bafia, Rɨkpaʼ (Cameroon), the general alphabet of the Cameroonian languages.
+// Sources: French Wikipedia "Bafia (langue)" (the letters; "characters and rules of the general alphabet"); French Wikipedia "Alphabet général des langues
+// camerounaises" (the sound of each letter, tones); PHOIBLE inventories "kpaʔ" and "Bafia" (ɨ ə ʔ, no h in one of them).
+// The letter table lacks ɨ and ə, which the name of the language and texts have. The third central vowel of PHOIBLE (ʌ) has no letter in the sources:
+// it is taken to be written ə (Ɓəkpaʼ, Chan's prefix ɓʌ-).
+// A written tone mark is read (˥ acute, ˧ macron, ˩ grave, ˩˥ caron, ˥˩ circumflex); nothing is guessed.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Bafia": by twenties, 100 hɔ́ndɛ̀ (from English), 1000 lə́ gwéy;
+// 300 and up and 2000 and up follow 200. The bare stems of the ones are used, without class prefix. rɨ̀ joins the parts.
+// No source at hand gives the million: 1,000,000 is read as a thousand thousands.
+// 0 is read in French; this is our choice, no source for the language says so.
+name = Bafia
+alias = ksf-cm rikpa
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+thousands = .
+numbers = fr
+
+[classes]
+V = a e ɛ ə i ɨ o ɔ u
+C = b c d f g h j k l m n p q r s t v w x y z ɓ ɗ ŋ
+
+[pre]
+ꞌ > ʼ
+[ε] > ɛ
+[ͻᴐ] > ɔ
+[ǝ] > ə
+[ʌ] > ə
+ı > i
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+ḿ > m1
+ń > n1
+́ > 1
+ā > a2
+ē > e2
+ī > i2
+ō > o2
+ū > u2
+̄ > 2
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+ǹ > n3
+̀ > 3
+ǎ > a4
+ě > e4
+ǐ > i4
+ǒ > o4
+ǔ > u4
+ň > n4
+̌ > 4
+â > a5
+ê > e5
+î > i5
+ô > o5
+û > u5
+̂ > 5
+// the tones of the two halves of a long vowel are written as one: high + low is falling, low + high rising; a step to or from a mid tone keeps both letters
+a1a2 > aa12
+a2a3 > aa23
+a2a > aa2 / _~[12345]
+aa1 > aa4 / _~2
+a1a1 > aa1
+a1a3 > aa5
+a3a1 > aa4
+a3a3 > aa3
+a2a2 > aa2
+a1a > aa5 / _~[12345]
+a3a > aa3 / _~[12345]
+e1e2 > ee12
+e2e3 > ee23
+e2e > ee2 / _~[12345]
+ee1 > ee4 / _~2
+e1e1 > ee1
+e1e3 > ee5
+e3e1 > ee4
+e3e3 > ee3
+e2e2 > ee2
+e1e > ee5 / _~[12345]
+e3e > ee3 / _~[12345]
+ɛ1ɛ2 > ɛɛ12
+ɛ2ɛ3 > ɛɛ23
+ɛ2ɛ > ɛɛ2 / _~[12345]
+ɛɛ1 > ɛɛ4 / _~2
+ɛ1ɛ1 > ɛɛ1
+ɛ1ɛ3 > ɛɛ5
+ɛ3ɛ1 > ɛɛ4
+ɛ3ɛ3 > ɛɛ3
+ɛ2ɛ2 > ɛɛ2
+ɛ1ɛ > ɛɛ5 / _~[12345]
+ɛ3ɛ > ɛɛ3 / _~[12345]
+ə1ə2 > əə12
+ə2ə3 > əə23
+ə2ə > əə2 / _~[12345]
+əə1 > əə4 / _~2
+ə1ə1 > əə1
+ə1ə3 > əə5
+ə3ə1 > əə4
+ə3ə3 > əə3
+ə2ə2 > əə2
+ə1ə > əə5 / _~[12345]
+ə3ə > əə3 / _~[12345]
+i1i2 > ii12
+i2i3 > ii23
+i2i > ii2 / _~[12345]
+ii1 > ii4 / _~2
+i1i1 > ii1
+i1i3 > ii5
+i3i1 > ii4
+i3i3 > ii3
+i2i2 > ii2
+i1i > ii5 / _~[12345]
+i3i > ii3 / _~[12345]
+ɨ1ɨ2 > ɨɨ12
+ɨ2ɨ3 > ɨɨ23
+ɨ2ɨ > ɨɨ2 / _~[12345]
+ɨɨ1 > ɨɨ4 / _~2
+ɨ1ɨ1 > ɨɨ1
+ɨ1ɨ3 > ɨɨ5
+ɨ3ɨ1 > ɨɨ4
+ɨ3ɨ3 > ɨɨ3
+ɨ2ɨ2 > ɨɨ2
+ɨ1ɨ > ɨɨ5 / _~[12345]
+ɨ3ɨ > ɨɨ3 / _~[12345]
+o1o2 > oo12
+o2o3 > oo23
+o2o > oo2 / _~[12345]
+oo1 > oo4 / _~2
+o1o1 > oo1
+o1o3 > oo5
+o3o1 > oo4
+o3o3 > oo3
+o2o2 > oo2
+o1o > oo5 / _~[12345]
+o3o > oo3 / _~[12345]
+ɔ1ɔ2 > ɔɔ12
+ɔ2ɔ3 > ɔɔ23
+ɔ2ɔ > ɔɔ2 / _~[12345]
+ɔɔ1 > ɔɔ4 / _~2
+ɔ1ɔ1 > ɔɔ1
+ɔ1ɔ3 > ɔɔ5
+ɔ3ɔ1 > ɔɔ4
+ɔ3ɔ3 > ɔɔ3
+ɔ2ɔ2 > ɔɔ2
+ɔ1ɔ > ɔɔ5 / _~[12345]
+ɔ3ɔ > ɔɔ3 / _~[12345]
+u1u2 > uu12
+u2u3 > uu23
+u2u > uu2 / _~[12345]
+uu1 > uu4 / _~2
+u1u1 > uu1
+u1u3 > uu5
+u3u1 > uu4
+u3u3 > uu3
+u2u2 > uu2
+u1u > uu5 / _~[12345]
+u3u > uu3 / _~[12345]
+
+[map]
+1 > ˥
+2 > ˧
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+a > a
+aa > aː
+e > e
+ee > eː
+ɛ > ɛ
+ɛɛ > ɛː
+ə > ə
+əə > əː
+i > i
+ii > iː
+ɨ > ɨ
+ɨɨ > ɨː
+o > o
+oo > oː
+ɔ > ɔ
+ɔɔ > ɔː
+u > u
+uu > uː
+b > b
+ɓ > ɓ
+c > t͡ʃ
+d > d
+ɗ > ɗ
+f > f
+g > ɡ
+gb > ɡ͡b
+gh > ɣ
+h > h
+j > d͡ʒ
+k > k
+kp > k͡p
+l > l
+m > m
+n > n
+ny > ɲ
+ŋ > ŋ
+p > p
+r > r
+s > s
+t > t
+v > v
+w > w
+y > j
+z > z
+q > k
+x > ks
+mb > mb
+nd > nd
+ng > ŋɡ
+ŋg > ŋɡ
+nj > ɲd͡ʒ
+ʼ > ʔ
+m > ɱ / _[12345]?[fv]
+n > ŋ / _[12345]?[kq]
+
+[stress]
+none
+
+[num]
+%spellout
+1: fóʼ
+2: ɓɛ̄ɛ̄
+3: ráá
+4: nìn
+5: táàn
+6: táàfóʼ
+7: táàɓɛ̄ɛ̄
+8: táàráá
+9: táànìn
+10: ǹtɛ̀ʼ[ rɨ́ >>]
+20/20: rɨ̀tín[ rɨ̀ >>]
+40/20: mə̀tín <%m<[ rɨ̀ >>]
+100: hɔ́ndɛ̀[ rɨ̀ >>]
+200: ɓə̀hɔ́ndɛ̀ <%b<[ rɨ̀ >>]
+1000: lə́ gwéy[ rɨ̀ >>]
+2000: lə́ gwéy <<[ rɨ̀ >>]
+%m
+2: mə́ɓɛ̄ɛ̀
+3: mə́ráá
+4: mə́nìn
+%b
+2: ɓə́ɓɛ̄ɛ̄
+3: ɓə́ráá
+4: ɓə́nìn
+5: ɓə́táàn
+6: =%spellout=
+
+[symbols]
+& = rɨ̀
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

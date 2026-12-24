@@ -1,0 +1,191 @@
+// Tarok (Plateau State, Nigeria), present orthography.
+// Sources: Hartell, "Alphabets of Africa" (UNESCO, Dakar 1993), page 239, "Tarok (Yergum)": every phoneme with its letter, 34 letters
+// (https://archive.org/details/rosettaproject_yer_ortho-1); Wikipedia "Tarok language" (the same alphabet with a table of the seven vowels).
+// a̱ is ə and ə is ɨ; e is ɛ and o is ɔ (Wikipedia; Hartell writes /e/ for the first). gh ɣ, ny ɲ, sh ʃ, zh ʒ, c t͡ʃ, ŋ ŋ. The texts of today write ng for the ŋ
+// of the 1993 alphabet (ipang, stone, for ipaŋ), and ngg for ŋɡ.
+// Hidden: tone. There are three levels, "it is usually not necessary to mark the tone", only high is written in certain cases. A written mark is read:
+// á ˥, à ˩, â falling; a vowel without a mark gets no sign, nothing is guessed. No source speaks of a word stress.
+// A nasal before kp gb is ŋm (Wikipedia).
+// Numbers: Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Tarok"; the links pa̱, ama̱n pa̱ and ká̱ as Tarok texts write them.
+// 0 is read in English; this is our choice, no source for the language says so.
+name = Tarok
+alias = yer-ng itarok yergam yergum
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-gb
+
+[classes]
+V = a ə e i ɨ o u
+
+[pre]
+[’ʼ‘`'ꞌ] > 0
+[ǝə] > ɨ
+// the line below is typed in several ways
+[̠̲] > ̱
+ḏ > d
+á̱ > ə1
+à̱ > ə3
+â̱ > ə5
+ǎ̱ > ə4
+a̱ > ə
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+ḿ > m1
+ń > n1
+́ > 1
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+ǹ > n3
+̀ > 3
+â > a5
+ê > e5
+î > i5
+ô > o5
+û > u5
+̂ > 5
+ǎ > a4
+ě > e4
+ǐ > i4
+ǒ > o4
+ǔ > u4
+ň > n4
+̌ > 4
+ā > a2
+ē > e2
+ī > i2
+ō > o2
+ū > u2
+̄ > 2
+
+[map]
+1 > ˥
+2 > ˧
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+a > a
+ə > ə
+e > ɛ
+i > i
+ɨ > ɨ
+o > ɔ
+u > u
+p > p
+b > b
+ɓ > ɓ
+t > t
+d > d
+ɗ > ɗ
+c > t͡ʃ
+ch > t͡ʃ
+j > d͡ʒ
+k > k
+g > ɡ
+kp > k͡p
+gb > ɡ͡b
+m > m
+n > n
+ny > ɲ
+ŋ > ŋ
+ng > ŋ
+ngg > ŋɡ
+ngb > ŋmɡ͡b
+nkp > ŋmk͡p
+mgb > ŋmɡ͡b
+mkp > ŋmk͡p
+f > f
+v > v
+s > s
+sh > ʃ
+z > z
+zh > ʒ
+gh > ɣ
+h > h
+l > l
+r > r
+w > w
+y > j
+// letters of foreign names only
+q > k
+x > ks
+
+[stress]
+none
+
+[clitics]
+// words of one consonant: a capital at the start of a sentence is the word, not the name of the letter
+m n
+
+[num]
+%card
+1: uzəng;
+2: uparəm;
+3: ushaɗəng;
+4: uneɗəng;
+5: utukun;
+6: ukpa̱ɗəng;
+7: ufangshat;
+8: una̱nne;
+9: ufangzəngtəng;
+10: ugba̱pei;
+11: ugba̱pci >%a>;
+20: isəm pa̱ iparəm[ ama̱n pa̱ >%a>];
+30: isəm pa̱ <%i<[ ama̱n pa̱ >%a>];
+100: igba̱l pa̱ <%i<[ ká̱ >>];
+1000: ikalong pa̱ <%i<[ ká̱ >>];
+%a
+1: azəng;
+2: aparəm;
+3: ashaɗəng;
+4: aneɗəng;
+5: atukun;
+6: akpa̱ɗəng;
+7: afangshat;
+8: ana̱nne;
+9: afangzəngtəng;
+%i
+1: izəng;
+2: iparəm;
+3: ishaɗəng;
+4: ineɗəng;
+5: itukun;
+6: ikpa̱ɗəng;
+7: ifangshat;
+8: ina̱nne;
+9: ifangzəngtəng;
+10: =%card=;
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

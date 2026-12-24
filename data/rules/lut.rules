@@ -1,7 +1,8 @@
 // Lushootseed (Dxʷləšucid) in the NAPA alphabet of Hess and Hilbert: a comma above or an apostrophe marks the ejectives and
 // the laryngealised l m n w y, ʷ rounding, x̌ [χ], ƛ̓ [t͡ɬʼ], ł or ɬ [ɬ]. 7 and ? typed for ʔ are read.
 // Stress: the first full vowel, else the first ə; u varies between [u] and [o].
-// Sources: Wikipedia "Lushootseed". Numbers: languagesandnumbers.com (padac yəxʷ kʷi dəč̓uʔ 11).
+// Sources: Wikipedia "Lushootseed". Numbers: M. D. Kinkade in E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy) (padac ʔi kʷi
+// dəč̓uʔ 11), Wiktionary, number list for Lushootseed (Southern forms). 0 is "no, none" (Wikipedia). From 10,000 on the digits are read.
 name = Lushootseed
 alias = slh ska skagit dxwleshootseed
 script = Latn
@@ -96,27 +97,28 @@ first {F}
 first ə
 
 [num]
-0: pʼaƛʼ
+0: xʷiʔ
 1: dəčʼuʔ
 2: saliʔ
 3: ɬixʷ
 4: buus
 5: cəlac
 6: dᶻəlačiʔ
-7: cʼukʷs
+7: cʼuʔkʷs
 8: təqačiʔ
 9: x̌ʷəl
-10: padac[ yəxʷ kʷi >>]
-20: saliʔačiʔ[ yəxʷ kʷi >>]
-30: sɬixʷačiʔ[ yəxʷ kʷi >>]
-40: sbuusačiʔ[ yəxʷ kʷi >>]
-50: cəlacačiʔ[ yəxʷ kʷi >>]
-60: dᶻəlačiʔačiʔ[ yəxʷ kʷi >>]
-70: cʼukʷsačiʔ[ yəxʷ kʷi >>]
-80: təqačiʔačiʔ[ yəxʷ kʷi >>]
-90: x̌ʷəlačiʔ[ yəxʷ kʷi >>]
-// a thousand is ten hundreds, ten thousand a hundred hundreds
-100/100: << sbəkʼʷačiʔ[ yəxʷ kʷi >>]
+10: padac[ ʔi kʷi >>]
+20: saliʔačiʔ[ ʔi kʷi >>]
+30: sɬixʷačiʔ[ ʔi kʷi >>]
+40: sbuusačiʔ[ ʔi kʷi >>]
+50: cəlacačiʔ[ ʔi kʷi >>]
+60: dᶻəlačiʔačiʔ[ ʔi kʷi >>]
+70: cʼukʷsačiʔ[ ʔi kʷi >>]
+80: təqačiʔačiʔ[ ʔi kʷi >>]
+90: x̌ʷəlačiʔ[ ʔi kʷi >>]
+// a thousand is ten hundreds
+100/100: << sbəkʼʷačiʔ[ ʔi kʷi >>]
+10000: =%none=
 
 [symbols]
 & = yəxʷ

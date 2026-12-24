@@ -1,0 +1,108 @@
+// Bininj Kunwok (Kunwinjku, Kuninjku, Kune, Kundjeyhmi; west Arnhem Land, Australia), the common spelling of all dialects (2015).
+// Sources: Bininj Kunwok Regional Language Centre, "West Arnhem Land Languages: sounds and spelling systems" (bininjkunwok.org.au/pages/orthography, table letter = phoneme);
+// S. and N. Etherington, "Kunwinjku Kunwok: a short introduction to Kunwinjku language and society", 3rd edition (1998, same site), pages 26 to 36: the letters one by one;
+// Wikipedia "Bininj Kunwok" (table of sounds).
+// The doubled stops are long and always voiceless. k is [g] at the start of a syllable and [k] elsewhere, d and dj are like t and tch at the end of a syllable
+// (Etherington, pages 27 to 29); b is written p there as well (the table of the Centre: [b~p]). A syllable starts with one consonant only.
+// h is the glottal stop, rr a tap or short trill, r an approximant. Older Gundjeihmi spelling has g for [g]: it is read. No source states a rule for the stress
+// (Etherington, page 36: complex; say each syllable with the same weight).
+// Numbers are read in English: one, two and three have words of their own, one agrees with its noun; larger numbers are said in English.
+name = Bininj Kunwok
+alias = kunwinjku gunwinggu kuninjku kundjeyhmi gundjeihmi mayali
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-au
+
+[classes]
+S = b d ɖ ɟ ɡ k p t ʈ c pː tː ʈː cː kː
+N = m n ɳ ɲ ŋ
+C = {S} {N} l ɭ r ɻ w j ʔ
+
+[pre]
+[’ʼ‘`ʻꞌ] > '
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+b > b
+bb > pː
+d > d
+dd > tː
+rd > ɖ
+rdd > ʈː
+dj > ɟ
+djdj > cː
+// d before dj, as in the Maningrida spelling of the long dj
+ddj > cː
+rddj > ʈ ɟ
+k > ɡ
+kk > kː
+g > ɡ
+h > ʔ
+m > m
+n > n
+rn > ɳ
+nj > ɲ
+ng > ŋ
+l > l
+rl > ɭ
+rr > r
+r > ɻ
+w > w
+y > j
+' > 0
+- > 0
+// letters of names from English
+c > k
+f > f
+j > d͡ʒ
+p > p
+q > k
+s > s
+t > t
+v > v
+x > k s
+z > z
+
+[post]
+b > p / _{C} | _#
+d > t / _{C} | _#
+ɖ > ʈ / _{C} | _#
+ɟ > c / _{C} | _#
+ɡ > k / _{C} | _#
+
+[stress]
+none
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

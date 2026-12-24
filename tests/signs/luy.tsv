@@ -1,0 +1,8 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/luy.tsv; number words: data/rules/luy.rules)
+1	3 & 5	khataru nende kharano	rows amp
+2	15/03/2026	ekhumi na tsirano Machi elifu tsibili nende amakhumi kabili nende khasasaba	rows date_order date_form months
+2	Date: 25/12	Date: amakhumi kabili nende kharano Desemba	rows date_order date_form months
+2	18/01	ekhumi nende munane Januari	rows date_order date_form months
+2	20/07/1998	amakhumi kabili Julai elifu nende emia shienda nende amakhumi shienda nende munane	rows date_order date_form months
+9	5 €	kharano Yuro	rows eur
+9	20 €	amakhumi kabili Yuro	rows eur

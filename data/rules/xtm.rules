@@ -1,0 +1,218 @@
+// Magdalena Peñasco Mixtec (Sa'an Ñuu Savi; Oaxaca, Mexico) in the alphabet of the Mixtec Academy, Ndusu Tuʼun Savi, which is one for all varieties: j = [x], x = [ʃ],
+// ñ, ' = [ʔ], ɨ, v = [b] at the start of a word and a fricative inside, ty = [t͡ʃ], doubled vowels long, n at the end of a syllable = the vowel is nasal;
+// n before a stop or a fricative belongs to it (nd nt nk). k t s p v and nd n before i and a vowel are palatal, k nd before u and a vowel rounded.
+// ch, no letter of the norm but common in print, is read as in Spanish.
+// Tone: three levels, seldom written. Acute = high; a line below (Academy, 2007) or a grave (norm, 2022) = low; no mark = middle or not marked, so no sign is given.
+// Sources: "Norma de escritura del Tuʼun Savi (idioma mixteco)" (Ve'e Tuʼun Savi and INALI; in Spanish: tables 3 to 9 letters with values, 34 tones);
+// es.wikipedia "Idioma mixteco" (letters, tones, numerals of Peñasco after Hollenbach and Erickson); Numeralbank copy of Chan's "Numeral Systems of the World's
+// Languages", "Magdalena Peñasco Mixtec" (numerals 1 to 2000 in IPA, which confirm j x ' and the nasal vowels).
+// Stress: not described there, no mark. Vowels next to m n ñ are nasal too, which is not written and is added here: ũnĩ ũnã in the list (its ĩɲu 6 has the last vowel unmarked), whose note calls nasality
+// a feature of the whole morpheme; ʔ does not stop it (xãʔũ).
+// Zero is Spanish.
+name = Magdalena Peñasco Mixtec
+alias = xtm-mx
+script = Latn
+thousands = ,
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+vi = a e o u ɨ á é ó ú ɨ́ à è ò ù ɨ̀ a̱ e̱ o̱ u̱ ɨ̱
+vu = a e i o ɨ á é í ó ɨ́ à è ì ò ɨ̀ a̱ e̱ i̱ o̱ ɨ̱
+K = b f h l m n ñ p v w ŋ
+O = a e i o u ɨ aː eː iː oː uː ɨː
+N = ã ẽ ĩ õ ũ ɨ̃ ãː ẽː ĩː õː ũː ɨ̃ː
+V = a e i o u ɨ aː eː iː oː uː ɨː ã ẽ ĩ õ ũ ɨ̃ ãː ẽː ĩː õː ũː ɨ̃ː ˥ ˩ ˧
+
+[text]
+[‑-] > 0 / {letter}_{letter}
+
+[pre]
+[ꞌʔ‘] > ʼ
+̲ > ̱
+â > a
+ê > e
+î > i
+ô > o
+û > u
+̄ > 0
+
+[map]
+a > a
+an > ã / _{K} | _# | _ʼ
+á > a˥
+án > ã˥ / _{K} | _# | _ʼ
+à > a˩
+àn > ã˩ / _{K} | _# | _ʼ
+a̱ > a˩
+a̱n > ã˩ / _{K} | _# | _ʼ
+aa > aː
+aan > ãː / _{K} | _# | _ʼ
+a̱a̱ > aː˩
+a̱a̱n > ãː˩ / _{K} | _# | _ʼ
+àà > aː˩
+ààn > ãː˩ / _{K} | _# | _ʼ
+e > e
+en > ẽ / _{K} | _# | _ʼ
+é > e˥
+én > ẽ˥ / _{K} | _# | _ʼ
+è > e˩
+èn > ẽ˩ / _{K} | _# | _ʼ
+e̱ > e˩
+e̱n > ẽ˩ / _{K} | _# | _ʼ
+ee > eː
+een > ẽː / _{K} | _# | _ʼ
+e̱e̱ > eː˩
+e̱e̱n > ẽː˩ / _{K} | _# | _ʼ
+èè > eː˩
+èèn > ẽː˩ / _{K} | _# | _ʼ
+i > i
+in > ĩ / _{K} | _# | _ʼ
+í > i˥
+ín > ĩ˥ / _{K} | _# | _ʼ
+ì > i˩
+ìn > ĩ˩ / _{K} | _# | _ʼ
+i̱ > i˩
+i̱n > ĩ˩ / _{K} | _# | _ʼ
+ii > iː
+iin > ĩː / _{K} | _# | _ʼ
+i̱i̱ > iː˩
+i̱i̱n > ĩː˩ / _{K} | _# | _ʼ
+ìì > iː˩
+ììn > ĩː˩ / _{K} | _# | _ʼ
+o > o
+on > õ / _{K} | _# | _ʼ
+ó > o˥
+ón > õ˥ / _{K} | _# | _ʼ
+ò > o˩
+òn > õ˩ / _{K} | _# | _ʼ
+o̱ > o˩
+o̱n > õ˩ / _{K} | _# | _ʼ
+oo > oː
+oon > õː / _{K} | _# | _ʼ
+o̱o̱ > oː˩
+o̱o̱n > õː˩ / _{K} | _# | _ʼ
+òò > oː˩
+òòn > õː˩ / _{K} | _# | _ʼ
+u > u
+un > ũ / _{K} | _# | _ʼ
+ú > u˥
+ún > ũ˥ / _{K} | _# | _ʼ
+ù > u˩
+ùn > ũ˩ / _{K} | _# | _ʼ
+u̱ > u˩
+u̱n > ũ˩ / _{K} | _# | _ʼ
+uu > uː
+uun > ũː / _{K} | _# | _ʼ
+u̱u̱ > uː˩
+u̱u̱n > ũː˩ / _{K} | _# | _ʼ
+ùù > uː˩
+ùùn > ũː˩ / _{K} | _# | _ʼ
+ɨ > ɨ
+ɨn > ɨ̃ / _{K} | _# | _ʼ
+ɨ́ > ɨ˥
+ɨ́n > ɨ̃˥ / _{K} | _# | _ʼ
+ɨ̀ > ɨ˩
+ɨ̀n > ɨ̃˩ / _{K} | _# | _ʼ
+ɨ̱ > ɨ˩
+ɨ̱n > ɨ̃˩ / _{K} | _# | _ʼ
+ɨɨ > ɨː
+ɨɨn > ɨ̃ː / _{K} | _# | _ʼ
+ɨ̱ɨ̱ > ɨː˩
+ɨ̱ɨ̱n > ɨ̃ː˩ / _{K} | _# | _ʼ
+ɨ̀ɨ̀ > ɨː˩
+ɨ̀ɨ̀n > ɨ̃ː˩ / _{K} | _# | _ʼ
+ö > ø
+ü > y
+b > b
+c > k
+c > s / _[eiéíèì] | _i̱ | _e̱
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+gu > ɡ / _[eiéí]
+h > 0
+j > x
+k > k
+ki > kʲ / _{vi}
+ku > kʷ / _{vu}
+l > l
+ll > j
+m > m
+n > n
+ni > nʲ / _{vi}
+nd > nd
+ndi > ndʲ / _{vi}
+ndu > ndʷ / _{vu}
+ndy > ndʲ
+ng > ŋɡ
+nk > ŋk
+nj > nx
+nty > nt͡ʃ
+ny > nʲ
+ñ > ɲ
+ŋ > ŋ
+p > p
+qu > k / _[eiéí]
+q > k
+r > ɾ
+rr > r
+s > s
+t > t
+ti > tʲ / _{vi}
+ts > t͡s
+ty > t͡ʃ
+v > b
+w > w
+x > ʃ
+y > j
+z > θ
+ʼ > ʔ
+
+[post]
+// a vowel beside m n ñ is nasal (uni ũnĩ); ʔ lets the nasal vowel through (jaʼun xãʔũ), and a like vowel beside it is nasal too
+{O} > {N} / [mnɲ]_ | nʲ_ | _[˥˩]?([mnɲ]|nʲ){V}
+{O} >> {N} / {N}[˥˩]?ʔ_
+{O} << {N} / _[˥˩]?ʔ{N}
+a >> ã / ã[˥˩]?_ | _[˥˩]?ã
+e >> ẽ / ẽ[˥˩]?_ | _[˥˩]?ẽ
+i >> ĩ / ĩ[˥˩]?_ | _[˥˩]?ĩ
+o >> õ / õ[˥˩]?_ | _[˥˩]?õ
+u >> ũ / ũ[˥˩]?_ | _[˥˩]?ũ
+ɨ >> ɨ̃ / ɨ̃[˥˩]?_ | _[˥˩]?ɨ̃
+b > β / {V}_
+
+[stress]
+none
+
+[words]
+// Spanish "and"
+y i
+// Spanish, as in the list of numerals
+mil mil
+
+[num]
+%card
+0: cero
+1: in
+2: uu
+3: uni
+4: kuun
+5: uʼun
+6: iñu
+7: uja
+8: una
+9: iin
+10: uxi[ >>]
+15/15: jaʼun[ >>]
+20/20: oko[ >>]
+40/20: uu xiko[ >>]
+60/20: uni xiko[ >>]
+80/20: kuun xiko[ >>]
+100: sientu[ >>]
+200: << sientu[ >>]
+1000: mil[ >>]
+2000: << mil[ >>]
+1000000: =%none=

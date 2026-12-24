@@ -4,8 +4,9 @@
 name = Kyrgyz (Arabic)
 alias = kir-arab ky-cn
 script = Arab
-status = unmeasured
+status = indicative
 spelling_of = ky
+gold = pairs_ky-arab // tools/pairs_gold.py
 
 [text]
 ، > ,
@@ -74,3 +75,13 @@ NG = ب پ ت ج چ ح د ر ز س ش ع ف ق ل م ن ڭ ۋ ي ھ خ ا و ۇ 
 ھ > х
 چ > ч
 ش > ш
+
+[units]
+// words: Wiktionary (en, fr, ru), the translations of kilogram, kilometre, centimetre, metre, gram, litre, Kyrgyz, in Arabic letters
+km = كىلومەتر
+m = مەتر
+cm = سانتىمەتر
+mm = مىللىمەتر
+kg = كىلوگرامم
+g = گرامم
+l = لىتر

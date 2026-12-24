@@ -1,0 +1,341 @@
+// Mundang (Chad, Cameroon), spelling of the Bible.
+// Sources: Wikipedia "Mundang language" (consonants, vowels, the alphabet, tilde for nasal vowels); French Wikipedia "Moundang (langue)" (alphabet,
+// number words, sample sentences); Wikipedia "General Alphabet of Cameroon Languages" (c j ŋ y, vb for the flap ⱱ); Chan's "Numeral Systems of the
+// World's Languages" (Numeralbank copy), "Mundang" (sound of the number words: c j are t͡ʃ d͡ʒ).
+// The spelling has five vowel letters and ə for more vowels: ɛ ɪ are written e or i, ɔ ʊ o or u, and cannot be told apart. The nasal mid
+// vowels are open (ɛ̃ ɔ̃), there are no others. Tone is not written; a mark is read when there is one.
+// 'y 'w 'm 'n are the glottalized consonants. h before i is ç, w before i is ɥ (Wikipedia).
+// Numbers: ne joins hundreds to tens (928 temere doraŋ ne jemma gwa tətəl namma), tətəl tens to units; no source gives the million.
+name = Mundang
+alias = moundang mundaŋ
+script = Latn
+status = unmeasured
+thousands = .
+numbers = fr
+apostrophe = ʼ
+
+[classes]
+V = a e ə i o u A E Ɛ Ə I O
+T = 1 2 3 4 5
+C = b ɓ c d ɗ f g h j k l m n ŋ p r s t v w y z
+
+[pre]
+[’'‘`ꞌ] > ʼ
+[ε] > ɛ
+[ͻᴐ] > ɔ
+[ǝә] > ə
+// v with a tilde is the glottalized w, heard as ʔv by some (Wikipedia)
+ṽ > ʼv
+// nasal vowels: the tilde becomes N, before a tone mark
+ã > aN
+ẽ > eN
+ĩ > iN
+õ > oN
+ũ > uN
+̃ > N
+// tone marks: 1 acute, 2 macron, 3 grave, 4 caron, 5 circumflex
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+ń > n1
+ḿ > m1
+́ > 1
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+ǹ > n3
+̀ > 3
+ā > a2
+ē > e2
+ī > i2
+ō > o2
+ū > u2
+̄ > 2
+ǎ > a4
+ě > e4
+ǐ > i4
+ǒ > o4
+ǔ > u4
+ň > n4
+̌ > 4
+â > a5
+ê > e5
+î > i5
+ô > o5
+û > u5
+̂ > 5
+1N > N1
+2N > N2
+3N > N3
+4N > N4
+5N > N5
+aN > A
+eN > E
+əN > Ɛ
+iN > Ə
+oN > I
+uN > O
+// a long vowel carries its tone at the end
+Aa > AA
+A1a > A1A
+A3a > A3A
+Ee > EE
+E1e > E1E
+E3e > E3E
+Ɛə > ƐƐ
+Ɛ1ə > Ɛ1Ɛ
+Ɛ3ə > Ɛ3Ɛ
+Əi > ƏƏ
+Ə1i > Ə1Ə
+Ə3i > Ə3Ə
+Io > II
+I1o > I1I
+I3o > I3I
+Ou > OO
+O1u > O1O
+O3u > O3O
+a1a1 > aa1
+a2a2 > aa2
+a3a3 > aa3
+a1a3 > aa5
+a3a1 > aa4
+a1a > aa1 / _~{T}
+a2a > aa2 / _~{T}
+a3a > aa3 / _~{T}
+a4a > aa4 / _~{T}
+a5a > aa5 / _~{T}
+e1e1 > ee1
+e2e2 > ee2
+e3e3 > ee3
+e1e3 > ee5
+e3e1 > ee4
+e1e > ee1 / _~{T}
+e2e > ee2 / _~{T}
+e3e > ee3 / _~{T}
+e4e > ee4 / _~{T}
+e5e > ee5 / _~{T}
+ə1ə1 > əə1
+ə2ə2 > əə2
+ə3ə3 > əə3
+ə1ə3 > əə5
+ə3ə1 > əə4
+ə1ə > əə1 / _~{T}
+ə2ə > əə2 / _~{T}
+ə3ə > əə3 / _~{T}
+ə4ə > əə4 / _~{T}
+ə5ə > əə5 / _~{T}
+i1i1 > ii1
+i2i2 > ii2
+i3i3 > ii3
+i1i3 > ii5
+i3i1 > ii4
+i1i > ii1 / _~{T}
+i2i > ii2 / _~{T}
+i3i > ii3 / _~{T}
+i4i > ii4 / _~{T}
+i5i > ii5 / _~{T}
+o1o1 > oo1
+o2o2 > oo2
+o3o3 > oo3
+o1o3 > oo5
+o3o1 > oo4
+o1o > oo1 / _~{T}
+o2o > oo2 / _~{T}
+o3o > oo3 / _~{T}
+o4o > oo4 / _~{T}
+o5o > oo5 / _~{T}
+u1u1 > uu1
+u2u2 > uu2
+u3u3 > uu3
+u1u3 > uu5
+u3u1 > uu4
+u1u > uu1 / _~{T}
+u2u > uu2 / _~{T}
+u3u > uu3 / _~{T}
+u4u > uu4 / _~{T}
+u5u > uu5 / _~{T}
+A1A1 > AA1
+A2A2 > AA2
+A3A3 > AA3
+A1A3 > AA5
+A3A1 > AA4
+A1A > AA1 / _~{T}
+A2A > AA2 / _~{T}
+A3A > AA3 / _~{T}
+A4A > AA4 / _~{T}
+A5A > AA5 / _~{T}
+E1E1 > EE1
+E2E2 > EE2
+E3E3 > EE3
+E1E3 > EE5
+E3E1 > EE4
+E1E > EE1 / _~{T}
+E2E > EE2 / _~{T}
+E3E > EE3 / _~{T}
+E4E > EE4 / _~{T}
+E5E > EE5 / _~{T}
+Ɛ1Ɛ1 > ƐƐ1
+Ɛ2Ɛ2 > ƐƐ2
+Ɛ3Ɛ3 > ƐƐ3
+Ɛ1Ɛ3 > ƐƐ5
+Ɛ3Ɛ1 > ƐƐ4
+Ɛ1Ɛ > ƐƐ1 / _~{T}
+Ɛ2Ɛ > ƐƐ2 / _~{T}
+Ɛ3Ɛ > ƐƐ3 / _~{T}
+Ɛ4Ɛ > ƐƐ4 / _~{T}
+Ɛ5Ɛ > ƐƐ5 / _~{T}
+Ə1Ə1 > ƏƏ1
+Ə2Ə2 > ƏƏ2
+Ə3Ə3 > ƏƏ3
+Ə1Ə3 > ƏƏ5
+Ə3Ə1 > ƏƏ4
+Ə1Ə > ƏƏ1 / _~{T}
+Ə2Ə > ƏƏ2 / _~{T}
+Ə3Ə > ƏƏ3 / _~{T}
+Ə4Ə > ƏƏ4 / _~{T}
+Ə5Ə > ƏƏ5 / _~{T}
+I1I1 > II1
+I2I2 > II2
+I3I3 > II3
+I1I3 > II5
+I3I1 > II4
+I1I > II1 / _~{T}
+I2I > II2 / _~{T}
+I3I > II3 / _~{T}
+I4I > II4 / _~{T}
+I5I > II5 / _~{T}
+O1O1 > OO1
+O2O2 > OO2
+O3O3 > OO3
+O1O3 > OO5
+O3O1 > OO4
+O1O > OO1 / _~{T}
+O2O > OO2 / _~{T}
+O3O > OO3 / _~{T}
+O4O > OO4 / _~{T}
+O5O > OO5 / _~{T}
+
+[map]
+1 > ˥
+2 > ˧
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+a > a
+aa > aː
+e > e
+ee > eː
+ə > ə
+əə > əː
+i > i
+ii > iː
+o > o
+oo > oː
+u > u
+uu > uː
+A > ã
+AA > ãː
+E > ɛ̃
+EE > ɛ̃ː
+Ɛ > ə̃
+ƐƐ > ə̃ː
+Ə > ĩ
+ƏƏ > ĩː
+I > ɔ̃
+II > ɔ̃ː
+O > ũ
+OO > ũː
+rr > r
+n > ŋ / _[kg]
+h > ç / _i
+w > ɥ / _i
+ʼy > ʔj
+ʼw > ʔw
+ʼm > ˀm
+ʼn > ˀn
+ʼ > ʔ
+b > b
+ɓ > ɓ
+c > t͡ʃ
+d > d
+ɗ > ɗ
+f > f
+g > ɡ
+gb > ɡ͡b
+h > h
+j > d͡ʒ
+k > k
+kp > k͡p
+l > l
+m > m
+n > n
+ŋ > ŋ
+p > p
+q > k
+r > ɾ
+s > s
+sh > ʃ
+t > t
+v > v
+vb > ⱱ
+w > w
+x > ks
+y > j
+z > z
+zh > ʒ
+
+[stress]
+none
+
+[num]
+0: cok kolle
+1: vaŋno
+2: gwa
+3: sai
+4: nai
+5: dappe
+6: yea
+7: rəŋ
+8: namma
+9: doraŋ
+10: jemma[ tətəl >>]
+20: jemma <<[ tətəl >>]
+100: temere[ ne >>]
+200: temere <<[ ne >>]
+1000: ujenere[ ne >>]
+2000: ujenere <<[ ne >>]
+
+[symbols]
+& = ne
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

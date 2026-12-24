@@ -8,9 +8,9 @@ Rule file `data/rules/new.rules`, Kathmandu standard, Devanagari. The spelling i
 * `ई ऊ` are long, the other vowels short; `श ष` = `s`, `ण` = `n`; `म्ह न्ह ल्ह` are breathy sonorants.
 
 Sources: en.wikipedia.org Newar_language (read 2026-12-22): sounds. The values of visarga, anusvara and य after a
-vowel and the stress are checked only on the dev part of the gold. Number words: omniglot.com for the counted forms
-with the classifier -गू, the tens, 100 and 1000; 200 and 2000 (bound root + सः, द्वः) as in A. Hale's list in E. Chan,
-"Numeral Systems of the World's Languages", the other multiples in the same way. Decimal, minus and the symbols have no
+vowel and the stress are checked only on the dev part of the gold. Number words: A. Hale's list in E. Chan,
+"Numeral Systems of the World's Languages" (bound roots 1 to 90, 100, 200, 1000, 2000), with the classifier -गू of new.wikipedia.org
+(नीगू, झिंछगू), the other multiples in the same way. From 100,000 on the digits are read. Decimal, minus and the symbols have no
 source of their own: the Nepali words of Unicode CLDR.
 
 | WikiPron `new_deva_narrow`, 2026-12-22 | n | word acc | PER |
@@ -18,7 +18,7 @@ source of their own: the Nepali words of Unicode CLDR.
 | dev | 328 | 98.8% | 0.3% |
 | **test** (one look) | 88 | **96.6%** | **1.2%** |
 
-espeak-ng has no Newar voice. Known gaps: Hindi and Nepali loans that drop the last `ə` (`भूगोल bʱuːɡol`); the multiples of
+espeak-ng has no Newar voice. Zero (`शून्य`), 100 (`सछि`), `दशमलव` and `प्रतिशत` as in the text of new.wikipedia.org. Known gaps: Hindi and Nepali loans that drop the last `ə` (`भूगोल bʱuːɡol`); the multiples of
 100 and 1000 beyond 200 and 2000 follow the pattern of these two and have not been checked by a native speaker.
 
 Scored once at commit c53cab5; changed since: words for symbols, decimal and minus that had been written

@@ -3,16 +3,19 @@
 //! Rules (Wikipedia, "Latvian phonology", and the Wiktionary Latvian pronunciation appendix,
 //! both CC BY-SA, read 2026-11-28):
 //! * stress is on the first syllable of a word (the pitch accent is not marked: tier A);
-//! * `ā ē ī ū` are long (`ː`), `ie` is a diphthong, native `o` is `uo` (loans keep `o`);
+//! * `ā ē ī ū` are long (`ː`), `ie` is a diphthong, native `o` is `uo` (loans keep `o`, `loan_shape`, `et_loan`);
 //! * `e ē` are open `æ` before a back vowel in the next syllable, otherwise closed `ɛ`; the
 //!   quality is lexical in the language, this rule is a stand-in without a lexicon;
 //! * `ķ ģ ļ ņ` are the palatals `c ɟ ʎ ɲ`; `c č dz dž š ž` are `ts tʃ dz dʒ ʃ ʒ`; `h` is `x`;
+//! * loans without a mark of their own are known by being shared with other languages (`data/lv_intl.txt`, `shared_stem`);
 //! * a doubled consonant is long; `n` before `k g` is `ŋ`;
 //! * `v` before a consonant or at the end is the glide `w`; word-final `-šs -žs` is one sibilant;
 //! * `j` between a consonant and a consonant or the end palatalizes the consonant (`rupjš` `rupʲʃ`);
 //! * obstruent clusters assimilate in voicing (regressive).
 
 use crate::Out;
+use std::collections::HashMap;
+use std::sync::OnceLock;
 
 pub const IMPLEMENTED: bool = true;
 pub const DECIMAL: &str = "komats";
@@ -62,11 +65,207 @@ fn seg(ph: &str, k: K) -> Seg {
     Seg { ph: ph.to_string(), k }
 }
 
-/// A loan-shaped word keeps `o` (letters foreign to native vocabulary or loan endings).
+/// Native diphthongs; any other pair of vowel letters is a hiatus, which native stems do not have.
+const DIPH: &[&str] = &["ai", "au", "ei", "ie", "ui", "iu", "eu", "oi", "ou"];
+/// Prefixes after which a vowel-initial stem makes a hiatus in a native word (`neatkarīgs`, `pieaugt`, `jāatbild`).
+const PREFIXES: &[&str] = &["ne", "pa", "sa", "no", "pie", "aiz", "uz", "iz", "at", "ap", "pār", "jā", "ie"];
+
+/// Parts of international compounds inside a word.
+const LOAN_PARTS: &[&str] = &["skop", "drom", "olog", "oloģ", "katalog", "epilog", "nekrolog", "sport", "import", "eksport", "diplom", "ronom", "onom", "programm"];
+
+/// A loan-shaped word keeps `o`: Latvian `o` is the diphthong `uo` in native words and a plain vowel in loans.
+/// Loan marks: letters foreign to native vocabulary, a vowel hiatus (`radio`, `periods`, `okeāns`), an
+/// international prefix or stem (`trans- inter- auto- tele- pro(g|j|c|d|b|f)- eiro- termo- kilo- sport-`, `kom-`, `kon-` + consonant), and
+/// international endings with their case forms (`-ors -ons -ija -ists -isms -ents -ments -āls -ūra -metrs -tīvs`, the
+/// Latin months in `-bris`).
 fn loan_shape(c: &[char]) -> bool {
     let w: String = c.iter().collect();
-    c.iter().any(|x| matches!(x, 'f' | 'h' | 'x' | 'w' | 'y' | 'q'))
-        || ["ors", "ors", "ijs", "ija", "cija", "ēts", "ents", "ānts", "ists", "isms", "ika", "ons", "fons"].iter().any(|s| w.ends_with(s))
+    // plain loans without such a mark: krona, simbols (Wiktionary krōna, simbɔls); not kronis (uo)
+    if w.starts_with("simbol") || w.strip_prefix("kron").is_some_and(|e| ["a", "as", "ai", "u", "ā", "ām", "ās"].contains(&e)) {
+        return true;
+    }
+    // native: kantoris, Madona, kopējs (but kopēt), projām
+    if w.starts_with("kantor") || w.starts_with("madon") && !w.contains("nn") || w.starts_with("projām") {
+        return false;
+    }
+    if c.iter().any(|x| matches!(x, 'f' | 'h' | 'x' | 'w' | 'y' | 'q')) {
+        return true;
+    }
+    let vowel = |x: char| "aāeēiīoōuū".contains(x);
+    for k in 1..c.len() {
+        let pair: String = c[k - 1..=k].iter().collect();
+        if !vowel(c[k - 1]) || !vowel(c[k]) || c[k - 1] == c[k] || DIPH.contains(&pair.as_str()) {
+            continue;
+        }
+        let ie_before = k >= 2 && c[k - 2] == 'i' && c[k - 1] == 'e';
+        let at_prefix = PREFIXES.iter().any(|p| p.chars().count() == k && w.starts_with(p));
+        if !ie_before && !at_prefix {
+            return true;
+        }
+    }
+    let starts = [
+        "trans", "inter", "auto", "tele", "elektr", "prog", "proj", "proc", "prod", "prob", "prof", "eiro", "termo", "kilo", "sport", "modern", "metod",
+        "mobil", "anatom",
+    ];
+    if starts.iter().any(|p| w.starts_with(p))
+        || LOAN_PARTS.iter().any(|p| w.contains(p) && !(*p == "skop" && w.starts_with("skop")))
+        || LOAN_FIRST.iter().any(|p| w.starts_with(p) && w.len() > p.len())
+        || loan_ending(&w)
+        || shared_stem(c)
+        // or- before a consonant, op-, ob-: ordenis, orķestris, opera, optika, objekts
+        || c.len() > 3 && c[0] == 'o' && (matches!(c[1], 'p' | 'b') || c[1] == 'r' && !vowel(c[2]))
+        || w.starts_with("kon") && c.get(3).is_some_and(|&x| !vowel(x))
+        || w.starts_with("kom")
+    {
+        return true;
+    }
+    // stems with their case endings
+    const STEMS: &[&str] = &["or", "on", "ij", "ist", "ism", "ent", "āl", "ūr", "br", "metr", "tīv"];
+    const ENDS: &[&str] = &["s", "a", "u", "ā", "i", "ī", "as", "ai", "am", "ām", "ās", "us", "iem", "is", "e", "es", "ē", "ei", "ēm", "ēs"];
+    let stem_ok = |st: &str| {
+        ENDS.iter().any(|e| {
+            let end = format!("{st}{e}");
+            w.ends_with(&end) && w.chars().count() > end.chars().count() + 1
+        })
+    };
+    // -ors -ons -ūra -āls need a second syllable before them (`kora`, `jūra`, `māls` are native-shaped)
+    STEMS.iter().any(|st| match *st {
+        "br" => stem_ok("br") && w.contains("mbr") || w.contains("oktobr"),
+        "ist" | "ism" | "ent" | "ij" | "metr" | "tīv" => stem_ok(st),
+        // the nominative -ors -ons of two syllables is a loan too (`dators`, `motors`, `vagons`)
+        "or" | "on" if w.ends_with(&format!("{st}s")) => true,
+        // native nouns in -onis -one (pilsonis, ģerbonis, varone)
+        "on" if ["onis", "one", "ones", "onei", "onē", "onēm", "onēs"].iter().any(|e| w.ends_with(e)) => false,
+        _ => stem_ok(st) && c.iter().filter(|&&x| vowel(x)).count() >= 3,
+    })
+}
+
+/// First parts of international compounds in `-o`, and stems shared by many languages that stand first in compounds (`kinozāle`, `neiroķirurgs`,
+/// `personvārds`). A list by hand, without a source of its own.
+const LOAN_FIRST: &[&str] = &[
+    "kino", "velo", "moto", "foto", "neiro", "vibro", "mikro", "makro", "hidro", "narko", "mono", "pseido", "orto", "turbo", "porno", "retro", "person",
+    "norm", "projekt", "romān", "motor", "robot", "protest", "produkt", "protokol",
+];
+
+/// The word in one spelling for all languages: no length and palatal marks, one letter for the sounds of c s z, of i j y, of v w.
+fn folded(w: &str) -> String {
+    let mut out = String::new();
+    for c in w.chars() {
+        let c = match c {
+            'ā' => 'a', 'ē' => 'e', 'ī' | 'j' | 'y' => 'i', 'ō' => 'o', 'ū' => 'u', 'č' | 'c' | 'š' | 'ž' | 'z' => 's', 'ģ' => 'g', 'ķ' => 'k',
+            'ļ' => 'l', 'ņ' => 'n', 'ŗ' => 'r', 'w' => 'v', 'h' => continue,
+            'x' => {
+                out.push('k');
+                's'
+            }
+            c => c,
+        };
+        if !out.ends_with(c) {
+            out.push(c);
+        }
+    }
+    out
+}
+
+/// Is the stem of the word (without case ending and the commonest suffixes) one that at least three groups of languages
+/// share: romāns, tomāts, kino? `data/lv_intl.txt` has such stems with an `o`; `+`: shared by five groups and more.
+fn shared_stem(c: &[char]) -> bool {
+    static T: OnceLock<HashMap<&'static str, bool>> = OnceLock::new();
+    let t = T.get_or_init(|| {
+        let lines = include_str!("../data/lv_intl.txt").lines().filter(|l| !l.starts_with('#'));
+        lines.map(|l| l.strip_suffix('+').map_or((l, false), |k| (k, true))).collect()
+    });
+    const ENDS: &[&str] = &[
+        "ajam", "ajā", "iem", "ais", "ies", "as", "ai", "am", "ām", "ās", "us", "is", "es", "ei", "ēm", "ēs", "os", "ie", "ij", "s", "a", "u", "ā", "i",
+        "ī", "e", "ē", "š", "o",
+    ];
+    const SUFFIXES: &[&str] = &["iņ", "īt", "niec", "niek", "isk", "ist", "ism", "ēt", "ēj", "īb"];
+    let w: String = c.iter().collect();
+    let len = |s: &str| s.chars().count();
+    let stem = ENDS.iter().find_map(|e| w.strip_suffix(e).filter(|s| len(s) >= 3)).unwrap_or(&w);
+    // -iņ- -oņ- (somiņa, mežonis) and -īt- (solīts, a participle) are Latvian suffixes: only the stem before them counts
+    let mut stems = if stem.ends_with('ņ') || stem.ends_with("īt") { vec![] } else { vec![folded(stem)] };
+    // Latvian morphology that looks like a loan: gerunds and infinitives in -ot(ies) (sakot), the prefix no- (novēlēt), the
+    // demonstrative šo- before a time of day or year (šorīt), the conjunction tomēr
+    let time = w.strip_prefix("šo").is_some_and(|r| ["rīt", "dien", "vakar", "nakt", "reiz", "brīd", "gad", "vasar", "ruden", "ziem"].iter().any(|t| r.starts_with(t)));
+    // one o; the ending of kāroto, novēro does not count
+    let one_o = w.strip_suffix("os").or(w.strip_suffix('o')).unwrap_or(&w).matches('o').count() == 1;
+    if w.ends_with("ot") || w.ends_with("oties") || time || w == "tomēr" || w.starts_with("no") && one_o {
+        return false;
+    }
+    // -o is an ending (ceļo, plāno); kino, kazino, metro are in the list as whole words and have no long or palatal letter
+    if w.ends_with('o') && w.chars().all(|x| x.is_ascii()) {
+        stems.push(folded(&w));
+    }
+    stems.extend(SUFFIXES.iter().filter_map(|x| stem.strip_suffix(x)).filter(|s| len(s) >= 4).map(folded));
+    // the o of a native suffix (matots, degošs, mironis, skaņotājs): only a stem known everywhere is a loan (pilots, robots)
+    let native = one_o
+        && c.iter().position(|&x| x == 'o').is_some_and(|k| {
+            let after: String = c[k + 1..].iter().collect();
+            k >= 3
+                && (["jum", "šan", "tāj", "tav", "tn", "kl", "ņ", "sies", "siet", "sim"].iter().any(|x| after.starts_with(x))
+                    || ["n", "t", "š"].iter().any(|x| after.strip_prefix(x).is_some_and(|e| *x == "n" && e != "s" && ENDS.contains(&e) || *x != "n" && ENDS.contains(&e))))
+        });
+    stems.iter().any(|k| t.get(k.as_str()).is_some_and(|&strong| strong || !native))
+}
+
+/// `-itāte -ācija -oze` are endings of loans of three syllables and more (`popularitāte`, `acidoze`). Only the forms of -oze that
+/// native nouns in -oza (`garoza`: `garozu`, `garozē`) do not have.
+fn loan_ending(w: &str) -> bool {
+    w.chars().filter(|x| "aāeēiīoōuū".contains(*x)).count() >= 3
+        && (w.contains("itāt") || w.contains("ācij") || ["oze", "ozes", "ozei", "ozēm"].iter().any(|e| w.ends_with(e)))
+}
+
+/// A loan verb of the `-ēt` class (`organizēt`, `izolēta`, `programmēja`), a loan adjective in `-isks`
+/// (`loģisks`, `politiskā`) or a noun in `-ika` (`loģika`) keeps `o` outside the native prefix `no-`
+/// (`novērtēt`, `notika` are native; native `-ēt` verbs and `-isks` adjectives such as `redzēt`, `latvisks`
+/// have no `o` in the stem).
+fn et_loan(c: &[char]) -> bool {
+    let w: String = c.iter().collect();
+    if ["kopējs", "kopēja", "kopējā", "kopējo", "kopējais", "kopējie", "kopējās", "kopējos", "kopējam", "kopējiem", "kopējām", "kantorī"].contains(&w.as_str()) {
+        return false;
+    }
+    let ika = ["ika", "ikas", "iku", "ikā", "ikai", "ikām", "ikās"].iter().any(|e| w.ends_with(e) && w.len() > e.len() + 2);
+    // -ējs -ēja make agent nouns of native verbs (robežpārkāpējs), -niecisks adjectives of native nouns in -nieks
+    let isk = w.contains("isk") && !w.contains("niecisk");
+    let et = (1..c.len()).any(|k| c[k - 1] == 'ē' && (matches!(c[k], 't' | 'š') || c[k] == 'j' && k >= 3 && c[k - 2] == 'z' && c[k - 3] == 'i'));
+    (et || isk || ika)
+        && c.iter().enumerate().any(|(k, &x)| x == 'o' && !no_prefix(&c[..k]) && !ending_o(c, k))
+}
+
+/// Is the `o` after these letters the one of the prefix `no-`, alone or after `ne-`, `paš-` (`nenovērtēt`, `pašnovērtējums`)?
+fn no_prefix(before: &[char]) -> bool {
+    matches!(before, ['n'] | ['n', 'e', 'n'] | ['p', 'a', 'š', 'n'])
+}
+
+/// The `o` of a native ending, `uo` in loans too: the definite adjectives and participles in `-o` (`ārējo`, `aktuālāko`,
+/// `politisko`) and the participles in `-jot -joties -jošs` (`nekavējoties`, `organizējot`).
+fn ending_o(c: &[char], k: usize) -> bool {
+    let (before, after): (String, String) = (c[..k].iter().collect(), c[k + 1..].iter().collect());
+    after.is_empty() && ["āk", "isk", "ēj", "īg", "āl", "īv", "oš", "uš", "am", "ām", "ēt", "āt", "īt"].iter().any(|e| before.ends_with(e))
+        || before.ends_with('j') && (after == "t" || after == "ties" || after.starts_with('š'))
+}
+
+/// Is the `o` of a loan long? Before one consonant and a case ending it is, by the consonant (telefons, autors, dialogs,
+/// ekonoms), before `-ija` (harmonija, melodija, not kopija), `-isks -ika -iķis` (elektronisks, erotika, not tropisks) and at the
+/// end (radio). Short: doktors, humors, marmors, dons, gotika and the short `-droms -hroms -broms`.
+fn long_o(c: &[char], k: usize) -> bool {
+    let after: String = c[k + 1..].iter().collect();
+    let before: String = c[..k].iter().collect();
+    let Some(x) = after.chars().next() else { return c.len() > 3 };
+    let rest = &after[x.len_utf8()..];
+    let ending = ["s", "a", "u", "ā", "i", "ī", "as", "ai", "am", "ām", "ās", "us", "os", "iem", "e", "es", "ē", "ei", "ēm"].contains(&rest);
+    if ["dokt", "hum", "marm"].iter().any(|p| before.ends_with(p)) || ["d", "g", "p"].contains(&before.as_str()) && !after.starts_with('z') {
+        return false;
+    }
+    match x {
+        'n' | 'r' | 'z' | 'd' if ending => true,
+        'g' if ending => before.ends_with('l'),
+        'm' if ending => !["dr", "hr", "br"].iter().any(|p| before.ends_with(p)),
+        'n' | 'r' | 'z' | 'd' | 'm' | 'f' | 'l' | 'ģ' if rest.starts_with("ij") => true,
+        'n' | 'r' | 'd' | 'm' | 'f' | 't' => ["isk", "ik", "iķ"].iter().any(|p| rest.starts_with(p)),
+        _ => false,
+    }
 }
 
 pub fn word(w: &str) -> String {
@@ -78,7 +277,10 @@ pub fn word(w: &str) -> String {
     if c.is_empty() {
         return String::new();
     }
-    let loan = loan_shape(&c);
+    // (pērkons thunder is native)
+    let shape = loan_shape(&c) && !lw.starts_with("pērkon");
+    let loan = shape || et_loan(&c);
+    let et_only = loan && !shape;
     let mut segs: Vec<Seg> = Vec::new();
     let n = c.len();
     let mut i = 0;
@@ -103,10 +305,12 @@ pub fn word(w: &str) -> String {
                     segs.push(seg(if ch == 'ī' { "iː" } else { "i" }, K::V));
                 }
             }
-            'o' => segs.push(seg(if loan { "o" } else { "uo" }, K::V)),
+            'o' => segs.push(seg(if loan && !(et_only && i == 1 && c[0] == 'n') && !ending_o(&c, i) { if long_o(&c, i) { "oː" } else { "o" } } else { "uo" }, K::V)),
             'ō' => segs.push(seg("oː", K::V)),
             'u' | 'ū' => segs.push(seg(if ch == 'ū' { "uː" } else { "u" }, K::V)),
             'b' => segs.push(seg("b", K::Obs)),
+            // ck in names (Blacks, Rock); Latvian -ck- before a vowel is c + k (Trockis)
+            'c' if nx == Some('k') && !c.get(i + 2).is_some_and(|&x| BACK.contains(x) || FRONT.contains(x)) => {}
             'c' => segs.push(seg("ts", K::Obs)),
             'č' => segs.push(seg("tʃ", K::Obs)),
             'd' => {
@@ -292,6 +496,29 @@ mod tests {
             ("ģimene", "ɟˈimɛnɛ"), ("pulkstenis", "pˈulkstɛnis"), ("ceļš", "tsˈɛʎʃ"), ("cilvēks", "tsˈilvɛːks"),
             ("un", "un"), ("dzeltens", "ʣˈɛltɛns"), ("rupjš", "rˈupʲʃ"), ("skumjš", "skˈumʲʃ"), ("dobjš", "dˈuopʲʃ"),
             ("kurpju", "kˈurpju"),
+        ] {
+            assert_eq!(p(w), e, "{w}");
+        }
+    }
+
+    #[test]
+    fn loan_o() {
+        // o is uo in native words (also in the prefix no-) and o in loans, marked by hiatus, prefix or ending
+        for (w, e) in [
+            ("ozols", "ˈuozuols"), ("skolotājs", "skˈuoluotaːjs"), ("notika", "nˈuotika"), ("novērtēt", "nˈuovɛːrtɛːt"),
+            ("radio", "rˈadioː"), ("autobuss", "ˈautobusː"), ("organizēt", "ˈorɡanizɛːt"), ("logika", "lˈoɡika"),
+            ("korespondents", "kˈorɛspondɛnʦ"), ("novembrī", "nˈovɛmbriː"), ("neatkarīgs", "nˈæatkariːks"),
+            // native endings keep uo, also in loans; pērkons is native
+            ("ārējo", "ˈaːræːjuo"), ("aktuālāko", "ˈaktuaːlaːkuo"), ("nekavējoties", "nˈækavæːjuoties"), ("pērkona", "pˈæːrkuona"),
+            ("dators", "dˈatoːrs"), ("telefons", "tˈɛlɛfoːns"),
+            ("bioloģija", "bˈioloːɟija"), ("kantoris", "kˈantuoris"), ("doktors", "dˈoktors"), ("roka", "rˈuoka"),
+            // loans known by being shared with other languages, their suffixes and compounds
+            ("romāns", "rˈomaːns"), ("tomāts", "tˈomaːʦ"), ("kino", "kˈinoː"), ("despots", "dˈɛspoʦ"), ("Dobele", "dˈuobɛlɛ"), ("romāniņš", "rˈomaːniɲʃ"),
+            ("kinozāle", "kˈinozaːlɛ"), ("acidoze", "ˈatsidoːzɛ"), ("popularitāte", "pˈopularitaːtɛ"),
+            // native: suffixes with o, agent nouns, stems that look like a loan
+            ("matots", "mˈatuoʦ"), ("tomēr", "tˈuomɛːr"), ("novēro", "nˈuovæːruo"), ("kāroto", "kˈaːruotuo"), ("šorīt", "ʃˈuoriːt"),
+            ("ceļo", "tsˈæʎuo"), ("sakot", "sˈakuot"), ("vēlējos", "vˈɛːlæːjuos"), ("degošs", "dˈæɡuoʃ"), ("pilsonis", "pˈilsuonis"), ("robežpārkāpējs", "rˈuobæʃpaːrkaːpɛːjs"),
+            ("skops", "skˈuops"), ("tornis", "tˈuornis"), ("kopējs", "kˈuopɛːjs"),
         ] {
             assert_eq!(p(w), e, "{w}");
         }

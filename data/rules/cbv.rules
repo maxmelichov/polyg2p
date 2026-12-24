@@ -1,0 +1,94 @@
+// Cacua (Kakua; Vaupés, Colombia).
+// h = [ʔ], j = [h], jw = [ʍ]; ʉ = [ɨ]; ch = [t͡ʃ]; c qu = [k]; y = [j]; tilde = nasal vowel, written once in a nasal stretch and left out beside m n ñ.
+// Tone: the texts put an acute on some vowels; the source of 1979 wrote tone with figures and says nothing of the acute: it is left out.
+// Hidden: nasal vowels beside m n ñ and after the first of a nasal stretch, tone, stress (not described): no mark. f l s v z only in loans.
+// Source: "Fonología del cacua" in "Sistemas fonológicos de idiomas colombianos" 4 (Instituto Lingüístico de Verano 1979; in Spanish: phonemes, table of phonemes and letters).
+// Numbers: as the New Testament in this language writes them in words (as Matthew 12:40, 14:17, 15:36, Luke 2:37, John 5:5;
+// https://ebible.org/details.php?id=cbv), put together by the same pattern. Four is native too, but only as a phrase of its own ("each has a partner":
+// https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Cacua.htm): from four on Spanish, as the text has it from five on.
+name = Cacua
+alias = kakua cbv-co
+script = Latn
+thousands = .
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+v = a e i o u ʉ ã ẽ ĩ õ ũ ʉ̃
+
+[pre]
+[ꞌʔ‘’'] > ʼ
+á > a
+é > e
+í > i
+ó > o
+ú > u
+ʉ́ > ʉ
+ã́ > ã
+ẽ́ > ẽ
+ĩ́ > ĩ
+ṍ > õ
+ṹ > ũ
+ʉ̃́ > ʉ̃
+ü > u
+
+[map]
+a > a
+ã > ã
+e > e
+ẽ > ẽ
+i > i
+ĩ > ĩ
+o > o
+õ > õ
+u > u
+ũ > ũ
+ʉ > ɨ
+ʉ̃ > ɨ̃
+b > b
+c > k
+c > s / _[eiéí]
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+gu > ɡ / _[eiéí]
+j > h
+k > k
+l > l
+ll > j
+m > m
+n > n
+ñ > ɲ
+p > p
+qu > k / _[eiẽĩ]
+q > k
+r > ɾ
+r > ɾ / #_
+rr > r
+s > s
+t > t
+v > b
+w > w
+x > ks
+y > j
+z > s
+ʼ > 0
+- > 0
+h > ʔ
+jw > ʍ
+
+[stress]
+none
+
+[words]
+// Spanish "and"
+y i
+
+[num]
+%card
+1: biíc
+2: chéne
+3: biíc peihcanni
+4: =%none=

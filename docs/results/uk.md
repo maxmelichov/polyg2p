@@ -44,7 +44,7 @@ rules-only engine put the stress right on 84.2 % of the test half (espeak-ng 59.
 
 - `data/uk_stem.tsv`, `data/uk_suffix.tsv` are rebuilt from every accented inflected form instead of WikiPron's 53k headwords
   (`python tools/uk_stress.py --kaikki kaikki_lex.tsv`; still aggregate counts only): rules-only dev 84.0 -> 90.8 %.
-- `data/uk_stress_exceptions.tsv` (`tools/uk_exceptions.py`): the frequent forms of a Ukrainian text pool (top 5,000) for which
+- `data/uk_stress_exceptions.tsv` (`tools/uk_exceptions.py`; replaced on 2026-12-23, see below): the frequent forms of a Ukrainian text pool (top 5,000) for which
   Wiktionary gives exactly one stressed vowel and the statistics another (394 rows: ії, хіба, село, душа, кажу, коня ...).
   Forms with two Wiktionary readings are not listed.
 - 11 rows of the hand-written table contradicted Wiktionary (нього, одного, інші, відповіді, завдяки ...) and were corrected.
@@ -71,7 +71,7 @@ vowel right on words of two or more vowels (`tools/stress_eval.py`), n = 5,980 i
 | before this pass | 86.9 % |
 | with the lexicon of ukrainian-word-stress, **withdrawn** | 93.6 % |
 | without it | 87.3 % |
-| **now**: plus `data/uk_hrinchenko.tsv` and `data/uk_stress_hand.tsv` | **89.4 %** |
+| **now**: plus `data/uk_hrinchenko.tsv` and `data/uk_stress_hand.tsv` (2026-12-24) | **90.0 %** |
 
 An earlier state of this work used a stress lexicon made from the dictionary of
 [ukrainian-word-stress](https://github.com/lang-uk/ukrainian-word-stress) (2.78 M forms) and a context model trained with it. The
@@ -81,7 +81,7 @@ version**; the present one has dev numbers only, and they are slightly flatterin
 hand-written rows were chosen.
 
 What stands in its place:
-- `data/uk_hrinchenko.tsv`, 6,459 forms: the accents printed in Borys Hrinchenko's Словарь української мови (Kyiv 1907-1909),
+- `data/uk_hrinchenko.tsv`, 6,387 forms: the accents printed in Borys Hrinchenko's Словарь української мови (Kyiv 1907-1909),
   which is in the public domain, from the proofread pages of
   [Ukrainian Wikisource](https://uk.wikisource.org/wiki/Словарь_української_мови_(1924)). `tools/uk_hrinchenko.py` inflects the
   headwords with the printed endings and keeps the forms that occur in Tatoeba and Common Voice sentences and that the
@@ -98,6 +98,50 @@ source.
 To use the dictionary anyway, build `uk_accents.lex` with `tools/uk_build_lex.py` (and `uk_ctx.bin` with
 `tools/uk_ctx_train.py`) and put it in the data directory; check its licence for your use first. Dev is then 93.9 % (93.4 % without
 the context model).
+
+## Where the stress data comes from (2026-12-23)
+
+The rule of the package is: no share-alike data. Four Ukrainian tables were computed from Wiktionary (CC BY-SA). What each was
+worth, on the dev sentences above (n = 5,977), on 2,543 dev forms of the stress dictionary (evaluation only) and in 100,000 words of
+Tatoeba:
+
+| tables | sentences | dictionary forms | words of running text that change |
+|---|---|---|---|
+| all | 89.4 % | 92.8 % | |
+| without `uk_stem.tsv` | 85.0 % | 88.1 % | 3.2 % |
+| without `uk_suffix.tsv` | 80.8 % | 82.8 % | 4.1 % |
+| without `uk_stress_exceptions.tsv` | 87.6 % | 91.7 % | 1.6 % |
+| without `uk_homograph_fix.tsv` | 89.4 % | 92.8 % | 0.1 % |
+| without all four | 63.3 % | 61.7 % | 14.1 % |
+| **now: exceptions and homograph rows replaced** (2026-12-24) | 90.0 % | 93.2 % | 0.6 % |
+
+`uk_stress_exceptions.tsv` (394 rows) and `uk_homograph_fix.tsv` (32) are gone. In their place:
+- `data/uk_hrinchenko.tsv` now has the words from мертвець to the end of Н, whose pages Wikisource lacks, from a text copy
+  of the 1907-1909 edition, and 54 words accented elsewhere in its text (село́, зако́ну). A row stands where Hrinchenko contradicts the
+  statistics, so it can be wrong where the language has moved or where the form belongs to a rarer word (морю́ of мори́ти for мо́рю).
+  A reader found 10 of 150 random rows and 22 of the 392 among the 6,000 most frequent words wrong. Left out since: all of these, 83 more
+  found by reading, and 270 of 683 rows that were read once each on 2026-12-24 (the other 413 stay). Before those 683 were read, a random
+  150 of the rows then unread had 3 wrong, so some 2 % of the 3,800 rows that nobody has read one by one may still give an accent that is
+  not today's. Which words have moved (`MODERN` in `tools/uk_hrinchenko.py`) is the judgement of the readers, without a source.
+- `data/uk_stress_hand.tsv` has 498 more forms. 417 are written by hand: the most frequent words of the sentences that Hrinchenko does
+  not decide were read through, and the wrong ones corrected. 81 follow a rule (надає́, встає́ш; вела́, заросла́; чию́;
+  кіломе́три; зако́ном).
+
+Of the 20,000 most frequent words 338 have another stress than with the old tables (abbreviations left out). By the authors' reading some
+328 are better and 10 have two readings or two accepted accents (само, боляче, гаю, пляшки). Where two accents are in use the table has one of them: по́душка (also поду́шка), докі́р, доко́ри (also до́кір, до́кори).
+
+`uk_stem.tsv` and `uk_suffix.tsv` are still counts over Wiktionary's forms. Tried in their place, each with a list of
+single forms of its own (not yet the final hand-written ones; the present tables gave 89.1 % and 92.8 % in the same simulation):
+
+| statistics from | sentences | dictionary forms |
+|---|---|---|
+| Hrinchenko, 670,000 inflected forms, more forms by rules of derivation, loans by the Russian accents of RUAccent (MIT) | 82.5 % | 83.1 % |
+| the same, all matching starts and endings voting | about 84 % (two thirds of the sentences) | about 86 % (half of the forms) |
+| plus Holoskevych, Правописний словник (Kharkiv 1929) | 88.4 % | 91.3 % |
+
+Hrinchenko lacks the vocabulary of the last hundred years, and rules of derivation do not make it up. The 1929 dictionary comes close,
+with much larger tables (193,000 rows and a list of 5,500 forms), but its author was rehabilitated posthumously in 1989, and Ukrainian law (No. 2811-IX, Art. 31(6))
+counts 70 years from there: it is public domain in the United States and, by life plus 70 years, in the EU, not in Ukraine.
 
 ## What is implemented (`src/uk.rs`)
 
@@ -125,13 +169,15 @@ Segments
   `znaɲɲˈa`), as espeak writes `ˈanna`.
 - Hyphenated compounds keep one stress per part (будь-який `bˈudʲjakˈɪj`);
   Latin-script words get a rough Cyrillic reading; abbreviations грн, кг, км,
-  млн, млрд, тис, вул, обл are expanded.
+  млн, млрд, тис, вул, обл are expanded. м. с. р. вул. before a name with a capital are місто, село, річка, вулиця in the case that the
+  preposition, an adjective or a noun before them asks for (у місті Київ, жителі міста Києва), else in the nominative; обл. follows its
+  adjective; verbs are told from nouns by their endings only, and a verb of going after у is not looked for (`приїхав у м. Київ` is read у місті).
+  п. before a name is пан / пані: no example was found to count, so п. as пункт or селище is not covered.
 
 Stress (vowel index from the end), first hit wins:
 1. built-in table of function words, pronoun paradigms and numerals (hand-written);
 2. `uk_accents.lex` or `uk.lex` if the data directory has one (neither is shipped);
-   then `data/uk_stress_hand.tsv`, `data/uk_homograph_fix.tsv`, `data/uk_stress_exceptions.tsv`, `data/uk_hrinchenko.tsv` and the
-   table of common words;
+   then the table of common words, `data/uk_stress_hand.tsv` and `data/uk_hrinchenko.tsv`;
 3. `data/uk_stem.tsv`: longest word start (4–8 letters) all of whose gold words
    stress the same syllable counted from the start (fixed stem stress);
 4. `data/uk_suffix.tsv`: longest ending (1–9 letters) with ≥2 words and ≥60 %
@@ -170,6 +216,11 @@ devoices before voiceless consonants and word-finally (все `fsˈɛ`, вовк
 soft consonants (життя `ʒˈɪt̪t̪ja`, кінця `kˈiːntsja`), writes шв/хв as `ɬβ`/`ɣβ`,
 and reads numbers wrongly (1000000 → "один тисяча").
 
+## т between н and с (2026-12-23)
+
+`-нтськ-` and `-нтств-` lose the т: студентський st̪udˈɛɲsʲkɪj, агентство (Wiktionary: гігантський, абонентський with nʲsʲk). `-ндськ-` keeps its дз.
+`Петра I`, `II світова війна` are ordinals.
+
 ## Known gaps
 
 - Stress of out-of-table words with mobile stress (oblique cases, perfective
@@ -187,7 +238,7 @@ and reads numbers wrongly (1000000 → "один тисяча").
 
 - `src/uk.rs` — the engine, unit tests (56 words).
 - `data/uk_suffix.tsv`, `data/uk_stem.tsv` — aggregate stress statistics
-  (`tools/uk_stress.py`, Apache-safe).
+  (`tools/uk_stress.py`), counted over Wiktionary's forms (CC BY-SA; see NOTICE).
 - `data/uk_hrinchenko.tsv` (`tools/uk_hrinchenko.py`), `data/uk_stress_hand.tsv` — accents of single forms.
 - `tools/uk_stress.py` — derives `uk_lex.tsv` (for the CC BY-SA pack:
   `build_lex uk_lex.tsv uk.lex`) and the two tables; `--eval WORDS` holds words
@@ -203,6 +254,7 @@ gains a `uk` resource slot like `it.lex`.
 
 `src/slavic_num.rs` gives a number the case and gender of its sentence: `2 книжки` дві книжки, `5 травня` п'ятого травня, `у 2020 році` ... двадцятому році, `о 5 годині` о п'ятій годині. Preposition, noun ending, month, year
 and century words decide; units, thousands and millions are written out before the number is read. The gender comes from an ending table (`data/num_gender.tsv`).
+Before a feminine noun in the accusative 1 is `через одну хвилину`, by the words of `data/one_forms.tsv` and the nouns that the CLDR counts.
 
 Benchmark: Tatoeba sentences with spelled-out numerals, the numerals rewritten as digits; right = the digits are read exactly as
 the writer spelled them (for espeak-ng: as espeak-ng reads the spelled-out sentence). Cut by sha256 of the sentence before
@@ -216,3 +268,7 @@ first version; test was not scored again.
 |---|---|---|---|---|---|
 | spelled-out numerals | dev | 2 398 | 73.3 % | **96.0 %** | 22.3 % |
 | spelled-out numerals | test | 619 | 74.5 % | **94.8 %** | 21.8 % |
+
+## 2026-12-23: faults of the text pass
+
+After 2, 3, 4 a noun in -и -а -я has the stress of its genitive singular (два ро́ки, дві жі́нки, два вікна́), but only when the tables have its singular: most words in -и that they do not know are imperatives, infinitives, adverbs and adjectives, and these keep their own stress (два нові́ буди́нки, два завжди́ ра́зом). Nouns in -і keep the stress of their plural, right or wrong. The particles and prepositions б ж й в з at the end of a sentence are words (`Я хотіла б.`), not letter names; `пункт б.` is not told from them; ЗСУ США СБУ КМУ are said by letter names.

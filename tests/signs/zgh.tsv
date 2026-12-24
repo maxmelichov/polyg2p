@@ -1,0 +1,10 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/zgh.tsv; number words: data/rules/zgh.rules)
+1	25%	ⵙⵉⵎⵔⴰⵡ ⴷ ⵙⵎⵎⵓⵙ ⴳ ⵜⵎⵉⴹⵉ	rows percent
+1	8%	ⵜⴰⵎ ⴳ ⵜⵎⵉⴹⵉ	rows percent
+1	3 & 5	ⴽⵕⴰⴹ ⴷ ⵙⵎⵎⵓⵙ	rows amp
+2	15/03/2026	ⵎⵔⴰⵡ ⴷ ⵙⵎⵎⵓⵙ ⵎⴰⵕⵚ ⵙⵉⵏ ⵡⴰⴼⴹⴰⵏ ⴷ ⵙⵉⵎⵔⴰⵡ ⴷ ⵚⴹⵉⵚ	rows date_order date_form months
+2	Date: 25/12	Date: ⵙⵉⵎⵔⴰⵡ ⴷ ⵙⵎⵎⵓⵙ ⴷⵓⵊⴰⵏⴱⵉⵔ	rows date_order date_form months
+2	18/01	ⵎⵔⴰⵡ ⴷ ⵜⴰⵎ ⵉⵏⵏⴰⵢⵔ	rows date_order date_form months
+2	20/07/1998	ⵙⵉⵎⵔⴰⵡ ⵢⵓⵍⵢⵓⵣ ⵉⴼⴹ ⴷ ⵜⵥⴰⵜ ⵜⵎⴰⴹ ⴷ ⵜⵥⴰⵎⵔⴰⵡ ⴷ ⵜⴰⵎ	rows date_order date_form months
+9	5 €	ⵙⵎⵎⵓⵙ ⵓⵕⵓ	rows eur
+9	20 €	ⵙⵉⵎⵔⴰⵡ ⵓⵕⵓ	rows eur

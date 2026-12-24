@@ -1,20 +1,29 @@
 # Russian stress exceptions: context-free forms the lexicon tiers or the context student get wrong.
-# word <TAB> stressed vowel (0-based, counting vowels in the word) <TAB> source
-# A form is listed only when OpenRussian (CC BY-SA) and the Wiktionary extraction (kaikki.org, CC BY-SA)
-# both give exactly one stress for it (both follow Zaliznyak's dictionary). True homographs
-# (замок, все/всё, краю, плоти, живы, ...) are NOT listed: the sentence decides those.
-# быть, past tense
-была	1	OpenRussian+Wiktionary: была́
-было	0	OpenRussian+Wiktionary: бы́ло
-были	0	OpenRussian+Wiktionary: бы́ли
-# понять, поднять, принять: perfective past (feminine ends in the stressed -а; the lexicon lists a first-syllable variant too)
-понял	0	OpenRussian+Wiktionary: по́нял
-поняла	2	OpenRussian+Wiktionary: поняла́
-поняло	0	OpenRussian+Wiktionary: по́няло
-поняли	0	OpenRussian+Wiktionary: по́няли
-подняла	2	OpenRussian+Wiktionary: подняла́
-приняла	2	OpenRussian+Wiktionary: приняла́
-принял	0	OpenRussian+Wiktionary: при́нял
-приняло	0	OpenRussian+Wiktionary: при́няло
-приняли	0	OpenRussian+Wiktionary: при́няли
-принялась	2	OpenRussian+Wiktionary: принялась́
+# word <TAB> stressed vowel (0-based, counting vowels in the word) <TAB> rule
+# Written by a rule of grammar: in the past tense of быть and of понять, поднять, принять the feminine stresses its ending and the
+# other forms an earlier vowel. True homographs (замок, все/всё, краю, плоти, живы, ...) are NOT listed: the sentence decides those.
+# быть
+была	1	feminine: была́
+было	0	past: бы́ло
+были	0	past: бы́ли
+# понять, поднять, принять (the lexicon lists a first-syllable variant of the feminine too)
+понял	0	past: по́нял
+поняла	2	feminine: поняла́
+поняло	0	past: по́няло
+поняли	0	past: по́няли
+подняла	2	feminine: подняла́
+приняла	2	feminine: приняла́
+принял	0	past: при́нял
+приняло	0	past: при́няло
+приняли	0	past: при́няли
+принялась	2	feminine: приняла́сь
+# афера, from French affaire: е, not the ё of the ё table
+афера	1	loan: афе́ра
+аферы	1	loan: афе́ра
+афере	1	loan: афе́ра
+аферу	1	loan: афе́ра
+аферой	1	loan: афе́ра
+афер	1	loan: афе́ра
+аферам	1	loan: афе́ра
+аферами	1	loan: афе́ра
+аферах	1	loan: афе́ра

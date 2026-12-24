@@ -1,0 +1,7 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/mg.tsv; number words: data/rules/mg.rules)
+1	8%	valo isan-jato	rows percent
+2	05/08/2019	dimy Aogositra sivy ambin'ny folo sy roa arivo	rows date_order date_form months
+2	12/10	roa ambin'ny folo Oktobra	rows date_order date_form months
+4	8,3	valo faingo telo	rows decimal
+5	20-25	roapolo hatramin'ny dimy amby roapolo	rows range
+9	8 €	valo eoro	rows eur

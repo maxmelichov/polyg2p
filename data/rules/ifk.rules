@@ -1,0 +1,140 @@
+// Tuwali Ifugao (Kiangan and Lagawe, Ifugao, Philippines), Latin spelling.
+// Sources: Wikipedia "Ifugao language" (sounds, with those of Tuwali after Taleon 2020 and Newell 1993; the common alphabet); H. Conklin, A Systematic Orthography for Writing Ifugao (1991; archive.org, Rosetta Project, https://archive.org/details/rosettaproject_ifk_ortho-1; syllables, the letters used for each sound); E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Tuwali Ifugao" (transcribed).
+// Five vowels (no ə); s and r are letters of loans. The hyphen is the glottal stop, after a consonant and between vowels (mikap-at, da-ul); every word begins with a consonant, so before a first vowel it is added.
+// Two vowels without a hyphen are read without a glottal stop. Vowel length and stress are not written.
+// 0 is read in Tagalog; this is our choice, no source for the language says so.
+name = Tuwali Ifugao
+alias = tuwali kiangan-ifugao ifugao-tuwali ifk-ph
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+thousands = ,
+numbers = tl
+
+[classes]
+V = a e i o u á é í ó ú à è ì ò ù â ê î ô û ā ē ī ō ū ë ã
+C = b c d f g h j k l m n ñ p q r s t v w x y z
+VP = a ɛ i ɔ u
+
+[pre]
+ꞌ > ʼ
+
+[map]
+
+a > a
+e > ɛ
+i > i
+o > ɔ
+u > u
+á > ˈa
+à > a ʔ
+â > ˈa ʔ
+é > ˈɛ
+è > ɛ ʔ
+ê > ˈɛ ʔ
+í > ˈi
+ì > i ʔ
+î > ˈi ʔ
+ó > ˈɔ
+ò > ɔ ʔ
+ô > ˈɔ ʔ
+ú > ˈu
+ù > u ʔ
+û > ˈu ʔ
+b > b
+d > d
+h > h
+k > k
+l > l
+m > m
+n > n
+p > p
+s > s
+t > t
+w > w
+g > ɡ
+ng > ŋ
+ngg > ŋ ɡ
+r > ɾ
+y > j
+// letters of loans and names, as in Filipino
+c > k
+ch > t͡ʃ
+f > p
+j > d͡ʒ
+ñ > ɲ
+q > k
+v > b
+x > k s
+z > s
+ts > t͡ʃ
+sh > ʃ
+c > s / _[eiéí]
+qu > k / _[eiéí]
+- > 0
+- > ʔ / {C}_{V} | {V}_{V}
+ʼ > ʔ
+ʼ > 0 / #_
+
+[post]
+0 > ʔ / #_{VP}
+
+[stress]
+none
+
+[num]
+1: oha
+2: duwa
+3: tulu
+4: opat
+5: lima
+6: onom
+7: pitu
+8: walu
+9: hiyam
+10: himpulu
+11: himpulut >>
+20: duwampulu
+21: duwampulut >>
+30: tulumpulu
+31: tulumpulut >>
+40: nap-at[ >>]
+50: nalima[ >>]
+60: nan-om[ >>]
+70: napitu[ >>]
+80: nawalu[ >>]
+90: nahiyam[ >>]
+100: hinggatut[ >>]
+200: duwanggatut[ >>]
+300: << gatut[ >>]
+1000: libu[ >>]
+2000: duwan libu[ >>]
+3000: << libu[ >>]
+
+[letters]
+a = ej
+b = bi
+c = si
+d = di
+e = i
+f = ef
+g = d͡ʒi
+h = ejt͡ʃ
+i = aj
+j = d͡ʒej
+k = kej
+l = el
+m = em
+n = en
+o = ow
+p = pi
+q = kju
+r = ar
+s = es
+t = ti
+u = ju
+v = vi
+w = dabolju
+x = eks
+y = waj
+z = zi

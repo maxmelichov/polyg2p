@@ -1,0 +1,32 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/es-la.tsv)
+1	La medida es de 5 ± 2 metros.	La medida es de cinco más menos dos metros.	rows pm
+1	Edad ≥ 18 años	Edad mayor o igual que dieciocho años	rows ge
+1	Hoy hay −12 °C en la sierra.	Hoy hay menos doce grados Celsius en la sierra.	rows minus degc
+1	48 ÷ 6 = 8	cuarenta y ocho entre seis igual a ocho	rows div eq
+1	La sala #7 está libre.	La sala número siete está libre.	rows hash
+2	Entrega el 23/09.	Entrega el veintitrés de septiembre.	rows date_form months
+2	Nos vemos el 31/12 en Cádiz.	Nos vemos el treinta y uno de diciembre en Cádiz.	rows date_form months
+2	Firmado el 2026-12-05.	Firmado el cinco de diciembre de dos mil veintiséis.	rows date_form months
+3	Empieza a las 19:30.	Empieza a las diecinueve y treinta.	rows time_form
+3	El tren sale a las 14.05 h.	El tren sale a las catorce y cinco.	rows time_form hour_word
+3	Abierto de 14:00 a 16:00.	Abierto de catorce a dieciséis horas.	rows time_full range
+4	Ya está la versión 3.10.	Ya está la versión tres punto diez.	rows dot
+4	Instala v2.4.1 ahora.	Instala v dos punto cuatro punto uno ahora.	rows dot
+4	Vinieron 25,000 personas.	Vinieron veinticinco mil personas.	rows thousands
+5	Lee las páginas 12-18.	Lee las páginas doce a dieciocho.	rows range
+5	Un mapa a escala 1:25,000	Un mapa a escala uno a veinticinco mil	rows colon_scale
+5	La placa mide 2 m × 3 m.	La placa mide dos metros por tres metros.	rows times_dim
+6	Expediente AB-4471-Z	Expediente a be cuatro cuatro siete uno zeta	digits one by one; in pairs is heard too
+6	Vitamina B12	Vitamina be doce	rows dash
+7	Llama al 020 7946 0018.	Llama al cero dos cero siete nueve cuatro seis cero cero uno ocho.	digits one by one, as in src/codes.rs
+7	Tel. 91 123 45 67	Teléfono noventa y uno uno dos tres cuarenta y cinco sesenta y siete	rows abbr; groups of two as numbers, as in src/codes.rs
+8	Abre notas.txt otra vez.	Abre notas punto te equis te otra vez.	rows dot
+8	Escribe a ana@ejemplo.es.	Escribe a ana arroba ejemplo punto es.	rows at dot
+8	La ruta es /casa/log.	La ruta es barra casa barra log.	rows slash
+9	Factura 3.5 M€ al año.	Factura tres punto cinco millones de euros al año.	rows million_abbr decimal
+9	Cuesta $1.5M.	Cuesta uno punto cinco millones de dólares.	rows million_abbr
+10	Calle Mayor, n.º 5	Calle Mayor, número cinco	rows number_abbr
+10	Abierto lun.-vie.	Abierto lunes a viernes	rows weekdays range
+10	El dpto. de ventas	El departamento de ventas	rows abbr
+11	Solo queda 1 m².	Solo queda un metro cuadrado.	rows sq2
+11	Faltan 21 horas.	Faltan veintiuna horas.	CLDR units es (hour, feminine)

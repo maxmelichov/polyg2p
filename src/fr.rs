@@ -2194,7 +2194,11 @@ pub fn join(outs: &mut [Out]) {
                 continue;
             }
             "plus" if src == last => {
-                if next_vowel {
+                // the sign: deux plus deux font quatre, plus cinq degrés (il n'y a plus deux solutions, plus un bruit)
+                let before = k > 0 && number_word(&outs[k - 1].src);
+                if number_word(&next_src) && (before || !next_src.starts_with("un") && !negated(outs, k)) {
+                    outs[k].ph = re("plys", stressed);
+                } else if next_vowel {
                     outs[k].ph = re("plyz", stressed);
                 } else if next_cons {
                     outs[k].ph = re("ply", stressed);
@@ -2241,6 +2245,14 @@ pub fn join(outs: &mut [Out]) {
 
 // ---------------------------------------------------------------------------
 // numbers and symbols
+
+fn number_word(w: &str) -> bool {
+    matches!(
+        w.rsplit('-').next().unwrap_or(w),
+        "zéro" | "un" | "une" | "deux" | "trois" | "quatre" | "cinq" | "six" | "sept" | "huit" | "neuf" | "dix" | "onze" | "douze" | "treize" | "quatorze" | "quinze" | "seize" | "vingt" | "vingts" | "trente"
+            | "quarante" | "cinquante" | "soixante" | "septante" | "huitante" | "nonante" | "cent" | "cents" | "mille" | "million" | "millions" | "milliard" | "milliards"
+    )
+}
 
 /// Number words (1990 spelling: hyphens everywhere below a million).
 pub fn cardinal(n: u128) -> Vec<String> {

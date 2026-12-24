@@ -35,8 +35,9 @@
 //!   the script does not write, keep their shape before a suffix (`አምስት` →
 //!   `amɨst`, so `አምስተኛ` → `amɨstəɲa`).
 //!
-//! Gemination: fidel does not write it. It is lexical for nouns and is added only by the optional packs
-//! (word table `am-gem.tsv`, verb rules `am-verbs.tsv`, see [`Gem`]); without them none is predicted.
+//! Gemination: fidel does not write it. It is lexical for nouns and is added by the optional packs
+//! (word table `am-gem.tsv`, verb rules `am-verbs.tsv`, see [`Gem`]). Without them the only one predicted
+//! is the second radical of a triradical perfective 3sg verb, three first-order letters (`ሰበረ` → `səbbərə`).
 //! The `ɨ` rule works on the written word, so a one-letter prefix is syllabified
 //! together with its stem.
 //!
@@ -527,26 +528,28 @@ pub struct Gem {
     table: Option<std::collections::HashMap<String, Vec<bool>>>,
     verbs: Option<Verbs>,
     suffixes: Option<Suffixes>,
+    /// the verb forms by root and type; always there unless the layer is switched off
+    roots: Option<&'static crate::eth_verbs::EthVerbs>,
 }
 
 impl Gem {
     pub fn load(data_dir: Option<&std::path::Path>) -> Self {
         if std::env::var_os("POLYG2P_AM_GEM").is_some_and(|v| v == "0") {
-            return Gem { table: None, verbs: None, suffixes: None };
+            return Gem { table: None, verbs: None, suffixes: None, roots: None };
         }
         let table = data_dir.and_then(|d| std::fs::read_to_string(d.join("am-gem.tsv")).ok()).map(|t| Self::parse_table(&t));
         let verbs = data_dir.and_then(|d| std::fs::read_to_string(d.join("am-verbs.tsv")).ok()).map(|t| Verbs::parse(&t));
         let suffixes = data_dir.and_then(|d| std::fs::read_to_string(d.join("am-suffix.tsv")).ok()).map(|t| Suffixes::parse(&t));
-        Gem { table, verbs, suffixes }
+        Gem { table, verbs, suffixes, roots: Some(crate::eth_verbs::EthVerbs::amharic()) }
     }
 
     pub fn from_table(table: Option<&str>) -> Self {
-        Gem { table: table.map(Self::parse_table), verbs: None, suffixes: None }
+        Gem { table: table.map(Self::parse_table), verbs: None, suffixes: None, roots: None }
     }
 
     /// The word table and the verb rules ([`Verbs`], `am-verbs.tsv`) given as text.
     pub fn from_packs(table: Option<&str>, verbs: Option<&str>) -> Self {
-        Gem { table: table.map(Self::parse_table), verbs: verbs.map(Verbs::parse), suffixes: None }
+        Gem { table: table.map(Self::parse_table), verbs: verbs.map(Verbs::parse), suffixes: None, roots: None }
     }
 
     /// Adds the suffix rules ([`Suffixes`], `am-suffix.tsv`) given as text.
@@ -576,7 +579,7 @@ impl Gem {
     }
 
     pub fn is_empty(&self) -> bool {
-        self.table.is_none() && self.verbs.is_none() && self.suffixes.is_none()
+        self.table.is_none() && self.verbs.is_none() && self.suffixes.is_none() && self.roots.is_none()
     }
 
     /// Flags (one per fidel letter) for every word; a word the table does not know has none.
@@ -590,9 +593,11 @@ impl Gem {
                 let mut f = match self.table.as_ref().and_then(|t| t.get(&key)) {
                     Some(f) => f.clone(),
                     None => {
-                        let mut f = self.verbs.as_ref().map(|v| v.flags(&key)).unwrap_or_else(|| vec![false; l.len()]);
+                        let kl: Vec<char> = key.chars().collect();
+                        let mut f = (self.roots.and_then(|r| r.marks(&kl)))
+                            .or_else(|| self.verbs.as_ref().map(|v| v.flags(&key)))
+                            .unwrap_or_else(|| vec![false; l.len()]);
                         if let Some(s) = &self.suffixes {
-                            let kl: Vec<char> = key.chars().collect();
                             for i in s.marks(&kl) {
                                 f[i] = true;
                             }
@@ -945,7 +950,25 @@ impl Verbs {
 /// Context-free phonemes of one word: its fidel letters as one run (anything
 /// else in the token is skipped).
 pub fn word(lw: &str) -> String {
-    word_gem(lw, &[])
+    word_gem(lw, &perfective_gem(lw))
+}
+
+/// The one gemination the spelling itself predicts: a triradical verb in the perfective 3rd person masculine
+/// (or feminine, `-ች`) doubles its second radical in both the A and B classes (`ሰበረ` *säbbärä*, `ነገረ`
+/// *näggärä*, `ሰበረች`). That form is three first-order letters (the C class has `a` after the first radical);
+/// gutturals (`ሀ ሐ ኀ አ ዐ ኸ`) never geminate and carry `a`, so a word with one is left alone.
+fn perfective_gem(lw: &str) -> Vec<bool> {
+    let l: Vec<u32> = lw.chars().map(|c| c as u32).collect();
+    let first_order = |c: u32| (0x1200..0x1358).contains(&c) && (c - 0x1200) % 8 == 0 && !matches!(c, 0x1200 | 0x1210 | 0x1280 | 0x12A0 | 0x12B8 | 0x12D0);
+    let stem = match l.as_slice() {
+        [a, b, c] | [a, b, c, 0x127D] => [*a, *b, *c],
+        _ => return Vec::new(),
+    };
+    if stem.iter().all(|&c| first_order(c)) {
+        vec![false, true, false]
+    } else {
+        Vec::new()
+    }
 }
 
 /// [`word`] with the letters flagged in `gem` read as long consonants (`ː`).
@@ -1044,6 +1067,12 @@ fn marks_with(text: &str, read: bool, abbr: &'static [(Vec<char>, String)]) -> S
             }
             s.push(c);
         } else if c.is_ascii_digit() || c.is_whitespace() || KEPT.contains(&c) || SPOKEN.contains(&c) {
+            s.push(c);
+        } else if c.is_alphabetic() || crate::text::is_script_mark(c) && s.ends_with(|p: char| p.is_alphabetic() || crate::text::is_script_mark(p)) {
+            // a word of another script (Москва) is read by the language of that script (lib.rs `other_script`)
+            if s.ends_with(|p: char| is_latin(p) || in_run(p)) && c.is_alphabetic() {
+                s.push(' ');
+            }
             s.push(c);
         } else {
             s.push(' ');
@@ -1349,10 +1378,18 @@ mod tests {
             ("ፀሐይ", "sʼəhaj"),
             ("ጨው", "tʃʼəw"),
             ("ጳጳስ", "pʼapʼas"),
-            ("ጀመረ", "dʒəmərə"),
+            ("ጀመረ", "dʒəmːərə"),
             ("ዠ", "ʒə"),
             ("ኧረ", "ərə"),
         ] {
+            assert_eq!(word(w), p, "{w}");
+        }
+    }
+
+    #[test]
+    fn perfective_second_radical() {
+        // triradical perfective 3sg: the second radical is long; a guttural, or another order, blocks it
+        for (w, p) in [("ቀበረ", "kʼəbːərə"), ("ሰበረች", "səbːərətʃ"), ("ሰማ", "səma"), ("ሐመረ", "hamərə"), ("ገበሬ", "ɡəbəre")] {
             assert_eq!(word(w), p, "{w}");
         }
     }

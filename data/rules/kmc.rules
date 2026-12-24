@@ -1,0 +1,135 @@
+// Southern Kam (Dong, Gaeml; Guizhou, Hunan, Guangxi) in the Latin alphabet made in China (1958).
+// Source, read 2026-12-23: https://en.wikipedia.org/wiki/Kam_language, "Phonology and orthography": a sound for every initial and final of the Chinese system, and the nine tone letters at the end of the syllable:
+// l ˥, p ˧˥, c ˨˩˨ (˨˩ after a stop), s ˧˨˧, t ˩˧, x ˧˩, v ˥˧, k ˦˥˧, h ˧. b d g at the end of a syllable are p t k. -ab -ad -ag are ɐ and -eb -ed -eg ə with the tones l p c, a and e with s t x.
+// c and s have these values in https://zh.wikipedia.org/wiki/侗语 (read 2026-12-24) and in the number list; the English page has ˨ and ˨˦.
+// i after b p m w and u after g k ng, before another vowel, are pʲ … kʷ …; ae is ɐ (before m n ng). i before a vowel behind other letters is ʲ.
+// The nine finals the page leaves out occur in Chinese loans only. The Vietnamese-like system of the same page is not read.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Dong-South.htm, in IPA with five-step tones, spelled with the alphabet here (sedp "seven" and medc are in both): 1 to 30, the tens,
+// 100, 200, 1000, 2000. The rest of a hundred or thousand side by side is our guess. No word for zero was found.
+// 0 is read in Chinese; this is our choice, no source for the language says so.
+name = Southern Kam
+alias = dong southern-dong gaeml
+script = Latn
+numbers = zh
+status = unmeasured
+thousands = ,
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t w x y z
+T = 1 2 3 4 5 6 7 8 9
+Q = 1 2 3
+
+[pre]
+l > 1 / {V}_({C}|#) | {V}[mnbdg]_({C}|#) | {V}ng_({C}|#)
+p > 2 / {V}_({C}|#) | {V}[mnbdg]_({C}|#) | {V}ng_({C}|#)
+c > 3 / {V}_({C}|#) | {V}[mnbdg]_({C}|#) | {V}ng_({C}|#)
+s > 4 / {V}_({C}|#) | {V}[mnbdg]_({C}|#) | {V}ng_({C}|#)
+t > 5 / {V}_({C}|#) | {V}[mnbdg]_({C}|#) | {V}ng_({C}|#)
+x > 6 / {V}_({C}|#) | {V}[mnbdg]_({C}|#) | {V}ng_({C}|#)
+v > 7 / {V}_({C}|#) | {V}[mnbdg]_({C}|#) | {V}ng_({C}|#)
+k > 8 / {V}_({C}|#) | {V}[mnbdg]_({C}|#) | {V}ng_({C}|#)
+h > 9 / {V}_({C}|#) | {V}[mnbdg]_({C}|#) | {V}ng_({C}|#)
+b > P / {V}_({T}|#)
+d > T / {V}_({T}|#)
+g > K / {V}_({T}|#)
+
+[map]
+1 > ˥
+2 > ˧˥
+3 > ˨˩˨
+3 > ˨˩ / [PTK]_
+4 > ˧˨˧
+5 > ˩˧
+6 > ˧˩
+7 > ˥˧
+8 > ˦˥˧
+9 > ˧
+P > p
+T > t
+K > k
+b > p
+p > pʰ
+m > m
+w > w
+bi > pʲ / _{V}
+pi > pʲʰ / _{V}
+mi > mʲ / _{V}
+wi > wʲ / _{V}
+d > t
+t > tʰ
+n > n
+l > l
+s > s
+j > t͡ɕ
+q > t͡ɕʰ
+ny > nʲ
+ly > lʲ
+x > ɕ
+y > j
+g > k
+k > kʰ
+ng > ŋ
+h > h
+gu > kʷ / _{V}
+ku > kʷʰ / _{V}
+ngu > ŋʷ / _{V}
+zh > t͡ʃ
+ch > t͡ʃʰ
+sh > ʃ
+r > ɻ
+f > f
+z > t͡s
+c > t͡sʰ
+a > a
+e > ə
+ee > e
+i > i
+o > o
+u > u
+uu > u
+ai > aɪ̯
+ei > əɪ̯
+oi > oɪ̯
+ui > uɪ̯
+ao > aʊ̯
+eeu > eʊ̯
+iu > iʊ̯
+ou > oʊ̯
+ae > ɐ
+a > ɐ / _[PTK]{Q}
+e > ə / _[PTK]{Q}
+e > e / _[PTK]
+i > ʲ / [dtnlsjqxgkh]_{V}
+v > v
+
+[stress]
+none
+
+[num]
+%spellout
+1: il
+2: yac
+3: samp
+4: sik
+5: ngox
+6: lyogc
+7: sedp
+8: beds
+9: jus
+10: xebc
+11: xebc >%e>
+20: nyih xebc[ >%e>]
+30/10: << xebc[ >%e>]
+100: il begs[ >>]
+200: <%z< begs[ >>]
+1000: il sinp[ >>]
+2000: <%z< sinp[ >>]
+%z
+1: il
+2: yac
+3: =%spellout=
+%e
+1: edl
+2: nyih
+3: =%spellout=

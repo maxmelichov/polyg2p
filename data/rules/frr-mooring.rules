@@ -1,5 +1,6 @@
 // North Frisian of the mainland, Bökingharde dialect (Mooring, Frasch), the dialect most taught on the mainland.
-// Built on frr.rules (Föhr and Amrum); this file holds what differs. Letter values written from general knowledge, no source opened; checked against the dev part of wikt_frr (rows of this dialect).
+// Built on frr.rules (Föhr and Amrum); this file holds what differs. Sources: English Wikipedia "Bökingharde North Frisian"
+// (table of the letters with IPA) and "North Frisian language" (r is uvular here; œi ou only in this dialect); checked against the dev part of wikt_frr (rows of this dialect).
 // å åå are [ɔ ɔː], ou is [ɔʊ̯], single vowels are short also in open syllables (gripe, wine), r before t k is [ɐ̯], -i is [ɪ].
 // Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "North Frisian" (A. Walker), to
 // 2000: dörti, sösti, söwenti; hunert and duusend as in the Wiktionary entries, which write dorti, süsti, soowenti.
@@ -10,6 +11,11 @@ include = frr
 status = indicative
 
 [map]
+// final b d g w are not devoiced, hood is [hood] (H. Wolf, "Noardfryske spraakleare", Fryske Akademy, chapter 1)
+g > ɡ / {V}_#
+r > ʀ
+rr > ʀ
+öi > œ ɪ̯
 r > ɐ̯ / {V}_# | {V}_{C}
 r > ɐ̯ / {V}_[tkp]
 ai > a ɪ̯
@@ -59,3 +65,13 @@ et e en än da di foon önj aw as än ma
 
 [symbols]
 & = än
+
+[units]
+// words: Wiktionary, the translation of millimetre (North Frisian milimeeter); the other metric words after it
+km = kilomeeter
+m = meeter
+cm = sentimeeter
+mm = milimeeter
+kg = kilogram
+g = gram
+l = liiter

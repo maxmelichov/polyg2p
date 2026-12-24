@@ -1,0 +1,13 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/haw.tsv; number words: data/rules/haw.rules)
+1	7 + 8 = 15	ʻehiku hui ʻewalu like me ʻumikūmālima	rows plus eq
+1	25%	iwakāluakūmālima pākēneka	rows percent
+1	50%	kanalima pākēneka	rows percent
+1	3 & 5	ʻekolu a me ʻelima	rows amp
+2	15/03/2026	ʻumikūmālima Malaki ʻelua kaukani iwakāluakūmāono	rows date_order date_form months
+2	Date: 25/12	Date: iwakāluakūmālima Kekemapa	rows date_order date_form months
+2	18/01	ʻumikūmāwalu Ianuali	rows date_order date_form months
+2	20/07/1998	iwakālua Iulai hoʻokahi kaukani ʻeiwa haneli kanaiwakūmāwalu	rows date_order date_form months
+4	3.5	ʻekolu kiko ʻelima	rows decimal
+4	12.7	ʻumikūmālua kiko ʻehiku	rows decimal
+9	5 €	ʻelima ʻeulo	rows eur
+9	20 €	iwakālua ʻeulo	rows eur

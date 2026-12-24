@@ -11,6 +11,10 @@ gold = ckb_arab_broad
 decimal = پۆینت
 thousands = ,
 minus = سالب
+// 18ەم, 2008دا, 5ی: the ending belongs to the number word (ordinals -am, after a vowel -ham: هەژدەهەم, نۆزدەهەم in the Sorani Wikipedia)
+// The endings, alone and together: ordinal, izafe, definite -eke -ekan, -îş, -da, -ewe, copula, -man -tan -yan (S. Ahmadi, A Formal
+// Description of Sorani Kurdish Morphology, 2021, tables 3, 5, 7, 14). Another word typed on the digits stays a word (5دۆلار, 7ڕۆژ).
+suffix = joined ەم هەم یەم ەمین هەمین یەمین ەمی ەمینی ەمدا ی یش یە یدا یشدا دا ەوە وە یەوە ەکە کە ەکەی کەی ەکەدا کەدا ەکان کان ەکانی کانی ەکاندا کاندا مان تان یان
 
 [classes]
 // the vowel letters
@@ -22,7 +26,36 @@ C = b p t d͡ʒ t͡ʃ ħ x d ɾ r z ʒ s ʃ ʕ ɣ f v q k ɡ l ɫ m n h ʔ w j �
 O = b p t d͡ʒ t͡ʃ ħ x d z ʒ s ʃ ʕ ɣ f v q k ɡ h ʔ
 R = ɾ r l ɫ n m
 
+[text]
+// digits, the stroke between them and an ending (1991ـەوە) and the other code points first, so that an ending on them is seen (٥ی)
+٠ > \0
+١ > 1
+٢ > 2
+٣ > 3
+٤ > 4
+٥ > 5
+٦ > 6
+٧ > 7
+٨ > 8
+٩ > 9
+۰ > \0
+۱ > 1
+۲ > 2
+۳ > 3
+۴ > 4
+۵ > 5
+۶ > 6
+۷ > 7
+۸ > 8
+۹ > 9
+ـ > 0 / {digit}_
+ه‌ > ە
+ك > ک
+ي > ی
+ى > ی
+
 [pre]
+سیەم > سییەم / #_#
 // Arabic code points and the older ways to write ە
 ك > ک
 (ي|ى) > ی
@@ -41,6 +74,10 @@ R = ɾ r l ɫ n m
 لل > ڵ
 ؤ > ئۆ
 وو > ۊ
+// the ordinal ending after a vowel (هەژدە + ەم): هەژدەهەم
+ەە > ەهە / _م(ین)?#
+ێە > ێهە / _م(ین)?#
+ۆە > ۆهە / _م(ین)?#
 ر > ڕ / #_
 
 [map]
@@ -101,6 +138,9 @@ R = ɾ r l ɫ n m
 0 > ə / #{C}_~(w|j){C} | #{C}_(w|j){C}
 // 4. inside a word an obstruent and ɾ after a consonant, and k g d t before ɾ (دەکرێ dakəɾeː); tn, dn after a consonant
 0 > ə / {C}{O}_ɾ{P} | (k|ɡ|d|t)_(ɾ|r){P} | t_n{P} | {C}d_n{P} | {C}{O}_{O}{O}#
+// -stan after a consonant (کوردستان kʊɾdəstaːn), the plural -n before the ending -awa (دەخوێننەوە daxweːnənawa), a root with b f x and ɾ after
+// a prefix of the verb (دەفرۆشێ dafəɾoːʃeː): the Latin spelling of the Wergor word list (github.com/sinaahmadi/wergor, MIT)
+0 > ə / {C}_staːn | n_nawa | #(da|na|nada|daja){O}_(ɾ|r){P}
 
 [stress]
 mono = yes
@@ -126,12 +166,12 @@ final
 8: هەشت
 9: نۆ
 10: دە
-11: یازدە
-12: دوازدە
-13: سێزدە
+11: یانزە
+12: دوانزە
+13: سیانزە
 14: چواردە
-15: پازدە
-16: شازدە
+15: پانزە
+16: شانزە
 17: حەڤدە
 18: هەژدە
 19: نۆزدە
@@ -158,9 +198,8 @@ final
 1000000000: << ملیار[ و >>]
 
 [symbols]
-% = لە سەدا
 & = و
-+ = کۆ
++ = زێدە
 = = یەکسانە
 ° = پلە
 $ = دۆلار
@@ -179,3 +218,13 @@ $ = دۆلار
 بە
 بۆ
 کە
+
+[units]
+// words: Wiktionary, the translations of kilometre and litre; the other metric words spelled after them
+km = کیلۆمەتر
+m = مەتر
+cm = سانتیمەتر
+mm = میلیمەتر
+kg = کیلۆگرام
+g = گرام
+l = لتر

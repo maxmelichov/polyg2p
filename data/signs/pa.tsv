@@ -1,0 +1,54 @@
+# Punjabi (pa). `{}` = place of the number. CLDR = CLDR 48 pa.xml; pawiki = Punjabi Wikipedia (first part of the dump 2026-12). "program" = the word the program says today; no other source read.
+pm	ਜੋੜ ਘਟਾਓ	names of the two operations	CLDR annotation
+ge	{} ਜਾਂ ਇਸ ਤੋਂ ਵੱਧ	"… or more", after the number; CLDR ਤੋਂ ਵੱਧ ਜਾਂ ਬਰਾਬਰ	pawiki "20 ਜਾਂ ਇਸ ਤੋਂ ਵੱਧ"; CLDR annotation
+le	{} ਤੋਂ ਘੱਟ ਜਾਂ ਬਰਾਬਰ	said after the number	CLDR annotation
+gt	{} ਤੋਂ ਵੱਧ	said after the number	pawiki "900 ਤੋਂ ਵੱਧ"; CLDR annotation
+lt	{} ਤੋਂ ਘੱਟ	said after the number	CLDR annotation
+ne	ਬਰਾਬਰ ਨਹੀਂ		CLDR annotation
+approx	ਲਗਭਗ	before the number	pawiki "ਲਗਭਗ 6 ਕਰੋੜ"
+times	ਗੁਣਾ		program
+times_dim	ਗੁਣਾ	no example with the word found: doubtful	program
+div	ਭਾਗ		program
+eq	ਬਰਾਬਰ		program
+plus	ਪਲੱਸ		program
+minus	ਮਨਫ਼ੀ	the English word	pawiki "ਮਨਫ਼ੀ 145 ਡਿਗਰੀ ਸੈਲਸੀਅਸ"
+hash	ਨੰਬਰ		pawiki "ਪਲਾਟ ਨੰਬਰ 301"
+percent	ਪ੍ਰਤੀਸ਼ਤ		program
+permille	ਪ੍ਰਤੀ ਹਜ਼ਾਰ {}	CLDR ਫ਼ੀ ਹਜ਼ਾਰ	pawiki "ਪ੍ਰਤੀ 1,000 ਮਰਦਾਂ"; CLDR annotation
+degc	ਡਿਗਰੀ ਸੈਲਸੀਅਸ		program
+degf	ਡਿਗਰੀ ਫਾਰੇਨਹਾਈਟ		CLDR units pa
+deg	ਡਿਗਰੀ		program
+at	ਐਟ		program
+amp	ਅਤੇ		program
+slash	ਸਲੈਸ਼		CLDR annotation
+underscore	ਅੰਡਰਸਕੋਰ	CLDR ਨੀਵੀਂ ਲੇਟਵੀਂ ਰੇਖਾ	program
+dot	ਡਾਟ		program
+dash	-	silent	
+colon_scale	unknown		
+colon_score	-	the two numbers alone; no source for a word	
+range	{} ਤੋਂ {}	then ਤੱਕ	pawiki "6 ਤੋਂ 15 ਤੱਕ"
+range_date	{} ਤੋਂ {}	then ਤੱਕ	pawiki "6 ਤੋਂ 15 ਤੱਕ"
+sq2	ਵਰਗ ਮੀਟਰ		program
+cube	ਘਣ ਮੀਟਰ		program
+decimal	ਦਸ਼ਮਲਵ		program
+thousands	,		CLDR numbers pa
+date_order	dmy		CLDR dates pa
+date_form	{d} {month}[ {year}]		CLDR dates pa
+months	ਜਨਵਰੀ;ਫ਼ਰਵਰੀ;ਮਾਰਚ;ਅਪ੍ਰੈਲ;ਮਈ;ਜੂਨ;ਜੁਲਾਈ;ਅਗਸਤ;ਸਤੰਬਰ;ਅਕਤੂਬਰ;ਨਵੰਬਰ;ਦਸੰਬਰ		CLDR dates pa
+weekdays	ਸੋਮ=ਸੋਮਵਾਰ;ਮੰਗਲ=ਮੰਗਲਵਾਰ;ਬੁੱਧ=ਬੁੱਧਵਾਰ;ਵੀਰ=ਵੀਰਵਾਰ;ਸ਼ੁੱਕਰ=ਸ਼ੁੱਕਰਵਾਰ;ਸ਼ਨੀ=ਸ਼ਨੀਵਾਰ;ਐਤ=ਐਤਵਾਰ		CLDR dates pa
+time_full	{h} ਵਜੇ		pawiki "ਸਵੇਰੇ 4:00 ਵਜੇ"
+time_form	unknown	no example with both numbers read	
+time_zero	unknown		
+hour_word	ਵਜੇ		pawiki "ਸਵੇਰੇ 4:00 ਵਜੇ"
+duration_form	unknown		
+half	ਅੱਧਾ		program
+quarter	unknown		
+threequarter	ਤਿੰਨ ਚੌਥਾਈ		program
+number_abbr	ਨੰ.=ਨੰਬਰ		pawiki "ਪੰਜਾਬ ਐਕਟ ਨੰ. 1961"
+abbr	ਈ. ਪੂ.=ਈਸਵੀ ਪੂਰਵ;ਕਿ.ਮੀ.=ਕਿਲੋਮੀਟਰ;ਰੁ.=ਰੁਪਏ		CLDR eras, units, currencies pa
+million_abbr	bn=ਅਰਬ	M: ten lakhs, no single word; the number itself changes (1.5M = 15 lakhs)	CLDR numbers pa (long)
+ext_said	unknown		
+range_cue	ਪੰਨਾ;ਪੰਨੇ;ਅਧਿਆਇ;ਸ਼ਬਦ		pawiki "ਸ਼ਬਦ 21 ਤੋਂ 27"
+ratio_cue	ਅਨੁਪਾਤ		pawiki "ਲਿੰਗ ਅਨੁਪਾਤ"
+date_cue	ਮਿਤੀ;ਤਾਰੀਖ		ordinary word of the language
+time_cue	ਸਵੇਰੇ;ਸ਼ਾਮ;ਰਾਤ;ਦੁਪਹਿਰ		pawiki "ਸਵੇਰੇ 4:00 ਵਜੇ"

@@ -1,0 +1,29 @@
+# type, input, expected words, source
+1	5 ± 2	pięć plus minus dwa	CLDR annotations/pl.xml
+1	wiek ≥ 18	wiek większe lub równe osiemnaście	pl.wikipedia.org, Lista symboli matematycznych
+1	7 > 5	siedem większe niż pięć	CLDR annotations/pl.xml
+1	5 ‰	pięć promili	CLDR main/pl.xml units
+2	23.09.2026	dwudziestego trzeciego września dwa tysiące dwudziestego szóstego	CLDR main/pl.xml dates
+2	spotkanie 09.10.	spotkanie dziewiątego października	CLDR main/pl.xml dates
+2	2026-12-01	pierwszego grudnia dwa tysiące dwudziestego szóstego	CLDR main/pl.xml dates
+3	od 8:00 do 16:00	od ósmej do szesnastej	CLDR annotations/pl.xml
+3	o 19:30	o dziewiętnastej trzydzieści	CLDR annotations/pl.xml
+3	wynik 48 min 12 s	wynik czterdzieści osiem minut dwanaście sekund	CLDR main/pl.xml units
+4	wersja v2.4.1	wersja fał dwa kropka cztery kropka jeden	CLDR annotations/pl.xml; pl.wikipedia.org, V
+4	3,5	trzy przecinek pięć	CLDR rbnf/pl.xml
+4	3.0.0.4	trzy kropka zero kropka zero kropka cztery	CLDR annotations/pl.xml
+5	strony 12–18	strony od dwunastu do osiemnastu	pl.wikipedia.org, Mnożenie (od 0 do 10)
+5	skala 1:25 000	skala jeden do dwudziestu pięciu tysięcy	zpe.gov.pl, geography lesson on the scale of a map
+6	KR-4471-Z	ka er cztery tysiące czterysta siedemdziesiąt jeden zet	CLDR rbnf/pl.xml; letters by their names
+6	B12	be dwanaście	CLDR rbnf/pl.xml; letters by their names
+7	88 410 227 3	osiemdziesiąt osiem czterysta dziesięć dwieście dwadzieścia siedem trzy	CLDR rbnf/pl.xml
+7	0 800 120	zero osiemset sto dwadzieścia	CLDR rbnf/pl.xml
+8	anna@poczta.pl	anna małpa poczta kropka pe el	pl.wikipedia.org, Małpa (znak pisarski)
+8	/dom/plik	ukośnik dom ukośnik plik	pl.wikipedia.org, Ukośnik
+9	1,5 mln	jeden przecinek pięć miliona	CLDR main/pl.xml numbers
+9	3 mld	trzy miliardy	CLDR main/pl.xml numbers
+10	nr 5	numer pięć	pl.wikipedia.org, Kratka (symbol)
+10	pt., 5 maja	piątek, piątego maja	CLDR main/pl.xml dates
+11	2 °C	dwa stopnie Celsjusza	CLDR main/pl.xml units
+11	1 m²	jeden metr kwadratowy	CLDR main/pl.xml units
+11	25 m²	dwadzieścia pięć metrów kwadratowych	CLDR main/pl.xml units

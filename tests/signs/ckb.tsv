@@ -1,0 +1,15 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/ckb.tsv; number words: data/rules/ckb.rules)
+1	7 + 8 = 15	حەوت زێدە هەشت یەکسانە پانزە	rows plus eq
+1	25%	لە سەدا بیست و پێنج	rows percent
+1	50%	لە سەدا پەنجا	rows percent
+1	25 < 12	بیست و پێنج بچووکترە لە دوانزە	rows lt
+1	5 × 3	پێنج جار سێ	rows times
+1	3 & 5	سێ و پێنج	rows amp
+2	15/03/2026	پانزەی ئازاری دوو هەزار و بیست و شەش	rows date_order date_form months
+2	25/12	بیست و پێنجی کانوونی یەکەم	rows date_order date_form months
+2	18/01	هەژدەی کانوونی دووەم	rows date_order date_form months
+2	20/07/1998	بیستی تەمووزی هەزار و نۆ سەد و نەوەد و هەشت	rows date_order date_form months
+4	3.5	سێ پۆینت پێنج	rows decimal
+4	12.7	دوانزە پۆینت حەوت	rows decimal
+9	5 €	پێنج یۆرۆ	rows eur
+9	20 €	بیست یۆرۆ	rows eur

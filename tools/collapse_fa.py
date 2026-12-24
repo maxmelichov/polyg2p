@@ -2,7 +2,7 @@
 Run as a script it writes the Tehran entries of the narrow file (the ones with æ or ɒ and none of ä ɑ ɔ ɪ ʊ) with their stress
 (the acute accent) as ˈ:   uv run tools/collapse_fa.py fas_arab_narrow.tsv OUT.tsv   then eval_rules.py fa --gold OUT.tsv --stress
 The fold is notation of that transcriber: æ ɒː for a ɑ, length on i u e o, aspiration, dental and devoicing marks, palatal kʲ ɡʲ,
-ɹ ɾ for r, and what Tehran does not keep apart or drops: ق غ (q ɣ ʁ ɢ), ow / o, the glottal stop at the start and at the end."""
+ɹ ɾ for r, a raised ʰ after a vowel for the h at the end of a syllable (گناه), ɱ ɴ for n before f and ɢ, and what Tehran does not keep apart or drops: ق غ (q ɣ ʁ ɢ), ow / o, the glottal stop at the start and at the end."""
 import re
 import sys
 import unicodedata
@@ -11,8 +11,9 @@ MARKS = "ʰʲː̪̥̃̊̄̈"
 
 
 def collapse(s):
-    s = "".join(c for c in unicodedata.normalize("NFD", s) if c not in MARKS and c != "́")
-    for x, y in (("æ", "a"), ("ɒ", "ɑ"), ("ɣ", "ɢ"), ("q", "ɢ"), ("ʁ", "ɢ"), ("ɱ", "m"), ("ʱ", "h"), ("χ", "x"), ("ɹ", "r"), ("ɾ", "r"), ("ɦ", "h"), ("ɲ", "n"), ("ŋ", "n"), ("w", "v"), ("ɛ", "e"), ("ɡ", "g")):
+    s = re.sub("(?<=[æɒeiou\u0301ː])ʰ", "h", unicodedata.normalize("NFD", s))
+    s = "".join(c for c in s if c not in MARKS and c != "́")
+    for x, y in (("æ", "a"), ("ɒ", "ɑ"), ("ɣ", "ɢ"), ("q", "ɢ"), ("ʁ", "ɢ"), ("ɱ", "n"), ("ɴ", "n"), ("ʱ", "h"), ("χ", "x"), ("ɹ", "r"), ("ɾ", "r"), ("ɦ", "h"), ("ɲ", "n"), ("ŋ", "n"), ("w", "v"), ("ɛ", "e"), ("ɡ", "g")):
         s = s.replace(x, y)
     s = re.sub("ov(?![aeiouɑ])", "o", s)
     return re.sub("ʔ$", "", re.sub("^ʔ", "", s)).replace("mb", "nb")

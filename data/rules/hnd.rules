@@ -1,0 +1,302 @@
+// Hindko, southern (Peshawar, Kohat, Attock), in the Perso-Arabic script (Shahmukhi with ڨ ݨ ݩ ڇ ݬ).
+// Sources: Wikipedia "Hindko" (alphabet with values, consonants, vowels, tone), "Shahmukhi" (vowel signs, aspirates, the vowel letters by
+// position). No rule for the stress was found, so none is written.
+// This file is also the common part of skr, pnb and hno.
+// The script leaves ə ɪ ʊ and doubling out, and ی و stand for two or three vowels each. Written signs are read as they stand. In bare text
+// the missing vowel is written ə, ی between consonants is eː (iː at the end), و is oː: a guess where only a dictionary knows.
+// Tone, as the source gives it for Kohat (and eastern Awankari): a voiced aspirate after a vowel loses its breath and leaves ˥˩, high falling,
+// on the vowel; before the vowel it stays (دھی dʱiː). In Peshawar it is lost there too (tˀiː with a falling tone), which is not written.
+// Numbers: Chan, Numeral Systems of the World's Languages, "Hindko, Southern" (Q. Hussain): 1 to 30, the tens, 100, 1000; 0 is the Urdu word. 31 to 39,
+// 41 to 49 ... have forms of their own that the list does not give: these numbers are read in Urdu.
+name = Southern Hindko
+alias = hindko peshawari
+script = Arab
+status = unmeasured  // no public word list with transcriptions
+decimal = اِعشَارِیَہ  // the Urdu word, no source for Hindko
+thousands = ,
+numbers = ur
+
+[classes]
+A = َ ِ ُ ٰ ٗ ٖ
+K = ب پ ت ٹ ث ج چ ح خ د ڈ ذ ر ڑ ز ژ س ش ص ض ط ظ غ ف ق ک گ ل م ن ݨ ں ٻ ڄ ݙ ڳ ڨ ڇ ݬ ݩ ࣇ
+// consonants in the shape of an Arabic word; those that only Arabic words have
+KA = ب پ ت ٹ ث ج چ ح خ د ڈ ذ ر ڑ ز ژ س ش ص ض ط ظ ع غ ف ق ک گ ل م ن ہ
+KQ = ث ح ذ ص ض ط ظ ع ق
+// a last consonant: not the ہ and ت of endings (عامہ حالت); a consonant of a loan word, not ٹ ڈ ڑ ہ (کروڑ لہور)
+KF = ب پ ث ج چ ح خ د ذ ر ز ژ س ش ص ض ط ظ ع غ ف ق ک گ ل م ن
+L = aː iː uː eː ɛː oː ɔː ãː ĩː ũː ẽː ɛ̃ː õː ɔ̃ː
+S = ə ɪ ʊ ə̃ ɪ̃ ʊ̃
+W = aː iː uː eː ɛː oː ɔː ə ɪ ʊ ɨ
+V = aː iː uː eː ɛː oː ɔː ə ɪ ʊ ãː ĩː ũː ẽː ɛ̃ː õː ɔ̃ː ə̃ ɪ̃ ʊ̃
+C = b p t ʈ s d͡ʒ t͡ʃ h ɦ x d ɖ z ɾ ɽ ʒ ʃ ɕ ɣ f q v k ɡ l ɭ m n ɳ ɲ ŋ ʋ j ɓ ʄ ɗ ɠ pʰ tʰ ʈʰ t͡ʃʰ kʰ bʱ dʱ ɖʱ d͡ʒʱ ɡʱ ɾʱ ɽʱ lʱ mʱ nʱ ɳʱ ʋʱ jʱ
+// aspirates with voice, and what is left of them
+H = bʱ dʱ ɖʱ d͡ʒʱ ɡʱ ɾʱ ɽʱ lʱ mʱ nʱ ɳʱ
+U = b d ɖ d͡ʒ ɡ ɾ ɽ l m n ɳ
+// stops that close a word behind n
+T = t d ʈ ɖ k ɡ p b t͡ʃ d͡ʒ tʰ ʈʰ kʰ dʱ ɖʱ ɡʱ
+TN = ˥ ˩
+
+[pre]
+(ي|ى) > ی
+ك > ک
+(ة|ۃ)ً > تً
+(ه|ة|ۃ|ۂ|ۀ) > ہ
+// the alef that carries a tanwin is not read (اً, ًا)
+(اً|ًا|أً) > ً
+(ڻ|ڼ) > ݨ
+ڱ > ڳ
+ڋ > ݙ
+لؕ > ࣇ
+ٔ > ء
+{A}ّ > ّ{A}
+// a mark typed before the ھ of an aspirate belongs behind it (چَھ)
+{A}ھ > ھ{A}
+ھّ > ّھ
+ّ > 0 / _# | _ھ#
+{K}ّ > {K}{K}
+وّ > وو
+یّ > یی
+‌ > 0
+‍ > 0
+ـ > 0
+ٓ > 0
+// n that nasalises, with its own sign
+ن٘ > ں
+ْھ > ھ
+٘ > ں
+الل > ُلل / {K}_ہ#
+الل > ل / _ہ
+// Arabic and Persian words, whose shape gives the vowels: fāʿil, mafʿūl, faʿūl, faʿīl, tafʿīl, iftiʿāl, infiʿāl, istifʿāl, mutafaʿʿil, mustafʿil, mufāʿala, -istān, -iš
+0 > ِ / #{KQ}ا{KA}_{KF}(ی|ہ)?# | #{KA}ا{KQ}_{KF}(ی|ہ)?# | #{KA}ا{KA}_{KQ}(ی|ہ)?#
+و > ُو / #{KF}{KF}_{KF}(ہ|ت)?# | #{KA}{KA}{KA}_{KF}(ی|ہ)?#
+ی > ِی / #{KA}{KA}_~ش{KF}(ہ|ت)?# | #{KA}{KA}{KA}_~[شسز]{KF}ہ?# | #ت{KA}{KA}_{KF}#
+0 > ُ / #م_ت{KA}{KA}{KA}# | #م_ست{KA}{KA}{KA}?# | #م_{KA}ا{KA}{KA}(ہ|ت|ات)#
+0 > َ / #مُت_{KA}{KA}{KA}# | #مُست_{KA}{KA}# | #مُ{KA}ا{KA}_{KA}(ہ|ت|ات)#
+0 > ِ / #ا_{KA}ت{KA}ا{KA}(ی|ات)?# | #ا_ن{KA}{KA}ا{KA}(ی|ات)?# | #ا_ست{KA}{KA}?ا
+0 > ِ / #اِ{KA}ت_{KA}ا | #اِن{KA}_{KA}ا | #اِست_{KA}{KA}?ا
+0 > ِ / {K}ائ_{K}
+// the ending -at behind a long vowel (ضرورت حفاظت), also in siyāsat, saqāfat; not in dost, daryāft
+0 > َ / {*}[اوی]{K}~[سشخفپں]_ت# | #{KA}[یبتثجحخدذرزسشصضطعغفقکلمنہ]ا[سف]_ت#
+0 > ِ / {KA}_ستان# | [اوی]{KA}_ش#
+
+[map]
+ب > b
+پ > p
+ت > t
+ٹ > ʈ
+ث > s
+ج > d͡ʒ
+چ > t͡ʃ
+ح > h
+خ > x
+د > d
+ڈ > ɖ
+ذ > z
+ر > ɾ
+ڑ > ɽ
+ز > z
+ژ > ʒ
+س > s
+ش > ʃ
+ص > s
+ض > z
+ط > t
+ظ > z
+غ > ɣ
+ف > f
+ق > q
+ک > k
+گ > ɡ
+ل > l
+ࣇ > ɭ
+م > m
+ن > n
+ݨ > ɳ
+ݩ > ɲ
+ݩگ > ŋ
+ڨ > v
+ڇ > ʄ
+ݬ > ɕ
+ٻ > ɓ
+ڄ > ʄ
+ݙ > ɗ
+ڳ > ɠ
+بھ > bʱ
+پھ > pʰ
+تھ > tʰ
+ٹھ > ʈʰ
+جھ > d͡ʒʱ
+چھ > t͡ʃʰ
+دھ > dʱ
+ڈھ > ɖʱ
+رھ > ɾʱ
+ڑھ > ɽʱ
+کھ > kʰ
+گھ > ɡʱ
+لھ > lʱ
+مھ > mʱ
+نھ > nʱ
+ݨھ > ɳʱ
+وھ > ʋʱ
+یھ > jʱ
+ھ > h
+ں > N
+// vowel signs
+َ > ə
+ِ > ɪ
+ُ > ʊ
+ٗ > ʊ
+ٰ > aː
+یٰ > aː / _#
+ْ > X
+ً > ə n
+اً > ə n
+ٍ > ɪ n
+ٌ > ʊ n
+// alif and ain carry a vowel at the beginning
+ا > aː
+آ > aː
+ا > 0 / #_[َُِ]
+ا > ə / #_{K} | #_[حہع]
+ای > eː / #_
+ایی > iː / #_
+اِی > iː / #_
+اَی > ɛː / #_
+اے > eː / #_
+اَے > ɛː / #_
+او > oː / #_
+اُو > uː / #_
+اَو > ɔː / #_
+ع > 0
+ع > ə / #_{K} | {K}_{K}
+عا > aː
+عی > iː
+خوا > x aː
+// ye
+ی > iː
+ی > eː / {K}_{K} | {K}_[ہئءھ] | ھ_{K} | ھ_[ہئءھ]
+ی > iː / _ع | _حہ | {K}_ہ#
+ی > iː / {*}{K}ا{K}_{K}#
+ی > j / #_ | _[اآًَُِ] | [اآ]_[اآو]
+ی > iː / _و
+ِی > ɪ j / _[َاآ]
+َا > aː
+ِی > iː
+َی > ɛː
+َے > ɛː
+یی > iː
+یا > j aː
+ے > eː
+ئی > iː
+ئے > eː
+ئ > 0
+ء > 0
+ؤ > oː
+أ > ə
+// waw
+و > oː
+و > ʋ / #_ | _[اآًَُِیے] | [اآی]_ | _ہہ
+و > oː / [اآی]_# | #_#
+و > oː / _ی{K}{*}{*} | _ئ
+ُو > uː
+ٗو > uː
+ٷ > uː
+َو > ɔː
+َو > ə ʋ / _[َُِاآیے]
+َوو > ə ʋ ʋ
+وو > oː ʋ
+وو > ʋ oː / #_ | ا_
+وو > ʋ ʋ / َ_ | ِ_ | ُ_
+// he
+ہ > h
+ہ > aː / {K}_# | ھ_# | {*}{*}{*}ی_#
+َہ > aː / _#
+ہہ > h
+نہہ > N h / _#
+
+[post]
+// the missing vowels, from the left (ɨ until it is settled): after the first consonant, then in every second gap
+0 > ɨ / #{C}_{C} | #{C}_N
+0 >> ɨ / {W}{C}_[ɳn]# | {W}N{C}_[ɳn]#
+0 >> ɨ / {W}{C}{C}_{C}
+ɨ > 0 / [nN]{T}_[ɾkln]
+0 >> ɨ / {W}{C}_{C}#
+// not in the groups that close a word (دوست گوشت سخت بند وقت مرد)
+ɨ > 0 / {W}[ʃsxf]_[tdk]# | {W}n_{T}# | {W}[qɾ]_[td]#
+ɨ > ə
+X > 0
+// nasals
+aːN > ãː
+iːN > ĩː
+uːN > ũː
+eːN > ẽː
+ɛːN > ɛ̃ː
+oːN > õː
+ɔːN > ɔ̃ː
+əN > ə̃
+ɪN > ɪ̃
+ʊN > ʊ̃
+N > n
+n > ŋ / _k | _ɡ | _kʰ | _ɡʱ | _ɠ
+n > m / _b | _bʱ | _p | _pʰ | _ɓ
+// a voiced aspirate after a vowel is a plain consonant, the vowel has the tone; before the vowel it stays (Kohat)
+{V}{H} > {V}˥˩{U}
+
+[stress]
+none
+
+[num]
+%card
+0: صِفَر
+1: ایک
+2: دو
+3: تْرَے
+4: چار
+5: پَنج
+6: چھے
+7: سَت
+8: اَٹھ
+9: نوں
+10: دَس
+11: یاراں
+12: باراں
+13: تےراں
+14: چوداں
+15: پَندراں
+16: سولاں
+17: سَتَراں
+18: اَٹھاراں
+19: اُنِّیں
+20: بِی
+21: اِکِّی
+22: بائی
+23: تےئی
+24: چووِی
+25: پَنجِی
+26: چھَبِّی
+27: سَتائی
+28: اَٹھائی
+29: اُنَتِّی
+30: تْرِی
+31: =%none=
+40: چالِی
+41: =%none=
+50: پَنجا
+51: =%none=
+60: سَٹھ
+61: =%none=
+70: سَتَر
+71: =%none=
+80: اَسِّی
+81: =%none=
+90: نَوَے
+91: =%none=
+100: سو[ >>]
+200: << سو[ >>]
+1000: << اَزار[ >>]
+100000: =%none=
+
+[words]
+// as in Punjabi: the word alone keeps its a
+اللہ əllaː
+الله əllaː

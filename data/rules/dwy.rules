@@ -1,0 +1,9 @@
+// Dhuwaya (Yirrkala, north-east Arnhem Land, Australia), the Yolŋu spelling.
+// Wikipedia "Dhuwal language" counts Dhuwaya as the contact variety of Dhuwal, with one table of letters.
+// Letters, sources and gaps: guf.rules.
+name = Dhuwaya
+script = Latn
+status = unmeasured
+include = guf
+thousands = ,
+numbers = en-au

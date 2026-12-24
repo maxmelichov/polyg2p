@@ -1,0 +1,102 @@
+// Awa (Eastern Highlands, Papua New Guinea), the spelling of the New Testament.
+// Sources: R. and A. Loving, "Awa dictionary" (Pacific Linguistics C-30, 1975, section 3 "Orthography": the letters and the tones); R. Loving, "Awa phonemes, tonemes and tonally differentiated allomorphs" (Pacific Linguistics A-7, 1966);
+// E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Awa" (R. and A. Loving, 2010: number words, put into the spelling).
+// a is ʌ, ah a, eh æ; q is the glottal stop, r a flap, s a fronted ts; n is ŋ before k. b r g are the soft forms of p t k between vowels, written as such.
+// An acute is the high tone, written ˥; the low tone, the commonest, is not marked. The grave (falling) and the hook (rising) of the dictionary are not used in the texts.
+name = Awa
+alias = awa-png mobuta
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u á é í ó ú
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > ʌ
+ah > a
+e > e
+eh > æ
+i > i
+o > o
+u > u
+á > ʌ˥
+áh > a˥
+é > e˥
+éh > æ˥
+í > i˥
+ó > o˥
+ú > u˥
+b > b
+g > ɡ
+k > k
+m > m
+n > n
+n > ŋ / _k
+p > p
+q > ʔ
+r > ɾ
+s > t͡s
+t > t
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+c > k
+d > d
+f > f
+h > h
+j > d͡ʒ
+l > l
+v > v
+x > ks
+z > z
+
+[stress]
+none
+
+[num]
+%card
+0: siro
+1: morá
+2: téhtaré
+3: apahtáró
+4: itaréitaré
+5: moberiah
+6: abapeqte morá
+7: abapeqte téhtaré
+8: abapeqte apahtáró
+9: abapeqte itaréitaré
+10: nayáhnku
+11: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

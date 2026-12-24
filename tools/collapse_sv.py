@@ -8,6 +8,7 @@ espeak drops the r before t) are removed. The sj-sound is ɧ (espeak `sx`,
 Wiktionary ɧ/ʃ/ʂ in loans), tj is ɕ (t͡ɕ in some entries).
 """
 import re
+import unicodedata
 
 PAIRS = [
     ("¹", ""), ("²", ""), ("‿", ""), ("↓", ""), ("ˇ", ""), ("ˑ", ""), ("͜", ""), ("͡", ""),
@@ -22,6 +23,10 @@ VOW = "aɛiɪoɔuʊʉɵyøœɑ"
 
 
 def collapse(s):
+    # the tone accents also on one code point (ândɛrs)
+    s = unicodedata.normalize("NFC", re.sub("[\u0300\u0301\u0302\u030c]", "", unicodedata.normalize("NFD", s)))
+    # one r colours a whole cluster (först fœʂʈ is r + st)
+    s = re.sub("([ʂʈɖɳɭ])([ʂʈɖɳɭ]+)", lambda m: m[1] + m[2].translate(str.maketrans("ʂʈɖɳɭ", "stdnl")), s)
     s = s.replace("aː", "ɑː")  # a few gold entries write aː for long a
     for a, b in PAIRS:
         s = s.replace(a, b)

@@ -1,0 +1,134 @@
+// Koorete (southern Ethiopia), the Latin spelling.
+// Source, read 2026-12-23: https://en.wikipedia.org/wiki/ISO_639:kqy: a table of letters and sounds: bh ɓ, dh ɗ, sh ʃ, zh ʒ, s' sʼ, sh' ʃʼ, k' kʼ, ' ʔ; doubled letters are long. s z s' sh zh sh' after m n r l are t͡s d͡z t͡sʼ t͡ʃ d͡ʒ t͡ʃʼ.
+// ch ts dz ts' are not in the table; they are read t͡ʃ t͡s d͡z t͡sʼ for the number words. Tone is not written.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Koorete.htm (L. Hoeft), in IPA there, spelled here by us: 1 to 30, the tens, 100, 200, 1000, 2000. 31 to 99 are built like 21; all other numbers are read in Amharic.
+// No word for zero was found. 0 is read in Amharic; this is our choice, no source for the language says so.
+name = Koorete
+alias = koyra koorete-et amaarro
+script = Latn
+numbers = am
+status = unmeasured
+thousands = ,
+apostrophe = ʼ
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[classes]
+SS = m n r l
+
+[pre]
+[ʼ’ʻ‘ꞌ`´] > '
+[áàâǎāă] > a
+[éèêěē] > e
+[íìîǐī] > i
+[óòôǒō] > o
+[úùûǔū] > u
+[́̀̄̂̌] > 0
+sh > ch / {SS}_
+zh > j / {SS}_
+s > ts / {SS}_
+z > dz / {SS}_
+
+[map]
+a > a
+aa > aː
+e > e
+ee > eː
+i > i
+ii > iː
+o > o
+oo > oː
+u > u
+uu > uː
+b > b
+bb > bː
+bh > ɓ
+d > d
+dd > dː
+dh > ɗ
+f > f
+ff > fː
+g > ɡ
+gg > ɡː
+h > h
+k > k
+kk > kː
+k' > kʼ
+k'k' > kʼː
+l > l
+ll > lː
+m > m
+mm > mː
+n > n
+nn > nː
+p > p
+pp > pː
+r > ɾ
+rr > r
+s > s
+ss > sː
+sh > ʃ
+shsh > ʃː
+s' > sʼ
+sh' > ʃʼ
+t > t
+tt > tː
+w > w
+y > j
+yy > jː
+z > z
+zz > zː
+zh > ʒ
+ch > t͡ʃ
+ts > t͡s
+ts' > t͡sʼ
+dz > d͡z
+dzz > d͡zː
+j > d͡ʒ
+v > v
+' > ʔ
+ch' > t͡ʃʼ
+
+[stress]
+none
+
+[num]
+%spellout
+1: bidzzo
+2: lam'e
+3: haydze
+4: oydde
+5: ichiche
+6: izzufe
+7: laape
+8: hazzuppe
+9: odduppe
+10: tamme
+11: tamma>>
+20: lamtamme
+21: lamtamma>>
+30: haydzitamme
+31: haydzitamma>>
+40: oyditamme
+41: oyditamma>>
+50: ichichitamme
+51: ichichitamma>>
+60: izzuftamme
+61: izzuftamma>>
+70: laaptamme
+71: laaptamma>>
+80: hazzuftamme
+81: hazzuftamma>>
+90: odduftamme
+91: odduftamma>>
+100: ts'iitse
+101: =%none=
+200: lamts'iitse
+201: =%none=
+1000: kuma
+1001: =%none=
+2000: lam'kuma
+2001: =%none=

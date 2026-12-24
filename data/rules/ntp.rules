@@ -1,0 +1,131 @@
+// Northern Tepehuan (Ódami; Chihuahua, Mexico) in the SIL spelling: ʌ = [ɨ], c qu = [k], v = [v], j = [x], x = [ʃ], ñ, ch, doubled vowels long.
+// Sources: Wikipedia "Tepehuán language", Northern Tepehuan (sounds after Bascom 1982), es.wikipedia "Idioma tepehuano"; Numeralbank copy of Chan's "Numeral Systems of
+// the World's Languages", "Northern Tepehuan" (A. Carrillo and Z. Estrada 2009: v and b, x, doubled vowels in words). No page sets letters and sounds side by side:
+// they are paired by the five vowels (ʌ is the only letter left for [ɨ]) and by the Spanish values of the consonants.
+// t and d are palatal [tʲ dʲ] in some words: not shown. The accent is written rarely; no rule for stress was found: a mark only there.
+// The school spelling is read too (ï bh dh rh th k for ʌ v d l t c): "Vocabulario de apoyo a la escritura en la lengua ódami" (2015; in Spanish: the 28 letters; that ë ï bh dh rh th
+// stand for sounds unknown in Spanish, not which; https://site.inali.gob.mx/publicaciones/vocabulario_odami.pdf). They are paired with the older letters by the same words: ïmo ʌmo, bhaibuxthaama baivustaama,
+// and rh stands for the l of loans (Dorrorhi Dolores, papeerhi paper). ë is read e.
+// Numbers by twenties: the same list, "Tepehuan-Northern" (https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Tepehuan-Northern.htm), put into the spelling of
+// the texts (gooca, maacova and baivustaama occur there, the others do not). 31 to 39 and 41 to 99 between the tens are not listed there: formed by its rule. From 100 on
+// Spanish (siento, mil there). Zero is Spanish.
+name = Northern Tepehuan
+alias = odami ódami ntp-mx
+script = Latn
+thousands = ,
+numbers = es-419
+status = unmeasured
+
+[map]
+ï > ɨ
+ḯ > ˈɨ
+ïï > ɨː
+bh > v
+dh > d
+rh > l
+th > t
+a > a
+á > ˈa
+aa > aː
+áa > ˈaː
+aá > ˈaː
+e > e
+é > ˈe
+ee > eː
+i > i
+í > ˈi
+ii > iː
+íi > ˈiː
+ií > ˈiː
+o > o
+ó > ˈo
+oo > oː
+óo > ˈoː
+u > u
+ú > ˈu
+uu > uː
+úu > ˈuː
+ʌ > ɨ
+ʌ́ > ˈɨ
+ʌʌ > ɨː
+ʌ́ʌ > ˈɨː
+ɨ > ɨ
+ɨɨ > ɨː
+b > b
+c > k
+c > s / _[eiéí]
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+gu > ɡ / _[eiéí]
+h > 0
+j > x
+k > k
+l > l
+ll > j
+m > m
+n > n
+ñ > ɲ
+p > p
+qu > k / _[eiéí]
+q > k
+r > ɾ
+rr > r
+s > s
+sh > ʃ
+t > t
+v > v
+w > w
+x > ʃ
+y > j
+z > s
+ʼ > ʔ
+
+[stress]
+none
+
+[words]
+// Spanish "and"
+y i
+
+[num]
+%card
+1: ʌmo
+2: gooca
+3: vaica
+4: maacova
+5: taama
+6: naadami
+7: cuvaaracami
+8: mamacova
+9: tuvustama
+10: baivustaama
+11: baivustaama dan >%u>
+20: ʌmo cobai
+21/20: ʌmo codan >%u>
+30: ʌmo codan dam baivustaama
+31: ʌmo codan dam baivustaama dan >%u>
+40: goo cobai
+41/20: goo codan >%u>
+50: goo cobai dam baivustaama
+51: goo cobai dam baivustaama dan >%u>
+60: vai cobai
+61/20: vai codan >%u>
+70: vai cobai dam baivustaama
+71: vai cobai dam baivustaama dan >%u>
+80: maaco cobai
+81/20: maaco codan >%u>
+90: maaco cobai dam baivustaama
+91: maaco cobai dam baivustaama dan >%u>
+100: =%none=
+%u
+1: ʌmoco
+2: gooca
+3: vaica
+4: maacova
+5: taama
+6: naadami
+7: cuvaaracami
+8: mamacova
+9: tuvustama

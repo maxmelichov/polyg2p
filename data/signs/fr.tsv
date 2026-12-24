@@ -1,0 +1,56 @@
+# French (fr): signs, dates, times, codes and file names as they are spoken.
+key	words	note	source
+pm	plus ou moins	the name of the sign is plus-moins	fr.wikipedia Plus-moins; CLDR annotations fr (plus-moins)
+ge	supérieur ou égal à		CLDR annotations fr
+le	inférieur ou égal à		CLDR annotations fr
+gt	supérieur à		CLDR annotations fr
+lt	inférieur à		CLDR annotations fr
+ne	différent de		CLDR annotations fr has non égal; différent de is the school form
+approx	environ		CLDR annotations fr (environ)
+times	fois		CLDR annotations fr (fois)
+times_dim	par	50 × 20 × 2 = cinquante par vingt par deux	fr.wikipedia Croix de multiplication (se lit cinquante par vingt par deux)
+div	divisé par		CLDR annotations fr (diviser)
+eq	égal	also est égal à, égale	CLDR annotations fr
+plus	plus		CLDR annotations fr
+minus	moins		CLDR annotations fr
+hash	numéro	before a number; before a word: hashtag	CLDR annotations fr (numéro, dièse, croisillon)
+percent	pour cent	after the number	CLDR units fr
+permille	pour mille	after the number	CLDR units fr
+degc	degré Celsius|degrés Celsius	one|other, after the number; one also covers 0 and 1,5	CLDR units fr
+degf	degré Fahrenheit|degrés Fahrenheit	one|other, after the number	CLDR units fr
+deg	degré|degrés	one|other, after the number	CLDR units fr
+at	arobase		CLDR annotations fr; fr.wikipedia Arobase
+amp	et		CLDR annotations fr (et)
+slash	slash	Quebec: barre oblique	CLDR annotations fr, fr-CA
+underscore	tiret bas	also underscore	CLDR annotations fr; fr.wikipedia Tiret bas
+dot	point		CLDR annotations fr
+dash	-	silent in codes; named tiret when an address or a file name is spelled out	CLDR annotations fr (tiret)
+colon_scale	à	maps: au 1/25 000 is also said au vingt-cinq-millième; a ratio also de un à quatre	ordinary usage
+colon_score	à		ordinary usage
+range	à		ordinary usage
+range_date	du … au	du premier juillet au trente septembre	CLDR dates fr, interval Md
+range_cue	page;pages;chapitre;chapitres;ligne;lignes;numéro;numéros;article;articles;place;places;tome;tomes;semaine;semaines;années;versets	nouns that number things	ordinary usage
+ratio_cue	échelle;rapport;proportion;format;ratio		fr.wikipedia Échelle (proportion)
+sq2	mètre carré|mètres carrés	one|other	CLDR units fr
+cube	mètre cube|mètres cubes	one|other	CLDR units fr
+decimal	virgule		CLDR numbers fr
+thousands	space	U+202F, U+00A0 or a plain space; a point in older texts	CLDR numbers fr
+date_order	dmy	Canada writes 2026-12-05 (ymd) in tables	CLDR dates fr (dd/MM)
+date_form	{d} {month}[ {year}]	day one: premier	CLDR dates fr (d MMMM y)
+day_one	premier	le premier janvier; written 1er	ordinary usage
+months	janvier;février;mars;avril;mai;juin;juillet;août;septembre;octobre;novembre;décembre		CLDR dates fr
+weekdays	lun|lu=lundi;mar|ma=mardi;mer|me=mercredi;jeu|je=jeudi;ven|ve=vendredi;sam|sa=samedi;dim|di=dimanche		CLDR dates fr
+date_cue	le;du;au;dès le;avant le		ordinary usage
+time_full	{h} heure|{h} heures	1:00 = une heure; 21:00 = vingt et une heures; 12:00 = midi or douze heures; 0:00 = minuit	ordinary usage
+time_form	{h} heure {m}|{h} heures {m}	1:40 = une heure quarante	ordinary usage
+time_zero	minuit {m}	also zéro heure {m}	fr.wikipedia Heure (minuit quatre)
+time_cue	à;dès;vers;jusqu'à	French writes 19 h 30 or 19:30, a point is rare: only with a second sign that it is a time	ordinary usage
+hour_word	h;heure;heures	stands between hours and minutes: 19 h 30, 19h30	ordinary usage
+duration_form	{m} minutes {s} secondes	one: minute, seconde; hours: heure, heures (all feminine)	CLDR units fr
+half	un demi	after a whole number: et demi, et demie	ordinary usage
+quarter	un quart		ordinary usage
+threequarter	trois quarts		ordinary usage
+number_abbr	n°=numéro;N°=numéro;nº=numéro;no=numéro;n°s=numéros;№=numéro	no only before a digit	fr.wiktionary n°
+abbr	M.=monsieur;MM.=messieurs;Mme=madame;Mlle=mademoiselle;Dr=docteur;Pr=professeur;Me=maître;Mgr=monseigneur;St=saint;Ste=sainte;art.=article;chap.=chapitre;p.=page;vol.=volume;tél.=téléphone;env.=environ;bd=boulevard;boul.=boulevard;av.=avenue;réf.=référence;etc.=et cetera;cf.=confer;p. ex.=par exemple;c.-à-d.=c'est-à-dire;av. J.-C.=avant Jésus-Christ;apr. J.-C.=après Jésus-Christ;ap. J.-C.=après Jésus-Christ	dép. = département: no page found; pH by letters: pé hache	fr.wiktionary, the page of each short form
+million_abbr	M=million|millions;Md=milliard|milliards;Mrd=milliard|milliards;Mds=milliards;bn=milliard|milliards;G=milliard|milliards;k=mille	de before the money name: trois virgule cinq milliards d'euros; M$ and G$ in Canada	CLDR numbers fr, long compact forms
+ext_said	zip=zip;gif=gif	exe: no page found; txt, pdf by letters	fr.wiktionary zip, gif

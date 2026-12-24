@@ -11,4 +11,5 @@ def collapse(s):
     # o before a syllable with i, u or a closed o: ɔ in the published descriptions (kɔri), written o or ɔ by the entries
     # (t͡ʃɔkɔt but bobɔt, kori)
     s = re.sub("o(?=[^aeiouəɔ]+(?:[iu]|ɔ[^aeiouəɔ]))", "ɔ", s)
-    return s
+    # n before c, j: written n by some entries (as in collapse_jv.py)
+    return s.replace("ɲtʃ", "ntʃ").replace("ɲdʒ", "ndʒ")

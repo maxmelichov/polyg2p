@@ -92,6 +92,8 @@ def build_en(work, out):
         if line.strip() and not line.startswith("#"):
             w, e = line.rstrip("\n").split("\t")
             fix[w] = unicodedata.normalize("NFD", e)
+    # readings that outvote CMUdict's first one (tools/en_vote.py)
+    vote = dict(l.rstrip("\n").split("\t") for l in open(os.path.join(HERE, "en_vote.tsv"), encoding="utf8"))
     with open(tsv, "w", encoding="utf8") as f, open(os.path.join(work, "en_train.tsv"), "w", encoding="utf8") as t:
         for w, prons in lex.items():
             vs = []
@@ -101,6 +103,9 @@ def build_en(work, out):
                     e = second_stress(w, e, lex, tails)
                 if e not in vs:
                     vs.append(e)
+            if w in vote and w not in fix:
+                e = second_stress(w, vote[w], lex, tails)
+                vs = [e] + [v for v in vs if v != e]
             if w in fix:
                 vs = [fix[w]] + [v for v in vs if v != fix[w]]
             elif re.search(r"[bpkgdtfs]ling$", w) and len(vs) > 1 and any("əl" not in v for v in vs):

@@ -1,0 +1,92 @@
+// Logooli (Lulogooli, Maragoli; Kenya), the usual spelling with the letters of Swahili.
+// Sources, read 2026-12-23: https://logoori.netlify.app/writingthelogoorilanguage (D. Odden: seven vowels in five letters, i for i and ɪ, u for u and ʊ; long vowels doubled; ny ɲ; tone never written; l and r not told apart by all writers).
+// A single l is said like r, ll is a clear l there. The page has no table of consonants: ch j sh ts dz kw gw ng' v z are read as in Swahili and its neighbours, our reading.
+// Vowels before m n with a consonant are mostly long, by a rule the first source calls very complicated: not shown. e and o are ɛ and ɔ in most descriptions of the seven vowels; the sources here name no sign, so e o.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Logooli.htm (C. Kendall): 1 to 30, the tens, 100, 200, 1000, 2000, from six on Swahili words; 300 and more and what follows a hundred are our guess.
+// No word for zero was found. 0 is read in Swahili; this is our choice, no source for the language says so.
+// The count follows the word for thousand, so 10,001 would sound like 11,000: above 10,000 only round thousands have words here, the others are read in Swahili.
+name = Logooli
+alias = maragoli lulogooli logoori luragooli
+script = Latn
+numbers = sw
+status = unmeasured
+thousands = ,
+
+[pre]
+[áàâǎāă] > a
+[éèêěē] > e
+[íìîǐī] > i
+[óòôǒō] > o
+[úùûǔū] > u
+[́̀̄̂̌] > 0
+[’ʻ‘ꞌ`´'] > ʼ
+
+[map]
+a > a
+aa > aː
+e > e
+ee > eː
+i > i
+ii > iː
+o > o
+oo > oː
+u > u
+uu > uː
+b > b
+ch > t͡ʃ
+d > d
+dz > d͡z
+f > f
+g > ɡ
+gw > ɡʷ
+h > h
+j > d͡ʒ
+k > k
+kw > kʷ
+l > ɾ
+ll > lː
+lʼl > lː
+m > m
+n > n
+ny > ɲ
+ngʼ > ŋ
+p > p
+r > ɾ
+s > s
+sh > ʃ
+t > t
+ts > t͡s
+v > v
+w > w
+y > j
+z > z
+n > ŋ / _[gk]
+ʼ > 0
+
+[stress]
+none
+
+[num]
+%spellout
+1: ndala
+2: zivili
+3: zivaga
+4: zine
+5: zitano
+6: sita
+7: saba
+8: munane
+9: tisa
+10: likomi
+11: ilikomi na >>
+20: amakomi gavili[ na >>]
+30: amakomi gavaga[ na >>]
+40: amakomi gane[ na >>]
+50: amusini[ na >>]
+60: amakomi <<[ na >>]
+100: imia[ na >>]
+200: izimia <<[ na >>]
+1000: elefu ndala[ na >>]
+2000: izielefu <<[ na >>]
+10001: =%none=
+11000/1000: izielefu <<

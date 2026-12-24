@@ -1,0 +1,8 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/mua.tsv; number words: data/rules/mua.rules)
+1	3 & 5	sai ne dappe	rows amp
+2	15/03/2026	jemma tətəl dappe Cokcwaklii ujenere gwa ne jemma gwa tətəl yea	rows date_order date_form months
+2	Date: 25/12	Date: jemma gwa tətəl dappe Fĩi Yuru	rows date_order date_form months
+2	18/01	jemma tətəl namma Fĩi Loo	rows date_order date_form months
+2	20/07/1998	jemma gwa Mamǝŋgwãalii ujenere ne temere doraŋ ne jemma doraŋ tətəl namma	rows date_order date_form months
+9	5 €	dappe solai Euro	rows eur
+9	20 €	jemma gwa solai Euro	rows eur

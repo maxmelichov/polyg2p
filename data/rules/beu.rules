@@ -1,0 +1,74 @@
+// Blagar, islands of Pantar and Pura, Indonesia.
+// Sources: Wikipedia "Blagar language" (after H. Steinhauer): two alphabets with the sound of each letter. The common one has the 26 letters, ng and sy; the phonemic one adds bʼ ɓ,
+// q ʔ and writes w as v. "Numeral Systems of the World's Languages" (E. Chan); data H. Steinhauer: numbers of the Dolap dialect.
+// No source describes the stress.
+// The spelling hides ɓ and ʔ in the common spelling, and the stress.
+// 0 is read in Indonesian; this is our choice, no source for the language says so.
+name = Blagar
+script = Latn
+numbers = id
+status = unmeasured
+apostrophe = ʼ always
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[pre]
+ꞌ > ʼ
+
+[map]
+a > a
+aa > aː
+b > b
+bʼ > ɓ
+c > t͡ʃ
+d > d
+e > e
+ee > eː
+f > f
+g > ɡ
+h > h
+i > i
+ii > iː
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+o > o
+oo > oː
+p > p
+q > ʔ
+r > r
+s > s
+sy > ʃ
+t > t
+u > u
+uu > uː
+v > v
+w > w
+y > j
+z > z
+ʼ > ʔ
+x > k s
+
+[stress]
+none
+
+[num]
+// no word for 0 was found
+1: nu
+2: aru
+3: tue
+4: bʼuta
+5: ising
+6: taling
+7: bʼititu
+8: tuaru
+9: turinu
+10: qari <<[ belta >>]
+100: ratu <<[ >>]
+1000: ribu <<[ >>]

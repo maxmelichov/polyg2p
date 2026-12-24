@@ -13,6 +13,9 @@ gold = urd_arab_broad
 decimal = َشٲرِيٲ
 minus = مَنفې
 thousands = ,
+dot = ڈٲٹ
+times = ضَرب
+over = تَقسېم
 
 [classes]
 A = َ ِ ُ ٰ
@@ -26,11 +29,43 @@ C = b p t ʈ s ɟ c h x d ɖ z ɾ ɽ ʒ ʃ ɣ f q k ɡ l m n ʋ j ŋ ɲ bʰ pʰ 
 ي > ی / #_#
 (ي|ى) > ی / _##
 ك > ک
+(ة|ۃ)ً > تً
 (ه|ة|ۃ|ۂ) > ہ
+// the tanwin of the author and what is read for its alef are one ending, on either side (لطفاً, لطفًا)
+(ٱ|ٲ|ا)ً > ٱ
+ً(ٱ|ٲ|ا) > ٱ
 {A}ّ > ّ{A}
 {K}ّ > {K}{K}
 ‌ > 0
 ـ > 0
+// Where the spelling or the shape of the word says more than the reading of the single letters:
+// alif or ain at the start carries a vowel; ɪ in the pattern iftiʿāl (اعتراضوں)
+0 > ِ / #ٮ_({K}|ٮ)تِ{K}ٲ
+0 > َ / #ٮ_{K} | #ٮ_ٮ~{A}
+// ع or hamza between a first consonant and ا keeps two syllables (معاف طعام)
+0 > َ / #[بپتٹثجچحدڈذرڑزژسشصضطظفقکگلمن]_ٮٲ
+// ائ and اع before a consonant: a second syllable in ɪ (قائد شاعر سائنس)
+0 > ِ / {*}ٲٮ_~[يڤتظ]{K}
+// a stop and ہ are two consonants (an aspirate has ھ): ڈہرکی
+0 > َ / #[بپتٹجچدڈکگ]_ہ{A}
+// feminines in -at keep it before the endings: قدرتوں qʊdɾətoː̃, آفتوں; the letter before is never the s x ʃ of دوست رشتہ
+[َُِ] > 0 / {A}({K}|ٮ|ہ)_[بجحدذرزصضطظعغقکگلمنڤيہٮثف]ت(ۆں|ۆ|ےں|ېں)#
+0 > َ / {A}ّ?({K}|ٮ|ہ)({K}|ٮ|ہ)_ت(ۆں|ۆ|ےں|ېں)#
+0 > َ / [ٲېےۓۆۏۇ][بجحدذرزصضطظعغقکگلمنڤيہٮث]_ت(ۆں|ۆ|ےں|ېں)# | ~يٲف_ت(ۆں|ۆ|ےں|ېں)#
+0 > َ / [ٲېےۓۆۏۇَُِ]{*}*[َُِ]ف_ت(ۆں|ۆ|ےں|ېں)#
+// so do other nouns before the oblique plural, where the two consonants could not end a word: بادلوں ٹیچروں دشمنوں
+0 > َ / [ٲېےۓۆۏۇ][بپتٹجچدڈذزقکگ]_[رلنم]ۆں#
+0 > َ / {A}{K}?[ہدشمک]_نۆں#
+// the plural of the feminine is in eː̃, the oblique plural in oː̃
+ې > ے / ت_ں#
+ۇ > ۆ / {A}{*}*ٲ_ں#
+// -gī on a word in silent ہ: آلودگی, زندگیاں
+ِ > َ / [ٲېےۓۆۏۇَُِ]{*}*{K}_گ(ې|ِيٲں|ِيۆں?)#
+0 > َ / [ٲېےۓۆۏۇَُِ]{*}*[دت]_گ(ې|ِيٲں|ِيۆں?)#
+// mufāʿala(t) and mutafaʿʿil have a: مناسبت معاملہ متفرق
+ِ > َ / #م(({K}|ڤ)ُ|ُ({K}|ٮ)|ٮُ|ُ)ٲ{K}_~ي{K}(ٲ|ے|َت|ٲت)#
+0 > َ / #م(({K}|ڤ)ُ|ُ({K}|ٮ)|ٮُ|ُ)ٲ{K}_~ي{K}(ٲ|ے|ٲت)#
+ِ > َ / #مُت_{K}َ{K}ّ?ِ
 
 [map]
 ب > b
@@ -106,10 +141,10 @@ C = b p t ʈ s ɟ c h x d ɖ z ɾ ɽ ʒ ʃ ɣ f q k ɡ l m n ʋ j ŋ ɲ bʰ pʰ 
 ا > 0 / #_[َُِ] | #_[ویې]
 ا > ə / #_{K}
 خوا > xaː
-و > ʋ / #_ | _[َُِٰ] | [اٲآی]_ | _[اٲآیے]
+و > ʋ / #_ | _[َُِٰٱً] | [اٲآی]_ | _[اٲآیے]
 و > oː
 ی > iː
-ی > j / #_ | _[َُِٰ] | [اٲآ]_ | _[اٲآ]
+ی > j / #_ | _[َُِٰٱً] | [اٲآ]_ | _[اٲآ]
 ہ > aː / {K}_#
 ئ > 0
 ؤ > oː
@@ -122,6 +157,10 @@ C = b p t ʈ s ɟ c h x d ɖ z ɾ ɽ ʒ ʃ ɣ f q k ɡ l m n ʋ j ŋ ɲ bʰ pʰ 
 0 > ə / #[zmnlɾxqhɡtdʋ]_[lmnhtdzqxʃsbkpfɡ]
 // the a of -at in the plural (طاقتوں) and of -agī (زندگی), which Hindi spelling hides
 0 > ə / {L}[qhɾzlmnɡdjʋkb]_toːɴ# | {L}[qhɾzlmnɡdjʋkb]_teːɴ# | d_ɡiː#
+// between a long vowel and a voiceless stop the nasal is in the vowel (کھینچنا kʰẽːcnaː, اونٹ ũːʈ), before a voiced one it is a consonant (چاند);
+// Masica 1991, p. 117, in Wikipedia "Hindustani phonology"; ہونٹ and loan words with t k are left to the reading model
+n > ɴ / (aː|iː|uː|eː|ɛː|oː|ɔː)_(c|cʰ|ʈ|ʈʰ)
+n > ɴ / (aː|iː|uː|eː|ɛː|oː|ɔː)_(p|pʰ)~uː
 // the nasal vowels
 aːɴ > ã
 iːɴ > ĩ

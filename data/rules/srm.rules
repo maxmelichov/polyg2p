@@ -1,0 +1,240 @@
+// Saramaccan (Suriname, French Guiana), the spelling with ë and ö.
+// Sources: S. Rountree, The Phonological Structure of Stems in Saramaccan, and J. Grimes, Orthographies, both in Languages of the Guianas (1972; archive.org, Rosetta Project, https://archive.org/details/rosettaproject_srm_phon-1 and .../rosettaproject_srm_ortho-1); Wikipedia (Dutch) "Saramaccaans" (alphabet, nasal vowels, numbers 1 to 10); Wikipedia "Saramaccan language" (letters and sounds); APiCS Online, survey chapter "Saramaccan" (https://apics-online.info/surveys/3).
+// ë is ɛ, ö ɔ. A doubled vowel is long, a tripled one a long vowel and one more syllable (baaa).
+// n or m after a vowel: a nasal consonant before p t k z, else the vowel is nasal (wan wã, sinkii siŋkii, fense fɛ̃se). mb nd ndj ng ngb belong to the next syllable and do not make it nasal.
+// tj dj nj are c ɟ ɲ, kp gb and gw kw as written (they vary). Tone: an acute accent is high ˥. Most texts have no accents; an unmarked vowel gets no tone sign.
+// Numbers: as the New Testament in this language writes them in words (as Matthew 14:17, 15:36, Luke 2:37, John 5:5, 21:11, Acts 27:37, Revelation 13:18,
+// Matthew 28:16, Luke 13:4; https://ebible.org/details.php?id=srmNT), put together by the same pattern. Nine is also nëni. 17 and 19 are formed like 14, 15,
+// 16 and 18, and 21 to 29 like 38 and 46. Zero is read in Dutch.
+name = Saramaccan
+alias = saramaccaans saamaka saamaka-tongo srm-sr
+script = Latn
+numbers = nl
+status = unmeasured
+
+[classes]
+V = a e ë i o ö u á é ë́ í ó ö́ ú
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[pre]
+è > ë
+ê > ë
+ò > ö
+ô > ö
+
+[map]
+a > a
+á > a ˥
+aa > aː
+áá > aː ˥
+áa > aː ˥˩
+aá > aː ˩˥
+e > e
+é > e ˥
+ee > eː
+éé > eː ˥
+ée > eː ˥˩
+eé > eː ˩˥
+ë > ɛ
+ë́ > ɛ ˥
+ëë > ɛː
+ë́ë́ > ɛː ˥
+ë́ë > ɛː ˥˩
+ëë́ > ɛː ˩˥
+i > i
+í > i ˥
+ii > iː
+íí > iː ˥
+íi > iː ˥˩
+ií > iː ˩˥
+o > o
+ó > o ˥
+oo > oː
+óó > oː ˥
+óo > oː ˥˩
+oó > oː ˩˥
+ö > ɔ
+ö́ > ɔ ˥
+öö > ɔː
+ö́ö́ > ɔː ˥
+ö́ö > ɔː ˥˩
+öö́ > ɔː ˩˥
+u > u
+ú > u ˥
+uu > uː
+úú > uː ˥
+úu > uː ˥˩
+uú > uː ˩˥
+aaa > aː a
+eee > eː e
+ëëë > ɛː ɛ
+iii > iː i
+ooo > oː o
+ööö > ɔː ɔ
+uuu > uː u
+// the second vowel of a syllable is i or u
+ai > a i̯
+ái > a i̯ ˥˩
+au > a u̯
+áu > a u̯ ˥˩
+ei > e i̯
+éi > e i̯ ˥˩
+ëi > ɛ i̯
+ë́i > ɛ i̯ ˥˩
+oi > o i̯
+ói > o i̯ ˥˩
+ou > o u̯
+óu > o u̯ ˥˩
+öi > ɔ i̯
+ö́i > ɔ i̯ ˥˩
+öu > ɔ u̯
+ö́u > ɔ u̯ ˥˩
+b > b
+d > d
+f > f
+g > ɡ
+h > h
+hw > ʍ
+j > j
+k > k
+kp > k͡p
+gb > ɡ͡b
+l > l
+m > m
+n > n
+p > p
+s > s
+t > t
+v > v
+w > w
+z > z
+tj > c
+dj > ɟ
+nj > ɲ
+ndj > n ɟ
+ng > ŋ ɡ
+ngb > ŋ ɡ͡b
+mb > m b
+nd > n d
+n > ŋ / _k
+n > m / _p
+an > ã / _(#|[fslvwhm]|n)
+am > ã / _(#|[fslvwhm]|n)
+án > ã ˥ / _(#|[fslvwhm]|n)
+ám > ã ˥ / _(#|[fslvwhm]|n)
+aan > ãː / _(#|[fslvwhm]|n)
+aam > ãː / _(#|[fslvwhm]|n)
+áán > ãː ˥ / _(#|[fslvwhm]|n)
+áám > ãː ˥ / _(#|[fslvwhm]|n)
+áan > ãː ˥˩ / _(#|[fslvwhm]|n)
+áam > ãː ˥˩ / _(#|[fslvwhm]|n)
+aán > ãː ˩˥ / _(#|[fslvwhm]|n)
+aám > ãː ˩˥ / _(#|[fslvwhm]|n)
+en > ẽ / _(#|[fslvwhm]|n)
+em > ẽ / _(#|[fslvwhm]|n)
+én > ẽ ˥ / _(#|[fslvwhm]|n)
+ém > ẽ ˥ / _(#|[fslvwhm]|n)
+een > ẽː / _(#|[fslvwhm]|n)
+eem > ẽː / _(#|[fslvwhm]|n)
+één > ẽː ˥ / _(#|[fslvwhm]|n)
+éém > ẽː ˥ / _(#|[fslvwhm]|n)
+éen > ẽː ˥˩ / _(#|[fslvwhm]|n)
+éem > ẽː ˥˩ / _(#|[fslvwhm]|n)
+eén > ẽː ˩˥ / _(#|[fslvwhm]|n)
+eém > ẽː ˩˥ / _(#|[fslvwhm]|n)
+ën > ɛ̃ / _(#|[fslvwhm]|n)
+ëm > ɛ̃ / _(#|[fslvwhm]|n)
+ë́n > ɛ̃ ˥ / _(#|[fslvwhm]|n)
+ë́m > ɛ̃ ˥ / _(#|[fslvwhm]|n)
+ëën > ɛ̃ː / _(#|[fslvwhm]|n)
+ëëm > ɛ̃ː / _(#|[fslvwhm]|n)
+ë́ë́n > ɛ̃ː ˥ / _(#|[fslvwhm]|n)
+ë́ë́m > ɛ̃ː ˥ / _(#|[fslvwhm]|n)
+ë́ën > ɛ̃ː ˥˩ / _(#|[fslvwhm]|n)
+ë́ëm > ɛ̃ː ˥˩ / _(#|[fslvwhm]|n)
+ëë́n > ɛ̃ː ˩˥ / _(#|[fslvwhm]|n)
+ëë́m > ɛ̃ː ˩˥ / _(#|[fslvwhm]|n)
+in > ĩ / _(#|[fslvwhm]|n)
+im > ĩ / _(#|[fslvwhm]|n)
+ín > ĩ ˥ / _(#|[fslvwhm]|n)
+ím > ĩ ˥ / _(#|[fslvwhm]|n)
+iin > ĩː / _(#|[fslvwhm]|n)
+iim > ĩː / _(#|[fslvwhm]|n)
+íín > ĩː ˥ / _(#|[fslvwhm]|n)
+íím > ĩː ˥ / _(#|[fslvwhm]|n)
+íin > ĩː ˥˩ / _(#|[fslvwhm]|n)
+íim > ĩː ˥˩ / _(#|[fslvwhm]|n)
+iín > ĩː ˩˥ / _(#|[fslvwhm]|n)
+iím > ĩː ˩˥ / _(#|[fslvwhm]|n)
+on > õ / _(#|[fslvwhm]|n)
+om > õ / _(#|[fslvwhm]|n)
+ón > õ ˥ / _(#|[fslvwhm]|n)
+óm > õ ˥ / _(#|[fslvwhm]|n)
+oon > õː / _(#|[fslvwhm]|n)
+oom > õː / _(#|[fslvwhm]|n)
+óón > õː ˥ / _(#|[fslvwhm]|n)
+óóm > õː ˥ / _(#|[fslvwhm]|n)
+óon > õː ˥˩ / _(#|[fslvwhm]|n)
+óom > õː ˥˩ / _(#|[fslvwhm]|n)
+oón > õː ˩˥ / _(#|[fslvwhm]|n)
+oóm > õː ˩˥ / _(#|[fslvwhm]|n)
+ön > ɔ̃ / _(#|[fslvwhm]|n)
+öm > ɔ̃ / _(#|[fslvwhm]|n)
+ö́n > ɔ̃ ˥ / _(#|[fslvwhm]|n)
+ö́m > ɔ̃ ˥ / _(#|[fslvwhm]|n)
+öön > ɔ̃ː / _(#|[fslvwhm]|n)
+ööm > ɔ̃ː / _(#|[fslvwhm]|n)
+ö́ö́n > ɔ̃ː ˥ / _(#|[fslvwhm]|n)
+ö́ö́m > ɔ̃ː ˥ / _(#|[fslvwhm]|n)
+ö́ön > ɔ̃ː ˥˩ / _(#|[fslvwhm]|n)
+ö́öm > ɔ̃ː ˥˩ / _(#|[fslvwhm]|n)
+öö́n > ɔ̃ː ˩˥ / _(#|[fslvwhm]|n)
+öö́m > ɔ̃ː ˩˥ / _(#|[fslvwhm]|n)
+un > ũ / _(#|[fslvwhm]|n)
+um > ũ / _(#|[fslvwhm]|n)
+ún > ũ ˥ / _(#|[fslvwhm]|n)
+úm > ũ ˥ / _(#|[fslvwhm]|n)
+uun > ũː / _(#|[fslvwhm]|n)
+uum > ũː / _(#|[fslvwhm]|n)
+úún > ũː ˥ / _(#|[fslvwhm]|n)
+úúm > ũː ˥ / _(#|[fslvwhm]|n)
+úun > ũː ˥˩ / _(#|[fslvwhm]|n)
+úum > ũː ˥˩ / _(#|[fslvwhm]|n)
+uún > ũː ˩˥ / _(#|[fslvwhm]|n)
+uúm > ũː ˩˥ / _(#|[fslvwhm]|n)
+// letters of names
+c > k
+q > k
+r > r
+x > k s
+y > j
+
+[stress]
+none
+
+[num]
+%card
+1: wan
+2: tu
+3: dii
+4: fö
+5: feifi
+6: sikisi
+7: sëbën
+8: aiti
+9: nëigi
+10: teni
+11: ëlufu
+12: tuwalufu
+13: teni-a->>
+20: tuwenti[-ku->>]
+30: diiteni[-ku->>]
+40: föteni[-ku->>]
+50: feifiteni[-ku->>]
+60: sikisiteni[-ku->>]
+70: sëbënteni[-ku->>]
+80: aititeni[-ku->>]
+90: nëigiteni[-ku->>]
+100: << höndö[ ku >>]
+1000: << dusu[ ku >>]
+1000000: =%none=

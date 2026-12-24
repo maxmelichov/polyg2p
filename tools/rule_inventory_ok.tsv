@@ -1,0 +1,103 @@
+# differences between rule files and PHOIBLE 2.0 that were looked at on 2026-12-22 (tools/rule_inventory.py): code, side, sounds, reason
+ace	missing	ə̃	allophone, or a phoneme that PHOIBLE lists only with its host sound
+ale	missing	j̥ ʒ	PHOIBLE describes another dialect or an older analysis
+alr	extra	q ʕ s	another symbol for the same sound
+alr	missing	qˤ ʡˤ	another symbol for the same sound
+awa	extra	ə dʒ	another symbol for the same sound
+awa	missing	æ ɳ	PHOIBLE describes another dialect or an older analysis
+ay	extra	e	lowered i u beside a uvular
+bho	extra	h	another symbol for the same sound
+bho	missing	ũ ɟʰ	PHOIBLE describes another dialect or an older analysis
+bin	missing	ɽ	PHOIBLE describes another dialect or an older analysis
+brx	extra	ɯ kʰ	another symbol for the same sound
+bua	extra	ɡ t	voicing written b d ɡ, PHOIBLE writes lenis and aspirated stops
+bua	missing	tʲʰ ɴ	another symbol for the same sound
+bug	missing	dʒ	another symbol for the same sound
+ce	missing	pʰ tʰ	another symbol for the same sound
+ch	missing	ɽ	PHOIBLE describes another dialect or an older analysis
+chr	extra	tʰ	another symbol for the same sound
+ctd	missing	ts	another symbol for the same sound
+cv	missing	ø	PHOIBLE describes another dialect or an older analysis
+ddo	extra	eˤ aˤ oˤ f æ iˤ uˤ	pharyngealised vowels, in PHOIBLE a feature of the consonant
+ddo	missing	qˤ qˤʼ ʡ	pharyngealised vowels, in PHOIBLE a feature of the consonant
+dz	missing	b d dz dʒ l̥ ɖ ɡ	voiced stops are written with the ring of the devoiced ones
+fj	extra	tʃ	t before i in the speech of the west and of the towns
+fj	missing	ɰ	another symbol for the same sound
+fo	extra	tʃ	another symbol for the same sound
+frr	missing	ɲ ʎ	PHOIBLE describes another dialect or an older analysis
+fur	missing	ʃ	PHOIBLE describes another dialect or an older analysis
+gd	extra	ɲ	another symbol for the same sound
+gd	missing	pʲʰ ðʲ	another symbol for the same sound
+gld	missing	v	another symbol for the same sound
+hai	extra	ɡ	another symbol for the same sound
+hai	missing	p	only in loans
+hop	extra	tʃ	k before i of the text source
+hop	missing	j̥ m̥ n̥ ŋ̥	PHOIBLE describes another dialect or an older analysis
+ii	missing	l̩ m̩ v̩ y z̩ z̩ˠ ø ʒ̩	the buzzing vowels are written with vowel letters
+inh	extra	ʕ	another symbol for the same sound
+kaa	extra	ə e	letters of loans and names in the text
+kaa-cyrl	extra	e	another symbol for the same sound
+kac	extra	ə ʒ	another symbol for the same sound
+kac	missing	R	PHOIBLE describes another dialect or an older analysis
+kea	missing	ɟ	another symbol for the same sound
+kgp	extra	f	another symbol for the same sound
+kjh	extra	ə	another symbol for the same sound
+kpy	extra	ə ʕ æ	another symbol for the same sound
+kru	missing	ə	PHOIBLE describes another dialect or an older analysis
+ksw	extra	d b	another symbol for the same sound
+ksw	missing	ɓ ɗ	another symbol for the same sound
+kum	extra	k ɢ	к х as in the source of the file; къ is ɢ at the start of a word
+kum	missing	ʕ	in Arabic words only
+kwk	extra	kʷ qʷ lˀ mˀ nˀ wˀ jˀ ɡ k kʼ z	another symbol for the same sound
+kwk	missing	tʃ tʃʰ tʃʼ ɟ	PHOIBLE describes another dialect or an older analysis
+lbe	extra	ø	another symbol for the same sound
+lep	extra	ʔ ɯ tʰ	another symbol for the same sound
+lep	missing	z	PHOIBLE describes another dialect or an older analysis
+lg	extra	r	r is the allophone of l after e i
+ln	extra	ɡ	another symbol for the same sound
+lut	extra	l	another symbol for the same sound
+mag	missing	ɟʰ	PHOIBLE describes another dialect or an older analysis
+mai	extra	f	letters of loans and names in the text
+mai	missing	æ ŋ	PHOIBLE describes another dialect or an older analysis
+mfe	missing	j̃ æ̃	PHOIBLE describes another dialect or an older analysis
+mg	missing	j	PHOIBLE describes another dialect or an older analysis
+mrj	extra	ə	another symbol for the same sound
+mrj	missing	f x	letters of loans and names in the text
+nds	extra	ø y	PHOIBLE describes another dialect or an older analysis
+nds	missing	æ ɲ ʒ	PHOIBLE describes another dialect or an older analysis
+nia	extra	l	PHOIBLE describes another dialect or an older analysis
+oj	missing	u	o covers u
+one	extra	ũ	another symbol for the same sound
+one	missing	ɯ̃ ɰ	another symbol for the same sound
+pag	extra	ɯ	another symbol for the same sound
+pon	missing	ʈʃ	another symbol for the same sound
+pwn	extra	s ɭ z	PHOIBLE describes another dialect or an older analysis
+pwn	missing	ɺ	another symbol for the same sound
+qu	extra	x	q at the end of a syllable
+qui	extra	e o f m n r v z	the long vowel and letters of loans; the language has no nasals
+quy	extra	x e o	q is χ in Ayacucho; e o beside it and in loans
+quy	missing	q	q is χ in Ayacucho
+raj	missing	dz mʰ ts	PHOIBLE describes another dialect or an older analysis
+rm	missing	dz ɟ	PHOIBLE describes another dialect or an older analysis
+rue	missing	ɖʒ ɲ ʈʃ	another symbol for the same sound
+rut	extra	o aˤ ɯˤ ʒ f æ y uˤ iˤ	pharyngealised vowels, in PHOIBLE a feature of the consonant
+rut	missing	kʷʰ qʷʰ qʷˤʰ qˤʰ v xʷˤ ɢʷˤ ʁʷˤ	pharyngealised vowels, in PHOIBLE a feature of the consonant; labialised sounds are not in the letters read here
+sma	extra	æ	another symbol for the same sound
+sma	missing	b bʲ d dz dzʲ dʒ dʲ ɡ ɡʲ	b d ɡ are written p t k, the language has no voicing
+sms	missing	w	another symbol for the same sound
+so	missing	kʰ tʃ tʰ æ ø ɢ	another symbol for the same sound
+tig	missing	tsʼ	another symbol for the same sound
+tli	missing	b dz pʼ ɡʷ ɢ ɢʷ	plain stops are written without voice
+to	extra	l	another symbol for the same sound
+to	missing	ɺ	another symbol for the same sound
+tt	extra	æ	ä is æ
+ug-latn	missing	ts v æ	ts is s, v is w in the standard
+vep	missing	ɟ ɯ	PHOIBLE describes another dialect or an older analysis
+yrl	missing	j̃ tʃ	PHOIBLE describes another dialect or an older analysis
+yua	extra	ɓ	another symbol for the same sound
+zai	extra	b ʔ ɡ d dʒ z ʒ	the lenis row of the consonants
+zun	extra	tʃ ts r f v	letters of loans and names in the text
+zza	missing	sˤ ɯ	PHOIBLE describes another dialect or an older analysis
+bua	missing	pʰ pʲʰ	p is only in loans
+lhu	extra	ɲ ʒ	n before i is ɲ and y is ʑ in the table the file follows
+rut	missing	kʷʼ	labialised sounds are written with в after the letter and read as two

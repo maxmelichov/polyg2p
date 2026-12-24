@@ -1,0 +1,12 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+ge	unknown	name of the sign or unclear: बृहत् व समतुल्य	CLDR 50 common/annotations/sa.xml
+minus	ऋण		data/rules/sa.rules
+amp	तथा		CLDR 50 common/main/sa.xml; data/rules/sa.rules
+decimal	दशमलव		data/rules/sa.rules
+date_order	dmy		CLDR 50 common/main/sa.xml
+date_form	{d} {month}[ {year}]		data/dates.txt
+months	जनवरीमासः;फरवरीमासः;मार्चमासः;अप्रैलमासः;मईमासः;जूनमासः;जुलाईमासः;अगस्तमासः;सितंबरमासः;अक्तूबरमासः;नवंबरमासः;दिसंबरमासः		CLDR 50 common/main/sa.xml
+weekdays	सोम=सोमवासरः;मंगल=मंगलवासरः;बुध=बुधवासरः;गुरु=गुरुवासरः;शुक्र=शुक्रवासरः;शनि=शनिवासरः;रवि=रविवासरः		corrected: misprint; CLDR 50 common/main/sa.xml
+usd	डॉलर	CLDR: अमेरिकादेशः डॉलर	data/rules/sa.rules
+eur	यूरो	CLDR फिरङ्गिन् मुद्रा describes the money	ordinary usage
+gbp	पाउंड	CLDR: आङ्ग्लदेशीयः पाउंड	data/rules/sa.rules

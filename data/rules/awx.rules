@@ -1,0 +1,140 @@
+// Awara (Morobe Province, Papua New Guinea), the spelling of the Bible translation.
+// Sources: E. and S. Quigley, "The phonology and verbal system of Awara" (Pacific Linguistics 629; ANU repository: phonemes, table 11.1 with the letter of each, stress); Wikipedia "Awara
+// language" (alphabet); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Awara" (S. Quigley: number words).
+// ä is ʌ, x ɣ, ng ŋ, gw kw ngw ɡʷ kʷ ŋʷ; w writes the β that sounds w or v; l is l or a tap. Voiced stops are written with their nasal (mb nd ngg). i e u are ɪ ɛ ʊ before m, l and a
+// prenasalised stop. p t k are mildly aspirated at the start of a syllable (not written).
+// Stress: the first and every other syllable after it, the last of these strongest (gusikáyi, gäpmayí, béla); some words of two and three syllables have it on the second and are not known here.
+// Numbers from four on are the Tok Pisin ones in Awara form.
+name = Awara
+alias = awara
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a ä e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+O = a ʌ e ɛ i ɪ o u ʊ
+K = b d ɡ ɡʷ h k kʷ l m n ŋ ŋʷ p s t w ɣ j f d͡ʒ ɾ v z
+
+[map]
+a > a
+ä > ʌ
+e > e
+e > ɛ / _[ml]
+e > ɛ / _(nd|ngg)
+i > i
+i > ɪ / _[ml]
+i > ɪ / _(nd|ngg)
+o > o
+u > u
+u > ʊ / _[ml]
+u > ʊ / _(nd|ngg)
+b > b
+d > d
+g > ɡ
+gw > ɡʷ
+h > h
+k > k
+kw > kʷ
+l > l
+m > m
+n > n
+n > ŋ / _k
+ng > ŋ
+ngw > ŋʷ
+ngg > ŋ ɡ
+nggw > ŋ ɡʷ
+p > p
+s > s
+t > t
+w > w
+x > ɣ
+y > j
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+j > d͡ʒ
+q > k
+r > ɾ
+v > v
+z > z
+
+[stress]
+-1 / #{K}*({O}{K}*{O}{K}*)*_
+-2
+
+[num]
+%card
+0: siro
+1: gwendu
+2: gwenalä
+3: gwenalä gwendu
+4: popelä
+5: paipelä
+6: sikspelä
+7: sebenpelä
+8: etpelä
+9: nainpelä
+10: tenpelä
+11: elebenpelä
+12: twelpelä
+13: tetin
+14: potin
+15: piptin
+16: sikstin
+17: sebentin
+18: etin
+19: naintin
+20: twandi[>%bare>]
+30: teti[>%bare>]
+40: poti[>%bare>]
+50: pipti[>%bare>]
+60: siksti[>%bare>]
+70: sebenti[>%bare>]
+80: eti[>%bare>]
+90: nainti[>%bare>]
+100: <%bare< handet[ >>]
+1000: <%bare< tausen[ >>]
+%bare
+1: wan
+2: tu
+3: tri
+4: po
+5: paip
+6: siks
+7: seben
+8: et
+9: nain
+10: =%card=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

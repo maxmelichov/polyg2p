@@ -1,0 +1,181 @@
+// Bana (Baza; Cameroon, Nigeria).
+// Sources: French Wikipedia "Bana (langue tchadique)" (alphabet with its digraphs); French Wikipedia "Alphabet général des langues camerounaises" (value of every letter, tone marks);
+// Wikipedia "Bana language" (sounds); numbers: Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Bana" (second list, in the spelling).
+// sl zl are ɬ ɮ, ts dz t͡s d͡z, c j t͡ʃ d͡ʒ, vb ⱱ, gh ɣ, ʼ ʔ (Wikipedia has a uvular ʁ for gh and χ for h). kw gw ghw ʼw ky gy mb ng are read letter by letter.
+// The language has four tones, which the spelling does not write. The analysis behind the sound table has three vowels only; the letters are read as written.
+// Numbers: lə joins the units to ten; from 20 on the unit has the ending -ti (source). That the rest after a hundred follows with lə is assumed.
+// 0 is read in French; this is our choice, no source for the language says so.
+name = Bana
+alias = baza koma-kabana
+script = Latn
+status = unmeasured
+thousands = .
+numbers = fr
+apostrophe = ʼ
+
+[classes]
+V = a e ə i o u
+T = 1 3
+C = b c d f g h j k l m n p q r s t v w x y z ŋ ƴ ɓ ɗ ɲ ʼ
+
+[pre]
+[ǝә] > ə
+[’'‘ꞌ`ʻ] > ʼ
+// tone marks: 1 acute, 3 grave
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+ń > n1
+ḿ > m1
+́ > 1
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+ǹ > n3
+̀ > 3
+// a long vowel carries its tone at the end
+a1a1 > aa1
+a3a3 > aa3
+a1a3 > aa5
+a3a1 > aa4
+a1a > aa1 / _~{T}
+a3a > aa3 / _~{T}
+e1e1 > ee1
+e3e3 > ee3
+e1e3 > ee5
+e3e1 > ee4
+e1e > ee1 / _~{T}
+e3e > ee3 / _~{T}
+ə1ə1 > əə1
+ə3ə3 > əə3
+ə1ə3 > əə5
+ə3ə1 > əə4
+ə1ə > əə1 / _~{T}
+ə3ə > əə3 / _~{T}
+i1i1 > ii1
+i3i3 > ii3
+i1i3 > ii5
+i3i1 > ii4
+i1i > ii1 / _~{T}
+i3i > ii3 / _~{T}
+o1o1 > oo1
+o3o3 > oo3
+o1o3 > oo5
+o3o1 > oo4
+o1o > oo1 / _~{T}
+o3o > oo3 / _~{T}
+u1u1 > uu1
+u3u3 > uu3
+u1u3 > uu5
+u3u1 > uu4
+u1u > uu1 / _~{T}
+u3u > uu3 / _~{T}
+
+[map]
+n > ŋ / _[kg]
+1 > ˥
+3 > ˩
+a > a
+aa > aː
+e > e
+ee > eː
+ə > ə
+əə > əː
+i > i
+ii > iː
+o > o
+oo > oː
+u > u
+uu > uː
+b > b
+d > d
+f > f
+g > ɡ
+h > h
+k > k
+l > l
+m > m
+n > n
+p > p
+r > r
+s > s
+t > t
+v > v
+w > w
+y > j
+z > z
+ɓ > ɓ
+ɗ > ɗ
+dz > d͡z
+ts > t͡s
+c > t͡ʃ
+j > d͡ʒ
+sh > ʃ
+zh > ʒ
+sl > ɬ
+zl > ɮ
+gh > ɣ
+vb > ⱱ
+ŋ > ŋ
+ʼ > ʔ
+- > 0
+// letters of names
+q > k
+x > k s
+
+[stress]
+none
+
+[num]
+%card
+1: kwətiŋ
+2: =%u=
+10: məŋ[ lə >%u>]
+20: <%u< mətsək[ >%u>ti]
+100: bələkwə[ lə >%u>]
+200: bələkwə <%u<[ lə >%u>]
+1000: mbəl[ lə >%u>]
+2000: mbəl <%u<[ lə >%u>]
+%u
+1: taŋ
+2: bakə
+3: mahkan
+4: faɗə
+5: cifə
+6: kwaŋ
+7: mbərfəŋ
+8: dəghəs
+9: məsliɗ
+10: =%card=
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

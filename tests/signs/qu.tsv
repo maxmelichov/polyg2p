@@ -1,0 +1,15 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/qu.tsv; number words: data/rules/qu.rules)
+1	25%	iskay chunka pichqayuq pachakchasqa	rows percent
+1	50%	pichqa chunka pachakchasqa	rows percent
+1	5 × 3	pichqa mirachiy kimsa	rows times
+1	15 ÷ 3	chunka pichqayuq rakiy kimsa	rows div
+2	15/03/2026	chunka pichqayuq Marzo iskay waranqa iskay chunka suqtayuq	rows date_order date_form months
+2	Date: 25/12	Date: iskay chunka pichqayuq Diciembre	rows date_order date_form months
+2	18/01	chunka pusaqniyuq Enero	rows date_order date_form months
+2	20/07/1998	iskay chunka Julio waranqa isqun pachak isqun chunka pusaqniyuq	rows date_order date_form months
+4	3.5	kimsa koma pichqa	rows decimal
+4	12.7	chunka iskayniyuq koma qanchis	rows decimal
+9	5 €	pichqa euro	rows eur
+9	20 €	iskay chunka euro	rows eur
+10	50 a.d.	pichqa chunka ñawpa cristu	rows abbr
+10	100 d.C.	pachak chanta cristu	rows abbr

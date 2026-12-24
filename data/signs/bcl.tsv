@@ -1,0 +1,12 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+times	tayms	the English word, as the article says it is spoken; written as in war	bcl.wikipedia.org, "Pagpadakul (matematika)": "pigtataram bilang “3 times 4”"
+eq	katumbas nin		data/rules/bcl.rules
+plus	dagdagan nin		data/rules/bcl.rules
+minus	minus		data/rules/bcl.rules
+percent	porsyento		data/rules/bcl.rules
+deg	grado		data/rules/bcl.rules
+amp	asin		data/rules/bcl.rules
+decimal	punto		data/rules/bcl.rules
+usd	dolyar		data/rules/bcl.rules
+eur	euro		data/rules/bcl.rules
+gbp	libra		data/rules/bcl.rules

@@ -1,0 +1,19 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+times	зарби	with the izafat, as plus	corrected: ending; CLDR 50 common/annotations/tg.xml
+div	тақсими	with the izafat, as plus	corrected: ending; CLDR 50 common/annotations/tg.xml
+eq	баробар		data/rules/tg.rules
+plus	ҷамъи	CLDR: ҷамъ	data/rules/tg.rules
+minus	минус	тарҳ is 'subtraction'	data/rules/tg.rules
+percent	фоиз		data/rules/tg.rules
+deg	дараҷа		data/rules/tg.rules
+at	ат		data/rules/tg.rules
+amp	ва		CLDR 50 common/main/tg.xml; data/rules/tg.rules
+decimal	вергул		data/rules/tg.rules
+date_order	dmy		CLDR 50 common/main/tg.xml
+date_form	{d} {month}[и соли {year}]	9 сентябри соли 1991	tg.wikipedia.org, running text
+months	Январ;Феврал;Март;Апрел;Май;Июн;Июл;Август;Сентябр;Октябр;Ноябр;Декабр		CLDR 50 common/main/tg.xml
+weekdays	Дшб=Душанбе;Сшб=Сешанбе;Чшб=Чоршанбе;Пшб=Панҷшанбе;Ҷмъ=Ҷумъа;Шнб=Шанбе;Яшб=Якшанбе		CLDR 50 common/main/tg.xml
+million_abbr	bn=миллиард;млрд=миллиард;M=миллион;млн=миллион		CLDR 50 common/main/tg.xml
+usd	доллар		data/rules/tg.rules
+eur	евро		CLDR 50 common/main/tg.xml; data/rules/tg.rules
+gbp	фунт	CLDR: фунт стерлинги британӣ	data/rules/tg.rules

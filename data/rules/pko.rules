@@ -1,0 +1,129 @@
+// Pökoot (Pokot, Suk; Kenya, Uganda), the spelling of the Learner's Pökot-English Dictionary (West Pokot County, 2025).
+// Sources: T. Herreros Baroja, "The Learner's Pökot-English Dictionary" (westpokot.go.ke): alphabet, notes on the letters, phonetic notation of the entries, numbers;
+// 100, 1000 and 60 to 90: R. Vossen in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy).
+// gh is ɣ, ng ŋ (never ŋɡ), ny ɲ, ch t͡ʃ, ï ɪ, ö ə (now and then ɔ). Vowel length and the open sounds of e and o are not in the spelling. The accents, set on a few words only,
+// say high, low or falling without a fixed value: they are not read. No stress mark: the language has tone.
+// Numbers: by fives (mut nko akonga 6). 50 is tömönut mut or tïptöm; 51 to 59 have tïptöm here, because tömönut mut nko akonga is 60.
+// The rest after hundreds and thousands is joined with nko 'and' as after the tens: not attested. Zero is the English word.
+// 501 to 599, 5,001 to 5,999 and the numbers above 10,000 are read in Swahili; this is our choice, no source for the language says so.
+name = Pökoot
+alias = pokot pökot pokoot pko-ke
+script = Latn
+apostrophe = ʼ
+status = unmeasured
+thousands = ,
+numbers = sw
+
+[pre]
+[’ʼ‘ʻꞌ`ʔ] > '
+[´`ˆ^] > 0
+[áàâ] > a
+[éèê] > e
+[íìî] > i
+[óòô] > o
+[úùû] > u
+́ > 0
+̀ > 0
+̂ > 0
+ng' > ng
+
+[map]
+a > a
+e > e
+i > i
+ï > ɪ
+o > o
+ö > ə
+u > u
+ch > t͡ʃ
+d > d
+gh > ɣ
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+ny > ɲ
+p > p
+r > r
+s > s
+t > t
+w > w
+y > j
+' > 0
+- > 0
+// letters of names and loans
+b > b
+g > ɡ
+c > k
+f > f
+h > h
+j > d͡ʒ
+q > k
+v > v
+x > ks
+z > z
+
+[stress]
+none
+
+[symbols]
+& = nko
++ = nko
+
+[num]
+%card
+0: zero
+1: akonga
+2: odeny
+3: sömök
+4: angwan
+5: mut
+6/5: mut nko >>
+10: taman[ nko >>]
+20: tömönut <<[ nko >>]
+50: tömönut mut
+51/50: tïptöm nko >>
+60: tömönut mut nko akonga[ nko >>]
+70: tömönut mut nko odeny[ nko >>]
+80: tömönut mut nko sömök[ nko >>]
+90: tömönut mut nko angwan[ nko >>]
+100: pokol akonga[ nko >>]
+200: pökölay <<[ nko >>]
+501: =%none=
+600/100: pökölay <<[ nko >>]
+1000: nyïngwïtyan akonga[ nko >>]
+2000: nyïngwïny <<[ nko >>]
+5001: =%none=
+6000/1000: nyïngwïny <<[ nko >>]
+10001: =%none=
+1000000: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

@@ -5,12 +5,16 @@
 // Short vowels are lengthened in every second open syllable of a run of open syllables from the left, never the last
 // syllable and not in words of two syllables: ejema [eheːma]. The high pitch falls on the last syllable but one (stress mark).
 // Sources: Wikipedia "Yeꞌkuana language" (after Cáceres 2011).
-// No [num]: no checked list of number words.
+// Numbers: by fives and twenties, M.-C. Mattéi-Muller in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Ye'kwana": hands 10, foot 15, person (soto) 20;
+// from 31 on built the same way. From 400 on, for which no word is given, Spanish is read: our choice.
 name = Ye'kwana
 alias = yekuana makiritare
 script = Latn
 gold = mch_latn_narrow
 apostrophe = ʼ
+decimal = púnto
+numbers = es-419
+minus = ménos
 
 [classes]
 // weak short vowels (first member of a foot) until the length is placed
@@ -24,6 +28,11 @@ O = o u oː uː o̥ u̥ w
 [pre]
 [ꞌʔ] > ʼ
 ä > ö
+á > a
+é > e
+í > i
+ó > o
+ú > u
 
 [map]
 a > a
@@ -92,3 +101,45 @@ w > v / _i | _iː
 
 [stress]
 penult
+
+[words]
+// Spanish "and"
+y i
+// Spanish signs
+ciénto sjˈento
+púnto pˈunto
+cóma kˈoma
+ménos mˈenos
+pór poɾ
+
+[symbols]
+% = pór ciénto
+
+[num]
+%main
+1: tooni
+2: aakö
+3: aduwaawö
+4: aaköiʼchea
+5: jyaatodea
+6: =%pers=
+400: =%none=
+%pers
+1: =%one=
+10: amojadö
+11/10: amojadöto deʼwö >%one>
+15: jujatono
+16/15: jujatono deʼwö >%six>
+20/20: <%main< soto[ deʼwö >%main>]
+%one
+1: tooni
+2: aakö
+3: aduwaawö
+4: aaköiʼchea
+5: jyaatodea
+6/5: >%six>
+%six
+1: tooni amojato
+2: aakö amojato
+3: aduwaawö amojato
+4: aaköiʼchea amojato

@@ -1,0 +1,190 @@
+// Tày (Thổ; Cao Bằng, Lạng Sơn, Bắc Kạn; Vietnam) in the Tày-Nùng alphabet of 1961.
+// Source, read 2026-12-23: https://en.wikipedia.org/wiki/T%C3%A0y_language, "Tày-Nùng orthography": a sound and an example for every letter, digraph and vowel, and the six tones with their marks:
+// none ˧, grave ˧˨, hook ˨˩˧, acute ˧˥, dot ˧˨ˀ, a line under the vowel ˩. bj mj pj phj are ɓʲ mʲ pʲ pʰʲ, đ ɗ, sl ɬ, x s; d is z (or j), kh kʰ (or x), ph pʰ.
+// https://vi.wikipedia.org/wiki/Tiếng_Tày, read 2026-12-24: ia ua ưa at the end of a syllable are the diphthongs of iê uô ươ, a long i u ư is written with two letters; its tones are grave ˦˨ and hook ˧˩˧, the values here those of the English page.
+// iê ươ uô are ie ɯə uo, the diphthongs of the sound table. i y after a vowel close the syllable as j, u o as w (after a and e), ư after â as ɯ̯.
+// oo (bjoóc) is ɔ. s, a letter without an entry of its own, is s; w z tʼ stand in some dialects.
+// The tone is written behind the syllable.
+// Numbers: "Vocabulary" of the English page: 1 to 10, 100, 101, 1000, 10,000. All others are read in Vietnamese (our choice, no source for the language says so); a list in IPA with another tone system (Numeralbank, Tay-Tho) is not used.
+name = Tày
+alias = tay-vn tho-vn tay-nung
+script = Latn
+numbers = vi
+status = unmeasured
+thousands = .
+
+[classes]
+ND = 1 2 3 4 5 6
+V = a ă â e ê i o ô ơ u ư y
+L = a ă â b c d đ e ê f g h i j k l m n o ô ơ p q r s t u ư v w x y z 1 2 3 4 5
+
+[pre]
+à > a1
+ằ > ă1
+ầ > â1
+è > e1
+ề > ê1
+ì > i1
+ò > o1
+ồ > ô1
+ờ > ơ1
+ù > u1
+ừ > ư1
+ỳ > y1
+ả > a2
+ẳ > ă2
+ẩ > â2
+ẻ > e2
+ể > ê2
+ỉ > i2
+ỏ > o2
+ổ > ô2
+ở > ơ2
+ủ > u2
+ử > ư2
+ỷ > y2
+á > a3
+ắ > ă3
+ấ > â3
+é > e3
+ế > ê3
+í > i3
+ó > o3
+ố > ô3
+ớ > ơ3
+ú > u3
+ứ > ư3
+ý > y3
+ạ > a4
+ặ > ă4
+ậ > â4
+ẹ > e4
+ệ > ê4
+ị > i4
+ọ > o4
+ộ > ô4
+ợ > ơ4
+ụ > u4
+ự > ư4
+ỵ > y4
+a̱ > a5
+ă̱ > ă5
+â̱ > â5
+e̱ > e5
+ê̱ > ê5
+i̱ > i5
+o̱ > o5
+ô̱ > ô5
+ơ̱ > ơ5
+u̱ > u5
+ư̱ > ư5
+y̱ > y5
+gh > g / _[eêi]
+// the tone goes to the end of the word
+0 > 1 / 1{L}+_#
+0 > 2 / 2{L}+_#
+0 > 3 / 3{L}+_#
+0 > 4 / 4{L}+_#
+0 > 5 / 5{L}+_#
+1 > 0 / _{L}*1#
+2 > 0 / _{L}*2#
+3 > 0 / _{L}*3#
+4 > 0 / _{L}*4#
+5 > 0 / _{L}*5#
+0 > 6 / ~[12345]_#
+
+[map]
+1 > ˧˨
+2 > ˨˩˧
+3 > ˧˥
+4 > ˧˨ˀ
+5 > ˩
+6 > ˧
+b > ɓ
+bj > ɓʲ
+c > k
+k > k
+q > k
+ch > c
+d > z
+đ > ɗ
+f > f
+g > ɣ
+h > h
+j > j
+kh > kʰ
+l > l
+m > m
+mj > mʲ
+n > n
+ng > ŋ
+ngh > ŋ
+nh > ɲ
+p > p
+pj > pʲ
+ph > pʰ
+phj > pʰʲ
+r > r
+s > s
+sl > ɬ
+t > t
+th > tʰ
+v > v
+w > w
+x > s
+z > z
+a > a
+ă > ă
+â > ə̆
+e > ɛ
+ê > e
+i > i
+o > ɔ
+ô > o
+ơ > ə
+u > u
+ư > ɯ
+y > i
+iê > ie
+yê > ie
+ươ > ɯə
+uô > uo
+ia > ie / _{ND}#
+ua > uo / ~q_{ND}#
+ưa > ɯə / _{ND}#
+ii > iː
+uu > uː
+ưư > ɯː
+oo > ɔ
+ôô > o
+i > j / [aăâoôơuư]_~{V}
+y > j / [aăâoôơuư]_~{V}
+u > w / [aăâeêiơ]_~{V}
+o > w / [aăe]_~{V}
+ư > ɯ̯ / â_
+u > w / q_
+o > w / _[aăe]
+
+[stress]
+none
+
+[num]
+%spellout
+1: nâng
+2: sloong
+3: slam
+4: slí
+5: hả
+6: hốc
+7: chêt
+8: pet
+9: cẩu
+10: slip
+11: =%none=
+100: pac
+101: pac lình êt
+102: =%none=
+1000: xiên
+1001: =%none=
+10000: fản
+10001: =%none=

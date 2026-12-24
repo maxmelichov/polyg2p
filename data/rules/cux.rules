@@ -1,0 +1,128 @@
+// Tepeuxila Cuicatec (Dbaku; Oaxaca, Mexico) in the SIL spelling: ' = [ʔ], ⁿ = the vowel is nasal, ɛ, v = [β], cu before a vowel = [kʷ], gu = [ɣʷ], d = [ð], g = [ɣ],
+// nd ng nt = stop with its nasal, ch, doubled vowels long.
+// Tone: four levels and many glides (F. San Giacomo, 2017). The acute and the macron of the texts are tone marks, but their values were not found: left out.
+// Sources: es.wikipedia "Idioma cuicateco" (sounds of the towns, nasal and creaky vowels), Wikipedia "Cuicatec language" (sounds of Santa María Pápalo).
+// No page sets letters and sounds side by side: they are paired by their Spanish values. Stress: no mark.
+// Numbers: as the New Testament in this language writes them in words (as Matthew 14:17, 15:36, Luke 2:37, John 5:5, 21:11, Acts 27:37, Revelation 13:18,
+// Matthew 28:16, Acts 13:20; https://ebible.org/details.php?id=cuxNT), put together by the same pattern. By twenties, with a step at 15 (99 is four twenties,
+// 15 and 4); ciento and mil are Spanish. 8 is in Acts 9:33. Zero is read in Spanish.
+name = Tepeuxila Cuicatec
+alias = cuicatec dbaku cux-mx
+script = Latn
+thousands = ,
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+v = a e ɛ i o
+
+[pre]
+[ꞌʔ‘] > ʼ
+á > a
+é > e
+í > i
+ó > o
+ú > u
+ā > a
+ē > e
+ī > i
+ō > o
+ū > u
+́ > 0
+̄ > 0
+
+[map]
+a > a
+aⁿ > ã
+aa > aː
+aaⁿ > ãː
+e > e
+eⁿ > ẽ
+ee > eː
+eeⁿ > ẽː
+ɛ > ɛ
+ɛⁿ > ɛ̃
+ɛɛ > ɛː
+ɛɛⁿ > ɛ̃ː
+i > i
+iⁿ > ĩ
+ii > iː
+iiⁿ > ĩː
+o > o
+oⁿ > õ
+oo > oː
+ooⁿ > õː
+u > u
+uⁿ > ũ
+uu > uː
+uuⁿ > ũː
+u > w / _{v}
+b > β
+c > k
+c > s / _[ei]
+ch > t͡ʃ
+cu > kʷ / _{v}
+d > ð
+nd > nd
+dy > ðʲ
+ndy > ndʲ
+f > f
+g > ɣ
+gu > ɣʷ / _[aɛo]
+gu > ɣ / _[ei]
+ng > ŋɡ
+ngu > ŋɡʷ / _{v}
+h > 0
+j > h
+k > k
+l > l
+ll > j
+m > m
+n > n
+ñ > ɲ
+ⁿ > 0
+p > p
+qu > k / _[ei]
+q > k
+r > ɾ
+rr > r
+s > s
+t > t
+v > β
+w > w
+x > ʃ
+y > j
+z > s
+ʼ > ʔ
+
+[stress]
+none
+
+[words]
+// Spanish "and" and "hundred"
+y i
+ciento sjento
+
+[num]
+%card
+1: 'áámá
+2: 'uūvī
+3: 'iīnū
+4: cuūuⁿ
+5: nyuⁿ'u
+6: jaaⁿ
+7: ndɛɛ̄chɛ̄
+8: nííⁿníⁿ
+9: nuuⁿ
+10: ndiichi
+11: ndiicháámá
+12: ndiichúúví
+13: ndiichi 'iīnū
+14: ndiichicúūuⁿ
+15/15: ndítiiⁿ'yu[ >>]
+20/20: ndiicú[ >>]
+40/20: << ngɛɛcu[ >>]
+100: << ciento[ canee >>]
+1000: << mil[ canee >>]
+1000000: =%none=

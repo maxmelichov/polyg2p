@@ -1,0 +1,142 @@
+// Migabac (Morobe Province, Papua New Guinea), the spelling of the Scriptures.
+// Sources: Wikipedia "Migabac language" (table of the consonant letters); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Migabac" (S. McEvoy, 2011: table of the phonemes; number words, put into the spelling with it).
+// c, only after a vowel, is the glottal stop; kp gb are double stops, kw is rounded, ng is ŋ and ngg ŋɡ, dz d͡z, y j. Stress is not described in the sources opened.
+name = Migabac
+alias = migabac
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+b > b
+c > ʔ
+d > d
+dz > d͡z
+f > f
+g > ɡ
+gb > ɡ͡b
+h > h
+k > k
+kp > k͡p
+kw > kʷ
+l > l
+m > m
+n > n
+ng > ŋ
+ngg > ŋ ɡ
+p > p
+s > s
+t > t
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+j > d͡ʒ
+q > k
+r > ɾ
+v > v
+x > ks
+z > z
+
+[stress]
+none
+
+[num]
+%card
+0: siro
+1: moniyang
+2: yaeckang
+3: habackang
+4: yaec nga yaec
+5: mole monic
+6: habac nga habac
+7: mole monic nga yaec
+8: mole monic nga habac
+9: mole monic nga yaec nga yaec
+10: mole yaeckang
+11: mole yaeckang nga monic
+12: mole yaeckang nga yaec
+13: mole yaeckang nga habac
+14: mole yaeckang nga yaec nga yaec
+15: mole habackang
+16: mole habackang nga monic
+17: mole habackang nga yaec
+18: mole habackang nga habac
+19: mole habackang nga yaec nga yaec
+20/20: ngic monic[ nga >%r>]
+40/20: ngic yaeckang[ nga >%r>]
+60/20: ngic habackang[ nga >%r>]
+80/20: ngic yaec nga ngic yaec[ nga >%r>]
+100: =%tok=
+%tok
+0: siro
+1: wan
+2: tu
+3: tri
+4: foa
+5: faiv
+6: sikis
+7: seven
+8: et
+9: nain
+10: ten
+11: wanpela ten >>
+20: tupela ten[ >>]
+30: tripela ten[ >>]
+40: fopela ten[ >>]
+50: faipela ten[ >>]
+60: sikispela ten[ >>]
+70: sevenpela ten[ >>]
+80: etpela ten[ >>]
+90: nainpela ten[ >>]
+100: << handet[ >>]
+1000: << tausen[ >>]
+1000000: << milien[ >>]
+%u
+0: siro
+1: monic
+2: yaec
+3: habac
+%r
+0: siro
+1: =%u=
+4: =%card=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

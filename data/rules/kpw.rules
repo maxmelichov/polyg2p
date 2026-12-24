@@ -1,0 +1,106 @@
+// Kobon (Madang and Western Highlands, Papua New Guinea), the spelling of J. Davies and of the New Testament.
+// Sources: Wikipedia "Kobon language" (sounds with their letters, allophones by position); H. J. Davies, "Kobon phonology" (Pacific Linguistics B-68, 1980: allophones and spelling); J. Davies, "Kobon" (1981, pages in the Rosetta Project).
+// p is a fricative: ɸ at the start, β between vowels, p at the end; c t͡ɕ, k x, ñ ɲ, ŋ ŋ, ɫ ʎ, ƚ a retroflex flap, ö ə, ɨ or ü ɨ, h ħ.
+// b d j g have a nasal before them, except at the start of a word, after a consonant and when the syllable before begins with b d j g or a nasal; at the end of a word they are mp nt ɲt͡ɕ ŋk.
+// Every word has one strong syllable, but its place is not stated: none is marked.
+// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Kobon
+alias = kobon
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u ɨ ö ü
+C = b c d f g h j k l m n p q r s t v w x y z ŋ ñ ɫ ƚ
+L = b d j g m n ñ ŋ
+
+[map]
+a > a
+ai > ai̯
+au > au̯
+e > e
+i > i
+ɨ > ɨ
+ü > ɨ
+o > o
+ö > ə
+u > u
+b > mp / _#
+b > b / #_
+b > b / {C}_
+b > b / {L}{V}+_{V}
+b > mb
+d > nt / _#
+d > d / #_
+d > d / {C}_
+d > d / {L}{V}+_{V}
+d > nd
+j > ɲt͡ɕ / _#
+j > d͡ʑ / #_
+j > d͡ʑ / {C}_
+j > d͡ʑ / {L}{V}+_{V}
+j > ɲd͡ʑ
+g > ŋk / _#
+g > ɡ / #_
+g > ɡ / {C}_
+g > ɡ / {L}{V}+_{V}
+g > ŋɡ
+c > t͡ɕ
+h > ħ
+k > x
+l > l
+ɫ > ʎ
+ƚ > ɽ
+m > m
+n > n
+ñ > ɲ
+ŋ > ŋ
+p > p / _#
+p > β / {V}_{V}
+p > ɸ
+r > ɾ
+s > s
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+f > f
+q > k
+t > t
+v > v
+x > ks
+z > z
+
+[stress]
+none
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

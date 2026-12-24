@@ -12,7 +12,7 @@ Languages" (Numeralbank copy), "Corsican".
 
 | split | words | broad acc / PER | lang acc / PER |
 |---|---|---|---|
-| dev | 349 | 33.5% / 21.5% | 69.1% / 7.4% |
+| dev | 349 | 33.2% / 21.5% | 70.5% / 7.0% |
 | test (once, 2026-12-22) | 110 | 37.3% / 20.2% | 71.8% / 6.2% |
 
 The gold is small and mixes northern, southern and Gallurese entries, with and without the voicing of stops, and marks e/ɛ and o/ɔ without
@@ -23,3 +23,8 @@ a visible system (the same suffix occurs with both). With e/ɛ and o/ɔ counted 
 
 * Quality of e and o: a few contexts only.
 * Stress off the penult is not written; it is taken from the endings (*-ulu -icu -imu -ici -enu*) and a few listed words.
+
+## 2026-12-23
+
+* No rule changed; the fold takes `kʷ` as ku (*acqua, acque*): 69.9% without it, 70.5% with it. That is notation, no difference of sound is lost; the double consonant is still compared. The aperture of e and o is "generally not written" and follows the dialect (English Wikipedia, "Corsican language"), so most of the remaining errors cannot be read from the spelling; a word list with the aperture would be needed.
+* `sc` before e and i is long after a vowel (*coscia* `kˈɔʃːa`), as cc and gg are; the one development word with it has `ʃʃ`. The scores stay.

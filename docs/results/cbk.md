@@ -22,3 +22,9 @@ Gold: Wiktionary transcriptions without the rows that keep spelling in the IPA (
 
 * Verbs written without the accent (`mira` for mirá) are read with penult stress when they are not in the table.
 * The affricates of fast speech (`tiene` tʃene, `dios` dʒos) are written tj, dj. Number words are the Spanish ones.
+
+## 2026-12-23
+
+* Slips in the word list (*direccion, hende, jendeh, pasao, invitao*); *di* is unstressed.
+* The fold takes glides (`alegɾija` and `aleɡɾia`, `bjaha` and `biaha`). On a newer extract of the same entries (436 development words) 72.5 -> 76.0% on the two thirds looked at (75.6% from the fold alone), 77.2 -> 79.9% on the third kept apart (all from the fold). So whether i and u before a vowel are a syllable or a glide is not scored: 77.3% of all 436 words with these lines, 74.3% without them.
+* Left: two or three transcribers with other readings: j as `d͡ʒ` (*trabaja*), final o e as u i, ll as j; final glottal stops, which the spelling does not show.

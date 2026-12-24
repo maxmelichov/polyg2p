@@ -17,6 +17,7 @@ espeak-ng has no voice for the language.
 
 ## Known gaps
 
-* Tone is not in the spelling and is not written.
+* Tone is not in the normal spelling and is not guessed; accents that mark it (á à â) are read.
 * English words in English spelling are read letter by letter.
-* Number words up to 1,000 come from omniglot.com, not checked by a native speaker.
+* Number words come from Wikivoyage (Krio phrasebook), the Krio Language Manual (Peace Corps, 1985) and the Krio test Wikipedia; 80, 90
+  and the joining `ɛn` after a hundred follow the pattern and are not checked by a native speaker.

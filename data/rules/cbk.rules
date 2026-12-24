@@ -12,6 +12,7 @@ gold = wikt_cbk
 apostrophe = ʼ
 decimal = punto
 thousands = ,
+numbers = tl
 minus = menos
 
 [classes]
@@ -21,6 +22,10 @@ V = a e i o u á é í ó ú à è ì ò ù â ê î ô û
 C = b c d f g h j k l m n ñ p q r s t v w x y z
 P = b d ɡ k l m n ŋ ɲ p ɾ r s t h j w ʔ t͡s t͡ʃ d͡ʒ
 VP = a e ɛ i o u ə ɨ ɪ ʊ
+
+[pre]
+// the saltillo letter and the phonetic sign for the glottal stop
+[ꞌʔ] > ʼ
 
 [map]
 a > a
@@ -131,7 +136,7 @@ penult / _{P}*{VP}[ns]?#
 final
 
 [clitics]
-el un con na de del y si que kon para por ta ya ay lo la
+el un con na de di del y si que kon para por ta ya ay lo la
 
 [words]
 // pronouns and adverbs stressed on the last syllable
@@ -165,7 +170,7 @@ amula ʔamulˈa
 apaga ʔapaɡˈa
 aparece ʔapaɾesˈe
 apura ʔapuɾˈa
-apurao ʔapuɾˈao
+apurao ʔapuɾˈaw
 arregla ʔaɾeɡlˈa
 ase ʔasˈe
 atencion ʔatensjˈon
@@ -198,7 +203,7 @@ desperta despeɾtˈa
 despierta despjeɾtˈa
 destrui destɾwˈi
 devolve debolbˈe
-direccion diɾekjˈon
+direccion diɾeksjˈon
 dispensa dispensˈa
 dormi doɾmˈi
 dubla dublˈa
@@ -214,9 +219,9 @@ haragan ʔaɾaɡˈan
 ingles ʔiŋɡlˈes
 instala ʔinstalˈa
 inventa ʔinbentˈa
-invitao ʔinbitˈao
+invitao ʔinbitˈaw
 japon hapˈon
-jendeh hendˈeʔh
+jendeh hendˈeʔ
 jesus hesˈus
 kari kaɾˈi
 ladron ladɾˈon
@@ -235,7 +240,7 @@ nervia neɾbjˈa
 oracion ʔoɾasjˈon
 orientacion ʔoɾjentasjˈon
 pantalon pantalˈon
-pasao pasˈao
+pasao pasˈaw
 pasea paseˈa
 pega peɡˈa
 peina pejnˈa
@@ -246,7 +251,7 @@ plancha plant͡ʃˈa
 politica polˈitika
 pono ponˈoʔ
 preferi pɾefeɾˈi
-preparao pɾepaɾˈao
+preparao pɾepaɾˈaw
 presta pɾestˈa
 prigunta pɾiɡuntˈa
 principia pɾinsipjˈa
@@ -480,8 +485,7 @@ vota botˈa
 jendeʼ hendˈeʔ
 hinde hindˈeʔ
 hindé hindˈeʔ
-hende hindˈeʔ
-jende hindˈeʔ
+hende hendˈeʔ
 hendeʼ hendˈeʔ
 jende hendˈeʔ
 kilometro kilˈometɾo
@@ -570,3 +574,13 @@ w = doble u
 x = ekis
 y = je
 z = seta
+
+[units]
+// words: no source found for this language, borrowed: the Spanish words
+km = kilómetro
+m = metro
+cm = centímetro
+mm = milímetro
+kg = kilo
+g = gramo
+l = litro

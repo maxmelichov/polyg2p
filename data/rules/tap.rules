@@ -1,0 +1,131 @@
+// Taabwa (Kitaabwa; Democratic Republic of the Congo, Zambia).
+// Sources: P. M. Kavimbwa, "Eléments de phonologie et de morphologie du kitaabwa" (Lubumbashi 2002; in French): b is [b] at the beginning of a word and after a nasal, [β] between vowels;
+// five vowels, long ones doubled; ng is ŋɡ, but ŋ when the next syllable has a nasal; high and low tone are not written; French Wikipedia "Tabwa (langue)".
+// ngh of the texts stands where the book has that ŋ (nghanda) and is read ŋ. n' m' before a consonant is a nasal that is a syllable (n'manine).
+// c j r h occur in names. Tone is hidden by the spelling and not guessed.
+// Numbers: Kavimbwa, and D. Goyvaerts and M. Kalunga in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Taabwa": 6 to 9 with their own words; hundred is
+// kinunu, plural binunu, in the book; thousand is the Swahili elufu. The units after ten and in the tens stand in the form of the noun they count: the counting form is used after ten.
+// 0 is read in French; this is our choice, no source for the language says so.
+name = Taabwa
+alias = taabwa kitaabwa tabwa
+script = Latn
+numbers = fr
+status = unmeasured
+
+[classes]
+V = a e i o u
+K = b c d f g h j k l m n p q r s t v w x y z
+
+[pre]
+[áàâǎā] > a
+[éèêěē] > e
+[íìîǐī] > i
+[óòôǒō] > o
+[úùûǔū] > u
+[́̀̂̌̄] > 0
+[’ʼ‘ꞌ] > '
+- > 0
+n' > N / _{K}
+m' > M / _{K}
+' > 0
+
+[map]
+a > a
+aa > aː
+e > e
+ee > eː
+i > i
+ii > iː
+o > o
+oo > oː
+u > u
+uu > uː
+N > n̩
+N > m̩ / _[bpm]
+N > ŋ̩ / _[kg]
+M > m̩
+b > β / {V}_
+b > b
+c > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+n > ŋ / _[kg]
+ngh > ŋ
+ny > ɲ
+ŋ > ŋ
+p > p
+q > k
+r > r
+s > s
+sh > ʃ
+t > t
+v > v
+w > w
+x > ks
+y > j
+z > z
+
+[stress]
+none
+
+[num]
+%card
+1: kamo
+2: tubili
+3: tutatu
+4: tuna
+5: tusaano
+6: mutanda
+7: kilooba
+8: mwanda
+9: fundi
+10: likumi[ na >>]
+20: makumi abili[ na >>]
+30: makumi atatu[ na >>]
+40: makumi ana[ na >>]
+50: makumi asaano[ na >>]
+60: makumi <<[ na >>]
+100: kinunu[ na >>]
+200: binunu bibili[ na >>]
+300: binunu bitatu[ na >>]
+400: binunu bina[ na >>]
+500: binunu bisaano[ na >>]
+600: binunu <<[ na >>]
+1000: elufu[ na >>]
+2000: elufu abili[ na >>]
+3000: elufu <<[ na >>]
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

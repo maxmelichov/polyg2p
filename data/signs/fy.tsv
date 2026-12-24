@@ -1,0 +1,22 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+eq	is		data/rules/fy.rules
+plus	plus		data/rules/fy.rules
+minus	min		data/rules/fy.rules
+percent	persint		data/rules/fy.rules
+degc	graad Celsius|graden Celsius	forms: one|other	CLDR 50 common/main/fy.xml
+degf	graad Fahrenheit|graden Fahrenheit	forms: one|other	CLDR 50 common/main/fy.xml
+deg	graad|graden	forms: one|other	corrected: singular; data/rules/fy.rules
+at	at		data/rules/fy.rules
+amp	en		CLDR 50 common/main/fy.xml; data/rules/fy.rules
+sq2	fjouwerkante meter		CLDR 50 common/main/fy.xml
+decimal	komma		data/rules/fy.rules
+thousands	.		CLDR 50 common/main/fy.xml
+date_order	dmy		CLDR 50 common/main/fy.xml
+date_form	{d} {month}[ {year}]		data/dates.txt
+months	Jannewaris;Febrewaris;Maart;April;Maaie;Juny;July;Augustus;Septimber;Oktober;Novimber;Desimber		CLDR 50 common/main/fy.xml
+weekdays	mo=moandei;ti=tiisdei;wo=woansdei;to=tongersdei;fr=freed;so=sneon;si=snein		CLDR 50 common/main/fy.xml
+abbr	f.Kr.=Foar Kristus;n.Kr.=nei Kristus	eras	CLDR 50 common/main/fy.xml
+million_abbr	bn=miljard;mld=miljard;M=miljoen;mln=miljoen		CLDR 50 common/main/fy.xml
+usd	dollar	CLDR: Amerikaanske dollar	data/rules/fy.rules
+eur	euro		CLDR 50 common/main/fy.xml; data/rules/fy.rules
+gbp	pûn	CLDR: Brits pûn	data/rules/fy.rules

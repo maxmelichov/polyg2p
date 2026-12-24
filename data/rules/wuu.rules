@@ -1,0 +1,169 @@
+// Shanghainese (Wu), the middle-aged city variety, in Latin letters: the Wugniu romanisation (吴语学堂拼音), with the tone number before or after
+// the first syllable (6zaon-he, zaon6-he), and the spellings of the Wu association (通用吴语拼音: ny, ae ai ei, ou, final h). Chinese characters
+// are not read by this file; the library gives them the Mandarin reading.
+// Sources: 维基百科 "上海话" (finals, tones 1 5 6 7 8 and the tone sandhi of a word of one to five syllables), 维基词典 "Module:Wuu-pron" and its data
+// (letters of the Wugniu romanisation and their IPA), English Wikipedia "Romanization of Wu Chinese" (letters, IPA, both spellings).
+// The first syllable decides the tones of the whole word (syllables joined by hyphens). A word without a number has no tone.
+// Voiced stops are written b d g (they are slack-voiced, b̥ d̥ g̊). Numbers are read in Mandarin (our choice, no source for the language says so); a digit beside a letter is a tone.
+name = Wu
+alias = wuu-latn shanghainese wugniu wu-chinese shanghai
+script = Latn
+thousands = ,
+numbers = zh
+status = unmeasured
+
+[text]
+// the tone number beside a syllable, as letters (x is not used in the spelling)
+1 > xa / _{letter} | {letter}_
+5 > xe / _{letter} | {letter}_
+6 > xi / _{letter} | {letter}_
+7 > xo / _{letter} | {letter}_
+8 > xu / _{letter} | {letter}_
+
+[classes]
+L = a b c d e f g h i j k l m n o p q r s t u v w y z ø ɔ ɤ
+V = a e i o u y ø ɔ ɤ
+T = A B C D E F G H K R
+D = 1 5 6 7 8
+
+[pre]
+xa > 1
+xe > 5
+xi > 6
+xo > 7
+xu > 8
+// tones of the other syllables are not used
+{D} > 0 / -{L}*_
+// spellings of the association
+ny > gn / (#|-|{D})_
+iuin > iun
+aeh > aq / _(#|-|{D})
+h > q / {V}_(#|-|{D}|[pbmfvtdnlszckjg])
+[ae]i > e / _(#|-|{D})
+ae > e / _(#|-|{D})
+ou > u / _(#|-|{D})
+r > er / (#|-|{D})_(#|-|{D})
+// y- and w- stand for gh before i and u
+yi > ghi / (#|-|{D})_
+y > ghi / (#|-|{D})_{V}
+wu > ghu / (#|-|{D})_
+w > ghu / (#|-|{D})_{V}
+// the number goes to the end of the first syllable
+0 > 1 / #1{L}+_(-|#)
+0 > 5 / #5{L}+_(-|#)
+0 > 6 / #6{L}+_(-|#)
+0 > 7 / #7{L}+_(-|#)
+0 > 8 / #8{L}+_(-|#)
+{D} > 0 / #_{L}
+// the other syllables: the second, then the rest
+0 > R / #{L}+1-{L}+_#
+0 > F / #{L}+1-{L}+_-
+0 > K / #{L}+[567]-{L}+_#
+0 > D / #{L}+[567]-{L}+_-
+0 > C / #{L}+8-{L}+_#
+0 > G / #{L}+8-{L}+_-
+0 > R / #{L}+[1567]-({L}+{T}?-)+{L}+_#
+0 > F / #{L}+[1567]-{L}+{T}?-({L}+{T}?-)*{L}+_-
+0 > C / #{L}+8-({L}+{T}?-)+{L}+_#
+0 > G / #{L}+8-{L}+{T}?-({L}+{T}?-)*{L}+_-
+// the first syllable, alone or before others
+1 > A / _#
+5 > B / _#
+6 > C / _#
+7 > D / _#
+8 > E / _#
+1 > D / _-
+[57] > F / _-
+6 > G / _-
+8 > H / _-
+
+[map]
+- > 0
+A > ˥˧
+B > ˧˦
+C > ˨˧
+D > ˥
+E > ˩˨
+F > ˧
+G > ˨
+H > ˩
+K > ˦
+R > ˨˩
+// initials
+p > p
+ph > pʰ
+b > b
+m > m
+f > f
+v > v
+t > t
+th > tʰ
+d > d
+n > n
+l > l
+ts > t͡s
+tsh > t͡sʰ
+dz > d͡z
+s > s
+z > z
+c > t͡ɕ
+ch > t͡ɕʰ
+j > d͡ʑ
+gn > ɲ
+sh > ɕ
+zh > ʑ
+k > k
+kh > kʰ
+g > ɡ
+ng > ŋ
+h > h
+gh > ɦ
+// finals
+q > ʔ
+a > a
+o > o
+au > ɔ
+eu > ɤ
+e > e
+oe > ø
+i > i
+ia > ia
+io > io
+iau > iɔ
+ieu > iɤ
+ie > ie
+u > u
+ua > ua
+ue > ue
+uoe > uø
+iu > y
+ioe > yø
+an > ã
+aon > ɑ̃
+en > ən
+on > oŋ
+aq > aʔ
+oq > oʔ
+eq > əʔ
+ian > iã
+iaon > iɑ̃
+in > in
+ion > ioŋ
+iaq > iaʔ
+ioq > ioʔ
+iq > iɪʔ
+uan > uã
+uaon > uɑ̃
+uen > uən
+uaq > uaʔ
+ueq > uəʔ
+iun > yn
+iuq > yɪʔ
+er > əl
+y > z̩
+m > m̩ / (#|-)_(#|-|{T})
+n > n̩ / (#|-)_(#|-|{T})
+ng > ŋ̍ / (#|-)_(#|-|{T})
+
+[stress]
+none

@@ -1,0 +1,178 @@
+// Tumulung Sisaala (Isaalung; Tumu, Ghana), the spelling of the literature in print.
+// Sources: "Alphabets of Africa" (R. L. Hartell ed., UNESCO 1993), page Sisaala: every sound with its letter; numbers with their sounds: M. Luri in
+// Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), written here with the letters of the alphabet.
+// i stands for i and ɪ, u for u and ʊ; i̱ u̱ are i u and are written only where a word could be mistaken (Hartell). Here i u are i u in a word with e o i̱ u̱
+// or without any other vowel, ɪ ʊ in a word with a ɛ ɔ: so it is in the number list (chori, nibi, fii; kʊbala, balɪa, mahɪmbalɪa, arɪ). This is
+// drawn from the list and not stated by a source.
+// Not in the spelling: tone (written marks are read) and the choice above. No word for 0 and the million in the sources.
+// 0 and the numbers from a million on are read in English; this is our choice, no source for the language says so.
+name = Tumulung Sisaala
+alias = sisaala isaalung tumulung-sisaala sissala
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-gb
+
+[classes]
+V = a e ɛ i o ɔ u
+C = b c d f g h j k l m n ŋ p r s t v w y z
+T = 1 2 3 4 5
+
+[pre]
+[ͻᴐ] > ɔ
+á > a1
+à > a3
+ā > a2
+ǎ > a4
+â > a5
+é > e1
+è > e3
+ē > e2
+ě > e4
+ê > e5
+í > i1
+ì > i3
+ī > i2
+ǐ > i4
+î > i5
+ó > o1
+ò > o3
+ō > o2
+ǒ > o4
+ô > o5
+ú > u1
+ù > u3
+ū > u2
+ǔ > u4
+û > u5
+ń > n1
+ḿ > m1
+ǹ > n3
+́ > 1
+̀ > 3
+̄ > 2
+̌ > 4
+̂ > 5
+a1a1 > aa1
+a1a > aa1
+a2a2 > aa2
+a2a > aa2
+a3a3 > aa3
+a3a > aa3
+e1e1 > ee1
+e1e > ee1
+e2e2 > ee2
+e2e > ee2
+e3e3 > ee3
+e3e > ee3
+ɛ1ɛ1 > ɛɛ1
+ɛ1ɛ > ɛɛ1
+ɛ2ɛ2 > ɛɛ2
+ɛ2ɛ > ɛɛ2
+ɛ3ɛ3 > ɛɛ3
+ɛ3ɛ > ɛɛ3
+i1i1 > ii1
+i1i > ii1
+i2i2 > ii2
+i2i > ii2
+i3i3 > ii3
+i3i > ii3
+o1o1 > oo1
+o1o > oo1
+o2o2 > oo2
+o2o > oo2
+o3o3 > oo3
+o3o > oo3
+ɔ1ɔ1 > ɔɔ1
+ɔ1ɔ > ɔɔ1
+ɔ2ɔ2 > ɔɔ2
+ɔ2ɔ > ɔɔ2
+ɔ3ɔ3 > ɔɔ3
+ɔ3ɔ > ɔɔ3
+u1u1 > uu1
+u1u > uu1
+u2u2 > uu2
+u2u > uu2
+u3u3 > uu3
+u3u > uu3
+i[1-5]?̱ > ī
+u[1-5]?̱ > ū
+i > ī / _{*}*[eoīū] | [eoīū]{*}*_
+u > ū / _{*}*[eoīū] | [eoīū]{*}*_
+i > ɩ / _{*}*[aɛɔ] | [aɛɔ]{*}*_
+u > ʋ / _{*}*[aɛɔ] | [aɛɔ]{*}*_
+
+[map]
+1 > ˥
+2 > ˧
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+- > 0
+a > a
+aa > aː
+e > e
+ee > eː
+ɛ > ɛ
+ɛɛ > ɛː
+[iī] > i
+(ii|īī|īi|iī) > iː
+ɩ > ɪ
+ɩɩ > ɪː
+o > o
+oo > oː
+ɔ > ɔ
+ɔɔ > ɔː
+[uū] > u
+(uu|ūū|ūu|uū) > uː
+ʋ > ʊ
+ʋʋ > ʊː
+b > b
+d > d
+f > f
+g > ɡ
+gb > ɡ͡b
+h > h
+k > k
+kp > k͡p
+l > l
+m > m
+n > n
+ny > ɲ
+ŋ > ŋ
+p > p
+r > r
+s > s
+t > t
+w > w
+y > j
+ch > t͡ʃ
+j > d͡ʒ
+ŋm > ŋ͡m
+v > v
+z > z
+
+[stress]
+none
+
+[num]
+%card
+1: kubala
+2: balia
+3: batori
+4: banɛsɛ
+5: banɔŋ
+6: bali̱du̱
+7: balipɛ
+8: chori
+9: nibi
+10: fii[ ari >>]
+20/20: mara[ ari >>]
+40/20: mahim<<[ ari >>]
+100: zɔlɔ[ ari >>]
+200: zɔ<<[ ari >>]
+1000: bui[ ari >>]
+2000: bui <<[ ari >>]
+
+[symbols]
+& = ari

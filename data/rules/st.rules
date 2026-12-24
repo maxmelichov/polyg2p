@@ -12,6 +12,7 @@ decimal = ntlha
 minus = ho tlosa
 range = ho isa ho
 thousands = ,
+numbers = en-gb
 unit_first = yes
 
 [classes]
@@ -27,6 +28,11 @@ u > u
 // the circumflex of schoolbooks marks the open vowels
 ê > ɛ
 ô > ɔ
+// mid vowel raising before a syllable with i or u and before the -ng of the locative: tshehisa, diphoofolong (Wikipedia "Sotho phonology")
+e > e / _{C}*[iu] | _ng#
+o > o / _{C}*[iu] | _ng#
+ê > e / _{C}*[iu] | _ng#
+ô > o / _{C}*[iu] | _ng#
 b > b
 bj > bʒ
 d > d
@@ -76,12 +82,12 @@ ch > t͡ʃʰ
 ck > kʼ
 x > ǁ
 // a nasal before a consonant is a syllable of its own and takes its place; so is the final ng
+m > m / _w
 m > m̩ / _{C}
 n > ŋ̩ / _g | _k | _ng | _q
+n > n / _w
 n > n̩ / _{C}
 ng > ŋ̩ / _#
-n > n / _w
-m > m / _w
 l > l̩ / _l
 r > r̩ / _r
 
@@ -190,3 +196,7 @@ cm = disenthimitara
 mm = dimilimitara
 kg = dikilograma
 km/h = dikilomitara ka hora
+// km² m² cm²: Department of Basic Education, mathematics glossary, "area" (lwimilinks.sadilar.org)
+km² = khilomitara ya sekwere
+m² = metara ya sekwere
+cm² = sentimitara ya sekwere

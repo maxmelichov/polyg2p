@@ -4,6 +4,8 @@
 // Wiktionary's list of numerals (facts).
 // и [ɪ], ы [ɤ], і [i]; ї є ё ю я and ь soften д т з с ц н л р and are [j] + vowel elsewhere; г [h], ґ [ɡ];
 // в is [w] in the coda; final devoicing (г to [x]).
+// ѣ counts with the letters without j (alphabet of rue.wikipedia.org): і, soft after д т з с ц н л р; ї at the beginning, as in їсти. sk.wikipedia.org
+// Rusínčina gives the same sound for every letter.
 // What the spelling does not show: the stress. It is free and mobile in the east and on the penult in the Lemko region;
 // the file reads an acute accent when the text has one and writes the penult otherwise.
 name = Rusyn
@@ -27,6 +29,7 @@ VP = a ɛ i ɪ ɤ y ɔ u
 [pre]
 ’ > '
 ʼ > '
+ѣ > і / [бвгґжйкмпфхчшщ]_
 ѣ > ї
 э > е
 ӯ > ӱ
@@ -174,6 +177,14 @@ $ = до́ларів
 ° = сту́пнїв
 
 [units]
+km = кіломе́тер, кіломе́трів
+m = ме́тер, ме́трів
+cm = центіме́тер, центіме́трів
+kg = кілоґра́м, кілоґра́мів
+g = грам
+г = грам
+l = літер
+л = літер
 км = кіломе́тер, кіломе́трів
 м = ме́тер, ме́трів
 см = центіме́тер, центіме́трів

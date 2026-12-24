@@ -2,21 +2,35 @@
 // half-soft dentals). Length: a macron on the vowel, a doubled consonant [Cː]; е̄ and я̄ are the diphthongs [i̯e] and [e̯a].
 // Stress is on the first syllable. Sources: Wikipedia "Kildin Sámi", "Kildin Sámi orthography", Wiktionary number list,
 // Chan, Numeral Systems (number words).
+apostrophe = ʼ
 name = Kildin Sámi
 script = Cyrl
 gold = sjd_cyrl_broad
 decimal = запятӭ
 minus = минус
 
+[text]
+{HL} >> {HC} / {CYR}_
+{HL} << {HC} / _{CYR}
+
 [classes]
-v = а о у ы э и е ё ю я ӣ ӯ ӭ ̄
-s = е ё ю я ӭ ь ҍ
+// Latin letters typed inside Cyrillic words; a word all in Latin letters stays Latin
+HL = a e o p c x y k m t ë A E O P C X Y K M T H B Ë ā ē ō ä h ŋ
+HC = а е о р с х у к м т ё А Е О Р С Х У К М Т Н В Ё а̄ е̄ о̄ ӓ һ ӈ
+CYR = а б в г д е ж з и й к л м н о п р с т у ф х ц ч ш щ ъ ы ь э ю я ё ӧ ӱ ҥ і ӥ ӝ ӟ ӵ ӈ ӄ ӓ ҍ ҏ ӊ ӎ ӆ ҋ һ ү ө А Б В Г Д Е Ж З И Й К Л М Н О П Р С Т У Ф Х Ц Ч Ш Щ Ъ Ы Ь Э Ю Я Ё Ӧ Ӱ Ҥ І Ӥ Ӝ Ӟ Ӵ Ӈ Ӄ Һ Ү Ө
+v = а о у ы э и е ё ю я ӣ ӯ ӭ ӓ ̄
+s = е ё ю я ӭ ӓ ь ҍ
 c = б в г д ж з к л ӆ м ӎ н ӊ ӈ п р ҏ с т ф х ц ч ш щ й ҋ һ
 N = a aː ɒ ɒː o oː ɛ ɛː e eː i iː ɨ ɨː u uː
 C = b bʲ bː bʲː v vʲ vː vʲː ɡ ɡʲ ɡː ɡʲː d dʲ dː dʲː ʒ ʒʲ ʒː ʒʲː z zʲ zː zʲː k kʲ kː kʲː l lʲ lː lʲː l̥ l̥ʲ l̥ː l̥ʲː m mʲ mː mʲː m̥ m̥ʲ m̥ː m̥ʲː n ɲ nː ɲː n̥ n̥ʲ n̥ː n̥ʲː ŋ ŋʲ ŋː ŋʲː p pʲ pː pʲː r rʲ rː rʲː r̥ r̥ʲ r̥ː r̥ʲː s sʲ sː sʲː t tʲ tː tʲː f fʲ fː fʲː x xʲ xː xʲː t͡s t͡sʲ t͡sː t͡sʲː ʃ ʃʲ ʃː ʃʲː nʲ nʲː j jː j̥ j̥ː ʎ ʎː h hʲ t͡ʃʲ t͡ʃʲː ʃʲː d͡z d͡zʲ d͡ʒ d͡ʒʲ b̥͡p b̥͡pʲ d̥͡t d̥͡tʲ i̯ u̯ e̯
 P = bʲ bʲː vʲ vʲː ɡʲ ɡʲː dʲ dʲː zʲ zʲː kʲ kʲː lʲ lʲː l̥ʲ l̥ʲː mʲ mʲː m̥ʲ m̥ʲː nʲ nʲː ŋʲ ŋʲː pʲ pʲː rʲ rʲː r̥ʲ r̥ʲː sʲ sʲː tʲ tʲː fʲ fʲː xʲ xʲː t͡sʲ t͡sʲː ʃʲ ʃʲː hʲ hʲː
 H = b v ɡ k m n p s t x t͡s ʃ l r
 S = bʲ vʲ ɡʲ kʲ mʲ nʲ pʲ sʲ tʲ xʲ t͡sʲ ʃʲ lʲ rʲ
+
+[pre]
+// letters of the other versions of the alphabet (1982 ј, 1987 ʼ; ru.wikipedia.org "Саамская письменность")
+ј > ҋ
+ʼ > һ
 
 [map]
 б > b
@@ -111,8 +125,8 @@ S = bʲ vʲ ɡʲ kʲ mʲ nʲ pʲ sʲ tʲ xʲ t͡sʲ ʃʲ lʲ rʲ
 ш > ʃʲ / _{s}
 шш > ʃː
 шш > ʃʲː / _{s}
-н > nʲ / _[ӭҍ]
-нн > nʲː / _[ӭҍ]
+н > nʲ / _[ӭҍӓ]
+нн > nʲː / _[ӭҍӓ]
 лльй > ʎː
 льй > ʎ
 лля > lː j a
@@ -137,6 +151,7 @@ S = bʲ vʲ ɡʲ kʲ mʲ nʲ pʲ sʲ tʲ xʲ t͡sʲ ʃʲ lʲ rʲ
 ҋҋ > j̥ː
 щ > ʃʲː
 а > a
+ӓ > a
 а̄ > aː
 оа > ɒ
 оа̄ > ɒː
@@ -202,9 +217,9 @@ initial
 9: аххц
 10: лоагкь
 11: >>эмплоагкь
-20: <<-лоагкь[ >>]
+20: <<лоагкь[ >>]
 100: чӯдтҍ[ >>]
-200: <<-чӯдтҍ[ >>]
+200: <<чӯдтҍ[ >>]
 1000: тоафант[ >>]
 2000: << тоафант[ >>]
 1000000: миллион[ >>]
@@ -214,3 +229,20 @@ initial
 % = процент
 + = плюс
 € = евро
+
+[units]
+// words: no source found for this language, borrowed: the Russian words, as is the practice in the country
+km = километр
+км = километр
+m = метр
+м = метр
+cm = сантиметр
+см = сантиметр
+mm = миллиметр
+мм = миллиметр
+kg = килограмм
+кг = килограмм
+g = грамм
+г = грамм
+l = литр
+л = литр

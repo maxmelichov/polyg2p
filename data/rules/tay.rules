@@ -1,15 +1,24 @@
 // Atayal (Tayal), Squliq dialect, the official spelling of 2005.
-// Sources: Wikipedia "Atayal language" (sounds, spelling).
+// Sources: the spelling system for the indigenous languages of Taiwan (原住民族語言書寫系統, Ministry of Education 2005, 泰雅語: letters with
+// their sounds, n_g); Wikipedia "Atayal language" and https://zh.wikipedia.org/wiki/泰雅語音系. Numbers: E. Chan, "Numeral Systems of the World's
+// Languages" (Numeralbank copy), "Atayal", the Squliq list, in the official spelling; 100s with the free forms (mqeru kbhul), and mang
+// 10,000 from running text of the Atayal Wikipedia (https://tay.wikipedia.org). No word for zero was found: 0 is read in Mandarin (our choice, no source for the language says so).
 // b is β, g ɣ, c t͡s (t͡ɕ before i), s ɕ before i, z before i, ʼ ʔ, h ħ. The spelling leaves the short vowel of weak syllables out (qsyaʼ); the
 // file puts a ə into a cluster at the start of a word that does not begin with m or h and has no w, y in second place. Stress on the last syllable.
-// The number words of the sources mix dialects, so numbers are not read as words.
+// n_g is n + ɣ, against ng ŋ.
 name = Atayal
 alias = tayal tay-tw
 script = Latn
 thousands = ,
+numbers = zh-tw
 gold = wikt_tay
 status = indicative
 apostrophe = ʼ always
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
 
 [classes]
 V = a e i o u ā ē ī ō ū á é í ó ú
@@ -52,6 +61,7 @@ y > j
 z > z
 ʼ > ʔ
 - > 0
+_ > 0
 c > t͡ɕ / _[iy]
 s > ɕ / _[iy]
 
@@ -63,6 +73,46 @@ final
 
 [clitics]
 na qu te sa ru
+
+// number words with the ə that the list of Chan writes
+[words]
+mpuw məpˈuw
+mpusal məpusˈal
+mtzyuʼ mətəzjˈuʔ
+mpituʼ məpitˈuʔ
+mspat məsəpˈat
+mqeruʼ məqerˈuʔ
+mtzyul mətəzjˈul
+mpatul məpatˈul
+mzimal məzimˈal
+kbhul kβħˈul
+
+[num]
+1: qutux
+2: sazing
+3: cyugal
+4: payat
+5: magal
+6: mtzyuʼ
+7: mpituʼ
+8: mspat
+9: mqeruʼ
+10: mpuw[ >%u>]
+20: mpusal[ >%u>]
+30: mtzyul[ >%u>]
+40: mpatul[ >%u>]
+50: mzimal[ >%u>]
+60: <%u< pgan[ >%u>]
+100: << kbhul[ >>]
+1000: << seng[ >>]
+10000/10000: << mang[ >>]
+%u
+1: =%main=
+6: tzyuʼ
+7: pituʼ
+8: spat
+9: qeruʼ
+10: =%main=
 
 [letters]
 a = ej

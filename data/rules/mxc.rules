@@ -1,0 +1,168 @@
+// Manyika (Cimanyika; Mozambique, Zimbabwe), the harmonised spelling of Mozambique and the Shona spelling of Zimbabwe (ch for c).
+// Sources: A. Ngunga and O. Faquir, Padronização da Ortografia de Línguas Moçambicanas (2012), chapter 2.10 (letters, digraphs);
+// Wikipedia "Manyika dialect" (wa- for va-, which is written).
+// b d are the implosives, bh dh the plain stops, v the approximant, vh the fricative; sv zv are the whistled sibilants, written sɸ zβ as
+// for Shona. Not in the spelling: tone. The stress mark on the penult follows Shona and Ndau; the chapter does not speak of it. The norm leaves tone out on purpose.
+// Numbers: the number words of written Shona, of which this is a dialect (shanu 5 and pfumbamwe 9 are in the chapter too).
+name = Manyika
+alias = mxc-zw mxc-mz cimanyika chimanyika
+script = Latn
+status = unmeasured
+decimal = ponti
+thousands = ,
+numbers = en-gb
+apostrophe = ʼ
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[pre]
+[’ʼ‘ʻꞌ`´] > '
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+b > ɓ
+b > b / m_
+bh > b
+bv > b͡v
+c > t͡ʃ
+ch > t͡ʃ
+d > ɗ
+d > d / n_
+dh > d
+dz > d͡z
+dzv > d͡zβ
+f > f
+g > ɡ
+h > ɦ
+j > d͡ʒ
+k > k
+l > l
+m > m
+mh > mʱ
+n > n
+n > ŋ / _[kg]
+n' > ŋ
+ng' > ŋ
+nh > nʱ
+ny > ɲ
+p > p
+pf > p͡f
+q > ǃ
+r > r
+s > s
+sh > ʃ
+sv > sɸ
+t > t
+ts > t͡s
+tsv > t͡sɸ
+v > ʋ
+vh > v
+w > w
+x > ks
+y > j
+z > z
+zh > ʒ
+zv > zβ
+
+[stress]
+mono = no
+penult
+
+[num]
+%spellout
+0: zero
+1: potsi
+2: piri
+3: tatu
+4: china
+5: shanu
+6: tanhatu
+7: nomwe
+8: sere
+9: pfumbamwe
+10: gumi[ >%ne>]
+20: makumi <%ma<[ >%ne>]
+100: zana[ >%ne>]
+200: mazana <%ma<[ >%ne>]
+1000: chiuru[ >%ne>]
+2000/1000: zviuru <%zvi<[ >%ne>]
+1000000: miriyoni imwe[ >%ne>]
+2000000/1000000: mamiriyoni <%ma<[ >%ne>]
+10000001: =%none=
+%ne
+1: nemwe
+2: nembiri
+3: netatu
+4: nechina
+5: neshanu
+6: netanhatu
+7: nenomwe
+8: nesere
+9: nepfumbamwe
+10: negumi[ >%ne>]
+20: nemakumi <%ma<[ >%ne>]
+100: nezana[ >%ne>]
+200: nemazana <%ma<[ >%ne>]
+1000: nechiuru[ >%ne>]
+2000/1000: nezviuru <%zvi<[ >%ne>]
+%ma
+1: rimwe
+2: maviri
+3: matatu
+4: mana
+5: mashanu
+6: matanhatu
+7: manomwe
+8: masere
+9: mapfumbamwe
+10: =%spellout=
+%zvi
+1: chimwe
+2: zviviri
+3: zvitatu
+4: zvina
+5: zvishanu
+6: zvitanhatu
+7: zvinomwe
+8: zvisere
+9: zvipfumbamwe
+10: =%spellout=
+
+[symbols]
+% = muzana
+& = uye
+
+[letters]
+// the names of the letters are the consonant + e
+a = a
+b = ɓe
+c = t͡ʃe
+d = ɗe
+e = e
+f = fe
+g = ɡe
+h = ɦe
+i = i
+j = d͡ʒe
+k = ke
+l = le
+m = me
+n = ne
+o = o
+p = pe
+q = ǃe
+r = re
+s = se
+t = te
+u = u
+v = ʋe
+w = we
+x = kse
+y = je
+z = ze

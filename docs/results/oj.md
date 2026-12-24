@@ -22,3 +22,6 @@ Gold: oji_latn_broad. Word accuracy / phone error rate, split by sha256(word) % 
 ## Known gaps
 
 * Thousands from 2,000 to 10,000 with niizhing, nising … midaaswaak need a speaker's check; the Wikipedia table has niishtanaak 2000, midaasimidanaak 10,000.
+
+Syllabics (`ᐊᓂᔑᓈᐯ`) are read too, eastern and western finals, w dot before or after ([Ojibwe writing systems](https://en.wikipedia.org/wiki/Ojibwe_writing_systems)). They do not show the strong
+consonants unless `ᐦ` is written before them, nor vowel length without the dot: `ᐊᓂᔑᓈᐯ` comes out with ʒ, the Latin spelling `anishinaabe` with ʃ. The score is for the Latin spelling.

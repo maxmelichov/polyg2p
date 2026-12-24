@@ -8,15 +8,22 @@
 //!   read the same; any other apostrophe is a glottal stop `ʔ` (`na'ibi`);
 //! * `c j sh ts` -> `tʃ dʒ ʃ tsʼ` (the ejective affricate, as WikiPron has it); `r` -> `ɽ` (retroflex flap),
 //!   `r̃` (r + combining tilde) -> `r` (trill); `y` -> `j`; `kw gw ƙw` -> `kʷ ɡʷ kʼʷ`, `ky gy ƙy` ->
-//!   `tʃ dʒ tʃʼ` (the palatalised velars are affricates, `kyau` `tʃau`);
+//!   `kʲ ɡʲ kʲʼ` (palatalised velars, distinct from `c j`: Wikipedia "Hausa language"; only Gaananci, in Ghana, merges them);
+//! * names in English spelling: `ck` is one `k`, a `y` after a consonant with no vowel after it is `i` (`Kentucky`, `Egypt`),
+//!   also after `k g ƙ`: the palatalised velars are onsets, always before a vowel;
 //! * `ai`, `au` are written as the two vowels; a word that starts with a vowel starts with `ʔ`
 //!   (no Hausa word begins with a bare vowel);
-//! * no stress marks: Hausa has tone, not stress.
+//! * no stress marks: Hausa has tone, not stress;
+//! * `f` is the bilabial `ɸ` (`fy` `ɸʲ`); `n` is `ŋ` before a velar and at the end of a word, `ɲ` before `y`; a final `n` takes the
+//!   place of the next word (`gidan Bala` `ɡidam bala`, `ƙanen Gambo` `kʼaneŋ ɡambo`); the last vowel of a question is long
+//!   (`Bala ya gudu?` `ɡuduː`). Source: HAU 112, "Ilimin Kimiyyar Harshe II (Tsarin Sautin Hausa)", National Open University of
+//!   Nigeria, a phonology course written in Hausa (table of consonants, "Zaman surukuta", "Naso", "Tsawaita wasali").
 
 use crate::Out;
 
 pub const IMPLEMENTED: bool = true;
-pub const DECIMAL: &str = "waƙafi";
+// (Unicode CLDR, annotations ha: "." is ɗigo; waƙafi is the comma)
+pub const DECIMAL: &str = "ɗigo";
 pub const LETTERS: Option<&[&str; 26]> = Some(&[
     "ei", "bi", "si", "di", "i", "ɛf", "ʤi", "ɛʧ", "ai", "ʤei", "kei", "ɛl", "ɛm", "ɛn", "o", "pi", "kju", "a", "ɛs", "ti", "ju", "vi", "dabuliju", "ɛks", "wai", "zɛd",
 ]);
@@ -36,7 +43,20 @@ pub fn word(w: &str) -> String {
     if w.contains('-') && w.chars().any(char::is_alphabetic) {
         return w.split('-').map(word).filter(|p| !p.is_empty()).collect::<Vec<_>>().join(" ");
     }
-    let cs: Vec<char> = w.chars().collect();
+    // k' and (not after a vowel) 'k are the plain-keyboard ƙ, also in k'y k'w
+    let mut cs: Vec<char> = Vec::with_capacity(w.len());
+    let mut it = w.chars().peekable();
+    while let Some(c) = it.next() {
+        let hooked = match it.peek() {
+            Some(&d) if c == 'k' => is_apos(d),
+            Some('k') => is_apos(c) && cs.last().map_or(true, |&p| !is_v(p)),
+            _ => false,
+        };
+        if hooked {
+            it.next();
+        }
+        cs.push(if hooked { 'ƙ' } else { c });
+    }
     let n = cs.len();
     // (phoneme text, is a plain consonant that may geminate)
     let mut u: Vec<(String, bool)> = Vec::new();
@@ -50,43 +70,44 @@ pub fn word(w: &str) -> String {
             'a' | 'e' | 'i' | 'o' | 'u' => push(&c.to_string(), false),
             'ɓ' => push("ɓ", true),
             'ɗ' => push("ɗ", true),
+            // the first letter of a long labialised or palatalised velar (kky, kkw): Basakkwace, kyakkyawa
+            'k' | 'g' | 'ƙ' if nx == c && (at(i + 2) == 'w' || at(i + 2) == 'y' && is_v(at(i + 3))) => {
+                let y = at(i + 2) == 'y';
+                push(match (c, y) { ('k', true) => "kʲ", ('k', _) => "kʷ", ('g', true) => "ɡʲ", ('g', _) => "ɡʷ", (_, true) => "kʲʼ", _ => "kʼʷ" }, true);
+            }
             'ƙ' => {
                 if nx == 'w' {
                     push("kʼʷ", true);
                     i += 1;
-                } else if nx == 'y' {
-                    push("tʃʼ", true);
+                } else if nx == 'y' && is_v(at(i + 2)) {
+                    push("kʲʼ", true);
                     i += 1;
                 } else {
                     push("kʼ", true);
                 }
             }
             'ƴ' => push("ʔj", false),
-            'b' | 'd' | 'k' if is_apos(nx) => {
-                // b' d' k' (plain-keyboard hooked letters)
-                match c {
-                    'b' => push("ɓ", true),
-                    'd' => push("ɗ", true),
-                    _ => push("kʼ", true),
-                }
+            'b' | 'd' if is_apos(nx) => {
+                // b' d' (plain-keyboard hooked letters)
+                push(if c == 'b' { "ɓ" } else { "ɗ" }, true);
                 i += 1;
             }
             'k' | 'g' if nx == 'w' => {
                 push(if c == 'k' { "kʷ" } else { "ɡʷ" }, true);
                 i += 1;
             }
-            'k' | 'g' if nx == 'y' => {
-                push(if c == 'k' { "tʃ" } else { "dʒ" }, true);
+            'k' | 'g' if nx == 'y' && is_v(at(i + 2)) => {
+                push(if c == 'k' { "kʲ" } else { "ɡʲ" }, true);
                 i += 1;
             }
             c if is_apos(c) => {
-                // 'b 'd 'k 'y after a consonant or at the start: hooked; otherwise a glottal stop
+                // 'b 'd 'y after a consonant or at the start: hooked; otherwise a glottal stop
                 let prev_c = i == 0 || !is_v(cs[i - 1]);
                 if prev_c && nx == 'y' {
                     push("ʔj", false);
                     i += 1;
-                } else if prev_c && matches!(nx, 'b' | 'd' | 'k') {
-                    push(match nx { 'b' => "ɓ", 'd' => "ɗ", _ => "kʼ" }, true);
+                } else if prev_c && matches!(nx, 'b' | 'd') {
+                    push(if nx == 'b' { "ɓ" } else { "ɗ" }, true);
                     i += 1;
                 } else if i > 0 && i + 1 < n {
                     push("ʔ", false);
@@ -100,6 +121,8 @@ pub fn word(w: &str) -> String {
                 push("tsʼ", true);
                 i += 1;
             }
+            // names: Rick, Perry
+            'c' if nx == 'k' => {}
             'c' => push("tʃ", true),
             'j' => push("dʒ", true),
             'r' => {
@@ -111,11 +134,20 @@ pub fn word(w: &str) -> String {
                 }
             }
             '\u{303}' => {}
+            // names: Perry, Kentucky, Egypt
+            'y' if i > 0 && matches!(cs[i - 1], 'a'..='z' | 'ɓ' | 'ɗ' | 'ƙ') && !is_v(cs[i - 1]) && cs[i - 1] != 'y' && !is_v(nx) && nx != 'y' => push("i", false),
             'y' => push("j", true),
             'g' => push("ɡ", true),
             'x' => push("ks", false),
             'q' => push("kʼ", true),
-            'b' | 'd' | 'f' | 'h' | 'k' | 'l' | 'm' | 'n' | 'p' | 's' | 't' | 'v' | 'w' | 'z' => push(&c.to_string(), true),
+            'f' if nx == 'y' && is_v(at(i + 2)) => {
+                push("ɸʲ", true);
+                i += 1;
+            }
+            'f' => push("ɸ", true),
+            'n' if matches!(nx, 'k' | 'g' | 'ƙ' | 'q') || nx == '\0' && at(i.wrapping_sub(1)) != 'n' => push("ŋ", true),
+            'n' if nx == 'y' && is_v(at(i + 2)) => push("ɲ", true),
+            'b' | 'd' | 'h' | 'k' | 'l' | 'm' | 'n' | 'p' | 's' | 't' | 'v' | 'w' | 'z' => push(&c.to_string(), true),
             _ => {}
         }
         i += 1;
@@ -147,7 +179,27 @@ pub fn word(w: &str) -> String {
     r
 }
 
-pub fn join(_outs: &mut [Out]) {}
+/// Across words: a final `n` takes the place of the next consonant, and the last vowel before a question mark is long.
+pub fn join(outs: &mut [Out]) {
+    for i in 0..outs.len() {
+        if outs[i].ph.ends_with('ŋ') && !outs[i].pause_after {
+            let place = match outs.get(i + 1).and_then(|o| o.ph.chars().next()) {
+                Some('b' | 'ɓ' | 'm' | 'p' | 'ɸ') => 'm',
+                Some('j') => 'ɲ',
+                Some('t' | 'd' | 'ɗ' | 's' | 'z' | 'l' | 'n' | 'r' | 'ɽ' | 'ʃ') => 'n',
+                _ => 'ŋ',
+            };
+            outs[i].ph.pop();
+            outs[i].ph.push(place);
+        }
+        if outs[i].punct.contains('?') {
+            let mut c = outs[i].ph.chars().rev();
+            if c.next().is_some_and(is_v) && !c.next().is_some_and(is_v) {
+                outs[i].ph.push('ː');
+            }
+        }
+    }
+}
 
 const ONES: [&str; 10] = ["sifili", "ɗaya", "biyu", "uku", "huɗu", "biyar", "shida", "bakwai", "takwas", "tara"];
 const TENS: [&str; 10] = ["", "goma", "ashirin", "talatin", "arba'in", "hamsin", "sittin", "saba'in", "tamanin", "casa'in"];
@@ -259,9 +311,28 @@ mod tests {
             ("na'ibi", "naʔibi"),
             ("maraya", "maɽaja"),
             ("kamyo", "kamjo"),
-            ("kyau", "tʃau"),
+            ("kyau", "kʲau"),
+            ("gyaɗa", "ɡʲaɗa"),
+            ("ƙyama", "kʲʼama"),
+            ("kyakkyawa", "kʲakʲːawa"),
+            ("rick", "ɽik"),
+            ("perry", "peɽːi"),
+            ("kentucky", "kentuki"),
+            ("peggy", "peɡːi"),
+            ("energy", "ʔeneɽɡi"),
+            ("egypt", "ʔeɡipt"),
+            ("gypsy", "ɡipsi"),
+            ("k'yalli", "kʲʼalːi"),
+            ("k'wai", "kʼʷai"),
             ("hajji", "hadʒːi"),
             ("labudda", "labudːa"),
+            ("nama", "nama"),
+            ("hanta", "hanta"),
+            ("hanya", "haɲja"),
+            ("hankaka", "haŋkaka"),
+            ("can", "tʃaŋ"),
+            ("fara", "ɸaɽa"),
+            ("fyaɗe", "ɸʲaɗe"),
         ] {
             assert_eq!(word(w), p, "{w}");
         }

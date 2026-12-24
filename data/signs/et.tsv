@@ -1,0 +1,55 @@
+# et: how signs, dates, times, versions, ranges and codes are said. key, words, note, source. CLDR = Unicode CLDR (Unicode License v3).
+pm	pluss-miinus		CLDR annotations/et.xml
+ge	on suurem või võrdne	number unchanged; suurem kui või võrdne in a sentence	CLDR annotations/et.xml
+le	on väiksem või võrdne	as ge	CLDR annotations/et.xml
+gt	on suurem kui	nominative after kui	CLDR annotations/et.xml
+lt	on väiksem kui	nominative after kui	CLDR annotations/et.xml
+ne	ei võrdu	comitative of the number in a sentence (ei võrdu viiega)	CLDR annotations/et.xml
+approx	umbes	before a number (umbes kümme tuhat); between two numbers CLDR has võrdub ligikaudu	CLDR annotations/et.xml
+times	korda	not found as a reading in an opened source	ordinary usage
+times_dim	korda	not found for sizes in an opened source	ordinary usage
+div	jagatud	comitative of the number after it (jagatud kuuega); the source has a jagada b as the name of the operation	ordinary usage
+eq	võrdub	comitative in a sentence (võrdub kuuega); CLDR names the sign võrdusmärk	CLDR annotations/et.xml
+plus	pluss	ETV+ = ee-tee-vee pluss	CLDR annotations/et.xml
+minus	miinus		CLDR annotations/et.xml; CLDR rbnf/et.xml
+hash	number	the sign itself is trellimärk; before a number the abbreviation nr = number. Reading of the sign not found in an opened source	CLDR annotations/et.xml
+percent	protsent|protsenti	one|other: 10% = kümme protsenti; right in phonemes	CLDR main/et.xml units
+permille	promill|promilli	one|other	CLDR main/et.xml units
+degc	Celsiuse kraad|Celsiuse kraadi	one|other	CLDR main/et.xml units
+degf	Fahrenheiti kraad|Fahrenheiti kraadi	one|other	CLDR main/et.xml units
+deg	kraad|kraadi	one|other	CLDR main/et.xml units
+at	ätt	CLDR kommertsmärk; ätt is the short name in the source	et.wikipedia.org, @; CLDR annotations/et.xml
+amp	ja	CLDR ja-märk; right in phonemes	CLDR annotations/et.xml
+slash	kaldkriips	kohta between a quantity and its unit (2 l / 10 m2 = kaks liitrit kümne ruutmeetri kohta)	CLDR annotations/et.xml
+underscore	alakriips		CLDR annotations/et.xml
+dot	punkt		CLDR annotations/et.xml
+dash	-	silent in codes and telephone numbers	-
+colon_scale	unknown	allative of the second number (üks viiekümne tuhandele) is likely; the opened source writes 1 : 100 000 without a reading	-
+colon_score	-	two numbers, the sign is not said (97 : 81)	-
+ratio_cue	mõõtkava;mõõtkavas;mõõtkavaga;suhe;suhtes;kuvasuhe		et.wikipedia.org, Mõõtkava; et.wikipedia.org, Kuvasuhe
+range	kuni	number before it in its own case, both nominative when standing alone: seitse kuni üheksa	ordinary usage
+range_cue	lk;leheküljed;lehekülgedel;ptk;peatükid;punktid;p;aastad;aastatel;a		ordinary usage
+range_date	{}-st {}-ni	elative and terminative, both ordinals: 5.–8. märtsini = viiendast (kuni) kaheksanda märtsini	ordinary usage
+sq2	ruutmeeter|ruutmeetrit	one|other	CLDR main/et.xml units
+cube	kuupmeeter|kuupmeetrit	one|other	CLDR main/et.xml units
+decimal	koma		CLDR rbnf/et.xml
+thousands	space	U+00A0	CLDR main/et.xml numbers
+months	jaanuar;veebruar;märts;aprill;mai;juuni;juuli;august;september;oktoober;november;detsember	nominative; adessive in a sentence (juunil), genitive before a case word	CLDR main/et.xml dates
+weekdays	E=esmaspäev;T=teisipäev;K=kolmapäev;N=neljapäev;R=reede;L=laupäev;P=pühapäev	one letter, only next to another weekday or a date	CLDR main/et.xml dates
+date_order	dmy	dd.MM.yy	CLDR main/et.xml dates
+date_form	{day_ord} {month}[ {year}]	day = ordinal nominative (kahekümne kolmas september), on that day adessive for both: 12. juunil = kaheteistkümnendal juunil; year = cardinal; 23.09. is read as a decimal	CLDR main/et.xml dates
+date_cue	alates;kuni;enne;pärast;hiljemalt	also a weekday before it	ordinary usage
+time_full	kell {h}	kell seitse	CLDR annotations/et.xml
+time_form	{h} {m}	üheksateist kolmkümmend; a period between hour and minutes is the norm (kell 9.00). 19:30 right in phonemes, 19.30 is read as a decimal	CLDR rbnf/et.xml
+time_zero	null null {m}	not found in an opened source; the guide also says kolmveerand üks for 00.45	ordinary usage
+time_cue	kell;kella;kl	in a range the genitive kella: kella üheksast kümneni	ordinary usage
+hour_word	-	the word stands before the time: see time_cue	-
+duration_form	{m} minut|minutit {s} sekund|sekundit	one|other	CLDR main/et.xml units
+half	pool		CLDR rbnf/et.xml
+quarter	veerand		CLDR rbnf/et.xml
+threequarter	kolmveerand	also correct	CLDR rbnf/et.xml
+number_abbr	nr=number;nr.=number;№=number	full word not in the source	ordinary usage
+abbr	eKr=enne Kristust;pKr=pärast Kristust;e.m.a=enne meie ajaarvamist;m.a.j=meie ajaarvamise järgi;lk=lehekülg;ptk=peatükk;nt=näiteks;jne=ja nii edasi;jm=ja muud;st=see tähendab;vt=vaata;tel=telefon;dr=doktor;pH=pee haa;kl=kell	the eras from the sources, the others are the common orthographic ones	CLDR main/et.xml dates; et.wikipedia.org, PKr
+million_abbr	M=miljon|miljonit;bn=miljard|miljardit;mln=miljon|miljonit;mld=miljard|miljardit	one|other; the currency word follows in the partitive	CLDR main/et.xml numbers
+ext_said	unknown	no source	-
+section	paragrahv	the word for § before a number	CLDR annotations et

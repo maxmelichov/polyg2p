@@ -1,0 +1,167 @@
+// Masbatenyo (Minasbate; Masbate, Philippines), Latin spelling.
+// Sources: E. Wolfenden, A Masbatenyo-English Dictionary (2001), pronunciation chapter (archive.org, Rosetta Project, https://archive.org/details/rosettaproject_msb_phon-1); Minasbate Working Orthography, in Wikipedia "Masbateño language"; E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Masbatenyo".
+// The glottal stop is written only after a consonant (hyphen, kasal-an; the working orthography has a backtick). Before a first vowel and between two vowels it is not written
+// and is added; at the end of a word it stays unwritten. Stress distinguishes words: penult unless the text has an accent (the working orthography writes it when the last syllable has it).
+// 0 is read in Tagalog; this is our choice, no source for the language says so.
+name = Masbatenyo
+alias = minasbate masbate msb-ph
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+typed = `:ʼ
+thousands = ,
+numbers = tl
+
+[classes]
+V = a e i o u á é í ó ú à è ì ò ù â ê î ô û ā ē ī ō ū ë
+C = b c d f g h j k l m n ñ p q r s t v w x y z
+VP = a e i o u
+
+[pre]
+ꞌ > ʼ
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+á > ˈa
+à > a ʔ
+â > ˈa ʔ
+é > ˈe
+è > e ʔ
+ê > ˈe ʔ
+í > ˈi
+ì > i ʔ
+î > ˈi ʔ
+ó > ˈo
+ò > o ʔ
+ô > ˈo ʔ
+ú > ˈu
+ù > u ʔ
+û > ˈu ʔ
+b > b
+d > d
+g > ɡ
+h > h
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+ngg > ŋ ɡ
+p > p
+r > ɾ
+s > s
+t > t
+w > w
+y > j
+// letters of loans and names, as in Filipino
+c > k
+ch > t͡ʃ
+f > p
+j > d͡ʒ
+ñ > ɲ
+q > k
+v > b
+x > k s
+z > s
+ts > t͡ʃ
+c > s / _[eiéí]
+qu > k / _[eiéí]
+dios > d j o s
+- > 0
+- > ʔ / {C}_{V}
+ʼ > ʔ
+ʼ > 0 / #_
+
+[post]
+0 > ʔ / #_{VP}
+0 > ʔ / {VP}_{VP}
+
+[stress]
+mono = no
+penult
+final
+
+[words]
+mga maŋˈa
+
+[num]
+// after ten the numbers are Spanish
+1: isa
+2: duha
+3: tulo
+4: upat
+5: lima
+6: unom
+7: pito
+8: walo
+9: syam
+10: mapulo
+11: =%s=
+100: isa ka gatos[ >>]
+200: << ka gatos[ >>]
+1000: un mil[ >>]
+2000: <%s< mil[ >>]
+%s
+1: uno
+2: dos
+3: tris
+4: kwatro
+5: singko
+6: sais
+7: syiti
+8: otso
+9: nuwibi
+10: dyis
+11: onsi
+12: dosi
+13: tresi
+14: katorsi
+15: kinsi
+16: dyisisais
+17: dyisisyiti
+18: dyisiotso
+19: dyisinuwibi
+20: benti[ >>]
+30: trinta[ >>]
+40: kwarinta[ >>]
+50: singkwinta[ >>]
+60: sesinta[ >>]
+70: setinta[ >>]
+80: otsinta[ >>]
+90: nubinta[ >>]
+100: syin[ >>]
+200: << syintos[ >>]
+1000: un mil[ >>]
+2000: << mil[ >>]
+
+[letters]
+a = ej
+b = bi
+c = si
+d = di
+e = i
+f = ef
+g = d͡ʒi
+h = ejt͡ʃ
+i = aj
+j = d͡ʒej
+k = kej
+l = el
+m = em
+n = en
+o = ow
+p = pi
+q = kju
+r = ar
+s = es
+t = ti
+u = ju
+v = vi
+w = dabolju
+x = eks
+y = waj
+z = zi

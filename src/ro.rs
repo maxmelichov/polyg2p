@@ -90,9 +90,11 @@ const FIXED: &[(&str, &str)] = &[
     ("într-o", "ˈɨntro"), ("într-un", "ˈɨntrun"), ("dintr-o", "dˈintro"), ("dintr-un", "dˈintrun"),
     ("printr-o", "prˈintro"), ("printr-un", "prˈintrun"), ("într-una", "ˈɨntruna"), ("într-adevăr", "ˌɨntradevˈər"),
     ("într-însa", "ɨntrˈɨnsa"), ("într-însul", "ɨntrˈɨnsul"), ("printr-însa", "printrˈɨnsa"),
-    ("etc", "ettʃˈeteɾa"), ("nr", "numˈərul"), ("str", "strˈada"), ("dl", "dˈomnul"), ("dna", "dˈɔamna"),
+    ("etc", "ettʃˈeteɾa"), ("etcetera", "ettʃˈeteɾa"), ("nr", "numˈərul"), ("str", "strˈada"), ("dl", "dˈomnul"), ("dna", "dˈɔamna"),
     ("dnei", "dˈɔamneɪ"), ("km", "kilomˈetri"), ("kg", "kiloɡrˈame"), ("art", "artˈikolul"), ("tel", "telefˈon"),
     ("ok", "okˈeɪ"), ("ora", "ˈoɾa"),
+    // the ordinal of `a 8-a` as the number reader writes it; `opta` is the verb, optˈa
+    ("ópta", "ˈopta"),
     ("sunt", "sˈunt"), ("sînt", "sˈɨnt"), ("suntem", "sˈuntem"), ("sunteți", "sˈuntetsʲʲ"), ("aici", "aˈitʃʲ"),
     ("aidoma", "aˈidoma"), ("ioana", "iˈɔana"), ("ioan", "iˈɔan"), ("ion", "iˈon"), ("ionuț", "ionˈuts"),
     ("ionescu", "ionˈesku"), ("ionel", "ionˈel"), ("iov", "iˈov"), ("înainte", "ˌɨnaˈinte"), ("înaintea", "ˌɨnaˈintea"), ("uita", "uɪtˈa"), ("uită", "ˈuɪtə"),
@@ -134,7 +136,7 @@ const STRESS: &[&str] = &[
     "tInerii", "tInere", "sUferă", "zgOmot", "zgOmote", "lIngură", "mĂtură", "pĂcură", "pUlbere", "pUlberea",
     "pUlberi", "Aripă", "Aripa", "Aripi", "mObilă", "mObila", "mObile", "sIlabă", "sIlaba", "sIlabe",
     "pEștera", "pEșteri", "cUmpăna", "cUmpene", "lEbăda", "lEbede", "pĂsări", "vEsel", "vEseli",
-    "Optulea", "pAtrulea", "cIncilea", "Șaselea", "Șaptelea", "nOuălea", "zEcelea", "sUtelea", "mIilea",
+    "Optulea", "pAtrulea", "cIncilea", "Șaselea", "Șaptelea", "nOuălea", "zEcelea", "sUtelea", "sUtălea", "mIilea",
     "cafeA", "cureA", "măseA", "nuiA", "perdeA", "podeA", "șoseA", "rețeA", "cafeneA", "basmA", "vopseA",
     "pijamA", "canapeA", "aveA", "puteA", "vedeA", "păreA", "plăceA", "cădeA", "ședeA", "tăceA", "zăceA",
     "prevedeA", "revedeA", "dureA", "încăpeA", "apăreA", "dispăreA", "veneA", "vorbeA", "trăiA", "scriA",
@@ -285,6 +287,7 @@ fn norm(w: &str) -> String {
             'ţ' => 'ț',
             'y' => 'i',
             'ã' => 'ă',
+            'ó' => 'o',
             _ => c,
         })
         .collect()
@@ -338,6 +341,13 @@ fn word_raw(w: &str) -> String {
         }
         if parts.len() == 2 && (clitic_part(parts[0]) || clitic_part(parts[1])) {
             return word(&parts.concat());
+        }
+        // dă-mi-l, dându-i-l: the last pronoun is a consonant and closes the syllable before it
+        if parts.len() > 2 && matches!(parts[parts.len() - 1], "l" | "s" | "m" | "n") {
+            let (last, before) = (parts[parts.len() - 1], parts[parts.len() - 2]);
+            let mut outs: Vec<String> = parts[..parts.len() - 2].iter().map(|p| word(p)).collect();
+            outs.push(word(&format!("{before}{last}")));
+            return outs.join(" ");
         }
         let outs: Vec<String> = parts.iter().map(|p| word(p)).filter(|p| !p.is_empty()).collect();
         return outs.join(" ");
@@ -470,7 +480,8 @@ fn segment(ch: &[char]) -> Vec<Seg> {
                     segs.push(c(hard, i));
                     i += 2;
                     // chi + vowel: the i is a glide (kjˈar); che + a: diphthong handled by the run
-                    if at(i) == 'i' && is_v(at(i + 1)) {
+                    // (not in ochii, unghii: the plural with its article has two syllables, like lupii)
+                    if at(i) == 'i' && is_v(at(i + 1)) && !(at(i + 1) == 'i' && i + 2 == n) {
                         segs.push(g("j", i));
                         i += 1;
                     }
@@ -838,7 +849,11 @@ fn stress_letter(w: &[char], segs: &[Seg]) -> usize {
         // genitive of an -ie noun: as the noun
         return as_word(2, "e");
     }
-    if ends("sprezece") {
+    // al șaisprezecelea, a unsprezecea: as the cardinal; al douăzecilea: the i of -zeci is a syllable of its own
+    if ends("zecilea") {
+        return n - 6;
+    }
+    if ends("sprezece") || ends("sprezecelea") || ends("sprezecea") {
         return nuc[0];
     }
     if INFINITIVES_I.contains(&s.as_str()) || ends("î") {
@@ -1155,6 +1170,8 @@ mod tests {
             ("geam", "dʒˈeam"),
             ("ghid", "ɡˈid"),
             ("chiar", "kjˈar"),
+            ("ochii", "ˈokiɪ"),
+            ("unghii", "ˈuŋɡiɪ"),
             ("ochi", "ˈokʲ"),
             ("ședință", "ʃedˈintsə"),
             ("joc", "ʒˈok"),

@@ -1,0 +1,158 @@
+// Izii (Izzi, Izhi, Izi; Ebonyi State, Nigeria), Igboid.
+// Sources: https://en.wikipedia.org/wiki/Izi_language (after Meier, Meier and Bendor-Samuel, A Grammar of Izi, 1975), read 2026-12-23: 26 consonants, 9 vowels, words in
+// phonemes. https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Izi.htm: the number words in IPA, 1 to 2000.
+// No page gives the letters with their sounds in a table. Known from words that are in both the sources and published texts: ẹbo ɛbɔ 2, ẹto 3, ẹsato 8, ụkporo ʊk͡pɔrɔ 20, ise
+// 5, iri 10, tete 9, ishii iʃii 6, ndụ ndʊ, kẹ kɛ, sụ sʊ, ono ono. The vowels go by harmony, and the dot is written once: after ẹ ị ọ ụ a word of the texts never has
+// another dotted letter, so e i o u behind one are ɛ ɪ ɔ ʊ.
+// The other consonants by the inventory, which has as many as the letters: ph ɸ, h x, gh ɣ, nm ŋm, ng ŋ (ngg is written beside it). ch j sh, ny are the palatalised ts dz s, n.
+// kw gw: labialised. f v are given f v; the source has ɸ ~ f and β ~ v for one sound each.
+// A word with e i o u and no dotted letter may still belong to the open set, as iya ɪja; only that word is listed.
+// m n before a consonant at the beginning of a word are a syllable of their own.
+// Tone: a written mark is read (á ˥, à ˩); without one there is no sign.
+// Numbers by twenties and four hundreds, as in the list and in the texts (ụkporo iri l'ẹsato 360); from 8000 on our own extension of the same system.
+// Without a counted noun behind ụkporo 201 and 220 sound alike, as 202 and 240 and so on: so the system has it; such numbers are left to English.
+// No word for zero was found.
+// 0, 201 to 399 and the numbers above 400 are read in English; this is our choice, no source for the language says so.
+name = Izii
+alias = izzi izhi izi
+script = Latn
+numbers = en-gb
+status = unmeasured
+thousands = ,
+
+[classes]
+V = a e i o u ɛ ɪ ɔ ʊ
+C = b c d f g h j k l m n p r s t v w y z
+
+[pre]
+[’ʼ‘`'ꞌ] > 0
+ẹ́ > ẹ1
+ẹ̀ > ẹ3
+ị́ > ị1
+ị̀ > ị3
+ọ́ > ọ1
+ọ̀ > ọ3
+ụ́ > ụ1
+ụ̀ > ụ3
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+ń > n1
+ḿ > m1
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+ǹ > n3
+́ > 1
+̀ > 3
+e > ɛ / [ẹịọụ]{*}*_
+i > ɪ / [ẹịọụ]{*}*_
+o > ɔ / [ẹịọụ]{*}*_
+u > ʊ / [ẹịọụ]{*}*_
+ẹ > ɛ
+ị > ɪ
+ọ > ɔ
+ụ > ʊ
+
+[map]
+1 > ˥
+3 > ˩
+a > a
+aa > aː
+e > e
+ee > eː
+ɛ > ɛ
+ɛɛ > ɛː
+i > i
+ii > iː
+ɪ > ɪ
+ɪɪ > ɪː
+o > o
+oo > oː
+ɔ > ɔ
+ɔɔ > ɔː
+u > u
+uu > uː
+ʊ > ʊ
+ʊʊ > ʊː
+b > b
+bv > b͡v
+c > t͡ʃ
+ch > t͡ʃ
+d > d
+dz > d͡z
+f > f
+g > ɡ
+gb > ɡ͡b
+gh > ɣ
+gw > ɡʷ
+h > x
+j > d͡ʒ
+k > k
+kp > k͡p
+kw > kʷ
+l > l
+m > m
+n > n
+nm > ŋm
+ng > ŋ
+ngg > ŋɡ
+nk > ŋk
+nkw > ŋkʷ
+ngb > ŋɡ͡b
+ngw > ŋɡʷ
+ny > ɲ
+nw > ŋʷ
+p > p
+pf > p͡f
+ph > ɸ
+q > k
+r > ɹ
+s > s
+sh > ʃ
+t > t
+ts > t͡s
+v > v
+w > w
+x > ks
+y > j
+z > z
+m > m̩ / #_(b|p|k|g|m|n|f|v|s|t|d|z|h|j|c|l|r) | _[13]
+n > n̩ / #_(t|d|s|z|c|j|n|l|r|h) | _[13]
+nk > ŋ̩k / #_
+nkw > ŋ̩kʷ / #_
+ngg > ŋ̩ɡ / #_
+
+[stress]
+none
+
+[words]
+iya ɪja
+
+[num]
+%main
+1: nanụ
+2: ẹbo
+3: ẹto
+4: ẹno
+5: ise
+6: ishii
+7: ẹsaa
+8: ẹsato
+9: tete
+10: iri
+11: iri >%l>
+20/20: ụkporo[ >%l>]
+40/20: ụkporo <<[ >%l>]
+201: =%none=
+400: ụnu
+401: =%none=
+%l
+1: lẹ nanụ
+2: l'=%main=
+9: lẹ tete
+10: l'=%main=

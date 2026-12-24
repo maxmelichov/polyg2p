@@ -1,0 +1,55 @@
+# be: how signs, dates, times, versions, ranges and codes are said. key, words, note, source. CLDR = Unicode CLDR (Unicode License v3).
+pm	плюс-мінус	number in the nominative after it	CLDR annotations/be.xml
+ge	больш або роўна	number after it in the dative with да in full (больш або роўна да b)	be.wikipedia.org, Няроўнасць
+le	менш або роўна	as ge	be.wikipedia.org, Няроўнасць
+gt	больш за	accusative after за, for numbers the same as the nominative	CLDR annotations/be.xml
+lt	менш за	accusative after за	CLDR annotations/be.xml
+ne	не роўна	as eq; dative after it in careful speech	ordinary usage
+approx	прыблізна	CLDR амаль роўна; прыблізна as the adverb before a number was not found in an opened source	ordinary usage
+times	памножыць на	accusative (два памножыць на тры)	be.wikipedia.org, Множанне
+times_dim	на	два метры на адзін метр; the source has два на тры for the sign	be.wikipedia.org, Множанне
+div	падзяліць на	accusative	be.wikipedia.org, Дзяленне
+eq	роўна	the source has the dative after it (роўна шасці)	CLDR annotations/be.xml; be.wikipedia.org, Множанне
+plus	плюс		CLDR annotations/be.xml
+minus	мінус		CLDR annotations/be.xml; CLDR rbnf/be.xml
+hash	нумар	before a number; the bare sign is актаторп in CLDR. Reading before a number not found in an opened source	ordinary usage
+percent	працэнт|працэнты|працэнтаў|працэнта	one|few|many|other	CLDR main/be.xml units
+permille	праміле	does not change; CLDR праміле	CLDR main/be.xml units
+degc	градус Цэльсія|градусы Цэльсія|градусаў Цэльсія|градуса Цэльсія	one|few|many|other	CLDR main/be.xml units
+degf	градус Фарэнгейта|градусы Фарэнгейта|градусаў Фарэнгейта|градуса Фарэнгейта	one|few|many|other	CLDR main/be.xml units
+deg	градус|градусы|градусаў|градуса	one|few|many|other	CLDR main/be.xml units
+at	слімак	CLDR name; сабака is used too	CLDR annotations/be.xml
+amp	і	the sign itself is амперсанд	CLDR annotations/be.xml
+slash	касая рыса		CLDR annotations/be.xml
+underscore	падкрэсліванне		CLDR annotations/be.xml
+dot	кропка		CLDR annotations/be.xml
+dash	-	silent in codes and telephone numbers	-
+colon_scale	да	number after it is genitive (адзін да дваццаці пяці); the source has the preposition in words (суадносіны памеру малюнка да памеру аб'екта), not a reading of 1:25	be.wikipedia.org, Маштаб
+colon_score	-	two numbers with nothing between	-
+ratio_cue	маштаб;маштабе;маштабу;суадносіны;суадносінах;прапорцыя;прапорцыі		be.wikipedia.org, Маштаб
+range	ад … да	both numbers genitive (ад дванаццаці да васемнаццаці)	be.wikipedia.org, Год (ад аднаго … да наступнага)
+range_cue	старонкі;старонках;стар;раздзелы;раздзелах;радкі;пункты;нумары;месцы;гады		ordinary usage
+range_date	з … да	both days genitive ordinals (з першага ліпеня да трыццатага верасня); з … па with the accusative is also met. Not found in an opened source	CLDR main/be.xml dates
+sq2	квадратны метр|квадратныя метры|квадратных метраў|квадратнага метра	one|few|many|other	CLDR main/be.xml units
+cube	кубічны метр|кубічныя метры|кубічных метраў|кубічнага метра	one|few|many|other	CLDR main/be.xml units
+decimal	коска	тры коска пяць	CLDR rbnf/be.xml
+thousands	space	U+00A0	CLDR main/be.xml numbers
+months	студзеня;лютага;сакавіка;красавіка;мая;чэрвеня;ліпеня;жніўня;верасня;кастрычніка;лістапада;снежня	genitive	CLDR main/be.xml dates
+weekdays	пн=панядзелак;аў=аўторак;ср=серада;чц=чацвер;пт=пятніца;сб=субота;нд=нядзеля		CLDR main/be.xml dates
+date_order	dmy	d.MM.yy	CLDR main/be.xml dates
+date_form	{day_ord} {month}[ {year} года]	day and year = ordinals in the genitive (дваццаць трэцяга верасня дзве тысячы дваццаць шостага года); 23.09. and 23/09 are not	CLDR main/be.xml dates
+date_cue	з;да;ад;на;па;пасля	also a weekday before it	ordinary usage
+time_full	{h} гадзіна|{h} гадзіны|{h} гадзін	one|few|many: сем гадзін; feminine: дзве гадзіны	CLDR annotations/be.xml; CLDR main/be.xml units
+time_form	{h} {m}	short form; full form from the units: дзевятнаццаць гадзін трыццаць хвілін	CLDR main/be.xml units
+time_zero	нуль гадзін {m} хвілін	minutes: хвіліна|хвіліны|хвілін	CLDR main/be.xml units
+time_cue	у;а;да;з;пасля;каля;перад	CLDR pattern `{1} у {0}`; a clock hour as an ordinal takes а (а сёмай гадзіне)	CLDR main/be.xml dates
+hour_word	гадз;гадзіна;гадзіны;гадзін;гадзіне		CLDR main/be.xml units
+duration_form	{m} хвіліна|хвіліны|хвілін|хвіліны {s} секунда|секунды|секунд|секунды	one|few|many|other; feminine: дзве хвіліны	CLDR main/be.xml units
+half	палова		CLDR rbnf/be.xml
+quarter	чвэрць		CLDR rbnf/be.xml
+threequarter	тры чвэрці		CLDR rbnf/be.xml
+number_abbr	№=нумар;№№=нумары	full word not found in an opened source	ordinary usage
+abbr	да н.э.=да нашай эры;н.э.=нашай эры;с.=старонка;гг.=гады;і г. д.=і гэтак далей;і інш.=і іншыя;праф.=прафесар;вул.=вуліца;pH=пэ аш	the era from CLDR, the others are the common orthographic ones, pH not in an opened source	CLDR main/be.xml dates
+million_abbr	M=мільён|мільёны|мільёнаў|мільёна;bn=мільярд|мільярды|мільярдаў|мільярда;млн=мільён|мільёны|мільёнаў|мільёна;млрд=мільярд|мільярды|мільярдаў|мільярда;тыс.=тысяча|тысячы|тысяч|тысячы	one|few|many|other; after a decimal = other; the currency word follows in the genitive plural	CLDR main/be.xml numbers
+ext_said	unknown	no source	-
+section	параграф	the word for § before a number	CLDR annotations be

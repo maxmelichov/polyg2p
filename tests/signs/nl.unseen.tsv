@@ -1,0 +1,13 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/nl.tsv)
+1	Gewicht ≤ 40 kg	Gewicht kleiner dan of gelijk aan veertig kilogram	rows le
+1	De helling is 25 ‰.	De helling is vijfentwintig promille.	rows permille
+2	Open 01/07-30/09	Open van één juli tot dertig september	rows range_date day_one months
+3	De bus kwam om 00:15.	De bus kwam om nul uur vijftien.	rows time_zero
+4	De steen weegt 3,5 kg.	De steen weegt drie komma vijf kilogram.	rows decimal
+5	De wedstrijd eindigde in 3-2.	De wedstrijd eindigde in drie twee.	rows colon_score
+6	Stoel 14C	Stoel veertien C	rows dash
+7	Bestelling 20261012-0417	Bestelling twee nul twee zes één nul één twee nul vier één zeven	digits one by one
+8	Bekijk plan_nieuw.pdf vandaag.	Bekijk plan underscore nieuw punt P D F vandaag.	rows underscore dot
+9	Voeg ¾ kopje toe.	Voeg driekwart kopje toe.	rows threequarter
+10	Gestorven in 44 v.Chr. in Rome.	Gestorven in vierenveertig voor Christus in Rome.	rows abbr
+11	Het duurt 21 uur.	Het duurt eenentwintig uur.	rows time_full

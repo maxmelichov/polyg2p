@@ -1,11 +1,12 @@
 // Gun (Gungbe; Ogun, Lagos, Ouémé), Nigerian (ẹ ọ, p for kp) and Beninese (ɛ ɔ ɖ) orthography, tone-marked.
 // The letter values were written first and then checked against Wikipedia "Gun language" (sounds, alphabet); no grammar was opened.
 // Tone letters follow the vowel: ˥ high, ˩ low, ˧ no mark. Text typed without marks is read with mid tones: nothing is guessed.
-// h stands for x, ɣ and h, d for d and ɖ in the Nigerian spelling; the most frequent value is written. Numbers are left out:
+// h stands for x, ɣ and h, d for d and ɖ in the Nigerian spelling; the most frequent value is written. Numbers are read in French (our choice, no source for the language says so):
 // no checked source for the compounds.
 name = Gun
 alias = gungbe guw-ng guw-bj
 script = Latn
+numbers = fr
 gold = guw_latn_broad
 
 [classes]

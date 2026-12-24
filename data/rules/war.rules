@@ -1,5 +1,7 @@
 // Waray (Winaray, Samar-Leyte Visayan), the Tacloban standard.
-// Sources: Wikipedia "Waray language" (phonology, numbers).
+// Sources: Wikipedia "Waray language" (phonology, numbers); Komisyon sa Wikang Filipino, "Ortograpiya han Waray" (accents, ë).
+// R. Blust, S. Trussel and A. D. Smith, Austronesian Comparative Dictionary, and S. J. Greenhill, R. Blust and R. D. Gray, Austronesian Basic
+// Vocabulary Database (both CC BY 4.0, github.com/lexibank/acd and /abvd, read 2026-12-23): stress and glottal stop of the roots in [classes].
 // What the spelling does not show: the stress and the glottal stop at the end of a word (written only with the accents of
 // careful texts), before a first vowel and between vowels. From eleven on the numbers are the Spanish ones, as spoken.
 name = Waray
@@ -9,13 +11,48 @@ gold = war_latn_broad
 apostrophe = ʼ
 decimal = punto
 thousands = ,
+numbers = tl
 minus = minus
 
 [classes]
-V = a e i o u á é í ó ú à è ì ò ù â ê î ô û
+V = a e i o u ë á é í ó ú à è ì ò ù â ê î ô û
 C = b c d f g h j k l m n ñ p q r s t v w x y z
 P = b d ɡ k l m n ŋ ɲ p ɾ r s t h j w ʔ t͡s t͡ʃ d͡ʒ
 VP = a e ɛ i o u ə ɨ ɪ ʊ
+
+// roots with their stress, see [pre]; PX prefixes, SX suffixes
+PX = mag nag pag ma na ka maka naka gin i ipa pa pang mang nang taga
+SX = on hon an han a ha ng
+VU = a e i o u
+VA = á é í ó ú
+VG = à è ì ò ù
+VH = â ê î ô û
+RF = abo alindanga amay among anak ano asin aso atay atop awod bago bahag balay bantoga bantogan baras baro bato bubong bugat buhok buka bukad buklara bukog bulok bunay busag dakop danaw dapit diin dukot dulaw dungog dupa gamot gininhawa giok gunting higot hino hoyab hubag hugot hulos huyop iba ihap ini inom inop iraya irong iroy itom iton kagat kalit kamot kanop kapot kapoti karne kikilat kilat kumapot kusog lakat langoy lawod likod lupad magsasaka magsuka manok mara mata matay namok ngilo nuos pagsiko palit paon paspas paspasi paunano paypayi pilit pira pisi pugaa pukan pula pulid punoa pusila rantas sabot sabsaban sakab sakit saklanga sakob salogi sanga sano sapad sapin sapot sawa suksoki supsopa tagduha tanan tangis tanom tanomi tapo tarom tawa tulan tulay tunaw turog tuway ubos uminom umobos ungod unod uran wala walu wati yahong yatot yokot
+RP = ‡
+RG = baba baho buhi dako dila gabi isda lawa luha mubo nana puga pulo tago tuna turo
+RH = bumuno buno dugo guba halaba higda hiwi humirayo kahirayo laba lenti liko lura luwa magkita magpuga mama manahi pako pili rayo sala sulo tahi tunga
+
+[pre]
+// the saltillo letter and the phonetic sign for the glottal stop
+[ꞌʔ] > ʼ
+// roots from the word lists named at the top (tools/acd_roots.py): F the last syllable has the stress, P the one before it, H and G the same with a glottal stop at the end.
+// The word itself first, then with a prefix or a suffix. A prefix changes nothing; with a suffix the place counted from the end stays (Bikol abó, abohón).
+0 > F / #{RF}_#
+0 > P / #{RP}_#
+0 > G / #{RG}_#
+0 > H / #{RH}_#
+0 > F / #{PX}?{RF}_{SX}?#
+0 > P / #{PX}?{RP}_{SX}?#
+0 > G / #{PX}?{RG}_{SX}?#
+0 > H / #{PX}?{RH}_{SX}?#
+G > P / _{SX}#
+H > F / _{SX}#
+F{SX} > {SX}F
+P{SX} > {SX}P
+{VU} > {VA} / _{C}*F# | _{C}*{VU}{C}*[PG]#
+{VU} > {VG} / _G#
+{VU} > {VH} / _H#
+[FPGH] > 0
 
 [map]
 a > a
@@ -35,6 +72,11 @@ u > u
 ù > u ʔ
 â > ˈa ʔ
 ê > ˈe ʔ
+// the central vowel of Eastern Samar, "patulbok" of the national norm
+ë > ə
+ë́ > ˈə
+ë̀ > ə ʔ
+ë̂ > ˈə ʔ
 î > ˈi ʔ
 ô > ˈo ʔ
 û > ˈu ʔ
@@ -109,8 +151,18 @@ u > w / {C}_[eé]
 0 > ʔ / #_{VP} | {VP}_{VP}
 
 [stress]
+// a closed penult leaves the stress to the last syllable (baktin, gunting: all 28 such words with a last consonant in the
+// Austronesian Comparative Dictionary), but not in loans, which end in a vowel: with e there, r, st, sp, nt or kt before it, or in -yo -ya -wa
 final [o] / (j|ʎ)_n#
-penult / _{P}{P}
+final / d_d#
+final / (t͡ʃ|t͡s|d͡ʒ|ʎ)_[ptkbdɡmnjwlɾ]#
+penult [e] / _{P}{P}+{VP}(ŋ|s)?#
+penult / _{P}{P}+[e](ŋ|s)?#
+penult / _(ɾ{P}|st|sp|nt|ntɾ|stɾ|kt){VP}(ŋ|s)?#
+penult / _{P}+[jw]{VP}(ŋ|s)?#
+// and Spanish loans in -tro -bro -bra -nko (kuwatro, libro, sobra, singko; so in Cebuano)
+penult / _([ptkbdɡ]ɾ|ŋk){VP}#
+final / {P}{P}_{P}*#
 final / _[lɾ]#
 penult
 
@@ -238,3 +290,13 @@ w = dobolju
 x = eks
 y = waj
 z = zi
+
+[units]
+// words: the words of Filipino (Unicode CLDR, fil) and Waray and Ilocano (Wiktionary, the translations of kilometre, centimetre, gram, litre)
+km = kilometro
+m = metro
+cm = sentimetro
+mm = milimetro
+kg = kilo
+g = gramo
+l = litro

@@ -1,0 +1,135 @@
+// Sa'a and Ulawa (south Malaita, Ulawa, Uki; Solomon Islands). ' is the glottal stop, doubled vowels are long.
+// Sources: W. G. Ivens, Dictionary and Grammar of the Language of Sa'a and Ulawa (1918), "The alphabet": mw, ng as in "sing", older q is pw, d without a nasal (nearest to dr)
+// and ch before i, r and l both distinct; Wikipedia "Saʼa language" (phonemes); a sound chart of Ulawa in Chan's "Numeral Systems of the World's Languages"
+// (Numeralbank copy), "Sa'a".
+// Not in the spelling: older books leave the glottal stop out. No description of word stress was found, so none is written.
+// Numbers: the list of J. Ashley on the same page. The rest after hundreds and thousands is joined with mwana as after ten. Zero is Pijin siro.
+name = Sa'a
+alias = apae-aa ulawa
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = pis
+apostrophe = ʼ
+
+[classes]
+V = a e i o u
+
+[map]
+a > a
+ä > a
+e > e
+i > i
+o > o
+u > u
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+ʼ > ʔ
+d > t͡ʃ / _i
+d > d
+h > h
+k > k
+l > l
+m > m
+mw > mʷ
+n > n
+ng > ŋ
+p > p
+pw > pʷ
+q > pʷ
+r > ɾ
+s > s
+t > t
+w > w
+- > 0
+// letters that occur only in names and loanwords
+b > b
+c > k
+f > f
+g > ɡ
+j > d͡ʒ
+v > v
+x > k s
+y > j
+z > z
+
+[stress]
+none
+
+[num]
+%card
+0: siro
+1: eeta
+2: rue
+3: oolu
+4: hai
+5: lima
+6: oono
+7: hiu
+8: walu
+9: siwe
+10: tangahulu
+11: aawala mwana >>
+20: <%t< aawala haahu
+21: <%t< aawala mwana >>
+30: << aawala haahu
+31: << aawala mwana >>
+40: << aawala haahu
+41: << aawala mwana >>
+50: << aawala haahu
+51: << aawala mwana >>
+60: << aawala haahu
+61: << aawala mwana >>
+70: << aawala haahu
+71: << aawala mwana >>
+80: << aawala haahu
+81: << aawala mwana >>
+90: << aawala haahu
+91: << aawala mwana >>
+100: tangalau[ mwana >>]
+200: <%t< tangalau[ mwana >>]
+1000: sinola[ mwana >>]
+2000: <%t< sinola[ mwana >>]
+1000000: =%pure=
+%t
+2: e ro
+3: =%card=
+// digit by digit
+%pure
+0: =%card=
+10: <%pure< >%pure>
+
+[symbols]
+& = na
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

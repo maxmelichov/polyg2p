@@ -1,0 +1,89 @@
+// Berom (Birom; Plateau State, Nigeria).
+// Source, read 2026-12-23: R. L. Hartell (ed.), Alphabets of Africa (1993), page "Berom", kept by the Rosetta Project, https://archive.org/details/rosettaproject_bom_ortho-1: every letter with its sound. ny is not in the table and read n + j.
+// Tone is not in the table; marks are dropped. The length of vowels in the numbers is not in the spelling.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Berom.htm (L. Bouquiaux), in IPA there. The language counts in twelves: 13 is "twelve and one", 100 naka, 1000 dupu. The list has slips (9 and 10 alike, 100 twice); 10 11 and the multiples of twelve are taken from the numbers from 13 to 90, 96 to 99 and what follows a
+// hundred or a thousand are our guess.
+// No word for zero was found. 0 is read in English; this is our choice, no source for the language says so.
+// The count follows the word for thousand, so 100,001 would sound like 101,000: above 10,000 only round thousands have words here, the others are read in English.
+name = Berom
+alias = birom bom-ng cen-berom
+script = Latn
+numbers = en-gb
+status = unmeasured
+thousands = ,
+
+[pre]
+[áàâǎāă] > a
+[éèêěē] > e
+[íìîǐī] > i
+[óòôǒō] > o
+[úùûǔū] > u
+[́̀̄̂̌] > 0
+[’ʻ‘ꞌ`´'] > 0
+
+[map]
+a > a
+b > b
+c > t͡ʃ
+d > d
+e > e
+ɛ > ɛ
+f > f
+g > ɡ
+gb > ɡ͡b
+h > h
+i > i
+j > d͡ʒ
+k > k
+kp > k͡p
+l > l
+m > m
+n > n
+ng > ŋ
+o > o
+ɔ > ɔ
+p > p
+r > r
+s > s
+sh > ʃ
+t > t
+ts > t͡s
+u > u
+v > v
+w > w
+y > j
+z > z
+
+[stress]
+none
+
+[num]
+%spellout
+1: gwining
+2: biba
+3: bitat
+4: binas
+5: bitungun
+6: bitimin
+7: bitama
+8: rwit
+9: syatat
+10: syabiba
+11: syagwining
+12: kuru
+13/12: kuru na >>
+24/12: bakuru <%ba<[ na >>]
+100: naka[ na >>]
+200: binaka <<[ na >>]
+1000: dupu[ na >>]
+2000: bidupu <<[ na >>]
+10001: =%none=
+11000/1000: bidupu <<
+%ba
+2: baba
+3: batat
+4: banas
+5: batungun
+6: batimin
+7: batama
+8: =%spellout=

@@ -1,0 +1,24 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+times	akpalá	name of the operation	CLDR 50 common/annotations/blo.xml
+div	ʊyʊgʊ	name of the operation	CLDR 50 common/annotations/blo.xml
+eq	ɩ lee		CLDR 50 common/annotations/blo.xml
+plus	ʊpelu		CLDR 50 common/annotations/blo.xml
+minus	unknown	name of the sign or unclear: ʊfaaʊ	CLDR 50 common/annotations/blo.xml
+percent	baa gasǝwa nɩ {}|gasǝwa nɩ {}|gasǝwa nɩ {}	forms: zero|one|other	CLDR 50 common/main/blo.xml
+permille	baa kotoku nɩ {}|kotoku nɩ {}|kotoku nɩ {}	forms: zero|one|other	CLDR 50 common/main/blo.xml
+degc	baa ɖegre Sɛlsus {}|ɖegre Sɛlsus {}|ɩɖegre Sɛlsus {}	forms: zero|one|other	CLDR 50 common/main/blo.xml
+degf	baa ɖegre Faranhaɩt {}|ɖegre Faranhaɩt {}|ɩɖegre Faranhaɩt {}	forms: zero|one|other	CLDR 50 common/main/blo.xml
+deg	baa ɖegre {}|ɖegre {}|ɩɖegre {}	forms: zero|one|other	CLDR 50 common/main/blo.xml
+amp	na		CLDR 50 common/main/blo.xml
+dot	ʊyiɖu		CLDR 50 common/annotations/blo.xml
+sq2	baa mɛta bʊyɛ bʊyɛ {}|mɛta bʊyɛ bʊyɛ {}|ɩmɛta bʊyɛ bʊyɛ {}	forms: zero|one|other	CLDR 50 common/main/blo.xml
+cube	baa mɛta bʊyɛ bʊriu {}|mɛta bʊyɛ bʊriu {}|ɩmɛta bʊyɛ bʊriu {}	forms: zero|one|other	CLDR 50 common/main/blo.xml
+date_order	mdy		CLDR 50 common/main/blo.xml
+date_form	{month} {d}[ {year}]		CLDR 50 common/main/blo.xml
+months	ɩjikawǝrka kaŋɔrɔ;ɩjikpaka kaŋɔrɔ;arɛ́cika kaŋɔrɔ;njɩbɔ nɖʊka kaŋɔrɔ;acafʊnɖuka kaŋɔrɔ;anɔɔɖuka kaŋɔrɔ;alàlaka kaŋɔrɔ;ɩjikǝuka kaŋɔrɔ;abofʊmka kaŋɔrɔ;ɩjicimka kaŋɔrɔ;acapomka kaŋɔrɔ;anɔɔbʊnka kaŋɔrɔ		CLDR 50 common/main/blo.xml
+weekdays	aɖɩt|aɖt=aɖɩtɛnɛɛ;atal|atl=atalaata;alar|alr=alaarba;alam|alm=alaamɩshɩ;arɩs|ars=arɩsǝma;asib|asb=asiibi;alah|alh=alahaɖɩ		CLDR 50 common/main/blo.xml
+duration_form	bʊkɔŋkɔŋɔ̀ {h} anaŋa {m}	hour forms: zero|one|other baa gakɔŋkɔŋɔ̀ {}|gakɔŋkɔŋɔ̀ {}|bʊkɔŋkɔŋɔ̀ {}; minute forms: zero|one|other baa gʊnaŋa {}|gʊnaŋa {}|anaŋa {}	CLDR 50 common/main/blo.xml
+million_abbr	bn=baa ŋkulo {}|ŋkulo {}|akulo {};M=baa gakuli {}|gakuli {}|bʊkuli {}	forms: zero|one|other	CLDR 50 common/main/blo.xml
+usd	baa Amalɩka kaɖala|Amalɩka kaɖala|Amalɩka kɩɖala	forms: zero|one|other	CLDR 50 common/main/blo.xml
+eur	baa eroo|eroo|eroo mána	forms: zero|one|other	CLDR 50 common/main/blo.xml
+gbp	baa Gagɛɛshɩtǝna kapɔŋ|Gagɛɛshɩtǝna kapɔŋ|Gagɛɛshɩtǝna kɩpɔŋ	forms: zero|one|other	CLDR 50 common/main/blo.xml

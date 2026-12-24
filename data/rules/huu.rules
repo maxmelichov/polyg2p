@@ -1,0 +1,93 @@
+// Murui Huitoto (Murui, Bue; Colombia, Peru). Spelling of Petersen de Piñeros and the bilingual teachers' meeting of 1990 (z θ, j h, y d͡ʒ, k); the older
+// one of the Peruvian books (c qu for k, ll for y) is read too.
+// Source: K. Wojtylak, "A grammar of Murui (Bue)" (thesis, James Cook University 2017): orthographic conventions, consonants 2.1.1,
+// vowels 2.1.2, diphthongs and vowel sequences 2.1.3, stress 2.2; https://en.wikipedia.org/wiki/Murui_Huitoto_language (letters with IPA).
+// ai ei ui aɨ oɨ are diphthongs; other vowels in a row are two syllables, with a glide behind i u ɨ (urue uɾuwɛ, dɨona dɯɰɔna); ku gu before
+// a e o are kw ɡw. Stress on the first syllable; the secondary stress of long words falls on certain suffixes and is not written.
+// Numbers: Spanish. The native ones are phrases about hands and feet up to 20; Spanish numbers are used even from 1 to 5 (B. and S. Burtch in Chan's "Numeral Systems of the World's Languages").
+name = Murui Huitoto
+alias = murui witoto uitoto
+script = Latn
+thousands = ,
+numbers = es-419
+gold = huu_latn_narrow
+decimal = púnto
+minus = ménos
+
+[classes]
+V = a e i o u ɨ
+
+[pre]
+[ɩï] > ɨ
+á > a
+é > e
+í > i
+ó > o
+ú > u
+
+[map]
+a > a
+e > ɛ
+i > i
+o > ɔ
+u > u
+ɨ > ɯ
+aa > aː
+ee > ɛː
+ii > iː
+oo > ɔː
+uu > uː
+ɨɨ > ɯː
+uu > uːw / _[aeoɨ]
+ii > iːj / _[aeouɨ]
+ɨɨ > ɯːɰ / _[aeiou]
+// between two vowels first: of two rules as long the first in the file wins
+i > j / [aeu]_{V}
+i > ij / _[aeouɨ]
+i > i̯ / [aeu]_~{V}
+u > w / (k|g|c)_[aeo]
+u > w / {V}_[aeoɨ]
+u > uw / _[aeoɨ]
+ɨ > ɰ / {V}_[aeiou]
+ɨ > ɯɰ / _[aeiou]
+ɨ > ɯ̯ / [ao]_~{V}
+b > b
+c > k
+c > s / _[ei]
+ch > t͡ʃ
+d > d
+f > ɸ
+g > ɡ
+h > 0
+hu > w / _[aei]
+j > h
+k > k
+l > l
+ll > d͡ʒ
+m > m
+n > n
+ñ > ɲ
+p > p
+qu > k
+r > ɾ
+s > s
+t > t
+v > β
+w > w
+y > d͡ʒ
+z > θ
+
+[stress]
+initial
+
+[words]
+// Spanish signs and "and"
+y i
+ciénto sjˈento
+púnto pˈunto
+cóma kˈoma
+ménos mˈenos
+pór poɾ
+
+[symbols]
+% = pór ciénto

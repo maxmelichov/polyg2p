@@ -35,6 +35,26 @@ Google verbaliser cardinals, test: 50.0% -> 98.3% of 58. That data adds `-යි
 
 Weak: loans and names outside the dictionary.
 
+## 2026-12-23: ණ and ළ, and a against ə
+
+* Sinhala has one n and one l; the letters `ණ ළ` keep an old spelling (en.wikipedia.org/wiki/Sinhala_language: "lacking the retroflex nasal", no `ɭ` in the consonant table; the Google
+  dictionary writes `n`, `l`. si.wikipedia.org/wiki/සිංහල_අක්ෂර_මාලාව has `ල්` alone among the laterals, but does list `ණ්`). Wiktionary writes `ɳ ɭ` after the letter in some entries and not in others
+  (`ණ`: 7 to 6), so `tools/collapse_si.py` now takes them as `n l`, and `tʃtʃ` as `tʃː`. That is the whole gain below; no reading changed for it.
+* The nasal before `ɖ` is written `ɳ` (`පඬු pɐɳɖu`, was `nɖ`), as in the table of that page. Before `ʈ` it stays `n` (`ඝණ්ටාව`): that table has no such cluster.
+* `ɐ` against `ə` is not counted by the fold, because the broad list writes `a` everywhere in many entries. Counted apart on the narrow list, which keeps them apart: 91.6% of 586 places in the seen
+  part, 92.1% of 266 in the unseen part; 83.1% and 83.1% of the words. Most of the rest are places where the reading follows the rule of the same page and the list does not: `ə` in the first
+  syllable of 8 verbs of 28 (`කඩනවා kəɖənəʋaː`), where the page has it only in `කරනවා`, and before a last consonant (`ටිකක් ʈikək`), where it has `a`.
+
+Two thirds of the development words were read, one third was kept aside; that third was scored with every candidate too, so all are development figures.
+
+| Wiktionary, development part | read: before | after | kept aside: before | after |
+|---|---|---|---|---|
+| broad (204 + 103 words) | 89.7% | 93.6% | 83.5% | 91.3% |
+| narrow (336 + 165 words) | 87.2% | 95.8% | 81.8% | 93.3% |
+
+Left: `ශ ෂ` read `s` in most entries (9 of 10 in the narrow list): the page gives `ʃ` for learned words, "sometimes replaced by s", and `ʃ` in `ශ්‍රී`; kept. A last nasal is `ŋ` in native words by the same
+page, `n` in the lists and in the dictionary (`දැන්`); kept.
+
 ## Accuracy vs Wiktionary (WikiPron `sin_sinh_broad.tsv`)
 
 **Indicative only: the broad list has just 378 words after the letters-only filter (< 500).**
@@ -70,3 +90,7 @@ standard references for the language and are covered by `numbers` unit tests; a 
 Native-script digits are converted to ASCII digits before tokenizing, and the sentence-final danda is read as a full stop.
 
 `LETTERS` holds the English letter names as read in running text (ए बी सी style, spelled in the language's script and phonemized by its own rules), for acronyms.
+
+## 2026-12-23: faults of the text pass
+
+Units (kg, km, °C) by the names and the order of the CLDR; the endings ක් කට කින් join a number.

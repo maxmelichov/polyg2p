@@ -1,0 +1,98 @@
+// Cia-Cia (southern Buton, Indonesia), the Latin spelling.
+// Source, read 2026-12-23: https://en.wikipedia.org/wiki/Cia-Cia_language: a table with the sound, the Latin and the Hangul letter: b b and bh ɓ, d d and dh ɗ, v w β, c t͡ʃ, j d͡ʒ, gh ʁ, ' ʔ, ng ŋ, mb nd ngg mp nt nc nk with their nasal.
+// The page says that the sound t is t͡ʃ before i u; the spelling writes it c there (picu, ahacu), so a written ti tu of a loan stays t. Stress on the last syllable but one, as in the number list.
+// The Hangul letters of the schools of Baubau (찌아찌아) are not read here.
+// Numbers: the page (free forms, 1 to 10) and https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Cia-Cia-South-Buton.htm (R. van den Berg: after the tens the doubled forms amea, dorua, totolu …): 1 to 30, the tens, 100, 200, 1000,
+// 2000. What follows a hundred side by side is our guess.
+// No word for zero was found.
+// 0 is read in Indonesian; this is our choice, no source for the language says so.
+name = Cia-Cia
+alias = ciacia buton-selatan boetoneesch
+script = Latn
+numbers = id
+status = unmeasured
+thousands = .
+apostrophe = ʼ
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[pre]
+['’‘`ʼꞌ] > ʼ
+
+[map]
+a > a
+b > b
+bh > ɓ
+c > t͡ʃ
+d > d
+dh > ɗ
+e > e
+g > ɡ
+gh > ʁ
+h > h
+i > i
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+ngk > ŋk
+ŋ > ŋ
+nk > ŋk
+o > o
+p > p
+r > r
+s > s
+t > t
+u > u
+v > β
+w > β
+y > j
+ʼ > ʔ
+f > f
+z > z
+
+[stress]
+mono = no
+penult
+
+[num]
+%spellout
+1: ise
+2: rua
+3: tolu
+4: paʼa
+5: lima
+6: noʼo
+7: picu
+8: walu
+9: siua
+10: ompulu[ >%r>]
+20: <%p<pulu[ >%r>]
+100: ahacu[ >>]
+200: <%p<hacu[ >>]
+1000: ariwu[ >>]
+2000: <<riwu[ >>]
+%r
+1: amea
+2: dhorua
+3: totolu
+4: popaʼa
+5: lolima
+6: nonoʼo
+7: popicu
+8: owalu
+9: siua
+%p
+2: rua
+3: tolu
+4: pato
+5: lima
+6: nomo
+7: picu
+8: walu
+9: siua

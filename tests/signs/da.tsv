@@ -1,0 +1,31 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/da.tsv)
+1	Længden er 5 ± 2 meter.	Længden er fem plus minus to meter.	rows pm
+1	Alder ≥ 18 år	Alder større end eller lig med atten år	rows ge
+1	Ved −12 °C frøs søen.	Ved minus tolv grader celsius frøs søen.	rows minus degc
+1	48 ÷ 6 = 8	otteogfyrre divideret med seks lig med otte	rows div eq
+1	Rum #7 er ledigt.	Rum nummer syv er ledigt.	rows hash
+2	Aflever den 23/9.	Aflever den treogtyvende september.	rows date_form months
+2	Vi ses den 31/12 i Ribe.	Vi ses den enogtredivte december i Ribe.	rows date_form months
+2	Underskrevet den 05.12.2026.	Underskrevet den femte december totusind seksogtyve.	rows date_form months
+3	Det begynder kl. 19.30.	Det begynder klokken nitten tredive.	rows time_form time_cue
+3	Toget kører klokken 14:15.	Toget kører klokken fjorten femten.	rows time_form
+3	Åbent kl. 14-16	Åbent klokken fjorten til seksten	rows time_full range
+4	Version 3.10 er her.	Version tre punktum ti er her.	rows dot
+4	Installer v2.4.1 nu.	Installer V to punktum fire punktum et nu.	rows dot
+4	Der kom 25.000 mennesker.	Der kom femogtyve tusind mennesker.	rows thousands
+5	Læs side 12-18.	Læs side tolv til atten.	rows range
+5	Et kort i målestok 1:25.000	Et kort i målestok en til femogtyve tusind	rows colon_scale
+5	Pladen er 2 m × 3 m.	Pladen er to meter gange tre meter.	rows times_dim
+6	Sag AB-4471-Z	Sag A B fire fire syv en Z	digits one by one; in pairs is heard too
+6	Vitamin B12	Vitamin B tolv	rows dash
+7	Ring 33 12 45 67.	Ring treogtredive tolv femogfyrre syvogtres.	pairs as numbers, as in src/codes.rs
+7	Tlf. 70 10 20 30	Telefon halvfjerds ti tyve tredive	rows abbr; pairs as numbers
+8	Åbn noter.txt igen.	Åbn noter punktum T X T igen.	rows dot
+8	Skriv til anna@eksempel.dk.	Skriv til anna snabel-a eksempel punktum D K.	rows at dot
+8	Stien er /hjem/log.	Stien er skråstreg hjem skråstreg log.	rows slash
+9	En omsætning på 3,5 mia. kr.	En omsætning på tre komma fem milliarder kroner.	rows million_abbr decimal
+9	Det kostede 2 mio. kr. i alt.	Det kostede to millioner kroner i alt.	rows million_abbr
+10	Storegade nr. 5	Storegade nummer fem	rows number_abbr
+10	Åbent man.-fre.	Åbent mandag til fredag	rows weekdays range
+11	Der er 1 m² tilbage.	Der er en kvadratmeter tilbage.	CLDR units da (common gender)
+11	Det er 1 °C ude.	Det er en grad celsius ude.	rows degc

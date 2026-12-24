@@ -1,0 +1,243 @@
+// Metaʼ (Menemo, Cameroon), alphabet of 1981 (J. and K. Spreda), in the letters of the General Alphabet of Cameroon Languages.
+// Sources: French Wikipedia "Metaʼ" (the list of letters, after Tadadjeu in Hartell, "Alphabets des langues africaines", 1993); Wikipedia "General
+// Alphabet of Cameroon Languages" (one value for every letter in all languages of the country, long vowels double, tone marks); the
+// sounds of the number words in Chan's collection ("Meta' (Moghamo)": ʔ ɣ t͡ʃ ə ɨ ɔ) agree.
+// "Metta (Menemo)" in Hartell (ed.), "Alphabets of Africa" (UNESCO 1993): the letters with their sounds, labialised, palatalised and doubly marked
+// consonants (gw gy gyw), five tones (acute, macron, grave, caron, circumflex; one between mid and low has no mark and gets no sign). It has no
+// allophones: none are written.
+// No numbers: Chan's list is of the Moghamo variety.
+// Digits are read in English; this is our choice, no source for the language says so.
+name = Metaʼ
+alias = menemo metta metaʼ meta'
+script = Latn
+numbers = en-gb
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+V = a e ə i ɨ o ɔ u ɛ
+T = 1 2 3 4 5
+K = b d f g k m n ŋ s t z
+C = b c d f g h j k l m n ŋ p r s t w y z
+
+[pre]
+[’'‘`ꞌ] > ʼ
+[ε] > ɛ
+[ͻᴐ] > ɔ
+[ǝә] > ə
+[ıɩ] > ɨ
+// tone marks: 1 acute, 2 macron, 3 grave, 4 caron, 5 circumflex
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+ń > n1
+ḿ > m1
+́ > 1
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+ǹ > n3
+̀ > 3
+ā > a2
+ē > e2
+ī > i2
+ō > o2
+ū > u2
+̄ > 2
+ǎ > a4
+ě > e4
+ǐ > i4
+ǒ > o4
+ǔ > u4
+ň > n4
+̌ > 4
+â > a5
+ê > e5
+î > i5
+ô > o5
+û > u5
+̂ > 5
+// a long vowel carries its tone at the end
+a1a1 > aa1
+a2a2 > aa2
+a3a3 > aa3
+a1a3 > aa5
+a3a1 > aa4
+a1a > aa1 / _~{T}
+a2a > aa2 / _~{T}
+a3a > aa3 / _~{T}
+a4a > aa4 / _~{T}
+a5a > aa5 / _~{T}
+e1e1 > ee1
+e2e2 > ee2
+e3e3 > ee3
+e1e3 > ee5
+e3e1 > ee4
+e1e > ee1 / _~{T}
+e2e > ee2 / _~{T}
+e3e > ee3 / _~{T}
+e4e > ee4 / _~{T}
+e5e > ee5 / _~{T}
+ə1ə1 > əə1
+ə2ə2 > əə2
+ə3ə3 > əə3
+ə1ə3 > əə5
+ə3ə1 > əə4
+ə1ə > əə1 / _~{T}
+ə2ə > əə2 / _~{T}
+ə3ə > əə3 / _~{T}
+ə4ə > əə4 / _~{T}
+ə5ə > əə5 / _~{T}
+i1i1 > ii1
+i2i2 > ii2
+i3i3 > ii3
+i1i3 > ii5
+i3i1 > ii4
+i1i > ii1 / _~{T}
+i2i > ii2 / _~{T}
+i3i > ii3 / _~{T}
+i4i > ii4 / _~{T}
+i5i > ii5 / _~{T}
+ɨ1ɨ1 > ɨɨ1
+ɨ2ɨ2 > ɨɨ2
+ɨ3ɨ3 > ɨɨ3
+ɨ1ɨ3 > ɨɨ5
+ɨ3ɨ1 > ɨɨ4
+ɨ1ɨ > ɨɨ1 / _~{T}
+ɨ2ɨ > ɨɨ2 / _~{T}
+ɨ3ɨ > ɨɨ3 / _~{T}
+ɨ4ɨ > ɨɨ4 / _~{T}
+ɨ5ɨ > ɨɨ5 / _~{T}
+o1o1 > oo1
+o2o2 > oo2
+o3o3 > oo3
+o1o3 > oo5
+o3o1 > oo4
+o1o > oo1 / _~{T}
+o2o > oo2 / _~{T}
+o3o > oo3 / _~{T}
+o4o > oo4 / _~{T}
+o5o > oo5 / _~{T}
+ɔ1ɔ1 > ɔɔ1
+ɔ2ɔ2 > ɔɔ2
+ɔ3ɔ3 > ɔɔ3
+ɔ1ɔ3 > ɔɔ5
+ɔ3ɔ1 > ɔɔ4
+ɔ1ɔ > ɔɔ1 / _~{T}
+ɔ2ɔ > ɔɔ2 / _~{T}
+ɔ3ɔ > ɔɔ3 / _~{T}
+ɔ4ɔ > ɔɔ4 / _~{T}
+ɔ5ɔ > ɔɔ5 / _~{T}
+u1u1 > uu1
+u2u2 > uu2
+u3u3 > uu3
+u1u3 > uu5
+u3u1 > uu4
+u1u > uu1 / _~{T}
+u2u > uu2 / _~{T}
+u3u > uu3 / _~{T}
+u4u > uu4 / _~{T}
+u5u > uu5 / _~{T}
+ɛ1ɛ1 > ɛɛ1
+ɛ2ɛ2 > ɛɛ2
+ɛ3ɛ3 > ɛɛ3
+ɛ1ɛ3 > ɛɛ5
+ɛ3ɛ1 > ɛɛ4
+ɛ1ɛ > ɛɛ1 / _~{T}
+ɛ2ɛ > ɛɛ2 / _~{T}
+ɛ3ɛ > ɛɛ3 / _~{T}
+ɛ4ɛ > ɛɛ4 / _~{T}
+ɛ5ɛ > ɛɛ5 / _~{T}
+
+[map]
+1 > ˥
+2 > ˧
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+a > a
+aa > aː
+e > e
+ee > eː
+ə > ə
+əə > əː
+i > i
+ii > iː
+ɨ > ɨ
+ɨɨ > ɨː
+o > o
+oo > oː
+ɔ > ɔ
+ɔɔ > ɔː
+u > u
+uu > uː
+ɛ > ɛ
+ɛɛ > ɛː
+ŋ > ŋ
+b > b
+c > t͡ʃ
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+gb > ɡ͡b
+gh > ɣ
+h > h
+j > d͡ʒ
+k > k
+kp > k͡p
+l > l
+m > m
+n > n
+ny > ɲ
+ŋ > ŋ
+p > p
+q > k
+r > r
+s > s
+sh > ʃ
+t > t
+v > v
+w > w
+// labialised and palatalised consonants, gyw both
+w > ʷ / {K}_{V} | {K}y_{V}
+x > x
+y > j
+y > ʲ / {K}_{V} | {K}_w{V}
+z > z
+ʼ > ʔ
+
+[stress]
+none
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = ar
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabliu
+x = ɛks
+y = wai
+z = zɛd

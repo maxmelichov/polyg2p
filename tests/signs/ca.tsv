@@ -1,0 +1,31 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/ca.tsv)
+1	La mida és de 5 ± 2 metres.	La mida és de cinc més o menys dos metres.	rows pm
+1	Edat ≥ 18 anys	Edat més gran o igual que divuit anys	rows ge
+1	Avui fa −12 °C a la serra.	Avui fa menys dotze graus Celsius a la serra.	rows minus degc
+1	48 ÷ 6 = 8	quaranta-vuit dividit per sis igual a vuit	rows div eq
+1	La sala #7 és lliure.	La sala número set és lliure.	rows hash
+2	Entrega el 23/09.	Entrega el vint-i-tres de setembre.	rows date_form months
+2	Ens veiem el 31/12 a Reus.	Ens veiem el trenta-u de desembre a Reus.	rows date_form months
+2	Signat el 2026-04-05.	Signat el cinc d'abril del dos mil vint-i-sis.	rows date_form months
+3	Comença a les 19:30.	Comença a les dinou hores i trenta minuts.	rows time_form
+3	El tren surt a les 14.05 h.	El tren surt a les catorze hores i cinc minuts.	rows time_form hour_word
+3	Obert de les 14:00 a les 16:00.	Obert de les catorze hores a les setze hores.	rows time_full
+4	Ja hi ha la versió 3.10.	Ja hi ha la versió tres punt deu.	rows dot
+4	Instal·la v2.4.1 ara.	Instal·la v dos punt quatre punt u ara.	rows dot
+4	Van venir 25.000 persones.	Van venir vint-i-cinc mil persones.	rows thousands
+5	Llegiu les pàgines 12-18.	Llegiu les pàgines dotze a divuit.	rows range
+5	Un mapa a escala 1:25.000	Un mapa a escala u a vint-i-cinc mil	rows colon_scale
+5	La placa fa 2 m × 3 m.	La placa fa dos metres per tres metres.	rows times_dim
+6	Expedient AB-4471-Z	Expedient a be quatre quatre set u zeta	digits one by one; in pairs is heard too
+6	Vitamina B12	Vitamina be dotze	rows dash
+7	Truqueu al 020 7946 0018.	Truqueu al zero dos zero set nou quatre sis zero zero u vuit.	digits one by one, as in src/codes.rs
+7	Tel. 93 123 45 67	Telèfon noranta-tres u dos tres quaranta-cinc seixanta-set	rows abbr; groups of two as numbers, as in src/codes.rs
+8	Obriu notes.txt un altre cop.	Obriu notes punt te ics te un altre cop.	rows dot
+8	Escriviu a anna@exemple.cat.	Escriviu a anna arrova exemple punt cat.	rows at dot
+8	El camí és /casa/log.	El camí és barra casa barra log.	rows slash
+9	Factura 3,5 M€ l'any.	Factura tres coma cinc milions d'euros l'any.	rows million_abbr decimal
+9	Va costar 2 M€ en total.	Va costar dos milions d'euros en total.	rows million_abbr
+10	Carrer Major, núm. 5	Carrer Major, número cinc	rows number_abbr
+10	Obert dl.-dv.	Obert dilluns a divendres	rows weekdays range
+11	Només queda 1 m².	Només queda un metre quadrat.	rows sq2
+11	Falten 22 hores.	Falten vint-i-dues hores.	rows time_full

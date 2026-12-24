@@ -1,0 +1,112 @@
+// Binumarien (Eastern Highlands, Papua New Guinea), the spelling of the Bible texts.
+// Sources: D. and J. Oatridge, "Phonemes of Binumarien" (Papers in New Guinea Linguistics 5, Pacific Linguistics A-7, 1966: phonemes p t k ʔ f s m n r w y, five vowels, long vowels, allophones, two tones);
+// A. Healey and A. J. Taylor, "Writing New Guinea languages: alphabets and orthographies" (Pacific Linguistics C-40, 1977) (q is the letter for the glottal stop); Wikipedia "Binumarien language"; E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Binumarien" (number words in IPA).
+// f is ɸ, r a retroflex flap, double vowels are long and e and o always are; p t k between vowels are lengthened. d is nd after n; elsewhere ʔd, as the number words mɔːʔdaː (moodaa) and ʔdinːi (dinni) show.
+// i and u before two nasals or a nasal and a stop are ɪ and ʊ. An accent marks high tone; most words are written without it.
+// Numbers by hands up to ten, above that in Tok Pisin.
+name = Binumarien
+alias = binumarien afaqinna afaqina
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a á e é i í o ó u ú
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > ɐ
+á > ɐ˥
+aa > aː
+áa > aː˥˩
+aá > aː˩˥
+áá > aː˥
+e > eː
+ee > eː
+i > i
+í > i˥
+i > ɪ / _(mm|nn|mb|nd)
+ii > iː
+o > oː
+oo > oː
+u > u
+ú > u˥
+u > ʊ / _(mm|nn|mb|nd)
+uu > uː
+b > b
+d > ʔd
+d > d / n_
+f > ɸ
+k > k
+k > kː / {V}_{V}
+m > m
+mm > mː
+n > n
+nn > nː
+p > p
+p > pː / {V}_{V}
+q > ʔ
+r > ɽ
+s > s
+t > t
+t > tː / {V}_{V}
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+c > k
+g > ɡ
+h > h
+j > d͡ʒ
+l > l
+v > v
+x > ks
+z > z
+
+[stress]
+none
+
+[num]
+%card
+0: siro
+1: moodaa
+2: qaaraqanda
+3: qaaraqanda faqa moodaa faqa
+4: qaaraqanda faqa qaaraqanda faqa
+5: moodaannai qisauku taikasee
+6: moodaannai qisauku taikasee dinni ani moodaa marasee
+7: moodaannai qisauku taikasee dinni ani qaaraqanda marasee
+8: moodaannai qisauku taikasee dinni ani qaaraqanda faqa moodaa faqa marasee
+9: moodaannai qisauku taikasee dinni ani qaaraqanda faqa qaaraqanda faqa marasee
+10: qisaukuqara taikasee
+11: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

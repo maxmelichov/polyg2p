@@ -1,0 +1,16 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/tg.tsv; number words: data/rules/tg.rules)
+1	7 + 8 = 15	ҳафт ҷамъи ҳашт баробар понздаҳ	rows plus eq
+1	25%	бисту панҷ фоиз	rows percent
+1	50%	панҷоҳ фоиз	rows percent
+1	5 × 3	панҷ зарби се	rows times
+1	3 & 5	се ва панҷ	rows amp
+2	15/03/2026	понздаҳ Марти соли ду ҳазору бисту шаш	rows date_order date_form months
+2	Date: 25/12	Date: бисту панҷ Декабр	rows date_order date_form months
+2	18/01	ҳаждаҳ Январ	rows date_order date_form months
+2	20/07/1998	бист Июли соли ҳазору нӯҳсаду наваду ҳашт	rows date_order date_form months
+4	3,5	се вергул панҷ	rows decimal
+4	12,7	дувоздаҳ вергул ҳафт	rows decimal
+9	5M	панҷ миллион	rows million_abbr
+9	3bn	се миллиард	rows million_abbr
+9	5 €	панҷ евро	rows eur
+9	20 €	бист евро	rows eur

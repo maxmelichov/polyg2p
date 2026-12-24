@@ -4,9 +4,10 @@
 // or a prenasalised stop is nasal, and so are the unstressed vowels after a nasal one, up to a prenasalised stop
 // (mitãme [mĩˈtãmẽ], panambi [pãnãmˈbi]). mb nd ng are written m b, n d, ŋ ɡ in the output.
 // Sources: Wikipedia "Guarani language" (after Estigarribia 2020 and Walker 1999). Numbers: the Paraguayan school
-// numerals (peteĩ ... pa, sa, su, sua), languagesandnumbers.com.
+// numerals (peteĩ ... pa, sa, su, sua): W. Dietrich in E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Paraguayan
+// Guarani", and UniNum (Ritchie et al. 2019, CC BY 4.0).
 name = Guarani
-alias = grn gug gn-py gui gun
+alias = grn gug gn-py
 script = Latn
 apostrophe = ʼ
 gold = gug_latn_broad gug_latn_narrow
@@ -82,6 +83,8 @@ v > ʋ
 w > w
 x > ʃ
 y > ɨ
+// some printed texts write ɨ for y
+ɨ > ɨ
 ý > ˈɨ
 ỹ > ɨ̃
 z > s
@@ -100,12 +103,12 @@ final
 // leftwards over every consonant, up to a stressed oral vowel, which is nasal only right before a nasal
 %{V} << {N} / _{C}*{N} | _{M}
 ˈ{V} > ˈ{N} / _{M}
-// rightwards, unstressed vowels only
-%{V} >> {N} / {N}{P}*_
+// rightwards from the stressed vowel, unstressed vowels only (en.wikipedia.org Guarani_language, "Nasal harmony"); compounds keep an oral second part (ñe'ẽryru)
+%{V} >> {N} / ˈ{N}({P}*%{N})*{P}*_
 
 [num]
 %card
-0: mbave
+0: mba'eve
 1: peteĩ
 2: mokõi
 3: mbohapy
@@ -118,7 +121,7 @@ final
 10: pa
 11: pateĩ
 12: pakõi
-13: paapy
+13: pa'apy
 14: parundy
 15: papo
 16: papoteĩ
@@ -153,3 +156,12 @@ final
 + = ha
 € = éuro
 $ = dólar
+
+[units]
+// words: Wiktionary, the translation of gram; the Spanish words for the others
+km = kilómetro
+m = metro
+cm = centímetro
+kg = kílo
+g = garámo
+l = litro

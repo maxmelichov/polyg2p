@@ -1,0 +1,54 @@
+# Uzbek (uz). `{}` = place of the number. CLDR = CLDR 48 uz.xml; uzwiki = Uzbek Wikipedia (first part of the dump 2026-12). "program" = the word the program says today; no other source read.
+pm	plyus-minus		CLDR annotation plus-minus
+ge	{} va undan ortiq	"… and more", after the number; CLDR katta yoki teng	uzwiki "400 va undan ortiq"
+le	{} va undan kam	"… and less", after the number; CLDR kichik yoki teng	uzwiki "va undan kam"
+gt	{}dan ortiq	the ending is joined to the number; CLDR katta	uzwiki "100 dan ortiq"
+lt	{}dan kam	made after gt; CLDR kichik	uzwiki "va undan kam"
+ne	teng emas		CLDR annotation
+approx	taxminan	before the number	uzwiki "taxminan 250 dollarni"
+times	koʻpaytirish		program
+times_dim	koʻpaytirish	no example with the word found: doubtful	program
+div	boʻlish		program
+eq	teng		program
+plus	plyus		program
+minus	minus		uzwiki "harorat minus 8"
+hash	raqam	in Uzbek after the number (14 raqamli); before it doubtful	uzwiki "10 raqamli marshrutlar"
+percent	foiz		program
+permille	promille		program
+degc	daraja Selsiy	CLDR Selsiy darajasi	CLDR units uz
+degf	daraja Farengeyt	CLDR Farengeyt darajasi	CLDR units uz
+deg	daraja		program
+at	et		program
+amp	va		program
+slash	qiya chiziq		CLDR annotation
+underscore	pastki chiziqcha		CLDR annotation
+dot	nuqta		program
+dash	-	silent	
+colon_scale	unknown		
+colon_score	-	the two numbers alone, then hisobida	uzwiki "1:0 hisobida"
+range	{}dan {}gacha	the endings are joined to the numbers	uzwiki "8 dan 12 gacha"
+range_date	{}dan {}gacha	the endings are joined to the numbers	uzwiki "8 dan 12 gacha"
+sq2	kvadrat metr		program
+cube	kub metr		program
+decimal	butun		program
+thousands	space		CLDR numbers uz
+date_order	dmy		CLDR dates uz
+date_form	[{year}-yil ]{d}-{month}	day and year as ordinals with -inchi	uzwiki "2026-yil 1-iyul", "1991-yil 1-sentabrda"; CLDR dates uz: d-MMMM
+months	yanvar;fevral;mart;aprel;may;iyun;iyul;avgust;sentabr;oktabr;noyabr;dekabr		CLDR dates uz
+weekdays	Dush=dushanba;Sesh=seshanba;Chor=chorshanba;Pay=payshanba;Jum=juma;Shan=shanba;Yak=yakshanba		CLDR dates uz
+time_full	soat {h}		uzwiki "soat 19 dan"
+time_form	soat {h} {m}	so that it can stand inside a sentence (soat 19:30 da); a whole phrase: soat 5 dan 23 daqiqa oʻtganda	uzwiki "soat 5 dan 23 daqiqa oʻtganda"; ordinary usage
+time_zero	unknown		
+hour_word	-	soat stands before the time	
+duration_form	unknown		
+half	yarim		program
+quarter	chorak		program
+threequarter	toʻrtdan uch		program
+number_abbr	№=raqam		ordinary word of the language
+abbr	mil. av.=miloddan avvalgi;km=kilometr;m.a.=miloddan avvalgi		uzwiki "mil. av."; CLDR eras uz (m.a.), units uz
+million_abbr	bn=milliard;M=million		CLDR numbers uz (long)
+ext_said	unknown		
+range_cue	sahifa;bet;bob		ordinary word of the language
+ratio_cue	nisbat;nisbati;masshtab;masshtabi		uzwiki "nisbat"
+date_cue	-	the month follows	
+time_cue	soat		uzwiki "soat 19 dan"

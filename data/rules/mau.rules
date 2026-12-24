@@ -1,0 +1,172 @@
+// Huautla Mazatec (Én Na̱jnra̱; Huautla de Jiménez, Oaxaca, Mexico) in the common Mazatec norm and in the older spelling with tone numbers (xi³ cˀoa⁴).
+// Norm: k, ch = [t͡ʃ], chr (tx) = [t͡ʂ], ts, x = [ʃ], f = [ɸ], j = [h], ' = [ʔ], an en in on un nasal vowels. Older: c qu = [k], čh = [t͡ʂ], v = [β], ˀ = [ʔ].
+// j after t ts ch chr k is aspiration, before m n ñ it makes them voiceless. After n a stop is voiced (nt nc nqu nts nch nčh of the older spelling = nd ng nds nch nchr
+// of the norm: [nd ŋɡ nd͡z nd͡ʒ nd͡ʐ]), but not before j.
+// Tone: four levels. Norm: á high, à half-high, a middle (no sign given), a line below low. Older: 1 high, 2 half-high, 3 middle, 4 low (je² of the texts is jè of the
+// norm, xi³ xi); two numbers are a glide.
+// The spelling hides: ' after a consonant is a creaky vowel (here [ʔ] before the vowel).
+// Stress: not described, no mark.
+// Sources: INALI, "Xu̱ju̱n Kju̱a̱téxumare̱ Énná. Norma de escritura del idioma mazateco" (Mazatec and Spanish: tables 4 and 5, letters with their sounds; table 11 the letters of
+// the central zone, page 234 its tones, page 42 the older spellings of [t͡ʂ nd͡ʐ nd͡ʒ ŋɡ]); Wikipedia "Mazatecan languages" (vowels, [β]).
+// Numbers: as the New Testament in this language writes them in words (as Matthew 14:17, 15:36, Luke 2:37, John 5:5, Acts 27:37, Revelation 11:3, 13:18, 7:4;
+// https://ebible.org/details.php?id=mauNT), put together by the same pattern. Counts by twenties with a step at 15; ciento is Spanish. Zero is Spanish.
+// John 21:11 has va³sen³, half, for the fifty of 153, Acts 13:20 ña³chan²te³ for that of 450; the second is read. The joining word is cao⁴ or cao⁴-ni³ there, here always cao⁴-ni³.
+// In the number words below ǀ ǁ ǂ ǃ stand for the raised tone figures 1 to 4.
+name = Huautla Mazatec
+alias = mazateco-huautla mau-mx
+script = Latn
+thousands = ,
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+v = a e i o u á é í ó ú à è ì ò ù a̱ e̱ i̱ o̱ u̱
+K = b f h j l m n ñ r s x v w z ǀ ǁ ǂ ǃ
+
+[text]
+// four signs that are not used elsewhere, so that the number stays in the word
+¹ > ǀ
+² > ǁ
+³ > ǂ
+⁴ > ǃ
+
+[pre]
+[ꞌʔˀ‘´] > ʼ
+̲ > ̱
+
+[map]
+a > a
+an > ã / _# | _{K} | _ʼ~{v}
+á > a˥
+án > ã˥ / _# | _{K} | _ʼ~{v}
+à > a˦
+àn > ã˦ / _# | _{K} | _ʼ~{v}
+a̱ > a˩
+a̱n > ã˩ / _# | _{K} | _ʼ~{v}
+e > e
+en > ẽ / _# | _{K} | _ʼ~{v}
+é > e˥
+én > ẽ˥ / _# | _{K} | _ʼ~{v}
+è > e˦
+èn > ẽ˦ / _# | _{K} | _ʼ~{v}
+e̱ > e˩
+e̱n > ẽ˩ / _# | _{K} | _ʼ~{v}
+i > i
+in > ĩ / _# | _{K} | _ʼ~{v}
+í > i˥
+ín > ĩ˥ / _# | _{K} | _ʼ~{v}
+ì > i˦
+ìn > ĩ˦ / _# | _{K} | _ʼ~{v}
+i̱ > i˩
+i̱n > ĩ˩ / _# | _{K} | _ʼ~{v}
+o > o
+on > õ / _# | _{K} | _ʼ~{v}
+ó > o˥
+ón > õ˥ / _# | _{K} | _ʼ~{v}
+ò > o˦
+òn > õ˦ / _# | _{K} | _ʼ~{v}
+o̱ > o˩
+o̱n > õ˩ / _# | _{K} | _ʼ~{v}
+u > u
+un > ũ / _# | _{K} | _ʼ~{v}
+ú > u˥
+ún > ũ˥ / _# | _{K} | _ʼ~{v}
+ù > u˦
+ùn > ũ˦ / _# | _{K} | _ʼ~{v}
+u̱ > u˩
+u̱n > ũ˩ / _# | _{K} | _ʼ~{v}
+b > b
+c > k
+c > s / _[eiéí]
+ch > t͡ʃ
+chj > t͡ʃʰ
+d > d
+f > ɸ
+g > ɡ
+gu > ɡ / _[eiéí] | _e̱ | _i̱
+h > 0
+j > h
+k > k
+kj > kʰ
+l > l
+ll > j
+m > m
+n > n
+n > ŋ / _[gkcq]~h
+ñ > ɲ
+ń > n˥
+ṉ > n˩
+p > p
+pj > pʰ
+qu > ɡ / n_[eiéí]
+qu > k / _[eiéí] | _e̱ | _i̱
+q > k
+r > ɾ
+rr > r
+s > s
+t > t
+tj > tʰ
+ts > t͡s
+tsj > t͡sʰ
+v > β
+w > w
+x > ʃ
+y > j
+z > s
+ʼ > ʔ
+- > 0
+ǀ > ˥
+ǁ > ˦
+ǂ > ˧
+ǃ > ˩
+chr > t͡ʂ
+chrj > t͡ʂʰ
+čh > t͡ʂ
+č > t͡ʂ
+čhj > t͡ʂʰ
+tx > t͡ʂ
+txj > t͡ʂʰ
+c > ɡ / n_~[hj]
+k > ɡ / n_~j
+t > d / n_~j
+ts > d͡z / n_~j
+ds > d͡z
+ch > d͡ʒ / n_~j
+chr > d͡ʐ / n_~j
+nr > nd͡ʐ
+čh > d͡ʐ / n_~j
+ny > nd͡ʒ
+
+[stress]
+none
+
+[words]
+// Spanish "and", and the loan, whose nt is not nd
+y i
+ciento sjento
+
+[num]
+%card
+1: jncoǂ
+2: jaoǁ
+3: janǁ
+4: ñoǂ
+5: ʼaonǁ
+6: jaonǂ
+7: ñaǂtoǂ
+8: jinǂ
+9: ñaǂjanǁ
+10: teǂ[>>]
+15/15: čhjaǂʼaonǁ[>>]
+20/20: canǂ[>>]
+30: canǂteǁ
+31/20: canǂ>>
+40/20: ñaǂchanǁ[>>]
+60/20: janǁcanǂ[ caoǃ-niǂ >>]
+80/20: ñoǂcanǂ[ caoǃ-niǂ >>]
+100: jncoǂ ciento[ caoǃ-niǂ >>]
+200: << ciento[ caoǃ-niǂ >>]
+1000: jncoǂ jmiǂ[ caoǃ-niǂ >>]
+2000: << jmiǂ[ caoǃ-niǂ >>]
+1000000: =%none=

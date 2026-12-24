@@ -1,0 +1,152 @@
+// Zinza (Echidzinza, Tanzania), the Latin spelling with accents for tone.
+// Sources: "A note about the Zinza orthography" with the numbers, under Zinza in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy):
+// five vowels (e o are ɛ ɔ), b β, ch t͡ʃ, ny ɲ, sh ʃ, no ŋ but before a velar, r only in foreign names, and the tone marks.
+// á is high, áa falling, aá rising; a low tone is not marked and gets no sign here. Two like vowels are long.
+// b after m is read b, the note names the simple letter only. Most print leaves part of the tones out.
+// Numbers: the same page. Tens and hundreds are followed by ne. Thousands above 1000 take the plural the page has for 2000. No word for 0 and for the million.
+// 0 is read in Swahili; this is our choice, no source for the language says so.
+name = Zinza
+alias = echizinza echidzinza kizinza dzinza zin-tz
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = sw
+
+[classes]
+C = b c d f g h j k l m n p r s t v w y z ɲ
+
+[pre]
+[’ʼ‘`] > '
+' > 0
+ny > ɲ
+
+[map]
+a > a
+aa > aː
+á > a˥
+áa > aː˥˩
+aá > aː˩˥
+áá > aː˥
+e > ɛ
+ee > ɛː
+é > ɛ˥
+ée > ɛː˥˩
+eé > ɛː˩˥
+éé > ɛː˥
+i > i
+ii > iː
+í > i˥
+íi > iː˥˩
+ií > iː˩˥
+íí > iː˥
+o > ɔ
+oo > ɔː
+ó > ɔ˥
+óo > ɔː˥˩
+oó > ɔː˩˥
+óó > ɔː˥
+u > u
+uu > uː
+ú > u˥
+úu > uː˥˩
+uú > uː˩˥
+úú > uː˥
+b > β
+b > b / m_
+c > t͡ʃ
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+ɲ > ɲ
+p > p
+r > r
+s > s
+sh > ʃ
+t > t
+v > v
+w > w
+y > j
+z > z
+// foreign words
+q > k
+x > ks
+
+[post]
+n > ŋ / _[kɡ]
+n > ɲ / _(t͡ʃ|d͡ʒ)
+
+[stress]
+none
+
+[num]
+%spellout
+1: eémo
+2: ibili
+3: isatu
+4: iína
+5: itáanu
+6: mukáaga
+7: musáanzu
+8: munáana
+9: mwéenda
+10: ikumi[ ne >%e>]
+20: makumi abili[ ne >%e>]
+30: makumi asatu[ ne >%e>]
+40: makumi aána[ ne >%e>]
+50: makumi atáanu[ ne >%e>]
+60/10: makumi <<[ ne >%e>]
+100: igana limo[ ne >%e>]
+200: magana <%ma<[ ne >%e>]
+1000: echihuumbi chimo[ ne >%e>]
+2000/1000: ebihuumbi <%bi<[ ne >%e>]
+%e
+1: eémo
+2: ebili
+3: =%spellout=
+%ma
+2: abili
+3: asatu
+4: aána
+5: atáanu
+6: =%spellout=
+%bi
+2: bibili
+3: =%spellout=
+
+[symbols]
+& = na
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

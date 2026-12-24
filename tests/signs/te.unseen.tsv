@@ -1,0 +1,14 @@
+# type	input	expected text	source
+1	5 ± 2	ఐదు కూడిక తీసివేత రెండు	CLDR annotation
+1	≤ 30	ముప్పై కంటే తక్కువ లేదా సమానం	CLDR annotation దీని కంటే తక్కువ లేదా సమానం
+1	> 10	పది కంటే ఎక్కువ	CLDR annotation
+2	31/12	ముప్పై ఒకటి డిసెంబర్	CLDR dates te
+3	12:15	పన్నెండు గంటల పదిహేను నిమిషాలు	tewiki "9గంటల 16 నిమిషాలకి"
+4	25,000	ఇరవై ఐదు వేలు	CLDR numbers te; number words of the program
+5	3-2 తేడాతో గెలిచింది	మూడు రెండు తేడాతో గెలిచింది	tewiki "58-24 తేడాతో"
+6	E-30-B	E ముప్పై B	number words of the program; hyphen silent
+7	020 881 4406	సున్నా రెండు సున్నా ఎనిమిది ఎనిమిది ఒకటి నాలుగు నాలుగు సున్నా ఆరు	digit by digit; digit words of the program
+8	name@site.co.uk	name ఎట్ site డాట్ co డాట్ uk	program
+9	1/4	పావు	program
+10	క్రీ.శ.	క్రీస్తు శకం	CLDR eras, units, currencies te
+11	5వ	ఐదవ	CLDR ordinals te

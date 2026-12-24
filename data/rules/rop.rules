@@ -1,0 +1,95 @@
+// Kriol (Roper River, Katherine and the Kimberley, Australia).
+// Sources: J. Sandefur, "An Australian Creole in the Northern Territory" (1979), pages 60 to 66 (archive.org rosettaproject_rop_ortho-1): the letters, digraphs and
+// their places of articulation, "words are spelt the way one speaks"; Wikipedia "Australian Kriol" (sounds and alphabet).
+// rd rt rn rl are retroflex, tj j affricates, ny ly palatal, rr a trill or tap, r an approximant. th is the dental stop of the table in Wikipedia (Sandefur has a
+// fricative, said by speakers close to English). No source for the stress. The 2 that repeats a word (olmen2) is not read.
+// Numbers are read in English (our choice, no source for the language says so): no source with number words was opened.
+name = Kriol
+alias = kriol-au roper-kriol
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-au
+
+[pre]
+[’ʼ‘`ʻꞌ] > '
+
+[map]
+a > a
+ai > a i̯
+au > a u̯
+e > ɛ
+ei > ɛ i̯
+i > i
+o > ɔ
+oi > ɔ i̯
+ou > ɔ u̯
+u > u
+b > b
+d > d
+rd > ɖ
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+l > l
+rl > ɭ
+ly > ʎ
+m > m
+n > n
+rn > ɳ
+ny > ɲ
+ng > ŋ
+ngg > ŋ ɡ
+p > p
+r > ɻ
+rr > r
+s > s
+sh > ʃ
+t > t
+rt > ʈ
+th > t̪
+tj > t͡ʃ
+w > w
+y > j
+' > 0
+- > 0
+// letters of names from English
+c > k
+q > k
+v > v
+x > k s
+z > z
+
+[stress]
+none
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

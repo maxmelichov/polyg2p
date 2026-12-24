@@ -1,0 +1,116 @@
+// Arabela (Peru), the spelling of the Summer Institute of Linguistics after Spanish: c / qu [k], hu [w], j [h], sh [ʃ], double vowels long.
+// u and i between a consonant and a vowel are glides: cua [kwa], nia [nja].
+// Stress: odd syllables from the left, the last of them strongest; it moves back one syllable when the last syllable has a voiced
+// onset and the one before a voiceless one (sapohoˈsano; the last is then weak). Not written: [ɾ] for t, [x ɡ] for k. Vowels right after a nasal or h are nasal ("most often", F. Rich 1963 in XPF),
+// which is added; after a glide (nia) the source does not say it of the vowel.
+// Sources: XPF Corpus, "Arabela" (letter table after Rich 1999, syllables); Wikipedia "Arabela language" and Spanish "Idioma arabela";
+// SAPhon "Arabela" (glides); B. Hyde, review of Topintzi 2010 in Phonology (stress after Payne and Rich 1988). Numbers: Chan's
+// "Numeral Systems of the World's Languages": 1 to 4 in the forms of B. Eastman (núúkiika, kúúmí, sɨ́ɨ́sara maahɨɨtáámi, suwáátá maahɨɨtáámi; Lai has
+// shorter ones), with e for ɨ as everywhere in this file, in [words] with our spelling. From five on speakers use Spanish (Lai); Eastman's native phrases for 5, 10, 15 and 20 are not used.
+// The official alphabet (R.M. 434-2016-MINEDU: a e h hy hw i k ky kw m my n ny o p py r ry s sh t ty u w y) is read too: it has no j, its h is [h].
+name = Arabela
+alias = chiripuno
+script = Latn
+thousands = ,
+numbers = es-419
+status = unmeasured
+decimal = púnto
+minus = ménos
+
+[classes]
+v = a e i o u á é í ó ú
+c = b c d f g h j l m n ñ p r s t v y z k
+N = a e i o u aː eː iː oː uː
+Ñ = ã ẽ ĩ õ ũ ãː ẽː ĩː õː ũː
+C = p t k b d ɡ f s ʃ h m n ɲ w j ɾ l t͡ʃ
+T = p t k s ʃ h f t͡ʃ
+D = m n ɲ w j ɾ l b d ɡ
+
+[pre]
+á > a
+é > e
+í > i
+ó > o
+ú > u
+qu > k / _[ei]
+hu > w / _{v}
+u > w / {c}_[aeio]
+i > y / {c}_[aeou]
+
+[map]
+a > a
+aa > aː
+b > b
+c > k
+c > s / _[ei]
+ch > t͡ʃ
+d > d
+e > e
+ee > eː
+f > f
+g > ɡ
+gu > ɡ / _[ei]
+h > h
+i > i
+ii > iː
+j > h
+k > k
+l > l
+ll > j
+m > m
+n > n
+ñ > ɲ
+o > o
+oo > oː
+p > p
+q > k
+r > ɾ
+s > s
+sh > ʃ
+t > t
+u > u
+uu > uː
+v > b
+w > w
+x > h
+y > j
+z > s
+
+[post]
+// ʡ marks the odd syllables, counted from the left; [final] takes it out
+0 >> ʡ / #{C}*{N}_ | ʡ{C}*{N}{C}*{N}_
+
+[stress]
+-2 / {T}[jw]?_{C}*{D}{N}ʡ{C}*#
+last / _ʡ
+
+[final]
+ʡ > 0 / ˈ{N}{C}*{N}_
+%{N} > ˌ{N} / _ʡ
+// vowels right after a nasal or h are nasal
+{N} > {Ñ} / [mnɲh]_
+ʡ > 0
+
+[words]
+// Spanish signs and "and"
+y i
+ciénto sjˈento
+púnto pˈunto
+cóma kˈoma
+ménos mˈenos
+pór poɾ
+núquiica nˈuːkiːka
+cúumi kˈuːmi
+séesara sˈeːsaɾa
+suhuáata suwˈaːta
+májeetaami maːheːtˈaːmi
+
+[symbols]
+% = pór ciénto
+
+[num]
+%main
+1: núquiica
+2: cúumi
+3: séesara májeetaami
+4: suhuáata májeetaami

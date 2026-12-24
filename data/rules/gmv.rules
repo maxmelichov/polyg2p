@@ -1,0 +1,349 @@
+// Gamo (Gamo Zone, Ethiopia) in the Latin orthography.
+// Source: https://academicjournals.org/journal/JLC/article-full-text-pdf/01E005347595.pdf
+// (Woldemariam 2014, the Latin orthography made for Wolaytta, Gamo, Gofa and Dawro: table 4 gives the sound of every letter, table 1 the consonants of
+// each language), read 2026-12-23. c x q ph are ejectives; x is sʼ here where Wolaytta has tʼ; th is t͡s, dh ɗ, 7 (or the
+// apostrophe) ʔ; two vowels are a long one. Doubled consonants are long (the digraph twice or its first letter twice).
+// v, ny, zh stand in borrowed words; nh, a nasal sign "not clear" to the source, is read as a nasal h. ts, the spelling the source proposes for th, is read
+// as well. The tone accent is not in the spelling and not shown; no stress is marked.
+// dz is d͡z, a sound of Gamo alone in the group; the orthography first left it out, and the source writes it dz.
+// Texts in the Ethiopic script (the churches use it) are read too: https://ru.wikipedia.org/wiki/Гамо-гофа-дауро has the table of the letters, u i a e - o, the sixth
+// order without a vowel. Its rows tth ddh dz have no sound there; they are the th (t͡s), dh (ɗ) and dz of the Latin orthography: the proposal that brought them into
+// Unicode (https://www.unicode.org/wg2/docs/n3572.pdf) calls DDH "the dh series". ጸ is read like ፀ, the row sʼ of the table. This script shows neither long vowels nor
+// long consonants, and the letters of the first order do not stand in Gamo.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Gamo-Ethiopia.htm (first list, 1 to 2000, in IPA; 60 has the vowel
+// of 6). miiloone "million" is named there. No word for zero was found. -nne "and" behind xeeta, shiʼa
+// and miiloone is by analogy with the tens and with Wolaytta.
+// 0 is read in Amharic; this is our choice, no source for the language says so.
+name = Gamo
+alias = gemu
+script = Latn
+numbers = am
+thousands = ,
+status = unmeasured
+apostrophe = ʼ
+typed = 7:ʼ
+
+[text]
+። > .
+፤ > ;
+፥ > ,
+፣ > ,
+// two glottal stops typed as digits
+77 > ʼʼ / {letter}_{letter}
+
+[classes]
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+ʼ > ʔ
+ʼʼ > ʔː
+b > b
+bb > bː
+c > t͡ʃʼ
+cc > t͡ʃʼː
+d > d
+dd > dː
+f > f
+ff > fː
+g > ɡ
+gg > ɡː
+h > h
+hh > hː
+j > d͡ʒ
+jj > d͡ʒː
+k > k
+kk > kː
+l > l
+ll > lː
+m > m
+mm > mː
+n > n
+nn > nː
+p > p
+pp > pː
+q > kʼ
+qq > kʼː
+r > r
+rr > rː
+s > s
+ss > sː
+t > t
+tt > tː
+v > v
+vv > vː
+w > w
+ww > wː
+x > sʼ
+xx > sʼː
+y > j
+yy > jː
+z > z
+zz > zː
+ch > t͡ʃ
+chch > t͡ʃː
+cch > t͡ʃː
+dh > ɗ
+dhdh > ɗː
+ddh > ɗː
+ny > ɲ
+nyny > ɲː
+nny > ɲː
+ph > pʼ
+phph > pʼː
+pph > pʼː
+sh > ʃ
+shsh > ʃː
+ssh > ʃː
+th > t͡s
+thth > t͡sː
+tth > t͡sː
+ts > t͡s
+tsts > t͡sː
+tts > t͡sː
+zh > ʒ
+zhzh > ʒː
+zzh > ʒː
+dz > d͡z
+dzdz > d͡zː
+ddz > d͡zː
+nh > h̃
+// the Ethiopic script: second to seventh order (u i a e - o)
+ሁ > hu
+ሂ > hi
+ሃ > ha
+ሄ > he
+ህ > h
+ሆ > ho
+ሉ > lu
+ሊ > li
+ላ > la
+ሌ > le
+ል > l
+ሎ > lo
+ሙ > mu
+ሚ > mi
+ማ > ma
+ሜ > me
+ም > m
+ሞ > mo
+ሩ > ru
+ሪ > ri
+ራ > ra
+ሬ > re
+ር > r
+ሮ > ro
+ሱ > su
+ሲ > si
+ሳ > sa
+ሴ > se
+ስ > s
+ሶ > so
+ሹ > ʃu
+ሺ > ʃi
+ሻ > ʃa
+ሼ > ʃe
+ሽ > ʃ
+ሾ > ʃo
+ቁ > kʼu
+ቂ > kʼi
+ቃ > kʼa
+ቄ > kʼe
+ቅ > kʼ
+ቆ > kʼo
+ቡ > bu
+ቢ > bi
+ባ > ba
+ቤ > be
+ብ > b
+ቦ > bo
+ቩ > vu
+ቪ > vi
+ቫ > va
+ቬ > ve
+ቭ > v
+ቮ > vo
+ቱ > tu
+ቲ > ti
+ታ > ta
+ቴ > te
+ት > t
+ቶ > to
+ቹ > t͡ʃu
+ቺ > t͡ʃi
+ቻ > t͡ʃa
+ቼ > t͡ʃe
+ች > t͡ʃ
+ቾ > t͡ʃo
+ኑ > nu
+ኒ > ni
+ና > na
+ኔ > ne
+ን > n
+ኖ > no
+ኙ > ɲu
+ኚ > ɲi
+ኛ > ɲa
+ኜ > ɲe
+ኝ > ɲ
+ኞ > ɲo
+ኡ > ʔu
+ኢ > ʔi
+ኣ > ʔa
+ኤ > ʔe
+እ > ʔ
+ኦ > ʔo
+ኩ > ku
+ኪ > ki
+ካ > ka
+ኬ > ke
+ክ > k
+ኮ > ko
+ዉ > wu
+ዊ > wi
+ዋ > wa
+ዌ > we
+ው > w
+ዎ > wo
+ዑ > ʔu
+ዒ > ʔi
+ዓ > ʔa
+ዔ > ʔe
+ዕ > ʔ
+ዖ > ʔo
+ዙ > zu
+ዚ > zi
+ዛ > za
+ዜ > ze
+ዝ > z
+ዞ > zo
+ዡ > ʒu
+ዢ > ʒi
+ዣ > ʒa
+ዤ > ʒe
+ዥ > ʒ
+ዦ > ʒo
+ዩ > ju
+ዪ > ji
+ያ > ja
+ዬ > je
+ይ > j
+ዮ > jo
+ዱ > du
+ዲ > di
+ዳ > da
+ዴ > de
+ድ > d
+ዶ > do
+ጁ > d͡ʒu
+ጂ > d͡ʒi
+ጃ > d͡ʒa
+ጄ > d͡ʒe
+ጅ > d͡ʒ
+ጆ > d͡ʒo
+ጉ > ɡu
+ጊ > ɡi
+ጋ > ɡa
+ጌ > ɡe
+ግ > ɡ
+ጎ > ɡo
+ጩ > t͡ʃʼu
+ጪ > t͡ʃʼi
+ጫ > t͡ʃʼa
+ጬ > t͡ʃʼe
+ጭ > t͡ʃʼ
+ጮ > t͡ʃʼo
+ጱ > pʼu
+ጲ > pʼi
+ጳ > pʼa
+ጴ > pʼe
+ጵ > pʼ
+ጶ > pʼo
+ጹ > sʼu
+ጺ > sʼi
+ጻ > sʼa
+ጼ > sʼe
+ጽ > sʼ
+ጾ > sʼo
+ፁ > sʼu
+ፂ > sʼi
+ፃ > sʼa
+ፄ > sʼe
+ፅ > sʼ
+ፆ > sʼo
+ፉ > fu
+ፊ > fi
+ፋ > fa
+ፌ > fe
+ፍ > f
+ፎ > fo
+ፑ > pu
+ፒ > pi
+ፓ > pa
+ፔ > pe
+ፕ > p
+ፖ > po
+ꬁ > t͡su
+ꬂ > t͡si
+ꬃ > t͡sa
+ꬄ > t͡se
+ꬅ > t͡s
+ꬆ > t͡so
+ꬉ > ɗu
+ꬊ > ɗi
+ꬋ > ɗa
+ꬌ > ɗe
+ꬍ > ɗ
+ꬎ > ɗo
+ꬑ > d͡zu
+ꬒ > d͡zi
+ꬓ > d͡za
+ꬔ > d͡ze
+ꬕ > d͡z
+ꬖ > d͡zo
+
+[stress]
+none
+
+[num]
+%spellout
+1: issino
+2: namʼa
+3: heedzdza
+4: oydda
+5: ichchachcha
+6: uspuna
+7: laappuna
+8: hospuna
+9: uddupuna
+10: tamma
+11: tamma >%u>
+20: <%m< tamma[nne >%u>]
+100: issi xeeta[nne >%u>]
+200: << xeeta[nne >%u>]
+1000: issi shiʼa[nne >%u>]
+2000: << shiʼa[nne >%u>]
+1000000: issi miiloone[nne >%u>]
+2000000: << miiloone[nne >%u>]
+%u
+1: issino
+2: =%spellout=
+%m
+1: issi
+2: namʼu
+3: heedzdzu
+4: oyddu
+5: ichchachchu
+6: uspun
+7: laappun
+8: hospun
+9: uddupun
+10: =%spellout=

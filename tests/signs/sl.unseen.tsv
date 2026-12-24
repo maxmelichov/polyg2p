@@ -1,0 +1,5 @@
+# type, input, expected words, source
+4	3,5	tri cele pet	CLDR rbnf/sl.xml
+5	osem do dvanajst %	osem do dvanajst odstotkov	CLDR main/sl.xml units
+9	¾	tri četrtine	CLDR rbnf/sl.xml
+11	3 %	trije odstotki	CLDR main/sl.xml units

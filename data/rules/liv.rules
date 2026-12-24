@@ -2,6 +2,9 @@
 // The standard spelling does not write the broken tone (dictionaries mark it with ’, which is read here). It is
 // predictable in short first syllables: always before bb dd gg zz žž jj vv ḑḑ and before a voiced obstruent + consonant,
 // mostly in words like kad, im. Elsewhere it is lexical and is left out.
+// The same rule in Viitso (2013), cited in the Latvian Wikipedia article "Lībiešu valoda": the broken tone stands before a voiced obstruent, v or j that
+// begins a cluster or closes the syllable, and before every voiced geminate; between ō [ɒː] and ō [oː] the standard spelling does not tell. ö, y (ȳ) are
+// the letters of 1931 to about 1939 and of old texts.
 // ō is [ɒː]: many texts write ō for ǭ. Sources: Wikipedia "Livonian language", Wiktionary number
 // list (number words).
 name = Livonian
@@ -25,6 +28,7 @@ C = {G} {O} {R} {K} ŋ d͡z d͡ʒ pː tː kː cː fː sː ʃː hː t͡sː t͡ʃ�
 [pre]
 ' > ’
 y > ü
+ȳ > ǖ
 
 [map]
 a > ɑ
@@ -100,6 +104,8 @@ ttš > t͡ʃː
 u > u
 u > u̯ / {v}_
 ū > uː
+ü > y
+ǖ > yː
 uo > u̯ o
 ūo > uː o̯
 v > v

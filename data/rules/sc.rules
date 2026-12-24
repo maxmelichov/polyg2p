@@ -84,10 +84,10 @@ rr > rː
 s > s
 s > z / {V}_{V} | _[bdgmnvlr]
 ss > sː
-sc > ʃ / _{F}
 sc > ʃː / {V}_{F}
-sci > ʃ / _{A}
+sc > ʃ / _{F}
 sci > ʃː / {V}_{A}
+sci > ʃ / _{A}
 t > t
 tt > tː
 th > θ
@@ -104,6 +104,8 @@ y > i
 z > d͡z
 zz > d͡zː
 ' > 0
+// letters that occur only in names and loanwords
+q > k
 
 [post]
 n > ŋ / _[kɡ]

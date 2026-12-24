@@ -1,0 +1,54 @@
+# Sinhala (si). `{}` = place of the number. CLDR = CLDR 48 si.xml; siwiki = Sinhala Wikipedia (first part of the dump 2026-12). "program" = the word the program says today; no other source read.
+pm	ධන හෝ ඍණ	said between two numbers	siwiki "0.740 ධන හෝ සෘණ 0.18"
+ge	{} හෝ ඊට වැඩි	"… or more", after the number; CLDR වඩා විශාල හෝ සමාන	siwiki "10 හෝ ඊට වැඩි"
+le	{} හෝ ඊට අඩු	"… or less", made after ge: doubtful; CLDR අඩු හෝ සමාන	CLDR annotation
+gt	{}ට වැඩි	the ending is joined to the number	siwiki "450 ට වැඩි"
+lt	{}ට අඩු	made after gt with the CLDR word: doubtful	CLDR annotation
+ne	අසමාන	annotation	CLDR annotation
+approx	{}ක් පමණ	after the number, ක් is joined to it	siwiki "මිලියන 15 ක් පමණ"
+times	ගුණ කිරීම		program
+times_dim	ගුණ කිරීම	no example with the word found: doubtful	program
+div	බෙදීම		program
+eq	සමාන		program
+plus	ප්ලස්		program
+minus	ඍණ		CLDR annotation -
+hash	අංක	before the number; also අංකය	siwiki "1938 අංක 39", "නාමාවලි අංකය 277587"
+percent	සියයට {}		program
+permille	unknown	CLDR ප්‍රතිසහශ්‍රක {} is a name	
+degc	සෙල්සියස් අංශක {}	before the number	CLDR units si
+degf	ෆැරන්හයිට් අංශක {}	before the number	CLDR units si
+deg	අංශක {}	before the number	CLDR units si
+at	ඇට්		program
+amp	සහ		program
+slash	ස්ලෑෂ්	CLDR සිඳ බිඳ	program
+underscore	unknown	CLDR පහත් රේඛාව	
+dot	තිත		program
+dash	-	silent	
+colon_scale	unknown		
+colon_score	-	the two numbers alone; no source for a word	
+range	{} සිට {} දක්වා		siwiki "1815 සිට 1948 දක්වා"
+range_date	{} සිට {} දක්වා		siwiki "1815 සිට 1948 දක්වා"
+sq2	වර්ග මීටර් {}	before the number	CLDR units si
+cube	ඝන මීටර {}	before the number	CLDR units si
+decimal	දශම		program
+thousands	,		CLDR numbers si
+date_order	ymd		CLDR dates si
+date_form	[{year} ]{month} {d}		CLDR dates si
+months	ජනවාරි;පෙබරවාරි;මාර්තු;අප්‍රේල්;මැයි;ජූනි;ජූලි;අගෝස්තු;සැප්තැම්බර්;ඔක්තෝබර්;නොවැම්බර්;දෙසැම්බර්	the common months; CLDR gives the months of the old calendar (දුරුතු …)	siwiki "4 පෙබරවාරි 1948", "ඔක්තෝබර් 24"
+weekdays	සඳුදා=සඳුදා;අඟහ=අඟහරුවාදා;බදාදා=බදාදා;බ්‍රහස්=බ්‍රහස්පතින්දා;සිකු=සිකුරාදා;සෙන=සෙනසුරාදා;ඉරිදා=ඉරිදා	only these have a short form	CLDR dates si
+time_full	unknown	පැය 6 is a duration	
+time_form	unknown		
+time_zero	unknown		
+hour_word	unknown		
+duration_form	unknown		
+half	බාගය		program
+quarter	unknown		
+threequarter	තුන්කාල		program
+number_abbr	-	අංක is written in full	
+abbr	ක්‍රි.පූ.=ක්‍රිස්තු පූර්ව;ක්‍රි.ව.=ක්‍රිස්තු වර්ෂ;කි.මී.=කිලෝමීටර්;රු.=රුපියල්		CLDR eras, units, currencies si
+million_abbr	bn=බිලියන {};M=මිලියන {}	the words stand before the number	CLDR numbers si (long); siwiki "මිලියන 22"
+ext_said	unknown		
+range_cue	පිටු;පිටුව;පරිච්ඡේදය		ordinary word of the language
+ratio_cue	අනුපාතය;අනුපාතයක්		siwiki "අනුපාතයක්ද"
+date_cue	දින		ordinary word of the language
+time_cue	පෙ.ව.;ප.ව.;උදේ;සවස;රාත්‍රී		CLDR dates si

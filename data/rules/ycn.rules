@@ -1,0 +1,112 @@
+// Yucuna, Kamejeya (Amazonas, Colombia), Arawakan.
+// Letters: c qu = [k], ch = [t͡ʃ], hu = [w], ph th = [pʰ tʰ], ʼ = [ʔ], ñ = [ɲ], y = [j], r = [ɾ]; j = [h], before a consonant [x].
+// Stress as in Spanish: the written accent; else the last but one syllable after a vowel, n or s, the last after other consonants. In a word of two syllables the first vowel is long when stressed. When two vowels end a word the second is nasal.
+// Sources: spelling notes to Yucuna texts (1974, https://archive.org/details/rosettaproject_ycn_ortho-1); https://es.wikipedia.org/wiki/Idioma_yucuna. Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Yucuna.htm:
+// counts by twenties; own words are given to 20 here and Spanish ones above.
+name = Yucuna
+alias = yukuna kamejeya
+script = Latn
+thousands = .
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ always
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[classes]
+V = a e i o u
+C = p t k ʔ m n ɲ l ɾ s h x w j t͡ʃ pʰ tʰ b d ɡ
+
+[pre]
+[ꞌʔ‘’'] > ʼ
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+c > k
+qu > k / _[eiéí]
+ch > t͡ʃ
+hu > w
+h > h
+j > h
+j > x / _[bcdfghjklmnñpqrstvy]
+j > x / _hu
+l > l
+m > m
+n > n
+ñ > ɲ
+p > p
+ph > pʰ
+r > ɾ
+s > s
+t > t
+th > tʰ
+w > w
+y > j
+ʼ > ʔ
+- > 0
+// letters of Spanish names
+b > b
+d > d
+f > f
+g > ɡ
+k > k
+q > k
+v > b
+x > ks
+z > s
+â > a
+à > a
+ã > ã
+ä > a
+ê > e
+è > e
+ĩ > ĩ
+ô > o
+ò > o
+õ > õ
+ö > o
+ũ > ũ
+ü > u
+
+[stress]
+penult / _{C}*{V}(n|s)?#
+final
+
+[final]
+{V} > {V}̃ / {V}_#
+
+[num]
+%card
+1: pajluhua
+2: iyamá
+3: weji quele
+4: paʼú quele
+5: pajluhua teʼela quele
+6: pajluhua cuhuaʼta quele
+7: iyamá cuhuaʼta quele
+8: weji quele cuhuaʼta quele
+9: paʼú quele cuhuaʼta quele
+10: iyamá teʼela quele
+11/10: >> rijñaʼa riʼimá nacojé
+20: pajluhuaja inaʼuqué leʼjé quele
+[words]
+// Spanish "and"
+y i
+// Spanish words of the signs, American sounds; the letters es keep them apart from words of the language
+esciento sjˈento
+espor poɾ
+
+[symbols]
+% = espor esciento

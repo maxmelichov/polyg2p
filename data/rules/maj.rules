@@ -1,0 +1,162 @@
+// Jalapa de Díaz Mazatec (Én Ntáxjo̱; Oaxaca, Mexico) in the common Mazatec norm: a = [a], e = [æ] in this town, i o u; an en in on un are nasal vowels;
+// á high tone, a line below low tone, no mark the middle tone (no sign is given for it). f = [ɸ], j = [h], x = [ʃ], ñ = [ɲ], ' = [ʔ].
+// j after t ts ch k is aspiration, before m n ñ it makes them voiceless (jm = [hm]); n before a stop belongs to it (nd ng nk nt nts nch), ndyj = [nd͡ʒ], ndsj = [nd͡z].
+// The spelling hides: ' after a consonant is not an ejective but a creaky vowel (here [ʔ] before the vowel); the breathy vowels (written nd'j, bj, yj ...);
+// h between equal vowels is not a sound, it makes the vowel longer (ntíhi̱): the two vowels are read one after the other. Tone glides are written on two vowels.
+// n before a stop inside a word is read with the stop, as syllables are open; elsewhere at the end of a syllable it makes the vowel nasal.
+// Stress: not described, no mark.
+// Sources: INALI, "Xu̱ju̱n Kju̱a̱téxumare̱ Énná. Norma de escritura del idioma mazateco" (Mazatec and Spanish: tables 4 and 5, letters with their sounds; table 15 and notes 39 to 41,
+// alphabet of Jalapa); Wikipedia "Jalapa Mazatec" (sounds after Silverman and others 1995, the three tones); fr.wikipedia "Mazatèque de Jalapa" (tone marks).
+// Numbers: Numeralbank copy of Chan's "Numeral Systems of the World's Languages", "Jalapa de Díaz Mazatec" (T. Schram): those of the list, 1 to 30, the tens,
+// 100, 200, 1000 and 2000; all others in Spanish. Zero is Spanish.
+name = Jalapa Mazatec
+alias = mazateco-jalapa maj-mx
+script = Latn
+thousands = ,
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+v = a e i o u á é í ó ú à è ì ò ù a̱ e̱ i̱ o̱ u̱
+K = b f h j l m n ñ r s x y v w z
+
+[text]
+’ > ' / {letter}_
+// a paragraph of speech opens with this sign; it is no letter there
+’ > 0 / _{letter}
+
+[pre]
+[ꞌʔ‘´] > ʼ
+̲ > ̱
+
+[map]
+a > a
+an > ã / _# | _{K} | _ʼ~{v}
+á > a˥
+án > ã˥ / _# | _{K} | _ʼ~{v}
+à > a˩
+àn > ã˩ / _# | _{K} | _ʼ~{v}
+a̱ > a˩
+a̱n > ã˩ / _# | _{K} | _ʼ~{v}
+e > æ
+en > æ̃ / _# | _{K} | _ʼ~{v}
+é > æ˥
+én > æ̃˥ / _# | _{K} | _ʼ~{v}
+è > æ˩
+èn > æ̃˩ / _# | _{K} | _ʼ~{v}
+e̱ > æ˩
+e̱n > æ̃˩ / _# | _{K} | _ʼ~{v}
+i > i
+in > ĩ / _# | _{K} | _ʼ~{v}
+í > i˥
+ín > ĩ˥ / _# | _{K} | _ʼ~{v}
+ì > i˩
+ìn > ĩ˩ / _# | _{K} | _ʼ~{v}
+i̱ > i˩
+i̱n > ĩ˩ / _# | _{K} | _ʼ~{v}
+o > o
+on > õ / _# | _{K} | _ʼ~{v}
+ó > o˥
+ón > õ˥ / _# | _{K} | _ʼ~{v}
+ò > o˩
+òn > õ˩ / _# | _{K} | _ʼ~{v}
+o̱ > o˩
+o̱n > õ˩ / _# | _{K} | _ʼ~{v}
+u > u
+un > ũ / _# | _{K} | _ʼ~{v}
+ú > u˥
+ún > ũ˥ / _# | _{K} | _ʼ~{v}
+ù > u˩
+ùn > ũ˩ / _# | _{K} | _ʼ~{v}
+u̱ > u˩
+u̱n > ũ˩ / _# | _{K} | _ʼ~{v}
+b > b
+c > k
+c > s / _[eiéí]
+ch > t͡ʃ
+chj > t͡ʃʰ
+d > d
+f > ɸ
+g > ɡ
+gu > ɡ / _[eiéí] | _e̱ | _i̱
+h > 0
+j > h
+k > k
+kj > kʰ
+l > l
+ll > j
+m > m
+n > n
+n > ŋ / _[gkcq]~h
+ñ > ɲ
+ń > n˥
+ṉ > n˩
+p > p
+pj > pʰ
+qu > k / _[eiéí] | _e̱ | _i̱
+q > k
+r > ɾ
+rr > r
+s > s
+t > t
+tj > tʰ
+ts > t͡s
+tsj > t͡sʰ
+v > b
+w > w
+x > ʃ
+y > j
+z > s
+ʼ > ʔ
+- > 0
+ds > d͡z
+dsj > d͡z
+dy > d͡ʒ
+dyj > d͡ʒ
+
+[stress]
+none
+
+[words]
+// Spanish "and"
+y i
+
+[num]
+%card
+0: cero
+1: nku
+2: jo
+3: jan
+4: ñju
+5: un
+6: jun
+7: yatu
+8: jin
+9: ñja
+10: te[ >>]
+15/15: tjʼion[ >>]
+20/20: kan[>>]
+25/25: kanʼun[>>]
+30: katé
+31: =%none=
+40: yachán
+41: =%none=
+50: cháte
+51: =%none=
+60: cháte ko̱ te
+61: =%none=
+70: cháte ko̱ kan
+71: =%none=
+80: cháte ko̱ katé
+81: =%none=
+90: cháte ko̱ yachan
+91: =%none=
+100: unchan
+101: =%none=
+200: jo unchan
+201: =%none=
+1000: nku mii̱
+1001: =%none=
+2000: jo mii̱
+2001: =%none=

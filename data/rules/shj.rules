@@ -1,0 +1,113 @@
+// Shatt, Caning (South Kordofan, Sudan), the alphabet of 27 letters of the Caning Language Committee.
+// Sources: Wikipedia "Shatt language" (the 27 letters, each with its sound; the consonants and vowels); French Wikipedia "Caning" (the same alphabet).
+// ä is the raised schwa ə. b is the implosive ɓ and j the implosive ʄ, as in that table; the other table of sounds has a plain b and ɟ beside them, which the
+// alphabet has no letter for. ng is always ŋ, ngg is ŋɡ. e o are the open ɛ ɔ of the alphabet. x is velar, by some uvular.
+// Doubled letters are long. Not in the spelling: tone. The glottal stop between vowels is not among the letters. No stress in the sources. h v q are foreign letters.
+// Numbers: P. Boyeldieu's list of Shatt Damam in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), by twenties, written in the letters of the
+// alphabet. The list has only 1 to 12, 20 to 22, 30, 40, 80, 90 and 100 (five twenties); its 20 repeats 30 and is read as the word in 21. The rest, and all from
+// 101 on, is put together in the same way: 200 ten twenties, 220 "200 and 20". 400 twenty twenties. From 4001 on
+// in Arabic: 4001 and 4400 would be the same words. No word for 0 and 1000.
+// 0 and the numbers above 4,000 are read in Arabic; this is our choice, no source for the language says so.
+name = Shatt
+alias = caning shatt-damam ika-caning
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = ar
+apostrophe = ʼ always
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[classes]
+V = a ä e i o u
+F = p b t d c j k g m n f s x z r l w y
+
+[pre]
+[’ʼ‘`ʔꞋ] > ꞌ
+
+[map]
+a > a
+aa > aː
+ä > ə
+ää > əː
+e > ɛ
+ee > ɛː
+i > i
+ii > iː
+o > ɔ
+oo > ɔː
+u > u
+uu > uː
+b > ɓ
+bb > ɓː
+c > c
+cc > cː
+d > d
+dd > dː
+ꞌd > ɗ
+f > f
+g > ɡ
+gg > ɡː
+h > h
+j > ʄ
+jj > ʄː
+k > k
+kk > kː
+l > l
+ll > lː
+m > m
+mm > mː
+n > n
+nn > nː
+ng > ŋ
+nng > ŋː
+ny > ɲ
+nny > ɲː
+p > p
+pp > pː
+q > k
+r > r
+rr > rː
+s > s
+ss > sː
+t > t
+tt > tː
+v > v
+w > w
+ww > wː
+x > x
+xx > xː
+y > j
+yy > jː
+z > z
+zz > zː
+ꞌ > 0
+- > 0
+
+[stress]
+none
+
+[num]
+%card
+1: nuxu
+2: pädax
+3: kodos
+4: tesped
+5: mädäk
+6: aran
+7: paxtindiny
+8: kosendang tespedespe
+9: dabasendang
+10: asiny[ >%wang>]
+20/20: uut[ >%wang>]
+40/20: udiny <<[ >%wang>]
+200/200: udiny asiny[ >%wang>]
+400/400: udiny uut[ >%wang>]
+800/400: udiny uut <<[ >%wang>]
+4001: ;
+%wang
+1: wangicä nuxu
+2: wang =%card=

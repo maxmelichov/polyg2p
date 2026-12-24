@@ -1,0 +1,55 @@
+# fi: how signs, dates, times, versions, ranges and codes are said. key, words, note, source. CLDR = Unicode CLDR (Unicode License v3).
+pm	plus miinus	CLDR writes plus-miinus	CLDR annotations/fi.xml
+ge	on suurempi tai yhtä suuri kuin	number in the nominative after kuin	CLDR annotations/fi.xml; fi.wikipedia.org, Epäyhtälö (a ≥ b luetaan)
+le	on pienempi tai yhtä suuri kuin	as ge	CLDR annotations/fi.xml; fi.wikipedia.org, Luettelo matemaattisista merkeistä
+gt	on suurempi kuin	number in the nominative after kuin	CLDR annotations/fi.xml
+lt	on pienempi kuin	as gt	CLDR annotations/fi.xml
+ne	ei ole yhtä suuri kuin	CLDR eri suuri kuin	fi.wikipedia.org, Luettelo matemaattisista merkeistä; CLDR annotations/fi.xml
+approx	noin	before a number; between two numbers likimäärin yhtä suuri kuin	fi.wiktionary.org, noin; CLDR annotations/fi.xml
+times	kertaa		fi.wikipedia.org, Kertolasku (3 · 2 luetaan kolme kertaa kaksi)
+times_dim	kertaa	the reading of the sign, not found for sizes as such	fi.wikipedia.org, Kertolasku
+div	jaettuna	adessive of the number after it (jaettuna kuudella)	fi.wikipedia.org, Jakolasku (c jaettuna b:llä)
+eq	on yhtä suuri kuin	in sums also on	CLDR annotations/fi.xml
+plus	plus		CLDR annotations/fi.xml
+minus	miinus	right in phonemes, --text keeps the sign	CLDR annotations/fi.xml; CLDR rbnf/fi.xml
+hash	numero	the sign itself is ristikkomerkki, and Finnish does not use it for numero (nro), so the reading is that of the abbreviation	CLDR annotations/fi.xml
+percent	prosentti|prosenttia	one|other, partitive after numbers; right in phonemes	CLDR main/fi.xml units
+permille	promille|promillea	one|other	CLDR main/fi.xml units
+degc	celsiusaste|celsiusastetta	one|other; in ordinary speech astetta. --text keeps the sign	CLDR main/fi.xml units
+degf	fahrenheitaste|fahrenheitastetta	one|other	CLDR main/fi.xml units
+deg	aste|astetta	one|other	CLDR main/fi.xml units
+at	ät	jaska piste joku ät yritys piste fi	ordinary usage
+amp	ja	CLDR et-merkki is the name of the sign; right in phonemes	CLDR annotations/fi.xml
+slash	kauttaviiva	also vinoviiva	CLDR annotations/fi.xml; fi.wikipedia.org, Vinoviiva
+underscore	alaviiva		CLDR annotations/fi.xml
+dot	piste		CLDR annotations/fi.xml
+dash	-	silent in codes and telephone numbers	-
+colon_scale	suhde	yhden suhde kahteenkymmeneentuhanteen: first number genitive, second illative. The frame needs both cases, the word alone does not do	ordinary usage
+colon_score	-	two numbers, the sign is not said	-
+ratio_cue	mittakaava;mittakaavassa;mittakaavan;suhde;suhteessa;kuvasuhde		fi.wikipedia.org, Suhde
+range	-	no word when the numbers are nominative: kaksi neljä. The full form is by case, elative and illative: kahdesta neljään	-
+range_cue	sivut;sivuilla;s;luvut;kohdat;vuodet;vuosina;iältään		ordinary usage
+range_date	{}-sta {}-een	elative and illative (ensimmäisestä heinäkuuta kolmanteenkymmenenteen syyskuuta)	CLDR main/fi.xml dates
+sq2	neliömetri|neliömetriä	one|other; right in phonemes, --text keeps the sign	CLDR main/fi.xml units
+cube	kuutiometri|kuutiometriä	one|other; --text keeps the sign	CLDR main/fi.xml units
+decimal	pilkku	18,4 = kahdeksantoista pilkku neljä; right in phonemes	CLDR rbnf/fi.xml
+thousands	space	U+00A0	CLDR main/fi.xml numbers
+months	tammikuuta;helmikuuta;maaliskuuta;huhtikuuta;toukokuuta;kesäkuuta;heinäkuuta;elokuuta;syyskuuta;lokakuuta;marraskuuta;joulukuuta	partitive	CLDR main/fi.xml dates
+weekdays	ma=maanantai;ti=tiistai;ke=keskiviikko;to=torstai;pe=perjantai;la=lauantai;su=sunnuntai	CLDR has the essive in dates (maanantaina)	CLDR main/fi.xml dates
+date_order	dmy	d.M.y	CLDR main/fi.xml dates
+date_form	{day_ord} {month}[ {year}]	day = ordinal nominative (kahdeskymmenesneljäs joulukuuta), in a sentence often essive; year = cardinal; The purely numeric 24.12. may also be read with the month as an ordinal: kahdeskymmenesneljäs kahdettatoista	CLDR main/fi.xml dates; fi.wikipedia.org, Päiväys
+date_cue	-	Finnish uses cases; a weekday often stands before the date	-
+time_full	kello {h}	kello seitsemän	CLDR annotations/fi.xml
+time_form	{h} {m}	yhdeksän viisitoista for klo 9.15; a period between hour and minutes is the norm. 19:30 right in phonemes, 19.30 is read as a decimal	ordinary usage
+time_zero	nolla nolla {m}	not found in an opened source	ordinary usage
+time_cue	klo;kello;kellon		CLDR main/fi.xml dates
+hour_word	-	the word stands before the time: see time_cue	CLDR main/fi.xml dates
+duration_form	{m} minuutti|minuuttia {s} sekunti|sekuntia	one|other	CLDR main/fi.xml units
+half	puoli		CLDR rbnf/fi.xml
+quarter	neljäsosa	also neljännes	CLDR rbnf/fi.xml
+threequarter	kolme neljäsosaa		CLDR rbnf/fi.xml
+number_abbr	nro=numero;n:o=numero;№=numero		ordinary usage
+abbr	eKr.=ennen Kristuksen syntymää;jKr.=jälkeen Kristuksen syntymän;eaa.=ennen ajanlaskun alkua;jaa.=jälkeen ajanlaskun alun;esim.=esimerkiksi;ym.=ynnä muuta;jne.=ja niin edelleen;s.=sivu;puh.=puhelin;n.=noin;mm.=muun muassa;ks.=katso;tri=tohtori;pH=pee hoo;klo=kello	the eras from CLDR, the others are the common orthographic ones	CLDR main/fi.xml dates
+million_abbr	M=miljoona|miljoonaa;bn=miljardi|miljardia;milj.=miljoona|miljoonaa;mrd.=miljardi|miljardia	one|other; the currency word follows in the partitive	CLDR main/fi.xml numbers
+ext_said	unknown	no source	-
+section	pykälä	the word for § before a number	CLDR annotations fi: pykälämerkki is the name of the sign

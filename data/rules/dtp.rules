@@ -1,0 +1,110 @@
+// Kadazandusun (Central Dusun, Bundu-Liwan; Sabah), the standard Latin spelling. The v, z and implosives of Coastal Kadazan are read too.
+// Sources: Wikipedia "Dusun language" (alphabet, sounds, double vowels, aʼa in two syllables, numerals and their joining with no and om) and "Coastal
+// Kadazan language" (v z, o); Malay Wikipedia "Bahasa Kadazandusun" (letters, double vowels, ḇ ḏ beside b d); Chan's "Numeral Systems of the
+// World's Languages" (Numeralbank copy), "Central Dusun": transcribed numerals.
+// j is d͡ʒ in loans, y is j. aa ii oo uu are long. No page at hand gives the stress: none is written.
+// 0 is read in Malay; this is our choice, no source for the language says so.
+name = Kadazandusun
+alias = dusun kadazan bunduliwan kadazan-dusun kzj dtp-my
+script = Latn
+thousands = ,
+numbers = ms
+status = unmeasured
+apostrophe = ʼ
+
+[map]
+a > a
+e > e
+é > e
+è > e
+i > i
+o > o
+u > u
+aa > aː
+ii > iː
+oo > oː
+uu > uː
+b > b
+ḇ > b
+c > t͡ʃ
+d > d
+ḏ > d
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+n > ŋ / _k
+ng > ŋ
+ngg > ŋ ɡ
+ny > ɲ
+p > p
+q > k
+r > r
+s > s
+sy > s
+t > t
+v > v
+w > w
+x > k s
+y > j
+z > z
+ʼ > ʔ
+- > 0
+// the diphthongs ai oi au ou at the end of a word
+i > j / [ao]_(#|-)
+u > w / [ao]_(#|-)
+
+[stress]
+none
+
+[num]
+1: iso
+2: duo
+3: tolu
+4: apat
+5: limo
+6: onom
+7: turu
+8: walu
+9: siam
+10: hopod[ om >>]
+20: << no hopod[ om >>]
+100: hatus[ om >>]
+200: << no hatus[ om >>]
+1000: soriong[ om >>]
+2000: << no soriong[ om >>]
+
+[symbols]
+& = om
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ef
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = el
+m = em
+n = en
+o = o
+p = pi
+q = kju
+r = ar
+s = es
+t = ti
+u = ju
+v = vi
+w = dabəlju
+x = eks
+y = wai
+z = zed

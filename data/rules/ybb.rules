@@ -1,0 +1,223 @@
+// Yemba (Dschang; West Cameroon), the orthography on the general alphabet.
+// Sources: Wikipedia "Yemba language" (phonemes; the letters c sh j p l of allophones, r, y w after a consonant for palatalisation and labialisation, h for
+// aspiration, doubled vowels long, tone marks); R. Hartell (ed.), "Alphabets of Africa" (UNESCO 1993), "Yemba" (letters and phonemes); French Wikipedia "Yemba" (alphabet, tones).
+// c is t͡ʃ, j ʒ (d͡ʒ after n), g ɡ and ɣ between vowels (the variant of g in Wikipedia's note, in that place in the numerals below).
+// h after a consonant is aspiration, but sh is ʃ. Tone: ˥ acute, ˧ macron are read; low tone is not marked and gets no sign.
+// Numbers: Domché Teko and Djemetio in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Yemba (Dschang)", in the letters of the orthography. The list has no link behind 100 and 1000:
+// the parts follow each other; hundreds and thousands from 3 on take the numerals of the tens.
+// Zero: no word in the sources, the French one is read.
+name = Yemba
+alias = ybb-cm yɛmba yémba dschang bamileke-yemba
+script = Latn
+status = unmeasured
+apostrophe = ʼ always
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[classes]
+V = a e ə ɛ i o ɔ u ʉ
+T = 1 2 3 4 5
+C = b c d f g h j k l m n ŋ p q r s t v w x y z
+
+[pre]
+ʔ > ʼ
+[’'‘ꞌ`] > ʼ
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+ń > n1
+ḿ > m1
+́ > 1
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+ǹ > n3
+̀ > 3
+ā > a2
+ē > e2
+ī > i2
+ō > o2
+ū > u2
+̄ > 2
+ǎ > a4
+ě > e4
+ǐ > i4
+ǒ > o4
+ǔ > u4
+ň > n4
+̌ > 4
+â > a5
+ê > e5
+î > i5
+ô > o5
+û > u5
+̂ > 5
+// the mark of a long vowel stands on its first letter
+a{T}a > aa{T}
+e{T}e > ee{T}
+ə{T}ə > əə{T}
+ɛ{T}ɛ > ɛɛ{T}
+i{T}i > ii{T}
+o{T}o > oo{T}
+ɔ{T}ɔ > ɔɔ{T}
+u{T}u > uu{T}
+ʉ{T}ʉ > ʉʉ{T}
+11 > 1
+33 > 3
+[ε] > ɛ
+[ǝ] > ə
+
+[map]
+1 > ˥
+2 > ˧
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+a > a
+e > e
+ə > ə
+ɛ > ɛ
+i > i
+o > o
+ɔ > ɔ
+u > u
+ʉ > ʉ
+aa > aː
+ee > eː
+əə > əː
+ɛɛ > ɛː
+ii > iː
+oo > oː
+ɔɔ > ɔː
+uu > uː
+ʉʉ > ʉː
+ʼ > ʔ
+ʼ > 0 / #_
+b > b
+c > t͡ʃ
+d > d
+f > f
+g > ɡ
+g > ɣ / {V}{T}*_
+h > h
+h > ʰ / [bcdfgjklpstvz]_
+j > ʒ
+j > d͡ʒ / n{T}*_
+k > k
+l > l
+m > m
+m > ɱ / _{T}*[fv] | _{T}*pf
+n > n
+n > ŋ / _{T}*[kg]
+ŋ > ŋ
+p > p
+pf > p͡f
+q > k
+r > r
+s > s
+sh > ʃ
+t > t
+ts > t͡s
+v > v
+w > w
+w > ʷ / [bcdfgjklmnŋpstvz]_{V} | sh_{V}
+x > ks
+y > j
+y > ʲ / [bcdfgjklmnŋpstvz]_{V}
+z > z
+
+[stress]
+none
+
+[words]
+zero zeʁˈo
+
+[num]
+%spellout
+0: zero
+1: wɔ́ mɔʼɔ́
+2: mé piá
+3: mé tét
+4: lekwa
+5: metā
+6: ntukɔ́
+7: ésabiā
+8: lefá
+9: levuʼɔ́
+10: legɛ̄m
+11: ntsɔp >%s>
+20: məgɛ̄m mbiā
+21: ntsɔp >%s> məgɛm mbiā
+30: məgɛm ntét
+31: ntsɔp >%s> məgɛm ntét
+40: məgɛm lekwa
+41: ntsɔp >%s> məgɛm lekwa
+50: məgɛm ntá
+51: ntsɔp >%s> məgɛm ntá
+60: məgɛm ntukɔ́
+61: ntsɔp >%s> məgɛm ntukɔ́
+70: məgɛm esabiā
+71: ntsɔp >%s> məgɛm esabiā
+80: məgɛm lefaá
+81: ntsɔp >%s> məgɛm lefaá
+90: məgɛm levuʼɔ́
+91: ntsɔp >%s> məgɛm levuʼɔ́
+100: ŋkhʉ̄[ >>]
+200: ŋkhʉ <%m<[ >>]
+1000: tɔ́si[ >>]
+2000/1000: metɔ́si <%m<[ >>]
+11001: =%none=
+%s
+1: zɛmɔʼɔ́
+2: piā
+3: tét
+4: lekwa
+5: tá
+6: ntukɔ́
+7: sabiā
+8: lefá
+9: levuʼɔ́
+%m
+2: mbiā
+3: ntét
+4: lekwa
+5: ntá
+6: ntukɔ́
+7: esabiā
+8: lefaá
+9: =%spellout=
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

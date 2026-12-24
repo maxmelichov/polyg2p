@@ -1,0 +1,105 @@
+// Dongxiang (Santa), the Latin spelling (developed on the Monguor alphabet).
+// Source: Wikipedia "Santa language" (letter tables with notes, sounds, stress, numbers; after Field 1997, Kim 2003).
+// b d g are the plain stops p t k, p t k the aspirated ones; gh q, kh qʰ, gv ʁ, hh h. i after gh kh h gv is ɯ (the note of the letter table).
+// n at the end of a syllable is ŋ after a o u and n after e i. r at the beginning of a word is ʐ: r stands there only in Chinese and Arabic loans.
+// Stress on the last syllable, the rule for most words; loans that stress another syllable are not told apart.
+// Numbers: 1 to 10 native, above ten the Chinese ones the page lists (shiyi, ershi, sanshi, yibai); thousands from Chan's "Numeral Systems of the World's
+// Languages" (Numeralbank copy), "Dongxiang". Zero is the Chinese ling. From 10,000 on digit by digit.
+name = Dongxiang
+alias = santa sarta sce-cn
+script = Latn
+gold = sce_latn_broad
+status = indicative
+thousands = ,
+
+[classes]
+V = a e i o u
+
+[map]
+a > ɑ
+e > ə
+er > ɚ / (#|{V})_~{V}
+i > i
+i > ɯ / (gh|kh|hh|gv)_ | (#|{V}|n)h_
+ier > iɚ / _~{V}
+ii > ɯ
+o > o
+u > u
+ai > ɑj
+ei > əj
+ao > ɑw
+ou > əw
+ia > jɑ
+ie > jə
+iu > ju
+iao > jɑw
+ua > wɑ
+ui > wəj
+uai > wɑj
+uo > wo
+b > p
+p > pʰ
+m > m
+f > f
+d > t
+t > tʰ
+n > n
+n > ŋ / [aou]_~{V}
+ng > ŋ / _(#|~{V})
+l > l
+r > r
+r > ʐ / #_
+g > k
+k > kʰ
+gh > q
+kh > qʰ
+gv > ʁ
+h > x
+hh > h
+j > t͡ɕ
+q > t͡ɕʰ
+x > ɕ
+zh > t͡ʂ
+ch > t͡ʂʰ
+sh > ʂ
+z > t͡s
+c > t͡sʰ
+s > s
+w > w
+y > j
+v > w
+- > 0
+' > 0
+
+[stress]
+final
+
+[num]
+%card
+0: ling
+1: nie
+2: ghua
+3: ghuran
+4: jieron
+5: tawun
+6: zhigvon
+7: dolon
+8: naiman
+9: yesun
+10: hharan
+11: =%c=
+%c
+1: yi
+2: er
+3: san
+4: si
+5: wu
+6: liu
+7: qi
+8: ba
+9: jiu
+10: shi[>>]
+20: <<shi[>>]
+100: <<bai[ >>]
+1000: <<qian[ >>]
+10000: =%none=

@@ -1,6 +1,6 @@
 // Zazaki (zza; Southern diq, Northern kiu). The sounds of the standard forms (c ç = d͡ʒ t͡ʃ, not the d͡z t͡s of some dialects).
 // Sources: T. L. Todd, A Grammar of Dimili also known as Zaza (1985), ch. 1; L. Paul, "Zazaki" in The Iranian Languages (2009);
-// Wikipedia "Zaza language"; numerals: Omniglot, Wikivoyage Zazaki phrasebook.
+// Wikipedia "Zaza language"; numerals: Wikivoyage, Zazaki phrasebook, and L. Paul in E. Chan, "Numeral Systems of the World's Languages".
 // Two spellings are in use: ı (short) / i (long), and the Kurdish style i (short) / î (long). A word with î or û is read in
 // the second one, every other word in the first. The final feminine -e and -ı are unstressed, other words have final stress.
 name = Zazaki
@@ -133,3 +133,13 @@ ma mˈɑ
 & = û
 € = ewro
 $ = dolar
+
+[units]
+// words: Wiktionary (en, fr, ru), the translations of kilogram, kilometre, centimetre, metre, gram, litre; the Turkish words
+km = kilometre
+m = metre
+cm = santimetre
+mm = milimetre
+kg = kilogram
+g = gram
+l = litre

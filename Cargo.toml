@@ -1,7 +1,10 @@
 [package]
 name = "polyg2p"
-version = "0.2.0"
+version = "0.3.0"
 edition = "2024"
+rust-version = "1.88"
+# the file under data/ that NOTICE keeps out of the wheel (share-alike terms); it is read from the data directory when present
+exclude = ["data/fi-ctx.g2p", "CLAUDE.md"]
 
 [dependencies]
 fst = "0.4.7"

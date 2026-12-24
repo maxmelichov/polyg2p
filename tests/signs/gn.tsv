@@ -1,0 +1,8 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/gn.tsv; number words: data/rules/gn.rules)
+1	25%	mokõipa po por siénto	rows percent
+1	8%	poapy por siénto	rows percent
+1	3 & 5	mbohapy ha po	rows amp
+4	3,5	mbohapy kóma po	rows decimal
+4	12,7	pakõi kóma pokõi	rows decimal
+9	5 €	po éuro	rows eur
+9	20 €	mokõipa éuro	rows eur

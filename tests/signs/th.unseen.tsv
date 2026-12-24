@@ -1,0 +1,15 @@
+# type	input	expected text	source
+1	5 ± 2	ห้า บวกลบ สอง	CLDR annotation; thwiki "บวกลบ"
+1	≤ 30	น้อยกว่าหรือเท่ากับ สามสิบ	thwiki อสมการ; CLDR annotation
+1	> 10	มากกว่า สิบ	thwiki อสมการ; CLDR annotation
+2	31/12	สามสิบ เอ็ด ธันวาคม	CLDR dates th
+3	12:15	สิบ สอง นาฬิกา สิบ ห้า นาที	program; thwiki "18.15 น."
+4	25,000	สองหมื่น ห้าพัน	CLDR numbers th (root); number words of the program
+5	1:25,000	หนึ่ง ต่อ สองหมื่น ห้าพัน	thwiki "4 ต่อ 1,000 คน"
+6	E-30-B	E สามสิบ B	number words of the program; hyphen silent
+7	020 881 4406	ศูนย์ สอง ศูนย์ แปด แปด หนึ่ง สี่ สี่ ศูนย์ หก	digit by digit; digit words of the program
+8	name@site.co.uk	name แอท site ดอต co ดอต uk	CLDR annotation แอทไซน์; thwiki "ดูดาวดอตคอม"
+9	1/4	เศษหนึ่งส่วนสี่	program
+10	มี.ค.	มีนาคม	CLDR dates th (short months), units th
+10	มิ.ย.	มิถุนายน	CLDR dates th (short months), units th
+11	1 ชั่วโมง	หนึ่ง ชั่วโมง	CLDR units (long)

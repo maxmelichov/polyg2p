@@ -1,7 +1,9 @@
 # Finnish (`fi`)
 
-Rules only (`src/fi.rs`, no lexicon, no model). Notation follows espeak-ng's
-`fi` voice so TTS models trained on espeak phonemes can consume the output,
+Rules (`src/fi.rs`), no lexicon. One small optional model, `fi-ctx.g2p`, decides
+whether the verb forms that are ambiguous in the sentence (antaa, käy, tee, halua ...) lengthen
+the next consonant; it is not in the wheel (share-alike chain, see the README), and
+without it these forms never do. Notation follows espeak-ng's `fi` voice
 with one deliberate exception: length is written `ː` on every long vowel and
 every long consonant (see "Notation change" below); pronunciations follow the
 standard language as transcribed by Wiktionary and go beyond espeak on
@@ -118,7 +120,7 @@ stress in compounds (see below).
   as in espeak's dictionary.
 - **Sentence pass (`join`)**: boundary gemination (*loppukahdennus*) in
   the next word's initial consonant, a stop or not, gets `ː`
-  (`tˈule tːˈænne`, `ˌole hːˈyvæ`). Which word triggers it depends on context (a documented exception kept until a Finnish context model replaces the cue scan), following the
+  (`tˈule tːˈænne`, `ˌole hːˈyvæ`). Which word triggers it depends on context (for the ambiguous verb forms `fi-ctx.g2p` decides, see [heteronyms](../heteronyms.md#finnish-boundary-gemination)), following the
   Wiktionary appendix on Finnish pronunciation (final gemination: nominals in
   `-e`, allative, first infinitives, connegatives, 2nd-person imperatives,
   adverbs in `-itse/-nne/-sti/-lle`):
@@ -303,3 +305,12 @@ geminate before), gemination removed 2,934, numbers and abbreviations 670
   ordinal agreement only for -ssa/-sta/-lla/-lta/-lle/-ksi and
   päivänä/kertana/vuonna; ordinals only below 1,000, case numerals only below
   10^9.
+
+## Numerals of rulers and centuries
+
+`Kaarle XII` is kahdestoista, `Kaarle XII:n` kahdennentoista, `II maailmansodan` toisen; `XX vuosisata` kahdeskymmenes (`src/rulers.rs`). Source: the numerals
+are ordinals, https://fi.wikipedia.org/wiki/Roomalaiset_numerot.
+
+## 2026-12-23: faults of the text pass
+
+A case ending after a currency sign joins the noun: `25 $:lla` 25 dollarilla.

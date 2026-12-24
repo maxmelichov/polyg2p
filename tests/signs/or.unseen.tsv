@@ -1,0 +1,9 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/or.tsv; number words: data/rules/or.rules)
+1	8%	ଆଠ ଶତକଡ଼ା	rows percent
+1	25 ≥ 18	ପଚିଶ ବଡ କିମ୍ବା ସମାନ ଅଠର	rows ge
+1	25 ≤ 40	ପଚିଶ କମ୍ କିମ୍ବା ସମାନ ଚାଳିଶ	rows le
+1	−12 °C	ଋଣ ବାର ଡିଗ୍ରୀ ସେଲସିୟସ୍	rows minus degc
+2	08/05/2019	ପାଞ୍ଚ ଅଗଷ୍ଟ ଦୁଇ ହଜାର ଊଣେଇଶ	rows date_order date_form months
+2	10/12	ବାର ଅକ୍ଟୋବର	rows date_order date_form months
+4	8.3	ଆଠ ଦଶମିକ ତିନି	rows decimal
+9	20 €	କୋଡ଼ିଏ ୟୁରୋ	rows eur

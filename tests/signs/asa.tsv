@@ -1,0 +1,8 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/asa.tsv; number words: data/rules/asa.rules)
+1	3 & 5	ntatu na sano	rows amp
+2	15/03/2026	ikumi na sano Machi viku viri na mirongo miri na mtandatu	rows date_order date_form months
+2	Date: 25/12	Date: mirongo miri na sano Desemba	rows date_order date_form months
+2	18/01	ikumi na mnane Januari	rows date_order date_form months
+2	20/07/1998	mirongo miri Julai kiku na maghana kenda na mirongo kenda na mnane	rows date_order date_form months
+9	5 €	sano yuro	rows eur
+9	20 €	mirongo miri yuro	rows eur

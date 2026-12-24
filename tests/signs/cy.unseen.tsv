@@ -1,0 +1,10 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/cy.tsv; number words: data/rules/cy.rules)
+1	8%	wyth y cant	rows percent
+1	25 ≥ 18	dau ddeg pump mwy na neu’n gyfartal un deg wyth	rows ge
+1	25 ≤ 40	dau ddeg pump llai na neu’n gyfartal pedwar deg	rows le
+1	−12 °C	minws un deg dau gradd Celsius	rows minus degc
+4	8.3	wyth pwynt tri	rows decimal
+9	12M	un deg dau miliwn	rows million_abbr
+9	8 €	wyth ewro	rows eur
+11	20 °C	dau ddeg gradd Celsius	rows degc
+11	20°	dau ddeg gradd	rows deg

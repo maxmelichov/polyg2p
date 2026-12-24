@@ -1,0 +1,31 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/sv.tsv)
+1	Längden är 5 ± 2 meter.	Längden är fem plus minus två meter.	rows pm
+1	Ålder ≥ 18 år	Ålder större än eller lika med arton år	rows ge
+1	Vid −12 °C frös sjön.	Vid minus tolv grader Celsius frös sjön.	rows minus degc
+1	48 ÷ 6 = 8	fyrtioåtta delat med sex lika med åtta	rows div eq
+1	Rum #7 är ledigt.	Rum nummer sju är ledigt.	rows hash
+2	Lämna in den 23/9.	Lämna in den tjugotredje september.	rows date_form months
+2	Vi ses den 31/12 i Lund.	Vi ses den trettioförsta december i Lund.	rows date_form months
+2	Undertecknat den 2026-12-05.	Undertecknat den femte december tvåtusentjugosex.	rows date_form months
+3	Det börjar kl. 19.30.	Det börjar klockan nitton trettio.	rows time_form time_cue
+3	Tåget går klockan 14:05.	Tåget går klockan fjorton noll fem.	rows time_form
+3	Öppet kl. 14-16	Öppet klockan fjorton till sexton	rows time_full range
+4	Version 3.10 är här.	Version tre punkt tio är här.	rows dot
+4	Installera v2.4.1 nu.	Installera V två punkt fyra punkt ett nu.	rows dot
+4	Det kom 25 000 personer.	Det kom tjugofemtusen personer.	rows thousands
+5	Läs sidorna 12-18.	Läs sidorna tolv till arton.	rows range
+5	En karta i skala 1:25 000	En karta i skala ett till tjugofemtusen	rows colon_scale
+5	Plattan är 2 m × 3 m.	Plattan är två meter gånger tre meter.	rows times_dim
+6	Ärende AB-4471-Z	Ärende A B fyra fyra sju ett Z	digits one by one; in pairs is heard too
+6	Vitamin B12	Vitamin B tolv	rows dash
+7	Ring 08 123 456 78.	Ring noll åtta ett två tre fyra fem sex sjuttioåtta.	groups of two as numbers, longer ones digit by digit, as in src/codes.rs
+7	Tel. 070 1234567	Telefon noll sju noll ett två tre fyra fem sex sju	rows abbr; digits one by one
+8	Öppna notiser.txt igen.	Öppna notiser punkt T X T igen.	rows dot
+8	Skriv till anna@exempel.se.	Skriv till anna snabel-a exempel punkt S E.	rows at dot
+8	Sökvägen är /hem/log.	Sökvägen är snedstreck hem snedstreck log.	rows slash
+9	En omsättning på 3,5 md kr	En omsättning på tre komma fem miljarder kronor	rows million_abbr decimal
+9	Det kostade 2 mkr totalt.	Det kostade två miljoner kronor totalt.	rows million_abbr
+10	Storgatan nr 5	Storgatan nummer fem	rows number_abbr
+10	Öppet mån-fre	Öppet måndag till fredag	rows weekdays range
+11	Det finns 1 m² kvar.	Det finns en kvadratmeter kvar.	CLDR units sv (meter: common gender)
+11	Det är 1 °C ute.	Det är en grad Celsius ute.	rows degc

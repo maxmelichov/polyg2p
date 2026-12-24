@@ -1,8 +1,10 @@
 // Dogri, the Jammu standard, Devanagari.
 // Sources: en.wikipedia.org Dogri_language (read 2026-12-22): sounds, and the tones with their spelling. The loss of
-// the inherent vowel and the stress follow Hindi and are not from a source. Number words: AI4Bharat indic-numtowords
+// the inherent vowel is that of the Dogri list of the Linguistic Survey of India (CC BY 4.0, github.com/lexibank/lsi: bakrā, harnī, ādmī); the stress follows Hindi and
+// is not from a source. Number words: AI4Bharat indic-numtowords
 // (MIT); their tones agree with U. S. Bahri in E. Chan, "Numeral Systems of the World's Languages". Symbols: Unicode
 // CLDR; decimal, minus, % and ° are the Hindi words of Unicode CLDR.
+// Hindi Wikipedia डोगरी भाषा: य व at the beginning of a word are said ज ब, and क्ष is ख (क्षेत्र khetar). ज्ञ is said ग; no open source was found for that.
 // Dogri has tones like Punjabi, written here as there: the tone letter stands right after its vowel. घ झ ढ ध भ are read
 // k t͡ʃ ʈ t p with a low tone on the next vowel at the beginning of a word, and ɡ d͡ʒ ɽ d b with a high tone on the vowel
 // before elsewhere; ह् and the apostrophe (उʼनें) are only a high tone on that vowel; ह before a vowel is
@@ -95,10 +97,15 @@ R = n m ŋ ɳ ɲ ɾ l
 ं > ɳ / _[टठडढण]
 ं > m / _[पफबभम]
 ञ > n / _्[चछजझ]
-क्ष > kʃ
-क्ष > kʃə / _~{S}
-ज्ञ > ɡj
-ज्ञ > ɡjə / _~{S}
+// letters of Hindi and Sanskrit words, said as the primer has them
+क्ष > kʰ
+क्ष > kʰə / _~{S}
+ज्ञ > ɡ
+ज्ञ > ɡə / _~{S}
+य > d͡ʒə / #_~{S}
+य > d͡ʒ / #_
+व > bə / #_~{S}
+व > b / #_
 {C} > {P}
 {C} > {P}ə / _~{S}
 
@@ -151,6 +158,11 @@ Q > 0
 {BH} > {BB}
 ˥˥ > ˥
 ˩˥ > ˩
+
+[words]
+// words of [symbols] that are neither Hindi nor Sanskrit
+यूरो jˈuːɾoː
+येन jˈeːn
 
 [num]
 0: सिफर

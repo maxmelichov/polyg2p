@@ -1,0 +1,105 @@
+// Uare or Kwale (Central Province, Papua New Guinea), the spelling of the New Testament.
+// Sources: Wikipedia "Kwale language" (consonants ʔb tʰ ʔd kʰ ʔɡ ʔ, f v ɕ ʑ ɣ h, m n r; five vowels, nasal i and u, diphthongs); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Uare" (number words in IPA, which
+// give ḡ = ɣ, z = ʑ and ꞌ = ʔ against the spelling uḡidu, azaḡa, fuꞌo).
+// b d g are preglottalised and written plain here; t and k are aspirated. i and u are nasal after h and before a nasal, k, g or ꞌ. Stress is not described in the sources opened.
+// Numbers by five and ten to 50; above that the words of the source for 60 to 90 are those of 16 to 19.
+// The numbers above 50 are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Uare
+alias = uare kwale
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+apostrophe = ʻ always
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[pre]
+ꞌ > ʻ
+
+[map]
+a > a
+e > e
+i > i
+i > ĩ / h_
+i > ĩ / _([mnkgʻ])
+o > o
+u > u
+u > ũ / h_
+u > ũ / _([mnkgʻ])
+b > b
+d > d
+f > f
+g > ɡ
+ḡ > ɣ
+h > h
+k > kʰ
+m > m
+n > n
+r > r
+s > ɕ
+t > tʰ
+v > v
+z > ʑ
+ʻ > ʔ
+- > 0
+// letters that occur only in names and loanwords
+c > k
+j > d͡ʒ
+l > l
+p > p
+q > k
+w > w
+x > ks
+y > j
+
+[stress]
+none
+
+[num]
+%card
+0: siro
+1: tiba
+2: aheu
+3: uḡidu
+4: ḡazaḡa
+5/5: fuꞌo[ >%rest>]
+10: gaubanana[ >%rest>]
+20: gaubanana <<[ >%rest>]
+50: gaubanana fuꞌo
+51: =%none=
+%rest
+1: tibe fara
+2: =%card= fara
+6: =%card=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

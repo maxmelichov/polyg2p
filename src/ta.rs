@@ -4,8 +4,10 @@
 //! wherever the script shows it. The language's own rules:
 //! * the stops `க ச ட த ப` have no voiced letters; they are voiceless word-initially, when doubled
 //!   (`பாட்டு paːʈːʉ`), before a pulli + consonant (`கட்சி kʌʈtʃi`, `இத்ரீஸ்`), word-finally (`ஆட் aːʈ`) and after another stop or `ற்`, and voiced after
-//!   a vowel, a nasal or a liquid / glide (`அகம் ʌɡʌm`, `பாம்பு`, `அவர்கள் ʌʋʌɾɡʌɭ`); `ச` stays voiceless between
-//!   vowels (`இசை itʃʌi`, as in the gold) and voices only after `ஞ்` (`அஞ்சல் ʌɲdʒʌl`); `ஃப ஃஜ` are `f z`; `ற` is `r` (`ற்ற` is `rː`);
+//!   a vowel, a nasal or a liquid / glide (`அகம் ʌɡʌm`, `பாம்பு`, `அவர்கள் ʌʋʌɾɡʌɭ`); `ச` is `tʃ` only after a stop or
+//!   `ற்`, doubled or before a stop, `dʒ` after `ஞ்` (`அஞ்சல் ʌɲdʒʌl`), and `s` elsewhere, word-initially and
+//!   between vowels (`அரசு ʌɾʌsʉ`, `இசை isʌi`), as in standard spoken Tamil; `ஃப ஃஜ` are `f z`; `ற` is `r`,
+//!   doubled `ற்ற` `tr` and after `ன்` `dr` (`நன்றி n̪ʌndri`);
 //! * `ந` is dental `n̪`, `ன` alveolar `n`; `ழ` `ɻ`, `ள` `ɭ`, `ண` `ɳ`;
 //! * vowels `ʌ aː i iː ʉ uː e eː o oː aɪ aʊ`; `ஃ` is `h`. Stress on the first syllable (espeak writes
 //!   secondary stress too, not written here).
@@ -28,6 +30,21 @@ const HUNDREDS: [&str; 9] = ["நூறு", "இருநூறு", "முந
 /// Hundreds stem used when something follows (நூற்று ஒன்று).
 const HUNDREDS_STEM: [&str; 9] = ["நூற்று", "இருநூற்று", "முந்நூற்று", "நானூற்று", "ஐந்நூற்று", "அறுநூற்று", "எழுநூற்று", "எண்ணூற்று", "தொள்ளாயிரத்து"];
 
+/// The final உ gives way to a vowel: இருபத்து + ஆறு = இருபத்தாறு (Tamil Wikipedia writes these as one word).
+fn joined(stem: &str, w: &str) -> Option<String> {
+    let c = w.chars().next()?;
+    let sign = match c {
+        'ஆ' => 'ா',
+        'இ' => 'ி',
+        'எ' => 'ெ',
+        'ஏ' => 'ே',
+        'ஐ' => 'ை',
+        'ஒ' => 'ொ',
+        _ => return None,
+    };
+    Some(format!("{}{sign}{}", stem.strip_suffix('ு')?, &w[c.len_utf8()..]))
+}
+
 fn below_1000(n: u128, out: &mut Vec<String>) {
     let (h, r) = ((n / 100) as usize, (n % 100) as usize);
     if h > 0 {
@@ -41,8 +58,11 @@ fn below_1000(n: u128, out: &mut Vec<String>) {
     } else if r % 10 == 0 {
         out.push(TENS[r / 10 - 2].to_string());
     } else {
-        out.push(TENS_STEM[r / 10 - 2].to_string());
-        out.push(ONES[r % 10].to_string());
+        let (tens, one) = (TENS_STEM[r / 10 - 2], ONES[r % 10]);
+        match joined(tens, one) {
+            Some(w) => out.push(w),
+            None => out.extend([tens.to_string(), one.to_string()]),
+        }
     }
 }
 
@@ -58,28 +78,27 @@ pub fn cardinal(n: u128) -> Vec<String> {
 }
 
 /// A one-word multiplier below 100 fused with ஆயிரம் (the final உ drops: இரண்டு -> இரண்டாயிரம்; 3, 4, 5 are
-/// irregular: மூவாயிரம், நாலாயிரம், ஐயாயிரம்).
-fn thousand_sandhi(q: u128, alone: bool) -> Option<String> {
+/// irregular: மூவாயிரம், நாலாயிரம், ஐயாயிரம்); of a multiplier of two words the last one (இருபத்து மூன்றாயிரம், Unicode CLDR
+/// common/rbnf/ta.xml, spellout-prefix).
+fn thousand_sandhi(q: u128, alone: bool) -> Option<Vec<String>> {
     let mut one = Vec::new();
     if !(2..100).contains(&q) {
         return None;
     }
     words(q, &mut one);
-    if one.len() != 1 {
-        return None;
-    }
+    let last = one.pop()?;
     let tail = if alone { "யிரம்" } else { "யிரத்து" };
     let head = match q {
         3 => "மூவா".to_string(),
         4 => "நாலா".to_string(),
         5 => "ஐயா".to_string(),
         _ => {
-            let w = &one[0];
-            let base = w.strip_suffix('ு')?;
+            let base = last.strip_suffix('ு')?;
             format!("{base}\u{0BBE}")
         }
     };
-    Some(format!("{head}{tail}"))
+    one.push(format!("{head}{tail}"));
+    Some(one)
 }
 
 fn words(n: u128, out: &mut Vec<String>) {
@@ -94,7 +113,7 @@ fn words(n: u128, out: &mut Vec<String>) {
             // sandhi: இரண்டு + ஆயிரம் = இரண்டாயிரம், பத்து + ஆயிரம் = பத்தாயிரம்
             let fused = if v == 1_000 { thousand_sandhi(q, r == 0) } else { None };
             if let Some(w) = fused {
-                out.push(w);
+                out.extend(w);
             } else {
                 if q == 1 && v != 1_000 {
                     out.push("ஒரு".to_string());
@@ -199,21 +218,28 @@ pub fn word(lw: &str) -> String {
                         ctx = Ctx::Stop;
                         continue;
                     }
-                    // a stop before a pulli + another stop is voiceless (கட்சி kʌʈtʃi), and ச never voices
-                    // between vowels in the gold (இசை itʃʌi), only after a nasal (அஞ்சல் ʌɲdʒʌl)
-                    let before_stop = (i + 2 < n && u[i + 1] == U::Vir && matches!(&u[i + 2], U::C { .. })) || (i + 2 == n && u[i + 1] == U::Vir);
+                    // a stop before a pulli + another stop is voiceless (கட்சி kʌʈtʃi)
+                    // or before a pulli + ஃ (இஸ்திக்ஃபார்)
+                    let before_stop = (i + 2 < n && u[i + 1] == U::Vir && matches!(&u[i + 2], U::C { .. } | U::Vis)) || (i + 2 == n && u[i + 1] == U::Vir);
                     let voiced = !before_stop && if off == 0x1A { prev_nya } else { matches!(ctx, Ctx::Vowel | Ctx::Nasal | Ctx::Liquid) };
-                    out.push_str(if voiced { vd } else { vl });
+                    // ச is an affricate only after a stop or ற் (கட்சி, முயற்சி), doubled (ச்ச, above) or before a
+                    // stop; after ஞ் it is dʒ (அஞ்சல்); elsewhere, word-initially and between vowels, standard spoken
+                    // Tamil has s (அரசு ʌɾʌsu, பேசு, சொல் sol)
+                    // க்ச is only in loans with an x (ஆக்சிஜன், விக்சனரி): ks
+                    let x = i >= 2 && u[i - 1] == U::Vir && matches!(u[i - 2], U::C { off: 0x15, .. });
+                    let sibilant = off == 0x1A && !voiced && !before_stop && (x || !matches!(ctx, Ctx::Stop));
+                    out.push_str(if sibilant { "s" } else if voiced { vd } else { vl });
                     ctx = Ctx::Stop;
                 } else if off == 0x31 {
-                    // ற: r; ற்ற is rː (through the doubled branch below)
+                    // ற: r; doubled ற்ற is tr, ன்ற is ndr (காற்று kaːtrʉ, நன்றி nʌndri)
                     if i + 2 < n && u[i + 1] == U::Vir && matches!(u[i + 2], U::C { off: 0x31, .. }) {
-                        out.push_str("rː");
+                        out.push_str("tr");
                         i += 3;
                         ctx = Ctx::Stop;
                         continue;
                     }
-                    out.push('r');
+                    let after_n = i >= 2 && u[i - 1] == U::Vir && matches!(u[i - 2], U::C { off: 0x29, .. });
+                    out.push_str(if after_n { "dr" } else { "r" });
                     // after ற் the next stop is voiceless (இயற்கை ijʌrkʌi): ற் acts as a stop
                     ctx = if i + 1 < n && u[i + 1] == U::Vir { Ctx::Stop } else { Ctx::Liquid };
                 } else {
@@ -274,11 +300,18 @@ mod tests {
             ("பாம்பு", "pˈaːmbʉ"),
             ("அவர்கள்", "ˈʌʋʌɾɡʌɭ"),
             ("கட்சி", "kˈʌʈʧi"),
-            ("இசை", "ˈiʧaɪ"),
+            ("இசை", "ˈisaɪ"),
+            ("அரசு", "ˈʌɾʌsʉ"),
+            ("சொல்", "sˈol"),
+            ("முயற்சி", "mˈʉjʌrʧi"),
             ("அஞ்சல்", "ˈʌɲʤʌl"),
             ("ஃபோன்", "fˈoːn"),
             ("இயற்கை", "ˈijʌrkaɪ"),
-            ("செற்றுக்கால்", "ʧˈerːʉkːaːl"),
+            ("செற்றுக்கால்", "sˈetrʉkːaːl"),
+            ("நன்றி", "n̪ˈʌndri"),
+            ("காற்று", "kˈaːtrʉ"),
+            ("ஆக்சிசன்", "ˈaːksisʌn"),
+            ("இஸ்திக்ஃபார்", "ˈistikfaːɾ"),
             ("நான்", "n̪ˈaːn"),
         ] {
             assert_eq!(p(w), e, "{w}");
@@ -289,13 +322,17 @@ mod tests {
     fn numbers() {
         for (n, e) in [
             (0, "பூஜ்ஜியம்"),
-            (21, "இருபத்து ஒன்று"),
+            (21, "இருபத்தொன்று"),
+            (26, "இருபத்தாறு"),
+            (23_000, "இருபத்து மூன்றாயிரம்"),
+            (25_000, "இருபத்தைந்தாயிரம்"),
+            (3_000, "மூவாயிரம்"),
             (100, "நூறு"),
             (101, "நூற்று ஒன்று"),
             (2024, "இரண்டாயிரத்து இருபத்து நான்கு"),
             (100000, "ஒரு லட்சம்"),
-            (12345678, "ஒரு கோடியே இருபத்து மூன்று லட்சத்து நாற்பத்து ஐந்து ஆயிரத்து அறுநூற்று எழுபத்து எட்டு"),
-            (999999999, "தொண்ணூற்று ஒன்பது கோடியே தொண்ணூற்று ஒன்பது லட்சத்து தொண்ணூற்று ஒன்பது ஆயிரத்து தொள்ளாயிரத்து தொண்ணூற்று ஒன்பது"),
+            (12345678, "ஒரு கோடியே இருபத்து மூன்று லட்சத்து நாற்பத்தைந்தாயிரத்து அறுநூற்று எழுபத்தெட்டு"),
+            (999999999, "தொண்ணூற்றொன்பது கோடியே தொண்ணூற்றொன்பது லட்சத்து தொண்ணூற்றொன்பதாயிரத்து தொள்ளாயிரத்து தொண்ணூற்றொன்பது"),
         ] {
             assert_eq!(super::cardinal(n).join(" "), e, "{n}");
         }

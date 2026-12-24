@@ -44,7 +44,7 @@ const EGY_PREFIX: &[&str] = &[
 ];
 
 /// Abbreviations read as full words.
-const ABBREV: &[(&str, &str)] = &[
+pub(crate) const ABBREV: &[(&str, &str)] = &[
     ("db", "darab"), ("kb", "körülbelül"), ("pl", "például"), ("stb", "satöbbi"), ("ill", "illetve"),
     ("ún", "úgynevezett"), ("ui", "ugyanis"), ("ld", "lásd"), ("vö", "vesd össze"), ("vmi", "valami"),
     ("vki", "valaki"), ("vhol", "valahol"), ("vmit", "valamit"), ("vkit", "valakit"), ("km", "kilométer"),
@@ -577,7 +577,7 @@ fn voice_final(ph: &mut String, next: &str) {
 /// 25-től, BKV-nál); the tokenizer hands them over as separate words.
 const SUFFIXES: &[&str] = &[
     "ban", "ben", "ba", "be", "ból", "ből", "nak", "nek", "ra", "re", "ról", "ről", "tól", "től", "hoz", "hez",
-    "höz", "ig", "on", "en", "ön", "án", "én", "at", "et", "ot", "öt", "val", "vel", "as", "es", "os", "ös", "ás",
+    "höz", "ig", "an", "on", "en", "ön", "án", "én", "at", "et", "ot", "öt", "val", "vel", "as", "es", "os", "ös", "ás",
     "és", "ig", "kor", "nál", "nél", "ként", "szor", "szer", "ször", "tel", "mal", "mel", "gyel", "ttel", "ssal",
     "ssel", "cal", "cel", "ikén", "ike", "iki", "ei", "ai", "i", "ét", "át", "ért", "ik", "edik", "adik", "odik",
     "ödik", "es", "ös", "os", "as", "ának", "ének", "ára", "ére", "ában", "ében", "ából", "éből",
@@ -694,7 +694,7 @@ pub fn before_noun(words: &mut [String], next: &str) {
     ];
     let lower = next.to_lowercase();
     // a case ending written after the digits (`1492-ben`, `2-es`) joins the full form: kilencvenkettőben
-    if ALONE.contains(&lower.as_str()) || SUFFIXES.contains(&lower.as_str()) || !next.chars().all(|c| c.is_alphabetic()) || next.chars().count() < 2 {
+    if ALONE.contains(&lower.as_str()) || SUFFIXES.contains(&lower.as_str()) || !next.chars().all(|c| c.is_alphabetic() || c == '-') || next.chars().count() < 2 {
         return;
     }
     if let Some(last) = words.last_mut() {
@@ -741,6 +741,30 @@ pub fn cardinal(n: u128) -> Vec<String> {
     } else {
         parts
     }
+}
+
+/// `n` times: kétszer, háromszor, ötször (the suffix follows the vowels of the last number word).
+pub(crate) fn times(n: u128) -> String {
+    let w = cardinal(n).join(" ");
+    let w = w.strip_suffix("kettő").map_or(w.clone(), |h| format!("{h}két"));
+    let end = if w.ends_with("öt") { "ször" } else if w.ends_with(|c| c == 'ó') || w.chars().rev().find(|c| "aáoóuúeéiíöőüű".contains(*c)).is_some_and(|c| "aáoóuú".contains(c)) || w.ends_with("harminc") { "szor" } else { "szer" };
+    format!("{w}{end}")
+}
+
+/// With `n` (-val, -vel, which take on the last consonant): hárommal, kettővel, tízzel.
+pub(crate) fn with(n: u128) -> String {
+    let w = cardinal(n).join(" ");
+    let back = !w.ends_with("egy") && w.ends_with("harminc") || w.chars().rev().find(|c| "aáoóuúeéiíöőüű".contains(*c)).is_some_and(|c| "aáoóuú".contains(c));
+    let (stem, v) = match w.chars().last() {
+        Some('a') => (format!("{}á", &w[..w.len() - 1]), "v".to_string()),
+        Some(c) if "ióőúűé".contains(c) => (w.clone(), "v".into()),
+        // egy: eggyel, négy: néggyel, húsz: hússzal
+        _ if w.ends_with("gy") => (w[..w.len() - 1].to_string(), "gy".into()),
+        _ if w.ends_with("sz") => (w[..w.len() - 1].to_string(), "sz".into()),
+        Some(c) => (w.clone(), c.to_string()),
+        None => return w,
+    };
+    format!("{stem}{v}{}", if back { "al" } else { "el" })
 }
 
 pub fn symbol(c: char) -> Option<&'static str> {

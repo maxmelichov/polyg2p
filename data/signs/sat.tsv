@@ -1,0 +1,13 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+times	ᱜᱟᱵᱟᱬ	name of the operation	sat.wikipedia.org, "ᱜᱟᱵᱟᱬ"
+div	ᱦᱟᱴᱟᱬ	name of the operation	sat.wikipedia.org, "ᱦᱟᱴᱟᱬ"
+plus	ᱥᱮᱞᱮᱫ	name of the operation	sat.wikipedia.org, "ᱥᱮᱞᱮᱫ"
+percent	ᱥᱟᱭᱠᱚᱲᱟ		data/rules/sat.rules
+amp	ᱟᱨ		data/rules/sat.rules
+date_order	dmy		CLDR 50 common/main/sat.xml
+date_form	{d} {month}[ {year}]		data/dates.txt
+months	ᱡᱟᱱᱣᱟᱨᱤ;ᱯᱷᱟᱨᱣᱟᱨᱤ;ᱢᱟᱨᱪ;ᱟᱯᱨᱮᱞ;ᱢᱮ;ᱡᱩᱱ;ᱡᱩᱞᱟᱭ;ᱟᱜᱟᱥᱛ;ᱥᱮᱯᱴᱮᱢᱵᱟᱨ;ᱚᱠᱴᱚᱵᱟᱨ;ᱱᱟᱣᱟᱢᱵᱟᱨ;ᱫᱤᱥᱟᱢᱵᱟᱨ		CLDR 50 common/main/sat.xml
+weekdays	ᱚᱛ=ᱚᱛᱮ;ᱵᱟ=ᱵᱟᱞᱮ;ᱥᱟᱹ=ᱥᱟᱹᱜᱩᱱ;ᱥᱟᱹᱨ=ᱥᱟᱹᱨᱫᱤ;ᱡᱟᱹ=ᱡᱟᱹᱨᱩᱢ;ᱧᱩ=ᱧᱩᱦᱩᱢ;ᱥᱤᱸ=ᱥᱤᱸᱜᱮ		CLDR 50 common/main/sat.xml
+usd	ᱰᱚᱞᱟᱨ	CLDR: ᱭᱩᱮᱥ ᱰᱚᱞᱟᱨ	data/rules/sat.rules
+eur	ᱭᱩᱨᱚ		CLDR 50 common/main/sat.xml; data/rules/sat.rules
+gbp	ᱯᱟᱣᱩᱸᱰ	CLDR: ᱵᱨᱤᱴᱤᱥ ᱯᱟᱣᱩᱸᱰ|ᱵᱨᱤᱴᱤᱥ ᱯᱟᱣᱩᱸᱰᱥ	data/rules/sat.rules

@@ -17,7 +17,7 @@ fn names(lang: Lang) -> Option<&'static [&'static str; 26]> {
         "kuː", "ɛɾ", "ɛs", "teː", "uː", "faʊ", "veː", "ɪks", "ʏpsilɔn", "tsɛt",
     ];
     match lang {
-        Lang::Es | Lang::EsLa => Some(&ES),
+        Lang::Es | Lang::EsLa | Lang::EsIn(_) => Some(&ES),
         Lang::It => Some(&IT),
         Lang::De => Some(&DE),
         Lang::En | Lang::Ru => None,
@@ -87,7 +87,7 @@ fn names(lang: Lang) -> Option<&'static [&'static str; 26]> {
         Lang::My => crate::my::LETTERS,
         Lang::Km => crate::km::LETTERS,
         Lang::Ko => ko::LETTERS,
-        Lang::Ja | Lang::Zh | Lang::ZhTw | Lang::Yue => None,
+        Lang::Ja | Lang::Zh | Lang::ZhTw | Lang::Yue | Lang::Gan | Lang::Hsn | Lang::Cjy => None,
         Lang::Rules(i) => crate::ruleset::entry(i).rules().letters,
     }
 }
@@ -96,6 +96,13 @@ const V: &str = "aeiouɛɔɪʊʏyø";
 
 /// Is `w` an acronym to spell out? (all caps, 2–5 letters, not pronounceable as a word)
 pub fn is_acronym(w: &str) -> bool {
+    if !w.chars().find(|&c| crate::chars::letter(c)).is_some_and(|c| c.is_ascii_uppercase()) {
+        return false;
+    }
+    // KELC'H, NDYIA̱: an apostrophe or a mark inside belongs to a word
+    if w.contains(['\'', '’']) || !w.is_ascii() && w.chars().any(crate::text::is_script_mark) {
+        return false;
+    }
     let letters: Vec<char> = w.chars().filter(|c| c.is_alphabetic()).collect();
     let n = letters.len();
     if !(2..=5).contains(&n) || !letters.iter().all(|c| c.is_ascii_uppercase()) {
@@ -128,6 +135,105 @@ pub fn is_acronym(w: &str) -> bool {
     false
 }
 
+/// The text with the short words of its headings in small letters. A line or sentence of several words, all in capitals, is a heading, so
+/// NA in NA MA KANI is a word; TV, which has no vowel, is still spelled, and so are Roman numerals and what `known` refuses.
+pub fn heading(text: &str, lang: Lang, known: &dyn Fn(&str) -> bool) -> Option<String> {
+    // (I is ı in Turkish, Azerbaijani and the rule files that say so)
+    let lower = |w: &str| match lang.rule_file() {
+        Some(e) => e.rules().lower(w),
+        None if matches!(lang, Lang::Tr | Lang::Az) => w.replace('I', "ı").replace('İ', "i").to_lowercase(),
+        None => w.to_lowercase(),
+    };
+    let mut out = String::new();
+    let mut from = 0;
+    let part = |c: char| c.is_alphabetic() || crate::text::is_script_mark(c) || matches!(c, '\'' | '’' | '-');
+    let ends = text.char_indices().filter(|&(i, c)| c == '\n' || matches!(c, '.' | '!' | '?') && text[i + 1..].starts_with(char::is_whitespace)).map(|(i, _)| i + 1);
+    for end in ends.chain([text.len()]) {
+        let line = &text[from..end];
+        let words = || line.split(|c: char| !part(c)).filter(|w| w.contains(char::is_alphabetic));
+        // (capitals between letters of a script without capitals are acronyms: 西德克薩斯中質油（WTI）, 欧州連合（EU）)
+        let small = |c: char| c.is_lowercase() || c.is_alphabetic() && !c.is_uppercase() && !matches!(c, '\0'..'\u{58F}' | '\u{A700}'..='\u{A7FF}');
+        if line.contains(|c: char| c.is_ascii_uppercase()) && !line.contains(small) && words().nth(1).is_some() {
+            let mut rest = 0;
+            for w in words() {
+                let roman = w.bytes().all(|b| matches!(b, b'I' | b'V' | b'X'));
+                if (is_acronym(w) || lang.base() == Lang::De && crate::de::spelled_acronym(w)) && w.contains(['A', 'E', 'I', 'O', 'U', 'Y']) && !roman && !said_by_letter(w, lang) && fixed(w, lang).is_none() && known(&lower(w)) {
+                    let at = w.as_ptr() as usize - line.as_ptr() as usize;
+                    out.push_str(&line[rest..at]);
+                    out.push_str(&lower(w));
+                    rest = at + w.len();
+                }
+            }
+            out.push_str(&line[rest..]);
+        } else {
+            out.push_str(line);
+        }
+        from = end;
+    }
+    (out != text).then_some(out)
+}
+
+/// Acronyms that could be read as words but are said letter by letter, per language (the capitals SAD are no word, OMS is not `om`).
+/// de: Duden ([uːʔɛsˈʔaː], [aːʔoːˈkaː], [iːʔoːˈkaː]); fr: Wiktionnaire (OMS o.ɛm.ɛs, OCDE ɔ.se.de.ø, IRM i.ɛ.ʁɛm, USA y.ɛs.a ...); es: Fundéu
+/// (las ONG, /las oenejés/); pt: Wiktionary (OMS, Brazil), ONG in Portugal: Ciberdúvidas after the dictionary of the Academia das Ciências (the
+/// manual of the Brazilian Senate has the word "ongue"); it: Olivetti (dizionario-italiano.it); ca: ésAdir, EUA: en.wiktionary; ro: DOOM 3 [omese], [oenge], [imeme]; cs, da: the Czech and the Danish Wiktionary; hr: pravopis.hr, "Pokrate".
+fn said_by_letter(w: &str, lang: Lang) -> bool {
+    let list: &[&str] = match lang {
+        Lang::De => &["USA", "AOK", "IOK"],
+        Lang::Fr => &["OMS", "ONG", "OCDE", "IRM", "ENS", "ISS", "ARN", "UMP", "AOC", "IUT", "AMP", "USA", "URSS"],
+        Lang::Es | Lang::EsLa | Lang::EsIn(_) => &["ONG"],
+        Lang::Pt | Lang::PtPt if crate::pt::is_european() => &["OMS", "ONG"],
+        Lang::Pt => &["OMS"],
+        Lang::It => &["OMS", "ONG"],
+        Lang::Ca => &["ONG", "EUA"],
+        Lang::Ro => &["OMS", "ONG", "IMM"],
+        Lang::Cs | Lang::Da | Lang::Lb => &["USA"],
+        // parties and unions of southern and eastern Africa that have a vowel; other capitals with a vowel are names and words (DAR ES SALAAM)
+        l if matches!(l.code(), "sw" | "zu" | "xh" | "sn" | "nso" | "ny" | "ln" | "lg" | "kam" | "umb") => &["ANC", "EFF", "IFP", "EAC", "IEC", "ICC"],
+        Lang::Hr | Lang::Bs | Lang::Sr => &["SAD", "BiH", "FBiH"],
+        _ => &[],
+    };
+    list.contains(&w)
+}
+
+/// Acronyms with a reading of their own, neither the word the letters make nor all their names. it: Olivetti, dizionario-italiano.it;
+/// ca: ésAdir (OMS); ro: DOOM 3 ([oenge], [pisi], [sivi]).
+pub(crate) fn fixed(w: &str, lang: Lang) -> Option<&'static str> {
+    Some(match (lang, w) {
+        (Lang::It, "INPS") => "ˈinps",
+        (Lang::It, "CISL") => "ʧˈizl",
+        (Lang::It, "ASL") => "ˈazl",
+        (Lang::It, "CGIL") => "ʧˌiʤˌiˈɛlle",
+        (Lang::It, "INAIL") => "ˈinail",
+        (Lang::It, "FIAT") => "fˈiat",
+        (Lang::It, "ISEE") => "izˈɛe",
+        (Lang::Ca, "OMS") => "ˈɔms",
+        (Lang::Az, "SSRİ") => "ˌesˌesˌerˈi",
+        (Lang::Ro, "ONG") => "ˌoˌenʤˈe",
+        (Lang::Ro, "PC") => "pˌisˈi",
+        (Lang::Ro, "CV") => "sˌivˈi",
+        _ => return None,
+    })
+}
+
+/// Is `w` spelled out in `lang`, or read as `fixed` says?
+pub fn is_spelled(w: &str, lang: Lang) -> bool {
+    // Amt, kommt, neemt: -mt ends words in German and Dutch
+    let word = matches!(lang.base(), Lang::De | Lang::Nl) && w.len() > if lang.base() == Lang::Nl { 3 } else { 2 } && w.ends_with("MT") && w[..w.len() - 2].ends_with(['A', 'E', 'I', 'O', 'U']);
+    is_acronym(w) && !word || said_by_letter(w, lang) || fixed(w, lang).is_some() || lang == Lang::Az && az::is_spelled(w) || accented_names(lang) && is_accented_acronym(w)
+}
+
+/// A short symbol written in mixed case with no vowel letter (pH, dB): it cannot be read as a word of any
+/// language, so it is spelled.
+pub fn is_mixed_case_symbol(w: &str) -> bool {
+    let n = w.chars().count();
+    (2..=4).contains(&n)
+        && w.chars().all(|c| c.is_ascii_alphabetic())
+        && w.chars().skip(1).any(|c| c.is_ascii_uppercase())
+        && w.chars().any(|c| c.is_ascii_lowercase())
+        && !w.chars().any(|c| "aeiouyAEIOUY".contains(c))
+}
+
 /// Two-consonant word endings that read as a syllable coda (FARC, USP, AIDS).
 const CODAS: &[&str] = &[
     "st", "nt", "nd", "lt", "rt", "ns", "rs", "ls", "ks", "ts", "ps", "rk", "lk", "nk", "sk", "rd", "ld", "rn", "ln", "rm",
@@ -135,23 +241,182 @@ const CODAS: &[&str] = &[
     "ds", "lf", "rf", "rb", "rp", "ct", "pt", "ft", "mb", "lp", "lb", "nf", "ms", "cs", "ns", "gs", "bs",
 ];
 
+/// Languages whose letters with a mark are named after the plain letter, with their own sound (sk č čé, š eš, ž žet; pl ś eś, ż żet;
+/// lv ģ ģē, ķ ķē, ļ eļ; hr đ đe): their alphabets on the Wikipedia of each language.
+fn accented_names(lang: Lang) -> bool {
+    matches!(lang, Lang::Sk | Lang::Sl | Lang::Hr | Lang::Sr | Lang::Bs | Lang::Pl | Lang::Lt | Lang::Lv | Lang::Eo)
+}
+
+fn accented_name(c: char, table: &[&str; 26], lang: Lang) -> Option<String> {
+    use unicode_normalization::UnicodeNormalization;
+    let l = c.to_lowercase().next().unwrap_or(c);
+    let base = match l { 'đ' => 'd', 'ł' => 'l', l => l.nfd().next()? };
+    if !base.is_ascii_lowercase() {
+        return None;
+    }
+    let name = table[(base as u8 - b'a') as usize];
+    Some(match (l, lang) {
+        ('ķ', _) => "ceː".into(),
+        ('ŭ', _) => "wo".into(),
+        ('ć', _) => "tɕɛ".into(),
+        ('đ', _) => "dʑɛ".into(),
+        ('ł', _) => "ɛw".into(),
+        ('č' | 'ĉ', _) => name.replace("ts", "ʧ"),
+        ('š' | 'ŝ', _) => name.replace('s', "ʃ"),
+        ('ž' | 'ż', _) => name.replacen('z', "ʒ", 1),
+        ('ĵ', _) => name.replace('j', "ʒ"),
+        ('ĝ', _) => name.replace('ɡ', "ʤ"),
+        ('ĥ', _) => name.replace('h', "x"),
+        ('ś', _) => name.replace('s', "ɕ"),
+        ('ź', _) => name.replacen('z', "ʑ", 1),
+        ('ť' | 'ď' | 'ģ', _) => name.replace('t', "c").replace(['d', 'ɡ'], "ɟ"),
+        ('ľ' | 'ļ', _) => name.replace('l', "ʎ"),
+        ('ň' | 'ņ' | 'ń', _) => name.replace('n', "ɲ"),
+        _ => name.into(),
+    })
+}
+
+/// An acronym with a letter that has a mark: 2-5 capitals without a vowel (SŽ, ŽSR), or with one only at the end (ŠPÚ). TRŽ, ŠTVRŤ (r and l
+/// carry a syllable) and ŠLA are words in capitals.
+fn is_accented_acronym(w: &str) -> bool {
+    use unicode_normalization::UnicodeNormalization;
+    let l: Vec<char> = w.chars().filter(|c| c.is_alphabetic()).collect();
+    if w.is_ascii() || !(2..=5).contains(&l.len()) || !l.iter().all(|&c| c.is_uppercase() && (c as u32) < 0x250) {
+        return false;
+    }
+    let base: Vec<char> = l.iter().filter_map(|&c| c.nfd().next()).collect();
+    let vowel = |c: &char| "AEIOUYƏIØÆ".contains(*c);
+    let n = base.len();
+    let liquid = |c: &char| matches!(c, 'R' | 'L' | 'Ł');
+    n == l.len() && !base[..n - 1].iter().any(vowel) && !base[1..n - 1].iter().any(liquid) && !(vowel(&base[n - 1]) && (n < 3 || matches!(base[1], 'V' | 'W')))
+}
+
+/// Two letters that are one letter of the alphabet (sk ch, hr lj, sq xh): alone they stand for their sound, not for two names.
+fn digraph(w: &str, lang: Lang) -> bool {
+    let l: &[&str] = match lang {
+        Lang::Cs | Lang::Sk => &["ch", "dz", "dž"],
+        Lang::Hr | Lang::Bs | Lang::Sr => &["lj", "nj", "dž"],
+        Lang::Hu => &["cs", "dz", "dzs", "gy", "ly", "ny", "sz", "ty", "zs"],
+        Lang::Es | Lang::EsLa | Lang::Ca => &["ch", "ll", "ny"],
+        Lang::Pl => &["ch", "cz", "dz", "dź", "dż", "rz", "sz"],
+        Lang::Sq => &["dh", "gj", "ll", "nj", "rr", "sh", "th", "xh", "zh"],
+        _ => &[],
+    };
+    l.contains(&w)
+}
+
+/// Sounds without a word: they are said as written, never as letters.
+const MURMURS: &[&str] = &[
+    "bzz", "bzzz", "шшт",
+    "hm", "hmm", "hmmm", "hmmmm", "mm", "mmm", "mhm", "mhmm", "pst", "psst", "pssst", "sh", "shh", "shhh", "ssh", "sss", "šš", "ššš", "şş", "şşş", "brr", "brrr", "grr", "grrr", "rrr", "zzz", "pff",
+    "pfft", "tss", "ts", "tst", "psh", "pšt", "hmph", "mmh", "хм", "хмм", "гм", "кш", "мм", "ммм", "тс", "тсс", "псст", "брр", "ррр", "зззз", "шш", "шшш",
+];
+
+/// Is `w` (small letters) a sound of the list, with its letters said longer or shorter: pfff, brrrr, psssst, хммм?
+pub fn murmur(w: &str) -> bool {
+    let once = |w: &str| {
+        let mut s: Vec<char> = w.chars().collect();
+        s.dedup();
+        s
+    };
+    if MURMURS.contains(&w) {
+        return true;
+    }
+    let (n, s) = (w.chars().count(), once(w));
+    // (pp and xx are letters; one letter alone is held three times)
+    n > s.len() && (s.len() > 1 || n > 2) && MURMURS.iter().any(|m| once(m) == s)
+}
+
+/// Does the reading of a word have no vowel and no syllabic consonant (`kg`, `t.` of an unknown abbreviation)? Then it is no word.
+pub fn no_vowel(ph: &str) -> bool {
+    !ph.is_empty() && ph.chars().any(char::is_alphabetic) && !ph.chars().any(|c| "aɑɒæɐeəɘɛɜɞiɨɪoɔøœɶuʉʊʌɤɯʏyᵻɚɝãẽĩõũỹɵ\u{0329}\u{030D}".contains(c))
+}
+
+/// Consonant letters read by their names, when the language has names for them: Latin letters as sounds, others in the language's own
+/// letters (`бэ дэ`), which are words to read (the flag). `None` for a murmur (hm, pst) and for words with an apostrophe.
+pub fn letter_names(w: &str, lang: Lang) -> Option<(String, bool)> {
+    let lw = w.to_lowercase();
+    if w.chars().count() > 8 || !w.chars().all(char::is_alphabetic) || murmur(&lw) {
+        return None;
+    }
+    if digraph(&lw, lang) {
+        return None;
+    }
+    if names(lang).is_some() && w.chars().all(|c| (c as u32) < 0x250) {
+        return spell(w, lang).filter(|s| !s.is_empty()).map(|s| (s, false));
+    }
+    let up: Vec<char> = w.chars().flat_map(char::to_uppercase).collect();
+    let all = |f: &dyn Fn(char) -> Option<String>| up.iter().map(|&c| f(c)).collect::<Option<Vec<_>>>().map(|v| (v.join(" "), true));
+    match lang {
+        Lang::Bg | Lang::Mk | Lang::Sr | Lang::Hr | Lang::Bs => all(&|c| balkan_letter(c, lang).map(String::from)),
+        Lang::Be | Lang::Mn => all(&|c| be_letter(c).map(String::from)),
+        Lang::Uk => all(&|c| cyrillic_letter(c, true).map(String::from)),
+        Lang::Kk => all(&|c| kk_letter(c)),
+        _ => None,
+    }
+}
+
+/// The Kazakh names of the consonants have ы, those of к г are кі гі (resmihat.kz, "Қысқартылған сөздерді қолдану").
+fn kk_letter(c: char) -> Option<String> {
+    let l = c.to_lowercase();
+    if "АӘЕЁИІОӨУҰҮЫЭЮЯ".contains(c) {
+        return Some(l.collect());
+    }
+    c.is_alphabetic().then(|| format!("{l}{}", if "КГ".contains(c) { 'і' } else { 'ы' }))
+}
+
+/// A Cyrillic acronym of a consonant pair and a vowel (БДУ, ЗСУ, МГУ) is read by the names of its letters (be.wikipedia, "Абрэвіятура": БДУ бэ-дэ-у);
+/// these few are words.
+fn consonant_pair(l: &[char], vowel: &dyn Fn(char) -> bool, lang: Lang) -> bool {
+    let w: String = l.iter().collect();
+    let word = matches!(w.as_str(), "СМИ" | "ЗМІ" | "ГРУ") || lang == Lang::Be && w == "ЗША";
+    l.len() == 3 && !vowel(l[0]) && !vowel(l[1]) && vowel(l[2]) && !word
+}
+
 /// Spell `w` letter by letter: secondary stress on each letter, primary on the last.
 pub fn spell(w: &str, lang: Lang) -> Option<String> {
+    if let Some(ph) = fixed(w, lang) {
+        return Some(ph.to_string());
+    }
     let table = names(lang)?;
-    let letters: Vec<&str> = w
+    // hu: sz is one letter, named esz (MSZP, NSZK)
+    let hu_sz = lang == Lang::Hu && w.to_ascii_lowercase().contains("sz");
+    let digraph = if hu_sz { w.to_ascii_lowercase().replace("sz", "ſ") } else { String::new() };
+    let letters: Vec<&str> = (if hu_sz { digraph.as_str() } else { w })
         .chars()
         .filter(|c| c.is_alphabetic())
         .filter_map(|c| match c.to_lowercase().next().unwrap_or(c) {
+            c if lang == Lang::Az && az::letter_name(c).is_some() => az::letter_name(c),
             'ñ' => Some("eɲe"),
             'ç' => Some(match lang { Lang::Fr => "sesedij", _ => "sedilja" }),
+            'ſ' if hu_sz => Some("ɛss"),
             'ß' => Some("ɛstsɛt"),
             c if c.is_ascii_alphabetic() => Some(table[(c as u8 - b'a') as usize]),
             _ => None,
         })
         .collect();
+    // ro: inside an acronym the consonants are fe, le, me, ne, re, se (DOOM 3: FMI [femei], SMS [semese], CFR [čefere]); alone ef, el, em ...
+    let letters: Vec<&str> = if lang == Lang::Ro && letters.len() > 1 {
+        letters.into_iter().map(|n| match n { "ef" => "fe", "el" => "le", "em" => "me", "en" => "ne", "er" => "re", "es" => "se", n => n }).collect()
+    } else {
+        letters
+    };
+    // ŽSR, SŽ, ŁKS: the names of the letters with a mark
+    let marked: Vec<String>;
+    let letters: Vec<&str> = if !w.is_ascii() && accented_names(lang) {
+        marked = w.chars().filter(|c| c.is_alphabetic()).filter_map(|c| accented_name(c, table, lang)).collect();
+        marked.iter().map(String::as_str).collect()
+    } else {
+        letters
+    };
     let mut out = String::new();
     for (k, &name) in letters.iter().enumerate() {
         let mark = if k + 1 == letters.len() { "ˈ" } else { "ˌ" };
+        if name.contains('ˈ') {
+            // a name of two syllables and more marks its own stress (ast `ˈefe`)
+            out.push_str(&name.replace('ˈ', mark));
+            continue;
+        }
         let pos = name.find(|c: char| V.contains(c)).unwrap_or(0);
         out.push_str(&name[..pos]);
         out.push_str(mark);
@@ -160,7 +425,7 @@ pub fn spell(w: &str, lang: Lang) -> Option<String> {
     Some(out)
 }
 
-/// Cyrillic capitals (ru, uk): the letter names, in Cyrillic so the language's own engine reads them, when `w` is an
+/// Cyrillic (and Armenian) capitals (ru, uk, kk, hy): the letter names, in Cyrillic so the language's own engine reads them, when `w` is an
 /// acronym: 2-5 letters with no vowel at all, or one of the short explicit list (США, ЕС). Vowelled acronyms read as words stay words.
 pub fn cyrillic_acronym(w: &str, lang: Lang, shouted: bool) -> Option<String> {
     let uk = lang == Lang::Uk;
@@ -169,37 +434,145 @@ pub fn cyrillic_acronym(w: &str, lang: Lang, shouted: bool) -> Option<String> {
     if !(2..=5).contains(&n) {
         return None;
     }
-    if matches!(lang, Lang::Bg | Lang::Mk | Lang::Sr | Lang::Bs) {
+    if matches!(lang, Lang::Bg | Lang::Mk | Lang::Sr | Lang::Hr | Lang::Bs) {
         let listed = match lang {
+            // lexicalized with full letter names (Wikipedia, Macedonian phonology)
+            Lang::Mk if w == "СССР" => return Some("е́с е́с е́с е́р".into()),
+            Lang::Mk if w == "МТ" => return Some("е́м те́".into()),
             Lang::Bg => matches!(w, "ЕС" | "ВМРО"),
-            Lang::Mk => matches!(w, "ЕУ" | "ВМРО"),
-            _ => matches!(w, "ЕУ" | "УН" | "САД" | "ОУН"),
+            Lang::Mk => matches!(w, "ЕУ" | "ВМРО" | "ОН" | "ООН"),
+            // НСА like NSA in Latin letters
+            _ => matches!(w, "ЕУ" | "УН" | "САД" | "ОУН" | "НСА"),
         };
-        if !listed && letters.iter().any(|c| "АЕИОУЪЮЯ".contains(*c)) {
+        let vowel = |c: char| "АЕИОУЪЮЯ".contains(c);
+        if !listed && letters.iter().any(|&c| vowel(c)) && (shouted || !consonant_pair(&letters, &vowel, lang)) {
             return None;
         }
         return Some(letters.iter().map(|&c| balkan_letter(c, lang)).collect::<Option<Vec<_>>>()?.join(" "));
     }
-    let vowels = if uk { "АЕЄИІЇОУЮЯ" } else { "АЕЁИОУЫЭЮЯ" };
-    let vowel = |c: &char| vowels.contains(*c);
+    // be: the vowelless ones (СССР) and БДУ; ЗША is a word [ʂːa] (Wiktionary)
+    if lang == Lang::Be {
+        let vowel = |c: char| "АЕЁІОУЫЭЮЯ".contains(c);
+        if !shouted && consonant_pair(&letters, &vowel, lang) {
+            return Some(letters.iter().map(|&c| if vowel(c) { Some(c.to_lowercase().to_string()) } else { be_letter(c).map(String::from) }).collect::<Option<Vec<_>>>()?.join(" "));
+        }
+        return letters.iter().map(|&c| be_letter(c)).collect::<Option<Vec<_>>>().map(|v| v.join(" "));
+    }
+    if lang == Lang::Hy {
+        return armenian_acronym(&letters, shouted);
+    }
+    // kk: the names have ы, к г are кі гі: ЖШС жы-шы-сы, ҚҚС қы-қы-сы; one with a vowel (БАҚ, СІМ) is a word
+    // (resmihat.kz, "Қысқартылған сөздерді қолдану"). ХХ is a Roman numeral.
+    if lang == Lang::Kk {
+        let vowel = |c: &char| "АӘЕЁИІОӨУҰҮЫЭЮЯЬЪ".contains(*c);
+        if letters.iter().all(|&c| c == 'Х') {
+            return None;
+        }
+        // АҚШ, БҰҰ, ҒЗИ: two consonants at the end or at the start, or two vowels, make no syllable
+        let syllable = !(vowel(&letters[0]) == vowel(&letters[1]) || !vowel(&letters[n - 1]) && !vowel(&letters[n - 2]) || vowel(&letters[n - 1]) && vowel(&letters[n - 2]));
+        if letters.iter().any(vowel) && (syllable || shouted || n > 4) {
+            return None;
+        }
+        return letters.iter().map(|&c| kk_letter(c)).collect::<Option<Vec<_>>>().map(|v| v.join(" "));
+    }
+    // mn: the vowelless ones (ХХК, ДНБ) by the names of the letters; the others stay words
+    if lang == Lang::Mn {
+        if letters.iter().all(|&c| c == 'Х') {
+            return None;
+        }
+        return letters.iter().map(|&c| be_letter(c)).collect::<Option<Vec<_>>>().map(|v| v.join(" "));
+    }
+    if !uk {
+        return russian_acronym(w, &letters, shouted, &|_| true);
+    }
+    let vowel = |c: &char| "АЕЄИІЇОУЮЯ".contains(*c);
     let names: Vec<&str> = letters.iter().map(|&c| cyrillic_letter(c, uk)).collect::<Option<_>>()?;
     let cluster = |s: &[char]| s.iter().all(|c| !vowel(c));
-    // a vowelless token (СССР, КГБ, ФСБ, ВВП, РФ) is an acronym; the few vowelled ones read letter by letter are listed
-    // (США, ЕС); every other token with a vowel (СМИ, СПИД, МКАД, БРИКС, МГИМО, ООН, ЗМІ) is a word the engine reads
-    if !uk && w == "США" {
-        return Some("сэ шэ а".into());
+    // a vowelless token is an acronym, and one of two consonants and a vowel (ЗСУ, СБУ); every other token with a vowel is a word the engine reads
+    (cluster(&letters) || !shouted && consonant_pair(&letters, &|c| vowel(&c), lang)).then(|| names.join(" "))
+}
+
+/// Acronyms read by the names of their letters even in a line of capitals or without the lexicon. МГУ, ЛГУ and ОРТ are in the lexicon
+/// too, as forms of мочь and лгать and as a word.
+const RUSSIAN_LETTERS: &[&str] = &[
+    "МГУ", "ЛГУ", "НГУ", "КФУ", "НГТУ", "ВШЭ", "НЛО", "ЭВМ", "ЦРУ", "РККА", "АССР", "УССР", "АПК", "ПВО", "ВТО", "ВСУ", "УВД", "УМВД", "НКО", "НПО", "МФА", "МФО", "МСФО", "ГМО", "ОКБ", "ОПК", "ОПГ", "ЭКГ", "ИНН", "НБА", "АЗС", "АТС",
+    "ТБО", "ФСО", "ИВЛ", "ОРЗ", "ОРТ", "ГТО", "ИКТ", "УДК", "УК", "АО", "ИП", "ИИ", "ОАО", "ООО", "ОАЭ", "ЕЭС", "ЕАЭС", "ОБСЕ", "ОГПУ", "ОВД", "ОМВД", "ГБУ",
+];
+
+/// Russian acronyms by the names of their letters (gramota.ru, Письмовник, "Как правильно употреблять аббревиатуры"): those without a
+/// vowel (СССР, РПЦ), and as a rule those whose one vowel stands first or last (МДА, УТП, АБС); the others are read as words (МИД, МХАТ,
+/// ООН), and so are СМИ and СКА. A word of the language in capitals is not an acronym: ЖДУ, ВСЮ, АКТ (`is_word`, the small letters), and
+/// in a line of capitals only the listed ones and those without a vowel are.
+fn russian_acronym(w: &str, l: &[char], shouted: bool, is_word: &dyn Fn(&str) -> bool) -> Option<String> {
+    let vowel = |c: &char| "АЕЁИОУЫЭЮЯ".contains(*c);
+    // the letter о is written ъо, which reads the same and is not the preposition: ООО Стархаус
+    let name = |c: char| if c == 'О' { Some("ъо") } else { cyrillic_letter(c, false) };
+    let names = |from: usize| l[from..].iter().map(|&c| name(c)).collect::<Option<Vec<_>>>().map(|v| v.join(" "));
+    match w {
+        "США" => return Some("сэ шэ а".into()),
+        // the same page: [фэ] for эф
+        "ФРГ" | "ФБР" => return names(1).map(|r| format!("фэ {r}")),
+        "ЦСКА" => return Some("цэ эс ка".into()),
+        "ГИБДД" => return Some("ги бэ дэ дэ".into()),
+        "ЕС" => return names(0),
+        _ => {}
     }
-    if cluster(&letters) || (!uk && matches!(w, "США" | "ЕС")) {
-        return Some(names.join(" "));
+    let vowels = l.iter().filter(|c| vowel(c)).count();
+    // МБОУ, ФГБОУ: the school types
+    if vowels == 0 || RUSSIAN_LETTERS.contains(&w) || l.len() > 3 && w.ends_with("ОУ") {
+        return names(0);
     }
-    let _ = shouted;
+    // ОМСК, ЕЙСК are towns
+    if shouted || l.len() > 3 && w.ends_with("СК") {
+        return None;
+    }
+    let edge = l.len() >= 3 && vowels == 1 && (vowel(&l[0]) || vowel(&l[l.len() - 1])) && !matches!(w, "СМИ" | "СКА" | "ГРУ") && !w.contains('Ё');
+    // АН: "ан" is a word, but not one that is written in capitals
+    if w == "АН" || edge && !is_word(&w.to_lowercase()) {
+        return names(0);
+    }
     None
+}
+
+/// Eastern Armenian capitals read letter by letter, a consonant with ը: ԱՄՆ ամընը, ԽՍՀՄ խըսըհըմ (Y. Avetisyan, YSU Bulletin, Philology 2016/3),
+/// ԵՊՀ եպըհը, ԵՄ եմը, ԱԱԿ աակը. `None` for one that reads as a word (ՄԱԿ, ՆԱՏՕ) or ends like one (ԵՐԲ).
+fn armenian_acronym(l: &[char], shouted: bool) -> Option<String> {
+    let vowel = |k: usize| l.get(k).is_some_and(|c| "ԱԵԷԸԻՈՒՕ".contains(*c));
+    let n = l.len();
+    if !l.iter().all(|c| ('Ա'..='Ֆ').contains(c)) {
+        return None;
+    }
+    let vowelless = !(0..n).any(vowel);
+    // a word may end in a fricative and a stop (ԱԶԳ, ԱԽՏ, ՈՒԽՏ), also after ր, ն, ղ, յ, վ
+    let coda = "ԶԽՍՇԺ".contains(l[n - 2]) && "ԳԿՔՏԴԹՊԲՓ".contains(l[n - 1]);
+    let cluster = !vowel(n - 1) && !vowel(n - 2) && !"ՐՆՂՅՎ".contains(l[n - 2]) && !coda;
+    // of two letters only ԵՄ: ՈՉ, ԵՍ, ԻՄ are words in capitals
+    let named_end = matches!(l, ['Ե', 'Մ']) || n == 3 && vowel(0) && vowel(1) && !vowel(2);
+    if !vowelless && (shouted || !cluster && !named_end) {
+        return None;
+    }
+    let bare_end = matches!(l, ['Խ' | 'Ս', 'Ս', 'Հ', 'Մ']);
+    // without a vowel the reader names the letters itself (ՀՀ հըհը)
+    if vowelless && !bare_end {
+        return None;
+    }
+    Some((0..n).map(|k| format!("{}{}", l[k].to_lowercase(), if vowel(k) || vowel(k + 1) || bare_end && k + 1 == n { "" } else { "ը" })).collect())
 }
 
 /// Letter names of the Bulgarian, Macedonian and Serbian alphabets, as acronyms are read (МВР `ме-ве-ре`, ДСС `де-ес-ес`).
 /// The accent keeps those spelled like a clitic (`се`, `не`) stressed.
 fn balkan_letter(c: char, lang: Lang) -> Option<&'static str> {
-    let sr = matches!(lang, Lang::Sr | Lang::Bs);
+    let sr = matches!(lang, Lang::Sr | Lang::Hr | Lang::Bs);
+    // the Macedonian consonants are named with a schwa: ДДВ дъ дъ въ, ОН о нъ (Wiktionary)
+    if lang == Lang::Mk {
+        return Some(match c {
+            'А' => "а́", 'Е' => "е́", 'И' => "и́", 'О' => "о́", 'У' => "у́",
+            'Б' => "бъ́", 'В' => "въ́", 'Г' => "гъ́", 'Д' => "дъ́", 'Ѓ' => "ѓъ́", 'Ж' => "жъ́", 'З' => "зъ́", 'Ѕ' => "ѕъ́", 'Ј' => "јъ́", 'К' => "къ́", 'Л' => "лъ́",
+            'Љ' => "љъ́", 'М' => "мъ́", 'Н' => "нъ́", 'Њ' => "њъ́", 'П' => "пъ́", 'Р' => "ръ́", 'С' => "съ́", 'Т' => "тъ́", 'Ќ' => "ќъ́", 'Ф' => "фъ́", 'Х' => "хъ́",
+            'Ц' => "цъ́", 'Ч' => "чъ́", 'Џ' => "џъ́", 'Ш' => "шъ́",
+            _ => return None,
+        });
+    }
     Some(match c {
         'А' => "а́", 'Б' => "бе́", 'В' => "ве́", 'Г' => "ге́", 'Д' => "де́", 'Е' => "е́", 'Ж' => "же́", 'З' => "зе́", 'И' => "и́", 'К' => "ка́",
         'Л' => if sr { "ел" } else { "ле́" }, 'М' => if sr { "ем" } else { "ме́" }, 'Н' => if sr { "ен" } else { "не́" }, 'О' => "о́", 'П' => "пе́",
@@ -207,8 +580,16 @@ fn balkan_letter(c: char, lang: Lang) -> Option<&'static str> {
         'Х' => "ха́", 'Ц' => "це́", 'Ч' => "че́", 'Ш' => if sr { "еш" } else { "ше́" },
         'Й' if lang == Lang::Bg => "йе́", 'Щ' if lang == Lang::Bg => "ще́", 'Ъ' if lang == Lang::Bg => "ъ́", 'Ю' if lang == Lang::Bg => "ю́",
         'Я' if lang == Lang::Bg => "я́",
-        'Ј' => "је́", 'Љ' => "ље́", 'Њ' => "ње́", 'Џ' => "џе́", 'Ђ' if sr => "ђе́", 'Ћ' if sr => "ће́", 'Ѓ' if !sr => "ѓе́", 'Ќ' if !sr => "ќе́",
-        'Ѕ' if !sr => "ѕе́",
+        'Ј' => "је́", 'Љ' => "ље́", 'Њ' => "ње́", 'Џ' => "џе́", 'Ђ' if sr => "ђе́", 'Ћ' if sr => "ће́",
+        _ => return None,
+    })
+}
+
+/// Names of the Belarusian and the Mongolian consonants (бэ, вэ, ... эл, эм); `None` for a vowel.
+fn be_letter(c: char) -> Option<&'static str> {
+    Some(match c {
+        'Б' => "бэ", 'В' => "вэ", 'Г' => "гэ", 'Д' => "дэ", 'Ж' => "жэ", 'З' => "зэ", 'К' => "ка", 'Л' => "эл", 'М' => "эм", 'Н' => "эн", 'П' => "пэ", 'Р' => "эр",
+        'С' => "эс", 'Т' => "тэ", 'Ф' => "эф", 'Х' => "ха", 'Ц' => "цэ", 'Ч' => "чэ", 'Ш' => "ша",
         _ => return None,
     })
 }
@@ -217,7 +598,7 @@ fn cyrillic_letter(c: char, uk: bool) -> Option<&'static str> {
     Some(match c {
         'А' => "а", 'Б' => if uk { "бе" } else { "бэ" }, 'В' => if uk { "ве" } else { "вэ" }, 'Г' => if uk { "ге" } else { "гэ" },
         'Д' => if uk { "де" } else { "дэ" }, 'Е' => "е", 'Ж' => if uk { "же" } else { "жэ" }, 'З' => if uk { "зе" } else { "зэ" }, 'И' => "и",
-        'К' => "ка", 'Л' => if uk { "ел" } else { "эль" }, 'М' => if uk { "ем" } else { "эм" }, 'Н' => if uk { "ен" } else { "эн" },
+        'К' => "ка", 'Л' => if uk { "ел" } else { "эл" }, 'М' => if uk { "ем" } else { "эм" }, 'Н' => if uk { "ен" } else { "эн" },
         'О' => "о", 'П' => if uk { "пе" } else { "пэ" }, 'Р' => if uk { "ер" } else { "эр" }, 'С' => if uk { "ес" } else { "эс" }, 'Т' => if uk { "те" } else { "тэ" }, 'У' => "у",
         'Ф' => if uk { "еф" } else { "эф" }, 'Х' => "ха", 'Ц' => if uk { "це" } else { "цэ" }, 'Ч' => if uk { "че" } else { "чэ" }, 'Ш' => "ша", 'Щ' => "ща", 'Ю' => "ю", 'Я' => "я",
         'Ы' if !uk => "ы", 'Э' if !uk => "э", 'Ё' if !uk => "ё", 'Й' if !uk => "и краткое",
@@ -229,8 +610,27 @@ fn cyrillic_letter(c: char, uk: bool) -> Option<&'static str> {
 /// Replace the Cyrillic acronyms of a ru/uk line by their letter names (see `cyrillic_acronym`). A line with no
 /// lower-case letter is shouted text: only vowelless tokens are spelled. A token joined to a hyphen/apostrophe is
 /// left alone.
-pub fn spell_cyrillic_acronyms(text: &str, lang: Lang) -> String {
-    let shouted = !text.chars().any(|c| c.is_lowercase());
+pub fn spell_cyrillic_acronyms(text: &str, lang: Lang) -> std::borrow::Cow<'_, str> {
+    spell_acronyms(text, lang, &|w, shouted| cyrillic_acronym(w, lang, shouted))
+}
+
+/// [`spell_cyrillic_acronyms`] for Russian; `is_word` tells a word of the language, in small letters, from an acronym.
+pub(crate) fn spell_russian_acronyms<'a>(text: &'a str, is_word: &dyn Fn(&str) -> bool) -> std::borrow::Cow<'a, str> {
+    spell_acronyms(text, Lang::Ru, &|w, shouted| {
+        let l: Vec<char> = w.chars().collect();
+        if (2..=5).contains(&l.len()) { russian_acronym(w, &l, shouted, is_word) } else { None }
+    })
+}
+
+fn spell_acronyms<'a>(text: &'a str, lang: Lang, read: &dyn Fn(&str, bool) -> Option<String>) -> std::borrow::Cow<'a, str> {
+    // an acronym starts with two capitals
+    let capital = |c: char| matches!(c, '\u{0400}'..='\u{042F}') || c > '\u{045F}' && c.is_uppercase();
+    let mut before = false;
+    if !text.chars().any(|c| std::mem::replace(&mut before, capital(c)) && before) {
+        return text.into();
+    }
+    // (ru: a line of one or two words is no shouting: ОВД, ОМВД РОССИИ)
+    let shouted = !text.chars().any(|c| c.is_lowercase()) && (lang != Lang::Ru || text.split_whitespace().nth(2).is_some());
     let chars: Vec<char> = text.chars().collect();
     let mut out = String::with_capacity(text.len() * 2);
     let mut i = 0;
@@ -246,12 +646,38 @@ pub fn spell_cyrillic_acronyms(text: &str, lang: Lang) -> String {
         }
         let w: String = chars[st..i].iter().collect();
         let joined = |k: Option<&char>| k.is_some_and(|c| matches!(c, '-' | '\'' | '’' | '‐' | '_'));
-        let spelled = if w.chars().all(|c| c.is_uppercase()) && !joined(st.checked_sub(1).and_then(|k| chars.get(k))) && !joined(chars.get(i)) {
-            cyrillic_acronym(&w, lang, shouted)
+        // СБУ-шник is left alone, a case ending after the hyphen (НПВС-ом, МВР-то) is not
+        let ending = lang != Lang::Ru && chars.get(i) == Some(&'-') && {
+            let n = chars[i + 1..].iter().take_while(|c| c.is_alphabetic()).count();
+            (1..=3).contains(&n) && chars[i + 1..i + 1 + n].iter().all(|c| c.is_lowercase()) && !joined(chars.get(i + 1 + n))
+        };
+        // ТВ-программа, ДНК-тест: two words
+        let first = lang == Lang::Ru && chars.get(i) == Some(&'-') && chars[i + 1..].iter().take_while(|c| c.is_lowercase()).count() > 2;
+        let spelled = if w.chars().all(|c| c.is_uppercase()) && !joined(st.checked_sub(1).and_then(|k| chars.get(k))) && (ending || first || !joined(chars.get(i))) {
+            read(&w, shouted)
         } else {
             None
         };
+        if ending && spelled.is_some() {
+            // the ending joins the last letter name
+            i += 1;
+        }
         out.push_str(&spelled.unwrap_or(w));
     }
-    out
+    out.into()
+}
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn kazakh_and_armenian_letter_names() {
+        use crate::Lang::{Hy, Kk};
+        for (w, l, p) in [
+            ("ЖШС", Kk, Some("жы шы сы")), ("ТМК", Kk, Some("ты мы кі")), ("БАҚ", Kk, None), ("ХХ", Kk, None),
+            ("ԱՄՆ", Hy, Some("ամընը")), ("ԽՍՀՄ", Hy, Some("խըսըհըմ")), ("ԵՊՀ", Hy, Some("եպըհը")), ("ԵՄ", Hy, Some("եմը")),
+            ("ՄԱԿ", Hy, None), ("ՆԱՏՕ", Hy, None), ("ԵՐԲ", Hy, None), ("ԱԶԳ", Hy, None), ("ՈՒԽՏ", Hy, None),
+        ] {
+            assert_eq!(super::cyrillic_acronym(w, l, false).as_deref(), p, "{w}");
+        }
+    }
 }

@@ -1,5 +1,5 @@
 // Pohnpeian (lokaiahn Pohnpei).
-// Sources: Wikipedia "Pohnpeian language" (spelling, sounds, assimilation, numerals); omniglot.com, numbers in Pohnpeian.
+// Sources: Wikipedia "Pohnpeian language" (spelling, sounds, assimilation, numerals); Wiktionary, number list for Pohnpeian; 0 is "not".
 // h marks a long vowel, oa is ɔ, d is t and t the laminal t̻, s is sʲ, pw pʷ, mw mʷ. e is written ɛ; the spelling does not show the
 // closer e. Glides between vowels that the spelling leaves out are added (diar tijɐr, moul mowul). n takes the place of a
 // following p, k. Stress on a last syllable that is long or closed, else on the penult.
@@ -126,8 +126,33 @@ a e en i oh me nan
 800: welipwiki[ >>]
 900: duwepwiki[ >>]
 1000: kid[ >>]
-2000: << kid[ >>]
-1000000: << milion[ >>]
+2000: riekid[ >>]
+3000: silikid[ >>]
+4000: pahkid[ >>]
+5000: limekid[ >>]
+6000: wenekid[ >>]
+7000: isikid[ >>]
+8000: welikid[ >>]
+9000: duwekid[ >>]
+10000: nen[ >>]
+20000: rienen[ >>]
+30000: silinen[ >>]
+40000: pahnen[ >>]
+50000: limenen[ >>]
+60000: wennen[ >>]
+70000: isinen[ >>]
+80000: welinen[ >>]
+90000: duwenen[ >>]
+100000: lopw[ >>]
+200000: riolopw[ >>]
+300000: sillopw[ >>]
+400000: pahlopw[ >>]
+500000: limolopw[ >>]
+600000: wenlopw[ >>]
+700000: isilopw[ >>]
+800000: wellopw[ >>]
+900000: duwolopw[ >>]
+1000000: =%none=
 
 [symbols]
 % = pwihsent

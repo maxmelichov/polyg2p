@@ -1,0 +1,221 @@
+// Cerma (Kirma, Gouin; Burkina Faso, Côte d'Ivoire), the alphabet of Burkina Faso.
+// Sources: R. L. Hartell (ed.), "Alphabets of Africa" (UNESCO and SIL, Dakar 1993), page "Cerma (Gouin)" (sound of each letter; doubled vowels long; ŋy, today ny, is ɲ); French Wikipedia "Cerma" (alphabet of 2014: a tilde
+// marks a nasal vowel, where the book had vowel + n; tone is not written, or acute high, grave low, haček rising, circumflex falling); Wikipedia "Cerma language" (after E. Lauber:
+// n takes the place of the next consonant, i u are nearer to ɪ ʊ in closed syllables, which is not written here).
+// The hyphen before a suffix (nyu-i) is silent. Tone: a mark is read, nothing is guessed.
+// Numbers: E. Soulama and R. Hürlimann in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Cerma", in the spelling: fives and twenties, words for 200 and 2000 (1000 is five times 200).
+// 120 to 199 go on by twenties, 400 to 1999 by two hundreds, 4000 up by two thousands (pattern of the list).
+// The rest after two thousands is joined with baa, the link of the list before ten, or 2005 would sound like 10000.
+// 0 is read in French; this is our choice, no source for the language says so.
+name = Cerma
+alias = cerma kirma gouin
+script = Latn
+numbers = fr
+status = unmeasured
+
+[classes]
+V = a e ɛ i o ɔ u
+T = 1 3 4 5
+TL = ˥ ˩ ˩˥ ˥˩
+O = a e ɛ i o ɔ u aː eː ɛː iː oː ɔː uː
+Q = ã ẽ ɛ̃ ĩ õ ɔ̃ ũ ãː ẽː ɛ̃ː ĩː õː ɔ̃ː ũː
+
+[text]
+‑ > -
+
+[pre]
+[εԑ] > ɛ
+[ͻᴐↄ] > ɔ
+[ǝә] > ə
+ι > ɩ
+[’'ʼ‘ꞌ-] > 0
+ŋy > ny / _{V}
+á > a1
+à > a3
+ǎ > a4
+â > a5
+ã > aN
+ẫ > aN5
+é > e1
+è > e3
+ě > e4
+ê > e5
+ẽ > eN
+ễ > eN5
+í > i1
+ì > i3
+ǐ > i4
+î > i5
+ĩ > iN
+ó > o1
+ò > o3
+ǒ > o4
+ô > o5
+õ > oN
+ỗ > oN5
+ṍ > oN1
+ú > u1
+ù > u3
+ǔ > u4
+û > u5
+ũ > uN
+ṹ > uN1
+ń > n1
+ǹ > n3
+ň > n4
+ñ > nN
+́ > 1
+̀ > 3
+̌ > 4
+̂ > 5
+̃ > N
+1N > N1
+3N > N3
+4N > N4
+5N > N5
+// the marks of a long vowel stand on its first letter
+aNa > aaN
+aN{T}a > aaN{T}
+a{T}a > aa{T}
+eNe > eeN
+eN{T}e > eeN{T}
+e{T}e > ee{T}
+ɛNɛ > ɛɛN
+ɛN{T}ɛ > ɛɛN{T}
+ɛ{T}ɛ > ɛɛ{T}
+iNi > iiN
+iN{T}i > iiN{T}
+i{T}i > ii{T}
+oNo > ooN
+oN{T}o > ooN{T}
+o{T}o > oo{T}
+ɔNɔ > ɔɔN
+ɔN{T}ɔ > ɔɔN{T}
+ɔ{T}ɔ > ɔɔ{T}
+uNu > uuN
+uN{T}u > uuN{T}
+u{T}u > uu{T}
+NN > N
+N1N > N1
+N3N > N3
+N4N > N4
+N5N > N5
+11 > 1
+33 > 3
+44 > 4
+55 > 5
+
+[map]
+1 > ˥
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+N > ⁿ
+a > a
+aa > aː
+e > e
+ee > eː
+ɛ > ɛ
+ɛɛ > ɛː
+i > i
+ii > iː
+o > o
+oo > oː
+ɔ > ɔ
+ɔɔ > ɔː
+u > u
+uu > uː
+b > b
+c > t͡ʃ
+d > d
+f > f
+g > ɡ
+gb > ɡ͡b
+h > h
+j > d͡ʒ
+k > k
+kp > k͡p
+l > l
+m > m
+n > n
+n > ŋ / _[kg]
+n > ɲ / _[cj]
+n > m / _[bp]
+n > ɱ / _[fv]
+ny > ɲ
+ŋ > ŋ
+p > p
+q > k
+r > r
+s > s
+t > t
+v > v
+w > w
+x > ks
+y > j
+z > z
+
+[post]
+{O} > {Q} / _{TL}*ⁿ
+ⁿ > 0
+
+[stress]
+none
+
+[num]
+%card
+1: ndeiŋ
+2: nhãi
+3: nsiɛi
+4: nnaa
+5: ndii
+6: niediei
+7: niehãi
+8: niisiɛi
+9: nennaa
+10: cĩncieluo[ >>]
+20/20: komorre[ >%b>]
+40/20: komuɔŋa <%u<[ >%b>]
+200/200: nuɔsũɔ̃n[ >%b>]
+400/200: nuɔsĩba <%u<[ >%b>]
+2000/2000: neifelle[ baa >%c>]
+4000/2000: neifelle <%u<[ baa >%c>]
+%b
+1: =%card=
+10: baa =%card=
+20: =%card=
+%u
+2: hãi
+3: siɛi
+4: naa
+5: =%card=
+%c
+1: =%card=
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

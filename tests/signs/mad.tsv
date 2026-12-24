@@ -1,0 +1,9 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/mad.tsv; number words: data/rules/mad.rules)
+1	7 + 8 = 15	pettoʼ ètambâ balluʼ padhâ sarèng lèma bellâs	rows plus eq
+1	25%	saghâmèʼ persèn	rows percent
+1	50%	saèket persèn	rows percent
+1	3 & 5	telloʼ bân lèmaʼ	rows amp
+4	3,5	telloʼ koma lèmaʼ	rows decimal
+4	12,7	dubellâs koma pettoʼ	rows decimal
+9	5 €	lèmaʼ èuro	rows eur
+9	20 €	dupolo èuro	rows eur

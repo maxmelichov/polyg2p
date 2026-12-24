@@ -1,0 +1,36 @@
+# type	input	expected text	source
+1	−12 °C	negatif dua belas darjah Celsius	mswiki "negatif 11,835 orang"; CLDR units
+1	≥ 18	lebih besar daripada atau sama dengan lapan belas	mswiki Ketaksamaan "lebih besar atau sama dengan"; CLDR annotation
+1	< 10	kurang daripada sepuluh	CLDR annotation; mswiki Ketaksamaan
+1	#7	nombor tujuh	mswiki "nombor 1 Malaysia"
+1	5 ‰	lima per seribu	CLDR units; mswiki "bahagian per seribu (permil atau ‰)"
+1	5 °F	lima darjah Fahrenheit	CLDR units
+2	23/09	dua puluh tiga September	CLDR dates ms
+2	2026-12-01	satu Disember dua ribu dua puluh enam	CLDR dates ms
+2	15/09/2026	lima belas September dua ribu dua puluh enam	CLDR dates ms
+2	01/07-30/09	dari satu Julai hingga tiga puluh September	mswiki; CLDR dates ms
+3	19:30	pukul sembilan belas tiga puluh	mswiki "pukul 7:25 p.m."
+3	8:00	pukul lapan	mswiki
+3	15:00-18:00	pukul lima belas hingga pukul lapan belas	mswiki "dari 1950 hingga 1955"; mswiki
+4	v2.4.1	v dua titik empat titik satu	program; mswiki "dot com"
+4	3.5	tiga perpuluhan lima	mswiki Perpuluhan
+4	3.10.2	tiga titik sepuluh titik dua	program; mswiki "dot com"
+5	12-18	dua belas hingga lapan belas	mswiki "dari 1950 hingga 1955"
+5	3 m × 4 m	tiga meter kali empat meter	; CLDR units (metre)
+6	B12	B dua belas	number words of the program; letters stay
+6	AB-0471-Z	AB sifar empat tujuh satu Z	a group that begins with zero digit by digit; hyphen silent
+7	07700 900123	sifar tujuh tujuh sifar sifar sembilan sifar sifar satu dua tiga	digit by digit; digit words of the program
+7	020 7946 0018	sifar dua sifar tujuh sembilan empat enam sifar sifar satu lapan	digit by digit; digit words of the program
+8	deploy.sh	deploy titik SH	program; mswiki "dot com"
+8	/var/log/app	garis condong var garis condong log garis condong app	CLDR annotation
+8	report_final.pdf	report garis bawah final titik pdf	CLDR annotation; program; mswiki "dot com"
+9	€3.5bn	tiga perpuluhan lima bilion euro	CLDR numbers ms (long); CLDR currencies (euro)
+9	$1.5M	satu perpuluhan lima juta dolar	CLDR numbers ms (long); currency word of the program
+9	¾	tiga suku	program
+9	½	setengah	program
+10	No. 5	nombor lima	mswiki "nombor"
+10	SM	sebelum Masihi	expansions are ordinary words of the language; no list found: confirm
+10	Tn.	tuan	expansions are ordinary words of the language; no list found: confirm
+10	Jln.	jalan	expansions are ordinary words of the language; no list found: confirm
+11	5 jam	lima jam	CLDR units (long)
+11	ke-5	kelima	CLDR ordinals ms

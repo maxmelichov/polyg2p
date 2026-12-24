@@ -1,0 +1,122 @@
+// West Kewa (Southern Highlands, Papua New Guinea), the spelling of the New Testament.
+// Sources: K. and J. Franklin and Y. Kirapeasi, "A Kewa dictionary" (Pacific Linguistics C-53, 1978: the sound of each letter, for all dialects; Rosetta Project, archive.org); K. Franklin, "A grammar of Kewa" (1971);
+// Wikipedia "Kewa language"; E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Kewa-West" (K. Franklin, 2010).
+// a is ə and aa the open vowel; b d are always prenasalised; k and p are fricatives, p with a stop before it at the start of a word; l is a flapped lateral, r a flap; ty is c. Other doubled vowels (short words only) are long.
+// Tone is not written, and stress goes with it: none is marked.
+name = West Kewa
+alias = west-kewa kewa-west pasuma
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > ə
+aa > a
+e > e
+i > i
+o > o
+u > u
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+b > mb
+mb > mb
+d > nd
+nd > nd
+g > ɡ
+k > x
+l > ɺ
+m > m
+n > n
+ny > ɲ
+p > ɸ
+p > pɸ / #_
+r > ɾ
+s > s
+t > t
+ty > c
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+h > h
+j > d͡ʒ
+q > k
+v > v
+x > ks
+z > z
+
+[stress]
+none
+
+[num]
+%card
+0: siro
+1: egata
+2: laapo
+3: repo
+4: malaa
+5: supu
+6: oraapu
+7: waraa
+8: kerepo
+9: noae
+10: noae re pambu
+11: noae re luambu
+12: pini
+13: pini re pambu
+14: pasaa
+15: pasaa re pambu
+16: kalambe
+17: ipa lo
+18: maa
+19: peae
+20: peae re pambu
+21: aane
+22: ini
+23: paki
+24: rikaa
+25: paki menda
+26: ini menda
+27: aane menda
+28: peae re pambu menda
+29: peae menda
+30: maa menda
+31: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

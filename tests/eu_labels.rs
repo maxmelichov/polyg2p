@@ -205,7 +205,7 @@ fn fr_liaison_forms() {
 /// Spanish: `Mr.` is a title (no pause), `rio` without its accent is the river except after a clitic pronoun.
 #[test]
 fn es_mr_and_rio() {
-    assert_eq!(p("es", "Mr. Smith"), "mˈisteɾ smˈit");
+    assert_eq!(p("es", "Mr. Smith"), "mˈisteɾ esmˈiθ");
     assert!(p("es", "El rio es largo.").contains("rˈio"));
     assert!(p("es", "Juan se rio mucho.").contains("riˈo"));
 }

@@ -1,0 +1,89 @@
+// Ebrié (Tchaman, Cama; Abidjan, Côte d'Ivoire), Latin orthography.
+// Sources, read 2026-12-23: https://en.wikipedia.org/wiki/Ebrié_language, "Orthography": a sound and an example word for every letter, and the tone marks: acute high, no mark low, circumflex falling;
+// https://fr.wikipedia.org/wiki/Ébrié_(langue): the same alphabet. ph th ch kh are aspirated, bh ɓ, an ɛn ɔn nasal vowels.
+// The other forms of the lenis stops (p t k with an implosive) and ɗ for l are not given.
+// A vowel without a mark is low, as the rule has it: a text without any marks comes out low throughout.
+// The apostrophe of the habitual verb is not read. Numbers: no list was found: digits are read in French (our choice, no source for the language says so).
+name = Ebrié
+alias = ebrie tchaman kyama cama
+script = Latn
+numbers = fr
+status = unmeasured
+thousands = .
+
+[classes]
+V = a e ɛ i o ɔ u
+T = 1 3 5
+NV = a ɛ ɔ
+NP = ã ɛ̃ ɔ̃
+K = b c d f g h j k l m n p r s t v w y z
+
+[pre]
+[’ʼ‘`] > '
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+ń > n1
+ḿ > m1
+́ > 1
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+ǹ > n3
+̀ > 3
+â > a5
+ê > e5
+î > i5
+ô > o5
+û > u5
+̂ > 5
+ε > ɛ
+' > 0
+0 > 3 / {V}_~{T}
+
+[map]
+1 > ˥
+3 > ˩
+5 > ˥˩
+a > a
+b > b
+bh > ɓ
+c > c
+ch > cʰ
+d > d
+e > e
+ɛ > ɛ
+f > f
+g > ɡ
+gb > ɡ͡b
+h > h
+i > i
+j > ɟ
+k > k
+kh > kʰ
+kp > k͡p
+l > l
+m > m
+n > n
+o > o
+ɔ > ɔ
+p > p
+ph > pʰ
+r > r
+s > s
+t > t
+th > tʰ
+u > u
+v > v
+w > w
+y > j
+z > z
+{NV} > {NP} / _{T}*n# | _{T}*n{K}
+n > 0 / {NV}{T}*_# | {NV}{T}*_{K}
+
+[stress]
+none

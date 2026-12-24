@@ -1,0 +1,10 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+plus	na		data/rules/xog.rules
+amp	na		data/rules/xog.rules
+date_order	dmy		CLDR 50 common/main/xog.xml
+date_form	{d} {month}[ {year}]		CLDR 50 common/main/xog.xml
+months	Janwaliyo;Febwaliyo;Marisi;Apuli;Maayi;Juuni;Julaayi;Agusito;Sebuttemba;Okitobba;Novemba;Desemba		CLDR 50 common/main/xog.xml
+weekdays	Bala=Balaza;Kubi=Owokubili;Kusa=Owokusatu;Kuna=Olokuna;Kuta=Olokutaanu;Muka=Olomukaaga;Sabi=Sabiiti		CLDR 50 common/main/xog.xml
+usd	Doola ey’Amerika		CLDR 50 common/main/xog.xml
+eur	Yuro		CLDR 50 common/main/xog.xml
+gbp	Pawunda ya Bungereza		CLDR 50 common/main/xog.xml

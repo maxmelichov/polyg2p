@@ -1,0 +1,9 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+amp	ଅଡ଼େ		CLDR 50 common/main/kxv_Orya.xml
+date_order	dmy		CLDR 50 common/main/kxv_Orya.xml
+date_form	{d} {month}[ {year}]		CLDR 50 common/main/kxv_Orya.xml
+months	ପୁସୁ ଲେଞ୍ଜୁ;ମାହାକା ଲେଞ୍ଜୁ;ପାଗୁଣି ଲେଞ୍ଜୁ;ହିରେ ଲେଞ୍ଜୁ;ବେସେ ଲେଞ୍ଜୁ;ଜାଟା ଲେଞ୍ଜୁ;ଆସାଡ଼ି ଲେଞ୍ଜୁ;ସ୍ରାବାଁ ଲେଞ୍ଜୁ;ବଦ ଲେଞ୍ଜୁ;ଦାସାରା ଲେଞ୍ଜୁ;ଦିୱିଡ଼ି ଲେଞ୍ଜୁ;ପାଣ୍ଡେ ଲେଞ୍ଜୁ		CLDR 50 common/main/kxv_Orya.xml
+weekdays	ସମ୍ବା|ସ=ସମ୍ବାରା;ମାଙ୍ଗା|ମା=ମାଙ୍ଗାଡ଼ା;ପୁଦା|ପୁ=ପୁଦାରା;ଲାକି|ଲା=ଲାକି ୱାରା;ସୁକ୍ରୁ|ସୁ=ସୁକ୍ରୁ ୱାରା;ସାନି=ସାନି ୱାରା;ଆଦି|ଆ=ଆଦି ୱାରା		CLDR 50 common/main/kxv_Orya.xml
+usd	ୟୁ ଏସ ଡଲାର୍‍ସ୍		CLDR 50 common/main/kxv_Orya.xml
+eur	ୟୁରସ୍		CLDR 50 common/main/kxv_Orya.xml
+gbp	ବ୍ରିଟିସ୍ ପାଉଣ୍ଡ୍		CLDR 50 common/main/kxv_Orya.xml

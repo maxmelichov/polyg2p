@@ -1,0 +1,17 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+eq	egal		data/rules/mfe.rules
+plus	plis		data/rules/mfe.rules
+minus	mwins		data/rules/mfe.rules
+percent	poursan		data/rules/mfe.rules
+deg	degre		data/rules/mfe.rules
+at	arobaz		data/rules/mfe.rules
+amp	ek		data/rules/mfe.rules
+decimal	virgil		data/rules/mfe.rules
+date_order	dmy		CLDR 50 common/main/mfe.xml
+date_form	{d} {month}[ {year}]		data/dates.txt
+months	zanvie;fevriye;mars;avril;me;zin;zilye;out;septam;oktob;novam;desam		CLDR 50 common/main/mfe.xml
+weekdays	lin=lindi;mar=mardi;mer=merkredi;ze=zedi;van=vandredi;sam=samdi;dim=dimans		CLDR 50 common/main/mfe.xml
+abbr	av. Z-K=avan Zezi-Krist;ap. Z-K=apre Zezi-Krist	eras	CLDR 50 common/main/mfe.xml
+usd	dolar	CLDR: dolar amerikin	data/rules/mfe.rules
+eur	ero	CLDR: euro	data/rules/mfe.rules
+gbp	liv	CLDR: liv sterlin	data/rules/mfe.rules

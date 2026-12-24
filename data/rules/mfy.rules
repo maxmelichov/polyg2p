@@ -1,0 +1,173 @@
+// Mayo (Yoremnokki; Sonora and Sinaloa, Mexico) in the official norm of 2017 and in the older spelling of the texts.
+// Norm: h = [ʔ] between two different vowels, j = [x], x = [h] (before a consonant), w, y, ch = [t͡ʃ], doubled vowels long; lh is a double l, tch a double ch;
+// a diaeresis is a vowel broken by a glottal stop: [vʔv]. Older spelling: hu (and u before a vowel) = [w], c qu = [k].
+// b is a stop at the start of a word and [β] between vowels. A vowel written áa rises and falls: only its length and stress are shown.
+// Stress: the first syllable; a syllable with an accent, or else the one with the diaeresis, when there is one (words of three syllables always carry one of them).
+// Sources: "Yoremnokki Jióxteri Nésawria. Norma de escritura de la lengua Yoremnokki (mayo)" (INALI 2017; in Spanish: alphabet with phonemes, 2.2 consonants,
+// 2.3 vowels, 3.4 accent, numerals); Wikipedia "Mayo language" and the Numeralbank copy of Chan's "Numeral Systems of the World's Languages", "Mayo"
+// (J. Villalpando 2013: numerals in IPA, [β], and those from 200).
+// gu, the letter of the 1974 vocabulary (guo'i, wohi of the norm), is read [w]; the norm says that some speakers have [ɡ] there.
+// Numbers by twenties: 1 to 100 and 857 in annex B of the norm ("El sistema numérico"; https://site.inali.gob.mx/publicaciones/norma_mayo.pdf), 200 in the list; the others to 999 are not listed there:
+// formed by their rule (20 times 20 is takáa takáam, joined by ento). From 1000 on Spanish: the norm says that large numbers are out of use and that the
+// Spanish words are taken for a hundred and a thousand. Zero is Spanish.
+name = Mayo
+alias = yoremnokki yoreme mfy-mx
+script = Latn
+thousands = ,
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+v = a e i o u á é í ó ú ä ë ï ö ü
+A = á é í ó ú
+D = ä ë ï ö ü
+V = a e i o u aː eː iː oː uː
+
+[text]
+[‑-] > 0 / {letter}_{letter}
+
+[pre]
+[ꞌʔ‘] > ʼ
+hu > w / _{v}
+lh > ḷ
+gu > w / _[aeioáéíóäëïö]
+u > w / _[aeioáéíóäëïö]
+w > u / q_
+
+[map]
+a > a
+á > ˈa
+ä > aʔa / {A}{*}*_ | _{*}*{A} | {D}{*}*_
+ä > ˈaʔa
+aa > aː
+áa > ˈaː
+aá > ˈaː
+e > e
+é > ˈe
+ë > eʔe / {A}{*}*_ | _{*}*{A} | {D}{*}*_
+ë > ˈeʔe
+ee > eː
+ée > ˈeː
+i > i
+í > ˈi
+ï > iʔi / {A}{*}*_ | _{*}*{A} | {D}{*}*_
+ï > ˈiʔi
+ii > iː
+íi > ˈiː
+o > o
+ó > ˈo
+ö > oʔo / {A}{*}*_ | _{*}*{A} | {D}{*}*_
+ö > ˈoʔo
+oo > oː
+óo > ˈoː
+u > u
+ú > ˈu
+ü > uʔu / {A}{*}*_ | _{*}*{A} | {D}{*}*_
+ü > ˈuʔu
+uu > uː
+úu > ˈuː
+b > b
+c > k
+c > s / _[eiéíëï]
+ch > t͡ʃ
+tch > t͡ʃt͡ʃ
+d > d
+f > f
+g > ɡ
+h > ʔ
+j > x
+k > k
+l > l
+ll > j
+ḷ > ll
+m > m
+n > n
+ñ > ɲ
+p > p
+qu > k / _[eiéíëï]
+q > k
+r > r
+s > s
+t > t
+v > b
+w > w
+x > h
+y > j
+z > s
+ʼ > ʔ
+
+[post]
+b > β / {V}_{V}
+
+[stress]
+initial
+
+[words]
+// Spanish "and"
+y i
+
+[num]
+%card
+1: wépüla
+2: wooyi
+3: bajji
+4: nayki
+5: mamni
+6: búsani
+7: woybúsani
+8: wooxnáyki
+9: bátani
+10: wooxmamni[ ama >>]
+20/20: seenu takawa[ ama >>]
+40/20: wooy takawa[ ama >>]
+60/20: bajji takawa[ ama >>]
+80/20: nayki takawa[ ama >>]
+100/20: mamni takawa[ ama >>]
+120/20: búsani takawa[ ama >>]
+140/20: woybúsani takawa[ ama >>]
+160/20: wooxnáyki takawa[ ama >>]
+180/20: bátani takawa[ ama >>]
+200/20: wooxmamni takawa[ ama >>]
+220/20: wooxmamni ama wépüla takawa[ ama >>]
+240/20: wooxmamni ama wooyi takawa[ ama >>]
+260/20: wooxmamni ama bajji takawa[ ama >>]
+280/20: wooxmamni ama nayki takawa[ ama >>]
+300/20: wooxmamni ama mamni takawa[ ama >>]
+320/20: wooxmamni ama búsani takawa[ ama >>]
+340/20: wooxmamni ama woybúsani takawa[ ama >>]
+360/20: wooxmamni ama wooxnáyki takawa[ ama >>]
+380/20: wooxmamni ama bátani takawa[ ama >>]
+400/400: seenu takáa takáam[ ento >%t>]
+800/400: wooy takáa takáam[ ento >%t>]
+1000: =%none=
+%t
+1: wépüla
+2: wooyi
+3: bajji
+4: nayki
+5: mamni
+6: búsani
+7: woybúsani
+8: wooxnáyki
+9: bátani
+10: wooxmamni[ ama >>]
+20/20: seenu takáam[ ama >>]
+40/20: wooy takáam[ ama >>]
+60/20: bajji takáam[ ama >>]
+80/20: nayki takáam[ ama >>]
+100/20: mamni takáam[ ama >>]
+120/20: búsani takáam[ ama >>]
+140/20: woybúsani takáam[ ama >>]
+160/20: wooxnáyki takáam[ ama >>]
+180/20: bátani takáam[ ama >>]
+200/20: wooxmamni takáam[ ama >>]
+220/20: wooxmamni ama wépüla takáam[ ama >>]
+240/20: wooxmamni ama wooyi takáam[ ama >>]
+260/20: wooxmamni ama bajji takáam[ ama >>]
+280/20: wooxmamni ama nayki takáam[ ama >>]
+300/20: wooxmamni ama mamni takáam[ ama >>]
+320/20: wooxmamni ama búsani takáam[ ama >>]
+340/20: wooxmamni ama woybúsani takáam[ ama >>]
+360/20: wooxmamni ama wooxnáyki takáam[ ama >>]
+380/20: wooxmamni ama bátani takáam[ ama >>]

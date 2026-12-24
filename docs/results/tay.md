@@ -3,7 +3,9 @@
 Rules in `data/rules/tay.rules`, Squliq. `b` is β, `g` ɣ, `h` ħ, `c` t͡s; c s are palatal before i, y. A ə that the spelling leaves out is put into a cluster at the
 start of a word (`qsya'` qəɕja). Stress on the last syllable.
 
-Sources: Wikipedia "Atayal language".
+Numbers up to 100 000 follow the Squliq list; from 6 to 9 the free form (`mtzyu'`) differs from the one after tens (`tzyu'`).
+
+Sources: the official spelling system of 2005 (原住民族語言書寫系統); https://zh.wikipedia.org/wiki/泰雅語音系; Wikipedia "Atayal language"; E. Chan, "Numeral Systems of the World's Languages".
 
 ## Scores
 
@@ -19,5 +21,6 @@ Gold: Wiktionary transcriptions (14 test words: a rough figure).
 
 ## Known gaps
 
-* No number words: the lists at hand mix dialects.
+* No word for zero.
 * Clusters inside a word get no ə.
+* 0 is read in Mandarin; this is our choice, no source for the language says so.

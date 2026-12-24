@@ -1,5 +1,8 @@
 // Hiligaynon (Ilonggo), the Iloilo and Bacolod standard.
-// Sources: Wikipedia "Hiligaynon language" (phonology, numbers); omniglot.com, numbers in Hiligaynon.
+// Sources: Komisyon sa Wikang Filipino, "Ortograpiya sang Hiligaynon" (kwfwikaatkultura.ph: accents, hyphen, u and o in the last
+// syllable, numbers); Wikipedia "Hiligaynon language" (phonology).
+// R. Blust, S. Trussel and A. D. Smith, Austronesian Comparative Dictionary, and S. J. Greenhill, R. Blust and R. D. Gray, Austronesian Basic
+// Vocabulary Database (both CC BY 4.0, github.com/lexibank/acd and /abvd, read 2026-12-23): stress and glottal stop of the roots in [classes].
 // What the spelling does not show: the stress (acute accent in careful texts) and the glottal stop at the end of a word
 // (grave or circumflex), before a first vowel and between vowels.
 name = Hiligaynon
@@ -9,6 +12,7 @@ gold = hil_latn_broad
 apostrophe = ʼ
 decimal = punto
 thousands = ,
+numbers = tl
 minus = minus
 
 [classes]
@@ -16,6 +20,42 @@ V = a e i o u á é í ó ú à è ì ò ù â ê î ô û
 C = b c d f g h j k l m n ñ p q r s t v w x y z
 P = b d ɡ k l m n ŋ ɲ p ɾ r s t h j w ʔ t͡s t͡ʃ d͡ʒ
 VP = a e ɛ i o u ə ɨ ɪ ʊ
+
+// the letters of native words, without e and o
+NL = a i u á í ú b d g h k l m n p r s t w y -
+// roots with their stress, see [pre]; PX prefixes, SX suffixes
+PX = mag nag pag ma na ka maka naka gin gina i ipa pa pang mang nang taga
+SX = on hon un hun an han ng
+VU = a e i o u
+VA = á é í ó ú
+VG = à è ì ò ù
+VH = â ê î ô û
+RF = abo abot agod aku amay anad anak ano anu asin aso asu atataro atay atop ayag bag-o bag-u bago bagu bahog bahon balas baluon banwa bato batu bayaw bibig bilas bili bitik bitin bubon bubungan bugas buhis buhok bukas buko bukol buku bukubuko bukubuku bulad bulong bumuho bungat bungol bunok bunot bunuon bunuun buol busog busong butod buyog dako damang dapit dapog dasok diin dungog gabok gamot ginatos ginatus guban hakluon halok hangad hapin hatod hias higot hilamon himulagon hinaw hingapos hingapus hubas hubog hubon hugakom hugakum hugot hulam humay huni huragok huraguk huyop iban ibutang ido idu ikaisa ikalima ikapito ikapitu ilaya ilikon ilikun ilong ini inom ipilak itlangon itom kalahadlokan kamot kaon kapin katalom katalum kibon kilat kuko kuku kulob kusog laban lakat lamok languyun lapit likod lumakat lumangoy lupok lupot lutak lutas lutaw luwas magabuk magbahug magbayo magbayu magbuga magbulung magbutud magdakop magdakup magdukot magdukut maghuyup magkagat magkapot magkaput magkaun magkusug maglangoy maglanguy maglikaw maglingaw magnipis magtangis magtanum magtikab magtubog magtubud magtubug magtukad magtulod magtulud makitid makusug malipat malubog mangayam manglibak manipis manok mapilit mata matalom matalum matay minatuod nipison nipisun niyog pait palamanog palos panulay paon patay pihak pikit pila pitu sabod sagop sakit salog sanga sari sia siam singkamas siod sumaka supsupon tabid tadtadon tadtadun tagom taming tanan tanom tapos tawag tikabon tikabun tingulan tisok tiyan tubod tukon tulay tumubod tuo tuway uganot uganut ulan ulang upa
+RP = anakon anakun antud anud aslum bangun bantug bugkus bugsuk bukbuk buktut bungut busbus butkun buung dahun daplus daut dugmuk dukduk gabut hakup hakut handum hangus haplus hayup higup hilut hugpung hulug huyang ibug inut isul kapatayon kapatayun kapituan labut limug linug liug lukut lumut magbulang magduhol magduhul magluto magsulong magsulung magulang natun ngipun pagut palung punggul pusud sambud sanduk simbug suksuk sungsung suput tao tugut tuhud tulug ugbus wagkus
+RG = baho binhi buhhi daya dila dumupla hapdi hita hiwa langka lawa luha magbudhi magsubli magtubo mahigko makita malayo mangabuhi manubo pagtubo puga pungko puso sumpa tama tapi titi tudlo tulo
+RH = buka bula buli dugo dugu dupla higda huya ilaga luto magbuno magbunu magliko magliku magpuno magpunu pana puti sala sulo sulu tahi taya tiko tiku tunga unto
+
+[pre]
+// the saltillo letter and the phonetic sign for the glottal stop
+[ꞌʔ] > ʼ
+// roots from the word lists named at the top (tools/acd_roots.py): F the last syllable has the stress, P the one before it, H and G the same with a glottal stop at the end.
+// The word itself first, then with a prefix or a suffix. A prefix changes nothing; with a suffix the place counted from the end stays (Bikol abó, abohón).
+0 > F / #{RF}_#
+0 > P / #{RP}_#
+0 > G / #{RG}_#
+0 > H / #{RH}_#
+0 > F / #{PX}?{RF}_{SX}?#
+0 > P / #{PX}?{RP}_{SX}?#
+0 > G / #{PX}?{RG}_{SX}?#
+0 > H / #{PX}?{RH}_{SX}?#
+G > P / _{SX}#
+H > F / _{SX}#
+F{SX} > {SX}F
+P{SX} > {SX}P
+{VU} > {VA} / _{C}*F# | _{C}*{VU}{C}*[PG]#
+{VU} > {VG} / _G#
+{VU} > {VH} / _H#
+[FPGH] > 0
 
 [map]
 a > a
@@ -93,6 +133,8 @@ w > w
 x > k s
 x > s / #_
 y > j
+// 'Ortograpiya sang Hiligaynon' 7.4: the letter at the end of a word is o, but u before a last glottal stop (madamu, bayu); loans keep plain u
+u > u ʔ / #(ng|[bdghklmnprstwy])?[aiuáíú]{NL}*{C}_#
 y > i / {C}_# | {C}_{C} | #_{C}
 z > s
 zz > s
@@ -101,7 +143,7 @@ zz > s
 ʼ > ʔ
 ʼ > 0 / #_ | {V}_[yg]# | {V}_ng#
 i > i / y_
-i > j / {V}{C}+{V}{C}+_[ao]# | {C}_(o|on|or|ong)# | {C}_e
+i > j / {V}{C}+{V}{C}+_[ao]# | {C}_(o|on|or|ong|os)# | {C}_e
 i > i j / #{C}*{V}{C}+_a#
 u > w / {C}_[eé]
 
@@ -109,6 +151,9 @@ u > w / {C}_[eé]
 0 > ʔ / #_{VP} | {VP}_{VP}
 
 [stress]
+// the same norm, 7.5 and 7.6: a root of two syllables with o in its closed last syllable has the stress on the first, with u on the last
+final [u] / #{P}*{VP}{P}+_[bdɡklmnŋpst]#
+penult / #{P}?_{P}o[bdɡklmnŋpst]#
 final [o] / (j|ʎ)_n#
 penult / _{P}{P}
 final / _[lɾ]#
@@ -118,6 +163,8 @@ penult
 ang sang sing sa si ni kag nga ka
 
 [words]
+adios ʔadjˈos
+susu sˈusu
 barangay baɾaŋɡˈaj
 mga maŋˈa
 wala walˈaʔ
@@ -151,12 +198,12 @@ kg kˈilo
 3: tatlo
 4: apat
 5: lima
-6: anom
+6: anum
 7: pito
 8: walo
 9: siyam
 10: napulo[ kag >>]
-20: << ka pulo[ kag >>]
+20: << ka napulo[ kag >>]
 100: << ka gatos[ >%r>]
 1000: << ka libo[ >%r>]
 1000000: << ka milyon[ >%r>]
@@ -208,3 +255,13 @@ w = dobolju
 x = eks
 y = waj
 z = zi
+
+[units]
+// words: the words of Filipino (Unicode CLDR, fil) and Waray and Ilocano (Wiktionary, the translations of kilometre, centimetre, gram, litre)
+km = kilometro
+m = metro
+cm = sentimetro
+mm = milimetro
+kg = kilo
+g = gramo
+l = litro

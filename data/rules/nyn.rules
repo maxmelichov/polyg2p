@@ -1,0 +1,164 @@
+// Nyankole (Runyankore, Uganda), the Runyankore-Rukiga orthography of 1954.
+// Sources: Wikipedia "Nkore language" (phonemes), "Kiga language" (letter table of the same orthography); S. Kaji, A Rukiga
+// Vocabulary (2023), and papers of S. Kaji in WoPAL 2 (2024), which compare Rukiga and Runyankore: b is β, but b after a nasal; bb is b;
+// ky is c, c is t͡ʃ, gy is ɟ, j is ʒ, r is ɾ; Runyankore says ki, tw, bw as they are written.
+// Length that the spelling leaves out: a short vowel is lengthened before a nasal + consonant and after a consonant + glide, not at the
+// start of the word (Kaji 2.2.3; full length is written here, although a low-toned vowel is only half long;
+// not after an elision, gw'omuntu).
+// Tone is not in the spelling and is not written.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Nyankole" (J. Willis, R. Nzogi) to 100, 1000 and 2000;
+// the agreeing hundreds, the thousands and miriyoni from Kaji (Rukiga).
+name = Nyankole
+alias = runyankore runyankole nkore nyankore nyn-ug
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-gb
+
+[classes]
+V = a e i o u
+L = á é í ó ú
+C = b c d f g h j k l m n ɲ ŋ p r s t v w y z
+N = m n ɲ ŋ
+
+[pre]
+[’ʼ‘`] > '
+ng' > ŋ
+ny > ɲ
+(aa) > á
+(ee) > é
+(ii) > í
+(oo) > ó
+(uu) > ú
+{V} > {L} / {C}_{N}~{N}~[wy]{C} | {C}[wy]_{C}
+' > 0
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+á > aː
+é > eː
+í > iː
+ó > oː
+ú > uː
+b > β
+b > b / {N}_
+bb > b
+c > t͡ʃ
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+gy > ɟ
+h > h
+j > ʒ
+k > k
+ky > c
+l > l
+m > m
+n > n
+n > ŋ / _[kgq]
+ɲ > ɲ
+ŋ > ŋ
+p > p
+q > k
+r > ɾ
+rr > ɾ
+s > s
+sh > ʃ
+t > t
+v > v
+w > w
+x > ks
+y > j
+z > z
+
+[post]
+m > m̩ / #_[bpfv]
+n > n̩ / #_(t|d|s|z|ʃ|ʒ|t͡ʃ)
+ŋ > ŋ̩ / #_[kɡ]
+
+[stress]
+none
+
+[num]
+%spellout
+0: zeero
+1: emwe
+2: ibiri
+3: ishatu
+4: ina
+5: itaano
+6: mukaaga
+7: mushanju
+8: munaana
+9: mwenda
+10: ikumi[ >%na>]
+20: makumi abiri[ >%na>]
+30: makumi ashatu[ >%na>]
+40: makumi ana[ >%na>]
+50: makumi ataano[ >%na>]
+60: nkaaga[ >%na>]
+70: nshanju[ >%na>]
+80: kinaana[ >%na>]
+90: kyenda[ >%na>]
+100: kikumi[ >%na>]
+200: bikumi bibiri[ >%na>]
+300: bikumi bishatu[ >%na>]
+400: bikumi bina[ >%na>]
+500: bikumi bitaano[ >%na>]
+600: rukaaga[ >%na>]
+700: rushanju[ >%na>]
+800: runaana[ >%na>]
+900: rwenda[ >%na>]
+1000: rukumi[ >%na>]
+2000: enkumi <<[ >%na>]
+1000000: miriyoni emwe[ >%na>]
+2000000: miriyoni <<[ >%na>]
+%na
+0: na =%spellout=
+1: n'emwe
+2: n'ibiri
+3: n'ishatu
+4: n'ina
+5: n'itaano
+6: na =%spellout=
+10: n'=%spellout=
+20: na =%spellout=
+2000: n'=%spellout=
+1000000: na =%spellout=
+
+[symbols]
+& = na
++ = na
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

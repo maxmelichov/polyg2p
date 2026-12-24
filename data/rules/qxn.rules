@@ -1,0 +1,50 @@
+// Northern Conchucos Ancash Quechua (Peru): three vowels a i u, long ones written double, ch and ts two sounds, ll and ñ kept.
+// q is a fricative, voiced at the start of a syllable and voiceless at its end; n closing a syllable is velar; r at the start of
+// a word is the retroflex [ʐ]; a long vowel at the end of a word takes the stress.
+// Sources: es.wikipedia "Quechua ancashino" (alphabet with values, the sounds of the provinces, stress after Parker), Wikipedia
+// "Ancash Quechua", de.wikipedia "Ancash-Quechua" (ch, ts).
+// Not shown: -aw of the endings -chaw and -naw is often [oː] in the whole region; s before a vowel may be [h].
+// Numbers: this language's translation of the Universal Declaration of Human Rights (articles 3 to 30 numbered in words); 100
+// from F. Carranza Romero 2025, "Sistema numeral quechua" (Llalliq 5); 1000 as in qvm.rules, on which this file builds. Zero and the signs are the Spanish words.
+name = Northern Conchucos Quechua
+alias = qxn-pe
+script = Latn
+thousands = ,
+status = unmeasured
+include = qvm
+
+[classes]
+Q = q χ ʁ
+
+[map]
+f > ɸ
+
+[post]
+q > ʁ / _{V}
+n > ŋ / _~{V}~[pbmʁχq]
+ɾ > ʐ / #_
+
+[stress]
+final {L}
+penult
+initial
+
+[num]
+%card
+0: siru
+1: huk
+2: ishkay
+3: kimsa
+4: chusku
+5: pitsqa
+6: suqta
+7: qanchis
+8: pusaq
+9: isqun
+10: chunka[ >>]
+20: << chunka[ >>]
+100: pachak[ >>]
+200: << pachak[ >>]
+1000: waranqa[ >>]
+2000: << waranqa[ >>]
+1000000: =%none=

@@ -1,8 +1,9 @@
 // Western Apache (San Carlos / White Mountain) in the reservation spelling, which follows the Navajo letters: acute = high
 // tone, ogonek = nasal, doubled vowels long, ł, tł, ʼ. nd is [nt], ō of some writers is o, h at the end of a syllable [x].
 // Built on nv.rules.
-// Sources: Wikipedia "Western Apache language". Numbers: 0 to 10 only, written from general knowledge (larger ones are
-// read digit by digit): no checked list of the compound forms.
+// Sources: Wikipedia "Western Apache language". Numbers: W. J. de Reuse (San Carlos) in E. Chan, "Numeral Systems of the World's
+// Languages" (Numeralbank copy), "Western Apache": 1 to 100, 200, 1000, 2000; a macron there is mid tone. Numbers between the hundreds are
+// joined without a word, as the tens are. 0 (doo łaʼ da) is written from general knowledge.
 name = Western Apache
 script = Latn
 thousands = ,
@@ -11,8 +12,19 @@ gold = apw_latn_narrow
 status = indicative
 apostrophe = ʼ
 
+[pre]
+// the ogonek typed as another hook, tł without its bar
+̜ > ̨
+ą > ą
+ę > ę
+į > į
+ǫ > ǫ
+tl > tł
 [map]
 nd > nt
+// ṉ is the n(d) of the Bible spelling: Nṉee is Ndee (Wikipedia, name of the language, and its consonant ⁿd)
+ṉ > nt
+nṉ > nt
 u > ʊ˩
 ú > ʊ˥
 uu > uː˩
@@ -21,6 +33,12 @@ uu > uː˩
 ų́ > õ˥
 ōō > oː˩
 ō > o˩
+ā > a˧
+āā > aː˧
+ī > ɪ˧
+īī > iː˧
+į̄ > ĩ˧
+į̄į̄ > ĩː˧
 
 [post]
 // h at the end of a syllable
@@ -29,14 +47,39 @@ h > x / _# | ˩_{C} | ˥_{C} | ˥˩_{C} | ˩˥_{C}
 [num]
 %card
 0: doo łaʼ da
-1: dałaá
-2: naki
-3: táági
-4: dį́į́ʼi
+1: dáłaʼá
+2: nákih
+3: tāāgi
+4: dį̄į̄ʼi
 5: ashdlaʼi
-6: gostáń
+6: gostán
 7: gostsʼidi
-8: tsebíí
-9: ngostʼáí
+8: tsebīī
+9: góstʼáí
 10: goneznán
-11: =%none=
+11: łaʼtsʼádah
+12: nákitsʼádah
+13: tátsʼádah
+14: dį̄į̄ʼtsʼádah
+15: ashdlaʼtsʼádah
+16: gostátsʼádah
+17: gostsʼidtsʼádah
+18: tsebīītsʼádah
+19: góstʼáítsʼádah
+20: nadin[ >%unit>]
+30: tádin[ >%unit>]
+40: dizdin[ >%unit>]
+50: ashdlaʼdin[ >%unit>]
+60: gostą́din[ >%unit>]
+70: gostsʼidin[ >%unit>]
+80: tsebídin[ >%unit>]
+90: ngóstʼáádin[ >%unit>]
+100: goneznádin[ >>]
+200: << goneznádin[ >>]
+1000: doo náhóltad dayú[ >>]
+2000: << doo náhóltad dayú[ >>]
+1000000: =%none=
+%unit
+0: =%card=
+1: łaʼ
+2: =%card=

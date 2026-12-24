@@ -1,0 +1,121 @@
+// Monguor (Tu, Mongghul; Qinghai, China) in the Latin alphabet of the 1970s and 1980s and in the Cyrillic one of 1958.
+// Source, read 2026-12-23: https://en.wikipedia.org/wiki/Monguor_language, "Writing system": a sound for every letter of both. Latin: b d g z zh j are plain, p t k c ch q aspirated, x ɕ, h χ, gh q, kh qʰ; a doubled vowel is long.
+// Cyrillic: γ, which the page gives as qʰ or q, is q here; a macron is a long vowel; э ə.
+// The fine values of the vowels (i after s z ɨ, a before n æ and so on) in "Vowels" are not used.
+// Numbers: 1 to 10 of the same page in Mongghul spelling (9 as shzin); the rest from https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Monguor.htm, in IPA there, spelled with these
+// letters here: the tens, 100, 200, 1000, 2000. The speakers of Mangghuer count in Chinese. What follows a hundred side by side is our guess. No word for zero was found.
+// 0 is read in Chinese; this is our choice, no source for the language says so.
+name = Monguor
+alias = tu mongghul mangghuer tu-mongolic
+script = Latn
+numbers = zh
+status = unmeasured
+thousands = ,
+
+[pre]
+['’ʼ‘`] > 0
+
+[map]
+a > a
+b > p
+c > t͡sʰ
+d > t
+e > e
+f > f
+g > k
+h > χ
+i > i
+j > t͡ɕ
+k > kʰ
+l > l
+m > m
+n > n
+o > o
+p > pʰ
+q > t͡ɕʰ
+r > ɻ
+s > s
+t > tʰ
+u > u
+w > w
+x > ɕ
+y > j
+z > t͡s
+zh > ʈ͡ʂ
+ch > ʈ͡ʂʰ
+sh > ʂ
+ng > ŋ
+gh > q
+kh > qʰ
+v > v
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+а > a
+а̄ > aː
+б > p
+в > w
+г > k
+γ > q
+ғ > q
+д > t
+е > e
+е̄ > eː
+ж > ʈ͡ʂ
+җ > t͡ɕ
+з > t͡s
+и > i
+ӣ > iː
+ј > j
+й > j
+к > kʰ
+л > l
+м > m
+н > n
+ң > ŋ
+о > o
+о̄ > oː
+п > pʰ
+р > r
+с > s
+т > tʰ
+у > u
+ӯ > uː
+ф > f
+х > χ
+ц > t͡sʰ
+ч > ʈ͡ʂʰ
+ҷ > t͡ɕʰ
+ш > ʂ
+щ > ɕ
+э > ə
+
+[stress]
+none
+
+[num]
+%spellout
+1: nige
+2: ghoori
+3: ghuran
+4: deeran
+5: tawun
+6: jirighun
+7: duluun
+8: niiman
+9: shzin
+10: haran[ >>]
+20: horin[ >>]
+30: hojin[ >>]
+40: tajin[ >>]
+50: tayin[ >>]
+60: jiran[ >>]
+70: dalan[ >>]
+80: nayan[ >>]
+90: yeren[ >>]
+100: nzong[ >>]
+200: << nzong[ >>]
+1000: menghan[ >>]
+2000: << menghan[ >>]

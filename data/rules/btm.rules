@@ -1,0 +1,166 @@
+// Mandailing (saro Mandailing, Batak Mandailing) in Latin letters and in the Batak script.
+// Sources: Wikipedia "Mandailing Batak language" (sounds; numbers 1 to 10); E. Chan, "Numeral Systems of the World's Languages"
+// (Numeralbank copy; S. A. Matondang: numbers to 2000); Nadra, Marnita and Amini 2024, Jurnal Arbitrer 11(1) (Angkola
+// assimilation); Wikipedia "Batak script" (Mandailing values of the letters).
+// Every letter has its sound of the table; e and o are one phoneme each. c occurs in loans and is also a variant of s.
+// In Angkola a nasal is said as a stop before k p t s (modomkon modopkon); no source says so of Mandailing, so it is not applied.
+// Stress: no source for Mandailing was found (an acoustic study of Angkola has it on the first syllable), so none is written.
+name = Mandailing
+alias = mandailing batak-mandailing btm-id
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+decimal = koma
+
+[classes]
+// Batak letters with an inherent a; the same sounds; vowel signs and the two signs for no vowel
+BC = ᯂ ᯃ ᯄ ᯅ ᯆ ᯇ ᯈ ᯉ ᯊ ᯋ ᯌ ᯍ ᯎ ᯏ ᯐ ᯑ ᯒ ᯓ ᯔ ᯕ ᯖ ᯗ ᯘ ᯙ ᯚ ᯛ ᯜ ᯝ ᯞ ᯟ ᯠ ᯡ
+BP = h h h b b p p n n w w w ɡ ɡ d͡ʒ d r r m m t t s s s j j ŋ l l ɲ t͡ʃ
+BS = ᯧ ᯨ ᯩ ᯪ ᯫ ᯬ ᯭ ᯮ ᯯ ᯲ ᯳ ᯦
+
+[map]
+a > a
+e > e
+[éèê] > e
+i > i
+o > o
+u > u
+b > b
+c > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+n > ɲ / _[cj]
+n > ŋ / _k
+ng > ŋ
+ngg > ŋ ɡ
+ny > ɲ
+p > p
+q > k
+r > r
+s > s
+sy > ʃ
+t > t
+v > f
+w > w
+x > k s
+y > j
+z > z
+kh > x
+ʼ > ʔ
+- > 0
+// spelling of before 1972: oe u, dj j, tj c
+oe > u
+dj > d͡ʒ
+tj > t͡ʃ
+// surat Batak (Mandailing); h is k at the end of a syllable and with tompi, s with tompi is c
+{BC} > {BP}
+{BC} > {BP} a / _~{BS}
+[ᯂᯄ] > k / _[᯲᯳]
+[ᯂᯄ]᯦ > k / _{BS}
+[ᯂᯄ]᯦ > k a / _~{BS}
+[ᯘᯚ]᯦ > t͡ʃ / _{BS}
+[ᯘᯚ]᯦ > t͡ʃ a / _~{BS}
+ᯀ > a
+ᯀ > 0 / _[ᯧᯨᯩᯪᯫᯬᯭᯮ]
+ᯁ > a
+ᯁ > 0 / _[ᯧᯨᯩᯪᯫᯬᯭᯮ]
+ᯤ > i
+ᯥ > u
+ᯢ > n d a
+ᯢ > n d / _{BS}
+ᯣ > m b a
+ᯣ > m b / _{BS}
+ᯧ > e
+ᯨ > e
+ᯩ > e
+ᯪ > i
+ᯫ > i
+ᯬ > o
+ᯭ > o
+ᯮ > u
+ᯯ > u
+ᯰ > ŋ
+ᯱ > h
+᯲ > 0
+᯳ > 0
+᯦ > 0
+
+[stress]
+none
+
+[num]
+%main
+0: nol
+1: sada
+2: dua
+3: tolu
+4: opat
+5: lima
+6: onom
+7: pitu
+8: salapan
+9: sambilan
+10: sapulu
+11: sabolas
+12: >%s> bolas
+20: <%s< pulu[ >%s>]
+100: saratus[ >%main>]
+200: <%s< ratus[ >%main>]
+1000: saribu[ >%main>]
+2000: <%s< ribu[ >%main>]
+1000000: sajuta[ >%main>]
+2000000: <%s< juta[ >%main>]
+// 8 is lapan in compounds
+%s
+0: =%main=
+8: lapan
+9: =%main=
+100: =%main=
+
+[symbols]
+& = dohot
+
+[letters]
+a = a
+b = be
+c = t͡ʃe
+d = de
+e = e
+f = ef
+g = ɡe
+h = ha
+i = i
+j = d͡ʒe
+k = ka
+l = el
+m = em
+n = en
+o = o
+p = pe
+q = ki
+r = er
+s = es
+t = te
+u = u
+v = fe
+w = we
+x = eks
+y = je
+z = zet
+
+[units]
+// words: no source found for this language, borrowed: the Indonesian words (Unicode CLDR, id)
+km = kilometer
+m = meter
+cm = sentimeter
+mm = milimeter
+kg = kilogram
+g = gram
+l = liter

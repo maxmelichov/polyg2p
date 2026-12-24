@@ -1,0 +1,8 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/mt.tsv; number words: data/rules/mt.rules)
+1	8%	tmienja fil-mija	rows percent
+1	15 ÷ 3	ħmistax diviżjoni tlieta	rows div
+2	05/08/2019	ħamsa ta’ Awwissu elfejn u dsatax	rows date_order date_form months
+2	12/10	tnax ta’ Ottubru	rows date_order date_form months
+4	8.3	tmienja punt tlieta	rows decimal
+5	20-25	għoxrin sa ħamsa u għoxrin	rows range
+9	8 €	tmien ewro	rows eur

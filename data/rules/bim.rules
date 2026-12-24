@@ -1,0 +1,180 @@
+// Bimoba (Moar; Ghana), the spelling of the literature in print.
+// Sources: "Alphabets of Africa" (R. L. Hartell ed., UNESCO 1993), page Bimoba: every sound with its letter, doubled vowel letter = long, a vowel with n =
+// nasal vowel, tone signs; Wikipedia "Moba language" (the same alphabet, six vowels, four labial-velars); numbers: M. Steele in
+// Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), in the forms of printed texts (kobik nan piik nan ŋanlee).
+// n after a vowel and before a consonant or the end of the word makes the vowel nasal; nn is n. The source gives the rule without these limits:
+// an n that is said before t or l (piinlee, kpint) is lost here.
+// Not in the spelling: tone. High, mid, low have ´ ¯ `, falling ' , only where two words would be mistaken; the first three are read.
+// No word for 0 and the million in the sources.
+// 0 and the numbers from a million on are read in English; this is our choice, no source for the language says so.
+name = Bimoba
+alias = moar bimoa
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-gb
+
+[classes]
+V = a e i o ɔ u
+N = ã ẽ ĩ õ ɔ̃ ũ
+C = b c d f g h j k l m p r s t v w z ŋ
+T = 1 2 3 4 5
+
+[pre]
+[ͻᴐ] > ɔ
+á > a1
+à > a3
+ā > a2
+ǎ > a4
+â > a5
+é > e1
+è > e3
+ē > e2
+ě > e4
+ê > e5
+í > i1
+ì > i3
+ī > i2
+ǐ > i4
+î > i5
+ó > o1
+ò > o3
+ō > o2
+ǒ > o4
+ô > o5
+ú > u1
+ù > u3
+ū > u2
+ǔ > u4
+û > u5
+ń > n1
+ḿ > m1
+ǹ > n3
+́ > 1
+̀ > 3
+̄ > 2
+̌ > 4
+̂ > 5
+a1a1 > aa1
+a1a > aa1
+a2a2 > aa2
+a2a > aa2
+a3a3 > aa3
+a3a > aa3
+e1e1 > ee1
+e1e > ee1
+e2e2 > ee2
+e2e > ee2
+e3e3 > ee3
+e3e > ee3
+i1i1 > ii1
+i1i > ii1
+i2i2 > ii2
+i2i > ii2
+i3i3 > ii3
+i3i > ii3
+o1o1 > oo1
+o1o > oo1
+o2o2 > oo2
+o2o > oo2
+o3o3 > oo3
+o3o > oo3
+ɔ1ɔ1 > ɔɔ1
+ɔ1ɔ > ɔɔ1
+ɔ2ɔ2 > ɔɔ2
+ɔ2ɔ > ɔɔ2
+ɔ3ɔ3 > ɔɔ3
+ɔ3ɔ > ɔɔ3
+u1u1 > uu1
+u1u > uu1
+u2u2 > uu2
+u2u > uu2
+u3u3 > uu3
+u3u > uu3
+
+[map]
+1 > ˥
+2 > ˧
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+- > 0
+{V} > {N} / _n(-|#|{C}) | _{T}n(-|#|{C}) | _{V}n(-|#|{C})
+a > a
+aa > aː
+aa > ãː / _n(-|#|{C})
+e > e
+ee > eː
+ee > ẽː / _n(-|#|{C})
+i > i
+ii > iː
+ii > ĩː / _n(-|#|{C})
+o > o
+oo > oː
+oo > õː / _n(-|#|{C})
+ɔ > ɔ
+ɔɔ > ɔː
+ɔɔ > ɔ̃ː / _n(-|#|{C})
+u > u
+uu > uː
+uu > ũː / _n(-|#|{C})
+n > 0 / {V}_(-|#|{C}) | {V}{T}_(-|#|{C})
+nn > n
+n > n̩ / #_{C} | #_#
+b > b
+d > d
+f > f
+g > ɡ
+gb > ɡ͡b
+h > h
+k > k
+kp > k͡p
+l > l
+m > m
+n > n
+ny > ɲ
+ŋ > ŋ
+p > p
+r > r
+s > s
+t > t
+w > w
+y > j
+ch > t͡ʃ
+j > d͡ʒ
+ŋm > ŋ͡m
+v > v
+z > z
+
+[stress]
+none
+
+[num]
+%card
+1: yenn
+2: ŋanlee
+3: ŋantaa
+4: ŋanna
+5: ŋanŋmu
+6: ŋanloob
+7: ŋanlore
+8: ŋanniin
+9: ŋan-yia
+10: piik[ nan >>]
+20: piin<%b<[ nan >>]
+100: kobik[ nan >>]
+200: kobii <<[ nan >>]
+1000: tusir[ nan >>]
+2000: tusa <<[ nan >>]
+%b
+2: lee
+3: taa
+4: na
+5: ŋmu
+6: loob
+7: lore
+8: niin
+9: -yia
+
+[symbols]
+& = nan

@@ -1,0 +1,81 @@
+// Mountain Koiali (Central Province, Papua New Guinea), the spelling of the New Testament.
+// Sources: R. and S. Garland, "A grammar sketch of Mountain Koiali" (Pacific Linguistics C-29, 1975: the letters used, twelve consonants and five vowels, sounds at the start and inside a word);
+// XPF Corpus, "Mountain Koiali" (cohenpr-xpf.github.io; the same letters with their sounds); Wikipedia "Mountain Koiali language".
+// v is ɸ and h x at the start of a word, β and ɣ inside it; s is z inside a word. e is ɛ. Stress is not described there: none is marked.
+// No number words: six is "hand other one", five "hand other", so 51 read figure by figure would be the same as 6.
+// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Mountain Koiali
+alias = mountain-koiali mountain-koiari koiali
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > a
+e > ɛ
+i > i
+o > o
+u > u
+b > b
+d > d
+g > ɡ
+h > ɣ
+h > x / #_
+k > k
+l > l
+m > m
+n > n
+s > z
+s > s / #_
+t > t
+v > β
+v > ɸ / #_
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+j > d͡ʒ
+p > p
+q > k
+r > ɾ
+w > w
+x > ks
+y > j
+z > z
+
+[stress]
+none
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

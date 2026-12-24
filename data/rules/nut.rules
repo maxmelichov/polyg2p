@@ -1,0 +1,138 @@
+// Nung (Nùng Phản Slình; Lạng Sơn, Bắc Giang and the south of Vietnam), the alphabet of the grammars and the Bible portions of the 1970s.
+// Sources, read 2026-12-23: https://vi.wikipedia.org/wiki/Tiếng_Nùng, "Chữ Nùng Phản Slình": a sound, a note and an example for every letter, the six tones, a sample text; https://ru.wikipedia.org/wiki/Нунг: the tones in words.
+// Vowels are long, with h behind them short: a aː ah a, i ih, u uh, ư ưh, e æː, eh ɛ, ê eː, ơ əː, ô oː, o ɔː, oh ɔ; -hah is haɯ. sl is ɬ, d ʒ (others say z), đ ɗ, b ɓ; final o i after a long vowel and u y after a short one are w j.
+// Tones, behind the syllable: none ˧, acute rising ˧˥, tilde high with a stop ˦ʔ, hook low rising ˨˧, grave falling ˨˩, dot low with a stop ˨ʔ: the words of the pages put into signs.
+// The Tày-Nùng alphabet of 1961 is another spelling: see tyz.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Nung.htm is in IPA with tones that do not fit these marks one to one: digits are read in Vietnamese (our choice, no source for the language says so).
+name = Nung
+alias = nung-phan-slinh nong-vn nung-fan-slihng
+script = Latn
+numbers = vi
+status = unmeasured
+thousands = .
+
+[classes]
+NV = a e ê i o ô ơ u ư
+ND = 1 2 3 4 5
+
+[pre]
+á > a1
+ã > a2
+ả > a3
+à > a4
+ạ > a5
+é > e1
+ẽ > e2
+ẻ > e3
+è > e4
+ẹ > e5
+ế > ê1
+ễ > ê2
+ể > ê3
+ề > ê4
+ệ > ê5
+í > i1
+ĩ > i2
+ỉ > i3
+ì > i4
+ị > i5
+ó > o1
+õ > o2
+ỏ > o3
+ò > o4
+ọ > o5
+ố > ô1
+ỗ > ô2
+ổ > ô3
+ồ > ô4
+ộ > ô5
+ớ > ơ1
+ỡ > ơ2
+ở > ơ3
+ờ > ơ4
+ợ > ơ5
+ú > u1
+ũ > u2
+ủ > u3
+ù > u4
+ụ > u5
+ứ > ư1
+ữ > ư2
+ử > ư3
+ừ > ư4
+ự > ư5
+// the tone goes behind the syllable
+{ND}h > h{ND} / _~{NV}
+hah > hH / #_#
+u > W / ah_# | ah{ND}_# | eh_# | eh{ND}_# | ih_# | ih{ND}_# | a_# | a{ND}_# | ê_# | ê{ND}_# | i_# | i{ND}_# | ư_# | ơ_#
+o > W / a_# | a{ND}_# | e_# | e{ND}_#
+i > Y / a_# | a{ND}_# | o_# | o{ND}_# | ô_# | ô{ND}_# | u_# | u{ND}_# | ư_# | ơ_#
+a > ah / _{ND}y# | _y# | _{ND}W# | _W#
+{ND}W > W{ND}
+{ND}Y > Y{ND}
+{ND}y > y{ND} / _#
+{ND}ng > ng{ND} / _#
+{ND}c > c{ND} / _#
+{ND}k > k{ND} / _#
+{ND}m > m{ND} / _#
+{ND}n > n{ND} / _#
+{ND}p > p{ND} / _#
+{ND}t > t{ND} / _#
+
+[map]
+đ > ɗ
+b > ɓ
+ch > t͡ʃ
+d > ʒ
+f > f
+g > ɡ
+h > h
+k > k
+c > k
+kh > kʰ
+l > l
+m > m
+n > n
+ng > ŋ
+nh > ɲ
+p > p
+ph > pʰ
+s > s
+sl > ɬ
+t > t
+th > tʰ
+v > v
+w > w
+y > j
+r > r
+z > z
+x > s
+j > j
+q > k
+i > iː
+ih > i
+ê > eː
+eh > ɛ
+e > æː
+ư > ɨː
+ưh > ɨ
+ơ > əː
+ah > a
+a > aː
+u > uː
+uh > u
+ô > oː
+oh > ɔ
+o > ɔː
+1 > ˧˥
+2 > ˦ʔ
+3 > ˨˧
+4 > ˨˩
+5 > ˨ʔ
+6 > ˧
+W > w
+Y > j
+H > aɯ̯
+
+[stress]
+none

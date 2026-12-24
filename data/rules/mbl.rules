@@ -1,0 +1,116 @@
+// Maxakalí, Tikmũʼũn (Minas Gerais, Brazil).
+// Vowels: a, e = [ɛ], i, o = [u], u = [ɨ], with tilde nasal. Consonants: x = [t͡ʃ], ʼ = [ʔ], m n y = [b d d͡ʒ] before an oral vowel and [m n ɲ] before a nasal one, g = [ɡ ŋ].
+// At the end of a syllable the vowel glides into the consonant: x = [jç], y = [jɲ], k = [ɰk], g = [ɰŋ]; often only the glide is heard. Before x y a vowel is higher or fronter (e [æ], i [ɪ], o [ʊ]), before k g o is [o].
+// Hidden: stress is not shown: no rule was found.
+// Source: https://en.wikipedia.org/wiki/Maxakal%C3%AD_language (sounds with letters, after M. Silva 2020). Numbers: https://pt.wikipedia.org/wiki/L%C3%ADngua_maxacali: the words now used are Portuguese ones
+// in Maxakalí shape, one to ten; https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Maxakali.htm: 20 bin. For other numbers the Portuguese words themselves are read.
+name = Maxakalí
+alias = maxakali maxacali tikmuun
+script = Latn
+thousands = .
+numbers = pt
+status = unmeasured
+apostrophe = ʼ always
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[classes]
+O = a ɛ i ɨ u æ ɪ ʊ
+N = ã ɛ̃ ĩ ɨ̃ ũ
+
+[pre]
+[ꞌʔ‘’'] > ʼ
+
+[map]
+a > a
+e > ɛ
+e > æ / _[xy](#|[ptxkhmnygʼ])
+i > i
+i > ɪ / _[xy](#|[ptxkhmnygʼ])
+o > u
+o > ʊ / _[xy](#|[ptxkhmnygʼ])
+o > o / _[kg](#|[ptxkhmnygʼ])
+u > ɨ
+ã > ã
+ẽ > ɛ̃
+ĩ > ĩ
+õ > ũ
+ũ > ɨ̃
+p > p
+t > t
+x > t͡ʃ / _[aeiouãẽĩõũ]
+x > jç
+k > k / _[aeiouãẽĩõũ]
+k > ɰk
+ʼ > ʔ
+h > h
+m > b / _[aeiou]
+m > m
+n > d / _[aeiou]
+n > n
+y > d͡ʒ / _[aeiou]
+y > ɲ / _[ãẽĩõũ]
+y > jɲ
+g > ɡ / _[aeiou]
+g > ŋ / _[ãẽĩõũ]
+g > ɰŋ
+- > 0
+// letters of Portuguese names
+b > b
+c > k
+c > s / _[eiéíê]
+ç > s
+ch > ʃ
+d > d
+f > f
+j > ʒ
+l > l
+lh > ʎ
+q > k
+qu > k / _[eiéíê]
+r > ɾ
+s > s
+v > v
+w > w
+z > z
+á > a
+â > a
+à > a
+ä > a
+é > ɛ
+ê > ɛ
+è > ɛ
+í > i
+ó > u
+ô > u
+ò > u
+ö > u
+ú > ɨ
+ü > ɨ
+
+[stress]
+none
+
+[num]
+%card
+1: õm
+2: nox
+3: tenex
+4: koat
+5: xĩy
+6: xex
+7: xet
+8: ox
+9: nõm
+10: nex
+20: bin
+[words]
+// Portuguese words of the signs, Brazilian sounds; the letters pt keep them apart from words of the language
+ptcento sẽtu
+ptpor poɾ
+
+[symbols]
+% = ptpor ptcento

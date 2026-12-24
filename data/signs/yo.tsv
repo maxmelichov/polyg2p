@@ -1,0 +1,57 @@
+# Yoruba (yo). `{}` = place of the number. CLDR = CLDR 48 yo.xml; yowiki = Yoruba Wikipedia (first part of the dump 2026-12). "program" = the word the program says today; no other source read.
+pm	àfikún ìyọkúrò	names of the two operations	CLDR annotation
+ge	tóbi ju tàbí jẹ́	annotation	CLDR annotation
+le	kéré sí tàbí dọ́gba sí	CLDR has jẹ́	CLDR annotation
+gt	ju {} lọ	lọ closes the comparison	yowiki "tó ju 800 lọ"
+lt	kéré sí		CLDR annotation
+ne	unknown	the annotation is not a clear reading	
+approx	nǹkan bí	before the number	yowiki "nǹkan bí 1,230 millimetres"
+times	unknown	CLDR àmì ilopo is the name of the sign	
+times_dim	unknown		
+div	unknown	CLDR àmi ìpín is the name of the sign	
+eq	dọ́gba sí		yo.wikipedia.org, Ìyọkúrò
+plus	pẹ̀lú		program
+minus	òdì		program
+hash	nọ́mbà		yowiki "Òfin Nọ́mbà 2"
+percent	ìdá {} nínú ọgọ́rùn-ún	the rule file has the words without ìdá	yowiki "ìdá mẹ́fà nínú ọgọ́rùn-ún"
+permille	{} ìdákan nínú ẹgbẹ̀rún		CLDR units yo
+degc	unknown		
+degf	unknown		
+deg	dìgrí		CLDR annotation
+at	unknown		
+amp	àti		program
+slash	síláṣì		CLDR annotation
+underscore	ìlà ìsàlẹ̀		CLDR annotation
+dot	ààmì		program
+dash	-	silent	
+colon_scale	unknown		
+colon_score	-	the two numbers alone; no source for a word	
+range	{} sí {}	láti before the first number	yowiki "1976 sí 1999"
+range_date	láti {} sí {}		yowiki "láti 26 July 2006 sí 13 February"
+sq2	unknown		
+cube	unknown		
+decimal	ààmì		program
+thousands	,		CLDR numbers yo
+date_order	dmy		CLDR dates yo
+date_form	{d} {month}[ {year}]		CLDR dates yo
+months	Oṣù Ṣẹ́rẹ́;Oṣù Èrèlè;Oṣù Ẹrẹ̀nà;Oṣù Ìgbé;Oṣù Ẹ̀bibi;Oṣù Òkúdu;Oṣù Agẹmọ;Oṣù Ògún;Oṣù Owewe;Oṣù Ọ̀wàrà;Oṣù Bélú;Oṣù Ọ̀pẹ̀		CLDR dates yo
+weekdays	Ajé=Ọjọ́ Ajé;Ìsẹ́gun=Ọjọ́ Ìsẹ́gun;Ọjọ́rú=Ọjọ́rú;Ọjọ́bọ=Ọjọ́bọ;Ẹtì=Ọjọ́ Ẹtì;Àbámẹ́ta=Ọjọ́ Àbámẹ́ta;Àìkú=Ọjọ́ Àìkú	only these have a short form	CLDR dates yo
+time_full	aago {h}	the hour in its m-form: aago mẹ́jọ; the program has only the counting form	yowiki "aago méjì", "aago méfa"
+time_form	aago {h} kọjá ìṣẹ́jú {m}		yowiki "aago méjì kọjá ìṣẹ́jú mẹ́wàá"
+time_zero	unknown		
+hour_word	-	aago stands before the time	
+duration_form	unknown		
+half	unknown		
+quarter	unknown		
+threequarter	unknown		
+number_abbr	-	nọ́mbà is written in full	
+abbr	-	none found	
+million_abbr	bn=bilíọ̀nù {};M=mílíọ̀nù {}	the noun first, the number after it in its m-form (mílíọ̀nù méjì); the program has only the counting form	yowiki "mílíọ̀nù méjè", "bílíọ̀nù méjì dọ́là"; CLDR numbers yo (long)
+ext_said	unknown		
+range_cue	ojú-ìwé;orí		ordinary word of the language
+ratio_cue	unknown		
+date_cue	ọjọ́		ordinary word of the language
+time_cue	aago		yowiki "aago méjì"
+usd	dọ́là		CLDR 50 common/main/yo.xml; data/rules/yo.rules
+eur	yúrò	CLDR: Awon owó Yúrò	data/rules/yo.rules
+gbp	pọ́nùn	CLDR: Pọ́n-ùn ti Orilẹ̀-èdè Gẹ̀ẹ́sì	data/rules/yo.rules

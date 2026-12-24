@@ -18,3 +18,24 @@ fn digest() {
     #[cfg(not(target_arch = "aarch64"))]
     assert_eq!(acc, 5807916490573078541);
 }
+
+/// `forward_at` gives the rows of `forward` to the bit, on the shipped model of eight blocks. (Not with the
+/// NEON tile, where the bits of a row depend on the rows beside it.)
+#[cfg(any(not(target_arch = "aarch64"), polyg2p_portable))]
+#[test]
+fn some_rows_are_those_of_the_full_run() {
+    let m = Tagger::open(std::path::Path::new(concat!(env!("CARGO_MANIFEST_DIR"), "/data/ru-ctx.g2p"))).unwrap();
+    let ids = m.encode("она берёт всё что есть на полке.");
+    let l = ids.len();
+    let full = m.forward(&ids);
+    let third: Vec<usize> = (0..l).filter(|p| p % 3 == 1).collect();
+    for keep in [vec![0], vec![l - 1], vec![0, l - 1], third, (0..l).collect()] {
+        let part = m.forward_at(&ids, &keep);
+        assert_eq!(part.len, keep.len());
+        for (part, full) in [(&part.cons, &full.cons), (&part.vow, &full.vow), (&part.stress, &full.stress)] {
+            let n = full.len() / l;
+            let want = keep.iter().flat_map(|&p| &full[p * n..(p + 1) * n]).map(|v| v.to_bits());
+            assert!(part.iter().map(|v| v.to_bits()).eq(want), "{keep:?}");
+        }
+    }
+}

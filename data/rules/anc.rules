@@ -1,0 +1,87 @@
+// Ngas (Angas; Plateau State, Nigeria).
+// Source, read 2026-12-23: R. L. Hartell (ed.), Alphabets of Africa (1993), page "Angas", kept by the Rosetta Project, https://archive.org/details/rosettaproject_anc_ortho-1: every letter with its sound. ɓ ɗ the implosives, ṇ ŋ, ẓ ʒ, ḥ ɣ, dy ɡʲ; the letter ə, "ɪ" there, is ə as in https://en.wikipedia.org/wiki/ISO_639:anc. ŋ, zh and gh are read too. e is e and ɛ; e is read. n is ŋ before k g: our reading.
+// Tone is marked only where words would be taken for each other: a grave is low tone; the sign for the middle tone before a syllable is not shown.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Angas.htm (D. A. Burquest), in IPA there, without tones here: 1 to 30, the tens, 100, 200, 1000, 2000. 300 and more and what follows a hundred are our guess.
+// No word for zero was found. 0 is read in English; this is our choice, no source for the language says so.
+// The count follows the word for thousand, so 10,001 would sound like 11,000: above 10,000 only round thousands have words here, the others are read in English.
+name = Ngas
+alias = angas kerang karang
+script = Latn
+numbers = en-gb
+status = unmeasured
+thousands = ,
+
+[pre]
+[’ʻ‘ꞌ`´'] > 0
+
+[map]
+a > a
+aa > aː
+ə > ə
+əə > əː
+b > b
+ɓ > ɓ
+c > t͡ʃ
+d > d
+ɗ > ɗ
+dy > ɡʲ
+e > e
+ɛ > ɛ
+f > f
+g > ɡ
+gh > ɣ
+h > h
+ḥ > ɣ
+i > i
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+ṇ > ŋ
+ŋ > ŋ
+ny > ɲ
+o > o
+p > p
+r > r
+s > s
+sh > ʃ
+t > t
+u > u
+v > v
+w > w
+y > j
+z > z
+ẓ > ʒ
+zh > ʒ
+ʔ > ʔ
+à > a˩
+ə̀ > ə˩
+è > e˩
+ì > i˩
+ò > o˩
+ù > u˩
+n > ŋ / _[gk]
+
+[stress]
+none
+
+[num]
+%spellout
+1: gak
+2: bap
+3: kwan
+4: fir
+5: pɛt
+6: pimi
+7: pobap
+8: pokwun
+9: pofar
+10: sar[ po >>]
+20: tɛk <<[ po >>]
+100: ɗali[ po >>]
+200: ɗali <<[ po >>]
+1000: dubu[ po >>]
+2000: dubu <<[ po >>]
+10001: =%none=
+11000/1000: dubu <<

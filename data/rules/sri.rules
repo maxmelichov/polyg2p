@@ -1,0 +1,110 @@
+// Siriano (Vaupés, Colombia; Brazil).
+// Letters: ʉ = [ɨ], c qu = [k], j = [h], ñ = [ɲ], y = [j], r = [ɾ] after i e and a flap like l [ɺ] after a o u ʉ; e = [ɛ], [e] after y; tilde = nasal. m n ñ are b d y in nasal words: the vowel after them is nasal.
+// An accent is written only where two words would be confused; it is shown as a high tone ˥. Hidden: tone and stress elsewhere.
+// Sources: C. Nagler and B. Brandrup, phonology and spelling of Siriano (1979, https://archive.org/details/rosettaproject_sri_ortho-1 and …_sri_phon-1).
+// Numbers: no Siriano number words were found; published texts use Spanish ones (cuarenta): all numbers are Spanish.
+name = Siriano
+alias = sura
+script = Latn
+thousands = .
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ always
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[classes]
+V = a ɛ i o u ɨ ã ɛ̃ ĩ õ ũ ɨ̃
+M = a ɛ i o u ɨ
+N = ã ɛ̃ ĩ õ ũ ɨ̃
+
+[pre]
+[ꞌʔ‘’'] > ʼ
+[ɨʉ] > ʉ
+
+[map]
+a > a
+á > a˥
+ã > ã
+ã́ > ã˥
+e > ɛ
+é > ɛ˥
+ẽ > ɛ̃
+ẽ́ > ɛ̃˥
+i > i
+í > i˥
+ĩ > ĩ
+ĩ́ > ĩ˥
+o > o
+ó > o˥
+õ > õ
+ṍ > õ˥
+u > u
+ú > u˥
+ũ > ũ
+ṹ > ũ˥
+ʉ > ɨ
+ʉ́ > ɨ˥
+ʉ̃ > ɨ̃
+ʉ̃́ > ɨ̃˥
+p > p
+t > t
+c > k
+c > s / _[eiéí]
+k > k
+qu > k / _[eiéíẽĩ]
+g > ɡ
+gu > ɡ / _[eiéí]
+j > h
+w > w
+y > j
+m > m
+n > n
+ñ > ɲ
+b > b
+d > d
+s > s
+g > ŋ / _[ãẽĩõũ]
+g > ŋ / _ʉ̃
+r > ɾ
+r > ɺ / [aouʉáóúãõũ]_
+ʼ > 0
+- > 0
+// letters of Spanish names
+f > f
+h > 0
+l > l
+ll > j
+q > k
+v > b
+x > ks
+z > s
+â > a
+à > a
+ä > a
+ê > ɛ
+è > ɛ
+ô > o
+ò > o
+ö > o
+ü > u
+
+[post]
+{M} > {N} / [mnɲ]_
+ɛ > e / j_
+
+[stress]
+none
+
+[words]
+// Spanish "and"
+y i
+// Spanish words of the signs, American sounds; the letters es keep them apart from words of the language
+esciento sjento
+espor poɾ
+
+[symbols]
+% = espor esciento

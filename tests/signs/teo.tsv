@@ -1,0 +1,8 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/teo.tsv; number words: data/rules/teo.rules)
+1	3 & 5	iuni ka ikany	rows amp
+2	15/03/2026	itomon ka ikany Okwamg’ ilukumin iare ka akaisaare ka ikanykape	rows date_order date_form months
+2	Date: 25/12	Date: akaisaare ka ikany Opoo	rows date_order date_form months
+2	18/01	itomon ka ikanykauni Orara	rows date_order date_form months
+2	20/07/1998	akaisaare Ojola elukumi ka akwata akanykaungon ka akaisakanykaungon ka ikanykauni	rows date_order date_form months
+9	5 €	ikany Yuro	rows eur
+9	20 €	akaisaare Yuro	rows eur

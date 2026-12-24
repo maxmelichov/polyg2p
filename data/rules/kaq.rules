@@ -1,0 +1,87 @@
+// Kapanawa (Capanahua; Ucayali and Loreto, Peru) in the spelling of the dictionary and the texts: h = the glottal stop [ʔ], hu before a vowel = [w], c qu = [k], e = [ɯ], x = [ʂ],
+// sh = [ɕ], ch = [t͡ɕ], ts, b = [β]; j is [h] at the start of a word and silent inside it. The official alphabet of 2016 (k w ʼ for c hu h) is read too, but its h is not.
+// The spelling hides: the vowel before n at the end of a word is nasal and the n is not said (mequen [mɯkɯ̃]); nasality elsewhere is not shown.
+// Stress: the second syllable has it when a stop, a nasal or the glottal stop closes it; what other words do is not stated, so no mark is given.
+// Sources: E. and B. Loos, "Diccionario capanahua-castellano" (1998; in Spanish: every letter, stress); E. Loos, "The phonology of Capanahua and its grammatical basis" (1969:
+// sounds); Wikipedia "Capanahua language" (sounds in IPA); Base de Datos de Pueblos Indígenas, "Kapanawa" (official alphabet).
+// Numbers: 1 to 5 as E. Loos gives them in Numeralbank's copy of Chan's "Numeral Systems of the World's Languages", "Capanahua"
+// (https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Capanahua.htm), put into this spelling. He says that Quechua or Spanish numbers are now used
+// more often; from 6 on they are read in Spanish, also because his list has the same words for 5 and 10.
+name = Kapanawa
+alias = capanahua kaq-pe
+script = Latn
+thousands = ,
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+v = a e i o u á é í ó ú
+
+[pre]
+[ꞌʔ] > ʼ
+
+[map]
+a > a
+an > ã / _#
+á > a
+e > ɯ
+en > ɯ̃ / _#
+é > ɯ
+i > i
+in > ĩ / _#
+í > i
+o > o
+on > õ / _#
+ó > o
+u > u
+ú > u
+b > β
+c > k
+c > s / _[ií]
+ch > t͡ɕ
+d > d
+f > f
+g > ɡ
+h > ʔ
+hu > w / _{v}
+j > 0
+j > h / #_
+k > k
+l > l
+ll > j
+m > m
+n > n
+ñ > ɲ
+p > p
+qu > k / _[eiéí]
+q > k
+r > ɾ
+rr > r
+s > s
+sh > ɕ
+t > t
+ts > t͡s
+v > b
+w > w
+x > ʂ
+y > j
+z > s
+ʼ > ʔ
+- > 0
+
+[stress]
+none
+
+[words]
+// Spanish "and"
+y i
+
+[num]
+%card
+1: huesté
+2: rabé
+3: rabé no huesté
+4: raberihbi no raberihbi
+5: mequen huesté
+6: =%none=

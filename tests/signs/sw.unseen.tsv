@@ -1,0 +1,14 @@
+# type	input	expected text	source
+1	5 ± 2	tano jumlisha toa mbili	CLDR annotation
+1	≤ 30	chini ya au sawa na thelathini	CLDR annotation
+1	> 10	zaidi ya kumi	CLDR annotation; swwiki "zaidi ya 100"
+2	31/12	tarehe thelathini na moja Desemba	swwiki "tarehe 1 Mei 2025"; CLDR dates sw
+3	12:15	saa sita na robo mchana	swwiki "saa sita mchana", "saa saba kamili hadi saa nane kamili mchana"; CLDR day periods sw; en.wikipedia, Swahili time
+4	25,000	elfu ishirini na tano	CLDR numbers sw; number words of the program
+5	1:25,000	moja kwa elfu ishirini na tano	swwiki "1 kwa 1000"
+6	E-30-B	E thelathini B	number words of the program; hyphen silent
+7	020 881 4406	sifuri mbili sifuri nane nane moja nne nne sifuri sita	digit by digit; digit words of the program
+8	name@site.co.uk	name at site nukta co nukta uk	program
+9	1/4	robo	program
+10	BK	baada ya Kristo	CLDR eras sw; ordinary word of the language
+11	watu 5	watu watano	agreement of the noun class: school grammar; the program may say tano

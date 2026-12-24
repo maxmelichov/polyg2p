@@ -1,17 +1,24 @@
 // Galician, the standard of the Real Academia Galega: distinction of /θ/ and /s/, no gheada, /ʎ/ kept.
-// Letter values written from general knowledge, no source opened; checked against the dev part of
-// glg_latn_broad and glg_latn_narrow.
+// Letter values written from general knowledge; open and closed e o compared with Wikipedia "Galician phonology" (after Freixeiro Mato 2006);
+// checked against the dev part of glg_latn_broad and glg_latn_narrow.
 // Written as phonemes: b d ɡ also where they are spirants, final e o a not raised (phonetically ɪ ʊ ɐ).
 // Open and closed e/o contrast under stress and are not written. The [final] section opens them by the ending of the
 // word where the class is regular in the dev words, and leaves the rest closed.
 // Numbers: UniNum, Google's table of number names (Ritchie et al. 2019, Numeralbank copy) and Chan's "Numeral Systems
 // of the World's Languages" (Numeralbank copy), "Galician" (X. L. Regueira).
+// The ordinals of 1.º 1.ª: Wiktionary, number module (standard forms). x in exemplo, exército, exipcio, executar and their
+// families is ʃ: Dicionario de pronuncia da lingua galega (Instituto da Lingua Galega).
+// dot: Unicode CLDR, common/annotations (Unicode License v3)
 name = Galician
 alias = glg gl-es
 script = Latn
 gold = glg_latn_broad glg_latn_narrow
 decimal = coma
 minus = menos
+roman = yes
+dot = punto
+times = por
+over = entre
 
 [classes]
 V = a e i o u á é í ó ú ü ï
@@ -36,6 +43,7 @@ ch > t͡ʃ
 d > d
 e > e
 é > ˈe
+é > ˈɛ / _~([mn]{C}){C}+{V}                              // a written accent stands on an open vowel (présa, fémur), but for -és -ón -ór
 f > f
 g > ɡ
 g > ʃ / _[eiéí]
@@ -60,6 +68,7 @@ nh > ŋ
 ñ > ɲ
 o > o
 ó > ˈo
+ó > ˈɔ / _~([mn]{C}){C}+{V}
 p > p
 ph > f
 q > k
@@ -78,7 +87,10 @@ u > w / [aeioáéíó]_
 v > b
 w > w
 x > ʃ
-x > ks / _{C} | _# | #e_{V} | #he_a
+x > ʃ / #e_empl | #e_erc | #e_érc | #e_erz | #e_ip | #e_ecu | #e_ecú | #e_ecc | #e_ect
+// taxista, prefixo, sufixo, paradoxo, axioma, marxismo, xilófono, plexo, galaxia, sintaxe, boxeo, saxofón, saxón, xerografía, hexágono: marked [ks] in the Dicionario da RAG
+x > ks / #ta_i | #(pre|su)fi_ | #parado_ | #a_io | #mar_is | #_il[oó] | #ple_ | #gala_ | #sinta_ | #bo_e | #sa_[oó] | #_erogr | #_eroc | #h?e_ág
+x > ks / _{C} | _# | #e_{V} | #é_it | #é_od | #he_a
 y > i
 y > j / _{V} | {V}_
 z > θ
@@ -86,6 +98,7 @@ z > θ
 [post]
 n > m / _[pbf]
 n > ŋ / _m
+ɡ > ŋ / _n                                              // digno dˈiŋno, significar
 s > 0 / _θ
 
 [stress]
@@ -98,6 +111,10 @@ penult
 aquel akˈel
 nós nˈɔs
 vós bˈɔs
+galego ɡalˈeɡo
+galega ɡalˈeɡa
+galegos ɡalˈeɡos
+galegas ɡalˈeɡas
 noso nˈɔso
 nosa nˈɔsa
 nosos nˈɔsos
@@ -229,6 +246,48 @@ art = artigo
 2000000: << millóns[ >>]
 1000000000: mil millóns[ >>]
 2000000000: << mil millóns[ >>]
+%º:
+1: primeiro
+2: segundo
+3: terceiro
+4: cuarto
+5: quinto
+6: sexto
+7: sétimo
+8: oitavo
+9: noveno
+10: décimo
+11: décimo >>
+20: vixésimo[ >>]
+30: trixésimo[ >>]
+40: cuadraxésimo[ >>]
+50: quincuaxésimo[ >>]
+60: sesaxésimo[ >>]
+70: septuaxésimo[ >>]
+80: octoxésimo[ >>]
+90: nonaxésimo[ >>]
+100: =%main=
+%ª:
+1: primeira
+2: segunda
+3: terceira
+4: cuarta
+5: quinta
+6: sexta
+7: sétima
+8: oitava
+9: novena
+10: décima
+11: décima >>
+20: vixésima[ >>]
+30: trixésima[ >>]
+40: cuadraxésima[ >>]
+50: quincuaxésima[ >>]
+60: sesaxésima[ >>]
+70: septuaxésima[ >>]
+80: octoxésima[ >>]
+90: nonaxésima[ >>]
+100: =%main=
 
 [symbols]
 % = por cento
@@ -249,6 +308,19 @@ $ = dólares
 ˈo > ˈɔ / _ɾ[tθkɡdj] | _ɾa | _sta | _me                   // porta, forza, porco, corda, historia, costa, home
 ˈe > ˈɛ / _{K}+{V}{K}+j?{V}s?#                            // learned words stressed on the antepenult: técnico
 ˈo > ˈɔ / _{K}+{V}{K}+j?{V}s?#                            // código, cómico
+ˈe > ˈɛ / t_js#                                           // plurals of -el, -ol: hoteis, españois (not seis, despois)
+ˈo > ˈɔ / [ɲθɾ]_js#
+// 2nd and 3rd person of the present of verbs in -er and -ir (bebe, come, serve, dorme) are open, deber crer ler closed, querer poder esquecer always open:
+// Normas ortográficas e morfolóxicas do idioma galego (RAG, ILG), 17.2.5
+ˈe > ˈɛ / #b_be(#|s#|ŋ#) | m_te(#|s#|ŋ#) | (t|tɾ|ʃ)_me(#|s#|ŋ#) | θ_de(#|s#|ŋ#) | p_ɾde(#|s#|ŋ#) | (p|f|t|pɾ|r|b)_nde(#|s#|ŋ#) | (#|#ɾe)_nt͡ʃe(#|s#|ŋ#) | f_ɾbe(#|s#|ŋ#) | s_ɾbe(#|s#|ŋ#) | b_ɾte(#|s#|ŋ#) | (kon|re|as|#|pɾe)s_nte(#|s#|ŋ#) | desm_nte(#|s#|ŋ#) | s_ɡe(#|s#|ŋ#) | #f_ɾe(#|s#|ŋ#) | #k_ɾe(#|s#|ŋ#)
+ˈe > ˈɛ / esk_θ(e|o|a)(#|s#|ŋ#)
+ˈo > ˈɔ / _re(#|s#|ŋ#) | m_ɾde(#|s#|ŋ#) | (sk|sp)_nde(#|s#|ŋ#) | (#|ɾe|a|es|en)k_(ʎ|ɟ|ʝ)e(#|s#|ŋ#) | r_mpe(#|s#|ŋ#) | d_ɾme(#|s#|ŋ#) | k_spe(#|s#|ŋ#) | t_se(#|s#|ŋ#) | (f|r)_ʃe(#|s#|ŋ#) | k_de(#|s#|ŋ#) | p_de(#|s#|ŋ#)
+// metaphony: a final -o closes, a final -a opens (en.wikipedia "Galician phonology", after Freixeiro Mato 2006); -dora -tora -sora keep the o of -or
+ˈɔ > ˈo / _los?#
+ˈo > ˈɔ / _sas?#
+ˈɔ > ˈo / (d|t|s)_ɾas?#
+// strong preterites: coubeches, soubera, tiveron, fixese (same page)
+ˈe > ˈɛ / ([ou]wb|pwid|[fdk]iʃ|kis|tib|tɾowʃ|biɲ|pu[ʃs]|#d)_(t͡ʃes|mos|stes|ɾ|se)
 ˈe > ˈɛ / _#
 ˈo > ˈɔ / _θ?#                                           // só, avó, voz, feroz
 

@@ -1,0 +1,93 @@
+// Chibcha (Muysca, Muysccubun; Colombia, extinct in the 18th century) in the spelling of the colonial grammars and dictionaries.
+// Sources: Spanish Wikipedia "Idioma muisca" (sounds of M. S. González with the letters that write them, example words); English
+// Wikipedia "Chibcha language" (other analyses: Constenla, Adelaar and Muysken; the numbers).
+// y is ɨ, ch ʂ, z t͡ʂ, b f v β, g ɣ, x s; qu before e i y is k, else ku. No stress is written: no source describes it.
+// The sounds are reconstructed; ch is also held to be t͡ʃ or tʲ, x to be ʂ, z t͡s, and gu before a vowel w.
+// The numbers above 399 are read in Spanish; this is our choice, no source for the language says so.
+name = Chibcha
+alias = muisca muysca muysccubun
+script = Latn
+numbers = es-419
+gold = chb_latn_broad
+status = indicative
+
+[classes]
+V = a e i o u y ɣ
+C = b c d f g h k l m n p q r s t v x z ç
+
+[pre]
+á > a
+[âà] > a
+[éêè] > e
+[íî] > i
+[óô] > o
+[úû] > u
+ý > y
+ȩ > e
+// the y that Lugo printed upside down
+ɣ > y
+[sſ] > s
+cħ > ch
+ʒh > z
+[ʒȥ] > z
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+y > ɨ
+b > β
+bb > β
+c > k
+c > s / _[ei]
+cc > k
+ç > s
+ch > ʂ
+chh > ʂ
+d > d
+f > β
+g > ɣ
+gg > ɣ
+h > h
+j > i
+k > k
+l > l
+m > m
+n > n
+p > p
+q > k
+qu > k u
+qu > k / _[eiy]
+r > ɾ
+rr > r
+s > s
+ss > s
+t > t
+th > t
+v > β
+v > u / _{C}
+x > s
+z > t͡ʂ
+
+[stress]
+none
+
+// counted by twenties: gueta asaqui ata 21, gue-bosa asaqui hubchihica 50, gue-hisca 100
+[num]
+0: agueza
+1: ata
+2: boza
+3: mica
+4: muyhyca
+5: hyzca
+6: taa
+7: cuhupqua
+8: suhuza
+9: aca
+10: hubchihica
+11: quihicha >>
+20/20: gueta[ asaqui >>]
+40/20: gue <<[ asaqui >>]
+400: =%none=

@@ -1,0 +1,104 @@
+// Mbembe of the Cross River (Nigeria), Adun dialect.
+// Source, read 2026-12-23: R. L. Hartell (ed.), Alphabets of Africa (1993), page "Mbembe", kept by the Rosetta Project, https://archive.org/details/rosettaproject_mfn_ortho-1: every letter with its sound. ẹ ọ are ɛ ɔ, ọh ɔː, ph ɸ, bh β, fh f, ch t͡ʃ, ng ŋ. f s tt kk are the strong (fortis) consonants beside fh z t k: they are written fː sː tː kː here, and z is s; the sign for them is our choice.
+// ẹ ọ have their dot only in the root of a word; elsewhere the spelling does not tell them from e o.
+// "Tone is marked on a few words only where ambiguity might otherwise arise"; the marks are dropped.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Mbembe-CrossRiver.htm (K. Barnwell), in IPA there, spelled here, with fh z where it has no sign for the strong consonant (17 has a strong f once): a system of twenties and four hundreds, 1 to 30, the tens, 100, 200, 400, 1000, 2000. The others up to 7999 are built with okwuma like 21: our guess; larger numbers are read in English.
+// No word for zero was found. 0 is read in English; this is our choice, no source for the language says so.
+name = Mbembe (Cross River)
+alias = mbembe-nigeria adun okam
+script = Latn
+numbers = en-gb
+status = unmeasured
+thousands = ,
+
+[pre]
+ẹ[́̀̄̂̈] > ẹ
+ọ[́̀̄̂̈] > ọ
+[áàâǎāă] > a
+[éèêěē] > e
+[íìîǐī] > i
+[óòôǒō] > o
+[úùûǔū] > u
+[́̀̄̂̌] > 0
+[’ʻ‘ꞌ`´'] > 0
+
+[map]
+a > a
+aa > aː
+b > b
+bh > β
+ch > t͡ʃ
+d > d
+e > e
+ẹ > ɛ
+f > fː
+fh > f
+g > ɡ
+gb > ɡ͡b
+h > h
+i > i
+j > d͡ʒ
+k > k
+kk > kː
+kp > k͡p
+l > l
+m > m
+n > n
+ng > ŋ
+ny > ɲ
+o > o
+ọ > ɔ
+ọh > ɔː
+p > p
+ph > ɸ
+r > r
+s > sː
+t > t
+tt > tː
+u > u
+v > v
+w > w
+y > j
+z > s
+
+[stress]
+none
+
+[num]
+%spellout
+1: wanọ
+2: mfha
+3: nttaan
+4: nna
+5: nchen
+6: nchadanẹ
+7: ochenọmfha
+8: ochenọntaan
+9: ozowanẹ
+10: ijobh
+11: ijobh >%k>
+14: ozowanẹ kwichi
+15: ichi
+16/15: ichi >%k>
+19: ozowanẹ kwẹrọbh
+20/20: ẹrọp
+21/20: ẹrọbh okwuma >%u>
+40/20: arọbh <%m<[ okwuma >%u>]
+400/400: ẹnọhna
+401/400: ẹnọhna okwuma >%u>
+800/400: nnọhna <<[ okwuma >%u>]
+8000: =%none=
+%k
+1: kkawanẹ
+2: kkmfha
+3: kknttaan
+4: =%spellout=
+%u
+1: mawanẹ
+2: =%spellout=
+%m
+2: afha
+3: attan
+4: anna
+5: achen
+6: =%spellout=

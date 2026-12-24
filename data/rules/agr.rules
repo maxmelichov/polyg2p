@@ -1,0 +1,152 @@
+// Awajún (Aguaruna, Peru), the official alphabet, with the marks of the CAAAP / SIL spelling when
+// they are written (line under a nasal vowel, h or - for ʔ, acute for the accent).
+// Sources: N. Asangkay Sejekam, "Awajún" (Ilustraciones fonéticas de lenguas amerindias, SIL and Universidad Ricardo Palma, Lima 2006; a speaker's own
+// transcription, with a text in both spellings); Wikipedia "Awajún language", section Orthography (letter table with its notes) and Phonology.
+// e is ɨ; g is ɰ between vowels, else ŋ; j is h; b d are plain (prenasalised in part). ch and ts are t͡ʃ t͡s everywhere, as in
+// Asangkay (kukúch, aents, senchi); other speakers have ʃ and s at the end of a syllable and after a consonant (Wikipedia).
+// Before j: p ɸ, t ɾ, k x. w before i is β. n takes the place of the next stop. ñ is a nasal j.
+// Doubled vowels are long. The official alphabet does not write nasal vowels and they stay oral here; texts that write them have a tilde (ã), with the accent a
+// circumflex (â), or a line below, and all three are read.
+// The pitch accent is not predictable from the spelling: a mark is set only where an accent is written.
+// Letter names: Spanish.
+// Numbers: 1 to 3 (S. Overall in Chan's "Numeral Systems of the World's Languages"); above three Spanish numbers are in general use, he says. Not read: the hand and
+// foot count to 20 and the new school words from 4 to 10 (sup, wej, juk ... in Spanish Wikipedia).
+name = Awajún
+alias = aguaruna awajun agr-pe
+status = unmeasured
+script = Latn
+thousands = ,
+numbers = es-419
+apostrophe = ʼ
+decimal = púnto
+minus = ménos
+
+[classes]
+V = a e i o u á é í ó ú ã ẽ ĩ ũ â ê î û
+P = p t k t͡s t͡ʃ b d ɡ s ʃ h m n ŋ ɾ l w j β ɰ f r ʔ
+
+[pre]
+̠ > ̱
+qu > k / _[ei]
+
+[map]
+a > a
+ã > ã
+â > ˈã
+á > ˈa
+a̱ > ã
+á̱ > ˈã
+aa > aː
+áa > ˈaː
+aá > aˈa
+b > b
+c > k
+c > s / _[ei]
+ch > t͡ʃ
+d > d
+e > ɨ
+ẽ > ɨ̃
+ê > ˈɨ̃
+é > ˈɨ
+e̱ > ɨ̃
+é̱ > ˈɨ̃
+ee > ɨː
+ée > ˈɨː
+f > f
+g > ŋ
+g > ɰ / {V}_{V}
+h > ʔ
+i > i
+ĩ > ĩ
+î > ˈĩ
+í > ˈi
+i̱ > ĩ
+í̱ > ˈĩ
+ii > iː
+íi > ˈiː
+j > h
+k > k
+k > x / _j
+l > l
+m > m
+n > n
+n > ŋ / _[kg]
+n > ɲ / _ch
+ng > ŋ
+ñ > j̃
+o > o
+ó > ˈo
+p > p
+p > ɸ / _j
+r > ɾ
+rr > r
+s > s
+sh > ʃ
+t > t
+t > ɾ / _j
+ts > t͡s
+u > u
+ũ > ũ
+û > ˈũ
+ú > ˈu
+u̱ > ũ
+ú̱ > ˈũ
+uu > uː
+úu > ˈuː
+v > b
+w > w
+w > β / _[ií]
+x > ks
+y > j
+z > s
+ʼ > ʔ
+- > ʔ
+
+[stress]
+none
+
+[words]
+// Spanish "and"
+y i
+// Spanish signs
+ciénto sjˈento
+púnto pˈunto
+cóma kˈoma
+ménos mˈenos
+pór poɾ
+
+[symbols]
+% = pór ciénto
+
+[num]
+%main
+1: makíchik
+2: jímag
+3: kampátum
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = e
+f = ˈefe
+g = xe
+h = ˈat͡ʃe
+i = i
+j = xˈota
+k = ka
+l = ˈele
+m = ˈeme
+n = ˈene
+o = o
+p = pe
+q = ku
+r = ˈere
+s = ˈese
+t = te
+u = u
+v = be
+w = dˈoble u
+x = ˈekis
+y = je
+z = sˈeta

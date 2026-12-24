@@ -41,7 +41,8 @@ has a few broken entries (διακόσια ðʲakˈoʂa).
   (πέμπτη); γγ = ŋɡ before a vowel, ŋɣ before a consonant; γχ/γξ = ŋx/ŋks; ν before
   a velar = ŋ (Κονγκό koŋɡˈo); τσ/τζ = ts/dz; ξ/ψ = ks/ps; double consonants
   single; σ → z before β γ δ ζ μ ν λ ρ (κόσμος kˈozmos, σβήνω zvˈino).
-- Palatals: κ/χ/γ → c/ç/j before e, i (και ce, χέρι çˈeri, γυναίκα jinˈeka).
+- Palatals: κ/χ/γ → c/ç/j before e, i (και ce, χέρι çˈeri, γυναίκα jinˈeka); γκ/γγ likewise ɟ, ŋɟ (γκισέ ɟisˈe,
+  άγγελος, ανάγκες anˈaŋɟes, την κυρία tiŋ ɟirˈia), as in Wiktionary (άγκυρα aŋɟira).
 - Synizesis: an unaccented ι/υ/η/ει/οι between a consonant and a vowel becomes a
   glide — ʎ after λ, ɲ after ν, mɲ after μ, absorbed by c/ç/j, ç after other
   voiceless and j after voiced consonants (παιδιά peðjˈa, ποιος pçˈos, μια mɲˈa,
@@ -49,7 +50,8 @@ has a few broken entries (διακόσια ðʲakˈoʂa).
   patterns: ρ-clusters (τριάντα, χρειάζομαι), initial δια-/διε- except a short
   list of everyday words (διάλογος vs διαβάζω), περι-, -ιότητα, -ποιώ, ει before
   a stressed vowel mid-word (σημειώνω), -ιος/-ιο nouns (κύριος, σχέδιο, στάδιο;
-  ήλιος, γέλιο, μπάνιο, όποιο glide), -ειa after most consonants (τέλεια,
+  ήλιος, γέλιο, μπάνιο, όποιο glide), their feminine and plural (σπάνια spˈania, δημόσιες, τεράστια: [spánios],
+  [δimósios], [terástios] in the Triantafyllidis dictionary; a list of 19 adjectives; the nouns νοτιά, δημοσιά glide), -ειa after most consonants (τέλεια,
   συνέπεια, οικογένεια; άδεια, αλήθεια glide), -ύρια/-ήρια (εκατομμύρια),
   ιέ except after λ ν ρ τ (πιέζω vs καριέρα), before an accented i (χρησιμοποιεί).
 - Stress: the tonos is the primary stress; every written accent is marked
@@ -118,3 +120,11 @@ or more syllables whose entry marks it. Where this section and the text above di
 
 New: synizesis in the adjectives in -ένιος, in καινούριος, in -ούρια and in the aorists in -ιαξα -λιασα -νιασα; hiatus in ζημιώνω and μυώδης.
 A written second accent before a clitic was already read; an unwritten one is marked ˌ.
+
+## 2026-12-23
+
+- Hiatus in `βοήθεια προσπάθεια συνήθεια αντιπάθεια` ([voíθia], [prospáθia], [siníθia]) and in `ημερήσιος γνήσιος ηλίθιος άθλιος αρμόδιος εμβόλια`; a glide in `ντόπιος ξύπνιος σάπιος` ([ksípɲos]) and in `αλήθεια`: Dictionary of Standard Modern Greek (Triantafyllidis), for `αρμόδιος` Wiktionary.
+
+## 2026-12-23: faults of the text pass
+
+Letter numerals with the keraia are read: `κεʹ` 25, `Λουδοβίκος ΙΔʹ` δέκατος τέταρτος (the ending follows the noun). The hour after στις is feminine (στις 14:30 στις δεκατέσσερις και τριάντα). So are 1, 3 and 4 after τις, στη and την, and the second number of `στις 3 και 4 Ιουλίου`; before a masculine noun in the accusative 1 is έναν (`τους 41 βαθμούς` σαράντα έναν).

@@ -56,36 +56,108 @@ pub struct EsWord {
     pub segs: Vec<String>,
 }
 
-/// Phonemize one lower-case word (no context). Initial b/d/g are written as stops;
-/// the sentence pass softens them after vowels.
-/// Loanwords and foreign names read the way Spanish speakers say them (WikiPron).
-const LOAN: &[(&str, &str)] = &[
-    ("facebook", "fˈeɪsβuk"), ("software", "sˈoftweɾ"), ("hardware", "xˈaɾdweɾ"), ("hitler", "xˈitleɾ"), ("flash", "flˈaʃ"),
-    ("squash", "skwˈaʃ"), ("photoshop", "fˈotoʃop"), ("barça", "bˈaɾsa"), ("pashtún", "paʃtˈun"), ("down", "dˈawn"),
-    ("txalaparta", "tʃˌalapˈaɾta"), ("mustang", "mˈustaŋ"), ("fang", "fˈaŋ"), ("ring", "rˈiŋ"), ("swing", "swˈiŋ"),
-    ("marketing", "mˈaɾketiŋ"), ("camping", "kˈampiŋ"), ("cámping", "kˈampiŋ"), ("living", "lˈiβiŋ"), ("balconing", "balkˈoniŋ"),
-    ("parking", "pˈaɾkiŋ"), ("feeling", "fˈiliŋ"), ("casting", "kˈastiŋ"), ("ranking", "rˈaŋkiŋ"), ("meeting", "mˈitiŋ"),
-    ("smoking", "esmˈokiŋ"), ("camping", "kˈampiŋ"), ("whisky", "wˈiski"), ("whiskey", "wˈiski"), ("jazz", "ʝˈas"),
-    ("sandwich", "sˈanɡwitʃ"), ("sándwich", "sˈanɡwitʃ"), ("hobby", "xˈoβi"), ("hockey", "xˈokeɪ"), ("show", "ʃˈoʊ"),
-    ("shock", "ʃˈok"), ("sheriff", "ʃˈeɾif"), ("sexy", "sˈeksi"), ("pizza", "pˈitsa"), ("pizzas", "pˈitsas"),
-    ("sandwiches", "sˈanɡwitʃes"), ("sándwiches", "sˈanɡwitʃes"), ("shows", "ʃˈoʊs"), ("hall", "xˈol"), ("lady", "lˈeɪði"),
-    ("hamster", "xˈamsteɾ"), ("hámster", "xˈamsteɾ"), ("hamsters", "xˈamsteɾs"), ("hámsters", "xˈamsteɾs"),
-    ("mail", "mˈeɪl"), ("mails", "mˈeɪls"), ("email", "ˈimeɪl"), ("emails", "ˈimeɪls"), ("google", "ɡˈuɣel"),
-    ("youtube", "ʝutˈuβ"), ("youtuber", "ʝutˈuβeɾ"), ("youtubers", "ʝutˈuβeɾs"), ("whatsapp", "wˈatsap"), ("whatsapps", "wˈatsaps"),
-    ("twitter", "twˈiteɾ"), ("instagram", "ˈinstaɣɾam"), ("netflix", "nˈetfliks"), ("spotify", "espˈotifaɪ"), ("paypal", "pˈeɪpal"),
-    ("iphone", "ˈaɪfon"), ("ipad", "ˈaɪpad"), ("skype", "skˈaɪp"), ("zoom", "sˈum"), ("tablet", "tˈaβlet"), ("tablets", "tˈaβlets"),
-    ("online", "onlˈaɪn"), ("offline", "oflˈaɪn"), ("laptop", "lˈaptop"), ("laptops", "lˈaptops"), ("podcast", "pˈodkast"), ("podcasts", "pˈodkasts"),
-    ("streaming", "estɾˈimiŋ"), ("hashtag", "xˈastaɡ"), ("spa", "espˈa"), ("ballet", "balˈe"), ("suite", "swˈit"), ("express", "ekspɾˈes"),
-    ("football", "fˈutbol"), ("basketball", "bˈasketbol"), ("rugby", "rˈuɣβi"), ("surf", "sˈuɾf"), ("jeans", "ʝˈins"), ("baby", "bˈeɪβi"),
-    ("hollywood", "xˈoliwud"), ("washington", "wˈaʃinton"), ("shakespeare", "ʃˈekspiɾ"), ("mozart", "mˈotsaɾt"), ("rousseau", "rusˈo"),
-    ("hamlet", "xˈamlet"), ("macbeth", "makβˈet"), ("beethoven", "betˈoβen"), ("brian", "bɾˈaʝan"), ("mary", "mˈeɾi"), ("william", "wˈiljam"),
-    ("henry", "xˈenɾi"), ("harry", "xˈari"), ("michael", "mˈaɪkel"), ("james", "ʝˈeɪms"), ("mike", "mˈaɪk"), ("elliot", "ˈeljot"), ("apple", "ˈapel"),
-    ("peter", "pˈiteɾ"), ("walter", "wˈalteɾ"), ("jane", "ʝˈeɪn"), ("kate", "kˈeɪt"), ("wagner", "bˈaɣneɾ"), ("jackson", "ʝˈakson"), ("jack", "ʝˈak"),
-    ("jim", "ʝˈim"), ("john", "ʝˈon"), ("johnny", "ʝˈoni"), ("robert", "rˈoβeɾt"), ("the", "ðˈe"), ("new", "nˈiu"), ("holmes", "xˈolms"),
-    ("vd", "ustˈed"), ("vds", "ustˈeðes"), ("ud", "ustˈed"), ("uds", "ustˈeðes"), ("mr", "mˈisteɾ"), ("mrs", "mˈises"),
-    ("tv", "tˌeˈuβe"), ("pc", "pˌeθˈe"), ("cd", "θˌedˈe"), ("cds", "θˌedˈes"), ("dvd", "dˌeˌuβedˈe"), ("cnn", "θˌeˌeneˈene"), ("bbc", "bˌebˌeθˈe"),
-    ("gps", "xˌepˌeˈese"), ("wc", "ˌuβeðoβleθˈe"), ("dj", "dˌexˈota"), ("pdf", "pˌedˌeˈefe"), ("usb", "ˌuˌesebˈe"), ("sms", "ˌeseˌemeˈese"),
-];
+/// Unadapted foreign words and names whose Spanish reading neither the spelling nor `unadapted` gives, each written again in Spanish letters
+/// (ʃ and ŋ besides): data/es_loans.tsv, with the ground of every line.
+fn loans() -> &'static HashMap<&'static str, &'static str> {
+    static T: OnceLock<HashMap<&'static str, &'static str>> = OnceLock::new();
+    T.get_or_init(|| include_str!("../data/es_loans.tsv").lines().filter(|l| !l.starts_with('#')).filter_map(|l| l.split_once('\t')).map(|(w, r)| (w, r.split('\t').next().unwrap_or(r))).collect())
+}
+
+/// The listed respelling of `w` (`lw` in small letters); a plural in -s keeps the reading of its singular: pizzas, ballets.
+fn loan(w: &str, lw: &str) -> Option<String> {
+    let t = loans();
+    if let Some(r) = t.get(w).or_else(|| t.get(lw)) {
+        return Some(r.to_string());
+    }
+    let r = t.get(lw.strip_suffix('s').filter(|o| o.chars().count() > 2)?)?;
+    (!r.ends_with(['s', 'z', 'ʃ', 'h'])).then(|| format!("{r}s"))
+}
+
+/// A name that is listed with its capital only (Time, Pete), because the small letters are a Spanish word.
+pub fn by_capital(w: &str) -> bool {
+    w.starts_with(|c: char| c.is_ascii_uppercase()) && loans().contains_key(w)
+}
+
+fn with_accent(v: char) -> &'static str {
+    match v { 'a' => "á", 'e' => "é", 'i' => "í", 'o' => "ó", _ => "ú" }
+}
+
+/// Spellings that no Spanish word has, written again in Spanish letters. es.wikipedia "Ortografía del español": SH is ʃ (flash), NG of English
+/// loans ŋ, LL in hall is l, PH f and TH t; only c, l, n and r are written double in Spanish. es.wikipedia "Fonología del español": a syllable begins with
+/// one consonant, or with a stop or f and a liquid, so s + consonant takes an e (escáner). es.wikipedia "Porsche", "Kitsch": German sch is ʃ, tsch ʧ. A word in -ing is English: h is j, j is y, ee and ea are i, oo is
+/// u, and the stress stays before the ending, as in the adapted forms (mitin, párquin).
+fn unadapted(w: &str) -> Option<String> {
+    let c: Vec<char> = w.chars().collect();
+    let n = c.len();
+    let once = |x: char| matches!(x, 'b' | 'd' | 'f' | 'g' | 'k' | 'p' | 's' | 't');
+    // the h of deshacer, trashumante begins the second part
+    let sh = w.contains("sh") && !["des", "tras", "trans", "cis"].iter().any(|p| w.strip_prefix(p).is_some_and(|r| r.starts_with('h') && r.len() >= 3));
+    // (Beijing, Chongqing are Chinese)
+    let english = w.strip_suffix('s').unwrap_or(w).strip_suffix("ing").filter(|s| !s.ends_with(['j', 'q']) && s.contains(is_vowel_letter) && !s.contains(accented) && !s.contains('ü'));
+    // German sch (Schiele); Schiavone, Schiaffino are Italian
+    let italian = matches!(c[..], ['s', 'c', 'h', 'i', 'a' | 'o' | 'u', ..]);
+    let start = n > 2 && c[0] == 's' && !is_vowel_letter(c[1]) && !matches!(c[1], 'h' | 'y' | 'w') && w.contains(is_vowel_letter) && !(w.starts_with("sch") && !italian);
+    let double = c.windows(2).any(|p| p[0] == p[1] && once(p[0]));
+    let sch = w.starts_with("sch") && !italian
+        || ["sch", "sche", "schen", "scher", "sches"].iter().any(|e| w.ends_with(e))
+        || c.windows(4).any(|p| p[..3] == ['s', 'c', 'h'] && !is_vowel_letter(p[3]));
+    if n < 3 || english.is_none() && !double && !start && !sh && !sch && !["ll", "ng", "nny", "mmy"].iter().any(|x| w.ends_with(x)) && !["ph", "th", "tx"].iter().any(|x| w.contains(x)) {
+        return None;
+    }
+    let letters = |s: &str| {
+        let mut o = String::with_capacity(s.len() + 2);
+        // Schiavone: sch before i is sk
+        let s = if italian { s.replacen("sch", "sk", 1) } else { s.to_string() };
+        let s = s.replace(if sh { "sh" } else { "ʃ" }, "ʃ").replace(if sch { "tsch" } else { "ʃ" }, if sch { "ch" } else { "ʃ" }).replace(if sch { "sch" } else { "ʃ" }, "ʃ");
+        for x in s.replace("gger", "guer").replace("ph", "f").replace("th", "t").replace("tx", "ch").replace("nny", "ny").replace("mmy", "my").chars() {
+            if !(o.ends_with(x) && once(x)) {
+                o.push(x);
+            }
+        }
+        o
+    };
+    let mut r = if let Some(stem) = english {
+        let mut t = letters(stem).replace("ee", "i").replace("ea", "i").replace("oo", "u").replace("oa", "o").replace('j', "y").replace("nn", "n").replace("mm", "m").replace("ll", "l");
+        if let Some(rest) = t.strip_prefix('h') {
+            t = format!("j{rest}");
+        }
+        if t.ends_with('g') {
+            t.push('u');
+        }
+        let last = t.strip_suffix("gu").unwrap_or(&t).rfind(is_vowel_letter)?;
+        // training: the stress of a diphthong is on its open vowel
+        let at = if last > 0 && matches!(t.as_bytes()[last], b'i' | b'u') && matches!(t.as_bytes()[last - 1], b'a' | b'e' | b'o') { last - 1 } else { last };
+        let accent = with_accent(t.as_bytes()[at] as char);
+        t.replace_range(at..at + 1, accent);
+        format!("{t}iŋ{}", if w.ends_with('s') { "s" } else { "" })
+    } else {
+        letters(w)
+    };
+    if let Some(t) = r.strip_suffix("ng") {
+        r = format!("{t}ŋ");
+    } else if w.ends_with("ll") {
+        r.pop();
+    }
+    if start {
+        // the added e takes no stress: skin eskˈin, Strauss estɾˈaus
+        let vowel = |i: usize| is_vowel_letter(c[i]) || c[i] == 'y' && !is_vowel_letter(c[i - 1]) && !c.get(i + 1).is_some_and(|x| is_vowel_letter(*x));
+        if !w.contains(accented) && (1..n).filter(|&i| vowel(i) && !vowel(i - 1)).count() == 1 {
+            if let Some(at) = r.find(['a', 'e', 'o']).or_else(|| r.rfind(['i', 'u'])) {
+                let accent = with_accent(r.as_bytes()[at] as char);
+                r.replace_range(at..at + 1, accent);
+            }
+        }
+        r.insert(0, 'e');
+    }
+    Some(r)
+}
+
+/// Does `w` end in the prefix in-, en-, con-, whose n stays apart from a y (inyección, enyesar, cónyuge, reinyectar)?
+fn prefix_n(w: &[char]) -> bool {
+    let w: String = w.iter().collect();
+    let w = ["re", "des", "auto", "micro"].iter().find_map(|p| w.strip_prefix(p)).unwrap_or(&w);
+    matches!(w, "in" | "en" | "con" | "cón")
+}
 
 /// Words written without their accent (`habia`, `tambien`, `asi`): bare spelling -> the word. From data/es_accents.txt.
 fn accent_missing(w: &str) -> Option<String> {
@@ -112,38 +184,69 @@ fn accent_missing(w: &str) -> Option<String> {
     t.get(w).map(|v| v.to_string())
 }
 
-/// Latin American Spanish as espeak's es-419 writes it: seseo (θ → s) and
-/// yeísmo (ʎ → ʝ at the start of a word, jj between sounds).
+/// Latin American Spanish: seseo (θ → s) and yeísmo, the merger of ll with y: ʎ is written ʝ
+/// everywhere, as y is (calle kˈaʝe like mayo mˈaʝo). The s θ of escena, excelente, doscientos is one s.
 pub fn latin_american(ph: &str) -> String {
-    let mut out = String::with_capacity(ph.len());
-    let mut word_start = true;
-    for c in ph.chars() {
-        match c {
-            'θ' => out.push('s'),
-            'ʎ' => out.push_str(if word_start { "ʝ" } else { "jj" }),
-            c => out.push(c),
-        }
-        word_start = c.is_whitespace();
-    }
-    out
+    ph.replace('θ', "s").replace('ʎ', "ʝ").replace("ss", "s")
 }
 
+/// Phonemize one lower-case word (no context). Initial b/d/g are written as stops;
+/// the sentence pass softens them after vowels.
 pub fn word(w: &str) -> String {
     let lw: String = w.to_lowercase().chars().filter(|c| c.is_alphabetic()).collect();
     if lw.is_empty() {
         return String::new();
     }
-    if let Some((_, p)) = LOAN.iter().find(|(k, _)| *k == lw) {
-        return p.to_string();
+    // said by their letters in small letters too: tv, los cds
+    let one = lw.strip_suffix('s').filter(|o| o.len() > 1).unwrap_or(&lw);
+    if matches!(one, "tv" | "pc" | "cd" | "dvd" | "pdf" | "usb" | "wc" | "dj") || matches!(lw.as_str(), "gps" | "sms") {
+        let (o, end) = if matches!(lw.as_str(), "gps" | "sms") { (lw.as_str(), "") } else { (one, if one == lw { "" } else { "s" }) };
+        if let Some(p) = crate::spell::spell(o, crate::Lang::Es) {
+            return p + end;
+        }
+    }
+    if let Some(r) = loan(w, &lw) {
+        return respelled(&r);
     }
     if let Some(v) = accent_missing(&lw) {
         return word(&v);
     }
-    // x read as /x/ in a few names (México, Texas, Oaxaca)
-    for (pre, rep) in [("méxic", "méjic"), ("mexic", "mejic"), ("oaxac", "oajac"), ("texa", "teja"), ("xavier", "javier")] {
+    let Some(r) = unadapted(&lw) else { return plain(&lw) };
+    // Walther, Petter as Walter, Peter; Sophia as Sofía. Not Stile as estilé
+    if let Some(l) = loan(&r, &r) {
+        return respelled(&l);
+    }
+    if !lw.contains(accented) && r.contains(accented) {
+        return respelled(&r);
+    }
+    let r = accent_missing(&r).filter(|_| !r.starts_with("es")).unwrap_or(r);
+    // Miss, mass: no function word, though written as mis, mas
+    if UNSTRESSED.contains(&r.as_str()) || SECONDARY.contains(&r.as_str()) {
+        return word_inner(&r, Stress::Primary);
+    }
+    plain(&r)
+}
+
+/// A reading written in Spanish letters. Its accent only shows the stress, so a diphthong has the glide of words without an accent: bˈeɪβi like pˈeɪne.
+fn respelled(r: &str) -> String {
+    let mut p = word_inner(r, Stress::Primary);
+    for (a, b) in [("ˈai", "ˈaɪ"), ("ˈei", "ˈeɪ"), ("ˈoi", "ˈoɪ"), ("ˈau", "ˈaʊ"), ("ˈeu", "ˈeʊ"), ("ˈou", "ˈoʊ")] {
+        p = p.replace(a, b);
+    }
+    p
+}
+
+/// A word that is read as it is written, in small letters.
+fn plain(lw: &str) -> String {
+    // x read as /x/ in names that kept the old spelling, and in the words made from them (México, mexiquense, oaxaqueño, Xalapa, Ximénez;
+    // es.wikipedia "X")
+    for (pre, rep) in [
+        ("méxic", "méjic"), ("mexic", "mejic"), ("mexiq", "mejiq"), ("oaxac", "oajac"), ("oaxaq", "oajaq"), ("texa", "teja"), ("xavier", "javier"),
+        ("xalap", "jalap"), ("ximen", "jimen"), ("ximén", "jimén"), ("mexía", "mejía"), ("quixot", "quijot"),
+    ] {
         if lw.starts_with(pre) {
             let fixed = format!("{rep}{}", &lw[pre.len()..]);
-            return word(&fixed);
+            return plain(&fixed);
         }
     }
     if let Some(stem) = lw.strip_suffix("mente") {
@@ -152,14 +255,14 @@ pub fn word(w: &str) -> String {
             return format!("{}{}", word_inner(stem, Stress::Primary), word_inner("mente", Stress::Primary));
         }
     }
-    let st = if UNSTRESSED.contains(&lw.as_str()) {
+    let st = if UNSTRESSED.contains(&lw) {
         Stress::None
-    } else if SECONDARY.contains(&lw.as_str()) {
+    } else if SECONDARY.contains(&lw) {
         Stress::Secondary
     } else {
         Stress::Primary
     };
-    word_inner(&lw, st)
+    word_inner(lw, st)
 }
 
 #[derive(Clone, Copy, PartialEq)]
@@ -223,6 +326,11 @@ fn word_inner(lw: &str, stress: Stress) -> String {
             'g' => {
                 if next_front {
                     segs.push(s("x"));
+                } else if nx == 'ü' && matches!(at(i as isize + 2), 'e' | 'i' | 'é' | 'í') {
+                    // güe, güi: ɡw + vowel, one syllable (pingüino)
+                    segs.push(s(if i == 0 || pv == 'n' { "ɡ" } else { "ɣ" }));
+                    segs.push(s("w"));
+                    i += 1;
                 } else if nx == 'u' && matches!(at(i as isize + 2), 'e' | 'i' | 'é' | 'í') {
                     segs.push(s(if i == 0 || pv == 'n' { "ɡ" } else { "ɣ" }));
                     i += 1; // silent u
@@ -299,12 +407,16 @@ fn word_inner(lw: &str, stress: Stress) -> String {
                 }
             }
             'ñ' => segs.push(s("ɲ")),
+            'ʃ' => segs.push(s("ʃ")),
+            'ʝ' => segs.push(s("ʝ")),
+            'ŋ' => segs.push(s("ŋ")),
             'n' => {
                 if matches!(nx, 'g' | 'j') {
                     segs.push(s("ŋ"));
                 } else if matches!(nx, 'b' | 'v' | 'p') || (nx == 'f' && matches!(at(i as isize + 2), 'r' | 'l')) {
                     segs.push(s("m"));
-                } else if nx == 'y' && is_vowel_letter(at(i as isize + 2)) {
+                } else if nx == 'y' && is_vowel_letter(at(i as isize + 2)) && !prefix_n(&c[..=i]) {
+                    // the ny of names from Catalan and other languages is ñ: Catalunya, Vinyes, Kenya
                     segs.push(s("ɲ"));
                     i += 1;
                 } else {
@@ -315,8 +427,6 @@ fn word_inner(lw: &str, stress: Stress) -> String {
             'p' => {
                 if i == 0 && nx == 's' {
                     // initial ps- (psicología): p is silent
-                } else if nx == 't' {
-                    segs.push(s("pː"));
                 } else {
                     segs.push(s("p"));
                 }
@@ -348,7 +458,8 @@ fn word_inner(lw: &str, stress: Stress) -> String {
         let last = c[n - 1];
         if nuclei.len() == 1 {
             0
-        } else if is_vowel_letter(last) || last == 'n' || last == 's' {
+        } else if is_vowel_letter(last) || last == 'n' || last == 's' || last == 'y' && n > 1 && !is_vowel_letter(c[n - 2]) {
+            // rugby is read as rugbi, its adapted form; after a vowel y counts as a consonant (jersey, convoy)
             nuclei.len() - 2
         } else {
             nuclei.len() - 1
@@ -526,8 +637,19 @@ fn replace_first_phone(s: &str, rep: char) -> String {
 }
 
 #[cfg(test)]
+mod yeismo_tests {
+    #[test]
+    fn ll_is_y() {
+        for (w, y) in [("calle", "caye"), ("llama", "yama"), ("pollo", "poyo"), ("cazar", "casar")] {
+            assert_eq!(super::latin_american(&super::word(w)), super::latin_american(&super::word(y)), "{w}");
+        }
+        assert_eq!(super::latin_american(&super::word("excelente")), "ˌekselˈɛnte");
+    }
+}
+
+#[cfg(test)]
 mod tests {
-    use super::word;
+    use super::*;
     #[test]
     fn basics() {
         for (w, p) in [
@@ -546,6 +668,13 @@ mod tests {
             ("inglés", "iŋɡlˈes"),
             ("huevo", "wˈeβo"),
             ("Paraguay", "pˌaɾaɣwˈaɪ"),
+            // güe, güi in one syllable
+            ("bilingüe", "bilˈiŋɡwe"), ("pingüino", "piŋɡwˈino"), ("vergüenza", "beɾɣwˈɛnθa"), ("argüir", "aɾɣwˈiɾ"), ("averigüé", "ˌaβeɾiɣwˈe"),
+            // spellings of other languages
+            ("footing", "fˈutiŋ"), ("jogging", "ʝˈoɣiŋ"), ("scanning", "eskˈaniŋ"), ("flash", "flˈaʃ"), ("txakoli", "ʧakˈoli"), ("fall", "fˈal"), ("stop", "estˈop"), ("skin", "eskˈin"), ("blogger", "bloɣˈeɾ"), ("deshacer", "dˌesaθˈeɾ"), ("Deshaz", "desˈaθ"), ("Schiavone", "ˌeskjaβˈone"), ("Schiele", "ʃjˈele"), ("Miss", "mˈis"), ("all", "ˈal"), ("albert", "alβˈeɾt"), ("strauss", "estɾˈaʊs"), ("training", "tɾˈaɪniŋ"), ("schmidt", "ʃmˈiðt"), ("deutsch", "dˈeʊʧ"), ("mascherano", "mˌasʧeɾˈano"), ("sonny", "sˈoni"), ("walther", "wˈalteɾ"), ("sophia", "sofˈia"), ("stile", "estˈile"), ("philips", "fˈilips"), ("cds", "θˌedˈes"), ("gps", "xˌepˌeˈese"),
+            // n and y, p and t are two sounds
+            ("cónyuge", "kˈonʝuxe"), ("inyección", "ˌinʝekθjˈon"), ("reinyectar", "rˌeɪnʝektˈaɾ"), ("Catalunya", "kˌatalˈuɲa"), ("septiembre", "septjˈembɾe"), ("apto", "ˈapto"),
+            ("Ximena", "ximˈena"), ("Xalapa", "xalˈapa"), ("oaxaqueño", "ˌoaxakˈeɲo"), ("mexiquense", "mˌexikˈɛnse"), ("Xochimilco", "sˌoʧimˈilko"),
         ] {
             assert_eq!(word(w), p, "{w}");
         }
@@ -566,9 +695,54 @@ mod tests {
             assert_eq!(word(w), p, "{w}");
         }
     }
+    // common Spanish words, among them those that English, French or Italian spells the same, are no loans, alone or as a plural
+    #[test]
+    fn loans_are_not_spanish_words() {
+        for w in "lee lees leen leo dron drone drones time times timo pete petes come comes once doce pie pies pan panes red redes son sin sale sales salen \
+             dice dices hace haces hacen base bases cable cables clave claves clase clases cine cines coste costes corte cortes parte partes arte artes ante antes \
+             ande andes grande grandes gene genes gil simple simples doble dobles triple noble nobles humor motor motores color colores calor error errores terror \
+             honor favor actor actores factor doctor director mayor menor sector vector tutor autor autores tumor vapor real reales ideal ideales legal legales \
+             local locales total totales final finales general central social sociales animal animales capital capitales hospital normal formal moral mortal \
+             natural cultural digital original personal nacional internacional regional especial material actual actuales manual usual casual visual plural \
+             singular similar regular particular popular familiar militar lugar azul papel hotel hoteles nivel cruel fiel miel piel club clubes bar bares gas gases \
+             bus autobuses fan fans rock pop web webs chat chats blog blogs kilo kilos litro metro metros taxi taxis menú sofá café cafés bebé bebe bebes debe \
+             debes vive vives vino vine viene vienes tiene tienes tuve tuvo pone pones pose poses posee poseen pase pases pasen paseo use uses usen une unes tome \
+             tomes tomen toque toques done dones mire mires mide mides pide pides cite cites citen cure cures cree crees creen crea creas crear lea leas ere eres \
+             fue fui van ven ves ve va vas da das dan den des dos tres tan ten sea seas sean mina mine mines mate mates rate rates cave caves nave naves suave \
+             suaves llave llaves ave aves nube nubes sobre pobre pobres libre libres hombre hombres nombre nombres hambre costumbre lumbre cumbre padre padres \
+             madre madres noche noches coche coches leche ocho mucho muchos ancho dicho hecho techo pecho lecho macho marcha hora horas hoja hojas hijo hijos ojo \
+             ojos ajo rojo rojos jefe jefes viaje viajes traje trajes baje bajes deje dejes garaje mensaje mensajes paisaje lenguaje gente gentes jugar juego \
+             juegos joven junto junio julio justo jamás jabón jardín jamón queso quien quienes cual cuales tal tales mal males sal sol soles gol goles col coles \
+             rol roles bien cien sien plan planes tren trenes gran san con pro ron don fin fines mil mis tus sus los las nos les mes meses tos dios adiós luz luces \
+             voz voces paz vez veces pez peces diez juez feliz raíz actriz arroz lápiz ciudad ciudades verdad edad salud pared césped huésped reloj rey ley hoy muy \
+             voy doy soy estoy hay buey convoy abre abres cierre cierres corre corres sube subes baila baile bailes canto cante cantes salte saltes alto altos bolo \
+             bola bolas pollo pollos toro toros foro foros poro coro piano pianos disco discos radio radios video videos vídeo foto fotos moto motos auto autos \
+             tenis tesis crisis dosis oasis virus campus lunes martes jueves viernes deshacer deshielo trashumante transhumancia acción lección perro carro calle \
+             llama innato connotar"
+            .split_whitespace()
+        {
+            assert!(loan(w, w).is_none(), "{w}");
+        }
+        for (w, p) in [("lee", "lˈee"), ("lees", "lˈees"), ("drone", "dɾˈone"), ("drones", "dɾˈones"), ("dance", "dˈans"), ("Dance", "dˈans"), ("times", "tˈimes"), ("Times", "tˈaɪms"), ("sra", "seɲˈoɾa")] {
+            assert_eq!(word(w), p, "{w}");
+        }
+    }
+    // every line of data/es_loans.tsv: four columns, no word twice, only letters the spelling rules know, at most one accent, one stress
+    #[test]
+    fn loan_list() {
+        let mut seen = std::collections::HashSet::new();
+        for l in include_str!("../data/es_loans.tsv").lines().filter(|l| !l.starts_with('#')) {
+            let c: Vec<&str> = l.split('\t').collect();
+            assert_eq!(c.len(), 4, "{l}");
+            assert!(seen.insert(c[0]), "{l}");
+            assert!(c[1].chars().all(|x| "abcdefghijklmnñopqrstuvwxyzáéíóúüʃŋʝ".contains(x)), "{l}");
+            assert!(c[1].chars().filter(|&x| super::accented(x)).count() <= 1, "{l}");
+            assert_eq!(word(c[0]).matches('ˈ').count(), 1, "{l}");
+        }
+    }
     #[test]
     fn loans_and_abbreviations() {
-        for (w, p) in [("Google", "ɡˈuɣel"), ("mail", "mˈeɪl"), ("tv", "tˌeˈuβe"), ("vd", "ustˈed"), ("Mr", "mˈisteɾ"), ("ballet", "balˈe")] {
+        for (w, p) in [("Google", "ɡˈuɣel"), ("mail", "mˈeɪl"), ("tv", "tˌeˈuβe"), ("vd", "ustˈed"), ("Mr", "mˈisteɾ"), ("ballet", "balˈe"), ("rugby", "rˈuɣβi"), ("jersey", "xeɾsˈeɪ"), ("robots", "roβˈots"), ("pizzas", "pˈitsas"), ("ballets", "balˈes"), ("hámsters", "xˈamsteɾs"), ("sandwich", "sˈandwiʧ")] {
             assert_eq!(word(w), p, "{w}");
         }
     }

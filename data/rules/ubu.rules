@@ -1,0 +1,118 @@
+// Umbu-Ungu or Kaugel (Western Highlands, Papua New Guinea), the spelling of the New Testament.
+// Sources: E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Umbu-Ungu" (J. Head, 2008: the letters and their sounds, number words in the spelling); B. Blowers, "Kaugel phonemic statement" (Pacific Linguistics A-26, 1970: the
+// laterals, ll, the accent). p t k have breath at the start of a word; inside a word p is β and k ɡ. mb nd ng nj are prenasalised stops, nj ndz.
+// l is a lateral affricate: velar before a o u, dental before e i (voiceless at the start of a word), plain l before t and ʎ before k; ll is a flapped lateral. Stress is distinctive and rarely written: only an acute is read.
+name = Umbu-Ungu
+alias = umbu-ungu kaugel kakoli gawigl
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u á é í ó ú
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+b > mb
+mb > mb
+d > nd
+nd > nd
+g > ŋ ɡ
+ng > ŋ ɡ
+k > ɡ
+k > kʰ / #_
+l > ɡ͡ʟ / _[aouáóú]
+l > t͡ɬ / #_[eiéí]
+l > d͡ɮ / _[eiéí]
+l > l / _t
+l > ʎ / _k
+l > l
+ll > ɺ
+m > m
+n > n
+nj > n d͡z
+p > β
+p > pʰ / #_
+r > ɾ
+s > s
+t > t
+t > tʰ / #_
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+h > h
+j > d͡ʒ
+q > k
+v > v
+x > ks
+z > z
+
+[stress]
+none
+
+[num]
+%card
+0: siro
+1: tele
+2: talo
+3: yepoko
+4: kise
+5: te pakera
+6: talo pakera
+7: yepoko pakera
+8: engaki
+9: rureponga telu
+10: rureponga talo
+11: rureponga yepoko
+12: rurepo
+13: malapunge telu
+14: malapunge talo
+15: malapunge yepoko
+16: malapu
+17: supunge telu
+18: supunge talo
+19: supunge yepoko
+20: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

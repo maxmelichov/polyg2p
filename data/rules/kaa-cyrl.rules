@@ -2,15 +2,21 @@
 name = Karakalpak (Cyrillic)
 alias = kaa-cyrl-uz
 script = Cyrl
-status = unmeasured
+status = indicative
 include = kaa
 decimal = пүтин
 minus = минус
+
+[text]
+// 5-ши, 6-шы: the number is an ordinal, its ending is not read twice
+0 > н / {digit}-_ш(и|ы)~{letter}
 
 [classes]
 YV = а ә о ө у ү ы и е э ё ю я
 
 [pre]
+нши > 0 / #_#
+ншы > 0 / #_#
 ё > йо
 ю > йу
 я > йа
@@ -24,7 +30,7 @@ YV = а ә о ө у ү ы и е э ё ю я
 ғ > ɣ
 д > d
 е > e
-е > je / #_
+е > je / #_ | [ъь]_
 ж > ʒ
 з > z
 и > i

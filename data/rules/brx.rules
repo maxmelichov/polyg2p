@@ -2,7 +2,8 @@
 // Sources: en.wikipedia.org Boro_language_(India) (read 2026-12-22): sounds, plain unreleased stops at the end of a
 // syllable. The letter values come from comparing the number words of AI4Bharat indic-numtowords (MIT) with the
 // transcriptions of A. Brahma and S. R. Sharma in E. Chan, "Numeral Systems of the World's Languages". The loss of the
-// inherent vowel and the stress are not from a source. Symbols: Unicode CLDR.
+// inherent vowel and the stress are not from a source. The apostrophe
+// stands where the vowel is said (दʼ 6, dɔ in A. Brahma's list). Symbols: Unicode CLDR.
 // Six vowels i e a ɔ u ɯ. The letters have their own values: अ and the inherent vowel are ɔ, ओ is ɯ, ऐ ɯi, औ ɯu, ं ŋ, ज z.
 // The inherent vowel is dropped at the end and between VC and CV; an apostrophe says that it is read (बरʼ bɔɾɔ).
 // The two tones are not written and are not added.
@@ -10,7 +11,7 @@ name = Bodo
 alias = brx-in boro bodo
 script = Deva
 thousands = ,
-status = unmeasured
+status = indicative
 apostrophe = ʼ
 
 [classes]
@@ -196,3 +197,13 @@ $ = डलार
 € = इउरʼ
 £ = पाउण्ड
 ¥ = येन
+
+[units]
+// words: no source found for this language, borrowed: the Hindi words (Unicode CLDR, hi)
+km = किलोमीटर
+m = मीटर
+cm = सेंटीमीटर
+mm = मिलीमीटर
+kg = किलोग्राम
+g = ग्राम
+l = लीटर

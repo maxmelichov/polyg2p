@@ -1,0 +1,29 @@
+# type	input	expected text	source
+# 3: fewer than two confirmed forms (see data/signs)
+1	−12 °C	සෙල්සියස් අංශක ඍණ දොළහ	CLDR annotation -; CLDR units si
+1	≥ 18	දහඅට හෝ ඊට වැඩි	siwiki "10 හෝ ඊට වැඩි"
+1	#7	අංක හත	siwiki "1938 අංක 39", "නාමාවලි අංකය 277587"
+1	5 °F	ෆැරන්හයිට් අංශක පහ	CLDR units si
+2	23/09	සැප්තැම්බර් විසි තුන	CLDR dates si; siwiki "4 පෙබරවාරි 1948", "ඔක්තෝබර් 24"
+2	2026-12-01	දෙදහස් විසි හය දෙසැම්බර් එක	CLDR dates si; siwiki "4 පෙබරවාරි 1948", "ඔක්තෝබර් 24"
+2	15/09/2026	දෙදහස් විසි හය සැප්තැම්බර් පහළොව	CLDR dates si; siwiki "4 පෙබරවාරි 1948", "ඔක්තෝබර් 24"
+2	01/07-30/09	ජූලි එක සිට සැප්තැම්බර් තිහ දක්වා	siwiki "1815 සිට 1948 දක්වා"; siwiki "4 පෙබරවාරි 1948", "ඔක්තෝබර් 24"
+4	v2.4.1	v දෙක තිත හතර තිත එක	program
+4	3.5	තුන දශම පහ	program
+4	3.10.2	තුන තිත දහය තිත දෙක	program
+5	12-18	දොළහ සිට දහඅට දක්වා	siwiki "1815 සිට 1948 දක්වා"
+5	3 m × 4 m	මීටර් තුන ගුණ කිරීම මීටර් හතර	program; CLDR units (metre)
+6	B12	B දොළහ	number words of the program; letters stay
+6	AB-0471-Z	AB බිංදුව හතර හත එක Z	a group that begins with zero digit by digit; hyphen silent
+7	07700 900123	බිංදුව හත හත බිංදුව බිංදුව නවය බිංදුව බිංදුව එක දෙක තුන	digit by digit; digit words of the program
+7	020 7946 0018	බිංදුව දෙක බිංදුව හත නවය හතර හය බිංදුව බිංදුව එක අට	digit by digit; digit words of the program
+8	deploy.sh	deploy තිත SH	program
+8	/var/log/app	ස්ලෑෂ් var ස්ලෑෂ් log ස්ලෑෂ් app	program
+9	€3.5bn	යුරෝ බිලියන තුන දශම පහ	CLDR numbers si (long); siwiki "මිලියන 22"; CLDR currencies (euro)
+9	$1.5M	ඩොලර් මිලියන එක දශම පහ	CLDR numbers si (long); siwiki "මිලියන 22"; currency word of the program
+9	½	බාගය	program
+10	ක්‍රි.පූ.	ක්‍රිස්තු පූර්ව	CLDR eras, units, currencies si
+10	ක්‍රි.ව.	ක්‍රිස්තු වර්ෂ	CLDR eras, units, currencies si
+10	රු.	රුපියල්	CLDR eras, units, currencies si
+11	කිලෝමීටර් 5	කිලෝමීටර් පහ	CLDR units (long)
+11	කිලෝමීටර් 12	කිලෝමීටර් දොළහ	CLDR units (long)

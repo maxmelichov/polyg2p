@@ -15,7 +15,7 @@ sy, hiatus glides ija/uwa, n before palatal affricates, stress).
 | set | polyg2p word acc | polyg2p PER | espeak word acc | espeak PER |
 |---|---|---|---|---|
 | top 20k frequent words found in the gold, frequency-weighted (8 250 words) | **99.6%** | **0.5%** | 88.4% | 2.8% |
-| every gold word (`--all`), uniform weights | **91.6%** | **1.5%** | 78.8% | |
+| every gold word (`--all`), uniform weights (2026-12-23) | **91.7%** | **1.5%** | 78.8% | |
 
 2026-12-22: `--all` 90.6% -> 91.6% (273 words gained, 82 lost) by reading `e` as taling in learned words, recognised by their
 ending (`reduksi`, `turbulensi`, `degenerasi`, `stasioner`); `er` before a vowel stays schwa (`koperasi`). Development scores.
@@ -35,7 +35,8 @@ is right about three times out of four.
   symbols; `ç` is what espeak writes for sy), `y` -> `j`, `q` -> `k`,
   `x` -> `ks`, `v f z` kept (`vˈidɛo`, `zˈaman`), `sh ch th dh bh gh ph`
   -> `ç tʃ t d b ɡ f` (loans and old spelling: Yudhoyono, Thamrin, Soekarno
-  with `oe` -> `u`), doubled consonants -> one (`ˈalah`), `nny` keeps
+  with `oe` -> `u`), `c` before a stop, a nasal or `s`, and `ck` -> `k` (names: Auckland, Rockhampton; EYD V,
+  "Serapan Umum", rule 11: English c before a consonant is k; `cr cl` stay `tʃ`), doubled consonants -> one (`ˈalah`), `nny` keeps
   the n (`laɪnɲa`). Final k stays `k` (espeak); the gold's `ʔ` is folded.
 - **Vowels**: `ai au` -> `aɪ aʊ` (one syllable, as espeak counts them;
   `oi` is two), other sequences are hiatus (`dˈia`, `kəluˈarɡa`, `sˈaat`),
@@ -45,7 +46,7 @@ is right about three times out of four.
      up to three derivational prefixes peeled (`memper- diper- ber- ter-
      per- me(m/n/ng/ny)- pe(m/n/ng/ny/l)- ke- se- di-`), is looked up in
      `E_TABLE` (stems with their e-pattern; `=`-keys match whole words only,
-     so `=beri` is `bɛri` but `berikan` is `bərikan`);
+     so `=desak` is `dɛsak`);
   2. otherwise prefix e's are schwa and the stem follows rules:
      non-final `e` is schwa unless the stem looks foreign (onset cluster
      `pr tr kr st sp…`, obstruent cluster after e `kn kt ks pt`, letters
@@ -106,3 +107,13 @@ is right about three times out of four.
   Indonesian letter values, like espeak.
 - Stress on `-nya`/`-lah` forms follows the whole word (`rumˈahɲa`), as
   espeak does; some speakers keep the stem stress.
+
+## 2026-12-23
+
+- `abad XX` abad kedua puluh, `Perang Dunia II` Perang Dunia Kedua, I is pertama (id.wikipedia.org Angka_Romawi). After a title (`Paus Yohanes Paulus II`, `Ratu Elizabeth II`) and in
+  `Hamengkubuwono X` the number is an ordinal too (https://www.gramedia.com/literasi/angka-romawi/).
+- `ê` and `ĕ` in the text are ə, `é è` the e sounds, whatever the word list says (EYD V, https://ejaan.kemendikdasmen.go.id/eyd/penggunaan-huruf/huruf-vokal/).
+
+## 2026-12-23: faults of the text pass
+
+E table checked against Wiktionary: beri and perang have ə (they stood as e); merah, hebat, tempe have e.

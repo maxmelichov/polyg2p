@@ -280,7 +280,7 @@ const RESPELL: &[(&str, &str)] = &[
 ];
 
 /// Abbreviations read as words.
-const ABBREV: &[(&str, &str)] = &[
+pub(crate) const ABBREV: &[(&str, &str)] = &[
     ("km", "kilometrů"), ("cm", "centimetrů"), ("mm", "milimetrů"), ("kg", "kilogramů"), ("tzv", "takzvaný"),
     ("tj", "to jest"), ("tzn", "to znamená"), ("mgr", "magistr"), ("dr", "doktor"), ("sv", "svatý"),
     ("např", "například"), ("atd", "a tak dále"), ("apod", "a podobně"), ("mld", "miliard"), ("kč", "korun"),

@@ -1,0 +1,12 @@
+# type	input	expected text	source
+1	5 ± 2	ಐದು ಪ್ಲಸ್ ಅಥವಾ ಮೈನಸ್ ಎರಡು	ordinary usage
+1	5 ‰	ಸಾವಿರಕ್ಕೆ ಐದು	CLDR units kn
+2	31/12	ಡಿಸೆಂಬರ್ ಮೂವತ್ತೊಂದು	CLDR dates kn
+3	12:15	ಹನ್ನೆರಡು ಗಂಟೆ ಹದಿನೈದು ನಿಮಿಷ	knwiki "6 ಗಂಟೆ 24 ನಿಮಿಷ"
+4	25,000	ಇಪ್ಪತ್ತೈದು ಸಾವಿರ	CLDR numbers kn; number words of the program
+6	E-30-B	E ಮೂವತ್ತು B	number words of the program; hyphen silent
+7	020 881 4406	ಸೊನ್ನೆ ಎರಡು ಸೊನ್ನೆ ಎಂಟು ಎಂಟು ಒಂದು ನಾಲ್ಕು ನಾಲ್ಕು ಸೊನ್ನೆ ಆರು	digit by digit; digit words of the program
+8	name@site.co.uk	name ಅಟ್ site ಡಾಟ್ co ಡಾಟ್ uk	program
+9	1/4	ಕಾಲು	program
+10	ಕ್ರಿ.ಶ.	ಕ್ರಿಸ್ತ ಶಕ	CLDR eras, units, currencies kn
+11	5ನೇ	ಐದನೇ	CLDR ordinals kn

@@ -16,8 +16,8 @@ CLDR; ᱟᱨ as in Wiktionary and Tatoeba.
 
 No notation is folded beyond the evaluator's own. espeak-ng has no Santali voice. Text in Bengali, Odia, Devanagari or
 Latin letters is not covered. Known gaps: `ᱦ` between vowels, a glottal stop for some speakers; the stress (second
-syllable) is not measured; there is no word for the decimal point,
-minus and %, for want of a source; not checked by a native speaker.
+syllable) is not measured; per cent is `ᱥᱟᱭᱠᱚᱲᱟ`, after the number, as in sat.wikipedia.org; there is no word for the decimal point
+and minus, for want of a source; not checked by a native speaker.
 
 Scored once at commit cef7047; changed since: words for symbols, decimal and minus that had been written
 from memory now follow the sources above or are gone; dev 89.1% -> 89.1%. Test not rerun.

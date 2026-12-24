@@ -1,0 +1,12 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+plus	na		data/rules/run.rules
+amp	na		data/rules/run.rules
+thousands	.		CLDR 50 common/main/rn.xml
+date_order	dmy		CLDR 50 common/main/rn.xml
+date_form	{d} {month}[ {year}]		CLDR 50 common/main/rn.xml
+months	Nzero;Ruhuhuma;Ntwarante;Ndamukiza;Rusama;Ruheshi;Mukakaro;Nyandagaro;Nyakanga;Gitugutu;Munyonyo;Kigarama		CLDR 50 common/main/rn.xml
+weekdays	mbe=Ku wa mbere;kab=Ku wa kabiri;gtu=Ku wa gatatu;kan=Ku wa kane;gnu=Ku wa gatanu;gnd=Ku wa gatandatu;cu=Ku w’indwi		CLDR 50 common/main/rn.xml
+abbr	Mb.Y.=Mbere ya Yezu;Ny.Y=Nyuma ya Yezu	eras	CLDR 50 common/main/rn.xml
+usd	Idolari ry’abanyamerika		CLDR 50 common/main/rn.xml
+eur	Iyero		CLDR 50 common/main/rn.xml
+gbp	Ipawundi ryo mu Bwongereza		CLDR 50 common/main/rn.xml

@@ -1,0 +1,87 @@
+// Ogea or Erima (Madang Province, Papua New Guinea), the spelling of the New Testament.
+// Sources: Wikipedia "Ogea language" (consonants and vowels in IPA; w is β before e); J. Z'graggen's words in phonetic notation in the ASJP Database, "Erima", beside the same words in the texts: etenga one, ŋ;
+// unyi name, ɲ; ji I, dʒ; magana eye, ɡ; beele hear, mb.
+// ng is ŋ, ngg ŋɡ, ny ɲ, j dʑ; f is a sound of the texts and of the word list that the consonant chart does not have. Vowels written twice are long.
+// The prenasalised mb nd of the language are mostly written b d and cannot be told from plain b d; nasal vowels are not written. Stress is not described in the sources opened.
+// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Ogea (Erima)
+alias = ogea erima
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > a
+aa > aː
+e > e
+ee > eː
+i > i
+ii > iː
+o > o
+oo > oː
+u > u
+uu > uː
+b > b
+d > d
+f > f
+g > ɡ
+h > h
+j > d͡ʑ
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+ngg > ŋ ɡ
+ny > ɲ
+p > p
+r > r
+s > s
+t > t
+w > w
+w > β / _e
+y > j
+- > 0
+// letters that occur only in names and loanwords
+c > k
+q > k
+v > v
+x > ks
+z > z
+
+[stress]
+none
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

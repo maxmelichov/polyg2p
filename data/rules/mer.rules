@@ -1,0 +1,152 @@
+// Meru (Kĩmĩrũ, Kenya), the spelling with ĩ ũ, Imenti dialect.
+// Sources: Wikipedia "Meru language" (alphabet, sounds, β ɣ for b g between vowels); the letter notes of B. G. Mungania in Chan's "Numeral Systems of the
+// World's Languages" (Numeralbank copy), "Meru": ĩ is e, e ɛ, o ɔ, ũ o, u u, j d͡ʒ, and his IPA, which gives th ð, r ɾ, ny ɲ.
+// The table of Wikipedia calls c and j palatal stops (c ɟ); j is d͡ʒ in Mungania's IPA, and c is read as its voiceless partner t͡ʃ.
+// ng' is ŋ, ng ŋɡ. ĩ ũ typed as î û or ï ü are read too. A double vowel is long. The letters f l p q s v x z are for foreign words.
+// Tone is not in the spelling and is not written.
+// Numbers: Mungania and J. K. Ataya, same place, to 100, 200, 1000 and 2000; 300 to 900 with the prefix ja- of magana jaĩrĩ 200 and jaanaana 800. Zero and
+// the million are the English loans.
+name = Meru
+alias = kimeru kimiiru imenti mer-ke
+script = Latn
+apostrophe = ʼ
+status = unmeasured
+thousands = ,
+numbers = sw
+
+[classes]
+V = a e i ĩ î ï o u ũ û ü
+
+[pre]
+[’ʼ‘ʻꞌ`] > '
+ng' > ŋ
+' > 0
+
+[map]
+a > a
+e > ɛ
+i > i
+[ĩîï] > e
+o > ɔ
+u > u
+[ũûü] > o
+aa > aː
+ee > ɛː
+ii > iː
+ĩĩ > eː
+îî > eː
+ïï > eː
+oo > ɔː
+uu > uː
+ũũ > oː
+ûû > oː
+üü > oː
+b > b
+b > β / {V}_{V}
+b > β / {V}_[wy]
+c > t͡ʃ
+ch > t͡ʃ
+d > d
+g > ɡ
+g > ɣ / {V}_{V}
+g > ɣ / {V}_[wy]
+h > h
+j > d͡ʒ
+k > k
+m > m
+n > n
+n > ŋ / _[kg]
+ny > ɲ
+ŋ > ŋ
+r > ɾ
+t > t
+th > ð
+w > w
+y > j
+// foreign words
+f > f
+l > l
+p > p
+q > k
+s > s
+sh > ʃ
+v > v
+x > ks
+z > z
+
+[post]
+n > ɲ / _(t͡ʃ|d͡ʒ)
+
+[stress]
+none
+
+[num]
+%spellout
+0: ziro
+1: ĩmwe
+2: ijĩrĩ
+3: ithatũ
+4: inya
+5: ithaano
+6: ithanthatũ
+7: mũgwanja
+8: inyaanya
+9: kenda
+10: ĩkũmi[ na >>]
+20: mĩrongo <%mi<[ na >>]
+100: ĩgana[ na >>]
+200: magana <%ma<[ na >>]
+1000: ngiri ĩmwe[ na >>]
+2000: ngiri <<[ na >>]
+1000000: milioni ĩmwe[ na >>]
+2000000: milioni <<[ na >>]
+%mi
+2: ĩĩrĩ
+3: ĩthatũ
+4: ĩna
+5: ĩthaano
+6: ĩthanthatũ
+7: mũgwanja
+8: ĩnaana
+9: kenda
+%ma
+2: jaĩrĩ
+3: jathatũ
+4: jana
+5: jathaano
+6: jathanthatũ
+7: mũgwanja
+8: janaana
+9: kenda
+
+[symbols]
+& = na
++ = na
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

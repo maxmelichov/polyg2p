@@ -1,0 +1,186 @@
+// Gonja (Ghana), current spelling.
+// Sources: Hartell (ed.), "Alphabets of Africa" (UNESCO 1993), page Gonja (every letter with its sound); Wikipedia "Gonja language" (alphabet, ch, sh).
+// Tone is not in the spelling; a written mark is read (˥ acute, ˩ grave), nothing is guessed.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Gonja", in the spelling.
+// 0 and the numbers from a million on are read in English; this is our choice, no source for the language says so.
+name = Gonja
+alias = ngbanya ngbanyato guan-gonja gjn-gh
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-gb
+
+[classes]
+V = a e ɛ i o ɔ u
+T = 1 2 3 4 5
+C = b c d f g h j k l m n ŋ p q r s t v x z
+
+[pre]
+[ͻᴐ] > ɔ
+[εԑ] > ɛ
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+ń > n1
+ḿ > m1
+́ > 1
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+ǹ > n3
+̀ > 3
+ā > a2
+ē > e2
+ī > i2
+ō > o2
+ū > u2
+̄ > 2
+ǎ > a4
+ě > e4
+ǐ > i4
+ǒ > o4
+ǔ > u4
+̌ > 4
+â > a5
+ê > e5
+î > i5
+ô > o5
+û > u5
+̂ > 5
+['’ʼ‘] > 0
+
+[map]
+1 > ˥
+2 > ˧
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+// a nasal before a consonant at the beginning of the word, or alone, is a syllable
+n > ŋ̩ / #_[kg]
+m > m̩ / #_{C} | #_# | _{T}
+n > n̩ / #_{C} | #_# | _{T}
+// letters
+a > a
+aa > aː
+e > e
+ee > eː
+ɛ > ɛ
+ɛɛ > ɛː
+i > i
+ii > iː
+o > o
+oo > oː
+ɔ > ɔ
+ɔɔ > ɔː
+u > u
+uu > uː
+b > b
+c > k
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+gb > ɡ͡b
+h > h
+j > d͡ʒ
+k > k
+kp > k͡p
+l > l
+m > m
+n > n
+n > ŋ / _[kg]
+ny > ɲ
+ŋ > ŋ
+ŋm > ŋ͡m
+p > p
+q > k
+r > r
+s > s
+sh > ʃ
+t > t
+v > v
+w > w
+x > ks
+y > j
+z > z
+
+[stress]
+none
+
+[num]
+%card
+1: ako
+2: anyɔ
+3: asa
+4: ana
+5: anu
+6: ashe
+7: ashunu
+8: aburuwa
+9: akpana
+10: kudu
+11: kudu kiko
+12: kudu >>
+20: adu<<
+21: adu<< kiko
+22: adu<< >>
+30: adu<<
+31: adu<< kiko
+32: adu<< >>
+40: adu<<
+41: adu<< kiko
+42: adu<< >>
+50: adu<<
+51: adu<< kiko
+52: adu<< >>
+60: adu<<
+61: adu<< kiko
+62: adu<< >>
+70: adu<<
+71: adu<< kiko
+72: adu<< >>
+80: adu<<
+81: adu<< kiko
+82: adu<< >>
+90: adu<<
+91: adu<< kiko
+92: adu<< >>
+100: kelafa[ nɛ >>]
+200: alafa <<[ nɛ >>]
+1000: kigbiŋ[ nɛ >>]
+2000: ŋigbiŋ <<[ nɛ >>]
+
+[symbols]
+& = nɛ
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

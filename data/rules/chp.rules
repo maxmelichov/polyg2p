@@ -1,0 +1,200 @@
+// Chipewyan (Dënesųłiné Yatié; Northwest Territories, Saskatchewan, Alberta, Manitoba) in the standard spelling: ogonek = nasal vowel, acute
+// accent = high tone, no mark = low tone; a doubled vowel is long, ɂ or ' the glottal stop, a letter + ' an ejective.
+// Sources: Wikipedia "Chipewyan language" (letters with IPA, vowels, tone); South Slave Divisional Education Council, "Chipewyan Dictionary"
+// (alphabet chart, number words up to a million). The numbers 21 to 29 after Chan's "Numeral Systems of the World's Languages" (Numeralbank copy),
+// "Chipewyan"; 31 to 99 follow their pattern.
+// b d g j dz dl ddh gw are voiced in this language. x is the older letter for hh, [χ]. Tones are Chao letters at the end of the syllable.
+name = Chipewyan
+alias = dene-suline denesuline
+script = Latn
+thousands = ,
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+C = b p d ɡ ʔ m n f v t k tʰ pʰ kʰ tʼ kʼ ɡʷ kʷʰ kʷʼ d͡z t͡sʰ t͡sʼ d͡ʒ t͡ʃʰ t͡ʃʼ d͡ɮ t͡ɬʰ t͡ɬʼ d͡ð t͡θʰ t͡θʼ θ ð s z ʃ ʒ ɬ l ʁ ʁʷ χ χʷ h j w ɾ
+O = b p d ɡ ʔ m n f v t k tʰ pʰ kʰ tʼ kʼ ɡʷ kʷʰ kʷʼ d͡z t͡sʰ t͡sʼ d͡ʒ t͡ʃʰ t͡ʃʼ d͡ɮ t͡ɬʰ t͡ɬʼ d͡ð t͡θʰ t͡θʼ θ ð s z ʃ ʒ ɬ l ʁ ʁʷ χ χʷ h ɾ
+T = ˥˩ ˩˥ ˥ ˩
+
+[pre]
+[ɂʔɁꞌ] > ʼ
+ı̨ > į
+ı̀ > ì
+ı́ > í
+ı > i
+
+[map]
+a > a˩
+á > a˥
+aa > aː˩
+áá > aː˥
+aá > aː˩˥
+áa > aː˥˩
+ą > ã˩
+ą́ > ã˥
+ąą > ãː˩
+ą́ą́ > ãː˥
+ąą́ > ãː˩˥
+ą́ą > ãː˥˩
+e > ɛ˩
+é > ɛ˥
+ee > ɛː˩
+éé > ɛː˥
+eé > ɛː˩˥
+ée > ɛː˥˩
+ę > ɛ̃˩
+ę́ > ɛ̃˥
+ęę > ɛ̃ː˩
+ę́ę́ > ɛ̃ː˥
+ęę́ > ɛ̃ː˩˥
+ę́ę > ɛ̃ː˥˩
+i > i˩
+í > i˥
+ii > iː˩
+íí > iː˥
+ií > iː˩˥
+íi > iː˥˩
+į > ĩ˩
+į́ > ĩ˥
+įį > ĩː˩
+į́į́ > ĩː˥
+įį́ > ĩː˩˥
+į́į > ĩː˥˩
+o > o˩
+ó > o˥
+oo > oː˩
+óó > oː˥
+oó > oː˩˥
+óo > oː˥˩
+ǫ > õ˩
+ǫ́ > õ˥
+ǫǫ > õː˩
+ǫ́ǫ́ > õː˥
+ǫǫ́ > õː˩˥
+ǫ́ǫ > õː˥˩
+u > u˩
+ú > u˥
+uu > uː˩
+úú > uː˥
+uú > uː˩˥
+úu > uː˥˩
+ų > ũ˩
+ų́ > ũ˥
+ųų > ũː˩
+ų́ų́ > ũː˥
+ųų́ > ũː˩˥
+ų́ų > ũː˥˩
+ë > e˩
+ë́ > e˥
+ëë > eː˩
+ë́ë́ > eː˥
+ëë́ > eː˩˥
+ë́ë > eː˥˩
+ę̈ > ẽ˩
+ę̈́ > ẽ˥
+ę̈ę̈ > ẽː˩
+ę̈́ę̈́ > ẽː˥
+ę̈ę̈́ > ẽː˩˥
+ę̈́ę̈ > ẽː˥˩
+b > b
+c > kʰ
+ch > t͡ʃʰ
+chʼ > t͡ʃʼ
+d > d
+ddh > d͡ð
+dh > ð
+dl > d͡ɮ
+dz > d͡z
+f > f
+g > ɡ
+gh > ʁ
+ghw > ʁʷ
+gw > ɡʷ
+h > h
+hh > χ
+hhw > χʷ
+j > d͡ʒ
+k > kʰ
+kʼ > kʼ
+kw > kʷʰ
+kwʼ > kʷʼ
+l > l
+ł > ɬ
+m > m
+n > n
+p > pʰ
+q > kʰ
+r > ɾ
+s > s
+sh > ʃ
+t > tʰ
+tʼ > tʼ
+th > θ
+tl > t͡ɬʰ
+tlʼ > t͡ɬʼ
+tł > t͡ɬʰ
+tłʼ > t͡ɬʼ
+ts > t͡sʰ
+tsʼ > t͡sʼ
+tth > t͡θʰ
+tthʼ > t͡θʼ
+v > v
+w > w
+x > χ
+y > j
+z > z
+zh > ʒ
+ʼ > ʔ
+- > 0
+
+[stress]
+none
+
+[final]
+// a consonant before j or w begins the next syllable
+{T}{C} > {C:2}{T:1} / _# | _{O}
+
+[num]
+%card
+0: dódí
+1: ɂįłághe
+2: náke
+3: taghe
+4: dįghį
+5: sǫlághe
+6: kʼétaghe
+7: łaisdį
+8: kʼédį
+9: łǫ́ką
+10: łóna
+11: ɂįłághadhel
+12: nákadhel
+13: taghadhel
+14: dįądhel
+15: sǫládhel
+16: kʼétadhel
+17: łaisdįadhel
+18: kʼédįadhel
+19: łǫ́kądhel
+20: nóna[s>%u>]
+30: tona[s>%u>]
+40: dįona[s>%u>]
+50: sǫlóna[s>%u>]
+60: kʼétona[s>%u>]
+70: łaisdįona[s>%u>]
+80: kʼédįona[s>%u>]
+90: łǫ́kǫ́ná[s>%u>]
+100: łónona[ >>]
+200: nónona[ >>]
+300: tonona[ >>]
+400: dįonona[ >>]
+500: sǫlónona[ >>]
+600: kʼétonona[ >>]
+700: łaisdįonona[ >>]
+800: kʼédįonona[ >>]
+900: łǫ́konǫ́ná[ >>]
+1000: << limíl[ >>]
+1000000: << limëlyǫ[ >>]
+%u
+1: łághe
+2: =%card=

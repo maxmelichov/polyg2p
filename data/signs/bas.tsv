@@ -1,0 +1,10 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+amp	ni		data/rules/bas.rules
+date_order	dmy		CLDR 50 common/main/bas.xml
+date_form	{d} {month}[ {year}]		CLDR 50 common/main/bas.xml
+months	Kɔndɔŋ;Màcɛ̂l;Màtùmb;Màtop;M̀puyɛ;Hìlòndɛ̀;Njèbà;Hìkaŋ;Dìpɔ̀s;Bìòôm;Màyɛsèp;Lìbuy li ńyèe		CLDR 50 common/main/bas.xml
+weekdays	nja=ŋgwà njaŋgumba;uum=ŋgwà ûm;ŋge=ŋgwà ŋgê;mbɔ=ŋgwà mbɔk;kɔɔ=ŋgwà kɔɔ;jon=ŋgwà jôn;nɔy=ŋgwà nɔ̂y		CLDR 50 common/main/bas.xml
+abbr	b.Y.K=bisū bi Yesù Krǐstò;m.Y.K=i mbūs Yesù Krǐstò	eras	CLDR 50 common/main/bas.xml
+usd	Dɔla àmerkà		CLDR 50 common/main/bas.xml
+eur	Èrô		CLDR 50 common/main/bas.xml
+gbp	Stɛrlìŋ ŋgìsì		CLDR 50 common/main/bas.xml

@@ -1,0 +1,160 @@
+// Shilluk (Dhøg Cøllø; South Sudan) in the SIL spelling: th dh nh = dental [t̪ d̪ n̪], ny = [ɲ], ng = [ŋ], c = [t͡ʃ], j = [d͡ʒ], y = [j].
+// Vowels: five pairs, retracted ɪ ɛ a ɔ ʊ and advanced i e ʌ o u. The plain letters i e a ø o are read as the retracted ones, ï ë ä ö u as the advanced.
+// Sources: French Wikipedia "Shilluk (langue)" (letters of the SIL alphabet, ø = ɔ, consonants after Gilley 1992); Remijsen, Ayoker and Mills,
+// "Shilluk", JIPA 41, 2011 (vowel pairs, final stops voiceless before a pause, no longer consonant for a doubled one); L. Gilley's number words
+// (Numeralbank copy of E. Chan, "Numeral Systems of the World's Languages"; no word for a million there: read as a thousand thousands).
+// No opened page states which letter of a pair is which: it follows from words given in sounds there and in letters in the Shilluk text of the
+// Declaration of Human Rights (ji = [ɟɪ] people, ákyel = [akjɛl] one, wïj- = [wij-] head, wun = [wun] you, the prefix ó- = [ʊ]).
+// Stops at the end of a word are written b d dh j g or p t th c k and are voiceless. The few tones that are written (á à) are left out.
+// 0 is read in English; this is our choice, no source for the language says so.
+name = Shilluk
+alias = collo dhok-collo shk-ss
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-gb
+
+[classes]
+V = a e i o u ä ë ï ö ø ü
+
+[pre]
+[’ʼ‘`ꞌ] > '
+[áàâ] > a
+[éèê] > e
+[íìî] > i
+[óòô] > o
+[úùû] > u
+ǿ > ø
+[̀́̂̄] > 0
+
+[map]
+a > a
+e > ɛ
+i > ɪ
+o > ʊ
+ø > ɔ
+u > u
+ä > ʌ
+ë > e
+ï > i
+ö > o
+ü > u
+aa > aː
+ee > ɛː
+ii > ɪː
+oo > ʊː
+øø > ɔː
+uu > uː
+ää > ʌː
+ëë > eː
+ïï > iː
+öö > oː
+üü > uː
+b > b
+bb > b
+c > t͡ʃ
+cc > t͡ʃ
+d > d
+dd > d
+dh > d̪
+dhh > d̪
+f > f
+g > ɡ
+gg > ɡ
+h > h
+j > d͡ʒ
+jj > d͡ʒ
+k > k
+kk > k
+l > l
+ll > l
+m > m
+mm > m
+n > n
+nn > n
+ng > ŋ
+ngg > ŋ
+nh > n̪
+nhh > n̪
+ny > ɲ
+nyy > ɲ
+p > p
+pp > p
+r > r
+rr > r
+s > s
+t > t
+tt > t
+th > t̪
+thh > t̪
+v > v
+w > w
+ww > w
+y > j
+yy > j
+// letters of foreign names
+q > k
+x > ks
+z > z
+' > 0
+- > 0
+
+[post]
+b > p / _#
+d > t / _#
+d̪ > t̪ / _#
+d͡ʒ > t͡ʃ / _#
+ɡ > k / _#
+
+[stress]
+none
+
+[num]
+%card
+1: akyel
+2: aryew
+3: adäk
+4: angwen
+5: abïc
+6: abïkyel
+7: abïryew
+8: abïdek
+9: abïngwen
+10: pyaar[ wïje da >>]
+20: pyaar <<[ wïje da >>]
+100: mïye[ >>]
+200: mïï <<[ >>]
+1000: alïb[ >>]
+2000: alïba <<[ >>]
+
+[symbols]
+& = ki
++ = ki
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

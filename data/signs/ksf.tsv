@@ -1,0 +1,10 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+amp	rɨ̀		data/rules/ksf.rules
+date_order	dmy		CLDR 50 common/main/ksf.xml
+date_form	{d} {month}[ {year}]		CLDR 50 common/main/ksf.xml
+months	ŋwíí a ntɔ́ntɔ;ŋwíí akǝ bɛ́ɛ;ŋwíí akǝ ráá;ŋwíí akǝ nin;ŋwíí akǝ táan;ŋwíí akǝ táafɔk;ŋwíí akǝ táabɛɛ;ŋwíí akǝ táaraa;ŋwíí akǝ táanin;ŋwíí akǝ ntɛk;ŋwíí akǝ ntɛk di bɔ́k;ŋwíí akǝ ntɛk di bɛ́ɛ		CLDR 50 common/main/ksf.xml
+weekdays	lǝn=lǝndí;maa=maadí;mɛk=mɛkrɛdí;jǝǝ=jǝǝdí;júm=júmbá;sam=samdí;sɔ́n=sɔ́ndǝ		CLDR 50 common/main/ksf.xml
+abbr	unknown	cut short in CLDR	CLDR 50 common/main/ksf.xml
+usd	mɔni mǝ á amɛrika		CLDR 50 common/main/ksf.xml
+eur	mɔni mǝ á pɛrɛsǝ́		CLDR 50 common/main/ksf.xml
+gbp	mɔni mǝ á ingɛrís		CLDR 50 common/main/ksf.xml

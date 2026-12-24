@@ -95,3 +95,11 @@ o pe ky ɛʁ ɛs te y ve dubləve iks iɡʁɛk zɛd`.
 
 With `collapse_raw` (nasal vowels kept distinct from oral ones, added after the
 main evaluation): polyg2p 98.9% / PER 0.7%, espeak-ng 97.7% / PER 1.9%.
+
+## 2026-12-23
+
+- `OMS ONG OCDE IRM ENS ISS ARN UMP AOC IUT AMP` are said by letters (`ˌoˌɛmˈɛs`; Wiktionnaire); `L'OR`, `D'UN`, `L'AN` in capitals are words. `1000e` is `miljˈɛm`.
+
+## 2026-12-23: faults of the text pass
+
+USA and URSS are said by their letters; `3,50 €` is trois euros cinquante.

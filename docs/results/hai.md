@@ -4,9 +4,10 @@ Kaigani (Alaskan) Haida in the ANLC spelling: g̱ x̱ are the pharyngeals ʕ ħ,
 
 The gold is letters and two or three words: the score checks the letter table only.
 
-Numbers: published forms up to 900 and 1,000 to 4,000; 700 and 800 are corrected to the regular pattern (one source has a gap there), the rest follows the pattern. No word for zero.
+Numbers: 1 to 19, the tens, 100 and 1,000 as in the dictionary (`tláalaay sdáng` 20, `táawsan` 1,000); 200 to 900 as ten tens times two and so on (Southern Haida in Chan's list); the multiplier
+of the thousands in the same place are ours. Tens and units are joined with `ʼwáag`, as in the dictionary's `tláalaay sdáng 'wáag hlg̱únahl` (23). No word for zero. The count by twenties (`lagwa uu`) of other lists is not used.
 
-Sources: Wikipedia (Haida language), Omniglot and languagesandnumbers.com.
+Sources: Wikipedia (Haida language); J. Lachler, "Dictionary of Alaskan Haida" (Sealaska Heritage Institute, 2010); E. Chan, "Numeral Systems of the World's Languages".
 
 ## Scores
 
@@ -18,3 +19,5 @@ Gold: hai_wikt. Word accuracy / phone error rate, split by sha256(word) % 5 (202
 | test | 3 | polyg2p | 100.0% / 0.0% | 100.0% / 0.0% |
 
 `*_wikt` sets are transcriptions from the English Wiktionary (CC BY-SA, evaluation only, not in the repo).
+
+0 is read in English; this is our choice, no source for the language says so.

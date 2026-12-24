@@ -1,0 +1,151 @@
+// Jarai (Jrai, Gia Rai; Central Highlands of Vietnam, Cambodia), the Latin alphabet of 40 letters.
+// Sources: Wikipedia "Jarai language" (table of the 40 letters with their values, sample text with its transcription, stress on the last syllable,
+// vowels of the first syllable; after J. Jensen, The Structure of Jarai Clauses and Noun Phrases, 2013, and L. Siu 2009); Vietnamese and Khmer
+// Wikipedia on the language (sounds; the same letters).
+// A breve is a short vowel; at the end of a word it also stands for a last glottal stop (pơpŭ pəˈpuʔ in the transcription), not after another vowel
+// (tơdruă təˈdɾua). Vowels without a breve are long, but short before the last i u o of a diphthong and in the first syllables.
+// âo is aw as in the transcription of hơmâo; â alone is ɨ (table).
+// Not in the spelling: the glottal stop before a first vowel. Not in the sources: a letter for the preglottal m; b d g written for other sounds in Cambodia.
+// Numbers: E. Lee and E. Burnham in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Jarai", to 2000, written with
+// these letters; more hundreds and thousands by the pattern. 0 is the Vietnamese word; the source has none. A million is a thousand thousands.
+name = Jarai
+alias = jrai gia-rai jorai jra-vn jra-kh
+script = Latn
+status = unmeasured
+thousands = .
+numbers = vi
+
+[classes]
+// S = the breve
+V = a e ê i o ô ơ u ư â
+C = b ƀ c č d đ f g h j k l m n ñ p q r s t v w x y z
+
+[pre]
+ă > aS
+ĕ > eS
+ê̆ > êS
+ĭ > iS
+ŏ > oS
+ô̆ > ôS
+ơ̆ > ơS
+ŭ > uS
+ư̆ > ưS
+c̆ > č
+̆ > S
+âo > aSw
+0 > S / {V}_[iuo]S?({C}|#)
+0 > S / {V}_{C}+{V}
+0 > ʔ / #{V}S_# | {C}{V}S_#
+
+[map]
+a > aː
+aS > a
+â > ɨ
+âS > ɨ
+b > b
+ƀ > ɓ
+c > k
+č > t͡ʃ
+ch > t͡ʃ
+d > d
+đ > ɗ
+dj > ʄ
+e > ɛː
+eS > ɛ
+ê > eː
+êS > e
+f > f
+g > ɡ
+h > h
+i > iː
+iS > i
+i > i̯ / {V}S_ | {V}_#
+iS > i̯ / {V}S_ | {V}_#
+i > i̯ / _[aeêoôơuư]
+j > d͡ʒ
+k > k
+kh > kʰ
+l > l
+m > m
+n > n
+ng > ŋ
+nh > ɲ
+ñ > ɲ
+o > ɔː
+oS > ɔ
+o > w / {V}S_ | {V}_#
+ô > oː
+ôS > o
+ơ > əː
+ơS > ə
+p > p
+ph > pʰ
+q > k
+r > ɾ
+s > s
+t > t
+th > tʰ
+u > uː
+uS > u
+u > u̯ / {V}S_ | {V}_#
+uS > u̯ / {V}S_ | {V}_#
+u > u̯ / _[aeêoôơi]
+u > u / _iS?({C}|#)
+ư > ɯː
+ưS > ɯ
+v > v
+w > w
+x > s
+y > j
+z > z
+ʔ > ʔ
+
+[stress]
+final
+
+[num]
+0: không
+1: sa
+2: dua
+3: klâo
+4: pă
+5: rơma
+6: năm
+7: tơjuh
+8: sapăn
+9: duapăn
+10: pluh[ >>]
+20: << pluh[ >>]
+100: ha rơtuh[ >>]
+200: << rơtuh[ >>]
+1000: ha rơbâo[ >>]
+2000/1000: << rơbâo[ >>]
+1000000: << rơbâo rơbâo[ >>]
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

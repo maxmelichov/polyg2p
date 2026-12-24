@@ -1,0 +1,32 @@
+# type	input	expected text	source
+1	−12 °C	хасах арван хоёр Цельсийн хэм	CLDR annotation нэмэх, хасах; program
+1	≥ 18	арван найм ба түүнээс дээш	mnwiki "65 ба түүнээс дээш"
+1	#7	дугаар долоо	mnwiki "дугаар 4"
+1	≤ 30	гуч ба түүнээс доош	CLDR annotation; mnwiki "65 ба түүнээс дээш"
+1	5 °F	таван Фаренгейтын хэм	CLDR units mn
+2	23/09	есдүгээр сарын хорин гурав	CLDR dates mn: y оны MMMMын d; CLDR dates mn
+2	2026-12-01	хоёр мянга хорин зургаан оны арван хоёрдугаар сарын нэг	CLDR dates mn: y оны MMMMын d; CLDR dates mn
+2	15/09/2026	хоёр мянга хорин зургаан оны есдүгээр сарын арван тав	CLDR dates mn: y оны MMMMын d; CLDR dates mn
+3	19:30	арван есөн цаг гучин минут	CLDR units mn
+3	8:00	найман цаг	mnwiki "24 цагаас доош"
+4	v2.4.1	v хоёр цэг дөрөв цэг нэг	program
+4	3.5	гурав цэг тав	CLDR numbers mn: decimal ".", group ","
+4	3.10.2	гурав цэг арав цэг хоёр	program
+5	3 m × 4 m	гурван метр үржих дөрвөн метр	program; CLDR units (metre)
+5	3-2 хожив	гурав хоёр хожив	no word: the two numbers
+6	B12	B арван хоёр	number words of the program; letters stay
+6	AB-0471-Z	AB тэг дөрөв долоо нэг Z	a group that begins with zero digit by digit; hyphen silent
+7	07700 900123	тэг далан долоо тэг тэг есөн зуу зуун хорин гурав	program (groups of two digits); no other source read
+7	020 7946 0018	тэг хорь далан ес дөчин зургаа тэг тэг арван найм	program (groups of two digits); no other source read
+8	deploy.sh	deploy цэг SH	program
+8	/var/log/app	налуу зураас var налуу зураас log налуу зураас app	CLDR annotation
+8	report_final.pdf	report доогуур зураас final цэг pdf	CLDR annotation; program
+9	€3.5bn	гурав цэг таван тэрбум евро	CLDR numbers mn (long); CLDR currencies (euro)
+9	$1.5M	нэг цэг таван сая доллар	CLDR numbers mn (long); currency word of the program
+9	½	хагас	program
+10	№ 5	дугаар тав	mnwiki "дугаар 4"
+10	МЭӨ	манай эриний өмнөх	CLDR eras, units, currencies mn
+10	км	километр	CLDR eras, units, currencies mn
+10	₮	төгрөг	CLDR eras, units, currencies mn
+11	5 минут	таван минут	CLDR units (long); the number in the form before a noun
+11	5-р	тавдугаар	program

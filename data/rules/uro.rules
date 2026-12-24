@@ -1,0 +1,102 @@
+// Ura or Uramät (East New Britain, Papua New Guinea; not the Ura of Vanuatu), the spelling of the New Testament.
+// Sources: Wikipedia "Ura language (Papua New Guinea)" (after Stanton 2007: p t c k and b d ɟ ɡ, m n ɲ ŋ, s l ɾ, vowels i e a ə ɔ u; p t c k are β ɻ ʝ ɣ between vowels; r a trill at
+// the start of a word); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Ura" (number words in IPA: against the spelling sägäk, levaet, ruqa, rhäktäm they give ä = ə, v = β, q = ɣ, rh = ɻ, o = ɔ).
+// v rh q are written for the soft sounds of p t k and are read so wherever they stand; ñ is ɲ, y j, ng ŋ. Stress is not described in the sources opened.
+name = Ura
+alias = uramat uramät ura-png
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a ä e i o u
+C = b c d f g h j k l m n ñ p q r s t v w x y z
+
+[map]
+a > a
+ä > ə
+e > e
+i > i
+o > ɔ
+u > u
+b > b
+d > d
+g > ɡ
+h > h
+j > ɟ
+k > k
+l > l
+m > m
+n > n
+n > ŋ / _k
+ñ > ɲ
+ng > ŋ
+p > p
+q > ɣ
+r > ɾ
+r > r / #_
+rh > ɻ
+s > s
+t > t
+v > β
+y > j
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+w > w
+x > ks
+z > z
+
+[stress]
+none
+
+[num]
+%card
+0: siro
+1: sägäk
+2: udiom
+3: dävaung
+4: levaet
+5: ngärhiyet
+6: ngärhiyet da sägäk
+7: ngärhiyet da udiom
+8: ngärhiyet da dävaung
+9: ngärhiyet da levaet
+10: ngärhiyisem
+11: ngärhiyisem da sägäk
+12: ngärhiyisem da udiom
+13: ngärhiyisem da dävaung
+14: ngärhiyisem da levaet
+15: ngärhiyisem da garaet
+16: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

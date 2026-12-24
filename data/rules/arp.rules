@@ -1,0 +1,152 @@
+// Arapaho (Hinónoʼeitíít; Wyoming and Oklahoma), the present spelling with 3 for θ.
+// Source: Wikipedia "Arapaho language" (tables letter = IPA; doubled vowels are long; b is p before a consonant and at the end; t c k have a puff of air there and before a short
+// vowel with h that closes the syllable; the acute accent is the high tone, two unlike vowels in a row may fall). A vowel without an accent has the normal tone, written ˧.
+// Older books spell otherwise (a, ä, th, d, v, j as in the Gospel of 1903); they are not read.
+// Numbers: A. Cowell in E. Chan, "Numeral Systems of the World's Languages" (transcription, written here in the letters): 1 to 199, 1000 and 2000. No source opened has the other
+// hundreds and thousands, nor a word for 0: these numbers are read in English.
+name = Arapaho
+alias = hinonoeitiit
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+thousands = ,
+numbers = en
+typed = 3:θ
+
+[classes]
+L = b c h k n s t w x y θ '
+
+[pre]
+[’ʼ‘`ʻꞌ] > '
+
+[map]
+i > ɪ˧
+í > ɪ˥
+î > ɪ˥˩
+ii > iː˧
+íí > iː˥
+íi > iː˥˩
+ií > iː˧˥
+îi > iː˥˩
+e > ɛ˧
+é > ɛ˥
+ê > ɛ˥˩
+ee > ɛː˧
+éé > ɛː˥
+ée > ɛː˥˩
+eé > ɛː˧˥
+êe > ɛː˥˩
+o > ɔ˧
+ó > ɔ˥
+ô > ɔ˥˩
+oo > ɔː˧
+óó > ɔː˥
+óo > ɔː˥˩
+oó > ɔː˧˥
+ôo > ɔː˥˩
+u > ʊ˧
+ú > ʊ˥
+û > ʊ˥˩
+uu > uː˧
+úú > uː˥
+úu > uː˥˩
+uú > uː˧˥
+ûu > uː˥˩
+t > tʰ / _{L} | _# | _[ieouíéóú]h({L}|#)
+t > t
+c > t͡ʃʰ / _{L} | _# | _[ieouíéóú]h({L}|#)
+c > t͡ʃ
+k > kʰ / _{L} | _# | _[ieouíéóú]h({L}|#)
+k > k
+b > pʰ / _[ieouíéóú]h({L}|#)
+b > p / _{L} | _#
+b > b
+θ > θ
+s > s
+x > x
+h > h
+n > n
+w > w
+y > j
+' > ʔ
+- > 0
+// letters of names from English
+a > a
+d > d
+f > f
+g > ɡ
+j > d͡ʒ
+l > l
+m > m
+p > p
+q > k
+r > ɻ
+v > v
+z > z
+
+[stress]
+none
+
+[num]
+%card
+1: céésey
+2: níís
+3: nééso
+4: yéín
+5: yooθón
+6: níítootox
+7: níísootox
+8: néésootox
+9: θíʼootox
+10: béteetox
+11: béteetox >%unit>
+20: níísóóʼ[ >%unit>]
+30: néésóóʼ[ >%unit>]
+40: yéíyóóʼ[ >%unit>]
+50: yóóθoyóóʼ[ >%unit>]
+60: níítootósooʼ[ >%unit>]
+70: níísootósooʼ[ >%unit>]
+80: néésootósooʼ[ >%unit>]
+90: θíʼootósooʼ[ >%unit>]
+100: béteetósooʼ[ >>]
+200: =%none=
+1000: béésbéteetósooʼ
+2000: níisbéésbéteetósooʼ
+%unit
+1: cééseiníʼ
+2: níísiiníʼ
+3: néésiiníʼ
+4: yéíniiníʼ
+5: yooθóniiníʼ
+6: níítootóxuuníʼ
+7: níísootóxuuníʼ
+8: néésootóxuuníʼ
+9: θíʼootóxuuníʼ
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

@@ -1,0 +1,86 @@
+// Bangka Malay (Bangka, Indonesia) in the Indonesian spelling of 1972.
+// Source, read 2026-12-23: https://en.wikipedia.org/wiki/Bangka_Malay: which letters write which sounds: ng ŋ, ny ɲ, c t͡ʃ, j d͡ʒ, y j, k ʔ at the end of a root, e both e and ə; "Diphthongs": ay oy aw, ow ey in Pangkalpinang.
+// e, which the spelling does not tell: ə at the end of a word (ade "to have", where Indonesian has ada) and before the last syllable, as mostly in Malay; e in a closed last syllable
+// (paser "sand"). The first and the last are of the page, the middle one is our choice.
+// k at the end of a word is read ʔ; the end of a root inside a longer word cannot be seen.
+// Stress is not spoken of.
+// Numbers: "Numerals" of the same page, column Sungailiat and Pangkalpinang: 1 to 11, 20, 50, 100, 500, 1000, 5000, 100,000, a million; the other tens and hundreds are built like these. 12 to 19 are not there, nor is zero:
+// they are read in Indonesian; this is our choice, no source for the language says so.
+name = Bangka Malay
+alias = bangka-malay malay-bangka
+script = Latn
+numbers = id
+status = unmeasured
+thousands = .
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[pre]
+['’ʼ‘`] > 0
+
+[map]
+a > a
+b > b
+c > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+i > i
+j > d͡ʒ
+k > k
+kh > x
+l > l
+m > m
+n > n
+ng > ŋ
+ny > ɲ
+o > o
+p > p
+q > k
+r > r
+s > s
+sy > ʃ
+t > t
+u > u
+v > f
+w > w
+x > ks
+y > j
+z > z
+e > ə
+e > e / _{C}+#
+e > e / _y | _i
+k > ʔ / {V}_#
+y > i̯ / [aoe]_~{V}
+w > u̯ / [ao]_~{V}
+ai > ai̯ / _#
+au > au̯ / _#
+oi > oi̯ / _#
+
+[stress]
+none
+
+[num]
+%spellout
+1: sikok
+2: due
+3: tige
+4: empat
+5: lime
+6: enam
+7: tujuh
+8: lapan
+9: sembilan
+10: sepuloh
+11: sebelas
+12: =%none=
+20: << puloh[ >>]
+100: seratus[ >>]
+200: << ratus[ >>]
+1000: seribu[ >>]
+2000: << ribu[ >>]
+1000000: sejute[ >>]
+2000000: << jute[ >>]

@@ -65,6 +65,7 @@ cc > t t͡s
 č > t͡ʃ
 čč > t t͡ʃ
 d > t
+d > t / {v}i_e(t)?#
 d > ð / {v}{c}+{v}+_{v}{c}?#
 dd > dː d
 dd > t t / [lrvmŋnđ]ː?_ | {v}iː?_
@@ -76,6 +77,7 @@ dj > ɟ ɟ
 ddj > ɟː ɟ
 đ > ð
 e > e
+e > eː / [aeiou]t_h[tk]
 ea > e a̯
 f > f
 g > k
@@ -136,6 +138,8 @@ stt > s t
 š > ʃ
 t > t
 t > tʰ / #_~[s]
+// loanwords keep the breath and the long e: autoritehta, negatiiva
+t > tʰ / [aeiou]_(iiv|eht|ehk|isera|isere) | #au_o
 tnj > t ɲ
 ŧ > θ
 u > u

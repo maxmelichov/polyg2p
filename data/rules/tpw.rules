@@ -3,13 +3,17 @@
 // û after g is one sound with it ([ɡʷ]; Navarro also has [w]). Final unstressed a is [ə] in part of the descriptions, [a] here.
 // Stress: where the accent or a tilde is written; words in a e o without accent on the last syllable but one; all others
 // (i u y, semivowel, consonant) on the last.
-// Sources: Wikipedia "Tupi language" (after Navarro and Barbosa). No [num]: the old language counts to four.
+// Sources: Wikipedia "Tupi language" (after Navarro and Barbosa). Numbers: oîepé mokõî mosapyr oîoirundyk (Portuguese Wikipedia "Língua tupi"); above four the old
+// language used gestures and Portuguese numbers, says the page: Portuguese is read.
 name = Old Tupi
 alias = tpn tupi
 script = Latn
 thousands = ,
+numbers = pt
 gold = tpw_latn_broad tpw_latn_narrow
 apostrophe = ʼ
+decimal = vírgula
+minus = ménos
 
 [classes]
 V = a ɛ i ɨ ɔ u ã ɛ̃ ĩ ɨ̃ ɔ̃ ũ
@@ -88,3 +92,20 @@ z > s
 final / _{C}#
 -1 {N}
 -2 [aɛɔ]
+
+[words]
+// Portuguese signs, as in Brazil
+cénto sˈẽtu
+vírgula vˈiɾɡula
+ménos mˈenus
+pôr poɾ
+
+[symbols]
+% = pôr cénto
+
+[num]
+%main
+1: oîepé
+2: mokõî
+3: mosapyr
+4: oîoirundyk

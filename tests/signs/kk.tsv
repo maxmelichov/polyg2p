@@ -1,0 +1,24 @@
+# type, input, expected words, source
+1	5 ‰	бес промилле	CLDR main/kk.xml units
+1	−12 °C	минус он екі Цельсий градусы	CLDR main/kk.xml units
+1	5 ± 2	бес плюс-минус екі	CLDR annotations/kk.xml
+2	2026 ж. 23 қыркүйек	екі мың жиырма алтыншы жыл жиырма үшінші қыркүйек	CLDR main/kk.xml dates
+2	9 қазан	тоғызыншы қазан	CLDR main/kk.xml dates
+3	сағат 7:00	сағат жеті	CLDR annotations/kk.xml
+3	сағат 3:00	сағат үш	CLDR annotations/kk.xml
+4	нұсқа 2.4.1	нұсқа екі нүкте төрт нүкте бір	CLDR annotations/kk.xml
+4	25 000	жиырма бес мың	CLDR main/kk.xml numbers
+5	сағат 9-дан 5-ке дейін	сағат тоғыздан беске дейін	kk.wiktionary.org, дейін
+5	3 : 2	үш екі	-
+6	B12	бе он екі	letters by their names
+6	А4	а төрт	letters by their names
+7	0700	нөл жеті жүз	CLDR rbnf/kk.xml
+7	123 000	жүз жиырма үш мың	CLDR rbnf/kk.xml
+8	ана@пошта.қаз	ана айқұлақ пошта нүкте қаз	CLDR annotations/kk.xml
+8	/үй/сурет	қиғаш сызық үй қиғаш сызық сурет	CLDR annotations/kk.xml
+9	3 млрд	үш миллиард	CLDR main/kk.xml numbers
+9	¾	төрттен үш	CLDR rbnf/kk.xml
+10	б.з.д. 50	біздің заманымызға дейін елу	CLDR main/kk.xml dates
+10	дс, 5 мамыр	дүйсенбі, бесінші мамыр	CLDR main/kk.xml dates
+11	3 м²	үш шаршы метр	CLDR main/kk.xml units
+11	5 м³	бес текше метр	CLDR main/kk.xml units

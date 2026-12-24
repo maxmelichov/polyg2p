@@ -5,8 +5,9 @@
 name = Nogai
 alias = nogay nog-ru
 script = Cyrl
-status = unmeasured
+status = indicative
 minus = минус
+gold = concept_nog
 
 [classes]
 BV = а о у ы я ё ю
@@ -104,6 +105,13 @@ $ = доллар
 № = номер
 
 [units]
+km = километр
+m = метр
+cm = сантиметр
+mm = миллиметр
+kg = килограмм
+g = грамм
+l = литр
 км = километр
 м = метр
 см = сантиметр

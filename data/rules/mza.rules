@@ -1,0 +1,68 @@
+// Santa María Zacatepec Mixtec (Tacuate; Oaxaca, Mexico), the letters of the Mixtec Academy as in xtm.rules (one alphabet for all varieties): j = [x], x = [ʃ], ch = [t͡ʃ],
+// ' = [ʔ], doubled vowels long, n closing a syllable = nasal vowel, nd nt ng one sound.
+// Tone: acute = high, grave = low, macron = middle as in the books of the Summer Institute; no mark = not marked, no sign is given.
+// Sources: "Norma de escritura del Tu'un Savi (idioma mixteco)" (Ve'e Tu'un Savi and INALI; in Spanish); es.wikipedia "Idioma mixteco" (acute and macron).
+// The values are those of the common alphabet: no description of the sounds of this town was found.
+// ä ï ö ü of the printed texts are read as the plain vowels; what tone they stand for was not found. Stress: no mark.
+// Numbers: as the New Testament in this language writes them in words (as Matthew 14:17, 15:36, Mark 5:13, Luke 2:37, John 21:11, Acts 27:37, Revelation
+// 13:18; 9 in Matthew 20:3; https://ebible.org/details.php?id=mza), put together by the same pattern. Hundreds and thousands are Spanish loans. Zero is
+// Spanish.
+name = Zacatepec Mixtec
+alias = tacuate mza-mx
+script = Latn
+thousands = ,
+numbers = es-419
+status = unmeasured
+include = xtm
+
+[pre]
+ä > a
+ï > i
+ö > o
+ü > u
+
+[text]
+ā > a̅
+ē > e̅
+ī > i̅
+ō > o̅
+ū > u̅
+Ā > A̅
+Ē > E̅
+Ī > I̅
+Ō > O̅
+Ū > U̅
+
+[map]
+// only in Spanish names
+z > s
+a̅ > a˧
+e̅ > e˧
+i̅ > i˧
+o̅ > o˧
+u̅ > u˧
+
+[words]
+// Spanish "and"
+y i
+
+[num]
+%card
+1: iin
+2: uvi
+3: uni
+4: kumi
+5: uꞌun
+6: iñu
+7: ucha
+8: una
+9: iín
+10: uchi[ >>]
+15/15: chaꞌun[ >>]
+20/20: oko[ >>]
+40/20: << xiko[ >>]
+100: iin cientu[ >>]
+200: << cientu[ >>]
+1000: iin mii[ >>]
+2000: << mii[ >>]
+1000000: =%none=

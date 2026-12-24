@@ -1,0 +1,92 @@
+// Karamojong (Ŋakarimojoŋ; north-eastern Uganda), the spelling of the ministry of education with ɛ ɨ ɔ ʉ; the older one with five vowel letters is read too.
+// Source, read 2026-12-23: https://fr.wikipedia.org/wiki/Karimojong_(langue): the alphabet, a sound for every letter, the voiceless vowels written with a line under the letter: a̱ e̱ i̱. ɨ ʉ are ɪ ʊ by our reading of the table of vowels; c t͡ʃ, j d͡ʒ, ny ɲ, z ð. Tone is not written.
+// In the older spelling e i o u stand for the lax vowels too: read e i o u.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Karamojong.htm (R. Vossen), taken without the tones: 1 to 30, the tens, 100, 200, 1000, 2000; compounds of 31 to 99 by the pattern of 21. What
+// follows a hundred with ka is our guess. From 3,000 on numbers are read in English.
+// No word for zero was found.
+// 0 is read in English; this is our choice, no source for the language says so.
+name = Karamojong
+alias = karimojong ngakarimojong akarimojong
+script = Latn
+numbers = en-gb
+status = unmeasured
+thousands = ,
+
+[map]
+a > a
+b > b
+c > t͡ʃ
+d > d
+e > e
+ɛ > ɛ
+g > ɡ
+i > i
+ɨ > ɪ
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+ny > ɲ
+ŋ > ŋ
+ng > ŋ
+o > o
+ɔ > ɔ
+p > p
+r > r
+s > s
+t > t
+u > u
+ʉ > ʊ
+w > w
+y > j
+z > ð
+ḁ > ḁ
+a̱ > ḁ
+e̱ > e̥
+ɛ̱ > ɛ̥
+i̱ > i̥
+ɨ̱ > ɪ̥
+o̱ > o̥
+ɔ̱ > ɔ̥
+u̱ > u̥
+ʉ̱ > ʊ̥
+
+[stress]
+none
+
+[num]
+%spellout
+1: ɛpei
+2: ŋiarei
+3: ŋiuni
+4: ŋiomwɔn
+5: ŋikan
+6: ŋikan ka pei
+7: ŋikan ka arei
+8: ŋikan ka uni
+9: ŋikan ka omwɔn
+10: ŋitɔmɔn
+11: ŋitɔmɔnɔ ke ɛpei
+12: ŋitɔmɔnɔ a >%spellout>
+20: ŋatɔmɔni <%t<
+21: ŋatɔmɔni <%t< >%u>
+100: amiat apei[ ka >>]
+200: ŋamiae[ ka >>]
+300: ŋamiat <<[ ka >>]
+1000: alipu[ ka >>]
+2000: ŋaliput ŋaarei[ ka >>]
+3000: =%none=
+%t
+1: pei
+2: arei
+3: uni
+4: ŋiomwɔn
+5: ŋikan
+6: ŋikan ka pei
+7: ŋikan ka arei
+8: ŋikan ka uni
+9: ŋikan ka omwɔn
+%u
+1: ke ɛpei
+2: a =%spellout=

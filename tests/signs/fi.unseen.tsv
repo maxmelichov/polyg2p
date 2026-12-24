@@ -1,0 +1,8 @@
+# type, input, expected words, source
+1	3 · 2	kolme kertaa kaksi	fi.wikipedia.org, Kertolasku
+1	−12 °C	miinus kaksitoista celsiusastetta	CLDR main/fi.xml units
+2	ma 5.5.	maanantai viides toukokuuta	CLDR main/fi.xml dates
+3	klo 7	kello seitsemän	CLDR annotations/fi.xml
+4	25 000	kaksikymmentäviisituhatta	CLDR main/fi.xml numbers
+9	¾	kolme neljäsosaa	CLDR rbnf/fi.xml
+11	1 m³	yksi kuutiometri	CLDR main/fi.xml units

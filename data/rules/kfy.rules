@@ -1,0 +1,259 @@
+// Kumaoni, the Central Pahari language of Almora and Nainital, Devanagari.
+// Sources: en.wikipedia.org Kumaoni_language (read 2026-12-22): sounds (after D. D. Sharma 1985, 1989) and the romanized
+// examples (लेखनू lekhnu, भल bhal). Number words: the Kumauni lists in E. Chan,
+// "Numeral Systems of the World's Languages" (1 to 30, the tens, 100, 1000) and the Kumaoni list of the South Asian
+// Numeral Database (SAND, 31 to 99, लाख, करोड़); both give sounds only, the spelling here is written from them. 0, decimal,
+// minus and the symbols are the Hindi words of Unicode CLDR.
+// G. A. Grierson, "Linguistic Survey of India" IX, part 4 (1916, archive.org dli.pahar.2036), pages 113 to 116, standard dialect of Almora:
+// the inherent vowel is silent at the end and said inside the word (hamaro, janama marana, balaka-le); long final vowels are short
+// (chelo, cheli, roto), and a long vowel is shortened before such a syllable, though the letters do not show it.
+// ऐ औ are short ɛ ɔ, आ is ɑː, ण ɳ, ळ ɭ, श ष ʃ (s for many speakers), म्ह न्ह ल्ह one breathy sound. No source states the stress: none is written.
+name = Kumaoni
+alias = kumauni kfy-in
+script = Deva
+status = unmeasured
+decimal = दशमलव
+thousands = ,
+numbers = hi
+minus = ऋण
+
+[classes]
+C = क ख ग घ ङ च छ ज झ ञ ट ठ ड ढ ण त थ द ध न ऩ प फ ब भ म य र ऱ ल ळ व श ष स ह क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़
+P = k kʰ ɡ ɡʱ ŋ t͡ʃ t͡ʃʰ d͡ʒ d͡ʒʱ ɲ ʈ ʈʰ ɖ ɖʱ ɳ t tʰ d dʱ n n p pʰ b bʱ m j r r l ɭ w ʃ ʃ s h k kʰ ɡ d͡ʒ ɽ ɽʱ f j
+// signs that take the place of the inherent vowel
+M = ा ि ी ु ू े ै ो ौ
+S = ा ि ी ु ू ृ ॄ े ै ो ौ ॅ ॉ ॆ ॊ ॏ ॖ ॗ ऺ ऻ ् ़
+O = ə ɑː a ɪ iː ʊ uː eː ɛ oː ɔ e o ɔː ɛː æː ɪ̯ ʊ̯
+N = ə̃ ɑ̃ː ã ɪ̃ ĩː ʊ̃ ũː ẽː ɛ̃ õː ɔ̃ ẽ õ ɔ̃ː ɛ̃ː æ̃ː ɪ̯̃ ʊ̯̃
+V = {O} {N}
+// long vowels and their short partners
+L = ɑː iː uː eː oː
+Z = a ɪ ʊ e o
+K = k kʰ ɡ ɡʱ ŋ t͡ʃ t͡ʃʰ d͡ʒ d͡ʒʱ ɲ ʈ ʈʰ ɖ ɖʱ ɳ t tʰ d dʱ n p pʰ b bʱ m j r l ɭ w ʃ s h ɽ ɽʱ f mʱ nʱ ɳʱ lʱ ɭʱ ʋʱ ɾʱ
+// second consonants of the clusters that end a word
+E = k kʰ ɡ ɡʱ t͡ʃ t͡ʃʰ d͡ʒ d͡ʒʱ ʈ ʈʰ ɖ ɖʱ t tʰ d dʱ p pʰ b bʱ ʃ s f
+H = kʰ ɡʱ t͡ʃʰ d͡ʒʱ ʈʰ ɖʱ tʰ dʱ pʰ bʱ
+U = k ɡ t͡ʃ d͡ʒ ʈ ɖ t d p b
+
+[text]
+// joiners; a colon typed for visarga
+[‌‍] > 0
+: > ः / {letter}_{letter}
+
+[pre]
+// a nukta typed after the vowel sign
+{M}़ > ़{M}
+ॐ > ओम
+
+[map]
+अ > ə
+आ > ɑː
+इ > ɪ
+ई > iː
+उ > ʊ
+ऊ > uː
+ए > eː
+ऐ > ɛ
+ओ > oː
+औ > ɔ
+ऋ > rɪ
+ऍ > æː
+ऑ > ɔː
+ऎ > e
+ऒ > o
+ॲ > æː
+इ > ɪ / {C}_[ँं]
+इ > ɪ̯ / {C}_ | [अआाोे]_
+उ > ʊ / {C}_[ँं]
+उ > ʊ̯ / {C}_ | [अआाोे]_
+ा > ɑː
+ि > ɪ
+ी > iː
+ु > ʊ
+ू > uː
+े > eː
+ै > ɛ
+ो > oː
+ौ > ɔ
+ृ > rɪ
+ॄ > rɪ
+ॅ > æː
+ॉ > ɔː
+ॆ > e
+ॊ > o
+् > 0
+ः > h
+ँ > X
+// anusvara: the nasal of the next stop, else a nasal vowel
+ं > X
+ं > ŋ / _[कखगघङ]
+ं > n / _[चछजझतथदधन]
+ं > ɳ / _[टठडढण]
+ं > m / _[पफबभम]
+ञ > n / _्[चछजझ]
+क्ष > k ʃ
+क्ष > k ʃə / _~{S}
+ज्ञ > ɡj
+ज्ञ > ɡjə / _~{S}
+म्ह > mʱ
+म्ह > mʱə / _~{S}
+न्ह > nʱ
+न्ह > nʱə / _~{S}
+ल्ह > lʱ
+ल्ह > lʱə / _~{S}
+{C} > {P}
+{C} > {P}ə / _~{S}
+
+[post]
+{O}X > {N}
+X > 0
+{H}{H} > {U}{H}
+t͡ʃt͡ʃʰ > tt͡ʃʰ
+t͡ʃt͡ʃ > tt͡ʃ
+d͡ʒd͡ʒ > dd͡ʒ
+d͡ʒd͡ʒʱ > dd͡ʒʱ
+// ऽ: the vowel before it is read, and long
+ə ː > əː
+ː > 0
+// the inherent vowel: dropped at the end after one consonant, and after a cluster a syllable can end with (not
+// before y, r, v and nasals: सत्य, मित्र, जन्म keep it) ...
+ə > 0 / {V}{K}_#
+ə > 0 / {V}[nmŋɳrlsʃkptʈdbɡ]{E}_# | {V}(nn|mm|ll|rm|lm|rn)_#
+// ... inside the word it is said (हमरो həməro, बाकरो bakəro, जनम), except in infinitives (लेखनू lekhnu)
+ə > 0 / {V}{K}_[nɳ](oː|uː|ʊ)#
+// a long vowel at the end of a longer word is short, and it shortens the long vowel of the syllable before (चेलो t͡ʃelo, रोटो roʈo,
+// पाणी paɳɪ); not in infinitives (रिसाणो rɪsɑːɳo; Y holds the vowel); a short ɪ ʊ inside the word does the same (आदिमी adɪmɪ)
+{L} > {L}Y / _{K}?[nɳ](oː|uː|ʊ)#
+{L} > {Z} / {V}Y?{K}+_#
+{L} > {Z} / _{K}({K}|ə{K})?{Z}#
+{L} > {Z} / _{K}[ɪʊ]{K}
+Y > 0
+
+[stress]
+none
+
+[num]
+0: सून्य
+1: एक
+2: द्वी
+3: तीन
+4: चार
+5: पाँच
+6: छै
+7: सात
+8: आठ
+9: नौ
+10: दस
+11: ग्यार
+12: बार
+13: तेर
+14: चौद
+15: पन्द्र्
+16: सोल
+17: सत्त्र्
+18: अठार
+19: उन्नीस
+20: बीस
+21: इक्कीस
+22: बाईस
+23: तेईस
+24: चौबीस
+25: पच्चीस
+26: छब्बीस
+27: सत्ताईस
+28: अट्ठाईस
+29: उन्तीस
+30: तीस
+31: इक्कतीस
+32: बत्तीस
+33: तेतीस
+34: चौतीस
+35: पैंतीस
+36: छत्तीस
+37: सैतीस
+38: अड़्तीस
+39: उन्चालीस
+40: चालीस
+41: एक्तालीस
+42: बयालीस
+43: तेतालीस
+44: चौवालीस
+45: पैंतालीस
+46: छेयालीस
+47: सैंतालीस
+48: अड़्तालीस
+49: उन्नन्चास
+50: पचास
+51: एक्यावन
+52: बावन
+53: तेर्पन
+54: चौअन
+55: पच्पन
+56: छप्पन
+57: सतावन
+58: अठावन
+59: उन्सठ
+60: साठ
+61: एक्सठ
+62: बासठ
+63: तेर्सठ
+64: चौसठ
+65: पैंसठ
+66: छियासठ
+67: सर्सठ
+68: अर्सठ
+69: उन्हत्तर
+70: सत्तर
+71: एकत्तर
+72: बहत्तर
+73: तेहत्तर
+74: चुअत्तर
+75: पेछत्तर
+76: छेयत्तर
+77: सत्तत्तर
+78: अठत्तर
+79: उनासी
+80: अस्सी
+81: एक्यासी
+82: बयासी
+83: तेरासी
+84: चुरासी
+85: पेचासी
+86: छेयासी
+87: सतासी
+88: अठासी
+89: नवासी
+90: नब्बे
+91: एक्यान्वे
+92: बयान्वे
+93: तेरान्वे
+94: चुरान्वे
+95: पचान्वे
+96: छियान्वे
+97: सतान्वे
+98: अठान्वे
+99: निन्यान्वे
+100: << सौ[ >>]
+1000: << हजार[ >>]
+100000: << लाख[ >>]
+10000000: << करोड़[ >>]
+1000000000: << अरब[ >>]
+
+[symbols]
+% = प्रतिशत
+₹ = रुपया
+$ = डॉलर
+€ = यूरो
+£ = पाउंड
+¥ = येन
+° = डिग्री
+
+[units]
+// words: no source found for this language, borrowed: the Hindi words (Unicode CLDR, hi)
+km = किलोमीटर
+m = मीटर
+cm = सेंटीमीटर
+mm = मिलीमीटर
+kg = किलोग्राम
+g = ग्राम
+l = लीटर

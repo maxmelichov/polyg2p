@@ -1,0 +1,25 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/gl.tsv)
+1	A medida é de 5 ± 2 metros.	A medida é de cinco máis menos dous metros.	rows pm
+1	Idade ≥ 18 anos	Idade maior ou igual a dezaoito anos	rows ge
+1	Hoxe hai −12 °C na serra.	Hoxe hai menos doce graos Celsius na serra.	rows minus degc
+1	A sala #7 está libre.	A sala número sete está libre.	rows hash
+2	Entrega o 23/09.	Entrega o vinte e tres de setembro.	rows date_form months
+2	Vémonos o 31/12 en Lugo.	Vémonos o trinta e un de decembro en Lugo.	rows date_form months
+3	Empeza ás 19:30.	Empeza ás dezanove e trinta.	rows time_form
+3	O tren sae ás 14:05.	O tren sae ás catorce e cinco.	rows time_form
+4	Saíu a versión 3.10.	Saíu a versión tres punto dez.	rows dot
+4	A pedra pesa 3,5 kg.	A pedra pesa tres coma cinco quilogramos.	rows decimal
+5	Le as páxinas 12-18.	Le as páxinas doce a dezaoito.	rows range
+5	Un mapa a escala 1:25.000	Un mapa a escala un a vinte e cinco mil	rows colon_scale
+6	Expediente AB-4471-Z	Expediente A B catro catro sete un Z	digits one by one
+6	Vitamina B12	Vitamina B doce	rows dash
+7	Pedido 20261012-0417	Pedido dous cero dous seis un cero un dous cero catro un sete	digits one by one
+7	Tel. 981 123 456	Teléfono nove oito un un dous tres catro cinco seis	rows abbr; digits one by one
+8	Abre notas.txt outra vez.	Abre notas punto T X T outra vez.	rows dot
+8	Escribe a ana@exemplo.gal.	Escribe a ana arroba exemplo punto gal.	rows at dot
+9	Factura 3,5 M€ ao ano.	Factura tres coma cinco millóns de euros ao ano.	rows million_abbr decimal
+9	Engade ¾ de cunca.	Engade tres cuartos de cunca.	rows threequarter
+10	Rúa Maior, n.º 5	Rúa Maior, número cinco	rows number_abbr
+10	Morreu no 44 a.C. en Roma.	Morreu no corenta e catro antes de Cristo en Roma.	rows abbr
+11	Só queda 1 m².	Só queda un metro cadrado.	rows sq2
+11	Faltan 22 horas.	Faltan vinte e dúas horas.	rows time_full

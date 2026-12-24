@@ -1,11 +1,14 @@
 // Lule Sámi, standard spelling. b d g are voiceless [p t k] except in the third quantity (bb dd gg, and doubled after another
 // consonant); p t k are aspirated at the start of a word. A cluster whose last consonant is doubled (gålmmå, vihtta) is in the
 // third quantity: its first consonant is long. bm dn dnj gŋ are third quantity, pm tn tnj kŋ second.
-// Sources: Wikipedia "Lule Sámi", "Pite Sámi" (letter values, quantities), Wiktionary number list, Chan, Numeral Systems.
+// e outside the first syllable is the diphthong [ie]: Norwegian (nynorsk) Wikipedia "Uttale av lulesamisk skriftspråk"; o there is [uo]
+// (Wikipedia, letter table; the same in the sound table of Giellatekno, Tromsø). 1000 is tuvsán in the norm, duhát is also used (Giellatekno).
+// Sources: that page; Wikipedia "Lule Sámi", "Pite Sámi" (letter values, quantities), Wiktionary number list, Chan, Numeral Systems.
 name = Lule Sámi
 script = Latn
-status = unmeasured
+status = indicative
 minus = minus
+gold = nelex_smj // tools/cldf_gold.py
 
 [classes]
 v = a á e i o u y å ä æ ö ø
@@ -49,11 +52,12 @@ a > a
 å > ɔ
 ä > e a̯
 e > eː / #{K}*_
-e > e
+e > i e̯
 i > i
 i > j / {v}_
 ie > i e̯
-o > o
+o > u o̯
+o > o / #{K}*_
 oa > o ɑ̯
 u > u
 uo > u o̯
@@ -118,6 +122,8 @@ v > v
 v > w / {v}_ː?{c}
 vv > v v
 z > s
+// letters that occur only in names and loanwords
+c > k
 
 [stress]
 initial
@@ -143,9 +149,24 @@ initial
 30: <<låhke
 31: <<-låk->>
 100: tjuohte[ >>]
-200: <<-tjuohte[ >>]
-1000: duhát[ >>]
-2000: <<-duhát[ >>]
+200/100: <<-tjuohte
+201/100: <<-tjuot->>
+300/100: <<-tjuohte
+301/100: <<-tjuot->>
+400/100: <<-tjuohte
+401/100: <<-tjuot->>
+500/100: <<-tjuohte
+501/100: <<-tjuot->>
+600/100: <<-tjuohte
+601/100: <<-tjuot->>
+700/100: <<-tjuohte
+701/100: <<-tjuot->>
+800/100: <<-tjuohte
+801/100: <<-tjuot->>
+900/100: <<-tjuohte
+901/100: <<-tjuot->>
+1000: tuvsán[ >>]
+2000: <<-tuvsán[ >>]
 1000000: millijåvnnå[ >>]
 2000000: << millijåvnnå[ >>]
 

@@ -1,0 +1,12 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+minus	مَنٛفی		data/rules/ks.rules
+amp	تٕہ		CLDR 50 common/main/ks.xml
+decimal	اَعشارِیَہ		data/rules/ks.rules
+thousands	،		CLDR 50 common/main/ks.xml
+date_order	mdy		CLDR 50 common/main/ks.xml
+date_form	{month} {d}[ {year}]		corrected: order and endings; CLDR 50 common/main/ks.xml
+months	جنوری;فروری;مارچ;اپریل;مئی;جوٗن;جُلایی;اگست;ستمبر;اکتوٗبر;نومبر;دسمبر		CLDR 50 common/main/ks.xml
+duration_form	{h} گٲنٹہٕ {m} مِنَٹ	hour forms: one|other گَنٹہٕ|گٲنٹہٕ	CLDR 50 common/main/ks.xml
+usd	unknown	an abbreviation in it: US ڈالر|US ڈالرس	CLDR 50 common/main/ks.xml
+eur	یوٗرو		CLDR 50 common/main/ks.xml
+gbp	برطٲنوی پوٗنڈ		CLDR 50 common/main/ks.xml

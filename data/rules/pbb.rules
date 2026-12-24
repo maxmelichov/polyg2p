@@ -2,14 +2,21 @@
 // [ʃ], nx [ɲ], lx [ʎ], jx [xʲ], kx [kʲ]), h after a stop aspirates (ph txh çh kh), b d g z are prenasalised, ç = [ts], j =
 // [x], f = [ɸ], v = [β]. Vowels: a e i u, tilde nasal, doubled long, ' glottalised, h aspirated. ë ü are typed for ẽ ũ.
 // Stress on the last syllable but one.
-// Sources: Wikipedia "Páez language" (inventory; Rojas, Nieves & Yule 1991 cited there); Omniglot "Páez". The SIL
-// spelling of Slocum (c, qu, y after the
-// consonant) is not covered. No [num]: no checked list.
+// Sources: Wikipedia "Páez language" and Spanish Wikipedia "Idioma paez" (inventory and letters); R. Perry and T. Rojas Curieux, "Entrando en y saliendo de las
+// vocales nasalizadas en nasa yuwe" (UniverSOS 7, 2010: the 37 consonants and the plain, nasal, glottal and aspirated vowels after Rojas 1998). The
+// SIL spelling of Slocum (c, qu, y after the consonant) is not covered.
+// Numbers: T. Rojas Curieux in E. Chan, "Numeral Systems of the World's Languages", in IPA, spelled here with the letters above: 1 to 29, the tens, 100, 200, 1000,
+// 2000. Tens and hundreds are followed by the smaller part, as 11 to 29 are; 300 to 999 are not in the list, there and for zero the
+// Spanish words are read, which the New Testament in this language uses for all numbers from 20 on (https://ebible.org/details.php?id=pbb).
 name = Nasa Yuwe
 alias = paez nasa
 script = Latn
-status = unmeasured
+numbers = es-419
+status = indicative
 apostrophe = ʼ
+gold = johansson_pbb // tools/cldf_gold.py
+decimal = púnto
+minus = ménos
 
 [classes]
 V = a e i u ã ẽ ĩ ũ aː eː iː uː ãː ẽː ĩː ũː
@@ -94,3 +101,45 @@ x > 0
 
 [stress]
 penult
+
+[words]
+// Spanish "and"
+y i
+céro sˈeɾo
+// Spanish signs
+púnto pˈunto
+ménos mˈenos
+pór poɾ
+ciénto sjˈento
+km kilˈometɾo
+kg kˈilo
+
+[num]
+1: teeçx
+2: yeʼz
+3: tekh
+4: pahz
+5: tahç
+6: setx
+7: saʼt
+8: taw
+9: kxeb
+10: kseba
+11: kse >>
+20: yeba[ >>]
+30: teba[ >>]
+40: paba[ >>]
+50: taba[ >>]
+60: seba[ >>]
+70: saba[ >>]
+80: tawba[ >>]
+90: kxeba[ >>]
+100: eçxkan[ >>]
+200: yekan[ >>]
+300: =%none=
+1000: pkab[ >>]
+2000: << pkab[ >>]
+1000000: =%none=
+
+[symbols]
+% = pór ciénto

@@ -91,8 +91,7 @@ impl Text<'_> {
             return None;
         }
         let ok = match self.label(i) {
-            2 => total >= 3,
-            1 => total >= 6 || first.starts_with('0') && total >= 4,
+            l @ 1.. => crate::codes::telephone(self.c, crate::Lang::De, &groups, end, l == 2, plus),
             _ if plus => (8..=15).contains(&total) && first.len() <= 3 || groups.len() == 1 && total >= 10,
             // (not the tail of a number written with spaces: 2 432 902 008 176)
             _ if i > 1 && matches!(self.c[i - 1], ' ' | '\u{a0}') && self.c[i - 2].is_ascii_digit() => false,

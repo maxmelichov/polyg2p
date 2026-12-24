@@ -1,0 +1,34 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+pm	अदीक वजा		CLDR 50 common/annotations/kok.xml
+ge	unknown	the CLDR name means bigger, smaller than this; the number compared with comes before परस	-
+le	unknown	the CLDR name means bigger, smaller than this; the number compared with comes before परस	-
+gt	unknown	the CLDR name means bigger, smaller than this; the number compared with comes before परस	-
+lt	unknown	the CLDR name means bigger, smaller than this; the number compared with comes before परस	-
+ne	असमान		CLDR 50 common/annotations/kok.xml
+approx	अंदाजे	before a number; CLDR अंदाजे समान names the sign	corrected: name of the sign; CLDR 50 common/annotations/kok.xml
+times	गुणुले		CLDR 50 common/annotations/kok.xml
+div	भागाकार	name of the operation	CLDR 50 common/annotations/kok.xml
+eq	बाराबर		CLDR 50 common/annotations/kok.xml
+plus	अदीक		CLDR 50 common/annotations/kok.xml
+minus	उणे	CLDR: वजा	data/rules/kok.rules
+hash	संख्या		CLDR 50 common/annotations/kok.xml
+percent	टक्को		CLDR 50 common/main/kok.xml; data/rules/kok.rules
+permille	unknown	CLDR दरमायल reads per mile	-
+degc	अंश सेल्सियस		CLDR 50 common/main/kok.xml
+degf	अंश फारेनहायट		CLDR 50 common/main/kok.xml
+deg	अंश	पदवी is an academic degree	data/rules/kok.rules
+at	ऍट		CLDR 50 common/annotations/kok.xml
+amp	आनी		data/rules/kok.rules
+slash	स्लॅश		CLDR 50 common/annotations/kok.xml
+underscore	अधोरेख		CLDR 50 common/annotations/kok.xml
+dot	थिपको		CLDR 50 common/annotations/kok.xml
+sq2	चौकोन मीटर		CLDR 50 common/main/kok.xml
+cube	घन मीटर		CLDR 50 common/main/kok.xml
+decimal	दशांश		data/rules/kok.rules
+date_order	dmy		CLDR 50 common/main/kok.xml
+date_form	{d} {month}[ {year}]		data/dates.txt
+months	जानेवारी;फेब्रुवारी;मार्च;एप्रील;मे;जून;जुलय;ऑगस्ट;सप्टेंबर;ऑक्टोबर;नोव्हेंबर;डिसेंबर		CLDR 50 common/main/kok.xml
+duration_form	{h} वरां {m} मिण्टां		CLDR 50 common/main/kok.xml
+usd	डॉलर्स	CLDR: युएस डॉलर्स	data/rules/kok.rules
+eur	युरोस		CLDR 50 common/main/kok.xml; data/rules/kok.rules
+gbp	पावंड्स	CLDR: ब्रिटिश पावंड्स	data/rules/kok.rules

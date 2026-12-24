@@ -1,0 +1,146 @@
+// Sabaot (Kenya, Uganda), the practical alphabet with a macron for the vowels with advanced tongue root.
+// Sources: "Alphabets of Africa" (R. L. Hartell ed., UNESCO 1993), page Sabaot: every sound with its letter, the two sets of vowels, the tone signs;
+// numbers with their sounds: I. Larsen in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy).
+// ā ē ō have the advanced tongue root (ɑ e o), a e o have not (a ɛ ɔ; the list hears [ɑ] in lo, sosom: kept apart from ā here). Two like vowels are long.
+// i u stand for both sets, the spelling does not tell them apart: read i u in a word with ā ē ō (tiptēm, tāmānwāākik in the list), else ɪ ʊ.
+// k is voiced between vowels and after a nasal, b is p at the end of a word (akeenke, bokol, tisab in the list; not in sokool).
+// The signs ꞉ / ' * + - ! before a word show grammatical tone; they are not read. Tone is not written otherwise. No stress in the sources.
+// No word for 0 and for the million in the sources.
+// 0 is read in Swahili; this is our choice, no source for the language says so.
+name = Sabaot
+alias = kisabaot kony koony spy-ke
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = sw
+
+[classes]
+V = a e i o u ā ē ī ō ū
+W = a ɛ ɪ ɔ ʊ ɑ e i o u aː ɛː ɪː ɔː ʊː ɑː eː iː oː uː
+
+[text]
+꞉ > 0
+\* > 0 / _{letter}
+! > 0 / _{letter}
+\+ > 0 / _{letter}
+\+ > 0 / _\/{letter}
+\/ > 0 / ~{letter}~{digit}_{letter}
+[‑-] > 0 / ~{letter}~{digit}_{letter}
+
+[pre]
+[’ʼ‘`] > '
+ng' > ŋ
+' > 0
+i > ī / _{*}*[āēōīū] | [āēōīū]{*}*_
+u > ū / _{*}*[āēōīū] | [āēōīū]{*}*_
+
+[map]
+a > a
+aa > aː
+ā > ɑ
+āā > ɑː
+e > ɛ
+ee > ɛː
+ē > e
+ēē > eː
+i > ɪ
+ii > ɪː
+ī > i
+īī > iː
+o > ɔ
+oo > ɔː
+ō > o
+ōō > oː
+u > ʊ
+uu > ʊː
+ū > u
+ūū > uː
+b > b
+ch > t͡ʃ
+c > t͡ʃ
+k > k
+l > l
+m > m
+n > n
+ny > ɲ
+ŋ > ŋ
+r > r
+s > s
+t > t
+w > w
+y > j
+// foreign words
+d > d
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+p > p
+q > k
+v > v
+x > ks
+z > z
+
+[post]
+n > ŋ / _k
+k > ɡ / {W}_{W} | ŋ_
+b > p / _#
+
+[stress]
+none
+
+[words]
+sokool sɔkɔːl
+
+[num]
+%spellout
+1: akeenke
+2: āyēēng'
+3: sōmōk
+4: ang'wan
+5: mūūt
+6: lo
+7: tisab
+8: sisiit
+9: sokool
+10: taman[ ak >>]
+20: tiptēm[ ak >>]
+30: sosom[ ak >>]
+40: artam[ ak >>]
+50: konom[ ak >>]
+60: tāmānwāākik <<[ ak >>]
+100: bokol[ ak >>]
+200: bokolwookik <<[ ak >>]
+1000: kisyeereet[ ak >>]
+2000/1000: kisyēērōōt <<[ ak >>]
+
+[symbols]
+& = ak
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

@@ -2,6 +2,7 @@
 // Sources: Wikipedia "Piedmontese language" (phonology, alphabet).
 // o is /u/, ò /ɔ/, u /y/, eu /ø/, ë /ə/; n is ŋ at the end of a syllable (n- marks it between vowels: lun-a); final v is w;
 // s between vowels and before voiced consonants is z. e is ɛ before r, n, m + consonant and in final -er -et, else e.
+// un is the article [əŋ], the number one is [yŋ] (Italian Wikipedia "Lingua piemontese"); a final nn is a dental n (same page).
 // Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Piedmontese" (three lists), and the
 // Wiktionary entries (tërdes, quatòrdes, dissèt, stanta, eutsent); milion as in the Tatoeba sentences.
 name = Piedmontese
@@ -64,6 +65,7 @@ l > l
 m > m
 n > n
 n > ŋ / _{C} | _#
+nn > n / _#
 ŋ > ŋ
 o > u
 ò > ˈɔ
@@ -88,6 +90,8 @@ x > ks
 y > i
 z > z
 ' > 0
+// letters that occur only in names and loanwords
+q > k
 
 [post]
 ŋ > m / _[pb]
@@ -102,12 +106,17 @@ penult
 ˈe > ˈɛ / _t# | _ŋ#
 e > ɛ / _r#
 
+[words]
+un əŋ
+tërdes tˈərdes
+sëddes sˈəddes
+
 [clitics]
 ël lë la ij i jë le l' j' un na 'd ëd d' dël dla dij dle ant an con për a e o che ch' as së s' më m' të t' ch' se
 
 [num]
 0: zero
-1: un
+1: ùn
 2: doi
 3: tre
 4: quatr
@@ -117,7 +126,7 @@ e > ɛ / _r#
 8: eut
 9: neuv
 10: des
-11: ondes
+11: óndes
 12: dódes
 13: tërdes
 14: quatòrdes
@@ -178,3 +187,12 @@ $ = dòlar
 @ = ciòcciola
 ° = grad
 = = ugual a
+
+[units]
+// words: Wiktionary, the translations of kilometre and gram; the other metric words after them
+km = chilòmetro, chilòmetri
+m = méter
+cm = centìmetro, centìmetri
+kg = chilo
+g = grama, grame
+l = lìter

@@ -8,6 +8,7 @@
 //!   article is `ə` too (чета, четат, града).
 //! * `щ` = `ʃt`, `ц ч ш ж` = `ts tʃ ʃ ʒ`, `дж дз` are affricates; `ю я ьо` after a consonant soften it (`ʲ`, `ɲ`),
 //!   elsewhere they are `ju ja`; `л` is `l` before `е и` and a soft vowel, `ɫ` elsewhere.
+//! * т is not said between с ш щ and н, л, к, nor д in здн (честно `ʧˈesno`, щастлив `ʃtɐslˈif`).
 //! * `с з` are `ʃ` before `ч ш` (счупен `ʃʧˈupen`).
 //! * Obstruents devoice at the end of a word and take the voicing of the next obstruent (`в` does not voice). `в` and
 //!   `с` are one phonological word with the next one (в града `vɡrɐdˈə`, в парка `fpˈarkɐ`).
@@ -38,6 +39,14 @@ const SCHWA_A: &[&str] = &[
     "чета", "прочета", "пека", "тека", "бера", "избера", "разбера", "събера", "пера", "кова", "зова", "дада", "спра", "умра", "сека", "влека", "крада",
     "плета", "греба", "преведа", "доведа", "заведа", "изведа",
 ];
+
+/// The same by the end of the word: the first person of the first conjugation (отвлека, вплета, замра). Only when the stress is on it: not говеда.
+const SCHWA_ENDS: &[&str] = &["влека", "река", "сека", "пека", "тека", "плета", "мета", "веда", "преда", "неса", "треса", "бода", "бера", "пра", "мра", "зра", "вра"];
+
+/// Stressed `-ат` of the third person plural: четат, въведат, донесат, берат, зоват, мълчат. In nouns and adjectives it is `at` (домат, кандидат,
+/// чудноват), also in [`NOUN_AT`].
+const SCHWA_AT: &[&str] = &["ет", "ед", "од", "ад", "ес", "ас", "ек", "ер", "ор", "пр", "мр", "вр", "зр", "ков", "зов", "ев", "ъв", "еб", "из", "раст", "ж", "ч", "ш", "щ"];
+const NOUN_AT: &[&str] = &["брадат", "адресат", "ферат", "мерат", "торат", "виноват", "преврат", "разврат", "говрат", "възврат"];
 
 fn is_v(c: char) -> bool {
     matches!(c, 'а' | 'ъ' | 'о' | 'у' | 'е' | 'и' | 'ю' | 'я')
@@ -101,14 +110,20 @@ fn voiceless(p: &str) -> &'static str {
     }
 }
 
+pub(crate) fn title(lw: &str) -> Option<&'static str> {
+    Some(match lw {
+        "д-р" => "доктор",
+        "г-н" => "господин",
+        "г-жа" => "госпожа",
+        "г-ца" => "госпожица",
+        _ => return None,
+    })
+}
+
 pub fn word(w: &str) -> String {
     let lw = w.to_lowercase();
-    match lw.as_str() {
-        "д-р" => return word("доктор"),
-        "г-н" => return word("господин"),
-        "г-жа" => return word("госпожа"),
-        "г-ца" => return word("госпожица"),
-        _ => {}
+    if let Some(full) = title(&lw) {
+        return word(full);
     }
     if lw.contains('-') {
         return lw.split('-').filter(|p| !p.is_empty()).map(word).filter(|p| !p.is_empty()).collect::<Vec<_>>().join("");
@@ -152,9 +167,11 @@ fn schwa_ending(c: &[char], i: usize) -> bool {
     match (c[i], n - i) {
         // краят, вървят; четат, държат, but богат, познат
         ('я', 2) => c[n - 1] == 'т' && nuclei(c).len() > 1,
-        ('а', 2) => c[n - 1] == 'т' && nuclei(c).len() > 1 && !matches!(w.as_str(), "богат" | "познат" | "непознат" | "крилат" | "рогат" | "брадат" | "салат" | "адвокат" | "апарат" | "формат"),
+        ('а', 2) => c[n - 1] == 'т' && nuclei(c).len() > 1 && SCHWA_AT.iter().any(|e| w[..w.len() - 4].ends_with(e)) && !NOUN_AT.iter().any(|e| w.ends_with(e)),
+        // умря, завря: the past
+        ('я', 1) if i > 1 && c[i - 1] == 'р' && matches!(c[i - 2], 'п' | 'м' | 'в' | 'з' | 'т') => false,
         ('я', 1) => !matches!(w.as_str(), "земя" | "змия" | "съдия" | "шия" | "роля" | "дъщеря" | "свиня" | "вечеря" | "коя" | "чия" | "тая" | "цветя" | "моря" | "поля" | "лозя" | "магия") && nuclei(c).len() > 1,
-        ('а', 1) => SCHWA_A.contains(&w.as_str()) || matches!(c[i - 1], 'ж' | 'ч') && w.len() > 6 && !matches!(w.as_str(), "лъжа" | "свеча"),
+        ('а', 1) if i > 0 => SCHWA_A.contains(&w.as_str()) || !matches!(w.as_str(), "река" | "свобода") && SCHWA_ENDS.iter().any(|e| w.ends_with(e)) || matches!(c[i - 1], 'ж' | 'ч') && w.len() > 6 && !matches!(w.as_str(), "лъжа" | "свеча"),
         _ => false,
     }
 }
@@ -205,6 +222,11 @@ fn render(c: &[char], st: Option<usize>) -> String {
                 step = 2;
                 ("dz", true)
             }
+            // звездна
+            'д' if i > 0 && c[i - 1] == 'з' && nx == Some('н') => {
+                i += 1;
+                continue;
+            }
             'д' => ("d", true),
             'ж' => ("ʒ", true),
             // безчестен, счупен, изшумя
@@ -219,6 +241,12 @@ fn render(c: &[char], st: Option<usize>) -> String {
             'п' => ("p", true),
             'р' => ("r", false),
             'с' => ("s", true),
+            // т drops out in a group of three after с ш: честно "чесно", щастлив "штаслиф" (bg.wikipedia.org "Елизия", without references); before к,
+            // after щ and д in здн by the word list, which has no exception
+            'т' if i > 0 && matches!(c[i - 1], 'с' | 'ш') && matches!(nx, Some('н' | 'л' | 'к')) => {
+                i += 1;
+                continue;
+            }
             // младостта: one t
             'т' if nx == Some('т') && i > 0 && !is_v(c[i - 1]) => {
                 i += 1;
@@ -232,6 +260,10 @@ fn render(c: &[char], st: Option<usize>) -> String {
             'ш' => ("ʃ", true),
             'щ' => {
                 segs.push(("ʃ", true, false, false));
+                if nx == Some('н') {
+                    i += 1;
+                    continue;
+                }
                 ("t", true)
             }
             'ь' => {
@@ -417,6 +449,7 @@ mod tests {
         for (w, e) in [
             ("ябълка", "jˈabəɫkɐ"), ("щастие", "ʃtˈastie"), ("джоб", "ʤˈop"), ("синьо", "sˈiɲo"), ("хляб", "xlʲˈap"), ("няма", "ɲˈamɐ"),
             ("сватба", "svˈadbɐ"), ("цветя", "tsvetʲˈa"), ("майка", "mˈajkɐ"), ("ангел", "ˈaŋɡeɫ"), ("в", "f"), ("счупен", "ʃʧˈupen"),
+            ("честно", "ʧˈesno"), ("щастлив", "ʃtɐslˈif"), ("всъщност", "fsˈəʃnost"), ("общество", "opʃtestvˈo"),
         ] {
             assert_eq!(p(w), e, "{w}");
         }
@@ -432,8 +465,19 @@ mod tests {
             // verbs in -am, participles in -an
             ("организирам", "orɡɐnizˈirɐm"), ("организирана", "orɡɐnizˈirɐnɐ"),
             // the ending ъ
-            ("чета", "ʧetˈə"), ("вървят", "vərvʲˈət"), ("градът", "ɡrɐdˈət"), ("града", "ɡrɐdˈə"),
-            // a written accent wins
+            ("чета", "ʧetˈə"), ("отвлека", "otvlekˈə"), ("свобода", "svobodˈa"), ("домат", "domˈat"), ("вървят", "vərvʲˈət"), ("градът", "ɡrɐdˈət"), ("града", "ɡrɐdˈə"),
+            // roots stressed on the ending: rastem, sahranim, goreli, izpeka; not hranim
+            ("растем", "rɐstˈem"), ("расте", "rɐstˈe"), ("съхраним", "səxrɐnˈim"), ("горели", "ɡorˈeli"), ("говорели", "ɡovˈoreli"), ("произнеса", "proiznesˈə"), ("пределите", "predˈelite"), ("Разлог", "rɐzɫˈok"), ("опаковат", "opɐkˈovɐt"), ("коват", "kovˈət"),
+            // the past of -icham, of roots without a vowel; the present and imperative -ete; -anin, -tel
+            ("отличаха", "otlˈiʧɐxɐ"), ("събрал", "səbrˈaɫ"), ("четете", "ʧetˈete"), ("донесат", "donesˈət"), ("образован", "obrɐzˈovɐn"), ("капитал", "kɐpitˈaɫ"),
+            ("кмета", "kmˈetɐ"), ("дойдем", "dˈojdem"), ("разгледат", "rɐzɡlˈedɐt"), ("говорел", "ɡovˈoreɫ"), ("остани", "ostɐnˈi"), ("изберем", "izberˈem"),
+            ("помним", "pˈomnim"), ("храниш", "xrˈaniʃ"), ("платим", "pɫɐtˈim"), ("образоват", "obrɐzˈovɐt"), ("виноват", "vinovˈat"), ("адресат", "ɐdresˈat"),
+            ("растат", "rɐstˈət"), ("наводнения", "nɐvodnˈenijɐ"), ("намерения", "nɐmerˈenijɐ"), ("намеренията", "nɐmerˈenijɐtɐ"), ("приложения", "priɫoʒˈenijɐ"), ("хотелски", "xotˈeɫski"),
+            ("Оксфорд", "ˈoksfort"), ("Портланд", "pˈortɫɐnt"), ("Тайланд", "tɐjɫˈant"), ("транспорт", "trɐnspˈort"), ("пристан", "prˈistɐn"),
+            ("шестнадесети", "ʃesnˈadeseti"), ("десетте", "desettˈe"),
+            ("англичанин", "ɐŋɡliʧˈanin"), ("писателка", "pisˈateɫkɐ"), ("археолог", "ɐrxeoɫˈok"), ("единадесет", "edinˈadeset"),
+            // a written accent wins, also on a word of one letter
+            ("а́", "ˈa"),
             ("па́ра", "pˈarɐ"), ("пара̀", "pɐrˈa"),
         ] {
             assert_eq!(p(w), e, "{w}");

@@ -1,0 +1,339 @@
+// Bambalang (Mboyakum, Chrambo; Cameroon), the spelling of 2007 as revised in 2012.
+// Source: Wikipedia "Bambalang language" (after Grove 2007 and Wright 2012: the table of letters with their sounds, consonants long and aspirated, diphthongs and nasal
+// diphthongs, tone marks); French Wikipedia "Bambalang (langue)" (name, place). Numbers: Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Bambalang" (D. Grove), spelled here with these letters.
+// ch j are t͡ʃ d͡ʒ, gh ɣ, ʼ ʔ, r ɾ, y j (it varies with ʒ), w before i ɥ. A doubled consonant is long, ph th kh are aspirated.
+// ŋ after ao ɛi ie iɛ ia uo is only the nasality of the vowels; elsewhere it is ŋ, though the table lets it mark a nasal vowel there too.
+// The table has [ɔ] for o as well as for ɔ; the vowel chart and the diphthongs of the same page have o, which is written.
+// Tones: acute high, grave and macron low (the macron on verbs), caron rising; the circumflex of texts is the fall of the General Alphabet.
+// Numbers: ni joins the units, with yi before 2 to 9 (source: 21 to 25); the rest after a hundred or a thousand is assumed to follow in the same way.
+// 0 is read in English; this is our choice, no source for the language says so.
+name = Bambalang
+alias = mboyakum chrambo mbawyakum
+script = Latn
+status = unmeasured
+thousands = .
+numbers = en-gb
+apostrophe = ʼ
+
+[classes]
+V = a e ɛ ə i ɨ o ɔ u
+T = 1 2 3 4 5
+C = b c d f g h j k l m n p q r s t v w x y z ŋ ƴ ɓ ɗ ɲ ʼ
+
+[pre]
+[ͻᴐↄ] > ɔ
+[εԑ] > ɛ
+[ǝә] > ə
+[’'‘ꞌ`ʻ] > ʼ
+// tone marks: 1 acute, 2 macron, 3 grave, 4 caron, 5 circumflex
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+ń > n1
+ḿ > m1
+́ > 1
+ā > a2
+ē > e2
+ī > i2
+ō > o2
+ū > u2
+̄ > 2
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+ǹ > n3
+̀ > 3
+ǎ > a4
+ě > e4
+ǐ > i4
+ǒ > o4
+ǔ > u4
+ň > n4
+̌ > 4
+â > a5
+ê > e5
+î > i5
+ô > o5
+û > u5
+̂ > 5
+// a long vowel carries its tone at the end
+a1a1 > aa1
+a2a2 > aa2
+a3a3 > aa3
+a4a4 > aa4
+a5a5 > aa5
+a1a3 > aa5
+a3a1 > aa4
+a1a > aa1 / _~{T}
+a2a > aa2 / _~{T}
+a3a > aa3 / _~{T}
+a4a > aa4 / _~{T}
+a5a > aa5 / _~{T}
+e1e1 > ee1
+e2e2 > ee2
+e3e3 > ee3
+e4e4 > ee4
+e5e5 > ee5
+e1e3 > ee5
+e3e1 > ee4
+e1e > ee1 / _~{T}
+e2e > ee2 / _~{T}
+e3e > ee3 / _~{T}
+e4e > ee4 / _~{T}
+e5e > ee5 / _~{T}
+ɛ1ɛ1 > ɛɛ1
+ɛ2ɛ2 > ɛɛ2
+ɛ3ɛ3 > ɛɛ3
+ɛ4ɛ4 > ɛɛ4
+ɛ5ɛ5 > ɛɛ5
+ɛ1ɛ3 > ɛɛ5
+ɛ3ɛ1 > ɛɛ4
+ɛ1ɛ > ɛɛ1 / _~{T}
+ɛ2ɛ > ɛɛ2 / _~{T}
+ɛ3ɛ > ɛɛ3 / _~{T}
+ɛ4ɛ > ɛɛ4 / _~{T}
+ɛ5ɛ > ɛɛ5 / _~{T}
+ə1ə1 > əə1
+ə2ə2 > əə2
+ə3ə3 > əə3
+ə4ə4 > əə4
+ə5ə5 > əə5
+ə1ə3 > əə5
+ə3ə1 > əə4
+ə1ə > əə1 / _~{T}
+ə2ə > əə2 / _~{T}
+ə3ə > əə3 / _~{T}
+ə4ə > əə4 / _~{T}
+ə5ə > əə5 / _~{T}
+i1i1 > ii1
+i2i2 > ii2
+i3i3 > ii3
+i4i4 > ii4
+i5i5 > ii5
+i1i3 > ii5
+i3i1 > ii4
+i1i > ii1 / _~{T}
+i2i > ii2 / _~{T}
+i3i > ii3 / _~{T}
+i4i > ii4 / _~{T}
+i5i > ii5 / _~{T}
+ɨ1ɨ1 > ɨɨ1
+ɨ2ɨ2 > ɨɨ2
+ɨ3ɨ3 > ɨɨ3
+ɨ4ɨ4 > ɨɨ4
+ɨ5ɨ5 > ɨɨ5
+ɨ1ɨ3 > ɨɨ5
+ɨ3ɨ1 > ɨɨ4
+ɨ1ɨ > ɨɨ1 / _~{T}
+ɨ2ɨ > ɨɨ2 / _~{T}
+ɨ3ɨ > ɨɨ3 / _~{T}
+ɨ4ɨ > ɨɨ4 / _~{T}
+ɨ5ɨ > ɨɨ5 / _~{T}
+o1o1 > oo1
+o2o2 > oo2
+o3o3 > oo3
+o4o4 > oo4
+o5o5 > oo5
+o1o3 > oo5
+o3o1 > oo4
+o1o > oo1 / _~{T}
+o2o > oo2 / _~{T}
+o3o > oo3 / _~{T}
+o4o > oo4 / _~{T}
+o5o > oo5 / _~{T}
+ɔ1ɔ1 > ɔɔ1
+ɔ2ɔ2 > ɔɔ2
+ɔ3ɔ3 > ɔɔ3
+ɔ4ɔ4 > ɔɔ4
+ɔ5ɔ5 > ɔɔ5
+ɔ1ɔ3 > ɔɔ5
+ɔ3ɔ1 > ɔɔ4
+ɔ1ɔ > ɔɔ1 / _~{T}
+ɔ2ɔ > ɔɔ2 / _~{T}
+ɔ3ɔ > ɔɔ3 / _~{T}
+ɔ4ɔ > ɔɔ4 / _~{T}
+ɔ5ɔ > ɔɔ5 / _~{T}
+u1u1 > uu1
+u2u2 > uu2
+u3u3 > uu3
+u4u4 > uu4
+u5u5 > uu5
+u1u3 > uu5
+u3u1 > uu4
+u1u > uu1 / _~{T}
+u2u > uu2 / _~{T}
+u3u > uu3 / _~{T}
+u4u > uu4 / _~{T}
+u5u > uu5 / _~{T}
+
+[map]
+w > ɥ / _i
+m > ɱ / _[fv]
+n > ŋ / _[kg]
+ny > ɲ
+aoŋ > a õ / _~{V}
+ɛiŋ > ɛ ĩ / _~{V}
+ieŋ > i ẽ / _~{V}
+iɛŋ > i ɛ̃ / _~{V}
+iaŋ > i ã / _~{V}
+uoŋ > u õ / _~{V}
+a1oŋ > a ˥ õ / _~{V}
+a2oŋ > a ˩ õ / _~{V}
+a3oŋ > a ˩ õ / _~{V}
+a4oŋ > a ˩˥ õ / _~{V}
+ɛ1iŋ > ɛ ˥ ĩ / _~{V}
+ɛ2iŋ > ɛ ˩ ĩ / _~{V}
+ɛ3iŋ > ɛ ˩ ĩ / _~{V}
+ɛ4iŋ > ɛ ˩˥ ĩ / _~{V}
+i1eŋ > i ˥ ẽ / _~{V}
+i2eŋ > i ˩ ẽ / _~{V}
+i3eŋ > i ˩ ẽ / _~{V}
+i4eŋ > i ˩˥ ẽ / _~{V}
+i1ɛŋ > i ˥ ɛ̃ / _~{V}
+i2ɛŋ > i ˩ ɛ̃ / _~{V}
+i3ɛŋ > i ˩ ɛ̃ / _~{V}
+i4ɛŋ > i ˩˥ ɛ̃ / _~{V}
+i1aŋ > i ˥ ã / _~{V}
+i2aŋ > i ˩ ã / _~{V}
+i3aŋ > i ˩ ã / _~{V}
+i4aŋ > i ˩˥ ã / _~{V}
+u1oŋ > u ˥ õ / _~{V}
+u2oŋ > u ˩ õ / _~{V}
+u3oŋ > u ˩ õ / _~{V}
+u4oŋ > u ˩˥ õ / _~{V}
+1 > ˥
+2 > ˩
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+a > a
+aa > aː
+e > e
+ee > eː
+ɛ > ɛ
+ɛɛ > ɛː
+ə > ə
+əə > əː
+i > i
+ii > iː
+ɨ > ɨ
+ɨɨ > ɨː
+o > o
+oo > oː
+ɔ > ɔ
+ɔɔ > ɔː
+u > u
+uu > uː
+b > b
+d > d
+f > f
+g > ɡ
+h > h
+k > k
+l > l
+m > m
+n > n
+p > p
+r > ɾ
+s > s
+t > t
+v > v
+w > w
+y > j
+z > z
+ch > t͡ʃ
+j > d͡ʒ
+gh > ɣ
+sh > ʃ
+ŋ > ŋ
+ʼ > ʔ
+ph > pʰ
+th > tʰ
+kh > kʰ
+pp > pː
+tt > tː
+kk > kː
+ll > lː
+mm > mː
+nn > nː
+ff > fː
+vv > vː
+gg > ɡː
+cch > t͡ʃː
+jj > d͡ʒː
+ssh > ʃː
+- > 0
+// letters of names
+q > k
+x > k s
+c > k
+
+[stress]
+none
+
+[num]
+%card
+1: tɛʼi
+2: =%m=
+10: wuŋ
+11: taʼanchərɔ
+12: paanchərɔ
+13: trenchərɔ
+14: khwɛnchərɔ
+15: tiɛŋnchərɔ
+16: ntigawnchərɔ
+17: kwachɨnchərɔ
+18: fuoŋnchərɔ
+19: ndipoʼunchərɔ
+20: <%m<wuŋ[ ni >%u>]
+70: kwachɨwuŋ[ ni >%u>]
+80: <%m<wuŋ[ ni >%u>]
+100: <%m< ŋkɨghɨ[ ni >%u>]
+1000: <%m< ŋka[ ni >%u>]
+%u
+1: tɛʼi
+2: yi =%m=
+10: =%card=
+%m
+1: taʼa
+2: paa
+3: tre
+4: khwɛ
+5: tiɛŋ
+6: ntigaw
+7: kwachəɨ
+8: fuoŋ
+9: ndipoʼu
+10: =%card=
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

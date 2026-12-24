@@ -13,12 +13,16 @@ milioìn, miliardi as in the FLORES-200 sentences.
 
 | split | words | broad acc / PER | lang acc / PER |
 |---|---|---|---|
-| dev | 668 | 70.5% / 7.9% | 94.2% / 1.3% |
+| dev | 668 | 70.5% / 7.9% | 95.8% / 0.9% |
 | test (once, 2026-12-22) | 149 | 64.4% / 9.4% | 87.9% / 2.7% |
 
 `tools/collapse_lij.py` folds consonant length, which is automatic after a short stressed vowel and written by part of the gold only.
 
 ## Known gaps
 
-* Long vowels that the spelling does not mark (*voxe, bixo, luxe*) are short except in a few listed words.
+* Long vowels that the spelling does not mark are short, except before *x* in the last syllable but one (*bixo, voxe*; "a parma. Regole di lettura", Le Mani 1996). The same page has them long before *r* too; the word list does not (*América*), so r is left.
 * Texts in the Toso or Cornice spelling with fewer accents get the stress of the ofiçiâ rules.
+
+## 2026-12-23
+
+* No rule changed. The fold now takes n and ŋ before a consonant as one: the sound is ŋ there by rule, and 10 development words write n.

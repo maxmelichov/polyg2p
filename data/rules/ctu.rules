@@ -1,0 +1,191 @@
+// Ch'ol (Lakty'añ; Chiapas and Tabasco, Mexico) in the norm of 2011 (a b ch ch' e i j k k' l m n ñ o p p' r s t ts ts' ty ty' u w x y ä ') and in
+// the older letters of the vocabularies of Tumbalá and Tila: ʌ = ä, c qu = k, c' q'u = k', a loose t' where the norm has ty'.
+// ä = [ɨ], j = [x], x = [ʃ], ty = [tʲ], ñ = [ɲ]; ' after a consonant makes it an ejective, elsewhere it is [ʔ], and so is the hyphen before a vowel (ux-ejk).
+// n and m take the place of the next consonant (junp'ej = jump'ej), n is lost before ñ and m; equal consonants in a row are said once.
+// The spelling hides: the [ʔ] that a vowel has before an ejective (ik' = i'k') and that a word has before its first vowel, both shown here; the [ʔ] of the
+// endings -ib and -ob, not shown. Stress on the last syllable.
+// Sources: INALI, "Norma de escritura de la lengua ch'ol" (2011; ch'ol and Spanish: letters, saltillo, hyphen, assimilations); es.wikipedia "Idioma
+// chol" (letters with sounds, numbers 1 to 20); Wikipedia "Chʼol language" (sounds, first glottal stop, stress); fr.wikipedia "Ch'ol" (the older letters).
+// Numbers with the counter for things: "Its'ijbuñtyel ña'alty'añ Ch'ol icha'mojtylel" (INALI and SEP Chiapas 2013; in Ch'ol), pages 12 and 41 to 49 (https://site.inali.gob.mx/pdf/gramatica_chol.pdf):
+// 0 to 41 and all twenties to 400; 21 to 39 count towards forty (junp'ej icha'k'al); bajk' 400, pijk 8000. The numbers between the twenties from 42 on
+// are not listed there: formed by its rule. Above 400 the rest is joined with yik'oty, "and": our choice. From 160,000 on in Spanish (our choice).
+name = Ch'ol
+alias = chol ch'ol ctu-mx
+script = Latn
+thousands = ,
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+V = a e i o u ɨ
+v = a e i o u ä á é í ó ú
+E = pʼ tʼ tʲʼ kʼ t͡sʼ t͡ʃʼ
+C = b d f ɡ x h k l m n ɲ p r ɾ s ʃ t tʲ t͡s t͡ʃ w j
+
+[pre]
+[ꞌʔ‘´] > ʼ
+ʌ > ä
+qʼu > kʼ / _[eiéí]
+quʼ > kʼ / _[eiéí]
+qu > k / _[eiéí]
+
+[map]
+a > a
+á > ˈa
+ä > ɨ
+e > e
+é > ˈe
+i > i
+í > ˈi
+o > o
+ó > ˈo
+u > u
+ú > ˈu
+b > b
+c > k
+c > s / _[eiéí]
+cʼ > kʼ
+ch > t͡ʃ
+chʼ > t͡ʃʼ
+d > d
+f > f
+g > ɡ
+gu > ɡ / _[eiéí]
+h > 0
+j > x
+k > k
+kʼ > kʼ
+l > l
+ll > j / _{v}
+ll > l
+m > m
+n > n
+ñ > ɲ
+p > p
+pʼ > pʼ
+q > k
+r > ɾ
+rr > r
+s > s
+t > t
+tʼ > tʼ
+ts > t͡s
+tsʼ > t͡sʼ
+ty > tʲ
+tyty > tʲ
+xx > ʃ
+kk > k
+kkʼ > kʼ
+bb > b
+tyʼ > tʲʼ
+v > b
+w > w
+x > ʃ
+y > j
+z > s
+ʼ > ʔ
+- > ʔ / _{v}
+- > 0
+
+[post]
+n > 0 / _[mɲ]
+[nm] > ɲ / _(tʲ|tʲʼ)
+n > m / _(p|pʼ|b)
+[nm] > ŋ / _(k|kʼ)
+m > n / _[ls]
+
+ʔ > 0 / _ʔ
+0 > ʔ / {V}_{E}
+0 > ʔ / #_{V}
+
+[stress]
+last
+
+[words]
+// Spanish "and"
+y i
+
+[num]
+%card
+0: jochol
+1: junpʼej
+2: chaʼpʼej
+3: uxpʼej
+4: chänpʼej
+5: joʼpʼej
+6: wäkpʼej
+7: wukpʼej
+8: waxäkpʼej
+9: bolonpʼej
+10: lujunpʼej
+11: junlujunpʼej
+12: chaʼlujunpʼej
+13: uxlujunpʼej
+14: chänlujunpʼej
+15: joʼlujunpʼej
+16: wäklujunpʼej
+17: wuklujunpʼej
+18: waxäklujunpʼej
+19: bolonlujunpʼej
+20: junkʼal
+21/20: >> ichaʼkʼal
+40: chaʼkʼal
+41/20: >> yuxkʼal
+60: uxkʼal
+61/20: >> ichänkʼal
+80: chänkʼal
+81/20: >> ijoʼkʼal
+100: joʼkʼal
+101/20: >> iwäkkʼal
+120: wäkkʼal
+121/20: >> iwukkʼal
+140: wukkʼal
+141/20: >> iwaxäkkʼal
+160: waxäkkʼal
+161/20: >> ibolonkʼal
+180: bolonkʼal
+181/20: >> ilujunkʼal
+200: lujunkʼal
+201/20: >> ijunlujunkʼal
+220: junlujunkʼal
+221/20: >> ilajchänkʼal
+240: lajchänkʼal
+241/20: >> yuxlujunkʼal
+260: uxlujunkʼal
+261/20: >> ichänlujunkʼal
+280: chänlujunkʼal
+281/20: >> ijoʼlujunkʼal
+300: joʼlujunkʼal
+301/20: >> iwäklujunkʼal
+320: wäklujunkʼal
+321/20: >> iwuklujunkʼal
+340: wuklujunkʼal
+341/20: >> iwaxäklujunkʼal
+360: waxäklujunkʼal
+361/20: >> ibolonlujunkʼal
+380: bolonlujunkʼal
+381/20: >> ijunbajkʼ
+400/400: <%k<bajkʼ[ yikʼoty >>]
+8000/8000: <%k<pijk[ yikʼoty >>]
+160000: =%none=
+%k
+1: jun
+2: chaʼ
+3: ux
+4: chän
+5: joʼ
+6: wäk
+7: wuk
+8: waxäk
+9: bolon
+10: lujun
+11: junlujun
+12: lajchän
+13: uxlujun
+14: chänlujun
+15: joʼlujun
+16: wäklujun
+17: wuklujun
+18: waxäklujun
+19: bolonlujun

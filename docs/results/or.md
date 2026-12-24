@@ -25,3 +25,7 @@ Known gaps: loanwords drop some inherent vowels that the file reads (`ବାଲ�
 
 Scored once at commit 2605993; changed since: the letter names and abbreviations are gone; words for symbols, decimal and minus that had been written
 from memory now follow the sources above or are gone; dev 98.7% -> 98.7%. Test not rerun.
+
+## 2026-12-23
+
+- ବ written under ଶ ସ ତ ଧ ନ ଜ … is w, the letter ୱ of the newer spelling (`ସ୍ବାଧୀନ swˈadʱinɔ`, `ବିଶ୍ବ bˈiswɔ`; en.wikipedia.org Odia_script); under ମ and ର it is b (`କିମ୍ବା`, `ପୂର୍ବ`).

@@ -1,0 +1,132 @@
+// Ekoti, Koti (Angoche, Nampula, Mozambique), a Bantu language.
+// Doubled tt dd = [ʈ ɖ]; h after a stop = aspirated: ph th tth ch kh = [pʰ tʰ ʈʰ cʰ kʰ]; c = [c], j = [ɟ], dh = [ð], x and sh = [ʃ], zh = [ʒ], ny = [ɲ], y = [j]; e o are open [ɛ ɔ]; doubled vowels are long. Other doubled consonants are long.
+// Hidden: high and low tone.
+// Source: https://en.wikipedia.org/wiki/Koti_language (sounds with their letters). Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Koti.htm. Zero: no word was found; the Portuguese one is read.
+name = Koti
+alias = ekoti
+script = Latn
+thousands = .
+numbers = pt-pt
+status = unmeasured
+apostrophe = ʼ always
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[classes]
+V = a ɛ i ɔ u
+
+[pre]
+[ꞌʔ‘’'] > ʼ
+
+[map]
+a > a
+e > ɛ
+i > i
+o > ɔ
+u > u
+aa > aː
+ee > ɛː
+ii > iː
+oo > ɔː
+uu > uː
+b > b
+c > c
+ch > cʰ
+d > d
+dd > ɖ
+dh > ð
+f > f
+g > ɡ
+h > h
+j > ɟ
+k > k
+kh > kʰ
+l > l
+ll > lː
+m > m
+mm > mː
+n > n
+nn > nː
+ny > ɲ
+nny > nɲ
+p > p
+ph > pʰ
+r > r
+rr > rː
+s > s
+ss > sː
+sh > ʃ
+x > ʃ
+t > t
+th > tʰ
+tt > ʈ
+tth > ʈʰ
+v > v
+w > w
+y > j
+z > z
+zh > ʒ
+ʼ > 0
+- > 0
+// letters of Portuguese names
+ç > s
+q > k
+qu > k / _[eiéíê]
+á > a
+â > a
+à > a
+ã > ã
+ä > a
+é > ɛ
+ê > ɛ
+è > ɛ
+í > i
+ĩ > ĩ
+ó > ɔ
+ô > ɔ
+ò > ɔ
+õ > ɔ̃
+ö > ɔ
+ú > u
+ũ > ũ
+ü > u
+
+[stress]
+none
+
+[num]
+%card
+1: mote
+2: piiri
+3: tthatthu
+4: nne
+5: thaanu
+6: sitha
+7: sapa
+8: naane
+9: tiisiya
+10: khumi[ na >>]
+20: exiiriini[ na >>]
+30: talathiini[ na >>]
+40: arupayiini[ na >>]
+50: hamsiini[ na >>]
+60: siithiini[ na >>]
+70: sapiini[ na >>]
+80: thamaaniini[ na >>]
+90: tiisiini[ na >>]
+100: miiya[ na >>]
+200/100: miiya <<[ na >>]
+1000: alufu[ na >>]
+2000/1000: alufu <<[ na >>]
+10001: =%none=
+
+[words]
+// Portuguese words of the signs, Brazilian sounds; the letters pt keep them apart from words of the language
+ptcento sẽtu
+ptpor poɾ
+
+[symbols]
+% = ptpor ptcento

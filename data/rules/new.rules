@@ -1,9 +1,9 @@
 // Newar (Nepal Bhasa), the Kathmandu standard, Devanagari.
 // Sources: en.wikipedia.org Newar_language (read 2026-12-22): sounds. The values of visarga, anusvara and य after a
-// vowel and the stress are checked only on the dev part of the gold. Number words: omniglot.com for the counted
-// forms with the classifier -गू, the tens, 100 and 1000; 200 and 2000 (bound root + सः, द्वः) as in A. Hale's list in
-// E. Chan, "Numeral Systems of the World's Languages", the other multiples in the same way. Decimal, minus and the
-// symbols have no source of their own: the Nepali words of Unicode CLDR.
+// vowel and the stress are checked only on the dev part of the gold. Number words: A. Hale's list in
+// E. Chan, "Numeral Systems of the World's Languages" (bound roots 1 to 90, 100, 200, 1000, 2000), with the classifier -गू of
+// new.wikipedia.org (नीगू, झिंछगू), the other multiples in the same way. From 100,000 on the digits are read, and from 70,000 to 70,999, which would sound like 7,000. Zero, 100 (सछि), the decimal word
+// and per cent: new.wikipedia.org (pages ०, र्‍यासनल ल्या, अर्घाखाँची जिल्ला). Minus and the other symbols have no source of their own: the Nepali words of Unicode CLDR.
 // The spelling is close to the sound: the inherent vowel ə is always read, also at the end; visarga is only length
 // (पलः pələː), anusvara a long nasal vowel (पतिं pətĩː), chandrabindu a short one; a vowel with य् is a long front vowel
 // (भाय् bʱæː, फय् pʰɛː); ə after w is ɔ (वचु wɔt͡ɕu). आ इ उ are short, ई ऊ long.
@@ -100,7 +100,7 @@ initial
 
 [num]
 %main
-0: सुन्ना
+0: शून्य
 1: छगू
 2: निगू
 3: स्वंगू
@@ -200,7 +200,7 @@ initial
 97: गुइन्हय्‌गू
 98: गुइच्यागू
 99: गुइगुंगू
-100: सच्छि[ >>]
+100: सछि[ >>]
 200: निसः[ >>]
 300: स्वसः[ >>]
 400: प्यसः[ >>]
@@ -211,8 +211,9 @@ initial
 900: गुसः[ >>]
 1000: द्वःछि[ >>]
 2000: <%stem<द्वः[ >>]
-100000: << लाख[ >>]
-10000000: << करोड[ >>]
+70000: =%none=
+71000/1000: <%stem<द्वः[ >>]
+100000: =%none=
 %stem
 1: छ
 2: नि
@@ -322,3 +323,13 @@ $ = डलर
 £ = पाउण्ड
 ¥ = येन
 ° = डिग्री
+
+[units]
+// words: Wiktionary, the translation of millimetre; the Nepali words (Unicode CLDR, ne) for the others
+km = किलोमिटर
+m = मिटर
+cm = सेन्टिमिटर
+mm = मिलिमितर
+kg = किलोग्राम
+g = ग्राम
+l = लिटर

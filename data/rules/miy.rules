@@ -1,0 +1,54 @@
+// Ayutla Mixtec (Tu'un Savi; Guerrero, Mexico), the letters of the Mixtec Academy as in xtm.rules (one alphabet for all varieties): j = [x], x = [ʃ], ꞌ = [ʔ],
+// v a loose [ʋ], ty and ch = [t͡ʃ], doubled vowels long, n closing a syllable = nasal vowel, nd nt nk one sound.
+// Tone: acute = high, a line below = low, no mark = middle or not marked: no sign is given.
+// Sources: "Norma de escritura del Tu'un Savi (idioma mixteco)" (Ve'e Tu'un Savi and INALI; in Spanish); es.wikipedia "Idioma mixteco" (the line below for the low
+// tone); O. Rueda Chaves, "La caracterización fonológica del grupo mixteco" (Cuadernos de Lingüística de El Colegio de México 8, 2021: [ʋ] and [t͡ʃ] of Ayutla).
+// ä ï ö ü of the printed texts (in negated verbs) are read as the plain vowels; what tone they stand for was not found.
+// Not shown: the breath before t k kw in the middle of a word and the lengthened consonants there. Stress: no mark.
+// Numbers: as the New Testament in this language writes them in words (as Matthew 14:17, 15:36, Mark 5:13, Luke 2:37, John 21:11, Acts 27:37, Revelation
+// 13:18; 9 in Matthew 20:3; https://ebible.org/details.php?id=miy), put together by the same pattern. Hundreds and thousands are Spanish loans. Zero is
+// Spanish.
+name = Ayutla Mixtec
+alias = coastal-guerrero-mixtec miy-mx
+script = Latn
+thousands = ,
+numbers = es-419
+status = unmeasured
+include = xtm
+
+[pre]
+ä > a
+ï > i
+ö > o
+ü > u
+
+[map]
+// only in Spanish names
+z > s
+v > ʋ
+
+[words]
+// Spanish "and" and "hundred"
+y i
+ciento sjento
+
+[num]
+%card
+1: i̱i̱n
+2: uvi̱
+3: uni̱
+4: ku̱miꞌ
+5: uꞌu̱n
+6: iñu̱
+7: uxa̱
+8: una̱
+9: íin
+10: uxi̱[ >>]
+15/15: xaꞌu̱n[ >>]
+20/20: oko̱[ >>]
+40/20: << xi̱ko̱[ >>]
+100: i̱i̱n ciento[ >>]
+200: << ciento[ >>]
+1000: i̱i̱n mií[ >>]
+2000: << mií[ >>]
+1000000: =%none=

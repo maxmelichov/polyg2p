@@ -4,9 +4,10 @@
 // makes the vowel nasal. A few words have a glottal stop or a long consonant in place of the long vowel; the spelling does not tell.
 // Long vowels: every second open syllable from the left, not the last; the first of two in a word of two syllables.
 // The stress mark is on the first strong (long or closed) syllable.
-// Sources: Wikipedia "Kalina language". Numbers: languagesandnumbers.com
-// (count by twenties); 400 is attested, its multiples to 160,000 are built
-// the same way (ours). No word for zero.
+// Sources: Wikipedia "Kalina language". Numbers: H. Courtz, "A Carib grammar and dictionary" (2008), 2.13.1: by twenties, with words of
+// their own for 200 and 300 (380 = atonèpu-karìna itùponaka okupàen-karìna). It stops at 380 and says that loan words replace the higher
+// numbers; 400 (twenty twenties) and everything above are built the same way (ours). No word for zero.
+// Zero: no word in the sources, the Dutch one is read.
 name = Kali'na
 alias = kalina carib karinja galibi
 script = Latn
@@ -80,6 +81,9 @@ w > 0 / _u
 z > s
 ʼ > ʔ
 - > 0
+// letters that occur only in names and loanwords
+q > k
+x > ks
 
 [post]
 p > b / [mnŋ]_
@@ -109,8 +113,12 @@ first {H}
 [final]
 {W} > {S}
 
+[words]
+nul nˈɵl
+
 [num]
 %card
+0: nul
 1: òwin
 2: oko
 3: oruwa
@@ -127,6 +135,9 @@ first {H}
 18: ainapatoro itùponaka oruwa tòima
 19: ainapatoro itùponaka okupàen tòima
 20/20: << karìna[ itùponaka >>]
-400: karìna karìna[ itùponaka >>]
+200: ainapatoro karìna[ itùponaka >>]
+300: atonèpu karìna[ itùponaka >>]
+400/400: karìna karìna[ itùponaka >>]
 800/400: << karìna karìna[ itùponaka >>]
-160000: =%none=
+160000: karìna karìna karìna karìna
+160001: =%none=

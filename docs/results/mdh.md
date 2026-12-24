@@ -3,7 +3,7 @@
 Rules in `data/rules/mdh.rules`. `e` is `ə`, `j` is `dʒ`, a glottal stop opens a word that begins with a vowel. Stress on the penult, on
 the last syllable when the penult is `ə`.
 
-Sources: Wikipedia "Maguindanao language"; omniglot.com numbers page.
+Sources: Wikipedia "Maguindanao language"; E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy); Wiktionary (miliun). No source was found for the zero (siru).
 
 ## Scores
 
@@ -17,4 +17,6 @@ Sources: Wikipedia "Maguindanao language"; omniglot.com numbers page.
 
 ## Known gaps
 
+* The stress rule is an assumption: no source has one, and the scores do not count stress. The numeral list of Van Zante stresses several words on the last syllable (`isa dua lima`).
+* The glottal stop at the end of a word (`telu`, `pitu`, `sapulu` in the same list) is not in the spelling and is not read.
 * Small gold (205 words). Intervocalic `d` (a tap for many speakers) and the lowland `r` for `l` are not modelled.

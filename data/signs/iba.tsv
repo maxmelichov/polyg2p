@@ -1,0 +1,8 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+plus	tambah		iba.wikipedia.org, "Penambah": "simbol tambah"
+minus	tulak		data/rules/iba.rules
+percent	peratus		data/rules/iba.rules
+amp	enggau		data/rules/iba.rules
+decimal	titik		data/rules/iba.rules
+usd	dolar		data/rules/iba.rules
+eur	euro		data/rules/iba.rules

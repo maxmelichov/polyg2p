@@ -6,7 +6,8 @@ name = Tedim Chin
 alias = tedim zomi-ctd
 script = Latn
 thousands = ,
-status = unmeasured
+numbers = my
+status = indicative
 
 [map]
 a > a
@@ -46,6 +47,9 @@ w > w
 y > j
 z > z
 (’|') > 0
+// letters that occur only in names and loanwords
+q > k
+x > ks
 
 [classes]
 C = b c d f g k l m n p s t v z

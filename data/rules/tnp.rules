@@ -1,0 +1,118 @@
+// Whitesands (Tanna, Vanuatu). g is ŋ, ɨ and ə are the central vowels.
+// Sources: J. Lynch, The linguistic history of southern Vanuatu (2001, Pacific Linguistics 509), §1.5: consonants, letters of the standard spellings of Tanna, stress, and the rule that nasals,
+// liquids and v next to h lose their voice while h is lost (hm mh, hl lh, hg gh, hn nh, hr rh); Wikipedia "Whitesands language" (vowels ɛ ɔ ɐ).
+// v is a glide with spread lips in the neighbouring languages; Wikipedia has no v, and it is read v here. i and u before a vowel at the start of a word
+// or between vowels are the glides j w. Stress on the last syllable but one ("normally"); a last syllable with a long vowel has it, which this spelling does not show.
+// Not in the spelling: long vowels; the fricative x, which Wikipedia lists beside k; which k is x is not known. The sources have one central vowel; the Bible
+// text writes ə and ɨ apart and is read as it stands.
+// j is in none of the sources: it is read like the j of Bislama.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Whitesands" (G. Carlson): one to five; from six on
+// people use the Bislama words: they are read in Bislama. Zero is Bislama siro.
+name = Whitesands
+alias = weasisi napuanmen
+script = Latn
+numbers = bi
+status = unmeasured
+thousands = ,
+
+[classes]
+V = ɐ ɛ i ɔ u ɨ ə
+
+[pre]
+ǝ > ə
+
+[map]
+a > ɐ
+e > ɛ
+ə > ə
+i > i
+ɨ > ɨ
+o > ɔ
+u > u
+f > f
+g > ŋ
+h > h
+k > k
+kw > kʷ
+l > l
+m > m
+mw > mʷ
+n > n
+p > p
+pw > pʷ
+r > r
+s > s
+t > t
+w > w
+gh > ŋ̥
+hg > ŋ̥
+lh > l̥
+hl > l̥
+mh > m̥
+hm > m̥
+mwh > m̥ʷ
+hmw > m̥ʷ
+nh > n̥
+hn > n̥
+rh > r̥
+hr > r̥
+v > v
+vh > v̥
+hv > v̥
+- > 0
+// letters that occur only in names and loanwords
+b > b
+c > k
+d > d
+j > t͡ʃ
+q > k
+x > k s
+y > j
+z > z
+
+[post]
+i > j / #_{V} | {V}_{V}
+u > w / #_{V} | {V}_{V}
+
+[stress]
+penult
+mono = no
+
+[num]
+%card
+0: siro
+1: kətiəh
+2: kəiu
+3: kɨsɨl
+4: kuvət
+5: kəriləm
+6: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

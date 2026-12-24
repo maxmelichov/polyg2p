@@ -1,15 +1,17 @@
 // Tabasaran, literary standard (southern dialect), Cyrillic orthography.
-// Sources: Wikipedia "Tabasaran language" (inventory, letter values), letter chart of Omniglot, the Russian Wikipedia on the alphabet (гъ is
-// the uvular ʁ); numbers: E. Chan, Numeral systems of the world, and Omniglot; the joining -на above 29 (сумчӏурна саб) follows
-// къанна саб 21 and the sister languages Aghul and Lezgian.
+// Sources: Wikipedia "Tabasaran language" (inventory, letter values), the Intercontinental Dictionary Series (ids.clld.org, CC BY 4.0), "Tabasaran (Southern
+// dialect)" (letters beside sounds), the Russian Wikipedia on the alphabet (гъ is
+// the uvular ʁ); numbers: the same series (to 20, 100, 1000), E. Chan, Numeral systems of the world
+// (11 to 19 with цӏу-, цӏи-), Wiktionary, number list for Tabasaran (tens, hundreds in one word, сумчӏурна кьюб 32); the rest after a hundred or
+// a thousand is joined in the same way.
 // Aspiration is not written (п т к are pʰ tʰ kʰ against the strong пп тт кк). ж з also stand for dʒ dz, which the spelling does not
 // show. жв чв шв are the whistled labialised sounds.
-// Stress is not written; the sources only call it mobile. It is put on the second syllable, as in Aghul and Lezgian.
+// Stress is not written. It is put on the second syllable, its place in verbs; in nouns it moves (minlang.iling-ran.ru "Табасаранский язык").
 // The palochka is accepted as Ӏ ӏ, Latin I i l, Ukrainian і, | and 1.
 name = Tabasaran
 alias = tabassaran tab-ru
 script = Cyrl
-status = unmeasured
+status = indicative
 decimal = запятая
 minus = минус
 typed = 1:ӏ |:ӏ
@@ -107,9 +109,13 @@ HC = а е о р с х у к м т н а е о у
 [clitics]
 ва
 
+[words]
+// the Russian word for the decimal sign: я is ja here, not the front vowel
+запятая zapjatˈaja
+
 [num]
 %main
-0: нул
+0: ноль
 1: саб
 2: кьюб
 3: шубуб
@@ -117,7 +123,7 @@ HC = а е о р с х у к м т н а е о у
 5: хьуб
 6: йирхьуб
 7: ургуб
-8: миржиб
+8: миржуб
 9: урчӏвуб
 10: йицӏуб
 11: цӏусаб
@@ -127,7 +133,7 @@ HC = а е о р с х у к м т н а е о у
 15: цӏухьуб
 16: цӏирхьуб
 17: цӏургуб
-18: цӏимиржиб
+18: цӏимиржуб
 19: цӏурчӏвуб
 20: къаб
 21/20: къанна >>
@@ -135,15 +141,14 @@ HC = а е о р с х у к м т н а е о у
 40: ягъчӏвур[на >>]
 50: хьуцӏур[на >>]
 60: йирхьцӏур[на >>]
-70: ургцӏур[на >>]
-80: миржцӏур[на >>]
+70: ургуцӏур[на >>]
+80: миржицӏур[на >>]
 90: урчӏвцӏур[на >>]
 100: варж[на >>]
-200: <%attr< варж[на >>]
+200: <%attr<варж[на >>]
 1000: агъзур[на >>]
 2000: <%attr< агъзур[на >>]
-1000000: миллион[на >>]
-2000000: <%attr< миллион[на >>]
+1000000: =%none=
 // before a noun: кьюд варж
 %attr
 1: саб
@@ -163,3 +168,20 @@ HC = а е о р с х у к м т н а е о у
 € = евро
 $ = доллар
 & = ва
+
+[units]
+// words: no source found for this language, borrowed: the Russian words, as is the practice in the country
+km = километр
+км = километр
+m = метр
+м = метр
+cm = сантиметр
+см = сантиметр
+mm = миллиметр
+мм = миллиметр
+kg = килограмм
+кг = килограмм
+g = грамм
+г = грамм
+l = литр
+л = литр

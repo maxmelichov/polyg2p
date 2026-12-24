@@ -1,0 +1,56 @@
+# Portuguese of Brazil (pt): signs, dates, times, codes and file names as they are spoken. For Portugal see pt-pt.
+key	words	note	source
+pm	mais ou menos		CLDR annotations pt; pt.wikipedia Sinal de mais ou menos
+ge	maior ou igual a		CLDR annotations pt (maior que ou igual), pt-PT (maior ou igual)
+le	menor ou igual a		CLDR annotations pt (menor que ou igual a), pt-PT (menor ou igual)
+gt	maior que		CLDR annotations pt
+lt	menor que		CLDR annotations pt
+ne	diferente de		CLDR annotations pt-PT (diferente, não igual); pt has desigual
+approx	aproximadamente		CLDR annotations pt (aproximado)
+times	vezes		CLDR annotations pt (vezes)
+times_dim	por	doubtful: no page found that spells 2 m × 3 m out	ordinary usage
+div	dividido por		CLDR annotations pt (dividir)
+eq	igual a		CLDR annotations pt (igual)
+plus	mais		CLDR annotations pt
+minus	menos		CLDR annotations pt
+hash	número	before a number; before a word: hashtag	CLDR annotations pt (número, cerquilha, hashtag)
+percent	por cento	after the number	CLDR units pt; pt.wikipedia Porcentagem (setenta por cento)
+permille	por mil	after the number	CLDR units pt
+degc	grau Celsius|graus Celsius	one|other, after the number	CLDR units pt
+degf	grau Fahrenheit|graus Fahrenheit	one|other, after the number	CLDR units pt
+deg	grau|graus	one|other, after the number	CLDR units pt
+at	arroba		CLDR annotations pt
+amp	e		CLDR annotations pt (e, e comercial)
+slash	barra		CLDR annotations pt
+underscore	sublinhado	also traço baixo, underline	CLDR annotations pt (sublinhado, traço baixo)
+dot	ponto		CLDR annotations pt
+dash	-	silent in codes; named hífen or traço when an address or a file name is spelled out	CLDR annotations pt (hífen, traço)
+colon_scale	para	doubtful: um para vinte e cinco mil is the usual reading of a scale, no page found	ordinary usage; pt.wikipedia Razão (matemática)
+colon_score	a		ordinary usage
+range	a		ordinary usage
+range_date	de … a	de primeiro de julho a trinta de setembro	CLDR dates pt, interval Md; ordinary grammar
+range_cue	página;páginas;capítulo;capítulos;linha;linhas;número;números;artigo;artigos;lugar;lugares;volume;volumes;semana;semanas;anos;versículos	nouns that number things	ordinary usage
+ratio_cue	escala;proporção;razão;formato;relação		pt.wikipedia Escala cartográfica, Razão (matemática)
+sq2	metro quadrado|metros quadrados	one|other	CLDR units pt
+cube	metro cúbico|metros cúbicos	one|other	CLDR units pt
+decimal	vírgula		CLDR numbers pt
+thousands	.	also a space	CLDR numbers pt
+date_order	dmy		CLDR dates pt (dd/MM)
+date_form	{d} de {month}[ de {year}]	day one: see day_one	CLDR dates pt (d 'de' MMMM 'de' y)
+day_one	primeiro	1º de fevereiro	ordinary usage
+months	janeiro;fevereiro;março;abril;maio;junho;julho;agosto;setembro;outubro;novembro;dezembro		CLDR dates pt
+weekdays	seg=segunda-feira;ter=terça-feira;qua=quarta-feira;qui=quinta-feira;sex=sexta-feira;sáb|sab=sábado;dom=domingo		CLDR dates pt
+date_cue	dia;em;até;de;desde;no dia;do dia;ao dia		ordinary usage
+time_full	{h} horas	hours are feminine: uma, duas, vinte e uma, vinte e duas; 12:00 = meio-dia or doze horas; 0:00 = meia-noite or zero hora	CLDR units pt (hour, feminine)
+time_form	{h} e {m}	dezenove e trinta; long form: {h} horas e {m} minutos	CLDR units pt; ordinary usage
+time_zero	zero hora e {m} minutos	doubtful: short form zero e quinze, also meia-noite e quinze	ordinary usage
+time_cue	às;à;das;as;desde as;até as;até às		ordinary usage
+hour_word	h;horas;hs	stands between hours and minutes: 9h30; the point is rare	ordinary usage
+duration_form	{m} minutos e {s} segundos	one: minuto, segundo; hours: hora, horas (feminine)	CLDR units pt
+half	meio	after a whole number: e meio, e meia	ordinary usage
+quarter	um quarto		ordinary usage
+threequarter	três quartos		ordinary usage
+number_abbr	n.º=número;N.º=número;nº=número;Nº=número;n°=número;n.os=números;№=número		pt.wiktionary nº
+abbr	Sr.=senhor;Sra.=senhora;Srta.=senhorita;Dr.=doutor;Dra.=doutora;Prof.=professor;Profa.=professora;Eng.=engenheiro;Av.=avenida;R.=rua;tel.=telefone;pág.=página;págs.=páginas;p.=página;art.=artigo;cap.=capítulo;vol.=volume;séc.=século;etc.=et cetera;p. ex.=por exemplo;aprox.=aproximadamente;máx.=máximo;mín.=mínimo;depto.=departamento;dept.=departamento;Ltda.=limitada;Cia.=companhia;Sto.=santo;Sta.=santa;a.C.=antes de Cristo;d.C.=depois de Cristo	pH is read by letters: pê agá	pt.wiktionary (Sr., etc., pág., p. ex., d.C.); CLDR dates pt (a.C., d.C.); pt.wikipedia Abreviatura
+million_abbr	mi=milhão|milhões;milh.=milhões;bi=bilhão|bilhões;tri=trilhão|trilhões;M=milhão|milhões;bn=bilhão|bilhões;B=bilhão|bilhões;k=mil;mil=mil	de before the money name: três vírgula cinco bilhões de reais	CLDR numbers pt, long compact forms
+ext_said	unknown	no page found that says which are read as words	-

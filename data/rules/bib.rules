@@ -1,0 +1,183 @@
+// Bissa (Bisa; Burkina Faso, Ghana, Togo, Côte d'Ivoire), the alphabet of Burkina Faso (Lebir and Lere dialects).
+// Sources: R. L. Hartell (ed.), "Alphabets of Africa" (UNESCO and SIL, Dakar 1993), page "Bisa" (sound of each letter; doubled vowels long, vowel + n nasal; acute high, grave low, circumflex high-low); French Wikipedia
+// "Bissa (langue)" (alphabet; ʊ and ʋ are the same letter); Wikipedia "Bissa language" (sounds).
+// The apostrophe marks a dropped vowel (k'a, n'a) and is silent. ɲ is the letter of the Barka dialect for ny. Tone is usually not written: a mark is read, nothing is guessed.
+// Numbers: H. Schreiber in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Bissa" (Zigla-Koulpele), 1 to 100, 200, 1000, 2000 in the spelling. 300 to 900 follow 200 (hundred + unit), 3000 follows 2000.
+// 0 is read in French; this is our choice, no source for the language says so.
+name = Bissa
+alias = bissa busanga
+script = Latn
+numbers = fr
+status = unmeasured
+
+[classes]
+V = a e ɛ i ɩ o ɔ u ʊ ə
+T = 1 3 4 5
+TL = ˥ ˩
+O = a e ɛ i ɪ o ɔ u ʊ ə aː eː ɛː iː ɪː oː ɔː uː ʊː əː
+Q = ã ẽ ɛ̃ ĩ ɪ̃ õ ɔ̃ ũ ʊ̃ ə̃ ãː ẽː ɛ̃ː ĩː ɪ̃ː õː ɔ̃ː ũː ʊ̃ː ə̃ː
+
+[pre]
+[εԑ] > ɛ
+[ͻᴐↄ] > ɔ
+[ǝә] > ə
+ι > ɩ
+[ʋυ] > ʊ
+[’'ʼ‘-] > 0
+ny > ɲ / _{V}
+á > a1
+à > a3
+ǎ > a4
+â > a5
+é > e1
+è > e3
+ě > e4
+ê > e5
+í > i1
+ì > i3
+ǐ > i4
+î > i5
+ó > o1
+ò > o3
+ǒ > o4
+ô > o5
+ú > u1
+ù > u3
+ǔ > u4
+û > u5
+́ > 1
+̀ > 3
+̌ > 4
+̂ > 5
+// the marks of a long vowel stand on its first letter
+a{T}a > aa{T}
+e{T}e > ee{T}
+i{T}i > ii{T}
+o{T}o > oo{T}
+u{T}u > uu{T}
+11 > 1
+33 > 3
+44 > 4
+55 > 5
+ɛ{T}ɛ > ɛɛ{T}
+ɔ{T}ɔ > ɔɔ{T}
+ɩ{T}ɩ > ɩɩ{T}
+ʊ{T}ʊ > ʊʊ{T}
+ə{T}ə > əə{T}
+n > N / {V}{T}?_~{V}
+
+[map]
+1 > ˥
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+N > ⁿ
+a > a
+aa > aː
+e > e
+ee > eː
+ɛ > ɛ
+ɛɛ > ɛː
+i > i
+ii > iː
+o > o
+oo > oː
+ɔ > ɔ
+ɔɔ > ɔː
+u > u
+uu > uː
+ʊ > ʊ
+ʊʊ > ʊː
+ə > ə
+əə > əː
+ɩ > ɪ
+ɩɩ > ɪː
+b > b
+c > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+ɲ > ɲ
+ŋ > ŋ
+p > p
+q > k
+r > r
+s > s
+t > t
+v > v
+w > w
+x > ks
+y > j
+z > z
+
+[post]
+{O} > {Q} / _{TL}*ⁿ
+ⁿ > 0
+
+[stress]
+none
+
+[clitics]
+// a word of one letter, also at the start of a sentence: not the name of the letter
+n
+m
+
+[num]
+%card
+1: díí
+2: píya
+3: kakʊ́
+4: sɩ̀
+5: sɔ́ɔ̀
+6: sòatɩ
+7: sáápra
+8: sínye
+9: nɛfʊ̀
+10: bʊ̀
+11: bèrèdíɩ
+12: bèrè>>
+20: bʊ̀prá[ yan >>]
+30: bʊ̀kərkʊ[ yan >>]
+40: bɩsí[ yan >>]
+50: bʊ̀sɔ́rʊ[ yan >>]
+60: bʊ̀<<[ yan >>]
+100: sɔ́rɔ̀[ yan >>]
+200: sɔ́rɔ̀pra[ yan >>]
+300: sɔ́rɔ̀ <<[ yan >>]
+1000: tɩ́sɩ́[ yan >>]
+2000: tɩ́sɩ́pra[ yan >>]
+3000: tɩ́sɩ́ <<[ yan >>]
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

@@ -1,0 +1,16 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+eq	nĩ		data/rules/ki.rules
+plus	na		data/rules/ki.rules
+minus	ruta		data/rules/ki.rules
+percent	harĩ igana		data/rules/ki.rules
+deg	ndigirĩ		data/rules/ki.rules
+amp	na		data/rules/ki.rules
+range	nginya		data/rules/ki.rules
+decimal	kĩndoti		data/rules/ki.rules
+date_order	dmy		CLDR 50 common/main/ki.xml
+date_form	{d} {month}[ {year}]		data/dates.txt
+months	Mũgaa;Mũgetho;Kĩhu;Mũthatũ;Mũgiranjara;Gathathanwa;Gathano;Mworia Nyoni;Mũgaa wa Kerĩ;Mwania Thenge;Kanyua Hũngũ;Gatumu		CLDR 50 common/main/ki.xml
+weekdays	MWA=Mwambĩrĩrio;WAĨ=Waĩrĩ;WETŨ=Wetatũ;WEN=Wena;WETO=Wetano;NJU=Njuuma;KMA=Kiumia		CLDR 50 common/main/ki.xml
+usd	ndora	CLDR: Ndora cia Amerika	data/rules/ki.rules
+eur	yuro		CLDR 50 common/main/ki.xml; data/rules/ki.rules
+gbp	mbaundi	CLDR Mbauini cia Ngeretha	corrected: word after a number; CLDR 50 common/main/ki.xml

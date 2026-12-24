@@ -432,3 +432,12 @@ initial
 $ = डॉलर
 £ = पाउंड
 ¥ = येन
+
+[units]
+// words: Wiktionary, the translation of kilometre; the Hindi words (Unicode CLDR, hi) for the others
+km = किलोमीटर
+m = मीटर
+cm = सेंटीमीटर
+kg = किलोग्राम
+g = ग्राम
+l = लीटर

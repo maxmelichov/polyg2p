@@ -1,8 +1,9 @@
 // Dargwa (Dargin), the literary language (based on the northern dialect of Akusha), Cyrillic orthography.
-// Sources: Wikipedia "Dargwa language" (inventory, letter values), checked with the letter chart of Omniglot (къ ɢ, я ю after a
-// consonant aˤ uˤ). Stress: the northern dialects have it fixed on the second syllable (G. Moroz on stress in Mehweb,
-// seen only in the summary of a web search). Numbers: Omniglot (after the Dargwa phrasebook) and E. Chan, Numeral systems
-// of the world; 1600 азирлим урегдарш
+// Sources: Wikipedia "Dargwa language" (inventory, letter values), checked with Wiktionary, "Dargwa transliteration" (къ ɢ, я ю after a
+// consonant aˤ uˤ). Stress: on the first syllable (G. Moroz, "Именное ударение в даргинских языках", publications.hse.ru, in Russian:
+// Akusha and Urakhi "apparently on the first", Mugi, Mekegi and Mehweb on the second, Mugri on the last; the literary examples of Abdulaev 1954 are
+// úrsi, wárhi, dúdeš, but the dictionary of Suleimanov 2003 has ursí, warhí). Numbers: Intercontinental Dictionary Series
+// (ids.clld.org, CC BY 4.0, Dargwa, M. Khalilov) and E. Chan, Numeral systems of the world (30 to 90, 200, 2000); 1600 азирлим урегдарш
 // is attested in Tatoeba. The forms with a remainder above 40 follow 31 хӏябцӏанну цара.
 // The spelling shows all the phonemes; only the pharyngealised iˤ is not marked.
 // The palochka is accepted as Ӏ ӏ, Latin I i l, Ukrainian і, | and 1.
@@ -90,7 +91,7 @@ HC = а е о р с х у к м т н а е о у
 уӏ > uˤ
 
 [stress]
-2
+1
 
 [clitics]
 ва
@@ -133,8 +134,7 @@ HC = а е о р с х у к м т н а е о у
 1001/1000: азирлим >>
 2000: << азир
 2001/1000: << азирлим >>
-1000000: миллион[ >>]
-2000000: << миллион[ >>]
+1000000: =%none=
 // units after the tens
 %ra
 1: цара
@@ -166,3 +166,20 @@ HC = а е о р с х у к м т н а е о у
 € = евро
 $ = доллар
 & = ва
+
+[units]
+// words: Wiktionary (en, fr, ru), the translations of kilogram, kilometre, centimetre, metre, gram, litre; the Russian loans
+km = километр
+км = километр
+m = метр
+м = метр
+cm = сантиметр
+см = сантиметр
+mm = миллиметр
+мм = миллиметр
+kg = килограмм
+кг = килограмм
+g = грамм
+г = грамм
+l = литр
+л = литр

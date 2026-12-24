@@ -1,0 +1,126 @@
+// Ilianen Manobo (Cotabato, Philippines), Latin spelling.
+// Sources: Wikipedia "Ilianen language" (sounds); L. Reid, Philippine Minor Languages (1971) (archive.org, Rosetta Project, https://archive.org/details/rosettaproject_mbi_phon-1); E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Ilianen Manobo" (transcribed); Wikipedia "Filipino orthography" (accents, hyphen).
+// Four vowels: a, i, u, and e for ə (epat, enem, seveka; the language has no e of its own). v is β, which the language has beside b. The glottal stop is a grave accent at the end of a word and a hyphen after a consonant;
+// before a first vowel it is not written and is added. No rule for the stress was found: none is written.
+// 0 is read in Tagalog; this is our choice, no source for the language says so.
+name = Ilianen Manobo
+alias = manobo-ilianen ilianen mbi-ph
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+thousands = ,
+numbers = tl
+
+[classes]
+V = a e i o u á é í ó ú à è ì ò ù â ê î ô û ā ē ī ō ū ë
+C = b c d f g h j k l m n ñ p q r s t v w x y z
+VP = a ə i o u
+
+[pre]
+ꞌ > ʼ
+
+[map]
+a > a
+e > ə
+i > i
+o > o
+u > u
+á > ˈa
+à > a ʔ
+â > ˈa ʔ
+é > ˈə
+è > ə ʔ
+ê > ˈə ʔ
+í > ˈi
+ì > i ʔ
+î > ˈi ʔ
+ó > ˈo
+ò > o ʔ
+ô > ˈo ʔ
+ú > ˈu
+ù > u ʔ
+û > ˈu ʔ
+b > b
+d > d
+g > ɡ
+h > h
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+ngg > ŋ ɡ
+p > p
+r > ɾ
+s > s
+t > t
+w > w
+y > j
+v > β
+// letters of loans and names, as in Filipino
+c > k
+ch > t͡ʃ
+f > p
+j > d͡ʒ
+ñ > ɲ
+q > k
+x > k s
+z > s
+ts > t͡ʃ
+c > s / _[eiéí]
+qu > k / _[eiéí]
+- > 0
+- > ʔ / {C}_{V}
+ʼ > ʔ
+ʼ > 0 / #_
+
+[post]
+0 > ʔ / #_{VP}
+
+[stress]
+none
+
+[num]
+1: seveka
+2: deruwa
+3: tetelu
+4: epat
+5: lima
+6: enem
+7: pitu
+8: walu
+9: siyew
+10: sepulù[ wey >>]
+20: << ne pulù[ wey >>]
+100: mehatus[ wey >>]
+200: << ne hatus[ wey >>]
+1000: sengibu[ wey >>]
+2000: << ne ngibu[ wey >>]
+
+[letters]
+a = ej
+b = bi
+c = si
+d = di
+e = i
+f = ef
+g = d͡ʒi
+h = ejt͡ʃ
+i = aj
+j = d͡ʒej
+k = kej
+l = el
+m = em
+n = en
+o = ow
+p = pi
+q = kju
+r = ar
+s = es
+t = ti
+u = ju
+v = vi
+w = dabolju
+x = eks
+y = waj
+z = zi

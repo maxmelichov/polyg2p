@@ -1,0 +1,101 @@
+// Dhao (Ndao), island of Ndao off Rote, Indonesia.
+// Sources: Wikipedia "Dhao language" (after C. Grimes and J. Balukh): the practical spelling writes the implosives bʼ dʼ jʼ gʼ, the affricates bβ and ɖʐ bh and dh, ə as è;
+// every vowel is a syllable, the last but one is stressed, a stressed ə lengthens the consonant after it. "Numeral Systems of the World's Languages" (E. Chan); data C. Grimes: numbers.
+// The spelling hides the voiced glottal onset (a doubled first vowel) and the long consonant after ə.
+// 0 is read in Indonesian; this is our choice, no source for the language says so.
+name = Dhao
+alias = ndao
+script = Latn
+numbers = id
+status = unmeasured
+apostrophe = ʼ always
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[classes]
+V = a e i o u ɛ ɔ ə
+L = aː eː iː oː uː ɛː ɔː
+C = p b t d k ɡ v f s z h x m n ŋ ɲ l r w j ʔ ɓ ɗ d͡ʒ t͡ʃ ʃ β
+K = p b t d k ɡ s h m n ŋ ɲ l r j w ʔ ɓ ɗ ʄ ɠ d͡ʒ t͡ʃ f b͡β ɖ͡ʐ
+KL = pː bː tː dː kː ɡː sː hː mː nː ŋː ɲː lː rː jː wː ʔː ɓː ɗː ʄː ɠː d͡ʒː t͡ʃː fː b͡βː ɖ͡ʐː
+
+[pre]
+ꞌ > ʼ
+
+[map]
+a > a
+è > ə
+e > e
+é > e
+i > i
+o > o
+u > u
+aa > aː
+ee > eː
+èè > əː
+ii > iː
+oo > oː
+uu > uː
+b > b
+bʼ > ɓ
+bh > b͡β
+c > t͡ʃ
+d > d
+dʼ > ɗ
+dh > ɖ͡ʐ
+g > ɡ
+gʼ > ɠ
+h > h
+j > d͡ʒ
+jʼ > ʄ
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+ny > ɲ
+p > p
+r > r
+s > s
+t > t
+ʼ > ʔ
+// letters of names and loans, as in Indonesian
+f > f
+q > k
+v > f
+w > w
+y > j
+z > s
+x > k s
+
+[stress]
+last {L} / _{C}*#
+last əː / _{C}*#
+penult
+
+[final]
+{K} > {KL} / ˈə_
+
+[clitics]
+ca
+
+[num]
+// no word for 0 was found
+1: èci
+2: dua
+3: tèlu
+4: èpa
+5: lèmi
+6: èna
+7: pidhu
+8: aru
+9: ceo
+10: ca nguru[ >>]
+20: << nguru[ >>]
+100: ca ngasu[ >>]
+200: << ngasu[ >>]
+1000: ca riho[ >>]
+2000: << riho[ >>]

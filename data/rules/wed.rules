@@ -1,0 +1,116 @@
+// Wedau (Milne Bay Province, Papua New Guinea), the spelling of the Bible portions.
+// Sources: "Missionary lingue franche: Wedau" (Pacific Linguistics C-40: the letters, ti, di, the glottal stop, the last sound); C. Easton, "Discourses of orthography development" (La Trobe thesis, 2007, chapter 5: King's letters with IPA, l as ð, j for d before i);
+// E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Wedau" (S. Emerton, 2011: table of the sounds; number words, put into the spelling).
+// ḡ is ɣ; t and d before i are ts and dz, the second often written j; kw gw are rounded; ʼ is a glottal stop. l is ð. e is ɛ, o ɔ. Only m ends a word. Emerton marks stress on his words without giving a rule; none is marked.
+name = Wedau
+alias = wedau
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+apostrophe = ʼ
+
+[classes]
+V = a e i o u
+C = b c d f g ḡ h j k l m n p q r s t v w x y z ʼ ’ '
+
+[map]
+a > a
+e > ɛ
+i > i
+o > ɔ
+u > u
+b > b
+d > d
+d > d͡z / _i
+g > ɡ
+gw > ɡʷ
+ḡ > ɣ
+j > d͡z
+k > k
+kw > kʷ
+l > ð
+m > m
+n > n
+p > p
+q > kʷ
+r > ɾ
+t > t
+t > t͡s / _i
+v > v
+w > w
+ʼ > ʔ
+’ > ʔ
+' > ʔ
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+h > h
+s > s
+x > ks
+y > j
+z > z
+
+[stress]
+none
+
+[num]
+%card
+0: siro
+1: tagogi
+2: ruaḡa
+3: tonuḡa
+4: ruaḡa ma ruaḡa
+5: ura tagogi
+6: ura ḡela tagogi
+7: ura ḡela ruaḡa
+8: ura ḡela tonuḡa
+9: ura ḡela ruaḡa ma ruaḡa
+10: ura ruaḡa ikwa
+11: ura ruaḡa ikwa au ae tagogi
+12: ura ruaḡa ikwa au ae ruaḡa
+13: ura ruaḡa ikwa au ae tonuḡa
+14: ura ruaḡa ikwa au ae ruaḡa ma ruaḡa
+15: ura ruaḡa ikwa ae tagogi ikwa
+16: ura ruaḡa ikwa au ae ḡela tagogi
+17: ura ruaḡa ikwa au ae ḡela ruaḡa
+18: ura ruaḡa ikwa au ae ḡela tonuḡa
+19: ura ruaḡa ikwa au ae ḡela ruaḡa ma ruaḡa
+20/20: rava tagogi iraḡe[, >>]
+40/20: rava ruaḡa iraḡe[, >>]
+60/20: rava tonuḡa iraḡe[, >>]
+80/20: rava ruaḡa ma ruaḡa iraḡe[, >>]
+100: rava ura ikwa iraḡe
+101: =%none=
+200: rava ura ruaḡa ikwa iraḡe
+201: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

@@ -1,0 +1,7 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/hif.tsv; number words: data/rules/hif.rules)
+1	25%	biis aur paanch parsenṭ	rows percent
+1	8%	aaṭ parsenṭ	rows percent
+1	5 × 3	paanch gunaa tiin	rows times
+1	15 ÷ 3	pandraa baatna tiin	rows div
+4	3.5	tiin point paanch	rows decimal
+4	12.7	baaraa point saat	rows decimal

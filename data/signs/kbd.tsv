@@ -1,0 +1,13 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+plus	плюс		data/rules/kbd.rules
+minus	минус		data/rules/kbd.rules
+hash	номер		data/rules/kbd.rules
+percent	процент		data/rules/kbd.rules
+deg	градус		data/rules/kbd.rules
+amp	икӏи		data/rules/kbd.rules
+decimal	запятэ		data/rules/kbd.rules
+date_form	{month} и {d}	as in Adyghe: the month in -м, then и and the day; no Kabardian page opened	ordinary usage
+months	щӏышылэм;мазаем;гъатхэпэм;мэлыжьыхьэм;накъыгъэм;мэкъуауэгъуэм;бадзэуэгъуэм;шыщхьэӏум;фокӏадэм;жэпуэгъуэм;щакӏуэгъуэм;дыгъэгъазэм		CLDR 50 common/main/kbd.xml
+usd	доллар		data/rules/kbd.rules
+eur	евро		data/rules/kbd.rules
+gbp	фунт		data/rules/kbd.rules

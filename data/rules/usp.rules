@@ -1,0 +1,214 @@
+// Uspanteko (Guatemala, El Quiché), the spelling of the Academia de Lenguas Mayas de Guatemala; acute accents write the tone.
+// Sources: Wikipedia "Uspantek language" (sounds, how tone is written); Bennett and Henderson, "Accent in Uspanteko" (Natural Language and Linguistic Theory 31, 2013: letters with
+// sounds, stress, tone); Bennett, "Mayan phonology" (Language and Linguistics Compass 10, 2016: example words with IPA, final aspiration and voiceless finals); numbers:
+// Academia de Lenguas Mayas de Guatemala, Gramática normativa Uspanteka, section 2.9.1 (almg.org.gt).
+// Stress on the last syllable; a syllable with a high tone takes the stress: á [ˈa˥], áa or áá [ˈaː˥˩] (falling). Many texts leave the accents out; then the word is read with final
+// stress and no tone. An a without stress is reduced ([ə]). p t k q are aspirated at the end of a word, w y l r voiceless there and before a consonant.
+// Numbers: 1 to 799, the additive count with k'al (ju'k'al jun 21, juq'o' 400); 800 to 10,500: Academia de Lenguas Mayas de Guatemala, Mayb' Ajlab'l li Tz'unun Tziijb'al, Sistema de Numeración Maya Uspanteko
+// (almg.org.gt/textos): kaq'o' 800, ju'chuy 8000; 10,501 to 15,999 are not listed there, they are formed by the same rule; larger ones are read in Spanish (our choice). Zero, per cent, units and letter names are
+// the Spanish ones.
+name = Uspanteko
+alias = uspantek uspantec
+script = Latn
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ
+typed = 7:ʔ
+decimal = púnto
+thousands = ,
+minus = ménos
+
+[classes]
+V = a e i o u aː eː iː oː uː
+C = p t k kʲ q pʰ tʰ kʰ kʲʰ qʰ t͡s t͡ʃ t͡ɕ ʈ͡ʂ pʼ tʼ kʼ kʲʼ qʼ t͡sʼ t͡ʃʼ t͡ɕʼ ʈ͡ʂʼ ɓ ɗ ʛ b d f ɡ h s ʃ ɕ ʂ χ x ʕ m n ɲ ŋ l r ɾ w β v j l̥ r̥ ɾ̥ w̥ j̥
+P = p t k q
+PH = pʰ tʰ kʰ qʰ
+S = l r w j
+SH = l̥ r̥ w̥ j̥
+
+[pre]
+[ʔꞌ] > ʼ
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+á > ˈa˥
+áa > ˈaː˥˩
+áá > ˈaː˥˩
+é > ˈe˥
+ée > ˈeː˥˩
+éé > ˈeː˥˩
+í > ˈi˥
+íi > ˈiː˥˩
+íí > ˈiː˥˩
+ó > ˈo˥
+óo > ˈoː˥˩
+óó > ˈoː˥˩
+ú > ˈu˥
+úu > ˈuː˥˩
+úú > ˈuː˥˩
+b > b
+bʼ > ɓ
+c > k
+c > s / _[eiéí]
+ch > t͡ʃ
+chʼ > t͡ʃʼ
+d > d
+f > f
+g > ɡ
+h > h
+j > χ
+k > k
+kʼ > kʼ
+l > l
+m > m
+n > n
+ñ > ɲ
+p > p
+pʼ > pʼ
+q > q
+qu > k / _[ei]
+qʼ > qʼ
+r > r
+rr > r
+s > s
+t > t
+tʼ > tʼ
+tz > t͡s
+tzʼ > t͡sʼ
+v > b
+w > w
+x > ʃ
+y > j
+z > s
+ʼ > ʔ
+- > 0
+ky > kʲ
+kyʼ > kʲʼ
+
+[post]
+{P} > {PH} / _#
+{S} > {SH} / _# | _{C}
+0 > ʔ / #_{V}
+
+[stress]
+final
+
+[final]
+%a > ə
+
+[words]
+// Spanish "and"
+y i
+
+[num]
+0: céro
+1: juun
+2: kiibʼ
+3: oxiibʼ
+4: kijabʼ
+5: joobʼ
+6: waqaqiibʼ
+7: wuquubʼ
+8: waxaqiibʼ
+9: bʼelejeebʼ
+10: lajuuj
+11: juʼlajuuj
+12: kaʼlajuuj
+13: oxlajuuj
+14: kajlajuuj
+15: joʼlajuuj
+16: waqlajuuj
+17: wuqlajuuj
+18: waxaqlajuuj
+19: bʼelejlajuuj
+20/20: juʼkʼal[ >>]
+40/20: kaʼkʼal[ >>]
+60/20: oxkʼal[ >>]
+80/20: kajkʼal[ >>]
+100/20: joʼkʼal[ >>]
+120/20: waqkʼal[ >>]
+140/20: wuqkʼal[ >>]
+160/20: waxaqkʼal[ >>]
+180/20: bʼelejkʼal[ >>]
+200/20: lajkʼal[ >>]
+220/20: juʼlajkʼal[ >>]
+240/20: kaʼlajkʼal[ >>]
+260/20: oxlajkʼal[ >>]
+280/20: kajlajkʼal[ >>]
+300/20: joʼlajkʼal[ >>]
+320/20: waqlajkʼal[ >>]
+340/20: wuqlajkʼal[ >>]
+360/20: waxaqlajkʼal[ >>]
+380/20: bʼelejlajkʼal[ >>]
+400/400: juqʼoʼ[ >>]
+800/400: kaqʼoʼ[ >>]
+1200/400: oxqʼoʼ[ >>]
+1600/400: kajqʼoʼ[ >>]
+2000/400: joqʼoʼ[ >>]
+2400/400: waqqʼoʼ[ >>]
+2800/400: wuqqʼoʼ[ >>]
+3200/400: waxaqqʼoʼ[ >>]
+3600/400: bʼelejqʼoʼ[ >>]
+4000/400: lajqʼoʼ[ >>]
+4400/400: juʼlajqʼoʼ[ >>]
+4800/400: kaʼlajqʼoʼ[ >>]
+5200/400: oxlajqʼoʼ[ >>]
+5600/400: kajlajqʼoʼ[ >>]
+6000/400: jolajqʼoʼ[ >>]
+6400/400: waqlajqʼoʼ[ >>]
+6800/400: wuqlajqʼoʼ[ >>]
+7200/400: waxaqlajqʼoʼ[ >>]
+7600/400: bʼelejlajqʼoʼ[ >>]
+8000/8000: juʼchuy[ >>]
+16000: =%none=
+
+[symbols]
+% = por ciénto
+€ = éuro
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = e
+f = efe
+g = xe
+h = at͡ʃe
+i = i
+j = xota
+k = ka
+l = ele
+m = eme
+n = ene
+o = o
+p = pe
+q = ku
+r = ere
+s = ese
+t = te
+u = u
+v = be
+w = doble u
+x = ekis
+y = je
+z = seta
+
+[units]
+// words: no source found for this language, borrowed: the Spanish words
+km = kilómetro
+m = métro
+cm = centímetro
+mm = milímetro
+kg = kílo
+g = grámo
+l = lítro

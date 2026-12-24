@@ -1,0 +1,14 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+degc	𑄓𑄨𑄉𑄳𑄢𑄩 𑄥𑄬𑄣𑄴𑄥𑄨𑄠𑄌𑄴		CLDR 50 common/main/ccp.xml
+degf	𑄓𑄨𑄉𑄳𑄢𑄩 𑄜𑄢𑄬𑄚𑄴𑄦𑄭𑄖𑄴		CLDR 50 common/main/ccp.xml
+deg	𑄓𑄨𑄉𑄳𑄢𑄩		CLDR 50 common/main/ccp.xml
+amp	𑄃𑄳𑄃		CLDR 50 common/main/ccp.xml
+sq2	𑄝𑄧𑄢𑄴𑄉𑄧 𑄟𑄨𑄑𑄢𑄴		CLDR 50 common/main/ccp.xml
+cube	𑄇𑄨𑄅𑄪𑄝𑄨𑄇𑄴 𑄟𑄨𑄑𑄢𑄴		CLDR 50 common/main/ccp.xml
+date_order	dmy		CLDR 50 common/main/ccp.xml
+date_form	{d} {month}[ {year}]		CLDR 50 common/main/ccp.xml
+months	𑄎𑄚𑄪𑄠𑄢𑄨;𑄜𑄬𑄛𑄴𑄝𑄳𑄢𑄪𑄠𑄢𑄨;𑄟𑄢𑄴𑄌𑄧;𑄃𑄬𑄛𑄳𑄢𑄨𑄣𑄴;𑄟𑄬;𑄎𑄪𑄚𑄴;𑄎𑄪𑄣𑄭;𑄃𑄉𑄧𑄌𑄴𑄑𑄴;𑄥𑄬𑄛𑄴𑄑𑄬𑄟𑄴𑄝𑄧𑄢𑄴;𑄃𑄧𑄇𑄴𑄑𑄬𑄝𑄧𑄢𑄴;𑄚𑄧𑄞𑄬𑄟𑄴𑄝𑄧𑄢𑄴;𑄓𑄨𑄥𑄬𑄟𑄴𑄝𑄧𑄢𑄴		CLDR 50 common/main/ccp.xml
+weekdays	𑄥𑄧𑄟𑄴=𑄥𑄧𑄟𑄴𑄝𑄢𑄴;𑄟𑄧𑄁𑄉𑄧𑄣𑄴=𑄟𑄧𑄁𑄉𑄧𑄣𑄴𑄝𑄢𑄴;𑄝𑄪𑄖𑄴=𑄝𑄪𑄖𑄴𑄝𑄢𑄴;𑄝𑄳𑄢𑄨𑄥𑄪𑄛𑄴=𑄝𑄳𑄢𑄨𑄥𑄪𑄛𑄴𑄝𑄢𑄴;𑄥𑄪𑄇𑄴𑄇𑄮𑄢𑄴=𑄥𑄪𑄇𑄴𑄇𑄮𑄢𑄴𑄝𑄢𑄴;𑄥𑄧𑄚𑄨=𑄥𑄧𑄚𑄨𑄝𑄢𑄴;𑄢𑄧𑄝𑄨=𑄢𑄧𑄝𑄨𑄝𑄢𑄴		CLDR 50 common/main/ccp.xml
+usd	𑄟𑄢𑄴𑄇𑄨𑄚𑄴 𑄓𑄧𑄣𑄢𑄴		CLDR 50 common/main/ccp.xml
+eur	𑄃𑄨𑄅𑄪𑄢𑄮		CLDR 50 common/main/ccp.xml
+gbp	𑄝𑄳𑄢𑄨𑄑𑄨𑄌𑄴 𑄛𑄃𑄪𑄚𑄴		CLDR 50 common/main/ccp.xml

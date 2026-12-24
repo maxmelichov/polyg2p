@@ -27,7 +27,7 @@ fn is_vowel_letter(c: char) -> bool {
 /// Short adverbs, pronouns and Turkish or Romance nouns whose last vowel is stressed against the rules below.
 const FINAL_WORDS: &[&str] = &[
     "ashtu", "kështu", "gjithashtu", "këtu", "aty", "atje", "tani", "diku", "asgjë", "gjithçka", "diçka", "dica", "ai", "ajo", "ata", "ato", "atë", "këta", "këto", "këtë", "asnjë", "ndonjë", "sepse", "përse", "apo", "sapo", "pasi", "derisa", "ndërsa",
-    "madje", "tashmë", "kudo", "gjithsesi", "njeri", "asnjeri", "shtëpi", "vërtet", "kujdes", "qytet", "kafe", "vëlla", "budalla", "kala", "para", "sevda",
+    "madje", "tashmë", "kudo", "gjithsesi", "njeri", "asnjeri", "shtëpi", "xhami", "vërtet", "kujdes", "qytet", "kafe", "vëlla", "budalla", "kala", "para", "sevda",
     "hata", "hava", "mëdha", "atdhe", "allme", "hale", "kacadre", "thikare", "dhëndër", "shëndet", "tërmet", "vullnet", "muhabet", "planet", "poet", "portret", "buxhet", "sekret", "njëzet", "dyzet",
     "internet", "skelet", "kabinet", "komitet", "ryshfet", "shtet", "rabat", "sahat", "kanat", "zanat", "shahin", "qefin", "jasemin", "kufi", "histori", "teori", "industri", "gjeometri",
     "akademi", "ekonomi", "filozofi", "geografi", "fotografi", "biografi", "demokraci", "polici", "energji", "bashki", "liri", "rini", "fuqi", "veti", "bari", "raki",
@@ -315,7 +315,7 @@ mod tests {
             ("zemër", "zˈɛməɾ"),
             ("dhe", "ðˈɛ"),
             ("shtëpi", "ʃtəpˈi"),
-            ("xhami", "dʒˈami"),
+            ("xhami", "dʒamˈi"),
             ("rrugë", "rˈuɡə"),
         ] {
             assert_eq!(word(w), p, "{w}");

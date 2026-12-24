@@ -1,0 +1,78 @@
+// Kisar (Meher, Yotowawa), island of Kisar, Southwest Maluku, Indonesia.
+// Sources: C. Blood, "Subject-verb agreement in Kisar" (NUSA 34, 1992), note 2: words are written phonemically, each letter with its usual sound; ʼ is the glottal stop and d is a
+// voiceless retroflex stop ʈ. "Numeral Systems of the World's Languages" (E. Chan); data J. Christensen: numbers in sounds, w with the variant β.
+// No source opened describes the stress.
+// The spelling hides that d is a voiceless ʈ, the glottal stop at the beginning of words, and the stress.
+// 0 is read in Indonesian; this is our choice, no source for the language says so.
+name = Kisar
+alias = meher yotowawa
+script = Latn
+numbers = id
+status = unmeasured
+apostrophe = ʼ always
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[pre]
+ꞌ > ʼ
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+d > ʈ
+h > h
+k > k
+l > l
+m > m
+n > n
+p > p
+r > r
+s > s
+t > t
+w > w
+y > j
+ʼ > ʔ
+// letters of names and loans, as in Indonesian
+b > b
+c > t͡ʃ
+f > f
+g > ɡ
+j > d͡ʒ
+ng > ŋ
+ny > ɲ
+q > k
+v > f
+z > s
+x > k s
+
+[stress]
+none
+
+[num]
+// no word for 0 was found
+1: ida
+2: woroʼo
+3: wokelu
+4: woʼaka
+5: wolima
+6: woneme
+7: woʼiku
+8: woʼaa
+9: wohii
+10: idaweli[ >>]
+20: werroʼo[ >>]
+30: welikelu[ >>]
+40: weliʼaka[ >>]
+50: welilima[ >>]
+60: welineme[ >>]
+70: weliku[ >>]
+80: weliʼaa[ >>]
+90: welihii[ >>]
+100: rahu <<[ >>]
+1000: riwan <<[ >>]

@@ -1,0 +1,164 @@
+// Kimbundu (Angola): the alphabet of the Angolan Institute of National Languages (1987) and the older spelling with u i for w y.
+// Sources: the institute's "Quadro geral dos alfabetos em línguas nacionais" (letter, phonetic value); Wikipedia "Kimbundu" (phonology:
+// s z n before i are ʃ ʒ ɲ, l before i is ɾ); French Wikipedia "Kimbundu" (alphabet, u as semivowel).
+// bh is [bʰ]~[ʋ] in the table and the fricative β in the phonology: β is written. Not in the spelling: tone. The circumflex of the older
+// spelling (wê) is left out.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Kimbundu" (E. Bonvini; Z. Ntondo after B. Diarra);
+// 300 to 500 with the prefix ji- of 200, thousands from 10,000 with hulukaji.
+// No source at hand gives the million: 1,000,000 is read as a thousand thousands.
+// 0 is read in Portuguese; this is our choice, no source for the language says so.
+name = Kimbundu
+alias = kmb-ao
+script = Latn
+status = unmeasured
+thousands = .
+numbers = pt-pt
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[pre]
+[’ʼ‘`] > '
+á > a
+é > e
+í > i
+ó > o
+ú > u
+́ > 1
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+̀ > 3
+ǎ > a4
+ě > e4
+ǐ > i4
+ǒ > o4
+ǔ > u4
+̌ > 4
+â > a
+ê > e
+î > i
+ô > o
+û > u
+̂ > 0
+[1345] > 0
+// spelling with u and i for w and y before a vowel: ua, kia, kuenda
+u > w / _[aeoãẽõ] | _i~[aeou]
+i > y / _[aeouãẽõũ]
+' > 0
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+b > b
+c > t͡ʃ
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+j > ʒ
+k > k
+l > l
+m > m
+n > n
+ng > ŋɡ
+ny > ɲ
+p > p
+q > k
+r > ɾ
+s > s
+t > t
+v > v
+w > w
+x > ʃ
+y > j
+z > z
+bh > β
+ph > pʰ
+th > tʰ
+s > ʃ / _i
+z > ʒ / _i
+n > ɲ / _i
+l > ɾ / _i
+ŋ > ŋ
+m > ɱ / _[fv]
+n > ŋ / _[kq]
+
+[stress]
+none
+
+[num]
+%spellout
+1: moxi
+2: yadi
+3: tatu
+4: wana
+5: tanu
+6: samanu
+7: sambwadi
+8: nake
+9: vwa
+10: kwinyi[ ni >>]
+20: makwinyi <%a<[ ni >>]
+100: hama[ ni >>]
+200: hama <%ji<[ ni >>]
+1000: kwinyi dya hama[ ni >>]
+2000/1000: makwinyi <%a< a hama[ ni >>]
+10000/1000: hulukaji <%ji<[ ni >>]
+%a
+1: moxi
+2: ayadi
+3: atatu
+4: awana
+5: atanu
+6: =%spellout=
+%ji
+1: moxi
+2: jiyadi
+3: jitatu
+4: jiwana
+5: jitanu
+6: =%spellout=
+
+[symbols]
+& = ni
+
+[letters]
+a = a
+b = be
+c = t͡ʃe
+d = de
+e = e
+f = fe
+g = ɡe
+h = ha
+i = i
+j = ʒe
+k = ke
+l = le
+m = me
+n = ne
+o = o
+p = pe
+q = ke
+r = ɾe
+s = se
+t = te
+u = u
+v = ve
+w = we
+x = ʃe
+y = je
+z = ze

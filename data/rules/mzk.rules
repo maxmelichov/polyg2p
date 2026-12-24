@@ -1,0 +1,75 @@
+// Mambila (Mambilla; Taraba in Nigeria, Adamawa in Cameroon), the alphabet of Nigeria of 1969.
+// Source, read 2026-12-23: https://ru.wikipedia.org/wiki/Мамбила_(язык), "Письменность": the letters of both countries with one sound: eh e, e ɛ, oh o, o ɔ, oo ɐ, ch t͡ʃ, j d͡ʒ, ng nɡ, ŋ ŋ, ny ɲ, mb nd nj mv with their nasal. r has d there, a misprint or an allophone:
+// r is read r. y is j. ŋ and ŋg are syllables of their own there; read ŋ ŋɡ. gb kp and the tone marks (acute, grave, circumflex, caron) are not on the page: our additions for texts that have them.
+// The alphabet of Cameroon (c, e e, ɔ) clashes in e and o and is read by the values of Nigeria, but c and ɔ are known.
+// Numbers: no list was found: digits are read in English (our choice, no source for the language says so).
+name = Mambila
+alias = mambilla mambila-ng
+script = Latn
+numbers = en-gb
+status = unmeasured
+thousands = ,
+
+[map]
+a > a
+b > b
+ch > t͡ʃ
+c > t͡ʃ
+d > d
+eh > e
+e > ɛ
+ɛ > ɛ
+f > f
+g > ɡ
+h > h
+i > i
+j > d͡ʒ
+k > k
+l > l
+m > m
+mb > mb
+mv > mv
+n > n
+nd > nd
+ng > nɡ
+nj > nd͡ʒ
+ny > ɲ
+ŋ > ŋ
+ŋg > ŋɡ
+oh > o
+o > ɔ
+ɔ > ɔ
+oo > ɐ
+p > p
+r > r
+s > s
+t > t
+u > u
+v > v
+w > w
+y > j
+gb > ɡ͡b
+kp > k͡p
+á > a˥
+à > a˩
+â > a˥˩
+ǎ > a˩˥
+é > ɛ˥
+è > ɛ˩
+ê > ɛ˥˩
+ě > ɛ˩˥
+í > i˥
+ì > i˩
+î > i˥˩
+ǐ > i˩˥
+ó > ɔ˥
+ò > ɔ˩
+ô > ɔ˥˩
+ǒ > ɔ˩˥
+ú > u˥
+ù > u˩
+û > u˥˩
+ǔ > u˩˥
+
+[stress]
+none

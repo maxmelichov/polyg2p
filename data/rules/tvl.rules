@@ -1,5 +1,6 @@
 // Tuvaluan (te ggana Tuuvalu), the Funafuti-based standard.
-// Sources: Wikipedia "Tuvaluan language" (phonology, stress); omniglot.com, numbers in Tuvaluan.
+// Sources: Wikipedia "Tuvaluan language" (phonology, stress); N. Besnier in E. Chan, "Numeral Systems of the World's
+// Languages" (Numeralbank copy), to 2000.
 // Doubled consonants and vowels are long; g is ŋ; every vowel is a syllable. Vowel length is often not written.
 name = Tuvaluan
 alias = tvl-tv tuvalu
@@ -96,15 +97,11 @@ kg kˈilo
 9: iva
 10: sefulu[ >>]
 20: << sefulu[ >>]
-100: selau[ >%r>]
-200: << selau[ >%r>]
-1000: afe[ >%r>]
-2000: << afe[ >%r>]
-1000000: miliona[ >%r>]
-2000000: << miliona[ >%r>]
-%r
-0: ma le =%main=
-10: =%main=
+100: selau[ >>]
+200: << selau[ >>]
+1000: afe[ >>]
+2000: << afe[ >>]
+1000000: =%none=
 
 [symbols]
 % = pasene

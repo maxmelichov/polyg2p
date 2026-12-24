@@ -1,0 +1,8 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/tg.tsv; number words: data/rules/tg.rules)
+1	8%	ҳашт фоиз	rows percent
+1	15 ÷ 3	понздаҳ тақсим се	rows div
+2	05/08/2019	панҷ Август ду ҳазору нуздаҳ	rows date_order date_form months
+2	12/10	дувоздаҳ Октябр	rows date_order date_form months
+4	8,3	ҳашт вергул се	rows decimal
+9	12M	дувоздаҳ миллион	rows million_abbr
+9	8 €	ҳашт евро	rows eur

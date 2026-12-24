@@ -4,7 +4,8 @@
 // Reduced vowels ă [ɐ] and ĕ [ə]; å [ɒ], ė [e], ǫ ą nasal; an acute or caron on a consonant marks softness.
 // The accent is disputed (free, initial, or bound to the last full vowel); the file follows Trubetzkoy and Olesch: the last
 // vowel that is not reduced. Voiced consonants are kept at the end of a word, as in the transcription.
-// Numbers are left out: no attested system above 20 (30 is "half a pile", 60 "a pile").
+// Numbers: English Wikipedia "Polabian language", after Lehr-Spławiński (1929): the attested words 1 to 20, 40 to 90, 30 "half a pile", 100 "ten tens", 1000
+// "ten times five score". Everything else (21, 101, 2025) has no attested word and is read digit by digit. For 0 there is no word either: nic, "nothing", is used.
 name = Polabian
 alias = pox-de
 script = Latn
@@ -88,6 +89,51 @@ x́ > xʲ
 z > z
 ź > zʲ
 ž > ʒ
+
+[num]
+%main
+0: nic
+1: jadån
+2: dåvo
+3: tåri
+4: citĕr
+5: pąt
+6: sist
+7: sidĕm
+8: visĕm
+9: divąt
+10: disąt
+11: jadånădist
+12: dvenădist
+13: trainădist
+14: citĕrnădist
+15: pątnădist
+16: sistnădist
+17: sidĕmnădist
+18: visĕmnădist
+19: divątnădist
+20: disątnocti
+21: =%none=
+30: pöl ťüpĕ
+31: =%none=
+40: citĕrdiśǫt
+41: =%none=
+50: pądiśǫt
+51: =%none=
+60: sisdiśǫt
+61: =%none=
+70: sidĕmdiśǫt
+71: =%none=
+80: visĕmdiśǫt
+81: =%none=
+90: divątdiśǫt
+91: =%none=
+100: disątdiśǫt
+101: =%none=
+1000: disąt pątstiďĕ
+1001: =%none=
+%none
+1000000000000000000: disąt
 
 [stress]
 last [a ã ɒ ɛ e i ɔ œ ɔ̃ u y]

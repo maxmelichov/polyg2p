@@ -1,0 +1,194 @@
+// Chru (Churu, Chu Ru; Lâm Đồng, Vietnam), the alphabet of the province (2007) and the spelling of the older dictionary and of the Bible texts.
+// Sources: Vietnamese Wikipedia "Tiếng Chu Ru" (alphabet of Decision 15/2007 of the province with the value of each letter, breve, tilde); E. Fuller and others,
+// Chru Vocabulary (1977), "Pronunciation" (archive.org, rosettaproject_cje_ortho-1: letters, grave, tilde, breve, the hook ả, hyphen); Wikipedia "Chru language"
+// (Fuller's phonemes: ch is t͡ɕ, j d͡ʑ).
+// A grave is a long vowel with a lowered voice, at the end of a word with a last glottal stop as well (pà 'four'); ả is the same and nasal.
+// The lowered voice is written ˩˧ after the syllable: Fuller calls it a low rising tone in the numeral list. A breve at the end of a word is a glottal stop, inside a
+// word a short vowel. A hyphen before a vowel is a glottal stop (mơ-in), else it parts two words. d has two readings in the table and in Fuller: đ or 'd is ɗ.
+// The two sources differ on j: z in the table of 2007, d͡ʑ in Fuller; d͡ʑ is used. The Bible letters c̆ and ñ are read as ch and nh: they stand
+// in the same words (c̆ơ, ñu), but no source lists them for Chru.
+// Not in the spelling: length of vowels without a mark. No source gives a stress rule: none is written.
+// Numbers: E. Fuller in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Chru", in these letters, to 2000, then by the pattern;
+// 0 is the Vietnamese word, the source has none. A million is a thousand thousands.
+name = Chru
+alias = churu chu-ru cje-vn
+script = Latn
+status = unmeasured
+thousands = .
+numbers = vi
+
+[classes]
+// marks: S breve, L grave, N tilde; T is the tone and goes behind the last consonants of the syllable
+V = a e ê i o ô ơ u ư
+C = b ƀ c d đ g h j k l m n ñ p r s t w y ʔ i u
+
+[text]
+- > ʔ / {letter}_[aeêioôơuưàèìòùờồềừãĩũăĕĭŏŭAEÊIOÔƠUƯÀÈÌÒÙỜỒỀỪÃĨŨĂĔĬŎŬ]
+
+[pre]
+['’ʻ‘ʼ] > '
+'b > ƀ
+'d > đ
+'đ > đ
+' > 0
+c̆ > ch
+ñ > nh
+ă > aS
+ĕ > eS
+ê̆ > êS
+ĭ > iS
+ŏ > oS
+ô̆ > ôS
+ơ̆ > ơS
+ŭ > uS
+ư̆ > ưS
+à > aL
+è > eL
+ề > êL
+ì > iL
+ò > oL
+ồ > ôL
+ờ > ơL
+ù > uL
+ừ > ưL
+ã > aN
+ẽ > eN
+ễ > êN
+ĩ > iN
+õ > oN
+ỗ > ôN
+ỡ > ơN
+ũ > uN
+ữ > ưN
+ả > aNL
+ẻ > eNL
+ể > êNL
+ỉ > iNL
+ỏ > oNL
+ổ > ôNL
+ở > ơNL
+ủ > uNL
+ử > ưNL
+̆ > S
+̀ > L
+̃ > N
+̉ > NL
+// other Vietnamese tones in names
+[áạ] > a
+[éẹ] > e
+[íị] > i
+[óọ] > o
+[úụ] > u
+[ấậầẩẫâ] > ơ
+[ếệ] > ê
+[ốộ] > ô
+[ớợ] > ơ
+[ứự] > ư
+0 > ʔ / [SL]_#
+L > LT
+T{C} > {C}T / _~{V}
+T{C} > {C}T / _~{V}
+T{C} > {C}T / _~{V}
+
+[map]
+a > a
+aN > ã
+e > ɛ
+eN > ɛ̃
+ê > e
+êN > ẽ
+i > i
+iN > ĩ
+o > ɔ
+oN > ɔ̃
+ô > o
+ôN > õ
+ơ > ə
+ơN > ə̃
+u > u
+uN > ũ
+ư > ɯ
+ưN > ɯ̃
+S > 0
+L > ː
+T > ˩˧
+b > b
+ƀ > ɓ
+c > k
+ch > t͡ɕ
+d > d
+đ > ɗ
+f > f
+g > ɡ
+h > h
+j > d͡ʑ
+k > k
+kh > kʰ
+l > l
+m > m
+n > n
+ng > ŋ
+nh > ɲ
+p > p
+ph > pʰ
+q > k
+r > ɾ
+s > s
+t > t
+th > tʰ
+v > v
+w > w
+x > s
+y > j
+z > z
+ʔ > ʔ
+
+[stress]
+none
+
+[num]
+0: không
+1: sa
+2: dua
+3: klơu
+4: pà
+5: lơma
+6: nam
+7: tơđuh
+8: tơlpan
+9: sơlpan
+10: spluh[ >>]
+20: << pluh[ >>]
+100: ha rơtùh[ >>]
+200: << rơtùh[ >>]
+1000: ha rơbơu[ >>]
+2000/1000: << rơbơu[ >>]
+1000000: << rơbơu rơbơu[ >>]
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

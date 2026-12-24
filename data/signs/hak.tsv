@@ -1,0 +1,6 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+times	sṳ̀n	name of the operation without the word for method: doubtful	hak.wikipedia.org, "Sṳ̀n-fap"
+div	chhù	name of the operation without the word for method: doubtful	hak.wikipedia.org, "Chhù-fap"
+plus	kâ	name of the operation without the word for method: doubtful	hak.wikipedia.org, "Kâ-fap"
+percent	phà-sén-tó		data/rules/hak.rules
+decimal	tiám		data/rules/hak.rules

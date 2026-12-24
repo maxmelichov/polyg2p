@@ -1,0 +1,10 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+amp	na		data/rules/tpi.rules
+decimal	poin		data/rules/tpi.rules
+months	Janueri;Februeri;Mas;Epril;Me;Jun;Julai;Ogas;Septemba;Oktoba;Novemba;Desemba		CLDR 50 common/main/tpi.xml
+percent	pesen	12% = wanpela ten tu pesen	tpi.wikipedia.org, Papua Niugini
+hash	namba	before a number	ordinary usage
+date_order	dmy		tpi.wikipedia.org, Papua Niugini
+date_form	{d} {month}[ {year}]	16 Septemba 1975	tpi.wikipedia.org, Papua Niugini
+date_cue	long		tpi.wikipedia.org, Papua Niugini
+weekdays	Mande=Mande;Tunde=Tunde;Trinde=Trinde;Fonde=Fonde;Fraide=Fraide;Sarere=Sarere;Sande=Sande	no short forms found	tpi.wikipedia.org, the pages of the days

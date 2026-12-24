@@ -1,7 +1,7 @@
 // Igbo (standard, Nigeria), Ọnwụ orthography.
 // Source: Wikipedia "Igbo language".
-// Tone is not marked in ordinary text. A written mark is read (á ˥ high, à ˩ low, ā ꜜ-high as ˧); an unmarked vowel gets no tone
-// letter, nothing is guessed. The dot below (ị ọ ụ) is read when it is typed.
+// Tone is not marked in ordinary text. A written mark is read (á ˥ high, à ˩ low, ā ꜜ-high as ˧). The 43 frequent words of [words] have
+// the tone of the Wikidata lexemes (CC0, read 2026-12-23) or of Chan's list; every other unmarked vowel gets no tone letter. The dot below (ị ọ ụ) is read when it is typed.
 // Numbers: 0 to 100 and the powers of ten from UniNum, Google's table of number names (Ritchie et al. 2019,
 // Numeralbank copy) and Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Igbo" (nari, puku,
 // nde, ijeri); otu puku 1000, puku abụọ 2000, narị atọ 300 as in the FLORES-200 sentences.
@@ -14,6 +14,7 @@ decimal = ntụpọ
 minus = mwepu
 range = ruo
 thousands = ,
+numbers = en-gb
 unit_first = yes
 
 [classes]
@@ -81,15 +82,61 @@ y > j
 z > z
 // a nasal before a consonant is a syllable of its own and takes its place
 m > m̩ / _{C} | #_#
+n > ŋ̩ / _(g|k|h|w) | _[123](g|k|h|w)
 n > n̩ / _{C} | _[123] | #_#
 m > m̩ / _[123]
-n > ŋ̩ / _(g|k|h|w) | _[123](g|k|h|w)
 n > n̩ / _ny | _nw
 // final y of names (Italy)
 y > i / {C}_#
 
 [stress]
 none
+
+[words]
+// frequent words with one tone pattern: Wikidata lexemes (CC0), where an unmarked vowel beside marked ones is high; numbers: Chan
+na na˩
+oge o˥ɡe˩
+igbo i˩ɡbo˩
+ụlọ ʊ˥lɔ˩
+ụwa ʊ˩wa˩
+ụzọ ʊ˥zɔ˩
+mgbe m̩˩ɡbe˩
+ohere o˩he˩ɹe˩
+dịka dɪ˥ka˩
+nọ nɔ˩
+ọnwa ɔ˩ŋʷa˥
+ọka ɔ˥ka˩
+ole o˩le˥
+iwe i˥we˥
+nwunye ŋʷu˥ɲe˩
+nsogbu n̩˥so˥ɡbu˩
+ikpe i˥kpe˥
+alaeze a˩la˩e˥ze˩
+gburugburu ɡbu˩ɹu˩ɡbu˥ɹu˩
+ikuku i˩ku˩ku˩
+bekee be˩ke˥e˩
+anụmanụ a˥nʊ˥ma˩nʊ˩
+nsọpụrụ n̩˥sɔ˥pʊ˩ɹʊ˥
+anyị a˩ɲɪ˥
+ọgbakọ ɔ˥ɡba˥kɔ˩
+okwukwe o˩kʷu˩kʷe˥
+taa ta˥a˩
+jenụwarị ʤe˥nʊ˥wa˥ɹɪ˩
+ngwaọrụ n̩˥ɡʷa˥ɔ˥ɹʊ˧
+agbata a˩ɡba˩ta˩
+otu o˥tu˩
+abụọ a˩bʊ˧ɔ˥
+atọ a˩tɔ˥
+anọ a˩nɔ˥
+ise i˩se˥
+isii i˩si˥i˩
+asaa a˩sa˥a˩
+asatọ a˩sa˥tɔ˥
+itolu i˩to˥lu˥
+itoolu i˩to˥o˥lu˥
+iri i˩ɹi˥
+narị na˩ɹɪ˩
+puku pu˩ku˥
 
 [num]
 0: efu

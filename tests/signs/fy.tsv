@@ -1,0 +1,19 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/fy.tsv; number words: data/rules/fy.rules)
+1	7 + 8 = 15	sân plus acht is fyftjin	rows plus eq
+1	25%	fiif en tweintich persint	rows percent
+1	50%	fyftich persint	rows percent
+1	−12 °C	min tolve graden Celsius	rows minus degc
+2	15/03/2026	fyftjin Maart twa tûzen seis en tweintich	rows date_order date_form months
+2	Date: 25/12	Date: fiif en tweintich Desimber	rows date_order date_form months
+2	18/01	achttjin Jannewaris	rows date_order date_form months
+2	20/07/1998	tweintich July tûzen njoggen hûndert acht en njoggentich	rows date_order date_form months
+4	3,5	trije komma fiif	rows decimal
+4	12,7	tolve komma sân	rows decimal
+9	5M	fiif miljoen	rows million_abbr
+9	3bn	trije miljard	rows million_abbr
+9	5 €	fiif euro	rows eur
+9	20 €	tweintich euro	rows eur
+10	50 f.Kr.	fyftich Foar Kristus	rows abbr
+10	100 n.Kr.	hûndert nei Kristus	rows abbr
+11	5 °C	fiif graden Celsius	rows degc
+11	3 °C	trije graden Celsius	rows degc

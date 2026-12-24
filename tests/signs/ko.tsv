@@ -1,0 +1,36 @@
+# type	input	expected text	source
+# spaces between the words are not significant
+1	−12 °C	섭씨 영하 십이도	kowiki "마이너스 1 이하"; CLDR units
+1	≥ 18	십팔 이상	CLDR annotation 이상; kowiki 부등식 (table of readings)
+1	< 10	십 미만	CLDR annotation 미만; kowiki 부등식
+1	#7	샵 칠	kowiki 번호 기호
+1	5 ‰	오 퍼밀	kowiki 퍼밀; CLDR annotation 천분율
+1	5 °F	화씨 오도	CLDR units
+2	2026-12-01	이천이십육년 십이월 일일	CLDR dates ko; program
+2	2026/9/5	이천이십육년 구월 오일	CLDR dates ko; program
+3	19:30	십구시 삼십분	CLDR dates ko (h시 m분)
+3	8:00	여덟시	program
+3	15:00-18:00	십오시에서 십팔시	kowiki "280에서 290 사이"; program
+4	v2.4.1	v 이 점 사 점 일	CLDR annotation; program
+4	3.5	삼 점 오	program
+4	3.10.2	삼 점 십 점 이	CLDR annotation; program
+5	12-18	십이에서 십팔	kowiki "280에서 290 사이"
+5	3 m × 4 m	삼 미터 곱하기 사 미터	program (×); CLDR units (metre)
+5	3-2로 이겼다	삼 대 이로 이겼다	kowiki "1대 0으로 승리"
+6	B12	B 십이	number words of the program; letters stay
+6	AB-0471-Z	AB 공 사 칠 일 Z	a group that begins with zero digit by digit; hyphen silent
+7	07700 900123	공 칠 칠 공 공 구 공 공 일 이 삼	digit by digit; digit words of the program
+7	020 7946 0018	공 이 공 칠 구 사 육 공 공 일 팔	digit by digit; digit words of the program
+8	deploy.sh	deploy 점 SH	CLDR annotation; program
+8	/var/log/app	슬래시 var 슬래시 log 슬래시 app	CLDR annotation
+8	report_final.pdf	report 언더바 final 점 pdf	program; CLDR annotation; program
+9	1/4	사분의 일	program
+9	¾	사분의 삼	program
+9	3.5억	삼점 오억	program
+9	€5	오 유로	program
+10	No. 5	넘버 오	
+10	№ 5	넘버 오	
+10	(주)	주식회사	ordinary words of the language: confirm
+10	Dr.	닥터	ordinary words of the language: confirm
+11	5명	다섯 명	program (native numbers with counters)
+11	5개월	오 개월	program

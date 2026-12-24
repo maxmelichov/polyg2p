@@ -124,12 +124,8 @@ impl NgramStress {
         }
         let mut x: Vec<f32> = sum.iter().map(|&s| self.scale * (s as f32 / n as f32 - self.zero)).collect();
         for (k, (r, _, w, b)) in self.layers.iter().enumerate() {
-            let mut y = b.clone();
-            for (w, x) in w.chunks_exact(*r).zip(&x) {
-                for (y, w) in y.iter_mut().zip(w) {
-                    *y += w * x;
-                }
-            }
+            let mut y = vec![0f32; *r];
+            crate::nn::matvec(w, b, &x, &mut y);
             if k + 1 < self.layers.len() {
                 y.iter_mut().for_each(|y| *y = y.max(0.0));
             }

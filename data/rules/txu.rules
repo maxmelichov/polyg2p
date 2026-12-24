@@ -1,0 +1,119 @@
+// Kayapó, Mebêngôkre (Pará and Mato Grosso, Brazil; Kayapó and Xikrin).
+// ʼ = [ʔ], x = [t͡ʃ], dj = [d͡ʒ], nh = [ɲ], ng = [ŋ], r = [ɾ]; plain e o are open [ɛ ɔ], ê ô close [e o], à = [ʌ], y = [ɯ], ỳ = [ɤ]; tilde = nasal, ã = [ʌ̃].
+// Stress: the last syllable; the diminutive -re has none (ngôre ˈŋoɾɛ). After a final r an unstressed vowel is heard which the usual spelling leaves out: the copy
+// of the vowel before it, i after a (pari ˈpaɾi, puru ˈpuɾu when it is written).
+// Hidden: a few words have a true [ã], also written ã; the vowel a, spelt a, is one sound.
+// Sources: https://en.wikipedia.org/wiki/Kayap%C3%B3_language (tables of sounds and letters, stress, echo vowels); https://pt.wikipedia.org/wiki/L%C3%ADngua_caiap%C3%B3 (letters,
+// stress on the last syllable). Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Kayapo.htm: own words for one and two, three to five built from them; "they use Portuguese numbers now": six and more, and zero.
+name = Kayapó
+alias = kayapo mebengokre xikrin caiapó
+script = Latn
+thousands = .
+numbers = pt
+status = unmeasured
+apostrophe = ʼ always
+
+[classes]
+V = a ɛ e i ɯ ɤ ʌ ɔ o u ʌ̃ ẽ ĩ ɯ̃ õ ũ
+C = p t k ʔ t͡ʃ b d ɡ d͡ʒ m n ɲ ŋ ɾ w j l s f v h
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+: > ː / {letter}_
+
+[pre]
+[ꞌʔ‘’'] > ʼ
+
+[map]
+a > a
+à > ʌ
+ã > ʌ̃
+e > ɛ
+ê > e
+ẽ > ẽ
+i > i
+ĩ > ĩ
+o > ɔ
+ô > o
+õ > õ
+u > u
+ũ > ũ
+y > ɯ
+ỳ > ɤ
+ỹ > ɯ̃
+p > p
+t > t
+k > k
+ʼ > ʔ
+x > t͡ʃ
+b > b
+d > d
+g > ɡ
+dj > d͡ʒ
+m > m
+n > n
+nh > ɲ
+ng > ŋ
+w > w
+r > ɾ
+j > j
+ː > 0
+- > 0
+// letters of Portuguese names
+c > k
+c > s / _[eiéíê]
+ç > s
+ch > ʃ
+f > f
+h > 0
+l > l
+lh > ʎ
+q > k
+qu > k / _[eiéíê]
+s > s
+v > v
+z > z
+á > ˈa
+â > a
+ä > a
+é > ˈɛ
+è > ɛ
+í > ˈi
+ó > ˈɔ
+ò > ɔ
+ö > ɔ
+ú > ˈu
+ü > u
+
+[stress]
+penult / _ɾɛ#
+final
+
+[final]
+ɾ > ɾi / a_#
+ɾ > ɾʌ / ʌ_#
+ɾ > ɾɛ / ɛ_#
+ɾ > ɾe / e_#
+ɾ > ɾi / i_#
+ɾ > ɾɯ / ɯ_#
+ɾ > ɾɤ / ɤ_#
+ɾ > ɾɔ / ɔ_#
+ɾ > ɾo / o_#
+ɾ > ɾu / u_#
+
+[num]
+%card
+1: pydji
+2: amãnhkrut
+3: amãnhkrut nẽ ikjêkêt
+4: amãnhkrut nẽ amãnhkrut
+5: amãnhkrut nẽ amãnhkrut nẽ ikjêkêt
+[words]
+// Portuguese words of the signs, Brazilian sounds; the letters pt keep them apart from words of the language
+ptcento sˈẽtu
+ptpor poɾ
+
+[symbols]
+% = ptpor ptcento

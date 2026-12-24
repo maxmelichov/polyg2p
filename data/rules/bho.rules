@@ -8,10 +8,11 @@
 name = Bhojpuri
 alias = bhojpuri bho-in
 script = Deva
-status = unmeasured
+status = indicative
 decimal = दशमलव
 thousands = ,
 minus = ऋण
+gold = iecor_bho wikt_bho
 
 [classes]
 C = क ख ग घ ङ च छ ज झ ञ ट ठ ड ढ ण त थ द ध न ऩ प फ ब भ म य र ऱ ल ळ व श ष स ह क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़ ॻ ॼ ॾ ॿ
@@ -34,6 +35,70 @@ L2 = i u e o
 [text]
 // joiners; a colon typed for visarga
 [‌‍] > 0
+// Kaithi, the older script of the language: each letter is the Devanagari letter of the same name (Unicode chart U+11080)
+𑂀 > ँ
+𑂁 > ं
+𑂂 > ः
+𑂃 > अ
+𑂄 > आ
+𑂅 > इ
+𑂆 > ई
+𑂇 > उ
+𑂈 > ऊ
+𑂉 > ए
+𑂊 > ऐ
+𑂋 > ओ
+𑂌 > औ
+𑂍 > क
+𑂎 > ख
+𑂏 > ग
+𑂐 > घ
+𑂑 > ङ
+𑂒 > च
+𑂓 > छ
+𑂔 > ज
+𑂕 > झ
+𑂖 > ञ
+𑂗 > ट
+𑂘 > ठ
+𑂙 > ड
+𑂚 > ड़
+𑂛 > ढ
+𑂜 > ढ़
+𑂝 > ण
+𑂞 > त
+𑂟 > थ
+𑂠 > द
+𑂡 > ध
+𑂢 > न
+𑂣 > प
+𑂤 > फ
+𑂥 > ब
+𑂦 > भ
+𑂧 > म
+𑂨 > य
+𑂩 > र
+𑂪 > ल
+𑂫 > व
+𑂬 > श
+𑂭 > ष
+𑂮 > स
+𑂯 > ह
+𑂰 > ा
+𑂱 > ि
+𑂲 > ी
+𑂳 > ु
+𑂴 > ू
+𑂵 > े
+𑂶 > ै
+𑂷 > ो
+𑂸 > ौ
+𑂹 > ्
+𑂺 > ़
+𑂻 > ॰
+𑃀 > ।
+𑃁 > ॥
+𑃂 > ृ
 : > ः / {letter}_{letter}
 
 [pre]
@@ -61,8 +126,6 @@ L2 = i u e o
 ऽ > ː
 इ > ɪ̯ / {C}_ | [अआाोे]_
 उ > ʊ̯ / {C}_ | [अआाोे]_
-इ > ɪ / {C}_[ँं]
-उ > ʊ / {C}_[ँं]
 ा > aː
 ि > ɪ
 ी > iː
@@ -235,10 +298,20 @@ initial
 
 [symbols]
 % = प्रतिशत
-& = और
+& = आ
 ₹ = रुपया
 $ = डॉलर
 € = यूरो
 £ = पाउंड
 ¥ = येन
 ° = डिग्री
+
+[units]
+// words: no source found for this language, borrowed: the Hindi words (Unicode CLDR, hi)
+km = किलोमीटर
+m = मीटर
+cm = सेंटीमीटर
+mm = मिलीमीटर
+kg = किलोग्राम
+g = ग्राम
+l = लीटर

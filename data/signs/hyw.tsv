@@ -1,0 +1,54 @@
+# hyw: how signs, dates, times, versions, ranges and codes are said. key, words, note, source. CLDR = Unicode CLDR (Unicode License v3).
+pm	unknown	no CLDR file and no Western source; Eastern (hy) has պլյուս-մինուս	-
+ge	unknown	no CLDR file and no Western source; Eastern (hy) has մեծ է կամ հավասար	-
+le	unknown	no CLDR file and no Western source; Eastern (hy) has փոքր է կամ հավասար	-
+gt	unknown	no CLDR file and no Western source; Eastern (hy) has մեծ է	-
+lt	unknown	no CLDR file and no Western source; Eastern (hy) has փոքր է	-
+ne	unknown	no CLDR file and no Western source; Eastern (hy) has հավասար չէ	-
+approx	unknown	no CLDR file and no Western source; Eastern (hy) has մոտավորապես	-
+times	unknown	no CLDR file and no Western source; Eastern (hy) has բազմապատկած	-
+times_dim	unknown		-
+div	unknown	no CLDR file and no Western source; Eastern (hy) has բաժանած	-
+eq	unknown	no CLDR file and no Western source; Eastern (hy) has հավասար է	-
+plus	unknown	no CLDR file and no Western source; Eastern (hy) has պլյուս	-
+minus	unknown	no CLDR file and no Western source; Eastern (hy) has մինուս	-
+hash	unknown	no CLDR file and no Western source; Eastern (hy) has համար	-
+percent	unknown	the Eastern word (CLDR hy); առ հարիւր is the word of the Western press, no page opened	-
+permille	unknown	no CLDR file and no Western source; Eastern (hy) has պրոմիլ	-
+degc	unknown	no CLDR file and no Western source; Eastern (hy) has աստիճան ըստ Ցելսիուսի	-
+degf	unknown	no CLDR file and no Western source; Eastern (hy) has աստիճան ըստ Ֆարենհայթի	-
+deg	unknown	no CLDR file and no Western source; Eastern (hy) has աստիճան	-
+at	unknown	no CLDR file and no Western source; Eastern (hy) has ըթ	-
+amp	unknown	no CLDR file and no Western source; Eastern (hy) has և	-
+slash	unknown	no CLDR file and no Western source; Eastern (hy) has շեղ	-
+underscore	unknown	no CLDR file and no Western source; Eastern (hy) has ընդգիծ	-
+dot	կէտ	the reformed spelling; the classical spelling of the word is in the source	hyw.wikipedia.org, Վերջակէտ
+dash	-	not said	-
+colon_scale	unknown	no source	-
+colon_score	-	two numbers, the sign is not said	-
+ratio_cue	unknown	no CLDR file and no Western source; Eastern (hy) has մասշտաբ;մասշտաբը;մասշտաբով;հարաբերություն;հարաբերությունը	-
+range	unknown	no CLDR file and no Western source; Eastern (hy) has {}-ից մինչև {}	-
+range_cue	unknown	no CLDR file and no Western source; Eastern (hy) has էջ;էջեր;գլուխ;հոդված;կետ;տարիներ;տարեկան	-
+range_date	unknown	no CLDR file and no Western source; Eastern (hy) has {}-ից մինչև {}	-
+sq2	unknown	no CLDR file and no Western source; Eastern (hy) has քառակուսի մետր	-
+cube	unknown	no CLDR file and no Western source; Eastern (hy) has խորանարդ մետր	-
+decimal	unknown	no CLDR file and no Western source; Eastern (hy) has ստորակել	-
+thousands	unknown	no CLDR file and no Western source; Eastern (hy) has space	-
+months	Յունուար;Փետրուար;Մարտ;Ապրիլ;Մայիս;Յունիս;Յուլիս;Օգոստոս;Սեպտեմբեր;Հոկտեմբեր;Նոյեմբեր;Դեկտեմբեր		hyw.wikipedia.org, the pages of the months and of 2010
+weekdays	unknown	no CLDR file and no Western source; Eastern (hy) has երկ=երկուշաբթի;երք=երեքշաբթի;չրք=չորեքշաբթի;հնգ=հինգշաբթի;ուր=ուրբաթ;շբթ=շաբաթ;կիր=կիրակի	-
+date_order	dmy	titles such as 23 Սեպտեմբեր	hyw.wikipedia.org, 23 Սեպտեմբեր
+date_form	{d} {month}[ {year} թուական]	day before the month with a nominative month, year with թուական. The program uses the Eastern form թվականի with a genitive month, in reformed spelling	hyw.wikipedia.org, 23 Սեպտեմբեր; hyw.wikipedia.org, 2010
+date_cue	unknown	no source	-
+time_full	unknown	no CLDR file and no Western source; Eastern (hy) has ժամը {h}	-
+time_form	unknown	no CLDR file and no Western source; Eastern (hy) has {h} {m}	-
+time_zero	unknown	no CLDR file and no Western source; Eastern (hy) has զրո {m}	-
+time_cue	unknown	no CLDR file and no Western source; Eastern (hy) has ժամը;ժամ	-
+hour_word	unknown	no CLDR file and no Western source; Eastern (hy) has ժ;ժամ;ժամը	-
+duration_form	unknown	no CLDR file and no Western source; Eastern (hy) has {m} րոպե {s} վայրկյան	-
+half	unknown	no CLDR file and no Western source; Eastern (hy) has կես	-
+quarter	unknown	no CLDR file and no Western source; Eastern (hy) has մեկ քառորդ	-
+threequarter	unknown	no CLDR file and no Western source; Eastern (hy) has երեք քառորդ	-
+number_abbr	unknown	no CLDR file and no Western source; Eastern (hy) has №=համար;N=համար	-
+abbr	unknown	no CLDR file and no Western source; Eastern (hy) has մ.թ.ա.=մեր թվարկությունից առաջ;մ.թ.=մեր թվարկության;թ.=թվական	-
+million_abbr	unknown	no CLDR file and no Western source; Eastern (hy) has M=միլիոն;bn=միլիարդ;մլն=միլիոն;մլրդ=միլիարդ	-
+ext_said	unknown	no source	-

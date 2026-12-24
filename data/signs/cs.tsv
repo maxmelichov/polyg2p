@@ -1,0 +1,54 @@
+# cs: how signs, dates, times, versions, ranges and codes are said. key, words, note, source. CLDR = Unicode CLDR (Unicode License v3).
+pm	plus minus	number in the nominative after it	CLDR annotations/cs.xml
+ge	větší nebo rovno	number unchanged; also větší než nebo rovno	CLDR annotations/cs.xml
+le	menší nebo rovno	number unchanged	CLDR annotations/cs.xml
+gt	větší než	nominative after než	CLDR annotations/cs.xml
+lt	menší než	nominative after než	CLDR annotations/cs.xml
+ne	nerovná se	number unchanged	CLDR annotations/cs.xml; cs.wikipedia.org, Matematické symboly a značky
+approx	přibližně	adverb, no case needed	CLDR annotations/cs.xml; cs.wikipedia.org, Matematické symboly a značky
+times	krát	nominative	ordinary usage
+times_dim	krát	dva metry krát jeden metr; the source gives krát as the reading of × and 3 m × 4 m as a size, without a reading of its own	ordinary usage
+div	děleno	instrumental after it (děleno šesti)	ordinary usage
+eq	rovná se	nominative	CLDR annotations/cs.xml
+plus	plus		ordinary usage
+minus	mínus	the source spells it minus	CLDR annotations/cs.xml; CLDR rbnf/cs.xml
+hash	číslo	before a number; the bare sign is mřížka or křížek	CLDR annotations/cs.xml; cs.wikipedia.org, Křížek (znak čísla)
+percent	procento|procenta|procenta|procent	one|few|many|other; many = after a decimal	CLDR main/cs.xml units
+permille	promile|promile|promile|promile	does not change	CLDR main/cs.xml units
+degc	stupeň Celsia|stupně Celsia|stupně Celsia|stupňů Celsia	one|few|many|other. stupeň is masculine: jeden stupeň, dva stupně; dvě stupně, which is WRONG	CLDR main/cs.xml units
+degf	stupeň Fahrenheita|stupně Fahrenheita|stupně Fahrenheita|stupňů Fahrenheita	one|few|many|other	CLDR main/cs.xml units
+deg	stupeň|stupně|stupně|stupňů	one|few|many|other	CLDR main/cs.xml units
+at	zavináč	not in --text	CLDR annotations/cs.xml
+amp	a	the sign itself is ampersand	ordinary usage
+slash	lomítko		CLDR annotations/cs.xml
+underscore	podtržítko	CLDR podtržení; the usual word is podtržítko	cs.wikipedia.org, Podtržítko
+dot	tečka		CLDR annotations/cs.xml
+dash	-	silent in codes and telephone numbers; as a sign spojovník or pomlčka	-
+colon_scale	ku	dative after it (jedna ku padesáti tisícům; the source has tři ku jedné = 3 : 1)	cs.wikipedia.org, Poměr
+colon_score	-	two numbers with nothing between (čtyři dva); As a ratio: ku	-
+ratio_cue	měřítko;měřítku;měřítka;poměr;poměru;poměrem;formát;formátu		ordinary usage
+range	až	nominative on both sides, between the numbers (dvanáct až patnáct stupňů). od … do with the genitive is the other form	ordinary usage
+range_cue	strana;strany;stranách;str;kapitoly;kapitolách;řádky;čísla;body;místa;roky;letech		ordinary usage
+range_date	od … do	both days genitive ordinals (od prvního července do třicátého září)	ordinary usage
+sq2	metr čtvereční|metry čtvereční|metru čtverečního|metrů čtverečních	one|few|many|other	CLDR main/cs.xml units
+cube	metr krychlový|metry krychlové|metru krychlového|metrů krychlových	one|few|many|other	CLDR main/cs.xml units
+decimal	celá|celé|celých	one|few|other: jedna celá, dvě celé, tři celé, pět celých; before a zero whole part nula celá. CLDR has celá for all	ordinary usage
+thousands	space	U+00A0; 25.000 is met too	CLDR main/cs.xml numbers
+months	ledna;února;března;dubna;května;června;července;srpna;září;října;listopadu;prosince	genitive	CLDR main/cs.xml dates
+weekdays	po=pondělí;út=úterý;st=středa;čt=čtvrtek;pá=pátek;so=sobota;ne=neděle	po, so and ne are also words: only next to a time, a number or another weekday	CLDR main/cs.xml dates
+date_order	dmy	d. M. y and dd.MM.yy	CLDR main/cs.xml dates
+date_form	{day_ord} {month}[ {year}]	day = ordinal in the genitive (dvacátého osmého října), year = cardinal (dva tisíce dvacet šest); 23.09. and 23/09 are not	CLDR main/cs.xml dates
+date_cue	od;do;dne;ze dne;ke dni;v;k	also a weekday before it	ordinary usage
+time_full	{h} hodina|{h} hodiny|{h} hodin	one|few|other of the hour (sedm hodin); v 8 hodin. Written 8. it is an ordinal (o osmé hodině)	CLDR annotations/cs.xml
+time_form	{h} {m}	short form; full form from the units: devatenáct hodin třicet minut; A period between hour and minutes is the normal Czech spelling (18.30)	CLDR main/cs.xml units
+time_zero	nula hodin {m} minut	minutes: minuta|minuty|minut	CLDR main/cs.xml units
+time_cue	v;ve;od;do;po;před;kolem;začátek v	CLDR pattern `{1} v {0}`; number stays in the accusative = nominative after v	CLDR main/cs.xml dates
+hour_word	h;hod;hodin;hodiny;hodina	18.30 h, 8.05 hod.	ordinary usage
+duration_form	{m} minuta|minuty|minut {s} sekunda|sekundy|sekund	one|few|other; the source reads 2:05:27,15 as 2 hodiny 5 minut 27 sekund 15 setin sekundy	CLDR main/cs.xml units
+half	jedna polovina	půl before a noun	CLDR rbnf/cs.xml
+quarter	jedna čtvrtina	čtvrt before a noun	CLDR rbnf/cs.xml
+threequarter	tři čtvrtiny		CLDR rbnf/cs.xml
+number_abbr	č.=číslo;č. j.=číslo jednací;№=číslo		ordinary usage
+abbr	př. n. l.=před naším letopočtem;n. l.=našeho letopočtu;př. Kr.=před Kristem;str.=strana;např.=například;atd.=a tak dále;apod.=a podobně;tj.=to jest;odst.=odstavec;tel.=telefon;ul.=ulice;pH=pé há	the era from CLDR, the others are the common orthographic ones	CLDR main/cs.xml dates
+million_abbr	M=milion|miliony|milionu|milionů;bn=miliarda|miliardy|miliardy|miliard;mil.=milion|miliony|milionu|milionů;mld.=miliarda|miliardy|miliardy|miliard;tis.=tisíc|tisíce|tisíce|tisíc	one|few|many|other; many = after a decimal (10,548 milionu); the currency word follows in the genitive plural	CLDR main/cs.xml numbers
+ext_said	unknown	no source	-

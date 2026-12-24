@@ -1,0 +1,128 @@
+// Yalunka (Jalonke; Guinea, Sierra Leone, Mali, Senegal), the national alphabet of Guinea.
+// Sources: Wikipedia "Yalunka language" (sounds, after Pruett, and sentences in the spelling); French Wikipedia "Alphabet national guinéen" (the alphabet of 1989 for the languages of
+// Guinea: value of each letter, doubled vowels long, ɓ ɗ, ɲ or ny, x).
+// c, not a sound of the language, is t͡ʃ. r is ɾ. n at the end of a word is a nasal consonant (one list has ŋ there): read n; before k g x it is ŋ. h is h.
+// Tone: the dialects of Guinea have little or none left, those of Sierra Leone high and low; the spelling does not write it, an accent is left out.
+// Numbers: F. Lüpke in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Yalunka (Jalonke)", in the forms of the texts (firin, suulun, solofere, solomasɛxɛ, fu nun).
+// 0 is read in French; this is our choice, no source for the language says so.
+name = Yalunka
+alias = yalunka jalonke dialonke dyalonke
+script = Latn
+numbers = fr
+status = unmeasured
+
+[classes]
+V = a e ɛ i o ɔ u
+
+[pre]
+[εԑ] > ɛ
+[ͻᴐↄ] > ɔ
+[áàâǎ] > a
+[éèê] > e
+[íìîǐ] > i
+[óòôǒ] > o
+[úùûǔ] > u
+[́̀̂̌] > 0
+[’'ʼ‘ꞌ-] > 0
+ny > ɲ / _{V}
+kh > x
+
+[map]
+a > a
+aa > aː
+e > e
+ee > eː
+ɛ > ɛ
+ɛɛ > ɛː
+i > i
+ii > iː
+o > o
+oo > oː
+ɔ > ɔ
+ɔɔ > ɔː
+u > u
+uu > uː
+b > b
+ɓ > ɓ
+c > t͡ʃ
+d > d
+ɗ > ɗ
+f > f
+g > ɡ
+gb > ɡ͡b
+h > h
+j > d͡ʒ
+k > k
+kp > k͡p
+l > l
+m > m
+n > n
+n > ŋ / _[kgx]
+ɲ > ɲ
+ŋ > ŋ
+p > p
+q > k
+r > ɾ
+s > s
+sh > ʃ
+t > t
+v > v
+w > w
+x > x
+y > j
+ƴ > ʔʲ
+z > z
+
+[stress]
+none
+
+[clitics]
+// a word of one letter, also at the start of a sentence: not the name of the letter
+n
+
+[num]
+%card
+1: keden
+2: firin
+3: saxan
+4: naanin
+5: suulun
+6: sɛnni
+7: solofere
+8: solomasɛxɛ
+9: solomanaanin
+10: fu[ nun >>]
+20: mɔxɔɲɛn[ nun >>]
+30: tonge <<[ nun >>]
+100: kɛmɛ[ nun >>]
+200: kɛmɛ <<[ nun >>]
+1000: wulu[ nun >>]
+2000: wulu <<[ nun >>]
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

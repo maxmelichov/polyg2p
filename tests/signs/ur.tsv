@@ -1,0 +1,32 @@
+# type	input	expected text	source
+1	−12 °C	منفی بارہ ڈگری سیلسیس	urwiki "منفی 183"; CLDR units
+1	≥ 18	اٹھارہ سے بڑا یا مساوی	CLDR annotation
+1	< 10	دس سے کم	CLDR annotation
+1	#7	نمبر سات	urwiki "غار نمبر 26"
+1	5 ‰	پانچ فی ہزار	CLDR units; urwiki "37 فی ہزار"
+1	5 °F	پانچ ڈگری فارن ہائیٹ	CLDR units; urwiki "41 ڈگری فارن ہائیٹ"
+2	23/09	تئیس ستمبر	CLDR dates ur
+2	2026-12-01	ایک دسمبر دو ہزار چھبیس	CLDR dates ur
+2	15/09/2026	پندرہ ستمبر دو ہزار چھبیس	CLDR dates ur
+2	01/07-30/09	ایک جولائی سے تیس ستمبر	urwiki "1858 سے 1947 تک"; CLDR dates ur
+3	19:30	انیس بج کر تیس منٹ	urwiki "4 بج کر 50 منٹ پر"
+3	8:00	آٹھ بجے	program
+3	15:00-18:00	پندرہ بجے سے اٹھارہ بجے	urwiki "1858 سے 1947 تک"; program
+4	v2.4.1	v دو ڈاٹ چار ڈاٹ ایک	urwiki "بی بی سی ڈاٹ کام"
+4	3.5	تین اعشاریہ پانچ	program
+4	3.10.2	تین ڈاٹ دس ڈاٹ دو	urwiki "بی بی سی ڈاٹ کام"
+5	12-18	بارہ سے اٹھارہ	urwiki "1858 سے 1947 تک"
+5	3 m × 4 m	تین میٹر ضرب چار میٹر	CLDR annotation; CLDR units (metre)
+6	B12	B بارہ	number words of the program; letters stay
+6	AB-0471-Z	AB صفر چار سات ایک Z	a group that begins with zero digit by digit; hyphen silent
+7	07700 900123	صفر سات سات صفر صفر نو صفر صفر ایک دو تین	digit by digit; digit words of the program
+7	020 7946 0018	صفر دو صفر سات نو چار چھ صفر صفر ایک آٹھ	digit by digit; digit words of the program
+8	deploy.sh	deploy ڈاٹ SH	urwiki "بی بی سی ڈاٹ کام"
+8	/var/log/app	سلیش var سلیش log سلیش app	CLDR annotation
+8	report_final.pdf	report انڈر سکور final ڈاٹ pdf	CLDR annotation; urwiki "بی بی سی ڈاٹ کام"
+9	€3.5bn	تین اعشاریہ پانچ ارب یورو	CLDR numbers ur (long): 0 ارب; urwiki "ملین ڈالر"; CLDR currencies (euro)
+9	$1.5M	ایک اعشاریہ پانچ ملین ڈالر	CLDR numbers ur (long): 0 ارب; urwiki "ملین ڈالر"; currency word of the program
+10	ق م	قبل مسیح	CLDR eras ur
+10	ص 5	صفحہ پانچ	program
+11	1 گھنٹہ	ایک گھنٹہ	CLDR units (long)
+11	5 گھنٹے	پانچ گھنٹے	CLDR units (long)

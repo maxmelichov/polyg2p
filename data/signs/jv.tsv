@@ -1,0 +1,57 @@
+# Javanese (jv). `{}` = place of the number. CLDR = CLDR 48 jv.xml; jvwiki = Javanese Wikipedia (first part of the dump 2026-12). "program" = the word the program says today; no other source read.
+pm	kurang luwih	annotation; it also means "about": doubtful	CLDR annotation
+ge	{} utawa luwih	"… or more", after the number; CLDR luwih gedhe utowo podho	jvwiki "50,000 utawa luwih"
+le	{} utawa kurang	"… or less", after the number	jvwiki "minggu utawa kurang"
+gt	luwih gedhe saka	CLDR luwih gedhe	CLDR annotation
+lt	luwih cilik saka	CLDR luwih cilik	CLDR annotation
+ne	ora padha		CLDR annotation ora podho
+approx	kira-kira	before the number	jvwiki "kira-kira"
+times	ping	CLDR ping-pingan is the operation	CLDR annotation
+times_dim	ping	doubtful	CLDR annotation
+div	para		CLDR annotation
+eq	padha karo		program
+plus	tambah		program
+minus	min		program
+hash	nomer		jvwiki "nomer 2"
+percent	persen		program
+permille	permil		CLDR units jv
+degc	derajat celsius		program
+degf	derajat Fahrenheit	CLDR misprints Fahrenhet	CLDR units jv
+deg	derajat		program
+at	unknown		
+amp	lan		program
+slash	garis miring		CLDR annotation garis mireng
+underscore	garis ngisor		CLDR annotation; jvwiki "garis ngisor (_)"
+dot	titik		program
+dash	-	silent	
+colon_scale	unknown		
+colon_score	-	the two numbers alone; no source for a word	
+range	{} nganti {}		jvwiki "1 nganti 6"
+range_date	{} nganti {}		jvwiki "1 nganti 6"
+sq2	meter pesagi		program
+cube	meter kubik		CLDR units jv
+decimal	koma		program
+thousands	.		CLDR numbers jv
+date_order	dmy		CLDR dates jv
+date_form	{d} {month}[ {year}]		CLDR dates jv
+months	Januari;Fèbruari;Maret;April;Mèi;Juni;Juli;Agustus;Sèptèmber;Oktober;Novèmber;Désèmber	with the accents that the reader needs; CLDR writes none	jv.wikipedia.org, the pages of the months; CLDR dates jv
+weekdays	Sen=Senèn;Sel=Selasa;Rab=Rebo;Kam=Kemis;Jum=Jemuwah;Sab=Setu;Ahad=Ngahad	CLDR jv has the Indonesian names	jvwiki, articles on the days
+time_full	jam {h}		jvwiki "jam 9 bengi"
+time_form	unknown	only jam before the hour is confirmed	
+time_zero	unknown		
+hour_word	-	jam stands before the time	
+duration_form	unknown		
+half	setengah	also separo	jvwiki "separo"
+quarter	unknown		
+threequarter	unknown		
+number_abbr	-	nomer is written in full	
+abbr	SM=sadurungé Masèhi		CLDR eras jv; jvwiki "Sadurungé Masehi|SM"
+million_abbr	bn=milyar;M=yuta		CLDR numbers jv (long)
+ext_said	unknown		
+range_cue	kaca;bab;pada		jvwiki "pada 1 nganti 6"
+ratio_cue	skala		ordinary word of the language
+date_cue	tanggal		ordinary word of the language
+time_cue	jam;tabuh;pukul		jvwiki "saka jam 9"
+usd	dolar	CLDR: Dolar Amerika Serikat	data/rules/jv.rules
+eur	euro		CLDR 50 common/main/jv.xml; data/rules/jv.rules
+gbp	pon	CLDR: Pound Inggris	data/rules/jv.rules

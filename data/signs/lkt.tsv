@@ -1,0 +1,6 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+plus	sáŋm		data/rules/lkt.rules
+amp	na		data/rules/lkt.rules
+date_order	mdy		CLDR 50 common/main/lkt.xml
+date_form	{month} {d}[ {year}]		CLDR 50 common/main/lkt.xml
+months	Wiótheȟika Wí;Thiyóȟeyuŋka Wí;Ištáwičhayazaŋ Wí;Pȟežítȟo Wí;Čhaŋwápetȟo Wí;Wípazukȟa-wašté Wí;Čhaŋpȟásapa Wí;Wasútȟuŋ Wí;Čhaŋwápeǧi Wí;Čhaŋwápe-kasná Wí;Waníyetu Wí;Tȟahékapšuŋ Wí		CLDR 50 common/main/lkt.xml

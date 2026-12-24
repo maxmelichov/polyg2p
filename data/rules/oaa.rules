@@ -1,0 +1,103 @@
+// Uilta (Orok, Sakhalin), Cyrillic alphabet of the primers of 2008 and 2022 and of the Declaration of Human Rights. A macron is length.
+// Sources: Wikipedia "Uilta language" (sounds, allophones, letters), T. Tsumagari, "Grammatical outline of Uilta (revised)" (2009; the
+// same sounds and the numbers), ru.wikipedia.org/wiki/Орокский_язык (letters ғ, ю, я of later books).
+// ja.wikipedia.org ウィルタ語 gives the alphabet of the dictionary of 2003 as well: ӷ қ ҳ, н̕ and с̕ (soft), ӡ̆, ң, ю я for ју ја. q is a variant of k
+// there, so қ ҳ ӷ are read as the phonemes k x ɣ; с̕ is ʃ, the variant of s the other sources name.
+// Numbers: Tsumagari, in the letters of the alphabet; 2 with the vowel Chan, Numeral Systems (A. Girfanova) has. No source gives a word for 0:
+// it is the Russian one here (the language has many Russian loans).
+// н before и and е is ɲ; г between vowels is ɣ. с is s: before other vowels than а о it varies between s and ʃ. ө is ɵ, э ə, о ɔ.
+// No stress mark: the language has a pitch accent that never distinguishes words (peak on the last mora but one).
+name = Uilta
+alias = orok ulta oaa-ru
+script = Cyrl
+status = unmeasured
+
+[classes]
+v = а о у и э е ө ю я ӣ ӯ
+C = p b t d t͡ʃ d͡ʒ k ɡ ɣ m n ɲ ŋ s x l ɾ j w f
+
+[pre]
+ң > ӈ
+[ǯʒ] > ӡ
+ӡ̆ > ӡ
+н(̕|ʼ|’|'|̓) > ԩ
+с(̕|ʼ|’|'|̓) > ш
+қ > к
+ҳ > х
+ӷ > ғ
+ӣ > ӣ
+ӯ > ӯ
+й > ј
+j > ј
+
+[map]
+а > a
+а̄ > aː
+б > b
+в > w
+г > ɡ
+г > ɣ / ({v}|̄)_{v}
+ғ > ɣ
+д > d
+е > ɛ
+е̄ > ɛː
+ӡ > d͡ʒ
+з > z
+и > i
+ӣ > iː
+ј > j
+к > k
+л > l
+м > m
+н > n
+н > ɲ / _[ие]
+ԩ > ɲ
+ӈ > ŋ
+о > ɔ
+о̄ > ɔː
+ө > ɵ
+ө̄ > ɵː
+п > p
+р > ɾ
+с > s
+т > t
+у > u
+ӯ > uː
+ф > f
+х > x
+ч > t͡ʃ
+ш > ʃ
+э > ə
+э̄ > əː
+ю > ju
+я > ja
+ь > 0
+ъ > 0
+
+[stress]
+none
+
+[num]
+0: ноль
+1: ге̄да
+2: дӯ
+3: ила̄
+4: ӡӣн
+5: тунда
+6: нуӈу
+7: нада
+8: ӡакпу
+9: хују
+10: ӡо̄н[ >>]
+20: хори[ >>]
+30: ила̄ндо̄[ >>]
+40: ӡӣндо̄[ >>]
+50: тундадо̄[ >>]
+60: нуӈундо̄[ >>]
+70: надандо̄[ >>]
+80: ӡакпундо̄[ >>]
+90: хујундо̄[ >>]
+100: таӈгу[ >>]
+200: << таӈгу[ >>]
+1000: << миӈга[ >>]
+10000: << тумэ[ >>]

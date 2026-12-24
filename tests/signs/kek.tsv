@@ -1,0 +1,14 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/kek.tsv; number words: data/rules/kek.rules)
+1	25%	oobʼ xkaʼkʼaal por ciento	rows percent
+1	8%	waqxaqibʼ por ciento	rows percent
+1	3 & 5	oxibʼ ut oobʼ	rows amp
+2	15/03/2026	oʼlaju Rox Po wiibʼ mil rikʼin waqibʼ xkaʼkʼaal	rows date_order date_form months
+2	Date: 25/12	Date: oobʼ xkaʼkʼaal Xkabʼlaj Po	rows date_order date_form months
+2	18/01	waqxaqlaju Xbʼeen Po	rows date_order date_form months
+2	20/07/1998	junmay Xwuuq Po jun mil rikʼin bʼeleebʼ cient ut waqxaqlaju roʼkʼaal	rows date_order date_form months
+4	3.5	oxibʼ punto oobʼ	rows decimal
+4	12.7	kabʼlaju punto wuqubʼ	rows decimal
+9	5M	oobʼ millones	rows million_abbr
+9	3bn	oxibʼ mil de millones	rows million_abbr
+9	5 €	oobʼ euro	rows eur
+9	20 €	junmay euro	rows eur

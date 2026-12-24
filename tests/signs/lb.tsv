@@ -1,0 +1,23 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/lb.tsv)
+1	D'Längt ass 5 ± 2 Meter.	D'Längt ass fënnef plus minus zwee Meter.	rows pm
+1	Et waren −12 °C.	Et ware minus zwielef Grad Celsius.	rows minus degc
+2	den 23.09.	den dräianzwanzegste September	rows date_form months
+2	den 31.12.	den eenandrëssegsten Dezember	rows date_form months
+3	um 19:30 Auer	um nonzéng Auer drësseg	rows time_form
+3	um 14.15 Auer	um véierzéng Auer fofzéng	rows time_form hour_word
+4	Versioun 2.4.1	Versioun zwee Punkt véier Punkt eent	rows dot
+4	3,5 kg	dräi Komma fënnef Kilogramm	rows decimal
+5	Säiten 12-18	Säiten zwielef bis uechtzéng	rows range
+5	Moossstaf 1:25.000	Moossstaf eent zu fënnefanzwanzegdausend	rows colon_scale
+6	Vitamin B12	Vitamin B zwielef	rows dash
+6	Plaz 14C	Plaz véierzéng C	rows dash
+7	Commande 20261012-0417	Commande zwee null zwee sechs eent null eent zwee null véier eent siwen	digits one by one
+7	Tel. 26 12 34 56	Telefon zwee sechs eent zwee dräi véier fënnef sechs	digits one by one, as in src/codes.rs
+8	anna@beispill.lu	anna at beispill Punkt L U	rows at dot
+8	notizen.txt	notizen Punkt T X T	rows dot
+9	3,5 Mrd. €	dräi Komma fënnef Milliarden Euro	rows million_abbr decimal
+9	2 Mio. €	zwou Milliounen Euro	rows million_abbr
+10	Nr. 5	Nummer fënnef	rows number_abbr
+10	44 v. Chr.	véieravéierzeg viru Christus	rows abbr
+11	1 m²	ee Quadratmeter	rows sq2
+11	2 Stonnen	zwou Stonnen	rows duration_form

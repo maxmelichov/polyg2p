@@ -1,0 +1,38 @@
+# type	input	expected text	source
+# spaces between the words are not significant
+1	−12 °C	ลบ สิบ สอง องศาเซลเซียส	CLDR annotation; CLDR units
+1	≥ 18	มากกว่าหรือเท่ากับ สิบ แปด	thwiki อสมการ; CLDR annotation
+1	< 10	น้อยกว่า สิบ	thwiki อสมการ; CLDR annotation
+1	#7	หมายเลข เจ็ด	thwiki "หมายเลข 1"
+1	5 ‰	ห้า ต่อหนึ่งพัน	CLDR annotation; CLDR units เปอร์มิลล์
+1	5 °F	ห้า องศาฟาเรนไฮต์	CLDR units; thwiki
+2	23/09	ยี่สิบ สาม กันยายน	CLDR dates th
+2	2026-12-01	หนึ่ง ธันวาคม สองพัน ยี่สิบ หก	CLDR dates th
+2	15/09/2026	สิบ ห้า กันยายน สองพัน ยี่สิบ หก	CLDR dates th
+2	01/07-30/09	หนึ่ง กรกฎาคม ถึง สามสิบ กันยายน	thwiki "1952 ถึง 1990"; CLDR dates th
+3	19:30	สิบ เก้า นาฬิกา สามสิบ นาที	program; thwiki "18.15 น."
+3	8:00	แปด นาฬิกา	program
+3	15:00-18:00	สิบ ห้า นาฬิกา ถึง สิบ แปด นาฬิกา	thwiki "2,000 ถึง 1,800"; program
+4	v2.4.1	v สอง จุด สี่ จุด หนึ่ง	program
+4	3.5	สาม จุด ห้า	program
+4	3.10.2	สาม จุด สิบ จุด สอง	program
+5	12-18	สิบ สอง ถึง สิบ แปด	thwiki "2,000 ถึง 1,800"
+5	3 m × 4 m	สาม เมตร คูณ สี่ เมตร	thwiki "2 เมตร คูณ 0.60 เมตร"; CLDR units (metre)
+5	ชนะ 3-2	ชนะ สาม ต่อ สอง	thwiki "63 ต่อ 65 เสียง"
+6	B12	B สิบ สอง	number words of the program; letters stay
+6	AB-0471-Z	AB ศูนย์ สี่ เจ็ด หนึ่ง Z	a group that begins with zero digit by digit; hyphen silent
+7	07700 900123	ศูนย์ เจ็ด เจ็ด ศูนย์ ศูนย์ เก้า ศูนย์ ศูนย์ หนึ่ง สอง สาม	digit by digit; digit words of the program
+7	020 7946 0018	ศูนย์ สอง ศูนย์ เจ็ด เก้า สี่ หก ศูนย์ ศูนย์ หนึ่ง แปด	digit by digit; digit words of the program
+8	deploy.sh	deploy จุด SH	program
+8	/var/log/app	ทับ var ทับ log ทับ app	thwiki เครื่องหมายทับ: "อ่านว่า ทับ"
+8	report_final.pdf	report ขีดล่าง final จุด pdf	thwiki "เครื่องหมายขีดล่าง"; program
+9	€3.5bn	สาม จุด ห้า พันล้าน ยูโร	CLDR numbers th (long); CLDR currencies (euro)
+9	$1.5M	หนึ่ง จุด ห้า ล้าน ดอลลาร์	CLDR numbers th (long); currency word of the program
+9	¾	เศษสามส่วนสี่	program
+9	½	ครึ่ง	program
+10	ม.ค.	มกราคม	CLDR dates th (short months), units th
+10	ก.พ.	กุมภาพันธ์	CLDR dates th (short months), units th
+10	เม.ย.	เมษายน	CLDR dates th (short months), units th
+10	พ.ค.	พฤษภาคม	CLDR dates th (short months), units th
+11	5 ชั่วโมง	ห้า ชั่วโมง	CLDR units (long)
+11	5 คน	ห้า คน	program

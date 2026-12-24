@@ -4,5 +4,5 @@ PAIRS = [
     ("ʈ", "t"), ("ɖ", "d"),  # tʂ and ʈʂ for the retroflex affricates
     ("ɥˤ", "ɥ"),  # ҩ with its slight pharyngeal colour
     ("ā", "aː"), ("ɑ", "a"), ("ɨ", "ə"), ("ɛ", "e"),  # other letters for а and ы
-    ("jəj", "j"), ("əj", "i"), ("jə", "i"), ("əw", "u"), ("wə", "u"), ("aw", "o"),  # /əj əw aw/ and i u o, the same sounds
+    ("jəj", "j"), ("ij", "i"), ("əj", "i"), ("jə", "i"), ("əw", "u"), ("wə", "u"), ("aw", "o"),  # /əj əw aw/ and i u o, the same sounds
 ]

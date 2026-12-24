@@ -1,0 +1,18 @@
+# Mandarin (zh): only what is missing or wrong today; every other key is read well by the text pass (src/zh_text.rs): ± ≥ ≤ < > ≠ ≈ × ÷ = + − % ‰ °C °F m² m³, times, dates with a year. partial. CLDR = CLDR 48 zh.xml; zhwiki = the Chinese Wikipedia articles named.
+times_dim	乘		CLDR annotation 乘号
+hash	井号	before a number also 第 or 号 after it	CLDR annotation; zhwiki 井号
+at	at	also 艾特	zhwiki @: 一般读作英文单词“at”
+amp	和	the CLDR annotation is 与号	CLDR annotation 与号
+slash	斜杠		CLDR annotation
+underscore	下划线	CLDR 低线	zhwiki
+dot	点	v2.4.1 has a stray stop after the first number	CLDR annotation 句点; program (二点四点一)
+dash	-	silent	
+colon_scale	比	after 比例尺 the sign is left; 1:25 alone is read as a time	program (3:2 = 三比二); zhwiki 比例尺
+colon_score	比	3-2 获胜 is read with 到	program
+date_order	mdy	with a year first: ymd. 23/09, 7/1-9/30 are read as fractions	CLDR dates zh
+date_form	[{year}年]{month}{d}日		CLDR dates zh
+months	一月;二月;三月;四月;五月;六月;七月;八月;九月;十月;十一月;十二月		CLDR dates zh
+million_abbr	bn=十亿;M=百万	the number itself changes: 3.5bn = 三十五亿, 1.5M = 一百五十万	arithmetic; CLDR numbers zh (万, 亿)
+ext_said	unknown	by letters	
+ratio_cue	比例尺;比例;比分;比		CLDR; ordinary words of the language
+range_cue	第	before the first number	program

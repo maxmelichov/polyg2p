@@ -24,7 +24,12 @@ pub fn word(w: &str) -> String {
     if w.contains('-') && w.chars().any(char::is_alphabetic) {
         return w.split('-').map(word).filter(|p| !p.is_empty()).collect::<Vec<_>>().join(" ");
     }
-    let cs: Vec<char> = w.chars().filter(|c| c.is_alphabetic() || matches!(c, '\'' | '’')).collect();
+    let lw: Vec<u8> = w.chars().filter_map(|c| match c {
+        'a'..='z' => Some(c as u8),
+        '\'' | '’' => Some(b'\''),
+        _ => None,
+    }).collect();
+    let cs: Vec<char> = crate::zu::foreign_letters(&lw).into_iter().map(|c| c.to_ascii_lowercase().into()).collect();
     let n = cs.len();
     let at = |k: usize| if k < n { cs[k] } else { '\0' };
     let mut u: Vec<(String, bool)> = Vec::new();
@@ -52,6 +57,8 @@ pub fn word(w: &str) -> String {
                 ('s', 'v') => ("sɸ", 2),
                 ('z', 'v') => ("zβ", 2),
                 ('p', 'f') => ("pf", 2),
+                // names: Shona has no ph
+                ('p', 'h') => ("f", 2),
                 ('t', 's') => ("ts", 2),
                 ('n', 'y') => ("ɲ", 2),
                 ('n', 'g') if b == '\'' || b == '’' => ("ŋ", 3),
@@ -222,6 +229,10 @@ mod tests {
         assert_eq!(word("ngoma"), "ŋɡˈoma");
         assert_eq!(word("nyika"), "ɲˈika");
         assert_eq!(word("n'anga"), "ŋˈaŋɡa");
+        // names
+        assert_eq!(word("ricky"), "rˈiki");
+        assert_eq!(word("auckland"), "aˈukland");
+        assert_eq!(word("satellite"), "satelˈite");
     }
 
     #[test]

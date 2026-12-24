@@ -1,0 +1,95 @@
+// Suena (Morobe Province, Papua New Guinea), the spelling of the New Testament.
+// Sources: D. Wilson, "Suena Phonology" (Papers in New Guinea Linguistics 9, Pacific Linguistics A-18, 1969: every phoneme with its sound, stress, tone); J. Smallhorn, "The Binanderean languages of Papua New Guinea"
+// (Pacific Linguistics 625, 2011: the same inventory, w before front vowels β); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Suena" (D. Wilson: number words in the spelling).
+// z is d͡z, the letter Wilson uses for it in the number words; y is j, r a flapped trill, w is β before i and e. l f h are only in names.
+// Stress on the last vowel but one, as described for nouns; for verbs it has not been studied. Two tones are not written.
+// Numbers to ten by hands, above that in Tok Pisin.
+name = Suena
+alias = suena yema yarawe
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+b > b
+d > d
+g > ɡ
+k > k
+m > m
+n > n
+p > p
+r > r
+s > s
+t > t
+w > w
+w > β / _[ie]
+y > j
+z > d͡z
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+h > h
+j > d͡ʒ
+l > l
+q > k
+v > v
+x > ks
+
+[stress]
+mono = no
+penult
+
+[num]
+%card
+0: siro
+1: daimata
+2: eto
+3: etorobara
+4: zoeto zoeto
+5: wana da
+6: wana zore wana gitire
+7: wana zore wana gitire sorure
+8: wana zore wana gitire sorure siwikimare
+9: wana zore wana gitire sorure siwikimare awara gaganare
+10: wana eto
+11: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

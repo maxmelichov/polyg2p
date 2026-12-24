@@ -25,4 +25,6 @@ espeak-ng has no voice.
 
 * Compounds above 100 follow the pattern of the numbers below; not checked by a native speaker.
 * `b` at the start of some words is implosive in the dictionary; it stays `b`.
+* The letters `b' d' sv zv bz xj` of the Mozambican norm (Ngunga and Faquir 2012, chapter 2.16) are read; its `ps` and `lh` are read p s, l ɦ.
 * English names inside a sentence are read with the letters of the language.
+* The count of thousands follows the word for thousand, as the source has it, so 10,001 would sound like 11,000 and is read in English.

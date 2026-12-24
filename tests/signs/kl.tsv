@@ -1,0 +1,9 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/kl.tsv; number words: data/rules/kl.rules)
+1	25%	marlunnik qulillit tallimat procenti	rows percent
+1	8%	arfineq-pingasut procenti	rows percent
+1	5 × 3	tallimat gange pingasut	rows times
+1	15 ÷ 3	aqqaneq-tallimat division pingasut	rows div
+4	3,5	pingasut komma tallimat	rows decimal
+4	12,7	aqqaneq-marluk komma arfineq-marluk	rows decimal
+9	5 €	tallimat euro	rows eur
+9	20 €	marlunnik qulillit euro	rows eur

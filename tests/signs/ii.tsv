@@ -1,0 +1,2 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/ii.tsv; number words: data/rules/ii.rules)
+1	3 & 5	ꌕ ꌋꆀ ꉬ	rows amp

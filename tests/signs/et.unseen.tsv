@@ -1,0 +1,5 @@
+# type, input, expected words, source
+1	−12 °C	miinus kaksteist Celsiuse kraadi	CLDR main/et.xml units
+3	45 min 12 s	nelikümmend viis minutit kaksteist sekundit	CLDR main/et.xml units
+4	25 000	kakskümmend viis tuhat	CLDR main/et.xml numbers
+9	½	pool	CLDR rbnf/et.xml

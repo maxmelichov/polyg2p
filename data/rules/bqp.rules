@@ -1,0 +1,365 @@
+// Busa (Bisã; Borgu, Nigeria and Benin), present orthography.
+// Source: Wikipedia "Busa language (Mande)": the alphabet of 32 letters and 25 digraphs, a table of every consonant with its letter, and "/a, e, ɛ, i, o, ɔ, u/ with
+// nasalization and length distinction. Length is represented with a double vowel and everything else is written the way it is in the IPA."
+// mb nd ng nz and mp nt nk ns are prenasalized consonants (written here as nasal and stop, ng ŋɡ, nk ŋk), gw ɡʷ, r ɾ, y j. The texts write the open o as ↄ, a separate character.
+// Tone: high á ˥ and low à ˩ are written and read; a vowel without a mark is mid (note to Chan's list for Illo Busa) and gets no sign.
+// In a long vowel or on a nasal vowel the mark stands once. n with a tone mark is a syllable of its own.
+// c and j are in the alphabet but not in its table of sounds, they stand in foreign words only: read t͡ʃ and d͡ʒ, no source says so.
+// Numbers: Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Busa": by twenties, with 14 and 19 as one less than 15 and 20; spelled as Busa
+// texts write them (baraakuri, akuri, kpɛ́ before the parts of 40 and more after the two-hundreds).
+// 0 is read in English; this is our choice, no source for the language says so.
+name = Busa
+alias = bqp-ng bqp-bj bisã busanci
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-gb
+
+[classes]
+V = a e ɛ i o ɔ u
+
+[pre]
+[’ʼ‘`'ꞌ] > 0
+[ↄͻᴐ] > ɔ
+[ε] > ɛ
+ã > aN
+ẽ > eN
+ĩ > iN
+õ > oN
+ũ > uN
+̃ > N
+1N > N1
+3N > N3
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+ḿ > m1
+ń > n1
+́ > 1
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+ǹ > n3
+̀ > 3
+1N > N1
+3N > N3
+aN1aN1 > aaN1
+aN1aN3 > aaN13
+aN3aN1 > aaN31
+aN3aN3 > aaN3
+eN1eN1 > eeN1
+eN1eN3 > eeN13
+eN3eN1 > eeN31
+eN3eN3 > eeN3
+iN1iN1 > iiN1
+iN1iN3 > iiN13
+iN3iN1 > iiN31
+iN3iN3 > iiN3
+oN1oN1 > ooN1
+oN1oN3 > ooN13
+oN3oN1 > ooN31
+oN3oN3 > ooN3
+uN1uN1 > uuN1
+uN1uN3 > uuN13
+uN3uN1 > uuN31
+uN3uN3 > uuN3
+ɔN1ɔN1 > ɔɔN1
+ɔN1ɔN3 > ɔɔN13
+ɔN3ɔN1 > ɔɔN31
+ɔN3ɔN3 > ɔɔN3
+ɛN1ɛN1 > ɛɛN1
+ɛN1ɛN3 > ɛɛN13
+ɛN3ɛN1 > ɛɛN31
+ɛN3ɛN3 > ɛɛN3
+aN1a1 > aaN1
+aN1a3 > aaN13
+aN1aN > aaN1
+aN3a1 > aaN31
+aN3a3 > aaN3
+aN3aN > aaN3
+aNaN1 > aaN1
+aNaN3 > aaN3
+eN1e1 > eeN1
+eN1e3 > eeN13
+eN1eN > eeN1
+eN3e1 > eeN31
+eN3e3 > eeN3
+eN3eN > eeN3
+eNeN1 > eeN1
+eNeN3 > eeN3
+iN1i1 > iiN1
+iN1i3 > iiN13
+iN1iN > iiN1
+iN3i1 > iiN31
+iN3i3 > iiN3
+iN3iN > iiN3
+iNiN1 > iiN1
+iNiN3 > iiN3
+oN1o1 > ooN1
+oN1o3 > ooN13
+oN1oN > ooN1
+oN3o1 > ooN31
+oN3o3 > ooN3
+oN3oN > ooN3
+oNoN1 > ooN1
+oNoN3 > ooN3
+uN1u1 > uuN1
+uN1u3 > uuN13
+uN1uN > uuN1
+uN3u1 > uuN31
+uN3u3 > uuN3
+uN3uN > uuN3
+uNuN1 > uuN1
+uNuN3 > uuN3
+ɔN1ɔ1 > ɔɔN1
+ɔN1ɔ3 > ɔɔN13
+ɔN1ɔN > ɔɔN1
+ɔN3ɔ1 > ɔɔN31
+ɔN3ɔ3 > ɔɔN3
+ɔN3ɔN > ɔɔN3
+ɔNɔN1 > ɔɔN1
+ɔNɔN3 > ɔɔN3
+ɛN1ɛ1 > ɛɛN1
+ɛN1ɛ3 > ɛɛN13
+ɛN1ɛN > ɛɛN1
+ɛN3ɛ1 > ɛɛN31
+ɛN3ɛ3 > ɛɛN3
+ɛN3ɛN > ɛɛN3
+ɛNɛN1 > ɛɛN1
+ɛNɛN3 > ɛɛN3
+a1a1 > aa1
+a1a3 > aa13
+a3a1 > aa31
+a3a3 > aa3
+aN1a > aaN1
+aN3a > aaN3
+aNa1 > aaN1
+aNa3 > aaN3
+aNaN > aaN
+e1e1 > ee1
+e1e3 > ee13
+e3e1 > ee31
+e3e3 > ee3
+eN1e > eeN1
+eN3e > eeN3
+eNe1 > eeN1
+eNe3 > eeN3
+eNeN > eeN
+i1i1 > ii1
+i1i3 > ii13
+i3i1 > ii31
+i3i3 > ii3
+iN1i > iiN1
+iN3i > iiN3
+iNi1 > iiN1
+iNi3 > iiN3
+iNiN > iiN
+o1o1 > oo1
+o1o3 > oo13
+o3o1 > oo31
+o3o3 > oo3
+oN1o > ooN1
+oN3o > ooN3
+oNo1 > ooN1
+oNo3 > ooN3
+oNoN > ooN
+u1u1 > uu1
+u1u3 > uu13
+u3u1 > uu31
+u3u3 > uu3
+uN1u > uuN1
+uN3u > uuN3
+uNu1 > uuN1
+uNu3 > uuN3
+uNuN > uuN
+ɔ1ɔ1 > ɔɔ1
+ɔ1ɔ3 > ɔɔ13
+ɔ3ɔ1 > ɔɔ31
+ɔ3ɔ3 > ɔɔ3
+ɔN1ɔ > ɔɔN1
+ɔN3ɔ > ɔɔN3
+ɔNɔ1 > ɔɔN1
+ɔNɔ3 > ɔɔN3
+ɔNɔN > ɔɔN
+ɛ1ɛ1 > ɛɛ1
+ɛ1ɛ3 > ɛɛ13
+ɛ3ɛ1 > ɛɛ31
+ɛ3ɛ3 > ɛɛ3
+ɛN1ɛ > ɛɛN1
+ɛN3ɛ > ɛɛN3
+ɛNɛ1 > ɛɛN1
+ɛNɛ3 > ɛɛN3
+ɛNɛN > ɛɛN
+a1a > aa1
+a3a > aa3
+aNa > aaN
+e1e > ee1
+e3e > ee3
+eNe > eeN
+i1i > ii1
+i3i > ii3
+iNi > iiN
+o1o > oo1
+o3o > oo3
+oNo > ooN
+u1u > uu1
+u3u > uu3
+uNu > uuN
+ɔ1ɔ > ɔɔ1
+ɔ3ɔ > ɔɔ3
+ɔNɔ > ɔɔN
+ɛ1ɛ > ɛɛ1
+ɛ3ɛ > ɛɛ3
+ɛNɛ > ɛɛN
+
+[map]
+1 > ˥
+3 > ˩
+a > a
+aa > aː
+aN > ã
+aaN > ãː
+e > e
+ee > eː
+eN > ẽ
+eeN > ẽː
+ɛ > ɛ
+ɛɛ > ɛː
+ɛN > ɛ̃
+ɛɛN > ɛ̃ː
+i > i
+ii > iː
+iN > ĩ
+iiN > ĩː
+o > o
+oo > oː
+oN > õ
+ooN > õː
+ɔ > ɔ
+ɔɔ > ɔː
+ɔN > ɔ̃
+ɔɔN > ɔ̃ː
+u > u
+uu > uː
+uN > ũ
+uuN > ũː
+p > p
+b > b
+t > t
+d > d
+k > k
+g > ɡ
+kp > k͡p
+gb > ɡ͡b
+gw > ɡʷ
+m > m
+n > n
+n > n̩ / _[13]
+m > m̩ / _[13]
+ng > ŋɡ
+ngw > ŋɡʷ
+ngb > nɡ͡b
+nk > ŋk
+nkp > nk͡p
+f > f
+v > v
+s > s
+z > z
+h > h
+l > l
+r > ɾ
+w > w
+y > j
+c > t͡ʃ
+j > d͡ʒ
+// letters of foreign names only
+q > k
+x > ks
+
+[stress]
+none
+
+[clitics]
+// words of one consonant: a capital at the start of a sentence is the word, not the name of the letter
+n
+
+[num]
+%card
+1: do;
+2: pla;
+3: aakↄ̃;
+4: siikↄ̃;
+5: sↄↄro;
+6: suddo;
+7: suppla;
+8: sↄraakↄ̃;
+9: kɛ̃ndo;
+10: kuri;
+11: kuri awɛɛ>>;
+14: gɛ̃ro donsari;
+15: gɛ̃ro;
+16: gɛ̃ro awɛɛdo;
+17: gɛ̃ro awɛɛpla;
+18: gɛ̃ro awɛɛaakↄ̃;
+19: baro donsari;
+20: baro;
+21: baro awɛɛ>>;
+24: barasↄↄro donsari;
+25: barasↄↄro;
+26: barasↄↄro awɛɛdo;
+27: barasↄↄro awɛɛpla;
+28: baraakuri plansari;
+29: baraakuri donsari;
+30: baraakuri[ awɛɛ>>];
+40/20: bupla[ >%r>];
+60/20: baaakↄ̃[ >%r>];
+80/20: basiikↄ̃[ >%r>];
+100/20: basↄↄro[ >%r>];
+120/20: basuddo[ >%r>];
+140/20: basuppla[ >%r>];
+160/20: basↄraakↄ̃[ >%r>];
+180/20: bakɛ̃ndo[ >%r>];
+200/200: wàa <<[ >%s>];
+1000: wàa sↄↄro[ >%s>];
+2000: wàa sↄsↄↄro lɛ́o <<[ >%s>];
+%r
+1: awɛɛ=%card=;
+10: akuri[ awɛɛ>%card>];
+19: akuri donsari;
+%s
+1: awɛɛ=%card=;
+10: kũ =%card=;
+40: kpɛ́ =%card=;
+200: =%card=;
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

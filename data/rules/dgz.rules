@@ -1,0 +1,108 @@
+// Daga (Milne Bay Province, Papua New Guinea), the spelling of the New Testament.
+// Sources: XPF Corpus, "Daga" (cohenpr-xpf.github.io), after the phonology sheets of the Summer Institute of Linguistics (each letter with its sound; s is the sound that t has before e and i; allophones after J. and E. Murane 1972);
+// Wikipedia "Daga language" (the same sounds; r is a tap, v from w before e and i); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Daga" (D. Jesudason: number words).
+// v is β, n before k and g is ŋ. Stress is not described in the sources opened: none is marked.
+// Numbers count hands, feet and men: 20 apunu daiton "one man".
+name = Daga
+alias = daga dimuga nawp
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+b > b
+d > d
+g > ɡ
+k > k
+m > m
+n > n
+n > ŋ / _[kg]
+p > p
+r > ɾ
+s > s
+t > t
+v > β
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+h > h
+j > d͡ʒ
+l > l
+q > k
+x > ks
+z > z
+
+[stress]
+none
+
+[num]
+%card
+0: siro
+1: daiton
+2: dere
+3: yampo
+4: degede
+5: nani yampunaet[ >%wa>]
+6: nani yampunaet daitonawa
+7: nani yampunaet derewa
+8: nani yampunaet yampoa
+9: nani yampunaet degedeawa
+10: aonagaet[ >>]
+15: aonagaet pusiwa
+16: aonagaet pusiwa daitonawa
+17: aonagaet pusiwa derewa
+18: aonagaet pusiwa yampoa
+19: aonagaet pusiwa degedeawa
+20/20: apunu <<[ >%wa>]
+100: apunu nani yampunaet
+101: =%none=
+%wa
+1: daitonawa
+2: derewa
+3: yampoa
+4: degedeawa
+5: =%card=
+10: aonagaetawa
+11: =%card=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

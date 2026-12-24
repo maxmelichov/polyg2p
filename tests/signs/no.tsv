@@ -1,0 +1,31 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/no.tsv)
+1	Lengden er 5 ± 2 meter.	Lengden er fem pluss minus to meter.	rows pm
+1	Alder ≥ 18 år	Alder større enn eller lik atten år	rows ge
+1	Ved −12 °C frøs sjøen.	Ved minus tolv grader celsius frøs sjøen.	rows minus degc
+1	48 ÷ 6 = 8	førtiåtte delt på seks er lik åtte	rows div eq
+1	Rom #7 er ledig.	Rom nummer sju er ledig.	rows hash
+2	Lever den 23.9. til kontoret.	Lever den tjuetredje september til kontoret.	rows date_form months
+2	Vi sees den 31/12 i Bergen.	Vi sees den trettiførste desember i Bergen.	rows date_form months
+2	Underskrevet den 05.12.2026.	Underskrevet den femte desember totusenogtjueseks.	rows date_form months
+3	Det begynner kl. 19.30.	Det begynner klokka nitten tretti.	rows time_form time_cue
+3	Toget går klokka 14:15.	Toget går klokka fjorten femten.	rows time_form
+3	Åpent kl. 14–16	Åpent klokka fjorten til seksten	rows time_full range
+4	Versjon 3.10 er her.	Versjon tre punktum ti er her.	rows dot
+4	Installer v2.4.1 nå.	Installer V to punktum fire punktum en nå.	rows dot
+4	Det kom 25 000 personer.	Det kom tjuefem tusen personer.	rows thousands
+5	Les side 12–18.	Les side tolv til atten.	rows range
+5	Et kart i målestokk 1:25 000	Et kart i målestokk en til tjuefem tusen	rows colon_scale
+5	Platen er 2 m × 3 m.	Platen er to meter ganger tre meter.	rows times_dim
+6	Sak AB-4471-Z	Sak A B fire fire sju en Z	digits one by one; in pairs is heard too
+6	Vitamin B12	Vitamin B tolv	rows dash
+7	Ring 22 12 45 67.	Ring tjueto tolv førtifem sekstisju.	pairs as numbers, as in src/codes.rs
+7	Tlf. 70 10 20 30	Telefon sytti ti tjue tretti	rows abbr; pairs as numbers
+8	Åpne notater.txt igjen.	Åpne notater punktum T X T igjen.	rows dot
+8	Skriv til anna@eksempel.no.	Skriv til anna krøllalfa eksempel punktum no.	rows at dot
+8	Stien er /hjem/log.	Stien er skråstrek hjem skråstrek log.	rows slash
+9	En omsetning på 3,5 mrd. kr	En omsetning på tre komma fem milliarder kroner	rows million_abbr decimal
+9	Det kostet 2 mill. kr totalt.	Det kostet to millioner kroner totalt.	rows million_abbr
+10	Storgata nr. 5	Storgata nummer fem	rows number_abbr
+10	Åpent man.–fre.	Åpent mandag til fredag	rows weekdays range
+11	Det er 1 m² igjen.	Det er en kvadratmeter igjen.	CLDR units no (masculine)
+11	Det er 1 °C ute.	Det er en grad celsius ute.	rows degc

@@ -1,0 +1,342 @@
+// Bassa (Liberia, Sierra Leone), in the Latin spelling of the Bible translation (June Hobley, UBS), and the older Bassa Vah letters.
+// Sources: Wikipedia "Bassa language" (sounds after J. Bertkau 1975), "Bassa Vah alphabet" (Vah letters with IPA and Latin spelling, five tones, readings of
+// ɖ, of ɓ/m dy/ny gb/gm); R. Ishida, "Bassa Vah orthography notes" (r12a.github.io: nasal vowels, tones). Numbers: numeralbank/channumerals
+// "Bassa" (D. Slager; CC BY 4.0), by fives and twenties, written there in the Latin spelling. One is ɖò, after sè dyúáɖò (11, 21).
+// The list has 100, 200, 1000 and 2000 only: sè before a rest after hundreds and thousands is taken from 11 to 99.
+// ɓ ɓ; ɖ ɗ at the start of a word, ɾ after t or d, ɺ in the middle elsewhere; dy dʲ, ny ɲ, c t͡ʃ, j d͡ʒ (c and ɟ in one source), kp gb gm double stops,
+// xw xʷ, hw hʷ. A tilde or a vowel + n before a consonant or at the end is a nasal vowel.
+// Tones: á ˦, à ˨, ǎ ˨˧, â ˥˩; the mid tone is not marked in the spelling and not written here.
+// Vah: one letter stands for ɓ and m, dy and ny, gb and gm: the nasal is read when the vowel is nasal (the sources know about 30 exceptions).
+// 0 is read in English; this is our choice, no source for the language says so.
+name = Bassa
+alias = bassa-lr bassa-liberia
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en
+
+[classes]
+// no y: ny is one letter
+C = b c d f g h j k l m n p r s t v w x z ɓ ɖ
+V = a e ɛ i o ɔ u
+T = ˦ ˨ ˧ ˨˧ ˥˩
+E = 𖫧 𖫨 𖫩 𖫪 𖫫 𖫬 𖫭
+M = 𖫰 𖫱 𖫲 𖫳 𖫴
+Q = 𖫐 𖫑 𖫒 𖫓 𖫖 𖫗 𖫘 𖫙 𖫚 𖫛 𖫜 𖫞 𖫟 𖫠 𖫡 𖫢 𖫣 𖫤 𖫥 𖫦 𖫔 𖫕 𖫝
+
+[pre]
+𖫔 > m / _{E}{M}?{E}?{M}?𖫐(#|{Q})
+𖫔 > ɓ
+𖫕 > ny / _{E}{M}?{E}?{M}?𖫐(#|{Q})
+𖫕 > dy
+𖫝 > gm / _{E}{M}?{E}?{M}?𖫐(#|{Q})
+𖫝 > gb
+𖫐 > n
+𖫑 > k
+𖫒 > s
+𖫓 > f
+𖫖 > g
+𖫗 > d
+𖫘 > kp
+𖫙 > j
+𖫚 > xw
+𖫛 > w
+𖫜 > z
+𖫞 > ɖ
+𖫟 > c
+𖫠 > hw
+𖫡 > t
+𖫢 > b
+𖫣 > v
+𖫤 > h
+𖫥 > p
+𖫦 > r
+𖫧𖫰 > á
+𖫧𖫱 > à
+𖫧𖫲 > a
+𖫧𖫳 > ǎ
+𖫧𖫴 > â
+𖫧 > a
+𖫨𖫰 > ɔ́
+𖫨𖫱 > ɔ̀
+𖫨𖫲 > ɔ
+𖫨𖫳 > ɔ̌
+𖫨𖫴 > ɔ̂
+𖫨 > ɔ
+𖫩𖫰 > ó
+𖫩𖫱 > ò
+𖫩𖫲 > o
+𖫩𖫳 > ǒ
+𖫩𖫴 > ô
+𖫩 > o
+𖫪𖫰 > ú
+𖫪𖫱 > ù
+𖫪𖫲 > u
+𖫪𖫳 > ǔ
+𖫪𖫴 > û
+𖫪 > u
+𖫫𖫰 > é
+𖫫𖫱 > è
+𖫫𖫲 > e
+𖫫𖫳 > ě
+𖫫𖫴 > ê
+𖫫 > e
+𖫬𖫰 > ɛ́
+𖫬𖫱 > ɛ̀
+𖫬𖫲 > ɛ
+𖫬𖫳 > ɛ̌
+𖫬𖫴 > ɛ̂
+𖫬 > ɛ
+𖫭𖫰 > í
+𖫭𖫱 > ì
+𖫭𖫲 > i
+𖫭𖫳 > ǐ
+𖫭𖫴 > î
+𖫭 > i
+
+[map]
+b > b
+ɓ > ɓ
+c > t͡ʃ
+d > d
+dy > dʲ
+ɖ > ɗ
+ɗ > ɗ
+f > f
+g > ɡ
+gb > ɡ͡b
+gm > ŋ͡m
+h > h
+hw > hʷ
+j > d͡ʒ
+k > k
+kp > k͡p
+l > l
+m > m
+n > n
+ny > ɲ
+ŋ > ŋ
+p > p
+r > ɾ
+s > s
+t > t
+v > v
+w > w
+x > x
+xw > xʷ
+y > j
+z > z
+a > a
+á > a˦
+à > a˨
+ǎ > a˨˧
+â > a˥˩
+ā > a˧
+ã > ã
+ã́ > ã˦
+ã̀ > ã˨
+ã̌ > ã˨˧
+ã̂ > ã˥˩
+ã̄ > ã˧
+an > ã / _{C} | _#
+án > ã˦ / _{C} | _#
+àn > ã˨ / _{C} | _#
+ǎn > ã˨˧ / _{C} | _#
+ân > ã˥˩ / _{C} | _#
+ān > ã˧ / _{C} | _#
+ãn > ã / _{C} | _#
+ã́n > ã˦ / _{C} | _#
+ã̀n > ã˨ / _{C} | _#
+ã̌n > ã˨˧ / _{C} | _#
+ã̂n > ã˥˩ / _{C} | _#
+ã̄n > ã˧ / _{C} | _#
+e > e
+é > e˦
+è > e˨
+ě > e˨˧
+ê > e˥˩
+ē > e˧
+ẽ > ẽ
+ẽ́ > ẽ˦
+ẽ̀ > ẽ˨
+ẽ̌ > ẽ˨˧
+ẽ̂ > ẽ˥˩
+ẽ̄ > ẽ˧
+en > ẽ / _{C} | _#
+én > ẽ˦ / _{C} | _#
+èn > ẽ˨ / _{C} | _#
+ěn > ẽ˨˧ / _{C} | _#
+ên > ẽ˥˩ / _{C} | _#
+ēn > ẽ˧ / _{C} | _#
+ẽn > ẽ / _{C} | _#
+ẽ́n > ẽ˦ / _{C} | _#
+ẽ̀n > ẽ˨ / _{C} | _#
+ẽ̌n > ẽ˨˧ / _{C} | _#
+ẽ̂n > ẽ˥˩ / _{C} | _#
+ẽ̄n > ẽ˧ / _{C} | _#
+ɛ > ɛ
+ɛ́ > ɛ˦
+ɛ̀ > ɛ˨
+ɛ̌ > ɛ˨˧
+ɛ̂ > ɛ˥˩
+ɛ̄ > ɛ˧
+ɛ̃ > ɛ̃
+ɛ̃́ > ɛ̃˦
+ɛ̃̀ > ɛ̃˨
+ɛ̃̌ > ɛ̃˨˧
+ɛ̃̂ > ɛ̃˥˩
+ɛ̃̄ > ɛ̃˧
+ɛn > ɛ̃ / _{C} | _#
+ɛ́n > ɛ̃˦ / _{C} | _#
+ɛ̀n > ɛ̃˨ / _{C} | _#
+ɛ̌n > ɛ̃˨˧ / _{C} | _#
+ɛ̂n > ɛ̃˥˩ / _{C} | _#
+ɛ̄n > ɛ̃˧ / _{C} | _#
+ɛ̃n > ɛ̃ / _{C} | _#
+ɛ̃́n > ɛ̃˦ / _{C} | _#
+ɛ̃̀n > ɛ̃˨ / _{C} | _#
+ɛ̃̌n > ɛ̃˨˧ / _{C} | _#
+ɛ̃̂n > ɛ̃˥˩ / _{C} | _#
+ɛ̃̄n > ɛ̃˧ / _{C} | _#
+i > i
+í > i˦
+ì > i˨
+ǐ > i˨˧
+î > i˥˩
+ī > i˧
+ĩ > ĩ
+ĩ́ > ĩ˦
+ĩ̀ > ĩ˨
+ĩ̌ > ĩ˨˧
+ĩ̂ > ĩ˥˩
+ĩ̄ > ĩ˧
+in > ĩ / _{C} | _#
+ín > ĩ˦ / _{C} | _#
+ìn > ĩ˨ / _{C} | _#
+ǐn > ĩ˨˧ / _{C} | _#
+în > ĩ˥˩ / _{C} | _#
+īn > ĩ˧ / _{C} | _#
+ĩn > ĩ / _{C} | _#
+ĩ́n > ĩ˦ / _{C} | _#
+ĩ̀n > ĩ˨ / _{C} | _#
+ĩ̌n > ĩ˨˧ / _{C} | _#
+ĩ̂n > ĩ˥˩ / _{C} | _#
+ĩ̄n > ĩ˧ / _{C} | _#
+o > o
+ó > o˦
+ò > o˨
+ǒ > o˨˧
+ô > o˥˩
+ō > o˧
+õ > õ
+ṍ > õ˦
+õ̀ > õ˨
+õ̌ > õ˨˧
+õ̂ > õ˥˩
+ȭ > õ˧
+on > õ / _{C} | _#
+ón > õ˦ / _{C} | _#
+òn > õ˨ / _{C} | _#
+ǒn > õ˨˧ / _{C} | _#
+ôn > õ˥˩ / _{C} | _#
+ōn > õ˧ / _{C} | _#
+õn > õ / _{C} | _#
+ṍn > õ˦ / _{C} | _#
+õ̀n > õ˨ / _{C} | _#
+õ̌n > õ˨˧ / _{C} | _#
+õ̂n > õ˥˩ / _{C} | _#
+ȭn > õ˧ / _{C} | _#
+ɔ > ɔ
+ɔ́ > ɔ˦
+ɔ̀ > ɔ˨
+ɔ̌ > ɔ˨˧
+ɔ̂ > ɔ˥˩
+ɔ̄ > ɔ˧
+ɔ̃ > ɔ̃
+ɔ̃́ > ɔ̃˦
+ɔ̃̀ > ɔ̃˨
+ɔ̃̌ > ɔ̃˨˧
+ɔ̃̂ > ɔ̃˥˩
+ɔ̃̄ > ɔ̃˧
+ɔn > ɔ̃ / _{C} | _#
+ɔ́n > ɔ̃˦ / _{C} | _#
+ɔ̀n > ɔ̃˨ / _{C} | _#
+ɔ̌n > ɔ̃˨˧ / _{C} | _#
+ɔ̂n > ɔ̃˥˩ / _{C} | _#
+ɔ̄n > ɔ̃˧ / _{C} | _#
+ɔ̃n > ɔ̃ / _{C} | _#
+ɔ̃́n > ɔ̃˦ / _{C} | _#
+ɔ̃̀n > ɔ̃˨ / _{C} | _#
+ɔ̃̌n > ɔ̃˨˧ / _{C} | _#
+ɔ̃̂n > ɔ̃˥˩ / _{C} | _#
+ɔ̃̄n > ɔ̃˧ / _{C} | _#
+u > u
+ú > u˦
+ù > u˨
+ǔ > u˨˧
+û > u˥˩
+ū > u˧
+ũ > ũ
+ṹ > ũ˦
+ũ̀ > ũ˨
+ũ̌ > ũ˨˧
+ũ̂ > ũ˥˩
+ũ̄ > ũ˧
+un > ũ / _{C} | _#
+ún > ũ˦ / _{C} | _#
+ùn > ũ˨ / _{C} | _#
+ǔn > ũ˨˧ / _{C} | _#
+ûn > ũ˥˩ / _{C} | _#
+ūn > ũ˧ / _{C} | _#
+ũn > ũ / _{C} | _#
+ṹn > ũ˦ / _{C} | _#
+ũ̀n > ũ˨ / _{C} | _#
+ũ̌n > ũ˨˧ / _{C} | _#
+ũ̂n > ũ˥˩ / _{C} | _#
+ũ̄n > ũ˧ / _{C} | _#
+ḿ > m˦
+m̀ > m˨
+m̌ > m˨˧
+m̂ > m˥˩
+m̃ > m
+ń > n˦
+ǹ > n˨
+ň > n˨˧
+n̂ > n˥˩
+ñ > n
+
+[post]
+ɗ > ɾ / [td]{V}?{T}?_
+ɗ > ɺ / {*}_
+
+[stress]
+none
+
+[num]
+%spellout
+1: ɖò
+2: sɔ̃́
+3: tã
+4: hĩinyɛ
+5: hm̀m̌
+6/5: mɛ̀nɛ̌ìn >>
+10: ɓaɖa bùè[ sè >%u>]
+20/20: kpáɖá nyɔ ɖò
+21/20: kpáɖá nyɔ sè >%u>
+30/20: kpáɖá nyɔ >>
+40/20: kpáɖá nyɔ <<
+41/20: kpáɖá nyɔ << sè >%u>
+50/20: kpáɖá nyɔ << >>
+60/20: kpáɖá nyɔ <<
+61/20: kpáɖá nyɔ << sè >%u>
+70/20: kpáɖá nyɔ << >>
+80/20: kpáɖá nyɔ <<
+81/20: kpáɖá nyɔ << sè >%u>
+90/20: kpáɖá nyɔ << >>
+100: hɔ̃dɛ̀ɖɛ̀ ɖò[ sè >%u>]
+200: hɔ̃dɛ̀ɖɛ̀ <<[ sè >%u>]
+1000: táázĩ̀ìn ɖò[ sè >%u>]
+2000: táázĩ̀ìn <<[ sè >%u>]
+%u
+1: dyúáɖò
+2: =%spellout=

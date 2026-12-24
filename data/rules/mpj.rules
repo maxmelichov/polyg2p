@@ -1,0 +1,99 @@
+// Martu Wangka (Jigalong and the Western Desert, Western Australia).
+// Sources: J. Marsh, "Martu Wangka - English dictionary" (1992; archive.org rosettaproject_mpj_ortho-1): alphabet and pronunciation guide, stress almost always on the first syllable;
+// J. Marsh, "Mantjiltjara phonology" (1969; rosettaproject_mpj_phon-1): rr is a flap between vowels and a trill elsewhere; Wikipedia "Martu Wangka dialect".
+// j is the palatal stop, much like English j; p t k are written voiceless, inside a word they sound almost like b d g.
+// Numbers: 1 and 2 have words, 3 to 7, 100 and 1000 are the English loans given by A. Burgman in E. Chan, "Numeral Systems of the World's Languages"; the rest is read in English.
+name = Martu Wangka
+alias = martu-wangka manyjilyjarra kartujarra
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-au
+
+[pre]
+[’ʼ‘`ʻꞌ] > '
+
+[map]
+a > a
+i > i
+u > u
+aa > aː
+ii > iː
+uu > uː
+p > p
+t > t
+rt > ʈ
+k > k
+ly > ʎ
+m > m
+n > n
+rn > ɳ
+ny > ɲ
+ng > ŋ
+l > l
+rl > ɭ
+rr > r
+r > ɻ
+w > w
+y > j
+j > c
+rr > ɾ / [aiu]_[aiu]
+' > 0
+- > 0
+// letters of names from English
+b > b
+c > k
+d > d
+e > e
+f > f
+g > ɡ
+h > h
+o > o
+q > k
+s > s
+v > v
+x > k s
+z > z
+
+[stress]
+initial
+
+[num]
+%card
+1: kuju
+2: kujarra
+3: jurri
+4: puu
+5: payippa
+6: jikaji
+7: japanpa
+100: yantarta
+1000: jawujunpa
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

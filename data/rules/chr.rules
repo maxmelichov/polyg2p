@@ -4,6 +4,8 @@
 // have a glottal stop between them (Ꭰ Ꭹ Ꭰ -> aɡiʔa), since the language has no sequence of two vowels.
 // Sources: Wikipedia "Cherokee language" (after Uchihara 2016 and Montgomery-Anderson 2015). Number words: Unicode CLDR,
 // common/rbnf/chr.xml (Unicode licence).
+// Marks that some readers' texts put on the letters (R. Ishida, "Cherokee orthography notes", r12a.github.io, after M. Everson): macron below = the
+// vowel is dropped, dot below = plain for aspirated and the other way round, two dots below = both. Tone marks are not read.
 name = Cherokee
 alias = chr-us
 script = Cher
@@ -103,7 +105,27 @@ V = a e i o u ə̃
 Ᏼ > jə̃
 ᏽ > mə̃
 
+// marks of readers' texts: ↓ the vowel is dropped, ↑ the consonant changes its series
+̱ > ↓
+̣ > ↑
+̤ > ↑ ↓
+
 [post]
+ɡ > κ / _{V}↑
+d > τ / _{V}↑
+ɡʷ > κʷ / _{V}↑
+d͡ʒ > χ / _{V}↑
+kʰ > ɡ / _{V}↑
+tʰ > d / _{V}↑
+κ > kʰ
+κʷ > kʷʰ
+τ > tʰ
+χ > t͡ʃʰ
+{V} > 0 / _↑?↓
+↑ > 0
+↓ > 0
+// Ꮝ before a syllable that begins with s adds nothing (ᏍᏏᏉᏯ)
+s > 0 / _s
 0 > ʔ / {V}_{V}
 
 [stress]

@@ -1,0 +1,115 @@
+// Kaninuwa or Wataluma (Goodenough Island, Milne Bay Province, Papua New Guinea), the spelling of the Bible translation.
+// Sources: Wikipedia "Kaninuwa language" (alphabet of 23 letters: a b bw d e f fw g gw ḡ i k kw m mw n o s t u v w y); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Kaninuwa" (number words in IPA: against the
+// spelling tamokaḡa, nufunina, nuwesi they give ḡ = ɣ, f = ɸ).
+// bw fw gw kw mw are rounded consonants. The value of v is not in the sources opened; it is read v. Stress is not described there.
+name = Kaninuwa
+alias = kaninuwa wataluma
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+b > b
+bw > bʷ
+d > d
+f > ɸ
+fw > ɸʷ
+g > ɡ
+gw > ɡʷ
+ḡ > ɣ
+ḡw > ɣʷ
+k > k
+kw > kʷ
+m > m
+mw > mʷ
+n > n
+s > s
+t > t
+v > v
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+c > k
+h > h
+j > d͡ʒ
+l > l
+p > p
+q > k
+r > ɾ
+x > ks
+z > z
+
+[stress]
+none
+
+[num]
+%card
+0: siro
+1: tamokaḡa
+2: nuwesi
+3: tonusi
+4: nufunina
+5: fafana tamo
+6: fafana tamokaḡa
+7: fafana nuwesi
+8: fafana tonusi
+9: fafana nufunina
+10: fafana nuwa
+11: fafana nuwa tamokaḡa
+12: fafana nuwa nuwesi
+13: fafana nuwa tonusi
+14: fafana nuwa nufunina
+15: fafana tonu
+16: fafana tonu tamokaḡa
+17: fafana tonu nuwesi
+18: fafana tonu tonusi
+19: fafana tonu nufunina
+20: =%none=
+30: tonu sine
+31: =%none=
+40: nufuni sine
+41: =%none=
+50: fafana tamo sine
+51: =%none=
+100: tamo sine sine
+101: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

@@ -1,0 +1,10 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+minus	ऋण		data/rules/raj.rules
+percent	प्रतिशत		data/rules/raj.rules
+deg	डिग्री		data/rules/raj.rules
+decimal	दशमलव		data/rules/raj.rules
+date_form	{d} {month}[ {year}]		data/dates.txt
+months	जनवरी;फरवरी;मार्च;अप्रैल;मई;जून;जुलाई;अगस्त;सितम्बर;अक्टूबर;नवंबर;दिसंबर		CLDR 50 common/main/raj.xml
+usd	डॉलर		data/rules/raj.rules
+eur	यूरो		data/rules/raj.rules
+gbp	पाउंड		data/rules/raj.rules

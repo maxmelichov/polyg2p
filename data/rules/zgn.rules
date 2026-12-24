@@ -1,0 +1,90 @@
+// Guibian Zhuang (Yei Zhuang; Wenshan in Yunnan, Tianlin in Guangxi), the Latin alphabet of the Yei dialect of 1985.
+// Source, read 2026-12-23: https://ru.wikipedia.org/wiki/Ейский_чжуанский_язык, "Письменность": a sound for every initial and rime: z r, s z, r s, mb ʔb, nd ʔd, j t͡ɕ, x ɕ, qy ʔj, qv ʔw, w ɯ; aa oo ee are long, also a at the end of a syllable; a o e i u short before a consonant,
+// ia ua wa before a consonant are ɪː uː ɯː, er ɔ (the page has an unclear sign), aw aɯ, we ɯe. b d g at the end are p t k.
+// Tones by letters at the end of the syllable, named in words there, turned into signs here: none low ˩, z high ˥, j mid falling ˧˩, x mid to high ˦, q low rising ˩˧, h mid-high falling ˦˨.
+// A syllable that ends in a stop is not marked for tone and gets none.
+// Numbers: no list was found: digits are read in Mandarin (our choice, no source for the language says so).
+name = Guibian Zhuang
+alias = yei-zhuang yerei zhuang-yei
+script = Latn
+numbers = zh
+status = unmeasured
+thousands = ,
+
+[classes]
+ZV = a e i o u w
+ZN = m n ng
+ZK = b d g p t k
+ZT = z j x q h
+ZD = 2 3 4 5 6
+ZO = a e i o u w y v
+CL = m n ng b d g p t k
+
+[pre]
+ia > iV / _{CL}~{ZO}
+ua > uV / _{CL}~{ZO}
+wa > wV / _{CL}~{ZO}
+{ZT} > {ZD} / {ZV}_~{ZO} | V_~{ZO} | {ZV}{ZN}_~{ZO} | V{ZN}_~{ZO} | er_~{ZO}
+b > p / {ZV}_~{ZO} | V_~{ZO}
+d > t / {ZV}_~{ZO} | V_~{ZO}
+g > k / {ZV}_~{ZO} | V_~{ZO}
+// no letter for the tone
+0 > 1 / {ZV}_# | {ZV}{ZN}_# | V{ZN}_#
+
+[map]
+b > p
+by > pʲ
+mb > ʔb
+m > m
+my > mʲ
+f > f
+v > v
+d > t
+nd > ʔd
+n > n
+z > r
+s > z
+r > s
+l > l
+j > t͡ɕ
+ny > ɲ
+x > ɕ
+y > j
+qy > ʔj
+g > k
+gv > kʷ
+ng > ŋ
+ngv > ŋʷ
+qv > ʔw
+h > h
+w > ɯ
+aa > aː
+a > aː / ~[iuwV]_[1-6] | ~[iuwV]_#
+oo > oː
+ee > eː
+a > a
+e > e
+i > i
+o > o
+u > u
+wa > ɯa
+we > ɯe
+aw > aɯ
+er > ɔ
+ii > iː
+1 > ˩
+2 > ˥
+3 > ˧˩
+4 > ˦
+5 > ˩˧
+6 > ˦˨
+iV > ɪː
+uV > uː
+wV > ɯː
+p > p / _~{ZO}
+k > k
+t > t
+p > p
+
+[stress]
+none

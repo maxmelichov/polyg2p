@@ -1,0 +1,2 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/mas.tsv; number words: data/rules/mas.rules)
+9	8 €	isiet Iropiyianí e yuro	rows eur

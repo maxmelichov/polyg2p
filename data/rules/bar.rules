@@ -1,0 +1,360 @@
+// Bavarian (Boarisch), Central Bavarian as most of the texts are written; there is no standard spelling.
+// Sources: Boarische Wikipedia "Wikipedia:Boarische Umschrift" (letter tables after L. Zehetner: å à è ò é ó, diphthongs, l turned into a vowel,
+// nasal vowels, consonants); German Wikipedia "Bairisch" (long vowel before one consonant letter, short before two; ch counts
+// as one before a vowel; p t k = b d g, k kept before a vowel only; gh = k; ch after i e; -er = a; ä ö ü; numerals); English Wikipedia "Bavarian language"
+// and "Viennese German" (l, fortis and lenis). R. Schikowski, "Die Phonologie des Westmittelbairischen" (LMU, b between vowels). Stress, the consonants before -n (haben = [haːbm̩]) and x/ç as in Standard
+// German (English Wikipedia "Standard German phonology").
+// b d g are voiceless [b̥ d̥ ɡ̊]; written b d ɡ. å is ɔ, a and à are both a (some regions have three a-sounds). ei is aɪ̯, au aʊ̯ (Vienna: æː ɒː).
+// Not in the spelling, not written: nasal vowels when the text has no ã ê î ô û; the open e of some words.
+name = Bavarian
+alias = boarisch bairisch austro-bavarian
+script = Latn
+gold = bar_latn_broad
+decimal = Komma
+minus = minus
+
+[classes]
+V = a e i o u ä ö ü å à á è é ò ó ì ù â ã ẽ ê î ô û ă ĕ ŏ ŭ y
+C = b c d f g h j k l m n p q r s t v w x z ß š č χ ŋ
+// one consonant after which the vowel is long; ch only before a vowel, sch tsch x count as more than one
+LC = b c d f g h j k l m n p q r s t v w z ß
+ON = b d f g h k l m n r s t w z š č br bl dr fr fl gr gl gn kr kl kn pr pl tr šr šl šm šn šw šp št sp st šbr štr spr str zw bf pf
+CL = br bl dr fr fl gr gl gn kr kl kn pr pl tr šr šl šm šn šw šp št sp st štr spr str zw b d f g h k w
+K = p b t d k ɡ f v s ʃ ç x m n ŋ l r j h t͡s t͡ʃ p͡f
+O = p b t d k ɡ f v s ʃ ç x t͡s t͡ʃ p͡f
+LAB = p f p͡f
+LV = aː ɔː ɛː eː iː oː uː yː œː
+SV = a ɔ ɛ e i o u y œ
+PV = a aː ɔ ɔː ɛ ɛː e eː i iː o oː u uː y yː œ œː ɐ ã õ ɶː
+VEL = k ɡ x
+
+[pre]
+['’ʼ] > 0
+sch > š
+tš > č
+dš > č
+ch > χ
+ph > f
+th > t
+ck > kk
+dt > tt
+å > å
+ą > à
+ę > è
+ǫ > ò
+ĩ > î
+õ > ô
+ũ > û
+// a vowel with h is long
+eh > ee / _({C}|#)
+ih > ii / {C}_({C}|#) | #_({C}|#)
+oh > oo / _({C}|#)
+uh > uu / _({C}|#)
+äh > ää / _({C}|#)
+öh > öö / _({C}|#)
+üh > üü / _({C}|#)
+åh > åå / _({C}|#)
+àh > àà / _({C}|#)
+ah > a / [oue]_r
+ah > aa / {C}_({C}|#) | #_({C}|#)
+// prefix va- = ver-
+va > vă / #_{CL}{V}
+ver > vă / #_({ON}|{V})
+// der- = er-; da- and zu- of the adverbs (daham, zuwe)
+der > dă / #_{ON}[aoueiåöüä]
+da > dă / #_(h|w|b|f|n)(a|ei|äu|oa|ià|u)
+zu > zŭ / #_w[ae]#
+iwa > iwă / #_{C}
+// unstressed prefixes be- ge-
+be > bĕ / #_{ON}([ioåuöü]|ea|ei|ai|au)
+ge > gĕ / #_{ON}([ioåuöü]|ea|ei|ai|au)
+bm > bn / _#
+// r after the diphthongs in -a is part of them
+r > 0 / (ia|ua|oa|ea|åa|òa|uå|oå)_({C}|#)
+h > 0 / {V}_({C}|#)
+ham > hàm / #dă_#
+// a is short and weak at the end of a longer word
+a > ă / {V}{C}+_(n|d|t|m|ns)?# | [aeo]i_n?# | [uia]u_n?# | [oui]a{C}*_#
+er > ăr / {V}{C}+_{V}
+er > ă / ei_{C} | {V}{C}+_(n|s|l|ln|t|d|ts|ns|in|ei|l{V}|l{C}{*}*)?# | ei_n?# | au_n?# | eu_n?#
+er > ă / {V}{C}+_(š|s|l|w|d|m|n|b|f)?{ON}{V}
+e > ĕ / {V}{C}+_(n|s|t)?#
+i > ì / {V}{C}+_#
+
+[map]
+a > a
+a > a / #{C}*_{C}ie?r
+a > aː / _{LC}# | _# | _{LC}[ăĕì] | _{LC}{V} | _~(ll|nn|mm){LC}(l|n|ln|m)t?# | _χ{V}
+aa > aː
+à > a
+à > aː / _{LC}# | _# | _{LC}[ăĕì] | _{LC}{V} | _~(ll|nn|mm){LC}(l|n|ln|m)t?# | _χ{V}
+àà > aː
+á > a
+í > i
+ú > u
+ñ > n j
+ă > ɐ
+å > ɔ
+å > ɔː / _{LC}# | _# | _{LC}[ăĕì] | _{LC}{V} | _~(ll|nn|mm){LC}(l|n|ln|m)t?# | _χ{V}
+åå > ɔː
+åa > ɔ ɐ̯
+åu > ɒ ʊ̯
+åi > ɔ ɪ̯
+ã > ɑ̃
+ãã > ɑ̃ː
+â > ã
+ââ > ãː
+ä > ɛ
+ä > ɛː / _{LC}# | _# | _{LC}[ăĕì] | _{LC}{V} | _~(ll|nn|mm){LC}(l|n|ln|m)t?# | _χ{V}
+ää > ɛː
+e > e
+e > eː / _{LC}# | _# | _{LC}[ăĕì] | _{LC}{V} | _~(ll|nn|mm){LC}(l|n|ln|m)t?# | _χ{V}
+é > e
+é > eː / _{LC}# | _# | _{LC}[ăĕì] | _{LC}{V} | _~(ll|nn|mm){LC}(l|n|ln|m)t?# | _χ{V}
+ee > eː
+éé > eː
+è > ɛ
+è > ɛː / _{LC}# | _# | _{LC}[ăĕì] | _{LC}{V} | _~(ll|nn|mm){LC}(l|n|ln|m)t?# | _χ{V}
+èè > ɛː
+ê > ẽ
+ẽ > ẽ
+ĕ > ɛ
+ĕn > n̩ / _#
+i > i
+i > iː / _{LC}# | _# | _{LC}[ăĕì] | _{LC}{V} | _~(ll|nn|mm){LC}(l|n|ln|m)t?# | _χ{V}
+ì > i
+ii > iː
+ie > iː
+ien > i ɛ n / {V}{C}+_#
+î > ĩ
+o > o
+o > oː / _{LC}# | _# | _{LC}[ăĕì] | _{LC}{V} | _~(ll|nn|mm){LC}(l|n|ln|m)t?# | _χ{V}
+ó > o
+ó > oː / _{LC}# | _# | _{LC}[ăĕì] | _{LC}{V} | _~(ll|nn|mm){LC}(l|n|ln|m)t?# | _χ{V}
+oo > oː
+ò > ɔ
+ò > ɔː / _{LC}# | _# | _{LC}[ăĕì] | _{LC}{V} | _~(ll|nn|mm){LC}(l|n|ln|m)t?# | _χ{V}
+òò > ɔː
+ô > õ
+ôa > õ ɐ̯
+âi > ã ɪ̯
+êi > ẽ ɪ̯
+êj > ẽ ɪ̯
+ôu > õ ʊ̯
+ŏ > o
+ö > œ
+ö > œː / _{LC}# | _# | _{LC}[ăĕì] | _{LC}{V} | _~(ll|nn|mm){LC}(l|n|ln|m)t?# | _χ{V}
+öö > œː
+u > u
+u > uː / _{LC}# | _# | _{LC}[ăĕì] | _{LC}{V} | _~(ll|nn|mm){LC}(l|n|ln|m)t?# | _χ{V}
+ù > u
+ŭ > u
+uu > uː
+û > ũ
+ü > y
+ü > yː / _{LC}# | _# | _{LC}[ăĕì] | _{LC}{V} | _~(ll|nn|mm){LC}(l|n|ln|m)t?# | _χ{V}
+üü > yː
+y > i
+// diphthongs
+ia > i ɐ̯
+iă > i ɐ̯
+ua > u ɐ̯
+uă > u ɐ̯
+oa > ɔ ɐ̯
+oă > ɔ ɐ̯
+òa > ɔ ɐ̯
+òă > ɔ ɐ̯
+ea > e ɐ̯
+eă > e ɐ̯
+èa > ɛ ɐ̯
+èă > ɛ ɐ̯
+ei > a ɪ̯
+ai > a ɪ̯
+ài > a ɪ̯
+ay > a ɪ̯
+ey > a ɪ̯
+äi > ɛ ɪ̯
+èi > ɛ ɪ̯
+èj > ɛ ɪ̯
+éi > e ɪ̯
+ej > e ɪ̯ / _~{V}
+öi > œ ɪ̯
+oi > ɔ ɪ̯
+òi > ɔ ɪ̯
+ui > u ɪ̯
+üi > y ɪ̯
+au > a ʊ̯
+àu > a ʊ̯
+ou > o ʊ̯
+òu > ɔ ʊ̯
+aou > ɔ ʊ̯
+// eu äu of Standard German; before an l that became part of the vowel, and at the end, the long vowel of Vienna
+eu > a ɪ̯
+äu > a ɪ̯
+eu > ɶː / _# | _[ln]
+äu > ɶː / _# | _[ln]
+// r after a vowel
+r > r
+rr > r
+r > ɐ̯ / {V}_~{V}
+er > e ɐ̯ / _~{V}
+är > ɛ ɐ̯ / _~{V}
+ir > i ɐ̯ / _~{V}
+ier > iː ɐ̯ / _~{V}
+or > ɔ ɐ̯ / _~{V}
+ur > u ɐ̯ / _~{V}
+år > ɔ ɐ̯ / _~{V}
+ar > aː / _~{V}
+aar > aː / _~{V}
+rr > ɐ̯ / {V}_({C}|#)
+// consonants
+b > b
+b > p / #_[sšfh]
+b > p / _[stš]
+// between vowels and before the l r of the next syllable the stop is open, the normal case (Schikowski)
+b > β / {V}_{V} | {V}_[lr]
+bb > p
+bh > p / #_
+c > k
+c > t͡s / _[ei]
+d > d
+dd > d
+d > t / #_[sšf]
+dt > t
+f > f
+ff > f
+g > ɡ
+g > k / #_[sšfh] | _[sštf] | [zsß]_#
+gg > k
+gh > k / #_
+h > h
+j > j
+k > k
+k > ɡ / _[lrn]{V} | _t | {V}_{V} | {V}_#
+kk > k
+l > l
+ll > l
+m > m
+mm > m
+n > n
+n > ŋ / _[kg]
+nn > n
+ng > ŋ
+ng > ŋ ɡ / _[lr]{V}
+p > b
+p > p / [lmr]_
+pn > p m̩ / _#
+ppn > p m̩ / _#
+pp > p
+pf > p͡f
+bf > p͡f
+q > k
+qu > k v
+s > s
+ss > s
+ß > s
+tsp > t ʃ b
+χsp > x ʃ b
+s > ʃ / #_[pt] | #g_t | #(vă|bĕ|gĕ)_[pt] | _p | r_t
+š > ʃ
+č > t͡ʃ
+t > d
+t > t / [nlr]_[nlăaeĕ] | n_r | [aoiue]a_[nlăaeĕ] | [oui]i_[nlăaeĕ]
+tt > t
+tz > t͡s
+ts > t͡s
+v > f
+v > v / {V}_{V} | r_{V}
+w > v
+ww > v
+χ > x
+χ > ç / [ieäöüèéẽêy]_ | [lr]_ | #_[ei]
+χ > x / [ioue]a_
+χs > k s
+x > k s
+z > t͡s
+zz > t͡s
+
+[post]
+// -n after a consonant: a syllable of its own, at the place of the consonant before it; bn gn are m ŋ
+bn > m / {*}_#
+ɡn > ŋ / {*}_#
+{LAB}n > {LAB}m̩ / _#
+{VEL}n > {VEL}ŋ̩ / _#
+n > n̩ / {O}_# | {O}_(d|t|s)# | [mŋ]_#
+l > l̩ / {K}_# | {K}_(n|d|t|s)#
+
+[stress]
+2 / #(b|ɡ)ɛ{K}{*}*_
+2 / #fɐ{K}{*}*_
+2 / #dɐ{K}{*}*_
+2 / #ivɐ{K}{*}*_
+initial
+
+[final]
+// long vowels of open syllables only where the stress is
+%ɔː > ɔ
+%{LV} > {SV} / _(s|ɡ)#
+%{LV} > {SV} / _{K}+{PV}
+
+[words]
+a ɐ
+da dɐ
+is is
+in in
+im im
+i i
+de de
+
+[clitics]
+d an as und vo mid fia vom beim zua zum zur ois des dem den se si ma wia
+
+[num]
+0: null
+1: oans
+2: zwoa
+3: drei
+4: fiar
+5: fimf
+6: seggs
+7: siem
+8: åcht
+9: nei
+10: zeah
+11: öif
+12: zwöif
+13: dreizea
+14: fiazea
+15: fuchzea
+16: sechzea
+17: sibzea
+18: åchzea
+19: neizea
+20: [>%u>]zwånzg
+30: [>%u>]dreißg
+40: [>%u>]fiazg
+50: [>%u>]fuchzg
+60: [>%u>]sechzg
+70: [>%u>]sibzg
+80: [>%u>]åchtzg
+90: [>%u>]neinzg
+100: hundad[ >>]
+200: <<hundad[ >>]
+1000: dausnd[ >>]
+2000: << dausnd[ >>]
+// the Standard German word, no Bavarian source found
+1000000: a Million[ >>]
+2000000: << Millionen[ >>]
+%u
+1: oana
+2: zwoara
+3: dreia
+4: fiara
+5: fimfa
+6: seggsa
+7: simma
+8: åchta
+9: neina
+
+[symbols]
+& = und

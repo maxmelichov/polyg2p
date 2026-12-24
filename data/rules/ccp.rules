@@ -1,0 +1,93 @@
+// Chakma (Bangladesh; Mizoram, Tripura, Arunachal Pradesh in India), Chakma script.
+// Sources: https://r12a.github.io/scripts/cakm/ccp (orthography notes: a letter for every sound, the vowel killer, doubling);
+// https://en.wikipedia.org/wiki/Chakma_script (a sound for every vowel sign); both read 2026-12-23. The notes call the consonants
+// "a summary of the information found so far": the values are those of the names of the letters.
+// The unwritten vowel is a, not ɔ. The killer (maayyaa) stops it at the end and before a consonant; with a vowel sign on the same letter, or
+// with a stacked letter in either order, it doubles the consonant instead. 𑄬𑄭 is æ. Signs of long i and u have the sound of the
+// short ones (the vowel table has no length).
+// Two letters y: 𑄡 is z, 𑄠 is j. A stacked h is read h (the notes leave open whether it marks breath).
+// Number words with a source: only 1 to 11, 21, 50, 100, 1000, in IPA, no zero
+// (https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Chakma.htm): digits are read in Bengali (our choice, no source for the language says so).
+name = Chakma
+alias = changma sakma
+script = Cakm
+numbers = bn
+status = unmeasured
+thousands = ,
+
+[text]
+// the digits of the script
+𑄶 > 0
+𑄷 > 1
+𑄸 > 2
+𑄹 > 3
+𑄺 > 4
+𑄻 > 5
+𑄼 > 6
+𑄽 > 7
+𑄾 > 8
+𑄿 > 9
+
+[classes]
+C = 𑄇 𑄈 𑄉 𑄊 𑄋 𑄌 𑄍 𑄎 𑄏 𑄐 𑄑 𑄒 𑄓 𑄔 𑄕 𑄖 𑄗 𑄘 𑄙 𑄚 𑄛 𑄜 𑄝 𑄞 𑄟 𑄠 𑄡 𑄢 𑄣 𑄤 𑄥 𑄦 𑅄 𑅇
+P = k kʰ ɡ ɡʱ ŋ t͡ʃ t͡ʃʰ d͡ʒ d͡ʒʱ ɲ ʈ ʈʰ ɖ ɖʱ ɳ t tʰ d dʱ n p pʰ b bʱ m j z r l w s h l v
+D = {C}
+// vowel signs
+S = 𑄧 𑄨 𑄩 𑄪 𑄫 𑄬 𑄭 𑄮 𑄯 𑄰 𑄱 𑄲 𑅅 𑅆
+O = a ɔ i u e o æ ai̯ ou̯ ɔi̯ ei̯
+N = ã ɔ̃ ĩ ũ ẽ õ æ̃ ãi̯ õu̯ ɔ̃i̯ ẽi̯
+H = kʰ ɡʱ t͡ʃʰ d͡ʒʱ ʈʰ ɖʱ tʰ dʱ pʰ bʱ
+U = k ɡ t͡ʃ d͡ʒ ʈ ɖ t d p b
+
+[pre]
+// signs typed twice
+𑄨𑄨 > 𑄨
+𑄧𑄧 > 𑄧
+𑄭𑄭 > 𑄭
+𑄱𑄱 > 𑄱
+𑄧𑄱 > 𑄱
+{C}𑄳{D}𑄴 > {C:1}𑄴𑄳{D:2}
+{C}𑄴𑄳 > {C:1}𑄴{C:1}𑄳
+{C}𑄴{S} > {C:1}𑄴{C:1}{S:2}
+
+[map]
+𑄃 > a
+𑄃 > 0 / _{S}
+𑄄 > i
+𑄅 > u
+𑄆 > e
+𑄅 > 0 / _[𑄪𑄫]
+𑄧 > ɔ
+𑄨 > i
+𑄩 > i
+𑄪 > u
+𑄫 > u
+𑄬 > e
+𑄬𑄭 > æ
+𑄭 > ai̯
+𑄮 > o
+𑄯 > ou̯
+𑄰 > ɔi̯
+𑄱 > o
+𑄲 > ou̯
+𑅅 > a
+𑅆 > ei̯
+𑄴 > 0
+𑄳 > 0
+𑄀 > X
+𑄁 > ŋ
+𑄂 > h
+{C} > {P}
+{C} > {P}a / _~({S}|𑄴|𑄳)
+
+[post]
+{O}X > {N}
+X > 0
+{H}{H} > {U}{H}
+t͡ʃt͡ʃʰ > tt͡ʃʰ
+t͡ʃt͡ʃ > tt͡ʃ
+d͡ʒd͡ʒʱ > dd͡ʒʱ
+d͡ʒd͡ʒ > dd͡ʒ
+
+[stress]
+none

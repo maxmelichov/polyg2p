@@ -1,0 +1,10 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+eq	iikual		jam.wikipedia.org, "Sobchakshan": "faib mainos tuu iikual chrii"
+plus	plos		jam.wikipedia.org, "Adishan"
+minus	mainos		jam.wikipedia.org, "Sobchakshan"
+percent	posent		jam.wikipedia.org, "Posentij"
+degc	digrii Selsios	put together after digrii Farenait, which the articles have	jam.wikipedia.org, "Farenait": "di digrii Farenait"; jam.wikipedia.org, "Selsios"
+degf	digrii Farenait		jam.wikipedia.org, "Farenait"
+deg	digrii		jam.wikipedia.org, "Digrii"
+amp	an		data/rules/jam.rules
+decimal	paint		data/rules/jam.rules

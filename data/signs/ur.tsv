@@ -1,0 +1,55 @@
+# Urdu (ur). `{}` = place of the number. CLDR = CLDR 48 ur.xml; urwiki = Urdu Wikipedia (first part of the dump 2026-12). Ordinary spelling without vowel marks.
+pm	جمع منفی		CLDR annotation
+ge	{} سے بڑا یا مساوی	said after the number	CLDR annotation
+le	{} سے کم یا مساوی	said after the number	CLDR annotation
+gt	{} سے بڑا	with quantities زیادہ	CLDR annotation
+lt	{} سے کم		CLDR annotation
+ne	غیر مساوی	annotation	CLDR annotation
+approx	تقریباً	before the number	urwiki "تقریباً 517 قبل مسیح"
+times	ضرب		CLDR annotation
+times_dim	ضرب	no example with the word found: doubtful	CLDR annotation
+div	تقسیم		CLDR annotation
+eq	برابر	CLDR مساوی	program
+plus	جمع		CLDR annotation
+minus	منفی		urwiki "منفی 183"
+minus_temp	منفی {}	extra key	urwiki "منفی 273 ڈگری"
+hash	نمبر		urwiki "غار نمبر 26"
+percent	فیصد		CLDR units
+permille	فی ہزار		CLDR units; urwiki "37 فی ہزار"
+degc	ڈگری سیلسیس		CLDR units
+degf	ڈگری فارن ہائیٹ		CLDR units; urwiki "41 ڈگری فارن ہائیٹ"
+deg	ڈگری		CLDR annotation
+at	ایٹ		CLDR annotation
+amp	اور		program
+slash	سلیش		CLDR annotation
+underscore	انڈر سکور	not in the sources read: doubtful; CLDR زیریں لائن	ordinary usage
+dot	ڈاٹ		urwiki "بی بی سی ڈاٹ کام"
+dash	-	silent	
+colon_scale	unknown		
+colon_score	-	the two numbers alone; no source for a word	
+range	{} سے {}		urwiki "1858 سے 1947 تک"
+range_date	{} سے {}		urwiki "1858 سے 1947 تک"
+sq2	مربع میٹر		CLDR units
+cube	کیوبک میٹر		CLDR units
+decimal	اعشاریہ		program
+thousands	,	groups 3-2-2	CLDR numbers ur
+date_order	dmy		CLDR dates ur
+date_form	{d} {month}[ {year}]	right with a year	CLDR dates ur
+months	جنوری;فروری;مارچ;اپریل;مئی;جون;جولائی;اگست;ستمبر;اکتوبر;نومبر;دسمبر		CLDR dates ur
+weekdays	-	no short forms	CLDR dates ur
+time_full	{h} بجے		program
+time_form	{h} بج کر {m} منٹ	before بجے the two numbers alone	urwiki "4 بج کر 50 منٹ پر"
+time_zero	unknown		
+hour_word	بجے		program
+duration_form	{h} گھنٹے {m} منٹ		CLDR units ur (گھنٹہ)
+half	آدھا	no source read	
+quarter	unknown		
+threequarter	unknown		
+number_abbr	-	نمبر is written in full	
+abbr	ق م=قبل مسیح	Right: ص	CLDR eras ur
+million_abbr	bn=ارب;M=ملین	ارب = 10⁹	CLDR numbers ur (long): 0 ارب; urwiki "ملین ڈالر"
+ext_said	unknown		
+range_cue	صفحہ;صفحات;باب;نمبر		ordinary words of the language
+ratio_cue	نسبت;تناسب;پیمانہ		urwiki "تناسب"
+date_cue	تاریخ;مورخہ		ordinary words of the language
+time_cue	صبح;شام;رات;دوپہر		urwiki "صبح 4 بج کر"

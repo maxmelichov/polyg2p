@@ -1,0 +1,240 @@
+# Signs and unit letters after a number whose noun changes with the number (src/counted.rs): language, sign, gender (m f n c), forms.
+# Forms in the order of the plural categories of the Unicode CLDR for the language: pl uk ru be one|few|many|other, cs sk one|few|many|other,
+# sl one|two|few|other, hr sr bs one|few|other, lt one|few|many|other, lv zero|one|other, all others one|other.
+# Source: Unicode CLDR, common/main (units, long forms; currencies, displayName with count) and common/supplemental/plurals.xml, Unicode-3.0.
+# The country is left out of the name of a currency (US dollar: dollar). Where the CLDR gives one form for all numbers (€ of cs few eura) it stands in each place.
+cs	€	n	euro|eura|eura|eur
+cs	$	m	dolar|dolary|dolaru|dolarů
+cs	£	f	libra|libry|libry|liber
+cs	₽	m	rubl|rubly|rublu|rublů
+cs	Kč	f	koruna|koruny|koruny|korun
+cs	t	f	tuna|tuny|tuny|tun
+cs	°	m	stupeň|stupně|stupně|stupňů
+sk	€	n	euro|eurá|eura|eur
+sk	$	m	dolár|doláre|dolára|dolárov
+sk	£	f	libra|libry|libry|libier
+sk	₽	m	rubeľ|ruble|rubľa|rubľov
+sk	t	f	tona|tony|tony|ton
+sk	°	m	stupeň|stupne|stupňa|stupňov
+pl	$	m	dolar|dolary|dolarów|dolara
+pl	£	m	funt|funty|funtów|funta
+pl	₽	m	rubel|ruble|rubli|rubla
+pl	gr	m	grosz|grosze|groszy|grosza
+pl	t	f	tona|tony|ton|tony
+uk	$	m	долар|долари|доларів|долара
+uk	£	m	фунт|фунти|фунтів|фунта
+uk	₽	m	рубль|рублі|рублів|рубля
+uk	т	f	тонна|тонни|тонн|тонни
+be	$	m	долар|долары|долараў|долара
+be	£	m	фунт|фунты|фунтаў|фунта
+be	₽	m	рубель|рублі|рублёў|рубля
+be	т	f	тона|тоны|тон|тоны
+ru	$	m	доллар|доллара|долларов|доллара
+ru	£	m	фунт|фунта|фунтов|фунта
+ru	₽	m	рубль|рубля|рублей|рубля
+ru	т	f	тонна|тонны|тонн|тонны
+sl	€	m	evro|evra|evri|evrov
+sl	$	m	dolar|dolarja|dolarji|dolarjev
+sl	£	m	funt|funta|funti|funtov
+sl	h	f	ura|uri|ure|ur
+sl	t	f	tona|toni|tone|ton
+sl	ha	m	hektar|hektara|hektari|hektarov
+sl	°C	f	stopinja Celzija|stopinji Celzija|stopinje Celzija|stopinj Celzija
+sl	°	f	stopinja|stopinji|stopinje|stopinj
+hr	€	m	euro|eura|eura
+hr	$	m	dolar|dolara|dolara
+hr	£	f	funta|funte|funti
+hr	h	m	sat|sata|sati
+hr	t	f	tona|tone|tona
+hr	min	f	minuta|minute|minuta
+hr	°	m	stupanj|stupnja|stupnjeva
+sr	€	m	evro|evra|evra
+sr	$	m	dolar|dolara|dolara
+sr	£	f	funta|funte|funti
+sr	h	m	sat|sata|sati
+sr	t	f	tona|tone|tona
+sr	min	m	minut|minuta|minuta
+sr	%	m	procenat|procenta|procenata
+sr	°	m	stepen|stepena|stepeni
+bg	€	n	евро|евро
+bg	$	m	долар|долара
+bg	£	f	лира|лири
+bg	₽	f	рубла|рубли
+bg	лв	m	лев|лева
+bg	h	m	час|часа
+bg	ч	m	час|часа
+bg	min	f	минута|минути
+bg	мин	f	минута|минути
+bg	t	m	тон|тона
+bg	т	m	тон|тона
+bg	%	m	процент|процента
+bg	°	m	градус|градуса
+mk	€	n	евро|евра
+mk	$	m	долар|долари
+mk	£	f	фунта|фунти
+mk	h	m	час|часа
+mk	min	f	минута|минути
+mk	мин	f	минута|минути
+mk	t	m	тон|тона
+mk	т	m	тон|тона
+mk	%	m	процент|проценти
+mk	°	m	степен|степени
+lt	€	m	euras|eurai|euro|eurų
+lt	$	m	doleris|doleriai|dolerio|dolerių
+lt	£	m	svaras|svarai|svaro|svarų
+lt	h	f	valanda|valandos|valandos|valandų
+lt	val	f	valanda|valandos|valandos|valandų
+lt	min	f	minutė|minutės|minutės|minučių
+lt	s	f	sekundė|sekundės|sekundės|sekundžių
+lt	t	f	tona|tonos|tonos|tonų
+lt	%	m	procentas|procentai|procento|procentų
+lt	°	m	laipsnis|laipsniai|laipsnio|laipsnių
+lv	$	m	dolāru|dolārs|dolāri
+lv	£	f	mārciņu|mārciņa|mārciņas
+lv	h	f	stundu|stunda|stundas
+lv	min	f	minūšu|minūte|minūtes
+lv	s	f	sekunžu|sekunde|sekundes
+lv	t	f	tonnu|tonna|tonnas
+lv	%	m	procentu|procents|procenti
+et	€	-	euro|eurot
+et	$	-	dollar|dollarit
+et	£	-	naelsterling|naelsterlingit
+et	t	-	tonn|tonni
+et	%	-	protsent|protsenti
+fi	€	-	euro|euroa
+fi	$	-	dollari|dollaria
+fi	£	-	punta|puntaa
+fi	%	-	prosentti|prosenttia
+el	$	n	δολάριο|δολάρια
+el	£	f	λίρα|λίρες
+el	h	f	ώρα|ώρες
+el	t	m	τόνος|τόνοι
+el	°	m	βαθμός|βαθμοί
+da	kr	c	krone|kroner
+da	t	n	ton|tons
+sv	kr	c	krona|kronor
+sv	t	n	ton|ton
+nb	kr	c	krone|kroner
+nb	t	n	tonn|tonn
+de	€	m	Euro|Euro
+de	$	m	Dollar|Dollar
+de	£	n	Pfund|Pfund
+de	%	n	Prozent|Prozent
+de	t	f	Tonne|Tonnen
+pl	m²	m	metr kwadratowy|metry kwadratowe|metrów kwadratowych|metra kwadratowego
+pl	m2	m	metr kwadratowy|metry kwadratowe|metrów kwadratowych|metra kwadratowego
+pl	km²	m	kilometr kwadratowy|kilometry kwadratowe|kilometrów kwadratowych|kilometra kwadratowego
+pl	km2	m	kilometr kwadratowy|kilometry kwadratowe|kilometrów kwadratowych|kilometra kwadratowego
+pl	cm²	m	centymetr kwadratowy|centymetry kwadratowe|centymetrów kwadratowych|centymetra kwadratowego
+pl	cm2	m	centymetr kwadratowy|centymetry kwadratowe|centymetrów kwadratowych|centymetra kwadratowego
+pl	m³	m	metr sześcienny|metry sześcienne|metrów sześciennych|metra sześciennego
+pl	m3	m	metr sześcienny|metry sześcienne|metrów sześciennych|metra sześciennego
+pl	cm³	m	centymetr sześcienny|centymetry sześcienne|centymetrów sześciennych|centymetra sześciennego
+pl	cm3	m	centymetr sześcienny|centymetry sześcienne|centymetrów sześciennych|centymetra sześciennego
+pl	km/h	m	kilometr na godzinę|kilometry na godzinę|kilometrów na godzinę|kilometra na godzinę
+pl	m/s	m	metr na sekundę|metry na sekundę|metrów na sekundę|metra na sekundę
+pl	°	m	stopień|stopnie|stopni|stopnia
+ru	m²	m	квадратный метр|квадратных метра|квадратных метров|квадратного метра
+ru	m2	m	квадратный метр|квадратных метра|квадратных метров|квадратного метра
+ru	м²	m	квадратный метр|квадратных метра|квадратных метров|квадратного метра
+ru	м2	m	квадратный метр|квадратных метра|квадратных метров|квадратного метра
+ru	km²	m	квадратный километр|квадратных километра|квадратных километров|квадратного километра
+ru	km2	m	квадратный километр|квадратных километра|квадратных километров|квадратного километра
+ru	км²	m	квадратный километр|квадратных километра|квадратных километров|квадратного километра
+ru	км2	m	квадратный километр|квадратных километра|квадратных километров|квадратного километра
+ru	cm²	m	квадратный сантиметр|квадратных сантиметра|квадратных сантиметров|квадратного сантиметра
+ru	cm2	m	квадратный сантиметр|квадратных сантиметра|квадратных сантиметров|квадратного сантиметра
+ru	см²	m	квадратный сантиметр|квадратных сантиметра|квадратных сантиметров|квадратного сантиметра
+ru	см2	m	квадратный сантиметр|квадратных сантиметра|квадратных сантиметров|квадратного сантиметра
+ru	m³	m	кубический метр|кубических метра|кубических метров|кубического метра
+ru	m3	m	кубический метр|кубических метра|кубических метров|кубического метра
+ru	м³	m	кубический метр|кубических метра|кубических метров|кубического метра
+ru	м3	m	кубический метр|кубических метра|кубических метров|кубического метра
+ru	cm³	m	кубический сантиметр|кубических сантиметра|кубических сантиметров|кубического сантиметра
+ru	cm3	m	кубический сантиметр|кубических сантиметра|кубических сантиметров|кубического сантиметра
+ru	см³	m	кубический сантиметр|кубических сантиметра|кубических сантиметров|кубического сантиметра
+ru	см3	m	кубический сантиметр|кубических сантиметра|кубических сантиметров|кубического сантиметра
+ru	km/h	m	километр в час|километра в час|километров в час|километра в час
+ru	км/ч	m	километр в час|километра в час|километров в час|километра в час
+ru	m/s	m	метр в секунду|метра в секунду|метров в секунду|метра в секунду
+ru	м/с	m	метр в секунду|метра в секунду|метров в секунду|метра в секунду
+ru	°	m	градус|градуса|градусов|градуса
+uk	m²	m	квадратний метр|квадратні метри|квадратних метрів|квадратного метра
+uk	m2	m	квадратний метр|квадратні метри|квадратних метрів|квадратного метра
+uk	м²	m	квадратний метр|квадратні метри|квадратних метрів|квадратного метра
+uk	м2	m	квадратний метр|квадратні метри|квадратних метрів|квадратного метра
+uk	km²	m	квадратний кілометр|квадратні кілометри|квадратних кілометрів|квадратного кілометра
+uk	km2	m	квадратний кілометр|квадратні кілометри|квадратних кілометрів|квадратного кілометра
+uk	км²	m	квадратний кілометр|квадратні кілометри|квадратних кілометрів|квадратного кілометра
+uk	км2	m	квадратний кілометр|квадратні кілометри|квадратних кілометрів|квадратного кілометра
+uk	cm²	m	квадратний сантиметр|квадратні сантиметри|квадратних сантиметрів|квадратного сантиметра
+uk	cm2	m	квадратний сантиметр|квадратні сантиметри|квадратних сантиметрів|квадратного сантиметра
+uk	см²	m	квадратний сантиметр|квадратні сантиметри|квадратних сантиметрів|квадратного сантиметра
+uk	см2	m	квадратний сантиметр|квадратні сантиметри|квадратних сантиметрів|квадратного сантиметра
+uk	m³	m	кубічний метр|кубічні метри|кубічних метрів|кубічного метра
+uk	m3	m	кубічний метр|кубічні метри|кубічних метрів|кубічного метра
+uk	м³	m	кубічний метр|кубічні метри|кубічних метрів|кубічного метра
+uk	м3	m	кубічний метр|кубічні метри|кубічних метрів|кубічного метра
+uk	cm³	m	кубічний сантиметр|кубічні сантиметри|кубічних сантиметрів|кубічного сантиметра
+uk	cm3	m	кубічний сантиметр|кубічні сантиметри|кубічних сантиметрів|кубічного сантиметра
+uk	см³	m	кубічний сантиметр|кубічні сантиметри|кубічних сантиметрів|кубічного сантиметра
+uk	см3	m	кубічний сантиметр|кубічні сантиметри|кубічних сантиметрів|кубічного сантиметра
+uk	km/h	m	кілометр за годину|кілометри за годину|кілометрів за годину|кілометра за годину
+uk	км/год	m	кілометр за годину|кілометри за годину|кілометрів за годину|кілометра за годину
+uk	m/s	m	метр за секунду|метри за секунду|метрів за секунду|метра за секунду
+uk	м/с	m	метр за секунду|метри за секунду|метрів за секунду|метра за секунду
+uk	°	m	градус|градуси|градусів|градуса
+be	m²	m	квадратны метр|квадратныя метры|квадратных метраў|квадратнага метра
+be	m2	m	квадратны метр|квадратныя метры|квадратных метраў|квадратнага метра
+be	м²	m	квадратны метр|квадратныя метры|квадратных метраў|квадратнага метра
+be	м2	m	квадратны метр|квадратныя метры|квадратных метраў|квадратнага метра
+be	km²	m	квадратны кіламетр|квадратныя кіламетры|квадратных кіламетраў|квадратнага кіламетра
+be	km2	m	квадратны кіламетр|квадратныя кіламетры|квадратных кіламетраў|квадратнага кіламетра
+be	км²	m	квадратны кіламетр|квадратныя кіламетры|квадратных кіламетраў|квадратнага кіламетра
+be	км2	m	квадратны кіламетр|квадратныя кіламетры|квадратных кіламетраў|квадратнага кіламетра
+be	cm²	m	квадратны сантыметр|квадратныя сантыметры|квадратных сантыметраў|квадратнага сантыметра
+be	cm2	m	квадратны сантыметр|квадратныя сантыметры|квадратных сантыметраў|квадратнага сантыметра
+be	см²	m	квадратны сантыметр|квадратныя сантыметры|квадратных сантыметраў|квадратнага сантыметра
+be	см2	m	квадратны сантыметр|квадратныя сантыметры|квадратных сантыметраў|квадратнага сантыметра
+be	m³	m	кубічны метр|кубічныя метры|кубічных метраў|кубічнага метра
+be	m3	m	кубічны метр|кубічныя метры|кубічных метраў|кубічнага метра
+be	м³	m	кубічны метр|кубічныя метры|кубічных метраў|кубічнага метра
+be	м3	m	кубічны метр|кубічныя метры|кубічных метраў|кубічнага метра
+be	cm³	m	кубічны сантыметр|кубічныя сантыметры|кубічных сантыметраў|кубічнага сантыметра
+be	cm3	m	кубічны сантыметр|кубічныя сантыметры|кубічных сантыметраў|кубічнага сантыметра
+be	см³	m	кубічны сантыметр|кубічныя сантыметры|кубічных сантыметраў|кубічнага сантыметра
+be	см3	m	кубічны сантыметр|кубічныя сантыметры|кубічных сантыметраў|кубічнага сантыметра
+be	km/h	m	кіламетр у гадзіну|кіламетры ў гадзіну|кіламетраў у гадзіну|кіламетра ў гадзіну
+be	км/г	m	кіламетр у гадзіну|кіламетры ў гадзіну|кіламетраў у гадзіну|кіламетра ў гадзіну
+be	m/s	m	метр у секунду|метры ў секунду|метраў у секунду|метра ў секунду
+be	м/с	m	метр у секунду|метры ў секунду|метраў у секунду|метра ў секунду
+be	°	m	градус|градусы|градусаў|градуса
+sv	%	c	procent|procent
+sv	°	c	grad|grader
+fi	°C	-	celsiusaste|celsiusastetta
+fi	°	-	aste|astetta
+hu	€	-	euró|euró
+hu	$	-	dollár|dollár
+hu	£	-	font|font
+hu	%	-	százalék|százalék
+hu	°C	-	Celsius-fok|Celsius-fok
+hu	°	-	fok|fok
+hu	‰	-	ezrelék|ezrelék
+en	°	-	degree|degrees
+nl	°	-	graad|graden
+es	°	m	grado|grados
+it	°	m	grado|gradi
+fr	°	m	degré|degrés
+pt	°	m	grau|graus
+ca	°	m	grau|graus
+nl	t	-	ton|ton
+tr	t	-	ton|ton
+id	t	-	ton|ton
+ms	t	-	tan|tan
+vi	t	-	tấn|tấn
+es	t	f	tonelada|toneladas
+pt	t	f	tonelada|toneladas
+it	t	f	tonnellata|tonnellate
+fr	t	f	tonne|tonnes
+ca	t	f	tona|tones
+ro	°	n	grad|grade

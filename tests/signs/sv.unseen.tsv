@@ -1,0 +1,13 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/sv.tsv)
+1	Vikt ≤ 40 kg	Vikt mindre än eller lika med fyrtio kilogram	rows le
+1	Lutningen är 25 ‰.	Lutningen är tjugofem promille.	rows permille
+2	Öppet 1/7-30/9	Öppet från första juli till trettionde september	rows range_date months
+3	Bussen kom klockan 00:15.	Bussen kom klockan noll femton.	rows time_zero
+4	Stenen väger 3,5 kg.	Stenen väger tre komma fem kilogram.	rows decimal
+5	Matchen slutade 3-2.	Matchen slutade tre två.	rows colon_score
+6	Plats 14C	Plats fjorton C	rows dash
+7	Order 20261012-0417	Order två noll två sex ett noll ett två noll fyra ett sju	digits one by one
+8	Se plan_ny.pdf i dag.	Se plan understreck ny punkt P D F i dag.	rows underscore dot
+9	Tillsätt ¾ kopp.	Tillsätt tre fjärdedels kopp.	rows threequarter
+10	Död år 44 f.Kr. i Rom.	Död år fyrtiofyra före Kristus i Rom.	rows abbr
+11	Den 1/5 och den 3/5	Den första maj och den tredje maj	rows date_form

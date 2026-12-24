@@ -1,0 +1,104 @@
+// Angor (Sandaun Province, Papua New Guinea), the spelling of the New Testament.
+// Sources: Wikipedia "Angor language" (table of letters and sounds after R. Litteral 1997: ɨ is ə, ü is ɨ, h x, f ɸ, mb nd ŋg prenasalised; allophones);
+// XPF Corpus, "Angor" (cohenpr-xpf.github.io), after the phonology sheets of the Summer Institute of Linguistics (the same table, ng for ŋ and ngg for ŋg as well); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Anggor" (R. Litteral: number words).
+// f and h are voiced inside a word (β ɣ); o is ɔ before nd and r. Stress is not marked: the sources say only that ɨ (ə) never has it.
+// Numbers: four words, then the parts of the body from the thumb to the breast; above nine in Tok Pisin.
+name = Angor
+alias = angor anggor watapor
+script = Latn
+status = unmeasured
+numbers = tpi
+thousands = ,
+
+[classes]
+V = a e i ɨ o u ü
+C = b c d f g h j k l m n ŋ p q r s t v w x y z
+A = {V} {C}
+
+[map]
+a > a
+e > e
+i > i
+ɨ > ə
+o > o
+o > ɔ / _nd
+o > ɔ / _r
+u > u
+ü > ɨ
+b > b
+d > d
+f > ɸ
+f > β / {A}_{A}
+g > ɡ
+h > x
+h > ɣ / {A}_{A}
+k > k
+m > m
+mb > mb
+n > n
+nd > nd
+ŋ > ŋ
+ng > ŋ
+ŋg > ŋɡ
+ngg > ŋɡ
+p > p
+r > ɾ
+s > s
+t > t
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+c > k
+j > d͡ʒ
+l > l
+q > k
+v > v
+x > ks
+z > z
+
+[stress]
+none
+
+[num]
+%card
+0: siro
+1: mamɨ
+2: yimbu
+3: ŋgɨmɨ
+4: yimbuyimbu
+5: hondɨ
+6: hondɨrasi amberamɨdembü
+7: waranduhu amberamɨdembü
+8: warambuhu amberamɨdembü
+9: tɨtɨ amberamɨdembü
+10: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

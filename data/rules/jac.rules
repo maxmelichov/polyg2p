@@ -1,0 +1,209 @@
+// Popti' (Jakaltek; Guatemala, Mexico), the spelling of the Academia de Lenguas Mayas de Guatemala, with the letters of the other common spelling.
+// Sources: Wikipedia "Jakaltek language" (table letter = IPA for both spellings); stress: R. Bennett, "Mayan phonology" (2016) section 6.1, after Day 1973:
+// the last syllable of a word at the end of a phrase (inside a phrase it moves to the first; not done here).
+// x is ʂ, xh and ẍ ʃ, tx ʈʂ, nh, n̈ and ŋ are ŋ, j χ. b is ɓ with or without the apostrophe.
+// In the other spelling c/qu is k and k is q; c and qu are read so, but k is always read as in the Academy's spelling.
+// Numbers: Academia de Lenguas Mayas de Guatemala, Gramática normativa Popti' (almg.org.gt): counted towards the next twenty (hune' skawinaj 21). 1 to 119 are in its lists, 120 to 380
+// are formed by its rule (root + k'al). From 381 on the Spanish words (borrowed).
+name = Popti'
+alias = jakaltek jacalteco poptí jac-gt
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+typed = 7:ʔ
+decimal = púnto
+thousands = ,
+numbers = es-419
+minus = ménos
+
+[classes]
+V = a e i o u
+
+[pre]
+[ʔꞌ] > ʼ
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+b > ɓ
+bʼ > ɓ
+c > k
+cʼ > kʼ
+c > s / _[ei]
+ch > t͡ʃ
+chʼ > t͡ʃʼ
+d > d
+f > f
+g > ɡ
+h > h
+j > χ
+k > k
+kʼ > kʼ
+l > l
+m > m
+n > n
+nh > ŋ
+n̈ > ŋ
+ŋ > ŋ
+ñ > ɲ
+p > p
+pʼ > pʼ
+q > q
+qʼ > qʼ
+qu > k / _[ei]
+qʼu > kʼ / _[ei]
+r > r
+rr > r
+s > s
+t > t
+tʼ > tʼ
+tx > ʈ͡ʂ
+txʼ > ʈ͡ʂʼ
+tz > t͡s
+tzʼ > t͡sʼ
+v > b
+w > w
+x > ʂ
+xh > ʃ
+ẍ > ʃ
+y > j
+z > s
+ʼ > ʔ
+- > 0
+
+[stress]
+final
+
+[words]
+// Spanish signs and "and"
+y i
+ciénto sjˈento
+púnto pˈunto
+cóma kˈoma
+ménos mˈenos
+pór poɾ
+// Spanish words, stressed as in Spanish
+punto pˈunto
+menos mˈenos
+
+[symbols]
+% = pór ciénto
+
+[num]
+%main
+1: huneʼ
+2: kabʼ
+3: oxebʼ
+4: kanhebʼ
+5: howebʼ
+6: wajebʼ
+7: hujebʼ
+8: waxajebʼ
+9: bʼalunhebʼ
+10: lahunhebʼ
+11: hunlahunhebʼ
+12: kabʼlahunhebʼ
+13: oxlahunhebʼ
+14: kanhlahunhebʼ
+15: hoʼlahunhebʼ
+16: wajlahunhebʼ
+17: hujlahunhebʼ
+18: waxajlahunhebʼ
+19: bʼalunhlahunhebʼ
+20: hunkʼal
+21/20: >%on> skawinaj
+40: kawinaj
+41/20: >%on> yoxkʼal
+60: oxkʼal
+61/20: >%on> skanhwinaj
+80: kanhwinaj
+81/20: >%on> shokʼal
+100: hokʼal
+101/20: >%on> swajkʼal
+120: wajkʼal
+121/20: >%on> shujkʼal
+140: hujkʼal
+141/20: >%on> swaxajkʼal
+160: waxajkʼal
+161/20: >%on> sbʼalunhkʼal
+180: bʼalunhkʼal
+181/20: >%on> slahunhkʼal
+200: lahunhkʼal
+201/20: >%on> shunlahunhkʼal
+220: hunlahunhkʼal
+221/20: >%on> skabʼlahunhkʼal
+240: kabʼlahunhkʼal
+241/20: >%on> yoxlahunhkʼal
+260: oxlahunhkʼal
+261/20: >%on> skanhlahunhkʼal
+280: kanhlahunhkʼal
+281/20: >%on> shoʼlahunhkʼal
+300: hoʼlahunhkʼal
+301/20: >%on> swajlahunhkʼal
+320: wajlahunhkʼal
+321/20: >%on> shujlahunhkʼal
+340: hujlahunhkʼal
+341/20: >%on> swaxajlahunhkʼal
+360: waxajlahunhkʼal
+361/20: >%on> sbʼalunhlahunhkʼal
+380: bʼalunhlahunhkʼal
+381: =%none=
+// before the next score
+%on
+1: huneʼ
+2: kabʼ
+3: oxebʼ
+4: kanhebʼ
+5: howebʼ
+6: wajebʼ
+7: hujebʼ
+8: waxajebʼ
+9: bʼalunhebʼ
+10: lahonhebʼ
+11: hunlanhebʼ
+12: kabʼlanhebʼ
+13: oxlanhebʼ
+14: kanhlanhebʼ
+15: holanhebʼ
+16: wajlanhebʼ
+17: hujlanhebʼ
+18: waxajlanhebʼ
+19: bʼalunhlanhebʼ
+20: =%main=
+
+[letters]
+// the Spanish names of the letters
+a = a
+b = be
+c = se
+d = de
+e = e
+f = efe
+g = xe
+h = at͡ʃe
+i = i
+j = xota
+k = ka
+l = ele
+m = eme
+n = ene
+o = o
+p = pe
+q = ku
+r = ere
+s = ese
+t = te
+u = u
+v = be
+w = doble u
+x = ekis
+y = je
+z = seta

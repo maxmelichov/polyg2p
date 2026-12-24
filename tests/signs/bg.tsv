@@ -1,0 +1,26 @@
+# type, input, expected words, source
+1	5 ± 2	пет плюс-минус две	CLDR annotations/bg.xml
+1	възраст ≥ 18	възраст по-голямо или равно на осемнадесет	CLDR annotations/bg.xml
+1	20 : 4 = 5	двадесет делено на четири е равно на пет	bg.wikipedia.org, Деление
+1	5 ‰	пет промила	CLDR main/bg.xml units
+2	23.09.2026 г.	двадесет и трети септември две хиляди двадесет и шеста година	CLDR main/bg.xml dates
+2	среща на 09.10.	среща на девети октомври	CLDR main/bg.xml dates
+2	2026-12-01	първи декември две хиляди двадесет и шеста година	CLDR main/bg.xml dates
+3	в 19:30 ч.	в деветнадесет и тридесет часа	CLDR annotations/bg.xml; CLDR main/bg.xml dates
+3	в 7:00	в седем часа	CLDR annotations/bg.xml
+4	версия 2.4.1	версия две точка четири точка едно	CLDR annotations/bg.xml
+4	3,5	три цяло и пет	CLDR rbnf/bg.xml
+5	мащаб 1:50 000	мащаб едно към петдесет хиляди	bg.wikipedia.org, Съотношение
+5	съотношение 3:4	съотношение три към четири	bg.wikipedia.org, Съотношение
+6	СВ-4471	съ въ четири хиляди четиристотин седемдесет и едно	CLDR rbnf/bg.xml; letters by their names
+6	B12	бе дванадесет	CLDR rbnf/bg.xml; letters by their names
+7	088 410 227	нула осемдесет и осем четиристотин и десет двеста двадесет и седем	CLDR rbnf/bg.xml
+7	0800 120	нула осемстотин сто и двадесет	CLDR rbnf/bg.xml
+8	ana@poshta.bg	ана кльомба поща точка бе ге	CLDR annotations/bg.xml
+8	/дом/архив	наклонена черта дом наклонена черта архив	CLDR annotations/bg.xml
+9	3 млрд.	три милиарда	CLDR main/bg.xml numbers
+9	1 млн.	един милион	CLDR main/bg.xml numbers
+10	№ 11	номер единадесет	bg.wikipedia.org, Номер (знак)
+10	ср, 5 май	сряда, пети май	CLDR main/bg.xml dates
+11	1 %	един процент	CLDR main/bg.xml units
+11	5 %	пет процента	CLDR main/bg.xml units

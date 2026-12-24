@@ -1,0 +1,50 @@
+// Dairi or Pakpak Batak (North Sumatra, Indonesia), the Latin spelling.
+// Source, read 2026-12-23: https://en.wikipedia.org/wiki/ISO_639:btd: é e, è ɛ, e ə in the dictionary of Manik; ordinary books write e for all three, which is read ə. The consonants are given there as sounds only; the letters are those of Indonesian spelling, our pairing: c t͡ʃ, j d͡ʒ, ng ŋ, y j, and ny ɲ for loans. k at the end of a word may be ʔ, not shown.
+// The Batak script is not read. No list of number words was found; digits are read in Indonesian (our choice, no source for the language says so).
+name = Pakpak Batak
+alias = dairi pakpak batak-dairi
+script = Latn
+numbers = id
+status = unmeasured
+thousands = .
+
+[pre]
+[áà] > a
+[íì] > i
+[óò] > o
+[úù] > u
+ê > e
+[’ʻ‘ꞌ`´'] > 0
+
+[map]
+a > a
+b > b
+c > t͡ʃ
+d > d
+e > ə
+é > e
+è > ɛ
+f > f
+g > ɡ
+h > h
+i > i
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+ny > ɲ
+o > o
+p > p
+r > r
+s > s
+t > t
+u > u
+v > v
+w > w
+y > j
+z > z
+
+[stress]
+none

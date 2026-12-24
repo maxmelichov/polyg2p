@@ -1,0 +1,138 @@
+// Tẹẹ (Tai; Rivers State, Nigeria), an Ogoni language.
+// Source, read 2026-12-23: https://en.wikipedia.org/wiki/ISO_639:tkq, which gives letter and sound side by side: ẹ ọ ɛ ɔ, hm hn hl hy hw voiceless m n l j w, ny ɲ, nw ŋʷ, r ɹ, kp gb; the tilde marks nasal vowels, doubled vowels are long.
+// Tone: ´ high, ` low; the middle tone has no mark and is not shown. The ʔ before a stem that begins with a vowel is not written and not shown.
+// No list of number words was found; digits are read in English (our choice, no source for the language says so).
+name = Tẹẹ
+alias = tai-ogoni tẹẹ
+script = Latn
+numbers = en-gb
+status = unmeasured
+thousands = ,
+
+[pre]
+ṍ > õ1
+ṹ > ũ1
+á > a1
+à > a2
+é > e1
+è > e2
+í > i1
+ì > i2
+ó > o1
+ò > o2
+ú > u1
+ù > u2
+ṍ > õ1
+ṹ > ũ1
+́ > 1
+̀ > 2
+a1a1 > aa1
+a2a2 > aa2
+e1e1 > ee1
+e2e2 > ee2
+i1i1 > ii1
+i2i2 > ii2
+o1o1 > oo1
+o2o2 > oo2
+u1u1 > uu1
+u2u2 > uu2
+ẹ1ẹ1 > ẹẹ1
+ẹ2ẹ2 > ẹẹ2
+ọ1ọ1 > ọọ1
+ọ2ọ2 > ọọ2
+ã1ã1 > ãã1
+ã2ã2 > ãã2
+ẽ1ẽ1 > ẽẽ1
+ẽ2ẽ2 > ẽẽ2
+ĩ1ĩ1 > ĩĩ1
+ĩ2ĩ2 > ĩĩ2
+õ1õ1 > õõ1
+õ2õ2 > õõ2
+ũ1ũ1 > ũũ1
+ũ2ũ2 > ũũ2
+// the mark on the first letter only
+a1a > aa1
+a2a > aa2
+e1e > ee1
+e2e > ee2
+i1i > ii1
+i2i > ii2
+o1o > oo1
+o2o > oo2
+u1u > uu1
+u2u > uu2
+ẹ1ẹ > ẹẹ1
+ẹ2ẹ > ẹẹ2
+ọ1ọ > ọọ1
+ọ2ọ > ọọ2
+ã1ã > ãã1
+ã2ã > ãã2
+ẽ1ẽ > ẽẽ1
+ẽ2ẽ > ẽẽ2
+ĩ1ĩ > ĩĩ1
+ĩ2ĩ > ĩĩ2
+õ1õ > õõ1
+õ2õ > õõ2
+ũ1ũ > ũũ1
+ũ2ũ > ũũ2
+[’ʻ‘ꞌ`´'] > 0
+
+[map]
+a > a
+aa > aː
+ã > ã
+ãã > ãː
+b > b
+d > d
+e > e
+ee > eː
+ẽ > ẽ
+ẽẽ > ẽː
+ẹ > ɛ
+ẹẹ > ɛː
+g > ɡ
+gb > ɡ͡b
+gw > ɡʷ
+hm > m̥
+hn > n̥
+hl > l̥
+hy > j̊
+hw > w̥
+i > i
+ii > iː
+ĩ > ĩ
+ĩĩ > ĩː
+k > k
+kp > k͡p
+kw > kʷ
+l > l
+m > m
+n > n
+ny > ɲ
+nw > ŋʷ
+o > o
+oo > oː
+õ > õ
+õõ > õː
+ọ > ɔ
+ọọ > ɔː
+p > p
+r > ɹ
+s > s
+t > t
+u > u
+uu > uː
+ũ > ũ
+ũũ > ũː
+w > w
+y > j
+z > z
+f > f
+v > v
+h > h
+j > d͡ʒ
+1 > ˥
+2 > ˩
+
+[stress]
+none

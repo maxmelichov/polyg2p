@@ -1,0 +1,103 @@
+// Hainyaxo Bozo (Kelenga; Mali).
+// Source, read 2026-12-23: R. L. Hartell (ed.), Alphabets of Africa (1993), page "Bozo", kept by the Rosetta Project, https://archive.org/details/rosettaproject_bzx_ortho-1: every letter with its sound. è ò are ɛ ɔ, x χ, doubled vowels long. The page names no dialect; the Rosetta Project files it under Hainyaxo. The letters ɛ ɔ ɲ of the national alphabet are read too.
+// The page has no nasal vowels: n is read n everywhere. The number words, which have them in the list, are written with a tilde here.
+// Tone is not written.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Bozo-Hainyaxo.htm (A.-M. Klade), in IPA there, without tones here: 1 to 30, the tens, 100, 200, 1000, 2000; one is saana alone and kènè in 11 and 1000; sixty is "the Mandinka hundred", eighty "the Bambara hundred", 100 "the Muslim hundred". 300 to 900 and what follows a hundred are our guess.
+// No word for zero was found. 0 is read in French; this is our choice, no source for the language says so.
+// The count follows the word for thousand, so 10,001 would sound like 11,000: above 10,000 only round thousands have words here, the others are read in French.
+name = Hainyaxo Bozo
+alias = bozo-hainyaxo kelengaxo hainyaho
+script = Latn
+numbers = fr
+status = unmeasured
+thousands = .
+
+[pre]
+[áâǎ] > a
+[éêě] > e
+[íìî] > i
+[óôǒ] > o
+[úùû] > u
+[’ʻ‘ꞌ`´'] > 0
+
+[map]
+a > a
+aa > aː
+e > e
+ee > eː
+i > i
+ii > iː
+o > o
+oo > oː
+u > u
+uu > uː
+è > ɛ
+èè > ɛː
+èe > ɛː
+ɛ > ɛ
+ɛɛ > ɛː
+ò > ɔ
+òò > ɔː
+òo > ɔː
+ɔ > ɔ
+ɔɔ > ɔː
+ã > ã
+ĩ > ĩ
+b > b
+c > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+ny > ɲ
+ɲ > ɲ
+ŋ > ŋ
+p > p
+r > r
+s > s
+t > t
+v > v
+w > w
+x > χ
+y > j
+z > z
+n > ŋ / _[gk]
+
+[stress]
+none
+
+[num]
+%spellout
+1: saana
+2: fienu
+3: siiyu
+4: naana
+5: kòlòhò
+6: tuumi
+7: jieni
+8: sèki
+9: kafi
+10: tã[ a ki >%j>]
+20: tã vinè[ a ki >%j>]
+30: tãzugo[ a ki >%j>]
+40: lèbè
+41/40: lèbè a ki >%j>
+50: lèbè ki tã
+51/50: lèbè ki tã a ki >%j>
+60: manĩnkèmè[ a ki >%j>]
+70/70: manĩnkèmè ki tã[ a ki >%j>]
+80/80: bambaraa kièrèma[ a ki >%j>]
+90/90: bambaraa kièrèma ki tã[ a ki >%j>]
+100: silamè kièrèma[ a ki >%j>]
+200: kè <<[ a ki >%j>]
+1000: gulu <%j<[ a ki >%j>]
+10001: =%none=
+11000/1000: gulu <%j<
+%j
+1: kènè
+2: =%spellout=

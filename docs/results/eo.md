@@ -22,3 +22,7 @@ egz-, `cicisbeo` -zb-), which is allowed but not prescribed (the Fundamento give
 values), and h-system spellings (`chapelo`). Neither is applied, as espeak does not.
 
 Stress is espeak's and the rule of the language (penultimate); `ˌ` placement is espeak's convention.
+
+## 2026-12-23: faults of the text pass
+
+Abbreviations ktp. k.t.p. ekz. t.e. d-ro s-ro s-ino n-ro; the currency noun is plural after a number (kvin eŭroj).

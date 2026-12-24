@@ -1,0 +1,159 @@
+// Bribri (Costa Rica, Panama) in the spelling of the University of Costa Rica: vowels a e = [ɛ] ë = [ɪ] i o = [ɔ] ö = [ʊ] u; pp tt kk long, tch = long [t͡ʃ],
+// tk = [t͡kʲ], ch = [t͡ʃ], ts, sh = [ʃ], j = [h], l = the flap [ɽ], r = [ɾ], rr = [r], y = [ɟ], ' = [ʔ].
+// Nasal vowels: a tilde (ã), in older texts a line below (a̱); a vowel after m n ñ is nasal without a mark. Tone: grave = high or rising, acute = falling, no mark = low
+// or unstressed (no sign).
+// The spelling hides: the nasal vowel after m n ñ (shown here); b between vowels is also [β]; the vowels that fast speech drops in the first syllables.
+// Stress goes with the tone of the last syllable of the root; endings follow it, so no mark is given.
+// i at the start of a word before a vowel and between two vowels is read as the glide j.
+// Sources: Wikipedia "Bribri language" (alphabet with values after Jara and García 2013, sounds, tone marks); es.wikipedia "Idioma bribri" (sounds, the marks);
+// fr.wikipedia "Bribri" (the older line below).
+// Numbers for people, 1 to 99, 100, 200, 1000 and 2000: Numeralbank copy of Chan's "Numeral Systems of the World's Languages", "Bribri" (P. and L. Williams); others digit by
+// digit. Things have ét, böt, mañat for 1 to 3. Zero is Spanish.
+name = Bribri
+alias = bribri-cr bzd-cr
+script = Latn
+thousands = .
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+v = a e i o u ë ö á é í ó ú à è ì ò ù
+P = ɑ ɛ ɪ i ɔ ʊ u
+Q = ɑ̃ ɛ̃ ɪ̃ ĩ ɔ̃ ʊ̃ ũ
+W = ɛ ɪ i ɔ ʊ u a
+Z = ɛ̃ ɪ̃ ĩ ɔ̃ ʊ̃ ũ ã
+
+[pre]
+[ꞌʔ‘´] > ʼ
+̲ > ̱
+ḻ > l
+ã > a̱
+ẽ > e̱
+ĩ > i̱
+õ > o̱
+ũ > u̱
+̃ > ̱
+
+[map]
+a > a
+a̱ > ã
+à > a˥
+à̱ > ã˥
+á > a˥˩
+á̱ > ã˥˩
+e > ɛ
+e̱ > ɛ̃
+è > ɛ˥
+è̱ > ɛ̃˥
+é > ɛ˥˩
+é̱ > ɛ̃˥˩
+ë > ɪ
+ë̱ > ɪ̃
+ë̀ > ɪ˥
+ë̱̀ > ɪ̃˥
+ë́ > ɪ˥˩
+ë̱́ > ɪ̃˥˩
+i > i
+i̱ > ĩ
+ì > i˥
+ì̱ > ĩ˥
+í > i˥˩
+í̱ > ĩ˥˩
+o > ɔ
+o̱ > ɔ̃
+ò > ɔ˥
+ò̱ > ɔ̃˥
+ó > ɔ˥˩
+ó̱ > ɔ̃˥˩
+ö > ʊ
+ö̱ > ʊ̃
+ö̀ > ʊ˥
+ö̱̀ > ʊ̃˥
+ö́ > ʊ˥˩
+ö̱́ > ʊ̃˥˩
+u > u
+u̱ > ũ
+ù > u˥
+ù̱ > ũ˥
+ú > u˥˩
+ú̱ > ũ˥˩
+i > j / #_{v} | {v}_{v}
+b > b
+c > k
+c > s / _[eiéíëèì]
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+gu > ɡ / _[eiéí]
+h > 0
+j > h
+k > k
+kk > kː
+l > ɽ
+ll > j
+m > m
+n > n
+ñ > ɲ
+p > p
+pp > pː
+qu > k / _[eiéí]
+q > k
+r > ɾ
+rr > r
+s > s
+sh > ʃ
+t > t
+tt > tː
+tch > t͡ʃː
+tk > t͡kʲ
+ts > t͡s
+tts > t͡sː
+v > b
+w > w
+x > ks
+y > ɟ
+z > s
+ʼ > ʔ
+- > 0
+
+[post]
+{W} > {Z} / [mnɲ]_
+
+[stress]
+none
+
+[words]
+// Spanish "and"
+y i
+
+[num]
+%card
+0: cero
+1: éköl
+2: bö́l
+3: mañál
+4: tkë́l
+5: ské̱l
+6: teröl
+7: kúl
+8: pàköl
+9: su̱lì̱tu
+10: dabam[ éyök ki̱ >>]
+20: dabam böyök[ ki̱ >>]
+30: dabam mañáyök[ ki̱ >>]
+40: dabam tkë́yök[ ki̱ >>]
+50: dabam ské̱yök[ ki̱ >>]
+60: dabam teryök[ ki̱ >>]
+70: dabam kúyök[ ki̱ >>]
+80: dabam paryök[ ki̱ >>]
+90: dabam su̱lì̱yök[ ki̱ >>]
+100: sien
+101: =%none=
+200: sien böyök
+201: =%none=
+1000: mil
+1001: =%none=
+2000: mil böyök
+2001: =%none=

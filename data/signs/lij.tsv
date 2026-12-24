@@ -1,0 +1,17 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+eq	pægio a		data/rules/lij.rules
+plus	ciù		data/rules/lij.rules
+minus	meno		data/rules/lij.rules
+percent	pe çénto		data/rules/lij.rules
+deg	gràddi		data/rules/lij.rules
+at	ciòcciola		data/rules/lij.rules
+amp	e		data/rules/lij.rules
+decimal	vìrgola		data/rules/lij.rules
+thousands	.		CLDR 50 common/main/lij.xml
+date_order	dmy		CLDR 50 common/main/lij.xml
+date_form	{d} {month}[ do {year}]		data/dates.txt
+months	de zenâ;de frevâ;de marso;d’arvî;de mazzo;de zugno;de luggio;d’agosto;de settembre;d’ottobre;de novembre;de dexembre		CLDR 50 common/main/lij.xml
+weekdays	lun=lunesdì;mät=mätesdì;mäc=mäcordì;zeu=zeuggia;ven=venardì;sab=sabbo;dom=domenega		CLDR 50 common/main/lij.xml
+usd	dòlari		data/rules/lij.rules
+eur	éuro		data/rules/lij.rules
+gbp	lìe		data/rules/lij.rules

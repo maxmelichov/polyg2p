@@ -1,0 +1,20 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+minus	ménos		data/rules/kgp.rules
+percent	pôr cénto	CLDR: sẽnto ki	data/rules/kgp.rules
+permille	mil ki		CLDR 50 common/main/kgp.xml
+degc	grav Celsius		CLDR 50 common/main/kgp.xml
+degf	grav Fahrenheit|grav Fahrenheit ag	forms: one|other	CLDR 50 common/main/kgp.xml
+deg	grav		CLDR 50 common/main/kgp.xml
+amp	kar		CLDR 50 common/main/kgp.xml
+sq2	mẽturo pénogno|mẽturo pénogno ag	forms: one|other	CLDR 50 common/main/kgp.xml
+cube	mẽturo kumiko|mẽturo kumiko ag	forms: one|other	CLDR 50 common/main/kgp.xml
+decimal	vírgula		data/rules/kgp.rules
+thousands	.		CLDR 50 common/main/kgp.xml
+date_order	dmy		CLDR 50 common/main/kgp.xml
+weekdays	pir|1kh=pir-kurã-há;rég|2kh=régre-kurã-há;tẽg|3kh=tẽgtũ-kurã-há;vẽn|4kh=vẽnhkãgra-kurã-há;pén|5kh=pénkar-kurã-há;sav|S=savnu;num|N=numĩggu		CLDR 50 common/main/kgp.xml
+duration_form	óra ag {h} mĩnũtu {m}	hour forms: one|other óra {}|óra ag {}	CLDR 50 common/main/kgp.xml
+abbr	C.j.=Cristo jo;C.kk.=Cristo kar kỹ	eras	CLDR 50 common/main/kgp.xml
+million_abbr	bn=bilhão|bilhão ag;bi=bilhão|bilhão ag;M=milhão|milhão ag;mi=milhão|milhão ag	forms: one|other	CLDR 50 common/main/kgp.xml
+usd	Nãrti-Amẽrikỹ Nórar|Nãrti-Amẽrikỹ Nórar ag	forms: one|other	CLDR 50 common/main/kgp.xml
+eur	Evoro|Evoro ag	forms: one|other	CLDR 50 common/main/kgp.xml
+gbp	Rimra Eterĩnỹ|Rimra Eterĩnỹ ag	forms: one|other; CLDR misprints asg	corrected: word after a number; CLDR 50 common/main/kgp.xml

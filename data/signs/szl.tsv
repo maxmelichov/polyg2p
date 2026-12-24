@@ -1,0 +1,13 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+times	razy		data/rules/szl.rules
+plus	plus		data/rules/szl.rules
+minus	minus		data/rules/szl.rules
+percent	procynt		data/rules/szl.rules
+deg	stopni		data/rules/szl.rules
+amp	i		data/rules/szl.rules
+range	do		data/rules/szl.rules
+decimal	kōma		data/rules/szl.rules
+date_form	{day_ord} {month}[ {year}]	the months are genitives, the day the ordinal in the genitive, as in Polish; the file has no ordinals: the day is said as the plain number	corrected: order and endings; CLDR 50 common/main/szl.xml
+months	stycznia;lutego;marca;kwietnia;moja;czyrwca;lipca;siyrpnia;września;października;listopada;grudnia		CLDR 50 common/main/szl.xml
+usd	dolar		data/rules/szl.rules
+eur	euro		data/rules/szl.rules

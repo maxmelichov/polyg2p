@@ -1,0 +1,86 @@
+// Tatuyo (Vaupés, Colombia).
+// ʉ = [ɨ]; tilde = nasal vowel; c qu = [k]; j = [h]; w, before i [β]; y = [j]; r a single tap. m n ñ are what b d y become in a nasal word: written, so read as they stand.
+// Tone: high and low; the acute marks the high one, and only against confusion: shown as ˥ where written, else hidden.
+// Hidden: w y r j are nasal too in nasal words. Stress: no rule stated, no mark. f h l s v z only in loans.
+// Source: "Fonología del tatuyo" in "Sistemas fonológicos de idiomas colombianos" 3 (Instituto Lingüístico de Verano 1976; in Spanish: phonemes, table of phonemes and letters).
+// No [num]: a list of the numerals 1 to 20 exists but in a spelling mixed with phonetic signs; digits are read in Spanish (our choice, no source for the language says so).
+name = Tatuyo
+alias = tav-co
+script = Latn
+thousands = .
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+v = a e i o u ʉ ã ẽ ĩ õ ũ ʉ̃ á é í ó ú
+
+[pre]
+[ꞌʔ‘’'] > ʼ
+ü > u
+
+[map]
+a > a
+á > a˥
+ã > ã
+ã́ > ã˥
+e > ɛ
+é > ɛ˥
+ẽ > ɛ̃
+ẽ́ > ɛ̃˥
+i > i
+í > i˥
+ĩ > ĩ
+ĩ́ > ĩ˥
+o > o
+ó > o˥
+õ > õ
+ṍ > õ˥
+u > u
+ú > u˥
+ũ > ũ
+ṹ > ũ˥
+ʉ > ɨ
+ʉ́ > ɨ˥
+ʉ̃ > ɨ̃
+ʉ̃́ > ɨ̃˥
+b > b
+c > k
+c > s / _[eiéí]
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+gu > ɡ / _[eiéí]
+j > h
+k > k
+l > l
+ll > j
+m > m
+n > n
+ñ > ɲ
+p > p
+qu > k / _[eiéíẽĩ]
+q > k
+r > ɾ
+r > ɾ / #_
+rr > r
+s > s
+t > t
+v > b
+w > w
+w > β / _[iíĩ]
+x > ks
+y > j
+z > s
+ʼ > 0
+- > 0
+cu > kw / _[aeiáéíãẽĩ]
+h > 0
+
+[stress]
+none
+[words]
+// Spanish "and"
+y i
+

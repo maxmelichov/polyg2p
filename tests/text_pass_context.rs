@@ -47,7 +47,7 @@ fn b3_abbreviations_keep_prose_and_stops() {
     for t in ["Г. А. Зюганов выступил", "А. Г. Иванов пришёл"] {
         assert!(!p("ru", t).contains("ɡˈorət"), "{t}");
     }
-    assert!(p("ru", "Он живёт в г. Москве.").contains("ɡˈorət"));
+    assert_eq!(p("ru", "Он живёт в г. Москве."), p("ru", "Он живёт в городе Москве."));
     assert!(!p("hu", "A cukrot a vízben old. Aztán megissza.").contains("oldɑl"));
     assert!(p("hu", "Lásd old. 12.").contains("ˈoldɑl") || p("hu", "Lásd old. 12.") != p("hu", "Lásd ol. 12."));
     // an ALL-CAPS token is not the lower-case abbreviation

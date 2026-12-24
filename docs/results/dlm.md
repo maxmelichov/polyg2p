@@ -13,6 +13,7 @@ Gold: WikiPron `dlm_latn_broad` and the kaikki.org extract (185 words, so the te
 | with the fold | 91.0% / 2.1% | 80.0% / 3.9% |
 | stress | 96.6% | 95.8% (24) |
 
-Not in the spelling: ts or dz for z, stress before a final vowel. Numbers are not read: no page with the series was opened.
+Not in the spelling: ts or dz for z, stress before a final vowel. Numbers: Russian Wikipedia "Далматинский язык" (after Repina and Narumov; 1 to 20, the tens, 100,
+1000; `viánt ioin` 21), hundreds as in Wiktionary's *doiciant*. No source has a zero (it is read in Italian, our choice) or a million; a million is read as a thousand thousands.
 
-The test part was scored once, at commit 6d3ceaf; only the header changed since. espeak-ng has no voice for it.
+The test part was scored once, at commit 6d3ceaf; only the header, the letter ṅ and the numbers changed since. espeak-ng has no voice for it.

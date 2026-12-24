@@ -1,0 +1,13 @@
+# type	input	expected text	source
+1	5 ± 2	ਪੰਜ ਜੋੜ ਘਟਾਓ ਦੋ	CLDR annotation
+1	≤ 30	ਤੀਹ ਤੋਂ ਘੱਟ ਜਾਂ ਬਰਾਬਰ	CLDR annotation
+1	> 10	ਦਸ ਤੋਂ ਵੱਧ	pawiki "900 ਤੋਂ ਵੱਧ"; CLDR annotation
+2	31/12	ਇਕੱਤੀ ਦਸੰਬਰ	CLDR dates pa
+4	25,000	ਪੰਝੀ ਹਜ਼ਾਰ	CLDR numbers pa; number words of the program
+5	3-2 ਨਾਲ ਜਿੱਤ	ਤਿੰਨ ਦੋ ਨਾਲ ਜਿੱਤ	no word: the two numbers
+6	E-30-B	E ਤੀਹ B	number words of the program; hyphen silent
+7	020 881 4406	ਸਿਫ਼ਰ ਦੋ ਸਿਫ਼ਰ ਅੱਠ ਅੱਠ ਇੱਕ ਚਾਰ ਚਾਰ ਸਿਫ਼ਰ ਛੇ	digit by digit; digit words of the program
+8	name@site.co.uk	name ਐਟ site ਡਾਟ co ਡਾਟ uk	program
+9	½	ਅੱਧਾ	program
+10	ਕਿ.ਮੀ.	ਕਿਲੋਮੀਟਰ	CLDR eras, units, currencies pa
+11	5ਵਾਂ	ਪੰਜਵਾਂ	CLDR ordinals pa

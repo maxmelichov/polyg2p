@@ -1,0 +1,186 @@
+// Fiji Hindi, in the Roman spelling of its Wikipedia (aa ii uu long, ae, rr = ɽ), and in Devanagari.
+// Sources: Wikipedia "Fiji Hindi" (sounds, ai and au as diphthongs, s for ʃ, f for pʰ, counting: tens before units, no lakh), D. G. Arms,
+// "Tendencies in Fiji Hindi" (Pacific Linguistics C-141, 1998, CC BY-SA 4.0: sounds, short vowels never at the end of a word, stress).
+// Numbers: numeralbank/channumerals "Fiji Hindi" (M. Sameer & F. Mugler; CC BY 4.0); sixty, seventy and ninety are the English words.
+// t and d are dental: the Roman spelling does not tell ʈ ɖ (common in the many English words), ṭ ḍ may be written for them.
+// The Devanagari part is awa.rules (a neighbour of the same Eastern group). English words in the text are read by the same letters.
+name = Fiji Hindi
+alias = fiji-hindi hif-latn hif-deva hif-fj fiji-baat
+script = Latn
+status = unmeasured
+include = awa
+decimal = point
+thousands = ,
+
+[classes]
+LC = b c d f g h j k l m n p q r s t v w x y z ṭ ḍ
+LV = a e i o u
+SV = ə ʌ ɪ ʊ
+
+[pre]
+ā > aa
+ī > ii
+ū > uu
+
+[map]
+// ʌ stands for a written ə: the loss of the inherent vowel in the Devanagari part leaves it alone
+a > ʌ
+a > aː / _#
+aa > aː
+aaa > aː
+e > eː
+ee > iː
+i > ɪ
+i > iː / _#
+ii > iː
+o > oː
+oo > uː
+u > ʊ
+u > uː / _#
+uu > uː
+ae > ɛː
+ae > ʌ eː / _{LC}?{LV}
+aae > aː eː
+aai > aː ɪ
+aai > aː iː / _#
+aau > aː ʊ
+aau > aː uː / _#
+aao > aː oː
+ai > ʌ ɪ̯
+ai > ʌ iː / _i
+au > ʌ ʊ̯
+ei > eː
+ie > ɪ eː
+// a nasal vowel written with n
+ain > ɛ̃ː / h_#
+ein > ẽː / m_#
+b > b
+bh > bʱ
+c > k
+c > s / _[ei]
+ch > t͡ʃ
+chh > t͡ʃʰ
+cch > t t͡ʃ
+cchh > t t͡ʃʰ
+d > d
+dh > dʱ
+ḍ > ɖ
+ḍh > ɖʱ
+f > f
+g > ɡ
+gh > ɡʱ
+h > ɦ
+j > d͡ʒ
+jh > d͡ʒʱ
+k > k
+kh > kʰ
+l > l
+m > m
+n > n
+n > ŋ / _[kg]
+p > p
+ph > f
+q > k
+r > ɾ
+rr > ɽ
+rrh > ɽʱ
+s > s
+sh > ʃ
+t > t
+th > tʰ
+ṭ > ʈ
+ṭh > ʈʰ
+v > ʋ
+w > ʋ
+x > k s
+y > j
+y > iː / {LC}_#
+y > ɪ / {LC}_{LC}
+z > z
+
+[final]
+ʌ > ə
+
+[stress]
+// a long vowel in a closed last syllable; else, with an open last syllable after a short open one, the last of two or the antepenult; else
+// the penult (Arms)
+-1 {L} / _{K}+#
+-1 / #{K}*{SV}{K}_#
+-3 / _{K}*{SV}{K}{V}#
+penult
+
+[clitics]
+ke
+ka
+ki
+ko
+me
+se
+
+[num]
+%cardinal
+0: ziiro
+1: ek
+2: dui
+3: tiin
+4: chaar
+5: paanch
+6: chhe
+7: saat
+8: aaṭ
+9: nau
+10: das
+11: gyaaraa
+12: baaraa
+13: teraa
+14: chaudaa
+15: pandraa
+16: soraa
+17: sattraa
+18: aṭṭhaaraa
+19: unniis
+20: biis[ aur >>]
+30: tiis[ aur >>]
+40: chaalis[ aur >>]
+50: pachaas[ aur >>]
+60: siksṭii[ aur >>]
+70: sebanṭii[ aur >>]
+80: assii[ aur >>]
+90: naainṭii[ aur >>]
+100: sau[ >>]
+200: << sau[ >>]
+1000: hajaar[ >>]
+2000: << hajaar[ >>]
+1000000: << miliyan[ >>]
+
+[symbols]
+& = aur
+% = parsenṭ
+
+[letters]
+a = eː
+b = biː
+c = siː
+d = ɖiː
+e = iː
+f = ef
+g = d͡ʒiː
+h = eːt͡ʃ
+i = aːɪ
+j = d͡ʒeː
+k = keː
+l = el
+m = em
+n = en
+o = oː
+p = piː
+q = kɪʊ
+r = aːɾ
+s = es
+t = ʈiː
+u = juː
+v = ʋiː
+w = ɖəbəlju
+x = eks
+y = ʋaːɪ
+z = zeɖ

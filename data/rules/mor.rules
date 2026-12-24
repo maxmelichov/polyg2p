@@ -1,0 +1,113 @@
+// Moro (Nuba Mountains, Sudan) in the alphabet of the Moro books and the Bible.
+// Source: P. Jenks, E. Julima, A. Naser, S. Rose, "A grammar of Moro" (Language Science Press), table 2.17 "Correspondence between written
+// Moro and IPA", ë = ɜ (2.1), double letters = long consonants (2.2), numerals 8.2.3. That bw is wː is said there of the Thetogovela dialect
+// only and is not applied. Sounds also: https://en.wikipedia.org/wiki/Moro_language.
+// r is ɾ or r: the grammar says where ɾ stands (before voiceless stops, ð and m); between vowels the two contrast and the spelling
+// does not tell them apart: r there, as at the start and the end of a word. rr is the trill.
+// Not in the spelling: high and low tone. The grammar leaves open whether there is stress, so none is marked.
+// Numbers: the forms of the grammar, which are Thetogovela, in standard letters; 1000 is Arabic. No word for zero or a million there.
+// 0, 51 to 59 and the numbers above 100 are read in Arabic; this is our choice, no source for the language says so.
+name = Moro
+alias = moro-sudan dhimorong
+script = Latn
+thousands = ,
+numbers = ar
+status = unmeasured
+
+[classes]
+V = a e i o u ə ë
+
+[pre]
+[ǝɘ] > ə
+// the Croatian and the African capital Đ Ɖ have different small letters
+ɖ > đ
+ǥ > g
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+ə > ə
+ë > ɜ
+b > b
+bb > bː
+c > t͡ʃ
+cc > t͡ʃː
+d > d
+dd > dː
+ḏ > d̪
+đ > ð
+đđ > ðː
+f > f
+ff > fː
+g > ɡ
+gg > ɡː
+h > h
+j > d͡ʒ
+jj > d͡ʒː
+k > k
+kk > kː
+l > l
+ll > lː
+m > m
+mm > mː
+n > n
+nn > nː
+ñ > ɲ
+ññ > ɲː
+ŋ > ŋ
+ŋŋ > ŋː
+p > p
+pp > pː
+r > r
+r > ɾ / _(p|t|ṯ|c|k|đ|m)
+rr > r
+ɽ > ɽ
+s > s
+ss > sː
+t > t
+tt > tː
+ṯ > t̪
+ṯṯ > t̪ː
+v > v
+w > w
+y > j
+z > z
+// letters that occur only in names and loanwords
+q > k
+x > ks
+
+[stress]
+none
+
+[num]
+%spellout
+1: gwənto
+2: ləgəcan
+3: ləgəcin
+4: marlon
+5: đenəŋ
+6: đenəŋ nəgwənto
+7: đenəŋ ləgəcan
+8: đenəŋ ləgəcin
+9: đenəŋ nəmarlon
+10: ređ[ >%and>]
+20: ndređea nəgəcan[ >%and>]
+30: ndređea nəgəcin[ >%and>]
+40: ndređea <<[ >%and>]
+51: =%none=
+60/10: ndređea <<[ >%and>]
+100: ndređea ređ[ >%and>]
+101: =%none=
+%and
+1: nəgwənto
+2: =%spellout=
+4: nəmarlon
+5: nəđenəŋ
+6: nəđenəŋ nəgwənto
+7: nəđenəŋ ləgəcan
+8: nəđenəŋ ləgəcin
+9: nəđenəŋ nəmarlon
+10: =%spellout=

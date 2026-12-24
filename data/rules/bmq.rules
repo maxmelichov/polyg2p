@@ -1,0 +1,226 @@
+// Bomu (Boomu, western Bwa; Mali), alphabet of the national languages of Mali.
+// Sources: French Wikipedia "Bomu (langue)" (the letters, double vowels are long, vowel + n is nasal, after DNAFLA, "Alphabets et règles d'orthographe des
+// langues nationales", 1993); Mali, decree 159 PG-RM of 1982 (one alphabet with one table of values for all national languages, bomu among them;
+// double letters are long, vowel + n is nasal); Wikipedia "Bambara language" for the values of c ɲ y in that alphabet.
+// No description of the sounds of Bomu itself was at hand: no allophones are written. Tones are not part of the alphabet; a mark is read when
+// there is one. No numbers: no source.
+// Digits are read in French; this is our choice, no source for the language says so.
+name = Bomu
+alias = boomu bobo-wule bwamu-mali
+script = Latn
+status = unmeasured
+thousands = .
+numbers = fr
+apostrophe = ʼ
+
+[classes]
+V = a e ɛ i o ɔ u
+T = 1 2 3 4 5
+C = b ɓ c d f g h j k l m n ɲ ŋ p r s t v w y z ʼ
+
+[pre]
+[’'‘`] > ʼ
+[ε] > ɛ
+[ͻᴐ] > ɔ
+[ǝә] > ə
+ny > ɲ
+// tone marks: 1 acute, 2 macron, 3 grave, 4 caron, 5 circumflex
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+ń > n1
+ḿ > m1
+́ > 1
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+ǹ > n3
+̀ > 3
+ā > a2
+ē > e2
+ī > i2
+ō > o2
+ū > u2
+̄ > 2
+ǎ > a4
+ě > e4
+ǐ > i4
+ǒ > o4
+ǔ > u4
+ň > n4
+̌ > 4
+â > a5
+ê > e5
+î > i5
+ô > o5
+û > u5
+̂ > 5
+// a long vowel carries its tone at the end
+a1a1 > aa1
+a2a2 > aa2
+a3a3 > aa3
+a1a3 > aa5
+a3a1 > aa4
+a1a > aa1 / _~{T}
+a2a > aa2 / _~{T}
+a3a > aa3 / _~{T}
+a4a > aa4 / _~{T}
+a5a > aa5 / _~{T}
+e1e1 > ee1
+e2e2 > ee2
+e3e3 > ee3
+e1e3 > ee5
+e3e1 > ee4
+e1e > ee1 / _~{T}
+e2e > ee2 / _~{T}
+e3e > ee3 / _~{T}
+e4e > ee4 / _~{T}
+e5e > ee5 / _~{T}
+ɛ1ɛ1 > ɛɛ1
+ɛ2ɛ2 > ɛɛ2
+ɛ3ɛ3 > ɛɛ3
+ɛ1ɛ3 > ɛɛ5
+ɛ3ɛ1 > ɛɛ4
+ɛ1ɛ > ɛɛ1 / _~{T}
+ɛ2ɛ > ɛɛ2 / _~{T}
+ɛ3ɛ > ɛɛ3 / _~{T}
+ɛ4ɛ > ɛɛ4 / _~{T}
+ɛ5ɛ > ɛɛ5 / _~{T}
+i1i1 > ii1
+i2i2 > ii2
+i3i3 > ii3
+i1i3 > ii5
+i3i1 > ii4
+i1i > ii1 / _~{T}
+i2i > ii2 / _~{T}
+i3i > ii3 / _~{T}
+i4i > ii4 / _~{T}
+i5i > ii5 / _~{T}
+o1o1 > oo1
+o2o2 > oo2
+o3o3 > oo3
+o1o3 > oo5
+o3o1 > oo4
+o1o > oo1 / _~{T}
+o2o > oo2 / _~{T}
+o3o > oo3 / _~{T}
+o4o > oo4 / _~{T}
+o5o > oo5 / _~{T}
+ɔ1ɔ1 > ɔɔ1
+ɔ2ɔ2 > ɔɔ2
+ɔ3ɔ3 > ɔɔ3
+ɔ1ɔ3 > ɔɔ5
+ɔ3ɔ1 > ɔɔ4
+ɔ1ɔ > ɔɔ1 / _~{T}
+ɔ2ɔ > ɔɔ2 / _~{T}
+ɔ3ɔ > ɔɔ3 / _~{T}
+ɔ4ɔ > ɔɔ4 / _~{T}
+ɔ5ɔ > ɔɔ5 / _~{T}
+u1u1 > uu1
+u2u2 > uu2
+u3u3 > uu3
+u1u3 > uu5
+u3u1 > uu4
+u1u > uu1 / _~{T}
+u2u > uu2 / _~{T}
+u3u > uu3 / _~{T}
+u4u > uu4 / _~{T}
+u5u > uu5 / _~{T}
+
+[map]
+1 > ˥
+2 > ˧
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+a > a
+aa > aː
+e > e
+ee > eː
+ɛ > ɛ
+ɛɛ > ɛː
+i > i
+ii > iː
+o > o
+oo > oː
+ɔ > ɔ
+ɔɔ > ɔː
+u > u
+uu > uː
+a > ã / _{T}?n# | _{T}?n{C}
+aa > ãː / _{T}?n# | _{T}?n{C}
+e > ẽ / _{T}?n# | _{T}?n{C}
+ee > ẽː / _{T}?n# | _{T}?n{C}
+ɛ > ɛ̃ / _{T}?n# | _{T}?n{C}
+ɛɛ > ɛ̃ː / _{T}?n# | _{T}?n{C}
+i > ĩ / _{T}?n# | _{T}?n{C}
+ii > ĩː / _{T}?n# | _{T}?n{C}
+o > õ / _{T}?n# | _{T}?n{C}
+oo > õː / _{T}?n# | _{T}?n{C}
+ɔ > ɔ̃ / _{T}?n# | _{T}?n{C}
+ɔɔ > ɔ̃ː / _{T}?n# | _{T}?n{C}
+u > ũ / _{T}?n# | _{T}?n{C}
+uu > ũː / _{T}?n# | _{T}?n{C}
+// vowel + n at the end of a syllable is a nasal vowel
+n > 0 / {V}_# | {V}_{C} | {V}{T}_# | {V}{T}_{C}
+b > b
+ɓ > ɓ
+c > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+ny > ɲ
+ɲ > ɲ
+ŋ > ŋ
+p > p
+q > k
+r > r
+s > s
+t > t
+v > v
+w > w
+x > ks
+y > j
+z > z
+ʼ > ʔ
+
+[stress]
+none
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

@@ -1,6 +1,6 @@
 // Mingrelian, Mkhedruli script with the extra letters ჸ ʔ, ჷ ə, ჲ j.
-// Sources: Wikipedia "Mingrelian language" (inventory, orthography) and Russian "Мегрельский язык"; numbers: Omniglot and E. Chan,
-// Numeral systems of the world (1000 ვითოში is the usual word of the Mingrelian Wikipedia).
+// Sources: Wikipedia "Mingrelian language" (inventory, orthography) and Russian "Мегрельский язык"; numbers: E. Chan,
+// Numeral systems of the world (Numeralbank copy), Wikipedia "Laz grammar" (table with Mingrelian), Mingrelian Wikipedia (ვითოში, მილიონი, ნული).
 // One letter is one phoneme; the vowels are written ɑ ɛ ɔ as in the descriptions. The aspiration of ts tʃ (against the
 // ejectives) is not written. ყ before a vowel is ʔ for most speakers and then usually written ჸ; it is read as written.
 // Stress is weak and not written: the third syllable from the end, in shorter words the first, as in Georgian.
@@ -119,3 +119,13 @@ initial
 + = პლიუს
 € = ევრო
 $ = დოლარი
+
+[units]
+// words: Wiktionary, the translations of centimetre and gram (Mingrelian); the Georgian words, which these languages use
+km = კილომეტრი
+m = მეტრი
+cm = სანტიმეტრი
+mm = მილიმეტრი
+kg = კილოგრამი
+g = გრამი
+l = ლიტრი

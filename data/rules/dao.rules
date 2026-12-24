@@ -1,0 +1,144 @@
+// Daai Chin (Chin State, Myanmar), the Latin spelling of H. So-Hartmann, which is that of the community but for s and c.
+// Sources: H. So-Hartmann, A Descriptive Grammar of Daai Chin (STEDT Monograph 7, 2009), chapter 2 (sounds) and 2.6 "Key to Orthography" (letters with
+// their IPA), 4.5.2 (numbers); Wikipedia "Daai language" (consonants, vowels).
+// h at the end of a syllable is the glottal stop; k before a consonant is a glottal presyllable, m and ng before a consonant are syllables of their own
+// (kthum ʔtʰum, nghngih ŋ̩ŋ̥iʔ); hm hn hng hl are voiceless, y is ɣ, also after a consonant, x x, ä ə, ü ɯ, v w. A double vowel is long.
+// b d are ɓ ɗ in the mouth (the grammar writes b d and says so). i behind a vowel is j.
+// Presyllables are found at the start of a written word only, not inside a compound.
+// c: the grammar has s and sh; it says that most Chin spellings write s with c, and the Bible text does (cun for its sun): c is read s, s also.
+// So the aspiration of s, which the Bible text does not mark, is hidden. h before m n l counts as part of the voiceless consonant, also behind a vowel.
+// Not in the spelling: the high falling tone (the grammar alone marks it, with a colon). No word stress is described: none is written.
+// Numbers: the new system of the grammar, 200 after Chan's "Numeral Systems of the World's Languages" (Numeralbank copy, So-Hartmann), more hundreds and
+// thousands after it. 0 is the Burmese word in these letters (thousand is one as well); the sources have none.
+// From 10,001 on in Burmese: 20,005 and 25,000 would be the same words.
+name = Daai Chin
+alias = daai chin-daai dao-mm
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = my
+
+[classes]
+V = a e i o u ä ü
+C = b c d f g h j k l m n p r s t v w x y z
+
+[pre]
+['’ʻ‘ʼ] > '
+// presyllables: K glottal, M and G nasal
+k > K / #_[bcdfgklmnprstvxzw] | #_h[mnl] | #_hng
+k' > K / #_
+m > M / #_[bcdfgkhlmnprstvxzw]
+m' > M / #_
+ng > G / #_[bcdfgkhjlmnprstvxzw]
+ng' > G / #_
+' > 0
+
+[map]
+a > a
+aa > aː
+e > ɛ
+ee > ɛː
+i > i
+ii > iː
+i > j / {V}_
+o > ɔ
+oo > ɔː
+u > u
+uu > uː
+ä > ə
+ää > əː
+ü > ɯ
+üü > ɯː
+K > ʔ
+M > m̩
+G > ŋ̩
+b > ɓ
+c > s
+ch > t͡ʃ
+d > ɗ
+f > f
+g > ɡ
+h > h
+h > ʔ / {V}_{C} | {V}_#
+hl > ɬ
+hm > m̥
+hn > n̥
+hng > ŋ̥
+j > j
+k > k
+kh > kʰ
+l > l
+m > m
+n > n
+ng > ŋ
+p > p
+ph > pʰ
+q > k
+r > r
+s > s
+sh > sʰ
+t > t
+th > tʰ
+v > w
+w > w
+x > x
+y > ɣ
+z > z
+
+[stress]
+none
+
+[num]
+%main
+0: sunja
+1: mat
+2: nghngih
+3: kthum
+4: kphyü
+5: mhma
+6: kkhyuk
+7: kkhyüh
+8: kkhyet
+9: kko
+10: xa
+11: xaleiat
+12: xalei >>
+20: mku[ >>]
+30: << kip[ >>]
+100: phya-at[ >>]
+200: phya <<[ >>]
+1000: thoong-at[ >>]
+2000/1000: thoong <<[ >>]
+10001: =%pure=
+%pure
+// in Burmese
+0: =%main=
+10: <%pure< >%pure>
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

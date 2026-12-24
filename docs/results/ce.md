@@ -14,14 +14,17 @@ A word list with length marks would fix all three.
 Consonants are complete: ejectives, geminates `tː`, `q qʼ ʁ ħ ʕ`, voiceless `r̥` (рхӏ). Stress is initial. The palochka may be
 typed Ӏ ӏ I l i і 1 |.
 
-Sources: Wikipedia "Chechen language" (after Nichols); numerals: Omniglot, E. Chan's survey.
+Sources: Wikipedia "Chechen language" (after Nichols); numerals: Wiktionary, E. Chan's survey, the Intercontinental Dictionary Series (ids.clld.org, CC BY 4.0).
 
 WikiPron `che_cyrl_broad`, split by sha256(word) % 5; test scored once, 2026-12-22. No espeak-ng voice.
 
 | set | words | word acc broad | PER broad | word acc lang | PER lang |
 |---|---|---|---|---|---|
-| dev | 362 | 50.6% | 16.1% | 84.5% | 4.8% |
+| dev | 362 | 50.6% | 16.1% | 85.6% | 4.3% |
 | **test** | 99 | **41.4%** | 15.6% | **79.8%** | 5.3% |
 
-The lang score ignores vowel length (the editors also disagree on it: гӏала `ʁala`, `ʁaːla`) and the notation of `q ʕ x`;
+The lang score ignores vowel length (the editors also disagree on it: гӏала `ʁala`, `ʁaːla`) and the notation of `q ʕ x`, and it does not ask whether a long consonant is
+written `tt` or `tː` (4 words; 84.5% without that line, 85.6% with it);
 the broad score is the honest measure of what is lost.
+
+Latin letters typed inside a Cyrillic word are read as the Cyrillic ones; a word all in Latin letters is read as Latin.

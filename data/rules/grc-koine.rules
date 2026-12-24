@@ -9,6 +9,7 @@ name = Koine Greek (1st century)
 alias = grc-koi grc-x-koine
 script = Grek
 thousands = ,
+numbers = el
 include = grc
 
 [pre]
@@ -48,6 +49,10 @@ w > ʍ / _(p|t|k|pʰ|tʰ|kʰ|s)
 [stress]
 keep = first
 none
+
+[words]
+// as in grc.rules, without the pitch
+τρία trˈia
 
 [num]
 // as in grc, with the forms outside Attic for 4 and 40; an own [num] section replaces the included one

@@ -1,0 +1,36 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+pm	plusminus		CLDR 50 common/annotations/rm.xml
+ge	pli grond che u egual		CLDR 50 common/annotations/rm.xml
+le	pli pitschen che u egual		CLDR 50 common/annotations/rm.xml
+gt	pli grond che		CLDR 50 common/annotations/rm.xml
+lt	pli pitschen che		CLDR 50 common/annotations/rm.xml
+ne	betg egual		CLDR 50 common/annotations/rm.xml
+approx	circa	before a number; CLDR bunamain egual names the sign	ordinary usage
+times	giadas		CLDR 50 common/annotations/rm.xml
+div	divisiun	name of the operation	CLDR 50 common/annotations/rm.xml
+eq	egual		CLDR 50 common/annotations/rm.xml
+plus	plus		CLDR 50 common/annotations/rm.xml; data/rules/rm.rules
+minus	minus		CLDR 50 common/annotations/rm.xml; data/rules/rm.rules
+hash	unknown	name of the sign or unclear: rauta	CLDR 50 common/annotations/rm.xml
+percent	pertschient		CLDR 50 common/main/rm.xml; data/rules/rm.rules
+permille	promil		CLDR 50 common/main/rm.xml
+degc	grad celsius|grads celsius	forms: one|other	CLDR 50 common/main/rm.xml
+degf	grad fahrenheit|grads fahrenheit	forms: one|other	CLDR 50 common/main/rm.xml
+deg	grad|grads	forms: one|other	CLDR 50 common/main/rm.xml
+at	at		CLDR 50 common/annotations/rm.xml
+amp	e		CLDR 50 common/main/rm.xml; data/rules/rm.rules
+slash	stritg diagonal		CLDR 50 common/annotations/rm.xml
+underscore	sutstritg		CLDR 50 common/annotations/rm.xml
+dot	punct		CLDR 50 common/annotations/rm.xml
+sq2	meter quadrat|meters quadrats	forms: one|other	CLDR 50 common/main/rm.xml
+cube	meter cubic|meters cubics	forms: one|other	CLDR 50 common/main/rm.xml
+decimal	comma		data/rules/rm.rules
+date_order	dmy		CLDR 50 common/main/rm.xml
+date_form	{d} {month}[ {year}]		data/dates.txt
+months	da schaner;da favrer;da mars;d’avrigl;da matg;da zercladur;da fanadur;d’avust;da settember;d’october;da november;da december		CLDR 50 common/main/rm.xml
+weekdays	gli=glindesdi;ma=mardi;me=mesemna;gie=gievgia;ve=venderdi;so=sonda;du=dumengia		CLDR 50 common/main/rm.xml
+abbr	a.Cr.=avant Cristus;s.C.=suenter Cristus	eras	CLDR 50 common/main/rm.xml
+million_abbr	bn=milliarda|milliardas;mia=milliarda|milliardas;M=milliun|milliuns;miu=milliun|milliuns	forms: one|other	CLDR 50 common/main/rm.xml
+usd	dollar|dollars	forms: one|other	corrected: word after a number; data/rules/rm.rules
+eur	euro|euros	forms: one|other	CLDR 50 common/main/rm.xml; data/rules/rm.rules
+gbp	glivra sterlina|glivras sterlinas	forms: one|other	CLDR 50 common/main/rm.xml

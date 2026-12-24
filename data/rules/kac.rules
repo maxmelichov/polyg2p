@@ -1,30 +1,58 @@
 // Jingpho (Jinghpaw, Kachin; Myanmar, China, India), the Latin orthography of Ola Hanson. It writes neither the tones nor
 // the final glottal stop, so the output has neither.
-// Source: https://en.wikipedia.org/wiki/Jingpo_language (sounds, alphabet).
+// Sources: https://en.wikipedia.org/wiki/Jingpo_language (sounds, alphabet), https://zh.wikipedia.org/wiki/景颇语 (old and new letters with sounds; the
+// tone signs that may be written: á high, à low, â falling; they are read when they are there, the tone letter after the vowel).
+// Numbers: Dai Qingxia in E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Jingpho", in the letters of this spelling; 100 is latsa
+// in the second list there. The word for thousand stands before its number (hkying lahkawng 2000), and 1000 is hkying mi, "one thousand",
+// which keeps 1002 and 2000 apart. hkying mi, mun mi 10,000, sen mi 100,000, wan mi 1,000,000, ri mi 10,000,000: O. Hanson, A grammar of the Kachin language (1896), § 35. No word for zero.
 // Notation: b d g are voiced, p t k plain, hp ht hk aspirated; aw is ɔ, r ʐ. The weak vowel ă of the first half-syllable
 // is mostly written as a plain a; it is read as ə in an open first syllable (masha, kaba, galaw), which is the usual case
-// but not the only one; that rule comes from no source that was opened and needs a native check.
+// but not the only one. That the first syllable must be open (not htang|mam, nam|si), and that aw before a vowel is a + w (gawa), was seen
+// in the forms of Sun 1991 (ZMYYC) and Huang et al. 1992 as given by github.com/lexibank (suntb, sagartst; CC BY 4.0).
+// 0 and the numbers above 99,999,999 are read in Burmese; this is our choice, no source for the language says so.
 name = Jingpho
 alias = jingpho kachin
 script = Latn
 thousands = ,
-status = unmeasured
+numbers = my
+status = indicative
+gold = concept_kac
 
 [classes]
 C = b c d g h j k l m n p r s t w y z
 P = m n l k g j d t s w hk ht hp sh chy
+// what can start a syllable: before anything else the first syllable is closed (htang|mam, nam|si) and keeps its a
+O = b br by ch chy d f g gr gy h hk hkr hky hp hpr hpy ht hts j k kr ky l m my n ng ny p pr py r s sh t ts w y z
 V = a ă e i o u ē è
 
 [map]
 a > a
-a > ə / #{P}_{C}{C}?{C}?{V}
+a > ə / #{P}_{O}{V}
 ă > ə
 e > e
 (ē|è) > e
+á > a˥
+é > e˥
+í > i˥
+ó > o˥
+ú > u˥
+áw > ɔ˥
+à > a˩
+ì > i˩
+ò > o˩
+ù > u˩
+àw > ɔ˩
+â > a˥˩
+ê > e˥˩
+î > i˥˩
+ô > o˥˩
+û > u˥˩
+âw > ɔ˥˩
 i > i
 o > o
 u > u
 aw > ɔ
+aw > aw / _{V}
 ai > ai
 au > au
 oi > oi
@@ -62,6 +90,38 @@ w > w
 y > j
 z > d͡z
 (’|') > ʔ
+// letters that occur only in names and loanwords
+c > k
+q > k
+x > ks
 
 [stress]
 none
+
+[num]
+1: langai
+2: lahkawng
+3: masum
+4: mali
+5: manga
+6: kru
+7: sanit
+8: matsat
+9: jahku
+10: shi[ >>]
+20: hkun[ >>]
+30: sum shi[ >>]
+40: << shi[ >>]
+100: latsa[ >>]
+200: << tsa[ >>]
+1000: hkying mi[ >>]
+2000: hkying <<[ >>]
+10000: mun mi[ >>]
+20000/10000: mun <<[ >>]
+100000: sen mi[ >>]
+200000/100000: sen <<[ >>]
+1000000: wan mi[ >>]
+2000000: wan <<[ >>]
+10000000: ri mi[ >>]
+20000000/10000000: ri <<[ >>]
+100000000: ;

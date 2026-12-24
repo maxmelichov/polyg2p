@@ -1,0 +1,56 @@
+// Nalik (New Ireland, Papua New Guinea).
+// Source: https://en.wikipedia.org/wiki/Nalik_language, read 2026-12-23 (consonants after C. H. Beaumont, C. A. Volker, The Nalik Language of New Ireland, 1998): the
+// phonemes, with the letters v β, x ɣ and ng ŋ; the other letters are the signs of their sounds. Numeralbank, Nalik: ng ŋ, "x is a velar fricative".
+// After a vowel f p s k become β β z ɣ; the spelling shows it (a vaal, a xulau).
+// The texts write i for the glide j (iaa); so i before a vowel, at the beginning of a word or behind a vowel, is j; the letter j stands in names only, d͡ʒ.
+// aa is read long: the page writes it (faal, naan) without a word on it. The glottal stop of the inventory has no letter in the texts. No stress is described.
+// Numbers: the pages have 1 to 100 and 200, but no zero, nothing between 101 and 199 and no 1000: digits are read in Tok Pisin (our choice, no source for the language says so).
+name = Nalik
+alias = nal-pg
+script = Latn
+numbers = tpi
+status = unmeasured
+thousands = ,
+
+[classes]
+V = a e i o u
+
+[map]
+a > a
+aa > aː
+b > b
+c > k
+d > d
+e > e
+ee > eː
+f > f
+g > ɡ
+h > h
+i > i
+ii > iː
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+ngg > ŋɡ
+ngk > ŋk
+o > o
+oo > oː
+p > p
+q > k
+r > ɾ
+s > s
+t > t
+u > u
+uu > uː
+v > β
+w > w
+x > ɣ
+y > j
+z > z
+i > j / #_{V} | {V}_{V}
+
+[stress]
+none

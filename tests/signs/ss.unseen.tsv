@@ -1,0 +1,6 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/ss.tsv; number words: data/rules/ss.rules)
+1	8%	siphohlongo emaphesenti	rows percent
+1	3 & 5	kutsatfu ne sihlanu	rows amp
+4	8,3	siphohlongo liphuzu kutsatfu	rows decimal
+5	20-25	emashumi lamabili kuya ku emashumi lamabili nesihlanu	rows range
+9	8 €	siphohlongo emayuro	rows eur

@@ -1,0 +1,35 @@
+# type	input	expected text	source
+1	−12 °C	उणे बारा अंश सेल्सिअस	mrwiki "उणे ५० अंशा"; program
+1	≥ 18	अठरा किंवा त्यापेक्षा अधिक	mrwiki "१०० किंवा त्यापेक्षा अधिक"
+1	< 10	दहापेक्षा कमी	mrwiki "१०,००० पेक्षा जास्त"; CLDR annotation लघुत्तर
+1	#7	क्रमांक सात	mrwiki "क्रमांक १०"
+1	5 ‰	दर हजारी पाच	mrwiki "दर हजारी ९४६"
+1	5 °F	पाच अंश फॅरनहाईट	CLDR units mr
+2	23/09	तेवीस सप्टेंबर	CLDR dates mr
+2	2026-12-01	एक डिसेंबर दोन हजार सव्वीस	CLDR dates mr
+2	15/09/2026	पंधरा सप्टेंबर दोन हजार सव्वीस	CLDR dates mr
+2	01/07-30/09	एक जुलै ते तीस सप्टेंबर	mrwiki "१९१५ ते १९२७"; CLDR dates mr
+3	19:30	एकोणीस वाजून तीस मिनिटे	mrwiki "१२ वाजून ४५ मिनिटा"
+3	8:00	आठ वाजता	ordinary word of the language
+3	15:00-18:00	पंधरा वाजता ते अठरा वाजता	mrwiki "१९१५ ते १९२७"; ordinary word of the language
+4	v2.4.1	v दोन डॉट चार डॉट एक	program
+4	3.5	तीन दशांश पाच	program
+4	3.10.2	तीन डॉट दहा डॉट दोन	program
+5	12-18	बारा ते अठरा	mrwiki "१९१५ ते १९२७"
+5	3 m × 4 m	तीन मीटर गुणिले चार मीटर	program; CLDR units (metre)
+6	B12	B बारा	number words of the program; letters stay
+6	AB-0471-Z	AB शून्य चार सात एक Z	a group that begins with zero digit by digit; hyphen silent
+7	07700 900123	शून्य सात सात शून्य शून्य नऊ शून्य शून्य एक दोन तीन	digit by digit; digit words of the program
+7	020 7946 0018	शून्य दोन शून्य सात नऊ चार सहा शून्य शून्य एक आठ	digit by digit; digit words of the program
+8	deploy.sh	deploy डॉट SH	program
+8	/var/log/app	स्लॅश var स्लॅश log स्लॅश app	program
+8	report_final.pdf	report अंडरस्कोर final डॉट pdf	program
+9	€3.5bn	तीन दशांश पाच अब्ज युरो	CLDR numbers mr (long); CLDR currencies (euro)
+9	1/4	पाव	program
+9	½	अर्धा	program
+10	क्र. 5	क्रमांक पाच	mrwiki "राष्ट्रीय महामार्ग क्र. ३"
+10	इ.स.पू.	इसवी सन पूर्व	CLDR eras, units, currencies mr
+10	कि.मी.	किलोमीटर	CLDR eras, units, currencies mr
+10	रु.	रुपये	CLDR eras, units, currencies mr
+11	1 मिनिट	एक मिनिट	CLDR units (long)
+11	5 मिनिटे	पाच मिनिटे	CLDR units (long)

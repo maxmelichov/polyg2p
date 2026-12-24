@@ -1,0 +1,98 @@
+// Yakkha (eastern Nepal, Sikkim), in the Latin spelling of its grammar, which writes the word as it is said: b d g j for voiced stops, ʔ and ŋ.
+// Source: D. Schackow, "A grammar of Yakkha" (Language Science Press, 2015; the text at github.com/langsci/66): the values of the letters (1.3.1 and chapter 2:
+// c ts, ch tsʰ, y j, ph th kh aspirates), five vowels a e i o u without length or tone, ã nasal, the stress (2.4), the few number words (chapter 4).
+// Stress: the first syllable, or the last closed syllable that is not the end of the word (waˈriŋba, but ˈkamnibak). The prefixes a- u- m- before a stem
+// take no stress there (aˈpaŋ my house); the spelling does not show them, and such a word gets the stress on its first syllable unless a later one is closed.
+// Books in Devanagari are not read: they follow several spellings (1.3.1). One is i or eko; two and three are given with a classifier, larger numbers are Nepali.
+name = Yakkha
+alias = yakha
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = ne
+apostrophe = ʔ
+
+[classes]
+V = a e i o u ai au oi ui
+B = p t k b d ɡ ʈ ɖ pʰ tʰ kʰ bʱ dʱ ɡʱ ʈʰ ɖʱ t͡s t͡sʰ d͡z d͡zʱ s h m n ŋ ʔ mʱ nʱ ŋʱ
+K = p t k b d ɡ ʈ ɖ pʰ tʰ kʰ bʱ dʱ ɡʱ ʈʰ ɖʱ t͡s t͡sʰ d͡z d͡zʱ s h m n ŋ ʔ mʱ nʱ ŋʱ l r j w wʱ
+A = a e i o u i̯ u̯ ã ẽ ĩ õ ũ
+
+[pre]
+ǃ > 0
+
+[map]
+a > a
+ai > a i̯
+au > a u̯
+b > b
+bh > bʱ
+c > t͡s
+ch > t͡sʰ
+d > d
+dh > dʱ
+ɖ > ɖ
+ɖh > ɖʱ
+e > e
+f > pʰ
+g > ɡ
+gh > ɡʱ
+h > h
+i > i
+j > d͡z
+jh > d͡zʱ
+k > k
+kh > kʰ
+l > l
+m > m
+mh > mʱ
+n > n
+nh > nʱ
+ŋ > ŋ
+ŋh > ŋʱ
+o > o
+oi > o i̯
+p > p
+ph > pʰ
+q > k
+r > r
+s > s
+t > t
+th > tʰ
+ʈ > ʈ
+ʈh > ʈʰ
+u > u
+ui > u i̯
+v > w
+w > w
+wh > wʱ
+x > k s
+y > j
+z > d͡z
+ʔ > ʔ
+ã > ã
+ẽ > ẽ
+ĩ > ĩ
+õ > õ
+ũ > ũ
+- > 0
+= > 0
+
+[stress]
+last / _{B}{B}{K}*{A} | _[mnŋʔ]{K}+{A} | _ll{K}*{A} | _rr{K}*{A} | _[lr]{B}{K}*{A}
+initial
+
+[num]
+// from four on the language uses the Nepali numbers (chapter on numerals); above ten in Nepali
+0: sunya
+1: eko
+2: hippaŋ
+3: sumbaŋ
+4: car
+5: pãc
+6: cha
+7: sat
+8: aʈh
+9: nau
+10: das
+11: =%none=

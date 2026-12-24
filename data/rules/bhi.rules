@@ -1,0 +1,31 @@
+// Bhilali (Barwani, Alirajpur, Dhar; south-west Madhya Pradesh), in Devanagari.
+// Source: G. A. Grierson, "Linguistic Survey of India" IX part 3 (1907), pages 60 to 67 ("Bhilali" of Ali Rajpur and Barwani): a is broad, å or o ("very marked": ghår a house), च ज are as in
+// Western Hindi, ळ is ɭ, an old v is b (written so).
+// The letters not named here, the loss of the inherent vowel at the end and between VC and CV, and the way of writing it are those of raj.rules (as in Hindi).
+// The books write a halanta in many words where the vowel is lost (कह्‌यु, जाय्‌न) and ई for both lengths of i. No number words for Bhilali and no source for the
+// stress were found.
+// Digits are read in Hindi; this is our choice, no source for the language says so.
+name = Bhilali
+alias = bhi-in
+script = Deva
+status = unmeasured
+include = raj
+thousands = ,
+numbers = hi
+
+[classes]
+// h stays after the inherent vowel, unlike in raj
+HL = ‡
+
+[post]
+// जाय्‌न, हय्‌न: no vowel after y and n or h at the end
+ə > 0 / {V}j[nɦ]_#
+ə > ɔ
+ə̃ > ɔ̃
+
+[stress]
+none
+
+[num]
+// no numbers: an empty text, so that those of raj.rules are not taken
+0:

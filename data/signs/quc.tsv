@@ -1,0 +1,13 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+times	k’iyarisanem	name of the operation	CLDR 50 common/annotations/quc.xml
+div	jachanem	name of the operation	CLDR 50 common/annotations/quc.xml
+plus	mulinem		CLDR 50 common/annotations/quc.xml
+minus	menos	elesanem is 'take away'	data/rules/quc.rules
+percent	por ciento		data/rules/quc.rules
+amp	xuquje		data/rules/quc.rules
+decimal	punto		data/rules/quc.rules
+date_order	dmy		CLDR 50 common/main/quc.xml
+date_form	{d} {month}[ {year}]		data/dates.txt
+months	Nabʼe ikʼ;Ukabʼ ikʼ;Urox ikʼ;Ukaj ikʼ;Uroʼ ikʼ;Uwaq ikʼ;Uwuq ikʼ;Uwajxaq ikʼ;Ubʼelej ikʼ;Ulajuj ikʼ;Rujulaʼj ikʼ;Rukabʼlaʼj ikʼ		CLDR 50 common/main/quc.xml
+million_abbr	bn=mil de millones;M=millón;MM=millón		CLDR 50 common/main/quc.xml
+eur	euro		data/rules/quc.rules

@@ -1,0 +1,67 @@
+// Munukutuba, Kituba of Congo-Brazzaville.
+// Sources: Wikipedia "Kituba language" and French Wikipedia "Kituba" (both cover the Republic of the Congo, where the language is official as Kituba or Munukutuba: sounds and letters; ts is one sound,
+// dz stands beside z). The file starts from the Kituba of the Democratic Republic of the Congo (ktu).
+// Tone and stress are not in the spelling; the accents of some texts are left out.
+// Numbers: those of ktu (Peace Corps course book and Numeralbank). In Munukutuba texts mosi, zole, tatu, tanu, sambanu, nsambwadi, nana, kumi,
+// makumi, nkama and the plural bankama are found; the forms of 4, 9 and 1000 are taken over from ktu.
+// 0 is read in French; this is our choice, no source for the language says so.
+name = Munukutuba
+alias = munukutuba monokutuba kituba-congo
+script = Latn
+status = unmeasured
+include = ktu
+thousands = .
+numbers = fr
+
+[map]
+ts > t͡s
+dz > d͡z
+
+[stress]
+none
+
+[num]
+%spellout
+1: mosi
+2: zole
+3: tatu
+4: iya
+5: tanu
+6: sambanu
+7: nsambwadi
+8: nana
+9: uvwa
+10: kumi[ na >>]
+20: makumi <<[ na >>]
+100: nkama[ na >>]
+200: bankama <<[ na >>]
+1000: difunda mosi[ na >>]
+2000: mafunda <<[ na >>]
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

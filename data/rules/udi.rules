@@ -1,12 +1,17 @@
-// Udi (dialect of Nizh), in the Cyrillic alphabet of the primer "Nanay muz" (2013); the alphabet of V. Gukasyan (1974), with the palochka, is
-// read too. The Latin alphabet used in Azerbaijan is not: its ı is both a vowel and the mark of the ejectives.
-// Sources: Wikipedia "Udi language" (inventory after Hewitt 2004, alphabets), letter chart of Omniglot; numbers: Omniglot (after
-// W. Schulze) and E. Chan, Numeral systems of the world.
-// ъ after a vowel is the pharyngealised vowel, after ш ж дж ч the strong consonant; ' marks the ejectives, but къ is qʼ and хъ q.
-// Stress is not written nor described in these sources; it is put on the last syllable (Wiktionary haˈzar).
+// Udi (dialect of Nizh), in the Cyrillic alphabet of the primer "Nanay muz" (2013); the alphabet of V. Gukasyan (1974), with the palochka, and
+// the Latin alphabet of the school books of Azerbaijan (2010 to 2016) are read too: ru.wikipedia.org "Удинский язык", table of the alphabets.
+// The Latin alphabet of 1994 is not read: its ı is both a vowel and the mark of the ejectives.
+// Sources: Wikipedia "Udi language" (inventory after Hewitt 2004, alphabets), the Intercontinental Dictionary Series (ids.clld.org, CC BY 4.0), "Udi"
+// (letters beside sounds); numbers: the same series and G. Hewitt in E. Chan, Numeral systems of the world; сакъо- 21 to 39 and the hundreds:
+// the Udi Genesis (ebible.org: saqʼovuy, muğbaç̌).
+// ъ after a vowel is the pharyngealised vowel, after ш ж дж ч the hard (pharyngealised) consonant. The letters with ' or the palochka, and къ,
+// are read as unaspirated consonants [tː], not as ejectives: "the lack of ejectives is a striking feature of Udi", minlang.iling-ran.ru "Удинский
+// язык" (Institute of Linguistics, Moscow; describes Nizh). Older grammars and Hewitt write them as ejectives.
+// Stress is not written, and "its nature has not been studied" (same page); it is put on the last syllable (Wiktionary haˈzar).
 name = Udi
 alias = udi-ru
 script = Cyrl
+dotless_i = yes
 status = indicative
 gold = wikt_udi
 decimal = запятая
@@ -15,14 +20,16 @@ apostrophe = ʼ
 typed = 1:ӏ |:ӏ
 
 [classes]
+CY = а б в г д е ё ж з и й к л м н о п р с т у ф х ц ч ш щ ъ ы ь э ю я ҝ
 VL = а е ё и о у ы э ю я
 // Latin lookalikes met inside Cyrillic words
 HL = a e o p c x y k m t h á é ó ý
 HC = а е о р с х у к м т н а е о у
 
 [pre]
-[iіlı|1ǀӀ] > ӏ
-{HL} > {HC}
+// only inside words with a Cyrillic letter: the same signs are letters of the Latin alphabet
+[iіlı|1ǀӀ] > ӏ / {CY}{*}*_ | _{*}*{CY}
+{HL} > {HC} / {CY}{*}*_ | _{*}*{CY}
 ́ > 0
 
 [map]
@@ -62,7 +69,7 @@ HC = а е о р с х у к м т н а е о у
 дж > d͡ʒ
 дз > d͡z
 хъ > q
-къ > qʼ
+къ > qː
 ҝ > ɟ
 ъ > 0
 ь > 0
@@ -71,42 +78,122 @@ HC = а е о р с х у к м т н а е о у
 аь > æ
 оь > œ
 уь > y
-кʼ > kʼ
-кӏ > kʼ
-пʼ > pʼ
-пӏ > pʼ
-тʼ > tʼ
-тӏ > tʼ
-цʼ > t͡sʼ
-цӏ > t͡sʼ
-чʼ > t͡ʃʼ
-чӏ > t͡ʃʼ
-хъʼ > qʼ
-джъ > d͡ʒː
-джӏ > d͡ʒː
-жъ > ʒː
-жӏ > ʒː
-шъ > ʃː
-шӏ > ʃː
-чъ > t͡ʃː
-чʼъ > t͡ʃʼː
-чӏъ > t͡ʃʼː
-цʼцʼ > t͡sʼː
-цӏцӏ > t͡sʼː
+кʼ > kː
+кӏ > kː
+пʼ > pː
+пӏ > pː
+тʼ > tː
+тӏ > tː
+цʼ > t͡sː
+цӏ > t͡sː
+чʼ > t͡ʃː
+чӏ > t͡ʃː
+хъʼ > qː
+джъ > d͡ʒˤ
+джӏ > d͡ʒˤ
+жъ > ʒˤ
+жӏ > ʒˤ
+шъ > ʃˤ
+шӏ > ʃˤ
+чъ > t͡ʃˤ
+чʼъ > t͡ʃːˤ
+чӏъ > t͡ʃːˤ
+цʼцʼ > t͡sː
+цӏцӏ > t͡sː
+кʼкʼ > kː
+кӏкӏ > kː
+тʼтʼ > tː
+тӏтӏ > tː
+пʼпʼ > pː
+пӏпӏ > pː
+чʼчʼ > t͡ʃː
+чӏчӏ > t͡ʃː
+къкъ > qː
 аъ > ɑˤ
 еъ > ɛˤ
 эъ > ɛˤ
 иъ > iˤ
 оъ > ɔˤ
 уъ > uˤ
+ыъ > əˤ
 е > jɛ / #_ | {VL}_
+// Latin alphabet of Azerbaijan (2010); the caron, also typed as a breve, marks the pharyngealised vowel and the strong consonant
+a > ɑ
+b > b
+c > d͡ʒ
+cʼ > t͡ʃː
+č > d͡ʒˤ
+čʼ > t͡ʃːˤ
+ç > t͡ʃ
+ç̌ > t͡ʃˤ
+ç̆ > t͡ʃˤ
+d > d
+dz > d͡z
+e > ɛ
+ə > æ
+f > f
+g > ɡ
+ğ > ɣ
+ǧ > ɣ
+h > h
+x > x
+ı > ə
+i > i
+j > ʒ
+ǰ > ʒˤ
+j̆ > ʒˤ
+k > k
+kʼ > kː
+q > q
+qʼ > qː
+l > l
+m > m
+n > n
+o > ɔ
+ö > œ
+p > p
+pʼ > pː
+r > r
+s > s
+sʼ > t͡sː
+sʼsʼ > t͡sː
+kʼkʼ > kː
+tʼtʼ > tː
+pʼpʼ > pː
+cʼcʼ > t͡ʃː
+qʼqʼ > qː
+ś > t͡s
+ş > ʃ
+š > ʃˤ
+t > t
+tʼ > tː
+u > u
+ü > y
+v > v
+y > j
+z > z
+ě > ɛˤ
+ĕ > ɛˤ
+ə̌ > ɑˤ
+ə̆ > ɑˤ
+ı̌ > əˤ
+ı̆ > əˤ
+ǐ > iˤ
+ĭ > iˤ
+ǒ > ɔˤ
+ŏ > ɔˤ
+ǔ > uˤ
+ŭ > uˤ
 
 [stress]
 final
 
+[words]
+запятая zɑpjɑtˈɑjɑ
+
 [num]
 %main
-0: нул
+0: нол
 1: са
 2: пʼаъ
 3: хиб
@@ -131,15 +218,31 @@ final
 40/20: пʼаъкъо[>>]
 60/20: хибкъо[>>]
 80/20: бипʼкъо[>>]
-100: бач[ >>]
-200: <<бач[ >>]
+100: бачъ[ >>]
+200: <<бачъ[ >>]
 1000: гьазар[ >>]
 2000: << гьазар[ >>]
-1000000: миллион[ >>]
-2000000: << миллион[ >>]
+1000000: =%none=
 
 [symbols]
 % = процент
 + = плюс
 € = евро
 $ = доллар
+
+[units]
+// words: no source found for this language, borrowed: the Russian words, as is the practice in the country
+km = километр
+км = километр
+m = метр
+м = метр
+cm = сантиметр
+см = сантиметр
+mm = миллиметр
+мм = миллиметр
+kg = килограмм
+кг = килограмм
+g = грамм
+г = грамм
+l = литр
+л = литр

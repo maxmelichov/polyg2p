@@ -1,0 +1,97 @@
+// Vitu (Witu Islands, West New Britain, Papua New Guinea), the spelling of the New Testament.
+// Sources: Wikipedia "Vitu language" (table of letters and sounds, after van den Berg and Bachet); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Vitu".
+// b d g are prenasalised, h is ɣ, v β, z ð, ng ŋ, t before i t͡ʃ. Stress is not described in the sources: none is marked.
+// 0 and the numbers above 100 are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Vitu
+alias = vitu muduapa
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+b > mb
+d > nd
+g > ŋɡ
+h > ɣ
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+p > p
+r > r
+s > s
+t > t
+t > t͡ʃ / _i
+v > β
+z > ð
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+j > d͡ʒ
+q > k
+w > w
+x > ks
+y > j
+
+[stress]
+none
+
+[num]
+%card
+1: katiu
+2: rua
+3: tolu
+4: vata
+5: lima
+6: polo katiu
+7: polo rua
+8: polo tolu
+9: polo vata
+10: zangavulu
+11: zangavuluka katiu balana >>
+20: zangavuluka <<[ balana >>]
+40: zangavuluka garamo[ balana >>]
+50: zangavuluka <<[ balana >>]
+100: zangavuluka zangavulu
+101: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

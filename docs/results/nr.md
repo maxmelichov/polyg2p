@@ -25,5 +25,7 @@ espeak-ng has no voice.
 
 * Numbers above 200 are built with the agreements of the smaller ones; not checked by a native speaker.
 * The dictionary has an ejective `kʼ` in some stems (`ikareko`); all plain `k` are written `k`.
+* A University of Pretoria thesis on the two Ndebele languages (chapter 3) agrees with the letter table; it also has `mf mv` as ɱ + affricate, `kgh` aspirated and an
+  r-sound in `nd nt` for most speakers, which are not written.
 * Breathy voice of `d g j` is not written.
 * English names inside a sentence are read with the letters of the language.

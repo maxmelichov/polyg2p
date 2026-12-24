@@ -1,0 +1,96 @@
+// Doromu-Koki (Central Province, Papua New Guinea), the spelling of the workshop of 2002 and of the New Testament.
+// Sources: Wikipedia "Doromu language" (table of letters and sounds of the spelling of 2002, chart of the consonants, numbers); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Doromu-Koki" (R. Bradshaw: number words in IPA).
+// t k are aspirated, v is β, r ɾ, e ɛ. Names keep the spelling they have in English: th ph ch are read t f k in them, y between consonants i.
+// Stress is not described in the sources opened: none is marked.
+// The numbers above 10 are read in English; this is our choice, no source for the language says so.
+name = Doromu-Koki
+alias = doromu doromu-koki koki
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-au
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n ŋ p q r s t v w x y z
+
+[map]
+a > a
+e > ɛ
+i > i
+o > o
+u > u
+b > b
+d > d
+f > f
+g > ɡ
+k > kʰ
+m > m
+n > n
+r > ɾ
+s > s
+t > tʰ
+v > β
+y > j
+- > 0
+// letters that occur only in names and loanwords
+c > k
+ch > kʰ
+ph > f
+th > tʰ
+y > i / {C}_{C}
+h > h
+j > d͡ʒ
+l > l
+p > p
+q > k
+w > w
+x > ks
+z > z
+
+[stress]
+none
+
+[num]
+%card
+0: siro
+1: yokoi
+2: remanu
+3: regode
+4: vana raro
+5: vana berou autu
+6: vana berou autu yokoi maka
+7: vana berou autu remanu
+8: vana berou autu regode
+9: vana berou autu vana raro
+10: vana ufo
+11: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

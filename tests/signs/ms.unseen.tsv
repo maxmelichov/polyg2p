@@ -1,0 +1,15 @@
+# type	input	expected text	source
+1	5 ± 2	lima campur tolak dua	CLDR annotation campur - tolak
+1	≤ 30	kurang daripada atau sama dengan tiga puluh	mswiki "kurang daripada atau sama dengan"; Ketaksamaan "lebih kecil atau sama dengan"; CLDR annotation
+1	> 10	lebih besar daripada sepuluh	mswiki Ketaksamaan; CLDR annotation
+2	31/12	tiga puluh satu Disember	CLDR dates ms
+3	12:15	pukul dua belas lima belas	mswiki "pukul 7:25 p.m."
+4	25,000	dua puluh lima ribu	CLDR numbers ms (root); number words of the program
+5	menang 3-2	menang tiga dua	no word: the two numbers
+6	E-30-B	E tiga puluh B	number words of the program; hyphen silent
+7	020 881 4406	sifar dua sifar lapan lapan satu empat empat sifar enam	digit by digit; digit words of the program
+8	name@site.co.uk	name at site titik co titik uk	CLDR annotation tanda at; program; mswiki "dot com"
+9	1/4	suku	program
+10	hlm.	halaman	expansions are ordinary words of the language; no list found: confirm
+10	Sdn. Bhd.	sendirian berhad	expansions are ordinary words of the language; no list found: confirm
+11	1 jam	satu jam	CLDR units (long)

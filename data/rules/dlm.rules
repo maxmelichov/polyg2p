@@ -4,16 +4,19 @@
 // The spelling (c is k before e but tʃ before i, č and final ch tʃ, final -o a weak ə, lj nj gn ʎ ɲ, z ž ts or dz) was worked out
 // from the development part of that list, not from a description.
 // Not in the spelling: the stress of longer words (final before a consonant, penult before a vowel here), the voicing
-// of z (ts at the end and after n, dz elsewhere here). Numbers are not read: no page with the whole series was opened.
+// of z (ts at the end and after n, dz elsewhere here).
+// Numbers: ru.wikipedia.org, "Далматинский язык" (after Repina and Narumov): 1 to 20, the tens, 100 and 1000, with their accents; 200 is doiciant on
+// Wiktionary, and the hundreds above follow it, without the accent of the unit: the stress is on čant. Tens and units stand side by side as in viánt ioin 21. No source gives a zero: it is read in Italian.
 name = Dalmatian (Vegliote)
 script = Latn
 thousands = ,
+numbers = it
 gold = dlm_latn_broad wikt_dlm
 status = indicative
 
 [classes]
 V = a e i o u á é í ó ú à è ì ò ù
-C = b c č d f g h j k l m n p q r s š t v z ž
+C = b c č d f g h j k l m n ṅ p q r s š t v z ž
 PV = a ˈa e i o u ə ɔ ɛ
 
 [map]
@@ -65,6 +68,7 @@ li > ʎ / {V}_{V}
 m > m
 n > n
 n > ŋ / [aeouáéóúàèòù]_#
+ṅ > ŋ
 nj > ɲ
 p > p
 qu > kw
@@ -96,3 +100,41 @@ ff > f
 -1 / _{*}*(b|d|f|ɡ|k|l|m|n|ɲ|ŋ|p|r|s|ʃ|t|β|z|ʎ|t͡s|t͡ʃ|d͡z)#
 penult
 
+[num]
+1: ioin
+2: doi
+3: tra
+4: quátro
+5: čiṅk
+6: si
+7: sápto
+8: guápto
+9: nu
+10: dik
+11: ioṅko
+12: dótko
+13: trétko
+14: quatuárko
+15: čóṅko
+16: sétko
+17: dikisápto
+18: dikidápto
+19: dikinú
+20: venč
+21: viánt >>
+30: tránta[ >>]
+40: quaránta[ >>]
+50: čiṅkuánta[ >>]
+60: sessuánta[ >>]
+70: septuánta[ >>]
+80: oktuánta[ >>]
+90: nonuánta[ >>]
+100: čant[ >>]
+200: <<čant[ >>]
+400: quatročant[ >>]
+500: <<čant[ >>]
+700: saptočant[ >>]
+800: guaptočant[ >>]
+900: <<čant[ >>]
+1000: mel[ >>]
+2000: << mel[ >>]

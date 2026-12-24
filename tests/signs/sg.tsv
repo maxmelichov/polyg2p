@@ -1,0 +1,9 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/sg.tsv; number words: data/rules/sg.rules)
+1	7 + 8 = 15	mbâsâmbâlâ na miombe ayeke balë ôko na ukü	rows plus eq
+1	25%	balë ûse na ukü na ndö ngbangbo	rows percent
+1	50%	balë ukü na ndö ngbangbo	rows percent
+1	3 & 5	otâ na ukü	rows amp
+4	3,5	otâ virgile ukü	rows decimal
+4	12,7	balë ôko na ûse virgile mbâsâmbâlâ	rows decimal
+9	5 €	ukü ëro	rows eur
+9	20 €	balë ûse ëro	rows eur

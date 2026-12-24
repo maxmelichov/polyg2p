@@ -1,0 +1,126 @@
+// Kimwani (coast and islands of Cabo Delgado, Mozambique), a Bantu language close to Swahili.
+// Letters: ch and c = [t͡ʃ], j = [d͡ʒ], ng' = [ŋ], ny = [ɲ], sh and x = [ʃ], y = [j], r = trill; five vowels, never reduced, each spoken on its own. A doubled vowel is read long.
+// The stress mark is left out: the accent is one of pitch and moves with the grammar; the spelling does not show it.
+// Source: https://en.wikipedia.org/wiki/Mwani_language (table of the spellings with their sounds, vowels, pitch accent). The older Portuguese spelling (tch, dj, qu, nh) is read too.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Mwani.htm, with the final -i of published texts (kumi, mbiri, sitini); arubaini, talatini and the others stand in the same way. Zero: no word was found; the Portuguese one is read.
+name = Mwani
+alias = kimwani mwane
+script = Latn
+thousands = .
+numbers = pt-pt
+status = unmeasured
+apostrophe = ʼ always
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[classes]
+V = a e i o u
+
+[pre]
+[ꞌʔ‘’'] > ʼ
+ng[ʼ] > ŋ
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+b > b
+c > t͡ʃ
+ch > t͡ʃ
+tch > t͡ʃ
+d > d
+dj > d͡ʒ
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+ŋ > ŋ
+ng > ŋɡ
+nk > ŋk
+ny > ɲ
+nh > ɲ
+p > p
+r > r
+s > s
+sh > ʃ
+x > ʃ
+t > t
+v > v
+w > w
+y > j
+z > z
+ʼ > 0
+- > 0
+// letters of Portuguese names
+ç > s
+q > k
+qu > k / _[eiéíê]
+á > a
+â > a
+à > a
+ã > ã
+ä > a
+é > e
+ê > e
+è > e
+í > i
+ĩ > ĩ
+ó > o
+ô > o
+ò > o
+õ > õ
+ö > o
+ú > u
+ũ > ũ
+ü > u
+
+[stress]
+none
+
+[num]
+%card
+1: mmoja
+2: mbiri
+3: natu
+4: nne
+5: ntanu
+6: sita
+7: saba
+8: nane
+9: kenta
+10: kumi[ na >>]
+20: shirini[ na >>]
+30: talatini[ na >>]
+40: arubaini[ na >>]
+50: amusini[ na >>]
+60: sitini[ na >>]
+70: sabini[ na >>]
+80: tamanini[ na >>]
+90: tusuini[ na >>]
+100: mia[ na >>]
+200/100: mia <<[ na >>]
+1000: alufu[ na >>]
+2000/1000: alufu <<[ na >>]
+10001: =%none=
+
+[words]
+// Portuguese words of the signs, Brazilian sounds; the letters pt keep them apart from words of the language
+ptcento sẽtu
+ptpor poɾ
+
+[symbols]
+% = ptpor ptcento

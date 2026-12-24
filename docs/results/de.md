@@ -36,10 +36,41 @@ No test split was scored for German.
 
 ## Gaps
 
-- The dictionary is of 1921: newer loans and English words (`Budget`, `Service`, `Power`) have an old reading, a French one or come from the trees.
+- The dictionary is of 1921: newer loans and English words outside the built-in table have an old reading, a French one or come from the trees.
 - The voice of 1921: `Chemie` with `ç`, `-ig` as `ɪç`, as in espeak-ng.
-- `Garten` has a long vowel (an older entry of the built-in word table).
 - The scorer folds vowel length, so a wrong length does not show in the first table. Of 5,934 frequent words 157 have a stressed vowel of
   another length than WikiPron, mostly loans and transcription habits (`kurz` `ʊɐ`).
 - Single letters before a hyphen are not read as letter names (`T-Shirt`, `S-Bahn`), as before.
 - Some misplaced rows are likely still there. The filter finds those that contradict the spelling, not a wrong length or stress.
+
+## 2026-12-23
+
+- `USA`, `AOK`, `IOK` are said by letters, also in compounds (`USA-Reise`; Duden [uːʔɛsˈʔaː]).
+
+## Prefix verbs, seams, final -a (2026-12-23)
+
+- Verbs of `über- unter- hinter- wider-` have the stress on the stem unless the stem is one that goes with a separable prefix of place (`untergehen`, `überkochen`); `um- durch-
+  voll- wieder-` the reverse (`umgeben`, `wiederholen` are the listed cases). The sources describe the two kinds; which one is the default, and the lists of stems, are our own count. A participle without *ge-* is inseparable (`übernommen`), a form with *ge* or *zu* after the prefix is separable
+  (`untergebracht`). German Wiktionary, "über-", "unter-", "hinter-", "wider-", "wieder-", "um-", "durch-"; German Wikipedia, "Partikelverb". Pairs such as `umfahren`, `umgehen`, `übersetzen` (ferry over) have one reading: `umgehen` is always the separable verb, also in `ein Verbot umgehen`, where it should have the stress on the stem.
+- A word in capitals inside a sentence is a word when the list, the function words or a regular form of a listed verb has it (`Das ist IHR Problem`, `KOMMT`); other capitals are spelled (`ARD`, `USA`). `ALS`, `ISS`, `ALK`, `ERG`, `PLI` and `STAG` are always spelled there.
+- A final *a* without stress is short (`Thema`, `Komma`, `Oma`, `Europa`); the source of 1921 writes a long one.
+- The linking *s* after *-ung -heit -keit -schaft -ion -tät -ling -tum* closes the first part (`Ordnungs|amt`, `Qualitäts|anforderung`); a feminine in *-in* and a derivation in *-schaft -heit -los -bar*
+  keep the reading of their base (`Linguistin`, `Schwangerschaft`); *-torin -sorin* have the stress on the *o* (`Direktorin`).
+- A noun in *-ung* has the vowels and the stress of its listed verb (`Übernachtung`, `Überraschung`, `Verstopfung`), its plural those of the singular (`Kettenschaltungen`); so have a genitive in *-s*, a participle in *-end*, the past of verbs in
+  *-eln -ern* and words with *un-* those of the listed word.
+- *b d g* before a voiceless consonant are `p t k` at a seam too (`Südstaaten`, `Halbkreis`, `siebzig`; German Wikipedia, "Auslautverhärtung"); *st sp* after a prefix are `ʃt ʃp` (`Einsturz`); *n* before *k g*
+  stays `n` at a seam (`einkaufen`, `Angabe`); `vierzig`, `vierzehn`, `Viertel` have a short vowel; *vor- hoch-* and `Fuß` a long one; `Anlage`, `Umfrage` have `ɡ`, not the French `ʒ`.
+- The parts of a compound are themselves cut (`Zahnrad|bahnen`, `Schutz|gebiet`), so inner parts keep their long vowels and get a secondary stress.
+- 65 lines of the built-in word table, written by hand, are everyday loans that came after the dictionary (`Job`, `Laptop`, `Manager`, `Software`, `Ski`, `Börse`, `Byte`); 37 of them are words of the scoring list. The commonest are also read as parts of a compound (`Jazzmusik`).
+- `tools/collapse_de.py` folds `ŋ̍` with `n̩` (one ending, two places of the tongue).
+
+Both parts are development figures: the second was not read, but every candidate rule was scored on it too.
+
+| Development words | before | scoring fold only | now |
+|---|---|---|---|
+| 35,315, errors read | 86.83 % | 86.95 % | 88.92 % |
+| 17,696, errors not read | 86.57 % | 86.72 % | 88.55 % |
+| all 53,011 | 86.74 % | 86.87 % | 88.80 % |
+| frequent words | 98.05 % | 98.08 % | 98.17 % |
+
+The word list has no stress marks. The stress of 156 words with *über- unter- um-* and the like agrees with German Wiktionary in 99.0 % (102 read, 75.5 % before) and 94.4 % (54 not read, 77.8 % before).

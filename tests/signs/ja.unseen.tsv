@@ -1,0 +1,14 @@
+# type	input	expected text	source
+1	< 10	十より小さい	jawiki 不等号; CLDR annotation 小なり
+1	5 ‰	五パーミル	CLDR units; jawiki パーミル
+1	−12 °C	マイナス十二度	program
+2	2026/9/5	二千二十六年九月五日	CLDR dates ja; program
+3	0:15	零時十五分	program
+4	3.5	三点五	program
+5	3-2で勝利	三対二で勝利	program (3:2 = 3対2)
+6	E-30-B	E 三十 B	number words of the program; hyphen silent
+7	020 881 4406	〇二〇 八八一 四四〇六	digit by digit; digit words of the program
+8	/var/log/app	スラッシュ var スラッシュ log スラッシュ app	CLDR annotation
+9	€3.5bn	三十五億ユーロ	arithmetic; CLDR currencies
+10	Ver.	バージョン	CLDR eras ja (紀元前)
+11	1人	一人	program (sound: hitori)

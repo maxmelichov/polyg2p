@@ -1,0 +1,117 @@
+// Highland Popoluca (Sierra Popoluca, Soteapan; Veracruz, Mexico; Mixe-Zoque), in two spellings.
+// Dictionary and texts (SIL): a line below a vowel = long, an acute accent = a glottal stop after the vowel, d́ t́ = [dʲ tʲ], ŋ, c qu = [k].
+// Veracruz academy (AVELI): doubled vowels long, ' = [ʔ], dy ty = [dʲ tʲ], ng = [ŋ], k. Both: ɨ = [ɨ], j = [h], x = [ʃ], ch = [t͡ʃ], ts = [t͡s], ñ = [ɲ].
+// Sources: Wikipedia "Sierra Popoluca language" (both alphabets, the use of the accent and the line after Lind 2009 and Gutiérrez Morales 2015, sounds),
+// es.wikipedia "Idioma popoluca de la Sierra" (sounds); S. Gutiérrez Morales in Numeralbank's copy of Chan's "Numeral Systems of the World's Languages",
+// "Popoluca-Highland" (phoneme tables; ɨ, e, o: others write ɘ ɛ ɔ).
+// Stress is on the last syllable or the one before, by the kind of ending: not described well enough for a rule, no mark. Not shown: the breath after a final stop and the
+// checked final vowel of phonetic transcriptions; short vowels long in an open stressed syllable.
+// In Spanish names and words an accent is a stress, not a glottal stop: the most frequent are listed.
+// Numbers: 1 to 5 native, from 6 on Spanish, as speakers count: S. Gutiérrez Morales in the same list (https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Popoluca-Highland.htm);
+// one and five also in "Vocabulario popoluca de la sierra" (https://site.inali.gob.mx/publicaciones/vocabulario_popoluca.pdf, in Spanish).
+name = Highland Popoluca
+alias = popoluca soteapan nuntajiiyi
+script = Latn
+thousands = ,
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+v = a e i o u ɨ
+
+[pre]
+[ꞌʔ] > ʼ
+̲ > ̱
+á > áʼ
+é > éʼ
+í > íʼ
+ó > óʼ
+ú > úʼ
+ɨ́ > ɨʼ
+á > a
+é > e
+í > i
+ó > o
+ú > u
+ʼʼ > ʼ
+
+[map]
+a > a
+a̱ > aː
+aa > aː
+e > e
+e̱ > eː
+ee > eː
+i > i
+i̱ > iː
+ii > iː
+o > o
+o̱ > oː
+oo > oː
+u > u
+u̱ > uː
+uu > uː
+ɨ > ɨ
+ɨ̱ > ɨː
+ɨɨ > ɨː
+b > b
+c > k
+c > s / _[ei]
+ch > t͡ʃ
+d > d
+d́ > dʲ
+dy > dʲ
+f > f
+g > ɡ
+gu > ɡ / _[ei]
+h > 0
+j > h
+k > k
+l > l
+ll > j
+m > m
+n > n
+ng > ŋ
+ñ > ɲ
+ŋ > ŋ
+p > p
+qu > k / _[eiɨ]
+q > k
+r > ɾ
+rr > r
+s > s
+t > t
+t́ > tʲ
+ty > tʲ
+ts > t͡s
+v > b
+w > w
+x > ʃ
+y > j
+z > s
+ʼ > ʔ
+- > 0
+
+[stress]
+none
+
+[words]
+// Spanish "and"
+y i
+jesús hesˈus
+josé hosˈe
+maría maɾˈia
+malía malˈia
+más mˈas
+espíritu espˈiɾitu
+perdón peɾdˈon
+
+[num]
+%card
+1: tuum
+2: wɨsteen
+3: tukuteen
+4: maktasteen
+5: mosteen
+6: =%none=

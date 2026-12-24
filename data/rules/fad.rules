@@ -1,0 +1,80 @@
+// Wagi (Madang Province, Papua New Guinea), the spelling of the New Testament; not Wahgi of the Highlands.
+// Sources: Wikipedia "Wagi language" (table of sounds with the letters that differ: w is β, q the implosive ɓ, ŕ a tap beside the trill r, ng ŋ, é ɛ, a ɑ).
+// Stress is not described there: none is marked.
+// No number words: Wagi has one to five and says the rest with five (tanigole usih 6); above ten, English is used, and figure by figure 51 and 6 would be the same.
+// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Wagi (Madang)
+alias = wagi kamba mis-kemba foran
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e é i o u
+C = b c d f g h j k l m n p q r ŕ s t v w x y z
+
+[map]
+a > ɑ
+e > e
+é > ɛ
+i > i
+o > o
+u > u
+b > b
+d > d
+f > f
+g > ɡ
+h > h
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+p > p
+q > ɓ
+r > r
+ŕ > ɾ
+s > s
+t > t
+w > β
+y > j
+- > 0
+// letters that occur only in names and loanwords
+c > k
+j > d͡ʒ
+v > v
+x > ks
+z > z
+
+[stress]
+none
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

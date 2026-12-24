@@ -1,0 +1,165 @@
+// Romblomanon (Romblon and Sibuyan, Philippines), Latin spelling.
+// Sources: Wikipedia "Romblomanon language" (sounds after Newell 2006, words, numbers with accents); R. Law, Romblomanon Grammar Essentials Sketch (1997, https://romblomanon.net/en/study-of-language/grammar; words with the glottal stop written); E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Romblomanon" (transcribed).
+// Three vowels in the sound system: e and o are variants of i and u and are read as written. y is j; the j of Sibuyan spelling (maajo) is d͡ʒ.
+// The glottal stop is a hyphen after a consonant (san-o, gab-i), in some texts an apostrophe; before a first vowel and between vowels it is not written and is added (diin, in the sketch di'in).
+// The acute accent is the stress, the circumflex a glottal stop at the end (napúyô); ordinary texts have neither and no stress is guessed.
+// 0 is read in Tagalog; this is our choice, no source for the language says so.
+name = Romblomanon
+alias = romblon niromblon sibuyanon tiyad-ini rol-ph
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+thousands = ,
+numbers = tl
+
+[classes]
+V = a e i o u á é í ó ú à è ì ò ù â ê î ô û ā ē ī ō ū ë ã
+C = b c d f g h j k l m n ñ p q r s t v w x y z
+VP = a e i o u
+
+[pre]
+ꞌ > ʼ
+
+[map]
+
+a > a
+e > e
+i > i
+o > o
+u > u
+á > ˈa
+à > a ʔ
+â > a ʔ
+é > ˈe
+è > e ʔ
+ê > e ʔ
+í > ˈi
+ì > i ʔ
+î > i ʔ
+ó > ˈo
+ò > o ʔ
+ô > o ʔ
+ú > ˈu
+ù > u ʔ
+û > u ʔ
+b > b
+d > d
+h > h
+k > k
+l > l
+m > m
+n > n
+p > p
+s > s
+t > t
+w > w
+g > ɡ
+ng > ŋ
+ngg > ŋ ɡ
+r > ɾ
+y > j
+// letters of loans and names, as in Filipino
+c > k
+ch > t͡ʃ
+f > p
+j > d͡ʒ
+ñ > ɲ
+q > k
+v > b
+x > k s
+z > s
+ts > t͡ʃ
+sh > ʃ
+c > s / _[eiéí]
+qu > k / _[eiéí]
+- > 0
+- > ʔ / {C}_{V}
+ʼ > ʔ
+ʼ > 0 / #_
+
+[post]
+0 > ʔ / #_{VP}
+0 > ʔ / {VP}_{VP}
+
+[stress]
+none
+
+[words]
+// short spellings
+mga maŋa
+ng naŋ
+
+[num]
+1: isá
+2: duhá
+3: tuyó
+4: upát
+5: limá
+6: onúm
+7: pitó
+8: wayó
+9: siyám
+10: napúyô
+11: =%s=
+100: <%i< ka gatus[ >>]
+1000: <%i< ka líbo[ >>]
+%i
+1: isa
+2: =%main=
+%s
+1: uno
+2: dos
+3: tres
+4: kwatro
+5: singko
+6: says
+7: syete
+8: otso
+9: noybe
+10: dies
+11: unsi
+12: dusi
+13: trisi
+14: katursi
+15: kinsi
+16: disisas
+17: disisyete
+18: disyotso
+19: disinoybe
+20: baynte[ >>]
+30: traynta[ >>]
+40: kwarinta[ >>]
+50: sikwenta[ >>]
+60: sesenta[ >>]
+70: setenta[ >>]
+80: otsenta[ >>]
+90: nobenta[ >>]
+100: =%main=
+
+[letters]
+a = ej
+b = bi
+c = si
+d = di
+e = i
+f = ef
+g = d͡ʒi
+h = ejt͡ʃ
+i = aj
+j = d͡ʒej
+k = kej
+l = el
+m = em
+n = en
+o = ow
+p = pi
+q = kju
+r = ar
+s = es
+t = ti
+u = ju
+v = vi
+w = dabolju
+x = eks
+y = waj
+z = zi

@@ -25,6 +25,8 @@ Karwar pronunciations), dev is 30.6% / 57.7%; it was not used for the rules.
 
 The espeak-ng `kok` voice of this build spells vowel signs out as letter names, hence its score.
 
+Abbreviations (`डॉ. प्रो. कं. प्रा.लि. कि.मी. से.मि. कि.ग्रा. ग्रॅ.`): Konkani Style Guide of Microsoft, 2017, 3.1.1 (added 2026-12-23; the word score does not change).
+
 Known gaps: open and close `e o` inside a word, and `t͡ʃ d͡ʒ` in loans, need a word list.
 
 Scored once at commit 66d08ff; changed since: words for symbols, decimal and minus that had been written

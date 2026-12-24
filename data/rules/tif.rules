@@ -1,0 +1,118 @@
+// Tifal (Telefomin, West Sepik, Papua New Guinea), the spelling of the New Testament.
+// Sources: Wikipedia "Tifal language" (table of letters and sounds, allophones, after Boush and Boush 1974); W. Steinkraus, "Tifal phonology showing vowel and tone neutralization" (1969,
+// Rosetta Project: the same phonemes); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Tifal" (A. Boush: body-part numbers).
+// p is the form of b at the end of a syllable, pʰ at the end of a word. t k are aspirated, not at the end of a syllable before a consonant; k is ɣ and d ɾ between vowels. ng is ŋ, s is ʂ before u.
+// i a u are ɪ ʌ ʊ inside a word. e is always long: eː in open syllables and before m, ɛː elsewhere; o is ɔ before n and ng. Doubled vowels are long.
+// Tone and stress are not written; none is marked.
+name = Tifal
+alias = tifal tifalmin
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n ŋ p q r s t v w x y z
+
+[map]
+a > ʌ
+a > ɑ / #_
+a > ɑ / _#
+aa > ɑː
+e > ɛː
+e > eː / _(#|{V}|{C}{V}|m)
+e > eː / y_p
+i > ɪ
+i > i / #_
+i > i / _#
+ii > iː
+o > o
+o > ɔ / _n
+o > ɔ / t_k
+oo > oː
+u > ʊ
+u > u / #_
+u > u / _#
+uu > uː
+b > b
+d > d
+d > ɾ / {V}_{V}
+f > f
+k > kʰ
+k > ɣ / {V}_{V}
+k > k / {V}_{C}
+kw > kʷ / #_
+l > l
+m > m
+n > n
+ng > ŋ
+p > p
+p > pʰ / _#
+s > s
+s > ʂ / _u
+t > tʰ
+t > t / {V}_{C}
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+c > k
+g > ɡ
+h > h
+j > d͡ʒ
+q > k
+r > ɾ
+v > v
+x > ks
+z > z
+
+[stress]
+none
+
+[num]
+%card
+0: siro
+1: makop
+2: alep
+3: asuumano
+4: atailingkal
+5: awakal
+6: bukupkal
+7: fetkal
+8: oklungkal
+9: betikal
+10: nakalkal
+11: kumkal
+12: talangkal
+13: tiinkal
+14: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

@@ -1,0 +1,127 @@
+// Guerrero Nahuatl (Mexico) in the practical spelling: c qu = [k], cu before a vowel and after one at the end of a syllable = [kʷ], hu = [w],
+// tl = [t͡ɬ], tz = [t͡s], x = [ʃ], ch = [t͡ʃ], j = [h]. The long l of other varieties is jl [hl]. The spellings with k, kw, w and h are read too.
+// Stress on the last syllable but one. Long vowels exist but the spelling leaves them out; written macrons are read.
+// Sources: SIL México, "Náhuatl de Guerrero" (D. Mason: jl, cu at the end of a syllable, the prefix x-, words with their sounds), "Pistas
+// ortográficas del náhuatl" (all spellings of each phoneme), "Silabación y acento en el náhuatl" (stress), "Las vocales del náhuatl".
+// The letters b d f g ñ r v are in Spanish words.
+// Numbers by fives and twenties to 199: Numeralbank copy of Chan's "Numeral Systems of the World's Languages", "Nahuatl-Guerrero" (D. Mason),
+// in this spelling; the parts above 100 are joined like those below. From 200 the source has Spanish. Zero is Spanish.
+name = Guerrero Nahuatl
+alias = ngu-mx
+script = Latn
+thousands = ,
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ
+minus = menos
+
+[classes]
+v = a e i o u á é í ó ú ā ē ī ō ū
+V = a e i o u aː eː iː oː uː
+E = e i é í ē ī
+
+[pre]
+[ꞌʔ] > ʼ
+hu > w / _{v}
+uh > w / {v}_~{v}
+
+[map]
+a > a
+á > ˈa
+ā > aː
+e > e
+é > ˈe
+ē > eː
+i > i
+í > ˈi
+ī > iː
+o > o
+ó > ˈo
+ō > oː
+u > u
+ú > ˈu
+ū > uː
+b > b
+c > k
+c > s / _{E}
+ch > t͡ʃ
+cu > kʷ / _[aeiáéíāēī]
+cu > kʷ / {v}_~{v}
+cuh > kʷ / {v}_
+d > d
+f > f
+g > ɡ
+gu > ɡ / _{E}
+h > h
+j > h
+k > k
+kw > kʷ
+ku > kʷ / _[aeiáéíāēī]
+l > l
+ll > lː
+m > m
+n > n
+ñ > ɲ
+p > p
+qu > k / _{E}
+qu > kʷ / _[aáā]
+q > k
+r > ɾ
+rr > r
+s > s
+t > t
+tl > t͡ɬ
+ts > t͡s
+tz > t͡s
+v > b
+w > w
+x > ʃ
+y > j
+z > s
+ʼ > ʔ
+- > 0
+
+[stress]
+penult
+initial
+
+
+[words]
+// Spanish "and"
+y i
+
+[num]
+%card
+0: cero
+1: se
+2: ome
+3: yeyi
+4: nahui
+5: macuijli
+6: chicuasen
+7: chicome
+8: chicueyi
+9: chicnahui
+10: majtlactlij[ huan >%c>]
+15/15: caxtolij[ huan >%c>]
+20/20: cempohualij[ huan >%c>]
+40/20: ompohualij[ huan >%c>]
+60/20: expohualij[ huan >%c>]
+80/20: napohualij[ huan >%c>]
+100/100: macuilpohualij[ huan >%c>]
+200: =%none=
+%c
+1: se
+2: omej
+3: eyij
+4: nahuij
+5: macuilij
+6: chicuasej
+7: chicomej
+8: chicueyij
+9: chicnahuij
+10: =%card=
+
+[symbols]
+& = huan
++ = huan

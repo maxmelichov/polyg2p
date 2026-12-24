@@ -1,0 +1,231 @@
+// Farefare / Gurenɛ / Frafra (Ghana, Burkina Faso): the Ghanaian spelling, and the Burkinabè one with ɩ, ʋ and tildes.
+// Source: Wikipedia "Farefare language" (phonemes and allophones after Niggli & Niggli, spelled examples).
+// d after a vowel is written r. y before a nasal vowel is ɲ. Tone is not in the spelling; a written mark is read, nothing is guessed.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Farefare" (Ninkãre), in the spelling; the million as in articles of the Farefare Wikipedia
+// (miileyɔn ayi, miileyɔn kɔbega; million ayila).
+// 0 is read in English; this is our choice, no source for the language says so.
+name = Farefare
+alias = gurene gurenne frafra ninkare gur-gh
+script = Latn
+gold = gur_latn_broad
+status = indicative
+thousands = ,
+numbers = en-gb
+
+[classes]
+V = a ã e ẽ ɛ i ĩ ɩ o õ ɔ u ũ ʋ
+NV = ã ẽ ĩ õ ũ
+T = 1 2 3 4 5
+C = b c d f g h j k l m n ŋ p q r s t v x z
+
+[pre]
+[ͻᴐ] > ɔ
+[εԑ] > ɛ
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+ń > n1
+ḿ > m1
+́ > 1
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+ǹ > n3
+̀ > 3
+ā > a2
+ē > e2
+ī > i2
+ō > o2
+ū > u2
+̄ > 2
+ǎ > a4
+ě > e4
+ǐ > i4
+ǒ > o4
+ǔ > u4
+̌ > 4
+â > a5
+ê > e5
+î > i5
+ô > o5
+û > u5
+̂ > 5
+ι > ɩ
+[υʊ] > ʋ
+[’ʼ‘`ꞌ] > '
+
+[map]
+// one-character ũ õ with the acute
+ṹ > ũ˥
+ṍ > õ˥
+ṹũ > ũː˥
+1 > ˥
+2 > ˧
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+// a nasal before a consonant at the beginning of the word, or alone, is a syllable
+n > ŋ̩ / #_[kg]
+m > m̩ / #_{C} | _{T}
+n > n̩ / #_{C} | _{T}
+// letters
+a > a
+aa > aː
+e > e
+ee > eː
+ɛ > ɛ
+ɛɛ > ɛː
+i > i
+ii > iː
+ɩ > ɪ
+ɩɩ > ɪː
+o > o
+oo > oː
+ɔ > ɔ
+ɔɔ > ɔː
+u > u
+uu > uː
+ʋ > ʊ
+ʋʋ > ʊː
+ã > ã
+ãa > ãː
+aã > ãː
+ãã > ãː
+ẽ > ẽ
+ẽe > ẽː
+eẽ > ẽː
+ẽẽ > ẽː
+ɛ̃ > ɛ̃
+ɛ̃ɛ > ɛ̃ː
+ɛɛ̃ > ɛ̃ː
+ɛ̃ɛ̃ > ɛ̃ː
+ĩ > ĩ
+ĩi > ĩː
+iĩ > ĩː
+ĩĩ > ĩː
+õ > õ
+õo > õː
+oõ > õː
+õõ > õː
+ɔ̃ > ɔ̃
+ɔ̃ɔ > ɔ̃ː
+ɔɔ̃ > ɔ̃ː
+ɔ̃ɔ̃ > ɔ̃ː
+ũ > ũ
+ũu > ũː
+uũ > ũː
+ũũ > ũː
+' > ʔ
+' > 0 / #_ | _#
+b > b
+c > k
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+gb > ɡ͡b
+ɣ > ɣ
+h > h
+j > d͡ʒ
+k > k
+kp > k͡p
+l > l
+m > m
+n > n
+n > ŋ / _[kg]
+ny > ɲ
+ŋ > ŋ
+ŋm > ŋ͡m
+p > p
+q > k
+r > ɾ
+s > s
+t > t
+v > v
+w > w
+x > ks
+y > j
+y > ɲ / _{NV} | _[ɛɔ]̃
+z > z
+
+[stress]
+none
+
+[words]
+m m
+n n
+
+[num]
+%card
+1: yenno
+2: ayi
+3: atã
+4: anaasi
+5: anuu
+6: ayoobi
+7: ayopɔi
+8: anii
+9: awɛi
+10: pia[ la >%u>]
+20: pisyi[ la >%u>]
+30: pitã[ la >%u>]
+40: pinaasi[ la >%u>]
+50: pinuu[ la >%u>]
+60: pisyoobi[ la >%u>]
+70: pisyopɔi[ la >%u>]
+80: pisnii[ la >%u>]
+90: piswɛi[ la >%u>]
+100: kɔbga[ la >%u>]
+200: kɔbs<%b<[ la >%u>]
+1000: tusrɛ[ la >%u>]
+2000: tus<<[ la >%u>]
+10000/1000: tusa <<[ la >%u>]
+1000000: miileyɔn ayila[ la >%u>]
+2000000: miileyɔn <<[ la >%u>]
+%u
+1: aylila
+2: =%card=
+%b
+2: yi
+3: tã
+4: naasi
+5: nuu
+6: yoobi
+7: yopɔi
+8: nii
+9: wɛi
+
+[symbols]
+& = la
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

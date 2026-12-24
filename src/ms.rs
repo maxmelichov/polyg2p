@@ -24,7 +24,9 @@ pub const LETTERS: Option<&[&str; 26]> = Some(&[
 ]);
 
 pub fn word(lw: &str) -> String {
-    crate::id::word(lw).replace('ç', "ʃ")
+    // gh is a fricative in Malay (baligh, loghat; Indonesian has a stop)
+    let w = crate::id::word(lw).replace('ç', "ʃ");
+    if lw.replace("ngh", "").contains("gh") { w.replacen('ɡ', "ɣ", 1) } else { w }
 }
 
 pub fn join(_outs: &mut [Out]) {}

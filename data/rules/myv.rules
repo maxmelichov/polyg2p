@@ -1,4 +1,5 @@
 // Erzya, standard literary language, Cyrillic, phonemic. Softness is distinctive and written on the dentals only.
+// щ (Russian words) is ɕ, and of two soft consonants only the second is marked: сёксня sʲoksʲnʲa (Russian Wikipedia "Эрзянский язык", after Feoktistov 1966).
 // и after the hard sibilants ч ш ж is central [ɨ]. Stress is not distinctive; the first syllable is written.
 // Sources: Wikipedia "Erzya language" (after Rueter 2010), Chan, Numeral Systems (number words).
 // gold for the evaluation: IPA of the English Wiktionary, not in the WikiPron set (see docs/results/myv.md).
@@ -8,7 +9,15 @@ gold = wikt_myv
 decimal = запятой
 minus = минус
 
+[text]
+{HL} >> {HC} / {CYR}_
+{HL} << {HC} / _{CYR}
+
 [classes]
+// Latin letters typed inside Cyrillic words; a word all in Latin letters stays Latin
+HL = a e o p c x y k m t ë A E O P C X Y K M T H B Ë
+HC = а е о р с х у к м т ё А Е О Р С Х У К М Т Н В Ё
+CYR = а б в г д е ж з и й к л м н о п р с т у ф х ц ч ш щ ъ ы ь э ю я ё ӧ ӱ ҥ і ӥ ӝ ӟ ӵ ӈ ӄ ӓ ҍ ҏ ӊ ӎ ӆ ҋ һ ү ө А Б В Г Д Е Ж З И Й К Л М Н О П Р С Т У Ф Х Ц Ч Ш Щ Ъ Ы Ь Э Ю Я Ё Ӧ Ӱ Ҥ І Ӥ Ӝ Ӟ Ӵ Ӈ Ӄ Һ Ү Ө
 v = а е ё и о у ы э ю я
 
 s = е ё и ю я ь
@@ -64,7 +73,7 @@ S = tʲ dʲ sʲ zʲ
 ц > t͡sʲ / _{s}
 ч > t͡ʃ
 ш > ʃ
-щ > ʃ t͡ʃ
+щ > ɕ
 ъ > 0
 ы > ɨ
 ь > 0
@@ -77,6 +86,8 @@ S = tʲ dʲ sʲ zʲ
 [post]
 // assimilation of softness between dentals
 [tdsz] << {S} / _(tʲ|dʲ|sʲ|zʲ|t͡sʲ)
+s > sʲ / _nʲ
+z > zʲ / _nʲ
 n > nʲ / _(tʲ|dʲ|sʲ|zʲ|t͡sʲ)
 r > rʲ / _(tʲ|dʲ|sʲ|zʲ|t͡sʲ)
 
@@ -85,6 +96,10 @@ initial
 
 [clitics]
 ды но а и
+
+[words]
+// the plural of сядо, hundred (Rueter and Honti in Chan: sʲatt)
+сядт sʲˈatː
 
 [num]
 0: ноль
@@ -107,23 +122,51 @@ initial
 17: кемзисемге
 18: кемгавксово
 19: кевейксэе
-20: комсь[ >>]
-30: колоньгемень[ >>]
-40: ниленьгемень[ >>]
-50: ведьгемень[ >>]
-60: кодгемень[ >>]
-70: сизьгемень[ >>]
-80: кавксоньгемень[ >>]
-90: вейксэньгемень[ >>]
+20: комсь[>%unit>]
+30: колоньгемень[>%unit>]
+40: ниленьгемень[>%unit>]
+50: ведьгемень[>%unit>]
+60: кодгемень[>%unit>]
+70: сизьгемень[>%unit>]
+80: кавксоньгемень[>%unit>]
+90: вейксэньгемень[>%unit>]
 100: сядо[ >>]
 200: << сядт[ >>]
 1000: тёжа[ >>]
-2000: << тёжат[ >>]
+2000: << тёжа[ >>]
 1000000: миллион[ >>]
 2000000: << миллион[ >>]
+// the ones after a ten are one word with it and have the endings of 11 to 19: комсьвейкее 21
+%unit
+1: вейкее
+2: кавтово
+3: колмово
+4: нилее
+5: ветее
+6: котово
+7: сисемге
+8: кавксово
+9: вейксэе
 
 [symbols]
 % = процент
 & = ды
 + = плюс
 € = евро
+
+[units]
+// words: no source found for this language, borrowed: the Russian words, as is the practice in the country
+km = километр
+км = километр
+m = метр
+м = метр
+cm = сантиметр
+см = сантиметр
+mm = миллиметр
+мм = миллиметр
+kg = килограмм
+кг = килограмм
+g = грамм
+г = грамм
+l = литр
+л = литр

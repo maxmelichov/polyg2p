@@ -1,0 +1,31 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/nl.tsv)
+1	De lengte is 5 ± 2 meter.	De lengte is vijf plusminus twee meter.	rows pm
+1	Leeftijd ≥ 18 jaar	Leeftijd groter dan of gelijk aan achttien jaar	rows ge
+1	Bij −12 °C bevroor het meer.	Bij min twaalf graden Celsius bevroor het meer.	rows minus degc
+1	48 ÷ 6 = 8	achtenveertig gedeeld door zes is gelijk aan acht	rows div eq
+1	Kamer #7 is vrij.	Kamer nummer zeven is vrij.	rows hash
+2	Inleveren op 23/09.	Inleveren op drieëntwintig september.	rows date_form months
+2	We zien elkaar op 31/12 in Gent.	We zien elkaar op eenendertig december in Gent.	rows date_form months
+2	Getekend op 2026-12-05.	Getekend op vijf december tweeduizend zesentwintig.	rows date_form months
+3	Begin om 19.30 uur.	Begin om negentien uur dertig.	rows time_form hour_word
+3	De trein gaat om 14:05.	De trein gaat om veertien uur vijf.	rows time_form
+3	Open van 14:00 tot 16:00 uur.	Open van veertien uur tot zestien uur.	rows time_full
+4	Versie 3.10 is er.	Versie drie punt tien is er.	rows dot
+4	Installeer v2.4.1 nu.	Installeer V twee punt vier punt één nu.	rows dot
+4	Er kwamen 25.000 mensen.	Er kwamen vijfentwintigduizend mensen.	rows thousands
+5	Lees bladzijden 12-18.	Lees bladzijden twaalf tot achttien.	rows range
+5	Een kaart met schaal 1:25.000	Een kaart met schaal één op vijfentwintigduizend	rows colon_scale
+5	De plaat is 2 m × 3 m.	De plaat is twee meter bij drie meter.	rows times_dim
+6	Dossier AB-4471-Z	Dossier A B vier vier zeven één Z	digits one by one; in pairs is heard too
+6	Vitamine B12	Vitamine B twaalf	rows dash
+7	Bel 020 7946 0018.	Bel nul twee nul zeven negen vier zes nul nul één acht.	digits one by one, as in src/codes.rs
+7	Tel. 06 1234567	Telefoon nul zes één twee drie vier vijf zes zeven	rows abbr; digits one by one
+8	Open notities.txt opnieuw.	Open notities punt T X T opnieuw.	rows dot
+8	Mail anna@voorbeeld.nl even.	Mail anna apenstaartje voorbeeld punt N L even.	rows at dot
+8	Het pad is /huis/log.	Het pad is slash huis slash log.	rows slash
+9	Een omzet van € 3,5 mld per jaar.	Een omzet van drie komma vijf miljard euro per jaar.	rows million_abbr decimal
+9	Het kostte € 2 mln in totaal.	Het kostte twee miljoen euro in totaal.	rows million_abbr
+10	Dorpsstraat nr. 5	Dorpsstraat nummer vijf	rows number_abbr
+10	Open ma.-vr.	Open maandag tot vrijdag	rows weekdays range
+11	Er is nog 1 m².	Er is nog één vierkante meter.	rows sq2
+11	Het is 1 °C buiten.	Het is één graad Celsius buiten.	rows degc

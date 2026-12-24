@@ -1,0 +1,131 @@
+// Mokilese (Mwoakilloa, Pohnpei State, Micronesia). h after a vowel makes it long, oa is ɔ, doubled consonants are long.
+// Sources: S. P. Harrison, "Segmental quantity in Mokilese" (1984, in: Pacific Linguistics C-80), §2 and notes 3 to 5: letters of the consonants, pww mww ngg for the long
+// ones, length as h, oa near ɔ, stops "typically voiceless"; the same writer's "Mokilese
+// reflexes of Proto-Oceanic" (same volume), §1: the sounds (dental t, j "a prepalatal stop or affricate", e ɛ o ɔ, all vowels short and long); Wikipedia "Mokilese language" (after Harrison and Albert 1976).
+// d is a dental t; j a palatal stop (c), also heard as an affricate or fricative. pw mw are velarised.
+// Not in the spelling: e stands for e and ɛ ("not distinguished in the orthography"); e is written here.
+// No description of word stress was found, so none is written.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Mokilese" (E. Good), and Wikipedia, the set in -w: to 100, 200
+// and 1000, and 2000; others are read in English, and 0, for which no word was found.
+name = Mokilese
+alias = mwoakilloa mokil
+script = Latn
+numbers = en-us
+status = unmeasured
+thousands = ,
+
+[classes]
+V = a e i o u
+
+[map]
+a > a
+e > e
+i > i
+o > o
+oa > ɔ
+u > u
+ah > aː
+eh > eː
+ih > iː
+oh > oː
+oah > ɔː
+uh > uː
+d > t
+dd > tː
+h > h
+j > c
+jj > cː
+k > k
+kk > kː
+l > l
+ll > lː
+m > m
+mm > mː
+mw > mʷ
+mww > mʷː
+n > n
+nn > nː
+ng > ŋ
+ngg > ŋː
+p > p
+pp > pː
+pw > pʷ
+pww > pʷː
+r > r
+rr > rː
+s > s
+ss > sː
+w > w
+- > 0
+// letters that occur only in names and loanwords
+b > b
+c > k
+f > f
+g > ɡ
+q > k
+t > t
+v > v
+x > k s
+y > j
+z > z
+
+[stress]
+none
+
+[num]
+%card
+1: ew
+2: riaw
+3: jiluw
+4: pahw
+5: limoaw
+6: wonow
+7: ijuw
+8: waluw
+9: duoaw
+10: eijek[ >>]
+20: rieijek[ >>]
+30: jilihjek[ >>]
+40: pahjek[ >>]
+50: limeijek[ >>]
+60: woneijek[ >>]
+70: ijihjek[ >>]
+80: walihjek[ >>]
+90: dueijek[ >>]
+100: epwiki
+101: =%none=
+200: riepwiki
+201: =%none=
+1000: kid
+1001: =%none=
+2000: riakid
+2001: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

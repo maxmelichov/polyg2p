@@ -1,0 +1,103 @@
+// Maybrat (Mai Brat), Bird's Head of New Guinea, Indonesia.
+// Sources: P. Dol, "A grammar of Maybrat" (Pacific Linguistics 586, Australian National University repository), chapter 2 and section 3.6: table of the sounds with their letters (h is x), ə between two consonants at the
+// beginning of a word and inside a word when the first is not a nasal, never written; e at the beginning of a word is this ə; ɛ ɔ in closed syllables; two equal vowels are long; ɑ before x; ɔ also after i and u;
+// stress as a rule on the first full vowel, on the last syllable in words like fnia "woman". Wikipedia "Maybrat language": the same and the dialect of Ayamaru with b d g. "Numeral Systems of the World's Languages" (E. Chan); data W. Brown: numbers.
+// The spelling hides ə between consonants, and the stress where it is not on the first full vowel.
+// 0 and the numbers from 400 are read in Indonesian: the grammar says that people today use Indonesian for the larger numbers.
+name = Maybrat
+alias = mejprat
+script = Latn
+numbers = id
+status = unmeasured
+apostrophe = ʼ always
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[classes]
+V = a e i o u ɛ ɔ ɑ aː eː iː oː uː ɛː ɔː ɑː
+W = a e i o u ɛ ɔ ɑ ə aː eː iː oː uː ɛː ɔː ɑː
+C = p b t d k ɡ f s x m n ŋ r l w j d͡ʒ v z t͡ʃ
+K = p b t d k ɡ f s x m n ŋ r l w d͡ʒ v z t͡ʃ
+O = p b t d k ɡ f s x r l w j d͡ʒ v z t͡ʃ
+
+[pre]
+ꞌ > ʼ
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+õ > o
+b > b
+d > d
+f > f
+g > ɡ
+h > x
+k > k
+m > m
+n > n
+ng > ŋ
+ngg > ŋ ɡ
+p > p
+r > r
+s > s
+t > t
+w > w
+y > j
+ʼ > 0
+// e at the beginning is ə, except in a few words with a full e
+e > ə / #_{C}
+// letters of names and loans, as in Indonesian
+c > t͡ʃ
+j > d͡ʒ
+kh > x
+l > l
+q > k
+v > f
+z > s
+x > k s
+
+[post]
+0 > ə / #{C}*{C}_{K}
+0 > ə / {W}{O}_{K}{V}
+e > ɛ / _{C}(#|{C})
+o > ɔ / _{C}(#|{C}) | [iu]_
+a > ɑ / _x
+eː > ɛː / _{C}(#|{C})
+oː > ɔː / _{C}(#|{C})
+aː > ɑː / _x
+
+[stress]
+// fnia, tkief: ə, then i and a vowel: the last syllable
+final / #{C}ə{C}i_{C}*#
+first {V}
+
+[words]
+ewok ˈewɔk
+eok ˈeɔk
+
+[num]
+// no word for 0 was found
+1: sau
+2: ewok
+3: tuuf
+4: jiit
+5: maat
+6: tamam
+7: krema
+8: krentuuf
+9: krenjiit
+10: nsaa[ >>]
+20/20: raa sait mhai[ >>]
+40/20: raa << mhai[ >>]
+400: =%none=

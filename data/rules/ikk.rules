@@ -1,0 +1,132 @@
+// Ika (Ika Igbo; Delta and Edo States, Nigeria), the orthography of the Ika Bible Translation Committee.
+// Source: J. O. Uguru, "Ika Igbo", Illustrations of the IPA, Journal of the International Phonetic Association 45/2 (2015), 213-219, doi 10.1017/S0025100315000067:
+// a word for every sound in spelling and IPA, and a text in both.
+// ị ẹ ọ ụ are ɪ ɛ ɔ ʊ; gh ɣ, h ɦ, r ɻ, sh ʃ, ch t͡ʃ, j d͡ʒ, ny ɲ, nw ŋʷ, ṅ ŋ, kw gw kp gb; ə is written in one future marker.
+// n after a vowel at the end of a word is not a consonant: the vowel is nasal (kwun, swear, kʷũ). Read so before a consonant too (jẹnkọ), as the source has no
+// consonant clusters in Ika and such words are a root and an ending. m n before a consonant at the beginning are a syllable of their own.
+// z is ʒ before i (zi, ezien, ozigbo in the source), z elsewhere.
+// Hidden: tone, high, low and downstep, and the intonation that Ika has beside it. A written mark is read (á ˥, à ˩); without one there is no sign.
+// The speech of Umunede is described with seven oral vowels, without ɪ ʊ, and with a trilled r (project of the University of Benin on the Ika orthography, 2015, https://repository.uniben.edu, which gives the same
+// values for ẹ ọ and Vn). Read here as in the illustration.
+// Numbers: only some of the words from 1 to 10 were found, so there is no [num] and digits are read in English (our choice, no source for the language says so).
+name = Ika
+alias = ikk-ng
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-gb
+
+[classes]
+V = a e ẹ i ị o ọ u ụ ə
+C = b c d f g h j k l m n ṅ p r s t v z w y
+
+[pre]
+// elision: n'o, d'e, 'ya
+[’ʼ‘`'ꞌ] > 0
+ñ > ṅ
+[ǝ] > ə
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+ḿ > m1
+ń > n1
+́ > 1
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+ǹ > n3
+̀ > 3
+// n after a vowel: the vowel is nasal. N is the sign for it
+n > N / {V}[13]?_#
+n > N / {V}[13]?_[bcdfghjklmnprstvz]
+1N > N1
+3N > N3
+
+[map]
+1 > ˥
+3 > ˩
+a > a
+e > e
+ẹ > ɛ
+i > i
+ị > ɪ
+o > o
+ọ > ɔ
+u > u
+ụ > ʊ
+ə > ə
+N > ̃
+b > b
+c > k
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+gb > ɡ͡b
+gh > ɣ
+gw > ɡʷ
+h > ɦ
+j > d͡ʒ
+k > k
+kp > k͡p
+kw > kʷ
+l > l
+m > m
+m > m̩ / #_{C} | _[13]
+n > n
+n > n̩ / #_{C} | _[13]
+ny > ɲ
+nw > ŋʷ
+ṅ > ŋ
+p > p
+r > ɻ
+s > s
+sh > ʃ
+t > t
+v > v
+w > w
+y > j
+z > z
+z > ʒ / _i
+// letters of foreign names only
+q > k
+x > ks
+
+[stress]
+none
+
+[clitics]
+// words of one consonant: a capital at the start of a sentence is the word, not the name of the letter
+m n
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

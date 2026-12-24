@@ -1,0 +1,5 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/ks.tsv; number words: data/rules/ks.rules)
+2	08/05/2019	پانٛژھ اگست زٕ ساس کُنہٕ وُہ	rows date_order date_form months
+2	10/12	باہ اکتوٗبر	rows date_order date_form months
+4	8.3	ٲٹھ اَعشارِیَہ ترٛےٚ	rows decimal
+9	8 €	ٲٹھ یوٗرو	rows eur

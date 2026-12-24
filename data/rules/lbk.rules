@@ -1,0 +1,148 @@
+// Central Bontok (Bontoc, Mountain Province, Philippines), the local spelling.
+// Sources: L. Reid, Talking Dictionary of Khinina-ang Bontok, page "Orthography" (https://htq.minpaku.ac.jp/databases/bontok/aboutOrthography.jsp; letters, sounds, hyphen, accent); Wikipedia "Bontoc language" (sounds); E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Central Bontok" (transcribed).
+// e is ə, ɛ before velars; kh is an aspirated k, r an English-like ɻ. The hyphen is the glottal stop, also between vowels (á-ew); at the start of a word it is not written and is added.
+// An acute accent marks a stressed long vowel; stress is not written elsewhere. The older general spelling (b d g l for f ch kh r) is read by its letters.
+// 0 is read in Tagalog; this is our choice, no source for the language says so.
+name = Central Bontok
+alias = bontok bontoc khinina-ang finontok lbk-ph
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+thousands = ,
+numbers = tl
+
+[classes]
+V = a e i o u á é í ó ú à è ì ò ù â ê î ô û ā ē ī ō ū ë ã
+C = b c d f g h j k l m n ñ p q r s t v w x y z
+VP = a ə i o u
+
+[pre]
+ꞌ > ʼ
+// an apostrophe marks a contraction (cheychaʼy)
+ʼ > 0
+
+[map]
+e > ɛ / _[kg] | _ng
+á > ˈaː
+é > ˈəː
+í > ˈiː
+ó > ˈoː
+ú > ˈuː
+a > a
+e > ə
+i > i
+o > o
+u > u
+à > a ʔ
+â > ˈa ʔ
+è > ə ʔ
+ê > ˈə ʔ
+ì > i ʔ
+î > ˈi ʔ
+ò > o ʔ
+ô > ˈo ʔ
+ù > u ʔ
+û > ˈu ʔ
+b > b
+d > d
+h > h
+k > k
+l > l
+m > m
+n > n
+p > p
+s > s
+t > t
+w > w
+g > ɡ
+ng > ŋ
+ngg > ŋ ɡ
+r > ɻ
+y > j
+f > f
+v > v
+ch > t͡ʃ
+kh > kʰ
+sh > ʃ
+// letters of loans and names, as in Filipino
+c > k
+j > d͡ʒ
+ñ > ɲ
+q > k
+x > k s
+z > s
+ts > t͡ʃ
+c > s / _[eiéí]
+qu > k / _[eiéí]
+- > 0
+- > ʔ / {C}_{V} | {V}_{V}
+ʼ > ʔ
+ʼ > 0 / #_
+
+[post]
+0 > ʔ / #_{VP}
+
+[stress]
+none
+
+[num]
+1: esa
+2: chowa
+3: toro
+4: epat
+5: lima
+6: enem
+7: pito
+8: waro
+9: siyam
+10: sinporo[ ya >>]
+20: chowan poro[ ya >>]
+30: toron poro[ ya >>]
+40: epat poro[ ya >>]
+50: liman poro[ ya >>]
+60: enem poro[ ya >>]
+70: piton poro[ ya >>]
+80: waron poro[ ya >>]
+90: siyam poro[ ya >>]
+100: sinkhasot[ ya >>]
+200: <%n< khasot[ ya >>]
+1000: sinlifo[ ya >>]
+2000: <%n< lifo[ ya >>]
+%n
+2: chowan
+3: toron
+4: epat
+5: liman
+6: enem
+7: piton
+8: waron
+9: siyam
+10: =%main=
+
+[letters]
+a = ej
+b = bi
+c = si
+d = di
+e = i
+f = ef
+g = d͡ʒi
+h = ejt͡ʃ
+i = aj
+j = d͡ʒej
+k = kej
+l = el
+m = em
+n = en
+o = ow
+p = pi
+q = kju
+r = ar
+s = es
+t = ti
+u = ju
+v = vi
+w = dabolju
+x = eks
+y = waj
+z = zi

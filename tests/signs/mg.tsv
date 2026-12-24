@@ -1,0 +1,15 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/mg.tsv; number words: data/rules/mg.rules)
+1	7 + 8 = 15	fito ampiana valo mitovy amin'ny dimy ambin'ny folo	rows plus eq
+1	25%	dimy amby roapolo isan-jato	rows percent
+1	50%	dimampolo isan-jato	rows percent
+1	3 & 5	telo sy dimy	rows amp
+2	15/03/2026	dimy ambin'ny folo Martsa enina amby roapolo sy roa arivo	rows date_order date_form months
+2	Date: 25/12	Date: dimy amby roapolo Desambra	rows date_order date_form months
+2	18/01	valo ambin'ny folo Janoary	rows date_order date_form months
+2	20/07/1998	roapolo Jolay valo amby sivifolo sy sivinjato sy arivo	rows date_order date_form months
+4	3,5	telo faingo dimy	rows decimal
+4	12,7	roa ambin'ny folo faingo fito	rows decimal
+5	12-18	roa ambin'ny folo hatramin'ny valo ambin'ny folo	rows range
+5	3-5	telo hatramin'ny dimy	rows range
+9	5 €	dimy eoro	rows eur
+9	20 €	roapolo eoro	rows eur

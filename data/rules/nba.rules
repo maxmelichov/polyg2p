@@ -1,0 +1,185 @@
+// Nyemba, Ngangela (Angola), in the spelling of the Angolan Institute of National Languages.
+// Sources: N. Zavoni, "Eléments de description du ngangela" (thesis, Lyon 2, 2003), chapter 1: vowels e o always open (ɛ ɔ); v is bilabial
+// before u w; l retroflex before i y; h is x before w y; mp nt nk nc aspirated, without the nasal at the beginning of a word; the institute's
+// "Quadro geral dos alfabetos em línguas nacionais", column Mbunda (x = ʃ, j = ʒ); Wikipedia "Luchazi" (c = t͡ʃ, ts).
+// s and z are also spoken θ ð (free variants, Zavoni). A written tone mark is read (˥ acute, ˩ grave), nothing is guessed.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Nyemba" (Z. Ntondo);
+// kanunu 1000 as in the preamble of the Universal Declaration; its counts from 2000 on (kanunu vivali) are built.
+// Chan counts the thousands in hundreds (vita likumi 1000, vita makumi avali 2000); the two ways are not mixed here.
+// No source at hand gives the million.
+// Zero: no word in the sources, the Portuguese one is read.
+name = Nyemba
+alias = nba-ao ngangela
+script = Latn
+status = unmeasured
+thousands = .
+numbers = pt-pt
+apostrophe = ʼ
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[pre]
+[’ʼ‘ʻꞌ`´] > '
+ng' > ŋ
+ñ > ŋ
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+́ > 1
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+̀ > 3
+ǎ > a4
+ě > e4
+ǐ > i4
+ǒ > o4
+ǔ > u4
+̌ > 4
+â > a5
+ê > e5
+î > i5
+ô > o5
+û > u5
+̂ > 5
+
+[map]
+1 > ˥
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+a > a
+e > ɛ
+i > i
+o > ɔ
+u > u
+aa > aː
+ee > ɛː
+ii > iː
+oo > ɔː
+uu > uː
+mp > mpʰ
+mp > pʰ / #_
+mph > mpʰ
+mph > pʰ / #_
+nt > ntʰ
+nt > tʰ / #_
+nth > ntʰ
+nth > tʰ / #_
+nk > ŋkʰ
+nk > kʰ / #_
+nkh > ŋkʰ
+nkh > kʰ / #_
+nc > nt͡ʃʰ
+nc > t͡ʃʰ / #_
+nch > nt͡ʃʰ
+nch > t͡ʃʰ / #_
+b > b
+c > t͡ʃ
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+j > ʒ
+k > k
+l > l
+m > m
+n > n
+ng > ŋɡ
+ny > ɲ
+p > p
+q > k
+r > ɾ
+s > s
+sh > ʃ
+t > t
+v > v
+w > w
+x > ʃ
+y > j
+z > z
+ph > pʰ
+th > tʰ
+kh > kʰ
+nj > nd͡ʒ
+ts > t͡s
+nts > nt͡s
+ndz > nd͡z
+v > β / _[uw]
+l > ɭ / _[iy]
+h > x / _[wy]
+ŋ > ŋ
+ŋg > ŋɡ
+m > ɱ / _[fv]
+' > 0
+
+[stress]
+none
+
+[words]
+zero zˈɛɾu
+
+[num]
+%spellout
+0: zero
+1: cimo
+2: vivali
+3: vitatu
+4: viwana
+5: vitanu
+6: pandu
+7: panduvali
+8: cinana
+9: cela
+10: likumi[ na >>]
+20: makumi <%a<[ na >>]
+100: vita[ na >>]
+200: vita <<[ na >>]
+1000: kanunu[ na >>]
+2000: kanunu <<[ na >>]
+1000000: =%none=
+%a
+1: cimo
+2: avali
+3: atatu
+4: awana
+5: atanu
+6: =%spellout=
+
+[symbols]
+& = na
+
+[letters]
+a = a
+b = be
+c = t͡ʃe
+d = de
+e = e
+f = fe
+g = ɡe
+h = ha
+i = i
+j = ʒe
+k = ke
+l = le
+m = me
+n = ne
+o = o
+p = pe
+q = ke
+r = ɾe
+s = se
+t = te
+u = u
+v = ve
+w = we
+x = ʃe
+y = je
+z = ze

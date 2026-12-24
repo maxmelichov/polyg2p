@@ -1,0 +1,116 @@
+// Kanembu (Chad), Latin alphabet of the Chadian standard of 2009.
+// Sources, read 2026-12-23: https://en.wikipedia.org/wiki/Kanembu_language: a sound for every letter, the digraphs ch mb nd ng nj; https://fr.wikipedia.org/wiki/Alphabet_national_du_Tchad: the same values for all languages of
+// the country, ch ʃ, mb nd ng nj prenasalised, n̰ ɲ, ŋ, a doubled vowel long. The sounds ɪ ʊ ɛ ɔ of the article have no letter of their own.
+// â ê î ô û are "also used", without a value on the page: read as the plain vowel. Tone is not written.
+// The Arabic letters of the same page are not read.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Kanembu.htm, without its tones: 1 to 30, the tens, 100, 200, 1000, 2000. 31 to 99 follow 21 to 29; what follows a hundred or a
+// thousand follows it in the form it has behind the tens (yindin, yakun …): our guess.
+// No word for zero was found.
+// 0, 1,010 to 1,999 and the numbers above 10,000 are read in French; this is our choice, no source for the language says so.
+name = Kanembu
+alias = kanembou
+script = Latn
+numbers = fr
+status = unmeasured
+thousands = .
+
+[classes]
+V = a e ə i o u
+
+[pre]
+[’ʼ‘`] > '
+ǝ > ə
+â > a
+ê > e
+î > i
+ô > o
+û > u
+' > 0
+
+[map]
+a > a
+b > b
+c > t͡ʃ
+d > d
+e > e
+ə > ə
+f > f
+g > ɡ
+h > h
+i > i
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+o > o
+p > p
+r > r
+s > s
+t > t
+u > u
+w > w
+y > j
+z > z
+ch > ʃ
+sh > ʃ
+mb > mb
+nd > nd
+ng > ŋɡ
+nj > ɲd͡ʒ
+ny > ɲ
+n̰ > ɲ
+ŋ > ŋ
+v > v
+ɛ > ɛ
+ɔ > ɔ
+kh > x
+aa > aː
+ee > eː
+əə > əː
+ii > iː
+oo > oː
+uu > uː
+
+[stress]
+none
+
+[num]
+%spellout
+1: tulo
+2: yindi
+3: yaku
+4: diyəu
+5: uu
+6: araku
+7: tulur
+8: usku
+9: lar
+10: miyou[ >%n>]
+20: findi[ >%n>]
+30: fiyakku[ >%n>]
+40: fidiyəu[ >%n>]
+50: fiyu[ >%n>]
+60: fraku[ >%n>]
+70: fitilur[ >%n>]
+80: fisku[ >%n>]
+90: filar[ >%n>]
+100: miya[ >%n>]
+200: miya hindi[ >%n>]
+300: miya <<[ >%n>]
+1000: dubu[ >%n>]
+1010: =%none=
+2000: dubu hindi[ >%n>]
+3000: dubu <<[ >%n>]
+10001: =%none=
+%n
+1: tulo
+2: yindin
+3: yakun
+4: diyəun
+5: wuri
+6: arakun
+7: tuluri
+8: uskun
+9: lari
+10: =%spellout=

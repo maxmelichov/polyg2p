@@ -1,0 +1,31 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/it.tsv)
+1	La misura è di 5 ± 2 metri.	La misura è di cinque più o meno due metri.	rows pm
+1	Età ≥ 18 anni	Età maggiore o uguale a diciotto anni	rows ge
+1	Oggi ci sono −12 °C in montagna.	Oggi ci sono meno dodici gradi Celsius in montagna.	rows minus degc
+1	48 ÷ 6 = 8	quarantotto diviso sei uguale a otto	rows div eq
+1	La sala #7 è libera.	La sala numero sette è libera.	rows hash
+2	Consegna il 23/09.	Consegna il ventitré settembre.	rows date_form months
+2	Ci vediamo il 31/12 a Bari.	Ci vediamo il trentuno dicembre a Bari.	rows date_form months
+2	Firmato il 2026-12-05.	Firmato il cinque dicembre duemilaventisei.	rows date_form months
+3	Comincia alle 19:30.	Comincia alle diciannove e trenta.	rows time_form
+3	Il treno parte alle 14.05.	Il treno parte alle quattordici e cinque.	rows time_form time_cue
+3	Aperto dalle 14:00 alle 16:00.	Aperto dalle quattordici alle sedici.	rows time_full
+4	È uscita la versione 3.10.	È uscita la versione tre punto dieci.	rows dot
+4	Installa v2.4.1 adesso.	Installa v due punto quattro punto uno adesso.	rows dot
+4	Sono venute 25.000 persone.	Sono venute venticinquemila persone.	rows thousands
+5	Leggi le pagine 12-18.	Leggi le pagine da dodici a diciotto.	rows range
+5	Una carta in scala 1:25.000	Una carta in scala uno a venticinquemila	rows colon_scale
+5	La lastra misura 2 m × 3 m.	La lastra misura due metri per tre metri.	rows times_dim
+6	Pratica AB-4471-Z	Pratica a bi quattro quattro sette uno zeta	digits one by one; in pairs is heard too
+6	Vitamina B12	Vitamina bi dodici	rows dash
+7	Chiama lo 020 7946 0018.	Chiama lo zero due zero sette nove quattro sei zero zero uno otto.	digits one by one, as in src/codes.rs
+7	Tel. 333 1234567	Telefono tre tre tre uno due tre quattro cinque sei sette	rows abbr; digits one by one
+8	Apri note.txt di nuovo.	Apri note punto ti ics ti di nuovo.	rows dot
+8	Scrivi a anna@esempio.it.	Scrivi a anna chiocciola esempio punto it.	rows at dot
+8	Il percorso è /casa/log.	Il percorso è barra casa barra log.	rows slash
+9	Fattura 3,5 mln € in un anno.	Fattura tre virgola cinque milioni di euro in un anno.	rows million_abbr decimal
+9	Costa 2 mld € ogni anno.	Costa due miliardi di euro ogni anno.	rows million_abbr
+10	Via Roma n. 5	Via Roma numero cinque	rows number_abbr
+10	Aperto lun.-ven.	Aperto da lunedì a venerdì	rows weekdays range
+11	Resta solo 1 m².	Resta solo un metro quadrato.	rows sq2
+11	C'è 1 °C fuori.	C'è un grado Celsius fuori.	rows degc

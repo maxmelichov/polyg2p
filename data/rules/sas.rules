@@ -1,0 +1,158 @@
+// Sasak (Base Sasaq, Lombok), the Indonesian-like spelling with q.
+// Sources: D. Archangeli, P. Tanashur and J. Yip, "Sasak, Meno-Mené dialect", Journal of the IPA 50/1 (2020): letter table (a is ə at the end
+// of a word, e is e or ə, n is ɲ before c and j, q is ʔ), syllabic nasals, stress on the last syllable; Wikipedia "Sasak language"
+// (é e, è ɛ, ó o, ò ɔ of careful texts, final stress after Austin). Number words: E. Chan, "Numeral Systems of the World's Languages"
+// (Numeralbank copy), "Sasak".
+// L. E. Husnan (Kantor Bahasa NTB), "Ejaan Bahasa Sasak", Mabasan 6/2 (2012): e is written for e, ə and ɛ alike; i u are ɪ ʊ in a closed last syllable,
+// not before ʔ (bait, sidut, batur, but baliq, baluq); k at the end is k, ʔ is q. That proposal writes ɔ as ó, the linguists' ò: here ó is o, ò ɔ.
+// -k -m -n "my, your, his" after a consonant have a ə before them and leave the stress on the stem (sapaqk, rapatm, ndausn).
+// Which e is ə is not in the spelling ("idiosyncratic"): e is read ə before the last syllable and at the end of a word (bace, mate, Base), e in a
+// closed last syllable (jaket, balek). Texts that write è for every schwa get ɛ.
+name = Sasak
+alias = sasak sasaq sas-id
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+decimal = koma
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+E = p t k s h l r m n ŋ
+Q = p t k s l ʔ m
+K = p b t d k ɡ m n ŋ ɲ l r ɾ s h f x ʃ w j ʔ z ɟ t͡ʃ d͡ʒ t͡ɕ ħ ɣ q
+
+[map]
+a > a
+a > ə / _#
+e > ə
+e > e / _{C}+#
+é > e
+è > ɛ
+ê > ə
+i > i
+o > o
+ó > o
+ò > ɔ
+u > u
+á > a
+í > i
+ú > u
+ā > a
+ī > i
+ū > u
+b > b
+c > t͡ɕ
+d > d
+f > f
+g > ɡ
+h > h
+j > d͡ʑ
+k > k
+kh > x
+l > l
+m > m
+n > n
+n > ŋ / _k
+n > ɲ / _c | _j
+ng > ŋ
+ngg > ŋ ɡ
+ny > ɲ
+p > p
+q > ʔ
+r > r
+s > s
+sy > ʃ
+t > t
+v > f
+w > w
+x > k s
+y > j
+z > z
+ʼ > ʔ
+- > 0
+
+[final]
+i > ɪ / _{E}#
+u > ʊ / _{E}#
+ˈi > ˈɪ / _{E}#
+ˈu > ˈʊ / _{E}#
+// my, your, his after a consonant
+0 > ə / [aeiouəɛɔ]{Q}_[kmn]# | [aeiouəɛɔ]ŋ_[mn]#
+// a nasal before a stop at the start of a word is a syllable of its own (mpaq, mbah, ngkah)
+m > m̩ / #_[pb]
+n > n̩ / #_[td]
+ŋ > ŋ̩ / #_[kɡ]
+ɲ > ɲ̩ / #_(t͡ɕ|d͡ʑ)
+
+[stress]
+final
+
+[clitics]
+siq leq sik lek saq
+
+[num]
+0: nol
+1: sekéq
+2: due
+3: telu
+4: mpat
+5: lime
+6: nem
+7: pituq
+8: baluq
+9: siwaq
+10: sepulu
+11: solas
+12: >> olas
+20: due pulu
+21: selikur
+22: >> likur
+30: << pulu[ >>]
+50: seket[ >>]
+60: << pulu[ >>]
+100: satus[ >>]
+200: satak[ >>]
+300: << ratus[ >>]
+1000: siu[ >>]
+2000: << siu[ >>]
+1000000: sejuta[ >>]
+2000000: << jute[ >>]
+
+[words]
+// the schwa of the last syllable
+nem nˈəm
+seket səkˈət
+dengan dəŋˈan
+
+[symbols]
+% = persén
+& = kance
+
+[letters]
+a = a
+b = be
+c = t͡ʃe
+d = de
+e = e
+f = ef
+g = ɡe
+h = ha
+i = i
+j = d͡ʒe
+k = ka
+l = el
+m = em
+n = en
+o = o
+p = pe
+q = ki
+r = er
+s = es
+t = te
+u = u
+v = fe
+w = we
+x = eks
+y = je
+z = zet

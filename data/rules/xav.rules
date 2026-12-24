@@ -1,0 +1,137 @@
+// Xavante (A'uwẽ; Mato Grosso, Brazil), both spellings: the one of Hall, McLeod and Mitchell (Bible) and the Salesian one of Lachnitt.
+// Sources: E. V. R. Marques, "Empréstimos linguísticos do português na língua xavante" (Humanidades & Inovação 10/15, 2023), tables 1 and 2: letter = phoneme for both spellings;
+// Wikipedia "Xavante language": sounds and variants after McLeod 1974.
+// The spellings differ in three sounds: â or ö is ə, s or ts s, z or dz z; y (ɨ) is in the first only. é is ɛ, e e, o ɔ, ô o, ' ʔ, nh ɲ.
+// p and t are aspirated before a vowel or r. ẽ and õ are ɛ̃ and ɔ̃ (McLeod). s and z are also heard as tʃ, ts and dʒ, dz, by free variation: not written.
+// Vowel length is not in the spelling. No stress mark: no rule found.
+// A vowel after m n nh mr is nasal, written or not (Portuguese Wikipedia "Língua aquém", after McLeod and Mitchell, "Aspectos da língua xavante"; the online "Gramática", chapter
+// "Pronúncia", https://damarowahutu.github.io/gramatica/). It also says that ĩ at the beginning of a word is an oral i in the official spelling (the one with ö ts dz), where the nasal
+// one has a line below, and nasal in the other spelling: a word with ö, ts or dz is taken for the first.
+// Numbers: 1 to 3 (the same two); above that Portuguese is preferred, says the Gramática.
+name = Xavante
+alias = xavánte chavante shavante a'uwẽ akwe-xavante xav-br
+script = Latn
+status = unmeasured
+decimal = vírgula
+numbers = pt
+minus = ménos
+apostrophe = ʼ
+
+[classes]
+// vowels that turn nasal after m n nh mr
+O = a e ɛ i ɔ o
+N = ã ɛ̃ ɛ̃ ĩ ɔ̃ ɔ̃
+V = a ã e é ẽ i ĩ o ô õ ö â u y r ɛ ɔ
+
+[pre]
+[’ʼ‘`ʔꞌ] > '
+// ĩ with a line below is always nasal
+ĩ̱ > Ĩ
+ĩ̲ > Ĩ
+̱ > 0
+̲ > 0
+ĩ > i / #_{*}*(ö|ts|dz)
+
+[map]
+a > a
+ã > ã
+á > a
+â > ə
+ö > ə
+ë > ə
+e > e
+ê > e
+é > ɛ
+ẽ > ɛ̃
+i > i
+í > i
+ĩ > ĩ
+Ĩ > ĩ
+o > ɔ
+ó > ɔ
+ô > o
+õ > ɔ̃
+u > u
+ú > u
+ũ > ũ
+y > ɨ
+b > b
+d > d
+dz > z
+h > h
+m > m
+n > n
+nh > ɲ
+p > p
+p > pʰ / _{V}
+r > ɾ
+s > s
+t > t
+t > tʰ / _{V}
+ts > s
+w > w
+z > z
+' > ʔ
+- > 0
+// letters of Portuguese names
+c > k
+c > s / _[ei]
+ç > s
+f > f
+g > ɡ
+j > ʒ
+k > k
+l > l
+q > k
+v > v
+x > ʃ
+
+[post]
+{O} > {N} / (m|n|ɲ|mɾ)_
+
+[stress]
+none
+
+[words]
+// Portuguese signs, as in Brazil
+cénto sˈẽtu
+vírgula vˈiɾɡula
+ménos mˈenus
+pôr poɾ
+
+[symbols]
+% = pôr cénto
+
+[num]
+%main
+1: mitsi
+2: maparane
+3: tsi'ubdatõ
+[letters]
+// the Portuguese names of the letters
+a = a
+b = be
+c = se
+d = de
+e = ɛ
+f = ɛfi
+g = ʒe
+h = aɡa
+i = i
+j = ʒɔta
+k = ka
+l = ɛli
+m = emi
+n = eni
+o = ɔ
+p = pe
+q = ke
+r = ɛxi
+s = ɛsi
+t = te
+u = u
+v = ve
+w = dabliu
+x = ʃis
+y = ipsilõ
+z = ze

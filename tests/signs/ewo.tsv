@@ -1,0 +1,8 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/ewo.tsv; number words: data/rules/ewo.rules)
+1	3 & 5	lɛ́ e tán	rows amp
+2	15/03/2026	awóm e tán ngɔn lála tɔyina íbɛ e məwóm mə́bɛ e saman	rows date_order date_form months
+2	Date: 25/12	Date: məwóm mə́bɛ e tán ngɔn awóm ai bɛ̌	rows date_order date_form months
+2	18/01	awóm e m̀mwom ngɔn osú	rows date_order date_form months
+2	20/07/1998	məwóm mə́bɛ ngɔn zamgbála tɔyina e mintɛt ibu e məwóm ébūn e m̀mwom	rows date_order date_form months
+9	5 €	tán əró	rows eur
+9	20 €	məwóm mə́bɛ əró	rows eur

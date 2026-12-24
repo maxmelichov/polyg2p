@@ -1,0 +1,11 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/ug.tsv; number words: data/rules/ug.rules)
+1	7 + 8 = 15	يەتتە قوشۇ سەككىز تەڭ ئون بەش	rows plus eq
+1	25%	يىگىرمە بەش پىرسەنت	rows percent
+1	50%	ئەللىك پىرسەنت	rows percent
+1	5 × 3	بەش كۆپەيتىش ئۈچ	rows times
+1	−12 °C	مىنۇس ئون ئىككى سېلسىيە گرادۇس	rows minus degc
+1	#7	نومۇر يەتتە	rows hash
+4	3.5	ئۈچ پۈتۈن بەش	rows decimal
+4	12.7	ئون ئىككى پۈتۈن يەتتە	rows decimal
+9	5 €	بەش ياۋرو	rows eur
+9	20 €	يىگىرمە ياۋرو	rows eur

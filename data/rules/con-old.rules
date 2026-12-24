@@ -1,0 +1,66 @@
+// Cofán (A'ingae; Ecuador, Colombia) in the older spelling of the printed texts (R. Borman, 1962; the New Testament): u = [ɨ], o = [o], c qu = [k], cc qqu = [kʰ],
+// pp tt tss cch aspirated. The community's present spelling, where u is [o] and û [ɨ], is con.rules: a text with cc, qqu, pp, tt, tss or c before a o u is in this one.
+// [pre] writes the word in the present spelling; the sounds, nasal vowels, stress and numbers are those of con.rules.
+// Source: es.wikipedia "Idioma cofán" (table of both spellings with IPA).
+name = Cofán (Borman spelling)
+alias = con-borman cofan-old
+script = Latn
+status = unmeasured
+numbers = es-419
+include = con
+
+[classes]
+v = a e i o u û á é í ó ú û́
+
+[pre]
+u > û
+û > u / q_
+ú > û́
+o > u
+ó > ú
+cch > chh
+tss > tsh
+cc > kh
+qqu > kh
+pp > ph
+tt > th
+
+[map]
+// an accented u, û with the stress
+û́ > ˈɨ
+
+[num]
+// the number words of con.rules in this spelling
+%card
+0: cero
+1: faeʼcco
+2: ccoangiʼcco
+3: ccoanifaeʼcco
+4: ccattofayiʼcco
+5: faefayiʼcco
+6: ccafaiseyiʼcco
+7: ccafaiseyi ccoangiʼcco
+8: ccafaiseyi ccoanifaeʼcco
+9: ccafaiseyi ccattofayiʼcco
+10: tivepaʼcco
+11: chonga >%b> paʼcco
+20: tsuttepaʼcco
+21: ccoangiʼ chonga >%b> paʼcco
+30: ccoanifae chonga[ >%b> paʼcco]
+40: ccattofayi chonga[ >%b> paʼcco]
+50: faefayiʼ chonga[ >%b> paʼcco]
+60: ccafaiseyi chonga[ >%b> paʼcco]
+70: ccafaiseyi ccoangiʼcco chonga[ >%b> paʼcco]
+80: ccafaiseyi ccoani chonga[ >%b> paʼcco]
+90: ccafaiseyi ccattofayiʼ chonga[ >%b> paʼcco]
+100: =%none=
+%b
+1: faeʼcco
+2: ccoangi
+3: ccoanifae
+4: ccattofayi
+5: faefayiʼ
+6: ccafaiseyi
+7: ccafaiseyi ccoangiʼ
+8: ccafaiseyi ccoanifaeʼ
+9: ccafaiseyi ccattofayiʼ

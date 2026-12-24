@@ -1,6 +1,8 @@
 // Aghul, Cyrillic orthography of 1990 (Tpig dialect).
-// Sources: Wikipedia "Aghul language" (inventory), letter chart of Omniglot (letter values), Russian "Агульский язык" (stress: usually the
-// second syllable, sometimes the first); numbers: Omniglot (after Mazanaev 2012; 1957 агъзурна ярчӏувершна гӏуьфцӏурна ерид is its example).
+// Sources: Wikipedia "Aghul language" (inventory), the Intercontinental Dictionary Series (ids.clld.org, CC BY 4.0),
+// "Aghul" (letters beside sounds, numbers), Russian "Агульский язык" (stress: usually the
+// second syllable, sometimes the first); numbers after 20 (къанна): E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy).
+// From 30 on only 100 and 1000 have words.
 // Doubled letters are the strong (long) consonants, къ is qː. The palochka alone and гӏ are ʕ, after a vowel it is pharyngealised.
 // Aspiration of the plain stops is not written.
 // The palochka is accepted as Ӏ ӏ, Latin I i l, Ukrainian і, | and 1.
@@ -84,6 +86,14 @@ HC = а е о р с х у к м т н а е о у
 чч > t͡ʃː
 чӏ > t͡ʃʼ
 шш > ʃː
+// dento-labialised hushing sounds of Burshag and Arsug
+жъ > ʒʷ
+джъ > d͡ʒʷ
+чъ > t͡ʃʷ
+ччъ > t͡ʃʷː
+чӏъ > t͡ʃʷʼ
+шъ > ʃʷ
+шшъ > ʃʷː
 ъ > ʔ
 ь > 0
 ӏ > ʕ
@@ -111,6 +121,10 @@ HC = а е о р с х у к м т н а е о у
 [stress]
 2
 
+[words]
+// the Russian word for the decimal sign: я is ja here, not the front vowel
+запятая zapjatˈaja
+
 [num]
 %main
 0: нул
@@ -118,52 +132,48 @@ HC = а е о р с х у к м т н а е о у
 2: ӏуд
 3: хьибуд
 4: якьуд
-5: гӏуьфуд
+5: гӏифуд
 6: ерхьид
 7: ерид
 8: муяд
-9: ерчӏуд
-10: йицӏуд
+9: йарчӏуд
+10: ицӏуд
 11: цӏесад
 12: цӏеӏуд
 13: цӏехьибуд
 14: цӏеякьуд
-15: цӏегӏуьфуд
+15: цӏегӏифуд
 16: цӏеерхьид
 17: цӏеерид
 18: цӏемуяд
-19: цӏеерчӏуд
+19: цӏейарчӏуд
 20: къад
 21/20: къанна >>
-30: хьибцӏур[на >>]
-40: ягъцӏур[на >>]
-50: гӏуьфцӏур[на >>]
-60: ерхьцӏур[на >>]
-70: ярцӏур[на >>]
-80/20: якьукъад
-81/20: якьукъанна >>
-90/20: якьукъанна >>
-100: верш[на >>]
-200: <%attr<верш[на >>]
-1000: агъзур[на >>]
-2000: <%attr< агъзур[на >>]
-1000000: миллион[на >>]
-2000000: <%attr< миллион[на >>]
-// before a noun and in the hundreds: ӏуверш, хьибу агъзур
-%attr
-1: са
-2: ӏу
-3: хьибу
-4: якьу
-5: гӏуьфу
-6: ерхьи
-7: ери
-8: му
-9: ярчӏу
-10: =%main=
+30: =%none=
+100: верш
+101: =%none=
+1000: агъзур
+1001: =%none=
 
 [symbols]
 % = процент
 + = плюс
 € = евро
 $ = доллар
+
+[units]
+// words: no source found for this language, borrowed: the Russian words, as is the practice in the country
+km = километр
+км = километр
+m = метр
+м = метр
+cm = сантиметр
+см = сантиметр
+mm = миллиметр
+мм = миллиметр
+kg = килограмм
+кг = килограмм
+g = грамм
+г = грамм
+l = литр
+л = литр

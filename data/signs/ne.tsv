@@ -1,0 +1,54 @@
+# Nepali (ne). `{}` = place of the number. CLDR = CLDR 48 ne.xml; newiki = Nepali Wikipedia (first part of the dump 2026-12). "program" = the word the program says today; no other source read.
+pm	जोड घटाउ	names of the two operations	CLDR annotation
+ge	{} भन्दा ठुलो वा बराबर	said after the number	CLDR annotation
+le	{} भन्दा कम वा बराबर	said after the number	CLDR annotation
+gt	{} भन्दा बढी	said after the number; CLDR भन्दा ठुलो	newiki "१६,००० भन्दा बढी"; CLDR annotation
+lt	{} भन्दा कम	after the number	CLDR annotation
+ne	बराबर छैन		CLDR annotation
+approx	लगभग	before the number; also करिब	newiki "लगभग ३०,००० वर्ष"
+times	गुणा		program
+times_dim	गुणा	no example with the word found: doubtful	program
+div	भाग		program
+eq	बराबर		program
+plus	प्लस		program
+minus	माइनस		newiki "माइनस १४"
+hash	नम्बर		newiki "वडा नम्बर ४"
+percent	प्रतिशत		program
+permille	प्रति हजार {}		CLDR annotation; newiki "प्रति हजार ६४ जना"
+degc	डिग्री सेल्सियस		program
+degf	डिग्री फरेनहाइट		CLDR units ne
+deg	डिग्री		program
+at	एट		program
+amp	र		program
+slash	स्ल्यास	CLDR स्ल्याश	CLDR annotation
+underscore	अन्डरस्कोर	CLDR तल्लो भागको रेखा	program
+dot	डट		program
+dash	-	silent	
+colon_scale	unknown		
+colon_score	-	the two numbers alone; no source for a word	
+range	{} देखि {}	then सम्म	newiki "२०५८ देखि २०६८ सम्म"
+range_date	{} देखि {}	then सम्म	newiki "२०५८ देखि २०६८ सम्म"
+sq2	वर्ग मिटर		program
+cube	घन मिटर		program
+decimal	दशमलव		program
+thousands	,		CLDR numbers ne
+date_order	ymd	short date yy/M/d; 23/09 can only be day and month	CLDR dates ne
+date_form	[{year} ]{month} {d}		CLDR dates ne (long)
+months	जनवरी;फेब्रुअरी;मार्च;अप्रिल;मे;जुन;जुलाई;अगस्ट;सेप्टेम्बर;अक्टोबर;नोभेम्बर;डिसेम्बर	for the years of our era; 2036 to 2109 are years of Bikram Sambat and get its months (src/days.rs)	CLDR dates ne
+weekdays	सोम=सोमबार;मङ्गल=मङ्गलबार;बुध=बुधबार;बिहि=बिहिबार;शुक्र=शुक्रबार;शनि=शनिबार;आइत=आइतबार		CLDR dates ne
+time_full	{h} बजे		newiki "विहान ७ बजे"
+time_form	{h} बजेर {m} मिनेट		newiki "१२ बजेर १० मिनेट"
+time_zero	unknown		
+hour_word	बजे		newiki "११:१५ बजे"
+duration_form	unknown		
+half	आधा		program
+quarter	unknown		
+threequarter	तीन चौथाई		program
+number_abbr	नं.=नम्बर		newiki "वडा नं. १२"
+abbr	ई.पू.=ईसा पूर्व;वि.सं.=विक्रम संवत्;कि.मी.=किलोमिटर;रु.=रुपैयाँ		CLDR eras, units, currencies ne; वि.सं.: O
+million_abbr	bn=अरब	M: ten lakhs, no single word; the number itself changes (1.5M = 15 lakhs)	CLDR numbers ne (long)
+ext_said	unknown		
+range_cue	पृष्ठ;अध्याय;पाना		ordinary word of the language
+ratio_cue	अनुपात		newiki "यौन अनुपात"
+date_cue	मिति		ordinary word of the language
+time_cue	बिहान;दिउँसो;साँझ;राति		newiki "बिहान ११:१५ बजे"

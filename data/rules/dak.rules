@@ -1,7 +1,7 @@
 // Dakota (Santee-Sisseton and Yankton) in the modern spelling (č š ž ȟ ǧ ŋ, ph th kh čh) and in Riggs' (ć ś ź ḣ ġ ƞ, ḳ ṗ ṭ
 // for the ejectives). Built on lkt.rules; Dakota has d where Lakota has l, and hd, bd without a vowel between.
-// Letter values written from general knowledge on top of lkt.rules, no source on Dakota opened; checked against the dev
-// part of dak_wikt.
+// Letter values on top of lkt.rules: Wikipedia "Dakota language" (tables of the consonants with their letters, five oral and three nasal vowels, clusters
+// of the dialects); checked against the dev part of dak_wikt.
 // Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Dakota" (A. R. Taylor), and the
 // Wiktionary number module: aké- in the teens, sáŋm in 21 to 99 and after hundreds. From 1,000,000 on the digits are
 // read.
@@ -9,6 +9,7 @@ name = Dakota
 alias = dakota
 script = Latn
 thousands = ,
+numbers = en-us
 include = lkt
 status = indicative
 apostrophe = ʼ

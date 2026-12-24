@@ -1,0 +1,133 @@
+// Wounaan, Waunana (Wounmeu; Chocó, Colombia, and Darién, Panama) in its two spellings. Common: j = [h], h = [ʔ], k, rr = [r], r = [ɾ], ch, doubled vowels long,
+// a tilde = nasal vowel, ë = [ɪ], ö = [ʊ], ä = [ɤ]. Aspirated stops: ph th kh of the texts, p' t' k' of the book of 1995. ʉ of the texts, ʌ of the book = [ɯ];
+// ʉ̈ (ʌ̈) is a slightly lower [ɯ], one sound with it for many speakers: [ɯ]. b d g are voiceless at the end of a word, ch is [ʃ] there.
+// Stress on the last syllable when it is closed or long, else on the last but one.
+// Sources: R. Binder, P. L. Harms and C. Peña Ismare, "Vocabulario ilustrado wounmeu - español - epena pedee" II (1995; in Spanish: "El alfabeto de wounmeu", letter by
+// letter); Murillo Miranda and Marín Esquivel, "Notas sobre la fonología del waunana de Panamá" (Lengua y Literatura 8-1, 2022: sounds, stress);
+// es.wikipedia "Idioma wounaan" (sounds).
+// ʉ for ʌ is read from the place of the letters (the pronoun pʌ, pʉ; the foot bʌ̈, bʉ̈).
+// Numbers: 1 to 5 native, from 6 on Spanish, as most speakers count (the older sums of hands, feet and bodies go to 100): R. Binder in Numeralbank's copy of Chan's "Numeral Systems of the World's Languages",
+// "Waunana" (https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Waunana.htm), its phonetic letters put into this spelling.
+name = Wounaan
+alias = waunana wounmeu woun-meu noanama noa-co noa-pa
+script = Latn
+thousands = .
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+v = a e i o u ʉ ã ẽ ĩ õ ũ ä ë ö á é í ó ú
+V = a e i o u ɯ ɤ ɪ ʊ ã ẽ ĩ õ ũ ɯ̃ ɤ̃ ɪ̃ ʊ̃ ː
+C = p t k pʰ tʰ kʰ b d ɡ ʔ t͡ʃ ʃ s h m n l ɾ r j w f
+K = p t k pʰ tʰ kʰ b d ɡ ʔ t͡ʃ ʃ s h m n l ɾ r f
+
+[pre]
+[ꞌʔ‘] > ʼ
+ʌ > ʉ
+
+[map]
+a > a
+á > ˈa
+ã > ã
+aa > aː
+ãa > ãː
+ãã > ãː
+ä > ɤ
+ää > ɤː
+äa > ɤː
+e > e
+é > ˈe
+ẽ > ẽ
+ee > eː
+ẽe > ẽː
+ẽẽ > ẽː
+ë > ɪ
+ëë > ɪː
+ëe > ɪː
+i > i
+í > ˈi
+ĩ > ĩ
+ii > iː
+ĩi > ĩː
+ĩĩ > ĩː
+o > o
+ó > ˈo
+õ > õ
+oo > oː
+õo > õː
+õõ > õː
+ö > ʊ
+öö > ʊː
+öo > ʊː
+u > u
+ú > ˈu
+ũ > ũ
+uu > uː
+ũu > ũː
+ũũ > ũː
+ü > w
+ʉ > ɯ
+ʉ́ > ˈɯ
+ʉ̃ > ɯ̃
+ʉ̈ > ɯ
+ʉʉ > ɯː
+ʉ̃ʉ > ɯ̃ː
+ʉ̃ʉ̃ > ɯ̃ː
+ʉ̈ʉ > ɯː
+ʉ̈ʉ̈ > ɯː
+b > b
+b > p / _#
+c > k
+c > s / _[eiéí]
+ch > t͡ʃ
+ch > ʃ / _#
+d > d
+d > t / _#
+f > f
+g > ɡ
+g > k / _#
+h > ʔ
+j > h
+k > k
+kh > kʰ
+kʼ > kʰ
+l > l
+ll > j
+m > m
+n > n
+ñ > ɲ
+p > p
+ph > pʰ
+pʼ > pʰ
+qu > k / _[eiéí]
+q > k
+r > ɾ
+rr > r
+s > s
+t > t
+th > tʰ
+tʼ > tʰ
+v > b
+w > w
+x > ks
+y > j
+z > s
+ʼ > 0
+
+[stress]
+penult / _{C}*(a|e|i|o|u|ɯ|ɤ|ɪ|ʊ|ã|ẽ|ĩ|õ|ũ|ɯ̃)#
+last
+
+[words]
+// Spanish "and"
+y i
+
+[num]
+%card
+1: dau hãb
+2: dau numí
+3: dau thãrjup
+4: dau jayap
+5: jua hãb
+6: =%none=

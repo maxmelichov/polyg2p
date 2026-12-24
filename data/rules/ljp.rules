@@ -1,0 +1,128 @@
+// Lampung Api (Pesisir, dialect A; southern Sumatra), Latin letters after the Indonesian model.
+// Sources: D. F. Walker, "A grammar of the Lampung language: the Pesisir dialect of Way Lima" (NUSA 2, 1976: sounds, vowels, stress, clitics);
+// Wikipedia "Lampung language" (Latin spelling as in Indonesian, r-sound, long consonants, stress); Indonesian Wikipedia "Bahasa Lampung Api"
+// and "Bahasa Komering" (words in current spelling, numerals); Chan's "Numeral Systems of the World's Languages" (Numeralbank copy) and ABVD
+// (CC BY), "Lampung Api": transcribed numerals, final k.
+// One back fricative is written gh, kh or r (ghua, khua, rua "two"): ɣ. e is ə, in the last syllable, where ə does not stand, ɛ. The spelling
+// has k both for a last k and a last ʔ: ʔ is the commoner one. Stress on the last syllable.
+// 0 is read in Indonesian; this is our choice, no source for the language says so.
+name = Lampung Api
+alias = lampung pesisir ljp-id
+script = Latn
+numbers = id
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+C = b c d f g h j k l m n p q r s t v w x y z ʼ
+
+[map]
+a > a
+e > ə
+e > ɛ / _{C}*(#|-)
+é > ɛ
+è > ɛ
+i > i
+o > ɔ
+u > u
+b > b
+bb > bː
+c > t͡ʃ
+cc > t͡ʃː
+d > d
+dd > dː
+f > f
+g > ɡ
+gg > ɡː
+gh > ɣ
+h > h
+j > d͡ʒ
+jj > d͡ʒː
+k > k
+k > ʔ / _# | _-
+kk > kː
+kh > ɣ
+l > l
+ll > lː
+m > m
+mm > mː
+n > n
+n > ŋ / _k
+n > ɲ / _[cj]
+nn > nː
+ng > ŋ
+ngg > ŋ ɡ
+ny > ɲ
+p > p
+pp > pː
+q > k
+q > ʔ / _# | {C}_ | _{C}
+r > ɣ
+s > s
+sy > s
+t > t
+tt > tː
+v > f
+w > w
+x > k s
+y > j
+z > z
+ʼ > ʔ
+- > 0
+i > j / [auo]_(#|-)
+u > w / a_(#|-)
+
+[stress]
+final
+
+[clitics]
+di si ki ghadu wat mak ku mu ni
+
+[num]
+1: sai
+2: ghua
+3: telu
+4: pak
+5: lima
+6: enom
+7: pitu
+8: walu
+9: siwa
+10: puluh
+11: sebelas
+12: >> belas
+20: << puluh[ >>]
+100: seghatus[ >>]
+200: << ghatus[ >>]
+1000: seghibu[ >>]
+2000: << ghibu[ >>]
+1000000: sangjuta[ >>]
+2000000: << juta[ >>]
+
+[letters]
+a = a
+b = be
+c = t͡ʃe
+d = de
+e = e
+f = ef
+g = ɡe
+h = ha
+i = i
+j = d͡ʒe
+k = ka
+l = el
+m = em
+n = en
+o = o
+p = pe
+q = ki
+r = er
+s = es
+t = te
+u = u
+v = fe
+w = we
+x = eks
+y = je
+z = zet

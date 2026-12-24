@@ -1,0 +1,91 @@
+// Fasu or Namo Me (Southern Highlands Province, Papua New Guinea), the spelling of the New Testament.
+// Source: J. May and E. Loeweke, "Fasu grammar" (Workpapers in Papua New Guinea Languages 27, 1980, section 2.1: all sixteen letters with an English key word each).
+// Key words: i keep, e able, a father, u boot, o port; p t k as in sport, stop, skin; s before o and u as in short; r is l at the beginning of a word and ɾ inside it.
+// High tone (acute) and nasal vowels (a mark below in the grammar) are hardly ever written in the texts: accents are dropped, no tone or nasal sign is set.
+// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Fasu
+alias = fasu namo-me namome kaibu
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[pre]
+á > a
+é > e
+í > i
+ó > o
+ú > u
+ā > a
+ē > e
+ī > i
+ō > o
+ū > u
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+f > f
+h > h
+k > k
+m > m
+n > n
+p > p
+r > ɾ
+r > l / #_
+s > s
+s > ʃ / _[ou]
+t > t
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+b > b
+c > k
+d > d
+g > ɡ
+j > d͡ʒ
+l > l
+q > k
+v > v
+x > ks
+z > z
+
+[stress]
+none
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

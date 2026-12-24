@@ -1,0 +1,139 @@
+// Malvi (Ujjain, Indore, Dewas; western Madhya Pradesh), in Devanagari.
+// Sources: "मालवी: एक भाषाशास्त्रीय अध्ययन" (in Hindi, 1960; archive.org in.ernet.dli.2015.428587), pages 76 to 83: ऐ औ are said as ए ओ, ऋ is रि, श ष are स, क्ष is छ, ढ़ is ड़,
+// ण and ळ are sounds of their own (गाल cheek, गाळ insult), the last inherent vowel is lost (घर, काम्, धाम्); "Numeral Systems of the World's Languages" (E. Chan), "Malvi" (2013): the numbers.
+// The letters not named here, the loss of the inherent vowel at the end and between VC and CV, and the way of writing it are those of raj.rules (as in Hindi).
+// Lost aspiration (भी said बी), h between vowels and ब for व are written as they are said, or not at all: nothing is changed here. No source for the stress.
+name = Malvi
+alias = malvi mup-in
+script = Deva
+status = unmeasured
+include = raj
+thousands = ,
+numbers = hi
+
+[classes]
+// h stays after the inherent vowel, unlike in raj
+HL = ‡
+
+[map]
+ऐ > eː
+ै > eː
+औ > oː
+ौ > oː
+ऋ > ɾɪ
+ढ़ > ɽ
+ढ़ > ɽə / _~{S}
+क्ष > t͡ʃʰ
+क्ष > t͡ʃʰə / _~{S}
+
+[stress]
+none
+
+[num]
+// the numbers of the source; 31 to 39, 41 to 49 and so on, which it leaves out, are those of raj.rules
+0: सून्य
+1: एक
+2: दो
+3: तीन
+4: चार
+5: पांच
+6: छै
+7: सात
+8: आठ
+9: नो
+10: दस
+11: ग्यारा
+12: बारा
+13: तेरा
+14: चवदा
+15: पाँदरा
+16: सोळा
+17: सतरा
+18: अठारा
+19: गणीस
+20: बीस
+21: एक्कीस
+22: बावीस
+23: तेवीस
+24: चोवीस
+25: पच्चीस
+26: छब्बीस
+27: सत्तावीस
+28: अट्ठावीस
+29: गणतीस
+30: तीस
+31: इकतीस
+32: बत्तीस
+33: तेतीस
+34: चौतीस
+35: पैंतीस
+36: छत्तीस
+37: सैंतीस
+38: अड़तीस
+39: उन्ताळीस
+40: चाळीस
+41: इकताळीस
+42: बयाळीस
+43: तियाळीस
+44: चौवाळीस
+45: पैंताळीस
+46: छियाळीस
+47: सैंताळीस
+48: अड़ताळीस
+49: गुणचास
+50: पचास
+51: इक्यावन
+52: बावन
+53: तिरेपन
+54: चौपन
+55: पचपन
+56: छप्पन
+57: सत्तावन
+58: अट्ठावन
+59: गुणसठ
+60: साठ
+61: इकसठ
+62: बासठ
+63: तिरेसठ
+64: चौसठ
+65: पैंसठ
+66: छियासठ
+67: सड़सठ
+68: अड़सठ
+69: गुणहत्तर
+70: सत्तर
+71: इकहत्तर
+72: बहत्तर
+73: तिहत्तर
+74: चौहत्तर
+75: पचहत्तर
+76: छिहत्तर
+77: सतहत्तर
+78: अठहत्तर
+79: गुणियासी
+80: अस्सी
+81: इक्यासी
+82: बयासी
+83: तेरासी
+84: चौरासी
+85: पचासी
+86: छियासी
+87: सत्यासी
+88: अठ्यासी
+89: नवासी
+90: नोब्बे
+91: इक्याणवै
+92: बाणवै
+93: तेराणवै
+94: चौराणवै
+95: पचाणवै
+96: छियाणवै
+97: सत्ताणवै
+98: अट्ठाणवै
+99: निन्याणवै
+100: << सौ[ >>]
+1000: << हज्जार[ >>]
+100000: << लाख[ >>]
+10000000: << करोड़[ >>]
+1000000000: << अरब[ >>]
+100000000000: << खरब[ >>]

@@ -1,0 +1,11 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/ve.tsv; number words: data/rules/ve.rules)
+1	7 + 8 = 15	sumbe u ṱanganya malo i lingana na fumi na ṱhanu	rows plus eq
+1	25%	mahumi mavhili na ṱhanu phesenthe	rows percent
+1	50%	mahumi maṱanu phesenthe	rows percent
+1	3 & 5	raru na ṱhanu	rows amp
+4	3,5	raru phoindi ṱhanu	rows decimal
+4	12,7	fumi na mbili phoindi sumbe	rows decimal
+5	12-18	fumi na mbili u ya kha fumi na malo	rows range
+5	3-5	raru u ya kha ṱhanu	rows range
+9	5 €	ṱhanu yuro	rows eur
+9	20 €	mahumi mavhili yuro	rows eur

@@ -1,0 +1,131 @@
+// Tucano (Vaupés, Colombia, and Rio Negro, Brazil), the trade language of the region.
+// Colombian spelling: c qu = [k], cj pj tj = [kʰ pʰ tʰ], j = [h], ñ = [ɲ], y = [j], ʉ = [ɨ], ꞌ = [ʔ]; the Brazilian one writes k, h, kh. e o are open [ɛ ɔ].
+// r after a, o, u, ʉ is a flap like l [ɺ], else [ɾ]. The tilde marks nasal vowels, and vowels after m n ñ are nasal; g before a nasal vowel is [ŋ].
+// The acute (or circumflex) marks a high tone: shown as ˥ where written. A first vowel of low tone before p t c s ends in a breath: pacʉ [pahkɨ].
+// Hidden: tone where the accent is left out; b d g begin with a slight nasal at the start of a word or after a nasal vowel.
+// Sources: B. Welch and B. West, "Ortografía" in "Folclor indígena de Colombia" 2 (1976; https://archive.org/details/rosettaproject_tuo_ortho-1); https://pt.wikipedia.org/wiki/L%C3%ADngua_tucano (table of letters
+// and sounds, accents). Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Tucano.htm: Tucano one to five and ten (they need a classifier, here the one for things like pots), Spanish for the rest, as speakers do.
+name = Tucano
+alias = tukano tucana yepâ-masa
+script = Latn
+thousands = .
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ always
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[classes]
+M = a ɛ i ɔ u ɨ
+N = ã ɛ̃ ĩ ɔ̃ ũ ɨ̃
+
+[pre]
+[ꞌʔ‘’'] > ʼ
+[ɨ] > ʉ
+ê > é
+â > á
+î > í
+ô > ó
+û > ú
+cu > cw / _[aeiáéíãẽĩ]
+
+[map]
+a > a
+á > a˥
+ã > ã
+ã́ > ã˥
+e > ɛ
+é > ɛ˥
+ẽ > ɛ̃
+ẽ́ > ɛ̃˥
+i > i
+í > i˥
+ĩ > ĩ
+ĩ́ > ĩ˥
+o > ɔ
+ó > ɔ˥
+õ > ɔ̃
+ṍ > ɔ̃˥
+u > u
+ú > u˥
+ũ > ũ
+ṹ > ũ˥
+ʉ > ɨ
+ʉ́ > ɨ˥
+ʉ̃ > ɨ̃
+ʉ̃́ > ɨ̃˥
+p > p
+pj > pʰ
+ph > pʰ
+t > t
+tj > tʰ
+th > tʰ
+c > k
+cj > kʰ
+c > s / _[eiéí]
+k > k
+kh > kʰ
+q > k
+qu > k / _[eiéíẽĩ]
+b > b
+d > d
+g > ɡ
+gu > ɡ / _[eiéí]
+g > ŋ / _[ãẽĩõũʉ]̃
+g > ŋ / _[ãẽĩõũ]
+m > m
+n > n
+ñ > ɲ
+s > s
+j > h
+h > h
+r > ɾ
+r > ɺ / [aouʉáóúãõũ]_
+w > w
+y > j
+ʼ > ʔ
+- > 0
+// letters of Spanish names
+f > f
+l > l
+ll > j
+v > b
+x > ks
+z > s
+â > a
+à > a
+ä > a
+ê > ɛ
+è > ɛ
+ô > ɔ
+ò > ɔ
+ö > ɔ
+ü > u
+
+[post]
+{M} > {N} / [mnɲ]_
+{M} > {M}h / #[ptkbdɡmnɲshwjɾ]?_[ptks]
+
+[stress]
+none
+
+[num]
+%card
+1: niꞌcã́rʉ̃
+2: pʉárʉ
+3: iꞌtiárʉ
+4: baꞌpáritiseparʉ
+5: niꞌcã́mocʉseparʉ
+10: pʉámocʉseparʉ
+[words]
+// Spanish words of the signs, American sounds; the letters es keep them apart from words of the language
+esciento sjento
+espor poɾ
+// Spanish "and"
+y i
+
+[symbols]
+% = espor esciento

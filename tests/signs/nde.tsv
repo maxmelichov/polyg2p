@@ -1,0 +1,7 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/nde.tsv; number words: data/rules/nde.rules)
+2	15/03/2026	itshumi lanhlanu Mbimbitho izinkulungwane ezimbili lamatshumi amabili lasithupha	rows date_order date_form months
+2	Date: 25/12	Date: amatshumi amabili lanhlanu Mpalakazi	rows date_order date_form months
+2	18/01	itshumi lasificaminwembili Zibandlela	rows date_order date_form months
+2	20/07/1998	amatshumi amabili Ntulikazi inkulungwane lamakhulu ayisificamunwemunye lamatshumi ayisificamunwemunye lasificaminwembili	rows date_order date_form months
+9	5 €	kuhlanu Yuro	rows eur
+9	20 €	amatshumi amabili Yuro	rows eur

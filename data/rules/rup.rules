@@ -1,5 +1,7 @@
 // Aromanian in the standard Latin alphabet of Bitola (1997), northern/central pronunciation.
-// Sources: Wikipedia "Aromanian alphabet"; Omniglot (number words).
+// Sources: Wikipedia "Aromanian alphabet"; Wiktionary, E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy)
+// and Aromanian Wikipedia (milion, milioani) for the number words; stress of 11 to 19 on the first part, of 21 to 29 on yínghits: ru.wikipedia.org
+// "Арумынский язык" (after Narumov 2001), which says that the stress is free otherwise.
 // ã is ɨ under stress and ə elsewhere (one letter, dialects differ); lj ʎ, nj ɲ, ts dz, dh ð, th θ, y j before e i and ɣ elsewhere;
 // ea oa are falling-on diphthongs; a final u after one consonant is only a rounding ʷ. Stress: penult after a vowel, else last.
 name = Aromanian
@@ -121,25 +123,25 @@ a al ali la lu li di ti tu pi cu cã sã s' shi sh nã un unã u ãl ãlj
 8: optu
 9: nauã
 10: dzatsi
-11: unsprãdzatsi
-12: dosprãdzatsi
-13: tresprãdzatsi
-14: pasprãdzatsi
-15: tsisprãdzatsi
-16: shasprãdzatsi
-17: shaptisprãdzatsi
-18: optusprãdzatsi
-19: noauãsprãdzatsi
+11: únsprãdzatsi
+12: dósprãdzatsi
+13: trésprãdzatsi
+14: pásprãdzatsi
+15: tsísprãdzatsi
+16: shásprãdzatsi
+17: sháptisprãdzatsi
+18: óptusprãdzatsi
+19: noáuãsprãdzatsi
 20: yinghits
-21: unsprãyinghits
-22: dosprãyinghits
-23: tresprãyinghits
-24: pasprãyinghits
-25: tsisprãyinghits
-26: shasprãyinghits
-27: shaptisprãyinghits
-28: optusprãyinghits
-29: noauãsprãyinghits
+21: unsprãyínghits
+22: dosprãyínghits
+23: tresprãyínghits
+24: pasprãyínghits
+25: tsisprãyínghits
+26: shasprãyínghits
+27: shaptisprãyínghits
+28: optusprãyínghits
+29: noauãsprãyínghits
 30: treidzãts[ shi >>]
 40: patrudzãts[ shi >>]
 50: tsindzãts[ shi >>]
@@ -150,7 +152,7 @@ a al ali la lu li di ti tu pi cu cã sã s' shi sh nã un unã u ãl ãlj
 100: unã sutã[ >>]
 200: dauã suti[ >>]
 300: << suti[ >>]
-1000: unã njilji[ >>]
+1000: unã njilje[ >>]
 2000: dauã njilji[ >>]
 3000: << njilji[ >>]
 1000000: un milion[ >>]

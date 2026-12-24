@@ -1,0 +1,7 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/naq.tsv; number words: data/rules/naq.rules)
+2	15/03/2026	disi koro ǀā ǀKhuuǁkhâb ǀgam ǀoa disi ǀgam disi ǃnani ǀā	rows date_order date_form months
+2	Date: 25/12	Date: ǀgam disi koro ǀā Hôasoreǁkhâb	rows date_order date_form months
+2	18/01	disi ǁkhaisa ǀā ǃKhanni	rows date_order date_form months
+2	20/07/1998	ǀgam disi ǂKhoesaob ǀoa disi khoese kai disi khoese disi ǁkhaisa ǀā	rows date_order date_form months
+9	5 €	koro Eurob	rows eur
+9	20 €	ǀgam disi Eurob	rows eur

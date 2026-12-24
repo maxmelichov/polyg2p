@@ -1,0 +1,123 @@
+// Telefol (Sandaun Province, Papua New Guinea), the spelling of the New Testament.
+// Sources: P. and A. Healey, "Telefol Dictionary" (Pacific Linguistics C-46, 1977: alphabet); Wikipedia "Telefol language" (A. Healey 1964, P. and A. Healey: table of letters and phonemes, allophones);
+// E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Telefol" (A. Healey: number words).
+// aa ii uu are long. e and o stand for short and long vowels: short ones do not occur in words of one syllable or in the last syllable, so they are long there.
+// b is β between vowels, p its form at the end of a syllable. g between vowels is the k of the language, spoken ɣ; k between vowels is a double k. kg is ɡ and ngg ŋɡ. l between vowels is ɾ.
+// Two tones are not written. Stress is not described there: none is marked.
+// Numbers are the parts of the body, 1 to 27, as in the source; above that in Tok Pisin.
+name = Telefol
+alias = telefol telefolmin telefomin teleefool
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > ɑ
+aa > ɑː
+e > e
+e > eː / _{C}*#
+i > i
+ii > iː
+o > o
+o > oː / _{C}*#
+u > u
+uu > uː
+b > b
+b > β / {V}_{V}
+d > d
+f > f
+g > ɡ
+g > ɣ / {V}_{V}
+k > k
+kg > ɡ
+kw > kʷ
+l > l
+l > ɾ / {V}_{V}
+m > m
+n > n
+ng > ŋ
+ngg > ŋɡ
+p > p
+s > s
+t > t
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+c > k
+h > h
+j > d͡ʒ
+q > k
+r > ɾ
+v > v
+x > ks
+z > z
+
+[stress]
+none
+
+[num]
+%card
+0: siro
+1: maagop
+2: alop
+3: asuno
+4: kal binim
+5: ogal
+6: bugup kal
+7: ban kal
+8: ifan kal
+9: tu gal
+10: nagal kal
+11: kum kal
+12: tulun kal
+13: tiin kal
+14: mit kal
+15: tiin milii fogo
+16: tulun milii fogo
+17: kum milii fogo
+18: nagal milii fogo
+19: tu milii fogo
+20: ifan milii fogo
+21: ban milii fogo
+22: bugup milii fogo
+23: awak milii fogo
+24: ogal milii fogo
+25: asuno milii fogo
+26: alop milii fogo
+27: maagop milii fogo
+28: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

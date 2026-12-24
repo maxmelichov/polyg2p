@@ -1,5 +1,5 @@
 // Neapolitan, the speech of the city in the literary spelling.
-// Letter values written from general knowledge, no description opened; checked against the dev part of nap_latn_broad and
+// Letter values written from general knowledge; final ə and s before a consonant are in Italian Wikipedia "Dialetto napoletano"; checked against the dev part of nap_latn_broad and
 // nap_latn_narrow.
 // Unstressed final vowels are ə, unstressed e is ə and unstressed o is u; after a nasal p t c s z are voiced (tante tˈandə); s is ʃ
 // before p f c g b v m; single d is ɾ at the start and between vowels; infinitives in -are -ere -ire lose -re.
@@ -63,6 +63,7 @@ gn > ɲ / #_ | {C}_
 gu > ɡw / _{A}
 h > 0
 i > i
+i > ˈi / #{C}+_[aoe]#                                   // mio, zio, via
 i > j / {C}_{A} | {V}_{V}
 ì > ˈi
 î > ˈi
@@ -99,7 +100,7 @@ sci > ʃ / _{A}
 t > t
 tt > tː
 u > u
-u > w / {C}_[aoeòèéà]
+u > w / {C}_[aoeòèéà] | #_[oò]
 ù > ˈu
 v > v
 vv > vː
@@ -109,6 +110,10 @@ z > t͡s
 zz > t͡sː
 ' > 0
 ’ > 0
+// letters that occur only in names and loanwords
+k > k
+q > k
+w > w
 
 [post]
 p > b / m_ | n_
@@ -124,7 +129,10 @@ n > ɲ / _d͡ʒ
 j > 0 / _j
 
 [stress]
-last (e|o) / {K}(j|w)_                      // ie, uo stand in stressed syllables only: miedeco, cuofano
+last (e|o) / {K}(j|w)_({K}|j) | #w_({K}|j)     // ie, uo stand in stressed syllables only: miedeco, cuofano, uocchie
+penult / #(av|sap|pot|vol|par|veɾ|ten|val|kaɾ|ɡoɾ|ɾov)_ɾe#   // verbs in -é(re): vulé, vedé
+penult / ʎː_ɾa#                              // mugliera
+antepenult / _{G}ol[oaei]#                  // zoccola
 antepenult / _{K}+eɾ[eoa]#                  // chiudere, cammera
 antepenult / _{K}+e(k|t͡ʃ|n)[oaei]#          // dumeneca, jodece
 antepenult / _({K}{K}|{G})ul[oaei]#         // ammennula, arvulo (not fasulo)
@@ -132,14 +140,16 @@ penult
 
 [final]
 aɾe > a / {B}{K}+j?ˈ_#                       // infinitives: parlare
-iɾe > i / {B}{K}+ˈ_#
+iɾe > i / {B}{K}+ˈ_# | #[dʃj]ˈ_#
+aɾe > a / #([fɾ]|ʃt)ˈ_#
+eɾe > e / #(av|sap|pot|vol|par|veɾ|ten|val|kaɾ|ɡoɾ|ɾov)ˈ_#
 %o > %u / _{*}*ˈ{B}
 %e > %ə / _{*}*ˈ{B} | ˈ{B}{*}*_
 %o > %ə / ˈ{B}{*}*_
 %a > %ə / ˈ{B}{*}*_#
 %i > %ə / ˈ{B}{*}*_#
 %u > %ə / ˈ{B}{*}*_
-ˈe > ˈɛ / (#|{K})_(nd|d͡ʒː|rt|rd|rv|rː|st|tːə|lːa|lːə)
+ˈe > ˈɛ / (#|{K}|w)_(nd|d͡ʒː|rt|rd|rv|rː|st|tːə|lːa|lːə)
 ˈo > ˈɔ / (#|{K})_(tː|rt|rd|k|d͡ʒ|la|lə|j)
 
 [words]
@@ -266,3 +276,13 @@ $ = dollare
 @ = chiocciola
 ° = grade
 = = eguale a
+
+[units]
+// words: no source found for this language, borrowed: the Italian words
+km = chilometro, chilometri
+m = metro, metri
+cm = centimetro, centimetri
+mm = millimetro, millimetri
+kg = chilo, chili
+g = grammo, grammi
+l = litro, litri

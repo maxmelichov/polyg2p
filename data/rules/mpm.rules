@@ -1,0 +1,50 @@
+// Yosondúa Mixtec (Sa'an Sau; Oaxaca, Mexico), the letters of the Mixtec Academy as in xtm.rules (one alphabet for all varieties): j = [x], x = [ʃ], ꞌ = [ʔ], ɨ, ñ, v,
+// doubled vowels long, n closing a syllable = nasal vowel, nd one sound; ch, no letter of the norm but the one of the printed texts, as in Spanish.
+// Hidden by the spelling: the tones (three levels in the norm). Printed texts leave them out; where they are written acute = high, a line below or a grave = low.
+// Sources: "Norma de escritura del Tuꞌun Savi (idioma mixteco)" (Ve'e Tuꞌun Savi and INALI; in Spanish: one table of letters with values for every variety); es.wikipedia
+// "Lenguas mixtecas" (Yosondúa in the lists of varieties and numerals; signs of tone).
+// Numbers: as the New Testament in this language writes them in words (as Matthew 14:17, 15:36, Mark 5:13, Luke 2:37, John 21:11, Acts 27:37, Revelation
+// 13:18; 9, with a tone mark, in Acts 2:15; https://ebible.org/details.php?id=mpmNT), put together by the same pattern. Hundreds and thousands are Spanish
+// loans. Zero is Spanish.
+name = Yosondúa Mixtec
+alias = yosondua-mixtec mpm-mx
+script = Latn
+thousands = ,
+numbers = es-419
+status = unmeasured
+include = xtm
+
+[pre]
+ā > a
+ē > e
+ī > i
+ō > o
+ū > u
+
+[words]
+// Spanish "and" and "hundred"
+y i
+ciento sjento
+// the numeral with its tone mark
+ɨɨ̄n ɨ̃ː˧
+
+[num]
+%card
+1: ɨɨn
+2: uu
+3: uni
+4: kuun
+5: uꞌun
+6: iñu
+7: uxia
+8: una
+9: ɨɨ̄n
+10: uxi[ >>]
+15/15: xiaꞌun[ >>]
+20/20: oko[ >>]
+40/20: << xiko[ >>]
+100: ɨɨn ciento[ >>]
+200: << ciento[ >>]
+1000: ɨɨn mil[ >>]
+2000: << mil[ >>]
+1000000: =%none=

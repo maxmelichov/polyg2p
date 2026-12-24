@@ -1,0 +1,26 @@
+# type, input, expected words, source
+1	amžius ≥ 18	amžius daugiau arba lygu aštuoniolika	CLDR annotations/lt.xml
+1	7 ≠ 5	septyni nelygu penki	CLDR annotations/lt.xml
+1	≈ 40	apytiksliai keturiasdešimt	CLDR annotations/lt.xml
+1	−12 °C	minus dvylika Celsijaus laipsnių	CLDR main/lt.xml units
+2	2012-01-20	du tūkstančiai dvyliktų metų sausio dvidešimta diena	lt.wikipedia.org, Brūkšnelis
+2	rugsėjo 23 d.	rugsėjo dvidešimt trečia diena	CLDR main/lt.xml dates
+3	7:00	septinta valanda	CLDR annotations/lt.xml
+3	19:30	devyniolika trisdešimt	-
+4	versija 2.4.1	versija du taškas keturi taškas vienas	CLDR annotations/lt.xml
+4	3,5	trys kablelis penki	CLDR rbnf/lt.xml
+5	santykis 5:3	santykis penki su trimis	lt.wikipedia.org, Santykis
+5	nuo 12 iki 18	nuo dvylikos iki aštuoniolikos	CLDR main/lt.xml dates
+6	B12	bė dvylika	CLDR rbnf/lt.xml; letters by their names
+6	KV-4471	ka vė keturi tūkstančiai keturi šimtai septyniasdešimt vienas	CLDR rbnf/lt.xml; letters by their names
+7	8 410 227	aštuoni milijonai keturi šimtai dešimt tūkstančių du šimtai dvidešimt septyni	CLDR main/lt.xml numbers; CLDR rbnf/lt.xml
+7	0700	nulis septyni šimtai	CLDR rbnf/lt.xml
+8	ona@pastas.lt	ona eta pastas taškas el tė	CLDR annotations/lt.xml; lt.wikipedia.org, Eta (simbolis)
+8	/namai/failas	pasvirasis brūkšnys namai pasvirasis brūkšnys failas	CLDR annotations/lt.xml
+9	3 mlrd.	trys milijardai	CLDR main/lt.xml numbers
+9	12 mln.	dvylika milijonų	CLDR main/lt.xml numbers
+10	50 m. pr. Kr.	penkiasdešimti metai prieš Kristų	CLDR main/lt.xml dates
+10	pr, gegužės 5 d.	pirmadienis, gegužės penkta diena	CLDR main/lt.xml dates
+11	1 %	vienas procentas	CLDR main/lt.xml units
+11	5 %	penki procentai	CLDR main/lt.xml units
+11	12 °C	dvylika Celsijaus laipsnių	CLDR main/lt.xml units

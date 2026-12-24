@@ -1,0 +1,56 @@
+# Galician (gl): signs, dates, times, codes and file names as they are spoken.
+key	words	note	source
+pm	máis menos		CLDR annotations gl (signo máis-menos)
+ge	maior ou igual a		CLDR annotations gl
+le	menor ou igual a		CLDR annotations gl
+gt	maior que		CLDR annotations gl
+lt	menor que		CLDR annotations gl
+ne	non igual a		CLDR annotations gl (non igual)
+approx	aproximadamente		CLDR annotations gl (aproximado)
+times	por	also veces	CLDR annotations gl (veces)
+times_dim	por		ordinary usage
+div	entre		CLDR annotations gl has only the name of the sign
+eq	igual a		CLDR annotations gl
+plus	máis		CLDR annotations gl
+minus	menos		CLDR annotations gl
+hash	número	before a number; the sign is called cancelo	CLDR annotations gl has cancelo, sinal numérico; número is the word of n.º
+percent	por cento	after the number	CLDR annotations gl (por cento)
+permille	por mil	after the number	CLDR annotations gl (por mil)
+degc	grao Celsius|graos Celsius	one|other, after the number	CLDR units gl
+degf	grao Fahrenheit|graos Fahrenheit	one|other, after the number	CLDR units gl
+deg	grao|graos	one|other, after the number	CLDR units gl
+at	arroba		CLDR annotations gl; gl.wikipedia Arroba (en galego e portugués dise arroba)
+amp	e		CLDR annotations gl (e, e comercial)
+slash	barra		CLDR annotations gl
+underscore	guión baixo	also trazo baixo	CLDR annotations gl
+dot	punto		CLDR annotations gl
+dash	-	silent in codes; named guión when an address or a file name is spelled out	CLDR annotations gl (guión)
+colon_scale	a	doubtful: no page found that spells a scale out	ordinary usage
+colon_score	a		ordinary usage
+range	a		ordinary usage
+range_date	do … ao		CLDR dates gl, interval Md; ordinary grammar
+range_cue	páxina;páxinas;capítulo;capítulos;liña;liñas;número;números;artigo;artigos;posto;postos;volume;volumes;semana;semanas;anos;versículos	nouns that number things	ordinary usage
+ratio_cue	escala;proporción;razón;formato;relación		gl.wikipedia Escala
+sq2	metro cadrado|metros cadrados	one|other	CLDR units gl
+cube	metro cúbico|metros cúbicos	one|other	CLDR units gl
+decimal	coma		CLDR numbers gl
+thousands	space	also a point: 25.000	CLDR numbers gl
+date_order	dmy		CLDR dates gl (d/M)
+date_form	{d} de {month}[ de {year}]		CLDR dates gl (d 'de' MMMM 'de' y)
+day_one	un	doubtful: un de xaneiro and primeiro de xaneiro are both heard	ordinary usage
+months	xaneiro;febreiro;marzo;abril;maio;xuño;xullo;agosto;setembro;outubro;novembro;decembro		CLDR dates gl
+weekdays	luns|lu=luns;mar|ma=martes;mér|mé=mércores;xov|xo=xoves;ven|ve=venres;sáb|sá=sábado;dom|do=domingo		CLDR dates gl
+date_cue	o;do;ao;día;desde o;ata o		ordinary usage
+time_full	{h} horas	hours are feminine: unha, dúas, vinte e unha, vinte e dúas	CLDR units gl (horas); ordinary grammar
+time_form	{h} e {m}	dezanove e trinta	ordinary usage
+time_zero	cero horas e {m} minutos	doubtful	ordinary usage
+time_cue	ás;á;das;desde as;ata as;as		ordinary usage
+hour_word	h;horas		ordinary usage
+duration_form	{m} minutos e {s} segundos	one: minuto, segundo; hours: hora, horas (feminine)	CLDR units gl; CLDR list patterns gl, unit
+half	medio	after a whole number: e medio, e media	ordinary usage
+quarter	un cuarto		ordinary usage
+threequarter	tres cuartos		ordinary usage
+number_abbr	n.º=número;nº=número;núm.=número;№=número		ordinary usage
+abbr	Sr.=señor;Sra.=señora;Dr.=doutor;Dra.=doutora;prof.=profesor;av.=avenida;páx.=páxina;páxs.=páxinas;art.=artigo;cap.=capítulo;tel.=teléfono;etc.=etcétera;p. ex.=por exemplo;aprox.=aproximadamente;a.C.=antes de Cristo;d.C.=despois de Cristo	pH is read by letters: pe hache	gl.wiktionary etc.; CLDR dates gl (a.C., d.C.)
+million_abbr	M=millón|millóns;bn=mil millóns;k=mil	de before the money name: tres coma cinco mil millóns de euros	CLDR numbers gl (0000 millóns)
+ext_said	unknown	no page found	-

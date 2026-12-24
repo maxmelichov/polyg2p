@@ -2,6 +2,8 @@
 // is read there. Surface vowels: а is [æ] before й ч and soft consonants, [ɑ] before ŋ and [ɐ] at
 // the end, у [ʊ], и [ɪ] before ŋ and at the end.
 // Consonants are soft before и е ё ю я; final к is preaspirated.
+// Stress: words of two syllables on the first, longer ones on the last but one, with exceptions (Жукова 1972, 1997, in ru.wikipedia.org
+// "Корякский язык").
 // Sources: Wikipedia "Koryak language", Chan, Numeral Systems (S. Kodzasov, V. Dedyk; number words).
 name = Koryak
 script = Cyrl
@@ -9,7 +11,15 @@ gold = wikt_kpy
 status = indicative
 apostrophe = ʼ
 
+[text]
+{HL} >> {HC} / {CYR}_
+{HL} << {HC} / _{CYR}
+
 [classes]
+// Latin letters typed inside Cyrillic words; a word all in Latin letters stays Latin
+HL = a e o p c x y k m t ë A E O P C X Y K M T H B Ë ŋ
+HC = а е о р с х у к м т ё А Е О Р С Х У К М Т Н В Ё ӈ
+CYR = а б в г д е ж з и й к л м н о п р с т у ф х ц ч ш щ ъ ы ь э ю я ё ӧ ӱ ҥ і ӥ ӝ ӟ ӵ ӈ ӄ ӓ ҍ ҏ ӊ ӎ ӆ ҋ һ ү ө А Б В Г Д Е Ж З И Й К Л М Н О П Р С Т У Ф Х Ц Ч Ш Щ Ъ Ы Ь Э Ю Я Ё Ӧ Ӱ Ҥ І Ӥ Ӝ Ӟ Ӵ Ӈ Ӄ Һ Ү Ө
 v = а е ё и о у ы э ю я
 s = е ё и ю я ь
 N = a ɑ æ ɐ e i ɪ o ʊ ə
@@ -40,8 +50,8 @@ C = p t c k q b d ʔ m n ɲ ŋ ʋ w f s z ʃ ʒ x ɣ ʕ l r j t͡ʃ t͡s pʲ mʲ
 л > lʲ / _[еёюяь]
 м > m
 н > n
-н > nʲ / _{s}
 н > ɲ / _[яюё]
+н > nʲ / _{s}
 нь > ɲ
 нʼ > ŋ
 ӈ > ŋ
@@ -78,6 +88,7 @@ q q > q ː
 t t > t ː
 n n > n ː
 p p > p ː
+m m > m ː
 l l > l ː
 // no vowel at the start of a word or after another vowel
 {N} > ʔ {N} / #_ | {N}_
@@ -88,8 +99,8 @@ a > ɑ / _ŋ
 k > ʰ k / {N}_#
 
 [stress]
-2 {F} / #{C}*{N}{C}*_{C}*{N}
-2 / #{C}*{N}{C}*_{C}{C}+{N}
+initial / #{C}*_{C}*{N}{C}*#
+penult
 initial
 
 [num]
@@ -111,3 +122,20 @@ initial
 200: << ыстон[ >>]
 1000: тытячан[ >>]
 2000: << тытячан[ >>]
+
+[units]
+// words: no source found for this language, borrowed: the Russian words, as is the practice in the country
+km = километр
+км = километр
+m = метр
+м = метр
+cm = сантиметр
+см = сантиметр
+mm = миллиметр
+мм = миллиметр
+kg = килограмм
+кг = килограмм
+g = грамм
+г = грамм
+l = литр
+л = литр

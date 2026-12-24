@@ -14,7 +14,7 @@ names (Ritchie et al. 2019, Numeralbank copy) has the same words in another spel
 
 | split | words | broad acc / PER | lang acc / PER |
 |---|---|---|---|
-| dev | 554 | 40.6% / 16.9% | 97.5% / 0.5% |
+| dev | 554 | 40.6% / 16.9% | 97.7% / 0.5% |
 | test (once, 2026-12-22) | 152 | 44.7% / 16.5% | 96.1% / 0.7% |
 
 The broad score is low because the gold writes r for the tap and s between vowels as s or z; `tools/collapse_sc.py` folds these, the
@@ -25,3 +25,5 @@ open/closed allophones, the spirants, and v/b.
 * One reading for all of Sardinian: Campidanese verb forms and c before e, i as `ʃ/ʒ` between vowels are not modelled.
 * Assimilation of final consonants across words (*sos canes, est tuo*) is not written.
 * Numbers join every part with *e*; usage varies.
+
+2026-12-23: `sc` before e and i is long inside a word (*pisciare* `piʃːˈaɾe`) and short at the start: English Wikipedia, "Sardinian language" ([ʃ] "at the beginning of a word, and strengthened to [ʃʃ] otherwise"). Development 97.5% -> 97.7%.

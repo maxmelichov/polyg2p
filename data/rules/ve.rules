@@ -9,6 +9,7 @@ name = Venda
 alias = ven ve-za tshivenda
 script = Latn
 decimal = phoindi
+numbers = en-gb
 minus = ṱusa
 range = u ya kha
 unit_first = yes
@@ -173,3 +174,7 @@ cm = senthimitha
 mm = milimitha
 kg = khilogireme
 km/h = khilomitha nga awara
+// km² m² cm²: Department of Basic Education, mathematics glossary, "area" (lwimilinks.sadilar.org)
+km² = tshikwea tsha khilomitha
+m² = tshikwea tsha mithara
+cm² = tshikwea tsha sentimitha

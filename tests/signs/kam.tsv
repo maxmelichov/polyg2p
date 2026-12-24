@@ -1,0 +1,8 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/kam.tsv; number words: data/rules/kam.rules)
+1	3 & 5	itatũ na itano	rows amp
+2	15/03/2026	ĩkũmi na itano Mwai wa katatũ ngili ilĩ na mĩongo ĩlĩ na thanthatũ	rows date_order date_form months
+2	Date: 25/12	Date: mĩongo ĩlĩ na itano Mwai wa ĩkumi na ilĩ	rows date_order date_form months
+2	18/01	ĩkũmi na nyanya Mwai wa mbee	rows date_order date_form months
+2	20/07/1998	mĩongo ĩlĩ Mwai wa muonza ngili ĩmwe na maana kenda na mĩongo kenda na nyanya	rows date_order date_form months
+9	5 €	itano Yuro	rows eur
+9	20 €	mĩongo ĩlĩ Yuro	rows eur

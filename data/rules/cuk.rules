@@ -1,0 +1,130 @@
+// San Blas Guna (Kuna, Dulegaya; Panama, Colombia) in the alphabet of 2010 (a b d e g i l m n o r s u w y) and in the texts with p t k ch: b d g = [b d ɡ] between vowels, beside m n
+// l r w y and at the start of a word, voiceless elsewhere; bb dd gg = long voiceless stops, ss and ds = [t͡ʃ], gw = [ɡʷ], ll mm nn long.
+// g before another consonant is [j]; s after n is [ʃ]; m and n take the place of the next consonant; r = [r].
+// The spelling hides: voice of b d g, and the length of a stressed vowel in an open syllable, both shown here. Stress on the last syllable but one.
+// Sources: es.wikipedia "Idioma guna" (sounds and letters, allophones, long vowels, stress, the reform of 2010); Wikipedia "Guna language" (the same, [j] for all k
+// before a consonant).
+// Numbers by twenties, to 200, 1000 and 2000: Numeralbank copy of Chan's "Numeral Systems of the World's Languages", "San Blas Kuna" (K. Forster), in its spelling with k and t; things that
+// are counted take a prefix (gwa- round, war- long), which is left out. All others in Spanish. Zero is Spanish.
+name = San Blas Guna
+alias = guna dulegaya kuna-san-blas
+script = Latn
+thousands = ,
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+v = a e i o u á é í ó ú
+V = a e i o u
+R = m n l r w j mː nː lː ɾ
+C = p t k pː tː kː kʷ ɡʷ b d ɡ t͡ʃ s ʃ m n ŋ l r w j mː nː lː h f
+// single consonants before which a stressed syllable is open
+S = b d ɡ ɡʷ s ʃ m n ɲ ŋ l r ɾ w j h f
+O = p t k s ʃ t͡ʃ f h b d kʷ
+
+[pre]
+[ꞌʔ] > ʼ
+
+[map]
+a > a
+á > ˈa
+e > e
+é > ˈe
+i > i
+í > ˈi
+o > o
+ó > ˈo
+u > u
+ú > ˈu
+b > b
+bb > pː
+c > k
+c > s / _[eiéí]
+ch > t͡ʃ
+d > d
+dd > tː
+ds > t͡ʃ
+f > f
+g > ɡ
+gg > kː
+gw > ɡʷ
+ggw > kʷ
+kw > kʷ
+h > h
+j > h
+k > k
+kk > kː
+l > l
+ll > lː
+m > m
+mm > mː
+n > n
+nn > nː
+ñ > ɲ
+p > p
+pp > pː
+qu > k / _[eiéí]
+q > k
+r > r
+rr > r
+s > s
+ss > t͡ʃ
+t > t
+tt > tː
+v > b
+w > w
+x > ks
+y > j
+z > s
+ʼ > 0
+- > 0
+
+[post]
+[ɡk] > j / _{O} | _[mnlr]
+b > p / _# | _[ptksʃfh] | _t͡ʃ
+d > t / _# | _[ptksʃfh] | _t͡ʃ
+ɡ > k / _#
+s > ʃ / n_
+n > m / _[pbm]
+n > ŋ / _[kɡ] | _(ɡʷ|kʷ)
+
+[stress]
+penult
+initial
+
+[final]
+ˈ{V} > ˈ{V}ː / _{S}{V}
+
+[words]
+// Spanish "and"
+y i
+
+[num]
+%card
+0: cero
+1: gwen
+2: bo
+3: baa
+4: bake
+5: atar
+6: nergwa
+7: gugle
+8: baabak
+9: bakebak
+10: ambe[ gaka>>]
+20/20: dulagwen[ gaka>>]
+40/20: dulabo[ gaka>>]
+60/20: dulapaa[ gaka>>]
+80/20: dulabake[ gaka>>]
+100/20: dulatar[ gaka>>]
+120/20: dulanergwa[ gaka>>]
+140/20: dulagugle[ gaka>>]
+160/20: dulabaabak[ gaka>>]
+180/20: dulabakebak[ gaka>>]
+200: dulatar ilabo
+201: =%none=
+1000: mil
+1001: =%none=
+2000: milibo
+2001: =%none=

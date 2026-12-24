@@ -1,0 +1,93 @@
+// Nii (Western Highlands, Papua New Guinea), the spelling of the New Testament.
+// Source: A. and D. Stucky, "Nii phonology" (1973; Rosetta Project, archive.org: phonemes, allophones, table of the proposed orthography); Wikipedia "Nii language" (the same description).
+// i is ɪ, ii i, e ɛ; b d j are prenasalised (mb nd nj inside words), g is ŋɡ, ng ŋ; t at the start of a word and r elsewhere are one sound.
+// l is a dental lateral fricative (l before a consonant), ł a velar one, both voiced between vowels; lt is a flapped lateral. p k have breath at the end of a word, where mb nd nj lose their voice.
+// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Nii
+alias = nii ek-nii
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l ł m n p q r s t v w x y z
+
+[map]
+a > a
+e > ɛ
+i > ɪ
+ii > i
+o > o
+u > u
+b > mb
+mb > mb
+mb > mpʰ / _#
+d > nd
+nd > nd
+nd > ntʰ / _#
+g > ŋ ɡ
+j > n d͡z
+nj > n d͡z
+nj > n t͡s / _#
+k > k
+k > kʰ / _#
+l > ɬ
+l > ɮ / {V}_{V}
+l > l / _{C}
+ł > ʟ̝̊
+ł > ʟ̝ / {V}_{V}
+lt > ɺ
+m > m
+n > n
+ng > ŋ
+p > p
+p > pʰ / _#
+r > ɾ
+r > r̥ / _#
+s > s
+t > t
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+h > h
+q > k
+v > v
+x > ks
+z > z
+
+[stress]
+none
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

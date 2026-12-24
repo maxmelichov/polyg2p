@@ -1,0 +1,108 @@
+// Ngaanyatjarra (Warburton Ranges, Western Australia), Western Desert language; the present spelling with rt rn rl and the older one with ṯ ṉ ḻ are read.
+// Sources: W. H. Douglas, "An introduction to the Western Desert language" (1958, on the dialect of Warburton Ranges; archive.org rosettaproject_ntj_phon-1): sounds, stress on the first
+// syllable and a weaker one on the third in words of more than three; Wikipedia "Ngaanyatjarra dialect" (table letter = IPA) and "Western Desert language" (practical spelling
+// with rt rn rl rr); K. Obata in E. Chan, "Numeral Systems of the World's Languages" (tj = c, rr = r, r = ɻ).
+// tj ny ly are said with the tongue behind the teeth in the west and as palatals in the east: written c ɲ ʎ. The stops are half voiced after nasals; this is not written.
+// Numbers: 1 to 3 have words, above that the words are joined or English is used: digits from 4 on are read in English.
+name = Ngaanyatjarra
+alias = ngaatjatjarra
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-au
+
+[classes]
+V = a i u aː iː uː
+C = p t ʈ c k m n ɳ ɲ ŋ l ɭ ʎ r ɾ ɻ w j b d ɡ f h s v z d͡ʒ e o
+
+[pre]
+[’ʼ‘`ʻꞌ] > '
+t[̱̲] > rt
+n[̱̲] > rn
+l[̱̲] > rl
+ṯ > rt
+ṉ > rn
+ḻ > rl
+
+[map]
+a > a
+i > i
+u > u
+aa > aː
+ii > iː
+uu > uː
+p > p
+t > t
+rt > ʈ
+k > k
+ly > ʎ
+m > m
+n > n
+rn > ɳ
+ny > ɲ
+ng > ŋ
+l > l
+rl > ɭ
+rr > r
+r > ɻ
+w > w
+y > j
+tj > c
+j > c
+ṟ > ɻ
+' > 0
+- > 0
+// letters of names from English
+b > b
+c > k
+d > d
+e > e
+f > f
+g > ɡ
+h > h
+o > o
+q > k
+s > s
+v > v
+x > k s
+z > z
+
+[stress]
+initial
+
+[final]
+{V} > ˌ{V} / #{C}*ˈ{V}{C}*{V}{C}*_{C}*{V}
+
+[num]
+%card
+1: kutju
+2: kutjarra
+3: marnkurrpa
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

@@ -1,0 +1,106 @@
+// Mandinka (Senegal, Gambia, Guinea-Bissau), the official spelling of Senegal.
+// Sources, read 2026-12-23: decree 2005-982 (Journal officiel 6280 of 27 May 2006, pp. 503-507, https://www.vie-publique.sn/documents/14178/JO-6280-du-27-mai-2006): the 25 letters, five vowels, doubled when long, doubled consonants long; https://en.wikipedia.org/wiki/ISO_639:mnk: c t͡ʃ, j d͡ʒ, ñ ɲ, y j, and ŋ takes the place of the next consonant; R. L. Hartell (ed.), Alphabets of Africa (1993), page "Mande (Malinké, Mandinka)", kept by the Rosetta Project, https://archive.org/details/rosettaproject_mnk_ortho-1: every letter with its sound.
+// x is χ. The page of 1993 has é ó for e o and e o for ɛ ɔ; the decree has no accents, so é and e are both e. Tone is written only on the pronouns ì ǹ, and dropped.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Mandinka.htm (D. Creissels): 1 to 30, the tens, 100, 200, 1000, 2000. All others are built with niŋ like 21: our guess.
+// No word for zero was found. 0 is read in French; this is our choice, no source for the language says so.
+// The count follows the word for thousand, so 10,001 would sound like 11,000: above 10,000 only round thousands have words here, the others are read in French.
+name = Mandinka
+alias = mandingue-senegal mnk-sn
+script = Latn
+numbers = fr
+status = unmeasured
+thousands = .
+
+[pre]
+[áàâǎāă] > a
+[éèêěē] > e
+[íìîǐī] > i
+[óòôǒō] > o
+[úùûǔū] > u
+[́̀̄̂̌] > 0
+ny > ñ / #_
+[’ʻ‘ꞌ`´'] > 0
+
+[map]
+a > a
+aa > aː
+e > e
+ee > eː
+i > i
+ii > iː
+o > o
+oo > oː
+u > u
+uu > uː
+b > b
+bb > bː
+c > t͡ʃ
+cc > t͡ʃː
+d > d
+dd > dː
+f > f
+ff > fː
+g > ɡ
+gg > ɡː
+h > h
+j > d͡ʒ
+jj > d͡ʒː
+k > k
+kk > kː
+l > l
+ll > lː
+m > m
+mm > mː
+n > n
+nn > nː
+ñ > ɲ
+ññ > ɲː
+ŋ > ŋ
+p > p
+pp > pː
+r > ɾ
+rr > r
+s > s
+ss > sː
+t > t
+tt > tː
+w > w
+y > j
+x > χ
+v > v
+z > z
+q > k
+
+[post]
+n > ŋ / _[kɡ]
+ŋ > m / _[mbp]
+ŋ > ɲ / _(t͡ʃ|d͡ʒ|ɲ)
+ŋ > n / _[tdsnlɾ]
+
+[stress]
+none
+
+[num]
+%spellout
+1: kiliŋ
+2: fula
+3: saba
+4: naani
+5: luulu
+6: wooro
+7: worowula
+8: sayi
+9: kononto
+10: taŋ[ niŋ >>]
+20: muwaŋ[ niŋ >>]
+30: taŋ >%x>
+40: taŋ <<[ niŋ >>]
+100: keme[ niŋ >>]
+200: keme <<[ niŋ >>]
+1000: wuli <<[ niŋ >>]
+10001: =%none=
+11000/1000: wuli <<
+1000000: =%none=
+%x
+0: saba
+1: saba niŋ =%spellout=

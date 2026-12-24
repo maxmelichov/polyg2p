@@ -1,7 +1,9 @@
 // Welsh, southern standard: u and clear y are ɪ iː, the diphthongs in ɨ̯ end in i̯, a stressed vowel in the second-last
 // syllable is long before one b d g f dd th ch l n r (tadau, not cariad, mesur).
 // Everything else comes from cy.rules.
-// Letter values written from general knowledge, no source opened; checked against the dev part of cym_latn_sw_broad.
+// Sources: Wikipedia "Welsh phonology" (ɨ merged with i; the vowel of the second-last syllable, short in the north, is half long in the south:
+// defaid, efail, rhedeg; Fynes-Clinton, Griffiths and Jones), Welsh Wikipedia "Cymraeg" (stress on the second-last syllable, y goben);
+// checked against the dev part of cym_latn_sw_broad.
 name = Welsh (South)
 alias = cy-sw
 script = Latn
@@ -30,6 +32,10 @@ ng > ŋ ɡ / #d?da_ | #[bcm]a_
 ˈoː > ˈɔ / _i̯
 ˈuː > ˈʊ / _i̯
 ˈ{SV} > ˈ{LV} / _{LC}{V3}
+// long in the north, short here (gwallt, Pasg)
+ˈ{LV} > ˈ{SV} / #{K}*_(ɬ t|s ɡ)#
+// and the other way about (llall, pell)
+ˈ{SV} > ˈ{LV} / #{K}*_ɬ#
 nː > n
 rː > r
 
@@ -46,6 +52,8 @@ a'u ai̯
 o'u ɔi̯
 'u ɪ
 dyn dˈiːn
+gwybod ɡwˈiːbɔd
+heb hˈeːb
 ddyn ðˈiːn
 yw ˈɪu̯
 eisiau ˈei̯ʃai̯

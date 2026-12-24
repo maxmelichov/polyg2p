@@ -1,0 +1,116 @@
+// Dobu (Fergusson and Dobu Islands, Milne Bay, Papua New Guinea), the spelling of D. Lithgow and of the New Testament.
+// Sources: D. Lithgow, "Dobu phonemics" (1977, pages in the Rosetta Project: table of sounds, their forms and the letters); Wikipedia "Dobu language" (the sounds in IPA); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Dobu" (D. Lithgow: number words).
+// The saltillo or apostrophe is the glottal stop, before w a rounded one; pw bw mw kw gw are rounded. l is a lateral flap ɺ, e ɛ, o ɔ, y j. The stress is not described there: none is marked.
+// Numbers up to twenty; the word for 0 is the Tok Pisin one.
+name = Dobu
+alias = dobu dobuan
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+apostrophe = ʼ always
+
+[text]
+// a single word in ‘ ’: the marks are no letters; '...' may be a word that begins and ends with ʔ
+’ > ” / (#|{space})‘({letter}|[’'])+_(#|{space}|[.,;:!?])
+‘ > 0 / (#|{space})_({letter}|[’'])+”
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z ꞌ ʼ
+
+[map]
+a > a
+e > ɛ
+i > i
+o > ɔ
+u > u
+ꞌ > ʔ
+ꞌw > ʔʷ
+ʼ > ʔ
+ʼw > ʔʷ
+b > b
+bw > bʷ
+d > d
+g > ɡ
+gw > ɡʷ
+k > k
+kw > kʷ
+l > ɺ
+m > m
+mw > mʷ
+n > n
+p > p
+pw > pʷ
+s > s
+t > t
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+h > h
+j > d͡ʒ
+q > k
+r > ɾ
+v > v
+x > ks
+z > z
+
+[stress]
+none
+
+[num]
+%card
+0: siro
+1: ꞌebweu
+2: ꞌeluwa
+3: ꞌetoi
+4: ꞌata
+5: nima
+6: nima ta ebweu
+7: nima ta eluwa
+8: nima ta etoi
+9: nima ta ata
+10: sanau
+11: sanau ta ebweu
+12: sanau ta eluwa
+13: sanau ta etoi
+14: sanau ta ata
+15: sanau ta nima
+16: sanau ta nima ebweu
+17: sanau ta nima eluwa
+18: sanau ta nima etoi
+19: sanau ta nima ata
+20: toꞌebweu
+21: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

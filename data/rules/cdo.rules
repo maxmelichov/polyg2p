@@ -1,0 +1,228 @@
+// Min Dong Chinese (Fuzhou dialect) in the Latin orthography Bàng-uâ-cê (Foochow Romanized). Chinese characters are turned into it by src/romanised.rs.
+// Sources: Wikipedia "Bàng-uâ-cê" (letters, finals in the modern pronunciation, tone marks), "Fuzhou dialect" (tone values, tone sandhi of
+// two and three syllables, close and open rimes, assimilation of initials); Wiktionary for number words.
+// Numbers: siŏh and lâng (one, two of something) before the units báh chiĕng uâng and alone, ék and nê in the tens and at the end.
+// The syllables of a word are joined by hyphens. All but the last take the sandhi tone and the close value of the rime; the initial after a
+// vowel, h or ng is assimilated (b p β, d t s l, g k h silent, c ch ʒ; after ng m n ŋ ʒ), after k it is kept.
+// Open rimes stand in the tones ´ and ^, close rimes in the others. Words of four syllables and more: the first ones have the low tone.
+name = Min Dong
+alias = cdo-latn min-dong mindong foochow fuzhou
+script = Latn
+thousands = ,
+status = unmeasured
+
+[classes]
+V0 = a e i o u
+VB = ă ĕ ĭ ŏ ŭ
+VK = ǎ ě ǐ ǒ ǔ
+VM = ā ē ī ō ū
+VA = á é í ó ú
+VG = à è ì ò ù
+VC = â ê î ô û
+D = 1 2 3 5 7
+L = a e i o u ø ɔ y ɛ b c d g h k l m n p s t
+// all tones, OP the ones with open rimes; capital letters are sandhi tones
+OP = 3 4 7
+QT = 1 2 3 4 5 7 8 A B C E F
+VO = a e i o u ø ɔ y ɛ
+
+[pre]
+// vowels with two dots or a dot below: a̤ ɛ, e̤ ø, o̤ ɔ, ṳ y; the tone mark may stand on them
+{VB} > {V0}1
+{VK} > {V0}1
+{VM} > {V0}2
+{VA} > {V0}3
+{VG} > {V0}5
+{VC} > {V0}7
+ṳ̆ > ṳ1
+ṳ̌ > ṳ1
+ṳ̄ > ṳ2
+ṳ́ > ṳ3
+ṳ̀ > ṳ5
+ṳ̂ > ṳ7
+{D}̤ > ̤{D}
+a̤ > ɛ
+e̤ > ø
+o̤ > ɔ
+ṳ > y
+// the number of the tone is copied to the end of the syllable; no mark is the first tone
+0 > 1 / 1{L}+_(-|#)
+0 > 2 / 2{L}+_(-|#)
+0 > 3 / 3{L}+_(-|#)
+0 > 5 / 5{L}+_(-|#)
+0 > 7 / 7{L}+_(-|#)
+{D} > 0 / _{L}
+0 > 1 / {L}_(-|#)
+// stopped syllables
+1 > 8 / [kh]_
+3 > 4 / [kh]_
+// Q: a syllable with an open rime that is not the last one: its rime is close
+0 > Q / _{OP}-
+// words of three syllables: the first one
+[58] > C / #{L}+_-{L}+[58]-{L}+[347]#
+[58] > E / #{L}+_-{L}+[58]-{L}+[1258]#
+2 > A / #{L}+_-{L}+[58]-{L}+[347]#
+2 > F / #{L}+_-{L}+[58]-{L}+[1258]#
+4 > A / #{L}+kQ_-{L}+[58]-{L}+[347]#
+4 > F / #{L}+kQ_-{L}+[58]-{L}+[1258]#
+[1347] > B / #{L}+Q?_-{L}+[58]-{L}+[2347]#
+[1347] > A / #{L}+Q?_-{L}+[58]-{L}+[158]#
+[1234578] > C / _-{L}+Q?[1234578]-
+// the last but one
+[58] > A / #{L}+Q?A-{L}+_-{L}+[158]#
+[58] > E / #{L}+Q?[EF]-{L}+_-{L}+[158]#
+[58] > A / _-{L}+1#
+[58] > E / _-{L}+[258]#
+[58] > C / _-{L}+[347]#
+2 > C / _-{L}+[158]#
+2 > F / _-{L}+2#
+2 > A / _-{L}+[347]#
+4 > C / kQ_-{L}+[158]#
+4 > F / kQ_-{L}+2#
+4 > A / kQ_-{L}+[347]#
+[1347] > A / _-{L}+[158]#
+[1347] > B / _-{L}+[2347]#
+// a vowel after ng
+0 > N / gQ?{QT}-_{VO}
+
+[map]
+- > 0
+Q > 0
+N > ŋ
+1 > ˥
+2 > ˧
+3 > ˨˩˧
+4 > ˨˦
+5 > ˥˧
+7 > ˨˦˨
+8 > ˥
+A > ˥
+B > ˥˧
+C > ˨˩
+E > ˧
+F > ˧˥
+// initials
+b > p
+b > β / {VO}h?Q?{QT}-_
+b > m / gQ?{QT}-_
+p > pʰ
+p > β / {VO}h?Q?{QT}-_
+p > m / gQ?{QT}-_
+m > m
+d > t
+d > l / {VO}h?Q?{QT}-_
+d > n / gQ?{QT}-_
+t > tʰ
+t > l / {VO}h?Q?{QT}-_
+t > n / gQ?{QT}-_
+n > n
+l > l
+l > n / gQ?{QT}-_
+s > s
+s > l / {VO}h?Q?{QT}-_
+s > n / gQ?{QT}-_
+g > k
+g > 0 / {VO}h?Q?{QT}-_
+g > ŋ / gQ?{QT}-_
+k > kʰ
+k > 0 / {VO}h?Q?{QT}-_
+k > ŋ / gQ?{QT}-_
+h > h
+h > 0 / {VO}h?Q?{QT}-_
+h > ŋ / gQ?{QT}-_
+ng > ŋ
+c > t͡s
+c > ʒ / {VO}h?Q?{QT}-_
+c > ʒ / gQ?{QT}-_
+ch > t͡sʰ
+ch > ʒ / {VO}h?Q?{QT}-_
+ch > ʒ / gQ?{QT}-_
+// finals
+k > ʔ / _Q?{QT}
+h > ʔ / _Q?{QT}
+ng > ŋ̍ / (#|-)_Q?{QT}
+a > a
+i > i
+u > u
+y > y
+e > e
+e > ɛi / _{OP}
+e > i / _Q?{QT}
+e > i / _(ng|k)Q
+e > ɛi / _(ng|k){OP}
+e > ei / _(ng|k){QT}
+e > e / _h
+o > o
+o > ɔu / _{OP}
+o > u / _Q?{QT}
+o > u / _(ng|k)Q
+o > ɔu / _(ng|k){OP}
+o > ou / _(ng|k){QT}
+o > ou / _h
+ɛ > e
+ɛ > a / _{OP}
+ɔ > o
+ɔ > ɔ / _h?{OP}
+ø > ø
+ø > øy / _(ng|k)
+øy > y
+øy > œy / _{OP} | _(ng|k){OP}
+aø > ɔ
+aø > ø / _Q
+aø > øy / _(ng|k)Q
+aø > ɔy / _(ng|k)
+ia > ia
+ie > ie
+ua > ua
+uo > uo
+io > yo
+ai > ei / _(ng|k)Q
+ai > ai
+uai > uai
+au > au
+au > ou / _(ng|k)Q
+au > ɔu / _(ng|k)
+eu > eu
+eu > iu / _{OP} | _Q
+aiu > au
+aiu > eu / _Q
+iu > iu
+ieu > iu
+oi > øy
+oi > ui / _{OP} | _Q
+ɔi > ɔy
+ɔi > øy / _Q
+uoi > ui
+ui > ui
+
+[stress]
+none
+
+[num]
+%cardinal
+0: lìng;
+1: siŏh;
+2: lâng;
+3: =%%lit=;
+%%lit
+1: ék;
+2: nê;
+3: săng;
+4: sé;
+5: ngô;
+6: lĕ̤k;
+7: chék;
+8: báik;
+9: gāu;
+10: sĕk[->>];
+20: <<-sĕk[->>];
+100: <%cardinal<-báh[ >%%rest>];
+1000: <%cardinal<-chiĕng[ >%%restth>];
+10000: <%cardinal<-uâng[ >%%restth>];
+100000000: << >>;
+%%rest
+1: lìng =%%lit=;
+10: =%%lit=;
+%%restth
+1: lìng =%%lit=;
+100: =%%lit=;

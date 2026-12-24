@@ -1,0 +1,170 @@
+// Saraiki, in the Perso-Arabic script with ٻ ڄ ݙ ڳ ݨ.
+// Sources: Wikipedia "Saraiki alphabet" (letter values), "Saraiki language" (C. Shackle: sounds, no tones, voiced aspirates, implosives,
+// doubling after a stressed short vowel, stress by weight); number words: English Wiktionary, number list for Saraiki.
+// The common part (letters, vowel signs, the vowels that are not written) is in hnd.rules. Implosive ݙ is written ɗ.
+name = Saraiki
+alias = siraiki seraiki multani
+script = Arab
+gold = skr_arab_broad
+decimal = اِعشَارِیَہ  // the Urdu word, no source for Saraiki
+include = hnd
+thousands = ,
+numbers = ur
+
+[classes]
+// consonants that are doubled after a stressed short vowel (not h j ɳ ɽ; l and ɾ are left out, bare text does not tell)
+G = p t ʈ t͡ʃ k b d ɖ d͡ʒ ɡ s ɓ ʄ ɗ ɠ
+G2 = pʰ tʰ ʈʰ t͡ʃʰ kʰ
+G3 = p t ʈ t͡ʃ k
+
+[pre]
+// number words without their signs read as the list below has them: اِکَتّی اِکہتر, اُنَتّی اُنتالی, تِرتالی پِنتالی, چُتالی, پَینتی سَینتی
+0 > ِ / #ا_ک(ی|تی|تالی|ونجھا|یٹھ|ہتر|انسی|انوے)# | #[ٻتپ]_(ر|ن)?تالی# | #چھ_(تالی|ونجھا|ہتر)# | #ٻ_(یانسی|یانوے)# | #ت_(ر(ونجھا|ئیٹھ|یانسی|انوے)|ہتر)#
+0 > ُ / #ا_ن(ویہہ|تی|تالی|نجھا|یٹھ|ہتر|اسی|انوے)# | #چ_(تالی|رنجھا|ہتر|رانسی|رانوے)#
+0 > َ / #[پس]_ی(نتی|نٹھ)# | #اُن_(نجھا|یٹھ)#
+تی > َتتی / #(اُن|اِک|ٻ|چھ|اٹھ)_#
+تر > َتتَر / #(اٹھ|پنجھ|ست)_#
+و > َو / #ن_ں#
+
+[map]
+// the case endings and pronouns in -وں
+وں > uː N / _#
+یں > ɛː N / #{K}_# | #{K}ھ_#
+// the fifties -ونجھا, the seventies -ہتر, by the number list
+ونجھا > ʋ ə n d͡ʒʱ aː
+ہتر > h ə t t ə ɾ / {*}_#
+// the sixties -یٹھ, by the same list
+ی > ɛː / {K}{K}_ٹھ# | {K}ھ_ٹھ#
+ئی > ɪ ɛː / {K}_ٹھ# | ھ_ٹھ#
+// pronouns, by the table of the English Wiktionary (Template:skr-personal pronouns) and Wikidata
+ی > ɛː / #[مت]_(کوں|نوں|تھوں|ݙ{*}|ں)#
+ت > t ʊ / #_ہا(کوں|نوں|تھوں|ݙ{*}|ں)# | #_ساں#
+
+[post]
+// Saraiki keeps the voiced aspirates and has no tone
+˥˩{U} > {H}
+
+[stress]
+// the first syllable; the second when the first is short and the second is long and closed, or long and not the last
+first {L} / #{C}*{S}{C}+_{TN}*{C}+# | #{C}*{S}{C}+_{TN}*{C}*{V}
+first
+
+[final]
+{G} > {G}{G} / ˈ{S}_{V}
+{G2} > {G3}{G2} / ˈ{S}_{V}
+
+[words]
+اللہ ˈəllaː
+الله ˈəllaː
+ہک hˈɪk
+ݙو ɗˈuː
+ݙہ ɗˈəh
+ݙَہ ɗˈəh
+وچ vˈɪt͡ʃ
+میں mˈɛ̃ː
+
+[num]
+0: صِفر
+1: ہِک
+2: ݙُو
+3: تَرائے
+4: چار
+5: پَنج
+6: چھیں
+7: سَت
+8: اَٹھ
+9: نَوں
+10: ݙَہ
+11: یارھاں
+12: ٻارھاں
+13: تیرھاں
+14: چوݙاں
+15: پَندْھراں
+16: سولھاں
+17: سَتارھاں
+18: اٹھارھاں
+19: اُنْوِیہہ
+20: وِیْہہ
+21: اِکّی
+22: ٻاوی
+23: تریوی
+24: چَوّی
+25: پَنْجی
+26: چَھٻّی
+27: سَتاوی
+28: اٹھاوی
+29: اُنَتّی
+30: ترِیہہ
+31: اِکَتّی
+32: ٻَتّی
+33: تینتی
+34: چونتی
+35: پَینتی
+36: چَھتّی
+37: سَینتی
+38: اٹَھتّی
+39: اُنتالی
+40: چالِیہہ
+41: اِکْتالی
+42: ٻِتالی
+43: تِرتالی
+44: چُتالی
+45: پِنتالی
+46: چِھتالی
+47: سَنتالی
+48: اَٹھتالی
+49: اُنَنجھا
+50: پَنجھا
+51: اِکوَنجھا
+52: ٻَوَنجھا
+53: تِروَنجھا
+54: چُرَنجھا
+55: پَچوَنجھا
+56: چِھوَنجھا
+57: سَتوَنجھا
+58: اَٹھوَنجھا
+59: اُنَیٹھ
+60: سَٹھ
+61: اِکَیٹھ
+62: ٻِئَیٹھ
+63: تِرئَیٹھ
+64: چونٹھ
+65: پَینٹھ
+66: چِھئَیٹھ
+67: سَتَیٹھ
+68: اٹَھیٹھ
+69: اُنہَتَّر
+70: سَتَّر
+71: اِکہَتَّر
+72: ٻَہَتَّر
+73: تِہَتَّر
+74: چُہَتَّر
+75: پَنجَھتَّر
+76: چِھہَتَّر
+77: سَتَتَّر
+78: اَٹَھتَّر
+79: اُناسی
+80: اَسّی
+81: اِکانسی
+82: ٻِیانسی
+83: تِریانسی
+84: چُرانسی
+85: پنڄانسی
+86: چھیانسی
+87: سَتانسی
+88: اَٹھانسی
+89: اُنانوے
+90: نوّے
+91: اِکانوے
+92: ٻِیانوے
+93: تِرانوے
+94: چُرانوے
+95: پَچانوے
+96: چھیانوے
+97: سَتانوے
+98: اَٹھانوے
+99: نِڑانْوے
+100: << سو[ >>]
+1000: << ہَزار[ >>]
+100000: << لَکھ[ >>]
+10000000: << کَروڑ[ >>]

@@ -1,6 +1,6 @@
 // Avar, literary standard (bolmatsʼ, Khunzakh), Cyrillic orthography of 1938.
 // Sources: Wikipedia "Avar language" (inventory, letter values), checked with the transcriptions in E. Chan, Numeral systems of the
-// world; numbers: Omniglot (after avar.me).
+// world; numbers: Wiktionary (number list for Avar), Intercontinental Dictionary Series (ids.clld.org, CC BY 4.0).
 // къ кь хъ лӏ are always strong (qʼ tɬʼ qχ tɬ, long in the grammars): their length is not written here. Doubled letters are the
 // strong consonants (ː in the output). в after a consonant is the labialisation.
 // Not shown by the spelling: stress, which is distinctive and mobile and falls on the first or the second syllable
@@ -16,19 +16,23 @@ decimal = запятая
 minus = минус
 typed = 1:ӏ |:ӏ
 
+[text]
+{HL} >> {HC} / {CYR}_
+{HL} << {HC} / _{CYR}
+
 [classes]
 VL = а е ё и о у ы э ю я
 CW = b ɡ ʁ h ʕ d ʒ z k kː kʼ kʼː qʼ t͡ɬʼ t͡ɬ l ɬ ɬː m n p r s sː t tʼ χ χː q͡χ x xː ħ t͡s t͡sː t͡sʼ t͡sʼː t͡ʃ t͡ʃː t͡ʃʼ t͡ʃʼː ʃ ʃː
 CU = bʷ ɡʷ ʁʷ hʷ ʕʷ dʷ ʒʷ zʷ kʷ kʷː kʷʼ kʷʼː qʷʼ t͡ɬʷʼ t͡ɬʷ lʷ ɬʷ ɬʷː mʷ nʷ pʷ rʷ sʷ sʷː tʷ tʷʼ χʷ χʷː q͡χʷ xʷ xʷː ħʷ t͡sʷ t͡sʷː t͡sʷʼ t͡sʷʼː t͡ʃʷ t͡ʃʷː t͡ʃʷʼ t͡ʃʷʼː ʃʷ ʃʷː
 VO = a e i o u
 SON = l m n r
-// Latin lookalikes met inside Cyrillic words
-HL = a e o p c x y k m t h á é ó ý
-HC = а е о р с х у к м т н а е о у
+// Latin lookalikes met inside Cyrillic words; a word all in Latin letters stays Latin
+HL = a e o p c x y k m t h á é ó ý A E O P C X Y K M T H B
+HC = а е о р с х у к м т н а е о у А Е О Р С Х У К М Т Н В
+CYR = а б в г д е ж з и й к л м н о п р с т у ф х ц ч ш щ ъ ы ь э ю я ё ӏ і ӕ ә ӡ ҩ ҭ ҵ ҟ қ ӷ ӄ ԥ ҧ ҕ ҳ ҷ ҽ ҿ џ ҫ ҙ А Б В Г Д Е Ж З И Й К Л М Н О П Р С Т У Ф Х Ц Ч Ш Щ Ъ Ы Ь Э Ю Я Ё Ӏ І Ӕ Ә Ӡ Ҩ Ҭ Ҵ Ҟ Қ Ӷ Ӄ Ԥ Ҧ Ҕ Ҳ Ҷ Ҽ Ҿ Џ Ҫ Ҙ
 
 [pre]
 [iіlı|1ǀӀ] > ӏ
-{HL} > {HC}
 ́ > 0
 
 [map]
@@ -151,3 +155,20 @@ HC = а е о р с х у к м т н а е о у
 + = плюс
 € = евро
 $ = доллар
+
+[units]
+// words: Wiktionary (en, fr, ru), the translations of kilogram, kilometre, centimetre, metre, gram, litre; the Russian loans
+km = километр
+км = километр
+m = метр
+м = метр
+cm = сантиметр
+см = сантиметр
+mm = миллиметр
+мм = миллиметр
+kg = килограмм
+кг = килограмм
+g = грамм
+г = грамм
+l = литр
+л = литр

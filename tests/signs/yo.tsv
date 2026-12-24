@@ -1,0 +1,46 @@
+# type	input	expected text	source
+# 2: fewer than two confirmed forms (see data/signs)
+# 3: fewer than two confirmed forms (see data/signs)
+# 5: fewer than two confirmed forms (see data/signs)
+# 11: fewer than two confirmed forms (see data/signs)
+1	5 ± 2	àrún àfikún ìyọkúrò èjì	CLDR annotation
+1	< 10	kéré sí ẹ̀wá	CLDR annotation
+1	≤ 30	kéré sí tàbí dọ́gba sí ọgbọ̀n	CLDR annotation
+1	> 10	ju ẹ̀wá lọ	CLDR annotation; yowiki "tó ju 800 lọ"
+2	01/07-30/09	láti ọ̀kan Oṣù Agẹmọ sí ọgbọ̀n Oṣù Owewe	yowiki "láti 26 July 2006 sí 13 February"; CLDR dates yo
+3	8:00	aago mẹ́jọ	yowiki "aago méjì"
+4	v2.4.1	v èjì ààmì ẹ̀rin ààmì ọ̀kan	program
+4	3.5	ẹ̀ta ààmì àrún	program
+5	ó borí 3-2	ó borí ẹ̀ta èjì	no word: the two numbers
+6	B12	B èjìlá	number words of the program; letters stay
+6	AB-0471-Z	AB òdo ẹ̀rin èje ọ̀kan Z	a group that begins with zero digit by digit; hyphen silent
+7	07700 900123	òdo èje èje òdo òdo ẹ̀sán òdo òdo ọ̀kan èjì ẹ̀ta	digit by digit; digit words of the program
+7	020 7946 0018	òdo èjì òdo èje ẹ̀sán ẹ̀rin ẹ̀fà òdo òdo ọ̀kan ẹ̀jọ	digit by digit; digit words of the program
+8	deploy.sh	deploy ààmì SH	program
+8	/var/log/app	síláṣì var síláṣì log síláṣì app	CLDR annotation
+9	€3.5bn	bilíọ̀nù mẹ́ta ààmì àrún yúrò	yowiki "mílíọ̀nù méjè", "bílíọ̀nù méjì dọ́là"
+9	$1.5M	mílíọ̀nù kan ààmì àrún dọ́là	yowiki "mílíọ̀nù méjè", "bílíọ̀nù méjì dọ́là"
+10	Ajé 8:00	Ọjọ́ Ajé aago mẹ́jọ	CLDR dates yo; yowiki "aago méjì"
+10	Ìsẹ́gun 8:00	Ọjọ́ Ìsẹ́gun aago mẹ́jọ	CLDR dates yo; yowiki "aago méjì"
+10	Àbámẹ́ta 8:00	Ọjọ́ Àbámẹ́ta aago mẹ́jọ	CLDR dates yo; yowiki "aago méjì"
+11	ọjọ́ 5	ọjọ́ márùn-ún	ordinary usage
+1	7 + 8 = 15	èje pẹ̀lú ẹ̀jọ dọ́gba sí ẹ̀ẹ́dógún	rows plus eq
+1	25%	ìdá àrúndínlọ́gbọ̀n nínú ọgọ́rùn-ún	yowiki "ìdá mẹ́fà nínú ọgọ́rùn-ún"
+1	50%	ìdá àádọ́ta nínú ọgọ́rùn-ún	yowiki "ìdá mẹ́fà nínú ọgọ́rùn-ún"
+1	20 ± 3	ogún àfikún ìyọkúrò ẹ̀ta	rows pm
+1	25 < 12	àrúndínlọ́gbọ̀n kéré sí èjìlá	rows lt
+1	25 > 5	àrúndínlọ́gbọ̀n tóbi ju àrún lọ	rows gt
+1	5 × 3	àrún lọ́nà ẹ̀ta	rows times
+1	15 ÷ 3	ẹ̀ẹ́dógún ìpín ẹ̀ta	rows div
+1	3 & 5	ẹ̀ta àti àrún	rows amp
+2	15/03/2026	ẹ̀ẹ́dógún Oṣù Ẹrẹ̀nà ẹgbẹ̀rún méjì ó lé ẹ̀rìndínlọ́gbọ̀n	rows date_order date_form months
+2	Date: 25/12	Date: àrúndínlọ́gbọ̀n Oṣù Ọ̀pẹ̀	rows date_order date_form months
+2	18/01	èjìdínlógún Oṣù Ṣẹ́rẹ́	rows date_order date_form months
+2	20/07/1998	ogún Oṣù Agẹmọ ẹgbẹ̀rún ó lé ẹ̀ẹ́dẹ́gbẹ̀rún ó lé èjìdínlọ́gọ́rùn-ún	rows date_order date_form months
+4	12.7	èjìlá ààmì èje	rows decimal
+5	12-18	èjìlá sí èjìdínlógún	rows range
+5	3-5	ẹ̀ta sí àrún	rows range
+9	5M	mílíọ̀nù márùn-ún	yowiki "mílíọ̀nù méjè", "bílíọ̀nù méjì dọ́là"
+9	3bn	bilíọ̀nù mẹ́ta	yowiki "mílíọ̀nù méjè", "bílíọ̀nù méjì dọ́là"
+9	5 €	àrún yúrò	rows eur
+9	20 €	ogún yúrò	rows eur

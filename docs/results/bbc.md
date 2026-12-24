@@ -1,9 +1,11 @@
 # Toba Batak (`bbc`)
 
-Rules in `data/rules/bbc.rules`, Latin letters. A nasal and a following stop are one long stop (`ende` ɛdːɛ, `dengke` dɛkːɛ), as is a consonant with
+Rules in `data/rules/bbc.rules`, Latin letters. A nasal and a following stop are one long stop (`ende` ɛdːɛ, `dengke` dɛkːɛ, `denggan` dɛɡːan), as is a consonant with
 the `h` of `-hon`.
 
-Sources: Wikipedia "Toba Batak language" (after Nababan), id.wikipedia "Bahasa Batak Toba"; Omniglot, numbers in Toba Batak.
+`e` is e before `b d g l` and `o` is o before `b d g j`, else they are ɛ ɔ (`deba`, `sega`, `pele`).
+
+Sources: P. W. J. Nababan, "A grammar of Toba-Batak" (Pacific Linguistics D-37, 1981), vowels and stress; Wikipedia "Toba Batak language" (after Nababan), id.wikipedia "Bahasa Batak Toba"; numbers: E. Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), UniNum (Ritchie et al. 2019, CC BY 4.0; zero, juta).
 
 ## Scores
 
@@ -19,5 +21,6 @@ Indicative only: a handful of Wiktionary entries. There is no collapse file.
 
 ## Known gaps
 
-* e ɛ and o ɔ are not separated by the spelling; the file writes ɛ ɔ.
-* The stress is phonemic (`tibbo` height, high) and unwritten; the file puts it on the penult.
+* e ɛ and o ɔ are not separated by the spelling; the rule by the next consonant follows Nababan's count of 66 and 107 words and has exceptions; o before `l` is
+  read ɔ (`jolo` "front" has o). The scores above were taken before this rule.
+* The stress is phonemic (`tibbo` height, high) and unwritten; the file puts it on the penult, but for a few pointing words (`disi`, `tusan`, `hamu`).

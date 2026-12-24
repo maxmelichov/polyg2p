@@ -1,0 +1,118 @@
+// Tungag or Lavongai (New Hanover, New Ireland Province, Papua New Guinea), the spelling of the Bible.
+// Sources: K. E. Fast, "Spatial language in Tungag" (ANU, 2015, "Phonology and orthography": vowels i ɛ ʌ ɑ ɔ u, consonants p t k ɡ β r m n ŋ s l and long ones, b and d as long β and r);
+// L. Fast, "Tungak grammar essentials" (1990, Rosetta Project: letters v and ng, stress on the first syllable of the root); Wikipedia "Tungag language" (letters ʌ and ŋ of older books, numbers);
+// E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Tungag" (L. and M. Fast).
+// The Bible writes a for both ɑ and ʌ, and one consonant for the short and the long one. A doubled letter is long. r is a tap.
+// Stress: first syllable of the word.
+name = Tungag
+alias = tungag tungak lavongai
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a ʌ ä e i o u
+C = b c d f g h j k l m n ŋ p q r s t v w x y z
+
+[map]
+a > ɑ
+ʌ > ʌ
+ä > ʌ
+e > ɛ
+i > i
+o > ɔ
+u > u
+b > b
+d > d
+g > ɡ
+gg > ɡː
+k > k
+kk > kː
+l > l
+ll > lː
+m > m
+mm > mː
+n > n
+nn > nː
+ng > ŋ
+ŋ > ŋ
+p > p
+pp > pː
+r > ɾ
+s > s
+ss > sː
+t > t
+tt > tː
+v > β
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+h > h
+j > d͡ʒ
+q > k
+w > w
+x > ks
+y > j
+z > z
+
+[stress]
+mono = no
+initial
+
+[num]
+%card
+0: siro
+1: sikei
+2: pongua
+3: potol
+4: puat
+5: palpalima
+6: limalesikei
+7: limalengua
+8: limaletul
+9: limaleat
+10: sikei a sangauli[ na >>]
+20: pongua na sangauli[ na >>]
+30: potol a sangauli[ na >>]
+40: puat a sangauli[ na >>]
+50: << na sangauli[ na >>]
+70: << sangauli[ na >>]
+100: sikei a lelen sangauli
+101: =%none=
+200: pongua na lelen sangauli
+201: =%none=
+1000: sikei a tausen
+1001: =%none=
+2000: pongua na tausen
+2001: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

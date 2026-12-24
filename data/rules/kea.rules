@@ -4,6 +4,10 @@
 // tx t͡ʃ, dj d͡ʒ, x ʃ, j ʒ, lh ʎ, nh ɲ, n̈ ŋ, rr r; a vowel + n in the coda is nasal; é ó are open, ê ô and plain e o closed;
 // a is ɐ without stress. Stress: penult after a vowel, last after a consonant, else the accent; the verbs, stressed on the last syllable
 // in dictionaries and on the root in the Santiago present, are read by the general rule. The pronoun N is a syllabic n.
+// Wikipedia "ALUPEC": y is the word "and" only; accents mark the stress of words stressed on the third syllable from the end and of
+// words in a vowel stressed on the last. So -ia -iu without an accent are i.a i.u (dia, friu, sabia sɐˈbiɐ; siénsia has one), and the
+// texts write an accent on a last stressed syllable in -s too (inglês, atrás): plurals like kazus, ilhas keep the stress of the
+// singular. -on -in -un -an are stressed (kurason koɾɐˈsõ, asin ɐˈsĩ). Letters outside the alphabet are read as in Portuguese names.
 // Numbers: dos, tres, sais, onzi, treizi, vinti, the tens, sen, duzentus, trezentus, kuátusentus, kinhentus, mil,
 // milion from the Wiktionary category "Kabuverdianu numerals", here with the accent of ALUPEC; sais, katorzi, kinzi,
 // dizoitu, sinkuénta, três mil, milhon also in the FLORES-200 sentences. 17, 19 and 600 to 900 follow the pattern of
@@ -15,10 +19,12 @@ script = Latn
 gold = wikt_kea
 decimal = vírgula
 minus = ménus
+roman = yes
 
 [classes]
 V = a e i o u á é ê í ó ô ú â
 C = b d f g j k l m n p r s t v x z
+Á = á é ê í ó ô ú â
 K = p b t d k ɡ f v s z ʃ ʒ t͡ʃ d͡ʒ m n ŋ ɲ ʎ l r ɾ h
 
 [map]
@@ -39,6 +45,8 @@ f > f
 g > ɡ
 h > h
 i > i
+i > j / {Á}{*}*{C}_as?# | {Á}{*}*{C}_us?#
+i > i / {C}_as?# | {C}_us?#
 i > j / [aeouáéêóôú]_ | {C}_[aáoóôeéêuú]
 í > ˈi
 in > ĩ / _{C} | _#
@@ -71,13 +79,23 @@ v > v
 x > ʃ
 z > z
 c > k
+c > s / _[eiéêí]
 ç > s
+ch > ʃ
+sh > ʃ
+ph > f
+th > t
+w > w
 y > j
+y > i / {C}_ | #_#
 ' > 0
+// letters that occur only in names and loanwords
+q > k
 
 [stress]
--1 / _[jw]?{K}+#
--1 / _[jw]#
+-1 [õĩũã] / _s?#
+-1 / _[jw]?~s{K}+s?#
+-1 / _[jw]s?#
 penult
 
 [final]
@@ -87,6 +105,10 @@ penult
 
 [words]
 n n
+y i
+papia pˈɐpjɐ
+paris pɐɾˈis
+jizus ʒizˈus
 e e
 é ˈɛ
 kriolu kɾiˈolu
@@ -95,7 +117,7 @@ nhu ɲu
 pamodi pɐmˈodi
 
 [clitics]
-n u e nu bu nhos es a di na ku ta sta ki pa pe si se nha bo un kel kes
+n y i u e nu bu nhos es a di na ku ta sta ki pa pe si se nha bo un kel kes
 
 [num]
 0: zéru
@@ -154,7 +176,7 @@ n u e nu bu nhos es a di na ku ta sta ki pa pe si se nha bo un kel kes
 & = i
 + = más
 € = éuru
-$ = skudu
+$ = dola
 
 [units]
 // words: Unicode CLDR, common/main (Unicode-3.0)

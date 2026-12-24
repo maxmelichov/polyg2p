@@ -1,0 +1,111 @@
+// Nehan (Nissan Island, Bougainville, Papua New Guinea), the spelling of the New Testament.
+// Sources: XPF Corpus, "Nehan" (cohenpr-xpf.github.io), after the phonology sheets of the Summer Institute of Linguistics (each letter with its sound; stops, m, s and h are rounded before u and a vowel);
+// Wikipedia "Nehan language" (the same letters; i and u next to a vowel are j and w; stress on the last syllable but one, and a final vowel after it is silent);
+// E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Nehan" (J. Glennon: number words in IPA).
+// The Bible mostly leaves the silent vowel out (torik, hangaul beside toriki, hangaulu of the number list): such a word has the stress on its last syllable (manas), every other word on the last but one.
+name = Nehan
+alias = nehan nissan
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+K = p t k b d ɡ m n ŋ s h r l
+
+[map]
+a > a
+e > ɛ
+i > i
+i > j / #_{V}
+i > j / {V}_{V}
+o > ɔ
+u > u
+u > w / _{V}
+b > b
+d > d
+g > ɡ
+h > h
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+p > p
+r > r
+s > s
+t > t
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+j > d͡ʒ
+q > k
+v > v
+w > w
+x > ks
+y > j
+z > z
+
+[post]
+i > i̯ / [aɛɔ]_
+u > u̯ / [aɛɔ]_
+
+[stress]
+mono = no
+final / _(i̯|u̯)?{K}+#
+penult
+
+[num]
+%card
+0: siro
+1: sioko
+2: toriki
+3: touono
+4: toueiti
+5: tolima
+6: tonomo
+7: mouiti
+8: tuala
+9: lusio
+10: hangaulu[ >>]
+20: torikir hangaulu[ daha >>]
+30: << hangaulu[ daha >>]
+100: hangaulur hangaulu[ daha >>]
+200: torikir hangaulur hangaulu[ daha >>]
+300: << hangaulur hangaulu[ daha >>]
+1000: hangaulur hangaulur hangaulu[ daha >>]
+2000: torikir hangaulur hangaulur hangaulu[ daha >>]
+3000: << hangaulur hangaulur hangaulu[ daha >>]
+10000: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

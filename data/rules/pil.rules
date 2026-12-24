@@ -1,0 +1,112 @@
+// Yom (Pila; Benin).
+// Source, read 2026-12-23: https://en.wikipedia.org/wiki/ISO_639:pil: letters and sounds: ʊ (formerly ʋ), ə, ɛ, ɔ, c t͡ʃ, j d͡ʒ, ny ɲ, q ʁ, ŋm ŋ͡m; doubled vowels are long. l is ɾ inside and at the end of words.
+// Tone is not shown.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Yom.htm (D. Forsberg), in IPA there, with q for its ɣ: twenties with "two less than" for 8 and 9, without tones and class prefixes here; 1 to 30, the tens, 100, 200, 1000, 2000. 31 to 199 are built like 21, with fɛqa for ten: our guess; 201 to 999 and what follows 1000 and 2000 are read in French.
+// No word for zero was found. 0 is read in French; this is our choice, no source for the language says so.
+name = Yom
+alias = pila kiliŋa yom-pila
+script = Latn
+numbers = fr
+status = unmeasured
+thousands = .
+
+[classes]
+VV = a e i o u ɛ ɔ ə ʊ ʋ
+
+[pre]
+[áàâǎāă] > a
+[éèêěē] > e
+[íìîǐī] > i
+[óòôǒō] > o
+[úùûǔū] > u
+[́̀̄̂̌] > 0
+l > r / {VV}_
+[’ʻ‘ꞌ`´'] > 0
+
+[map]
+a > a
+aa > aː
+b > b
+c > t͡ʃ
+d > d
+e > e
+ee > eː
+ɛ > ɛ
+ɛɛ > ɛː
+ə > ə
+əə > əː
+f > f
+g > ɡ
+gb > ɡ͡b
+h > h
+i > i
+ii > iː
+j > d͡ʒ
+k > k
+kp > k͡p
+l > l
+m > m
+n > n
+ny > ɲ
+ŋ > ŋ
+ŋm > ŋ͡m
+o > o
+oo > oː
+ɔ > ɔ
+ɔɔ > ɔː
+p > p
+q > ʁ
+r > ɾ
+s > s
+t > t
+u > u
+uu > uː
+ʊ > ʊ
+ʊʊ > ʊː
+ʋ > ʊ
+ʋʋ > ʊː
+v > v
+w > w
+y > j
+z > z
+
+[stress]
+none
+
+[num]
+%spellout
+1: nyərqə
+2: li
+3: ta
+4: nɛɛsə
+5: nu
+6: leewər
+7: nuqa li
+8: li kpa fɛqa
+9: nyəŋ kpa fɛqa
+10: fɛqa[ ən >%u>]
+18: li kpa garqa
+19: nyəŋ kpa garqa
+20/20: garqa[ ən >%u>]
+28: li kpa garqa ən fɛqa
+29: nyəŋ kpa garqa ən fɛqa
+30/20: garqa[ ən >%u>]
+40: gasəri[ ən >%u>]
+50/20: gasəri fɛqa
+51/50: gasəri fɛqa ən >%u>
+60: gasəta[ ən >%u>]
+70/20: gasətan fɛqa
+71/70: gasətan fɛqa ən >%u>
+80: gasənɛɛse[ ən >%u>]
+90/20: gasənɛɛse fɛqa
+91/90: gasənɛɛse fɛqa ən >%u>
+100: wʊrqʊ[ ən >%u>]
+200: wʊrii ili
+201: =%none=
+1000: fəner
+1001: =%none=
+2000: fəna ali
+2001: =%none=
+%u
+1: nyəŋ
+2: =%spellout=

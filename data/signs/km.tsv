@@ -1,0 +1,55 @@
+# Khmer (km). `{}` = place of the number. CLDR = CLDR 48 km.xml; kmwiki = Khmer Wikipedia (first part of the dump 2026-12). "program" = the word the program says today; no other source read.
+pm	បូក ដក		CLDR annotation
+ge	ធំជាង ឬ ស្មើ		CLDR annotation
+le	តិចជាង ឬ ស្មើ		CLDR annotation
+gt	ធំជាង		CLDR annotation
+lt	តិចជាង		CLDR annotation
+ne	មិន ស្មើ	written in one word; CLDR ផ្ទុយ (opposite) is not the reading	kmwiki "មិនស្មើ"
+approx	ប្រហែល	before the number	kmwiki "ប្រហែល ៧៥%"
+times	គុណ		program
+times_dim	គុណ	no example with the word found: doubtful	program
+div	ចែក		program
+eq	ស្មើ		program
+plus	បូក		program
+minus	ដក		kmwiki "ដកក្រោមសូន្យ -៤៣អង្សាសេ"
+minus_temp	ក្រោមសូន្យ {}	extra key; ដក is right too	kmwiki "ដកក្រោមសូន្យ -៤៣អង្សាសេ"
+hash	លេខ		kmwiki "ផ្លូវជាតិលេខ១"
+percent	ភាគរយ		program
+permille	ភាគពាន់		CLDR annotation
+degc	អង្សាសេ		program
+degf	អង្សាហ្វារិនហៃ		CLDR units km
+deg	អង្សា	an angle is also ដឺក្រេ	program; CLDR units km and kmwiki (៩០ដឺក្រេ)
+at	អេត		program
+amp	និង		program
+slash	unknown	CLDR describes the shape of the sign	
+underscore	បន្ទាត់ខាងក្រោម	annotation	CLDR annotation
+dot	ចុច		program
+dash	-	silent	
+colon_scale	unknown		
+colon_score	-	the two numbers alone; no source for a word	
+range	{} ដល់ {}		kmwiki "១៨៦៣ ដល់ ១៩៥៣"
+range_date	{} ដល់ {}		kmwiki "១៨៦៣ ដល់ ១៩៥៣"
+sq2	ម៉ែត្រ ការ៉េ		program
+cube	ម៉ែត្រ គូប		program
+decimal	ក្បៀស		program
+thousands	,		CLDR numbers km
+date_order	dmy		CLDR dates km
+date_form	ថ្ងៃទី {d} ខែ {month}[ ឆ្នាំ {year}]		kmwiki "ថ្ងៃទី១៧ ខែមេសា ឆ្នាំ ១៩៧៥"
+months	មករា;កុម្ភៈ;មីនា;មេសា;ឧសភា;មិថុនា;កក្កដា;សីហា;កញ្ញា;តុលា;វិច្ឆិកា;ធ្នូ		CLDR dates km
+weekdays	ចន្ទ=ច័ន្ទ;អង្គារ=អង្គារ;ពុធ=ពុធ;ព្រហ=ព្រហស្បតិ៍;សុក្រ=សុក្រ;សៅរ៍=សៅរ៍;អាទិត្យ=អាទិត្យ	only these have a short form	CLDR dates km
+time_full	ម៉ោង {h}		kmwiki "ម៉ោង ៨ព្រឹក"
+time_form	ម៉ោង {h} {m} នាទី		kmwiki "ម៉ោង ៧:០០ នាទី"
+time_zero	unknown		
+hour_word	-	ម៉ោង stands before the number	
+duration_form	unknown		
+half	កន្លះ		program
+quarter	unknown		
+threequarter	បីភាគបួន		program
+number_abbr	-	លេខ is written in full	
+abbr	មុន គ.ស.=មុនគ្រិស្តសករាជ;គ.ស.=គ្រិស្តសករាជ;គ.ម.=គីឡូម៉ែត្រ;គម=គីឡូម៉ែត្រ		CLDR eras, units km
+million_abbr	bn=ប៊ីលាន;M=លាន		CLDR numbers km (long)
+ext_said	unknown		
+range_cue	ទំព័រ;ជំពូក		kmwiki "ទំព័រ ២៣៩ ដល់ ២៦០"
+ratio_cue	សមាមាត្រ;អនុបាត		kmwiki "សមាមាត្រ"
+date_cue	ថ្ងៃទី		kmwiki "ចុះថ្ងៃទី៥"
+time_cue	ម៉ោង		kmwiki "វេលាម៉ោង ៨ព្រឹក"

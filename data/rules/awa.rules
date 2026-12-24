@@ -1,6 +1,7 @@
 // Awadhi, Devanagari (the modern prose of Lucknow, Faizabad and Nepal; the poetry of Tulsidas uses the same letters).
 // Sources: en.wikipedia.org Awadhi_language (read 2026-12-22): sounds, short e and o, voiceless final vowels. The
-// loss of vowels follows Hindi; that and the stress are not from a source. Number words: M. Shaikh and F. C.
+// loss of vowels follows the Awadhi list of the Linguistic Survey of India (CC BY 4.0, github.com/lexibank/lsi: bokᵃrā, murᵃgā, mahᵃtārī,
+// with a raised letter for a vowel hardly heard); the stress is not from a source. Number words: M. Shaikh and F. C.
 // Southworth in E. Chan, "Numeral Systems of the World's Languages" (up to 30, the tens, 100, 1000; "similar to that
 // of Hindi"); 0 and 31 to 99 from UniNum (Ritchie et al. 2019, Numeralbank copy). The word for & is from Tatoeba;
 // decimal, minus and the other symbols
@@ -10,9 +11,10 @@
 name = Awadhi
 alias = awadhi awa-in
 script = Deva
-status = unmeasured
+status = indicative
 decimal = दशमलव
 thousands = ,
+numbers = hi
 minus = ऋण
 
 [classes]
@@ -61,10 +63,10 @@ L2 = i u e o
 ऒ > o
 ॲ > ɛː
 ऽ > ː
-इ > ɪ̯ / {C}_ | [अआाोे]_
-उ > ʊ̯ / {C}_ | [अआाोे]_
 इ > ɪ / {C}_[ँं]
+इ > ɪ̯ / {C}_ | [अआाोे]_
 उ > ʊ / {C}_[ँं]
+उ > ʊ̯ / {C}_ | [अआाोे]_
 ा > aː
 ि > ɪ
 ी > iː
@@ -244,3 +246,13 @@ $ = डॉलर
 £ = पाउंड
 ¥ = येन
 ° = डिग्री
+
+[units]
+// words: no source found for this language, borrowed: the Hindi words (Unicode CLDR, hi)
+km = किलोमीटर
+m = मीटर
+cm = सेंटीमीटर
+mm = मिलीमीटर
+kg = किलोग्राम
+g = ग्राम
+l = लीटर

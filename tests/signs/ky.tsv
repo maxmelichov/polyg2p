@@ -1,0 +1,19 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/ky.tsv; number words: data/rules/ky.rules)
+1	7 + 8 = 15	жети плюс сегиз барабар он беш	rows plus eq
+1	25%	жыйырма беш пайыз	rows percent
+1	50%	элүү пайыз	rows percent
+1	20 ± 3	жыйырма плюс минус үч	rows pm
+1	25 < 12	жыйырма беш кичине он эки	rows lt
+1	25 > 5	жыйырма беш чоң беш	rows gt
+1	5 × 3	беш көбөйтүү үч	rows times
+1	15 ÷ 3	он беш бөлүү үч	rows div
+1	#7	номер жети	rows hash
+1	3 & 5	үч жана беш	rows amp
+4	3,5	үч бүтүн беш	rows decimal
+4	12,7	он эки бүтүн жети	rows decimal
+9	5M	беш миллион	rows million_abbr
+9	3bn	үч миллиард	rows million_abbr
+9	5 €	беш евро	rows eur
+9	20 €	жыйырма евро	rows eur
+10	50 б.з.ч.	элүү биздин заманга чейин	rows abbr
+10	100 б.з.	жүз биздин заман	rows abbr

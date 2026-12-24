@@ -1,0 +1,85 @@
+// Yareba (Oro Province, Papua New Guinea), the spelling of the New Testament.
+// Sources: H. and N. Weimer, "A Short Sketch of Yareba Grammar" (Pacific Linguistics C-29, 1975: the letters with their sounds); H. and N. Weimer, "Yareba phonemes" (Te Reo 15, 1972: every phoneme with its variants).
+// f is ɸ, j d͡z, r ɾ, y j; w is β next to i and e, w in aw before ai, else v. Two equal vowels in a row become one.
+// Stress distinguishes words and is not written, so it is not marked. No number words were found.
+// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Yareba
+alias = yareba middle-musa
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+aa > a
+ee > e
+ii > i
+oo > o
+uu > u
+b > b
+d > d
+f > ɸ
+g > ɡ
+j > d͡z
+k > k
+m > m
+n > n
+r > ɾ
+s > s
+t > t
+w > v
+w > β / [ie]_
+w > β / _[ie]
+w > w / a_ai
+y > j
+- > 0
+// letters that occur only in names and loanwords
+c > k
+h > h
+l > l
+p > p
+q > k
+v > v
+x > ks
+z > z
+
+[stress]
+none
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

@@ -1,0 +1,119 @@
+// Bwaidoka (Goodenough Island, Milne Bay Province, Papua New Guinea), the spelling of the New Testament.
+// Sources: Wikipedia "Bwaidoka language" (consonants t k kʷ b bʷ ɡ f fʷ s v m mʷ n l j w, five vowels, allophones); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Bwaidoka" (S. and P. Gibson: number words).
+// kw bw fw mw are rounded consonants. g can be ɣ and a ə in unstressed syllables; the source does not say where the stress is, so neither is written. d is not in the table of the
+// source and has its usual value.
+// Numbers: native words to five, from six on the English ones in Bwaidoka form, as the source says people count.
+name = Bwaidoka
+alias = bwaidoka bwaidoga
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+b > b
+bw > bʷ
+d > d
+f > f
+fw > fʷ
+g > ɡ
+k > k
+kw > kʷ
+l > l
+m > m
+mw > mʷ
+n > n
+s > s
+t > t
+v > v
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+c > k
+h > h
+j > d͡ʒ
+p > p
+q > k
+r > ɾ
+x > ks
+z > z
+
+[stress]
+none
+
+[num]
+%card
+0: siro
+1: seyana
+2: luwei
+3: toiye
+4: laufuli
+5: nimafafalina
+6: sikisi
+7: seveni
+8: eita
+9: naeni
+10: teni
+11: ileveni
+12: tuwelo
+13: tetini
+14: fotini
+15: fifitini
+16: =%none=
+20: tuweniti
+21: =%none=
+60: sikisiti
+61: =%none=
+70: seveniti
+71: =%none=
+80: eiti
+81: =%none=
+90: naeniti
+91: =%none=
+100: wani analedi
+101: =%none=
+200: tu analedi
+201: =%none=
+1000: wani tausani
+1001: =%none=
+2000: tu tausani
+2001: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

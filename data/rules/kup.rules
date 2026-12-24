@@ -1,0 +1,84 @@
+// Kunimaipa (Central, Morobe and Oro Provinces, Papua New Guinea), the spelling of the New Testament.
+// Sources: XPF Corpus, "Kunimaipa" (the letters, after A. Pence 1966 and E. Geary 1992); Wikipedia "Kunimaipa language" (sounds and letters); E. Geary, "Kunimaipa grammar" (1977, page in the Rosetta Project: r a retroflex flap,
+// h a backed velar, vowels at the end of a word hardly heard).
+// ñ is ŋ (older books write ng), h ɣ, v β, r ɽ. ë ï ö ü are the voiceless vowels at the end of a word. Vowels one after the other are said one by one.
+// The sources put the stress on the last syllable but one, counted with final vowels that the New Testament mostly leaves out: none is marked.
+// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Kunimaipa
+alias = kunimaipa
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z ñ
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+ë > e̥
+ï > i̥
+ö > o̥
+ü > u̥
+b > b
+d > d
+g > ɡ
+h > ɣ
+k > k
+l > l
+m > m
+n > n
+ñ > ŋ
+ng > ŋ
+p > p
+r > ɽ
+s > s
+t > t
+v > β
+z > z
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+j > d͡ʒ
+q > k
+w > w
+x > ks
+y > j
+
+[stress]
+none
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

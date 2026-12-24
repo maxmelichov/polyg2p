@@ -1,0 +1,14 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+eq	lekana le		data/rules/tn.rules
+plus	tlhakanya		CLDR 50 common/annotations/tn.xml; data/rules/tn.rules
+minus	tlosa	ntsha is 'take away'	data/rules/tn.rules
+percent	diperesente		data/rules/tn.rules
+deg	dikgato		data/rules/tn.rules
+amp	le		data/rules/tn.rules
+range	go ya go		data/rules/tn.rules
+decimal	ntlha		data/rules/tn.rules
+months	Ferikgong;Tlhakole;Mopitlo;Moranang;Motsheganong;Seetebosigo;Phukwi;Phatwe;Lwetse;Diphalane;Ngwanatsele;Sedimonthole		CLDR 50 common/main/tn.xml
+weekdays	Mos=Mosupologo;Labb=Labobedi;Labr=Laboraro;Labn=Labone;Labt=Labotlhano;Mat=Matlhatso;Tsh=Tshipi		CLDR 50 common/main/tn.xml
+usd	didolara		data/rules/tn.rules
+eur	diuro		data/rules/tn.rules
+gbp	diponto		data/rules/tn.rules

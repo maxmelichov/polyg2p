@@ -24,8 +24,20 @@ fn data_dir() -> &'static Path {
     Path::new(concat!(env!("CARGO_MANIFEST_DIR"), "/data"))
 }
 
+/// The published crate leaves the model out (NOTICE).
+fn model_present() -> bool {
+    let there = data_dir().join("fi-ctx.g2p").exists();
+    if !there {
+        eprintln!("tests/fi_ctx.rs: SKIPPED, data/fi-ctx.g2p is not in this copy");
+    }
+    there
+}
+
 #[test]
 fn model_decisions_are_pinned() {
+    if !model_present() {
+        return;
+    }
     let g = G2p::new(Some(data_dir()));
     for (s, p) in CASES {
         assert_eq!(g.phonemize(s, Lang::Fi), *p, "{s}");
@@ -45,6 +57,9 @@ fn without_the_model_file_the_default_is_no_gemination() {
 
 #[test]
 fn model_is_small() {
+    if !model_present() {
+        return;
+    }
     let n = std::fs::metadata(data_dir().join("fi-ctx.g2p")).unwrap().len();
     assert!(n < 3_000_000, "{n} bytes");
 }

@@ -1,0 +1,105 @@
+// Karkar or Yuri (Sandaun Province, Papua New Guinea), the spelling of the New Testament.
+// Source: Wikipedia "Karkar language" (the alphabet of the Summer Institute of Linguistics, 2004; the letters á é ae ao o ou ɨ with their sounds; consonants; how p t k f sound between vowels and at the end).
+// a is ɑ, á ɐ, é ə, ae ɛ, o ɔ, ou o, ao a diphthong. Between vowels p and f are β, k ɣ, t d, and mp nt nk are mb nd ŋɡ; k at the end of a word is x. pw mw fw kw are rounded. r is ɽ.
+// Stress is called complex and is not marked. No number words were found.
+// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Karkar-Yuri
+alias = karkar yuri karkar-yuri
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a á e é i ɨ o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > ɑ
+á > ɐ
+ae > ɛ
+ao > ɒɔ̯
+e > e
+é > ə
+i > i
+ɨ > ɨ
+o > ɔ
+ou > o
+u > u
+f > f
+f > β / {V}_{V}
+fw > fʷ
+k > k
+k > ɣ / {V}_{V}
+k > x / {V}_#
+kw > kʷ
+kw > ɣʷ / {V}_{V}
+m > m
+mp > mp
+mp > mb / {V}_{V}
+mpw > mpʷ
+mpw > mbʷ / {V}_{V}
+mw > mʷ
+n > n
+nk > ŋk
+nk > ŋɡ / {V}_{V}
+nkw > ŋkʷ
+nkw > ŋɡʷ / {V}_{V}
+nt > nt
+nt > nd / {V}_{V}
+p > p
+p > β / {V}_{V}
+pw > pʷ
+pw > βʷ / {V}_{V}
+r > ɽ
+rr > ɽ
+s > s
+t > t
+t > d / {V}_{V}
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+b > b
+c > k
+d > d
+g > ɡ
+h > h
+j > d͡ʒ
+l > l
+q > k
+v > v
+x > ks
+z > z
+
+[stress]
+none
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

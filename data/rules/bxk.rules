@@ -1,0 +1,147 @@
+// Bukusu (Lubukusu, Kenya), the common spelling.
+// Sources: Wikipedia "Bukusu dialect" (consonants; kh is x: khuufwara; voiced stops only after a nasal); E. Kisembe, A linguistic analysis of Luyia varieties
+// spoken in western Kenya (MA thesis, Memorial University 2005), appendix (Bukusu words in phonetic letters: x β f s t͡ʃ d͡ʒ, five vowels); A. Wasike in Chan's "Numeral
+// Systems of the World's Languages" (Numeralbank copy), "Bukusu".
+// b is β, but b after m; bh, proposed for the same sound by CASAS 249 (2012), is read too. ng' is ŋ, ng ŋɡ. A double vowel is long.
+// Tone is not in the spelling and is not written. No official spelling guide was found.
+// Numbers: Wasike's first column, partly Swahili loans, which he calls the more usual one; 20 to 99 from his second column,
+// the old regular tens with the old units (kamakhumi kabili na ndala). The million is the
+// English loan.
+name = Bukusu
+alias = lubukusu bxk-ke
+script = Latn
+apostrophe = ʼ
+status = unmeasured
+thousands = ,
+numbers = sw
+
+[pre]
+[’ʼ‘ʻꞌ`] > '
+ng' > ŋ
+' > 0
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+b > β
+bh > β
+b > b / m_
+c > t͡ʃ
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+kh > x
+l > l
+m > m
+mm > mː
+n > n
+nn > nː
+n > ŋ / _[kg]
+ny > ɲ
+ŋ > ŋ
+p > p
+r > r
+s > s
+sh > ʃ
+t > t
+ts > t͡s
+w > w
+y > j
+z > z
+// foreign words
+q > k
+v > v
+x > ks
+
+[post]
+n > ɲ / _(t͡ʃ|d͡ʒ)
+mː > m̩m / #_
+nː > n̩n / #_
+
+[stress]
+none
+
+[num]
+%spellout
+0: ziiro
+1: moocha
+2: mbiili
+3: taatu
+4: yine
+5: taano
+6: siita
+7: saba
+8: naane
+9: tisa
+10: kuumi
+11: kumi na >>
+20: kamakhumi <%ka<[ na >%old>]
+100: miya moocha[ na >>]
+200: miya <<[ na >>]
+1000: elefu moocha[ na >>]
+2000: elefu <<[ na >>]
+1000000: milioni moocha[ na >>]
+2000000: milioni <<[ na >>]
+%ka
+2: kabili
+3: kataru
+4: kane
+5: karaano
+6: siita
+7: saba
+8: munaane
+9: tisa
+%old
+1: ndala
+2: chibili
+3: chitaru
+4: chine
+5: chiraano
+6: siita
+7: saba
+8: munaane
+9: tisa
+
+[symbols]
+& = na
++ = na
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

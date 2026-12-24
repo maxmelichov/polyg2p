@@ -12,6 +12,7 @@ A. Word level, word_to_ipa(word) vs ru::word_to_ipa(word, None):
       random position (before consonants, at the end, doubled), no '+', and
       combining acute accents.
 B. Sentence level, phonemize_russian(text) vs Russian::phonemize on data/ud/ru.txt.
+   (Python puts a full stop behind a line without one, Rust does not: a final stop is not compared.)
    Python refuses to run without ru_lexicon/accents.tsv.gz, and the real RUAccent
    tables cannot be downloaded here, so both sides run on the same stand-ins:
    * "empty":     a RU_LEXICON_DIR holding the seven tables, all empty; Rust gets
@@ -21,8 +22,9 @@ B. Sentence level, phonemize_russian(text) vs Russian::phonemize on data/ud/ru.t
                   rule off (все is not a yo-homograph without the table).
    * "synthetic": deterministic fake tables built from the corpus vocabulary and
                   tests/gold.tsv so that EVERY tier fires (dict, yo, yo-homograph
-                  + все/всё rule, homograph prior, homograph ctx prior, train,
-                  suffix, out-of-range indices); converted to .lex with
+                  + все/всё rule, homograph prior, suffix, out-of-range
+                  indices; the tables homograph_ctx and train_words, which
+                  Rust does not read, stay empty); converted to .lex with
                   ru_build_lex.py, so the conversion is tested too.
    In both, no ONNX models exist (Python: om_ok/yo_ok False), the legacy engine
    is unavailable (ruaccent not installed), and Latin words are kept verbatim
@@ -235,17 +237,15 @@ def write_tables(d: str, tables: dict[str, list[tuple[str, object]]]) -> None:
 def synthetic_tables(sentences: list[str]) -> dict[str, list]:
     """Fake but deterministic tables shaped like build_ru_lexicon.py's output."""
     vocab = collections.Counter()
-    bigrams = []
     for s in sentences:
         toks = [t.lower() for t in rp._TOKEN.findall(rp._expand_numbers(s)) if t[0] not in rp._KEEP_PUNCT]
         vocab.update(toks)
-        bigrams.extend(zip(["<s>"] + toks, toks + ["</s>"]))
     for kind, text, slots in load_gold():
         for t in re.findall(r"[а-яёА-ЯЁ]+", text):
             vocab[t.lower()] += 1
     cyr = sorted(w for w in vocab if re.fullmatch(r"[а-яё]+", w))
     nv = {w: sum(c in VOWELS for c in w) for w in cyr}
-    acc, train, hom, yo, yo_h, ctx = {}, {}, {}, {}, {}, {}
+    acc, hom, yo, yo_h = {}, {}, {}, {}
     # yo: е-spellings of corpus words that contain ё
     for w in cyr:
         if "ё" in w:
@@ -265,19 +265,12 @@ def synthetic_tables(sentences: list[str]) -> dict[str, list]:
             if x % 50 == 0:
                 k = nv[w] + 1  # out-of-range index: Python clamps with min()
             acc[w] = k
-        elif x % 10 == 7:
-            train[w] = x % (nv[w] + 1)
         if nv[w] >= 2 and x % 17 == 0:
             c = list(range(nv[w])) + [nv[w] + 2]
             random.Random(x).shuffle(c)
             hom[w] = ",".join(map(str, c[: 2 + x % 2]))
     for w, c in [("замок", "1,0"), ("дела", "1,0"), ("году", "1,0"), ("стоит", "1,0"), ("белки", "0,1")]:
         hom[w] = c
-    for a, b in bigrams:
-        if b in hom and h(a + "|" + b) % 3 == 0:
-            ctx[f"p|{a}|{b}"] = h(a + b) % (nv.get(b, 2) + 1)
-        if a in hom and h(a + "#" + b) % 3 == 0:
-            ctx[f"n|{a}|{b}"] = h(b + a) % (nv.get(a, 2) + 1)
     # suffix table exactly as build_ru_lexicon.py derives it from the accents rows
     rows = [(w, k) for w, k in acc.items()]
     suf = collections.defaultdict(collections.Counter)
@@ -292,8 +285,8 @@ def synthetic_tables(sentences: list[str]) -> dict[str, list]:
                 if sum(c.values()) >= 5 and c.most_common(1)[0][1] / sum(c.values()) >= 0.6]
     return {
         "accents": sorted(acc.items()), "yo": sorted(yo.items()), "yo_homographs": sorted(yo_h.items()),
-        "homographs": sorted(hom.items()), "homograph_ctx": sorted(ctx.items()),
-        "suffix_stress": sorted(suf_rows), "train_words": sorted(train.items()),
+        "homographs": sorted(hom.items()),
+        "suffix_stress": sorted(suf_rows),
     }
 
 
@@ -332,7 +325,8 @@ def run_sentences(name: str, sentences: list[str], lexdir: str, rust_lex: str | 
         print(f"    Python raises on {len(errors)} inputs (excluded from the count), e.g.:")
         for s, e in errors[:2]:
             print(f"      {s!r}: {e}\n        Rust: {rs[sentences.index(s)]!r}")
-    nbad = compare(name, [sentences[i] for i in keep], [py[i] for i in keep], [rs[i] for i in keep], show)
+    unstopped = [[x[i].removesuffix(".") for i in keep] for x in (py, rs)]
+    nbad = compare(name, [sentences[i] for i in keep], *unstopped, show)
     if report:
         print("    python tiers:", dict(tiers.most_common()))
     return nbad, dpy, drs

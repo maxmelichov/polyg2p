@@ -1,0 +1,119 @@
+// Kapingamarangi (a Polynesian language of Pohnpei State, Micronesia). b d g are p t k; p t k are aspirated; doubled vowels are long.
+// Sources: Wikipedia "Kapingamarangi language" (after M. Lieber and K. Dikepa 1974): alphabet, plain and aspirated consonants, doubled m n nng w l for the aspirated
+// ones, hh a long h; the writing comes from that of Nukuoro, for which Wikipedia "Nukuoro language" gives b d g as p t k and p t k as the second series.
+// l is a lateral flap (ɺ). No description of word stress was found, so none is written.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Kapingamarangi" (N. Daams), written with the letters above:
+// to 100 and 1000; others are read in English. No word for zero was found; the English word is written (siro).
+name = Kapingamarangi
+alias = kapinga
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-us
+
+[classes]
+V = a e i o u
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+b > p
+d > t
+g > k
+h > h
+hh > hː
+k > kʰ
+l > ɺ
+ll > ɺʰ
+m > m
+mm > mʰ
+n > n
+nn > nʰ
+ng > ŋ
+nng > ŋʰ
+p > pʰ
+s > s
+t > tʰ
+w > w
+ww > wʰ
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+j > d͡ʒ
+q > k
+r > r
+v > v
+x > k s
+y > j
+z > z
+
+[stress]
+none
+
+[num]
+%card
+0: siro
+1: dahi
+2: lua
+3: dolu
+4: haa
+5: lima
+6: ono
+7: hidu
+8: walu
+9: hiwa
+10: madangahulu[ maa >>]
+20: madalua[ maa >>]
+30: mosolu[ maa >>]
+40: madahaa[ maa >>]
+50: madalima[ maa >>]
+60: modoono[ maa >>]
+70: madahidu[ maa >>]
+80: madawalu[ maa >>]
+90: madahiwa[ maa >>]
+100: lau
+101: =%pure=
+1000: mana
+1001: =%pure=
+// digit by digit
+%pure
+0: =%card=
+10: <%pure< >%pure>
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

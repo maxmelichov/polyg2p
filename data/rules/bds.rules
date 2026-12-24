@@ -1,0 +1,150 @@
+// Burunge (Burungaisoo, Tanzania; Cushitic), the alphabet with / for ʕ, hh sl tl q c and the tilde for nasal vowels.
+// Sources: "Tusome Kiburunge" (primer in Swahili, burungelanguage.com): every letter Swahili does not have, long, nasal and rising vowels, where vowels are long or
+// broken without a sign; Wikipedia "Burunge language" (table of sounds after R. Kiessling 1994); numbers with their sounds: R. Kiessling and A. Badman in Chan's
+// "Numeral Systems of the World's Languages" (Numeralbank copy).
+// c is t͡ʃʼ (cada, the list), ch t͡ʃ in loans, tl t͡ɬʼ, sl ɬ, hh ħ, kh x, q q, / ʕ, ꞌ ʔ. ay ey oy aw are the diphthongs.
+// aã eẽ iĩ oõ uũ are nasal vowels, oó is o with a rising tone (the habitual); other tone is hidden.
+// Written short but always long: a vowel before m n + consonant (danda). Written without a sign: ʔ between two unlike vowels (kooani, lahhau).
+// Numbers: the list; haa joins the parts. The number words of hundred and thousand are Swahili loans. No word for 0 and for the million.
+// No stress in the sources.
+// 0 is read in Swahili; this is our choice, no source for the language says so.
+name = Burunge
+alias = burungaisoo kiburunge bds-tz
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = sw
+typed = /:ʕ ⁄:ʕ
+apostrophe = ꞌ
+
+[classes]
+V = a e i o u
+L = á é í ó ú
+W = a e i o u á é í ó ú ã ẽ ĩ õ ũ ô
+K = b c d f g h j k l p q r s t v z H S T X C x
+
+[pre]
+[’ʼ‘`'] > ꞌ
+aã > ã
+eẽ > ẽ
+iĩ > ĩ
+oõ > õ
+uũ > ũ
+oó > ô
+(aa) > á
+(ee) > é
+(ii) > í
+(oo) > ó
+(uu) > ú
+hh > H
+sl > S
+tl > T
+kh > X
+ch > C
+ny > ɲ
+{V} > {L} / _[mn]{K}
+0 > ʔ / {W}_{W}
+
+[map]
+a > a
+á > aː
+ã > ãː
+e > e
+é > eː
+ẽ > ẽː
+i > i
+í > iː
+ĩ > ĩː
+o > o
+ó > oː
+õ > õː
+ô > oː˩˥
+u > u
+ú > uː
+ũ > ũː
+ʔ > ʔ
+ꞌ > ʔ
+ʕ > ʕ
+b > b
+c > t͡ʃʼ
+C > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+H > ħ
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+ɲ > ɲ
+p > p
+q > q
+r > r
+s > s
+S > ɬ
+t > t
+T > t͡ɬʼ
+w > w
+w > ʷ / [gkqX]_
+X > x
+y > j
+// foreign words and names
+v > v
+x > ks
+z > z
+
+[post]
+n > ŋ / _(k|ɡ|q)
+
+[stress]
+none
+
+[num]
+%spellout
+1: leẽ
+2: cada
+3: tami
+4: cigahha
+5: kooani
+6: lahhau
+7: fanqu
+8: dagati
+9: gweleli
+10: mili[ haa >>]
+20/10: mibeeri <<[ haa >>]
+100: miyaa[ haa >>]
+200/100: miyaa <<[ haa >>]
+1000/1000: eliifu <<[ haa >>]
+
+[symbols]
+& = haa
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

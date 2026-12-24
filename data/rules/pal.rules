@@ -8,7 +8,9 @@ name = Middle Persian
 alias = pahlavi
 script = Latn
 thousands = ,
-status = unmeasured
+numbers = fa
+status = indicative
+gold = iecor_pal // tools/cldf_gold.py
 
 [classes]
 C = b č d f g ɣ γ h j ǰ k l m n p r s š t w x y z ž

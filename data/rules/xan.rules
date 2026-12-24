@@ -1,0 +1,361 @@
+// Xamtanga (Khamtanga; Wag Hemra, Ethiopia), the Ethiopic script (1996, reformed 2012).
+// Source, read 2026-12-23: https://ru.wikipedia.org/wiki/Хамтанга, "Письменность": a table of all syllable letters with their sounds for ə u i a e ɨ o: ሐ ħ, ቐ ʁ, ኸ x, ጘ ŋ, ዐ ʕ, and their labial rows.
+// b t q are β tθ qχ inside a word when they are single (English Wikipedia, "Xamtanga language"); long consonants are not in the script, so this is not shown. The sixth order is ɨ or no vowel; where it has none is our own rule: at the end of a word and between VC and CV.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Xamtanga.htm (D. Appleyard), in IPA there, spelled with these letters here (q of three as ቛ): 1 to 30, the tens, 100, 200, 1000, 2000. What follows a hundred side by side is our guess.
+// No word for zero was found.
+// 0 is read in Amharic; this is our choice, no source for the language says so.
+name = Xamtanga
+alias = khamtanga xamir agaw-xamtanga
+script = Ethi
+numbers = am
+status = unmeasured
+thousands = ,
+
+[classes]
+K = h l ħ m s r ʃ kʼ ʁ b t n ʔ k x w ʕ j d d͡ʒ ɡ ŋ tʼ t͡ʃʼ f t͡ʃ ɲ z ʒ sʼ pʼ p v kʷ ɡʷ kʼʷ xʷ ʁʷ ŋʷ
+V = ə u i a e o I
+
+[text]
+። > .
+፡፡ > .
+፣ > ,
+፥ > ,
+፤ > ;
+፦ > :
+
+[pre]
+['’ʼ‘"] > 0
+
+[map]
+ሀ > hə
+ሁ > hu
+ሂ > hi
+ሃ > ha
+ሄ > he
+ህ > hI
+ሆ > ho
+ለ > lə
+ሉ > lu
+ሊ > li
+ላ > la
+ሌ > le
+ል > lI
+ሎ > lo
+ሏ > lʷa
+ሐ > ħə
+ሑ > ħu
+ሒ > ħi
+ሓ > ħa
+ሔ > ħe
+ሕ > ħI
+ሖ > ħo
+ሗ > ħʷa
+መ > mə
+ሙ > mu
+ሚ > mi
+ማ > ma
+ሜ > me
+ም > mI
+ሞ > mo
+ሟ > mʷa
+ሠ > sə
+ሡ > su
+ሢ > si
+ሣ > sa
+ሤ > se
+ሥ > sI
+ሦ > so
+ሧ > sʷa
+ረ > rə
+ሩ > ru
+ሪ > ri
+ራ > ra
+ሬ > re
+ር > rI
+ሮ > ro
+ሯ > rʷa
+ሰ > sə
+ሱ > su
+ሲ > si
+ሳ > sa
+ሴ > se
+ስ > sI
+ሶ > so
+ሷ > sʷa
+ሸ > ʃə
+ሹ > ʃu
+ሺ > ʃi
+ሻ > ʃa
+ሼ > ʃe
+ሽ > ʃI
+ሾ > ʃo
+ሿ > ʃʷa
+ቀ > kʼə
+ቁ > kʼu
+ቂ > kʼi
+ቃ > kʼa
+ቄ > kʼe
+ቅ > kʼI
+ቆ > kʼo
+በ > bə
+ቡ > bu
+ቢ > bi
+ባ > ba
+ቤ > be
+ብ > bI
+ቦ > bo
+ቧ > bʷa
+ቨ > və
+ቩ > vu
+ቪ > vi
+ቫ > va
+ቬ > ve
+ቭ > vI
+ቮ > vo
+ቯ > vʷa
+ተ > tə
+ቱ > tu
+ቲ > ti
+ታ > ta
+ቴ > te
+ት > tI
+ቶ > to
+ቷ > tʷa
+ቸ > t͡ʃə
+ቹ > t͡ʃu
+ቺ > t͡ʃi
+ቻ > t͡ʃa
+ቼ > t͡ʃe
+ች > t͡ʃI
+ቾ > t͡ʃo
+ቿ > t͡ʃʷa
+ነ > nə
+ኑ > nu
+ኒ > ni
+ና > na
+ኔ > ne
+ን > nI
+ኖ > no
+ኗ > nʷa
+ኘ > ɲə
+ኙ > ɲu
+ኚ > ɲi
+ኛ > ɲa
+ኜ > ɲe
+ኝ > ɲI
+ኞ > ɲo
+ኟ > ɲʷa
+አ > ʔə
+ኡ > ʔu
+ኢ > ʔi
+ኣ > ʔa
+ኤ > ʔe
+እ > ʔI
+ኦ > ʔo
+ከ > kə
+ኩ > ku
+ኪ > ki
+ካ > ka
+ኬ > ke
+ክ > kI
+ኮ > ko
+ወ > wə
+ዉ > wu
+ዊ > wi
+ዋ > wa
+ዌ > we
+ው > wI
+ዎ > wo
+ዐ > ʕə
+ዑ > ʕu
+ዒ > ʕi
+ዓ > ʕa
+ዔ > ʕe
+ዕ > ʕI
+ዖ > ʕo
+ዘ > zə
+ዙ > zu
+ዚ > zi
+ዛ > za
+ዜ > ze
+ዝ > zI
+ዞ > zo
+ዟ > zʷa
+ዠ > ʒə
+ዡ > ʒu
+ዢ > ʒi
+ዣ > ʒa
+ዤ > ʒe
+ዥ > ʒI
+ዦ > ʒo
+ዧ > ʒʷa
+የ > jə
+ዩ > ju
+ዪ > ji
+ያ > ja
+ዬ > je
+ይ > jI
+ዮ > jo
+ደ > də
+ዱ > du
+ዲ > di
+ዳ > da
+ዴ > de
+ድ > dI
+ዶ > do
+ዷ > dʷa
+ጀ > d͡ʒə
+ጁ > d͡ʒu
+ጂ > d͡ʒi
+ጃ > d͡ʒa
+ጄ > d͡ʒe
+ጅ > d͡ʒI
+ጆ > d͡ʒo
+ጇ > d͡ʒʷa
+ገ > ɡə
+ጉ > ɡu
+ጊ > ɡi
+ጋ > ɡa
+ጌ > ɡe
+ግ > ɡI
+ጎ > ɡo
+ጠ > tʼə
+ጡ > tʼu
+ጢ > tʼi
+ጣ > tʼa
+ጤ > tʼe
+ጥ > tʼI
+ጦ > tʼo
+ጧ > tʼʷa
+ጨ > t͡ʃʼə
+ጩ > t͡ʃʼu
+ጪ > t͡ʃʼi
+ጫ > t͡ʃʼa
+ጬ > t͡ʃʼe
+ጭ > t͡ʃʼI
+ጮ > t͡ʃʼo
+ጯ > t͡ʃʼʷa
+ጰ > pʼə
+ጱ > pʼu
+ጲ > pʼi
+ጳ > pʼa
+ጴ > pʼe
+ጵ > pʼI
+ጶ > pʼo
+ጷ > pʼʷa
+ጸ > sʼə
+ጹ > sʼu
+ጺ > sʼi
+ጻ > sʼa
+ጼ > sʼe
+ጽ > sʼI
+ጾ > sʼo
+ጿ > sʼʷa
+ፀ > sʼə
+ፁ > sʼu
+ፂ > sʼi
+ፃ > sʼa
+ፄ > sʼe
+ፅ > sʼI
+ፆ > sʼo
+ፈ > fə
+ፉ > fu
+ፊ > fi
+ፋ > fa
+ፌ > fe
+ፍ > fI
+ፎ > fo
+ፏ > fʷa
+ፐ > pə
+ፑ > pu
+ፒ > pi
+ፓ > pa
+ፔ > pe
+ፕ > pI
+ፖ > po
+ፗ > pʷa
+ቐ > ʁə
+ቑ > ʁu
+ቒ > ʁi
+ቓ > ʁa
+ቔ > ʁe
+ቕ > ʁI
+ቖ > ʁo
+ኸ > xə
+ኹ > xu
+ኺ > xi
+ኻ > xa
+ኼ > xe
+ኽ > xI
+ኾ > xo
+ጘ > ŋə
+ጙ > ŋu
+ጚ > ŋi
+ጛ > ŋa
+ጜ > ŋe
+ጝ > ŋI
+ጞ > ŋo
+ቈ > kʼʷə
+ቊ > kʼʷi
+ቋ > kʼʷa
+ቌ > kʼʷe
+ቍ > kʼʷI
+ኰ > kʷə
+ኲ > kʷi
+ኳ > kʷa
+ኴ > kʷe
+ኵ > kʷI
+ጐ > ɡʷə
+ጒ > ɡʷi
+ጓ > ɡʷa
+ጔ > ɡʷe
+ጕ > ɡʷI
+ዀ > xʷə
+ዂ > xʷi
+ዃ > xʷa
+ዄ > xʷe
+ዅ > xʷI
+ቘ > ʁʷə
+ቚ > ʁʷi
+ቛ > ʁʷa
+ቜ > ʁʷe
+ቝ > ʁʷI
+ⶓ > ŋʷə
+ⶔ > ŋʷi
+ጟ > ŋʷa
+ⶕ > ŋʷe
+ⶖ > ŋʷI
+
+[post]
+// the sixth order
+I > 0 / {V}{K}_#
+I >> 0 / {V}{K}_{K}{V}
+I > ɨ
+
+[stress]
+none
+
+[num]
+1: ለው
+2: ሊጛ
+3: ሻቛ
+4: ሲዛ
+5: ኣኳ
+6: ዋልታ
+7: ላንታ
+8: ሰውታ
+9: ጻይጫ
+10: ጽቃ
+11: ጽጪ >>
+20: ለርን[ >>]
+30: ሰውርጝን[ >>]
+40: ኣርባ[ >>]
+50: ኣኵርጝን[ >>]
+60: ዋልተርጝን[ >>]
+70: ላጝተርጝን[ >>]
+80: ሰውተርጝን[ >>]
+90: ጻይጨርጝን[ >>]
+100: ላ[ >>]
+200: << ላ[ >>]
+1000: ሽኽ[ >>]
+2000: << ሽኽ[ >>]

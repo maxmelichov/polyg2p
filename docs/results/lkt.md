@@ -4,11 +4,11 @@ Standard Lakota Orthography, also ƞ, n at the end of a syllable, ogonek vowels 
 
 Notation (`tools/collapse_lkt.py`): friction written ˣ, open e o, ə̃ for ã, length and pitch marks of single entries.
 
-Numbers: languagesandnumbers.com (wikčémna núŋpa aké waŋží, opáwiŋǧe sáŋm ...), checked to 2000 against Chan's "Numeral
-Systems of the World's Languages" (Numeralbank copy), "Lakota" (B. Ingham). No source was found for a word for a
-million: from 1,000,000 on the digits are read.
+Numbers: Wiktionary, translations and category of Lakota numerals (wikčémna núŋpa aké waŋží), and Chan's "Numeral
+Systems of the World's Languages" (Numeralbank copy), "Lakota" (B. Ingham), to 2000. No source was found for a word for a
+million: from 1,000,000 on numbers are read in English.
 
-Sources: Wikipedia (Lakota language), languagesandnumbers.com. The test set is small (17 words).
+Sources: Wikipedia (Lakota language), Wiktionary, Chan's number list. The test set is small (17 words).
 
 ## Scores
 

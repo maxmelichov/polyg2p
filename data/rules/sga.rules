@@ -1,0 +1,365 @@
+// Old Irish in the usual normalised spelling of the editions and dictionaries (acute accents, ch th ph, doubled letters
+// for the strong consonants), as it was read in the 8th and 9th centuries.
+// Sources: Wikipedia "Old Irish" (phonology, orthography), Wiktionary "Appendix:Old Irish pronunciation" (the notation: strong
+// n l are dental n̪ l̪, slender n̠ʲ l̠ʲ; strong r is a trill, weak ɾ; b d g between vowels are β ð ɣ, m is β̃).
+// What the rules do: consonants are slender beside a written e i (an i after another vowel letter is only the sign of the
+// slender consonant), c p t are voiced after a vowel, b d g m are fricatives, unstressed vowels fall together in ə and u.
+// Eclipsed b d g (mb nd ng) are the nasal and the stop, not the nasal alone: R. Thurneysen, "Handbuch des Alt-Irischen" (1909), § 237, and
+// § 148, 149 (nd mb kept in the Würzburg glosses, nn for nd only in the later Milan glosses).
+// What the spelling does not show: c p t after l n r may be voiced or not (voiceless here), whether the first syllable is an
+// unstressed verb prefix (written with a dot in editions: as·beir; without the dot only ad- before a consonant is known).
+// In [pre] a capital is a doubled (strong) consonant, ь after a consonant marks it as slender.
+// Numbers: https://en.wiktionary.org/wiki/Category:Old_Irish_cardinal_numbers with the examples of the entries: the smaller number comes first and is joined to
+// the greater one with ar (fiche ar chét 120, blíadain ar fichit 21), the teens have deac. 200 and more, 2000 and more are digit + cét, míle;
+// the datives of 70 to 90 are formed like fichit, tríchuit, coícait.
+name = Old Irish
+alias = old-irish
+script = Latn
+thousands = ,
+numbers = ga
+gold = sga_latn_broad sga_latn_narrow
+
+[classes]
+C = b c d f g l m n p r s t χ θ φ ṡ ḟ B C D G L M N P R T S h ƀ đ ǥ ɱ
+V = a e i o u á é í ó ú
+L = á é í ó ú
+FV = e é i í
+X = b c d f g l m n p r s t χ θ φ ṡ ḟ B C D G L M N P R T S h ƀ đ ǥ ɱ ь
+// phones
+SV = a e i o u
+SW = a e i
+VV = a e i o u aː eː iː oː uː i̯ u̯ a̯
+K = b bʲ β βʲ β̃ β̃ʲ k kʲ d̪ d̠ʲ ð ðʲ ɸ ɸʲ ɡ ɡʲ ɣ ɣʲ l̪ l̠ʲ l lʲ m mʲ n̪ n̠ʲ n nʲ ŋ ŋʲ p pʲ r rʲ ɾ ɾʲ s sʲ t̪ t̠ʲ θ θʲ x xʲ h hʲ
+
+[text]
+// the dot of the verbs stands before the stressed syllable
+\· > ꞏ / {letter}_{letter}
+\· > 0
+[‧•] > ꞏ / {letter}_{letter}
+
+[pre]
+’ > '
+'- > 0
+[-'] > 0
+ā > á
+ē > é
+ī > í
+ō > ó
+ū > ú
+ǽ > áe
+æ > ae
+ṁ > m
+ṅ > n
+ï > i
+ü > u
+ë > e
+ö > o
+k > c
+q > c
+v > u
+// the ordinals have the weak m (dechmad, ochtmad)
+m > ɱ / [tdχ]_ad#
+x > cs
+// eclipsis: b d g are not heard as stops
+bh > ƀ
+dh > đ
+gh > ǥ
+mh > ɱ
+ch > χ
+th > θ
+ph > φ
+sh > ṡ
+fh > ḟ
+h > 0 / #_{V}
+bb > B
+cc > C
+dd > D
+gg > G
+ll > L
+mm > M
+nn > N
+pp > P
+rr > R
+tt > T
+ss > S
+// verb prefixes that are never stressed, when the dot is not written
+// du- is another spelling of the prefix do- (not dub, dubach "black")
+u > o / #d_[bm][eéií] | #d_[cdfgrs]{C}*{V}
+// do- and fo- before a vowel, do- ad- con- before r, do- ro- fo- before g c m that are still stops (dorat, dogní, focerd, domeil)
+0 > ꞏ / #do_(g|ce|cé|me|mé) | #ro_c | #fo_(ce|cr)
+0 > ꞏ / #(do|du)_~(rus#)r{V} | #ad_r | #con_r
+0 > ꞏ / #do_[aáeéuú]{V}*{C} | #fo_[aáuú]{V}*{C}
+0 > ꞏ / #ad_[cgfmtχθCT] | #as_[brm] | #(do|du|ro|fo)_(be|bé|gn)
+// slender: the whole group at the beginning, and the last consonant (with a stop before r l n) inside the word before e é i í;
+// the whole group after a written i, also after the i that only shows the slender consonant (ai ei oi ui)
+0 > ь / (#|ꞏ){C}+_{C}*{FV} | {C}_{FV} | [bcdgptBCDGPTφχθf]_[rln]{FV} | (#|ꞏ|{C})[ií]{C}+_{C}*# | (#|ꞏ|{C})[ií]{C}+_{C}*{FV} | {V}i{C}+_{C}*
+
+[map]
+// vowels; ai ei oi ui before a consonant are a e o u, the i belongs to the consonant
+a > a
+ai > a
+ai > ˈi / ꞏ{X}*_#
+ai > i / _#
+ae > ˈe / ꞏ{X}*_#
+ae > e / _#
+ae > aː i̯
+e > e
+ei > e
+ea > ˈa / ꞏ{X}*_#
+ea > a / _#
+ea > e
+eai > e
+eo > ˈo / ꞏ{X}*_#
+eo > o / _#
+eo > e u̯
+eoi > e u̯
+eu > e u̯
+eui > e u̯
+au > a u̯
+i > i
+iu > ˈu / ꞏ{X}*_#
+iu > u / _#
+iu > i u̯
+iui > i u̯
+o > o
+oi > o
+u > u
+ui > u
+ui > ˈu i / ꞏ{X}*_#
+ui > u i / _#
+á > aː
+ái > aː
+áe > aː i̯
+aí > aː i̯
+aé > aː i̯
+áu > aː u̯
+é > eː
+éi > eː
+éa > eː
+éo > eː u̯
+éoi > eː u̯
+éu > eː u̯
+éiu > eː u̯
+í > iː
+ía > iː a̯
+íai > iː a̯
+ío > iː u̯
+íu > iː u̯
+ó > oː
+ói > oː
+óe > oː i̯
+oí > oː i̯
+oé > oː i̯
+óu > oː u̯
+ú > uː
+úi > uː
+úa > uː a̯
+úai > uː a̯
+uí > uː i̯
+// a vowel, then an ending: long a and i do not join the vowel letter after them
+aí > aː i̯ / _{C}
+ái > ˈaː i / ꞏ{X}*_#
+ái > aː i / _#
+ói > ˈoː i̯ / ꞏ{X}*_#
+ói > oː i̯ / _#
+// the vowel after the dot (or after a known prefix) has the stress
+a > ˈa / ꞏ{X}*_
+ai > ˈa / ꞏ{X}*_
+ae > ˈaː i̯ / ꞏ{X}*_
+e > ˈe / ꞏ{X}*_
+ei > ˈe / ꞏ{X}*_
+ea > ˈe / ꞏ{X}*_
+eai > ˈe / ꞏ{X}*_
+eo > ˈe u̯ / ꞏ{X}*_
+eoi > ˈe u̯ / ꞏ{X}*_
+eu > ˈe u̯ / ꞏ{X}*_
+eui > ˈe u̯ / ꞏ{X}*_
+au > ˈa u̯ / ꞏ{X}*_
+i > ˈi / ꞏ{X}*_
+iu > ˈi u̯ / ꞏ{X}*_
+iui > ˈi u̯ / ꞏ{X}*_
+o > ˈo / ꞏ{X}*_
+oi > ˈo / ꞏ{X}*_
+u > ˈu / ꞏ{X}*_
+ui > ˈu / ꞏ{X}*_
+á > ˈaː / ꞏ{X}*_
+ái > ˈaː / ꞏ{X}*_
+áe > ˈaː i̯ / ꞏ{X}*_
+aí > ˈaː i̯ / ꞏ{X}*_
+aé > ˈaː i̯ / ꞏ{X}*_
+áu > ˈaː u̯ / ꞏ{X}*_
+é > ˈeː / ꞏ{X}*_
+éi > ˈeː / ꞏ{X}*_
+éa > ˈeː / ꞏ{X}*_
+éo > ˈeː u̯ / ꞏ{X}*_
+éoi > ˈeː u̯ / ꞏ{X}*_
+éu > ˈeː u̯ / ꞏ{X}*_
+éiu > ˈeː u̯ / ꞏ{X}*_
+í > ˈiː / ꞏ{X}*_
+ía > ˈiː a̯ / ꞏ{X}*_
+íai > ˈiː a̯ / ꞏ{X}*_
+ío > ˈiː u̯ / ꞏ{X}*_
+íu > ˈiː u̯ / ꞏ{X}*_
+ó > ˈoː / ꞏ{X}*_
+ói > ˈoː / ꞏ{X}*_
+óe > ˈoː i̯ / ꞏ{X}*_
+oí > ˈoː i̯ / ꞏ{X}*_
+oé > ˈoː i̯ / ꞏ{X}*_
+óu > ˈoː u̯ / ꞏ{X}*_
+ú > ˈuː / ꞏ{X}*_
+úi > ˈuː / ꞏ{X}*_
+úa > ˈuː a̯ / ꞏ{X}*_
+úai > ˈuː a̯ / ꞏ{X}*_
+uí > ˈuː i̯ / ꞏ{X}*_
+// iu and eo of an ending only write u or o after a slender consonant
+iu > u / {V}{X}+_
+eo > o / {V}{X}+_
+eu > u / {V}{X}+_
+// consonants: first the strong or initial sound, then the one after a vowel; with ь the slender one
+b > b
+bь > bʲ
+b > β / {V}_ | [dlrθ]ь?_
+bь > βʲ / {V}_ | [dlrθ]ь?_
+B > b
+Bь > bʲ
+c > k
+cь > kʲ
+c > ɡ / {V}_~[sStTθ]
+cь > ɡʲ / {V}_~[sStT]
+C > k
+Cь > kʲ
+χ > x
+χь > xʲ
+d > d̪
+dь > d̠ʲ
+d > ð / {V}_
+dь > ðʲ / {V}_
+D > d̪
+Dь > d̠ʲ
+f > ɸ
+fь > ɸʲ
+φ > ɸ
+φь > ɸʲ
+ḟ > 0
+ḟь > 0
+g > ɡ
+gь > ɡʲ
+g > ɣ / {V}_
+gь > ɣʲ / {V}_
+G > ɡ
+Gь > ɡʲ
+h > h
+hь > hʲ
+ṡ > h
+ṡь > hʲ
+l > l
+lь > lʲ
+l > l̪ / #_ | ꞏ_ | _[tdsnTN] | rь?_
+lь > l̠ʲ / #_ | ꞏ_ | _[tdsnTN] | rь?_
+L > l̪
+Lь > l̠ʲ
+m > m
+mь > mʲ
+m > β̃ / {V}_~[bpBP] | {V}nь?_{V}
+mь > β̃ʲ / {V}_~[bpBP] | {V}nь?_{V}
+M > m
+Mь > mʲ
+n > n
+nь > nʲ
+n > n̪ / #_~[gcG] | ꞏ_~[gcG] | _[tdslTL] | [lrsLR]ь?_
+nь > n̠ʲ / #_~[gcG] | ꞏ_~[gcG] | _[tdslTL] | [lrsLR]ь?_
+n > ŋ / _[gcG]
+nь > ŋʲ / _[gcG]
+N > n̪
+Nь > n̠ʲ
+p > p
+pь > pʲ
+p > b / {V}_~[sStT]
+pь > bʲ / {V}_~[sStT]
+P > p
+Pь > pʲ
+r > ɾ
+rь > ɾʲ
+r > r / #_ | ꞏ_ | _[tdslnTLN]
+rь > rʲ / #_ | ꞏ_ | _[tdslnTLN]
+R > r
+Rь > rʲ
+s > s
+sь > sʲ
+S > s
+Sь > sʲ
+t > t̪
+tь > t̠ʲ
+t > d̪ / {V}_
+tь > d̠ʲ / {V}_
+T > t̪
+Tь > t̠ʲ
+θ > θ
+θь > θʲ
+ƀ > β
+ƀь > βʲ
+đ > ð
+đь > ðʲ
+ǥ > ɣ
+ǥь > ɣʲ
+ɱ > β̃
+ɱь > β̃ʲ
+z > s
+j > j
+w > w
+y > i
+ꞏ > 0
+// a verb prefix and a stressed vowel are parted by a breath that is not written (doacair, foácaib)
+ꞏ > h / #[df]o_{V}
+ь > 0
+
+[stress]
+initial
+
+[final]
+// unstressed vowels before a consonant: u and o are u, all others ə
+%o > u / {VV}{K}*_{K}
+%{SW} > ə / {VV}{K}*_{K}
+
+[clitics]
+in ind inna na mo do a i co la fri for ocus ocuis is ar
+
+[words]
+// two syllables, de-ac
+deac d̠ʲˈeəɡ
+deäc d̠ʲˈeəɡ
+
+[num]
+%main
+1: óen
+2: dá
+3: trí
+4: cethair
+5: cóic
+6: sé
+7: secht
+8: ocht
+9: noí
+10: deich
+11: >> deac
+20: fiche
+21: >> ar fichit
+30: trícho
+31: >> ar tríchuit
+40: cethorcho
+41: >> ar cethorchuit
+50: coíca
+51: >> ar coícait
+60: sesca
+61: >> ar sescait
+70: sechtmoga
+71: >> ar sechtmogait
+80: ochtmoga
+81: >> ar ochtmogait
+90: nócha
+91: >> ar nóchait
+100: cét
+101: >> ar chét
+200: << cét[ ocus >>]
+1000: míle[ ocus >>]
+2000: << míle[ ocus >>]

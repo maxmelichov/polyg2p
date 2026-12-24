@@ -28,10 +28,14 @@ was built from Indonesian data, so Malay words with a different e reading (`abet
 
 espeak reads Johor-Riau Malay: a word-final open `a` is `ə` (`bahasa` bahˈasə), a final `k` is `ʔ`
 (`anak` ˈanaʔ), and it stresses the first syllable in some words with a schwa penult. Standard
-(baku) Malay and the broad gold keep `a` and `k`, so this module does too. A model trained on
-espeak's `ms` text has to be retrained for these.
+(baku) Malay and the broad gold keep `a` and `k`, so this module does too. In these
+three points the output differs from espeak's `ms`.
 
 ## Known gaps
 
 * e / ə stems that differ between Malay and Indonesian (the table is Indonesian's).
 * Johor-Riau pronunciation is not offered; `k` before a consonant is not glottalised.
+
+## 2026-12-23: faults of the text pass
+
+gh is ɣ (loghat, baligh); hebat, merah have e, selesa and keretapi have ə e (Kamus Dewan spellings mé·rah, hé·bat, se·lé·sa, ke·ré·ta).

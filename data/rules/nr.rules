@@ -8,6 +8,7 @@ name = Southern Ndebele
 alias = nbl nr-za
 script = Latn
 decimal = iphoyinti
+numbers = en-gb
 minus = susa
 range = ukuya ku
 unit_first = yes
